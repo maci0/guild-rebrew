@@ -65474,26 +65474,26 @@ status = "RELOC"
 similarity = 97.2027972027972
 
 ["GOLD.0x004b2380".verification]
-source_hash = "d742342a36c4eb4083d6b26e9eb977abd61f61ed4c5e07c02476f2f7ec534213"
+source_hash = "812f393049e0d1409ddc639160ae7f5abbbd4bf566fdd38cfe5f99dc08500c33"
 reference_hash = "c2eb86eb3e37c204ee6a5c16a561fc4638eae78489beede394483cbfa77245c5"
 reference_size = "421"
-headers_hash = "3dcbcdd9a7e4d88ab7b02423ee9b445e1b9ff6442c111767ee2c452ef7082f1b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "9c6a1978e9d5675f5a2e2f1fd95afc350016de38fb385336fb944ae65cd9227e"
+compiler_hash = "41db833dc935f422b4488a96a9144cd23d819c9bc39195dfae3194c649e02173"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4b2380"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1a37fb0fa037ec93908f9d5c22f69ac2297ec7aa78b962d7ef1ff722b4278974"
+input_hash = "7b2f18d5b75eefe6d9cf61513a69f970d409835c1c1c613854c40d2087d68058"
 aligned_pairs = 139
 target_instructions = 143
 candidate_instructions = 143
 hunks = 4
 similarity = 97.2027972027972
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:50+00:00"
+writer = "test"
+measured_at = "2026-12-07T16:33:21+00:00"
 
 [["GOLD.0x004b2380".binding_history]]
 action = "retire"
@@ -218311,26 +218311,26 @@ name = "hst_ParseCommandline_1st_Pass"
 similarity = 97.2027972027972
 
 ["GOLDTL.0x004b24c0".verification]
-source_hash = "d742342a36c4eb4083d6b26e9eb977abd61f61ed4c5e07c02476f2f7ec534213"
+source_hash = "812f393049e0d1409ddc639160ae7f5abbbd4bf566fdd38cfe5f99dc08500c33"
 reference_hash = "d5f79a66b5e4c2cecf1525915037edc67bd79ee7b084b2105323880434170f62"
 reference_size = "421"
-headers_hash = "3dcbcdd9a7e4d88ab7b02423ee9b445e1b9ff6442c111767ee2c452ef7082f1b"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "9c6a1978e9d5675f5a2e2f1fd95afc350016de38fb385336fb944ae65cd9227e"
+compiler_hash = "ec9b3a572fbee2095a0848ebd3a1c7756b39e3aea3f5c02712b4a5cafd4cc8a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4b24c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "19345ec71a2314351889bb473ab9eda694604b42f1820000fba1e35c0a5355c5"
+input_hash = "cfc42f2f39d25852c7cd7306fd5e65920a6e0aa570ade6b4e097ff7b00b3596b"
 aligned_pairs = 139
 target_instructions = 143
 candidate_instructions = 143
 hunks = 4
 similarity = 97.2027972027972
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:46:35+00:00"
+writer = "test"
+measured_at = "2026-12-07T16:36:45+00:00"
 
 ["GOLDTL.0x004b2dd0"]
 size = 75
@@ -668985,37 +668985,36 @@ changed_at = "2026-11-23T20:49:37.911448+00:00"
 updated_by = "test"
 ["GOLDTL.0x004b2670"]
 size = 918
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_2nd_Pass.c"
-symbol = "_hst_ParseCommandline_2nd_Pass"
+updated_by = "test"
+updated_at = "2026-12-07T16:36:45+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 name = "hst_ParseCommandline_2nd_Pass"
+symbol = "_hst_ParseCommandline_2nd_Pass"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
 status = "RELOC"
-blocker = "wall: 6364-byte frame, token table (0x67fcb8) and callback table (0x680798); faithful body measured 53/928"
 similarity = 96.74267100977198
 
 ["GOLDTL.0x004b2670".verification]
-source_hash = "f466d496a970df4c7dd205a704d41eff22e84c1cd104a7e3c2de7620909b5822"
+source_hash = "812f393049e0d1409ddc639160ae7f5abbbd4bf566fdd38cfe5f99dc08500c33"
 reference_hash = "53826e8d5e512821fc902a09b66ec89b2824b8d141ccdc88d89f0625bf37ea77"
 reference_size = "918"
-headers_hash = "05f8d9a875758bdc9ceee333a0a53fa9e12daf577f54f86684ffdbe36ec9d770"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "9c6a1978e9d5675f5a2e2f1fd95afc350016de38fb385336fb944ae65cd9227e"
+compiler_hash = "ec9b3a572fbee2095a0848ebd3a1c7756b39e3aea3f5c02712b4a5cafd4cc8a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4b2670"
 context_hash = ""
 defines = "(none)"
-input_hash = "a95bd4f3c411e68e184884f829a29efad80695f6976f01b76a91abe210cb2c3a"
+input_hash = "4441d374f07292622648d5dcd971a7e089a056d7ab7d65595dce6faac015edca"
 aligned_pairs = 297
 target_instructions = 307
 candidate_instructions = 307
 hunks = 10
 similarity = 96.74267100977198
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:46:35+00:00"
+writer = "test"
+measured_at = "2026-12-07T16:36:45+00:00"
 
 [["GOLDTL.0x004b2670".status_history]]
 old_status = "STUB"
@@ -669028,6 +669027,83 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-11-23T15:18:16.122408+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x004b2670".binding_history]]
+action = "retire"
+reason = "body merged verbatim into hst_ParseCommandline_1st_Pass.c under not-REBREW_GOLD guard; rebind follows"
+changed_at = "2026-12-07T16:34:25.792249+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x004b2670".binding_history.previous]
+size = 918
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_2nd_Pass.c"
+symbol = "_hst_ParseCommandline_2nd_Pass"
+name = "hst_ParseCommandline_2nd_Pass"
+kind = "FUNCTION"
+status = "RELOC"
+blocker = "wall: 6364-byte frame, token table (0x67fcb8) and callback table (0x680798); faithful body measured 53/928"
+similarity = 96.74267100977198
+
+["GOLDTL.0x004b2670".binding_history.previous.verification]
+source_hash = "f466d496a970df4c7dd205a704d41eff22e84c1cd104a7e3c2de7620909b5822"
+reference_hash = "53826e8d5e512821fc902a09b66ec89b2824b8d141ccdc88d89f0625bf37ea77"
+reference_size = "918"
+headers_hash = "05f8d9a875758bdc9ceee333a0a53fa9e12daf577f54f86684ffdbe36ec9d770"
+compiler_hash = "ec9b3a572fbee2095a0848ebd3a1c7756b39e3aea3f5c02712b4a5cafd4cc8a0"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x4b2670"
+context_hash = ""
+defines = "(none)"
+input_hash = "ecd6473d5c398bc1bc9d1fce7faaa8dd32823e949f384c225c984f0878a1de94"
+aligned_pairs = 297
+target_instructions = 307
+candidate_instructions = 307
+hunks = 10
+similarity = 96.74267100977198
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-07T16:31:48+00:00"
+
+["GOLDTL.0x004b2670".binding_history.replacement]
+
+[["GOLDTL.0x004b2670".binding_history]]
+action = "rebind"
+reason = "merged TL/GOLDDE body into hst_ParseCommandline_1st_Pass.c TU under not-REBREW_GOLD guard; native order after 1st_Pass preserved; body verbatim"
+changed_at = "2026-12-07T16:36:26.289696+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x004b2670".binding_history.previous]
+size = 918
+
+["GOLDTL.0x004b2670".binding_history.previous.verification]
+source_hash = "f466d496a970df4c7dd205a704d41eff22e84c1cd104a7e3c2de7620909b5822"
+reference_hash = "53826e8d5e512821fc902a09b66ec89b2824b8d141ccdc88d89f0625bf37ea77"
+reference_size = "918"
+headers_hash = "05f8d9a875758bdc9ceee333a0a53fa9e12daf577f54f86684ffdbe36ec9d770"
+compiler_hash = "ec9b3a572fbee2095a0848ebd3a1c7756b39e3aea3f5c02712b4a5cafd4cc8a0"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x4b2670"
+context_hash = ""
+defines = "(none)"
+input_hash = "ecd6473d5c398bc1bc9d1fce7faaa8dd32823e949f384c225c984f0878a1de94"
+aligned_pairs = 297
+target_instructions = 307
+candidate_instructions = 307
+hunks = 10
+similarity = 96.74267100977198
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-07T16:31:48+00:00"
+
+["GOLDTL.0x004b2670".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
+name = "hst_ParseCommandline_2nd_Pass"
+symbol = "_hst_ParseCommandline_2nd_Pass"
+kind = "FUNCTION"
 ["GOLDTL.0x004f6d60"]
 size = 922
 file = "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c"
@@ -825202,26 +825278,26 @@ status = "SIZE_MISMATCH"
 similarity = 40.32586558044807
 
 ["GOLD.0x004b2530".verification]
-source_hash = "d742342a36c4eb4083d6b26e9eb977abd61f61ed4c5e07c02476f2f7ec534213"
+source_hash = "812f393049e0d1409ddc639160ae7f5abbbd4bf566fdd38cfe5f99dc08500c33"
 reference_hash = "34e8a3bd4369bc4470e45d4aaeb38b154105288b8b30d2d5a4816c6e9775405f"
 reference_size = "918"
-headers_hash = "3dcbcdd9a7e4d88ab7b02423ee9b445e1b9ff6442c111767ee2c452ef7082f1b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "9c6a1978e9d5675f5a2e2f1fd95afc350016de38fb385336fb944ae65cd9227e"
+compiler_hash = "41db833dc935f422b4488a96a9144cd23d819c9bc39195dfae3194c649e02173"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4b2530"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bc99a1f74ca3f9226bb700ee54ec8bec1f638f2db07906d2c2354e38b61d0e14"
+input_hash = "253085e012d8c152e9650a9d14172204cc264cde9b6cca483e60e2ccc4345e16"
 aligned_pairs = 99
 target_instructions = 307
 candidate_instructions = 184
 hunks = 54
 similarity = 40.32586558044807
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:52:50+00:00"
+writer = "test"
+measured_at = "2026-12-07T16:33:21+00:00"
 
 [["GOLD.0x004b2530".binding_history]]
 action = "retire"
@@ -827298,26 +827374,26 @@ status = "SIZE_MISMATCH"
 similarity = 40.86021505376344
 
 ["GOLD.0x004b28d0".verification]
-source_hash = "d742342a36c4eb4083d6b26e9eb977abd61f61ed4c5e07c02476f2f7ec534213"
+source_hash = "812f393049e0d1409ddc639160ae7f5abbbd4bf566fdd38cfe5f99dc08500c33"
 reference_hash = "64347c77986b6d1c9f43cc87f2039711c1327a3894ab0ec1d3da457a8f0b558b"
 reference_size = "952"
-headers_hash = "3dcbcdd9a7e4d88ab7b02423ee9b445e1b9ff6442c111767ee2c452ef7082f1b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "9c6a1978e9d5675f5a2e2f1fd95afc350016de38fb385336fb944ae65cd9227e"
+compiler_hash = "41db833dc935f422b4488a96a9144cd23d819c9bc39195dfae3194c649e02173"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4b28d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "2ab03bd4863e71ba61ebecdc5a6dfd18633aaa549f5bd92b7ebf492159fd40e7"
+input_hash = "29a12a5d4b67bafc025cd547c115058ac20b6fabd6180edc555849f69661306b"
 aligned_pairs = 114
 target_instructions = 335
 candidate_instructions = 223
 hunks = 67
 similarity = 40.86021505376344
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:52:50+00:00"
+writer = "test"
+measured_at = "2026-12-07T16:33:21+00:00"
 
 [["GOLD.0x004b28d0".binding_history]]
 action = "retire"
@@ -870308,14 +870384,17 @@ evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[E
 source_hash = "7dc0a04bc78d241c374e5643b7c13e492d90cf7e9b2bdfb172c52527a3a3edf6"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4b23b7, 0x4b23e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_2nd_Pass.c".fill0.GOLDTL]
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".fill0.GOLDTL]
 source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
-evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x4b2690..0x4b26c2 (four clears), matching the documented original-assembly family (725 native sites; see existing receipts). Only this block is assembly; the rest of the definition is C."
+evidence = "operand-homed inline fill reviewed as original assembly in source (see .scratch/sol/RULES.md inline fill/copy block); merged verbatim from hst_ParseCommandline_2nd_Pass.c"
 
-[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_2nd_Pass.c".fill0.GOLDDE]
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".fill0.GOLDDE]
 source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
-evidence = "Shared definition with GOLDTL (hst_ParseCommandline_2nd_Pass, GOLDDE 0x004a0990 anchor added 2026-12-01 by lane 180). The German native body carries the same four reviewed fixed-EBX inline zero-fill cores (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at 0x4a09c4, 0x4a09f7, 0x4a0b11 and 0x4a0c02 (lead check: rebrew binary asm show --target GildeGold_TL.exe; lane receipt .scratch/fleet/180/ns1/022.asm), as the GOLDTL body. Only this helper is assembly; the rest of the definition is C."
+evidence = "operand-homed inline fill reviewed as original assembly in source (see .scratch/sol/RULES.md inline fill/copy block); merged verbatim from hst_ParseCommandline_2nd_Pass.c"
 
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".fill0.GOLD]
+source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
+evidence = "operand-homed inline fill reviewed as original assembly in source (see .scratch/sol/RULES.md inline fill/copy block); merged verbatim from hst_ParseCommandline_2nd_Pass.c"
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c".hst_LoadHistoryText.GOLD]
 source_hash = "d11e05844bc9787fda81bf427bec8db3812a45682c777de64e4e215f901d8a86"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4b1e11. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -1007142,18 +1007221,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:56+00:00"
 
 ["GOLDDE.0x004a07e0".verification]
-source_hash = "508c4869b8053c6cf3ab0846b5b4bb39a689eccb6c29e2b52a1f7cf3e45ab9a2"
+source_hash = "812f393049e0d1409ddc639160ae7f5abbbd4bf566fdd38cfe5f99dc08500c33"
 reference_hash = "01a73f55fdc7ffc8cc785d71b54d5770507162cee5aa8ae272e3d181bd2ce104"
 reference_size = "421"
-headers_hash = "1563d52a801d89199284570c86dfff11f56cc541ced1a6a0756451eb6d9812f6"
-compiler_hash = "7acdf395da3989b14df4a08684b3eaff9240a8ca0d11f5b51e78e472dd94870c"
+headers_hash = "9c6a1978e9d5675f5a2e2f1fd95afc350016de38fb385336fb944ae65cd9227e"
+compiler_hash = "ec9b3a572fbee2095a0848ebd3a1c7756b39e3aea3f5c02712b4a5cafd4cc8a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4a07e0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "fcd7b8c5ad017e1fcbdc197d4d7fa4aa7001919ad247b40c3754990e67d61294"
+input_hash = "23daea0d4d5dc0868628fc1dbdc08b292122b44748cffdc7f6ebc313d4c2f8e2"
 aligned_pairs = 139
 target_instructions = 143
 candidate_instructions = 143
@@ -1007161,7 +1007240,7 @@ hunks = 4
 similarity = 97.2027972027972
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-03T00:25:38+00:00"
+measured_at = "2026-12-07T16:37:02+00:00"
 ["GOLDDE.0x004a0620"]
 file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 name = "hst_ParseContext"
@@ -1085965,29 +1086044,29 @@ writer = "test"
 measured_at = "2026-12-02T23:08:32+00:00"
 
 ["GOLDDE.0x004a0990"]
-file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_2nd_Pass.c"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 name = "hst_ParseCommandline_2nd_Pass"
 kind = "FUNCTION"
 symbol = "_hst_ParseCommandline_2nd_Pass"
 size = 918
-updated_by = "test"
-updated_at = "2026-12-01T08:24:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-07T16:35:21+00:00"
 status = "RELOC"
 similarity = 98.69706840390879
 
 ["GOLDDE.0x004a0990".verification]
-source_hash = "f466d496a970df4c7dd205a704d41eff22e84c1cd104a7e3c2de7620909b5822"
+source_hash = "812f393049e0d1409ddc639160ae7f5abbbd4bf566fdd38cfe5f99dc08500c33"
 reference_hash = "c1877b2155f492bc5792055a2e2e1b367c8fcc5bc945449116db9e6d0e46ab43"
 reference_size = "918"
-headers_hash = "7cafe45e92557ea3dc48040ee642c1217c57fd6aa22928a1804a357d0fdeef15"
-compiler_hash = "14421ca417ffb50386d5b9e43e48f91ec3cdc6fe69cb916bdee0669b86c82c03"
-toolchain = "msvc-6.0-sp5-pp"
+headers_hash = "9c6a1978e9d5675f5a2e2f1fd95afc350016de38fb385336fb944ae65cd9227e"
+compiler_hash = "ec9b3a572fbee2095a0848ebd3a1c7756b39e3aea3f5c02712b4a5cafd4cc8a0"
+toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4a0990"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "b08e6b6d411caae705e41b9b25d4a786e6b97aafeda9e47b967e58db38bf773c"
+input_hash = "ccc79c02501ff00aea8454359a0ab7b928c00e31ca1a00a0ef659d95e1110686"
 aligned_pairs = 303
 target_instructions = 307
 candidate_instructions = 307
@@ -1085995,7 +1086074,7 @@ hunks = 4
 similarity = 98.69706840390879
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-04T23:56:40+00:00"
+measured_at = "2026-12-07T16:37:02+00:00"
 
 ["GOLDDE.0x00550030"]
 file = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"

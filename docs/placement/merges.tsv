@@ -132,3 +132,4 @@ eval_ObjektPreis2Credits	skipped	-	STUB	RELOC	Gold row has stored STUB status
 gm_CalculateGebaeudeValue	merged-guarded	src/Develop/DieGildeAddOn/game/gm_CalculateGebaeudeValue.c	RELOC (124 pairs)	SIZE_MISMATCH (113 pairs)	original edition-specific bodies and declarations preserved; before and after object status, size, and aligned pairs agree
 main_RunFrameLoop	skipped	-	STUB	SIZE_MISMATCH	Gold body is a stub
 vfs_FindPathNode	skipped	-	STUB	SIZE_MISMATCH	Gold body is a stub
+hst_ParseCommandline_2nd_Pass	merged-guarded	src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c	RELOC(918/918)	RELOC(918/918)	TL/GOLDDE body merged verbatim under !REBREW_GOLD guard after 1st_Pass/Fake bodies; GOLD body already in destination SIZE_MISMATCH(29/918); fill0 assembly evidence re-documented on destination, stale cleared; TL row rebound, DE row rehomed
