@@ -12743,8 +12743,9 @@ section = ".data"
 status = "EXACT"
 storage_kind = "alias"
 backing = "g_default_group_name"
-updated_by = "verify"
-updated_at = "2026-10-24T19:00:13+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T16:37:02+00:00"
+note = "Interior view of g_default_group_name at +4; int, 4 bytes; backing literal const char[8] at 0x10028938, no separate allocation."
 
 ["SERVER.0x1002893c".verification]
 status = "EXACT"
@@ -19664,8 +19665,9 @@ section = ".bss"
 status = "EXACT"
 storage_kind = "alias"
 backing = "g_entity_base"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T16:37:02+00:00"
+note = "Interior view of g_entity_base at +2; unsigned char, 1 byte; backing unsigned char[2752] at 0x1009aca0, no separate allocation."
 
 ["SERVER.0x1009aca2".verification]
 status = "EXACT"
@@ -20700,11 +20702,12 @@ kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T16:37:02+00:00"
 storage_kind = "alias"
 backing = "srv_DownloadState"
 status = "EXACT"
+note = "Interior view of srv_DownloadState at +4 (received field); unsigned int, 4 bytes; backing struct DOWNLOAD_STATE (44 bytes) at 0x101deac0, no separate allocation."
 
 ["SERVER.0x101deac4".verification]
 status = "EXACT"
@@ -21086,11 +21089,12 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T16:37:02+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 status = "EXACT"
+note = "Interior view of m_AllocRoot at +4; int, 4 bytes; backing struct ALLOC_GROUP_NODE (40 bytes) at 0x117640a0, no separate allocation."
 
 ["SERVER.0x117640a4".verification]
 status = "EXACT"
