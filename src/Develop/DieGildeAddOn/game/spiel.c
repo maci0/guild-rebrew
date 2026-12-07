@@ -17,7 +17,6 @@ void gm_InitObjektHersteller(void);
 void gm_KillAllSpieler(void);
 extern unsigned int g_player_record_src;
 extern unsigned int g_player_record_dst;
-extern void srv_SeedRandomWithTime(void);
 
 extern int g_citizen_count;
 extern unsigned char g_current_season;

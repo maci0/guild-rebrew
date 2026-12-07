@@ -1838,7 +1838,6 @@ fail7:
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 extern float gm_RandomFloat01(void);
-extern void* memset(void* dest, int c, unsigned int size);
 extern char* strcpy(char* dest, const char* src);
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)

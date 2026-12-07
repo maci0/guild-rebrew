@@ -26,7 +26,6 @@ extern unsigned int ls_ID2Ptr(void);
 extern int g_citizen_count;
 
 extern unsigned int gm_LookupEntityRecordById(unsigned int);
-extern int gm_ResolveEntityById(void**, void**, void**, int);
 extern void gm_EntitySetField(void);
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 
@@ -103,7 +102,6 @@ typedef struct {
  * reads back (the client places it right before the loader). */
 int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	GraveyardSlot* slot;
 	char* entry;
 	char* worker;
@@ -434,7 +432,6 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 
 int ls_SaveObjects(void* file)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	int count;
 	int i;
 	unsigned char* rec;
@@ -486,7 +483,6 @@ int ls_SaveObjects(void* file)
  * building-site boxes. The client reallocates the box buffer to its own size before writing it. */
 int ls_SaveBuildingEntityState(void* file)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	extern int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field);
 	extern int ahm_fio_SaveAhmInfo(void* file, char* obj);
 	int count;
@@ -636,7 +632,6 @@ int ls_SaveBuildingEntityState(void* file)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int ls_SaveDynamicEntities(void* f)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	extern int g_file_version;
 	int i;
 
@@ -751,7 +746,6 @@ int ls_SaveDynamicEntities(void* f)
 /* ADDRESS: GOLDDE 0x00508750 */
 int ls_SaveEntities(void* file)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	char* s;
 	char* slot;
 	int i;
@@ -1024,7 +1018,6 @@ int ls_SaveEntities(void* file)
  * ls_LoadTownData reads back, always with 0x55 records per town. */
 int ls_SaveTownData(void* file)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	extern unsigned char g_city_records[];
 	typedef struct {
 		short id; /* 0x00 */
@@ -1253,7 +1246,6 @@ int ls_SaveTownData(void* file)
 
 int ls_SaveRelationships(void* file)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 	int i;
 	int j;
 

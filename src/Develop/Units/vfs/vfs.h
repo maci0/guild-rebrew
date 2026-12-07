@@ -14,6 +14,7 @@ extern int txt_TextBufferSize;
 
 /* Low-level Stream Functions */
 extern int vfs_GetByte(void* stream);
+extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 #ifndef REBREW_SERVER
 void txt_ReleaseTextBank(int bankName);
