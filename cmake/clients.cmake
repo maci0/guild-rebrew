@@ -93,7 +93,7 @@ if(REBREW_BUILD_GOLD)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
     target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS})
   else()
-    message(STATUS "Europa1400Gold: cmake-sources selected no TUs — skipping")
+    message(STATUS "Europa1400Gold: cmake-sources selected no TUs -- skipping")
   endif()
 endif()
 
@@ -255,7 +255,7 @@ if(REBREW_BUILD_GOLDTL)
     target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_RES}")
 
   else()
-    message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs — skipping")
+    message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs -- skipping")
   endif()
 endif()
 
