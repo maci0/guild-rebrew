@@ -872515,33 +872515,31 @@ symbol = "_PreloadAnim"
 name = "PreloadAnim"
 kind = "FUNCTION"
 updated_by = "test"
-updated_at = "2026-12-03T23:31:17+00:00"
-status = "NEAR_MATCHING"
-blocker = "267/275: the 8-byte gap is our compiler folding the two absolute constant reads 0x6768e4 (int) and 0x6768e8 (byte) into one base register plus [0]/[4] displacement, shortening both loads; reference keeps absolute disp32 loads. Also arg1 deref cached in ebx vs reference ebp, and the flipped rel8/rel32 branch sites follow from the shorter body. Body kept."
-blocker_delta = 8
-similarity = 82.48587570621469
+updated_at = "2026-12-07T09:34:43+00:00"
+status = "RELOC"
+similarity = 98.87640449438202
 
 ["GOLDTL.0x0040eed0".verification]
-source_hash = "4bf10dd097fa5de0b27974a01d323cabd31307aefbc395a9c3f2a264506b699a"
+source_hash = "3cf3e6c61c1ec11cc5239e015efaefc1a0d6a50cad97c0aa3096229fbba7deda"
 reference_hash = "fd405e603b72fbed2e84817431b036fdf4fd31deaff81ba6cf57a2b243095485"
 reference_size = "275"
 headers_hash = "a84f3b41c9050f5150207a08b8f678b435da4be42887f0c6c687e3fa5d51cff7"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+compiler_hash = "492b2138e424fa70e6b9d2bc04e49f740d40a6c1522de8956f3a28571a82e4f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x40eed0"
 context_hash = ""
 defines = "(none)"
-input_hash = "20b53cf26029059f0d3422bedaee5c31ca86f656f3327d59059cb53d862ec8ed"
-aligned_pairs = 73
+input_hash = "85a23ba2a2398a64cf0c78e2ffa7b328f029e4cdb3f8d1c517dd5e0ef5107ab1"
+aligned_pairs = 88
 target_instructions = 89
-candidate_instructions = 88
-hunks = 7
-similarity = 82.48587570621469
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-07T04:44:28+00:00"
+candidate_instructions = 89
+hunks = 1
+similarity = 98.87640449438202
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-07T09:34:43+00:00"
 
 [["GOLDTL.0x0040eed0".status_history]]
 old_status = "STUB"
@@ -872553,6 +872551,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-03T23:31:17.125838+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0040eed0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-07T09:34:43.037406+00:00"
 updated_by = "test"
 ["GOLDTL.0x00413030"]
 size = 119
@@ -1045308,38 +1045312,43 @@ name = "PreloadAnim"
 kind = "FUNCTION"
 symbol = "_PreloadAnim"
 size = 275
-status = "NEAR_MATCHING"
-similarity = 82.48587570621469
+status = "RELOC"
+similarity = 98.87640449438202
 updated_by = "test"
-updated_at = "2026-12-03T23:31:23+00:00"
+updated_at = "2026-12-07T09:35:21+00:00"
 
 ["GOLDDE.0x0040dcd0".verification]
-source_hash = "c32de44facec24a898ec37c540be2af051ee05c63ba5e519666610e5715d5331"
+source_hash = "3cf3e6c61c1ec11cc5239e015efaefc1a0d6a50cad97c0aa3096229fbba7deda"
 reference_hash = "c06271ecb03101231900abfcb9bd987814a494177ea5b1c52472abf1edb3cb54"
 reference_size = "275"
-headers_hash = "7c4d1c25c5b6fa7eb5a5dbb22a3acc38f86c04a991066f797fe65a6d05763eaf"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+headers_hash = "a84f3b41c9050f5150207a08b8f678b435da4be42887f0c6c687e3fa5d51cff7"
+compiler_hash = "492b2138e424fa70e6b9d2bc04e49f740d40a6c1522de8956f3a28571a82e4f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x40dcd0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "2ff75fc2f74af8079b8ab544877ddfed5f59af73fb52147d16337ce3135a3b91"
-aligned_pairs = 73
+input_hash = "cca0919e033327cfb00781ed59d91d41438355868ea0a62b881a1e0a78e1793f"
+aligned_pairs = 88
 target_instructions = 89
-candidate_instructions = 88
-hunks = 7
-similarity = 82.48587570621469
-status = "NEAR_MATCHING"
+candidate_instructions = 89
+hunks = 1
+similarity = 98.87640449438202
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-03T23:31:23+00:00"
-
+measured_at = "2026-12-07T09:35:21+00:00"
 
 [["GOLDDE.0x0040dcd0".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-03T23:31:23.664406+00:00"
+updated_by = "test"
+
+[["GOLDDE.0x0040dcd0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-07T09:35:21.601722+00:00"
 updated_by = "test"
 ["GOLDDE.0x0040eb20"]
 file = "src/Develop/Units/d3/SetCameraToDummy.c"
@@ -1090740,13 +1090749,13 @@ updated_by = "verify"
 ["GOLD.0x0040dfc0"]
 size = 275
 updated_by = "test"
-updated_at = "2026-12-03T23:31:20+00:00"
+updated_at = "2026-12-07T09:35:12+00:00"
 file = "src/Develop/Units/d3/PreloadAnim.c"
 name = "PreloadAnim"
 symbol = "_PreloadAnim"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 82.48587570621469
+status = "RELOC"
+similarity = 98.87640449438202
 
 [["GOLD.0x0040dfc0".binding_history]]
 action = "rebind"
@@ -1090764,31 +1090773,37 @@ symbol = "_PreloadAnim"
 kind = "FUNCTION"
 
 ["GOLD.0x0040dfc0".verification]
-source_hash = "4bf10dd097fa5de0b27974a01d323cabd31307aefbc395a9c3f2a264506b699a"
+source_hash = "3cf3e6c61c1ec11cc5239e015efaefc1a0d6a50cad97c0aa3096229fbba7deda"
 reference_hash = "a0b44b581058b5e8ad6733eeef04920bcdb49baf835815d523d1d23c6b4f932f"
 reference_size = "275"
 headers_hash = "a84f3b41c9050f5150207a08b8f678b435da4be42887f0c6c687e3fa5d51cff7"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+compiler_hash = "83191ce8321226db5a4ae7f8428d6b6ad1181287e496b029bb11ba9039a804ce"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x40dfc0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "fb7564bff71f07b50cc7c64d9587a4e75706f77a715fb6591c7a356085872bd0"
-aligned_pairs = 73
+input_hash = "0281e5f4c9f72b0e04b4eb767cb16f912e456aaf4e6d96d604450dfc37ece14f"
+aligned_pairs = 88
 target_instructions = 89
-candidate_instructions = 88
-hunks = 7
-similarity = 82.48587570621469
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-07T04:52:34+00:00"
+candidate_instructions = 89
+hunks = 1
+similarity = 98.87640449438202
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-07T09:35:12+00:00"
 
 [["GOLD.0x0040dfc0".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-03T23:31:20.603371+00:00"
+updated_by = "test"
+
+[["GOLD.0x0040dfc0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-07T09:35:12.936480+00:00"
 updated_by = "test"
 ["SERVERDE.0x1000d1b0"]
 size = 866

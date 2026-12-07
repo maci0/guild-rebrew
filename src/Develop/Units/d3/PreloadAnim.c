@@ -24,12 +24,11 @@ int PreloadAnim(char*** arg1, char** arg2)
 		if (d3_FindAnimByName(buf2) == 0) {
 			d3_LoadAnimStream(buf1, buf2, 0);
 		}
-		memset((char*) &opt, 0, 4);
-		memset((char*) &opt + 4, 0, 4);
-		memset((char*) &opt + 8, 0, 4);
+		memset(&opt, 0, sizeof(opt));
+		*(int*) &opt = 0;
 		opt.layer = 0x10;
-		opt.mode = 0;
 		opt.queue = 1;
+		opt.mode = 0;
 		opt.reverse = 0;
 		opt.loop = 1;
 		d3_AttachAnimationToContext(*(char**) (obj + 0x1cc), anim, opt);
