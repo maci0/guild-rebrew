@@ -295165,35 +295165,11 @@ kind = "FUNCTION"
 ["GOLDTL.0x005eaad0"]
 size = 16
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_RegisterAILShutdown.c"
-name = "msx_RegisterAILShutdown"
-symbol = "_msx_RegisterAILShutdown"
-kind = "FUNCTION"
-status = "RELOC"
-similarity = 80.0
-
-["GOLDTL.0x005eaad0".verification]
-source_hash = "1e60df74d5539dd6c9a5c2bfbf0d6135c9fc2dd240be013b50c0176eacff8d0e"
-reference_hash = "e90562be0f2c711eaca885be9cd6af1279757e3611044ff16bc686d97c43fefe"
-reference_size = "16"
-headers_hash = "af474d0d7ae426f436a84bbd8770fbe5261d7bc0eed5af7574a0d1515c7425fe"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5eaad0"
-context_hash = ""
-defines = "(none)"
-input_hash = "912322ed2e4e8debf56d413620b4c6d7e5f945fe9e400beea25ba9da492624d8"
-aligned_pairs = 4
-target_instructions = 5
-candidate_instructions = 5
-hunks = 1
-similarity = 80.0
-writer = "verify"
-status = "RELOC"
-measured_at = "2026-12-07T04:50:13+00:00"
+updated_at = "2026-12-07T19:53:26+00:00"
+file = "src/library_mss32.h"
+symbol = "_MSS_auto_cleanup"
+name = "MSS_auto_cleanup"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eaad0".binding_history]]
 action = "retire"
@@ -295228,6 +295204,7 @@ measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005eaad0".binding_history.replacement]
 
+
 [["GOLDTL.0x005eaad0".binding_history]]
 action = "rebind"
 reason = "0x5eaad0 is game source, not library-band residue: game code calls it at 0x42a08c (fcn_0042a080); its 16-byte body is push wrapper; call atexit; xor eax,eax; ret, matching the retired claim that verified RELOC at size 16; wrapper 0x5eaae0 is the linker thunk for the address-taken mss32 import AIL_shutdown."
@@ -295260,6 +295237,49 @@ name = "fcn_005eaad0"
 symbol = "_fcn_005eaad0"
 kind = "FUNCTION"
 
+
+[["GOLDTL.0x005eaad0".binding_history]]
+action = "rebind"
+reason = "unique mss32 cleanup.obj _MSS_auto_cleanup match: 16-byte body push 0x5eaae0; call _atexit; xor eax,eax; ret, single candidate; callee _atexit unresolved at 0x6503b6 in D3DX8 band check"
+changed_at = "2026-12-07T19:53:26.332508+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaad0".binding_history.previous]
+size = 16
+file = "src/Develop/Units/Msx/msx_RegisterAILShutdown.c"
+name = "msx_RegisterAILShutdown"
+symbol = "_msx_RegisterAILShutdown"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 80.0
+
+["GOLDTL.0x005eaad0".binding_history.previous.verification]
+source_hash = "1e60df74d5539dd6c9a5c2bfbf0d6135c9fc2dd240be013b50c0176eacff8d0e"
+reference_hash = "e90562be0f2c711eaca885be9cd6af1279757e3611044ff16bc686d97c43fefe"
+reference_size = "16"
+headers_hash = "af474d0d7ae426f436a84bbd8770fbe5261d7bc0eed5af7574a0d1515c7425fe"
+compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eaad0"
+context_hash = ""
+defines = "(none)"
+input_hash = "912322ed2e4e8debf56d413620b4c6d7e5f945fe9e400beea25ba9da492624d8"
+aligned_pairs = 4
+target_instructions = 5
+candidate_instructions = 5
+hunks = 1
+similarity = 80.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-07T04:50:13+00:00"
+
+["GOLDTL.0x005eaad0".binding_history.replacement]
+file = "src/library_mss32.h"
+symbol = "_MSS_auto_cleanup"
+name = "MSS_auto_cleanup"
+kind = "LIBRARY"
 [["GOLDTL.0x005eaad0".status_history]]
 old_status = "RELOC"
 new_status = "SIZE_MISMATCH"
@@ -1019672,6 +1019692,21 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:54+00:00"
 ["GOLDDE.0x005cb2d0"]
+size = 16
+updated_by = "rehome"
+updated_at = "2026-12-07T19:54:14+00:00"
+file = "src/library_mss32.h"
+symbol = "_MSS_auto_cleanup"
+name = "MSS_auto_cleanup"
+kind = "LIBRARY"
+
+[["GOLDDE.0x005cb2d0".binding_history]]
+action = "rebind"
+reason = "unique mss32 cleanup.obj _MSS_auto_cleanup match: 16-byte push 0x5cb2e0; call _atexit; xor eax,eax; ret, single candidate"
+changed_at = "2026-12-07T19:54:14.946965+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x005cb2d0".binding_history.previous]
 file = "src/Develop/Units/Msx/msx_RegisterAILShutdown.c"
 name = "msx_RegisterAILShutdown"
 kind = "FUNCTION"
@@ -1019679,10 +1019714,8 @@ symbol = "_msx_RegisterAILShutdown"
 size = 16
 status = "RELOC"
 similarity = 80.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
 
-["GOLDDE.0x005cb2d0".verification]
+["GOLDDE.0x005cb2d0".binding_history.previous.verification]
 source_hash = "1a2142d54b0cb9571009b46ec16dedfb5d0a60bea498acf4454987235df65d15"
 reference_hash = "a21ca558a4a30a0d3078690c00106e8bec3ebdcc94de19e78a4829027e09738d"
 reference_size = "16"
@@ -1019703,6 +1019736,12 @@ similarity = 80.0
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:53:02+00:00"
+
+["GOLDDE.0x005cb2d0".binding_history.replacement]
+file = "src/library_mss32.h"
+symbol = "_MSS_auto_cleanup"
+name = "MSS_auto_cleanup"
+kind = "LIBRARY"
 ["GOLDDE.0x00424d60"]
 file = "src/Develop/Units/Msx/msx_ReleaseAllDrivers.c"
 name = "msx_ReleaseAllDrivers"
