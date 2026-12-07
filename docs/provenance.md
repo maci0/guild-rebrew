@@ -38657,3 +38657,7 @@ Ran `rebrew init --refresh-agents` in the Gauntlet lane. It rewrote AGENTS.md (l
 ## 2026-12-07: PreloadAnim RELOC
 
 0x0040eed0/0x0040dfc0/0x0040dcd0 (275 B, src/Develop/Units/d3/PreloadAnim.c): replaced three 4-byte memsets with `memset(&opt, 0, sizeof(opt))` plus `*(int*) &opt = 0` and ordered fields layer, queue, mode, reverse, loop. Evidence: same-size object diverged at offset 177 (xor edx vs xor eax); native zero stores use edx for all three dwords and store the queue byte before mode. Verification: `rebrew test --source-targets` reports RELOC 275/275 on GOLDTL, GOLD, GOLDDE. Other near misses tried in lane and reverted: d2_DispatchAlchemyOrder register swap unchanged, d3_CollectBkBoundingBox loop variants worse, nt_ConnectTcp fail-epilogue variants worse. Decision owner: repository maintainer.
+
+## 2026-12-07: bind Gold minizip bodies as LIBRARY
+
+GOLD 0x00467c10 (_unzClose, 53 B) and 0x00468420 (_unzReadCurrentFile, 492 B) in references/minizip/unzip.c were game FUNCTION RELOC claims. The GOLDTL twins (0x00464a30, 0x00465350) already carry LIBRARY RELOC from the same vendored source, and CMake compiles references/minizip/unzip.c into the Gold link. Retired both FUNCTION claims through binding history and bound them with `rebrew library bind-source` (compiled provider). Decision owner: repository maintainer.

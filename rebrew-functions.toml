@@ -40130,14 +40130,12 @@ kind = "LIBRARY"
 name = "unzlocal_SearchCentralDir"
 ["GOLD.0x00467c10"]
 size = 53
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-21T23:53:10+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-07T09:54:05+00:00"
 file = "references/minizip/unzip.c"
 symbol = "_unzClose"
-kind = "FUNCTION"
+kind = "LIBRARY"
 name = "unzClose"
-similarity = 100.0
 
 ["GOLD.0x00467c10".verification]
 source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
@@ -40172,6 +40170,82 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-21T23:53:10.372317+00:00"
 updated_by = "test"
+
+[["GOLD.0x00467c10".binding_history]]
+action = "retire"
+reason = "vendored minizip unzip.c body misclaimed as game FUNCTION; GOLDTL twins already LIBRARY RELOC from same source"
+changed_at = "2026-12-07T09:53:58.191977+00:00"
+counterpart_va = 0
+
+["GOLD.0x00467c10".binding_history.previous]
+size = 53
+status = "RELOC"
+file = "references/minizip/unzip.c"
+symbol = "_unzClose"
+kind = "FUNCTION"
+name = "unzClose"
+similarity = 100.0
+
+["GOLD.0x00467c10".binding_history.previous.verification]
+source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
+reference_hash = "fbd93129c3c732a24ecc9532c4678d2f21f70eee21a5470732d31b21ee1d2ffe"
+reference_size = "53"
+headers_hash = "091cd369c9b270a051efaf283cff4a7881c772cb02292755ec691df2410291a8"
+compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x467c10"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "b7945acd2b3a3d8cb1a8e00449ac41667d18ba88d2d1042290b4ff2693050884"
+aligned_pairs = 22
+target_instructions = 22
+candidate_instructions = 22
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-07T04:52:41+00:00"
+
+["GOLD.0x00467c10".binding_history.replacement]
+
+[["GOLD.0x00467c10".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/minizip/unzip.c provides _unzClose."
+changed_at = "2026-12-07T09:54:05.846339+00:00"
+counterpart_va = 0
+
+["GOLD.0x00467c10".binding_history.previous]
+size = 53
+
+["GOLD.0x00467c10".binding_history.previous.verification]
+source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
+reference_hash = "fbd93129c3c732a24ecc9532c4678d2f21f70eee21a5470732d31b21ee1d2ffe"
+reference_size = "53"
+headers_hash = "091cd369c9b270a051efaf283cff4a7881c772cb02292755ec691df2410291a8"
+compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x467c10"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "b7945acd2b3a3d8cb1a8e00449ac41667d18ba88d2d1042290b4ff2693050884"
+aligned_pairs = 22
+target_instructions = 22
+candidate_instructions = 22
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-07T04:52:41+00:00"
+
+["GOLD.0x00467c10".binding_history.replacement]
+file = "references/minizip/unzip.c"
+symbol = "_unzClose"
+kind = "LIBRARY"
+name = "unzClose"
 ["GOLD.0x00467c50"]
 size = 51
 updated_by = "test"
@@ -40780,14 +40854,12 @@ kind = "LIBRARY"
 name = "unzOpenCurrentFile"
 ["GOLD.0x00468420"]
 size = 492
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-13T06:58:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-07T09:54:25+00:00"
 file = "references/minizip/unzip.c"
 symbol = "_unzReadCurrentFile"
-kind = "FUNCTION"
+kind = "LIBRARY"
 name = "unzReadCurrentFile"
-similarity = 100.0
 
 ["GOLD.0x00468420".verification]
 source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
@@ -40822,6 +40894,82 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-11-13T06:58:25.761660+00:00"
 updated_by = "test"
+
+[["GOLD.0x00468420".binding_history]]
+action = "retire"
+reason = "vendored minizip unzip.c body misclaimed as game FUNCTION; GOLDTL twins already LIBRARY RELOC from same source"
+changed_at = "2026-12-07T09:54:18.410548+00:00"
+counterpart_va = 0
+
+["GOLD.0x00468420".binding_history.previous]
+size = 492
+status = "RELOC"
+file = "references/minizip/unzip.c"
+symbol = "_unzReadCurrentFile"
+kind = "FUNCTION"
+name = "unzReadCurrentFile"
+similarity = 100.0
+
+["GOLD.0x00468420".binding_history.previous.verification]
+source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
+reference_hash = "988bc1d71a332560ec816dcdf14e7a8e97a2cf326d3e7ae550d6973c4ed705d6"
+reference_size = "492"
+headers_hash = "091cd369c9b270a051efaf283cff4a7881c772cb02292755ec691df2410291a8"
+compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x468420"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "88af19517753470cf770e7d2ac86a545e2558a2000d123585a6396d74cbe13b2"
+aligned_pairs = 200
+target_instructions = 200
+candidate_instructions = 200
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-07T04:52:41+00:00"
+
+["GOLD.0x00468420".binding_history.replacement]
+
+[["GOLD.0x00468420".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/minizip/unzip.c provides _unzReadCurrentFile."
+changed_at = "2026-12-07T09:54:25.189025+00:00"
+counterpart_va = 0
+
+["GOLD.0x00468420".binding_history.previous]
+size = 492
+
+["GOLD.0x00468420".binding_history.previous.verification]
+source_hash = "edcd248d58a099530ae2a010e4e5a6bbe53bec5ccccceb004ec06d45c999ccc7"
+reference_hash = "988bc1d71a332560ec816dcdf14e7a8e97a2cf326d3e7ae550d6973c4ed705d6"
+reference_size = "492"
+headers_hash = "091cd369c9b270a051efaf283cff4a7881c772cb02292755ec691df2410291a8"
+compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x468420"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "88af19517753470cf770e7d2ac86a545e2558a2000d123585a6396d74cbe13b2"
+aligned_pairs = 200
+target_instructions = 200
+candidate_instructions = 200
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-07T04:52:41+00:00"
+
+["GOLD.0x00468420".binding_history.replacement]
+file = "references/minizip/unzip.c"
+symbol = "_unzReadCurrentFile"
+kind = "LIBRARY"
+name = "unzReadCurrentFile"
 ["GOLD.0x00468610"]
 size = 31
 updated_by = "rehome"
