@@ -44,9 +44,9 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * So the object emitted the text TWICE: 64 bytes of stubs in its regular
  * `.data`, and the COMDATs after them -- where the reference has only the
  * strings.  Nothing referenced the stub names.  Dropping them lets the COMDAT
- * run slide down into the reference's addresses (section 100: an object's
- * regular `.data` precedes its COMDATs, so the stubs were displacing the very
- * text they stood in for). */
+ * run slide down into the reference's addresses (archived msvc6-c-shapes
+ * section 100: an object's regular `.data` precedes its COMDATs, so the
+ * stubs were displacing the very text they stood in for). */
 
 
 /* m_init â allocates and zeroes the packet pool (0x100068E0).
@@ -57,7 +57,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb) â an
  * unreproducible msvc6 expansion on this toolchain: msvc6 SP6 always
  * materializes runtime counts fresh into ecx and emits the plain
- * dword+tail form (docs/msvc6-allocator.md, "m_PoolAlloc /
+ * dword+tail form (archived docs/msvc6-allocator.md, "m_PoolAlloc /
  * srv_InitBuildingTypeTable" section). Probed 2026-08-27 for this exact
  * body: 15 C formulations (locals, unsigned/volatile/memory-resident
  * counts, dest-copy, reordered statements) x /O2 /Gd /Oy- plus an
@@ -208,7 +208,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* -> 225 falls â position beat alignment again. */
 /* */
 /* The span fix is the point: 656 vs 672 broke position alignment for every */
-/* symbol after this object (docs/TODO.md round 104).  The file was never */
+/* symbol after this object (archived docs/TODO.md round 104).  The file was never */
 /* "13 bytes short" -- it was 2 bytes short in code and 16 bytes short in span. */
 /* */
 /* The 2 remaining target-only items are allocator: the reference keeps the */
@@ -219,10 +219,10 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* not the candidate's; the honest field is `obj_size`, which is the function's */
 /* object bytes with the COMDAT's trailing alignment nops trimmed (this object */
 /* has 11 of them: `+C242..+C252 nop` in the aligned diff).  Every "obj 658" / */
-/* "exact size" claim in this file and in docs/TODO.md for this function came */
+/* "exact size" claim in this file and in the archived docs/TODO.md for this function came */
 /* from that misreading.  The reference is 658, so this function is 13 bytes */
 /* SHORT -- and a size error is what breaks whole-binary position alignment */
-/* (see docs/TODO.md round 92: m_AllocTracked's placed gap is -16). */
+/* (see archived docs/TODO.md round 92: m_AllocTracked's placed gap is -16). */
 /* */
 /* UPDATE 2026-09-13 (round 89): 265 -> 266 positional, aligned 207 -> 208 of 249 and */
 /* one fewer mismatch run.  The `node_slot` alias on `node` was removed: it is */
@@ -248,7 +248,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* UPDATE 2026-09-13 (round 87): 182/658 -> 263/658, and the frame now matches */
 /* the target exactly (sub esp,0x118; node at [ebp-4], size at [ebp-8], buf at */
 /* [ebp-0x18]).  Two changes, both from the vfs_ReadData finding in */
-/* docs/TODO.md round 87: */
+/* archived docs/TODO.md round 87: */
 /* - `volatile` dropped from BOTH shadows (`sz` and `nodev`).  The zero-fill */
 /* prelude below names `mem` and `sz` as asm operands, and MSVC6 homes every */
 /* asm operand, so `sz` gets its [ebp-8] home from the prelude itself.  The */
@@ -298,7 +298,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* obj 687-705), but it also spills node on every access and costs more than it */
 /* gains: 179-182 against 208 here.  #pragma optimize("y", off) under /O2 /Gd */
 /* gives the frame but drops the zero register; the two levers are mutually */
-/* exclusive from source (docs/msvc6-allocator.md Finding 51). */
+/* exclusive from source (archived docs/msvc6-allocator.md Finding 51). */
 /* Dead ends measured this pass: hoisting `tag` into a local before the node */
 /* constant, 208 (no change); a cached loop cursor `n` instead of the double */
 /* indirection, 200; dropping the redundant second node constant, 157; */
@@ -311,7 +311,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* 212; `node->next = 0` before `node->count = 0`, 212. */
 /* The residual size gap is the alignment-pass inline memset */
 /* (lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx) - same Finding 19 blocker as */
-/* m_init / m_PoolAlloc.  docs/msvc6-c-shapes.md section 11 records the */
+/* m_init / m_PoolAlloc.  Archived archived docs/msvc6-c-shapes.md section 11 records the */
 /* full probe sweep for that prelude (pointer type, destination provenance, */
 /* length shape, 12 flag sets, and an explicit align-up split) and concludes no */
 /* pure-C shape emits it; the three-rep order (stosb, stosd, stosb) is a */
@@ -583,7 +583,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	}
 	{
 		/* The original's zero-fill here is the 24-byte hand-written prelude
-		 * (docs/msvc6-allocator.md Finding 19); no msvc6 C spelling emits
+		 * (archived docs/msvc6-allocator.md Finding 19); no msvc6 C spelling emits
 		 * it.  Reproduced as a block-fill with ordinary named locals, which
 		 * is what the target's operand homing at [ebp-4]/[ebp-8] is. */
 		__asm {
@@ -687,7 +687,7 @@ void* m_alloc(unsigned int size, const char* tag)
  * It must be spelled as an anonymous string LITERAL, not a named array: msvc6
  * puts a named global in the object's regular `.data` and every string literal
  * in its own `??_C@` COMDAT, and the linker takes an object's regular `.data`
- * before its COMDATs (section 100).  A named array therefore lands FIRST, at
+ * before its COMDATs (archived msvc6-c-shapes section 100).  A named array therefore lands FIRST, at
  * 0x100288e0, where the reference has "Memory-Underflow Error" -- which is
  * what round 511's first attempt did.  The reference puts "_main_:" LAST in
  * this TU's run, after both Memory* strings, so it has to be a literal too. */
@@ -713,7 +713,7 @@ int m_is_tracked(void* ptr)
 	int i;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 695, "m_is_tracked(): enter", 1);
 #endif
 	if (ptr != 0) {
@@ -802,7 +802,7 @@ void m_FreeTracked(void* ptr)
 
 /* */
 /* RESOLVED (2026-09-10): the zero-fill is the original's hand-written */
-/* 24-byte block-fill prelude (docs/msvc6-allocator.md Finding 19: byte- */
+/* 24-byte block-fill prelude (archived docs/msvc6-allocator.md Finding 19: byte- */
 /* invariant at 725+ sites, always ebx scratch, absent from LIBCMT, never */
 /* emitted by any msvc6 C spelling). Replaced the memset with a minimal */
 /* inline-asm block naming the two operands; the function is now RELOC */
@@ -846,7 +846,7 @@ void m_init(int n)
 	/*
 	 * TODO: replace this inline-asm fill with proper C once a spelling is
 	 * found; no msvc6 C memset/memcpy form emits the prelude
-	 * (docs/msvc6-allocator.md Finding 19).
+	 * (archived docs/msvc6-allocator.md Finding 19).
 	 */
 	__asm {
 		mov edi, g_array_ptr
@@ -1073,7 +1073,7 @@ struct M_POOL_BLOCK {
 /* The target keeps a frame pointer here (push ebp / mov ebp,esp) and homes the
  * memset operands back into the incoming parameter slots at [ebp+8]/[ebp+0xc].
  * The pragma gives this one function the frame without a per-file /Oy-, which
- * would break its file-mates (see docs/msvc6-count-shapes.md sections 12 and 13).
+ * would break its file-mates (see archived docs/msvc6-c-shapes.md sections 12 and 13).
  * Residual at 245/270 (obj 258) is the block-fill prelude and nothing else.
  * The mismatched bytes are offsets 0xe9 and 0xeb-0x101, one contiguous run
  * covering the prelude and the epilogue it displaces; the first 0xe8 bytes are
@@ -1155,7 +1155,7 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 				 * `alen -= 4` still ahead of both: 270/270.
 				 *
 				 * The prelude itself is the original's hand-written 24-byte
-				 * block-fill (docs/msvc6-allocator.md Finding 19); no msvc6 C
+				 * block-fill (archived docs/msvc6-allocator.md Finding 19); no msvc6 C
 				 * memset/memcpy spelling emits it. */
 				alen = (char *)(unsigned)asize;
 				count = block->count;
@@ -1243,7 +1243,7 @@ void* m_pool_next(int* it)
 	char* slot;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1126, "m_pool_next(): enter", 1);
 #endif
 	if (it != 0 && it[0] != 0) {
@@ -1278,7 +1278,7 @@ void* m_pool_next(int* it)
 void* m_pool_first(struct M_POOL_BLOCK* head, int* it)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1158, "m_pool_first(): enter", 1);
 #endif
 	if (head != 0 && it != 0) {
@@ -1297,7 +1297,7 @@ void m_pool_free_all(struct M_POOL_BLOCK** head)
 	struct M_POOL_BLOCK* next;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1174, "m_pool_free_all(): enter", 1);
 #endif
 	if (head == 0) {
@@ -1321,7 +1321,7 @@ int m_pool_clear(struct M_POOL_BLOCK** head)
 	char* slot;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1195, "m_pool_clear(): enter", 1);
 #endif
 	n = 0;
@@ -1351,7 +1351,7 @@ void m_pool_info(struct M_POOL_BLOCK** head, int* count, int* max, int* size)
 	int c;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1223, "m_pool_info(): enter", 1);
 #endif
 	a = 0;
@@ -1384,7 +1384,7 @@ void m_pool_stats(struct M_POOL_BLOCK* block, int* blocks, int* used, int* slots
 	unsigned int d;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 1254, "m_pool_stats(): enter", 1);
 #endif
 	c = 0;

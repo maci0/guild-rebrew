@@ -152,7 +152,7 @@ void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive);
 /* ADDRESS: GOLDDE 0x00427f90 */
 int vfs_CompareNames(const char* a, const char* b)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 139, "vfs_CompareNames(): enter", 1);
 	if (g_vfs_case_sensitive != 0) {
 		return stricmp(a, b);
@@ -164,7 +164,7 @@ int vfs_CompareNames(const char* a, const char* b)
 /* ADDRESS: GOLDDE 0x00427fe0 */
 char* vfs_NormalizeCase(char* name)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 150, "vfs_NormalizeCase(): enter", 1);
 	if (g_vfs_case_sensitive != 0) {
 		return name;
@@ -178,7 +178,7 @@ void vfs_ToSlashes(char* p)
 {
 	int n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 163, "vfs_ToSlashes(): enter", 1);
 	if (p == 0) {
 		return;
@@ -202,7 +202,7 @@ void vfs_ToBackslashes(char* p)
 {
 	int n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 186, "vfs_ToBackslashes(): enter", 1);
 	if (p == 0) {
 		return;
@@ -227,7 +227,7 @@ VFS_DIR* vfs_GetSubDir(char* name, VFS_DIR* parent)
 	VFS_DIR* p;
 	VFS_DIR* n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 210, "vfs_GetSubDir(): enter", 1);
 	if (parent != 0) {
 		for (p = parent->child; p != 0; p = p->next) {
@@ -257,7 +257,7 @@ VFS_DIR* vfs_GetSubDir(char* name, VFS_DIR* parent)
 /* bsearch comparator: a name against a file entry. */
 int vfs_CompareKey(const char* key, const char** file)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 240, "vfs_CompareKey(): enter", 1);
 	return strcmp(key, *file);
 }
@@ -265,7 +265,7 @@ int vfs_CompareKey(const char* key, const char** file)
 /* bsearch comparator: a name against a file entry, ignoring case. */
 int vfs_CompareKeyNoCase(const char* key, const char** file)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 248, "vfs_CompareKeyNoCase(): enter", 1);
 	return stricmp(key, *file);
 }
@@ -298,7 +298,7 @@ VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char
 	VFS_FILE* f;
 
 	if (name == 0 || *name == 0 || dir == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 260, "vfs_FindFile(): invalid parameter", 1);
 		return 0;
 	}
@@ -347,7 +347,7 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 	char msg[0x400];
 	char dir_path[0x400];
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 308, "vfs_AddFile(): enter", 1);
 	prev = 0;
 	if (dir->loaded != 0) {
@@ -471,7 +471,7 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 				strcat(new_path, g_file_extension_names + archive * 6);
 			}
 			sprintf(msg, "vfs: name collision: \"%s%s\" %s%s", dir_path, name, old_path, new_path);
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 432, msg, 1);
 			if (offset > it->offset || offset == (unsigned int) -1 || archive < it->archive) {
 				it->offset = offset;
@@ -514,7 +514,7 @@ void vfs_AddPath(char* path, VFS_DIR* parent, VFS_DIR* source, int stamp, int pa
 	char* p;
 	VFS_DIR* node;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 475, "vfs_AddPath(): enter", 1);
 	if (path[strlen(path) - 1] != '/') {
 		node = parent;
@@ -565,7 +565,7 @@ void vfs_AddFilePath(char* path, void* parent, int a3, int a4, int a5, int a6, i
 /* ADDRESS: GOLDDE 0x004288b0 */
 int vfs_CompareFiles(const char** a, const char** b)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 496, "vfs_CompareFiles(): enter", 1);
 	return strcmp(*a, *b);
 }
@@ -574,7 +574,7 @@ int vfs_CompareFiles(const char** a, const char** b)
 /* ADDRESS: GOLDDE 0x004288f0 */
 int vfs_CompareFilesNoCase(const void* a, const void* b)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 504, "vfs_CompareFilesNoCase(): enter", 1);
 	return stricmp(*(const char**) a, *(const char**) b);
 }
@@ -591,7 +591,7 @@ void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 	int len;
 	int i;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 520, "vfs_FinishFiles(): enter", 1);
 	if (dir->items != 0 && dir->loaded == 0) {
 		len = 0;
@@ -649,7 +649,7 @@ VFS_DIR* vfs_FindDir(char* path, VFS_DIR* dir)
 
 	cur = dir;
 	if (path == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 578, "vfs_FindDir(): path == NULL", 1);
 		return 0;
 	}
@@ -747,7 +747,7 @@ VFS_FILE* vfs_LookupPath(char* path, VFS_DIR* root, VFS_DIR** found_dir)
 		*s = 0;
 		dir = vfs_FindDir(buf, dir);
 		if (dir == 0) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 635, "vfs_LookupPath(): directory not found", 1);
 			return 0;
 		}
@@ -772,7 +772,7 @@ char* vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 	VFS_DIR* p;
 
 	if (dir == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 660, "vfs_GetFilePath(): dir == NULL", 1);
 		return 0;
 	}
@@ -852,7 +852,7 @@ char* vfs_GetDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out)
 
 	p = dir;
 	if (p == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 700, "vfs_GetDirPath(): dir == NULL", 1);
 		return 0;
 	}
@@ -941,7 +941,7 @@ char* vfs_GetRelativePath(const char* path, VFS_DIR* dir, char* out)
 			}
 		}
 		if (i != nlen) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 750, "vfs_GetRelativePath(): path is outside the root", 1);
 			return 0;
 		}
@@ -969,7 +969,7 @@ char* vfs_GetDirPathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 		}
 		return out;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 778, "vfs_GetDirPathOf(): directory not found", 1);
 	return 0;
 }
@@ -984,7 +984,7 @@ char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 		vfs_GetFilePath(f, root, stop, out);
 		return out;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 793, "vfs_GetFilePathOf(): file not found", 1);
 	return 0;
 }
@@ -1034,7 +1034,7 @@ VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 	int i;
 	int n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 818, "vfs_ScanDir(): enter", 1);
 	dir = 0;
 	strcpy(dirpath, path);
@@ -1249,7 +1249,7 @@ void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
 
 	zip = unzOpen(path);
 	if (zip == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 923, "vfs_ScanArchive(): Can't open archive", 1);
 		return;
 	}
@@ -1287,7 +1287,7 @@ void vfs_FreeDirs(VFS_DIR* n)
 	VFS_ITEM* it;
 	VFS_ITEM* nx;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 957, "vfs_FreeDirs(): enter", 1);
 	while (n != 0) {
 		it = n->items;
@@ -1324,7 +1324,7 @@ char vfs_MakeDirs(char* path, VFS_DIR* dir)
 	struct _finddata_t fd;
 
 	if (path == 0 || *path == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 991, "vfs_MakeDirs(): empty path", 1);
 		return 0;
 	}
@@ -1348,7 +1348,7 @@ char vfs_MakeDirs(char* path, VFS_DIR* dir)
 			h = _findfirst(cur, &fd);
 			if (h == -1) {
 				if (mkdir(cur) != 0) {
-					/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+					/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 					REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1015, "vfs_MakeDirs(): Can't create directory", 1);
 					return 0;
 				}
@@ -1385,7 +1385,7 @@ char vfs_RemoveFile(char* path, VFS_DIR* root)
 			return remove(buf) == 0;
 		}
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1052, "vfs_RemoveFile(): file not found", 1);
 	return 0;
 }
@@ -1415,7 +1415,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 
 	stream = 0;
 	if (path == 0 || *path == 0 || mode == 0 || root == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1088, "vfs_Tfopen(): invalid parameter", 1);
 		goto done;
 	}
@@ -1496,7 +1496,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 			unzClose(zip);
 		not_found:
 			sprintf(entry, "vfs_Tfopen: Could not find \"%s\"!!", path);
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1169, entry, 1);
 			return stream;
 		}
@@ -1534,7 +1534,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 	file = vfs_LookupPath(name, root, &dir);
 	if (file == 0 || file->source != 0) {
 		if (!vfs_MakeDirs(entry, root)) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1207, "vfs_Tfopen(): Can't create directories", 1);
 			return 0;
 		}
@@ -1561,7 +1561,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		h = fopen(arch, modes[binary]);
 	}
 	if (h == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1234, "vfs_Tfopen(): Can't open file for writing", 1);
 		goto done;
 	}
@@ -2258,7 +2258,7 @@ int vfs_fgetc(char* stream)
 {
 	char c;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1431, "vfs_fgetc(): enter", 1);
 	if (vfs_ReadData(&c, 1, 1, stream) == 1) {
 		return c;
@@ -2289,7 +2289,7 @@ char* vfs_fgets(char* buf, int max, char* stream)
 	char* p;
 	int i;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1446, "vfs_fgets(): enter", 1);
 	c = vfs_fgetc(stream);
 	if (c == -1) {
@@ -2324,19 +2324,19 @@ unsigned int vfs_fwrite(void* buf, int size, int count, char* stream)
 
 	result = -1;
 	if (stream == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1480, "vfs_fwrite(): stream == NULL", 1);
 		goto done;
 	}
 	flags = *(unsigned char*) (stream + 0x13c);
 	if (flags & 1) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1486, "vfs_fwrite(): stream is read-only", 1);
 		goto done;
 	}
 	h = *(void**) (stream + 0x100);
 	if (h == 0 && !(flags & 0x20)) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1492, "vfs_fwrite(): no file handle", 1);
 		goto done;
 	}
@@ -2350,7 +2350,7 @@ unsigned int vfs_fwrite(void* buf, int size, int count, char* stream)
 		goto done;
 	}
 	if (buf == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1506, "vfs_fwrite(): buf == NULL", 1);
 		goto done;
 	}
@@ -2411,7 +2411,7 @@ int vfs_fseek(char* s, int off, int whence)
 	int pos;
 	void* buf;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1566, "vfs_fseek(): enter", 1);
 	r = -1;
 	if (s != 0 && *(void**) (s + 0x100) != 0 && (s[0x13c] & 0x20) == 0) {
@@ -2479,7 +2479,7 @@ long vfs_ftell(char* a)
 	void* h;
 	long r;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1634, "vfs_ftell(): enter", 1);
 	r = -1;
 	if (a != 0) {
@@ -2812,7 +2812,7 @@ char vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (* cb)(VFS_F
 
 	dir = start;
 	if (cb == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1784, "vfs_ForEachFile(): callback == NULL", 1);
 		return 0;
 	}
@@ -2861,14 +2861,14 @@ int vfs_init(char* name, char flag)
 	char cwd[0x100];
 	char buf[0x100];
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1832, "vfs_init(): enter", 1);
 	vfs_OpenStreamCount = 0;
 	g_vfs_case_sensitive = flag;
 	g_vfs_root = vfs_ScanDir(name, 0);
 	getcwd(cwd, 0x100);
 	sprintf(buf, "vfs_init: root -> \"%s\" relative to \"%s\"", name, cwd);
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1839, buf, 1);
 	*(int*) g_vfs_item_pool = 0;
 	return g_vfs_root != 0;

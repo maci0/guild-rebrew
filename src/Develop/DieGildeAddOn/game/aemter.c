@@ -4936,7 +4936,7 @@ void* amt_GetTownHallHolder(unsigned char* building)
 			return gm_LookupEntityRecordById(*office);
 		}
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\aemter.c", __LINE__, "amt_GetTownHallHolder(): no town hall office", 1);
 	return 0;
 }

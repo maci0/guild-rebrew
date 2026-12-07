@@ -179,7 +179,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					continue;
 				}
 				cells = t->H * t->H;
-				/* align-up zero fill, see docs/codegen-walls.md section 6b */
+				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
 				__asm {
 					mov edi, cand
 					mov ebx, cells
@@ -250,7 +250,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					count2 = n;
 					v0 = count;
 					cells = t->H * t->H;
-					/* align-up copy prelude, see docs/codegen-walls.md section 6b */
+					/* align-up copy prelude, see archived docs/codegen-walls.md section 6b */
 					__asm {
 						mov edi, bestmap
 						mov esi, cand
@@ -320,7 +320,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					r->p00 = 0;
 				}
 				cells = t->H * t->H;
-				/* align-up zero fill, see docs/codegen-walls.md section 6b */
+				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
 				__asm {
 					mov edi, map
 					mov ebx, cells

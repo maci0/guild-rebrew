@@ -38,7 +38,7 @@ int hst_TriggerDueEvent(void)
 
 		len = sizeof(key);
 		p = key;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -63,7 +63,7 @@ int hst_TriggerDueEvent(void)
 
 		len = strlen(hst_EventHistoryFlags);
 		p = key;
-		/* block-copy prelude, see docs/codegen-walls.md section 6b */
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov esi, offset hst_EventHistoryFlags
@@ -88,7 +88,7 @@ int hst_TriggerDueEvent(void)
 
 		len = sizeof(buf);
 		p = buf;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len

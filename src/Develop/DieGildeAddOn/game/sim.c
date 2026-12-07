@@ -798,7 +798,7 @@ void sim_WalkDirectory(char* dir, int arg, void (* visit)(char* path))
 	strcat(path, "*");
 	h = _findfirst(path, &fd);
 	if (h == -1) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\sim.c", __LINE__, "sim_WalkDirectory(): Can't open directory", 1);
 		return;
 	}

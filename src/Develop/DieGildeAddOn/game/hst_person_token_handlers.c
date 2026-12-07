@@ -698,7 +698,7 @@ int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 	n = 0x200;
 	p = buf;
 	/* The original's zero-fill is the 24-byte hand-written block-fill prelude
-	 * (docs/msvc6-c-shapes.md section 11, docs/codegen-walls.md section 6b);
+	 * (archived docs/msvc6-c-shapes.md section 11, archived docs/codegen-walls.md section 6b);
 	 * no msvc6 C spelling emits it.  Reproduced as a block-fill with ordinary
 	 * named operands. */
 	__asm {

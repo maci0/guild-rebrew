@@ -36,7 +36,7 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 
 		len = sizeof(buf);
 		p = buf;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -61,7 +61,7 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 
 		len = sizeof(msg);
 		p = msg;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len

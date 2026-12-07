@@ -120,7 +120,7 @@ int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
  *   - globals addressed through symbols (g_connections, g_download_*,
  *     g_players_synced, ...), not raw integer addresses.  Through raw
  *     addresses msvc6 CSEs and allocates differently
- *     (docs/msvc6-c-shapes.md section 187): the transfer packet's
+ *     (archived docs/msvc6-c-shapes.md section 187): the transfer packet's
  *     store/push order, the payload `lea esi,[eax+ecx]`, the sync-block
  *     read order and several register choices all follow from it;
  *   - the transfer loop reads *transfer_progress for the -1 test, the
@@ -1786,12 +1786,12 @@ void srv_FormatStatDumpBegin(void)
 	char buf[0x400];
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1749, "srv_FormatStatDumpBegin(): enter", 1);
 #endif
 	sprintf(buf, "++++++++++ Begin statistic dump in round %i +++++++++", gm_CurrentYear);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1752, buf, 1);
 #endif
 }
@@ -1821,7 +1821,7 @@ void srv_FormatStatAttributes(char* entity, char* out)
 	unsigned int f;
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1760, "srv_FormatStatAttributes(): enter", 1);
 #endif
 	sprintf(out, "%5.2f\t %5.2f\t %5.2f\t %5.2f\t %5.2f\t %5.2f\t %i\t", *(float*) (entity + 0x10),
@@ -1837,7 +1837,7 @@ void srv_FormatStatAttributes(char* entity, char* out)
 void srv_FormatStatSkills(unsigned char* entity, char* out)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1773, "srv_FormatStatSkills(): enter", 1);
 #endif
 	sprintf(out, "%i\t%i\t%i\t%i\t%i\t", entity[0x80], entity[0x81], entity[0x82], entity[0x83], entity[0x84]);
@@ -1913,12 +1913,12 @@ void srv_FormatStatDumpEnd(void)
 	char buf[0x400];
 
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1782, "srv_FormatStatDumpEnd(): enter", 1);
 #endif
 	sprintf(buf, "++++++++++ End statistic dump in round %i +++++++++", gm_CurrentYear);
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1785, buf, 1);
 #endif
 }
@@ -1929,7 +1929,7 @@ void srv_FormatStatDumpEnd(void)
  * (bytes at +0x8) from the 1,1,2,3,4,4,5,6,7,7,... sequence.
  *
  * RESOLVED (2026-09-10): the zero-fill is the original's hand-written
- * 24-byte block-fill prelude (docs/msvc6-allocator.md Finding 19), never
+ * 24-byte block-fill prelude (archived docs/msvc6-allocator.md Finding 19), never
  * emitted by any msvc6 C spelling.  The count is homed in a volatile
  * [ebp-4] slot under `#pragma optimize("y", off)`, reproducing the target's
  * `mov [ebp-4],0x3f0` / `mov ebx,[ebp-4]` pair, and the fill is a minimal
@@ -2170,7 +2170,7 @@ void srv_InitBuildingTypeTable(void)
 	/*
 	 * TODO: replace this inline-asm fill with proper C once a spelling is
 	 * found; no msvc6 C memset/memcpy form emits the prelude
-	 * (docs/msvc6-allocator.md Finding 19).
+	 * (archived docs/msvc6-allocator.md Finding 19).
 	 */
 	__asm {
 		mov edi, offset g_office_slots
@@ -2359,7 +2359,7 @@ int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_ou
 	found = 0;
 	if (entity == 0 || *(unsigned short*) entity == 0xffff || entity[0x166] == 0) {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 2126, "srv_GetEntityOfficeSlot(): invalid entity", 1);
 #endif
 		return 0;
@@ -2389,7 +2389,7 @@ int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_o
 	found = 0;
 	if (entity == 0 || *(unsigned short*) entity == 0xffff || entity[0x169] == 0) {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 2154, "srv_GetEntityCouncilSlot(): invalid entity", 1);
 #endif
 		return 0;
@@ -2414,7 +2414,7 @@ int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 
 	if (entity == 0 || *(unsigned short*) entity == 0xffff || role == 0 || role >= 30) {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 2176, "amt_GetOfficeAffinity(): invalid entity or role", 1);
 #endif
 		return 0;

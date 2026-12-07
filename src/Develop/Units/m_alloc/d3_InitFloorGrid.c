@@ -12,7 +12,7 @@ static __inline void fill0(char* dst, int size)
 	/*
 	 * TODO: replace this inline-asm fill with proper C once a spelling is
 	 * found; no msvc6 C memset form emits the prelude
-	 * (docs/codegen-walls.md section 6b).
+	 * (archived docs/codegen-walls.md section 6b).
 	 */
 	__asm {
 		mov edi, d

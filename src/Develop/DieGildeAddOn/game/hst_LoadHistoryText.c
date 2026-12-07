@@ -56,7 +56,7 @@ void hst_LoadHistoryText(void)
 	hst_HistoryTextBase = ((Text*)txt_TextBanks)[i].x60;
 	hst_HistoryTextSize = ((Text*)txt_TextBanks)[i].x64;
 	hst_HistoryTextCursor = ((Text*)txt_TextBanks)[i].x60;
-	/* block-fill prelude, see docs/codegen-walls.md section 6b */
+	/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 	__asm {
 		mov edi, offset hst_EventHistoryFlags
 		mov ebx, n

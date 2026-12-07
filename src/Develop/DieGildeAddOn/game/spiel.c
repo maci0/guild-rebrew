@@ -935,7 +935,7 @@ int gm_Open(char* map_id)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x4d3, "gm_Open(): enter", 1);
 	/* 0x10031204 is "gm_Open(): St\344dte" (Latin-1 a-umlaut, byte 0xe4).  The
 	   text sits in a relocation slot, so a wrong string still scores RELOC;
-	   see docs/msvc6-c-shapes.md section 36. */
+	   see archived docs/msvc6-c-shapes.md section 36. */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x4d6, "gm_Open(): St\344dte", 1);
 	src_player_ptr = (unsigned int*) &g_player_record_src;
 	dst_player_ptr = (unsigned int*) &g_player_record_dst;
@@ -1269,7 +1269,7 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
  * `ids[i] != 0` test into the reference's `mov eax,0x92` head.  With the
  * canonical node cleanup declarations, `slots` and `query` have the native
  * [esp+0x10]/[esp+0x14] homes without a dummy query initialization.
- * First-reference order matters; see docs/msvc6-allocator.md "Frame slots".
+ * First-reference order matters; see archived docs/msvc6-allocator.md "Frame slots".
  * The previous body spelled the walks as cursors and sat at 25 linked
  * bytes of ebx/edi role swap. */
 
@@ -1385,7 +1385,7 @@ int gm_GetItemCategory(unsigned short* item)
 		}
 		i++;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetItemCategory(): item not found", 1);
 	return 0;
 }
@@ -1402,7 +1402,7 @@ int gm_FindItemTypeByName(char* name)
 			return i;
 		}
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_FindItemTypeByName(): unknown item", 1);
 	return 0;
 }
@@ -1764,7 +1764,7 @@ void* gm_NextQueryItemMatch(void)
 
 	match = 0;
 	if (g_item_def_table == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_NextQueryItemMatch(): item table not loaded", 1);
 		return 0;
 	}
@@ -1816,7 +1816,7 @@ void* gm_NextQueryItemMatch(void)
 		}
 	}
 	if (g_query_count >= g_query_limit) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_NextQueryItemMatch(): query overflow", 1);
 		return 0;
 	}
@@ -2597,7 +2597,7 @@ char* gm_FindTavernServing(int item)
 			return (char*) gm_ff_Objekt(*(int*) (list[i] + 0x14), 1, 0, 0x116);
 		}
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_FindTavernServing(): no tavern found", 1);
 	return 0;
 }
@@ -3040,7 +3040,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	count = 0x30;
 	s.dest = geb + 0x65;
 	/* The original's fill here is the 24-byte hand-written block-fill prelude
-	 * (docs/msvc6-allocator.md Finding 19); no msvc6 C memset spelling emits
+	 * (archived docs/msvc6-allocator.md Finding 19); no msvc6 C memset spelling emits
 	 * it.  Reproduced as a block-fill with ordinary named operands. */
 #ifdef REBREW_SERVER
 	__asm {
@@ -4240,7 +4240,7 @@ int gm_GetGuildBuildingKind(int guild)
 	case 5:
 		return 0x1a;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetGuildBuildingKind(): kind not found", 1);
 	return 0;
 }
@@ -4251,7 +4251,7 @@ int gm_GetStatBuildingKind(int stat)
 
 	range = gm_MapEntityStatRange(stat);
 	if (range == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetStatBuildingKind(): range not found", 1);
 		return 0;
 	}
@@ -4285,7 +4285,7 @@ int gm_GetStatBuildingKind(int stat)
 	case 16:
 		return 0;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetStatBuildingKind(): kind not found", 1);
 	return 0;
 }
@@ -4322,7 +4322,7 @@ int gm_GetRangeBuildingKind(int range)
 	case 16:
 		return 0;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetRangeBuildingKind(): kind not found", 1);
 	return 0;
 }
@@ -4357,7 +4357,7 @@ int gm_GetItemGuild(int item)
 	if (item >= 0xd && item <= 6) {
 		return 6;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetItemGuild(): guild not found", 1);
 	return 0;
 }
@@ -4369,7 +4369,7 @@ int gm_GetRangeStatId(int range, int level)
 	int d;
 
 	if (range == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetRangeStatId(): range not found", 1);
 		return 0;
 	}
@@ -4408,7 +4408,7 @@ int gm_GetRangeStatId(int range, int level)
 	case 16:
 		return 0;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetRangeStatId(): stat not found", 1);
 	return 0;
 }
@@ -4475,7 +4475,7 @@ int gm_GetKindStatRange(int kind)
 	case 32:
 		return 0xf;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetKindStatRange(): range not found", 1);
 	return 0;
 }
@@ -4678,7 +4678,7 @@ int gm_MapItemPairRange(unsigned int item)
 	case 34:
 		return 0xf;
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_MapItemPairRange(): pair not found", 1);
 	return 0;
 }
@@ -4899,7 +4899,7 @@ int gm_LookupEntityRecordById(int id)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 float gm_GetEntityAge(int slot)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetEntityAge(): enter", 1);
 	return (float) *(unsigned short*) (g_slot_table + 0xa + (slot & 0xffff) * 0x21c);
 }
@@ -4913,7 +4913,7 @@ int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 	int rank;
 	int up;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetOfficeRank(): enter", 1);
 	if (*(int*) (g_slot_table + 4 + slot * 0x21c) == -1 || g_slot_table[8 + slot * 0x21c] == 0) {
 		return 0;
@@ -4944,7 +4944,7 @@ int gm_GetCouncilRank(unsigned short slot, int skip_parent)
 	int rank;
 	int up;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetCouncilRank(): enter", 1);
 	if (*(int*) (g_slot_table + 4 + slot * 0x21c) == -1 || g_slot_table[8 + slot * 0x21c] == 0) {
 		return 0;
@@ -5011,7 +5011,7 @@ int gm_GetBirthday(char* entity, unsigned char* out)
 	unsigned int seed;
 	int age;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetBirthday(): enter", 1);
 	if (entity[8] != 0) {
 		return 0;
@@ -5034,7 +5034,7 @@ int gm_CanMarry(char* a, char* b)
 	int i;
 	int first;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_CanMarry(): enter", 1);
 	age_diff = (unsigned char) b[0x58] - (unsigned char) a[0x58];
 	if (b[8] == 0) {
@@ -5143,7 +5143,7 @@ int gm_CountChildren(char* entity, int* count_out)
 	int count;
 	int i;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_CountChildren(): enter", 1);
 	adult = 0;
 	count = 0;
@@ -5954,7 +5954,7 @@ int gm_AmountToUnits(int amount, unsigned char type)
 {
 	extern int g_spiel_space_fill[16];
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_AmountToUnits(): enter", 1);
 	return (int) ((float) amount / g_spiel_space_fill[*(unsigned short*) &g_entity_slot_table[type * 189] - 61] + 0.5);
 }
@@ -5964,7 +5964,7 @@ int gm_UnitsToAmount(int units, unsigned char type)
 {
 	extern int g_spiel_space_fill[16];
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_UnitsToAmount(): enter", 1);
 	return units * g_spiel_space_fill[*(unsigned short*) &g_entity_slot_table[type * 189] - 61];
 }
@@ -5973,7 +5973,7 @@ int gm_UnitsToAmountById(int units, int id)
 {
 	extern int g_spiel_space_fill[16];
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_UnitsToAmountById(): enter", 1);
 	return units * g_spiel_space_fill[id - 61];
 }
@@ -5982,7 +5982,7 @@ int gm_AmountToUnitsById(int amount, int id)
 {
 	extern int g_spiel_space_fill[16];
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_AmountToUnitsById(): enter", 1);
 	return amount / g_spiel_space_fill[id - 61];
 }
@@ -6013,7 +6013,7 @@ int gm_SumStoreCount(int store)
 	void* entry;
 	int total;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_SumStoreCount(): enter", 1);
 	total = 0;
 	entry = gm_ff_Objekt(store, 1, 4, 9);
@@ -6032,7 +6032,7 @@ float gm_GetManufacturerRating(int item)
 	float sum;
 	int i;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetManufacturerRating(): enter", 1);
 	sum = g_const_0_0;
 	type = (unsigned char*) g_entity_type_table + ((int*) g_minimum_manufacturer)[item] * 0x24d;
@@ -6197,7 +6197,7 @@ float gm_GetHappinessFactor(int slot)
 	unsigned char* e;
 	float v;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetHappinessFactor(): enter", 1);
 	e = g_slot_table + slot * 0x21c;
 	if (e == 0) {
@@ -6223,7 +6223,7 @@ void gm_FormatPrice(int amount, unsigned char type, char* out)
 	int i;
 	char* p;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_FormatPrice(): enter", 1);
 	units = gm_AmountToUnits(abs(amount), type);
 	if (amount < 0) {
@@ -6285,7 +6285,7 @@ int gm_ListBuildingStores(unsigned char* building, void** out)
 	int n;
 	int i;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_ListBuildingStores(): enter", 1);
 	n = 0;
 	slot = (unsigned short*) ((unsigned char*) g_entity_type_table + building[0] * 0x24d + 0x23);
@@ -6525,7 +6525,7 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 	int days;
 
 	if (gm_CompareGameTime(from, to) > 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_DaytimeMinutesBetween(): from is later than to", 1);
 		return 0;
 	}
@@ -6583,7 +6583,7 @@ int gm_GetBuildingStock(char* building, void* stock, int producers)
 	if (store == 0) {
 		store = (char*) gm_ff_Objekt(*(int*) (building + 0x5d), 2, 6, 0, 0x116);
 		if (store == 0) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetBuildingStock(): no store", 1);
 			return 0;
 		}
@@ -6639,7 +6639,7 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 	if (store == 0) {
 		store = (char*) gm_ff_Objekt(*(int*) (building + 0x5d), 2, 6, 0, 0x116);
 		if (store == 0) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetBuildingFoodStock(): no store", 1);
 			return 0;
 		}
@@ -6829,7 +6829,7 @@ int gm_SumTreasury(char* entity)
 	char* r;
 	int sum;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 #if defined(REBREW_SERVER)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_SumTreasury(): enter", 1);
 #endif
@@ -6850,7 +6850,7 @@ int gm_GetSeasonTreasury(char* entity, char season)
 	char* r;
 	int result;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetSeasonTreasury(): enter", 1);
 	result = 0;
 	r = (char*) gm_ff_Objekt(*(int*) (entity + 0x178), 1, result, (int) (unsigned short) g_entity_slot_table[season * 189]);
@@ -6870,7 +6870,7 @@ int gm_SumSlotTreasury(int slot)
 
 	owner = (char*) gm_LookupEntityRecordById(*(int*) (g_slot_table + 4 + slot * 0x21c));
 	if (owner == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 #if defined(REBREW_SERVER)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_SumSlotTreasury(): owner not found", 1);
 #endif
@@ -6914,7 +6914,7 @@ short* gm_ResolveEntityRecord(short* entity)
 {
 	void* dynamic_ent;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_ResolveEntityRecord(): enter", 1);
 	gm_ResolveEntityById(&dynamic_ent, (void**) 0, (void**) &entity, *(int*) (entity + 5));
 	if (entity == (short*) 0) {
@@ -7089,7 +7089,7 @@ int gm_CalcFortuneTax(int fortune, int rate)
 {
 	int tax;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_CalcFortuneTax(): enter", 1);
 	tax = 0;
 	if (fortune > g_const_0_0) {
@@ -7176,7 +7176,7 @@ int gm_GetStoreItemField(char* store, int item)
 
 	entry = (char*) gm_ff_Objekt(*(int*) (store + 0x14), 1, 0, item);
 	if (entry == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetStoreItemField(): entry not found", 1);
 		return 0;
 	}
@@ -7422,7 +7422,7 @@ int gm_GetStoreRoom(char* store, int item, int limit)
 		n++;
 	}
 	if (n >= (unsigned char) store[0x1c]) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetStoreRoom(): index out of range", 1);
 		return 0;
 	}
@@ -7524,7 +7524,7 @@ char* gm_GetGuildHall(int guild)
 {
 	char* hall;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetGuildHall(): enter", 1);
 	hall = 0;
 	switch (guild) {
@@ -7556,7 +7556,7 @@ int gm_GetTypeGuild(int type_index, int* guild)
 {
 	int found;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetTypeGuild(): enter", 1);
 	found = 1;
 	switch ((unsigned char) g_entity_type_table[type_index * 0x24d]) {
@@ -7602,7 +7602,7 @@ int gm_GetWealthRank(int slot, int extra)
 
 	rank = 1;
 	if (slot < 0 || slot >= 0x300) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetWealthRank(): slot out of range", 1);
 		return 0;
 	}
@@ -7628,7 +7628,7 @@ int gm_GetWealthRank(int slot, int extra)
 
 int gm_GetRelationship(int a, int b)
 {
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetRelationship(): enter", 1);
 	if (a == b) {
 		return 0x7f;
@@ -7641,7 +7641,7 @@ int gm_HasNoGuildHouse(char* entity)
 	unsigned char* e;
 	int i;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_HasNoGuildHouse(): enter", 1);
 	if (entity[0x1b1] == 0) {
 		return 0;
@@ -7686,7 +7686,7 @@ int gm_CountHouseUpgradesA(char* house)
 {
 	int n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_CountHouseUpgradesA(): enter", 1);
 	n = 1;
 	if (gm_ff_Objekt(*(int*) (house + 0x5d), 2, 6, 0, 0x27a) != 0) {
@@ -7705,7 +7705,7 @@ int gm_CountHouseUpgradesB(char* house)
 {
 	int n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_CountHouseUpgradesB(): enter", 1);
 	n = 2;
 	if (gm_ff_Objekt(*(int*) (house + 0x5d), 2, 6, 0, 0x274) != 0) {
@@ -7727,7 +7727,7 @@ int gm_CountHouseUpgradesC(char* house)
 {
 	int n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_CountHouseUpgradesC(): enter", 1);
 	n = 1;
 	if (gm_ff_Objekt(*(int*) (house + 0x5d), 2, 6, 0, 0x285)) {
@@ -7743,7 +7743,7 @@ int gm_CountHouseUpgradesD(char* house)
 {
 	int n;
 
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_CountHouseUpgradesD(): enter", 1);
 	n = 4;
 	if (gm_ff_Objekt(*(int*) (house + 0x5d), 2, 6, 0, 0x284)) {

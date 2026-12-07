@@ -18,7 +18,7 @@ int ai_RegisterSocialMethods(char* e)
 
 		len = sizeof(d);
 		p = (char*) &d;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -52,7 +52,7 @@ int ai_RegisterSocialMethods(char* e)
 
 		len = sizeof(d);
 		p = (char*) &d;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -86,7 +86,7 @@ int ai_RegisterSocialMethods(char* e)
 
 		len = sizeof(d);
 		p = (char*) &d;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len
@@ -120,7 +120,7 @@ int ai_RegisterSocialMethods(char* e)
 
 		len = sizeof(d);
 		p = (char*) &d;
-		/* block-fill prelude, see docs/codegen-walls.md section 6b */
+		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov ebx, len

@@ -17,7 +17,7 @@ void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
 
 		len = 0x24;
 		p = (char*) buf;
-		/* block-copy prelude, see docs/codegen-walls.md section 6b */
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov esi, offset gm_DisasterState
@@ -60,7 +60,7 @@ void gm_EnableDisasterState(void)
 
 		len = 0x24;
 		p = (char*) buf;
-		/* block-copy prelude, see docs/codegen-walls.md section 6b */
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov esi, offset gm_DisasterState
@@ -95,7 +95,7 @@ void gm_DisableDisasterState(void)
 
 		len = 0x24;
 		p = (char*) buf;
-		/* block-copy prelude, see docs/codegen-walls.md section 6b */
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
 			mov esi, offset gm_DisasterState
@@ -135,7 +135,7 @@ int gm_DispatchDisasterCommand(unsigned int* msg)
 	case 0x696e6974:
 	case 0x73657420:
 		len = 0x24;
-		/* block-copy prelude, see docs/codegen-walls.md section 6b */
+		/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, offset gm_DisasterState
 			mov esi, msg

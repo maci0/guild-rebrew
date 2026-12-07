@@ -820,43 +820,43 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 		data = buf;
 	}
 	if (vfs_fwrite(data, 4, 1, file) <= 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x00", 1);
 		return 0;
 	}
 	if (vfs_fwrite(data + 4, 4, 1, file) <= 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x04", 1);
 		return 0;
 	}
 	if (vfs_fwrite(data + 8, 1, 1, file) <= 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x08", 1);
 		return 0;
 	}
 	if (vfs_fwrite(data + 9, 1, 1, file) <= 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x09", 1);
 		return 0;
 	}
 	if (vfs_fwrite(data + 0xa, 1, 1, file) <= 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x0a", 1);
 		return 0;
 	}
 	if (vfs_fwrite(data + 0xb, 1, 1, file) <= 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x0b", 1);
 		return 0;
 	}
 	for (i = 0; i < 6; i++) {
 		if (vfs_fwrite(data + 0xc + i * 8, 4, 1, file) <= 0) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save slot id", 1);
 			return 0;
 		}
 		if (vfs_fwrite(data + 0x10 + i * 8, 4, 1, file) <= 0) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save slot value", 1);
 			return 0;
 		}
@@ -957,7 +957,7 @@ unsigned char* ahm_FindAvatar(int key)
 			return g_alchemy_random_table + 4 + i * 0xf4;
 		}
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_FindAvatar(): avatar not found", 1);
 	return 0;
 }
@@ -1003,13 +1003,13 @@ int ahm_fio_LoadAvatars(void* file)
 		return 0;
 	}
 	if (!ls_ReadVfsDataChecked(&count, 4, 1, file)) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_LoadAvatars(): Can't load count", 1);
 		return 0;
 	}
 	if (count != 32) {
 		sprintf(buf, "Inconsisten Avatar count: <Expected: %i> <Found: %i>", 32, count);
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, buf, 1);
 	}
 	for (k = 0; k < 32; k++) {
@@ -1017,12 +1017,12 @@ int ahm_fio_LoadAvatars(void* file)
 	}
 	for (i = 0; i < count; i++) {
 		if (!ls_ReadVfsDataChecked(&key, 4, 1, file)) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_LoadAvatars(): Can't load key", 1);
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&state, 1, 1, file)) {
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_LoadAvatars(): Can't load state", 1);
 			return 0;
 		}
@@ -1039,7 +1039,7 @@ int ahm_fio_LoadAvatars(void* file)
 			fourcc[3] = (char) key;
 			fourcc[4] = 0;
 			sprintf(buf, "Avatar >%s< not found in savegame, initializing to >unused<", fourcc);
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, buf, 1);
 		}
 	}
@@ -1047,7 +1047,7 @@ int ahm_fio_LoadAvatars(void* file)
 		if (g_alchemy_random_table[4 + k * 0xf4 + 0xf2] == 0xff) {
 			sprintf(buf, "Avatar >%s< not found in savegame, initializing to >unused<",
 			    (char*) (g_alchemy_random_table + 4 + k * 0xf4 + 4));
-			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
+			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, buf, 1);
 			g_alchemy_random_table[4 + k * 0xf4 + 0xf2] = 0;
 		}

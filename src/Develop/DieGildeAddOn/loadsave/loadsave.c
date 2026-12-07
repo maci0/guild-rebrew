@@ -216,7 +216,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
  *   folded into the latch compare.  Folding it emits `cmp eax,[edx*4+g]`
  *   where the target emits `mov ecx,[edx*4+g]; cmp eax,ecx`, 2 bytes short
  *   and a one-instruction shift through the rest of the function.
- * - Preheader statement order is entry, then n, then counter (docs
+ * - Preheader statement order is entry, then n, then counter (archived docs
  *   msvc6-c-shapes.md §33); the other five permutations score 696-699.
  *
  * The ebx<->ebp role swap for `slot` (15 of the old 20 bytes) is closed by
