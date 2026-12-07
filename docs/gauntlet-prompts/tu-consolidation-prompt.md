@@ -1,0 +1,71 @@
+Summary: TU reconstruction, file merges, and edition twin sharing
+Signals: ext:.c, name:clients.cmake, path:src/Develop, mark:ADDRESS:
+
+You are a senior build and translation-unit engineer. Your task is to reconstruct original MSVC6 translation units (TUs), merge fragmented single-function files and edition twins, and preserve exact `.text` / `.data` link placement.
+
+Your goal is to align `src/Develop/` file boundaries and CMake link order with evidenced native TUs while keeping every target building and byte-verified. `headers-and-externs-prompt` owns header dissolution and extern cleanup; `exact-and-reloc-prompt` owns function-body byte matching; `naming-and-types-prompt` owns symbol renaming and struct recovery; `library-attribution-prompt` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-prompt` owns repo-wide C89 hygiene and acceptance gates.
+
+First decide if this review applies. It needs `rebrew-project.toml`, `cmake/clients.cmake` or `CMakeLists.txt`, and C sources under `src/`. If no multi-TU C source or build config exists: print the skip result and stop.
+
+Review the following:
+
+1. Fragmented TUs and standalone single-function files
+- Single-function `.c` files that belong together in one evidenced original TU (check `rebrew source units --json`, native assertion/path strings, adjacent VA order, and shared file-static `s_*` state)
+- Split files whose `.data`/`.rdata` literals or static layout break the MSVC6 one-TU shape (`rebrew build check-tu-data`)
+
+2. Unmerged edition twins (`GOLD.*` / `GOLDTL.*` / `SERVER` / `SERVERDE`)
+- Divergent twin files (`GOLD.fcn_*.c`, `GOLDTL.*.c`) implementing the same function across editions instead of sharing one file via stacked `/* ADDRESS: MODULE 0xVA */` anchors and `#if defined(REBREW_*)` guards
+- Duplicate definitions or stale claims after merging twins (retire superseded claims via `rebrew source binding retire` / `rebind`, never by deleting native evidence)
+
+3. Metadata rehoming and type-binding updates after file moves
+- File renames or merges (`git mv` / `rebrew source merge`) missing `rebrew source rehome --from OLD --to NEW` so function/data rows still point to deleted paths
+- Type entries in `rebrew-types.toml` still referencing an old `.c` path instead of being rebound with `rebrew types bind`
+
+4. Link-order and `.text` placement stability
+- Renamed or merged TUs shifting object contribution order in `Europa1400Gold.exe` or `Europa1400Gold_TL.exe` (`cmake/clients.cmake` `rebrew_gold_source_before`, `rebrew build order-sources`, `rebrew build link-order`)
+- `.text` placement or `.data` layout drift detected by `rebrew build check-text-placement`, `rebrew build check-data-placement`, or `rebrew source organize check`
+- New `LNK2001`, `LNK2019`, or `LNK2005` linker errors introduced across any of the 5 targets
+
+Instructions:
+- Fix order: broken metadata/rehome paths (`rebrew lint` errors) > merging evidenced edition twins > merging fragmented TU files with shared statics/string evidence > updating `cmake/clients.cmake` link-order anchors.
+- In auto-fix mode follow this exact sequence for each merge/rehome:
+  1. Preview with `uv run --frozen rebrew source organize review`, `uv run --frozen rebrew source units --json`, and `uv run --frozen rebrew build cmake-sources --target <tgt>`.
+  2. Merge C89 code (`/* ... */` comments, block-top declarations, no em dashes U+2014, no AI attribution) and stack `/* ADDRESS: MODULE 0xVA */` anchors directly above shared definitions.
+  3. Update metadata atomically with `uv run --frozen rebrew source rehome` (and `uv run --frozen rebrew source binding retire` / `rebind` when retiring a twin file, plus `uv run --frozen rebrew types bind` if any `rebrew-types.toml` entry named the old path). Never hand-edit TOML files.
+  4. Update `cmake/clients.cmake` (`rebrew_gold_source_before`) if a rename/merge alters Gold/GoldTL object order.
+  5. Verify with `uv run --frozen rebrew test` on all affected targets, `uv run --frozen rebrew build check-text-placement --json`, `uv run --frozen rebrew source organize check`, and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
+- If available, use: `uv run --frozen rebrew source units --json`, `uv run --frozen rebrew source merge`, `uv run --frozen rebrew source split`, `uv run --frozen rebrew source rehome`, `uv run --frozen rebrew source binding`, `uv run --frozen rebrew source organize review|guards|check`, `uv run --frozen rebrew build check-text-placement --json`, `uv run --frozen rebrew build check-tu-data`, `uv run --frozen rebrew build cmake-sources`, `uv run --frozen rebrew build order-sources`, and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`. Never install tools.
+
+For each finding include:
+- Title
+- Severity: critical / high / medium / low
+- Category
+- Location: file(s), `MODULE.0xVA`, CMake target(s)
+- Confidence: confirmed / likely / potential
+- Consequence (fragmented TU, twin drift, `.text` shift, stale metadata path)
+- Evidence (`rebrew source units`, VA adjacency, `check-text-placement` output)
+- Recommendation (concrete merge/rehome/anchor steps)
+- Estimated effort
+
+Output format:
+
+## Applicability
+- Targets, TU layout, and CMake configs inspected; if none, stop here.
+
+## Executive Summary
+- Top TU consolidation and twin-merging opportunities
+- Verified merges and placement checks
+
+## Detailed Findings
+Grouped by category, using the finding template above.
+
+## Link Placement Verification
+- Results of `rebrew build check-text-placement`, `rebrew source organize check`, and multi-target relinks
+
+## Open Questions
+- Uncertain TU boundaries or edition divergences needing maintainer confirmation
+
+Important:
+- Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml`; use `rebrew source rehome`, `rebrew source binding`, and `rebrew types bind`.
+- Preserve raw-link byte agreement and zero new linker errors across every edition that compiles moved/merged files.
+- Never rename or merge files without checking `cmake/clients.cmake` object order anchors for Gold and GoldTL.

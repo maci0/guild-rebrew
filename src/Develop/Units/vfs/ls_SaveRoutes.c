@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/Unassigned/unassigned.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 unsigned int vfs_fwrite(void*, int, int, void*);

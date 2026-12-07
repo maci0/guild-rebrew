@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d3/d3_object.h"
 
 char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));

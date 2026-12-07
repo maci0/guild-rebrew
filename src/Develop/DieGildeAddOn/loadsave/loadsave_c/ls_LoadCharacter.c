@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/Unassigned/unassigned.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* ch_ActionQueuePool;
 extern int d3_CurrentContextIndex;
 extern int vfs_RootDir;
@@ -31,7 +31,6 @@ extern void d3_SetObjectRotation(void*, void*);
 extern void ch_UpdateHeldObjectAttachment(void*);
 extern void d3_BindEntitySceneObject(void*, void*, int);
 extern char* d3_CreateSceneModelObject(int, void*, void*, char*);
-extern char* gm_ResolveEntityOwnerBuilding(void*);
 extern char SelectTextureSet(void*, void*, unsigned char, char);
 extern int ch_AttachTransport(void*, void*);
 extern void ch_SetVisible(void*, int);
@@ -198,7 +197,7 @@ int ls_LoadCharacter(void* stream)
 							found = 0;
 						}
 						if (found != 0) {
-							e = gm_ResolveEntityOwnerBuilding(u);
+							e = (char*)gm_ResolveEntityOwnerBuilding((short*)u);
 							if (e != 0 && *(int*) (e + 0x54) != 0
 							    && (*(unsigned char*) (e + 2) == 5
 								|| *(unsigned char*) (e + 2) == 6

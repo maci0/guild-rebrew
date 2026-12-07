@@ -582,6 +582,25 @@ extern char init_SceneContextIndices[];
 extern short io_ActiveCursorY;
 extern short io_PolledCursorY;
 extern char str_D_develop_Units_d3_d3_d3d_c[];
+int AttachAnimLoopedToAll(char** name, char** name2, int* a, int* b);
+int CameraFlightEnhanced(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
+int CreateObjectGroupAtDummy(char** name, char** a);
+int* CreateParticle(int* a1);
+int CreateRain(int* arg);
+int DetachAnimFromAll(char** args);
+int GetObjectHandle(int* id);
+int NewCameraFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7);
+int RenameObject(int* a1, int* sourceRef);
+int SelectAllTextureSets(char** args, char* pflag);
+void d3_FillVertexRecordValues(int val, int n, int* out);
+int d3_FindMappedVertex(char *p, int position, int kind, unsigned char value);
+void d3_FreeSlotBufferTables(void);
+void d3_RefreshFloorTexturesIfPresent(int a);
+unsigned char d3_RefreshObjectEffects(int obj, int *pair);
+void d3_ResetObjectAnimationContext(unsigned char *a, int b);
+void d3_SetFloorTextureMode(unsigned char c);
+void d3_SetFloorTextureResolution(unsigned int n);
+void d3_UnpackSurfaceRgb(int wert, unsigned char *ziel_0, unsigned char *ziel_1, unsigned char *ziel_2);
 #endif
 
 #endif

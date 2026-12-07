@@ -16,6 +16,7 @@ extern void ShutdownLogAndErrorHandler(void);
 
 #ifndef REBREW_SERVER
 void ShutdownClientLogAndErrorHandler(void);
+void DumpErrorContext(void);
 #endif
 
 #endif /* ERROR_H */

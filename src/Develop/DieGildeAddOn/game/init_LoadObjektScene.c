@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-#include "Develop/Unassigned/unassigned.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
@@ -17,7 +17,6 @@ extern char init_SceneContextIndices[];
 extern char d3_Universes[];
 extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
-extern float d3_ZeroVec4[];
 extern char s_67d67c[];
 extern char s_6a1c1c[];
 extern char s_6a1c30[];

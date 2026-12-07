@@ -158,6 +158,7 @@ char* sbs_GetNextSample(char* p, char* dst, int n);
 char* sbs_GetNextSet(char* p, char* dst, int n);
 int sbs_IsReady(void);
 int sbs_UpdateSampleSizes(char* lang);
+int msx_FindSampleIndex(int key);
 #endif
 
 #endif

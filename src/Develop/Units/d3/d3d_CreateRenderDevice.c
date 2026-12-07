@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/d3/d3_object.h"
 
 void d3d_ChooseTextureFormats(unsigned int, unsigned int, unsigned int);

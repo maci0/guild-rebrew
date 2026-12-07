@@ -2,7 +2,6 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d3/d3_object.h"
 typedef D2_RADIO_GROUP Group;
 /* SIZE 0x8c */
