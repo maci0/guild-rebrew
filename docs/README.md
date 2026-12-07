@@ -9,10 +9,10 @@
 | Build and verify either server DLL | [English server and gate](build.md#build-the-server) · [German v2.06 server](build.md#build-the-german-server) |
 | Link and compare the clients | [Client comparison builds](../stubs/README.md) |
 | Choose work and see current measurements | [Current work](TODO.md) |
-| Read project rules and completion criteria | [AGENTS.md](../AGENTS.md), [objective](../goal.md) |
+| Read project rules and completion criteria | [AGENTS.md](../AGENTS.md), [objective](../goal.md), [remaining work](remaining-work.md) |
 | Exchange native analysis | [Git and BinSync](collaboration.md) |
 | Choose a CLI command or report a tooling gap | [Rebrew tooling](tooling-upstream.md) |
-| Measure changes and handle caches | [Workflow](workflow-traps.md), [comparison results](measure-traps.md), [verification performance](verify-performance.md) |
+| Measure changes and handle caches | [Workflow](workflow-traps.md), [comparison results](measure-traps.md), [verification performance](verify-performance.md), [behavioral review limits](behavioral-verdicts.md) |
 | Prepare SDKs or regenerate vendor sources | [DirectX](directx-inputs.md), [Platform SDK import libraries](platform-sdk-inputs.md), [Miles 6.1c](../references/mss-6.1c/README.md), [vendoring](vendoring.md) |
 
 <a id="reference-map"></a>
@@ -21,7 +21,7 @@
 
 | Topic | Reference |
 | --- | --- |
-| Source locations and shared definitions | [Source layout](source-layout.md) |
+| Source locations and shared definitions | [Source layout](source-layout.md), [client/server sharing](client-only-sweep.md) |
 | Names and original spellings | [Naming conventions](naming_conventions.md), [name ledger](name-ledger.tsv) |
 | Global storage and placement | [Data ownership](data-ownership.md) |
 | Original toolchains, options, SDKs; compiler and runtime evidence | [Build facts](general-knowledge.md#original-toolchains-and-sdks) |
@@ -29,7 +29,7 @@
 | Linked image layout | [Link layout](msvc6-link-layout.md) |
 | Original and reconstructed assembly | [Assembly audit](assembly-audit.md) |
 | Game systems and formats | [Game reference](game-compendium.md), [community research](community-research.md) |
-| Rebrew design | [Design principles](../PRINCIPLES.md) |
+| Rebrew design | [Design principles](../PRINCIPLES.md), [project principles](project-principles.md) |
 
 <a id="evidence-lookup"></a><a id="keep-it-short"></a>
 
