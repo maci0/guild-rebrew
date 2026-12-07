@@ -76,7 +76,6 @@ static char* fcn_1001f8d0(char* dst, const char* src)
 
 void fcn_1001fe31(int rterrnum)
 {
-    struct rterr_entry* p;
     int i;
     int off;
     char* name;
@@ -84,14 +83,14 @@ void fcn_1001fe31(int rterrnum)
     char buf2[0xa0];
 
     for (i = 0; i < 18; i++)
-        if (rterrnum == ((struct rterr_entry*)0x10033ef0)[i].num)
+        if (rterrnum == g_rterrlist[i].num)
             break;
     off = i * 8;
-    if (rterrnum != *(int*)(0x10033ef0 + off))
+    if (rterrnum != g_rterrlist[i].num)
         return;
     if (__error_mode == 1 || (__error_mode == 0 && __app_type == 1))
     {
-        char** slot = &((char**)0x10033ef4)[off >> 2];
+        char** slot = &g_rterrlist[i].text;
 
         WriteFile(GetStdHandle((DWORD)-12), *slot, fcn_1001bdd0(*slot),
                   (unsigned long*)&rterrnum, NULL);
@@ -110,7 +109,7 @@ void fcn_1001fe31(int rterrnum)
     fcn_1001f8d0(buf2, "Runtime Error!\n\nProgram: ");
     fcn_1001f8e0(buf2, name);
     fcn_1001f8e0(buf2, "\n\n");
-    fcn_1001f8e0(buf2, *(char**)(0x10033ef4 + off));
+    fcn_1001f8e0(buf2, g_rterrlist[i].text);
     fcn_10022107(buf2, "Microsoft Visual C++ Runtime Library", 0x12010);
 }
 

@@ -24,9 +24,7 @@ extern int g_dynasty_name;
 extern char g_dynasty_name_ready;
 extern char g_dynasty_scan_flag;
 extern int g_dynasty_scan_count;
-extern char g_query_flag2;
 extern unsigned char* g_query_filter_base;
-extern unsigned short* gm_QueryCursor;
 extern unsigned short* g_entity_table_end;
 #include "../../game_structs.h"
 
@@ -40,10 +38,7 @@ void* gm_FindNextFilteredEntity(void);
 int gm_CleanupBuildingEntity(unsigned char*);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-
 extern int g_entity_id_counter;
-
-
 
 int amt_ClearEntityLinks(char* entity);
 int compute_size(char*, int);
@@ -65,7 +60,6 @@ char* gm_SearchStruct(void);
 #define SPIEL_EARLY_STAT_DECLARATIONS /* Preserve the original VC6 declaration order. */
 unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...);
 
-
 extern int g_active_player_count;
 extern unsigned char g_current_season;
 
@@ -79,22 +73,16 @@ extern unsigned short g_query_filter_type;
 
 unsigned short gm_GetEntityType(short* entity);
 
-extern unsigned char gm_QueryFilterState;
-
 void* gm_NextEntityQueryMatch(void);
 
 extern int g_query_limit;
 
-
 extern int g_query_limit;
 extern int gm_NextObjectId;
-
 
 char* gm_AllocateObjectSlot(void);
 short* gm_ResolveParentEntity(short*);
 int sprintf(char* buffer, const char* format, ...);
-
-
 
 extern unsigned char* g_query_filter_base;
 
@@ -112,7 +100,6 @@ extern char g_dynasty_scan_flag;
 extern int g_dynasty_scan_count;
 
 extern int g_dynasty_name;
-
 
 void* gm_FindNextFilteredEntity(void);
 
@@ -145,7 +132,6 @@ struct blk14 {
 };
 #pragma pack(pop)
 
-
 void* gm_NextEntityQueryMatch(void);
 
 unsigned short* gm_SetupEntityQuery(unsigned char*);
@@ -157,7 +143,6 @@ char* gm_FindEntityByOwner(int);
 #define DWORD_100358A4(idx) (*(unsigned int*) (((idx) * 0x21c) + ((int) g_slot_table + 4)))
 
 extern int g_query_limit;
-
 
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
@@ -181,14 +166,7 @@ int gm_MapEntityStatRange(int);
 int gm_AddObjekt(int, int, int);
 void gm_KillSpieler(int, int);
 
-
 extern int g_citizen_count;
-extern double g_const_2;
-extern double g_const_0_001;
-extern double g_const_0_2;
-extern float g_const_0_6;
-extern double g_const_8;
-extern double g_const_900;
 int gm_EntityClassCheck(int);
 int gm_IsInRange(int);
 double gm_RandomFloat01(void);
@@ -204,7 +182,6 @@ int sprintf(char*, const char*, ...);
 struct traits5 {
 	unsigned char b[5];
 };
-
 
 extern const float g_const_0_25;
 
@@ -225,35 +202,18 @@ char* gm_FindEntityByOwner(int);
 int gm_GetMsgField(char*, char*);
 int ahm_LookupEntityInTable(int);
 
-
 extern int rand(void);
 
 double gm_RandomFloat01(void);
 extern const float g_const_0_0;
 
-extern char gm_QueryActive;
-
-extern char g_query_flag1;
-
-extern char g_query_flag3;
-
-extern int m_TrackedCapacity;
-
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
-extern int g_alloc_report_groups;
-
-extern void* g_array_ptr;
 
 extern char g_stream_pool[];
 
 extern int vfs_OpenStreamCount;
 
 /* 0x10034678 */
-extern int g_connection_counter;
-
-extern int g_query_count;
-
-extern int g_query_match_count;
 
 extern int g_query_limit;
 
@@ -262,10 +222,6 @@ extern int g_dispatch_table_b[1];
 
 /* 0x101398a0 */
 extern int g_dispatch_table_a[1];
-
-extern unsigned short* gm_QueryCursor;
-
-extern char g_query_flag2;
 
 extern int g_citizen_count;
 
@@ -285,18 +241,8 @@ extern unsigned char* g_query_filter_base;
  * Incomplete [] does not emit; sized arrays broke .text layout. */
 extern unsigned short* g_entity_table_end;
 
-extern int gm_CurrentYear;
-
-extern unsigned short g_current_hour;
-
-extern int g_clock_copy_mid;
-
-extern short g_clock_copy_tail;
-
 /* Indexed as `char g_entity_state_base[]` by cm_ExAllocCharacter.c and
    gm_Open.c; metadata records a 2-byte object at 0x100358a2 (round 925). */
-
-extern int g_entity_ref_table;
 
 /* Indexed as `unsigned char g_entity_type_bytes[]` by sim.c, spiel62.c and
    gm_Open.c; metadata: 1-byte object at 0x10035a04 (round 925). */
@@ -314,11 +260,6 @@ extern int gm_CurrentHumanFamilyCount;
 
 /* Allocates and initializes a game entity structure. Allocates
  * memory via m_AllocTracked and zeroes the initial fields. */
-
-extern int g_some_limit;
-
-
-extern char* g_slot_array;
 
 /* Client-only game-clock helpers (the Gold T&L client's spiel order).  No
  * server function calls them, so /OPT:REF discards them; their absolute
