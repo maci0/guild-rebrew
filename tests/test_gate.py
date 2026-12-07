@@ -121,6 +121,7 @@ def test_gate_entry_point_propagates_failures(
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     shutil.copyfile(GATE, scripts / "gate.sh")
+    (tmp_path / "pyproject.toml").write_text('[project]\nname = "fixture"\n')
     reference = tmp_path / "original/Server/server.dll"
     reference.parent.mkdir(parents=True)
     reference.write_bytes(b"fixture raw image")
@@ -188,6 +189,8 @@ esac""",
         # Recreate equal bytes even on failure, so cmp cannot hide a lost build status.
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
         "docker": "exit 0",
+        # Gate resolves pinned rebrew via `uv run --frozen rebrew`; forward to fake.
+        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" || exit 99\nshift 3\nexec rebrew "$@"',
     }.items():
         command = commands / name
         command.write_text("#!/bin/bash\n" + body + "\n")

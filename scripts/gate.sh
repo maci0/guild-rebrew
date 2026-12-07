@@ -8,6 +8,18 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p .scratch
 
+# Pinned entry point: bare `rebrew` on PATH may be a different version whose
+# CLI rejects options the pinned build accepts (e.g. lint --warnings-as-errors)
+# and whose metadata schema differs. Prefer `uv run --frozen rebrew`; fall
+# back to .venv/bin/rebrew, then to PATH. REBREW_BIN overrides for tests.
+if [ -n "${REBREW_BIN:-}" ]; then
+    rebrew() { "$REBREW_BIN" "$@"; }
+elif command -v uv >/dev/null 2>&1 && [ -f pyproject.toml ]; then
+    rebrew() { uv run --frozen rebrew "$@"; }
+elif [ -x .venv/bin/rebrew ]; then
+    rebrew() { .venv/bin/rebrew "$@"; }
+fi
+
 # `summary.passed` includes EXACT and RELOC rows, including library rows;
 # `library_passed` is that library subset. PROVEN is not a byte match.
 BASELINE=${BASELINE:-316}
