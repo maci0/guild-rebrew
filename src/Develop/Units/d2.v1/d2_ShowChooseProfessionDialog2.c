@@ -106,7 +106,7 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 	int id;
 	char* d;
 	char* s;
-	unsigned char result;
+	int result;
 	char c;
 	int i;
 
