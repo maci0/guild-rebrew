@@ -20,7 +20,7 @@ void d3_SetFogParameters(float, float, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 void d3_DisposeObject(char*);
-char* fcn_0044abb0(void*, char*, unsigned int, unsigned char);
+char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
 char* d3_int_io_LoadFloor(void*, int);
 char* d3_GetNextSceneNode(char*);
 char* d3_DuplicateObject(char*);
@@ -151,7 +151,7 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 		index = 0;
 		if (count > 0) {
 			do {
-				fcn_0044abb0(s, 0, version, 0);
+				rd_object(s, 0, version, 0);
 				if (progress != 0) {
 					progress(0, index, count);
 				}

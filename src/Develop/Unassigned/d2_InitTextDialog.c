@@ -11,7 +11,7 @@ int __cdecl d2_CreateChildWindow(short x, short y, short width, short height, un
 int __cdecl d2_AddElementToWindow(short x, short y, int image, int window);
 void __cdecl io_AppendText(int text);
 /* ADDRESS: GOLD 0x005ba310 */
-void __cdecl fcn_005ba310(int parent, short x, short y, unsigned int index, int text)
+void __cdecl d2_InitTextDialog(int parent, short x, short y, unsigned int index, int text)
 {
     int *p;
 
