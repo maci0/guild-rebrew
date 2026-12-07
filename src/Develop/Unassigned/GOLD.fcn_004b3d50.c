@@ -8,7 +8,7 @@ int d2_LoadForm(int, int, char *);
 void d2_CenterTopLevelWindows(int);
 int d2_SetForm(int, int);
 void io_AppendText(int);
-int fcn_005de7a2(char *, char *, ...);
+int sprintf(char *, char *, ...);
 int d3snd_PlaySoundEffect(int, int, char *, int);
 int main_RunFrameLoop(int (*)(int, int), int);
 void d2_FreeWindowSlot(int);
@@ -35,7 +35,7 @@ int __cdecl d2_RunMissionAssignmentDialog(int param_1, int param_2)
     io_AppendText(0x7d);
     io_AppendText((int)&g_6024c4);
     io_AppendText(0x7e);
-    fcn_005de7a2(buffer, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int *)(spec + 0xc));
+    sprintf(buffer, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int *)(spec + 0xc));
     sound = d3snd_PlaySoundEffect(-7, 0, buffer, -1);
     loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, param_2);
     while (loop != 0)

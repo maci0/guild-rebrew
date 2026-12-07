@@ -1,6 +1,6 @@
 void fcn_00441db0(int);
-void fcn_00441ea0(int);
-void fcn_00441860(int);
+void d3_InitFloorGeometryBuffers(int);
+void d3_RebuildFloorLightMask(int);
 
 /* ADDRESS: GOLD 0x00446dc0 */
 void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag)
@@ -12,8 +12,8 @@ void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag)
 		fcn_00441db0(obj);
 		cur = *(unsigned char *)(obj + 0x1c71);
 		*(unsigned char *)(obj + 0x1c71) = ((cur & ~0xf) | (tag & 0xf));
-		fcn_00441ea0(obj);
+		d3_InitFloorGeometryBuffers(obj);
 		if (flag)
-			fcn_00441860(obj);
+			d3_RebuildFloorLightMask(obj);
 	}
 }

@@ -33,7 +33,7 @@ extern const float g_5eb908, g_5eb8f8;
 extern const double g_5eb7d0, g_5eb8d8, g_5eb8a8, g_5eb8f0;
 extern const double g_5eb8e8, g_5eb8e0, g_5eb830;
 extern Emitter * fcn_00455820(int, const char *, Flags, float, int, void (*)(void));
-extern int fcn_005de784(void);
+extern int rand(void);
 extern void d3_UpdateBloodParticles(void);
 
 /* ADDRESS: GOLDTL 0x0040fb80 */
@@ -59,8 +59,8 @@ Emitter * CreateParticle(int *arg)
         emitter->items[i].x10 = emitter->items[i].x38;
         emitter->items[i].x14 = emitter->items[i].x3c.word;
         emitter->items[i].x18 = emitter->items[i].x40;
-        emitter->items[i].x00 = fcn_005de784() * g_5eb8f8 * g_5eb7d0 - g_5eb8d8;
-        emitter->items[i].x04 = g_5eb8d8 - (fcn_005de784() * g_5eb8f8 + g_5eb8a8) * g_5eb7d0;
+        emitter->items[i].x00 = rand() * g_5eb8f8 * g_5eb7d0 - g_5eb8d8;
+        emitter->items[i].x04 = g_5eb8d8 - (rand() * g_5eb8f8 + g_5eb8a8) * g_5eb7d0;
         emitter->items[i].x08 = g_5eb8f0 - emitter->items[i].x04;
         alpha = emitter->items[i].x3c.value * g_5eb8e8 - g_5eb8e0;
         emitter->items[i].x4f = (unsigned char)(g_5eb830 > alpha ? g_5eb830 : alpha);

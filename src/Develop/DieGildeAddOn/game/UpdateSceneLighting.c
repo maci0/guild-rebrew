@@ -6,7 +6,7 @@ char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*
 char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
 char d3_FreeObjectLightNodes(char*, void*);
 void d3_UpdateObjectLighting(char*);
-void fcn_00441860(int);
+void d3_RebuildFloorLightMask(int);
 #else
 void d3_UpdateFloorLighting(int);
 #endif
@@ -33,7 +33,7 @@ update_terrain:
 #endif
     if (d3_CurrentFloor != 0) {
 #if defined(REBREW_GOLD)
-        fcn_00441860(d3_CurrentFloor);
+        d3_RebuildFloorLightMask(d3_CurrentFloor);
 #else
         d3_UpdateFloorLighting(d3_CurrentFloor);
 #endif

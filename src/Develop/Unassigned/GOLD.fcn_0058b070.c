@@ -33,7 +33,7 @@ int d2_SetForm(int form, int index);
 void io_AppendText(const char *text);
 Player *d3_GetSceneById(int id);
 int d2_AddElementToWindow(short x, short y, int image, int window);
-int fcn_005de7a2(char *out, const char *format, ...);
+int sprintf(char *out, const char *format, ...);
 void d2_ShowTxt(short x, short y, const char *text, int window);
 char *strcat(char *dest, const char *src);
 
@@ -55,7 +55,7 @@ void __cdecl d2_ShowScenePlayerList(void)
         if (player != 0) {
             index = d2_AddElementToWindow(5, y, player->icon + 0x59a, g_6ed938);
             label = player->flag == 0 ? g_143a614 : g_143a63c;
-            fcn_005de7a2(text, g_62aab4, label, player->first, player->second);
+            sprintf(text, g_62aab4, label, player->first, player->second);
             if (player->suffix != 0)
                 strcat(text, g_144abf4);
             d2_ShowTxt(((Element*) d2_Controls)[index].x + 10, y, text, g_6ed938);

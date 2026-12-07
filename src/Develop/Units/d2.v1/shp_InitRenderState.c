@@ -16,7 +16,7 @@ extern unsigned short g_f8a11c;
 extern unsigned int g_f8a640;
 extern const char g_5fed80[];
 int shp_BuildLightTable(signed char bias);
-int fcn_005de7a2(char *buffer, const char *format, ...);
+int sprintf(char *buffer, const char *format, ...);
 #endif
 
 /* ADDRESS: GOLDTL 0x00477520 */
@@ -44,7 +44,7 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
     g_f8a11c = mask;
     wideMask = g_f8a11c;
     g_f8a640 = (wideMask << 16) | wideMask;
-    fcn_005de7a2(message, g_5fed80, (int)wideMask, redShift, greenShift, blueShift);
+    sprintf(message, g_5fed80, (int)wideMask, redShift, greenShift, blueShift);
 #elif defined(REBREW_GOLDDE)
     shp_ShapeBlendMode = blendMode;
     *(int*) 0x71b914 = 1;

@@ -67,7 +67,7 @@ extern void *g_6ed988;
 extern void *g_6ed994;
 extern void *g_6ed998;
 extern void *g_6ed99c;
-int fcn_005ded3f(void *file);
+int fclose(void *file);
 #endif
 
 /* Shuts the resource system down: drops the animation tracks, every entry of
@@ -133,7 +133,7 @@ void vfs_ShutdownResources(void)
         g_6ed960 = 0;
     }
     if (g_6ed988 != 0) {
-        fcn_005ded3f(g_6ed988);
+        fclose(g_6ed988);
     }
     d2_CurrentFontBank = 0;
     g_6ed988 = 0;

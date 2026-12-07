@@ -2009,19 +2009,6 @@ int cm_MarkAndReturn(int cmd, char* result)
 	return 0;
 }
 
-#ifdef REBREW_GOLD
-extern int nt_NetSyncFlags;
-
-int fcn_004c6a60(char* cmd, char* result)
-{
-	nt_NetSyncFlags |= (unsigned char) cmd[0x10];
-	if (result != 0) {
-		*result = 1;
-	}
-	return 0;
-}
-#endif
-
 /*
  * Ghidra decompilation reference:
  * /+ WARNING: Unknown calling convention -- yet parameter storage is locked * / * / * [rebrew] FUNCTION: EXACT

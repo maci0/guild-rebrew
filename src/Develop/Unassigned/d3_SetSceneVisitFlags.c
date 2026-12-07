@@ -4,7 +4,7 @@ extern int g_63349c;
 extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 
-void fcn_005de7a2(char *buf, const char *fmt, ...);
+int sprintf(char *buf, const char *fmt, ...);
 void d3_ReleaseFloorGeometryBuffers(int p);
 void d3_VisitSceneNodes(int scene, int a, int b, int cb);
 void d3_FreeObjectInflatedBanks(char* object);
@@ -13,7 +13,7 @@ char d3_SetSceneVisitFlags(int param_1)
 {
     char buf[256];
 
-    fcn_005de7a2(buf, "du %i %s (%i df: %i) -> %i", d3_CurrentTick, d3_ActiveScene, g_633444, g_63349c, param_1);
+    sprintf(buf, "du %i %s (%i df: %i) -> %i", d3_CurrentTick, d3_ActiveScene, g_633444, g_63349c, param_1);
     if ((param_1 & 2) != 0 && d3_CurrentFloor != 0)
     {
         d3_ReleaseFloorGeometryBuffers(d3_CurrentFloor);

@@ -22,7 +22,7 @@ typedef struct {
 } EntityInstance;
 extern EntityInstance *g_889f74;
 
-void fcn_005df860(void *, const void *, unsigned int);
+void *memcpy(void *, const void *, unsigned int);
 int gm_CalcEntityTaxSlots(unsigned short, int *, int);
 void cm_StepCommandQueue(void);
 void gm_ApplyFaithLaw(void);
@@ -44,11 +44,11 @@ void gm_AdvanceRoundCounters(int flag)
     unsigned int type;
     EntityType *prototype;
 
-    fcn_005df860(g_91b580, g_91b584, 0x40);
-    fcn_005df860(g_91b5c4, g_91b5c8, 0x40);
-    fcn_005df860(g_91b608, g_91b60c, 0x40);
-    fcn_005df860(g_91b64c, g_91b650, 0x40);
-    fcn_005df860(g_91b690, g_91b694, 0x40);
+    memcpy(g_91b580, g_91b584, 0x40);
+    memcpy(g_91b5c4, g_91b5c8, 0x40);
+    memcpy(g_91b608, g_91b60c, 0x40);
+    memcpy(g_91b64c, g_91b650, 0x40);
+    memcpy(g_91b690, g_91b694, 0x40);
     g_91b5c0 = 0;
     g_91b604 = 0;
     g_91b648 = 0;

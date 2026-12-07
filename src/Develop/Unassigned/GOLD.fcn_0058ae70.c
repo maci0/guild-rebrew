@@ -36,7 +36,7 @@ extern SceneEntry *d3_GetSceneById(int);
 extern int d2_SetForm(int, int);
 extern void io_AppendText(const char *);
 extern int d2_AddElementToWindow(short, short, int, int);
-extern int fcn_005de7a2(char *, const char *, ...);
+extern int sprintf(char *, const char *, ...);
 extern int d2_ShowTxt(int, int, const char *, int);
 
 /* ADDRESS: GOLD 0x0058ae70 */
@@ -60,7 +60,7 @@ void __cdecl d2_ShowSceneSelectionInfo(void)
     x = ((WindowElement*) d2_Controls)[element].width + 15;
 
     value = g_6f5e30 == 0 ? g_143a614 : g_143a63c;
-    fcn_005de7a2(text, g_62359c, value, g_6f5e32, g_6f5e42);
+    sprintf(text, g_62359c, value, g_6f5e32, g_6f5e42);
     element = d2_ShowTxt(x, 10, text, g_6ed938);
     y = 10;
     lineHeight = ((WindowElement*) d2_Controls)[element].height + 2;
@@ -71,9 +71,9 @@ void __cdecl d2_ShowSceneSelectionInfo(void)
     else
         value = g_143a680[g_6f5e2b];
 
-    fcn_005de7a2(text, g_62aaac, g_144abe0, value);
+    sprintf(text, g_62aaac, g_144abe0, value);
     d2_ShowTxt(x, y, text, g_6ed938);
-    fcn_005de7a2(text, g_62aaac, g_144abe4, g_143b3d8[g_6f5e31]);
+    sprintf(text, g_62aaac, g_144abe4, g_143b3d8[g_6f5e31]);
     y += lineHeight;
     d2_ShowTxt(x, y, text, g_6ed938);
 }
