@@ -11,8 +11,8 @@ extern float g_5ebb94;
 extern float g_5ebb98;
 extern float g_5ebb9c;
 extern double g_5eb838;
-extern void __cdecl d3_NormalizeVector(float *);
-extern int __cdecl CompareVector3WithinTolerance(float *, float *, float);
+extern void d3_NormalizeVector(float *);
+extern int CompareVector3WithinTolerance(float *, float *, float);
 extern double __cdecl acos(double);
 /* ADDRESS: GOLD 0x004539e0 */
 float __cdecl d3_SignedPlanarAngle(float *a, float *b)

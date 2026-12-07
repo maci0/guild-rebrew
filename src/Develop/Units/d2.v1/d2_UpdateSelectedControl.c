@@ -55,7 +55,7 @@ extern int d2_CreateElement(short a, short b, int c);
 extern int d2_UpdateSelectedControlDrag(void);
 extern void d2_SetFieldTextId(int a, int b);
 extern void d2_SetMouseTooltip(void *p);
-extern int d2_GetValueStep(void *p);
+extern int d2_GetValueStep(char *p);
 extern void io_ClearInputButtonFlags(int a);
 extern int d2_MeasureTextWidth(void *p, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"

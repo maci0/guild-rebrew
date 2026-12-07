@@ -32,7 +32,7 @@ extern int lb_RequestLeaveLobby(void);
 extern int cm_SendSyncStamp0x5f(void*);
 extern int cm_SendUpdateSceneEntry(void*);
 extern int gm_GetRangeStatId(int, int);
-extern int io_FormatTextBuffer(char*, int);
+extern void io_FormatTextBuffer(char*, int, ...);
 extern int d2_ShowModalMessageBox(char*, int);
 extern int cm_StepCommandQueue(void);
 extern int main_RunFrameLoop(void*, int);

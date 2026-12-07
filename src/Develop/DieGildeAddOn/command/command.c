@@ -78,7 +78,7 @@ int ahm_ResetEntityState(char*);
 
 
 extern int gm_QueryEntitySum(int, unsigned char);
-extern void LogMessageInternal(char*, int, char*, int);
+extern void LogMessageInternal(char*, unsigned int, char*, int);
 
 
 
@@ -2759,8 +2759,8 @@ LAB_1000e0e7:
 	extern int gm_NextEntityId;
 	extern short gm_LocalPlayerSlot;
 	extern char cm_LastObjectId[];
-	extern int io_FormatTextBuffer();
-	extern void d2_ShowStatusBanner();
+	extern void io_FormatTextBuffer(char*, int, ...);
+	extern void d2_ShowStatusBanner(char*);
 	extern int sb_PlayVoice();
 
 	short* source_dynamic_entity;

@@ -8,7 +8,7 @@ extern int gm_RandomMod(int range);
 extern void cm_RequestCopyEntityData(int a, int b, int c, int d);
 extern int gm_CalcPersonWealth(unsigned short v);
 extern void cm_RequestTransferCurrencyNoKill(int a, int b, char c, int d);
-extern void io_FormatTextBuffer(char* buf, int a, int b, int c);
+extern void io_FormatTextBuffer(char* buf, int a, ...);
 extern void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/game_data.h"

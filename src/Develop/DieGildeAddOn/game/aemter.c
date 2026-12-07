@@ -54,7 +54,7 @@ int amt_GetRoleTemplate(int role, OFFICE_ROLE_TEMPLATE* out);
 int amt_GetRankLimits(int role, OFFICE_RANK_LIMITS* out);
 
 #if defined(REBREW_SERVER)
-extern void LogMessageInternal(const char* module, int line, const char* text, int type);
+extern void LogMessageInternal(const char* module, unsigned int line, const char* text, int type);
 extern char* g_entity_type_table;
 unsigned char* gm_StartFilteredEntitySearch(int a, int b, int kind);
 int amt_GetSlotByRole(int role, OFFICE_SLOT* out);
