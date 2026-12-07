@@ -38,7 +38,7 @@ and `cm_Ex*` conventions.
 ## Network and persistence
 
 The listen socket is nonblocking TCP. `FIONBIO` is `0x8004667e` and the listen
-backlog is 5, both in `srv_Init` in `server.c`. UDP discovery is
+backlog is 5, both in `srv_CreateListenSocket` in `server.c`. UDP discovery is
 sent to `255.255.255.255` by `SendBroadcastPacket` in
 `src/Develop/Units/net/broadcast.c`. Announcements use `timeGetTime` and
 sync uses `GetTickCount`. The lobby loop sleeps 30 ms (`Sleep(0x1e)`). Host

@@ -1,6 +1,6 @@
 """Bind German v2.06 twins (GOLDDE client, SERVERDE server) to the shared English definitions.
 
-usage: uv run python scripts/de_bind_twins.py [client|server] [--apply]
+usage: uv run --frozen python scripts/de_bind_twins.py [client|server] [--apply]
 
 For every EN->DE pair in the mode's maps (docs/de/) whose English row (GOLDTL or SERVER)
 has a C definition (status EXACT, RELOC, NEAR_MATCHING or SIZE_MISMATCH) and whose German
