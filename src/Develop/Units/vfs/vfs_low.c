@@ -157,6 +157,21 @@ int vfs_ReadDword(void* a, void* b)
 	return vfs_ReadData(b, 4, 1, a);
 }
 
+/* GOLD writes the value; GOLDTL reads it. No GOLDDE binding. */
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x004011f0 */
+void fcn_004011f0(void* a, int x)
+{
+	vfs_fwrite(&x, 1, 1, a);
+}
+#else
+/* ADDRESS: GOLDTL 0x004011f0 */
+int fcn_004011f0(void* a, void* x)
+{
+	return vfs_ReadData(x, 4, 1, a);
+}
+#endif
+
 /* ADDRESS: GOLDDE 0x00401210 */
 /* ADDRESS: GOLD 0x00401210 */
 /* ADDRESS: GOLDTL 0x00401230 */
