@@ -3861,8 +3861,10 @@ name = "txt_TextBankBuffers"
 kind = "GLOBAL"
 type = "int[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:31:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T09:35:53+00:00"
+storage_kind = "alias"
+backing = "txt_TextBanks"
 
 ["GOLD.0x01432028".verification]
 status = "DISPLACED"
@@ -7841,8 +7843,10 @@ name = "txt_TextBankBuffers"
 kind = "GLOBAL"
 type = "int[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:31:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T09:35:59+00:00"
+storage_kind = "alias"
+backing = "txt_TextBanks"
 
 ["GOLDTL.0x0149d188".verification]
 status = "DISPLACED"
@@ -27485,7 +27489,8 @@ size = 14848
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-26T00:11:10+00:00"
+updated_at = "2026-12-07T09:35:59+00:00"
+storage_kind = "object"
 
 ["GOLD.0x01431fc0"]
 type = "char[14848]"
@@ -27494,7 +27499,8 @@ size = 14848
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-26T00:11:12+00:00"
+updated_at = "2026-12-07T09:36:08+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0068bfb8"]
 type = "int"
@@ -30019,6 +30025,10 @@ kind = "GLOBAL"
 name = "txt_TextBankBuffers"
 type = "int[]"
 section = ".data"
+storage_kind = "alias"
+backing = "txt_TextBanks"
+updated_by = "data"
+updated_at = "2026-12-07T09:36:35+00:00"
 
 ["GOLDDE.0x006612c8"]
 kind = "GLOBAL"
@@ -106553,3 +106563,14 @@ file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
 note = "Three 50-byte wind gust sample names (Boehe_Leicht_s, Boehe_Mittel_s, Boehe_Stark_s) indexed by d3snd_UpdateRainSoundTier; followed by the wind probability/volume/interval rows."
 updated_by = "data"
 updated_at = "2026-12-07T01:00:48+00:00"
+
+["GOLDDE.0x01442080"]
+storage_kind = "object"
+type = "char[14848]"
+name = "txt_TextBanks"
+size = 14848
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-07T09:36:58+00:00"
+kind = "GLOBAL"
+note = "Native txt_FindTextBank GOLDDE 0x4275d9 mov esi,0x1442080; stride 0x74 to 0x1445a80 (0x3a00). Buffers view at +0x68. Data-review lane6."
