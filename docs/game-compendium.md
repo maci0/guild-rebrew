@@ -13,14 +13,18 @@ The [naming guide](naming_conventions.md) owns module prefixes.
 
 ## Server flow
 
-`Init` (0x10009320) starts `ServerMainThread` (0x100093a0). The thread accepts
-clients, processes commands, sends queues, handles timeouts and advances
-simulation. When a thread exists, `Exit` (0x10009350) sets the shutdown flag
-and waits for it to clear before terminating the thread and closing its handle.
-All three are in `src/Develop/DieGildeAddOnServer/server.c`.
+`Init` starts `ServerMainThread` via `CreateThread` (the German server uses
+`_beginthread`). The thread accepts clients, processes commands, sends queues,
+handles timeouts and advances simulation. When a thread exists, `Exit` sets
+the shutdown flag and waits for it to clear before terminating the thread and
+closing its handle; the German server skips the terminate/close. All three are
+in `src/Develop/DieGildeAddOnServer/server.c`, gated on `REBREW_SERVER` (which
+the German target also defines). The English exports are `Init` at
+`0x10009320` and `Exit` at `0x10009350` (`rebrew-project.toml`); the file
+carries `SERVERDE` anchors for the German rows, not the English ones.
 
-`lb_ExLobbyServerCommand` (0x10014db0) reads the integer at `msg + 0x10`.
-See `src/Develop/DieGildeAddOn/command/lobbycommands.c`.
+`lb_ExLobbyServerCommand` reads the integer at `msg + 0x10` (logging it as an
+unsigned byte). See `src/Develop/DieGildeAddOn/command/lobbycommands.c`.
 
 | Value | Call |
 | --- | --- |
@@ -38,11 +42,14 @@ and `cm_Ex*` conventions.
 ## Network and persistence
 
 The listen socket is nonblocking TCP. `FIONBIO` is `0x8004667e` and the listen
-backlog is 5, both in `srv_Init` in `server.c`. UDP discovery is
-sent to `255.255.255.255` by `SendBroadcastPacket` in
-`src/Develop/Units/net/broadcast.c`. Announcements use `timeGetTime` and
-sync uses `GetTickCount`. The lobby loop sleeps 30 ms (`Sleep(0x1e)`). Host
-selection uses player flag `0x400`, not connection order.
+backlog is 5, both in `srv_CreateListenSocket(port)` in `server.c` (`srv_Init`
+calls it with `srv_ListenPort`). UDP discovery is sent to `255.255.255.255`
+(`htonl(0xFFFFFFFF)`) by `SendBroadcastPacket(port, buf)` in
+`src/Develop/Units/net/broadcast.c`, fixed 0x6a-byte packets. Announcements
+use `timeGetTime` and sync uses `GetTickCount`. The English lobby/transfer
+loops sleep 30 ms (`Sleep(0x1e)` via `SRV_LOOP_SLEEP_MS`); the German server
+sleeps 15 ms and, in the transfer loops, only every 16th pass. Host selection
+scans player slots for flag `0x400`, in slot order.
 
 The server reads `Config/Port` (default `0x1d6b`) and `General/GamePath` from
 `game.ini` beside the host executable. `ServerMainThread` builds that path
@@ -50,9 +57,15 @@ with `GetModuleFileNameA(0, module_path, 0x104)`. Community networkfix settings
 belong to that separate plugin. Its fixes for partial delivery and would-block
 handling must not alter a faithful reconstruction.
 
-`ls_LoadSavegameHeader` at `0x10012470` calls `ls_ReadVfsDataChecked` at
-`0x10012440`. Both are in `src/Develop/DieGildeAddOn/loadsave/loadsave.c`.
-The client definitions have different addresses. Logging and allocation labels are native witnesses. Game-guide
+`ls_LoadSavegameHeader` calls `ls_ReadVfsDataChecked` throughout. Both are in
+`src/Develop/DieGildeAddOn/loadsave/loadsave.c` under stacked anchors:
+`ls_ReadVfsDataChecked` is `SERVER 0x10012440` (also GOLDTL/GOLD/GOLDDE/
+SERVERDE rows on the same definition); `ls_LoadSavegameHeader` itself has no
+`SERVER` anchor (only `SERVERDE 0x100111a0`, `GOLDTL 0x00521eb0`,
+`GOLDDE 0x0050b180`), and under `REBREW_SERVER` it allocates its preview
+buffer with the literal `"ls:tmp"` label instead of the client label. The
+client (non-server) build converts the buffer to `ls_SavePreviewPixels`.
+Logging and allocation labels are native witnesses. Game-guide
 behavior still needs separate confirmation.
 
 ## Assets and research links

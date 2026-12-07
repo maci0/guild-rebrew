@@ -6,8 +6,11 @@ VC6's `VC98\Lib`. The English server is the exception: it links VC6's.
 [Evidence](general-knowledge.md#import-libraries) · [Original toolchains](general-knowledge.md#original-toolchains-and-sdks)
 
 These are Microsoft files. Supply them locally under `references/vs2003-psdk/lib/`
-(ignored by git); they are not release assets. The German server link (`server_de_dll`) uses them when
-`references/vs2003-psdk/lib/kernel32.lib` exists and keeps VC6's otherwise; no other target selects them yet.
+(ignored by git); they are not release assets. Only the German server link (`server_de_dll`, in
+`cmake/server.cmake`) selects them, when `references/vs2003-psdk/lib/kernel32.lib` exists (a
+`BEFORE` link-directory override); without the local copies it keeps VC6's. No other target selects
+them yet, even though the hints match both T&L clients and Gold — those links still resolve the
+import libraries through the toolchain image.
 
 ## Local files
 

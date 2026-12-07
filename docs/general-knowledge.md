@@ -123,7 +123,7 @@ Established by matching, not recorded by the binaries:
 Match reference bytes, native calls, fields and literals before sharing a body.
 Equal names, or a score of 100, do not establish equal layouts or providers.
 Gold uses DirectInput 7 and GoldTL uses DirectInput 8. The observed interface
-prefixes in `src/client_input.h` share an ABI. The factories and versions differ.
+prefixes in `src/Develop/DieGildeAddOn/game/client_input.h` share an ABI. The factories and versions differ.
 
 Client data can be absent from the server despite adjacent shared code. Library
 bands can contain different code generators. Neither adjacency nor a constant
