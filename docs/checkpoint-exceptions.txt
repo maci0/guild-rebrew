@@ -1,2 +1,34 @@
 # Reviewed exceptions for rebrew metadata checkpoint, one per line:
 # MODULE 0xVA reason
+
+# Baseline findings reproduced with Rebrew 6.116.0 and Wibo.
+GOLD 0x00438f60 Inherited at 3f5c02b58: d3_ProjectObjectVertices stores STUB and measures STUB size 620 on both trees
+GOLD 0x0043b600 Inherited at 3f5c02b58: d3_FlushRenderQueues stores STUB and measures NEAR_MATCHING size 100 on both trees
+GOLD 0x0045d870 Inherited at 3f5c02b58: d3_AddSkyLayer stores STUB and measures STUB size 218 on both trees
+GOLD 0x0045f640 Inherited at 3f5c02b58: d3_ShutdownSurfaceCache stores STUB and measures STUB size 124 on both trees
+GOLD 0x00479cf0 Inherited at 3f5c02b58: shp_BuildLightTable stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLD 0x004c9280 Inherited at 3f5c02b58: cm_ExAllocCutscene stores STUB and measures STUB size 190 on both trees
+GOLD 0x004cf9c0 Inherited at 3f5c02b58: d2_UpdateCombatUnitHud stores STUB and measures STUB size 586 on both trees
+GOLD 0x005519d0 Inherited at 3f5c02b58: gm_SimulatePoliticians stores STUB and measures STUB size 1001 on both trees
+GOLD 0x00564780 Inherited at 3f5c02b58: he_RunFireEvent stores STUB and measures STUB size 896 on both trees
+GOLD 0x00564c50 Inherited at 3f5c02b58: he_RunHausbrand stores STUB and measures STUB size 2304 on both trees
+GOLD 0x00582e00 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1449 on both trees
+GOLD 0x005a7b30 Inherited at 3f5c02b58: d2_UpdateWindowDrag stores STUB and measures STUB size 473 on both trees
+GOLDDE 0x0044bbc0 Inherited at 3f5c02b58: d3_SetupLeftEdgeStep stores STUB and measures STUB size 294 on both trees
+GOLDDE 0x00450350 Inherited at 3f5c02b58: d3sm_Rebuild stores STUB and measures STUB size 1136 on both trees
+GOLDDE 0x004b7600 Inherited at 3f5c02b58: cm_ExAllocCutscene stores STUB and measures STUB size 190 on both trees
+GOLDDE 0x004da4f0 Inherited at 3f5c02b58: ahm_CalcRecipeScore stores STUB and measures NEAR_MATCHING size 173 on both trees
+GOLDDE 0x0050b180 Inherited at 3f5c02b58: ls_LoadSavegameHeader stores RELOC and measures NEAR_MATCHING on both trees
+GOLDDE 0x00536a10 Inherited at 3f5c02b58: he_RunEvent053 stores STUB and measures STUB size 447 on both trees
+GOLDDE 0x00551700 Inherited at 3f5c02b58: he_RunUeberfall stores STUB and measures STUB size 2188 on both trees
+GOLDDE 0x00571100 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1395 on both trees
+GOLDDE 0x005c7e60 Inherited at 3f5c02b58: d2_OpenPokerDialog stores STUB and measures STUB size 359 on both trees
+GOLDTL 0x00449630 Inherited at 3f5c02b58: d3_HandleDebugObjectInput stores STUB and measures STUB size 1131 on both trees
+GOLDTL 0x00456400 Inherited at 3f5c02b58: d3_SetupLeftEdgeStep stores STUB and measures STUB size 294 on both trees
+GOLDTL 0x0045b290 Inherited at 3f5c02b58: d3sm_Rebuild stores STUB and measures STUB size 1136 on both trees
+GOLDTL 0x004c9e20 Inherited at 3f5c02b58: cm_ExAllocCutscene stores STUB and measures STUB size 190 on both trees
+GOLDTL 0x005505b0 Inherited at 3f5c02b58: he_RunEvent053 stores STUB and measures STUB size 447 on both trees
+GOLDTL 0x00559aa0 Inherited at 3f5c02b58: gm_SimulatePoliticians stores STUB and measures STUB size 1001 on both trees
+GOLDTL 0x0056b700 Inherited at 3f5c02b58: he_RunUeberfall stores STUB and measures STUB size 2188 on both trees
+GOLDTL 0x0058b440 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1395 on both trees
+GOLDTL 0x005af140 Inherited at 3f5c02b58: d2_RunKerkerZelleMenu stores STUB and measures STUB size 418 on both trees
