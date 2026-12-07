@@ -1,11 +1,11 @@
 Summary: eliminate fcn_/unk_ names and recover types and globals
 Signals: ext:.c, ext:.h, path:src/Develop, mark:fcn_
 
-You are a senior reverse-engineering and C type-recovery specialist. Your task is to eliminate placeholder names (`fcn_*`, `unk_*`, `g_*`), recover struct/enum/global definitions, and keep `rebrew-data.toml` and `rebrew-types.toml` accurate.
+You are a senior reverse-engineering and C type-recovery specialist. Your task is to eliminate placeholder names (`fcn_*`, `unk_*`, `g_*`), recover struct/enum/global definitions, and keep `rebrew-types.toml` accurate.
 
-Your goal is to replace opaque placeholder identifiers with evidenced, convention-compliant names and typed declarations while keeping every target compiling byte-identically. `headers-and-externs-prompt` owns dissolving catch-all headers and cleaning up redundant externs; `exact-and-reloc-prompt` owns closing function byte-match diffs; `tu-consolidation-prompt` owns merging `.c` files and edition twins; `library-attribution-prompt` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-prompt` owns repo-wide C89 hygiene and acceptance gates.
+Your goal is to replace opaque placeholder identifiers with evidenced, convention-compliant names and typed declarations while keeping every target compiling byte-identically. `headers-and-externs-review` owns dissolving catch-all headers and cleaning up redundant externs; `exact-and-reloc-review` owns closing function byte-match diffs; `tu-consolidation-review` owns merging `.c` files and edition twins; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
 
-First decide if this review applies. It needs `rebrew-project.toml`, `docs/naming_conventions.md`, and C sources/metadata under `src/`. If no reversed C sources or metadata stores exist: print the skip result and stop.
+First decide if this review applies. It needs `rebrew-project.toml`, `docs/naming_conventions.md`, and C sources/metadata under `src/`. If no reversed C sources or metadata stores exist: print the skip result and stop. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
 
 Review the following:
 
@@ -16,7 +16,6 @@ Review the following:
 2. Raw data-address casts and placeholder globals (`unk_*`, `g_*`, `ADDR_*`)
 - Raw `(T *)0xVA` casts in C bodies where a verified global exists or can be resolved (`rebrew source symbolize --dry-run`, `rebrew data resolve ADDRESS --width N --json`)
 - Globals still using `unk_*` or `g_*` placeholders instead of attested German/English names (`lpGebaeudePROT`, `lpObjekteINST`) or `<module>_CamelCase` / `s_*` statics
-- Missing or misclassified `storage_kind` (`object`, `alias`, `literal`, `span`, `import`) or missing `--backing` / `--link-symbol` in `rebrew-data.toml` (`rebrew data list --json`, `rebrew data status`)
 
 3. Unrecovered or drifted struct/type layouts
 - Raw pointer arithmetic (`*(int *)((char *)p + 0x1c)`) where field offsets and widths are evidenced across callers (`rebrew types recover`, `rebrew types apply --dry-run`)
