@@ -60,7 +60,6 @@ char* gm_SearchStruct(void);
 unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...);
 
 extern int g_active_player_count;
-extern unsigned char g_current_season;
 
 void* gm_FindNextFilteredEntity(void);
 void* gm_NextEntityQueryMatch(void);
@@ -76,14 +75,12 @@ void* gm_NextEntityQueryMatch(void);
 
 extern int g_query_limit;
 
-extern int g_query_limit;
 extern int gm_NextObjectId;
 
 char* gm_AllocateObjectSlot(void);
 short* gm_ResolveParentEntity(short*);
 int sprintf(char* buffer, const char* format, ...);
 
-extern unsigned char* g_query_filter_base;
 
 extern unsigned char g_filter_extra5;
 
@@ -94,11 +91,7 @@ extern short g_query_filter_extra2;
 extern short g_query_filter_extra3;
 
 extern unsigned char g_query_filter_extra4;
-extern char g_dynasty_name_ready;
-extern char g_dynasty_scan_flag;
-extern int g_dynasty_scan_count;
 
-extern int g_dynasty_name;
 
 void* gm_FindNextFilteredEntity(void);
 
@@ -120,7 +113,6 @@ int gv_AllocGraveyardField(char* geb);
 void gv_SpawnEntities(char* geb, int param);
 void gm_SetBuildingWorkerLimits(unsigned char* geb);
 void gm_AllocBuildingDefaults(unsigned char* geb);
-extern int gm_NextObjectId;
 
 #pragma pack(push, 1)
 struct blk14 {
@@ -141,7 +133,6 @@ char* gm_FindEntityByOwner(int);
 #define BYTE_100358A2(idx) (*(unsigned char*) (((idx) * 0x21c) + ((int) g_slot_table + 2)))
 #define DWORD_100358A4(idx) (*(unsigned int*) (((idx) * 0x21c) + ((int) g_slot_table + 4)))
 
-extern int g_query_limit;
 
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
@@ -153,7 +144,6 @@ int gm_LookupEntityRecordById(int);
 
 int sprintf(char* buffer, const char* format, ...);
 
-extern unsigned short* g_entity_table_end;
 
 int gm_LookupEntityRecordById(int);
 #if defined(REBREW_SERVER)
@@ -165,7 +155,6 @@ int gm_MapEntityStatRange(int);
 int gm_AddObjekt(int, int, int);
 void gm_KillSpieler(int, int);
 
-extern int g_citizen_count;
 int gm_EntityClassCheck(int);
 int gm_IsInRange(int);
 double gm_RandomFloat01(void);
@@ -211,7 +200,6 @@ extern const float g_const_0_0;
 
 /* 0x10034678 */
 
-extern int g_query_limit;
 
 /* 0x10030b9c */
 extern int g_dispatch_table_b[1];
@@ -219,23 +207,15 @@ extern int g_dispatch_table_b[1];
 /* 0x101398a0 */
 extern int g_dispatch_table_a[1];
 
-extern int g_citizen_count;
 
-extern unsigned char g_current_season;
 
-extern int g_dynasty_name;
 
-extern char g_dynasty_name_ready;
 
-extern char g_dynasty_scan_flag;
 
-extern int g_dynasty_scan_count;
 
-extern unsigned char* g_query_filter_base;
 
 /* Round-558: same-size majority types that still emit BSS commons.
  * Incomplete [] does not emit; sized arrays broke .text layout. */
-extern unsigned short* g_entity_table_end;
 
 /* Indexed as `char g_entity_state_base[]` by cm_ExAllocCharacter.c and
    gm_Open.c; metadata records a 2-byte object at 0x100358a2 (round 925). */
@@ -243,11 +223,9 @@ extern unsigned short* g_entity_table_end;
 /* Indexed as `unsigned char g_entity_type_bytes[]` by sim.c, spiel62.c and
    gm_Open.c; metadata: 1-byte object at 0x10035a04 (round 925). */
 
-extern int g_next_family_index;
 
 /* 0x1003542c */
 
-extern int gm_CurrentHumanFamilyCount;
 
 /* Named, in the reference's order: as a literal, the SpID format swaps two
  * stack loads in this function (3681/3689).  The spiel.c path stays a raw

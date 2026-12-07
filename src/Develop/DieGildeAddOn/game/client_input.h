@@ -42,15 +42,10 @@ struct INPUT_DEVICE { INPUT_DEVICE_VTABLE* vtbl; };
 struct INPUT_SYSTEM { INPUT_SYSTEM_VTABLE* vtbl; };
 
 extern HWND io_InputHwnd;
-extern HWND io_InputHwnd;
-extern HANDLE io_MouseEventHandle;
 extern HANDLE io_MouseEventHandle;
 
 extern INPUT_DEVICE* io_MouseDevice;
-extern INPUT_DEVICE* io_MouseDevice;
 extern INPUT_DEVICE* io_KeyboardDevice;
-extern INPUT_DEVICE* io_KeyboardDevice;
-extern INPUT_SYSTEM* io_DirectInput;
 extern INPUT_SYSTEM* io_DirectInput;
 
 int io_AcquireKeyboard(int acquire);

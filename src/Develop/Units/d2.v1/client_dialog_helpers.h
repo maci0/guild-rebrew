@@ -95,11 +95,7 @@ extern int gm_GameTimeSliceDword;
 
 /* Unit type table, indexed by the type byte of an entity record and
  * walked with a 0x24d stride. GOLDTL.ai_PrepareBuildSite.c. */
-#if defined(REBREW_GOLD)
 extern unsigned char* lpGebaeudePROT;
-#else
-extern unsigned char* lpGebaeudePROT;
-#endif
 
 /* Entity record array walked with a 0xa9 stride (0xa900 bytes total).
  * GOLDTL.ai_StartWohnsitzKaufen.c and row 0x00498670. */
