@@ -19,7 +19,7 @@ prefix is attested. A `fio_` infix identifies module file I/O, as in
 | `ch_`, `ai_`, `he_`, `cut_` | Characters, AI, events, cutscenes |
 | `d2_`, `d3_`, `txt_`, `lc_`, `rd_` | UI, renderer, text, location, records |
 | `sv_`, `io_`, `init_`, `main_`, `nt_`, `ob_`, `gs_`, `am_` | Client state, I/O, startup, main loop, network, objects, court, method registry |
-| `evt_`, `ecmd_`, `hst_`, `msx_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX audio, sample banks, D3 sound |
+| `evt_`, `ecmd_`, `hst_`, `msx_`, `sb_`, `sbs_`, `d3snd_` | Event scripts, event commands, script host, MSX audio, sample banks, D3 sound |
 
 Asset/config prefixes are not automatically function prefixes.
 

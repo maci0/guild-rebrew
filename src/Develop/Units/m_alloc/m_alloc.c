@@ -433,7 +433,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* count_total increment 230.  CFLAGS sweep (/O2, /Ox, /G5, /G6, /Ob2, with and */
 /* without /Oy-) is flat at 230. */
 
-/* byte match.  Residual against the target's 249 instructions: 131 aligned */
+/* Residual against the target's 249 instructions: 131 aligned */
 /* identical, 42 instructions blocked by the zero register (the target's */
 /* `xor ebx,ebx` plus its `cmp reg,ebx` and `mov [..],bl` users, mutually */
 /* exclusive with the inlined strcpy per the bisection above), 31 by the */

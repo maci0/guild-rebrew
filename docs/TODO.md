@@ -29,9 +29,10 @@ and stale generated instruction files.
    `g_6a42f8`/`g_6a42fc` before allocating storage. Establish complete extents and
    backing objects, then relink and check placement, imports, data and the whole
    file. Gold calls the shared `ai_ComputeActionScore` through the
-generated placeholder in `stubs/gold/symbol_stubs.c` (`int ai_ComputeActionScore(void)`);
-   the shared interface in `client_method_registry.h` takes five arguments
-   and returns `int`. Give Gold a binding for the shared body
+generated placeholder in `stubs/gold/symbol_stubs.c`
+(`int __cdecl ai_ComputeActionScore(void)`); the shared interface in
+`client_method_registry.h` takes five arguments and returns `int`. Give Gold a
+binding for the shared body
    (`ai_ComputeActionScore.c`, anchored for GOLDTL/GOLDDE only) or a
    Gold-specific twin, then retire the placeholder. [Data ownership](data-ownership.md)
    The law table has two distinct linked placeholders in both clients: a
