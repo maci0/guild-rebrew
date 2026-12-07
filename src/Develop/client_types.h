@@ -246,13 +246,6 @@ typedef struct {
 } D2_ITEM_BUTTON;
 
 
-
-
-
-
-
-
-
 /* g_778da0, g_7796e0 */
 typedef struct {
 	int x0;
@@ -284,15 +277,6 @@ typedef struct {
 	int h;
 	int x8;
 } D2_ACTION_POPUP_SLOT;
-
-
-
-
-
-
-
-
-
 
 
 /* g_7e2ac0 */

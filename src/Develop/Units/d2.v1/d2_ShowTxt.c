@@ -68,8 +68,6 @@ typedef D2_CONTROL_TL D2_TEXT_ENTRY;
 #define D2E_bild_offset value_088
 
 
-
-
 typedef int D2_TEXT_COORD;
 
 #include "Develop/client_types.h"
