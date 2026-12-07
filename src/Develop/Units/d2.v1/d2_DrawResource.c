@@ -18,7 +18,7 @@ typedef struct {
     int y;
 } DrawPosition;
 
-extern Rec *g_6ed918;
+extern char *d2_FileObjTable;
 extern int g_6ed91c;
 extern signed char g_6ed934;
 
@@ -72,23 +72,23 @@ DrawResourceResult d2_DrawResource(
     data = 0;
     if (idx <= g_6ed91c) {
         base = -1;
-        if ((g_6ed918[idx].type == 5 || g_6ed918[idx].type == 8) &&
-            g_6ed918[idx].x30 == 0) {
-            if (g_6ed918[g_6ed918[idx].link].data == 0) {
+        if ((((Rec*) d2_FileObjTable)[idx].type == 5 || ((Rec*) d2_FileObjTable)[idx].type == 8) &&
+            ((Rec*) d2_FileObjTable)[idx].x30 == 0) {
+            if (((Rec*) d2_FileObjTable)[((Rec*) d2_FileObjTable)[idx].link].data == 0) {
                 data = d2_GetResourceData(idx);
             }
             base = idx;
-            idx = g_6ed918[idx].link;
-        } else if (g_6ed918[idx].data == 0) {
+            idx = ((Rec*) d2_FileObjTable)[idx].link;
+        } else if (((Rec*) d2_FileObjTable)[idx].data == 0) {
             data = d2_GetResourceData(idx);
         }
-        if (g_6ed918[idx].flags & 2) {
+        if (((Rec*) d2_FileObjTable)[idx].flags & 2) {
             idx += g_6ed934;
         }
         if (data == 0) {
-            data = g_6ed918[idx].data;
+            data = ((Rec*) d2_FileObjTable)[idx].data;
         }
-        type = (base == -1) ? g_6ed918[idx].type : g_6ed918[base].type;
+        type = (base == -1) ? ((Rec*) d2_FileObjTable)[idx].type : ((Rec*) d2_FileObjTable)[base].type;
         if (d2_LockSurface((char *)surface)) {
             switch (type) {
             case 1:
@@ -107,7 +107,7 @@ DrawResourceResult d2_DrawResource(
                 }
                 break;
             }
-            d2_AddDirtyRect((short)pos.x, (short)pos.y, g_6ed918[idx].width, g_6ed918[idx].height);
+            d2_AddDirtyRect((short)pos.x, (short)pos.y, ((Rec*) d2_FileObjTable)[idx].width, ((Rec*) d2_FileObjTable)[idx].height);
             d3_UnlockSurfaceHandle((void *)surface);
         }
     }

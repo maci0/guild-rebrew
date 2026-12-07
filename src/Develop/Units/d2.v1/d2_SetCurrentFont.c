@@ -1,7 +1,7 @@
 int __cdecl d2_GetResourceData(int index);
 
-extern char *g_6ed918;
-extern int g_6ed948;
+extern char *d2_FileObjTable;
+extern char *d2_CurrentFontBank;
 extern int g_5fe718;
 extern int g_5fe73c;
 extern int g_5fe724;
@@ -13,13 +13,13 @@ int __cdecl d2_SetCurrentFont(int index)
     int rec;
     int slot;
 
-    if (*(int *)(g_6ed918 + index * 0x54 + 0x3c) != 7) {
+    if (*(int *)(d2_FileObjTable + index * 0x54 + 0x3c) != 7) {
         return 0;
     }
 
     rec = d2_GetResourceData(index);
     slot = g_5fe73c;
-    g_6ed948 = rec;
+    d2_CurrentFontBank = (char*) rec;
     g_5fe718 = index;
     g_f8f084 = (unsigned short)*(unsigned short *)((char *)rec + 0x2e);
 

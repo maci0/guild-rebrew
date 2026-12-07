@@ -2,7 +2,7 @@ extern int g_5fed5c;
 extern int g_5fed60;
 extern int g_6f045c;
 extern int g_6f0458;
-extern char *g_6ed9a0;
+extern void *d2_DirtyRects;
 /* ADDRESS: GOLD 0x00468fa0 */
 void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char *obj)
 {
@@ -37,7 +37,7 @@ void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char *obj)
 		h = 1;
 	}
 	i = 0;
-	while (*(int *) (g_6ed9a0 + i * 0x14 + 8) != 0) {
+	while (*(int *) ((char*) d2_DirtyRects + i * 0x14 + 8) != 0) {
 		if (i >= 0x300) {
 			return;
 		}
@@ -46,9 +46,9 @@ void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char *obj)
 	if (i >= 0x300) {
 		return;
 	}
-	*(int *) (g_6ed9a0 + i * 0x14) = x;
-	*(int *) (g_6ed9a0 + i * 0x14 + 4) = y;
-	*(int *) (g_6ed9a0 + i * 0x14 + 0xc) = w;
-	*(int *) (g_6ed9a0 + i * 0x14 + 0x10) = h;
-	*(int *) (g_6ed9a0 + i * 0x14 + 8) = (int) obj;
+	*(int *) ((char*) d2_DirtyRects + i * 0x14) = x;
+	*(int *) ((char*) d2_DirtyRects + i * 0x14 + 4) = y;
+	*(int *) ((char*) d2_DirtyRects + i * 0x14 + 0xc) = w;
+	*(int *) ((char*) d2_DirtyRects + i * 0x14 + 0x10) = h;
+	*(int *) ((char*) d2_DirtyRects + i * 0x14 + 8) = (int) obj;
 }

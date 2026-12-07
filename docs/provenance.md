@@ -38605,3 +38605,5 @@ Kept the canonical 1.0 and 0.5 globals in the arson and trial penalty code. Gold
 The incoming Gold baptism and ransom implementations now use the existing slot-table allocation instead of declaring competing array types. Preserved the byte view for baptism and the typed entity view for ransom. Both routines verified as RELOC in Gold, GoldTL and German. Decision owner is the repository maintainer.
 
 Consolidated eight incoming Gold control users on main's d2_Controls pointer. Kept each local struct or byte view and its original offsets. All eight Gold routines verified as RELOC. Decision owner is the repository maintainer.
+
+Rebound incoming resource drawing, font selection, dirty rectangles and display reset to main's named storage declarations. These four routines verified as RELOC in every edition that binds them. Decision owner is the repository maintainer.
