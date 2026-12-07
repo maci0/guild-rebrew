@@ -26732,10 +26732,11 @@ updated_at = "2026-12-04T15:20:34+00:00"
 ["GOLD.0x00f8f120"]
 kind = "GLOBAL"
 name = "d2_Windows"
-type = "Win_1015f40[0x60]"
+type = "GOLD_GUI_WINDOW[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:34+00:00"
+updated_at = "2026-12-07T11:01:35+00:00"
+note = "GOLD d2_Windows: gold_window.h GOLD_GUI_WINDOW (0x3c4) under REBREW_GOLD; TL Win_1015f40[0x60] (0x3cc) is TL-only view at GOLDTL 0x1015f40. No storage/owner claimed."
 
 ["GOLD.0x0062c418"]
 kind = "GLOBAL"
