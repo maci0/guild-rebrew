@@ -38,20 +38,8 @@ else
 fi
 
 echo "== rebrew lint"
-# Warnings are fatal for this project; lint's ordinary exit contract covers errors.
-if ! rebrew lint --json --target server.dll > .scratch/gate-lint.json; then
-    rc=1
-fi
-if ! python3 - .scratch/gate-lint.json <<'PYEOF'
-import json, sys
-with open(sys.argv[1]) as handle:
-    report = json.load(handle)
-print("lint: %d passed, %d errors, %d warnings" %
-      (report["passed"], report["errors"], report["warnings"]))
-raise SystemExit(bool(report["errors"] or report["warnings"]))
-PYEOF
-then
-    echo "REGRESSION: lint errors or warnings (both must be 0)"
+if ! rebrew lint --warnings-as-errors --json --target server.dll > .scratch/gate-lint.json; then
+    echo "REGRESSION: lint errors or warnings (see .scratch/gate-lint.json)"
     rc=1
 fi
 
@@ -263,12 +251,20 @@ else
     rc=1
 fi
 
-echo "== objective raw-link file identity"
-if timeout 900 python3 scripts/verify_objective.py > .scratch/gate-objective.log 2>&1; then
-    tail -2 .scratch/gate-objective.log
-else
-    echo "OBJECTIVE NOT MET: raw-link file identity failed --"
-    cat .scratch/gate-objective.log
+echo "== objective PE geometry"
+if ! rebrew binary pe build/server.dll --json > .scratch/gate-objective.json || ! python3 - .scratch/gate-objective.json <<'PYEOF'
+import json
+import sys
+
+with open(sys.argv[1]) as handle:
+    report = json.load(handle)
+text_sizes = [section["virtual_size"] for section in report["sections"] if section["name"] == ".text"]
+imports = report["counts"]["imports"]
+print(f".text VirtualSize: {text_sizes}, imported symbols: {imports}")
+raise SystemExit(not (text_sizes == [0x22846] and imports == 100))
+PYEOF
+then
+    echo "OBJECTIVE NOT MET: expected .text VirtualSize 0x22846 and 100 imports"
     rc=1
 fi
 

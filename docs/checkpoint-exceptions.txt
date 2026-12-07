@@ -1,0 +1,2 @@
+# Reviewed exceptions for rebrew metadata checkpoint, one per line:
+# MODULE 0xVA reason

@@ -34,10 +34,9 @@ with the same archive or build database. See the [wrapper verification rules](.a
 
 ## Choose Existing Tools Before Writing Scripts
 
-Start with `rebrew --help`, the relevant command group's `--help`, and the
-matching skill. Use the commands below before implementing another inventory,
-PE/COFF parser, relocation comparison, metadata writer or layout verifier.
-For commands and public APIs, read
+Start with `rebrew --help`, group `--help`, and the matching skill. Before
+implementing an inventory, PE/COFF parser, relocation comparison, metadata
+writer, or layout verifier, use the commands below and the public APIs in
 `.agents/skills/rebrew-workflow/references/tool-selection.md`.
 
 - Consume existing CLI `--json` results. Never scrape terminal tables or maintain a second coverage/metadata store.
@@ -50,13 +49,15 @@ For commands and public APIs, read
   storage extents and `rebrew source symbolize` for relocation-backed naming.
   Use `rebrew metadata split-functions --dry-run` to plan TOML drop-ins and
   `rebrew library headers FILE --dry-run` to review generated library inventories.
+- Gate stored verdicts with `rebrew metadata checkpoint --base REV` and fail
+  on lint warnings with `rebrew lint --warnings-as-errors`.
 - A binary-specific experiment may live in ignored scratch with its inputs,
   command and result. Keep target VAs and acceptance criteria in the project;
   do not turn the experiment into another permanent CLI or generated store.
-- When a repeated operation is a reusable missing capability, implement it in
-  upstream Rebrew with tests and migrate its callers when that work is within
-  the task's scope. Remove the local duplicate; update the packaged template
-  or skill when discovery failed. Publishing still needs user authorization.
+- If in scope, add missing reusable recurring operations to upstream Rebrew
+  with tests, migrate callers, and remove the local duplicate. Update the
+  packaged template or skill when discovery fails. Publishing still needs
+  user authorization.
 
 ## CLI Tools
 
@@ -399,6 +400,9 @@ below are project-specific and survive that refresh.
 
 ## Local setup
 
+Use released Rebrew/Recoverage packages in the pinned project environment.
+Editable checkouts require explicit tooling-development opt-in.
+
 From the checkout root, run `uv run --frozen rebrew`. GoldTL is default.
 Select `server.dll` or `Europa1400Gold.exe` explicitly for those builds.
 The compiler uses `unshare`; GoldTL resources invoke Docker directly.
@@ -422,13 +426,12 @@ Commit and push each finished batch, merge, move or fix immediately. Gate
 errors and warnings on all targets, and no stored status falls. Push ungated
 work to `wip/`.
 
-Check every checkpoint commit with
-`uv run --frozen python scripts/checkpoint_check.py` (`--base REV`, default
-`HEAD`). It fails on a status that fell or lost its binding since the base, a
-status above what `rebrew verify --no-promote` measures on all five targets
-(linked EXACT recorded by `scripts/gate.sh` counts as EXACT), and a STUB whose
-compiled size equals the target size. Reviewed exceptions go in
-`scripts/checkpoint_exceptions.txt`, one `MODULE 0xVA reason` per line.
+Check each checkpoint with
+`uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt`.
+The base defaults to `HEAD`. The gate checks stored verdicts, lost bindings,
+and target-sized STUBs across all five targets. Linked EXACT requires current
+image and compile evidence. Record exceptions as `MODULE 0xVA reason`.
+Use `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 
 ## Brevity
 
