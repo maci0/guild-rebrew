@@ -15,7 +15,7 @@ struct ALLOC_CHAR_RECORD {
 #include "Develop/Units/net/net.h"
 extern int gm_NextEntityId;
 extern int cm_LastEntityId;
-extern int(__stdcall* imp_timeGetTime)(void);
+extern unsigned int (__stdcall *imp_timeGetTime)(void);
 
 void srv_SeedRandom(int);
 int cm_ResolveSpecialEntityId(unsigned char*, int);

@@ -101,7 +101,7 @@ int gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern char str_BLACK[6];
 extern int d2_DialogCloseRequested;
-extern int (__stdcall *imp_timeGetTime)(void);
+extern unsigned int (__stdcall *imp_timeGetTime)(void);
 extern int main_LoopFlags;
 void* d2_StartScreenFade(int, int, int, int, int, int, int);
 int main_RunFrameLoop(int, int);
@@ -214,7 +214,7 @@ void msx_FadeMasterVolumeIfTrackActive(float, int);
 #define TURN_TRACE_NAME 0x5ff6c8
 #define TURN_WINDOW_STRIDE 0x3c4
 #define TURN_SUMMARY_BYTES 0x210
-#define imp_timeGetTime (*(int (__stdcall **)(void))0x5eb284)
+#define imp_timeGetTime (*(unsigned int (__stdcall **)(void))0x5eb284)
 #define ADDR_10161B4 0xf8f384
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define main_LoopFlags (*(int*)0x760638)
@@ -299,7 +299,7 @@ void gm_BeginPlayerTurn(void)
 	gm_FindRichestEntity(&pos.out, &i);
 	i = 0;
 	tm.stamp = pos.clock.a;
-	tm.now = (*(int (__stdcall **) (void)) &imp_timeGetTime) ();
+	tm.now = (*(unsigned int (__stdcall **) (void)) &imp_timeGetTime) ();
 	wait = cm_RequestSysMessage(0, &tm);
 	while (cm_GetCommandStatus(wait) == 0) {
 		cm_StepCommandQueue();

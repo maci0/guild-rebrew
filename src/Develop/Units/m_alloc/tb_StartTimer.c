@@ -2,12 +2,11 @@
 typedef unsigned int (__stdcall* g_662324_f)(void*, unsigned int);
 typedef unsigned int (__stdcall* g_662320_f)(unsigned int);
 typedef int (__stdcall* g_66231c_f)(unsigned int, unsigned int, void*, unsigned long, unsigned int);
-typedef unsigned int (__stdcall* g_662318_f)(void);
 extern unsigned int tb_TimeCaps[2];
 extern g_662324_f imp_timeGetDevCaps;
 extern g_662320_f imp_timeBeginPeriod;
 extern g_66231c_f imp_timeSetEvent;
-extern g_662318_f imp_timeGetTime;
+extern unsigned int (__stdcall *imp_timeGetTime)(void);
 
 
 void srand(unsigned int);
