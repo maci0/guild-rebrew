@@ -204,7 +204,7 @@ int ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *out1, Cmd
 		if (ones > cap) {
 			return 0;
 		}
-		flags = (unsigned int) gm_GameTime & 0x80000007u;
+		flags = (unsigned int) gm_GameTime.a & 0x80000007u;
 		if ((int) flags < 0) {
 			flags = (flags - 1 | 0xfffffff8u) + 1;
 		}
