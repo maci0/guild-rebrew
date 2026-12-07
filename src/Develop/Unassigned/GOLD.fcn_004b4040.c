@@ -1,7 +1,7 @@
 extern unsigned char g_6248a4;
 extern int g_14673a0;
 extern int g_f8a668;
-extern unsigned char g_1468410;
+extern char io_LastKeyScancode;
 extern int g_6f22a0;
 extern int g_5fe710;
 extern signed char g_624588;
@@ -60,7 +60,7 @@ int __cdecl fcn_004b4040(void)
     iVar8 = main_RunFrameLoop(fcn_004b4040, g_760638);
     while (iVar8 != 0) {
         d2_UpdateRadioGroup(iVar7);
-        if (((g_14673a0 != 0) || (g_1468410 == 1)) || (g_f8a668 == 1)) {
+        if (((g_14673a0 != 0) || (io_LastKeyScancode == 1)) || (g_f8a668 == 1)) {
             iVar9 = 0xff;
             g_6f22a0 = 1;
         }

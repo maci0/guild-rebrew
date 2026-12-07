@@ -1,7 +1,7 @@
 extern int g_63349c;
 extern int g_633444;
 extern int g_5fb5b0;
-extern int g_63343c;
+extern int d3_CurrentTick;
 extern int g_633738;
 extern int g_633df8;
 
@@ -15,7 +15,7 @@ char __cdecl fcn_0043deb0(int flags)
     char buf[256];
 
     fcn_005de7a2(buf, "iu %i %s (%i df: %i) -> %i",
-                 g_63343c, g_5fb5b0, g_633444, g_63349c, flags);
+                 d3_CurrentTick, g_5fb5b0, g_633444, g_63349c, flags);
 
     if ((flags & 2) != 0 && g_633738 != 0)
         fcn_00441ea0(g_633738);

@@ -15,7 +15,7 @@ typedef struct {
 extern Control *g_f8f080;
 extern char *g_1441500[];
 extern int g_14673a0;
-extern char g_1468410;
+extern char io_LastKeyScancode;
 extern int g_6f22a0;
 
 extern int __cdecl d2_LoadForm(int, int, char *);
@@ -59,7 +59,7 @@ void __cdecl fcn_005d8060(void)
     } while (i < 9);
 
     while (main_RunFrameLoop(fcn_005d8060, 0x677c7) != 0) {
-        if (g_14673a0 != 0 || g_1468410 == 1) {
+        if (g_14673a0 != 0 || io_LastKeyScancode == 1) {
             g_6f22a0 = 1;
             i = 0;
             do {

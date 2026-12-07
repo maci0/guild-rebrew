@@ -3,7 +3,7 @@ typedef struct EntityIdRecord {
     char rest[0x218];
 } EntityIdRecord;
 
-extern EntityIdRecord g_770b84[];
+extern char gm_EntityIdField[];
 extern unsigned short g_6f25b8;
 extern unsigned int g_6f231c;
 extern int g_6f22e4, g_633444, g_144089c, g_14408cc, g_144a17c;
@@ -58,7 +58,7 @@ void __cdecl fcn_005a5d10(char *record, char *universe)
             abduct = RegisterStatusText(g_62c1c4, g_144089c, 0x16);
             ransom = RegisterStatusText(g_62c1b0, g_14408cc, 0x16);
         }
-        if (entity && g_770b84[g_6f25b8].id == *(int *)(entity + 4) &&
+        if (entity && ((EntityIdRecord *)gm_EntityIdField)[g_6f25b8].id == *(int *)(entity + 4) &&
             (unsigned char)entity[0x1b1] > 0) {
             rescue = RegisterStatusText(g_62c19c, g_144a17c, 0x16);
         }

@@ -38597,3 +38597,5 @@ Updated the dependency and wheel URL at the maintainer's request. The regenerate
 ## 2026-12-07: retain named client data operands during consolidation
 
 Kept the typed alchemy command from main. Reused the canonical camera, Direct3D device and projection names in the incoming renderer and raycast bodies. Verified both bodies as RELOC in GoldTL and German, and both alchemy bindings as NEAR_MATCHING. Decision owner is the repository maintainer. Receipts are in .scratch/pr19-canonical-*.json.
+
+Kept the canonical 1.0 and 0.5 globals in the arson and trial penalty code. Gold-only callers now use main's input scancode, render tick and entity ID storage declarations. All seven checked Gold-only functions and all three arson bindings verified as RELOC. The penalty was RELOC in GoldTL and German and retained SIZE_MISMATCH in Gold.

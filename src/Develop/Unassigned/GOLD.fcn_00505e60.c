@@ -7,7 +7,7 @@ typedef struct {
     int f20;
 } OFFICE_ROLE_TEMPLATE;
 
-extern int g_770b84[];
+extern char gm_EntityIdField[];
 extern unsigned char g_770b88[];
 extern unsigned char g_770ce6[];
 extern int g_770be0[];
@@ -23,7 +23,7 @@ int __cdecl fcn_00505e60(unsigned short entity, int local_only)
     OFFICE_ROLE_TEMPLATE role;
 
     offset = (unsigned int)entity * 0x21c;
-    if (*(int *)((char *)g_770b84 + offset) == -1 ||
+    if (*(int *)(gm_EntityIdField + offset) == -1 ||
         g_770b88[offset] <= 0)
         return 0;
 

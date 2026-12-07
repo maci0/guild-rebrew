@@ -1,4 +1,4 @@
-extern int g_63343c;
+extern int d3_CurrentTick;
 extern int g_633444;
 extern int g_63349c;
 extern int g_5fb5b0;
@@ -12,7 +12,7 @@ char __cdecl fcn_0043db30(int param_1)
 {
     char buf[256];
 
-    fcn_005de7a2(buf, "du %i %s (%i df: %i) -> %i", g_63343c, g_5fb5b0, g_633444, g_63349c, param_1);
+    fcn_005de7a2(buf, "du %i %s (%i df: %i) -> %i", d3_CurrentTick, g_5fb5b0, g_633444, g_63349c, param_1);
     if ((param_1 & 2) != 0 && g_633738 != 0)
     {
         d3_ReleaseFloorGeometryBuffers(g_633738);

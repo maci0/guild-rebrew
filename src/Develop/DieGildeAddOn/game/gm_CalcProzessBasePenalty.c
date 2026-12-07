@@ -1,5 +1,5 @@
-extern float g_6628a0;
-extern float g_6628cc;
+extern float flt_1_0;
+extern float flt_0_5;
 
 double __cdecl fcn_0064fbd8(double);
 int __cdecl gm_LookupEntityRecordById(int);
@@ -23,11 +23,11 @@ int __cdecl gm_CalcProzessBasePenalty(Action *action)
     int v;
     int k;
 
-    n = (int)(action->amount - g_6628a0);
+    n = (int)(action->amount - flt_1_0);
     f = action->amount;
     frac = f - fcn_0064fbd8(f);
     v = gm_LookupEntityRecordById(action->entity_id);
-    if (frac >= g_6628cc) {
+    if (frac >= flt_0_5) {
         n++;
     }
     if (n < 0) {

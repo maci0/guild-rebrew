@@ -9,7 +9,7 @@ typedef struct ResetOwner {
     ResetState *state;
 } ResetOwner;
 
-extern unsigned int g_63343c;
+extern int d3_CurrentTick;
 extern ResetOwner *g_633448;
 extern unsigned char g_633b14;
 extern unsigned int g_fb925c;
@@ -19,7 +19,7 @@ extern unsigned int g_fb9220;
 void __cdecl fcn_0043e1b0(char increment)
 {
     if (increment != 0)
-        ++g_63343c;
+        ++d3_CurrentTick;
     g_633b14 = 0;
     g_633448->state->field_100 = 0;
     g_633448->state->field_fc = 0;
