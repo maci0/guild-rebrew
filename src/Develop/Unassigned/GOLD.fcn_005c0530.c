@@ -2,8 +2,8 @@ extern int g_6ed938;
 extern char *g_143fc38;
 extern int g_143fc3c[];
 extern short g_f8f128;
-extern int g_f8f368;
-extern int g_f8f384;
+extern char g_f8f368[];
+extern int g_f8f384[];
 
 int __cdecl d2_ClearAndScrollSubform(int, int, int);
 void __cdecl d2_EnableDialogItems(unsigned int, int *);
@@ -47,7 +47,7 @@ int __cdecl fcn_005c0530(int param_1, int param_2, int param_3, unsigned int par
         } while (--i);
     }
     d2_EnableDialogItems(param_4, param_5);
-    *(int *)((char *)&g_f8f368 + g_6ed938 * 0x3c4) = saved;
-    *(int *)((char *)&g_f8f384 + g_6ed938 * 0x3c4) = 0x70;
+    *(int *)(g_f8f368 + g_6ed938 * 0x3c4) = saved;
+    *(int *)((char*) g_f8f384 + g_6ed938 * 0x3c4) = 0x70;
     return 1;
 }

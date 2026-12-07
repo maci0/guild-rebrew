@@ -22,9 +22,9 @@ extern int d2_ResourceCacheBytes;
 #ifndef REBREW_GOLD
 extern int d2_ScreenSurface;
 #endif
-extern int d2_CurrentFontBank;
+extern char* d2_CurrentFontBank;
 extern int d2_BlackTexture;
-extern int d2_ZOrderStack;
+extern void** d2_ZOrderStack;
 extern FILE* d2_ResourceFile;
 #include "Develop/Units/d2.v1/d2_surface.h"
 #include "Develop/Units/d2.v1/d2_capacity.h"
@@ -32,7 +32,7 @@ extern FILE* d2_ResourceFile;
 extern int d2_DirtyRectBuffers;
 extern int d2_RedrawInfo1;
 extern int d2_RedrawInfo2;
-extern int d2_DirtyRects;
+extern void* d2_DirtyRects;
 extern int d2_ExcludedShapeNames;
 #ifndef REBREW_GOLD
 extern int d2_Controls;
@@ -46,8 +46,8 @@ void d2_ReleaseSurface(void* o);
 void vfs_ResourceShutdownNoop(void);
 void d2_ReleaseRenderToSurface(void);
 #if defined(REBREW_GOLD)
-extern void* d2_Controls;
-extern void* d2_ScreenSurface;
+extern char* d2_Controls;
+extern int d2_ScreenSurface;
 void d2_ClearOverlaySprites(void);
 void d2_DestroyGuiElement(int id);
 void d2_DestroySurface(void* o);
@@ -58,21 +58,15 @@ void d3_ReleaseSceneResource(void* a1);
 #if defined(REBREW_GOLD)
 extern int g_f8f3a0[];
 extern int g_fa5d20[];
-extern VfsEntry *g_6ed918;
 extern int g_6ed920;
-extern void *g_6ed924;
 extern void *g_6ed928;
-extern void *g_6ed92c;
+extern char *g_6ed92c;
 extern void *g_6ed930;
-extern void *g_6ed948;
 extern void *g_6ed960;
-extern void *g_6ed964;
 extern void *g_6ed988;
 extern void *g_6ed994;
 extern void *g_6ed998;
 extern void *g_6ed99c;
-extern void *g_6ed9a0;
-extern void *g_f8f080;
 int fcn_005ded3f(void *file);
 #endif
 
@@ -108,7 +102,7 @@ void vfs_ShutdownResources(void)
     } while (i < 0x2ff);
 
     for (offset = 0; offset < 0x800; ++offset) {
-        entry = &g_6ed918[offset];
+        entry = &((VfsEntry*) d2_FileObjTable)[offset];
         if (entry->data != 0 && entry->size != 0) {
             m_FreeTracked(entry->data);
             bytes = entry->size;
@@ -121,9 +115,9 @@ void vfs_ShutdownResources(void)
         d2_DestroySurface(g_6ed92c);
         g_6ed92c = 0;
     }
-    if (g_6ed924 != 0) {
-        d2_DestroySurface(g_6ed924);
-        g_6ed924 = 0;
+    if (d2_ScreenSurface != 0) {
+        d2_DestroySurface((void*) d2_ScreenSurface);
+        d2_ScreenSurface = 0;
     }
     if (g_6ed928 != 0) {
         d2_DestroySurface(g_6ed928);
@@ -141,19 +135,19 @@ void vfs_ShutdownResources(void)
     if (g_6ed988 != 0) {
         fcn_005ded3f(g_6ed988);
     }
-    g_6ed948 = 0;
+    d2_CurrentFontBank = 0;
     g_6ed988 = 0;
-    if (g_6ed964 != 0) {
-        m_FreeTracked(g_6ed964);
-        g_6ed964 = 0;
+    if (d2_ZOrderStack != 0) {
+        m_FreeTracked((void*) d2_ZOrderStack);
+        d2_ZOrderStack = 0;
     }
-    if (g_f8f080 != 0) {
-        m_FreeTracked(g_f8f080);
-        g_f8f080 = 0;
+    if (d2_Controls != 0) {
+        m_FreeTracked(d2_Controls);
+        d2_Controls = 0;
     }
-    if (g_6ed918 != 0) {
-        m_FreeTracked(g_6ed918);
-        g_6ed918 = 0;
+    if (d2_FileObjTable != 0) {
+        m_FreeTracked(d2_FileObjTable);
+        d2_FileObjTable = 0;
     }
     if (g_6ed994 != 0) {
         m_FreeTracked(g_6ed994);
@@ -167,9 +161,9 @@ void vfs_ShutdownResources(void)
         m_FreeTracked(g_6ed99c);
         g_6ed99c = 0;
     }
-    if (g_6ed9a0 != 0) {
-        m_FreeTracked(g_6ed9a0);
-        g_6ed9a0 = 0;
+    if (d2_DirtyRects != 0) {
+        m_FreeTracked((void*) d2_DirtyRects);
+        d2_DirtyRects = 0;
     }
 #else
 	int* track;

@@ -73,7 +73,7 @@ struct control {
     char tail[0x128];
 };
 
-extern struct control *g_f8f080;
+extern char *d2_Controls;
 extern char *g_143a978[];
 extern int g_f8a668;
 extern int g_5fe710;
@@ -127,15 +127,15 @@ int d2_ShowChooseProfessionDialog(int flags)
                                   (i / columns * 5 + 5) * 16,
                                   profession + 0x5a1, g_6ed938);
         entries[i + 11] = id;
-        g_f8f080[id].value = 1;
-        g_f8f080[id].flags = columns;
+        ((struct control*) d2_Controls)[id].value = 1;
+        ((struct control*) d2_Controls)[id].flags = columns;
         src = g_143a978[profession];
-        dst = g_f8f080[id].label;
+        dst = ((struct control*) d2_Controls)[id].label;
         do {
             ch = *src++;
             *dst++ = ch;
         } while (ch != 0);
-        g_f8f080[id].color = 0x56;
+        ((struct control*) d2_Controls)[id].color = 0x56;
         d2_AddToRadioGroup(list, id);
     } while (++i < 11);
 

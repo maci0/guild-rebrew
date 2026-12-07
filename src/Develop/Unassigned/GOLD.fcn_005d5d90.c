@@ -18,7 +18,8 @@ extern Byte g_6f35c4, g_6f35c5, g_6f35c6, g_6f35c7;
 extern Byte g_6f35c8, g_6f35c9, g_6f35cb;
 extern Byte g_5f122c, g_6f25ac, g_63373c;
 extern unsigned int g_fb9260, g_fb91dc, g_5fbf78;
-extern int g_633444, g_fd7c4c, g_6f35cc;
+extern int g_633444, g_6f35cc;
+extern unsigned char g_fd7c4c[];
 extern char *g_5fb5b0, *g_6f2308, *g_6f230c;
 extern float g_5fbd04, g_6f22d8;
 extern char g_fd7ba0[];
@@ -78,7 +79,7 @@ void __cdecl fcn_005d5d90(void)
         d3_InvalidateSceneRenderCache(0);
     }
 
-    fcn_005135c0(g_fd7c4c, 0);
+    fcn_005135c0(*(int*) g_fd7c4c, 0);
     modelOption = g_6f35c6;
     if (modelOption == 0)
         modelDetail = 2;

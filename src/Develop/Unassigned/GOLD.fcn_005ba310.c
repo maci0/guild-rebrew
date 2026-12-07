@@ -3,7 +3,7 @@ extern int *g_6f2f60;
 extern int g_770b80[];
 extern int g_6ed938;
 extern short *g_6ed980;
-extern int g_f8f39c[];
+extern short g_f8f39c[];
 extern int g_6f3844;
 extern int g_6f3874;
 
@@ -30,7 +30,7 @@ void __cdecl fcn_005ba310(int parent, short x, short y, unsigned int index, int 
         g_62c418 = d2_CreateChildWindow(x, y, 0xcd, 0xc4, 0x10, parent);
         d2_AddElementToWindow(0, 0, 0x587, g_62c418);
         d2_CreateChildWindow(0, 0x2c, g_6ed980[4], 0x1e, 0x110, g_6ed938);
-        *(short *)&g_f8f39c[g_6ed938 * 241] = 0x54;
+        g_f8f39c[g_6ed938 * 482] = 0x54;
         io_AppendText(text);
     }
 }

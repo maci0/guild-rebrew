@@ -18,7 +18,7 @@ typedef struct WindowMetrics {
 
 extern char g_62cda8[];
 extern char g_62cd9c[];
-extern WindowMetrics g_f8f128[];
+extern short g_f8f128;
 extern int g_6ed938;
 extern unsigned short g_6f25b8;
 extern int g_f8a668;
@@ -161,7 +161,7 @@ int d2_RunBeweiseSichtenAltDialog(char *e, char *request)
             rows[i].x = 0x32;
             rows[i].y = i * 0x69 + 10;
             fcn_005be500(0x32, i * 0x69 + 10, g_6ed938, 0x56, &rows[i], 1);
-            fcn_005bd2e0(text, g_f8f128[g_6ed938].width - 0xf,
+            fcn_005bd2e0(text, ((WindowMetrics*) &g_f8f128)[g_6ed938].width - 0xf,
                          i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
         }
     } else {

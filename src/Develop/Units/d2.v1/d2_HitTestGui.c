@@ -43,9 +43,9 @@ typedef struct WindowEnable {
     char pad[0x3c4 - 4];
 } WindowEnable;
 
-extern Slot **g_6ed964;
-extern Slot *g_f8f080;
-extern WindowEnable g_f8f384[];
+extern void **d2_ZOrderStack;
+extern char *d2_Controls;
+extern int g_f8f384[];
 extern int g_5fe730, g_5fe714, g_5fe710, g_5fe72c;
 
 extern int d2_HitTestWindow(int x, int y);
@@ -140,7 +140,7 @@ int d2_HitTestGui(int x, int y)
     g_5fe714 = -1;
     for (i = 0x2ff; i >= 0; i--) {
         hidden = 0;
-        s = g_6ed964[i];
+        s = ((Slot**) d2_ZOrderStack)[i];
         if (s) {
             if (s->owner)
                 hidden = s->owner->hidden;
@@ -148,14 +148,14 @@ int d2_HitTestGui(int x, int y)
                 (short)y >= s->y && (short)y <= s->y + s->height &&
                 !hidden && (short)y >= s->top && (short)y <= s->bottom &&
                 !s->hidden && !s->inactive &&
-                g_f8f080[s->id].kind == 0x40 && g_f8f384[s->window].enabled) {
+                ((Slot*) d2_Controls)[s->id].kind == 0x40 && ((WindowEnable*) g_f8f384)[s->window].enabled) {
                 g_5fe730 = s->window;
                 break;
             }
         }
     }
     for (i = 0x2ff; i >= 0; i--) {
-        s = i[g_6ed964];
+        s = i[((Slot**) d2_ZOrderStack)];
         hidden = 0;
         if (s) {
             if (s->owner)
@@ -164,7 +164,7 @@ int d2_HitTestGui(int x, int y)
                 (short)y >= s->y && (short)y <= s->y + s->height && !hidden) {
                 p = s->parent;
                 if (p) {
-                    w = &g_f8f080[p->id];
+                    w = &((Slot*) d2_Controls)[p->id];
                     left = p->x > w->left ? p->x : w->left;
                     right = p->x + p->width < w->right ? p->x + p->width : w->right;
                     top = p->y > w->top ? p->y : w->top;

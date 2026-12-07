@@ -38611,3 +38611,5 @@ Rebound incoming resource drawing, font selection, dirty rectangles and display 
 ## 2026-12-07: consolidate Gold viewport storage
 
 Used the recorded four-integer d3_ViewportRect at 0xfc2930 in all three Gold callers. Kept one Gold link scaffold allocation and matched the existing surface and render flag declarations. Gold viewport setup, clearing, rendering and surface locking verified as RELOC. Decision owner is the repository maintainer.
+
+Reused the existing resource and control allocations during shutdown and profession selection. Reconciled the Gold window-field views with their existing declarations. Shutdown verified as RELOC in all three clients. The changed Gold control, training, subform and evidence-dialog code in this commit also verified as RELOC. Decision owner is the repository maintainer.

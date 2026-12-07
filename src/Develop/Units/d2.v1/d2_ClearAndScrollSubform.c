@@ -12,7 +12,7 @@ void d2_ClearWindowChildren(int, int);
  * adds scroll buttons and returns 0; otherwise returns the window's previous scroll limit. */
 void d2_AddWindowScrollButtons(int, int, int, int, int);
 extern int g_6ed938;
-extern int g_f8f368[];
+extern char g_f8f368[];
 /* ADDRESS: GOLD 0x005c0020 */
 int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 {
@@ -20,12 +20,12 @@ int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 	int win;
 
 	d2_SetForm(form, stage);
-	w = g_f8f368[g_6ed938 * 241];
+	w = *(int*) (g_f8f368 + g_6ed938 * 0x3c4);
 	io_AppendText("$C");
 	d2_ClearWindowChildren(g_6ed938, 1);
 	if (textStage != -1) {
 		win = g_6ed938;
-		g_f8f368[g_6ed938 * 241] = 0;
+		*(int*) (g_f8f368 + g_6ed938 * 0x3c4) = 0;
 		d2_SetForm(form, textStage);
 		io_AppendText("$C");
 		d2_AddWindowScrollButtons(-1, -1, g_6ed938, win, 0x767);
