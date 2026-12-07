@@ -41,7 +41,7 @@ typedef int (__stdcall *BLTPROC)(void *self, RECT *dest, void *src,
                                  RECT *srcRect, unsigned long flags,
                                  DDBLTFX *fx);
 /* ADDRESS: GOLD 0x004797c0 */
-int __cdecl fcn_004797c0(int param_1, int param_2, int param_3, int param_4, char *param_5)
+int __cdecl d2_ClearSurfaceClippedRect(int param_1, int param_2, int param_3, int param_4, char *param_5)
 {
     DDBLTFX fx;
     RECT rc;

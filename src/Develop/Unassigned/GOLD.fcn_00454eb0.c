@@ -9,7 +9,7 @@ extern float g_fe75fc;
 extern float g_fc2944;
 extern float g_fe7604;
 /* ADDRESS: GOLD 0x00454eb0 */
-void __cdecl fcn_00454eb0(float *param_1, int param_2)
+void __cdecl d3_ProjectPointsToScreen(float *param_1, int param_2)
 {
     float fVar1;
 

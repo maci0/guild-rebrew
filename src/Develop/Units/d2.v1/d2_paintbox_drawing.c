@@ -13,7 +13,7 @@ extern char s_005feb68[]; /* 0x005feb68 */
 extern char s_005feb3c[]; /* 0x005feb3c */
 
 void ReportClientMessage(const char* msg);
-int __cdecl fcn_004797c0(int param_1, int param_2, int param_3, int param_4, char *param_5);
+int __cdecl d2_ClearSurfaceClippedRect(int param_1, int param_2, int param_3, int param_4, char *param_5);
 
 #else
 #include "Develop/client_types.h"
@@ -106,7 +106,7 @@ void d2_ClearPaintboxRect(int a, int b, int c, int d)
 		ReportClientMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
-	fcn_004797c0(a, b, c, d, paintbox);
+	d2_ClearSurfaceClippedRect(a, b, c, d, paintbox);
 }
 
 #else

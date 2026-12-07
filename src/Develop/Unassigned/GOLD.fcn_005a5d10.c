@@ -21,7 +21,7 @@ extern void __cdecl d2_AttemptThiefRescue(char *);
 extern void __cdecl ch_DestroyCharacter(int);
 
 /* ADDRESS: GOLD 0x005a5d10 */
-void __cdecl fcn_005a5d10(char *record, char *universe)
+void __cdecl d2_RunAbductionDialog(char *record, char *universe)
 {
     char *entity;
     int abduct, ransom, rescue, created;
@@ -53,7 +53,7 @@ void __cdecl fcn_005a5d10(char *record, char *universe)
     }
 
     d2_ClearInteractionSlots();
-    while (main_RunFrameLoop(fcn_005a5d10, 0x67fff)) {
+    while (main_RunFrameLoop(d2_RunAbductionDialog, 0x67fff)) {
         if (g_6f231c & 0x200) {
             abduct = RegisterStatusText(g_62c1c4, g_144089c, 0x16);
             ransom = RegisterStatusText(g_62c1b0, g_14408cc, 0x16);

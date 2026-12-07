@@ -15,7 +15,7 @@ extern int __cdecl amt_GetRoleTemplate(int role, OFFICE_ROLE_TEMPLATE *out);
 extern unsigned short *__cdecl gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x00505e60 */
-int __cdecl fcn_00505e60(unsigned short entity, int local_only)
+int __cdecl amt_GetOfficeScore(unsigned short entity, int local_only)
 {
     int offset;
     int score;
@@ -38,6 +38,6 @@ int __cdecl fcn_00505e60(unsigned short entity, int local_only)
 
     other = gm_LookupEntityRecordById(*(int *)((char *)g_770be0 + offset));
     if (other)
-        return score > fcn_00505e60(*other, 1) ? score : fcn_00505e60(*other, 1);
+        return score > amt_GetOfficeScore(*other, 1) ? score : amt_GetOfficeScore(*other, 1);
     return score;
 }

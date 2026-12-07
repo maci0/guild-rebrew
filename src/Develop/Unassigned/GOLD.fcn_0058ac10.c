@@ -13,7 +13,7 @@ void __cdecl d2_SetForm(int form, int value);
 int __cdecl d2_CreateButtonRow();
 
 /* ADDRESS: GOLD 0x0058ac10 */
-void __cdecl fcn_0058ac10(void)
+void __cdecl d2_ShowPlayerSelectionForm(void)
 {
     d2_SetForm(g_62aa88, 4);
     d2_CreateButtonRow(g_6ed938, 0, &g_62aa7c, 2, g_144abe8, g_144abec);

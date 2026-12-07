@@ -2,10 +2,10 @@
 
 void __cdecl d3_CleanupObjectResources(char *o);
 int __cdecl d3_LoadModel(int baseName, int altName);
-void __cdecl fcn_0044cbb0(char *o, int a, char *b);
+void __cdecl d3_AssignObjectMesh(char *o, int a, char *b);
 void __cdecl d3_InvalidateSubTreeFlags(char *o, int flag);
 /* ADDRESS: GOLD 0x0043df60 */
-char __cdecl fcn_0043df60(char *param_1, int *param_2)
+char __cdecl d3_RefreshObjectMesh(char *param_1, int *param_2)
 {
     char acStack_100[256];
     char *pcVar5;
@@ -46,7 +46,7 @@ char __cdecl fcn_0043df60(char *param_1, int *param_2)
     d3_CleanupObjectResources(param_1);
 
     if (d3_LoadModel((int)acStack_100, (int)acStack_100) != 0)
-        fcn_0044cbb0(param_1, 0, acStack_100);
+        d3_AssignObjectMesh(param_1, 0, acStack_100);
 
     d3_InvalidateSubTreeFlags(param_1, 1);
 

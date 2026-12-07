@@ -40,7 +40,7 @@ extern int __cdecl fcn_005de7a2(char *, const char *, ...);
 extern int __cdecl d2_ShowTxt(int, int, const char *, int);
 
 /* ADDRESS: GOLD 0x0058ae70 */
-void __cdecl fcn_0058ae70(void)
+void __cdecl d2_ShowSceneSelectionInfo(void)
 {
     char text[256];
     SceneEntry *scene;

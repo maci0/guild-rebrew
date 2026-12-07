@@ -7,7 +7,7 @@ extern int g_5fe710;
 extern signed char g_624588;
 extern int g_760638;
 
-int __cdecl fcn_004b4040(void);
+int __cdecl d2_RunChooseMissionDialogGold(void);
 int __cdecl d2_LoadForm(int, int, char *);
 void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_SetForm(int, int);
@@ -22,7 +22,7 @@ int __cdecl d2_ChooseMission(int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x004b4040 */
-int __cdecl fcn_004b4040(void)
+int __cdecl d2_RunChooseMissionDialogGold(void)
 {
     int k;
     int iVar1;
@@ -57,7 +57,7 @@ int __cdecl fcn_004b4040(void)
     iVar8 = io_AppendText(0x7e);
     iVar8 = d2_GetWindowListItem(k, 0, iVar8);
     d2_AddToRadioGroup(iVar7, iVar8);
-    iVar8 = main_RunFrameLoop(fcn_004b4040, g_760638);
+    iVar8 = main_RunFrameLoop(d2_RunChooseMissionDialogGold, g_760638);
     while (iVar8 != 0) {
         d2_UpdateRadioGroup(iVar7);
         if (((g_14673a0 != 0) || (io_LastKeyScancode == 1)) || (g_f8a668 == 1)) {
@@ -95,7 +95,7 @@ int __cdecl fcn_004b4040(void)
             g_6f22a0 = 1;
         }
 LAB_004b4249:
-        iVar8 = main_RunFrameLoop(fcn_004b4040, g_760638);
+        iVar8 = main_RunFrameLoop(d2_RunChooseMissionDialogGold, g_760638);
     }
     d2_ClearRadioGroup(iVar7);
     d2_FreeWindowSlot(k);

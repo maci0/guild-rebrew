@@ -16,7 +16,7 @@ int __cdecl sb_CheckVoicePlaying(int);
 void __cdecl sb_StopVoice(int, int);
 
 /* ADDRESS: GOLD 0x004b3d50 */
-int __cdecl fcn_004b3d50(int param_1, int param_2)
+int __cdecl d2_RunMissionAssignmentDialog(int param_1, int param_2)
 {
     int result;
     char *spec;
@@ -37,7 +37,7 @@ int __cdecl fcn_004b3d50(int param_1, int param_2)
     io_AppendText(0x7e);
     fcn_005de7a2(buffer, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int *)(spec + 0xc));
     sound = d3snd_PlaySoundEffect(-7, 0, buffer, -1);
-    loop = main_RunFrameLoop(fcn_004b3d50, param_2);
+    loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, param_2);
     while (loop != 0)
     {
         if (g_14673a0 != 0 || g_f8a668 == 1)
@@ -49,7 +49,7 @@ int __cdecl fcn_004b3d50(int param_1, int param_2)
             result = 1;
             g_6f22a0 = 1;
         }
-        loop = main_RunFrameLoop(fcn_004b3d50, param_2);
+        loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, param_2);
     }
     if (form != -1)
     {

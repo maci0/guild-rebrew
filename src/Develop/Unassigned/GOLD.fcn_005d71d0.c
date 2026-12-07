@@ -19,7 +19,7 @@ void __cdecl d2_ShowTownOverviewOverlay(void);
 void __cdecl d2_MarkDialogFormControls(int);
 void __cdecl main_RunFrameLoop(int, int);
 /* ADDRESS: GOLD 0x005d71d0 */
-void __cdecl fcn_005d71d0(void)
+void __cdecl d2_RunTownViewReturn(void)
 {
     unsigned char *node;
 

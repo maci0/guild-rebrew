@@ -8,7 +8,7 @@ typedef struct D2Rect {
 int __cdecl d2_LockSurface(char *s);
 int __cdecl d3_UnlockSurfaceHandle(void *obj);
 /* ADDRESS: GOLD 0x004794b0 */
-int __cdecl fcn_004794b0(int x, int y, int w, int h, char *s, int sx, int sy, int *dds)
+int __cdecl d2_BlitSurfaceClipped(int x, int y, int w, int h, char *s, int sx, int sy, int *dds)
 {
     D2Rect dst;
     D2Rect src;

@@ -13,12 +13,12 @@ extern int g_143fc50;
 extern int g_143fc54[];
 
 int __cdecl d2_ClearAndScrollSubform(int, int, int);
-int __cdecl fcn_005bd210(int, int, int, int, int);
+int __cdecl d2_ShowCenteredTxt(int, int, int, int, int);
 int __cdecl fcn_005be500(int, int, int, int, int *, int);
-int __cdecl fcn_005bd2e0(int, int, int, int, int);
+int __cdecl d2_ShowRightAlignedTxt(int, int, int, int, int);
 void __cdecl d2_EnableDialogItems(unsigned int, int);
 /* ADDRESS: GOLD 0x005c06a0 */
-int __cdecl fcn_005c06a0(int param_1, int param_2, int param_3, unsigned int param_4, int param_5)
+int __cdecl d2_PopulateSubformListB(int param_1, int param_2, int param_3, unsigned int param_4, int param_5)
 {
     int result;
 
@@ -27,7 +27,7 @@ int __cdecl fcn_005c06a0(int param_1, int param_2, int param_3, unsigned int par
 
     result = d2_ClearAndScrollSubform(param_1, param_2, param_3);
 
-    fcn_005bd210(g_143fc50,
+    d2_ShowCenteredTxt(g_143fc50,
                  (int)((SubformRow*) g_f8f128)[g_6ed938].field_00 / 2,
                  8,
                  ((int)((SubformRow*) g_f8f128)[g_6ed938].field_00 / 2) * 2,
@@ -46,7 +46,7 @@ int __cdecl fcn_005c06a0(int param_1, int param_2, int param_3, unsigned int par
             p[-1] = 0x4b;
             *p = y;
             fcn_005be500(0x4b, y, g_6ed938, 0x56, p - 5, 1);
-            fcn_005bd2e0(g_143fc54[p[6]], 0x14a, y + 0x1e, 0xc8, 0x55);
+            d2_ShowRightAlignedTxt(g_143fc54[p[6]], 0x14a, y + 0x1e, 0xc8, 0x55);
             y += 0x70;
             p += 0xe;
         } while (--n);

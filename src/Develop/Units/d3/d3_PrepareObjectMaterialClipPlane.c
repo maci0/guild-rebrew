@@ -51,7 +51,7 @@ extern char *g_fc2dec;
 void __cdecl m_FreeTracked(void *);
 void __cdecl d3_TransformDirectionToView(Object *, char *, Vec3 *, Vec3 *);
 void *__cdecl fcn_00454bd0(Object *, char *);
-void __cdecl fcn_00454eb0(void);
+void __cdecl d3_ProjectPointsToScreen(void);
 
 /* ADDRESS: GOLD 0x004554a0 */
 Object *d3_PrepareObjectMaterialClipPlane(Object *object, ClipContext *context)
@@ -91,7 +91,7 @@ found_material:
                 context->mesh = mesh;
                 context->object = object;
                 context->face = face;
-                context->prepare = fcn_00454eb0;
+                context->prepare = d3_ProjectPointsToScreen;
                 break;
             }
         }

@@ -3,7 +3,7 @@ extern double g_5ebbc8;
 extern void __cdecl d3_CalculateTriangleNormal(float *, float *, float *, float *);
 
 /* ADDRESS: GOLD 0x00454770 */
-unsigned char __cdecl fcn_00454770(unsigned int count, unsigned char *flags,
+unsigned char __cdecl d3_CollectHullEdges(unsigned int count, unsigned char *flags,
     float **points, int *out_count, float **out)
 {
     unsigned int i, j, k;

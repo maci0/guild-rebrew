@@ -4,7 +4,7 @@ extern int g_fc4c40;
 extern int g_fc4a40;
 
 char * __cdecl d3_AppendVfsAssetPath(int, char *);
-void __cdecl fcn_0044d1f0(int, int *, int *, int *);
+void __cdecl d3_LoadTextureSetGold(int, int *, int *, int *);
 int __cdecl fcn_0044d330(char *, int, int, int, int);
 void __cdecl m_FreeTracked(int);
 /* ADDRESS: GOLD 0x0044df40 */
@@ -25,9 +25,9 @@ int __cdecl d3_LoadModelTemplate(int param_1, int param_2)
         local_108 = 0;
         local_10c = 0;
         strcpy(local_100, pcVar3);
-        fcn_0044d1f0(param_2, &local_10c, &local_104, &local_108);
+        d3_LoadTextureSetGold(param_2, &local_10c, &local_104, &local_108);
         if (local_10c == 0) {
-            fcn_0044d1f0(param_1, &local_10c, &local_104, &local_108);
+            d3_LoadTextureSetGold(param_1, &local_10c, &local_104, &local_108);
         }
         iVar2 = local_10c;
         iVar4 = fcn_0044d330(local_100, param_2, local_10c, local_104, local_108);

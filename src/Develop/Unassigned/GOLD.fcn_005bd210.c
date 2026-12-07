@@ -21,7 +21,7 @@ void __cdecl fcn_00476750(int a, int b, int c, int d);
 int __cdecl d2_ShowTxt(int x, int y, char *text, int window);
 void __cdecl d2_AssignElementFont(int elem, int font);
 /* ADDRESS: GOLD 0x005bd210 */
-void __cdecl fcn_005bd210(int text, int x, int y, int w, int font)
+void __cdecl d2_ShowCenteredTxt(int text, int x, int y, int w, int font)
 {
     int r;
 

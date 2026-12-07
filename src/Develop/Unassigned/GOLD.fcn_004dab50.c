@@ -39,7 +39,7 @@ int __cdecl main_RunFrameLoop(int (__cdecl *callback)(void), int flags);
 void __cdecl d2_FreeWindowSlot(int handle);
 int __cdecl d2_RunCouncilVoteDialog(void);
 /* ADDRESS: GOLD 0x004dab50 */
-int __cdecl fcn_004dab50(int key, unsigned short *out, int *ids, int *param_4)
+int __cdecl d2_RunOfficeCandidateElection(int key, unsigned short *out, int *ids, int *param_4)
 {
     LOCALS l;
     int i;
