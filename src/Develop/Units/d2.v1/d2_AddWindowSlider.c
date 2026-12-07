@@ -16,7 +16,11 @@ void ReportClientMessage(const char* msg);
 int d2_CreateValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7);
 void d2_AddWindowChild(int child, int win_id);
 
-extern int d2_Windows[96];
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#else
+extern char d2_Windows[];
+#endif
 /* ADDRESS: GOLD 0x0046a950 */
 int d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id)
 {

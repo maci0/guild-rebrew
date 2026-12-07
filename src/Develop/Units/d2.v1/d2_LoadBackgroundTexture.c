@@ -1,5 +1,9 @@
 #include <stdio.h>
-extern int d2_Windows[96];
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#else
+extern char d2_Windows[];
+#endif
 
 void d3_ReleaseSceneResource(void* resource);
 void* d3_CreateSceneResource(const char* name, int flag);

@@ -1,8 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
-
-#ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[0x60];
+#ifndef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 
 /* ADDRESS: GOLD 0x0046cd90 */

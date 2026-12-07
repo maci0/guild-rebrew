@@ -44,7 +44,7 @@ extern int g_14ce77c;
 extern signed char d2_CreateSurfFlagBit1;
 extern signed char d2_CreateSurfFlagBit5;
 extern int d2_MaxBmpTextureSize;
-extern char d2_Windows[];
+#include "Develop/Units/d2.v1/d2_window_view.h"
 extern char* d2_OverlaySprites[];
 extern int d2_DirtyMaxX;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
@@ -308,7 +308,7 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 		*(int*) ((int) &d2_Forms + i * 0x2bc) = i;
 	}
 	for (i = 0; i < 0x60; i++) {
-		*(int*) (d2_Windows + i * 0x3cc) = i;
+		*(int*) ((char*) d2_Windows + i * 0x3cc) = i;
 	}
 	for (i = 0; i < d2_ELEMENT_CAPACITY; i++) {
 		*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[i]) = i;

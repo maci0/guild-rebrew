@@ -94,7 +94,7 @@ extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_DefaultFontSpacing;
 extern int d2_SuppressTextOutput;
-extern D2_WIN d2_Windows[0x60];
+#include "Develop/Units/d2.v1/d2_window_view.h"
 
 int d2_GetResourceData(int);
 int d2_SetTextColor(int, int, int);
@@ -111,7 +111,7 @@ int d2_DrawBankSpriteColored(int, int, int, char*, int);
 #endif
 typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 
-#define MARKUP_WINDOW(n) (&d2_Windows[n])
+#define MARKUP_WINDOW(n) ((D2_MARKUP_WINDOW*) &d2_Windows[n])
 #define MARKUP_FLAGS(w) (*(int*) &(w)->pad14[0])
 #define MARKUP_CHILD_BASE(f) ((((f) & 8) >> 3) + (((f) & 0x20) ? 2 : 0))
 #define MARKUP_TILES ((D2_MARKUP_TILE*) d2_Controls)

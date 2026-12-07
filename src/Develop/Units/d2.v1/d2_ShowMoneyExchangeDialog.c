@@ -16,7 +16,7 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #ifndef REBREW_GOLD
-extern char d2_Windows[];
+#include "Develop/Units/d2.v1/d2_window_view.h"
 #endif
 extern char str_empty[];
 extern char str_locations_geldleihe_Wechsel[];

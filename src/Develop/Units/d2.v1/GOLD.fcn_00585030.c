@@ -7,7 +7,10 @@
 #include "Develop/Units/vfs/vfs.h"
 
 extern char* g_entity_type_table;
-extern GuiWin d2_Windows[];
+#include "Develop/Units/d2.v1/gold_window.h"
+#ifndef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
 extern int gm_GameTimeHour;
 
 int gm_QueryEntities(int, int, int, int, int);

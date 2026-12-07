@@ -1,7 +1,7 @@
 extern int d2_CombatTurnTimerGaugeId;
 extern char d2_CurrentWindowId[];
 extern char g_14a9a14[];
-extern char d2_Controls[];
+extern char *d2_Controls;
 extern char str_dollar_C[];
 /* Build the two dialog windows for the current city record and initialize
  * their screen offsets. */

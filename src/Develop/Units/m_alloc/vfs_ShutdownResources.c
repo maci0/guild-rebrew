@@ -35,7 +35,7 @@ extern int d2_RedrawInfo2;
 extern void* d2_DirtyRects;
 extern int d2_ExcludedShapeNames;
 #ifndef REBREW_GOLD
-extern int d2_Controls;
+extern char* d2_Controls;
 #endif
 extern int d3_LastReleaseRefCount;
 

@@ -10,7 +10,7 @@ void d2_CenterWindowAxes(int index, unsigned char flags);
 #define FORM_POSITION_WINDOW d2_CenterWindowAxes
 #else
 extern char d2_Forms[];
-extern char d2_Controls[];
+extern char *d2_Controls;
 void d2_PositionWindow(int, int);
 
 #define FORM_WINDOWS(i) ((char*) ((int) &d2_Forms + (i) * 0x2bc))

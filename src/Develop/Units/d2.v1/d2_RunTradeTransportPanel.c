@@ -8,7 +8,10 @@ extern char* g_entity_type_table;
 extern int d2_InventoryPanelWindowId;
 extern int gm_GameTimeHour;
 extern char str_empty[];
-extern GuiWin d2_Windows[];
+#include "Develop/Units/d2.v1/gold_window.h"
+#ifndef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
 extern GuiObj d2_Forms[];
 extern int d2_SelectedEntityUiFlags;
 extern char* lpObjektePROT;

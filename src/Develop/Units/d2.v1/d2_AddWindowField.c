@@ -25,7 +25,7 @@ extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
 #ifdef REBREW_GOLD
-extern int d2_Windows[96];
+#include "Develop/Units/d2.v1/gold_window.h"
 #endif
 #if !defined(REBREW_GOLD)
 void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);

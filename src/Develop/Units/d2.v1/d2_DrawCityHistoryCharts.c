@@ -6,7 +6,7 @@ extern char str_fmt_i[];
 extern int d2_WindowMetricsView;
 extern int g_1015f50;
 #ifndef REBREW_GOLD
-extern unsigned char *d2_Controls;
+extern char *d2_Controls;
 #endif
 extern short gm_GameTimeTailWord;
 extern float flt_0_25;

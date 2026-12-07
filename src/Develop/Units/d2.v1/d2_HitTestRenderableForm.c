@@ -6,7 +6,12 @@ extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentE
 #endif
 char* d3_FindTextureByName(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_Windows[96];
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#else
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+#endif
 #if defined(REBREW_GOLD)
 #define HIT_TEXTURE_NAME 0xf8ef00
 #define HIT_FORM_BEGIN 0xfb11b8
