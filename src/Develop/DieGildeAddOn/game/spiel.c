@@ -37,7 +37,6 @@ extern unsigned char g_entity_type_bytes[1];
 #include "entity.h"
 #include "game_data.h"
 
-#include "game_structs.h"
 #define Record LinkedNode
 
 void m_FreeTracked(void*);

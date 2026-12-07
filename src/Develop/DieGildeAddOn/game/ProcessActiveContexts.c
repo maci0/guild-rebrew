@@ -15,7 +15,6 @@
 /* 0x43-byte node; same layout as LinkedNode in game_structs.h (the remove
  * helpers and gm_FreeObjectListRecursive spell it). This TU only reads the
  * two head fields, so it uses LinkedNode directly. */
-#include "game_structs.h"
 #define Record LinkedNode
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
