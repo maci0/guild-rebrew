@@ -1,4 +1,4 @@
-/* Owned (both targets) by src/GOLDTL.gm_GetEntityControlMask.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"

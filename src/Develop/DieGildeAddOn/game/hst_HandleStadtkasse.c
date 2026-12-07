@@ -1,12 +1,12 @@
-/* Owned (both targets) by src/GOLDTL.hst_HandleGeld.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c. */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 extern char* lpObjektePROT;
 
-/* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c. */
 extern unsigned char gm_ActiveTownIndex;
 
-/* Callees of this translation unit; see src/GOLDTL.hst_HandleGeld.c, the
+/* Callees of this translation unit; see src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c, the
  * sibling in the same address family. */
 void* gm_GetGuildHall(int);
 void* gm_QueryEntities(int, int, ...);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-/* Callees of this translation unit; see src/GOLDTL.hst_HandleGeld.c, the
+/* Callees of this translation unit; see src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c, the
  * sibling in the same address family. */
 
 #include "Develop/DieGildeAddOn/game/building_record.h"

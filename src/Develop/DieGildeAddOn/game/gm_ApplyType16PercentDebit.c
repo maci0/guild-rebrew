@@ -1,5 +1,5 @@
-/* g_662a48 is owned (both targets) by src/GOLDTL.gm_HandleDebitPercentMsg.c; g_6640e8 by
-   src/GOLDTL.gm_HandleEntityMsg08.c; g_773d75 by src/GOLDTL.he_NotifyFeudEnded.c. */
+/* g_662a48 is owned (both targets) by src/Develop/DieGildeAddOn/game/gm_HandleDebitPercentMsg.c; g_6640e8 by
+   src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c; g_773d75 by src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

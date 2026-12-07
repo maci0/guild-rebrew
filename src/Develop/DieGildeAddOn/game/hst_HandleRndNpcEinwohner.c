@@ -1,4 +1,4 @@
-/* Owned (both targets) by src/GOLDTL.he_SetActionSubject.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_SetActionSubject.c. */
 extern char gm_EntityIdField[];
 
 

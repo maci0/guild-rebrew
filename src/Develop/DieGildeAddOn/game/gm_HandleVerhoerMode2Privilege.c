@@ -1,4 +1,4 @@
-/* Owned (both targets) by src/GOLDTL.gm_HandleSkill3Rank4Privilege.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank4Privilege.c. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int  gm_HandleVerhoerMode2(void*, void*);

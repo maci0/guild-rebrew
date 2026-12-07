@@ -5,7 +5,7 @@ char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[] = "_PA_WERBUNG_EVENT_NACHRI
 extern char str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00[];
 char str_PA_WERBUNG_EVENT_ZUSAGE_M1_00[] = "_PA_WERBUNG_EVENT_ZUSAGE_M1_00";
 extern char str_PA_WERBUNG_EVENT_ZUSAGE_M1_00[];
-/* Owned (both targets) by src/GOLDTL.he_SetActionSubject.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_SetActionSubject.c. */
 
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

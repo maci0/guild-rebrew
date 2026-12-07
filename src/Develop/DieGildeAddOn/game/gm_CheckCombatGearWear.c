@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-/* Owned (both targets) by src/GOLDTL.gm_GetEntityControlMask.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"

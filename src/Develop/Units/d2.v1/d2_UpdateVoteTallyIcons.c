@@ -1,4 +1,4 @@
-/* Owned (GOLDTL) by src/GOLDTL.d2_AddCouncilSeatMarker.c. */
+/* Owned (GOLDTL) by src/Develop/Units/d2.v1/d2_AddCouncilSeatMarker.c. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_VoteRow0Count;
 extern int d2_VoteRow1Count;

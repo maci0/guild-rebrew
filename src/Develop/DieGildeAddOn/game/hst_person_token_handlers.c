@@ -1,4 +1,4 @@
-/* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

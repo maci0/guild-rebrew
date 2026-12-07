@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 char str_NACHRICHTEN_HS_22[] = "_NACHRICHTEN_HS_22";
-/* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
+/* Owned (both targets) by src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c. */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
