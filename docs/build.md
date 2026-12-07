@@ -105,7 +105,7 @@ there, so `rebrew status` and the commands in these recipes read the same file.
 
 | Tree | Image | Configured by | Also read by |
 | --- | --- | --- | --- |
-| `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh`, `scripts/verify_objective.py` |
+| `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh` |
 | `build-serverde/` | German `server.dll` | [German recipe](#build-the-german-server) | |
 | `build/consolidation-baseline-pp/` | both clients | [client recipe](../stubs/README.md#build) | |
 
@@ -158,7 +158,9 @@ sudo apt-get install wine gcc-mingw-w64-i686
 
 The broader [server gate](../scripts/gate.sh) rebuilds `build/server.dll` in that
 tree and also checks functions, lint, toolchain alignment and Wine load/exports.
-It also screens GoldTL functions against D3DX8 when that archive is present.
+It requires raw file equality with `cmp`, .text VirtualSize 0x22846 and 100
+imports from `rebrew binary pe`. It screens GoldTL against D3DX8 when the
+archive is present.
 The gate records server verdicts in managed metadata; run it only while
 sources are stable:
 

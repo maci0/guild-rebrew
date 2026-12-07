@@ -38543,3 +38543,21 @@ Verification: `uv run --frozen --extra dev pytest -q tests` 95 passed, 9 subtest
 - 2026-12-07: German library band (0x5cb000-0x614fff) extents. Many unbound GOLDDE inventory extents held several stock functions (Ghidra extents from Lennard's work). Two passes, each piece repaired with `rebrew binary repair-extents --sync-rows` (`--add-missing` for the later pieces; preview digest, then apply) and recorded with `rebrew library adopt` (preview digest, then apply): (1) pieces whose relocation-masked bytes equal a GOLDTL LIBRARY row of the same size, laid end to end over the whole extent (scan .scratch/de/r9/libchain.py): 41 rows adopted (x3d_D3DX matrix/quaternion/vector routines, LIBCMT __local_unwind2, __forcdecpt, __adj_fdiv_*, __check_range_exit and others); (2) `rebrew library presence --min-fixed 8` over every member extracted from references/dxsdk8/lib/d3dx8.lib, splitting each extent at the located stock bodies and keeping the remaining non-fill bytes (mostly init_ dispatch thunks) as their own extents (.scratch/de/r9/presence_plan.py): 99 extents split, 122 rows adopted. 75 pieces stay unbound because several stock symbols have the same bytes or no linked archive matches. Library headers regenerated. GOLDDE accounted .text 1,301,382 -> 1,329,764 bytes (59.7 % -> 61.1 %); no source or build input changed. Decision owner: user (German client work).
 - 2026-12-07: Same split for the German LIBCMT range: `rebrew library presence --min-fixed 8` over the 578 members of the Processor Pack stock LIBCMT located 16 more bodies inside 18 merged extents (`_strrchr`, `_strstr`, `_memset`, `_bsearch`, `__ioinit`, `__except_handler3`, `___initstdio` and others); split and adopted as above. 0x6055a0 and 0x609b1f were cut to the stock body only because the following bytes already lie inside the next inventory extent. `__mbscpy`, `__mbscat`, `__strcmpi` and `__mbschr` stay unbound (ambiguous).
 - 2026-12-07: `d3snd_UpdateRainSoundTier` (GoldTL 0x4c0cd0, GOLDDE 0x4ae7f0, Gold 0x4c0470) indexed the wind gust names through a constant address macro (`d3snd_WIND_NAMES + pick * 0x32`); MSVC then encodes the operand as `[eax + eax + disp32]`, while the native code has `[eax*2 + disp32]`, the form it emits for a relocated symbol. The three editions hold the same initialized 150-byte table there (`Boehe_Leicht_s`, `Boehe_Mittel_s`, `Boehe_Stark_s` in 50-byte slots, directly before the wind probability/volume/interval rows), so the TU now defines `char d3snd_WindNames[3][50]` with those strings and indexes it; data rows recorded with `rebrew data set` (object, .data, 150 bytes) for all three modules. NEAR_MATCHING 2540/2542 -> RELOC 2542/2542 on all three targets. Constant-address macros can block a match through operand encoding alone.
+## 2026-12-07 upstream tooling gates
+
+Pinned Rebrew 6.111.0 and retired the local checkpoint, cast, and PE-check
+scripts. The server gate keeps byte equality, target geometry, and import
+counts. Refreshed the scaffold and moved checkpoint exceptions to
+`docs/checkpoint-exceptions.txt`. The maintainer requested the migration.
+
+Verified 87 tests, mypy, and zero lint errors or warnings on all five targets.
+The existing English server DLL matches its reference and all 652 data rows.
+The full rebuild gate remains pending for this branch.
+
+## 2026-12-07 Rebrew 6.112.0
+
+Updated the released wheel at the maintainer's request and refreshed the
+scaffold. The duplicate checkpoint, cast, and PE-check scripts remain retired.
+All 87 tests passed, and strict lint reported zero errors and warnings across
+five targets. The existing English server DLL matched the reference and all
+652 data rows.

@@ -59,6 +59,7 @@ the previous branch state stays available as a ref (below: OLD, with BASE its me
    top-level lines (includes, `#if` guards) for a manual merge.
 6. Assembly evidence recorded for German modules (`source.definitions`): `document_assembly` again at
    the new locations; re-record English evidence made stale by German edits with upstream's current text.
-7. Measure all five targets, compare German verdicts with OLD and English/Gold verdicts in changed
-   files with upstream's stored ones; regenerate `stubs/goldtl/symbol_stubs.c` from a GoldTL
-   link log; relink both clients; `scripts/gate.sh`; `rebrew lint --all-targets`.
+7. Measure all five targets. Compare German verdicts with OLD and English/Gold verdicts
+   in changed files with upstream's stored values. Regenerate
+   `stubs/goldtl/symbol_stubs.c` from a GoldTL link log, relink both clients, and run
+   `scripts/gate.sh` and `rebrew lint --warnings-as-errors --all-targets`.

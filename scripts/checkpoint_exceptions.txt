@@ -1,2 +1,0 @@
-# Reviewed exceptions for scripts/checkpoint_check.py, one per line:
-# MODULE 0xVA reason
