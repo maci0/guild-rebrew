@@ -1,7 +1,7 @@
 extern unsigned int g_6f263c;
 
 /* ADDRESS: GOLD 0x00575900 */
-unsigned int __cdecl d2_TestTutorialFlag0x6f263c(unsigned int id)
+unsigned int d2_TestTutorialFlag0x6f263c(unsigned int id)
 {
     unsigned int v;
 

@@ -39,7 +39,7 @@ typedef struct ClipContext {
     void *buffer;
     char *material;
     char *face;
-    void (__cdecl *prepare)(void);
+    void (*prepare)(void);
     Vec3 normal;
     float distance;
     ClipFlags flags;

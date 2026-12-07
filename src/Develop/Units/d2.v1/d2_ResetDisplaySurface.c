@@ -1,13 +1,13 @@
-int __cdecl d2_LockSurface(char *surface);
-int __cdecl d2_ClearSurface(char *surface);
-int __cdecl d3_UnlockSurfaceHandle(void *obj);
-void __cdecl d2_DrawAllSprites(void);
-void __cdecl dd_PresentDrawingBuffer(void);
+int d2_LockSurface(char *surface);
+int d2_ClearSurface(char *surface);
+int d3_UnlockSurfaceHandle(void *obj);
+void d2_DrawAllSprites(void);
+void dd_PresentDrawingBuffer(void);
 
 extern int d2_ScreenSurface;
 extern char *g_6ed92c;
 /* ADDRESS: GOLD 0x0046e980 */
-void __cdecl d2_ResetDisplaySurface(void)
+void d2_ResetDisplaySurface(void)
 {
     int iVar1;
 

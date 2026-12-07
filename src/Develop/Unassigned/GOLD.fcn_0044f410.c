@@ -1,4 +1,4 @@
-int __cdecl vfs_ReadDword(int handle, int *out);
+int vfs_ReadDword(int handle, int *out);
 
 typedef struct tagREC {
     int a[6];

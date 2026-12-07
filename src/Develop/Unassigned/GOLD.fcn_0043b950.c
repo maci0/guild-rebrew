@@ -22,11 +22,11 @@ extern float g_fc2ddc;
 extern float g_5ebaa0;
 extern float g_5eb780;
 
-void __cdecl fcn_00436de0(float, float, float, float, float, float);
-void __cdecl fcn_004391d0(void);
-void __cdecl fcn_0043b6e0(int);
+void fcn_00436de0(float, float, float, float, float, float);
+void fcn_004391d0(void);
+void fcn_0043b6e0(int);
 /* ADDRESS: GOLD 0x0043b950 */
-void __cdecl d3_SetViewportProjectionParams(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
+void d3_SetViewportProjectionParams(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
 {
     int left;
     int top;

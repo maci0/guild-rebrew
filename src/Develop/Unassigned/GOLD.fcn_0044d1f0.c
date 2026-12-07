@@ -1,12 +1,12 @@
 extern int g_6333fc;
 
-char * __cdecl d3_AppendVfsAssetPath(char *path, char *ext);
-void * __cdecl vfs_Tfopen(char *path, char *mode, int root);
-int __cdecl vfs_ReadDword(void *fp, void *dest);
-void __cdecl vfs_ReadCString(void *fp, char *dest);
-void * __cdecl m_alloc(int size, char *tag);
-void __cdecl m_FreeTracked(void *ptr);
-void __cdecl CloseVfsStream(void *fp);
+char * d3_AppendVfsAssetPath(char *path, char *ext);
+void * vfs_Tfopen(char *path, char *mode, int root);
+int vfs_ReadDword(void *fp, void *dest);
+void vfs_ReadCString(void *fp, char *dest);
+void * m_alloc(int size, char *tag);
+void m_FreeTracked(void *ptr);
+void CloseVfsStream(void *fp);
 /* ADDRESS: GOLD 0x0044d1f0 */
 void __cdecl d3_LoadTextureSetGold(int name, void **textures, int *outw, int *outh)
 {

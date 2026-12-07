@@ -1,6 +1,6 @@
-extern int __cdecl d2_LockSurface(char *s);
-extern int __cdecl d3_UnlockSurfaceHandle(void *obj);
-void *__cdecl memset(void *dst, int c, unsigned int count);
+extern int d2_LockSurface(char *s);
+extern int d3_UnlockSurfaceHandle(void *obj);
+void *memset(void *dst, int c, unsigned int count);
 
 typedef struct tagRECT {
     int left;

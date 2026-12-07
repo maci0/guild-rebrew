@@ -15,11 +15,11 @@ typedef struct {
 
 extern char *d2_Controls;
 
-void __cdecl d2_SetCurrentFont(int font);
-void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, int zero, int text, int flags);
-void __cdecl fcn_00476750(int a, int b, int c, int d);
-int __cdecl d2_ShowTxt(int x, int y, char *text, int window);
-void __cdecl d2_AssignElementFont(int elem, int font);
+void d2_SetCurrentFont(int font);
+void d2_RenderWrappedText(int x, int y, int w, int h, int zero, int text, int flags);
+void fcn_00476750(int a, int b, int c, int d);
+int d2_ShowTxt(int x, int y, char *text, int window);
+void d2_AssignElementFont(int elem, int font);
 /* ADDRESS: GOLD 0x005bd210 */
 void __cdecl d2_ShowCenteredTxt(int text, int x, int y, int w, int font)
 {

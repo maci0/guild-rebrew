@@ -14,10 +14,10 @@ extern int g_fb9120[32];
 extern int g_fb91ac;
 extern int g_6333cc;
 
-void * __cdecl m_alloc(int size, const char *msg);
-void __cdecl d3_InitSurfaceCache(int mode);
+void * m_alloc(int size, const char *msg);
+void d3_InitSurfaceCache(int mode);
 /* ADDRESS: GOLD 0x0045fa70 */
-void __cdecl d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
+void d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
 {
     int zero;
     d3_TextureBankCount = textures;

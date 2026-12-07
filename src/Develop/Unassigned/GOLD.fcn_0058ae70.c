@@ -32,12 +32,12 @@ extern char *g_143b3d8[];
 extern char *g_144abe0;
 extern char *g_144abe4;
 
-extern SceneEntry *__cdecl d3_GetSceneById(int);
-extern int __cdecl d2_SetForm(int, int);
-extern void __cdecl io_AppendText(const char *);
-extern int __cdecl d2_AddElementToWindow(short, short, int, int);
-extern int __cdecl fcn_005de7a2(char *, const char *, ...);
-extern int __cdecl d2_ShowTxt(int, int, const char *, int);
+extern SceneEntry *d3_GetSceneById(int);
+extern int d2_SetForm(int, int);
+extern void io_AppendText(const char *);
+extern int d2_AddElementToWindow(short, short, int, int);
+extern int fcn_005de7a2(char *, const char *, ...);
+extern int d2_ShowTxt(int, int, const char *, int);
 
 /* ADDRESS: GOLD 0x0058ae70 */
 void __cdecl d2_ShowSceneSelectionInfo(void)

@@ -1,4 +1,4 @@
-int __cdecl d2_GetResourceData(int index);
+int d2_GetResourceData(int index);
 
 extern char *d2_FileObjTable;
 extern char *d2_CurrentFontBank;
@@ -8,7 +8,7 @@ extern int g_5fe724;
 extern int g_5fe728;
 extern int g_f8f084;
 /* ADDRESS: GOLD 0x00476020 */
-int __cdecl d2_SetCurrentFont(int index)
+int d2_SetCurrentFont(int index)
 {
     int rec;
     int slot;

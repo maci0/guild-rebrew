@@ -122,7 +122,7 @@ extern int g_67d374;
 #define HIT_INPUT_RESULT(s) (((s)->flags1d0 & 0x10) ? 1 : 2)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_HitTestRenderableForm(int x, int y);
+int d2_HitTestRenderableForm(int x, int y);
 #endif
 
 /* ADDRESS: GOLDTL 0x0046aee0 */

@@ -6,15 +6,15 @@ extern int d3_CurrentFloor;
 extern char *g_5f35ec;
 extern unsigned char g_fd7c4c[];
 
-extern void __cdecl d3_ReleaseSceneResourceRef(int ref);
-extern void __cdecl m_FreeTracked(void *p);
-extern int __cdecl fcn_005eac10(void *a, void *b, int c);
-extern char __cdecl d3_SetTextureColorKey(void *p, int ckey);
-extern unsigned char __cdecl d3_ReloadTextureSurfaces(void *p);
-extern void __cdecl d3_ResetFloorTileCache(void);
-extern void __cdecl d3_ReloadFloorTextureMipmaps(void *floor);
+extern void d3_ReleaseSceneResourceRef(int ref);
+extern void m_FreeTracked(void *p);
+extern int fcn_005eac10(void *a, void *b, int c);
+extern char d3_SetTextureColorKey(void *p, int ckey);
+extern unsigned char d3_ReloadTextureSurfaces(void *p);
+extern void d3_ResetFloorTileCache(void);
+extern void d3_ReloadFloorTextureMipmaps(void *floor);
 /* ADDRESS: GOLD 0x00414b50 */
-void __cdecl d3_ReleaseSceneTexturesAndFree(int param_1)
+void d3_ReleaseSceneTexturesAndFree(int param_1)
 {
     unsigned char *p;
     unsigned char *fp;

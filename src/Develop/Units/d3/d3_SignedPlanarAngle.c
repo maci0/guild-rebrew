@@ -10,9 +10,9 @@ extern float g_5ebb94;
 extern float g_5ebb98;
 extern float g_5ebb9c;
 extern double g_5eb838;
-extern double __cdecl acos(double);
+extern double acos(double);
 /* ADDRESS: GOLD 0x004539e0 */
-float __cdecl d3_SignedPlanarAngle(float *a, float *b)
+float d3_SignedPlanarAngle(float *a, float *b)
 {
     float first[4];
     float second[4];

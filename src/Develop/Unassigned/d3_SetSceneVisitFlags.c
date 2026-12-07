@@ -4,12 +4,12 @@ extern int g_63349c;
 extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 
-void __cdecl fcn_005de7a2(char *buf, const char *fmt, ...);
-void __cdecl d3_ReleaseFloorGeometryBuffers(int p);
-void __cdecl d3_VisitSceneNodes(int scene, int a, int b, int cb);
+void fcn_005de7a2(char *buf, const char *fmt, ...);
+void d3_ReleaseFloorGeometryBuffers(int p);
+void d3_VisitSceneNodes(int scene, int a, int b, int cb);
 void d3_FreeObjectInflatedBanks(char* object);
 /* ADDRESS: GOLD 0x0043db30 */
-char __cdecl d3_SetSceneVisitFlags(int param_1)
+char d3_SetSceneVisitFlags(int param_1)
 {
     char buf[256];
 

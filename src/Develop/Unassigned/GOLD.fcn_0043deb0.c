@@ -5,12 +5,12 @@ extern int d3_CurrentTick;
 extern int d3_CurrentFloor;
 extern int g_633df8;
 
-void __cdecl fcn_005de7a2(char *buf, const char *fmt, ...);
-void __cdecl fcn_00441ea0(int a);
-void __cdecl fcn_00438e60(int a, int b, int c, void *cb);
-void __cdecl fcn_0045e610(int a, int b);
+void fcn_005de7a2(char *buf, const char *fmt, ...);
+void fcn_00441ea0(int a);
+void fcn_00438e60(int a, int b, int c, void *cb);
+void fcn_0045e610(int a, int b);
 /* ADDRESS: GOLD 0x0043deb0 */
-char __cdecl d3_RefreshSceneForFlags(int flags)
+char d3_RefreshSceneForFlags(int flags)
 {
     char buf[256];
 

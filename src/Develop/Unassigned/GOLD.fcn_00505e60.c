@@ -11,8 +11,8 @@ extern char gm_EntityIdField[];
 extern unsigned char g_770b88[];
 extern unsigned char g_770ce6[];
 extern int g_770be0[];
-extern int __cdecl amt_GetRoleTemplate(int role, OFFICE_ROLE_TEMPLATE *out);
-extern unsigned short *__cdecl gm_LookupEntityRecordById(int id);
+extern int amt_GetRoleTemplate(int role, OFFICE_ROLE_TEMPLATE *out);
+extern unsigned short *gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x00505e60 */
 int __cdecl amt_GetOfficeScore(unsigned short entity, int local_only)

@@ -3,12 +3,12 @@
 #include <stdlib.h>
 extern char str_rb[3];
 extern char g_67d924[];
-int __cdecl _wfopen(void*, int);
-void* __cdecl m_alloc(int, int);
-void __cdecl m_FreeTracked(void*);
+int _wfopen(void*, int);
+void* m_alloc(int, int);
+void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x004754b0 */
-unsigned char __cdecl d2_GetBMPData(void* path, void* pixels, unsigned char a3)
+unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 {
 	BITMAPINFOHEADER hdr;
 	unsigned char v10[2];

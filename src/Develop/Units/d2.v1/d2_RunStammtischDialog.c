@@ -5,19 +5,19 @@ extern int g_14ce8e0;
 extern int g_774654;
 extern char g_6aa924[];
 
-void * __cdecl memset(void *, int, unsigned int);
-void * __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_CenterDialogWindows(void *);
-void __cdecl d2_SetForm(void *, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(int, ...);
-void __cdecl d2_BuildPersonStatusDesc(void *);
-void __cdecl d2_DrawPersonCard(int, int, int, int, void *, int);
-int __cdecl main_RunFrameLoop(void (__cdecl *)(int, int *), unsigned int);
-void __cdecl d2_DestroyForm(void *);
+void * memset(void *, int, unsigned int);
+void * d2_LoadForm(int, int, char *);
+void d2_CenterDialogWindows(void *);
+void d2_SetForm(void *, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int gm_LookupEntityRecordById(int);
+void d2_ClearWindowChildren(int, int);
+int io_AppendText(int, ...);
+void d2_BuildPersonStatusDesc(void *);
+void d2_DrawPersonCard(int, int, int, int, void *, int);
+int main_RunFrameLoop(void (*)(int, int *), unsigned int);
+void d2_DestroyForm(void *);
 
 typedef struct PersonCard {
     int entity;
@@ -31,7 +31,7 @@ typedef struct PersonCard {
 
 /* ADDRESS: GOLDDE 0x00586cc0 */
 /* ADDRESS: GOLDTL 0x005a1e40 */
-void __cdecl d2_RunStammtischDialog(int gebaeude, int *objekt)
+void d2_RunStammtischDialog(int gebaeude, int *objekt)
 {
     int changed;
     void *dlg;

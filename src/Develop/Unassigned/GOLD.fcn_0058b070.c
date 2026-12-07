@@ -29,13 +29,13 @@ extern Player *g_6f5e78;
 extern char g_602548[], g_62aab4[];
 extern char *g_143a614, *g_143a63c, *g_144abf4;
 
-int __cdecl d2_SetForm(int form, int index);
-void __cdecl io_AppendText(const char *text);
-Player *__cdecl d3_GetSceneById(int id);
-int __cdecl d2_AddElementToWindow(short x, short y, int image, int window);
-int __cdecl fcn_005de7a2(char *out, const char *format, ...);
-void __cdecl d2_ShowTxt(short x, short y, const char *text, int window);
-char *__cdecl strcat(char *dest, const char *src);
+int d2_SetForm(int form, int index);
+void io_AppendText(const char *text);
+Player *d3_GetSceneById(int id);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+int fcn_005de7a2(char *out, const char *format, ...);
+void d2_ShowTxt(short x, short y, const char *text, int window);
+char *strcat(char *dest, const char *src);
 
 /* ADDRESS: GOLD 0x0058b070 */
 void __cdecl d2_ShowScenePlayerList(void)

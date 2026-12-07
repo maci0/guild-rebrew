@@ -1,11 +1,11 @@
 #include <mmintrin.h>
-typedef void (__cdecl *BLIT_FN)(short*, int*, int**, unsigned int);
+typedef void (*BLIT_FN)(short*, int*, int**, unsigned int);
 extern int g_fbb900, g_fbbd40, g_fbcd40;
 extern unsigned int g_fbb870, g_fc0d40, g_fc2560, g_fbbd10, g_fbb874;
 extern BLIT_FN g_5fb970;
 extern unsigned char g_631220;
 /* ADDRESS: GOLD 0x0043eef0 */
-void __cdecl d3_BlitFloorTileCells(char* buffer, char* desc)
+void d3_BlitFloorTileCells(char* buffer, char* desc)
 {
  int* corners[4]; int* src; unsigned int y, x, ratio, s; int* lut; unsigned int off; unsigned char* m;
  corners[0] = &g_fbb900; corners[1] = &g_fbbd40; corners[2] = &g_fbcd40;

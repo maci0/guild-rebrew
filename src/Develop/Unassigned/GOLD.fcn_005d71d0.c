@@ -11,13 +11,13 @@ extern int g_6248b0;
 extern int g_6248b4;
 extern int g_6248b8;
 
-void * __cdecl d2_CreateOverlaySprite(int, int, int, int, char *, int, int);
-void __cdecl d2_FreeOverlaySprite(void *);
-void __cdecl d2_ResetDisplaySurface(void);
-void __cdecl d2_SetHudVisibility(int);
-void __cdecl d2_ShowTownOverviewOverlay(void);
-void __cdecl d2_MarkDialogFormControls(int);
-void __cdecl main_RunFrameLoop(int, int);
+void * d2_CreateOverlaySprite(int, int, int, int, char *, int, int);
+void d2_FreeOverlaySprite(void *);
+void d2_ResetDisplaySurface(void);
+void d2_SetHudVisibility(int);
+void d2_ShowTownOverviewOverlay(void);
+void d2_MarkDialogFormControls(int);
+void main_RunFrameLoop(int, int);
 /* ADDRESS: GOLD 0x005d71d0 */
 void __cdecl d2_RunTownViewReturn(void)
 {

@@ -9,16 +9,16 @@ extern unsigned int g_6f231c;
 extern int g_6f22e4, g_633444, g_144089c, g_14408cc, g_144a17c;
 extern char g_627958[], g_62c1c4[], g_62c1b0[], g_62c19c[];
 
-extern char *__cdecl gm_LookupEntityRecordById(int);
-extern int __cdecl fcn_004fbb80(char *, int, int, int, int, char *);
-extern void __cdecl cm_RequestChrMoveToUniverse(int, int, int, char *);
-extern void __cdecl d2_ClearInteractionSlots(void);
-extern int __cdecl main_RunFrameLoop(void (__cdecl *)(char *, char *), int);
-extern int __cdecl RegisterStatusText(char *, int, int);
-extern void __cdecl d2_StartEntfuehrungDialog(char *);
-extern void __cdecl d2_RunLoesegeldDialog(char *);
-extern void __cdecl d2_AttemptThiefRescue(char *);
-extern void __cdecl ch_DestroyCharacter(int);
+extern char *gm_LookupEntityRecordById(int);
+extern int fcn_004fbb80(char *, int, int, int, int, char *);
+extern void cm_RequestChrMoveToUniverse(int, int, int, char *);
+extern void d2_ClearInteractionSlots(void);
+extern int main_RunFrameLoop(void (*)(char *, char *), int);
+extern int RegisterStatusText(char *, int, int);
+extern void d2_StartEntfuehrungDialog(char *);
+extern void d2_RunLoesegeldDialog(char *);
+extern void d2_AttemptThiefRescue(char *);
+extern void ch_DestroyCharacter(int);
 
 /* ADDRESS: GOLD 0x005a5d10 */
 void __cdecl d2_RunAbductionDialog(char *record, char *universe)

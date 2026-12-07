@@ -18,21 +18,21 @@ extern int g_14673a0;
 extern char io_LastKeyScancode;
 extern int g_6f22a0;
 
-extern int __cdecl d2_LoadForm(int, int, char *);
-extern void __cdecl d2_CenterTopLevelWindows(int);
-extern int __cdecl d2_SetForm(int, int);
-extern int __cdecl d2_AddElementToWindow(short, short, int, int);
-extern void __cdecl d2_AssignElementFont(int, int);
-extern void __cdecl d2_SetControlText(int, char *);
-extern int __cdecl d2_TestTutorialFlag0x6f263c(int);
-extern void __cdecl d2_SetElementValue(int, int);
-extern int __cdecl main_RunFrameLoop(void (__cdecl *)(void), int);
-extern int __cdecl d2_GetControlValue(int);
-extern void __cdecl d2_ToggleMessageFilterFlag(int, int);
-extern void __cdecl d2_FreeWindowSlot(int);
+extern int d2_LoadForm(int, int, char *);
+extern void d2_CenterTopLevelWindows(int);
+extern int d2_SetForm(int, int);
+extern int d2_AddElementToWindow(short, short, int, int);
+extern void d2_AssignElementFont(int, int);
+extern void d2_SetControlText(int, char *);
+extern int d2_TestTutorialFlag0x6f263c(int);
+extern void d2_SetElementValue(int, int);
+extern int main_RunFrameLoop(void (*)(void), int);
+extern int d2_GetControlValue(int);
+extern void d2_ToggleMessageFilterFlag(int, int);
+extern void d2_FreeWindowSlot(int);
 
 /* ADDRESS: GOLD 0x005d8060 */
-void __cdecl d2_ShowTutorialOptionsDialog(void)
+void d2_ShowTutorialOptionsDialog(void)
 {
     int window;
     int i;

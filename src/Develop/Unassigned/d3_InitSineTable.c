@@ -4,9 +4,9 @@ extern int g_633b0c;
 extern int g_633b08;
 extern int g_633b10;
 extern float g_fb993c[];
-extern double __cdecl acos(double);
+extern double acos(double);
 /* ADDRESS: GOLD 0x00453910 */
-void __cdecl d3_InitSineTable(int param_1, int param_2)
+void d3_InitSineTable(int param_1, int param_2)
 {
     int i;
 

@@ -9,8 +9,8 @@ extern int g_144abf0;
 extern int g_9364dc;
 extern char *d2_Controls;
 
-void __cdecl d2_SetForm(int form, int value);
-int __cdecl d2_CreateButtonRow();
+void d2_SetForm(int form, int value);
+int d2_CreateButtonRow();
 
 /* ADDRESS: GOLD 0x0058ac10 */
 void __cdecl d2_ShowPlayerSelectionForm(void)

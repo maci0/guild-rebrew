@@ -10,8 +10,8 @@ extern short g_1460aec;
 extern short g_1460aee;
 extern int g_1460af0;
 
-void __cdecl nt_ResetPacketStats(void);
-void __cdecl nt_ReportWinsockError(int error);
+void nt_ResetPacketStats(void);
+void nt_ReportWinsockError(int error);
 
 /*
  * This aggregate pins the stack layout observed in the disassembly.
@@ -27,7 +27,7 @@ struct NtConnectLocals {
     WSADATA startup;              /* +0x1A4 */
 };
 /* ADDRESS: GOLD 0x00424990 */
-int __cdecl nt_ConnectToHost(char *host, int port)
+int nt_ConnectToHost(char *host, int port)
 {
     struct NtConnectLocals l;
     SOCKET sock;

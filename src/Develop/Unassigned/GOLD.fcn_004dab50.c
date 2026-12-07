@@ -23,21 +23,21 @@ extern int g_f8a668;
 extern int g_6ed938;
 extern short *g_6ed980;
 
-int __cdecl amt_FindOfficeSlotByKey(int key, void *dst);
-int __cdecl amt_GetRoleTemplate(int role, void *out);
-int __cdecl amt_CollectOfficeCandidates(int role, int max, unsigned char **out);
-unsigned char * __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl ai_SelectOfficeCandidate(int key, unsigned short *out, int *ids, int *local54);
-int __cdecl d2_LoadForm(int a, int b, const char *name);
-int __cdecl fcn_00475840(int handle, int flag);
-int __cdecl d2_SetForm(int handle, int mode);
-int __cdecl io_AppendText(int first, ...);
-int __cdecl d2_GetWindowListItem(int handle, int item, int index);
-int __cdecl d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id);
-int __cdecl d2_UpdateProgressBar(int h, int total, int reset);
-int __cdecl main_RunFrameLoop(int (__cdecl *callback)(void), int flags);
-void __cdecl d2_FreeWindowSlot(int handle);
-int __cdecl d2_RunCouncilVoteDialog(void);
+int amt_FindOfficeSlotByKey(int key, void *dst);
+int amt_GetRoleTemplate(int role, void *out);
+int amt_CollectOfficeCandidates(int role, int max, unsigned char **out);
+unsigned char * gm_LookupEntityRecordById(int id);
+int ai_SelectOfficeCandidate(int key, unsigned short *out, int *ids, int *local54);
+int d2_LoadForm(int a, int b, const char *name);
+int fcn_00475840(int handle, int flag);
+int d2_SetForm(int handle, int mode);
+int io_AppendText(int first, ...);
+int d2_GetWindowListItem(int handle, int item, int index);
+int d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id);
+int d2_UpdateProgressBar(int h, int total, int reset);
+int main_RunFrameLoop(int (*callback)(void), int flags);
+void d2_FreeWindowSlot(int handle);
+int d2_RunCouncilVoteDialog(void);
 /* ADDRESS: GOLD 0x004dab50 */
 int __cdecl d2_RunOfficeCandidateElection(int key, unsigned short *out, int *ids, int *param_4)
 {

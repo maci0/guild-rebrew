@@ -13,7 +13,7 @@ extern char* g_1052ba4;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044e4a0 */
-char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
+char* d3_LoadAnimStream(char* name, char* a, int b)
 {
 	char buf[0x100];
 	char* o;
@@ -38,7 +38,7 @@ char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
 #else
 /* ADDRESS: GOLDTL 0x0044c620 */
 /* ADDRESS: GOLDDE 0x00442ac0 */
-char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
+char* d3_LoadAnimStream(char* name, char* a, int b)
 {
 	char buf[0x100];
 	char* o;

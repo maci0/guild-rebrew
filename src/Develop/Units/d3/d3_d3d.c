@@ -20,7 +20,7 @@ extern void *g_63341c;
 extern unsigned int g_6334a0;
 extern int g_14661a4;
 /* ADDRESS: GOLD 0x00435fb0 */
-void __cdecl d3_ClearViewport(void)
+void d3_ClearViewport(void)
 {
     int mr[4];
     unsigned char first;
@@ -58,7 +58,7 @@ void __cdecl d3_ClearViewport(void)
 }
 
 /* Inferred function name; native unit and buffer name are attested. */
-void __cdecl d3d_PrecacheTexture(void* t)
+void d3d_PrecacheTexture(void* t)
 {
     int result;
     void* device;
@@ -83,7 +83,7 @@ void __cdecl d3d_PrecacheTexture(void* t)
 }
 
 /* ADDRESS: GOLD 0x004360e0 */
-void __cdecl d3_PrecacheTexture(void* texture)
+void d3_PrecacheTexture(void* texture)
 {
 	if (texture != 0) {
 		d3d_LastResult = ((int (__stdcall*)(void*, int, void*)) (*(int**) d3d_Device)[0x98 / 4])(d3d_Device, 0, texture);
@@ -98,7 +98,7 @@ void __cdecl d3_PrecacheTexture(void* texture)
 }
 #endif
 
-void __cdecl d3d_EndScene(void)
+void d3d_EndScene(void)
 {
     int result;
     void* device;
@@ -124,7 +124,7 @@ typedef int (__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
 
 /* Inferred name: preserves Gold's cached blending and alpha-test transitions. */
 /* ADDRESS: GOLD 0x004387b0 */
-void __cdecl d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
+void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
 {
     unsigned char key;
     int enabled;

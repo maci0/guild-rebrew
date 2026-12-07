@@ -8,7 +8,7 @@ void __cdecl d3_LoadTextureSetGold(int, int *, int *, int *);
 int __cdecl fcn_0044d330(char *, int, int, int, int);
 void __cdecl m_FreeTracked(int);
 /* ADDRESS: GOLD 0x0044df40 */
-int __cdecl d3_LoadModelTemplate(int param_1, int param_2)
+int d3_LoadModelTemplate(int param_1, int param_2)
 {
     int iVar2;
     char *pcVar3;

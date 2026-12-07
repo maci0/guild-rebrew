@@ -1,8 +1,8 @@
 extern int g_6ed938;
 extern char *d2_Controls;
 
-int __cdecl d2_ShowTxt(int, int, int, int);
-void __cdecl d2_AssignElementFont(int, int);
+int d2_ShowTxt(int, int, int, int);
+void d2_AssignElementFont(int, int);
 /* ADDRESS: GOLD 0x005bd2e0 */
 void __cdecl d2_ShowRightAlignedTxt(int param_1, int param_2, int param_3, int param_4, int param_5)
 {

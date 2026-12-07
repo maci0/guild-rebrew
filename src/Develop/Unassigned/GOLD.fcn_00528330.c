@@ -1,8 +1,8 @@
 extern int d3_ActiveScene;
 extern char g_770b82[];
-void __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
+void d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
 /* ADDRESS: GOLD 0x00528330 */
-void __cdecl d3_VisitBuildingScene651c0(int param_1)
+void d3_VisitBuildingScene651c0(int param_1)
 {
     unsigned short idx;
     char kind;

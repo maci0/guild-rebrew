@@ -29,7 +29,7 @@ char __cdecl d3_RefreshObjectMesh(char *param_1, int *param_2)
     if (param_2[0] != 0) {
         index = param_2[3];
         param_2[3] = index + 1;
-        ((void (__cdecl *)(int, int, int))param_2[0])(0, index, param_2[2]);
+        ((void (*)(int, int, int))param_2[0])(0, index, param_2[2]);
     }
 
     strcpy(acStack_100, *(char **)(*(int *)(param_1 + 0x1ec) + 0x104));

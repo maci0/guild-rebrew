@@ -15,14 +15,14 @@ extern unsigned char g_1464fbc;
 extern unsigned short g_f8a11c;
 extern unsigned int g_f8a640;
 extern const char g_5fed80[];
-int __cdecl shp_BuildLightTable(signed char bias);
-int __cdecl fcn_005de7a2(char *buffer, const char *format, ...);
+int shp_BuildLightTable(signed char bias);
+int fcn_005de7a2(char *buffer, const char *format, ...);
 #endif
 
 /* ADDRESS: GOLDTL 0x00477520 */
 /* ADDRESS: GOLDDE 0x00469280 */
 /* ADDRESS: GOLD 0x00479de0 */
-int __cdecl shp_InitRenderState(int suppressDraw, int blendMode)
+int shp_InitRenderState(int suppressDraw, int blendMode)
 {
 #if defined(REBREW_GOLD)
     char message[132];
