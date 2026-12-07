@@ -1,7 +1,4 @@
 #include "Develop/Units/Msx/msx.h"
-#ifdef REBREW_GOLD
-#define fcn_004c3140 msx_SetAmbientVolumeImpl
-#endif
 #define RED(c) ((unsigned char) (c))
 #define GREEN(c) ((unsigned char) (((unsigned short) (c)) >> 8))
 #define BLUE(c) ((unsigned char) ((c) >> 16))
