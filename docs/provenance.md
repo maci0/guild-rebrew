@@ -38589,3 +38589,7 @@ five targets. The existing English server DLL matched the reference and all
 Merged PRs #18 and #19 with their original Git authors. Retained every named function identity from main and kept its edition-specific contracts where changes overlapped. Gold cutscene 0x004d63e0 now uses the four offsets verified against its own native operands. GoldTL and German offsets are unchanged. Decision owner is the repository maintainer.
 
 Verification included 87 passing project tests, a fresh Gold cutscene RELOC verdict and byte-identical raw links for both servers. The isolated German link used local copies of the pinned SDK import libraries. Evidence is in .scratch/pr19-gold-cutscene-fixed.json and .scratch/pr19-combined-server*.log. Client links and the metadata gate remain pending.
+
+## 2026-12-07: pin Rebrew 6.116.0
+
+Updated the dependency and wheel URL at the maintainer's request. The regenerated lockfile resolves Rebrew 6.116.0. The frozen environment reports that version and the instruction refresh found no drift.
