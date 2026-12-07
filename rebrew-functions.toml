@@ -871380,6 +871380,21 @@ purpose = "retired mis-bound claim: native at 0x513d40 is a name/registration fu
 
 [source.files."src/Develop/Units/vfs/txt_text_entries.c".GOLDTL]
 purpose = "Native-sized client text-pointer table storage; one owner for indexed text-resource entries."
+
+[source.files."src/crt_region/crt_imports.c".GOLDTL]
+purpose = "Historical IAT include experiment, excluded from current builds; linker-supplied imports retained as evidence."
+
+[source.files."src/crt_region/crt_imports.c".SERVER]
+purpose = "Historical IAT include experiment, excluded from current builds; linker-supplied imports retained as evidence."
+
+[source.files."src/crt_region/data_globals.c".SERVER]
+purpose = "Historical CRT replacement globals, excluded from current builds; stock LIBCMT owns native storage."
+
+[source.files."src/crt_region/rdata_restore.c".SERVER]
+purpose = "Historical raw .rdata blob for the retired postlink experiment; excluded from current builds."
+
+[source.files."src/crt_region/section_spans.c".SERVER]
+purpose = "Historical span declarations, excluded from current builds; extern only, no storage owner."
 ["GOLD.0x004cfe70"]
 size = 50
 updated_by = "test"

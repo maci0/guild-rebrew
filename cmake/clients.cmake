@@ -72,6 +72,7 @@ if(REBREW_BUILD_GOLD)
   # Same rule as server.dll: marker-selected, never globbed. The shared tree
   # holds SERVER/GOLDTL TUs that must not link into the GOLD client.
   rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
+  list(FILTER GOLD_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLD_SOURCES)
   rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c)
 
@@ -104,6 +105,7 @@ endif()
 if(REBREW_BUILD_GOLDTL)
   # Same rule as server.dll: marker-selected, never globbed.
   rebrew_load_target_inputs("Europa1400Gold_TL.exe" GOLDTL)
+  list(FILTER GOLDTL_SOURCES EXCLUDE REGEX "/crt_region/")
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
