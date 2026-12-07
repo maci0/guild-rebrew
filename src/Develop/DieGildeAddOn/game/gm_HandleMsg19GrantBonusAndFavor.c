@@ -3,7 +3,6 @@ extern char gm_SlotTableKindView[];
 #include <string.h>
 
 extern unsigned short* gm_LookupEntityRecordById(int id);
-extern int gm_MapEntityStatRange(int type);
 extern int gm_HasActiveSpecialObject(unsigned short* rec, int mode);
 extern int gm_RandomMod(int range);
 extern void cm_RequestCopyEntityData(int a, int b, int c, int d);

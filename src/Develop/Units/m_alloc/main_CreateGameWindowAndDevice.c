@@ -4,17 +4,13 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/Error/error.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void io_LoadIniSettings(void);
 extern void main_PumpWindowMessages(void);
 extern char d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
 extern void ReportClientMessage(char*);
 extern void m_ShutdownAllocator(void);
 extern char d3_Init(void*, HWND, int);
 extern void io_InitDirectInputMouse(HWND, int, int);
-extern void io_SetMouseSensitivity(int);
-extern int main_IsScreensaverActive(void);
 extern void main_SetScreensaverActive(int);
-extern void gm_ApplyGameSettings(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 extern int d2_Open(HWND, int, int, char*, char*);
 extern void d2_InitOverlayState(void);

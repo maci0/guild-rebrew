@@ -36,10 +36,7 @@ extern int io_FormatTextBuffer(char*, int);
 extern int d2_ShowModalMessageBox(char*, int);
 extern int cm_StepCommandQueue(void);
 extern int main_RunFrameLoop(void*, int);
-extern void d2_InitNetLobbyButtons(void);
 extern int d2_InitNetLobbyScrollbar(void);
-extern void d2_DrawCityCoatOfArms(void);
-extern void d2_DrawNetLobbyPlayerInfo(void);
 extern int d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char io_LastKeyScancode;

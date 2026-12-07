@@ -2,7 +2,6 @@
 extern int d2_LoadForm(int a, int b, const char *name);
 extern void d2_CenterDialogWindows(int obj);
 extern void d2_SetForm(int obj, int a);
-extern int main_GetLanguage(void);
 int io_AppendText(char*, ...);
 extern int d2_GetWindowListItem(int obj, int a, int b);
 extern int d2_CreateRadioGroup(int a, int b, int c, int d);
@@ -11,7 +10,6 @@ extern void d2_DestroyForm(int obj);
 extern void d2_UpdateRadioGroup(int obj);
 extern void hst_SetHistoryScrollModeFlag(int a);
 extern void d2_SetFormVisibility(int obj, int a);
-extern int d2_RunChooseMissionDialog(void);
 extern int cut_PlayEventScript(const char *name);
 extern void cut_WaitForScript(int a);
 extern int gm_FindHeadIconIndex(const char *name);

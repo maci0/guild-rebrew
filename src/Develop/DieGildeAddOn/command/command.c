@@ -92,7 +92,6 @@ extern int gm_eval_SlotVoll(char*, int, int);
 
 
 
-extern int amt_ValidateOfficeCandidate(int*);
 int amt_ValidateCommand(char*);
 
 
@@ -1339,7 +1338,6 @@ void gm_AllocBuildingDefaults(uchar*);
 void gv_UpgradeField(uchar*);
 void gm_ObjectsAvailble(int);
 
-extern unsigned int amt_ValidateAndAssignOffice(unsigned int*);
 int amt_ExecuteOfficeAssignment(char*);
 
 
@@ -1385,7 +1383,6 @@ int gv_SetGraveHolder(void*);
 int gv_ActivateSection(uchar*);
 int gv_UpdateGraveCondition(void*);
 int gv_ValidateEntityAction(void*);
-extern int gv_MoveSlotEntry(void*);
 
 uint gv_ExAllocGraveyardWorker(void*);
 

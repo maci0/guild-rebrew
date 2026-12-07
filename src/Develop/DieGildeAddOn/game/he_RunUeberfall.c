@@ -48,7 +48,6 @@ extern void he_FreeAction(char*);
 extern void d3_SelectSceneContext(int, int);
 extern char* d3_FindSceneObject(int, int, int, char*);
 extern void d3_TransformPoint(char*, char*, float*);
-extern void he_CharacterBehavior(char*, int);
 extern char* he_StartHandlungSearch(int, int, int);
 extern char* he_fn_Handlung(void);
 extern char* gm_FindRecordById(int);
@@ -57,7 +56,6 @@ extern char* gm_QueryEntities(int, ...);
 extern char* gm_StartFilteredEntitySearch(int, int, int);
 extern void* cut_FindCutscene(int, int);
 extern int gm_RandomMod(unsigned short);
-extern void gm_EquipDuelist(char*, unsigned char);
 extern int cm_EnqueueStagedPacket(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
