@@ -22,8 +22,28 @@ fi
 
 # `summary.passed` includes EXACT and RELOC rows, including library rows;
 # `library_passed` is that library subset. PROVEN is not a byte match.
-BASELINE=${BASELINE:-316}
+BASELINE="${BASELINE:-316}"
 rc=0
+# cmake re-runs configure inside `cmake --build`, where the shell function
+# above is invisible: toolchain-rebrew-msvc.cmake needs a real executable on
+# PATH or REBREW_EXECUTABLE (absolute). Export the resolved one so a bare
+# `bash scripts/gate.sh` reaches the same rebrew as the wrapper above.
+if [ -z "${REBREW_EXECUTABLE:-}" ]; then
+    if [ -n "${REBREW_BIN:-}" ]; then
+        case "$REBREW_BIN" in
+            /*) ;;
+            *) REBREW_BIN="$(pwd)/$REBREW_BIN" ;;
+        esac
+        REBREW_EXECUTABLE="$REBREW_BIN"
+    elif [ -x .venv/bin/rebrew ]; then
+        REBREW_EXECUTABLE="$(pwd)/.venv/bin/rebrew"
+    elif _rb=$(command -v rebrew 2>/dev/null); then
+        REBREW_EXECUTABLE="$_rb"
+    fi
+    if [ -n "${REBREW_EXECUTABLE:-}" ]; then
+        export REBREW_EXECUTABLE
+    fi
+fi
 
 # Build-tree integrity.  build/ is gitignored, so no other check here can see it:
 # a hand-edited build.make leaves git status clean, lint clean, verify unchanged,
@@ -93,8 +113,15 @@ if ! rebrew verify --no-cache --functions --jobs 2 --text --raw-link --data --wh
 fi
 if ! python3 - .scratch/gate-verify.json "$BASELINE" <<'PYEOF'
 import json, sys
-with open(sys.argv[1]) as handle:
-    report = json.load(handle)
+try:
+    with open(sys.argv[1]) as handle:
+        report = json.load(handle)
+except (OSError, ValueError) as exc:
+    print("verification report unreadable: %s" % exc)
+    raise SystemExit(1)
+if not isinstance(report, dict) or "summary" not in report:
+    print("verification report incomplete: %s" % str(report)[:200])
+    raise SystemExit(1)
 summary = report["summary"]
 print("Verification: %d/%d passed" % (summary["passed"], summary["total"]))
 print("baseline %s: %d passed" % (sys.argv[2], summary["passed"]))
@@ -218,7 +245,7 @@ for pin_file in "$pin_dir/flags.make" "$pin_dir/build.make" "$pin_dir/link.txt";
 done
 if [ "$pin_scan_rc" -eq 0 ]; then
     pins=$(grep -h -oE '/REBREW_TOOLCHAIN:[A-Za-z0-9._-]+' \
-        "$pin_dir/flags.make" "$pin_dir/build.make" "$pin_dir/link.txt")
+        "$pin_dir/flags.make" "$pin_dir/build.make" "$pin_dir/link.txt" | sort -u)
     pin_scan_rc=$?
 fi
 if [ "$pin_scan_rc" -gt 1 ]; then
@@ -256,6 +283,10 @@ if cmp -s original/Server/server.dll build/server.dll; then
     echo "raw-link .data 0, baseline 0 held"
     echo "OBJECTIVE GAP: 0 bytes between the raw link and the reference"
     echo "  of which: 0 differing bytes in the common prefix, 0 bytes of size shortfall"
+elif [ ! -f original/Server/server.dll ] || [ ! -f build/server.dll ]; then
+    echo "REGRESSION: missing deliverable or reference for byte comparison"
+    ls -l original/Server/server.dll build/server.dll 2>&1 | head -3
+    rc=1
 else
     echo "REGRESSION: the deliverable differs from the reference"
     cmp original/Server/server.dll build/server.dll | head -3
