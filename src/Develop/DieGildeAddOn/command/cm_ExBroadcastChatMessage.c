@@ -5,7 +5,6 @@
 extern char lb_QuickChatBuffer[];
 extern char str_dollar_A[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x004b9f30 */
 int cm_ExBroadcastChatMessage(char* cmd, char* result)

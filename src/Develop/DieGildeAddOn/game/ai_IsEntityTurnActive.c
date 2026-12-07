@@ -1,6 +1,5 @@
 #include "Develop/Units/net/net.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 

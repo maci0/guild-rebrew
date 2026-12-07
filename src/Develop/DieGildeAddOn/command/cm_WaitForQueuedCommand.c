@@ -1,7 +1,6 @@
 
 
 
-extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 

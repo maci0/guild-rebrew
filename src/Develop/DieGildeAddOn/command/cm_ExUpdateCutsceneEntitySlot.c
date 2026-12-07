@@ -4,7 +4,6 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* gm_LookupEntityRecordIn32SlotTable(int);
