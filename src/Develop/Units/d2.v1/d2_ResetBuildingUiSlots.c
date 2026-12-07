@@ -36,7 +36,7 @@ extern Panel d2_ProductionPanels[16];
 extern int d2_ProduktionCategoryFilter;
 extern Slot d2_WareProdSlots[16];
 extern Slot_778da0 d2_StockUiSlots[16];
-extern Slot_778da0 d2_TradeCartUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[8];
 
 /* ADDRESS: GOLDDE 0x00579e00 */
 void d2_ResetBuildingUiSlots(void)
@@ -98,7 +98,7 @@ void d2_ResetBuildingUiSlots(void)
 		d2_StockUiSlots[i].x24 = -1;
 		d2_StockUiSlots[i].x34 = -1;
 	}
-	for (i = 0; i < 16; i++) {
+	for (i = 0; i < 8; i++) {
 		d2_TradeCartUiSlots[i].x0 = 0;
 		d2_TradeCartUiSlots[i].x4 = -1;
 		d2_TradeCartUiSlots[i].x8 = i % 4 * 64 + 16;

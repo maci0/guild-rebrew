@@ -10,7 +10,6 @@ extern float d3_ZeroVec4[4];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern float flt_30_0;
-extern float flt_75_0;
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
@@ -149,10 +148,10 @@ void d2_DrawCameraPanArrows(void)
     }
     d2_SetClipRect(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
     if (up == 2)
-        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * *(float*) &flt_525_0 - flt_30_0),
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (*(float*) &flt_525_0 * d2_UiScale - flt_30_0),
                      d2_ScreenSurface, res, 0);
     else if (up == 1)
-        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * *(float*) &flt_525_0 - flt_30_0),
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (*(float*) &flt_525_0 * d2_UiScale - flt_30_0),
                      d2_ScreenSurface, res, 1);
     if (left == 2)
         d2_DrawSpriteFromSet(8, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 2);
@@ -163,8 +162,8 @@ void d2_DrawCameraPanArrows(void)
     else if (right == 1)
         d2_DrawSpriteFromSet(d2_ViewportWidth - 0x28, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 5);
     if (down == 2)
-        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * flt_75_0), d2_ScreenSurface, res, 6);
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * 75.0f), d2_ScreenSurface, res, 6);
     else if (down == 1)
-        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * flt_75_0), d2_ScreenSurface, res, 7);
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * 75.0f), d2_ScreenSurface, res, 7);
 }
 #endif

@@ -5,7 +5,7 @@ extern char str_RollenKurz_s_01[];
 extern double dbl_1_1;
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_StockUiSlots[16];
-extern Slot_778da0 d2_TradeCartUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[8];
 /*
  * Move the selected goods from the warehouse for every stock slot that covers
  * the requested amount, refresh the slot display and report the remainder.

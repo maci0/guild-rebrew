@@ -18,7 +18,7 @@ typedef struct {
 extern Pair g_778d48[4];
 extern Pair d2_WareOutputLanes[2];
 extern Slot_778da0 d2_StockUiSlots[16];
-extern Slot_778da0 d2_TradeCartUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[8];
 
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);

@@ -63636,12 +63636,12 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLD.0x006f58a0"]
-type = "Slot_778da0[16]"
+type = "Slot_778da0[8]"
 name = "d2_TradeCartUiSlots"
 size = 448
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-07T23:43:54+00:00"
 
 ["GOLD.0x006f5a60"]
 type = "int"
@@ -66687,14 +66687,6 @@ size = 16
 section = ".rdata"
 updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
-
-["GOLDTL.0x00665f84"]
-type = "int[4]"
-name = "d2_GraveSlotObjektIds"
-size = 16
-section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x00665fb0"]
 type = "double"
@@ -75782,12 +75774,12 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x007796e0"]
-type = "Slot_778da0[16]"
+type = "Slot_778da0[8]"
 name = "d2_TradeCartUiSlots"
 size = 448
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-07T23:43:21+00:00"
 
 ["GOLDTL.0x007798a0"]
 type = "int"
@@ -79193,14 +79185,6 @@ size = 16
 section = ".rdata"
 updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
-
-["GOLDDE.0x00618e5c"]
-type = "int[4]"
-name = "d2_GraveSlotObjektIds"
-size = 16
-section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x00618e88"]
 type = "double"
@@ -87886,12 +87870,12 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x00721a60"]
-type = "Slot_778da0[16]"
+type = "Slot_778da0[8]"
 name = "d2_TradeCartUiSlots"
 size = 448
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-07T23:43:30+00:00"
 
 ["GOLDDE.0x00721c20"]
 type = "int"
@@ -106674,3 +106658,19 @@ updated_at = "2026-12-07T13:46:32+00:00"
 section = ".bss"
 updated_by = "data"
 updated_at = "2026-12-07T13:46:32+00:00"
+
+["GOLDDE.0x00618e60"]
+name = "d2_GraveSlotObjektIds"
+type = "int[4]"
+size = 16
+section = ".rdata"
+updated_by = "data"
+updated_at = "2026-12-07T23:55:00+00:00"
+
+["GOLDTL.0x00665f88"]
+name = "d2_GraveSlotObjektIds"
+type = "int[4]"
+size = 16
+section = ".rdata"
+updated_by = "data"
+updated_at = "2026-12-07T23:55:04+00:00"

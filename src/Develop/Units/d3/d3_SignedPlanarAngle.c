@@ -65,13 +65,15 @@ float d3_SignedPlanarAngle(float* vecA, float* vecB)
 	float nvb[4];
 	float cr[3];
 	float cross;
+	float* vbY = &vb[1];
+	float* vbZ = &vb[2];
 
 	va[0] = vecA[0];
-	vb[1] = 0.0f;
+	*vbY = 0.0f;
 	va[1] = 0.0f;
 	va[2] = vecA[2];
 	vb[0] = vecB[0];
-	vb[2] = vecB[2];
+	*vbZ = vecB[2];
 	d3_NormalizeVector(va);
 	d3_NormalizeVector(vb);
 	if (CompareVector3WithinTolerance(va, vb, 1.0e-7f)) {
@@ -83,13 +85,13 @@ float d3_SignedPlanarAngle(float* vecA, float* vecB)
 	if (CompareVector3WithinTolerance(va, nvb, 1.0e-7f)) {
 		return -3.1415927f;
 	}
-	cr[0] = vb[2] * va[1] - va[2] * vb[1];
+	cr[0] = vb[2] * va[1] - vb[1] * va[2];
 	cr[1] = vb[0] * va[2] - vb[2] * va[0];
 	cr[2] = vb[1] * va[0] - vb[0] * va[1];
 	cross = d3_BasisUpX * cr[0] + d3_BasisUpY * cr[1] + d3_BasisUpZ * cr[2];
 	if (cross > 0.0f) {
-		return (-asin(vb[2] * va[2] + va[1] * vb[1] + vb[0] * va[0]));
+		return (-asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]));
 	}
-	return (asin(vb[2] * va[2] + va[1] * vb[1] + vb[0] * va[0]) - dbl_two_pi);
+	return (asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]) - dbl_two_pi);
 }
 #endif

@@ -38725,3 +38725,17 @@ The same runs found two stored `RELOC` rows that no longer compiled to their ref
 Receipts: `.scratch/de/r10/`. Decision owner: user ("go ahead with 1").
 
 Gate at 1963ae22f plus this change: both clients link (zero LNK2001/LNK2019/LNK2005), `server_de.dll` raw link byte-identical, lint 0 errors (local W033 and nine GOLDDE W031 from the Steam reference hash only), checkpoint findings all inherited or server. `scripts/gate.sh` FAILS on main itself: `server.dll` differs in 12 bytes, `gm_ObjectsAvailble` (0x10015f70, 710/714) and `gm_AllocSpieler` (0x10018850) `EXACT` -> `NEAR_MATCHING`. Reverting the three headers of 735bd2108 restores `RELOC` for `gm_ObjectsAvailble`; the trigger is removing the four download externs from `rebrew_globals.h` (the `rebrew_types.h` include and `__nfile` rename are neutral; declaring `srv_DownloadState` there does not help). Server rows are left as stored at HEAD for the maintainer.
+
+## 2026-12-08: shared client fixes from a capped Copilot round (r10 pilot)
+
+A Copilot CLI session (claude-opus-5.5, capped at 1,500 AI credits, 1,078 used) worked `GOLDDE` rows that also miss on GoldTL, reading `rebrew source findings` first. Its source changes were reviewed, ported and re-measured on every anchored and bound target; 18 rows rose to `RELOC` and none fell.
+
+- `he_RunEvent053` (GOLDDE 0x00536a10, GOLDTL 0x005505b0) STUB -> RELOC: `ai_FindEntityInFavorRange` takes an 8-byte filter struct by value (native pushes eax=0, ebx=0x400080); slot ids compare as `unsigned short != 0xffff`; the wealth share is one expression.
+- `gm_AgeAndUpdateEntity` (GOLDTL 0x004fe5f0, GOLDDE 0x004ea070, GOLD 0x004fbe90) NEAR -> RELOC: native multiplies by -3.0 before 0.0125.
+- `d2_DrawCameraPanArrows` (GOLDTL 0x004d03e0, GOLDDE 0x004bd6d0) NEAR -> RELOC: native operand order and a 75.0f compiler literal (GOLD 0x004cf370 stays RELOC).
+- `d3_SignedPlanarAngle` (GOLDTL 0x00451380, GOLDDE 0x00446f60) NEAR -> RELOC: the GOLD-shaped `vb[1]`/`vb[2]` stores and operand order (GOLD 0x004539e0 stays RELOC).
+- `InflateClientBlocks` (GOLDTL 0x0045fd70, GOLDDE 0x00454550) NEAR -> RELOC: the relocation names zlib's `border`, not `zlib_InflateBitMasks`; the TU now declares `extern const uInt border[]` (defined `selectany` in `references/zlib/infblock.c`).
+- `d2_ResetBuildingUiSlots` (GOLDDE 0x00579e00, GOLDTL 0x00594340, GOLD 0x0058bcb0) NEAR -> RELOC: `d2_TradeCartUiSlots` holds 8 records (its 448-byte rows / 0x38). The other four extern declarations now say `[8]`, and the stored type is `Slot_778da0[8]` on all three clients (`rebrew data set --type`, digest-guarded); their users stay RELOC.
+- `d2_GraveSlotObjektIds` moved GOLDDE 0x618e5c -> 0x618e60 and GOLDTL 0x665f84 -> 0x665f88 (`rebrew data move`): native code reads `[ebp+0x618e5c]` after `add ebp,4`, and the image holds two four-entry tables, `0xd94 0xd9a 0xda2 0xdaa` from 0x618e50 and `0x1f6 0x1f9 0x1fd 0x201` from 0x618e60 (GoldTL identical at 0x665f78). `d2_InitGraveyardSelectionList` (GOLDDE 0x00570cf0, GOLDTL 0x0058b030) and `d2_RefreshRentAGraveOptions` (GOLDDE 0x005721b0, GOLDTL 0x0058c4f0) NEAR -> RELOC; their GOLD rows stay RELOC.
+
+Lint: no new warnings. Decision owner: user ("use copilot again ... You can burn about 10k usage credits").
