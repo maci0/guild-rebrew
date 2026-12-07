@@ -14,7 +14,6 @@ Paths in this table are relative to `src/Develop/`.
 | `DieGildeAddOnServer/` | Server entry and shared declarations |
 | `Units/` | Error, allocation, VFS, network, audio and renderer units |
 | `Unassigned/` | Bodies whose original module/TU remains unresolved |
-| `DieGildeAddOn/unknown/` | Existing unresolved placement; review alongside `Unassigned/` before moving it |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
@@ -26,7 +25,7 @@ Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c
 `DieGildeAddOn\command\command.c`, `DieGildeAddOn\command\lobbycommands.c`,
 `DieGildeAddOn\game\{aemter,alchemistry_logic,friedhof_logic,sim,spiel}.c`,
 `DieGildeAddOn\loadsave\loadsave.c`, `DieGildeAddOnServer\server.c`, `Units\d2.v1\GFX.C`,
-`Units\d3\{d3_d3d,d3_engine,d3_interface,d3_sky,ts_texture}.c`, `Units\d3_tools\d3_tools.c`,
+`Units\d3\{d3_d3d,d3_engine,d3_interface,d3_sky,ts_texture}.c`,
 `Units\dd_vesa\Dd_vesa.c`, `Units\Error\Error.c`, `Units\m_alloc\m_alloc.c`,
 `Units\Msx\msx.c`, `Units\net\{broadcast,net}.c`, `Units\vfs\vfs.c`.
 

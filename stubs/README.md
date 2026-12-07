@@ -27,9 +27,9 @@ names its link leaves unresolved without it. GoldTL also links the C++
 `ctl_locale_stubs.cpp` object. These supply comparison definitions, including
 zero-filled globals and empty functions. Their declarations do not establish
 native types or allocation sizes. Regenerate the file when a real provider
-becomes available. GoldTL also uses `readd-symbols.rsp` to force
-archive symbols; `readd-members.cmake` currently selects no extra members. Neither
-file establishes original provider selection.
+becomes available. GoldTL also uses `stubs/goldtl/readd-symbols.rsp` (762
+`/INCLUDE:` entries) to force archive symbols. That file does not establish
+original provider selection.
 
 ## Build
 
@@ -54,10 +54,10 @@ CL/LINK/LIB in the pinned images ([toolchain filename](../docs/build.md#prepare-
 GoldTL compiles its resources with a direct Docker invocation, so it needs Docker
 even when the compiler backend is `unshare`.
 
-The scaffold's `/OPT:NOREF` retains selected contributions. Gold's placeholder
-WinMain is in `src/Develop/DieGildeAddOn/game/GOLD.main.c`; GoldTL has a
-reconstructed body. Retention does not establish
-original providers or successful gameplay.
+The scaffold's `/OPT:NOREF` retains selected contributions. Gold's `WinMain`
+in `src/Develop/DieGildeAddOn/game/WinMain.c` is a stub returning 0; GoldTL
+and GoldDE have reconstructed bodies in the same file. Retention does not
+establish original providers or successful gameplay.
 
 ## Compare
 

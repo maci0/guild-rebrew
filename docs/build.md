@@ -31,7 +31,8 @@ The client builds and the SDK extraction steps also need `llvm-ar`, `7z` and
 sudo apt-get install llvm p7zip-full cabextract curl
 ```
 
-CMake compiles C with Wibo inside the pinned image. Timestamped links and
+CMake compiles C through the configured backend (`unshare` in
+`rebrew-project.toml`) inside the pinned image. Timestamped links and
 export generation use Wine to reproduce the native clocks. For direct object
 comparisons, run `REBREW_RUNNER=wibo uv run --frozen rebrew test`.
 
@@ -117,12 +118,14 @@ Prepare the linker and CRT image for both editions.
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
 ```
 
-Each recipe below prepares its edition's VC6 compiler image. Both editions
-use `/MT` and link LIBCMT. [Build facts](general-knowledge.md#configured-build)
+Each recipe below prepares its edition's VC6 compiler image. The English
+server uses `/MT` and links LIBCMT; Gold uses `/ML` and links LIBC
+(`rebrew-project.toml`). [Build facts](general-knowledge.md#configured-build)
 
 The `-docker.cmake` toolchain filename is historical: the driver runs the
-configured backend. Its header comment and the gate's recovery hint still say
-Docker and use `--toolchain`, which needs CMake 3.21+. The commands below use the
+configured backend (`execution_backend = "unshare"` in
+`rebrew-project.toml`). The gate's recovery hint still says Docker and uses
+`--toolchain`, which needs CMake 3.21+. The commands below use the
 [equivalent](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
 `-DCMAKE_TOOLCHAIN_FILE=...`, which works on CMake 3.19.
 
@@ -159,7 +162,8 @@ This produces `server.dll` and `server.map` in `build/`, the raw-link path
 `rebrew-project.toml` names for `server.dll`. Keep each image with its own map.
 CMake reads source selection and TU flags through Rebrew.
 The server target currently selects `REBREW_LEGACY_SERVER_LAYOUT` through
-`rebrew-project.toml`. Successful compilation does not establish byte identity.
+`rebrew-project.toml`, alongside `REBREW_SERVER`. Successful compilation does
+not establish byte identity.
 
 ## Compare the raw output
 

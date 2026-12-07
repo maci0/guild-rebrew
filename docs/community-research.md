@@ -256,21 +256,19 @@ Checked in the local Gold and GoldTL images on 2026-11-24. The server image
 has none of these strings. [Naming](naming_conventions.md) owns adoption rules.
 
 - Both client images contain `ch_SetVisible(): invalid character`. GoldTL
-  `0x00402a00` is bound to `ch_SetVisible` in
-  `src/Develop/DieGildeAddOn/game/GOLDTL.ch_SetVisible.c`. The Gold copy of the
-  same diagnostic is in `src/Develop/Unassigned/ch_SetVisible.c`, which is
-  still named `fcn_00402480`.
+  `0x00402a00` and Gold `0x00402480` are both bound to `ch_SetVisible` in the
+  shared `src/Develop/DieGildeAddOn/game/ch_SetVisible.c`.
 - Both client images contain `ch_Create:Too many characters!`. Keep that
   spelling, including the missing space, when reviewing the GoldTL `0x00403200`
   name. The current definition is `ch_Create` in
-  `src/Develop/Units/m_alloc/GOLDTL.fcn_00403200.c` and reports the string
-  through `g_67534c`.
+  `src/Develop/Units/m_alloc/ch_Create.c` and reports the string through
+  `ReportClientMessage`.
 - GoldTL `0x004050c0` and Gold `0x004047a0` are named `ch_RemoveQueueEntry`.
   That name describes the body. No original spelling is attested for it.
 - Both client images contain
   `gs_AddBeweis(): Executed---- owner = %i, st_id = %i, slot = %i`. Keep
   `Beweis`. The shared definition is `gs_AddBeweis` in
-  `src/Develop/Unassigned/gs_AddBeweis.c` (GoldTL `0x004f5770`, Gold
+  `src/Develop/DieGildeAddOn/game/gs_AddBeweis.c` (GoldTL `0x004f5770`, Gold
   `0x004f3640`).
 
 ## Reuse research carefully
