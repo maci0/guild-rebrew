@@ -38613,3 +38613,7 @@ Rebound incoming resource drawing, font selection, dirty rectangles and display 
 Used the recorded four-integer d3_ViewportRect at 0xfc2930 in all three Gold callers. Kept one Gold link scaffold allocation and matched the existing surface and render flag declarations. Gold viewport setup, clearing, rendering and surface locking verified as RELOC. Decision owner is the repository maintainer.
 
 Reused the existing resource and control allocations during shutdown and profession selection. Reconciled the Gold window-field views with their existing declarations. Shutdown verified as RELOC in all three clients. The changed Gold control, training, subform and evidence-dialog code in this commit also verified as RELOC. Decision owner is the repository maintainer.
+
+## 2026-12-07: refresh inconsistent comparison records
+
+Fresh target comparisons confirmed RELOC for all 31 records whose verdict and similarity fields diverged during the merge. Saved the measurements through Rebrew test. The Gold cutscene receipt includes the edition-specific operand correction. Decision owner is the repository maintainer. Receipts are in .scratch/pr19-remeasure/.
