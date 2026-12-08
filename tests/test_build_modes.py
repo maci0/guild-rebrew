@@ -25,8 +25,10 @@ _CMAKE_BUILD_RE = re.compile(r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*--build(?:\s
 
 def _cmake_build_lines(text: str) -> list[str]:
     # Join backslash continuations first: a build split across lines must
-    # still be checked, and a `--config` on the continuation counts.
-    joined = text.replace("\\\n", " ")
+    # still be checked, and a `--config` on the continuation counts. Join
+    # with "" not " ": a token split mid-token (`--bui\<newline>ld`) is one
+    # shell word, and a space would read it as two tokens no build matches.
+    joined = text.replace("\\\n", "")
     return [line for line in joined.splitlines() if _CMAKE_BUILD_RE.search(line)]
 
 
@@ -50,8 +52,9 @@ def _invocation_segments(line: str, rel: str) -> list[str]:
 
 
 def _names_release(segment: str) -> bool:
-    # `--config Release` and `--config=Release` select the same mode.
-    return re.search(r"--config(?:\s+|=)Release\b", segment) is not None
+    # `--config Release`, `--config=Release`, and quoted `--config
+    # "Release"` / `--config 'Release'` select the same mode.
+    return re.search(r"--config(?:\s+|=)['\"]?Release['\"]?\b", segment) is not None
 
 
 def _names_parallel(segment: str) -> bool:
@@ -223,6 +226,8 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
         "cmake --build build --config Release",
         "cmake --build build --config=Release",
         '"${CMAKE_COMMAND}" --build build --config Release',
+        'cmake --build build --config "Release"',
+        "cmake --build build --config 'Release'",
     ]
     for line in released:
         assert _is_invocation(line, "docs/build.md"), line
@@ -245,8 +250,15 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
         assert segments, line
         assert not all(_names_release(s) and _names_parallel(s) for s in segments), line
     assert _names_release("cmake --build build --config Release")
+    assert not _names_release("cmake --build build --config ReleaseX")
     assert not _is_invocation('echo "cmake --build build"', "scripts/gate.sh")
     assert not _is_invocation("# plain `cmake --build build` cannot", "CMakeLists.txt")
+    # A backslash continuation may split a token mid-token: the shell joins
+    # `--bui\` + `ld` into one word `--build`, so the joined line must be
+    # checked (a space join read it as two tokens and no build matched).
+    split_lines = _cmake_build_lines("cmake --bui\\\nld build --config Release")
+    assert split_lines, "mid-token continuation escaped detection"
+    assert _names_release(split_lines[0])
 
 
 def _custom_target_body(text: str, target: str) -> str:
