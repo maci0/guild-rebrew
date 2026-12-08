@@ -38837,3 +38837,7 @@ Merged adjacent GOLD single-function files 0x5bd210/0x5bd2e0/0x5bd340 into `Unit
 ## 2026-12-08: consolidate Gold scene selection and aligned text
 
 Kept the recovered names and implicit cdecl declarations. Moved six Gold functions into the two reviewed translation units and retained both placement records. All six compile and measure RELOC. Decision owner: repository maintainer.
+
+## 2026-12-08: reconcile Gold naming reviews
+
+Kept `d3_GetObjectEntity` at Gold `0x004ceb70` and `d2_CreateInfoPanelChild` at `0x005ba310`. The former reads the object entity field. The latter allocates and populates the child window. Kept the Gold setter at `0x00417e00` as `d3_SetObjectField40`; its return contract differs from the void volume setter in the other clients. Retained the existing Gold `rd_object` and `evt_CallScriptFunction` providers pending evidence for shared definitions. Both callers and the Gold byte writer already use recovered names. Decision owner: repository maintainer.
