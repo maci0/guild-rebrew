@@ -39201,3 +39201,10 @@ and kept it as a relink dependency. The generated command contains one
 resource argument and the rebuild emits no LNK4042. Only six bytes changed,
 from two reordered Rich header entries. Gate config validation and all 255
 tests passed.
+
+## 2026-12-09 Release 1.44.0
+
+At the maintainer's request, prepared the next minor release after both
+English comparison links passed. All fetched branches were already in
+local main. All 255 script tests passed and both server images matched
+their originals. Rebrew lint warnings block publication.
