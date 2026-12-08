@@ -24195,8 +24195,9 @@ name = "d3_SceneAmbientColor"
 section = ".data"
 file = "src/Develop/Units/d3/d3_BeginScenePass.c"
 note = "Type conflict canonicalized: majority .c declaration 'VECTOR3' (7 of 8 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:29:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T07:20:17+00:00"
+size = 12
 
 ["GOLDTL.0x0067bbdc".verification]
 status = "DISPLACED"
@@ -28811,6 +28812,10 @@ name = "d3_SceneAmbientColorG"
 size = 4
 type = "float"
 section = ".data"
+storage_kind = "alias"
+backing = "d3_SceneAmbientColor"
+updated_by = "data"
+updated_at = "2026-12-08T07:20:17+00:00"
 
 ["GOLDTL.0x0067bbe4"]
 kind = "GLOBAL"
@@ -28818,6 +28823,10 @@ name = "d3_SceneAmbientColorB"
 size = 4
 type = "float"
 section = ".data"
+storage_kind = "alias"
+backing = "d3_SceneAmbientColor"
+updated_by = "data"
+updated_at = "2026-12-08T07:20:17+00:00"
 
 ["GOLDTL.0x00676924"]
 kind = "GLOBAL"
@@ -28949,6 +28958,10 @@ name = "__imp__EnterCriticalSection@4"
 size = 4
 type = "void *"
 section = ".rdata"
+storage_kind = "import"
+link_symbol = "__imp__EnterCriticalSection@4"
+updated_by = "data"
+updated_at = "2026-12-08T07:22:30+00:00"
 
 ["GOLDTL.0x00662070"]
 kind = "GLOBAL"
@@ -28956,6 +28969,10 @@ name = "__imp__LeaveCriticalSection@4"
 size = 4
 type = "void *"
 section = ".rdata"
+storage_kind = "import"
+link_symbol = "__imp__LeaveCriticalSection@4"
+updated_by = "data"
+updated_at = "2026-12-08T07:22:30+00:00"
 
 ["GOLDTL.0x006b71a4"]
 kind = "GLOBAL"
@@ -30153,6 +30170,9 @@ kind = "GLOBAL"
 name = "d3_SceneAmbientColor"
 type = "VECTOR3"
 section = ".data"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-08T07:20:01+00:00"
 
 ["GOLDDE.0x00626498"]
 kind = "GLOBAL"
@@ -30160,6 +30180,10 @@ name = "d3_SceneAmbientColorG"
 size = 4
 type = "float"
 section = ".data"
+storage_kind = "alias"
+backing = "d3_SceneAmbientColor"
+updated_by = "data"
+updated_at = "2026-12-08T07:20:01+00:00"
 
 ["GOLDDE.0x0062649c"]
 kind = "GLOBAL"
@@ -30167,6 +30191,10 @@ name = "d3_SceneAmbientColorB"
 size = 4
 type = "float"
 section = ".data"
+storage_kind = "alias"
+backing = "d3_SceneAmbientColor"
+updated_by = "data"
+updated_at = "2026-12-08T07:20:01+00:00"
 
 ["GOLDDE.0x00621894"]
 kind = "GLOBAL"
@@ -30510,6 +30538,10 @@ name = "__imp__EnterCriticalSection@4"
 size = 4
 type = "void *"
 section = ".rdata"
+storage_kind = "import"
+link_symbol = "__imp__EnterCriticalSection@4"
+updated_by = "data"
+updated_at = "2026-12-08T07:22:21+00:00"
 
 ["GOLDDE.0x00615068"]
 kind = "GLOBAL"
@@ -30517,6 +30549,10 @@ name = "__imp__LeaveCriticalSection@4"
 size = 4
 type = "void *"
 section = ".rdata"
+storage_kind = "import"
+link_symbol = "__imp__LeaveCriticalSection@4"
+updated_by = "data"
+updated_at = "2026-12-08T07:22:21+00:00"
 
 ["GOLDDE.0x006604c4"]
 kind = "GLOBAL"
