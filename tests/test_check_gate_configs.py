@@ -225,6 +225,42 @@ def test_inventory_shape_and_hex_files_fail_closed(tmp_path: Path) -> None:
     assert "not hex" in bad_hex.stdout, bad_hex.stdout
 
 
+def test_stub_generator_inputs_fail_closed(tmp_path: Path) -> None:
+    # SCAFFOLD.txt is the regen --footer and unresolved.txt its --log;
+    # source-closure.json is a dict record. A truncated footer, a
+    # malformed closure, or a non-object closure must fail here, not
+    # at the next regeneration. An empty unresolved.txt is valid.
+    (tmp_path / "stubs" / "gold").mkdir(parents=True)
+    scaffold = tmp_path / "stubs" / "SCAFFOLD.txt"
+    closure = tmp_path / "stubs" / "gold" / "source-closure.json"
+    unresolved = tmp_path / "stubs" / "gold" / "unresolved.txt"
+
+    def run(wanted: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(tmp_path), wanted],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    scaffold.write_text("/* footer */\n")
+    assert run("stubs/SCAFFOLD.txt").returncode == 0
+    scaffold.write_text("  \n")
+    bad = run("stubs/SCAFFOLD.txt")
+    assert bad.returncode == 1 and "empty" in bad.stdout, bad.stdout
+    closure.write_text('{"target": "Gold"}\n')
+    assert run("stubs/gold/source-closure.json").returncode == 0
+    closure.write_text("[1, 2]\n")
+    bad = run("stubs/gold/source-closure.json")
+    assert bad.returncode == 1 and "JSON object" in bad.stdout, bad.stdout
+    closure.write_text("{not json")
+    bad = run("stubs/gold/source-closure.json")
+    assert bad.returncode == 1 and "unreadable as JSON" in bad.stdout, bad.stdout
+    unresolved.write_text("")
+    assert run("stubs/gold/unresolved.txt").returncode == 0
+
+
 def test_uncovered_toml_wanted_fails_closed(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / "other.toml").write_text("ok = 1\n", encoding="utf-8")

@@ -53,6 +53,15 @@ INVENTORY_GLOB = "db/inventory-*.json"
 LAYOUT_GLOB = "layout/*/*"
 DEF_GLOB = "src/*.def"
 STUB_GLOB = "stubs/*/*.rsp"
+# Stub-generator inputs/outputs (stubs/README.md regen command):
+# SCAFFOLD.txt is the --footer appended to both generated symbol_stubs.c
+# files and unresolved.txt the --log they are generated from; an empty
+# log is valid (nothing unresolved left). source-closure.json records
+# the scaffold hashes a closure selection rests on. None selected a
+# hook before, so a truncated footer or malformed closure committed
+# clean and the next regeneration was the first reader.
+STUB_TEXT_GLOBS = ("stubs/*.txt", "stubs/*/*.txt")
+STUB_JSON_GLOB = "stubs/*/*.json"
 RESOURCE_GLOBS = ("stubs/*/res/*.rc", "stubs/*/res/*.ico")
 VENDOR_GLOBS = ("references/vendor/*/*.patch", "references/vendor/*/pristine.sha256")
 EXTRA_FILES = (".python-version", "docs/checkpoint-exceptions.txt")
@@ -155,6 +164,16 @@ def _check_inventory(path: Path) -> list[str]:
         return [f"{path.name} unreadable as JSON: {exc}"]
     if not isinstance(data, list):
         return [f"{path.name} must be a JSON list of {{va, size, name}} rows"]
+    return []
+
+
+def _check_stub_json(path: Path) -> list[str]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"{path.name} unreadable as JSON: {exc}"]
+    if not isinstance(data, dict):
+        return [f"{path.name} must be a JSON object"]
     return []
 
 
@@ -274,8 +293,19 @@ def _check_layout_file(root: Path, rel: str) -> list[str]:
 
 
 def _extra_covered(rel: str) -> bool:
-    patterns = (LAYOUT_GLOB, DEF_GLOB, STUB_GLOB, *RESOURCE_GLOBS, *VENDOR_GLOBS)
+    patterns = (
+        LAYOUT_GLOB,
+        DEF_GLOB,
+        STUB_GLOB,
+        *STUB_TEXT_GLOBS,
+        *RESOURCE_GLOBS,
+        *VENDOR_GLOBS,
+    )
     return rel in EXTRA_FILES or any(Path(rel).match(p) for p in patterns)
+
+
+def _json_covered(rel: str) -> bool:
+    return rel.startswith("db/inventory-") or Path(rel).match(STUB_JSON_GLOB)
 
 
 OWN_SCRIPT = "scripts/check_gate_configs.py"
@@ -341,11 +371,20 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
         rel = path.relative_to(root).as_posix()
         if _wanted(rel):
             errors += _check_layout_file(root, rel)
-    for pattern in (DEF_GLOB, STUB_GLOB, *RESOURCE_GLOBS):
+    for pattern in (DEF_GLOB, STUB_GLOB, *STUB_TEXT_GLOBS, *RESOURCE_GLOBS):
         for path in sorted(root.glob(pattern)):
             rel = path.relative_to(root).as_posix()
             if _wanted(rel):
+                # unresolved.txt is the generator's --log output: empty
+                # is its valid "nothing unresolved" state, not a broken
+                # input. The --footer SCAFFOLD.txt must stay nonempty.
+                if rel.endswith("/unresolved.txt"):
+                    continue
                 errors += _check_nonempty_text(path)
+    for path in sorted(root.glob(STUB_JSON_GLOB)):
+        rel = path.relative_to(root).as_posix()
+        if _wanted(rel):
+            errors += _check_stub_json(path)
     for pattern in VENDOR_GLOBS:
         for path in sorted(root.glob(pattern)):
             rel = path.relative_to(root).as_posix()
@@ -373,7 +412,7 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
                 errors.append(f"{rel} wanted but missing -- not validated")
             elif target.suffix == ".toml" and not _toml_covered(rel):
                 errors.append(f"{rel} wanted but no TOML check covers it -- not validated")
-            elif target.suffix == ".json" and not rel.startswith("db/inventory-"):
+            elif target.suffix == ".json" and not _json_covered(rel):
                 errors.append(f"{rel} wanted but no JSON check covers it -- not validated")
         for rel in sorted(wanted - handled):
             if rel in SHELL_SCRIPTS or rel in (
@@ -419,7 +458,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             "gate configs parse (.clang-format/.clang-tidy/.cmake-format.json/"
             "pyproject/Makefile/TOML stores/script+stub+layout+vendor TOML/"
-            "db inventories/layout blobs/.def/stub rsp+resources/vendor patches/"
+            "db inventories/layout blobs/.def/stub rsp+resources+text/json/vendor patches/"
             ".python-version/checkpoint-exceptions/.pre-commit-config.yaml/shell scripts)"
         )
     return 1 if errors else 0

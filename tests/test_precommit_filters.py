@@ -157,6 +157,11 @@ def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("src/x.h")
     assert "c89-hygiene" in _selected("src/x.c")
     assert "c89-hygiene" in _selected("scripts/check_c89_hygiene.py")
+    # The checker scans src/ + stubs/ whole-tree (gate/make lint); a
+    # stubs-only // comment selected nothing at commit time and only
+    # the whole-tree gate caught it later.
+    assert "c89-hygiene" in _selected("stubs/gold/symbol_stubs.c")
+    assert "c89-hygiene" in _selected("stubs/goldtl/matrix_reflect.c")
 
 
 def test_pyproject_selects_python_linters() -> None:
@@ -197,6 +202,9 @@ def test_build_inputs_select_gate_configs_hook() -> None:
     # Shown read by CMake/gate but matched no hook before: a malformed
     # layout blob/.def/stub rsp committed clean and linked broken.
     for path in (
+        "stubs/SCAFFOLD.txt",
+        "stubs/gold/unresolved.txt",
+        "stubs/gold/source-closure.json",
         ".python-version",
         "docs/checkpoint-exceptions.txt",
         "layout/server.dll/data.hex",

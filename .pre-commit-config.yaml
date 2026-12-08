@@ -78,9 +78,11 @@ repos:
         # rebrew-types.toml is read for the type-bound set (any .c/.h can
         # flip bound/unbound, so a types-only commit scans the whole tree);
         # the checker script itself is a check input, select it too.
+        # stubs/ is in the checker's default scan dirs (whole-tree --check
+        # covers it), so a stubs-only // comment must select this hook too.
         # pass_filenames stays false so --check never sees the .toml path,
         # which _collect_files would scan as zero files and pass silently.
-        files: '(^src/.*\.(c|h)$|^rebrew-types\.toml$|^scripts/check_c89_hygiene\.py$)'
+        files: '(^((src|stubs)/.*\.(c|h))$|^rebrew-types\.toml$|^scripts/check_c89_hygiene\.py$)'
 
     # Config files the tool hooks read but never select (they lint only
     # .c/.py/CMake files): managed TOML stores, script/stub/layout/vendor
@@ -93,7 +95,7 @@ repos:
         name: gate configs parse
         entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
         language: system
-        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+/[^/]+\.toml|stubs/[^/]+/[^/]+\.rsp|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/[^/]+\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/vendor\.toml|references/vendor/[^/]+/[^/]+\.patch|references/vendor/[^/]+/pristine\.sha256|db/inventory-[^/]+\.json)$'
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/[^/]+\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/vendor\.toml|references/vendor/[^/]+/[^/]+\.patch|references/vendor/[^/]+/pristine\.sha256|db/inventory-[^/]+\.json)$'
 
     -   id: ty
         name: ty

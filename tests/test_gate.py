@@ -513,6 +513,9 @@ def test_gate_runs_gate_configs_check() -> None:
     text = GATE.read_text()
     assert "scripts/check_gate_configs.py" in text
     assert "gate configs check failed" in text
+    # Kept timings need a per-run boundary or successive runs' step
+    # lines merge into one apparent run.
+    assert "[timing] gate run start" in text
 
 
 def test_gate_lib_matches_both_d3dx8_clients() -> None:
