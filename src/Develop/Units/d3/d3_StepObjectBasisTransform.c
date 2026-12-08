@@ -6,7 +6,7 @@ extern void d3_ComposeObserverMatrix(void*, void*, int, float*);
 extern float* __stdcall D3DXMatrixTranspose(float*, const float*);
 extern float d3_WrapYawDelta(float*, float*);
 extern void d3_BuildEulerRotationMatrix(float*, float*);
-extern float* __stdcall D3DXMatrixMultiplyDispatch(float*, const float*, const float*);
+extern float* __stdcall fcn_005eb970(float*, const float*, const float*);
 extern void d3_MatrixToEulerAngles(float*, float*);
 extern char d3_QuadViewEnabled;
 extern float flt_0_0;
@@ -110,11 +110,11 @@ int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos,
 			d3_ComposeObserverMatrix(self,
 			             ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
 			d3_BuildEulerRotationMatrix(pos, r);
-			D3DXMatrixMultiplyDispatch(q, p, r);
+			fcn_005eb970(q, p, r);
 			if (self->flags0.u8 & 0x20) {
 				d3_MatrixToEulerAngles(q, outB);
 			} else {
-				D3DXMatrixMultiplyDispatch(p, q, m);
+				fcn_005eb970(p, q, m);
 				d3_MatrixToEulerAngles(p, outB);
 			}
 			flag = 1;

@@ -9,8 +9,8 @@ extern float d3_ProjectionMatrix[];
 
 extern void d3_UpdateObjectCameraTransform(int scene, char* data, int flag);
 extern void d3_BlendMeshVertices(int device, unsigned int* flags, void* bbox, int mode);
-extern void __stdcall D3DXVec3TransformCoordDispatch(float* dst, unsigned int* src, void* ctx);
-extern void __stdcall D3DXVec3ProjectDispatch(float* dst, unsigned int* src, char* a, float* b,
+extern void __stdcall fcn_005eb225(float* dst, unsigned int* src, void* ctx);
+extern void __stdcall fcn_005eb2e4(float* dst, unsigned int* src, char* a, float* b,
 	float* c, void* ctx);
 
 /* ADDRESS: GOLDTL 0x00444ff0 */
@@ -89,7 +89,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				src[1] = *(unsigned int*) ((char*) bbox + i * 0x20 + 4);
 				src[2] = *(unsigned int*) ((char*) bbox + i * 0x20 + 8);
 				f = verts + i * 6;
-				D3DXVec3TransformCoordDispatch(f + 3, src, (void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
+				fcn_005eb225(f + 3, src, (void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
 				f[0] = d3_ProjectionDist * (flt_1_0 / f[5]) * f[3] + d3_ViewportCenterX;
 				f[1] = d3_ProjectionScaleY * f[4] * (flt_1_0 / f[5]) + d3_ViewportCenterY;
 			}
@@ -102,9 +102,9 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				src[1] = *(unsigned int*) (*(int*) (model + 0x27c) + i * 0xc + 4);
 				src[2] = *(unsigned int*) (*(int*) (model + 0x27c) + i * 0xc + 8);
 				f = verts + i * 6;
-				D3DXVec3ProjectDispatch(f, src, d3_D3DViewport, d3_ProjectionMatrix, view,
+				fcn_005eb2e4(f, src, d3_D3DViewport, d3_ProjectionMatrix, view,
 					(void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
-				D3DXVec3TransformCoordDispatch(f + 3, src,
+				fcn_005eb225(f + 3, src,
 					(void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
 			}
 		}

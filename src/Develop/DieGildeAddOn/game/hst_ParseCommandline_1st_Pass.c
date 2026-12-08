@@ -116,6 +116,7 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 	return 0;
 }
 #if defined(REBREW_GOLD)
+#include "client_table_names.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

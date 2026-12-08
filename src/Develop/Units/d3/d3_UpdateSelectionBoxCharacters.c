@@ -32,7 +32,7 @@ extern float d3_ProjectionMatrix[16];
 
 int gm_GetEntityControlMask(int who, char* obj);
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
-Vec3* __stdcall D3DXVec3ProjectDispatch(Vec3* out, Vec3* v, void* vp, Mat4* proj, Mat4* view, Mat4* world);
+Vec3* __stdcall fcn_005eb2e4(Vec3* out, Vec3* v, void* vp, Mat4* proj, Mat4* view, Mat4* world);
 
 typedef Vec3* (*BoxFn)(char* obj, char* mesh, int arg);
 
@@ -106,7 +106,7 @@ void d3_UpdateSelectionBoxCharacters(void)
 		v.y = s.y;
 		v.z = s.z;
 		if (v.z >= 0.0f) {
-			D3DXVec3ProjectDispatch(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
+			fcn_005eb2e4(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
 			if (v.z >= 0.0f && v.z <= 1.0f && x0 <= v.x && x1 >= v.x && y0 <= v.y && y1 >= v.y) {
 				obj[0x188] = 1;
 			}

@@ -2,6 +2,10 @@
 #include <string.h>
 
 
+#if defined(REBREW_GOLD)
+#define d3_GetObjectEntity cut_GetObjectEntity
+static
+#endif
 /* ADDRESS: GOLDTL 0x004cf9f0 */
 /* ADDRESS: GOLDDE 0x004bced0 */
 int d3_GetObjectEntity(char* p)

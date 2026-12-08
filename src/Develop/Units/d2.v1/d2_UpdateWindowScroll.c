@@ -3,6 +3,7 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
+extern float flt_0_01;
 
 typedef GOLD_GUI_WINDOW D2_SCROLL_STEP_WIN;
 typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;

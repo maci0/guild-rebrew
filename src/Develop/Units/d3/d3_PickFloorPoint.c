@@ -19,9 +19,9 @@ extern float d3_ProjectionMatrix[16];
 extern float d3_FrameMaxDepth;
 
 double sqrt(double);
-float* __stdcall D3DXMatrixTranslationDispatch(float*, float, float, float);
-float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
-float* __stdcall D3DXVec3ProjectDispatch(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
+float* __stdcall fcn_005ec410(float*, float, float, float);
+float* __stdcall fcn_005eb970(float*, float*, float*);
+float* __stdcall fcn_005eb2e4(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
 
 /* ADDRESS: GOLDTL 0x00441ab0 */
 /* ADDRESS: GOLDDE 0x0043a430 */
@@ -51,10 +51,10 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 	if (floor == 0) {
 		return -1;
 	}
-	D3DXMatrixTranslationDispatch(world, floor->f_50.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x4c),
+	fcn_005ec410(world, floor->f_50.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x4c),
 	             floor->f_54.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x50),
 	             floor->f_58.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x54));
-	D3DXMatrixMultiplyDispatch(world, world, (float*) (((char*) d3_ActiveCamera) + 0x18c));
+	fcn_005eb970(world, world, (float*) (((char*) d3_ActiveCamera) + 0x18c));
 	r2 = radius * radius;
 	view[14] = 0.0f;
 	view[13] = 0.0f;
@@ -96,7 +96,7 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 						v[2] = cur[2];
 						v[1] = cur[1] + (float) *height *
 						      floor->f_84.f32;
-						D3DXVec3ProjectDispatch(p, v, vp, d3_ProjectionMatrix, view, world);
+						fcn_005eb2e4(p, v, vp, d3_ProjectionMatrix, view, world);
 						if (p[0] > (float) vp->x &&
 						    p[0] <= (float) (vp->x + vp->width) &&
 						    p[1] > (float) vp->y &&

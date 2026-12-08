@@ -39,9 +39,9 @@ void d3_InvertMatrix4x4(Mat04497f0*, Mat04497f0*);
 void d3_TransposeMatrix4x4(Mat04497f0*, Mat04497f0*);
 void d3_MultiplyAffineMatrices(void*, Mat04497f0*, void*);
 void d3_ComposeObserverMatrix(D3_NODE* o, char* a, int b, D3_MAT44* out);
-D3_MAT44* __stdcall D3DXMatrixInverseDispatch(D3_MAT44* out, float* det, D3_MAT44* in);
+D3_MAT44* __stdcall fcn_005ebea2(D3_MAT44* out, float* det, D3_MAT44* in);
 D3_MAT44* __stdcall D3DXMatrixTranspose(D3_MAT44* out, D3_MAT44* in);
-void* __stdcall D3DXMatrixMultiplyDispatch(void* out, void* in, D3_MAT44* m);
+void* __stdcall fcn_005eb970(void* out, void* in, D3_MAT44* m);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004497f0 */
@@ -87,13 +87,13 @@ void d3_TransformWorldToParent(D3_NODE* node, D3_VEC3* in, void* dir, D3_VEC3* o
 		return;
 	}
 	d3_ComposeObserverMatrix(p, 0, 0, &m);
-	D3DXMatrixInverseDispatch(&inv, 0, &m);
+	fcn_005ebea2(&inv, 0, &m);
 	out->x = (inv.m[1][0] * in->y + inv.m[0][0] * in->x) + inv.m[2][0] * in->z + inv.m[3][0];
 	out->y = (inv.m[1][1] * in->y + inv.m[0][1] * in->x) + inv.m[2][1] * in->z + inv.m[3][1];
 	out->z = inv.m[1][2] * in->y + inv.m[0][2] * in->x + inv.m[2][2] * in->z + inv.m[3][2];
 	d3_ComposeObserverMatrix(p, 0, 1, &m);
 	D3DXMatrixTranspose(&inv, &m);
-	D3DXMatrixMultiplyDispatch(&m, dir, &inv);
+	fcn_005eb970(&m, dir, &inv);
 	d3_MatrixToEulerAngles(&m, outAngles);
 }
 #endif

@@ -35,7 +35,7 @@ extern float d3_ProjectionMatrix[16];
 
 int gm_GetEntityUiFlags(int, int, int, char*);
 void d3_UpdateObjectCameraTransform(char*, char*, int);
-Vec3* __stdcall D3DXVec3ProjectDispatch(Vec3*, Vec3*, char*, Mat4*, Mat4*, Mat4*);
+Vec3* __stdcall fcn_005eb2e4(Vec3*, Vec3*, char*, Mat4*, Mat4*, Mat4*);
 
 /* ADDRESS: GOLDDE 0x0051cea0 */
 void d3_UpdateCharacterBoxSelection(void)
@@ -104,7 +104,7 @@ void d3_UpdateCharacterBoxSelection(void)
 			v.y = c.y;
 			v.z = c.z;
 			if (v.z >= 0.0f) {
-				D3DXVec3ProjectDispatch(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
+				fcn_005eb2e4(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
 				if (v.z >= 0.0f && v.z <= 1.0f && x0 <= v.x && x1 >= v.x && y0 <= v.y && y1 >= v.y) {
 					e[0x188] = 1;
 				}

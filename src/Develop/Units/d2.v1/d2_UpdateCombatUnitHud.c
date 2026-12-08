@@ -16,6 +16,7 @@ typedef struct {
 /* SIZE 0x20 */
 
 extern GUI_ENTRY d2_CombatUnitCards[6];
+extern char d2_WindowElementIdView[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 extern char str_empty[];

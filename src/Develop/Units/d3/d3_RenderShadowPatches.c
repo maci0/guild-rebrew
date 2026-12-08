@@ -40,8 +40,8 @@ extern unsigned char d3_ShadowFormatHasAlpha;
 extern char* d3_VisibleObjectListHead;
 extern char* d3_CulledObjectListHead;
 
-Mat* __stdcall D3DXMatrixTranslationDispatch(Mat*, float, float, float);
-Mat* __stdcall D3DXMatrixMultiplyDispatch(Mat*, Mat*, Mat*);
+Mat* __stdcall fcn_005ec410(Mat*, float, float, float);
+Mat* __stdcall fcn_005eb970(Mat*, Mat*, Mat*);
 void d3_SetRenderMaterialState(int, int, int, int, int);
 void d3_DrawObjectShadowPatches(Ent*);
 
@@ -53,8 +53,8 @@ void d3_RenderShadowPatches(Ent* n)
 	Mat m;
 	Ent* e;
 
-	D3DXMatrixTranslationDispatch(&m, -n->x, -n->y, -n->z);
-	D3DXMatrixMultiplyDispatch(&m, &m, &n->world);
+	fcn_005ec410(&m, -n->x, -n->y, -n->z);
+	fcn_005eb970(&m, &m, &n->world);
 	((Device*)d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, &m);
 	((Device*)d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x142);
 	d3_SetRenderMaterialState(0x7f, 0, 0, 1, 0);

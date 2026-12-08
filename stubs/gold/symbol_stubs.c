@@ -5025,11 +5025,6 @@ void* __cdecl evt_AllocateLocalVariable(void* a, int b, int c, int* d)
 	return (void*) 0;
 }
 
-int __cdecl evt_CallScriptFunction(char* handle, int a, ...)
-{
-	return 0;
-}
-
 void __cdecl evt_EnterFunction(int a0, int a1)
 {
 }

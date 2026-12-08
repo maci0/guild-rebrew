@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/d3_object.h"
 void d3_ComposeNodeMatrix(int, int, float*, float*);
-float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
+float* __stdcall fcn_005eb970(float*, float*, float*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458d90 */
@@ -46,10 +46,10 @@ void d3_BuildViewMatrix(D3_OBJECT_VIEW_TL* node, char flag, float* mat, float* o
 		node->f_1c4 = node->f_54.f32 - node->f_74.f32 + node->f_80.f32;
 	}
 	if (parent != 0) {
-		D3DXMatrixMultiplyDispatch(tmp, mat, (float*) (((char *) node) + 0x18c));
+		fcn_005eb970(tmp, mat, (float*) (((char *) node) + 0x18c));
 		d3_BuildViewMatrix(parent, flag, tmp, out);
 	} else {
-		D3DXMatrixMultiplyDispatch(out, mat, (float*) (((char *) node) + 0x18c));
+		fcn_005eb970(out, mat, (float*) (((char *) node) + 0x18c));
 	}
 }
 #endif

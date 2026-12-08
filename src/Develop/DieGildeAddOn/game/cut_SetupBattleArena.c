@@ -34,6 +34,7 @@ int gm_GetBuildingTechEffect(int, int, int);
 int gm_CheckEntityType(void *);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
+extern char d3_ActiveBombs[];
 extern int cut_CombatActive;
 extern int cut_BombSampleBank;
 extern unsigned short *cut_CombatDefenderEntity;

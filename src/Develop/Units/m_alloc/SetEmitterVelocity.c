@@ -2,6 +2,7 @@ extern char* evt_CurrentScript;
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern float flt_0_01;
 int m_is_tracked(void* pointer);
 void evt_LogScriptError(char* script, unsigned int position, const char* message);
 

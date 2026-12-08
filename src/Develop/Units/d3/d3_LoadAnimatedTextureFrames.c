@@ -74,6 +74,7 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigne
 #else
 
 extern char* d3_TextureBank;
+extern unsigned int d3_TextureBankCount;
 extern int d3_NextTextureId;
 
 /* SIZE 0x70 */

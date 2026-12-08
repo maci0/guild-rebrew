@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOnServer/server_internal.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
+extern char* txt_TextEntries[];
 extern char* gm_CityEntity;
 
 #include <string.h>

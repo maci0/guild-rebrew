@@ -67,6 +67,7 @@ extern char g_68de84[];
 extern char str_empty[];
 extern float flt_0_0;
 extern float flt_1_0;
+extern char* gm_CityEntity;
 
 typedef struct {
 	unsigned char c0;

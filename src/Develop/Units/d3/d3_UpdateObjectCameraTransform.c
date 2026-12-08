@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 void d3_BuildViewMatrix(char* object, int a, int b, float* output);
 void d3_ComposeObserverMatrix(char* obj, char* a, int b, char* m);
-float* __stdcall D3DXMatrixMultiplyDispatch(float* out, const float* a, const float* b);
+float* __stdcall fcn_005eb970(float* out, const float* a, const float* b);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00439870 */
@@ -121,7 +121,7 @@ void d3_UpdateObjectCameraTransform(char* obj, char* cam, char force)
 		m[12] -= *(float*) (cam + 0x78);
 		m[13] -= *(float*) (cam + 0x7c);
 		m[14] -= *(float*) (cam + 0x80);
-		D3DXMatrixMultiplyDispatch((float*) (*(char**) (obj + 0x1ec) + 0x48), m, (float*) (cam + 0x18c));
+		fcn_005eb970((float*) (*(char**) (obj + 0x1ec) + 0x48), m, (float*) (cam + 0x18c));
 	} else {
 		n2 = 0x40;
 		s2 = *(char**) (obj + 0x1ec) + 8;

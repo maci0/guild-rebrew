@@ -7,7 +7,7 @@ typedef struct Bone {
 	float b[3];
 } Bone;
 
-int vfs_ReadDwordTL(void* stream, void* dst);
+int vfs_ReadDword(void* stream, void* dst);
 int vfs_ReadByte(void* stream, void* dst);
 char* vfs_ReadCString(void* stream, char* text);
 void vfs_ReadVec3(void* stream, void* dst);
@@ -20,7 +20,7 @@ void d3_ReadBinBones(void* stream, char* obj)
 	int i;
 
 	n = 0;
-	vfs_ReadDwordTL(stream, &n);
+	vfs_ReadDword(stream, &n);
 	*(int*) (obj + 0x34) = n;
 	for (i = 0; i < n; i++) {
 		vfs_ReadByte(stream, &c);

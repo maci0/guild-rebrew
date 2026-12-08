@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_SetEmitterRndVelocity_invalid_handle[];
+extern float flt_0_01;
 int m_is_tracked(void*);
 void evt_LogScriptError(void*, int, char*);
 

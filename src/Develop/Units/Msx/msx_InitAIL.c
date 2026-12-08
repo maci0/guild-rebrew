@@ -6,13 +6,15 @@
 __declspec(dllimport) int __stdcall AIL_startup(void);
 __declspec(dllimport) char* __stdcall AIL_last_error(void);
 
+int MSS_auto_cleanup(void);
+
 /* ADDRESS: GOLDDE 0x00424a10 */
 int msx_InitAIL(void)
 {
 	int r = 0;
 
 	if (msx_Initialized == 0) {
-		msx_RegisterAILShutdown();
+		MSS_auto_cleanup();
 		AIL_startup();
 		AIL_last_error();
 		msx_Initialized = -1;
