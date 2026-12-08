@@ -58,9 +58,10 @@ def _names_release(segment: str) -> bool:
 
 
 def _names_parallel(segment: str) -> bool:
-    # `--parallel N`, `--parallel=N`, `-jN`, `-j N` all fan out; a bare
-    # documented build without any of them compiles serially.
-    return re.search(r"--parallel(?:\s+|=)\S+|(?:^|\s)-j\s*\S+", segment) is not None
+    # `--parallel N`, `--parallel=N`, bare `--parallel`/`-j` (unlimited
+    # jobs in CMake), `-jN`, `-j N` all fan out; a bare documented build
+    # without any of them compiles serially.
+    return re.search(r"--parallel(?:\s+|=|\b)|(?:^|\s)-j(?:\s*\S|\b)", segment) is not None
 
 
 _DEBUG_INFO_ON_RE = re.compile(r"-DREBREW_DEBUG_INFO\s*=\s*(?:ON|TRUE|1)\b", re.IGNORECASE)
@@ -116,6 +117,7 @@ _BUILD_TEXT_SUFFIXES = {
     # `.json` config, an extensionless hook, or a `.def`/`.rsp` snippet
     # naming a build escaped an allow-list scan entirely.
     ".json",
+    ".mk",
     ".csv",
     ".tsv",
     ".def",
@@ -149,17 +151,23 @@ def _build_text_files() -> list[Path]:
     return files
 
 
+# A configure is `cmake -S/-B ...` or `cmake --preset ...`; both
+# spellings take the tree's default build type unless Release is named.
+# `-S.`/`-B<dir>` glue the value to the flag, so `-S`/`-B` need not be
+# followed by space/`=`.
+_CMAKE_CONFIGURE_RE = re.compile(
+    r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*"
+    r"(?:(?:\s|^)-[SB](?:\s|=|\S)|(?:\s|^)--preset(?:\s|=|$))"
+)
+
+
 def _cmake_configure_lines(text: str) -> list[str]:
     # Joined like _cmake_build_lines: a configure split across lines
     # (`cmake -S . -B build \` + `-DCMAKE_BUILD_TYPE=Release`) still holds
-    # its flags on the joined line. The `-S`/`-B` (space or `=` glued)
-    # names a configure, not a build or a comment quoting one.
+    # its flags on the joined line. The `-S`/`-B`/`--preset` names a
+    # configure, not a build or a comment quoting one.
     joined = text.replace("\\\n", "")
-    return [
-        line
-        for line in joined.splitlines()
-        if re.search(r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*(?:\s|^)-[SB](?:\s|=|$)", line)
-    ]
+    return [line for line in joined.splitlines() if _CMAKE_CONFIGURE_RE.search(line)]
 
 
 def _is_invocation(line: str, rel: str) -> bool:
@@ -189,7 +197,7 @@ def _plain_segments(line: str, rel: str) -> list[str]:
             continue
         if not rel.startswith("cmake/toolchain-"):
             segment = segment.split("#", 1)[0]
-        if re.search(r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*(?:\s|^)-[SB](?:\s|=|$)", segment):
+        if _CMAKE_CONFIGURE_RE.search(segment):
             segments.append(segment)
     return segments
 
@@ -245,14 +253,30 @@ def test_documented_builds_name_parallelism() -> None:
     assert found > 0, "no cmake --build invocations found to pin"
     assert not offenders, "documented builds without --parallel/-j:\n" + "\n".join(offenders)
     # Detection covers the fan-out spellings, not only `--parallel N`.
+    # Bare `--parallel`/`-j` mean unlimited jobs in CMake and fan out too.
     for par in (
         "cmake --build b --parallel 8",
         "cmake --build b --parallel=8",
+        "cmake --build b --parallel",
         "cmake --build b -j8",
         "cmake --build b -j 8",
+        "cmake --build b -j",
     ):
         assert _names_parallel(par), par
     assert not _names_parallel("cmake --build b --config Release")
+    # Glued `-S.`/`-B<dir>` and `--preset` configures are configures too:
+    # they must be seen (and then demand Release), not slip past as prose.
+    for conf in (
+        "cmake -S . -B build",
+        "cmake -S. -Bbuild",
+        "cmake -S . -Bbuild",
+        "cmake -S. -B build",
+        "cmake --preset=dev",
+        "cmake --preset dev",
+    ):
+        assert _CMAKE_CONFIGURE_RE.search(conf), conf
+        segments = _plain_segments(conf, "docs/build.md")
+        assert segments and all("-DCMAKE_BUILD_TYPE=Release" not in s for s in segments), conf
 
 
 def test_cmake_build_detection_covers_spelling_variants() -> None:
@@ -415,7 +439,16 @@ def test_every_declared_test_is_collected() -> None:
         # Class-qualified ids (Class::test_x) collect the same test_x method.
         collected.add((file_part.strip(), node.strip().split("::")[-1].split("[", 1)[0]))
     declared: list[tuple[str, str]] = []
-    for test_path in (ROOT / "tests").glob("test_*.py"):
+    # pytest collects recursively under testpaths (`tests`) and both file
+    # spellings (`test_*.py`, `*_test.py`); a non-recursive `test_*.py`
+    # glob missed a nested or suffixed file whose tests ran nowhere.
+    test_files = sorted(
+        set((ROOT / "tests").rglob("test_*.py")) | set((ROOT / "tests").rglob("*_test.py")),
+        key=str,
+    )
+    for test_path in test_files:
+        if "__pycache__" in test_path.parts:
+            continue
         rel = test_path.relative_to(ROOT).as_posix()
         module_tree = ast.parse(test_path.read_text(encoding="utf-8"), filename=str(test_path))
         for ast_node in ast.walk(module_tree):
@@ -891,6 +924,14 @@ def test_supp_object_set_verified_at_configure() -> None:
     assert "references/dxsdk8/supp" in sdk
     assert "pchintel-2" in sdk
     assert "DX8 supplementary object set mismatch" in sdk
+
+
+def test_gate_timings_name_build_mode_on_every_line() -> None:
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    timing_lines = [line for line in gate.splitlines() if "[timing]" in line and "echo" in line]
+    assert timing_lines, "no gate timing lines found to pin"
+    for line in timing_lines:
+        assert "mode=Release-parallel" in line, line
 
 
 def test_readme_refresh_pins_hermetic_env() -> None:

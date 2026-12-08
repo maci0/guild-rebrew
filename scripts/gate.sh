@@ -75,7 +75,7 @@ trap 'gate_exit "$?"' EXIT
 # Run boundary in the kept timings log: without it, step lines from
 # successive runs read as one run and a slow step's history cannot be
 # split per run (the existing log held partial runs back to back).
-echo "[timing] gate run start" >> .scratch/gate-timings.log 2>/dev/null || true
+echo "[timing] gate run start mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true
 # cmake re-runs configure inside `cmake --build`, where the shell function
 # above is invisible: toolchain-rebrew-msvc.cmake needs a real executable on
 # PATH or REBREW_EXECUTABLE (absolute). Export the resolved one so a bare
