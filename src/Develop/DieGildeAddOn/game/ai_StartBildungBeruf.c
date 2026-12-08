@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 typedef struct {
 	unsigned int x;
 	unsigned short y;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #define max(a, b) ((a) > (b) ? (a) : (b))
 
 typedef struct F8 {

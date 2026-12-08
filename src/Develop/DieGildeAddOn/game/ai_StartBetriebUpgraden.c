@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Blk24 {
 	unsigned char kind;

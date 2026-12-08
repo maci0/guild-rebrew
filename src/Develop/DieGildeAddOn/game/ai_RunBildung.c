@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 extern void cm_SendCopyEntityData(void *);
 
