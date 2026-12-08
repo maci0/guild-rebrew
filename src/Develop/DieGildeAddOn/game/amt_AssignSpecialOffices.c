@@ -31,7 +31,7 @@ typedef struct Msg4ad6a0 {
 
 extern int amt_SelectedSpecialOfficeIdx;
 extern int g_664e10[];
-extern int amt_SpecialOfficeFlagMasks[];
+extern const int amt_SpecialOfficeFlagMasks[3];
 extern char gm_EntitySlotTable[];
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
