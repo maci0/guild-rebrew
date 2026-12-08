@@ -106,8 +106,8 @@ WS2_32 = "WS2_32.lib"
 ADVAPI32 = "ADVAPI32.lib"
 # gdi32.dll thunk rows only (accounting); GDI32.lib is not added to the link.
 GDI32 = ""
-D3D8 = "d3d8.lib"
-DINPUT8 = "dinput8.lib"
+D3D8 = "references/dxsdk8/lib/d3d8.lib"
+DINPUT8 = "references/dxsdk8/lib/dinput8.lib"
 
 [targets."Europa1400Gold.exe"]
 ghidra_program_path = "/Europa1400Gold.exe"
@@ -182,8 +182,8 @@ WINMM = "WINMM.lib"
 WS2_32 = "WS2_32.lib"
 ADVAPI32 = "ADVAPI32.lib"
 GDI32 = ""
-D3D8 = "d3d8.lib"
-DINPUT8 = "dinput8.lib"
+D3D8 = "references/dxsdk8/lib/d3d8.lib"
+DINPUT8 = "references/dxsdk8/lib/dinput8.lib"
 
 # German v2.06 server.dll (Steam DE = GOG DE, SHA-256 b341730b...). Shares src/ with server.dll
 # through stacked SERVERDE anchors. Inventory and EN->DE map from Lennard's work on the German build.
