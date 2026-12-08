@@ -9,6 +9,11 @@ export LC_ALL=C TZ=UTC PYTHONHASHSEED=0
 # Same default as CMakeLists.txt; native link steps override per-target with
 # the reference PE timestamp so direct `rebrew verify` compiles stay reproducible.
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
+# Pin the compile runner clock for `rebrew verify` below: unset, the driver
+# follows the host backend (wine/host clock) and object stamps depend on
+# which backend the caller inherited, not on the tree. wibo matches the
+# CMake compiler launcher and the documented `rebrew test` lane.
+export REBREW_RUNNER="${REBREW_RUNNER:-wibo}"
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p .scratch
 # Pinned interpreter for JSON adapters below: bare `python3` may be an

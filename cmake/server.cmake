@@ -19,7 +19,10 @@ function(rebrew_server_exports target image subdir)
   add_custom_command(OUTPUT "${exp}"
     BYPRODUCTS "${export_dir}/server.lib"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${export_dir}"
-    COMMAND "${CMAKE_COMMAND}" -E env REBREW_RUNNER=wine "SOURCE_DATE_EPOCH=${export_epoch}"
+    # Full hermetic env: `cmake -E env` inherits the build shell's
+    # LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV pins do not
+    # persist into the build shell that runs this custom command.
+    COMMAND "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine "SOURCE_DATE_EPOCH=${export_epoch}"
       ${archive_command} /nologo /MACHINE:IX86
       "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${export_dir}/server.lib"
     DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${reference}"

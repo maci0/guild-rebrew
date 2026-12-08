@@ -560,3 +560,28 @@ def test_build_records_buildinfo_manifest() -> None:
     assert "rebrew-buildinfo.txt" in cmake
     assert "CMAKE_C_COMPILER_VERSION" in cmake
     assert "uv.lock" in cmake and "rebrew-project.toml" in cmake
+
+
+def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
+    # Server export stamp named only runner/epoch, so the build shell's
+    # locale/hash seed reached the LIB driver; the `final` verify target
+    # recompiles bare and inherited the caller's runner/clock wholesale.
+    server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
+    assert (
+        "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine "
+        '"SOURCE_DATE_EPOCH=${export_epoch}"' in server
+    )
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo" in cmake
+    # Buildinfo names the pinned rebrew release the helpers ran, not only
+    # the uv.lock hash that implies it.
+    assert '"${_rebrew_venv_bin}" --version' in cmake
+    assert "rebrew=${_rebrew_tool_version}" in cmake
+
+
+def test_gate_pins_runner_clock() -> None:
+    # Gate `rebrew verify` recompiles functions; unset REBREW_RUNNER left
+    # the driver on the host backend/clock, so gate verdicts depended on
+    # the caller's environment instead of the tree.
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert 'export REBREW_RUNNER="${REBREW_RUNNER:-wibo}"' in gate

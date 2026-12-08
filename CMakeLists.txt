@@ -67,6 +67,21 @@ foreach(_src IN LISTS rebrew_sources)
   string(APPEND _rebrew_buildinfo "source=${_src_rel}\n")
 endforeach()
 file(WRITE "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "${_rebrew_buildinfo}")
+# Pinned rebrew release the configure helpers run: uv.lock hashes imply it
+# but do not name it; CMAKE_C_COMPILER is only the driver wrapper path.
+# Captured here, with the rest of buildinfo, so even a configure that later
+# stops on a missing reference binary records the tool that ran.
+set(_rebrew_venv_bin "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
+if(EXISTS "${_rebrew_venv_bin}")
+  execute_process(
+    COMMAND "${_rebrew_venv_bin}" --version
+    OUTPUT_VARIABLE _rebrew_tool_version
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE _rebrew_tool_version_rc)
+  if(_rebrew_tool_version_rc EQUAL 0)
+    file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "rebrew=${_rebrew_tool_version}\n")
+  endif()
+endif()
 foreach(_cfg IN ITEMS rebrew-project.toml uv.lock .python-version)
   if(EXISTS "${PROJECT_SOURCE_DIR}/${_cfg}")
     file(SHA256 "${PROJECT_SOURCE_DIR}/${_cfg}" _cfg_hash)
@@ -478,8 +493,12 @@ endif()
 if(MSVC_FOR_DECOMP AND TARGET server_dll)
   # EXCLUDE_FROM_ALL: verification runs on request (`--target final`); a plain
   # build only compiles and links.
+  # Hermetic env: verify recompiles functions, so it must stamp objects
+  # like a direct `rebrew test` (see Makefile/gate.sh) instead of inheriting
+  # the build shell's LC_ALL/TZ/PYTHONHASHSEED/SOURCE_DATE_EPOCH/runner.
   add_custom_target(final EXCLUDE_FROM_ALL
-    COMMAND "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
+    COMMAND "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo
+      "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     COMMENT "Verify raw server.dll against the reference"
