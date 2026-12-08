@@ -43,6 +43,15 @@ provenance; W031: unchecked/stale type bindings).
    `rebrew todo --target Europa1400Gold_TL.exe --json` for the current top
    actions and read their blockers before trying another source shape.
    [Unfinished reviews](HANDOFF.md) · [Compiler probes](codegen-walls.md)
+   Gold twins of bound GoldTL bodies: pairing by aligned direct calls and by
+   link-order slot (equal sizes) is exhausted as of 2026-12-09. About 100
+   paired names remain refused by `rebrew source binding rebind` because a
+   caller carries a local prototype that differs from the definition (for
+   example `he_AssignActionSlot`, 55 callers; `gm_GetEntityUiFlags`, 19;
+   `gm_MatchesTargetFilter`, which callers declare with `unsigned short`
+   arguments). Align a caller prototype only after comparing that caller
+   before and after on GoldTL, GoldDE and Gold; `ai_CalcMeisterLager` lost
+   5 bytes this way. [Provenance](provenance.md)
 3. Recheck shared-source candidates against all affected targets. Prior
    regressions involved `gm_SubObjekt`, `gm_AllocBuildingDefaults`,
    `cm_ExProdObjekt`, `gm_ResolveEntityRecord`, `gm_AssignBuildingOwner` and
