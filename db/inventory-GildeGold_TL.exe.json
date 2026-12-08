@@ -21120,8 +21120,45 @@
   },
   {
     "va": 5526800,
-    "size": 2512,
-    "name": "fcn.00545510"
+    "size": 656,
+    "name": "fcn.00545510",
+    "extent_history": [
+      {
+        "old_size": 2512,
+        "new_size": 656,
+        "reason": "GOLDDE he_RunObjektReparatur ends ret at 0x545790 (656 bytes, function row size); jump-table dds and he_StartEventMessagebox at 0x5457a0 follow inside old 2512 extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:37:44.155121+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5527456,
+    "size": 48,
+    "name": "fcn.005457a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 48,
+        "reason": "GOLDDE he_StartEventMessagebox (48 bytes, jmp tail at 0x5457ca, ret 0x5457cf) and he_RunEventMessagebox (1800 bytes + 8 alignment to next row 0x545ee0) inside retired 2512 extent of he_RunObjektReparatur; function row sizes",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:37:58.487861+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5527504,
+    "size": 1808,
+    "name": "fcn.005457d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1808,
+        "reason": "GOLDDE he_StartEventMessagebox (48 bytes, jmp tail at 0x5457ca, ret 0x5457cf) and he_RunEventMessagebox (1800 bytes + 8 alignment to next row 0x545ee0) inside retired 2512 extent of he_RunObjektReparatur; function row sizes",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:37:58.487861+00:00"
+      }
+    ]
   },
   {
     "va": 5529312,
@@ -21250,8 +21287,31 @@
   },
   {
     "va": 5545584,
-    "size": 672,
-    "name": "fcn.00549e70"
+    "size": 463,
+    "name": "fcn.00549e70",
+    "extent_history": [
+      {
+        "old_size": 672,
+        "new_size": 463,
+        "reason": "GOLDDE he_RunSetGebUpgrade ends ret at 0x54a03f (463 bytes, function row size); he_StartSellGebaeudeObjekt at 0x54a040 follows inside old 672 extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:38:10.759018+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5546048,
+    "size": 208,
+    "name": "fcn.0054a040",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 208,
+        "reason": "GOLDDE he_StartSellGebaeudeObjekt 193 bytes to 0x54a101 plus alignment to next row 0x54a110; function row size",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:38:22.762317+00:00"
+      }
+    ]
   },
   {
     "va": 5546256,
@@ -25370,8 +25430,45 @@
   },
   {
     "va": 5868288,
-    "size": 9648,
-    "name": "fcn.00598b00"
+    "size": 5500,
+    "name": "fcn.00598b00",
+    "extent_history": [
+      {
+        "old_size": 9648,
+        "new_size": 5500,
+        "reason": "GOLDDE d2_ShowPersonalbuch ends jmp tail at 0x59a076 plus nop alignment to 0x59a07c (5500 bytes); d2_RunSoeldnerbuchDialog at 0x59a080 follows inside old 9648 extent; function row size 5499 includes trailing nop",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:38:39.567505+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5873792,
+    "size": 3794,
+    "name": "fcn.0059a080",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3794,
+        "reason": "GOLDDE d2_RunSoeldnerbuchDialog (3794 bytes) and d2_RunBonusAmountDialog (324 bytes, ends 0x59b0a4 before next row 0x59b0b0) inside retired 9648 extent of d2_ShowPersonalbuch; function row sizes",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:38:53.343743+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5877600,
+    "size": 324,
+    "name": "fcn.0059af60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 324,
+        "reason": "GOLDDE d2_RunSoeldnerbuchDialog (3794 bytes) and d2_RunBonusAmountDialog (324 bytes, ends 0x59b0a4 before next row 0x59b0b0) inside retired 9648 extent of d2_ShowPersonalbuch; function row sizes",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-08T12:38:53.343743+00:00"
+      }
+    ]
   },
   {
     "va": 5877936,
