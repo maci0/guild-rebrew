@@ -48,12 +48,9 @@ char d3_UpdateParticleSystem(unsigned char *P, int pos)
             d = (unsigned int)pos - *(unsigned int *)(E + 0x30);
             *(int *)(E + 0x30) = pos;
             f = (float)d * 0.33333334f;
-            vx = f * *(float *)E + *(float *)(E + 0x38);
-            *(float *)(E + 0x38) = vx;
-            vy = f * *(float *)(E + 4) + *(float *)(E + 0x3c);
-            *(float *)(E + 0x3c) = vy;
-            vz = f * *(float *)(E + 8) + *(float *)(E + 0x40);
-            *(float *)(E + 0x40) = vz;
+            *(float *)(E + 0x38) = vx = f * *(float *)E + *(float *)(E + 0x38);
+            *(float *)(E + 0x3c) = vy = f * *(float *)(E + 4) + *(float *)(E + 0x3c);
+            *(float *)(E + 0x40) = vz = f * *(float *)(E + 8) + *(float *)(E + 0x40);
             nlen = sqrt(*(float *)E * *(float *)E +
                                *(float *)(E + 4) * *(float *)(E + 4) +
                                *(float *)(E + 8) * *(float *)(E + 8));
