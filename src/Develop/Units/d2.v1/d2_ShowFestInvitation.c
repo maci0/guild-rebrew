@@ -68,7 +68,7 @@ int gm_LookupEntityRecordById();
 int io_AppendText(char*, ...);
 int io_FormatTextBuffer();
 int d3_AnimateCameraToStoredTransform();
-int sv_ResetSelectionState();
+void sv_ResetSelectionState(void);
 int d3_EndCameraAndUiMode();
 int d2_CreateButtonRow();
 int d2_InitWindowBounds();

@@ -39278,3 +39278,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: the first three appear in both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv); d3_UpdateWeatherAndSkyBlend only in the call-site map. Every edited caller: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold; gm_RebuildLoadedReferences itself unchanged on GoldTL and GoldDE.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold sv_ResetSelectionState and d2_ShowWirtshausDiceStep
+
+- Change: replaced the old-style `int f();` declarations of sv_ResetSelectionState (d2_ShowFestInvitation.c, d2_ShowWirtshausDialog.c) and d2_ShowWirtshausDiceStep (d2_ShowWirtshausDialog.c, d2_ShowWirtshausRoundResult.c) with the definitions' prototypes; added a Gold-only `extern volatile int gm_GameTicks;` to d2_ShowWirtshausDiceStep.c. Bound GOLD 0x0052ade0 sv_ResetSelectionState (TL 0x00530510, RELOC 135/135) and 0x00597af0 d2_ShowWirtshausDiceStep (TL 0x005a0cd0, RELOC 1120/1120).
+- Evidence: sv_ResetSelectionState from the call-site map (.scratch/cm4.csv); d2_ShowWirtshausDiceStep from the link-order map (.scratch/nb4.csv). Every edited caller and d2_ShowWirtshausDiceStep itself: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

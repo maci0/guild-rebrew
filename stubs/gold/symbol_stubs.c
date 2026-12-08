@@ -3118,6 +3118,7 @@ char * sv_SelectedCharacter = 0;
 int sv_SelectedInteriorItem = 0;
 unsigned short * sv_SelectedObjekt = 0;
 int sv_SelectedPersonCount = 0;
+int sv_SelectionClearedFlag = 0;
 char sv_SelectionGuardFlag = 0;
 volatile int tb_AnimationTicks = 0;
 volatile int tb_HalfRateTicks = 0;
@@ -4609,11 +4610,6 @@ void __cdecl d2_ShowWealthOverviewDialog(void)
 {
 }
 
-int __cdecl d2_ShowWirtshausDiceStep(void)
-{
-	return 0;
-}
-
 void __cdecl d2_ShowWrappedText(int a, int b, int c, int d, int e)
 {
 }
@@ -6087,10 +6083,6 @@ void __cdecl sub_47d950(int a, int b, int c)
 int __cdecl sub_4c4450(int a)
 {
 	return 0;
-}
-
-void __cdecl sv_ResetSelectionState(void)
-{
 }
 
 int __cdecl tb_ShutdownTimer(void)

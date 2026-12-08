@@ -20,7 +20,7 @@ int d3_EndCameraAndUiMode();
 int d2_InitWindowBounds();
 int main_RunFrameLoop();
 int d2_ShowWirtshausRules();
-int d2_ShowWirtshausDiceStep();
+void d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int mode, int windowId, int formId, int duration, int a6);
 int d2_ShowWirtshausRoundResult();
 int d2_BuildPersonStatusDesc();
 int d2_DrawPersonCard();

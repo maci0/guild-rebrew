@@ -5,6 +5,7 @@ void* gm_QueryEntities(int, int, ...);
 extern int* d2_SelectedItem;
 extern char* d2_SelectedBuilding; extern char* d3_FocusedEntityObject; extern char sv_SelectionGuardFlag; extern int sv_SelectionClearedFlag;
 /* ADDRESS: GOLDTL 0x00530510 */
+/* ADDRESS: GOLD 0x0052ade0 */
 /* ADDRESS: GOLDDE 0x00518e90 */
 void sv_ResetSelectionState(void)
 {

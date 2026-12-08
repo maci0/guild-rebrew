@@ -64,11 +64,11 @@ int gm_CalcPersonWealth(unsigned short a);
 int io_AppendText(char*, ...);
 int io_FormatTextBuffer();
 int d3_AnimateCameraToStoredTransform();
-int sv_ResetSelectionState();
+void sv_ResetSelectionState(void);
 int d2_InitWindowBounds();
 int main_RunFrameLoop();
 int d2_ShowWirtshausRules();
-int d2_ShowWirtshausDiceStep();
+void d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int mode, int windowId, int formId, int duration, int a6);
 int d2_ShowWirtshausRoundResult();
 void d3_EndCameraAndUiMode(void);
 

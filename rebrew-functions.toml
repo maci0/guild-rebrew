@@ -730631,25 +730631,36 @@ symbol = "_fcn_0058ac10"
 kind = "FUNCTION"
 ["GOLD.0x0052ade0"]
 size = 135
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:47+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:27:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/sv_ResetSelectionState.c"
+name = "sv_ResetSelectionState"
+symbol = "_sv_ResetSelectionState"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x0052ade0".verification]
-source_hash = "3df35889520a90ac106303931a5fd3718f09588e949ae3deaf935f49cad03834"
+source_hash = "499de68307981d564b510b022781027bd5e2cf99eefb25cf1f0a59a0b9360dd7"
 reference_hash = "39ede65538ec9fae675b2137af04b01710ca5f381d628cdcf2e865cac8df1cb4"
 reference_size = "135"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "873e5bc24ff0c466660618968176ee5a6702686df6c4e860b47e315baebf59f0"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x52ade0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "6e6b5d65c87a35e14463e03e783b69cf49c5e011860eb845b91a07818c65fc51"
-status = "STUB"
+defines = "REBREW_GOLD"
+input_hash = "a5cf30718bddd7b1570331ba57b9cdbf4e2d868f2be80c091bcd69ab9b52a8fb"
+aligned_pairs = 47
+target_instructions = 47
+candidate_instructions = 47
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-10-21T22:58:21+00:00"
+measured_at = "2026-12-08T22:27:54+00:00"
 
 [["GOLD.0x0052ade0".binding_history]]
 action = "retire"
@@ -730684,6 +730695,38 @@ writer = "test"
 measured_at = "2026-10-21T22:58:21+00:00"
 
 ["GOLD.0x0052ade0".binding_history.replacement]
+
+[["GOLD.0x0052ade0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x0052ade0 pairs with GOLDTL 0x00530510 sv_ResetSelectionState: every aligned direct call site in functions bound in both clients resolves to this pair; equal sizes"
+changed_at = "2026-12-08T22:27:47.268696+00:00"
+counterpart_va = 0
+
+["GOLD.0x0052ade0".binding_history.previous]
+size = 135
+
+["GOLD.0x0052ade0".binding_history.previous.verification]
+source_hash = "3df35889520a90ac106303931a5fd3718f09588e949ae3deaf935f49cad03834"
+reference_hash = "39ede65538ec9fae675b2137af04b01710ca5f381d628cdcf2e865cac8df1cb4"
+reference_size = "135"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x52ade0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "6e6b5d65c87a35e14463e03e783b69cf49c5e011860eb845b91a07818c65fc51"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-21T22:58:21+00:00"
+
+["GOLD.0x0052ade0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/sv_ResetSelectionState.c"
+name = "sv_ResetSelectionState"
+symbol = "_sv_ResetSelectionState"
+kind = "FUNCTION"
 ["GOLD.0x00451e70"]
 size = 135
 updated_by = "rehome"
@@ -841745,25 +841788,36 @@ symbol = "_ls_LoadStatsAndCrimeGrid"
 kind = "FUNCTION"
 ["GOLD.0x00597af0"]
 size = 1120
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:49+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:28:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowWirtshausDiceStep.c"
+name = "d2_ShowWirtshausDiceStep"
+symbol = "_d2_ShowWirtshausDiceStep"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 93.636363
 
 ["GOLD.0x00597af0".verification]
-source_hash = "4dcb7bdd185cda1a4fc5ecdd9f231bb74ae6904fee210ddcaf4e88efab0bd00c"
+source_hash = "52c5cfcb68e000993b6bad026cb79b1edd95075f4156d915ba8dd73237090b1b"
 reference_hash = "7699f53b9309cb1fd297e1049d09ef735418aa3d6f1807afde572e869885b02f"
 reference_size = "1120"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "89731e48a2d518bbcc7b611b2b1647bce403d546f06cf9258e36778987041f24"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x597af0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "705b37e5a3d30e7e1f83b41838618fe2d4f47597e308ba7a73bf6ea57943a17c"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:00+00:00"
+defines = "REBREW_GOLD"
+input_hash = "6ddd076c3332ed957f0890b88456fac671bf8ab5ad96e8159d9c2bbe864c237a"
+aligned_pairs = 309
+target_instructions = 328
+candidate_instructions = 332
+hunks = 8
+similarity = 93.636363
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-08T22:28:52+00:00"
 
 [["GOLD.0x00597af0".binding_history]]
 action = "retire"
@@ -841798,6 +841852,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x00597af0".binding_history.replacement]
+
+[["GOLD.0x00597af0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00597af0 pairs with GOLDTL 0x005a0cd0 d2_ShowWirtshausDiceStep: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T22:28:44.419125+00:00"
+counterpart_va = 0
+
+["GOLD.0x00597af0".binding_history.previous]
+size = 1120
+
+["GOLD.0x00597af0".binding_history.previous.verification]
+source_hash = "4dcb7bdd185cda1a4fc5ecdd9f231bb74ae6904fee210ddcaf4e88efab0bd00c"
+reference_hash = "7699f53b9309cb1fd297e1049d09ef735418aa3d6f1807afde572e869885b02f"
+reference_size = "1120"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x597af0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "705b37e5a3d30e7e1f83b41838618fe2d4f47597e308ba7a73bf6ea57943a17c"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:00+00:00"
+
+["GOLD.0x00597af0".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_ShowWirtshausDiceStep.c"
+name = "d2_ShowWirtshausDiceStep"
+symbol = "_d2_ShowWirtshausDiceStep"
+kind = "FUNCTION"
 ["GOLD.0x0049def0"]
 size = 1120
 updated_by = "rehome"

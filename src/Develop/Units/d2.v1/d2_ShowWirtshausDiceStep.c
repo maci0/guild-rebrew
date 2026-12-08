@@ -3,7 +3,11 @@
 void io_FormatTextBuffer(char*, int, ...);
 int main_RunFrameLoop(int, int);
 void d2_SetForm(int, int);
+#if defined(REBREW_GOLD)
+extern volatile int gm_GameTicks;
+#endif
 /* ADDRESS: GOLDTL 0x005a0cd0 */
+/* ADDRESS: GOLD 0x00597af0 */
 /* ADDRESS: GOLDDE 0x00585b50 */
 void d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int mode, int windowId, int formId, int duration, int a6)
 {
