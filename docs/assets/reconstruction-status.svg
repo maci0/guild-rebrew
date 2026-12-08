@@ -32,10 +32,10 @@
 <text x="675" y="390" font-size="17" fill="#39bdf8" text-anchor="end">85.5%</text>
 <rect x="40" y="399" width="635" height="10" fill="#394a59"/>
 <rect x="40" y="399" width="543.42" height="10" fill="#39bdf8"/>
-<text x="40" y="433" font-size="12" fill="#aebdca" text-anchor="start">Raw file, original offsets · 62,591 / 2,850,888 bytes</text>
-<text x="675" y="433" font-size="17" fill="#ffc68b" text-anchor="end">2.1%</text>
+<text x="40" y="433" font-size="12" fill="#aebdca" text-anchor="start">Raw file, original offsets · 114,545 / 3,014,656 bytes</text>
+<text x="675" y="433" font-size="17" fill="#ffc68b" text-anchor="end">3.7%</text>
 <rect x="40" y="442" width="635" height="10" fill="#394a59"/>
-<rect x="40" y="442" width="13.94" height="10" fill="#ffc68b"/>
+<rect x="40" y="442" width="24.13" height="10" fill="#ffc68b"/>
 <text x="40" y="472" font-size="11" fill="#aebdca" text-anchor="start">0 assembly matches · 758 functions still to match</text>
 <text x="40" y="488" font-size="11" fill="#ffc68b" text-anchor="start">Raw file differs from reference</text>
 <rect x="24" y="512" width="667" height="204" rx="10" fill="#18242f" stroke="#2a3b49"/>
@@ -48,7 +48,7 @@
 <text x="675" y="606" font-size="17" fill="#39bdf8" text-anchor="end">76.2%</text>
 <rect x="40" y="615" width="635" height="10" fill="#394a59"/>
 <rect x="40" y="615" width="484.39" height="10" fill="#39bdf8"/>
-<text x="40" y="649" font-size="12" fill="#aebdca" text-anchor="start">Raw file, original offsets · 62,100 / 2,301,952 bytes</text>
+<text x="40" y="649" font-size="12" fill="#aebdca" text-anchor="start">Raw file, original offsets · 62,091 / 2,301,952 bytes</text>
 <text x="675" y="649" font-size="17" fill="#ffc68b" text-anchor="end">2.6%</text>
 <rect x="40" y="658" width="635" height="10" fill="#394a59"/>
 <rect x="40" y="658" width="17.13" height="10" fill="#ffc68b"/>
