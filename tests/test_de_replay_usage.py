@@ -255,3 +255,90 @@ def test_replay_rows_orphan_row_excluded_from_count(tmp_path: Path) -> None:
     # foo anchors (1 row); orphan excluded from rows count entirely.
     assert "anchors in 1 files; rows 1; definition not found 0" in result.stdout, result.stdout
     assert "orphan" not in result.stdout
+
+
+def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
+    # Already-anchored row: script checks anchor string in text before
+    # add_address_anchor; a format change to 0x{:x} makes the guard miss
+    # and --apply double-anchors. Pin dry-run counts; --apply only
+    # asserted when it reaches writers (needs live GOLDDE config).
+    source = tmp_path / "src/game.c"
+    source.parent.mkdir()
+    anchored = "/* ADDRESS: GOLDDE 0x00401000 */\nint __cdecl foo(void) { return 1; }\n"
+    source.write_text(anchored, encoding="latin-1")
+    rows = [
+        {
+            "module": "GOLDDE",
+            "va": 0x401000,
+            "name": "foo",
+            "new_file": str(source),
+            "kind": "FUNCTION",
+            "symbol": "_foo",
+            "size": 10,
+            "cflags": None,
+            "toolchain": None,
+            "blocker": None,
+        }
+    ]
+    rows_file = tmp_path / "rows.json"
+    rows_file.write_text(json.dumps(rows), encoding="utf-8")
+    argv = [sys.executable, str(ROOT / "de_replay_rows.py"), str(rows_file)]
+    dry = subprocess.run(
+        argv, cwd=tmp_path, capture_output=True, text=True, check=False, timeout=60
+    )
+    assert dry.returncode == 0, dry.stdout + dry.stderr
+    assert "anchors in 0 files; rows 1; definition not found 0" in dry.stdout, dry.stdout
+    assert source.read_text(encoding="latin-1") == anchored
+    applied = subprocess.run(
+        [*argv, "--apply"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    if applied.returncode == 0:
+        assert source.read_text(encoding="latin-1") == anchored
+        assert source.read_text(encoding="latin-1").count("ADDRESS: GOLDDE 0x00401000") == 1
+
+
+def test_replay_rows_missing_list_capped_at_ten(tmp_path: Path) -> None:
+    # Script prints missing[:10] names but counts all missing. Pin count
+    # line + exactly 10 names. Bug let through: cap removed drowns
+    # operator in 100s of lines; cap [:0] hides every missing name.
+    source = tmp_path / "src/game.c"
+    source.parent.mkdir()
+    source.write_text("int __cdecl foo(void) { return 1; }\n", encoding="latin-1")
+    rows = [
+        {
+            "module": "GOLDDE",
+            "va": 0x401000 + i * 0x1000,
+            "name": f"missing_{i:02d}",
+            "new_file": str(source),
+            "kind": "FUNCTION",
+            "symbol": f"_missing_{i:02d}",
+            "size": 10,
+            "cflags": None,
+            "toolchain": None,
+            "blocker": None,
+        }
+        for i in range(13)
+    ]
+    rows_file = tmp_path / "rows.json"
+    rows_file.write_text(json.dumps(rows), encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "de_replay_rows.py"), str(rows_file)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "anchors in 0 files; rows 0; definition not found 13" in result.stdout, result.stdout
+    printed = [line for line in result.stdout.splitlines() if line.strip().startswith("missing")]
+    assert len(printed) == 10, result.stdout
+    assert "missing_00" in result.stdout
+    assert "missing_09" in result.stdout
+    assert "missing_10" not in result.stdout
+    assert "missing_12" not in result.stdout

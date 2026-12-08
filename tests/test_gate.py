@@ -247,6 +247,7 @@ def test_gate_shell_syntax_checks_both_scripts() -> None:
         "build",
         "lint",
         "pythonlint",
+        "cmakelint",
         "verify-command",
         "verify-report",
         "pin-input",
@@ -380,6 +381,16 @@ esac""",
     assert (tmp_path / ".scratch/gate-verify.json").is_file()
     assert ("GATE: pass" if failure is None else "GATE: FAIL") in result.stdout
     assert "[timing]" in result.stdout
+    # Attribution: rc==1 alone passed if gate.sh dropped the cmake-lint
+    # block's rc=1 -- the fake uvx fails, gate prints REGRESSION, but
+    # without rc=1 it still exits 0. Bug let through: removing rc=1 after
+    # the cmake-lint failure (or || true on the uvx line) leaves every
+    # sibling case green while a broken CMake file merges through gate.
+    if failure == "cmakelint":
+        assert "REGRESSION: cmake-lint failed" in result.stdout, result.stdout
+        assert "REGRESSION: ruff failed" not in result.stdout, result.stdout
+    elif failure == "pythonlint":
+        assert "REGRESSION: ruff failed" in result.stdout, result.stdout
 
 
 def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:

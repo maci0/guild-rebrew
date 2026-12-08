@@ -105,3 +105,31 @@ def test_occupied_via_dangling_symlink_exits(tmp_path: Path, monkeypatch: Monkey
         link_mod.main()
     assert (linked / "original").is_symlink()
     assert (linked / "original").resolve() == (tmp_path / "gone").resolve()
+
+
+def test_symlink_to_other_dir_on_primary_path_is_noop(
+    tmp_path: Path, monkeypatch: MonkeyPatch
+) -> None:
+    # Dangling-vs-live distinction: top guard original.is_dir() follows
+    # symlinks, so a live-dir link early-returns silently while a
+    # dangling link (is_dir False) falls through to the occupied exit
+    # (covered above). Bug let through: switching the guard to
+    # is_symlink()/lexists would exit on every re-run of a correct link;
+    # switching to exists() would wrongly early-return a dangling link.
+    # Pin: live-dir symlink -> no exit, link unchanged, no worktree query.
+    primary = tmp_path / "primary"
+    linked = tmp_path / "linked"
+    other = tmp_path / "other-original"
+    (primary / "original").mkdir(parents=True)
+    other.mkdir()
+    linked.mkdir()
+    (linked / "original").symlink_to(other, target_is_directory=True)
+    calls = _fake_git(monkeypatch, top=linked, porcelain=_porcelain(primary, linked))
+    link_mod.main()
+    assert (linked / "original").is_symlink()
+    assert (linked / "original").resolve() == other.resolve()
+    # Early return at the is_dir() guard: it follows the symlink, so a
+    # live-dir link never reaches the worktree query (unlike the
+    # dangling-symlink test, which exits). Target identity is not
+    # checked here -- pin that so a stricter exists() guard fails loud.
+    assert calls == [["git", "rev-parse", "--show-toplevel"]]
