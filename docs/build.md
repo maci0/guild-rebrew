@@ -59,7 +59,9 @@ make setup
 missing, and `make test`/`make lint` then fail), a `rebrew --version` check,
 a one-time online warm of the `cmake-lint` tool cache (the hook runs
 `uvx --offline`, which fails on a cold cache), and both git hooks.
-It fails fast, before syncing, if `uv` or `pre-commit` is missing.
+It fails fast, before syncing, if `uv`, `pre-commit`, `git`,
+`clang-format`, `clang-tidy` or `shellcheck` is missing, naming the
+apt install for each.
 
 Run from the checkout root. `.python-version` selects Python 3.15.2.
 `pyproject.toml` and `uv.lock` pin dependencies. `uv` downloads that

@@ -12,7 +12,8 @@ help: ## List targets
 
 setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup'" >&2; exit 1; }
-	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck" >&2; exit 1; }
+	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }
+	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }; done
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
 	$(UV) tool run --python 3.14 --from cmakelang==0.6.13 cmake-lint --version
@@ -27,6 +28,8 @@ test-file: test ## Alias for `make test FILE=...` (see docs/build.md)
 
 lint: ## Run the whole-tree checks: ruff, black --check, mypy, c89 hygiene, gate-configs parse, bash -n/shellcheck, cmake-lint (clang-format/clang-tidy/no-library-code stay staged-only; shellcheck + gate-configs also run in scripts/gate.sh)
 	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('ruff') else 1)" 2>/dev/null || { echo "dev environment missing (dev tools not installed): run 'make setup' first (uv sync --frozen --extra dev)" >&2; exit 1; }
+	@command -v shellcheck >/dev/null 2>&1 || { echo "shellcheck not found -- sudo apt-get install shellcheck, then re-run 'make lint'" >&2; exit 1; }
+	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found -- sudo apt-get install pre-commit, then re-run 'make lint'" >&2; exit 1; }
 	$(UV) run --no-sync --frozen --extra dev ruff check scripts tests
 	$(UV) run --no-sync --frozen --extra dev black --check scripts tests
 	$(UV) run --no-sync --frozen --extra dev mypy scripts tests
@@ -46,5 +49,6 @@ check: ## Local verification CI-equivalent: make lint + make test (no native gat
 
 hooks: ## Install pre-commit + pre-push hooks
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; }
+	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make hooks'" >&2; exit 1; }; done
 	pre-commit install
 	install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)"

@@ -7,11 +7,12 @@ project rules: [AGENTS.md](AGENTS.md).
 
 ```sh
 sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract curl clang clang-format clang-tidy pre-commit shellcheck
-make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit missing
+make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit/git/clang-format/clang-tidy/shellcheck missing
 ```
 
 Install `uv` first (see docs/build.md#prerequisites); `make setup` names it
-if missing. `curl` is for the SDK download steps in docs/build.md.
+if missing (and likewise pre-commit/git/clang-format/clang-tidy/shellcheck).
+`curl` is for the SDK download steps in docs/build.md.
 
 ```sh
 make help    # list every entry point
@@ -42,7 +43,10 @@ make check   # = make lint + make test; see `make help` for each piece
 ```
 
 `make lint` is whole-tree: ruff + black --check + mypy + c89 hygiene +
-gate-configs parse + bash -n/shellcheck + cmake-lint. The native server
+gate-configs parse + bash -n/shellcheck + cmake-lint. It fails fast,
+before any stage runs, if `shellcheck` or `pre-commit` is missing
+(naming the apt install); the hooks need `clang-format`/`clang-tidy`
+too. The native server
 gate (`scripts/gate.sh`, docs/build.md#run-the-server-gate) is separate:
 it needs `original/`, toolchain images and Wine, and writes verdicts —
 run it only from stable sources, not as part of `make check`.
