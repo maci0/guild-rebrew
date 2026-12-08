@@ -53,6 +53,9 @@
 // KERNEL32 0x005ea8b8 n/a GetPrivateProfileIntA
 // KERNEL32 0x005ea8be n/a GetProcAddress
 // KERNEL32 0x005ea8c4 n/a GetVersionExA
+// KERNEL32 0x00613f50 n/a RtlUnwind
+// KERNEL32 0x00652d9f n/a GetCurrentThreadId
+// KERNEL32 0x00652da5 n/a GetCurrentThread
 // KERNEL32 0x00660ad4 n/a GetFullPathNameA
 // KERNEL32 0x00660ada n/a GetDriveTypeA
 // KERNEL32 0x100220a0 n/a RtlUnwind

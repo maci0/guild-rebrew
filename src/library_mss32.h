@@ -7,6 +7,7 @@
 // GOLD 0x005de5d0 n/a _AIL_shutdown@0
 // GOLDDE 0x005cb2d0 16 _MSS_auto_cleanup
 // GOLDTL 0x005eaad0 16 _MSS_auto_cleanup
+// MSS32 0x005cb2f0 n/a _AIL_shutdown@0
 // MSS32 0x005eaac2 n/a _AIL_last_error@0
 // MSS32 0x005eaac8 n/a _AIL_startup@0
 // MSS32 0x005eaafc n/a _AIL_get_preference@4

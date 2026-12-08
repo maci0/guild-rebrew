@@ -26074,7 +26074,7 @@
   },
   {
     "va": 4597840,
-    "size": 545,
+    "size": 417,
     "name": "fcn.00462850",
     "extent_history": [
       {
@@ -26090,6 +26090,13 @@
         "reason": "Reviewed linker-fill tail: reachable code ends at a terminator and every byte up to the next inventory start is NOP/INT3 fill, so the stored extent includes alignment padding",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-29T10:03:23.736774+00:00"
+      },
+      {
+        "old_size": 545,
+        "new_size": 417,
+        "reason": "compiled _main is 417 bytes; stored 545-byte extent includes 128 bytes past ret to next function",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-08T06:39:14.326260+00:00"
       }
     ]
   },

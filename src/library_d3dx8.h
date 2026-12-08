@@ -1664,11 +1664,6 @@
 // GOLDTL 0x0045d770 505 _deflateInit2_
 // GOLDTL 0x0045dea0 114 _flush_pending
 // GOLDTL 0x0045e4a0 113 _read_buf
-// GOLDTL 0x00462500 37 _error
-// GOLDTL 0x004625f0 173 _gz_uncompress
-// GOLDTL 0x004626a0 177 _file_compress
-// GOLDTL 0x00462760 233 _file_uncompress
-// GOLDTL 0x00462850 545 _main
 // GOLDTL 0x005eac16 n/a _Direct3DCreate8Thunk
 // GOLDTL 0x005eae41 212 ?LoadDIB@CD3DXImage@@AAEJPBXK@Z
 // GOLDTL 0x005eb2ea 29 ??KD3DXVECTOR2@@QBE?AU0@M@Z

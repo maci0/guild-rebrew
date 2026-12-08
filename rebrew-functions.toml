@@ -195117,29 +195117,36 @@ name = "huft_build"
 ["GOLDTL.0x00462500"]
 size = 37
 note = "Pristine zlib 1.1.3 minigzip.c sample: complete native body and all typed relocations match; stock LIBCMT exit confirmed; main retains three unreachable compiler epilogue bytes. No game-code or raw-link/data verdict claim."
-updated_by = "rehome"
-updated_at = "2026-10-24T21:35:27+00:00"
-file = "src/library_d3dx8.h"
+updated_by = "test"
+updated_at = "2026-12-08T06:38:16+00:00"
+file = "references/zlib/minigzip.c"
 kind = "LIBRARY"
 name = "error"
 symbol = "_error"
+status = "RELOC"
+similarity = 80.0
 
 ["GOLDTL.0x00462500".verification]
 source_hash = "af1723b48cb22549ea2c9b6f1702be3ecf72b60f33f9fd1c58bf30f10d026222"
 reference_hash = "a35b7e31c9735ab93a951696aa64e8e895807cddbac4488f6faf54a263efb23a"
 reference_size = "37"
-headers_hash = "1fb4a1e15efd7bff3f2577b64e494fbe77f7f5fe5a415ae33343ff54d97a0618"
-compiler_hash = "af067a01ca7c0592f3c46f25ba6df43ceea1b2536adbd010bc86e7b77da64b4e"
+headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
+compiler_hash = "fb8de428175a9778f1a08b8b0a0562e0ae81425dedf3d562d00322383393d65b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x462500"
 context_hash = ""
-defines = "[]"
-input_hash = "563d187b17a406d3147ae39f494bdd5ddaf4381777db6013723d6b84194237fb"
-writer = "verify"
+defines = "(none)"
+input_hash = "056aa4d0dc2f9161888f97a796b81a8bb648984daaf4457954c42368a4bcd9ca"
+aligned_pairs = 8
+target_instructions = 10
+candidate_instructions = 10
+hunks = 1
+similarity = 80.0
 status = "RELOC"
-measured_at = "2026-10-24T14:13:27+00:00"
+writer = "test"
+measured_at = "2026-12-08T06:38:16+00:00"
 
 [["GOLDTL.0x00462500".binding_history]]
 action = "rebind"
@@ -195419,29 +195426,36 @@ measured_at = "2026-10-24T14:13:27+00:00"
 ["GOLDTL.0x004625f0"]
 size = 173
 note = "Pristine zlib 1.1.3 minigzip.c sample: complete native body and all typed relocations match; stock LIBCMT exit confirmed; main retains three unreachable compiler epilogue bytes. No game-code or raw-link/data verdict claim."
-updated_by = "rehome"
-updated_at = "2026-10-24T21:35:27+00:00"
-file = "src/library_d3dx8.h"
+updated_by = "test"
+updated_at = "2026-12-08T06:38:16+00:00"
+file = "references/zlib/minigzip.c"
 kind = "LIBRARY"
 name = "gz_uncompress"
 symbol = "_gz_uncompress"
+status = "RELOC"
+similarity = 94.82758620689656
 
 ["GOLDTL.0x004625f0".verification]
 source_hash = "af1723b48cb22549ea2c9b6f1702be3ecf72b60f33f9fd1c58bf30f10d026222"
 reference_hash = "40ed21f2563ec183ecf1291950abc5ead2c6b6e74c00868b6666d3b1b4836c22"
 reference_size = "173"
-headers_hash = "1fb4a1e15efd7bff3f2577b64e494fbe77f7f5fe5a415ae33343ff54d97a0618"
-compiler_hash = "af067a01ca7c0592f3c46f25ba6df43ceea1b2536adbd010bc86e7b77da64b4e"
+headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
+compiler_hash = "fb8de428175a9778f1a08b8b0a0562e0ae81425dedf3d562d00322383393d65b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4625f0"
 context_hash = ""
-defines = "[]"
-input_hash = "c764047907bd9610c5e0a9dba726c8e420b050763f98a4842977ac70e61039db"
-writer = "verify"
+defines = "(none)"
+input_hash = "65e58a324ff9802377e18ec823f7c6a286e2de25e0ae4c206c24eb9b1f7a35d9"
+aligned_pairs = 55
+target_instructions = 58
+candidate_instructions = 58
+hunks = 3
+similarity = 94.82758620689656
 status = "RELOC"
-measured_at = "2026-10-24T14:13:27+00:00"
+writer = "test"
+measured_at = "2026-12-08T06:38:16+00:00"
 
 [["GOLDTL.0x004625f0".binding_history]]
 action = "rebind"
@@ -195555,29 +195569,36 @@ symbol = "_gz_uncompress"
 ["GOLDTL.0x004626a0"]
 size = 177
 note = "Pristine zlib 1.1.3 minigzip.c sample: complete native body and all typed relocations match; stock LIBCMT exit confirmed; main retains three unreachable compiler epilogue bytes. No game-code or raw-link/data verdict claim."
-updated_by = "rehome"
-updated_at = "2026-10-24T21:35:27+00:00"
-file = "src/library_d3dx8.h"
+updated_by = "test"
+updated_at = "2026-12-08T06:38:16+00:00"
+file = "references/zlib/minigzip.c"
 kind = "LIBRARY"
 name = "file_compress"
 symbol = "_file_compress"
+status = "RELOC"
+similarity = 95.0
 
 ["GOLDTL.0x004626a0".verification]
 source_hash = "af1723b48cb22549ea2c9b6f1702be3ecf72b60f33f9fd1c58bf30f10d026222"
 reference_hash = "520621d58834b2dd78181e64bfa8f1ad1c0705107b8ab7289559d7736f89ff57"
 reference_size = "177"
-headers_hash = "1fb4a1e15efd7bff3f2577b64e494fbe77f7f5fe5a415ae33343ff54d97a0618"
-compiler_hash = "af067a01ca7c0592f3c46f25ba6df43ceea1b2536adbd010bc86e7b77da64b4e"
+headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
+compiler_hash = "fb8de428175a9778f1a08b8b0a0562e0ae81425dedf3d562d00322383393d65b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4626a0"
 context_hash = ""
-defines = "[]"
-input_hash = "273f5708d4cb8b94caa6ce2e64a7bde9e67717585e48d7c086bce2cf689f3ee1"
-writer = "verify"
+defines = "(none)"
+input_hash = "98c84ec30ed98d1ee732dc029e834d659d45641df0e054143c0419831241b838"
+aligned_pairs = 57
+target_instructions = 60
+candidate_instructions = 60
+hunks = 2
+similarity = 95.0
 status = "RELOC"
-measured_at = "2026-10-24T14:13:27+00:00"
+writer = "test"
+measured_at = "2026-12-08T06:38:16+00:00"
 
 [["GOLDTL.0x004626a0".binding_history]]
 action = "rebind"
@@ -195691,29 +195712,36 @@ symbol = "_file_compress"
 ["GOLDTL.0x00462760"]
 size = 233
 note = "Pristine zlib 1.1.3 minigzip.c sample: complete native body and all typed relocations match; stock LIBCMT exit confirmed; main retains three unreachable compiler epilogue bytes. No game-code or raw-link/data verdict claim."
-updated_by = "rehome"
-updated_at = "2026-10-24T21:35:28+00:00"
-file = "src/library_d3dx8.h"
+updated_by = "test"
+updated_at = "2026-12-08T06:38:16+00:00"
+file = "references/zlib/minigzip.c"
 kind = "LIBRARY"
 name = "file_uncompress"
 symbol = "_file_uncompress"
+status = "RELOC"
+similarity = 93.90243902439023
 
 ["GOLDTL.0x00462760".verification]
 source_hash = "af1723b48cb22549ea2c9b6f1702be3ecf72b60f33f9fd1c58bf30f10d026222"
 reference_hash = "26245631a08e9d5272d3b94d6700b8db8b5fb86f56ac6709d0fac73e87025745"
 reference_size = "233"
-headers_hash = "1fb4a1e15efd7bff3f2577b64e494fbe77f7f5fe5a415ae33343ff54d97a0618"
-compiler_hash = "af067a01ca7c0592f3c46f25ba6df43ceea1b2536adbd010bc86e7b77da64b4e"
+headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
+compiler_hash = "fb8de428175a9778f1a08b8b0a0562e0ae81425dedf3d562d00322383393d65b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x462760"
 context_hash = ""
-defines = "[]"
-input_hash = "aee0248e93cb6f1e06df631d0e1e4aa58226ec9149a78cdc6bf9df976f439227"
-writer = "verify"
+defines = "(none)"
+input_hash = "01b7910780ef68f286f6863476a3a47a3e3102a11e9fb82947f2e0f33d5e83a8"
+aligned_pairs = 77
+target_instructions = 82
+candidate_instructions = 82
+hunks = 4
+similarity = 93.90243902439023
 status = "RELOC"
-measured_at = "2026-10-24T14:13:27+00:00"
+writer = "test"
+measured_at = "2026-12-08T06:38:16+00:00"
 
 [["GOLDTL.0x00462760".binding_history]]
 action = "rebind"
@@ -195825,31 +195853,38 @@ kind = "LIBRARY"
 name = "file_uncompress"
 symbol = "_file_uncompress"
 ["GOLDTL.0x00462850"]
-size = 545
+size = 417
 note = "Pristine zlib 1.1.3 minigzip.c sample: complete native body and all typed relocations match; stock LIBCMT exit confirmed; main retains three unreachable compiler epilogue bytes. No game-code or raw-link/data verdict claim."
-updated_by = "fix-sizes"
-updated_at = "2026-10-29T11:14:46+00:00"
-file = "src/library_d3dx8.h"
+updated_by = "test"
+updated_at = "2026-12-08T06:39:44+00:00"
+file = "references/zlib/minigzip.c"
 kind = "LIBRARY"
 name = "main"
 symbol = "_main"
+status = "RELOC"
+similarity = 90.51094890510949
 
 ["GOLDTL.0x00462850".verification]
 source_hash = "af1723b48cb22549ea2c9b6f1702be3ecf72b60f33f9fd1c58bf30f10d026222"
 reference_hash = "5411783fec9b192587ee3d9c9c283b2c8410c86cff157ed34350464897cfef95"
 reference_size = "417"
-headers_hash = "1fb4a1e15efd7bff3f2577b64e494fbe77f7f5fe5a415ae33343ff54d97a0618"
-compiler_hash = "af067a01ca7c0592f3c46f25ba6df43ceea1b2536adbd010bc86e7b77da64b4e"
+headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
+compiler_hash = "fb8de428175a9778f1a08b8b0a0562e0ae81425dedf3d562d00322383393d65b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x462850"
 context_hash = ""
-defines = "[]"
-input_hash = "bafd829235949af8983b88437283390585c3c8ce015c7508d0b6c007e2e4dbaf"
-writer = "verify"
+defines = "(none)"
+input_hash = "31604b9735b75fb98c3d2b35232d5a6f3759953dd65ffec3d706f1654ba463b7"
+aligned_pairs = 124
+target_instructions = 137
+candidate_instructions = 137
+hunks = 12
+similarity = 90.51094890510949
 status = "RELOC"
-measured_at = "2026-10-24T14:13:27+00:00"
+writer = "test"
+measured_at = "2026-12-08T06:39:44+00:00"
 
 [["GOLDTL.0x00462850".binding_history]]
 action = "rebind"
@@ -195960,6 +195995,12 @@ file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "main"
 symbol = "_main"
+
+[["GOLDTL.0x00462850".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-08T06:39:44.342061+00:00"
+updated_by = "test"
 ["GOLDTL.0x00462af0"]
 size = 160
 updated_by = "verify"
@@ -896482,22 +896523,22 @@ source_hash = "bb15ef9fda3d4d326b8b6e9e84e4a9f74b41576be421800a123d00478e914dbd"
 reference_hash = "cef07fe02c63db06268dbb407f0b8aeae71f9258d7d2954acc7e6fcbf8cc86e6"
 reference_size = "302"
 headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+compiler_hash = "fb8de428175a9778f1a08b8b0a0562e0ae81425dedf3d562d00322383393d65b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x45d3f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "e1ba7a30f327fd3f53f975d47063fcdb3e12bec6d890710dcb2e271d4a873fc5"
+input_hash = "70b12f95e5bc2de0ed9000a51ec95d986bd1784b721b9243adc88a8423fe8b50"
 aligned_pairs = 127
 target_instructions = 127
 candidate_instructions = 127
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-07T04:45:14+00:00"
+writer = "test"
+measured_at = "2026-12-08T06:59:20+00:00"
 ["GOLDTL.0x00654e25"]
 size = 50
 updated_by = "rehome"
@@ -1110637,3 +1110678,45 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-12-07T17:14:40.896162+00:00"
 updated_by = "test"
+
+["DINPUT8.0x0064d190"]
+file = "src/library_dinput8.h"
+kind = "LIBRARY"
+name = "DirectInput8Create"
+symbol = "DirectInput8Create"
+
+["KERNEL32.0x00652d9f"]
+file = "src/library_kernel32.h"
+kind = "LIBRARY"
+name = "GetCurrentThreadId"
+symbol = "GetCurrentThreadId"
+
+["KERNEL32.0x00652da5"]
+file = "src/library_kernel32.h"
+kind = "LIBRARY"
+name = "GetCurrentThread"
+symbol = "GetCurrentThread"
+
+["D3D8.0x005cb2f6"]
+file = "src/library_d3d8.h"
+kind = "LIBRARY"
+name = "Direct3DCreate8"
+symbol = "Direct3DCreate8"
+
+["DINPUT8.0x00605590"]
+file = "src/library_dinput8.h"
+kind = "LIBRARY"
+name = "DirectInput8Create"
+symbol = "DirectInput8Create"
+
+["KERNEL32.0x00613f50"]
+file = "src/library_kernel32.h"
+kind = "LIBRARY"
+name = "RtlUnwind"
+symbol = "RtlUnwind"
+
+["MSS32.0x005cb2f0"]
+file = "src/library_mss32.h"
+kind = "LIBRARY"
+name = "AIL_shutdown"
+symbol = "_AIL_shutdown@0"
