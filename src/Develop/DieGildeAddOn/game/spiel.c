@@ -39,10 +39,7 @@ int gm_CleanupBuildingEntity(unsigned char*);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 
-int amt_ClearEntityLinks(char* entity);
 int compute_size(char*, int);
-char* gm_AllocObjekt(int parent_id, int type, int param3);
-char* gm_AllocRaum(char* geb, int obj_id);
 int gm_CheckEntityType(unsigned char* entity_ptr);
 int gm_FreeObjectListRecursive(LinkedNode** head);
 /* Keep the original declaration position in the shared implementation. */
@@ -61,17 +58,11 @@ unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...
 
 extern int g_active_player_count;
 
-void* gm_FindNextFilteredEntity(void);
-void* gm_NextEntityQueryMatch(void);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
-
-unsigned short gm_GetEntityType(short* entity);
-
 void* gm_NextEntityQueryMatch(void);
 
-extern int g_query_limit;
 
-extern int gm_NextObjectId;
+
+
 
 char* gm_AllocateObjectSlot(void);
 short* gm_ResolveParentEntity(short*);
@@ -89,11 +80,7 @@ extern short g_query_filter_extra3;
 extern unsigned char g_query_filter_extra4;
 
 
-void* gm_FindNextFilteredEntity(void);
 
-void m_FreeTracked(void*);
-int gm_CleanupBuildingEntity(unsigned char*);
-void* gm_NextEntityQueryMatch(void);
 void gv_Free3Fields(void* param);
 unsigned short* gm_SetupEntityQuery(unsigned char*);
 int gv_AllocGraveyardField(char* geb);
@@ -101,14 +88,7 @@ void gv_SpawnEntities(char* geb, int param);
 void gm_SetBuildingWorkerLimits(unsigned char* geb);
 void gm_AllocBuildingDefaults(unsigned char* geb);
 
-void* gm_NextEntityQueryMatch(void);
-unsigned short* gm_SetupEntityQuery(unsigned char*);
 void* memset(void* dest, int c, unsigned int size);
-void* m_alloc(unsigned int size, const char* tag);
-int gv_AllocGraveyardField(char* geb);
-void gv_SpawnEntities(char* geb, int param);
-void gm_SetBuildingWorkerLimits(unsigned char* geb);
-void gm_AllocBuildingDefaults(unsigned char* geb);
 
 #pragma pack(push, 1)
 struct blk14 {
@@ -119,9 +99,7 @@ struct blk14 {
 };
 #pragma pack(pop)
 
-void* gm_NextEntityQueryMatch(void);
 
-unsigned short* gm_SetupEntityQuery(unsigned char*);
 
 char* gm_FindEntityByOwner(int);
 
@@ -133,32 +111,24 @@ char* gm_FindEntityByOwner(int);
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
 
-void gm_KillAllSpieler(void);
 
 int gm_MapEntityStatRange(int);
 int gm_LookupEntityRecordById(int);
 
-int sprintf(char* buffer, const char* format, ...);
 
 
-int gm_LookupEntityRecordById(int);
 #if defined(REBREW_SERVER)
 void gm_AssignBuildingOwner(char*, int, int);
 #endif
 int gm_CheckStatLevel(int, int);
 int gm_GetOppositeStatIndex(int);
-int gm_MapEntityStatRange(int);
 int gm_AddObjekt(int, int, int);
 void gm_KillSpieler(int, int);
 
 int gm_EntityClassCheck(int);
 int gm_IsInRange(int);
 double gm_RandomFloat01(void);
-float gm_RandomQuadratic(void);
-char* ahm_InitRandomEntity(void);
 char gm_RandomStatModifier(char);
-int gm_MapEntityStatRange(int);
-int gm_LookupEntityRecordById(int);
 void ahm_ResetEntityState(char*);
 void InitNewDynastyEntity(int, void*, unsigned short, void*);
 int sprintf(char*, const char*, ...);
@@ -174,17 +144,14 @@ struct traits5 {
 #define g_stat_table_30dda (g_stat_table + 95 * 6)
 #endif
 
-extern int gm_CurrentHumanFamilyCount;
 
 double eval_ObjektPreis2Credits(int, unsigned char);
 int gm_SumBuildingProductionValues(char*, int);
 int gm_EntityQuerySum(int);
-char* gm_FindEntityByOwner(int);
 int gm_GetMsgField(char*, char*);
 int ahm_LookupEntityInTable(int);
 
 
-double gm_RandomFloat01(void);
 
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
 
@@ -2071,7 +2038,6 @@ int gm_FreeObjectListRecursive(LinkedNode** head)
 /* 0x1001a299 */
 #ifndef REBREW_SERVER
 #include "../../Units/d3/d3_object.h"
-extern int d3_CurrentContextIndex;
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(char*, int, char*, char*);
