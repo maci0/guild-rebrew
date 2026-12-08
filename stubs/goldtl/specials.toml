@@ -381,3 +381,16 @@ int __cdecl d2_FreeOverlaySprite(int a)
 }
 """
 
+
+# Initial values from the four reference float records used by projectile code.
+[specials.flt_1_2]
+impl = "const float flt_1_2 = 1.2f;"
+
+[specials.flt_inches_per_meter]
+impl = "const float flt_inches_per_meter = 39.370079f;"
+
+[specials.flt_inv_74]
+impl = "const float flt_inv_74 = 0.01351351384f;"
+
+[specials.flt_neg_1_0]
+impl = "const float flt_neg_1_0 = -1.0f;"

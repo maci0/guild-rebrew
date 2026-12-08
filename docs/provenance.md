@@ -39183,3 +39183,13 @@ already contained in main. The script suite passed all 255 tests and both
 server images matched their originals byte for byte. Gold and GoldTL still
 have 30 and 16 unresolved link symbols, respectively. The stored snapshot
 includes verdict regressions, so the release tag stays local.
+
+## 2026-12-09 English client comparison links
+
+At the maintainer's request, regenerated Gold and GoldTL comparison
+scaffolds from fresh linker diagnostics with only the old scaffold object
+omitted. Kept the four GoldTL projectile float initializers at their
+reference bytes, confirmed in the new image. Both English clients linked
+without unresolved or duplicate symbols. GoldTL still reports LNK4042
+for its repeated resource input. Both server images matched their
+references, gate config validation passed, and all 255 tests passed.
