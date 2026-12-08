@@ -16,17 +16,39 @@ def test_unconfigured_build_defaults_to_release() -> None:
 
 def test_gate_builds_shipped_mode_explicitly() -> None:
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
-    build_lines = [line for line in gate.splitlines() if "cmake --build build" in line]
+    # Join backslash continuations first: a build split across lines must
+    # still be checked, and a `--config` on the continuation counts.
+    joined = gate.replace("\\\n", " ")
+    build_lines = [
+        line for line in joined.splitlines() if re.search(r"\bcmake\b.*--build\s+build\b", line)
+    ]
     assert build_lines
     assert all("--config Release" in line for line in build_lines)
+
+
+def _custom_target_body(text: str, target: str) -> str:
+    start_match = re.search(rf"\badd_custom_target\(\s*{re.escape(target)}\b", text)
+    assert start_match, target
+    depth = 0
+    for index in range(start_match.end(), len(text)):
+        if text[index] == "(":
+            depth += 1
+        elif text[index] == ")":
+            if depth == 0:
+                return text[start_match.end() : index]
+            depth -= 1
+    raise AssertionError(f"unterminated add_custom_target({target}")
 
 
 def test_verify_and_format_targets_stay_off_default_build() -> None:
     text = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     for target in ("clang-format", "final"):
-        match = re.search(rf"add_custom_target\({target}\b(.*?)(?:\)\n|$)", text, re.S)
-        assert match, target
-        assert "EXCLUDE_FROM_ALL" in match.group(1), target
+        # Balanced-paren scan: the old non-greedy regex stopped at the first
+        # `)\n` -- e.g. inside `add_custom_target(final COMMAND ...)` the
+        # `verify ...` args contain no paren, but any parenthesised arg
+        # would truncate the body and could hide a missing EXCLUDE_FROM_ALL
+        # (or credit one belonging to a later target).
+        assert "EXCLUDE_FROM_ALL" in _custom_target_body(text, target), target
 
 
 def test_every_test_file_is_collected() -> None:
