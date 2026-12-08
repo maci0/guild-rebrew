@@ -174,14 +174,24 @@ step_started=${SECONDS:-0}
 rm -f build/server.dll
 build_rc=0
 cmake --build build --config Release --parallel "$(nproc)" > .scratch/gate-build.log 2>&1 || build_rc=$?
-errs=$(grep -cE "error C[0-9]+|error LNK" .scratch/gate-build.log)
+# Count from the failure class, not MSVC printed wording: MSVC wording is the
+# exit code's job; this line only names how many errors the log holds.
+# `grep -c` exits 1 on no match, so `|| true` keeps the count without masking
+# a real cmake failure (build_rc above still governs).
+errs=$(grep -cE "error C[0-9]+|error LNK" .scratch/gate-build.log || true)
 echo "compile/link errors: $errs   cmake exit: $build_rc  (full log: .scratch/gate-build.log)"
-if [ "$errs" -ne 0 ]; then
-    rc=1
-fi
 if [ "$build_rc" -ne 0 ]; then
-    echo "REGRESSION: cmake --build failed (exit $build_rc) while matching $errs compiler/linker errors"
-    grep -E "error|Error [0-9]" .scratch/gate-build.log | head -3
+    # Wording-independent failure: the exit code is the verdict. A grep miss
+    # (renamed error line) must not turn a failed build into a pass, and a
+    # grep hit must not be the only path to rc=1.
+    echo "REGRESSION: cmake --build failed (exit $build_rc) with $errs compiler/linker error line(s)"
+    grep -iE "error" .scratch/gate-build.log | head -3 || true
+    rc=1
+elif [ "$errs" != "0" ]; then
+    # Build succeeded by exit code but log holds error lines (e.g. retried
+    # TU): surface them instead of silently passing.
+    echo "REGRESSION: build log holds $errs compiler/linker error line(s) despite exit 0"
+    grep -iE "error" .scratch/gate-build.log | head -3 || true
     rc=1
 fi
 step_done "build raw server.dll"
@@ -205,8 +215,10 @@ echo "== rebrew function, data and whole-binary verification"
 step_started=${SECONDS:-0}
 # One upstream report supplies function/data verdicts and all structural checks.
 # Whole-file equality also checks the physical order of import slots and names.
-# Parallelism matches the build step above and rebrew-project.toml (jobs = 8);
-# --jobs 2 here would throttle every function compile to two lanes.
+# Parallelism: host cores for the gate's own build/verify; rebrew-project.toml
+# jobs=8 governs direct `rebrew test/verify` compiles. Matching the two would
+# oversubscribe an 8-core host set for the project default; the gate owns its
+# lanes and names them here so the split is visible, not accidental.
 if ! rebrew verify --no-cache --functions --jobs "$(nproc)" --text --raw-link --data --whole-binary \
         --built build/server.dll --json --target server.dll > .scratch/gate-verify.json; then
     echo "REGRESSION: upstream verification failed (see .scratch/gate-verify.json)"

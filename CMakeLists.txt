@@ -408,7 +408,7 @@ if(EXISTS "${CLANGFORMAT_BIN}")
       file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt" "${rebrew_sources_lines}\n")
       # EXCLUDE_FROM_ALL: in-place formatting of every source is on request
       # (`--target clang-format`), never part of a plain build.
-      add_custom_target(clang-format # EXCLUDE_FROM_ALL: no ALL, so off default build
+      add_custom_target(clang-format EXCLUDE_FROM_ALL
         COMMAND ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
     else()
       # Fail loudly: a silent skip makes --target clang-format vanish with no
@@ -423,7 +423,7 @@ endif()
 if(MSVC_FOR_DECOMP AND TARGET server_dll)
   # EXCLUDE_FROM_ALL: verification runs on request (`--target final`); a plain
   # build only compiles and links.
-  add_custom_target(final # EXCLUDE_FROM_ALL: no ALL, so off default build
+  add_custom_target(final EXCLUDE_FROM_ALL
     COMMAND "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"

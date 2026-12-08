@@ -110,6 +110,14 @@ def _custom_target_body(text: str, target: str) -> str:
     raise AssertionError(f"unterminated add_custom_target({target}")
 
 
+def _strip_cmake_comments(body: str) -> str:
+    # CMake strips `#` to end-of-line before parsing arguments, including
+    # inside a parenthesised invocation. A keyword that appears only in a
+    # comment (e.g. on the add_custom_target line after #) is not an
+    # argument and must not credit the check.
+    return "\n".join(line.split("#", 1)[0] for line in body.splitlines())
+
+
 def test_verify_and_format_targets_stay_off_default_build() -> None:
     text = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     for target in ("clang-format", "final"):
@@ -118,7 +126,9 @@ def test_verify_and_format_targets_stay_off_default_build() -> None:
         # `verify ...` args contain no paren, but any parenthesised arg
         # would truncate the body and could hide a missing EXCLUDE_FROM_ALL
         # (or credit one belonging to a later target).
-        assert "EXCLUDE_FROM_ALL" in _custom_target_body(text, target), target
+        assert "EXCLUDE_FROM_ALL" in _strip_cmake_comments(
+            _custom_target_body(text, target)
+        ), target
 
 
 # Custom targets whose output feeds a deliverable stay on the default build
@@ -141,7 +151,7 @@ def test_on_request_custom_targets_stay_off_default_build() -> None:
             seen.add(target)
             if target in _DELIVERABLE_CUSTOM_TARGETS:
                 continue
-            if "EXCLUDE_FROM_ALL" not in _custom_target_body(text, target):
+            if "EXCLUDE_FROM_ALL" not in _strip_cmake_comments(_custom_target_body(text, target)):
                 offenders.append(f"{path.relative_to(ROOT).as_posix()}: {target}")
     assert {"clang-format", "final"} <= seen, seen
     assert not offenders, "on-request custom targets without EXCLUDE_FROM_ALL: " + ", ".join(
