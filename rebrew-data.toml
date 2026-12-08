@@ -3055,7 +3055,8 @@ section = ".data"
 storage_kind = "alias"
 note = "Canonical unsigned short hour; GOLD int/4 row corrected to TL/GOLDDE type and 2-byte native access (operands.txt 0x770ae4; contracts unsignedshort majority vs 48 stray int externs). Declaration-only alias view; no storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-08T00:53:09+00:00"
+updated_at = "2026-12-08T10:26:36+00:00"
+backing = ""
 
 ["GOLD.0x00770ae4".verification]
 status = "DISPLACED"
@@ -3072,8 +3073,9 @@ size = 4
 section = ".data"
 storage_kind = "alias"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved. Accessed calendar slice at 0x770ae0+0x8, extent4; existing base/year view preserved. Relationship to that declaration view is known, but no complete allocation is inferred or named as owner."
-updated_by = "rename"
-updated_at = "2026-11-28T12:17:47+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:26:36+00:00"
+backing = ""
 
 ["GOLD.0x00770ae8".verification]
 status = "DISPLACED"
@@ -3090,8 +3092,9 @@ size = 2
 section = ".data"
 storage_kind = "alias"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved. Accessed calendar slice at 0x770ae0+0xc, extent2; existing base/year view preserved. Relationship to that declaration view is known, but no complete allocation is inferred or named as owner."
-updated_by = "rename"
-updated_at = "2026-11-28T12:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:26:36+00:00"
+backing = ""
 
 ["GOLD.0x00770aec".verification]
 status = "DISPLACED"
@@ -19453,9 +19456,9 @@ kind = "DATA"
 type = "unsigned char[414720]"
 size = 414720
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:28+00:00"
+storage_kind = "object"
 
 ["SERVER.0x100358a0".verification]
 status = "EXACT"
@@ -19756,9 +19759,9 @@ kind = "GLOBAL"
 type = "unsigned char[2752]"
 size = 2752
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:28+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1009aca0".verification]
 status = "EXACT"
@@ -19894,10 +19897,10 @@ kind = "GLOBAL"
 type = "unsigned char[54480]"
 size = 54480
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:28+00:00"
 link_symbol = "_g_entity_end"
+storage_kind = "object"
 
 ["SERVER.0x1009b760".verification]
 status = "EXACT"
@@ -20092,9 +20095,9 @@ kind = "GLOBAL"
 type = "unsigned char[3024]"
 size = 3024
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:28+00:00"
+storage_kind = "object"
 
 ["SERVER.0x100a8c40".verification]
 status = "EXACT"
@@ -20481,9 +20484,9 @@ kind = "GLOBAL"
 type = "int[63]"
 size = 252
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:28+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de460".verification]
 status = "EXACT"
@@ -20968,10 +20971,10 @@ kind = "GLOBAL"
 type = "unsigned char[22566276]"
 size = 22566276
 section = ".bss"
-status = "EXACT"
 note = "first player slot (stride 0x264264 bytes)"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:28+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101deb00".verification]
 status = "EXACT"
@@ -23567,8 +23570,9 @@ name = "d2_Windows"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_ShowTxt.c"
 note = "Type conflict canonicalized: majority .c declaration 'Win_1015f40[0x60]' (83 of 90 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:21:14+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:24:36+00:00"
+size = 93312
 
 ["GOLDTL.0x01015f40".verification]
 status = "DISPLACED"
@@ -23585,8 +23589,10 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned short' (60 of 116 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-08T10:25:42+00:00"
 size = 2
+storage_kind = "alias"
+backing = "gm_GameTime"
 
 ["GOLDTL.0x007f4c04".verification]
 status = "DISPLACED"
@@ -27118,8 +27124,9 @@ name = "d2_Windows"
 type = "GOLD_GUI_WINDOW[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T11:01:35+00:00"
+updated_at = "2026-12-08T10:24:44+00:00"
 note = "GOLD d2_Windows: gold_window.h GOLD_GUI_WINDOW (0x3c4) under REBREW_GOLD; TL Win_1015f40[0x60] (0x3cc) is TL-only view at GOLDTL 0x1015f40. No storage/owner claimed."
+size = 92544
 
 ["GOLD.0x0062c418"]
 kind = "GLOBAL"
@@ -27643,8 +27650,10 @@ name = "gm_GameTimeSliceDword"
 size = 4
 type = "int"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:17:47+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:42+00:00"
+storage_kind = "alias"
+backing = "gm_GameTime"
 
 ["GOLDTL.0x007f4c0c"]
 kind = "GLOBAL"
@@ -27652,8 +27661,10 @@ name = "gm_GameTimeTailWord"
 size = 2
 type = "short"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:25:42+00:00"
+storage_kind = "alias"
+backing = "gm_GameTime"
 
 ["GOLDTL.0x006b86c0"]
 type = "int"
@@ -29768,6 +29779,9 @@ kind = "GLOBAL"
 name = "gm_SyncGameTime"
 type = "pos14_7f4c00"
 section = ".data"
+size = 14
+updated_by = "data"
+updated_at = "2026-12-08T10:25:07+00:00"
 
 ["GOLD.0x006fab40"]
 kind = "GLOBAL"
@@ -31597,7 +31611,9 @@ type = "unsigned short"
 section = ".data"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T10:26:12+00:00"
+storage_kind = "alias"
+backing = "gm_GameTime"
 
 ["GOLDDE.0x0079cd42"]
 kind = "GLOBAL"
@@ -31631,6 +31647,9 @@ kind = "GLOBAL"
 name = "gm_GameTime"
 type = "pos14_7f4c00"
 section = ".data"
+size = 14
+updated_by = "data"
+updated_at = "2026-12-08T10:24:56+00:00"
 
 ["GOLDDE.0x0079cca8"]
 kind = "GLOBAL"
@@ -31638,6 +31657,10 @@ name = "gm_GameTimeSliceDword"
 size = 4
 type = "int"
 section = ".data"
+storage_kind = "alias"
+backing = "gm_GameTime"
+updated_by = "data"
+updated_at = "2026-12-08T10:26:12+00:00"
 
 ["GOLDDE.0x0079ccac"]
 kind = "GLOBAL"
@@ -31645,6 +31668,10 @@ name = "gm_GameTimeTailWord"
 size = 2
 type = "short"
 section = ".data"
+storage_kind = "alias"
+backing = "gm_GameTime"
+updated_by = "data"
+updated_at = "2026-12-08T10:26:12+00:00"
 
 ["GOLDDE.0x0061703c"]
 kind = "GLOBAL"
@@ -32805,6 +32832,9 @@ kind = "GLOBAL"
 name = "gm_SyncGameTime"
 type = "pos14_7f4c00"
 section = ".data"
+size = 14
+updated_by = "data"
+updated_at = "2026-12-08T10:24:56+00:00"
 
 ["GOLDDE.0x0071d79c"]
 kind = "GLOBAL"
@@ -65156,7 +65186,9 @@ name = "gm_LastGameTimeHour"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:25:59+00:00"
+storage_kind = "alias"
+backing = "gm_SyncGameTime"
 
 ["GOLD.0x0075e160"]
 type = "int[6]"
@@ -77295,7 +77327,9 @@ name = "gm_LastGameTimeHour"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:25:42+00:00"
+storage_kind = "alias"
+backing = "gm_SyncGameTime"
 
 ["GOLDTL.0x007e1fa0"]
 type = "int[6]"
@@ -89399,7 +89433,9 @@ name = "gm_LastGameTimeHour"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:26:12+00:00"
+storage_kind = "alias"
+backing = "gm_SyncGameTime"
 
 ["GOLDDE.0x0078a320"]
 type = "int[6]"
