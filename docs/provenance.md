@@ -38845,3 +38845,7 @@ Kept `d3_GetObjectEntity` at Gold `0x004ceb70` and `d2_CreateInfoPanelChild` at 
 ## 2026-12-08: reconcile the saved verification snapshot
 
 Kept the saved worktree observations in merge history. The snapshot changes only function verdicts and measurement records. It predates the compile repairs and records 16 compile errors. Kept the active bindings, names, and verification records from main. Decision owner: repository maintainer.
+
+## 2026-12-08: restore English server byte identity
+
+Restored the MSVC6 declaration order in `spiel.c` for English server builds. At `gm_AllocSpieler`, the compiler had exchanged the two independent stack reloads at `0x10018c28` and `0x10018c38`, changing eight bytes. The canonical download declaration and scoped prototypes restore the original order without changing the function body or diagnostic line numbers. Rebuilt both server targets and compared their raw DLLs with `cmp`. Both match. Strict lint passed across all five targets. Decision owner: repository maintainer.

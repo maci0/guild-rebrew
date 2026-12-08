@@ -7,8 +7,11 @@
 #include <windows.h>
 #include <stddef.h>
 #include "rebrew_types.h"
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+#include "download_state.h"
+#endif
 #include "rebrew_globals.h"
-
+/* English MSVC6 uses this declaration order for gm_AllocSpieler reloads. */
 #pragma intrinsic(memcpy, memset)
 
 typedef int(* ALLOCFN)(int, int, int);
@@ -40,6 +43,10 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 
 int compute_size(char*, int);
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+char* gm_AllocObjekt(int parent_id, int type, int param3);
+char* gm_AllocRaum(char* geb, int obj_id);
+#endif
 int gm_CheckEntityType(unsigned char* entity_ptr);
 int gm_FreeObjectListRecursive(LinkedNode** head);
 /* Keep the original declaration position in the shared implementation. */
@@ -111,11 +118,8 @@ char* gm_FindEntityByOwner(int);
 int gm_EntityAccumulate(void*);
 int gm_RemoveLinkedNodeById(int*, int);
 
-
 int gm_MapEntityStatRange(int);
 int gm_LookupEntityRecordById(int);
-
-
 
 #if defined(REBREW_SERVER)
 void gm_AssignBuildingOwner(char*, int, int);
@@ -123,12 +127,23 @@ void gm_AssignBuildingOwner(char*, int, int);
 int gm_CheckStatLevel(int, int);
 int gm_GetOppositeStatIndex(int);
 int gm_AddObjekt(int, int, int);
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+int gm_MapEntityStatRange(int);
+#endif
 void gm_KillSpieler(int, int);
 
 int gm_EntityClassCheck(int);
 int gm_IsInRange(int);
 double gm_RandomFloat01(void);
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+float gm_RandomQuadratic(void);
+char* ahm_InitRandomEntity(void);
+#endif
 char gm_RandomStatModifier(char);
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+int gm_MapEntityStatRange(int);
+int gm_LookupEntityRecordById(int);
+#endif
 void ahm_ResetEntityState(char*);
 void InitNewDynastyEntity(int, void*, unsigned short, void*);
 int sprintf(char*, const char*, ...);
@@ -144,28 +159,21 @@ struct traits5 {
 #define g_stat_table_30dda (g_stat_table + 95 * 6)
 #endif
 
-
 double eval_ObjektPreis2Credits(int, unsigned char);
 int gm_SumBuildingProductionValues(char*, int);
 int gm_EntityQuerySum(int);
 int gm_GetMsgField(char*, char*);
 int ahm_LookupEntityInTable(int);
 
-
-
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
 
-
-
 /* 0x10034678 */
-
 
 /* 0x10030b9c */
 extern int g_dispatch_table_b[1];
 
 /* 0x101398a0 */
 extern int g_dispatch_table_a[1];
-
 
 /* Round-558: same-size majority types that still emit BSS commons.
  * Incomplete [] does not emit; sized arrays broke .text layout. */
@@ -176,9 +184,7 @@ extern int g_dispatch_table_a[1];
 /* Indexed as `unsigned char g_entity_type_bytes[]` by sim.c, spiel62.c and
    gm_Open.c; metadata: 1-byte object at 0x10035a04 (round 925). */
 
-
 /* 0x1003542c */
-
 
 /* Named, in the reference's order: as a literal, the SpID format swaps two
  * stack loads in this function (3681/3689).  The spiel.c path stays a raw
@@ -260,7 +266,6 @@ int gm_GetSeason(int* time)
 	return *time % 4;
 }
 #endif
-
 
 /* Game function - gm_InitObjektHersteller (initialize object manufacturers)
  *
@@ -801,7 +806,6 @@ void gm_InitObjektHersteller(void)
    anywhere, so every one of the 11 sites emitted an unrelocatable operand
    (round 924). */
 
-
 /* RELOC, 861/861.  The category byte load must be split
  * across `def_row`/`cat_p` and dereferenced through `volatile char*` so
  * msvc6 materializes the address (`mov ecx,eax; add ecx,ebx; mov cl,[ecx]`)
@@ -1077,7 +1081,6 @@ void gm_CleanupObjectEntities(void)
  * global entity records for a matching entity ID. Returns
  * pointer or NULL. */
 
-
 /* ADDRESS: GOLDDE 0x004ecb50 */
 /* ADDRESS: SERVERDE 0x10014680 */
 Record* gm_FindRecordById(int id)
@@ -1099,7 +1102,6 @@ Record* gm_FindRecordById(int id)
 
 /* Cleans up object entities. Frees inventory objects and
  * linked item chains from all active entities. */
-
 
 /* ADDRESS: GOLDDE 0x004ecb90 */
 /* ADDRESS: SERVERDE 0x100146c0 */
@@ -1133,7 +1135,6 @@ void gm_CleanupAllEntities(void)
 
 /* Cleans up all entities. Complete teardown of all game
  * entities including buildings, citizens, and objects. */
-
 
 /* ADDRESS: GOLDDE 0x004ecc20 */
 /* ADDRESS: SERVERDE 0x10014750 */
@@ -1236,7 +1237,6 @@ void gm_ObjectsAvailble(int season)
 #endif
 		return;
 	}
-
 
 	slots = (char*) &g_slot_array + season * 0x2a90;
 	if (season != g_current_season) {
