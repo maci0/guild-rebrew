@@ -11,17 +11,25 @@ translation units, never in copies.
 | File | Content |
 |---|---|
 | `map-en-de.csv` | EN TL -> DE function pairs by exact body hash |
-| `map-en-de-aligned.csv` | pairs from link-order alignment between hash anchors (`method`) |
+| `map-en-de-aligned.csv` | pairs from link-order alignment between hash anchors (`method`). Not consumed by `scripts/de_bind_twins.py` |
 | `map-en-de-native.csv` | pairs from normalized native bodies (with hash and earlier DE measurement) |
-| `map-en-de-sig.csv` | pairs from function signatures (lowest rank) |
+| `map-en-de-sig.csv` | pairs from function signatures (lowest rank). Not consumed by `de_bind_twins.py` |
+| `map-en-de-callee.csv`, `map-en-de-gapmnem.csv`, `map-en-de-global.csv`, `map-en-de-review.csv` | additional pair sources for `de_bind_twins.py`, all ranked below native (gapmnem shares the gap/dup rank); generation rules in `decisions.md` D13 (the generator scripts named there are not in the tree) |
+| `map-en-de-measured.csv` | highest-ranked pair source for `de_bind_twins.py` (measured pairs) |
+| `map-exclude.csv` | pairs `de_bind_twins.py` leaves unbound, with reasons; the binder skips a German address listed here |
 | `map-server-en-de.csv`, `map-server-en-de-native.csv` | server pairs (hash/gap/dup and normalized native bodies) |
+| `map-server-en-de-callee.csv`, `map-server-en-de-review.csv` | additional server pair sources for `de_bind_twins.py`, ranked below native |
 | `decisions.md` | decisions, assumptions and open questions for the German targets |
 | `../../db/inventory-GildeGold_TL.exe.json` | German function inventory |
 
 Maps and inventory come from Lennard's work on the German build (Ghidra export, used with permission).
-`scripts/de_bind_twins.py` binds unbound twins; `rebrew test --all --target GildeGold_TL.exe` measures them.
+`scripts/de_bind_twins.py` binds unbound twins by trying, in rank order:
+measured, native, callee/global/review (client) or callee/review (server),
+gapmnem (with gap/dup). It skips German addresses in `map-exclude.csv` and
+addresses already bound to another definition. `rebrew test --all --target GildeGold_TL.exe` measures them.
 
-Baseline 2026-11-27 (upstream a66112fe): 4,141 twins bound, 3,126 byte-identical (132 EXACT, 2,994 RELOC),
+Historical baseline 2026-11-27 (upstream a66112fe), recorded at the time —
+not current coverage (see `docs/TODO.md` for the current snapshot): 4,141 twins bound, 3,126 byte-identical (132 EXACT, 2,994 RELOC),
 38.3 % of German `.text`. Of the English-matched twins 3,125 of 3,509 match; 364 NEAR_MATCHING and 20 STUB are
 German-specific work. The 505 SIZE_MISMATCH are unfinished in English too.
 

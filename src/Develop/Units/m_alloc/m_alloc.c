@@ -1073,7 +1073,7 @@ struct M_POOL_BLOCK {
 /* The target keeps a frame pointer here (push ebp / mov ebp,esp) and homes the
  * memset operands back into the incoming parameter slots at [ebp+8]/[ebp+0xc].
  * The pragma gives this one function the frame without a per-file /Oy-, which
- * would break its file-mates (see archived docs/msvc6-c-shapes.md sections 12 and 13).
+ * would break its file-mates (see docs/msvc6-c-shapes.md sections 12 and 13).
  * Residual at 245/270 (obj 258) is the block-fill prelude and nothing else.
  * The mismatched bytes are offsets 0xe9 and 0xeb-0x101, one contiguous run
  * covering the prelude and the epilogue it displaces; the first 0xe8 bytes are

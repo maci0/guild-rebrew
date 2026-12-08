@@ -8574,12 +8574,21 @@
   },
   {
     "va": 4596576,
-    "size": 832,
-    "name": "fcn.00462360"
+    "size": 821,
+    "name": "fcn.00462360",
+    "extent_history": [
+      {
+        "old_size": 832,
+        "new_size": 821,
+        "reason": "GOLD deflate_fast body ends at ret 0x462694; compiled size 821 matches SERVERDE; 0x462695-0x46269f are NOP alignment pad to longest_match 0x4626a0, not body",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-07T17:15:23.894014+00:00"
+      }
+    ]
   },
   {
     "va": 4597408,
-    "size": 1435,
+    "size": 367,
     "name": "fcn.004626a0",
     "extent_history": [
       {
@@ -8588,6 +8597,34 @@
         "reason": "native body ends at its final ret; only NOP/INT3 padding to the 16-byte function alignment follows (capstone sweep .scratch/sol/r3/pad_sweep.py over the stored extents; lane reports r3-03, r3-08)",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-11-13T05:33:38.830398+00:00"
+      },
+      {
+        "old_size": 1435,
+        "new_size": 367,
+        "reason": "GOLD zlib: 0x4626a0 inventory row spans longest_match (ret 0x46280e, size 367 like GOLDTL/SERVER) plus fill_window entry 0x462810 (ret 0x462aa3, second exit 0x462c3a, NOP pad to gzopen 0x462c40); splitting at native rets",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-07T17:12:17.788720+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4597776,
+    "size": 1067,
+    "name": "fcn.00462810",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1068,
+        "reason": "GOLD zlib: 0x4626a0 inventory row spans longest_match (ret 0x46280e, size 367 like GOLDTL/SERVER) plus fill_window entry 0x462810 (ret 0x462aa3, second exit 0x462c3a, NOP pad to gzopen 0x462c40); splitting at native rets",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-07T17:12:17.788720+00:00"
+      },
+      {
+        "old_size": 1068,
+        "new_size": 1067,
+        "reason": "GOLD deflate_slow body ends at ret 0x462c3a; compiled size 1067 matches GOLDTL/SERVERDE; 0x462c3b-0x462c3f are NOP alignment pad to gzopen 0x462c40, not body",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-07T17:14:16.984304+00:00"
       }
     ]
   },
