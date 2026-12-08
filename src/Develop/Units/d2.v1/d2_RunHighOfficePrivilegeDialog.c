@@ -43,7 +43,7 @@ void d2_RunHighOfficePrivilegeDialog(void)
 		d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 8);
 		return;
 	}
-	lvl = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_165[4];
+	lvl = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].role_flags[4];
 	if (lvl == 0x1e) {
 		memset(&q, 0, sizeof(q));
 		q.x4 = 0xc00;

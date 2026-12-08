@@ -29,13 +29,13 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 	int i;
 
 	best = 0;
-	if (subject->unk_165[1] == 0) {
+	if (subject->role_flags[1] == 0) {
 		float bestFavor;
 
-		amt_GetRoleTemplate(subject->unk_165[2], &roleTmpl);
+		amt_GetRoleTemplate(subject->role_flags[2], &roleTmpl);
 		for (i = 0; i < 768; i++) {
 			candidate = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i]);
-			if (candidate->unk_165[1] != 0 && srv_GetEntityOfficeSlot((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
+			if (candidate->role_flags[1] != 0 && srv_GetEntityOfficeSlot((unsigned char*) candidate, &roleTmpl, &rivalTmpl) != 0 && roleTmpl.x8 <= 1) {
 				if (best == 0) {
 					best = candidate;
 					bestFavor = gm_CalcEntityFavor(subject->entity_index, candidate->entity_index, 1);
@@ -49,11 +49,11 @@ ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 			}
 		}
 	} else {
-		if (subject->unk_165[3] != 0) {
+		if (subject->role_flags[3] != 0) {
 			int candidateCount;
 			float bestFavor;
 
-			candidateCount = amt_CollectOfficeCandidates(subject->unk_165[3], 5, list);
+			candidateCount = amt_CollectOfficeCandidates(subject->role_flags[3], 5, list);
 			if (candidateCount != 0) {
 				for (i = 0; i < candidateCount; i++) {
 					if (list[i] != subject) {

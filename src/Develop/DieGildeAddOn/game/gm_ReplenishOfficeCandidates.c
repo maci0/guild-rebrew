@@ -70,7 +70,7 @@ void gm_ReplenishOfficeCandidates(void)
 	kinds[2] = 27;
 	for (i = 0; i < 768; i++) {
 		p = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
-		if (p->unk_00d >= 7 &&
+		if (p->mode >= 7 &&
 		    (p->entity_state == 6 || p->entity_state == 7 || p->entity_state == 5 || p->entity_state == 4 ||
 			p->entity_state == 3 || p->entity_state == 2)) {
 			k = 3;

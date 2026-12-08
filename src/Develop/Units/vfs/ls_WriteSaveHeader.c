@@ -122,14 +122,14 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_164, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].stat_category, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_165[1], 1, 1, outputStream) <=
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].role_flags[1], 1, 1, outputStream) <=
 			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_00d, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].mode, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
 		tmp = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);

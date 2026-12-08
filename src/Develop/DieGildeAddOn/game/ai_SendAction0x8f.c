@@ -28,14 +28,14 @@ void ai_SendAction0x8f(char* e)
 	rec = (ENTITY_RECORD*) gm_EntitySlotTable;
 	do {
 		if (rec->entity_index != 0xffff
-		    && *(int*) &rec->unk_16c == ((ENTITY_SLOT*) e)->home_building.s32
-		    && rec->unk_165[0] != 0
+		    && *(int*) &rec->home_building_ptr == ((ENTITY_SLOT*) e)->home_building.s32
+		    && rec->role_flags[0] != 0
 		    && (q = *(char**) rec->unk_17c) != 0
 		    && *(unsigned char*) q == 0x8f) {
 			cnt--;
 		}
 		rec++;
-	} while ((int) &rec->unk_16c < ((int) g_entity_base + 0x16c));
+	} while ((int) &rec->home_building_ptr < ((int) g_entity_base + 0x16c));
 	if (cnt <= 0) {
 		return;
 	}

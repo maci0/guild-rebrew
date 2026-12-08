@@ -66,7 +66,7 @@ void d2_DestroyGuiElement(int);
 #define MAP_WIN_Y (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->y)
 #define MAP_WIN_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
 #define MAP_WIN_HEIGHT (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->height)
-#define MAP_SCROLL_X (*(short*) &((GOLD_GUI_WINDOW*)d2_CurrentWindow)->unk_24c[0x0c])
+#define MAP_SCROLL_X (*(short*) &((GOLD_GUI_WINDOW*)d2_CurrentWindow)->scroll_state[0x0c])
 #define MAP_SCROLL_Y (*(short*) &((GOLD_GUI_WINDOW*)t)->scroll)
 #define MAP_CLIP_LEFT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_left)
 #define MAP_CLIP_RIGHT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_right)

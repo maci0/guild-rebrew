@@ -62,9 +62,9 @@ void ai_StartGrabpflege(char* obj)
 			break;
 		}
 		if (p->entity_index != 0xffff) {
-			parent = p->unk_16c;
+			parent = p->home_building_ptr;
 			if (parent == (char*) ((ENTITY_SLOT*) obj)->home_building.s32) {
-				if (p->unk_165[0] != 0) {
+				if (p->role_flags[0] != 0) {
 					q = *(char**) p->unk_17c;
 					if (q == 0 || *(unsigned char*) q == 4 || *(unsigned char*) q == 0x8c) {
 						r = *(char**) (p->unk_17c + 8);

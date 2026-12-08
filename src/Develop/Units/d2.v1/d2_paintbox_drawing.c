@@ -82,11 +82,11 @@ void d2_ClearPaintbox(void)
 		ReportClientMessage(s_005feb68);
 		return;
 	}
-	if (m->unk_028 == 0) {
+	if (m->surface == 0) {
 		ReportClientMessage(s_005feb3c);
 		return;
 	}
-	d2_ClearSurface(m->unk_028);
+	d2_ClearSurface(m->surface);
 }
 
 /* ADDRESS: GOLD 0x00476750 */

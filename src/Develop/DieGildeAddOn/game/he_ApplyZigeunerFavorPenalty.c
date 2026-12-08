@@ -31,7 +31,7 @@ void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 	int p;
 	int id;
 
-	if (amt_GetRoleTemplate(b->unk_165[1], &r) != 0 && (p = r.id) != 0) {
+	if (amt_GetRoleTemplate(b->role_flags[1], &r) != 0 && (p = r.id) != 0) {
 		amt_AdjustOfficeHoldersFavor(b, p, -20 - gm_RandomMod(0x10));
 	} else if (b->entity_state != 6 && b->entity_state != 7 && b->entity_state != 5) {
 		amt_AdjustOfficeHoldersFavor(b, gm_RandomMod(3) + 1, gm_RandomMod(0x10) + 0x14);

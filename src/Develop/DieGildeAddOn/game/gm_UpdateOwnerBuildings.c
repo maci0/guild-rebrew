@@ -218,7 +218,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 
 	idx = arg & 0xffff;
 	off = idx;
-	v = gm_GetItemGuild(*&((ENTITY_RECORD*)gm_EntitySlotTable)[off].unk_164);
+	v = gm_GetItemGuild(*&((ENTITY_RECORD*)gm_EntitySlotTable)[off].stat_category);
 	if (v >= 2 && v <= 5) {
 		gm_HasGuildHall(v);
 	}

@@ -53,8 +53,8 @@ int d2_ClearWindowChildren(int win, int keep)
 	}
 	((GOLD_GUI_WINDOW*) d2_Windows)[win].scroll = 0;
 	((GOLD_GUI_WINDOW*) d2_Windows)[win].limit = 0;
-	*(int*) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_24c[4] = 0;
-	*(int*) &((GOLD_GUI_WINDOW*) d2_Windows)[win].unk_24c[0] = 0;
+	*(int*) &((GOLD_GUI_WINDOW*) d2_Windows)[win].scroll_state[4] = 0;
+	*(int*) &((GOLD_GUI_WINDOW*) d2_Windows)[win].scroll_state[0] = 0;
 	return 1;
 #else
 	if (win > 0x60) {

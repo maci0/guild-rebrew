@@ -81,7 +81,7 @@ int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 			return 1;
 		}
 		if (kind == 3) {
-			e = ((ENTITY_RECORD*)gm_EntitySlotTable)[idx4].unk_210;
+			e = ((ENTITY_RECORD*)gm_EntitySlotTable)[idx4].relationship_id;
 			p = &gm_RelationDeltaMatrix[0][idx4];
 			for (i = 0; i < 0x300; i++) {
 				if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id != e) {

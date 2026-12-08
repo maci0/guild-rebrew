@@ -47,9 +47,9 @@ int d2_RunGegenspionageDialog(ENTITY_RECORD* ent, Cmd* cmd)
 	left = 2;
 	pa = 0;
 	if (cmd->type == 3) {
-		rank = ent->unk_165[1];
+		rank = ent->role_flags[1];
 	} else if (cmd->type == 4 && cmd->target != 0) {
-		rank = cmd->target->unk_165[1];
+		rank = cmd->target->role_flags[1];
 	} else {
 		return 0x60;
 	}
@@ -69,16 +69,16 @@ int d2_RunGegenspionageDialog(ENTITY_RECORD* ent, Cmd* cmd)
 		if (left == 0) {
 			break;
 		}
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_165[1] == want_a) {
+		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[1] == want_a) {
 			pa = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
 			left--;
-		} else if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_165[1] == want_b) {
+		} else if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[1] == want_b) {
 			pb = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
 			left--;
 		}
 	}
 	if (ent->entity_state != 6 && ent->entity_state != 7) {
-		if (ent->unk_194 < 6 || left > 0) {
+		if (ent->role_threshold < 6 || left > 0) {
 			return 0x20;
 		}
 		return amt_SendAndWaitOfficeCommand(ent, pb, pa) ? 0x10 : 0x20;

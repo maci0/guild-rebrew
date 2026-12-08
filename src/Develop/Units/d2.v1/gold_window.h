@@ -11,11 +11,11 @@ typedef struct {
     int* list;
     short count;
     char unk_01e[0x0a];
-    int unk_028;
+    int surface;
     char unk_02c[0x218];
     int limit;
     int scroll;
-    char unk_24c[0x18];
+    char scroll_state[0x18];
     int step;
     char unk_268[4];
     int id;

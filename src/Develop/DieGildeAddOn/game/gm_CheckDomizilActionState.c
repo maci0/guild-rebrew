@@ -39,7 +39,7 @@ int gm_CheckDomizilActionState(ENTITY_RECORD* entity, int* out)
 	if (entity->entity_state == 5) {
 		return 1;
 	}
-	if ((entity->entity_state == 2 || entity->entity_state == 4) && entity->unk_00d > 6) {
+	if ((entity->entity_state == 2 || entity->entity_state == 4) && entity->mode > 6) {
 		return 1;
 	}
 	return 0;

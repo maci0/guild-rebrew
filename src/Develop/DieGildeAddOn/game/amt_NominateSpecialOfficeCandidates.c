@@ -76,7 +76,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 	memset(hits, 0, sizeof(hits));
 	rec = (ENTITY_RECORD*) OFFICE_ENTITY_BASE;
 	do {
-		if (!(excludedMask & rec->entity_flags) && (requiredMask & rec->entity_flags) && rec->unk_00d >= 7 &&
+		if (!(excludedMask & rec->entity_flags) && (requiredMask & rec->entity_flags) && rec->mode >= 7 &&
 		    (rec->entity_state == 6 || rec->entity_state == 7 ||
 		     rec->entity_state == 5 || rec->entity_state == 4 ||
 		     rec->entity_state == 3 || rec->entity_state == 2)) {

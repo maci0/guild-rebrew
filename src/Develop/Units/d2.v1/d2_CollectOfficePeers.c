@@ -43,7 +43,7 @@ unsigned int d2_CollectOfficePeers(char* e, unsigned int max, Sel* out, void* q)
 			break;
 		}
 		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != *(unsigned short*) e &&
-		    ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_165[3] == *(unsigned char*) (e + 0x168)) {
+		    ((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[3] == *(unsigned char*) (e + 0x168)) {
 			pl[m] = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
 			m++;
 		}

@@ -49,12 +49,12 @@ int ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 	if (ai_IsMethodActive(who) != 0) {
 		return 0;
 	}
-	if (me->unk_218 == 0) {
-		me->unk_218 = 1;
+	if (me->active_flag == 0) {
+		me->active_flag = 1;
 	}
 	for (i = 0; i < 73; i++) {
 		pl = &am_Methods[i];
-		if (pl->type == am_METHOD_NONE || pl->type == me->unk_132 || ai_IsMethodActive(pl->type) != 0) {
+		if (pl->type == am_METHOD_NONE || pl->type == me->saved_method || ai_IsMethodActive(pl->type) != 0) {
 			continue;
 		}
 		ai_PushActiveMethod(pl->type);

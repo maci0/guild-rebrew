@@ -66,12 +66,12 @@ int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
 	}
 	for (k = 0; k < 0x300; k++) {
 		ent = &((ENTITY_RECORD*) gm_EntitySlotTable)[k];
-		if (ent->unk_16c != (char*) bld) {
+		if (ent->home_building_ptr != (char*) bld) {
 			continue;
 		}
 		found = 0;
 		for (i = 0; i < 6; i++) {
-			if (row[i + 0x223] != 0 && row[i + 0x223] == ent->unk_164 &&
+			if (row[i + 0x223] != 0 && row[i + 0x223] == ent->stat_category &&
 			    ent->entity_state != 0x14) {
 				val = (gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, i, -1) *
 					     ((double) bld->f_3d * 0.01));
@@ -81,7 +81,7 @@ int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
 			}
 		}
 		for (i = 0; i < 2; i++) {
-			if (row[i + 0x22f] != 0 && row[i + 0x22f] == ent->unk_165[0] &&
+			if (row[i + 0x22f] != 0 && row[i + 0x22f] == ent->role_flags[0] &&
 			    ent->entity_state != 0x14) {
 				val = (gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, -1, i) *
 					     ((double) bld->f_3d * 0.01));

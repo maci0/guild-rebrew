@@ -23,7 +23,7 @@ int ai_SetupSecretRoomMode1(char* e, char* action, char* target)
 		return 0;
 	}
 	t = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[(unsigned short) idx]);
-	n = amt_GetRoleLevel(t->unk_165[1]) / 3 + 2;
+	n = amt_GetRoleLevel(t->role_flags[1]) / 3 + 2;
 	thr[0] = n + 3;
 	thr[1] = n + 5;
 	thr[2] = n + 8;

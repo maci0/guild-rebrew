@@ -36,7 +36,7 @@ void ai_TryHireWorker(ENTITY_SLOT* e)
 	}
 	n = 0;
 	for (i = 0; i < 768; i++) {
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_16c == ((char *) o) && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_165[0] != 0) {
+		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].home_building_ptr == ((char *) o) && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[0] != 0) {
 			n++;
 		}
 	}

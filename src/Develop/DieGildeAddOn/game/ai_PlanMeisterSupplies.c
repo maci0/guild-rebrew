@@ -24,8 +24,8 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 	(void) unused;
 	for (i = 0; i < 768; i++) {
 		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
-		    ((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_16c == entity->unk_16c &&
-		    ((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_165[0] != 0) {
+		    ((ENTITY_RECORD*) gm_EntitySlotTable)[i].home_building_ptr == entity->home_building_ptr &&
+		    ((ENTITY_RECORD*) gm_EntitySlotTable)[i].role_flags[0] != 0) {
 			q = gm_QueryEntities(((ENTITY_RECORD*) gm_EntitySlotTable)[i].object_list, 1, 4, 0xc);
 			if (q == 0) {
 				for (k = 0; k < ai_ResourceCount; k++) {

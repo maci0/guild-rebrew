@@ -520,7 +520,7 @@ L1e81:
 			if (hid != hsel && hid != 0xffff && (e[0x5a] & 1) == 0
 			    && cat != 3 && cat != 5 && cat != 0) {
 				ENTITY_RECORD* candidate = &((ENTITY_RECORD*) gm_EntitySlotTable)[hid];
-				BUILDING_RECORD* q = (BUILDING_RECORD*) candidate->unk_16c;
+				BUILDING_RECORD* q = (BUILDING_RECORD*) candidate->home_building_ptr;
 				if ((q == 0 || q->slot_index.u16 != hsel)
 				    && candidate->entity_state < 8) {
 					int node = *(int*) (e + 0x61);

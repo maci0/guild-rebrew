@@ -3674,7 +3674,7 @@ void amt_FillOffice0x22FromRichest(void)
 		if (*(unsigned short*) (e + 0x27) != 0xffff && !(e[0x5a] & 1)) {
 			total++;
 			o = &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)];
-			if (o->unk_164 >= 0xd && o->unk_164 <= 0x12) {
+			if (o->stat_category >= 0xd && o->stat_category <= 0x12) {
 				for (j = 0; j < 16; j++) {
 					if (list[j] == o) {
 						break;

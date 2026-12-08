@@ -69,7 +69,7 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_Y (((GOLD_GUI_WINDOW*) g_cur_building)->y)
 #define CITY_WIN_WIDTH (((GOLD_GUI_WINDOW*) g_cur_building)->width)
 #define CITY_WIN_HEIGHT (((GOLD_GUI_WINDOW*) g_cur_building)->height)
-#define CITY_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*) g_cur_building)->unk_24c[0x0c])
+#define CITY_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*) g_cur_building)->scroll_state[0x0c])
 #define CITY_SCROLL_Y (((GOLD_GUI_WINDOW*) g_cur_building)->scroll)
 #define CITY_CONTEXT (*(int*) 0x633444)
 #define CITY_AMBUSH ((char*) 0x625720)

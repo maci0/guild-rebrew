@@ -106,7 +106,7 @@ int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 				if (n >= 4) {
 					break;
 				}
-				if (AMT_ENTITIES[j].entity_index != 0xffff && AMT_ENTITIES[j].unk_165[3] == id) {
+				if (AMT_ENTITIES[j].entity_index != 0xffff && AMT_ENTITIES[j].role_flags[3] == id) {
 					houses[n] = &AMT_ENTITIES[j];
 					n++;
 				}

@@ -31,7 +31,7 @@ void d2_Plot(int x, int y, int r, int g, int b)
 	if (win->active == 0) {
 		return;
 	}
-	if (win->unk_028 == 0) {
+	if (win->surface == 0) {
 		ReportClientMessage(str_d2_Plot_Window_is_not_a_paintbox);
 		return;
 	}
@@ -39,35 +39,35 @@ void d2_Plot(int x, int y, int r, int g, int b)
 	if (x < border || x > win->width - border || y < border || y > win->height - border) {
 		return;
 	}
-	d2_LockSurface((void*) win->unk_028);
+	d2_LockSurface((void*) win->surface);
 	switch (*(unsigned int*) 0x6ed97c & 0xff) {
 	case 0:
-		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->unk_028);
+		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->surface);
 		break;
 	case 1:
-		d2_WriteSurfacePixel(x - 1, y, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x + 1, y, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y + 1, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y - 1, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->unk_028);
+		d2_WriteSurfacePixel(x - 1, y, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x + 1, y, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y + 1, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y - 1, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->surface);
 		break;
 	case 2:
-		d2_WriteSurfacePixel(x - 1, y, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x + 1, y, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x - 2, y, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x + 2, y, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y + 1, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y - 1, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y + 2, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x, y - 2, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x + 1, y + 1, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x - 1, y - 1, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x - 1, y + 1, r, g, b, (void*) win->unk_028);
-		d2_WriteSurfacePixel(x + 1, y - 1, r, g, b, (void*) win->unk_028);
+		d2_WriteSurfacePixel(x - 1, y, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x + 1, y, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x - 2, y, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x + 2, y, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y + 1, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y - 1, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y + 2, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x, y - 2, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x + 1, y + 1, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x - 1, y - 1, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x - 1, y + 1, r, g, b, (void*) win->surface);
+		d2_WriteSurfacePixel(x + 1, y - 1, r, g, b, (void*) win->surface);
 		break;
 	}
-	d3_UnlockSurfaceHandle((void*) win->unk_028);
+	d3_UnlockSurfaceHandle((void*) win->surface);
 }
 #else
 extern Win_1015f40 d2_Windows[0x60];

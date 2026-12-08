@@ -99,7 +99,7 @@ int gm_InitCityAndTradeState(int variant)
 			for (i = 0; i < 768; i++) {
 				if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7) {
 					for (j = 0; j < 8; j++) {
-						if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_164 == wares[j]) {
+						if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].stat_category == wares[j]) {
 							wares[j] = 0;
 							break;
 						}

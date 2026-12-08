@@ -43,7 +43,7 @@ int ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3, char* 
 	t = 0;
 	i = gm_RandomMod(0x300);
 	for (n = 0x300; n != 0;) {
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_16c == q && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 0) {
+		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].home_building_ptr == q && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 0) {
 			t = &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
 			break;
 		}

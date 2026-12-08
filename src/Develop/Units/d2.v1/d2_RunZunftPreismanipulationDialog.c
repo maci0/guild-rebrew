@@ -51,7 +51,7 @@ void d2_UpdateWindowSpriteBounds(int);
 #define ZUNFT_FLAG(id) (((D2_CONTROL_TL*)*(void**)&d2_Controls)[id].value_05c)
 #define ZUNFT_SELECTED(id) (((D2_CONTROL_TL*)*(void**)&d2_Controls)[id].value_03c)
 #define ZUNFT_GENDER(n) (((ENTITY_RECORD*)gm_EntitySlotTable)[n].gender)
-#define ZUNFT_GRADE(n) (((ENTITY_RECORD*)gm_EntitySlotTable)[n].unk_165[4])
+#define ZUNFT_GRADE(n) (((ENTITY_RECORD*)gm_EntitySlotTable)[n].role_flags[4])
 #endif
 /* ADDRESS: GOLD 0x005a1150 */
 /* ADDRESS: GOLDTL 0x005aa480 */

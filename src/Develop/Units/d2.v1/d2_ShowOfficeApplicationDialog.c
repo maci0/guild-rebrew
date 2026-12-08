@@ -51,12 +51,12 @@ void d2_ShowOfficeApplicationDialog(void)
 	cnt = 0;
 	flag = 1;
 	p = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
-	if (p->unk_00d < 2) {
+	if (p->mode < 2) {
 		d2_ShowModalMessageBox(g_14abb2c, 0);
 		return;
 	}
-	if (p->unk_165[3] != 0) {
-		d2_RunAmtsbewerbungDialog(p, p->unk_165[3]);
+	if (p->role_flags[3] != 0) {
+		d2_RunAmtsbewerbungDialog(p, p->role_flags[3]);
 		d3_EndCameraAndUiMode();
 		return;
 	}

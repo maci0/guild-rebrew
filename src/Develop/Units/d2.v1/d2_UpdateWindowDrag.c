@@ -44,7 +44,7 @@ void io_SetMouseCursorPos(int x, int y);
 #define d2_CityMapHeight (*(int*) 0x6f4ee4)
 #define d2_MouseX (*(short*) 0xf8a674)
 #define d2_MouseY (*(short*) 0xf8a676)
-#define DRAG_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*)w)->unk_24c[0x0c])
+#define DRAG_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*)w)->scroll_state[0x0c])
 #define DRAG_SCROLL_Y (((GOLD_GUI_WINDOW*)w)->scroll)
 #else
 #define DRAG_SCROLL_X (*(int*) (w + 0x268))

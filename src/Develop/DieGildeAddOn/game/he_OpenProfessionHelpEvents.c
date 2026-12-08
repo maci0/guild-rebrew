@@ -18,7 +18,7 @@ void he_OpenProfessionHelpEvents(char* o)
 {
 	int k;
 
-	k = gm_MapEntityStatRange(((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->unk_164);
+	k = gm_MapEntityStatRange(((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->stat_category);
 	if (k == 1 || k == 2 || k == 3) {
 		he_OpenHelpEvents("help_events_hw");
 	} else if (k == 5 || k == 6) {

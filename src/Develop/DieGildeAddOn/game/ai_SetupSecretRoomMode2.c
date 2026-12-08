@@ -36,7 +36,7 @@ int ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resultOut)
 		}
 		target = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[(unsigned short) idx]);
 	}
-	n = amt_GetRoleLevel(target->unk_165[1]) / 3 + 2;
+	n = amt_GetRoleLevel(target->role_flags[1]) / 3 + 2;
 	thr[0] = (float) n;
 	thr[1] = ((float) n * 1.5f);
 	thr[2] = ((float) n * 2);
