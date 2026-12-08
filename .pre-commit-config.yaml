@@ -99,7 +99,7 @@ repos:
         name: gate configs parse
         entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
         language: system
-        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|\.gitignore|\.gitattributes|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/.*\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/.*\.(toml|patch)|references/vendor/[^/]+/pristine\.sha256|references/(zlib|minizip|zlib-1\.1\.3)/.*|db/inventory-[^/]+\.json)$'
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|\.gitignore|\.gitattributes|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|docs/data-ownership-evidence\.json|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/[^/]+\.json|src/.*\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/.*\.(toml|patch)|references/vendor/[^/]+/pristine\.sha256|references/(zlib|minizip|zlib-1\.1\.3)/.*|db/inventory-[^/]+\.json)$'
 
     -   id: ty
         name: ty

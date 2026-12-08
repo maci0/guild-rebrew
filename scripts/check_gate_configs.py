@@ -62,6 +62,10 @@ STUB_GLOB = "stubs/*/*.rsp"
 # clean and the next regeneration was the first reader.
 STUB_TEXT_GLOBS = ("stubs/*.txt", "stubs/*/*.txt")
 STUB_JSON_GLOB = "stubs/*/*.json"
+# Tracked JSON evidence no inventory/stub glob reaches: src/ labels and
+# the docs/ ownership audit docs/data-ownership.md links. Parse-only:
+# a truncated one committed clean before (no hook selected either).
+EVIDENCE_JSON_GLOBS = ("src/*.json", "docs/data-ownership-evidence.json")
 RESOURCE_GLOBS = ("stubs/*/res/*.rc", "stubs/*/res/*.ico")
 VENDOR_GLOBS = ("references/vendor/*/*.patch", "references/vendor/*/pristine.sha256")
 # Vendored trees CMake compiles (CMakeLists.txt: references/zlib,
@@ -189,6 +193,18 @@ def _check_stub_json(path: Path) -> list[str]:
         return [f"{path.name} unreadable as JSON: {exc}"]
     if not isinstance(data, dict):
         return [f"{path.name} must be a JSON object"]
+    return []
+
+
+def _check_evidence_json(path: Path) -> list[str]:
+    # src/*.json is a list of {va,size,label} rows; the docs audit is an
+    # object. Parse-only with a top-level shape check, not either one.
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"{path.name} unreadable as JSON: {exc}"]
+    if not isinstance(data, (dict, list)):
+        return [f"{path.name} must be a JSON object or list"]
     return []
 
 
@@ -414,7 +430,11 @@ def _check_vendor_trees(root: Path, wanted: set[str] | None) -> list[str]:
 
 
 def _json_covered(rel: str) -> bool:
-    return rel.startswith("db/inventory-") or Path(rel).match(STUB_JSON_GLOB)
+    return (
+        rel.startswith("db/inventory-")
+        or Path(rel).match(STUB_JSON_GLOB)
+        or any(Path(rel).match(p) for p in EVIDENCE_JSON_GLOBS)
+    )
 
 
 OWN_SCRIPT = "scripts/check_gate_configs.py"
@@ -490,10 +510,15 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
                 if rel.endswith("/unresolved.txt"):
                     continue
                 errors += _check_nonempty_text(path)
-    for path in sorted(root.glob(STUB_JSON_GLOB)):
-        rel = path.relative_to(root).as_posix()
-        if _wanted(rel):
-            errors += _check_stub_json(path)
+    for pattern in (STUB_JSON_GLOB, *EVIDENCE_JSON_GLOBS):
+        for path in sorted(root.glob(pattern)):
+            rel = path.relative_to(root).as_posix()
+            if _wanted(rel):
+                errors += (
+                    _check_stub_json(path)
+                    if Path(rel).match(STUB_JSON_GLOB)
+                    else _check_evidence_json(path)
+                )
     for pattern in VENDOR_GLOBS:
         for path in sorted(root.glob(pattern)):
             rel = path.relative_to(root).as_posix()

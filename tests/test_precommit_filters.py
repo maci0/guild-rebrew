@@ -30,6 +30,10 @@ TAGS: dict[str, set[str]] = {
     ".cmake": {"cmake"},
     ".txt": set(),
     ".cpp": {"c++"},
+    ".cxx": {"c++"},
+    ".cc": {"c++"},
+    ".hpp": {"c++"},
+    ".hh": {"c++"},
 }
 
 
@@ -157,6 +161,39 @@ def test_cpp_tu_selects_clang_tidy() -> None:
     # outside every enabled clang-tidy check.
     assert "clang-tidy" in _selected("stubs/goldtl/ctl_locale_stubs.cpp")
     assert "clang-tidy" in _selected("src/x.c")
+
+
+def test_every_cpp_extension_selects_clang_hooks() -> None:
+    # types_or [c, c++] claims every C++ TU; a future .cxx/.hpp TU under
+    # src/ or stubs/ must select both hooks, not slip through -- .cpp
+    # alone left .cxx invisible to the mirror below.
+    for path in ("src/x.cxx", "src/x.cc", "src/x.hpp", "stubs/x.hh"):
+        assert "clang-format" in _selected(path), path
+        assert "clang-tidy" in _selected(path), path
+
+
+def test_tracked_evidence_json_selects_gate_configs() -> None:
+    # src/*.json (ghidra labels) and the docs ownership audit selected
+    # no hook: a truncated one committed clean, first reader later.
+    assert "gate-configs" in _selected("src/ghidra_data_labels.json")
+    assert "gate-configs" in _selected("src/x.json")
+    assert "gate-configs" in _selected("docs/data-ownership-evidence.json")
+
+
+def test_mss32_hash_pin_agrees_with_readme() -> None:
+    # cmake/verify-mss32.cmake is the configure/link-time hash gate;
+    # references/mss-6.1c/README.md is what a human pastes into
+    # sha256sum. Two hand copies of one pin drift silently: an edit to
+    # either alone passed every hook (cmake-lint only checks style).
+    verify = (ROOT / "cmake/verify-mss32.cmake").read_text(encoding="utf-8")
+    pin = (
+        re.search(r'STREQ "([0-9a-f]{64})"', verify)
+        or re.search(r'STREQ\s+"([0-9a-f]{64})"', verify)
+        or re.search(r'"([0-9a-f]{64})"', verify)
+    )
+    assert pin, verify
+    readme = (ROOT / "references/mss-6.1c/README.md").read_text(encoding="utf-8")
+    assert pin.group(1) in readme, pin.group(1)
 
 
 def test_types_store_selects_c89_hygiene() -> None:
