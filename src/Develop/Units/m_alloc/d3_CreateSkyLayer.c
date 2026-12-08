@@ -33,12 +33,10 @@ unsigned int* d3_CreateSkyLayer(char* a0, unsigned int a1, int a2, unsigned int 
 				d3_LoadTextureSurfaceTl((void*) v3);
 			if (a1 == 0) {
 				node[8] = 0;
-				tail = (int*) *(int*) (a0 + 0x24);
-				if (tail != 0) {
-					nx = (int*) *(int*) ((char*) tail + 0x20);
-					while (nx != 0) {
-						tail = nx;
-						nx = (int*) *(int*) ((char*) tail + 0x20);
+				if (*(int*) (a0 + 0x24) != 0) {
+					tail = (int*) *(int*) (a0 + 0x24);
+					while (*(int**) ((char*) tail + 0x20) != 0) {
+						tail = (int*) *(int*) ((char*) tail + 0x20);
 					}
 					*(int**) ((char*) tail + 0x20) = (int*) node;
 				} else {
