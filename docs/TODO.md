@@ -1,6 +1,6 @@
 # Current work
 
-## 2026-12-07 snapshot (UTC)
+## 2026-12-08 snapshot (UTC)
 
 `uv run --frozen rebrew status --all-targets --json` reads stored function
 verdicts. C matches are object `EXACT` plus `RELOC` stored statuses, minus
@@ -10,16 +10,16 @@ builds live under `build/consolidation-baseline-pp/` (absent in this
 worktree), so accounted `.text` and raw-byte scores are absent here.
 
 The English server remains byte-identical to its reference (286,720 bytes;
-653 of 653 stored data verdicts verified). The German server
-matches 249 of its 249 functions and
+653 of 653 stored data verdicts verified, 251 of 320 catalog functions
+covered: 234 `EXACT`, 17 `RELOC`). The German server
+matches 249 of its 249 functions (232 `EXACT`, 17 `RELOC`) and
 776 of 776 data comparisons.
 [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
-Snapshot taken under Rebrew 6.116.0 (pinned: 6.118.0):
-`uv run --frozen rebrew lint --all-targets --json` reported
-5,301 files passed per target with zero errors. Warnings here are W020
+Snapshot under pinned Rebrew 6.118.0. A prior 6.116.0 lint run reported
+5,301 files passed per target with zero errors; its W020
 (inline `__asm` without recorded original-assembly provenance) and W031
-unchecked/stale type bindings.
+(unchecked/stale type bindings) warnings may have changed since.
 
 ## Open work
 

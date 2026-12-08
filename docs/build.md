@@ -269,7 +269,7 @@ data and whole-binary checks against the same file.
 
 ```sh
 cmp original/de/server.dll build-serverde/server.dll
-sha256sum build-serverde/server.dll
+sha256sum original/de/server.dll build-serverde/server.dll
 uv run --frozen rebrew verify --target server_de.dll \
   --built build-serverde/server.dll \
   --data --whole-binary --raw-link --dry-run --json
