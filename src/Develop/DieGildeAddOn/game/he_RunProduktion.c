@@ -24,7 +24,8 @@ char* gm_FindBuildingOwner(int objekt);
 int gm_eval_SlotVoll(char* objekt, int ware, int menge);
 void gm_AddTime(pos14_7f4c00* zeit, int a, int b, int c);
 int gm_CompareGameTime(pos14_7f4c00* a, pos14_7f4c00* b);
-int gm_CalcElapsedWorkMinutes(pos14_7f4c00* a, pos14_7f4c00* b, int modus);
+typedef struct Time Time;
+int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 int gm_GetBuildingTechEffect(unsigned char* objekt, int art, int modus);
 void cm_RequestCopyEntityData(int besitzer, int objekt, int menge, int modus);
 char* gm_LookupEntityRecordById(int id);
@@ -222,7 +223,7 @@ warten:
             e[0xd0] = 0;
         }
         letzte_zeit = (pos14_7f4c00*) (e + 0x60);
-        differenz = gm_CalcElapsedWorkMinutes(letzte_zeit, &gm_GameTime, 0);
+        differenz = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int)) gm_CalcElapsedWorkMinutes)(letzte_zeit, &gm_GameTime, 0);
         if (differenz > 0) {
             e[0xd0] += differenz;
         }
@@ -281,7 +282,7 @@ warten:
             }
             do {
                 rezept = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((HE_ACTION_RECORD*) e)->f_ac.u16]);
-                differenz = gm_CalcElapsedWorkMinutes(letzte_zeit, naechste_zeit, 0);
+                differenz = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int)) gm_CalcElapsedWorkMinutes)(letzte_zeit, naechste_zeit, 0);
                 produziert = 0;
                 ((HE_ACTION_RECORD*) e)->f_b4.f32 -= (float) differenz * (((HE_ACTION_RECORD*) e)->f_14 * 1.3f + ((HE_ACTION_RECORD*) e)->f_18) * leistung;
                 if (((HE_ACTION_RECORD*) e)->f_b4.f32 <= 0.0f) {

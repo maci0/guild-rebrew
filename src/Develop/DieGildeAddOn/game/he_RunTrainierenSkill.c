@@ -28,7 +28,8 @@ char* gm_LookupEntityRecordById(int);
 int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 char* gm_StartFilteredEntitySearch(int, int, int);
 int gm_GetBuildingTechEffect(char*, int, int);
-int gm_CalcElapsedWorkMinutes(pos14_7f4c00*, pos14_7f4c00*, char*);
+typedef struct Time Time;
+int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 void cm_AppendPacketFieldValue(int, int, short, unsigned char*);
 void cm_RequestChangeAttribute(void);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -68,9 +69,9 @@ void he_RunTrainierenSkill(char* e)
 				break;
 			}
 			if (gm_CompareGameTime(&gm_GameTime, (pos14_7f4c00*) (e + 0xb8)) < 0) {
-				n = gm_CalcElapsedWorkMinutes((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q);
+				n = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*)) gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q);
 			} else {
-				n = gm_CalcElapsedWorkMinutes((pos14_7f4c00*) (e + 0x60), (pos14_7f4c00*) (e + 0xb8), q);
+				n = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*)) gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), (pos14_7f4c00*) (e + 0xb8), q);
 				((HE_ACTION_RECORD*) e)->f_70 = 1;
 			}
 			skill = gm_GetBuildingTechEffect(q, 0xc, 1);

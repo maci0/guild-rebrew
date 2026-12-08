@@ -35,6 +35,7 @@ int gm_CompareGameTime(Time* a, Time* b);
  * minute-of-day is scaled, the remainder is distributed over the days
  * between the records, and the end record's minute-of-day is scaled too. */
 /* ADDRESS: GOLDTL 0x0050c830 */
+/* ADDRESS: GOLD 0x00509430 */
 /* ADDRESS: GOLDDE 0x004f75d0 */
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 {

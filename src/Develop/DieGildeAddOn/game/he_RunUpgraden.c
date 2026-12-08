@@ -25,7 +25,8 @@ char* gm_LookupEntityRecordById(int id);
 int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 char* gm_StartFilteredEntitySearch(int, int, int);
 int gm_GetBuildingTechEffect(char*, int, int);
-int gm_CalcElapsedWorkMinutes(pos14_7f4c00*, pos14_7f4c00*, char*);
+typedef struct Time Time;
+int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 
 void cm_AppendPacketFieldValue(int, int, short, unsigned char*);
 void cm_RequestChangeAttribute(void);
@@ -62,7 +63,7 @@ void he_RunUpgraden(char* e)
 				break;
 			}
 			skill = gm_GetBuildingTechEffect(q, 0xc, 1);
-			months = gm_CalcElapsedWorkMinutes((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q) * (1.0 / 30.0);
+			months = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, char*)) gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q) * (1.0 / 30.0);
 			add = ((months * 8.0) * (skill * 0.01 + 1.0));
 			p = (unsigned char*) &who[((HE_ACTION_RECORD*) e)->f_b0 + 0x80];
 			add = (add / (*p * (1.0f / 252.0f) + 1.0));

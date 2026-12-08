@@ -39313,3 +39313,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: call-site map (.scratch/cm4.csv); equal sizes. .scratch/cmp_caller.sh: SAME on all three clients for d2_AddTradeGoodPriceTile, d2_DrawPricedItemSlot, d2_RunStadtBauenDialog, d2_ShowBuildingMenu, d2_UpdateProduktionSlotTile and the cast io_FormatTextBuffer. io_AppendText improved (GoldTL 578 to 591, GoldDE 607 to 618 matched bytes of 7527; Gold unchanged at 642).
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold gm_CalcElapsedWorkMinutes
+
+- Change: he_RunUpgraden.c, he_RunTrainierenSkill.c, he_RunProduktion.c and he_RunAbbau.c now declare gm_CalcElapsedWorkMinutes with the definition's `(Time* start, Time* end, char* building)` (incomplete `Time` typedef) and call it through a cast to their previous parameter types, which keeps each call's argument code. Bound GOLD 0x00509430 (TL 0x0050c830, NEAR_MATCHING 629/671).
+- Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv); equal sizes. All four callers: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

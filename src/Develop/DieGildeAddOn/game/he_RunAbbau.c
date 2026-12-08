@@ -24,7 +24,8 @@ void he_FreeAction(char*);
 int gm_GetBuildingTechEffect(char*, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 double gm_CalcAvgEntityFavor(int, int, char*);
-int gm_CalcElapsedWorkMinutes(char*, char*, int);
+typedef struct Time Time;
+int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
@@ -97,7 +98,7 @@ void he_RunAbbau(char* self)
 skip_map:
 			((HE_ACTION_RECORD*) self)->f_c8.u8 = 0;
 		}
-		n = gm_CalcElapsedWorkMinutes(self + 0x60, gm_GameTime, 0);
+		n = ((int (*)(char*, char*, int)) gm_CalcElapsedWorkMinutes)(self + 0x60, gm_GameTime, 0);
 		if (n > 0)
 			((HE_ACTION_RECORD*) self)->f_c8.u8 += n;
 		total = total + ((HE_ACTION_RECORD*) self)->f_c4.f32;
@@ -106,7 +107,7 @@ skip_map:
 		do {
 			entry = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((HE_ACTION_RECORD*) self)->f_ac.u16]);
 			prev = ((HE_ACTION_RECORD*) self)->f_b0;
-			n = gm_CalcElapsedWorkMinutes(self + 0x60, self + 0x52, 0)
+			n = ((int (*)(char*, char*, int)) gm_CalcElapsedWorkMinutes)(self + 0x60, self + 0x52, 0)
 				* (((HE_ACTION_RECORD*) self)->f_18 + ((HE_ACTION_RECORD*) self)->f_14 * 2);
 			((HE_ACTION_RECORD*) self)->f_b0 = (prev - n * total);
 			while (((HE_ACTION_RECORD*) self)->f_b0 <= 0) {

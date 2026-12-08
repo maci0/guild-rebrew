@@ -5217,11 +5217,6 @@ float __cdecl gm_CalcActionCompletionTime(int a, int* b)
 	return 0.0f;
 }
 
-int __cdecl gm_CalcElapsedWorkMinutes(char* a, char* b, int c)
-{
-	return 0;
-}
-
 float __cdecl gm_CalcEntityFlatDistance(int a, unsigned int b)
 {
 	return 0.0f;

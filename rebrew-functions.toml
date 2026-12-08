@@ -812104,25 +812104,36 @@ symbol = "_gm_HandleMsg24FineWorkshop"
 kind = "FUNCTION"
 ["GOLD.0x00509430"]
 size = 671
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:46+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T23:08:42+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CalcElapsedWorkMinutes.c"
+name = "gm_CalcElapsedWorkMinutes"
+symbol = "_gm_CalcElapsedWorkMinutes"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 83.928571
 
 ["GOLD.0x00509430".verification]
-source_hash = "e26561b67683a0a8471de44301acc5bf185720def3e31a3b68dd6d1b394479ac"
-reference_hash = "b105c8f79dc597680a239709c9dd8adacf5d2e85ab3fe18c76b0a91f5d2ae33f"
-reference_size = "672"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "8f010a10fae2157fe4de6a26a735a6957726398bccb59d184219ff62def7cfbc"
+reference_hash = "93550caf5166fe4b6665fbb270b35a32a832dd060023772b768f4c9030b7e7c4"
+reference_size = "671"
+headers_hash = "034c832a81b7d5c58cacc745312f5fd8bcaa5cdf62bb22cb1649fc10b20082bf"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x509430"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "872921a5c1aeda6390ea1f60361dbbde98a390491e46f11ee181c9ef1064a400"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:57+00:00"
+defines = "REBREW_GOLD"
+input_hash = "56f41ba2f14f2620bb1df0f9d39958bb93a3bf9e27efd501c13a4056cb5102e1"
+aligned_pairs = 188
+target_instructions = 224
+candidate_instructions = 224
+hunks = 30
+similarity = 83.928571
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T23:08:42+00:00"
 
 [["GOLD.0x00509430".binding_history]]
 action = "retire"
@@ -812157,6 +812168,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:57+00:00"
 
 ["GOLD.0x00509430".binding_history.replacement]
+
+[["GOLD.0x00509430".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00509430 pairs with GOLDTL 0x0050c830 gm_CalcElapsedWorkMinutes: link-order slot and aligned direct call sites both agree; equal sizes"
+changed_at = "2026-12-08T23:08:35.450458+00:00"
+counterpart_va = 0
+
+["GOLD.0x00509430".binding_history.previous]
+size = 671
+
+["GOLD.0x00509430".binding_history.previous.verification]
+source_hash = "e26561b67683a0a8471de44301acc5bf185720def3e31a3b68dd6d1b394479ac"
+reference_hash = "b105c8f79dc597680a239709c9dd8adacf5d2e85ab3fe18c76b0a91f5d2ae33f"
+reference_size = "672"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x509430"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "872921a5c1aeda6390ea1f60361dbbde98a390491e46f11ee181c9ef1064a400"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:57+00:00"
+
+["GOLD.0x00509430".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_CalcElapsedWorkMinutes.c"
+name = "gm_CalcElapsedWorkMinutes"
+symbol = "_gm_CalcElapsedWorkMinutes"
+kind = "FUNCTION"
 ["GOLD.0x004b0640"]
 size = 666
 updated_by = "rehome"
