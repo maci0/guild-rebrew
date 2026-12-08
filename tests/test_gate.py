@@ -123,6 +123,17 @@ def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None
     assert result.returncode == (0 if failure is None else 1), result.stdout + result.stderr
     # A malformed report must be a clean rejection, not a traceback.
     assert "Traceback" not in result.stdout + result.stderr
+    # Drift rejections must name the drifted field; "missing-summary-members"
+    # (deleted summary["failed"]) in particular must not pass as a KeyError
+    # traceback or a silent exit-1 from an unrelated check.
+    if failure == "missing-summary-members":
+        # Adapter reports `verification report incomplete: KeyError('failed')`.
+        assert "incomplete" in result.stdout + result.stderr, result.stdout + result.stderr
+        assert "KeyError('failed')" in result.stdout + result.stderr, result.stdout + result.stderr
+    if failure == "missing-whole":
+        assert "whole_binary" in result.stdout + result.stderr, result.stdout + result.stderr
+    if failure == "missing-data":
+        assert "data" in result.stdout + result.stderr, result.stdout + result.stderr
 
 
 @pytest.mark.parametrize("payload", ["{not json", "[]", "", "null", '"text"'])

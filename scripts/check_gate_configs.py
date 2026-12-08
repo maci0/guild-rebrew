@@ -73,6 +73,32 @@ def _check_clang_tidy(root: Path) -> list[str]:
         for name in [line.strip().lstrip("-").strip().rstrip(",")]
         if name and "*" not in name
     ]
+    # Folded `Checks: >` block: entries are bare names, not `-name`, so
+    # the `-` filter above yields only the `-*` glob (filtered out) and
+    # `named` was always empty on this shape: a bogus check silently
+    # passed because clang-tidy ignores unknown names in --list-checks.
+    if not named:
+        in_checks = False
+        for line in config.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("Checks:"):
+                in_checks = True
+                inline = stripped[len("Checks:") :].strip().lstrip(">").strip()
+                if inline:
+                    named += [
+                        n.strip().lstrip("-").rstrip(",")
+                        for n in inline.split(",")
+                        if n.strip().lstrip("-").strip() and "*" not in n
+                    ]
+                continue
+            if in_checks:
+                if not stripped or stripped.startswith("#"):
+                    continue
+                if not line[:1].isspace():
+                    break
+                name = stripped.lstrip("-").rstrip(",").strip()
+                if name and "*" not in name:
+                    named.append(name)
     # A probe TU is needed; --list-checks still parses the config file.
     # The shallowest .c keeps the probe cheap (deep TUs pull long include
     # chains clang-tidy must still parse to reach --list-checks output).

@@ -19,6 +19,12 @@ def _fixture(root: Path) -> None:
     (root / "src/probe.c").write_text("int x;\n", encoding="utf-8")
     (root / ".clang-format").write_text("BasedOnStyle: Microsoft\n", encoding="utf-8")
     (root / ".clang-tidy").write_text(GOOD_TIDY, encoding="utf-8")
+    # compile_commands.json so clang-tidy --list-checks reaches the
+    # check-name path; without it every run fails on DB auto-detect.
+    (root / "compile_commands.json").write_text(
+        '[{"directory": ".", "file": "src/probe.c", "command": "cc -c src/probe.c"}]\n',
+        encoding="utf-8",
+    )
     (root / ".cmake-format.json").write_text('{"format": {}}\n', encoding="utf-8")
     (root / ".pre-commit-config.yaml").write_text("repos: []\n", encoding="utf-8")
     (root / "pyproject.toml").write_text("x = 1\n", encoding="utf-8")
@@ -97,10 +103,17 @@ def test_broken_uv_lock_fails_closed(tmp_path: Path) -> None:
 def test_bogus_tidy_check_fails_closed(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / ".clang-tidy").write_text(
-        "Checks: >\n  -*,\n  bogus-check-name\n", encoding="utf-8"
+        "Checks: >\n  -*,\n  readability-redundant-inline-specifier,\n  bogus-check-name\n",
+        encoding="utf-8",
     )
     result = _run(tmp_path)
     assert result.returncode == 1, result.stdout
+    # Attribution: the rejection must name the unknown check. The fixture
+    # has no compilation database, so clang-tidy ALSO fails this run with
+    # "Could not auto-detect compilation database"; a bare returncode==1
+    # passed on that alone, never reaching the check-name path.
+    assert "bogus-check-name" in result.stdout, result.stdout
+    assert "did not enable" in result.stdout, result.stdout
 
 
 def test_broken_script_toml_fails_closed(tmp_path: Path) -> None:

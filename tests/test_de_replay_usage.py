@@ -118,8 +118,78 @@ def test_replay_rows_dry_run_writes_nothing_and_skips_library_rows(tmp_path: Pat
     assert source.read_text(encoding="latin-1") == original
 
 
-def test_replay_fixups_names_requires_data_from() -> None:
-    result = _run("de_replay_fixups.py", "--names", "/nonexistent/names.json")
-    assert result.returncode == 2
+def test_replay_fixups_names_requires_data_from(tmp_path: Path) -> None:
+    # de_replay_fixups.py runs at import and writes as it goes (no dry-run):
+    # its include/limit/guard passes scan src/ relative to CWD before the
+    # --names check. Running it in the repo root mutated real src/ files
+    # (and needed `git grep` to succeed); run it in an empty tmp tree with
+    # a git repo so `git grep` is a no-op and nothing real is touched.
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
+    (tmp_path / "src").mkdir()
+    script = ROOT / "de_replay_fixups.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--names", "/nonexistent/names.json"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert result.returncode == 2, result.stdout + result.stderr
     assert "usage:" in result.stderr
     assert "Traceback" not in result.stderr
+    # The file passes must not have created anything under tmp src/.
+    assert list((tmp_path / "src").rglob("*")) == []
+
+
+def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:
+    # The guard/include passes themselves: a C file using
+    # d2_ELEMENT_CAPACITY without the include gets it prepended, and
+    # Error.c's LogMessageInternal gets the SERVERDE guard. Idempotent.
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
+    src = tmp_path / "src"
+    src.mkdir()
+    needs = src / "needs.c"
+    needs.write_text("int x = d2_ELEMENT_CAPACITY;\n", encoding="latin-1")
+    err = src / "Error.c"
+    err_body = (
+        "int dummy;\n\n"
+        "void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity)\n"
+        "{\n    (void)module;\n}\n"
+    )
+    err.write_text(err_body, encoding="latin-1")
+    # git grep only sees tracked files; stage the fixture so the script's
+    # include pass finds needs.c (an untracked file is silently skipped).
+    subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True, timeout=60)
+    script = ROOT / "de_replay_fixups.py"
+    run = subprocess.run(
+        [sys.executable, str(script)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert needs.read_text(encoding="latin-1").startswith(
+        '#include "Develop/Units/d2.v1/d2_capacity.h"\n'
+    )
+    guarded = err.read_text(encoding="latin-1")
+    assert guarded == (
+        "int dummy;\n\n"
+        "#if !defined(REBREW_SERVERDE) /* the German server has no LogMessageInternal (serverde_build.h) */\n"
+        "void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity)\n"
+        "{\n    (void)module;\n}\n"
+        "#endif\n"
+    ), guarded
+    again = subprocess.run(
+        [sys.executable, str(script)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert again.returncode == 0, again.stdout + again.stderr
+    assert err.read_text(encoding="latin-1") == guarded
+    assert needs.read_text(encoding="latin-1").count("d2_capacity.h") == 1
