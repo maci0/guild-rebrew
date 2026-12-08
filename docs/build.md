@@ -82,9 +82,10 @@ uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rej
 `make test` / `make test-file FILE=tests/test_gate.py` wrap the same
 commands and name `make setup` if the dev environment is missing.
 `make help` lists every entry point; `make check` runs `make lint` +
-`make test` (the native gate below is separate, and the staged-only
-`clang-format`/`clang-tidy`/`no-library-code` hooks stay out of it:
-`make fmt-c-check` covers changed C files, the commit hooks the rest).
+`make fmt-c-check` + `make test` (the native gate below is separate, and
+the staged-only `clang-tidy`/`no-library-code` hooks stay out of it:
+`make fmt-c-check` -- part of `make check` -- covers changed C files,
+the commit hooks the rest).
 Python-only loops can use `make setup-python` to skip the
 docker/unshare probes in `make setup`.
 Native `rebrew test 0x<VA>` additionally needs the reference

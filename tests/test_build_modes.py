@@ -563,11 +563,12 @@ def test_every_declared_test_is_collected() -> None:
             continue
         rel = test_path.relative_to(ROOT).as_posix()
         module_tree = ast.parse(test_path.read_text(encoding="utf-8"), filename=str(test_path))
-        for ast_node in ast.walk(module_tree):
-            if isinstance(
-                ast_node, ast.FunctionDef | ast.AsyncFunctionDef
-            ) and ast_node.name.startswith("test_"):
-                declared.append((rel, ast_node.name))
+        declared.extend(
+            (rel, ast_node.name)
+            for ast_node in ast.walk(module_tree)
+            if isinstance(ast_node, ast.FunctionDef | ast.AsyncFunctionDef)
+            and ast_node.name.startswith("test_")
+        )
     # A file-level match proves only that one test in the file ran. A second
     # test_ function, a class method pyproject filters, or a duplicate name
     # shadowed by a later definition collects nowhere while the old check
@@ -808,7 +809,7 @@ def test_make_check_stops_on_lint_failure() -> None:
     # Recipe lines run unconditionally in order; prerequisites make
     # make stop before the ~45s suite when lint fails.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    assert "check: lint test ##" in makefile
+    assert "check: lint fmt-c-check test ##" in makefile
     assert "$(MAKE) lint" not in makefile
     assert "$(MAKE) test" not in makefile
 

@@ -1240,13 +1240,9 @@ def header_closure_files(
         seen.add(h)
         info = headers.get(h)
         if info is not None:
-            for dep in info.includes:
-                if dep not in seen:
-                    stack.append(dep)
+            stack.extend(dep for dep in info.includes if dep not in seen)
         if extra_includes and h in extra_includes:
-            for dep in sorted(extra_includes[h]):
-                if dep not in seen:
-                    stack.append(dep)
+            stack.extend(dep for dep in sorted(extra_includes[h]) if dep not in seen)
     return seen
 
 
@@ -1271,13 +1267,9 @@ def header_closure(
         all_types |= info.defined_types
         for name, items in info.decls_by_name.items():
             all_decls[name].extend(items)
-        for dep in info.includes:
-            if dep not in seen:
-                stack.append(dep)
+        stack.extend(dep for dep in info.includes if dep not in seen)
         if extra_includes and h in extra_includes:
-            for dep in sorted(extra_includes[h]):
-                if dep not in seen:
-                    stack.append(dep)
+            stack.extend(dep for dep in sorted(extra_includes[h]) if dep not in seen)
     return dict(all_decls), all_types
 
 
@@ -1773,9 +1765,7 @@ def build_module_additions(
             seen_h.add(h)
             includers_of_header[h].append(info)
             if h in headers:
-                for dep in headers[h].includes:
-                    if dep not in seen_h:
-                        stack.append(dep)
+                stack.extend(dep for dep in headers[h].includes if dep not in seen_h)
 
     other_hdr_cache: dict[tuple[str, ...], dict[str, list[tuple[str, frozenset[str]]]]] = {}
 
@@ -2075,18 +2065,14 @@ def render_updated_header(
 
     block: list[str] = []
     if common_items:
-        for tag in common_fwds:
-            block.append(f"struct {tag};")
-        for _, raw_decl, _, _ in common_items:
-            block.append(raw_decl)
+        block.extend(f"struct {tag};" for tag in common_fwds)
+        block.extend(raw_decl for _, raw_decl, _, _ in common_items)
     if client_items:
         if common_items:
             block.append("")
         block.append("#ifndef REBREW_SERVER")
-        for tag in client_fwds:
-            block.append(f"struct {tag};")
-        for _, raw_decl, _, _ in client_items:
-            block.append(raw_decl)
+        block.extend(f"struct {tag};" for tag in client_fwds)
+        block.extend(raw_decl for _, raw_decl, _, _ in client_items)
         block.append("#endif")
 
     if existing_header is None:
@@ -2361,9 +2347,9 @@ def rewrite_c_file(
             comp_stmts.add(cur)
             for _idx_d, dd in stmt_items[cur]:
                 for ln in range(dd.start_line, dd.end_line + 1):
-                    for other_sid in line_to_stmts[ln]:
-                        if other_sid not in comp_stmts:
-                            stack.append(other_sid)
+                    stack.extend(
+                        other_sid for other_sid in line_to_stmts[ln] if other_sid not in comp_stmts
+                    )
         seen_stmts |= comp_stmts
         comp_items = [pair for c_sid in sorted(comp_stmts) for pair in stmt_items[c_sid]]
         comp_lines = {

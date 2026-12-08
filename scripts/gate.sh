@@ -181,7 +181,7 @@ if command -v uv >/dev/null 2>&1; then
         rc=1
     fi
     step_sub "python lint/black" "$sub_started"; sub_started=${SECONDS:-0}
-    if ! uv run --no-sync --frozen --extra dev ty check scripts tests > .scratch/gate-ty.log 2>&1; then
+    if ! uv run --no-sync --frozen --extra dev ty check scripts tests --error-on-warning > .scratch/gate-ty.log 2>&1; then
         echo "REGRESSION: ty failed (see .scratch/gate-ty.log)"
         cat .scratch/gate-ty.log
         rc=1

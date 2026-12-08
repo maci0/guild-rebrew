@@ -285,8 +285,7 @@ def _resolve_include(
     """Resolve a local #include path relative to *from_file* or project include dirs."""
     norm = inc_path.replace("\\", "/")
     candidates = [from_file.parent / norm]
-    for inc_dir in config.include_dirs:
-        candidates.append(root / inc_dir / norm)
+    candidates.extend(root / inc_dir / norm for inc_dir in config.include_dirs)
     for cand in candidates:
         if cand.is_file():
             return cand.resolve()

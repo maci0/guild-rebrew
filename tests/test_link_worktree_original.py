@@ -43,10 +43,9 @@ def _fake_git(monkeypatch: MonkeyPatch, *, top: Path, porcelain: bytes) -> list[
 
 
 def _porcelain(*paths: Path) -> bytes:
-    records = []
-    for path in paths:
-        records.append(f"worktree {path}\x00HEAD {'0' * 40}\x00branch refs/heads/main\x00\x00")
-    return "".join(records).encode()
+    return "".join(
+        f"worktree {path}\x00HEAD {'0' * 40}\x00branch refs/heads/main\x00\x00" for path in paths
+    ).encode()
 
 
 def test_links_primary_original_into_worktree(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:

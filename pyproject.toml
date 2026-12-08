@@ -60,10 +60,12 @@ line-length = 100
 # scripts and tests driving trusted local tools, not shipped code, so the
 # calls stay but a new unscoped use fails. DOC is on (the individual
 # stable D rules below); the preview-only D rules stay off.
-# Still off, with sites counted at probe time: D101/D103 (docstrings on
-# public classes/functions), FBT001/FBT002,
-# PERF401, PLC0415, PLR2004 (magic values are idiomatic here: exit codes,
+# Still off, with sites counted at probe time: D103 (docstrings on
+# public functions), FBT001/FBT002,
+# PLC0415, PLR2004 (magic values are idiomatic here: exit codes,
 # argv indices, column limits), T201 (scripts print by design).
+# D101/PERF401 pass (9 class docstrings + 12 extend sites fixed at
+# enable time, verified with `ruff check --select PERF401,D101`).
 # D205/D209/D401/D403/D413 pass (11 docstring-shape sites fixed at enable).
 # PLR0904/PLR0914/PLR0916/PLR1702 are preview-only; selecting them without
 # `preview = true` would silently do nothing, so they stay unselected.
@@ -75,11 +77,11 @@ line-length = 100
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
   "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "DJ", "DTZ",
-  "EM", "ERA", "EXE", "FA", "FAST", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF402", "PERF403", "PGH", "PIE", "PT",
+  "EM", "ERA", "EXE", "FA", "FAST", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF401", "PERF402", "PERF403", "PGH", "PIE", "PT",
   "PLC0206", "PLC0414", "PLC3002", "PLE", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1704", "PLR1711", "PLR1714", "PLR1716", "PLR5501",
   "PLW", "PTH", "PTH123", "PYI", "Q", "RET", "RSE", "RUF100",
   "RUF", "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY",
-  "YTT", "D100", "D102", "D104", "D105", "D106", "D107",
+  "YTT", "D100", "D101", "D102", "D104", "D105", "D106", "D107",
   "D200", "D201", "D202", "D210", "D211", "D212", "D214", "D215",
   "D205", "D209", "D300", "D301", "D400", "D401", "D402", "D403", "D404", "D405", "D406", "D407", "D413",
   "D408", "D409", "D410", "D411", "D412", "D414", "D415", "D416", "D417",

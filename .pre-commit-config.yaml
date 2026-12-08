@@ -99,7 +99,9 @@ repos:
 
     -   id: ty
         name: ty
-        entry: uv run --no-sync --frozen --extra dev ty check scripts tests
+        entry: uv run --no-sync --frozen --extra dev ty check scripts tests --error-on-warning
+        # --error-on-warning makes hook, make lint and gate agree: ty
+        # warnings block in all three, like rebrew lint --warnings-as-errors.
         language: system
         pass_filenames: false
         # pyproject.toml carries [tool.ty]; types:[python] would AND

@@ -22,7 +22,7 @@ still need docker, `unshare` and `original/` (below).
 
 ```sh
 make help    # list every entry point
-make check   # before pushing: make lint + make test (staged-only hooks excluded; see below)
+make check   # before pushing: make lint + fmt-c-check + make test (remaining staged-only hooks excluded; see below)
 ```
 
 `uv` fetches Python 3.15.2 (`.python-version`) if missing. Native builds
@@ -50,17 +50,17 @@ without them `rebrew test` exits 2 naming the missing file.
 ## Before pushing
 
 ```sh
-make check   # = make lint + make test; see `make help` for each piece
+make check   # = make lint + fmt-c-check + make test; see `make help` for each piece
 ```
 
 `make lint` is whole-tree: ruff + black --check + ty + c89 hygiene +
 gate-configs parse + bash -n/shellcheck + cmake-lint. It names every
 missing `shellcheck`/`pre-commit` tool (with the apt install) before
 any stage runs; the commit hooks also need
-`clang-format`/`clang-tidy`. `make check` does not run the staged-only
-hooks (`clang-format`, `clang-tidy`, `no-library-code`): use
-`make fmt-c-check` for changed C files, and the commit hooks for the
-other two (host clang-tidy cannot parse most MSVC-targeted TUs, and
+`clang-format`/`clang-tidy`. `make check` runs `make fmt-c-check`
+(changed C files, same clang-format as the commit hook) but not the other
+staged-only hooks (`clang-tidy`, `no-library-code`): rely on the commit
+hooks for those (host clang-tidy cannot parse most MSVC-targeted TUs, and
 `no-library-code` needs `original/` + toolchain images). The native server
 gate (`scripts/gate.sh`, docs/build.md#run-the-server-gate) is separate:
 it needs `original/`, toolchain images and Wine, and writes verdicts --

@@ -55,7 +55,7 @@ lint: ## Run the whole-tree checks: ruff, black --check, ty, c89 hygiene, gate-c
 	@missing=0; for tool in shellcheck pre-commit; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found -- sudo apt-get install $$tool, then re-run 'make lint'" >&2; missing=1; }; done; test $$missing -eq 0
 	$(UV) run --no-sync --frozen --extra dev ruff check scripts tests
 	$(UV) run --no-sync --frozen --extra dev black --check scripts tests
-	$(UV) run --no-sync --frozen --extra dev ty check scripts tests
+	$(UV) run --no-sync --frozen --extra dev ty check scripts tests --error-on-warning
 	$(UV) run --no-sync --frozen python scripts/check_c89_hygiene.py --check
 	$(UV) run --no-sync --frozen python scripts/check_gate_configs.py
 	@for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh" || exit 1; done
@@ -75,7 +75,7 @@ fmt-c-check: ## Check C/C++ formatting on files changed vs HEAD (same clang-form
 	printf 'fmt-c-check:'; tr '\0' ' ' < "$$tmp" | sed 's/^/ /'; echo; \
 	xargs -0 -r clang-format --style=file --dry-run --Werror < "$$tmp"
 
-check: lint test ## Local verification: make lint + make test (no native gate; scripts/gate.sh needs original/ + toolchain images). Staged-only hooks clang-format/clang-tidy/no-library-code are NOT in make check: run `make fmt-c-check` for changed C files and rely on the commit hooks for the other two (no whole-tree equivalent exists)
+check: lint fmt-c-check test ## Local verification: make lint + fmt-c-check (changed C files, same clang-format as the commit hook) + make test (no native gate; scripts/gate.sh needs original/ + toolchain images). Staged-only hooks clang-tidy/no-library-code are NOT in make check (host clang-tidy cannot parse most MSVC-targeted TUs; no-library-code needs original/ + toolchain images) and rely on the commit hooks; clang-format moved here because fmt-c-check already scopes it to changed files
 
 hooks: ## Install pre-commit + pre-push hooks
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; }

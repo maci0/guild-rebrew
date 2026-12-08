@@ -28,6 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class Mode(TypedDict):
+    """One EN->DE binding mode: target binary, English/German modules, map files."""
+
     target: str
     en: str
     de: str

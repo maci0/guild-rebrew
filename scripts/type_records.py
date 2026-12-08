@@ -116,12 +116,16 @@ C_IDENT_CHAR_RE = re.compile(rb"[A-Za-z0-9_]")
 
 @dataclass(frozen=True)
 class OutParamSpec:
+    """One out-parameter: the producer function and its parameter index."""
+
     function: str
     param_index: int
 
 
 @dataclass(frozen=True)
 class NameSourceSpec:
+    """Where a field name is taken from: header, struct, or type binding."""
+
     header: str | None = None
     struct: str | None = None
     type_id: str | None = None
@@ -129,6 +133,8 @@ class NameSourceSpec:
 
 @dataclass(frozen=True)
 class RecordSpec:
+    """One record type from ``records.toml``: struct, tables, and producers."""
+
     record_id: str
     struct_name: str
     header: str
@@ -155,6 +161,8 @@ class RecordSpec:
 
 @dataclass(frozen=True)
 class ByteEdit:
+    """One byte-span replacement in a rewritten source file."""
+
     start: int
     end: int
     replacement: bytes
@@ -162,6 +170,8 @@ class ByteEdit:
 
 @dataclass
 class StructLayout:
+    """Resolved struct layout: generated header text and the access map."""
+
     spec: RecordSpec
     header_text: str
     # (offset, canonical_c_type) -> member expression suffix (e.g. "entity_id" or "home_building.p")
@@ -171,6 +181,8 @@ class StructLayout:
 
 @dataclass
 class FileRewriteResult:
+    """Outcome of one file rewrite: before/after bytes and edit counts."""
+
     path: Path
     rel_path: str
     changed: bool
@@ -186,6 +198,8 @@ class FileRewriteResult:
 
 @dataclass
 class GateRowVerdict:
+    """One function row's verification verdict, for the gate comparison."""
+
     va: int
     status: str
     obj_size: int | None
@@ -426,8 +440,7 @@ def clang_flags_for(
         f"-I{root / 'references/zlib-1.1.3'}",
         f"-I{root / 'src'}",
     ]
-    for inc in extra_includes:
-        flags.append(f"-I{inc}")
+    flags.extend(f"-I{inc}" for inc in extra_includes)
     return flags
 
 
@@ -1154,6 +1167,8 @@ def extract_field_read_source(
 
 @dataclass
 class FunctionSummary:
+    """Per-function AST summary: params, decls, assignments, and calls."""
+
     file_rel: str
     name: str
     params: list[dict[str, Any]]
