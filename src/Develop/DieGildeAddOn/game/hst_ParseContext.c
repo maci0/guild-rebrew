@@ -25,6 +25,7 @@ typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
 #endif
 
 /* ADDRESS: GOLDTL 0x004b2300 */
+/* ADDRESS: GOLD 0x004b21c0 */
 /* ADDRESS: GOLDDE 0x004a0620 */
 int hst_ParseContext(char* text, int* arg, int* out)
 {

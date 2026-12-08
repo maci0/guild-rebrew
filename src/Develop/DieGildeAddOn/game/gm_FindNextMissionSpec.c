@@ -1,5 +1,6 @@
 #include "gm_mission_spec.h"
 /* ADDRESS: GOLDTL 0x004b3ce0 */
+/* ADDRESS: GOLD 0x004b3b70 */
 /* ADDRESS: GOLDDE 0x004a1fd0 */
 int* gm_FindNextMissionSpec(int key, int* previous)
 {

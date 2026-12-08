@@ -128,7 +128,6 @@ char ch_SceneBusyTable[1] = {0};
 int ch_SkipUpdateFlag = 0;
 char ch_StepSampleName[1] = {0};
 int ch_UpdateTime = 0;
-int ch_WalkOnPath58 = 0;
 char ch_WalkPathCells[1] = {0};
 int cm_CrimeEvidenceLinks[2048] = {0};
 int cm_CrimeRecords[512] = {0};
@@ -2908,6 +2907,7 @@ char str_evt_sc_Functions[1] = {0};
 char str_evt_sc_Vars[1] = {0};
 char str_evt_t_funcs[1] = {0};
 char str_evt_t_vars[1] = {0};
+char str_evt_var[1] = {0};
 char str_f3_alwin_t_d[13] = {0};
 char str_fmt_02i[1] = {0};
 char str_fmt_i[1] = {0};
@@ -4385,10 +4385,6 @@ void __cdecl d2_PopulateSaveSlotList(int a, int b, void* c, void* d, char* e, in
 {
 }
 
-void __cdecl d2_ProjectMapCoordToScreen(char* a, int b, int c)
-{
-}
-
 void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, void* r)
 {
 	return (void*) 0;
@@ -5461,11 +5457,6 @@ unsigned short* __cdecl gm_FindMostWantedCrimeTarget(void* a, int b, int* c, int
 	return (void*) 0;
 }
 
-int __cdecl gm_FindNextMissionSpec(void)
-{
-	return 0;
-}
-
 void __cdecl gm_FormatEntityTitleAndName(int id, int a, int b, char* out)
 {
 }
@@ -6036,11 +6027,6 @@ void __cdecl he_UpdateRobberyAction(void)
 float __cdecl hp_GetProdSellPriceFactor(char* a)
 {
 	return 0.0f;
-}
-
-int __cdecl hst_ParseContext(char* a, int* b, int* c)
-{
-	return 0;
 }
 
 int __cdecl hst_ParseDate(int pos, int n, int* out, int a1)

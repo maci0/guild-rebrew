@@ -5,6 +5,7 @@ extern char tp_ch_PathGrid[];
 extern float flt_5_33;
 
 /* ADDRESS: GOLDTL 0x005b00f0 */
+/* ADDRESS: GOLD 0x005a6cc0 */
 /* ADDRESS: GOLDDE 0x00594af0 */
 void d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 {

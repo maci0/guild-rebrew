@@ -29,6 +29,7 @@ extern void d3_SetObjectEulerRotation(char*, int, int, int);
 extern void m_FreeTracked(char*);
 
 /* ADDRESS: GOLDTL 0x0040aa00 */
+/* ADDRESS: GOLD 0x00409bd0 */
 /* ADDRESS: GOLDDE 0x00409900 */
 void ch_WalkOnPath58(char* obj)
 {
