@@ -149,6 +149,19 @@ def _build_text_files() -> list[Path]:
     return files
 
 
+def _cmake_configure_lines(text: str) -> list[str]:
+    # Joined like _cmake_build_lines: a configure split across lines
+    # (`cmake -S . -B build \` + `-DCMAKE_BUILD_TYPE=Release`) still holds
+    # its flags on the joined line. The `-S`/`-B` (space or `=` glued)
+    # names a configure, not a build or a comment quoting one.
+    joined = text.replace("\\\n", "")
+    return [
+        line
+        for line in joined.splitlines()
+        if re.search(r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*(?:\s|^)-[SB](?:\s|=|$)", line)
+    ]
+
+
 def _is_invocation(line: str, rel: str) -> bool:
     # Echo lines and comments quoting a command are messages, not builds.
     # Toolchain headers document the build in `#` usage lines a newcomer
@@ -157,6 +170,46 @@ def _is_invocation(line: str, rel: str) -> bool:
     # `echo done; cmake --build build` still executes a bare build
     # after the `;`, so each segment is judged alone.
     return bool(_invocation_segments(line, rel))
+
+
+def _plain_segments(line: str, rel: str) -> list[str]:
+    # Same segment rules as _invocation_segments (echo/comment segments
+    # quote a command without running it) without requiring `--build`.
+    stripped = line.lstrip()
+    if stripped.startswith("#") and not rel.startswith("cmake/toolchain-"):
+        return []
+    # A whole-line echo quotes its command (gate.sh prints a multi-line
+    # restore hint this way; the `&&` inside the quotes is not a separator).
+    if re.match(r"echo(?:\s|$)", stripped):
+        return []
+    segments: list[str] = []
+    for raw_segment in re.split(r";|&&|\|\||\|", stripped):
+        segment = raw_segment.lstrip()
+        if segment.startswith("echo "):
+            continue
+        if not rel.startswith("cmake/toolchain-"):
+            segment = segment.split("#", 1)[0]
+        if re.search(r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*(?:\s|^)-[SB](?:\s|=|$)", segment):
+            segments.append(segment)
+    return segments
+
+
+def test_documented_configures_name_shipped_mode() -> None:
+    # Every documented configure names CMAKE_BUILD_TYPE=Release, so a
+    # tree it configures builds the shipped mode by default. A guide
+    # dropping the flag leaves the generator default (empty config)
+    # in charge until someone notices minutes in.
+    offenders: list[str] = []
+    found = 0
+    for path in _build_text_files():
+        rel = path.relative_to(ROOT).as_posix()
+        for line in _cmake_configure_lines(path.read_text(encoding="utf-8")):
+            for segment in _plain_segments(line, rel):
+                found += 1
+                if "-DCMAKE_BUILD_TYPE=Release" not in segment:
+                    offenders.append(f"{rel}: {segment.strip()}")
+    assert found > 0, "no cmake configure invocations found to pin"
+    assert not offenders, "documented configures without Release:\n" + "\n".join(offenders)
 
 
 def test_documented_builds_name_shipped_mode() -> None:

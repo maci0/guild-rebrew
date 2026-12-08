@@ -58,7 +58,7 @@ rc=0
 gate_started=${SECONDS:-0}
 s_skipped=0
 step_started=${SECONDS:-0}
-step_done() { echo "[timing] $1: $((SECONDS - step_started))s" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
+step_done() { echo "[timing] $1: $((SECONDS - step_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
 step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; }
 # Log early failures without duplicating the normal total.
 # shellcheck disable=SC2329 -- invoked via the EXIT trap string below, which shellcheck does not see as a call.
@@ -68,7 +68,7 @@ gate_exit() {
     # must not append a second `aborted` total for an ordinary FAIL exit,
     # or readers summing timing lines double-count the failing run.
     if [ "$trap_rc" -ne 0 ] && [ -z "${gate_done:-}" ]; then
-        echo "[timing] gate aborted rc=$trap_rc elapsed=$((SECONDS - gate_started))s" >> .scratch/gate-timings.log 2>/dev/null || true
+        echo "[timing] gate aborted rc=$trap_rc elapsed=$((SECONDS - gate_started))s mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true
     fi
 }
 trap 'gate_exit "$?"' EXIT
@@ -106,7 +106,7 @@ if [ ! -f original/Server/server.dll ]; then
     step_skip "build-tree integrity/rebrew lint/python lint/build/toolchain/verify/wine/lib-match" "reference binary missing, gate aborted"
     rc=1
     echo "GATE: FAIL (${s_skipped} skipped)"
-    echo "[timing] total: $((SECONDS - gate_started))s" | tee -a .scratch/gate-timings.log
+    echo "[timing] total: $((SECONDS - gate_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log
     gate_done=1
     exit "$rc"
 fi
@@ -277,7 +277,7 @@ if ! docker image inspect rebrew/msvc:6.0-sp5-win32 >/dev/null 2>&1; then
     step_skip "verify/wine/lib-match/toolchain alignment/pins/deliverable/objective" "toolchain image missing, gate aborted"
     rc=1
     echo "GATE: FAIL (${s_skipped} skipped)"
-    echo "[timing] total: $((SECONDS - gate_started))s" | tee -a .scratch/gate-timings.log
+    echo "[timing] total: $((SECONDS - gate_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log
     gate_done=1
     exit "$rc"
 fi
@@ -546,7 +546,7 @@ then
 fi
 
 step_done "objective PE geometry"
-echo "[timing] total: $((SECONDS - gate_started))s" | tee -a .scratch/gate-timings.log
+echo "[timing] total: $((SECONDS - gate_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log
 gate_done=1
 if [ "$s_skipped" -ne 0 ]; then echo "SKIPPED: $s_skipped check(s) -- see SKIPPED lines above"; fi
 [ "$rc" -eq 0 ] && echo "GATE: pass (${s_skipped} skipped)" || echo "GATE: FAIL (${s_skipped} skipped)"

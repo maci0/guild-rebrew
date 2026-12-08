@@ -417,6 +417,11 @@ esac""",
     timings_log = (tmp_path / ".scratch/gate-timings.log").read_text()
     assert timings_log.count("[timing] total:") == 1, timings_log
     assert "[timing] gate aborted" not in timings_log, timings_log
+    # Kept timing lines carry the build mode: a gate run timed in any
+    # other mode must not read beside Release-parallel runs as the same
+    # measurement.
+    assert "mode=Release-parallel" in timings_log, timings_log
+    assert "mode=Release-parallel" in result.stdout, result.stdout
     # Attribution: rc==1 alone passed if gate.sh dropped the cmake-lint
     # block's rc=1 -- the fake uvx fails, gate prints REGRESSION, but
     # without rc=1 it still exits 0. Bug let through: removing rc=1 after
@@ -497,6 +502,7 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
     assert "[timing]" in result.stdout
     assert result.stdout.count("[timing] total:") == 1, result.stdout
     assert "[timing] gate aborted" not in result.stdout, result.stdout
+    assert "mode=Release-parallel" in result.stdout, result.stdout
 
 
 def test_gate_preflight_names_missing_reference() -> None:
