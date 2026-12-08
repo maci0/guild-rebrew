@@ -10,6 +10,15 @@ include(CMakePushCheckState)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
+# Shipped mode is Release: CMAKE_C_FLAGS_RELEASE carries no optimization of
+# its own; per-function /O2 resolves from metadata. Default an unconfigured
+# tree to Release so plain `cmake --build build` cannot silently produce the
+# Makefile generator's empty-config build with no visible sign.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
+endif()
+
 # Watch membership here; metadata still selects each target's sources.
 file(GLOB_RECURSE rebrew_sources CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/src/*.c"
@@ -81,7 +90,11 @@ endif()
 # ---------------------------------------------------------------------------
 
 # Probe the compiler before enabling a warning for the build.
+# MSVC does not accept GCC-style -W flags; /W3 already covers its warnings.
 function(add_c_warning warning_name)
+  if(MSVC)
+    return()
+  endif()
   if(REBREW_WERROR)
     set(compiler_option "-Werror=${warning_name}")
   else()
@@ -90,12 +103,7 @@ function(add_c_warning warning_name)
   string(MAKE_C_IDENTIFIER "COMPILER_SUPPORTS${compiler_option}" varname)
 
   cmake_push_check_state(RESET)
-  set(CMAKE_REQUIRED_FLAGS "${compiler_option} ")
-  if(MSVC)
-    string(APPEND CMAKE_REQUIRED_FLAGS "/WX")
-  else()
-    string(APPEND CMAKE_REQUIRED_FLAGS "-Werror")
-  endif()
+  set(CMAKE_REQUIRED_FLAGS "${compiler_option} -Werror")
   check_c_source_compiles("int main(void) { return 0; }" ${varname})
   cmake_pop_check_state()
 
@@ -367,8 +375,8 @@ if(EXISTS "${CLANGFORMAT_BIN}")
       file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt" "${rebrew_sources_lines}\n")
       # EXCLUDE_FROM_ALL: in-place formatting of every source is on request
       # (`--target clang-format`), never part of a plain build.
-      add_custom_target(clang-format EXCLUDE_FROM_ALL
-        ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
+      add_custom_target(clang-format # EXCLUDE_FROM_ALL: no ALL, so off default build
+        COMMAND ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
     endif()
   endif()
 endif()
@@ -377,7 +385,7 @@ endif()
 if(MSVC_FOR_DECOMP AND TARGET server_dll)
   # EXCLUDE_FROM_ALL: verification runs on request (`--target final`); a plain
   # build only compiles and links.
-  add_custom_target(final EXCLUDE_FROM_ALL
+  add_custom_target(final # EXCLUDE_FROM_ALL: no ALL, so off default build
     COMMAND "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"

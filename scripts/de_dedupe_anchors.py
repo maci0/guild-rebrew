@@ -18,7 +18,7 @@ DEFINES = {"GOLDDE": {"REBREW_GOLDDE"}, "SERVERDE": {"REBREW_SERVER", "REBREW_SE
 ANCHOR = re.compile(r"^/\* ADDRESS: (GOLDDE|SERVERDE) (0x[0-9a-f]+) \*/\n", re.M)
 
 
-def evaluate(expr, defs):
+def evaluate(expr: str, defs: set[str]) -> bool:
     expr = re.sub(r"/\*.*?\*/|//.*", "", expr)
     expr = re.sub(
         r"defined\s*\(\s*(\w+)\s*\)|defined\s+(\w+)",
@@ -30,7 +30,7 @@ def evaluate(expr, defs):
     return bool(eval(expr))
 
 
-def active_lines(text, defs):
+def active_lines(text: str, defs: set[str]) -> list[bool]:
     """For each line, whether it is compiled under defs (only this file's conditionals)."""
     stack, out = [], []
     for line in text.split("\n"):

@@ -9,23 +9,50 @@ import sys
 from pathlib import Path
 
 import pytest
+from _pytest.monkeypatch import MonkeyPatch
 
 GATE = Path(__file__).resolve().parents[1] / "scripts/gate.sh"
 
 
-def _adapter(index: int, path: Path, *args: str) -> int:
+def _adapter_run(index: int, path: Path, *args: str) -> subprocess.CompletedProcess[str]:
     blocks = re.findall(r"<<'PYEOF'\n(.*?)\nPYEOF", GATE.read_text(), re.S)
     assert len(blocks) == 2
     return subprocess.run(
         [sys.executable, "-c", blocks[index], str(path), *args],
         capture_output=True,
+        text=True,
         check=False,
-    ).returncode
+    )
+
+
+def _adapter(index: int, path: Path, *args: str) -> int:
+    return _adapter_run(index, path, *args).returncode
 
 
 @pytest.mark.parametrize(
     "failure",
-    [None, "function", "baseline", "data", "file", "layout", "unchecked", "missing-check"],
+    [
+        None,
+        "function",
+        "baseline",
+        "data",
+        "file",
+        "layout",
+        "unchecked",
+        "missing-check",
+        "imports",
+        "sections",
+        "exports",
+        "rsrc",
+        "headers",
+        "relocations-match",
+        "relocations-added",
+        "relocations-missing",
+        "data-missing",
+        "missing-whole",
+        "missing-data",
+        "missing-summary-members",
+    ],
 )
 def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None:
     summary = {"passed": 3, "total": 3, "failed": 0}
@@ -60,9 +87,47 @@ def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None
         report["functions_checked"] = False
     elif failure == "missing-check":
         del report["functions_checked"]
+    elif failure in ("imports", "sections", "exports", "rsrc", "headers"):
+        # Per-check drift must fail even when the aggregate `match` stays True:
+        # upstream can report a False sub-check without dropping the top flag.
+        checks[failure]["match"] = False
+    elif failure == "relocations-match":
+        relocations = whole["relocations"]
+        assert isinstance(relocations, dict)
+        relocations["match"] = False
+    elif failure == "relocations-added":
+        relocations = whole["relocations"]
+        assert isinstance(relocations, dict)
+        relocations["added"] = ["drift"]
+    elif failure == "relocations-missing":
+        relocations = whole["relocations"]
+        assert isinstance(relocations, dict)
+        relocations["missing"] = ["drift"]
+    elif failure == "data-missing":
+        data["missing"] = ["drift"]
+    elif failure == "missing-whole":
+        del report["whole_binary"]
+    elif failure == "missing-data":
+        del report["data"]
+    elif failure == "missing-summary-members":
+        del summary["failed"]
     path = tmp_path / "report.json"
     path.write_text(json.dumps(report))
-    assert _adapter(0, path, "2") == (0 if failure is None else 1)
+    result = _adapter_run(0, path, "2")
+    assert result.returncode == (0 if failure is None else 1), result.stdout + result.stderr
+    # A malformed report must be a clean rejection, not a traceback.
+    assert "Traceback" not in result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("payload", ["{not json", "[]", "", "null", '"text"'])
+def test_verification_rejects_unreadable_report(tmp_path: Path, payload: str) -> None:
+    path = tmp_path / "report.json"
+    path.write_text(payload)
+    result = _adapter_run(0, path, "2")
+    assert result.returncode == 1, result.stdout
+    assert "Traceback" not in result.stdout + result.stderr
+
+    assert _adapter(0, tmp_path / "absent.json", "2") == 1
 
 
 @pytest.mark.parametrize("wrong_server_pin", [None, "flags.make", "build.make", "link.txt"])
@@ -113,10 +178,20 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
 
 @pytest.mark.parametrize(
     "failure",
-    [None, "build", "lint", "verify-command", "verify-report", "pin-input", "wine", "geometry"],
+    [
+        None,
+        "build",
+        "lint",
+        "verify-command",
+        "verify-report",
+        "pin-input",
+        "wine",
+        "geometry",
+        "python-analysis",
+    ],
 )
 def test_gate_entry_point_propagates_failures(
-    tmp_path: Path, monkeypatch, failure: str | None
+    tmp_path: Path, monkeypatch: MonkeyPatch, failure: str | None
 ) -> None:
     scripts = tmp_path / "scripts"
     scripts.mkdir()
@@ -190,11 +265,14 @@ esac""",
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
         "docker": "exit 0",
         # Gate resolves pinned rebrew via `uv run --frozen rebrew`; forward to fake.
-        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" || exit 99\nshift 3\nexec rebrew "$@"',
+        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" && { shift 3; exec rebrew "$@"; }\ntest "$1 $2 $3 $4" = "run --frozen --extra dev" && { shift 4; case "$FAIL_STAGE" in python-analysis) test "$1" != ruff ;; *) true ;; esac; exit $?; }\ntest "$1 $2 $3" = "run --frozen python" && exit 0\nexit 99',
     }.items():
         command = commands / name
         command.write_text("#!/bin/bash\n" + body + "\n")
         command.chmod(0o755)
+    # Gate calls bare `python3`; pin it to this interpreter so an unrelated
+    # system python3 on PATH cannot silently change the adapter semantics.
+    (commands / "python3").symlink_to(sys.executable)
     monkeypatch.setenv("PATH", str(commands) + os.pathsep + os.environ["PATH"])
     monkeypatch.setenv("FAIL_STAGE", failure or "")
     monkeypatch.setenv("BASELINE", "316")

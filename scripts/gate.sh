@@ -75,11 +75,43 @@ if ! rebrew lint --warnings-as-errors --json --target server.dll > .scratch/gate
     rc=1
 fi
 
+echo "== python analysis"
+# Same rule set as .pre-commit-config.yaml: ruff, mypy, black, isort on scripts+tests.
+if command -v uv >/dev/null 2>&1; then
+    if ! uv run --frozen --extra dev ruff check scripts tests; then
+        echo "REGRESSION: ruff check failed"
+        rc=1
+    fi
+    if ! uv run --frozen --extra dev mypy scripts tests; then
+        echo "REGRESSION: mypy failed"
+        rc=1
+    fi
+    if ! uv run --frozen --extra dev black --check scripts tests; then
+        echo "REGRESSION: black --check failed"
+        rc=1
+    fi
+    if ! uv run --frozen --extra dev isort --check-only scripts tests; then
+        echo "REGRESSION: isort --check-only failed"
+        rc=1
+    fi
+    if ! bash -n scripts/gate.sh .githooks/pre-push; then
+        echo "REGRESSION: shell syntax check failed"
+        rc=1
+    fi
+    if ! uv run --frozen python scripts/check_c89_hygiene.py --check; then
+        echo "REGRESSION: c89 hygiene check failed"
+        rc=1
+    fi
+else
+    echo "REGRESSION: uv not found -- python analysis cannot run"
+    rc=1
+fi
+
 echo "== build raw server.dll"
 # Delete the output so this run must link it; check the build exit status too.
 rm -f build/server.dll
 build_rc=0
-cmake --build build --parallel "$(nproc)" > .scratch/gate-build.log 2>&1 || build_rc=$?
+cmake --build build --config Release --parallel "$(nproc)" > .scratch/gate-build.log 2>&1 || build_rc=$?
 errs=$(grep -cE "error C[0-9]+|error LNK" .scratch/gate-build.log)
 echo "compile/link errors: $errs   cmake exit: $build_rc  (full log: .scratch/gate-build.log)"
 if [ "$errs" -ne 0 ]; then
@@ -124,23 +156,37 @@ except (OSError, ValueError) as exc:
 if not isinstance(report, dict) or "summary" not in report:
     print("verification report incomplete: %s" % str(report)[:200])
     raise SystemExit(1)
-summary = report["summary"]
-print("Verification: %d/%d passed" % (summary["passed"], summary["total"]))
-print("baseline %s: %d passed" % (sys.argv[2], summary["passed"]))
-data = report["data"]
-print("data: %d/%d matched" % (data["matched"], data["compared"]))
-whole = report["whole_binary"]
-for name in ("file", "sections", "exports", "imports", "relocations", "rsrc", "headers", "layout"):
-    print("whole-binary %s: %s" % (name, whole[name]["match"]))
-print("missing %d, extra %d -- baseline 0/0" %
-      (len(whole["relocations"]["missing"]), len(whole["relocations"]["added"])))
+try:
+    summary = report["summary"]
+    print("Verification: %d/%d passed" % (summary["passed"], summary["total"]))
+    print("baseline %s: %d passed" % (sys.argv[2], summary["passed"]))
+    data = report["data"]
+    print("data: %d/%d matched" % (data["matched"], data["compared"]))
+    whole = report["whole_binary"]
+    for name in ("file", "sections", "exports", "imports", "relocations", "rsrc", "headers", "layout"):
+        print("whole-binary %s: %s" % (name, whole[name]["match"]))
+    print("missing %d, extra %d -- baseline 0/0" %
+          (len(whole["relocations"]["missing"]), len(whole["relocations"]["added"])))
+    checks_ok = (
+        report.get("functions_checked") is True
+        and summary["passed"] >= int(sys.argv[2])
+        and summary["failed"] == 0
+        and not data["mismatched"]
+        and not data["missing"]
+        and whole["match"]
+        and whole["layout"]["match"]
+        and whole["relocations"]["match"]
+        and not whole["relocations"]["missing"]
+        and not whole["relocations"]["added"]
+        and all(whole[name]["match"] for name in
+                ("file", "sections", "exports", "imports", "rsrc", "headers"))
+    )
+except (KeyError, TypeError, ValueError) as exc:
+    print("verification report incomplete: %r" % (exc,))
+    raise SystemExit(1)
 if whole["file"]["match"] and whole["imports"]["match"]:
     print("raw link imports match the reference (whole-file bytes identical)")
-raise SystemExit(not (report.get("functions_checked") is True
-                     and summary["passed"] >= int(sys.argv[2])
-                     and summary["failed"] == 0
-                     and not data["mismatched"] and not data["missing"]
-                     and whole["match"] and whole["layout"]["match"]))
+raise SystemExit(not checks_ok)
 PYEOF
 then
     echo "REGRESSION: verification report does not meet project criteria"

@@ -31,6 +31,14 @@ The client builds and the SDK extraction steps also need `llvm-ar`, `7z` and
 sudo apt-get install llvm p7zip-full cabextract curl
 ```
 
+The pre-commit hooks (`.pre-commit-config.yaml`) also need `clang-format`,
+`clang-tidy` and `pre-commit`. Without them those hooks fail with
+`Executable ... not found`. On Debian/Ubuntu:
+
+```sh
+sudo apt-get install clang clang-format clang-tidy pre-commit
+```
+
 CMake compiles C through the configured backend (`unshare` in
 `rebrew-project.toml`) inside the pinned image. Timestamped links and
 export generation use Wine to reproduce the native clocks. For direct object
@@ -47,8 +55,35 @@ uv sync --frozen
 uv run --frozen rebrew --version
 ```
 
-Run from the checkout root. `.python-version` selects Python.
-`pyproject.toml` and `uv.lock` pin dependencies.
+Run from the checkout root. `.python-version` selects Python 3.15.2.
+`pyproject.toml` and `uv.lock` pin dependencies. `uv` downloads that
+interpreter if missing; no system Python 3.15 is required.
+
+Install the hooks once per clone (pre-commit for `.pre-commit-config.yaml`,
+plus the pre-push stats refresh):
+
+```sh
+pre-commit install
+install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
+```
+
+## Run the Python tests
+
+The script tests under `tests/` need the `dev` extra. Plain
+`uv run --frozen pytest` fails with `Failed to spawn: pytest` because
+`pytest` is not a base dependency:
+
+```sh
+uv sync --frozen --extra dev                 # once, creates .venv with dev tools
+uv run --frozen --extra dev pytest -q tests  # whole suite
+uv run --frozen --extra dev pytest -q tests/test_gate.py  # one file
+uv run --frozen --extra dev pytest -q tests/test_gate.py::test_verification_rejects_drift  # one test
+```
+
+`make test` / `make test-file FILE=tests/test_gate.py` wrap the same
+commands. Native `rebrew test 0x<VA>` additionally needs the reference
+binary under `original/` and the compiler images below; without them it
+fails naming the missing file.
 
 ## Check CMake listfiles
 

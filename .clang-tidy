@@ -1,6 +1,6 @@
 Checks: >
   -*,
-  readability-redundant-inline-specifier,
-  modernize-use-override
-WarningsAsErrors: '-*,readability-redundant-inline-specifier,modernize-use-override'
+  modernize-use-override,
+  readability-redundant-inline-specifier
+WarningsAsErrors: 'modernize-use-override,readability-redundant-inline-specifier'
 HeaderFilterRegex: ".*"

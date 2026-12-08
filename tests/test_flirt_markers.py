@@ -5,7 +5,6 @@ from __future__ import annotations
 import tomllib
 from pathlib import Path
 
-from packaging.markers import Marker
 from packaging.requirements import Requirement
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +78,33 @@ CASES = (
         },
         SDIST,
     ),
+    (
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "linux",
+            "platform_machine": "s390x",
+        },
+        SDIST,
+    ),
+    (
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "darwin",
+            "platform_machine": "x86_64",
+        },
+        SDIST,
+    ),
+    (
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "win32",
+            "platform_machine": "ARM64",
+        },
+        SDIST,
+    ),
 )
 
 
@@ -117,6 +143,10 @@ def test_marker_matrix_selects_one_artifact() -> None:
 
 
 def test_markers_do_not_claim_musl_or_free_threading() -> None:
+    # PEP 508 cannot express libc/GIL, so the linux/x86_64 wheel marker matches
+    # musl and free-threaded interpreters too. That is the documented hole the
+    # SOABI hash test (test_flirt_native) covers; pin that it stays a hole of
+    # exactly this shape -- no marker may pretend to exclude either variant.
     linux = {
         "implementation_name": "cpython",
         "python_version": "3.15",
@@ -126,6 +156,8 @@ def test_markers_do_not_claim_musl_or_free_threading() -> None:
     chosen = [url for item in _flirt_overrides() if (url := _selected(item, linux))]
     assert len(chosen) == 1
     assert "manylinux_2_28_x86_64.whl" in chosen[0]
-    assert Marker(
-        "implementation_name == 'cpython' and python_version == '3.15' and sys_platform == 'linux' and platform_machine == 'x86_64'"
-    ).evaluate(linux)
+    wheel_requirement = next(item for item in _flirt_overrides() if "manylinux_2_28_x86_64" in item)
+    marker = Requirement(wheel_requirement).marker
+    assert marker is not None and marker.evaluate(linux)
+    # Not vacuous: the same marker does reject a different platform.
+    assert not marker.evaluate({**linux, "platform_machine": "ppc64le"})

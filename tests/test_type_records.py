@@ -6,6 +6,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
+# scripts/type_records.py hardcodes /usr/bin/clang; skip cleanly elsewhere
+# instead of failing every test with FileNotFoundError on other hosts.
+pytestmark = pytest.mark.skipif(
+    not Path("/usr/bin/clang").is_file(),
+    reason="type_records tests require /usr/bin/clang (hardcoded in scripts/type_records.py)",
+)
+
 CLANG_BIN = "/usr/bin/clang"
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_records.py"
 

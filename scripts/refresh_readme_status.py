@@ -73,10 +73,10 @@ def function_names(name: str, total: int) -> Counter[str]:
 
 
 def source_name_counts() -> tuple[dict[str, Counter[str]], tuple[int, int, int]]:
-    counts = {
+    counts: dict[str, Counter[str]] = {
         scope: Counter() for scope in ("File-scope variables", "Local variables", "Parameters")
     }
-    extern_names = Counter()
+    extern_names: Counter[str] = Counter()
     definitions = set()
     for path in map(Path, filter(None, capture("git", "ls-files", "-z", "--", "src").split("\0"))):
         if path.suffix not in {".c", ".h"}:
@@ -138,7 +138,12 @@ def source_name_counts() -> tuple[dict[str, Counter[str]], tuple[int, int, int]]
     )
 
 
-def naming_svg(title, date, groups, categories):
+def naming_svg(
+    title: str,
+    date: str,
+    groups: list[tuple[str, list]],
+    categories: tuple[str, ...],
+) -> str:
     height = 74 + sum(46 + 48 * len(rows) for _, rows in groups)
     description = " ".join(
         f"{group}. {label}: "
@@ -159,7 +164,7 @@ def naming_svg(title, date, groups, categories):
         '<g font-family="Archivo, system-ui, sans-serif">',
     ]
 
-    def label(x, y, text, size, color, anchor="start"):
+    def label(x: int, y: int, text: str, size: int, color: str, anchor: str = "start") -> None:
         svg.append(
             f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
             f'text-anchor="{anchor}">{escape(text)}</text>'
@@ -199,7 +204,9 @@ def naming_svg(title, date, groups, categories):
     return "\n".join([*svg, "</g>", "</svg>", ""])
 
 
-def outstanding_svg(date, targets, extern_counts):
+def outstanding_svg(
+    date: str, targets: dict[str, dict], extern_counts: tuple[int, int, int]
+) -> str:
     panels = []
     for target, report in targets.items():
         functions, data, status = report["functions"], report["data"], report["status"]

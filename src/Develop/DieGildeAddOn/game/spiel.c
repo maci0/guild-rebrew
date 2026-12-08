@@ -68,9 +68,6 @@ extern int g_active_player_count;
 void* gm_NextEntityQueryMatch(void);
 
 
-
-
-
 char* gm_AllocateObjectSlot(void);
 short* gm_ResolveParentEntity(short*);
 int sprintf(char* buffer, const char* format, ...);

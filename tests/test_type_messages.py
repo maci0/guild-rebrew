@@ -6,6 +6,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
+# type_messages delegates to type_records, which hardcodes /usr/bin/clang.
+pytestmark = pytest.mark.skipif(
+    not Path("/usr/bin/clang").is_file(),
+    reason="type_messages tests require /usr/bin/clang (hardcoded in scripts/type_records.py)",
+)
+
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_messages.py"
 
 

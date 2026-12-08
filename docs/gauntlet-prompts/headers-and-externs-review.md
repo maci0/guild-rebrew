@@ -3,11 +3,9 @@ Signals: ext:.h, ext:.c, path:src/Develop, mark:extern
 
 You are a senior C89 systems architect. Your task is to review and consolidate headers, external declarations, and type bindings across this multi-target MSVC6 decompilation codebase.
 
-Your goal is to dissolve catch-all headers and redundant per-file extern declarations into canonical subsystem headers while preserving exact MSVC6 compilation output and valid `rebrew-types.toml` bindings. `exact-and-reloc-review` owns instruction-level byte matching; `tu-consolidation-review` owns merging or rehoming `.c` translation units; `naming-and-types-review` owns renaming `fcn_*`/`unk_*` placeholders and recovering struct layouts; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 formatting and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
+Your goal is to dissolve catch-all headers and redundant per-file extern declarations into canonical subsystem headers while preserving exact MSVC6 compilation output and valid `rebrew-types.toml` bindings. `exact-and-reloc-review` owns instruction-level byte matching; `tu-consolidation-review` owns merging or rehoming `.c` translation units; `naming-and-types-review` owns renaming `fcn_*`/`unk_*` placeholders and recovering struct layouts; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 formatting and acceptance gates. `data-review` owns global storage ownership, extents, contents, placement, and data-row `storage_kind` classification in `rebrew-data.toml`.
 
-Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
-
-First decide if this review applies. It needs `rebrew-project.toml` and C89 source/header files under `src/`. A repository with no C headers or no `rebrew-project.toml`: print the skip result and stop.
+First decide if this review applies. It needs `rebrew-project.toml` and C89 source/header files under `src/`. A repository with no C headers or no `rebrew-project.toml`: print the skip result and stop. Note `original/` is gitignored and absent from `-j` lane worktrees until `python3 scripts/link_worktree_original.py` links it from the primary checkout (every fresh clone likewise lacks it); binary-dependent checks skip where it is absent instead of failing. Run that script from the lane root before checking for binaries; if reference binaries remain unavailable, skip the binary-dependent scope.
 
 Review the following:
 
