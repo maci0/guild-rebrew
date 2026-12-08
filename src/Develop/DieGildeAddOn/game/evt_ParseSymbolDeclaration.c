@@ -14,7 +14,7 @@ struct tok_425fe0 {
 void evt_ReadToken(int lex, struct tok_425fe0* t);
 void evt_LogScriptError(char* g, int h, const char* msg);
 void evt_RequestScriptExit(char* g);
-int evt_AllocateLocalVariable(char* g, int arg, int kind, char* name);
+char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
 
 /* ADDRESS: GOLD 0x004277c0 */
 /* ADDRESS: GOLDTL 0x00425fe0 */
@@ -49,7 +49,7 @@ int evt_ParseSymbolDeclaration(char* g, int arg)
 				kind = t.u.num;
 			}
 		}
-		r = evt_AllocateLocalVariable(g, arg, kind, name);
+		r = (int) evt_AllocateLocalVariable(g, arg, kind, name);
 	}
 	return r;
 }

@@ -2757,6 +2757,7 @@ char str_SetTransient[13] = {0};
 char str_Sim_Politicians[16] = {0};
 char str_Spionage[1] = {0};
 char str_Spionage_next_target_G[1] = {0};
+char str_Stack_Overflow[1] = {0};
 char str_StopCameraFlight[17] = {0};
 char str_Suchen[1] = {0};
 char str_Syntax_Error_Wrong_braces_count[1] = {0};
@@ -2767,6 +2768,7 @@ char str_TUTORIAL_CHAPTER_4_sbf[1] = {0};
 char str_TUTORIAL_CHAPTER_5_sbf[1] = {0};
 char str_TUTORIAL_MAIN_OUTRO[1] = {0};
 char str_T_a[1] = {0};
+char str_Too_many_locals[1] = {0};
 char str_Too_many_objects_on_window[28] = {0};
 char str_ToolTip_ToolTip_Contact[1] = {0};
 char str_Track_still_running_after_seasonchange_is_s[1] = {0};
@@ -5297,11 +5299,6 @@ int __cdecl ecmd_PrintFloat(void)
 	return 0;
 }
 
-void* __cdecl evt_AllocateLocalVariable(void* a, int b, int c, int* d)
-{
-	return (void*) 0;
-}
-
 void __cdecl evt_EnterFunction(int a0, int a1)
 {
 }
@@ -5447,11 +5444,6 @@ int __cdecl gm_EvalSkill3PrivilegeCheck(int a0, int a1, int a2)
 
 void __cdecl gm_ExecZunftAufruhr(int a, int* b)
 {
-}
-
-int __cdecl gm_FindBestBalancedTile(char* a, int b, int c, int d, int* e, int* f)
-{
-	return 0;
 }
 
 int __cdecl gm_FindBuildingPrimarySlot(unsigned char* a)

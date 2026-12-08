@@ -1,7 +1,7 @@
 #include <string.h>
 
 void evt_LogScriptError(void*, int, char*);
-void* evt_AllocateLocalVariable(void*, int, int, int*);
+char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
 void evt_RequestScriptExit(char*);
 void* evt_EvaluateExpression(int);
 
@@ -112,7 +112,7 @@ void evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
 	slot->splice = ip->splice;
 	slot->code = (char*) fn;
 	for (k = 0, param = fn->params, type = fn->types; k < fn->argc; k++, param++, type++) {
-		sym = (EvtSymbol*) evt_AllocateLocalVariable(ip, *type, 1, *param);
+		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, *type, 1, (char*) *param);
 		if (sym == 0) {
 			evt_LogScriptError(ip, ip->depth, (char*) 0x5f8708);
 			evt_RequestScriptExit((char*) ip);

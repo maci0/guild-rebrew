@@ -4,7 +4,7 @@ extern char str_evt_EnterFunction_Callstack_overflow[41];
 extern char str_evt_EnterFunction_Unknown_function[39];
 
 void evt_LogScriptError(void*, int, char*);
-void* evt_AllocateLocalVariable(void*, int, int, int*);
+char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
 void evt_RequestScriptExit(char*);
 void* evt_EvaluateExpression(int);
 
@@ -110,7 +110,7 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 	slot->splice = ip->splice;
 	slot->code = (char*) fn;
 	for (k = 0, param = fn->params, type = fn->types; k < fn->argc; k++, param++, type++) {
-		sym = evt_AllocateLocalVariable(ip, *type, 1, *param);
+		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, *type, 1, (char*) *param);
 		if (sym == 0) {
 			evt_LogScriptError(ip, ip->depth, str_Could_not_allocate_symbol_out_of_memory);
 			evt_RequestScriptExit((char*) ip);

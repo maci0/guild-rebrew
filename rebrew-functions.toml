@@ -651310,29 +651310,29 @@ updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
 status = "RELOC"
 blocker = "Application code — pending per-function decompilation"
-similarity = 97.97979797979798
+similarity = 97.979797
 
 ["GOLDTL.0x00425ec0".verification]
-source_hash = "d5ce168fe8797be773f0d924042db2039f73b8928f449246835e940cc4c0a563"
+source_hash = "269113320234de7a9d58966605a01deddad8783931d2d110d7bf1d6a70a08d3a"
 reference_hash = "983bb97f12e50593554bcbb6381d4d100c82d79fdcc74d12da5d6b819b613483"
 reference_size = "277"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x425ec0"
 context_hash = ""
 defines = "(none)"
-input_hash = "437d6a55f75e3cad6285bb801c9cbb8a6c1a946856c82e09bf1ceb387ca849de"
+input_hash = "317f941d4f94d483240e6394b8da5e8a83217738caa8e572366c2826fafd3371"
 aligned_pairs = 97
 target_instructions = 99
 candidate_instructions = 99
 hunks = 2
-similarity = 97.97979797979798
-writer = "verify"
+similarity = 97.979797
 status = "RELOC"
-measured_at = "2026-12-08T17:52:14+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:22:38+00:00"
 
 [["GOLDTL.0x00425ec0".status_history]]
 old_status = "STUB"
@@ -654641,29 +654641,29 @@ updated_by = "test"
 updated_at = "2026-11-30T20:15:24+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 99.23076923076923
+similarity = 99.230769
 
 ["GOLDTL.0x004d31d0".verification]
-source_hash = "e823acd765f48d07064f84bd0e632a82b1a9690a6cb2387b1efc0f8b79a98a09"
+source_hash = "dfda7220dba775da203f04c1456fe9d656c913672777407f457bc89527b15ced"
 reference_hash = "9da61d87beb285e0b0848791906eac81478c94abf9629dcd85d8386253632682"
 reference_size = "352"
 headers_hash = "873e5bc24ff0c466660618968176ee5a6702686df6c4e860b47e315baebf59f0"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4d31d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "01353831e13f288b78a9a769d2e73b2c38956056cc5e3e480ddfd197f9700967"
+input_hash = "5429eab8cc59786c0fb73e974bfbd4c5aecf6a221bd78f5cfc06969b7434263b"
 aligned_pairs = 129
 target_instructions = 130
 candidate_instructions = 130
 hunks = 2
-similarity = 99.23076923076923
-writer = "verify"
+similarity = 99.230769
 status = "NEAR_MATCHING"
-measured_at = "2026-12-08T17:52:18+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:22:46+00:00"
 
 [["GOLDTL.0x004d31d0".status_history]]
 old_status = "STUB"
@@ -761763,25 +761763,36 @@ symbol = "_d3_FindNearestConquerNode"
 kind = "FUNCTION"
 ["GOLD.0x004276a0"]
 size = 277
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:38+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T20:22:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
+name = "evt_AllocateLocalVariable"
+symbol = "_evt_AllocateLocalVariable"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 97.979797
 
 ["GOLD.0x004276a0".verification]
-source_hash = "51cb6ead69e7f2b5c2048486b5c59fb01faf1c90836947957593de144b185b29"
-reference_hash = "e0d609bbfcf2126be7c8bda7b2347476f6e7c0ca4b1f408186321d5240e08fe8"
-reference_size = "288"
+source_hash = "269113320234de7a9d58966605a01deddad8783931d2d110d7bf1d6a70a08d3a"
+reference_hash = "1575d14149beba100df743bfaca1a859e2e36773ed7291ed1e0443a86e8a600e"
+reference_size = "277"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4276a0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "731311c8c3ed16c7e93783a51df67e1246563e27eb29c5a137bad09a7a6be7e4"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:52+00:00"
+defines = "REBREW_GOLD"
+input_hash = "87af467506e92e2b2eb006ab3c97bb6e95546a279cdf07e89e0a44571e789684"
+aligned_pairs = 97
+target_instructions = 99
+candidate_instructions = 99
+hunks = 2
+similarity = 97.979797
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-08T20:22:16+00:00"
 
 [["GOLD.0x004276a0".binding_history]]
 action = "retire"
@@ -761816,6 +761827,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x004276a0".binding_history.replacement]
+
+[["GOLD.0x004276a0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004276a0 pairs with GOLDTL 0x00425ec0 evt_AllocateLocalVariable: equal native size and all 1 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:22:08.426923+00:00"
+counterpart_va = 0
+
+["GOLD.0x004276a0".binding_history.previous]
+size = 277
+
+["GOLD.0x004276a0".binding_history.previous.verification]
+source_hash = "51cb6ead69e7f2b5c2048486b5c59fb01faf1c90836947957593de144b185b29"
+reference_hash = "e0d609bbfcf2126be7c8bda7b2347476f6e7c0ca4b1f408186321d5240e08fe8"
+reference_size = "288"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4276a0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "731311c8c3ed16c7e93783a51df67e1246563e27eb29c5a137bad09a7a6be7e4"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x004276a0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
+name = "evt_AllocateLocalVariable"
+symbol = "_evt_AllocateLocalVariable"
+kind = "FUNCTION"
 ["GOLD.0x004797c0"]
 size = 279
 updated_by = "rehome"
@@ -769548,25 +769591,36 @@ symbol = "_gm_RunIntimidationAction"
 kind = "FUNCTION"
 ["GOLD.0x004d2170"]
 size = 352
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:45+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T20:22:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
+name = "gm_FindBestBalancedTile"
+symbol = "_gm_FindBestBalancedTile"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 99.230769
 
 ["GOLD.0x004d2170".verification]
-source_hash = "3e6765cf6001ae27ba21f0717fbaeac0cf34ef69898c2be5ef0a47534aede1a1"
+source_hash = "dfda7220dba775da203f04c1456fe9d656c913672777407f457bc89527b15ced"
 reference_hash = "a42458fe71bea8f2affd549ce27eb1c0a1388d41c498c2e52f221d7e70e53e33"
 reference_size = "352"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "873e5bc24ff0c466660618968176ee5a6702686df6c4e860b47e315baebf59f0"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4d2170"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "d5fe276139edb8f1472ab9a1309ecbdb4fe7d77ae6234ed08736a100979ce32b"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:56+00:00"
+defines = "REBREW_GOLD"
+input_hash = "aec883cdf96060118b7be4d76ce5505536d70cc50fcbe101d0950d4037ce9177"
+aligned_pairs = 129
+target_instructions = 130
+candidate_instructions = 130
+hunks = 2
+similarity = 99.230769
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T20:22:31+00:00"
 
 [["GOLD.0x004d2170".binding_history]]
 action = "retire"
@@ -769601,6 +769655,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:56+00:00"
 
 ["GOLD.0x004d2170".binding_history.replacement]
+
+[["GOLD.0x004d2170".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004d2170 pairs with GOLDTL 0x004d31d0 gm_FindBestBalancedTile: equal native size and all 5 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:22:23.256272+00:00"
+counterpart_va = 0
+
+["GOLD.0x004d2170".binding_history.previous]
+size = 352
+
+["GOLD.0x004d2170".binding_history.previous.verification]
+source_hash = "3e6765cf6001ae27ba21f0717fbaeac0cf34ef69898c2be5ef0a47534aede1a1"
+reference_hash = "a42458fe71bea8f2affd549ce27eb1c0a1388d41c498c2e52f221d7e70e53e33"
+reference_size = "352"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4d2170"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "d5fe276139edb8f1472ab9a1309ecbdb4fe7d77ae6234ed08736a100979ce32b"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:56+00:00"
+
+["GOLD.0x004d2170".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
+name = "gm_FindBestBalancedTile"
+symbol = "_gm_FindBestBalancedTile"
+kind = "FUNCTION"
 ["GOLD.0x005e533f"]
 size = 352
 updated_by = "rehome"
@@ -876734,6 +876820,10 @@ evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND E
 [source.definitions."src/Develop/Units/d3/d3snd_TrackQueuedVoice.c".d3snd_TrackQueuedVoice.GOLD]
 source_hash = "3f697ad88b34f58314ac8d45b7df4a5e9d18a1275b5dd2ea93ab3fb03a994961"
 evidence = "Gold 0x004c0230 compares RELOC 174/174 with this body; its fill core repeats the GOLDTL 0x004c0aba-0x004c0ae7 byte-fill sequence (mov ah,al; shl eax,16; dword/byte split by alignment), the hand-written memset shape MSVC6 C does not emit from a loop"
+
+[source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c".evt_AllocateLocalVariable.GOLD]
+source_hash = "4ad64b5ca0f9ef78982891367bf9dc723e22a6b3ed9109076841e5f644eebee7"
+evidence = "Gold 0x004276a0 compares RELOC 277/277 with this body, so the native invalid-mode branch carries the single int 3 (0xCC) breakpoint byte; C has no construct that emits it"
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
 

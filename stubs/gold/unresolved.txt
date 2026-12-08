@@ -5897,9 +5897,6 @@ cut_ExecuteCombatAttack.c.obj : error LNK2001: unresolved external symbol _cut_A
 cut_GetCombatActionWeights.c.obj : error LNK2001: unresolved external symbol _cut_ActiveBattleContext
 cut_ResolveCombatWinner.c.obj : error LNK2001: unresolved external symbol _cut_ActiveBattleContext
 cut_AssignCombatUnitOrder.c.obj : error LNK2001: unresolved external symbol _flt_500_0
-cut_AssignGuardOrder.c.obj : error LNK2001: unresolved external symbol _gm_FindBestBalancedTile
-cut_StartCombatAttack.c.obj : error LNK2001: unresolved external symbol _gm_FindBestBalancedTile
-gm_UpdateTaskProgress.c.obj : error LNK2001: unresolved external symbol _gm_FindBestBalancedTile
 cut_AssignTargetOrder.c.obj : error LNK2001: unresolved external symbol _g_14a9a04
 cut_AssignTargetOrder.c.obj : error LNK2001: unresolved external symbol _g_14a9a0c
 cut_AssignTargetOrder.c.obj : error LNK2001: unresolved external symbol _g_14a9a08
@@ -6788,6 +6785,8 @@ ecmd_object_0040e9c0.c.obj : error LNK2001: unresolved external symbol _d3_Repla
 ecmd_user_functions.c.obj : error LNK2001: unresolved external symbol _str_CallUserFunction_Invalid_userfunction
 ecmd_user_functions.c.obj : error LNK2001: unresolved external symbol _str_CallUserFunctionExtended_Invalid_userfunction
 eval_ObjektPreis2Credits.c.obj : error LNK2001: unresolved external symbol _g_143c860
+evt_AllocateLocalVariable.c.obj : error LNK2001: unresolved external symbol _str_Stack_Overflow
+evt_AllocateLocalVariable.c.obj : error LNK2001: unresolved external symbol _str_Too_many_locals
 evt_ShutdownScripts.c.obj : error LNK2001: unresolved external symbol _evt_ScriptErrorLog
 evt_CallScriptFunction.c.obj : error LNK2001: unresolved external symbol _evt_ScriptErrorLog
 evt_InitScriptEngine.c.obj : error LNK2001: unresolved external symbol _evt_ScriptErrorLog
@@ -6846,7 +6845,6 @@ evt_ParseScript.c.obj : error LNK2001: unresolved external symbol _str_Syntax_Er
 evt_ParseScript.c.obj : error LNK2001: unresolved external symbol _evt_ParseVarDecl
 evt_ParseScript.c.obj : error LNK2001: unresolved external symbol _str_evt_t_vars
 evt_ParseScript.c.obj : error LNK2001: unresolved external symbol _str_evt_t_funcs
-evt_ParseSymbolDeclaration.c.obj : error LNK2001: unresolved external symbol _evt_AllocateLocalVariable
 evt_ParseWhile.c.obj : error LNK2001: unresolved external symbol _evt_KeywordWhile
 evt_ReadToken.c.obj : error LNK2001: unresolved external symbol _evt_KeywordWhile
 evt_ReadToken.c.obj : error LNK2001: unresolved external symbol _crt_CtypeTablePtr
