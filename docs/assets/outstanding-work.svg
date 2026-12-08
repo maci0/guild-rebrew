@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="1134" viewBox="0 0 715 1134" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Outstanding reconstruction work</title>
-<desc id="description">Europa1400Gold.exe. Without source: 327, Stubs: 102, Near matches: 109, Size mismatches: 457, Matched assembly: 29, Compile errors: 0, Unchecked data: 2,388, Displaced data: 29, Other data drift: 8. Europa1400Gold_TL.exe. Without source: 88, Stubs: 33, Near matches: 157, Size mismatches: 466, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,244, Displaced data: 16, Other data drift: 4. GildeGold_TL.exe. Without source: 365, Stubs: 10, Near matches: 147, Size mismatches: 449, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,001, Displaced data: 0, Other data drift: 0. server.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. server_de.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. Extern declarations · tracked src/. Declaration sites: 13,009, Distinct names: 5,544, No definition in src/: 4,693.</desc>
+<desc id="description">Europa1400Gold.exe. Without source: 325, Stubs: 102, Near matches: 109, Size mismatches: 457, Matched assembly: 29, Compile errors: 0, Unchecked data: 2,388, Displaced data: 29, Other data drift: 8. Europa1400Gold_TL.exe. Without source: 88, Stubs: 33, Near matches: 157, Size mismatches: 466, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,244, Displaced data: 16, Other data drift: 4. GildeGold_TL.exe. Without source: 365, Stubs: 10, Near matches: 147, Size mismatches: 449, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,001, Displaced data: 0, Other data drift: 0. server.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. server_de.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. Extern declarations · tracked src/. Declaration sites: 13,010, Distinct names: 5,544, No definition in src/: 4,693.</desc>
 <rect width="715" height="1134" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#2a201a">Outstanding reconstruction work</text>
@@ -8,7 +8,7 @@
 <text x="24" y="57" font-size="13" fill="#544940">Function, data and extern counts</text>
 <rect x="24" y="80" width="667" height="176" rx="2" fill="#fff" stroke="#767676"/>
 <text x="40" y="107" font-size="15" fill="#2a201a">Europa1400Gold.exe</text>
-<text x="40" y="134" font-size="19" fill="#2a201a">327</text>
+<text x="40" y="134" font-size="19" fill="#2a201a">325</text>
 <text x="40" y="151" font-size="14" fill="#544940">Without source</text>
 <text x="258" y="134" font-size="19" fill="#2a201a">102</text>
 <text x="258" y="151" font-size="14" fill="#544940">Stubs</text>
@@ -108,7 +108,7 @@
 <text x="476" y="995" font-size="14" fill="#544940">Other data drift</text>
 <rect x="24" y="1020" width="667" height="84" rx="2" fill="#fff" stroke="#767676"/>
 <text x="40" y="1047" font-size="15" fill="#2a201a">Extern declarations · tracked src/</text>
-<text x="40" y="1074" font-size="19" fill="#2a201a">13,009</text>
+<text x="40" y="1074" font-size="19" fill="#2a201a">13,010</text>
 <text x="40" y="1091" font-size="14" fill="#544940">Declaration sites</text>
 <text x="258" y="1074" font-size="19" fill="#2a201a">5,544</text>
 <text x="258" y="1091" font-size="14" fill="#544940">Distinct names</text>
