@@ -273,7 +273,7 @@ def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:
     fake_sc = tmp_path / "shellcheck"
     fake_sc.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     fake_sc.chmod(0o755)
-    # Fake `uv` too: a real ruff/black/mypy/c89 failure in an earlier `make lint`
+    # Fake `uv` too: a real ruff/black/ty/c89 failure in an earlier `make lint`
     # stage also exits nonzero and stops the recipe before the cmake-lint line,
     # so the old real-uv run failed on any unrelated lint drift while proving
     # nothing about the dispatch. A passing fake uv means the only failure

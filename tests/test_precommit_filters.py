@@ -8,7 +8,7 @@ test replays pre-commit's selection (``files:`` regex plus all-of
 ``types:`` for the types this config uses) over candidate paths.
 
 The config is read with a small block parser, not a YAML library: this
-repository has no PyYAML stubs for mypy, and the file's hand-maintained
+repository has no PyYAML stubs, and the file's hand-maintained
 shape (one ``-   id:`` block per hook) is stable. ``pre-commit
 validate-config`` pins that the file itself is well-formed.
 """
@@ -95,7 +95,7 @@ def test_config_is_valid_and_blocks_parse() -> None:
         "ruff",
         "c89-hygiene",
         "gate-configs",
-        "mypy",
+        "ty",
     ]
 
 
@@ -153,7 +153,7 @@ def test_types_store_selects_c89_hygiene() -> None:
 
 
 def test_pyproject_selects_python_linters() -> None:
-    for hook_id in ("black", "ruff", "mypy"):
+    for hook_id in ("black", "ruff", "ty"):
         assert hook_id in _selected("pyproject.toml"), hook_id
         assert hook_id in _selected("scripts/x.py"), hook_id
 
