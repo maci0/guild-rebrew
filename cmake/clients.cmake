@@ -299,7 +299,9 @@ if(REBREW_BUILD_GOLDTL)
     add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}"
       COMMENT "Build the Europa1400Gold_TL resource file")
     add_dependencies(europa1400gold_tl goldtl_resource)
-    target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_RES}")
+    # CMake may repeat libraries. Pass the resource directly to LINK once.
+    target_link_options(europa1400gold_tl PRIVATE "${_GOLDTL_RES}")
+    set_property(TARGET europa1400gold_tl APPEND PROPERTY LINK_DEPENDS "${_GOLDTL_RES}")
 
   else()
     message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs -- skipping")

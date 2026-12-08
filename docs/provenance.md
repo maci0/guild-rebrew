@@ -39193,3 +39193,11 @@ reference bytes, confirmed in the new image. Both English clients linked
 without unresolved or duplicate symbols. GoldTL still reports LNK4042
 for its repeated resource input. Both server images matched their
 references, gate config validation passed, and all 255 tests passed.
+
+## 2026-12-09 GoldTL resource link
+
+At the maintainer's request, passed the compiled resource directly to LINK
+and kept it as a relink dependency. The generated command contains one
+resource argument and the rebuild emits no LNK4042. Only six bytes changed,
+from two reordered Rich header entries. Gate config validation and all 255
+tests passed.
