@@ -111,7 +111,6 @@ extern float flt_0_0;
 extern float flt_128_0;
 extern float flt_0_002;
 extern double dbl_two_pi;
-extern double dbl_1_0;
 D3_OBJECT_VIEW_TL* d3_FindSceneObject(char*, int, char*, char*);
 void d3_DestroySunRayObject(char*);
 

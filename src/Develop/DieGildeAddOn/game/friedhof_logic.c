@@ -247,7 +247,6 @@ extern int cm_GetBuildingSlotCount(unsigned char* entity);
 #define gv_SlotTableEnd ((char*) g_entity_table_end)
 #else
 extern char* gm_CityEntity;
-extern char gv_SlotWorkerCountTable[];
 #define gv_SlotWorkerCount(worktype, index) (((int*) (gv_SlotWorkerCountTable + (worktype) * 0x10))[(index)])
 #define gv_SlotTable (gm_EntitySlotTable)
 #define gv_SlotTableEnd (gm_CityEntity)
@@ -1499,8 +1498,6 @@ int gm_AddObjekt(int a, int b, int c);
  * inactive slot, find the free destination entry, migrate the source entry
  * (0x44 bytes, 17 dwords), clear the source, then account the produced goods
  * for the current season. */
-#if !defined(REBREW_SERVER)
-#endif
 /* ADDRESS: SERVER 0x10011940 */
 /* ADDRESS: SERVERDE 0x10010710 */
 /* ADDRESS: GOLDDE 0x004df0a0 */

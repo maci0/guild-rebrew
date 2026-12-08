@@ -27,7 +27,6 @@ int ProcessSendData(void);
 int srv_SendPlayerData(unsigned int*);
 int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
 int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt);
-int ahm_GetCommandPayloadSize(unsigned char* cmd_payload);
 void srv_InitBuildingTypeTable(void);
 
 
