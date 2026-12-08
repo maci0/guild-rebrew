@@ -39174,3 +39174,12 @@ Both English clients compiled and reported 30 Gold and 16 GoldTL unresolved
 externals at link. The German server rebuilt byte for byte, with all 249
 functions placed correctly and zero data mismatches or displacements. C89
 hygiene passed. The pre-existing function metadata changes were excluded.
+
+## 2026-12-09 Release 1.43.0
+
+At the maintainer's request, preserved the pending Rebrew verification
+snapshot and prepared the next minor release. Both work branches were
+already contained in main. The script suite passed all 255 tests and both
+server images matched their originals byte for byte. Gold and GoldTL still
+have 30 and 16 unresolved link symbols, respectively. The stored snapshot
+includes verdict regressions, so the release tag stays local.
