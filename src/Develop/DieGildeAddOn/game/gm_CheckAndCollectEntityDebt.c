@@ -19,7 +19,7 @@ extern double dbl_0_07;
 int gm_AccumulateTyped2(Entity*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void io_FormatTextBuffer(char*, int, ...);
-int gm_CollectPaymentOrLiquidate(int, Entity*, int, char*);
+int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x004f8890 */
@@ -48,7 +48,7 @@ int gm_CheckAndCollectEntityDebt(Entity* e, int extra)
 		return 0;
 	}
 	io_FormatTextBuffer(msg, 0x42c3);
-	got = gm_CollectPaymentOrLiquidate(e->id, e, amount, msg);
+	got = gm_CollectPaymentOrLiquidate(e->id, (char*) e, amount, msg);
 	he_PostEntityMessage(e->id, e->id, msg, 1, 0x5ff, "_NACHRICHTEN_HS_69");
 	return got <= amount / 2;
 }

@@ -24,6 +24,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDTL 0x005c4ec0 */
+/* ADDRESS: GOLD 0x005b9430 */
 /* ADDRESS: GOLDDE 0x005a7140 */
 int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog)
 {

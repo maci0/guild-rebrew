@@ -3,7 +3,7 @@
 void d3_FreeQuadtreeNode(int* n);
 char d3_CollectActiveMeshObjects(void* p, int* n);
 void d3_VisitSceneObjects(int list, int a, int mask, char(* fn)(void*, int*), int* arg);
-void d3_SplitQuadtreeNode(int* n, int a, int b, int c);
+void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 
 /* ADDRESS: GOLD 0x004587a0 */
 /* ADDRESS: GOLDTL 0x004550e0 */
@@ -17,6 +17,6 @@ void d3_PopulateQuadtreeNode(int a1, int* n)
 			d3_FreeQuadtreeNode((int*) n[i]);
 		}
 		d3_VisitSceneObjects(d3_ActiveScene, a1, n[0x11] | 0x200, d3_CollectActiveMeshObjects, n);
-		d3_SplitQuadtreeNode(n, n[0xd], 1, n[0xe]);
+		d3_SplitQuadtreeNode((unsigned int*) n, n[0xd], 1, n[0xe]);
 	}
 }

@@ -11,7 +11,7 @@ extern char d3_QuadtreeNodePool[];
 
 void m_pool_free(void*, void*);
 void d3_VisitSceneObjects(int, int, int, void*, void*);
-void d3_SplitQuadtreeNode(char*, int, int, int);
+void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 
 /* ADDRESS: GOLDDE 0x0044a4b0 */
 char* d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max_depth)
@@ -24,7 +24,7 @@ char* d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max_depth)
 	((D3_QUADTREE_RECORD*) ctx)->f_34 = split_limit;
 	((D3_QUADTREE_RECORD*) ctx)->f_38 = max_depth;
 	d3_VisitSceneObjects(d3_ActiveScene, node, mask, d3_CollectActiveMeshObjects, ctx);
-	d3_SplitQuadtreeNode(ctx, split_limit, 1, max_depth);
+	d3_SplitQuadtreeNode((unsigned int*) ctx, split_limit, 1, max_depth);
 	if (((D3_QUADTREE_RECORD*) ctx)->f_30 == 0) {
 		m_pool_free(d3_QuadtreeNodePool, ctx);
 		return 0;

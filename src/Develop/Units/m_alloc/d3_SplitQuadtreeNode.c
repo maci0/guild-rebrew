@@ -6,6 +6,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00454850 */
+/* ADDRESS: GOLD 0x00457f10 */
 /* ADDRESS: GOLDDE 0x0044a100 */
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth)
 {

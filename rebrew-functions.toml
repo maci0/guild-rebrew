@@ -632119,29 +632119,29 @@ symbol = "_gm_CollectPaymentOrLiquidate"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 79.44827586206897
+similarity = 79.448275
 
 ["GOLDTL.0x005c4ec0".verification]
-source_hash = "00bc4e52e508b7bc26c24e16fddbd794600eb7a6b7ff43539d62a000ec6890da"
+source_hash = "19ef297c26861907732023f4896fd892304f26c41f950fd3475a54a6bf89ff29"
 reference_hash = "f66bfd13aef982e0f3ed167b16d856af169fe7ca2b3645f3df1738cea467c0a9"
 reference_size = "1095"
 headers_hash = "fb00f1e015b74ea02852903f22503f38db621d8cd61dbeb78e68d2cfb572df9a"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5c4ec0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d24c9b1957367d12de01e7b12f17d0d5573962526c6cb5a1bfca3fba604b54f8"
+input_hash = "defe7582dd5eea89824bc2a50c87af12c4af6459c2cb870274bcaa618af11bf8"
 aligned_pairs = 288
 target_instructions = 366
 candidate_instructions = 359
 hunks = 49
-similarity = 79.44827586206897
-writer = "verify"
+similarity = 79.448275
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:23+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:13:26+00:00"
 
 [["GOLDTL.0x005c4ec0".status_history]]
 old_status = "STUB"
@@ -632152,7 +632152,11 @@ updated_by = "test"
 size = 1095
 note = "Goal72 Inferred credit recovery from player assets; original identifier/module unknown. Return value is consumed by some native callers. Retain address name. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:53+00:00"
+updated_at = "2026-12-08T20:12:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CollectPaymentOrLiquidate.c"
+name = "gm_CollectPaymentOrLiquidate"
+symbol = "_gm_CollectPaymentOrLiquidate"
+kind = "FUNCTION"
 
 ["GOLD.0x005b9430".verification]
 source_hash = "ccd77efad9161e79e4c7d3215dccce27145f0e1491aec78eb2423bf3078aa0e7"
@@ -632204,6 +632208,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x005b9430".binding_history.replacement]
+
+[["GOLD.0x005b9430".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005b9430 pairs with GOLDTL 0x005c4ec0 gm_CollectPaymentOrLiquidate: equal native size and all 3 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:12:58.355381+00:00"
+counterpart_va = 0
+
+["GOLD.0x005b9430".binding_history.previous]
+size = 1095
+
+["GOLD.0x005b9430".binding_history.previous.verification]
+source_hash = "ccd77efad9161e79e4c7d3215dccce27145f0e1491aec78eb2423bf3078aa0e7"
+reference_hash = "8aa7eb18be7eebeef083e2327ad919ab81a7cceedfff92940230f18f43c7c2db"
+reference_size = "1095"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5b9430"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "69752c48d66996b2de1912ebe0f79e23f1485449a0f40c5890ba1c12d3d389b4"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:00+00:00"
+
+["GOLD.0x005b9430".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_CollectPaymentOrLiquidate.c"
+name = "gm_CollectPaymentOrLiquidate"
+symbol = "_gm_CollectPaymentOrLiquidate"
+kind = "FUNCTION"
 ["GOLD.0x00501190"]
 size = 284
 note = "Goal72 Native counterpart of TL503fe0 gm_StartFilteredEntitySearch: full253-byte code plus3 alignment and28-byte table; canonical descriptive name inherited, original spelling not established here. Gold spiel.c emits a candidate definition in selected contexts, but no native provider/binding/verification has been established. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
@@ -667442,29 +667478,29 @@ updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 77.86259541984732
+similarity = 77.862595
 
 ["GOLDTL.0x004c2de0".verification]
-source_hash = "0af1b6dceb154df2d575817a514503fe7d15cd503e4d8098150cf53e3f748001"
+source_hash = "994d237ed38dca8f819d7c8ccfa47cfa2f18fdba42a55d7e54e8c9d4cbfe4dec"
 reference_hash = "a99881a82f2a49fa9d09e3e66a71ae5a3f75538021f3f8712fc90789466dcaf0"
 reference_size = "590"
 headers_hash = "1f020863807e3d3ee129ee5ba382eb68bd9dcfc6ecf27d693610b5498e6fb05f"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c2de0"
 context_hash = ""
 defines = "(none)"
-input_hash = "8e3595d234c804f65173c76bc329d0b8dd063fffe71743a6e91d73deba0d4c4c"
+input_hash = "faa3a58c9c9106963825d4ef425891f7eb5d0d933dab318c738d19a79bd55688"
 aligned_pairs = 153
 target_instructions = 195
 candidate_instructions = 198
 hunks = 29
-similarity = 77.86259541984732
-writer = "verify"
+similarity = 77.862595
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:18+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:13:18+00:00"
 
 [["GOLDTL.0x004c2de0".status_history]]
 old_status = "STUB"
@@ -674352,29 +674388,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 90.38785834738617
+similarity = 90.387858
 
 ["GOLDTL.0x00454850".verification]
-source_hash = "b428fadc87c51b7111f2122c652201c02343a1a7c464cc635e3e0301bb6b8203"
+source_hash = "0a2205f4198367a2e9850c2171eedc92bf465f0a73344e6c872ea51b52add0bc"
 reference_hash = "2b6aa6a6895f9e5d411968c4f21944d4309ff5403a7c66dd9ddc86d73df33a6e"
 reference_size = "940"
 headers_hash = "9a86323af9ba73a83270591f8e51a29c623b4539e772b334711be835c75e5e7b"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x454850"
 context_hash = ""
 defines = "(none)"
-input_hash = "4d3d0c00c6a6a869901c4818261315f767557cfa17d54e2dc97914e0257273cd"
+input_hash = "b68fb332eea2075e60575b0494570589de7c0c9bb71b6fd1d13cacc2dbf558db"
 aligned_pairs = 268
 target_instructions = 300
 candidate_instructions = 293
 hunks = 30
-similarity = 90.38785834738617
-writer = "verify"
+similarity = 90.387858
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:13:10+00:00"
 
 [["GOLDTL.0x00454850".status_history]]
 old_status = "STUB"
@@ -802381,7 +802417,11 @@ kind = "FUNCTION"
 ["GOLD.0x004c2510"]
 size = 590
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:44+00:00"
+updated_at = "2026-12-08T20:12:46+00:00"
+file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
+name = "d3snd_PrepareVoiceSample"
+symbol = "_d3snd_PrepareVoiceSample"
+kind = "FUNCTION"
 
 ["GOLD.0x004c2510".verification]
 source_hash = "2b89551b8731cc6bade1a0b6d94e44ec26a8067d4fd70eb8b4cb179fa3f0cd87"
@@ -802433,6 +802473,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:55+00:00"
 
 ["GOLD.0x004c2510".binding_history.replacement]
+
+[["GOLD.0x004c2510".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004c2510 pairs with GOLDTL 0x004c2de0 d3snd_PrepareVoiceSample: equal native size and all 2 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:12:46.331222+00:00"
+counterpart_va = 0
+
+["GOLD.0x004c2510".binding_history.previous]
+size = 590
+
+["GOLD.0x004c2510".binding_history.previous.verification]
+source_hash = "2b89551b8731cc6bade1a0b6d94e44ec26a8067d4fd70eb8b4cb179fa3f0cd87"
+reference_hash = "df629ff1f7a238684f9cb39baddfc8749b2f6cb6a36278f5a070d14f58ec884a"
+reference_size = "592"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4c2510"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "62fc09aa3dd3821df5aa93a1e95aa50409fc14c7ec60068c8e5a448f955c7101"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:55+00:00"
+
+["GOLD.0x004c2510".binding_history.replacement]
+file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
+name = "d3snd_PrepareVoiceSample"
+symbol = "_d3snd_PrepareVoiceSample"
+kind = "FUNCTION"
 ["GOLD.0x00426950"]
 size = 588
 updated_by = "rehome"
@@ -831746,7 +831818,11 @@ kind = "FUNCTION"
 ["GOLD.0x00457f10"]
 size = 940
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-08T20:12:34+00:00"
+file = "src/Develop/Units/m_alloc/d3_SplitQuadtreeNode.c"
+name = "d3_SplitQuadtreeNode"
+symbol = "_d3_SplitQuadtreeNode"
+kind = "FUNCTION"
 
 ["GOLD.0x00457f10".verification]
 source_hash = "0b2788ad986a506705f1ccda725c3ec4066f5104bd8fca0170cf6ee86b8f9f8a"
@@ -831798,6 +831874,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00457f10".binding_history.replacement]
+
+[["GOLD.0x00457f10".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00457f10 pairs with GOLDTL 0x00454850 d3_SplitQuadtreeNode: equal native size and all 2 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:12:34.711801+00:00"
+counterpart_va = 0
+
+["GOLD.0x00457f10".binding_history.previous]
+size = 940
+
+["GOLD.0x00457f10".binding_history.previous.verification]
+source_hash = "0b2788ad986a506705f1ccda725c3ec4066f5104bd8fca0170cf6ee86b8f9f8a"
+reference_hash = "ce8cbcdc9daf3e6f69484dd2c477a174232454e5ec9110c6669bf9db757bf994"
+reference_size = "940"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x457f10"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "89af29218ba6c2d90e3087bddfeb1817c899a931b03635ac6031787dbf7cb50d"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00457f10".binding_history.replacement]
+file = "src/Develop/Units/m_alloc/d3_SplitQuadtreeNode.c"
+name = "d3_SplitQuadtreeNode"
+symbol = "_d3_SplitQuadtreeNode"
+kind = "FUNCTION"
 ["GOLD.0x00526030"]
 size = 933
 updated_by = "verify"

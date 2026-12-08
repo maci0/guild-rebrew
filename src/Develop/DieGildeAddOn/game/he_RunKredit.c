@@ -14,7 +14,7 @@ int gm_AccumulateTyped2(int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 int cm_SendSetHE(int, int);
-int gm_CollectPaymentOrLiquidate(int, int, int, char*);
+int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void sprintf(char*, char*, int);
 void he_FreeAction(int);
@@ -64,7 +64,7 @@ void he_RunKredit(int loanEvent)
 			if ((float) time < f) {
 				time = f;
 				io_FormatTextBuffer(msg, 0x18e8, time);
-				n = gm_CollectPaymentOrLiquidate(obj->entity_id.s32, n, time, msg);
+				n = gm_CollectPaymentOrLiquidate(obj->entity_id.s32, (char*) n, time, msg);
 				obj->f_55 += n;
 				if (slot->entity_state.u8 == 6 ||
 				    slot->entity_state.u8 == 7) {
@@ -97,7 +97,7 @@ void he_RunKredit(int loanEvent)
 					io_FormatTextBuffer(buf, 0x18ea, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
 				else
 					io_FormatTextBuffer(buf, 0x18e9, ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32);
-				gm_CollectPaymentOrLiquidate(obj->entity_id.s32, n,
+				gm_CollectPaymentOrLiquidate(obj->entity_id.s32, (char*) n,
 				           ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32, buf);
 				if (time < ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32)
 					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, (char*) &str_NACHRICHTEN_HS_69);

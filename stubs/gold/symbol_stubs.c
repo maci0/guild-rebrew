@@ -2777,6 +2777,8 @@ char str_Ueberfall[9] = {0};
 char str_VERKAUF[1] = {0};
 char str_Verkauf_von_s[15] = {0};
 char str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite[54] = {0};
+char str_Voicesample_not_found[1] = {0};
+char str_Voicesample_not_found_variation[1] = {0};
 char str_Y_Z_s[1] = {0};
 char str_Z_2N1_A_s[1] = {0};
 char str_Z_T_A[7] = {0};
@@ -2905,6 +2907,7 @@ char str_evt_sc_Vars[1] = {0};
 char str_evt_t_funcs[1] = {0};
 char str_evt_t_vars[1] = {0};
 char str_f3_alwin_t_d[13] = {0};
+char str_fmt_02i[1] = {0};
 char str_fmt_i[1] = {0};
 char str_fmt_i_pct[5] = {0};
 char str_gamedata_network_s_SAV[1] = {0};
@@ -3040,6 +3043,14 @@ char str_upgr_brunnen[1] = {0};
 char str_upgr_kerker[1] = {0};
 char str_upgrade_meister_ai[19] = {0};
 char str_vg[1] = {0};
+char str_voice_suffix_HS[1] = {0};
+char str_voice_suffix_M1[1] = {0};
+char str_voice_suffix_M2[1] = {0};
+char str_voice_suffix_M3[1] = {0};
+char str_voice_suffix_M_fmt[1] = {0};
+char str_voice_suffix_W1[1] = {0};
+char str_voice_suffix_W2[1] = {0};
+char str_voice_suffix_W_fmt[1] = {0};
 char str_wb[1] = {0};
 char str_zigeunermeister[1] = {0};
 char * sv_ActiveSceneCharacter = 0;
@@ -5194,10 +5205,6 @@ void __cdecl d3_ShowPflanzenMapEntries(int a)
 {
 }
 
-void __cdecl d3_SplitQuadtreeNode(int* n, int a, int b, int c)
-{
-}
-
 int __cdecl d3_StartCameraFlight(int a, int b, int c, int d)
 {
 	return 0;
@@ -5263,11 +5270,6 @@ int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d)
 }
 
 int __cdecl d3snd_PlayWorkerOrderVoice(void)
-{
-	return 0;
-}
-
-int __cdecl d3snd_PrepareVoiceSample(int a, int b, int c, int d)
 {
 	return 0;
 }
@@ -5425,11 +5427,6 @@ int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind)
 }
 
 int __cdecl gm_CollectFrequentCrimeTargets(void)
-{
-	return 0;
-}
-
-int __cdecl gm_CollectPaymentOrLiquidate(int a, void* b, int c, char* d)
 {
 	return 0;
 }
