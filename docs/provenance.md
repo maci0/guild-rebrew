@@ -38891,3 +38891,7 @@ At the maintainer's request, refreshed all uv dependencies. Rebrew 6.118.0 uses 
 ## 2026-12-08 reconstruction chart readability
 
 The maintainer requested a readability review. Size mismatches and compile errors shared a swatch, and monospace captions exceeded the SVG viewport. Assigned map colors by verdict, fitted captions with a proportional font, and increased label contrast on dark panels. Rendered all six SVGs at 715px, compared chart text against the previous revision, and passed 89 tests.
+
+## 2026-12-08 release verification
+
+The maintainer requested a minor release combining the dependency, chart, and guildhall branches. Rebrew 6.118.0 changed the compiler fingerprint. Refreshed both server records from their byte-identical raw links. All 316 English and 314 German bindings measured EXACT. Both client build targets succeeded and 89 tests passed.
