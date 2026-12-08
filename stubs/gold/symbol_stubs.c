@@ -858,6 +858,7 @@ const float flt_0_01 = 0;
 const float flt_0_0125 = 0;
 const float flt_0_015 = 0;
 const float flt_0_02 = 0;
+float flt_0_0254 = 0;
 const float flt_0_03 = 0;
 const float flt_0_04 = 0;
 const float flt_0_05 = 0;
@@ -896,6 +897,8 @@ const float flt_2048000_0 = 0;
 const float flt_20_0 = 0;
 const float flt_240000_0 = 0;
 const float flt_24_0 = 0;
+const float flt_255_0 = 0;
+const float flt_2_5 = 0;
 const float flt_30_0 = 0;
 const float flt_350_0 = 0;
 const float flt_360_0 = 0;
@@ -919,6 +922,7 @@ const float flt_77_0 = 0;
 const float flt_7874_0 = 0;
 const float flt_7_5 = 0;
 const float flt_80_0 = 0;
+const float flt_9_81 = 0;
 const float flt_half_pi = 0;
 const float flt_inv_120_0 = 0;
 const float flt_inv_252 = 0;
@@ -927,7 +931,9 @@ const float flt_inv_60 = 0;
 const float flt_inv_90_0 = 0;
 const float flt_neg_0_5 = 0;
 const float flt_neg_14400_0 = 0;
+const float flt_neg_1e10 = 0;
 const float flt_neg_2000_div_3 = 0;
+float flt_neg_2_5 = 0;
 const float flt_neg_3_0 = 0;
 const float flt_neg_twelfth_pi = 0;
 const float flt_pi = 0;
@@ -1123,6 +1129,7 @@ int g_14ab07c = 0;
 int g_14ab080 = 0;
 int g_14ab098 = 0;
 int g_14ab0b8 = 0;
+char * g_14ab248 = 0;
 int g_14ab314 = 0;
 int g_14ab750 = 0;
 int g_14ab89c = 0;
@@ -3574,11 +3581,6 @@ int __cdecl ahm_fio_SaveAlchemyData(void)
 	return 0;
 }
 
-int __cdecl ai_CalculateMatchingMethodEffects(void)
-{
-	return 0;
-}
-
 int __cdecl ai_DispatchPrivilege(int a1, int a2, int a3)
 {
 	return 0;
@@ -4731,11 +4733,6 @@ void __cdecl d2_ShowPersonalbuch(char* a, char* b)
 {
 }
 
-int __cdecl d2_ShowRenovationDialog(void)
-{
-	return 0;
-}
-
 int __cdecl d2_ShowTaschendiebstahlDialog(void)
 {
 	return 0;
@@ -4908,6 +4905,10 @@ char __cdecl d3_CollectFackelObjects(char* a, void* b)
 	return 0;
 }
 
+void __cdecl d3_ComposeObserverMatrix(void* a, void* b, int c, float* d)
+{
+}
+
 char* __cdecl d3_ComputeNodeBoundsBox(char* e, int h, char* p)
 {
 	return (void*) 0;
@@ -5055,16 +5056,6 @@ void __cdecl d3_InitUniverse(int a)
 {
 }
 
-int __cdecl d3_InterpolateObjectKeyframe(void)
-{
-	return 0;
-}
-
-int __cdecl d3_LoadBinaryAnimStream(void)
-{
-	return 0;
-}
-
 int __cdecl d3_LoadCachedModel(void)
 {
 	return 0;
@@ -5150,11 +5141,6 @@ void __cdecl d3_RenderRainLines(void* a)
 
 void __cdecl d3_RenderSnowLines(int a)
 {
-}
-
-int __cdecl d3_ReparentObject(void)
-{
-	return 0;
 }
 
 void __cdecl d3_ReplaceObjectModel(char* e, int v)
@@ -5605,11 +5591,6 @@ int __cdecl gm_SessionInitNoop(void)
 
 void __cdecl gm_SimulateWirtshaus(void)
 {
-}
-
-int __cdecl gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h, void* i)
-{
-	return 0;
 }
 
 int __cdecl gm_SumContainerCredits(int a)
@@ -6347,6 +6328,10 @@ int __cdecl tb_ShutdownTimer(void)
 int __cdecl unzlocal_GetCurrentFileInfoInternal(char * a, char * b, char * c, int d, int e, int f, int g, int h, int i)
 {
 	return 0;
+}
+
+void __cdecl vfs_ReadDwordTL(void * p, void * field)
+{
 }
 
 void __cdecl vfs_WriteInt(int a, int b)

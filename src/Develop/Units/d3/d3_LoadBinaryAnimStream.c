@@ -49,6 +49,7 @@ void CloseVfsStream(void*);
 /* Chunked binary animation-stream loader.  The returned record is 0x16c
  * bytes; its frame table is v12 entries of 0xc0 bytes. */
 /* ADDRESS: GOLDTL 0x0044e1e0 */
+/* ADDRESS: GOLD 0x0044f8b0 */
 /* ADDRESS: GOLDDE 0x00443ed0 */
 char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 {
