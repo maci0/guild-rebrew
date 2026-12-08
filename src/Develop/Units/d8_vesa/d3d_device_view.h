@@ -6,9 +6,9 @@ typedef struct D3D_DEVICE_VIEW D3D_DEVICE_VIEW;
 typedef struct D3D_DEVICE_VTABLE_VIEW {
 	void* unk_00[37];
 	long (__stdcall* SetTransform)(D3D_DEVICE_VIEW*, int, const float*);
-	void* unk_98[12];
+	void* before_render_state[12];
 	long (__stdcall* SetRenderState)(D3D_DEVICE_VIEW*, int, int);
-	void* unk_cc[12];
+	void* before_texture_stage_state[12];
 	long (__stdcall* SetTextureStageState)(D3D_DEVICE_VIEW*, int, int, int);
 } D3D_DEVICE_VTABLE_VIEW;
 

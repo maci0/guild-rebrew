@@ -58,11 +58,11 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].depth = 0xffff;
 		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].x = 0;
 		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].y = 0;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].unk_1c = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].unk_20 = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].unk_24 = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].unk_28 = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].unk_2c = -1;
+		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].window_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_ctrl_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].extra_icon_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].label_window_id = -1;
 		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].state = 0xff;
 		d2_DependencyNodeCount++;
 

@@ -10,7 +10,7 @@ void d3_DisableAllLights(void)
 	int i;
 
 	for (i = 0; i < d3_MaxActiveLights; i++) {
-		((Fn3) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_98[8])(((void**)d3_Direct3DDevice8), i, 0);
+		((Fn3) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_render_state[8])(((void**)d3_Direct3DDevice8), i, 0);
 		*(int*) (((char*)d3_ActiveLights) + i * 0xc + 4) = 0;
 	}
 }

@@ -46,5 +46,5 @@ void d3_SetScaledMaterial(float scale, float* v, unsigned int color, char tint)
 	m.specular[1] = 0.0f;
 	m.specular[0] = 0.0f;
 	m.power = 0.0f;
-	((Material450b20Fn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_98[4])((d3_Direct3DDevice8), &m);
+	((Material450b20Fn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_render_state[4])((d3_Direct3DDevice8), &m);
 }

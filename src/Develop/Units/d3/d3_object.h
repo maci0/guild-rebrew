@@ -1,6 +1,6 @@
 /* Proposed scene-slot declarations. Targets: GOLDTL and GOLD (same layout;
  * native table addresses differ). Replaces local Slot, Slot445f50,
- * fcn_00446cd0_Cam and s_1041d80 views after their uses are reconciled.
+ * d3_SaveSceneFile (GOLDTL 0x00446cd0) camera view and s_1041d80 views after their uses are reconciled.
  * Existing byte-array declaration is opt-in pending global binding review.
  * Resolved: removed transitive client_types.h include; local vector type keeps
  * x/y/z members; existing a/b/pal and f4/f8 member spellings are retained;

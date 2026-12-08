@@ -18,10 +18,10 @@
  *    GOLDTL.gm_GetSeasonTreasury.c:7 and declared (char*, char) in
  *    GOLDTL.PrepareBuergerrecht.c:3 and GOLDTL.he_BuyTransportCargoAtStop.c:21, but
  *    call sites treat the entity as a short* record and the season as
- *    an unsigned char (GOLDTL.fcn_004976e0.c:6, GOLDTL.ai_StartAblassKaufen.c:11).
+ *    an unsigned char (GOLDTL.ai_StartRepairBuilding.c:6 (0x004976e0), GOLDTL.ai_StartAblassKaufen.c:11).
  *    The short pointer form with unsigned char is kept.
  *  - ai_StartKreditNehmen (GoldTL 0x0049e900) is defined (int, short*, char*, char*, char*) in
- *    GOLDTL.fcn_0049e900.c:10 and declared with other shapes at
+ *    GOLDTL.ai_StartKreditNehmen.c:10 (0x0049e900) and declared with other shapes at
  *    GOLDTL.ai_StartDomizil.c:11, GOLDTL.ai_StartWohnsitzKaufen.c:15,
  *    GOLDTL.ai_StartSculpture.c:7, and with no arguments in
  *    GOLDTL.am_RegisterGameMethods.c:124. The definition is kept.
@@ -56,7 +56,7 @@ typedef struct {
 } GRAPH_VALUE;
 
 /* Action packet passed between the AI selectors and the action runners,
- * SIZE 0x18. Same layout in GOLDTL.ai_StartWohnsitzBauen.c, GOLDTL.fcn_0049e900.c
+ * SIZE 0x18. Same layout in GOLDTL.ai_StartWohnsitzBauen.c, GOLDTL.ai_StartKreditNehmen.c (0x0049e900)
  * and GOLDTL.ai_PrepareBuildSite.c (there called Blk24). */
 typedef struct Cmd {
 	char kind;

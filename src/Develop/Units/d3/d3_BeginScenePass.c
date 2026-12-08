@@ -19,7 +19,7 @@ extern char d3_LightingEnabled;
 void d3_BeginScenePass(unsigned char fog, int color, char light)
 {
 	((D3_SCENE_METHOD_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_00[34])((d3_Direct3DDevice8));
-	((D3_TEXTURE_SET_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_cc[10])((d3_Direct3DDevice8), 0, 0);
+	((D3_TEXTURE_SET_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
 	d3_SetScaledMaterial(1.0f, &(*(char*)&d3_SceneAmbientColor), 0, 0);
 	d3_CachedMaterialAlpha = 1.0f;
 	d3_CachedMaterialColor = 0;

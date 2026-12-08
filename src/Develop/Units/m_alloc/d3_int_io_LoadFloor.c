@@ -13,7 +13,7 @@
  * slots.
  */
 
-/* Same layout as the Col argument of fcn_0045c5b0. */
+/* Same layout as the Col argument of d3_LoadOrReuseTexture (GOLDTL 0x0045c5b0). */
 typedef struct FLOOR_COLOR_BITS {
 	unsigned char a;
 	unsigned char b;

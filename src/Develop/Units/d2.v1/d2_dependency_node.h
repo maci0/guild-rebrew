@@ -12,11 +12,11 @@ typedef struct DEPENDENCY_DIAGRAM_NODE {
 	int x;
 	int y;
 	int unk_18;
-	int unk_1c;
-	int unk_20;
-	int unk_24;
-	int unk_28;
-	int unk_2c;
+	int window_id;
+	int icon_ctrl_id;
+	int icon_id;
+	int extra_icon_id;
+	int label_window_id;
 	unsigned char state;
 	unsigned char unk_31[3];
 } DEPENDENCY_DIAGRAM_NODE;

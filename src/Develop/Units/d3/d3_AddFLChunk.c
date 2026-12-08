@@ -66,7 +66,7 @@ typedef struct FL_MAT {
 	float winkel;
 } FL_MAT;
 
-/* SIZE 0x198 - chunk description decoded by fcn_0044e190 */
+/* SIZE 0x198 - chunk description decoded by d3_LoadFlInfoChunks (GOLDTL 0x0044e190) */
 typedef struct FL_INFO {
 	char pad00[1];
 	char f01;

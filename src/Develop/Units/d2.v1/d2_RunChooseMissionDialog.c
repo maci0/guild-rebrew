@@ -86,7 +86,7 @@ int d2_RunChooseMissionDialog(void)
 	d2_DestroyForm(h);
 	return result;
 }
-unsigned char _dlead_GOLDTL_fcn_004b41b0[63138] = {
+unsigned char _dlead_d2_RunChooseMissionDialog[63138] = {
     0x00,
     0x00,
     0x00,

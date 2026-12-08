@@ -111,7 +111,7 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 						((SetTransformFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTransform)(d3_Direct3DDevice8, 0x100, *(char**) (e + 0x1ec) + 0x15fc);
 						set = 1;
 					}
-					((SetTextureFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_cc[10])(d3_Direct3DDevice8, 0, *(int*) (mat + 0x50));
+					((SetTextureFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_texture_stage_state[10])(d3_Direct3DDevice8, 0, *(int*) (mat + 0x50));
 					d3_SetRenderMaterialState(mat[0x58], ((mat[0x54] & 1) << 1) | (mat[0x5a] & 1), *(int*) (mat + 0x6c), (mat[0x5a] >> 1) & 1, (mat[0x54] >> 3) & 1);
 					mesh->vtbl->DrawSubset(mesh, i);
 				}

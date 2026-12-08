@@ -5,7 +5,7 @@
  * modal frame loop: each pass refreshes the local 0xe-byte UI time stamp from
  * the selected house entity at +0x52 (or from g_7f4c00 when no entity is
  * selected), drives the entity's progress ratio through the 0x500d20
- * stamps and fcn_00472380, updates the markup text through io_AppendText,
+ * stamps and d2_SetElementValue (GOLDTL 0x00472380), updates the markup text through io_AppendText,
  * and on focus id 0 pays out through d2_CheckActionBlocker/gm_ModifyHealth before filling
  * the 0xf8-byte panel record for cm_SendCopyEntityData.
  *

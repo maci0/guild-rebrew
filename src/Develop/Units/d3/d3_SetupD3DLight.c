@@ -100,6 +100,6 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 	light.Diffuse.g = power * ((D3_OBJECT_VIEW_TL*) e)->f_60.f32;
 	light.Diffuse.b = power * ((D3_OBJECT_VIEW_TL*) e)->f_64.f32;
 	light.Diffuse.a = 1.0f;
-	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_98[6])((d3_Direct3DDevice8), index & 0x7fffffff, &light);
+	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->before_render_state[6])((d3_Direct3DDevice8), index & 0x7fffffff, &light);
 	return 1;
 }
