@@ -38,15 +38,15 @@ include `fcn_00401234` and `FUN_00401234`. Data counts use
 independent. [Naming conventions](docs/naming_conventions.md)
 
 <!-- status:start -->
-Snapshot inputs through 2026-12-07.
+Snapshot inputs through 2026-12-08.
 
 | Target | C matches | Named functions | Generated | Unnamed | Named data | Generated | Unnamed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `server.dll` | 249 / 320 | 251 | 69 | 0 | 593 | 59 | 1 |
-| `Europa1400Gold_TL.exe` | 4,496 / 5,256 | 5,167 | 89 | 0 | 3,277 | 9 | 5 |
-| `Europa1400Gold.exe` | 3,364 / 4,410 | 4,064 | 346 | 0 | 2,403 | 38 | 67 |
-| `GildeGold_TL.exe` | 3,873 / 4,867 | 4,502 | 365 | 0 | 3,012 | 7 | 0 |
-| `server_de.dll` | 248 / 249 | 249 | 0 | 0 | 757 | 18 | 1 |
+| `server.dll` | 250 / 251 | 251 | 0 | 0 | 593 | 59 | 1 |
+| `Europa1400Gold_TL.exe` | 4,498 / 5,256 | 5,168 | 88 | 0 | 3,277 | 9 | 5 |
+| `Europa1400Gold.exe` | 3,364 / 4,410 | 4,065 | 345 | 0 | 2,403 | 38 | 67 |
+| `GildeGold_TL.exe` | 3,883 / 4,867 | 4,502 | 365 | 0 | 3,012 | 7 | 0 |
+| `server_de.dll` | 249 / 249 | 249 | 0 | 0 | 757 | 18 | 1 |
 <!-- status:end -->
 
 ### Reconstruction metrics
