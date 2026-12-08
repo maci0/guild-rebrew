@@ -12,6 +12,12 @@
 0x004ad1b0  # amt_SetSpecialOfficeIndex (GOLD) -> amt_SelectedSpecialOfficeIdx
 0x00423e70  # msx_SetAudioFadeDuration (GOLD) -> msx_TrackFadeDuration
 0x0049b610  # amt_SetSpecialOfficeIndex (GOLDDE) -> SPECIAL_OFFICE_INDEX
+0x004b3b30  # gm_SetMissionOverrideFlag (GOLDTL) -> g_7728d8
+0x0057e860  # d2_PauseTutorialUpdates (GOLDTL) -> d2_TutorialPaused
+0x0057e870  # d2_ResumeTutorialUpdates (GOLDTL) -> d2_TutorialPaused
+0x00564650  # d2_PauseTutorialUpdates (GOLDDE) -> d2_TutorialPaused twin
+0x00564660  # d2_ResumeTutorialUpdates (GOLDDE) -> d2_TutorialPaused twin
+0x005762f0  # d2_SetFlag0x6f2660 (GOLD) -> d2_TutorialPaused
 # Same masked-shape collision for the zero-argument readiness getter
 # (`mov ecx, [game_global]; xor eax,eax; test ecx,ecx; setne al; ret`):
 # matches CTLFWR32 _DllCanUnloadNow@0 (IPServer.Obj) in all three clients.
