@@ -1,5 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-extern char* d3_ActiveCamera;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 

@@ -1,5 +1,4 @@
 #include <string.h>
-extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern double dbl_0_4_f32;

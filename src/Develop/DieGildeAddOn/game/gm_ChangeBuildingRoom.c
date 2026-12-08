@@ -1,4 +1,3 @@
-extern char* d2_VisitedBuilding;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_camera.h"

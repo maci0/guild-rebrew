@@ -39,9 +39,6 @@ typedef struct {
 	char pad190[0x8c];
 } SELECTION_ENTITY_SLOT;
 
-extern char* d2_VisitedBuilding;
-extern unsigned char* d2_InteriorBuilding;
-extern char* sv_SelectedBuilding;
 extern int sv_ClickedObjekt;
 extern int sv_SelectedInteriorItem;
 extern char sv_EntityGreyTintFlags[];

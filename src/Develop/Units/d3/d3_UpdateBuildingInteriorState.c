@@ -12,7 +12,6 @@ typedef struct
 /* SIZE 0x41 */
 
 extern char* lpObjektePROT;
-extern unsigned char* d2_InteriorBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_EnteredBuildingObjekt;

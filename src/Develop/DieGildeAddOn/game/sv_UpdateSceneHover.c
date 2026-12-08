@@ -1,7 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-extern char* d2_HoveredSceneObject;
 extern unsigned short d2_CursorStateId;
 extern int sv_HoverCursorX;
 extern int sv_HoverCursorY;
@@ -20,10 +19,7 @@ extern int d2_OverlayAnimSlotId;
 extern char* sv_PrevHoveredSceneObject;
 extern char* sv_HoveredObjekt;
 extern char* sv_HoveredBuilding;
-extern char* sv_HoveredCharacter;
 extern char* d2_InteriorBuilding;
-extern char* d2_VisitedBuilding;
-extern char* sv_SelectedBuilding;
 extern unsigned short* sv_HoveredInteriorItem;
 extern char* d2_SelectedBuilding;
 extern int sv_HoverHighlightEnabled;

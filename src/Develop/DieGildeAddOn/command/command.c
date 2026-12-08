@@ -4,8 +4,6 @@
 #include "../game/entity_record.h"
 extern char* gm_CityEntity;
 #endif
-extern int g_entity_id_field;
-extern const float g_color_scale;
 extern const float g_const_0_0;
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);

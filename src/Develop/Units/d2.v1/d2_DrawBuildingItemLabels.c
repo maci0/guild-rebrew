@@ -33,8 +33,6 @@ typedef struct {
 	int pad4;
 } WareName;
 
-extern char* sv_SelectedBuilding;
-extern unsigned char* d2_InteriorBuilding;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ObjektNameTable[];

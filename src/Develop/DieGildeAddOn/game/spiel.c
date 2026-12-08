@@ -21,14 +21,11 @@ void gm_KillAllSpieler(void);
 extern unsigned int g_player_record_src;
 extern unsigned int g_player_record_dst;
 
-extern int g_citizen_count;
-extern unsigned char g_current_season;
 extern int g_dynasty_name;
 extern char g_dynasty_name_ready;
 extern char g_dynasty_scan_flag;
 extern int g_dynasty_scan_count;
 extern unsigned char* g_query_filter_base;
-extern unsigned short* g_entity_table_end;
 #include "../../game_structs.h"
 
 #include "entity.h"

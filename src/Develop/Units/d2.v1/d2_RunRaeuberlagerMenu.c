@@ -6,7 +6,6 @@ typedef struct
 } Shop;
 /* SIZE 0x24d */
 
-extern unsigned char* lpGebaeudePROT;
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14abaa4;

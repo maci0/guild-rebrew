@@ -1,6 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
-extern char* d3_ActiveCamera;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZFar;
 extern int d3_ViewportZNear;

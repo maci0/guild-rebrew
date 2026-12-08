@@ -2,7 +2,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char* sv_SelectedBuilding;
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_InventoryPanelWindowId;

@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned short* cut_ActivePlayerEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 

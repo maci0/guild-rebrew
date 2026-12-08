@@ -2,7 +2,6 @@
 
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char* d3_ActiveCamera;
 
 extern float d3_FloorCellAxisYX;
 extern float d3_FloorCellAxisYY;

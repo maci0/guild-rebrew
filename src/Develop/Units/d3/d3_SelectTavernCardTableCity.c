@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern char g_868354[][0x2f4];
 extern int sv_ClickedObjekt;
-extern char* d2_HoveredSceneObject;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

@@ -1,6 +1,5 @@
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
-extern char* sv_SelectedBuilding;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ad118;

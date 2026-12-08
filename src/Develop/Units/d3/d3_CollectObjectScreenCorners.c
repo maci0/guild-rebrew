@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char* d3_ActiveCamera;
 extern float flt_1_0;
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
