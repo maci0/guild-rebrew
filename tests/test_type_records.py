@@ -98,8 +98,13 @@ def _make_mini_project(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def _clang_check(root: Path, c_file: Path) -> None:
-    if not Path(CLANG_BIN).is_file():
-        pytest.skip("clang not available; syntax check unavailable")
+    # Callers are @requires_clang, so clang exists on entry. Never
+    # pytest.skip here: the rewrite text asserts above already ran, and
+    # skipping would report the whole test skipped, discarding them --
+    # a syntactically invalid rewrite on a clang-less host (or one where
+    # clang vanished mid-run) would pass as "skipped" instead of failing.
+    # Fail loudly instead; the requires_clang gate is the only skip.
+    assert Path(CLANG_BIN).is_file(), "clang required by @requires_clang but missing"
     res = subprocess.run(
         [
             CLANG_BIN,

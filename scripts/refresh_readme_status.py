@@ -63,7 +63,10 @@ def capture(*args: str) -> str:
     # (bare PATH rebrew is unpinned: missing here, foreign version elsewhere).
     # `git` stays on PATH (host tool, no pinned alternative in-tree).
     if args and args[0] == "rebrew":
-        venv_rebrew = Path(".venv/bin/rebrew")
+        # Anchor to this script's checkout, not the process cwd: a
+        # relative ".venv/bin/rebrew" fails spuriously from any subdir
+        # and picks up a foreign .venv (FAKE-REBREW) when run elsewhere.
+        venv_rebrew = Path(__file__).resolve().parent.parent / ".venv/bin/rebrew"
         if not venv_rebrew.exists():
             msg = "pinned rebrew not found at .venv/bin/rebrew; run 'make setup' first"
             raise SystemExit(msg)

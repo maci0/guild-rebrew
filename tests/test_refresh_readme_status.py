@@ -14,44 +14,69 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import patch
+
+if TYPE_CHECKING:
+    from _pytest.monkeypatch import MonkeyPatch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import refresh_readme_status as readme  # noqa: E402 - needs the sys.path insert above
 
 
-def test_capture_pins_rebrew_to_checkout_venv() -> None:
+def test_capture_pins_rebrew_to_checkout_venv(tmp_path: Path) -> None:
     # Bare `rebrew` on PATH floats: absent on a clean PATH, foreign version
-    # elsewhere. capture() must rewrite rebrew to .venv/bin/rebrew and
+    # elsewhere. capture() must rewrite rebrew to the checkout's
+    # .venv/bin/rebrew (absolute, anchored to the script -- not cwd:
+    # from a subdir the old cwd-relative path failed spuriously, and
+    # from a dir holding a stray .venv it ran that foreign binary) and
     # leave git on PATH, or published SVGs differ per host.
+    expected = str(ROOT / ".venv" / "bin" / "rebrew")
     with patch.object(readme.subprocess, "check_output", return_value="ok") as mocked:
         assert readme.capture("rebrew", "status", "--json") == "ok"
         args, kwargs = mocked.call_args
-        assert args[0][0] == ".venv/bin/rebrew"
+        assert args[0][0] == expected
         assert args[0][1:] == ("status", "--json")
         env = kwargs["env"]
         assert env["LC_ALL"] == "C"
         assert env["TZ"] == "UTC"
         assert env["PYTHONHASHSEED"] == "0"
         assert env["SOURCE_DATE_EPOCH"] == "0"
+    # Stray .venv in cwd must not win over the checkout's pinned binary.
+    stray = tmp_path / ".venv" / "bin"
+    stray.mkdir(parents=True)
+    (stray / "rebrew").write_text("#!/bin/sh\necho stray\n", encoding="utf-8")
+    with patch.object(readme.subprocess, "check_output", return_value="ok") as mocked:
+        orig = Path.cwd()
+        try:
+            os.chdir(tmp_path)
+            assert readme.capture("rebrew", "--version") == "ok"
+        finally:
+            os.chdir(orig)
+        assert mocked.call_args[0][0][0] == expected
     with patch.object(readme.subprocess, "check_output", return_value="ok") as mocked:
         assert readme.capture("git", "--version") == "ok"
         assert mocked.call_args[0][0][0] == "git"
 
 
-def test_capture_fails_closed_without_pinned_rebrew() -> None:
+def test_capture_fails_closed_without_pinned_rebrew(
+    tmp_path: Path, monkeypatch: MonkeyPatch
+) -> None:
     # No .venv/bin/rebrew must fail naming the remedy, not silently fall
-    # back to whatever rebrew PATH carries. chdir to a dir without .venv.
-    orig = Path.cwd()
-    try:
-        os.chdir(ROOT / "tests")
-        import pytest
+    # back to whatever rebrew PATH carries. Point __file__ at a bare
+    # tmp checkout (no .venv) instead of chdir-ing the whole process:
+    # the old os.chdir mutated shared cwd for every sibling test and
+    # only proved the cwd-relative path missing in tests/, not that
+    # capture fails closed when the *checkout* has no pinned binary.
+    import pytest
 
-        with pytest.raises(SystemExit, match="make setup"):
-            readme.capture("rebrew", "--version")
-    finally:
-        os.chdir(orig)
+    script = tmp_path / "scripts" / "refresh_readme_status.py"
+    script.parent.mkdir(parents=True)
+    script.write_text("", encoding="utf-8")
+    monkeypatch.setattr(readme, "__file__", str(script))
+    with pytest.raises(SystemExit, match="make setup"):
+        readme.capture("rebrew", "--version")
 
 
 def test_variable_placeholder_regex_matches_generated_names_only() -> None:

@@ -843,25 +843,53 @@ def test_documented_setup_is_single_dev_sync() -> None:
     assert "shellcheck" in contrib
 
 
-def test_fmt_c_check_tolerates_spaces_renames_and_deletions() -> None:
+def test_fmt_c_check_tolerates_spaces_renames_and_deletions(tmp_path: Path) -> None:
     # Porcelain `cut -c4-` fed clang-format `old -> new` for renames, a
     # deleted path, and split tokens for names with spaces (`xargs:
     # unmatched double quote`); `-z` + `--diff-filter=d` keeps real
     # paths only. Pin the shape, then run it on a spaced file.
+    # Run in an isolated repo: the real tree's `git diff HEAD` sweeps in
+    # unrelated uncommitted C edits (and concurrent runs collide on one
+    # shared probe path), so a pass/fail here proved nothing about this
+    # recipe alone.
+    import shutil as _shutil
+
+    if _shutil.which("clang-format") is None:
+        import pytest
+
+        pytest.skip("clang-format not available; fmt-c-check unavailable")
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "--diff-filter=d" in makefile
+    assert "git ls-files --others --exclude-standard -z" in makefile
     assert "xargs -0 -r clang-format" in makefile
     assert "cut -c4-" not in makefile
-    probe = ROOT / "src" / "fmt probe.c"
+    _shutil.copy2(ROOT / "Makefile", tmp_path / "Makefile")
+    _shutil.copy2(ROOT / ".clang-format", tmp_path / ".clang-format")
+    (tmp_path / "src").mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True)
+    subprocess.run(
+        ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "init"],
+        cwd=tmp_path,
+        check=True,
+    )
+    probe = tmp_path / "src" / "fmt probe.c"
     probe.write_text("int x;\n", encoding="utf-8")
-    try:
-        result = subprocess.run(
-            ["make", "fmt-c-check"], cwd=ROOT, capture_output=True, text=True, check=False
-        )
-        assert result.returncode == 0, result.stdout + result.stderr
-        assert "fmt probe.c" in result.stdout
-    finally:
-        probe.unlink(missing_ok=True)
+    result = subprocess.run(
+        ["make", "fmt-c-check"], cwd=tmp_path, capture_output=True, text=True, check=False
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "fmt probe.c" in result.stdout
+    # A misformatted file must fail, not silently pass: `int  x;` is a
+    # clang-format violation under this style, so --dry-run --Werror
+    # exits nonzero. A recipe that dropped --Werror (or fed clang-format
+    # no files) would pass here while checking nothing.
+    probe.write_text("int  x;\n", encoding="utf-8")
+    bad = subprocess.run(
+        ["make", "fmt-c-check"], cwd=tmp_path, capture_output=True, text=True, check=False
+    )
+    assert bad.returncode != 0, bad.stdout + bad.stderr
+    assert "fmt probe.c" in bad.stdout + bad.stderr
     clients = (ROOT / "cmake" / "clients.cmake").read_text(encoding="utf-8")
     assert "llvm-ar not found" in clients
     assert "apt-get install llvm" in clients

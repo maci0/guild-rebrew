@@ -84,23 +84,27 @@ def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
     header_text = "\n".join(h.read_text() for h in sorted(headers))
     for index in range(12):
         assert f"f_{0x58 + index * 4:x};" in header_text
-    if Path(CLANG_BIN).is_file():
-        checked = subprocess.run(
-            [
-                CLANG_BIN,
-                "--target=i686-pc-windows-msvc",
-                "-fms-extensions",
-                "-std=c89",
-                "-fsyntax-only",
-                "-I" + str(tmp_path / "src"),
-                str(source),
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=60,
-        )
-        assert checked.returncode == 0, checked.stderr
+    # @requires_clang already gated clang presence; never branch on it
+    # here -- an `if clang:` guard silently drops the syntax check (and
+    # its failure) on a host where clang vanished after collection,
+    # letting an invalid rewrite pass on the text asserts alone.
+    assert Path(CLANG_BIN).is_file(), "clang required by @requires_clang but missing"
+    checked = subprocess.run(
+        [
+            CLANG_BIN,
+            "--target=i686-pc-windows-msvc",
+            "-fms-extensions",
+            "-std=c89",
+            "-fsyntax-only",
+            "-I" + str(tmp_path / "src"),
+            str(source),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert checked.returncode == 0, checked.stderr
     result = subprocess.run(
         [*args, "--apply"], capture_output=True, text=True, check=False, timeout=60
     )
