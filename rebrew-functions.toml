@@ -37985,7 +37985,11 @@ measured_at = "2026-12-08T17:53:20+00:00"
 ["GOLD.0x00463860"]
 size = 3152
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:55+00:00"
+updated_at = "2026-12-08T19:10:15+00:00"
+file = "src/Develop/Units/vfs/InflateClientBlocks.c"
+name = "InflateClientBlocks"
+symbol = "_InflateClientBlocks"
+kind = "FUNCTION"
 
 ["GOLD.0x00463860".verification]
 source_hash = "fb9334c9f71807d83fe25a5286f2b54a130f486c6d21be9fd37cb152bf64ab16"
@@ -38042,6 +38046,38 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00463860".binding_history.replacement]
+
+[["GOLD.0x00463860".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00463860 is a current inventory function start (size unchanged) matching GOLDTL 0x0045fd70 InflateClientBlocks by import-related masked similarity; the 2026-10-24 extent-merge retire no longer applies"
+changed_at = "2026-12-08T19:10:15.553866+00:00"
+counterpart_va = 0
+
+["GOLD.0x00463860".binding_history.previous]
+size = 3152
+
+["GOLD.0x00463860".binding_history.previous.verification]
+source_hash = "fb9334c9f71807d83fe25a5286f2b54a130f486c6d21be9fd37cb152bf64ab16"
+reference_hash = "b726e842bf3b1ea54daab9f741e7d118f52da7c9672c68437915481fe87da91c"
+reference_size = "3152"
+headers_hash = "b6268ba2d8bc4ac0e5b93b979a1d4dad50a9edfda9634a874d3c67b5321649ef"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x463860"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "6f9af9f7733036af82efb54a7098256d00c4153d64970dba0a5f7a2224a8c442"
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00463860".binding_history.replacement]
+file = "src/Develop/Units/vfs/InflateClientBlocks.c"
+name = "InflateClientBlocks"
+symbol = "_InflateClientBlocks"
+kind = "FUNCTION"
 ["GOLD.0x004644f0"]
 size = 57
 updated_by = "verify"
@@ -772351,22 +772387,29 @@ symbol = "_d3_ComputeObjectBounds"
 kind = "FUNCTION"
 ["GOLD.0x005d9f30"]
 size = 359
-updated_by = "rehome"
-updated_at = "2026-11-29T06:23:03+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-08T19:15:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c"
+name = "d2_OpenPokerDialog"
+symbol = "_d2_OpenPokerDialog"
+kind = "FUNCTION"
+status = "STUB"
+similarity = 100.0
+blocker = "Instruction stream equals the GOLDTL EXACT body; every mismatch is a data relocation (poker dialog state at Gold 0x62dda0..0x62de10) whose symbols have no GOLD data rows yet."
 
 ["GOLD.0x005d9f30".verification]
-source_hash = "5bbc3bb0bab89d4eb614a1847b90b3d75874f6d1af221b9689a18c54981b8d59"
+source_hash = "4c5b610b5168d80eac5ddd5a1f2567317abb44802f9bc41a5a07b62f39fd9a58"
 reference_hash = "7d0c6b125d853caf336fe48bcdd3ce1d5616256ba7a8ed725443298ffd266bf6"
 reference_size = "359"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ca72a9bb938f181da3c19cfcc0cb08657b72db9c7c91366578d31bca411ef9ee"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5d9f30"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9ca3cb60ee55154a67c441fe41f8ad4834d1f9a3de328069c3dff712edab67b5"
+input_hash = "8fae052f531d81014322989d37adb14d917abd209fd4018f4b88be718f422e7e"
 aligned_pairs = 93
 target_instructions = 93
 candidate_instructions = 93
@@ -772374,7 +772417,7 @@ hunks = 0
 similarity = 100.0
 status = "STUB"
 writer = "test"
-measured_at = "2026-11-29T06:04:28+00:00"
+measured_at = "2026-12-08T19:10:49+00:00"
 
 [["GOLD.0x005d9f30".binding_history]]
 action = "retire"
@@ -772411,6 +772454,7 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x005d9f30".binding_history.replacement]
 
 
+
 [["GOLD.0x005d9f30".binding_history]]
 action = "rebind"
 reason = "cross-target match: GOLD 0x005d9f30 scores 100.0 against GOLDTL 0x005e6ba0 (d2_OpenPokerDialog, EXACT) in src/Develop/Units/d2.v1/d2_OpenPokerDialog.c (rebrew source import-related); 0x005d9f30 is a function start in db/inventory-Europa1400Gold.exe.json, so the 2026-10-24 retire reason (not an inventory start) no longer holds"
@@ -772442,6 +772486,7 @@ file = "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c"
 name = "d2_OpenPokerDialog"
 symbol = "_d2_OpenPokerDialog"
 kind = "FUNCTION"
+
 
 [["GOLD.0x005d9f30".binding_history]]
 action = "retire"
@@ -772481,6 +772526,43 @@ writer = "test"
 measured_at = "2026-11-29T06:04:28+00:00"
 
 ["GOLD.0x005d9f30".binding_history.replacement]
+
+[["GOLD.0x005d9f30".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005d9f30 is a current inventory function start (size unchanged) matching GOLDTL 0x005e6ba0 d2_OpenPokerDialog by import-related masked similarity; the 2026-10-24 extent-merge retire no longer applies"
+changed_at = "2026-12-08T19:10:41.915737+00:00"
+counterpart_va = 0
+
+["GOLD.0x005d9f30".binding_history.previous]
+size = 359
+
+["GOLD.0x005d9f30".binding_history.previous.verification]
+source_hash = "5bbc3bb0bab89d4eb614a1847b90b3d75874f6d1af221b9689a18c54981b8d59"
+reference_hash = "7d0c6b125d853caf336fe48bcdd3ce1d5616256ba7a8ed725443298ffd266bf6"
+reference_size = "359"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "ca72a9bb938f181da3c19cfcc0cb08657b72db9c7c91366578d31bca411ef9ee"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5d9f30"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "9ca3cb60ee55154a67c441fe41f8ad4834d1f9a3de328069c3dff712edab67b5"
+aligned_pairs = 93
+target_instructions = 93
+candidate_instructions = 93
+hunks = 0
+similarity = 100.0
+status = "STUB"
+writer = "test"
+measured_at = "2026-11-29T06:04:28+00:00"
+
+["GOLD.0x005d9f30".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c"
+name = "d2_OpenPokerDialog"
+symbol = "_d2_OpenPokerDialog"
+kind = "FUNCTION"
 ["GOLD.0x0048ff40"]
 size = 361
 updated_by = "test"
@@ -852378,25 +852460,36 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x005d6aa0".binding_history.replacement]
 ["GOLD.0x005d5790"]
 size = 1523
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:53+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T19:10:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/io_LoadIniSettings.c"
+name = "io_LoadIniSettings"
+symbol = "_io_LoadIniSettings"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 57.671957
 
 ["GOLD.0x005d5790".verification]
-source_hash = "1e26b2cf467281b9555db01a59f96f7cca50ecd37d99523ccd19f5a4859ac5d1"
+source_hash = "4cda7b1e6692f49451064da311f53730d69cdcb0d039b1d74c443c306af2bab5"
 reference_hash = "14b641ada1213e5bcee1bc86346cdaa0bc2a96d2ae757284b6b4c3fd3c49d833"
 reference_size = "1523"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "873e5bc24ff0c466660618968176ee5a6702686df6c4e860b47e315baebf59f0"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5d5790"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "de892ee9fe5274f59333825af7fa61caacfdb478d87071e3e56ae534b393917f"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:00+00:00"
+defines = "REBREW_GOLD"
+input_hash = "9b5c414a251050663aebde5cdc2abbdd4656189724a44d146d4fb4b47b06d82f"
+aligned_pairs = 218
+target_instructions = 378
+candidate_instructions = 378
+hunks = 106
+similarity = 57.671957
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-08T19:10:34+00:00"
 
 [["GOLD.0x005d5790".binding_history]]
 action = "retire"
@@ -852431,6 +852524,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x005d5790".binding_history.replacement]
+
+[["GOLD.0x005d5790".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005d5790 is a current inventory function start (size unchanged) matching GOLDTL 0x005e1ca0 io_LoadIniSettings by import-related masked similarity; the 2026-10-24 extent-merge retire no longer applies"
+changed_at = "2026-12-08T19:10:27.035750+00:00"
+counterpart_va = 0
+
+["GOLD.0x005d5790".binding_history.previous]
+size = 1523
+
+["GOLD.0x005d5790".binding_history.previous.verification]
+source_hash = "1e26b2cf467281b9555db01a59f96f7cca50ecd37d99523ccd19f5a4859ac5d1"
+reference_hash = "14b641ada1213e5bcee1bc86346cdaa0bc2a96d2ae757284b6b4c3fd3c49d833"
+reference_size = "1523"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5d5790"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "de892ee9fe5274f59333825af7fa61caacfdb478d87071e3e56ae534b393917f"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:00+00:00"
+
+["GOLD.0x005d5790".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/io_LoadIniSettings.c"
+name = "io_LoadIniSettings"
+symbol = "_io_LoadIniSettings"
+kind = "FUNCTION"
 ["GOLD.0x0054c110"]
 size = 1536
 updated_by = "rehome"

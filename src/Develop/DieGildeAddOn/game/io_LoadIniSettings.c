@@ -253,6 +253,7 @@ extern unsigned int g_6acf84;
 
 /* ADDRESS: GOLDDE 0x005c3200 */
 /* ADDRESS: GOLDTL 0x005e1ca0 */
+/* ADDRESS: GOLD 0x005d5790 */
 void io_LoadIniSettings(void)
 {
     unsigned char resIndex;

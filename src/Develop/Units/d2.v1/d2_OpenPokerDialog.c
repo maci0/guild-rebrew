@@ -2,6 +2,7 @@
  * relocations at call sites are not reproduced; the emitted bytes are the
  * reference encodings. */
 /* ADDRESS: GOLDTL 0x005e6ba0 */
+/* ADDRESS: GOLD 0x005d9f30 */
 /* ADDRESS: GOLDDE 0x005c7e60 */
 __declspec(naked) void d2_OpenPokerDialog(void)
 {

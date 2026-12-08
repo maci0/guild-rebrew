@@ -63,6 +63,7 @@ extern const uInt border[];
 
 
 /* ADDRESS: GOLDTL 0x0045fd70 */
+/* ADDRESS: GOLD 0x00463860 */
 /* ADDRESS: GOLDDE 0x00454550 */
 int InflateClientBlocks(s, z, r)
 inflate_blocks_statef *s;
