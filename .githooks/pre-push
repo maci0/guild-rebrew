@@ -16,8 +16,15 @@ while read -r local_ref _local_oid _remote_ref _remote_oid; do
 done
 [ "${refresh:-no}" = yes ] || { echo "SKIPPED: pre-push stats refresh -- $branch not in push refs" >&2; exit 0; }
 
-if ! git diff --quiet HEAD -- src db layout references stubs scripts tests CMakeLists.txt cmake 'rebrew-*.toml' 'rebrew-*.d' pyproject.toml uv.lock; then
+set -- src db layout references stubs scripts tests CMakeLists.txt cmake pyproject.toml uv.lock .gitignore .python-version .clang-format .clang-tidy .cmake-format.json .pre-commit-config.yaml .githooks/pre-push Makefile rebrew-project.toml goal.md 'rebrew-*.toml' 'rebrew-*.d/*.toml'
+if ! git diff --quiet HEAD -- "$@"; then
     echo "Commit reconstruction inputs before refreshing push statistics." >&2
+    exit 1
+fi
+untracked=$(git ls-files --others --exclude-standard -- "$@")
+if [ -n "$untracked" ]; then
+    echo "Untracked reconstruction inputs present -- commit them before refreshing push statistics:" >&2
+    echo "$untracked" >&2
     exit 1
 fi
 

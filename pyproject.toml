@@ -146,6 +146,8 @@ line-length = 100
 # Import sorting is ruff's `I` rules above; no separate isort dep/config.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--durations=10"
+addopts = "-ra --durations=10"
+# -ra prints each skip outside the summary count, so a skip whose
+# condition holds in every gate names itself in the run output.
 # Slowest 10 only by default: `--durations=0` listed every test and
 # buried failures under ~500 lines. Pass --durations=0 for the full list.

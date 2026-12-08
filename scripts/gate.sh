@@ -59,7 +59,7 @@ gate_started=${SECONDS:-0}
 s_skipped=0
 step_started=${SECONDS:-0}
 step_done() { echo "[timing] $1: $((SECONDS - step_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
-step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; }
+step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; echo "[timing] skipped $1: $((SECONDS - step_started))s mode=Release-parallel -- $2" >> .scratch/gate-timings.log 2>/dev/null || true; step_started=${SECONDS:-0}; }
 # Log early failures without duplicating the normal total.
 # shellcheck disable=SC2329 -- invoked via the EXIT trap string below, which shellcheck does not see as a call.
 gate_exit() {

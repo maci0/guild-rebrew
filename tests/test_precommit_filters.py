@@ -119,6 +119,11 @@ def test_config_paths_select_gate_configs_hook() -> None:
         "layout/server.dll/rebrew-layout.toml",
         "references/rebrew-libraries.toml",
         "references/vendor/zlib/vendor.toml",
+        "references/vendor/minizip/vendor.toml",
+        "references/vendor/zlib/pristine.sha256",
+        "src/server.dll.def",
+        "src/server.def",
+        "layout/server.dll/import-includes.rsp",
         "db/inventory-server.dll.json",
     ):
         assert "gate-configs" in _selected(path), path

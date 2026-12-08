@@ -561,6 +561,10 @@ def test_gate_runs_gate_configs_check() -> None:
     # Kept timings need a per-run boundary or successive runs' step
     # lines merge into one apparent run.
     assert "[timing] gate run start" in text
+    # A skipped step must leave a timed skip line in the kept log, or a
+    # run that skipped d3dx8/toolchain reads beside a full run with no
+    # mark that its total covered less.
+    assert 'echo "[timing] skipped $1:' in text
 
 
 def test_gate_lib_matches_both_d3dx8_clients() -> None:

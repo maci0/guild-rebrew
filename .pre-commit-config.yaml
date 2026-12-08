@@ -95,7 +95,7 @@ repos:
         name: gate configs parse
         entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
         language: system
-        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/[^/]+\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/vendor\.toml|references/vendor/[^/]+/[^/]+\.patch|references/vendor/[^/]+/pristine\.sha256|db/inventory-[^/]+\.json)$'
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/.*\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/.*\.(toml|patch)|references/vendor/[^/]+/pristine\.sha256|db/inventory-[^/]+\.json)$'
 
     -   id: ty
         name: ty

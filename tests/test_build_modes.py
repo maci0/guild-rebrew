@@ -742,7 +742,7 @@ def test_dev_extras_are_exactly_pinned() -> None:
 
 def test_pytest_keeps_every_duration() -> None:
     text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'addopts = "--durations=10"' in text
+    assert 'addopts = "-ra --durations=10"' in text
 
 
 def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
