@@ -142,14 +142,13 @@ void cm_SendLogAction(int);
 void cm_SendTraceEnd(int);
 void cm_RequestMoveCredits(int, int, char, int);
 void cm_RequestCopyEntityData(int, int, int, int);
-void fcn_00519190(int, ...);
 int io_FormatTextBuffer(char*, int, ...);
 int d2_ShowModalMessageBox(char*, int);
 int gm_CalcBuildingRoundBalance(int, int, void*);
 int d2_CreateRadioGroup(void);
 void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(int, int);
-int fcn_004c53b0(void);
+int ch_StartMovement(int who, int key, int target, char *name, int mode, char *text);
 int gm_CollectBuildingObjectSlots(int, void*);
 int gm_ConvertUnitsToAmount(int, char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -163,9 +162,9 @@ int gm_CheckEntityStock(int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
 int gm_CheckEntityType(void*);
-int fcn_0064d228_b(void);
+int _ftol(void);
 int d3_CloseBookPagerDialog(int);
-int fcn_00532510(void);
+void he_RunInvitation(char *action);
 int d3_EndCameraAndUiMode(void);
 
 #define G(p) (*(int*) (p))

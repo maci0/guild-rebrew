@@ -7,7 +7,7 @@
 typedef struct
 {
 	int i[0x2f4 / 4];
-} fcn_00465eb0_Ent;
+} d2_AddWindowChild_Ent;
 /* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"

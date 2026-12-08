@@ -24,7 +24,7 @@ void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 void CloseVfsStream(void*);
 #include "Develop/Units/Error/error_message.h"
-long __stdcall fcn_006129e7(void*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, int, int,
+long __stdcall D3DXCreateTextureFromFileInMemoryEx(void*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, int, int,
     unsigned long, unsigned long, unsigned long, void*, void*, struct D3DTexture8Com**);
 void m_FreeTracked(void*);
 
@@ -56,7 +56,7 @@ void d3_LoadTextureFromFile(char* name, int format, struct D3DTexture8Com** tex,
 		}
 		CloseVfsStream(f);
 	}
-	fcn_006129e7(d3_Direct3DDevice8, buf, read, width >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), height >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), mips, 0,
+	D3DXCreateTextureFromFileInMemoryEx(d3_Direct3DDevice8, buf, read, width >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), height >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), mips, 0,
 	    format, 1, 0xffffffff, 0xffffffff, 0xff000000, 0, 0, tex);
 	m_FreeTracked(buf);
 }

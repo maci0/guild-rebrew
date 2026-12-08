@@ -7,16 +7,16 @@ typedef struct
 	char state;
 	char pade[6];
 	void* obj;
-} fcn_004bceb0_Entry;
+} plt_UpdatePlantStages_Entry;
 /* SIZE 0x18 */
 
 
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
-void d3_ShowPflanzenMapEntries(fcn_004bceb0_Entry* tab);
+void d3_ShowPflanzenMapEntries(plt_UpdatePlantStages_Entry* tab);
 
 /* ADDRESS: GOLDTL 0x004bceb0 */
 /* ADDRESS: GOLDDE 0x004aad30 */
-void plt_UpdatePlantStages(fcn_004bceb0_Entry* tab)
+void plt_UpdatePlantStages(plt_UpdatePlantStages_Entry* tab)
 {
 	unsigned char* r;
 	int i;

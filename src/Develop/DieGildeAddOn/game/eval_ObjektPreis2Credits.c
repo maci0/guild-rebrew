@@ -83,7 +83,7 @@ float eval_ObjektPreis2Credits(int id, int percentage)
 #pragma optimize("", on)
 #else
 #pragma pack(push, 1)
-typedef struct fcn_0050b980_Rec {
+typedef struct eval_ObjektPreis2Credits_Rec {
     char type;                  /* +0x00 */
     char pad1[0x20];            /* +0x01 */
     unsigned char sub;          /* +0x21 */
@@ -93,7 +93,7 @@ typedef struct fcn_0050b980_Rec {
     unsigned short div;         /* +0x36 */
     int cache;                  /* +0x38 */
     char pad3c[5];
-} fcn_0050b980_Rec;             /* SIZE 0x41 */
+} eval_ObjektPreis2Credits_Rec;             /* SIZE 0x41 */
 #pragma pack(pop)
 
 typedef struct BUILDING_PRICE_ROW {

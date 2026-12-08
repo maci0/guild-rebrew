@@ -37,7 +37,7 @@ int gm_SearchTable67(int);
 void d2_DrawCombatParticipants(char*, int, int);
 int d2_DrawPartyStoreItems(int, int, int);
 char* gm_GetEntityTableEntry(char*);
-void fcn_0050d490(char*);
+short* gm_ResolveParentEntity(short* entity);
 void cm_SendSellObjekt(int, int, int, int, int, int);
 float gm_GetSeasonPrice(int, unsigned char);
 char* gm_NextEntityQueryMatch(void);
@@ -265,7 +265,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				}
 				if (*(int*) (cur + 0xa) == *(unsigned short*) cut_CombatDefenderEntity && rec != 0) {
 					if (cut_CombatActive == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
-						fcn_0050d490(cur);
+						gm_ResolveParentEntity(cur);
 						cm_SendSellObjekt(rec->entity_id.s32, *(int*) (cur + 6), *(unsigned short*) cur,
 							*(int*) (cur + 0xe), gm_ActiveTownIndex, 0);
 					}

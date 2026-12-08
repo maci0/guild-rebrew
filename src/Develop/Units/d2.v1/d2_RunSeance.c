@@ -9,9 +9,9 @@ typedef struct
 	char pada[0x164 - 0xa];
 	unsigned char b164;
 	char pad165[0x21c - 0x165];
-} fcn_0058e220_Ent;
+} d2_RunSeance_Ent;
 
-extern fcn_0058e220_Ent gm_EntitySlotTable[];
+extern d2_RunSeance_Ent gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern volatile unsigned int gm_GameTicks;
 #include "Develop/Units/d2.v1/client_dialog_state.h"

@@ -76,7 +76,6 @@ typedef struct str7 {
 	char b[7];
 } Str7;
 
-extern char* fcn_0064e790(char* s, int c);
 extern int atoi(char* s);
 extern int gm_RandomMod(int n);
 extern int gm_FindHeadIconIndex(char* name);
@@ -184,7 +183,7 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 	p = strstr(command, (char*) 0x6a4618);
 	if (p != 0) {
 		p += 7;
-		e = fcn_0064e790(p, 0x22);
+		e = strchr(p, 0x22);
 		q = (char*) 0x7e1d00;
 		if (e != 0) {
 			while (e > p)
@@ -196,7 +195,7 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 	p = strstr(command, str_BERUF);
 	if (p != 0) {
 		p += 7;
-		e = fcn_0064e790(p, 0x22);
+		e = strchr(p, 0x22);
 		q = (char*) 0x774828;
 		if (e != 0) {
 			while (p < e)
@@ -208,7 +207,7 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 	p = strstr(command, (char*) 0x6a4608);
 	if (p != 0) {
 		p += 4;
-		e = fcn_0064e790(p, 0x22);
+		e = strchr(p, 0x22);
 		q = nt_IniHostName;
 		if (e != 0) {
 			while (p < e)
@@ -223,7 +222,7 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 	p = strstr(command, (char*) 0x6a4600);
 	if (p != 0) {
 		p += 6;
-		e = fcn_0064e790(p, 0x22);
+		e = strchr(p, 0x22);
 		if (e != 0 && p < e) {
 			i = e - p;
 			memcpy(pbuf, p, i);

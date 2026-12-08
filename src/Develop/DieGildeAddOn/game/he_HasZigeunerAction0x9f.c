@@ -1,7 +1,7 @@
 
 
 
-/* fcn_005743b0: return he_StartHandlungSearch(2, 0, 0x9f, 2, *(unsigned short*)a) != 0. */
+/* he_HasZigeunerAction0x9f: return he_StartHandlungSearch(2, 0, 0x9f, 2, *(unsigned short*)a) != 0. */
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"

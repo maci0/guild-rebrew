@@ -42,7 +42,7 @@ SCENE_RESOURCE* d3_LoadTexture(const char* name, unsigned int style,
     unsigned char flags, unsigned char control);
 void d3_ReleaseSceneResource(SCENE_RESOURCE* resource);
 void d3_ReplaceOwnerTexture(char* owner, const char* name);
-void fcn_00460210(char* name, SCENE_RESOURCE* resource);
+void d3_LoadTexturePaletteBmp(const char* name, void* tex);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 
 #endif

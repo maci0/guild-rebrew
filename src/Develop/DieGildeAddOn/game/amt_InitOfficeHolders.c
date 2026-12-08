@@ -10,7 +10,7 @@ int cm_AreQueuedCommandsDone(void);
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char gm_EntitySlotTable[];
 void cm_PollCommandQueue(void);
-void fcn_004c4b00(void);
+void cm_ExecCommand(void);
 char *cm_GetCommandResult(int h);
 int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 void cm_RequestMoveCredits(int, int, int, int);
@@ -144,7 +144,7 @@ int amt_InitOfficeHolders(void)
 		while (cm_AreQueuedCommandsDone() == 0) {
 			cm_FlushCommandQueue();
 			cm_PollCommandQueue();
-			fcn_004c4b00();
+			cm_ExecCommand();
 		}
 		v26[i] = (int) cm_GetCommandResult(k);
 		i++;

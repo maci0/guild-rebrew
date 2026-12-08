@@ -10,7 +10,7 @@ extern signed char d2_CreateSurfFlagBit5;
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
 void d2_GetSurfaceDesc(void* o, void* desc);
-int __stdcall fcn_00610011(void* device, int width, int height, int kind, int state,
+long __stdcall D3DXCreateTexture(void* device, int width, int height, int kind, int state,
     int format, int bypass, int** target);
 
 /* Texture wrapper: copies the source descriptor, derives the surface format,
@@ -126,14 +126,14 @@ int d2_CreateSurface(int* src, int flags)
 	}
 	target = 0;
 	if (flags & 0x10) {
-		fcn_00610011(d3_Direct3DDevice8, rw, rh, 1, 1, format, 0, &target);
+		D3DXCreateTexture(d3_Direct3DDevice8, rw, rh, 1, 1, format, 0, &target);
 	} else if (flags & 0x20) {
 		device = d3_Direct3DDevice8;
 		(*(void (__stdcall**) (void*, int, int, int, int*)) (*(int*) device + 0x6c))(device, rw, rh,
 			format, &tex[9]);
 		goto created;
 	} else {
-		fcn_00610011(d3_Direct3DDevice8, rw, rh, 1, 0, format, 1, &target);
+		D3DXCreateTexture(d3_Direct3DDevice8, rw, rh, 1, 0, format, 1, &target);
 	}
 created:
 	if (target != 0) {

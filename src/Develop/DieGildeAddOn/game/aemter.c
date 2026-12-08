@@ -114,7 +114,7 @@ typedef struct {
 	int d;
 	int e;
 	int f;
-} fcn_004e90d0_E;
+} amt_FindOfficeHolderByType_E;
 
 typedef struct {
 	unsigned char a;
@@ -2229,7 +2229,7 @@ char* amt_FindOfficeHolderByType(int value)
 
 	for (index = 0, cursor = (int) amt_OfficeSlots + 8; cursor < (int) amt_OfficeSlots + 0x3f8; cursor += 0x18, index++) {
 		if (*(unsigned char*) cursor == value) {
-			return gm_LookupEntityRecordById(((fcn_004e90d0_E*) ((int) amt_OfficeSlots + 4))[index].a);
+			return gm_LookupEntityRecordById(((amt_FindOfficeHolderByType_E*) ((int) amt_OfficeSlots + 4))[index].a);
 		}
 	}
 	return 0;

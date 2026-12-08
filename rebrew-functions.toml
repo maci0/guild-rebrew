@@ -2480,7 +2480,9 @@ name = "D3DXSaveSurfaceToFileW@20"
 file = "src/library_d3dx8.h"
 symbol = "_D3DXCreateTexture@32"
 kind = "LIBRARY"
-name = "D3DXCreateTexture@32"
+name = "D3DXCreateTexture"
+updated_by = "rename"
+updated_at = "2026-12-08T07:50:40+00:00"
 
 ["D3DX8.0x00610077"]
 file = "src/library_d3dx8.h"
@@ -2650,7 +2652,9 @@ name = "?CreateTextureFromFileInMemoryEx@@YAJPAUIDirect3DDevice8@@PBXIIIIIKW4_D3
 file = "src/library_d3dx8.h"
 symbol = "_D3DXCreateTextureFromFileInMemoryEx@60"
 kind = "LIBRARY"
-name = "D3DXCreateTextureFromFileInMemoryEx@60"
+name = "D3DXCreateTextureFromFileInMemoryEx"
+updated_by = "rename"
+updated_at = "2026-12-08T07:50:48+00:00"
 
 ["D3DX8.0x00612a27"]
 file = "src/library_d3dx8.h"

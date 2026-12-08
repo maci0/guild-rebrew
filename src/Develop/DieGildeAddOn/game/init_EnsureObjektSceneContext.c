@@ -13,10 +13,6 @@ typedef struct D3_UNIVERSE_VIEW {
 } D3_UNIVERSE_VIEW;
 
 extern char d3_Universes[];
-#ifdef REBREW_GOLD
-#define d3_FindFreeSceneContext d3_FindFreeSceneContext
-#define init_LoadObjektScene fcn_0050d7f0
-#endif
 int d3_FindFreeSceneContext(void);
 void init_LoadObjektScene(int object_type);
 

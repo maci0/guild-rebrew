@@ -188,7 +188,7 @@ extern void d2_RunStammbaumDialog(int, int, int, int);
 extern void tb_SetCallbackPaused(void*, int);
 extern void d2_RunMessageBox(int, int);
 extern void d2_HandleMissionTurnEnd();
-extern void fcn_64d41a();
+extern int sprintf(char* buf, const char* fmt, ...);
 extern void ls_SaveNetworkGame(char*, char*);
 extern void cm_SaveGameAndWait(int, char*);
 
@@ -568,7 +568,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 		} else if (cm_SaveRequestSlot == 0) {
 			memcpy(s, str_AUTOSAVE, 9);
 		} else {
-			fcn_64d41a(s, str_GILDE_SAVEGAME_i, cm_SaveRequestSlot);
+			sprintf(s, str_GILDE_SAVEGAME_i, cm_SaveRequestSlot);
 		}
 		i = 0;
 		do {

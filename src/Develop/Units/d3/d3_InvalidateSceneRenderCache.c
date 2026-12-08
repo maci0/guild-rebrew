@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
 char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
-char fcn_0043b670(char*, void*);
+char d3_InvalidateObjectState(char* a, char b);
 void d3_ResetSkyDomeVertices(char*, char);
 /* ADDRESS: GOLD 0x0043b6e0 */
 void d3_InvalidateSceneRenderCache(unsigned char a)
 {
     d3_VisitSceneObjectsUntilStopped(*(char**) &d3_ActiveScene, 0, 0x1ff,
-        fcn_0043b670, (void*)(unsigned int)a);
+        d3_InvalidateObjectState, (void*)(unsigned int)a);
     if (*(void**)0x633dd4 != 0) {
         d3_ResetSkyDomeVertices(*(void**)0x633dd4, 0);
     }

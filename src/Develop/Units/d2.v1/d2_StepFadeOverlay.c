@@ -15,7 +15,7 @@ typedef struct {
 
 extern int d2_ScreenSurface;
 
-void fcn_0047cec0(void*, void*, void*, short, short, short);
+void d2_SetBlitParams(int a0, int a1, int a2, unsigned short width, unsigned short height, unsigned char mode);
 
 /* ADDRESS: GOLD 0x00476100 */
 void d2_StepFadeOverlay(FadeOverlay* s)
@@ -27,7 +27,7 @@ void d2_StepFadeOverlay(FadeOverlay* s)
 	}
 	s->step += 8;
 	if (s->step <= 0xff) {
-		fcn_0047cec0(
+		d2_SetBlitParams(
 			(short*) *(int*) (d2_ScreenSurface + 0x1c) + s->y * *(int*) 0x14661a0 + s->x,
 			s->src,
 			s->buf0,

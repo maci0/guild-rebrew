@@ -1,9 +1,10 @@
 #include "sonnenstrahlen.h"
 #include "Develop/Units/d3/d3_object.h"
 
-#ifdef REBREW_GOLD
-#define fcn_00445600 d3_FindSceneObjectGold
-#define fcn_00442910 d3_SpawnModelObject
+
+#if defined(REBREW_GOLD)
+char* d3_FindSceneObjectGold(char*, int, char*, char*);
+#define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 
 extern volatile int gm_GameTicks;

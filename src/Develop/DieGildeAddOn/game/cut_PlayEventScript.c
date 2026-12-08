@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
-void fcn_00442830(void*);
+int evt_RunScript(void* script);
 
 /* ADDRESS: GOLDTL 0x004e4470 */
 /* ADDRESS: GOLDDE 0x004d0e60 */
@@ -14,7 +14,7 @@ int cut_PlayEventScript(int a)
 	if (cut_SkipMode == 0) {
 		p = (void*) evt_LoadGfxScript(a);
 		if (p != 0) {
-			fcn_00442830(p);
+			evt_RunScript(p);
 			return p->f_100;
 		}
 	}

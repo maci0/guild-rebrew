@@ -40,7 +40,6 @@ BUILDING_RECORD* gm_FindNextFilteredEntity();
 BUILDING_RECORD* gm_StartFilteredEntitySearch();
 int init_AllocateGebaeudeSceneSlot();
 int io_AppendText(char*, ...);
-int fcn_00522c0();
 int d2_ShowModalMessageBox();
 int main_ExitToFrameHandler();
 int sv_WaitForNetworkSync();

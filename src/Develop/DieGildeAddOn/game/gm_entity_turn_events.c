@@ -3,13 +3,13 @@
 typedef struct {
 	int who;
 	unsigned short op;
-} fcn_004bbbd0_msg;
+} GM_ENTITY_MESSAGE;
 
-typedef int(* fcn_004bbbd0_handler)(fcn_004bbbd0_msg*);
+typedef int(* GM_ENTITY_MESSAGE_HANDLER)(GM_ENTITY_MESSAGE*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern fcn_004bbbd0_handler gm_EntityTurnEventHandlers[];
+extern GM_ENTITY_MESSAGE_HANDLER gm_EntityTurnEventHandlers[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include <string.h>
@@ -23,7 +23,7 @@ void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004bbbd0 */
 /* ADDRESS: GOLDDE 0x004a9b20 */
-int gm_DispatchEntityMessage(fcn_004bbbd0_msg* msg)
+int gm_DispatchEntityMessage(GM_ENTITY_MESSAGE* msg)
 {
 	ENTITY_SLOT* entity;
 

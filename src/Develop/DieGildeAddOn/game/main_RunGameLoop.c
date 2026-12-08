@@ -146,7 +146,7 @@ int gm_ConvertUnitsToAmount(int, int);
 void ls_LoadNetworkGame(void*);
 void ls_StartNetworkGame(void*);
 void* _wfopen(char*, const char*);
-int fcn_0064e30c(void*);
+long ftell(void* stream);
 void* m_alloc(int, const char*);
 void m_FreeTracked(void*);
 void ls_SaveGame(char*, char*, int);
@@ -542,7 +542,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				if (fp != 0) {
 					sprintf(path, str_s_gamedata_saves_autosave_bak, main_GfxPath);
 					fseek(fp, 0, 2);
-					n = fcn_0064e30c(fp);
+					n = ftell(fp);
 					fseek(fp, 0, 0);
 					base = m_alloc(n, str_tmp);
 					c = _wfopen(path, str_wb);

@@ -19,7 +19,7 @@ void cm_SendCopyEntityData(char* msg);
 /* Client dialog record setup: allocates the dialog object (gm_FindPublicTreasury(1)),
  * accepts only type 0xf records on channel 4, clears a 0x3e-dword stack record,
  * fills it with the entity position block (g_7f4c00..g_7f4c0c), the object id
- * and the open flag, then runs the cm_SendLogAction/fcn_004c5150/cm_SendCopyEntityData chain
+ * and the open flag, then runs the cm_SendLogAction/cm_RequestCopyEntityData/cm_SendCopyEntityData chain
  * and returns 0x31. */
 /* ADDRESS: GOLDTL 0x0049dc70 */
 /* ADDRESS: GOLDDE 0x0048c6a0 */

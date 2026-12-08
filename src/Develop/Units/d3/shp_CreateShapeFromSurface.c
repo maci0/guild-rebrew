@@ -16,11 +16,11 @@ typedef struct {
 } Img0047b210;
 /* SIZE 0xe */
 
-Img0047b210* fcn_00479f30(int, int, int, int, int, int, short);
-Img0047b210* fcn_0047a7c0(int, int, int, int, int, int, short);
-Img0047b210* fcn_0047ad30(int, int, int, int, int, int, short);
-Img0047b210* fcn_0047a450(int, int, int, int, int, int, short);
-Img0047b210* fcn_0047ab20(int, int, int, int, int, int, short);
+Img0047b210* shp_GrabBit24(int, int, int, int, int, int, short);
+Img0047b210* shp_EncodeSpriteBlock(int, int, int, int, int, int, short);
+Img0047b210* d2_GrabBit8(int, int, int, int, int, int, short);
+Img0047b210* shp_GrabBit24NoRS(int, int, int, int, int, int, short);
+Img0047b210* shp_GrabBit16(int, int, int, int, int, int, short);
 
 /* ADDRESS: GOLD 0x0047b210 */
 
@@ -33,15 +33,15 @@ Img0047b210* shp_CreateShapeFromSurface(int a1, int a2, int a3, int a4, Surf0047
 	if (alpha) {
 		switch (s->bpp) {
 		case 0x18:
-			r = fcn_00479f30(a1, a2, a3, a4, s->x1c, mode, s->x4);
+			r = shp_GrabBit24(a1, a2, a3, a4, s->x1c, mode, s->x4);
 			kind = 2;
 			break;
 		case 0x10:
-			r = fcn_0047a7c0(a1, a2, a3, a4, s->x1c, mode, s->x4);
+			r = shp_EncodeSpriteBlock(a1, a2, a3, a4, s->x1c, mode, s->x4);
 			kind = 1;
 			break;
 		case 8:
-			r = fcn_0047ad30(a1, a2, a3, a4, s->x1c, mode, s->x4);
+			r = d2_GrabBit8(a1, a2, a3, a4, s->x1c, mode, s->x4);
 			kind = 0;
 			break;
 		default:
@@ -50,11 +50,11 @@ Img0047b210* shp_CreateShapeFromSurface(int a1, int a2, int a3, int a4, Surf0047
 	} else {
 		switch (s->bpp) {
 		case 0x18:
-			r = fcn_0047a450(a1, a2, a3, a4, s->x1c, mode, s->x4);
+			r = shp_GrabBit24NoRS(a1, a2, a3, a4, s->x1c, mode, s->x4);
 			kind = 2;
 			break;
 		case 0x10:
-			r = fcn_0047ab20(a1, a2, a3, a4, s->x1c, mode, s->x4);
+			r = shp_GrabBit16(a1, a2, a3, a4, s->x1c, mode, s->x4);
 			kind = 1;
 			break;
 		default:

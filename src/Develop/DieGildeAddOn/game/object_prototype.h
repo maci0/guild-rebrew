@@ -3,7 +3,7 @@
 
 /*
  * Shared record view intended for GoldTL, Gold and server contexts. It can
- * replace fcn_0050b980_Rec in GOLDTL.eval_ObjektPreis2Credits.c and other
+ * replace eval_ObjektPreis2Credits_Rec in GOLDTL.eval_ObjektPreis2Credits.c and other
  * compatible partial views after migrating their callers.
  *
  * The name begins at +0x01; its original extent and termination are not
@@ -15,7 +15,7 @@
  *   or int lpObjektePROT declaration can include the default header.
  *   Select a char * declaration only after reviewing that compilation context;
  *   the server and client symbols do not imply shared storage or contents.
- * - Existing fcn_0050b980_Rec callers use type, sub, cap, weight, child,
+ * - Existing eval_ObjektPreis2Credits_Rec callers use type, sub, cap, weight, child,
  *   div and cache. Migrate them respectively to kind, subtype, value_022,
  *   ingredient_amounts, ingredient_ids, value_036 and price_cache; this type
  *   does not silently rename the old members.

@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* ADDRESS: GOLD 0x0041e720 */
-/* fcn_0041e720: if(arg) *(void**)0x146356c = arg->vtable[2](arg). */
+/* dd_ReleaseSurface: if(arg) *(void**)0x146356c = arg->vtable[2](arg). */
 
 void dd_ReleaseSurface(void* a)
 {

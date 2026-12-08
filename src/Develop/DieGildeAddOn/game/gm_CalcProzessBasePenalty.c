@@ -1,7 +1,7 @@
 extern float flt_1_0;
 extern float flt_0_5;
 
-double fcn_0064fbd8(double);
+double floor(double);
 int gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(int, int);
 
@@ -25,7 +25,7 @@ int gm_CalcProzessBasePenalty(Action *action)
 
     n = (int)(action->amount - flt_1_0);
     f = action->amount;
-    frac = f - fcn_0064fbd8(f);
+    frac = f - floor(f);
     v = gm_LookupEntityRecordById(action->entity_id);
     if (frac >= flt_0_5) {
         n++;

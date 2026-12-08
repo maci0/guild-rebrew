@@ -11,7 +11,7 @@
  *   not be inferred from the identical extent.
  *
  * The proposed view can replace local views after individual caller review,
- * including Ent21c in GOLDTL.gm_IsEntityOrphaned.c, fcn_004ff210_Ent in
+ * including Ent21c in GOLDTL.gm_IsEntityOrphaned.c, gm_ApplyEntityHealthDelta_Ent in
  * GOLDTL.gm_ApplyEntityHealthDelta.c, and struct house in GOLDTL.he_ApplyZigeunerBetrothal.c.
  * Both types are declarations, not new storage. This scratch text does not
  * establish that arbitrary casts between the views are safe or byte-identical.

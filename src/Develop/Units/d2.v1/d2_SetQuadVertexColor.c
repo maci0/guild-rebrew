@@ -6,13 +6,13 @@ typedef struct {
 	unsigned int color;
 	float u;
 	float v;
-} fcn_0047b9a0_vertex;
+} d2_SetQuadVertexColor_vertex;
 /* SIZE 0x1c */
 
 
 /* ADDRESS: GOLDTL 0x0047b9a0 */
 /* ADDRESS: GOLDDE 0x0046a990 */
-void d2_SetQuadVertexColor(fcn_0047b9a0_vertex* v, unsigned char r, unsigned char g, unsigned char b)
+void d2_SetQuadVertexColor(d2_SetQuadVertexColor_vertex* v, unsigned char r, unsigned char g, unsigned char b)
 {
 	int i;
 

@@ -1,5 +1,5 @@
 
-/* fcn_005a6ca0 -- io_FormatTextBuffer(b, 0x61166c, a). */
+/* d2_AppendFormattedText61166c -- io_FormatTextBuffer(b, 0x61166c, a). */
 
 int io_FormatTextBuffer(int, int, int);
 

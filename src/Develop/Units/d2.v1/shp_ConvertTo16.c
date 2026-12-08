@@ -1,9 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-#ifdef REBREW_GOLD
-#define fcn_00479330 fcn_0047c0d0
-#define fcn_00479110 fcn_0047beb0
-#endif
 
 
 /* ADDRESS: GOLDTL 0x00479620 */

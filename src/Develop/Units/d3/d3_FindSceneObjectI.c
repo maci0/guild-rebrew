@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_VisitSceneObjectsUntilStopped(int, char*, int, void*, void*);
-int fcn_00449710(char*, char**);
+int d3_MatchSceneObjectCallback(char*, char**);
 
 char* d3_FindSceneObjectI(char* o, int flags, char* ptr, char* name)
 {
@@ -20,7 +20,7 @@ char* d3_FindSceneObjectI(char* o, int flags, char* ptr, char* name)
 		saved = *(int*) (o + 0x1f0);
 		*(int*) (o + 0x1f0) = 0;
 	}
-	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, o, flags | 0x200, fcn_00449710, st);
+	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, o, flags | 0x200, d3_MatchSceneObjectCallback, st);
 	if (o != 0) {
 		*(int*) (o + 0x1f0) = saved;
 	}

@@ -67,7 +67,7 @@ void ahm_ReloadAlchemyPrototypes(int);
 void d2_FreeWindowSlot(int);
 unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 void evt_InitScriptEngine(void);
-void fcn_0042b700(void);
+int evt_GetLoadAndRunGfxScriptFunc(void);
 void main_DrainWindowMessages(void);
 
 /* ADDRESS: GOLD 0x005321c0 */
@@ -178,7 +178,7 @@ int main_OpenEngine(void)
 	evt_RegisterSceneCommands();
 	ch_RegisterScriptCommands();
 	evt_RegisterSoundCommands();
-	d3e_EventHandlerResolver = (int) fcn_0042b700;
+	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
 	d3_AnimCacheBudget = 0x400000;
 	gm_ApplyGameSettings();
 	main_DrainWindowMessages();

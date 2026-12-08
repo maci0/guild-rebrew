@@ -1,5 +1,5 @@
 extern char str_empty[];
-/* fcn_0057f3b0 -- on the first pass, tag the filtered entry. */
+/* d2_FocusTutorialBuilding0x0a -- on the first pass, tag the filtered entry. */
 
 void* gm_StartFilteredEntitySearch(int, int, int);
 void d2_EnterBuildingObjekt(void*, int, int);

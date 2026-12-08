@@ -5,13 +5,13 @@
 typedef char GUI_GROESSE_PRUEFUNG[sizeof(GuiEnt) == 0x2ec ? 1 : -1];
 typedef char GUI_BREITE_PRUEFUNG[offsetof(GuiEnt, w) == 0x14 ? 1 : -1];
 
-void fcn_0046c1c0(int element);
+void d2_CenterElement(int element);
 
 /* ADDRESS: GOLD 0x0046c250 */
 void d2_SetElementWidth(int element, int breite)
 {
 	d2_Controls[element].w = breite;
-	fcn_0046c1c0(element);
+	d2_CenterElement(element);
 }
 #else
 /* ADDRESS: GOLDTL 0x01015ea0 */
