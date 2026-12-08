@@ -628138,14 +628138,15 @@ kind = "FUNCTION"
 size = 4632
 note = "Goal72 inferred role: Combat scene task/actor command progression. Counterpart GOLD.0x004d76a0 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "gm_UpdateTaskProgress"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-08T09:04:44+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
 symbol = "_gm_UpdateTaskProgress"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Docs map TL 0x4d8d00 with Gold 0x4d76a0 as combat task progression and claim no provider. Stored SIZE 4632. Prologue allocates 0x138, loads global 0x67a370+0xb0, and branches on global 0x772ea4. GOLDTL.fcn_004d9f20 calls it as void(Slot*), while this file is int(void) return 0. Signature and body are unwritten."
+blocker = "SIZE_MISMATCH 4608 vs 4632 (-24): prologue scheduling. Target: push ebx/ebp, xor edx,edx (i), push esi/edi, spill edx to [esp+0x68]/[esp+0x6c], ecx=base to [esp+0x1c]. Candidate: xor ebx,ebx first, pushes interleaved differently, spills at [esp+0x70]/[esp+0x18]. base-first and i-init-hoist variants unchanged (1428 structural). Verified 2026-12-08 rebrew test --source-targets: still SIZE_MISMATCH obj 4608 vs 4632, 351 matched. File header already documents ent34 tail-sharing divergence; prologue is separate residual."
 similarity = 55.735446090251465
+blocker_delta = 24
 
 ["GOLDTL.0x004d8d00".verification]
 source_hash = "450113d75a60055d41d4abd4208b9f156362d171ba7218e42fff0a144b0836f3"
@@ -691495,11 +691496,12 @@ file = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
 symbol = "_d3_BlendMeshVertices"
 name = "d3_BlendMeshVertices"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-08T09:04:35+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE_MISMATCH 4141 vs 4127 (+14): prologue wall. Target pushes ebx/ebp/esi/edi, loads entity from arg slot into edi, calls d3_SelectBaseMorphSlot, stores eax to [esp+0x68] before add esp,4, then loads layout via edi+0x318. Candidate hoists ebx=arg, interleaves layout load before call cleanup. Statement reorders (layout-first, ent temp) and match climb unchanged (310 matched bytes, verified 2026-12-08 rebrew test --source-targets: still SIZE_MISMATCH 310/4141 GOLDTL). Residual is MSVC6 prologue scheduling; body beyond prologue matches in shape."
 similarity = 31.428571428571427
+blocker_delta = 14
 
 ["GOLDTL.0x00435910".verification]
 source_hash = "e8a842cfdfae2fa03b4bc30f74976abcc2f2bc291faa4b82df2cc60d636f1a58"
