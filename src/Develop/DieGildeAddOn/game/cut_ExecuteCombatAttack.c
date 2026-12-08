@@ -21,6 +21,7 @@ typedef struct {
 
 extern int d3_ActiveScene;
 extern char* cut_ActiveBattleContext;
+extern char cut_ParticipantSlots[];
 extern int cut_ActivePlayerEntity;
 extern int cut_CombatActive;
 extern float flt_1_25;
@@ -41,11 +42,8 @@ int cut_RandMod(int);
 int gm_HasActiveSpecialObject(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c56b0: addresses read from its body (D18) */
-#define ADDR_9B0E20 0x128888b
 #elif defined(REBREW_GOLD)
-#define ADDR_9B0E20 0x92cae0
 #else
-#define ADDR_9B0E20 0x9b0e20
 #endif
 /* ADDRESS: GOLDTL 0x004d89c0 */
 /* ADDRESS: GOLDDE 0x004c56b0 */
@@ -114,8 +112,8 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && p->f_58 == 0) {
 		v9 = 0;
 		for (i = 0; i < *(unsigned char*) (cut_ActiveBattleContext + 0x30); i++) {
-			if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) != -1 && ctx != ADDR_9B0E20 + i * 0x35c) {
-				v9 = ADDR_9B0E20 + i * 0x35c;
+			if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) != -1 && ctx != (int) cut_ParticipantSlots + i * 0x35c) {
+				v9 = (int) cut_ParticipantSlots + i * 0x35c;
 				break;
 			}
 		}

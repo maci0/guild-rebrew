@@ -25,6 +25,7 @@ extern char str_forms[7];
 extern char str_gilde_add_on_s_gfx[20];
 extern char str_objects[9];
 extern char str_textures[10];
+extern char str_project_game[15];
 extern int main_ScreenWidth;
 extern int main_ScreenHeight;
 extern HWND main_GameWindow;
@@ -58,11 +59,6 @@ typedef struct D3_WINDOW_GFX_CONFIG {
 
 /* Creates the game window and the D3D8.1 device: work-area sizing, window
  * style round-trip, render-state defaults and the gfx file list. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x520050: addresses read from its body (D18) */
-#define ADDR_6A3550 0x64d920
-#else
-#define ADDR_6A3550 0x6a3550
-#endif
 /* ADDRESS: GOLDTL 0x00538850 */
 /* ADDRESS: GOLDDE 0x00520050 */
 int main_CreateGameWindowAndDevice(int topmost)
@@ -186,7 +182,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	d3_ApplyGraphicsOptions();
 	sprintf(text, str_gilde_add_on_s_gfx, main_IniLanguage);
 	if (!d2_Open((HWND) main_GameWindow, main_ScreenWidth, main_ScreenHeight,
-			(char*) ADDR_6A3550, text))
+			str_project_game, text))
 		return 0;
 	d2_MainHwnd = (int) main_GameWindow;
 	d2_MouseRightBoundary = d2_ViewportWidth - 8;

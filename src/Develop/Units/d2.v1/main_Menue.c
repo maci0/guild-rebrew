@@ -14,6 +14,7 @@ extern int g_14ac4a0;
 extern int d2_DialogCloseRequested;
 extern int main_QuitRequested;
 extern char str_scenes_spielerauswahl_ed3[27];
+extern char main_GfxPath[260];
 extern char str_main_Menue_Could_not_load_3D_scene[38];
 extern char str_MENU_MAIN_MENU[15];
 extern char str_Create_Save_with_INI[21];
@@ -78,7 +79,6 @@ void msx_StopTrack(int, int);
 #define ADDR_14AC4B4 0x1451414
 #define ADDR_14AC4B8 0x1451418
 #define ADDR_774814  0x71d934
-#define ADDR_6A3448  0x64d818
 #else
 #define ADDR_14AC4AC 0x14ac4ac
 #define ADDR_14AC490 0x14ac490
@@ -87,7 +87,6 @@ void msx_StopTrack(int, int);
 #define ADDR_14AC4B4 0x14ac4b4
 #define ADDR_14AC4B8 0x14ac4b8
 #define ADDR_774814  0x774814
-#define ADDR_6A3448  0x6a3448
 #endif
 /* ADDRESS: GOLDTL 0x0053a400 */
 /* ADDRESS: GOLDDE 0x00521c00 */
@@ -234,7 +233,7 @@ label_53a8e3:
 			} else if (d2_CurrentElementId == b[2]) {
 				d2_SetSlotVisibility(v5, 0);
 				if (d2_OpenFileSelector(0x24087, 1, str_Z_Load_INI, main_CitiesDataPath, str_INI, v7)) {
-					sprintf(v8, str_s_s_2, (char *)ADDR_6A3448, v7);
+					sprintf(v8, str_s_s_2, main_GfxPath, v7);
 					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, profileValue[0], 0x60, v8);
 					main_LoadCitySelectionScene(profileValue[0], 0);
 				}
@@ -242,7 +241,7 @@ label_53a8e3:
 			} else if (d2_CurrentElementId == b[5]) {
 				d2_SetSlotVisibility(v5, 0);
 				if (d2_OpenFileSelector(0x24087, 1, str_Z_Load_INI, main_CitiesDataPath, str_INI, v10)) {
-					sprintf(v11, str_s_s_2, (char *)ADDR_6A3448, v10);
+					sprintf(v11, str_s_s_2, main_GfxPath, v10);
 					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, profileValue[1], 0x60, v11);
 					main_LoadCitySelectionScene(profileValue[1], 1);
 				}

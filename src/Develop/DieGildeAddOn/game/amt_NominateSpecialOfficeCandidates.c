@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_entity_base[];
+extern const int amt_SpecialOfficeFlagMasks[3];
 
 typedef struct OfficeCandidateHit {
 	ENTITY_RECORD* p;
@@ -17,17 +18,14 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 #define ADDR_664E18 0x5edb80
 #define ADDR_664E0C 0x5edb74
 #define ADDR_664E24 0x5edb8c
-#define ADDR_664E34 0x5edb9c
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b620: addresses read from its body (D18) */
 #define ADDR_664E18 0x617d08
 #define ADDR_664E0C 0x617cfc
 #define ADDR_664E24 0x617d14
-#define ADDR_664E34 0x617d24
 #else
 #define ADDR_664E18 0x664e18
 #define ADDR_664E0C 0x664e0c
 #define ADDR_664E24 0x664e24
-#define ADDR_664E34 0x664e34
 #endif
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear
@@ -68,7 +66,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 	v4 = *(int*) (idx * 4 + ADDR_664E0C);
 	excludedMask = *(int*) (idx * 4 + ADDR_664E24);
 	idx--;
-	v6 = *(int*) (idx * 4 + ADDR_664E34);
+	v6 = amt_SpecialOfficeFlagMasks[idx];
 	amt_SendSpecialOfficeSlot(idx);
 	obj = amt_GetOfficeOverlord(v4);
 	if (obj == 0) {

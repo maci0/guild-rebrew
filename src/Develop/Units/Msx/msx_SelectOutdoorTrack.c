@@ -1,4 +1,6 @@
-extern char g_688128[];
+#include "Develop/Units/Msx/id_group.h"
+/* Interior view: GOLDTL msx_LocationTrackGroups+0x10 (name field). */
+#define g_688128 msx_LocationTrackGroups[0].name
 extern char gm_GameTime[];
 extern char msx_OutdoorTrackLogBuf[];
 #include <string.h>

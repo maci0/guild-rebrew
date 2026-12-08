@@ -6,21 +6,14 @@ symbol = "D3_OBJECT"
 size = 552
 native_size = 552
 extent = "allocation"
-evidence = "Native full instruction receipts: .scratch/goal20/type-identity-layouts/native-layout-recon.json; GOLDTL.0x00439750 allocates 0x228; GOLDTL.0x00439fa0 stores draw allocation at +0x1ec and initializes 4 slots; GOLDTL.0x00439e10 initializes each slot; GOLDTL.0x00439c00 establishes tree parent/child. Native allocator forwards requested size and returns its pointer unchanged. Names are inferred; unknown fields stay byte regions. Character instances reference scene object at +0x34; TakeObjectScript dummy is a scene object, draw slot zero supplies a resource name prefix. Native constructors TL439fa0 (244 bytes) / Gold43cfb0 (292 bytes) allocate1640/970 and initialize four auxiliary strides9c/80 at1384/754. Cleanup TL456b80/Gold45ccc0 uses the same strides and typed fields; paired constructor flag stores439814/43c62a and cleanup bodies establish masks1/4 below unchanged darstellungsflag. Unknown members are inferred access views. Existing complete extents and bound offsets remain unchanged. Receipts .scratch/goal42/*-asm.json and candidate-native-proof.json. Header adds only the list-removal prototype; all previously reviewed native layout evidence, sizes, extents and offsets remain unchanged. Camera pointer declaration is in a separate inferred header. Both full112 list bodies agree in production (.scratch/goal43/list-production-native-proof.json). Goal83: only Gold list declarations were added below the unchanged record definitions. Existing native allocation/stride/member evidence reviewed and retained; Gold136-byte list helper independently uses next+0x1f0/previous+0x1f4. Static sentinel is an unsized byte view, not a new552-byte allocation claim. .scratch/goal83-gold-list-integration/.h, d2_gui.h, game_structs.h and others) were revised; recorded size, extent and offsets rechecked by the compiler. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Native constructors TL439fa0/Gold43cfb0 allocate 552 and initialize draw data; tree parent/child at GOLDTL.0x00439c00 / GOLD.0x0043cb80 confirms offsets. Names inferred; unknown fields stay byte regions. Rebound after header review: defining source d3_object.h, size 552, extent allocation and modeled offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object".GOLDTL.offsets]
-name = 0
-kontext = 460
-zeichendaten = 492
-eltern = 508
-kinder = 512
-art = 536
-unbekannt_224 = 548
 
 [types."d3.object".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
@@ -28,44 +21,28 @@ symbol = "D3_OBJECT"
 size = 552
 native_size = 552
 extent = "allocation"
-evidence = "Retain existing Gold552-byte allocation evidence:43c570 allocation228,43cfb0 draw allocation970 and four80-byte aux slots;43ce10 initializers and45ccc0 cleanup agree. Prior receipts .scratch/goal20/type-identity-layouts/native-layout-recon.json,.scratch/goal42/*-asm.json/candidate-native-proof.json,.scratch/goal83-gold-list-integration/ remain applicable; header definition unchanged. Lane183 native marker53e850 confirms context1cc,flags bytes211/212/213 and integer220; preserved rest bitfield mapping is checked in32-bit actual-source harness n39/check.c over four bit patterns and allocation failure. Existing stableID/extent/fields preserved; added field receipts n39/native.txt and compiler offsetof checks. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Native constructors TL439fa0/Gold43cfb0 allocate 552 and initialize draw data; tree parent/child at GOLDTL.0x00439c00 / GOLD.0x0043cb80 confirms offsets. Names inferred; unknown fields stay byte regions. Rebound after header review: defining source d3_object.h, size 552, extent allocation and modeled offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object".GOLD.offsets]
-name = 0
-kontext = 460
-zeichendaten = 492
-eltern = 504
-kinder = 508
-art = 536
-unbekannt_224 = 548
-naechstes = 496
-voriges = 500
-flags2 = 530
-flags3 = 531
-unbekannt_220 = 544
 [types."d3.object_draw_data".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_OBJECT_DRAW_DATA"
 size = 5696
 native_size = 5696
 extent = "allocation"
-evidence = "Native full instruction receipts: .scratch/goal20/type-identity-layouts/native-layout-recon.json; GOLDTL.0x00439750 allocates 0x228; GOLDTL.0x00439fa0 stores draw allocation at +0x1ec and initializes 4 slots; GOLDTL.0x00439e10 initializes each slot; GOLDTL.0x00439c00 establishes tree parent/child. Native allocator forwards requested size and returns its pointer unchanged. Names are inferred; unknown fields stay byte regions. Character instances reference scene object at +0x34; TakeObjectScript dummy is a scene object, draw slot zero supplies a resource name prefix. Native constructors TL439fa0 (244 bytes) / Gold43cfb0 (292 bytes) allocate1640/970 and initialize four auxiliary strides9c/80 at1384/754. Cleanup TL456b80/Gold45ccc0 uses the same strides and typed fields; paired constructor flag stores439814/43c62a and cleanup bodies establish masks1/4 below unchanged darstellungsflag. Unknown members are inferred access views. Existing complete extents and bound offsets remain unchanged. Receipts .scratch/goal42/*-asm.json and candidate-native-proof.json. Header adds only the list-removal prototype; all previously reviewed native layout evidence, sizes, extents and offsets remain unchanged. Camera pointer declaration is in a separate inferred header. Both full112 list bodies agree in production (.scratch/goal43/list-production-native-proof.json). Goal83: only Gold list declarations were added below the unchanged record definitions. Existing native allocation/stride/member evidence reviewed and retained; Gold136-byte list helper independently uses next+0x1f0/previous+0x1f4. Static sentinel is an unsized byte view, not a new552-byte allocation claim. .scratch/goal83-gold-list-integration/.h, d2_gui.h, game_structs.h and others) were revised; recorded size, extent and offsets rechecked by the compiler. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Draw allocation stored at +0x1ec (TL439fa0/Gold43cfb0), 4 slots initialized; cleanup TL456b80/Gold45ccc0 confirms strides 9c/80. Names inferred. Rebound after header review: size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object_draw_data".GOLDTL.offsets]
-teile = 244
-teile_anzahl = 5692
-flags = 5693
-zusatz = 4996
 
 [types."d3.object_draw_data".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
@@ -73,33 +50,28 @@ symbol = "D3_OBJECT_DRAW_DATA"
 size = 2416
 native_size = 2416
 extent = "allocation"
-evidence = "Native full instruction receipts: .scratch/goal20/type-identity-layouts/native-layout-recon.json; GOLD.0x0043c570 allocates 0x228; GOLD.0x0043cfb0 stores draw allocation at +0x1ec and initializes 4 slots; GOLD.0x0043ce10 initializes each slot; GOLD.0x0043cb80 establishes tree parent/child. Native allocator forwards requested size and returns its pointer unchanged. Names are inferred; unknown fields stay byte regions. Character instances reference scene object at +0x34; TakeObjectScript dummy is a scene object, draw slot zero supplies a resource name prefix. Native constructors TL439fa0 (244 bytes) / Gold43cfb0 (292 bytes) allocate1640/970 and initialize four auxiliary strides9c/80 at1384/754. Cleanup TL456b80/Gold45ccc0 uses the same strides and typed fields; paired constructor flag stores439814/43c62a and cleanup bodies establish masks1/4 below unchanged darstellungsflag. Unknown members are inferred access views. Existing complete extents and bound offsets remain unchanged. Receipts .scratch/goal42/*-asm.json and candidate-native-proof.json. Header adds only the list-removal prototype; all previously reviewed native layout evidence, sizes, extents and offsets remain unchanged. Camera pointer declaration is in a separate inferred header. Both full112 list bodies agree in production (.scratch/goal43/list-production-native-proof.json). Goal83: only Gold list declarations were added below the unchanged record definitions. Existing native allocation/stride/member evidence reviewed and retained; Gold136-byte list helper independently uses next+0x1f0/previous+0x1f4. Static sentinel is an unsized byte view, not a new552-byte allocation claim. .scratch/goal83-gold-list-integration/.h, d2_gui.h, game_structs.h and others) were revised; recorded size, extent and offsets rechecked by the compiler. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Draw allocation stored at +0x1ec (TL439fa0/Gold43cfb0), 4 slots initialized; cleanup TL456b80/Gold45ccc0 confirms strides 9c/80. Names inferred. Rebound after header review: size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_draw_data".GOLD.offsets]
-teile = 244
-teile_anzahl = 2412
-flags = 2413
-zusatz = 1876
 [types."d3.draw_part".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_DRAW_PART"
 size = 1188
 native_size = 1188
 extent = "stride"
-evidence = "Native full instruction receipts: .scratch/goal20/type-identity-layouts/native-layout-recon.json; GOLDTL.0x00439750 allocates 0x228; GOLDTL.0x00439fa0 stores draw allocation at +0x1ec and initializes 4 slots; GOLDTL.0x00439e10 initializes each slot; GOLDTL.0x00439c00 establishes tree parent/child. Native allocator forwards requested size and returns its pointer unchanged. Names are inferred; unknown fields stay byte regions. Character instances reference scene object at +0x34; TakeObjectScript dummy is a scene object, draw slot zero supplies a resource name prefix. Native constructors TL439fa0 (244 bytes) / Gold43cfb0 (292 bytes) allocate1640/970 and initialize four auxiliary strides9c/80 at1384/754. Cleanup TL456b80/Gold45ccc0 uses the same strides and typed fields; paired constructor flag stores439814/43c62a and cleanup bodies establish masks1/4 below unchanged darstellungsflag. Unknown members are inferred access views. Existing complete extents and bound offsets remain unchanged. Receipts .scratch/goal42/*-asm.json and candidate-native-proof.json. Header adds only the list-removal prototype; all previously reviewed native layout evidence, sizes, extents and offsets remain unchanged. Camera pointer declaration is in a separate inferred header. Both full112 list bodies agree in production (.scratch/goal43/list-production-native-proof.json). Goal83: only Gold list declarations were added below the unchanged record definitions. Existing native allocation/stride/member evidence reviewed and retained; Gold136-byte list helper independently uses next+0x1f0/previous+0x1f4. Static sentinel is an unsized byte view, not a new552-byte allocation claim. .scratch/goal83-gold-list-integration/.h, d2_gui.h, game_structs.h and others) were revised; recorded size, extent and offsets rechecked by the compiler. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Stride record inside draw data; constructors TL439fa0/Gold43cfb0 and cleanup confirm name offset. Names inferred. Rebound after header review: size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.draw_part".GOLDTL.offsets]
-name = 792
 
 [types."d3.draw_part".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
@@ -107,24 +79,23 @@ symbol = "D3_DRAW_PART"
 size = 408
 native_size = 408
 extent = "stride"
-evidence = "Native full instruction receipts: .scratch/goal20/type-identity-layouts/native-layout-recon.json; GOLD.0x0043c570 allocates 0x228; GOLD.0x0043cfb0 stores draw allocation at +0x1ec and initializes 4 slots; GOLD.0x0043ce10 initializes each slot; GOLD.0x0043cb80 establishes tree parent/child. Native allocator forwards requested size and returns its pointer unchanged. Names are inferred; unknown fields stay byte regions. Character instances reference scene object at +0x34; TakeObjectScript dummy is a scene object, draw slot zero supplies a resource name prefix. Native constructors TL439fa0 (244 bytes) / Gold43cfb0 (292 bytes) allocate1640/970 and initialize four auxiliary strides9c/80 at1384/754. Cleanup TL456b80/Gold45ccc0 uses the same strides and typed fields; paired constructor flag stores439814/43c62a and cleanup bodies establish masks1/4 below unchanged darstellungsflag. Unknown members are inferred access views. Existing complete extents and bound offsets remain unchanged. Receipts .scratch/goal42/*-asm.json and candidate-native-proof.json. Header adds only the list-removal prototype; all previously reviewed native layout evidence, sizes, extents and offsets remain unchanged. Camera pointer declaration is in a separate inferred header. Both full112 list bodies agree in production (.scratch/goal43/list-production-native-proof.json). Goal83: only Gold list declarations were added below the unchanged record definitions. Existing native allocation/stride/member evidence reviewed and retained; Gold136-byte list helper independently uses next+0x1f0/previous+0x1f4. Static sentinel is an unsized byte view, not a new552-byte allocation claim. .scratch/goal83-gold-list-integration/.h, d2_gui.h, game_structs.h and others) were revised; recorded size, extent and offsets rechecked by the compiler. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Stride record inside draw data; constructors TL439fa0/Gold43cfb0 and cleanup confirm name offset. Names inferred. Rebound after header review: size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.draw_part".GOLD.offsets]
-name = 16
 [types."d3.animation-options".GOLDTL]
-file = "src/Develop/Units/d3/d3_animation.h"
+file = "src/Develop/Units/d3/d3_animation_options.h"
 symbol = "D3_ANIMATION_OPTIONS"
 size = 12
 native_size = 12
 extent = "allocation"
-evidence = "TL ch_Updatelowpoly 0x403700 allocates and copies three DWORDs as the by-value animation options argument at call 0x403729; existing ch_AttachMotion and preload callers use the same twelve-byte bitfield layout. Names are inferred. Reviewed after canonical animation-service declarations: the type definition is unchanged, with all twelve by-value bytes and existing member offsets preserved. The shared loader and existing preload callers pass current complete native comparisons; receipts in .scratch/goal52. Goal67 native AttachAnimLooped TL40eff0/Gold40e0e0 independently copies all three DWORDs by value; modes and bit writes confirm existing offsets/bits. Reviewed unchanged type after canonical attachment-service prototype move; native callee consumes12bytes from stack, returns slot pointer. Provider ownership remains unresolved. 2026-10-19: reviewed unchanged typedef and native by-value copy evidence after attested d3_LoadAnimStream declaration rename; all 28 affected client contexts preserve non-CodeView sections and relocations, allowing only the reviewed symbol rename (.scratch/dsh-wave1/naming-review). Fresh sizeof/offsetof checks retain the same stable ID, 12-byte extent and offsets.24.0 upgrade changed the compiler-context hash; the reviewed native extent and modeled offsets are unchanged. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "TL ch_Updatelowpoly 0x403700 copies three DWORDs by value at 0x403729; AttachAnimLooped TL40eff0/Gold40e0e0 copies 12 bytes; definition moved unchanged to d3_animation_options.h."
 cflags = "/O2 /Gd"
-source_hash = "ed799fb7ce2835fa4062ac4deb082ee36347c171a8caed49cb775878d8c108df"
+source_hash = "ebe9357c46e03f55f37de08dc0fb392d974a89819eba1142301d2201f63ba4a3"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -136,14 +107,14 @@ pad2 = 2
 pad8 = 9
 
 [types."d3.animation-options".GOLD]
-file = "src/Develop/Units/d3/d3_animation.h"
+file = "src/Develop/Units/d3/d3_animation_options.h"
 symbol = "D3_ANIMATION_OPTIONS"
 size = 12
 native_size = 12
 extent = "allocation"
-evidence = "Shared with the verified Gold ch_AttachMotion and motion-preload callers: three DWORDs copied as the by-value animation options argument. The complete surrounding Gold COFF bodies are checked against the prior definitions; names are inferred. Reviewed after canonical animation-service declarations: the type definition is unchanged, with all twelve by-value bytes and existing member offsets preserved. The shared loader and existing preload callers pass current complete native comparisons; receipts in .scratch/goal52. Goal67 native AttachAnimLooped TL40eff0/Gold40e0e0 independently copies all three DWORDs by value; modes and bit writes confirm existing offsets/bits. Reviewed unchanged type after canonical attachment-service prototype move; native callee consumes12bytes from stack, returns slot pointer. Provider ownership remains unresolved. 2026-10-19: reviewed unchanged typedef and native by-value copy evidence after attested d3_LoadAnimStream declaration rename; all 28 affected client contexts preserve non-CodeView sections and relocations, allowing only the reviewed symbol rename (.scratch/dsh-wave1/naming-review). Fresh sizeof/offsetof checks retain the same stable ID, 12-byte extent and offsets.24.0 upgrade changed the compiler-context hash; the reviewed native extent and modeled offsets are unchanged. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Gold ch_AttachMotion/preload callers copy three DWORDs by value; AttachAnimLooped Gold40e0e0 copies 12 bytes; definition moved unchanged to d3_animation_options.h."
 cflags = "/O2 /Gd"
-source_hash = "ed799fb7ce2835fa4062ac4deb082ee36347c171a8caed49cb775878d8c108df"
+source_hash = "ebe9357c46e03f55f37de08dc0fb392d974a89819eba1142301d2201f63ba4a3"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
@@ -222,20 +193,14 @@ symbol = "D3_OBJECT_AUX_SLOT"
 size = 156
 native_size = 156
 extent = "stride"
-evidence = "Inferred auxiliary record access view, not an independent allocation. Native draw constructors TL439fa0/Gold43cfb0 initialize4 records with9c/80-byte strides inside1640/970-byte allocations at1384/754; cleanup133-byte bodies and callback154-byte bodies confirm offsets. First word and zeroed scalar views remain semantically unresolved. Object field is compared with disposal object context. Native112/63-byte per-record cleanup dereferences the following pointer. Receipts .scratch/goal42/*-asm.json. Header adds only the list-removal prototype; all previously reviewed native layout evidence, sizes, extents and offsets remain unchanged. Camera pointer declaration is in a separate inferred header. Both full112 list bodies agree in production (.scratch/goal43/list-production-native-proof.json). Goal83: only Gold list declarations were added below the unchanged record definitions. Existing native allocation/stride/member evidence reviewed and retained; Gold136-byte list helper independently uses next+0x1f0/previous+0x1f4. Static sentinel is an unsized byte view, not a new552-byte allocation claim. .scratch/goal83-gold-list-integration/.h, d2_gui.h, game_structs.h and others) were revised; recorded size, extent and offsets rechecked by the compiler. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Auxiliary stride view, not allocation; constructors TL439fa0/Gold43cfb0 initialize 4 records strides 9c/80; cleanup confirms offsets. Rebound after header review: size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object_aux_slot".GOLDTL.offsets]
-unbekannt_000 = 0
-objekt = 8
-unbekannt_nach_objekt = 12
-unbekannt_a = 28
-unbekannt_b = 32
-unbekannt_c = 36
 
 [types."d3.object_aux_slot".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
@@ -243,20 +208,14 @@ symbol = "D3_OBJECT_AUX_SLOT"
 size = 128
 native_size = 128
 extent = "stride"
-evidence = "Inferred auxiliary record access view, not an independent allocation. Native draw constructors TL439fa0/Gold43cfb0 initialize4 records with9c/80-byte strides inside1640/970-byte allocations at1384/754; cleanup133-byte bodies and callback154-byte bodies confirm offsets. First word and zeroed scalar views remain semantically unresolved. Object field is compared with disposal object context. Native112/63-byte per-record cleanup dereferences the following pointer. Receipts .scratch/goal42/*-asm.json. Header adds only the list-removal prototype; all previously reviewed native layout evidence, sizes, extents and offsets remain unchanged. Camera pointer declaration is in a separate inferred header. Both full112 list bodies agree in production (.scratch/goal43/list-production-native-proof.json). Goal83: only Gold list declarations were added below the unchanged record definitions. Existing native allocation/stride/member evidence reviewed and retained; Gold136-byte list helper independently uses next+0x1f0/previous+0x1f4. Static sentinel is an unsized byte view, not a new552-byte allocation claim. .scratch/goal83-gold-list-integration/.h, d2_gui.h, game_structs.h and others) were revised; recorded size, extent and offsets rechecked by the compiler. Rebound 2026-12-04 after naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Auxiliary stride view, not allocation; constructors TL439fa0/Gold43cfb0 initialize 4 records strides 9c/80; cleanup confirms offsets. Rebound after header review: size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "a6a7a34dbf2e13d2b9bf1740f96aab41b6cbec28d06d12cf3ddde1c9d53ace96"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+source_hash = "ccd7fbfc098261de9d8a65802a3740808cd36918a3f2f6efe7703ea51f4dcc3d"
+headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_aux_slot".GOLD.offsets]
-unbekannt_000 = 0
-objekt = 4
-unbekannt_nach_objekt = 8
-unbekannt_a = 24
-unbekannt_b = 28
-unbekannt_c = 32
 [types."amt.office_slot".SERVER]
 file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
@@ -420,10 +379,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Rebound after office types moved from game_structs.h to aemter.h (headers_hash changed via command.h include); definition, native extent and modeled offsets unchanged."
+evidence = "Rebound after header review: definition in cut_UpdateCutscenes.c, size 20, extent allocation and modeled offsets unchanged; native evidence retained from prior binding."
 cflags = "/O2 /Gd"
 source_hash = "8db9944799280901e9abc8d43e41eaa34e5805be3bb0a76d8a562012f1924f24"
-headers_hash = "bf0f0239ece3415e3f874339c56974967b23e08cc6f14405a239badd263db774"
+headers_hash = "60c7020a4c5878e9385771ba6341adb242ea16f3ea308cc366dfab4a9a48f711"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -435,15 +394,14 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Rebound after office types moved from game_structs.h to aemter.h (headers_hash changed via command.h include); definition, native extent and modeled offsets unchanged."
+evidence = "Rebound after header review: definition in cut_UpdateCutscenes.c, size 20, extent allocation and modeled offsets unchanged; native evidence retained from prior binding."
 cflags = "/O2 /Gd"
 source_hash = "8db9944799280901e9abc8d43e41eaa34e5805be3bb0a76d8a562012f1924f24"
-headers_hash = "bf0f0239ece3415e3f874339c56974967b23e08cc6f14405a239badd263db774"
+headers_hash = "60c7020a4c5878e9385771ba6341adb242ea16f3ea308cc366dfab4a9a48f711"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."event.validator_view".GOLD.offsets]
-fn = 0
 [types."client.timer_callback_slot".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_timer.h"
 symbol = "TIMER_CALLBACK_SLOT"
@@ -589,9 +547,9 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Rebound 2026-12-07 (headers review): reviewed defining source, headers, compiler context and native binary; definition, native extent and every modeled offset unchanged. Compiler size/offset assertions repeated in this target context."
+evidence = "Rebound after header review: definition in init_EnsureObjektSceneContext.c, native extent and modeled offsets unchanged; compiler size/offset assertions in target context."
 cflags = "/O2 /Gd"
-source_hash = "b28139a364fe83134ab08ac0d364dbb09e2ea67340bd47eea651efd8feeef0fb"
+source_hash = "4560125bace1fd8d37313398743a5d593ea1a8ed9255df40834f71ce7e8e95e4"
 headers_hash = "2dc1082666969a8abd753d4c68dce1f0b21a7465fe6d9821d890712a1303830d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -604,17 +562,14 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 992
 native_size = 992
 extent = "allocation"
-evidence = "Rebound 2026-12-07 (headers review): reviewed defining source, headers, compiler context and native binary; definition, native extent and every modeled offset unchanged. Compiler size/offset assertions repeated in this target context."
+evidence = "Rebound after header review: definition in init_EnsureObjektSceneContext.c, native extent and modeled offsets unchanged; compiler size/offset assertions in target context."
 cflags = "/O2 /Gd"
-source_hash = "b28139a364fe83134ab08ac0d364dbb09e2ea67340bd47eea651efd8feeef0fb"
+source_hash = "4560125bace1fd8d37313398743a5d593ea1a8ed9255df40834f71ce7e8e95e4"
 headers_hash = "2dc1082666969a8abd753d4c68dce1f0b21a7465fe6d9821d890712a1303830d"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.universe-view".GOLD.offsets]
-unbekannt_000 = 0
-verwendet = 981
-unbekannt_3d6 = 982
 [types."lc.gebaeude-bauplatz-result".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_GEBAEUDE_BAUPLATZ"

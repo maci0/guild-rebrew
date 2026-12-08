@@ -36,33 +36,25 @@ typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } BUILDING_
 /* Season/outdoor-track pump: retires the playing track when the season or the
  * running channel changed, otherwise decides at random whether to interrupt
  * the current track and pick a new one. */
+/* Format strings are verified data rows on all three client targets;
+ * group fields stay address macros (no GOLD/GOLDDE data rows yet). */
+extern char str_Outdoortrack_s_stopped_because_of_seasonchange[];
+extern char str_Track_still_running_after_seasonchange_is_s[];
+extern char str_track_s_has_reached_its_end[];
+extern char str_Pause_starting_at_d_pauseLength_is_d[];
+extern char str_Random_decision_interrupt_running_track_s_propab[];
 #if defined(REBREW_GOLD)
 #define ADDR_68822A 0x6095c2
 #define ADDR_688128 0x6094c0
-#define ADDR_68A448 0x60b7e0
 #define ADDR_688228 0x6095c0
-#define ADDR_68A418 0x60b7b0
-#define ADDR_68A3F8 0x60b790
-#define ADDR_68A3CC 0x60b764
-#define ADDR_68A388 0x60b720
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b0380: addresses read from its body (D18) */
 #define ADDR_68822A 0x63287a
 #define ADDR_688128 0x632778
-#define ADDR_68A448 0x634a98
 #define ADDR_688228 0x632878
-#define ADDR_68A418 0x634a68
-#define ADDR_68A3F8 0x68a3f8
-#define ADDR_68A3CC 0x634a1c
-#define ADDR_68A388 0x68a388
 #else
 #define ADDR_68822A 0x68822a
 #define ADDR_688128 0x688128
-#define ADDR_68A448 0x68a448
 #define ADDR_688228 0x688228
-#define ADDR_68A418 0x68a418
-#define ADDR_68A3F8 0x68a3f8
-#define ADDR_68A3CC 0x68a3cc
-#define ADDR_68A388 0x68a388
 #endif
 /* ADDRESS: GOLDTL 0x004c2860 */
 /* ADDRESS: GOLDDE 0x004b0380 */
@@ -94,7 +86,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 			}
 			idx = slot * 0x114;
 			if (*(char*) (ADDR_68822A + idx) != 0) {
-				sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A448, (char*) (ADDR_688128 + idx));
+				sprintf(msx_SeasonTrackLogBuf, str_Outdoortrack_s_stopped_because_of_seasonchange, (char*) (ADDR_688128 + idx));
 				p = tp_msx_CurrentTrack;
 				*(short*) (ADDR_688228 + idx) = (*(short*) (ADDR_688228 + idx) - 0x1e);
 				*(char*) (ADDR_68822A + idx) = 0;
@@ -110,7 +102,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 			}
 			*(char*) (ADDR_688128 + idx) = 0;
 			if (p != 0) {
-				sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A418, (char*) p);
+				sprintf(msx_SeasonTrackLogBuf, str_Track_still_running_after_seasonchange_is_s, (char*) p);
 			}
 			return;
 		}
@@ -129,13 +121,13 @@ void msx_StopOutdoorTrackOnSeason(void)
 			if (p->f108 - p->f10c < 0x4e20) {
 				*(char*) (ADDR_688128 + idx) = 0;
 			}
-			sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A3F8, (char*) (ADDR_688128 + idx));
+			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, (char*) (ADDR_688128 + idx));
 		}
 		strcpy(msx_LastOutdoorTrackName, (char*) p);
 		tp_msx_CurrentTrack = 0;
 		msx_PauseStartTime = now;
 		msx_PauseLengthMs = ((flt_1_0 - msx_MusicFrequency) * flt_240000_0);
-		sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A3CC, now, msx_PauseLengthMs);
+		sprintf(msx_SeasonTrackLogBuf, str_Pause_starting_at_d_pauseLength_is_d, now, msx_PauseLengthMs);
 		return;
 	}
 	goto noptr;
@@ -171,7 +163,7 @@ restart:
 			}
 		}
 		if (msx_LocationTrackGroups[slot].ids[j] == 0) {
-			sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A388, msx_LocationTrackGroups[slot].name, thr);
+			sprintf(msx_SeasonTrackLogBuf, str_Random_decision_interrupt_running_track_s_propab, msx_LocationTrackGroups[slot].name, thr);
 			msx_LastLocationCheckTick = now;
 			goto play;
 		}
