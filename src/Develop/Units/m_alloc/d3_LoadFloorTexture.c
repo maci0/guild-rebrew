@@ -8,7 +8,7 @@ typedef struct
 	unsigned char pad1;
 	unsigned char pad2;
 	unsigned char pad3;
-} fcn_0043f7e0_Tint;
+} D3_FLOOR_TINT;
 /* SIZE 0x4 */
 
 typedef struct
@@ -17,18 +17,18 @@ typedef struct
 	int anims[8];
 	char pad0050[0x7e24 - 0x50];
 	char names[8][0x40];
-} fcn_0043f7e0_Floor;
+} D3_FLOOR_TL_VIEW;
 /* SIZE 0x8024 */
 
 int d3_ResolveTexturePath(char* name);
-int d3_LoadOrReuseTexture(char* name, fcn_0043f7e0_Tint tint, int a, int b);
+int d3_LoadOrReuseTexture(char* name, D3_FLOOR_TINT tint, int a, int b);
 void d3_LoadTextureSurfaceTl(int anim);
 
 /* ADDRESS: GOLDTL 0x0043f7e0 */
 /* ADDRESS: GOLDDE 0x00438390 */
-int d3_LoadFloorTexture(fcn_0043f7e0_Floor* o, char* name, int slot)
+int d3_LoadFloorTexture(D3_FLOOR_TL_VIEW* o, char* name, int slot)
 {
-	fcn_0043f7e0_Tint tint;
+	D3_FLOOR_TINT tint;
 	char msg[0x100];
 	char path[0x100];
 

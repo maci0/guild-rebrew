@@ -3,7 +3,7 @@ __declspec(dllimport) void __stdcall AIL_start_stream(int);
 
 
 int msx_FindStreamIndex(int);
-typedef void (__stdcall* fcn_0042ad60_f)(int);
+typedef void (__stdcall* MSX_START_STREAM_FN)(int);
 
 /* ADDRESS: GOLDDE 0x004252d0 */
 int msx_StartStream(int a1)

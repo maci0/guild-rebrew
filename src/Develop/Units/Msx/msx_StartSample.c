@@ -3,7 +3,7 @@ __declspec(dllimport) void __stdcall AIL_start_sample(int);
 
 
 int msx_FindSampleHandleIndex(int);
-typedef void (__stdcall* fcn_0042a7f0_f)(int);
+typedef void (__stdcall* MSX_START_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLDDE 0x00425020 */
 int msx_StartSample(int a1)

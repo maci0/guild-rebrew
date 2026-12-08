@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef void (__stdcall* fcn_0042a820_f)(int);
+typedef void (__stdcall* MSX_STOP_SAMPLE_FN)(int);
 
 int msx_StopSample(int key)
 {
@@ -8,7 +8,7 @@ int msx_StopSample(int key)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(key) >= 0) {
-			(*(fcn_0042a820_f*) 0x6623c8)(key);
+			(*(MSX_STOP_SAMPLE_FN*) 0x6623c8)(key);
 		} else {
 			r = -1;
 		}

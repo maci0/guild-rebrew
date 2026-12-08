@@ -3,7 +3,7 @@
 typedef struct
 {
 	int i[0x3cc / 4];
-} fcn_0046f390_Win;
+} D2_WINDOW_REC;
 /* SIZE 0x3cc */
 
 #include "Develop/client_types.h"
@@ -20,12 +20,12 @@ void d2_ReleaseSurface(int surf);
 /* ADDRESS: GOLDDE 0x00462920 */
 int d2_DestroyWindow(int win)
 {
-	fcn_0046f390_Win* w;
+	D2_WINDOW_REC* w;
 
 	if (win > 0x60) {
 		return 0;
 	}
-	w = &((fcn_0046f390_Win*)d2_Windows)[win];
+	w = &((D2_WINDOW_REC*)d2_Windows)[win];
 	if (w->i[0x290 / 4] == 0) {
 		return 0;
 	}
@@ -55,7 +55,7 @@ int d2_DestroyWindow(int win)
 		m_FreeTracked(w->i[0x3c / 4]);
 		w->i[0x3c / 4] = 0;
 	}
-	memset(w, 0, sizeof(fcn_0046f390_Win));
+	memset(w, 0, sizeof(D2_WINDOW_REC));
 	w->i[0] = win;
 	w->i[0x3c0 / 4] = -1;
 	d2_OpenWindowCount--;

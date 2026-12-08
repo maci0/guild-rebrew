@@ -1,6 +1,6 @@
 
 
-typedef float* (* fcn_0043a5d0_f)(char*, char*, char*);
+typedef float* (* D3_ACCUM_BOUNDS_FN)(char*, char*, char*);
 
 #include "Develop/Units/d3/d3_camera.h"
 
@@ -17,7 +17,7 @@ char d3_AccumulateObjectBounds(char* o, float* bb)
 		if ((o[0x216] & 0x20) == 0) {
 			d3_UpdateObjectCameraTransform(o, d3_ActiveCamera, 0);
 		}
-		p = (*(fcn_0043a5d0_f*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1f0))(o, *(char**) (o + 0x1cc), *(char**) (o + 0x1ec) + 8);
+		p = (*(D3_ACCUM_BOUNDS_FN*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1f0))(o, *(char**) (o + 0x1cc), *(char**) (o + 0x1ec) + 8);
 		for (j = 0; j < 8; j++) {
 			row = p + j * 20;
 			for (k = 0; k < 3; k++) {

@@ -28,13 +28,13 @@ typedef struct
 	char pad148[0x154 - 0x148];
 	int f154;
 	char pad158[0x160 - 0x158];
-} fcn_00467240_Fld;
+} D2_INPUT_FIELD;
 /* SIZE 0x160 */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
-} fcn_00467240_Ent;
+} D2_FILE_ENT;
 /* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
@@ -62,18 +62,18 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	int n;
 	int v;
 	int id;
-	fcn_00467240_Fld* f;
+	D2_INPUT_FIELD* f;
 	char buf[24];
 
 	i = 1;
-	while (((fcn_00467240_Fld*) 0xfa6020)[i].used != 0) {
+	while (((D2_INPUT_FIELD*) 0xfa6020)[i].used != 0) {
 		i++;
 	}
 	if (i > 0x7f) {
 		ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 		return -1;
 	}
-	f = &((fcn_00467240_Fld*) 0xfa6020)[i];
+	f = &((D2_INPUT_FIELD*) 0xfa6020)[i];
 	f->idx = i;
 	f->x = x;
 	f->y = y;
@@ -130,12 +130,12 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	int n;
 	int v;
 	int id;
-	fcn_00467240_Fld* f;
+	D2_INPUT_FIELD* f;
 	char buf[24];
 
 	i = 1;
-	if (((fcn_00467240_Fld*)d2_UiFields)[1].used != 0) {
-		while (((fcn_00467240_Fld*)d2_UiFields)[i].used != 0) {
+	if (((D2_INPUT_FIELD*)d2_UiFields)[1].used != 0) {
+		while (((D2_INPUT_FIELD*)d2_UiFields)[i].used != 0) {
 			i++;
 		}
 		if (i > 0x7f) {
@@ -143,7 +143,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			return -1;
 		}
 	}
-	f = &((fcn_00467240_Fld*)d2_UiFields)[i];
+	f = &((D2_INPUT_FIELD*)d2_UiFields)[i];
 	f->idx = i;
 	f->x = x;
 	f->y = y;

@@ -7,7 +7,7 @@
 typedef struct
 {
 	int i[0x2f4 / 4];
-} fcn_00466550_Ent;
+} D2_GLYPH_ENT;
 
 typedef struct
 {
@@ -15,7 +15,7 @@ typedef struct
 	unsigned short w;
 	unsigned short h;
 	unsigned short pad6;
-} fcn_00466550_Glyph;
+} D2_GLYPH;
 
 extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
@@ -34,7 +34,7 @@ void d2_DrawDefaultFontText(int x, int y, int surf, char* text, int flags);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 void d2_SelectFont(int font);
 void d2_SetClipRect(int a, int b, int c, int d);
-fcn_00466550_Glyph* d2_GetBankEntry(char* font, int c);
+D2_GLYPH* d2_GetBankEntry(char* font, int c);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 #if defined(REBREW_GOLD)
@@ -223,10 +223,10 @@ void d2_DrawField(int idx, int surf)
 	}
 #else
 	UI_FIELD* f;
-	fcn_00466550_Ent* e;
-	fcn_00466550_Glyph* g0;
-	fcn_00466550_Glyph* g1;
-	fcn_00466550_Glyph* g2;
+	D2_GLYPH_ENT* e;
+	D2_GLYPH* g0;
+	D2_GLYPH* g1;
+	D2_GLYPH* g2;
 	char* font;
 	unsigned int flags;
 	int w0;
@@ -289,7 +289,7 @@ void d2_DrawField(int idx, int surf)
 		} else {
 			sprintf(buf, (char*) 0x67d444, f->f12c);
 		}
-		e = (fcn_00466550_Ent*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
+		e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
 		if (f->def == -1) {
 			font = d2_GetResourceData(d2_ButtonPulldownResourceId);
 			g0 = d2_GetBankEntry(font, 0);

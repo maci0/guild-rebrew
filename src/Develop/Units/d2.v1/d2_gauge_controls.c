@@ -62,7 +62,7 @@ typedef struct
 	int x6c;
 	char pad70[0x280];
 	char* x2f0;
-} fcn_005b59c0_Ctl;
+} D2_GAUGE_CTL;
 
 typedef struct
 {
@@ -77,7 +77,7 @@ typedef struct
 	unsigned char state;
 	char pad21[0x58 - 0x21];
 	int win;
-} fcn_005b59c0_Gauge;
+} D2_GAUGE;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_i_s[];
@@ -150,10 +150,10 @@ void d2_UpdateGauge(int eArg, int gArg, int full)
 	char buf[0x80];
 	BUILDING_PROTOTYPE *rec;
 	unsigned char* e;
-	fcn_005b59c0_Gauge* g;
+	D2_GAUGE* g;
 
 	e = (unsigned char*) eArg;
-	g = (fcn_005b59c0_Gauge*) gArg;
+	g = (D2_GAUGE*) gArg;
 
 	rec = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[**(unsigned char**) (e + 0x16c)];
 	d2_SetForm(g->win, 3);

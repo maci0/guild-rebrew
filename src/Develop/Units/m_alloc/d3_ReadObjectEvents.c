@@ -1,5 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef int (* fcn_0043b7b0_f)(char*, int, char*);
+typedef int (* D3_EVENT_HANDLER_FN)(char*, int, char*);
 
 extern int d3e_EventHandlerResolver;
 
@@ -31,7 +31,7 @@ void d3_ReadObjectEvents(void* r, char* o)
 		id = d3_FindSceneEventId(name);
 		vfs_ReadCString(r, val);
 		if (o != 0) {
-			d3_SetObjectEvent(o, id, (*(fcn_0043b7b0_f*)&d3e_EventHandlerResolver)(o, id, val), val);
+			d3_SetObjectEvent(o, id, (*(D3_EVENT_HANDLER_FN*)&d3e_EventHandlerResolver)(o, id, val), val);
 		}
 	}
 }

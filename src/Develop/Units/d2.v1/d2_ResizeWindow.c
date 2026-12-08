@@ -16,14 +16,14 @@ typedef struct
 #else
 	char pc[0x50];
 #endif
-} fcn_0046eda0_Desc;
+} D2_SURFACE_DESC;
 
 typedef struct
 {
 	int x0;
 	int w;
 	int h;
-} fcn_0046eda0_Surf;
+} D2_SURF_VIEW;
 
 #if defined(REBREW_GOLD)
 typedef struct
@@ -39,13 +39,13 @@ typedef struct
 	char pad1e[2];
 	void* buf30;
 	void* buf34;
-	fcn_0046eda0_Surf* surf;
+	D2_SURF_VIEW* surf;
 	char pad2c[0x26c - 0x2c];
 	int ent;
 	char pad270[0x280 - 0x270];
 	int used;
 	char pad284[0x3c4 - 0x284];
-} fcn_0046eda0_Win;
+} D2_WIN_VIEW;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_CONTROL_GOLD ResizeControl;
@@ -54,10 +54,10 @@ void d2_DestroySurface(int surface);
 
 /* The Gold dirty-rectangle entry takes four arguments. */
 #define RESIZE_DIRTY ((void (*)(int, int, int, int)) 0x468ea0)
-#define RESIZE_BLIT ((void (*)(int, int, int, int, fcn_0046eda0_Surf*, int, int, fcn_0046eda0_Surf*)) 0x479470)
-#define RESIZE_CREATE(d) ((fcn_0046eda0_Surf*) gfx_CreateSurface((int*) (d), 0xb))
+#define RESIZE_BLIT ((void (*)(int, int, int, int, D2_SURF_VIEW*, int, int, D2_SURF_VIEW*)) 0x479470)
+#define RESIZE_CREATE(d) ((D2_SURF_VIEW*) gfx_CreateSurface((int*) (d), 0xb))
 #define RESIZE_RELEASE(surface) d2_DestroySurface((int) (surface))
-#define RESIZE_WINDOWS ((fcn_0046eda0_Win*) 0xf8f120)
+#define RESIZE_WINDOWS ((D2_WIN_VIEW*) 0xf8f120)
 #define RESIZE_CONTROLS ((ResizeControl*) d2_Controls)
 #define RESIZE_SIZE(v) ((short) (v))
 #define RESIZE_SCREEN_HEIGHT d2_ScreenHeight
@@ -75,7 +75,7 @@ typedef struct
 	char pad30[4];
 	int bottom;
 	char pad38[0x2f4 - 0x38];
-} fcn_0046eda0_Ent;
+} D2_WINDOW_ENT;
 
 typedef struct
 {
@@ -86,12 +86,12 @@ typedef struct
 	short gx;
 	char pad1a2[0x39a - 0x1a2];
 	short gy;
-} fcn_0046eda0_Grid;
+} D2_GRID_VIEW;
 
 typedef struct
 {
 	char pad0[0x54];
-} fcn_0046eda0_Def;
+} D2_FILE_DEF_VIEW;
 
 /* SIZE 0x3cc */
 typedef struct
@@ -107,7 +107,7 @@ typedef struct
 	int count;
 	void* buf30;
 	void* buf34;
-	fcn_0046eda0_Surf* surf;
+	D2_SURF_VIEW* surf;
 	char pad3c[0x27c - 0x3c];
 	int ent;
 	char pad280[0x288 - 0x280];
@@ -115,7 +115,7 @@ typedef struct
 	char pad28c[0x290 - 0x28c];
 	int used;
 	char pad294[0x3cc - 0x294];
-} fcn_0046eda0_Win;
+} D2_WIN_VIEW;
 
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
@@ -124,16 +124,16 @@ extern char* d2_FileObjTable;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 
-fcn_0046eda0_Surf* d2_CreateSurface(fcn_0046eda0_Desc* d, int kind);
-void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);
-void d2_ReleaseSurface(fcn_0046eda0_Surf* s);
+D2_SURF_VIEW* d2_CreateSurface(D2_SURFACE_DESC* d, int kind);
+void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, D2_SURF_VIEW* src, int a6, int a7, D2_SURF_VIEW* dst);
+void d2_ReleaseSurface(D2_SURF_VIEW* s);
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_CONTROL_TL ResizeControl;
 
 #define RESIZE_BLIT d2_BlitSurfaceToSurface
 #define RESIZE_CREATE(d) d2_CreateSurface((d), 0xb)
 #define RESIZE_RELEASE d2_ReleaseSurface
-#define RESIZE_WINDOWS ((fcn_0046eda0_Win*) d2_Windows)
+#define RESIZE_WINDOWS ((D2_WIN_VIEW*) d2_Windows)
 #define RESIZE_CONTROLS ((ResizeControl*) d2_Controls)
 #define RESIZE_SIZE(v) (v)
 #define RESIZE_SCREEN_HEIGHT d2_ScreenHeight
@@ -145,15 +145,15 @@ typedef D2_CONTROL_TL ResizeControl;
 /* ADDRESS: GOLDDE 0x004623d0 */
 void d2_ResizeWindow(int w, int h, int win)
 {
-	fcn_0046eda0_Desc d;
-	fcn_0046eda0_Win* p;
+	D2_SURFACE_DESC d;
+	D2_WIN_VIEW* p;
 	ResizeControl* e;
-	fcn_0046eda0_Surf* s;
+	D2_SURF_VIEW* s;
 	int dw;
 	int dh;
 	int i;
 #if !defined(REBREW_GOLD)
-	fcn_0046eda0_Grid* g;
+	D2_GRID_VIEW* g;
 	int ox;
 	int oy;
 	int gx;
@@ -201,7 +201,7 @@ void d2_ResizeWindow(int w, int h, int win)
 	p->h += dh;
 #if !defined(REBREW_GOLD)
 	if (p->flags & 4) {
-		g = (fcn_0046eda0_Grid*)&((fcn_0046eda0_Def*)d2_FileObjTable)[p->def];
+		g = (D2_GRID_VIEW*)&((D2_FILE_DEF_VIEW*)d2_FileObjTable)[p->def];
 		ox = g->ox;
 		oy = g->oy;
 		gx = g->gx;
@@ -221,7 +221,7 @@ void d2_ResizeWindow(int w, int h, int win)
 	}
 #if !defined(REBREW_GOLD)
 	if (p->flags & 4) {
-		g = (fcn_0046eda0_Grid*)&((fcn_0046eda0_Def*)d2_FileObjTable)[p->def];
+		g = (D2_GRID_VIEW*)&((D2_FILE_DEF_VIEW*)d2_FileObjTable)[p->def];
 		ox = g->ox;
 		oy = g->oy;
 		gx = g->gx;
