@@ -10,13 +10,13 @@ translation units, never in copies.
 
 | File | Content |
 |---|---|
-| `map-en-de.csv` | EN TL -> DE function pairs by exact body hash |
-| `map-en-de-aligned.csv` | pairs from link-order alignment between hash anchors (`method`) |
+| `map-en-de.csv` | EN TL -> DE function pairs by exact body hash (no `method` column; binder treats it as `hash`) |
+| `map-en-de-aligned.csv` | pairs from link-order alignment between hash anchors (`method`: `gap`, `dup`) |
 | `map-en-de-native.csv` | pairs from normalized native bodies (with hash and earlier DE measurement) |
-| `map-en-de-sig.csv` | pairs from function signatures (lowest rank) |
+| `map-en-de-sig.csv` | pairs from function signatures (ranked below alignment; see `pair_rank`) |
 | `map-en-de-callee.csv`, `map-en-de-gapmnem.csv`, `map-en-de-global.csv`, `map-en-de-review.csv` | additional pair sources for `de_bind_twins.py` (see rank order below); generation rules in `decisions.md` D13 (the generator scripts named there are not in the tree) |
 | `map-en-de-measured.csv` | measured RELOC pairs for `de_bind_twins.py` |
-| `map-exclude.csv` | pairs `de_bind_twins.py` leaves unbound, with reasons; the binder skips a German address listed here |
+| `map-exclude.csv` | EN->DE pairs `de_bind_twins.py` leaves unbound, with reasons; the binder skips that exact pair (either side may pair elsewhere) |
 | `map-server-en-de.csv`, `map-server-en-de-native.csv` | server pairs (hash/gap/dup and normalized native bodies) |
 | `map-server-en-de-callee.csv`, `map-server-en-de-review.csv` | additional server pair sources for `de_bind_twins.py` (callee ranks with native; review ranks first) |
 | `decisions.md` | decisions, assumptions and open questions for the German targets |
@@ -24,11 +24,13 @@ translation units, never in copies.
 
 Maps and inventory come from Lennard's work on the German build (Ghidra export, used with permission).
 `scripts/de_bind_twins.py` binds unbound twins by trying, in rank order
-(`pair_rank`): reviewed pairs first, then exact body-hash pairs
-(`map-en-de.csv` hash rows and server hash pairs), then native, measured and
-callee pairs, then link-order alignment and global pairs (rank by `method`),
-then signature pairs. It skips German addresses in `map-exclude.csv` and
-addresses already bound to another definition. `rebrew test --all --target GildeGold_TL.exe` measures them.
+(`pair_rank` in `scripts/de_bind_twins.py`): reviewed pairs (-1) first;
+empty/`hash`-method rows (0); native, measured and callee pairs (1);
+link-order alignment, gap-mnemonic and global-mnemonic rows (2, by
+`method`); signature pairs (3). Ties keep map order, then English VA, then
+German VA. It skips pairs in `map-exclude.csv` and German addresses already
+bound to another definition. `rebrew test --all --target GildeGold_TL.exe`
+measures them.
 
 Historical baseline 2026-11-27 (upstream a66112fe), recorded at the time --
 not current coverage (see `docs/TODO.md` for the current snapshot): 4,141 twins bound, 3,126 byte-identical (132 EXACT, 2,994 RELOC),

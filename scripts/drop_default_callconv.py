@@ -3,8 +3,9 @@
 Usage:
     uv run --frozen python scripts/drop_default_callconv.py [--apply | --check] [--json] [PATHS...]
 
-The default cflags in ``rebrew-project.toml`` are ``/O2 /Gd`` (``__cdecl`` is the
-default calling convention); per-function overrides without ``/Gd`` exist rarely.
+The project default cflags in ``rebrew-project.toml`` (``[compiler] cflags``)
+are ``/O2 /Gd`` (``__cdecl`` is the default calling convention); per-function
+overrides without ``/Gd`` exist rarely.
 This tool:
 
 1. Removes every ``__cdecl`` token in C sources and headers (including function
