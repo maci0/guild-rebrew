@@ -14,6 +14,8 @@ set(ENV{PYTHONHASHSEED} "0")
 # rebrew_use_native_link_time().
 if(NOT DEFINED ENV{SOURCE_DATE_EPOCH} OR "$ENV{SOURCE_DATE_EPOCH}" STREQUAL "")
   set(ENV{SOURCE_DATE_EPOCH} "0")
+elseif(NOT "$ENV{SOURCE_DATE_EPOCH}" MATCHES "^[0-9]+$")
+  message(FATAL_ERROR "SOURCE_DATE_EPOCH must be a non-negative integer, got '$ENV{SOURCE_DATE_EPOCH}'")
 endif()
 
 project(rebrew C)
@@ -44,9 +46,11 @@ file(GLOB_RECURSE _REBREW_LIBRARY_INPUTS CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/references/*.toml"
   "${PROJECT_SOURCE_DIR}/stubs/*.toml")
 list(FILTER _REBREW_LIBRARY_INPUTS INCLUDE REGEX "/rebrew-libraries(\\.toml|\\.d/[^/]+\\.toml)$")
+list(SORT _REBREW_LIBRARY_INPUTS)
 file(GLOB _REBREW_ROOT_LIBRARY_INPUTS CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/rebrew-libraries.toml"
   "${PROJECT_SOURCE_DIR}/rebrew-libraries.d/*.toml")
+list(SORT _REBREW_ROOT_LIBRARY_INPUTS)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   ${_REBREW_LIBRARY_INPUTS} ${_REBREW_ROOT_LIBRARY_INPUTS})
 
@@ -96,6 +100,19 @@ endforeach()
 option(ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
 if (ENABLE_CLANG_TIDY)
   find_program(CLANG_TIDY_BIN NAMES "clang-tidy")
+  if(NOT CLANG_TIDY_BIN)
+    message(FATAL_ERROR "ENABLE_CLANG_TIDY=ON but clang-tidy not found; install clang-tidy 18+ (apt-get install clang-tidy) or configure with ENABLE_CLANG_TIDY=OFF")
+  endif()
+  execute_process(COMMAND "${CLANG_TIDY_BIN}" --version
+    OUTPUT_VARIABLE _rebrew_tidy_version_output
+    ERROR_VARIABLE _rebrew_tidy_version_output
+    RESULT_VARIABLE _rebrew_tidy_version_rc)
+  if(NOT _rebrew_tidy_version_rc EQUAL 0 OR NOT _rebrew_tidy_version_output MATCHES "version ([0-9]+)")
+    message(FATAL_ERROR "clang-tidy version probe failed (${CLANG_TIDY_BIN}); install clang-tidy 18+ or configure with ENABLE_CLANG_TIDY=OFF")
+  endif()
+  if(CMAKE_MATCH_1 LESS 18)
+    message(FATAL_ERROR "clang-tidy ${CMAKE_MATCH_1} < 18: .clang-tidy checks probed under 18; upgrade clang-tidy or configure with ENABLE_CLANG_TIDY=OFF")
+  endif()
   set(CMAKE_C_CLANG_TIDY "${CLANG_TIDY_BIN}")
 endif()
 
@@ -213,6 +230,7 @@ file(GLOB_RECURSE _VENDOR_INPUTS CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3/*"
   "${PROJECT_SOURCE_DIR}/references/zlib/*"
   "${PROJECT_SOURCE_DIR}/references/minizip/*")
+list(SORT _VENDOR_INPUTS)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   ${_VENDOR_INPUTS})
 execute_process(
@@ -471,7 +489,9 @@ if(EXISTS "${CLANGFORMAT_BIN}")
   )
   if(CLANGFORMAT_RESULT EQUAL 0 AND CLANGFORMAT_VERSION_OUTPUT MATCHES "version ([0-9\\.]+)")
     set(CLANGFORMAT_VERSION "${CMAKE_MATCH_1}")
-    set(CLANGFORMAT_VERSION_REQUIRED "17.0")
+    # .clang-format uses InsertBraces/QualifierAlignment (clang-format 18+);
+    # 17 silently reformats differently, so the floor is the measured one.
+    set(CLANGFORMAT_VERSION_REQUIRED "18.0")
     message(DEBUG "Found clang-format version ${CLANGFORMAT_VERSION} (needs ${CLANGFORMAT_VERSION_REQUIRED})")
     if(CLANGFORMAT_VERSION VERSION_GREATER_EQUAL "${CLANGFORMAT_VERSION_REQUIRED}")
       string(REPLACE ";" "\n" rebrew_sources_lines "${rebrew_sources}")

@@ -8,6 +8,9 @@ export PYTHONHASHSEED := 0
 # Same default as CMakeLists.txt; native link steps override per-target with
 # the reference PE timestamp so direct `rebrew test` compiles stay reproducible.
 export SOURCE_DATE_EPOCH ?= 0
+ifneq ($(filter-out 0 1 2 3 4 5 6 7 8 9,$(shell printf '%s' '$(SOURCE_DATE_EPOCH)' | tr -d '0-9')),)
+$(error SOURCE_DATE_EPOCH must be a non-negative integer, got '$(SOURCE_DATE_EPOCH)')
+endif
 
 .PHONY: help setup test test-file lint fmt-check fmt-c-check hooks check
 help: ## List targets
@@ -52,10 +55,12 @@ fmt-check: ## Check Python formatting (black)
 
 fmt-c-check: ## Check C/C++ formatting on files changed vs HEAD (same clang-format the commit hook runs staged; whole tree is intentionally unformatted)
 	@command -v clang-format >/dev/null 2>&1 || { echo "clang-format not found: sudo apt-get install clang-format, then re-run 'make fmt-c-check'" >&2; exit 1; }
-	@{ git diff HEAD --name-only -z --diff-filter=d -- '*.c' '*.cpp' '*.h'; git ls-files --others --exclude-standard -z -- '*.c' '*.cpp' '*.h'; } 2>/dev/null | \
-	{ tmp=$$(mktemp); cat > $$tmp; if [ ! -s $$tmp ]; then echo "fmt-c-check: no C/C++ files changed vs HEAD -- nothing to check"; rm -f $$tmp; exit 0; fi; \
-	printf 'fmt-c-check:'; tr '\0' ' ' < $$tmp | sed 's/^/ /'; echo; \
-	cat $$tmp | xargs -0 -r clang-format --style=file --dry-run --Werror; rc=$$?; rm -f $$tmp; exit $$rc; }
+	@tmp=$$(mktemp); trap 'rm -f "$$tmp"' EXIT; \
+	git diff HEAD --name-only -z --diff-filter=d -- '*.c' '*.cpp' '*.h' > "$$tmp" 2>/dev/null || exit 1; \
+	git ls-files --others --exclude-standard -z -- '*.c' '*.cpp' '*.h' >> "$$tmp" 2>/dev/null || exit 1; \
+	if [ ! -s "$$tmp" ]; then echo "fmt-c-check: no C/C++ files changed vs HEAD -- nothing to check"; exit 0; fi; \
+	printf 'fmt-c-check:'; tr '\0' ' ' < "$$tmp" | sed 's/^/ /'; echo; \
+	xargs -0 -r clang-format --style=file --dry-run --Werror < "$$tmp"
 
 check: lint test ## Local verification CI-equivalent: make lint + make test (no native gate; scripts/gate.sh needs original/ + toolchain images)
 

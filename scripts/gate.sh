@@ -9,6 +9,9 @@ export LC_ALL=C TZ=UTC PYTHONHASHSEED=0
 # Same default as CMakeLists.txt; native link steps override per-target with
 # the reference PE timestamp so direct `rebrew verify` compiles stay reproducible.
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
+case "$SOURCE_DATE_EPOCH" in
+    ''|*[!0-9]*) echo "SOURCE_DATE_EPOCH must be a non-negative integer, got '$SOURCE_DATE_EPOCH'" >&2; exit 1 ;;
+esac
 # Pin the compile runner clock for `rebrew verify` below: unset, the driver
 # follows the host backend (wine/host clock) and object stamps depend on
 # which backend the caller inherited, not on the tree. wibo matches the

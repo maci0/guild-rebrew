@@ -4,6 +4,9 @@ export LC_ALL=C TZ=UTC PYTHONHASHSEED=0
 # Same default as CMakeLists.txt; native link steps override per-target with
 # the reference PE timestamp so direct `rebrew test` compiles stay reproducible.
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
+case "$SOURCE_DATE_EPOCH" in
+    ''|*[!0-9]*) echo "SOURCE_DATE_EPOCH must be a non-negative integer, got '$SOURCE_DATE_EPOCH'" >&2; exit 1 ;;
+esac
 
 branch=$(git symbolic-ref -q HEAD) || { echo "SKIPPED: pre-push stats refresh -- detached HEAD, no branch push" >&2; exit 0; }
 while read -r local_ref _local_oid _remote_ref _remote_oid; do
