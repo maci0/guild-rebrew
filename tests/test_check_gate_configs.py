@@ -163,6 +163,26 @@ def test_uncovered_toml_wanted_fails_closed(tmp_path: Path) -> None:
     assert "not validated" in result.stdout
 
 
+def test_missing_clang_configs_fail_closed(tmp_path: Path) -> None:
+    # A deleted .clang-tidy crashed with a traceback (FileNotFoundError)
+    # and a deleted .clang-format passed green (clang-format falls back
+    # to its default style). Both must reject cleanly, naming the file.
+    _fixture(tmp_path)
+    (tmp_path / ".clang-tidy").unlink()
+    result = _run(tmp_path)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert ".clang-tidy missing" in result.stdout
+    assert "Traceback" not in result.stdout + result.stderr
+
+    (tmp_path / ".clang-format").write_text("BasedOnStyle: Microsoft\n", encoding="utf-8")
+    (tmp_path / ".clang-tidy").write_text(GOOD_TIDY, encoding="utf-8")
+    (tmp_path / ".clang-format").unlink()
+    result = _run(tmp_path)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert ".clang-format missing" in result.stdout
+    assert "Traceback" not in result.stdout + result.stderr
+
+
 def test_broken_gate_shell_script_fails(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / "scripts/gate.sh").write_text("if true; then\n", encoding="utf-8")

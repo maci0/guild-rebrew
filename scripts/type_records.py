@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -30,7 +31,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-CLANG_BIN = "/usr/bin/clang"
+# Resolve via PATH: the old hardcoded /usr/bin/clang skipped the whole
+# type_records test module on hosts where clang lives elsewhere (nix,
+# Homebrew /opt/homebrew/bin/clang), and failed with FileNotFoundError
+# there instead of a clean gate message.
+CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 
 TARGET_DEFINES: dict[str, tuple[str, ...]] = {
     "GOLDTL": ("-DREBREW_GOLDTL",),

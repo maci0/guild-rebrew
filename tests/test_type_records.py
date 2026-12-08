@@ -14,18 +14,17 @@ from pathlib import Path
 
 import pytest
 
-# scripts/type_records.py hardcodes /usr/bin/clang for its AST parse and
-# raises FileNotFoundError without it, so a clang-less host cannot drive the
+# scripts/type_records.py resolves clang via PATH (falling back to
+# /usr/bin/clang) for its AST parse, so a clang-less host cannot drive the
 # real CLI at all. Tests that never reach the parser (config validation)
 # still run; the _clang_check helper skips its syntax check where clang is
 # absent. The file-wide skip this replaces also skipped those runnable
 # tests on every clang-less host.
-requires_clang = pytest.mark.skipif(
-    not Path("/usr/bin/clang").is_file(),
-    reason="type_records CLI requires /usr/bin/clang (hardcoded in scripts/type_records.py)",
-)
-
 CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
+requires_clang = pytest.mark.skipif(
+    not Path(CLANG_BIN).is_file(),
+    reason="type_records CLI requires clang on PATH or at /usr/bin/clang",
+)
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_records.py"
 
 

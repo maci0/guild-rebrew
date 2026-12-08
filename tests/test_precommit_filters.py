@@ -49,6 +49,11 @@ def _hooks() -> list[tuple[str, str | None, list[str], list[str]]]:
         types_or: list[str] = []
         if types_or_match:
             types_or = [x.strip() for x in types_or_match.group(1).split(",") if x.strip()]
+        # A selector the regexes miss (reformatted indent, block-style
+        # `types:` list) silently drops the filter: _selected then treats
+        # the hook as matching every path. Fail here instead, where the
+        # hook id names the block, rather than passing inflated selections.
+        assert files_match or types_match or types_or_match, hook_id
         hooks.append((hook_id, files_match.group(1) if files_match else None, types, types_or))
     return hooks
 
@@ -170,6 +175,15 @@ def test_every_non_docs_candidate_selects_a_hook() -> None:
         "rebrew-data.toml",
     ):
         assert _selected(path), path
+
+
+def test_docs_select_no_hook() -> None:
+    # Negative space: docs are in no hook's `files:` and carry no tags the
+    # type hooks select, so a docs-only commit runs nothing. If a hook
+    # lost its filter (or the parser above dropped it), this fails where
+    # the positive selections still passed.
+    assert _selected("docs/build.md") == set()
+    assert _selected("README.md") == set()
 
 
 def test_gate_names_shellcheck_skip_when_absent() -> None:

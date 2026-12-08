@@ -269,8 +269,25 @@ def test_every_uv_run_in_gate_scripts_is_frozen_and_nosync() -> None:
     # Makefile `setup` target is the one deliberate exception (it syncs).
     offenders: list[str] = []
     for path in (ROOT / "scripts/gate.sh", ROOT / ".githooks/pre-push"):
-        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            stripped = line.strip()
+        # Join backslash continuations first: flags on the following line
+        # belong to the same invocation. A per-line scan flags a wrapped
+        # call whose flags wrapped (false failure) and, worse, passes a
+        # wrapped call whose first line carries both flags only by luck of
+        # another token while the continuation drops --no-sync.
+        lines = path.read_text(encoding="utf-8").splitlines()
+        logical: list[tuple[int, str]] = []
+        buf, start = "", 1
+        for number, raw in enumerate(lines, 1):
+            if not buf:
+                start = number
+            buf += raw.rstrip("\\") + " "
+            if not raw.rstrip().endswith("\\"):
+                logical.append((start, buf))
+                buf = ""
+        if buf:
+            logical.append((start, buf))
+        for line_number, stripped in logical:
+            stripped = stripped.strip()
             if stripped.startswith("#"):
                 continue
             if "uv run" not in stripped:

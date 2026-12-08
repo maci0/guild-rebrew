@@ -51,8 +51,14 @@ def test_shared_bound_function_is_the_transferred_body() -> None:
 
     cfg_gold = require_config(target="Europa1400Gold.exe", root=ROOT)
     cfg_tl = require_config(target="Europa1400Gold_TL.exe", root=ROOT)
-    if not cfg_gold.target_binary.is_file() or not cfg_tl.target_binary.is_file():
-        pytest.skip("original client binaries not present (gitignored original/)")
+    missing = [
+        str(cfg.target_binary) for cfg in (cfg_gold, cfg_tl) if not cfg.target_binary.is_file()
+    ]
+    if missing:
+        # Binding/size asserts above already ran; only the live-binary
+        # half (signature match at score 100) is skipped, and the reason
+        # names the absent file so -rs shows what is unproven.
+        pytest.skip(f"original client binaries not present: {', '.join(missing)}")
     gold_bytes = target_bytes_by_va(cfg_gold, {gold[0].va: gold[0].size})
     tl_bytes = target_bytes_by_va(cfg_tl, {goldtl[0].va: goldtl[0].size})
     assert set(gold_bytes) == {gold[0].va}

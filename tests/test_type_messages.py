@@ -15,16 +15,16 @@ from pathlib import Path
 
 import pytest
 
-# type_messages delegates to type_records, which hardcodes /usr/bin/clang
-# and raises FileNotFoundError without it; the single CLI test below drives
-# that parser end to end, so it skips where /usr/bin/clang is absent.
+# type_messages delegates to type_records, which resolves clang via PATH
+# (falling back to /usr/bin/clang); the single CLI test below drives that
+# parser end to end, so it skips where clang is absent.
+CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 requires_clang = pytest.mark.skipif(
-    not Path("/usr/bin/clang").is_file(),
-    reason="type_messages tests require /usr/bin/clang (hardcoded in scripts/type_records.py)",
+    not Path(CLANG_BIN).is_file(),
+    reason="type_messages tests require clang on PATH or at /usr/bin/clang",
 )
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_messages.py"
-CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 
 
 @requires_clang

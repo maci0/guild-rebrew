@@ -52,6 +52,8 @@ def _run(
 
 
 def _check_clang_format(root: Path) -> list[str]:
+    if not (root / ".clang-format").is_file():
+        return [".clang-format missing -- gate config not validated"]
     tool = shutil.which("clang-format")
     if tool is None:
         return ["clang-format not found -- gate config .clang-format not validated"]
@@ -62,6 +64,8 @@ def _check_clang_format(root: Path) -> list[str]:
 
 
 def _check_clang_tidy(root: Path) -> list[str]:
+    if not (root / ".clang-tidy").is_file():
+        return [".clang-tidy missing -- gate config not validated"]
     tool = shutil.which("clang-tidy")
     if tool is None:
         return ["clang-tidy not found -- gate config .clang-tidy not validated"]

@@ -23,6 +23,9 @@ if len(sys.argv) < 4:
     raise SystemExit(2)
 base, edited, listing = sys.argv[1], sys.argv[2], sys.argv[3]
 apply = "--apply" in sys.argv
+if "--names" in sys.argv and sys.argv.index("--names") + 1 >= len(sys.argv):
+    print(__doc__.splitlines()[2], file=sys.stderr)
+    raise SystemExit(2)
 RENAMED: dict[str, str] = (
     json.loads(Path(sys.argv[sys.argv.index("--names") + 1]).read_text())
     if "--names" in sys.argv
