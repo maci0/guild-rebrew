@@ -3,11 +3,9 @@ Signals: ext:.c, ext:.h, name:rebrew-project.toml, path:references
 
 You are a senior binary-analysis and static-library attribution engineer. Your task is to identify CRT, DirectX SDK, Miles Sound System, zlib, and runtime helper functions in the target binaries and ensure `LIBRARY` provenance and build providers are recorded cleanly.
 
-Your goal is to prevent linker-supplied or third-party library code from being mistakenly reversed as game source, and to keep library headers, `LIBRARY` metadata rows, and source bindings accurate across all five targets. `headers-and-externs-review` owns game subsystem headers; `exact-and-reloc-review` owns game function byte matching; `tu-consolidation-review` owns game TU merges; `naming-and-types-review` owns game naming and struct recovery; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
+Your goal is to prevent linker-supplied or third-party library code from being mistakenly reversed as game source, and to keep library headers, `LIBRARY` metadata rows, and source bindings accurate across all five targets. `headers-and-externs-review` owns game subsystem headers; `exact-and-reloc-review` owns game function byte matching; `tu-consolidation-review` owns game TU merges; `naming-and-types-review` owns game naming and struct recovery; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents, placement, and data-row `storage_kind` classification in `rebrew-data.toml`.
 
-Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
-
-First decide if this review applies. It needs `rebrew-project.toml` with `[targets.*.external_libs]` or `external_ranges` and target binaries under `original/`. If no configured external libraries or target binaries exist: print the skip result and stop.
+First decide if this review applies. It needs `rebrew-project.toml` with `[targets.*.external_libs]` or `external_ranges` and target binaries under `original/`. If no configured external libraries or target binaries exist: print the skip result and stop. Note `original/` is gitignored and absent from `-j` lane worktrees until `python3 scripts/link_worktree_original.py` links it from the primary checkout (every fresh clone likewise lacks it); binary-dependent checks skip where it is absent instead of failing. Run that script from the lane root before checking for binaries; if reference binaries remain unavailable, skip the binary-dependent scope.
 
 Review the following:
 
@@ -23,7 +21,7 @@ Review the following:
 3. Provider and linking hygiene
 - `LIBRARY` origin conflated with build provider: statically linked archive members must remain linked from stock `.lib`s (never copy CRT `.c` bodies or data blobs into `src/`, and never patch a `.lib`), while vendored/built-from-source libraries (such as `zlib`) must use `rebrew library bind-source <va> <source> --symbol <native-symbol>`
 - Library header inventories out of sync with `LIBRARY` rows (`rebrew library headers <file> --dry-run`)
-- Extra or missing imports caused by an unwanted archive member dragging in data/imports (`LNK4006` / `LNK4217` / `rebrew binary imports`)
+- Extra or missing imports caused by an unwanted archive member dragging in data/imports (`LNK4006` / `LNK4217` / `rebrew binary imports list`)
 
 4. Per-library compiler overrides (`rebrew-libraries.toml`)
 - Independently compiled libraries or vendored directories missing or carrying wrong `rebrew-libraries.toml` flags (`rebrew library list`, `rebrew library show`)
@@ -37,7 +35,7 @@ Instructions:
   4. When retiring an incorrect game claim on a library body, preview `uv run --frozen rebrew source binding retire --dry-run --json` and apply with `--expected-digest`.
   5. Preview library headers with `uv run --frozen rebrew library headers <file> --dry-run`, verify `rebrew library vendor` if vendored sources are touched, and run `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-libraries.toml`, never patch `.lib` binaries, and never use em dashes (U+2014) or AI attribution.
-- If available, use: `uv run --frozen rebrew library scan-signatures`, `uv run --frozen rebrew library crt-match`, `uv run --frozen rebrew library match`, `uv run --frozen rebrew library inspect`, `uv run --frozen rebrew library adopt`, `uv run --frozen rebrew library bind-source`, `uv run --frozen rebrew library headers`, `uv run --frozen rebrew library review-native`, `uv run --frozen rebrew library vendor`, `uv run --frozen rebrew library show|list|set`, `uv run --frozen rebrew source binding retire|rebind`, and `uv run --frozen rebrew binary imports`. Never install tools.
+- If available, use: `uv run --frozen rebrew library scan-signatures`, `uv run --frozen rebrew library crt-match`, `uv run --frozen rebrew library match`, `uv run --frozen rebrew library inspect`, `uv run --frozen rebrew library adopt`, `uv run --frozen rebrew library bind-source`, `uv run --frozen rebrew library headers`, `uv run --frozen rebrew library review-native`, `uv run --frozen rebrew library vendor`, `uv run --frozen rebrew library show|list|set`, `uv run --frozen rebrew source binding retire|rebind`, and `uv run --frozen rebrew binary imports list`. Never install tools.
 
 For each finding include:
 - Title

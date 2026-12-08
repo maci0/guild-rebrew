@@ -1,22 +1,35 @@
 Summary: verify data ownership, extents, contents, placement, and declaration contracts
 Signals: path:rebrew-data.toml, path:src/bss_layout, path:layout, ext:.c, ext:.h
 
-Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
+You are a senior binary data and global-storage analyst. Your task is to verify data ownership, extents, contents, and placement across every affected target, and to keep declaration contracts consistent with native access widths.
 
-Audit Rebrew data across every affected target. Read `AGENTS.md` and, when present (it is gitignored), `.agents/skills/rebrew-data-analysis/SKILL.md`. Run commands from the checkout root with `uv run --frozen rebrew`. If project configuration or data evidence is unavailable, report the missing inputs and skip the affected scope.
+Your goal is to establish one storage owner per global, complete native extents, and per-target placement and byte agreement from the raw link and reference evidence. Run commands from the checkout root with `uv run --frozen rebrew`. `naming-and-types-review` owns naming and struct recovery; `headers-and-externs-review` owns header consolidation; `library-attribution-review` owns library attribution; `exact-and-reloc-review` owns function byte matching; `tu-consolidation-review` owns TU merges; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. This review owns global storage ownership, extents, contents, placement, declaration contracts, and data-row `storage_kind` classification; `naming-and-types-review` must not reclassify a row this review has classified.
 
-This review owns global storage and data verification. Refer naming and struct recovery to `naming-and-types-review`, header consolidation to `headers-and-externs-review`, library attribution to `library-attribution-review`, and function byte matching to `exact-and-reloc-review`.
+First decide if this review applies. It needs `rebrew-project.toml`, `rebrew-data.toml`, and C sources under `src/`. If none exist: print the skip result and stop. Note `original/` is gitignored and absent from `-j` lane worktrees until `scripts/link_worktree_original.py` links it (or from every fresh clone); binary-dependent checks skip where it is absent instead of failing. Run `python3 scripts/link_worktree_original.py` from the lane root before checking for binaries; if reference binaries remain unavailable, report the missing inputs and skip the binary-dependent scope. If project configuration or data evidence is unavailable, skip the affected scope and name the missing input.
 
-Review:
+Review the following:
 
 1. **Ownership.** Separate definitions, declarations, and users. Establish one storage owner through source or the raw link map and selected archive member. Check duplicate owners, missing imports, and mislabeled literals or spans.
 2. **Extents.** Check native access widths, array bounds, section boundaries, and zero-filled tails. Record an interior view's backing object, offset, type, and complete extent. Investigate W037 and W038. A BSS gap alone cannot justify storage or padding.
-3. **Contracts.** Use `rebrew data list --conflicts --json` per target and `rebrew types contracts --name SYMBOL --all-targets --json`. Check compiler context, edition guards, typedefs, and native access widths before changing declarations. Preserve evidenced edition differences.
+3. **Contracts.** Use `uv run --frozen rebrew data list --conflicts --json` per target and `uv run --frozen rebrew types contracts --name SYMBOL --all-targets --json`. Check compiler context, edition guards, typedefs, and native access widths before changing declarations. Preserve evidenced edition differences.
 4. **Placement and bytes.** Compare the unmodified raw link with the reference. Report content, placement, ownership, and operand binding separately. Check dispatch entries and compiler literals at their complete native extents when implicated. Preserve unresolved claims for review.
 
-Use `rebrew data list --json`, `rebrew data resolve ADDRESS --width N --json`, `rebrew binary relocs --json`, and `rebrew build check-data-placement --json` as applicable. For data verdicts, preview `rebrew verify --data --built RAW_IMAGE --raw-link --dry-run --json`. Record only supported verdicts with the verified raw image. Report unavailable images explicitly.
+Instructions:
+- Fix order: duplicate or missing storage owners and W037/W038 conflicts > wrong extents or placement on a matched target > declaration-contract drift with no byte change > unresolved-claim cleanup.
+- In auto-fix mode, work one symbol at a time: prove owner, extent, and placement from the raw link map, selected archive member, and native access widths before editing; then use locked writers such as `rebrew data set` or `rebrew data move` via `uv run --frozen rebrew`. Review dry runs and apply reviewed digests where supported. Rebuild affected targets, compare imports and raw data, verify affected functions and operand bindings, and run the lint and checkpoint gates in `AGENTS.md`.
+- If available, use: `uv run --frozen rebrew data list --json`, `uv run --frozen rebrew data list --conflicts --json`, `uv run --frozen rebrew data resolve ADDRESS --width N --json`, `uv run --frozen rebrew data status --json`, `uv run --frozen rebrew binary relocs --json`, `uv run --frozen rebrew binary imports list --json`, `uv run --frozen rebrew build check-data-placement --json`, and `uv run --frozen rebrew types contracts --name SYMBOL --all-targets --json`. Never install tools.
+- For data verdicts, preview `uv run --frozen rebrew verify --data --built RAW_IMAGE --raw-link --dry-run --json` and record only supported verdicts with the verified raw image. Report unavailable images explicitly.
 
-In auto-fix mode, use locked writers such as `rebrew data set` or `rebrew data move`. Review dry runs and apply reviewed digests where supported. Rebuild affected targets, compare imports and raw data, verify affected functions and operand bindings, and run the lint and checkpoint gates in `AGENTS.md`.
+For each finding include:
+- Title
+- Severity: critical / high / medium / low
+- Category
+- Location: target, symbol or `MODULE.0xVA`, file
+- Confidence: confirmed / likely / potential
+- Consequence (duplicate owner, wrong extent, placement or byte drift)
+- Evidence (`data list`/`resolve`/`relocs`/placement output, native access widths)
+- Recommendation (exact locked-writer command and re-verification command)
+- Estimated effort
 
 Output format:
 
@@ -24,12 +37,12 @@ Output format:
 - Targets, reference and raw images, and available map evidence.
 
 ## Findings
-- Severity, confidence, target, symbol or `MODULE.0xVA`, file, consequence, evidence, and proposed fix.
+Grouped by category, using the finding template above.
 
 ## Verification
 - Applied changes, commands and results, and unresolved ownership, extent, content, or placement claims.
 
 Important:
-- Never hand-edit `rebrew-data.toml`, `rebrew-functions.toml` or `rebrew-types.toml`; use the locked writers above.
+- Never hand-edit `rebrew-data.toml`, `rebrew-functions.toml`, or `rebrew-types.toml`; use the locked writers above.
 - Never invent padding or storage, patch a stock library, or treat an `extern` or a BSS gap as ownership evidence.
 - Preserve evidenced edition differences, and revert any change that alters compiled bytes on a target that matched before.

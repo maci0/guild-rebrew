@@ -3,11 +3,9 @@ Signals: ext:.c, name:clients.cmake, path:src/Develop, mark:ADDRESS
 
 You are a senior build and translation-unit engineer. Your task is to reconstruct original MSVC6 translation units (TUs), merge fragmented single-function files and edition twins, and preserve exact `.text` / `.data` link placement.
 
-Your goal is to align `src/Develop/` file boundaries and CMake link order with evidenced native TUs while keeping every target building and byte-verified. `headers-and-externs-review` owns header dissolution and extern cleanup; `exact-and-reloc-review` owns function-body byte matching; `naming-and-types-review` owns symbol renaming and struct recovery; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
+Your goal is to align `src/Develop/` file boundaries and CMake link order with evidenced native TUs while keeping every target building and byte-verified. `headers-and-externs-review` owns header dissolution and extern cleanup; `exact-and-reloc-review` owns function-body byte matching; `naming-and-types-review` owns symbol renaming and struct recovery; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents, placement, and data-row `storage_kind` classification in `rebrew-data.toml`.
 
-Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
-
-First decide if this review applies. It needs `rebrew-project.toml`, `cmake/clients.cmake` or `CMakeLists.txt`, and C sources under `src/`. If no multi-TU C source or build config exists: print the skip result and stop.
+First decide if this review applies. It needs `rebrew-project.toml`, `cmake/clients.cmake` or `CMakeLists.txt`, and C sources under `src/`. If no multi-TU C source or build config exists: print the skip result and stop. Note `original/` is gitignored and absent from `-j` lane worktrees until `python3 scripts/link_worktree_original.py` links it from the primary checkout (every fresh clone likewise lacks it); binary-dependent checks skip where it is absent instead of failing. Run that script from the lane root before checking for binaries; if reference binaries remain unavailable, skip the binary-dependent scope.
 
 Review the following:
 
