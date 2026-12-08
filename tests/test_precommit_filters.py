@@ -76,6 +76,7 @@ def test_config_is_valid_and_blocks_parse() -> None:
         "cmake-lint",
         "clang-format",
         "clang-tidy",
+        "shellcheck",
         "no-library-code",
         "black",
         "ruff",
@@ -108,6 +109,15 @@ def test_header_and_allowlist_select_library_screen() -> None:
     assert "no-library-code" in _selected("src/x.h")
     assert "no-library-code" in _selected("src/x.c")
     assert "no-library-code" in _selected("scripts/library-match-allow.txt")
+
+
+def test_shell_scripts_select_shellcheck_hook() -> None:
+    # make lint and the server gate run shellcheck on both scripts; the
+    # pre-commit hook must select the same pair so green-local cannot
+    # diverge from the gate on a shell edit.
+    assert "shellcheck" in _selected("scripts/gate.sh")
+    assert "shellcheck" in _selected(".githooks/pre-push")
+    assert "gate-configs" in _selected("scripts/gate.sh")
 
 
 def test_types_store_selects_c89_hygiene() -> None:

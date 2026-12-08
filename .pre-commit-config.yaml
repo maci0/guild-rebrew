@@ -20,6 +20,16 @@ repos:
         types: [c]
         args: ['--config-file=.clang-tidy']
 
+    # Shell scripts: gate.sh and the pre-push hook only; make lint and the
+    # server gate run the same shellcheck on both, so hook, `make lint`
+    # and gate agree. Missing shellcheck fails the commit (no --no-verify
+    # path in the hooks themselves).
+    -   id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        files: '^(scripts/gate\.sh|\.githooks/pre-push)$'
+
     # Catches reversing work that duplicates a linked library. Byte-level, so
     # it does not depend on function names matching. The stock archive is
     # extracted from the toolchain image. Missing reference binaries or

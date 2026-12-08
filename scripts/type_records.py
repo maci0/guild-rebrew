@@ -1665,11 +1665,10 @@ def run_fixed_point_propagation(
                             if target_rec is not None and target_rec in records:
                                 if merge_var(dst_key, target_rec):
                                     changed = True
-                            else:
-                                # Reading an untyped field into dst makes dst unknown/incompatible
-                                if dst_key in state:
-                                    state[dst_key] = "CONFLICT"
-                                    changed = True
+                            # Reading an untyped field into dst makes dst unknown/incompatible
+                            elif dst_key in state:
+                                state[dst_key] = "CONFLICT"
+                                changed = True
 
         # 2. Check deref offset compatibility against assigned record stride
         for fn in summaries:

@@ -1056,10 +1056,9 @@ def _parse_top_level_statements(
                 pp_blocks[bid].end_line = line_idx
                 if pp_guard_stack:
                     pp_guard_stack.pop()
-            else:
-                # e.g. #include / #define inside an #if block
-                if pp_stack:
-                    pp_blocks[pp_stack[-1][0]].has_other_code = True
+            # e.g. #include / #define inside an #if block
+            elif pp_stack:
+                pp_blocks[pp_stack[-1][0]].has_other_code = True
             continue
 
         # Walk characters at brace_depth == 0 to split statements on ';' or '{'
@@ -1121,11 +1120,10 @@ def _parse_top_level_statements(
                     stmt_buf.append(ch)
                 elif stmt_buf:
                     stmt_buf.append(" ")
-            else:
-                if ch == "{":
-                    brace_depth += 1
-                elif ch == "}":
-                    brace_depth -= 1
+            elif ch == "{":
+                brace_depth += 1
+            elif ch == "}":
+                brace_depth -= 1
             i += 1
 
     return decls, pp_blocks, defined_types

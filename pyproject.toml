@@ -61,11 +61,13 @@ line-length = 100
 # unscoped use fails. PLW1510 is enabled; its 3 sites now pass check=False.
 # ANN, FIX, G, YTT, PLE, RUF100 and PIE810 (TC scoped below) also pass and are
 # enabled outright; verified with `ruff check --select` on scripts+tests.
+# PLR5501/PLR1714 also pass (3 elif sites + 1 merged comparison fixed at
+# enable time); other PLR rules (complexity, magic values) do not pass yet.
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
   "A", "ANN", "ARG", "ASYNC", "BLE", "C4", "DTZ",
   "ERA", "EXE", "FA", "FIX", "G", "ICN", "LOG", "N", "NPY", "PD", "PERF101", "PIE810", "PT",
-  "PLC0414", "PLC3002", "PLE", "PLW0108", "PLW0133", "PLW0211", "PLW1510",
+  "PLC0414", "PLC3002", "PLE", "PLR1714", "PLR5501", "PLW0108", "PLW0133", "PLW0211", "PLW1510",
   "PYI", "Q", "RET", "RSE", "RUF005", "RUF012", "RUF013", "RUF015", "RUF016",
   "RUF017", "RUF018", "RUF019", "RUF020", "RUF021", "RUF022", "RUF023", "RUF024",
   "RUF026", "RUF030", "RUF034", "RUF036", "RUF037", "RUF040", "RUF041",
@@ -99,8 +101,12 @@ ignore = ["E501"]
 # including disallow_subclassing_any/warn_unused_configs below).
 # Explicit Any in JSON-narrowing helpers remains (closing it is typing
 # work, not a config gap); the strict flags below catch new untyped gaps.
+# `strict = true` below spelling the same set: mypy --strict is a flag
+# bundle, so name it once instead of enumerating flags that can drift
+# apart from what --strict means in the pinned mypy.
 [tool.mypy]
 python_version = "3.15"
+strict = true
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
 check_untyped_defs = true

@@ -175,7 +175,7 @@ for old_path in [line.strip() for line in Path(listing).read_text().splitlines()
             report["top lines added"].append(f"{cur}: {len(new)}")
 for k, v in report.items():
     print(f"{k}: {len(v)}")
-    if k != "ported" and k != "top lines added":
+    if k not in {"ported", "top lines added"}:
         for item in v[:40]:
             print("   ", item)
 if apply:
