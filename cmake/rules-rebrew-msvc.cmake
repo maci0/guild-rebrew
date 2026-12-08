@@ -8,6 +8,8 @@ foreach(rule CREATE_STATIC_LIBRARY CREATE_STATIC_LIBRARY_IPO)
   # server export stamp, while plain archives (bss_late) go through this
   # rule with <CMAKE_AR> bare -- an unwrapped driver stamps archive member
   # times from the build shell's clock and locale.
-  string(REPLACE "<CMAKE_AR>" "${CMAKE_COMMAND} -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo <CMAKE_AR> build driver lib -- /REBREW_TOOLCHAIN:${_rebrew_cmake_profile}"
-    CMAKE_C_${rule} "${CMAKE_C_${rule}}")
+  string(CONCAT archive_command
+    "${CMAKE_COMMAND} -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo "
+    "<CMAKE_AR> build driver lib -- /REBREW_TOOLCHAIN:${_rebrew_cmake_profile}")
+  string(REPLACE "<CMAKE_AR>" "${archive_command}" CMAKE_C_${rule} "${CMAKE_C_${rule}}")
 endforeach()

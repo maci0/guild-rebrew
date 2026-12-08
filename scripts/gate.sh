@@ -57,10 +57,15 @@ s_skipped=0
 step_started=${SECONDS:-0}
 step_done() { echo "[timing] $1: $((SECONDS - step_started))s" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
 step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; }
-# Kept timings survive early exit (e.g. missing toolchain image). The
-# normal-exit total is tee'd to the same log below; log an abort only
-# when exiting nonzero, so a finished run keeps exactly one total line.
-trap 'trap_rc=$?; if [ "$trap_rc" -ne 0 ]; then echo "[timing] gate aborted rc=$trap_rc elapsed=$((SECONDS - gate_started))s" >> .scratch/gate-timings.log 2>/dev/null || true; fi' EXIT
+# Log early failures without duplicating the normal total.
+# shellcheck disable=SC2329
+gate_exit() {
+    local trap_rc=$1
+    if [ "$trap_rc" -ne 0 ]; then
+        echo "[timing] gate aborted rc=$trap_rc elapsed=$((SECONDS - gate_started))s" >> .scratch/gate-timings.log 2>/dev/null || true
+    fi
+}
+trap 'gate_exit "$?"' EXIT
 # cmake re-runs configure inside `cmake --build`, where the shell function
 # above is invisible: toolchain-rebrew-msvc.cmake needs a real executable on
 # PATH or REBREW_EXECUTABLE (absolute). Export the resolved one so a bare
@@ -473,7 +478,7 @@ if cmp -s original/Server/server.dll build/server.dll; then
     echo "  of which: 0 differing bytes in the common prefix, 0 bytes of size shortfall"
 elif [ ! -f original/Server/server.dll ] || [ ! -f build/server.dll ]; then
     echo "REGRESSION: missing deliverable or reference for byte comparison"
-    ls -l original/Server/server.dll build/server.dll 2>&1 | head -3
+    stat -c '%n: %s bytes' original/Server/server.dll build/server.dll 2>&1 | head -3
     rc=1
 else
     echo "REGRESSION: the deliverable differs from the reference"
