@@ -269,7 +269,7 @@ add_c_warning(parentheses)
 if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
   set(REBREW_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
 else()
-  # Bare host `rebrew` is unpinned (uv.lock pins 6.118.0); refuse it like
+  # Bare host `rebrew` is unpinned (uv.lock pins 6.119.0); refuse it like
   # cmake/toolchain-rebrew-msvc.cmake refuses a PATH fallback.
   message(FATAL_ERROR "pinned rebrew not found at ${PROJECT_SOURCE_DIR}/.venv/bin/rebrew; "
     "run 'make setup' (or 'uv sync --frozen --extra dev') first")

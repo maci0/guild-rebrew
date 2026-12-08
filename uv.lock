@@ -448,8 +448,8 @@ dev = [
 requires-dist = [
     { name = "black", marker = "extra == 'dev'", specifier = "==26.12.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.2.0" },
-    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.118.0.tar.gz" },
-    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.118.0.tar.gz" },
+    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.119.0.tar.gz" },
+    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.119.0.tar.gz" },
     { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/releases/download/v10.0.0/recoverage-10.0.0-py3-none-any.whl" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.17.6" },
     { name = "ty", marker = "extra == 'dev'", specifier = "==1.3.0" },
@@ -1257,9 +1257,10 @@ wheels = [
 
 [[package]]
 name = "rebrew"
-version = "6.118.0"
-source = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.118.0.tar.gz" }
+version = "6.119.0"
+source = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.119.0.tar.gz" }
 dependencies = [
+    { name = "brotli" },
     { name = "cachetools" },
     { name = "capstone" },
     { name = "click" },
@@ -1286,7 +1287,7 @@ dependencies = [
     { name = "tree-sitter-c" },
     { name = "typer" },
 ]
-sdist = { hash = "sha256:6e616f95461bce37460e7a38c58707df5850bbc2269a1a1092405681c5ddd0c7" }
+sdist = { hash = "sha256:2c1ccb88aabe5baa3ef447f58bd5bcec39b7e1b91eec0c7629d199835b2b54cf" }
 
 [package.optional-dependencies]
 binsync = [
@@ -1300,6 +1301,7 @@ prove = [
 [package.metadata]
 requires-dist = [
     { name = "angr", marker = "extra == 'prove'", specifier = ">=10.0.8,<11" },
+    { name = "brotli", specifier = ">=1.2.1,<2" },
     { name = "cachetools", specifier = ">=7.3.5,<8" },
     { name = "capstone", specifier = ">=5.0.9,<6" },
     { name = "click", specifier = ">=8.5.1,<9" },
