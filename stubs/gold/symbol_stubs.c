@@ -81,7 +81,6 @@ int ai_ScoreVerpruegeln = 0;
 const char ai_SlotSearchStepTable[1] = {0};
 const int ai_SmallCellSearchSteps[1] = {0};
 const int ai_SmallPrimeSteps[1] = {0};
-int ai_StartAmtsbewerbung = 0;
 int ai_StartApsSparen = 0;
 int ai_StartBetriebUpgraden = 0;
 int ai_StartBildung = 0;
@@ -620,6 +619,7 @@ int d3_OctreeSqDistCenter[1] = {0};
 int d3_OctreeTablesInitialized = 0;
 int d3_PrefixObjectCount = 0;
 char ** d3_PrefixObjectList = 0;
+float d3_ProjectileTimeScale = 0;
 int d3_ProjectionDist = 0;
 float d3_ProjectionScaleY = 0;
 char d3_QuadtreeLinkPool[1] = {0};
@@ -953,6 +953,7 @@ const float flt_9_0 = 0;
 const float flt_9_81 = 0;
 const float flt_half_pi = 0;
 const float flt_inv_120_0 = 0;
+float flt_inv_148 = 0;
 const float flt_inv_252 = 0;
 const float flt_inv_42 = 0;
 const float flt_inv_60 = 0;
@@ -4304,10 +4305,6 @@ int __cdecl d2_RunBuergerrechtDialog(void)
 	return 0;
 }
 
-void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* a)
-{
-}
-
 int __cdecl d2_RunCardGameDialog(void)
 {
 	return 0;
@@ -5059,11 +5056,6 @@ void __cdecl d3_ShowPflanzenMapEntries(int a)
 }
 
 int __cdecl d3_StartCameraFlight(int a, int b, int c, int d)
-{
-	return 0;
-}
-
-int __cdecl d3_StepProjectileHeun(void* a)
 {
 	return 0;
 }

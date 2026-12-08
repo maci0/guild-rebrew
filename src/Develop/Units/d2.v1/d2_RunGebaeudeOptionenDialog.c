@@ -104,7 +104,7 @@ void d2_RunTechTreeDialog(int a, int b);
 void d2_ShowSellGebaeudeDialog(char* a);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_Panel_gebaeude_optionen_pergament[34];
-void d2_RunBuildingUpgradeDialog(unsigned char* a);
+void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry);
 void d2_RunSellGebaeudeDialog(char* a);
 void d2_ShowTechTreeEffects(int a);
 void d2_RunFireExtinguishDialog(char* a);
@@ -358,7 +358,7 @@ after_build:
 		}
 		if (d2_CurrentElementId == v.h18 && gm_ClientModeFlags >= 0) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_RunBuildingUpgradeDialog((unsigned char*) ent);
+			d2_RunBuildingUpgradeDialog((BUILDING_RECORD*) ent);
 			goto tail_on;
 		}
 		if (d2_CurrentElementId == v.h30 && gm_ClientModeFlags >= 0) {

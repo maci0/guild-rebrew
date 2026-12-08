@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_projectile_entry.h"
 extern char d3_ZeroRotationVec4[];
 /*
  * Per frame update of the eight "kugel" sprite slots.
@@ -46,7 +47,7 @@ extern float flt_inv_60;
 int gm_GetElapsedMinutes(char*, char*);
 void d3_SelectSceneContext(int, int);
 int d3_StepBallisticProjectile(Sefde0Entry*);
-int d3_StepProjectileHeun(Sefde0Entry*);
+int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_DestroyObject(void*);
 void d3_SetNodePosition(char*, int*);
@@ -102,7 +103,7 @@ void d3_UpdateCannonProjectiles(void)
 						if (SLOTS[slot].mode == 0) {
 							runs = d3_StepBallisticProjectile(&SLOTS[slot].entry[i]);
 						} else {
-							runs = d3_StepProjectileHeun(&SLOTS[slot].entry[i]);
+							runs = d3_StepProjectileHeun((D3_PROJECTILE_ENTRY*) &SLOTS[slot].entry[i]);
 						}
 						if (runs != 0) {
 							if (SLOTS[slot].objects[i] == 0) {

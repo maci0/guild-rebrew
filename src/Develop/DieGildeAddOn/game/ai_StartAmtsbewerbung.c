@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
@@ -21,6 +22,7 @@ extern unsigned short gm_RandomMod(unsigned short n);
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x00496e60 */
+/* ADDRESS: GOLD 0x00497480 */
 /* ADDRESS: GOLDDE 0x00485900 */
 int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
 {

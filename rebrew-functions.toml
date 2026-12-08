@@ -778889,25 +778889,36 @@ symbol = "_d2_SelectControl"
 kind = "FUNCTION"
 ["GOLD.0x00497480"]
 size = 406
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:43+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T21:37:11+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
+name = "ai_StartAmtsbewerbung"
+symbol = "_ai_StartAmtsbewerbung"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 88.888888
 
 ["GOLD.0x00497480".verification]
-source_hash = "6c3328a5b456bf1199eaf80181916ef449b0360df56eb4ac8504de06f6e9fb86"
-reference_hash = "83aba21d33cde2f95e8714b88ce6f5171528e0403f7baf18287ba5455bba8374"
-reference_size = "416"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "96f451232ac1e652c66232ccbaeebb53436cfcec1365c166244ef28d30fad539"
+reference_hash = "0c8b03ce193b459588feb04a4a1de1aae80ef4606e1952c89a22f8f39f907f3f"
+reference_size = "406"
+headers_hash = "817bdc202cdf36483a7697ca5b159ea571d86c4ff38abc3b474a0a4ab649fa77"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x497480"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "ba03983e380fd2b38242f226997088363e164a44d4ade4be3a5b8deb8d7ae5d6"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:54+00:00"
+defines = "REBREW_GOLD"
+input_hash = "88b822cea2276a8007a2ddf0126616139a0a92e289cec70560afd7ed50b6c25c"
+aligned_pairs = 128
+target_instructions = 144
+candidate_instructions = 144
+hunks = 8
+similarity = 88.888888
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T21:37:11+00:00"
 
 [["GOLD.0x00497480".binding_history]]
 action = "retire"
@@ -778942,6 +778953,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x00497480".binding_history.replacement]
+
+[["GOLD.0x00497480".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00497480 pairs with GOLDTL 0x00496e60 ai_StartAmtsbewerbung: same link-order slot between twins bound in both clients, every row in the gap equal in size"
+changed_at = "2026-12-08T21:37:03.610990+00:00"
+counterpart_va = 0
+
+["GOLD.0x00497480".binding_history.previous]
+size = 406
+
+["GOLD.0x00497480".binding_history.previous.verification]
+source_hash = "6c3328a5b456bf1199eaf80181916ef449b0360df56eb4ac8504de06f6e9fb86"
+reference_hash = "83aba21d33cde2f95e8714b88ce6f5171528e0403f7baf18287ba5455bba8374"
+reference_size = "416"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x497480"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "ba03983e380fd2b38242f226997088363e164a44d4ade4be3a5b8deb8d7ae5d6"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:54+00:00"
+
+["GOLD.0x00497480".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c"
+name = "ai_StartAmtsbewerbung"
+symbol = "_ai_StartAmtsbewerbung"
+kind = "FUNCTION"
 ["GOLD.0x004044a0"]
 size = 404
 updated_by = "test"
@@ -846240,7 +846283,11 @@ kind = "FUNCTION"
 ["GOLD.0x005b77e0"]
 size = 1260
 updated_by = "rehome"
-updated_at = "2026-12-03T12:15:33+00:00"
+updated_at = "2026-12-08T21:38:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c"
+name = "d2_RunBuildingUpgradeDialog"
+symbol = "_d2_RunBuildingUpgradeDialog"
+kind = "FUNCTION"
 
 ["GOLD.0x005b77e0".verification]
 source_hash = "fcc558942b7bc9d7169abef2e8bbe57f3cbd87d1cc45cebdd7498f3733aa994f"
@@ -846299,6 +846346,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x005b77e0".binding_history.replacement]
 
 
+
 [["GOLD.0x005b77e0".binding_history]]
 action = "rebind"
 reason = "GOLD twin of GOLDTL 0x005c30e0 (d2_RunBuildingUpgradeDialog); verified by native order and disassembly"
@@ -846330,6 +846378,7 @@ file = "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c"
 name = "d2_RunBuildingUpgradeDialog"
 symbol = "_d2_RunBuildingUpgradeDialog"
 kind = "FUNCTION"
+
 
 [["GOLD.0x005b77e0".binding_history]]
 action = "retire"
@@ -846369,6 +846418,43 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-12-03T11:17:40+00:00"
 
 ["GOLD.0x005b77e0".binding_history.replacement]
+
+[["GOLD.0x005b77e0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005b77e0 pairs with GOLDTL 0x005c30e0 d2_RunBuildingUpgradeDialog: equal native size and every aligned direct call site from functions bound in both clients agrees"
+changed_at = "2026-12-08T21:38:42.905920+00:00"
+counterpart_va = 0
+
+["GOLD.0x005b77e0".binding_history.previous]
+size = 1260
+
+["GOLD.0x005b77e0".binding_history.previous.verification]
+source_hash = "fcc558942b7bc9d7169abef2e8bbe57f3cbd87d1cc45cebdd7498f3733aa994f"
+reference_hash = "28909de2237377f28befa2f3d69309d8ef517be6b7317b3936bdb4f0fd9119a2"
+reference_size = "1260"
+headers_hash = "a751a380bb525e5e5132c516ece6fbb1f561f4c142bb8184b2d4b8da7ddcfe0e"
+compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5b77e0"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "98fda8cd867aaea7a945ea168f1f40db3a469e8040f5ddcd12504fed531866d1"
+aligned_pairs = 348
+target_instructions = 377
+candidate_instructions = 378
+hunks = 17
+similarity = 92.18543046357615
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-03T11:17:40+00:00"
+
+["GOLD.0x005b77e0".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c"
+name = "d2_RunBuildingUpgradeDialog"
+symbol = "_d2_RunBuildingUpgradeDialog"
+kind = "FUNCTION"
 ["GOLD.0x005b3280"]
 size = 1271
 updated_by = "rehome"
@@ -847909,7 +847995,11 @@ kind = "FUNCTION"
 ["GOLD.0x005dcb20"]
 size = 1318
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
+updated_at = "2026-12-08T21:38:54+00:00"
+file = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
+name = "d3_StepProjectileHeun"
+symbol = "_d3_StepProjectileHeun"
+kind = "FUNCTION"
 
 ["GOLD.0x005dcb20".verification]
 source_hash = "e197d917e548a086fcfe1b28372b5e172cd0c7574ccf9308692cd50b8f84b092"
@@ -847961,6 +848051,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005dcb20".binding_history.replacement]
+
+[["GOLD.0x005dcb20".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005dcb20 pairs with GOLDTL 0x005e9da0 d3_StepProjectileHeun: equal native size and every aligned direct call site from functions bound in both clients agrees"
+changed_at = "2026-12-08T21:38:54.303527+00:00"
+counterpart_va = 0
+
+["GOLD.0x005dcb20".binding_history.previous]
+size = 1318
+
+["GOLD.0x005dcb20".binding_history.previous.verification]
+source_hash = "e197d917e548a086fcfe1b28372b5e172cd0c7574ccf9308692cd50b8f84b092"
+reference_hash = "4299b8744baec3fb6d13d3f0d50ae477b8c76ef9661cd4cec778337fc56fd9a0"
+reference_size = "1328"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5dcb20"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "5ac45085f0beaa736a146cf1e56edc4f36a68697d14a82dde507d9c04911c84d"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005dcb20".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
+name = "d3_StepProjectileHeun"
+symbol = "_d3_StepProjectileHeun"
+kind = "FUNCTION"
 ["GOLD.0x0054d4b0"]
 size = 1317
 updated_by = "rehome"
@@ -877206,6 +877328,9 @@ evidence = "native 0x440105..0x440132 is the reviewed fixed-EBX nonzero fill cor
 source_hash = "0615bdbe766ca9902e30aaadad90e6474a9703fd557f3a633f164d81a7840801"
 evidence = "Reviewed native fixed-EBX zero-fill at 0x496ea7..0x496ec7: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Native sets count 24 at 0x496e9d and destination at 0x496ea4. Batch 5 changes surrounding C order and branch layout only; inline core unchanged. Evidence: .scratch/fleet/recorded/b5/native-496e60.json. Reviewed 2026-12-01 after a C-only keep (ai_SelectBestMethod prototype id as int, a common return of r, the German day-word address): no __asm or #pragma line changed (git diff), and rebrew diff 0x00496e60 shows the fill core 0x496ea7..0x496ec7 and the stores at 0x496e9d and 0x496ea4 equal instruction for instruction."
 
+[source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLD]
+source_hash = "0615bdbe766ca9902e30aaadad90e6474a9703fd557f3a633f164d81a7840801"
+evidence = "Native Gold 0x00497480 carries the rep stosb / rep stosd / rep stosb alignment-split fill at 0x004974d9-0x004974e7, the same core this __asm block reproduces for GOLDTL 0x496ea7-0x496ec7"
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c".ai_RegisterSocialMethods.GOLD]
 source_hash = "abf2d032f844c0d4d9a256f46bffc4e5c8289b05039f8d4b696b51dcc1414c66"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."

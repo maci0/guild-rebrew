@@ -37,6 +37,9 @@ typedef struct GOLDTL_EntType5c30 {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 #ifdef REBREW_GOLD
 #endif
 extern pos14_7f4c00 gm_GameTime;
@@ -59,6 +62,7 @@ void cm_SendCopyEntityData(char*);
 void cm_SendTraceEnd(char*);
 
 /* ADDRESS: GOLDTL 0x005c30e0 */
+/* ADDRESS: GOLD 0x005b77e0 */
 /* ADDRESS: GOLDDE 0x005a5520 */
 void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 {

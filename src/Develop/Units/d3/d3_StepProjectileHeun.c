@@ -3,6 +3,9 @@ extern float d3_ProjectileTimeScale;
 extern float flt_inv_148;
 extern float flt_9_81;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern volatile int gm_GameTicks;
+#endif
 extern int tp_ch_PathGrid;
 
 char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
@@ -17,6 +20,7 @@ int d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
  * States: obj+0x5c 1 flying, 2 impact, 3 expired.
  */
 /* ADDRESS: GOLDTL 0x005e9da0 */
+/* ADDRESS: GOLD 0x005dcb20 */
 /* ADDRESS: GOLDDE 0x005ca8c0 */
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 {
