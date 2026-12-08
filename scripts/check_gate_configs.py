@@ -225,6 +225,30 @@ def _check_python_version(path: Path) -> list[str]:
     return []
 
 
+def _check_precommit_config(path: Path) -> list[str]:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return [f".pre-commit-config.yaml unreadable: {exc}"]
+    if not text.strip():
+        return [".pre-commit-config.yaml empty -- gate config not validated"]
+    try:
+        import yaml
+    except ImportError:
+        # pre-commit parses this file before any hook runs; without
+        # PyYAML a shape check still catches an emptied/misplaced file.
+        if "repos:" not in text:
+            return [".pre-commit-config.yaml must define repos -- not validated"]
+        return []
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        return [f".pre-commit-config.yaml unreadable as YAML: {exc}"]
+    if not isinstance(data, dict) or not isinstance(data.get("repos"), list):
+        return [".pre-commit-config.yaml must define a repos list -- not validated"]
+    return []
+
+
 def _check_checkpoint_exceptions(path: Path) -> list[str]:
     try:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -335,6 +359,8 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
         errors += _check_python_version(root / ".python-version")
     if _wanted("docs/checkpoint-exceptions.txt"):
         errors += _check_checkpoint_exceptions(root / "docs/checkpoint-exceptions.txt")
+    if _wanted(".pre-commit-config.yaml"):
+        errors += _check_precommit_config(root / ".pre-commit-config.yaml")
     if wanted is not None:
         handled = {
             rel
@@ -351,6 +377,7 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
                 errors.append(f"{rel} wanted but no JSON check covers it -- not validated")
         for rel in sorted(wanted - handled):
             if rel in SHELL_SCRIPTS or rel in (
+                ".pre-commit-config.yaml",
                 ".clang-format",
                 ".clang-tidy",
                 ".cmake-format.json",

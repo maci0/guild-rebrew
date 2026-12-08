@@ -530,10 +530,11 @@ def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
 
 
 def test_gate_recovery_hint_works_on_cmake_319() -> None:
-    # docs/build.md requires CMake 3.19+; --toolchain needs 3.21+. The gate's
-    # restore hint must use -DCMAKE_TOOLCHAIN_FILE (the documented equivalent)
-    # and name the server flags, or a contributor on 3.19/3.20 (or any version
-    # copying defaults) rebuilds the wrong tree from the hint.
+    # docs/build.md and CMakeLists.txt require CMake 3.21+ (the version
+    # --toolchain first shipped in). The gate's restore hint must use
+    # -DCMAKE_TOOLCHAIN_FILE (the documented equivalent) and name the
+    # server flags, or a contributor copying defaults rebuilds the
+    # wrong tree from the hint.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert "--toolchain cmake/" not in gate
     assert "-DCMAKE_TOOLCHAIN_FILE=" in gate

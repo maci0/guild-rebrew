@@ -110,6 +110,22 @@ def test_broken_uv_lock_fails_closed(tmp_path: Path) -> None:
     assert "uv.lock unreadable as TOML" in result.stdout, result.stdout
 
 
+def test_broken_precommit_config_fails_closed(tmp_path: Path) -> None:
+    # The gate-configs hook selects .pre-commit-config.yaml itself; a
+    # malformed one must fail here, not only in pre-commit's own parse.
+    _fixture(tmp_path)
+    (tmp_path / ".pre-commit-config.yaml").write_text("repos: [unclosed\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(tmp_path), ".pre-commit-config.yaml"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stdout
+    assert ".pre-commit-config.yaml unreadable as YAML" in result.stdout, result.stdout
+
+
 def test_bogus_tidy_check_fails_closed(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / ".clang-tidy").write_text(
