@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
 void m_FreeTracked(void*);
-int fcn_00442080(char *p, int a, int b);
+int d3_LoadFloorTextureMipmaps(char *p, int a, int b);
 /* ADDRESS: GOLD 0x00442210 */
 int d3_RebuildFloorTextureLayer(char *p, int a, int b)
 {
@@ -15,7 +15,7 @@ int d3_RebuildFloorTextureLayer(char *p, int a, int b)
         if (*slot) { m_FreeTracked(*slot); *slot = 0; }
         slot += 8;
     } while (--count);
-    result = fcn_00442080(p, a, b);
+    result = d3_LoadFloorTextureMipmaps(p, a, b);
     if (result >= 0) {
         d3_ResetFloorTileCache();
         d3_InvalidateFloorChunks(p);

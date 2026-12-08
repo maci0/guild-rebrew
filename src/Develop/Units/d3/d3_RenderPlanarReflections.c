@@ -53,10 +53,10 @@ extern float d3_ReflectionNormalMatrix[16];
 extern char d3_ReflectionPassActive;
 
 void d3_UpdateObjectCameraTransform(Ent*, char*, int);
-Mat* __stdcall fcn_005ebea2(Mat*, float*, Mat*);
+Mat* __stdcall D3DXMatrixInverseDispatch(Mat*, float*, Mat*);
 Mat* __stdcall D3DXMatrixTranspose(Mat*, Mat*);
-Plane* __stdcall fcn_005ee04a(Plane*, Plane*, Mat*);
-Plane* __stdcall fcn_005ed45f(void*, Plane*);
+Plane* __stdcall D3DXPlaneTransformDispatch(Plane*, Plane*, Mat*);
+Plane* __stdcall D3DXMatrixReflectDispatch(void*, Plane*);
 void d3_VisitSceneObjects(int, int, int, void (*)(void), void*);
 
 
@@ -74,15 +74,15 @@ void d3_RenderPlanarReflections(Ent* e)
 	if (!(e->flags & 0x20) || !(e->flags & 0x40)) {
 		d3_UpdateObjectCameraTransform(e, d3_ActiveCamera, 0);
 	}
-	fcn_005ebea2(&m, 0, &e->xf->a);
+	D3DXMatrixInverseDispatch(&m, 0, &e->xf->a);
 	D3DXMatrixTranspose(&m, &m);
-	fcn_005ee04a(&p, &e->inst->model->plane, &m);
-	fcn_005ed45f(&big, &p);
-	fcn_005ebea2(&m, 0, &e->xf->b);
+	D3DXPlaneTransformDispatch(&p, &e->inst->model->plane, &m);
+	D3DXMatrixReflectDispatch(&big, &p);
+	D3DXMatrixInverseDispatch(&m, 0, &e->xf->b);
 	D3DXMatrixTranspose(&m, &m);
-	fcn_005ee04a(&p, &e->inst->model->plane, &m);
-	fcn_005ed45f((Mat*) d3_ReflectionMatrix, &p);
-	fcn_005ebea2((Mat*) d3_ReflectionNormalMatrix, 0, (Mat*) d3_ReflectionMatrix);
+	D3DXPlaneTransformDispatch(&p, &e->inst->model->plane, &m);
+	D3DXMatrixReflectDispatch((Mat*) d3_ReflectionMatrix, &p);
+	D3DXMatrixInverseDispatch((Mat*) d3_ReflectionNormalMatrix, 0, (Mat*) d3_ReflectionMatrix);
 	D3DXMatrixTranspose((Mat*) d3_ReflectionNormalMatrix, (Mat*) d3_ReflectionNormalMatrix);
 	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
 	d3_ReflectionPassActive = 1;

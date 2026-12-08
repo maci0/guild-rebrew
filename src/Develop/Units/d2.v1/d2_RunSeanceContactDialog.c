@@ -1,6 +1,6 @@
 int main_RunFrameLoop(int, int);
 int RegisterStatusText(int, int, int);
-void fcn_005868d0(int);
+void d2_RunSeanceAction(int);
 
 extern int sv_ClickedObjekt;
 /* ADDRESS: GOLD 0x00587960 */
@@ -15,6 +15,6 @@ void d2_RunSeanceContactDialog(int a)
 		r = RegisterStatusText(0x62a83c, *(int *)0x144a764, 0x16);
 		g = sv_ClickedObjekt;
 		if (g != 0 && g == r)
-			fcn_005868d0(a);
+			d2_RunSeanceAction(a);
 	} while (main_RunFrameLoop((int) d2_RunSeanceContactDialog, 0x67fff) != 0);
 }

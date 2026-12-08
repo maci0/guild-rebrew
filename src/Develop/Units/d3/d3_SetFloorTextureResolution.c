@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-void fcn_0043f300(void *p);
+void d3_BuildFloorTileAtlasCoordinates(void *p);
 /* ADDRESS: GOLD 0x0043f8a0 */
 void d3_SetFloorTextureResolution(unsigned int n)
 {
@@ -14,6 +14,6 @@ void d3_SetFloorTextureResolution(unsigned int n)
     *(unsigned char *)0x633750 = 6 - shift;
     level = (n >> 7);
     if (level <= 2) *(unsigned char *)0x633751 = level;
-    fcn_0043f300((void *)0xfc0d60);
+    d3_BuildFloorTileAtlasCoordinates((void *)0xfc0d60);
     d3_ResetFloorTileCache();
 }

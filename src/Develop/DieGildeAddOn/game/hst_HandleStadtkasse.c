@@ -21,7 +21,7 @@ void io_FormatTextBuffer(void*, int, ...);
  * addresses the 0x200 scratch buffer off ebp; section 13 of
  * archived docs/msvc6-c-shapes.md.
  *
- * The out-length of fcn_004ae080 lives in the dead a4 argument home
+ * The out-length of gm_IsSlotNpcPerson lives in the dead a4 argument home
  * ([ebp+0x14]) while the frame keeps only three slots.  msvc6 only packs it
  * there when the local is declared in its own block after the block-fill
  * (declaring it with the other locals spends a fourth slot and compiles the

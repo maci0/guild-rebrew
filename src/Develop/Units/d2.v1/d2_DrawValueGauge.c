@@ -39,7 +39,7 @@ void d2_DrawDefaultFontText(int x, int y, void* surf, char* text, int flags);
 void d2_AddDirtyRect(int x, int y, int w, int h);
 unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 void d2_WritePixel16(int x, int y, unsigned int col, void* surf);
-void fcn_00479b80(int x, int y, unsigned int col, void* surf);
+void d2_SetPixel16(int x, int y, unsigned int col, void* surf);
 void d2_DrawWrappedText(int slot, int val, char* out);
 void d2_RenderWrappedText(int x, int y, int w, int h, void* surf, char* text, int flags);
 int d2_CalcTextWidth(char* text, int font);
@@ -203,7 +203,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
-					fcn_00479b80(((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
+					d2_SetPixel16(((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
 						((short*) elem)[9] + y + ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
 						packed, surface);
 				}

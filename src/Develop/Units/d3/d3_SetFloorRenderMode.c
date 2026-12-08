@@ -1,4 +1,4 @@
-void fcn_00441db0(int);
+void d3_ReleaseFloorGeometryBuffers(int);
 void d3_InitFloorGeometryBuffers(int);
 void d3_RebuildFloorLightMask(int);
 
@@ -9,7 +9,7 @@ void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag)
 
 	cur = *(unsigned char *)(obj + 0x1c71);
 	if ((cur & 0xf) != tag) {
-		fcn_00441db0(obj);
+		d3_ReleaseFloorGeometryBuffers(obj);
 		cur = *(unsigned char *)(obj + 0x1c71);
 		*(unsigned char *)(obj + 0x1c71) = ((cur & ~0xf) | (tag & 0xf));
 		d3_InitFloorGeometryBuffers(obj);

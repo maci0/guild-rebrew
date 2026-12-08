@@ -6,7 +6,7 @@ extern char s_5fb698[];
 extern char s_5fb67c[];
 
 char* m_alloc(int size, char* tag);
-void fcn_0043ce60(char* o);
+void d3_InitSceneObject(char* o);
 void strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLD 0x0043c570 */
@@ -18,7 +18,7 @@ char* d3_SpawnObject(int kind, char* name)
 	if (kind >= 5) {
 		((D3_OBJECT_VIEW_GOLD*) o)->f_1e8.p = m_alloc(0x1ac, s_5fb67c);
 	}
-	fcn_0043ce60(o);
+	d3_InitSceneObject(o);
 	if (kind >= 5) {
 		switch (name[0]) {
 		case 'p':

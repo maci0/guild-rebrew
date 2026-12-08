@@ -15,9 +15,9 @@ void __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
 #include <stdio.h>
 void* m_alloc(int, char*);
 void m_FreeTracked(void*);
-void fcn_0041dec0(void);
+void dd_LockDrawingBuffer(void);
 void d2_CopySurface16ToRgb24(int, int, int, int, int, int, int, void*);
-void fcn_0041e050(void);
+void dd_UnlockDrawingBuffer(void);
 void nt_InitBroadcastSocket(char*, int, int, void*);
 #endif
 
@@ -33,9 +33,9 @@ void d2_SaveScreenshot(void)
 	main_RunFrameLoop(0, main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", (*(int*) 0x6f2674)++);
 	p = m_alloc((d2_ScreenHeight) * (d2_ViewportWidth) * 3, "f3_sv_t:d");
-	fcn_0041dec0();
+	dd_LockDrawingBuffer();
 	d2_CopySurface16ToRgb24(0, 0, d2_ViewportWidth, d2_ScreenHeight, *(int*) 0x1463590, 0, 0, p);
-	fcn_0041e050();
+	dd_UnlockDrawingBuffer();
 	nt_InitBroadcastSocket(buf, d2_ViewportWidth, d2_ScreenHeight, p);
 	m_FreeTracked(p);
 	d2_ShowStatusBanner(*(char**) 0x144adb4);

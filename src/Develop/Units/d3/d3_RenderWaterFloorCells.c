@@ -12,8 +12,8 @@ typedef struct Cell {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-float* __stdcall fcn_005ec410(float*, float, float, float);
-float* __stdcall fcn_005eb970(float*, float*, float*);
+float* __stdcall D3DXMatrixTranslationDispatch(float*, float, float, float);
+float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
 void d3_UpdateAnimatedFloorMaterials(int, int, int);
 void d3_RenderFloorCellWater(char*, Cell*);
 
@@ -25,9 +25,9 @@ void d3_RenderWaterFloorCells(char* o, char flag)
 	int a;
 	int b;
 
-	fcn_005ec410(m, *(float*) (o + 0x50) - *(float*) ((d3_ActiveCamera) + 0x4c), *(float*) (o + 0x54) - *(float*) ((d3_ActiveCamera) + 0x50),
+	D3DXMatrixTranslationDispatch(m, *(float*) (o + 0x50) - *(float*) ((d3_ActiveCamera) + 0x4c), *(float*) (o + 0x54) - *(float*) ((d3_ActiveCamera) + 0x50),
 	             *(float*) (o + 0x58) - *(float*) ((d3_ActiveCamera) + 0x54));
-	fcn_005eb970(m, m, (float*) ((d3_ActiveCamera) + 0x18c));
+	D3DXMatrixMultiplyDispatch(m, m, (float*) ((d3_ActiveCamera) + 0x18c));
 	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, m);
 	if (flag != 0) {
 		d3_UpdateAnimatedFloorMaterials(gm_GameTicks, *(unsigned char*) (o + 0x8035), *(int*) (o + 0x7da0));

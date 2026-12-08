@@ -48,7 +48,7 @@ int hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_text, int 
 	}
 	/* The original keeps the scratch buffer pointer and its length in the
 	 * dead a2/a3 argument homes ([ebp+0xc], [ebp+0x10]) and passes their
-	 * addresses to fcn_004ae080, which is why no extra frame slot is
+	 * addresses to gm_IsSlotNpcPerson, which is why no extra frame slot is
 	 * allocated here; with separate locals msvc6 spills them instead
 	 * (object 0x208 frame instead of 0x204). */
 	tbl = (int) buf;

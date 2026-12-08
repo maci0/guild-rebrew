@@ -9,7 +9,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_HasActiveSpecialObject(char* rec, int mode);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
 int gm_GetBuildingTypeCategory(int type);
-char* fcn_00503e80(void);
+char* gm_FindNextFilteredEntity(void);
 void io_FormatTextBuffer(char* buf, int fmt, int a, int b, int c, int d);
 void he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
 
@@ -45,7 +45,7 @@ int gm_HandleMsg30DamageWorker(unsigned short* request)
 					list[count] = (int) e;
 					count++;
 				}
-				e = fcn_00503e80();
+				e = gm_FindNextFilteredEntity();
 			} while (e != 0);
 			if (count != 0) {
 				pick = list[gm_RandomMod(count) & 0xffff];

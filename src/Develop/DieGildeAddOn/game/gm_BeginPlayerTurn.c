@@ -139,7 +139,7 @@ void* gm_QueryEntities(int, int, int, int);
 int gm_NextEntityQueryMatch(void);
 int gm_IsLocalSimEntity(void*);
 void ch_SetVisible(int, int);
-void* fcn_00503e80(void);
+void* gm_FindNextFilteredEntity(void);
 int gm_GetBuildingTypeCategory(int);
 int ai_IsEntityTurnActive(void*);
 unsigned short gm_RandomMod(int);
@@ -171,7 +171,7 @@ void msx_FadeMasterVolumeIfTrackActive(float, int);
 #define d2_RestoreHudPanels ((void (*)(void))0x524050)
 #define ai_IsEntityTurnActive ((int (*)(void*))0x47dd80)
 #define gm_IsNpcEntityState ((int (*)(void*))0x47e8a0)
-#define fcn_00503e80 ((void* (*)(void))0x501030)
+#define gm_FindNextFilteredEntity ((void* (*)(void))0x501030)
 #define gm_LocalPlayerSlot (*(int*)0x6f25b8)
 #define gm_ClientModeFlags (*(unsigned char*)0x6f23f8)
 #define gm_TurnTickCounter (*(int*)0x6f2598)
@@ -584,7 +584,7 @@ void gm_BeginPlayerTurn(void)
 						}
 					}
 				}
-			} while ((obj = fcn_00503e80()) != 0);
+			} while ((obj = gm_FindNextFilteredEntity()) != 0);
 		}
 
 		obj = gm_StartFilteredEntitySearch(1, 4, i);
@@ -639,7 +639,7 @@ void gm_BeginPlayerTurn(void)
 				}
 next2:
 				;
-			} while ((obj = fcn_00503e80()) != 0);
+			} while ((obj = gm_FindNextFilteredEntity()) != 0);
 		}
 	}
 

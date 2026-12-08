@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-float* __stdcall fcn_005eb970(float*, const float*, const float*);
+float* __stdcall D3DXMatrixMultiplyDispatch(float*, const float*, const float*);
 
 
 /* Samples a model's current animation blend: interpolated position and the
@@ -32,7 +32,7 @@ int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 	    (float) blend[2] / *(int*) (*(char**) (blend[0x1a] + 0x15c) + blend[0] * 0xc0 + 4), pos);
 	d3_BuildEulerRotationMatrix(rot0, m0);
 	d3_BuildEulerRotationMatrix(rot1, m1);
-	fcn_005eb970(m, m0, m1);
+	D3DXMatrixMultiplyDispatch(m, m0, m1);
 	d3_MatrixToEulerAngles(m, rot);
 	return 1;
 }

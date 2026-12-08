@@ -41,7 +41,7 @@ extern unsigned char main_WindowActivated;
 extern int d3e_EventHandlerResolver;
 #include "Develop/Units/d3/d3_animation.h"
 
-void fcn_0042cbc0(char*, int);
+void txt_CompileTextResources(char*, int);
 int txt_LoadTextDefinitionList(char*);
 void ReportClientMessage(char*);
 void txt_ResetHistoryTextBanks(void);
@@ -82,7 +82,7 @@ int main_OpenEngine(void)
 	d2_SuppressOverlay = 1;
 	if (main_SoundEnabledInitFlag != 0) {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
-		fcn_0042cbc0(path, 0);
+		txt_CompileTextResources(path, 0);
 	} else {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		if (txt_LoadTextDefinitionList(path) == 0) {

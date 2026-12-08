@@ -22,9 +22,9 @@ extern float g_fc2ddc;
 extern float g_5ebaa0;
 extern float g_5eb780;
 
-void fcn_00436de0(float, float, float, float, float, float);
-void fcn_004391d0(void);
-void fcn_0043b6e0(int);
+void d3d_SetViewportProjection(float, float, float, float, float, float);
+void d3_UpdateViewFrustum(void);
+void d3_InvalidateSceneRenderCache(int);
 /* ADDRESS: GOLD 0x0043b950 */
 void d3_SetViewportProjectionParams(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
 {
@@ -39,7 +39,7 @@ void d3_SetViewportProjectionParams(float w, float h, float x, float y, float zn
         return;
 
     if (g_63345c)
-        fcn_00436de0(w, h, x, y, znear, zfar);
+        d3d_SetViewportProjection(w, h, x, y, znear, zfar);
 
     g_fc2df4 = sw;
     g_fc2df0 = sh;
@@ -68,6 +68,6 @@ void d3_SetViewportProjectionParams(float w, float h, float x, float y, float zn
     g_fc2ddc = 1.0f;
     g_fc2944 = dist * -1.0f;
     g_fc5348 = dist;
-    fcn_004391d0();
-    fcn_0043b6e0(0);
+    d3_UpdateViewFrustum();
+    d3_InvalidateSceneRenderCache(0);
 }

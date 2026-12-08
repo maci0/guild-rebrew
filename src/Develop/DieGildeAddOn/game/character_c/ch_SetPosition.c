@@ -15,7 +15,6 @@ void d3_UpdateObjectLighting(char*);
 #include "../../../Units/d3/d3_object.h"
 
 #ifdef REBREW_GOLD
-#define fcn_00443900 fcn_00447fd0
 #define d3_GetContextIndex d3_GetSceneContextIndex
 #define ch_EnsureCharacterMeshes ch_EnsureCharacterMeshes
 #define ch_RunAnimationScript ch_RunAnimationScript

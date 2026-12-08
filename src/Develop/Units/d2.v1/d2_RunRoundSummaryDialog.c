@@ -37,7 +37,7 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void gm_PackGameTime(void*, void*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
-int fcn_00503e80(void);
+int gm_FindNextFilteredEntity(void);
 int gm_GetBuildingTypeCategory(int);
 int gm_CalcBuildingRoundBalance(char*, int, int*);
 int he_GetActiveKrediteByLender(int, int, int, int*);
@@ -62,7 +62,7 @@ void d2_CenterTopLevelWindows(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_StartScreenFade ((char* (*)(int,int,int,int,char*,int,int))0x4767c0)
 #define d2_ReleaseOverlaySprite ((void (*)(unsigned char*))0x476850)
-#define fcn_00503e80 ((int (*)(void))0x501030)
+#define gm_FindNextFilteredEntity ((int (*)(void))0x501030)
 #define d2_ToggleActionPopupBar ((void (*)(int))0x53dc50)
 #define d2_SetBackdropResource ((void (*)(int))0x46cfc0)
 #define d2_UpdateScrollPerga ((void (*)(void))0x52fb00)
@@ -293,7 +293,7 @@ void d2_RunRoundSummaryDialog(void)
 				d1f8 += *(int*) ((char*) info + 0x50);
 			}
 		}
-		ent = (char*) fcn_00503e80();
+		ent = (char*) gm_FindNextFilteredEntity();
 	}
 	n = he_GetActiveKrediteByLender(((unsigned short)gm_LocalPlayerSlot) & 0xffff, 0, 0xffff, v1d0);
 	i = 0; k = 0;

@@ -17,7 +17,7 @@ extern char *d2_Controls;
 
 void d2_SetCurrentFont(int font);
 void d2_RenderWrappedText(int x, int y, int w, int h, int zero, int text, int flags);
-void fcn_00476750(int a, int b, int c, int d);
+void d2_ClearPaintboxRect(int a, int b, int c, int d);
 int d2_ShowTxt(int x, int y, char *text, int window);
 void d2_AssignElementFont(int elem, int font);
 /* ADDRESS: GOLD 0x005bd210 */
@@ -28,7 +28,7 @@ void d2_ShowCenteredTxt(int text, int x, int y, int w, int font)
     d2_SetCurrentFont(font);
     if (g_f8f148[g_6ed938 * 241] != 0) {
         d2_RenderWrappedText(x - w / 2, y, w, 0x140, 0, text, 8);
-        fcn_00476750(g_6ed970, g_6ed974, g_6ed968, g_6ed96c);
+        d2_ClearPaintboxRect(g_6ed970, g_6ed974, g_6ed968, g_6ed96c);
     }
     r = d2_ShowTxt(x - w / 2, y, (char *)text, g_6ed938);
     ((D2_CONTROL_T*) d2_Controls)[r].value_5c = 1;

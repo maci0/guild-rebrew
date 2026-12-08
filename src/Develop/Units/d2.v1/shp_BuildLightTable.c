@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* ADDRESS: GOLD 0x00479cc0 */
-/* fcn_00479cc0: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }. */
+/* d2_SetSurfaceClipRectGold: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }. */
 
 void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e)
 {
