@@ -679,14 +679,13 @@ def test_custom_driver_commands_pin_runner_and_epoch() -> None:
     # env; the rule file formerly wrapped neither and stamped plain
     # archives from the build shell's clock.
     toolchain = (ROOT / "cmake/toolchain-rebrew-msvc.cmake").read_text(encoding="utf-8")
-    ar_line = next(line for line in toolchain.splitlines() if "REBREW_CMAKE_AR_COMMAND" in line)
-    assert "-E env" in ar_line and "SOURCE_DATE_EPOCH=0" in ar_line
-    assert "REBREW_RUNNER=wibo" in ar_line
+    ar_command = toolchain.split("set(REBREW_CMAKE_AR_COMMAND", 1)[1].split(")", 1)[0]
+    assert "-E env" in ar_command and "SOURCE_DATE_EPOCH=0" in ar_command
+    assert "REBREW_RUNNER=wibo" in ar_command
     rules = (ROOT / "cmake/rules-rebrew-msvc.cmake").read_text(encoding="utf-8")
-    assert (
-        "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo "
-        "<CMAKE_AR> build driver lib --" in rules
-    )
+    assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo " in rules
+    assert "<CMAKE_AR> build driver lib --" in rules
+    assert 'string(REPLACE "<CMAKE_AR>" "${archive_command}"' in rules
 
 
 def test_custom_commands_depend_on_their_tools() -> None:
