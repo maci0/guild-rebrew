@@ -11,7 +11,7 @@ Review the following:
 
 1. Unattributed library code reversed as game code
 - Functions in `.text` matching linked static archives (`LIBC.lib`, `LIBCMT.lib`, `d3dx8.lib`, `mss32.lib`, `CTLFWR32.lib`) or vendored libraries (`zlib`) that are still marked as game `STUB`/`NEAR_MATCHING`/`EXACT` instead of `LIBRARY`
-- D3DX8 or SDK functions leaking past `external_ranges` (checked by `uv run --frozen rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target Europa1400Gold_TL.exe --json` in `scripts/gate.sh`)
+- D3DX8 or SDK functions leaking past `external_ranges` (checked by `uv run --frozen rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target <tgt> --json` in `scripts/gate.sh` for both `Europa1400Gold_TL.exe` and `GildeGold_TL.exe`, only when `references/dxsdk8/lib/d3dx8.lib` is vendored)
 - Masked library wrappers hiding behind thin thunks (verify with `uv run --frozen rebrew library match --va 0x<VA> --resolve-callees --json`)
 
 2. Mistaken `LIBRARY` vs game ownership claims
@@ -31,7 +31,7 @@ Instructions:
 - In auto-fix mode follow this verification ladder (remember signature misses are inconclusive; confirm with whole-body matching):
   1. Scan with `uv run --frozen rebrew library scan-signatures --json`, `uv run --frozen rebrew library crt-match`, and `uv run --frozen rebrew library match --lib <archive> --va 0x<VA> --json` (and `--resolve-callees` for masked wrappers).
   2. Inspect archive members with `uv run --frozen rebrew library inspect <archive> --defines <symbol>` and `uv run --frozen rebrew library presence --object <coff-object> --json` (`--object` is required).
-  3. Record unique stock-archive matches with `uv run --frozen rebrew library adopt 0x<VA> --reason TEXT --dry-run --json`, then apply with `--expected-digest DIGEST` (add `--symbol <native-symbol>` only when bytes match several archive aliases), or bind built-from-source libraries (like `zlib`) with `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol> --dry-run --json`, then apply with `--expected-digest DIGEST`.
+  3. Record unique stock-archive matches with `uv run --frozen rebrew library adopt 0x<VA> --reason TEXT --dry-run --json`, then apply with `--expected-digest DIGEST` (add `--symbol <native-symbol>` only when bytes match more than one archive alias), or bind built-from-source libraries (like `zlib`) with `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol> --dry-run --json`, then apply with `--expected-digest DIGEST`.
   4. When retiring an incorrect game claim on a library body, preview `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json` and apply with `--expected-digest DIGEST` (both `--reason` and the VA are required).
   5. Preview library headers with `uv run --frozen rebrew library headers <file> --dry-run`, verify `uv run --frozen rebrew library vendor <manifests...>` if vendored sources are touched, and run `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-libraries.toml`, never patch `.lib` binaries, and never use em dashes (U+2014) or AI attribution.
