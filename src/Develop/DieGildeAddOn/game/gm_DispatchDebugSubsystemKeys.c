@@ -22,6 +22,12 @@ unsigned short * gm_QueryEntities(int, int, ...);
 void cm_RequestSysMessage(char, char *);
 
 extern int * d2_SelectedItem;
+extern int he_ActionsTickEnabled;
+extern int gm_PopulationTickEnabled;
+extern int ai_TickEnabled;
+extern int ch_UpdateCharactersEnabled;
+extern int main_RenderSceneLayerFlag;
+extern int main_RenderHudLayerFlag;
 /* ADDRESS: GOLDTL 0x00535bd0 */
 void gm_DispatchDebugSubsystemKeys(void)
 {
@@ -36,7 +42,7 @@ void gm_DispatchDebugSubsystemKeys(void)
             d2_BroadcastCutscene0xa2(object_entry);
         break;
     case 35:
-        if (*(int *)0x6a3438 = (*(int *)0x6a3438 == 0)) {
+        if (he_ActionsTickEnabled = (he_ActionsTickEnabled == 0)) {
             d2_ShowStatusBanner(str_Update_He_on);
         } else
             d2_ShowStatusBanner(str_Update_He_off);
@@ -49,13 +55,13 @@ void gm_DispatchDebugSubsystemKeys(void)
             d2_RunTradeRouteEditor((char *)gm_QueryEntities(0, 2, 7, 4, 0x1d));
         break;
     case 23:
-        if (*(int *)0x6a3434 = (*(int *)0x6a3434 == 0)) {
+        if (gm_PopulationTickEnabled = (gm_PopulationTickEnabled == 0)) {
             d2_ShowStatusBanner(str_main_update_sim_on);
         } else
             d2_ShowStatusBanner(str_main_update_sim_off);
         break;
     case 30:
-        if (*(int *)0x6a3430 = (*(int *)0x6a3430 == 0)) {
+        if (ai_TickEnabled = (ai_TickEnabled == 0)) {
             d2_ShowStatusBanner(str_main_update_ai_on);
         } else
             d2_ShowStatusBanner(str_main_update_ai_off);
@@ -67,7 +73,7 @@ void gm_DispatchDebugSubsystemKeys(void)
             d2_ShowStatusBanner(str_main_update_d2_off);
         break;
     case 46:
-        if (*(int *)0x6a2c04 = (*(int *)0x6a2c04 == 0)) {
+        if (ch_UpdateCharactersEnabled = (ch_UpdateCharactersEnabled == 0)) {
             d2_ShowStatusBanner(str_update_character_on);
         } else
             d2_ShowStatusBanner(str_update_character_off);
@@ -90,13 +96,13 @@ void gm_DispatchDebugSubsystemKeys(void)
             d2_ShowStatusBanner(str_update_script_off);
         break;
     case 4:
-        if (*(int *)0x6a2c08 = (*(int *)0x6a2c08 == 0)) {
+        if (main_RenderSceneLayerFlag = (main_RenderSceneLayerFlag == 0)) {
             d2_ShowStatusBanner(str_update_d3_on);
         } else
             d2_ShowStatusBanner(str_update_d3_off);
         break;
     case 25:
-        if (*(int *)0x6a2c0c = (*(int *)0x6a2c0c == 0)) {
+        if (main_RenderHudLayerFlag = (main_RenderHudLayerFlag == 0)) {
             d2_ShowStatusBanner(str_update_panel_on);
         } else
             d2_ShowStatusBanner(str_update_panel_off);

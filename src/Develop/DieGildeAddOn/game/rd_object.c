@@ -40,6 +40,7 @@ extern unsigned char d3_MissingLodFlag;
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x08) = *(int*) (RD_LIGHTS(object) + (src) + 0x08);
 
 /* ADDRESS: GOLDTL 0x00447110 */
+/* ADDRESS: GOLD 0x0044abb0 */
 /* ADDRESS: GOLDDE 0x0043e890 */
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources)
 {

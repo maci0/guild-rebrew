@@ -2,6 +2,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char *tp_ch_PathGrid[];
 extern float flt_0_0;
+extern float flt_inv_148;
+extern float flt_neg_1_0;
+extern float flt_1_2;
+extern float flt_0_5;
+extern float flt_9_81;
+extern float flt_inches_per_meter;
+extern float d3_ProjectileTimeScale;
 char d3sm_3D2SuperMap(int, float *, int *, int *, float *);
 int d3_TraceTerrainSegment(int, float *, float *, int, int, int *, int *);
 
@@ -15,7 +22,7 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
     float vx, vy, vz;
     float height;
     int map, n, remain, x, y, nx, ny, hit;
-    gravity = *(float *)0x6660f0 * *(float *)0x6660e8;
+    gravity = flt_inv_148 * flt_9_81;
     map = (int)tp_ch_PathGrid[0];
     if (obj->f_5c != 1) return 0;
     remain = gm_GameTicks - obj->f_60;
@@ -24,34 +31,34 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
         obj->f_58.s32 = 0;
         return 0;
     }
-    fx = ((obj->f_40 > flt_0_0) ? 1.0f : *(float *)0x662a94)
+    fx = ((obj->f_40 > flt_0_0) ? 1.0f : flt_neg_1_0)
         * (obj->f_40 * obj->f_40 * obj->f_50)
-        * *(float *)0x6ad620 * *(float *)0x6660f8 * *(float *)0x6628cc;
-    fy = ((obj->f_44 > flt_0_0) ? 1.0f : *(float *)0x662a94)
+        * d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+    fy = ((obj->f_44 > flt_0_0) ? 1.0f : flt_neg_1_0)
         * (obj->f_50 * obj->f_44 * obj->f_44)
-        * *(float *)0x6ad620 * *(float *)0x6660f8 * *(float *)0x6628cc;
-    fz = ((obj->f_48 > flt_0_0) ? 1.0f : *(float *)0x662a94)
+        * d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+    fz = ((obj->f_48 > flt_0_0) ? 1.0f : flt_neg_1_0)
         * (obj->f_48 * obj->f_48 * obj->f_50)
-        * *(float *)0x6ad620 * *(float *)0x6660f8 * *(float *)0x6628cc;
+        * d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
     inv = 1.0f / obj->f_54;
-    initial[0] = (inv * fx) * *(float *)0x6660f0;
-    initial[1] = (inv * fy) * *(float *)0x6660f0;
-    initial[2] = (inv * fz) * *(float *)0x6660f0;
+    initial[0] = (inv * fx) * flt_inv_148;
+    initial[1] = (inv * fy) * flt_inv_148;
+    initial[2] = (inv * fz) * flt_inv_148;
     n = 0;
     while (n < remain) {
-        sx = ((obj->f_10 > flt_0_0) ? 1.0f : *(float *)0x662a94)
+        sx = ((obj->f_10 > flt_0_0) ? 1.0f : flt_neg_1_0)
             * (obj->f_10 * obj->f_10 * obj->f_50)
-            * *(float *)0x6ad620 * *(float *)0x6660f8 * *(float *)0x6628cc;
-        sy = ((obj->f_14 > flt_0_0) ? 1.0f : *(float *)0x662a94)
+            * d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+        sy = ((obj->f_14 > flt_0_0) ? 1.0f : flt_neg_1_0)
             * (obj->f_50 * obj->f_14 * obj->f_14)
-            * *(float *)0x6ad620 * *(float *)0x6660f8 * *(float *)0x6628cc;
-        sz = ((obj->f_18 > flt_0_0) ? 1.0f : *(float *)0x662a94)
+            * d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+        sz = ((obj->f_18 > flt_0_0) ? 1.0f : flt_neg_1_0)
             * (obj->f_50 * obj->f_18 * obj->f_18)
-            * *(float *)0x6ad620 * *(float *)0x6660f8 * *(float *)0x6628cc;
+            * d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
         inv = 1.0f / obj->f_54;
-        step[0] = (inv * sx) * *(float *)0x6660f0;
-        step[1] = (inv * sy) * *(float *)0x6660f0;
-        step[2] = (inv * sz) * *(float *)0x6660f0;
+        step[0] = (inv * sx) * flt_inv_148;
+        step[1] = (inv * sy) * flt_inv_148;
+        step[2] = (inv * sz) * flt_inv_148;
         obj->f_60 += 1;
         obj->f_64.s32 += 1;
         obj->f_10 = step[0] + obj->f_10 + initial[0];
@@ -60,9 +67,9 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
         next[0] = obj->f_30;
         next[1] = obj->f_34;
         next[2] = obj->f_38;
-        dv[0] = (obj->f_10 * *(float *)0x6660e0) * *(float *)0x6660f0;
-        dv[1] = (obj->f_14 * *(float *)0x6660e0) * *(float *)0x6660f0;
-        dv[2] = (obj->f_18 * *(float *)0x6660e0) * *(float *)0x6660f0;
+        dv[0] = (obj->f_10 * flt_inches_per_meter) * flt_inv_148;
+        dv[1] = (obj->f_14 * flt_inches_per_meter) * flt_inv_148;
+        dv[2] = (obj->f_18 * flt_inches_per_meter) * flt_inv_148;
         next[0] += dv[0];
         next[1] += dv[1];
         next[2] += dv[2];
@@ -75,7 +82,7 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
             vz = obj->f_18;
             vy = obj->f_14;
             vx = obj->f_10;
-            obj->f_58.f32 = (vx * vx + vy * vy + vz * vz) * obj->f_54 * *(float *)0x6628cc;
+            obj->f_58.f32 = (vx * vx + vy * vy + vz * vz) * obj->f_54 * flt_0_5;
             return 0;
         }
         obj->f_30 = next[0];
