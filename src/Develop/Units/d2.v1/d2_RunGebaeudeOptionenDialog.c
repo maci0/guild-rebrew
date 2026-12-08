@@ -111,6 +111,7 @@ void d2_RunFireExtinguishDialog(char* a);
 int main_RunFrameLoop(void* fn, int message);
 
 /* ADDRESS: GOLDTL 0x005c3f10 */
+/* ADDRESS: GOLD 0x005b8640 */
 /* ADDRESS: GOLDDE 0x005a6350 */
 void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 {

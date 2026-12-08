@@ -923,6 +923,7 @@ const float flt_77_0 = 0;
 const float flt_7874_0 = 0;
 const float flt_7_5 = 0;
 const float flt_80_0 = 0;
+const float flt_9_0 = 0;
 const float flt_9_81 = 0;
 const float flt_half_pi = 0;
 const float flt_inv_120_0 = 0;
@@ -1131,6 +1132,7 @@ int g_14ab080 = 0;
 int g_14ab098 = 0;
 int g_14ab0b8 = 0;
 char * g_14ab248 = 0;
+int g_14ab294 = 0;
 int g_14ab314 = 0;
 int g_14ab750 = 0;
 int g_14ab89c = 0;
@@ -4479,11 +4481,11 @@ void __cdecl d2_RunEquipmentDialog(char* a)
 {
 }
 
-void __cdecl d2_RunFriedhofSeanceMenu(void* a)
+void __cdecl d2_RunFireExtinguishDialog(char* a)
 {
 }
 
-void __cdecl d2_RunGebaeudeOptionenDialog(char* a)
+void __cdecl d2_RunFriedhofSeanceMenu(void* a)
 {
 }
 
@@ -4591,6 +4593,10 @@ void __cdecl d2_RunSabotageDialog(void)
 int __cdecl d2_RunSchwarzesBrettDialog(void)
 {
 	return 0;
+}
+
+void __cdecl d2_RunSellGebaeudeDialog(char* a)
+{
 }
 
 void __cdecl d2_RunSoeldnerbuchDialog(int a, char* b)
@@ -4727,9 +4733,17 @@ void __cdecl d2_ShowPersonalbuch(char* a, char* b)
 {
 }
 
+void __cdecl d2_ShowSellGebaeudeDialog(char* a)
+{
+}
+
 int __cdecl d2_ShowTaschendiebstahlDialog(void)
 {
 	return 0;
+}
+
+void __cdecl d2_ShowTechTreeEffects(int a)
+{
 }
 
 void __cdecl d2_ShowThievesGuildSpyDialog(void)
@@ -5711,11 +5725,6 @@ void __cdecl he_FreeActionHandlerThunk(char* a)
 
 void __cdecl he_HandleAccidentOutcome(char* s, void* p, void* q, void* h, float v, int f)
 {
-}
-
-int __cdecl he_InflictAffliction(void* a, float b, int c, int* d)
-{
-	return 0;
 }
 
 void __cdecl he_InitAngriff(void)

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef unsigned char u8;
 #include <string.h>
 #include "../../DieGildeAddOn/game/game_data.h"
@@ -29,7 +30,7 @@ int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_OpenTargetPicker(char*, int, int, void*);
 void d2_RunTechTreeDialog(char*, int);
-void d2_RunGebaeudeOptionenDialog(char*);
+void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent);
 void d2_ShowGebaeudeOptions(char*);
 
 /* Dispatch selection actions, then refresh changed panel state. */
@@ -87,7 +88,7 @@ void d2_UpdateSelectionPanels(void)
             if (d2_VisitedBuilding != 0 && (d2_ScratchEntityUiFlags & 0x10)) {
                 d2_RunTechTreeDialog(d2_VisitedBuilding, *(unsigned short*)(d2_VisitedBuilding + 0x29));
             } else if (d2_InteriorBuilding != 0 && sv_SelectedBuilding == 0) {
-                d2_RunGebaeudeOptionenDialog((char*)d2_InteriorBuilding);
+                d2_RunGebaeudeOptionenDialog((BUILDING_RECORD*)d2_InteriorBuilding);
             } else if (d2_InteriorBuilding != 0 && (d2_ScratchEntityUiFlags & 0x10)) {
                 d2_RunTechTreeDialog((char*)d2_InteriorBuilding, *(unsigned short*)sv_SelectedBuilding);
             } else if (d2_SelectedBuilding != 0) {
@@ -96,7 +97,7 @@ void d2_UpdateSelectionPanels(void)
                 if ((kind == 3 || kind == 5) && (d2_ScratchEntityUiFlags & 0x10))
                     d2_ShowGebaeudeOptions(d2_SelectedBuilding);
                 else
-                    d2_RunGebaeudeOptionenDialog(d2_SelectedBuilding);
+                    d2_RunGebaeudeOptionenDialog((BUILDING_RECORD*)d2_SelectedBuilding);
             }
         } else if (d2_InfoPanelInventoryBtnId != -1 && d2_CurrentElementId == d2_InfoPanelInventoryBtnId) {
             if (selected != 0 && *(u8*)selected != 0x47) {

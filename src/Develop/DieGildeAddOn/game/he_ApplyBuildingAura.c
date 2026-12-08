@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* SIZE 0x58 */
@@ -44,7 +45,7 @@ extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_empty[];
 
-int he_InflictAffliction(Unit57aa*, float, int, int*);
+int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out);
 void he_ResolveAccidentOutcome(int, Unit57aa*, Unit57aa*, Bld57aa*, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -148,7 +149,7 @@ void he_ApplyBuildingAura(Bld57aa* self, int mode, int who, int side)
 			} else {
 				continue;
 			}
-			v = he_InflictAffliction(u, (1.0f - d / range) * 0.5f + 0.25f, who, &tmp);
+			v = he_InflictAffliction((ENTITY_SLOT*) u, (1.0f - d / range) * 0.5f + 0.25f, who, (float*) &tmp);
 			if (v == 0) {
 				continue;
 			}

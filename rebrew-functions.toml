@@ -664102,29 +664102,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:25+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 83.79052369077307
+similarity = 83.790523
 
 ["GOLDTL.0x0057a890".verification]
-source_hash = "8c0580eee6abd2c66db0f8a93ccc2c5a668402ae8ce204214d99d6586d3bd824"
+source_hash = "70b5430af52bee33887e4a1b8663d34121cd1a00e373dd782b64db0e2d36c1c0"
 reference_hash = "7e61b34dfbcf0fa532439a0643622660ced82cb9467216964bba043363c17344"
 reference_size = "541"
 headers_hash = "f9b8cd5e485d0b417b57fec99951f26f26054b14ad251a5f13a07e2cfc9d632d"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x57a890"
 context_hash = ""
 defines = "(none)"
-input_hash = "d85e7d877fbcf570093ad28aba12d0e9310b5412d0de5078f5081f6480ccbf47"
+input_hash = "3d94cf67c0301a7b4070d1caa6c475fed550c38bc8560d75eadd606e30b55eb7"
 aligned_pairs = 168
 target_instructions = 199
 candidate_instructions = 202
 hunks = 30
-similarity = 83.79052369077307
-writer = "verify"
+similarity = 83.790523
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:21+00:00"
+writer = "test"
+measured_at = "2026-12-08T19:52:49+00:00"
 
 [["GOLDTL.0x0057a890".status_history]]
 old_status = "STUB"
@@ -796116,7 +796116,11 @@ measured_at = "2026-10-22T08:35:54+00:00"
 ["GOLD.0x005723f0"]
 size = 541
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:48+00:00"
+updated_at = "2026-12-08T19:52:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_InflictAffliction.c"
+name = "he_InflictAffliction"
+symbol = "_he_InflictAffliction"
+kind = "FUNCTION"
 
 ["GOLD.0x005723f0".verification]
 source_hash = "d1c6dc4474276dff9c22c275dd450e5cebe47477a3b7e093d6a00b6df7678a66"
@@ -796168,6 +796172,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:59+00:00"
 
 ["GOLD.0x005723f0".binding_history.replacement]
+
+[["GOLD.0x005723f0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005723f0 pairs with GOLDTL 0x0057a890 he_InflictAffliction: equal native size and all 1 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T19:52:09.791178+00:00"
+counterpart_va = 0
+
+["GOLD.0x005723f0".binding_history.previous]
+size = 541
+
+["GOLD.0x005723f0".binding_history.previous.verification]
+source_hash = "d1c6dc4474276dff9c22c275dd450e5cebe47477a3b7e093d6a00b6df7678a66"
+reference_hash = "4e94fa99d36fdda35c866fd004e6d7e32d8e353115fabdc0c0e00f0c906bd4ed"
+reference_size = "544"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5723f0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "208d91f23ccb639a5145021820b2cbb65049ee5349504cd16b72fc7441bd96fb"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:59+00:00"
+
+["GOLD.0x005723f0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_InflictAffliction.c"
+name = "he_InflictAffliction"
+symbol = "_he_InflictAffliction"
+kind = "FUNCTION"
 ["GOLD.0x004764e0"]
 size = 531
 updated_by = "test"
@@ -866423,7 +866459,11 @@ measured_at = "2026-10-22T08:35:52+00:00"
 ["GOLD.0x005b8640"]
 size = 2768
 updated_by = "rehome"
-updated_at = "2026-12-03T12:15:43+00:00"
+updated_at = "2026-12-08T19:52:21+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c"
+name = "d2_RunGebaeudeOptionenDialog"
+symbol = "_d2_RunGebaeudeOptionenDialog"
+kind = "FUNCTION"
 
 ["GOLD.0x005b8640".verification]
 source_hash = "c0cd2eb18e28b6848bb01c4e5fcea2f9c98b47d9adc3ee6c4900a35fe0c51179"
@@ -866482,6 +866522,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x005b8640".binding_history.replacement]
 
 
+
 [["GOLD.0x005b8640".binding_history]]
 action = "rebind"
 reason = "GOLD twin of GOLDTL 0x005c3f10 (d2_RunGebaeudeOptionenDialog); verified by native order and disassembly"
@@ -866513,6 +866554,7 @@ file = "src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c"
 name = "d2_RunGebaeudeOptionenDialog"
 symbol = "_d2_RunGebaeudeOptionenDialog"
 kind = "FUNCTION"
+
 
 [["GOLD.0x005b8640".binding_history]]
 action = "retire"
@@ -866552,6 +866594,43 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-12-03T11:19:55+00:00"
 
 ["GOLD.0x005b8640".binding_history.replacement]
+
+[["GOLD.0x005b8640".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005b8640 pairs with GOLDTL 0x005c3f10 d2_RunGebaeudeOptionenDialog: equal native size and all 2 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T19:52:21.193997+00:00"
+counterpart_va = 0
+
+["GOLD.0x005b8640".binding_history.previous]
+size = 2768
+
+["GOLD.0x005b8640".binding_history.previous.verification]
+source_hash = "c0cd2eb18e28b6848bb01c4e5fcea2f9c98b47d9adc3ee6c4900a35fe0c51179"
+reference_hash = "fb1f0f20c41298e926548b116015b3de6ae1e1c89f4889d842aaa2ea09f8a051"
+reference_size = "2768"
+headers_hash = "864f0c60db22125b8be06487742d8e3cb071e18f7bd17e91305d9288d05984d0"
+compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5b8640"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "7ddfa9b8fb002718ebd3f5e14779e7a8e8cb9e9bd15d91b332caf18f6e8162e7"
+aligned_pairs = 700
+target_instructions = 858
+candidate_instructions = 854
+hunks = 97
+similarity = 81.77570093457945
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-03T11:19:55+00:00"
+
+["GOLD.0x005b8640".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c"
+name = "d2_RunGebaeudeOptionenDialog"
+symbol = "_d2_RunGebaeudeOptionenDialog"
+kind = "FUNCTION"
 ["GOLD.0x00514ec0"]
 size = 2756
 updated_by = "test"
