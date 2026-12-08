@@ -147,6 +147,11 @@ def test_broken_inventory_and_layout_fail_closed(tmp_path: Path) -> None:
             check=False,
         )
         assert result.returncode == 1, (wanted, result.stdout)
+        # Attribution: bare rc==1 passed on any rejection cause. Pin
+        # the per-file unreadable message so a dropped glob (different
+        # message, same exit) cannot pass.
+        assert Path(wanted).name in result.stdout, (wanted, result.stdout)
+        assert "unreadable" in result.stdout, (wanted, result.stdout)
 
 
 def test_uncovered_toml_wanted_fails_closed(tmp_path: Path) -> None:

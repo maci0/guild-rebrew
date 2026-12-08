@@ -268,6 +268,7 @@ def test_every_uv_run_in_gate_scripts_is_frozen_and_nosync() -> None:
     # the pinned tree, so every `uv run` there needs BOTH flags; the
     # Makefile `setup` target is the one deliberate exception (it syncs).
     offenders: list[str] = []
+    seen_uv_runs = 0
     for path in (ROOT / "scripts/gate.sh", ROOT / ".githooks/pre-push"):
         # Join backslash continuations first: flags on the following line
         # belong to the same invocation. A per-line scan flags a wrapped
@@ -292,9 +293,15 @@ def test_every_uv_run_in_gate_scripts_is_frozen_and_nosync() -> None:
                 continue
             if "uv run" not in stripped:
                 continue
+            seen_uv_runs += 1
             if "--frozen" not in stripped or "--no-sync" not in stripped:
                 offenders.append(f"{path.name}:{line_number}: {stripped}")
-    assert not offenders
+    # seen counters: a returncode-style `assert not offenders` passed
+    # vacuously if the scan matched nothing (comment prefix or a
+    # reformatted invocation). Bug let through: `uv run rebrew` without
+    # --no-sync in gate.sh silently resyncs .venv to a drifted manifest.
+    assert seen_uv_runs >= 6, seen_uv_runs
+    assert not offenders, offenders
 
 
 def test_hermetic_env_is_pinned_in_entry_points() -> None:
@@ -321,6 +328,7 @@ def test_make_invocations_are_pinned_or_setup_only() -> None:
     # other recipe line may drift unfrozen or syncing (`$(UV) run` has no
     # `uv run` substring, so a substring check never saw these lines).
     offenders: list[str] = []
+    seen_runs = 0
     for line_number, line in enumerate(
         (ROOT / "Makefile").read_text(encoding="utf-8").splitlines(), 1
     ):
@@ -329,6 +337,7 @@ def test_make_invocations_are_pinned_or_setup_only() -> None:
             continue
         if " run " not in stripped or ("uv run" not in stripped and "$(UV) run" not in stripped):
             continue
+        seen_runs += 1
         if "--extra dev" in stripped:
             both = "--frozen" in stripped and "--no-sync" in stripped
         elif "run --frozen rebrew --version" in stripped:
@@ -339,7 +348,11 @@ def test_make_invocations_are_pinned_or_setup_only() -> None:
             both = "--frozen" in stripped and "--no-sync" in stripped
         if not both:
             offenders.append(f"Makefile:{line_number}: {stripped}")
-    assert not offenders
+    # seen_runs: without it a reformatted `$(UV) run` line (e.g. tabs
+    # changed so " run " no longer matches) silently exits the scan and
+    # `assert not offenders` passes on an empty sample.
+    assert seen_runs >= 10, seen_runs
+    assert not offenders, offenders
 
 
 def test_dev_extras_are_exactly_pinned() -> None:

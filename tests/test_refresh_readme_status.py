@@ -48,6 +48,8 @@ def test_naming_svg_escapes_text_and_tolerates_all_zero_row() -> None:
     # ">10<" (text node), not "10" in svg: rx="10" on every card matches
     # even when the count cell is dropped or zero.
     assert ">10<" in svg
+    assert ">2<" in svg
+    assert ">0<" in svg
     # All-zero Data row: no division by zero, still renders its label and
     # its three zero counts; a dropped row passed on "Data" alone.
     assert "Data" in svg
@@ -71,6 +73,8 @@ def test_outstanding_svg_computes_drift_remainder() -> None:
     assert "Declaration sites: 7" in svg
     assert "Distinct names: 5" in svg
     assert "No definition in src/: 2" in svg
+    assert "Size mismatches: 0" in svg
+    assert "Compile errors: 0" in svg
     # Every panel cell, not only the four remainders: status.get defaults
     # would silently zero SIZE_MISMATCH/COMPILE_ERROR if the lookup broke.
     for label in ("Stubs:", "Near matches:", "Size mismatches:", "Compile errors:"):

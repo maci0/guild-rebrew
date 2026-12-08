@@ -66,6 +66,7 @@ def test_already_present_original_is_noop(tmp_path: Path, monkeypatch: MonkeyPat
     link_mod.main()
     # Early return: the worktree list is never even queried.
     assert calls == [["git", "rev-parse", "--show-toplevel"]]
+    assert (linked / "original").is_symlink() is False
 
 
 def test_missing_primary_original_exits(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
@@ -91,3 +92,16 @@ def test_occupied_original_path_exits(tmp_path: Path, monkeypatch: MonkeyPatch) 
     with pytest.raises(SystemExit, match="Reference path is occupied"):
         link_mod.main()
     assert (linked / "original").read_text(encoding="utf-8") == "occupied\n"
+
+
+def test_occupied_via_dangling_symlink_exits(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
+    primary = tmp_path / "primary"
+    linked = tmp_path / "linked"
+    (primary / "original").mkdir(parents=True)
+    linked.mkdir()
+    (linked / "original").symlink_to(tmp_path / "gone")
+    _fake_git(monkeypatch, top=linked, porcelain=_porcelain(primary, linked))
+    with pytest.raises(SystemExit, match="Reference path is occupied"):
+        link_mod.main()
+    assert (linked / "original").is_symlink()
+    assert (linked / "original").resolve() == (tmp_path / "gone").resolve()

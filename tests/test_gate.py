@@ -172,6 +172,15 @@ def test_toolchain_pins_are_scoped_to_the_generated_server(
         timeout=60,
     )
     assert result.returncode == (0 if wrong_server_pin is None else 1), result.stdout
+    # Attribution: a bare rc!=1 also passed if the block died on the
+    # missing-pin-input path or a syntax error instead of rejecting the
+    # wrong-family pin. Bug let through: flipping the family test to
+    # accept *-pp pins (or dropping the pin loop) still exits 1 here
+    # when the loop's `rc=1` is reached for the wrong reason.
+    if wrong_server_pin is None:
+        assert "pin:" in result.stdout, result.stdout
+    else:
+        assert "pin on the server target" in result.stdout, result.stdout
 
 
 @pytest.mark.parametrize("missing", ["flags.make", "build.make", "link.txt"])
@@ -193,6 +202,11 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
     )
     assert result.returncode == 1, result.stdout + result.stderr
     assert "no per-file toolchain pins" not in result.stdout
+    # Attribution: rc==1 alone passed if the block exited on any other
+    # error (e.g. grep failing on the missing file under pipefail).
+    # Bug let through: removing the missing-input guard but keeping a
+    # failing grep still exits 1 without naming the missing file.
+    assert missing in result.stdout, result.stdout
 
 
 def test_pin_check_rejects_unreadable_codegen(tmp_path: Path) -> None:

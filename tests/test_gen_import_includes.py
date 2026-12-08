@@ -124,6 +124,16 @@ def test_main_unsupported_ordinal_exits(tmp_path: Path, monkeypatch: pytest.Monk
     assert not (root / "layout/server.dll/import-includes.rsp").exists()
 
 
+def test_main_ordinal_on_non_ws2_exits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Ordinal import on a non-WS2 DLL: unsupported even if the ordinal
+    # number happens to be in the WS2 table (23=socket). A guard that
+    # checked only the ordinal map would emit a bogus /INCLUDE.
+    root = _setup_main(tmp_path, monkeypatch, [_imp("KERNEL32.DLL", None, 23, 0x2000)])
+    with pytest.raises(SystemExit, match="unsupported ordinal"):
+        gen.main()
+    assert not (root / "layout/server.dll/import-includes.rsp").exists()
+
+
 def test_main_empty_imports_exit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _setup_main(tmp_path, monkeypatch, [])
     with pytest.raises(SystemExit, match="cannot read imports"):

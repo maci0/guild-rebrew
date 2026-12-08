@@ -193,3 +193,53 @@ def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:
     assert again.returncode == 0, again.stdout + again.stderr
     assert err.read_text(encoding="latin-1") == guarded
     assert needs.read_text(encoding="latin-1").count("d2_capacity.h") == 1
+
+
+def test_replay_rows_orphan_row_excluded_from_count(tmp_path: Path) -> None:
+    # Companion to the dry-run test above: the orphan row (new_file None)
+    # is dropped from the count silently today -- pin the exact stdout
+    # so a change that starts anchoring orphans (or drops missing_fn
+    # reporting in sibling dry-run test fails here if counts change.
+    source = tmp_path / "src/game.c"
+    source.parent.mkdir()
+    source.write_text("int __cdecl foo(void) { return 1; }\n", encoding="latin-1")
+    rows = [
+        {
+            "module": "GOLDDE",
+            "va": 0x401000,
+            "name": "foo",
+            "new_file": str(source),
+            "kind": "FUNCTION",
+            "symbol": "_foo",
+            "size": 10,
+            "cflags": None,
+            "toolchain": None,
+            "blocker": None,
+        },
+        {
+            "module": "GOLDDE",
+            "va": 0x406000,
+            "name": "orphan",
+            "new_file": None,
+            "kind": "FUNCTION",
+            "symbol": "_orphan",
+            "size": 10,
+            "cflags": None,
+            "toolchain": None,
+            "blocker": None,
+        },
+    ]
+    rows_file = tmp_path / "rows.json"
+    rows_file.write_text(json.dumps(rows), encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "de_replay_rows.py"), str(rows_file)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    # foo anchors (1 row); orphan excluded from rows count entirely.
+    assert "anchors in 1 files; rows 1; definition not found 0" in result.stdout, result.stdout
+    assert "orphan" not in result.stdout
