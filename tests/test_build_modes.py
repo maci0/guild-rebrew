@@ -82,6 +82,14 @@ def _split_segments(stripped: str) -> list[str]:
     return segments
 
 
+def _echo_quotes_only(segment: str) -> bool:
+    # Plain `echo "cmake --build build"` only prints the command. Command
+    # substitution changes that: `echo "$(cmake --build build)"` runs the
+    # build and prints its output, so the segment must be judged like any
+    # other invocation (its in-substitution flags then count).
+    return segment.startswith("echo ") and "$(" not in segment and "`" not in segment
+
+
 def _invocation_segments(line: str, rel: str) -> list[str]:
     # One invocation per segment: flags credit only the build in their own
     # `;`/`&&`/`||`/`|` segment. `--config Release` in a later echo or a
@@ -92,7 +100,7 @@ def _invocation_segments(line: str, rel: str) -> list[str]:
     segments: list[str] = []
     for raw_segment in _split_segments(stripped):
         segment = raw_segment.lstrip()
-        if segment.startswith("echo "):
+        if _echo_quotes_only(segment):
             continue
         if not rel.startswith("cmake/toolchain-"):
             segment = segment.split("#", 1)[0]
@@ -194,8 +202,19 @@ def _build_text_files() -> list[Path]:
     # Tracked files a newcomer or gate copies a build command from. A
     # hand-kept list lets a new guide or script add a bare build unnoticed.
     # Historical records quote old commands verbatim and stay out of scope.
+    # Untracked (non-ignored) files count too: a new guide escapes a
+    # tracked-only scan until committed, and docs/ is outside the
+    # pre-push pathspec, so a bare build there could land before any
+    # run of this suite ever saw it.
     listed = subprocess.run(
         ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    listed += subprocess.run(
+        ["git", "ls-files", "--others", "--exclude-standard"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
     ).stdout.splitlines()
     files: list[Path] = []
     own = Path(__file__).resolve()
@@ -270,7 +289,7 @@ def _plain_segments(line: str, rel: str) -> list[str]:
     segments: list[str] = []
     for raw_segment in _split_segments(stripped):
         segment = raw_segment.lstrip()
-        if segment.startswith("echo "):
+        if _echo_quotes_only(segment):
             continue
         if not rel.startswith("cmake/toolchain-"):
             segment = segment.split("#", 1)[0]
@@ -280,7 +299,7 @@ def _plain_segments(line: str, rel: str) -> list[str]:
 
 
 _BUILD_TYPE_ASSIGN_RE = re.compile(
-    r"(?:^|\s)-D\s*CMAKE_BUILD_TYPE\s*=\s*(['\"]?)([^\s'\"]+)\1|(?:^|\s)-UCMAKE_BUILD_TYPE\b"
+    r"(?:^|\s)-D\s*CMAKE_BUILD_TYPE\s*=\s*(['\"]?)([^\s'\")]+)\1|(?:^|\s)-UCMAKE_BUILD_TYPE\b"
 )
 
 
@@ -384,6 +403,23 @@ def test_documented_builds_name_parallelism() -> None:
         assert segments and all("-DCMAKE_BUILD_TYPE=Release" not in s for s in segments), conf
 
 
+def test_untracked_build_surfaces_are_scanned() -> None:
+    # A new guide is untracked until committed and docs/ is outside the
+    # pre-push pathspec, so a tracked-only scan let its bare build land
+    # unseen until a later suite run failed for everyone.
+    probe = ROOT / "docs" / ".probe-untracked-build-guide.md"
+    probe.write_text("# Probe\n\nRun: cmake --build build\n", encoding="utf-8")
+    try:
+        _BUILD_TEXT_FILES_CACHE.clear()
+        _BUILD_TEXT_CACHE.clear()
+        rels = {p.relative_to(ROOT).as_posix() for p in _build_text_files()}
+        assert "docs/.probe-untracked-build-guide.md" in rels
+    finally:
+        probe.unlink(missing_ok=True)
+        _BUILD_TEXT_FILES_CACHE.clear()
+        _BUILD_TEXT_CACHE.clear()
+
+
 def test_cmake_build_detection_covers_spelling_variants() -> None:
     # Quoted, wrapped, unevenly spaced, and `=` forms invoke the same
     # bare-build default as `cmake --build build`; each bare form must be
@@ -399,6 +435,8 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
         "cmake --build build --config Debug",
         "echo done; cmake --build build",
         "true && cmake --build build",
+        'echo "$(cmake --build build)"',
+        'echo "`cmake --build build`"',
     ]
     for line in bare:
         assert _is_invocation(line, "docs/build.md"), line
@@ -410,6 +448,7 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
         '"${CMAKE_COMMAND}" --build build --config Release',
         'cmake --build build --config "Release"',
         "cmake --build build --config 'Release'",
+        'echo "$(cmake --build build --config Release --parallel 8)"',
     ]
     for line in released:
         assert _is_invocation(line, "docs/build.md"), line
@@ -441,6 +480,15 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
     assert _plain_segments("echo done; cmake -B build", "docs/build.md")
     assert _plain_segments("echo done && cmake -B build", "docs/build.md")
     assert not _is_invocation('echo "cmake --build build"', "scripts/gate.sh")
+    # Command substitution runs what echo prints: a bare configure inside
+    # `$(...)` is an invocation, and the released spelling passes judged
+    # by its own flags.
+    bare_conf = _plain_segments('echo "$(cmake -B build)"', "docs/build.md")
+    assert bare_conf and not _names_release_configure(bare_conf[0])
+    released_conf = _plain_segments(
+        'echo "$(cmake -B build -DCMAKE_BUILD_TYPE=Release)"', "docs/build.md"
+    )
+    assert released_conf and _names_release_configure(released_conf[0])
     assert not _is_invocation("# plain `cmake --build build` cannot", "CMakeLists.txt")
     # A backslash continuation may split a token mid-token: the shell joins
     # `--bui\` + `ld` into one word `--build`, so the joined line must be
