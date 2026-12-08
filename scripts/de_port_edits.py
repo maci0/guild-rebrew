@@ -40,7 +40,11 @@ DEF = re.compile(r"^[A-Za-z_][\w \t\*\(\)]*?\b([A-Za-z_]\w*)\s*\(([^;{}]|\n)*?\)
 
 def show(ref: str, path: str) -> str | None:
     r = subprocess.run(
-        ["git", "show", f"{ref}:{path}"], capture_output=True, text=True, encoding="latin-1"
+        ["git", "show", f"{ref}:{path}"],
+        capture_output=True,
+        text=True,
+        encoding="latin-1",
+        check=False,
     )
     return r.stdout if r.returncode == 0 else None
 
@@ -74,6 +78,7 @@ def find_current(name: str, hint_paths: list[Path]) -> Path | None:
         ["git", "grep", "-l", "-E", rf"\b{name}\s*\(", "--", "src"],
         capture_output=True,
         text=True,
+        check=False,
     )
     for f in r.stdout.split():
         if f.endswith(".c") and defs(Path(f).read_text(encoding="latin-1")).get(name):

@@ -6,6 +6,7 @@ import subprocess
 from collections import Counter
 from html import escape
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 from rebrew.c_syntax.parser import (
@@ -77,7 +78,7 @@ def source_name_counts() -> tuple[dict[str, Counter[str]], tuple[int, int, int]]
         scope: Counter() for scope in ("File-scope variables", "Local variables", "Parameters")
     }
     extern_names: Counter[str] = Counter()
-    definitions = set()
+    definitions: set[str] = set()
     for path in map(Path, filter(None, capture("git", "ls-files", "-z", "--", "src").split("\0"))):
         if path.suffix not in {".c", ".h"}:
             continue
@@ -141,7 +142,7 @@ def source_name_counts() -> tuple[dict[str, Counter[str]], tuple[int, int, int]]
 def naming_svg(
     title: str,
     date: str,
-    groups: list[tuple[str, list]],
+    groups: list[tuple[str, list[tuple[str, tuple[int, ...]]]]],
     categories: tuple[str, ...],
 ) -> str:
     height = 74 + sum(46 + 48 * len(rows) for _, rows in groups)
@@ -204,9 +205,7 @@ def naming_svg(
     return "\n".join([*svg, "</g>", "</svg>", ""])
 
 
-def outstanding_svg(
-    date: str, targets: dict[str, dict], extern_counts: tuple[int, int, int]
-) -> str:
+def outstanding_svg(date: str, targets: dict[str, Any], extern_counts: tuple[int, int, int]) -> str:
     panels = []
     for target, report in targets.items():
         functions, data, status = report["functions"], report["data"], report["status"]
@@ -297,7 +296,7 @@ def main() -> None:
             )
         )
     source_counts, extern_counts = source_name_counts()
-    variables = [
+    variables: list[tuple[str, tuple[int, ...]]] = [
         (scope, (counts["named"], counts["placeholder"])) for scope, counts in source_counts.items()
     ]
 

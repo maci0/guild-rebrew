@@ -9,13 +9,28 @@ REBREW_GOLDDE; SERVERDE: REBREW_SERVER, REBREW_SERVERDE); the anchor is
 kept on the compiled copy and removed from the others. Ambiguous cases are reported and left alone.
 """
 
+import ast
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-DEFINES = {"GOLDDE": {"REBREW_GOLDDE"}, "SERVERDE": {"REBREW_SERVER", "REBREW_SERVERDE"}}
+DEFINES: dict[str, set[str]] = {
+    "GOLDDE": {"REBREW_GOLDDE"},
+    "SERVERDE": {"REBREW_SERVER", "REBREW_SERVERDE"},
+}
 ANCHOR = re.compile(r"^/\* ADDRESS: (GOLDDE|SERVERDE) (0x[0-9a-f]+) \*/\n", re.M)
+
+
+def _eval_node(node: ast.expr) -> bool:
+    if isinstance(node, ast.Constant) and node.value in (0, 1):
+        return bool(node.value)
+    if isinstance(node, ast.BoolOp):
+        values = [_eval_node(v) for v in node.values]
+        return all(values) if isinstance(node.op, ast.And) else any(values)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        return not _eval_node(node.operand)
+    raise ValueError(f"unsupported preprocessor node: {node!r}")
 
 
 def evaluate(expr: str, defs: set[str]) -> bool:
@@ -26,13 +41,19 @@ def evaluate(expr: str, defs: set[str]) -> bool:
         expr,
     )
     expr = re.sub(r"\b[A-Za-z_]\w*\b", "0", expr)
-    expr = expr.replace("&&", " and ").replace("||", " or ").replace("!", " not ")
-    return bool(eval(expr))
+    # Only 0/1, parentheses and and/or/not survive substitution above, so
+    # parse the expression instead of evaluating it.
+    tree = ast.parse(
+        expr.replace("&&", " and ").replace("||", " or ").replace("!", " not ").strip(),
+        mode="eval",
+    )
+    return _eval_node(tree.body)
 
 
 def active_lines(text: str, defs: set[str]) -> list[bool]:
     """For each line, whether it is compiled under defs (only this file's conditionals)."""
-    stack, out = [], []
+    stack: list[list[bool]] = []
+    out: list[bool] = []
     for line in text.split("\n"):
         m = re.match(r"\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)", line)
         if m:
@@ -57,18 +78,18 @@ def active_lines(text: str, defs: set[str]) -> list[bool]:
 
 
 apply = "--apply" in sys.argv
-where = defaultdict(list)
+where: dict[tuple[str, str], list[tuple[Path, int]]] = defaultdict(list)
 for path in Path("src").rglob("*.c"):
     text = path.read_text(encoding="latin-1")
     for m in ANCHOR.finditer(text):
         where[(m.group(1), m.group(2))].append((path, m.start()))
-edits = defaultdict(list)
-report = []
+edits: dict[Path, list[int]] = defaultdict(list)
+report: list[tuple[tuple[str, str], list[tuple[str, bool]]]] = []
 for key, sites in sorted(where.items()):
     if len(sites) < 2:
         continue
     mod = key[0]
-    status = []
+    status: list[bool] = []
     for path, pos in sites:
         text = path.read_text(encoding="latin-1")
         line = text.count("\n", 0, pos)

@@ -21,7 +21,10 @@ from pathlib import Path
 
 INC = re.compile(r'^\s*#\s*include\s*"[^"]*d2_capacity\.h"', re.M)
 for f in subprocess.run(
-    ["git", "grep", "-l", "d2_ELEMENT_CAPACITY", "--", "src/*.c"], capture_output=True, text=True
+    ["git", "grep", "-l", "d2_ELEMENT_CAPACITY", "--", "src/*.c"],
+    capture_output=True,
+    text=True,
+    check=False,
 ).stdout.split():
     p = Path(f)
     t = p.read_text(encoding="latin-1")

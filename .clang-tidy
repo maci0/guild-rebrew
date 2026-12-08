@@ -1,6 +1,11 @@
+# Only checks the C89 reconstruction passes wholesale; broader groups
+# (bugprone-*, readability-*) were probed and fail on the decompiled tree,
+# so enabling them belongs to the code fixes that clear them, not here.
 Checks: >
   -*,
   modernize-use-override,
   readability-redundant-inline-specifier
 WarningsAsErrors: 'modernize-use-override,readability-redundant-inline-specifier'
-HeaderFilterRegex: ".*"
+# Project headers only: system/SDK headers matched by the old catch-all
+# filter produced noise the two enabled checks never acted on.
+HeaderFilterRegex: "(^|/)src/.*"

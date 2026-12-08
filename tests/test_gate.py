@@ -182,6 +182,7 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
         None,
         "build",
         "lint",
+        "pythonlint",
         "verify-command",
         "verify-report",
         "pin-input",
@@ -264,8 +265,16 @@ esac""",
         # Recreate equal bytes even on failure, so cmp cannot hide a lost build status.
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
         "docker": "exit 0",
-        # Gate resolves pinned rebrew via `uv run --frozen rebrew`; forward to fake.
-        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" && { shift 3; exec rebrew "$@"; }\ntest "$1 $2 $3 $4" = "run --frozen --extra dev" && { shift 4; case "$FAIL_STAGE" in python-analysis) test "$1" != ruff ;; *) true ;; esac; exit $?; }\ntest "$1 $2 $3" = "run --frozen python" && exit 0\nexit 99',
+        # Gate resolves pinned rebrew via `uv run --frozen rebrew` and dev tools
+        # via `uv run --frozen --extra dev <tool>`; forward both to fakes. The
+        # `uv run --frozen python <script> args` form (c89 hygiene) exits 0.
+        "uv": 'if test "$1 $2 $3" = "run --frozen rebrew"; then shift 3; exec rebrew "$@"; fi\n'
+        'if test "$1 $2 $3" = "run --frozen python"; then exit 0; fi\n'
+        'test "$1 $2 $3 $4" = "run --frozen --extra dev" || exit 99\n'
+        'shift 4\n'
+        'if test "$FAIL_STAGE" = pythonlint; then exit 1; fi\n'
+        'if test "$FAIL_STAGE" = python-analysis; then test "$1" != ruff; exit $?; fi\n'
+        'exit 0',
     }.items():
         command = commands / name
         command.write_text("#!/bin/bash\n" + body + "\n")

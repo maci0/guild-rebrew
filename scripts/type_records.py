@@ -2473,7 +2473,7 @@ def plan_edits_for_single_ast(
                 elif pk == "CStyleCastExpr" and gpk == "BinaryOperator" and gpop in ("+", "-"):
                     gg_idx, ggp = _ancestor_skip(stack, gp_idx)
                     if ggp is not None and ggp.get("kind") == "CStyleCastExpr":
-                        ggg_idx, gggp = _ancestor_skip(stack, gg_idx)
+                        _ggg_idx, gggp = _ancestor_skip(stack, gg_idx)
                         if (
                             gggp is not None
                             and gggp.get("kind") == "UnaryOperator"
@@ -2501,7 +2501,7 @@ def plan_edits_for_single_ast(
                 elif pk == "ArraySubscriptExpr" and gpk == "UnaryOperator" and gpop == "&":
                     gg_idx, ggp = _ancestor_skip(stack, gp_idx)
                     if ggp is not None and ggp.get("kind") == "CStyleCastExpr":
-                        ggg_idx, gggp = _ancestor_skip(stack, gg_idx)
+                        _ggg_idx, gggp = _ancestor_skip(stack, gg_idx)
                         if (
                             gggp is not None
                             and gggp.get("kind") == "UnaryOperator"

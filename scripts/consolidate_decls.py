@@ -758,10 +758,8 @@ def _parse_top_level_statements(
         stmt_buf = []
         stmt_start_line = None
 
-        if (
-            not joined
-            or joined.startswith(("typedef ", "struct ", "union ", "enum "))
-            and "{" in joined
+        if not joined or (
+            joined.startswith(("typedef ", "struct ", "union ", "enum ")) and "{" in joined
         ):
             return
         if joined.startswith("typedef "):
@@ -1162,7 +1160,7 @@ def scan_headers(
     for hpath in sorted(src_dir.rglob("*.h")):
         rel_src = hpath.relative_to(src_dir).as_posix()
         text = hpath.read_text(encoding="latin-1")
-        decls, pp_blocks, def_types = _parse_top_level_statements(
+        decls, _pp_blocks, def_types = _parse_top_level_statements(
             text, all_targets, all_target_set, keywords
         )
         # Skip the outer include-guard #ifndef from reducing active targets:
@@ -1380,7 +1378,7 @@ def load_data_store_globals(
         source_va_decls = _source_decls_by_va(
             src_path, cfg_obj, extra_files=[stub_path] if stub_path.is_file() else None
         )
-    except Exception:
+    except Exception:  # noqa: BLE001 - fall back to no source decls if the parse fails
         source_va_decls = {}
 
     valid_modules = {t.module for t in all_targets}
@@ -2106,9 +2104,9 @@ def render_updated_header(
     lines = raw.splitlines()
     if existing_header.has_include_guard and existing_header.last_endif_line is not None:
         idx = existing_header.last_endif_line - 1
-        new_lines = lines[:idx] + [""] + block + [""] + lines[idx:]
+        new_lines = [*lines[:idx], "", *block, "", *lines[idx:]]
     else:
-        new_lines = lines + [""] + block
+        new_lines = [*lines, "", *block]
     if inc_lines:
         ins_idx = 0
         for li, line in enumerate(new_lines[:40]):
@@ -2148,7 +2146,6 @@ def rewrite_c_file(
                 covered |= h_tgs
         return info.active_targets.issubset(covered)
 
-    # Check #if blocks: which (block_id, name) agree across ALL branches?
     agreeing_pp_names: set[tuple[int, str]] = set()
     by_block_name: dict[tuple[int, str], list[ParsedDecl]] = defaultdict(list)
     for d in info.decls:

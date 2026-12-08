@@ -75,23 +75,30 @@ if ! rebrew lint --warnings-as-errors --json --target server.dll > .scratch/gate
     rc=1
 fi
 
-echo "== python analysis"
-# Same rule set as .pre-commit-config.yaml: ruff, mypy, black, isort on scripts+tests.
+# Python analysis (ruff/black/mypy/isort on scripts+tests). These ran only in
+# pre-commit until now, so a broken config or a red run merged unseen
+# whenever hooks were not installed; the gate now blocks on them like
+# every other check. Skipped only when uv is absent; print says so.
+echo "== python lint (ruff/black/mypy)"
 if command -v uv >/dev/null 2>&1; then
-    if ! uv run --frozen --extra dev ruff check scripts tests; then
-        echo "REGRESSION: ruff check failed"
+    if ! uv run --frozen --extra dev ruff check scripts tests > .scratch/gate-ruff.log 2>&1; then
+        echo "REGRESSION: ruff failed (see .scratch/gate-ruff.log)"
+        cat .scratch/gate-ruff.log
         rc=1
     fi
-    if ! uv run --frozen --extra dev mypy scripts tests; then
-        echo "REGRESSION: mypy failed"
+    if ! uv run --frozen --extra dev black --check scripts tests > .scratch/gate-black.log 2>&1; then
+        echo "REGRESSION: black check failed (see .scratch/gate-black.log)"
+        cat .scratch/gate-black.log
         rc=1
     fi
-    if ! uv run --frozen --extra dev black --check scripts tests; then
-        echo "REGRESSION: black --check failed"
+    if ! uv run --frozen --extra dev mypy scripts tests > .scratch/gate-mypy.log 2>&1; then
+        echo "REGRESSION: mypy failed (see .scratch/gate-mypy.log)"
+        cat .scratch/gate-mypy.log
         rc=1
     fi
-    if ! uv run --frozen --extra dev isort --check-only scripts tests; then
-        echo "REGRESSION: isort --check-only failed"
+    if ! uv run --frozen --extra dev isort --check-only scripts tests > .scratch/gate-isort.log 2>&1; then
+        echo "REGRESSION: isort check failed (see .scratch/gate-isort.log)"
+        cat .scratch/gate-isort.log
         rc=1
     fi
     if ! bash -n scripts/gate.sh .githooks/pre-push; then

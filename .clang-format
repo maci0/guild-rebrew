@@ -1,5 +1,9 @@
 BasedOnStyle: Microsoft
 
+# Explicit cap (was implicit in the Microsoft base style). The C tree
+# already exceeds 120 columns in places, so this records the standing cap
+# without reformatting the tree to fit a newly tightened one.
+ColumnLimit: 120
 AccessModifierOffset: -4
 AlignAfterOpenBracket: BlockIndent
 AllowAllArgumentsOnNextLine: false
