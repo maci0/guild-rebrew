@@ -30,9 +30,13 @@ script tests are the `dev` extra, so always pass `--extra dev`.
 ## Before pushing
 
 ```sh
-make lint    # whole-tree: ruff + black --check + mypy + c89 hygiene + bash -n/shellcheck + cmake-lint
+make lint    # whole-tree: ruff + black --check + mypy + c89 hygiene + gate-configs parse + bash -n/shellcheck + cmake-lint
 make test
 ```
+
+Log each deliverable's change in [docs/provenance.md](docs/provenance.md):
+date, change, reason, evidence, decision owner, and verification.
+Append reversals as new entries; never edit an old entry.
 
 No CI workflow runs in-repo; `.pre-commit-config.yaml` (installed above)
 is the local gate and the pre-push hook refreshes README stats. The

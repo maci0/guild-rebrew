@@ -348,6 +348,15 @@ def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
     assert 'for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh"' in makefile
 
 
+def test_make_lint_runs_gate_configs_parse() -> None:
+    # The gate-configs hook validates .clang-format/.clang-tidy/pyproject/
+    # Makefile/TOML stores on commit; make lint is the documented
+    # whole-tree check, so it must run the same parse instead of letting
+    # a broken config pass locally and fail only at commit time.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "scripts/check_gate_configs.py" in makefile
+
+
 def test_documented_setup_is_single_dev_sync() -> None:
     # docs/build.md must not send a fresh clone through a dev-less sync first.
     build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
