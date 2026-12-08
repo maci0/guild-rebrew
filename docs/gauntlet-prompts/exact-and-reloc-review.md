@@ -20,8 +20,8 @@ Review the following:
 - Functions with stale or missing `BLOCKER` annotations when a structural diff remains unresolved (`uv run --frozen rebrew blocker set` / `clear`)
 
 3. Dead casts and expression bloat blocking matches
-- Redundant C casts that distort MSVC6 codegen or obscure type contracts (review with `uv run --frozen rebrew source drop-dead-casts --dry-run` and `--image-headers`)
-- Complex expressions eligible for verified simplification (`uv run --frozen rebrew source simplify`)
+- Redundant C casts that distort MSVC6 codegen or obscure type contracts (review with `uv run --frozen rebrew source drop-dead-casts <file> --dry-run --image-headers`)
+- Complex expressions eligible for verified simplification (`uv run --frozen rebrew source simplify <file> --dry-run`)
 
 4. Toolchain and flag discipline
 - Never use `uv run --frozen rebrew match flags` winners as permanent per-function `CFLAGS` overrides: flag sweeps are `--no-promote` diagnostics only
