@@ -1,17 +1,3 @@
-/* Compiler literal pool used by this body. */
-/* ADDRESS: GOLDTL 0x6628a0 */
-extern float flt_1_0;
-/* ADDRESS: GOLDTL 0x662a48 */
-extern double dbl_2_0;
-/* ADDRESS: GOLDTL 0x6629c8 */
-extern double dbl_1_0_alt;
-/* ADDRESS: GOLDTL 0x664168 */
-extern float flt_inv_42;
-/* ADDRESS: GOLDTL 0x66416c */
-extern float flt_inv_252;
-/* ADDRESS: GOLDTL 0x664174 */
-extern float flt_1_1;
-
 int gm_MapEntityStatRange(int a);
 float gm_GetEntitySkill(char* p, int a);
 int gm_GetCitySkillAverage(int a);

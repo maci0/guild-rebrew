@@ -65,10 +65,6 @@ void* gm_FindNextFilteredEntity(void);
 void* gm_NextEntityQueryMatch(void);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-extern int g_query_filter_max_id;
-extern int g_query_filter_owner;
-extern unsigned short g_query_filter_type;
-
 unsigned short gm_GetEntityType(short* entity);
 
 void* gm_NextEntityQueryMatch(void);
@@ -171,8 +167,6 @@ struct traits5 {
 	unsigned char b[5];
 };
 
-extern const float g_const_0_25;
-
 /* German server: one more zero record precedes the second block (spiel_data.c). */
 #if defined(REBREW_SERVERDE)
 #define g_stat_table_30dda (g_stat_table + 96 * 6)
@@ -180,7 +174,6 @@ extern const float g_const_0_25;
 #define g_stat_table_30dda (g_stat_table + 95 * 6)
 #endif
 
-extern int g_next_family_index;
 extern int gm_CurrentHumanFamilyCount;
 
 double eval_ObjektPreis2Credits(int, unsigned char);
@@ -192,7 +185,6 @@ int ahm_LookupEntityInTable(int);
 
 
 double gm_RandomFloat01(void);
-extern const float g_const_0_0;
 
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
 

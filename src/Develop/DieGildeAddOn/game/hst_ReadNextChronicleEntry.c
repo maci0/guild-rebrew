@@ -7,7 +7,6 @@ int hst_ParseTextPasses(char*, int, int);
 
 #if defined(REBREW_GOLD)
 extern int hst_HistoryTextCursor;
-extern int hst_HistoryTextSize;
 #define gm_GameTime (*(pos14_7f4c00*) &gm_CurrentYear)
 #endif
 

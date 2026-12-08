@@ -2546,7 +2546,6 @@ int ls_LoadTownData(void* file)
  * reservation. */
 int ls_LoadRelationships(void* stream_ctx)
 {
-	extern int g_file_version;
 	int n;
 	int i;
 	int j;
