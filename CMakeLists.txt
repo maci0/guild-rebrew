@@ -225,7 +225,10 @@ endif()
 message(STATUS "MSVC for decompilation: ${MSVC_FOR_DECOMP}")
 
 if(MSVC_FOR_DECOMP AND DEFINED REBREW_CMAKE_AR_COMMAND)
-  set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0;SOURCE_DATE_EPOCH=0;REBREW_RUNNER=wibo")
+  # Pinned rebrew rejects SOURCE_DATE_EPOCH with the wibo runner (only the
+  # wine clock honours it); wibo objects take no timestamp, so unset it here
+  # instead of pinning 0. Wine link/export steps keep a real epoch.
+  set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;--unset=SOURCE_DATE_EPOCH;LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0;REBREW_RUNNER=wibo")
 endif()
 
 # ---------------------------------------------------------------------------
@@ -564,7 +567,7 @@ if(MSVC_FOR_DECOMP AND TARGET server_dll)
   # like a direct `rebrew test` (see Makefile/gate.sh) instead of inheriting
   # the build shell's LC_ALL/TZ/PYTHONHASHSEED/SOURCE_DATE_EPOCH/runner.
   add_custom_target(final EXCLUDE_FROM_ALL
-    COMMAND "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo
+    COMMAND "${CMAKE_COMMAND}" -E env --unset=SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo
       "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"

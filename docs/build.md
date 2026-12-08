@@ -43,7 +43,9 @@ CMake compiles C through the configured backend (`unshare` in
 pinned to `REBREW_RUNNER=wibo`. Timestamped links and export generation use
 Wine (`REBREW_RUNNER=wine`) to reproduce the native clocks. For direct object
 comparisons, run `REBREW_RUNNER=wibo uv run --frozen rebrew test` (`make`
-pins it the same way).
+pins it the same way). Pinned rebrew rejects `SOURCE_DATE_EPOCH` with the
+wibo runner (only the wine clock honours it), so every wibo lane unsets it;
+wine link/export steps set the reference PE epoch explicitly.
 
 ## Project environment
 

@@ -243,10 +243,11 @@ if(REBREW_BUILD_GOLDTL)
     set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")
     add_custom_command(
       OUTPUT "${_GOLDTL_CTL_STUB}"
-      # wibo (not the host clock) + honoured SOURCE_DATE_EPOCH default: the
-      # driver reads REBREW_RUNNER from the environment, so an inherited
-      # REBREW_RUNNER=wine/host clock would stamp this object differently.
-      COMMAND "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0
+      # wibo (not the host clock): the driver reads REBREW_RUNNER from the
+      # environment, so an inherited REBREW_RUNNER=wine/host clock would
+      # stamp this object differently. Pinned rebrew rejects
+      # SOURCE_DATE_EPOCH with wibo, so unset it rather than pinning 0.
+      COMMAND "${CMAKE_COMMAND}" -E env --unset=SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo
         "${REBREW_BIN}" build driver cl --
         /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
         "/Fo${_GOLDTL_CTL_STUB}"

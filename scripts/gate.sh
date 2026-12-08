@@ -15,8 +15,14 @@ esac
 # Pin the compile runner clock for `rebrew verify` below: unset, the driver
 # follows the host backend (wine/host clock) and object stamps depend on
 # which backend the caller inherited, not on the tree. wibo matches the
-# CMake compiler launcher and the documented `rebrew test` lane.
+# CMake compiler launcher and the documented `rebrew test` lane. Pinned
+# rebrew rejects SOURCE_DATE_EPOCH with wibo (only the wine clock honours
+# it), so the wibo verify lane must run with it unset; the gate's own
+# wine link steps set their reference epoch explicitly.
 export REBREW_RUNNER="${REBREW_RUNNER:-wibo}"
+if [ "$REBREW_RUNNER" = "wibo" ]; then
+    unset SOURCE_DATE_EPOCH
+fi
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p .scratch
 # Pinned interpreter for JSON adapters below: bare `python3` may be an

@@ -5,16 +5,18 @@ FILE ?= tests
 export LC_ALL := C
 export TZ := UTC
 export PYTHONHASHSEED := 0
-# Same default as CMakeLists.txt; native link steps override per-target with
-# the reference PE timestamp so direct `rebrew test` compiles stay reproducible.
-export SOURCE_DATE_EPOCH ?= 0
 # Pin the compile runner clock like gate.sh/CMake: an inherited
 # REBREW_RUNNER=wine/host backend stamps direct `rebrew test` objects
 # from the caller's clock, so the same tree measures differently per shell.
+# Pinned rebrew rejects SOURCE_DATE_EPOCH with wibo (only the wine clock
+# honours it), so no epoch is exported here; wine link steps set their
+# reference PE timestamp explicitly.
 export REBREW_RUNNER := wibo
-ifneq ($(filter-out 0 1 2 3 4 5 6 7 8 9,$(shell printf '%s' '$(SOURCE_DATE_EPOCH)' | tr -d '0-9')),)
+_SDE_NONDIGITS := $(shell printf '%s' '$(SOURCE_DATE_EPOCH)' | tr -d '0-9')
+ifneq ($(_SDE_NONDIGITS),)
 $(error SOURCE_DATE_EPOCH must be a non-negative integer, got '$(SOURCE_DATE_EPOCH)')
 endif
+unexport SOURCE_DATE_EPOCH
 
 .PHONY: help setup setup-python test test-file lint fmt-check fmt-c-check hooks check
 help: ## List targets

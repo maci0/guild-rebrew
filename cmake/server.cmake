@@ -11,11 +11,10 @@ function(rebrew_server_exports target image subdir)
   string(REPLACE ";" "\;" reference "${reference}")
   set(export_dir "${CMAKE_CURRENT_BINARY_DIR}/${subdir}")
   set(exp "${export_dir}/server.exp")
-  if(DEFINED REBREW_CMAKE_AR_COMMAND)
-    set(archive_command ${REBREW_CMAKE_AR_COMMAND})
-  else()
-    set(archive_command "${CMAKE_AR}")
-  endif()
+  # REBREW_CMAKE_AR_COMMAND carries its own wibo hermetic env (toolchain
+  # file); the export stamp needs the wine clock + reference epoch, so run
+  # the bare AR driver under the wine env instead of wrapping that command.
+  set(archive_command "${CMAKE_AR}" build driver lib -- "/REBREW_TOOLCHAIN:${_rebrew_cmake_profile}")
   add_custom_command(OUTPUT "${exp}"
     BYPRODUCTS "${export_dir}/server.lib"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${export_dir}"
