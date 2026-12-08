@@ -50,6 +50,15 @@ void d3_SetFogRange(float a, float b)
 	d3_InvalidateSceneRenderCache(0);
 }
 
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0043a6f0 */
+int d3_SetFogParameters(void)
+{
+	/* Stub: provider restored; native behavior and full C contract unrecovered. */
+	return 0;
+}
+#endif
+
 /* ADDRESS: GOLDTL 0x00438920 */
 /* ADDRESS: GOLDDE 0x00431b70 */
 void d3_SetFog(float fog_start, float fog_end, int fog_color)

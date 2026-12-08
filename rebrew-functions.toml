@@ -745965,9 +745965,9 @@ symbol = "_fcn_00449690"
 kind = "FUNCTION"
 ["GOLD.0x0043a6f0"]
 size = 214
-updated_by = "diff"
-updated_at = "2026-12-02T03:11:11+00:00"
-file = "src/Develop/Units/d3/GOLD.fcn_0043a6f0.c"
+updated_by = "rehome"
+updated_at = "2026-12-07T21:44:59+00:00"
+file = "src/Develop/Units/d3/d3_fog.c"
 name = "d3_SetFogParameters"
 symbol = "_d3_SetFogParameters"
 kind = "FUNCTION"
