@@ -1,0 +1,91 @@
+"""Gate-read configs must fail validation when broken, not pass unselected."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/check_gate_configs.py"
+
+GOOD_TIDY = "Checks: >\n  -*,\n  readability-redundant-inline-specifier\n"
+
+
+def _fixture(root: Path) -> None:
+    (root / "src").mkdir(parents=True)
+    (root / "scripts").mkdir(parents=True)
+    (root / ".githooks").mkdir(parents=True)
+    (root / "src/probe.c").write_text("int x;\n", encoding="utf-8")
+    (root / ".clang-format").write_text("BasedOnStyle: Microsoft\n", encoding="utf-8")
+    (root / ".clang-tidy").write_text(GOOD_TIDY, encoding="utf-8")
+    (root / ".cmake-format.json").write_text('{"format": {}}\n', encoding="utf-8")
+    (root / ".pre-commit-config.yaml").write_text("repos: []\n", encoding="utf-8")
+    (root / "pyproject.toml").write_text("x = 1\n", encoding="utf-8")
+    (root / "Makefile").write_text("lint:\n\techo hi\n", encoding="utf-8")
+    (root / "scripts/gate.sh").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    (root / ".githooks/pre-push").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    (root / "rebrew-types.toml").write_text("ok = 1\n", encoding="utf-8")
+
+
+def _run(root: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(root)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_good_fixture_passes(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    result = _run(tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_broken_toml_store_fails_closed(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / "rebrew-types.toml").write_text("bad toml = [\n", encoding="utf-8")
+    result = _run(tmp_path)
+    assert result.returncode == 1, result.stdout
+    assert "rebrew-types.toml" in result.stdout
+
+
+def test_bogus_tidy_check_fails_closed(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / ".clang-tidy").write_text(
+        "Checks: >\n  -*,\n  bogus-check-name\n", encoding="utf-8"
+    )
+    result = _run(tmp_path)
+    assert result.returncode == 1, result.stdout
+
+
+def test_broken_gate_shell_script_fails(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / "scripts/gate.sh").write_text("if true; then\n", encoding="utf-8")
+    result = _run(tmp_path)
+    assert result.returncode == 1, result.stdout
+    assert "gate.sh" in result.stdout
+
+
+def test_repo_configs_pass() -> None:
+    # Staged-style paths only: the all-files mode also parses the 35 MB
+    # managed store, covered at fixture scale above.
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            ".clang-format",
+            ".clang-tidy",
+            ".cmake-format.json",
+            "pyproject.toml",
+            "scripts/gate.sh",
+            ".githooks/pre-push",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

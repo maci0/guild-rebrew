@@ -1,0 +1,138 @@
+"""Every gate-read path must select a pre-commit hook; docs select none.
+
+The tool hooks filter by type (``.c``/``.py``) or by their own file
+patterns, so config files they read -- ``.clang-format``,
+``.clang-tidy``, ``pyproject.toml``, managed TOML stores, gate shell
+scripts -- selected nothing and a broken one committed clean. This
+test replays pre-commit's selection (``files:`` regex plus all-of
+``types:`` for the types this config uses) over candidate paths.
+
+The config is read with a small block parser, not a YAML library: this
+repository has no PyYAML stubs for mypy, and the file's hand-maintained
+shape (one ``-   id:`` block per hook) is stable. ``pre-commit
+validate-config`` pins that the file itself is well-formed.
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / ".pre-commit-config.yaml"
+
+# Minimal identify tags for the types this config uses (c matches .h too).
+TAGS: dict[str, set[str]] = {
+    ".c": {"c"},
+    ".h": {"c", "header"},
+    ".py": {"python"},
+    ".cmake": {"cmake"},
+    ".txt": set(),
+}
+
+
+def _hooks() -> list[tuple[str, str | None, list[str]]]:
+    """(id, files regex or None, types) per hook block, in file order."""
+    text = CONFIG.read_text(encoding="utf-8")
+    blocks = re.split(r"(?m)^    -   id: ", text)[1:]
+    hooks: list[tuple[str, str | None, list[str]]] = []
+    for block in blocks:
+        hook_id = block.splitlines()[0].strip()
+        files_match = re.search(r"(?m)^        files: '(.+)'$", block)
+        types_match = re.search(r"(?m)^        types: \[(.*)\]$", block)
+        types: list[str] = []
+        if types_match:
+            types = [t.strip() for t in types_match.group(1).split(",") if t.strip()]
+        hooks.append((hook_id, files_match.group(1) if files_match else None, types))
+    return hooks
+
+
+def _selected(path: str) -> set[str]:
+    suffix = "." + path.rsplit(".", 1)[-1] if "." in path.rsplit("/", 1)[-1] else ""
+    tags = TAGS.get(suffix, set())
+    if path.endswith("CMakeLists.txt"):
+        tags = {"cmake"}
+    chosen: set[str] = set()
+    for hook_id, files, types in _hooks():
+        if files and not re.search(files, path):
+            continue
+        if types and not set(types) <= tags:
+            continue
+        chosen.add(hook_id)
+    return chosen
+
+
+def test_config_is_valid_and_blocks_parse() -> None:
+    result = subprocess.run(
+        ["pre-commit", "validate-config", str(CONFIG)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    ids = [hook_id for hook_id, _, _ in _hooks()]
+    assert ids == [
+        "cmake-lint",
+        "clang-format",
+        "clang-tidy",
+        "no-library-code",
+        "black",
+        "ruff",
+        "c89-hygiene",
+        "gate-configs",
+        "mypy",
+    ]
+
+
+def test_config_paths_select_gate_configs_hook() -> None:
+    for path in (
+        ".clang-format",
+        ".clang-tidy",
+        ".cmake-format.json",
+        ".pre-commit-config.yaml",
+        "scripts/gate.sh",
+        ".githooks/pre-push",
+        "pyproject.toml",
+        "Makefile",
+        "rebrew-types.toml",
+        "rebrew-functions.toml",
+        "rebrew-functions.d/example.toml",
+    ):
+        assert "gate-configs" in _selected(path), path
+
+
+def test_header_and_allowlist_select_library_screen() -> None:
+    assert "no-library-code" in _selected("src/x.h")
+    assert "no-library-code" in _selected("src/x.c")
+    assert "no-library-code" in _selected("scripts/library-match-allow.txt")
+
+
+def test_types_store_selects_c89_hygiene() -> None:
+    assert "c89-hygiene" in _selected("rebrew-types.toml")
+    assert "c89-hygiene" in _selected("src/x.h")
+    assert "c89-hygiene" in _selected("src/x.c")
+
+
+def test_every_non_docs_candidate_selects_a_hook() -> None:
+    for path in (
+        "src/x.c",
+        "src/x.h",
+        "src/x.cmake",
+        "CMakeLists.txt",
+        "scripts/x.py",
+        "scripts/gate.sh",
+        "scripts/library-match-allow.txt",
+        ".clang-format",
+        ".clang-tidy",
+        ".cmake-format.json",
+        "pyproject.toml",
+        "Makefile",
+        "rebrew-data.toml",
+    ):
+        assert _selected(path), path
+
+
+def test_gate_names_shellcheck_skip_when_absent() -> None:
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert 'step_skip "shellcheck"' in gate

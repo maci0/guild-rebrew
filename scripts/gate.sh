@@ -127,6 +127,7 @@ if command -v uv >/dev/null 2>&1; then
         fi
     else
         echo "REGRESSION: shellcheck not found -- shell lint cannot run (apt-get install shellcheck); bash -n alone is not shellcheck"
+        step_skip "shellcheck" "shellcheck not found -- bash -n above still ran; install shellcheck for full shell lint"
         rc=1
     fi
     if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then

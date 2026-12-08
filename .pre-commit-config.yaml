@@ -22,15 +22,18 @@ repos:
 
     # Catches reversing work that duplicates a linked library. Byte-level, so
     # it does not depend on function names matching. The stock archive is
-    # extracted from the toolchain image; the hook skips itself when the
-    # container runtime is unavailable. Pinned via uv like every other gate
-    # entry point: bare `rebrew` is not on PATH after `make setup`.
+    # extracted from the toolchain image. Missing reference binaries or
+    # toolchain image make the scan exit 2, failing the commit closed --
+    # it never skips itself. Pinned via uv like every other gate entry
+    # point: bare `rebrew` is not on PATH after `make setup`. Headers are
+    # included: a function body or binding can land in a .h, and the
+    # allow-list is an input the verdict reads.
     -   id: no-library-code
         name: no reversed library code
         entry: uv run --no-sync --frozen rebrew library match --stock-lib LIBCMT.LIB --allow scripts/library-match-allow.txt
         language: system
         pass_filenames: false
-        files: '^src/.*\.c$'
+        files: '^(src/.*\.(c|h)|scripts/library-match-allow\.txt)$'
 
     -   id: black
         name: black
@@ -49,7 +52,17 @@ repos:
         entry: uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check
         language: system
         pass_filenames: false
-        types: [c]
+        files: '(^src/.*\.(c|h)$|^rebrew-types\.toml$)'
+
+    # Config files the tool hooks read but never select (they lint only
+    # .c/.py/CMake files). Without this hook a broken .clang-format,
+    # .clang-tidy, pyproject.toml, Makefile, managed TOML store, or gate
+    # shell script committed clean -- no hook ran on it at all.
+    -   id: gate-configs
+        name: gate configs parse
+        entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
+        language: system
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|\.githooks/pre-push|pyproject\.toml|Makefile|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml)$'
 
     -   id: mypy
         name: mypy
