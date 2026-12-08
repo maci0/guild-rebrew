@@ -901095,12 +901095,12 @@ changed_at = "2026-10-25T11:18:11.194806+00:00"
 updated_by = "test"
 ["GOLDTL.0x00438a50"]
 size = 6
-file = "src/Develop/Units/d3/d3_GetLastFramePolyCount.c"
+file = "src/Develop/Units/d3/d3_GetLastFrameStats.c"
 symbol = "_d3_GetLastFramePolyCount"
 name = "d3_GetLastFramePolyCount"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_at = "2026-12-08T07:44:54+00:00"
 status = "EXACT"
 similarity = 100.0
 
@@ -901133,12 +901133,12 @@ changed_at = "2026-10-25T11:18:35.859709+00:00"
 updated_by = "test"
 ["GOLDTL.0x00438a60"]
 size = 6
-file = "src/Develop/Units/d3/d3_GetLastSceneAuxiliaryStatistic.c"
+file = "src/Develop/Units/d3/d3_GetLastFrameStats.c"
 symbol = "_d3_GetLastSceneAuxiliaryStatistic"
 name = "d3_GetLastSceneAuxiliaryStatistic"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:22:40+00:00"
+updated_at = "2026-12-08T07:44:54+00:00"
 status = "EXACT"
 similarity = 100.0
 
@@ -901171,12 +901171,12 @@ changed_at = "2026-10-25T11:27:35.151205+00:00"
 updated_by = "test"
 ["GOLDTL.0x00438a70"]
 size = 6
-file = "src/Develop/Units/d3/d3_GetLastSceneStatistic.c"
+file = "src/Develop/Units/d3/d3_GetLastFrameStats.c"
 symbol = "_d3_GetLastSceneStatistic"
 name = "d3_GetLastSceneStatistic"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-12-02T02:57:33+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T07:44:54+00:00"
 status = "EXACT"
 similarity = 100.0
 
