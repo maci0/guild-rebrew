@@ -43,6 +43,19 @@ EXTRA_TOML_GLOBS = (
     "references/vendor/*/vendor.toml",
 )
 INVENTORY_GLOB = "db/inventory-*.json"
+# Build/link inputs no tool hook selects by type, shown read by CMake or
+# the gate: layout blobs (verify --whole-binary; CMake LINK_DEPENDS/@rsp),
+# module .def files (cmake/server.cmake /DEF + target_sources), stub
+# link/resource inputs (clients.cmake LINK_DEPENDS, RC compile), vendor
+# patches + pristine hashes (rebrew library vendor), the checkpoint
+# exceptions the gate reads, and .python-version (CMake buildinfo hashes
+# it; uv reads it). A malformed one linked/committed clean before.
+LAYOUT_GLOB = "layout/*/*"
+DEF_GLOB = "src/*.def"
+STUB_GLOB = "stubs/*/*.rsp"
+RESOURCE_GLOBS = ("stubs/*/res/*.rc", "stubs/*/res/*.ico")
+VENDOR_GLOBS = ("references/vendor/*/*.patch", "references/vendor/*/pristine.sha256")
+EXTRA_FILES = (".python-version", "docs/checkpoint-exceptions.txt")
 
 
 def _run(
@@ -145,6 +158,102 @@ def _check_inventory(path: Path) -> list[str]:
     return []
 
 
+def _check_nonempty_text(path: Path) -> list[str]:
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return [f"{path.name} unreadable: {exc}"]
+    if not text.strip():
+        return [f"{path.name} empty -- gate-read input not validated"]
+    return []
+
+
+def _check_hex_lines(rel: str, path: Path) -> list[str]:
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError as exc:
+        return [f"{path.name} unreadable: {exc}"]
+    errors: list[str] = []
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if rel.endswith(".fingerprint"):
+            try:
+                int(stripped, 16)
+            except ValueError:
+                errors.append(f"{path.name}:{lineno} not a hex fingerprint")
+        elif any(c not in "0123456789abcdefABCDEF" for c in stripped):
+            errors.append(f"{path.name}:{lineno} not hex")
+            break
+    return errors
+
+
+def _check_pristine(path: Path) -> list[str]:
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError as exc:
+        return [f"{path.name} unreadable: {exc}"]
+    errors: list[str] = []
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        parts = stripped.split()
+        ok = len(parts) == 2 and len(parts[0]) == 64
+        if ok:
+            try:
+                int(parts[0], 16)
+            except ValueError:
+                ok = False
+        if not ok:
+            errors.append(f"{path.name}:{lineno} not '<sha256>  <path>'")
+    return errors
+
+
+def _check_python_version(path: Path) -> list[str]:
+    try:
+        lines = [
+            line.strip()
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        ]
+    except OSError as exc:
+        return [f".python-version unreadable: {exc}"]
+    if len(lines) != 1 or not lines[0][:1].isdigit():
+        return [".python-version must hold one version line -- not validated"]
+    return []
+
+
+def _check_checkpoint_exceptions(path: Path) -> list[str]:
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError as exc:
+        return [f"checkpoint-exceptions.txt unreadable: {exc}"]
+    errors: list[str] = []
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if len(stripped.split()) < 3:
+            errors.append(f"checkpoint-exceptions.txt:{lineno} not 'MODULE 0xVA reason'")
+    return errors
+
+
+def _check_layout_file(root: Path, rel: str) -> list[str]:
+    path = root / rel
+    if rel.endswith((".hex", ".fingerprint")):
+        return _check_hex_lines(rel, path)
+    if rel.endswith("/rebrew-layout.toml"):
+        return _check_toml(path)
+    return _check_nonempty_text(path)
+
+
+def _extra_covered(rel: str) -> bool:
+    patterns = (LAYOUT_GLOB, DEF_GLOB, STUB_GLOB, *RESOURCE_GLOBS, *VENDOR_GLOBS)
+    return rel in EXTRA_FILES or any(Path(rel).match(p) for p in patterns)
+
+
 OWN_SCRIPT = "scripts/check_gate_configs.py"
 
 
@@ -204,6 +313,28 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
         rel = path.relative_to(root).as_posix()
         if _wanted(rel):
             errors += _check_inventory(path)
+    for path in sorted(root.glob(LAYOUT_GLOB)):
+        rel = path.relative_to(root).as_posix()
+        if _wanted(rel):
+            errors += _check_layout_file(root, rel)
+    for pattern in (DEF_GLOB, STUB_GLOB, *RESOURCE_GLOBS):
+        for path in sorted(root.glob(pattern)):
+            rel = path.relative_to(root).as_posix()
+            if _wanted(rel):
+                errors += _check_nonempty_text(path)
+    for pattern in VENDOR_GLOBS:
+        for path in sorted(root.glob(pattern)):
+            rel = path.relative_to(root).as_posix()
+            if not _wanted(rel):
+                continue
+            if rel.endswith(".patch"):
+                errors += _check_nonempty_text(path)
+            else:
+                errors += _check_pristine(path)
+    if _wanted(".python-version"):
+        errors += _check_python_version(root / ".python-version")
+    if _wanted("docs/checkpoint-exceptions.txt"):
+        errors += _check_checkpoint_exceptions(root / "docs/checkpoint-exceptions.txt")
     if wanted is not None:
         handled = {
             rel
@@ -218,6 +349,21 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
                 errors.append(f"{rel} wanted but no TOML check covers it -- not validated")
             elif target.suffix == ".json" and not rel.startswith("db/inventory-"):
                 errors.append(f"{rel} wanted but no JSON check covers it -- not validated")
+        for rel in sorted(wanted - handled):
+            if rel in SHELL_SCRIPTS or rel in (
+                ".clang-format",
+                ".clang-tidy",
+                ".cmake-format.json",
+                "Makefile",
+                "pyproject.toml",
+                "uv.lock",
+            ):
+                continue
+            target = root / rel
+            if not target.is_file():
+                errors.append(f"{rel} wanted but missing -- not validated")
+            elif not _extra_covered(rel):
+                errors.append(f"{rel} wanted but not validated")
     # .pre-commit-config.yaml itself is parsed by pre-commit before any
     # hook runs; an unreadable one blocks the commit there, fail-closed.
     bash = shutil.which("bash")
@@ -246,7 +392,8 @@ def main(argv: list[str] | None = None) -> int:
         print(
             "gate configs parse (.clang-format/.clang-tidy/.cmake-format.json/"
             "pyproject/Makefile/TOML stores/script+stub+layout+vendor TOML/"
-            "db inventories/.pre-commit-config.yaml/shell scripts)"
+            "db inventories/layout blobs/.def/stub rsp+resources/vendor patches/"
+            ".python-version/checkpoint-exceptions/.pre-commit-config.yaml/shell scripts)"
         )
     return 1 if errors else 0
 

@@ -237,9 +237,9 @@ if ! docker image inspect rebrew/msvc:6.0-sp5-win32 >/dev/null 2>&1; then
     echo "  rebuild: rebrew toolchain build msvc-6.0-sp5"
     echo "  Every function will report COMPILE_ERROR until then; that is not a"
     echo "  source break.  Not running verify, because its result would be noise."
-    echo "SKIPPED: verify/wine/lib-match/toolchain alignment/pins/deliverable/objective -- toolchain image missing, gate aborted"
+    step_skip "verify/wine/lib-match/toolchain alignment/pins/deliverable/objective" "toolchain image missing, gate aborted"
     rc=1
-    echo "GATE: FAIL"
+    echo "GATE: FAIL (${s_skipped} skipped)"
     exit "$rc"
 fi
 echo "toolchain images present"

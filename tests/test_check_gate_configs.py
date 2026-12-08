@@ -31,6 +31,11 @@ def _fixture(root: Path) -> None:
     (root / "Makefile").write_text("lint:\n\techo hi\n", encoding="utf-8")
     (root / "scripts/gate.sh").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     (root / ".githooks/pre-push").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    (root / ".python-version").write_text("3.15.2\n", encoding="utf-8")
+    (root / "docs").mkdir(parents=True)
+    (root / "docs/checkpoint-exceptions.txt").write_text(
+        "# MODULE 0xVA reason\nGOLD 0x00438f60 reason text\n", encoding="utf-8"
+    )
     (root / "rebrew-types.toml").write_text("ok = 1\n", encoding="utf-8")
     (root / "uv.lock").write_text("lock = 1\n", encoding="utf-8")
 
@@ -201,6 +206,28 @@ def test_broken_gate_shell_script_fails(tmp_path: Path) -> None:
     # Pin the bash -n verdict, not just the filename: a missing-script
     # rejection names gate.sh with the same exit 1 and passed here.
     assert "gate.sh fails `bash -n`" in result.stdout, result.stdout
+
+
+def test_broken_build_inputs_fail_closed(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / "layout/server.dll").mkdir(parents=True)
+    (tmp_path / "layout/server.dll/data.hex").write_text("00ff\nzz\n", encoding="utf-8")
+    (tmp_path / ".python-version").write_text("three.fifteen\n", encoding="utf-8")
+    (tmp_path / "docs/checkpoint-exceptions.txt").write_text("GOLD only-two\n", encoding="utf-8")
+    for wanted, needle in (
+        ("layout/server.dll/data.hex", "not hex"),
+        (".python-version", "one version line"),
+        ("docs/checkpoint-exceptions.txt", "MODULE 0xVA reason"),
+    ):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(tmp_path), wanted],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 1, (wanted, result.stdout)
+        assert needle in result.stdout, (wanted, result.stdout)
 
 
 def test_repo_configs_pass() -> None:

@@ -186,6 +186,27 @@ def test_docs_select_no_hook() -> None:
     assert _selected("README.md") == set()
 
 
+def test_build_inputs_select_gate_configs_hook() -> None:
+    # Shown read by CMake/gate but matched no hook before: a malformed
+    # layout blob/.def/stub rsp committed clean and linked broken.
+    for path in (
+        ".python-version",
+        "docs/checkpoint-exceptions.txt",
+        "layout/server.dll/data.hex",
+        "layout/server.dll/layout.fingerprint",
+        "layout/server.dll/import-includes.rsp",
+        "layout/server.dll/common-data-order.txt",
+        "src/server.def",
+        "src/Europa1400Gold_TL.exe.def",
+        "stubs/goldtl/readd-symbols.rsp",
+        "stubs/goldtl/res/goldtl_app.rc",
+        "stubs/goldtl/res/goldtl_app.ico",
+        "references/vendor/zlib/0001-zcalloc-malloc.patch",
+        "references/vendor/zlib/pristine.sha256",
+    ):
+        assert "gate-configs" in _selected(path), path
+
+
 def test_gate_names_shellcheck_skip_when_absent() -> None:
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert 'step_skip "shellcheck"' in gate
