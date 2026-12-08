@@ -39,10 +39,11 @@ sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
 ```
 
 CMake compiles C through the configured backend (`unshare` in
-`rebrew-project.toml`) inside the pinned image. Timestamped links and
-export generation use Wine (`REBREW_RUNNER=wine`) to reproduce the native
-clocks. For direct object comparisons, run
-`REBREW_RUNNER=wibo uv run --frozen rebrew test`.
+`rebrew-project.toml`) inside the pinned image, with the compiler launcher
+pinned to `REBREW_RUNNER=wibo`. Timestamped links and export generation use
+Wine (`REBREW_RUNNER=wine`) to reproduce the native clocks. For direct object
+comparisons, run `REBREW_RUNNER=wibo uv run --frozen rebrew test` (`make`
+pins it the same way).
 
 ## Project environment
 
