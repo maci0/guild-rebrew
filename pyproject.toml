@@ -15,11 +15,10 @@ binsync = [
     "rebrew[binsync]",
 ]
 dev = [
-    "mypy>=2.4.1",
-    "ruff>=0.17.6",
-    "black>=26.12.0",
-    "isort==9.0.2",
-    "pytest>=9.2.0",
+    "mypy==2.4.1",
+    "ruff==0.17.6",
+    "black==26.12.0",
+    "pytest==9.2.0",
 ]
 
 [tool.uv]
@@ -102,13 +101,7 @@ disallow_untyped_defs = true
 target-version = ["py315"]
 line-length = 100
 
-# Import sorting is ruff's `I` rules (selected above); a separate isort
-# config/dep duplicated it and could disagree, so it was removed. Ruff
-# reads line-length=100 for the same wrap points isort used.
-[tool.isort]
-profile = "black"
-line_length = 100
-
+# Import sorting is ruff's `I` rules above; no separate isort dep/config.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--durations=0"

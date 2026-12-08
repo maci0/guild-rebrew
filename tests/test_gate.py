@@ -176,6 +176,36 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
     assert "no per-file toolchain pins" not in result.stdout
 
 
+def test_pin_check_rejects_unreadable_codegen(tmp_path: Path) -> None:
+    rules = tmp_path / "build/CMakeFiles/server_dll.dir"
+    rules.mkdir(parents=True)
+    for name in ("flags.make", "build.make", "link.txt"):
+        (rules / name).write_text("")
+    (rules / "flags.make").write_text("/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp\n")
+    block = GATE.read_text().split('echo "== per-file toolchain pins"\n', 1)[1]
+    block = block.split('echo "== deliverable vs reference, byte for byte"', 1)[0]
+    result = subprocess.run(
+        [
+            "bash",
+            "-c",
+            'rc=0\nrebrew() { echo "not json"; }\n' + block + '\nexit "$rc"',
+        ],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "cannot determine server code generator" in result.stdout
+
+
+def test_gate_shell_syntax_checks_both_scripts() -> None:
+    text = GATE.read_text()
+    assert "for sh in scripts/gate.sh .githooks/pre-push" in text
+    assert 'bash -n "$sh"' in text
+    assert "bash -n scripts/gate.sh .githooks/pre-push" not in text
+
+
 @pytest.mark.parametrize(
     "failure",
     [
@@ -197,6 +227,9 @@ def test_gate_entry_point_propagates_failures(
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     shutil.copyfile(GATE, scripts / "gate.sh")
+    hooks = tmp_path / ".githooks"
+    hooks.mkdir()
+    (hooks / "pre-push").write_text("#!/bin/sh\nexit 0\n")
     (tmp_path / "pyproject.toml").write_text('[project]\nname = "fixture"\n')
     reference = tmp_path / "original/Server/server.dll"
     reference.parent.mkdir(parents=True)

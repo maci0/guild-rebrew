@@ -28,8 +28,10 @@ rc=0
 gate_started=${SECONDS:-0}
 s_skipped=0
 step_started=${SECONDS:-0}
-step_done() { echo "[timing] $1: $((SECONDS - step_started))s"; step_started=${SECONDS:-0}; }
+step_done() { echo "[timing] $1: $((SECONDS - step_started))s" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
 step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; }
+# Kept timings survive early exit (e.g. missing toolchain image).
+trap 'echo "[timing] gate aborted rc=$? elapsed=$((SECONDS - gate_started))s" >> .scratch/gate-timings.log 2>/dev/null || true' EXIT
 # cmake re-runs configure inside `cmake --build`, where the shell function
 # above is invisible: toolchain-rebrew-msvc.cmake needs a real executable on
 # PATH or REBREW_EXECUTABLE (absolute). Export the resolved one so a bare
@@ -107,15 +109,13 @@ if command -v uv >/dev/null 2>&1; then
         cat .scratch/gate-mypy.log
         rc=1
     fi
-    if ! uv run --no-sync --frozen --extra dev isort --check-only scripts tests > .scratch/gate-isort.log 2>&1; then
-        echo "REGRESSION: isort check failed (see .scratch/gate-isort.log)"
-        cat .scratch/gate-isort.log
-        rc=1
-    fi
-    if ! bash -n scripts/gate.sh .githooks/pre-push; then
-        echo "REGRESSION: shell syntax check failed"
-        rc=1
-    fi
+    # bash -n takes one file; loop so both are checked.
+    for sh in scripts/gate.sh .githooks/pre-push; do
+        if ! bash -n "$sh"; then
+            echo "REGRESSION: shell syntax check failed: $sh"
+            rc=1
+        fi
+    done
     if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then
         echo "REGRESSION: c89 hygiene check failed"
         rc=1
@@ -344,6 +344,12 @@ else
         python3 -c 'import json,sys
 try: print(json.load(sys.stdin).get("codegen") or "")
 except Exception: print("")')
+    # Unreadable codegen must fail closed: empty/mixed would pass every pin.
+    if [ -z "$srv_codegen" ] || [ "$srv_codegen" = "mixed" ]; then
+        echo "REGRESSION: cannot determine server code generator for pin check (got '${srv_codegen:-empty}')"
+        rc=1
+        pins=""
+    fi
     while read -r pin; do
         [ -z "$pin" ] && continue
         prof="${pin#/REBREW_TOOLCHAIN:}"
@@ -391,10 +397,14 @@ if ! rebrew binary pe build/server.dll --json > .scratch/gate-objective.json || 
 import json
 import sys
 
-with open(sys.argv[1]) as handle:
-    report = json.load(handle)
-text_sizes = [section["virtual_size"] for section in report["sections"] if section["name"] == ".text"]
-imports = report["counts"]["imports"]
+try:
+    with open(sys.argv[1]) as handle:
+        report = json.load(handle)
+    text_sizes = [section["virtual_size"] for section in report["sections"] if section["name"] == ".text"]
+    imports = report["counts"]["imports"]
+except (OSError, ValueError, KeyError, TypeError) as exc:
+    print("PE report unreadable: %s" % exc)
+    raise SystemExit(1)
 print(f".text VirtualSize: {text_sizes}, imported symbols: {imports}")
 raise SystemExit(not (text_sizes == [0x22846] and imports == 100))
 PYEOF

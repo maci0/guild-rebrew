@@ -43,12 +43,6 @@ repos:
         language: system
         types: [python]
 
-    -   id: isort
-        name: isort
-        entry: uv run --no-sync --frozen --extra dev isort --check-only
-        language: system
-        types: [python]
-
     -   id: c89-hygiene
         name: c89 hygiene
         entry: uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check
