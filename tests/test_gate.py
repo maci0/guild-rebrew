@@ -455,6 +455,9 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
     scripts.mkdir(parents=True)
     shutil.copyfile(GATE, scripts / "gate.sh")
     (tmp_path / "pyproject.toml").write_text('[project]\nname = "fixture"\n')
+    reference = tmp_path / "original/Server/server.dll"
+    reference.parent.mkdir(parents=True)
+    reference.write_bytes(b"fixture raw image")
     commands = tmp_path / "bin"
     commands.mkdir()
     for name, body in {
@@ -494,6 +497,16 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
     assert "[timing]" in result.stdout
     assert result.stdout.count("[timing] total:") == 1, result.stdout
     assert "[timing] gate aborted" not in result.stdout, result.stdout
+
+
+def test_gate_preflight_names_missing_reference() -> None:
+    # A fresh clone has no original/; gate.sh must fail fast naming the
+    # missing reference and remedy instead of burning minutes in
+    # rebrew-lint "target binary not found" noise first.
+    text = GATE.read_text(encoding="utf-8")
+    assert "reference binary missing: original/Server/server.dll" in text
+    assert "docs/build.md#reference-inputs" in text
+    assert text.index("== reference inputs") < text.index("== build-tree integrity")
 
 
 def test_gate_runs_gate_configs_check() -> None:

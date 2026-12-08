@@ -91,6 +91,23 @@ if [ -z "${REBREW_EXECUTABLE:-}" ]; then
     fi
 fi
 
+# Reference-input preflight. A fresh clone has no original/, and every
+# later rebrew stage then logs "target binary not found" and burns minutes
+# before the cmp/wine steps name the real problem. Fail fast naming the
+# remedy (docs/build.md#reference-inputs) instead.
+echo "== reference inputs"
+if [ ! -f original/Server/server.dll ]; then
+    echo "REGRESSION: reference binary missing: original/Server/server.dll"
+    echo "  supply your own game files per docs/build.md#reference-inputs (Server/server.dll, 286720 bytes), then re-run the gate"
+    step_skip "build-tree integrity/rebrew lint/python lint/build/toolchain/verify/wine/lib-match" "reference binary missing, gate aborted"
+    rc=1
+    echo "GATE: FAIL (${s_skipped} skipped)"
+    echo "[timing] total: $((SECONDS - gate_started))s" | tee -a .scratch/gate-timings.log
+    gate_done=1
+    exit "$rc"
+fi
+step_done "reference inputs"
+
 # Build-tree integrity.  build/ is gitignored, so no other check here can see it:
 # a hand-edited build.make leaves git status clean, lint clean, verify unchanged,
 # and `cmake --build` still "succeeding" -- while every measurement taken from the

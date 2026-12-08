@@ -31,11 +31,16 @@ Without `original/`, `rebrew test`/`verify` fail naming the missing file.
 make test                                   # whole Python suite (tests/)
 make test FILE=tests/test_gate.py           # one file
 make test FILE='tests/test_gate.py::test_verification_rejects_drift'  # one test (all parametrized drift cases)
-uv run --frozen rebrew test 0x00499950 --no-promote --json  # one native function (needs original/ + images)
+uv run --frozen rebrew test 0x00499950 --no-promote --json  # one native function
 ```
 
 Plain `uv run --frozen pytest` fails (`Failed to spawn: pytest`): the
 script tests are the `dev` extra, so always pass `--extra dev`.
+
+The native single-function loop additionally needs the reference binary
+under `original/` and the prepared compiler images
+(docs/build.md#reference-inputs, docs/build.md#prepare-compiler-images);
+without them `rebrew test` exits 2 naming the missing file.
 
 ## Before pushing
 
@@ -44,9 +49,9 @@ make check   # = make lint + make test; see `make help` for each piece
 ```
 
 `make lint` is whole-tree: ruff + black --check + ty + c89 hygiene +
-gate-configs parse + bash -n/shellcheck + cmake-lint. It fails fast,
-before any stage runs, if `shellcheck` or `pre-commit` is missing
-(naming the apt install); the commit hooks also need
+gate-configs parse + bash -n/shellcheck + cmake-lint. It names every
+missing `shellcheck`/`pre-commit` tool (with the apt install) before
+any stage runs; the commit hooks also need
 `clang-format`/`clang-tidy`. The native server
 gate (`scripts/gate.sh`, docs/build.md#run-the-server-gate) is separate:
 it needs `original/`, toolchain images and Wine, and writes verdicts --
