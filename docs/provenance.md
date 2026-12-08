@@ -39017,3 +39017,10 @@ Decision owner: user ("use copilot again").
 - GOLDTL d2_WindowMetricsView/d2_WindowVerticalMetricsView reclassified object->alias with backing d2_Windows (interior views at +0xc/+0x10, stride 0x3cc).
 - Left size 0 with reason: gm_CrimeGrid (memset/load/save prove 8x8=1536 but neighbour-access loops index a 9th row; next VA at +1552), d2_Windows (full 93312 overlaps interior view rows), d3_OctreePalette containers (Green/Blue rows cover the interior). Reference binaries absent (`original/` unlinkable in this worktree), so no byte/placement verdicts recorded.
 - Decision owner: data review lane (AUTO_FIX).
+
+## 2026-12-08 data review: clear remaining W038 overlaps (palette planes, calendar views)
+
+- `d3_OctreePalette` (`unsigned char[3][0x100]`, `d3_object.h:383`) is the single 768-byte object in GOLD/GOLDTL/GOLDDE; `d3_OctreePaletteGreen`/`Blue` are its +0x100/+0x200 planes (`d3_CopyOctreePalette.c`). Reclassified Green/Blue to `alias` with backing `d3_OctreePalette` (256 each) and the container to `object` size 768 in GOLD/GOLDTL/GOLDDE via locked `rebrew data set` (digest-reviewed dry-runs), clearing overlap pairs.
+- Calendar views: `gm_GameTimeHour`/`SliceDword`/`TailWord` (+4/+8/+12) inside 14-byte `pos14_7f4c00`; `gm_LastGameTimeHour` (+4) inside `gm_SyncGameTime`. Set `alias`+backing on the views (GOLD views back to `gm_CurrentYear`, the GOLD base row at the same VA) and `alias` on the 14-byte containers, consistent with existing notes that the calendar owner remains unresolved. GOLDDE twins set identically.
+- Verification: `rebrew lint --json --all-targets` on a probe file: 0 errors all targets; W037/W038 gone (was 8 W038 on default target). Remaining W031 are missing-`original/` type-binding warnings only; W033 is pre-existing instruction drift. No source or compiled bytes changed. `rebrew test`/placement/reloc checks unavailable: `original/` absent (lane link script reports primary `original/` missing), so no data verdict recorded.
+- Decision owner: data lane (AUTO_FIX).

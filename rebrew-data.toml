@@ -1851,8 +1851,10 @@ name = "d3_OctreePalette"
 kind = "GLOBAL"
 type = "unsigned char[3][0x100]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:54+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:27:41+00:00"
+storage_kind = "object"
+size = 768
 
 ["GOLD.0x00631428".verification]
 status = "DISPLACED"
@@ -1867,8 +1869,10 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:00:27+00:00"
+updated_at = "2026-12-08T10:25:49+00:00"
 size = 256
+storage_kind = "alias"
+backing = "d3_OctreePalette"
 
 ["GOLD.0x00631528".verification]
 status = "DISPLACED"
@@ -1883,8 +1887,10 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:00:27+00:00"
+updated_at = "2026-12-08T10:25:49+00:00"
 size = 256
+storage_kind = "alias"
+backing = "d3_OctreePalette"
 
 ["GOLD.0x00631628".verification]
 status = "DISPLACED"
@@ -3055,8 +3061,8 @@ section = ".data"
 storage_kind = "alias"
 note = "Canonical unsigned short hour; GOLD int/4 row corrected to TL/GOLDDE type and 2-byte native access (operands.txt 0x770ae4; contracts unsignedshort majority vs 48 stray int externs). Declaration-only alias view; no storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-08T10:26:36+00:00"
-backing = ""
+updated_at = "2026-12-08T10:27:41+00:00"
+backing = "gm_CurrentYear"
 
 ["GOLD.0x00770ae4".verification]
 status = "DISPLACED"
@@ -3074,8 +3080,8 @@ section = ".data"
 storage_kind = "alias"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved. Accessed calendar slice at 0x770ae0+0x8, extent4; existing base/year view preserved. Relationship to that declaration view is known, but no complete allocation is inferred or named as owner."
 updated_by = "data"
-updated_at = "2026-12-08T10:26:36+00:00"
-backing = ""
+updated_at = "2026-12-08T10:27:41+00:00"
+backing = "gm_CurrentYear"
 
 ["GOLD.0x00770ae8".verification]
 status = "DISPLACED"
@@ -3093,8 +3099,8 @@ section = ".data"
 storage_kind = "alias"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved. Accessed calendar slice at 0x770ae0+0xc, extent2; existing base/year view preserved. Relationship to that declaration view is known, but no complete allocation is inferred or named as owner."
 updated_by = "data"
-updated_at = "2026-12-08T10:26:36+00:00"
-backing = ""
+updated_at = "2026-12-08T10:27:41+00:00"
+backing = "gm_CurrentYear"
 
 ["GOLD.0x00770aec".verification]
 status = "DISPLACED"
@@ -6132,8 +6138,10 @@ name = "d3_OctreePalette"
 kind = "GLOBAL"
 type = "unsigned char[3][0x100]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:54+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:27:47+00:00"
+storage_kind = "object"
+size = 768
 
 ["GOLDTL.0x006b6008".verification]
 status = "DISPLACED"
@@ -6150,8 +6158,10 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T09:59:36+00:00"
+updated_at = "2026-12-08T10:25:36+00:00"
 size = 256
+storage_kind = "alias"
+backing = "d3_OctreePalette"
 
 ["GOLDTL.0x006b6108".verification]
 status = "DISPLACED"
@@ -6168,8 +6178,10 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T09:59:36+00:00"
+updated_at = "2026-12-08T10:25:36+00:00"
 size = 256
+storage_kind = "alias"
+backing = "d3_OctreePalette"
 
 ["GOLDTL.0x006b6208".verification]
 status = "DISPLACED"
@@ -23589,7 +23601,7 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned short' (60 of 116 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T10:25:42+00:00"
+updated_at =  "2026-12-08T10:25:42+00:00"
 size = 2
 storage_kind = "alias"
 backing = "gm_GameTime"
@@ -25668,8 +25680,9 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 note = "Type conflict canonicalized: majority .c declaration 'pos14_7f4c00' (3 of 4 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T10:03:53+00:00"
+updated_at = "2026-12-08T10:29:11+00:00"
 size = 14
+storage_kind = "alias"
 
 ["GOLDTL.0x007e1f70".verification]
 status = "DISPLACED"
@@ -27651,7 +27664,7 @@ size = 4
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:25:42+00:00"
+updated_at =  "2026-12-08T10:25:42+00:00"
 storage_kind = "alias"
 backing = "gm_GameTime"
 
@@ -27662,7 +27675,7 @@ size = 2
 type = "short"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:25:42+00:00"
+updated_at =  "2026-12-08T10:25:42+00:00"
 storage_kind = "alias"
 backing = "gm_GameTime"
 
@@ -29781,7 +29794,8 @@ type = "pos14_7f4c00"
 section = ".data"
 size = 14
 updated_by = "data"
-updated_at = "2026-12-08T10:25:07+00:00"
+updated_at = "2026-12-08T10:29:03+00:00"
+storage_kind = "alias"
 
 ["GOLD.0x006fab40"]
 kind = "GLOBAL"
@@ -30603,18 +30617,32 @@ kind = "GLOBAL"
 name = "d3_OctreePalette"
 type = "unsigned char[3][0x100]"
 section = ".data"
+size = 768
+updated_by = "data"
+updated_at = "2026-12-08T10:27:54+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0065f428"]
 kind = "GLOBAL"
 name = "d3_OctreePaletteGreen"
 type = "char[]"
 section = ".data"
+storage_kind = "alias"
+backing = "d3_OctreePalette"
+size = 256
+updated_by = "data"
+updated_at = "2026-12-08T10:26:09+00:00"
 
 ["GOLDDE.0x0065f528"]
 kind = "GLOBAL"
 name = "d3_OctreePaletteBlue"
 type = "char[]"
 section = ".data"
+storage_kind = "alias"
+backing = "d3_OctreePalette"
+size = 256
+updated_by = "data"
+updated_at = "2026-12-08T10:26:09+00:00"
 
 ["GOLDDE.0x00622808"]
 kind = "DATA"
@@ -31611,7 +31639,7 @@ type = "unsigned short"
 section = ".data"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-08T10:26:12+00:00"
+updated_at =  "2026-12-08T10:26:12+00:00"
 storage_kind = "alias"
 backing = "gm_GameTime"
 
@@ -31649,7 +31677,8 @@ type = "pos14_7f4c00"
 section = ".data"
 size = 14
 updated_by = "data"
-updated_at = "2026-12-08T10:24:56+00:00"
+updated_at = "2026-12-08T10:29:23+00:00"
+storage_kind = "alias"
 
 ["GOLDDE.0x0079cca8"]
 kind = "GLOBAL"
@@ -31660,7 +31689,7 @@ section = ".data"
 storage_kind = "alias"
 backing = "gm_GameTime"
 updated_by = "data"
-updated_at = "2026-12-08T10:26:12+00:00"
+updated_at =  "2026-12-08T10:26:12+00:00"
 
 ["GOLDDE.0x0079ccac"]
 kind = "GLOBAL"
@@ -31671,7 +31700,7 @@ section = ".data"
 storage_kind = "alias"
 backing = "gm_GameTime"
 updated_by = "data"
-updated_at = "2026-12-08T10:26:12+00:00"
+updated_at =  "2026-12-08T10:26:12+00:00"
 
 ["GOLDDE.0x0061703c"]
 kind = "GLOBAL"
@@ -32834,7 +32863,8 @@ type = "pos14_7f4c00"
 section = ".data"
 size = 14
 updated_by = "data"
-updated_at = "2026-12-08T10:24:56+00:00"
+updated_at = "2026-12-08T10:29:23+00:00"
+storage_kind = "alias"
 
 ["GOLDDE.0x0071d79c"]
 kind = "GLOBAL"
@@ -65186,7 +65216,7 @@ name = "gm_LastGameTimeHour"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:25:59+00:00"
+updated_at =  "2026-12-08T10:25:59+00:00"
 storage_kind = "alias"
 backing = "gm_SyncGameTime"
 
@@ -77327,7 +77357,7 @@ name = "gm_LastGameTimeHour"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:25:42+00:00"
+updated_at =  "2026-12-08T10:25:42+00:00"
 storage_kind = "alias"
 backing = "gm_SyncGameTime"
 
@@ -89433,7 +89463,7 @@ name = "gm_LastGameTimeHour"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:26:12+00:00"
+updated_at =  "2026-12-08T10:26:12+00:00"
 storage_kind = "alias"
 backing = "gm_SyncGameTime"
 
