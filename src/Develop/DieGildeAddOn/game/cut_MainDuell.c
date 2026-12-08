@@ -35,10 +35,10 @@ typedef struct {
 extern int cut_SkipMode;
 extern unsigned char cut_DuelHitPointsDeltaB;
 extern unsigned char cut_DuelHitPointsDeltaA;
-extern unsigned char cut_DuelAccuracyBoostA;
-extern unsigned char cut_DuelAccuracyBoostB;
-extern unsigned char cut_DuelDamageReductionA;
-extern unsigned char cut_DuelDamageReductionB;
+extern char cut_DuelAccuracyBoostA;
+extern char cut_DuelAccuracyBoostB;
+extern char cut_DuelDamageReductionA;
+extern char cut_DuelDamageReductionB;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int cut_DuelHudFormId;
 #include "Develop/DieGildeAddOn/game/game_player.h"

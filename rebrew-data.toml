@@ -6,8 +6,10 @@ name = "imp_RegSetValueExA"
 kind = "GLOBAL"
 type = "fcn_00411520_fn"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:31:46+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb010".verification]
 status = "DISPLACED"
@@ -61,8 +63,10 @@ name = "imp_timeGetDevCaps"
 kind = "GLOBAL"
 type = "g_662324_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb278".verification]
 status = "DISPLACED"
@@ -76,8 +80,10 @@ name = "imp_timeBeginPeriod"
 kind = "GLOBAL"
 type = "g_662320_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb27c".verification]
 status = "DISPLACED"
@@ -91,8 +97,10 @@ name = "imp_timeSetEvent"
 kind = "GLOBAL"
 type = "g_66231c_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb280".verification]
 status = "DISPLACED"
@@ -106,8 +114,10 @@ name = "imp_timeGetTime"
 kind = "GLOBAL"
 type = "unsigned int (__stdcall *)(void)"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb284".verification]
 status = "DISPLACED"
@@ -121,8 +131,10 @@ name = "imp_closesocket"
 kind = "GLOBAL"
 type = "void (__stdcall *)(int)"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:33:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb2b0".verification]
 status = "UNCHECKED"
@@ -136,8 +148,10 @@ name = "imp_WSACleanup"
 kind = "GLOBAL"
 type = "void (__stdcall *)(void)"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:33:38+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb2b8".verification]
 status = "UNCHECKED"
@@ -151,8 +165,10 @@ name = "imp_shutdown"
 kind = "GLOBAL"
 type = "void (__stdcall *)(int, int)"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:33:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb2c8".verification]
 status = "UNCHECKED"
@@ -166,8 +182,10 @@ name = "imp_AIL_stream_status"
 kind = "GLOBAL"
 type = "g_662428_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:35:56+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb2ec".verification]
 status = "DISPLACED"
@@ -181,8 +199,10 @@ name = "imp_AIL_set_preference"
 kind = "GLOBAL"
 type = "g_66244c_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-11-30T09:48:14+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb308".verification]
 status = "DISPLACED"
@@ -196,8 +216,10 @@ name = "imp_AIL_digital_handle_release"
 kind = "GLOBAL"
 type = "g_662454_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:30:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb310".verification]
 status = "DISPLACED"
@@ -211,8 +233,10 @@ name = "imp_AIL_set_digital_master_volume"
 kind = "GLOBAL"
 type = "g_6623b0_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:00+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb320".verification]
 status = "DISPLACED"
@@ -226,8 +250,10 @@ name = "imp_AIL_close_stream"
 kind = "GLOBAL"
 type = "g_662408_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:34:54+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb348".verification]
 status = "DISPLACED"
@@ -241,8 +267,10 @@ name = "imp_AIL_sample_status"
 kind = "GLOBAL"
 type = "g_662450_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:57+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb34c".verification]
 status = "DISPLACED"
@@ -256,8 +284,10 @@ name = "imp_AIL_release_sample_handle"
 kind = "GLOBAL"
 type = "g_6623bc_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:18+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb35c".verification]
 status = "DISPLACED"
@@ -4233,8 +4263,10 @@ name = "imp_timeGetTime"
 kind = "GLOBAL"
 type = "unsigned int (__stdcall *)(void)"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662318".verification]
 status = "DISPLACED"
@@ -4250,8 +4282,10 @@ name = "imp_timeSetEvent"
 kind = "GLOBAL"
 type = "g_66231c_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x0066231c".verification]
 status = "DISPLACED"
@@ -4267,8 +4301,10 @@ name = "imp_timeBeginPeriod"
 kind = "GLOBAL"
 type = "g_662320_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662320".verification]
 status = "DISPLACED"
@@ -4284,8 +4320,10 @@ name = "imp_timeGetDevCaps"
 kind = "GLOBAL"
 type = "g_662324_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662324".verification]
 status = "DISPLACED"
@@ -4318,8 +4356,10 @@ name = "imp_AIL_set_digital_master_volume"
 kind = "GLOBAL"
 type = "g_6623b0_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:00+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x006623b0".verification]
 status = "DISPLACED"
@@ -4335,8 +4375,10 @@ name = "imp_AIL_release_sample_handle"
 kind = "GLOBAL"
 type = "g_6623bc_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:42:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x006623bc".verification]
 status = "DISPLACED"
@@ -4352,8 +4394,10 @@ name = "imp_AIL_close_stream"
 kind = "GLOBAL"
 type = "g_662408_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:34:54+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662408".verification]
 status = "DISPLACED"
@@ -4369,8 +4413,10 @@ name = "imp_AIL_stream_status"
 kind = "GLOBAL"
 type = "g_662428_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:35:56+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662428".verification]
 status = "DISPLACED"
@@ -4386,8 +4432,10 @@ name = "imp_AIL_set_preference"
 kind = "GLOBAL"
 type = "g_66244c_f"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-11-30T09:48:14+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x0066244c".verification]
 status = "DISPLACED"
@@ -4403,8 +4451,10 @@ name = "imp_AIL_sample_status"
 kind = "GLOBAL"
 type = "g_662450_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:57+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662450".verification]
 status = "DISPLACED"
@@ -4420,8 +4470,10 @@ name = "imp_AIL_digital_handle_release"
 kind = "GLOBAL"
 type = "g_662454_f"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:30:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662454".verification]
 status = "DISPLACED"
@@ -26276,8 +26328,10 @@ name = "imp_RegSetValueExA"
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/io_WriteRegistryDword.c"
 note = "Type conflict resolved from reference binary evidence: both call sites (fcn_00411500, fcn_00411520) pass 6 args; matches 6-param signature."
-updated_by = "rename"
-updated_at = "2026-11-28T12:31:46+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662008".verification]
 status = "DISPLACED"
@@ -26998,8 +27052,10 @@ kind = "GLOBAL"
 name = "imp_closesocket"
 type = "void (__stdcall *)(int)"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:33:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x006791c8"]
 kind = "GLOBAL"
@@ -28719,6 +28775,10 @@ kind = "GLOBAL"
 name = "imp_WSACleanup"
 type = "void (__stdcall *)(void)"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
 
 ["GOLDTL.0x006b5c20"]
 kind = "GLOBAL"
@@ -29052,6 +29112,10 @@ kind = "GLOBAL"
 name = "imp_shutdown"
 type = "void (__stdcall *)(int, int)"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:40+00:00"
 
 ["GOLDTL.0x014cbcb0"]
 kind = "GLOBAL"
@@ -29861,6 +29925,10 @@ kind = "GLOBAL"
 name = "imp_closesocket"
 type = "void (__stdcall *)(int)"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x006152b0"]
 kind = "GLOBAL"
@@ -29868,13 +29936,19 @@ name = "imp_timeGetTime"
 type = "unsigned int (__stdcall *)(void)"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T08:41:07+00:00"
+updated_at = "2026-12-08T08:04:53+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDDE.0x006152f8"]
 kind = "GLOBAL"
 name = "imp_WSACleanup"
 type = "void (__stdcall *)(void)"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x00661330"]
 kind = "GLOBAL"
@@ -30251,6 +30325,10 @@ kind = "GLOBAL"
 name = "imp_RegSetValueExA"
 type = "int (__stdcall *)(int, int, int, int, int*, int)"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x014737a0"]
 kind = "GLOBAL"
@@ -30616,6 +30694,10 @@ kind = "GLOBAL"
 name = "imp_shutdown"
 type = "void (__stdcall *)(int, int)"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x01470bb0"]
 kind = "GLOBAL"
@@ -30766,6 +30848,10 @@ kind = "GLOBAL"
 name = "imp_AIL_set_digital_master_volume"
 type = "g_6623b0_f"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x006611f0"]
 kind = "GLOBAL"
@@ -30790,6 +30876,10 @@ kind = "GLOBAL"
 name = "imp_AIL_digital_handle_release"
 type = "g_662454_f"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x006612b4"]
 kind = "GLOBAL"
@@ -30805,6 +30895,10 @@ kind = "GLOBAL"
 name = "imp_AIL_set_preference"
 type = "g_66244c_f"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x0061532c"]
 kind = "GLOBAL"
@@ -30817,12 +30911,20 @@ kind = "GLOBAL"
 name = "imp_AIL_sample_status"
 type = "g_662450_f"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x00615380"]
 kind = "GLOBAL"
 name = "imp_AIL_stream_status"
 type = "g_662428_f"
 section = ".rdata"
+storage_kind = "import"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T08:04:53+00:00"
 
 ["GOLDDE.0x014420e8"]
 kind = "GLOBAL"
