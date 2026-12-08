@@ -94,13 +94,16 @@ def _setup_main(
 def test_main_orders_imports_and_decorates(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # KERNEL32: 21 entries in reverse RVA order; only the first 20 by
-    # hint/name RVA are forced. Names absent from crt_imports.c raise
-    # KeyError, so give every forced name a decorated entry.
-    imports = [_imp("KERNEL32.DLL", f"K{i}", None, 0x1000 + i * 4) for i in range(21)] + [
+    # KERNEL32: 21 entries; only the first 20 by hint/name RVA are forced.
+    # Supplied in DESCENDING RVA order on purpose: the old ascending
+    # fixture passed with `sorted()` deleted (input order already was
+    # RVA order). Descending input forces K20 into [:20] and drops K0
+    # without the sort. Same trick for WS2_32 below (higher RVA first):
+    # without the sort its reversal emits the wrong pair order.
+    imports = [_imp("KERNEL32.DLL", f"K{i}", None, 0x1000 + i * 4) for i in range(20, -1, -1)] + [
         _imp("USER32.DLL", "UserThing", None, 0x1500),
-        _imp("WS2_32.DLL", None, 115, 0x2000),  # WSAStartup
         _imp("WS2_32.DLL", None, 1, 0x2004),  # accept
+        _imp("WS2_32.DLL", None, 115, 0x2000),  # WSAStartup
         _imp("WINMM.DLL", "WinMmThing", None, 0x3000),
     ]
     # Decorated map needs K0..K19; extend the fixture source accordingly.

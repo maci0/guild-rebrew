@@ -5,6 +5,10 @@ anchors are added in memory and nothing is written without --apply, LIBRARY
 rows bind without anchors, and definitions that cannot be found are
 reported rather than crashing. A usage-only test passed if the script
 wrote files on a dry run or anchored a library row.
+
+de_replay_map gets a mapping fixture test: its twin/symbol/library/
+UNMAPPED fallbacks decide every German row's new_file, so dropping or
+reordering a fallback silently rebinds German bodies to wrong files.
 """
 
 import json
@@ -44,6 +48,88 @@ def test_replay_map_usage() -> None:
         "usage: uv run --frozen python scripts/de_replay_map.py <old-ref> rows.json names.json"
     ) in result.stderr, result.stderr
     assert "Traceback" not in result.stderr
+
+
+def test_replay_map_maps_twin_symbol_library_and_unmapped(tmp_path: Path) -> None:
+    # Full mapping fixture (usage test above pins only the arg guard):
+    # a GOLDDE row follows its GOLDTL twin by address to the renamed
+    # definition, a twinless row falls back to its unique symbol, a
+    # LIBRARY row keeps its vendored file, and a row with neither twin
+    # nor symbol nor existing path is UNMAPPED (new_file None, which
+    # de_replay_rows then drops). Bug let through: swapping fallback
+    # order (symbol before twin) or dropping UNMAPPED emitted rows
+    # pointing at deleted paths with no test noticing.
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
+    (tmp_path / "rebrew-project.toml").write_text(
+        '[project]\nname = "fixture"\ndefault_target = "GildeGold_TL.exe"\n'
+        '[targets."GildeGold_TL.exe"]\nmodule = "GOLDTL"\nformat = "pe"\narch = "x86_32"\n'
+        'reversed_dir = "src"\nbinary = "original/GildeGold_TL.exe"\n'
+        'inventory_file = "db/inventory.json"\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "db").mkdir()
+    (tmp_path / "db/inventory.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "original").mkdir()
+    (tmp_path / "original/GildeGold_TL.exe").write_bytes(b"x")
+    (tmp_path / "src").mkdir()
+    current = (
+        "format = 3\n"
+        '["GOLDTL.0x00401000"]\nfile = "src/new.c"\nname = "foo_new"\nsymbol = "_foo_new"\n'
+        '["GOLDTL.0x00402000"]\nfile = "src/other.c"\nname = "bar"\nsymbol = "_bar"\n'
+        '["GOLDTL.0x00406000"]\nfile = "src/sym.c"\nname = "sym_fn"\nsymbol = "_sym_fn"\n'
+    )
+    old = (
+        "format = 3\n"
+        '["GOLDTL.0x00401000"]\nfile = "src/old.c"\nname = "foo_old"\nsymbol = "_foo_old"\n'
+        '["GOLDDE.0x00403000"]\nfile = "src/old.c"\nname = "foo_old"\nsymbol = "_foo_old"\n'
+        'kind = "FUNCTION"\n'
+        '["GOLDDE.0x00404000"]\nfile = "src/gone.c"\nname = "sym_fn"\nsymbol = "_sym_fn"\n'
+        'kind = "FUNCTION"\n'
+        '["GOLDDE.0x00405000"]\nfile = "src/nothere.c"\nname = "lost_fn"\nsymbol = "_lost_fn"\n'
+        'kind = "FUNCTION"\nsize = 0x20\n'
+        '["GOLDDE.0x00407000"]\nfile = "src/lib.c"\nname = "lib_fn"\nsymbol = "_lib_fn"\n'
+        'kind = "LIBRARY"\n'
+    )
+    functions = tmp_path / "rebrew-functions.toml"
+    functions.write_text(old, encoding="utf-8")
+    subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True, timeout=60)
+    subprocess.run(
+        ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "old"],
+        cwd=tmp_path,
+        check=True,
+        timeout=60,
+    )
+    functions.write_text(current, encoding="utf-8")
+    (tmp_path / "src/new.c").write_text("int foo_new(void){return 1;}\n", encoding="utf-8")
+    (tmp_path / "src/lib.c").write_text("int lib_fn(void){return 1;}\n", encoding="utf-8")
+    rows_out = tmp_path / "rows.json"
+    names_out = tmp_path / "names.json"
+    names_out.write_text("{}", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "de_replay_map.py"), "HEAD", str(rows_out), str(names_out)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "'twin address'): 1" in result.stdout, result.stdout
+    assert "'symbol'): 1" in result.stdout, result.stdout
+    assert "'UNMAPPED'): 1" in result.stdout, result.stdout
+    assert "'library'): 1" in result.stdout, result.stdout
+    rows = {row["va"]: row for row in json.loads(rows_out.read_text(encoding="utf-8"))}
+    assert rows[0x403000]["new_file"] == "src/new.c"
+    assert rows[0x403000]["name"] == "foo_new"
+    assert rows[0x403000]["symbol"] == "_foo_new"
+    assert rows[0x404000]["new_file"] == "src/sym.c"
+    assert rows[0x405000]["new_file"] is None
+    assert rows[0x405000]["name"] == "lost_fn"
+    assert rows[0x405000]["size"] == 0x20
+    assert rows[0x407000]["new_file"] == "src/lib.c"
+    assert rows[0x407000]["kind"] == "LIBRARY"
+    # English rename map for de_port_edits: old twin name -> current name.
+    assert json.loads(names_out.read_text(encoding="utf-8")) == {"foo_old": "foo_new"}
 
 
 def test_replay_rows_usage() -> None:
@@ -152,6 +238,65 @@ def test_replay_fixups_names_requires_data_from(tmp_path: Path) -> None:
     assert "Traceback" not in result.stderr
     # The file passes must not have created anything under tmp src/.
     assert list((tmp_path / "src").rglob("*")) == []
+
+
+def test_replay_fixups_names_adds_only_new_renames(tmp_path: Path) -> None:
+    # --names/--data-from pass: renames of data globals since REF seed the
+    # name map via setdefault. Only usage (missing --data-from) was pinned;
+    # the pass itself ran nowhere. Bugs let through: overwriting an
+    # existing map entry (setdefault -> item assignment), counting
+    # unchanged/deleted rows, or dropping the write entirely.
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, timeout=60)
+    (tmp_path / "src").mkdir()
+    old_data = (
+        '["GOLD.0x401000"]\nname = "old_name"\n'
+        '["GOLD.0x402000"]\nname = "same_name"\n'
+        '["GOLD.0x404000"]\nname = "gone_name"\n'
+        '["GOLD.0x405000"]\nname = "fresh_old"\n'
+    )
+    new_data = (
+        '["GOLD.0x401000"]\nname = "renamed_name"\n'
+        '["GOLD.0x402000"]\nname = "same_name"\n'
+        '["GOLD.0x403000"]\nname = "cur_only"\n'
+        '["GOLD.0x405000"]\nname = "fresh_new"\n'
+    )
+    data_file = tmp_path / "rebrew-data.toml"
+    data_file.write_text(old_data, encoding="utf-8")
+    subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True, timeout=60)
+    subprocess.run(
+        ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "old"],
+        cwd=tmp_path,
+        check=True,
+        timeout=60,
+    )
+    data_file.write_text(new_data, encoding="utf-8")
+    names_file = tmp_path / "names.json"
+    names_file.write_text(
+        json.dumps({"old_name": "preexisting", "other": "keep"}), encoding="utf-8"
+    )
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "de_replay_fixups.py"),
+            "--names",
+            str(names_file),
+            "--data-from",
+            "HEAD",
+        ],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    # Two rows changed name; unchanged (same_name) and deleted
+    # (gone_name) rows must not increment.
+    assert "data renames 2" in result.stdout, result.stdout
+    names = json.loads(names_file.read_text(encoding="utf-8"))
+    # setdefault: pre-existing entries survive untouched (old_name counted
+    # but not overwritten), the fresh rename is inserted, nothing else adds.
+    assert names == {"old_name": "preexisting", "other": "keep", "fresh_old": "fresh_new"}, names
 
 
 def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:

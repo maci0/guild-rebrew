@@ -159,6 +159,45 @@ def test_verification_baseline_equality_passes_and_below_fails(tmp_path: Path) -
     assert _adapter_run(0, path, "3").returncode == 1
 
 
+@pytest.mark.parametrize(
+    ("sections", "imports", "expected"),
+    [
+        ([{"name": ".text", "virtual_size": 0x22846}], 100, 0),
+        ([{"name": ".text", "virtual_size": 0x22846}], 99, 1),
+        ([{"name": ".text", "virtual_size": 0x22847}], 100, 1),
+        (
+            [{"name": ".text", "virtual_size": 0x22846}, {"name": ".text", "virtual_size": 1}],
+            100,
+            1,
+        ),
+        ([{"name": ".data", "virtual_size": 0x100}], 100, 1),
+    ],
+)
+def test_pe_geometry_adapter_pins_size_and_imports(
+    tmp_path: Path, sections: list[dict[str, object]], imports: int, expected: int
+) -> None:
+    # Second heredoc adapter (objective PE geometry): gate harness covers
+    # only imports=99 via its fake. A typo'd 0x22846 constant, or a
+    # `<=`/membership weakening, passed until now -- pin size, imports,
+    # and both list-shape edges (duplicate .text, no .text) directly.
+    path = tmp_path / "pe.json"
+    path.write_text(json.dumps({"sections": sections, "counts": {"imports": imports}}))
+    result = _adapter_run(1, path)
+    assert result.returncode == expected, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("payload", ["{not json", "[]", "null", '"text"'])
+def test_pe_geometry_adapter_rejects_unreadable_report(tmp_path: Path, payload: str) -> None:
+    path = tmp_path / "pe.json"
+    path.write_text(payload)
+    result = _adapter_run(1, path)
+    assert result.returncode == 1, result.stdout
+    assert "PE report unreadable" in result.stdout, result.stdout + result.stderr
+    assert "Traceback" not in result.stdout + result.stderr
+
+    assert _adapter(1, tmp_path / "absent.json") == 1
+
+
 @pytest.mark.parametrize("payload", ["{not json", "[]", "", "null", '"text"'])
 def test_verification_rejects_unreadable_report(tmp_path: Path, payload: str) -> None:
     path = tmp_path / "report.json"
