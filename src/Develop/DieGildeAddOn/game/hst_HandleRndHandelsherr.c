@@ -25,6 +25,7 @@ unsigned short gm_RandomMod(int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049de80 */
+/* ADDRESS: GOLD 0x004afa20 */
 int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];

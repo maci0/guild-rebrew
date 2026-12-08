@@ -33,6 +33,7 @@ unsigned short* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDDE 0x0048dcc0 */
+/* ADDRESS: GOLD 0x0049f850 */
 int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out)
 {
 	int sel;

@@ -212969,29 +212969,29 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartStammtisch.c"
 symbol = "_ai_StartStammtisch"
 kind = "FUNCTION"
 name = "ai_StartStammtisch"
-similarity = 92.81961471103327
+similarity = 92.819614
 
 ["GOLDTL.0x0049f290".verification]
-source_hash = "b4251a83eca654a8fe0df51b597483a9bcf286a77cee06faccdcbca851f07a05"
+source_hash = "ac2b4b86b4e0906b8367927bb17a6fdb7bfb9ea34595a21549ab932ca42274ee"
 reference_hash = "6eadc2131f6e5578fb8e5cd20311ae6a6ca5bb7f2c3409e6943fd840b2cec4ef"
 reference_size = "812"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "e00198be14980bea12cc4f7808489ba4e910247e34bc593874271a9a1c3ecdc4"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x49f290"
 context_hash = ""
 defines = "(none)"
-input_hash = "6b10406d0aef8576ab5033aafbbee66f5ec8e37e667173a0bb9e7b209d9c69d6"
+input_hash = "4d5e98123dfce274d7a41f6cdaca837f8713fe7cbfee496a0aabf42dd73ae0fd"
 aligned_pairs = 265
 target_instructions = 285
 candidate_instructions = 286
 hunks = 17
-similarity = 92.81961471103327
-writer = "verify"
+similarity = 92.819614
 status = "NEAR_MATCHING"
-measured_at = "2026-12-08T17:52:17+00:00"
+writer = "test"
+measured_at = "2026-12-08T21:49:52+00:00"
 
 [["GOLDTL.0x0049f290".status_history]]
 old_status = "NEAR_MATCHING"
@@ -217818,29 +217818,29 @@ file = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
 symbol = "_hst_HandleRndHandelsherr"
 kind = "FUNCTION"
 name = "hst_HandleRndHandelsherr"
-similarity = 98.33333333333333
+similarity = 98.333333
 
 ["GOLDTL.0x004afb60".verification]
-source_hash = "39e16699551f3e5cdc363d56ec5386df9ca5c4c83fa8b8d9d7a6951806b07258"
+source_hash = "e2d6873739a43e129662313f94ed038743a4884e2e3def82fefbc4b931635173"
 reference_hash = "e3c5aa10fb1800f060121077b3df8eacb906cd6fc117e281dc447a7ad64ca256"
 reference_size = "517"
 headers_hash = "2ab391e25ba70f6ce22674713131df32dc651ae2a34f6ba4e6ac92da8d2accc8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4afb60"
 context_hash = ""
 defines = "(none)"
-input_hash = "6ef6e99cc1e94ec37d97913b0d9753bc89c8b58939a30a83a527771182aa17d8"
+input_hash = "ee25559b715204d9c9a3d09c905a3531cae4edd0c57db600df77b3b0f457198e"
 aligned_pairs = 177
 target_instructions = 180
 candidate_instructions = 180
 hunks = 3
-similarity = 98.33333333333333
-writer = "verify"
+similarity = 98.333333
 status = "RELOC"
-measured_at = "2026-12-08T17:52:17+00:00"
+writer = "test"
+measured_at = "2026-12-08T21:50:00+00:00"
 
 ["GOLDTL.0x004afd70"]
 size = 405
@@ -794899,25 +794899,36 @@ changed_at = "2026-11-30T06:12:26.825798+00:00"
 updated_by = "test"
 ["GOLD.0x004afa20"]
 size = 517
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:44+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T21:49:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
+name = "hst_HandleRndHandelsherr"
+symbol = "_hst_HandleRndHandelsherr"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 98.333333
 
 ["GOLD.0x004afa20".verification]
-source_hash = "bbfb1e64e9720759002b3266fd30784ebbf70172b228e0eb478426d3b11c042e"
-reference_hash = "c01a1977296d471b821cadb255eaffc847ddb03d9304108dbfa4da7a3366f0e2"
-reference_size = "528"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "e2d6873739a43e129662313f94ed038743a4884e2e3def82fefbc4b931635173"
+reference_hash = "ccfbcf80b4f6eebe46cc7e8efa4c1fe864c1c3b5cbd1754986f6c043a41fb321"
+reference_size = "517"
+headers_hash = "2ab391e25ba70f6ce22674713131df32dc651ae2a34f6ba4e6ac92da8d2accc8"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4afa20"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "af39f5df3b9a10f9a0c572c512617f8faf4d35c7154d74aa169fae8bf55aa77e"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:55+00:00"
+defines = "REBREW_GOLD"
+input_hash = "3a06f52e4819a68f588a9345b1240dbc0e6ee868e23c34064c721af873a01402"
+aligned_pairs = 177
+target_instructions = 180
+candidate_instructions = 180
+hunks = 3
+similarity = 98.333333
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-08T21:49:38+00:00"
 
 [["GOLD.0x004afa20".binding_history]]
 action = "retire"
@@ -794952,6 +794963,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:55+00:00"
 
 ["GOLD.0x004afa20".binding_history.replacement]
+
+[["GOLD.0x004afa20".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004afa20 pairs with GOLDTL 0x004afb60 hst_HandleRndHandelsherr: equal native size and every aligned direct call site from functions bound in both clients agrees"
+changed_at = "2026-12-08T21:49:30.844754+00:00"
+counterpart_va = 0
+
+["GOLD.0x004afa20".binding_history.previous]
+size = 517
+
+["GOLD.0x004afa20".binding_history.previous.verification]
+source_hash = "bbfb1e64e9720759002b3266fd30784ebbf70172b228e0eb478426d3b11c042e"
+reference_hash = "c01a1977296d471b821cadb255eaffc847ddb03d9304108dbfa4da7a3366f0e2"
+reference_size = "528"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4afa20"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "af39f5df3b9a10f9a0c572c512617f8faf4d35c7154d74aa169fae8bf55aa77e"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:55+00:00"
+
+["GOLD.0x004afa20".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c"
+name = "hst_HandleRndHandelsherr"
+symbol = "_hst_HandleRndHandelsherr"
+kind = "FUNCTION"
 ["GOLD.0x005c3af0"]
 size = 528
 updated_by = "test"
@@ -824672,25 +824715,36 @@ symbol = "_msx_StartLocationTrack"
 kind = "FUNCTION"
 ["GOLD.0x0049f850"]
 size = 812
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:44+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T21:49:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_StartStammtisch.c"
+name = "ai_StartStammtisch"
+symbol = "_ai_StartStammtisch"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 92.819614
 
 ["GOLD.0x0049f850".verification]
-source_hash = "510ff8c9427f2d4dc4e413f3cd67549b7359be65d1bce22b85cac938c037d16f"
-reference_hash = "ee3f89df5e8c394aa3db1c90153d3dc7bdc583207d32647ee460aa154c8ae3c7"
-reference_size = "816"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "ac2b4b86b4e0906b8367927bb17a6fdb7bfb9ea34595a21549ab932ca42274ee"
+reference_hash = "5bfdadce4d72079dde4472595e394e5da5b9de35549ad10572fc1e5f1242f784"
+reference_size = "812"
+headers_hash = "e00198be14980bea12cc4f7808489ba4e910247e34bc593874271a9a1c3ecdc4"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x49f850"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "d2e1eb70383765eb92ef1ea1afdd7bbbd327efd23df44cb484aa2c77012d2953"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:54+00:00"
+defines = "REBREW_GOLD"
+input_hash = "50921f4af4910a0b539a858eec5db88ad786fb1d870b8b06232f408ab6572362"
+aligned_pairs = 265
+target_instructions = 285
+candidate_instructions = 286
+hunks = 17
+similarity = 92.819614
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T21:49:19+00:00"
 
 [["GOLD.0x0049f850".binding_history]]
 action = "retire"
@@ -824725,6 +824779,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x0049f850".binding_history.replacement]
+
+[["GOLD.0x0049f850".binding_history]]
+action = "rebind"
+reason = "GOLD 0x0049f850 pairs with GOLDTL 0x0049f290 ai_StartStammtisch: equal native size; paired by aligned direct call sites or link-order slot between twins bound in both clients"
+changed_at = "2026-12-08T21:49:11.569513+00:00"
+counterpart_va = 0
+
+["GOLD.0x0049f850".binding_history.previous]
+size = 812
+
+["GOLD.0x0049f850".binding_history.previous.verification]
+source_hash = "510ff8c9427f2d4dc4e413f3cd67549b7359be65d1bce22b85cac938c037d16f"
+reference_hash = "ee3f89df5e8c394aa3db1c90153d3dc7bdc583207d32647ee460aa154c8ae3c7"
+reference_size = "816"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x49f850"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "d2e1eb70383765eb92ef1ea1afdd7bbbd327efd23df44cb484aa2c77012d2953"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:54+00:00"
+
+["GOLD.0x0049f850".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/ai_StartStammtisch.c"
+name = "ai_StartStammtisch"
+symbol = "_ai_StartStammtisch"
+kind = "FUNCTION"
 ["GOLD.0x005499c0"]
 size = 816
 updated_by = "verify"
@@ -877641,6 +877727,10 @@ evidence = "Gold 0x004b2ce0 compares RELOC 490/490 with this body; its native fi
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_SaveFiguresAndAnimQueue.c".ls_SaveFiguresAndAnimQueue.GOLD]
 source_hash = "a18f1314d207f698897a1b6189f664393c0d8e6fa761d8c52d58646a31fd482e"
 evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd after the m_is_tracked check; C has no construct that emits it"
+
+[source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c".hst_HandleRndHandelsherr.GOLD]
+source_hash = "4cd95b01933199d8dc080979ce4a7035c9a19c2b348889468cc06ecb467f5d0c"
+evidence = "native Gold 0x004afa89..0x004afaa1 holds the lea ecx,[edi+edi*2] / rep stosb / rep stosd / rep stosb fill sequence that MSVC6 C codegen does not emit for a memset; same block as the GOLDTL twin"
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
 

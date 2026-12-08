@@ -95,7 +95,6 @@ int ai_StartPamphlete = 0;
 int ai_StartRaumKaufen = 0;
 int ai_StartSabotieren = 0;
 int ai_StartSpionage = 0;
-int ai_StartStammtisch = 0;
 int ai_StartStudium = 0;
 int ai_StartUseAmt = 0;
 int ai_StartUseObjectAps = 0;
