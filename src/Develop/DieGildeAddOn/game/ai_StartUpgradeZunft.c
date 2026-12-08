@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 /* AI step: upgrade a guild workshop. Picks the workshop kind for the entity's
  * profession, then tries an upgrade order, a repair/expand order or a sale
  * order, writing the two 0x18-byte order records on success. */
@@ -36,6 +37,7 @@ int gm_GetSeasonTreasury(char*, unsigned char);
 float gm_GetSeasonPrice(int, unsigned char);
 
 /* ADDRESS: GOLDTL 0x004a04b0 */
+/* ADDRESS: GOLD 0x004a0a70 */
 /* ADDRESS: GOLDDE 0x0048eee0 */
 int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 {

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 int gm_CheckDomizilActionState(char*, char**);
@@ -8,6 +9,7 @@ int ai_PrepareBuildSite(int, char*, int, int*, int*, int);
 int ai_StartKreditNehmen(int, char*, int, int*, int*);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0048d6c0 */
+/* ADDRESS: GOLD 0x0048e110 */
 /* ADDRESS: GOLDDE 0x0047c590 */
 int ai_StartDomizil(int a0, char* a1, int a2, int* a3, int* a4)
 {

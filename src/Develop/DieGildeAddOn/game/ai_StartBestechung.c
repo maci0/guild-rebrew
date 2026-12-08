@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 int abs(int);
@@ -15,6 +16,7 @@ extern float flt_0_01;
 extern double dbl_10;
 
 /* ADDRESS: GOLDTL 0x00496810 */
+/* ADDRESS: GOLD 0x00496e30 */
 /* ADDRESS: GOLDDE 0x004852b0 */
 int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out2, int extra)
 {

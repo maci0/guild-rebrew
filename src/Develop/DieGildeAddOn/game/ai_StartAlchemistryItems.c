@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include <string.h>
 
 typedef struct Slot {
@@ -47,6 +48,7 @@ int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out)
  * select either a pickup or a drop message, and one slot is
  * picked at random. */
 /* ADDRESS: GOLDTL 0x0048eba0 */
+/* ADDRESS: GOLD 0x0048f5f0 */
 /* ADDRESS: GOLDDE 0x0047da70 */
 int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 {

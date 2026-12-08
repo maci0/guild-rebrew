@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
@@ -40,6 +41,7 @@ int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out)
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049b1f0 */
+/* ADDRESS: GOLD 0x0049b7b0 */
 /* ADDRESS: GOLDDE 0x00489c30 */
 int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {

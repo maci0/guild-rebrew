@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -34,6 +35,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049adb0 */
+/* ADDRESS: GOLD 0x0049b370 */
 /* ADDRESS: GOLDDE 0x004897f0 */
 int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {

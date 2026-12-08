@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
@@ -17,6 +18,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 int ai_SelectBestMethod(int kind, unsigned short id, int n, Blk24* b1, Blk24* b2);
 
 /* ADDRESS: GOLDTL 0x0049cd00 */
+/* ADDRESS: GOLD 0x0049d2c0 */
 /* ADDRESS: GOLDDE 0x0048b740 */
 int ai_StartAnschwaerzen(int a1, char* ent, int a3, Blk24* o1, Blk24* o2)
 {

@@ -34,4 +34,18 @@ int am_StartDummySicherheit(int actorKind, int unused, int busy);
 int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, struct Actor* actor,
  int busy, char* firstResult, int* secondResult);
 int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2);
+struct Msg;
+struct Blk24;
+struct Cmd;
+int ai_StartAlchemistryItems(int kind, char* e, int busy, struct Msg* a, struct Msg* b);
+int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, struct Msg* out1, struct Msg* out2);
+int ai_StartAnschwaerzen(int a1, char* ent, int a3, struct Blk24* o1, struct Blk24* o2);
+int ai_StartBeleidigen(int a1, int a2, int k, struct Msg* out1, struct Msg* out2);
+int ai_StartBestechung(int targetSlot, short* ent, int mode, struct Cmd* out1, struct Cmd* out2, int extra);
+int ai_StartDomizil(int a0, char* a1, int a2, int* a3, int* a4);
+int ai_StartSecretRoom(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
+int ai_StartUpgradeZunft(int a0, char* e, int a2, struct Blk24* o1, struct Blk24* o2);
+int ai_StartUseDynastyObject(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
+int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, struct Msg* out1, struct Msg* out2);
+int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, struct Msg* out1, struct Msg* out2);
 #endif

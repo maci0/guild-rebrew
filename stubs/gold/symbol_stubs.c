@@ -74,6 +74,7 @@ int ai_ScoreVerpruegeln = 0;
 const char ai_SlotSearchStepTable[1] = {0};
 const int ai_SmallCellSearchSteps[1] = {0};
 const int ai_SmallPrimeSteps[1] = {0};
+int ai_StartAmtsbewerbung = 0;
 int ai_StartCannonTower = 0;
 int ai_StartSpionage = 0;
 int ai_StartUsePrivs = 0;
@@ -756,6 +757,7 @@ const double dbl_0_7 = 0;
 const double dbl_0_75 = 0;
 const double dbl_0_8 = 0;
 const int dbl_0_9 = 0;
+double dbl_10 = 0;
 const int dbl_100_0 = 0;
 const double dbl_15_0 = 0;
 double dbl_1_0 = 0;
@@ -3689,21 +3691,6 @@ int __cdecl ai_RunWohnsitzUpgraden(void)
 	return 0;
 }
 
-int __cdecl ai_StartAlchemistryItems(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartAmtsbewerbung(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartAnschwaerzen(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartApsSparen(void)
 {
 	return 0;
@@ -3715,16 +3702,6 @@ int __cdecl ai_StartBaumeister(void)
 }
 
 int __cdecl ai_StartBeatUp(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBeleidigen(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBestechung(void)
 {
 	return 0;
 }
@@ -3769,11 +3746,6 @@ int __cdecl ai_StartBuyObjekt(void)
 	return 0;
 }
 
-int __cdecl ai_StartDomizil(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartEducationObject(void)
 {
 	return 0;
@@ -3814,11 +3786,6 @@ int __cdecl ai_StartSabotieren(void)
 	return 0;
 }
 
-int __cdecl ai_StartSecretRoom(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartStammtisch(void)
 {
 	return 0;
@@ -3829,17 +3796,7 @@ int __cdecl ai_StartStudium(void)
 	return 0;
 }
 
-int __cdecl ai_StartUpgradeZunft(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartUseAmt(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartUseDynastyObject(void)
 {
 	return 0;
 }
@@ -3849,17 +3806,7 @@ int __cdecl ai_StartUseObjectAps(void)
 	return 0;
 }
 
-int __cdecl ai_StartUseObjectGemeinheit(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartUseObjectMilitary(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartUseObjectUnversehrtheit(void)
 {
 	return 0;
 }

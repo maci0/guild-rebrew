@@ -3,9 +3,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int ai_StartDomizil(void);
-int ai_StartSecretRoom(void);
-int ai_StartAlchemistryItems(void);
 
 /* ADDRESS: GOLDTL 0x0048f110 */
 /* ADDRESS: GOLDDE 0x0047dfe0 */
