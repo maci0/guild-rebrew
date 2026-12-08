@@ -7,11 +7,16 @@
 # it was dropped (was enabled since the wholesale probe) so --list-checks
 # names only checks that can act. The enabled set below was probed with
 # zero warnings on a spread of parseable TUs (plus the named probe), e.g.
-# src/Develop/Units/Msx/GetSampleHandle.c. Checks that named warnings in
-# that probe (readability-braces-around-statements,
+# src/Develop/Units/Msx/GetSampleHandle.c. The checks listed next were
+# named in an earlier probe; re-probed 2026-12-08 they are clean on the
+# named probes (GetSampleHandle.c, KillSampleBank.c,
+# stubs/goldtl/ctl_locale_stubs.cpp) but fire tree-wide on a 60-file
+# spread (e.g. performance-no-int-to-ptr 285, braces 41), so they stay
+# off until their sites are fixed:
+# readability-braces-around-statements,
 # performance-no-int-to-ptr, bugprone-implicit-widening-of-multiplication-result,
 # readability-isolate-declaration, misc-unused-parameters,
-# bugprone-reserved-identifier) stay off until their sites are fixed.
+# bugprone-reserved-identifier.
 # Braces are nonetheless required for new C code: .clang-format
 # InsertBraces: true covers control statements on touched files via
 # the clang-format hook and `make fmt-c-check`, so the goto-fail class
