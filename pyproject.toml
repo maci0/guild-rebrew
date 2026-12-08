@@ -63,14 +63,19 @@ line-length = 100
 # enabled outright; verified with `ruff check --select` on scripts+tests.
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
-  "A", "ANN", "ASYNC", "BLE", "DTZ", "ERA", "EXE", "FIX", "G", "ICN", "LOG",
-  "NPY", "PD", "PIE810", "PLE", "PLW1510", "PYI", "Q", "RET", "RSE", "RUF005",
-  "RUF021", "RUF059", "RUF100", "S", "T10", "TID", "YTT",
+  "A", "ANN", "ARG", "ASYNC", "BLE", "DTZ",
+  "ERA", "EXE", "FIX", "G", "ICN", "LOG", "NPY", "PD", "PERF101", "PIE810",
+  "PLC0414", "PLC3002", "PLE", "PLW0108", "PLW0133", "PLW0211", "PLW1510",
+  "PYI", "Q", "RET", "RSE", "RUF005", "RUF012", "RUF013", "RUF015", "RUF016",
+  "RUF017", "RUF018", "RUF019", "RUF020", "RUF021", "RUF022", "RUF023", "RUF024",
+  "RUF026", "RUF030", "RUF034", "RUF036", "RUF037", "RUF040", "RUF041",
+  "RUF043", "RUF046", "RUF048", "RUF049", "RUF051", "RUF053", "RUF059", "RUF100",
+  "S", "T10", "TC", "TID", "TRY004", "TRY201", "TRY301", "TRY400", "TRY401",
+  "YTT",
 ]
 ignore = ["E501"]
-# TC002 in tests/test_gate.py is the documented pytest typing import; the
-# autofix (`lazy` import statement) is not valid Python, so it stays scoped
-# instead of enabling TC repo-wide. See the import site in that file.
+# TC passes outright on scripts+tests (verified with `ruff check --select TC`);
+# the former tests/test_gate.py TC002 scoped ignore is gone with it.
 # PT018 (composite assertions) is deliberately not selected repo-wide: 5 sites
 # assert related fields of one object together, where splitting would repeat
 # the lookup. S101 ignores below are likewise scoped, not blanket.
@@ -80,7 +85,6 @@ ignore = ["E501"]
 # to git/rebrew/clang/uv with fixed argv and no shell, so S603/S607 stay
 # scoped to those trees instead of silencing the category everywhere.
 [tool.ruff.lint.per-file-ignores]
-"tests/test_gate.py" = ["TC002"]
 "tests/**" = ["S101", "S603", "S607"]
 "scripts/type_records.py" = ["S101"]
 "scripts/type_messages.py" = ["S101"]
@@ -90,6 +94,8 @@ ignore = ["E501"]
 # JSON-narrowing helpers; closing them is typing work, not a config gap) and
 # the type-arg gap this config now closes (bare dict generics in
 # gen_import_includes/de_bind_twins). Everything else strict enables is on.
+# extra_checks and disallow_any_generics are the two strict-adjacent flags the
+# tree already passes; both are now on (verified with mypy CLI runs).
 [tool.mypy]
 python_version = "3.15"
 disallow_untyped_defs = true
@@ -97,6 +103,8 @@ disallow_incomplete_defs = true
 check_untyped_defs = true
 disallow_untyped_calls = true
 disallow_untyped_decorators = true
+disallow_any_generics = true
+extra_checks = true
 strict_equality = true
 strict_optional = true
 no_implicit_optional = true

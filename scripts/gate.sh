@@ -125,6 +125,9 @@ if command -v uv >/dev/null 2>&1; then
             cat .scratch/gate-shellcheck.log
             rc=1
         fi
+    else
+        echo "REGRESSION: shellcheck not found -- shell lint cannot run (apt-get install shellcheck); bash -n alone is not shellcheck"
+        rc=1
     fi
     if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then
         echo "REGRESSION: c89 hygiene check failed"

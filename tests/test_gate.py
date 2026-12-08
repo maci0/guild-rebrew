@@ -1,5 +1,7 @@
 """The project gate must fail on reported drift and on lint warnings."""
 
+from __future__ import annotations
+
 import json
 import os
 import re
@@ -7,9 +9,12 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
-from _pytest.monkeypatch import MonkeyPatch
+
+if TYPE_CHECKING:
+    from _pytest.monkeypatch import MonkeyPatch
 
 GATE = Path(__file__).resolve().parents[1] / "scripts/gate.sh"
 
@@ -298,6 +303,7 @@ esac""",
         # Recreate equal bytes even on failure, so cmp cannot hide a lost build status.
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
         "docker": "exit 0",
+        "shellcheck": "exit 0",
         # Gate resolves pinned rebrew via `uv run --no-sync --frozen rebrew` and dev tools
         # via `uv run --no-sync --frozen --extra dev <tool>`; forward both to fakes. The
         # `uv run --no-sync --frozen python <script> args` form (c89 hygiene) exits 0.

@@ -1722,7 +1722,6 @@ def parse_c_files(
 
 
 def build_module_additions(
-    root: Path,
     cfg: ToolConfig,
     all_targets: tuple[TargetSpec, ...],
     headers: dict[str, HeaderInfo],
@@ -2043,7 +2042,6 @@ def _header_guard_name(rel_to_src: str) -> str:
 
 
 def render_updated_header(
-    src_dir: Path,
     hdr_rel: str,
     existing_header: HeaderInfo | None,
     items: list[tuple[str, str, bool, list[str]]],
@@ -2121,7 +2119,6 @@ def rewrite_c_file(
     info: SourceFileInfo,
     headers: dict[str, HeaderInfo],
     virtual_header_decls: dict[str, dict[str, list[tuple[str, frozenset[str]]]]],
-    virtual_header_types: dict[str, set[str]],
     symbol_candidate_headers: dict[str, list[str]],
     conflicts: set[str],
     decisions: dict[str, DecisionRule],
@@ -2510,7 +2507,6 @@ def run_consolidation(
     virtual_header_includes: dict[str, set[str]] = defaultdict(set)
 
     additions = build_module_additions(
-        root,
         cfg,
         all_targets,
         headers,
@@ -2527,7 +2523,6 @@ def run_consolidation(
     virtual_decls: dict[str, dict[str, list[tuple[str, frozenset[str]]]]] = defaultdict(
         lambda: defaultdict(list)
     )
-    virtual_types: dict[str, set[str]] = {}
     symbol_candidate_headers: dict[str, list[str]] = defaultdict(list)
     mod_hdr_set = set(cfg.module_headers.values())
 
@@ -2536,24 +2531,14 @@ def run_consolidation(
     client_mods = frozenset(all_mod_names - server_mods)
 
     for h_rel, hinfo in headers.items():
-        c_decls, vis = header_closure([h_rel], headers)
+        c_decls, _vis = header_closure([h_rel], headers)
         for name, name_decls in c_decls.items():
             virtual_decls[h_rel][name].extend(name_decls)
         if h_rel in mod_hdr_set:
             for name in hinfo.decls_by_name:
                 if h_rel not in symbol_candidate_headers[name]:
                     symbol_candidate_headers[name].append(h_rel)
-        virtual_types[h_rel] = vis
-
     for h_rel, items in additions.items():
-        if h_rel not in virtual_types:
-            _, vis_extra = header_closure(
-                sorted(virtual_header_includes.get(h_rel, set())), headers
-            )
-            virtual_types[h_rel] = vis_extra
-        elif virtual_header_includes.get(h_rel):
-            _, vis_extra = header_closure(sorted(virtual_header_includes[h_rel]), headers)
-            virtual_types[h_rel] |= vis_extra
         for name, raw_decl, client_only, _fwds in items:
             tgs = client_mods if (client_only and client_mods) else all_mod_names
             if "(" in raw_decl and "(*" not in raw_decl:
@@ -2605,7 +2590,6 @@ def run_consolidation(
             info,
             headers,
             virtual_decls,
-            virtual_types,
             symbol_candidate_headers,
             conflicts,
             decisions,
@@ -2634,7 +2618,6 @@ def run_consolidation(
         ):
             continue
         new_h_text = render_updated_header(
-            src_dir,
             h_rel,
             headers.get(h_rel),
             items,

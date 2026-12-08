@@ -130,6 +130,11 @@ def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:
     fake = tmp_path / "pre-commit"
     fake.write_text("#!/bin/sh\nexit 7\n", encoding="utf-8")
     fake.chmod(0o755)
+    # `make lint` now fails closed when shellcheck is absent; fake it so the
+    # cmake-lint dispatch (not the shellcheck guard) is what fails here.
+    fake_sc = tmp_path / "shellcheck"
+    fake_sc.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    fake_sc.chmod(0o755)
     env = dict(os.environ)
     env["PATH"] = f"{tmp_path}{os.pathsep}{env['PATH']}"
     result = subprocess.run(

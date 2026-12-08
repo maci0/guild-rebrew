@@ -370,7 +370,7 @@ def _extract_declarators(
     return tuple(idents), tuple(ident_indices), is_proto
 
 
-def find_extern_declarations(src: str, tokens: list[Token]) -> list[ExternDecl]:
+def find_extern_declarations(tokens: list[Token]) -> list[ExternDecl]:
     """Find all ``extern`` declarations in ``tokens``."""
     decls: list[ExternDecl] = []
     n = len(tokens)
@@ -508,7 +508,7 @@ def _prune_empty_if_blocks(text: str) -> str:
 def process_source(src: str, path_str: str) -> tuple[str, FileResult]:
     """Analyze ``src`` and return ``(updated_src, FileResult)``."""
     tokens = tokenize_c(src)
-    decls = find_extern_declarations(src, tokens)
+    decls = find_extern_declarations(tokens)
     if not decls:
         return src, FileResult(
             path=path_str,

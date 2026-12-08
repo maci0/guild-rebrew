@@ -2077,7 +2077,6 @@ def plan_edits_for_single_ast(
     layouts: dict[str, StructLayout],
     records: dict[str, RecordSpec],
     header_declared_fns: set[str],
-    discovered_params: dict[str, set[tuple[str, int]]],
     protected_defs: set[tuple[str, str]] | None = None,
     upgraded_producers: set[str] | None = None,
     target_name: str = "GOLDTL",
@@ -2389,7 +2388,6 @@ def plan_edits_for_single_ast(
                     init_expr = vchildren[0]
                     ok_rhs, rhs_edits, cr, ca = plan_assignment_rhs_edit(
                         init_expr,
-                        raw_bytes,
                         spec,
                         rec_id,
                         cand_rec_by_id,
@@ -2431,7 +2429,6 @@ def plan_edits_for_single_ast(
                 ):
                     ok_rhs, rhs_edits, cr, ca = plan_assignment_rhs_edit(
                         p["inner"][1],
-                        raw_bytes,
                         spec,
                         rec_id,
                         cand_rec_by_id,
@@ -2891,7 +2888,6 @@ def _call_callee_name(node: dict[str, Any]) -> str:
 
 def plan_assignment_rhs_edit(
     rhs: dict[str, Any],
-    raw_bytes: bytes,
     spec: RecordSpec,
     rec_id: str,
     cand_rec_by_id: dict[str, str],
@@ -3071,7 +3067,6 @@ def rewrite_one_file(
     layouts: dict[str, StructLayout],
     records: dict[str, RecordSpec],
     header_declared_fns: set[str],
-    discovered_params: dict[str, set[tuple[str, int]]],
     protected_defs: set[tuple[str, str]],
     bound_targets: set[str] | None = None,
 ) -> FileRewriteResult:
@@ -3152,7 +3147,6 @@ def rewrite_one_file(
                 layouts,
                 records,
                 header_declared_fns,
-                discovered_params,
                 protected_defs=protected_defs,
                 upgraded_producers=allowed_producers,
                 target_name=tname,
@@ -3336,7 +3330,6 @@ def rewrite_worker(
         dict[str, StructLayout],
         dict[str, RecordSpec],
         set[str],
-        dict[str, set[tuple[str, int]]],
         set[tuple[str, str]],
         set[str] | None,
     ],
@@ -3709,7 +3702,6 @@ def run_tool(
             layouts,
             records,
             header_declared_fns,
-            discovered_params,
             protected_defs,
             file_bound_targets.get(str(f.relative_to(root))),
         )
@@ -3773,7 +3765,6 @@ def run_tool(
                 {rid: layouts[rid]},
                 records,
                 header_declared_fns,
-                discovered_params,
                 protected_defs,
                 file_bound_targets.get(item.rel_path),
             )
