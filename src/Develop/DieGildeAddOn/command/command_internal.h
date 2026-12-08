@@ -56,9 +56,8 @@ extern void* gm_FindRecordById(int);
 
 /* CRT / thread */
 
-/* Common globals */
-extern int gm_NextObjectId;
-extern unsigned char g_slot_table[];
+/* Common globals: gm_NextObjectId and g_slot_table are declared in
+ * game/game_data.h and game/entity.h respectively. */
 
 /* __FILE__ string for LogMessageInternal calls in command.c */
 

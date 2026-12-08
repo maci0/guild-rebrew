@@ -82,7 +82,6 @@ void txt_ReleaseTextBanks(void);
 int txt_ReloadTextFile(const char* name);
 void txt_ResetHistoryTextBanks(void);
 char* txt_SkipLeadingSpaces(char* s);
-extern char txt_TextBanks[][0x74];
 extern char txt_TextRecords[][0x50];
 void txt_TrimTrailingSpaces(char* s);
 unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n);

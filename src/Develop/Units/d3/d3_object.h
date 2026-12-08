@@ -8,6 +8,8 @@
 #ifndef D3_OBJECT_H
 #define D3_OBJECT_H
 
+#include "d3_d3d.h"
+
 /* Compatible in layout with VECTOR3; convert explicitly at API boundaries. */
 typedef struct D3_SCENE_VECTOR3 {
     float x; /* 0x00 */
@@ -540,8 +542,6 @@ void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob);
 float d3_WrapYawDelta(int left, int right);
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
 void d3d_CreateSquareTexture(unsigned int size, unsigned int* format, void** surface, void** texture, unsigned int paletteCount, unsigned char* rgb, unsigned int requestedLevels);
-extern void * d3d_Device;
-extern int d3d_LastResult;
 extern char d3d_PresentParams[];
 void d3d_ReleaseRenderDevice(void);
 int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* selection);
