@@ -29,14 +29,15 @@ TAGS: dict[str, set[str]] = {
     ".py": {"python"},
     ".cmake": {"cmake"},
     ".txt": set(),
+    ".cpp": {"c++"},
 }
 
 
-def _hooks() -> list[tuple[str, str | None, list[str]]]:
-    """(id, files regex or None, types) per hook block, in file order."""
+def _hooks() -> list[tuple[str, str | None, list[str], list[str]]]:
+    """(id, files regex or None, types, types_or) per hook block, in file order."""
     text = CONFIG.read_text(encoding="utf-8")
     blocks = re.split(r"(?m)^    -   id: ", text)[1:]
-    hooks: list[tuple[str, str | None, list[str]]] = []
+    hooks: list[tuple[str, str | None, list[str], list[str]]] = []
     for block in blocks:
         hook_id = block.splitlines()[0].strip()
         files_match = re.search(r"(?m)^        files: '(.+)'$", block)
@@ -44,7 +45,11 @@ def _hooks() -> list[tuple[str, str | None, list[str]]]:
         types: list[str] = []
         if types_match:
             types = [t.strip() for t in types_match.group(1).split(",") if t.strip()]
-        hooks.append((hook_id, files_match.group(1) if files_match else None, types))
+        types_or_match = re.search(r"(?m)^        types_or: \[(.*)\]$", block)
+        types_or: list[str] = []
+        if types_or_match:
+            types_or = [x.strip() for x in types_or_match.group(1).split(",") if x.strip()]
+        hooks.append((hook_id, files_match.group(1) if files_match else None, types, types_or))
     return hooks
 
 
@@ -54,10 +59,13 @@ def _selected(path: str) -> set[str]:
     if path.endswith("CMakeLists.txt"):
         tags = {"cmake"}
     chosen: set[str] = set()
-    for hook_id, files, types in _hooks():
+    for hook_id, files, types, types_or in _hooks():
         if files and not re.search(files, path):
             continue
-        if types and not set(types) <= tags:
+        if types_or:
+            if not tags & set(types_or):
+                continue
+        elif types and not set(types) <= tags:
             continue
         chosen.add(hook_id)
     return chosen
@@ -71,7 +79,7 @@ def test_config_is_valid_and_blocks_parse() -> None:
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    ids = [hook_id for hook_id, _, _ in _hooks()]
+    ids = [hook_id for hook_id, _, _, _ in _hooks()]
     assert ids == [
         "cmake-lint",
         "clang-format",
@@ -101,6 +109,12 @@ def test_config_paths_select_gate_configs_hook() -> None:
         "rebrew-types.toml",
         "rebrew-functions.toml",
         "rebrew-functions.d/example.toml",
+        "scripts/records.toml",
+        "stubs/gold/specials.toml",
+        "layout/server.dll/rebrew-layout.toml",
+        "references/rebrew-libraries.toml",
+        "references/vendor/zlib/vendor.toml",
+        "db/inventory-server.dll.json",
     ):
         assert "gate-configs" in _selected(path), path
 
@@ -118,6 +132,12 @@ def test_shell_scripts_select_shellcheck_hook() -> None:
     assert "shellcheck" in _selected("scripts/gate.sh")
     assert "shellcheck" in _selected(".githooks/pre-push")
     assert "gate-configs" in _selected("scripts/gate.sh")
+
+
+def test_cpp_tu_selects_clang_format() -> None:
+    # types: [c] never selected the one C++ TU; types_or [c, c++] must.
+    assert "clang-format" in _selected("stubs/goldtl/ctl_locale_stubs.cpp")
+    assert "clang-format" in _selected("src/x.c")
 
 
 def test_types_store_selects_c89_hygiene() -> None:

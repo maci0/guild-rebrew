@@ -163,6 +163,7 @@ if command -v uv >/dev/null 2>&1; then
     fi
 else
     echo "REGRESSION: uv not found -- python analysis cannot run"
+    step_skip "python lint" "uv not found -- ruff/black/mypy/bash -n/shellcheck/c89 hygiene/gate-configs parse did not run"
     rc=1
 fi
 step_done "python lint"
@@ -192,6 +193,7 @@ if ! docker image inspect rebrew/msvc:6.0-sp5-win32 >/dev/null 2>&1; then
     echo "  rebuild: rebrew toolchain build msvc-6.0-sp5"
     echo "  Every function will report COMPILE_ERROR until then; that is not a"
     echo "  source break.  Not running verify, because its result would be noise."
+    echo "SKIPPED: verify/wine/lib-match/toolchain alignment/pins/deliverable/objective -- toolchain image missing, gate aborted"
     rc=1
     echo "GATE: FAIL"
     exit "$rc"

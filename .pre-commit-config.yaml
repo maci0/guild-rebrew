@@ -11,7 +11,10 @@ repos:
         name: clang-format
         entry: clang-format --style=file --dry-run --Werror
         language: system
-        types: [c]
+        # types_or: the one .cpp TU (stubs/goldtl/ctl_locale_stubs.cpp,
+        # C++-mangled names) read the same .clang-format as every .c;
+        # types: [c] never selected it.
+        types_or: [c, c++]
 
     -   id: clang-tidy
         name: clang-tidy
@@ -75,14 +78,15 @@ repos:
         files: '(^src/.*\.(c|h)$|^rebrew-types\.toml$|^scripts/check_c89_hygiene\.py$)'
 
     # Config files the tool hooks read but never select (they lint only
-    # .c/.py/CMake files). Without this hook a broken .clang-format,
-    # .clang-tidy, pyproject.toml, Makefile, managed TOML store, or gate
-    # shell script committed clean -- no hook ran on it at all.
+    # .c/.py/CMake files): managed TOML stores, script/stub/layout/vendor
+    # TOML the tools above load, db/ inventories rebrew-project.toml
+    # names, Makefile, gate shell scripts. Without this hook a broken
+    # one committed clean -- no hook ran on it at all.
     -   id: gate-configs
         name: gate configs parse
         entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
         language: system
-        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml)$'
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+/[^/]+\.toml|layout/[^/]+/rebrew-layout\.toml|references/rebrew-libraries\.toml|references/vendor/[^/]+/vendor\.toml|db/inventory-[^/]+\.json)$'
 
     -   id: mypy
         name: mypy

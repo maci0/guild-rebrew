@@ -103,6 +103,53 @@ def test_bogus_tidy_check_fails_closed(tmp_path: Path) -> None:
     assert result.returncode == 1, result.stdout
 
 
+def test_broken_script_toml_fails_closed(tmp_path: Path) -> None:
+    # scripts/*.toml are read by sibling loaders/tests; selecting one
+    # must validate it, not only check it exists.
+    _fixture(tmp_path)
+    (tmp_path / "scripts/records.toml").write_text("bad toml = [\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "scripts/records.toml"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stdout
+    assert "records.toml" in result.stdout
+
+
+def test_broken_inventory_and_layout_fail_closed(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / "db").mkdir()
+    (tmp_path / "db/inventory-x.json").write_text("{not json", encoding="utf-8")
+    (tmp_path / "layout/server.dll").mkdir(parents=True)
+    (tmp_path / "layout/server.dll/rebrew-layout.toml").write_text("bad = [\n", encoding="utf-8")
+    for wanted in ("db/inventory-x.json", "layout/server.dll/rebrew-layout.toml"):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(tmp_path), wanted],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 1, (wanted, result.stdout)
+
+
+def test_uncovered_toml_wanted_fails_closed(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / "other.toml").write_text("ok = 1\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "other.toml"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stdout
+    assert "not validated" in result.stdout
+
+
 def test_broken_gate_shell_script_fails(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / "scripts/gate.sh").write_text("if true; then\n", encoding="utf-8")

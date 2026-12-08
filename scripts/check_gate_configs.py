@@ -9,7 +9,8 @@ that each still parses for the tool that reads it; a missing tool or an
 unreadable file fails closed instead of passing silently. With file
 arguments (how the hook runs) only those files are validated -- parsing
 the 35 MB managed store on an unrelated config commit wastes seconds;
-with none, every gate-read config is validated.
+with none, every gate-read config is validated, including script/stub/
+layout/vendor TOML and the db/ JSON inventories (parse only).
 
 Usage:
     uv run --frozen python scripts/check_gate_configs.py [--root DIR] [PATHS...]
@@ -27,6 +28,21 @@ from pathlib import Path
 
 SHELL_SCRIPTS = ("scripts/gate.sh", ".githooks/pre-push")
 TOML_GLOBS = ("rebrew-*.toml", "rebrew-*.d/*.toml")
+# Gate-read TOML/JSON the managed-store globs miss: script configs
+# (sibling .py loaders read scripts/*.toml; tests read them as fixtures),
+# stub-generator inputs (stubs/README.md regen command), the layout
+# source of truth (rebrew verify --whole-binary), vendor manifests
+# (rebrew library vendor / CMake configure), and the db/ inventories
+# rebrew-project.toml names per target (rebrew lint/verify read them).
+# Selecting one must validate it; an unvalidated wanted path passed.
+EXTRA_TOML_GLOBS = (
+    "scripts/*.toml",
+    "stubs/*/*.toml",
+    "layout/*/rebrew-layout.toml",
+    "references/rebrew-libraries.toml",
+    "references/vendor/*/vendor.toml",
+)
+INVENTORY_GLOB = "db/inventory-*.json"
 
 
 def _run(
@@ -81,7 +97,24 @@ def _check_toml(path: Path) -> list[str]:
     return []
 
 
+def _check_inventory(path: Path) -> list[str]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"{path.name} unreadable as JSON: {exc}"]
+    if not isinstance(data, list):
+        return [f"{path.name} must be a JSON list of {{va, size, name}} rows"]
+    return []
+
+
 OWN_SCRIPT = "scripts/check_gate_configs.py"
+
+
+def _toml_covered(rel: str) -> bool:
+    """True when a wanted .toml path is validated above (explicit or globbed)."""
+    if rel in ("pyproject.toml", "uv.lock"):
+        return True
+    return any(Path(rel).match(pattern) for pattern in TOML_GLOBS + EXTRA_TOML_GLOBS)
 
 
 def validate(root: Path, paths: list[str] | None = None) -> list[str]:
@@ -124,15 +157,29 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
             errors.append("make not found -- Makefile not validated")
         elif _run([make, "-n", "lint"], stdin="", cwd=root).returncode != 0:
             errors.append("Makefile rejected by `make -n lint` (syntax error?)")
-    for pattern in TOML_GLOBS:
+    for pattern in TOML_GLOBS + EXTRA_TOML_GLOBS:
         for path in sorted(root.glob(pattern)):
             rel = path.relative_to(root).as_posix()
             if _wanted(rel):
                 errors += _check_toml(path)
+    for path in sorted(root.glob(INVENTORY_GLOB)):
+        rel = path.relative_to(root).as_posix()
+        if _wanted(rel):
+            errors += _check_inventory(path)
     if wanted is not None:
-        for rel in sorted(wanted):
-            if not (root / rel).exists():
+        handled = {
+            rel
+            for rel in wanted
+            if rel.endswith((".toml", ".json")) and rel != ".cmake-format.json"
+        }
+        for rel in sorted(handled):
+            target = root / rel
+            if not target.is_file():
                 errors.append(f"{rel} wanted but missing -- not validated")
+            elif target.suffix == ".toml" and not _toml_covered(rel):
+                errors.append(f"{rel} wanted but no TOML check covers it -- not validated")
+            elif target.suffix == ".json" and not rel.startswith("db/inventory-"):
+                errors.append(f"{rel} wanted but no JSON check covers it -- not validated")
     # .pre-commit-config.yaml itself is parsed by pre-commit before any
     # hook runs; an unreadable one blocks the commit there, fail-closed.
     bash = shutil.which("bash")
@@ -160,7 +207,8 @@ def main(argv: list[str] | None = None) -> int:
     if not errors:
         print(
             "gate configs parse (.clang-format/.clang-tidy/.cmake-format.json/"
-            "pyproject/Makefile/TOML stores/.pre-commit-config.yaml/shell scripts)"
+            "pyproject/Makefile/TOML stores/script+stub+layout+vendor TOML/"
+            "db inventories/.pre-commit-config.yaml/shell scripts)"
         )
     return 1 if errors else 0
 
