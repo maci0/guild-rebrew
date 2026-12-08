@@ -10,11 +10,12 @@ runs at import and writes as it goes; there is no dry-run mode:
   d2_ELEMENT_CAPACITY (the current code writes the `0x400` literal to
   replace; the `REBREW_GOLD` branch's `0x300` is left alone);
 - in Error.c, `#if !defined(REBREW_SERVERDE)` around the LogMessageInternal
-  definition (the current definition carries no `__cdecl`, so the legacy
-  `__cdecl` signature below no longer matches and this step is a no-op
-  until the signature string is updated; German-server callers are
-  compiled to the empty `srv_LogCompiledOut` stub in `serverde_build.h`
-  and LINK discards the shared implementation).
+  definition. This step is currently a no-op: it matches only the legacy
+  `void __cdecl LogMessageInternal(...)` signature, which the current
+  definition no longer carries. German-server logging is handled instead
+  by the forced include in `serverde_build.h` (`srv_LogCompiledOut`), and
+  LINK discards the shared implementation for that target. Update the
+  signature string below before relying on this step on an old tree.
 With --names and --data-from, also adds renames of data globals (same address, new name in
 rebrew-data.toml since REF) to the name map used by de_port_edits.py --names.
 """

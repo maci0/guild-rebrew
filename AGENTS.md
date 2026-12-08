@@ -422,7 +422,7 @@ declarations, function or global names, or providers, relink every target
 that compiles affected files and require zero new LNK2001, LNK2019 and LNK2005.
 
 Commit and push each finished batch, merge, move or fix immediately. Gate
-`main` on both clients linking, server raw-link byte identity, zero lint
+`main` on both English clients linking, server raw-link byte identity, zero lint
 errors and warnings on all targets, and no stored status falls. Push ungated
 work to `wip/`.
 

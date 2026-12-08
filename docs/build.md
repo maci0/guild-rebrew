@@ -54,14 +54,12 @@ cd guild-rebrew
 make setup
 ```
 
-`make setup` is the single setup entry point: `uv sync --frozen --extra dev`
-(dev tools included -- plain `uv sync --frozen` leaves `pytest`/`ruff` etc.
-missing, and `make test`/`make lint` then fail), a `rebrew --version` check,
-a one-time online warm of the `cmake-lint` tool cache (the hook runs
-`uvx --offline`, which fails on a cold cache), and both git hooks.
-It fails fast, before syncing, if `uv`, `pre-commit`, `git`,
-`clang-format`, `clang-tidy` or `shellcheck` is missing, naming the
-apt install for each.
+`make setup` runs `uv sync --frozen --extra dev` (without `--extra dev`,
+`pytest`/`ruff` are missing and `make test`/`make lint` fail), checks
+`rebrew --version`, warms the `cmake-lint` tool cache once online (the
+hook runs `uvx --offline`, which fails cold), and installs both git hooks.
+It fails before syncing if `uv`, `pre-commit`, `git`, `clang-format`,
+`clang-tidy` or `shellcheck` is missing, naming the apt install for each.
 
 Run from the checkout root. `.python-version` selects Python 3.15.2.
 `pyproject.toml` and `uv.lock` pin dependencies. `uv` downloads that
@@ -77,7 +75,7 @@ The script tests under `tests/` need the `dev` extra. Plain
 uv sync --frozen --extra dev                 # once (or `make setup`), creates .venv with dev tools
 uv run --frozen --extra dev pytest -q tests  # whole suite
 uv run --frozen --extra dev pytest -q tests/test_gate.py  # one file
-uv run --frozen --extra dev pytest -q tests/test_gate.py::test_verification_rejects_drift  # one test
+uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rejects_drift[none]'  # one parametrized case
 ```
 
 `make test` / `make test-file FILE=tests/test_gate.py` wrap the same
@@ -166,7 +164,8 @@ Each recipe below prepares its edition's VC6 compiler image (English server
 The `-docker.cmake` filename is historical: the driver runs the configured
 backend (`execution_backend = "unshare"`). Commands below use
 `-DCMAKE_TOOLCHAIN_FILE=...` ([`--toolchain`](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
-equivalent; works on CMake 3.19, `--toolchain` needs 3.21+).
+equivalent; CMake 3.21+ is required either way, see `cmake_minimum_required`
+in `CMakeLists.txt`).
 
 ## Build trees
 
@@ -199,10 +198,9 @@ uv run --frozen cmake --build build --config Release --parallel "$(nproc)"
 
 This produces `server.dll` and `server.map` in `build/`, the raw-link path
 `rebrew-project.toml` names for `server.dll`. Keep each image with its own map.
-CMake reads source selection and TU flags through Rebrew.
-The server target currently selects `REBREW_LEGACY_SERVER_LAYOUT` through
-`rebrew-project.toml`, alongside `REBREW_SERVER`. Successful compilation does
-not establish byte identity.
+CMake reads source selection and TU flags through Rebrew. The server target
+selects `REBREW_LEGACY_SERVER_LAYOUT` alongside `REBREW_SERVER` in
+`rebrew-project.toml`. Successful compilation does not establish byte identity.
 
 ## Compare the raw output
 

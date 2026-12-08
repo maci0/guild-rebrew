@@ -93,8 +93,8 @@ if [ -f build/CMakeFiles/server_dll.dir/flags.make ]; then
         echo "$bc"
         echo "REGRESSION: build.make has been hand-edited -- the tree no longer"
         echo "  describes a reproducible build.  Restore with:"
-        # -DCMAKE_TOOLCHAIN_FILE, not --toolchain: the latter needs CMake
-        # 3.21+ (docs/build.md requires 3.19+). Same flags as the server
+        # -DCMAKE_TOOLCHAIN_FILE, not --toolchain: docs/build.md and
+        # CMakeLists.txt require CMake 3.21+. Same flags as the server
         # recipe there, so the restore builds the gated tree, not defaults.
         echo "    rm -rf build && cmake -G \"Unix Makefiles\" -S . -B build \\"
         echo "      -DCMAKE_TOOLCHAIN_FILE=\$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake \\"

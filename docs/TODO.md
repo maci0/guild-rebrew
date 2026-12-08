@@ -14,7 +14,7 @@ The English server remains byte-identical to its reference (286,720 bytes;
 covered: 234 `EXACT`, 17 `RELOC`). The German server
 matches 249 of its 249 functions (232 `EXACT`, 17 `RELOC`) and
 776 of 776 data comparisons.
-[Server gate](build.md) · [Client comparison](../stubs/README.md)
+[Server gate](build.md#run-the-server-gate) · [Client comparison](../stubs/README.md)
 
 Snapshot under pinned Rebrew 6.118.0. Re-run
 `uv run --frozen rebrew lint --warnings-as-errors --all-targets` for current
@@ -29,13 +29,14 @@ provenance; W031: unchecked/stale type bindings).
    `g_773e18` and `g_773e1c` and the string overlap at
    `g_6a42f8`/`g_6a42fc` before allocating storage. Establish complete extents and
    backing objects, then relink and check placement, imports, data and the whole
-   file. Gold calls the shared `ai_ComputeActionScore` through the
-generated placeholder in `stubs/gold/symbol_stubs.c`
-(`int __cdecl ai_ComputeActionScore(void)`); the shared interface in
-`client_method_registry.h` takes five arguments and returns `int`. Give Gold a
-binding for the shared body
-   (`ai_ComputeActionScore.c`, anchored for GOLDTL/GOLDDE only) or a
-   Gold-specific twin, then retire the placeholder. [Data ownership](data-ownership.md)
+   file. Gold calls `ai_ComputeActionScore` through the generated
+placeholder in `stubs/gold/symbol_stubs.c`
+(`int __cdecl ai_ComputeActionScore(void)`), while the shared interface in
+`client_method_registry.h` declares five arguments
+(`float*, float*, int, char*, GM_LAW_ENTRY*`) returning `int`. The shared
+body in `ai_ComputeActionScore.c` is anchored for GOLDTL/GOLDDE only; Gold
+has no binding for it. Bind Gold to the shared body or a Gold-specific twin,
+then retire the placeholder. [Data ownership](data-ownership.md)
    The law table has two distinct linked placeholders in both clients: a
    4-byte `gm_LawEntries` (`int gm_LawEntries = 0` in each
    `symbol_stubs.c`) and a zeroed `g_68ff68[0x105]` (1,044 bytes, from each

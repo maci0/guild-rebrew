@@ -65,8 +65,8 @@ order and flags. Update managed identities through Rebrew writers. Recheck
 complete objects and operand bindings, then compare preserved and rebuilt raw
 images with `rebrew source organize check`.
 
-Do not split a native sequence merely because recovered definitions currently
-live in different files. A shared file may contain target-specific definitions;
+Do not split a native sequence merely because recovered definitions live
+in different files. A shared file may contain target-specific definitions;
 the same symbol spelling can also name independent functions.
 
 [Data ownership](data-ownership.md) covers storage and declarations. Keep types

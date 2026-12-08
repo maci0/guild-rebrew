@@ -29,7 +29,7 @@ Without `original/`, `rebrew test`/`verify` fail naming the missing file.
 ```sh
 make test                                   # whole Python suite (tests/)
 make test FILE=tests/test_gate.py           # one file
-make test FILE=tests/test_gate.py::test_verification_rejects_drift  # one test
+make test FILE='tests/test_gate.py::test_verification_rejects_drift'  # one test (all parametrized drift cases)
 uv run --frozen rebrew test 0x00499950 --no-promote --json  # one native function (needs original/ + images)
 ```
 
