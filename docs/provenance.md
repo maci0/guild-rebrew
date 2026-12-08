@@ -38830,3 +38830,10 @@ Kept the guarded Gold, GoldTL and GoldDE definitions and bindings already consol
 ## 2026-12-08: preserve recovered names across client links
 
 Retained the named Direct3D dispatch and fastcall references from main. Renamed the existing comparison providers without changing their bodies. The two reflect call signatures retain separate decorated symbols. Restored first-pass declarations lost in the history parser merge. The merged parser compiles in all three clients. GoldTL and GoldDE each measure three RELOC results. Gold measures two RELOC and three SIZE_MISMATCH results. Decision owner: repository maintainer.
+## 2026-12-07: merge GOLD d2_ShowAlignedText and d2_ShowSceneSelection trios
+
+Merged adjacent GOLD single-function files 0x5bd210/0x5bd2e0/0x5bd340 into `Units/d2.v1/d2_ShowAlignedText.c` and 0x58ac10/0x58ae70/0x58b070 into `Units/d2.v1/d2_ShowSceneSelection.c` (shared `d2_Controls`/`g_6ed938` state, consecutive inventory VAs), rehoming all six rows via `rebrew source rehome` and adding `rebrew_gold_source_before` anchors in `cmake/clients.cmake` to keep former Gold object slots. Verified: `rebrew source organize review` problems [], `rebrew lint --all-targets` 0 errors (5297/5297 per target, pre-existing W031 only). Reference binaries unavailable (`original/` missing, build absent), so `rebrew test`/placement checks unavailable. Decision owner: repository maintainer.
+
+## 2026-12-08: consolidate Gold scene selection and aligned text
+
+Kept the recovered names and implicit cdecl declarations. Moved six Gold functions into the two reviewed translation units and retained both placement records. All six compile and measure RELOC. Decision owner: repository maintainer.
