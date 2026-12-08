@@ -16,11 +16,23 @@ def test_unconfigured_build_defaults_to_release() -> None:
     assert "NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES" in text
 
 
+# One build invocation, however spelled: quoted `"cmake"`, wrapped
+# `${CMAKE_COMMAND}` / `$(CMAKE_COMMAND)`, extra whitespace, or
+# `--build=<dir>`. A literal `"cmake --build "` substring missed every
+# other spelling, so a bare build in any of them passed unchecked.
+_CMAKE_BUILD_RE = re.compile(r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*--build(?:\s|=|$)")
+
+
 def _cmake_build_lines(text: str) -> list[str]:
     # Join backslash continuations first: a build split across lines must
     # still be checked, and a `--config` on the continuation counts.
     joined = text.replace("\\\n", " ")
-    return [line for line in joined.splitlines() if re.search(r"\bcmake\b.*--build\s+", line)]
+    return [line for line in joined.splitlines() if _CMAKE_BUILD_RE.search(line)]
+
+
+def _names_release(line: str) -> bool:
+    # `--config Release` and `--config=Release` select the same mode.
+    return re.search(r"--config(?:\s+|=)Release\b", line) is not None
 
 
 def test_gate_builds_shipped_mode_explicitly() -> None:
@@ -29,7 +41,7 @@ def test_gate_builds_shipped_mode_explicitly() -> None:
     # are messages, not invocations.
     build_lines = [line for line in _cmake_build_lines(gate) if line.lstrip().startswith("cmake")]
     assert build_lines
-    assert all("--config Release" in line for line in build_lines)
+    assert all(_names_release(line) for line in build_lines)
 
 
 _HISTORICAL_PREFIXES = (
@@ -75,7 +87,7 @@ def _is_invocation(line: str, rel: str) -> bool:
         return False
     if stripped.startswith("#") and not rel.startswith("cmake/toolchain-"):
         return False
-    return "cmake --build" in line or "cmake -" in line
+    return _CMAKE_BUILD_RE.search(line) is not None
 
 
 def test_documented_builds_name_shipped_mode() -> None:
@@ -90,10 +102,39 @@ def test_documented_builds_name_shipped_mode() -> None:
             if not _is_invocation(line, rel):
                 continue
             found += 1
-            if "--config Release" not in line:
+            if not _names_release(line):
                 offenders.append(f"{rel}: {line.strip()}")
     assert found > 0, "no cmake --build invocations found to pin"
     assert not offenders, "documented builds without --config Release:\n" + "\n".join(offenders)
+
+
+def test_cmake_build_detection_covers_spelling_variants() -> None:
+    # Quoted, wrapped, unevenly spaced, and `=` forms invoke the same
+    # bare-build default as `cmake --build build`; each bare form must be
+    # caught, each Release form (space or `=`) must pass, and messages
+    # quoting a build must stay unchecked.
+    bare = [
+        "cmake --build build",
+        '"cmake" --build build',
+        "cmake  --build build",
+        '"${CMAKE_COMMAND}" --build build',
+        "$(CMAKE_COMMAND) --build build",
+        "cmake --build=build",
+        "cmake --build build --config Debug",
+    ]
+    for line in bare:
+        assert _is_invocation(line, "docs/build.md"), line
+        assert not _names_release(line), line
+    released = [
+        "cmake --build build --config Release",
+        "cmake --build build --config=Release",
+        '"${CMAKE_COMMAND}" --build build --config Release',
+    ]
+    for line in released:
+        assert _is_invocation(line, "docs/build.md"), line
+        assert _names_release(line), line
+    assert not _is_invocation('echo "cmake --build build"', "scripts/gate.sh")
+    assert not _is_invocation("# plain `cmake --build build` cannot", "CMakeLists.txt")
 
 
 def _custom_target_body(text: str, target: str) -> str:
