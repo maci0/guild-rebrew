@@ -64,7 +64,13 @@ STUB_TEXT_GLOBS = ("stubs/*.txt", "stubs/*/*.txt")
 STUB_JSON_GLOB = "stubs/*/*.json"
 RESOURCE_GLOBS = ("stubs/*/res/*.rc", "stubs/*/res/*.ico")
 VENDOR_GLOBS = ("references/vendor/*/*.patch", "references/vendor/*/pristine.sha256")
-EXTRA_FILES = (".python-version", "docs/checkpoint-exceptions.txt")
+EXTRA_FILES = (".python-version", "docs/checkpoint-exceptions.txt", ".gitignore", ".gitattributes")
+# .gitignore decides which reconstruction inputs the pre-push hook can
+# refuse on (git ls-files --others --exclude-standard) and which build/
+# original inputs silently leave a fresh clone; .gitattributes pins the
+# provenance ledger's union merge. Neither selected a hook nor was
+# validated in gate mode before, so a bad pattern (or a dropped union
+# rule) committed clean and only misbehaved at push/merge time.
 
 
 def _run(
@@ -244,6 +250,57 @@ def _check_python_version(path: Path) -> list[str]:
     return []
 
 
+def _check_gitignore(path: Path) -> list[str]:
+    # Shape-check the patterns git reads: nonempty, no control chars,
+    # and no lone negation/root or trailing backslash (broken escape).
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return [f".gitignore unreadable: {exc}"]
+    if not text.strip():
+        return [".gitignore empty -- gate-read input not validated"]
+    errors: list[str] = []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if (
+            any(ord(c) < 32 for c in line)
+            or stripped in ("!", "/")
+            or line.rstrip().endswith(chr(92))
+        ):
+            errors.append(f".gitignore:{lineno} not a valid pattern")
+    return errors
+
+
+def _check_gitattributes(path: Path) -> list[str]:
+    # Each non-comment line is pattern plus at least one attribute; a
+    # bare pattern or the provenance union rule gone reverts the ledger
+    # to conflict-on-append. Fail closed on both.
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return [f".gitattributes unreadable: {exc}"]
+    if not text.strip():
+        return [".gitattributes empty -- gate-read input not validated"]
+    errors: list[str] = []
+    has_union = False
+    for lineno, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        parts = stripped.split()
+        if len(parts) < 2:
+            errors.append(f".gitattributes:{lineno} pattern with no attribute")
+        if parts and parts[0] == "docs/provenance.md" and "merge=union" in parts[1:]:
+            has_union = True
+    if not has_union:
+        errors.append(
+            ".gitattributes missing 'docs/provenance.md merge=union' -- ledger merge not validated"
+        )
+    return errors
+
+
 def _check_precommit_config(path: Path) -> list[str]:
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -396,6 +453,10 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
                 errors += _check_pristine(path)
     if _wanted(".python-version"):
         errors += _check_python_version(root / ".python-version")
+    if _wanted(".gitignore"):
+        errors += _check_gitignore(root / ".gitignore")
+    if _wanted(".gitattributes"):
+        errors += _check_gitattributes(root / ".gitattributes")
     if _wanted("docs/checkpoint-exceptions.txt"):
         errors += _check_checkpoint_exceptions(root / "docs/checkpoint-exceptions.txt")
     if _wanted(".pre-commit-config.yaml"):
@@ -423,6 +484,8 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
                 "Makefile",
                 "pyproject.toml",
                 "uv.lock",
+                ".gitignore",
+                ".gitattributes",
             ):
                 continue
             target = root / rel
@@ -459,7 +522,8 @@ def main(argv: list[str] | None = None) -> int:
             "gate configs parse (.clang-format/.clang-tidy/.cmake-format.json/"
             "pyproject/Makefile/TOML stores/script+stub+layout+vendor TOML/"
             "db inventories/layout blobs/.def/stub rsp+resources+text/json/vendor patches/"
-            ".python-version/checkpoint-exceptions/.pre-commit-config.yaml/shell scripts)"
+            ".python-version/.gitignore/.gitattributes/"
+            "checkpoint-exceptions/.pre-commit-config.yaml/shell scripts)"
         )
     return 1 if errors else 0
 

@@ -32,6 +32,10 @@ def _fixture(root: Path) -> None:
     (root / "scripts/gate.sh").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     (root / ".githooks/pre-push").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     (root / ".python-version").write_text("3.15.2\n", encoding="utf-8")
+    (root / ".gitignore").write_text("/build/\n*.log\n", encoding="utf-8")
+    (root / ".gitattributes").write_text(
+        "*.py text eol=lf\ndocs/provenance.md merge=union\n", encoding="utf-8"
+    )
     (root / "docs").mkdir(parents=True)
     (root / "docs/checkpoint-exceptions.txt").write_text(
         "# MODULE 0xVA reason\nGOLD 0x00438f60 reason text\n", encoding="utf-8"
@@ -259,6 +263,30 @@ def test_stub_generator_inputs_fail_closed(tmp_path: Path) -> None:
     assert bad.returncode == 1 and "unreadable as JSON" in bad.stdout, bad.stdout
     unresolved.write_text("")
     assert run("stubs/gold/unresolved.txt").returncode == 0
+
+
+def test_gitignore_and_gitattributes_fail_closed(tmp_path: Path) -> None:
+    # .gitignore gates the pre-push untracked refusal; .gitattributes
+    # pins the provenance union merge. Neither ran any check before.
+    def run(wanted: str, text: str) -> subprocess.CompletedProcess[str]:
+        (tmp_path / wanted).write_text(text, encoding="utf-8")
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(tmp_path), wanted],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    assert run(".gitignore", "/build/\n").returncode == 0
+    bad = run(".gitignore", "!\n")
+    assert bad.returncode == 1 and "not a valid pattern" in bad.stdout, bad.stdout
+    bad = run(".gitattributes", "*.py text eol=lf\n")
+    assert bad.returncode == 1 and "merge=union" in bad.stdout, bad.stdout
+    bad = run(".gitattributes", "docs/provenance.md\n")
+    assert bad.returncode == 1 and "no attribute" in bad.stdout, bad.stdout
+    good = run(".gitattributes", "docs/provenance.md merge=union\n")
+    assert good.returncode == 0, good.stdout
 
 
 def test_uncovered_toml_wanted_fails_closed(tmp_path: Path) -> None:

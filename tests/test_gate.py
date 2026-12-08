@@ -565,6 +565,20 @@ def test_gate_runs_gate_configs_check() -> None:
     # run that skipped d3dx8/toolchain reads beside a full run with no
     # mark that its total covered less.
     assert 'echo "[timing] skipped $1:' in text
+    # Python-lint sub-checks need kept sub-timings: one opaque step total
+    # cannot name which of ruff/black/ty/shell/c89/gate-configs/
+    # cmake-lint grew. Sub-lines must not reset the parent step start.
+    assert "step_sub() {" in text
+    for sub in (
+        "ruff",
+        "black",
+        "ty",
+        "bash-n+shellcheck",
+        "c89-hygiene",
+        "gate-configs",
+        "cmake-lint",
+    ):
+        assert f'step_sub "python lint/{sub}"' in text, sub
 
 
 def test_gate_lib_matches_both_d3dx8_clients() -> None:

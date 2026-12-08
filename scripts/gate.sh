@@ -59,6 +59,10 @@ gate_started=${SECONDS:-0}
 s_skipped=0
 step_started=${SECONDS:-0}
 step_done() { echo "[timing] $1: $((SECONDS - step_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
+# Sub-timing inside one step (python lint): kept log line without resetting
+# the parent step start, so a grown sub-check is named in history while
+# the parent step total still covers the whole block. $2 = sub-start SECONDS.
+step_sub() { echo "[timing] $1: $((SECONDS - $2))s mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true; }
 step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; echo "[timing] skipped $1: $((SECONDS - step_started))s mode=Release-parallel -- $2" >> .scratch/gate-timings.log 2>/dev/null || true; step_started=${SECONDS:-0}; }
 # Log early failures without duplicating the normal total.
 # shellcheck disable=SC2329 -- invoked via the EXIT trap string below, which shellcheck does not see as a call.
@@ -159,21 +163,25 @@ step_done "rebrew lint"
 # every other check. Skipped only when uv is absent; print says so.
 echo "== python lint (ruff/black/ty)"
 if command -v uv >/dev/null 2>&1; then
+    sub_started=${SECONDS:-0}
     if ! uv run --no-sync --frozen --extra dev ruff check scripts tests > .scratch/gate-ruff.log 2>&1; then
         echo "REGRESSION: ruff failed (see .scratch/gate-ruff.log)"
         cat .scratch/gate-ruff.log
         rc=1
     fi
+    step_sub "python lint/ruff" "$sub_started"; sub_started=${SECONDS:-0}
     if ! uv run --no-sync --frozen --extra dev black --check scripts tests > .scratch/gate-black.log 2>&1; then
         echo "REGRESSION: black check failed (see .scratch/gate-black.log)"
         cat .scratch/gate-black.log
         rc=1
     fi
+    step_sub "python lint/black" "$sub_started"; sub_started=${SECONDS:-0}
     if ! uv run --no-sync --frozen --extra dev ty check scripts tests > .scratch/gate-ty.log 2>&1; then
         echo "REGRESSION: ty failed (see .scratch/gate-ty.log)"
         cat .scratch/gate-ty.log
         rc=1
     fi
+    step_sub "python lint/ty" "$sub_started"; sub_started=${SECONDS:-0}
     # bash -n takes one file; loop so both are checked. shellcheck is not
     # installed on every host; run it when present so an unquoted expansion
     # in either script cannot merge where the tool exists. bash -n always
@@ -195,10 +203,12 @@ if command -v uv >/dev/null 2>&1; then
         step_skip "shellcheck" "shellcheck not found -- bash -n above still ran; install shellcheck for full shell lint"
         rc=1
     fi
+    step_sub "python lint/bash-n+shellcheck" "$sub_started"; sub_started=${SECONDS:-0}
     if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then
         echo "REGRESSION: c89 hygiene check failed"
         rc=1
     fi
+    step_sub "python lint/c89-hygiene" "$sub_started"; sub_started=${SECONDS:-0}
     # Gate-read configs that no tool hook selects (the gate-configs pre-commit
     # hook's set: linter configs, TOML stores, Makefile, gate scripts) parse
     # under the tool that reads them. A broken .clang-format/.clang-tidy/
@@ -209,6 +219,7 @@ if command -v uv >/dev/null 2>&1; then
         echo "REGRESSION: gate configs parse check failed (gate configs check failed)"
         rc=1
     fi
+    step_sub "python lint/gate-configs" "$sub_started"; sub_started=${SECONDS:-0}
     # cmake-lint (same .cmake-format.json + pinned cmakelang as the
     # pre-commit hook) blocks the gate too; previously only `make lint`
     # ran it, so a hook-less gate run passed a broken CMake file unseen.
@@ -232,6 +243,7 @@ if command -v uv >/dev/null 2>&1; then
         step_skip "cmake-lint" "uvx not found -- cmake-lint did not run"
         rc=1
     fi
+    step_sub "python lint/cmake-lint" "$sub_started"
 else
     echo "REGRESSION: uv not found -- python analysis cannot run"
     step_skip "python lint" "uv not found -- ruff/black/ty/bash -n/shellcheck/c89 hygiene/gate-configs parse did not run"

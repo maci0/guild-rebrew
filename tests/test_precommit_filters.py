@@ -125,6 +125,8 @@ def test_config_paths_select_gate_configs_hook() -> None:
         "src/server.def",
         "layout/server.dll/import-includes.rsp",
         "db/inventory-server.dll.json",
+        ".gitignore",
+        ".gitattributes",
     ):
         assert "gate-configs" in _selected(path), path
 
