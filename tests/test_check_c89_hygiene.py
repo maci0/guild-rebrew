@@ -70,7 +70,7 @@ def test_fixes_cpp_comments_em_dashes_ws_and_blanks(tmp_path: Path) -> None:
     # still convert.
     edge = tmp_path / "edge.c"
     edge.write_text(
-        'const char *s = "a\u2014b // not a comment";\n' "int a;\n\n\n\nint b;\n" "//\n" "//note\n",
+        'const char *s = "a\u2014b // not a comment";\nint a;\n\n\n\nint b;\n//\n//note\n',
         encoding="utf-8",
     )
     edge_chk = _run_tool(["--check", "-j", "1", str(edge)], cwd=tmp_path)

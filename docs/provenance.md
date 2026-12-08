@@ -39048,3 +39048,10 @@ CMake lint findings exposed by the combined gate.
 - `scripts/gate.sh`: exactly one `[timing] total:` per run. Ordinary FAIL exits set `gate_done` so the EXIT trap no longer appends a second `aborted` total (readers summing timing lines double-counted failing runs); the toolchain-missing early abort now prints the total on stdout like every other exit. `aborted` remains for exits that never printed a total.
 - Evidence: `pytest tests/test_build_modes.py tests/test_gate.py` 85 passed (new mixed-segment cases; new `toolchain` gate stage pinning the early-abort total); full suite 219 passed, 1 skipped. No compiled bytes changed.
 - Decision owner: build-cost lane (AUTO_FIX).
+
+## 2026-12-08 lint lane: clear ISC001 red, verify suppressions live
+
+- `tests/test_check_c89_hygiene.py`: combined single-line implicitly concatenated literals into one literal (ISC001 x3 made `ruff check scripts tests` red at baseline; black/ty green). Same bytes fed to the C89 hygiene checker; test still passes.
+- Verified, kept unchanged: PT018 per-file ignores (12 sites reappear without them), E501 per-file ignores (all 19 files still exceed 100 cols), `# noqa: E402`/`BLE001` directives (live under the default select; `--select RUF100` reports them non-enabled because RUF100 keys off explicit selection, so deleting them reintroduces E402/BLE001 failures), preview PLR0904/PLR0914/PLR0916/PLR1702 (79 errors, not a clean upgrade), D101/D103/FBT/PERF401/PLC0415/PLR2004/T201 (400 sites, not clean upgrades), clang-tidy braces/isolate/unused-params/reserved-identifier (warn on parseable shallow TUs; game TUs fail host-clang include resolution regardless).
+- Verification: `ruff check scripts tests`, `black --check`, `ty check` all pass; full pytest suite 221 passed, 1 skipped; gate-configs and c89-hygiene checks pass. `make lint` still fails closed on missing shellcheck on this host (pre-existing, tool absent).
+- Decision owner: lint lane (AUTO_FIX).
