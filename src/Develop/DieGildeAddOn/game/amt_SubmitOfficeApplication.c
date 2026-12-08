@@ -1,4 +1,4 @@
-#include "Develop/game_structs.h"
+#include "Develop/DieGildeAddOn/game/aemter.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern char str_Amtsbewerbung[14];
@@ -18,8 +18,6 @@ typedef struct
 	int data[6];
 } OFFICE_APPLICATION_INFO;
 /* SIZE 0x20 */
-
-extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 
 /* Inferred name; native Gold office application command. */
 /* ADDRESS: GOLD 0x004e6180 */

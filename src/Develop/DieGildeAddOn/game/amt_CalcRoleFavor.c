@@ -1,5 +1,5 @@
 #include <stdlib.h>
-#include "Develop/game_structs.h"
+#include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);

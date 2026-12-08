@@ -258,15 +258,15 @@ unbekannt_a = 24
 unbekannt_b = 28
 unbekannt_c = 32
 [types."amt.office_slot".SERVER]
-file = "src/Develop/game_structs.h"
+file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
 size = 24
 native_size = 24
 extent = "stride"
-evidence = "Existing inferred office-slot view. Native TL4e8b80/Gold4e6fc0 copy six DWORDs and advance 24 bytes; role byte is +8 and caller entity/state views are +4/+16. Server office handlers already use this layout. Native extent is a record stride, not table allocation ownership. Fields and original C spelling remain inferred. Complete native and compiler receipts: .scratch/goal48/. Rebound 2026-12-06 after C89 comment cleanup; layout unchanged."
+evidence = "Existing inferred office-slot view. Native TL4e8b80/Gold4e6fc0 copy six DWORDs and advance 24 bytes; role byte is +8 and caller entity/state views are +4/+16. Server office handlers already use this layout. Native extent is a record stride, not table allocation ownership. Fields and original C spelling remain inferred. Moved from src/Develop/game_structs.h to owning aemter.h; definition unchanged."
 cflags = "/O2 /Gd"
-source_hash = "3c670bb18051f62747a9d2300f0c39133b33d701e321e9e1268f9314a6ca2517"
-headers_hash = "247fea32c7aa1df482dd700c099d0fe01acb8406b921b047fd8890c59371939d"
+source_hash = "e884483b54caafc33e48680d0b1ec58abd935e5c1351510617c5ac2d2a799828"
+headers_hash = "aa1b51bfb1f63032bc7badaa54d278c6cda5c6df7fe4c3457a32792c153f654d"
 context_hash = "4f9e32a46021b407d604c4cdec0aa1ea6eda91091225b24dcd2bb776b8269baa"
 binary_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 
@@ -279,30 +279,30 @@ status = 16
 msetter = 20
 
 [types."amt.office_slot".GOLDTL]
-file = "src/Develop/game_structs.h"
+file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
 size = 24
 native_size = 24
 extent = "allocation"
-evidence = "Rebound 2026-12-06 after C89 comment cleanup in game_structs.h; definition, native extent and offsets unchanged."
+evidence = "Rebound after move from game_structs.h to owning aemter.h; definition, native extent and offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "3c670bb18051f62747a9d2300f0c39133b33d701e321e9e1268f9314a6ca2517"
-headers_hash = "247fea32c7aa1df482dd700c099d0fe01acb8406b921b047fd8890c59371939d"
+source_hash = "e884483b54caafc33e48680d0b1ec58abd935e5c1351510617c5ac2d2a799828"
+headers_hash = "aa1b51bfb1f63032bc7badaa54d278c6cda5c6df7fe4c3457a32792c153f654d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."amt.office_slot".GOLDTL.offsets]
 
 [types."amt.office_slot".GOLD]
-file = "src/Develop/game_structs.h"
+file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
 size = 24
 native_size = 24
 extent = "stride"
-evidence = "Existing inferred office-slot view. Native TL4e8b80/Gold4e6fc0 copy six DWORDs and advance 24 bytes; role byte is +8 and caller entity/state views are +4/+16. Server office handlers already use this layout. Native extent is a record stride, not table allocation ownership. Fields and original C spelling remain inferred. Complete native and compiler receipts: .scratch/goal48/. Rebound 2026-12-06 after C89 comment cleanup; layout unchanged."
+evidence = "Existing inferred office-slot view. Native TL4e8b80/Gold4e6fc0 copy six DWORDs and advance 24 bytes; role byte is +8 and caller entity/state views are +4/+16. Server office handlers already use this layout. Native extent is a record stride, not table allocation ownership. Fields and original C spelling remain inferred. Moved from src/Develop/game_structs.h to owning aemter.h; definition unchanged."
 cflags = "/O2 /Gd"
-source_hash = "3c670bb18051f62747a9d2300f0c39133b33d701e321e9e1268f9314a6ca2517"
-headers_hash = "247fea32c7aa1df482dd700c099d0fe01acb8406b921b047fd8890c59371939d"
+source_hash = "e884483b54caafc33e48680d0b1ec58abd935e5c1351510617c5ac2d2a799828"
+headers_hash = "aa1b51bfb1f63032bc7badaa54d278c6cda5c6df7fe4c3457a32792c153f654d"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -420,10 +420,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Rebound 2026-12-07 (headers review): reviewed defining source, headers, compiler context and native binary; definition, native extent and every modeled offset unchanged. Compiler size/offset assertions repeated in this target context."
+evidence = "Rebound after office types moved from game_structs.h to aemter.h (headers_hash changed via command.h include); definition, native extent and modeled offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "8db9944799280901e9abc8d43e41eaa34e5805be3bb0a76d8a562012f1924f24"
-headers_hash = "a2668202e333259a6a5422d1247cbd71c69cd1d9d70ff99793768438346b5808"
+headers_hash = "bf0f0239ece3415e3f874339c56974967b23e08cc6f14405a239badd263db774"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -435,10 +435,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Rebound 2026-12-07 (headers review): reviewed defining source, headers, compiler context and native binary; definition, native extent and every modeled offset unchanged. Compiler size/offset assertions repeated in this target context."
+evidence = "Rebound after office types moved from game_structs.h to aemter.h (headers_hash changed via command.h include); definition, native extent and modeled offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "8db9944799280901e9abc8d43e41eaa34e5805be3bb0a76d8a562012f1924f24"
-headers_hash = "a2668202e333259a6a5422d1247cbd71c69cd1d9d70ff99793768438346b5808"
+headers_hash = "bf0f0239ece3415e3f874339c56974967b23e08cc6f14405a239badd263db774"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

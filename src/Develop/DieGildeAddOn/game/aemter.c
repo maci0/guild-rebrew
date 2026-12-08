@@ -2,6 +2,7 @@ extern char dbl_1_0_alt[];
 #include <stdio.h>
 #include "Units/Error/error.h"
 #include "../../game_structs.h"
+#include "DieGildeAddOn/game/aemter.h"
 #include "DieGildeAddOn/loadsave/loadsave.h"
 
 #if !defined(REBREW_SERVER)

@@ -1,11 +1,4 @@
-typedef struct {
-    int f0;
-    int f4;
-    int f8;
-    int f12;
-    int f16;
-    int f20;
-} OFFICE_ROLE_TEMPLATE;
+#include "Develop/DieGildeAddOn/game/aemter.h"
 
 extern char gm_EntityIdField[];
 extern unsigned char g_770b88[];

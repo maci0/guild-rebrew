@@ -159,9 +159,11 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 #include "server_stats.h"
 #endif
 
-#if !defined(REBREW_SERVER)
+/* Office types/externs are target-independent; the office-query bodies
+ * below compile for every target. Keep this include outside the guard. */
 #include "../DieGildeAddOn/game/aemter.h"
 
+#if !defined(REBREW_SERVER)
 extern char str_stat_id_name_fmt[];
 extern char* g_14a6554;
 
@@ -2351,7 +2353,6 @@ int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_ou
 	typedef struct {
 		int v[6];
 	} Row24;
-	extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 	int found;
 	int i;
 	int key;
@@ -2381,7 +2382,6 @@ int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_o
 	typedef struct {
 		int v[6];
 	} Row24;
-	extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 	int found;
 	int i;
 	int key;
@@ -2409,7 +2409,6 @@ int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_o
 /* ADDRESS: GOLDDE 0x004d4280 */
 int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 {
-	extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 	extern float g_office_float_table[7][7];
 
 	if (entity == 0 || *(unsigned short*) entity == 0xffff || role == 0 || role >= 30) {

@@ -36,35 +36,7 @@ typedef struct LinkedNode {
 } LinkedNode;
 #pragma pack(pop)
 
-/* --- Office slot table entry (0x18 bytes) --- */
-/* SIZE 0x18 */
-typedef struct OFFICE_SLOT {
-	unsigned char id;        /* +0x00 */
-	unsigned char pad1[3];
-	int mplayerid;           /* +0x04 */
-	unsigned char mamt;      /* +0x08 */
-	unsigned char pad2[3];
-	int pcount;              /* +0x0c */
-	unsigned char status;    /* +0x10 */
-	unsigned char pad3[3];
-	int msetter;             /* +0x14 */
-} OFFICE_SLOT;
-
-/* --- Office role template row (0x18 bytes, six dwords) ---
- *
- * The 24-byte copy payload fetched from the g_office_role_templates table
- * by aemter.c (whole-struct copy). The server command.c:1618 assignment
- * uses copy_12_dwords, a separate 0x30-byte copy at building+0x65;
- * this 0x18-byte office-role type names the two fields read here. */
-/* SIZE 0x18 */
-typedef struct {
-	int f0;    /* +0x00  compared against arg1_value & 0xff */
-	int f4;    /* +0x04  */
-	int f8;    /* +0x08  */
-	int fc;    /* +0x0c  */
-	int f10;   /* +0x10  zero test */
-	int f14;   /* +0x14  */
-} OFFICE_ROLE_TEMPLATE;
+/* Office types live in DieGildeAddOn/game/aemter.h (owning subsystem). */
 
 /* --- Entity query record ---
  *
