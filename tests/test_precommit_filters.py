@@ -145,6 +145,13 @@ def test_cpp_tu_selects_clang_format() -> None:
     assert "clang-format" in _selected("src/x.c")
 
 
+def test_cpp_tu_selects_clang_tidy() -> None:
+    # Same blind spot as clang-format: types: [c] left the one C++ TU
+    # outside every enabled clang-tidy check.
+    assert "clang-tidy" in _selected("stubs/goldtl/ctl_locale_stubs.cpp")
+    assert "clang-tidy" in _selected("src/x.c")
+
+
 def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("rebrew-types.toml")
     assert "c89-hygiene" in _selected("src/x.h")

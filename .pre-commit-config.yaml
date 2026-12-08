@@ -23,7 +23,9 @@ repos:
         name: clang-tidy
         entry: clang-tidy
         language: system
-        types: [c]
+        # types_or: same rationale as clang-format above -- the one .cpp
+        # TU was invisible to types: [c], so its enabled checks never ran.
+        types_or: [c, c++]
         args: ['--config-file=.clang-tidy']
 
     # Shell scripts: gate.sh and the pre-push hook only; make lint and the

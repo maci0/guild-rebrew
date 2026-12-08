@@ -59,7 +59,7 @@ Append reversals as new entries; never edit an old entry.
 No CI workflow runs in-repo; `.pre-commit-config.yaml` (installed above)
 is the local gate and the pre-push hook refreshes README stats. The
 hooks also run `clang-format`, `clang-tidy` and `no-library-code` on
-staged files only (`clang-format` on C/C++, `clang-tidy` on C) -- the tree is not formatted wholesale, so
+staged files only (both clang tools on C/C++) -- the tree is not formatted wholesale, so
 `pre-commit run --all-files` fails on untouched files by design; run
 `make lint` for the whole-tree check. To run the same clang-format check
 locally before committing, use `make fmt-c-check` (C/C++ files changed vs

@@ -58,8 +58,8 @@ line-length = 100
 # `ruff check --select <group>` plus the full select). S is enabled with the
 # subprocess and assert uses below scoped per-file: these are local dev
 # scripts and tests driving trusted local tools, not shipped code, so the
-# calls stay but a new unscoped use fails. DOC stays off: it is
-# preview-only and enabling it needs `preview = true`.
+# calls stay but a new unscoped use fails. DOC is on (the individual
+# stable D rules below); the preview-only D rules stay off.
 # Still off, with sites counted at probe time: D101/D103 (docstrings on
 # public classes/functions), FBT001/FBT002,
 # PERF401, PLC0415, PLR2004 (magic values are idiomatic here: exit codes,
@@ -67,6 +67,7 @@ line-length = 100
 # D205/D209/D401/D403/D413 pass (11 docstring-shape sites fixed at enable).
 # PLR0904/PLR0914/PLR0916/PLR1702 are preview-only; selecting them without
 # `preview = true` would silently do nothing, so they stay unselected.
+# Probed: they fail tree-wide (79 errors), so not a clean upgrade.
 # PLR5501/PLR1714 pass (3 elif sites + 1 merged comparison fixed at enable
 # time); other PLR rules sit at ceilings equal to current maxima below
 # (ratchet: lower a ceiling when a function shrinks; a new violation above
@@ -76,13 +77,16 @@ select = [
   "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "DJ", "DTZ",
   "EM", "ERA", "EXE", "FA", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF402", "PERF403", "PGH", "PIE810", "PT",
   "PLC0206", "PLC0414", "PLC3002", "PLE", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1704", "PLR1711", "PLR1714", "PLR1716", "PLR5501",
-  "PLW", "PTH", "PYI", "Q", "RET", "RSE", "RUF",
+  "PLW", "PTH", "PTH123", "PYI", "Q", "RET", "RSE", "RUF",
   "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY",
   "YTT", "D100", "D102", "D104", "D105", "D106", "D107",
   "D200", "D201", "D202", "D210", "D211", "D212", "D214", "D215",
   "D205", "D209", "D300", "D301", "D400", "D401", "D402", "D403", "D404", "D405", "D406", "D407", "D413",
   "D408", "D409", "D410", "D411", "D412", "D414", "D415", "D416", "D417",
 ]
+# E501 ignored only while legacy docstring lines exceed the cap: 94 lines
+# over, tree does not yet pass; black enforces the cap on new code. Remove
+# once rewrapped.
 ignore = ["E501"]
 # Ceilings at current maxima: new violations above them fail; lower when
 # functions shrink. PLR2004 stays off (see above).
