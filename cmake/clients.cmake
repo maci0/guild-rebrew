@@ -80,7 +80,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
     src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
-    src/Develop/Units/d2.v1/GOLD.fcn_00585030.c)
+    src/Develop/Units/d2.v1/d2_OpenTradeSearch.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
     src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
@@ -96,7 +96,7 @@ if(REBREW_BUILD_GOLD)
   # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
-    src/Develop/Unassigned/GOLD.fcn_005a5d10.c)
+    src/Develop/Unassigned/d2_RunAbductionDialog.c)
   # nt_packet_stats merged GOLD 0x4247e0..0x424810; keep it before FormatPacketStats.
   rebrew_gold_source_before(src/Develop/Units/net/nt_packet_stats.c
     src/Develop/Units/net/nt_FormatPacketStats.c)

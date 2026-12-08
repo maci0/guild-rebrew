@@ -21,6 +21,7 @@ extern char str_main[5];
 #else
 #define ADDR_14CB540 0x14cb540
 #endif
+/* ADDRESS: GOLD 0x00429ab0 */
 /* ADDRESS: GOLDTL 0x00428340 */
 /* ADDRESS: GOLDDE 0x00422da0 */
 int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
