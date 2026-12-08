@@ -39024,6 +39024,7 @@ Decision owner: user ("use copilot again").
 - Calendar views: `gm_GameTimeHour`/`SliceDword`/`TailWord` (+4/+8/+12) inside 14-byte `pos14_7f4c00`; `gm_LastGameTimeHour` (+4) inside `gm_SyncGameTime`. Set `alias`+backing on the views (GOLD views back to `gm_CurrentYear`, the GOLD base row at the same VA) and `alias` on the 14-byte containers, consistent with existing notes that the calendar owner remains unresolved. GOLDDE twins set identically.
 - Verification: `rebrew lint --json --all-targets` on a probe file: 0 errors all targets; W037/W038 gone (was 8 W038 on default target). Remaining W031 are missing-`original/` type-binding warnings only; W033 is pre-existing instruction drift. No source or compiled bytes changed. `rebrew test`/placement/reloc checks unavailable: `original/` absent (lane link script reports primary `original/` missing), so no data verdict recorded.
 - Decision owner: data lane (AUTO_FIX).
+
 ## 2026-12-08 README chart styling and Python checks
 
 At the maintainer's request, rebased the switch from mypy to ty onto main,
@@ -39032,3 +39033,11 @@ work charts to the progress figures using their shared theme, typography,
 panel borders and bar geometry. Refreshed figures from Rebrew status and
 rendered the three restyled SVGs for review. Addressed ShellCheck and
 CMake lint findings exposed by the combined gate.
+
+## 2026-12-08 data review: office-kind interior view, float literal extents
+
+- GOLD `amt_OfficeSlotKindField` (0x925128): was name/section/note only. Set `alias`+backing `amt_OfficeSlots`, type `unsigned char`, size 1 via locked `rebrew data set`. Evidence: note (byte at amt_OfficeSlots+8, 24-byte slots, Gold operands 0x4e5d29/0x4e608c/0x4e69b6) and `OFFICE_ASSIGN_SLOT.f08` in aemter.c. Backing row itself stays declaration-only `alias` (owner unresolved), so `data resolve` still reports unresolved there; no storage invented.
+- Float literals given `literal`/float/4 (locked writer, digest-reviewed): GOLDTL `flt_inv_252` 0x66416c, `flt_1_1` 0x664174, `flt_0_4` 0x6628d8; GOLD `flt_0_4` 0x5eb7b8, `flt_neg_0_000001` 0x5ebc00, `flt_inv_42` 0x5ecedc, `flt_inv_252` 0x5ecee0, `flt_1_1` 0x5ecee8; GOLDDE `flt_0_4` 0x6157f8, `flt_inv_42` 0x617058, `flt_inv_252` 0x61705c, `flt_1_1` 0x617064. GOLDTL rows had no type/size/storage; GOLD/GOLDDE twins had size/type only.
+- Evidence: layout `prefix.hex` bytes at each VA decode to the named binary32 (1/42, 1/252, 1.1, 0.4, -1e-6 = 0xb58637bd per existing GOLD note); native operands read each VA; declarations are `extern float`. No compiled bytes changed (metadata only).
+- Verification: `rebrew lint` on probe files: 0 errors, no W037/W038 on GOLD/GOLDTL (baseline also 0/0 on all five targets; remaining W031 is missing `original/`, W033 pre-existing). `data resolve` now resolves the literal rows. `metadata checkpoint` unavailable: `original/` absent (link script: primary checkout has no `original/`), so no data/placement verdict recorded.
+- Decision owner: data lane (AUTO_FIX).

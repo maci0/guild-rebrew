@@ -361,7 +361,10 @@ measured_at = "2026-10-17T12:44:33+00:00"
 section = ".rdata"
 name = "flt_0_4"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:15+00:00"
+updated_at = "2026-12-08T10:43:29+00:00"
+storage_kind = "literal"
+type = "float"
+size = 4
 
 ["GOLD.0x005eb7d8"]
 file = "src/Develop/Units/d3/d3_WrapYawDelta.c"
@@ -549,7 +552,10 @@ section = ".rdata"
 name = "flt_neg_0_000001"
 note = "Gold fmul at 0x45d975 reads binary32 0xb58637bd, which round-trips as -0.000001."
 updated_by = "data"
-updated_at = "2026-12-08T03:39:52+00:00"
+updated_at = "2026-12-08T10:43:39+00:00"
+storage_kind = "literal"
+type = "float"
+size = 4
 
 ["GOLD.0x005ece40"]
 file = "src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c"
@@ -3383,7 +3389,11 @@ section = ".data"
 name = "amt_OfficeSlotKindField"
 note = "Inferred field view at amt_OfficeSlots + 8. Gold code at 0x4e5d29, 0x4e608c and 0x4e69b6 accesses the byte across 24-byte slots; see OFFICE_ASSIGN_KIND_BASE in aemter.c."
 updated_by = "data"
-updated_at = "2026-12-08T03:38:52+00:00"
+updated_at = "2026-12-08T10:42:38+00:00"
+storage_kind = "alias"
+backing = "amt_OfficeSlots"
+type = "unsigned char"
+size = 1
 
 ["GOLD.0x00925510"]
 section = ".data"
@@ -23388,14 +23398,20 @@ size = 4
 ["GOLDTL.0x0066416c"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:43:00+00:00"
 name = "flt_inv_252"
+storage_kind = "literal"
+type = "float"
+size = 4
 
 ["GOLDTL.0x00664174"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:43:18+00:00"
 name = "flt_1_1"
+storage_kind = "literal"
+type = "float"
+size = 4
 
 ["GOLDTL.0x0100b0c0"]
 type = "Seg[]"
@@ -45638,7 +45654,8 @@ name = "flt_inv_42"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:36+00:00"
+updated_at = "2026-12-08T10:44:06+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x00623ecc"]
 type = "int"
@@ -57211,7 +57228,8 @@ name = "flt_inv_252"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:44:13+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005ecee8"]
 type = "const float"
@@ -57219,7 +57237,8 @@ name = "flt_1_1"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:44:19+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005ecf04"]
 type = "float"
@@ -67000,7 +67019,8 @@ name = "flt_0_4"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:44:51+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x006628dc"]
 type = "const float"
@@ -79532,7 +79552,8 @@ name = "flt_0_4"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:45:03+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x006157fc"]
 type = "const float"
@@ -79972,7 +79993,8 @@ name = "flt_inv_42"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:07+00:00"
+updated_at = "2026-12-08T10:44:28+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x0061705c"]
 type = "const float"
@@ -79980,7 +80002,8 @@ name = "flt_inv_252"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:44:36+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00617064"]
 type = "const float"
@@ -79988,7 +80011,8 @@ name = "flt_1_1"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T10:44:42+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x0061707c"]
 type = "float"
