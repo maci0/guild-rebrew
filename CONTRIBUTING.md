@@ -1,0 +1,55 @@
+# Contributing
+
+Runnable path from clone to a first change. Details: [docs/build.md](docs/build.md),
+project rules: [AGENTS.md](AGENTS.md).
+
+## Setup (once per clone)
+
+```sh
+sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract clang clang-format clang-tidy pre-commit
+uv sync --frozen --extra dev
+make hooks
+uv run --frozen rebrew --version
+```
+
+`uv` fetches Python 3.15.2 (`.python-version`) if missing. Native builds
+also need the reference binaries under `original/` and compiler images;
+see docs/build.md#reference-inputs and docs/build.md#prepare-compiler-images.
+Without `original/`, `rebrew test`/`verify` fail naming the missing file.
+
+## Edit–test loop
+
+```sh
+make test                                   # whole Python suite (tests/)
+make test FILE=tests/test_gate.py           # one file
+make test FILE=tests/test_gate.py::test_verification_rejects_drift  # one test
+uv run --frozen rebrew test 0x00499950 --no-promote --json  # one native function (needs original/ + images)
+```
+
+Plain `uv run --frozen pytest` fails (`Failed to spawn: pytest`): the
+script tests are the `dev` extra, so always pass `--extra dev`.
+
+## Before pushing
+
+```sh
+make lint    # ruff + black --check + mypy + cmake-lint (pre-commit hooks)
+make test
+```
+
+No CI workflow runs in-repo; `.pre-commit-config.yaml` (installed above)
+is the local gate and the pre-push hook refreshes README stats. Match
+`cmake-lint`'s Python 3.14 pin — it is documented in docs/build.md, not
+the project Python (3.15).
+
+## Adding a script test
+
+Drop `tests/test_<thing>.py`; `testpaths` in `pyproject.toml` picks it up.
+No registration needed. Run it alone first: `make test FILE=tests/test_<thing>.py`.
+
+## Generated files
+
+README status graphics regenerate with
+`uv run --frozen python scripts/refresh_readme_status.py` (the pre-push
+hook does this and blocks the push if the outputs need committing).
+Never hand-edit `rebrew-functions.toml` / `rebrew-data.toml` — use the
+`rebrew` CLI (see AGENTS.md).

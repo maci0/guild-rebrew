@@ -37,7 +37,6 @@ Thumbs.db
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-/Makefile
 /Testing/
 *.obj
 *.o
