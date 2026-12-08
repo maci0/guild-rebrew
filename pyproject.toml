@@ -4,12 +4,12 @@ version = "1.40.0"
 description = "Europa 1400 (The Guild) decompilation project: byte-identical C89 source reconstruction"
 requires-python = ">=3.15"
 dependencies = [
-    "rebrew[prove]==6.116.0",
+    "rebrew[prove]==6.118.0",
 ]
 
 [project.optional-dependencies]
 dashboard = [
-    "recoverage==9.6.1",
+    "recoverage==10.0.0",
 ]
 binsync = [
     "rebrew[binsync]",
@@ -26,7 +26,7 @@ dev = [
 package = false
 # Recoverage embeds an older engine URL; this project owns its Rebrew pin.
 exclude-dependencies = [
-  { package = { name = "recoverage", version = "9.6.1" }, dependencies = ["rebrew"] },
+  { package = { name = "recoverage", version = "10.0.0" }, dependencies = ["rebrew"] },
 ]
 
 # Qualified wheels are CPython 3.15 on four platform tuples. Other interpreters,
@@ -47,8 +47,8 @@ override-dependencies = [
 ]
 
 [tool.uv.sources]
-rebrew = { url = "https://github.com/maci0/rebrew/releases/download/v6.116.0/rebrew-6.116.0-py3-none-any.whl" }
-recoverage = { url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl" }
+rebrew = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.118.0.tar.gz" }
+recoverage = { url = "https://github.com/maci0/recoverage/releases/download/v10.0.0/recoverage-10.0.0-py3-none-any.whl" }
 
 [tool.ruff]
 target-version = "py315"

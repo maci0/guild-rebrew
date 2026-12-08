@@ -2,7 +2,6 @@ version = 1
 revision = 5
 requires-python = ">=3.15"
 resolution-markers = [
-    "python_full_version >= '3.16'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine == 'arm64' and sys_platform == 'darwin'",
@@ -12,6 +11,7 @@ resolution-markers = [
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine != 'arm64' and sys_platform == 'darwin'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine != 'AMD64' and sys_platform == 'win32'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32'",
+    "python_full_version >= '3.16'",
 ]
 
 [manifest]
@@ -27,7 +27,7 @@ overrides = [
     { name = "python-flirt", marker = "python_full_version == '3.15.*' and implementation_name == 'cpython' and platform_machine != 'AMD64' and sys_platform == 'win32'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" },
     { name = "python-flirt", marker = "python_full_version == '3.15.*' and implementation_name != 'cpython'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" },
 ]
-excludes = [{ package = { name = "recoverage", version = "9.6.1" }, dependencies = ["rebrew"] }]
+excludes = [{ package = { name = "recoverage", version = "10.0.0" }, dependencies = ["rebrew"] }]
 
 [[package]]
 name = "angr"
@@ -496,9 +496,9 @@ requires-dist = [
     { name = "isort", marker = "extra == 'dev'", specifier = ">=9.0.2" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=2.4.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.2.0" },
-    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/releases/download/v6.116.0/rebrew-6.116.0-py3-none-any.whl" },
-    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/releases/download/v6.116.0/rebrew-6.116.0-py3-none-any.whl" },
-    { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl" },
+    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.118.0.tar.gz" },
+    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.118.0.tar.gz" },
+    { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/releases/download/v10.0.0/recoverage-10.0.0-py3-none-any.whl" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.6" },
 ]
 provides-extras = ["dashboard", "binsync", "dev"]
@@ -1238,12 +1238,12 @@ name = "python-flirt"
 version = "0.10.2+relumea.1"
 source = { url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" }
 resolution-markers = [
-    "python_full_version >= '3.16'",
     "python_full_version < '3.16' and implementation_name != 'cpython'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine != 'aarch64' and platform_machine != 'x86_64' and sys_platform == 'linux'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine != 'arm64' and sys_platform == 'darwin'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and platform_machine != 'AMD64' and sys_platform == 'win32'",
     "python_full_version < '3.16' and implementation_name == 'cpython' and sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32'",
+    "python_full_version >= '3.16'",
 ]
 sdist = { hash = "sha256:5ad7a93c992d33478d97b8ce874fa7d5b92a121a949cd2a7e8f589e1a48fff01" }
 
@@ -1396,8 +1396,8 @@ wheels = [
 
 [[package]]
 name = "rebrew"
-version = "6.116.0"
-source = { url = "https://github.com/maci0/rebrew/releases/download/v6.116.0/rebrew-6.116.0-py3-none-any.whl" }
+version = "6.118.0"
+source = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.118.0.tar.gz" }
 dependencies = [
     { name = "cachetools" },
     { name = "capstone" },
@@ -1425,9 +1425,7 @@ dependencies = [
     { name = "tree-sitter-c" },
     { name = "typer" },
 ]
-wheels = [
-    { url = "https://github.com/maci0/rebrew/releases/download/v6.116.0/rebrew-6.116.0-py3-none-any.whl", hash = "sha256:3a560d0453a38e8802ca3f062b25b69c1e8ffe28fc5a3f623711e85dd95ad556" },
-]
+sdist = { hash = "sha256:6e616f95461bce37460e7a38c58707df5850bbc2269a1a1092405681c5ddd0c7" }
 
 [package.optional-dependencies]
 binsync = [
@@ -1455,7 +1453,11 @@ requires-dist = [
     { name = "msgspec", specifier = ">=0.23.0,<1" },
     { name = "numpy", specifier = ">=2.5.5,<3" },
     { name = "psycopg", marker = "extra == 'pgsql'", specifier = ">=3.3.9,<4" },
-    { name = "python-flirt", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" },
+    { name = "python-flirt", marker = "python_full_version != '3.15.*' or platform_python_implementation != 'CPython' or platform_machine != 'AMD64' and platform_machine != 'aarch64' and platform_machine != 'arm64' and platform_machine != 'x86_64' or platform_machine == 'AMD64' and (sys_platform == 'darwin' or sys_platform == 'linux') or (platform_machine == 'aarch64' or platform_machine == 'x86_64') and (sys_platform == 'darwin' or sys_platform == 'win32') or platform_machine == 'arm64' and (sys_platform == 'linux' or sys_platform == 'win32') or sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" },
+    { name = "python-flirt", marker = "python_full_version == '3.15.*' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1-cp315-cp315-macosx_11_0_arm64.whl" },
+    { name = "python-flirt", marker = "python_full_version == '3.15.*' and platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1-cp315-cp315-manylinux_2_28_aarch64.whl" },
+    { name = "python-flirt", marker = "python_full_version == '3.15.*' and platform_machine == 'x86_64' and platform_python_implementation == 'CPython' and sys_platform == 'linux'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1-cp315-cp315-manylinux_2_28_x86_64.whl" },
+    { name = "python-flirt", marker = "python_full_version == '3.15.*' and platform_machine == 'AMD64' and platform_python_implementation == 'CPython' and sys_platform == 'win32'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1-cp315-cp315-win_amd64.whl" },
     { name = "pyyaml", specifier = ">=6.0.4,<7" },
     { name = "rapidfuzz", specifier = ">=3.14.6,<4" },
     { name = "rich", specifier = ">=15.0.0,<16" },
@@ -1470,8 +1472,8 @@ provides-extras = ["prove", "binsync", "pgsql"]
 
 [[package]]
 name = "recoverage"
-version = "9.6.1"
-source = { url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl" }
+version = "10.0.0"
+source = { url = "https://github.com/maci0/recoverage/releases/download/v10.0.0/recoverage-10.0.0-py3-none-any.whl" }
 dependencies = [
     { name = "bottle" },
     { name = "brotli" },
@@ -1481,7 +1483,7 @@ dependencies = [
     { name = "zstandard" },
 ]
 wheels = [
-    { url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl", hash = "sha256:dbd2667b0d479f1b62b3326c38c472cbd21741b2c78c0f13929a824629070481" },
+    { url = "https://github.com/maci0/recoverage/releases/download/v10.0.0/recoverage-10.0.0-py3-none-any.whl", hash = "sha256:6c92fbf2aaae8a2a7f09a51e97f54edc8d717a35263a5117a64437b3657dd4f2" },
 ]
 
 [package.metadata]
@@ -1496,7 +1498,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1.1,<10" },
     { name = "pytest-playwright", marker = "extra == 'playwright'", specifier = ">=0.9.0,<1" },
     { name = "rcssmin", specifier = ">=1.1,<2" },
-    { name = "rebrew", url = "https://github.com/maci0/rebrew/releases/download/v6.101.0/rebrew-6.101.0-py3-none-any.whl" },
+    { name = "rebrew", url = "https://github.com/maci0/rebrew/releases/download/v6.116.0/rebrew-6.116.0-py3-none-any.whl" },
     { name = "rich", specifier = ">=15.0.0,<16" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.16.7,<1" },
     { name = "typer", specifier = ">=0.27.2,<1" },

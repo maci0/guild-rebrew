@@ -38883,3 +38883,7 @@ Added a guildhall woodcut with a pixelated edge to identify the reconstruction i
 At the maintainer’s request, replaced the square fragments with incoming hexadecimal bytes forming a stone arch. Checked the revised banner and README reference.
 
 Selected the isometric title-screen banner for its early-2000s game styling and clear wireframe-to-stone transition. Retained the painted box-art runner-up. Both carry the Guild Rebrew title.
+
+## 2026-12-08 dependency refresh
+
+At the maintainer's request, refreshed all uv dependencies. Rebrew 6.118.0 uses the upstream release tag archive because the release has no wheel. Recoverage uses its 10.0.0 wheel. The resolver retained the other locked versions. All extras installed, both CLIs reported their pinned versions, and 89 tests passed.
