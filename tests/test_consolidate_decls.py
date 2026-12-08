@@ -1,4 +1,4 @@
-"""Tests for scripts/consolidate_decls.py and prelint-check.py."""
+"""Tests for scripts/consolidate_decls.py."""
 
 from __future__ import annotations
 
@@ -213,27 +213,6 @@ def test_rebrew_data_and_prefix_ownership_and_type_collision(tmp_path: Path) -> 
     # Colliding file kept intact
     assert '#include "Develop/Units/vfs/vfs.h"' not in colliding_caller.read_text(encoding="utf-8")
     assert "extern int g_vfs_handle;" in colliding_caller.read_text(encoding="utf-8")
-
-    # Also test prelint-check.py on colliding_caller.c (flags g_vfs_handle) vs clean_caller.c (clean)
-    prelint = Path("/home/maci/Projects/guild-rebrew/.scratch/fleet/201/prelint-check.py")
-    if prelint.is_file():
-        res_clean = subprocess.run(
-            [sys.executable, str(prelint), str(clean_caller)],
-            cwd=proj,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert res_clean.returncode == 0, res_clean.stdout
-        res_bad = subprocess.run(
-            [sys.executable, str(prelint), str(colliding_caller)],
-            cwd=proj,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert res_bad.returncode == 1
-        assert "g_vfs_handle" in res_bad.stdout
 
 
 def test_multiline_define_ignored(tmp_path: Path) -> None:

@@ -3899,7 +3899,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--messages",
         action="store_true",
-        help="Then recover type-selected stack packets with type_messages.py and the same gate.",
+        help="Then recover type-selected stack packets via type_messages.run_tool with the same gate.",
     )
     p.add_argument(
         "--record",
