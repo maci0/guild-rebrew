@@ -790,3 +790,40 @@ def test_gate_pins_runner_clock() -> None:
     # the caller's environment instead of the tree.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert 'export REBREW_RUNNER="${REBREW_RUNNER:-wibo}"' in gate
+
+
+def test_cmakelang_python_is_patch_pinned() -> None:
+    # `--python 3.14` floats to the newest 3.14.x uv resolves that day;
+    # cmakelang output need not survive a patch bump unchanged. Every
+    # entry point must name the same patch version, no bare 3.14 remains.
+    for rel in ("Makefile", ".pre-commit-config.yaml", "scripts/gate.sh", "docs/build.md"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert "--python 3.14.10" in text, rel
+        assert "--python 3.14 " not in text, rel
+
+
+def test_toolchain_recipe_clone_is_commit_pinned() -> None:
+    # An unpinned clone tracks upstream HEAD: same project commit could
+    # build a different compiler image after upstream moved.
+    build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
+    assert (
+        "git -C ../recompile-toolchains checkout 76a3dced0a44424c271df63cefc78dd10a918e8e" in build
+    )
+
+
+def test_supp_object_set_verified_at_configure() -> None:
+    # clients.cmake links every .obj in supp/; a stray file silently
+    # entered the GoldTL image. Configure must fail unless documented set.
+    sdk = (ROOT / "cmake/verify-sdk-inputs.cmake").read_text(encoding="utf-8")
+    assert "references/dxsdk8/supp" in sdk
+    assert "pchintel-2" in sdk
+    assert "DX8 supplementary object set mismatch" in sdk
+
+
+def test_readme_refresh_pins_hermetic_env() -> None:
+    # Direct run inherited ambient LC_ALL/TZ/hash seed; SVGs could differ.
+    text = (ROOT / "scripts/refresh_readme_status.py").read_text(encoding="utf-8")
+    assert '"LC_ALL": "C"' in text
+    assert '"PYTHONHASHSEED": "0"' in text
+    assert '"SOURCE_DATE_EPOCH": "0"' in text
+    assert "check_output(args, text=True, env=env)" in text

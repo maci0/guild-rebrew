@@ -93,20 +93,21 @@ files. To check every tracked listfile from the checkout root, run:
 
 ```sh
 git ls-files -z -- 'CMakeLists.txt' ':(glob)**/CMakeLists.txt' '*.cmake' |
-  xargs -0 uvx --offline --python 3.14 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json --
+  xargs -0 uvx --offline --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json --
 ```
 
-The pinned `cmakelang` release needs Python 3.14 because its lexer fails
-under Python 3.15. The `--offline` form needs a warm tool cache; `make setup`
+The pinned `cmakelang` release needs Python 3.14.10 because its lexer fails
+under Python 3.15; the patch version is pinned so a later 3.14.x cannot
+drift the lint result. The `--offline` form needs a warm tool cache; `make setup`
 warms it once. On a cold cache the error is `cmakelang was not found in the
-cache`; run `uvx --python 3.14 --from cmakelang==0.6.13 cmake-lint --version`
+cache`; run `uvx --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version`
 once (online), then retry. Use the same environment to preview formatting or
 generate a standalone HTML view of a listfile:
 
 ```sh
 mkdir -p output
-uvx --python 3.14 --from cmakelang==0.6.13 cmake-format CMakeLists.txt > output/CMakeLists.formatted.txt
-uvx --python 3.14 --from cmakelang==0.6.13 --with jinja2==3.1.6 \
+uvx --python 3.14.10 --from cmakelang==0.6.13 cmake-format CMakeLists.txt > output/CMakeLists.formatted.txt
+uvx --python 3.14.10 --from cmakelang==0.6.13 --with "jinja2==3.1.6" "markupsafe==3.0.4" \
   cmake-annotate --format page -o output/CMakeLists.html CMakeLists.txt
 ```
 
@@ -149,8 +150,13 @@ sibling checkout; `REBREW_TOOLCHAINS_DIR` overrides it for other layouts):
 
 ```sh
 git clone https://github.com/maci0/recompile-toolchains.git ../recompile-toolchains
+git -C ../recompile-toolchains checkout 76a3dced0a44424c271df63cefc78dd10a918e8e
 # optional, only if the checkout is not a sibling: export REBREW_TOOLCHAINS_DIR="$PWD/../recompile-toolchains"
 ```
+
+Pin the recipe checkout: an unpinned clone tracks upstream HEAD, so the
+same project commit can build a different compiler image over time. The
+commit above is the one `docs/community-research.md` records as probed.
 
 Prepare the linker and CRT image.
 

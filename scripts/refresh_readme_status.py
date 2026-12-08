@@ -1,6 +1,7 @@
 """Refresh README statistics and graphs from the pinned Rebrew environment."""
 
 import json
+import os
 import re
 import subprocess
 from collections import Counter
@@ -48,7 +49,17 @@ MAP_FILLS = {
 
 
 def capture(*args: str) -> str:
-    return subprocess.check_output(args, text=True)
+    # Hermetic env: the pre-push caller pins these, but a direct run must
+    # not let ambient LC_ALL/TZ/hash seed or a foreign rebrew on PATH
+    # change the generated SVGs. Same pins as Makefile/gate.sh.
+    env = {
+        **os.environ,
+        "LC_ALL": "C",
+        "TZ": "UTC",
+        "PYTHONHASHSEED": "0",
+        "SOURCE_DATE_EPOCH": "0",
+    }
+    return subprocess.check_output(args, text=True, env=env)
 
 
 def function_names(name: str, total: int) -> Counter[str]:

@@ -26,7 +26,7 @@ setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and
 	@unshare --user --map-root-user true >/dev/null 2>&1 || { echo "unshare backend unavailable: 'unshare --user --map-root-user true' failed; see docs/build.md#prerequisites, then re-run 'make setup'" >&2; exit 1; }
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
-	@$(UV) tool run --python 3.14 --from cmakelang==0.6.13 cmake-lint --version >/dev/null 2>&1 || { echo "cmake-lint cache warm-up failed (needs network once): re-run 'make setup' online; the hook runs uvx --offline and fails cold" >&2; exit 1; }
+	@$(UV) tool run --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version >/dev/null 2>&1 || { echo "cmake-lint cache warm-up failed (needs network once): re-run 'make setup' online; the hook runs uvx --offline and fails cold" >&2; exit 1; }
 	pre-commit install
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 

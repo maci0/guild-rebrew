@@ -218,7 +218,7 @@ if command -v uv >/dev/null 2>&1; then
         cmake_files="CMakeLists.txt $(find cmake stubs -name '*.cmake' ! -name 'rules-rebrew-msvc.cmake' ! -name 'toolchain-rebrew-msvc.cmake' | sort)"
         # shellcheck disable=SC2086 -- word-splitting is the point:
         # cmake_files is a space-separated path list built above.
-        if ! uvx --offline --python 3.14 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json $cmake_files > .scratch/gate-cmake-lint.log 2>&1; then
+        if ! uvx --offline --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json $cmake_files > .scratch/gate-cmake-lint.log 2>&1; then
             echo "REGRESSION: cmake-lint failed (see .scratch/gate-cmake-lint.log)"
             cat .scratch/gate-cmake-lint.log
             rc=1

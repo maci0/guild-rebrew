@@ -40,6 +40,43 @@ _rebrew_verify_sdk_file("references/dxsdk8/lib/dinput8.lib"
 _rebrew_verify_sdk_file("references/dxsdk8/lib/d3d8.lib"
   "90c3a046e41deef54eb8a68b01b527d1b2639dccee30135f1c7c72b835bc96a4" 2466)
 
+# GoldTL supplementary objects: clients.cmake links every .obj in supp/, so
+# a stray or missing member silently changes the image. Fail when the
+# directory is present but its member set differs from the documented 23
+# (docs/directx-inputs.md#supplementary-objects). Absent dir stays OK: the
+# XP archive check above already fails GoldTL configure when its input is
+# missing, and fresh clones without SDK inputs configure the server.
+if(IS_DIRECTORY "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp")
+  # CONFIGURE_DEPENDS is invalid in -P script mode; the include() path
+  # (normal configure) gets the re-glob, script mode gets the check only.
+  if(CMAKE_SCRIPT_MODE_FILE)
+    file(GLOB _rebrew_supp_actual
+      "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/*.obj")
+  else()
+    file(GLOB _rebrew_supp_actual CONFIGURE_DEPENDS
+      "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/*.obj")
+  endif()
+  list(SORT _rebrew_supp_actual)
+  set(_rebrew_supp_expected "")
+  foreach(_rebrew_supp_name IN ITEMS
+      jcomapi jdapimin jdapistd jdmarker jdmaster jdtrans
+      png pngerror pngget pngmem pngread pngrio pngrtran pngrutil
+      pngset pngtrans pngwio pngwrite pngwtran pngwutil
+      pchamd pchintel pchintel-2)
+    list(APPEND _rebrew_supp_expected
+      "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/${_rebrew_supp_name}.obj")
+  endforeach()
+  list(SORT _rebrew_supp_expected)
+  if(NOT _rebrew_supp_actual STREQUAL _rebrew_supp_expected)
+    message(FATAL_ERROR
+      "DX8 supplementary object set mismatch in references/dxsdk8/supp/ "
+      "(expected the 23 documented members, got ${_rebrew_supp_actual}). "
+      "Re-extract per docs/directx-inputs.md#supplementary-objects.")
+  endif()
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    ${_rebrew_supp_expected})
+endif()
+
 # VS.NET 2003 Platform SDK import libraries (server_de only when present).
 _rebrew_verify_sdk_file("references/vs2003-psdk/lib/kernel32.lib"
   "4c6f8667c02e990c496b1054429e01f3d7d1160323ac46b7771013ceaa4cb389" 191866)

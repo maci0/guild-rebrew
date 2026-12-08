@@ -68,7 +68,7 @@ staged files only (both clang tools on C/C++) -- the tree is not formatted whole
 `pre-commit run --all-files` fails on untouched files by design; run
 `make lint` for the whole-tree check. To run the same clang-format check
 locally before committing, use `make fmt-c-check` (C/C++ files changed vs
-HEAD only). Match `cmake-lint`'s Python 3.14
+HEAD only). Match `cmake-lint`'s Python 3.14.10
 pin -- it is documented in docs/build.md, not the project Python (3.15).
 
 ## Adding a script test
