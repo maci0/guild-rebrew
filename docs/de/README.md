@@ -13,7 +13,7 @@ translation units, never in copies.
 | `map-en-de.csv` | EN TL -> DE function pairs by exact body hash (no `method` column; binder treats it as `hash`) |
 | `map-en-de-aligned.csv` | pairs from link-order alignment between hash anchors (`method`: `gap`, `dup`) |
 | `map-en-de-native.csv` | pairs from normalized native bodies (with hash and earlier DE measurement) |
-| `map-en-de-sig.csv` | pairs from function signatures (ranked below alignment; see `pair_rank`) |
+| `map-en-de-sig.csv` | pairs from function signatures (ranked last; see `pair_rank`) |
 | `map-en-de-callee.csv`, `map-en-de-gapmnem.csv`, `map-en-de-global.csv`, `map-en-de-review.csv` | additional pair sources for `de_bind_twins.py` (see rank order below); generation rules in `decisions.md` D13 (the generator scripts named there are not in the tree) |
 | `map-en-de-measured.csv` | measured RELOC pairs for `de_bind_twins.py` |
 | `map-exclude.csv` | EN->DE pairs `de_bind_twins.py` leaves unbound, with reasons; the binder skips that exact pair (either side may pair elsewhere) |
