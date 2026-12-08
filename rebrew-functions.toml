@@ -815104,7 +815104,11 @@ updated_by = "test"
 ["GOLD.0x004de640"]
 size = 689
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:45+00:00"
+updated_at = "2026-12-08T21:56:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_ResolveDuelShot.c"
+name = "cut_ResolveDuelShot"
+symbol = "_cut_ResolveDuelShot"
+kind = "FUNCTION"
 
 ["GOLD.0x004de640".verification]
 source_hash = "0edb934c62bd426d73f2d2a83faab210f60969b32cb53f8ee6af0ed406d60c3c"
@@ -815156,6 +815160,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:56+00:00"
 
 ["GOLD.0x004de640".binding_history.replacement]
+
+[["GOLD.0x004de640".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004de640 pairs with GOLDTL 0x004dff50 cut_ResolveDuelShot: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T21:56:46.042708+00:00"
+counterpart_va = 0
+
+["GOLD.0x004de640".binding_history.previous]
+size = 689
+
+["GOLD.0x004de640".binding_history.previous.verification]
+source_hash = "0edb934c62bd426d73f2d2a83faab210f60969b32cb53f8ee6af0ed406d60c3c"
+reference_hash = "a0677149f432751e6c2dcbf69c99439432b94dd825d5fd09a6686be25565ed5a"
+reference_size = "704"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4de640"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "108fd46814b02114752b84b447929765ef9543f99b3138c516b83bad978cef43"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:56+00:00"
+
+["GOLD.0x004de640".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/cut_ResolveDuelShot.c"
+name = "cut_ResolveDuelShot"
+symbol = "_cut_ResolveDuelShot"
+kind = "FUNCTION"
 ["GOLD.0x00549680"]
 size = 697
 updated_by = "test"

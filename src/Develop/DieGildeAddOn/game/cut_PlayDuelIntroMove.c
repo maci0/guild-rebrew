@@ -18,7 +18,7 @@ int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 CH_ACTION_RECORD* ch_CreateQueuedAction(char*, void*, int, int, int);
-void cut_ResolveDuelShot(void);
+void cut_ResolveDuelShot(char* task);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int ch_QueuePlayAnimation(char*, const char*, int);
 

@@ -39248,3 +39248,11 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: both pairs come from the link-order neighbor map (.scratch/gold_neighbor_map.py: equal gap counts and sizes between anchors bound in both clients). The hst_HandleRndHandelsherr binding-history reason wrongly cites call-site alignment; the pairing was link order. Native rep stos sequence at Gold 0x004afa89..0x004afaa1.
 - Decided by: project goal (finish Gold coverage).
 - Verified: `rebrew test` on both targets, Gold relink exit 0, full `rebrew lint --warnings-as-errors --all-targets` 0/0 after document-assembly.
+
+## 2026-12-09: bind Gold cut_ResolveDuelShot
+
+- Change: aligned the cut_PlayDuelIntroMove.c local prototype of cut_ResolveDuelShot to `(char* task)` and bound GOLD 0x004de640 to it (TL 0x004dff50).
+- Evidence: link-order neighbor map (equal gap count and sizes, 689 bytes in both). The caller only takes the function's address, and .scratch/cmp_caller.sh reported SAME on GoldTL, GoldDE and Gold.
+- Result: Gold SIZE_MISMATCH 254/689. The diff shows a branch body in Gold shorter than the GoldTL one (jp rel8 in Gold vs rel32 in the candidate), so the Gold source diverges there; not yet reconstructed.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

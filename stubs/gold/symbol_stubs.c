@@ -2606,6 +2606,8 @@ char str_CreateObjectAtDummy[20] = {0};
 char str_CreateObjectGroupAtDummy[25] = {0};
 char str_CreateParticle[15] = {0};
 char str_CreateRain[11] = {0};
+char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN[42] = {0};
+char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER[42] = {0};
 char str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00[36] = {0};
 char str_DUELL_INTRO_NEU_0_d[21] = {0};
 char str_D_develop_Units_d3_d3_d3d_c[1] = {0};
@@ -2751,6 +2753,7 @@ int str_SCENARIO = 0;
 char str_SEANCE_FORMEL_PART_i_0_i[1] = {0};
 char str_SPIONAGE[1] = {0};
 char str_STADTAUSWAHL_s_INFO_0[24] = {0};
+char str_Schuss[7] = {0};
 char str_SelectAllTextureSets[21] = {0};
 char str_Sensenmann[11] = {0};
 char str_SetAmbiente[12] = {0};
@@ -2964,6 +2967,8 @@ char str_i_s[1] = {0};
 char str_ia_s_N[1] = {0};
 char str_io_Text_Missing_Random_Text_e_g_r1[46] = {0};
 int str_kampf_schiessen_pistole = 0;
+char str_kampf_stich_ausweichen[23] = {0};
+char str_kampf_taumeln[14] = {0};
 char str_katze_KATZE[1] = {0};
 char str_kuh_KUH[1] = {0};
 char str_line_comment[3] = {0};
@@ -3959,10 +3964,6 @@ int __cdecl cut_PlayEventScript(const char * name)
 }
 
 void __cdecl cut_RefreshCombatContextCharacters(void)
-{
-}
-
-void __cdecl cut_ResolveDuelShot(void)
 {
 }
 
