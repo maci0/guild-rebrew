@@ -14,11 +14,15 @@ from pathlib import Path
 
 import pytest
 
-# scripts/type_records.py hardcodes /usr/bin/clang; skip cleanly elsewhere
-# instead of failing every test with FileNotFoundError on other hosts.
-pytestmark = pytest.mark.skipif(
+# scripts/type_records.py hardcodes /usr/bin/clang for its AST parse and
+# raises FileNotFoundError without it, so a clang-less host cannot drive the
+# real CLI at all. Tests that never reach the parser (config validation)
+# still run; the _clang_check helper skips its syntax check where clang is
+# absent. The file-wide skip this replaces also skipped those runnable
+# tests on every clang-less host.
+requires_clang = pytest.mark.skipif(
     not Path("/usr/bin/clang").is_file(),
-    reason="type_records tests require /usr/bin/clang (hardcoded in scripts/type_records.py)",
+    reason="type_records CLI requires /usr/bin/clang (hardcoded in scripts/type_records.py)",
 )
 
 CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
@@ -31,6 +35,7 @@ def _run_tool(args: list[str]) -> subprocess.CompletedProcess[str]:
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
 
 
@@ -94,8 +99,8 @@ def _make_mini_project(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def _clang_check(root: Path, c_file: Path) -> None:
-    if CLANG_BIN is None:
-        pytest.skip("clang not on PATH; syntax check unavailable")
+    if not Path(CLANG_BIN).is_file():
+        pytest.skip("clang not available; syntax check unavailable")
     res = subprocess.run(
         [
             CLANG_BIN,
@@ -112,10 +117,12 @@ def _clang_check(root: Path, c_file: Path) -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert res.returncode == 0, f"clang failed on {c_file}:\n{res.stderr}"
 
 
+@requires_clang
 def test_stack_prefix_view_keeps_storage_and_byte_uses(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     with cfg.open("a") as stream:
@@ -154,6 +161,7 @@ def test_stack_prefix_view_keeps_storage_and_byte_uses(tmp_path: Path) -> None:
     assert source.read_text() == rewritten
 
 
+@requires_clang
 def test_local_view_of_an_untyped_field_survives_propagation(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     cfg.write_text(
@@ -172,6 +180,7 @@ def test_local_view_of_an_untyped_field_survives_propagation(tmp_path: Path) -> 
     _clang_check(root, source)
 
 
+@requires_clang
 def test_reviewed_local_seed_does_not_type_polymorphic_allocator(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     text = cfg.read_text().replace(
@@ -199,6 +208,7 @@ def test_reviewed_local_seed_does_not_type_polymorphic_allocator(tmp_path: Path)
     _clang_check(root, source)
 
 
+@requires_clang
 def test_consumer_contract_seeds_raw_parameter(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     with cfg.open("a") as stream:
@@ -218,6 +228,7 @@ def test_consumer_contract_seeds_raw_parameter(tmp_path: Path) -> None:
     _clang_check(root, source)
 
 
+@requires_clang
 def test_stack_storage_preserves_size_and_byte_calls(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     with cfg.open("a") as stream:
@@ -254,6 +265,7 @@ def test_stack_storage_preserves_size_and_byte_calls(tmp_path: Path) -> None:
     assert source.read_text() == rewritten
 
 
+@requires_clang
 def test_per_access_stack_view_does_not_add_a_local(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     with cfg.open("a") as stream:
@@ -276,6 +288,7 @@ def test_per_access_stack_view_does_not_add_a_local(tmp_path: Path) -> None:
     _clang_check(root, source)
 
 
+@requires_clang
 def test_access_view_keeps_mutating_pointer_and_header_contract(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     cfg.write_text(
@@ -298,6 +311,7 @@ def test_access_view_keeps_mutating_pointer_and_header_contract(tmp_path: Path) 
     _clang_check(root, source)
 
 
+@requires_clang
 def test_access_view_preserves_existing_typed_contract(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     text = cfg.read_text().replace("[records.ent]\n", "[records.ent]\naccess_views = true\n")
@@ -316,6 +330,7 @@ def test_access_view_preserves_existing_typed_contract(tmp_path: Path) -> None:
     _clang_check(root, source)
 
 
+@requires_clang
 def test_reviewed_macro_accesses_include_nested_arguments(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     text = cfg.read_text().replace(
@@ -341,6 +356,7 @@ def test_reviewed_macro_accesses_include_nested_arguments(tmp_path: Path) -> Non
     _clang_check(root, source)
 
 
+@requires_clang
 def test_reviewed_offset_accessor_macro(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     text = cfg.read_text().replace(
@@ -360,6 +376,7 @@ def test_reviewed_offset_accessor_macro(tmp_path: Path) -> None:
     _clang_check(root, source)
 
 
+@requires_clang
 def test_cli_wraps_long_expressions_and_preserves_literals_and_macros(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     source = root / "src/Develop/game/long.c"
@@ -389,6 +406,7 @@ def test_cli_wraps_long_expressions_and_preserves_literals_and_macros(tmp_path: 
     assert source.read_text() == rewritten
 
 
+@requires_clang
 def test_gate_keeps_independent_view_after_another_record_fails(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     text = cfg.read_text().replace("[records.ent]\n", "[records.ent]\naccess_views = true\n")
@@ -432,6 +450,7 @@ def test_gate_keeps_independent_view_after_another_record_fails(tmp_path: Path) 
     assert source.read_text() == rewritten
 
 
+@requires_clang
 def test_existing_anonymous_typedef_layout(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     cfg.write_text(
@@ -459,6 +478,7 @@ def test_existing_anonymous_typedef_layout(tmp_path: Path) -> None:
     _clang_check(root, source)
 
 
+@requires_clang
 def test_dry_run_writes_nothing_and_apply_is_idempotent(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     src = root / "src/Develop/game/sample.c"
@@ -532,6 +552,7 @@ def test_dry_run_writes_nothing_and_apply_is_idempotent(tmp_path: Path) -> None:
     assert src.read_text(encoding="utf-8") == rewritten_v1
 
 
+@requires_clang
 def test_field_propagation_and_incompatible_variable_skipped(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     src = root / "src/Develop/game/prop.c"
@@ -583,6 +604,7 @@ def test_field_propagation_and_incompatible_variable_skipped(tmp_path: Path) -> 
     _clang_check(root, src)
 
 
+@requires_clang
 def test_poly_callee_not_propagated_and_header_proto_respected(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     # Declare `hdr_fn` in a header -> parameter must not be rewritten
@@ -631,6 +653,7 @@ def test_poly_callee_not_propagated_and_header_proto_respected(tmp_path: Path) -
     _clang_check(root, src)
 
 
+@requires_clang
 def test_include_inserted_before_leading_address_anchor(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     src = root / "src/Develop/game/anchored.c"
@@ -655,6 +678,7 @@ def test_include_inserted_before_leading_address_anchor(tmp_path: Path) -> None:
     _clang_check(root, src)
 
 
+@requires_clang
 def test_parenthesized_cast_rhs_preserves_parens(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     src = root / "src/Develop/game/paren_rhs.c"
@@ -677,6 +701,7 @@ def test_parenthesized_cast_rhs_preserves_parens(tmp_path: Path) -> None:
     _clang_check(root, src)
 
 
+@requires_clang
 def test_provenance_protected_definition_untouched(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     (root / "rebrew-functions.toml").write_text(
@@ -720,6 +745,7 @@ def test_provenance_protected_definition_untouched(tmp_path: Path) -> None:
     _clang_check(root, src)
 
 
+@requires_clang
 def test_weighted_interval_overlap_preserves_dominant_fields(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     src = root / "src/Develop/game/weighted_overlap.c"
@@ -755,6 +781,7 @@ def test_weighted_interval_overlap_preserves_dominant_fields(tmp_path: Path) -> 
     _clang_check(root, src)
 
 
+@requires_clang
 def test_producer_prototype_not_upgraded_when_defined_in_same_file(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     src = root / "src/Develop/game/same_tu_producer.c"
@@ -788,6 +815,7 @@ def test_producer_prototype_not_upgraded_when_defined_in_same_file(tmp_path: Pat
     _clang_check(root, src)
 
 
+@requires_clang
 def test_existing_header_cast_arrow_and_target_scoping(tmp_path: Path) -> None:
     root = tmp_path
     (root / "rebrew-project.toml").write_text('[project]\nname = "mini"\n', encoding="utf-8")
@@ -862,6 +890,7 @@ def test_existing_header_cast_arrow_and_target_scoping(tmp_path: Path) -> None:
     _clang_check(root, src)
 
 
+@requires_clang
 def test_kr_forward_decl_unmapped_fallback_and_gold_bound_file(tmp_path: Path) -> None:
     """Verify K&R empty-paren forward decls, unmapped local-struct fallback, and GOLD-only bound files."""
     root = tmp_path / "proj"
@@ -914,7 +943,7 @@ def test_kr_forward_decl_unmapped_fallback_and_gold_bound_file(tmp_path: Path) -
     assert "obj->f_4" in rewritten
     assert "obj->f_8" in rewritten
     # Compile-check under -DREBREW_GOLD
-    if CLANG_BIN is not None:
+    if Path(CLANG_BIN).is_file():
         chk = subprocess.run(
             [
                 CLANG_BIN,
@@ -928,6 +957,7 @@ def test_kr_forward_decl_unmapped_fallback_and_gold_bound_file(tmp_path: Path) -
             capture_output=True,
             text=True,
             check=False,
+            timeout=60,
         )
         assert chk.returncode == 0, chk.stderr
 

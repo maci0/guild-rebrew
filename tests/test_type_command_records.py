@@ -56,7 +56,9 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
     ]
 
     def run(extra: list[str]) -> str:
-        result = subprocess.run(args + extra, text=True, capture_output=True, check=False)
+        result = subprocess.run(
+            args + extra, text=True, capture_output=True, check=False, timeout=60
+        )
         assert result.returncode == 0, result.stdout + result.stderr
         return result.stdout
 

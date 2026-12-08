@@ -27,6 +27,7 @@ def _adapter_run(index: int, path: Path, *args: str) -> subprocess.CompletedProc
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
 
 
@@ -157,6 +158,7 @@ def test_toolchain_pins_are_scoped_to_the_generated_server(
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert result.returncode == (0 if wrong_server_pin is None else 1), result.stdout
 
@@ -176,6 +178,7 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert result.returncode == 1, result.stdout + result.stderr
     assert "no per-file toolchain pins" not in result.stdout
@@ -199,6 +202,7 @@ def test_pin_check_rejects_unreadable_codegen(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert result.returncode == 1, result.stdout + result.stderr
     assert "cannot determine server code generator" in result.stdout
@@ -324,6 +328,14 @@ esac""",
     monkeypatch.setenv("PATH", str(commands) + os.pathsep + os.environ["PATH"])
     monkeypatch.setenv("FAIL_STAGE", failure or "")
     monkeypatch.setenv("BASELINE", "316")
+    # Pin the entry point to the fakes: gate.sh prefers `uv run ... rebrew`
+    # when uv is on PATH and pyproject.toml exists, else .venv/bin/rebrew,
+    # else PATH. Which branch runs must not depend on the host layout (a
+    # missing .venv or a REBREW_BIN leaked from the caller silently swaps
+    # the fake dispatch for a real rebrew); REBREW_BIN is gate.sh's own
+    # documented test override.
+    monkeypatch.setenv("REBREW_BIN", str(commands / "rebrew"))
+    monkeypatch.setenv("REBREW_EXECUTABLE", str(commands / "rebrew"))
     result = subprocess.run(
         ["bash", str(scripts / "gate.sh")],
         cwd=tmp_path,
@@ -362,6 +374,8 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
         command.chmod(0o755)
     monkeypatch_env = os.environ.copy()
     monkeypatch_env["PATH"] = str(commands) + os.pathsep + monkeypatch_env["PATH"]
+    monkeypatch_env["REBREW_BIN"] = str(commands / "rebrew")
+    monkeypatch_env["REBREW_EXECUTABLE"] = str(commands / "rebrew")
     result = subprocess.run(
         ["bash", str(scripts / "gate.sh")],
         cwd=tmp_path,

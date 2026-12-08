@@ -15,16 +15,19 @@ from pathlib import Path
 
 import pytest
 
-# type_messages delegates to type_records, which hardcodes /usr/bin/clang.
-pytestmark = pytest.mark.skipif(
+# type_messages delegates to type_records, which hardcodes /usr/bin/clang
+# and raises FileNotFoundError without it; the single CLI test below drives
+# that parser end to end, so it skips where /usr/bin/clang is absent.
+requires_clang = pytest.mark.skipif(
     not Path("/usr/bin/clang").is_file(),
     reason="type_messages tests require /usr/bin/clang (hardcoded in scripts/type_records.py)",
 )
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_messages.py"
-CLANG_BIN = shutil.which("clang")
+CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 
 
+@requires_clang
 def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
     (tmp_path / "rebrew-project.toml").write_text('[project]\nname = "test"\n')
     source = tmp_path / "src/messages.c"
@@ -58,11 +61,13 @@ def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
     original += word_buffer
     source.write_text(original)
     args = [sys.executable, str(SCRIPT), "--jobs", "1", str(source)]
-    result = subprocess.run(args, capture_output=True, text=True, check=False)
+    result = subprocess.run(args, capture_output=True, text=True, check=False, timeout=60)
     assert result.returncode == 0, result.stdout + result.stderr
     assert source.read_text() == original
     assert not list((tmp_path / "src").rglob("*.h"))
-    result = subprocess.run([*args, "--apply"], capture_output=True, text=True, check=False)
+    result = subprocess.run(
+        [*args, "--apply"], capture_output=True, text=True, check=False, timeout=60
+    )
     assert result.returncode == 0, result.stdout + result.stderr
     rewritten = source.read_text()
     for index in range(12):
@@ -79,7 +84,7 @@ def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
     header_text = "\n".join(h.read_text() for h in sorted(headers))
     for index in range(12):
         assert f"f_{0x58 + index * 4:x};" in header_text
-    if CLANG_BIN is not None:
+    if Path(CLANG_BIN).is_file():
         checked = subprocess.run(
             [
                 CLANG_BIN,
@@ -93,9 +98,12 @@ def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
             capture_output=True,
             text=True,
             check=False,
+            timeout=60,
         )
         assert checked.returncode == 0, checked.stderr
-    result = subprocess.run([*args, "--apply"], capture_output=True, text=True, check=False)
+    result = subprocess.run(
+        [*args, "--apply"], capture_output=True, text=True, check=False, timeout=60
+    )
     assert result.returncode == 0, result.stdout + result.stderr
     assert source.read_text() == rewritten
     assert all(path.read_bytes() == content for path, content in headers.items())

@@ -102,7 +102,12 @@ def test_cli_removes_only_inactive_anchor_and_dry_run_writes_nothing(tmp_path: P
 
     script = str(ROOT / "scripts/de_dedupe_anchors.py")
     dry = subprocess.run(
-        [sys.executable, script], cwd=tmp_path, capture_output=True, text=True, check=False
+        [sys.executable, script],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
     )
     assert dry.returncode == 0, dry.stderr
     assert "remove 1 inactive anchors in 1 files" in dry.stdout
@@ -114,6 +119,7 @@ def test_cli_removes_only_inactive_anchor_and_dry_run_writes_nothing(tmp_path: P
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert applied.returncode == 0, applied.stderr
     assert target.read_text(encoding="latin-1") == (
@@ -131,6 +137,7 @@ def test_cli_removes_only_inactive_anchor_and_dry_run_writes_nothing(tmp_path: P
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert again.returncode == 0, again.stderr
     assert "remove 0 inactive anchors" in again.stdout
@@ -155,6 +162,7 @@ def test_cli_leaves_ambiguous_duplicate_anchors_alone(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert result.returncode == 0, result.stderr
     assert "left alone:" in result.stdout

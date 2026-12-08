@@ -18,6 +18,7 @@ def _run_tool(args: list[str], cwd: Path | None = None) -> subprocess.CompletedP
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
 
 

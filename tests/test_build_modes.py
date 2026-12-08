@@ -156,18 +156,34 @@ def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:
     fake_sc = tmp_path / "shellcheck"
     fake_sc.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     fake_sc.chmod(0o755)
+    # Fake `uv` too: a real ruff/black/mypy/c89 failure in an earlier `make lint`
+    # stage also exits nonzero and stops the recipe before the cmake-lint line,
+    # so the old real-uv run failed on any unrelated lint drift while proving
+    # nothing about the dispatch. A passing fake uv means the only failure
+    # left is the pre-commit exit 7, surfacing as `Error 7` at the lint target.
+    # The fake must fail loudly on any unexpected argv: test_gate's fake uv
+    # exits 99 on unknown shapes, and silently exit 0 would let a new recipe
+    # stage pass this test without ever running.
+    fake_uv = tmp_path / "uv"
+    fake_uv.write_text(
+        "#!/bin/sh\n"
+        'if test "$1 $2 $3 $4" = "run --no-sync --frozen --extra"; then exit 0; fi\n'
+        'if test "$1 $2 $3 $4" = "run --no-sync --frozen python"; then exit 0; fi\n'
+        'echo "fake uv: unexpected argv: $*" >&2\nexit 99\n',
+        encoding="utf-8",
+    )
+    fake_uv.chmod(0o755)
     env = dict(os.environ)
     env["PATH"] = f"{tmp_path}{os.pathsep}{env['PATH']}"
+    env["UV"] = str(fake_uv)
     result = subprocess.run(
         ["make", "lint"], cwd=ROOT, capture_output=True, text=True, env=env, check=False
     )
     assert result.returncode != 0, result.stdout + result.stderr
-    # Reach the cmake-lint line: a failure in an earlier `make lint` stage
-    # (ruff/black/mypy/c89) also exits nonzero and would pass vacuously
-    # without proving the dispatch propagates the cmake-lint failure. The
-    # recipe echoes nothing itself, so attribution is the fake's exit 7
-    # surfacing as `make: *** [Makefile:31: lint] Error 7`.
+    # Attribution: with every earlier stage faked to pass, `Error 7` can only
+    # come from the pre-commit dispatch on the cmake-lint line.
     assert "skipping cmake-lint" not in result.stdout + result.stderr
+    assert "fake uv: unexpected argv" not in result.stdout + result.stderr
     assert "Error 7" in result.stdout + result.stderr
 
 
