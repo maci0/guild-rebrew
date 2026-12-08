@@ -285,14 +285,14 @@ def load_targets(root: Path, cfg: ToolConfig) -> tuple[TargetSpec, ...]:
         if not isinstance(tcfg, dict):
             continue
         mod = str(tcfg.get("module", name))
-        defs: dict[str, int] = {d: 1 for d in cfg.standard_defines}
+        defs: dict[str, int] = dict.fromkeys(cfg.standard_defines, 1)
         defs["_MSC_VER"] = 1200
         defs["_WIN32_WINNT"] = 0x0400
         for d in tcfg.get("defines", []):
             defs[str(d)] = 1
         specs.append(TargetSpec(module=mod, defines=defs))
     if not specs:
-        defs = {d: 1 for d in cfg.standard_defines}
+        defs = dict.fromkeys(cfg.standard_defines, 1)
         specs.append(TargetSpec(module="DEFAULT", defines=defs))
     return tuple(specs)
 

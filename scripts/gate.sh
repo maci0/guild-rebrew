@@ -136,6 +136,13 @@ if command -v uv >/dev/null 2>&1; then
         echo "REGRESSION: c89 hygiene check failed"
         rc=1
     fi
+    # Gate-read configs that no tool hook selects (the gate-configs pre-commit
+    # hook's set): a broken .clang-format/.clang-tidy/pyproject/Makefile or
+    # TOML store must fail the gate too, not only the commit hook.
+    if ! uv run --no-sync --frozen python scripts/check_gate_configs.py; then
+        echo "REGRESSION: gate configs parse check failed"
+        rc=1
+    fi
 else
     echo "REGRESSION: uv not found -- python analysis cannot run"
     rc=1

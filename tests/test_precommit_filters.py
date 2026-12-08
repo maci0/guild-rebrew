@@ -145,3 +145,13 @@ def test_every_non_docs_candidate_selects_a_hook() -> None:
 def test_gate_names_shellcheck_skip_when_absent() -> None:
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert 'step_skip "shellcheck"' in gate
+
+
+def test_gate_runs_gate_configs_parse() -> None:
+    # make lint and the gate-configs hook already run this parse; the gate
+    # is the blocking acceptance check, so it must run it too -- a broken
+    # .clang-format/.clang-tidy/Makefile/TOML store otherwise merges on a
+    # hook-less path while the gate stays green.
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert "scripts/check_gate_configs.py" in gate
+    assert "gate configs parse check failed" in gate

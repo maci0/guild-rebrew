@@ -201,7 +201,7 @@ def tokenize_c(src: str) -> list[Token]:
     return tokens
 
 
-def extract_token_paste_Affixes(tokens: list[Token]) -> tuple[set[str], set[str]]:
+def extract_token_paste_affixes(tokens: list[Token]) -> tuple[set[str], set[str]]:
     """Collect identifier prefixes/suffixes adjacent to ``##`` in ``#define`` directives."""
     prefixes: set[str] = set()
     suffixes: set[str] = set()
@@ -518,7 +518,7 @@ def process_source(src: str, path_str: str) -> tuple[str, FileResult]:
             changed=False,
         )
 
-    prefixes, suffixes = extract_token_paste_Affixes(tokens)
+    prefixes, suffixes = extract_token_paste_affixes(tokens)
     uses = _compute_identifier_uses(tokens, decls)
 
     removals: list[Removal] = []

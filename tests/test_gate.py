@@ -310,7 +310,8 @@ esac""",
         "shellcheck": "exit 0",
         # Gate resolves pinned rebrew via `uv run --no-sync --frozen rebrew` and dev tools
         # via `uv run --no-sync --frozen --extra dev <tool>`; forward both to fakes. The
-        # `uv run --no-sync --frozen python <script> args` form (c89 hygiene) exits 0.
+        # `uv run --no-sync --frozen python <script> args` form (c89 hygiene,
+        # gate configs) exits 0.
         "uv": 'if test "$1 $2 $3 $4" = "run --no-sync --frozen rebrew"; then shift 4; exec rebrew "$@"; fi\n'
         'if test "$1 $2 $3 $4" = "run --no-sync --frozen python"; then exit 0; fi\n'
         'test "$1 $2 $3 $4 $5" = "run --no-sync --frozen --extra dev" || exit 99\n'
