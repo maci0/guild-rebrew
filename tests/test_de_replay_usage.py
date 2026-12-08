@@ -170,6 +170,20 @@ def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:
         "{\n    (void)module;\n}\n"
     )
     err.write_text(err_body, encoding="latin-1")
+    # Second fixup pass (d2_SetElementValue.c limit): client-branch
+    # 0x400 becomes d2_ELEMENT_CAPACITY, GOLD-branch 0x300 untouched.
+    # Docstring promises both; an inverted regex (0x300, or any branch)
+    # rewrote the wrong limit silently here because this fixture had
+    # no d2_SetElementValue.c at all.
+    limit_file = tmp_path / "src/Develop/Units/d2.v1/d2_SetElementValue.c"
+    limit_file.parent.mkdir(parents=True)
+    limit_file.write_text(
+        '#include "d2_gui.h"\n'
+        "#if REBREW_GOLD\n#define d2_GUI_ID_LIMIT 0x300\n"
+        "#else\n#define d2_GUI_POOL 1\n#define d2_GUI_ID_LIMIT 0x400\n#endif\n"
+        "int pool_limit = d2_ELEMENT_CAPACITY;\n",
+        encoding="latin-1",
+    )
     # git grep only sees tracked files; stage the fixture so the script's
     # include pass finds needs.c (an untracked file is silently skipped).
     subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True, timeout=60)
@@ -205,6 +219,11 @@ def test_replay_fixups_adds_include_and_guard(tmp_path: Path) -> None:
     assert again.returncode == 0, again.stdout + again.stderr
     assert err.read_text(encoding="latin-1") == guarded
     assert needs.read_text(encoding="latin-1").count("d2_capacity.h") == 1
+    limited = limit_file.read_text(encoding="latin-1")
+    assert "#define d2_GUI_ID_LIMIT 0x300\n" in limited, limited
+    assert "#define d2_GUI_ID_LIMIT d2_ELEMENT_CAPACITY\n" in limited, limited
+    assert "#define d2_GUI_ID_LIMIT 0x400" not in limited, limited
+    assert limited.count("d2_capacity.h") == 1, limited
 
 
 def test_replay_rows_orphan_row_excluded_from_count(tmp_path: Path) -> None:
@@ -260,8 +279,14 @@ def test_replay_rows_orphan_row_excluded_from_count(tmp_path: Path) -> None:
 def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
     # Already-anchored row: script checks anchor string in text before
     # add_address_anchor; a format change to 0x{:x} makes the guard miss
-    # and --apply double-anchors. Pin dry-run counts; --apply only
-    # asserted when it reaches writers (needs live GOLDDE config).
+    # and --apply double-anchors. --apply writes the file text first, then
+    # records rows through the locked metadata writer, which rejects the
+    # fixture's absolute new_file ("must be relative to the project").
+    # That rejection is the pinned outcome: the file must stay
+    # byte-identical (no double anchor) and stderr must name the cause,
+    # not a Traceback-free pass via `if rc == 0`. Bug let through by the
+    # conditional guard: --apply crashing for any reason (or silently
+    # double-anchoring before crashing) passed this test green.
     source = tmp_path / "src/game.c"
     source.parent.mkdir()
     anchored = "/* ADDRESS: GOLDDE 0x00401000 */\nint __cdecl foo(void) { return 1; }\n"
@@ -297,9 +322,22 @@ def test_replay_rows_already_anchored_is_idempotent(tmp_path: Path) -> None:
         check=False,
         timeout=60,
     )
-    if applied.returncode == 0:
-        assert source.read_text(encoding="latin-1") == anchored
-        assert source.read_text(encoding="latin-1").count("ADDRESS: GOLDDE 0x00401000") == 1
+    # Anchor pass runs before the metadata writers, so its stdout line
+    # and the untouched file are the idempotency evidence even though
+    # the writer half cannot complete on this fixture (no project
+    # config above tmp_path -> exit 2; under a basetemp inside the
+    # project tree the absolute new_file is rejected instead -> the
+    # "must be relative" ValueError). Pin one of those causes, never
+    # rc==0: a silent success would mean the fixture mutated metadata.
+    assert applied.returncode != 0, applied.stdout + applied.stderr
+    assert (
+        "Could not find rebrew-project.toml" in applied.stderr
+        or "must be relative to the project" in applied.stderr
+    ), applied.stderr
+    assert "written" not in applied.stdout, applied.stdout
+    assert "anchors in 0 files; rows 1; definition not found 0" in applied.stdout, applied.stdout
+    assert source.read_text(encoding="latin-1") == anchored
+    assert source.read_text(encoding="latin-1").count("ADDRESS: GOLDDE 0x00401000") == 1
 
 
 def test_replay_rows_missing_list_capped_at_ten(tmp_path: Path) -> None:

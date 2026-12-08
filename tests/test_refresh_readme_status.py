@@ -34,6 +34,29 @@ def test_variable_placeholder_regex_matches_generated_names_only() -> None:
         assert readme.VARIABLE_PLACEHOLDER.fullmatch(name), name
     for name in ("my_var", "g_EntityTable", "param", "local_x", "x1", "aVar"):
         assert not readme.VARIABLE_PLACEHOLDER.fullmatch(name), name
+    # Boundary spellings the positives above cannot distinguish:
+    # `local_[0-9a-fA-F]+` accepts a-f tails but not g-z; `param_?\d+`,
+    # `[av]\d+`, and `[a-z]{1,3}Var\d+` are digit-terminated, so a
+    # trailing letter must miss, as must empty suffixes (DAT_, unaff_)
+    # and lowercase dat_/ptr_dat_. Bug let through: widening local_ to
+    # \w+ or a search-prefixed name classified my_local_1 as a
+    # placeholder and inflated the published placeholder bar.
+    for name in ("local_deadbeef", "aVar1", "param1"):
+        assert readme.VARIABLE_PLACEHOLDER.fullmatch(name), name
+    for name in (
+        "param1x",
+        "v7x",
+        "local_1ag",
+        "av12",
+        "local_1g",
+        "DAT_",
+        "unaff_",
+        "param_",
+        "dat_00401000",
+        "my_local_1",
+        "xparam_1",
+    ):
+        assert not readme.VARIABLE_PLACEHOLDER.fullmatch(name), name
 
 
 def test_naming_svg_escapes_text_and_tolerates_all_zero_row() -> None:

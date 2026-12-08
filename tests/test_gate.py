@@ -386,11 +386,29 @@ esac""",
     # without rc=1 it still exits 0. Bug let through: removing rc=1 after
     # the cmake-lint failure (or || true on the uvx line) leaves every
     # sibling case green while a broken CMake file merges through gate.
+    # Attribution per failure stage: rc==1 in every parametrized case
+    # also passed if an earlier, unrelated stage failed first (e.g.
+    # the wine fake exits 1, but a dropped build step would fail the
+    # case on "cmake --build failed" while wine never ran). Each stage
+    # must name its own REGRESSION and not a sibling's.
+    _stage_markers = {
+        "build": "REGRESSION: cmake --build" + " failed",
+        "lint": "REGRESSION: lint errors or warnings",
+        "pythonlint": "REGRESSION: ruff failed",
+        "cmakelint": "REGRESSION: cmake-lint failed",
+        "verify-command": "REGRESSION: upstream verification failed",
+        "verify-report": "REGRESSION: verification report does not meet project criteria",
+        "pin-input": "REGRESSION: missing or unreadable pin input",
+        "wine": "REGRESSION: wine load check failed",
+        "geometry": "OBJECTIVE NOT MET: expected .text VirtualSize 0x22846 and 100 imports",
+        "python-analysis": "REGRESSION: ruff failed",
+    }
+    if failure is not None:
+        assert _stage_markers[failure] in result.stdout, (failure, result.stdout)
     if failure == "cmakelint":
-        assert "REGRESSION: cmake-lint failed" in result.stdout, result.stdout
         assert "REGRESSION: ruff failed" not in result.stdout, result.stdout
-    elif failure == "pythonlint":
-        assert "REGRESSION: ruff failed" in result.stdout, result.stdout
+    if failure == "pythonlint":
+        assert "REGRESSION: cmake-lint failed" not in result.stdout, result.stdout
 
 
 def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
