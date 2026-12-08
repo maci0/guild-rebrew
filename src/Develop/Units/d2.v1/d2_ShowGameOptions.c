@@ -2,6 +2,10 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#if defined(REBREW_GOLD)
+extern char io_LastKeyScancode;
+extern char gm_InWorldHud;
+#endif
 int d2_LoadForm(int, int, char *);
 void d2_CenterForm(int, int);
 int d2_SetForm(int, int);
@@ -28,6 +32,7 @@ extern char str_menu_options_game[18];
 #define ADDR_14AC4F8 0x14ac4f8
 #endif
 /* ADDRESS: GOLDTL 0x005e3520 */
+/* ADDRESS: GOLD 0x005d6aa0 */
 /* ADDRESS: GOLDDE 0x005c4a70 */
 void d2_ShowGameOptions(void)
 {

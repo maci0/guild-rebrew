@@ -2,6 +2,9 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short * lpObjekteINST;
+#endif
 
 extern char* lpObjektePROT;
 
@@ -17,6 +20,7 @@ unsigned int vfs_fwrite(void* buf, int size, int count, unsigned int handle);
 #define ADDR_7F4E24 0x7f4e24
 #endif
 /* ADDRESS: GOLDTL 0x0051ffc0 */
+/* ADDRESS: GOLD 0x0051b020 */
 /* ADDRESS: GOLDDE 0x00509290 */
 int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 {

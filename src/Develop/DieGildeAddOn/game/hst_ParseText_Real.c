@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -6,6 +7,7 @@
 void io_FormatTextBuffer(int, int, ...);
 
 /* ADDRESS: GOLDTL 0x004b2e20 */
+/* ADDRESS: GOLD 0x004b2ce0 */
 /* ADDRESS: GOLDDE 0x004a1140 */
 void hst_ParseText_Real(int out, int src)
 {

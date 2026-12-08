@@ -58,12 +58,19 @@ int ai_ProductionGoodsPlans = 0;
 int ai_ResourceCount = 0;
 int ai_ResourceRequestCount = 0;
 char ai_ResourceRequests[1] = {0};
+int ai_RunAblassKaufen = 0;
 int ai_RunBeatUp = 0;
+int ai_RunBildung = 0;
 int ai_RunBildungBeruf = 0;
 int ai_RunBlutrache = 0;
+int ai_RunBuergermeisterRathaus = 0;
+int ai_RunBuyObject = 0;
 int ai_RunEhrerbietung = 0;
 int ai_RunRepairBuilding = 0;
+int ai_RunStudium = 0;
+int ai_RunUseObjectAps = 0;
 int ai_RunUseSeance = 0;
+int ai_RunUseTrank = 0;
 int ai_RunVerfluchen = 0;
 int ai_ScoreBuergermeister = 0;
 int ai_ScoreDrohen = 0;
@@ -75,10 +82,28 @@ const char ai_SlotSearchStepTable[1] = {0};
 const int ai_SmallCellSearchSteps[1] = {0};
 const int ai_SmallPrimeSteps[1] = {0};
 int ai_StartAmtsbewerbung = 0;
+int ai_StartApsSparen = 0;
+int ai_StartBetriebUpgraden = 0;
+int ai_StartBildung = 0;
+int ai_StartBildungBeruf = 0;
+int ai_StartBuergermeister = 0;
+int ai_StartBuergermeisterRathaus = 0;
+int ai_StartBuyObjekt = 0;
 int ai_StartCannonTower = 0;
+int ai_StartEducationObject = 0;
+int ai_StartErpressen = 0;
+int ai_StartPamphlete = 0;
+int ai_StartRaumKaufen = 0;
+int ai_StartSabotieren = 0;
 int ai_StartSpionage = 0;
+int ai_StartStammtisch = 0;
+int ai_StartStudium = 0;
+int ai_StartUseAmt = 0;
+int ai_StartUseObjectAps = 0;
 int ai_StartUsePrivs = 0;
 int ai_StartUseSeance = 0;
+int ai_StartWohnsitzUpgraden = 0;
+int ai_StartZunftPreismanipulation = 0;
 int ai_SupplyCandidates = 0;
 int ai_TickEnabled = 0;
 int ai_TrackedGoodPlanCount = 0;
@@ -2291,10 +2316,13 @@ int io_OptCameraSpeed = 0;
 int io_OptGameSpeed = 0;
 char io_OptHelpEvents = 0;
 unsigned char io_OptHints = 0;
+int io_OptInvertMouse = 0;
 int io_OptMouseSpeed = 0;
 char io_OptNightWatchman[1] = {0};
+unsigned char io_OptPanelHelp = 0;
 char io_OptPanelMode = 0;
 int io_OptScrollSpeed = 0;
+char io_OptShowCursorTxt = 0;
 unsigned char io_OptShowGebInfo = 0;
 short io_PolledCursorState = 0;
 int io_PolledCursorX = 0;
@@ -2944,6 +2972,7 @@ char str_locations_friedhof_schlag_FRIEDHOF_esc[1] = {0};
 char str_locations_zunfthaus_gildenkasse[1] = {0};
 char str_ls_tmp[1] = {0};
 char str_main[5] = {0};
+char str_menu_options_game[18] = {0};
 char str_menu_options_gfx[17] = {0};
 char str_message_filter_mask[20] = {0};
 char str_messagebox[11] = {0};
@@ -3636,11 +3665,6 @@ void __cdecl ai_MeisterTradeFernEinkauf(char * a, char * b)
 {
 }
 
-int __cdecl ai_RunAblassKaufen(void)
-{
-	return 0;
-}
-
 int __cdecl ai_RunBetriebUpgraden(void)
 {
 	return 0;
@@ -3651,47 +3675,12 @@ int __cdecl ai_RunBetriebUpgradenAP(void)
 	return 0;
 }
 
-int __cdecl ai_RunBildung(void)
-{
-	return 0;
-}
-
-int __cdecl ai_RunBuergermeisterRathaus(void)
-{
-	return 0;
-}
-
-int __cdecl ai_RunBuyObject(void)
-{
-	return 0;
-}
-
 int __cdecl ai_RunDummyVergnuegen(void)
 {
 	return 0;
 }
 
-int __cdecl ai_RunStudium(void)
-{
-	return 0;
-}
-
-int __cdecl ai_RunUseObjectAps(void)
-{
-	return 0;
-}
-
-int __cdecl ai_RunUseTrank(void)
-{
-	return 0;
-}
-
 int __cdecl ai_RunWohnsitzUpgraden(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartApsSparen(void)
 {
 	return 0;
 }
@@ -3711,47 +3700,7 @@ int __cdecl ai_StartBetriebBauen(void)
 	return 0;
 }
 
-int __cdecl ai_StartBetriebUpgraden(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBildung(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBildungBeruf(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBuergermeister(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartBuergermeisterKerker(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBuergermeisterRathaus(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBuyObjekt(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartEducationObject(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartErpressen(void)
 {
 	return 0;
 }
@@ -3771,57 +3720,12 @@ int __cdecl ai_StartKreditNehmen(int a, char* b, int c, int* d, int* e)
 	return 0;
 }
 
-int __cdecl ai_StartPamphlete(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartRaumKaufen(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartSabotieren(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartStammtisch(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartStudium(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartUseAmt(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartUseObjectAps(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartUseObjectMilitary(void)
 {
 	return 0;
 }
 
 int __cdecl ai_StartWohnsitzBauen(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartWohnsitzUpgraden(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartZunftPreismanipulation(void)
 {
 	return 0;
 }
@@ -4261,6 +4165,10 @@ int __cdecl d2_FormatCurrencyString(int a, int b, char* c)
 int __cdecl d2_HandleMarketSquareObjects(void)
 {
 	return 0;
+}
+
+void __cdecl d2_InitHudPanels(void* a)
+{
 }
 
 int __cdecl d2_InitNetLobbyButtons(void)
@@ -5981,10 +5889,6 @@ int __cdecl hst_ParseDate(int pos, int n, int* out, int a1)
 	return 0;
 }
 
-void __cdecl hst_ParseText_Real(char* out, int pos)
-{
-}
-
 int __cdecl hst_ShowDueTextScroll(void)
 {
 	return 0;
@@ -6029,11 +5933,6 @@ int __cdecl ls_RebindSavedSceneRefs(void)
 }
 
 int __cdecl ls_SaveAvatarStatesThunk(void* stream)
-{
-	return 0;
-}
-
-int __cdecl ls_SaveFiguresAndAnimQueue(void* stream)
 {
 	return 0;
 }

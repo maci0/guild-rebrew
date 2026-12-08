@@ -3,7 +3,7 @@ extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
 
 int hst_ParseDate(int pos, int n, int* out, int a1);
-void hst_ParseText_Real(char* out, int pos);
+void hst_ParseText_Real(int out, int src);
 
 #if defined(REBREW_GOLD)
 #define gm_GameTime gm_CurrentYear
@@ -25,7 +25,7 @@ int hst_ReadDueText(int a0, char* textOut)
 		diff = gm_GameTime - v4[0];
 		if (diff == 1) {
 			v5 = 1;
-			hst_ParseText_Real(textOut, hst_HistoryTextCursor + 1);
+			hst_ParseText_Real((int) textOut, hst_HistoryTextCursor + 1);
 			if (*textOut == 0)
 				v5 = 6;
 		} else {

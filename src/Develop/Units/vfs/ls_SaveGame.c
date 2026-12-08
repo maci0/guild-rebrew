@@ -18,7 +18,7 @@ struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
 
 unsigned int vfs_fwrite(const void* data, int size, int count, void* stream);
-int ls_SaveFiguresAndAnimQueue(void* stream);
+int ls_SaveFiguresAndAnimQueue(unsigned int handle);
 int ls_SaveMarketsAndSeasons(void* stream);
 int ls_SaveAvatarStatesThunk(void* stream);
 int he_SaveEvents(void* stream);
@@ -137,7 +137,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 											ls_RebindSavedSceneRefs();
 											return 0;
 										} else {
-											if (ls_SaveFiguresAndAnimQueue(stream) == 0) {
+											if (ls_SaveFiguresAndAnimQueue((unsigned int) stream) == 0) {
 												CloseVfsStream(stream);
 												ls_RebindSavedSceneRefs();
 												return 0;
