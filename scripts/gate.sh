@@ -195,10 +195,9 @@ if command -v uv >/dev/null 2>&1; then
         rc=1
     fi
     step_sub "python lint/ty" "$sub_started"; sub_started=${SECONDS:-0}
-    # bash -n takes one file; loop so both are checked. shellcheck is not
-    # installed on every host; run it when present so an unquoted expansion
-    # in either script cannot merge where the tool exists. bash -n always
-    # runs, so shell coverage never vanishes entirely.
+    # bash -n takes one file; loop so both are checked. shellcheck is
+    # required: absent tool fails the gate (rc=1) like make lint; bash -n
+    # alone is not shellcheck, so coverage must not vanish silently.
     for sh in scripts/gate.sh .githooks/pre-push; do
         if ! bash -n "$sh"; then
             echo "REGRESSION: shell syntax check failed: $sh"

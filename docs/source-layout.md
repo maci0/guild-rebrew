@@ -3,7 +3,10 @@
 Use one shared tree under `src/Develop/`, following attested `D:\Develop` paths.
 Label inferred placement. A byte match does not establish the original TU.
 
-Paths in this table are relative to `src/Develop/`.
+Paths in this table are relative to `src/Develop/`. Outside it:
+`src/bss_layout/` holds the server's committed BSS layout pieces,
+`src/crt_region/` holds historical CRT experiments excluded from current
+builds, and `src/*.h` holds cross-cutting declaration headers.
 
 | Location | Role |
 | --- | --- |

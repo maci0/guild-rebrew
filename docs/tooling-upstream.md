@@ -69,8 +69,8 @@ a local workaround or backlog entry does not close them. See
 Before using `data layout fill`, check installed help and preview the selected
 target's writes. Review proposed source paths and storage ownership before applying.
 
-The managed support-purpose descriptions mark `src/crt_region/amsg_exit.c` and
-`src/crt_region/data_restore.c` as historical experiments excluded from the
-current server build.
+All six files under `src/crt_region/` are historical experiments excluded
+from current builds; their managed support purposes say so, and CMake filters
+the directory out of every target.
 
 Older write-ups are in the [archive](goal-history.md#full-notebooks) under this filename.
