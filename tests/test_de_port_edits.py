@@ -111,4 +111,10 @@ def test_port_edits_dangling_names_exits_cleanly() -> None:
     )
     assert result.returncode == 2, result.stdout + result.stderr
     assert "Traceback" not in result.stdout + result.stderr
-    assert "usage:" in result.stderr
+    # Pin the full usage line, not bare "usage:": any argparse/other
+    # script accidentally exiting 2 also prints "usage:" and passed here
+    # while de_port_edits' own argument guard could be deleted.
+    assert (
+        "usage: uv run --frozen python scripts/de_port_edits.py "
+        "<base-ref> <edited-ref> <files.txt> [--names names.json] [--apply]"
+    ) in result.stderr, result.stderr

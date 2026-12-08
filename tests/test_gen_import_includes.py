@@ -135,6 +135,13 @@ def test_main_ordinal_on_non_ws2_exits(tmp_path: Path, monkeypatch: pytest.Monke
 
 
 def test_main_empty_imports_exit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    _setup_main(tmp_path, monkeypatch, [])
+    root = _setup_main(tmp_path, monkeypatch, [])
     with pytest.raises(SystemExit, match="cannot read imports"):
         gen.main()
+    # Sibling exit tests pin no .rsp on ordinal errors; this one omitted
+    # it. Bug let through: moving the `if not imports` guard below the
+    # write (or dropping it) writes an empty .rsp and still matches
+    # "cannot read imports" only if some later KeyError... it would
+    # KeyError on KERNEL32 instead -- or, with guard removed entirely,
+    # write empty rsp silently. Pin the missing file like its siblings.
+    assert not (root / "layout/server.dll/import-includes.rsp").exists()

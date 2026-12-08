@@ -28,21 +28,30 @@ def _run(script: str, *args: str) -> subprocess.CompletedProcess[str]:
 def test_port_edits_usage() -> None:
     result = _run("de_port_edits.py")
     assert result.returncode == 2
-    assert "usage:" in result.stderr
+    # Full line, not bare "usage:": any other exit-2 prints that and passed
+    # while this script's own guard was broken/deleted.
+    assert (
+        "usage: uv run --frozen python scripts/de_port_edits.py "
+        "<base-ref> <edited-ref> <files.txt> [--names names.json] [--apply]"
+    ) in result.stderr, result.stderr
     assert "Traceback" not in result.stderr
 
 
 def test_replay_map_usage() -> None:
     result = _run("de_replay_map.py")
     assert result.returncode == 2
-    assert "usage:" in result.stderr
+    assert (
+        "usage: uv run --frozen python scripts/de_replay_map.py <old-ref> rows.json names.json"
+    ) in result.stderr, result.stderr
     assert "Traceback" not in result.stderr
 
 
 def test_replay_rows_usage() -> None:
     result = _run("de_replay_rows.py")
     assert result.returncode == 2
-    assert "usage:" in result.stderr
+    assert (
+        "usage: uv run --frozen python scripts/de_replay_rows.py <rows.json> [--apply]"
+    ) in result.stderr, result.stderr
     assert "Traceback" not in result.stderr
 
 
@@ -136,7 +145,10 @@ def test_replay_fixups_names_requires_data_from(tmp_path: Path) -> None:
         timeout=60,
     )
     assert result.returncode == 2, result.stdout + result.stderr
-    assert "usage:" in result.stderr
+    assert (
+        "usage: uv run --frozen python scripts/de_replay_fixups.py "
+        "[--names names.json --data-from REF]"
+    ) in result.stderr, result.stderr
     assert "Traceback" not in result.stderr
     # The file passes must not have created anything under tmp src/.
     assert list((tmp_path / "src").rglob("*")) == []

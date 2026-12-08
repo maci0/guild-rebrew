@@ -10,6 +10,7 @@ stay covered by the pre-push gate run, not unit-tested here.
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -45,16 +46,19 @@ def test_naming_svg_escapes_text_and_tolerates_all_zero_row() -> None:
     assert "T &amp; &lt;x&gt;" in svg
     assert "T & <x>" not in svg
     assert "G &amp; &lt;y&gt;" in svg
-    # ">10<" (text node), not "10" in svg: rx="10" on every card matches
-    # even when the count cell is dropped or zero.
-    assert ">10<" in svg
-    assert ">2<" in svg
-    assert ">0<" in svg
-    # All-zero Data row: no division by zero, still renders its label and
-    # its three zero counts; a dropped row passed on "Data" alone.
-    assert "Data" in svg
-    # Functions (10,2,0) + Data (0,0,0): four zero cells total.
-    assert svg.count(">0<") == 4, svg
+    assert "G & <y>" not in svg
+    # Pin desc + cell order, not just presence: ">10<"/">2<" survive a
+    # Named<->Generated swap in the same row with every old assert green.
+    # desc is the only place each count carries its category label.
+    desc = re.search(r'<desc id="description">(.*)</desc>', svg)
+    assert desc is not None, svg
+    assert desc.group(1) == (
+        "G &amp; &lt;y&gt;. Functions: 10 named, 2 generated, 0 unnamed. "
+        "G &amp; &lt;y&gt;. Data: 0 named, 0 generated, 0 unnamed."
+    ), desc.group(1)
+    # All-zero Data row: no division by zero, still renders its three zero
+    # cells. Functions (10,2,0) + Data (0,0,0): four zero cells total.
+    assert re.findall(r">(\d+)<", svg) == ["10", "2", "0", "0", "0", "0"]
 
 
 def test_outstanding_svg_computes_drift_remainder() -> None:
@@ -67,18 +71,34 @@ def test_outstanding_svg_computes_drift_remainder() -> None:
         }
     }
     svg = readme.outstanding_svg("2026-01-01", targets, (7, 5, 2))
-    # Without source = total - covered = 10; other drift = drift - displaced = 3.
-    assert "Without source: 10" in svg
-    assert "Other data drift: 3" in svg
-    assert "Declaration sites: 7" in svg
-    assert "Distinct names: 5" in svg
-    assert "No definition in src/: 2" in svg
-    assert "Size mismatches: 0" in svg
-    assert "Compile errors: 0" in svg
-    # Every panel cell, not only the four remainders: status.get defaults
-    # would silently zero SIZE_MISMATCH/COMPILE_ERROR if the lookup broke.
-    for label in ("Stubs:", "Near matches:", "Size mismatches:", "Compile errors:"):
-        assert label in svg, label
-    assert "Matched assembly: 4" in svg
-    assert "Unchecked data: 3" in svg
-    assert "Displaced data: 1" in svg
+    # Pin the <desc> accessibility text exactly: it is the only place each
+    # label carries its own value side by side, so label-only asserts let a
+    # swap pass (Stubs<->Near matches, Unchecked<->Displaced, SIZE_MISMATCH
+    # defaulted to 0). Bug let through: `status.get("STUB")` miskeyed to
+    # NEAR_MATCHING renders Stubs: 1 / Near matches: 2 with every old assert
+    # green (labels present, remainders untouched). The rendered count
+    # cells are pinned too (order = panel order) so a desc-only fix that
+    # drops a visible cell still fails.
+    desc = re.search(r'<desc id="description">(.*)</desc>', svg)
+    assert desc is not None, svg
+    assert desc.group(1) == (
+        "srv. Without source: 10, Stubs: 2, Near matches: 1, "
+        "Size mismatches: 0, Matched assembly: 4, Compile errors: 0, "
+        "Unchecked data: 3, Displaced data: 1, Other data drift: 3. "
+        "Extern declarations · tracked src/. Declaration sites: 7, "
+        "Distinct names: 5, No definition in src/: 2."
+    ), desc.group(1)
+    assert re.findall(r">(\d+)<", svg) == [
+        "10",
+        "2",
+        "1",
+        "0",
+        "4",
+        "0",
+        "3",
+        "1",
+        "3",
+        "7",
+        "5",
+        "2",
+    ]

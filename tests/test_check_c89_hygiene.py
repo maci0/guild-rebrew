@@ -195,6 +195,10 @@ def test_default_scope_covers_project_dirs_not_vendored(tmp_path: Path) -> None:
 
     chk = _run_tool(["--check", "-j", "1"], cwd=tmp_path)
     assert chk.returncode == 1, chk.stdout + chk.stderr
+    # rc==1 alone passed on stubs/ alone: dropping "src" from
+    # DEFAULT_SCAN_DIRS (the bulk of game C) still failed via stubs/b.c
+    # and never named src/a.c. Pin both project dirs + vendored absence.
+    assert "src/a.c" in chk.stdout, chk.stdout
     assert "stubs/b.c" in chk.stdout
     assert "references/vendored/c.c" not in chk.stdout
 

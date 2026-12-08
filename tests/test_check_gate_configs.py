@@ -49,6 +49,9 @@ def test_good_fixture_passes(tmp_path: Path) -> None:
     _fixture(tmp_path)
     result = _run(tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
+    # rc==0 alone also passes if validate() returns [] without checking
+    # anything: pin the success banner printed only on empty errors.
+    assert "gate configs parse" in result.stdout, result.stdout
 
 
 def test_broken_toml_store_fails_closed(tmp_path: Path) -> None:
@@ -56,7 +59,9 @@ def test_broken_toml_store_fails_closed(tmp_path: Path) -> None:
     (tmp_path / "rebrew-types.toml").write_text("bad toml = [\n", encoding="utf-8")
     result = _run(tmp_path)
     assert result.returncode == 1, result.stdout
-    assert "rebrew-types.toml" in result.stdout
+    # Filename alone also matches a missing-file rejection: dropping the
+    # TOML parse from the store glob still exits 1 naming the file.
+    assert "rebrew-types.toml unreadable as TOML" in result.stdout, result.stdout
 
 
 def test_own_script_validates_everything(tmp_path: Path) -> None:
@@ -70,7 +75,7 @@ def test_own_script_validates_everything(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 1, result.stdout
-    assert "rebrew-types.toml" in result.stdout
+    assert "rebrew-types.toml unreadable as TOML" in result.stdout, result.stdout
 
 
 def test_missing_wanted_path_fails_closed(tmp_path: Path) -> None:
@@ -83,7 +88,7 @@ def test_missing_wanted_path_fails_closed(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 1, result.stdout
-    assert "rebrew-nope.toml" in result.stdout
+    assert "rebrew-nope.toml wanted but missing" in result.stdout, result.stdout
 
 
 def test_broken_uv_lock_fails_closed(tmp_path: Path) -> None:
@@ -97,7 +102,7 @@ def test_broken_uv_lock_fails_closed(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 1, result.stdout
-    assert "uv.lock" in result.stdout
+    assert "uv.lock unreadable as TOML" in result.stdout, result.stdout
 
 
 def test_bogus_tidy_check_fails_closed(tmp_path: Path) -> None:
@@ -129,7 +134,7 @@ def test_broken_script_toml_fails_closed(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 1, result.stdout
-    assert "records.toml" in result.stdout
+    assert "records.toml unreadable as TOML" in result.stdout, result.stdout
 
 
 def test_broken_inventory_and_layout_fail_closed(tmp_path: Path) -> None:
@@ -193,7 +198,9 @@ def test_broken_gate_shell_script_fails(tmp_path: Path) -> None:
     (tmp_path / "scripts/gate.sh").write_text("if true; then\n", encoding="utf-8")
     result = _run(tmp_path)
     assert result.returncode == 1, result.stdout
-    assert "gate.sh" in result.stdout
+    # Pin the bash -n verdict, not just the filename: a missing-script
+    # rejection names gate.sh with the same exit 1 and passed here.
+    assert "gate.sh fails `bash -n`" in result.stdout, result.stdout
 
 
 def test_repo_configs_pass() -> None:
@@ -216,3 +223,4 @@ def test_repo_configs_pass() -> None:
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+    assert "gate configs parse" in result.stdout, result.stdout
