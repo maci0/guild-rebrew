@@ -116,9 +116,10 @@ void d3_SetSnowEffectOptions(Snow* r, int n, ...)
 			}
 			break;
 		case 2:
+			v = (float) *++p * flt_0_001;
 			r->f40 = r->f48;
 			r->f3c = r->f44;
-			r->size4c = (float) *++p * flt_0_001;
+			r->size4c = v;
 			r->size50 = (float) *++p * flt_0_001;
 			r->f68 = r->f5c;
 			r->f6c = *++p + r->f5c;
