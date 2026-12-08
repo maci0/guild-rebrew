@@ -23,10 +23,11 @@ repos:
     # Catches reversing work that duplicates a linked library. Byte-level, so
     # it does not depend on function names matching. The stock archive is
     # extracted from the toolchain image; the hook skips itself when the
-    # container runtime is unavailable.
+    # container runtime is unavailable. Pinned via uv like every other gate
+    # entry point: bare `rebrew` is not on PATH after `make setup`.
     -   id: no-library-code
         name: no reversed library code
-        entry: rebrew library match --stock-lib LIBCMT.LIB
+        entry: uv run --no-sync --frozen rebrew library match --stock-lib LIBCMT.LIB --allow scripts/library-match-allow.txt
         language: system
         pass_filenames: false
         files: '^src/.*\.c$'

@@ -7,9 +7,7 @@ project rules: [AGENTS.md](AGENTS.md).
 
 ```sh
 sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract clang clang-format clang-tidy pre-commit
-uv sync --frozen --extra dev
-make hooks
-uv run --frozen rebrew --version
+make setup   # uv sync --frozen --extra dev + both git hooks; fails if pre-commit is missing
 ```
 
 `uv` fetches Python 3.15.2 (`.python-version`) if missing. Native builds
@@ -32,14 +30,17 @@ script tests are the `dev` extra, so always pass `--extra dev`.
 ## Before pushing
 
 ```sh
-make lint    # ruff + black --check + mypy + cmake-lint (pre-commit hooks)
+make lint    # whole-tree: ruff + black --check + mypy + c89 hygiene + cmake-lint
 make test
 ```
 
 No CI workflow runs in-repo; `.pre-commit-config.yaml` (installed above)
-is the local gate and the pre-push hook refreshes README stats. Match
-`cmake-lint`'s Python 3.14 pin — it is documented in docs/build.md, not
-the project Python (3.15).
+is the local gate and the pre-push hook refreshes README stats. The
+hooks also run `clang-format`, `clang-tidy` and `no-library-code` on
+staged C files only — the tree is not formatted wholesale, so
+`pre-commit run --all-files` fails on untouched files by design; run
+`make lint` for the whole-tree check. Match `cmake-lint`'s Python 3.14
+pin — it is documented in docs/build.md, not the project Python (3.15).
 
 ## Adding a script test
 

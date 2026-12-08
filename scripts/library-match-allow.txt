@@ -1,0 +1,9 @@
+# VAs the no-library-code hook allows after a masked match against
+# ___set_app_type (msvc-6.0-sp5-pp LIBCMT, errmode.obj). Each body is a
+# one-argument game setter (`mov [game_global], reg`); the relocation-masked
+# compare cannot tell the game global from the CRT variable, so the shapes
+# collide. The files stay: the linker does not supply them.
+0x004ad2d0  # amt_SetSpecialOfficeIndex (GOLDTL) -> SPECIAL_OFFICE_INDEX
+0x00420200  # msx_SetFadeDuration (GOLDTL) -> FADE_DURATION
+0x00422140  # msx_SetSampleFadeDuration (GOLDTL) -> sb_SampleFadeDuration
+0x004c0b30  # d3snd_SetVoiceQueuePaused (GOLDTL) -> d3snd_VoiceQueuePaused
