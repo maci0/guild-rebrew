@@ -343,9 +343,9 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
     commands.mkdir()
     for name, body in {
         "rebrew": "exit 0",
-        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" && shift 3 && exec rebrew "$@"\n'
-        'test "$1 $2 $3" = "run --frozen python" && exit 0\n'
-        'test "$1 $2 $3 $4" = "run --frozen --extra dev" && exit 0\n'
+        "uv": 'test "$1 $2 $3 $4" = "run --no-sync --frozen rebrew" && shift 4 && exec rebrew "$@"\n'
+        'test "$1 $2 $3 $4" = "run --no-sync --frozen python" && exit 0\n'
+        'test "$1 $2 $3 $4 $5" = "run --no-sync --frozen --extra dev" && exit 0\n'
         "exit 99",
         "cmake": "exit 0",
         "docker": "exit 0",
@@ -367,4 +367,10 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
     )
     assert result.returncode == 1, result.stdout + result.stderr
     assert "build tree not configured" in result.stdout
+    assert "REGRESSION: build tree not configured" in result.stdout
+    # Attribution: the fake dispatch must reach the build-tree check,
+    # not die at the first rebrew call (exit 99 in the uv fake).
+    assert "== build-tree integrity" in result.stdout
+    assert "== rebrew lint" in result.stdout
+    assert "GATE: FAIL" in result.stdout
     assert "[timing]" in result.stdout

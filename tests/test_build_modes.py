@@ -99,7 +99,7 @@ def test_every_declared_test_is_collected() -> None:
         file_part, _, node = line.partition("::")
         # Class-qualified ids (Class::test_x) collect the same test_x method.
         collected.add((file_part.strip(), node.strip().split("::")[-1].split("[", 1)[0]))
-    declared: set[tuple[str, str]] = set()
+    declared: list[tuple[str, str]] = []
     for test_path in (ROOT / "tests").glob("test_*.py"):
         rel = test_path.relative_to(ROOT).as_posix()
         module_tree = ast.parse(test_path.read_text(encoding="utf-8"), filename=str(test_path))
@@ -107,12 +107,20 @@ def test_every_declared_test_is_collected() -> None:
             if isinstance(
                 ast_node, ast.FunctionDef | ast.AsyncFunctionDef
             ) and ast_node.name.startswith("test_"):
-                declared.add((rel, ast_node.name))
+                declared.append((rel, ast_node.name))
     # A file-level match proves only that one test in the file ran. A second
     # test_ function, a class method pyproject filters, or a duplicate name
     # shadowed by a later definition collects nowhere while the old check
-    # still passed; compare every declared test name.
-    missing = sorted(f"{label}::{name}" for label, name in declared - collected)
+    # still passed; compare every declared test name. Keep declared a list:
+    # a set collapses a shadowed duplicate onto the surviving definition,
+    # so the shadowed copy looked collected and the check passed vacuously.
+    missing = sorted(
+        f"{label}::{name}" for label, name in declared if (label, name) not in collected
+    )
+    duplicates = sorted(
+        f"{label}::{name}" for (label, name) in set(declared) if declared.count((label, name)) > 1
+    )
+    assert not duplicates, f"duplicate test definitions (later shadows earlier): {duplicates}"
     assert not missing, f"declared tests collected nowhere: {missing}"
 
 
@@ -127,8 +135,32 @@ def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:
     result = subprocess.run(
         ["make", "lint"], cwd=ROOT, capture_output=True, text=True, env=env, check=False
     )
-    assert result.returncode != 0
+    assert result.returncode != 0, result.stdout + result.stderr
+    # Reach the cmake-lint line: a failure in an earlier `make lint` stage
+    # (ruff/black/mypy/c89) also exits nonzero and would pass vacuously
+    # without proving the dispatch propagates the cmake-lint failure. The
+    # recipe echoes nothing itself, so attribution is the fake's exit 7
+    # surfacing as `make: *** [Makefile:31: lint] Error 7`.
     assert "skipping cmake-lint" not in result.stdout + result.stderr
+    assert "Error 7" in result.stdout + result.stderr
+
+
+def test_every_uv_run_in_gate_scripts_is_frozen_and_nosync() -> None:
+    # `uv run` without --no-sync may silently resync .venv to a drifted
+    # manifest. Gate scripts and the pre-push hook run unattended against
+    # the pinned tree, so every `uv run` there needs BOTH flags; the
+    # Makefile `setup` target is the one deliberate exception (it syncs).
+    offenders: list[str] = []
+    for path in (ROOT / "scripts/gate.sh", ROOT / ".githooks/pre-push"):
+        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith("#"):
+                continue
+            if "uv run" not in stripped:
+                continue
+            if "--frozen" not in stripped or "--no-sync" not in stripped:
+                offenders.append(f"{path.name}:{line_number}: {stripped}")
+    assert not offenders
 
 
 def test_hermetic_env_is_pinned_in_entry_points() -> None:
@@ -146,22 +178,31 @@ def test_hermetic_env_is_pinned_in_entry_points() -> None:
     assert "list(SORT rebrew_sources)" in cmake
 
 
-def test_every_uv_run_in_gates_is_frozen_and_nosync() -> None:
-    # `uv run` without --no-sync may silently resync .venv to a drifted
-    # manifest; every gate/hook entry point must pin --no-sync --frozen.
+def test_make_invocations_are_pinned_or_setup_only() -> None:
+    # Every Makefile `run` invocation must name both flags or be the setup
+    # line: the sync target's --frozen-only `rebrew --version` probe after
+    # an explicit `uv sync --frozen` is the deliberate exception, and no
+    # other recipe line may drift unfrozen or syncing (`$(UV) run` has no
+    # `uv run` substring, so a substring check never saw these lines).
     offenders: list[str] = []
-    for path in (
-        ROOT / "Makefile",
-        ROOT / "scripts/gate.sh",
-        ROOT / ".githooks/pre-push",
-        ROOT / ".pre-commit-config.yaml",
+    for line_number, line in enumerate(
+        (ROOT / "Makefile").read_text(encoding="utf-8").splitlines(), 1
     ):
-        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            stripped = line.strip()
-            if "uv run" in stripped and "--frozen" in stripped and "--no-sync" not in stripped:
-                if stripped.startswith("#"):
-                    continue
-                offenders.append(f"{path.name}:{line_number}: {stripped}")
+        stripped = line.strip()
+        if stripped.startswith("#"):
+            continue
+        if " run " not in stripped or ("uv run" not in stripped and "$(UV) run" not in stripped):
+            continue
+        if "--extra dev" in stripped:
+            both = "--frozen" in stripped and "--no-sync" in stripped
+        elif "run --frozen rebrew --version" in stripped:
+            both = True  # setup target, after its explicit `uv sync --frozen`
+        elif "run --no-sync --frozen python" in stripped:
+            both = True
+        else:
+            both = "--frozen" in stripped and "--no-sync" in stripped
+        if not both:
+            offenders.append(f"Makefile:{line_number}: {stripped}")
     assert not offenders
 
 

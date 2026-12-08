@@ -77,37 +77,42 @@ def active_lines(text: str, defs: set[str]) -> list[bool]:
     return out
 
 
-apply = "--apply" in sys.argv
-where: dict[tuple[str, str], list[tuple[Path, int]]] = defaultdict(list)
-for path in sorted(Path("src").rglob("*.c")):
-    text = path.read_text(encoding="latin-1")
-    for m in ANCHOR.finditer(text):
-        where[(m.group(1), m.group(2))].append((path, m.start()))
-edits: dict[Path, list[int]] = defaultdict(list)
-report: list[tuple[tuple[str, str], list[tuple[str, bool]]]] = []
-for key, sites in sorted(where.items()):
-    if len(sites) < 2:
-        continue
-    mod = key[0]
-    status: list[bool] = []
-    for path, pos in sites:
+def main() -> None:
+    apply = "--apply" in sys.argv
+    where: dict[tuple[str, str], list[tuple[Path, int]]] = defaultdict(list)
+    for path in sorted(Path("src").rglob("*.c")):
         text = path.read_text(encoding="latin-1")
-        line = text.count("\n", 0, pos)
-        status.append(active_lines(text, DEFINES[mod])[line])
-    if sum(status) == 1:
-        for (path, pos), act in zip(sites, status, strict=True):
-            if not act:
-                edits[path].append(pos)
-    else:
-        report.append((key, [(str(p), s) for (p, _), s in zip(sites, status, strict=True)]))
-for key, s in report:
-    print("left alone:", key, s)
-n = sum(len(v) for v in edits.values())
-print(f"remove {n} inactive anchors in {len(edits)} files")
-if apply:
-    for path, poss in edits.items():
-        text = path.read_text(encoding="latin-1")
-        for pos in sorted(poss, reverse=True):
-            end = text.index("\n", pos) + 1
-            text = text[:pos] + text[end:]
-        path.write_text(text, encoding="latin-1", newline="")
+        for m in ANCHOR.finditer(text):
+            where[(m.group(1), m.group(2))].append((path, m.start()))
+    edits: dict[Path, list[int]] = defaultdict(list)
+    report: list[tuple[tuple[str, str], list[tuple[str, bool]]]] = []
+    for key, sites in sorted(where.items()):
+        if len(sites) < 2:
+            continue
+        mod = key[0]
+        status: list[bool] = []
+        for path, pos in sites:
+            text = path.read_text(encoding="latin-1")
+            line = text.count("\n", 0, pos)
+            status.append(active_lines(text, DEFINES[mod])[line])
+        if sum(status) == 1:
+            for (path, pos), act in zip(sites, status, strict=True):
+                if not act:
+                    edits[path].append(pos)
+        else:
+            report.append((key, [(str(p), s) for (p, _), s in zip(sites, status, strict=True)]))
+    for key, s in report:
+        print("left alone:", key, s)
+    n = sum(len(v) for v in edits.values())
+    print(f"remove {n} inactive anchors in {len(edits)} files")
+    if apply:
+        for path, poss in edits.items():
+            text = path.read_text(encoding="latin-1")
+            for pos in sorted(poss, reverse=True):
+                end = text.index("\n", pos) + 1
+                text = text[:pos] + text[end:]
+            path.write_text(text, encoding="latin-1", newline="")
+
+
+if __name__ == "__main__":
+    main()

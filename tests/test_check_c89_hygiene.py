@@ -108,6 +108,47 @@ def test_skips_type_bound_headers_by_default(tmp_path: Path) -> None:
     assert _run_tool(["--check", "-j", "1", str(hdr), str(trans)], cwd=tmp_path).returncode == 0
 
 
+def test_include_type_bound_opts_in_and_fixes(tmp_path: Path) -> None:
+    # --include-type-bound is the documented escape hatch: --check must fail
+    # and --apply must rewrite type-bound files. Without it, a broken flag
+    # (parsed but ignored) passes the default-skip test above vacuously:
+    # both files stay dirty/read-only either way.
+    trans = tmp_path / "trans.h"
+    trans.write_text("// included by bound.h\nint y;\n", encoding="utf-8")
+    hdr = tmp_path / "bound.h"
+    hdr.write_text(
+        '#include "trans.h"\n/* bound \u2014 keep */\n// comment\nint x;\n', encoding="utf-8"
+    )
+    (tmp_path / "rebrew-types.toml").write_text(
+        '[types."demo.type".GOLDTL]\nfile = "bound.h"\n',
+        encoding="utf-8",
+    )
+
+    chk = _run_tool(
+        ["--check", "--include-type-bound", "-j", "1", str(hdr), str(trans)], cwd=tmp_path
+    )
+    assert chk.returncode == 1, chk.stdout + chk.stderr
+
+    res = _run_tool(
+        ["--apply", "--include-type-bound", "--json", "-j", "1", str(hdr), str(trans)],
+        cwd=tmp_path,
+    )
+    assert res.returncode == 0, res.stderr
+    data = json.loads(res.stdout)
+    assert data["files_type_bound_skipped"] == 0
+    assert data["files_actionable"] == 2
+    assert hdr.read_text(encoding="utf-8") == (
+        '#include "trans.h"\n/* bound -- keep */\n/* comment */\nint x;\n'
+    )
+    assert trans.read_text(encoding="utf-8") == "/* included by bound.h */\nint y;\n"
+    assert (
+        _run_tool(
+            ["--check", "--include-type-bound", "-j", "1", str(hdr), str(trans)], cwd=tmp_path
+        ).returncode
+        == 0
+    )
+
+
 def test_collapses_empty_comment_continuation_runs(tmp_path: Path) -> None:
     c_file = tmp_path / "comment.c"
     original = "/* head\n *\n *\n *\n *\n * tail\n */\nint x;\n"
