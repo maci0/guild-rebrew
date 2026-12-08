@@ -38896,3 +38896,12 @@ The maintainer requested a readability review. Size mismatches and compile error
 
 The maintainer requested a minor release combining the dependency, chart, and guildhall branches. Rebrew 6.118.0 changed the compiler fingerprint. Refreshed both server records from their byte-identical raw links. All 316 English and 314 German bindings measured EXACT. Both client build targets succeeded and 89 tests passed.
 - 2026-12-08 build-cost pass: `clang-format` and `final` custom targets now `EXCLUDE_FROM_ALL` (on-request only; plain builds no longer reformat 5,500 files or re-verify); `scripts/gate.sh` verify and `stubs/README.md` client build use full parallelism (`nproc`) instead of 2 lanes; CMake refuses `CMAKE_BUILD_TYPE=Debug` (/Od cannot byte-match). Reason: minutes of unused work per plain build and gate, plus a silent wrong-mode image. Evidence: `pytest -q tests` 88 passed 1 skipped (unchanged); cmake-lint clean; Debug refusal verified in isolated configure; full configure blocked only by absent gitignored `original/` binaries. Decision owner: auto-fix lane.
+
+## 2026-12-08 gate timing and skip reporting
+
+- `scripts/gate.sh`: unconfigured build tree now fails (was `not configured -- skipped` with exit 0, so a hand-edited `build.make` in an unconfigured tree passed unseen). Each step prints `[timing] <step>: Ns` plus a total; skipped checks print `SKIPPED: <check> -- <reason>` and the final line counts them, so `GATE: pass (N skipped)` never reads as full coverage. Reason: a gate that prints no times and skips silently cannot show where minutes go or what did not run. Evidence: `pytest tests/test_gate.py tests/test_build_modes.py` 48 passed (new unconfigured-tree and durations tests); full suite 114 passed, 1 skipped (pre-existing clang/original skips).
+- `.githooks/pre-push`: prints `SKIPPED:` reason on detached HEAD and non-branch push instead of exiting 0 silently; dirty-tree guard now also covers `scripts` and `tests`, whose edits change `refresh_readme_status.py` output.
+- `Makefile`: `make lint` cmake-lint step and `make setup` hook install fail loudly instead of echoing/skipping.
+- `pyproject.toml`: `addopts = "--durations=0"` keeps every per-test duration in pytest output.
+- `scripts/gate.sh`, `.pre-commit-config.yaml`: removed dead `isort` invocations. The dev extra and `uv.lock` carry no `isort` package (pyproject records ruff `I` rules replaced it), so the gate python-lint step always failed with `Failed to spawn: isort`. Ruff `I` coverage unchanged.
+Decision owner: auto-fix lane.

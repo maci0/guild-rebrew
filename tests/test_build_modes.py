@@ -128,3 +128,8 @@ def test_dev_extras_are_exactly_pinned() -> None:
     dev = pyproject["project"]["optional-dependencies"]["dev"]
     assert dev
     assert all("==" in req for req in dev), dev
+
+
+def test_pytest_keeps_every_duration() -> None:
+    text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'addopts = "--durations=0"' in text

@@ -111,3 +111,6 @@ line_length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--durations=0"
+# N=0 lists every test duration, so a slow test is visible in the
+# kept output instead of only the slowest few.

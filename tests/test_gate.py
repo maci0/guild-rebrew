@@ -296,3 +296,42 @@ esac""",
     assert result.returncode == (0 if failure is None else 1), result.stdout + result.stderr
     assert (tmp_path / ".scratch/gate-verify.json").is_file()
     assert ("GATE: pass" if failure is None else "GATE: FAIL") in result.stdout
+    assert "[timing]" in result.stdout
+
+
+def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
+    # A missing flags.make must fail, not pass: the integrity check that
+    # guards hand-edited build.make cannot run on an unconfigured tree.
+    scripts = tmp_path / "scripts"
+    scripts.mkdir(parents=True)
+    shutil.copyfile(GATE, scripts / "gate.sh")
+    (tmp_path / "pyproject.toml").write_text('[project]\nname = "fixture"\n')
+    commands = tmp_path / "bin"
+    commands.mkdir()
+    for name, body in {
+        "rebrew": "exit 0",
+        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" && shift 3 && exec rebrew "$@"\n'
+        'test "$1 $2 $3" = "run --frozen python" && exit 0\n'
+        'test "$1 $2 $3 $4" = "run --frozen --extra dev" && exit 0\n'
+        "exit 99",
+        "cmake": "exit 0",
+        "docker": "exit 0",
+        "python3": "exit 0",
+    }.items():
+        command = commands / name
+        command.write_text("#!/bin/bash\n" + body + "\n")
+        command.chmod(0o755)
+    monkeypatch_env = os.environ.copy()
+    monkeypatch_env["PATH"] = str(commands) + os.pathsep + monkeypatch_env["PATH"]
+    result = subprocess.run(
+        ["bash", str(scripts / "gate.sh")],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+        env=monkeypatch_env,
+    )
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "build tree not configured" in result.stdout
+    assert "[timing]" in result.stdout

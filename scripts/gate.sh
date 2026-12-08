@@ -25,6 +25,11 @@ fi
 # `library_passed` is that library subset. PROVEN is not a byte match.
 BASELINE="${BASELINE:-316}"
 rc=0
+gate_started=${SECONDS:-0}
+s_skipped=0
+step_started=${SECONDS:-0}
+step_done() { echo "[timing] $1: $((SECONDS - step_started))s"; step_started=${SECONDS:-0}; }
+step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; }
 # cmake re-runs configure inside `cmake --build`, where the shell function
 # above is invisible: toolchain-rebrew-msvc.cmake needs a real executable on
 # PATH or REBREW_EXECUTABLE (absolute). Export the resolved one so a bare
@@ -67,16 +72,21 @@ if [ -f build/CMakeFiles/server_dll.dir/flags.make ]; then
         echo "$bc"
     fi
 else
-    echo "(not configured -- skipped)"
+    echo "REGRESSION: build tree not configured (build/CMakeFiles/server_dll.dir/flags.make missing) -- build-tree integrity not checked"
+    echo "  configure: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-msvc-6.0-sp5-docker.cmake -DCMAKE_BUILD_TYPE=Release -DREBREW_DEBUG_INFO=OFF"
+    rc=1
 fi
+step_done "build-tree integrity"
 
 echo "== rebrew lint"
+step_started=${SECONDS:-0}
 if ! rebrew lint --warnings-as-errors --json --target server.dll > .scratch/gate-lint.json; then
     echo "REGRESSION: lint errors or warnings (see .scratch/gate-lint.json)"
     rc=1
 fi
+step_done "rebrew lint"
 
-# Python analysis (ruff/black/mypy/isort on scripts+tests). These ran only in
+# Python analysis (ruff/black/mypy on scripts+tests; ruff I rules cover import order). These ran only in
 # pre-commit until now, so a broken config or a red run merged unseen
 # whenever hooks were not installed; the gate now blocks on them like
 # every other check. Skipped only when uv is absent; print says so.
@@ -114,8 +124,10 @@ else
     echo "REGRESSION: uv not found -- python analysis cannot run"
     rc=1
 fi
+step_done "python lint"
 
 echo "== build raw server.dll"
+step_started=${SECONDS:-0}
 # Delete the output so this run must link it; check the build exit status too.
 rm -f build/server.dll
 build_rc=0
@@ -130,6 +142,8 @@ if [ "$build_rc" -ne 0 ]; then
     grep -E "error|Error [0-9]" .scratch/gate-build.log | head -3
     rc=1
 fi
+step_done "build raw server.dll"
+
 echo "== toolchain images"
 # Check the pinned server image before interpreting compile failures.
 if ! docker image inspect rebrew/msvc:6.0-sp5-win32 >/dev/null 2>&1; then
@@ -143,7 +157,9 @@ if ! docker image inspect rebrew/msvc:6.0-sp5-win32 >/dev/null 2>&1; then
 fi
 echo "toolchain images present"
 
+step_done "toolchain images"
 echo "== rebrew function, data and whole-binary verification"
+step_started=${SECONDS:-0}
 # One upstream report supplies function/data verdicts and all structural checks.
 # Whole-file equality also checks the physical order of import slots and names.
 # Parallelism matches the build step above and rebrew-project.toml (jobs = 8);
@@ -203,7 +219,10 @@ fi
 
 # Load the DLL and resolve Init/Exit. Missing Wine or the cross-compiler fails
 # this check; successful linking alone does not establish that the DLL loads.
+step_done "verify"
+
 echo "== wine load + exports"
+step_started=${SECONDS:-0}
 if WINEPREFIX="${WINEPREFIX:-$HOME/.wine-rebrew}" rebrew build wine-load build/server.dll Init Exit > .scratch/gate-wine.log 2>&1; then
     tail -1 .scratch/gate-wine.log
 else
@@ -219,7 +238,10 @@ fi
 # Library-attributed rows are separate from game recovery. This screen is
 # skipped when the ignored SDK archive is absent; supply it as documented in
 # docs/directx-inputs.md to run the check.
+step_done "wine load + exports"
+
 echo "== lib-match d3dx8 (GOLDTL)"
+step_started=${SECONDS:-0}
 if [ -f references/dxsdk8/lib/d3dx8.lib ]; then
     lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target Europa1400Gold_TL.exe --json 2>&1)
     lmrc=$?
@@ -237,7 +259,7 @@ except Exception: print("ERR")' 2>/dev/null)
         rc=1
     fi
 else
-    echo "d3dx8 lib not vendored -- skipped"
+    step_skip "d3dx8 lib-match" "references/dxsdk8/lib/d3dx8.lib absent (ignored SDK inputs; see docs/directx-inputs.md)"
 fi
 
 # Code-generator lock: the gated binaries do not share a code generator.
@@ -249,13 +271,16 @@ fi
 # excluded) and refuses the mismatch.  Configure the wrong family and every
 # FP-comparing function silently stops matching.  Measured evidence:
 # docs/general-knowledge.md.
+step_done "d3dx8 lib-match"
+
 echo "== toolchain alignment (code generator)"
+step_started=${SECONDS:-0}
 for spec in "server.dll:original/Server/server.dll" \
             "Europa1400Gold_TL.exe:original/Europa1400Gold_TL.exe" \
             "Europa1400Gold.exe:original/Europa1400Gold.exe"; do
     tgt="${spec%%:*}"; bin="${spec#*:}"
     if [ ! -f "$bin" ]; then
-        echo "$tgt: binary missing -- skipped"
+        step_skip "toolchain alignment $tgt" "$bin absent (gitignored reference binary)"
         continue
     fi
     det=$(rebrew toolchain detect "$bin" --target "$tgt" --json 2>&1)
@@ -291,7 +316,10 @@ done
 # wrong-compiler coincidence, not the original build (round 1379f removed
 # three such pins).  Pins of the same family (e.g. sp5 on an sp6 target) are
 # fine: their output is byte-identical here.
+step_done "toolchain alignment"
+
 echo "== per-file toolchain pins"
+step_started=${SECONDS:-0}
 pin_dir=build/CMakeFiles/server_dll.dir
 pin_scan_rc=0
 pins=""
@@ -334,7 +362,10 @@ fi
 
 # Require complete raw-file equality; any code, data, header or length difference
 # fails, even if the structural diagnostics pass.
+step_done "per-file toolchain pins"
+
 echo "== deliverable vs reference, byte for byte"
+step_started=${SECONDS:-0}
 if cmp -s original/Server/server.dll build/server.dll; then
     echo "raw link is byte-identical to the reference ($(stat -c %s build/server.dll) bytes)"
     echo "residue 0, baseline 0 held"
@@ -352,7 +383,10 @@ else
     rc=1
 fi
 
+step_done "deliverable byte compare"
+
 echo "== objective PE geometry"
+step_started=${SECONDS:-0}
 if ! rebrew binary pe build/server.dll --json > .scratch/gate-objective.json || ! python3 - .scratch/gate-objective.json <<'PYEOF'
 import json
 import sys
@@ -369,5 +403,8 @@ then
     rc=1
 fi
 
-[ "$rc" -eq 0 ] && echo "GATE: pass" || echo "GATE: FAIL"
+step_done "objective PE geometry"
+echo "[timing] total: $((SECONDS - gate_started))s"
+if [ "$s_skipped" -ne 0 ]; then echo "SKIPPED: $s_skipped check(s) -- see SKIPPED lines above"; fi
+[ "$rc" -eq 0 ] && echo "GATE: pass (${s_skipped} skipped)" || echo "GATE: FAIL (${s_skipped} skipped)"
 exit "$rc"

@@ -14,7 +14,7 @@ setup: ## Create the pinned dev environment and install git hooks
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
 	@command -v pre-commit >/dev/null 2>&1 && pre-commit install || echo "pre-commit not found: apt-get install pre-commit clang clang-format clang-tidy"
-	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" 2>/dev/null || true
+	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
 test: ## Run the script tests (whole suite, or FILE=tests/test_gate.py for one file)
 	$(UV) run --no-sync --frozen --extra dev pytest -q $(FILE)
