@@ -8,6 +8,18 @@ set -uo pipefail
 export LC_ALL=C TZ=UTC PYTHONHASHSEED=0
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p .scratch
+# Pinned interpreter for JSON adapters below: bare `python3` may be an
+# unrelated system Python; gate runs under the pinned `.venv` (CPython 3.15.2).
+# Tests pin `python3` on PATH to the test interpreter; venv python wins when present.
+if [ -x .venv/bin/python ]; then
+    PYTHON3="$PWD/.venv/bin/python"
+elif [ -x .venv/bin/python3 ]; then
+    PYTHON3="$PWD/.venv/bin/python3"
+else
+    PYTHON3="$(command -v python3 || echo python3)"
+fi
+export PYTHON3
+PYTHON3="${PYTHON3:-python3}"
 
 # Pinned entry point: bare `rebrew` on PATH may be a different version whose
 # CLI rejects options the pinned build accepts (e.g. lint --warnings-as-errors)
@@ -192,7 +204,7 @@ if ! rebrew verify --no-cache --functions --jobs "$(nproc)" --text --raw-link --
     echo "REGRESSION: upstream verification failed (see .scratch/gate-verify.json)"
     rc=1
 fi
-if ! python3 - .scratch/gate-verify.json "$BASELINE" <<'PYEOF'
+if ! "${PYTHON3:-python3}" - .scratch/gate-verify.json "$BASELINE" <<'PYEOF'
 import json, sys
 try:
     with open(sys.argv[1]) as handle:
@@ -268,7 +280,7 @@ step_started=${SECONDS:-0}
 if [ -f references/dxsdk8/lib/d3dx8.lib ]; then
     lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target Europa1400Gold_TL.exe --json 2>&1)
     lmrc=$?
-    cnt=$(echo "$lm" | python3 -c 'import json,sys
+    cnt=$(echo "$lm" | "${PYTHON3:-python3}" -c 'import json,sys
 try: print(len(json.load(sys.stdin).get("findings", [])))
 except Exception: print("ERR")' 2>/dev/null)
     echo "d3dx8 lib-match findings: $cnt"
@@ -307,7 +319,7 @@ for spec in "server.dll:original/Server/server.dll" \
         continue
     fi
     det=$(rebrew toolchain detect "$bin" --target "$tgt" --json 2>&1)
-    line=$(echo "$det" | python3 -c '
+    line=$(echo "$det" | "${PYTHON3:-python3}" -c '
 import json, sys
 try:
     d = json.load(sys.stdin)
@@ -364,7 +376,7 @@ elif [ -z "$pins" ]; then
     echo "no per-file toolchain pins"
 else
     srv_codegen=$(rebrew toolchain detect original/Server/server.dll --target server.dll --json 2>/dev/null |
-        python3 -c 'import json,sys
+        "${PYTHON3:-python3}" -c 'import json,sys
 try: print(json.load(sys.stdin).get("codegen") or "")
 except Exception: print("")')
     # Unreadable codegen must fail closed: empty/mixed would pass every pin.
@@ -416,7 +428,7 @@ step_done "deliverable byte compare"
 
 echo "== objective PE geometry"
 step_started=${SECONDS:-0}
-if ! rebrew binary pe build/server.dll --json > .scratch/gate-objective.json || ! python3 - .scratch/gate-objective.json <<'PYEOF'
+if ! rebrew binary pe build/server.dll --json > .scratch/gate-objective.json || ! "${PYTHON3:-python3}" - .scratch/gate-objective.json <<'PYEOF'
 import json
 import sys
 

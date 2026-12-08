@@ -322,6 +322,12 @@ def test_dev_extras_are_exactly_pinned() -> None:
     dev = pyproject["project"]["optional-dependencies"]["dev"]
     assert dev
     assert all("==" in req for req in dev), dev
+    # binsync extra floated on `rebrew[binsync]`; the version must be pinned
+    # like every other extra so a lock refresh cannot drift it silently.
+    binsync = pyproject["project"]["optional-dependencies"]["binsync"]
+    assert binsync and all("==" in req for req in binsync), binsync
+    dashboard = pyproject["project"]["optional-dependencies"]["dashboard"]
+    assert dashboard and all("==" in req for req in dashboard), dashboard
 
 
 def test_pytest_keeps_every_duration() -> None:
@@ -364,3 +370,26 @@ def test_documented_setup_is_single_dev_sync() -> None:
     assert "\nuv sync --frozen\n" not in build
     contrib = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
     assert "shellcheck" in contrib
+
+
+def test_gate_uses_pinned_python3() -> None:
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert ".venv/bin/python" in gate
+    assert 'PYTHON3="$(command -v python3' in gate
+    # bare python3 adapters must go through the pinned variable (tests pin PATH python3)
+    assert '"${PYTHON3:-python3}"' in gate
+
+
+def test_sdk_inputs_verified_at_configure() -> None:
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert "verify-sdk-inputs.cmake" in cmake
+    sdk = (ROOT / "cmake/verify-sdk-inputs.cmake").read_text(encoding="utf-8")
+    for rel in ("d3dx8.lib", "d3d8.lib", "kernel32.lib"):
+        assert rel in sdk, rel
+    assert "SHA256" in sdk
+
+
+def test_source_date_epoch_default_pinned() -> None:
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert 'set(ENV{SOURCE_DATE_EPOCH} "0")' in cmake
+    assert "LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0" in cmake

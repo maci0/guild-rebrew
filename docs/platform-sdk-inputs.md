@@ -35,12 +35,20 @@ its disc image (item `vs.-net-2003`, `VS.NET2003_Disc1.iso`, MD5
 checkout and run nothing from it:
 
 ```sh
-curl -L -o vs_setup.msi \
-  "https://archive.org/download/vs.-net-2003/VS.NET2003_Disc1.iso/vs_setup.msi"
-sha256sum vs_setup.msi   # 5858121198bc08fc7603c25edc84b2a96d34bc98027dec6f0fcd8330cbd9b7ba
-7z x -omsi vs_setup.msi _1162_zWin32_b.common.msm
-sha256sum msi/_1162_zWin32_b.common.msm   # cfba5fa9bfc74796a6f10cc91114d3ab7560af57570acc89c6acf116a806ecc0
-7z x -omsm msi/_1162_zWin32_b.common.msm
+(
+  set -eu
+  export LC_ALL=C TZ=UTC
+  curl -fL --proto '=https' -o vs_setup.msi \
+    "https://archive.org/download/vs.-net-2003/VS.NET2003_Disc1.iso/vs_setup.msi"
+  sha256sum -c <<'SUMS'
+5858121198bc08fc7603c25edc84b2a96d34bc98027dec6f0fcd8330cbd9b7ba  vs_setup.msi
+SUMS
+  7z x -omsi vs_setup.msi _1162_zWin32_b.common.msm
+  sha256sum -c <<'SUMS'
+cfba5fa9bfc74796a6f10cc91114d3ab7560af57570acc89c6acf116a806ecc0  msi/_1162_zWin32_b.common.msm
+SUMS
+  7z x -omsm msi/_1162_zWin32_b.common.msm
+)
 ```
 
 The member names carry a component GUID suffix. Copy them to their library names:

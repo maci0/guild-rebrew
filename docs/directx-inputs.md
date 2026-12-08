@@ -38,8 +38,8 @@ checkout and run nothing from it; `7z` only unpacks the installers. Set
 (
   set -eu
   checkout=/path/to/guild-rebrew
-  curl -L -o dx81sdk_full.exe https://archive.org/download/dx81sdk_full/dx81sdk_full.exe
-  curl -L -o en_winxp_sp1_ddk.exe \
+  curl -fL --proto '=https' -o dx81sdk_full.exe https://archive.org/download/dx81sdk_full/dx81sdk_full.exe
+  curl -fL --proto '=https' -o en_winxp_sp1_ddk.exe \
     https://archive.org/download/en_winxp_sp1_ddk.exe/en_winxp_sp1_ddk.exe
   sha256sum -c <<'SUMS'
 73f6791e0ae7f8a1d74f71d8ebe517a79c0cbf03fd344424696fd7a3816d2d02  dx81sdk_full.exe
