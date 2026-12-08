@@ -33,6 +33,7 @@ void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 #define ADDR_6A2818 0x6a2818
 #endif
 /* ADDRESS: GOLDTL 0x00536bb0 */
+/* ADDRESS: GOLD 0x005301d0 */
 /* ADDRESS: GOLDDE 0x0051e570 */
 void d3_UpdateWeatherAndSkyBlend(void)
 {

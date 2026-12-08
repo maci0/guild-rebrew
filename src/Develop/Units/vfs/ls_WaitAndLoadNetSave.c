@@ -33,7 +33,7 @@ void m_FreeTracked(char*);
 
 int amt_fio_LoadAemter(void* stream, int version);
 #include "Develop/Units/d3/client_scene_loader.h"
-int gm_RebuildLoadedReferences(void);
+unsigned int gm_RebuildLoadedReferences(void);
 
 /* ADDRESS: GOLDDE 0x0050ee10 */
 int ls_WaitAndLoadNetSave(void)

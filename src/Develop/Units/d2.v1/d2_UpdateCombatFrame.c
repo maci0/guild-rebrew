@@ -22,8 +22,8 @@ extern int d2_CombatSpecialActionBtnId;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 void d3_UpdateCameraAtScreenEdges(void);
-void cut_UpdateActiveBombs(void);
-void d3_UpdateMineExplosions(void);
+int cut_UpdateActiveBombs(void);
+int d3_UpdateMineExplosions(void);
 ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 int cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
 

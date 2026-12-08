@@ -22,6 +22,7 @@ char d3_DestroyObject(void* object);
 double sqrt(double x);
 
 /* ADDRESS: GOLDTL 0x004cf180 */
+/* ADDRESS: GOLD 0x004ce300 */
 /* ADDRESS: GOLDDE 0x004bc660 */
 int cut_UpdateActiveBombs(void)
 {

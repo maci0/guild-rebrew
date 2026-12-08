@@ -4,8 +4,8 @@
 
 int main_RunFrameLoop(void*, int);
 void d3_UpdateCameraAtScreenEdges(void);
-void cut_UpdateActiveBombs(void);
-void d3_UpdateMineExplosions(void);
+int cut_UpdateActiveBombs(void);
+int d3_UpdateMineExplosions(void);
 
 void cut_RunCombatTickLoop(int dur)
 {

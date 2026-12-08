@@ -4,7 +4,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 int cut_StartSceneCutscene(char *);
-int d3_UpdateWeatherAndSkyBlend(void);
+void d3_UpdateWeatherAndSkyBlend(void);
 void d3_ResetSkyDomeNormals(int, int);
 int sb_LoadSampleBank(char *, int);
 void *gm_StartFilteredEntitySearch(int, int, int);

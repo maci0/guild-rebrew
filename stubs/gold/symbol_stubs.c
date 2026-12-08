@@ -711,6 +711,7 @@ float d3_ViewportX = 0;
 float d3_ViewportY = 0;
 int d3_ViewportZFar = 0;
 int d3_ViewportZNear = 0;
+unsigned char * d3_WeatherSkyLayer = 0;
 float d3_WinterAmbientColorPresets[28] = {0};
 const char d3_ZeroRotationVec4[1] = {0};
 const float d3_ZeroVec4 = 0;
@@ -1649,6 +1650,7 @@ float g_772888 = 0;
 int g_773d68 = 0;
 char g_773d70[1] = {0};
 int g_773d7c = 0;
+int g_773d8c = 0;
 int g_773d94 = 0;
 unsigned char g_773d98 = 0;
 unsigned char g_773d99 = 0;
@@ -1738,6 +1740,8 @@ void* g_7e3f30 = 0;
 int g_7e4408[1] = {0};
 int g_7e4468 = 0;
 int g_7e446c = 0;
+float g_7e4470[1] = {0};
+float g_7e44d0[1] = {0};
 char g_7f3ac4[1] = {0};
 char * g_7f3b24 = 0;
 int g_7f4c00 = 0;
@@ -3987,10 +3991,6 @@ int __cdecl cut_StartSceneCutscene(char * a)
 	return 0;
 }
 
-void __cdecl cut_UpdateActiveBombs(void)
-{
-}
-
 int __cdecl cut_UpdateCombatEffects(void)
 {
 	return 0;
@@ -5033,6 +5033,11 @@ void __cdecl d3_SetRainEffectOptions(int* a, int b, ...)
 {
 }
 
+int __cdecl d3_SetSkyLayerTexture(void)
+{
+	return 0;
+}
+
 void __cdecl d3_SetSkyLayerTransition(int h, int s, int a, float b)
 {
 }
@@ -5072,7 +5077,7 @@ void __cdecl d3_UpdateBuildingSlotVisibility(void)
 {
 }
 
-void __cdecl d3_UpdateMineExplosions(void)
+void __cdecl d3_UpdateFloorLighting(int a)
 {
 }
 
@@ -5082,10 +5087,6 @@ int __cdecl d3_UpdateObjectAnimPose(char* a)
 }
 
 void __cdecl d3_UpdateSceneDetailLevel(int a, int b)
-{
-}
-
-void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 {
 }
 
@@ -5357,11 +5358,6 @@ int __cdecl gm_QuerySeason(void* a)
 
 void __cdecl gm_RankPlayers(int* a, char* b)
 {
-}
-
-unsigned int __cdecl gm_RebuildLoadedReferences(void)
-{
-	return 0;
 }
 
 void __cdecl gm_RefreshLocalMarketStock(int a)

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void cut_UpdateActiveBombs(void);
+int cut_UpdateActiveBombs(void);
 void sb_PlayVoice(int, char*, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);

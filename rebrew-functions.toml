@@ -673153,29 +673153,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:25+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 86.5814696485623
+similarity = 86.581469
 
 ["GOLDTL.0x00525670".verification]
-source_hash = "49b66d1a5bd555f215fc59d42d1724c6a81eb9e1f2fbf0d10eb4be2f78467c50"
+source_hash = "b5710a5c9b242c4922557e03d91f8357d0f12739dd8400ebbdb995459faab540"
 reference_hash = "478e8b5ccfe8a60cb67440536fbcaf1bd99f8eed03b2baa27e9df4d95f54cd76"
 reference_size = "893"
 headers_hash = "fb00f1e015b74ea02852903f22503f38db621d8cd61dbeb78e68d2cfb572df9a"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x525670"
 context_hash = ""
 defines = "(none)"
-input_hash = "84bdd02745db538e948e092b8f43ef5dd4cff89fab081a62fd1ee3276c43be67"
+input_hash = "92dac8305b6b549a64bc3d773fde7993752bc2fd365f02d767d8ad5b475b1f7a"
 aligned_pairs = 271
 target_instructions = 313
 candidate_instructions = 313
 hunks = 30
-similarity = 86.5814696485623
-writer = "verify"
+similarity = 86.581469
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-08T22:20:19+00:00"
 
 [["GOLDTL.0x00525670".status_history]]
 old_status = "STUB"
@@ -815856,7 +815856,11 @@ updated_by = "test"
 ["GOLD.0x004ce300"]
 size = 710
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:45+00:00"
+updated_at = "2026-12-08T22:19:17+00:00"
+file = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+name = "cut_UpdateActiveBombs"
+symbol = "_cut_UpdateActiveBombs"
+kind = "FUNCTION"
 
 ["GOLD.0x004ce300".verification]
 source_hash = "b53fab0127b0d88a5375cd47d35c99b21e7394620369458e1d4bb34d465de7d5"
@@ -815908,6 +815912,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:56+00:00"
 
 ["GOLD.0x004ce300".binding_history.replacement]
+
+[["GOLD.0x004ce300".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004ce300 pairs with GOLDTL 0x004cf180 cut_UpdateActiveBombs: link-order slot and aligned direct call sites both agree; equal sizes"
+changed_at = "2026-12-08T22:19:17.473305+00:00"
+counterpart_va = 0
+
+["GOLD.0x004ce300".binding_history.previous]
+size = 710
+
+["GOLD.0x004ce300".binding_history.previous.verification]
+source_hash = "b53fab0127b0d88a5375cd47d35c99b21e7394620369458e1d4bb34d465de7d5"
+reference_hash = "a7ae556d3333cc0120d634df135f1251d8a830f325841ec3751dc08362de8acf"
+reference_size = "710"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4ce300"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "d0b7d787462a113fb1b0d95ab7aa38e86d526648c70150d39f5c688ef4bee209"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:56+00:00"
+
+["GOLD.0x004ce300".binding_history.replacement]
+file = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+name = "cut_UpdateActiveBombs"
+symbol = "_cut_UpdateActiveBombs"
+kind = "FUNCTION"
 ["GOLD.0x004b5950"]
 size = 716
 updated_by = "rehome"
@@ -825426,7 +825462,11 @@ kind = "FUNCTION"
 ["GOLD.0x004ce830"]
 size = 827
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:45+00:00"
+updated_at = "2026-12-08T22:19:29+00:00"
+file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
+name = "d3_UpdateMineExplosions"
+symbol = "_d3_UpdateMineExplosions"
+kind = "FUNCTION"
 
 ["GOLD.0x004ce830".verification]
 source_hash = "b80d7afa95222a5bd859a7f70744360c645b5f81652cfbc4744f5059bb1487c8"
@@ -825478,6 +825518,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:56+00:00"
 
 ["GOLD.0x004ce830".binding_history.replacement]
+
+[["GOLD.0x004ce830".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004ce830 pairs with GOLDTL 0x004cf6b0 d3_UpdateMineExplosions: link-order slot and aligned direct call sites both agree; equal sizes"
+changed_at = "2026-12-08T22:19:29.081657+00:00"
+counterpart_va = 0
+
+["GOLD.0x004ce830".binding_history.previous]
+size = 827
+
+["GOLD.0x004ce830".binding_history.previous.verification]
+source_hash = "b80d7afa95222a5bd859a7f70744360c645b5f81652cfbc4744f5059bb1487c8"
+reference_hash = "8fc8dd0c7469f8154db03fd4087b89f1d5e02b4292d127ec16c0e2d93ff3b4ba"
+reference_size = "827"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4ce830"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "449a915c86a4651134bbb46e760482d5936dbfadfbce2e04f4959dce7fa684ae"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:56+00:00"
+
+["GOLD.0x004ce830".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
+name = "d3_UpdateMineExplosions"
+symbol = "_d3_UpdateMineExplosions"
+kind = "FUNCTION"
 ["GOLD.0x0056ba20"]
 size = 829
 updated_by = "test"
@@ -829859,7 +829931,11 @@ kind = "FUNCTION"
 ["GOLD.0x005206e0"]
 size = 893
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:47+00:00"
+updated_at = "2026-12-08T22:21:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_RebuildLoadedReferences.c"
+name = "gm_RebuildLoadedReferences"
+symbol = "_gm_RebuildLoadedReferences"
+kind = "FUNCTION"
 
 ["GOLD.0x005206e0".verification]
 source_hash = "d521c8d47f5170b83b1141b08814c465daf68ac68374c7525a3a52a8e5b66d69"
@@ -829911,6 +829987,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x005206e0".binding_history.replacement]
+
+[["GOLD.0x005206e0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005206e0 pairs with GOLDTL 0x00525670 gm_RebuildLoadedReferences: link-order slot and aligned direct call sites both agree; equal sizes"
+changed_at = "2026-12-08T22:21:23.134046+00:00"
+counterpart_va = 0
+
+["GOLD.0x005206e0".binding_history.previous]
+size = 893
+
+["GOLD.0x005206e0".binding_history.previous.verification]
+source_hash = "d521c8d47f5170b83b1141b08814c465daf68ac68374c7525a3a52a8e5b66d69"
+reference_hash = "e5680165c5afe4366e1d658d2f277ed08e7d47cd515f4c9e988aade763f53cc8"
+reference_size = "896"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5206e0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "4a250c4311d967c1b7ced454d82c90f0d65eeb6621b6196c45d1c43a8a8d59fb"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x005206e0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_RebuildLoadedReferences.c"
+name = "gm_RebuildLoadedReferences"
+symbol = "_gm_RebuildLoadedReferences"
+kind = "FUNCTION"
 ["GOLD.0x00564780"]
 size = 896
 updated_by = "blocker"
@@ -845482,25 +845590,36 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x005b7f20".binding_history.replacement]
 ["GOLD.0x005301d0"]
 size = 1220
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:47+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:20:01+00:00"
+file = "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c"
+name = "d3_UpdateWeatherAndSkyBlend"
+symbol = "_d3_UpdateWeatherAndSkyBlend"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 97.222222
 
 ["GOLD.0x005301d0".verification]
-source_hash = "d9f342d419c6a2207501535d56e94f3235e046ea4aba6275c9ebbb85ff8cd4d8"
+source_hash = "84814ca2168d15e4e5a1991d7a08fe378545fa460156e4088d0c1e6b57cdd9b9"
 reference_hash = "fc0564ab782d46710e72ec12745d2589ef1d734992072294cf18f54d9d71f3c4"
 reference_size = "1220"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "e41ed2540641b1ad06ce992265df12105c254908875bdf04583e09d4b4bdbab3"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5301d0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "26b33f40d9a096e5b8360463ee4bfe41c2d361f481a1731a4f9ae16d0f29adde"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:58+00:00"
+defines = "REBREW_GOLD"
+input_hash = "edfab1fea59f327e3e833f7c597798ea34518b2995b34421dbc86de173d5e9aa"
+aligned_pairs = 350
+target_instructions = 360
+candidate_instructions = 360
+hunks = 10
+similarity = 97.222222
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T22:20:01+00:00"
 
 [["GOLD.0x005301d0".binding_history]]
 action = "retire"
@@ -845535,6 +845654,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x005301d0".binding_history.replacement]
+
+[["GOLD.0x005301d0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005301d0 pairs with GOLDTL 0x00536bb0 d3_UpdateWeatherAndSkyBlend: every aligned direct call site in functions bound in both clients resolves to this pair; equal sizes"
+changed_at = "2026-12-08T22:19:53.538733+00:00"
+counterpart_va = 0
+
+["GOLD.0x005301d0".binding_history.previous]
+size = 1220
+
+["GOLD.0x005301d0".binding_history.previous.verification]
+source_hash = "d9f342d419c6a2207501535d56e94f3235e046ea4aba6275c9ebbb85ff8cd4d8"
+reference_hash = "fc0564ab782d46710e72ec12745d2589ef1d734992072294cf18f54d9d71f3c4"
+reference_size = "1220"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5301d0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "26b33f40d9a096e5b8360463ee4bfe41c2d361f481a1731a4f9ae16d0f29adde"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x005301d0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c"
+name = "d3_UpdateWeatherAndSkyBlend"
+symbol = "_d3_UpdateWeatherAndSkyBlend"
+kind = "FUNCTION"
 ["GOLD.0x00595ae0"]
 size = 1222
 updated_by = "verify"

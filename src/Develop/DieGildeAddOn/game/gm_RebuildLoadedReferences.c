@@ -13,6 +13,11 @@ typedef struct {
 	char pad188[0x21c - 0x188];
 } Ent525670;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+extern unsigned short * lpObjekteINST;
+extern char gm_InWorldHud;
+#endif
 extern int gm_LookupEntityRecordById(int);
 extern int gm_StartFilteredEntitySearch(int, int, int);
 extern int gm_ResolveEntityById(int*, int, int, int);
@@ -29,6 +34,7 @@ extern int g_773d8c;
  * from the owner chains of the loaded objects, every live game object runs its
  * per-kind reset handler, and the remaining reference tables are rebuilt. */
 /* ADDRESS: GOLDTL 0x00525670 */
+/* ADDRESS: GOLD 0x005206e0 */
 /* ADDRESS: GOLDDE 0x0050e940 */
 unsigned int gm_RebuildLoadedReferences(void)
 {

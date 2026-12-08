@@ -128,7 +128,7 @@ extern void ch_Update();
 extern void ch_UpdateCharacterObjectPositions();
 extern void gm_UpdateWeatherWave();
 extern void d3_UpdateCannonProjectiles();
-extern void d3_UpdateWeatherAndSkyBlend();
+extern void d3_UpdateWeatherAndSkyBlend(void);
 extern void d3snd_UpdateRainSoundTier();
 extern void gm_UpdateAmbientAudio();
 extern void d3snd_UpdateVoiceQueue();

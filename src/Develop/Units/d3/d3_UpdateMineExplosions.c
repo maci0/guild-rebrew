@@ -34,6 +34,7 @@ int d3_BuildFloorGeometry(int m);
 int d3_UpdateFloorLighting(int m);
 
 /* ADDRESS: GOLDTL 0x004cf6b0 */
+/* ADDRESS: GOLD 0x004ce830 */
 /* ADDRESS: GOLDDE 0x004bcb90 */
 int d3_UpdateMineExplosions(void)
 {

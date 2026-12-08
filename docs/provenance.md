@@ -39270,3 +39270,11 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: link-order neighbor map (.scratch/nb4.csv, equal gap counts and sizes). he_consolidated.c only passes both addresses to cut_RegisterEventCallbacks; .scratch/cmp_caller.sh reported SAME on GoldTL, GoldDE and Gold.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold bomb, mine, weather and reload twins
+
+- Change: aligned caller prototypes to the definitions' return types (cut_UpdateActiveBombs and d3_UpdateMineExplosions to int in cut_RunCombatTickLoop.c, d2_UpdateCombatFrame.c, gm_HandleCannonAimInput.c; d3_UpdateWeatherAndSkyBlend to void in cut_SetupBattleArena.c and main_RunFrameLoop.c; gm_RebuildLoadedReferences to unsigned int in ls_WaitAndLoadNetSave.c). Added Gold-only externs (lpObjektePROT, lpObjekteINST, gm_InWorldHud) to gm_RebuildLoadedReferences.c, which game_data.h hides from Gold.
+- Bound: GOLD 0x004ce300 cut_UpdateActiveBombs (TL 0x004cf180, SIZE_MISMATCH 91/726), 0x004ce830 d3_UpdateMineExplosions (TL 0x004cf6b0, SIZE_MISMATCH 311/829), 0x005206e0 gm_RebuildLoadedReferences (TL 0x00525670, SIZE_MISMATCH 495/901), 0x005301d0 d3_UpdateWeatherAndSkyBlend (TL 0x00536bb0, NEAR_MATCHING 1177/1220).
+- Evidence: the first three appear in both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv); d3_UpdateWeatherAndSkyBlend only in the call-site map. Every edited caller: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold; gm_RebuildLoadedReferences itself unchanged on GoldTL and GoldDE.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.
