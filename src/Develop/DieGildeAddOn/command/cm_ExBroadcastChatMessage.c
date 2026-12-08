@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern volatile int gm_GameTicks;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
 extern char lb_QuickChatBuffer[];
 extern char str_dollar_A[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x004b9f30 */
 int cm_ExBroadcastChatMessage(char* cmd, char* result)

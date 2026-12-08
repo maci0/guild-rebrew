@@ -2,9 +2,9 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);

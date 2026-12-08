@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern volatile int gm_GameTicks;
 struct cut_4c9d10 {
 	int f0;
 	int time;
@@ -12,7 +13,6 @@ struct cut_4c9d10 {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-extern volatile int gm_GameTicks;
 
 int sprintf(char*, char*, ...);
 

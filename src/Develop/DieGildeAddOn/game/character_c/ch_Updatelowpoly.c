@@ -5,17 +5,9 @@
 extern char d3_Universes[];
 
 #if defined(REBREW_GOLD)
-typedef struct D3_ANIMATION_OPTIONS {
-    unsigned char mode;
-    unsigned char layer;
-    unsigned char pad2[2];
-    unsigned int loop : 1;
-    unsigned int reverse : 1;
-    unsigned int pad4 : 30;
-    unsigned char blend : 1;
-    unsigned char queue : 1;
-    unsigned char pad8[3];
-} D3_ANIMATION_OPTIONS;
+/* d3_animation.h declares d3_FindAnimByName/d3_LoadAnimStream with different
+ * signatures than the GOLD-branch prototypes below; include only the type. */
+#include "Develop/Units/d3/d3_animation_options.h"
 void d3_SetObjectVisible(char*, int);
 void d3_UpdateObjectLighting(char*);
 int CompareVector3WithinTolerance(float*, float*, float);

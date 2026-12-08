@@ -1,6 +1,5 @@
 extern int io_SwapMouseButtonsFlag;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int io_OptGameSpeed;
 extern float ch_GameWalkSpeedScale;
 extern int io_OptMouseSpeed;
 

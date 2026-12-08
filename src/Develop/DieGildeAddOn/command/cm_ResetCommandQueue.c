@@ -18,10 +18,10 @@ typedef COMMAND_STATUS_SLOT cell10;
 extern int cm_SessionQuitEntityId;
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern volatile int gm_GameTicks;
 
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 extern char* nt_RecvBuffer;
-extern volatile int gm_GameTicks;
 extern unsigned int cm_NextLocalTickDeadline;
 
 

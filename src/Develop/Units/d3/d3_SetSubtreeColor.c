@@ -2,12 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-/* SIZE 0x3 */
-typedef struct {
-	unsigned char r;
-	unsigned char g;
-	unsigned char b;
-} RGB_COLOR;
+#include "Develop/Units/d2.v1/rgb.h"
 
 void d3_VisitSceneObjects(int a, char* e, int mask, void (* cb)(void), RGB_COLOR* c);
 

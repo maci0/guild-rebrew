@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern unsigned short gm_GameTimeHour;
 
 
 #include <string.h>
@@ -15,7 +16,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* g_14ad474;
-extern unsigned short gm_GameTimeHour;
 
 
 int gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);

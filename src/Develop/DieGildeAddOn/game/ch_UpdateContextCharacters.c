@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern volatile int gm_GameTicks;
+extern float flt_0_01;
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 #include <string.h>
 
 typedef struct OBJECT_COLOR { unsigned char a, b, c, d; } OBJECT_COLOR;
 
-extern volatile int gm_GameTicks;
-extern float flt_0_01;
 
 char* gm_LookupWeaponSpec(int);
 unsigned int cut_RandMod(unsigned int);

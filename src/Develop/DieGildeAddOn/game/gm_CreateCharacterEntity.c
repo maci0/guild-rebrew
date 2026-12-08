@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/rebrew_types.h"
@@ -10,7 +11,6 @@
 
 #include "Develop/DieGildeAddOn/game/preset_character.h"
 extern unsigned char g_slot_table[];
-extern int gm_AllEntitiesControllable;
 
 int gm_RandomMod(unsigned short n);
 double gm_RandomFloat01(void);

@@ -3,10 +3,10 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/he_message_99.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);

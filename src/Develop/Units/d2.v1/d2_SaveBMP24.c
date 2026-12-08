@@ -31,12 +31,7 @@ typedef struct BmpInfo {
 } BmpInfo;
 /* SIZE 0x2c */
 
-typedef struct RGB_COLOR {
-	unsigned char r;
-	unsigned char g;
-	unsigned char b;
-} RGB_COLOR;
-/* SIZE 0x3 */
+#include "Develop/Units/d2.v1/rgb.h"
 
 
 /* Writes a top-down 24-bit BMP from w*h RGB pixels (rows of at most 1024).

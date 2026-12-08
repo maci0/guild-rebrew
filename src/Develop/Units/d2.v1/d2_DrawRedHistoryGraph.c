@@ -5,14 +5,7 @@
 #include "Develop/client_types.h"
 typedef GRAPH_SAMPLE Sample;
 
-/* SIZE 0x28 */
-typedef struct {
-	int id;
-	float a;
-	float b;
-	float c;
-	char pad10[0x18];
-} GRAPH_VALUE;
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 

@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 extern unsigned short gm_GameTimeHour;
+
 
 /* ADDRESS: GOLDDE 0x0048d080 */
 int ai_ScoreDunkleEcke(float* o1, float* o2, int a3, unsigned short* e, int skip, AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult)

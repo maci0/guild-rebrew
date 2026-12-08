@@ -2,8 +2,6 @@
 #include <string.h>
 
 extern void * evt_ScriptErrorLog;
-extern void * evt_GlobalVariables;
-extern int evt_GlobalVariableCount;
 void* m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLD 0x0042b050 */
