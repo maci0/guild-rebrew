@@ -136,11 +136,18 @@ python-version = "3.15"
 extra-paths = ["scripts"]
 
 [tool.ty.rules]
+# Only strict rule in ty 1.3.0; every invocation passes
+# `--error-on-warning`, so warnings block like errors (ty has no
+# strict-mode flag; this config is the strictest the pinned version
+# exposes). Untyped defs are already covered: ruff ANN is selected.
 redundant-condition-strict = "error"
 
 [tool.ty.src]
 include = ["scripts", "tests"]
 
+# Black is the sole Python formatter; ruff governs lint/import order
+# only (`ruff format` would be a second formatter disagreeing with
+# black, so it is never wired into any gate). Keep both caps at 100.
 [tool.black]
 target-version = ["py315"]
 line-length = 100

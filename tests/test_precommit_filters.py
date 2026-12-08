@@ -171,6 +171,22 @@ def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("stubs/goldtl/matrix_reflect.c")
 
 
+def test_gate_covers_every_hook_or_records_why_not() -> None:
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert "clang-tidy and no-library-code stay hook-only" in gate
+    assert "Any new hook must" in gate
+    for needle in (
+        "ruff check scripts tests",
+        "black --check scripts tests",
+        "ty check scripts tests --error-on-warning",
+        "check_c89_hygiene.py --check",
+        "check_gate_configs.py",
+        "shellcheck scripts/gate.sh .githooks/pre-push",
+        "cmake-lint --config-files=.cmake-format.json",
+    ):
+        assert needle in gate, needle
+
+
 def test_pyproject_selects_python_linters() -> None:
     for hook_id in ("black", "ruff", "ty"):
         assert hook_id in _selected("pyproject.toml"), hook_id

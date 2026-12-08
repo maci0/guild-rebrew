@@ -12,6 +12,16 @@
 # performance-no-int-to-ptr, bugprone-implicit-widening-of-multiplication-result,
 # readability-isolate-declaration, misc-unused-parameters,
 # bugprone-reserved-identifier) stay off until their sites are fixed.
+# Braces are nonetheless required for new C code: .clang-format
+# InsertBraces: true covers control statements on touched files via
+# the clang-format hook and `make fmt-c-check`, so the goto-fail class
+# is formatter-enforced on changed files even though this check cannot
+# run tree-wide.
+# Re-probed 2026-12-08 on GetSampleHandle.c, KillSampleBank.c and
+# stubs/goldtl/ctl_locale_stubs.cpp: cert-*/clang-analyzer-* and the
+# remaining bugprone/misc/performance groups stay off -- MSVC headers
+# and __int64 fail host-clang parse before findings on most TUs, so
+# enabling them would manufacture parse noise, not coverage.
 Checks: >
   -*,
   bugprone-branch-clone,

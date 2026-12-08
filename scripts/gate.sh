@@ -166,6 +166,14 @@ step_done "rebrew lint"
 # pre-commit until now, so a broken config or a red run merged unseen
 # whenever hooks were not installed; the gate now blocks on them like
 # every other check. Skipped only when uv is absent; print says so.
+# The blocking set must also cover the pre-commit hooks that select by
+# path but run no tool here: gate-configs (below), c89-hygiene (below),
+# cmake-lint (below) and shellcheck (below) are in; clang-format,
+# clang-tidy and no-library-code stay hook-only because host clang
+# cannot parse most MSVC TUs and the library screen needs original/ +
+# toolchain images (see Makefile `check` comment). Any new hook must
+# join this set or record why it cannot -- hook-only analysis merged
+# unseen on the hook-less gate path before.
 echo "== python lint (ruff/black/ty)"
 if command -v uv >/dev/null 2>&1; then
     sub_started=${SECONDS:-0}
@@ -256,7 +264,7 @@ if command -v uv >/dev/null 2>&1; then
     step_skipped=0
 else
     echo "REGRESSION: uv not found -- python analysis cannot run"
-    step_skip "python lint" "uv not found -- ruff/black/ty/bash -n/shellcheck/c89 hygiene/gate-configs parse did not run"
+    step_skip "python lint" "uv not found -- ruff/black/ty/bash -n/shellcheck/c89 hygiene/gate-configs parse/cmake-lint did not run"
     rc=1
 fi
 step_done_if_ran "python lint"
