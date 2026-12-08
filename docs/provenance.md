@@ -38873,3 +38873,5 @@ Verified the eight-byte `VC20XC00` spans in `.text` at English `0x1001e7d4` and 
 ## 2026-12-08 Guild Rebrew logo
 
 Added a guildhall woodcut with a pixelated edge to identify the reconstruction in the README. The maintainer requested the logo. Verified the lettering and local image path.
+
+At the maintainer’s request, replaced the square fragments with incoming hexadecimal bytes forming a stone arch. Checked the revised banner and README reference.
