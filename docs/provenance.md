@@ -39142,3 +39142,11 @@ CMake lint findings exposed by the combined gate.
 - Reason: setup claimed CMake 3.21+ but only probed existence, so a 3.19 install passed setup and failed at configure (`cmake_minimum_required`); GoldTL configure (`llvm-ar`) and the server gate (`wine`/mingw) likewise failed minutes in instead of at setup. The missing-env hint sent Python-only contributors through docker/unshare/toolchain probes they do not need.
 - Evidence: fake `cmake 3.19.0` first on PATH -> `cmake 3.19 too old (3.21+ required...)` before any sync; real-tree `make setup` still fails closed naming missing `shellcheck` on this host.
 - Verification: ruff/black/ty/gate-configs clean; `tests/test_build_modes.py` 48 passed; full suite 252 passed. `make lint`/`make check` fail closed naming `shellcheck` (absent on this host, not installed). Decision owner: contributor-path lane 2 (AUTO_FIX).
+
+## 2026-12-09 Release 1.42.0
+
+At the maintainer's request, merged three archived branches on top of
+`1f5ddddae`. Kept main's current type-checking, build and chart files in
+overlaps. The merge tree matched the upstream tree before the chart refresh
+and version bump. The script suite passed all 255 tests, and both existing
+server DLLs matched their reference files byte for byte.
