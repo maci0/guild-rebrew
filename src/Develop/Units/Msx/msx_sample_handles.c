@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int msx_SampleHandleLimit;
 int msx_CountActiveWaveDrivers(void);
-typedef void (__stdcall* g_66244c_f)(int, int);
-extern g_66244c_f imp_AIL_set_preference;
+typedef void (__stdcall* MSX_SET_PREFERENCE_FN)(int, int);
+extern MSX_SET_PREFERENCE_FN imp_AIL_set_preference;
 
 
 

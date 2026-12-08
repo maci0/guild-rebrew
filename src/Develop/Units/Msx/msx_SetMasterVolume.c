@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
-typedef void (__stdcall* g_6623b0_f)(int, int);
-extern g_6623b0_f imp_AIL_set_digital_master_volume;
+typedef void (__stdcall* MSX_SET_DIGITAL_MASTER_VOLUME_FN)(int, int);
+extern MSX_SET_DIGITAL_MASTER_VOLUME_FN imp_AIL_set_digital_master_volume;
 
 
 /* ADDRESS: GOLDDE 0x00424a70 */

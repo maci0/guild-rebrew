@@ -1,6 +1,6 @@
-typedef void (__stdcall* g_662408_f)(int);
+typedef void (__stdcall* MSX_CLOSE_STREAM_FN)(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern g_662408_f imp_AIL_close_stream;
+extern MSX_CLOSE_STREAM_FN imp_AIL_close_stream;
 
 
 int msx_FindStreamDriverIndex(int);

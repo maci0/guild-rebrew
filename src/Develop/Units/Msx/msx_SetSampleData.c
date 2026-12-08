@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* g_662398_f)(int, int, int, int, int);
-extern g_662398_f msx_SetNamedSampleFileFn;
+typedef int (__stdcall* MSX_SET_NAMED_SAMPLE_FILE_FN)(int, int, int, int, int);
+extern MSX_SET_NAMED_SAMPLE_FILE_FN msx_SetNamedSampleFileFn;
 
 
 /* ADDRESS: GOLDDE 0x00424ee0 */

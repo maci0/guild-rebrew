@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/client_timer.h"
-typedef unsigned int (__stdcall* g_662324_f)(void*, unsigned int);
-typedef unsigned int (__stdcall* g_662320_f)(unsigned int);
-typedef int (__stdcall* g_66231c_f)(unsigned int, unsigned int, void*, unsigned long, unsigned int);
+typedef unsigned int (__stdcall* TIME_GET_DEV_CAPS_FN)(void*, unsigned int);
+typedef unsigned int (__stdcall* TIME_BEGIN_PERIOD_FN)(unsigned int);
+typedef int (__stdcall* TIME_SET_EVENT_FN)(unsigned int, unsigned int, void*, unsigned long, unsigned int);
 extern unsigned int tb_TimeCaps[2];
-extern g_662324_f imp_timeGetDevCaps;
-extern g_662320_f imp_timeBeginPeriod;
-extern g_66231c_f imp_timeSetEvent;
+extern TIME_GET_DEV_CAPS_FN imp_timeGetDevCaps;
+extern TIME_BEGIN_PERIOD_FN imp_timeBeginPeriod;
+extern TIME_SET_EVENT_FN imp_timeSetEvent;
 extern unsigned int (__stdcall *imp_timeGetTime)(void);
 
 

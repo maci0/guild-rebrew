@@ -1,7 +1,7 @@
-typedef void (__stdcall* g_6623bc_f)(int);
+typedef void (__stdcall* MSX_RELEASE_SAMPLE_HANDLE_FN)(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-extern g_6623bc_f imp_AIL_release_sample_handle;
+extern MSX_RELEASE_SAMPLE_HANDLE_FN imp_AIL_release_sample_handle;
 
 
 /* ADDRESS: GOLDDE 0x00424f30 */
