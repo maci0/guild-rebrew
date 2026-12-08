@@ -28,7 +28,7 @@ measured, native, callee/global/review (client) or callee/review (server),
 gapmnem (with gap/dup). It skips German addresses in `map-exclude.csv` and
 addresses already bound to another definition. `rebrew test --all --target GildeGold_TL.exe` measures them.
 
-Historical baseline 2026-11-27 (upstream a66112fe), recorded at the time —
+Historical baseline 2026-11-27 (upstream a66112fe), recorded at the time --
 not current coverage (see `docs/TODO.md` for the current snapshot): 4,141 twins bound, 3,126 byte-identical (132 EXACT, 2,994 RELOC),
 38.3 % of German `.text`. Of the English-matched twins 3,125 of 3,509 match; 364 NEAR_MATCHING and 20 STUB are
 German-specific work. The 505 SIZE_MISMATCH are unfinished in English too.

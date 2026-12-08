@@ -1,7 +1,7 @@
 # DirectX archive inputs
 
 GoldTL selects `references/dxsdk8/lib/d3dx8.lib` in `rebrew-project.toml`
-(`D3DX8`); the file must already be present locally — CMake does not fetch or
+(`D3DX8`); the file must already be present locally -- CMake does not fetch or
 verify it (only the Miles `mss32.lib` pin is enforced for the client builds,
 and the XP archive/member hashes below). CMake also links the three import
 libraries below, all objects matching `references/dxsdk8/supp/*.obj`, and two

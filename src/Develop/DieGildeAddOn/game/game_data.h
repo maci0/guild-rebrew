@@ -8,8 +8,6 @@
  *   - consult the managed data row for the current storage owner.
  *
  *
- *
- *
  *   - a string the reference stores as a literal stays a literal in the
  *     TU that uses it.  A named array in that TU is emitted before the
  *     literals.

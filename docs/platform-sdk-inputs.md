@@ -10,7 +10,7 @@ These are Microsoft files. Supply them locally under `references/vs2003-psdk/lib
 (ignored by git); they are not release assets. Only the German server link (`server_de_dll`, in
 `cmake/server.cmake`) selects them, when `references/vs2003-psdk/lib/kernel32.lib` exists (a
 `BEFORE` link-directory override); without the local copies it keeps VC6's. No other target selects
-them yet, even though the hints match both T&L clients and Gold — those links still resolve the
+them yet, even though the hints match both T&L clients and Gold -- those links still resolve the
 import libraries through the toolchain image.
 
 ## Local files
