@@ -58,7 +58,7 @@ line-length = 100
 # scripts+tests and are enabled outright. S is enabled with the subprocess and
 # assert uses below scoped per-file: these are local dev scripts and tests
 # driving trusted local tools, not shipped code, so the calls stay but a new
-# unscoped use fails. PLW1510 is enabled; its 3 sites now pass check=False.
+# unscoped use fails. PLW1510 is enabled; its sites pass check=False.
 # ANN, FIX, G, YTT, PLE, RUF100 and PIE810 (TC scoped below) also pass and are
 # enabled outright; verified with `ruff check --select` on scripts+tests.
 # PLR5501/PLR1714 also pass (3 elif sites + 1 merged comparison fixed at

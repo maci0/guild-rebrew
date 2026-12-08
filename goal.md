@@ -10,7 +10,8 @@ Recover the developers' likely readable C89 source in one tree. Each edition’s
 | `GildeGold_TL.exe` | German v2.06 D3D8 client | `original/de/GildeGold_TL.exe` |
 | `server_de.dll` | German v2.06 server | `original/de/server.dll` |
 
-Both servers build as `server.dll`. Select the German target with `server_de.dll`. [Target configuration](rebrew-project.toml)
+Both servers build as `server.dll` (German target `server_de.dll`).
+[Target configuration](rebrew-project.toml)
 
 ## Priorities
 

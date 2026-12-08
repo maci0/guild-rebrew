@@ -223,10 +223,10 @@ if(REBREW_BUILD_GOLDTL)
     # Force the reference's import members; see layout/.../import-includes.rsp.
     target_link_options(europa1400gold_tl PRIVATE
       "@${PROJECT_SOURCE_DIR}/layout/Europa1400Gold_TL.exe/import-includes.rsp")
-    # The old forced-member list was removed on 2026-10-30 and remains in
-    # layout/Europa1400Gold_TL.exe/d3dx8-includes.rsp as historical evidence.
-    # readd-symbols.rsp still forces archive symbols. The explicit member list
-    # is currently empty; neither list proves original provider selection.
+    # layout/Europa1400Gold_TL.exe/d3dx8-includes.rsp (68 /INCLUDE lines) is
+    # historical evidence for the forced-member list removed on 2026-10-30;
+    # stubs/goldtl/readd-symbols.rsp (762 /INCLUDE lines) still forces archive
+    # symbols. Neither list proves original provider selection.
     # Compile the C++ CTL globals explicitly with /TP.
     # Link the resulting object after the archives; the member list is optional.
     set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")

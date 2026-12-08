@@ -16,10 +16,10 @@ matches 249 of its 249 functions (232 `EXACT`, 17 `RELOC`) and
 776 of 776 data comparisons.
 [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
-Snapshot under pinned Rebrew 6.118.0. A prior 6.116.0 lint run reported
-5,301 files passed per target with zero errors; its W020
-(inline `__asm` without recorded original-assembly provenance) and W031
-(unchecked/stale type bindings) warnings may have changed since.
+Snapshot under pinned Rebrew 6.118.0. Re-run
+`uv run --frozen rebrew lint --warnings-as-errors --all-targets` for current
+warnings (W020: inline `__asm` without recorded original-assembly
+provenance; W031: unchecked/stale type bindings).
 
 ## Open work
 

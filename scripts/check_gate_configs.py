@@ -8,7 +8,7 @@ selected by those paths (see ``.pre-commit-config.yaml``) and validates
 that each still parses for the tool that reads it; a missing tool or an
 unreadable file fails closed instead of passing silently. With file
 arguments (how the hook runs) only those files are validated -- parsing
-the 35 MB managed store on an unrelated config commit wastes seconds;
+the ~34 MB managed store on an unrelated config commit wastes seconds;
 with none, every gate-read config is validated, including script/stub/
 layout/vendor TOML and the db/ JSON inventories (parse only).
 

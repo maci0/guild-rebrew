@@ -10,9 +10,9 @@ sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7
 make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit/git/clang-format/clang-tidy/shellcheck missing
 ```
 
-Install `uv` first (see docs/build.md#prerequisites); `make setup` names it
-if missing (and likewise pre-commit/git/clang-format/clang-tidy/shellcheck).
-`curl` is for the SDK download steps in docs/build.md.
+Install `uv` first (see docs/build.md#prerequisites); `make setup` names
+missing tools (`uv`, pre-commit, git, clang-format/clang-tidy, shellcheck).
+`curl` serves the SDK downloads in docs/build.md.
 
 ```sh
 make help    # list every entry point
@@ -45,8 +45,8 @@ make check   # = make lint + make test; see `make help` for each piece
 `make lint` is whole-tree: ruff + black --check + mypy + c89 hygiene +
 gate-configs parse + bash -n/shellcheck + cmake-lint. It fails fast,
 before any stage runs, if `shellcheck` or `pre-commit` is missing
-(naming the apt install); the hooks need `clang-format`/`clang-tidy`
-too. The native server
+(naming the apt install); the commit hooks also need
+`clang-format`/`clang-tidy`. The native server
 gate (`scripts/gate.sh`, docs/build.md#run-the-server-gate) is separate:
 it needs `original/`, toolchain images and Wine, and writes verdicts --
 run it only from stable sources, not as part of `make check`.
@@ -58,7 +58,7 @@ Append reversals as new entries; never edit an old entry.
 No CI workflow runs in-repo; `.pre-commit-config.yaml` (installed above)
 is the local gate and the pre-push hook refreshes README stats. The
 hooks also run `clang-format`, `clang-tidy` and `no-library-code` on
-staged C files only -- the tree is not formatted wholesale, so
+staged files only (`clang-format` on C/C++, `clang-tidy` on C) -- the tree is not formatted wholesale, so
 `pre-commit run --all-files` fails on untouched files by design; run
 `make lint` for the whole-tree check. To run the same clang-format check
 locally before committing, use `make fmt-c-check` (C/C++ files changed vs

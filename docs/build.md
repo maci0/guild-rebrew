@@ -24,16 +24,15 @@ by Docker. The runner also needs rootless overlayfs, `openat2`, `pidfd_open`
 and `close_range`. The namespace check covers only part of these requirements. See the
 [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
 
-The client builds and the SDK extraction steps also need `llvm-ar`, `7z` and
-`cabextract`. CMake fails to configure GoldTL without `llvm-ar`. On Debian/Ubuntu:
+The client builds and SDK extraction also need `llvm-ar`, `7z` and
+`cabextract` (CMake fails to configure GoldTL without `llvm-ar`). On Debian/Ubuntu:
 
 ```sh
 sudo apt-get install llvm p7zip-full cabextract curl
 ```
 
 The pre-commit hooks (`.pre-commit-config.yaml`) also need `clang-format`,
-`clang-tidy` and `pre-commit`. Without them those hooks fail with
-`Executable ... not found`. On Debian/Ubuntu:
+`clang-tidy` and `pre-commit` (missing executables fail the hook). On Debian/Ubuntu:
 
 ```sh
 sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
@@ -41,8 +40,9 @@ sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
 
 CMake compiles C through the configured backend (`unshare` in
 `rebrew-project.toml`) inside the pinned image. Timestamped links and
-export generation use Wine to reproduce the native clocks. For direct object
-comparisons, run `REBREW_RUNNER=wibo uv run --frozen rebrew test`.
+export generation use Wine (`REBREW_RUNNER=wine`) to reproduce the native
+clocks. For direct object comparisons, run
+`REBREW_RUNNER=wibo uv run --frozen rebrew test`.
 
 ## Project environment
 
@@ -138,11 +138,11 @@ download, extraction and hash steps.
 | English server | none | |
 | German server | Platform SDK import libraries in `references/vs2003-psdk/lib/` | [Platform SDK inputs](platform-sdk-inputs.md) |
 | Gold | Miles 6.1c `references/mss-6.1c/mss32.lib` | [Miles 6.1c](../references/mss-6.1c/README.md) |
-| GoldTL | Miles 6.1c; `d3dx8.lib` from project config, plus `ddraw.lib`, `dinput8.lib` and `d3d8.lib` added by CMake, in `references/dxsdk8/lib/`; `d3dx8-xpsp1.lib` objects extracted at configure time; and `references/dxsdk8/supp/*.obj` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
+| GoldTL | Miles 6.1c; `d3dx8.lib` from project config, plus `ddraw.lib`, `dinput8.lib` and `d3d8.lib` added by CMake, in `references/dxsdk8/lib/`; `d3dx8-xpsp1.lib` objects extracted at configure time (`llvm-ar`); and `references/dxsdk8/supp/*.obj` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
 | German GoldTL | no CMake link; library matching reads `mss32.lib` and `d3dx8.lib` | as for GoldTL |
 
-`scripts/gate.sh` screens GoldTL against `references/dxsdk8/lib/d3dx8.lib`
-and skips that check when the file is missing.
+`scripts/gate.sh` screens GoldTL and GoldDE against
+`references/dxsdk8/lib/d3dx8.lib` and skips that check when the file is missing.
 
 ## Prepare compiler images
 
@@ -159,16 +159,14 @@ Prepare the linker and CRT image.
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
 ```
 
-Each recipe below prepares its edition's VC6 compiler image. The English
-server uses `/MT` and links LIBCMT; Gold uses `/ML` and links LIBC
-(`rebrew-project.toml`). [Build facts](general-knowledge.md#configured-build)
+Each recipe below prepares its edition's VC6 compiler image (English server
+`/MT`/LIBCMT; Gold `/ML`/LIBC; see `rebrew-project.toml`).
+[Build facts](general-knowledge.md#configured-build)
 
-The `-docker.cmake` toolchain filename is historical: the driver runs the
-configured backend (`execution_backend = "unshare"` in
-`rebrew-project.toml`). The commands below (and the gate's recovery hint)
-use `-DCMAKE_TOOLCHAIN_FILE=...`, the
-[equivalent](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
-of `--toolchain`, which works on CMake 3.19 (`--toolchain` needs 3.21+).
+The `-docker.cmake` filename is historical: the driver runs the configured
+backend (`execution_backend = "unshare"`). Commands below use
+`-DCMAKE_TOOLCHAIN_FILE=...` ([`--toolchain`](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
+equivalent; works on CMake 3.19, `--toolchain` needs 3.21+).
 
 ## Build trees
 
@@ -222,8 +220,9 @@ differences. Name the target explicitly because the project defaults to GoldTL.
 
 ## Run the server gate
 
-Install the gate's host loader tools on Debian/Ubuntu. The loader
-check fails if Wine or `i686-w64-mingw32-gcc` is absent:
+Install the gate's host loader tools on Debian/Ubuntu. The wine-load check
+(`rebrew build wine-load`, loading `build/server.dll` and resolving `Init`/`Exit`)
+fails if Wine or its 32-bit cross-compiler helper (`i686-w64-mingw32-gcc`) is absent:
 
 ```sh
 sudo apt-get install wine gcc-mingw-w64-i686
@@ -234,7 +233,8 @@ tree and also checks build-tree integrity, functions, lint (Rebrew and
 Python/shell/C89 hygiene), toolchain alignment and pins, and Wine load/exports.
 It requires raw file equality with `cmp`; the expected .text VirtualSize
 0x22846 and 100 imports come from `verify --whole-binary` and
-`rebrew binary pe`. It screens GoldTL against D3DX8 when the archive is present.
+`rebrew binary pe`. It screens GoldTL and GoldDE against the D3DX8 archive when present
+(`references/dxsdk8/lib/d3dx8.lib`; skipped, not failed, when absent).
 The gate records server verdicts in managed metadata; run it only while
 sources are stable:
 

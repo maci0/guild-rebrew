@@ -6,8 +6,15 @@ Re-applies, idempotently, after a replay onto a new upstream tree. This script
 runs at import and writes as it goes; there is no dry-run mode:
 - `#include "d2_capacity.h"` in every C file that uses d2_ELEMENT_CAPACITY without including it
   (relative inside src/Develop/Units/d2.v1, by path elsewhere);
-- in d2_SetElementValue.c, the client branch's GUI id limit as d2_ELEMENT_CAPACITY;
-- in Error.c, `#if !defined(REBREW_SERVERDE)` around the LogMessageInternal definition.
+- in d2_SetElementValue.c, the client branch's GUI id limit as
+  d2_ELEMENT_CAPACITY (the current code writes the `0x400` literal to
+  replace; the `REBREW_GOLD` branch's `0x300` is left alone);
+- in Error.c, `#if !defined(REBREW_SERVERDE)` around the LogMessageInternal
+  definition (the current definition carries no `__cdecl`, so the legacy
+  `__cdecl` signature below no longer matches and this step is a no-op
+  until the signature string is updated; German-server callers are
+  compiled to the empty `srv_LogCompiledOut` stub in `serverde_build.h`
+  and LINK discards the shared implementation).
 With --names and --data-from, also adds renames of data globals (same address, new name in
 rebrew-data.toml since REF) to the name map used by de_port_edits.py --names.
 """
