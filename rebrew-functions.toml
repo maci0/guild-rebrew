@@ -685919,29 +685919,29 @@ updated_at = "2026-11-27T15:55:24+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Body matches the earlier ground-truth pass and compiles (C89): frame 0x1b10 with packet[0xf8], buf[0x800], list[0x80], out[0x1000], both fcn_004f1790 calls inlined into the fcn_004f22e0/fcn_004f2a10 argument positions. Remaining delta is codegen and slot scheduling: candidate 1535 bytes vs 1498, and the message-append/strcat plus 0x545d40 log sequences and local slot assignment differ from the reference."
 blocker_delta = 37
-similarity = 85.0210970464135
+similarity = 85.021097
 
 ["GOLDTL.0x005099e0".verification]
-source_hash = "48ddd2786d82a9246759db9590137c7d3af4e45dc627ba3ca7841287aaa61423"
+source_hash = "d5da1a46e7adfff13a1f33c57d580807c27dc9ed70200d3df58abd3eb159af05"
 reference_hash = "86c004f6c9055ee0562093c652edbfbe63bf0eb33e74250b84832e001559af33"
 reference_size = "1498"
 headers_hash = "88898c02ef450a864159c1347f5b10caeee79d540bfe000d5b7fc861b8a424e7"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5099e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "88d7d9185029eaf46f7fa78a169dea55929031208b421ed75c8851109ed70157"
+input_hash = "2761682d3002c29c06555c6197de283bf79afdfee2d5ae545ced352133ec245a"
 aligned_pairs = 403
 target_instructions = 476
 candidate_instructions = 472
 hunks = 56
-similarity = 85.0210970464135
-writer = "verify"
+similarity = 85.021097
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:19+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:03:01+00:00"
 
 [["GOLDTL.0x005099e0".status_history]]
 old_status = "STUB"
@@ -687174,29 +687174,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 59.2503022974607
+similarity = 59.250302
 
 ["GOLDTL.0x004a6550".verification]
-source_hash = "c0d2d1f21227c063955f063f735529bb7a40a8a638d1f0bf2ab320dc028c6238"
+source_hash = "5f3c680fd24bb82266385005d6e14131b6ce9c6cd0e918b6c396637eb6fe4942"
 reference_hash = "40a2f5ac80dc54e8a99b913b6c2345e3e1fa94dbad2ee9af47a3c66625fe6cf5"
 reference_size = "1629"
 headers_hash = "c210c9854a7c3a8321cbb4e0725cadc7d2cc9106669e7d2b2b508b2eda9ff9b1"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4a6550"
 context_hash = ""
 defines = "(none)"
-input_hash = "12a6bf57f67d3bb3e901964a58892edcf411aa061c81e09d4f83f65fd26dc944"
+input_hash = "cb2a8837c52d1f4d8ca350bb71b23da3b4f114ac4b9338981b66e421f0e7c267"
 aligned_pairs = 245
 target_instructions = 437
 candidate_instructions = 390
 hunks = 87
-similarity = 59.2503022974607
-writer = "verify"
+similarity = 59.250302
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:17+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:02:46+00:00"
 
 [["GOLDTL.0x004a6550".status_history]]
 old_status = "STUB"
@@ -766284,25 +766284,36 @@ name = "chsize"
 kind = "LIBRARY"
 ["GOLD.0x004f8ed0"]
 size = 327
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:46+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T20:02:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c"
+name = "gm_UpdateEconomyStats"
+symbol = "_gm_UpdateEconomyStats"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 87.837837
 
 ["GOLD.0x004f8ed0".verification]
-source_hash = "ccf8a48a1bc623c7e8a4241b171204b48b745ae29821f289d0606127e8b62720"
+source_hash = "6266b6c153000a3b1062f618823625d2b4230ab91600837579347530abbb37ad"
 reference_hash = "2b9488b636bf2f43c620e2efa4cf3f36479a37e150e10b453693f2346906973f"
 reference_size = "327"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "784389cac224dc61017147272b219ff197b2fd305e7cd61ada342330c84116d9"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4f8ed0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "39214c612bff2027156540391835a4bf3411891e02fa4017c9e4620b2fd6aba8"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:57+00:00"
+defines = "REBREW_GOLD"
+input_hash = "8079688b52da7fe5fb8d57a741d53b6b67bcb87ef0bb8c3f4cf1babf2ffc1c90"
+aligned_pairs = 65
+target_instructions = 74
+candidate_instructions = 74
+hunks = 9
+similarity = 87.837837
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T20:02:14+00:00"
 
 [["GOLD.0x004f8ed0".binding_history]]
 action = "retire"
@@ -766337,6 +766348,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:57+00:00"
 
 ["GOLD.0x004f8ed0".binding_history.replacement]
+
+[["GOLD.0x004f8ed0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004f8ed0 pairs with GOLDTL 0x004fb390 gm_UpdateEconomyStats: equal native size and all 2 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:02:06.402688+00:00"
+counterpart_va = 0
+
+["GOLD.0x004f8ed0".binding_history.previous]
+size = 327
+
+["GOLD.0x004f8ed0".binding_history.previous.verification]
+source_hash = "ccf8a48a1bc623c7e8a4241b171204b48b745ae29821f289d0606127e8b62720"
+reference_hash = "2b9488b636bf2f43c620e2efa4cf3f36479a37e150e10b453693f2346906973f"
+reference_size = "327"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4f8ed0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "39214c612bff2027156540391835a4bf3411891e02fa4017c9e4620b2fd6aba8"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:57+00:00"
+
+["GOLD.0x004f8ed0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c"
+name = "gm_UpdateEconomyStats"
+symbol = "_gm_UpdateEconomyStats"
+kind = "FUNCTION"
 ["GOLD.0x005e6184"]
 size = 329
 updated_by = "rehome"
@@ -852800,7 +852843,11 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x00506890"]
 size = 1498
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:46+00:00"
+updated_at = "2026-12-08T20:02:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c"
+name = "gm_TransferEntityBuildings"
+symbol = "_gm_TransferEntityBuildings"
+kind = "FUNCTION"
 
 ["GOLD.0x00506890".verification]
 source_hash = "fc9cf2be4a95a8f8192453a3d247acee0a18a050754bf4546cfc64069d8b67fd"
@@ -852852,6 +852899,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:57+00:00"
 
 ["GOLD.0x00506890".binding_history.replacement]
+
+[["GOLD.0x00506890".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00506890 pairs with GOLDTL 0x005099e0 gm_TransferEntityBuildings: equal native size and all 2 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:02:21.061710+00:00"
+counterpart_va = 0
+
+["GOLD.0x00506890".binding_history.previous]
+size = 1498
+
+["GOLD.0x00506890".binding_history.previous.verification]
+source_hash = "fc9cf2be4a95a8f8192453a3d247acee0a18a050754bf4546cfc64069d8b67fd"
+reference_hash = "fc61ddf9fa07a9004b5b5e56fed38f8e82b147744f70983778253783d43d87db"
+reference_size = "1504"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x506890"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "5b39c6a89dfdf769534cfaffa22388bc032e2e03db40cfdea34bf51a36463330"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:57+00:00"
+
+["GOLD.0x00506890".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c"
+name = "gm_TransferEntityBuildings"
+symbol = "_gm_TransferEntityBuildings"
+kind = "FUNCTION"
 ["GOLD.0x005d6aa0"]
 size = 1514
 updated_by = "rehome"
@@ -854517,7 +854596,11 @@ measured_at = "2026-12-03T11:04:15+00:00"
 ["GOLD.0x004a6ae0"]
 size = 1629
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:44+00:00"
+updated_at = "2026-12-08T20:01:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c"
+name = "ai_FireCannonVolley"
+symbol = "_ai_FireCannonVolley"
+kind = "FUNCTION"
 
 ["GOLD.0x004a6ae0".verification]
 source_hash = "64bf339841adeea26faa20b85aeaa2bbe86b48197f9cbac665d7761d2d82a060"
@@ -854569,6 +854652,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x004a6ae0".binding_history.replacement]
+
+[["GOLD.0x004a6ae0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004a6ae0 pairs with GOLDTL 0x004a6550 ai_FireCannonVolley: equal native size and all 1 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T20:01:54.944641+00:00"
+counterpart_va = 0
+
+["GOLD.0x004a6ae0".binding_history.previous]
+size = 1629
+
+["GOLD.0x004a6ae0".binding_history.previous.verification]
+source_hash = "64bf339841adeea26faa20b85aeaa2bbe86b48197f9cbac665d7761d2d82a060"
+reference_hash = "386d0d2207b1245a8100e323653dc1ca97ed6456c5188ee0553be3218b05651a"
+reference_size = "1632"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4a6ae0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "edcc8a1f9452712a1fde26a9b903e93d11a92dd30d3068ede954812569c00664"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:54+00:00"
+
+["GOLD.0x004a6ae0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c"
+name = "ai_FireCannonVolley"
+symbol = "_ai_FireCannonVolley"
+kind = "FUNCTION"
 ["GOLD.0x00413f30"]
 size = 1627
 updated_by = "verify"
@@ -897302,29 +897417,29 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-04T01:08:22+00:00"
 status = "NEAR_MATCHING"
-similarity = 87.83783783783784
+similarity = 87.837837
 
 ["GOLDTL.0x004fb390".verification]
-source_hash = "52158e2fd831a93f793726c33a94d5e7b1c48df4096674d07b58989ed94bc314"
+source_hash = "6266b6c153000a3b1062f618823625d2b4230ab91600837579347530abbb37ad"
 reference_hash = "1b9de355a648e0e7d4d3b9d5f6cfb6a5b7a9580a5361ffaaf7c7b140052d72f5"
 reference_size = "327"
 headers_hash = "784389cac224dc61017147272b219ff197b2fd305e7cd61ada342330c84116d9"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4fb390"
 context_hash = ""
 defines = "(none)"
-input_hash = "fa66a1e3d5bfd3dabe5b85a22cde8c934bdbf7415cb51352a5bccea57c16367e"
+input_hash = "f4b9c715b404993dc979c42ae328f8c14d8406beac69470f19553d44a46f11df"
 aligned_pairs = 65
 target_instructions = 74
 candidate_instructions = 74
 hunks = 9
-similarity = 87.83783783783784
-writer = "verify"
+similarity = 87.837837
 status = "NEAR_MATCHING"
-measured_at = "2026-12-08T17:52:19+00:00"
+writer = "test"
+measured_at = "2026-12-08T20:02:53+00:00"
 
 [["GOLDTL.0x004fb390".status_history]]
 old_status = "STUB"

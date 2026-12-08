@@ -29,7 +29,7 @@ int srv_FormatStatEntity();
 int amt_UpdateAllOffices();
 #include "Develop/DieGildeAddOn/command/command.h"
 int gm_UpdateAllTitles();
-int gm_UpdateEconomyStats();
+void gm_UpdateEconomyStats(void);
 int gm_GetDisasterState();
 void gm_InitDisasterState(int, int, int, float);
 int gm_UpdateDisasterState();

@@ -35,7 +35,7 @@ extern char* gm_StartFilteredEntitySearch(int, int, int);
 extern int cm_RequestChangeBits(int, int, int, int, int);
 extern void io_FormatTextBuffer(char*, int, ...);
 extern void he_PostEntityMessage(int, int, char*, int, int, char*);
-extern void gm_TransferEntityBuildings(char*, int);
+extern void gm_TransferEntityBuildings(void *fromEntity, void *toEntity);
 extern char* d2_RunCityScrollMapDialog(int, int*, char*, int, int);
 extern int d2_LoadForm(int, int, char*);
 extern void d2_SetOverlayAnimation(int, int);
@@ -100,7 +100,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 			he_PostEntityMessage(*(unsigned short*) (rec + 0x27), *(unsigned short*) (rec + 0x27),
 				text, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 		}
-		gm_TransferEntityBuildings((char *) ent, (int) gm_CityEntity);
+		gm_TransferEntityBuildings((char *) ent, (void *) gm_CityEntity);
 		cm_RequestKillSpieler(ent->entity_id.s32, 1);
 		return 0x10;
 	}
@@ -174,7 +174,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 							he_PostEntityMessage(state_ptr->entity_id.s32, state_ptr->entity_id.s32,
 								text, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 						}
-						gm_TransferEntityBuildings((char *) ent, (int) gm_CityEntity);
+						gm_TransferEntityBuildings((char *) ent, (void *) gm_CityEntity);
 						cm_RequestKillSpieler(ent->entity_id.s32, 1);
 					}
 					ret = 0x81;

@@ -31,6 +31,7 @@ extern int cm_PacketDeltaBase;
 extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005099e0 */
+/* ADDRESS: GOLD 0x00506890 */
 /* ADDRESS: GOLDDE 0x004f4a60 */
 void gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 {

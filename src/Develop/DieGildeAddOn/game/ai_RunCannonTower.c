@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int ai_FireCannonVolley(int a1, int x);
+int ai_FireCannonVolley(char* actor, char* cannon);
 
 /* ADDRESS: GOLD 0x0048f1d0 */
 /* ADDRESS: GOLDTL 0x0048e780 */
@@ -21,5 +21,5 @@ int ai_RunCannonTower(int a1, char* firstEntry, char* secondEntry)
 	if (!secondEntity) {
 		return 0;
 	}
-	return ai_FireCannonVolley(a1, firstEntity) ? 0x42 : 0;
+	return ai_FireCannonVolley((char*) a1, (char*) firstEntity) ? 0x42 : 0;
 }

@@ -18,7 +18,7 @@ void io_FormatTextBuffer(int*, unsigned int, ...);
 void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, char*, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 char* ch_CreateAction(int, int, int);
-void gm_TransferEntityBuildings(char*, char*);
+void gm_TransferEntityBuildings(void *fromEntity, void *toEntity);
 void cm_BeginPacketFieldDelta(int, int);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void cm_RequestChangeAttribute(void);

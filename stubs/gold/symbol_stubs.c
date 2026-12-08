@@ -937,6 +937,7 @@ const float flt_neg_1e10 = 0;
 const float flt_neg_2000_div_3 = 0;
 float flt_neg_2_5 = 0;
 const float flt_neg_3_0 = 0;
+const float flt_neg_5_0 = 0;
 const float flt_neg_twelfth_pi = 0;
 const float flt_pi = 0;
 const float flt_quarter_pi = 0;
@@ -3601,11 +3602,6 @@ int __cdecl ai_FindMissingBuildingUpgrade(void * a0, void * a1, char * a2, int a
 	return 0;
 }
 
-int __cdecl ai_FireCannonVolley(int a1, int x)
-{
-	return 0;
-}
-
 int __cdecl ai_GatherEligibleEntities(char* a, int b, char* c, float d, float e, int f, unsigned short* g)
 {
 	return 0;
@@ -5607,20 +5603,12 @@ int __cdecl gm_SumQueryEntryValues(int a0, unsigned char a1)
 	return 0;
 }
 
-void __cdecl gm_TransferEntityBuildings(char* a, int b)
-{
-}
-
 int __cdecl gm_UpdateAllTownSeasonPrices(void)
 {
 	return 0;
 }
 
 void __cdecl gm_UpdateCityEconomyStats(void* a)
-{
-}
-
-void __cdecl gm_UpdateEconomyStats(void)
 {
 }
 

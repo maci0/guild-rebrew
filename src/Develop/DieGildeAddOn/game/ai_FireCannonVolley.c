@@ -52,6 +52,7 @@ typedef struct {
 #define ADDR_772870 0x772870
 #endif
 /* ADDRESS: GOLDTL 0x004a6550 */
+/* ADDRESS: GOLD 0x004a6ae0 */
 /* ADDRESS: GOLDDE 0x00494f50 */
 int ai_FireCannonVolley(char* actor, char* cannon)
 {
