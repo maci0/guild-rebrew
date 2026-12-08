@@ -852,8 +852,10 @@ def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
 def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
     # `--no-sync` runs against a possibly unsynced .venv; without a preflight
     # the failure is uv's cryptic `Failed to spawn: pytest`, not the remedy.
+    # The remedy is the lighter Python-only target: docker/unshare probes
+    # only block `make test`/`make lint` when the hint sends the reader there.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    assert "run 'make setup' first" in makefile
+    assert "run 'make setup-python' first" in makefile
     # bash -n takes one file (gate.sh loops); lint must loop too, not pass both.
     assert 'for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh"' in makefile
 
@@ -1236,3 +1238,51 @@ def test_pre_push_diff_is_rename_blind_and_covers_stats_inputs() -> None:
     set_line = next(line for line in hook.splitlines() if line.startswith("set -- "))
     assert "scripts/refresh_readme_status.py" not in set_line
     assert "scripts/records.toml" not in set_line
+
+
+def test_setup_rejects_cmake_below_3_21_before_sync(tmp_path: Path) -> None:
+    # `make setup` claimed CMake 3.21+ but only probed existence: a 3.19
+    # install passed setup, then CMakeLists.txt's cmake_minimum_required
+    # failed at configure time. Run the recipe with a fake old cmake first
+    # on PATH; every earlier probe faked to pass, so the version line is
+    # the only failure left, and it must fire before any `uv sync`.
+    for name in ("clang-format", "clang-tidy", "shellcheck", "docker", "unshare"):
+        fake = tmp_path / name
+        fake.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        fake.chmod(0o755)
+    fake_cmake = tmp_path / "cmake"
+    fake_cmake.write_text(
+        "#!/bin/sh\n"
+        'if test "$1" = "--version"; then echo "cmake version 3.19.0"; exit 0; fi\n'
+        "exit 99\n",
+        encoding="utf-8",
+    )
+    fake_cmake.chmod(0o755)
+    fake_uv = tmp_path / "uv"
+    fake_uv.write_text("#!/bin/sh\necho SYNCED >&2\nexit 99\n", encoding="utf-8")
+    fake_uv.chmod(0o755)
+    env = dict(os.environ)
+    env["PATH"] = f"{tmp_path}{os.pathsep}{env['PATH']}"
+    env["UV"] = str(fake_uv)
+    result = subprocess.run(
+        ["make", "setup"], cwd=ROOT, capture_output=True, text=True, env=env, check=False
+    )
+    combined = result.stdout + result.stderr
+    assert result.returncode != 0, combined
+    assert "cmake 3.19 too old (3.21+ required" in combined, combined
+    assert "SYNCED" not in combined, combined
+
+
+def test_setup_names_native_tools_when_absent() -> None:
+    # GoldTL configure needs llvm-ar and gate.sh needs wine+mingw; setup
+    # previously never probed them, so a Python-only-complete setup still
+    # failed first at configure/gate time naming neither remedy here.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "for tool in llvm-ar 7z cabextract wine i686-w64-mingw32-gcc" in makefile
+    assert "sudo apt-get install llvm p7zip-full cabextract wine gcc-mingw-w64-i686" in makefile
+    assert makefile.index("llvm-ar") < makefile.index("sync --frozen --extra dev")
+    # The Python-only target must stay free of the native probes.
+    python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
+    recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
+    assert "llvm-ar" not in recipe
+    assert "wine" not in recipe

@@ -62,10 +62,14 @@ make setup
 `rebrew --version`, warms the `cmake-lint` tool cache once online (the
 hook runs `uvx --offline`, which fails cold), and installs both git hooks.
 It fails before syncing if `uv`, `pre-commit`, `git`, `clang-format`,
-`clang-tidy`, `shellcheck`, `cmake` (3.21+), the Docker daemon, the
-`unshare` backend, or the sibling `recompile-toolchains` checkout
+`clang-tidy`, `shellcheck`, `cmake` (3.21+; an older `cmake` is named
+with its parsed version, not only a missing one), the Docker daemon, the
+`unshare` backend, `llvm-ar`, `7z`, `cabextract`, `wine` or
+`i686-w64-mingw32-gcc`, or the sibling `recompile-toolchains` checkout
 (`REBREW_TOOLCHAINS_DIR` overrides) is missing, naming the install/clone
-for each.
+for each. `wine`/`gcc-mingw-w64-i686` are the server-gate loader tools
+(`apt-get install wine gcc-mingw-w64-i686`, see
+[Run the server gate](#run-the-server-gate)).
 
 Run from the checkout root. `.python-version` selects Python 3.15.2.
 `pyproject.toml` and `uv.lock` pin dependencies. `uv` downloads that
@@ -85,7 +89,8 @@ uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rej
 ```
 
 `make test` / `make test-file FILE=tests/test_gate.py` wrap the same
-commands and name `make setup` if the dev environment is missing.
+commands and name `make setup-python` (or `make setup` for native
+builds) if the dev environment is missing.
 `make help` lists every entry point; `make check` runs `make lint` +
 `make fmt-c-check` + `make test` (the native gate below is separate, and
 the staged-only `clang-tidy`/`no-library-code` hooks stay out of it:

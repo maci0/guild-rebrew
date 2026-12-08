@@ -7,12 +7,13 @@ project rules: [AGENTS.md](AGENTS.md).
 
 ```sh
 sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract curl clang clang-format clang-tidy pre-commit shellcheck
-make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit/git/clang-format/clang-tidy/shellcheck/cmake/docker/unshare or the sibling recompile-toolchains checkout is missing/unreachable
+make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit/git/clang-format/clang-tidy/shellcheck/cmake(3.21+)/docker/unshare/llvm-ar/7z/cabextract/wine or the sibling recompile-toolchains checkout is missing/unreachable
 ```
 
 Install `uv` first (see docs/build.md#prerequisites); `make setup` names
 missing tools (`uv`, pre-commit, git, clang-format/clang-tidy, shellcheck,
-cmake, docker, unshare) and the sibling `recompile-toolchains` checkout
+cmake 3.21+, docker, unshare, `llvm-ar`, `7z`, `cabextract`, `wine`,
+`i686-w64-mingw32-gcc`) and the sibling `recompile-toolchains` checkout
 (`REBREW_TOOLCHAINS_DIR` overrides).
 `curl` serves the SDK downloads in docs/build.md.
 
