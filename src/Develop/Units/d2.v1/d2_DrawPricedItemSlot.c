@@ -2,7 +2,7 @@
 
 int d2_AddElementToWindow(int, int, int, int);
 float gm_GetSeasonPrice(int id, unsigned char a);
-void d2_FormatCurrencyString(int, int, char*);
+void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x00587f40 */

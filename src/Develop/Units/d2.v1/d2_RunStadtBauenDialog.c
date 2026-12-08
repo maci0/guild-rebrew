@@ -45,7 +45,7 @@ int lc_GebaeudeAusrichten(int, char*);
 void d3_TransformPoint(int a, int b, void* c);
 void d3_ComputeObjectYawToTarget(void* a, int b);
 void cm_SendCopyEntityData(void* a);
-void d2_FormatCurrencyString(int a, unsigned char b, char* c);
+void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 void d2_ScrollWindow(int a, int b, int c);
 int main_RunFrameLoop(int a, int b);
 #include "Develop/Units/d2.v1/d2_gui.h"

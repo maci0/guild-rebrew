@@ -8,6 +8,7 @@ int gm_AmountToUnits(int, unsigned char);
 char* itoa(int, char*, int);
 
 /* ADDRESS: GOLDTL 0x0050bc10 */
+/* ADDRESS: GOLD 0x00508ab0 */
 /* ADDRESS: GOLDDE 0x004f6c50 */
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 {

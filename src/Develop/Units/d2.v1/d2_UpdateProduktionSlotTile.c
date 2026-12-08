@@ -49,7 +49,7 @@ void d2_SetLabelText(int, char*);
 int d2_ShowTxt(int, int, char*, int);
 #endif
 float gm_GetSeasonPrice(int, unsigned char);
-void d2_FormatCurrencyString(int, unsigned char, char*);
+void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int d2_GetControlValue(int);

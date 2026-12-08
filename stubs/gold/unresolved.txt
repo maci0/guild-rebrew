@@ -8763,10 +8763,6 @@ io_ShutdownInput.c.obj : error LNK2001: unresolved external symbol _io_MouseDevi
 io_AcquireMouse.c.obj : error LNK2001: unresolved external symbol _io_KeyboardDevice
 io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _io_KeyboardDevice
 io_ShutdownInput.c.obj : error LNK2001: unresolved external symbol _io_KeyboardDevice
-io_AppendText.c.obj : error LNK2001: unresolved external symbol _d2_FormatCurrencyString
-io_FormatTextBuffer.c.obj : error LNK2001: unresolved external symbol _d2_FormatCurrencyString
-d2_AddTradeGoodPriceTile.c.obj : error LNK2001: unresolved external symbol _d2_FormatCurrencyString
-d2_ShowBuildingMenu.c.obj : error LNK2001: unresolved external symbol _d2_FormatCurrencyString
 io_AppendText.c.obj : error LNK2001: unresolved external symbol _io_SelectDelimitedString
 io_FormatEntityNameMarkup.c.obj : error LNK2001: unresolved external symbol _io_SelectDelimitedString
 io_FormatTextBuffer.c.obj : error LNK2001: unresolved external symbol _io_SelectDelimitedString
@@ -10696,6 +10692,7 @@ d2_DrawWindow.c.obj : error LNK2001: unresolved external symbol _d2_SuppressText
 d2_EditRoutePointDialog.c.obj : error LNK2001: unresolved external symbol _d2_ChooseRoutingGood
 d2_EnterObjektInterior.c.obj : error LNK2001: unresolved external symbol _d2_RunContactMenu
 d2_EnterObjektInterior.c.obj : error LNK2001: unresolved external symbol _d2_RunFriedhofSeanceMenu
+d2_FormatCurrencyString.c.obj : error LNK2001: unresolved external symbol _flt_one_third
 d2_GetCurrentTextLogRecord.c.obj : error LNK2001: unresolved external symbol _d2_ChatLogReadCursor
 d2_NextTextLogRecord.c.obj : error LNK2001: unresolved external symbol _d2_ChatLogReadCursor
 d2_GetHudThemeResourceId.c.obj : error LNK2001: unresolved external symbol _io_OptPanelMode

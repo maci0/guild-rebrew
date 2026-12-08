@@ -61,7 +61,7 @@ unsigned int gm_CanBuildBuildingType(int, int);
 int d2_ShowTxt(int, int, char*, int);
 #endif
 int gm_CalcBuildingCost(unsigned char*, int);
-void d2_FormatCurrencyString(int, unsigned char, char*);
+void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int d2_SetElementFont(int, int);
 void d2_SetLabelText(int, const char*);
 int d2_ClearWindowChildren(int, int);

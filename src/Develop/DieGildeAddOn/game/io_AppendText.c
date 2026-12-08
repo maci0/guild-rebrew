@@ -11,7 +11,7 @@ int d2_ClearWindowChildren(int, int);
 void d2_SetForm(char*, int, int);
 int gm_PackGameTime(int, char*);
 int gm_GetSeasonFromDate(char*, int);
-int d2_FormatCurrencyString(int, int, char*);
+void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int gm_FormatEntityTitleAndName(int, unsigned char, int, char*);
 int io_CopyTrailingDigits(char*, int, char*);
 int main_GetLanguage(void);

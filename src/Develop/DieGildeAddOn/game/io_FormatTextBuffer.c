@@ -78,7 +78,7 @@ int io_CopyTrailingDigits(char*, int, char*);
 int main_GetLanguage(void);
 void gm_PackGameTime(void*, void*);
 int gm_GetSeasonFromDate(char*, int);
-int d2_FormatCurrencyString(int, int, char*);
+void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int gm_FormatEntityTitleAndName(int, int, int, char*);
 int ReportClientMessage(char*);
 int gm_RandomMod(int);
@@ -406,7 +406,8 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			}
 			cursor += 4;
 			res = *(int*) (cursor - 4);
-			d2_FormatCurrencyString(res, gm_ActiveTownIndex[0], text.tmp);
+			/* the original call passes the town index as a full int */
+			((int (*)(int, int, char*)) d2_FormatCurrencyString)(res, gm_ActiveTownIndex[0], text.tmp);
 			cp_src = text.tmp;
 			cp_n = strlen(cp_src);
 			cp_dst = text.buf + i - 1;

@@ -967,6 +967,7 @@ float flt_neg_2_5 = 0;
 const float flt_neg_3_0 = 0;
 const float flt_neg_5_0 = 0;
 const float flt_neg_twelfth_pi = 0;
+const int flt_one_third = 0;
 const float flt_pi = 0;
 const float flt_quarter_pi = 0;
 const float flt_rad_to_deg = 0;
@@ -4162,11 +4163,6 @@ void __cdecl d2_FlushQueuedQuads(int a, void* b, char* c)
 
 void __cdecl d2_FocusTutorialBuilding0x0a(void)
 {
-}
-
-int __cdecl d2_FormatCurrencyString(int a, int b, char* c)
-{
-	return 0;
 }
 
 int __cdecl d2_HandleMarketSquareObjects(void)

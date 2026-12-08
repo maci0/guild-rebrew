@@ -39306,3 +39306,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: he_UpdateEvent09e from the link-order map (.scratch/nb4.csv); d2_RunGraveyardPickerDialog from the call-site map (.scratch/cm4.csv). Every edited caller and d2_RunGraveyardPickerDialog itself: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold d2_FormatCurrencyString
+
+- Change: all seven caller declarations of d2_FormatCurrencyString now use the definition's `(int value, unsigned char mode, char* dst)`. io_FormatTextBuffer.c calls through a cast to `int (*)(int, int, char*)` because the narrowed parameter changed its code. Bound GOLD 0x00508ab0 (TL 0x0050bc10, NEAR_MATCHING 352/566).
+- Evidence: call-site map (.scratch/cm4.csv); equal sizes. .scratch/cmp_caller.sh: SAME on all three clients for d2_AddTradeGoodPriceTile, d2_DrawPricedItemSlot, d2_RunStadtBauenDialog, d2_ShowBuildingMenu, d2_UpdateProduktionSlotTile and the cast io_FormatTextBuffer. io_AppendText improved (GoldTL 578 to 591, GoldDE 607 to 618 matched bytes of 7527; Gold unchanged at 642).
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.
