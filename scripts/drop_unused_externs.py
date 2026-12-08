@@ -744,7 +744,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         action = "Removed" if apply_mode else "Would remove"
         print(
-            f"{action} {total_removed} unused extern(s) across {len(changed_files)}/{len(results)} file(s) "
+            f"{action} {total_removed} unused extern(s) across "
+            f"{len(changed_files)}/{len(results)} file(s) "
             f"(preserved {total_addr} ADDRESS-anchored, {total_tp} token-pasted)."
         )
         for r in sorted(changed_files, key=lambda x: (-len(x.removed), x.path))[:30]:

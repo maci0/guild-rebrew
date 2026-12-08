@@ -110,7 +110,7 @@ def pairs(maps: list[str]) -> dict[int, int]:
         if en not in out and de not in used:
             out[en] = de
             used.add(de)
-    return {en: de for en, de in out.items() if de is not None}
+    return dict(out)
 
 
 def main() -> int:

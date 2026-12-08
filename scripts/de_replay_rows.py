@@ -5,7 +5,8 @@ usage: uv run --frozen python scripts/de_replay_rows.py <rows.json> [--apply]
 rows.json lists the earlier rows (module, va, name, symbol, kind, size, cflags, toolchain, blocker)
 with `new_file`: the file of the current English row with the same object symbol (GOLDDE -> GOLDTL,
 SERVERDE -> SERVER), as `rebrew` names it after upstream moves and merges. For each row an
-ADDRESS anchor is added above that definition (`add_address_anchor`) and, with ``--apply``, the row is
+ADDRESS anchor is added above that definition (`add_address_anchor`) and, with
+``--apply``, the rowis
 written through the locked writers; without it, nothing is written. Verdicts are measured afterwards
 with ``rebrew test``/``verify``. Run scripts/de_dedupe_anchors.py --apply next (alternative #if
 definitions).

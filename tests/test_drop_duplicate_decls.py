@@ -122,7 +122,8 @@ def test_header_covered_duplicates(tmp_path: Path) -> None:
     )
     assert json.loads(res_intra.stdout)["total_removed"] == 0
 
-    # Full apply removes only declarations after #include "my_hdr.h" that are unconditional in header
+    # Full apply removes only declarations after #include "my_hdr.h" that are
+    # unconditional in header
     app = _run_tool(["--apply", "--json", "-j", "1", str(c_file)], cwd=tmp_path)
     assert app.returncode == 0, app.stderr
     data = json.loads(app.stdout)

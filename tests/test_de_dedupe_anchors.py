@@ -117,7 +117,10 @@ def test_active_lines_if_elif_else_and_nesting() -> None:
 
 
 def test_active_lines_german_target_defines() -> None:
-    text = "#if !defined(REBREW_SERVER)\nint a;\n#elif defined(REBREW_SERVERDE)\nint b;\n#else\nint c;\n#endif\n"
+    text = (
+        "#if !defined(REBREW_SERVER)\nint a;\n#elif defined(REBREW_SERVERDE)\n"
+        "int b;\n#else\nint c;\n#endif\n"
+    )
     assert dedupe.active_lines(text, dedupe.DEFINES["SERVERDE"]) == [
         False,
         False,

@@ -396,7 +396,8 @@ def main(argv: list[str] | None = None) -> int:
             f"{verb} C89 hygiene issues in {len(actionable)} actionable file(s) "
             f"(+ {len(skipped_bound)} type-bound read-only) out of {len(results)} scanned: "
             f"cpp={totals['cpp_comments']}, em_dash={totals['em_dashes']}, "
-            f"trailing_ws={totals['trailing_ws_lines']}, blank_runs={totals['excessive_blank_runs']}."
+            f"trailing_ws={totals['trailing_ws_lines']}, "
+            f"blank_runs={totals['excessive_blank_runs']}."
         )
         for r in sorted(
             flagged,
