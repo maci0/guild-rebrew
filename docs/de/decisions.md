@@ -1,6 +1,6 @@
 # German targets: decisions, assumptions and open questions
 
-Working notes for the `de-targets` branch. Decisions marked **taken** follow from
+Working notes for the German targets on `main`. Decisions marked **taken** follow from
 [goal.md](../../goal.md), [AGENTS.md](../../AGENTS.md), the provenance ledger or the
 agreed objective; each is reversible. **Open** items need an owner's answer.
 
@@ -55,12 +55,12 @@ behavioural knowledge are ported into this tree.
 
 | # | Question | Owner | Current handling |
 |---|---|---|---|
-| O1 | Does maci accept German targets and PRs here, or prefer a tracking repo? | maci | local branch only |
+| O1 | Does maci accept German targets and PRs here, or prefer a tracking repo? | maci | merged to `main` |
 | O2 | Raw English addresses that are still numbers in C. (a) taken 2026-11-28 as D12 for German twins; the rest of (a) and (b) remain: pointer casts whose `g_<va>` name no link defines yet (about 400 sites): new placeholder globals in `stubs/` or proper data definitions first? (b) interior/end addresses in integer arithmetic, e.g. `(int) p < 0x14d0c20` (= `ch_CharacterSlots` + 0xc00) or `0x7f4ca0 + id * 0x21c`: these need the backing object and its extent (AGENTS.md "An interior address is a view"), but only 62 of 470 GOLDTL data rows record a size. About 250 German misses depend on (a) or (b). | maci | left as written |
 | O3 | Tracked home for the EN->DE maps (`db/*` is git-ignored; placed in `docs/de/` for now). | maci | `docs/de/` |
 | O4 | Licence/permission to publish inventories, maps and C taken from Lennard's work in this repo (no LICENSE file; see root README license note). | user | done 2026-11-28: Lennard agrees to publishing in guild-rebrew. |
 | O5 | ~~Name for the German define~~: taken as D10 (`REBREW_GOLDDE`). A German server define is not needed yet. | maci (review) | done |
-| O6 | ~~Relinks~~: done. Server gate (raw link byte-identical), Gold and GoldTL clients link with 0 errors on this branch and on clean upstream. DirectX inputs: d3dx8.lib from the DirectX 8.1 SDK, the four XP SP1 archives from the Windows XP SP1 DDK (hashes match docs/directx-inputs.md). | done | ledger 2026-11-28 |
+| O6 | ~~Relinks~~: done. Server gate (raw link byte-identical), Gold and GoldTL clients link with 0 errors on `main` and on clean upstream. DirectX inputs: d3dx8.lib from the DirectX 8.1 SDK, the four XP SP1 archives from the Windows XP SP1 DDK (hashes match docs/directx-inputs.md). | done | ledger 2026-11-28 |
 | O7 | Ten English RELOC rows bound through `_cm_ExProdObjekt` measure NEAR_MATCHING on clean upstream (stale stored status). | maci | reported only |
 | O8 | Static or differently shaped zlib helpers cannot be bound (client 6, server 7: `deflateInit2_`, `destroy`, `inflateInit2_`, `inflate`, `inflate_trees_dynamic`, `zcalloc`, `zcfree`) with `library bind-source` (it needs an external symbol); how does the English target bind them? | us | done 2026-11-28: written as LIBRARY rows with the English identity shape through the locked writer; client 7 and server 6 verify EXACT/RELOC (provenance.md). zcfree has no map pair. |
 | O9 | Lennard's work solved several German raw-address cases with hard-coded German addresses (`DE_ADDRESS_...` macros). These are not ported: they would need information from the reference at build time. | us | not ported |

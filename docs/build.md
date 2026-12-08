@@ -75,7 +75,7 @@ The script tests under `tests/` need the `dev` extra. Plain
 uv sync --frozen --extra dev                 # once (or `make setup`), creates .venv with dev tools
 uv run --frozen --extra dev pytest -q tests  # whole suite
 uv run --frozen --extra dev pytest -q tests/test_gate.py  # one file
-uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rejects_drift[none]'  # one parametrized case
+uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rejects_drift[None]'  # one parametrized case
 ```
 
 `make test` / `make test-file FILE=tests/test_gate.py` wrap the same
@@ -136,7 +136,7 @@ download, extraction and hash steps.
 | English server | none | |
 | German server | Platform SDK import libraries in `references/vs2003-psdk/lib/` | [Platform SDK inputs](platform-sdk-inputs.md) |
 | Gold | Miles 6.1c `references/mss-6.1c/mss32.lib` | [Miles 6.1c](../references/mss-6.1c/README.md) |
-| GoldTL | Miles 6.1c; `d3dx8.lib` from project config, plus `ddraw.lib`, `dinput8.lib` and `d3d8.lib` added by CMake, in `references/dxsdk8/lib/`; `d3dx8-xpsp1.lib` objects extracted at configure time (`llvm-ar`); and `references/dxsdk8/supp/*.obj` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
+| GoldTL | Miles 6.1c; `d3dx8.lib` from project config, plus `ddraw.lib`, `dinput8.lib` and `d3d8.lib` added by CMake, in `references/dxsdk8/lib/`; two `d3dx8-xpsp1.lib` objects extracted at build time (`llvm-ar`); and `references/dxsdk8/supp/*.obj` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
 | German GoldTL | no CMake link; library matching reads `mss32.lib` and `d3dx8.lib` | as for GoldTL |
 
 `scripts/gate.sh` screens GoldTL and GoldDE against

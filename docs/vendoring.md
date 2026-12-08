@@ -29,7 +29,7 @@ patches with fuzz disabled and compares outputs. A failed check writes nothing.
 | Patch | Purpose and limit |
 | --- | --- |
 | zlib 0001 | Native malloc-based allocator difference; original authorship unresolved |
-| zlib 0002 | English version-string placement. The German build gets the pooled literal from stock compress.c |
+| zlib 0002 | English version-string placement as linked `g_zlib_version` in deflate.c. The German server defines it as macro `ZLIB_VERSION` and links stock compress.c instead |
 | zlib 0003 | selectany readonly tables; link-layout stand-in |
 | zlib 0004 | File-scope selectany inflateSync mark; link-layout stand-in |
 | minizip 0001 | Native 0.15a version literal; upstream fork not located |

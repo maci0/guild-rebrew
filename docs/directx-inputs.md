@@ -1,9 +1,11 @@
 # DirectX archive inputs
 
 GoldTL selects `references/dxsdk8/lib/d3dx8.lib` in `rebrew-project.toml`
-(`D3DX8`); the file must already be present locally -- CMake does not fetch or
-verify it (only the Miles `mss32.lib` pin is enforced for the client builds,
-and the XP archive/member hashes below). CMake also links the three import
+(`D3DX8`); the file must already be present locally. CMake never fetches
+it, and `cmake/verify-sdk-inputs.cmake` (included at configure) fails when
+a present DirectX or Platform SDK archive mismatches its pinned hash/size.
+An absent archive passes that check; the XP archive below still fails at
+configure when missing. CMake also links the three import
 libraries below, all objects matching `references/dxsdk8/supp/*.obj`, and two
 members extracted from `references/dxsdk8/lib/d3dx8-xpsp1.lib`. Gold does not
 select these DirectX archive paths.
@@ -107,8 +109,10 @@ CMake links every `.obj` in that directory. The selection excludes
 )
 ```
 
-CMake checks the XP archive and the two members it extracts itself. Verify the
-other archive hashes above before linking.
+CMake checks the XP archive and the two members it extracts itself, and
+`cmake/verify-sdk-inputs.cmake` checks every present archive above at
+configure. An absent non-XP archive passes that check, so supply it before
+linking GoldTL.
 
 ## Import libraries
 

@@ -11,7 +11,8 @@ These are Microsoft files. Supply them locally under `references/vs2003-psdk/lib
 `cmake/server.cmake`) selects them, when `references/vs2003-psdk/lib/kernel32.lib` exists (a
 `BEFORE` link-directory override); without the local copies it keeps VC6's. No other target selects
 them yet, even though the hints match both T&L clients and Gold -- those links still resolve the
-import libraries through the toolchain image.
+import libraries through the toolchain image. `cmake/verify-sdk-inputs.cmake`
+checks every present archive at configure (hash and size) and passes when absent.
 
 ## Local files
 

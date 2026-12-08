@@ -54,8 +54,8 @@ references are review evidence. Use the ordinary digest-guarded
 ## Moving the German work onto a new upstream main
 
 Upstream (maci0/guild-rebrew) moves, merges and renames source files often, so a literal
-`git rebase` of this branch conflicts in nearly every commit. The German work is replayed instead;
-the previous branch state stays available as a ref (below: OLD, with BASE its merge base):
+`git rebase` conflicts in nearly every commit. The German work is replayed instead;
+the previous state stays available as a ref (below: OLD, with BASE its merge base):
 
 1. Branch from upstream main and `uv sync --frozen` (upstream pins rebrew).
 2. Move the ignored SQLite replica aside (`rebrew-metadata.sqlite3*`, `.rebrew/metadata-journal.toml`,
