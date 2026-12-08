@@ -22,10 +22,10 @@ test: ## Run the script tests (whole suite, or FILE=tests/test_gate.py for one f
 
 test-file: test ## Alias for `make test FILE=...` (see docs/build.md)
 
-lint: ## Run the whole-tree checks: ruff, black --check, mypy, cmake-lint, c89 hygiene (clang-format/clang-tidy/no-library-code stay staged-only hooks)
+lint: ## Run the whole-tree checks: ruff, black --check, ty, cmake-lint, c89 hygiene (clang-format/clang-tidy/no-library-code stay staged-only hooks)
 	$(UV) run --no-sync --frozen --extra dev ruff check scripts tests
 	$(UV) run --no-sync --frozen --extra dev black --check scripts tests
-	$(UV) run --no-sync --frozen --extra dev mypy scripts tests
+	$(UV) run --no-sync --frozen --extra dev ty check scripts tests
 	$(UV) run --no-sync --frozen python scripts/check_c89_hygiene.py --check
 	@if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/gate.sh .githooks/pre-push; fi
 	@if command -v pre-commit >/dev/null 2>&1; then pre-commit run cmake-lint --all-files; else echo "pre-commit not found: apt-get install pre-commit clang clang-format clang-tidy"; exit 1; fi

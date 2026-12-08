@@ -51,9 +51,9 @@ repos:
         pass_filenames: false
         types: [c]
 
-    -   id: mypy
-        name: mypy
-        entry: uv run --no-sync --frozen --extra dev mypy scripts tests
+    -   id: ty
+        name: ty
+        entry: uv run --no-sync --frozen --extra dev ty check scripts tests
         language: system
         types: [python]
         pass_filenames: false

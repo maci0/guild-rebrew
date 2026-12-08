@@ -30,7 +30,7 @@ script tests are the `dev` extra, so always pass `--extra dev`.
 ## Before pushing
 
 ```sh
-make lint    # whole-tree: ruff + black --check + mypy + c89 hygiene + cmake-lint
+make lint    # whole-tree: ruff + black --check + ty + c89 hygiene + cmake-lint
 make test
 ```
 
