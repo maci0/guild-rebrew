@@ -421,7 +421,20 @@ def test_sdk_inputs_verified_at_configure() -> None:
 def test_source_date_epoch_default_pinned() -> None:
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert 'set(ENV{SOURCE_DATE_EPOCH} "0")' in cmake
-    assert "LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0" in cmake
+    # The compile launcher must pin SOURCE_DATE_EPOCH itself: it wraps every
+    # cl invocation, and an inherited host/outer value would stamp objects
+    # differently per caller.
+    assert "LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0;SOURCE_DATE_EPOCH=0;REBREW_RUNNER=wibo" in cmake
+
+
+def test_cmake_refuses_unpinned_host_rebrew() -> None:
+    # A bare host `rebrew` on PATH is unpinned (uv.lock pins the version);
+    # CMakeLists must refuse it like the toolchain file does, naming the
+    # setup remedy instead of silently building with a foreign tool.
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert "find_program(REBREW_BIN rebrew" not in cmake
+    assert ".venv/bin/rebrew" in cmake
+    assert "run 'make setup'" in cmake
 
 
 def test_toolchain_prefers_checkout_venv_rebrew() -> None:
@@ -432,6 +445,10 @@ def test_toolchain_prefers_checkout_venv_rebrew() -> None:
     assert "${CMAKE_CURRENT_LIST_DIR}/../.venv/bin/rebrew" in text
     # REBREW_EXECUTABLE explicit override stays first.
     assert text.index("REBREW_EXECUTABLE") < text.index(".venv/bin/rebrew")
+    # No PATH fallback: a bare host rebrew is unpinned and refuses with the
+    # setup remedy, like CMakeLists.txt's REBREW_BIN resolution.
+    assert "find_program(_REBREW_EXECUTABLE" not in text
+    assert "run 'make setup'" in text
 
 
 def test_custom_driver_commands_pin_runner_and_epoch() -> None:
@@ -441,3 +458,35 @@ def test_custom_driver_commands_pin_runner_and_epoch() -> None:
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
     assert "REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0" in clients
     assert '"${CMAKE_COMMAND}" -E env SOURCE_DATE_EPOCH=0' in clients
+    # REBREW_CMAKE_AR_COMMAND backs the export .lib stamps (server.cmake
+    # re-pins the epoch there, but plain archives go through
+    # rules-rebrew-msvc.cmake without an env wrapper), so the command
+    # itself must carry the hermetic env.
+    toolchain = (ROOT / "cmake/toolchain-rebrew-msvc.cmake").read_text(encoding="utf-8")
+    ar_line = next(line for line in toolchain.splitlines() if "REBREW_CMAKE_AR_COMMAND" in line)
+    assert "-E env" in ar_line and "SOURCE_DATE_EPOCH=0" in ar_line
+    assert "REBREW_RUNNER=wibo" in ar_line
+
+
+def test_custom_commands_depend_on_their_tools() -> None:
+    # A custom command that omits its tool from DEPENDS keeps a stale
+    # output after the tool changes: XP extraction (llvm-ar), the CTL
+    # compile and export stamps (pinned rebrew), and the rc compile
+    # (docker) must all name their executables.
+    clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
+    assert '"${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"' in clients
+    assert '"${_GOLDTL_LLVM_AR}"' in clients
+    assert '"${REBREW_BIN}"' in clients
+    assert '"${REBREW_DOCKER_BIN}"' in clients
+    server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
+    assert '"${REBREW_BIN}"' in server
+
+
+def test_build_records_buildinfo_manifest() -> None:
+    # Configure must record the toolchain versions and pinned-input hashes
+    # so a rebuild can be attempted faithfully; no recorded environment
+    # would leave reproducibility untestable.
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert "rebrew-buildinfo.txt" in cmake
+    assert "CMAKE_C_COMPILER_VERSION" in cmake
+    assert "uv.lock" in cmake and "rebrew-project.toml" in cmake

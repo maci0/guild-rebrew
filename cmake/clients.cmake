@@ -143,7 +143,7 @@ if(REBREW_BUILD_GOLDTL)
       "-DXP_ARCHIVE=${_GOLDTL_XP_D3DX}" "-DXP_AR=${_GOLDTL_LLVM_AR}"
       "-DXP_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}"
       -P "${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"
-    DEPENDS "${_GOLDTL_XP_D3DX}" "${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"
+    DEPENDS "${_GOLDTL_XP_D3DX}" "${_GOLDTL_LLVM_AR}" "${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"
     COMMENT "Extract and verify XP SP1 D3DX8 objects"
     VERBATIM)
   set_source_files_properties("${_GOLDTL_XP_IMAGE}" "${_GOLDTL_XP_JERROR}"
@@ -232,7 +232,7 @@ if(REBREW_BUILD_GOLDTL)
         /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
         "/Fo${_GOLDTL_CTL_STUB}"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
-      DEPENDS "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
+      DEPENDS "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp" "${REBREW_BIN}"
       COMMENT "Compile the C++ CTL locale-global displacement (TL only)"
       VERBATIM)
     add_custom_target(goldtl_ctl_locale DEPENDS "${_GOLDTL_CTL_STUB}")
@@ -269,6 +269,7 @@ if(REBREW_BUILD_GOLDTL)
       DEPENDS
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
+        "${REBREW_DOCKER_BIN}"
       COMMENT "Compile Europa1400Gold_TL resources with rc (MSVC 6)"
       VERBATIM)
     add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}")

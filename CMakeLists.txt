@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.19 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.21 FATAL_ERROR)
 
 # MSVC runtime library flags are selected by an abstraction
 cmake_policy(SET CMP0091 NEW)
@@ -50,6 +50,30 @@ file(GLOB _REBREW_ROOT_LIBRARY_INPUTS CONFIGURE_DEPENDS
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   ${_REBREW_LIBRARY_INPUTS} ${_REBREW_ROOT_LIBRARY_INPUTS})
 
+# Record the build environment (buildinfo): toolchain versions and the
+# pinned inputs, so a rebuild can be attempted faithfully. Deterministic:
+# sorted paths, no timestamps, no hostnames.
+file(RELATIVE_PATH _rebrew_rel_compiler "${PROJECT_SOURCE_DIR}" "${CMAKE_C_COMPILER}")
+set(_rebrew_buildinfo "")
+string(APPEND _rebrew_buildinfo "cmake=${CMAKE_VERSION}\n")
+string(APPEND _rebrew_buildinfo "system=${CMAKE_SYSTEM_NAME}/${CMAKE_SYSTEM_PROCESSOR}\n")
+string(APPEND _rebrew_buildinfo "build_type=${CMAKE_BUILD_TYPE}\n")
+string(APPEND _rebrew_buildinfo "compiler=${_rebrew_rel_compiler}\n")
+string(APPEND _rebrew_buildinfo "compiler_version=${CMAKE_C_COMPILER_VERSION}\n")
+string(APPEND _rebrew_buildinfo "generator=${CMAKE_GENERATOR}\n")
+string(APPEND _rebrew_buildinfo "source_date_epoch=$ENV{SOURCE_DATE_EPOCH}\n")
+foreach(_src IN LISTS rebrew_sources)
+  file(RELATIVE_PATH _src_rel "${PROJECT_SOURCE_DIR}" "${_src}")
+  string(APPEND _rebrew_buildinfo "source=${_src_rel}\n")
+endforeach()
+file(WRITE "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "${_rebrew_buildinfo}")
+foreach(_cfg IN ITEMS rebrew-project.toml uv.lock .python-version)
+  if(EXISTS "${PROJECT_SOURCE_DIR}/${_cfg}")
+    file(SHA256 "${PROJECT_SOURCE_DIR}/${_cfg}" _cfg_hash)
+    file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "${_cfg}=${_cfg_hash}\n")
+  endif()
+endforeach()
+
 # ---------------------------------------------------------------------------
 # Options
 # ---------------------------------------------------------------------------
@@ -98,7 +122,7 @@ endif()
 message(STATUS "MSVC for decompilation: ${MSVC_FOR_DECOMP}")
 
 if(MSVC_FOR_DECOMP AND DEFINED REBREW_CMAKE_AR_COMMAND)
-  set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0;REBREW_RUNNER=wibo")
+  set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0;SOURCE_DATE_EPOCH=0;REBREW_RUNNER=wibo")
 endif()
 
 # ---------------------------------------------------------------------------
@@ -139,7 +163,10 @@ add_c_warning(parentheses)
 if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
   set(REBREW_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
 else()
-  find_program(REBREW_BIN rebrew REQUIRED)
+  # Bare host `rebrew` is unpinned (uv.lock pins 6.118.0); refuse it like
+  # cmake/toolchain-rebrew-msvc.cmake refuses a PATH fallback.
+  message(FATAL_ERROR "pinned rebrew not found at ${PROJECT_SOURCE_DIR}/.venv/bin/rebrew; "
+    "run 'make setup' (or 'uv sync --frozen --extra dev') first")
 endif()
 file(GLOB_RECURSE _VENDOR_INPUTS CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/references/vendor/*"

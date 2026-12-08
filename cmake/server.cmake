@@ -23,7 +23,7 @@ function(rebrew_server_exports target image subdir)
       ${archive_command} /nologo /MACHINE:IX86
       "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${export_dir}/server.lib"
     DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${reference}"
-      "${PROJECT_SOURCE_DIR}/rebrew-project.toml"
+      "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${REBREW_BIN}"
     VERBATIM)
   set_source_files_properties("${exp}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
   target_sources(${target} PRIVATE "${exp}")

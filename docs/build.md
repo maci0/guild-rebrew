@@ -5,7 +5,7 @@ Both editions build `server.dll`. Set up the shared environment, then follow you
 
 ## Prerequisites
 
-On Linux x86_64, install Git, CMake 3.19+, Make, a C compiler, Docker and
+On Linux x86_64, install Git, CMake 3.21+, Make, a C compiler, Docker and
 util-linux. On Debian/Ubuntu:
 
 ```sh
@@ -168,7 +168,7 @@ configured backend (`execution_backend = "unshare"` in
 `rebrew-project.toml`). The gate's recovery hint still says Docker and uses
 `--toolchain`, which needs CMake 3.21+. The commands below use the
 [equivalent](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
-`-DCMAKE_TOOLCHAIN_FILE=...`, which works on CMake 3.19.
+`-DCMAKE_TOOLCHAIN_FILE=...`, which works on CMake 3.21+.
 
 ## Build trees
 
