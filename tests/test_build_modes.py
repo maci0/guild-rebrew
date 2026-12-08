@@ -35,6 +35,36 @@ def _names_release(line: str) -> bool:
     return re.search(r"--config(?:\s+|=)Release\b", line) is not None
 
 
+def _names_parallel(line: str) -> bool:
+    # `--parallel N`, `--parallel=N`, `-jN`, `-j N` all fan out; a bare
+    # documented build without any of them compiles serially.
+    return re.search(r"--parallel(?:\s+|=)\S+|(?:^|\s)-j\s*\S+", line) is not None
+
+
+_DEBUG_INFO_ON_RE = re.compile(r"-DREBREW_DEBUG_INFO\s*=\s*(?:ON|TRUE|1)\b", re.IGNORECASE)
+
+
+def test_documented_configures_keep_debug_info_off() -> None:
+    # REBREW_DEBUG_INFO=ON adds /Z7 + /debug (PDB) and changes the image;
+    # the shipped comparison builds configure with =OFF. A guide copying
+    # =ON would produce a wrong-mode image nobody names, so forbid it in
+    # every scanned build surface. The CMake option line itself stays OFF.
+    offenders: list[str] = []
+    found = 0
+    for path in _build_text_files():
+        rel = path.relative_to(ROOT).as_posix()
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if _DEBUG_INFO_ON_RE.search(line):
+                offenders.append(f"{rel}:{number}: {line.strip()}")
+            if "REBREW_DEBUG_INFO=OFF" in line:
+                found += 1
+    assert found > 0, "no REBREW_DEBUG_INFO=OFF configure found to pin"
+    assert not offenders, "debug-info ON configures:\n" + "\n".join(offenders)
+    for on in ("-DREBREW_DEBUG_INFO=ON", "-DREBREW_DEBUG_INFO=TRUE", "-DREBREW_DEBUG_INFO=1"):
+        assert _DEBUG_INFO_ON_RE.search(on), on
+    assert not _DEBUG_INFO_ON_RE.search("-DREBREW_DEBUG_INFO=OFF")
+
+
 def test_gate_builds_shipped_mode_explicitly() -> None:
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     # Anchor at line start (after indent): echo lines quoting the command
@@ -51,7 +81,26 @@ _HISTORICAL_PREFIXES = (
     "docs/goal-history.md",
     "references/",
 )
-_BUILD_TEXT_SUFFIXES = {".md", ".txt", ".cmake", ".sh", ".py", ".toml", ".yaml", ".yml"}
+_BUILD_TEXT_SUFFIXES = {
+    ".md",
+    ".txt",
+    ".cmake",
+    ".sh",
+    ".py",
+    ".toml",
+    ".yaml",
+    ".yml",
+    # A new guide or script need not use one of the suffixes above: a
+    # `.json` config, an extensionless hook, or a `.def`/`.rsp` snippet
+    # naming a build escaped an allow-list scan entirely.
+    ".json",
+    ".csv",
+    ".tsv",
+    ".def",
+    ".rsp",
+    ".rc",
+    "",
+}
 
 
 def _build_text_files() -> list[Path]:
@@ -82,12 +131,19 @@ def _is_invocation(line: str, rel: str) -> bool:
     # Echo lines and comments quoting a command are messages, not builds.
     # Toolchain headers document the build in `#` usage lines a newcomer
     # copies verbatim, so those count; prose guides have no such lines.
+    # The echo exemption covers only the segment echo itself:
+    # `echo done; cmake --build build` still executes a bare build
+    # after the `;`, so each `;`/`&&`/`||` segment is judged alone.
     stripped = line.lstrip()
-    if stripped.startswith("echo "):
-        return False
     if stripped.startswith("#") and not rel.startswith("cmake/toolchain-"):
         return False
-    return _CMAKE_BUILD_RE.search(line) is not None
+    for raw_segment in re.split(r";|&&|\|\|", stripped):
+        segment = raw_segment.lstrip()
+        if segment.startswith("echo "):
+            continue
+        if _CMAKE_BUILD_RE.search(segment):
+            return True
+    return False
 
 
 def test_documented_builds_name_shipped_mode() -> None:
@@ -108,6 +164,33 @@ def test_documented_builds_name_shipped_mode() -> None:
     assert not offenders, "documented builds without --config Release:\n" + "\n".join(offenders)
 
 
+def test_documented_builds_name_parallelism() -> None:
+    # Every documented build fans out (`--parallel "$(nproc)"`); a guide
+    # dropping it serializes thousands of translation units. Pin it the
+    # same way as the shipped-mode pin above.
+    offenders: list[str] = []
+    found = 0
+    for path in _build_text_files():
+        rel = path.relative_to(ROOT).as_posix()
+        for line in _cmake_build_lines(path.read_text(encoding="utf-8")):
+            if not _is_invocation(line, rel):
+                continue
+            found += 1
+            if not _names_parallel(line):
+                offenders.append(f"{rel}: {line.strip()}")
+    assert found > 0, "no cmake --build invocations found to pin"
+    assert not offenders, "documented builds without --parallel/-j:\n" + "\n".join(offenders)
+    # Detection covers the fan-out spellings, not only `--parallel N`.
+    for par in (
+        "cmake --build b --parallel 8",
+        "cmake --build b --parallel=8",
+        "cmake --build b -j8",
+        "cmake --build b -j 8",
+    ):
+        assert _names_parallel(par), par
+    assert not _names_parallel("cmake --build b --config Release")
+
+
 def test_cmake_build_detection_covers_spelling_variants() -> None:
     # Quoted, wrapped, unevenly spaced, and `=` forms invoke the same
     # bare-build default as `cmake --build build`; each bare form must be
@@ -121,6 +204,8 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
         "$(CMAKE_COMMAND) --build build",
         "cmake --build=build",
         "cmake --build build --config Debug",
+        "echo done; cmake --build build",
+        "true && cmake --build build",
     ]
     for line in bare:
         assert _is_invocation(line, "docs/build.md"), line
