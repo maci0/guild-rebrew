@@ -23,7 +23,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 # Makefile generator's empty-config build with no visible sign.
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
-  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Release)
 endif()
 
 # Watch membership here; metadata still selects each target's sources.
@@ -239,28 +239,30 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_C_FLAGS "/W3 /D \"WIN32\" /D \"_WINDOWS\" /D \"_WIN32_WINNT=0x0400\"")
   set(CMAKE_C_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
   set(CMAKE_C_FLAGS_RELEASE "/D \"NDEBUG\"")
-  # Debug (/Od, /incremental:yes) can never byte-match the reference; refuse
-  # it at configure instead of producing a plausible wrong image.
+  # Only Release byte-matches the reference: Debug (/Od, /incremental:yes),
+  # RelWithDebInfo (/Zi + /debug PDB) and MinSizeRel (/O1) change codegen or
+  # emit debug data the reference lacks. Refuse every other config at
+  # configure instead of producing a plausible wrong image. Per-function /O2
+  # resolves from metadata, so Release itself needs no config flags beyond
+  # NDEBUG above.
   # Multi-config generators leave CMAKE_BUILD_TYPE empty and list their
   # configs in CMAKE_CONFIGURATION_TYPES; a literal "$<CONFIG>" comparison
   # never matches at configure time, so test that list instead.
-  set(_rebrew_debug_refused FALSE)
-  if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    set(_rebrew_debug_refused TRUE)
+  set(_rebrew_bad_config "")
+  if(CMAKE_BUILD_TYPE AND NOT CMAKE_BUILD_TYPE STREQUAL "Release")
+    set(_rebrew_bad_config "${CMAKE_BUILD_TYPE}")
   endif()
-  if(NOT _rebrew_debug_refused AND CMAKE_CONFIGURATION_TYPES)
-    list(FIND CMAKE_CONFIGURATION_TYPES "Debug" _rebrew_debug_at)
-    if(NOT _rebrew_debug_at EQUAL -1)
-      set(_rebrew_debug_refused TRUE)
-    endif()
+  if(NOT _rebrew_bad_config AND CMAKE_CONFIGURATION_TYPES)
+    set(_rebrew_bad_config "${CMAKE_CONFIGURATION_TYPES}")
+    list(REMOVE_ITEM _rebrew_bad_config Release)
   endif()
-  if(_rebrew_debug_refused)
+  if(_rebrew_bad_config)
     message(FATAL_ERROR
-      "Debug (/Od) cannot byte-match the reference; "
-      "configure with -DCMAKE_BUILD_TYPE=Release (see docs/build.md)")
+      "Build config '${_rebrew_bad_config}' cannot byte-match the reference "
+      "(only Release does); configure with -DCMAKE_BUILD_TYPE=Release "
+      "(see docs/build.md)")
   endif()
-  unset(_rebrew_debug_refused)
-  unset(_rebrew_debug_at)
+  unset(_rebrew_bad_config)
   set(CMAKE_C_FLAGS_RELWITHDEBINFO "/Zi /D \"NDEBUG\"")
   set(CMAKE_C_FLAGS_MINSIZEREL "/O1 /D \"NDEBUG\"")
 

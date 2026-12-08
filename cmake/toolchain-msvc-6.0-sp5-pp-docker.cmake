@@ -7,7 +7,7 @@
 #
 # Usage:
 #   cmake -B build -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake -DCMAKE_BUILD_TYPE=Release
-#   cmake --build build -j8
+#   cmake --build build --config Release -j8
 
 set(_rebrew_cmake_profile "msvc-6.0-sp5-pp")
 set(CMAKE_C_COMPILER_VERSION "12.00" CACHE STRING "" FORCE)

@@ -36,10 +36,25 @@ def test_documented_builds_name_shipped_mode() -> None:
     # A bare `cmake --build <tree>` takes the generator default. Single-config
     # trees configured Release honor it; a multi-config or reconfigured tree
     # silently builds Debug unless the command names Release, as gate.sh does.
-    for rel in ("docs/build.md", "stubs/README.md"):
+    # Toolchain headers are generated docs a newcomer copies verbatim, so
+    # they must name Release too -- not just the prose build guides.
+    rels = [
+        "docs/build.md",
+        "stubs/README.md",
+        "cmake/toolchain-msvc-6.0-sp5-docker.cmake",
+        "cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake",
+        "scripts/gate.sh",
+    ]
+    for rel in rels:
         lines = _cmake_build_lines((ROOT / rel).read_text(encoding="utf-8"))
         build_lines = [line for line in lines if "cmake --build" in line or "cmake -" in line]
         build_lines = [line for line in build_lines if "--build" in line]
+        # Toolchain headers document the build in `#` usage lines a newcomer
+        # copies verbatim, so they count as documented builds; prose guides
+        # have no such lines. Keep them -- dropping `#` lines would skip the
+        # very examples this test exists to pin.
+        if rel == "scripts/gate.sh":
+            build_lines = [line for line in build_lines if line.lstrip().startswith("cmake")]
         assert build_lines, rel
         assert all("--config Release" in line for line in build_lines), (rel, build_lines)
 
@@ -71,14 +86,20 @@ def test_verify_and_format_targets_stay_off_default_build() -> None:
 
 def test_debug_mode_refused_in_every_generator_shape() -> None:
     text = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
-    # Single-config: CMAKE_BUILD_TYPE=Debug must be refused.
-    assert 'CMAKE_BUILD_TYPE STREQUAL "Debug"' in text
+    # Single-config: any CMAKE_BUILD_TYPE other than Release is refused
+    # (Debug /Od, RelWithDebInfo /Zi+/debug, MinSizeRel /O1 all change the
+    # shipped bytes). The check must not special-case Debug alone.
+    assert 'NOT CMAKE_BUILD_TYPE STREQUAL "Release"' in text
     # Multi-config: CMAKE_BUILD_TYPE is empty; the refusal must test the
-    # CMAKE_CONFIGURATION_TYPES list. The old literal "$<CONFIG>" comparison
-    # is a generator expression -- always false at configure time.
+    # CMAKE_CONFIGURATION_TYPES list (remove Release, refuse the rest). A
+    # literal "$<CONFIG>" comparison is a generator expression -- always
+    # false at configure time, so FIND-for-Debug alone missed the others.
     assert "CMAKE_CONFIGURATION_TYPES" in text
     assert '"$<CONFIG>" STREQUAL "Debug"' not in text
-    assert 'list(FIND CMAKE_CONFIGURATION_TYPES "Debug"' in text
+    assert "REMOVE_ITEM _rebrew_bad_config Release" in text
+    # The cache dropdown must not invite a refused config.
+    assert "PROPERTY STRINGS Release)" in text
+    assert "RelWithDebInfo MinSizeRel" not in text
 
 
 def test_every_declared_test_is_collected() -> None:
