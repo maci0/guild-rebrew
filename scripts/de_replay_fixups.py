@@ -37,7 +37,7 @@ for f in subprocess.run(
     )
     p.write_text(inc + "\n" + t, encoding="latin-1", newline="")
     print("include", f)
-for p in Path("src").rglob("d2_SetElementValue.c"):
+for p in sorted(Path("src").rglob("d2_SetElementValue.c")):
     t = p.read_text(encoding="latin-1")
     t2 = t
     if not INC.search(t2):
@@ -52,7 +52,7 @@ for p in Path("src").rglob("d2_SetElementValue.c"):
     if t2 != t:
         p.write_text(t2, encoding="latin-1", newline="")
         print("limit", p)
-for p in Path("src").rglob("Error.c"):
+for p in sorted(Path("src").rglob("Error.c")):
     t = p.read_text(encoding="latin-1")
     sig = "void __cdecl LogMessageInternal(char* module, unsigned int line, char* msg, int severity)\n{"
     if sig not in t or "the German server has no LogMessageInternal" in t:

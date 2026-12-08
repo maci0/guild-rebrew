@@ -79,7 +79,7 @@ def active_lines(text: str, defs: set[str]) -> list[bool]:
 
 apply = "--apply" in sys.argv
 where: dict[tuple[str, str], list[tuple[Path, int]]] = defaultdict(list)
-for path in Path("src").rglob("*.c"):
+for path in sorted(Path("src").rglob("*.c")):
     text = path.read_text(encoding="latin-1")
     for m in ANCHOR.finditer(text):
         where[(m.group(1), m.group(2))].append((path, m.start()))

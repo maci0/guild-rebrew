@@ -400,6 +400,11 @@ if(EXISTS "${CLANGFORMAT_BIN}")
       # (`--target clang-format`), never part of a plain build.
       add_custom_target(clang-format # EXCLUDE_FROM_ALL: no ALL, so off default build
         COMMAND ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
+    else()
+      # Fail loudly: a silent skip makes --target clang-format vanish with no
+      # configure-time signal that the host tool is too old.
+      message(WARNING "clang-format ${CLANGFORMAT_VERSION} < ${CLANGFORMAT_VERSION_REQUIRED}: "
+        "clang-format target disabled; upgrade clang-format or formatting differs from the tree")
     endif()
   endif()
 endif()

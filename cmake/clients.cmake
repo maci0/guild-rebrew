@@ -154,6 +154,9 @@ if(REBREW_BUILD_GOLDTL)
   # Supplementary objects include code and PCH records.
   # First-VA overrides order selected code objects; unknown VAs sort last.
   file(GLOB GOLDTL_DX8_SUPP CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/*.obj")
+  # Explicit sort: rebrew_order_sources keeps input order for equal/unknown
+  # VAs, so an unsorted glob would leak readdir order into the link.
+  list(SORT GOLDTL_DX8_SUPP)
   list(APPEND GOLDTL_SOURCES ${GOLDTL_DX8_SUPP})
 
   # Sort inputs by first-function VA using bindings and explicit overrides.

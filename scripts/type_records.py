@@ -1496,7 +1496,7 @@ def find_header_declared_functions(root: Path) -> set[str]:
     if not src_dir.is_dir():
         return declared
     proto_re = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\([^;{]*\)\s*;")
-    for hpath in src_dir.rglob("*.h"):
+    for hpath in sorted(src_dir.rglob("*.h")):
         text = hpath.read_text(encoding="latin-1", errors="replace")
         for m in proto_re.finditer(text):
             declared.add(m.group(1))
