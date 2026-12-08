@@ -793261,25 +793261,36 @@ symbol = "_d2_CollectHostilePersonList"
 kind = "FUNCTION"
 ["GOLD.0x004e24c0"]
 size = 514
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:45+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:10:38+00:00"
+file = "src/Develop/Units/d2.v1/cut_RunAuctionBidDialog.c"
+name = "cut_RunAuctionBidDialog"
+symbol = "_cut_RunAuctionBidDialog"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 96.987951
 
 ["GOLD.0x004e24c0".verification]
-source_hash = "cd3ebfb9a6a16f6a56b6d2ef27f9d4186f55cf71150adf9942fb6ca66ab365fb"
+source_hash = "19926df8b63b084d11ad14e837a62a6c52361584af4424866fbb621b6d6667dc"
 reference_hash = "be0a25fcccae755aa504caccedb4a4f5cfcb8c31511b8abb70c69f3024925fe3"
 reference_size = "514"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "2de31df381d59d1c1ed44495f08b74b9f4edaf3717312854e966ea460ff18ef8"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4e24c0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "aeb18494c4c5522d04fddbb402ea233cabd956c5cb0985f785827220b98fcec7"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:56+00:00"
+defines = "REBREW_GOLD"
+input_hash = "c47a5079581c52e4ac2fed7170a879abc939cddcac2d9b9b32022e37385682a9"
+aligned_pairs = 161
+target_instructions = 166
+candidate_instructions = 166
+hunks = 6
+similarity = 96.987951
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T22:10:38+00:00"
 
 [["GOLD.0x004e24c0".binding_history]]
 action = "retire"
@@ -793314,6 +793325,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:56+00:00"
 
 ["GOLD.0x004e24c0".binding_history.replacement]
+
+[["GOLD.0x004e24c0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004e24c0 pairs with GOLDTL 0x004e3de0 cut_RunAuctionBidDialog: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T22:10:30.774617+00:00"
+counterpart_va = 0
+
+["GOLD.0x004e24c0".binding_history.previous]
+size = 514
+
+["GOLD.0x004e24c0".binding_history.previous.verification]
+source_hash = "cd3ebfb9a6a16f6a56b6d2ef27f9d4186f55cf71150adf9942fb6ca66ab365fb"
+reference_hash = "be0a25fcccae755aa504caccedb4a4f5cfcb8c31511b8abb70c69f3024925fe3"
+reference_size = "514"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4e24c0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "aeb18494c4c5522d04fddbb402ea233cabd956c5cb0985f785827220b98fcec7"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:56+00:00"
+
+["GOLD.0x004e24c0".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/cut_RunAuctionBidDialog.c"
+name = "cut_RunAuctionBidDialog"
+symbol = "_cut_RunAuctionBidDialog"
+kind = "FUNCTION"
 ["GOLD.0x005e1a1a"]
 size = 515
 updated_by = "rehome"
@@ -886270,25 +886313,36 @@ symbol = "_cut_HandleOfficeSessionStep"
 kind = "FUNCTION"
 ["GOLD.0x004dae90"]
 size = 233
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:45+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:10:23+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c"
+name = "cut_HandleOfficeSessionEvent"
+symbol = "_cut_HandleOfficeSessionEvent"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 98.734177
 
 ["GOLD.0x004dae90".verification]
-source_hash = "504b04ee78f2a08cdd4c9899a20f7f5f2c8b9912726f6f57c868f2509a35291e"
+source_hash = "7ee41f1df494c639c5900d5e6bf206fb1f5a35376277efcd2dfebb4521ef33f5"
 reference_hash = "3185c081e946f2d23118d3dd24fd9e566aa4054a04a28142c262832bc4bc5f5d"
 reference_size = "233"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "a6bb3e3429fdd39f89a465d23b982d9536b687a084ea5157977e98bb6cd04cbd"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4dae90"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "d79e2cd88717f20c96111e105963d1091b5bb877bc6f466e113f6766bf207780"
-writer = "verify"
+defines = "REBREW_GOLD"
+input_hash = "df0dfbf505684bb89469b903f579e0225947e9281a109388b3449fdfb1f6048d"
+aligned_pairs = 78
+target_instructions = 79
+candidate_instructions = 79
+hunks = 1
+similarity = 98.734177
 status = "RELOC"
-measured_at = "2026-10-22T08:35:56+00:00"
+writer = "test"
+measured_at = "2026-12-08T22:10:23+00:00"
 
 [["GOLD.0x004dae90".binding_history]]
 action = "rebind"
@@ -886328,6 +886382,7 @@ symbol = "_fcn_004dc6e0"
 kind = "FUNCTION"
 
 
+
 [["GOLD.0x004dae90".binding_history]]
 action = "rebind"
 reason = "0x4dae90 is the second copy of the callback at 0x4dada0; the shared anchor on one definition duplicated fcn_004dc5f0 and left fcn_004dc6e0 without a GOLD identity. Bind the row to its own GOLD definition of the same body."
@@ -886364,6 +886419,7 @@ name = "fcn_004dc6e0"
 symbol = "_fcn_004dc6e0"
 kind = "FUNCTION"
 
+
 [["GOLD.0x004dae90".binding_history]]
 action = "retire"
 reason = "0x4dae90 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row's bytes are covered by the merged head, so the claim is retired and its anchor cannot remain a source binding."
@@ -886396,6 +886452,38 @@ status = "RELOC"
 measured_at = "2026-10-22T08:35:56+00:00"
 
 ["GOLD.0x004dae90".binding_history.replacement]
+
+[["GOLD.0x004dae90".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004dae90 pairs with GOLDTL 0x004dc6e0 cut_HandleOfficeSessionEvent: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T22:10:16.024156+00:00"
+counterpart_va = 0
+
+["GOLD.0x004dae90".binding_history.previous]
+size = 233
+
+["GOLD.0x004dae90".binding_history.previous.verification]
+source_hash = "504b04ee78f2a08cdd4c9899a20f7f5f2c8b9912726f6f57c868f2509a35291e"
+reference_hash = "3185c081e946f2d23118d3dd24fd9e566aa4054a04a28142c262832bc4bc5f5d"
+reference_size = "233"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4dae90"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "d79e2cd88717f20c96111e105963d1091b5bb877bc6f466e113f6766bf207780"
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-10-22T08:35:56+00:00"
+
+["GOLD.0x004dae90".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c"
+name = "cut_HandleOfficeSessionEvent"
+symbol = "_cut_HandleOfficeSessionEvent"
+kind = "FUNCTION"
 ["GOLD.0x00530820"]
 size = 257
 updated_by = "test"

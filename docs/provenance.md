@@ -39263,3 +39263,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: link-order neighbor map (.scratch/nb4.csv, equal gap counts and sizes). Both registration files only pass the addresses to he_RegisterHandler; .scratch/cmp_caller.sh reported SAME on GoldTL, GoldDE and Gold. Native rep stos sequence at Gold 0x0054d4ed..0x0054d505. he_UpdateEvent09e stays unbound: its parameter type is a file-local typedef.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0 after document-assembly.
+
+## 2026-12-09: bind Gold cut_HandleOfficeSessionEvent and cut_RunAuctionBidDialog
+
+- Change: aligned the two address-only prototypes in he_consolidated.c to the definitions and bound GOLD 0x004dae90 cut_HandleOfficeSessionEvent (TL 0x004dc6e0, RELOC 233/233) and 0x004e24c0 cut_RunAuctionBidDialog (TL 0x004e3de0, NEAR_MATCHING 388/514).
+- Evidence: link-order neighbor map (.scratch/nb4.csv, equal gap counts and sizes). he_consolidated.c only passes both addresses to cut_RegisterEventCallbacks; .scratch/cmp_caller.sh reported SAME on GoldTL, GoldDE and Gold.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

@@ -3946,10 +3946,6 @@ void __cdecl cut_FinishBombThrow(void)
 {
 }
 
-void __cdecl cut_HandleOfficeSessionEvent(void)
-{
-}
-
 int __cdecl cut_InitShufflePool(void)
 {
 	return 0;
@@ -3966,10 +3962,6 @@ int __cdecl cut_PlayEventScript(const char * name)
 }
 
 void __cdecl cut_RefreshCombatContextCharacters(void)
-{
-}
-
-void __cdecl cut_RunAuctionBidDialog(void)
 {
 }
 

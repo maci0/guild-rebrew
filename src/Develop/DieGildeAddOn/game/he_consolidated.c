@@ -17,9 +17,9 @@ struct CUTSCENE_EVENT_SLOT {
 
 
 void cut_HandleOfficeSessionStep(void);
-void cut_HandleOfficeSessionEvent(void);
+void cut_HandleOfficeSessionEvent(char* obj, int* request);
 void cut_SelectDuellResponse(void);
-void cut_RunAuctionBidDialog(void);
+void cut_RunAuctionBidDialog(char* a, int* b);
 void cut_HandleAuctionEvent(void);
 
 /* ADDRESS: GOLD 0x004e5730 */
