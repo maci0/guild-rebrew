@@ -6,8 +6,8 @@ project rules: [AGENTS.md](AGENTS.md).
 ## Setup (once per clone)
 
 ```sh
-sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract clang clang-format clang-tidy pre-commit
-make setup   # uv sync --frozen --extra dev + both git hooks; fails if pre-commit is missing
+sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract clang clang-format clang-tidy pre-commit shellcheck
+make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit missing
 ```
 
 `uv` fetches Python 3.15.2 (`.python-version`) if missing. Native builds
@@ -30,7 +30,7 @@ script tests are the `dev` extra, so always pass `--extra dev`.
 ## Before pushing
 
 ```sh
-make lint    # whole-tree: ruff + black --check + mypy + c89 hygiene + cmake-lint
+make lint    # whole-tree: ruff + black --check + mypy + c89 hygiene + bash -n/shellcheck + cmake-lint
 make test
 ```
 

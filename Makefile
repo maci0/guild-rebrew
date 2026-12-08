@@ -10,30 +10,35 @@ export PYTHONHASHSEED := 0
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
-setup: ## Create the pinned dev environment and install git hooks
+setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks
+	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup'" >&2; exit 1; }
+	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck" >&2; exit 1; }
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
-	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: apt-get install pre-commit clang clang-format clang-tidy" >&2; exit 1; }
+	$(UV) tool run --python 3.14 --from cmakelang==0.6.13 cmake-lint --version
 	pre-commit install
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
 test: ## Run the script tests (whole suite, or FILE=tests/test_gate.py for one file)
+	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('pytest') else 1)" 2>/dev/null || { echo "dev environment missing (pytest not installed): run 'make setup' first (uv sync --frozen --extra dev)" >&2; exit 1; }
 	$(UV) run --no-sync --frozen --extra dev pytest -q $(FILE)
 
 test-file: test ## Alias for `make test FILE=...` (see docs/build.md)
 
-lint: ## Run the whole-tree checks: ruff, black --check, mypy, cmake-lint, c89 hygiene (clang-format/clang-tidy/no-library-code stay staged-only hooks)
+lint: ## Run the whole-tree checks: ruff, black --check, mypy, c89 hygiene, bash -n/shellcheck, cmake-lint (clang-format/clang-tidy/no-library-code stay staged-only hooks)
+	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('ruff') else 1)" 2>/dev/null || { echo "dev environment missing (dev tools not installed): run 'make setup' first (uv sync --frozen --extra dev)" >&2; exit 1; }
 	$(UV) run --no-sync --frozen --extra dev ruff check scripts tests
 	$(UV) run --no-sync --frozen --extra dev black --check scripts tests
 	$(UV) run --no-sync --frozen --extra dev mypy scripts tests
 	$(UV) run --no-sync --frozen python scripts/check_c89_hygiene.py --check
-	@if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/gate.sh .githooks/pre-push; fi
-	@if command -v pre-commit >/dev/null 2>&1; then pre-commit run cmake-lint --all-files; else echo "pre-commit not found: apt-get install pre-commit clang clang-format clang-tidy"; exit 1; fi
+	@for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh" || exit 1; done
+	@if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/gate.sh .githooks/pre-push; else echo "SKIPPED: shellcheck not found -- sudo apt-get install shellcheck (bash -n above still ran)"; fi
+	@if command -v pre-commit >/dev/null 2>&1; then pre-commit run cmake-lint --all-files; else echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; fi
 
 fmt-check: ## Check Python formatting (black)
 	$(UV) run --no-sync --frozen --extra dev black --check scripts tests
 
 hooks: ## Install pre-commit + pre-push hooks
-	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: apt-get install pre-commit clang clang-format clang-tidy"; exit 1; }
+	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; }
 	pre-commit install
 	install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)"

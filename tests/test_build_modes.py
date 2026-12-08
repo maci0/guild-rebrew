@@ -220,3 +220,31 @@ def test_dev_extras_are_exactly_pinned() -> None:
 def test_pytest_keeps_every_duration() -> None:
     text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'addopts = "--durations=0"' in text
+
+
+def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
+    # The cmake-lint hook runs `uvx --offline`; on a cold cache it fails with
+    # "cmakelang was not found in the cache". `make setup` must warm the cache
+    # online once, and fail fast (not after syncing) if uv/pre-commit missing.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "cmakelang==0.6.13 cmake-lint --version" in makefile
+    assert makefile.index("command -v $(UV)") < makefile.index("sync --frozen --extra dev")
+    assert makefile.index("command -v pre-commit") < makefile.index("sync --frozen --extra dev")
+
+
+def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
+    # `--no-sync` runs against a possibly unsynced .venv; without a preflight
+    # the failure is uv's cryptic `Failed to spawn: pytest`, not the remedy.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "run 'make setup' first" in makefile
+    # bash -n takes one file (gate.sh loops); lint must loop too, not pass both.
+    assert 'for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh"' in makefile
+
+
+def test_documented_setup_is_single_dev_sync() -> None:
+    # docs/build.md must not send a fresh clone through a dev-less sync first.
+    build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
+    assert "make setup" in build
+    assert "\nuv sync --frozen\n" not in build
+    contrib = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "shellcheck" in contrib

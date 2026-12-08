@@ -36,7 +36,7 @@ The pre-commit hooks (`.pre-commit-config.yaml`) also need `clang-format`,
 `Executable ... not found`. On Debian/Ubuntu:
 
 ```sh
-sudo apt-get install clang clang-format clang-tidy pre-commit
+sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
 ```
 
 CMake compiles C through the configured backend (`unshare` in
@@ -51,21 +51,19 @@ Clone the repository and create its pinned environment:
 ```sh
 git clone https://github.com/maci0/guild-rebrew.git
 cd guild-rebrew
-uv sync --frozen
-uv run --frozen rebrew --version
+make setup
 ```
+
+`make setup` is the single setup entry point: `uv sync --frozen --extra dev`
+(dev tools included — plain `uv sync --frozen` leaves `pytest`/`ruff` etc.
+missing, and `make test`/`make lint` then fail), a `rebrew --version` check,
+a one-time online warm of the `cmake-lint` tool cache (the hook runs
+`uvx --offline`, which fails on a cold cache), and both git hooks.
+It fails fast, before syncing, if `uv` or `pre-commit` is missing.
 
 Run from the checkout root. `.python-version` selects Python 3.15.2.
 `pyproject.toml` and `uv.lock` pin dependencies. `uv` downloads that
 interpreter if missing; no system Python 3.15 is required.
-
-Install the hooks once per clone (pre-commit for `.pre-commit-config.yaml`,
-plus the pre-push stats refresh):
-
-```sh
-pre-commit install
-install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
-```
 
 ## Run the Python tests
 
@@ -74,14 +72,15 @@ The script tests under `tests/` need the `dev` extra. Plain
 `pytest` is not a base dependency:
 
 ```sh
-uv sync --frozen --extra dev                 # once, creates .venv with dev tools
+uv sync --frozen --extra dev                 # once (or `make setup`), creates .venv with dev tools
 uv run --frozen --extra dev pytest -q tests  # whole suite
 uv run --frozen --extra dev pytest -q tests/test_gate.py  # one file
 uv run --frozen --extra dev pytest -q tests/test_gate.py::test_verification_rejects_drift  # one test
 ```
 
 `make test` / `make test-file FILE=tests/test_gate.py` wrap the same
-commands. Native `rebrew test 0x<VA>` additionally needs the reference
+commands and name `make setup` if the dev environment is missing.
+Native `rebrew test 0x<VA>` additionally needs the reference
 binary under `original/` and the compiler images below; without them it
 fails naming the missing file.
 
@@ -96,8 +95,11 @@ git ls-files -z -- 'CMakeLists.txt' ':(glob)**/CMakeLists.txt' '*.cmake' |
 ```
 
 The pinned `cmakelang` release needs Python 3.14 because its lexer fails
-under Python 3.15. Use the same environment to preview formatting or generate
-a standalone HTML view of a listfile:
+under Python 3.15. The `--offline` form needs a warm tool cache; `make setup`
+warms it once. On a cold cache the error is `cmakelang was not found in the
+cache`; run `uvx --python 3.14 --from cmakelang==0.6.13 cmake-lint --version`
+once (online), then retry. Use the same environment to preview formatting or
+generate a standalone HTML view of a listfile:
 
 ```sh
 mkdir -p output
