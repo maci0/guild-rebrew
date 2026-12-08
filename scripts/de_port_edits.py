@@ -58,7 +58,7 @@ def show(ref: str, path: str) -> str | None:
 
 
 def defs(text: str) -> dict[str, list[tuple[int, int]]]:
-    """name -> (start, end) of each definition (signature through closing brace); duplicates keep a list."""
+    """Name -> (start, end) of each definition (signature through closing brace); duplicates keep a list."""
     out = defaultdict(list)
     for m in DEF.finditer(text):
         name = m.group(1)

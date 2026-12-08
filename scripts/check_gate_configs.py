@@ -258,7 +258,7 @@ OWN_SCRIPT = "scripts/check_gate_configs.py"
 
 
 def _toml_covered(rel: str) -> bool:
-    """True when a wanted .toml path is validated above (explicit or globbed)."""
+    """Return whether a wanted .toml path is validated above (explicit or globbed)."""
     if rel in ("pyproject.toml", "uv.lock"):
         return True
     return any(Path(rel).match(pattern) for pattern in TOML_GLOBS + EXTRA_TOML_GLOBS)

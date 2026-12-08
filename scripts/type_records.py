@@ -1583,6 +1583,7 @@ def run_fixed_point_propagation(
             compatible variable (locals and parameters).
         discovered_params: ``record_id -> set of (fn_name, param_index)`` discovered
             via all-callers propagation (or pinned in ``records.toml``).
+
     """
     fn_by_name: dict[str, list[FunctionSummary]] = defaultdict(list)
     for fn in summaries:
@@ -2098,6 +2099,7 @@ def plan_edits_for_single_ast(
             ``(rec_id, edits, casts_removed, casts_added, derefs_rewritten, param_proto_updates)``
         producer_protos: ``fn_name -> [(ret_start, ret_end, old_ret, rec_id), ...]``
         unsafe_producers: producer functions that have a non-compatible call site in this parse
+
     """
     var_plans: dict[
         tuple[int, int], tuple[str, list[ByteEdit], int, int, int, list[tuple[str, int]]]
@@ -3556,7 +3558,7 @@ def run_tool(
     jobs: int = 8,
     print_seeds: bool = False,
 ) -> int:
-    """Main programmatic entry point for scripts/type_records.py."""
+    """Run the main programmatic entry point for scripts/type_records.py."""
     script_dir = Path(__file__).resolve().parent
     start_for_root = paths[0] if paths else Path.cwd()
     try:
@@ -3773,7 +3775,7 @@ def run_tool(
     def recover_view_groups(
         item: FileRewriteResult, before: dict[str, list[GateRowVerdict]]
     ) -> tuple[int, int]:
-        """A rejected TU may still admit independent record views without ABI edits."""
+        """Recover view groups: a rejected TU may still admit independent views."""
         kept_groups = 0
         net_casts = 0
         ids = sorted(

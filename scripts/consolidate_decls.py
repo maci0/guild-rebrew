@@ -1347,6 +1347,7 @@ def load_data_store_globals(
     Returns:
         - by_name_target: name -> {module -> (norm_type, raw_decl)}
         - owner_file_by_name: name -> owner file path relative to root
+
     """
     by_name_target: dict[str, dict[str, tuple[str, str]]] = defaultdict(dict)
     owner_file_by_name: dict[str, str] = {}
@@ -1736,6 +1737,7 @@ def build_module_additions(
 
     Returns:
         header_rel_to_src -> list of (name, raw_decl, client_only, fwd_structs)
+
     """
     server_mods = {"SERVER", "SERVERDE"}
     all_mod_names = {t.module for t in all_targets}
@@ -2127,6 +2129,7 @@ def rewrite_c_file(
 
     Returns:
         (new_text, extern_vars_removed, protos_removed, added_includes)
+
     """
     # Compute declarations visible from already-included headers
     already_decls, already_types = header_closure(

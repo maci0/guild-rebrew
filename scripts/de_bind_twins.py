@@ -68,10 +68,13 @@ COPIED_FIELDS = ("cflags", "toolchain")
 
 
 def pair_rank(name: str, row: dict[str, str]) -> int:
-    """Rank: review (-1) first; empty/``hash`` method (0; ``map-en-de.csv``
-    has no method column); native/measured/callee (1); other method rows
-    (2; gap/dup, gap-mnemonic, global-mnemonic); signature (3). Ties keep
-    map order, then English VA, then German VA."""
+    """Rank pair by review/method/signature.
+
+    Review (-1) first; empty/``hash`` method (0; ``map-en-de.csv`` has no
+    method column); native/measured/callee (1); other method rows (2;
+    gap/dup, gap-mnemonic, global-mnemonic); signature (3). Ties keep map
+    order, then English VA, then German VA.
+    """
     if "review" in name:
         return -1
     if "native" in name or "measured" in name or "callee" in name:
