@@ -76,16 +76,20 @@ file(WRITE "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "${_rebrew_buildinfo}")
 # Captured here, with the rest of buildinfo, so even a configure that later
 # stops on a missing reference binary records the tool that ran.
 set(_rebrew_venv_bin "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
+# Always record the line (empty on probe failure/missing venv): an absent
+# line is indistinguishable from an unconfigured tree when diffing buildinfos.
+set(_rebrew_tool_version "")
 if(EXISTS "${_rebrew_venv_bin}")
   execute_process(
     COMMAND "${_rebrew_venv_bin}" --version
     OUTPUT_VARIABLE _rebrew_tool_version
     OUTPUT_STRIP_TRAILING_WHITESPACE
     RESULT_VARIABLE _rebrew_tool_version_rc)
-  if(_rebrew_tool_version_rc EQUAL 0)
-    file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "rebrew=${_rebrew_tool_version}\n")
+  if(NOT _rebrew_tool_version_rc EQUAL 0)
+    set(_rebrew_tool_version "")
   endif()
 endif()
+file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "rebrew=${_rebrew_tool_version}\n")
 foreach(_cfg IN ITEMS rebrew-project.toml uv.lock .python-version)
   if(EXISTS "${PROJECT_SOURCE_DIR}/${_cfg}")
     file(SHA256 "${PROJECT_SOURCE_DIR}/${_cfg}" _cfg_hash)
@@ -97,6 +101,11 @@ endforeach()
 # buildinfo. Record profile + image ID when docker can answer; absence
 # (unshare-only host, image not built yet) records empty, never fatal --
 # configure must still reach the missing-reference diagnostic below.
+# Ceiling: the configured backend is unshare (rebrew-project.toml), which
+# resolves images without a docker daemon, and pinned rebrew 6.118
+# `toolchain status --json` carries no image ID, so unshare-only hosts
+# record empty here. Upgrade path: report the ID from rebrew upstream
+# (docs/IDEAS-GUILD.md) and prefer it over the docker probe.
 if(DEFINED _rebrew_cmake_profile AND NOT "${_rebrew_cmake_profile}" STREQUAL "")
   # Profile msvc-6.0-sp5 names image rebrew/msvc:6.0-sp5-win32 (drop prefix).
   string(REGEX REPLACE "^msvc-" "" _rebrew_toolchain_tag "${_rebrew_cmake_profile}")

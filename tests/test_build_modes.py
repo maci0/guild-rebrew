@@ -1010,6 +1010,15 @@ def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
     # the uv.lock hash that implies it.
     assert '"${_rebrew_venv_bin}" --version' in cmake
     assert "rebrew=${_rebrew_tool_version}" in cmake
+    # Buildinfo always carries the rebrew= line (empty on probe failure):
+    # a conditional append makes a failed probe indistinguishable from a
+    # tree that never configured, when diffing buildinfos across hosts.
+    needle = r'file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" '
+    needle += r'"rebrew=${_rebrew_tool_version}\n")'
+    assert needle in cmake
+    # No `toolchain image-id` command exists in pinned rebrew 6.118; a
+    # probe naming one would always record empty while looking present.
+    assert '"${_rebrew_venv_bin}" toolchain image-id' not in cmake
 
 
 def test_gate_pins_runner_clock() -> None:

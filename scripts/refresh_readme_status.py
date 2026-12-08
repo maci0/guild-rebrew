@@ -59,6 +59,15 @@ def capture(*args: str) -> str:
         "PYTHONHASHSEED": "0",
         "SOURCE_DATE_EPOCH": "0",
     }
+    # `rebrew` resolves to the checkout's pinned .venv like gate.sh/CMake
+    # (bare PATH rebrew is unpinned: missing here, foreign version elsewhere).
+    # `git` stays on PATH (host tool, no pinned alternative in-tree).
+    if args and args[0] == "rebrew":
+        venv_rebrew = Path(".venv/bin/rebrew")
+        if not venv_rebrew.exists():
+            msg = "pinned rebrew not found at .venv/bin/rebrew; run 'make setup' first"
+            raise SystemExit(msg)
+        args = (str(venv_rebrew), *args[1:])
     return subprocess.check_output(args, text=True, env=env)
 
 

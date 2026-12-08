@@ -39110,3 +39110,10 @@ CMake lint findings exposed by the combined gate.
 - Evidence: U+2014 search over Markdown now finds none (TOML store blocker/note strings and generated cmake toolchain headers excluded: managed/generated, not prose).
 - Verification: check_c89_hygiene.py --check 0/5525 (also --include-type-bound clean); check_gate_configs.py pass; ruff/black --check/ty pass; pytest slices pass. Binary sections not run: original/ absent in lane and full-tree lint exceeds lane timeout; scoped lint shows only pre-existing W031 (missing binary) and W033 (.agents/ gitignored).
 - Decision owner: hygiene/release-gate lane (AUTO_FIX).
+
+## 2026-12-08 reproducible builds: pinned rebrew in README refresh, unconditional buildinfo version line
+
+- `scripts/refresh_readme_status.py`: `capture('rebrew', ...)` now resolves the checkout's pinned `.venv/bin/rebrew` (fails closed naming `make setup` when absent) instead of bare PATH `rebrew`; `git` stays on PATH. Direct runs previously died with `FileNotFoundError` on a clean PATH and could silently read a foreign rebrew version elsewhere, changing published SVGs per host. CMake/gate.sh already refused the PATH fallback; this was the remaining entry point.
+- `CMakeLists.txt`: buildinfo now always writes the `rebrew=` line (empty when the `.venv/bin/rebrew --version` probe fails or the venv is missing) instead of omitting it, so a failed probe is distinguishable from an unconfigured tree when diffing buildinfos. Toolchain image-ID block comment now names its ceiling: configured backend is unshare, pinned rebrew 6.118 `toolchain status --json` has no image ID field, so unshare-only hosts record empty; upgrade is an upstream field.
+- Verification: `capture('rebrew','--version')` with `PATH=/usr/bin:/bin` now returns `rebrew 6.118.0` (was `FileNotFoundError`); new tests pin the rewrite, fail-closed path, git passthrough, unconditional buildinfo append, and absence of a nonexistent `toolchain image-id` probe. `tests/test_build_modes.py` + `tests/test_refresh_readme_status.py`: 49 passed. Native build not re-run: `original/` unavailable in this lane worktree.
+- Decision owner: reproducibility review lane 1 (AUTO_FIX).

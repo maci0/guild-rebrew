@@ -10,13 +10,48 @@ stay covered by the pre-push gate run, not unit-tested here.
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import refresh_readme_status as readme  # noqa: E402 - needs the sys.path insert above
+
+
+def test_capture_pins_rebrew_to_checkout_venv() -> None:
+    # Bare `rebrew` on PATH floats: absent on a clean PATH, foreign version
+    # elsewhere. capture() must rewrite rebrew to .venv/bin/rebrew and
+    # leave git on PATH, or published SVGs differ per host.
+    with patch.object(readme.subprocess, "check_output", return_value="ok") as mocked:
+        assert readme.capture("rebrew", "status", "--json") == "ok"
+        args, kwargs = mocked.call_args
+        assert args[0][0] == ".venv/bin/rebrew"
+        assert args[0][1:] == ("status", "--json")
+        env = kwargs["env"]
+        assert env["LC_ALL"] == "C"
+        assert env["TZ"] == "UTC"
+        assert env["PYTHONHASHSEED"] == "0"
+        assert env["SOURCE_DATE_EPOCH"] == "0"
+    with patch.object(readme.subprocess, "check_output", return_value="ok") as mocked:
+        assert readme.capture("git", "--version") == "ok"
+        assert mocked.call_args[0][0][0] == "git"
+
+
+def test_capture_fails_closed_without_pinned_rebrew() -> None:
+    # No .venv/bin/rebrew must fail naming the remedy, not silently fall
+    # back to whatever rebrew PATH carries. chdir to a dir without .venv.
+    orig = Path.cwd()
+    try:
+        os.chdir(ROOT / "tests")
+        import pytest
+
+        with pytest.raises(SystemExit, match="make setup"):
+            readme.capture("rebrew", "--version")
+    finally:
+        os.chdir(orig)
 
 
 def test_variable_placeholder_regex_matches_generated_names_only() -> None:
