@@ -13,7 +13,6 @@ typedef struct {
 } House;
 
 extern float flt_0_06;
-extern unsigned char gm_ActiveTownIndex;
 extern char s_6acdcc[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

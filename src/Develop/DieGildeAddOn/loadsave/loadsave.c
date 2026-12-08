@@ -632,7 +632,6 @@ int ls_SaveBuildingEntityState(void* file)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int ls_SaveDynamicEntities(void* f)
 {
-	extern int g_file_version;
 	int i;
 
 	for (i = 0; i < 16; i++) {

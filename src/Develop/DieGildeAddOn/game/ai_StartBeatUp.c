@@ -1,7 +1,6 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char gm_ActiveTownIndex;
 extern float flt_0_0085;
 extern float flt_0_22;
 #include "Develop/DieGildeAddOn/game/game_data.h"

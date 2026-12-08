@@ -1,4 +1,3 @@
-extern int nt_NetSyncFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int hst_DueHistoryScrollActive;
 extern char hst_HistoryTextActive;

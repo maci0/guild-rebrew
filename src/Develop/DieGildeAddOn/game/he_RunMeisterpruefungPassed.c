@@ -9,7 +9,6 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_InWorldHud;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 

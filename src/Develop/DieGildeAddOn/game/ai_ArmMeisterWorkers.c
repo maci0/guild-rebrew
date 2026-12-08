@@ -14,7 +14,6 @@ int gm_CheckBuildingCategoryForItem(void*, int);
 void cm_SendSellObjekt(int, int, int, int, char, int);
 int sprintf(char*, char*, ...);
 
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_100e724;
 extern int g_100e764;

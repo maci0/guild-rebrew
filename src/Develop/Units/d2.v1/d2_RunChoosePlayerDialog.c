@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_DialogButtonAction;
 extern int tp_d2_HoveredControl;
 extern int g_14abe74;
 extern int g_14abe78;

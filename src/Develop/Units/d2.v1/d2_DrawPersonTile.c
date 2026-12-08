@@ -38,7 +38,6 @@ typedef struct
 } D2_PERSON_TILE_SEL;
 
 #ifndef REBREW_GOLD
-extern char* d2_FileObjTable;
 #endif
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

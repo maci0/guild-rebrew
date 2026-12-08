@@ -29,7 +29,6 @@ typedef struct
 } D3_SCENE_MOVE_CTX;
 /* SIZE 0x8 */
 
-extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d3_SceneObjectHeadSentinel;
 extern char d3_SceneRootSentinel[];

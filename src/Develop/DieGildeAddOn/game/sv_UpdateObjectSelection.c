@@ -39,18 +39,15 @@ typedef struct {
 	char pad190[0x8c];
 } SELECTION_ENTITY_SLOT;
 
-extern int d3_ActiveScene;
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern int sv_ClickedObjekt;
 extern int sv_SelectedInteriorItem;
-extern int d2_SelectedPerson;
 extern char sv_EntityGreyTintFlags[];
 extern int he_StreifeTargetGroup;
 extern unsigned short* sv_SelectedObjekt;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern short io_ActiveCursorX;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_dummy_s[9];
 

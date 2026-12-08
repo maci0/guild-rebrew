@@ -31,8 +31,6 @@ typedef struct {
 } Cfg;
 
 extern char d3_SceneObjectHeadSentinel;
-extern int d3_CurrentFloor;
-extern int d3_ActiveScene;
 extern VECTOR3 d3_SceneLightingVec;
 VECTOR3 d3_SceneAmbientColor = { 200.0f };
 extern Pal_1041d20 d3_ActiveFogPalette[6];

@@ -22,13 +22,10 @@ typedef List8c_102cbc8 List8c;
 
 extern volatile int gm_GameTicks;
 extern char d2_GreenMsgBoxActiveLock;
-extern int main_LoopFlags;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern int d2_DialogButtonAction;
 extern List8c_102cbc8 d2_RadioGroupItems[];
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"

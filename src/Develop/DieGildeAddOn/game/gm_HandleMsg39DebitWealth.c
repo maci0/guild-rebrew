@@ -2,7 +2,6 @@
 extern char dbl_1_0_alt[];
 #include <string.h>
 
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);

@@ -1,7 +1,5 @@
 extern char s_6ad2f8[];
 extern char s_6ad2e8[];
-extern int main_LoopFlags;
-extern int d2_CurrentWindowId;
 extern unsigned char msx_AudioVolumeSettings[4];
 extern unsigned char msx_AudioExtraSettings[4];
 extern int g_14ac564;

@@ -10,7 +10,6 @@ extern char str_NACHRICHTEN_HS_53[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 
-extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_data.h"

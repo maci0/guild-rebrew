@@ -1,4 +1,3 @@
-extern unsigned char gm_ClientModeFlags;
 extern int io_SwapMouseButtonsFlag;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int io_OptGameSpeed;

@@ -1,5 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-extern int d3_ActiveScene;
 extern int evt_ShopIntroScriptId;
 extern int d3_MaxLightingUpdateVerts;
 extern int d3_MaxGeometryUpdateVerts;

@@ -9,7 +9,6 @@
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
 extern char str_gestik_mit_faust_droh[];
 extern char str_gestikg_herranwinken[];
 extern char str_spezial_meckern[];

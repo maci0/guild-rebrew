@@ -20,7 +20,6 @@ extern float gm_CannonSpreadAxisZ;
 extern float g_772884;
 extern float g_772888;
 extern float flt_7874_0;
-extern unsigned char gm_ActiveTownIndex;
 
 int gm_LookupSlot170ByKey(int);
 void gm_GetArtilleryLimits(char*, int*, int*);

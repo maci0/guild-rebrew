@@ -7,7 +7,6 @@ void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern char str_empty[];
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00549c50 */
 /* ADDRESS: GOLDDE 0x00530130 */

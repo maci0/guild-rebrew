@@ -2,9 +2,7 @@
 #include <string.h>
 
 extern int d2_ProdSettingsFocusMode;
-extern int d2_CurrentWindowId;
 extern char gm_ActiveTownIndex;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

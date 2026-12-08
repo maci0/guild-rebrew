@@ -1,7 +1,5 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float d3_SavedCameraPosY;
-extern float d3_CameraTargetRotY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_animation.h"
 

@@ -13,9 +13,7 @@ struct gadget {
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_14a5ad8[];
-extern int d2_CurrentWindowId;
 extern char str_Menu_CHOOSEPROFESSION[];
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"

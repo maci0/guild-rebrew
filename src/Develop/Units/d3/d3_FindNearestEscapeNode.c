@@ -4,7 +4,6 @@
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 

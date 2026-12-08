@@ -29,7 +29,6 @@ extern void d3_SelectSceneContext(int a, int b);
 extern int d2_OpenMessageBox(int a, int b);
 extern int d2_RunParentProfessionSelection(int a);
 extern char io_LastKeyScancode;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_DialogCloseRequested;
 extern int g_7e242c;

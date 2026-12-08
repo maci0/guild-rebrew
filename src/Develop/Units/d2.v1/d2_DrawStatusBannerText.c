@@ -1,5 +1,4 @@
 extern char d2_StatusBannerText[];
-extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_StatusBannerStartTick;
 extern volatile int gm_GameTicks;

@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
-extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);

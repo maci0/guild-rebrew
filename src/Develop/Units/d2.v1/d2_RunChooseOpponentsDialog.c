@@ -1,5 +1,4 @@
 extern char str_menu_choose_opponents[];
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern char* g_14b5e38;
 extern int g_14b5e3c;

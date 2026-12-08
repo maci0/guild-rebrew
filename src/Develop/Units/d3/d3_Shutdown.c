@@ -114,8 +114,6 @@ extern char d3_Initialized;
 #include "Develop/client_types.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int d3_MegaCamera;
-extern int d3_CurrentFloor;
-extern int d3_ActiveScene;
 extern void* d3_RenderNodePool;
 
 void d3_SelectSceneContext(int a, int b);

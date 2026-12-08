@@ -13,8 +13,6 @@
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-extern int evt_LastGfxScriptId;
-extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_dummy_NACHT_UND_NEBEL_MANN[27];
 extern char str_dieb_MANN2[11];

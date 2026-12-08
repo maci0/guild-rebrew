@@ -23,7 +23,6 @@ typedef struct
 
 extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
-extern char* d2_FileObjTable;
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

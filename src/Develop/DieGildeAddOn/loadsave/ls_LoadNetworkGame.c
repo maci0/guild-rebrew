@@ -11,7 +11,6 @@ extern char str_gamedata_network_s_SAV[];
 extern char str_gamedata_network_s_SRV[];
 extern char* g_14ac600;
 extern unsigned char gm_PlayerCount;
-extern int nt_NetSyncFlags;
 extern char* g_14ac5f0;
 extern char* g_14ac5fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -4,8 +4,6 @@ extern char* d3_ActiveCamera;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZFar;
 extern int d3_ViewportZNear;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"

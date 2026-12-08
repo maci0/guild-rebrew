@@ -9,7 +9,6 @@ extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudePROT;
 extern int gm_PowerOfTwoMasks[];
 extern float g_output_share[];
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;

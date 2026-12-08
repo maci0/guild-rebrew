@@ -3,7 +3,6 @@ extern char* lb_LobbyPlayerList;
 extern int d2_NetLobbySelectedPlayerIdx;
 extern int g_779c6c;
 extern int d2_NetLobbyForm;
-extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int txt_MaleTitleFirst;
 extern int txt_FemaleTitleFirst;

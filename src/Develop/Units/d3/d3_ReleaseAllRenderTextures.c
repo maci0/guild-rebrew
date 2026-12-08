@@ -39,7 +39,6 @@ void d3_ReleaseAllRenderTextures(void)
 #else
 
 extern char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 extern int d3_TextureRootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_DefaultMipLevels;

@@ -25,7 +25,6 @@ struct msg {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);

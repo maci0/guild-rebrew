@@ -1,6 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int io_OptGameSpeed;
-extern int main_LoopFlags;
 extern char main_AdvanceDialogActive;
 extern float ch_GameWalkSpeedScale;
 extern char io_LastKeyScancode;

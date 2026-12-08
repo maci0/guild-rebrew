@@ -22,7 +22,6 @@ typedef struct {
 } BUILDING_BALANCE_INFO;
 
 extern char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

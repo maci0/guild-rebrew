@@ -37,10 +37,8 @@ typedef struct {
 } MarktSlot;
 
 extern char* gm_MarketEntity;
-extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 extern char* lpObjektePROT;
-extern unsigned char gm_ClientModeFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern float flt_0_0;

@@ -36,9 +36,7 @@ extern int cut_TacticalCombatPaused;
 extern int cut_CombatCancelledEntity;
 extern int cut_CombatResolved;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern unsigned char gm_ClientModeFlags;
 extern char io_LastKeyScancode;
-extern int d3_ActiveScene;
 extern char str_empty[];
 extern char* g_14a97d4;
 #include "Develop/DieGildeAddOn/game/game_data.h"

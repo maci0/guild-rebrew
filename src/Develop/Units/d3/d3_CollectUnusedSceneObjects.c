@@ -4,7 +4,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int d3_PrefixObjectCount;
 extern char** d3_PrefixObjectList;
-extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_VisitSceneObjectsUntilStopped(int, int, int, void*, int);

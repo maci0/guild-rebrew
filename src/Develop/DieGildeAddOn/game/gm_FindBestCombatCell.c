@@ -1,6 +1,5 @@
 #include <stdlib.h>
 
-extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 

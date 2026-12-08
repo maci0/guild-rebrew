@@ -1,5 +1,4 @@
 #include "Develop/Units/Msx/client_sound.h"
-extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_cutscenes_kampf_Kampf_outro_flug_esc[];
 

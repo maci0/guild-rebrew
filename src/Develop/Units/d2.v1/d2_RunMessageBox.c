@@ -17,11 +17,8 @@ typedef struct Screen {
 
 extern volatile int gm_GameTicks;
 extern char d2_RunMsgBoxActiveLock;
-extern int main_LoopFlags;
-extern int d2_CurrentWindowId;
 extern Screen* d2_CurrentWindow;
 extern char* d2_Controls;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

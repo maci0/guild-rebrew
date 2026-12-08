@@ -1,5 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-extern short io_ActiveCursorX;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;

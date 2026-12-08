@@ -34,7 +34,6 @@ typedef struct Msg553490 {
 	char pad5c[0xf8 - 0x5c];
 } Msg553490;
 
-extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

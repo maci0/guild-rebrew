@@ -6,7 +6,6 @@ extern char* gm_CityEntity;
 #endif
 extern int g_entity_id_field;
 extern const float g_color_scale;
-extern const float g_const_0_0;
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
 #include "rebrew_types.h"
@@ -1300,7 +1299,6 @@ dispatch_fn g_chain_handler_table[106] = {
 
 typedef unsigned long DWORD;
 
-extern int g_entity_id_counter;
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -2740,7 +2738,6 @@ LAB_1000e0e7:
 	}
 	return 0;
 #else
-	extern unsigned char gm_ActiveTownIndex;
 	extern int nt_ClientSocket;
 	extern int gm_NextEntityId;
 	extern short gm_LocalPlayerSlot;
@@ -4626,7 +4623,6 @@ int cm_ExAllocCutscene(int cmd, char* result)
 #endif
 #if !defined(REBREW_SERVER)
 extern unsigned char cm_IncomingPacketData[];
-extern unsigned char gm_ClientModeFlags;
 extern int nt_ClientSocket;
 int cut_NextCutsceneId = 1;
 char* cut_AllocCutscene(void* src);
@@ -4636,7 +4632,6 @@ char* cut_AllocCutscene(void* src);
 /* ADDRESS: GOLD 0x004c9280 */
 int cm_ExAllocCutscene(int* obj, char* result)
 {
-    extern unsigned short gm_LocalPlayerSlot;
 #if defined(REBREW_GOLDDE)
 #define cm_IncomingPacketData ((unsigned char*) 0xa94f00)
 #define nt_ClientSocket (*(int*) 0x1470ba0)
@@ -5118,7 +5113,6 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
  * contents, and removes it from the game world. */
 
 #ifndef REBREW_SERVER
-extern int d3_CurrentContextIndex;
 extern char* d2_SelectedBuilding;
 extern int d3_SceneCellTree;
 void sv_ResetSelectionState(void);

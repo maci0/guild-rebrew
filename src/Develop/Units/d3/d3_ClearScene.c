@@ -1,7 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRootSentinelTail;
-extern int d3_CurrentFloor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void d3_DisposeObject(void*);
 void d3_DestroyEffect(void*);

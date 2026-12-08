@@ -1,7 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_file_obj.h"
 #ifndef REBREW_GOLD
-extern char* d2_FileObjTable;
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 

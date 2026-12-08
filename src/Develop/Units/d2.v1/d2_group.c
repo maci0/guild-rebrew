@@ -22,7 +22,6 @@ typedef struct {
 typedef List8c_102cbc8 List8c;
 
 extern char d2_MessageBoxActiveLock;
-extern int main_LoopFlags;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

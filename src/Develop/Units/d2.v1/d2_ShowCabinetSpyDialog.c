@@ -48,7 +48,6 @@ struct act {
 	int amt[3];
 };
 
-extern pos14_7f4c00 gm_GameTime;
 
 
 #include "Develop/DieGildeAddOn/game/client_data.h"

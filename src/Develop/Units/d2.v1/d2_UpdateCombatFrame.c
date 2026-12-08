@@ -15,7 +15,6 @@ typedef struct {
 extern int cut_TurnDurationTicks;
 extern int d2_CombatTurnTimerGaugeId;
 extern int cut_CombatCancelledEntity;
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_CombatSpecialActionBtnId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"

@@ -9,7 +9,6 @@
 
 #include "Develop/client_types.h"
 
-extern int d3_ActiveScene;
 extern int d2_SmapDebugObjectCount;
 extern char* d2_SmapDebugObjects[];
 #include "Develop/DieGildeAddOn/game/game_data.h"

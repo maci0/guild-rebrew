@@ -9,7 +9,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #pragma intrinsic(memset)
 
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern float flt_6;
 extern float flt_4;

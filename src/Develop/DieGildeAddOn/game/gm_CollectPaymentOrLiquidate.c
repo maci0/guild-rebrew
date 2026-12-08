@@ -8,7 +8,6 @@ typedef struct Rec {
 } Rec;
 
 extern char* lpObjektePROT;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int gm_AccumulateTyped2(void*);

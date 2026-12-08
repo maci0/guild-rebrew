@@ -31,7 +31,6 @@ SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag);
 extern int d2_MainHwnd;
 extern void** d2_ZOrderStack;
 extern char* d2_Controls;
-extern char* d2_FileObjTable;
 extern char* d2_DirtyRectBuffers;
 extern char* d2_RedrawInfo1;
 extern char* d2_RedrawInfo2;

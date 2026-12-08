@@ -26,7 +26,6 @@ typedef struct
 #include "Develop/Units/d3/d3_object.h"
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aade4[];

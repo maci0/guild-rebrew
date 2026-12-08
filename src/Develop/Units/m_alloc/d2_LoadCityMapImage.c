@@ -1,7 +1,6 @@
 
 
 extern int d2_CityMapPreviewSurface;
-extern unsigned char gm_ActiveTownIndex;
 extern char gm_TownTable[];
 extern char d2_ResourceBaseDir[];
 extern char str_fmt_s_bmp_maps_s_bmp[];

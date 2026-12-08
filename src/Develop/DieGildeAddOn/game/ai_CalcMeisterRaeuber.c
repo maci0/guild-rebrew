@@ -20,7 +20,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 extern char* gm_CityEntity;
-extern int gm_DifficultyLevel;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_MeisterDebugState;
 extern int ai_MeisterAssignedEntityId;

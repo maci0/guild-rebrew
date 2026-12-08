@@ -1,7 +1,6 @@
 #include <string.h>
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern double dbl_0_4_f32;
 extern float flt_1_2_2;

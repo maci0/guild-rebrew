@@ -19,7 +19,6 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char gm_ActiveTownIndex;
 extern trade_868080 gm_CityDisplayNames[];
 extern unsigned char gm_PlayerCount;
 extern char str_Locations_Rathaus_Buergerrecht[];

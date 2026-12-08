@@ -7,7 +7,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_03;

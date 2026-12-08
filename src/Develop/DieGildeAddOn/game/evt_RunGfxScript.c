@@ -2,8 +2,6 @@
 extern int evt_GfxScriptStackDepth;
 extern char* evt_GfxScriptStack[0x20];
 extern char* evt_CurrentScript;
-extern int evt_LastGfxScriptId;
-extern int evt_ActiveContextId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 

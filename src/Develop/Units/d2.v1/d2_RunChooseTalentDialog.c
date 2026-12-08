@@ -1,11 +1,9 @@
 #include <string.h>
 
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;

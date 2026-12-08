@@ -36,7 +36,6 @@ typedef struct GOLDTL_EntType5c30 {
 
 
 extern unsigned char* lpGebaeudePROT;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD

@@ -1,4 +1,3 @@
-extern char io_RightShiftKeyDown;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 

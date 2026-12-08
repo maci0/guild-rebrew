@@ -24,7 +24,6 @@ extern char* d2_Controls;
 extern char* lpObjektePROT;
 extern int d2_GraveSlotIconIds[4];
 extern int d2_GraveSlotObjektIds[4];
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d2_SetForm(int, int);

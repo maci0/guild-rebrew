@@ -10,7 +10,6 @@ struct ROUTING_NODE {
 };
 
 extern char s_681730[];
-extern int d2_CurrentWindowId;
 extern int g_14b5e9c;
 extern int g_14b5eac;
 extern int g_14b5ed8[];

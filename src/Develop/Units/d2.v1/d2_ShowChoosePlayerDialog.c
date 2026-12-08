@@ -1,8 +1,6 @@
-extern int d2_CurrentWindowId;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern int d2_DialogButtonAction;
 extern int tp_d2_HoveredControl;
 extern char d2_WindowMetricsView[];
 extern char d2_MenuPlayerSetup[];

@@ -13,7 +13,6 @@ typedef struct D2_CONTROL_TL {
 	char pad1d4[0x2f4 - 0x1d4];
 } D2_CONTROL_TL;
 #endif
-extern short io_ActiveCursorX;
 extern int d2_ObjektNameTable[];
 extern char gm_BuildingNameTable[];
 extern char d2_HoverTextBuffer[];
@@ -27,7 +26,6 @@ extern char* d2_VisitedBuilding;
 extern char* sv_SelectedBuilding;
 extern unsigned short* sv_HoveredInteriorItem;
 extern char* d2_SelectedBuilding;
-extern int main_LoopFlags;
 extern int sv_HoverHighlightEnabled;
 extern int d2_ScratchEntityUiFlags;
 extern int sv_HoverBuildingSubstate;

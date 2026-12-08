@@ -69,8 +69,6 @@ typedef struct Slot {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SliderCaptureX;
 extern int d2_SliderCaptureY;
-extern short io_ActiveCursorX;
-extern short io_ActiveCursorY;
 
 Glyph* d2_GetBankEntry(char* font, int c);
 

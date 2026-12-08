@@ -10,7 +10,6 @@ struct IRes {
 };
 
 extern unsigned long d3_LastReleaseRefCount;
-extern int d3_CurrentFloor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 

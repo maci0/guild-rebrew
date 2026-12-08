@@ -1,7 +1,6 @@
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int d3_ActiveScene;
 extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

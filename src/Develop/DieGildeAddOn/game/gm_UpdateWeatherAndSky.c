@@ -38,7 +38,6 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-extern unsigned char gm_ActiveTownIndex;
 extern char gm_TownTable[];
 extern int gm_TownWeatherChance;
 extern int gm_SnowProbability;

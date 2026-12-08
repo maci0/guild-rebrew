@@ -68,9 +68,7 @@ struct s_1015f4c {
 #include "Develop/client_types.h"
 
 extern s_1015f4c d2_WindowMetricsView[];
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

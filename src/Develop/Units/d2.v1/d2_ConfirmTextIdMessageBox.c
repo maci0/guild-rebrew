@@ -14,7 +14,6 @@ typedef struct Obj2f4 {
 
 extern volatile int gm_GameTicks;
 extern char d2_ConfirmTextMsgBoxLock;
-extern int main_LoopFlags;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

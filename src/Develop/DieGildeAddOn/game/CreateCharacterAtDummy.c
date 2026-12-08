@@ -3,7 +3,6 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
-extern char* evt_CurrentScript;
 extern float d3_UnitAxisVectors[3];
 
 void evt_LogScriptError(char*, int, const char*);

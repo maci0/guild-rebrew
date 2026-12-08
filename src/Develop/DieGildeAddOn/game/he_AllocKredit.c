@@ -17,7 +17,6 @@ struct rec {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
