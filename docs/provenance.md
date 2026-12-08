@@ -38910,3 +38910,10 @@ Decision owner: auto-fix lane.
 ## 2026-12-08 gate silent-pass fixes
 
 Gate still invoked isort (prior entry claimed removal): duplicate of ruff I rules, failed Failed to spawn under --no-sync when env lacked it. Removed isort invocations from gate/pre-commit, pinned dev deps exactly (mypy/ruff/black/pytest), relocked. Gate bash -n now loops both scripts (bash -n takes one file; second was unchecked). Pin check fails closed on empty/mixed codegen. PE adapter rejects unreadable reports without traceback. Step timings tee to .scratch/gate-timings.log; EXIT trap records early aborts. Evidence: pytest tests/test_gate.py tests/test_build_modes.py 54 passed; ruff/black/mypy clean. Decision owner: auto-fix lane.
+
+## 2026-12-08 build-mode mix fixes (build-cost lane)
+
+- `CMakeLists.txt`: Debug refusal tested literal `"$<CONFIG>" STREQUAL "Debug"` -- a generator expression, always false at configure, so multi-config generators (empty `CMAKE_BUILD_TYPE`) accepted Debug silently. Refusal now tests `CMAKE_BUILD_TYPE` plus `CMAKE_CONFIGURATION_TYPES` list membership. Verified in isolated probe: Debug refused in both shapes, Release accepted in both.
+- `docs/build.md`, `stubs/README.md`: documented `cmake --build` commands omitted `--config Release` (gate.sh already named it); added it to all four. Bare build takes generator default; multi-config default is Debug. Gold placeholder regeneration build also `--parallel 4` -> `$(nproc)` to match sibling commands.
+- `tests/test_build_modes.py`: new pins for multi-config refusal shape and documented-build `--config Release`; collection check now compares every declared `test_` function (AST) against collected ids, not only file presence (73 declared, 121 collected with parametrization, none missing).
+Evidence: `pytest -q tests/test_build_modes.py tests/test_gate.py` 56 passed; full suite 123 passed. Decision owner: auto-fix lane.

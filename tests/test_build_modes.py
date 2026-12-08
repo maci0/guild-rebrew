@@ -1,5 +1,6 @@
-"""Build modes must not mix silently, and every test file must be collected."""
+"""Build modes must not mix silently, and every test must be collected."""
 
+import ast
 import os
 import re
 import subprocess
@@ -15,16 +16,32 @@ def test_unconfigured_build_defaults_to_release() -> None:
     assert "NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES" in text
 
 
-def test_gate_builds_shipped_mode_explicitly() -> None:
-    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+def _cmake_build_lines(text: str) -> list[str]:
     # Join backslash continuations first: a build split across lines must
     # still be checked, and a `--config` on the continuation counts.
-    joined = gate.replace("\\\n", " ")
-    build_lines = [
-        line for line in joined.splitlines() if re.search(r"\bcmake\b.*--build\s+build\b", line)
-    ]
+    joined = text.replace("\\\n", " ")
+    return [line for line in joined.splitlines() if re.search(r"\bcmake\b.*--build\s+", line)]
+
+
+def test_gate_builds_shipped_mode_explicitly() -> None:
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    # Anchor at line start (after indent): echo lines quoting the command
+    # are messages, not invocations.
+    build_lines = [line for line in _cmake_build_lines(gate) if line.lstrip().startswith("cmake")]
     assert build_lines
     assert all("--config Release" in line for line in build_lines)
+
+
+def test_documented_builds_name_shipped_mode() -> None:
+    # A bare `cmake --build <tree>` takes the generator default. Single-config
+    # trees configured Release honor it; a multi-config or reconfigured tree
+    # silently builds Debug unless the command names Release, as gate.sh does.
+    for rel in ("docs/build.md", "stubs/README.md"):
+        lines = _cmake_build_lines((ROOT / rel).read_text(encoding="utf-8"))
+        build_lines = [line for line in lines if "cmake --build" in line or "cmake -" in line]
+        build_lines = [line for line in build_lines if "--build" in line]
+        assert build_lines, rel
+        assert all("--config Release" in line for line in build_lines), (rel, build_lines)
 
 
 def _custom_target_body(text: str, target: str) -> str:
@@ -52,7 +69,19 @@ def test_verify_and_format_targets_stay_off_default_build() -> None:
         assert "EXCLUDE_FROM_ALL" in _custom_target_body(text, target), target
 
 
-def test_every_test_file_is_collected() -> None:
+def test_debug_mode_refused_in_every_generator_shape() -> None:
+    text = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    # Single-config: CMAKE_BUILD_TYPE=Debug must be refused.
+    assert 'CMAKE_BUILD_TYPE STREQUAL "Debug"' in text
+    # Multi-config: CMAKE_BUILD_TYPE is empty; the refusal must test the
+    # CMAKE_CONFIGURATION_TYPES list. The old literal "$<CONFIG>" comparison
+    # is a generator expression -- always false at configure time.
+    assert "CMAKE_CONFIGURATION_TYPES" in text
+    assert '"$<CONFIG>" STREQUAL "Debug"' not in text
+    assert 'list(FIND CMAKE_CONFIGURATION_TYPES "Debug"' in text
+
+
+def test_every_declared_test_is_collected() -> None:
     result = subprocess.run(
         [sys.executable, "-m", "pytest", "--collect-only", "-q", "tests"],
         cwd=ROOT,
@@ -62,12 +91,29 @@ def test_every_test_file_is_collected() -> None:
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    collected = {
-        line.split("::", 1)[0].strip() for line in result.stdout.splitlines() if "::" in line
-    }
-    declared = {path.relative_to(ROOT).as_posix() for path in (ROOT / "tests").glob("test_*.py")}
-    missing = sorted(declared - collected)
-    assert not missing, f"test files collected nowhere: {missing}"
+    collected: set[tuple[str, str]] = set()
+    for line in result.stdout.splitlines():
+        line = line.strip()
+        if "::" not in line:
+            continue
+        file_part, _, node = line.partition("::")
+        # Class-qualified ids (Class::test_x) collect the same test_x method.
+        collected.add((file_part.strip(), node.strip().split("::")[-1].split("[", 1)[0]))
+    declared: set[tuple[str, str]] = set()
+    for test_path in (ROOT / "tests").glob("test_*.py"):
+        rel = test_path.relative_to(ROOT).as_posix()
+        module_tree = ast.parse(test_path.read_text(encoding="utf-8"), filename=str(test_path))
+        for ast_node in ast.walk(module_tree):
+            if isinstance(
+                ast_node, ast.FunctionDef | ast.AsyncFunctionDef
+            ) and ast_node.name.startswith("test_"):
+                declared.add((rel, ast_node.name))
+    # A file-level match proves only that one test in the file ran. A second
+    # test_ function, a class method pyproject filters, or a duplicate name
+    # shadowed by a later definition collects nowhere while the old check
+    # still passed; compare every declared test name.
+    missing = sorted(f"{label}::{name}" for label, name in declared - collected)
+    assert not missing, f"declared tests collected nowhere: {missing}"
 
 
 def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:

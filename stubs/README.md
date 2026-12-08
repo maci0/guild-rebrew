@@ -40,7 +40,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build/consolidation-baseline-p
   -DREBREW_BUILD_SERVER=OFF \
   -DREBREW_BUILD_GOLD=ON -DREBREW_BUILD_GOLDTL=ON \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build/consolidation-baseline-pp --parallel "$(nproc)"
+uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --parallel "$(nproc)"
 ```
 
 This writes both EXEs, their maps and objects to `build/consolidation-baseline-pp/`,
@@ -87,7 +87,7 @@ because the per-file flags change. For Gold, from the checkout root:
 
 ```sh
 mv stubs/gold/symbol_stubs.c stubs/gold/symbol_stubs.c.off
-uv run --frozen cmake --build build/consolidation-baseline-pp --target europa1400gold --parallel 4 2>&1 |
+uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --target europa1400gold --parallel "$(nproc)" 2>&1 |
   grep -E 'error LNK20(01|19)' > stubs/gold/unresolved.txt
 rm stubs/gold/symbol_stubs.c.off
 uv run --frozen rebrew build symbol-stubs --source-dir src --module GOLD \

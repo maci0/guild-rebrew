@@ -190,7 +190,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build \
   -DREBREW_BUILD_SERVER=ON \
   -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build --parallel "$(nproc)"
+uv run --frozen cmake --build build --config Release --parallel "$(nproc)"
 ```
 
 This produces `server.dll` and `server.map` in `build/`, the raw-link path
@@ -257,7 +257,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build-serverde \
   -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON \
   -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build-serverde --target server_de_dll --parallel "$(nproc)"
+uv run --frozen cmake --build build-serverde --config Release --target server_de_dll --parallel "$(nproc)"
 ```
 
 CMake writes `server.dll` and `server.map` in `build-serverde/`. Use

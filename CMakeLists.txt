@@ -241,13 +241,26 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_C_FLAGS_RELEASE "/D \"NDEBUG\"")
   # Debug (/Od, /incremental:yes) can never byte-match the reference; refuse
   # it at configure instead of producing a plausible wrong image.
-  # $<CONFIG:Debug> matters for multi-config generators (CMAKE_BUILD_TYPE
-  # empty): a plain Debug configure must not slip through as "Release".
-  if(CMAKE_BUILD_TYPE STREQUAL "Debug" OR "$<CONFIG>" STREQUAL "Debug")
+  # Multi-config generators leave CMAKE_BUILD_TYPE empty and list their
+  # configs in CMAKE_CONFIGURATION_TYPES; a literal "$<CONFIG>" comparison
+  # never matches at configure time, so test that list instead.
+  set(_rebrew_debug_refused FALSE)
+  if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(_rebrew_debug_refused TRUE)
+  endif()
+  if(NOT _rebrew_debug_refused AND CMAKE_CONFIGURATION_TYPES)
+    list(FIND CMAKE_CONFIGURATION_TYPES "Debug" _rebrew_debug_at)
+    if(NOT _rebrew_debug_at EQUAL -1)
+      set(_rebrew_debug_refused TRUE)
+    endif()
+  endif()
+  if(_rebrew_debug_refused)
     message(FATAL_ERROR
-      "CMAKE_BUILD_TYPE=Debug (/Od) cannot byte-match the reference; "
+      "Debug (/Od) cannot byte-match the reference; "
       "configure with -DCMAKE_BUILD_TYPE=Release (see docs/build.md)")
   endif()
+  unset(_rebrew_debug_refused)
+  unset(_rebrew_debug_at)
   set(CMAKE_C_FLAGS_RELWITHDEBINFO "/Zi /D \"NDEBUG\"")
   set(CMAKE_C_FLAGS_MINSIZEREL "/O1 /D \"NDEBUG\"")
 
