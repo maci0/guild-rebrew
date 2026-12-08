@@ -92772,10 +92772,19 @@ size = 8
 section = ".text"
 kind = "DATA"
 note = "VC20XC00 is the eight-byte prefix of the stock LIBCMT exsup3.obj .text contribution, immediately before __except_handler3 at object offset eight. The raw link and reference agree."
-updated_by = "data"
-updated_at = "2026-12-08T03:17:00+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T03:29:14+00:00"
 name = "VC20XC00"
+status = "EXACT"
 
+["SERVERDE.0x1001ceb4".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "8133e5137e4ebdc0f9c3b279829037ae8681cceb832dc612673e23611af6116a"
+definition_hash = "3eebf5200ec4b58c4c2b57eda7b4d94b8086c94a1c65583d2ef6a29b2d7fdf53"
+built_va = "0x1001ceb4"
+placement_method = "identical-image"
+measured_at = "2026-12-08T03:29:14+00:00"
 ["SERVERDE.0x10027ef8"]
 storage_kind = "object"
 link_symbol = "_g_office_role_templates"
@@ -107840,10 +107849,19 @@ size = 8
 section = ".text"
 kind = "DATA"
 note = "VC20XC00 is the eight-byte prefix of the stock LIBCMT exsup3.obj .text contribution. __except_handler3 begins at object offset eight. The relocated archive contribution matches the shipped DLL."
-updated_by = "data"
-updated_at = "2026-12-08T03:14:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T03:29:14+00:00"
 name = "VC20XC00"
+status = "EXACT"
 
+["SERVER.0x1001e7d4".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "8bec1a3b44245cdfac76a5c90a994a73e76e2da22f849a69be17fc8d9c65c1d1"
+definition_hash = "08682c32e14583b60a1c451fba18361aff92f8d9f423555dfaa60d52ea67c90e"
+built_va = "0x1001e7d4"
+placement_method = "identical-image"
+measured_at = "2026-12-08T03:29:14+00:00"
 ["GOLDDE.0x00a94ef4"]
 storage_kind = "object"
 type = "int*"

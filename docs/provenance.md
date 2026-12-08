@@ -38865,3 +38865,7 @@ Reproduced 27 identical client findings on `93e248240` and the integration, then
 ## 2026-12-08: name all server data rows
 
 Named 60 English and 19 German entries. Layout spans use their bounding map symbols, alias labels identify backing objects and offsets, and German compiler literals use decimal values checked against their exact bit patterns. Both embedded exception-support spans use the attested `VC20XC00` spelling. Renamed 21 English scaffold symbols to keep tiled-allocation checks aligned with their labels. Native symbols, storage owners, addresses, and extents stayed unchanged. Raw data verification matched all 652 English and 775 German comparable rows. Each eight-byte code-section span remains outside the data comparator. Decision owner: repository maintainer.
+
+## 2026-12-08: verify embedded server data
+
+Verified the eight-byte `VC20XC00` spans in `.text` at English `0x1001e7d4` and German `0x1001ceb4`. The byte-identical raw links establish contents and placement. Both spans record EXACT through Rebrew's verifier and locked writer. The status graph now shows 548/548 English and 675/675 German data rows verified, with zero unchecked or displaced rows. Decision owner: repository maintainer.
