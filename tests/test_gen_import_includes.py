@@ -19,7 +19,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import gen_import_includes as gen  # noqa: E402
+import gen_import_includes as gen  # noqa: E402 - needs the sys.path insert above
 
 
 def test_project_root_finds_marker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -17,7 +17,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import de_dedupe_anchors as dedupe  # noqa: E402
+import de_dedupe_anchors as dedupe  # noqa: E402 - needs the sys.path insert above
 
 
 def test_evaluate_defined_forms_and_operators() -> None:

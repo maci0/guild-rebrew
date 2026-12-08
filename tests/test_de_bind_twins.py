@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if TYPE_CHECKING:
     from _pytest.monkeypatch import MonkeyPatch
 sys.path.insert(0, str(ROOT / "scripts"))
-import de_bind_twins as bind  # noqa: E402
+import de_bind_twins as bind  # noqa: E402 - needs the sys.path insert above
 
 
 def test_pair_rank_order_matches_docstring() -> None:

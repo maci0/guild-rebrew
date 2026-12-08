@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import refresh_readme_status as readme  # noqa: E402
+import refresh_readme_status as readme  # noqa: E402 - needs the sys.path insert above
 
 
 def test_variable_placeholder_regex_matches_generated_names_only() -> None:

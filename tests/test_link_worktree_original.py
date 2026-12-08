@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import link_worktree_original as link_mod  # noqa: E402
+import link_worktree_original as link_mod  # noqa: E402 - needs the sys.path insert above
 
 
 def _fake_git(monkeypatch: MonkeyPatch, *, top: Path, porcelain: bytes) -> list[list[str]]:

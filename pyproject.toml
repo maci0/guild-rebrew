@@ -75,7 +75,7 @@ line-length = 100
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
   "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "DJ", "DTZ",
-  "EM", "ERA", "EXE", "FA", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF402", "PERF403", "PGH", "PIE810", "PT",
+  "EM", "ERA", "EXE", "FA", "FAST", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF402", "PERF403", "PGH", "PIE", "PT",
   "PLC0206", "PLC0414", "PLC3002", "PLE", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1704", "PLR1711", "PLR1714", "PLR1716", "PLR5501",
   "PLW", "PTH", "PTH123", "PYI", "Q", "RET", "RSE", "RUF100",
   "RUF", "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY",
