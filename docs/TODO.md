@@ -10,9 +10,9 @@ builds live under `build/consolidation-baseline-pp/` (absent in this
 worktree), so accounted `.text` and raw-byte scores are absent here.
 
 The English server remains byte-identical to its reference (286,720 bytes;
-649 of 652 stored data verdicts verified, 3 unchecked). The German server
-matches 248 of its 249 functions (one `SIZE_MISMATCH` remains) and
-775 of 775 data comparisons.
+653 of 653 stored data verdicts verified). The German server
+matches 249 of its 249 functions and
+776 of 776 data comparisons.
 [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
 Snapshot taken under Rebrew 6.116.0 (pinned: 6.118.0):

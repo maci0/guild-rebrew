@@ -226,7 +226,8 @@ sudo apt-get install wine gcc-mingw-w64-i686
 ```
 
 The broader [server gate](../scripts/gate.sh) rebuilds `build/server.dll` in that
-tree and also checks functions, lint, toolchain alignment and Wine load/exports.
+tree and also checks build-tree integrity, functions, lint (Rebrew and
+Python/shell/C89 hygiene), toolchain alignment and pins, and Wine load/exports.
 It requires raw file equality with `cmp`, .text VirtualSize 0x22846 and 100
 imports from `rebrew binary pe`. It screens GoldTL against D3DX8 when the
 archive is present.
