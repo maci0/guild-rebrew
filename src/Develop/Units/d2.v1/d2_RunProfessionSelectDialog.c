@@ -15,11 +15,11 @@ extern int g_1015f50[1];
 #endif
 
 #include <stdio.h>
+/* Declared ahead of game_data.h: after it, GOLDTL swaps two loads at +0xe6. */
+extern char* g_14a5adc[15];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
-extern char* g_14a5adc[15];
 
 void d2_DispatchTutorialInput(int, char*, int, int);
 int d2_LoadForm(int, int, char*);

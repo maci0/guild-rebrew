@@ -10,7 +10,12 @@ extern char gm_CityDisplayNames[];
 void he_FreeAction(void*);
 void io_FormatTextBuffer(char*, int, ...);
 int gm_RandomMod(int);
-int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*);
+typedef struct {
+	int mask;
+	int b;
+} HE_FAVOR_FILTER;
+
+int ai_FindEntityInFavorRange(unsigned short*, int, HE_FAVOR_FILTER, int, float, int*);
 void gm_ResolveEntityById(void**, void**, void**, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 int gm_CalcPersonWealth(unsigned short);
@@ -32,6 +37,7 @@ void he_RunEvent053(int a)
 	int id;
 	int found;
 	int n;
+	HE_FAVOR_FILTER f;
 
 
 	if (((HE_ACTION_RECORD*) a)->f_70 == -2) {
@@ -39,21 +45,22 @@ void he_RunEvent053(int a)
 		return;
 	}
 	io_FormatTextBuffer(buf, 0x10c2, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, (gm_RandomMod(3) & 0xffff) + 0x10c4);
+	f.mask = 0x400080;
+	f.b = 0;
 	id = 0;
 	q = gm_SlotTableKindView;
 	do {
 		p = q - 2;
-		if (*(short*) p != -1 && *(unsigned char*) (p + 8) >= 2
+		if (*(unsigned short*) p != 0xffff && *(unsigned char*) (p + 8) >= 2
 		    && (p[2] == 6 || p[2] == 7 || p[2] == 5)) {
-			if (ai_FindEntityInFavorRange((unsigned short*) p, 4, 0x400080, 0, 0.0f, 100.0f, &found)) {
+			if (ai_FindEntityInFavorRange((unsigned short*) p, 4, f, 0, 100.0f, &found)) {
 				gm_ResolveEntityById((void**) &id, 0, 0, found);
 			}
 			if (p[2] == 6 || p[2] == 7) {
 				he_PostEntityMessage(*(int*) (p + 4), -1, buf, 0x20, 0x601, 0);
 			}
 			if (id != 0) {
-				n = ((double) gm_CalcPersonWealth(*(unsigned short*) p) * flt_0_01);
-				n *= (gm_RandomMod(4) & 0xffff) + 2;
+				n = (int) ((double) gm_CalcPersonWealth(*(unsigned short*) p) * flt_0_01) * ((gm_RandomMod(4) & 0xffff) + 2);
 				cm_RequestTransferCurrencyNoKill(*(int*) (p + 4), -1, gm_ActiveTownIndex, n);
 				if (p[2] == 6 || p[2] == 7) {
 					io_FormatTextBuffer(msg, 0x10c3, id, n);

@@ -221,7 +221,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 		adjusted = *(float*) (entity + 0x14);
 		if (*(int*) (entity + 0x170) != 0) {
 			v4 = gm_GetBuildingTechEffect(*(int*) (entity + 0x170), 8, 1);
-			adjusted = v4 * flt_0_0125 * flt_neg_3_0 + adjusted;
+			adjusted = v4 * flt_neg_3_0 * flt_0_0125 + adjusted;
 		}
 		v10 = adjusted / *(float*) (entity + 0x1c);
 		v10 += *(float*) (entity + 0x1c) - adjusted;

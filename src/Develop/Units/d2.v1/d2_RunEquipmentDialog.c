@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
 extern Slot_778da0 d2_StockUiSlots[16];
-extern Slot_778da0 d2_TradeCartUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[8];
 #include "Develop/DieGildeAddOn/game/client_data.h"
 /*
  * Open the trade-goods dialogue for the object a0 and run its modal loop.

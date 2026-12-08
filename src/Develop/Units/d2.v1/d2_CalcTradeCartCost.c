@@ -11,7 +11,7 @@ typedef struct {
 /* SIZE 0x38 */
 
 #include "Develop/client_types.h"
-extern Slot_778da0 d2_TradeCartUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[8];
 extern Slot_778da0 d2_StockUiSlots[16];
 extern double dbl_1_1;
 extern int d2_PendingTradeCartCostDelta;

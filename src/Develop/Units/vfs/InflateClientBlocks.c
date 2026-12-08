@@ -12,9 +12,8 @@ struct inflate_codes_state {int dummy;}; /* for buggy compilers */
 #define exop word.what.Exop
 #define bits word.what.Bits
 
-/* border (order of the bit length code lengths) lives at 0x67d0b0 */
-extern const uInt zlib_InflateBitMasks[];
-#define border zlib_InflateBitMasks
+/* Order of the bit length code lengths; defined in references/zlib/infblock.c. */
+extern const uInt border[];
 
 /*
    Notes beyond the 1.93a appnote.txt:
