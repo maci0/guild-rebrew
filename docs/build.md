@@ -55,7 +55,7 @@ make setup
 ```
 
 `make setup` is the single setup entry point: `uv sync --frozen --extra dev`
-(dev tools included — plain `uv sync --frozen` leaves `pytest`/`ruff` etc.
+(dev tools included -- plain `uv sync --frozen` leaves `pytest`/`ruff` etc.
 missing, and `make test`/`make lint` then fail), a `rebrew --version` check,
 a one-time online warm of the `cmake-lint` tool cache (the hook runs
 `uvx --offline`, which fails on a cold cache), and both git hooks.

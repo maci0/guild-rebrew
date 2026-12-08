@@ -48,7 +48,7 @@ before any stage runs, if `shellcheck` or `pre-commit` is missing
 (naming the apt install); the hooks need `clang-format`/`clang-tidy`
 too. The native server
 gate (`scripts/gate.sh`, docs/build.md#run-the-server-gate) is separate:
-it needs `original/`, toolchain images and Wine, and writes verdicts —
+it needs `original/`, toolchain images and Wine, and writes verdicts --
 run it only from stable sources, not as part of `make check`.
 
 Log each deliverable's change in [docs/provenance.md](docs/provenance.md):
@@ -58,10 +58,10 @@ Append reversals as new entries; never edit an old entry.
 No CI workflow runs in-repo; `.pre-commit-config.yaml` (installed above)
 is the local gate and the pre-push hook refreshes README stats. The
 hooks also run `clang-format`, `clang-tidy` and `no-library-code` on
-staged C files only — the tree is not formatted wholesale, so
+staged C files only -- the tree is not formatted wholesale, so
 `pre-commit run --all-files` fails on untouched files by design; run
 `make lint` for the whole-tree check. Match `cmake-lint`'s Python 3.14
-pin — it is documented in docs/build.md, not the project Python (3.15).
+pin -- it is documented in docs/build.md, not the project Python (3.15).
 
 ## Adding a script test
 
@@ -73,5 +73,5 @@ No registration needed. Run it alone first: `make test FILE=tests/test_<thing>.p
 README status graphics regenerate with
 `uv run --frozen python scripts/refresh_readme_status.py` (the pre-push
 hook does this and blocks the push if the outputs need committing).
-Never hand-edit `rebrew-functions.toml` / `rebrew-data.toml` — use the
+Never hand-edit `rebrew-functions.toml` / `rebrew-data.toml` -- use the
 `rebrew` CLI (see AGENTS.md).
