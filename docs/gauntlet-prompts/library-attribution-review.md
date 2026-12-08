@@ -15,7 +15,7 @@ Review the following:
 - Masked library wrappers hiding behind thin thunks (verify with `uv run --frozen rebrew library match --va 0x<VA> --resolve-callees --json`)
 
 2. Mistaken `LIBRARY` vs game ownership claims
-- Game functions wrongly tagged as `LIBRARY` (or vice versa) that need `uv run --frozen rebrew source binding retire` / `rebind` while preserving native extent and historical evidence
+- Game functions wrongly tagged as `LIBRARY` (or vice versa) that need `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json` (then apply with `--expected-digest DIGEST`) / `uv run --frozen rebrew source binding rebind 0x<VA> <source> --reason TEXT --dry-run --json` while preserving native extent and historical evidence
 - `uv run --frozen rebrew todo --category identify-library --json` items waiting for FLIRT/CRT/archive matching
 
 3. Provider and linking hygiene
@@ -24,18 +24,18 @@ Review the following:
 - Extra or missing imports caused by an unwanted archive member dragging in data/imports (`LNK4006` / `LNK4217` / `uv run --frozen rebrew binary imports list`)
 
 4. Per-library compiler overrides (`rebrew-libraries.toml`)
-- Independently compiled libraries or vendored directories missing or carrying wrong `rebrew-libraries.toml` flags (`uv run --frozen rebrew library list`, `uv run --frozen rebrew library show`)
+- Independently compiled libraries or vendored directories missing or carrying wrong `rebrew-libraries.toml` flags (`uv run --frozen rebrew library list`, `uv run --frozen rebrew library show <directory>`)
 
 Instructions:
 - Fix order: `d3dx8.lib` / SDK leaks into game sources > misattributed CRT/Miles/zlib functions > missing `uv run --frozen rebrew library bind-source` / `adopt` bindings > stale `uv run --frozen rebrew library headers` comments.
 - In auto-fix mode follow this verification ladder (remember signature misses are inconclusive; confirm with whole-body matching):
   1. Scan with `uv run --frozen rebrew library scan-signatures --json`, `uv run --frozen rebrew library crt-match`, and `uv run --frozen rebrew library match --lib <archive> --va 0x<VA> --json` (and `--resolve-callees` for masked wrappers).
   2. Inspect archive members with `uv run --frozen rebrew library inspect <archive> --defines <symbol>` and `uv run --frozen rebrew library presence --object <coff-object> --json` (`--object` is required).
-  3. Record unique stock-archive matches with `uv run --frozen rebrew library adopt`, or bind built-from-source libraries (like `zlib`) with `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol>`.
-  4. When retiring an incorrect game claim on a library body, preview `uv run --frozen rebrew source binding retire --dry-run --json` and apply with `--expected-digest`.
+  3. Record unique stock-archive matches with `uv run --frozen rebrew library adopt 0x<VA> --reason TEXT --dry-run --json`, then apply with `--expected-digest DIGEST` (add `--symbol <native-symbol>` only when bytes match several archive aliases), or bind built-from-source libraries (like `zlib`) with `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol> --dry-run --json`, then apply with `--expected-digest DIGEST`.
+  4. When retiring an incorrect game claim on a library body, preview `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json` and apply with `--expected-digest DIGEST` (both `--reason` and the VA are required).
   5. Preview library headers with `uv run --frozen rebrew library headers <file> --dry-run`, verify `uv run --frozen rebrew library vendor <manifests...>` if vendored sources are touched, and run `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-libraries.toml`, never patch `.lib` binaries, and never use em dashes (U+2014) or AI attribution.
-- If available, use: `uv run --frozen rebrew library scan-signatures`, `uv run --frozen rebrew library crt-match`, `uv run --frozen rebrew library match --lib <archive>`, `uv run --frozen rebrew library inspect <archive> --defines <symbol>`, `uv run --frozen rebrew library adopt <va> --reason <evidence>`, `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol>`, `uv run --frozen rebrew library headers <file> --dry-run`, `uv run --frozen rebrew library review-native <va> <obj> --symbol <native-symbol> --reason <evidence>`, `uv run --frozen rebrew library vendor <manifests...>`, `uv run --frozen rebrew library show|list|set`, `uv run --frozen rebrew source binding retire|rebind`, and `uv run --frozen rebrew binary imports list`. Never install tools.
+- If available, use: `uv run --frozen rebrew library scan-signatures`, `uv run --frozen rebrew library crt-match`, `uv run --frozen rebrew library match --lib <archive>`, `uv run --frozen rebrew library inspect <archive> --defines <symbol>`, `uv run --frozen rebrew library adopt 0x<VA> --reason TEXT --dry-run --json`, `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol> --dry-run --json`, `uv run --frozen rebrew library headers <file> --dry-run`, `uv run --frozen rebrew library review-native <va> <obj> --symbol <native-symbol> --reason <evidence>`, `uv run --frozen rebrew library vendor <manifests...>`, `uv run --frozen rebrew library show|list|set`, `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json`, `uv run --frozen rebrew source binding rebind 0x<VA> <source> --reason TEXT --dry-run --json`, and `uv run --frozen rebrew binary imports list`. Never install tools.
 
 For each finding include:
 - Title
@@ -45,7 +45,7 @@ For each finding include:
 - Confidence: confirmed / likely / potential
 - Consequence (duplicate CRT code, SDK body reversed as game code, extra import, wrong provider)
 - Evidence (`uv run --frozen rebrew library match` / `scan-signatures` / `crt-match` / `inspect` output)
-- Recommendation (exact `uv run --frozen rebrew library` / `source binding` command)
+- Recommendation (exact `uv run --frozen rebrew library ...` / `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json` command)
 - Estimated effort
 
 Output format:
