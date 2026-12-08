@@ -2696,6 +2696,7 @@ char str_Locations_Domizil_Alchemistry3[1] = {0};
 char str_Locations_Domizil_kabinett_spy[31] = {0};
 char str_Locations_Domizil_skill[1] = {0};
 char str_Locations_Friedhof_Friedhof[28] = {0};
+char str_Locations_Friedhof_Graves[1] = {0};
 char str_Locations_Friedhof_RentAGrave[1] = {0};
 char str_Locations_Friedhof_RentAGrave2[1] = {0};
 char str_Locations_Friedhof_Seance2[1] = {0};
@@ -4365,10 +4366,6 @@ void __cdecl d2_RunGeliebteHud(int a, void* b)
 {
 }
 
-void __cdecl d2_RunGraveyardPickerDialog(int a, char* b, int c, int d, void* e)
-{
-}
-
 void __cdecl d2_RunIdleBuildingInterior0x4d(int a, void* b)
 {
 }
@@ -5840,10 +5837,6 @@ void __cdecl he_StartWorkerStealAction(void)
 }
 
 void __cdecl he_StepActionTimer(void)
-{
-}
-
-void __cdecl he_UpdateEvent09e(void)
 {
 }
 

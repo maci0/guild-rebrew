@@ -39299,3 +39299,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv) give this pair; equal sizes. Caller: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold. The rebind guard compares declaration text, so `struct STORAGE_SLOT*` was refused and the typedef name is required.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold he_UpdateEvent09e and d2_RunGraveyardPickerDialog
+
+- Change: callers now declare both functions with the definitions' prototype text, using an incomplete typedef for the file-local parameter type (`Node` in he_RegisterZigeunerHandlers.c; `PickResult` in d2_OpenFriedhofGehilfenDialog.c, d2_StartGrabpflege.c, d2_RunLiegeplanDialog.c, with casts at the call sites). Added a Gold-only `extern volatile int gm_GameTicks;` to d2_RunGraveyardPickerDialog.c. Bound GOLD 0x00574270 he_UpdateEvent09e (TL 0x0057c7b0, RELOC 173/173) and 0x00583500 d2_RunGraveyardPickerDialog (TL 0x0058bb10, SIZE_MISMATCH 109/1259).
+- Evidence: he_UpdateEvent09e from the link-order map (.scratch/nb4.csv); d2_RunGraveyardPickerDialog from the call-site map (.scratch/cm4.csv). Every edited caller and d2_RunGraveyardPickerDialog itself: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

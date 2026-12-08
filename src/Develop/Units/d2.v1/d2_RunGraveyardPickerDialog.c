@@ -66,6 +66,9 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#if defined(REBREW_GOLD)
+extern volatile int gm_GameTicks;
+#endif
 extern char str_Locations_Friedhof_Graves[];
 
 int d2_LoadForm(int, int, char*);
@@ -82,6 +85,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x0058bb10 */
+/* ADDRESS: GOLD 0x00583500 */
 /* ADDRESS: GOLDDE 0x005717d0 */
 void d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleId, int mode,
 			  void (* callback)(char*, PickResult*))

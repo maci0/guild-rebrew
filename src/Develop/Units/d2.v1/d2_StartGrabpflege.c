@@ -4,13 +4,15 @@
 
 
 int d2_CheckOwnerBlocked(int);
-void d2_RunGraveyardPickerDialog(int, int, int, int, void*);
+typedef struct PickResult PickResult;
+void d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleId, int mode,
+			  void (* callback)(char*, PickResult*));
 
 /* ADDRESS: GOLDDE 0x00575820 */
 void d2_StartGrabpflege(int a)
 {
 	if (d2_CheckOwnerBlocked(a) == 0) {
-		d2_RunGraveyardPickerDialog(0, a, d2_GrabpflegeTitleId, 1, d2_ConfirmGrabpflege);
+		d2_RunGraveyardPickerDialog(0, (char*) a, d2_GrabpflegeTitleId, 1, (void (*)(char*, PickResult*)) d2_ConfirmGrabpflege);
 		d3_EndCameraAndUiMode();
 	}
 }

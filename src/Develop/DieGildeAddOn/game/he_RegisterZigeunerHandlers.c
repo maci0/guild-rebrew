@@ -1,7 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int he_RegisterHandler(int, void*, void*);
 void he_InitEvent09e(void);
-void he_UpdateEvent09e(void);
+typedef struct Node Node;
+void he_UpdateEvent09e(Node* o);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_InitEvent0a3(void);
 void he_UpdateEvent0a3(char* a);

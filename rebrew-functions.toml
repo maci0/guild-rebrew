@@ -740113,25 +740113,36 @@ changed_at = "2026-12-07T01:03:35.529199+00:00"
 updated_by = "test"
 ["GOLD.0x00574270"]
 size = 173
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:48+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:49:55+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_UpdateEvent09e.c"
+name = "he_UpdateEvent09e"
+symbol = "_he_UpdateEvent09e"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00574270".verification]
-source_hash = "dc09945d48617db09782caf766c07fb6e1edd4e4cf264cb58bbe13d344d66158"
+source_hash = "9ac6deb59f56aa329fb425cae9838da4f049e6f70cf659f435807b4cf839e974"
 reference_hash = "c0b0b1818006021b223767886413f23dbece9a0ac82ddd190ff0eca7ef6418c0"
 reference_size = "173"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bbace514d0961f0a01a420c8b9646cf8a7abfa75a970971fe52a732b0d369791"
+headers_hash = "a6bb3e3429fdd39f89a465d23b982d9536b687a084ea5157977e98bb6cd04cbd"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x574270"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "4dcbe8a2b35cf7745bebcd4c31e2f6340d36e45e238aa38eea43cfeaf7ff6118"
+defines = "REBREW_GOLD"
+input_hash = "ccab2afbce97a40a9926aabbd083d1a4baa3070db40d46ba7bed93af5e69fb0c"
+aligned_pairs = 69
+target_instructions = 69
+candidate_instructions = 69
+hunks = 0
+similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-10-23T16:07:46+00:00"
+measured_at = "2026-12-08T22:49:55+00:00"
 
 [["GOLD.0x00574270".status_history]]
 old_status = "STUB"
@@ -740177,6 +740188,38 @@ writer = "test"
 measured_at = "2026-10-23T16:07:46+00:00"
 
 ["GOLD.0x00574270".binding_history.replacement]
+
+[["GOLD.0x00574270".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00574270 pairs with GOLDTL 0x0057c7b0 he_UpdateEvent09e: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T22:49:48.349577+00:00"
+counterpart_va = 0
+
+["GOLD.0x00574270".binding_history.previous]
+size = 173
+
+["GOLD.0x00574270".binding_history.previous.verification]
+source_hash = "dc09945d48617db09782caf766c07fb6e1edd4e4cf264cb58bbe13d344d66158"
+reference_hash = "c0b0b1818006021b223767886413f23dbece9a0ac82ddd190ff0eca7ef6418c0"
+reference_size = "173"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bbace514d0961f0a01a420c8b9646cf8a7abfa75a970971fe52a732b0d369791"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x574270"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "4dcbe8a2b35cf7745bebcd4c31e2f6340d36e45e238aa38eea43cfeaf7ff6118"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-10-23T16:07:46+00:00"
+
+["GOLD.0x00574270".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_UpdateEvent09e.c"
+name = "he_UpdateEvent09e"
+symbol = "_he_UpdateEvent09e"
+kind = "FUNCTION"
 ["GOLD.0x00447340"]
 size = 163
 updated_by = "rehome"
@@ -844839,7 +844882,11 @@ measured_at = "2026-10-22T08:35:54+00:00"
 ["GOLD.0x00583500"]
 size = 1205
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:49+00:00"
+updated_at = "2026-12-08T22:50:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
+name = "d2_RunGraveyardPickerDialog"
+symbol = "_d2_RunGraveyardPickerDialog"
+kind = "FUNCTION"
 
 ["GOLD.0x00583500".verification]
 source_hash = "4cf2d8722a4891a27176306934f8e584c60ecf5706260a7e77089c5e5b8c644d"
@@ -844891,6 +844938,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:59+00:00"
 
 ["GOLD.0x00583500".binding_history.replacement]
+
+[["GOLD.0x00583500".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00583500 pairs with GOLDTL 0x0058bb10 d2_RunGraveyardPickerDialog: every aligned direct call site in functions bound in both clients resolves to this pair; equal sizes"
+changed_at = "2026-12-08T22:50:55.370357+00:00"
+counterpart_va = 0
+
+["GOLD.0x00583500".binding_history.previous]
+size = 1205
+
+["GOLD.0x00583500".binding_history.previous.verification]
+source_hash = "4cf2d8722a4891a27176306934f8e584c60ecf5706260a7e77089c5e5b8c644d"
+reference_hash = "0e04dda39ab2aa14cfd3b976f223c387a50ba6953a54cc087984e810164b8867"
+reference_size = "1205"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x583500"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "d152e37a6ffa913a846aad7fa64d2ad6d0810b19243d7f8c9ab865231d5f7c0b"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:59+00:00"
+
+["GOLD.0x00583500".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c"
+name = "d2_RunGraveyardPickerDialog"
+symbol = "_d2_RunGraveyardPickerDialog"
+kind = "FUNCTION"
 ["GOLD.0x004f1de0"]
 size = 1211
 updated_by = "test"
