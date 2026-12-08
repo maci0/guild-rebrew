@@ -1,7 +1,7 @@
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc.h"
 void d3_ResetSkyDomeVertices(char *sky, char flags);
-extern int gm_GameTicks;
+extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x0045da20 */
 int *d3_CreateSky(float a, float b, float c)

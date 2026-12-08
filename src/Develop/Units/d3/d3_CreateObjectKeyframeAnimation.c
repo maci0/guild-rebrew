@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int gm_GameTicks;
+extern volatile int gm_GameTicks;
 
 void d3_FreeObjectAnimation(void* object);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);

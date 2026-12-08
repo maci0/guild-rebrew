@@ -28,7 +28,6 @@ typedef struct Chat {
 } Chat;
 
 extern unsigned char d2_ChatFilterChannelFlags[8];
-extern int d2_QuickChatLastTick;
 extern int g_14ac628;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

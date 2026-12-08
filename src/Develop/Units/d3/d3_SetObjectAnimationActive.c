@@ -11,7 +11,7 @@ typedef struct Slot {
 } Slot;
 
 #if defined(REBREW_GOLD)
-extern int gm_GameTicks;
+extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x00435870 */
 void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)

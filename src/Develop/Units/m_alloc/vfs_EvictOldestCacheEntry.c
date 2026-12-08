@@ -15,7 +15,7 @@ typedef struct VfsEntry {
 
 extern int d2_ResourceCount;
 extern int d2_ResourceCacheBytes;
-extern int gm_GameTicks;
+extern volatile int gm_GameTicks;
 extern int g_6ed91c;
 extern int g_6ed920;
 

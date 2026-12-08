@@ -1,8 +1,5 @@
-extern char msx_TrackLock[];
-extern int msx_TrackDriver;
-
-__declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
+#include <windows.h>
+#include "msx.h"
 
 int msx_GetStreamStatus(int h);
 
@@ -18,14 +15,14 @@ int msx_IsStreamIdle(void* p)
 	if (msx_TrackDriver == 0) {
 		return 1;
 	}
-	EnterCriticalSection(msx_TrackLock);
+	EnterCriticalSection(&msx_TrackLock);
 	v = *(int*) ((char*) p + 0x100);
 	if (v != 0) {
 		if (msx_GetStreamStatus(v) == 4) {
-			LeaveCriticalSection(msx_TrackLock);
+			LeaveCriticalSection(&msx_TrackLock);
 			return 1;
 		}
 	}
-	LeaveCriticalSection(msx_TrackLock);
+	LeaveCriticalSection(&msx_TrackLock);
 	return 0;
 }

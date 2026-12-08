@@ -1,6 +1,6 @@
 
 #include "Develop/Units/d3/d3_floor_gold.h"
-extern int gm_GameTicks;
+extern volatile int gm_GameTicks;
 /* ADDRESS: GOLDTL 0x0043c0d0 */
 /* ADDRESS: GOLDDE 0x00434d90 */
 void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)

@@ -21,7 +21,7 @@ extern int gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
 extern int g_14a5544;
 extern unsigned int cm_NextLocalTickDeadline;
-extern volatile unsigned int gm_GameTicks;
+extern volatile int gm_GameTicks;
 extern char gm_InWorldHud;
 extern char main_AdvanceDialogActive;
 extern char str_MASTER_Function_already_registrated[];

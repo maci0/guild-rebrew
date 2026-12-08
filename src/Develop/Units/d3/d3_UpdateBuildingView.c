@@ -10,8 +10,8 @@ extern char* g_7f3b24;
 extern char* d3_ViewedBuildingRecord;
 extern char s_6a1fdc[];
 extern char* d2_InteriorBuilding;
-extern char d3_GfxDetails;
-extern char d3_CurrentSeason;
+extern unsigned char d3_GfxDetails;
+extern unsigned char d3_CurrentSeason;
 extern char d3_FloorFogClampEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
