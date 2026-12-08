@@ -39003,3 +39003,10 @@ Verification on `acab6ebcb`:
 - The client link was not checked: main does not link either client locally. Gold has 5 unresolved externals (`d3_AttachObjectTextureSet` and the 4 `str_*` from `evt_CallScriptFunction`). GoldTL cannot find the bare `d3d8.lib` that `rebrew-project.toml` now names.
 
 Decision owner: user ("use copilot again").
+
+## 2026-12-08 library attribution: bind three GOLDTL zlib rows to vendored deflate.c
+
+- Change: `rebrew library bind-source` moved GOLDTL 0x0045d770 (`_deflateInit2_`), 0x0045dea0 (`_flush_pending`) and 0x0045e4a0 (`_read_buf`) from `src/library_d3dx8.h` to `references/zlib/deflate.c` (LIBRARY, compiled provider); `rebrew library headers src/library_d3dx8.h` dropped those three comment rows (2063 to 2060).
+- Reason: the three rows claimed a D3DX8 SDK header provider for vendored zlib 1.1.3 bodies. Their GOLD twins bind the same symbols to `references/zlib/deflate.c` (EXACT/RELOC), GOLDDE twins likewise, and CMake compiles `references/zlib/deflate.c` into every client; the stale binding_history reasons already recorded zlib origin in the D3DX8 static archive. Sizes unchanged (505/114/113).
+- Evidence: bind-source dry-runs then digest-applied binds; header dry-run clean after; `rebrew library vendor` zlib/minizip check ok. `rebrew test`/`lint` need `original/` reference binaries, absent in this lane (primary checkout has no `original/` either), so no new verdict is claimed and the rows keep no status until a binary-present verify.
+- Decision owner: library-attribution lane (AUTO_FIX).

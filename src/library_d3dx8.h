@@ -1661,9 +1661,6 @@
 // GOLDDE 0x00603131 859 ?pidct8x8aan@D3DX@@YAXPAF00PAPAEIPAE@Z
 // GOLDDE 0x0060348c 3539 ?midct8x8aan@D3DX@@YAXPAF00PAPAEIPAE@Z
 // GOLDDE 0x0060425f 693 ?inflate_fast@D3DX@@YAHIIPAUinflate_huft_s@1@0PAUinflate_blocks_state@1@PAUz_stream_s@1@@Z
-// GOLDTL 0x0045d770 505 _deflateInit2_
-// GOLDTL 0x0045dea0 114 _flush_pending
-// GOLDTL 0x0045e4a0 113 _read_buf
 // GOLDTL 0x005eac16 n/a _Direct3DCreate8Thunk
 // GOLDTL 0x005eae41 212 ?LoadDIB@CD3DXImage@@AAEJPBXK@Z
 // GOLDTL 0x005eb2ea 29 ??KD3DXVECTOR2@@QBE?AU0@M@Z
