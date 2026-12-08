@@ -16,7 +16,7 @@ Review the following:
 
 2. `STUB` functions and missing match promotion
 - `STUB` functions with substantial recovered logic that only need local variable ordering, type width (`short`/`int`/`float`/`double`), or cast fixes to reach `RELOC` or `EXACT`
-- `RELOC` functions whose raw linked bytes already match the reference VA and need `uv run --frozen rebrew verify --text --raw-link` to earn linked `EXACT`
+- `RELOC` functions whose raw linked bytes already match the reference VA and need `uv run --frozen rebrew verify --text --raw-link --built <raw-link-path>` to earn linked `EXACT`
 - Functions with stale or missing `BLOCKER` annotations when a structural diff remains unresolved (`uv run --frozen rebrew blocker set <function-or-VA> "<blocker text>"` / `uv run --frozen rebrew blocker clear <function-or-VA>`)
 
 3. Dead casts and expression bloat blocking matches
