@@ -183,3 +183,21 @@ def test_collapses_empty_comment_continuation_runs(tmp_path: Path) -> None:
     assert data["totals"]["excessive_blank_runs"] == 1
     assert c_file.read_text(encoding="utf-8") == "/* head\n *\n *\n * tail\n */\nint x;\n"
     assert _run_tool(["--check", "-j", "1", str(c_file)], cwd=tmp_path).returncode == 0
+
+
+def test_default_scope_covers_project_dirs_not_vendored(tmp_path: Path) -> None:
+    # The gate runs the tool with no paths: project-owned stubs/ must be in
+    # scope, vendored references/ must stay out unless explicitly wanted.
+    for rel in ("src/a.c", "stubs/b.c", "references/vendored/c.c"):
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("// note\nint x;\n", encoding="utf-8")
+
+    chk = _run_tool(["--check", "-j", "1"], cwd=tmp_path)
+    assert chk.returncode == 1, chk.stdout + chk.stderr
+    assert "stubs/b.c" in chk.stdout
+    assert "references/vendored/c.c" not in chk.stdout
+
+    explicit = _run_tool(["--check", "-j", "1", "references/vendored/c.c"], cwd=tmp_path)
+    assert explicit.returncode == 1, explicit.stdout + explicit.stderr
+    assert "references/vendored/c.c" in explicit.stdout

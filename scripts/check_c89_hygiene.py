@@ -244,15 +244,23 @@ def process_source(src: str, path_str: str, type_bound: bool = False) -> tuple[s
     )
 
 
+DEFAULT_SCAN_DIRS = ("src", "stubs")
+
+
 def _collect_files(paths: list[str], root: Path) -> tuple[list[Path], list[str]]:
-    """Collect ``.c``/``.h`` files under ``paths`` (default: ``src/``).
+    """Collect ``.c``/``.h`` files under ``paths`` (default: project dirs).
+
+    Default scope is ``src/`` plus ``stubs/`` (project-owned C): vendored
+    ``references/`` stays out unless explicitly wanted, so upstream zlib
+    trailing whitespace cannot fail the gate. Missing default dirs are
+    skipped; an explicitly wanted path must exist.
 
     Returns ``(files, missing)``: ``missing`` names explicitly wanted
     paths that do not exist. A wanted path that contributes nothing must
     fail closed; scanning zero files and passing is a silent skip.
     """
     if not paths:
-        targets = [root / "src"]
+        targets = [(root / d) for d in DEFAULT_SCAN_DIRS if (root / d).is_dir()]
     else:
         targets = [Path(p) if Path(p).is_absolute() else (root / p) for p in paths]
 
@@ -301,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Also modify/check files bound in rebrew-types.toml.",
     )
-    parser.add_argument("paths", nargs="*", help="Files or directories (default: src).")
+    parser.add_argument("paths", nargs="*", help="Files or directories (default: src and stubs).")
     args = parser.parse_args(argv)
 
     root = Path.cwd()
