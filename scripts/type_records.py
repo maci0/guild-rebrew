@@ -202,7 +202,8 @@ def find_project_root(start: Path) -> Path:
     for parent in (cur, *cur.parents):
         if (parent / "rebrew-project.toml").is_file():
             return parent
-    raise FileNotFoundError(f"Could not find rebrew-project.toml above {start}")
+    msg = f"Could not find rebrew-project.toml above {start}"
+    raise FileNotFoundError(msg)
 
 
 def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordSpec]]:
@@ -446,9 +447,10 @@ def parse_clang_ast(
         return None
     try:
         parsed: dict[str, Any] = json.loads(res.stdout)
-        return parsed
     except json.JSONDecodeError:
         return None
+    else:
+        return parsed
 
 
 def needed_target_configs(raw_bytes: bytes) -> list[str]:
@@ -713,7 +715,7 @@ def harvest_existing_struct_access_map(
             str(node.get("decl", {}).get("id"))
             for alias in ast.get("inner", [])
             if alias.get("kind") == "TypedefDecl" and alias.get("name") == struct_name
-            for node in _iter_ast(alias)
+            for node in iter_ast(alias)
             if node.get("kind") == "RecordType"
         }
         for decl in ast.get("inner", []):
@@ -1933,7 +1935,7 @@ def record_access_span(
     if outer is None:
         return None
     positions: list[int] = []
-    for child in _iter_ast(node):
+    for child in iter_ast(node):
         for edge in ("begin", "end"):
             pos = child.get("range", {}).get(edge, {}).get("spellingLoc", {}).get("offset")
             if pos is not None and outer[0] <= pos < outer[1]:
@@ -1978,7 +1980,7 @@ def plan_stack_record_view(
         return None
     edits: list[ByteEdit] = []
     removed = 0
-    for node in _iter_ast(body):
+    for node in iter_ast(body):
         if node.get("kind") != "UnaryOperator" or node.get("opcode") != "*":
             continue
         children = node.get("inner", [])
@@ -2009,7 +2011,7 @@ def plan_stack_record_view(
         edits.append(ByteEdit(*access_span, prefix + access.encode("latin-1")))
         removed += sum(
             n.get("kind") == "CStyleCastExpr" and node_byte_span(n) is not None
-            for n in _iter_ast(node)
+            for n in iter_ast(node)
         )
     if layout.spec.access_views:
         added = 0 if base_type == layout.spec.struct_name else len(edits)
@@ -2850,7 +2852,7 @@ def plan_edits_for_single_ast(
                 # Find its decl span by matching in local_defs
                 found_kept = False
                 for fdef in local_defs:
-                    for n in _iter_ast(fdef):
+                    for n in iter_ast(fdef):
                         if (
                             n.get("kind") in ("VarDecl", "ParmVarDecl")
                             and str(n.get("id", "")) == ref_id
@@ -2870,18 +2872,17 @@ def plan_edits_for_single_ast(
     return var_plans, dict(producer_protos), unsafe_producers
 
 
-def _iter_ast(node: dict[str, Any]) -> list[dict[str, Any]]:
+def iter_ast(node: dict[str, Any]) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     stack = [node]
     while stack:
         cur = stack.pop()
         out.append(cur)
-        for ch in cur.get("inner", []) or []:
-            stack.append(ch)
+        stack.extend(cur.get("inner", []) or [])
     return out
 
 
-def _call_callee_name(node: dict[str, Any]) -> str:
+def call_callee_name(node: dict[str, Any]) -> str:
     n = strip_parens_implicit(node)
     if n.get("kind") == "CallExpr" and n.get("inner"):
         cal = strip_all_casts(n["inner"][0])
@@ -2914,7 +2915,7 @@ def plan_assignment_rhs_edit(
             return (True, [], 0, 0)
 
     # Check if RHS is a direct call to a locally-upgraded producer returning STRUCT_NAME*
-    callee_name = _call_callee_name(r_strip)
+    callee_name = call_callee_name(r_strip)
     if (
         callee_name
         and callee_name in upgraded_producers
@@ -2939,7 +2940,7 @@ def plan_assignment_rhs_edit(
         if sp is None or osp is None:
             return (False, [], 0, 0)
         inner_t = node_qual_type(inner)
-        inner_callee = _call_callee_name(inner)
+        inner_callee = call_callee_name(inner)
         # If inner is void*, upgraded producer, or another rewritten var of same record, strip cast!
         if inner_t in ("void *", f"{spec.struct_name} *"):
             return (True, [ByteEdit(sp[0], osp[0], b"")], 1, 0)
@@ -3049,7 +3050,8 @@ def wrap_long_c_lines(raw: bytes) -> bytes:
     output: list[bytes] = []
     continuation = False
     token = re.compile(rb'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*|([ \t]+)')
-    for line in raw.splitlines(keepends=True):
+    for raw_line in raw.splitlines(keepends=True):
+        line = raw_line
         macro = continuation or line.lstrip().startswith(b"#")
         continuation = line.rstrip(b"\r\n").endswith(b"\\")
         indent = line[: len(line) - len(line.lstrip(b" \t"))] + b"\t"
@@ -3108,7 +3110,19 @@ def rewrite_one_file(
     for tname in targets:
         ast = parse_clang_ast(path, root, defines=TARGET_DEFINES[tname])
         if ast is None:
-            return FileRewriteResult(path, rel, False, orig_bytes, orig_bytes, 0, 0, 0, 0, 0, 0)
+            return FileRewriteResult(
+                path,
+                rel,
+                changed=False,
+                orig_bytes=orig_bytes,
+                new_bytes=orig_bytes,
+                casts_before=0,
+                casts_after=0,
+                casts_removed=0,
+                casts_added=0,
+                vars_rewritten=0,
+                derefs_rewritten=0,
+            )
         if tname == "GOLDTL" or not have_casts_before:
             casts_before = count_casts_in_ast(ast, abs_str)
             have_casts_before = True
@@ -3119,7 +3133,7 @@ def rewrite_one_file(
         for decl in ast.get("inner", []) or []:
             cur_f = track_node_file(decl, cur_f)
             if cur_f == abs_str and decl.get("kind") == "FunctionDecl":
-                for n in _iter_ast(decl):
+                for n in iter_ast(decl):
                     if n.get("kind") in ("VarDecl", "ParmVarDecl"):
                         sp = node_byte_span(n)
                         if sp is not None:
@@ -3303,7 +3317,17 @@ def rewrite_one_file(
     rewritten = apply_byte_edits(orig_bytes, final_edits)
     if rewritten is None or rewritten == orig_bytes:
         return FileRewriteResult(
-            path, rel, False, orig_bytes, orig_bytes, casts_before, casts_before, 0, 0, 0, 0
+            path,
+            rel,
+            changed=False,
+            orig_bytes=orig_bytes,
+            new_bytes=orig_bytes,
+            casts_before=casts_before,
+            casts_after=casts_before,
+            casts_removed=0,
+            casts_added=0,
+            vars_rewritten=0,
+            derefs_rewritten=0,
         )
 
     for inc in sorted(used_includes):
@@ -3461,7 +3485,7 @@ def baseline_covers_file_exact_or_reloc(
             )
         verdicts.sort(key=lambda v: v.va)
         found[tgt] = verdicts
-    return found if found else None
+    return found or None
 
 
 def verdicts_identical(
@@ -3470,8 +3494,7 @@ def verdicts_identical(
 ) -> bool:
     if not before or set(before.keys()) != set(after.keys()):
         return False
-    for tgt in before:
-        b_rows = before[tgt]
+    for tgt, b_rows in before.items():
         a_rows = after[tgt]
         if len(b_rows) != len(a_rows):
             return False
@@ -3501,7 +3524,7 @@ def format_gate_evidence(verdicts: dict[str, list[GateRowVerdict]] | None) -> st
 
 def collect_c_files(paths: list[Path], root: Path) -> list[Path]:
     files: list[Path] = []
-    targets = paths if paths else [root / "src"]
+    targets = paths or [root / "src"]
     for p in targets:
         resolved = p if p.is_absolute() else (root / p)
         if not resolved.exists():
@@ -3547,7 +3570,7 @@ def run_tool(
     except (ValueError, KeyError) as exc:
         print(f"ERROR: invalid records config {cfg_file}: {exc}", file=sys.stderr)
         return 2
-    selected = record_ids if record_ids else default_records
+    selected = record_ids or default_records
     for rid in selected:
         if rid not in records:
             print(f"ERROR: unknown record id '{rid}' in {cfg_file}", file=sys.stderr)

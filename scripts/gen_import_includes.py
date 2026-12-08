@@ -42,7 +42,8 @@ def main() -> None:
     cfg = load_config(root, target="server.dll")
     imports = parse_imports(cfg.target_binary)
     if not imports:
-        raise SystemExit(f"cannot read imports from {cfg.target_binary}")
+        msg = f"cannot read imports from {cfg.target_binary}"
+        raise SystemExit(msg)
     # Proven WinSock ordinal spellings in this server's import recipe.
     ordinals = {
         1: "accept",
@@ -72,7 +73,8 @@ def main() -> None:
         for imp in rows:
             if imp["ordinal"] is not None:
                 if dll != "WS2_32.DLL" or imp["ordinal"] not in ordinals:
-                    raise SystemExit(f"unsupported ordinal {dll}!{imp['ordinal']}")
+                    msg = f"unsupported ordinal {dll}!{imp['ordinal']}"
+                    raise SystemExit(msg)
                 names.append(ordinals[imp["ordinal"]])
             else:
                 names.append(imp["name"])

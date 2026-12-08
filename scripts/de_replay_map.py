@@ -13,10 +13,10 @@ scripts/de_port_edits.py --names.
 
 import collections
 import json
-import os
 import subprocess
 import sys
 import tomllib
+from pathlib import Path
 
 from rebrew.cli import require_config
 from rebrew.metadata.functions import load_metadata
@@ -70,7 +70,7 @@ for (m, va), v in olds.items():
         continue
     en = "GOLDTL" if m == "GOLDDE" else "SERVER"
     new = None
-    if v.get("kind") == "LIBRARY" and os.path.exists(v["file"]):
+    if v.get("kind") == "LIBRARY" and Path(v["file"]).exists():
         new, h = (v["file"], v.get("name"), v.get("symbol")), "library"
     else:
         eva = twin.get((en, v["file"], v.get("name")))
@@ -79,7 +79,7 @@ for (m, va), v in olds.items():
             new, h = (r["file"], r["name"], r["symbol"]), "twin address"
         elif len(by_sym.get((en, v.get("symbol")), ())) == 1:
             new, h = next(iter(by_sym[(en, v["symbol"])])), "symbol"
-        elif os.path.exists(v["file"]):
+        elif Path(v["file"]).exists():
             new, h = (v["file"], v.get("name"), v.get("symbol")), "same path"
         else:
             h = "UNMAPPED"
@@ -95,8 +95,8 @@ for (m, va), v in olds.items():
             **{x: v.get(x) for x in ("kind", "size", "cflags", "toolchain", "blocker", "status")},
         }
     )
-with open(out_rows, "w") as handle:
+with Path(out_rows).open("w") as handle:
     json.dump(rows, handle)
-with open(out_names, "w") as handle:
+with Path(out_names).open("w") as handle:
     json.dump(names, handle)
 print(dict(how), "renamed English definitions:", len(names))

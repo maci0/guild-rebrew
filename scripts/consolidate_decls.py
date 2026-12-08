@@ -254,7 +254,8 @@ def find_project_root(start: Path | None = None) -> Path:
         for directory in (base, *base.parents):
             if (directory / "rebrew-project.toml").is_file():
                 return directory
-    raise FileNotFoundError("Could not find rebrew-project.toml in any parent directory")
+    msg = "Could not find rebrew-project.toml in any parent directory"
+    raise FileNotFoundError(msg)
 
 
 def load_tool_config(script_dir: Path) -> ToolConfig:
@@ -388,21 +389,21 @@ def load_record_type_headers(
     if not isinstance(records_tbl, dict):
         return {}
     result: dict[str, str] = {}
-    for _rname, rcfg in records_tbl.items():
+    for rcfg in records_tbl.values():
         if not isinstance(rcfg, dict):
             continue
         sname = str(rcfg.get("struct_name", "")).strip()
         hdr = str(rcfg.get("header", "")).strip().replace("\\", "/")
         if not sname or not hdr:
             continue
-        hdr_rel = hdr[4:] if hdr.startswith("src/") else hdr
+        hdr_rel = hdr.removeprefix("src/")
         hinfo = headers.get(hdr_rel)
         if hinfo is None or not hinfo.has_include_guard or hinfo.includes:
             continue
         if any(not nm.endswith("_size_check") for nm in hinfo.decls_by_name):
             continue
         raw_hdr = hinfo.abs_path.read_text(encoding="latin-1")
-        if re.search(r"^\s*#\s*if.*\bREBREW_", raw_hdr, re.M):
+        if re.search(r"^\s*#\s*if.*\bREBREW_", raw_hdr, re.MULTILINE):
             continue
         if sname in hinfo.defined_types:
             result[sname] = hdr_rel
@@ -666,7 +667,7 @@ def extract_defined_types(text: str) -> set[str]:
         names.add(m.group(1))
     for m in re.finditer(r"\}\s*([A-Za-z_]\w*)\s*;", clean):
         names.add(m.group(1))
-    for m in re.finditer(r"^\s*typedef\s+[^;{}]+\b([A-Za-z_]\w*)\s*;", clean, re.M):
+    for m in re.finditer(r"^\s*typedef\s+[^;{}]+\b([A-Za-z_]\w*)\s*;", clean, re.MULTILINE):
         names.add(m.group(1))
     return names
 
@@ -1133,7 +1134,7 @@ def _parse_top_level_statements(
 # Header scanning & include resolution
 # ---------------------------------------------------------------------------
 
-_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
+_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.MULTILINE)
 _ADDRESS_RE = re.compile(r"/\*\s*ADDRESS:\s*([A-Za-z0-9_]+)\s+0x[0-9a-fA-F]+\s*\*/")
 
 
@@ -1200,12 +1201,14 @@ def scan_headers(
 
         inc_win = bool(
             re.search(
-                r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]', text, re.I | re.M
+                r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]',
+                text,
+                re.IGNORECASE | re.MULTILINE,
             )
         )
         if inc_win:
             def_types |= _WIN32_COMMON_TYPES
-        if re.search(r"^\s*#\s*include\s*<stdio\.h>", text, re.I | re.M):
+        if re.search(r"^\s*#\s*include\s*<stdio\.h>", text, re.IGNORECASE | re.MULTILINE):
             def_types.add("FILE")
 
         headers[rel_src] = HeaderInfo(
@@ -1353,16 +1356,12 @@ def load_data_store_globals(
     main_data = root / "rebrew-data.toml"
     if main_data.is_file():
         parsed = tomllib.loads(main_data.read_text(encoding="utf-8"))
-        for k, v in parsed.items():
-            if isinstance(v, dict):
-                data_entries[k] = v
+        data_entries.update({k: v for k, v in parsed.items() if isinstance(v, dict)})
     frag_dir = root / "rebrew-data.d"
     if frag_dir.is_dir():
         for fp in sorted(frag_dir.glob("*.toml")):
             parsed = tomllib.loads(fp.read_text(encoding="utf-8"))
-            for k, v in parsed.items():
-                if isinstance(v, dict):
-                    data_entries[k] = v
+            data_entries.update({k: v for k, v in parsed.items() if isinstance(v, dict)})
 
     # Try upstream rebrew.data.annotate._source_decls_by_va for VA-anchored overrides
     source_va_decls: dict[int, tuple[str, str]] = {}
@@ -1694,7 +1693,9 @@ def parse_c_files(
         has_dllimport = "__declspec(dllimport)" in text or "__declspec( dllimport )" in text
         has_win_inc = bool(
             re.search(
-                r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]', text, re.I | re.M
+                r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]',
+                text,
+                re.IGNORECASE | re.MULTILINE,
             )
         )
 
@@ -1980,7 +1981,7 @@ def build_module_additions(
         # Determine owning module header: C def -> rebrew-data.toml file -> prefix
         var_hdr: str | None = None
         if name in var_defs_by_name:
-            owner_rel = sorted(rel for rel, _ in var_defs_by_name[name])[0]
+            owner_rel = min(rel for rel, _ in var_defs_by_name[name])
             owner_dir = Path(owner_rel).relative_to("src").parent.as_posix()
             if owner_dir not in (".", "Develop", "bss_layout", "crt_region"):
                 var_hdr = dir_to_module_header(owner_dir, cfg)
@@ -2562,8 +2563,8 @@ def run_consolidation(
                 if h_rel not in symbol_candidate_headers[name]:
                     symbol_candidate_headers[name].append(h_rel)
 
-    for name in symbol_candidate_headers:
-        symbol_candidate_headers[name].sort()
+    for hdrs in symbol_candidate_headers.values():
+        hdrs.sort()
 
     # Filter target .c files
     selected_c: list[SourceFileInfo] = []

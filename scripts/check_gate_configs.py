@@ -116,7 +116,15 @@ def _check_clang_tidy(root: Path) -> list[str]:
     if res.returncode != 0:
         return [f".clang-tidy rejected by clang-tidy: {res.stderr.strip()[:200]}"]
     missing = [name for name in named if name and name not in res.stdout]
-    return [f".clang-tidy names check(s) clang-tidy did not enable: {missing}"] if missing else []
+    if missing:
+        return [f".clang-tidy names check(s) clang-tidy did not enable: {missing}"]
+    # The config must also execute clean on the probe TU: a check that
+    # crashes or errors only at run time previously passed --list-checks.
+    res = _run([tool, f"--config-file={root / '.clang-tidy'}", str(probe)], cwd=root)
+    if res.returncode != 0:
+        detail = (res.stdout + res.stderr).strip()[:200]
+        return [f".clang-tidy fails on probe {probe.relative_to(root)}: {detail}"]
+    return []
 
 
 def _check_toml(path: Path) -> list[str]:

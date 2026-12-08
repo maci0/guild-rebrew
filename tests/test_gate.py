@@ -20,7 +20,7 @@ GATE = Path(__file__).resolve().parents[1] / "scripts/gate.sh"
 
 
 def _adapter_run(index: int, path: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    blocks = re.findall(r"<<'PYEOF'\n(.*?)\nPYEOF", GATE.read_text(), re.S)
+    blocks = re.findall(r"<<'PYEOF'\n(.*?)\nPYEOF", GATE.read_text(), re.DOTALL)
     assert len(blocks) == 2
     return subprocess.run(
         [sys.executable, "-c", blocks[index], str(path), *args],
@@ -265,6 +265,9 @@ def test_gate_entry_point_propagates_failures(
     hooks.mkdir()
     (hooks / "pre-push").write_text("#!/bin/sh\nexit 0\n")
     (tmp_path / "pyproject.toml").write_text('[project]\nname = "fixture"\n')
+    # gate.sh runs cmake-lint with --config-files=.cmake-format.json; the
+    # fixture tree needs the config file present or the real uvx fails.
+    (tmp_path / ".cmake-format.json").write_text('{"format": {}, "lint": {}}')
     reference = tmp_path / "original/Server/server.dll"
     reference.parent.mkdir(parents=True)
     reference.write_bytes(b"fixture raw image")
@@ -333,6 +336,9 @@ esac""",
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
         "docker": "exit 0",
         "shellcheck": "exit 0",
+        # gate.sh runs pinned cmake-lint via uvx; fake it so the fixture
+        # tree needs no cmakelang cache. Fails only on the cmakelint stage.
+        "uvx": 'test "$5" = "cmakelang==0.6.13" || exit 99\ntest "$FAIL_STAGE" != cmakelint',
         # Gate resolves pinned rebrew via `uv run --no-sync --frozen rebrew` and dev tools
         # via `uv run --no-sync --frozen --extra dev <tool>`; forward both to fakes. The
         # `uv run --no-sync --frozen python <script> args` form (c89 hygiene,

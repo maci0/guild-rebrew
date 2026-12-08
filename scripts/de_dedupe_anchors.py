@@ -19,7 +19,7 @@ DEFINES: dict[str, set[str]] = {
     "GOLDDE": {"REBREW_GOLDDE"},
     "SERVERDE": {"REBREW_SERVER", "REBREW_SERVERDE"},
 }
-ANCHOR = re.compile(r"^/\* ADDRESS: (GOLDDE|SERVERDE) (0x[0-9a-f]+) \*/\n", re.M)
+ANCHOR = re.compile(r"^/\* ADDRESS: (GOLDDE|SERVERDE) (0x[0-9a-f]+) \*/\n", re.MULTILINE)
 
 
 def _eval_node(node: ast.expr) -> bool:
@@ -30,7 +30,8 @@ def _eval_node(node: ast.expr) -> bool:
         return all(values) if isinstance(node.op, ast.And) else any(values)
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
         return not _eval_node(node.operand)
-    raise ValueError(f"unsupported preprocessor node: {node!r}")
+    msg = f"unsupported preprocessor node: {node!r}"
+    raise ValueError(msg)
 
 
 def evaluate(expr: str, defs: set[str]) -> bool:

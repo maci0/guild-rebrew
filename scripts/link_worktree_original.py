@@ -17,13 +17,15 @@ def main() -> None:
     primary = Path(os.fsdecode(worktrees.split(b"\0", 1)[0].removeprefix(b"worktree ")))
     source = primary / "original"
     if not source.is_dir():
-        raise SystemExit(f"Reference directory missing: {source}")
+        msg = f"Reference directory missing: {source}"
+        raise SystemExit(msg)
 
     try:
         original.symlink_to(os.path.relpath(source, checkout), target_is_directory=True)
     except FileExistsError:
         if not original.is_dir():
-            raise SystemExit(f"Reference path is occupied: {original}") from None
+            msg = f"Reference path is occupied: {original}"
+            raise SystemExit(msg) from None
     print(f"Reference binaries available at {original}")
 
 
