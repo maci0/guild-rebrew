@@ -24,7 +24,7 @@ Review the following:
 4. Link-order and `.text` placement stability
 - Renamed or merged TUs shifting object contribution order in `Europa1400Gold.exe` or `Europa1400Gold_TL.exe` (`cmake/clients.cmake` `rebrew_gold_source_before`, `rebrew build order-sources`, `rebrew build link-order`)
 - `.text` placement or `.data` layout drift detected by `rebrew build check-text-placement`, `rebrew build check-data-placement`, or `rebrew source organize check`
-- New `LNK2001`, `LNK2019`, or `LNK2005` linker errors introduced across any of the 5 targets
+- New `LNK2001`, `LNK2019`, or `LNK2005` linker errors introduced across any of the 5 targets (`server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe`, `Europa1400Gold.exe`, `GildeGold_TL.exe` - shared `src/` means a move can break a target that never named the file)
 
 Instructions:
 - Fix order: broken metadata/rehome paths (`rebrew lint` errors) > merging evidenced edition twins > merging fragmented TU files with shared statics/string evidence > updating `cmake/clients.cmake` link-order anchors.
@@ -33,7 +33,7 @@ Instructions:
   2. Merge C89 code (`/* ... */` comments, block-top declarations, no em dashes U+2014, no AI attribution) and stack `/* ADDRESS: MODULE 0xVA */` anchors directly above shared definitions.
   3. Update metadata atomically with `uv run --frozen rebrew source rehome` (and `uv run --frozen rebrew source binding retire` / `rebind` when retiring a twin file, plus `uv run --frozen rebrew types bind` if any `rebrew-types.toml` entry named the old path). Never hand-edit TOML files.
   4. Update `cmake/clients.cmake` (`rebrew_gold_source_before`) if a rename/merge alters Gold/GoldTL object order.
-  5. Verify with `uv run --frozen rebrew test` on all affected targets, `uv run --frozen rebrew build check-text-placement --json`, `uv run --frozen rebrew source organize check`, and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
+  5. Verify every target whose source set includes the moved/merged files (shared `src/` means all five: `server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe`, `Europa1400Gold.exe`, `GildeGold_TL.exe`): `uv run --frozen rebrew test --all --target <tgt> --json` per affected target, or `uv run --frozen rebrew test <file> --source-targets --json` for every target bound to the file (never measure a shared file on one target only; the AGENTS.md gate requires verifying every edition that compiles changed source). Then `uv run --frozen rebrew build check-text-placement --json`, `uv run --frozen rebrew build check-data-placement --json`, `uv run --frozen rebrew source organize check`, and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`. Preserve raw-link byte agreement and record zero new `LNK2001`/`LNK2019`/`LNK2005` per target.
 - If available, use: `uv run --frozen rebrew source units --json`, `uv run --frozen rebrew source merge`, `uv run --frozen rebrew source split`, `uv run --frozen rebrew source rehome`, `uv run --frozen rebrew source binding`, `uv run --frozen rebrew source organize review|guards|check`, `uv run --frozen rebrew build check-text-placement --json`, `uv run --frozen rebrew build check-tu-data`, `uv run --frozen rebrew build cmake-sources`, `uv run --frozen rebrew build order-sources`, and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`. Never install tools.
 
 For each finding include:
