@@ -335,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             src = path.read_text(encoding="utf-8", errors="replace")
         except FileNotFoundError:
-            return FileResult(rel, 0, 0, 0, 0, is_bound, False)
+            return FileResult(rel, 0, 0, 0, 0, is_bound, changed=False)
         new_src, res = process_source(src, rel, type_bound=is_bound)
         if apply_mode and res.changed and (include_bound or not is_bound):
             path.write_text(new_src, encoding="utf-8")

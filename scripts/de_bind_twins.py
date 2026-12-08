@@ -82,7 +82,7 @@ def pair_rank(name: str, row: dict[str, str]) -> int:
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
-    with open(path, encoding="utf-8") as handle:
+    with path.open(encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
 
 

@@ -92,7 +92,7 @@ def test_keeps_differing_types_address_anchors_and_unagreed_ifdefs(tmp_path: Pat
     dd_dir = proj / "src/Develop/Units/dd_vesa"
     dd_dir.mkdir(parents=True)
     (dd_dir / "dd_Def.c").write_text(
-        "/* ADDRESS: GOLDTL 0x00410000 */\n" "int __cdecl dd_Func(char *p)\n{\n    return *p;\n}\n",
+        "/* ADDRESS: GOLDTL 0x00410000 */\nint __cdecl dd_Func(char *p)\n{\n    return *p;\n}\n",
         encoding="utf-8",
     )
     use = dd_dir / "dd_Use.c"
@@ -184,7 +184,7 @@ def test_rebrew_data_and_prefix_ownership_and_type_collision(tmp_path: Path) -> 
     )
     # Use prefix fallback for vfs_PrefixOnly
     (vfs_dir / "vfs_open.c").write_text(
-        "/* ADDRESS: GOLDTL 0x00405000 */\n" "int __cdecl vfs_Close(int h)\n{\n    return h;\n}\n",
+        "/* ADDRESS: GOLDTL 0x00405000 */\nint __cdecl vfs_Close(int h)\n{\n    return h;\n}\n",
         encoding="utf-8",
     )
     # File without collision gets vfs.h included and deletes g_vfs_handle & vfs_PrefixOnly & vfs_Close
@@ -422,7 +422,7 @@ def test_conditional_include_conflict_prevents_header_promotion(tmp_path: Path) 
         "#ifndef D2_GUI_H\n#define D2_GUI_H\nextern int d2_Existing;\n#endif\n", encoding="utf-8"
     )
     (d2_dir / "d2_Helper.c").write_text(
-        "/* ADDRESS: GOLDTL 0x00470000 */\n" "void __cdecl d2_Helper(int x) { (void)x; }\n",
+        "/* ADDRESS: GOLDTL 0x00470000 */\nvoid __cdecl d2_Helper(int x) { (void)x; }\n",
         encoding="utf-8",
     )
     (d2_dir / "d2_GoodCaller.c").write_text(

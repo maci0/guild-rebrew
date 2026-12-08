@@ -107,7 +107,8 @@ def _custom_target_body(text: str, target: str) -> str:
             if depth == 0:
                 return text[start_match.end() : index]
             depth -= 1
-    raise AssertionError(f"unterminated add_custom_target({target}")
+    msg = f"unterminated add_custom_target({target}"
+    raise AssertionError(msg)
 
 
 def _strip_cmake_comments(body: str) -> str:
@@ -188,8 +189,8 @@ def test_every_declared_test_is_collected() -> None:
     )
     assert result.returncode == 0, result.stdout + result.stderr
     collected: set[tuple[str, str]] = set()
-    for line in result.stdout.splitlines():
-        line = line.strip()
+    for raw_line in result.stdout.splitlines():
+        line = raw_line.strip()
         if "::" not in line:
             continue
         file_part, _, node = line.partition("::")
@@ -287,8 +288,8 @@ def test_every_uv_run_in_gate_scripts_is_frozen_and_nosync() -> None:
                 buf = ""
         if buf:
             logical.append((start, buf))
-        for line_number, stripped in logical:
-            stripped = stripped.strip()
+        for line_number, raw_stripped in logical:
+            stripped = raw_stripped.strip()
             if stripped.startswith("#"):
                 continue
             if "uv run" not in stripped:

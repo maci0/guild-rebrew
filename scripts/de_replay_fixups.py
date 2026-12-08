@@ -19,7 +19,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-INC = re.compile(r'^\s*#\s*include\s*"[^"]*d2_capacity\.h"', re.M)
+INC = re.compile(r'^\s*#\s*include\s*"[^"]*d2_capacity\.h"', re.MULTILINE)
 for f in subprocess.run(
     ["git", "grep", "-l", "d2_ELEMENT_CAPACITY", "--", "src/*.c"],
     capture_output=True,

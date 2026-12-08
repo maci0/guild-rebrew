@@ -58,7 +58,8 @@ def function_names(name: str, total: int) -> Counter[str]:
         set(existing) | (inventory.keys() - inside_annotated_vas(functions, existing))
     ) - libraries
     if len(addresses) != total:
-        raise ValueError(f"{name}: naming and function totals disagree")
+        msg = f"{name}: naming and function totals disagree"
+        raise ValueError(msg)
     metadata = load_metadata(cfg.metadata_dir, deepcopy=False)
     counts: Counter[str] = Counter()
     for va in addresses:
@@ -157,8 +158,10 @@ def naming_svg(
         for label, values in rows
     )
     svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
-        f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
+            f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">'
+        ),
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="description">{escape(description)}</desc>',
         f'<rect width="715" height="{height}" rx="16" fill="{BACKGROUND}"/>',
@@ -243,8 +246,10 @@ def outstanding_svg(date: str, targets: dict[str, Any], extern_counts: tuple[int
         for name, items in panels
     )
     svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
-        f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
+            f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">'
+        ),
         '<title id="title">Outstanding reconstruction work</title>',
         f'<desc id="description">{escape(description)}</desc>',
         f'<rect width="715" height="{height}" rx="16" fill="{BACKGROUND}"/>',

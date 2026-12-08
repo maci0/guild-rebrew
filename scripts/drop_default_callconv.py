@@ -148,7 +148,8 @@ def find_project_root(start: Path | None = None) -> Path:
         for directory in (cur, *cur.parents):
             if (directory / "rebrew-project.toml").is_file():
                 return directory
-    raise FileNotFoundError("Could not find rebrew-project.toml")
+    msg = "Could not find rebrew-project.toml"
+    raise FileNotFoundError(msg)
 
 
 def load_config(config_path: Path | None = None) -> ToolConfig:
@@ -551,7 +552,7 @@ def discover_win32_callbacks_and_macros(
         if not has_trigger:
             continue
         file_texts[path] = text
-        code_tokens = [t for t in tokenize_c(text) if t.kind not in ("comment",)]
+        code_tokens = [t for t in tokenize_c(text) if t.kind != "comment"]
         n = len(code_tokens)
         for idx, tok in enumerate(code_tokens):
             if tok.kind != "ident":
@@ -948,7 +949,8 @@ def apply_edits(text: str, edits: list[Edit]) -> str:
     prev_start = len(text) + 1
     for edit in ordered:
         if edit.end > prev_start:
-            raise ValueError(f"Overlapping edits at offset {edit.start}..{edit.end}")
+            msg = f"Overlapping edits at offset {edit.start}..{edit.end}"
+            raise ValueError(msg)
         result = result[: edit.start] + edit.replacement + result[edit.end :]
         prev_start = edit.start
     return result
@@ -974,7 +976,8 @@ def collect_source_files(paths: list[str], root: Path) -> list[Path]:
                 seen.add(resolved)
                 found.append(resolved)
         else:
-            raise FileNotFoundError(f"Path not found: {raw_target}")
+            msg = f"Path not found: {raw_target}"
+            raise FileNotFoundError(msg)
     found.sort()
     return found
 

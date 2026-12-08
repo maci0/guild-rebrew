@@ -40,8 +40,10 @@ def renamed(text: str) -> str:
     return re.sub(r"\b[A-Za-z_]\w*\b", lambda m: RENAMED.get(m.group(0), m.group(0)), text)
 
 
-ANCHOR = re.compile(r"^/\* ADDRESS: \w+ 0x[0-9a-f]+ \*/\n", re.M)
-DEF = re.compile(r"^[A-Za-z_][\w \t\*\(\)]*?\b([A-Za-z_]\w*)\s*\(([^;{}]|\n)*?\)\s*\{", re.M)
+ANCHOR = re.compile(r"^/\* ADDRESS: \w+ 0x[0-9a-f]+ \*/\n", re.MULTILINE)
+DEF = re.compile(
+    r"^[A-Za-z_][\w \t\*\(\)]*?\b([A-Za-z_]\w*)\s*\(([^;{}]|\n)*?\)\s*\{", re.MULTILINE
+)
 
 
 def show(ref: str, path: str) -> str | None:

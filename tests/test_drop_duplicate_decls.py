@@ -159,12 +159,12 @@ def test_conditional_include_does_not_cover_other_branches(tmp_path: Path) -> No
 def test_conditional_header_decl_not_treated_as_unconditional(tmp_path: Path) -> None:
     hdr = tmp_path / "unguarded.h"
     hdr.write_text(
-        "#if !defined(REBREW_GOLD)\n" "extern int g_not_gold;\n" "#endif\n",
+        "#if !defined(REBREW_GOLD)\nextern int g_not_gold;\n#endif\n",
         encoding="utf-8",
     )
     c_file = tmp_path / "gold_user.c"
     original = (
-        '#include "unguarded.h"\n' "extern int g_not_gold;\n" "int f(void) { return g_not_gold; }\n"
+        '#include "unguarded.h"\nextern int g_not_gold;\nint f(void) { return g_not_gold; }\n'
     )
     c_file.write_text(original, encoding="utf-8")
 

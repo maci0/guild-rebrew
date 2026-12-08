@@ -177,6 +177,20 @@ if command -v uv >/dev/null 2>&1; then
         echo "REGRESSION: gate configs parse check failed (gate configs check failed)"
         rc=1
     fi
+    # cmake-lint (whole tree, same .cmake-format.json + pinned cmakelang as
+    # the pre-commit hook) blocks the gate too; previously only `make lint`
+    # ran it, so a hook-less gate run passed a broken CMake file unseen.
+    if command -v uvx >/dev/null 2>&1; then
+        if ! uvx --offline --python 3.14 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json CMakeLists.txt > .scratch/gate-cmake-lint.log 2>&1; then
+            echo "REGRESSION: cmake-lint failed (see .scratch/gate-cmake-lint.log)"
+            cat .scratch/gate-cmake-lint.log
+            rc=1
+        fi
+    else
+        echo "REGRESSION: uvx not found -- cmake-lint cannot run"
+        step_skip "cmake-lint" "uvx not found -- cmake-lint did not run"
+        rc=1
+    fi
 else
     echo "REGRESSION: uv not found -- python analysis cannot run"
     step_skip "python lint" "uv not found -- ruff/black/mypy/bash -n/shellcheck/c89 hygiene/gate-configs parse did not run"

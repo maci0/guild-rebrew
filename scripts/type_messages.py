@@ -45,7 +45,7 @@ def packet_regions(
     tags: list[tuple[int, int | None, int]] = []
     sends: list[tuple[int, int, int]] = []
     accesses: list[dict[str, Any]] = []
-    nodes = records._iter_ast(body)
+    nodes = records.iter_ast(body)
     parents = {id(child): node for node in nodes for child in node.get("inner", [])}
     stores = {
         id(records.strip_parens_implicit(n["inner"][0]))
@@ -117,7 +117,7 @@ def packet_regions(
                 )
         if (
             node.get("kind") == "CallExpr"
-            and records._call_callee_name(node) in family["sinks"]
+            and records.call_callee_name(node) in family["sinks"]
             and any(
                 records.strip_all_casts(arg).get("referencedDecl", {}).get("id") == vid
                 for arg in inner[1:]
@@ -180,7 +180,7 @@ def inspect_file(
             continue
         found: list[PacketAccess] = []
         constants: dict[str, int] = {}
-        for enumeration in records._iter_ast(ast):
+        for enumeration in records.iter_ast(ast):
             if enumeration.get("kind") != "EnumDecl":
                 continue
             value = -1
@@ -202,7 +202,7 @@ def inspect_file(
             )
             if body is None:
                 continue
-            for decl in records._iter_ast(body):
+            for decl in records.iter_ast(body):
                 array = re.fullmatch(r"(.+)\[(\d+)\]", records.node_qual_type(decl))
                 if decl.get("kind") != "VarDecl" or array is None:
                     continue
@@ -233,7 +233,7 @@ def inspect_file(
                             if span is not None:
                                 removed = sum(
                                     n.get("kind") == "CStyleCastExpr"
-                                    for n in records._iter_ast(node)
+                                    for n in records.iter_ast(node)
                                 )
                                 found.append(
                                     (
