@@ -79,7 +79,7 @@ extern int d2_HudCityStatsButtonId;
 extern int d2_HudFamilyTreeButtonId;
 extern int d2_DialogButtonAction;
 extern int main_FrameCounter;
-extern int ai_LastTurnTimestamp;
+extern int ai_SysMessageRoundFlag;
 extern int g_14a5524;
 extern int gm_ActiveMissionEntityId;
 extern char main_HudOverlayTriggered;
@@ -540,7 +540,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 	if (i == 0) {
 		/* Native code reloads the request flag in each alternative. */
 		roundEndRequested = &main_RoundEndRequested;
-		if ((d2_DialogCloseRequested == 0 && d2_InsideBuildingActive == 0 && ai_LastTurnTimestamp != 0 && *roundEndRequested == 0) ||
+		if ((d2_DialogCloseRequested == 0 && d2_InsideBuildingActive == 0 && ai_SysMessageRoundFlag != 0 && *roundEndRequested == 0) ||
 			(nt_ClientSocket == -1 && (unsigned short) gm_GameTimeHour >= 0x17 && *roundEndRequested == 0)) {
 			if (!((gm_ClientModeFlags & 0x80))) {
 				main_RoundEndRequested = 1;

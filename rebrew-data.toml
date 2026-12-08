@@ -26673,14 +26673,15 @@ built_va = "0x70bedc"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0100dc04"]
-type = "int"
-name = "g_100dc04"
+type = "GAME_TIMESTAMP"
+name = "ai_LastTurnTimestamp"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c"
-note = "Type conflict resolved from source usage evidence: address taken &g_100dc04 for sim_SetSyncParams; =0 scalar."
+note = "Native GAME_TIMESTAMP 14B object: ai_StepEntityTurns accesses +0 dword,+4 word(hour),+6 dword(minute),+0xa dword(second) (operands.txt 0x7cab6-0x7cb26); sim_SetSyncParams writes +4/+6/+0xa; ai_TurnCarryAccumulator at +0x10 bounds extent; gm_GetElapsedMinutes takes its address. int decls elsewhere were scalar views."
 updated_by = "data"
-updated_at = "2026-12-08T06:15:59+00:00"
-size = 4
+updated_at = "2026-12-08T07:28:51+00:00"
+size = 14
+storage_kind = "object"
 
 ["GOLDTL.0x0100dc04".verification]
 status = "DISPLACED"
@@ -31346,11 +31347,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDE.0x00fb5744"]
 kind = "GLOBAL"
 name = "ai_LastTurnTimestamp"
-type = "int"
+type = "GAME_TIMESTAMP"
 section = ".data"
-size = 4
+size = 14
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T07:27:11+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fb5754"]
 kind = "GLOBAL"
@@ -65686,12 +65688,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLD.0x00f89584"]
-type = "int"
+type = "GAME_TIMESTAMP"
 name = "ai_LastTurnTimestamp"
-size = 4
+size = 14
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:43+00:00"
+updated_at = "2026-12-08T07:27:25+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f895a0"]
 type = "int"
@@ -107959,16 +107962,18 @@ updated_at = "2026-12-07T23:55:04+00:00"
 
 ["GOLDTL.0x00fb5744"]
 type = "int"
-name = "ai_LastTurnTimestamp"
+name = "ai_SysMessageRoundFlag"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T06:13:35+00:00"
+updated_at = "2026-12-08T07:26:11+00:00"
+note = "Scalar sysmsg/round-end gate flag: cm_ExSysMessage case2 writes dword 1 (GOLDTL operands 0xc85d4); read as dword with main_RoundEndRequested. Distinct from ai_LastTurnTimestamp GAME_TIMESTAMP at GOLDTL 0x100dc04 (14B, +0/+4/+6/+0xa accesses). Prior ai_LastTurnTimestamp row here conflated the two globals."
 
 ["GOLDDE.0x00f5d304"]
 type = "int"
-name = "ai_LastTurnTimestamp"
+name = "ai_SysMessageRoundFlag"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T06:18:49+00:00"
+updated_at = "2026-12-08T07:26:32+00:00"
+note = "Scalar sysmsg/round-end gate flag: cm_ExSysMessage case2 writes dword 1 (GOLDDE operands 0xb5db4); read as dword with main_RoundEndRequested. Distinct from ai_LastTurnTimestamp GAME_TIMESTAMP at GOLDDE 0xfb5744 (14B). Prior duplicate ai_LastTurnTimestamp row here conflated the two globals."

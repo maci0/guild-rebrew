@@ -56,7 +56,7 @@ extern int g_7f3a30;			/* 0x007f3a30 */
 extern int g_7f3a34;			/* 0x007f3a34 */
 extern int d2_SceneOverlayModalCount;			/* 0x00774670 */
 extern int main_RoundEndRequested;			/* 0x00774960 */
-extern int ai_LastTurnTimestamp;			/* 0x00fb5744 */
+extern int ai_SysMessageRoundFlag;			/* 0x00fb5744 */
 extern int cm_SessionQuitEntityId;			/* 0x0068a9dc */
 extern int d2_LoadingScreenFormId;			/* 0x007e1d40 */
 
@@ -575,7 +575,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			}
 		}
 		d2_ToggleActionPopupBar(gm_LocalPlayerSlot & 0xffff);
-		ai_LastTurnTimestamp = 0;
+		ai_SysMessageRoundFlag = 0;
 		main_RoundEndRequested = 0;
 		d2_RunWorldHudLoop();
 		if (main_ExitGameLoopFlag != 0) {

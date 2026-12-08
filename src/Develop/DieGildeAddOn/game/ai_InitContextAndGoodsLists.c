@@ -1,5 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+
 extern int ai_NextTurnEntityIndex;
-extern int ai_LastTurnTimestamp;
+extern GAME_TIMESTAMP ai_LastTurnTimestamp;
 extern int ai_TurnCarryAccumulator;
 extern int g_100e774;
 extern int g_100e730;
@@ -21,7 +23,7 @@ int am_InitMethods(void);
 int ai_InitContextAndGoodsLists(void)
 {
 	ai_NextTurnEntityIndex = 0;
-	ai_LastTurnTimestamp = 0;
+	ai_LastTurnTimestamp.unit_0 = 0;
 	sim_SetSyncParams(&ai_LastTurnTimestamp, 6, 0, 0);
 	ai_TurnCarryAccumulator = 0;
 	if (!am_InitMethods())
