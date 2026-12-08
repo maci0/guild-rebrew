@@ -32,7 +32,6 @@ typedef struct GOLDTL_Msg481 {
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTime;
 extern int gm_GameTimeSliceDword;
-extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpObjektePROT;
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char gm_CrimeGrid[];

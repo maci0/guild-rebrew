@@ -3,8 +3,6 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-extern char* evt_WaitingScriptTask;
-extern char* evt_CurrentScript;
 
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"

@@ -2,7 +2,6 @@
 
 
 extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-extern char* evt_CurrentScript;
 
 
 

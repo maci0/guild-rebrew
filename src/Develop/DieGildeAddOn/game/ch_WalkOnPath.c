@@ -6,7 +6,6 @@
 /* Character task fields used by this body. */
 extern int ch_UpdateTime;    /* game tick counter */
 extern char ch_SceneDebugSwitch;   /* scene debug switch */
-extern int d3_CurrentContextIndex;    /* scripted-motion mode */
 
 /* Shared float pool reached through raw .rdata addresses. */
 #include "Develop/DieGildeAddOn/game/game_data.h"

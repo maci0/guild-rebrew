@@ -21,7 +21,6 @@ extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_window_view.h"
 extern unsigned short d2_CityStatsSeriesMask;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern double dbl_1_0;
 extern double dbl_2_5;
 
 int d2_TutorialAllowsFlag(int a);

@@ -7,7 +7,6 @@ typedef struct {
 } BuildingProto5167c0;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
 extern char* g_7f3b24;
 extern char* d3_ViewedBuildingRecord;
 extern char s_6a1fdc[];

@@ -23,7 +23,6 @@ typedef struct {
 	char pad249[0x24d - 0x249];
 } BuildingRow;
 
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);

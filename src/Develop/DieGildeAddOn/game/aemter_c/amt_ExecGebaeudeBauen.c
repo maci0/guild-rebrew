@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/he_message_0d.h"
-extern unsigned char* lpGebaeudePROT;
 extern int vfs_RootDir;
 
 

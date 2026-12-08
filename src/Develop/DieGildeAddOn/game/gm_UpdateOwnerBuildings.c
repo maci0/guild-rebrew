@@ -9,7 +9,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 extern unsigned short* gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"

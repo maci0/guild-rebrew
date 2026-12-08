@@ -4,7 +4,6 @@ extern int tp_ch_PathGrid;
 extern float flt_0_0;
 extern float flt_9_81;
 extern float flt_inv_74;
-extern float flt_neg_1_0;
 extern float flt_1_2;
 extern float flt_inches_per_meter;
 extern float d3_ProjectileTimeScale;

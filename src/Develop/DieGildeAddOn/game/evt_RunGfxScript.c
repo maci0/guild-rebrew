@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 extern int evt_GfxScriptStackDepth;
 extern char* evt_GfxScriptStack[0x20];
-extern char* evt_CurrentScript;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 

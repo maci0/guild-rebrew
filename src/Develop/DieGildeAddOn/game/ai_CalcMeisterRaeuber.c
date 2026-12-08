@@ -17,7 +17,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_SlotTableKindView[];
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"

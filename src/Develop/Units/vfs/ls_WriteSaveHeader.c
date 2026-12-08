@@ -2,7 +2,6 @@
 extern int str_SCENARIO;
 extern int g_6a23bc;
 extern char g_6a23c0;
-extern char str_ls_tmp[];
 extern char gm_TownTable[];
 extern unsigned char gm_PlayerCount;
 extern char gm_GameTime[];

@@ -4,7 +4,6 @@
 #include "../game/entity_record.h"
 extern char* gm_CityEntity;
 #endif
-extern const float g_const_0_0;
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
 #include "rebrew_types.h"
@@ -51,7 +50,6 @@ char* strncpy(char*, const char*, unsigned int);
 #pragma clang diagnostic pop
 #endif
 
-extern unsigned char g_current_season;
 
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
@@ -149,7 +147,6 @@ void* memcpy(void*, const void*, unsigned int);
 
 #define STAT(off) (*(float*) ((char*) resolved + (off)))
 
-extern int g_game_speed_value;
 
 typedef int(* dispatch_fn)(unsigned char*);
 

@@ -10,7 +10,6 @@
 
 extern int nt_ConnectionClosed;
 extern unsigned char* nt_SendBuffer;
-extern int cm_LastSyncCount;
 extern int cm_StagedRawPacketLen;
 int cm_FlushPendingDataPackets(void);
 int ahm_GetCommandPayloadSize(unsigned char*);

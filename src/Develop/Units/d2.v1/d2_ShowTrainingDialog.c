@@ -45,7 +45,6 @@ typedef struct
 } Shop;
 /* SIZE 0x24d */
 
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;

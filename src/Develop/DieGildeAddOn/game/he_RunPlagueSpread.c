@@ -44,7 +44,6 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudeINST;
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 

@@ -35,7 +35,6 @@ typedef struct GOLDTL_EntType5c30 {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
