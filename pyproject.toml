@@ -77,17 +77,17 @@ select = [
   "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "DJ", "DTZ",
   "EM", "ERA", "EXE", "FA", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF402", "PERF403", "PGH", "PIE810", "PT",
   "PLC0206", "PLC0414", "PLC3002", "PLE", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1704", "PLR1711", "PLR1714", "PLR1716", "PLR5501",
-  "PLW", "PTH", "PTH123", "PYI", "Q", "RET", "RSE", "RUF",
-  "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY",
+  "PLW", "PTH", "PTH123", "PYI", "Q", "RET", "RSE", "RUF100",
+  "RUF", "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY",
   "YTT", "D100", "D102", "D104", "D105", "D106", "D107",
   "D200", "D201", "D202", "D210", "D211", "D212", "D214", "D215",
   "D205", "D209", "D300", "D301", "D400", "D401", "D402", "D403", "D404", "D405", "D406", "D407", "D413",
   "D408", "D409", "D410", "D411", "D412", "D414", "D415", "D416", "D417",
 ]
-# E501 ignored only while legacy docstring lines exceed the cap: 94 lines
-# over, tree does not yet pass; black enforces the cap on new code. Remove
-# once rewrapped.
-ignore = ["E501"]
+# E501 is on at the cap (100). The 19 files below carry legacy lines over
+# it (94 sites at enable); scoped per-file so new files and rewrapped ones
+# are held to the cap. Remove a file's entry once its lines are rewrapped.
+ignore = []
 # Ceilings at current maxima: new violations above them fail; lower when
 # functions shrink. PLR2004 stays off (see above).
 [tool.ruff.lint.mccabe]
@@ -113,9 +113,26 @@ max-returns = 18
 # scoped to those trees instead of silencing the category everywhere.
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PT018", "S101", "S603", "S607"]
-"scripts/type_records.py" = ["PT018", "S101"]
-"scripts/type_messages.py" = ["S101"]
+"scripts/type_records.py" = ["PT018", "S101", "E501"]
+"scripts/type_messages.py" = ["S101", "E501"]
 "scripts/**" = ["S603", "S607"]
+"scripts/check_c89_hygiene.py" = ["E501"]
+"scripts/consolidate_decls.py" = ["E501"]
+"scripts/de_port_edits.py" = ["E501"]
+"scripts/de_replay_fixups.py" = ["E501"]
+"scripts/de_replay_rows.py" = ["E501"]
+"scripts/drop_default_callconv.py" = ["E501"]
+"scripts/drop_duplicate_decls.py" = ["E501"]
+"scripts/drop_unused_externs.py" = ["E501"]
+"scripts/gen_import_includes.py" = ["E501"]
+"scripts/refresh_readme_status.py" = ["E501"]
+"tests/test_consolidate_decls.py" = ["E501"]
+"tests/test_de_dedupe_anchors.py" = ["E501"]
+"tests/test_de_replay_usage.py" = ["E501"]
+"tests/test_drop_duplicate_decls.py" = ["E501"]
+"tests/test_gate.py" = ["E501"]
+"tests/test_type_messages.py" = ["E501"]
+"tests/test_type_records.py" = ["E501"]
 
 [tool.ty.environment]
 python-version = "3.15"
