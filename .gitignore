@@ -56,7 +56,7 @@ cmake_install.cmake
 compile_commands.json
 
 # Local references, extracted bytes, experiments and source backups
-/original/
+/original
 /bin/
 /output/
 /run_out/
