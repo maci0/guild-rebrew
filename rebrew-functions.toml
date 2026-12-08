@@ -30730,9 +30730,9 @@ measured_at = "2026-12-07T04:52:39+00:00"
 
 ["GOLD.0x004402f0"]
 size = 105
-updated_by = "test"
-updated_at = "2026-11-29T04:22:51+00:00"
-file = "src/Develop/Units/d3/d3_InterpolateByteSpan.c"
+updated_by = "rehome"
+updated_at = "2026-12-08T13:08:24+00:00"
+file = "src/Develop/Units/m_alloc/PrepareFloorWater.c"
 name = "d3_InterpolateByteSpan"
 symbol = "_d3_InterpolateByteSpan"
 kind = "FUNCTION"
@@ -176288,8 +176288,8 @@ measured_at = "2026-12-07T04:44:58+00:00"
 size = 105
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_InterpolateByteSpan.c"
+updated_at = "2026-12-08T13:08:24+00:00"
+file = "src/Develop/Units/m_alloc/PrepareFloorWater.c"
 symbol = "_d3_InterpolateByteSpan"
 kind = "FUNCTION"
 name = "d3_InterpolateByteSpan"
@@ -865401,9 +865401,9 @@ symbol = "_he_RunEinbruch"
 kind = "FUNCTION"
 ["GOLD.0x00440360"]
 size = 3856
-updated_by = "test"
-updated_at = "2026-12-02T19:22:03+00:00"
-file = "src/Develop/Units/d3/d3_InterpolateByteSpan.c"
+updated_by = "rehome"
+updated_at = "2026-12-08T13:08:24+00:00"
+file = "src/Develop/Units/m_alloc/PrepareFloorWater.c"
 name = "PrepareFloorWater"
 symbol = "_PrepareFloorWater"
 kind = "FUNCTION"
@@ -886115,8 +886115,8 @@ updated_by = "test"
 ["GOLD.0x0043e1b0"]
 size = 68
 updated_by = "rehome"
-updated_at = "2026-12-08T06:31:57+00:00"
-file = "src/Develop/Unassigned/d3_ResetSceneStateGold.c"
+updated_at = "2026-12-08T13:01:27+00:00"
+file = "src/Develop/Units/d3/d3_ResetSceneState.c"
 name = "d3_ResetSceneState"
 symbol = "_d3_ResetSceneState"
 kind = "FUNCTION"
@@ -1055078,15 +1055078,15 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-11-28T15:52:54+00:00"
 ["GOLDDE.0x00434d90"]
-file = "src/Develop/Units/d3/d3_InterpolateByteSpan.c"
+file = "src/Develop/Units/m_alloc/PrepareFloorWater.c"
 name = "d3_InterpolateByteSpan"
 kind = "FUNCTION"
 symbol = "_d3_InterpolateByteSpan"
 size = 105
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T13:08:24+00:00"
 
 ["GOLDDE.0x00434d90".verification]
 source_hash = "7707244e1210c467366ae1690553925332dce04de4d4ec4aa5ebbda74ff55d36"

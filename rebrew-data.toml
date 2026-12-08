@@ -11670,15 +11670,14 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-27T07:24:17+00:00"
 
 ["SERVER.0x100264c8"]
-file = "src/Develop/crt_globals.h"
+file = "src/Develop/rebrew_globals.h"
 name = "g_c_locale_time_format"
 kind = "DATA"
 type = "const char[8]"
 size = 8
 section = ".rdata"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T02:28:37+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T12:36:45+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_07CJME@H?3mm?3ss?$AA@"
 
@@ -16972,16 +16971,15 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10033b98"]
-file = "src/Develop/crt_globals.h"
+file = "src/Develop/rebrew_globals.h"
 name = "__old_sbh_p_starting_region"
 kind = "GLOBAL"
 type = "OldSbhRegion *"
 size = 4
 section = ".data"
-status = "EXACT"
 note = "__old_sbh_p_starting_region (V5 sbh rover)"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T12:36:45+00:00"
 storage_kind = "alias"
 link_symbol = "___old_sbh_p_starting_region"
 
@@ -17084,15 +17082,14 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034260"]
-file = "src/Develop/crt_globals.h"
+file = "src/Develop/rebrew_globals.h"
 name = "__lc_time_c"
 kind = "DATA"
 type = "unsigned char[172]"
 size = 172
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T12:36:45+00:00"
 storage_kind = "object"
 
 ["SERVER.0x10034260".verification]
@@ -17127,18 +17124,17 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034318"]
-file = "src/Develop/crt_globals.h"
+file = "src/Develop/rebrew_globals.h"
 name = "__lconv_c"
 kind = "GLOBAL"
 type = "struct lconv"
 size = 48
 section = ".data"
-status = "EXACT"
 storage_kind = "object"
 link_symbol = "___lconv_c"
 note = "Complete stock LIBCMT:lconv.obj struct lconv, SDK ABI 48 bytes. Nine null-pointer initializers differ by native BSS binding; retained __lconv initializer corroborates base."
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T12:36:45+00:00"
 
 ["SERVER.0x10034318".verification]
 status = "EXACT"
@@ -21582,16 +21578,15 @@ placement_method = "section-relative-span"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x11766430"]
-file = "src/Develop/crt_globals.h"
+file = "src/Develop/rebrew_globals.h"
 name = "__sbh_sizeHeaderList"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "__sbh_sizeHeaderList - allocated header-list size"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T12:36:45+00:00"
 
 ["SERVER.0x11766430".verification]
 status = "EXACT"
@@ -21603,16 +21598,15 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x11766434"]
-file = "src/Develop/crt_globals.h"
+file = "src/Develop/rebrew_globals.h"
 name = "__sbh_indGroupDefer"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "__sbh_indGroupDefer - deferred group index"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T12:36:45+00:00"
 
 ["SERVER.0x11766434".verification]
 status = "EXACT"

@@ -108,6 +108,11 @@ if(REBREW_BUILD_GOLD)
   # d3_ResetGeometryScratchState slot.
   rebrew_gold_source_before(src/Develop/Units/d3/d3_sine_table.c
     src/Develop/Units/d3/d3_ResetObjectAnimationContext.c)
+  # PrepareFloorWater merged GOLD 0x4402f0 and 0x440360 from
+  # Units/d3/d3_InterpolateByteSpan.c; keep the merged TU at the former
+  # d3 slot, before d3_InflateObject.c.
+  rebrew_gold_source_before(src/Develop/Units/m_alloc/PrepareFloorWater.c
+    src/Develop/Units/d3/d3_InflateObject.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
