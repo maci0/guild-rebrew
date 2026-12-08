@@ -149587,37 +149587,38 @@ changed_at = "2026-11-07T17:02:36.486044+00:00"
 updated_by = "verify"
 ["GOLDTL.0x00409020"]
 size = 170
-status = "SIZE_MISMATCH"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+status = "NEAR_MATCHING"
+updated_by = "blocker"
+updated_at = "2026-12-08T01:10:16+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_IsNextPathSegmentClear.c"
 symbol = "_ch_IsNextPathSegmentClear"
 kind = "FUNCTION"
 name = "ch_IsNextPathSegmentClear"
-blocker = "Diff: 17/70 exact; comparison swap, lea folding and xor/mov walls (mnemonic ratio 0.94); sizes 162/170."
-similarity = 95.71428571428572
+blocker = "NEAR_MATCHING 150/170 obj170: count<2 cmp fixed; residual register/scheduling wall at loop entry (native ebp=stride,ebx=map,eax=pairs[0] temp vs candidate ecx=pairs base,ebx=pairs[0] temp; limit reload in ecx vs eax). 22 stmts climb+qualifiers no improving move."
+similarity = 84.28571428571429
+blocker_delta = 20
 
 ["GOLDTL.0x00409020".verification]
-source_hash = "ec982e72c352061b33aff9f231c34426ca137349997fb829e7f769d5f23e952d"
+source_hash = "911acad42098efedf4c58ba43da8a19e7d956d2e318f70b9bde66f627cce3fc5"
 reference_hash = "7e9ce9499532ce09250fa7a35ab9dff4b90232a0e7c879cf80fb54be6250bca7"
 reference_size = "170"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+compiler_hash = "ec842354fa645ad7c199c65700627e55b10064de9b3264a4472b87b087635249"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x409020"
 context_hash = ""
 defines = "(none)"
-input_hash = "973335aec66230c8ac15af363bc07226975c43273cd79a14b5349a3162fe6425"
-aligned_pairs = 67
+input_hash = "e04b14cdd66d957a87872c940f34dae13933d2da16a71f5ee5d0e2cbac347c7d"
+aligned_pairs = 59
 target_instructions = 70
 candidate_instructions = 70
-hunks = 3
-similarity = 95.71428571428572
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:44:22+00:00"
+hunks = 7
+similarity = 84.28571428571429
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T01:08:18+00:00"
 
 [["GOLDTL.0x00409020".status_history]]
 old_status = "STUB"
@@ -149653,6 +149654,12 @@ updated_by = "test"
 old_status = "NEAR_MATCHING"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-11-17T18:37:13.267970+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00409020".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-08T01:08:18.327952+00:00"
 updated_by = "test"
 ["GOLDTL.0x00409ae0"]
 size = 419

@@ -17,7 +17,7 @@ int ch_IsNextPathSegmentClear(char* obj)
 	map = d3sm_GetObjectSuperMap(obj);
 	count = *(int*) (task + 0xf0);
 	result = 1;
-	if (count <= 1) {
+	if (count < 2) {
 		return result;
 	}
 	start = *(int*) (task + 0xf8);
