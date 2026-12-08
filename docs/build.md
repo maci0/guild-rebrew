@@ -80,6 +80,8 @@ uv run --frozen --extra dev pytest -q tests/test_gate.py::test_verification_reje
 
 `make test` / `make test-file FILE=tests/test_gate.py` wrap the same
 commands and name `make setup` if the dev environment is missing.
+`make help` lists every entry point; `make check` runs `make lint` +
+`make test` as the whole local gate (the native gate below is separate).
 Native `rebrew test 0x<VA>` additionally needs the reference
 binary under `original/` and the compiler images below; without them it
 fails naming the missing file.

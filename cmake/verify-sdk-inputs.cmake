@@ -8,6 +8,7 @@ if(NOT DEFINED PROJECT_SOURCE_DIR OR NOT PROJECT_SOURCE_DIR)
   get_filename_component(PROJECT_SOURCE_DIR "${PROJECT_SOURCE_DIR}" ABSOLUTE)
 endif()
 
+# Fail configure if a present SDK archive mismatches its pinned hash/size.
 function(_rebrew_verify_sdk_file relpath expected_sha expected_bytes)
   set(_path "${PROJECT_SOURCE_DIR}/${relpath}")
   if(NOT EXISTS "${_path}")

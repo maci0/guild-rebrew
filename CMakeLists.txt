@@ -9,7 +9,9 @@ cmake_policy(SET CMP0091 NEW)
 set(ENV{LC_ALL} "C")
 set(ENV{TZ} "UTC")
 set(ENV{PYTHONHASHSEED} "0")
-# Deterministic default for steps that read SOURCE_DATE_EPOCH (e.g. wibo/clock); per-target link steps override with the reference PE timestamp via rebrew_use_native_link_time().
+# Deterministic default for steps that read SOURCE_DATE_EPOCH (e.g. wibo/clock);
+# per-target link steps override with the reference PE timestamp via
+# rebrew_use_native_link_time().
 if(NOT DEFINED ENV{SOURCE_DATE_EPOCH} OR "$ENV{SOURCE_DATE_EPOCH}" STREQUAL "")
   set(ENV{SOURCE_DATE_EPOCH} "0")
 endif()

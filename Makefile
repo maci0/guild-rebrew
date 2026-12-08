@@ -6,7 +6,7 @@ export LC_ALL := C
 export TZ := UTC
 export PYTHONHASHSEED := 0
 
-.PHONY: help setup test test-file lint fmt-check hooks
+.PHONY: help setup test test-file lint fmt-check hooks check
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
@@ -37,7 +37,12 @@ lint: ## Run the whole-tree checks: ruff, black --check, mypy, c89 hygiene, gate
 	@if command -v pre-commit >/dev/null 2>&1; then pre-commit run cmake-lint --all-files; else echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; fi
 
 fmt-check: ## Check Python formatting (black)
+	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('black') else 1)" 2>/dev/null || { echo "dev environment missing (black not installed): run 'make setup' first (uv sync --frozen --extra dev)" >&2; exit 1; }
 	$(UV) run --no-sync --frozen --extra dev black --check scripts tests
+
+check: ## Local verification CI-equivalent: make lint + make test (no native gate; scripts/gate.sh needs original/ + toolchain images)
+	$(MAKE) lint
+	$(MAKE) test
 
 hooks: ## Install pre-commit + pre-push hooks
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; }
