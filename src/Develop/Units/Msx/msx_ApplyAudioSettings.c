@@ -1,15 +1,12 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/d3/d3_object.h"
 #define RED(c) ((unsigned char) (c))
 #define GREEN(c) ((unsigned char) (((unsigned short) (c)) >> 8))
 #define BLUE(c) ((unsigned char) ((c) >> 16))
 #define ALPHA(c) ((unsigned char) ((c) >> 24))
 
 extern unsigned char msx_AudioVolumeSettings[4];
-extern unsigned char msx_AudioExtraSettings[4];
-extern float d3snd_VoiceVolumeScale;
-extern float msx_MusicFrequency;
 
-void SetMasterVolume(int);
 void msx_SetAmbientVolume(int);
 
 /* ADDRESS: GOLDDE 0x005c3af0 */

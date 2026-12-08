@@ -1,6 +1,4 @@
-
-
-extern int msx_TrackFadeDuration; /* 0x005f74c0 */
+#include "Develop/Units/Msx/msx.h"
 
 void msx_SetAudioFadeDuration(int value)
 {

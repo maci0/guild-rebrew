@@ -17,8 +17,6 @@ typedef struct {
 
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int sb_VoicesFadingOut;
-extern int sb_StopAllFadeDuration;
 void sb_StopVoice(Voice* v, int a);
 
 void sb_StopAllVoices(int fade)

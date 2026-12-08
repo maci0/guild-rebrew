@@ -9,7 +9,6 @@
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char msx_LocationTrackLogBuf[];
 extern char s_68a14c[];
 extern char s_68a130[];
 

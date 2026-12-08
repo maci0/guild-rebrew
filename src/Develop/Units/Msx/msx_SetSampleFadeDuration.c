@@ -1,4 +1,4 @@
-extern int sb_SampleFadeDuration;
+#include "Develop/Units/Msx/msx.h"
 
 void msx_SetSampleFadeDuration(int value)
 {

@@ -143,4 +143,15 @@ int vfs_EvictOldestCacheEntry(void);
 void vfs_ShutdownResources(void);
 #endif
 
+
+struct M_POOL_BLOCK;
+void m_pool_free_all(struct M_POOL_BLOCK** head);
+extern char str_main[5];
+
+#ifndef REBREW_SERVER
+extern char * sb_Voices;
+extern unsigned int tb_TimeCaps[2];
+extern int tb_TimerId;
+#endif
+
 #endif /* M_ALLOC_H */

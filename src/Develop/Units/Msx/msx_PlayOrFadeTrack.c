@@ -3,8 +3,6 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float msx_MusicFrequency;
-extern float flt_0_0;
 
 
 void msx_PlayOrFadeTrack(char* snd)

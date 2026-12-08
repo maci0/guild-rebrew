@@ -1,7 +1,6 @@
 #include "nt_sockaddr_in.h"
 #include "Develop/Units/net/net.h"
 
-extern struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
 
 __declspec(dllimport) int __stdcall WSAStartup(unsigned short, void*);
 __declspec(dllimport) int __stdcall socket(int, int, int);

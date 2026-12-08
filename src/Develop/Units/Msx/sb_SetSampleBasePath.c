@@ -1,9 +1,6 @@
-
-
-
+#include "Develop/Units/Msx/msx.h"
 #include <string.h>
 
-extern char sb_SampleBasePath[];
 
 /* ADDRESS: GOLDDE 0x0041f530 */
 void sb_SetSampleBasePath(char* path)

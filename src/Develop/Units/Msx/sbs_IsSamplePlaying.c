@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 
-extern void *sbs_ActivePreviewSample;
 
 int sbs_IsSamplePlaying(void)
 {

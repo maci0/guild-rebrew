@@ -1,8 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 __declspec(dllimport) void __stdcall EnterCriticalSection(int);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(int);
-extern char msx_AmbientVolume[];
-
 
 
 /* ADDRESS: GOLDDE 0x0041cd40 */

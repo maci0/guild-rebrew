@@ -155,4 +155,46 @@ int sbs_UpdateSampleSizes(char* lang);
 int msx_FindSampleIndex(int key);
 #endif
 
+
+#ifndef REBREW_SERVER
+void SetMasterVolume(int vol);
+extern int msx_ActiveAmbientTrackIdx;
+extern char msx_AmbientVolume[];
+extern unsigned char msx_AudioExtraSettings[4];
+extern int msx_Initialized;
+extern int msx_LastLocationCheckTick;
+extern int msx_LastMusicSeason;
+extern char msx_LastOutdoorTrackName[];
+extern int msx_LastReportedDelayPeak;
+extern char * msx_LastSelectedBuilding;
+extern __int64 msx_LastThreadUpdateTick;
+extern char * msx_LastVisitedBuilding;
+extern char msx_LocationTrackLogBuf[];
+extern float msx_MusicFrequency;
+extern char msx_OutdoorTrackLogBuf[];
+extern int msx_PauseLengthMs;
+extern int msx_PauseStartTime;
+extern __int64 msx_PerfCounterFreq;
+extern int * msx_SampleHandles[16];
+extern char msx_SeasonTrackLogBuf[];
+extern int * msx_StreamHandles[16];
+extern int msx_ThreadStopFlag;
+extern int msx_TrackFadeDuration;
+extern char msx_TrackLogBuffer[];
+extern char msx_VolumeLogBuffer[];
+extern int * msx_WaveDrivers[16];
+extern int sb_MaxSampleMemory;
+extern char sb_SampleBasePath[];
+extern int sb_SampleFadeDuration;
+extern int sb_StopAllFadeDuration;
+extern int sb_VoicesFadingOut;
+extern void * sbs_ActivePreviewSample;
+extern void * sbs_PreviewSampleData;
+#endif
+
+
+#ifndef REBREW_SERVER
+extern int d3snd_SourceCount;
+#endif
+
 #endif

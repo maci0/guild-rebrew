@@ -1,7 +1,6 @@
 #include <windows.h>
 #include "msx.h"
 
-int msx_GetStreamStatus(int h);
 
 /* Guarded MSX channel lookup under the global lock: returns 1 when the handle
  * is idle (state 4), and also 1 when the subsystem is not initialised.

@@ -46,10 +46,6 @@ __declspec(dllimport) int __stdcall closesocket(unsigned int s);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
-extern char* nt_RecvBuffer;
-extern unsigned char* nt_SendBuffer;
-extern unsigned short nt_RecvOffset;
-extern unsigned short nt_SendOffset;
 
 
 /* Opens a non-blocking TCP connection to host:port, waiting up to 16

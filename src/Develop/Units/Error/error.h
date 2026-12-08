@@ -19,4 +19,7 @@ void ShutdownClientLogAndErrorHandler(void);
 void DumpErrorContext(void);
 #endif
 
+
+extern char str_Error[6];
+
 #endif /* ERROR_H */

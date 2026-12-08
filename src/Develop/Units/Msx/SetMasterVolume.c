@@ -2,7 +2,6 @@
 #include <windows.h>
 #include "Develop/Units/Msx/msx.h"
 
-extern char msx_VolumeLogBuffer[];
 
 /* ADDRESS: GOLDDE 0x0041cc90 */
 void SetMasterVolume(int vol)

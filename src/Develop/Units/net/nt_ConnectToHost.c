@@ -1,3 +1,4 @@
+#include "Develop/Units/net/net.h"
 #include <windows.h>
 #include <winsock.h>
 #include <stdio.h>
@@ -10,8 +11,6 @@ extern short g_1460aec;
 extern short g_1460aee;
 extern int g_1460af0;
 
-void nt_ResetPacketStats(void);
-void nt_ReportWinsockError(int error);
 
 /*
  * This aggregate pins the stack layout observed in the disassembly.

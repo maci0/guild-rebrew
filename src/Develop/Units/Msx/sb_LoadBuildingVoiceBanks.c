@@ -2,10 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-extern int d3snd_WorkerOrderSampleBank;
-extern int d3snd_ObjectClickSampleBank;
-extern int d3snd_WorkerClickNoiseBank;
-extern int d3snd_ShopGreetingSampleBank;
+#include "Develop/Units/d3/d3_object.h"
 
 
 /* Loads the worker comment and greeting sound banks for the building type

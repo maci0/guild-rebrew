@@ -2,7 +2,6 @@
 #include "Develop/Units/Msx/msx.h"
 
 
-extern float msx_MusicFrequency;
 extern float flt_0_0;
 extern int d3snd_AmbientEnabled;
 

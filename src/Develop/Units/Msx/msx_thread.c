@@ -2,9 +2,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <windows.h>
 
-extern int msx_ThreadStopFlag;
-extern __int64 msx_LastThreadUpdateTick;
-extern __int64 msx_PerfCounterFreq;
 #include <string.h>
 
 #include "Develop/client_types.h"

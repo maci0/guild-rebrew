@@ -53,4 +53,25 @@ void nt_ResetPacketStats(void);
 extern int nt_WsaInitialized;
 #endif
 
+
+extern int cm_LastSyncCount;
+void nt_Disconnect(void);
+int nt_Send(void);
+
+#ifndef REBREW_SERVER
+struct NT_SOCKADDR_IN;
+struct netslot;
+extern struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
+extern int nt_ConnectionClosed;
+extern int nt_LastRecvSequence;
+extern char nt_LocalIpString[];
+extern struct netslot nt_PublishedSessionSlot;
+extern char * nt_RecvBuffer;
+extern unsigned short nt_RecvOffset;
+extern unsigned char * nt_SendBuffer;
+extern unsigned short nt_SendOffset;
+extern int nt_ServerDllHandle;
+extern char nt_ServerDllPath[];
+#endif
+
 #endif

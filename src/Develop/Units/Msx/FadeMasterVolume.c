@@ -2,7 +2,6 @@
 #include <windows.h>
 
 extern volatile int gm_GameTicks;
-void SetMasterVolume(int vol);
 
 /* ADDRESS: GOLDDE 0x0041d490 */
 void FadeMasterVolume(float fade, int time)

@@ -3,9 +3,9 @@
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/Msx/id_group.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 extern volatile int gm_GameTicks;
-extern char gm_InWorldHud;
 extern float msx_MusicFrequency;
 extern float flt_0_0;
 #ifdef REBREW_GOLD

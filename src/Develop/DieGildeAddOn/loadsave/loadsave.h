@@ -59,4 +59,16 @@ extern int ls_SaveVersion;
 int ls_SendGame(char* path);
 #endif
 
+
+extern char str_ls_tmp[];
+
+#ifndef REBREW_SERVER
+struct LS_SAVED_SCENE_REF;
+extern char gm_InWorldHud;
+extern char ls_CurrentSaveTitle[];
+int ls_LoadAvatarStates(void* file);
+extern char ls_NetworkSavePath[];
+extern struct LS_SAVED_SCENE_REF ls_SavedSceneRefs[0x8000];
+#endif
+
 #endif /* LOADSAVE_H */

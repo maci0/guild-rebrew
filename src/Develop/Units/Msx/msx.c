@@ -3,8 +3,6 @@
 #include <string.h>
 #include "msx.h"
 
-extern int msx_LastReportedDelayPeak;
-extern char msx_TrackLogBuffer[];
 int msx_GetTimerHighestDelay(void);
 
 /* ADDRESS: GOLDDE 0x0041cc20 */

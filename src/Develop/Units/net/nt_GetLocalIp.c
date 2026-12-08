@@ -3,7 +3,6 @@
 #include <winsock2.h>
 #include <string.h>
 
-extern char nt_LocalIpString[];
 
 /* ADDRESS: GOLDTL 0x00420d20 */
 char *nt_GetLocalIp(void)
