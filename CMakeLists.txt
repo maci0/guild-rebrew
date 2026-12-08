@@ -101,17 +101,24 @@ option(ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
 if (ENABLE_CLANG_TIDY)
   find_program(CLANG_TIDY_BIN NAMES "clang-tidy")
   if(NOT CLANG_TIDY_BIN)
-    message(FATAL_ERROR "ENABLE_CLANG_TIDY=ON but clang-tidy not found; install clang-tidy 18+ (apt-get install clang-tidy) or configure with ENABLE_CLANG_TIDY=OFF")
+    message(FATAL_ERROR
+      "ENABLE_CLANG_TIDY=ON but clang-tidy not found; install clang-tidy 18+ "
+      "(apt-get install clang-tidy) or configure with ENABLE_CLANG_TIDY=OFF")
   endif()
   execute_process(COMMAND "${CLANG_TIDY_BIN}" --version
     OUTPUT_VARIABLE _rebrew_tidy_version_output
     ERROR_VARIABLE _rebrew_tidy_version_output
     RESULT_VARIABLE _rebrew_tidy_version_rc)
-  if(NOT _rebrew_tidy_version_rc EQUAL 0 OR NOT _rebrew_tidy_version_output MATCHES "version ([0-9]+)")
-    message(FATAL_ERROR "clang-tidy version probe failed (${CLANG_TIDY_BIN}); install clang-tidy 18+ or configure with ENABLE_CLANG_TIDY=OFF")
+  if(NOT _rebrew_tidy_version_rc EQUAL 0
+     OR NOT _rebrew_tidy_version_output MATCHES "version ([0-9]+)")
+    message(FATAL_ERROR
+      "clang-tidy version probe failed (${CLANG_TIDY_BIN}); install clang-tidy "
+      "18+ or configure with ENABLE_CLANG_TIDY=OFF")
   endif()
   if(CMAKE_MATCH_1 LESS 18)
-    message(FATAL_ERROR "clang-tidy ${CMAKE_MATCH_1} < 18: .clang-tidy checks probed under 18; upgrade clang-tidy or configure with ENABLE_CLANG_TIDY=OFF")
+    message(FATAL_ERROR
+      "clang-tidy ${CMAKE_MATCH_1} < 18: .clang-tidy checks probed under 18; "
+      "upgrade clang-tidy or configure with ENABLE_CLANG_TIDY=OFF")
   endif()
   set(CMAKE_C_CLANG_TIDY "${CLANG_TIDY_BIN}")
 endif()

@@ -12,21 +12,31 @@ ifneq ($(filter-out 0 1 2 3 4 5 6 7 8 9,$(shell printf '%s' '$(SOURCE_DATE_EPOCH
 $(error SOURCE_DATE_EPOCH must be a non-negative integer, got '$(SOURCE_DATE_EPOCH)')
 endif
 
-.PHONY: help setup test test-file lint fmt-check fmt-c-check hooks check
+.PHONY: help setup setup-python test test-file lint fmt-check fmt-c-check hooks check
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
-setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks
+setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires docker+unshare (native builds)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup'" >&2; exit 1; }
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }
 	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }; done
-	@command -v docker >/dev/null 2>&1 || { echo "docker not found: sudo apt-get install docker.io, then re-run 'make setup' (native builds need it)" >&2; exit 1; }
-	@docker info >/dev/null 2>&1 || { echo "docker daemon not reachable: start docker or add your user to the docker group, then re-run 'make setup'" >&2; exit 1; }
-	@command -v unshare >/dev/null 2>&1 || { echo "unshare not found: sudo apt-get install util-linux, then re-run 'make setup' (unshare compiler backend)" >&2; exit 1; }
-	@unshare --user --map-root-user true >/dev/null 2>&1 || { echo "unshare backend unavailable: 'unshare --user --map-root-user true' failed; see docs/build.md#prerequisites, then re-run 'make setup'" >&2; exit 1; }
+	@command -v docker >/dev/null 2>&1 || { echo "docker not found: sudo apt-get install docker.io, then re-run 'make setup' (native builds need it; for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
+	@docker info >/dev/null 2>&1 || { echo "docker daemon not reachable: start docker or add your user to the docker group, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
+	@command -v unshare >/dev/null 2>&1 || { echo "unshare not found: sudo apt-get install util-linux, then re-run 'make setup' (unshare compiler backend; for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
+	@unshare --user --map-root-user true >/dev/null 2>&1 || { echo "unshare backend unavailable: 'unshare --user --map-root-user true' failed; see docs/build.md#prerequisites, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
 	@$(UV) tool run --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version >/dev/null 2>&1 || { echo "cmake-lint cache warm-up failed (needs network once): re-run 'make setup' online; the hook runs uvx --offline and fails cold" >&2; exit 1; }
+	pre-commit install
+	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
+
+setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache + hooks, no docker/unshare probes (native builds still need them)
+	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup-python'" >&2; exit 1; }
+	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup-python'" >&2; exit 1; }
+	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup-python'" >&2; exit 1; }; done
+	$(UV) sync --frozen --extra dev
+	$(UV) run --frozen rebrew --version
+	@$(UV) tool run --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version >/dev/null 2>&1 || { echo "cmake-lint cache warm-up failed (needs network once): re-run 'make setup-python' online; the hook runs uvx --offline and fails cold" >&2; exit 1; }
 	pre-commit install
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
@@ -61,7 +71,7 @@ fmt-c-check: ## Check C/C++ formatting on files changed vs HEAD (same clang-form
 	printf 'fmt-c-check:'; tr '\0' ' ' < "$$tmp" | sed 's/^/ /'; echo; \
 	xargs -0 -r clang-format --style=file --dry-run --Werror < "$$tmp"
 
-check: lint test ## Local verification CI-equivalent: make lint + make test (no native gate; scripts/gate.sh needs original/ + toolchain images)
+check: lint test ## Local verification: make lint + make test (no native gate; scripts/gate.sh needs original/ + toolchain images). Staged-only hooks clang-format/clang-tidy/no-library-code are NOT in make check: run `make fmt-c-check` for changed C files and rely on the commit hooks for the other two (no whole-tree equivalent exists)
 
 hooks: ## Install pre-commit + pre-push hooks
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; }

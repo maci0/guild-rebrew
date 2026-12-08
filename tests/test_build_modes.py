@@ -611,6 +611,26 @@ def test_make_check_stops_on_lint_failure() -> None:
     assert "$(MAKE) test" not in makefile
 
 
+def test_setup_python_skips_native_probes() -> None:
+    # Python-only loops must not fail on missing docker/unshare: setup-python
+    # syncs+installs hooks like setup, setup keeps the native probes before
+    # the sync, and both docs name the Python-only path. make check must not
+    # claim the staged-only hooks it never runs.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
+    assert "sync --frozen --extra dev" in python_target
+    # Recipe lines only: the target's ## doc names what it skips.
+    recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
+    assert "docker" not in recipe
+    assert "unshare --user" not in recipe
+    assert makefile.index("docker info") < makefile.index("sync --frozen --extra dev")
+    assert "NOT in make check" in makefile
+    build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
+    assert "make setup-python" in build
+    contrib = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "make setup-python" in contrib
+
+
 def test_documented_setup_is_single_dev_sync() -> None:
     # docs/build.md must not send a fresh clone through a dev-less sync first.
     build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
