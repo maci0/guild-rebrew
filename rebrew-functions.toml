@@ -307697,13 +307697,12 @@ changed_at = "2026-12-05T05:15:48.329161+00:00"
 updated_by = "verify"
 ["SERVER.0x100011f0"]
 size = 309
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-05T05:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:52:25+00:00"
 file = "references/zlib/crc32.c"
 symbol = "_crc32"
 kind = "LIBRARY"
-name = "vfs_Crc32Update"
+name = "crc32"
 
 ["SERVER.0x100011f0".verification]
 source_hash = "e46cbc4d1e688ed1d19ab8ccd082c4ef391b1e8fbe420a407121405e774a8611"
@@ -308611,6 +308610,45 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-05T05:15:48.342608+00:00"
 updated_by = "verify"
+
+[["SERVER.0x100011f0".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/crc32.c provides _crc32."
+changed_at = "2026-12-08T00:52:25.305762+00:00"
+counterpart_va = 0
+
+["SERVER.0x100011f0".binding_history.previous]
+size = 309
+status = "EXACT"
+file = "references/zlib/crc32.c"
+symbol = "_crc32"
+kind = "LIBRARY"
+name = "vfs_Crc32Update"
+
+["SERVER.0x100011f0".binding_history.previous.verification]
+source_hash = "e46cbc4d1e688ed1d19ab8ccd082c4ef391b1e8fbe420a407121405e774a8611"
+reference_hash = "cda3ea6b6cb220c6078e89cc16980ed51a3b04cf492677e8633d87c21e68e9e5"
+reference_size = "309"
+headers_hash = "74e2843fbd2b61570fcadc8befaa8c01681aaaa2c1295461a1a832fd9fa68f2d"
+compiler_hash = "f9c1d80c67d63ee889fa7e7966e72245f63a388f7679f878e9eb56e55cda8daa"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVER"
+va = "0x100011f0"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "032e50ceec868bda0ad670f4233828bf65124ae4f2d9fe9f8b056cfbd6ea698f"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-07T16:01:27+00:00"
+
+["SERVER.0x100011f0".binding_history.replacement]
+file = "references/zlib/crc32.c"
+symbol = "_crc32"
+kind = "LIBRARY"
+name = "crc32"
 ["SERVER.0x10001330"]
 size = 505
 status = "EXACT"
@@ -359315,13 +359353,12 @@ measured_at = "2026-12-07T16:01:36+00:00"
 
 ["SERVER.0x100083c0"]
 size = 1083
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-05T05:15:49+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:54:23+00:00"
 file = "references/zlib/trees.c"
 symbol = "_compress_block"
 kind = "LIBRARY"
-name = "vfs_CompressBlock"
+name = "compress_block"
 
 ["SERVER.0x100083c0".verification]
 source_hash = "9ba430e73ea7547052b6d86ad76810840542bded23e3229646e13a66827e6ed4"
@@ -360229,6 +360266,45 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-05T05:15:49.181668+00:00"
 updated_by = "verify"
+
+[["SERVER.0x100083c0".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/trees.c provides _compress_block."
+changed_at = "2026-12-08T00:54:23.902921+00:00"
+counterpart_va = 0
+
+["SERVER.0x100083c0".binding_history.previous]
+size = 1083
+status = "EXACT"
+file = "references/zlib/trees.c"
+symbol = "_compress_block"
+kind = "LIBRARY"
+name = "vfs_CompressBlock"
+
+["SERVER.0x100083c0".binding_history.previous.verification]
+source_hash = "9ba430e73ea7547052b6d86ad76810840542bded23e3229646e13a66827e6ed4"
+reference_hash = "8460e290bbb74135d765471a62657d76dd9b54d0f1dabd6ff4f84a49b67496a8"
+reference_size = "1083"
+headers_hash = "6ad91c8c1bcb4382a7306419a2bb720da997899636c78c131b9c25bbd51cbd5a"
+compiler_hash = "f9c1d80c67d63ee889fa7e7966e72245f63a388f7679f878e9eb56e55cda8daa"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVER"
+va = "0x100083c0"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "83e169b7714f9aed080abca72bbd8841fe2a479e3f871fc1eccb30aa7bd9da3b"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-07T16:01:27+00:00"
+
+["SERVER.0x100083c0".binding_history.replacement]
+file = "references/zlib/trees.c"
+symbol = "_compress_block"
+kind = "LIBRARY"
+name = "compress_block"
 ["SERVER.0x10008800"]
 size = 116
 status = "EXACT"
@@ -368223,13 +368299,12 @@ changed_at = "2026-12-05T05:15:49.343807+00:00"
 updated_by = "verify"
 ["SERVER.0x10009300"]
 size = 12
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-05T05:15:49+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:55:36+00:00"
 file = "references/zlib/zutil.c"
 symbol = "_zcfree"
-name = "free_wrap"
 kind = "LIBRARY"
+name = "zcfree"
 
 ["SERVER.0x10009300".verification]
 source_hash = "4652944652f29fd0d0d94602ad4fdef9cc67a44dd30773fd14a92827e15c4625"
@@ -369125,6 +369200,45 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-05T05:15:49.359133+00:00"
 updated_by = "verify"
+
+[["SERVER.0x10009300".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/zutil.c provides _zcfree."
+changed_at = "2026-12-08T00:55:36.505675+00:00"
+counterpart_va = 0
+
+["SERVER.0x10009300".binding_history.previous]
+size = 12
+status = "EXACT"
+file = "references/zlib/zutil.c"
+symbol = "_zcfree"
+name = "free_wrap"
+kind = "LIBRARY"
+
+["SERVER.0x10009300".binding_history.previous.verification]
+source_hash = "4652944652f29fd0d0d94602ad4fdef9cc67a44dd30773fd14a92827e15c4625"
+reference_hash = "79339f77cc86fbcd11d2562f611c6365f5604d1d78a9fa4b3216e0be28032c70"
+reference_size = "12"
+headers_hash = "8983f5d1021f86e5f406646ae4aeb36d35158d84018fcaaec4728da3b84a58ef"
+compiler_hash = "f9c1d80c67d63ee889fa7e7966e72245f63a388f7679f878e9eb56e55cda8daa"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVER"
+va = "0x10009300"
+context_hash = ""
+defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "668c921665bb9eff834c73ea5e968662dfcf29a9c5d6f4f0faf9fb43d86d0f26"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-07T16:01:28+00:00"
+
+["SERVER.0x10009300".binding_history.replacement]
+file = "references/zlib/zutil.c"
+symbol = "_zcfree"
+kind = "LIBRARY"
+name = "zcfree"
 ["SERVER.0x10009310"]
 size = 8
 status = "EXACT"
@@ -896172,14 +896286,12 @@ changed_at = "2026-10-29T11:21:26.198922+00:00"
 updated_by = "verify"
 ["GOLDTL.0x0045de70"]
 updated_by = "rehome"
-updated_at = "2026-10-27T08:37:42+00:00"
+updated_at = "2026-12-08T00:50:30+00:00"
+size = 47
 file = "references/zlib/deflate.c"
-name = "fcn_0045de70"
 symbol = "_putShortMSB"
 kind = "LIBRARY"
-size = 47
-status = "EXACT"
-similarity = 100.0
+name = "putShortMSB"
 
 [["GOLDTL.0x0045de70".binding_history]]
 action = "rebind"
@@ -896199,6 +896311,49 @@ name = "fcn_0045de70"
 symbol = "_fcn_0045de70"
 kind = "LIBRARY"
 
+
+[["GOLDTL.0x0045de70".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/deflate.c provides _putShortMSB."
+changed_at = "2026-12-08T00:50:30.862784+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045de70".binding_history.previous]
+file = "references/zlib/deflate.c"
+name = "fcn_0045de70"
+symbol = "_putShortMSB"
+kind = "LIBRARY"
+size = 47
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x0045de70".binding_history.previous.verification]
+source_hash = "310c8a3d6207120148727d102501e53f9547617be743b0cb0af711501771a180"
+reference_hash = "fbd9b6b8a33ad3fb54cc0971c873ad2320dcea0b70a57e326da4b577165d5689"
+reference_size = "47"
+headers_hash = "4947ab99766bbcc3e7e68fb96e557c52f497af499bbeba0815128ff39bbf24ee"
+compiler_hash = "34eb1de5a9c48b455c6fb67e93f733c188f7a945c99cf3a90c8b6ec856490dac"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45de70"
+context_hash = ""
+defines = "(none)"
+input_hash = "bff9991372a0e6d98dd3b34ffa3c44be1a18060ca8512ba85970e9f682d1254e"
+aligned_pairs = 20
+target_instructions = 20
+candidate_instructions = 20
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-07T17:08:57+00:00"
+
+["GOLDTL.0x0045de70".binding_history.replacement]
+file = "references/zlib/deflate.c"
+symbol = "_putShortMSB"
+kind = "LIBRARY"
+name = "putShortMSB"
 ["GOLDTL.0x0045de70".verification]
 source_hash = "310c8a3d6207120148727d102501e53f9547617be743b0cb0af711501771a180"
 reference_hash = "fbd9b6b8a33ad3fb54cc0971c873ad2320dcea0b70a57e326da4b577165d5689"
@@ -896642,14 +896797,12 @@ status = "RELOC"
 measured_at = "2026-12-07T04:45:18+00:00"
 ["GOLDTL.0x00461190"]
 updated_by = "rehome"
-updated_at = "2026-10-27T08:37:42+00:00"
+updated_at = "2026-12-08T00:51:11+00:00"
+size = 20
 file = "references/zlib/infcodes.c"
-name = "fcn_00461190"
 symbol = "_inflate_codes_free"
 kind = "LIBRARY"
-size = 20
-status = "EXACT"
-similarity = 100.0
+name = "inflate_codes_free"
 
 [["GOLDTL.0x00461190".binding_history]]
 action = "rebind"
@@ -896669,6 +896822,49 @@ name = "fcn_00461190"
 symbol = "_fcn_00461190"
 kind = "LIBRARY"
 
+
+[["GOLDTL.0x00461190".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/infcodes.c provides _inflate_codes_free."
+changed_at = "2026-12-08T00:51:11.487229+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00461190".binding_history.previous]
+file = "references/zlib/infcodes.c"
+name = "fcn_00461190"
+symbol = "_inflate_codes_free"
+kind = "LIBRARY"
+size = 20
+status = "EXACT"
+similarity = 100.0
+
+["GOLDTL.0x00461190".binding_history.previous.verification]
+source_hash = "77d7f9a0ca839931e3d1d2a16648233f4ea048292c183607d18ad90b9080ff33"
+reference_hash = "a3b1b3d16c18e9c8c6616a11151c7dba8d1dc41e4c2f57b42b791483ac5ae803"
+reference_size = "20"
+headers_hash = "6e68543b52c34817176cf296cc400098d9e45e080e90b0faa7c86bf42fbdc842"
+compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x461190"
+context_hash = ""
+defines = "(none)"
+input_hash = "860676b9df7c0fca7bdb3ed6ad675b7d76fa434a3ecd97762b6a4c3f0dc11caa"
+aligned_pairs = 8
+target_instructions = 8
+candidate_instructions = 8
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-12-07T04:45:18+00:00"
+
+["GOLDTL.0x00461190".binding_history.replacement]
+file = "references/zlib/infcodes.c"
+symbol = "_inflate_codes_free"
+kind = "LIBRARY"
+name = "inflate_codes_free"
 ["GOLDTL.0x00461190".verification]
 source_hash = "77d7f9a0ca839931e3d1d2a16648233f4ea048292c183607d18ad90b9080ff33"
 reference_hash = "a3b1b3d16c18e9c8c6616a11151c7dba8d1dc41e4c2f57b42b791483ac5ae803"
@@ -928808,15 +929004,13 @@ status = "RELOC"
 writer = "test"
 measured_at = "2026-12-01T06:02:12+00:00"
 ["GOLDDE.0x00452b40"]
-file = "references/zlib/deflate.c"
-name = "fcn_0045de70"
-kind = "LIBRARY"
-symbol = "_putShortMSB"
 size = 47
-status = "EXACT"
-similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:51:27+00:00"
+file = "references/zlib/deflate.c"
+symbol = "_putShortMSB"
+kind = "LIBRARY"
+name = "putShortMSB"
 
 ["GOLDDE.0x00452b40".verification]
 source_hash = "c1a8719d66e91fe80334a7344f7d7b7fc714ae008024446aa69a83dddfca0c9e"
@@ -928839,6 +929033,49 @@ similarity = 100.0
 status = "EXACT"
 writer = "test"
 measured_at = "2026-12-01T06:02:12+00:00"
+
+[["GOLDDE.0x00452b40".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/deflate.c provides _putShortMSB."
+changed_at = "2026-12-08T00:51:27.397087+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00452b40".binding_history.previous]
+file = "references/zlib/deflate.c"
+name = "fcn_0045de70"
+kind = "LIBRARY"
+symbol = "_putShortMSB"
+size = 47
+status = "EXACT"
+similarity = 100.0
+
+["GOLDDE.0x00452b40".binding_history.previous.verification]
+source_hash = "c1a8719d66e91fe80334a7344f7d7b7fc714ae008024446aa69a83dddfca0c9e"
+reference_hash = "fbd9b6b8a33ad3fb54cc0971c873ad2320dcea0b70a57e326da4b577165d5689"
+reference_size = "47"
+headers_hash = "4947ab99766bbcc3e7e68fb96e557c52f497af499bbeba0815128ff39bbf24ee"
+compiler_hash = "e52d3e9d079fa16ec8c4416973b428be6b1d26f2f439a3dd4b70b7e76d4905d4"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x452b40"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "b5ae687e287bdff02deb66f069494f61eee46b0c679724e453bbfe6006b128d6"
+aligned_pairs = 20
+target_instructions = 20
+candidate_instructions = 20
+hunks = 0
+similarity = 100.0
+status = "EXACT"
+writer = "test"
+measured_at = "2026-12-01T06:02:12+00:00"
+
+["GOLDDE.0x00452b40".binding_history.replacement]
+file = "references/zlib/deflate.c"
+symbol = "_putShortMSB"
+kind = "LIBRARY"
+name = "putShortMSB"
 ["GOLDDE.0x00452bf0"]
 file = "references/zlib/deflate.c"
 name = "deflateEnd"
@@ -929576,15 +929813,13 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-11-28T15:52:55+00:00"
 ["GOLDDE.0x00455920"]
-file = "references/zlib/infcodes.c"
-name = "fcn_00461190"
-kind = "LIBRARY"
-symbol = "_inflate_codes_free"
 size = 20
-status = "EXACT"
-similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:51:53+00:00"
+file = "references/zlib/infcodes.c"
+symbol = "_inflate_codes_free"
+kind = "LIBRARY"
+name = "inflate_codes_free"
 
 ["GOLDDE.0x00455920".verification]
 source_hash = "77d7f9a0ca839931e3d1d2a16648233f4ea048292c183607d18ad90b9080ff33"
@@ -929607,6 +929842,49 @@ similarity = 100.0
 writer = "verify"
 status = "EXACT"
 measured_at = "2026-11-28T15:52:55+00:00"
+
+[["GOLDDE.0x00455920".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/infcodes.c provides _inflate_codes_free."
+changed_at = "2026-12-08T00:51:53.558988+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00455920".binding_history.previous]
+file = "references/zlib/infcodes.c"
+name = "fcn_00461190"
+kind = "LIBRARY"
+symbol = "_inflate_codes_free"
+size = 20
+status = "EXACT"
+similarity = 100.0
+
+["GOLDDE.0x00455920".binding_history.previous.verification]
+source_hash = "77d7f9a0ca839931e3d1d2a16648233f4ea048292c183607d18ad90b9080ff33"
+reference_hash = "a3b1b3d16c18e9c8c6616a11151c7dba8d1dc41e4c2f57b42b791483ac5ae803"
+reference_size = "20"
+headers_hash = "6e68543b52c34817176cf296cc400098d9e45e080e90b0faa7c86bf42fbdc842"
+compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x455920"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "f470698faf1389393a15c1a031a58b0cb700173006e6705453fceb35b3a7d396"
+aligned_pairs = 8
+target_instructions = 8
+candidate_instructions = 8
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-28T15:52:55+00:00"
+
+["GOLDDE.0x00455920".binding_history.replacement]
+file = "references/zlib/infcodes.c"
+symbol = "_inflate_codes_free"
+kind = "LIBRARY"
+name = "inflate_codes_free"
 ["GOLDDE.0x00455220"]
 file = "references/zlib/infcodes.c"
 name = "inflate_codes"
@@ -1074611,14 +1074889,13 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-07T12:23:27+00:00"
 ["SERVERDE.0x100011d0"]
-file = "references/zlib/crc32.c"
-name = "vfs_Crc32Update"
-kind = "LIBRARY"
-symbol = "_crc32"
 size = 309
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-05T03:42:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:53:42+00:00"
+file = "references/zlib/crc32.c"
+symbol = "_crc32"
+kind = "LIBRARY"
+name = "crc32"
 
 ["SERVERDE.0x100011d0".verification]
 source_hash = "e46cbc4d1e688ed1d19ab8ccd082c4ef391b1e8fbe420a407121405e774a8611"
@@ -1074644,6 +1074921,45 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-05T03:42:39.972888+00:00"
 updated_by = "verify"
+
+[["SERVERDE.0x100011d0".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/crc32.c provides _crc32."
+changed_at = "2026-12-08T00:53:42.164267+00:00"
+counterpart_va = 0
+
+["SERVERDE.0x100011d0".binding_history.previous]
+file = "references/zlib/crc32.c"
+name = "vfs_Crc32Update"
+kind = "LIBRARY"
+symbol = "_crc32"
+size = 309
+status = "EXACT"
+
+["SERVERDE.0x100011d0".binding_history.previous.verification]
+source_hash = "e46cbc4d1e688ed1d19ab8ccd082c4ef391b1e8fbe420a407121405e774a8611"
+reference_hash = "fd7f71561708d79c865b0f22c8d2883ade5c113ec4d8669d5df9bba841eabad3"
+reference_size = "309"
+headers_hash = "f353c4ead01c6375b1786a6044dd6637c78034810e50646c49785b7c69722920"
+compiler_hash = "34feeb2d259350bfa58e10ef79d3c40630fedd4117a254e54f2697c221446318"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x100011d0"
+context_hash = ""
+defines = "REBREW_SERVER\u0000REBREW_SERVERDE"
+linked_image = "build-serverde/server.dll"
+linked_image_hash = "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06"
+input_hash = "be8e1f50a6599934ebdafe1b00c9ea911eaa27dd99e30e1821c7b268e9f71edd"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-07T12:23:25+00:00"
+
+["SERVERDE.0x100011d0".binding_history.replacement]
+file = "references/zlib/crc32.c"
+symbol = "_crc32"
+kind = "LIBRARY"
+name = "crc32"
 ["SERVERDE.0x10001510"]
 file = "references/zlib/deflate.c"
 name = "deflateReset"
@@ -1093153,14 +1093469,13 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-07T12:23:27+00:00"
 ["SERVERDE.0x10007d20"]
-file = "references/zlib/trees.c"
-name = "vfs_CompressBlock"
-kind = "LIBRARY"
-symbol = "_compress_block"
 size = 1037
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-05T03:42:40+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:54:57+00:00"
+file = "references/zlib/trees.c"
+symbol = "_compress_block"
+kind = "LIBRARY"
+name = "compress_block"
 
 ["SERVERDE.0x10007d20".verification]
 source_hash = "9ba430e73ea7547052b6d86ad76810840542bded23e3229646e13a66827e6ed4"
@@ -1093186,6 +1093501,45 @@ old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-05T03:42:40.062850+00:00"
 updated_by = "verify"
+
+[["SERVERDE.0x10007d20".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib/trees.c provides _compress_block."
+changed_at = "2026-12-08T00:54:57.469072+00:00"
+counterpart_va = 0
+
+["SERVERDE.0x10007d20".binding_history.previous]
+file = "references/zlib/trees.c"
+name = "vfs_CompressBlock"
+kind = "LIBRARY"
+symbol = "_compress_block"
+size = 1037
+status = "EXACT"
+
+["SERVERDE.0x10007d20".binding_history.previous.verification]
+source_hash = "9ba430e73ea7547052b6d86ad76810840542bded23e3229646e13a66827e6ed4"
+reference_hash = "9a9e5532694e9792fcff3610953b6df30a83b374e494fc551233d30a72dd0ef7"
+reference_size = "1037"
+headers_hash = "13b01f6c14cd9141be09bf92bd372473f90ecc74b0b6954096d9bf72fc54d0ea"
+compiler_hash = "34feeb2d259350bfa58e10ef79d3c40630fedd4117a254e54f2697c221446318"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "SERVERDE"
+va = "0x10007d20"
+context_hash = ""
+defines = "REBREW_SERVER\u0000REBREW_SERVERDE"
+linked_image = "build-serverde/server.dll"
+linked_image_hash = "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06"
+input_hash = "4b3012971399257f7afe8758369bdfdb4462cffa123a14d94d689e93275632ce"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-07T12:23:25+00:00"
+
+["SERVERDE.0x10007d20".binding_history.replacement]
+file = "references/zlib/trees.c"
+symbol = "_compress_block"
+kind = "LIBRARY"
+name = "compress_block"
 ["SERVERDE.0x10008130"]
 file = "references/zlib/trees.c"
 name = "set_data_type"
