@@ -17,9 +17,6 @@ int ai_RunDummyVergnuegen(void);
 int ai_StartBildung(void);
 int ai_RunBildung(void);
 int ai_StartBildungBeruf(void);
-struct Actor;
-int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, struct Actor* actor,
-	int busy, char* firstResult, int* secondResult);
 int ai_StartBestechung(void);
 int ai_RunBestechung(void);
 int ai_StartAmtsbewerbung(void);
@@ -97,7 +94,6 @@ int ai_RunZunftAufruhr(int a, char* e);
 int ai_StartZunftLevel3(int a1, char* e, int a3, char* out);
 int ai_StartUpgradeZunft(void);
 int ai_RunUpgradeZunft(void);
-int ai_StartBerufsausbildung(void);
 int ai_StartStudium(void);
 int ai_RunStudium(void);
 

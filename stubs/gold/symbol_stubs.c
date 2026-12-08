@@ -65,7 +65,6 @@ int ai_RunEhrerbietung = 0;
 int ai_RunRepairBuilding = 0;
 int ai_RunUseSeance = 0;
 int ai_RunVerfluchen = 0;
-int ai_ScoreBestechung = 0;
 int ai_ScoreBuergermeister = 0;
 int ai_ScoreDrohen = 0;
 int ai_ScoreErpressen = 0;
@@ -3710,11 +3709,6 @@ int __cdecl ai_StartBeatUp(void)
 }
 
 int __cdecl ai_StartBeleidigen(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBerufsausbildung(void)
 {
 	return 0;
 }

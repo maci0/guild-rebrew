@@ -21,6 +21,7 @@ typedef struct AM_METHOD {
 } AM_METHOD;
 
 struct GM_LAW_ENTRY;
+struct Actor;
 
 int am_RegisterMethod(AM_METHOD* method, char* read_profile);
 int ai_ComputeActionScore(float* firstScore, float* secondScore, int method,
@@ -30,4 +31,7 @@ int ai_ComputeBaseActionScore(float* firstScore, float* secondScore, int method,
 int ai_CalculateMatchingMethodEffects(float* firstScore, float* secondScore, int method,
  void* actor, int unused, void* firstResult, void* secondResult);
 int am_StartDummySicherheit(int actorKind, int unused, int busy);
+int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, struct Actor* actor,
+ int busy, char* firstResult, int* secondResult);
+int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char* out2);
 #endif
