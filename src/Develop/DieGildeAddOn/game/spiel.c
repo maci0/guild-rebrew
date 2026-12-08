@@ -43,10 +43,6 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 
 int compute_size(char*, int);
-#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-char* gm_AllocObjekt(int parent_id, int type, int param3);
-char* gm_AllocRaum(char* geb, int obj_id);
-#endif
 int gm_CheckEntityType(unsigned char* entity_ptr);
 int gm_FreeObjectListRecursive(LinkedNode** head);
 /* Keep the original declaration position in the shared implementation. */
@@ -124,21 +120,13 @@ void gm_AssignBuildingOwner(char*, int, int);
 int gm_CheckStatLevel(int, int);
 int gm_GetOppositeStatIndex(int);
 int gm_AddObjekt(int, int, int);
-#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-int gm_MapEntityStatRange(int);
-#endif
 void gm_KillSpieler(int, int);
 
 int gm_EntityClassCheck(int);
 int gm_IsInRange(int);
 double gm_RandomFloat01(void);
-#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-float gm_RandomQuadratic(void);
-char* ahm_InitRandomEntity(void);
-#endif
 char gm_RandomStatModifier(char);
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-int gm_MapEntityStatRange(int);
 int gm_LookupEntityRecordById(int);
 #endif
 void ahm_ResetEntityState(char*);
