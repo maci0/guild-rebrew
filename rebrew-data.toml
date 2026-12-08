@@ -26673,12 +26673,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0100dc04"]
 type = "int"
-name = "ai_LastTurnTimestamp"
+name = "g_100dc04"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c"
 note = "Type conflict resolved from source usage evidence: address taken &g_100dc04 for sim_SetSyncParams; =0 scalar."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-08T06:15:59+00:00"
 size = 4
 
 ["GOLDTL.0x0100dc04".verification]
@@ -107920,3 +107920,19 @@ size = 16
 section = ".rdata"
 updated_by = "data"
 updated_at = "2026-12-07T23:55:04+00:00"
+
+["GOLDTL.0x00fb5744"]
+type = "int"
+name = "ai_LastTurnTimestamp"
+size = 4
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-08T06:13:35+00:00"
+
+["GOLDDE.0x00f5d304"]
+type = "int"
+name = "ai_LastTurnTimestamp"
+size = 4
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-08T06:18:49+00:00"
