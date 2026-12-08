@@ -4,7 +4,7 @@ extern int g_6a23bc;
 extern char g_6a23c0;
 extern char str_ls_tmp[];
 extern char gm_TownTable[];
-extern char gm_PlayerCount;
+extern unsigned char gm_PlayerCount;
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
@@ -102,34 +102,43 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	}
 	if (gm_LocalPlayerSlot != 0xffff) {
 		n = gm_LocalPlayerSlot;
-		p = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n];
-		if (vfs_fwrite(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_02c[4], 0x10, 1, outputStream) <= 0) {
+		p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[n];
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_02c[4], 0x10, 1, outputStream) <=
+			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_02c[0x14], 0x10, 1, outputStream) <= 0) {
+		if (vfs_fwrite(
+				&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_02c[0x14],
+				0x10,
+				1,
+				outputStream
+			) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_00c, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_00c, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_052[2], 4, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_052[2], 4, 1, outputStream) <=
+			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_164, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_164, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_165[1], 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_165[1], 1, 1, outputStream) <=
+			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_00d, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_00d, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
 		tmp = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
 		if (vfs_fwrite(&tmp, 4, 1, outputStream) <= 0) {
 			goto fail;
 		}
-		s = &((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].gender;
-	} else {
+		s = &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].gender;
+	}
+	else {
 		/* Native prologue initializes all four default bytes. */
 		if (vfs_fwrite(hdr, 0x10, 1, outputStream) <= 0) {
 			return 0;
@@ -149,7 +158,7 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 		s = &b2;
 	}
 	if (vfs_fwrite(s, 1, 1, outputStream) <= 0) {
-fail:
+	fail:
 		return 0;
 	}
 	if (vfs_fwrite(&ls_SaveSlotIndex, 1, 1, outputStream) <= 0) {
@@ -158,13 +167,15 @@ fail:
 	v22 = -1;
 	if (d2_VisitedBuilding != 0) {
 		v22 = *(unsigned int*) (d2_VisitedBuilding + 1);
-	} else if (d2_InteriorBuilding != 0) {
+	}
+	else if (d2_InteriorBuilding != 0) {
 		v22 = *(unsigned int*) (d2_InteriorBuilding + 1);
 	}
 	vfs_fwrite(&v22, 4, 1, outputStream);
 	if (sv_SelectedBuilding != 0) {
 		v22 = *(unsigned int*) (sv_SelectedBuilding + 2);
-	} else {
+	}
+	else {
 		v22 = -1;
 	}
 	vfs_fwrite(&v22, 4, 1, outputStream);

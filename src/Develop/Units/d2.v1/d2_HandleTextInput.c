@@ -1,32 +1,33 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include <string.h>
+
 #include <stdlib.h>
+#include <string.h>
 typedef struct Combo {
 	char pad0[4];
-	int f4;			/* +0x04 */
-	int f8;			/* +0x08 */
+	int f4; /* +0x04 */
+	int f8; /* +0x08 */
 	char pad0c[0x18 - 0x0c];
-	int max_len;		/* +0x18 */
-	int min_len;		/* +0x1c */
-	int pos;		/* +0x20 */
-	int f24;		/* +0x24 */
-	unsigned char flags;	/* +0x28 */
+	int max_len;         /* +0x18 */
+	int min_len;         /* +0x1c */
+	int pos;             /* +0x20 */
+	int f24;             /* +0x24 */
+	unsigned char flags; /* +0x28 */
 	char pad29[0x2c - 0x29];
-	char text[0x100];	/* +0x2c */
-	int text_len;		/* +0x12c */
+	char text[0x100]; /* +0x2c */
+	int text_len;     /* +0x12c */
 	char pad130[0x134 - 0x130];
-	int sel;		/* +0x134 */
-	int text_px;		/* +0x138 */
+	int sel;     /* +0x134 */
+	int text_px; /* +0x138 */
 	char pad13c[0x15c - 0x13c];
-	int scroll;		/* +0x15c */
+	int scroll; /* +0x15c */
 } Combo;
 
 #ifdef REBREW_GOLD
 typedef struct ComboList {
 	char pad0[0x18];
-	int* items;		/* +0x18 */
-	short count;		/* +0x1c */
+	int* items;  /* +0x18 */
+	short count; /* +0x1c */
 } ComboList;
 #define D2_CTRL_VIEW D2_CONTROL_GOLD
 #define D2_CTRL_FLAG value_02c
@@ -34,16 +35,16 @@ typedef struct ComboList {
 #else
 typedef struct ComboList {
 	char pad0[0x28];
-	int* items;		/* +0x28 */
-	int count;		/* +0x2c */
+	int* items; /* +0x28 */
+	int count;  /* +0x2c */
 } ComboList;
 #define D2_CTRL_VIEW D2_CONTROL_TL
 #define D2_CTRL_FLAG value_03c
 #define D2_CTRL_HIDDEN value_048
 #endif
 
-extern unsigned char io_LastKeyScancode;
-extern unsigned char io_RightShiftKeyDown;
+extern char io_LastKeyScancode;
+extern char io_RightShiftKeyDown;
 extern unsigned char io_ShiftKeyDown;
 extern int tp_d2_SelectedControl;
 extern int d2_ActiveButtonLatch;
@@ -77,17 +78,16 @@ void d2_HandleTextInput(void)
 		return;
 	}
 	switch (io_LastKeyScancode) {
-	case 14:
-		{
-			int len;
+	case 14: {
+		int len;
 
-			len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
-			if (len > 0) {
-				((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
-			}
-			io_LastKeyScancode = 0;
-			goto common_tail;
+		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
+		if (len > 0) {
+			((char*) (*(Combo**) &tp_d2_SelectedControl))[len + 0x2b] = 0;
 		}
+		io_LastKeyScancode = 0;
+		goto common_tail;
+	}
 	case 28:
 		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = 0;
@@ -110,20 +110,23 @@ void d2_HandleTextInput(void)
 	case 68:
 	case 87:
 	case 88:
-common_tail:
+	common_tail:
 		if ((*(Combo**) &tp_d2_SelectedControl) == 0) {
 			return;
 		}
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
 			(*(Combo**) &tp_d2_SelectedControl)->text_len = atoi((*(Combo**) &tp_d2_SelectedControl)->text);
 		}
-		d2_EditCursorPosX = d2_MeasureTextWidth((*(Combo**) &tp_d2_SelectedControl)->text, (*(Combo**) &tp_d2_SelectedControl)->text_px) + (*(Combo**) &tp_d2_SelectedControl)->f4;
+		d2_EditCursorPosX = d2_MeasureTextWidth(
+								(*(Combo**) &tp_d2_SelectedControl)->text,
+								(*(Combo**) &tp_d2_SelectedControl)->text_px
+							) +
+							(*(Combo**) &tp_d2_SelectedControl)->f4;
 		if (d2_TextCaretElementId != -1) {
 			d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
 		}
 		return;
-	case 15:
-		{
+	case 15: {
 		ComboList* list;
 		int i;
 
@@ -134,23 +137,24 @@ common_tail:
 			}
 			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
 				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-				    ((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
-		} else {
+		}
+		else {
 			if (d2_ComboCycleIndex == 0) {
 				d2_ComboCycleIndex = list->count;
 			}
 			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
 				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-				    ((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
 		}
 		goto tail15;
-found15:
+	found15:
 		d2_ComboCycleIndex = i;
 		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
 		(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].data);
@@ -158,46 +162,61 @@ found15:
 		d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
 		d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
 		d2_ActiveControlIdleState = 0;
-tail15:
+	tail15:
 		if (d2_TextCaretElementId != -1) {
 			d2_DestroyElement(d2_TextCaretElementId);
 			d2_TextCaretElementId = -1;
 		}
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 1) {
-			d2_EditCursorPosX = d2_MeasureTextWidth((*(Combo**) &tp_d2_SelectedControl)->text, (*(Combo**) &tp_d2_SelectedControl)->text_px) + (*(Combo**) &tp_d2_SelectedControl)->f4;
+			d2_EditCursorPosX = d2_MeasureTextWidth(
+									(*(Combo**) &tp_d2_SelectedControl)->text,
+									(*(Combo**) &tp_d2_SelectedControl)->text_px
+								) +
+								(*(Combo**) &tp_d2_SelectedControl)->f4;
 			d2_EditCursorPosY = (*(Combo**) &tp_d2_SelectedControl)->f8;
 			if (d2_TextCaretElementId == -1) {
-				d2_TextCaretElementId = d2_CreateElement((short) d2_EditCursorPosX, (short) (d2_EditCursorPosY - 7), d2_ExtraSymbolsResourceId + 8);
-			} else {
+				d2_TextCaretElementId = d2_CreateElement(
+					(short) d2_EditCursorPosX,
+					(short) (d2_EditCursorPosY - 7),
+					d2_ExtraSymbolsResourceId + 8
+				);
+			}
+			else {
 				d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - 7, d2_TextCaretElementId);
 			}
 		}
 		io_LastKeyScancode = 0;
-		}
+	}
 		goto common_tail;
-	default:
-		{
+	default: {
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
-			if (io_LastKeyScancode >= 2 && io_LastKeyScancode <= 0xb && io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
+			if (io_LastKeyScancode >= 2 && io_LastKeyScancode <= 0xb && io_RightShiftKeyDown == 0 &&
+				io_ShiftKeyDown == 0) {
 				_itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
-			} else {
+			}
+			else {
 				goto common_tail;
 			}
 		}
 		len = strlen((*(Combo**) &tp_d2_SelectedControl)->text);
-		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & 1) ? (*(Combo**) &tp_d2_SelectedControl)->max_len : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->f24)) {
-			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 || d2_EditCursorPosX <= (*(Combo**) &tp_d2_SelectedControl)->f4 + (*(Combo**) &tp_d2_SelectedControl)->scroll) {
+		if (len < (((*(Combo**) &tp_d2_SelectedControl)->flags & 1)
+					   ? (*(Combo**) &tp_d2_SelectedControl)->max_len
+					   : (unsigned char) (*(Combo**) &tp_d2_SelectedControl)->f24)) {
+			if ((*(Combo**) &tp_d2_SelectedControl)->scroll == 0 ||
+				d2_EditCursorPosX <=
+					(*(Combo**) &tp_d2_SelectedControl)->f4 + (*(Combo**) &tp_d2_SelectedControl)->scroll) {
 				if (io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(0, 0, 0, io_LastKeyScancode);
-				} else {
+				}
+				else {
 					(*(Combo**) &tp_d2_SelectedControl)->text[len] = io_TranslateKeyCode(1, 0, 0, io_LastKeyScancode);
 				}
 				(*(Combo**) &tp_d2_SelectedControl)->text[len + 1] = 0;
 			}
 		}
 		io_LastKeyScancode = 0;
-		}
+	}
 		goto common_tail;
 	}
 }

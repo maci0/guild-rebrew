@@ -1,17 +1,16 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char g_85a0a2[];
 extern char gm_SlotTableKindView[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
-
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int gm_RichterKatholisch;
-extern int gm_RichterEvangelisch;
+extern char* gm_RichterKatholisch;
+extern char* gm_RichterEvangelisch;
 extern float flt_0_03;
 extern char gm_EntityIdField[];
 
@@ -126,8 +125,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		list[2] = *(int*) (gm_RichterEvangelisch + 4);
 		n = 3;
 		for (p = (char*) &gm_SlotTableKindView; n < 0x10 && (int) p < (int) &g_85a0a2; p += 0x21c) {
-			if (id != *(int*) (p + 2) &&
-			    (p[0] == 6 || p[0] == 7 || p[0] == 5)) {
+			if (id != *(int*) (p + 2) && (p[0] == 6 || p[0] == 7 || p[0] == 5)) {
 				list[n] = *(int*) (p + 2);
 				n++;
 			}

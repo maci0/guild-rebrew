@@ -1,9 +1,8 @@
 /* Twin of GOLDTL 0x52a0c0; GOLD has 0x2ec-byte entities (fields 0x10 lower), 0x3c4-byte slots and a 16-bit base value at 0xfb9072. */
 
 /* SIZE 0x3c4 */
-#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
+#include "Develop/Units/d2.v1/gold_window.h"
 
 /* SIZE 0x2ec */
 typedef struct {
@@ -41,7 +40,7 @@ typedef struct {
 extern int d2_PlayerBarFormId;
 extern int d2_InfoPanelFormId;
 extern char d2_PlayerBarEntityFilterMode;
-extern char main_ResolutionIndex;
+extern unsigned char main_ResolutionIndex;
 extern char str_Misc_PlayerBar_1[];
 extern char str_Misc_PlayerBar[];
 extern int d2_CurrentWindowId;
@@ -66,20 +65,21 @@ void d2_OpenPlayerBar(int unused, char arg)
 		d2_PlayerBarEntityFilterMode = arg;
 		if (main_ResolutionIndex == 0) {
 			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, str_Misc_PlayerBar);
-		} else {
+		}
+		else {
 			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, str_Misc_PlayerBar_1);
 		}
 		d2_SetForm(d2_PlayerBarFormId, 1);
 		owner = d2_CurrentWindowId;
 		d2_SetForm(d2_PlayerBarFormId, 2);
 		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 0);
-		((Ent*)d2_Controls)[id].f1d0 = 3;
+		((Ent*) d2_Controls)[id].f1d0 = 3;
 		d2_Windows[d2_CurrentWindowId].child[0] = id;
-		((Ent*)d2_Controls)[id].owner = owner;
+		((Ent*) d2_Controls)[id].owner = owner;
 		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 1);
-		((Ent*)d2_Controls)[id].f1d0 = 3;
+		((Ent*) d2_Controls)[id].f1d0 = 3;
 		d2_Windows[d2_CurrentWindowId].child[1] = id;
-		((Ent*)d2_Controls)[id].owner = owner;
+		((Ent*) d2_Controls)[id].owner = owner;
 		d2_Windows[owner].step = 0x4e;
 		if (d2_PlayerBarFormId != -1) {
 			if (d2_InfoPanelFormId != -1) {
@@ -97,8 +97,8 @@ void d2_OpenPlayerBar(int unused, char arg)
 			}
 			d2_SetForm(d2_PlayerBarFormId, 2);
 			id = d2_AddWindowImage(0x11, 4, 0x51d, d2_CurrentWindowId, -2);
-			((Ent*)d2_Controls)[id].f5c = 1;
-			((Ent*)d2_Controls)[id].f1d0 = 3;
+			((Ent*) d2_Controls)[id].f5c = 1;
+			((Ent*) d2_Controls)[id].f1d0 = 3;
 			for (i = 0; i < 768; i++) {
 				if (gm_EntitySlotTable[i].marked != 0 && gm_EntitySlotTable[i].group != 0) {
 					gm_EntitySlotTable[i].marked = 0;

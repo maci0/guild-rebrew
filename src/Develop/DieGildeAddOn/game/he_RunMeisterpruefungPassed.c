@@ -3,12 +3,13 @@
 extern char gm_CityDisplayNames[];
 extern char gm_EntitySlotTableEnd[];
 extern char gm_GameTime[];
-extern int he_ActivePromptActorId; extern char d2_UiActionModalActive;
+extern int he_ActivePromptActorId;
+extern char d2_UiActionModalActive;
 extern unsigned char** tp_d2_ActiveHudSlot;
-#include <stdio.h>
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_InWorldHud;
+
+#include <stdio.h>
+extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
@@ -50,12 +51,15 @@ void he_RunMeisterpruefungPassed(int action)
 	int v8;
 	int v9;
 
-	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) action)->house)
+	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) action)->house) {
 		return;
-	if (!gm_InWorldHud)
+	}
+	if (!gm_InWorldHud) {
 		return;
-	if (0 < gm_CompareGameTime((void*) (action + 0x44), (void*) &gm_GameTime))
+	}
+	if (0 < gm_CompareGameTime((void*) (action + 0x44), (void*) &gm_GameTime)) {
 		return;
+	}
 	if (!*(unsigned char*) (action + 0xb1)) {
 		v = gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
 		if (v) {
@@ -77,17 +81,30 @@ void he_RunMeisterpruefungPassed(int action)
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		z = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 1);
-		io_AppendText((char*) (0x15c3), gm_ActiveTownIndex * 0x2f4 + (int) &gm_CityDisplayNames, (int) &gm_GameTime,
-			*(unsigned char*) (action + 0xb1) + y, (int) ((float) ((z - 1) * 0.5) + (3 * x + 0x155a)), x + 0x158a);
+		io_AppendText(
+			(char*) (0x15c3),
+			gm_ActiveTownIndex * 0x2f4 + (int) &gm_CityDisplayNames,
+			(int) &gm_GameTime,
+			*(unsigned char*) (action + 0xb1) + y,
+			(int) ((float) ((z - 1) * 0.5) + (3 * x + 0x155a)),
+			x + 0x158a
+		);
 		cm_RequestSetEntityLevel(ent->entity_id.s32, *(unsigned char*) (action + 0xb1));
 		kind = ent->entity_state.c;
 		if (kind == 6 || kind == 7 || kind == 5) {
-			io_FormatTextBuffer(buf, 0x1c1f, ent->entity_index.u16,
-				*(unsigned char*) (action + 0xb0) + y, *(unsigned char*) (action + 0xb1) + y);
-			p = (char*) &gm_EntityIdField; do {
+			io_FormatTextBuffer(
+				buf,
+				0x1c1f,
+				ent->entity_index.u16,
+				*(unsigned char*) (action + 0xb0) + y,
+				*(unsigned char*) (action + 0xb1) + y
+			);
+			p = (char*) &gm_EntityIdField;
+			do {
 				kind = *(p - 2);
-				if ((kind == 6 || kind == 7) && *(int*) p != ent->entity_id.s32)
+				if ((kind == 6 || kind == 7) && *(int*) p != ent->entity_id.s32) {
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, 0);
+				}
 			} while (p += 0x21c, (int) p < (int) &gm_EntitySlotTableEnd);
 			ent->f_1c8.u32 &= 0x7fffffff;
 		}
@@ -100,26 +117,34 @@ void he_RunMeisterpruefungPassed(int action)
 		sprintf(name, "brk_%02i", x);
 		v7 = sb_FindBankByName("BERUF_BESTANDEN");
 		if (x > 12) {
-			if (!ent->gender.c)
+			if (!ent->gender.c) {
 				v = sb_FindBankByName("ADDON_BERUF_LISTE_MAENNLICH");
-			else
+			}
+			else {
 				v = sb_FindBankByName("ADDON_BERUF_LISTE_WEIBLICH");
+			}
 			v8 = sb_FindBankByName("ADDON_GEBAEUDE_LISTE");
 			v9 = sb_FindBankByName("ADDON_BERUFE_VEREINIGUNG_UNTERSCHRIFT");
-		} else {
-			if (!ent->gender.c)
+		}
+		else {
+			if (!ent->gender.c) {
 				v = sb_FindBankByName("BERUF_LISTE_MAENNLICH");
-			else
+			}
+			else {
 				v = sb_FindBankByName("BERUF_LISTE_WEIBLICH");
+			}
 			v8 = sb_FindBankByName("GEBAEUDE_LISTE");
 			v9 = sb_FindBankByName("BERUFE_VEREINIGUNG_UNTERSCHRIFT");
 		}
-		if (statIndex < 3)
+		if (statIndex < 3) {
 			d3snd_QueueSound(-7, 0, "FanfarePositivKurz", -1, 0);
-		else if (statIndex < 5)
+		}
+		else if (statIndex < 5) {
 			d3snd_QueueSound(-7, 0, "FanfarePositivMittel", -1, 0);
-		else
+		}
+		else {
 			d3snd_QueueSound(-7, 0, "FanfarePositivLang", -1, 0);
+		}
 		d3snd_QueueSound(-6, v7, "SELBST", 1, 0);
 		d3snd_QueueSound(-8, v, name, statIndex - 2, 0);
 		d3snd_QueueSound(-6, v7, "SELBST", 0, 0);
@@ -146,17 +171,22 @@ void he_RunMeisterpruefungPassed(int action)
 		return;
 	}
 	if (he_ActivePromptActorId != slot[2]) {
-		if (!d2_UiActionModalActive)
+		if (!d2_UiActionModalActive) {
 			return;
-		if ((int) tp_d2_ActiveHudSlot != (int) slot)
+		}
+		if ((int) tp_d2_ActiveHudSlot != (int) slot) {
 			return;
+		}
 	}
 	if (d2_DialogButtonAction == -1) {
-		if (!d2_UiActionModalActive)
+		if (!d2_UiActionModalActive) {
 			return;
-		if ((int) tp_d2_ActiveHudSlot != (int) slot)
+		}
+		if ((int) tp_d2_ActiveHudSlot != (int) slot) {
 			return;
-	} else {
+		}
+	}
+	else {
 		if (d2_DialogButtonAction == PASSED_ACCEPT_ACTION) {
 			d2_CloseActionPopup(action);
 			he_FreeAction((char*) action);
@@ -169,8 +199,9 @@ void he_RunMeisterpruefungPassed(int action)
 			return;
 		}
 	}
-	if (!d2_UiActionModalActive)
+	if (!d2_UiActionModalActive) {
 		return;
+	}
 	d2_CloseActionPopup(action);
 	he_FreeAction((char*) action);
 	d2_UiActionModalActive = 0;

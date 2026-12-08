@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-typedef struct
-{
+typedef struct {
 	int id;
 	int f04;
 	char* ent;
@@ -22,8 +21,7 @@ typedef struct
 } AI_THIEF_BUY_ENTRY;
 /* SIZE 0x40 */
 
-typedef struct
-{
+typedef struct {
 	int id;
 	int f04;
 	int f08;
@@ -51,7 +49,7 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
-extern int gm_MarketEntity;
+extern char* gm_MarketEntity;
 
 char* gm_StartFilteredEntitySearch(int a, int b, int c);
 char* gm_FindNextFilteredEntity(void);
@@ -85,7 +83,11 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	char* obj;
 	char* rec;
 	char* recs2;
-	struct { int recs[18]; unsigned short slots[16]; int vals[20]; } rb;
+	struct {
+		int recs[18];
+		unsigned short slots[16];
+		int vals[20];
+	} rb;
 	int i;
 	int j;
 	int k;
@@ -119,18 +121,20 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						idx = 0;
 						while (idx < ai_ResourceCount) {
 							if (pa[idx].id == id) {
-								if (f0 < pa[idx].f20)
+								if (f0 < pa[idx].f20) {
 									goto label_485b77;
+								}
 								break;
 							}
 							idx++;
 						}
-						if (0x80 <= idx)
+						if (0x80 <= idx) {
 							goto label_485b77;
+						}
 						pa[idx].f20 = f0;
 						pa[idx].id = id;
 						pa[idx].f04 = -1;
-						pa[idx].ent = (char *) ent;
+						pa[idx].ent = (char*) ent;
 						pa[idx].obj = cont;
 						pa[idx].f10 = 0;
 						pa[idx].f14 = 0;
@@ -143,13 +147,15 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						pa[idx].f34 = 0;
 						pa[idx].f38 = gm_GetMsgObjektField((int) cont, id);
 						pa[idx].f3c = 0x80;
-						if (idx == ai_ResourceCount)
+						if (idx == ai_ResourceCount) {
 							ai_ResourceCount++;
+						}
 						q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-						while (q && q != slot)
+						while (q && q != slot) {
 							q = gm_NextEntityQueryMatch();
+						}
 					}
-label_485b77:
+				label_485b77:
 					slot = gm_NextEntityQueryMatch();
 				}
 				cont = gm_QueryEntities(ent->f_5d.s32, 2, 0, 0x1db, 6);
@@ -165,8 +171,9 @@ label_485b77:
 							if (1 <= ai_ProductionGoodsCount) {
 								while (idx < ai_ProductionGoodsCount) {
 									if (pb[idx].id == id) {
-										if (f1 < pb[idx].f34)
+										if (f1 < pb[idx].f34) {
 											goto label_485d61;
+										}
 										break;
 									}
 									idx++;
@@ -178,7 +185,7 @@ label_485b77:
 								pb[idx].f08 = -1;
 								pb[idx].f0c = -1;
 								pb[idx].f10 = -1;
-								pb[idx].ent = (char *) ent;
+								pb[idx].ent = (char*) ent;
 								pb[idx].obj = cont;
 								pb[idx].f34 = f1;
 								pb[idx].f24 = 0;
@@ -190,14 +197,16 @@ label_485b77:
 								pb[idx].f4c = 0;
 								pb[idx].f50 = gm_eval_SlotVoll((int) cont, id, 1000000);
 								pb[idx].f54 = 0x100;
-								if (idx == ai_ProductionGoodsCount)
+								if (idx == ai_ProductionGoodsCount) {
 									ai_ProductionGoodsCount++;
+								}
 								q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-								while (q && q != slot)
+								while (q && q != slot) {
 									q = gm_NextEntityQueryMatch();
+								}
 							}
 						}
-label_485d61:
+					label_485d61:
 						slot = gm_NextEntityQueryMatch();
 					}
 				}
@@ -208,31 +217,34 @@ label_485d61:
 	for (i = 0; i < 0xa900; i += 0xa9) {
 		rec = (char*) lpGebaeudeINST + i;
 		t = *(unsigned char*) rec;
-		if (gm_GetBuildingTypeCategory(t) != 2)
+		if (gm_GetBuildingTypeCategory(t) != 2) {
 			continue;
+		}
 		cont = gm_QueryEntities(*(int*) (rec + 0x5d), 2, 0, 0x2a, 6);
-		if (!cont)
+		if (!cont) {
 			continue;
+		}
 		slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 		while (slot) {
 			id = ((OBJECT_INSTANCE*) slot)->type.u16;
 			obj = gm_FindSlotById(gm_ActiveTownIndex, id);
 			if (obj && *(int*) (obj + 4)) {
-				f1 = gm_GetSeasonPrice(id, gm_ActiveTownIndex) * (float) *(int*) (rec + 0x45)
-				    * 0.01f;
+				f1 = gm_GetSeasonPrice(id, gm_ActiveTownIndex) * (float) *(int*) (rec + 0x45) * 0.01f;
 				f0 = eval_ObjektPreis2Credits(id, 100) - f1;
 				idx = 0;
 				if (1 <= ai_ResourceCount) {
 					while (idx < ai_ResourceCount) {
 						if (pa[idx].id == id) {
-							if (f0 < pa[idx].f20)
+							if (f0 < pa[idx].f20) {
 								goto label_485f7e;
+							}
 							break;
 						}
 						idx++;
 					}
-					if (0x80 <= idx)
+					if (0x80 <= idx) {
 						goto label_485f7e;
+					}
 				}
 				pa[idx].f20 = f0;
 				pa[idx].ent = rec;
@@ -250,13 +262,15 @@ label_485d61:
 				pa[idx].f2c = gm_eval_SlotVoll(building, id, 1000000);
 				pa[idx].f34 = 0;
 				pa[idx].f38 = gm_GetMsgObjektField((int) cont, id);
-				if (idx == ai_ResourceCount)
+				if (idx == ai_ResourceCount) {
 					ai_ResourceCount++;
+				}
 				q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-				while (q && q != slot)
+				while (q && q != slot) {
 					q = gm_NextEntityQueryMatch();
+				}
 			}
-label_485f7e:
+		label_485f7e:
 			slot = gm_NextEntityQueryMatch();
 		}
 	}
@@ -307,36 +321,44 @@ label_485f7e:
 		if (recs2) {
 			gm_CalcEntityInventoryStats((int) recs2, rb.recs);
 			for (i = 0; i < rb.recs[0]; i++) {
-				if (!rb.slots[i])
+				if (!rb.slots[i]) {
 					continue;
+				}
 				found = 0;
 				for (j = 0; !found && j < 3; j++) {
-					if (*(unsigned short*) (rec + 0xd0 + j * 2) == rb.slots[i])
+					if (*(unsigned short*) (rec + 0xd0 + j * 2) == rb.slots[i]) {
 						found = 1;
+					}
 				}
-				if (found)
+				if (found) {
 					continue;
+				}
 				for (j = 0; j < ai_ProductionGoodsCount; j++) {
-					if (pb[j].id == (rb.slots[i] & 0xffff))
+					if (pb[j].id == (rb.slots[i] & 0xffff)) {
 						pb[j].f38 += rb.vals[i];
+					}
 				}
 				for (j = 0; j < ai_ResourceCount; j++) {
-					if (pa[j].id == (rb.slots[i] & 0xffff))
+					if (pa[j].id == (rb.slots[i] & 0xffff)) {
 						pa[j].f24 += rb.vals[i];
+					}
 				}
 			}
 			for (j = 0; j < 3; j++) {
-				if (!*(unsigned short*) (rec + 0xd6 + j * 2))
+				if (!*(unsigned short*) (rec + 0xd6 + j * 2)) {
 					continue;
+				}
 				id = *(unsigned short*) (rec + 0xd6 + j * 2);
 				k = *(int*) (rec + 0xdc + j * 4);
 				for (i = 0; i < ai_ProductionGoodsCount; i++) {
-					if (pb[i].id == id)
+					if (pb[i].id == id) {
 						pb[i].f38 += k;
+					}
 				}
 				for (i = 0; i < ai_ResourceCount; i++) {
-					if (pa[i].id == id)
+					if (pa[i].id == id) {
 						pa[i].f24 += k;
+					}
 				}
 			}
 		}
@@ -344,23 +366,27 @@ label_485f7e:
 	}
 	for (i = 0; i < ai_ResourceCount; i++) {
 		for (j = 0; j < ai_ProductionGoodsCount; j++) {
-			if (pa[i].id != pb[j].id)
+			if (pa[i].id != pb[j].id) {
 				continue;
+			}
 			t = pa[i].f2c;
-			if (pb[j].f50 < t)
+			if (pb[j].f50 < t) {
 				t = pb[j].f50;
+			}
 			pa[i].f34 = t;
 			fa = t;
 			fb = (float) (actor->f_1b8 / 4) / pa[i].f1c;
-			if (!(fa < fb))
+			if (!(fa < fb)) {
 				fa = fb;
+			}
 			pa[i].f34 = fa;
 		}
 	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		t = pb[i].f3c;
-		if (pb[i].f50 < t)
+		if (pb[i].f50 < t) {
 			t = pb[i].f50;
+		}
 		pb[i].f4c = t;
 	}
 	for (i = 0; i < ai_ResourceCount; i++) {
@@ -381,9 +407,11 @@ label_485f7e:
 			}
 		}
 	}
-	for (i = 0; i < ai_ProductionGoodsCount; i++)
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		pb[i].f48 = i;
-	for (i = 0; i < ai_ResourceCount; i++)
+	}
+	for (i = 0; i < ai_ResourceCount; i++) {
 		pa[i].f30 = i;
+	}
 	return;
 }

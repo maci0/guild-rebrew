@@ -1223,8 +1223,9 @@ type = "VECTOR3"
 section = ".data"
 note = "Accessed three-float view (12 bytes). Complete backing allocation extent and storage owner unresolved; extern declaration only."
 updated_by = "data"
-updated_at = "2026-12-07T23:10:35+00:00"
+updated_at = "2026-12-08T11:42:59+00:00"
 size = 12
+storage_kind = "alias"
 
 ["GOLD.0x005fcc78".verification]
 status = "DISPLACED"
@@ -22851,8 +22852,9 @@ name = "d3_SceneRootSentinel"
 type = "char[]"
 section = ".data"
 note = "Unattested address name retained. Sentinel identity: 30 immediate references in Gold. In the zero-filled .data virtual tail beyond file-backed end 0x631000. Full static allocation extent and storage owner unknown. d3_object.h is an extern declaration home, not a storage definition. Evidence: .scratch/goal83-gold-scene/helper-followup/data-followup/REPORT.md."
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T11:43:48+00:00"
+storage_kind = "alias"
 
 ["GOLD.0x00fc2700".verification]
 status = "DISPLACED"
@@ -23600,8 +23602,9 @@ section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_ShowTxt.c"
 note = "Type conflict canonicalized: majority .c declaration 'Win_1015f40[0x60]' (83 of 90 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T10:24:36+00:00"
+updated_at = "2026-12-08T11:42:45+00:00"
 size = 93312
+storage_kind = "alias"
 
 ["GOLDTL.0x01015f40".verification]
 status = "DISPLACED"
@@ -24300,8 +24303,9 @@ section = ".data"
 file = "src/Develop/Units/d3/d3_BeginScenePass.c"
 note = "Type conflict canonicalized: majority .c declaration 'VECTOR3' (7 of 8 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T07:20:17+00:00"
+updated_at = "2026-12-08T11:42:45+00:00"
 size = 12
+storage_kind = "object"
 
 ["GOLDTL.0x0067bbdc".verification]
 status = "DISPLACED"
@@ -25789,8 +25793,9 @@ section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[3]' (8 of 10 .c files)."
 updated_by = "data"
-updated_at = "2026-12-07T22:37:53+00:00"
+updated_at = "2026-12-08T11:42:45+00:00"
 size = 12
+storage_kind = "alias"
 
 ["GOLDTL.0x007e3a40".verification]
 status = "DISPLACED"
@@ -25847,8 +25852,9 @@ section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[3]' (8 of 10 .c files)."
 updated_by = "data"
-updated_at = "2026-12-07T22:37:53+00:00"
+updated_at = "2026-12-08T11:42:45+00:00"
 size = 12
+storage_kind = "alias"
 
 ["GOLDTL.0x007e3a50".verification]
 status = "DISPLACED"
@@ -26727,8 +26733,9 @@ section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_AddClippedDirtyRect.c"
 note = "Type conflict resolved from source usage evidence: indexed g_77257c[i][n].x struct fields."
 updated_by = "data"
-updated_at = "2026-12-07T22:37:53+00:00"
+updated_at = "2026-12-08T11:42:45+00:00"
 size = 8
+storage_kind = "alias"
 
 ["GOLDTL.0x0077257c".verification]
 status = "DISPLACED"
@@ -27154,9 +27161,10 @@ name = "d2_Windows"
 type = "GOLD_GUI_WINDOW[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:24:44+00:00"
+updated_at = "2026-12-08T11:42:59+00:00"
 note = "GOLD d2_Windows: gold_window.h GOLD_GUI_WINDOW (0x3c4) under REBREW_GOLD; TL Win_1015f40[0x60] (0x3cc) is TL-only view at GOLDTL 0x1015f40. No storage/owner claimed."
 size = 92544
+storage_kind = "alias"
 
 ["GOLD.0x0062c418"]
 kind = "GLOBAL"
@@ -29682,7 +29690,8 @@ type = "float[3]"
 section = ".data"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-07T22:37:58+00:00"
+updated_at = "2026-12-08T11:42:59+00:00"
+storage_kind = "alias"
 
 ["GOLD.0x0075fb94"]
 kind = "GLOBAL"
@@ -29715,7 +29724,8 @@ type = "float[3]"
 section = ".data"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-07T22:37:58+00:00"
+updated_at = "2026-12-08T11:42:59+00:00"
+storage_kind = "alias"
 
 ["GOLD.0x0075fb84"]
 kind = "GLOBAL"
@@ -30321,7 +30331,8 @@ type = "VECTOR3"
 section = ".data"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-08T07:20:01+00:00"
+updated_at = "2026-12-08T11:43:15+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00626498"]
 kind = "GLOBAL"
@@ -31454,7 +31465,8 @@ type = "Win_1015f40[0x60]"
 section = ".data"
 size = 93312
 updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_at = "2026-12-08T11:43:15+00:00"
+storage_kind = "alias"
 
 ["GOLDDE.0x00fb66d4"]
 kind = "GLOBAL"
@@ -32917,7 +32929,8 @@ type = "float[3]"
 section = ".data"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-07T22:38:04+00:00"
+updated_at = "2026-12-08T11:43:15+00:00"
+storage_kind = "alias"
 
 ["GOLDDE.0x0078bd54"]
 kind = "GLOBAL"
@@ -32950,7 +32963,8 @@ type = "float[3]"
 section = ".data"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-07T22:38:04+00:00"
+updated_at = "2026-12-08T11:43:15+00:00"
+storage_kind = "alias"
 
 ["GOLDDE.0x0078bd44"]
 kind = "GLOBAL"

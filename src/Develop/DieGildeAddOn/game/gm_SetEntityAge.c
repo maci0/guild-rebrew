@@ -4,7 +4,7 @@ void cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned
 void cm_RequestChangeFloat(int id, int kind, float value);
 void cm_RequestChangeAttribute(void);
 
-extern unsigned int gm_QueuedCommandCount;
+extern int gm_QueuedCommandCount;
 
 /* ADDRESS: GOLD 0x004fc6f0 */
 /* ADDRESS: GOLDTL 0x004fee50 */
@@ -20,8 +20,13 @@ void gm_SetEntityAge(char* o, int v)
 	if (o != 0) {
 		f = (v & 0xffff);
 		if (f <= ((ENTITY_SLOT*) o)->rotation.f32) {
-			cm_RequestChangeFloat(((ENTITY_SLOT*) o)->entity_id.s32, 0x1c, ((ENTITY_SLOT*) o)->pos_z.f32 - ((ENTITY_SLOT*) o)->scale.f32);
-		} else {
+			cm_RequestChangeFloat(
+				((ENTITY_SLOT*) o)->entity_id.s32,
+				0x1c,
+				((ENTITY_SLOT*) o)->pos_z.f32 - ((ENTITY_SLOT*) o)->scale.f32
+			);
+		}
+		else {
 			x = ((ENTITY_SLOT*) o)->pos_z.f32;
 			s = ((ENTITY_SLOT*) o)->pos_y;
 			for (n = (f - ((ENTITY_SLOT*) o)->rotation.f32); n > 0; n--) {

@@ -1,11 +1,15 @@
-#include "Develop/DieGildeAddOn/game/client_data.h"
-#include "game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern unsigned char d3_CurrentSeason;
+#include "game_data.h"
+extern char d3_CurrentSeason;
 extern char* d3snd_SystemSampleBank;
 #pragma pack(push, 1)
-typedef struct { unsigned char unknown00[0x243]; unsigned int period; unsigned char unknown247[6]; } Building5744c0;
+typedef struct {
+	unsigned char unknown00[0x243];
+	unsigned int period;
+	unsigned char unknown247[6];
+} Building5744c0;
 #pragma pack(pop)
 extern char* gm_CityEntity;
 char d3_ComputeObjectBoundingSphere(int, int, void*, void*);
@@ -127,37 +131,44 @@ void gm_HandleHausbau(char* a0)
 	buildAction = (int) a0;
 	savedContext = d3_CurrentContextIndex;
 	v15 = 0;
-	if (((HE_ACTION_RECORD*) buildAction)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_84)) {
+	if (((HE_ACTION_RECORD*) buildAction)->f_84 != -1 &&
+		!cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_84)) {
 		return;
 	}
 	((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
 	v8 = ((HE_ACTION_RECORD*) buildAction)->f_70 + 2;
 	switch (v8) {
 	case 2:
-		if (gm_CompareGameTime((void*) (buildAction + 0x52), (void*) &gm_GameTime) > 0
-			|| !(((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2)) {
+		if (gm_CompareGameTime((void*) (buildAction + 0x52), (void*) &gm_GameTime) > 0 ||
+			!(((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2)) {
 			break;
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_ac.s32 != *(int*) ((int) gm_CityEntity + 4)) {
 			v8 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) buildAction)->f_ac.s32);
 			if (v8) {
-				((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = cm_RequestMoveCredits(-1, ((HE_ACTION_RECORD*) buildAction)->f_ac.s32,
-					(v8 & 0xffffff00) | gm_ActiveTownIndex, ((HE_ACTION_RECORD*) buildAction)->f_b4.s32);
+				((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = cm_RequestMoveCredits(
+					-1,
+					((HE_ACTION_RECORD*) buildAction)->f_ac.s32,
+					(v8 & 0xffffff00) | gm_ActiveTownIndex,
+					((HE_ACTION_RECORD*) buildAction)->f_b4.s32
+				);
 				v8 = gm_GetEntityTableEntry(v8);
 				if (v8) {
 					*(int*) (v8 + 0x54) = *(int*) (v8 + 0x54) + ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
 				}
 			}
 			else {
-LfailB:
+			LfailB:
 				((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 				return;
 			}
 		}
 		else {
-			((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = gm_DebitCityTreasury(((HE_ACTION_RECORD*) buildAction)->f_b4.s32);
+			((HE_ACTION_RECORD*) buildAction)->f_cc.s32 =
+				gm_DebitCityTreasury(((HE_ACTION_RECORD*) buildAction)->f_b4.s32);
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+		((HE_ACTION_RECORD*) buildAction)->f_84 =
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
 		return;
 
 	case 3:
@@ -172,17 +183,23 @@ LfailB:
 			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 			return;
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+		((HE_ACTION_RECORD*) buildAction)->f_84 =
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
 		return;
 
 	case 4:
 		if (!(((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2)) {
 			break;
 		}
-		v13 = cm_RequestAllocRaum((v8 & 0xffffff00) | *(unsigned char*) (buildAction + 0xb0),
-			((HE_ACTION_RECORD*) buildAction)->f_ac.s32, 0, 1);
+		v13 = cm_RequestAllocRaum(
+			(v8 & 0xffffff00) | *(unsigned char*) (buildAction + 0xb0),
+			((HE_ACTION_RECORD*) buildAction)->f_ac.s32,
+			0,
+			1
+		);
 		((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = v13;
-		((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+		((HE_ACTION_RECORD*) buildAction)->f_84 =
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
 		return;
 
 	case 5:
@@ -205,7 +222,8 @@ LfailB:
 			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 			return;
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
+		((HE_ACTION_RECORD*) buildAction)->f_84 =
+			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->f_70 + 1, (void*) buildAction);
 		return;
 
 	case 6:
@@ -215,8 +233,13 @@ LfailB:
 			((HE_ACTION_RECORD*) buildAction)->f_70 = -1;
 			return;
 		}
-		v8 = he_CreateGebaeudeSceneModel((void*) (buildAction + 0xe4), (void*) (buildAction + 0xd4), v15,
-			(void*) (buildAction + 0xf0), (void*) buildAction);
+		v8 = he_CreateGebaeudeSceneModel(
+			(void*) (buildAction + 0xe4),
+			(void*) (buildAction + 0xd4),
+			v15,
+			(void*) (buildAction + 0xf0),
+			(void*) buildAction
+		);
 		if (!v8) {
 			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
@@ -260,9 +283,8 @@ LfailB:
 				v17[1] = v17[1] - *(float*) (v16 + 0x44);
 				v17[2] = v17[2] - *(float*) (v16 + 0x48);
 				v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
-				if (v29 < v21
-					&& d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
-						0x100, 0, ADDR_68149C)) {
+				if (v29 < v21 &&
+					d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)) {
 					v13 = v11 + (int) lpGebaeudeINST;
 					v21 = v29;
 				}
@@ -371,9 +393,9 @@ LfailB:
 					v17[1] = v17[1] - *(float*) (v20 + 4);
 					v17[2] = v17[2] - *(float*) (v20 + 8);
 					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
-					if (v29 < v21
-						&& (v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
-							0x100, 0, ADDR_68149C)) != 0) {
+					if (v29 < v21 &&
+						(v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)
+						) != 0) {
 						v21 = v29;
 						v13 = v24;
 					}
@@ -447,12 +469,25 @@ LfailB:
 			}
 			d3_ReleaseUnusedSceneObjects();
 			if (*(int*) (((BUILDING_RECORD*) v15)->f_61.s32 + 0x1ec)) {
-				if (d3_ComputeObjectBoundingSphere(((BUILDING_RECORD*) v15)->f_61.s32, (int) d3_ActiveCamera, v17, &v21)) {
+				if (d3_ComputeObjectBoundingSphere(
+						((BUILDING_RECORD*) v15)->f_61.s32,
+						(int) d3_ActiveCamera,
+						v17,
+						&v21
+					)) {
 					v31 = (v21 * 1.8);
 					v8 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_C);
 					if (v8) {
-						evt_CallScriptFunction(v8, 6, (int) v17[0], (int) v17[1], (int) v17[2],
-							(int) v21, v31, ((BUILDING_RECORD*) v15)->f_61.s32);
+						evt_CallScriptFunction(
+							v8,
+							6,
+							(int) v17[0],
+							(int) v17[1],
+							(int) v17[2],
+							(int) v21,
+							v31,
+							((BUILDING_RECORD*) v15)->f_61.s32
+						);
 						*(int*) (v8 + 0x104) = 0;
 					}
 				}
@@ -472,15 +507,31 @@ LfailB:
 				if (gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind == 6) {
 					if (*v15 >= 4 && *v15 <= 7) {
 						io_FormatTextBuffer(messageText, 0x1c2f, v15);
-						he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
-							((HE_ACTION_RECORD*) buildAction)->f_10, messageText, 1, 0x5f6, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
-							(char*) HAUSBAU_MESSAGE);
+						he_MessageBoxQuickjump(
+							((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
+							((HE_ACTION_RECORD*) buildAction)->f_10,
+							messageText,
+							1,
+							0x5f6,
+							((BUILDING_RECORD*) v15)->entity_id.s32,
+							-1,
+							0,
+							(char*) HAUSBAU_MESSAGE
+						);
 					}
 					else {
 						io_FormatTextBuffer(messageText, 0x1c27, v15);
-						he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
-							((HE_ACTION_RECORD*) buildAction)->f_10, messageText, 0, 0x5f6, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
-							(char*) HAUSBAU_MESSAGE);
+						he_MessageBoxQuickjump(
+							((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
+							((HE_ACTION_RECORD*) buildAction)->f_10,
+							messageText,
+							0,
+							0x5f6,
+							((BUILDING_RECORD*) v15)->entity_id.s32,
+							-1,
+							0,
+							(char*) HAUSBAU_MESSAGE
+						);
 					}
 					sb_PlayVoice((int) d3snd_SystemSampleBank, HAUSBAU_VOICE, 1, 0x3f, 0x7f, 0, 0);
 				}
@@ -488,12 +539,27 @@ LfailB:
 				if (v9 == 6 || v9 == 5) {
 					v27 = (int) (gm_EntitySlotTable + 4);
 					do {
-						if ((*(char*) (v27 - 2) == 6 || *(char*) (v27 - 2) == 7)
-							&& *(int*) v27 != ((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id) {
-							io_FormatTextBuffer(messageText, 0x1c30, ((BUILDING_RECORD*) v15)->slot_index.u16,
-								(void*) (*v15 * 0xe + 0x48e));
-							he_MessageBoxQuickjump(*(int*) v27, -1, messageText, 0, 0x607, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
-								(char*) HAUSBAU_FINAL);
+						if ((*(char*) (v27 - 2) == 6 || *(char*) (v27 - 2) == 7) &&
+							*(int*) v27 !=
+								((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]
+									.entity_id) {
+							io_FormatTextBuffer(
+								messageText,
+								0x1c30,
+								((BUILDING_RECORD*) v15)->slot_index.u16,
+								(void*) (*v15 * 0xe + 0x48e)
+							);
+							he_MessageBoxQuickjump(
+								*(int*) v27,
+								-1,
+								messageText,
+								0,
+								0x607,
+								((BUILDING_RECORD*) v15)->entity_id.s32,
+								-1,
+								0,
+								(char*) HAUSBAU_FINAL
+							);
 						}
 						v27 += sizeof(ENTITY_RECORD);
 					} while (v27 < (int) (gm_EntitySlotTable + 0x65404));
@@ -511,8 +577,10 @@ LfailB:
 					*(int*) v27 = (int) v15;
 				}
 			}
-			sim_PriorityUpdate((void*) ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]),
-				(int) v15);
+			sim_PriorityUpdate(
+				(void*) ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]),
+				(int) v15
+			);
 			d3_SelectSceneContext(savedContext, 1);
 			*(int*) (buildAction + 0x7c) = 0;
 			he_FreeAction(buildAction);

@@ -2,7 +2,9 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char g_85a224[];
 #include "Develop/client_types.h"
-typedef struct { unsigned char kind, unknown01[0x24c]; } BuildingProto5167c0;
+typedef struct {
+	unsigned char kind, unknown01[0x24c];
+} BuildingProto5167c0;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
@@ -11,10 +13,10 @@ extern char* d3_ViewedBuildingRecord;
 extern char s_6a1fdc[];
 extern char* d2_InteriorBuilding;
 extern unsigned char d3_GfxDetails;
-extern unsigned char d3_CurrentSeason;
+extern char d3_CurrentSeason;
 extern char d3_FloorFogClampEnabled;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_MaxLightingUpdateVerts;
 extern float d3_FogDistanceScale;
 
@@ -55,43 +57,49 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 
 	mode = gm_GetSeason(&(*(char*) &gm_GameTime));
 	gm_GetBuildingTypeCategory(*building);
-	rec = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
+	rec = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
 	entity = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, queryId);
 	if (entity != 0 && entity->type.u16 != 0xfd) {
 		type = ((signed char*) init_SceneContextIndices)[entity->type.u16];
 		g_7f3b24 = (char*) entity;
 		d3_SetInteriorLightingDefaults();
-	} else {
-		type = d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building].category];
+	}
+	else {
+		type = d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category];
 		g_7f3b24 = 0;
 		d3_SetExteriorLightingDefaults();
 	}
-	if (d3_CurrentContextIndex != type
-	    || (d2_VisitedBuilding != 0 && (unsigned char*) d2_VisitedBuilding != building)
-	    || (d2_InteriorBuilding != 0 && (unsigned char*) d2_InteriorBuilding != building)) {
+	if (d3_CurrentContextIndex != type ||
+		(d2_VisitedBuilding != 0 && (unsigned char*) d2_VisitedBuilding != building) ||
+		(d2_InteriorBuilding != 0 && (unsigned char*) d2_InteriorBuilding != building)) {
 		return;
 	}
 	obj = (unsigned char*) d3_FindSceneObject(0, 0x180, 0, s_6a1fdc);
 	if (obj != 0) {
 		if (!d3_GfxDetails) {
 			d3_SetSubtreeVisible((int) obj, 0);
-		} else {
+		}
+		else {
 			d3_SetSubtreeVisible((int) obj, 1);
 		}
 	}
 	ch_RenderSceneId = *(int*) (building + 1);
 	if (sv_SelectedBuilding != 0) {
 		evt_ActiveContextId = *(int*) (sv_SelectedBuilding + 2);
-	} else {
+	}
+	else {
 		evt_ActiveContextId = *(int*) (building + 1);
 	}
 	if (mode == 1) {
 		d3_CurrentSeason = 1;
-	} else if (mode == 0) {
+	}
+	else if (mode == 0) {
 		d3_CurrentSeason = 0;
-	} else if (mode == 2) {
+	}
+	else if (mode == 2) {
 		d3_CurrentSeason = 2;
-	} else if (mode == 3) {
+	}
+	else if (mode == 3) {
 		d3_CurrentSeason = 3;
 	}
 	d3_FloorFogClampEnabled = 0;
@@ -112,17 +120,18 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	i = 0;
 	if (rec->category == 0x16) {
 		count = 8;
-	} else {
+	}
+	else {
 		count = (rec->category == 1) ? 4 : 8;
 	}
 	p = (unsigned char**) ch_CharacterSlots;
 	do {
 		obj = *p;
 		if (obj != 0 && d3_GetContextIndex(*(int*) (obj + 0x88)) == type) {
-			if (*(int*) (obj + 0x2c) != *(int*) (building + 1)
-			    && *(int*) (obj + 0x30) != entity->entity_id.s32) {
+			if (*(int*) (obj + 0x2c) != *(int*) (building + 1) && *(int*) (obj + 0x30) != entity->entity_id.s32) {
 				ch_SetVisible((char*) obj, 0);
-			} else {
+			}
+			else {
 				ch_SetVisible((char*) obj, 1);
 				ch_PlaceOnGround((char*) obj, 0);
 			}
@@ -134,15 +143,15 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 		obj = *p;
 		if (obj != 0 && d3_GetContextIndex(*(int*) (obj + 0x88)) == type) {
 			obj = *p;
-			if ((*(int*) (obj + 0x2c) == *(int*) (building + 1)
-			     || *(int*) (obj + 0x30) == entity->entity_id.s32)
-			    && i < count) {
+			if ((*(int*) (obj + 0x2c) == *(int*) (building + 1) || *(int*) (obj + 0x30) == entity->entity_id.s32) &&
+				i < count) {
 				ch_SetVisible((char*) obj, 1);
 				ch_PlaceOnGround((char*) *p, 0);
 				d3_UpdateEntityTextureVariant((char*) p - 0x184);
 				ch_AssignHeadIcon((char*) p - 0x184);
 				i++;
-			} else {
+			}
+			else {
 				ch_SetVisible((char*) obj, 0);
 			}
 		}
@@ -155,7 +164,8 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 			ch_SetVisible((char*) obj, 1);
 			ch_PlaceOnGround((char*) obj, 0);
 			ch_UpdateAttachedModelPosition((char*) obj, 1);
-		} else if (*(int*) (obj + 0x88) == d3_ActiveScene) {
+		}
+		else if (*(int*) (obj + 0x88) == d3_ActiveScene) {
 			ch_SetVisible((char*) obj, 0);
 		}
 		p = gm_NextEntityQueryMatch();

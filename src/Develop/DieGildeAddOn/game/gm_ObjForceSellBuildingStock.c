@@ -1,12 +1,12 @@
-#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include <string.h>
 #include "spiel.h"
 
-#include "Develop/DieGildeAddOn/game/building_record.h"
+#include <string.h>
 
-extern void* txt_TargetBuildingPrompt;
+extern char* txt_TargetBuildingPrompt;
 
 int d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
 int gm_QueryEntities(int a, int b, ...);
@@ -42,29 +42,29 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		request[2] = 0xa0744300;
 		request[3] = one;
 		recordAddr = d2_RunCityScrollMapDialog(one, request, txt_TargetBuildingPrompt, 0, 0);
-		if (recordAddr == 0)
+		if (recordAddr == 0) {
 			return 0;
-	} else {
+		}
+	}
+	else {
 		gm_ResolveEntityById((void**) &recordAddr, 0, 0, *(int*) (action + 4));
-		if (recordAddr == 0)
+		if (recordAddr == 0) {
 			return 0;
+		}
 	}
 
 	rec = (int*) recordAddr;
-	base = (char*) ((int*) &gm_EntitySlotTable
-	    + (int) ((BUILDING_RECORD*) recordAddr)->slot_index.u16 * 135);
+	base = (char*) ((int*) &gm_EntitySlotTable + (int) ((BUILDING_RECORD*) recordAddr)->slot_index.u16 * 135);
 	e = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 2, 6, 0, 0x2a);
 	if (e != 0) {
-		gm_QueryEntities(e->children, one, 5);	/* result unused */
+		gm_QueryEntities(e->children, one, 5); /* result unused */
 		f = (OBJECT_INSTANCE*) gm_QueryEntities(e->children, one, 5);
 		while (f != 0) {
 			if (f->f_e > one) {
-				quantity = (((int) (((float) gm_RandomFloat01() * 0.2f + 0.1f)
-				    * f->f_e)) < one) ? one
-				    : (int) (((float) gm_RandomFloat01() * 0.2f + 0.1f)
-				    * f->f_e);
-				cm_SendSellObjekt(-1, e->entity_id.s32,
-				    f->type.u16, quantity, gm_ActiveTownIndex, 0);
+				quantity = (((int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->f_e)) < one)
+							   ? one
+							   : (int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->f_e);
+				cm_SendSellObjekt(-1, e->entity_id.s32, f->type.u16, quantity, gm_ActiveTownIndex, 0);
 			}
 			f = gm_NextEntityQueryMatch();
 		}
@@ -75,8 +75,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		he_PostEntityMessage(*(int*) (base + 4), -1, text, 0, 0x5fb, 0);
 	}
 	if (actor[2] == 6) {
-		io_FormatTextBuffer(detail, 0x109d,
-		    ((BUILDING_RECORD*) recordAddr)->slot_index.u16, recordAddr);
+		io_FormatTextBuffer(detail, 0x109d, ((BUILDING_RECORD*) recordAddr)->slot_index.u16, recordAddr);
 		io_FormatTextBuffer(text, 0xfe8, detail);
 		d2_ShowUseObjDialog(text);
 	}
