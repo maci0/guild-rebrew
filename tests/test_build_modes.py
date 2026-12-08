@@ -125,7 +125,17 @@ def _names_parallel(segment: str) -> bool:
     return re.search(r"--parallel(?:\s+|=|\b)|(?:^|\s)-j(?:\s*\S|\b)", segment) is not None
 
 
-_DEBUG_INFO_ON_RE = re.compile(r"-DREBREW_DEBUG_INFO\s*=\s*(?:ON|TRUE|1)\b", re.IGNORECASE)
+# CMake accepts `-D NAME[=VAL]` as two words, `-D NAME:TYPE=VAL` typed,
+# `=YES`/`=Y` for bools, and quoted values (`-DCMAKE_BUILD_TYPE=Release`'s
+# own pin allows quotes). The old glued-only pattern missed every one but
+# plain `-DREBREW_DEBUG_INFO=ON`, so a guide could document the wrong-mode
+# image in any other spelling and pass. `found` below counts only plain
+# `=OFF` spellings, so the widened offender scan stays the gate.
+_DEBUG_INFO_ON_RE = re.compile(
+    r"-D[ \t]*['\"]?REBREW_DEBUG_INFO(?:\s*:\s*[A-Za-z_]+)?[ \t]*=[ \t]*['\"]?"
+    r"(?:ON|TRUE|YES|Y|1)\b",
+    re.IGNORECASE,
+)
 
 
 def test_documented_configures_keep_debug_info_off() -> None:
@@ -146,9 +156,29 @@ def test_documented_configures_keep_debug_info_off() -> None:
                 found += 1
     assert found > 0, "no REBREW_DEBUG_INFO=OFF configure found to pin"
     assert not offenders, "debug-info ON configures:\n" + "\n".join(offenders)
-    for on in ("-DREBREW_DEBUG_INFO=ON", "-DREBREW_DEBUG_INFO=TRUE", "-DREBREW_DEBUG_INFO=1"):
+    for on in (
+        "-DREBREW_DEBUG_INFO=ON",
+        "-DREBREW_DEBUG_INFO=TRUE",
+        "-DREBREW_DEBUG_INFO=1",
+        "-D REBREW_DEBUG_INFO=ON",
+        "-D REBREW_DEBUG_INFO = ON",
+        '-D"REBREW_DEBUG_INFO=ON"',
+        "-DREBREW_DEBUG_INFO:BOOL=ON",
+        "-DREBREW_DEBUG_INFO=YES",
+        "-DREBREW_DEBUG_INFO=Y",
+        '-DREBREW_DEBUG_INFO="ON"',
+    ):
         assert _DEBUG_INFO_ON_RE.search(on), on
-    assert not _DEBUG_INFO_ON_RE.search("-DREBREW_DEBUG_INFO=OFF")
+    for off in (
+        "-DREBREW_DEBUG_INFO=OFF",
+        "-D REBREW_DEBUG_INFO=0",
+        "-DREBREW_DEBUG_INFO=FALSE",
+        "-DREBREW_DEBUG_INFO=NO",
+        "-DREBREW_DEBUG_INFO=N",
+        "-DREBREW_DEBUG_INFO=ONOFF",
+        "-DREBREW_DEBUG_INFO=",
+    ):
+        assert not _DEBUG_INFO_ON_RE.search(off), off
 
 
 def test_gate_builds_shipped_mode_explicitly() -> None:
