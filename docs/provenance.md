@@ -39024,3 +39024,11 @@ Decision owner: user ("use copilot again").
 - Calendar views: `gm_GameTimeHour`/`SliceDword`/`TailWord` (+4/+8/+12) inside 14-byte `pos14_7f4c00`; `gm_LastGameTimeHour` (+4) inside `gm_SyncGameTime`. Set `alias`+backing on the views (GOLD views back to `gm_CurrentYear`, the GOLD base row at the same VA) and `alias` on the 14-byte containers, consistent with existing notes that the calendar owner remains unresolved. GOLDDE twins set identically.
 - Verification: `rebrew lint --json --all-targets` on a probe file: 0 errors all targets; W037/W038 gone (was 8 W038 on default target). Remaining W031 are missing-`original/` type-binding warnings only; W033 is pre-existing instruction drift. No source or compiled bytes changed. `rebrew test`/placement/reloc checks unavailable: `original/` absent (lane link script reports primary `original/` missing), so no data verdict recorded.
 - Decision owner: data lane (AUTO_FIX).
+## 2026-12-08 README chart styling and Python checks
+
+At the maintainer's request, rebased the switch from mypy to ty onto main,
+retaining the upstream CMake lint checks. Matched the naming and outstanding
+work charts to the progress figures using their shared theme, typography,
+panel borders and bar geometry. Refreshed figures from Rebrew status and
+rendered the three restyled SVGs for review. Addressed ShellCheck and
+CMake lint findings exposed by the combined gate.

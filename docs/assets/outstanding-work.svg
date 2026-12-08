@@ -1,117 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="715" height="1098" viewBox="0 0 715 1098" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="1134" viewBox="0 0 715 1134" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Outstanding reconstruction work</title>
-<desc id="description">Europa1400Gold.exe. Without source: 390, Stubs: 71, Near matches: 101, Size mismatches: 452, Matched assembly: 29, Compile errors: 0, Unchecked data: 2,383, Displaced data: 32, Other data drift: 8. Europa1400Gold_TL.exe. Without source: 88, Stubs: 33, Near matches: 163, Size mismatches: 459, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,244, Displaced data: 16, Other data drift: 4. GildeGold_TL.exe. Without source: 365, Stubs: 11, Near matches: 149, Size mismatches: 444, Matched assembly: 0, Compile errors: 0, Unchecked data: 2,999, Displaced data: 0, Other data drift: 0. server.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. server_de.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. Extern declarations · tracked src/. Declaration sites: 12,577, Distinct names: 5,546, No definition in src/: 4,695.</desc>
-<rect width="715" height="1098" rx="16" fill="#0b0b0c"/>
-<g font-family="Archivo, system-ui, sans-serif">
-<text x="24" y="35" font-size="22" fill="#ededef">Outstanding reconstruction work</text>
-<text x="691" y="33" font-size="12" fill="#c5c6cf" text-anchor="end">2026-12-08</text>
-<rect x="24" y="54" width="667" height="176" rx="10" fill="#131316"/>
-<text x="40" y="78" font-size="15" fill="#ededef">Europa1400Gold.exe</text>
-<text x="40" y="108" font-size="16" fill="#ededef">390</text>
-<text x="40" y="125" font-size="14" fill="#c5c6cf">Without source</text>
-<text x="258" y="108" font-size="16" fill="#ededef">71</text>
-<text x="258" y="125" font-size="14" fill="#c5c6cf">Stubs</text>
-<text x="476" y="108" font-size="16" fill="#ededef">101</text>
-<text x="476" y="125" font-size="14" fill="#c5c6cf">Near matches</text>
-<text x="40" y="154" font-size="16" fill="#ededef">452</text>
-<text x="40" y="171" font-size="14" fill="#c5c6cf">Size mismatches</text>
-<text x="258" y="154" font-size="16" fill="#ededef">29</text>
-<text x="258" y="171" font-size="14" fill="#c5c6cf">Matched assembly</text>
-<text x="476" y="154" font-size="16" fill="#ededef">0</text>
-<text x="476" y="171" font-size="14" fill="#c5c6cf">Compile errors</text>
-<text x="40" y="200" font-size="16" fill="#ededef">2,383</text>
-<text x="40" y="217" font-size="14" fill="#c5c6cf">Unchecked data</text>
-<text x="258" y="200" font-size="16" fill="#ededef">32</text>
-<text x="258" y="217" font-size="14" fill="#c5c6cf">Displaced data</text>
-<text x="476" y="200" font-size="16" fill="#ededef">8</text>
-<text x="476" y="217" font-size="14" fill="#c5c6cf">Other data drift</text>
-<rect x="24" y="240" width="667" height="176" rx="10" fill="#131316"/>
-<text x="40" y="264" font-size="15" fill="#ededef">Europa1400Gold_TL.exe</text>
-<text x="40" y="294" font-size="16" fill="#ededef">88</text>
-<text x="40" y="311" font-size="14" fill="#c5c6cf">Without source</text>
-<text x="258" y="294" font-size="16" fill="#ededef">33</text>
-<text x="258" y="311" font-size="14" fill="#c5c6cf">Stubs</text>
-<text x="476" y="294" font-size="16" fill="#ededef">163</text>
-<text x="476" y="311" font-size="14" fill="#c5c6cf">Near matches</text>
-<text x="40" y="340" font-size="16" fill="#ededef">459</text>
-<text x="40" y="357" font-size="14" fill="#c5c6cf">Size mismatches</text>
-<text x="258" y="340" font-size="16" fill="#ededef">0</text>
-<text x="258" y="357" font-size="14" fill="#c5c6cf">Matched assembly</text>
-<text x="476" y="340" font-size="16" fill="#ededef">0</text>
-<text x="476" y="357" font-size="14" fill="#c5c6cf">Compile errors</text>
-<text x="40" y="386" font-size="16" fill="#ededef">3,244</text>
-<text x="40" y="403" font-size="14" fill="#c5c6cf">Unchecked data</text>
-<text x="258" y="386" font-size="16" fill="#ededef">16</text>
-<text x="258" y="403" font-size="14" fill="#c5c6cf">Displaced data</text>
-<text x="476" y="386" font-size="16" fill="#ededef">4</text>
-<text x="476" y="403" font-size="14" fill="#c5c6cf">Other data drift</text>
-<rect x="24" y="426" width="667" height="176" rx="10" fill="#131316"/>
-<text x="40" y="450" font-size="15" fill="#ededef">GildeGold_TL.exe</text>
-<text x="40" y="480" font-size="16" fill="#ededef">365</text>
-<text x="40" y="497" font-size="14" fill="#c5c6cf">Without source</text>
-<text x="258" y="480" font-size="16" fill="#ededef">11</text>
-<text x="258" y="497" font-size="14" fill="#c5c6cf">Stubs</text>
-<text x="476" y="480" font-size="16" fill="#ededef">149</text>
-<text x="476" y="497" font-size="14" fill="#c5c6cf">Near matches</text>
-<text x="40" y="526" font-size="16" fill="#ededef">444</text>
-<text x="40" y="543" font-size="14" fill="#c5c6cf">Size mismatches</text>
-<text x="258" y="526" font-size="16" fill="#ededef">0</text>
-<text x="258" y="543" font-size="14" fill="#c5c6cf">Matched assembly</text>
-<text x="476" y="526" font-size="16" fill="#ededef">0</text>
-<text x="476" y="543" font-size="14" fill="#c5c6cf">Compile errors</text>
-<text x="40" y="572" font-size="16" fill="#ededef">2,999</text>
-<text x="40" y="589" font-size="14" fill="#c5c6cf">Unchecked data</text>
-<text x="258" y="572" font-size="16" fill="#ededef">0</text>
-<text x="258" y="589" font-size="14" fill="#c5c6cf">Displaced data</text>
-<text x="476" y="572" font-size="16" fill="#ededef">0</text>
-<text x="476" y="589" font-size="14" fill="#c5c6cf">Other data drift</text>
-<rect x="24" y="612" width="667" height="176" rx="10" fill="#131316"/>
-<text x="40" y="636" font-size="15" fill="#ededef">server.dll</text>
-<text x="40" y="666" font-size="16" fill="#ededef">0</text>
-<text x="40" y="683" font-size="14" fill="#c5c6cf">Without source</text>
-<text x="258" y="666" font-size="16" fill="#ededef">0</text>
-<text x="258" y="683" font-size="14" fill="#c5c6cf">Stubs</text>
-<text x="476" y="666" font-size="16" fill="#ededef">0</text>
-<text x="476" y="683" font-size="14" fill="#c5c6cf">Near matches</text>
-<text x="40" y="712" font-size="16" fill="#ededef">0</text>
-<text x="40" y="729" font-size="14" fill="#c5c6cf">Size mismatches</text>
-<text x="258" y="712" font-size="16" fill="#ededef">0</text>
-<text x="258" y="729" font-size="14" fill="#c5c6cf">Matched assembly</text>
-<text x="476" y="712" font-size="16" fill="#ededef">0</text>
-<text x="476" y="729" font-size="14" fill="#c5c6cf">Compile errors</text>
-<text x="40" y="758" font-size="16" fill="#ededef">0</text>
-<text x="40" y="775" font-size="14" fill="#c5c6cf">Unchecked data</text>
-<text x="258" y="758" font-size="16" fill="#ededef">0</text>
-<text x="258" y="775" font-size="14" fill="#c5c6cf">Displaced data</text>
-<text x="476" y="758" font-size="16" fill="#ededef">0</text>
-<text x="476" y="775" font-size="14" fill="#c5c6cf">Other data drift</text>
-<rect x="24" y="798" width="667" height="176" rx="10" fill="#131316"/>
-<text x="40" y="822" font-size="15" fill="#ededef">server_de.dll</text>
-<text x="40" y="852" font-size="16" fill="#ededef">0</text>
-<text x="40" y="869" font-size="14" fill="#c5c6cf">Without source</text>
-<text x="258" y="852" font-size="16" fill="#ededef">0</text>
-<text x="258" y="869" font-size="14" fill="#c5c6cf">Stubs</text>
-<text x="476" y="852" font-size="16" fill="#ededef">0</text>
-<text x="476" y="869" font-size="14" fill="#c5c6cf">Near matches</text>
-<text x="40" y="898" font-size="16" fill="#ededef">0</text>
-<text x="40" y="915" font-size="14" fill="#c5c6cf">Size mismatches</text>
-<text x="258" y="898" font-size="16" fill="#ededef">0</text>
-<text x="258" y="915" font-size="14" fill="#c5c6cf">Matched assembly</text>
-<text x="476" y="898" font-size="16" fill="#ededef">0</text>
-<text x="476" y="915" font-size="14" fill="#c5c6cf">Compile errors</text>
-<text x="40" y="944" font-size="16" fill="#ededef">0</text>
-<text x="40" y="961" font-size="14" fill="#c5c6cf">Unchecked data</text>
-<text x="258" y="944" font-size="16" fill="#ededef">0</text>
-<text x="258" y="961" font-size="14" fill="#c5c6cf">Displaced data</text>
-<text x="476" y="944" font-size="16" fill="#ededef">0</text>
-<text x="476" y="961" font-size="14" fill="#c5c6cf">Other data drift</text>
-<rect x="24" y="984" width="667" height="84" rx="10" fill="#131316"/>
-<text x="40" y="1008" font-size="15" fill="#ededef">Extern declarations · tracked src/</text>
-<text x="40" y="1038" font-size="16" fill="#ededef">12,577</text>
-<text x="40" y="1055" font-size="14" fill="#c5c6cf">Declaration sites</text>
-<text x="258" y="1038" font-size="16" fill="#ededef">5,546</text>
-<text x="258" y="1055" font-size="14" fill="#c5c6cf">Distinct names</text>
-<text x="476" y="1038" font-size="16" fill="#ededef">4,695</text>
-<text x="476" y="1055" font-size="14" fill="#c5c6cf">No definition in src/</text>
+<desc id="description">Europa1400Gold.exe. Without source: 390, Stubs: 70, Near matches: 97, Size mismatches: 457, Matched assembly: 29, Compile errors: 0, Unchecked data: 2,383, Displaced data: 32, Other data drift: 8. Europa1400Gold_TL.exe. Without source: 88, Stubs: 33, Near matches: 160, Size mismatches: 467, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,244, Displaced data: 16, Other data drift: 4. GildeGold_TL.exe. Without source: 365, Stubs: 10, Near matches: 150, Size mismatches: 450, Matched assembly: 0, Compile errors: 0, Unchecked data: 2,999, Displaced data: 0, Other data drift: 0. server.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. server_de.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. Extern declarations · tracked src/. Declaration sites: 12,596, Distinct names: 5,551, No definition in src/: 4,700.</desc>
+<rect width="715" height="1134" rx="2" fill="#f7f4ef"/>
+<g font-family="Arial, sans-serif">
+<text x="24" y="33" font-size="19" fill="#2a201a">Outstanding reconstruction work</text>
+<text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-08</text>
+<text x="24" y="57" font-size="13" fill="#544940">Function, data and extern counts</text>
+<rect x="24" y="80" width="667" height="176" rx="2" fill="#fff" stroke="#767676"/>
+<text x="40" y="107" font-size="15" fill="#2a201a">Europa1400Gold.exe</text>
+<text x="40" y="134" font-size="19" fill="#2a201a">390</text>
+<text x="40" y="151" font-size="14" fill="#544940">Without source</text>
+<text x="258" y="134" font-size="19" fill="#2a201a">70</text>
+<text x="258" y="151" font-size="14" fill="#544940">Stubs</text>
+<text x="476" y="134" font-size="19" fill="#2a201a">97</text>
+<text x="476" y="151" font-size="14" fill="#544940">Near matches</text>
+<text x="40" y="180" font-size="19" fill="#2a201a">457</text>
+<text x="40" y="197" font-size="14" fill="#544940">Size mismatches</text>
+<text x="258" y="180" font-size="19" fill="#2a201a">29</text>
+<text x="258" y="197" font-size="14" fill="#544940">Matched assembly</text>
+<text x="476" y="180" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="197" font-size="14" fill="#544940">Compile errors</text>
+<text x="40" y="226" font-size="19" fill="#2a201a">2,383</text>
+<text x="40" y="243" font-size="14" fill="#544940">Unchecked data</text>
+<text x="258" y="226" font-size="19" fill="#2a201a">32</text>
+<text x="258" y="243" font-size="14" fill="#544940">Displaced data</text>
+<text x="476" y="226" font-size="19" fill="#2a201a">8</text>
+<text x="476" y="243" font-size="14" fill="#544940">Other data drift</text>
+<rect x="24" y="268" width="667" height="176" rx="2" fill="#fff" stroke="#767676"/>
+<text x="40" y="295" font-size="15" fill="#2a201a">Europa1400Gold_TL.exe</text>
+<text x="40" y="322" font-size="19" fill="#2a201a">88</text>
+<text x="40" y="339" font-size="14" fill="#544940">Without source</text>
+<text x="258" y="322" font-size="19" fill="#2a201a">33</text>
+<text x="258" y="339" font-size="14" fill="#544940">Stubs</text>
+<text x="476" y="322" font-size="19" fill="#2a201a">160</text>
+<text x="476" y="339" font-size="14" fill="#544940">Near matches</text>
+<text x="40" y="368" font-size="19" fill="#2a201a">467</text>
+<text x="40" y="385" font-size="14" fill="#544940">Size mismatches</text>
+<text x="258" y="368" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="385" font-size="14" fill="#544940">Matched assembly</text>
+<text x="476" y="368" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="385" font-size="14" fill="#544940">Compile errors</text>
+<text x="40" y="414" font-size="19" fill="#2a201a">3,244</text>
+<text x="40" y="431" font-size="14" fill="#544940">Unchecked data</text>
+<text x="258" y="414" font-size="19" fill="#2a201a">16</text>
+<text x="258" y="431" font-size="14" fill="#544940">Displaced data</text>
+<text x="476" y="414" font-size="19" fill="#2a201a">4</text>
+<text x="476" y="431" font-size="14" fill="#544940">Other data drift</text>
+<rect x="24" y="456" width="667" height="176" rx="2" fill="#fff" stroke="#767676"/>
+<text x="40" y="483" font-size="15" fill="#2a201a">GildeGold_TL.exe</text>
+<text x="40" y="510" font-size="19" fill="#2a201a">365</text>
+<text x="40" y="527" font-size="14" fill="#544940">Without source</text>
+<text x="258" y="510" font-size="19" fill="#2a201a">10</text>
+<text x="258" y="527" font-size="14" fill="#544940">Stubs</text>
+<text x="476" y="510" font-size="19" fill="#2a201a">150</text>
+<text x="476" y="527" font-size="14" fill="#544940">Near matches</text>
+<text x="40" y="556" font-size="19" fill="#2a201a">450</text>
+<text x="40" y="573" font-size="14" fill="#544940">Size mismatches</text>
+<text x="258" y="556" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="573" font-size="14" fill="#544940">Matched assembly</text>
+<text x="476" y="556" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="573" font-size="14" fill="#544940">Compile errors</text>
+<text x="40" y="602" font-size="19" fill="#2a201a">2,999</text>
+<text x="40" y="619" font-size="14" fill="#544940">Unchecked data</text>
+<text x="258" y="602" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="619" font-size="14" fill="#544940">Displaced data</text>
+<text x="476" y="602" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="619" font-size="14" fill="#544940">Other data drift</text>
+<rect x="24" y="644" width="667" height="176" rx="2" fill="#fff" stroke="#767676"/>
+<text x="40" y="671" font-size="15" fill="#2a201a">server.dll</text>
+<text x="40" y="698" font-size="19" fill="#2a201a">0</text>
+<text x="40" y="715" font-size="14" fill="#544940">Without source</text>
+<text x="258" y="698" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="715" font-size="14" fill="#544940">Stubs</text>
+<text x="476" y="698" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="715" font-size="14" fill="#544940">Near matches</text>
+<text x="40" y="744" font-size="19" fill="#2a201a">0</text>
+<text x="40" y="761" font-size="14" fill="#544940">Size mismatches</text>
+<text x="258" y="744" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="761" font-size="14" fill="#544940">Matched assembly</text>
+<text x="476" y="744" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="761" font-size="14" fill="#544940">Compile errors</text>
+<text x="40" y="790" font-size="19" fill="#2a201a">0</text>
+<text x="40" y="807" font-size="14" fill="#544940">Unchecked data</text>
+<text x="258" y="790" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="807" font-size="14" fill="#544940">Displaced data</text>
+<text x="476" y="790" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="807" font-size="14" fill="#544940">Other data drift</text>
+<rect x="24" y="832" width="667" height="176" rx="2" fill="#fff" stroke="#767676"/>
+<text x="40" y="859" font-size="15" fill="#2a201a">server_de.dll</text>
+<text x="40" y="886" font-size="19" fill="#2a201a">0</text>
+<text x="40" y="903" font-size="14" fill="#544940">Without source</text>
+<text x="258" y="886" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="903" font-size="14" fill="#544940">Stubs</text>
+<text x="476" y="886" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="903" font-size="14" fill="#544940">Near matches</text>
+<text x="40" y="932" font-size="19" fill="#2a201a">0</text>
+<text x="40" y="949" font-size="14" fill="#544940">Size mismatches</text>
+<text x="258" y="932" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="949" font-size="14" fill="#544940">Matched assembly</text>
+<text x="476" y="932" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="949" font-size="14" fill="#544940">Compile errors</text>
+<text x="40" y="978" font-size="19" fill="#2a201a">0</text>
+<text x="40" y="995" font-size="14" fill="#544940">Unchecked data</text>
+<text x="258" y="978" font-size="19" fill="#2a201a">0</text>
+<text x="258" y="995" font-size="14" fill="#544940">Displaced data</text>
+<text x="476" y="978" font-size="19" fill="#2a201a">0</text>
+<text x="476" y="995" font-size="14" fill="#544940">Other data drift</text>
+<rect x="24" y="1020" width="667" height="84" rx="2" fill="#fff" stroke="#767676"/>
+<text x="40" y="1047" font-size="15" fill="#2a201a">Extern declarations · tracked src/</text>
+<text x="40" y="1074" font-size="19" fill="#2a201a">12,596</text>
+<text x="40" y="1091" font-size="14" fill="#544940">Declaration sites</text>
+<text x="258" y="1074" font-size="19" fill="#2a201a">5,551</text>
+<text x="258" y="1091" font-size="14" fill="#544940">Distinct names</text>
+<text x="476" y="1074" font-size="19" fill="#2a201a">4,700</text>
+<text x="476" y="1091" font-size="14" fill="#544940">No definition in src/</text>
 </g>
 </svg>
