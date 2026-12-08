@@ -5,10 +5,9 @@
 `uv run --frozen rebrew status --all-targets --json` reads stored function
 verdicts. C matches are object `EXACT` plus `RELOC` stored statuses, minus
 whole-function assembly matches; the README status table is the canonical
-count (refresh it with `scripts/refresh_readme_status.py`). The client raw
-builds live under `build/consolidation-baseline-pp/`; this worktree has no
-reference binaries or raw builds, so accounted `.text` and raw-byte scores
-are absent here.
+count (refresh it with `scripts/refresh_readme_status.py`). Client raw
+builds live under `build/consolidation-baseline-pp/` (absent in this
+worktree), so accounted `.text` and raw-byte scores are absent here.
 
 The English server remains byte-identical to its reference (286,720 bytes;
 649 of 652 stored data verdicts verified, 3 unchecked). The German server
@@ -16,10 +15,11 @@ matches 248 of its 249 functions (one `SIZE_MISMATCH` remains) and
 775 of 775 data comparisons.
 [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
-`uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.116.0) reported
+Snapshot taken under Rebrew 6.116.0 (pinned: 6.118.0):
+`uv run --frozen rebrew lint --all-targets --json` reported
 5,301 files passed per target with zero errors. Warnings here are W020
 (inline `__asm` without recorded original-assembly provenance) and W031
-unchecked/stale type bindings (reference binaries absent in this worktree).
+unchecked/stale type bindings.
 
 ## Open work
 

@@ -70,6 +70,9 @@ for p in sorted(Path("src").rglob("Error.c")):
     )
     p.write_text(t, encoding="latin-1", newline="")
     print("guard", p)
+if "--names" in sys.argv and "--data-from" not in sys.argv:
+    print(__doc__.splitlines()[2], file=sys.stderr)
+    raise SystemExit(2)
 if "--names" in sys.argv:
     names_path = sys.argv[sys.argv.index("--names") + 1]
     ref = sys.argv[sys.argv.index("--data-from") + 1]

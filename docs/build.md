@@ -92,7 +92,7 @@ files. To check every tracked listfile from the checkout root, run:
 
 ```sh
 git ls-files -z -- 'CMakeLists.txt' ':(glob)**/CMakeLists.txt' '*.cmake' |
-  xargs -0 uvx --python 3.14 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json --
+  xargs -0 uvx --offline --python 3.14 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json --
 ```
 
 The pinned `cmakelang` release needs Python 3.14 because its lexer fails

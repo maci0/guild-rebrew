@@ -21,6 +21,9 @@ import tomllib
 from rebrew.cli import require_config
 from rebrew.metadata.functions import load_metadata
 
+if len(sys.argv) < 4:
+    print(__doc__.splitlines()[2], file=sys.stderr)
+    raise SystemExit(2)
 ref, out_rows, out_names = sys.argv[1:4]
 
 

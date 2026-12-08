@@ -20,6 +20,9 @@ from rebrew.cli import require_config
 from rebrew.metadata.anchors import add_address_anchor
 from rebrew.metadata.functions import record_function_rows, set_fields_batch
 
+if len(sys.argv) < 2:
+    print(__doc__.splitlines()[2], file=sys.stderr)
+    raise SystemExit(2)
 rows = json.loads(Path(sys.argv[1]).read_text())
 apply = "--apply" in sys.argv
 by_file = defaultdict(list)
