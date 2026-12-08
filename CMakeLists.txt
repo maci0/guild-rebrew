@@ -10,6 +10,15 @@ include(CMakePushCheckState)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
+# Shipped mode is Release: CMAKE_C_FLAGS_RELEASE carries no optimization of
+# its own; per-function /O2 resolves from metadata. Default an unconfigured
+# tree to Release so plain `cmake --build build` cannot silently produce the
+# Makefile generator's empty-config build with no visible sign.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release RelWithDebInfo MinSizeRel)
+endif()
+
 # Watch membership here; metadata still selects each target's sources.
 file(GLOB_RECURSE rebrew_sources CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/src/*.c"
@@ -358,7 +367,7 @@ if(EXISTS "${CLANGFORMAT_BIN}")
     if(CLANGFORMAT_VERSION VERSION_GREATER_EQUAL "${CLANGFORMAT_VERSION_REQUIRED}")
       string(REPLACE ";" "\n" rebrew_sources_lines "${rebrew_sources}")
       file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt" "${rebrew_sources_lines}\n")
-      add_custom_target(clang-format ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
+      add_custom_target(clang-format ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt" EXCLUDE_FROM_ALL)
     endif()
   endif()
 endif()
@@ -370,5 +379,6 @@ if(MSVC_FOR_DECOMP AND TARGET server_dll)
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     COMMENT "Verify raw server.dll against the reference"
+    EXCLUDE_FROM_ALL
     VERBATIM)
 endif()
