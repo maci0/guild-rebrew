@@ -1,4 +1,4 @@
-# Guild Rebrew
+# ![Guild Rebrew](docs/assets/guild-rebrew.png)
 
 A C89 reconstruction of Europa 1400: The Guild. The goal is to recover one
 shared source tree and reproduce the raw MSVC6 builds of the English and German
@@ -29,26 +29,6 @@ the configured build artifacts at original offsets. [Current work](docs/TODO.md)
 Code accounting includes libraries and padding. C matches count object
 `EXACT`, linked `EXACT` and `RELOC`, excluding whole-function assembly.
 
-### Naming and C matches
-
-Function naming covers the same non-library catalog as the C match count.
-Named functions include attested and inferred names. Generated labels
-include `fcn_00401234` and `FUN_00401234`. Data counts use
-`rebrew data status` for tracked symbols. Naming and byte verification are
-independent. [Naming conventions](docs/naming_conventions.md)
-
-<!-- status:start -->
-Snapshot inputs through 2026-12-08.
-
-| Target | C matches | Named functions | Generated | Unnamed | Named data | Generated | Unnamed |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `server.dll` | 251 / 251 | 251 | 0 | 0 | 653 | 0 | 0 |
-| `Europa1400Gold_TL.exe` | 4,508 / 5,256 | 5,168 | 88 | 0 | 3,277 | 9 | 5 |
-| `Europa1400Gold.exe` | 3,367 / 4,410 | 4,065 | 345 | 0 | 2,403 | 38 | 67 |
-| `GildeGold_TL.exe` | 3,892 / 4,867 | 4,502 | 365 | 0 | 3,012 | 7 | 0 |
-| `server_de.dll` | 249 / 249 | 249 | 0 | 0 | 776 | 0 | 0 |
-<!-- status:end -->
-
 ### Reconstruction metrics
 
 ![Code-byte accounting, C function matches and raw-file comparison for each target](docs/assets/reconstruction-status.svg)
@@ -60,6 +40,25 @@ Snapshot inputs through 2026-12-08.
 ### Data verification
 
 ![Verified initialized data bytes, verified data records and exact placement](docs/assets/data-verification.svg)
+
+### Outstanding work
+
+![Function stubs and incomplete matches, unverified data, and explicit extern declaration counts](docs/assets/outstanding-work.svg)
+
+The extern panel counts explicit declarations in tracked `src/` files.
+Names without a definition there may be supplied by libraries, the SDK, or scaffolds.
+
+### Naming coverage
+
+![Named, generated and unnamed function and data counts by target](docs/assets/catalog-naming.svg)
+
+![Source variable and parameter counts by placeholder pattern](docs/assets/variable-naming.svg)
+
+Function counts use the non-library catalog. Data counts use `rebrew data status`.
+Source counts cover parsed declarations in tracked C files and headers under
+`src/`, excluding extern-only declarations and prototype parameters.
+Placeholder patterns include `g_00401234`, `local_10`, `uVar1`, `param_1`, and `a2`.
+[Naming conventions](docs/naming_conventions.md)
 
 <details>
 <summary>Refresh status graphics</summary>

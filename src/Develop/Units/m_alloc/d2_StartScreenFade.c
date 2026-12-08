@@ -32,7 +32,7 @@ Sprite* d2_StartScreenFade(int a1, int a2, int a3, int a4, int textureName, int 
 	if (i >= 0x20) {
 		return 0;
 	}
-	sprite = m_alloc(100, s_67d8b0);
+	sprite = m_alloc(100, str_d2_fadeinfo);
 	sprite->a1 = a1;
 	sprite->a2 = a2;
 	sprite->a3 = a3;

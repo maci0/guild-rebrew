@@ -26,7 +26,7 @@ extern char str_Misc_Loading_game[];
 extern int d2_LoadingScreenFormId;
 #include "Develop/client_types.h"
 extern Page_1038144 d2_FormPageWindows[];
-extern struct ctlinfo g_1015f50[];
+extern struct ctlinfo d2_WindowVerticalMetricsView[];
 
 void d2_ClearScreen(void);
 void d2_UpdateViewportCenter(int);
@@ -92,8 +92,8 @@ void d2_ShowLoadingScreen(void)
 	d2_CenterWindowAxes(LOADING_WINDOW_INDEX, 1);
 #else
 	d2_PositionControl(0,
-		d2_ScreenHeight - g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
-		g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h);
+		d2_ScreenHeight - d2_WindowVerticalMetricsView[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
+		d2_WindowVerticalMetricsView[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h);
 	d2_PositionWindow(((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl, 1);
 #endif
 	d2_SetForm(d2_LoadingScreenFormId, 1);

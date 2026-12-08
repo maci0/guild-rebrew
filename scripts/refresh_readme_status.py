@@ -1,14 +1,52 @@
 """Refresh README statistics and graphs from the pinned Rebrew environment."""
 
 import json
+import re
 import subprocess
 from collections import Counter
+from html import escape
 from pathlib import Path
 
+from rebrew.c_syntax.parser import (
+    declares_function,
+    find_declarator_identifier,
+    iter_c_nodes,
+    mask_msvc_syntax,
+    parse_c_structure,
+)
 from rebrew.config import load_config
 from rebrew.metadata.functions import load_metadata
 from rebrew.naming import external_vas, inside_annotated_vas, load_data, scope_to_target
 from rebrew.workspace.names import is_placeholder_name
+
+VARIABLE_PLACEHOLDER = re.compile(
+    r"(?:local_[0-9a-fA-F]+|param_?\d+|(?:[a-z]{1,3}Var|[av])\d+"
+    r"|(?:in_stack|unaff|extraout|extraout_var)_.+|(?:DAT|UNK|PTR_DAT)_.+)"
+)
+
+# Relumea dark surfaces and verdict colors from the shared brand guide.
+BACKGROUND, SURFACE, TRACK = "#0b0b0c", "#131316", "#212126"
+INK, MUTED, NAMED, PLACEHOLDER, UNNAMED = "#ededef", "#a3a3ab", "#4cc38a", "#e3b65c", "#a8b8ed"
+PROGRESS_COLORS = {
+    "#101820": BACKGROUND,
+    "#18242f": SURFACE,
+    "#2a3b49": "#28282e",
+    "#394a59": TRACK,
+    "#f1f6fa": INK,
+    "#aebdca": MUTED,
+    "#55dbac": NAMED,
+    "#39bdf8": "#33b6c4",
+    "#c3a7ff": "#d492a8",
+    "#ffc68b": PLACEHOLDER,
+}
+FUNCTION_MAP_COLORS = PROGRESS_COLORS | {
+    "#c3a7ff": "#d99a70",
+    "#bdc5cf": "#b87a90",
+    "#ffc68b": "#8ae1af",
+    "#c16f45": "#a05c54",
+    "#e9a047": "#6c7ea8",
+    "#f16c85": "#f08a80",
+}
 
 
 def capture(*args: str) -> str:
@@ -40,6 +78,198 @@ def function_names(name: str, total: int) -> Counter[str]:
     return counts
 
 
+def source_name_counts() -> tuple[dict[str, Counter[str]], tuple[int, int, int]]:
+    counts = {
+        scope: Counter() for scope in ("File-scope variables", "Local variables", "Parameters")
+    }
+    extern_names = Counter()
+    definitions = set()
+    for path in map(Path, filter(None, capture("git", "ls-files", "-z", "--", "src").split("\0"))):
+        if path.suffix not in {".c", ".h"}:
+            continue
+        source = path.read_text(encoding="utf-8", errors="surrogateescape")
+        tree, raw, _ = parse_c_structure(mask_msvc_syntax(source))
+        for node in iter_c_nodes(tree.root_node):
+            if node.type not in {"declaration", "parameter_declaration", "function_definition"}:
+                continue
+            storage = {
+                child.text
+                for child in node.named_children
+                if child.type == "storage_class_specifier"
+            }
+            if node.type == "function_definition":
+                if b"static" not in storage and (
+                    name := find_declarator_identifier(node.child_by_field_name("declarator"), raw)
+                ):
+                    definitions.add(name)
+                continue
+            if node.has_error:
+                continue
+            parents = set()
+            parent = node.parent
+            while parent is not None:
+                parents.add(parent.type)
+                parent = parent.parent
+            if node.type == "parameter_declaration":
+                if "function_definition" not in parents or parents & {
+                    "compound_statement",
+                    "declaration",
+                    "parameter_declaration",
+                }:
+                    continue
+                scope = "Parameters"
+            else:
+                scope = (
+                    "Local variables"
+                    if "function_definition" in parents
+                    else "File-scope variables"
+                )
+            for declarator in node.children_by_field_name("declarator"):
+                name = find_declarator_identifier(declarator, raw)
+                if not name:
+                    continue
+                if b"extern" in storage and declarator.type != "init_declarator":
+                    extern_names[name] += 1
+                    continue
+                if declares_function(declarator):
+                    continue
+                if scope == "File-scope variables" and b"static" not in storage:
+                    definitions.add(name)
+                placeholder = is_placeholder_name(name) or VARIABLE_PLACEHOLDER.fullmatch(name)
+                counts[scope]["placeholder" if placeholder else "named"] += 1
+    return counts, (
+        sum(extern_names.values()),
+        len(extern_names),
+        len(extern_names.keys() - definitions),
+    )
+
+
+def naming_svg(title, date, groups, categories):
+    height = 74 + sum(46 + 48 * len(rows) for _, rows in groups)
+    description = " ".join(
+        f"{group}. {label}: "
+        + ", ".join(
+            f"{count:,} {category.lower()}"
+            for count, category in zip(values, categories, strict=True)
+        )
+        + "."
+        for group, rows in groups
+        for label, values in rows
+    )
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
+        f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">',
+        f'<title id="title">{escape(title)}</title>',
+        f'<desc id="description">{escape(description)}</desc>',
+        f'<rect width="715" height="{height}" rx="16" fill="{BACKGROUND}"/>',
+        '<g font-family="Archivo, system-ui, sans-serif">',
+    ]
+
+    def label(x, y, text, size, color, anchor="start"):
+        svg.append(
+            f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
+            f'text-anchor="{anchor}">{escape(text)}</text>'
+        )
+
+    label(24, 35, title, 22, INK)
+    label(691, 33, date, 12, MUTED, "end")
+    colors = (NAMED, PLACEHOLDER, UNNAMED)[: len(categories)]
+    columns = (363, 522, 675)[-len(categories) :]
+    for x, category, color in zip(columns, categories, colors, strict=True):
+        label(x, 57, category, 12, color, "end")
+    y = 68
+    for group, rows in groups:
+        card_height = 38 + 48 * len(rows)
+        svg.append(
+            f'<rect x="24" y="{y}" width="667" height="{card_height}" rx="10" fill="{SURFACE}"/>'
+        )
+        label(40, y + 24, group, 15, INK)
+        for index, (text, values) in enumerate(rows):
+            top = y + 34 + 48 * index
+            label(40, top + 15, text, 13, MUTED)
+            for x, count, color in zip(columns, values, colors, strict=True):
+                label(x, top + 15, f"{count:,}", 14, color, "end")
+            svg.append(
+                f'<rect x="40" y="{top + 24}" width="635" height="8" rx="4" fill="{TRACK}"/>'
+            )
+            start = 40.0
+            total = sum(values)
+            for count, color in zip(values, colors, strict=True):
+                if count:
+                    width = 635 * count / total
+                    svg.append(
+                        f'<rect x="{start:.2f}" y="{top + 24}" width="{width:.2f}" height="8" fill="{color}"/>'
+                    )
+                    start += width
+        y += card_height + 8
+    return "\n".join([*svg, "</g>", "</svg>", ""])
+
+
+def outstanding_svg(date, targets, extern_counts):
+    panels = []
+    for target, report in targets.items():
+        functions, data, status = report["functions"], report["data"], report["status"]
+        panels.append(
+            (
+                target,
+                [
+                    ("Without source", functions["total"] - functions["covered"]),
+                    ("Stubs", status.get("STUB", 0)),
+                    ("Near matches", status.get("NEAR_MATCHING", 0)),
+                    ("Size mismatches", status.get("SIZE_MISMATCH", 0)),
+                    ("Matched assembly", report["naked_matched"]),
+                    ("Compile errors", status.get("COMPILE_ERROR", 0)),
+                    ("Unchecked data", data["unchecked"]),
+                    ("Displaced data", data["displaced"]),
+                    ("Other data drift", data["drift"] - data["displaced"]),
+                ],
+            )
+        )
+    panels.append(
+        (
+            "Extern declarations · tracked src/",
+            list(
+                zip(
+                    ("Declaration sites", "Distinct names", "No definition in src/"),
+                    extern_counts,
+                    strict=True,
+                )
+            ),
+        )
+    )
+    height = 74 + sum(48 + 46 * ((len(items) + 2) // 3) for _, items in panels)
+    description = " ".join(
+        f"{name}. " + ", ".join(f"{label}: {count:,}" for label, count in items) + "."
+        for name, items in panels
+    )
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
+        f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">',
+        '<title id="title">Outstanding reconstruction work</title>',
+        f'<desc id="description">{escape(description)}</desc>',
+        f'<rect width="715" height="{height}" rx="16" fill="{BACKGROUND}"/>',
+        '<g font-family="Archivo, system-ui, sans-serif">',
+        f'<text x="24" y="35" font-size="22" fill="{INK}">Outstanding reconstruction work</text>',
+        f'<text x="691" y="33" font-size="12" fill="{MUTED}" text-anchor="end">{escape(date)}</text>',
+    ]
+    y = 54
+    for name, items in panels:
+        card_height = 38 + 46 * ((len(items) + 2) // 3)
+        svg.append(
+            f'<rect x="24" y="{y}" width="667" height="{card_height}" rx="10" fill="{SURFACE}"/>'
+        )
+        svg.append(f'<text x="40" y="{y + 24}" font-size="15" fill="{INK}">{escape(name)}</text>')
+        for index, (label, count) in enumerate(items):
+            row, column = divmod(index, 3)
+            x, top = 40 + column * 218, y + 41 + row * 46
+            svg.append(f'<text x="{x}" y="{top + 13}" font-size="16" fill="{INK}">{count:,}</text>')
+            svg.append(
+                f'<text x="{x}" y="{top + 30}" font-size="12" fill="{MUTED}">{escape(label)}</text>'
+            )
+        y += card_height + 10
+    return "\n".join([*svg, "</g>", "</svg>", ""])
+
+
 def main() -> None:
     snapshot = capture("rebrew", "status", "--all-targets", "--json")
     targets = json.loads(snapshot)["targets"]
@@ -49,48 +279,60 @@ def main() -> None:
     date = capture(
         "git", "log", "-1", "--format=%cs", "--", "src", "db", "layout", "rebrew-*.toml"
     ).strip()
-    lines = [
-        f"Snapshot inputs through {date}.",
-        "",
-        "| Target | C matches | Named functions | Generated | Unnamed | Named data | Generated | Unnamed |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
+    groups = []
     for name, target in targets.items():
         total = target["functions"]["total"]
         names = function_names(name, total)
         data = data_names[name]
         c_matches = sum(target["status"].get(key, 0) for key in ("EXACT", "RELOC"))
         c_matches -= target["naked_matched"]
-        lines.append(
-            f"| `{name}` | {c_matches:,} / {total:,} | {names['named']:,} | "
-            f"{names['generated']:,} | {names['unnamed']:,} | {data['meaningful']:,} | "
-            f"{data['generated']:,} | {data['unnamed']:,} |"
+        groups.append(
+            (
+                f"{name} · {c_matches:,} / {total:,} C matches",
+                [
+                    ("Functions", tuple(names[key] for key in ("named", "generated", "unnamed"))),
+                    ("Data", tuple(data[key] for key in ("meaningful", "generated", "unnamed"))),
+                ],
+            )
         )
+    source_counts, extern_counts = source_name_counts()
+    variables = [
+        (scope, (counts["named"], counts["placeholder"])) for scope, counts in source_counts.items()
+    ]
 
-    readme = Path("README.md")
-    before, section = readme.read_text().split("<!-- status:start -->\n")
-    _, after = section.split("<!-- status:end -->")
+    assets = Path("docs/assets")
     outputs = {
-        readme: before
-        + "<!-- status:start -->\n"
-        + "\n".join(lines)
-        + "\n<!-- status:end -->"
-        + after
+        assets
+        / "catalog-naming.svg": naming_svg(
+            "Function and data naming", date, groups, ("Named", "Generated", "Unnamed")
+        ),
+        assets
+        / "variable-naming.svg": naming_svg(
+            "C variable naming",
+            date,
+            [("Source declarations", variables)],
+            ("Other names", "Placeholders"),
+        ),
+        assets / "outstanding-work.svg": outstanding_svg(date, targets, extern_counts),
     }
     for mode, filename in (
         ("summary", "reconstruction-status.svg"),
         ("map", "function-map.svg"),
         ("data", "data-verification.svg"),
     ):
-        outputs[Path("docs/assets") / filename] = subprocess.run(
+        progress = subprocess.run(
             ["rebrew", "coverage", "progress-svg", "--mode", mode, "--date", date],
             input=snapshot,
             text=True,
             stdout=subprocess.PIPE,
             check=True,
         ).stdout
+        colors = FUNCTION_MAP_COLORS if mode == "map" else PROGRESS_COLORS
+        outputs[assets / filename] = re.sub(
+            "|".join(colors), lambda match, colors=colors: colors[match[0]], progress
+        )
     for path, content in outputs.items():
-        if path.read_text() != content:
+        if not path.exists() or path.read_text() != content:
             path.write_text(content)
             print(f"Updated {path}")
 

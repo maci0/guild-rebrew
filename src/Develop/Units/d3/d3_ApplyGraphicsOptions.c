@@ -31,7 +31,7 @@ extern float io_OptGfxScaleMaster;
 extern float io_OptGfxGammaChannels[3];
 extern float io_OptGfxGammaMaster;
 extern unsigned char ch_DefaultMirrorFlag;
-extern int g_104336c;
+extern int rd_SupermapSceneSource;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_FogDistanceScale;
 extern char d3_Universes[];
@@ -76,7 +76,7 @@ void d3_ApplyGraphicsOptions(void)
 		width = 0x40;
 		hi = 1;
 	}
-	d3_UpdateSceneDetailLevel(g_104336c, 0);
+	d3_UpdateSceneDetailLevel(rd_SupermapSceneSource, 0);
 	if (g_776666 == 0) {
 		depth = 2;
 	} else if (g_776666 == 1) {

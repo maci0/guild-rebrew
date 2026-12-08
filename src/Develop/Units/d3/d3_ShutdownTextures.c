@@ -6,7 +6,7 @@ extern unsigned int d3_TextureBankCount;
 extern int d3_TextureScrollUOffsets[32];
 extern int d3_NextTextureId;
 extern int d3_TextureScrollLastTick;
-extern int g_6b8af0;
+extern int d3_TextureReloadResetState;
 
 void d3_ReleaseTexture(char* p);
 
@@ -48,5 +48,5 @@ void d3_ShutdownTextures(void)
 	d3_TextureScrollUOffsets[0] = 0;
 	d3_NextTextureId = 0;
 	d3_TextureScrollLastTick = gm_GameTicks;
-	g_6b8af0 = 0;
+	d3_TextureReloadResetState = 0;
 }

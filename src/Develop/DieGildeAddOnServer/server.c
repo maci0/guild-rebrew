@@ -1809,9 +1809,9 @@ void srv_FormatStatIdentity(unsigned char* entity, char* out)
 		name = srv_EntityKindNames[entity[2]];
 	sprintf(out, "%i\t%i\t%i\t%s\t%s\t%i\t%s\t%i\t%s\t%s\t%s\t%s\t",
 	    gm_CurrentYear, *(int*) (entity + 4), *(unsigned short*) entity, name,
-	    entity + 0x30, entity[8], g_14a6544[entity[9]], *(unsigned short*) (entity + 0xa),
-	    g_14a6538[entity[0xc]], g_14a5770[entity[0xd]], g_14a57e0[entity[0x164]],
-	    g_14a5b54[entity[0x165]]);
+	    entity + 0x30, entity[8], txt_TextEntries_view_at_4644[entity[9]], *(unsigned short*) (entity + 0xa),
+	    txt_TextEntries_view_at_4632[entity[0xc]], txt_TextEntries_view_at_1104[entity[0xd]], txt_TextEntries_view_at_1216[entity[0x164]],
+	    txt_TextEntries_view_at_2100[entity[0x165]]);
 }
 #endif
 

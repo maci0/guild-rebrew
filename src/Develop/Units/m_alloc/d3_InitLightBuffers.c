@@ -3,7 +3,7 @@
 
 extern float d3_FloorLightFalloffTable[0x400];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6b8700;
+extern int d3_LightBufferResetSlot;
 extern void* d3_ActiveLights;
 extern int d3_MaxLightListCount;
 extern int d3_LightSortCount;
@@ -23,7 +23,7 @@ void d3_InitLightBuffers(int nlist, int nactive)
 		d3_FloorLightFalloffTable[i] = 1.0f - (float) acos(i * 0.0009765625f) * 0.63661975f;
 	}
 	d3_MaxActiveLights = nactive;
-	g_6b8700 = 0;
+	d3_LightBufferResetSlot = 0;
 	d3_ActiveLights = m_alloc(nactive * 12, str_d3l_ActiveLights);
 	d3_MaxLightListCount = nlist;
 	d3_LightSortCount = 0;

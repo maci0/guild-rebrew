@@ -31,7 +31,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigned char f
 	b2[0] = str_empty[0];
 	memset(&b2[1], 0, 255);
 	if (entityIndex < 0 || entityIndex >= 0x300) {
-		strcpy(out, g_14a6544[4]);
+		strcpy(out, txt_TextEntries_view_at_4644[4]);
 		return 0;
 	}
 	if (entityIndex != 0xfffe) {
@@ -39,7 +39,7 @@ int io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigned char f
 	} else {
 		memset(loc, 0, 0x21c);
 		p = loc;
-		strcpy((char*) p + 0x30, g_14a5770[2]);
+		strcpy((char*) p + 0x30, txt_TextEntries_view_at_1104[2]);
 	}
 	if (p == (unsigned char*) gm_CityEntity) {
 		strcpy(out, gm_TownTable + gm_ActiveTownIndex * 0x2f4);

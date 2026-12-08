@@ -8,8 +8,8 @@ extern int cut_DuelHudFormId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern float flt_0_002;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
-extern char g_9b1210[];
-extern char g_9b156c[];
+extern char cut_TrialVoteRecord1Field84[];
+extern char cut_TrialVoteRecord2Field84[];
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int id);
@@ -670,7 +670,7 @@ int cut_RunProzess(int a0)
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "1");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer2.esc", (int) "1");
 	if (msg.id[3] >= 0) {
-		x74 = *(int*) (g_9b1210 + i * 0x35c);
+		x74 = *(int*) (cut_TrialVoteRecord1Field84 + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-1.esc", (int) "");
 		d2_SetForm(cut_DuelHudFormId, 0);
 		nam = gm_LookupEntityRecordById(msg.id[3]);
@@ -678,14 +678,14 @@ int cut_RunProzess(int a0)
 		io_AppendText((char*) (0x1528), *(unsigned short*) nam);
 		cut_WaitTicks(2);
 		io_AppendText((char*) (x74 + 0x152c));
-		votes = cut_RandMod(3) + *(int*) (g_9b1210 + i * 0x35c) * 3;
+		votes = cut_RandMod(3) + *(int*) (cut_TrialVoteRecord1Field84 + i * 0x35c) * 3;
 		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
 		cut_WaitTicks(2);
-		acc += *(int*) (g_9b1210 + i * 0x35c);
+		acc += *(int*) (cut_TrialVoteRecord1Field84 + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "2");
 	}
 	if (msg.id[4] != -1) {
-		x74 = *(int*) (g_9b156c + i * 0x35c);
+		x74 = *(int*) (cut_TrialVoteRecord2Field84 + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-2.esc", (int) "");
 		d2_SetForm(cut_DuelHudFormId, 0);
 		nam = gm_LookupEntityRecordById(msg.id[4]);
@@ -693,10 +693,10 @@ int cut_RunProzess(int a0)
 		io_AppendText((char*) (0x1528), *(unsigned short*) nam);
 		cut_WaitTicks(2);
 		io_AppendText((char*) (x74 + 0x152c));
-		votes = cut_RandMod(3) + *(int*) (g_9b156c + i * 0x35c) * 3;
+		votes = cut_RandMod(3) + *(int*) (cut_TrialVoteRecord2Field84 + i * 0x35c) * 3;
 		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_6_ABSTIMMUNG_ERGEBNISSE", votes, 0x64);
 		cut_WaitTicks(2);
-		acc += *(int*) (g_9b156c + i * 0x35c);
+		acc += *(int*) (cut_TrialVoteRecord2Field84 + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer2.esc", (int) "2");
 	}
 	/* 0x4deb1c */

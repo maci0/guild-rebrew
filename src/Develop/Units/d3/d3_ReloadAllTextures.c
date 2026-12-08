@@ -29,5 +29,5 @@ void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress)
 			done++;
 		}
 	}
-	g_6b8af0 = 0;
+	d3_TextureReloadResetState = 0;
 }

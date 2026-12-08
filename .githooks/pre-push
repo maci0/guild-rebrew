@@ -15,7 +15,7 @@ if ! git diff --quiet HEAD -- src db layout references stubs CMakeLists.txt cmak
 fi
 
 uv run --frozen python scripts/refresh_readme_status.py
-if ! git diff --quiet HEAD -- README.md docs/assets/reconstruction-status.svg docs/assets/function-map.svg docs/assets/data-verification.svg; then
+if ! git diff --quiet HEAD -- README.md docs/assets/reconstruction-status.svg docs/assets/function-map.svg docs/assets/data-verification.svg docs/assets/catalog-naming.svg docs/assets/variable-naming.svg docs/assets/outstanding-work.svg; then
     echo "Commit the refreshed README and graphs, then push again." >&2
     exit 1
 fi

@@ -13,7 +13,7 @@ unsigned short gm_RandomMod(int n);
 void cm_SendLogAction(char* s);
 void cm_SendCopyEntityData(char* msg);
 void cm_SendTraceEnd(char* s);
-extern char s_67fb40[];
+extern char str_aip_ExecDrohen[];
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float gm_RandomFloat01(void);
@@ -67,7 +67,7 @@ int aip_ExecDrohen(char* actor, int a2, char* x)
 	if (!target) {
 		return 0;
 	}
-	cm_SendLogAction(s_67fb40);
+	cm_SendLogAction(str_aip_ExecDrohen);
 	f = gm_CalcSkillDuelScore(actor, (char *) target, 4);
 	if (gm_RandomFloat01() + f >= 1.0f) {
 		msg[4] = 0x2e;
@@ -79,7 +79,7 @@ int aip_ExecDrohen(char* actor, int a2, char* x)
 		cm_SendCopyEntityData(msg);
 	}
 	cm_RequestModifyHealth(*(int*) (actor + 4), -2);
-	cm_SendTraceEnd(s_67fb40);
+	cm_SendTraceEnd(str_aip_ExecDrohen);
 	return 1;
 }
 

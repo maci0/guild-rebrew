@@ -35,8 +35,8 @@ typedef int(* handler_func)(unsigned char* pkt, int param);
 
 
 #ifndef REBREW_SERVER
-extern char* g_14a5770[];
-extern char* g_14a6544[];
+extern char* txt_TextEntries_view_at_1104[];
+extern char* txt_TextEntries_view_at_4644[];
 #endif
 
 #endif /* SERVER_INTERNAL_H */

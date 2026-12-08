@@ -758,7 +758,7 @@ extern unsigned char gm_EntityBlockedField[];
 extern short io_CursorXGold;
 extern short io_CursorYGold;
 extern short io_PolledCursorX;
-extern char s_67d8b0[];
+extern char str_d2_fadeinfo[];
 extern unsigned short shp_HalfPixelMask16;
 int shp_InitRenderState(int suppressDraw, int blendMode);
 extern unsigned char shp_KeyColorBlue[3];

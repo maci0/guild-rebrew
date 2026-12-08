@@ -1,4 +1,4 @@
-extern int g_62c418;
+extern int d2_InfoPanelChildWindowId;
 extern int *g_6f2f60;
 extern int g_770b80[];
 extern int g_6ed938;
@@ -15,7 +15,7 @@ void d2_CreateInfoPanelChild(int parent, short x, short y, unsigned int index, i
 {
     int *p;
 
-    if (g_62c418 == -1)
+    if (d2_InfoPanelChildWindowId == -1)
     {
         p = &g_6f3844;
         do
@@ -27,8 +27,8 @@ void d2_CreateInfoPanelChild(int parent, short x, short y, unsigned int index, i
         while ((int)p < (int)&g_6f3874);
 
         g_6f2f60 = &g_770b80[(index & 0xffff) * 135];
-        g_62c418 = d2_CreateChildWindow(x, y, 0xcd, 0xc4, 0x10, parent);
-        d2_AddElementToWindow(0, 0, 0x587, g_62c418);
+        d2_InfoPanelChildWindowId = d2_CreateChildWindow(x, y, 0xcd, 0xc4, 0x10, parent);
+        d2_AddElementToWindow(0, 0, 0x587, d2_InfoPanelChildWindowId);
         d2_CreateChildWindow(0, 0x2c, g_6ed980[4], 0x1e, 0x110, g_6ed938);
         g_f8f39c[g_6ed938 * 482] = 0x54;
         io_AppendText(text);

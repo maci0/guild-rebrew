@@ -4,7 +4,7 @@ extern char str_fmt_i[];
 /* Native chart code updates only the low byte of the plot radius. */
 #define PLOT_RADIUS_BYTE (*(unsigned char*) &d2_PlotRadius)
 extern int d2_WindowMetricsView;
-extern int g_1015f50;
+extern int d2_WindowVerticalMetricsView;
 #ifndef REBREW_GOLD
 extern char *d2_Controls;
 #endif
@@ -49,7 +49,7 @@ void io_FormatTextBuffer(char *, char *, ...);
 #define CHART_WIDTH (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].width)))
 #define CHART_VALUE (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_070)))
 #define CHART_WINDOW_WIDTH (*(int*) ((char*) &d2_WindowMetricsView + win * 0x3cc))
-#define CHART_WINDOW_HEIGHT (*(int*) ((char*) &g_1015f50 + win * 0x3cc))
+#define CHART_WINDOW_HEIGHT (*(int*) ((char*) &d2_WindowVerticalMetricsView + win * 0x3cc))
 #define CHART_PERCENT "%i%"
 #endif
 

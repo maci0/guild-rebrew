@@ -7,8 +7,8 @@ extern int d2_NetLobbyForm;
 extern int txt_MaleTitleFirst;
 extern int txt_FemaleTitleFirst;
 extern int g_14a595c[];
-extern int g_14a57e0[];
-extern int g_14a6538[];
+extern int txt_TextEntries_view_at_1216[];
+extern int txt_TextEntries_view_at_4632[];
 extern int g_14b5d40;
 extern int g_14b5d44;
 extern unsigned char g_779c70;
@@ -64,10 +64,10 @@ void d2_DrawNetLobbyPlayerInfo(void)
 	if (g_779c70 == 1)
 		v = g_14a595c[g_779c6b];
 	else
-		v = g_14a57e0[g_779c6b];
+		v = txt_TextEntries_view_at_1216[g_779c6b];
 	sprintf(buf, "%s: %s", g_14b5d40, v);
 	D2_SHOW_TXT_CALL(i, x, buf, d2_CurrentWindowId);
-	v = g_14a6538[g_779c71];
+	v = txt_TextEntries_view_at_4632[g_779c71];
 	sprintf(buf, "%s: %s", g_14b5d44, v);
 	y = x + y;
 	D2_SHOW_TXT_CALL(i, y, buf, d2_CurrentWindowId);

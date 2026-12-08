@@ -6,14 +6,14 @@
 #include "Develop/Units/vfs/vfs.h"
 
 #include "Develop/Units/d3/d3_building_anim_slot.h"
-extern int gv_00675318;
+extern int ch_AttachAniFrameValue;
 int d3_GetContextIndex(int object);
 
 #if defined(REBREW_GOLD)
 /* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
 int d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
-#define gv_00675318 (*(int*)0x5f12a0)
+#define ch_AttachAniFrameValue (*(int*)0x5f12a0)
 #endif
 
 
@@ -59,7 +59,7 @@ char* ch_AttachAni(char* obj, char* name, unsigned char force)
 #if defined(REBREW_GOLDDE)
             int frame = ch_AttachFrameValue;
 #else
-            int frame = gv_00675318;
+            int frame = ch_AttachAniFrameValue;
 #endif
             ((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = frame;
         }

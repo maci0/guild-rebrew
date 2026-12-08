@@ -1,4 +1,4 @@
-extern int g_14b52fc;
+extern int he_AssassinActionActiveMessage;
 
 
 
@@ -12,7 +12,7 @@ int he_HasNoActiveAssassinAction(void* entry)
 
 	match = he_HasActiveAction0x99(*(int*) ((char*) entry + 1));
 	if (match != 0) {
-		d2_ShowModalMessageBox(g_14b52fc, 0);
+		d2_ShowModalMessageBox(he_AssassinActionActiveMessage, 0);
 	}
 	return match == 0;
 }

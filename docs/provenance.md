@@ -38869,3 +38869,17 @@ Named 60 English and 19 German entries. Layout spans use their bounding map symb
 ## 2026-12-08: verify embedded server data
 
 Verified the eight-byte `VC20XC00` spans in `.text` at English `0x1001e7d4` and German `0x1001ceb4`. The byte-identical raw links establish contents and placement. Both spans record EXACT through Rebrew's verifier and locked writer. The status graph now shows 548/548 English and 675/675 German data rows verified, with zero unchecked or displaced rows. Decision owner: repository maintainer.
+
+## 2026-12-08: name remaining client data entries
+
+Named 45 Gold, 14 GoldTL, and seven German client entries from native operands, literal bytes, source declarations, and link maps. Removed 60 section-only Gold rows carried over from GoldTL. The tracked operand maps and edition-specific source confirm the Gold identities at different addresses. Existing owners, extents, and established names stayed intact. Fresh comparisons retained the six recorded Gold placement mismatches. Added separate source variable and parameter placeholder counts to the README refresh. Decision owner: repository maintainer.
+
+Propagated 18 reviewed identifiers into C and comparison scaffolds. Retained analysis-only labels where the native owner or a separate scaffold identity could not be reconciled. Both rebuilt server DLLs remain byte-identical and both client comparison targets link. Rebound 14 type fingerprints against unchanged native sizes and member offsets. The README uses generated Relumea-colored SVGs for progress, outstanding work, and naming counts. The extern inventory distinguishes declaration sites, distinct names, and names without in-tree definitions. Decision owner: repository maintainer.
+
+## 2026-12-08 Guild Rebrew logo
+
+Added a guildhall woodcut with a pixelated edge to identify the reconstruction in the README. The maintainer requested the logo. Verified the lettering and local image path.
+
+At the maintainer’s request, replaced the square fragments with incoming hexadecimal bytes forming a stone arch. Checked the revised banner and README reference.
+
+Selected the isometric title-screen banner for its early-2000s game styling and clear wireframe-to-stone transition. Retained the painted box-art runner-up. Both carry the Guild Rebrew title.

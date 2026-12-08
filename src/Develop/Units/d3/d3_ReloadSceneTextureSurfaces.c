@@ -45,5 +45,5 @@ void d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS cb)
 			done++;
 		}
 	}
-	g_6b8af0 = 0;
+	d3_TextureReloadResetState = 0;
 }

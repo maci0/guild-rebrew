@@ -516,6 +516,10 @@ definition_hash = "b216de7d93c771bdbbede7a0cb95d10de4ecc1992f9dd71983f4f7aa33b5e
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x005ebc00"]
 section = ".rdata"
+name = "flt_neg_0_000001"
+note = "Gold fmul at 0x45d975 reads binary32 0xb58637bd, which round-trips as -0.000001."
+updated_by = "data"
+updated_at = "2026-12-08T03:39:52+00:00"
 
 ["GOLD.0x005ece40"]
 file = "src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c"
@@ -582,11 +586,12 @@ measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x005ee020"]
 section = ".rdata"
 type = "float"
-name = "g_662d34"
+name = "flt_0_6"
 size = 4
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:55:56+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x00662d34: .rdata float literal 0.6f used in gm_CalcSkillDuelScore.c."
 
 ["GOLD.0x005ee8e0"]
 file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
@@ -1242,12 +1247,14 @@ definition_hash = "8cd253579ffd582ab474e68efae0a982c5a04acef5981191563d305912ea5
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x005feb8c"]
 file = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
-name = "s_67d8b0"
+name = "str_d2_fadeinfo"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_str_d2_fadeinfo"
+note = "Native bytes spell d2:fadeinfo. The xref at 0x4767e2 pushes this allocation tag."
 
 ["GOLD.0x005feb8c".verification]
 status = "DISPLACED"
@@ -1556,24 +1563,26 @@ definition_hash = "88d376b7190ee98ce571e49336bd8737887a426036c1c4439823a39399215
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0060ec70"]
 file = "src/Develop/DieGildeAddOnServer/server.c"
-name = "g_68d9a0"
+name = "amt_OfficeAffinityMatrix"
 kind = "GLOBAL"
 type = "float[7][7]"
 size = 196
 section = ".data"
 storage_kind = "alias"
 link_symbol = "_g_office_float_table"
-note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8."
+note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8. Reviewed name ledger GOLDTL.0x0068d9a0: issue 7 (it-was-working-yesterday), tag S: 7x7 f32 office bonus matrix by tiers; data/body: rebrew-data.toml alias link_symbol _g_office_float_table matching aemter.c:312 and server.c:2419 amt_GetOfficeAffinity."
 updated_by = "verify"
-updated_at = "2026-10-17T12:44:33+00:00"
+updated_at = "2026-12-08T03:42:05+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x0060ec70".verification]
 status = "DISPLACED"
+input_hash = "1ad80e6c3838e32f3cd8dc2ab6ab5703ce7f8ed8281ac197328537da78aaabb8"
+definition_hash = "93e183eedb5655e7899d611bdb78675683c954a7bbc29bc5d72d66b19957a668"
+built_va = "0x59b1d0"
+placement_method = "link-symbol"
 writer = "verify"
-input_hash = "342e86dc604d99c13ddd3aecbf41a4a2888d89628c14128a18898e026611a466"
-definition_hash = "1d3c37af5ca978f8a2d1f8a383e0ef5b33a4d8141ce1f00c69f8ac1951344e89"
-measured_at = "2026-10-17T12:44:33+00:00"
+measured_at = "2026-12-08T03:42:05+00:00"
 ["GOLD.0x0060ed38"]
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "g_office_role_templates"
@@ -1939,16 +1948,16 @@ definition_hash = "b6ea06d35820974fc983ba79e2ea9b1a687f634eeee188f478959a49030bc
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x006326d4"]
 file = "src/Develop/Units/Msx/msx.h"
-name = "g_6b72b4"
+name = "msx_PrimaryTrackActive"
 kind = "GLOBAL"
 type = "char[]"
 size = 1
 section = ".data"
 storage_kind = "alias"
 backing = "msx_Tracks"
-note = "First track active byte at table-view offset0x104; non-owning one-byte view, no new allocation or byte verdict. The table view does not establish the ultimate allocation owner."
+note = "First track active byte at table-view offset0x104; non-owning one-byte view, no new allocation or byte verdict. The table view does not establish the ultimate allocation owner. Reviewed name ledger GOLDTL.0x006b72b4: src/Develop/Units/Msx/msx.h: alias at msx_Tracks[0]+0x104 tracking active playback flag in msx.h."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:28+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
 
 ["GOLD.0x006326d4".verification]
 status = "VERIFIED"
@@ -2070,6 +2079,10 @@ definition_hash = "495959ac4c7707c386c5609b426e3fe78324684d77724d5a5b557958c3572
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00633264"]
 section = ".data"
+name = "msx_PrimaryTrackActiveScanEnd"
+note = "Gold 0x4242d9 compares against this exclusive bound after advancing 0x128 bytes from 0x6326d4. This bound is the active-byte offset 0x104 past ten msx_Tracks records, not separate storage."
+updated_by = "data"
+updated_at = "2026-12-08T03:39:52+00:00"
 
 ["GOLD.0x006332a8"]
 file = "src/Develop/Units/m_alloc/d3snd_Shutdown.c"
@@ -2416,92 +2429,6 @@ writer = "verify"
 input_hash = "3021f5284ad98c0e6e8c05312200cc6549bcb7f576ddd920cb52b968a3c79330"
 definition_hash = "302a4a42eec50f6f2e4a22c356edf64329b4a7b5e7e8dd24e372fbc8a40810ab"
 measured_at = "2026-10-17T12:44:33+00:00"
-["GOLD.0x006628a8"]
-section = ".data"
-
-["GOLD.0x006628c8"]
-section = ".data"
-
-["GOLD.0x006628d8"]
-section = ".data"
-
-["GOLD.0x006628f8"]
-section = ".data"
-
-["GOLD.0x00662d34"]
-section = ".data"
-
-["GOLD.0x00662dc4"]
-section = ".data"
-updated_by = "data"
-updated_at = "2026-12-07T14:01:15+00:00"
-
-["GOLD.0x006640c0"]
-section = ".data"
-
-["GOLD.0x006641a4"]
-section = ".data"
-
-["GOLD.0x00665b88"]
-section = ".data"
-
-["GOLD.0x00665f08"]
-section = ".data"
-
-["GOLD.0x006761a4"]
-section = ".data"
-
-["GOLD.0x00680bd4"]
-section = ".data"
-
-["GOLD.0x00688118"]
-section = ".data"
-
-["GOLD.0x0068a9cc"]
-section = ".data"
-
-["GOLD.0x0068a9d0"]
-section = ".data"
-
-["GOLD.0x0068a9d4"]
-section = ".data"
-
-["GOLD.0x0068a9d8"]
-section = ".data"
-
-["GOLD.0x0068ff68"]
-section = ".data"
-
-["GOLD.0x00690478"]
-section = ".data"
-
-["GOLD.0x006abb08"]
-section = ".data"
-
-["GOLD.0x006b6008"]
-section = ".data"
-
-["GOLD.0x006b6108"]
-section = ".data"
-
-["GOLD.0x006b6208"]
-section = ".data"
-
-["GOLD.0x006b72b4"]
-section = ".data"
-
-["GOLD.0x006b7d7c"]
-section = ".data"
-
-["GOLD.0x006b7e44"]
-section = ".data"
-
-["GOLD.0x006b7e94"]
-section = ".data"
-
-["GOLD.0x006b7e98"]
-section = ".data"
-
 ["GOLD.0x006b7fac"]
 section = ".data"
 name = "g_6b7fac_gold"
@@ -2515,12 +2442,6 @@ writer = "verify"
 input_hash = "ce2a944747789986e677888083fa087f57448f7b806352cd6f81b961e8df1251"
 definition_hash = "33dd94dd6449290609abdb5cb2c6f450154f620ab94e6709deaa400689a057e8"
 measured_at = "2026-10-21T13:11:11+00:00"
-["GOLD.0x006b8014"]
-section = ".data"
-
-["GOLD.0x006b8300"]
-section = ".data"
-
 ["GOLD.0x006ed918"]
 file = "src/Develop/Units/d2.v1/d2_gui.h"
 name = "d2_FileObjTable"
@@ -2712,6 +2633,10 @@ definition_hash = "6a9b8b20107cfd6b3d61bcf6b28c710a1b828c0b66fcf0b1a72ba94d47e07
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x006f1b88"]
 section = ".data"
+name = "cm_LastCrimeId"
+note = "Gold command handler 0x4c8e70 increments this dword and uses the new ID. ls_LoadSavegame names the same Gold operand cm_LastCrimeId."
+updated_by = "data"
+updated_at = "2026-12-08T03:39:52+00:00"
 
 ["GOLD.0x006f1b9c"]
 file = "src/Develop/DieGildeAddOn/game/gm_GetCityStatsSummary.c"
@@ -3233,39 +3158,6 @@ writer = "verify"
 input_hash = "419f349b57c4bacdbc48883b55aaaedfcf3f1044dfc910a3624b379a9c08e9f4"
 definition_hash = "add83f63a6dc13e970599bcb6d8fd166c842a11206acb8ba606cb2124e5473c9"
 measured_at = "2026-10-17T12:44:33+00:00"
-["GOLD.0x00772f3c"]
-section = ".data"
-
-["GOLD.0x00772f90"]
-section = ".data"
-
-["GOLD.0x007731b8"]
-section = ".data"
-
-["GOLD.0x00773d38"]
-section = ".data"
-
-["GOLD.0x00773d4c"]
-section = ".data"
-
-["GOLD.0x00773d50"]
-section = ".data"
-
-["GOLD.0x00774800"]
-section = ".data"
-
-["GOLD.0x00774970"]
-section = ".data"
-
-["GOLD.0x00774a14"]
-section = ".data"
-
-["GOLD.0x0077dda0"]
-section = ".data"
-
-["GOLD.0x007d1d80"]
-section = ".data"
-
 ["GOLD.0x007d5f80"]
 file = "src/Develop/DieGildeAddOn/game/entity.h"
 name = "g_entity_base"
@@ -3300,9 +3192,6 @@ writer = "verify"
 input_hash = "026774cc2dbefcfb74db62a8c117e69aa240370d7ec00e5d217b04ce38d5d4c6"
 definition_hash = "4b297fbf64852abf34c278d48e4f643c2fc47066f5c8efab346736416c69cc4d"
 measured_at = "2026-10-17T12:44:33+00:00"
-["GOLD.0x007dc440"]
-section = ".data"
-
 ["GOLD.0x007e3f30"]
 file = "src/Develop/rebrew_globals.h"
 name = "g_entity_type_table"
@@ -3372,30 +3261,6 @@ writer = "verify"
 input_hash = "cd8252fbcad726bdca83c7d7de62afa9ba9a94b839f8a008db880cb19b8070b9"
 definition_hash = "890b0bb4b91be5eea2d5c11a86db77a9014eac9d58c7ab570762ef95fd31b8c2"
 measured_at = "2026-10-17T12:44:33+00:00"
-["GOLD.0x007f3b00"]
-section = ".data"
-
-["GOLD.0x007f3b40"]
-section = ".data"
-
-["GOLD.0x007f4ca0"]
-section = ".data"
-
-["GOLD.0x007f4ca4"]
-section = ".data"
-
-["GOLD.0x007f4caa"]
-section = ".data"
-
-["GOLD.0x007f4cc0"]
-section = ".data"
-
-["GOLD.0x0085ab90"]
-section = ".data"
-
-["GOLD.0x00869480"]
-section = ".data"
-
 ["GOLD.0x00889f74"]
 file = "src/Develop/rebrew_globals.h"
 name = "g_entity_ptr"
@@ -3470,12 +3335,24 @@ definition_hash = "56a553c72bb632bd9d7f19edd4c0044562511b2b1532328a5304ba99abab3
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00925128"]
 section = ".data"
+name = "amt_OfficeSlotKindField"
+note = "Inferred field view at amt_OfficeSlots + 8. Gold code at 0x4e5d29, 0x4e608c and 0x4e69b6 accesses the byte across 24-byte slots; see OFFICE_ASSIGN_KIND_BASE in aemter.c."
+updated_by = "data"
+updated_at = "2026-12-08T03:38:52+00:00"
 
 ["GOLD.0x00925510"]
 section = ".data"
+name = "cut_SavedContextIndex"
+note = "Inferred from cut_ExecuteCutscene: Gold 0x4e40d9 saves d3_CurrentContextIndex and 0x4e4671 reads it before restoring the context. The same address is also the one-past amt_OfficeSlots bound in amt_SendOfficeCommand at 0x4e66b4."
+updated_by = "data"
+updated_at = "2026-12-08T03:38:52+00:00"
 
 ["GOLD.0x00925518"]
 section = ".data"
+name = "amt_OfficeSlotKindEnd"
+note = "Inferred one-past bound for the office-kind field scan. Gold amt_FindOfficeSlotByType compares its 24-byte-stride pointer with this address at 0x4e6ed8; it is 42 records after the field base 0x925128."
+updated_by = "data"
+updated_at = "2026-12-08T03:38:52+00:00"
 
 ["GOLD.0x00925520"]
 file = "src/Develop/DieGildeAddOn/game/cut_FindCutsceneById.c"
@@ -3575,27 +3452,10 @@ definition_hash = "54250ae67f29fa1703e7547b6337ad922ea29349787cb3ea9cedd6fd94e95
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00936798"]
 section = ".data"
-
-["GOLD.0x0099f5e0"]
-section = ".data"
-
-["GOLD.0x009a9220"]
-section = ".data"
-
-["GOLD.0x009a9228"]
-section = ".data"
-
-["GOLD.0x009a9610"]
-section = ".data"
-
-["GOLD.0x009a9618"]
-section = ".data"
-
-["GOLD.0x009baae0"]
-section = ".data"
-
-["GOLD.0x009bad98"]
-section = ".data"
+name = "d3_SceneEntriesEnd"
+note = "Inferred one-past bound 696 bytes after d3_SceneEntries. Gold d3_FindFreeSceneEntry and d3_LookupSceneEntry compare their 87-byte-stride scan pointers with this value at 0x4cd360 and 0x4cd39a."
+updated_by = "data"
+updated_at = "2026-12-08T03:38:52+00:00"
 
 ["GOLD.0x00a68c20"]
 file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
@@ -3928,15 +3788,6 @@ writer = "verify"
 input_hash = "f02a03420f92c591f19148cb127e452af301dc820988ac517aa674d90665a399"
 definition_hash = "1f3d01194cd5879b15998ab33991bb109b7b02e400cb1a7c683aa3df221a3a45"
 measured_at = "2026-10-17T12:44:33+00:00"
-["GOLD.0x0100f1dc"]
-section = ".data"
-
-["GOLD.0x01015ea0"]
-section = ".data"
-
-["GOLD.0x0102cbc0"]
-section = ".data"
-
 ["GOLD.0x01432028"]
 file = "src/Develop/Units/vfs/txt_ReleaseTextBank.c"
 name = "txt_TextBankBuffers"
@@ -3957,15 +3808,15 @@ definition_hash = "29129bc0b3332a5be8afdf2671aa4d4859e0d4ac51d1f472eec4f9676f696
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0143a610"]
 file = "src/Develop/DieGildeAddOnServer/server_stats.h"
-name = "g_14a5770"
+name = "txt_TextEntries_view_at_1104"
 kind = "GLOBAL"
 type = "char*[]"
 section = ".data"
 storage_kind = "alias"
-link_symbol = "_g_14a5770"
-note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x450. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+link_symbol = "_txt_TextEntries_view_at_1104"
+note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x450. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Gold statistic formatting indexes this view with entity byte 0xd at Gold 0x4e5928."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 backing = "txt_TextEntries"
 
 ["GOLD.0x0143a610".verification]
@@ -3976,15 +3827,15 @@ definition_hash = "e48191721e7f1078f638c56172760ee1b82d3b84ab9a777b2bd7cbd7d0fa6
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0143a680"]
 file = "src/Develop/DieGildeAddOnServer/server_stats.h"
-name = "g_14a57e0"
+name = "txt_TextEntries_view_at_1216"
 kind = "GLOBAL"
 type = "char*[]"
 section = ".data"
 storage_kind = "alias"
-link_symbol = "_g_14a57e0"
-note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x4c0. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+link_symbol = "_txt_TextEntries_view_at_1216"
+note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x4c0. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Gold statistic formatting indexes this view with entity byte 0x164 at Gold 0x4e591b."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 backing = "txt_TextEntries"
 
 ["GOLD.0x0143a680".verification]
@@ -3995,15 +3846,15 @@ definition_hash = "7bbbb6fa77af40947fbe31952c0273bc2ef86fcfa2fda09fd3f3eb47a1086
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0143a9f4"]
 file = "src/Develop/DieGildeAddOnServer/server_stats.h"
-name = "g_14a5b54"
+name = "txt_TextEntries_view_at_2100"
 kind = "GLOBAL"
 type = "char*[]"
 section = ".data"
 storage_kind = "alias"
-link_symbol = "_g_14a5b54"
-note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x834. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+link_symbol = "_txt_TextEntries_view_at_2100"
+note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x834. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Gold statistic formatting indexes this view with entity byte 0x165 at Gold 0x4e590b."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 backing = "txt_TextEntries"
 
 ["GOLD.0x0143a9f4".verification]
@@ -4032,15 +3883,15 @@ definition_hash = "31c9ad6c2101d617ab5080c43685c171e9e151aa9636b0d2abb99ac0daf4d
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0143b3d8"]
 file = "src/Develop/DieGildeAddOnServer/server_stats.h"
-name = "g_14a6538"
+name = "txt_TextEntries_view_at_4632"
 kind = "GLOBAL"
 type = "char*[]"
 section = ".data"
 storage_kind = "alias"
-link_symbol = "_g_14a6538"
-note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x1218. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+link_symbol = "_txt_TextEntries_view_at_4632"
+note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x1218. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Gold statistic formatting indexes this view with entity byte 0xc at Gold 0x4e5935."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 backing = "txt_TextEntries"
 
 ["GOLD.0x0143b3d8".verification]
@@ -4051,15 +3902,15 @@ definition_hash = "cb361a315f6bc7cfcdf2014de5568e0c5958e3a66333865b73760bb17efb3
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x0143b3e4"]
 file = "src/Develop/DieGildeAddOnServer/server_stats.h"
-name = "g_14a6544"
+name = "txt_TextEntries_view_at_4644"
 kind = "GLOBAL"
 type = "char*[]"
 section = ".data"
 storage_kind = "alias"
-link_symbol = "_g_14a6544"
-note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x1224. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+link_symbol = "_txt_TextEntries_view_at_4644"
+note = "Inferred existing declaration label for runtime name pointers. The verified native indexed operand establishes pointer-sized entries in the zero-filled virtual tail, not complete array extent or storage owner. Declaration only; no additional allocation, backing owner or linked-client data verdict. Native text-pointer table view: backing txt_TextEntries, byte offset 0x1224. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Gold statistic formatting indexes this view with entity byte 9 at Gold 0x4e5949."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 backing = "txt_TextEntries"
 
 ["GOLD.0x0143b3e4".verification]
@@ -6602,13 +6453,15 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b8700"]
 file = "src/Develop/Units/m_alloc/d3_ResetLightBuffers.c"
-name = "g_6b8700"
+name = "d3_LightBufferResetSlot"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 size = 4
+link_symbol = "_d3_LightBufferResetSlot"
+note = "Inferred label limited to observed behavior. All three original references zero this dword while initializing, releasing, or collecting scene light buffers (0x450a7f, 0x450af7, 0x450cf4). No read establishes additional semantics. The GoldTL map supplies the existing comparison symbol."
 
 ["GOLDTL.0x006b8700".verification]
 status = "DISPLACED"
@@ -8062,16 +7915,17 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014b52fc"]
 file = "src/Develop/DieGildeAddOn/game/he_HasNoActiveAssassinAction.c"
-name = "g_14b52fc"
+name = "he_AssassinActionActiveMessage"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T22:38:14+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
-note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+note = "Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Inferred text-pointer table view at txt_TextEntries +0xffdc. Native 0x589907 loads it for the modal warning when the active assassin action check finds a match. No independent native allocation. The GoldTL map supplies the existing comparison symbol."
 size = 4
+link_symbol = "_he_AssassinActionActiveMessage"
 
 ["GOLDTL.0x014b52fc".verification]
 status = "DISPLACED"
@@ -22884,13 +22738,14 @@ measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00633f00"]
 file = "src/Develop/Units/d3/client_scene_resources.h"
 kind = "GLOBAL"
-name = "g_6b8af0"
+name = "d3_TextureReloadResetState"
 type = "int"
 size = 4
 section = ".data"
-note = "Goal83 inferred correspondence uses the existing TL spelling; original identifier unknown. Accessed4-byte declaration view in .data zero-filled virtual tail. Finalizer-cleared dword; native0x461080 has two mutually exclusive dword-zero store sites. Backing allocation/complete extent and storage owner unknown; no C storage, server alias, library provider or data verdict created. .scratch/goal83-finalizer-globals/"
-updated_by = "rehome"
-updated_at = "2026-11-28T07:56:45+00:00"
+note = "Goal83 inferred correspondence uses the existing TL spelling; original identifier unknown. Accessed4-byte declaration view in .data zero-filled virtual tail. Finalizer-cleared dword; native0x461080 has two mutually exclusive dword-zero store sites. Backing allocation/complete extent and storage owner unknown; no C storage, server alias, library provider or data verdict created. .scratch/goal83-finalizer-globals/ Gold d3_ReloadAllTextures clears this dword in both finalizer paths at 0x46110d and 0x46111a. The name only describes the observed reset role."
+updated_by = "data"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_d3_TextureReloadResetState"
 
 ["GOLD.0x00633f00".verification]
 status = "DISPLACED"
@@ -23155,35 +23010,39 @@ input_hash = "a1dc41ad7a8e263d1c598a8c3c6935c38e0914f4e441eac0a0bb1ff9a086d5ce"
 definition_hash = "c74f61c528a5a9db204a2b086152148e3af1bad047da9eccd92c3b172812ec6d"
 measured_at = "2026-10-18T19:40:33+00:00"
 ["GOLD.0x006f0b60"]
-name = "g_772d10"
+name = "d3snd_AmbientEnabled"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added."
+note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added. Reviewed name ledger GOLDTL.0x00772d10: src/Develop/Units/d3/d3snd_UpdateAmbientSources.c: Unsigned char flag enabling d3snd_UpdateRainSoundTier and d3snd_UpdateAmbientSources, temporarily saved/disabled by msx_OverrideMusicTrack."
 updated_by = "verify"
-updated_at = "2026-10-18T19:40:33+00:00"
+updated_at = "2026-12-08T03:42:05+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x006f0b60".verification]
 status = "DISPLACED"
+input_hash = "bdcfa0bf09e2f1be95727c9d1498116c7fcea43a5178d2610bd63a3fccd6a0ad"
+definition_hash = "494b2a6a04d59ec75ed9102435e7b16e9be095d52490e772f1420090de3aad9c"
+built_va = "0x601288"
+placement_method = "link-symbol"
 writer = "verify"
-input_hash = "b94366ae7e8cff75cb914756a50490ec96e507f3086e62b8fa57042d11bbf0ac"
-definition_hash = "741d31d192c0255904ea36a4998400c2d59fb2f6eea7c28c031b0dbab632eaeb"
-measured_at = "2026-10-18T19:40:33+00:00"
+measured_at = "2026-12-08T03:42:05+00:00"
 ["GOLD.0x006f0b64"]
-name = "g_772d14"
+name = "msx_SavedTrackState"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added."
+note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added. Reviewed name ledger GOLDTL.0x00772d14: src/Develop/Units/Msx/msx_OverrideMusicTrack.c: saved low byte of g_772d10 across msx_OverrideMusicTrack.c &...."
 updated_by = "verify"
-updated_at = "2026-10-18T19:40:33+00:00"
+updated_at = "2026-12-08T03:42:05+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x006f0b64".verification]
 status = "DISPLACED"
+input_hash = "dff26f19ae1c8c0f5aa235cfe98e96b6594ea3094b6b57018dc36a3eb35ae0dc"
+definition_hash = "3c8b137ee23c1028e90046e6609d0bdc21d0cb43128e8022642e97c2dd9a7cfc"
+built_va = "0x918368"
+placement_method = "link-symbol"
 writer = "verify"
-input_hash = "c798aee4e680fae45c43e7776d1be73b65fdab0f58ac1f0dd6b8cb23053de586"
-definition_hash = "ca976e7523682c527dc60c0834334a2413fa32bdf9fd2d36d9bb50c48d4b9d0a"
-measured_at = "2026-10-18T19:40:33+00:00"
+measured_at = "2026-12-08T03:42:05+00:00"
 ["GOLD.0x006f0b78"]
 name = "msx_MusicOverrideActive"
 section = ".data"
@@ -23241,20 +23100,22 @@ input_hash = "9a8a1145d0ce6454560ddc545e6d4175b7ab1a4b83d52b7d944d403c8f6f037f"
 definition_hash = "501697d8a518c50405fa3800a0c8dc02a4afe7e23ff5d1cc4ba27fd0ad700afe"
 measured_at = "2026-10-18T19:40:33+00:00"
 ["GOLD.0x00fb91c0"]
-name = "g_10405e0"
+name = "d3_SceneLightingColors"
 section = ".data"
 kind = "GLOBAL"
-note = "Goal105 identity for six native color-initializer stores at offsets0/4/8/12/16/20 from this base in Gold0x45dad0. Existing TL C spelling g_10405e0 is reused for a separate Gold identity; no constant section-delta alias is inferred. This is an access view; complete allocation extent and native owner are unknown. No size, type, file, storage kind or backing is claimed. Evidence .scratch/goal105-color-init/proof.json."
+note = "Goal105 identity for six native color-initializer stores at offsets0/4/8/12/16/20 from this base in Gold0x45dad0. Existing TL C spelling g_10405e0 is reused for a separate Gold identity; no constant section-delta alias is inferred. This is an access view; complete allocation extent and native owner are unknown. No size, type, file, storage kind or backing is claimed. Evidence .scratch/goal105-color-init/proof.json. Reviewed name ledger GOLD.0x00fb91c0: scene lighting color preset table initialized in InitColorTable and blended in d3_BlendSceneLightingPreset."
 updated_by = "verify"
-updated_at = "2026-10-18T19:40:33+00:00"
+updated_at = "2026-12-08T03:42:05+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x00fb91c0".verification]
 status = "DISPLACED"
+input_hash = "6e8e0d763213dde7a1b17ab9cbf2222b7b8b55723b8794ad6079cf0ccee01572"
+definition_hash = "4b1026bbec1447caa90bff7282d2485361642196d0cf246b2434f38d2644e919"
+built_va = "0x600fb0"
+placement_method = "link-symbol"
 writer = "verify"
-input_hash = "0c5b30b94d4f17d7c9b0775c838a8aba3a6b6fb23be0d134bdf471674ac53f78"
-definition_hash = "fd233dcf2ace8e7ec4670f7bcb96284f9e39a3afad84f88c0206a65099e4826b"
-measured_at = "2026-10-18T19:40:33+00:00"
+measured_at = "2026-12-08T03:42:05+00:00"
 ["GOLD.0x00633410"]
 name = "d3d_VertexBuffer"
 section = ".data"
@@ -23285,35 +23146,39 @@ input_hash = "624f41499f12b38deb58ba489eeff539bb8374dcac5ec6918ae6ebd2420c34ec"
 definition_hash = "8c51817d738330c39af042dccf556065ae56ceb8960f7c86dee44d5aa231cd8e"
 measured_at = "2026-10-18T19:40:33+00:00"
 ["GOLD.0x00631138"]
-name = "g_6b5d10"
+name = "d3sndw_SlotWaterIds"
 section = ".data"
 kind = "GLOBAL"
-note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json."
+note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json. Reviewed name ledger GOLDTL.0x006b5d10: Allocated int[] array storing per-ray-slot water ambient sound IDs in d3sndw_Init.c and d3snd_UpdateAmbientSources.c."
 updated_by = "verify"
-updated_at = "2026-10-18T19:40:33+00:00"
+updated_at = "2026-12-08T03:42:05+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x00631138".verification]
 status = "DISPLACED"
+input_hash = "3bf7e58537be17ae3961b7dc71b690e49e51b0961f47baa17511a9512056e603"
+definition_hash = "ddc197ad61b73cfb3735d3c4047427c7e8f8ddb58c6b6c1356e5c6c3253cbdf5"
+built_va = "0x601328"
+placement_method = "link-symbol"
 writer = "verify"
-input_hash = "74ed8aa5b73b0230e45944e9173ce51802bf61967b90f3990ece4290b698fc83"
-definition_hash = "3d223cd10f663e7181702678a0c4fedc6de440aafd08a0ed54d6fcd5cf7fb3d1"
-measured_at = "2026-10-18T19:40:33+00:00"
+measured_at = "2026-12-08T03:42:05+00:00"
 ["GOLD.0x0063113c"]
-name = "g_6b5d14"
+name = "d3sndw_SlotStates"
 section = ".data"
 kind = "GLOBAL"
-note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json."
+note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json. Reviewed name ledger GOLDTL.0x006b5d14: Allocated int[] array storing per-ray-slot scan states 0..3 in d3sndw_Init.c and d3snd_UpdateAmbientSources.c."
 updated_by = "verify"
-updated_at = "2026-10-18T19:40:33+00:00"
+updated_at = "2026-12-08T03:42:05+00:00"
 status = "DISPLACED"
 
 ["GOLD.0x0063113c".verification]
 status = "DISPLACED"
+input_hash = "07e62ccf2cf3f14486c1da65c7d8c3d62d9881ec2a1af92f398df02ae21bbf76"
+definition_hash = "02a82ad1006d9cd8042e17183f20a12f8a14f3f66908de516e7191652833ca3d"
+built_va = "0x601324"
+placement_method = "link-symbol"
 writer = "verify"
-input_hash = "e11b37d0b2c1559b759b807a84adf06f3c8ea03987c477b40389a26d182b2005"
-definition_hash = "0693e06c6e693469217b834e0aaefe7752862dcf9492be80bba750a2197f81f0"
-measured_at = "2026-10-18T19:40:33+00:00"
+measured_at = "2026-12-08T03:42:05+00:00"
 ["GOLD.0x00930400"]
 name = "d2_CombatUnitCards"
 section = ".data"
@@ -23330,13 +23195,14 @@ definition_hash = "7278112074d107d9e951f16daf170bbeffb0cd3624a972430303512e13e24
 measured_at = "2026-10-18T21:30:23+00:00"
 
 ["GOLDTL.0x00675318"]
-name = "gv_00675318"
+name = "ch_AttachAniFrameValue"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/ch_AttachAni.c"
-note = "Inferred address-only identity: .data dword read by 0x404dc0 at 0x404f2e; adjacent bytes look like an option-descriptor array (2,1,0x100,0x100) followed by the string ch_SetVisible(): so the full allocation/extent is not proven; only this dword is claimed."
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:59+00:00"
+note = "Inferred address-only identity: .data dword read by 0x404dc0 at 0x404f2e; adjacent bytes look like an option-descriptor array (2,1,0x100,0x100) followed by the string ch_SetVisible(): so the full allocation/extent is not proven; only this dword is claimed. Inferred frame value; ch_AttachAni native load at 0x404f2e supplies the attached animation slot at offset 0x3c. Name follows the German counterpart. Only this dword is claimed; backing allocation and extent are unresolved. The GoldTL map supplies the existing comparison symbol."
+updated_by = "data"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_ch_AttachAniFrameValue"
 
 ["GOLDTL.0x00675318".verification]
 status = "DISPLACED"
@@ -23405,9 +23271,10 @@ storage_kind = "span"
 size = 171
 section = ".text"
 kind = "DATA"
-note = "32-bit jump/dispatch table, not code; preceded by ret 4 at 0x61871c; entries 0x618461, 0x618284, 0x6181b4, 0x618235."
+note = "32-bit jump/dispatch table, not code; preceded by ret 4 at 0x61871c; entries 0x618461, 0x618284, 0x6181b4, 0x618235. Inline D3DX jump table selected by jmp [eax*4+0x61871f] at 0x617eb4, after ret 4 at 0x61871c and before d3dxasm_parse at 0x6187ca. Layout span."
 updated_by = "data"
-updated_at = "2026-10-25T16:56:09+00:00"
+updated_at = "2026-12-08T03:31:13+00:00"
+name = "d3dx_DispatchTableBeforeAsmParse"
 
 ["GOLDTL.0x006628a0"]
 section = ".rdata"
@@ -26477,13 +26344,14 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0104336c"]
 type = "int *"
-name = "g_104336c"
+name = "rd_SupermapSceneSource"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
-note = "Type conflict resolved from source usage evidence: dereferenced *g_104336c."
+note = "Type conflict resolved from source usage evidence: dereferenced *g_104336c. Inferred pointer label from rd_ConnectBuildingToSupermap, which assigns this pointer to rd_SupermapScenePtr, checks for NULL and passes it to d3sm_CreateMap. The GoldTL map supplies the existing comparison symbol."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 size = 4
+link_symbol = "_rd_SupermapSceneSource"
 
 ["GOLDTL.0x0104336c".verification]
 status = "DISPLACED"
@@ -26644,12 +26512,13 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x01015f50"]
 type = "struct ctlinfo[]"
-name = "g_1015f50"
+name = "d2_WindowVerticalMetricsView"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
-note = "Type conflict resolved from source usage evidence: indexed g_1015f50[...].y/.h struct fields."
-updated_by = "rehome"
-updated_at = "2026-12-01T03:38:02+00:00"
+note = "Inferred vertical-metric view at d2_Windows +0x10. Loading-screen and chart code read this base with native stride 0x3cc; the current callers give its vertical field different descriptive names. The GoldTL map supplies the existing comparison symbol."
+updated_by = "data"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_d2_WindowVerticalMetricsView"
 
 ["GOLDTL.0x01015f50".verification]
 status = "DISPLACED"
@@ -27001,11 +26870,12 @@ backing = "cut_TrialVoteRecords"
 size = 35128
 section = ".bss"
 kind = "GLOBAL"
-note = "Interior view of g_9b0e30 +0x3e0 (record 1 field +0x84), read as [i*0x35c+0x9b1210]. Native reads 0x4de998,0x4dea10,0x4dea3b. Extent 0x8d18-0x3e0."
+note = "Interior view of g_9b0e30 +0x3e0 (record 1 field +0x84), read as [i*0x35c+0x9b1210]. Native reads 0x4de998,0x4dea10,0x4dea3b. Extent 0x8d18-0x3e0. Interior view of cut_TrialVoteRecords at +0x3e0, record 1 field +0x84. Native stride 0x35c reads at 0x4de998, 0x4dea10 and 0x4dea3b. No independent native allocation. The GoldTL map supplies the existing comparison symbol."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:11+00:00"
-name = "g_9b1210"
+updated_at = "2026-12-08T03:46:57+00:00"
+name = "cut_TrialVoteRecord1Field84"
 type = "char[]"
+link_symbol = "_cut_TrialVoteRecord1Field84"
 
 ["GOLDTL.0x009b1210".verification]
 status = "VERIFIED"
@@ -27019,11 +26889,12 @@ backing = "cut_TrialVoteRecords"
 size = 34268
 section = ".bss"
 kind = "GLOBAL"
-note = "Interior view of g_9b0e30 +0x73c (record 2 field +0x84), read as [i*0x35c+0x9b156c]. Native reads 0x4dea60,0x4dead7,0x4deb02. Extent 0x8d18-0x73c."
+note = "Interior view of g_9b0e30 +0x73c (record 2 field +0x84), read as [i*0x35c+0x9b156c]. Native reads 0x4dea60,0x4dead7,0x4deb02. Extent 0x8d18-0x73c. Interior view of cut_TrialVoteRecords at +0x73c, record 2 field +0x84. Native stride 0x35c reads at 0x4dea60, 0x4dead7 and 0x4deb02. No independent native allocation. The GoldTL map supplies the existing comparison symbol."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:11+00:00"
-name = "g_9b156c"
+updated_at = "2026-12-08T03:46:57+00:00"
+name = "cut_TrialVoteRecord2Field84"
 type = "char[]"
+link_symbol = "_cut_TrialVoteRecord2Field84"
 
 ["GOLDTL.0x009b156c".verification]
 status = "VERIFIED"
@@ -27084,12 +26955,12 @@ updated_at = "2026-11-28T12:13:13+00:00"
 ["GOLD.0x005f8438"]
 storage_kind = "alias"
 type = "int"
-name = "g_6791d0"
+name = "evt_LastGfxScriptId"
 size = 4
 section = ".data"
-note = "GOLD twin of TL g_6791d0: int, 13 xrefs, neighbour g_6791c8 at 0x005f8430, no source definition, owner unknown"
+note = "GOLD twin of TL g_6791d0: int, 13 xrefs, neighbour g_6791c8 at 0x005f8430, no source definition, owner unknown Gold 0x42b6e3 stores script context field +0x100 here and 0x42b6ee stores -1 on a failed lookup. The GoldTL ledger documents the corresponding role at 0x006791d0."
 updated_by = "data"
-updated_at = "2026-11-06T03:14:24+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
 
 ["GOLD.0x00633444"]
 storage_kind = "alias"
@@ -27165,12 +27036,14 @@ note = "GOLD d2_Windows: gold_window.h GOLD_GUI_WINDOW (0x3c4) under REBREW_GOLD
 
 ["GOLD.0x0062c418"]
 kind = "GLOBAL"
-name = "g_6abb00"
+name = "d2_InfoPanelChildWindowId"
 type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
+note = "Gold d2_CreateInfoPanelChild at 0x5ba310 tests -1 then stores the ID returned by d2_CreateChildWindow. The original reconstructed provider uses g_62c418."
+link_symbol = "_d2_InfoPanelChildWindowId"
 
 ["GOLDTL.0x014b55a4"]
 storage_kind = "alias"
@@ -27204,30 +27077,35 @@ size = 1
 
 ["GOLD.0x006f046c"]
 kind = "GLOBAL"
-name = "g_772620"
+name = "ai_DispatchedTradeCount"
 type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x00772620: Count of AI trade packets dispatched in ai_MeisterTrade*.c, reset in cm_ExAdvanceGameTick.c, read in he_CountActiveTradeActions.c."
 
 ["GOLDTL.0x0067ead8"]
 type = "char[9]"
-name = "s_67ead8"
+name = "str_spionage"
 size = 9
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:40:17+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_str_spionage"
+note = "Original bytes spell spionage plus NUL; ai_RunSpionage uses this text for action and trace logging. The GoldTL map supplies the existing comparison symbol."
 
 ["GOLD.0x005ffe70"]
 type = "char[9]"
-name = "s_67ead8"
+name = "str_spionage"
 size = 9
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:40:29+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_str_spionage"
+note = "Native bytes spell spionage. Gold pushes it at 0x49c744 and 0x49c763; ai_RunSpionage uses the old label as a log action."
 
 ["GOLDTL.0x014cbcb4"]
 type = "unsigned int"
@@ -27240,12 +27118,13 @@ size = 4
 
 ["GOLD.0x01460af4"]
 type = "unsigned int"
-name = "g_14cbcb4"
+name = "nt_LocalShardIndex"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
 size = 4
+note = "Reviewed name ledger GOLDTL.0x014cbcb4: Local client shard index set in command.c and compared to seed % gm_PlayerCount when g_14cbca0 != -1."
 
 ["GOLDTL.0x006b5c24"]
 type = "int"
@@ -27276,30 +27155,35 @@ updated_at = "2026-11-25T23:42:20+00:00"
 
 ["GOLD.0x005f1224"]
 type = "unsigned int"
-name = "g_67529c"
+name = "ch_LastUpdateTime"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:42:20+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x0067529c: Previous g_6b7fac tick timestamp saved in ch_Update.c and subtracted from ch_UpdateTime in ch_WalkOnPath58.c."
 
 ["GOLDTL.0x0067fb40"]
 type = "char[15]"
-name = "s_67fb40"
+name = "str_aip_ExecDrohen"
 size = 15
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:43:32+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_str_aip_ExecDrohen"
+note = "Original bytes spell aip_ExecDrohen plus NUL; the routine logs this string on entry and exit. The GoldTL map supplies the existing comparison symbol."
 
 ["GOLD.0x00600ed8"]
 type = "char[15]"
-name = "s_67fb40"
+name = "str_aip_ExecDrohen"
 size = 15
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:43:52+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
+link_symbol = "_str_aip_ExecDrohen"
+note = "Native bytes spell aip_ExecDrohen, pushed by Gold 0x4aaa47 and 0x4aaabf."
 
 ["GOLDTL.0x0099f5a0"]
 type = "Rec24_99f5a0"
@@ -27346,12 +27230,13 @@ size = 4
 
 ["GOLD.0x006332d8"]
 type = "char *"
-name = "g_6b7eb8"
+name = "evt_MemberScopeScript"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
 size = 4
+note = "Reviewed name ledger GOLDTL.0x006b7eb8: Temporary member-lookup Script* scope pointer set on token type 0xb in evt_EvaluateExpression.c and evt_FindSymbol.c."
 
 ["GOLD.0x014607a0"]
 type = "void *"
@@ -27381,24 +27266,26 @@ updated_at = "2026-11-28T12:13:48+00:00"
 
 ["GOLD.0x00631058"]
 kind = "GLOBAL"
-name = "g_6b5c28"
+name = "ch_SceneDebugSwitch"
 type = "char"
 section = ".data"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x006b5c28: scene debug flag documented as 'scene debug switch' in ch_WalkOnPath.c."
 
 ["GOLD.0x00770b82"]
 storage_kind = "alias"
 backing = "g_slot_table"
 type = "char[1]"
-name = "g_7f4ca2"
+name = "gm_SlotTableKindView"
 size = 1
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-07T22:35:57+00:00"
-note = "Interior view of g_slot_table (0x00770b80) at offset 2; char[1], 1 bytes; no separate allocation."
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Interior view of g_slot_table (0x00770b80) at offset 2; char[1], 1 bytes; no separate allocation. Reviewed name ledger GOLDTL.0x007f4ca2: Slot7f4ca2[768] interior .kind view at g_slot_table + 2 (g_7f4ca2.h)."
+link_symbol = "_g_7f4ca2"
 
 ["GOLDTL.0x00664260"]
 type = "GM_TORTURE_MULTIPLIER[7]"
@@ -27429,12 +27316,13 @@ updated_at = "2026-11-28T12:13:55+00:00"
 
 ["GOLD.0x00623798"]
 type = "int"
-name = "g_6a24e8"
+name = "main_FrameCounter"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:52:03+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x006a24e8: Frame counter incremented in main_RunFrameLoop.c and sampled/zeroed in main_SampleFrameCounter.c."
 
 ["GOLDTL.0x006a24e4"]
 type = "float"
@@ -27447,21 +27335,23 @@ updated_at = "2026-11-28T12:17:22+00:00"
 
 ["GOLD.0x00623794"]
 type = "float"
-name = "g_6a24e4"
+name = "main_FrameRate"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:52:07+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLD.0x00623794: FPS float updated in main_SampleFrameCounter.c from frame counter g_6a24e8 and compared in d2_ShowCreditsScreen.c."
 
 ["GOLD.0x006f2594"]
 kind = "GLOBAL"
-name = "g_77494c"
+name = "nt_NetSyncFlags"
 type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x0077494c: src/Develop/Units/d2.v1/hst_ShowDueHistoryScroll.c: Network sync bitmask cleared and awaited in ls_LoadNetworkGame/ls_StartNetworkGame, ORed in cm_OrCommandFlags, bit 8 tested with socket state."
 
 ["GOLDTL.0x006816d8"]
 type = "int"
@@ -27534,12 +27424,13 @@ updated_at = "2026-11-28T12:17:28+00:00"
 
 ["GOLD.0x0062a578"]
 type = "char[7]"
-name = "g_6a9694"
+name = "str_CZ_s"
 size = 7
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:55:51+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x006a9694: .data char[7] \"$C$Z%s\" passed as io_AppendText format string in dialog renderers."
 
 ["GOLDTL.0x00662d34"]
 type = "float"
@@ -27561,12 +27452,13 @@ updated_at = "2026-11-28T12:17:35+00:00"
 
 ["GOLD.0x006f257c"]
 type = "int"
-name = "g_774934"
+name = "d3snd_SoundEnabled"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:56:01+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x00774934: SFX enable flag next to msx_MusicEnabled; cleared on sb_Init failure in main_OpenEngine.c:305 and checked in d3snd_*."
 
 ["GOLDTL.0x007725c8"]
 type = "int"
@@ -27615,12 +27507,13 @@ updated_at = "2026-11-28T12:17:39+00:00"
 
 ["GOLD.0x006f0da4"]
 type = "int"
-name = "g_772f54"
+name = "cut_StartTick"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:56:17+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x00772f54: Cutscene start tick in g_6b7fac units; (g_6b7fac - cut_StartTick)*14 in d2_DrawElapsedTimer.c, cleared in cut_ReleaseSceneContexts."
 
 ["GOLDTL.0x007749ec"]
 type = "int"
@@ -27633,12 +27526,13 @@ updated_at = "2026-11-28T12:17:42+00:00"
 
 ["GOLD.0x006f2634"]
 type = "int"
-name = "g_7749ec"
+name = "he_SensenmannMusicActive"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:56:23+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x007749ec: Tracks DerSeuchenzug.mp3 playback state in EvtSensenmann.c:68-87 for msx_RestoreMusicIfAllowed cleanup."
 
 ["GOLD.0x006ed9dc"]
 kind = "GLOBAL"
@@ -27730,12 +27624,13 @@ size = 4
 
 ["GOLD.0x00633b00"]
 type = "int"
-name = "g_6b86c0"
+name = "d3_BinaryChunkDepth"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
 size = 4
+note = "Reviewed name ledger GOLDTL.0x006b86c0: Recursion nesting counter incremented/decremented in d3_DispatchBinaryChunks.c."
 
 ["GOLD.0x005fed5c"]
 type = "int"
@@ -27810,21 +27705,23 @@ updated_at = "2026-11-28T12:18:16+00:00"
 
 ["GOLD.0x006f0468"]
 kind = "GLOBAL"
-name = "g_77261c"
+name = "ai_FeudTargetEntity"
 type = "char *"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLD.0x006f0468: Assigned ai_UpdateEntityFeud(entity) in ai_UpdateEntityTurn.c:112 and cleared at :121; checked in ai_RunSelectedMethod.c."
 
 ["GOLD.0x00f86a2c"]
 type = "int"
-name = "g_100b0ac"
+name = "ai_ProductionGoodsCount"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:59:18+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x0100b0ac: Count of populated entries (max 0x20) in ai_ProductionGoodsPlans, reset in ai_CollectBuildingGoodsPlan.c."
 
 ["GOLD.0x00f88a40"]
 type = "char[]"
@@ -27836,11 +27733,12 @@ updated_at = "2026-12-04T15:20:34+00:00"
 
 ["GOLD.0x0060ea20"]
 type = "char[]"
-name = "g_68d6dc"
+name = "str_cut_rndfloat_f"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:59:18+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x0068d6dc: .data format string \"cut_rndfloat: %f\" adjacent to str_cut_getrandseed_i."
 
 ["GOLD.0x00624cdc"]
 type = "char[]"
@@ -27925,12 +27823,13 @@ updated_at = "2026-11-28T12:18:28+00:00"
 
 ["GOLD.0x00601c3c"]
 type = "char[10]"
-name = "g_6808a4"
+name = "str_historie_prefix"
 size = 10
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-26T00:11:06+00:00"
+updated_at = "2026-12-08T03:39:52+00:00"
+note = "Reviewed name ledger GOLDTL.0x006808a4: .data char[10] \"historie\\\\\" prefix compared against txt_TextBanks in txt_ResetHistoryTextBanks.c:37."
 
 ["GOLDTL.0x01007bc0"]
 type = "char[272]"
@@ -29828,15 +29727,16 @@ section = ".data"
 
 ["GOLD.0x0144a19c"]
 kind = "GLOBAL"
-name = "g_14b52fc"
+name = "he_AssassinActionActiveMessage"
 type = "int"
 section = ".data"
 storage_kind = "alias"
 backing = "txt_TextEntries"
-note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+note = "Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Gold he_HasNoActiveAssassinAction reads this txt_TextEntries slot at 0x5812b7 and passes the loaded value to the modal message box when the action is active."
 updated_by = "data"
-updated_at = "2026-12-07T22:38:09+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 size = 4
+link_symbol = "_he_AssassinActionActiveMessage"
 
 ["GOLD.0x006f267c"]
 kind = "GLOBAL"
@@ -30421,12 +30321,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x0065f100"]
 kind = "GLOBAL"
-name = "g_6b5de0"
+name = "d3_Direct3DDevice8"
 type = "void *"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T03:33:27+00:00"
+note = "Name inherited from GOLDTL 0x6b5de0. German d3_CreateRenderVertexBuffers loads this pointer at 0x416480 and 0x41649e for Direct3D device calls."
 
 ["GOLDDE.0x01473628"]
 kind = "GLOBAL"
@@ -31009,12 +30910,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x006617a4"]
 kind = "GLOBAL"
-name = "g_6b8484"
+name = "d3_MegaCamera"
 type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T03:33:27+00:00"
+note = "Name inherited from GOLDTL 0x6b8484. German camera-state paths load and store the corresponding slot, including the native accesses at 0x43bae5 and 0x43bafd."
 
 ["GOLDDE.0x00661d04"]
 kind = "GLOBAL"
@@ -31174,12 +31076,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x00661a20"]
 kind = "GLOBAL"
-name = "g_6b8700"
+name = "d3_LightBufferResetSlot"
 type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
+note = "Inferred reset-only label. German d3_InitLightBuffers, d3_ResetLightBuffers and d3_CollectSceneLights clear this word at 0x44669f, 0x446717 and 0x4468d4. The native xref scan found no reads."
 
 ["GOLDDE.0x00661a1c"]
 kind = "GLOBAL"
@@ -31677,10 +31580,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x00629128"]
 kind = "GLOBAL"
-name = "s_67ead8"
+name = "str_spionage"
 size = 9
 type = "char[9]"
 section = ".data"
+note = "Attested .data text spionage, 8 bytes plus NUL. ai_RunSpionage pushes this address at 0x48abc4 and 0x48abe3 for action and trace logging."
+updated_by = "data"
+updated_at = "2026-12-08T03:33:27+00:00"
 
 ["GOLDDE.0x00616fd8"]
 kind = "GLOBAL"
@@ -31725,10 +31631,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x0062a190"]
 kind = "GLOBAL"
-name = "s_67fb40"
+name = "str_aip_ExecDrohen"
 size = 15
 type = "char[15]"
 section = ".data"
+note = "Attested .data text aip_ExecDrohen, 14 bytes plus NUL. The function pushes this address at 0x498ea7 and 0x498f1f for action and trace logging."
+updated_by = "data"
+updated_at = "2026-12-08T03:33:27+00:00"
 
 ["GOLDDE.0x00faf700"]
 kind = "GLOBAL"
@@ -32114,10 +32023,13 @@ section = ".data"
 
 ["GOLDDE.0x009592ec"]
 kind = "GLOBAL"
-name = "g_9b156c"
+name = "cut_TrialVoteRecordsInteriorSpan"
 size = 34268
 type = "char[]"
 section = ".data"
+note = "Observed span begins 0x63c bytes inside the trial vote-record region. German native setup uses base 0x958cb0 and stride 0x35c at 0x4cb690 and 0x4cb69a. The second assessor result path reads the verdict at 0x9593ec at instructions 0x4cb530, 0x4cb5a7 and 0x4cb5d2. The recorded 0x9592ec span begins 0x100 bytes before that field, so it does not establish a separate allocation or a field identity."
+updated_by = "data"
+updated_at = "2026-12-08T03:33:27+00:00"
 
 ["GOLDDE.0x0071c244"]
 kind = "GLOBAL"
@@ -33015,14 +32927,14 @@ section = ".data"
 
 ["GOLDDE.0x0145a25c"]
 kind = "GLOBAL"
-name = "g_14b52fc"
+name = "he_AssassinActionActiveMessage"
 type = "int"
 section = ".data"
 storage_kind = "alias"
 backing = "txt_TextEntries"
-note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+note = "Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership. Inferred alias at byte offset 0xffdc in txt_TextEntries. German he_HasNoActiveAssassinAction loads this entry at 0x56f5c7 and passes it to the modal message box at 0x56f5d0 when an active action exists. No independent allocation."
 updated_by = "data"
-updated_at = "2026-12-07T22:38:20+00:00"
+updated_at = "2026-12-08T03:46:57+00:00"
 size = 4
 
 ["GOLDDE.0x00653838"]
@@ -107968,22 +107880,30 @@ note = "Native txt_FindTextBank GOLDDE 0x4275d9 mov esi,0x1442080; stride 0x74 t
 ["GOLDTL.0x01052c60"]
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T13:46:32+00:00"
+updated_at = "2026-12-08T03:31:13+00:00"
+name = "tb_TimerCallbacks"
+note = "Inferred callback-table label from the native timer dispatcher at 0x42dcd0 and the address-anchored declaration in client_timer.h. No change to this row's extent or storage owner."
 
 ["GOLDTL.0x009b0840"]
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T13:46:32+00:00"
+updated_at = "2026-12-08T03:31:13+00:00"
+name = "he_EventCallbacks"
+note = "Inferred callback-table label. Address-anchored declaration in event_callbacks.h and native indexed callback use establish the role. Full extent and owner remain unresolved."
 
 ["GOLDTL.0x0102d158"]
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T13:46:32+00:00"
+updated_at = "2026-12-08T03:31:13+00:00"
+name = "d2_BildArgument2"
+note = "Inferred image argument-slot view, address-anchored in d2_gui.h. Full backing allocation and owner remain unresolved."
 
 ["GOLDTL.0x006b86d4"]
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T13:46:32+00:00"
+updated_at = "2026-12-08T03:31:13+00:00"
+name = "d3_SceneRenderLock"
+note = "Inferred render-lock counter. Address-anchored declaration in client_lighting.h; renderer tests and guards use the counter in native code."
 
 ["GOLDDE.0x00618e60"]
 name = "d2_GraveSlotObjektIds"

@@ -27,7 +27,7 @@ void d3_CollectSceneLights(int ctx, unsigned char mask)
 	for (i = 0; i < d3_MaxActiveLights; i++) {
 		((D3_LIGHT_SLOT*)d3_ActiveLights)[i].used = 0;
 	}
-	g_6b8700 = 0;
+	d3_LightBufferResetSlot = 0;
 	(*(int*)&d3_CulledObjectListHead) = 0;
 	(*(int*)&d3_VisibleObjectListHead) = 0;
 	(*(int*)&d3_SceneLightListHead) = 0;

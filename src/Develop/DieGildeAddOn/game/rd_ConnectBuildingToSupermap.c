@@ -2,7 +2,7 @@
 #include <string.h>
 #include <math.h>
 
-extern int* g_104336c;
+extern int* rd_SupermapSceneSource;
 extern int* rd_SupermapScenePtr;
 extern char* rd_SupermapPathMap;
 extern int rd_SupermapNodeKindB;
@@ -54,11 +54,11 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	int n;
 	int d;
 
-	rd_SupermapScenePtr = g_104336c;
-	if (g_104336c == 0) {
+	rd_SupermapScenePtr = rd_SupermapSceneSource;
+	if (rd_SupermapSceneSource == 0) {
 		return 0;
 	}
-	rd_SupermapPathMap = d3sm_CreateMap(g_104336c, *g_104336c, 2);
+	rd_SupermapPathMap = d3sm_CreateMap(rd_SupermapSceneSource, *rd_SupermapSceneSource, 2);
 	if (rd_SupermapPathMap == 0) {
 		return 0;
 	}

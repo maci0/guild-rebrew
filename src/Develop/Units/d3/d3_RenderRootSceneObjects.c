@@ -46,11 +46,11 @@ void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
 #define ADDR_1043028 0xfe7f28
-#define ADDR_6B5DE0 0x65f100
+#define D3_DEVICE8_VA 0x65f100
 #define ADDR_6B8054 0xff7aac
 #else
 #define ADDR_1043028 0x1043028
-#define ADDR_6B5DE0 0x6b5de0
+#define D3_DEVICE8_VA 0x6b5de0
 #define ADDR_6B8054 0x6b8054
 #endif
 /* ADDRESS: GOLDTL 0x004385e0 */
@@ -114,13 +114,13 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 		} else {
 			if (!flag) {
 				d3_SelectActiveObjectLights(v14, v15, v1->f280, 0, 0);
-				(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) ADDR_6B5DE0) + 0x94))
-				    ((void*) *(int*) ADDR_6B5DE0, 0x100,
+				(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) D3_DEVICE8_VA) + 0x94))
+				    ((void*) *(int*) D3_DEVICE8_VA, 0x100,
 					(void*) (*(int*) (a0 + 0x1ec) + 0x48));
 				flag = 1;
 			}
-			(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) ADDR_6B5DE0) + 0xf4))
-			    ((void*) *(int*) ADDR_6B5DE0, 0,
+			(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) D3_DEVICE8_VA) + 0xf4))
+			    ((void*) *(int*) D3_DEVICE8_VA, 0,
 				(void*) *(int*) ((char*) rec + 0x50));
 			d3_SetRenderMaterialState(*(unsigned char*) ((char*) rec + 0x58),
 			    (*(unsigned char*) ((char*) rec + 0x54) & 1) * 2

@@ -1,5 +1,5 @@
 extern int d2_WindowMetricsView[1];
-extern int g_1015f50[1];
+extern int d2_WindowVerticalMetricsView[1];
 #if defined(REBREW_GOLDDE)
 #define PROFESSION_FORM (0x656918)
 #define PROFESSION_STAT_FORMAT (0x1451764)
@@ -75,7 +75,7 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
     d2_CenterDialogWindows(dialog);
     d2_SetForm(dialog, 0);
     colW = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView) - 0x40) / 5;
-    rowH = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) g_1015f50) - 0x84) / 3;
+    rowH = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowVerticalMetricsView) - 0x84) / 3;
     padOrProf = (colW - *(short*) ((int) d2_FileObjTable + 0x1d978)) / 2;
     io_AppendText((char*) (0x1d36));
     textBase = *((char*) ent + 9) ? 0x18f : 0x130;
