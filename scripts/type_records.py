@@ -9,7 +9,7 @@ Usage:
 Without ``--apply``, prints what would change (generated headers and rewritten C
 files) and writes nothing. ``--messages`` additionally runs
 ``type_messages.run_tool`` with the same apply/gate settings. Requires clang
-at ``/usr/bin/clang``.
+on ``PATH`` (falls back to ``/usr/bin/clang``).
 Configuration (record strides, tables, producer functions, out-parameters,
 field-to-record links, and field name sources) lives in
 ``scripts/records.toml`` unless ``--config`` overrides it.

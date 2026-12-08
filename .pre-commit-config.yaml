@@ -55,7 +55,7 @@ repos:
         name: black
         # Whole-tree targets, filenames not passed: pyproject.toml carries
         # [tool.black] and must trigger the check, but black exits 123 on a
-        # .toml filename. Whole-tree cost measured <1s (36 py files).
+        # .toml filename. Whole-tree cost measured <1s (39 py files).
         entry: uv run --no-sync --frozen --extra dev black --check scripts tests
         language: system
         pass_filenames: false

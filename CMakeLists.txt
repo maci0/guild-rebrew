@@ -406,8 +406,8 @@ endif()
 # Per-file CFLAGS come from rebrew-functions.toml, not from the sources
 # ---------------------------------------------------------------------------
 # `rebrew build cmake-flags` resolves each TU's effective flags from managed
-# metadata and project defaults. Both TOML inputs are configure dependencies;
-# the next build reconfigures. Source comments do not select compiler flags.
+# metadata and project defaults. rebrew-functions.toml is a configure
+# dependency, so editing it reconfigures. Source comments do not select flags.
 function(rebrew_apply_cflags target_name cmake_target source_list suffix)
   set(_rebrew_sources_txt "${CMAKE_BINARY_DIR}/rebrew-sources${suffix}.txt")
   set(_rebrew_cflags_cmake "${CMAKE_BINARY_DIR}/rebrew-cflags${suffix}.cmake")

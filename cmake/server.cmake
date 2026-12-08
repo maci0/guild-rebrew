@@ -125,9 +125,7 @@ if(REBREW_BUILD_SERVER)
 
   # Plain VC6 SP5 preserves all game matches and supplies the matching stock CRT.
   # The server's x87 comparisons exclude the Processor Pack code generator.
-  # zlib optimization comes from the scoped metadata table. A source-wide
-  # COMPILE_FLAGS "/O2" is appended for every target once that table uses
-  # APPEND_STRING, so the files would compile as "/O2 /O2 /Gd".
+  # Per-file optimization flags resolve from metadata (rebrew_apply_cflags).
 
   # Unified sources carry client-only branches guarded by target macros; the
   # server reference does not have the client's savegame compensation code.

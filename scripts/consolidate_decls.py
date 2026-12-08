@@ -242,7 +242,7 @@ class DecisionRule:
 
 
 def find_project_root(start: Path | None = None) -> Path:
-    """Walk upward from *start* or CWD to locate rebrew-project.toml."""
+    """Walk upward from *start*, CWD, then the script dir for rebrew-project.toml."""
     candidates: list[Path] = []
     if start is not None:
         resolved = start.resolve()
