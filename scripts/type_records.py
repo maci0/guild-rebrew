@@ -552,7 +552,7 @@ def harvest_field_names(spec: RecordSpec, root: Path) -> dict[int, tuple[str, bo
 
 
 def _is_unnamed_record_type(qtype: str) -> bool:
-    return (qtype.startswith("union ") or qtype.startswith("struct ")) and (
+    return qtype.startswith(("union ", "struct ")) and (
         "(unnamed" in qtype or "(anonymous" in qtype
     )
 

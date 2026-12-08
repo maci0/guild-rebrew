@@ -176,7 +176,7 @@ def process_source(src: str, path_str: str, type_bound: bool = False) -> tuple[s
                 em_dashes += body.count(EM_DASH)
                 body = body.replace(EM_DASH, "--")
             body = body.replace("*/", "* /").rstrip()
-            if body.startswith(" ") or body.startswith("\t"):
+            if body.startswith((" ", "\t")):
                 out.append(f"/*{body} */")
             elif body:
                 out.append(f"/* {body} */")

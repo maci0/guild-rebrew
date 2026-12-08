@@ -109,13 +109,23 @@ if command -v uv >/dev/null 2>&1; then
         cat .scratch/gate-mypy.log
         rc=1
     fi
-    # bash -n takes one file; loop so both are checked.
+    # bash -n takes one file; loop so both are checked. shellcheck is not
+    # installed on every host; run it when present so an unquoted expansion
+    # in either script cannot merge where the tool exists. bash -n always
+    # runs, so shell coverage never vanishes entirely.
     for sh in scripts/gate.sh .githooks/pre-push; do
         if ! bash -n "$sh"; then
             echo "REGRESSION: shell syntax check failed: $sh"
             rc=1
         fi
     done
+    if command -v shellcheck >/dev/null 2>&1; then
+        if ! shellcheck scripts/gate.sh .githooks/pre-push > .scratch/gate-shellcheck.log 2>&1; then
+            echo "REGRESSION: shellcheck failed (see .scratch/gate-shellcheck.log)"
+            cat .scratch/gate-shellcheck.log
+            rc=1
+        fi
+    fi
     if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then
         echo "REGRESSION: c89 hygiene check failed"
         rc=1

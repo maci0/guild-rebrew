@@ -1,11 +1,16 @@
-# Only checks the C89 reconstruction passes wholesale; broader groups
-# (bugprone-*, readability-*) were probed and fail on the decompiled tree,
-# so enabling them belongs to the code fixes that clear them, not here.
+# The C89 reconstruction compiles under MSVC 6.0, not host clang: host
+# clang-tidy cannot parse MSVC headers (windows.h, __int64) across the tree,
+# so broad bugprone-*/readability-* groups fail wholesale on parse errors,
+# not findings. Only checks probed clean on parseable TUs are enabled here;
+# widening belongs to the code fixes that clear them, verified per-file.
+# modernize-use-override is C++-only and can never fire on this C89 tree;
+# it was dropped (was enabled since the wholesale probe) so --list-checks
+# names only checks that can act. readability-redundant-inline-specifier
+# verified clean, e.g. on src/Develop/Units/Msx/GetSampleHandle.c.
 Checks: >
   -*,
-  modernize-use-override,
   readability-redundant-inline-specifier
-WarningsAsErrors: 'modernize-use-override,readability-redundant-inline-specifier'
+WarningsAsErrors: 'readability-redundant-inline-specifier'
 # Project headers only: system/SDK headers matched by the old catch-all
-# filter produced noise the two enabled checks never acted on.
+# filter produced noise the enabled check never acted on.
 HeaderFilterRegex: "(^|/)src/.*"

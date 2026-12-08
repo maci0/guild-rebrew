@@ -59,13 +59,18 @@ line-length = 100
 # assert uses below scoped per-file: these are local dev scripts and tests
 # driving trusted local tools, not shipped code, so the calls stay but a new
 # unscoped use fails. PLW1510 is enabled; its 3 sites now pass check=False.
+# ANN, FIX, G, YTT, PLE, RUF100 and PIE810 (TC scoped below) also pass and are
+# enabled outright; verified with `ruff check --select` on scripts+tests.
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
-  "A", "ASYNC", "BLE", "DTZ", "ERA", "EXE", "ICN", "LOG", "NPY", "PD",
-  "PLW1510", "PYI", "Q", "RET", "RSE", "RUF005", "RUF021", "RUF059", "S",
-  "T10", "TID",
+  "A", "ANN", "ASYNC", "BLE", "DTZ", "ERA", "EXE", "FIX", "G", "ICN", "LOG",
+  "NPY", "PD", "PIE810", "PLE", "PLW1510", "PYI", "Q", "RET", "RSE", "RUF005",
+  "RUF021", "RUF059", "RUF100", "S", "T10", "TID", "YTT",
 ]
 ignore = ["E501"]
+# TC002 in tests/test_gate.py is the documented pytest typing import; the
+# autofix (`lazy` import statement) is not valid Python, so it stays scoped
+# instead of enabling TC repo-wide. See the import site in that file.
 # PT018 (composite assertions) is deliberately not selected repo-wide: 5 sites
 # assert related fields of one object together, where splitting would repeat
 # the lookup. S101 ignores below are likewise scoped, not blanket.
@@ -75,27 +80,32 @@ ignore = ["E501"]
 # to git/rebrew/clang/uv with fixed argv and no shell, so S603/S607 stay
 # scoped to those trees instead of silencing the category everywhere.
 [tool.ruff.lint.per-file-ignores]
+"tests/test_gate.py" = ["TC002"]
 "tests/**" = ["S101", "S603", "S607"]
 "scripts/type_records.py" = ["S101"]
 "scripts/type_messages.py" = ["S101"]
 "scripts/**" = ["S603", "S607"]
 
-# Default mypy now passes on scripts+tests: refresh_readme_status.py and
-# tests/test_gate.py gained annotations in the pass that added this section.
-# Modules are held to disallow_untyped_defs so their signatures stay
-# checked. Full --strict still fails on the de_* one-off scripts (unannotated
-# helpers) and on bare dict generics in gen_import_includes/de_bind_twins;
-# that is the recorded gap to close, not a blanket ignore.
+# mypy --strict passes on scripts+tests except explicit Any (88 sites in
+# JSON-narrowing helpers; closing them is typing work, not a config gap) and
+# the type-arg gap this config now closes (bare dict generics in
+# gen_import_includes/de_bind_twins). Everything else strict enables is on.
 [tool.mypy]
 python_version = "3.15"
 disallow_untyped_defs = true
-warn_unused_ignores = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_calls = true
+disallow_untyped_decorators = true
+strict_equality = true
+strict_optional = true
+no_implicit_optional = true
 warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+warn_no_return = true
+warn_unreachable = true
 no_implicit_reexport = true
-
-[[tool.mypy.overrides]]
-module = ["scripts.refresh_readme_status", "tests.test_gate"]
-disallow_untyped_defs = true
 
 [tool.black]
 target-version = ["py315"]

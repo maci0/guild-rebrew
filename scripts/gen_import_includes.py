@@ -12,6 +12,7 @@ against the Microsoft runtime.
 
 import re
 from pathlib import Path
+from typing import Any
 
 from rebrew.config import load_config
 from rebrew.formats.import_table import parse_imports
@@ -61,7 +62,7 @@ def main() -> None:
         115: "WSAStartup",
         116: "WSACleanup",
     }
-    by_dll: dict[str, list[dict]] = {}
+    by_dll: dict[str, list[dict[str, Any]]] = {}
     for imp in imports:
         by_dll.setdefault(imp["dll"].upper(), []).append(imp)
     load_order: dict[str, list[str]] = {}

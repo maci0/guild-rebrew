@@ -18,7 +18,7 @@ import csv
 import sys
 from collections import defaultdict
 from pathlib import Path
-from typing import TypedDict
+from typing import Any, TypedDict
 
 from rebrew.cli import require_config
 from rebrew.metadata.anchors import add_address_anchor
@@ -67,7 +67,7 @@ BINDABLE = {"EXACT", "RELOC", "NEAR_MATCHING", "SIZE_MISMATCH"}
 COPIED_FIELDS = ("cflags", "toolchain")
 
 
-def pair_rank(name: str, row: dict) -> int:
+def pair_rank(name: str, row: dict[str, str]) -> int:
     """Individually reviewed pairs (docs/de/*-review.csv) first, then exact body-hash pairs, then normalized native bodies, pairs Lennard's work measured RELOC and callee pairs from measured twins, then link-order alignment (gap/dup, gap-mnemonic), then signature pairs."""
     if "review" in name:
         return -1
@@ -113,7 +113,7 @@ def main() -> int:
     en_mod, de_mod = mode["en"], mode["de"]
     cfg = require_config(target=mode["target"], json_mode=True)
     meta = load_metadata(cfg.metadata_dir)
-    by_file: dict[str, list[tuple[int, int, dict]]] = defaultdict(list)
+    by_file: dict[str, list[tuple[int, int, dict[str, Any]]]] = defaultdict(list)
     skipped: dict[str, int] = defaultdict(int)
     for en, de in sorted(pairs(mode["maps"]).items()):
         row = meta.get((en_mod, en))
@@ -130,7 +130,7 @@ def main() -> int:
         by_file[row["file"]].append((en, de, row))
 
     changed: dict[Path, str] = {}
-    bound: list[tuple[int, int, dict]] = []
+    bound: list[tuple[int, int, dict[str, Any]]] = []
     for rel, items in sorted(by_file.items()):
         path = ROOT / rel
         if not path.is_file():
