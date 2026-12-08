@@ -565,6 +565,18 @@ def test_gate_runs_gate_configs_check() -> None:
     # run that skipped d3dx8/toolchain reads beside a full run with no
     # mark that its total covered less.
     assert 'echo "[timing] skipped $1:' in text
+    # A fully skipped step must not also log a phantom completion line:
+    # step_skip resets the clock, so step_done after it claimed a 0s run
+    # beside the skipped line and the step history read as always-run.
+    assert 'step_done "d3dx8 lib-match"' not in text
+    assert 'step_done_if_ran "d3dx8 lib-match"' in text
+    assert 'step_done "python lint"' not in text
+    assert 'step_done_if_ran "python lint"' in text
+    # Same phantom inside python lint: step_skip for a missing shellcheck
+    # or uvx resets the sub clock, and an unconditional step_sub then
+    # logged ~0s for a check that never ran.
+    assert 'step_sub "python lint/bash-n+shellcheck" "$sub_started"; sub_started' not in text
+    assert 'step_sub "python lint/cmake-lint" "$sub_started"\nelse' not in text
     # Python-lint sub-checks need kept sub-timings: one opaque step total
     # cannot name which of ruff/black/ty/shell/c89/gate-configs/
     # cmake-lint grew. Sub-lines must not reset the parent step start.

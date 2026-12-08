@@ -58,12 +58,17 @@ rc=0
 gate_started=${SECONDS:-0}
 s_skipped=0
 step_started=${SECONDS:-0}
-step_done() { echo "[timing] $1: $((SECONDS - step_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
+step_done() { echo "[timing] $1: $((SECONDS - step_started))s mode=Release-parallel" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; step_skipped=0; }
+# step_skip resets the clock, so a following step_done would log a phantom
+# 0s completion beside the skipped line and the step's history would claim
+# a run that never happened. step_done_if_ran suppresses it: use it for
+# steps whose whole body can skip (d3dx8 lib-match, toolchain alignment).
+step_done_if_ran() { if [ "${step_skipped:-0}" -eq 0 ]; then step_done "$1"; else step_skipped=0; step_started=${SECONDS:-0}; fi; }
 # Sub-timing inside one step (python lint): kept log line without resetting
 # the parent step start, so a grown sub-check is named in history while
 # the parent step total still covers the whole block. $2 = sub-start SECONDS.
 step_sub() { echo "[timing] $1: $((SECONDS - $2))s mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true; }
-step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; echo "[timing] skipped $1: $((SECONDS - step_started))s mode=Release-parallel -- $2" >> .scratch/gate-timings.log 2>/dev/null || true; step_started=${SECONDS:-0}; }
+step_skip() { s_skipped=$((s_skipped + 1)); step_skipped=$((step_skipped + 1)); echo "SKIPPED: $1 -- $2"; echo "[timing] skipped $1: $((SECONDS - step_started))s mode=Release-parallel -- $2" >> .scratch/gate-timings.log 2>/dev/null || true; step_started=${SECONDS:-0}; }
 # Log early failures without duplicating the normal total.
 # shellcheck disable=SC2329 -- invoked via the EXIT trap string below, which shellcheck does not see as a call.
 gate_exit() {
@@ -203,7 +208,11 @@ if command -v uv >/dev/null 2>&1; then
         step_skip "shellcheck" "shellcheck not found -- bash -n above still ran; install shellcheck for full shell lint"
         rc=1
     fi
-    step_sub "python lint/bash-n+shellcheck" "$sub_started"; sub_started=${SECONDS:-0}
+    # step_skip above reset the sub clock; a step_sub now would log ~0s
+    # for a shellcheck that never ran. Log the sub-time only when it ran
+    # (bash -n always runs, so the sub-block itself is never fully skipped).
+    if [ "${step_skipped:-0}" -eq 0 ]; then step_sub "python lint/bash-n+shellcheck" "$sub_started"; fi
+    step_skipped=0; sub_started=${SECONDS:-0}
     if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then
         echo "REGRESSION: c89 hygiene check failed"
         rc=1
@@ -243,13 +252,14 @@ if command -v uv >/dev/null 2>&1; then
         step_skip "cmake-lint" "uvx not found -- cmake-lint did not run"
         rc=1
     fi
-    step_sub "python lint/cmake-lint" "$sub_started"
+    if [ "${step_skipped:-0}" -eq 0 ]; then step_sub "python lint/cmake-lint" "$sub_started"; fi
+    step_skipped=0
 else
     echo "REGRESSION: uv not found -- python analysis cannot run"
     step_skip "python lint" "uv not found -- ruff/black/ty/bash -n/shellcheck/c89 hygiene/gate-configs parse did not run"
     rc=1
 fi
-step_done "python lint"
+step_done_if_ran "python lint"
 
 echo "== build raw server.dll"
 step_started=${SECONDS:-0}
@@ -419,10 +429,11 @@ fi
 # excluded) and refuses the mismatch.  Configure the wrong family and every
 # FP-comparing function silently stops matching.  Measured evidence:
 # docs/general-knowledge.md.
-step_done "d3dx8 lib-match"
+step_done_if_ran "d3dx8 lib-match"
 
 echo "== toolchain alignment (code generator)"
 step_started=${SECONDS:-0}
+step_ran=0
 for spec in "server.dll:original/Server/server.dll" \
             "Europa1400Gold_TL.exe:original/Europa1400Gold_TL.exe" \
             "Europa1400Gold.exe:original/Europa1400Gold.exe"; do
@@ -431,6 +442,7 @@ for spec in "server.dll:original/Server/server.dll" \
         step_skip "toolchain alignment $tgt" "$bin absent (gitignored reference binary)"
         continue
     fi
+    step_ran=$((step_ran + 1))
     det=$(rebrew toolchain detect "$bin" --target "$tgt" --json 2>&1)
     line=$(echo "$det" | "${PYTHON3:-python3}" -c '
 import json, sys
@@ -464,7 +476,9 @@ done
 # wrong-compiler coincidence, not the original build (round 1379f removed
 # three such pins).  Pins of the same family (e.g. sp5 on an sp6 target) are
 # fine: their output is byte-identical here.
-step_done "toolchain alignment"
+# Partial run (server present, clients absent): completion line stands, the
+# per-target skipped lines name what did not run. Fully skipped: no phantom.
+if [ "${step_ran:-0}" -gt 0 ]; then step_done "toolchain alignment"; else step_skipped=0; step_started=${SECONDS:-0}; fi
 
 echo "== per-file toolchain pins"
 step_started=${SECONDS:-0}
