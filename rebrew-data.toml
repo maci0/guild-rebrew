@@ -4629,8 +4629,9 @@ kind = "GLOBAL"
 type = "double"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
 size = 8
+storage_kind = "literal"
 
 ["GOLDTL.0x00662a48".verification]
 status = "DISPLACED"
@@ -23122,9 +23123,9 @@ name = "msx_SavedTrackState"
 section = ".data"
 kind = "GLOBAL"
 note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added. Reviewed name ledger GOLDTL.0x00772d14: src/Develop/Units/Msx/msx_OverrideMusicTrack.c: saved low byte of g_772d10 across msx_OverrideMusicTrack.c &...."
-updated_by = "verify"
-updated_at = "2026-12-08T03:42:05+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-08T16:01:22+00:00"
+size = 4
 
 ["GOLD.0x006f0b64".verification]
 status = "DISPLACED"
@@ -23241,9 +23242,9 @@ name = "d3sndw_SlotWaterIds"
 section = ".data"
 kind = "GLOBAL"
 note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json. Reviewed name ledger GOLDTL.0x006b5d10: Allocated int[] array storing per-ray-slot water ambient sound IDs in d3sndw_Init.c and d3snd_UpdateAmbientSources.c."
-updated_by = "verify"
-updated_at = "2026-12-08T03:42:05+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-08T16:01:22+00:00"
+size = 4
 
 ["GOLD.0x00631138".verification]
 status = "DISPLACED"
@@ -23258,9 +23259,9 @@ name = "d3sndw_SlotStates"
 section = ".data"
 kind = "GLOBAL"
 note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json. Reviewed name ledger GOLDTL.0x006b5d14: Allocated int[] array storing per-ray-slot scan states 0..3 in d3sndw_Init.c and d3snd_UpdateAmbientSources.c."
-updated_by = "verify"
-updated_at = "2026-12-08T03:42:05+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-08T16:01:22+00:00"
+size = 4
 
 ["GOLD.0x0063113c".verification]
 status = "DISPLACED"
@@ -23370,12 +23371,13 @@ name = "d3dx_DispatchTableBeforeAsmParse"
 ["GOLDTL.0x006628a0"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
 type = "float"
 name = "flt_1_0"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
 note = "Type conflict canonicalized: majority .c declaration 'float' (54 of 55 .c files)."
 size = 4
+storage_kind = "literal"
 
 ["GOLDTL.0x006628a0".verification]
 status = "DISPLACED"
@@ -23580,8 +23582,9 @@ name = "msx_TrackLock"
 section = ".bss"
 file = "src/Develop/Units/Msx/msx_thread.c"
 note = "Type conflict canonicalized: majority .c declaration 'CRITICAL_SECTION' (4 of 6 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-18T22:26:10+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T16:00:34+00:00"
+size = 24
 
 ["GOLDTL.0x014cc5a0".verification]
 status = "DISPLACED"
@@ -23654,8 +23657,9 @@ name = "gm_CrimeGrid"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_ResetCityStats.c"
 note = "Type conflict canonicalized: majority .c declaration 'Cell_99ef80[9][8]' (3 of 4 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:26:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T16:00:34+00:00"
+size = 1536
 
 ["GOLDTL.0x0099ef80".verification]
 status = "DISPLACED"
@@ -24099,8 +24103,9 @@ section = ".rdata"
 file = "src/Develop/Units/d3/d3_UpdateSunRays.c"
 note = "Type conflict canonicalized: majority .c declaration 'double' (11 of 12 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
 size = 8
+storage_kind = "literal"
 
 ["GOLDTL.0x00662950".verification]
 status = "DISPLACED"
@@ -24941,8 +24946,9 @@ name = "ai_ProductionGoodsPlans"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
 note = "Type conflict canonicalized: majority .c declaration 'char[]' (4 of 10 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:24+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T16:01:13+00:00"
+size = 2816
 
 ["GOLDTL.0x0100d0c0".verification]
 status = "DISPLACED"
@@ -25624,8 +25630,9 @@ name = "d2_DependencyDiagramNodes"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec34_7f3f00[]' (2 of 4 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:16:58+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T16:01:13+00:00"
+size = 3328
 
 ["GOLDTL.0x007f3f00".verification]
 status = "DISPLACED"
@@ -25679,8 +25686,9 @@ name = "gm_HourlyWeatherSlots"
 section = ".bss"
 file = "src/Develop/Units/vfs/ls_SaveWeatherAndSlots.c"
 note = "Type conflict canonicalized: majority .c declaration 'Tabs_7e43a8' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:33:10+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T16:01:13+00:00"
+size = 400
 
 ["GOLDTL.0x007e43a8".verification]
 status = "DISPLACED"
@@ -26620,7 +26628,8 @@ section = ".bss"
 file = "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c"
 note = "Type conflict resolved from source usage evidence: indexed g_7e43a4[...]; assigned from (int*) base."
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T16:01:13+00:00"
+size = 4
 
 ["GOLDTL.0x007e43a4".verification]
 status = "DISPLACED"
@@ -27862,7 +27871,8 @@ name = "ai_ProductionGoodsPlans"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:34+00:00"
+updated_at = "2026-12-08T16:01:22+00:00"
+size = 2816
 
 ["GOLD.0x0060ea20"]
 type = "char[]"
@@ -29142,6 +29152,9 @@ kind = "GLOBAL"
 name = "msx_TrackPath"
 type = "char[]"
 section = ".data"
+size = 256
+updated_by = "data"
+updated_at = "2026-12-08T16:01:13+00:00"
 
 ["GOLDTL.0x014cbcc0"]
 kind = "GLOBAL"
@@ -29349,7 +29362,8 @@ size = 8
 type = "double"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0085a0a0"]
 kind = "GLOBAL"
@@ -29485,7 +29499,8 @@ type = "double"
 section = ".rdata"
 size = 8
 updated_by = "data"
-updated_at = "2026-12-08T01:17:31+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00aed340"]
 kind = "GLOBAL"
@@ -29627,6 +29642,9 @@ kind = "GLOBAL"
 name = "cm_CrimeRecords"
 type = "Rec2d_9a3800[512]"
 section = ".data"
+size = 23040
+updated_by = "data"
+updated_at = "2026-12-08T16:00:10+00:00"
 
 ["GOLD.0x005ece70"]
 kind = "GLOBAL"
@@ -29835,6 +29853,9 @@ kind = "GLOBAL"
 name = "he_ActionSlots"
 type = "unit_77e980[1024]"
 section = ".data"
+size = 339968
+updated_by = "data"
+updated_at = "2026-12-08T16:01:22+00:00"
 
 ["GOLD.0x006f262c"]
 kind = "GLOBAL"
@@ -29850,6 +29871,9 @@ kind = "GLOBAL"
 name = "he_ApEvents"
 type = "ApEvent[256]"
 section = ".data"
+size = 20480
+updated_by = "data"
+updated_at = "2026-12-08T16:00:10+00:00"
 
 ["GOLD.0x0076061c"]
 kind = "GLOBAL"
@@ -30090,7 +30114,8 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x006157c8"]
 kind = "GLOBAL"
@@ -30219,7 +30244,8 @@ type = "double"
 section = ".rdata"
 size = 8
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x006158e8"]
 kind = "GLOBAL"
@@ -30228,7 +30254,8 @@ size = 8
 type = "double"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00615830"]
 kind = "GLOBAL"
@@ -30727,6 +30754,9 @@ kind = "GLOBAL"
 name = "msx_TrackLock"
 type = "CRITICAL_SECTION"
 section = ".data"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-08T16:00:25+00:00"
 
 ["GOLDDE.0x0061506c"]
 kind = "GLOBAL"
@@ -31760,6 +31790,9 @@ name = "flt_0_3"
 size = 4
 type = "float"
 section = ".rdata"
+storage_kind = "literal"
+updated_by = "data"
+updated_at = "2026-12-08T15:59:30+00:00"
 
 ["GOLDDE.0x0071b93c"]
 kind = "GLOBAL"
@@ -31777,7 +31810,8 @@ type = "double"
 section = ".rdata"
 size = 8
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00617054"]
 kind = "GLOBAL"
@@ -32637,12 +32671,18 @@ kind = "GLOBAL"
 name = "gm_CannonTowers"
 type = "Slot170_7731b8[8]"
 section = ".data"
+size = 2944
+updated_by = "data"
+updated_at = "2026-12-08T16:01:04+00:00"
 
 ["GOLDDE.0x0094b8c0"]
 kind = "GLOBAL"
 name = "cm_CrimeRecords"
 type = "Rec2d_9a3800[512]"
 section = ".data"
+size = 23040
+updated_by = "data"
+updated_at = "2026-12-08T16:00:25+00:00"
 
 ["GOLDDE.0x0063a8fc"]
 kind = "GLOBAL"
@@ -32661,6 +32701,9 @@ kind = "GLOBAL"
 name = "gm_CrimeGrid"
 type = "CRIME_GRID_CELL[9][8]"
 section = ".data"
+size = 1536
+updated_by = "data"
+updated_at = "2026-12-08T16:00:25+00:00"
 
 ["GOLDDE.0x00947680"]
 kind = "GLOBAL"
@@ -33109,6 +33152,9 @@ kind = "GLOBAL"
 name = "he_ActionSlots"
 type = "unit_77e980[1024]"
 section = ".data"
+size = 339968
+updated_by = "data"
+updated_at = "2026-12-08T16:01:04+00:00"
 
 ["GOLDDE.0x0071db04"]
 kind = "GLOBAL"
@@ -33133,6 +33179,9 @@ kind = "GLOBAL"
 name = "he_ApEvents"
 type = "ApEvent[256]"
 section = ".data"
+size = 20480
+updated_by = "data"
+updated_at = "2026-12-08T16:00:25+00:00"
 
 ["GOLDDE.0x0071da84"]
 kind = "GLOBAL"
@@ -34245,7 +34294,8 @@ name = "flt_0_1"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00662924"]
 type = "float"
@@ -34253,7 +34303,8 @@ name = "flt_8_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00662a34"]
 type = "float"
@@ -34333,7 +34384,8 @@ name = "flt_4_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00665f14"]
 type = "float"
@@ -37238,7 +37290,8 @@ name = "flt_0_5"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x006660ec"]
 type = "float"
@@ -39678,7 +39731,8 @@ name = "flt_0_33"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0066417c"]
 type = "float"
@@ -40396,7 +40450,8 @@ name = "flt_30_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0066291c"]
 type = "float"
@@ -40436,7 +40491,8 @@ name = "flt_0_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00662a80"]
 type = "float"
@@ -43082,7 +43138,8 @@ name = "flt_0_1"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:33+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005eb804"]
 type = "float"
@@ -43090,7 +43147,8 @@ name = "flt_8_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:33+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005eb914"]
 type = "float"
@@ -44698,7 +44756,8 @@ name = "flt_0_5"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:35+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005eee00"]
 type = "float"
@@ -46323,7 +46382,8 @@ name = "flt_0_33"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:37+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005ecef0"]
 type = "float"
@@ -46702,7 +46762,8 @@ name = "flt_30_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:38+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005eb7fc"]
 type = "float"
@@ -46742,7 +46803,8 @@ name = "flt_0_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:38+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005eb960"]
 type = "float"
@@ -48966,7 +49028,8 @@ name = "flt_0_1"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00615844"]
 type = "float"
@@ -48974,7 +49037,8 @@ name = "flt_8_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00615954"]
 type = "float"
@@ -49054,7 +49118,8 @@ name = "flt_4_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00618dec"]
 type = "float"
@@ -51663,7 +51728,8 @@ name = "flt_0_5"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00618f7c"]
 type = "float"
@@ -53855,7 +53921,8 @@ name = "flt_0_33"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x0061706c"]
 type = "float"
@@ -54565,7 +54632,8 @@ name = "flt_30_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:50+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x0061583c"]
 type = "float"
@@ -54605,7 +54673,8 @@ name = "flt_0_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:50+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x006159a0"]
 type = "float"
@@ -56896,7 +56965,8 @@ name = "flt_2_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:29+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005eb800"]
 type = "const float"
@@ -57216,7 +57286,8 @@ name = "flt_1000_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:29+00:00"
+updated_at = "2026-12-08T15:59:20+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005ece9c"]
 type = "const float"
@@ -67088,7 +67159,8 @@ name = "flt_2_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:46+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00662920"]
 type = "const float"
@@ -67504,7 +67576,8 @@ name = "flt_1000_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:46+00:00"
+updated_at = "2026-12-08T15:59:07+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00664124"]
 type = "const float"
@@ -79621,7 +79694,8 @@ name = "flt_2_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:07+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00615840"]
 type = "const float"
@@ -79989,7 +80063,8 @@ name = "flt_1000_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:07+00:00"
+updated_at = "2026-12-08T15:59:30+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00617014"]
 type = "const float"
