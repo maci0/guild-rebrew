@@ -100,7 +100,7 @@ void cm_SendCopyEntityData(void* msg);
 void cm_SendSetGebBesitzer(int a, int b, int c);
 void gm_BuyBuilding(int a, int b, int c, int d, int e);
 int gm_AccumulateTyped2(char* a);
-void d2_RunTechTreeDialog(int a, int b);
+void d2_RunTechTreeDialog(char* a0, int a1);
 void d2_ShowSellGebaeudeDialog(char* a);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_Panel_gebaeude_optionen_pergament[34];
@@ -318,7 +318,7 @@ after_build:
 			goto loop_test;
 		if (d2_CurrentElementId == v.h34) {
 			d2_SetFormVisibility(dlg, 0);
-			d2_RunTechTreeDialog((int) ent, 0xfd);
+			d2_RunTechTreeDialog((char*) ent, 0xfd);
 			d2_SetFormVisibility(dlg, 1);
 			goto loop_test;
 		}

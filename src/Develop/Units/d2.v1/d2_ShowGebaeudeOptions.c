@@ -18,7 +18,7 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetElementEnabled(int i, int flag);
 void d2_SetFormVisibility(int k, int flag);
-void d2_RunTechTreeDialog(unsigned char*, int);
+void d2_RunTechTreeDialog(char* a0, int a1);
 void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -108,7 +108,7 @@ void d2_ShowGebaeudeOptions(unsigned char* p)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {
 				d2_SetFormVisibility(d, 0);
-				d2_RunTechTreeDialog(p, 0xfd);
+				d2_RunTechTreeDialog((char*) p, 0xfd);
 				d2_SetFormVisibility(d, 1);
 			}
 			else if (d2_CurrentElementId == h2) {

@@ -60,6 +60,7 @@ int cm_GetCommandStatus(int);
 char* gm_GetEntityTableEntry(char*);
 
 /* ADDRESS: GOLDTL 0x0059aa10 */
+/* ADDRESS: GOLD 0x00591cd0 */
 /* ADDRESS: GOLDDE 0x0057fd30 */
 void d2_RunTechTreeDialog(char* a0, int a1)
 {

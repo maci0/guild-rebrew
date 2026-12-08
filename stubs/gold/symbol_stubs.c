@@ -1098,6 +1098,7 @@ int g_1467420 = 0;
 int g_1467424 = 0;
 void* g_1468ae0[768] = {0};
 char * g_14a5310[1] = {0};
+char * g_14a5398 = 0;
 char * g_14a5450[1] = {0};
 int g_14a5508 = 0;
 int g_14a5538 = 0;
@@ -1744,6 +1745,7 @@ float g_7e4470[1] = {0};
 float g_7e44d0[1] = {0};
 char g_7f3ac4[1] = {0};
 char * g_7f3b24 = 0;
+char g_7f3f24[1] = {0};
 int g_7f4c00 = 0;
 int g_7f4c06 = 0;
 int g_7f4c0a = 0;
@@ -3211,6 +3213,7 @@ char s_68a14c[1] = "";
 char s_68b0d8[1] = "";
 char s_68b1e0[1] = "";
 char s_68b3f8[1] = "";
+char s_68b7ac[1] = "";
 char s_68be7c[1] = "";
 char s_68be9c[1] = "";
 char s_68dee0[1] = "";
@@ -3278,6 +3281,8 @@ char s_6a9a5c[1] = "";
 char s_6a9b30[1] = "";
 char s_6a9b3c[1] = "";
 char s_6aa1b4[1] = "";
+char s_6aa328[1] = "";
+char s_6aa330[1] = "";
 char s_6aa34c[1] = "";
 char s_6aa3b0[1] = "";
 char s_6aa3c0[1] = "";
@@ -4083,6 +4088,11 @@ int __cdecl d2_CloseAllEntityStatusPopups(void)
 	return 0;
 }
 
+int __cdecl d2_CloseDependencyDiagram(void)
+{
+	return 0;
+}
+
 int __cdecl d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e)
 {
 	return 0;
@@ -4469,10 +4479,6 @@ int __cdecl d2_RunStudiumOfferDialog(void)
 }
 
 void __cdecl d2_RunTalenteDialog(char* a, int b, int c)
-{
-}
-
-void __cdecl d2_RunTechTreeDialog(int a, int b)
 {
 }
 

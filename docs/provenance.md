@@ -39285,3 +39285,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: sv_ResetSelectionState from the call-site map (.scratch/cm4.csv); d2_ShowWirtshausDiceStep from the link-order map (.scratch/nb4.csv). Every edited caller and d2_ShowWirtshausDiceStep itself: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold d2_RunTechTreeDialog
+
+- Change: aligned the d2_RunTechTreeDialog declarations in d2_RunUpgradeTechTreeHud.c, d2_RunGebaeudeOptionenDialog.c and d2_ShowGebaeudeOptions.c to `(char* a0, int a1)` with `(char*)` casts at the three call sites, and bound GOLD 0x00591cd0 (TL 0x0059aa10, SIZE_MISMATCH 594/1593).
+- Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv) give this pair; equal sizes. Every edited caller: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold. d2_RunGraveyardPickerDialog stays unbound: its first parameter type is file-local.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.
