@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_message_header.h"

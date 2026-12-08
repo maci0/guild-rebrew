@@ -1,6 +1,9 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/he_message_35.h"
 extern pos14_7f4c00 gm_GameTime;

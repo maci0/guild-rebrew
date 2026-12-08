@@ -22,6 +22,9 @@ typedef struct Cmd {
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeMinute;

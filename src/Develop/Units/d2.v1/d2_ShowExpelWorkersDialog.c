@@ -9,6 +9,9 @@ typedef struct
 /* SIZE 0x18 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int amt_FindOfficeSlotByType(int, Law*);

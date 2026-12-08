@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int d3_VisitSceneNodes(int, int, int, void*);
 int d3_BuildFloorTileTextures(int);
-int d3_PrecacheObjectTextures();
 
 /* ADDRESS: GOLD 0x00447860 */
 void d3_PrecacheSceneTextures(char buildFloor)

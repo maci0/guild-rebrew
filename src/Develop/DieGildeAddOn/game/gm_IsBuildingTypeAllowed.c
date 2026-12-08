@@ -10,6 +10,9 @@ typedef struct Loc {
 	char pad229[0x24];       /* 0x229..0x24c */
 } Loc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 
 extern char* g_entity_type_table;
 int gm_GetBuildingTypeCategory(int id);

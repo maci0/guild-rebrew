@@ -9,6 +9,9 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"

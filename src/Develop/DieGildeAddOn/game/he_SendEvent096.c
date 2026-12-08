@@ -1,5 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 
 
 void* memset(void*, int, unsigned int);

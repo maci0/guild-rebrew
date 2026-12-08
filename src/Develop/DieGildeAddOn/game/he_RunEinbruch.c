@@ -7,6 +7,9 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char str_empty;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 extern double dbl_0_35;
 extern int d2_ObjektNameTable[];
 extern int gm_GameTime;

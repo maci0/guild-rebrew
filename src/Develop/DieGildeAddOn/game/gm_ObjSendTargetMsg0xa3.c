@@ -17,6 +17,9 @@ typedef struct {
 
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 

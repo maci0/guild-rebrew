@@ -4,6 +4,9 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;

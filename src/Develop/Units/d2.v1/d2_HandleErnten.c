@@ -25,6 +25,9 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 #include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_14a555c;

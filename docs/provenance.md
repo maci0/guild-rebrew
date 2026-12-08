@@ -39162,3 +39162,15 @@ and 548 of 548 data records verified at their reference addresses.
 ## 2026-12-09 rebrew 6.119.0
 
 At the maintainer's request, moved the rebrew pin from 6.118.0 to 6.119.0 in `pyproject.toml`, `uv.lock` and the `CMakeLists.txt` host-rebrew note. The release has no wheel, so the pin uses the upstream tag archive. `uv lock` changed only rebrew (it now depends on brotli, already locked); recoverage stays 10.0.0. After `uv sync --locked --all-extras`, `rebrew --version` reported 6.119.0. `make test` passed 253 of 255; the two failures need a host `pre-commit` binary, which this machine lacks. Rebrew 6.119.0 upgrades a SQLite metadata store from schema 7 to 8 on first access, and 6.118.0 cannot read schema 8.
+
+## 2026-12-09 Verification compile repairs
+
+At the maintainer's request, restored declarations hidden from Gold and the
+German server, removed incompatible duplicate prototypes and an orphaned
+Gold address anchor, and reinstated the existing Gold object-loader stub.
+The GoldTL and German client loader bodies still measure RELOC.
+
+Both English clients compiled and reported 30 Gold and 16 GoldTL unresolved
+externals at link. The German server rebuilt byte for byte, with all 249
+functions placed correctly and zero data mismatches or displacements. C89
+hygiene passed. The pre-existing function metadata changes were excluded.

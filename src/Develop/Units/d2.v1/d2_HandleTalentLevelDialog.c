@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern char gm_InWorldHud;
+#endif
 extern char gm_GameTime[];
 /* panel/slot record edited by this handler */
 typedef struct {

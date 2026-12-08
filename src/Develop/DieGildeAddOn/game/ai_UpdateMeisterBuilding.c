@@ -41,6 +41,9 @@ extern char* lpObjektePROT;  /* +0x41 stride goods records: type byte, name */
 extern int ai_ProductionGoodsCount;       /* building count */
 extern int ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 extern int ai_MeisterDebugProdCount;
 extern char ai_TrackedGoodPlanCounts[];
 extern char ai_TrackedMeisterGoodsPlans[];

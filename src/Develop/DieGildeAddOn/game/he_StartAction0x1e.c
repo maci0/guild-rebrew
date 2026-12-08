@@ -10,6 +10,9 @@ struct good {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 extern pos14_7f4c00 gm_GameTime;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);

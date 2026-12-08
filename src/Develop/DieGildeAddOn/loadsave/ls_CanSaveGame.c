@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern char gm_InWorldHud;
+#endif
 
 
 /* ADDRESS: GOLDDE 0x005c5470 */

@@ -1,3 +1,11 @@
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0044abb0 */
+int rd_object(void)
+{
+	/* Stub: provider restored; native behavior and full C contract unrecovered. */
+	return 0;
+}
+#else
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
@@ -40,7 +48,6 @@ extern unsigned char d3_MissingLodFlag;
 	*(int*) (RD_LIGHTS(object) + (dst) + 0x08) = *(int*) (RD_LIGHTS(object) + (src) + 0x08);
 
 /* ADDRESS: GOLDTL 0x00447110 */
-/* ADDRESS: GOLD 0x0044abb0 */
 /* ADDRESS: GOLDDE 0x0043e890 */
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources)
 {
@@ -382,3 +389,4 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	}
 	return object;
 }
+#endif

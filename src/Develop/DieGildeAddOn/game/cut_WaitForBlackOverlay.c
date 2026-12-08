@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int cut_SkipMode;
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_BLACK[6];
 int d2_CreateOverlaySprite(int, int, int, int, int, int, int);

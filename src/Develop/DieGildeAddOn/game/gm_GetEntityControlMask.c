@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLD 0x004ce170 */
 /* ADDRESS: GOLDTL 0x004cef70 */

@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern char gm_InWorldHud;
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 extern int g_14ab9d0;

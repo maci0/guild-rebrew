@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 extern unsigned int d3_FriedhofChatLastTick;
 extern volatile int gm_GameTicks;
 extern float flt_0_9;

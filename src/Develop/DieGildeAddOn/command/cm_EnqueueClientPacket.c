@@ -6,6 +6,8 @@
 
 #ifndef REBREW_SERVERDE
 #include "Develop/Units/net/net.h"
+#else
+extern int cm_LastSyncCount;
 #endif
 
 extern int nt_ConnectionClosed;

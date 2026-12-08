@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern char gm_InWorldHud;
+#endif
 #include <string.h>
 
 /* SIZE 0x220 */

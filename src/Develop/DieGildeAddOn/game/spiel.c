@@ -3845,7 +3845,6 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 void gm_CleanupPlayerActions(void*);
 void he_NotifyStraftatExpired(void*, void*);
-void ch_DestroyCharacter(int*);
 
 /* ADDRESS: GOLDTL 0x00506ab0 */
 /* ADDRESS: GOLDDE 0x004f1e30 */
@@ -3913,7 +3912,7 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 	}
 	gm_FreeObjectListRecursive((LinkedNode**) (ent + 0x178));
 	if (*(int*) (ent + 0x184) != 0) {
-		ch_DestroyCharacter(*(int**) (ent + 0x184));
+		ch_DestroyCharacter(*(char**) (ent + 0x184));
 		*(int*) (ent + 0x184) = 0;
 	}
 	e2 = *(char**) (ent + 0x170);

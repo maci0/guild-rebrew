@@ -59,6 +59,9 @@ extern int gm_RandomMod(unsigned short);
 extern int cm_EnqueueStagedPacket(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
+#if defined(REBREW_GOLD)
 #endif
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDE 0x00551700 */

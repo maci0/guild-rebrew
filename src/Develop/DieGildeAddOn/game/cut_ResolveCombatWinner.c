@@ -1,5 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int cut_CombatCancelledEntity;
+#endif
 #include <string.h>
 
 typedef struct COMBAT_WORLD {

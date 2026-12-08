@@ -1,5 +1,8 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;

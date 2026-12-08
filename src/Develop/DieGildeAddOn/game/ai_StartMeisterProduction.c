@@ -43,6 +43,9 @@ extern int ai_ResourceCount;        /* ware count */
 extern int ai_ProductionGoodsCount;        /* building count */
 extern int ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 extern int ai_MeisterDebugProdCount;
 extern char ai_TrackedGoodPlanCounts[];
 extern char ai_TrackedMeisterGoodsPlans[];

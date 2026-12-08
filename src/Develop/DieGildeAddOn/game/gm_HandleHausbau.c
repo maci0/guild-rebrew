@@ -2,6 +2,9 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "game_data.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 extern char d3_CurrentSeason;
 extern char* d3snd_SystemSampleBank;
 #pragma pack(push, 1)

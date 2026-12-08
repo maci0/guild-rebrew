@@ -10,6 +10,9 @@ typedef struct F8 {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 extern pos14_7f4c00 gm_GameTime;
 
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
