@@ -351,7 +351,11 @@ step_done "verify"
 
 echo "== wine load + exports"
 step_started=${SECONDS:-0}
-if WINEPREFIX="${WINEPREFIX:-$HOME/.wine-rebrew}" rebrew build wine-load build/server.dll Init Exit > .scratch/gate-wine.log 2>&1; then
+# Prefix under .scratch (gitignored, tree-local): $HOME state is a
+# developer-local file the verdict reads, so a fresh machine/CI runner
+# silently loads a different prefix than this tree does. Explicit
+# WINEPREFIX still wins for a prepared prefix.
+if WINEPREFIX="${WINEPREFIX:-$PWD/.scratch/wine-rebrew}" rebrew build wine-load build/server.dll Init Exit > .scratch/gate-wine.log 2>&1; then
     tail -1 .scratch/gate-wine.log
 else
     echo "REGRESSION: wine load check failed --"

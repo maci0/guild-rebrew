@@ -8,6 +8,10 @@ export PYTHONHASHSEED := 0
 # Same default as CMakeLists.txt; native link steps override per-target with
 # the reference PE timestamp so direct `rebrew test` compiles stay reproducible.
 export SOURCE_DATE_EPOCH ?= 0
+# Pin the compile runner clock like gate.sh/CMake: an inherited
+# REBREW_RUNNER=wine/host backend stamps direct `rebrew test` objects
+# from the caller's clock, so the same tree measures differently per shell.
+export REBREW_RUNNER := wibo
 ifneq ($(filter-out 0 1 2 3 4 5 6 7 8 9,$(shell printf '%s' '$(SOURCE_DATE_EPOCH)' | tr -d '0-9')),)
 $(error SOURCE_DATE_EPOCH must be a non-negative integer, got '$(SOURCE_DATE_EPOCH)')
 endif

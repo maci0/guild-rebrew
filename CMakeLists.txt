@@ -92,6 +92,36 @@ foreach(_cfg IN ITEMS rebrew-project.toml uv.lock .python-version)
     file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "${_cfg}=${_cfg_hash}\n")
   endif()
 endforeach()
+# Toolchain image ID: the tag names the recipe, not the built image, so
+# two builds from rebuilt images under one tag were indistinguishable in
+# buildinfo. Record profile + image ID when docker can answer; absence
+# (unshare-only host, image not built yet) records empty, never fatal --
+# configure must still reach the missing-reference diagnostic below.
+if(DEFINED _rebrew_cmake_profile AND NOT "${_rebrew_cmake_profile}" STREQUAL "")
+  # Profile msvc-6.0-sp5 names image rebrew/msvc:6.0-sp5-win32 (drop prefix).
+  string(REGEX REPLACE "^msvc-" "" _rebrew_toolchain_tag "${_rebrew_cmake_profile}")
+  set(_rebrew_toolchain_image "rebrew/msvc:${_rebrew_toolchain_tag}-win32")
+  set(_rebrew_toolchain_image_id "")
+  find_program(_rebrew_docker NAMES docker)
+  if(_rebrew_docker)
+    execute_process(
+      COMMAND "${_rebrew_docker}" image inspect --format "{{.Id}}"
+              "${_rebrew_toolchain_image}"
+      OUTPUT_VARIABLE _rebrew_toolchain_image_id
+      OUTPUT_STRIP_TRAILING_WHITESPACE
+      RESULT_VARIABLE _rebrew_toolchain_image_rc
+      ERROR_QUIET)
+    if(NOT _rebrew_toolchain_image_rc EQUAL 0)
+      set(_rebrew_toolchain_image_id "")
+    endif()
+  endif()
+  file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt"
+    "toolchain_profile=${_rebrew_cmake_profile}\n")
+  file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt"
+    "toolchain_image=${_rebrew_toolchain_image}\n")
+  file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt"
+    "toolchain_image_id=${_rebrew_toolchain_image_id}\n")
+endif()
 
 # ---------------------------------------------------------------------------
 # Options

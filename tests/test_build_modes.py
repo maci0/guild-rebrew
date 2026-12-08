@@ -674,6 +674,10 @@ def test_hermetic_env_is_pinned_in_entry_points() -> None:
     assert "export TZ := UTC" in makefile
     assert "export PYTHONHASHSEED := 0" in makefile
     assert "export SOURCE_DATE_EPOCH ?= 0" in makefile
+    # Hard pin, not ?= : an inherited wine/host runner stamps objects from
+    # the caller's clock, so `make`-driven compiles must ignore it like
+    # the CMake compiler launcher does (gate.sh honours an explicit opt-in).
+    assert "export REBREW_RUNNER := wibo" in makefile
     for path in ("scripts/gate.sh", ".githooks/pre-push"):
         text = (ROOT / path).read_text(encoding="utf-8")
         assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0" in text, path
@@ -983,6 +987,12 @@ def test_build_records_buildinfo_manifest() -> None:
     assert "rebrew-buildinfo.txt" in cmake
     assert "CMAKE_C_COMPILER_VERSION" in cmake
     assert "uv.lock" in cmake and "rebrew-project.toml" in cmake
+    # Image ID, not only the recipe tag: a rebuilt image under the same
+    # tag otherwise left no trace, so no rebuild could be attempted
+    # faithfully. Absence records empty (never fatal at configure).
+    assert "toolchain_image_id=" in cmake
+    assert "image inspect" in cmake
+    assert "_rebrew_cmake_profile" in cmake
 
 
 def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
@@ -1008,6 +1018,15 @@ def test_gate_pins_runner_clock() -> None:
     # the caller's environment instead of the tree.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert 'export REBREW_RUNNER="${REBREW_RUNNER:-wibo}"' in gate
+
+
+def test_gate_wine_prefix_is_tree_local() -> None:
+    # Default prefix was $HOME/.wine-rebrew: developer-local state the
+    # wine-load verdict reads, so a fresh clone/CI runner without that
+    # prefix measures differently. Tree-local .scratch is ignored state.
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert ".scratch/wine-rebrew" in gate
+    assert "$HOME/.wine-rebrew" not in gate
 
 
 def test_cmakelang_python_is_patch_pinned() -> None:
