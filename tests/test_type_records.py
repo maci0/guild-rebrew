@@ -1,7 +1,13 @@
-"""Unit tests for scripts/type_records.py driving its real CLI entry point."""
+"""Unit tests for scripts/type_records.py driving its real CLI entry point.
+
+Rewritten C is syntax-checked with the host clang (i686-msvc target). Hosts
+without clang skip that check via shutil.which instead of failing on a
+hardcoded /usr/bin/clang path; the text assertions still run.
+"""
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -15,7 +21,7 @@ pytestmark = pytest.mark.skipif(
     reason="type_records tests require /usr/bin/clang (hardcoded in scripts/type_records.py)",
 )
 
-CLANG_BIN = "/usr/bin/clang"
+CLANG_BIN = shutil.which("clang") or "/usr/bin/clang"
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_records.py"
 
 
@@ -88,6 +94,8 @@ def _make_mini_project(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def _clang_check(root: Path, c_file: Path) -> None:
+    if CLANG_BIN is None:
+        pytest.skip("clang not on PATH; syntax check unavailable")
     res = subprocess.run(
         [
             CLANG_BIN,
@@ -613,7 +621,13 @@ def test_poly_callee_not_propagated_and_header_proto_respected(tmp_path: Path) -
     # Neither `hdr_fn` (header-declared) nor `poly_fn` (non-entity caller) changes signature
     assert "int __cdecl hdr_fn(char* p)" in rewritten
     assert "int __cdecl poly_fn(char* p)" in rewritten
-    # `e` in driver is rewritten with casts on calls to char* params (net still negative: -2 derefs vs +2 or skipped)
+    # Driver must stay byte-identical: typing `e` would need a cast at each
+    # char* callee call (hdr_fn, poly_fn(e)) for its two derefs, netting zero
+    # casts removed, so the gate keeps the original. Pinning only the two
+    # signatures above passed even if the driver were rewritten (casts added
+    # at the calls) or if typing regressed the other way.
+    assert rewritten == original
+    assert "net casts removed=0" in res.stdout
     _clang_check(root, src)
 
 
@@ -900,10 +914,41 @@ def test_kr_forward_decl_unmapped_fallback_and_gold_bound_file(tmp_path: Path) -
     assert "obj->f_4" in rewritten
     assert "obj->f_8" in rewritten
     # Compile-check under -DREBREW_GOLD
-    chk = subprocess.run(
-        ["clang", "-fsyntax-only", "-std=c89", "-DREBREW_GOLD", "-I", str(root / "src"), str(src)],
-        capture_output=True,
-        text=True,
-        check=False,
+    if CLANG_BIN is not None:
+        chk = subprocess.run(
+            [
+                CLANG_BIN,
+                "-fsyntax-only",
+                "-std=c89",
+                "-DREBREW_GOLD",
+                "-I",
+                str(root / "src"),
+                str(src),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert chk.returncode == 0, chk.stderr
+
+
+def test_unknown_record_and_malformed_seed_locals_rejected(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    src = root / "src/Develop/game/sample.c"
+    src.write_text("int f(void) { return 0; }\n", encoding="utf-8")
+
+    res = _run_tool(
+        ["--apply", "--record", "no_such_record", "--config", str(cfg), "--jobs", "1", str(src)]
     )
-    assert chk.returncode == 0, chk.stderr
+    assert res.returncode == 2, res.stdout + res.stderr
+    assert "unknown record id 'no_such_record'" in res.stderr
+
+    bad_cfg = tmp_path / "bad_records.toml"
+    bad_cfg.write_text(
+        cfg.read_text().replace("[records.ent]\n", '[records.ent]\nseed_locals = ["nocolon"]\n')
+    )
+    res2 = _run_tool(["--apply", "--config", str(bad_cfg), "--jobs", "1", str(src)])
+    assert res2.returncode == 2, res2.stdout + res2.stderr
+    assert "invalid records config" in res2.stderr
+    assert "Traceback" not in res2.stderr + res2.stdout
+    assert src.read_text(encoding="utf-8") == "int f(void) { return 0; }\n"

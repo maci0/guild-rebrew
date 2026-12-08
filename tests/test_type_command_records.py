@@ -66,7 +66,11 @@ def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
     assert not header.exists()
     run(["--apply"])
     rewritten = source.read_text()
-    assert f'{spec["struct_name"]}*' in rewritten or f'{spec["struct_name"]} *' in rewritten
+    # Exact seeded-parameter rewrite; a loose `struct*` substring also matched
+    # a comment-only mention with the parameter left as char*.
+    assert f'int __cdecl {handler}({spec["struct_name"]}* cmd' in rewritten or (
+        f'int __cdecl {handler}({spec["struct_name"]} *cmd' in rewritten
+    )
     assert "return cmd->f_10;" in rewritten
     assert "int unrelated(char *cmd) { return *(int *)(cmd + 0x10); }" in rewritten
     assert "int f_10; /* +0x010 */" in header.read_text()

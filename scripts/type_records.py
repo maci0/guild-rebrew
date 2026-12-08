@@ -3545,7 +3545,11 @@ def run_tool(
         root = find_project_root(script_dir)
 
     cfg_file = config_path if config_path is not None else (script_dir / "records.toml")
-    default_records, records = load_records_config(cfg_file)
+    try:
+        default_records, records = load_records_config(cfg_file)
+    except (ValueError, KeyError) as exc:
+        print(f"ERROR: invalid records config {cfg_file}: {exc}", file=sys.stderr)
+        return 2
     selected = record_ids if record_ids else default_records
     for rid in selected:
         if rid not in records:

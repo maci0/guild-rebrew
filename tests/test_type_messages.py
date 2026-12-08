@@ -1,7 +1,14 @@
-"""The real CLI keeps packet kinds separate and leaves unknown tags alone."""
+"""The real CLI keeps packet kinds separate and leaves unknown tags alone.
+
+Each packet kind in the fixture carries 12 int/float fields (f_58..f_84).
+Asserting only f_58 passed if the rewriter emitted the first field and left
+the other eleven as raw casts; assert every converted field and the header
+field names instead.
+"""
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +22,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/type_messages.py"
+CLANG_BIN = shutil.which("clang")
 
 
 def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
@@ -57,30 +65,36 @@ def test_type_selected_views_and_idempotence(tmp_path: Path) -> None:
     result = subprocess.run([*args, "--apply"], capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
     rewritten = source.read_text()
-    assert "((HE_MESSAGE_41*) msg)->f_58 = 7;" in rewritten
-    assert "((HE_MESSAGE_42*) msg)->f_58 = 1.5f;" in rewritten
+    for index in range(12):
+        offset = 0x58 + index * 4
+        assert f"((HE_MESSAGE_41*) msg)->f_{offset:x} = 7;" in rewritten
+        assert f"((HE_MESSAGE_42*) msg)->f_{offset:x} = 1.5f;" in rewritten
+        assert f"((SRV_WIRE_COMMAND_70*) packet)->f_{0x10 + index * 4:x} = 3;" in rewritten
+        assert f"((HE_MESSAGE_71*) packet)->f_{offset:x} = 4;" in rewritten
     assert "*(int*)(msg + 0x58) = 99;" in rewritten
     assert conditional in rewritten
     assert guarded in rewritten
     headers = {p: p.read_bytes() for p in (tmp_path / "src").rglob("*.h")}
-    assert "((SRV_WIRE_COMMAND_70*) packet)->f_10 = 3;" in rewritten
-    assert "((HE_MESSAGE_71*) packet)->f_58 = 4;" in rewritten
     assert len(headers) == 4
-    checked = subprocess.run(
-        [
-            "/usr/bin/clang",
-            "--target=i686-pc-windows-msvc",
-            "-fms-extensions",
-            "-std=c89",
-            "-fsyntax-only",
-            "-I" + str(tmp_path / "src"),
-            str(source),
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert checked.returncode == 0, checked.stderr
+    header_text = "\n".join(h.read_text() for h in sorted(headers))
+    for index in range(12):
+        assert f"f_{0x58 + index * 4:x};" in header_text
+    if CLANG_BIN is not None:
+        checked = subprocess.run(
+            [
+                CLANG_BIN,
+                "--target=i686-pc-windows-msvc",
+                "-fms-extensions",
+                "-std=c89",
+                "-fsyntax-only",
+                "-I" + str(tmp_path / "src"),
+                str(source),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert checked.returncode == 0, checked.stderr
     result = subprocess.run([*args, "--apply"], capture_output=True, text=True, check=False)
     assert result.returncode == 0, result.stdout + result.stderr
     assert source.read_text() == rewritten
