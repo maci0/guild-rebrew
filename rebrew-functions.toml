@@ -697524,8 +697524,8 @@ updated_by = "test"
 ["GOLD.0x0042bd00"]
 size = 48
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_InitSampleChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_InitSampleChecked"
 symbol = "_msx_InitSampleChecked"
 kind = "FUNCTION"
@@ -697533,26 +697533,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042bd00".verification]
-source_hash = "cbffe8d3a411ad658d3f8321c9dd7f114850fa36e8ac74c88b8bf03842dca33e"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "23f8a85776806d2187fb0c82c22c3a7966574e617dee0780dcc0870af49a7d32"
 reference_size = "48"
-headers_hash = "de7e70f94c4dca4cf6da548a5d6dcc959645c9d3db2c39fa6004272cbb48593b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42bd00"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e1844a25f79fc369cb4b37c2ebdb75f7aa7098605d531f870fdcb85c5b5736ac"
+input_hash = "e624b5d494c52c6371a921a58a9a9aa0012f4f52dcd2f476d2858b4a7906b3af"
 aligned_pairs = 22
 target_instructions = 22
 candidate_instructions = 22
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:34:05+00:00"
 
 [["GOLD.0x0042bd00".binding_history]]
 action = "retire"
@@ -697725,8 +697725,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042bd90"]
 size = 48
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_EndSampleChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_EndSampleChecked"
 symbol = "_msx_EndSampleChecked"
 kind = "FUNCTION"
@@ -697734,26 +697734,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042bd90".verification]
-source_hash = "82e7088c82feefd3c89a411d4c18368863bfd60bfc921b18fd1e4e26d07a95c3"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "9b57e3e1c3a6cd7af83929977d433ded39943865ac73c59a9127e14e5c492d52"
 reference_size = "48"
-headers_hash = "de7e70f94c4dca4cf6da548a5d6dcc959645c9d3db2c39fa6004272cbb48593b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42bd90"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "59a56e4cc9f24a3c49398ce8beed3e851dff75cddb1a58820c52b70c0be41c2b"
+input_hash = "71ac893b5ced7229d33e154e13df4dc231f59f3f14509292b7fd5fca0def90e4"
 aligned_pairs = 22
 target_instructions = 22
 candidate_instructions = 22
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:34:24+00:00"
 
 [["GOLD.0x0042bd90".binding_history]]
 action = "retire"
@@ -697822,8 +697822,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042bfe0"]
 size = 48
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_StartStreamChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_StartStreamChecked"
 symbol = "_msx_StartStreamChecked"
 kind = "FUNCTION"
@@ -697831,26 +697831,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042bfe0".verification]
-source_hash = "03aae953cb049db5613278f0bdf9671ccfe83804bfe8ceb37a7dcb5e2793d2e8"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "c865e3134b67cff93229840a229f037e306582da5fa58855f86013949b467507"
 reference_size = "48"
-headers_hash = "d7771b90f61550d5a1c42ec15940e88e971fb2fdbee68686bfaf06e9ed0d055b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42bfe0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "68b1f461596871e53def3e4ad4802518e0b207a93e0029eb40e58fce6ecbf802"
+input_hash = "a7fa00772445d63a093ae484dcef5e98f1d06e7fb47d8d663ee349264a16d3ac"
 aligned_pairs = 22
 target_instructions = 22
 candidate_instructions = 22
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:35:39+00:00"
 
 [["GOLD.0x0042bfe0".binding_history]]
 action = "retire"
@@ -700528,8 +700528,8 @@ kind = "LIBRARY"
 ["GOLD.0x0042c280"]
 size = 59
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_FindSampleIndex.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_FindSampleIndex"
 symbol = "_msx_FindSampleIndex"
 kind = "FUNCTION"
@@ -700537,26 +700537,26 @@ status = "RELOC"
 similarity = 92.0
 
 ["GOLD.0x0042c280".verification]
-source_hash = "c7cc1dbefb733fdb6e847312edeff4ff74fc42e63935f43824f44cacc581e450"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "93ec2ce9aadf15daf35ead75bba449144761bf117637a5fdec717aafe9ee8dfe"
 reference_size = "59"
-headers_hash = "200b8607980fe759d252f3414c28de08edf7e1326d03d3386cb80ce27da99cd9"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42c280"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "91afd3b4bd6121adb71f461345a6ee2643857248d416464440f5b6a137b3df9c"
+input_hash = "5f8e207202f1ff72dc6e8aaa4b570661a995a4112f719f09e3ec7e78179003a8"
 aligned_pairs = 23
 target_instructions = 25
 candidate_instructions = 25
 hunks = 2
 similarity = 92.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:37:49+00:00"
 
 [["GOLD.0x0042c280".status_history]]
 old_status = "EXACT"
@@ -700631,8 +700631,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042c2c0"]
 size = 59
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_FindRegisteredStreamIndex.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_FindRegisteredStreamIndex"
 symbol = "_msx_FindRegisteredStreamIndex"
 kind = "FUNCTION"
@@ -700640,26 +700640,26 @@ status = "RELOC"
 similarity = 92.0
 
 ["GOLD.0x0042c2c0".verification]
-source_hash = "52e447decc4e7e8b8d845d48ea4f5d08d60bfee1700081ac76f971919b62342b"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "d6e4ae67f36322e28dcbe4020c129a8faa3c5b36e1b069f8d8c793e1877762c3"
 reference_size = "59"
-headers_hash = "d7771b90f61550d5a1c42ec15940e88e971fb2fdbee68686bfaf06e9ed0d055b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42c2c0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "b590208de17c4fffd07d6ea9cfa0664cba71a16e6e038fff0071d20272bbe7b4"
+input_hash = "3cc0f3dcfcfb58efc5459a35970b085d7133ddc82689b1de217a2e764aee6039"
 aligned_pairs = 23
 target_instructions = 25
 candidate_instructions = 25
 hunks = 2
 similarity = 92.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:38:14+00:00"
 
 [["GOLD.0x0042c2c0".status_history]]
 old_status = "EXACT"
@@ -702359,8 +702359,8 @@ updated_by = "test"
 ["GOLD.0x0042c010"]
 size = 53
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_PauseStreamChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_PauseStreamChecked"
 symbol = "_msx_PauseStreamChecked"
 kind = "FUNCTION"
@@ -702368,26 +702368,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042c010".verification]
-source_hash = "aa13b3ce340692c9db68933395b1ba62e7527687fb8f82458a412c5bf3d63ede"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "9b07a70f4257f1988c7d3c5181c39b5d246496db84039bd16ad75dc9d688be8d"
 reference_size = "53"
-headers_hash = "d7771b90f61550d5a1c42ec15940e88e971fb2fdbee68686bfaf06e9ed0d055b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42c010"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "09353cdf6d22f3ebbf53286203141eecbc5e58cd17864c2d7927d54d5d1cddaa"
+input_hash = "e622a60a7fba57ead78aabe734357dc19f6c5990f9f136825206533b25eb1c7a"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:35:57+00:00"
 
 [["GOLD.0x0042c010".binding_history]]
 action = "retire"
@@ -702456,8 +702456,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042c050"]
 size = 53
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_SetStreamVolumeChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_SetStreamVolumeChecked"
 symbol = "_msx_SetStreamVolumeChecked"
 kind = "FUNCTION"
@@ -702465,26 +702465,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042c050".verification]
-source_hash = "230b61f52ff4bcb6b961eda8db55a4df2c5e510e8d99c01920595f125c7022c6"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "a997463e5c0bf2ffbcc44ae33feb90fd70170df4903ea3e39c3ff07d0ab4e6bf"
 reference_size = "53"
-headers_hash = "d7771b90f61550d5a1c42ec15940e88e971fb2fdbee68686bfaf06e9ed0d055b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42c050"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "ba5398702150bb5fea48bab7d766ca2e39b8062a9abea2baf722f84ea0d608d8"
+input_hash = "18e86ce417a17a483f4079b889f6ee7e8a4795bdac4c9899bd0b1a7d83a7dad6"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:36:18+00:00"
 
 [["GOLD.0x0042c050".binding_history]]
 action = "retire"
@@ -702553,8 +702553,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042c090"]
 size = 53
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_SetStreamLoopCountChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_SetStreamLoopCountChecked"
 symbol = "_msx_SetStreamLoopCountChecked"
 kind = "FUNCTION"
@@ -702562,26 +702562,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042c090".verification]
-source_hash = "f46cf334aae606a75018b46bcabe0e71c89e58665a8878d25477cb19520f0110"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "9ca9ce45196e8794c956e76a9261bab07ed578ce2d9a5ad8c8592b9d281ad78b"
 reference_size = "53"
-headers_hash = "d7771b90f61550d5a1c42ec15940e88e971fb2fdbee68686bfaf06e9ed0d055b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42c090"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "d3f1d0370d5a352131f6d0730a2db43a1d6bcf75b43e428f06d71d15037fb3b2"
+input_hash = "889c297804799b380e4c948626ea4dc5ab8fc680c71b6fedacc42335103c8e72"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:36:42+00:00"
 
 [["GOLD.0x0042c090".binding_history]]
 action = "retire"
@@ -702650,8 +702650,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042c0d0"]
 size = 53
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_SetStreamPosition.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_SetStreamPosition"
 symbol = "_msx_SetStreamPosition"
 kind = "FUNCTION"
@@ -702659,26 +702659,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042c0d0".verification]
-source_hash = "2b1f65e33bb0abf25695836d764682178a54124347d08c4014349e2397d86558"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "09683bc57a19042ecc6b74430f508f32a3fffad3d6de0f3c2d13732fac8de54c"
 reference_size = "53"
-headers_hash = "d7771b90f61550d5a1c42ec15940e88e971fb2fdbee68686bfaf06e9ed0d055b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42c0d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "5edfbb830f1ff532723238bf151cbe26c5ff600e8e02fe0940342ecf9fd82f46"
+input_hash = "1f6c9d422fd3337f94a010a48ec0e6dfe801531c492c12447efd94b1a6ef49ed"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:37:06+00:00"
 
 [["GOLD.0x0042c0d0".binding_history]]
 action = "retire"
@@ -703045,8 +703045,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042c180"]
 size = 54
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_GetStreamPosition.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_GetStreamPosition"
 symbol = "_msx_GetStreamPosition"
 kind = "FUNCTION"
@@ -703054,26 +703054,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042c180".verification]
-source_hash = "754323ef8c280bfa31b70eb6dc867983a94603aa42731b4157c3498d535c4ff9"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "566fe49d5d30481abb91b1a15fb7df77fcd0fe0ced9d8a916cac816e1ba53b63"
 reference_size = "54"
-headers_hash = "d7771b90f61550d5a1c42ec15940e88e971fb2fdbee68686bfaf06e9ed0d055b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42c180"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e382988910570fe6f88af26410d11aaabb62d85eb593e692b3484109ef6a8d14"
+input_hash = "796880a532def84b1247b89a81f7295d10ba83e0b72061ad769ea20ef9ca6005"
 aligned_pairs = 25
 target_instructions = 25
 candidate_instructions = 25
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:37:27+00:00"
 
 [["GOLD.0x0042c180".binding_history]]
 action = "retire"
@@ -703859,8 +703859,8 @@ measured_at = "2026-10-22T08:35:55+00:00"
 ["GOLD.0x0042bdc0"]
 size = 53
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_SetSampleVolumeChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_SetSampleVolumeChecked"
 symbol = "_msx_SetSampleVolumeChecked"
 kind = "FUNCTION"
@@ -703868,26 +703868,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042bdc0".verification]
-source_hash = "05f76a12e6ac1d2e119302a92e3238de0cab3f553a1037599dd2ee86e249ccea"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "5f313aca5f148654038917392733b5f5368a7cc97bd485947d0e417c06f3561d"
 reference_size = "53"
-headers_hash = "de7e70f94c4dca4cf6da548a5d6dcc959645c9d3db2c39fa6004272cbb48593b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42bdc0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1ebf6ca2898e2b7ba6bf6ad9ab50295fd0c519bc65e7b14af98534e0258f297d"
+input_hash = "9572b3a1c8f88b76fb0059cb82244068d23580e627e677aa52f2b977fd08d1ff"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:34:43+00:00"
 
 [["GOLD.0x0042bdc0".binding_history]]
 action = "retire"
@@ -703956,8 +703956,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042be00"]
 size = 53
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_SetSamplePanChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_SetSamplePanChecked"
 symbol = "_msx_SetSamplePanChecked"
 kind = "FUNCTION"
@@ -703965,26 +703965,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042be00".verification]
-source_hash = "e4522cb92ea291f3eaa49f7d8412d5bf892a2f87afbc9611b5a97c1e4b2ddea0"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "7baacbf1e0accf3ab4111ea89152e93204ddd90fd554e28febba7772353539e1"
 reference_size = "53"
-headers_hash = "de7e70f94c4dca4cf6da548a5d6dcc959645c9d3db2c39fa6004272cbb48593b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42be00"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "42d1957f0da5975bf60b07e2906fcbac228b63d4cc36b9d1f6057b7dec261661"
+input_hash = "d14b5e041bf47ef6d40164bb176d1ff1a04864c69d61e238b7a8086669089df1"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:35:03+00:00"
 
 [["GOLD.0x0042be00".binding_history]]
 action = "retire"
@@ -704053,8 +704053,8 @@ kind = "FUNCTION"
 ["GOLD.0x0042be40"]
 size = 53
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/Msx/msx_SetSampleLoopCountChecked.c"
+updated_at = "2026-12-08T14:30:49+00:00"
+file = "src/Develop/Units/Msx/msx_handle_ops.c"
 name = "msx_SetSampleLoopCountChecked"
 symbol = "_msx_SetSampleLoopCountChecked"
 kind = "FUNCTION"
@@ -704062,26 +704062,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0042be40".verification]
-source_hash = "3d1d8dfd5a8bb501c682be22c79ed1edab567d364d58b7ded3b657f9f75583dc"
+source_hash = "64b655ba0613cecbf5f00d2f3239a82393b103e2e03371495d389d30aadbb4f3"
 reference_hash = "f9a112a67434b5739d887d83e4b9bafde7637e74dbefe7e2d3ba561432ac62a4"
 reference_size = "53"
-headers_hash = "de7e70f94c4dca4cf6da548a5d6dcc959645c9d3db2c39fa6004272cbb48593b"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "ba00ce5c9b953f1f088cc2c0b7aa813cbe458105de44c0e583169e5e04a18474"
+compiler_hash = "6ff2e8fd01d4ced707e29130bdb5bd2e5007d3648ff134b731823df84348fac6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42be40"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9b25496b64ee9c62fb68371f27f6f6b19ec5828cb11fd5d8fb8dd4ce752417ea"
+input_hash = "87644f5a53ceaba70ecef0e1a7279f3831cb6f52e379acead25e9e11fbd66dba"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:37+00:00"
+writer = "test"
+measured_at = "2026-12-08T14:35:22+00:00"
 
 [["GOLD.0x0042be40".binding_history]]
 action = "retire"
