@@ -383,6 +383,30 @@ def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
     assert 'for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh"' in makefile
 
 
+def test_gate_recovery_hint_works_on_cmake_319() -> None:
+    # docs/build.md requires CMake 3.19+; --toolchain needs 3.21+. The gate's
+    # restore hint must use -DCMAKE_TOOLCHAIN_FILE (the documented equivalent)
+    # and name the server flags, or a contributor on 3.19/3.20 (or any version
+    # copying defaults) rebuilds the wrong tree from the hint.
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert "--toolchain cmake/" not in gate
+    assert "-DCMAKE_TOOLCHAIN_FILE=" in gate
+    assert "-DREBREW_BUILD_SERVER=ON" in gate
+
+
+def test_configure_names_missing_reference_binary() -> None:
+    # Fresh-clone configure without original/ must name the missing file and
+    # remedy, not die with "Child return code: 2" over a JSON blob.
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert "missing reference binary for enabled target(s)" in cmake
+    assert "docs/build.md#reference-inputs" in cmake
+    for rel in (
+        "original/Server/server.dll",
+        "original/Europa1400Gold_TL.exe",
+    ):
+        assert rel in cmake, rel
+
+
 def test_make_lint_runs_gate_configs_parse() -> None:
     # The gate-configs hook validates .clang-format/.clang-tidy/pyproject/
     # Makefile/TOML stores on commit; make lint is the documented

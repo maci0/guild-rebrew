@@ -83,16 +83,22 @@ if [ -f build/CMakeFiles/server_dll.dir/flags.make ]; then
         echo "$bc"
         echo "REGRESSION: build.make has been hand-edited -- the tree no longer"
         echo "  describes a reproducible build.  Restore with:"
-        echo "    rm -rf build && cmake -B build -S . \\"
-        echo "      --toolchain cmake/toolchain-msvc-6.0-sp5-docker.cmake \\"
-        echo "      -DCMAKE_BUILD_TYPE=Release -DREBREW_DEBUG_INFO=OFF"
+        # -DCMAKE_TOOLCHAIN_FILE, not --toolchain: the latter needs CMake
+        # 3.21+ (docs/build.md requires 3.19+). Same flags as the server
+        # recipe there, so the restore builds the gated tree, not defaults.
+        echo "    rm -rf build && cmake -G \"Unix Makefiles\" -S . -B build \\"
+        echo "      -DCMAKE_TOOLCHAIN_FILE=\$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake \\"
+        echo "      -DCMAKE_BUILD_TYPE=Release \\"
+        echo "      -DREBREW_BUILD_SERVER=ON \\"
+        echo "      -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \\"
+        echo "      -DREBREW_DEBUG_INFO=OFF"
         rc=1
     else
         echo "$bc"
     fi
 else
     echo "REGRESSION: build tree not configured (build/CMakeFiles/server_dll.dir/flags.make missing) -- build-tree integrity not checked"
-    echo "  configure: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-msvc-6.0-sp5-docker.cmake -DCMAKE_BUILD_TYPE=Release -DREBREW_DEBUG_INFO=OFF"
+    echo "  configure: cmake -G \"Unix Makefiles\" -S . -B build -DCMAKE_TOOLCHAIN_FILE=\$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake -DCMAKE_BUILD_TYPE=Release -DREBREW_BUILD_SERVER=ON -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF -DREBREW_DEBUG_INFO=OFF"
     rc=1
 fi
 step_done "build-tree integrity"

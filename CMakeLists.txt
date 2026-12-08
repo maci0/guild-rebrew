@@ -92,6 +92,31 @@ option(REBREW_BUILD_GOLDTL "Build Europa1400Gold_TL.exe reconstruction" OFF)
 option(REBREW_ALLOW_NAKED "Allow __declspec(naked)+__asm for byte-identical verification build (fenced #ifdef)" ON)
 option(REBREW_DEBUG_INFO "Emit /Z7 + /debug and PDB files. OFF = byte-identity build: original DLL has no debug directory" OFF)
 
+# Fresh-clone preflight: every enabled target reads its reference PE at
+# configure (source selection, native timestamps). Without original/ that
+# surfaced as "Child return code: 2" over a JSON blob. Name the missing
+# file and the remedy instead; paths match docs/build.md#reference-inputs.
+# Disabled targets need no reference, so only check enabled ones.
+set(_rebrew_missing_refs "")
+if(REBREW_BUILD_SERVER AND NOT EXISTS "${PROJECT_SOURCE_DIR}/original/Server/server.dll")
+  list(APPEND _rebrew_missing_refs "original/Server/server.dll (server.dll)")
+endif()
+if(REBREW_BUILD_SERVERDE AND NOT EXISTS "${PROJECT_SOURCE_DIR}/original/de/server.dll")
+  list(APPEND _rebrew_missing_refs "original/de/server.dll (server_de.dll)")
+endif()
+if(REBREW_BUILD_GOLD AND NOT EXISTS "${PROJECT_SOURCE_DIR}/original/Europa1400Gold.exe")
+  list(APPEND _rebrew_missing_refs "original/Europa1400Gold.exe (Europa1400Gold.exe)")
+endif()
+if(REBREW_BUILD_GOLDTL AND NOT EXISTS "${PROJECT_SOURCE_DIR}/original/Europa1400Gold_TL.exe")
+  list(APPEND _rebrew_missing_refs "original/Europa1400Gold_TL.exe (Europa1400Gold_TL.exe)")
+endif()
+if(_rebrew_missing_refs)
+  message(FATAL_ERROR
+    "missing reference binary for enabled target(s): ${_rebrew_missing_refs}. "
+    "Supply your own game files at those paths (see docs/build.md#reference-inputs), "
+    "or configure with the target off (e.g. -DREBREW_BUILD_SERVER=OFF).")
+endif()
+
 if(REBREW_BUILD_GOLD OR REBREW_BUILD_GOLDTL)
   set(MSS32_ARCHIVE "${PROJECT_SOURCE_DIR}/references/mss-6.1c/mss32.lib")
   include("${PROJECT_SOURCE_DIR}/cmake/verify-mss32.cmake")

@@ -60,7 +60,9 @@ is the local gate and the pre-push hook refreshes README stats. The
 hooks also run `clang-format`, `clang-tidy` and `no-library-code` on
 staged C files only -- the tree is not formatted wholesale, so
 `pre-commit run --all-files` fails on untouched files by design; run
-`make lint` for the whole-tree check. Match `cmake-lint`'s Python 3.14
+`make lint` for the whole-tree check. To run the same clang-format check
+locally before committing, use `make fmt-c-check` (C/C++ files changed vs
+HEAD only). Match `cmake-lint`'s Python 3.14
 pin -- it is documented in docs/build.md, not the project Python (3.15).
 
 ## Adding a script test

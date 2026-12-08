@@ -165,10 +165,10 @@ server uses `/MT` and links LIBCMT; Gold uses `/ML` and links LIBC
 
 The `-docker.cmake` toolchain filename is historical: the driver runs the
 configured backend (`execution_backend = "unshare"` in
-`rebrew-project.toml`). The gate's recovery hint still says Docker and uses
-`--toolchain`, which needs CMake 3.21+. The commands below use the
+`rebrew-project.toml`). The commands below (and the gate's recovery hint)
+use `-DCMAKE_TOOLCHAIN_FILE=...`, the
 [equivalent](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
-`-DCMAKE_TOOLCHAIN_FILE=...`, which works on CMake 3.21+.
+of `--toolchain`, which works on CMake 3.19 (`--toolchain` needs 3.21+).
 
 ## Build trees
 

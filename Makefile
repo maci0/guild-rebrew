@@ -9,7 +9,7 @@ export PYTHONHASHSEED := 0
 # the reference PE timestamp so direct `rebrew test` compiles stay reproducible.
 export SOURCE_DATE_EPOCH ?= 0
 
-.PHONY: help setup test test-file lint fmt-check hooks check
+.PHONY: help setup test test-file lint fmt-check fmt-c-check hooks check
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
@@ -45,6 +45,13 @@ lint: ## Run the whole-tree checks: ruff, black --check, mypy, c89 hygiene, gate
 fmt-check: ## Check Python formatting (black)
 	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('black') else 1)" 2>/dev/null || { echo "dev environment missing (black not installed): run 'make setup' first (uv sync --frozen --extra dev)" >&2; exit 1; }
 	$(UV) run --no-sync --frozen --extra dev black --check scripts tests
+
+fmt-c-check: ## Check C/C++ formatting on files changed vs HEAD (same clang-format the commit hook runs staged; whole tree is intentionally unformatted)
+	@command -v clang-format >/dev/null 2>&1 || { echo "clang-format not found: sudo apt-get install clang-format, then re-run 'make fmt-c-check'" >&2; exit 1; }
+	@files=$$(git status --porcelain -- '*.c' '*.cpp' '*.h' 2>/dev/null | cut -c4-); \
+	if [ -z "$$files" ]; then echo "fmt-c-check: no C/C++ files changed vs HEAD -- nothing to check"; exit 0; fi; \
+	echo "fmt-c-check:" $$files; \
+	printf '%s\n' $$files | xargs clang-format --style=file --dry-run --Werror
 
 check: ## Local verification CI-equivalent: make lint + make test (no native gate; scripts/gate.sh needs original/ + toolchain images)
 	$(MAKE) lint
