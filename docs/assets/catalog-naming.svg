@@ -4,19 +4,19 @@
 <rect width="715" height="784" rx="16" fill="#0b0b0c"/>
 <g font-family="Archivo, system-ui, sans-serif">
 <text x="24" y="35" font-size="22" fill="#ededef" text-anchor="start">Function and data naming</text>
-<text x="691" y="33" font-size="12" fill="#a3a3ab" text-anchor="end">2026-12-08</text>
-<text x="363" y="57" font-size="12" fill="#4cc38a" text-anchor="end">Named</text>
-<text x="522" y="57" font-size="12" fill="#e3b65c" text-anchor="end">Generated</text>
-<text x="675" y="57" font-size="12" fill="#a8b8ed" text-anchor="end">Unnamed</text>
+<text x="691" y="33" font-size="12" fill="#c5c6cf" text-anchor="end">2026-12-08</text>
+<text x="363" y="57" font-size="14" fill="#4cc38a" text-anchor="end">Named</text>
+<text x="522" y="57" font-size="14" fill="#e3b65c" text-anchor="end">Generated</text>
+<text x="675" y="57" font-size="14" fill="#a8b8ed" text-anchor="end">Unnamed</text>
 <rect x="24" y="68" width="667" height="134" rx="10" fill="#131316"/>
 <text x="40" y="92" font-size="15" fill="#ededef" text-anchor="start">server.dll · 251 / 251 C matches</text>
-<text x="40" y="117" font-size="13" fill="#a3a3ab" text-anchor="start">Functions</text>
+<text x="40" y="117" font-size="13" fill="#c5c6cf" text-anchor="start">Functions</text>
 <text x="363" y="117" font-size="14" fill="#4cc38a" text-anchor="end">251</text>
 <text x="522" y="117" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <text x="675" y="117" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
 <rect x="40" y="126" width="635" height="8" rx="4" fill="#212126"/>
 <rect x="40.00" y="126" width="635.00" height="8" fill="#4cc38a"/>
-<text x="40" y="165" font-size="13" fill="#a3a3ab" text-anchor="start">Data</text>
+<text x="40" y="165" font-size="13" fill="#c5c6cf" text-anchor="start">Data</text>
 <text x="363" y="165" font-size="14" fill="#4cc38a" text-anchor="end">653</text>
 <text x="522" y="165" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <text x="675" y="165" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
@@ -24,14 +24,14 @@
 <rect x="40.00" y="174" width="635.00" height="8" fill="#4cc38a"/>
 <rect x="24" y="210" width="667" height="134" rx="10" fill="#131316"/>
 <text x="40" y="234" font-size="15" fill="#ededef" text-anchor="start">Europa1400Gold_TL.exe · 4,511 / 5,256 C matches</text>
-<text x="40" y="259" font-size="13" fill="#a3a3ab" text-anchor="start">Functions</text>
+<text x="40" y="259" font-size="13" fill="#c5c6cf" text-anchor="start">Functions</text>
 <text x="363" y="259" font-size="14" fill="#4cc38a" text-anchor="end">5,168</text>
 <text x="522" y="259" font-size="14" fill="#e3b65c" text-anchor="end">88</text>
 <text x="675" y="259" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
 <rect x="40" y="268" width="635" height="8" rx="4" fill="#212126"/>
 <rect x="40.00" y="268" width="624.37" height="8" fill="#4cc38a"/>
 <rect x="664.37" y="268" width="10.63" height="8" fill="#e3b65c"/>
-<text x="40" y="307" font-size="13" fill="#a3a3ab" text-anchor="start">Data</text>
+<text x="40" y="307" font-size="13" fill="#c5c6cf" text-anchor="start">Data</text>
 <text x="363" y="307" font-size="14" fill="#4cc38a" text-anchor="end">3,291</text>
 <text x="522" y="307" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <text x="675" y="307" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
@@ -39,14 +39,14 @@
 <rect x="40.00" y="316" width="635.00" height="8" fill="#4cc38a"/>
 <rect x="24" y="352" width="667" height="134" rx="10" fill="#131316"/>
 <text x="40" y="376" font-size="15" fill="#ededef" text-anchor="start">Europa1400Gold.exe · 3,366 / 4,410 C matches</text>
-<text x="40" y="401" font-size="13" fill="#a3a3ab" text-anchor="start">Functions</text>
+<text x="40" y="401" font-size="13" fill="#c5c6cf" text-anchor="start">Functions</text>
 <text x="363" y="401" font-size="14" fill="#4cc38a" text-anchor="end">4,065</text>
 <text x="522" y="401" font-size="14" fill="#e3b65c" text-anchor="end">345</text>
 <text x="675" y="401" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
 <rect x="40" y="410" width="635" height="8" rx="4" fill="#212126"/>
 <rect x="40.00" y="410" width="585.32" height="8" fill="#4cc38a"/>
 <rect x="625.32" y="410" width="49.68" height="8" fill="#e3b65c"/>
-<text x="40" y="449" font-size="13" fill="#a3a3ab" text-anchor="start">Data</text>
+<text x="40" y="449" font-size="13" fill="#c5c6cf" text-anchor="start">Data</text>
 <text x="363" y="449" font-size="14" fill="#4cc38a" text-anchor="end">2,448</text>
 <text x="522" y="449" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <text x="675" y="449" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
@@ -54,14 +54,14 @@
 <rect x="40.00" y="458" width="635.00" height="8" fill="#4cc38a"/>
 <rect x="24" y="494" width="667" height="134" rx="10" fill="#131316"/>
 <text x="40" y="518" font-size="15" fill="#ededef" text-anchor="start">GildeGold_TL.exe · 3,895 / 4,867 C matches</text>
-<text x="40" y="543" font-size="13" fill="#a3a3ab" text-anchor="start">Functions</text>
+<text x="40" y="543" font-size="13" fill="#c5c6cf" text-anchor="start">Functions</text>
 <text x="363" y="543" font-size="14" fill="#4cc38a" text-anchor="end">4,502</text>
 <text x="522" y="543" font-size="14" fill="#e3b65c" text-anchor="end">365</text>
 <text x="675" y="543" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
 <rect x="40" y="552" width="635" height="8" rx="4" fill="#212126"/>
 <rect x="40.00" y="552" width="587.38" height="8" fill="#4cc38a"/>
 <rect x="627.38" y="552" width="47.62" height="8" fill="#e3b65c"/>
-<text x="40" y="591" font-size="13" fill="#a3a3ab" text-anchor="start">Data</text>
+<text x="40" y="591" font-size="13" fill="#c5c6cf" text-anchor="start">Data</text>
 <text x="363" y="591" font-size="14" fill="#4cc38a" text-anchor="end">3,019</text>
 <text x="522" y="591" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <text x="675" y="591" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
@@ -69,13 +69,13 @@
 <rect x="40.00" y="600" width="635.00" height="8" fill="#4cc38a"/>
 <rect x="24" y="636" width="667" height="134" rx="10" fill="#131316"/>
 <text x="40" y="660" font-size="15" fill="#ededef" text-anchor="start">server_de.dll · 249 / 249 C matches</text>
-<text x="40" y="685" font-size="13" fill="#a3a3ab" text-anchor="start">Functions</text>
+<text x="40" y="685" font-size="13" fill="#c5c6cf" text-anchor="start">Functions</text>
 <text x="363" y="685" font-size="14" fill="#4cc38a" text-anchor="end">249</text>
 <text x="522" y="685" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <text x="675" y="685" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>
 <rect x="40" y="694" width="635" height="8" rx="4" fill="#212126"/>
 <rect x="40.00" y="694" width="635.00" height="8" fill="#4cc38a"/>
-<text x="40" y="733" font-size="13" fill="#a3a3ab" text-anchor="start">Data</text>
+<text x="40" y="733" font-size="13" fill="#c5c6cf" text-anchor="start">Data</text>
 <text x="363" y="733" font-size="14" fill="#4cc38a" text-anchor="end">776</text>
 <text x="522" y="733" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <text x="675" y="733" font-size="14" fill="#a8b8ed" text-anchor="end">0</text>

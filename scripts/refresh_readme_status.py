@@ -6,6 +6,7 @@ import subprocess
 from collections import Counter
 from html import escape
 from pathlib import Path
+from unittest.mock import patch
 
 from rebrew.c_syntax.parser import (
     declares_function,
@@ -15,6 +16,7 @@ from rebrew.c_syntax.parser import (
     parse_c_structure,
 )
 from rebrew.config import load_config
+from rebrew.coverage import progress_svg
 from rebrew.metadata.functions import load_metadata
 from rebrew.naming import external_vas, inside_annotated_vas, load_data, scope_to_target
 from rebrew.workspace.names import is_placeholder_name
@@ -26,26 +28,18 @@ VARIABLE_PLACEHOLDER = re.compile(
 
 # Relumea dark surfaces and verdict colors from the shared brand guide.
 BACKGROUND, SURFACE, TRACK = "#0b0b0c", "#131316", "#212126"
-INK, MUTED, NAMED, PLACEHOLDER, UNNAMED = "#ededef", "#a3a3ab", "#4cc38a", "#e3b65c", "#a8b8ed"
-PROGRESS_COLORS = {
-    "#101820": BACKGROUND,
-    "#18242f": SURFACE,
-    "#2a3b49": "#28282e",
-    "#394a59": TRACK,
-    "#f1f6fa": INK,
-    "#aebdca": MUTED,
-    "#55dbac": NAMED,
-    "#39bdf8": "#33b6c4",
-    "#c3a7ff": "#d492a8",
-    "#ffc68b": PLACEHOLDER,
-}
-FUNCTION_MAP_COLORS = PROGRESS_COLORS | {
-    "#c3a7ff": "#d99a70",
-    "#bdc5cf": "#b87a90",
-    "#ffc68b": "#8ae1af",
-    "#c16f45": "#a05c54",
-    "#e9a047": "#6c7ea8",
-    "#f16c85": "#f08a80",
+INK, MUTED, NAMED, PLACEHOLDER, UNNAMED = "#ededef", "#c5c6cf", "#4cc38a", "#e3b65c", "#a8b8ed"
+# Apply by verdict: the upstream palette shares a red between two states.
+MAP_FILLS = {
+    "EXACT": "#008650",
+    "RELOC": "#194d88",
+    "ASSEMBLY": "#6543a1",
+    "LIBRARY": "#ac5593",
+    "PROVEN": "#493625",
+    "NEAR_MATCHING": "#a67600",
+    "SIZE_MISMATCH": "#c64e10",
+    "PENDING": "#78818c",
+    "COMPILE_ERROR": "#770022",
 }
 
 
@@ -176,7 +170,7 @@ def naming_svg(title, date, groups, categories):
     colors = (NAMED, PLACEHOLDER, UNNAMED)[: len(categories)]
     columns = (363, 522, 675)[-len(categories) :]
     for x, category, color in zip(columns, categories, colors, strict=True):
-        label(x, 57, category, 12, color, "end")
+        label(x, 57, category, 14, color, "end")
     y = 68
     for group, rows in groups:
         card_height = 38 + 48 * len(rows)
@@ -264,7 +258,7 @@ def outstanding_svg(date, targets, extern_counts):
             x, top = 40 + column * 218, y + 41 + row * 46
             svg.append(f'<text x="{x}" y="{top + 13}" font-size="16" fill="{INK}">{count:,}</text>')
             svg.append(
-                f'<text x="{x}" y="{top + 30}" font-size="12" fill="{MUTED}">{escape(label)}</text>'
+                f'<text x="{x}" y="{top + 30}" font-size="14" fill="{MUTED}">{escape(label)}</text>'
             )
         y += card_height + 10
     return "\n".join([*svg, "</g>", "</svg>", ""])
@@ -320,16 +314,19 @@ def main() -> None:
         ("map", "function-map.svg"),
         ("data", "data-verification.svg"),
     ):
-        progress = subprocess.run(
-            ["rebrew", "coverage", "progress-svg", "--mode", mode, "--date", date],
-            input=snapshot,
-            text=True,
-            stdout=subprocess.PIPE,
-            check=True,
-        ).stdout
-        colors = FUNCTION_MAP_COLORS if mode == "map" else PROGRESS_COLORS
+        report = {"targets": targets}
+        if mode == "map":
+            palette = {
+                state: (MAP_FILLS[state], label)
+                for state, (_, label) in progress_svg.MAP_COLORS.items()
+            }
+            with patch.dict(progress_svg.MAP_COLORS, palette):
+                progress = progress_svg.render_map(progress_svg.collect_map(report), date)
+        else:
+            progress = progress_svg.render(report, date, data=mode == "data")
+        # The upstream monospace footnotes run past the 715px viewport.
         outputs[assets / filename] = re.sub(
-            "|".join(colors), lambda match, colors=colors: colors[match[0]], progress
+            r'<g font-family="[^"]+">', '<g font-family="Arial, sans-serif">', progress
         )
     for path, content in outputs.items():
         if not path.exists() or path.read_text() != content:

@@ -4,114 +4,114 @@
 <rect width="715" height="1098" rx="16" fill="#0b0b0c"/>
 <g font-family="Archivo, system-ui, sans-serif">
 <text x="24" y="35" font-size="22" fill="#ededef">Outstanding reconstruction work</text>
-<text x="691" y="33" font-size="12" fill="#a3a3ab" text-anchor="end">2026-12-08</text>
+<text x="691" y="33" font-size="12" fill="#c5c6cf" text-anchor="end">2026-12-08</text>
 <rect x="24" y="54" width="667" height="176" rx="10" fill="#131316"/>
 <text x="40" y="78" font-size="15" fill="#ededef">server.dll</text>
 <text x="40" y="108" font-size="16" fill="#ededef">0</text>
-<text x="40" y="125" font-size="12" fill="#a3a3ab">Without source</text>
+<text x="40" y="125" font-size="14" fill="#c5c6cf">Without source</text>
 <text x="258" y="108" font-size="16" fill="#ededef">0</text>
-<text x="258" y="125" font-size="12" fill="#a3a3ab">Stubs</text>
+<text x="258" y="125" font-size="14" fill="#c5c6cf">Stubs</text>
 <text x="476" y="108" font-size="16" fill="#ededef">0</text>
-<text x="476" y="125" font-size="12" fill="#a3a3ab">Near matches</text>
+<text x="476" y="125" font-size="14" fill="#c5c6cf">Near matches</text>
 <text x="40" y="154" font-size="16" fill="#ededef">0</text>
-<text x="40" y="171" font-size="12" fill="#a3a3ab">Size mismatches</text>
+<text x="40" y="171" font-size="14" fill="#c5c6cf">Size mismatches</text>
 <text x="258" y="154" font-size="16" fill="#ededef">0</text>
-<text x="258" y="171" font-size="12" fill="#a3a3ab">Matched assembly</text>
+<text x="258" y="171" font-size="14" fill="#c5c6cf">Matched assembly</text>
 <text x="476" y="154" font-size="16" fill="#ededef">0</text>
-<text x="476" y="171" font-size="12" fill="#a3a3ab">Compile errors</text>
+<text x="476" y="171" font-size="14" fill="#c5c6cf">Compile errors</text>
 <text x="40" y="200" font-size="16" fill="#ededef">0</text>
-<text x="40" y="217" font-size="12" fill="#a3a3ab">Unchecked data</text>
+<text x="40" y="217" font-size="14" fill="#c5c6cf">Unchecked data</text>
 <text x="258" y="200" font-size="16" fill="#ededef">0</text>
-<text x="258" y="217" font-size="12" fill="#a3a3ab">Displaced data</text>
+<text x="258" y="217" font-size="14" fill="#c5c6cf">Displaced data</text>
 <text x="476" y="200" font-size="16" fill="#ededef">0</text>
-<text x="476" y="217" font-size="12" fill="#a3a3ab">Other data drift</text>
+<text x="476" y="217" font-size="14" fill="#c5c6cf">Other data drift</text>
 <rect x="24" y="240" width="667" height="176" rx="10" fill="#131316"/>
 <text x="40" y="264" font-size="15" fill="#ededef">Europa1400Gold_TL.exe</text>
 <text x="40" y="294" font-size="16" fill="#ededef">88</text>
-<text x="40" y="311" font-size="12" fill="#a3a3ab">Without source</text>
+<text x="40" y="311" font-size="14" fill="#c5c6cf">Without source</text>
 <text x="258" y="294" font-size="16" fill="#ededef">33</text>
-<text x="258" y="311" font-size="12" fill="#a3a3ab">Stubs</text>
+<text x="258" y="311" font-size="14" fill="#c5c6cf">Stubs</text>
 <text x="476" y="294" font-size="16" fill="#ededef">164</text>
-<text x="476" y="311" font-size="12" fill="#a3a3ab">Near matches</text>
+<text x="476" y="311" font-size="14" fill="#c5c6cf">Near matches</text>
 <text x="40" y="340" font-size="16" fill="#ededef">460</text>
-<text x="40" y="357" font-size="12" fill="#a3a3ab">Size mismatches</text>
+<text x="40" y="357" font-size="14" fill="#c5c6cf">Size mismatches</text>
 <text x="258" y="340" font-size="16" fill="#ededef">0</text>
-<text x="258" y="357" font-size="12" fill="#a3a3ab">Matched assembly</text>
+<text x="258" y="357" font-size="14" fill="#c5c6cf">Matched assembly</text>
 <text x="476" y="340" font-size="16" fill="#ededef">0</text>
-<text x="476" y="357" font-size="12" fill="#a3a3ab">Compile errors</text>
+<text x="476" y="357" font-size="14" fill="#c5c6cf">Compile errors</text>
 <text x="40" y="386" font-size="16" fill="#ededef">3,258</text>
-<text x="40" y="403" font-size="12" fill="#a3a3ab">Unchecked data</text>
+<text x="40" y="403" font-size="14" fill="#c5c6cf">Unchecked data</text>
 <text x="258" y="386" font-size="16" fill="#ededef">16</text>
-<text x="258" y="403" font-size="12" fill="#a3a3ab">Displaced data</text>
+<text x="258" y="403" font-size="14" fill="#c5c6cf">Displaced data</text>
 <text x="476" y="386" font-size="16" fill="#ededef">4</text>
-<text x="476" y="403" font-size="12" fill="#a3a3ab">Other data drift</text>
+<text x="476" y="403" font-size="14" fill="#c5c6cf">Other data drift</text>
 <rect x="24" y="426" width="667" height="176" rx="10" fill="#131316"/>
 <text x="40" y="450" font-size="15" fill="#ededef">Europa1400Gold.exe</text>
 <text x="40" y="480" font-size="16" fill="#ededef">390</text>
-<text x="40" y="497" font-size="12" fill="#a3a3ab">Without source</text>
+<text x="40" y="497" font-size="14" fill="#c5c6cf">Without source</text>
 <text x="258" y="480" font-size="16" fill="#ededef">71</text>
-<text x="258" y="497" font-size="12" fill="#a3a3ab">Stubs</text>
+<text x="258" y="497" font-size="14" fill="#c5c6cf">Stubs</text>
 <text x="476" y="480" font-size="16" fill="#ededef">101</text>
-<text x="476" y="497" font-size="12" fill="#a3a3ab">Near matches</text>
+<text x="476" y="497" font-size="14" fill="#c5c6cf">Near matches</text>
 <text x="40" y="526" font-size="16" fill="#ededef">453</text>
-<text x="40" y="543" font-size="12" fill="#a3a3ab">Size mismatches</text>
+<text x="40" y="543" font-size="14" fill="#c5c6cf">Size mismatches</text>
 <text x="258" y="526" font-size="16" fill="#ededef">29</text>
-<text x="258" y="543" font-size="12" fill="#a3a3ab">Matched assembly</text>
+<text x="258" y="543" font-size="14" fill="#c5c6cf">Matched assembly</text>
 <text x="476" y="526" font-size="16" fill="#ededef">0</text>
-<text x="476" y="543" font-size="12" fill="#a3a3ab">Compile errors</text>
+<text x="476" y="543" font-size="14" fill="#c5c6cf">Compile errors</text>
 <text x="40" y="572" font-size="16" fill="#ededef">2,398</text>
-<text x="40" y="589" font-size="12" fill="#a3a3ab">Unchecked data</text>
+<text x="40" y="589" font-size="14" fill="#c5c6cf">Unchecked data</text>
 <text x="258" y="572" font-size="16" fill="#ededef">32</text>
-<text x="258" y="589" font-size="12" fill="#a3a3ab">Displaced data</text>
+<text x="258" y="589" font-size="14" fill="#c5c6cf">Displaced data</text>
 <text x="476" y="572" font-size="16" fill="#ededef">8</text>
-<text x="476" y="589" font-size="12" fill="#a3a3ab">Other data drift</text>
+<text x="476" y="589" font-size="14" fill="#c5c6cf">Other data drift</text>
 <rect x="24" y="612" width="667" height="176" rx="10" fill="#131316"/>
 <text x="40" y="636" font-size="15" fill="#ededef">GildeGold_TL.exe</text>
 <text x="40" y="666" font-size="16" fill="#ededef">365</text>
-<text x="40" y="683" font-size="12" fill="#a3a3ab">Without source</text>
+<text x="40" y="683" font-size="14" fill="#c5c6cf">Without source</text>
 <text x="258" y="666" font-size="16" fill="#ededef">11</text>
-<text x="258" y="683" font-size="12" fill="#a3a3ab">Stubs</text>
+<text x="258" y="683" font-size="14" fill="#c5c6cf">Stubs</text>
 <text x="476" y="666" font-size="16" fill="#ededef">151</text>
-<text x="476" y="683" font-size="12" fill="#a3a3ab">Near matches</text>
+<text x="476" y="683" font-size="14" fill="#c5c6cf">Near matches</text>
 <text x="40" y="712" font-size="16" fill="#ededef">445</text>
-<text x="40" y="729" font-size="12" fill="#a3a3ab">Size mismatches</text>
+<text x="40" y="729" font-size="14" fill="#c5c6cf">Size mismatches</text>
 <text x="258" y="712" font-size="16" fill="#ededef">0</text>
-<text x="258" y="729" font-size="12" fill="#a3a3ab">Matched assembly</text>
+<text x="258" y="729" font-size="14" fill="#c5c6cf">Matched assembly</text>
 <text x="476" y="712" font-size="16" fill="#ededef">0</text>
-<text x="476" y="729" font-size="12" fill="#a3a3ab">Compile errors</text>
+<text x="476" y="729" font-size="14" fill="#c5c6cf">Compile errors</text>
 <text x="40" y="758" font-size="16" fill="#ededef">3,008</text>
-<text x="40" y="775" font-size="12" fill="#a3a3ab">Unchecked data</text>
+<text x="40" y="775" font-size="14" fill="#c5c6cf">Unchecked data</text>
 <text x="258" y="758" font-size="16" fill="#ededef">0</text>
-<text x="258" y="775" font-size="12" fill="#a3a3ab">Displaced data</text>
+<text x="258" y="775" font-size="14" fill="#c5c6cf">Displaced data</text>
 <text x="476" y="758" font-size="16" fill="#ededef">0</text>
-<text x="476" y="775" font-size="12" fill="#a3a3ab">Other data drift</text>
+<text x="476" y="775" font-size="14" fill="#c5c6cf">Other data drift</text>
 <rect x="24" y="798" width="667" height="176" rx="10" fill="#131316"/>
 <text x="40" y="822" font-size="15" fill="#ededef">server_de.dll</text>
 <text x="40" y="852" font-size="16" fill="#ededef">0</text>
-<text x="40" y="869" font-size="12" fill="#a3a3ab">Without source</text>
+<text x="40" y="869" font-size="14" fill="#c5c6cf">Without source</text>
 <text x="258" y="852" font-size="16" fill="#ededef">0</text>
-<text x="258" y="869" font-size="12" fill="#a3a3ab">Stubs</text>
+<text x="258" y="869" font-size="14" fill="#c5c6cf">Stubs</text>
 <text x="476" y="852" font-size="16" fill="#ededef">0</text>
-<text x="476" y="869" font-size="12" fill="#a3a3ab">Near matches</text>
+<text x="476" y="869" font-size="14" fill="#c5c6cf">Near matches</text>
 <text x="40" y="898" font-size="16" fill="#ededef">0</text>
-<text x="40" y="915" font-size="12" fill="#a3a3ab">Size mismatches</text>
+<text x="40" y="915" font-size="14" fill="#c5c6cf">Size mismatches</text>
 <text x="258" y="898" font-size="16" fill="#ededef">0</text>
-<text x="258" y="915" font-size="12" fill="#a3a3ab">Matched assembly</text>
+<text x="258" y="915" font-size="14" fill="#c5c6cf">Matched assembly</text>
 <text x="476" y="898" font-size="16" fill="#ededef">0</text>
-<text x="476" y="915" font-size="12" fill="#a3a3ab">Compile errors</text>
+<text x="476" y="915" font-size="14" fill="#c5c6cf">Compile errors</text>
 <text x="40" y="944" font-size="16" fill="#ededef">0</text>
-<text x="40" y="961" font-size="12" fill="#a3a3ab">Unchecked data</text>
+<text x="40" y="961" font-size="14" fill="#c5c6cf">Unchecked data</text>
 <text x="258" y="944" font-size="16" fill="#ededef">0</text>
-<text x="258" y="961" font-size="12" fill="#a3a3ab">Displaced data</text>
+<text x="258" y="961" font-size="14" fill="#c5c6cf">Displaced data</text>
 <text x="476" y="944" font-size="16" fill="#ededef">0</text>
-<text x="476" y="961" font-size="12" fill="#a3a3ab">Other data drift</text>
+<text x="476" y="961" font-size="14" fill="#c5c6cf">Other data drift</text>
 <rect x="24" y="984" width="667" height="84" rx="10" fill="#131316"/>
 <text x="40" y="1008" font-size="15" fill="#ededef">Extern declarations · tracked src/</text>
 <text x="40" y="1038" font-size="16" fill="#ededef">12,735</text>
-<text x="40" y="1055" font-size="12" fill="#a3a3ab">Declaration sites</text>
+<text x="40" y="1055" font-size="14" fill="#c5c6cf">Declaration sites</text>
 <text x="258" y="1038" font-size="16" fill="#ededef">5,548</text>
-<text x="258" y="1055" font-size="12" fill="#a3a3ab">Distinct names</text>
+<text x="258" y="1055" font-size="14" fill="#c5c6cf">Distinct names</text>
 <text x="476" y="1038" font-size="16" fill="#ededef">4,700</text>
-<text x="476" y="1055" font-size="12" fill="#a3a3ab">No definition in src/</text>
+<text x="476" y="1055" font-size="14" fill="#c5c6cf">No definition in src/</text>
 </g>
 </svg>

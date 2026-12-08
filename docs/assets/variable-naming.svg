@@ -4,23 +4,23 @@
 <rect width="715" height="264" rx="16" fill="#0b0b0c"/>
 <g font-family="Archivo, system-ui, sans-serif">
 <text x="24" y="35" font-size="22" fill="#ededef" text-anchor="start">C variable naming</text>
-<text x="691" y="33" font-size="12" fill="#a3a3ab" text-anchor="end">2026-12-08</text>
-<text x="522" y="57" font-size="12" fill="#4cc38a" text-anchor="end">Other names</text>
-<text x="675" y="57" font-size="12" fill="#e3b65c" text-anchor="end">Placeholders</text>
+<text x="691" y="33" font-size="12" fill="#c5c6cf" text-anchor="end">2026-12-08</text>
+<text x="522" y="57" font-size="14" fill="#4cc38a" text-anchor="end">Other names</text>
+<text x="675" y="57" font-size="14" fill="#e3b65c" text-anchor="end">Placeholders</text>
 <rect x="24" y="68" width="667" height="182" rx="10" fill="#131316"/>
 <text x="40" y="92" font-size="15" fill="#ededef" text-anchor="start">Source declarations</text>
-<text x="40" y="117" font-size="13" fill="#a3a3ab" text-anchor="start">File-scope variables</text>
+<text x="40" y="117" font-size="13" fill="#c5c6cf" text-anchor="start">File-scope variables</text>
 <text x="522" y="117" font-size="14" fill="#4cc38a" text-anchor="end">1,101</text>
 <text x="675" y="117" font-size="14" fill="#e3b65c" text-anchor="end">0</text>
 <rect x="40" y="126" width="635" height="8" rx="4" fill="#212126"/>
 <rect x="40.00" y="126" width="635.00" height="8" fill="#4cc38a"/>
-<text x="40" y="165" font-size="13" fill="#a3a3ab" text-anchor="start">Local variables</text>
+<text x="40" y="165" font-size="13" fill="#c5c6cf" text-anchor="start">Local variables</text>
 <text x="522" y="165" font-size="14" fill="#4cc38a" text-anchor="end">27,497</text>
 <text x="675" y="165" font-size="14" fill="#e3b65c" text-anchor="end">1,141</text>
 <rect x="40" y="174" width="635" height="8" rx="4" fill="#212126"/>
 <rect x="40.00" y="174" width="609.70" height="8" fill="#4cc38a"/>
 <rect x="649.70" y="174" width="25.30" height="8" fill="#e3b65c"/>
-<text x="40" y="213" font-size="13" fill="#a3a3ab" text-anchor="start">Parameters</text>
+<text x="40" y="213" font-size="13" fill="#c5c6cf" text-anchor="start">Parameters</text>
 <text x="522" y="213" font-size="14" fill="#4cc38a" text-anchor="end">10,545</text>
 <text x="675" y="213" font-size="14" fill="#e3b65c" text-anchor="end">891</text>
 <rect x="40" y="222" width="635" height="8" rx="4" fill="#212126"/>

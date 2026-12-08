@@ -38887,3 +38887,7 @@ Selected the isometric title-screen banner for its early-2000s game styling and 
 ## 2026-12-08 dependency refresh
 
 At the maintainer's request, refreshed all uv dependencies. Rebrew 6.118.0 uses the upstream release tag archive because the release has no wheel. Recoverage uses its 10.0.0 wheel. The resolver retained the other locked versions. All extras installed, both CLIs reported their pinned versions, and 89 tests passed.
+
+## 2026-12-08 reconstruction chart readability
+
+The maintainer requested a readability review. Size mismatches and compile errors shared a swatch, and monospace captions exceeded the SVG viewport. Assigned map colors by verdict, fitted captions with a proportional font, and increased label contrast on dark panels. Rendered all six SVGs at 715px, compared chart text against the previous revision, and passed 89 tests.
