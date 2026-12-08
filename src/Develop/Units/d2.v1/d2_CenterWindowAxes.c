@@ -1,8 +1,5 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
-#ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[];
-#endif
 extern int d2_ScreenHalfWidth;
 extern int d2_ScreenHalfHeight;
 void d2_MoveElement(int, int, int);

@@ -2,9 +2,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 extern GuiObj d2_Forms[]; /* 0x00fb1020 */
-#ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
-#endif
 
 void d2_SetFormVisible(int k, int flag)
 {

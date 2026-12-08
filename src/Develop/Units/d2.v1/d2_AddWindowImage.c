@@ -15,9 +15,6 @@ typedef struct
 #ifdef REBREW_GOLD
 #endif
 #ifdef REBREW_GOLD
-extern GuiEnt* d2_Controls;
-#endif
-#ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifdef REBREW_GOLD

@@ -8,7 +8,6 @@ void d2_SetElementFont(int, int);
 
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_gui.h"
-extern GuiEnt* d2_Controls;
 #else
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif

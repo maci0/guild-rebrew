@@ -12,9 +12,6 @@ typedef struct {
 } D2_ELEMENT_SCALE_SLOT;
 /* SIZE 0x2f4 */
 
-#ifdef REBREW_GOLD
-extern GuiEnt* d2_Controls;
-#endif
 
 int d2_GetElementResourceSize(int, int*, int*);
 

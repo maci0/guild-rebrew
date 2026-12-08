@@ -1,9 +1,6 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-#ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[];
-#endif
 extern int g_fa6158[];
 
 /* ADDRESS: GOLD 0x004760a0 */

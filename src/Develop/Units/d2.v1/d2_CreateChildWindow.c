@@ -17,9 +17,6 @@ typedef struct
 
 #ifdef REBREW_GOLD
 #endif
-#ifdef REBREW_GOLD
-extern GuiEnt* d2_Controls;
-#endif
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif

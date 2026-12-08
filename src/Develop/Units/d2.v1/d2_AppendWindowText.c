@@ -4,9 +4,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-#ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
-#endif
 extern char s_005fe7ac[]; /* 0x005fe7ac */
 
 void ReportClientMessage(const char* msg);
