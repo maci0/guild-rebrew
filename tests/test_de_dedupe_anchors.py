@@ -60,6 +60,61 @@ def test_active_lines_if_elif_else_and_nesting() -> None:
     ]
     assert dedupe.active_lines(nested, set()) == [False, False, False, False, False, True, True]
 
+    # #ifndef and a second #elif were unexercised: swapping ifndef to
+    # ifdef, or forgetting `taken` on the second elif, kept every case above.
+    ifndef = "#ifndef FOO\nint a;\n#else\nint b;\n#endif\n"
+    assert dedupe.active_lines(ifndef, set()) == [True, True, False, False, True, True]
+    assert dedupe.active_lines(ifndef, {"FOO"}) == [False, False, True, True, True, True]
+    chain = "#if defined(A)\na\n#elif defined(B)\nb\n#elif defined(C)\nc\n#else\nd\n#endif\n"
+    assert dedupe.active_lines(chain, {"A"}) == [
+        True,
+        True,
+        False,
+        False,
+        False,
+        False,
+        False,
+        False,
+        True,
+        True,
+    ]
+    assert dedupe.active_lines(chain, {"B", "C"}) == [
+        False,
+        False,
+        True,
+        True,
+        False,
+        False,
+        False,
+        False,
+        True,
+        True,
+    ]
+    assert dedupe.active_lines(chain, {"C"}) == [
+        False,
+        False,
+        False,
+        False,
+        True,
+        True,
+        False,
+        False,
+        True,
+        True,
+    ]
+    assert dedupe.active_lines(chain, set()) == [
+        False,
+        False,
+        False,
+        False,
+        False,
+        False,
+        True,
+        True,
+        True,
+        True,
+    ]
+
 
 def test_active_lines_german_target_defines() -> None:
     text = "#if !defined(REBREW_SERVER)\nint a;\n#elif defined(REBREW_SERVERDE)\nint b;\n#else\nint c;\n#endif\n"

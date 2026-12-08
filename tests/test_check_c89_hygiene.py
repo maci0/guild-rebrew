@@ -63,6 +63,32 @@ def test_fixes_cpp_comments_em_dashes_ws_and_blanks(tmp_path: Path) -> None:
     assert c_file.read_text(encoding="utf-8") == expected
     assert _run_tool(["--check", "-j", "1", str(c_file)], cwd=tmp_path).returncode == 0
 
+    # Boundary the first case cannot see: an em dash or comment marker
+    # inside a string literal is data, not a comment -- counting/rewriting
+    # it corrupts runtime text (e.g. a UI string). Likewise exactly 3
+    # blank lines stay, 4 collapse; empty and spaceless // comments
+    # still convert.
+    edge = tmp_path / "edge.c"
+    edge.write_text(
+        'const char *s = "a\u2014b // not a comment";\n' "int a;\n\n\n\nint b;\n" "//\n" "//note\n",
+        encoding="utf-8",
+    )
+    edge_chk = _run_tool(["--check", "-j", "1", str(edge)], cwd=tmp_path)
+    assert edge_chk.returncode == 1, edge_chk.stdout + edge_chk.stderr
+    edge_app = _run_tool(["--apply", "--json", "-j", "1", str(edge)], cwd=tmp_path)
+    assert edge_app.returncode == 0, edge_app.stderr
+    edge_data = json.loads(edge_app.stdout)
+    assert edge_data["totals"]["em_dashes"] == 0
+    assert edge_data["totals"]["cpp_comments"] == 2
+    assert edge_data["totals"]["excessive_blank_runs"] == 0
+    assert edge.read_text(encoding="utf-8") == (
+        'const char *s = "a\u2014b // not a comment";\n'
+        "int a;\n\n\n\nint b;\n"
+        "/* */\n"
+        "/* note */\n"
+    )
+    assert _run_tool(["--check", "-j", "1", str(edge)], cwd=tmp_path).returncode == 0
+
 
 def test_excludes_generated_library_headers(tmp_path: Path) -> None:
     # rebrew library headers emits // body lines and refuses block-comment

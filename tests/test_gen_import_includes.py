@@ -74,8 +74,20 @@ def _setup_main(
     (root / "layout/server.dll").mkdir(parents=True)
     monkeypatch.setattr(gen, "project_root", lambda: root)
     cfg = type("Cfg", (), {"target_binary": root / "server.dll"})()
-    monkeypatch.setattr(gen, "load_config", lambda _root_arg, **_kw: cfg)
-    monkeypatch.setattr(gen, "parse_imports", lambda _path: imports)
+
+    def fake_load_config(root_arg: Path, **kw: object) -> object:
+        # Exact kwargs, not **_kw: a target="Europa1400Gold_TL.exe" typo
+        # read the wrong binary's imports and passed unseen.
+        assert root_arg == root
+        assert kw == {"target": "server.dll"}
+        return cfg
+
+    def fake_parse_imports(path: object) -> list[dict[str, object]]:
+        assert path == root / "server.dll"
+        return imports
+
+    monkeypatch.setattr(gen, "load_config", fake_load_config)
+    monkeypatch.setattr(gen, "parse_imports", fake_parse_imports)
     return root
 
 

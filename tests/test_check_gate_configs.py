@@ -180,6 +180,51 @@ def test_broken_inventory_and_layout_fail_closed(tmp_path: Path) -> None:
         assert "unreadable" in result.stdout, (wanted, result.stdout)
 
 
+def test_inventory_shape_and_hex_files_fail_closed(tmp_path: Path) -> None:
+    # Only malformed JSON was rejected above: a valid-JSON dict inventory
+    # (dropping the isinstance-list check), a non-hex fingerprint/data
+    # line, or a pristine row with a short/non-hex hash passed unseen.
+    # Each shape below is the real file's format: inventory is a list of
+    # {va, size, name}; fingerprint is one hex line; pristine is
+    # "<sha256>  <path>" (two spaces).
+    (tmp_path / "db").mkdir()
+    (tmp_path / "layout/server.dll").mkdir(parents=True)
+    (tmp_path / "references/vendor/zlib").mkdir(parents=True)
+
+    def run(wanted: str, text: str) -> subprocess.CompletedProcess[str]:
+        target = tmp_path / wanted
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(tmp_path), wanted],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    bad = run("db/inventory-x.json", '{"va": 1}')
+    assert bad.returncode == 1, bad.stdout
+    assert "must be a JSON list" in bad.stdout, bad.stdout
+    # Valid shapes pass: empty list, one well-formed row, hex fingerprint,
+    # and a pristine sha256 row.
+    assert run("db/inventory-x.json", "[]").returncode == 0
+    assert run("db/inventory-x.json", '[{"va": 1, "size": 2, "name": "f"}]').returncode == 0
+    bad_fp = run("layout/server.dll/layout.fingerprint", "zz\n")
+    assert bad_fp.returncode == 1, bad_fp.stdout
+    assert "not a hex fingerprint" in bad_fp.stdout, bad_fp.stdout
+    assert run("layout/server.dll/layout.fingerprint", "00ff\n").returncode == 0
+    for bad_line in ("abc  path\n", "g" * 64 + "  path\n"):
+        bad_pr = run("references/vendor/zlib/pristine.sha256", bad_line)
+        assert bad_pr.returncode == 1, (bad_line, bad_pr.stdout)
+        assert "pristine.sha256" in bad_pr.stdout, bad_pr.stdout
+        assert "not '<sha256>  <path>'" in bad_pr.stdout, bad_pr.stdout
+    assert run("references/vendor/zlib/pristine.sha256", "a" * 64 + "  path\n").returncode == 0
+    bad_hex = run("layout/server.dll/data.hex", "# comment\nzz\n")
+    assert bad_hex.returncode == 1, bad_hex.stdout
+    assert "not hex" in bad_hex.stdout, bad_hex.stdout
+
+
 def test_uncovered_toml_wanted_fails_closed(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / "other.toml").write_text("ok = 1\n", encoding="utf-8")

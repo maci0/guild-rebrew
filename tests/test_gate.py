@@ -136,6 +136,29 @@ def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None
         assert "data" in result.stdout + result.stderr, result.stdout + result.stderr
 
 
+def test_verification_baseline_equality_passes_and_below_fails(tmp_path: Path) -> None:
+    # Adapter gate is `passed >= baseline`: a strict `>` let through by
+    # the drift matrix above (passed=3 vs baseline "2") rejects a report
+    # that exactly meets the baseline. Pin both sides of the boundary.
+    report: dict[str, object] = {
+        "functions_checked": True,
+        "summary": {"passed": 2, "total": 2, "failed": 0},
+        "data": {"matched": 1, "compared": 1, "mismatched": [], "missing": []},
+        "whole_binary": {
+            "match": True,
+            **{
+                k: {"match": True}
+                for k in ("file", "sections", "exports", "imports", "rsrc", "headers", "layout")
+            },
+            "relocations": {"match": True, "missing": [], "added": []},
+        },
+    }
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report))
+    assert _adapter_run(0, path, "2").returncode == 0
+    assert _adapter_run(0, path, "3").returncode == 1
+
+
 @pytest.mark.parametrize("payload", ["{not json", "[]", "", "null", '"text"'])
 def test_verification_rejects_unreadable_report(tmp_path: Path, payload: str) -> None:
     path = tmp_path / "report.json"

@@ -31,9 +31,11 @@ def _fake_git(monkeypatch: MonkeyPatch, *, top: Path, porcelain: bytes) -> list[
 
     def fake(argv: list[str], **_kwargs: object) -> bytes | str:
         calls.append(list(argv))
-        if argv[1:3] == ["rev-parse", "--show-toplevel"]:
+        if argv == ["git", "rev-parse", "--show-toplevel"]:
             return str(top)
-        assert argv[1:3] == ["worktree", "list"], argv
+        # Exact argv, not [1:3]: dropping `--porcelain -z` (real git then
+        # emits newline records, corrupting the NUL split) passed unseen.
+        assert argv == ["git", "worktree", "list", "--porcelain", "-z"], argv
         return porcelain
 
     monkeypatch.setattr("subprocess.check_output", fake)
@@ -52,11 +54,15 @@ def test_links_primary_original_into_worktree(tmp_path: Path, monkeypatch: Monke
     linked = tmp_path / "linked"
     (primary / "original").mkdir(parents=True)
     linked.mkdir()
-    _fake_git(monkeypatch, top=linked, porcelain=_porcelain(primary, linked))
+    calls = _fake_git(monkeypatch, top=linked, porcelain=_porcelain(primary, linked))
     link_mod.main()
     target = linked / "original"
     assert target.is_symlink()
     assert target.resolve() == (primary / "original").resolve()
+    assert calls == [
+        ["git", "rev-parse", "--show-toplevel"],
+        ["git", "worktree", "list", "--porcelain", "-z"],
+    ]
 
 
 def test_already_present_original_is_noop(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
