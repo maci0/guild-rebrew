@@ -97,6 +97,9 @@ if(REBREW_BUILD_GOLD)
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
     src/Develop/Unassigned/GOLD.fcn_005a5d10.c)
+  # nt_packet_stats merged GOLD 0x4247e0..0x424810; keep it before FormatPacketStats.
+  rebrew_gold_source_before(src/Develop/Units/net/nt_packet_stats.c
+    src/Develop/Units/net/nt_FormatPacketStats.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
