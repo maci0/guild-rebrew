@@ -37,22 +37,32 @@ repos:
 
     -   id: black
         name: black
-        entry: uv run --no-sync --frozen --extra dev black --check
+        # Whole-tree targets, filenames not passed: pyproject.toml carries
+        # [tool.black] and must trigger the check, but black exits 123 on a
+        # .toml filename. Whole-tree cost measured <1s (36 py files).
+        entry: uv run --no-sync --frozen --extra dev black --check scripts tests
         language: system
-        types: [python]
+        pass_filenames: false
+        files: '^(pyproject\.toml|.*\.py)$'
 
     -   id: ruff
         name: ruff
-        entry: uv run --no-sync --frozen --extra dev ruff check
+        entry: uv run --no-sync --frozen --extra dev ruff check scripts tests
         language: system
-        types: [python]
+        pass_filenames: false
+        files: '^(pyproject\.toml|.*\.py)$'
 
     -   id: c89-hygiene
         name: c89 hygiene
         entry: uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check
         language: system
         pass_filenames: false
-        files: '(^src/.*\.(c|h)$|^rebrew-types\.toml$)'
+        # rebrew-types.toml is read for the type-bound set (any .c/.h can
+        # flip bound/unbound, so a types-only commit scans the whole tree);
+        # the checker script itself is a check input, select it too.
+        # pass_filenames stays false so --check never sees the .toml path,
+        # which _collect_files would scan as zero files and pass silently.
+        files: '(^src/.*\.(c|h)$|^rebrew-types\.toml$|^scripts/check_c89_hygiene\.py$)'
 
     # Config files the tool hooks read but never select (they lint only
     # .c/.py/CMake files). Without this hook a broken .clang-format,
@@ -62,11 +72,13 @@ repos:
         name: gate configs parse
         entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
         language: system
-        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|\.githooks/pre-push|pyproject\.toml|Makefile|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml)$'
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml)$'
 
     -   id: mypy
         name: mypy
         entry: uv run --no-sync --frozen --extra dev mypy scripts tests
         language: system
-        types: [python]
         pass_filenames: false
+        # pyproject.toml carries [tool.mypy]; types:[python] would AND
+        # with files: and never select a .toml commit.
+        files: '^(pyproject\.toml|.*\.py)$'

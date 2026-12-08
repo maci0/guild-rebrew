@@ -30,8 +30,10 @@ s_skipped=0
 step_started=${SECONDS:-0}
 step_done() { echo "[timing] $1: $((SECONDS - step_started))s" | tee -a .scratch/gate-timings.log; step_started=${SECONDS:-0}; }
 step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; }
-# Kept timings survive early exit (e.g. missing toolchain image).
-trap 'echo "[timing] gate aborted rc=$? elapsed=$((SECONDS - gate_started))s" >> .scratch/gate-timings.log 2>/dev/null || true' EXIT
+# Kept timings survive early exit (e.g. missing toolchain image). The
+# normal-exit total is tee'd to the same log below; log an abort only
+# when exiting nonzero, so a finished run keeps exactly one total line.
+trap 'trap_rc=$?; if [ "$trap_rc" -ne 0 ]; then echo "[timing] gate aborted rc=$trap_rc elapsed=$((SECONDS - gate_started))s" >> .scratch/gate-timings.log 2>/dev/null || true; fi' EXIT
 # cmake re-runs configure inside `cmake --build`, where the shell function
 # above is invisible: toolchain-rebrew-msvc.cmake needs a real executable on
 # PATH or REBREW_EXECUTABLE (absolute). Export the resolved one so a bare
@@ -428,7 +430,7 @@ then
 fi
 
 step_done "objective PE geometry"
-echo "[timing] total: $((SECONDS - gate_started))s"
+echo "[timing] total: $((SECONDS - gate_started))s" | tee -a .scratch/gate-timings.log
 if [ "$s_skipped" -ne 0 ]; then echo "SKIPPED: $s_skipped check(s) -- see SKIPPED lines above"; fi
 [ "$rc" -eq 0 ] && echo "GATE: pass (${s_skipped} skipped)" || echo "GATE: FAIL (${s_skipped} skipped)"
 exit "$rc"

@@ -81,13 +81,22 @@ def _check_toml(path: Path) -> list[str]:
     return []
 
 
+OWN_SCRIPT = "scripts/check_gate_configs.py"
+
+
 def validate(root: Path, paths: list[str] | None = None) -> list[str]:
     """Return one message per broken gate-read config; empty means all parse.
 
     ``paths=None`` validates every gate-read config; otherwise only the
-    given repo-relative paths (the hook passes the staged matches).
+    given repo-relative paths (the hook passes the staged matches). The
+    validator's own path always validates everything: one edit to this
+    file can narrow or skip any check, so it must never validate only
+    itself. A wanted path that does not exist fails closed instead of
+    being globbed away.
     """
     wanted: set[str] | None = set(paths) if paths else None
+    if wanted is not None and OWN_SCRIPT in wanted:
+        wanted = None
 
     def _wanted(rel: str) -> bool:
         return wanted is None or rel in wanted
@@ -107,6 +116,8 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
                 errors.append(".cmake-format.json must be a JSON object")
     if _wanted("pyproject.toml"):
         errors += _check_toml(root / "pyproject.toml")
+    if _wanted("uv.lock"):
+        errors += _check_toml(root / "uv.lock")
     if _wanted("Makefile"):
         make = shutil.which("make")
         if make is None:
@@ -118,6 +129,10 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
             rel = path.relative_to(root).as_posix()
             if _wanted(rel):
                 errors += _check_toml(path)
+    if wanted is not None:
+        for rel in sorted(wanted):
+            if not (root / rel).exists():
+                errors.append(f"{rel} wanted but missing -- not validated")
     # .pre-commit-config.yaml itself is parsed by pre-commit before any
     # hook runs; an unreadable one blocks the commit there, fail-closed.
     bash = shutil.which("bash")

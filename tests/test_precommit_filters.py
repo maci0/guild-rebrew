@@ -94,6 +94,8 @@ def test_config_paths_select_gate_configs_hook() -> None:
         "scripts/gate.sh",
         ".githooks/pre-push",
         "pyproject.toml",
+        "uv.lock",
+        "scripts/check_gate_configs.py",
         "Makefile",
         "rebrew-types.toml",
         "rebrew-functions.toml",
@@ -112,6 +114,13 @@ def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("rebrew-types.toml")
     assert "c89-hygiene" in _selected("src/x.h")
     assert "c89-hygiene" in _selected("src/x.c")
+    assert "c89-hygiene" in _selected("scripts/check_c89_hygiene.py")
+
+
+def test_pyproject_selects_python_linters() -> None:
+    for hook_id in ("black", "ruff", "mypy"):
+        assert hook_id in _selected("pyproject.toml"), hook_id
+        assert hook_id in _selected("scripts/x.py"), hook_id
 
 
 def test_every_non_docs_candidate_selects_a_hook() -> None:

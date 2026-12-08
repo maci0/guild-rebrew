@@ -26,6 +26,7 @@ def _fixture(root: Path) -> None:
     (root / "scripts/gate.sh").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     (root / ".githooks/pre-push").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     (root / "rebrew-types.toml").write_text("ok = 1\n", encoding="utf-8")
+    (root / "uv.lock").write_text("lock = 1\n", encoding="utf-8")
 
 
 def _run(root: Path) -> subprocess.CompletedProcess[str]:
@@ -50,6 +51,47 @@ def test_broken_toml_store_fails_closed(tmp_path: Path) -> None:
     result = _run(tmp_path)
     assert result.returncode == 1, result.stdout
     assert "rebrew-types.toml" in result.stdout
+
+
+def test_own_script_validates_everything(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / "rebrew-types.toml").write_text("bad toml = [\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "scripts/check_gate_configs.py"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stdout
+    assert "rebrew-types.toml" in result.stdout
+
+
+def test_missing_wanted_path_fails_closed(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "rebrew-nope.toml"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stdout
+    assert "rebrew-nope.toml" in result.stdout
+
+
+def test_broken_uv_lock_fails_closed(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    (tmp_path / "uv.lock").write_text("bad toml = [\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "uv.lock"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stdout
+    assert "uv.lock" in result.stdout
 
 
 def test_bogus_tidy_check_fails_closed(tmp_path: Path) -> None:
