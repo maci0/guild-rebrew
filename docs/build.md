@@ -144,11 +144,12 @@ download, extraction and hash steps.
 
 ## Prepare compiler images
 
-Clone the toolchain recipes and point Rebrew at them:
+Clone the toolchain recipes next to this repo (Rebrew auto-detects the
+sibling checkout; `REBREW_TOOLCHAINS_DIR` overrides it for other layouts):
 
 ```sh
 git clone https://github.com/maci0/recompile-toolchains.git ../recompile-toolchains
-export REBREW_TOOLCHAINS_DIR="$PWD/../recompile-toolchains"
+# optional, only if the checkout is not a sibling: export REBREW_TOOLCHAINS_DIR="$PWD/../recompile-toolchains"
 ```
 
 Prepare the linker and CRT image.

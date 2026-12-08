@@ -7,11 +7,12 @@ project rules: [AGENTS.md](AGENTS.md).
 
 ```sh
 sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract curl clang clang-format clang-tidy pre-commit shellcheck
-make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit/git/clang-format/clang-tidy/shellcheck missing
+make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit/git/clang-format/clang-tidy/shellcheck/docker/unshare missing or unreachable
 ```
 
 Install `uv` first (see docs/build.md#prerequisites); `make setup` names
-missing tools (`uv`, pre-commit, git, clang-format/clang-tidy, shellcheck).
+missing tools (`uv`, pre-commit, git, clang-format/clang-tidy, shellcheck,
+docker, unshare).
 `curl` serves the SDK downloads in docs/build.md.
 
 ```sh

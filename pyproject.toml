@@ -127,6 +127,6 @@ line-length = 100
 # Import sorting is ruff's `I` rules above; no separate isort dep/config.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--durations=0"
-# N=0 lists every test duration, so a slow test is visible in the
-# kept output instead of only the slowest few.
+addopts = "--durations=10"
+# Slowest 10 only by default: `--durations=0` listed every test and
+# buried failures under ~500 lines. Pass --durations=0 for the full list.

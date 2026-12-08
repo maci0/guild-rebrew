@@ -501,7 +501,7 @@ def test_dev_extras_are_exactly_pinned() -> None:
 
 def test_pytest_keeps_every_duration() -> None:
     text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'addopts = "--durations=0"' in text
+    assert 'addopts = "--durations=10"' in text
 
 
 def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
@@ -512,6 +512,12 @@ def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
     assert "cmakelang==0.6.13 cmake-lint --version" in makefile
     assert makefile.index("command -v $(UV)") < makefile.index("sync --frozen --extra dev")
     assert makefile.index("command -v pre-commit") < makefile.index("sync --frozen --extra dev")
+    # Fresh-clone setup must fail fast naming the native prerequisites
+    # (docker daemon, unshare backend) instead of syncing a Python env
+    # that then dies deep inside a toolchain build.
+    assert "docker info" in makefile
+    assert "unshare --user --map-root-user true" in makefile
+    assert makefile.index("docker info") < makefile.index("sync --frozen --extra dev")
 
 
 def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
@@ -554,6 +560,15 @@ def test_make_lint_runs_gate_configs_parse() -> None:
     # a broken config pass locally and fail only at commit time.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "scripts/check_gate_configs.py" in makefile
+
+
+def test_make_check_stops_on_lint_failure() -> None:
+    # Recipe lines run unconditionally in order; prerequisites make
+    # make stop before the ~45s suite when lint fails.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "check: lint test ##" in makefile
+    assert "$(MAKE) lint" not in makefile
+    assert "$(MAKE) test" not in makefile
 
 
 def test_documented_setup_is_single_dev_sync() -> None:
