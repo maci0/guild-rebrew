@@ -71,7 +71,7 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 						}
 						if (rec->entity != *(char**) (bld + 0x16c)
 						    && gm_GetBuildingTypeCategory((unsigned char) *rec->entity) != 2
-						    && rec->unk_08 != 0) {
+						    && rec->holder_slot != 0) {
 							lim = rec->limit;
 							w = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]].ingredient_amounts[ingredient];
 							if (lim >= w) {

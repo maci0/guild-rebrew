@@ -33,7 +33,7 @@ void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 	unsigned short cnt;
 	int i;
 
-	if (result->unk_08 != -1)
+	if (result->bird_count != -1)
 		return;
 	n = 0;
 	for (it = gm_StartFilteredEntitySearch(1, 6); it != 0; it = gm_FindNextFilteredEntity()) {
@@ -54,5 +54,5 @@ void gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 			pts[cnt++].z = pb.z;
 		}
 	}
-	result->unk_08 = cnt;
+	result->bird_count = cnt;
 }

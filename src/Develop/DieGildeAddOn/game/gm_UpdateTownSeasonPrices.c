@@ -101,16 +101,16 @@ void gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
 	for (i = 0; i < 85; i++) {
 		kind = (*(char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[gm_SeasonTable[townRow].slots[i].objekt_id].kind);
 		if (kind != 0x17 && kind != 0x25) {
-			gm_SeasonTable[townRow].slots[i].unk_20 = (((double) gm_CalcTownSlotTargetStock(townRow, i) - gm_SeasonTable[townRow].slots[i].unk_20) * 0.5 + gm_SeasonTable[townRow].slots[i].unk_20);
+			gm_SeasonTable[townRow].slots[i].basis_stock = (((double) gm_CalcTownSlotTargetStock(townRow, i) - gm_SeasonTable[townRow].slots[i].basis_stock) * 0.5 + gm_SeasonTable[townRow].slots[i].basis_stock);
 		}
 		if (townRow == gm_ActiveTownIndex) {
-			gm_SeasonTable[townRow].slots[i].unk_34 = gm_CalcTownSlotProductionSupply(townRow, i);
+			gm_SeasonTable[townRow].slots[i].production_supply = gm_CalcTownSlotProductionSupply(townRow, i);
 		} else {
-			gm_SeasonTable[townRow].slots[i].unk_34 = gm_SeasonTable[townRow].slots[i].unk_30;
+			gm_SeasonTable[townRow].slots[i].production_supply = gm_SeasonTable[townRow].slots[i].supply_stock;
 		}
-		gm_SeasonTable[townRow].slots[i].unk_38 = gm_CalcMarketSlotPrice(townRow, i);
+		gm_SeasonTable[townRow].slots[i].price = gm_CalcMarketSlotPrice(townRow, i);
 		if (gm_SeasonTable[townRow].slots[i].entries[0].kind) {
-			gm_SeasonTable[townRow].slots[i].unk_20 = gm_SeasonTable[townRow].slots[i].unk_34;
+			gm_SeasonTable[townRow].slots[i].basis_stock = gm_SeasonTable[townRow].slots[i].production_supply;
 		}
 		gm_SeasonTable[townRow].slots[i].unk_10 = 0;
 		gm_SeasonTable[townRow].slots[i].unk_14 = 0;

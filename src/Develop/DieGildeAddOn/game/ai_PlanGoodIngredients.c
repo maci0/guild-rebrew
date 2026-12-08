@@ -49,7 +49,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 		    || seg->goods_id == 0x293 || seg->goods_id == 0x294
 		    || seg->goods_id == 0x295) {
 			rp = &ai_ProductionGoodsPlans[seg->parent_index];
-			if ((rp->amount + rp->unk_3c) * 4 < rp->unk_40) {
+			if ((rp->amount + rp->stock) * 4 < rp->capacity) {
 				w = *(unsigned short*) (g_item_def_table + goodsPlan[0] * 0x41 + off);
 				if (seg->stock + seg->allocated < w * 4) {
 					seg->flags |= 0x10;
@@ -57,10 +57,10 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 			}
 		} else if (seg->parent_index != -1) {
 			rp = &ai_ProductionGoodsPlans[seg->parent_index];
-			rp->unk_48 = rp->unk_48 < goodsPlan[18] ? rp->unk_48 : goodsPlan[18];
+			rp->plan_index = rp->plan_index < goodsPlan[18] ? rp->plan_index : goodsPlan[18];
 			rp->flags |= 2;
-			if ((rp->amount + rp->unk_3c) * 4 < rp->unk_40) {
-				if (rp->unk_40 > *(unsigned short*) (g_item_def_table + rp->goods_id * 0x41 + 0x36)) {
+			if ((rp->amount + rp->stock) * 4 < rp->capacity) {
+				if (rp->capacity > *(unsigned short*) (g_item_def_table + rp->goods_id * 0x41 + 0x36)) {
 					rp->flags |= 8;
 				}
 				ai_PlanGoodIngredients(actor, (int*) rp);
@@ -72,7 +72,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 				for (idx = 0, rec = ai_SupplyCandidates; idx < gm_ItemSupplierCount; idx++, rec++) {
 					if (rec->entity != *(char**) (actor + 0x16c)
 					    && gm_GetBuildingTypeCategory((unsigned char) *rec->entity) != 2
-					    && rec->unk_08 != 0) {
+					    && rec->holder_slot != 0) {
 						limit = rec->limit;
 						w = *(unsigned short*) (g_item_def_table + goodsPlan[0] * 0x41 + off);
 						if (limit >= w) {

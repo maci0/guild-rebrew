@@ -249,7 +249,7 @@ found:
 	if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 		goto scan;
 	}
-	if (ai_ProductionGoodsPlans[i].unk_40 < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
+	if (ai_ProductionGoodsPlans[i].capacity < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
 		goto scan;
 	}
 	v = (int) gm_FindCityItemHolder(ai_ProductionGoodsPlans[i].goods_id);
@@ -257,7 +257,7 @@ found:
 		goto scan;
 	}
 	t = (int) gm_eval_SlotVoll((char*) v, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
-	if (t < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036 + ai_ProductionGoodsPlans[i].unk_3c) {
+	if (t < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036 + ai_ProductionGoodsPlans[i].stock) {
 		goto scan;
 	}
 	if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].kind == 0x17) {
@@ -291,7 +291,7 @@ scan:
 		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 			continue;
 		}
-		if (ai_ProductionGoodsPlans[i].unk_40 < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
+		if (ai_ProductionGoodsPlans[i].capacity < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
 			continue;
 		}
 		v = (int) gm_FindCityItemHolder(ai_ProductionGoodsPlans[i].goods_id);
@@ -299,7 +299,7 @@ scan:
 			continue;
 		}
 		t = (int) gm_eval_SlotVoll((char*) v, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
-		if (t < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036 + ai_ProductionGoodsPlans[i].unk_3c) {
+		if (t < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036 + ai_ProductionGoodsPlans[i].stock) {
 			continue;
 		}
 		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].kind == 0x17) {
@@ -334,7 +334,7 @@ after:
 		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 			continue;
 		}
-		if (ai_ProductionGoodsPlans[i].unk_40 < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
+		if (ai_ProductionGoodsPlans[i].capacity < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
 			continue;
 		}
 		v = (int) gm_FindCityItemHolder(ai_ProductionGoodsPlans[i].goods_id);
@@ -342,7 +342,7 @@ after:
 			continue;
 		}
 		t = (int) gm_eval_SlotVoll((char*) v, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
-		if (t < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036 + ai_ProductionGoodsPlans[i].unk_3c) {
+		if (t < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036 + ai_ProductionGoodsPlans[i].stock) {
 			continue;
 		}
 		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].kind == 0x17) {

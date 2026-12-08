@@ -5,7 +5,7 @@
 typedef struct AMBIENT_ANIMAL_SLOT {
     char* objekt;
     int kind;
-    int unk_08;
+    int bird_count;
     unsigned char done;
     char unk_0d[3];
     float pos[3];

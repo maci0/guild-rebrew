@@ -109,7 +109,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 				gm_CollectItemSuppliers(ai_ResourceRequests[i].goods_id);
 				found = 0;
 				for (k = 0; !found && k < gm_ItemSupplierCount; k++) {
-					if (ai_SupplyCandidates[k].unk_08 != 0 && ai_SupplyCandidates[k].limit >= 1) {
+					if (ai_SupplyCandidates[k].holder_slot != 0 && ai_SupplyCandidates[k].limit >= 1) {
 						ai_ResourceRequests[i].supplier = ai_SupplyCandidates[k].entity;
 					}
 				}

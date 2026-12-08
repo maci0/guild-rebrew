@@ -80,10 +80,10 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].min_2 = 0;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].value = -1.0e10f;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
-			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_3c = 0;
-			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_40 = 0;
+			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
+			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
-			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_48 = 0x21;
+			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0;
 			ai_ProductionGoodsCount++;
 		}
@@ -144,10 +144,10 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].min_2 = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].value = -1.0e10f;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_3c = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_40 = 0;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_48 = 0x21;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x24;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
 				}
@@ -170,10 +170,10 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].min_2 = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].value = -1.0e10f;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_3c = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_40 = 0;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_48 = 0x21;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x204;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
 				}
@@ -202,10 +202,10 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].min_2 = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].value = -1.0e10f;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].amount = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_3c = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_40 = 0;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].stock = 0;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].capacity = 0;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_44 = 0;
-					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].unk_48 = 0x21;
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x404;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
 				}
@@ -225,11 +225,11 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		goodsSlot = gm_QueryEntities(((OBJECT_INSTANCE*) craft)->children, 1, 0, ai_ProductionGoodsPlans[i].goods_id);
 		if (goodsSlot == 0) {
-			ai_ProductionGoodsPlans[i].unk_3c = 0;
+			ai_ProductionGoodsPlans[i].stock = 0;
 		} else {
-			ai_ProductionGoodsPlans[i].unk_3c = gm_GetMsgField(craft, goodsSlot);
+			ai_ProductionGoodsPlans[i].stock = gm_GetMsgField(craft, goodsSlot);
 		}
-		ai_ProductionGoodsPlans[i].unk_40 =
+		ai_ProductionGoodsPlans[i].capacity =
 		    gm_eval_SlotVoll(craft, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
 	}
 
@@ -381,7 +381,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	}
 
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		ai_ProductionGoodsPlans[i].unk_48 = i;
+		ai_ProductionGoodsPlans[i].plan_index = i;
 	}
 }
 unsigned char _dpad_100af80[320];

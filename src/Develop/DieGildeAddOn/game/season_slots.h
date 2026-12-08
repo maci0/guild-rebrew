@@ -22,10 +22,10 @@ typedef struct {
     float unk_08;
     unsigned char unk_0c[4];
     int unk_10, unk_14, unk_18, unk_1c;
-    float unk_20, unk_24;
+    float basis_stock, unk_24;
     unsigned char unk_28[4], unk_2c[4];
-    int unk_30, unk_34;
-    float unk_38;
+    int supply_stock, production_supply;
+    float price;
     unsigned char unk_3c[4];
     SEASON_SLOT_ENTRY entries[4];
     unsigned char unk_60[0x20];

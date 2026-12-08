@@ -110,7 +110,7 @@ static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCT
 		return 0;
 	}
 	type = type_entry(p->goods_id);
-	if ((*type == 0x17 || *type == 0x25) && p->unk_3c >= 5) {
+	if ((*type == 0x17 || *type == 0x25) && p->stock >= 5) {
 		return 0;
 	}
 	if (rec->f_1c.u8[0] < p->min_1) {
@@ -119,7 +119,7 @@ static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCT
 	if (rec->f_1c.u8[1] < p->min_2) {
 		return 0;
 	}
-	if (((OBJECT_PROTOTYPE *)type)->value_036 > p->unk_40) {
+	if (((OBJECT_PROTOTYPE *)type)->value_036 > p->capacity) {
 		return 0;
 	}
 	obj = gm_FindCityItemHolder(p->goods_id);
@@ -127,7 +127,7 @@ static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCT
 		return 0;
 	}
 	amount = gm_eval_SlotVoll(obj, p->goods_id, 1000000);
-	if (amount < ((OBJECT_PROTOTYPE *)type_entry(p->goods_id))->value_036 + p->unk_3c) {
+	if (amount < ((OBJECT_PROTOTYPE *)type_entry(p->goods_id))->value_036 + p->stock) {
 		return 0;
 	}
 	return ai_CanProduceGood(e, p, human);
@@ -194,7 +194,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 				if (ai_ProductionGoodsPlans[i].goods_id != e->item) {
 					continue;
 				}
-				if (ai_ProductionGoodsPlans[i].unk_40 >= ((OBJECT_PROTOTYPE *)type_entry(ai_ProductionGoodsPlans[i].goods_id))->value_036 &&
+				if (ai_ProductionGoodsPlans[i].capacity >= ((OBJECT_PROTOTYPE *)type_entry(ai_ProductionGoodsPlans[i].goods_id))->value_036 &&
 				    ai_CanProduceGood(e, &ai_ProductionGoodsPlans[i], 1) != 0) {
 					start_production(e, &ai_ProductionGoodsPlans[i], 0, msg);
 					goto after_start;
@@ -208,7 +208,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 			if (ai_ProductionGoodsPlans[i].goods_id != e->item) {
 				continue;
 			}
-			if (ai_ProductionGoodsPlans[i].unk_40 >= ((OBJECT_PROTOTYPE *)type_entry(ai_ProductionGoodsPlans[i].goods_id))->value_036 &&
+			if (ai_ProductionGoodsPlans[i].capacity >= ((OBJECT_PROTOTYPE *)type_entry(ai_ProductionGoodsPlans[i].goods_id))->value_036 &&
 			    ai_CanProduceGood(e, &ai_ProductionGoodsPlans[i], 1) != 0) {
 				start_production(e, &ai_ProductionGoodsPlans[i], 0, msg);
 				found = 1;

@@ -5,7 +5,7 @@
 typedef struct {
 	char* entity;
 	int unk_04;
-	int unk_08;
+	int holder_slot;
 	int limit;
 	float score;
 	int unk_14;

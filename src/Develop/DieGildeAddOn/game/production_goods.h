@@ -14,10 +14,10 @@ typedef struct {
 	float price;
 	float slope;
 	int amount;
-	int unk_3c;
-	int unk_40;
+	int stock;
+	int capacity;
 	int unk_44;
-	int unk_48;
+	int plan_index;
 	int unk_4c;
 	int unk_50;
 	int flags;

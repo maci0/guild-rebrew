@@ -121,7 +121,7 @@ void ai_StartMeisterProduction(Master47de* master)
 			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 			if (rec->goods_id != (int) bld->id)
 				continue;
-			if ((int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) <= rec->unk_40 &&
+			if ((int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) <= rec->capacity &&
 			    ai_CanProduceGood(bld, rec, 1)) {
 				rec->flags = rec->flags | 8;
 				ai_PlanGoodIngredients(bld, rec);
@@ -140,7 +140,7 @@ void ai_StartMeisterProduction(Master47de* master)
 				rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 				if (rec->goods_id != (int) bld->id)
 					continue;
-				if ((int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) <= rec->unk_40 &&
+				if ((int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) <= rec->capacity &&
 				    ai_CanProduceGood(bld, rec, 1)) {
 					rec->flags = rec->flags | 8;
 					ai_PlanGoodIngredients(bld, rec);
@@ -165,12 +165,12 @@ void ai_StartMeisterProduction(Master47de* master)
 					break;
 				if ((int) ((Craft*) craft)->x1d < rec->min_2)
 					break;
-				if (rec->unk_40 < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
+				if (rec->capacity < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
 					break;
 				val = gm_FindCityItemHolder(rec->goods_id);
 				if (val == 0)
 					break;
-				if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) <= gm_eval_SlotVoll(val, rec->goods_id, 1000000)) {
+				if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->stock) <= gm_eval_SlotVoll(val, rec->goods_id, 1000000)) {
 					if (ai_CanProduceGood(bld, rec, 1)) {
 						rec->flags = rec->flags | 8;
 						ai_PlanGoodIngredients(bld, rec);
@@ -201,18 +201,18 @@ void ai_StartMeisterProduction(Master47de* master)
 		rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + order[i] * 0x58);
 		if ((rec->flags & 0x20) || (rec->flags & 0x200))
 			continue;
-		if ((((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x17 || ((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x25) && rec->unk_3c >= 5)
+		if ((((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x17 || ((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x25) && rec->stock >= 5)
 			continue;
 		if ((int) ((Craft*) craft)->x1c < rec->min_1)
 			continue;
 		if ((int) ((Craft*) craft)->x1d < rec->min_2)
 			continue;
-		if (rec->unk_40 < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
+		if (rec->capacity < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
 			continue;
 		n = gm_FindCityItemHolder(rec->goods_id);
 		if (n == 0)
 			continue;
-		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
+		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->stock) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
 			continue;
 		if (!ai_CanProduceGood(bld, rec, 1))
 			continue;
@@ -226,18 +226,18 @@ void ai_StartMeisterProduction(Master47de* master)
 		rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + order[i] * 0x58);
 		if ((rec->flags & 0x20) || (rec->flags & 0x200))
 			continue;
-		if ((((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x17 || ((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x25) && rec->unk_3c >= 5)
+		if ((((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x17 || ((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x25) && rec->stock >= 5)
 			continue;
 		if ((int) ((Craft*) craft)->x1c < rec->min_1)
 			continue;
 		if ((int) ((Craft*) craft)->x1d < rec->min_2)
 			continue;
-		if (rec->unk_40 < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
+		if (rec->capacity < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
 			continue;
 		n = gm_FindCityItemHolder(rec->goods_id);
 		if (n == 0)
 			continue;
-		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->unk_3c) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
+		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->stock) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
 			continue;
 		if (!ai_CanProduceGood(bld, rec, 0))
 			continue;

@@ -16,7 +16,7 @@ void ai_RequestProductionGoods(OBJECT_INSTANCE* x)
 	int i;
 
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		if (ai_ProductionGoodsPlans[i].unk_3c == 0 && (ai_ProductionGoodsPlans[i].flags & 8) == 0)
+		if (ai_ProductionGoodsPlans[i].stock == 0 && (ai_ProductionGoodsPlans[i].flags & 8) == 0)
 			cm_RequestClearLagerslot(x->entity_id.s32, ai_ProductionGoodsPlans[i].goods_id);
 	}
 }
