@@ -3033,13 +3033,13 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/DieGildeAddOn/game/client_actions.h"
 name = "gm_GameTimeHour"
 kind = "GLOBAL"
-type = "int"
-size = 4
+type = "unsigned short"
+size = 2
 section = ".data"
 storage_kind = "alias"
-note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved. Accessed calendar slice at 0x770ae0+0x4, extent4; existing base/year view preserved. Relationship to that declaration view is known, but no complete allocation is inferred or named as owner."
-updated_by = "rename"
-updated_at = "2026-11-28T12:14:00+00:00"
+note = "Canonical unsigned short hour; GOLD int/4 row corrected to TL/GOLDDE type and 2-byte native access (operands.txt 0x770ae4; contracts unsignedshort majority vs 48 stray int externs). Declaration-only alias view; no storage or data verdict."
+updated_by = "data"
+updated_at = "2026-12-08T00:53:09+00:00"
 
 ["GOLD.0x00770ae4".verification]
 status = "DISPLACED"
