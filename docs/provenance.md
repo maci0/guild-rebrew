@@ -38849,3 +38849,7 @@ Kept the saved worktree observations in merge history. The snapshot changes only
 ## 2026-12-08: restore English server byte identity
 
 Restored the MSVC6 declaration order in `spiel.c` for English server builds. At `gm_AllocSpieler`, the compiler had exchanged the two independent stack reloads at `0x10018c28` and `0x10018c38`, changing eight bytes. The canonical download declaration and scoped prototypes restore the original order without changing the function body or diagnostic line numbers. Rebuilt both server targets and compared their raw DLLs with `cmp`. Both match. Strict lint passed across all five targets. Decision owner: repository maintainer.
+
+## 2026-12-08: refresh raw-link server verdicts
+
+Verified both byte-identical server DLLs with `rebrew verify --text --raw-link` against their configured images. Placement checks found all 251 English and 249 German entries at their reference addresses. Verification passed all 316 English and 314 German function bindings and updated the linked verdicts with current build evidence. Decision owner: repository maintainer.
