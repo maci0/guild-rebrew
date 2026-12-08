@@ -38826,3 +38826,7 @@ Lint: no new warnings. Decision owner: user ("use copilot again ... You can burn
 ## 2026-12-08: reconcile flight animation lanes
 
 Kept the guarded Gold, GoldTL and GoldDE definitions and bindings already consolidated in `4104081a9`. The recovered lane pointed `original` at a machine-local path. Kept the workspace reference directory and excluded that symlink from the merge. Decision owner: repository maintainer.
+
+## 2026-12-08: preserve recovered names across client links
+
+Retained the named Direct3D dispatch and fastcall references from main. Renamed the existing comparison providers without changing their bodies. The two reflect call signatures retain separate decorated symbols. Restored first-pass declarations lost in the history parser merge. The merged parser compiles in all three clients. GoldTL and GoldDE each measure three RELOC results. Gold measures two RELOC and three SIZE_MISMATCH results. Decision owner: repository maintainer.

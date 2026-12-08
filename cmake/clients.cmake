@@ -109,7 +109,7 @@ if(REBREW_BUILD_GOLDTL)
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c matrix_reflect.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL

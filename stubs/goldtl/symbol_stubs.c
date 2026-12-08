@@ -4175,7 +4175,7 @@ int ls_SaveVersion = 65626;
 char str_6776b8[] = {0};
 
 /* Function stubs */
-int __stdcall fcn_005ed39b(int a, int b, int c, int d, int e, int f, int g)
+int __stdcall D3DXMatrixOrthoOffCenterRHDispatch(int a, int b, int c, int d, int e, int f, int g)
 {
 	return 0;
 }
@@ -4310,52 +4310,47 @@ int __cdecl fcn_005de784(void)
 	return 0;
 }
 
-void __stdcall fcn_005eb225(float* dst, unsigned int* src, void* ctx)
+void __stdcall D3DXVec3TransformCoordDispatch(float* dst, unsigned int* src, void* ctx)
 {
 }
 
-void __stdcall fcn_005eb250(void* a, void* b, float* c)
+void __stdcall D3DXVec3TransformNormalDispatch(void* a, void* b, float* c)
 {
 }
 
-float* __stdcall fcn_005eb2e4(float* a, float* b, void* c, float* d, float* e, float* f)
-{
-	return (void*) 0;
-}
-
-float* __stdcall fcn_005eb970(float* a, const float* b, const float* c)
+float* __stdcall D3DXVec3ProjectDispatch(float* a, float* b, void* c, float* d, float* e, float* f)
 {
 	return (void*) 0;
 }
 
-void* __stdcall fcn_005ebea2(void* a, float* b, void* c)
+float* __stdcall D3DXMatrixMultiplyDispatch(float* a, const float* b, const float* c)
 {
 	return (void*) 0;
 }
 
-float* __stdcall fcn_005ec410(float* a, float b, float c, float d)
+void* __stdcall D3DXMatrixInverseDispatch(void* a, float* b, void* c)
 {
 	return (void*) 0;
 }
 
-void __stdcall fcn_005ec4b3(float* out, float angle)
-{
-}
-
-void __stdcall fcn_005ed44c(float* out, float* light, float* plane)
-{
-}
-
-void* __stdcall fcn_005ed45f(void* a, void* b)
+float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float d)
 {
 	return (void*) 0;
 }
 
-void __stdcall fcn_005edf4a(float* plane, float* point, float* normal)
+void __stdcall D3DXMatrixRotationXDispatch(float* out, float angle)
 {
 }
 
-void* __stdcall fcn_005ee04a(void* a, void* b, void* c)
+void __stdcall D3DXMatrixReflectDispatch(float* out, float* light, float* plane)
+{
+}
+
+void __stdcall D3DXPlaneFromPointNormalDispatch(float* plane, float* point, float* normal)
+{
+}
+
+void* __stdcall D3DXPlaneTransformDispatch(void* a, void* b, void* c)
 {
 	return (void*) 0;
 }

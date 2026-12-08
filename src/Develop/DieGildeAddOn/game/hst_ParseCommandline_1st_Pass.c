@@ -1,3 +1,19 @@
+#include <string.h>
+extern char hst_HistoryGroups[272];
+
+typedef struct Slot {
+	int x0;
+	char pad4[0x40];
+} Slot;
+/* SIZE 0x44 */
+
+#include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* txt_TextEntries[];
+
+int sprintf(char* buf, const char* fmt, ...);
+int atoi(const char* s);
+void hst_ResetHistoryGroup(int n);
+
 #if defined(REBREW_GOLD)
 extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 

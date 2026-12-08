@@ -6362,7 +6362,7 @@ void __cdecl fcn_005df860(void * a, const void * b, unsigned int c)
 {
 }
 
-int __fastcall fcn_005e1db4(int param_1, int * param_2)
+int __fastcall ctrandisp2(int param_1, int * param_2)
 {
 	return 0;
 }
