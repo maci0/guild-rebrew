@@ -45,7 +45,7 @@ int main_ExitToFrameHandler();
 int sv_WaitForNetworkSync();
 int main_RunFrameLoop();
 int gm_ApplyHourlyEntityUpdates();
-int gm_UpdateOwnerBuildings();
+void gm_UpdateOwnerBuildings(unsigned int arg);
 int CheckGameDisc();
 #if defined(REBREW_GOLDDE)
 /* The German round check calls the return-one body at 0x529e60. */
@@ -58,7 +58,7 @@ int main_PlayOutroMovie();
 int he_DispatchFlaggedEvents();
 int he_TickEventDeals();
 void he_TickApEvents(void);
-int ai_SpawnRoundImmigrants();
+void ai_SpawnRoundImmigrants(void);
 void he_RunDailyActionMaintenance(void);
 int gm_RunRoundPostActionsNoop();
 int io_FormatTextBuffer();

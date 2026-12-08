@@ -8,7 +8,7 @@
 char* gm_QueryEntities(int, int, int, int);
 char* he_StartHandlungSearch(int, int, int, int, int);
 void d2_RunStammtischDialog(char*, char*);
-void d2_RunPlayerStammtischDialog(char*, char*);
+void d2_RunPlayerStammtischDialog(int building, int table);
 
 /* ADDRESS: GOLDDE 0x00587380 */
 void d2_OpenStammtischDialog(char* building, char* room)
@@ -21,7 +21,7 @@ void d2_OpenStammtischDialog(char* building, char* room)
 			d2_RunStammtischDialog(building, table);
 		}
 		else {
-			d2_RunPlayerStammtischDialog(building, table);
+			d2_RunPlayerStammtischDialog((int) building, (int) table);
 		}
 	}
 	d3_EndCameraAndUiMode();

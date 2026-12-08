@@ -906,6 +906,7 @@ const float flt_4 = 0;
 const float flt_400_0 = 0;
 const float flt_40_0 = 0;
 const float flt_45_0 = 0;
+float flt_4_0 = 0;
 const float flt_500_0 = 0;
 const float flt_50_0 = 0;
 const int flt_5_0 = 0;
@@ -2231,6 +2232,7 @@ int imp_AIL_set_preference = 0;
 int imp_AIL_stream_status = 0;
 void * imp_AIL_waveOutClose = 0;
 int * imp_RegSetValueExA = 0;
+void * imp_Sleep = 0;
 int * imp_SystemParametersInfoA = 0;
 void * imp_WSACleanup = 0;
 int * imp_closesocket = 0;
@@ -3144,6 +3146,7 @@ char s_67fb68[1] = "";
 char s_681140[1] = "";
 char s_6811b0[1] = "";
 char s_681730[1] = "";
+char s_689d24[1] = "";
 char s_68a130[1] = "";
 char s_68a14c[1] = "";
 char s_68b0d8[1] = "";
@@ -3671,11 +3674,6 @@ int __cdecl ai_RunUseTrank(void)
 }
 
 int __cdecl ai_RunWohnsitzUpgraden(void)
-{
-	return 0;
-}
-
-int __cdecl ai_SpawnRoundImmigrants(void)
 {
 	return 0;
 }
@@ -4562,10 +4560,6 @@ int __cdecl d2_RunPlayerEditorDialog(void)
 	return 0;
 }
 
-void __cdecl d2_RunPlayerStammtischDialog(char* a, char* b)
-{
-}
-
 void __cdecl d2_RunProductionTradeDialog(int a)
 {
 }
@@ -5276,10 +5270,6 @@ void __cdecl d3snd_StopSceneObjectSfxVoice(void)
 {
 }
 
-void __cdecl d3snd_TrackQueuedVoice(int* a, int b)
-{
-}
-
 int __stdcall dd_EnumDevicesCallback(int a1, int a2, int a3, int a4, int a5, int a6)
 {
 	return 0;
@@ -5621,11 +5611,6 @@ void __cdecl gm_UpdateEconomyStats(void)
 }
 
 int __cdecl gm_UpdateMarketStockSlots(void)
-{
-	return 0;
-}
-
-int __cdecl gm_UpdateOwnerBuildings(void)
 {
 	return 0;
 }

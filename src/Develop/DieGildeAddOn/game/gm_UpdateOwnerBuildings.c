@@ -50,6 +50,7 @@ int gm_SumQueryEntryValues(int, char);
 int gm_GetEntityRelation(int, int);
 
 /* ADDRESS: GOLDTL 0x005422c0 */
+/* ADDRESS: GOLD 0x0053a780 */
 /* ADDRESS: GOLDDE 0x00528b50 */
 void gm_UpdateOwnerBuildings(unsigned int arg)
 {

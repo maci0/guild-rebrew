@@ -628771,7 +628771,11 @@ updated_by = "test"
 size = 5595
 note = "Goal63 native role counterpart of GOLDTL.0x00547770. Building-mix driven economic command selection. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 100.0 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:48+00:00"
+updated_at = "2026-12-08T19:41:37+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c"
+name = "ai_SpawnRoundImmigrants"
+symbol = "_ai_SpawnRoundImmigrants"
+kind = "FUNCTION"
 
 ["GOLD.0x0053f910".verification]
 source_hash = "53ac3c1b888930c7e5e4f8ba9a645c39e6fb7dc02351e8724713e4dd1eb9200e"
@@ -628823,6 +628827,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x0053f910".binding_history.replacement]
+
+[["GOLD.0x0053f910".binding_history]]
+action = "rebind"
+reason = "GOLD 0x0053f910 pairs with GOLDTL 0x00547770 ai_SpawnRoundImmigrants: equal native size and all 1 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T19:41:37.692847+00:00"
+counterpart_va = 0
+
+["GOLD.0x0053f910".binding_history.previous]
+size = 5595
+
+["GOLD.0x0053f910".binding_history.previous.verification]
+source_hash = "53ac3c1b888930c7e5e4f8ba9a645c39e6fb7dc02351e8724713e4dd1eb9200e"
+reference_hash = "fd72bac1f3eb79485bae71589c4e2c580994983d0de98175edd6481568ad9404"
+reference_size = "5600"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x53f910"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "5c8299811645b547ad3f2eb779ec5654da4444816e94e073a17f167899bfdf02"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x0053f910".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c"
+name = "ai_SpawnRoundImmigrants"
+symbol = "_ai_SpawnRoundImmigrants"
+kind = "FUNCTION"
 ["GOLDTL.0x0043c640"]
 size = 5419
 note = "Goal63 native mapping. Terrain material/blend mesh construction. Derives per-cell material/overdraw maps; allocates MaterialSubMap, OverDrawSubMap, BestOverDrawSubMap and VertexSubMap; builds indexed blend/unique vertex groups across8x8 regions; frees scratch allocations. Gold has no matching blend-allocation strings; structural best440360 is only91.0 and is not a counterpart claim. Evidence: 0x43d474 -> d3fl:BlendAttributes. retain fcn_0043c640; role mapping only. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
@@ -679816,29 +679852,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:25+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 80.466472303207
+similarity = 80.466472
 
 ["GOLDTL.0x005a2080".verification]
-source_hash = "366586b0abb3b61352c87c884e1cc5101f6eccde3d9c62edf8c6a90052e4efc0"
+source_hash = "358c8d8489a3e34d3bf8555703da4b5a3ffd3414adb7e487aa6c32ee97bd5384"
 reference_hash = "7acee0707a257d87f390fe38a31be51bb38bb3c05f9aaad3d9c758e38c3c1875"
 reference_size = "1152"
 headers_hash = "e69b244840b32cf62ef66ae1f4ad3bbed251d21e93af0eff281d3a35286db028"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5a2080"
 context_hash = ""
 defines = "(none)"
-input_hash = "9020f0ef8287c0189d0e73f550ada257dc3476ed3c92d02987c1d99926a3f58e"
+input_hash = "c4eff8d4f78b6776d6ebc61d6e8a8c6e85837e0bd6febad6594bdc09c8d405e5"
 aligned_pairs = 276
 target_instructions = 344
 candidate_instructions = 342
 hunks = 52
-similarity = 80.466472303207
-writer = "verify"
+similarity = 80.466472
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:22+00:00"
+writer = "test"
+measured_at = "2026-12-08T19:42:04+00:00"
 
 [["GOLDTL.0x005a2080".status_history]]
 old_status = "STUB"
@@ -739387,30 +739423,36 @@ changed_at = "2026-11-18T12:18:25.032016+00:00"
 updated_by = "test"
 ["GOLD.0x004c0230"]
 size = 174
-updated_by = "rehome"
-updated_at = "2026-11-29T10:39:18+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T19:41:19+00:00"
+file = "src/Develop/Units/d3/d3snd_TrackQueuedVoice.c"
+name = "d3snd_TrackQueuedVoice"
+symbol = "_d3snd_TrackQueuedVoice"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 98.529411
 
 ["GOLD.0x004c0230".verification]
-source_hash = "e46f6d491bc2ff70e8eb5006355da26c9b9aca6ece6aa05ce968fed40c99828d"
+source_hash = "72084fdd78ee5aa5cca39846df9d63334ac21dd93662936526d8d5b166f126e4"
 reference_hash = "e74481d1e81b0f721428033ebd0971463d5dbac8f3da9639994036f3a4065204"
 reference_size = "174"
-headers_hash = "bb5978b12302aadeb571ade6a632a31ef522dd9b857c8ce04875a8fd3df2700e"
-compiler_hash = "ca72a9bb938f181da3c19cfcc0cb08657b72db9c7c91366578d31bca411ef9ee"
+headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4c0230"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "45ef89f68102b042e4d2d94110d6ae1e5ae6929ce2d5aab301751d5d042c35ae"
+input_hash = "da0623551d3b2f1659552044e26be335f37b39b282d008b65c9ace3e42fbfbed"
 aligned_pairs = 67
 target_instructions = 68
 candidate_instructions = 68
 hunks = 1
-similarity = 98.52941176470588
+similarity = 98.529411
 status = "RELOC"
 writer = "test"
-measured_at = "2026-11-29T10:37:18+00:00"
+measured_at = "2026-12-08T19:41:19+00:00"
 
 [["GOLD.0x004c0230".binding_history]]
 action = "retire"
@@ -739447,6 +739489,7 @@ measured_at = "2026-10-22T08:35:55+00:00"
 ["GOLD.0x004c0230".binding_history.replacement]
 
 
+
 [["GOLD.0x004c0230".binding_history]]
 action = "rebind"
 reason = "cross-target match: GOLD 0x004c0230 scores 100.0 against GOLDDE.0x004ae5b0 (d3snd_TrackQueuedVoice, RELOC) in src/Develop/Units/m_alloc/d3snd_TrackQueuedVoice.c; precheck RELOC"
@@ -739478,6 +739521,7 @@ file = "src/Develop/Units/m_alloc/d3snd_TrackQueuedVoice.c"
 name = "d3snd_TrackQueuedVoice"
 symbol = "_d3snd_TrackQueuedVoice"
 kind = "FUNCTION"
+
 
 [["GOLD.0x004c0230".binding_history]]
 action = "retire"
@@ -739517,6 +739561,43 @@ writer = "test"
 measured_at = "2026-11-29T10:37:18+00:00"
 
 ["GOLD.0x004c0230".binding_history.replacement]
+
+[["GOLD.0x004c0230".binding_history]]
+action = "rebind"
+reason = "GOLD 0x004c0230 pairs with GOLDTL 0x004c0a80 d3snd_TrackQueuedVoice: equal native size and all 1 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T19:41:11.766697+00:00"
+counterpart_va = 0
+
+["GOLD.0x004c0230".binding_history.previous]
+size = 174
+
+["GOLD.0x004c0230".binding_history.previous.verification]
+source_hash = "e46f6d491bc2ff70e8eb5006355da26c9b9aca6ece6aa05ce968fed40c99828d"
+reference_hash = "e74481d1e81b0f721428033ebd0971463d5dbac8f3da9639994036f3a4065204"
+reference_size = "174"
+headers_hash = "bb5978b12302aadeb571ade6a632a31ef522dd9b857c8ce04875a8fd3df2700e"
+compiler_hash = "ca72a9bb938f181da3c19cfcc0cb08657b72db9c7c91366578d31bca411ef9ee"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4c0230"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "45ef89f68102b042e4d2d94110d6ae1e5ae6929ce2d5aab301751d5d042c35ae"
+aligned_pairs = 67
+target_instructions = 68
+candidate_instructions = 68
+hunks = 1
+similarity = 98.52941176470588
+status = "RELOC"
+writer = "test"
+measured_at = "2026-11-29T10:37:18+00:00"
+
+["GOLD.0x004c0230".binding_history.replacement]
+file = "src/Develop/Units/d3/d3snd_TrackQueuedVoice.c"
+name = "d3snd_TrackQueuedVoice"
+symbol = "_d3snd_TrackQueuedVoice"
+kind = "FUNCTION"
 ["GOLD.0x0041d230"]
 size = 162
 updated_by = "test"
@@ -841263,7 +841344,11 @@ kind = "FUNCTION"
 ["GOLD.0x00598ea0"]
 size = 1152
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:49+00:00"
+updated_at = "2026-12-08T19:41:49+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunPlayerStammtischDialog.c"
+name = "d2_RunPlayerStammtischDialog"
+symbol = "_d2_RunPlayerStammtischDialog"
+kind = "FUNCTION"
 
 ["GOLD.0x00598ea0".verification]
 source_hash = "33d99c4ad5a1816fca743f6b3875c7f58ca7571b888a71e13192294534991f2e"
@@ -841315,6 +841400,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x00598ea0".binding_history.replacement]
+
+[["GOLD.0x00598ea0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00598ea0 pairs with GOLDTL 0x005a2080 d2_RunPlayerStammtischDialog: equal native size and all 1 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T19:41:49.056490+00:00"
+counterpart_va = 0
+
+["GOLD.0x00598ea0".binding_history.previous]
+size = 1152
+
+["GOLD.0x00598ea0".binding_history.previous.verification]
+source_hash = "33d99c4ad5a1816fca743f6b3875c7f58ca7571b888a71e13192294534991f2e"
+reference_hash = "dbac66b839184773c73feefb480434894a7f50f7aac6239f1cece613d9019d30"
+reference_size = "1152"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x598ea0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "de732bf8546f36c21216354c894dfd7a4e03d46e1e4ea606b7c2cfe290acbd27"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:00+00:00"
+
+["GOLD.0x00598ea0".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunPlayerStammtischDialog.c"
+name = "d2_RunPlayerStammtischDialog"
+symbol = "_d2_RunPlayerStammtischDialog"
+kind = "FUNCTION"
 ["GOLD.0x004bf5b0"]
 size = 1158
 updated_by = "rehome"
@@ -868526,7 +868643,11 @@ measured_at = "2026-11-09T07:09:31+00:00"
 ["GOLD.0x0053a780"]
 size = 3510
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:47+00:00"
+updated_at = "2026-12-08T19:41:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c"
+name = "gm_UpdateOwnerBuildings"
+symbol = "_gm_UpdateOwnerBuildings"
+kind = "FUNCTION"
 
 ["GOLD.0x0053a780".verification]
 source_hash = "e68d0fd49adb2b86ae7be178cd7142507f3086965ed04190f0b831916ca77119"
@@ -868578,6 +868699,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x0053a780".binding_history.replacement]
+
+[["GOLD.0x0053a780".binding_history]]
+action = "rebind"
+reason = "GOLD 0x0053a780 pairs with GOLDTL 0x005422c0 gm_UpdateOwnerBuildings: equal native size and all 1 aligned direct call sites from functions bound in both clients agree"
+changed_at = "2026-12-08T19:41:26.232893+00:00"
+counterpart_va = 0
+
+["GOLD.0x0053a780".binding_history.previous]
+size = 3510
+
+["GOLD.0x0053a780".binding_history.previous.verification]
+source_hash = "e68d0fd49adb2b86ae7be178cd7142507f3086965ed04190f0b831916ca77119"
+reference_hash = "32020f0e0cb723d1c548fa3a9fe4a342986f2e02b0c123d3e2c7c0c143453c79"
+reference_size = "3510"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x53a780"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "ad19e93316bf6ce111a2172f12a9dfebb42b9793f5bca70f5b43080779fb40ed"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x0053a780".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c"
+name = "gm_UpdateOwnerBuildings"
+symbol = "_gm_UpdateOwnerBuildings"
+kind = "FUNCTION"
 ["GOLD.0x005da180"]
 size = 3520
 updated_by = "rehome"
@@ -876276,6 +876429,9 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "c595463228bcaa3bef1e20c4d23de40fd117d96c8a63c371fe0f20b4347a1fa7"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205, matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
+[source.definitions."src/Develop/Units/d3/d3snd_TrackQueuedVoice.c".d3snd_TrackQueuedVoice.GOLD]
+source_hash = "3f697ad88b34f58314ac8d45b7df4a5e9d18a1275b5dd2ea93ab3fb03a994961"
+evidence = "Gold 0x004c0230 compares RELOC 174/174 with this body; its fill core repeats the GOLDTL 0x004c0aba-0x004c0ae7 byte-fill sequence (mov ah,al; shl eax,16; dword/byte split by alignment), the hand-written memset shape MSVC6 C does not emit from a loop"
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
 

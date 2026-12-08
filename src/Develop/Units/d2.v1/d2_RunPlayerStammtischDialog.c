@@ -32,6 +32,7 @@ int d2_ShowModalMessageBox(char*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005a2080 */
+/* ADDRESS: GOLD 0x00598ea0 */
 /* ADDRESS: GOLDDE 0x00586f00 */
 void d2_RunPlayerStammtischDialog(int building, int table)
 {

@@ -72,6 +72,7 @@ int gm_ReplenishPersonFunds();
 #endif
 
 /* ADDRESS: GOLDTL 0x00547770 */
+/* ADDRESS: GOLD 0x0053f910 */
 /* ADDRESS: GOLDDE 0x0052dcd0 */
 void ai_SpawnRoundImmigrants(void)
 {
