@@ -79,6 +79,14 @@ int d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned char, unsigned int);
 int d3_LoadTextureSurfaceTl(int);
 char* d3_LoadFloorPatch(char*);
 
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0044b920 */
+int d3_int_io_LoadFloor(void)
+{
+	/* Stub: provider restored; native behavior and full C contract unrecovered. */
+	return 0;
+}
+#else
 /* ADDRESS: GOLDTL 0x00447e30 */
 /* ADDRESS: GOLDDE 0x0043f5b0 */
 int d3_int_io_LoadFloor(char* stream, unsigned int version)
@@ -258,3 +266,4 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 	}
 	return (int) obj;
 }
+#endif

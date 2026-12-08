@@ -628252,26 +628252,26 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 74.71980074719801
 
 ["GOLDTL.0x00447e30".verification]
-source_hash = "7927551727e2a8a1a39517a8331a83e8fd553d342603717682e97d0fbcc48ea8"
+source_hash = "3a68b62c3bdee21d1bd8402213331062c48c81a2ec3eeddc83bcf9b11723061d"
 reference_hash = "97e1941b3c545064de56f17520b8f7419995df41d4dcd2fd27a13f5c6949e670"
 reference_size = "1319"
-headers_hash = "200b8607980fe759d252f3414c28de08edf7e1326d03d3386cb80ce27da99cd9"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "dded481e6c029af1178b8036d95758d285d5bf68147371f21f936824a27c15b5"
+compiler_hash = "aac13ca45151dc4b0ef62a902e441fc25f52d923778c3336957f03e12f94066d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x447e30"
 context_hash = ""
 defines = "(none)"
-input_hash = "f503fdd3e3bc575a3324cbd3a895396341a7dc643e698863895e87158c1b58d6"
+input_hash = "46bd54799257ac30edf3e61b45550285fa1f4591798ff0dbcb24e1ceb4eec117"
 aligned_pairs = 300
 target_instructions = 402
 candidate_instructions = 401
 hunks = 76
 similarity = 74.71980074719801
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:45:02+00:00"
+writer = "test"
+measured_at = "2026-12-08T00:30:43+00:00"
 
 [["GOLDTL.0x00447e30".status_history]]
 old_status = "STUB"
@@ -628281,9 +628281,9 @@ updated_by = "test"
 ["GOLD.0x0044b920"]
 size = 1330
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "blocker"
-updated_at = "2026-12-02T03:26:53+00:00"
-file = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:29:21+00:00"
+file = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
 name = "d3_int_io_LoadFloor"
 symbol = "_d3_int_io_LoadFloor"
 kind = "FUNCTION"
@@ -628292,26 +628292,26 @@ similarity = 0.9876543209876543
 blocker = "body not yet reconstructed: the bound C covers 3/1330 bytes of the native function (rebrew diff); first missing: sub esp, 0x408"
 
 ["GOLD.0x0044b920".verification]
-source_hash = "d3c42486d3b0fc63f8a88ca4e5c01123e9a78e469122dbd2ef1ea5d6f07ffd43"
+source_hash = "3a68b62c3bdee21d1bd8402213331062c48c81a2ec3eeddc83bcf9b11723061d"
 reference_hash = "fcc38416bcd4766814c34387ca064e894ef28e3773368d9c1966f4cef300d3ef"
 reference_size = "1330"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "dded481e6c029af1178b8036d95758d285d5bf68147371f21f936824a27c15b5"
+compiler_hash = "3073ddba4339a6bb2b9534c2f6a868c511a3273c98dadb5e1926925327ea813f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x44b920"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a3273030dcc8c27ac64387bb9d52917c00b51ce86fd122ea1ca178459e19de4c"
+input_hash = "4e38428fccba02295aa1ee19294a7563ced828102a2f50331568e7cfe5461b4a"
 aligned_pairs = 2
 target_instructions = 403
 candidate_instructions = 2
 hunks = 2
 similarity = 0.9876543209876543
-writer = "verify"
 status = "STUB"
-measured_at = "2026-12-07T04:52:39+00:00"
+writer = "test"
+measured_at = "2026-12-08T00:31:00+00:00"
 
 [["GOLD.0x0044b920".binding_history]]
 action = "retire"
@@ -660585,38 +660585,38 @@ changed_at = "2026-10-19T22:50:52.638732+00:00"
 updated_by = "test"
 ["GOLDTL.0x00414fb0"]
 size = 416
-file = "src/Develop/DieGildeAddOn/game/d3_CreateFlightAnimation.c"
+file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 symbol = "_d3_CreateFlightAnimation"
 name = "d3_CreateFlightAnimation"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-08T00:32:20+00:00"
 status = "SIZE_MISMATCH"
 blocker = "C89 body is faithful (frames[64] FRAME 0x58 array, 12-byte FLAGS passed by value, fcn_00455350/fcn_004339e0 calls, per-frame pos/rot offset fixups, quotient, terminator, frame-pointer pragma because reference keeps an EBP frame). Byte match stops at the two alignment-prefixed memset sites (0x414fbe-0x415020): reference lowers memset to lea ecx,[edi+edi*2]/and ecx,3/sub ebx,ecx/rep stosb/stosd/stosb, while this toolchain (msvc-6.0-sp5-pp, /O2 /Gd) emits a direct rep stosd for the same C memset. Known codegen wall, docs/codegen-walls.md section 6b; same defect on unreversed sibling fcn_00412b10. Object 283B vs target 416B, 16/416 bytes matched, 1 reloc."
 blocker_delta = 133
 similarity = 71.91011235955057
 
 ["GOLDTL.0x00414fb0".verification]
-source_hash = "0039bb168e070b63adda5f8baad6178881402b8aad6fac2302dfe33ac517061a"
+source_hash = "35d569448369881fe20a6cdf9b6456633f0ca6956178e28b2bf038ac296723b0"
 reference_hash = "12999e9a35c19f92b6ada5afd1aff9a4b98edfef3006f65952519da80e6d266b"
 reference_size = "416"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "9fb8f9fa5484151ac98489a462433e1fc1655bf7a5369d2dd7adccf7bb761b8f"
+compiler_hash = "aac13ca45151dc4b0ef62a902e441fc25f52d923778c3336957f03e12f94066d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x414fb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "a688ceb916b96b86edc5f080f7db0cff1545b2774833d7a1a67b12738c544e9e"
+input_hash = "456bc4e53ec88fbe2e20f8e1d050a69f8cbddae42b711255ff041b2375c79f5d"
 aligned_pairs = 96
 target_instructions = 133
 candidate_instructions = 134
 hunks = 19
 similarity = 71.91011235955057
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:44:32+00:00"
+writer = "test"
+measured_at = "2026-12-08T00:35:25+00:00"
 
 [["GOLDTL.0x00414fb0".status_history]]
 old_status = "STUB"
@@ -774644,26 +774644,26 @@ status = "SIZE_MISMATCH"
 similarity = 44.24778761061947
 
 ["GOLD.0x00413960".verification]
-source_hash = "1b6d4d0d1667c5ba54b0b3a9bcec2014536c07cc888a3e725f450231435b9a59"
+source_hash = "35d569448369881fe20a6cdf9b6456633f0ca6956178e28b2bf038ac296723b0"
 reference_hash = "aa693d1f0e95bfadd5c0185ad66107110d25d2d08d5ace0e2c0dbc975ea4fde6"
 reference_size = "416"
 headers_hash = "9fb8f9fa5484151ac98489a462433e1fc1655bf7a5369d2dd7adccf7bb761b8f"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+compiler_hash = "3073ddba4339a6bb2b9534c2f6a868c511a3273c98dadb5e1926925327ea813f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x413960"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "fe7a9b85f7589a2104ac281d4d22784be3901fc0e303f6d2294eb55d4a461702"
+input_hash = "9cd870480ab44f31d65a837f2ec73113edf49a7105790e6f0126d0bce45f1981"
 aligned_pairs = 50
 target_instructions = 133
 candidate_instructions = 93
 hunks = 20
 similarity = 44.24778761061947
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:52:35+00:00"
+writer = "test"
+measured_at = "2026-12-08T00:35:57+00:00"
 
 [["GOLD.0x00413960".binding_history]]
 action = "retire"
@@ -969738,7 +969738,7 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T03:18:45.259405+00:00"
 updated_by = "test"
 ["GOLDDE.0x00413560"]
-file = "src/Develop/DieGildeAddOn/game/d3_CreateFlightAnimation.c"
+file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 name = "d3_CreateFlightAnimation"
 kind = "FUNCTION"
 symbol = "_d3_CreateFlightAnimation"
@@ -969746,30 +969746,30 @@ size = 416
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: C89 body is faithful (frames[64] FRAME 0x58 array, 12-byte FLAGS passed by value, fcn_00455350/fcn_004339e0 calls, per-frame pos/rot offset fixups, quotient, terminator, frame-pointer pragma because reference keeps an EBP frame). Byte match stops at the two alignment-prefixed memset sites (0x414fbe-0x415020): reference lowers memset to lea ecx,[edi+edi*2]/and ecx,3/sub ebx,ecx/rep stosb/stosd/stosb, while this toolchain (msvc-6.0-sp5-pp, /O2 /Gd) emits a direct rep stosd for the same C memset. Known codegen wall, docs/codegen-walls.md section 6b; same defect on unreversed sibling fcn_00412b10. Object 283B vs target 416B, 16/416 bytes matched, 1 reloc."
 status = "SIZE_MISMATCH"
 similarity = 71.91011235955057
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T00:32:20+00:00"
 
 ["GOLDDE.0x00413560".verification]
-source_hash = "7dfbbeb10c5771229e2e68811e1f44133eecbd0d81591d13be249b0527f0d52f"
+source_hash = "35d569448369881fe20a6cdf9b6456633f0ca6956178e28b2bf038ac296723b0"
 reference_hash = "c78d75b165b48c3595fecedd77017f97cb9b39cef601da8f4ec73196183140a8"
 reference_size = "416"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
-toolchain = "msvc-6.0-sp5-pp"
+headers_hash = "9fb8f9fa5484151ac98489a462433e1fc1655bf7a5369d2dd7adccf7bb761b8f"
+compiler_hash = "aac13ca45151dc4b0ef62a902e441fc25f52d923778c3336957f03e12f94066d"
+toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x413560"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "04c31585daaf3a702381b153c2ae79ec4a5c8f5ca319950dd61c3f3dca5d368b"
+input_hash = "e11c8e12caca07c3f98d28fde378ac35c0997c4327d91eba81ff06d0584c8dd3"
 aligned_pairs = 96
 target_instructions = 133
 candidate_instructions = 134
 hunks = 19
 similarity = 71.91011235955057
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-08T00:36:24+00:00"
 ["GOLDDE.0x0051b0d0"]
 file = "src/Develop/Units/d3/d3_DrawBuildingUpgradeLabel.c"
 name = "d3_DrawBuildingUpgradeLabel"
@@ -1068319,18 +1068319,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDE.0x0043f5b0".verification]
-source_hash = "269a7965112e748ec698e81007282b97b9bb48ab9a13403082e90c328d4683df"
+source_hash = "3a68b62c3bdee21d1bd8402213331062c48c81a2ec3eeddc83bcf9b11723061d"
 reference_hash = "090107b16b2942f7d8d489ea634f876f45b3a6aa37ea988a9abcdaab64a9782c"
 reference_size = "1319"
-headers_hash = "f2c06164e7d06000a1c093fc1eadcdbd06aba397b6ee3764bf0174390e29e4d1"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+headers_hash = "dded481e6c029af1178b8036d95758d285d5bf68147371f21f936824a27c15b5"
+compiler_hash = "aac13ca45151dc4b0ef62a902e441fc25f52d923778c3336957f03e12f94066d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x43f5b0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "f16623c7227622bb7e83ad30a287c8ffebf25f27443919aad53fa094226f5d91"
+input_hash = "72bbd0f41adba9385b9e20f3f97cbe321660bb63d275207f0c9d708e8841039f"
 aligned_pairs = 300
 target_instructions = 402
 candidate_instructions = 401
@@ -1068338,7 +1068338,7 @@ hunks = 76
 similarity = 74.71980074719801
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-03T09:01:33+00:00"
+measured_at = "2026-12-08T00:41:18+00:00"
 ["GOLDDE.0x00443140"]
 file = "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c"
 name = "d3_io_a_AllocateMaterialBuffer"
