@@ -275,9 +275,11 @@ def test_hermetic_env_is_pinned_in_entry_points() -> None:
     assert "export LC_ALL := C" in makefile
     assert "export TZ := UTC" in makefile
     assert "export PYTHONHASHSEED := 0" in makefile
+    assert "export SOURCE_DATE_EPOCH ?= 0" in makefile
     for path in ("scripts/gate.sh", ".githooks/pre-push"):
         text = (ROOT / path).read_text(encoding="utf-8")
         assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0" in text, path
+        assert 'SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"' in text, path
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert 'set(ENV{LC_ALL} "C")' in cmake
     assert 'set(ENV{TZ} "UTC")' in cmake

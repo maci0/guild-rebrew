@@ -5,6 +5,9 @@ FILE ?= tests
 export LC_ALL := C
 export TZ := UTC
 export PYTHONHASHSEED := 0
+# Same default as CMakeLists.txt; native link steps override per-target with
+# the reference PE timestamp so direct `rebrew test` compiles stay reproducible.
+export SOURCE_DATE_EPOCH ?= 0
 
 .PHONY: help setup test test-file lint fmt-check hooks check
 help: ## List targets

@@ -6,6 +6,9 @@
 
 set -uo pipefail
 export LC_ALL=C TZ=UTC PYTHONHASHSEED=0
+# Same default as CMakeLists.txt; native link steps override per-target with
+# the reference PE timestamp so direct `rebrew verify` compiles stay reproducible.
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p .scratch
 # Pinned interpreter for JSON adapters below: bare `python3` may be an
