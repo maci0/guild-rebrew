@@ -20,6 +20,7 @@ from rebrew.config import load_config
 from rebrew.coverage import progress_svg
 from rebrew.metadata.functions import load_metadata
 from rebrew.naming import external_vas, inside_annotated_vas, load_data, scope_to_target
+from rebrew.theme import TOKENS
 from rebrew.workspace.names import is_placeholder_name
 
 VARIABLE_PLACEHOLDER = re.compile(
@@ -27,9 +28,11 @@ VARIABLE_PLACEHOLDER = re.compile(
     r"|(?:in_stack|unaff|extraout|extraout_var)_.+|(?:DAT|UNK|PTR_DAT)_.+)"
 )
 
-# Relumea dark surfaces and verdict colors from the shared brand guide.
-BACKGROUND, SURFACE, TRACK = "#0b0b0c", "#131316", "#212126"
-INK, MUTED, NAMED, PLACEHOLDER, UNNAMED = "#ededef", "#c5c6cf", "#4cc38a", "#e3b65c", "#a8b8ed"
+BACKGROUND, SURFACE, TRACK = (TOKENS[key] for key in ("sunken", "surface", "pressed"))
+INK, MUTED, BORDER = (TOKENS[key] for key in ("ink", "faint", "line"))
+RADIUS = TOKENS["radius"].removesuffix("px")
+FIGURE_FONT = '<g font-family="Arial, sans-serif">'
+NAMING_COLORS = ("#0f7a42", "#a67600", "#445b99")
 # Apply by verdict: the upstream palette shares a red between two states.
 MAP_FILLS = {
     "EXACT": "#008650",
@@ -140,13 +143,40 @@ def source_name_counts() -> tuple[dict[str, Counter[str]], tuple[int, int, int]]
     )
 
 
+def figure_header(title: str, date: str, subtitle: str, description: str, height: int) -> list[str]:
+    return [
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" '
+            f'height="{height}" viewBox="0 0 715 {height}" role="img" '
+            'style="max-width:100%;height:auto" aria-labelledby="title description">'
+        ),
+        f'<title id="title">{escape(title)}</title>',
+        f'<desc id="description">{escape(description)}</desc>',
+        f'<rect width="715" height="{height}" rx="{RADIUS}" fill="{BACKGROUND}"/>',
+        FIGURE_FONT,
+        f'<text x="24" y="33" font-size="19" fill="{INK}">{escape(title)}</text>',
+        f'<text x="691" y="32" font-size="13" fill="{MUTED}" text-anchor="end">{escape(date)}</text>',
+        f'<text x="24" y="57" font-size="13" fill="{MUTED}">{escape(subtitle)}</text>',
+    ]
+
+
+def figure_card(y: int, height: int, title: str) -> list[str]:
+    return [
+        (
+            f'<rect x="24" y="{y}" width="667" height="{height}" rx="{RADIUS}" '
+            f'fill="{SURFACE}" stroke="{BORDER}"/>'
+        ),
+        f'<text x="40" y="{y + 27}" font-size="15" fill="{INK}">{escape(title)}</text>',
+    ]
+
+
 def naming_svg(
     title: str,
     date: str,
     groups: list[tuple[str, list[tuple[str, tuple[int, ...]]]]],
     categories: tuple[str, ...],
 ) -> str:
-    height = 74 + sum(46 + 48 * len(rows) for _, rows in groups)
+    height = 98 + sum(50 + 48 * len(rows) for _, rows in groups)
     description = " ".join(
         f"{group}. {label}: "
         + ", ".join(
@@ -157,16 +187,7 @@ def naming_svg(
         for group, rows in groups
         for label, values in rows
     )
-    svg = [
-        (
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
-            f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">'
-        ),
-        f'<title id="title">{escape(title)}</title>',
-        f'<desc id="description">{escape(description)}</desc>',
-        f'<rect width="715" height="{height}" rx="16" fill="{BACKGROUND}"/>',
-        '<g font-family="Archivo, system-ui, sans-serif">',
-    ]
+    svg = figure_header(title, date, "Name counts and proportions", description, height)
 
     def label(x: int, y: int, text: str, size: int, color: str, anchor: str = "start") -> None:
         svg.append(
@@ -174,37 +195,30 @@ def naming_svg(
             f'text-anchor="{anchor}">{escape(text)}</text>'
         )
 
-    label(24, 35, title, 22, INK)
-    label(691, 33, date, 12, MUTED, "end")
-    colors = (NAMED, PLACEHOLDER, UNNAMED)[: len(categories)]
+    colors = NAMING_COLORS[: len(categories)]
     columns = (363, 522, 675)[-len(categories) :]
     for x, category, color in zip(columns, categories, colors, strict=True):
-        label(x, 57, category, 14, color, "end")
-    y = 68
+        label(x, 57, category, 13, color, "end")
+    y = 80
     for group, rows in groups:
         card_height = 38 + 48 * len(rows)
-        svg.append(
-            f'<rect x="24" y="{y}" width="667" height="{card_height}" rx="10" fill="{SURFACE}"/>'
-        )
-        label(40, y + 24, group, 15, INK)
+        svg.extend(figure_card(y, card_height, group))
         for index, (text, values) in enumerate(rows):
             top = y + 34 + 48 * index
-            label(40, top + 15, text, 13, MUTED)
+            label(40, top + 15, text, 14, MUTED)
             for x, count, color in zip(columns, values, colors, strict=True):
-                label(x, top + 15, f"{count:,}", 14, color, "end")
-            svg.append(
-                f'<rect x="40" y="{top + 24}" width="635" height="8" rx="4" fill="{TRACK}"/>'
-            )
+                label(x, top + 15, f"{count:,}", 15, color, "end")
+            svg.append(f'<rect x="40" y="{top + 24}" width="635" height="10" fill="{TRACK}"/>')
             start = 40.0
             total = sum(values)
             for count, color in zip(values, colors, strict=True):
                 if count:
                     width = 635 * count / total
                     svg.append(
-                        f'<rect x="{start:.2f}" y="{top + 24}" width="{width:.2f}" height="8" fill="{color}"/>'
+                        f'<rect x="{start:.2f}" y="{top + 24}" width="{width:.2f}" height="10" fill="{color}"/>'
                     )
                     start += width
-        y += card_height + 8
+        y += card_height + 12
     return "\n".join([*svg, "</g>", "</svg>", ""])
 
 
@@ -240,38 +254,30 @@ def outstanding_svg(date: str, targets: dict[str, Any], extern_counts: tuple[int
             ),
         )
     )
-    height = 74 + sum(48 + 46 * ((len(items) + 2) // 3) for _, items in panels)
+    height = 98 + sum(50 + 46 * ((len(items) + 2) // 3) for _, items in panels)
     description = " ".join(
         f"{name}. " + ", ".join(f"{label}: {count:,}" for label, count in items) + "."
         for name, items in panels
     )
-    svg = [
-        (
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="715" height="{height}" '
-            f'viewBox="0 0 715 {height}" role="img" aria-labelledby="title description">'
-        ),
-        '<title id="title">Outstanding reconstruction work</title>',
-        f'<desc id="description">{escape(description)}</desc>',
-        f'<rect width="715" height="{height}" rx="16" fill="{BACKGROUND}"/>',
-        '<g font-family="Archivo, system-ui, sans-serif">',
-        f'<text x="24" y="35" font-size="22" fill="{INK}">Outstanding reconstruction work</text>',
-        f'<text x="691" y="33" font-size="12" fill="{MUTED}" text-anchor="end">{escape(date)}</text>',
-    ]
-    y = 54
+    svg = figure_header(
+        "Outstanding reconstruction work",
+        date,
+        "Function, data and extern counts",
+        description,
+        height,
+    )
+    y = 80
     for name, items in panels:
         card_height = 38 + 46 * ((len(items) + 2) // 3)
-        svg.append(
-            f'<rect x="24" y="{y}" width="667" height="{card_height}" rx="10" fill="{SURFACE}"/>'
-        )
-        svg.append(f'<text x="40" y="{y + 24}" font-size="15" fill="{INK}">{escape(name)}</text>')
+        svg.extend(figure_card(y, card_height, name))
         for index, (label, count) in enumerate(items):
             row, column = divmod(index, 3)
             x, top = 40 + column * 218, y + 41 + row * 46
-            svg.append(f'<text x="{x}" y="{top + 13}" font-size="16" fill="{INK}">{count:,}</text>')
+            svg.append(f'<text x="{x}" y="{top + 13}" font-size="19" fill="{INK}">{count:,}</text>')
             svg.append(
                 f'<text x="{x}" y="{top + 30}" font-size="14" fill="{MUTED}">{escape(label)}</text>'
             )
-        y += card_height + 10
+        y += card_height + 12
     return "\n".join([*svg, "</g>", "</svg>", ""])
 
 
@@ -337,9 +343,7 @@ def main() -> None:
         else:
             progress = progress_svg.render(report, date, data=mode == "data")
         # The upstream monospace footnotes run past the 715px viewport.
-        outputs[assets / filename] = re.sub(
-            r'<g font-family="[^"]+">', '<g font-family="Arial, sans-serif">', progress
-        )
+        outputs[assets / filename] = re.sub(r'<g font-family="[^"]+">', FIGURE_FONT, progress)
     for path, content in outputs.items():
         if not path.exists() or path.read_text() != content:
             path.write_text(content)

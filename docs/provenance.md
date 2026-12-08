@@ -39003,3 +39003,12 @@ Verification on `acab6ebcb`:
 - The client link was not checked: main does not link either client locally. Gold has 5 unresolved externals (`d3_AttachObjectTextureSet` and the 4 `str_*` from `evt_CallScriptFunction`). GoldTL cannot find the bare `d3d8.lib` that `rebrew-project.toml` now names.
 
 Decision owner: user ("use copilot again").
+
+## 2026-12-08 README chart styling and Python checks
+
+At the maintainer's request, rebased the switch from mypy to ty onto main,
+retaining the upstream CMake lint checks. Matched the naming and outstanding
+work charts to the progress figures using their shared theme, typography,
+panel borders and bar geometry. Refreshed figures from Rebrew status and
+rendered the three restyled SVGs for review. Addressed ShellCheck and
+CMake lint findings exposed by the combined gate.
