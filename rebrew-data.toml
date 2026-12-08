@@ -1154,8 +1154,9 @@ name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:00:27+00:00"
+size = 288
 
 ["GOLD.0x005fb800".verification]
 status = "DISPLACED"
@@ -1563,8 +1564,9 @@ section = ".data"
 storage_kind = "alias"
 link_symbol = "_srv_EntityKindNames"
 note = "Inferred existing declaration label for a class-name view. Native code guards ten ordinary 24-byte rows and uses base+240 as fallback. Its neighboring string differs between clients. Complete backing allocation extent and original source expression remain unproven. Declaration only; no additional allocation, backing owner or linked-client data verdict."
-updated_by = "rename"
-updated_at = "2026-11-28T12:34:13+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:11:24+00:00"
+size = 240
 
 ["GOLD.0x0060eac0".verification]
 status = "DISPLACED"
@@ -1864,8 +1866,9 @@ name = "d3_OctreePaletteGreen"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:58+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:00:27+00:00"
+size = 256
 
 ["GOLD.0x00631528".verification]
 status = "DISPLACED"
@@ -1879,8 +1882,9 @@ name = "d3_OctreePaletteBlue"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:02+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:00:27+00:00"
+size = 256
 
 ["GOLD.0x00631628".verification]
 status = "DISPLACED"
@@ -2652,8 +2656,9 @@ name = "gm_CannonTowers"
 kind = "GLOBAL"
 type = "Slot170_7731b8[8]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:15:12+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:00:27+00:00"
+size = 2944
 
 ["GOLD.0x006f1008".verification]
 status = "DISPLACED"
@@ -2872,8 +2877,9 @@ name = "d2_TrainingRows"
 kind = "GLOBAL"
 type = "Loot_7774a0[32]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:15:16+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:00:27+00:00"
+size = 2048
 
 ["GOLD.0x006f3880".verification]
 status = "DISPLACED"
@@ -4054,8 +4060,9 @@ type = "char[]"
 section = ".data"
 storage_kind = "alias"
 note = "Native MSX path-buffer view used by GOLD4243d0 setter and GOLD423b30 start helper. Does not alias the unrelated f8aae0 game buffer. Complete extent and allocation owner unresolved; declaration only."
-updated_by = "rename"
-updated_at = "2026-11-18T22:37:58+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:03:28+00:00"
+size = 256
 
 ["GOLD.0x014611a0".verification]
 status = "DISPLACED"
@@ -4124,8 +4131,9 @@ name = "io_InputHwnd"
 kind = "GLOBAL"
 type = "HWND"
 updated_by = "data"
-updated_at = "2026-12-07T13:46:23+00:00"
+updated_at = "2026-12-08T10:04:35+00:00"
 section = ".bss"
+size = 4
 
 ["GOLD.0x0146735c".verification]
 status = "DISPLACED"
@@ -4186,8 +4194,9 @@ name = "io_MouseEventHandle"
 kind = "GLOBAL"
 type = "HANDLE"
 updated_by = "data"
-updated_at = "2026-12-07T13:46:23+00:00"
+updated_at = "2026-12-08T10:04:35+00:00"
 section = ".bss"
+size = 4
 
 ["GOLD.0x0146840c".verification]
 status = "DISPLACED"
@@ -5160,8 +5169,9 @@ name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 288
 
 ["GOLDTL.0x0067a470".verification]
 status = "DISPLACED"
@@ -6136,8 +6146,9 @@ name = "d3_OctreePaletteGreen"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:58+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:36+00:00"
+size = 256
 
 ["GOLDTL.0x006b6108".verification]
 status = "DISPLACED"
@@ -6153,8 +6164,9 @@ name = "d3_OctreePaletteBlue"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:02+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:36+00:00"
+size = 256
 
 ["GOLDTL.0x006b6208".verification]
 status = "DISPLACED"
@@ -6783,8 +6795,9 @@ name = "gm_CannonTowers"
 kind = "GLOBAL"
 type = "Slot170_7731b8[8]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:15:12+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 2944
 
 ["GOLDTL.0x007731b8".verification]
 status = "DISPLACED"
@@ -7069,8 +7082,9 @@ name = "d2_TrainingRows"
 kind = "GLOBAL"
 type = "Loot_7774a0[32]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:15:16+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 2048
 
 ["GOLDTL.0x007774a0".verification]
 status = "DISPLACED"
@@ -7240,11 +7254,12 @@ name = "gm_GameTime"
 kind = "GLOBAL"
 type = "pos14_7f4c00"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:43:57+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:03:53+00:00"
 storage_kind = "alias"
 link_symbol = "_g_current_year"
 note = "Declaration-only packed calendar view; native delimiter operands read its first four bytes as an integer year. _g_current_year is the inferred shared C scalar-view spelling, independently resolved against native operands; not another allocation. The existing 14-byte declaration does not establish the complete backing extent or storage owner; both remain unresolved."
+size = 14
 
 ["GOLDTL.0x007f4c00".verification]
 status = "DISPLACED"
@@ -23729,8 +23744,9 @@ name = "cm_CrimeRecords"
 section = ".bss"
 file = "src/Develop/Units/vfs/ls_SaveCrimeRecords.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec2d_9a3800[512]' (15 of 18 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:32:31+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 23040
 
 ["GOLDTL.0x009a3800".verification]
 status = "DISPLACED"
@@ -23976,8 +23992,9 @@ name = "io_InputHwnd"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
 note = "Type conflict canonicalized: majority .c declaration 'HWND' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:04:22+00:00"
+size = 4
 
 ["GOLDTL.0x014ce89c".verification]
 status = "DISPLACED"
@@ -24747,8 +24764,9 @@ name = "d2_QueuedQuads"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_QueueTexturedQuad.c"
 note = "Type conflict canonicalized: majority .c declaration 'Quad[0x400]' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:21:31+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 176128
 
 ["GOLDTL.0x01552020".verification]
 status = "DISPLACED"
@@ -25102,8 +25120,9 @@ name = "gm_SelectedMissionIndex"
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c"
 note = "Type conflict canonicalized: majority .c declaration 'signed char' (15 of 18 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:12:20+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:36+00:00"
+size = 1
 
 ["GOLDTL.0x006a3440".verification]
 status = "DISPLACED"
@@ -25245,8 +25264,9 @@ name = "cm_CrimeEvidenceLinks"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/command/cm_ExLinkEvidence.c"
 note = "Type conflict canonicalized: majority .c declaration 'Pair_99f800[0x800]' (13 of 14 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:12:24+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 16384
 
 ["GOLDTL.0x0099f800".verification]
 status = "DISPLACED"
@@ -25551,8 +25571,9 @@ name = "he_EventDeals"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 note = "Type conflict canonicalized: majority .c declaration 'Deal[256]' (3 of 4 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:12:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 41984
 
 ["GOLDTL.0x007d2020".verification]
 status = "DISPLACED"
@@ -25640,8 +25661,9 @@ name = "gm_SyncGameTime"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 note = "Type conflict canonicalized: majority .c declaration 'pos14_7f4c00' (3 of 4 .c files)."
-updated_by = "rehome"
-updated_at = "2026-12-01T03:56:38+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:03:53+00:00"
+size = 14
 
 ["GOLDTL.0x007e1f70".verification]
 status = "DISPLACED"
@@ -25990,8 +26012,10 @@ name = "d2_WindowMetricsView"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_InitWindowBounds.c"
 note = "Type conflict canonicalized: majority .c declaration 's_1015f4c[]' (8 of 12 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:33:14+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T10:03:53+00:00"
+storage_kind = "alias"
+backing = "d2_Windows"
 
 ["GOLDTL.0x01015f4c".verification]
 status = "DISPLACED"
@@ -26077,8 +26101,9 @@ name = "he_ActionSlots"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c"
 note = "Type conflict canonicalized: majority .c declaration 'unit_77e980[1024]' (8 of 9 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:17:06+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 339968
 
 ["GOLDTL.0x0077e980".verification]
 status = "DISPLACED"
@@ -26094,8 +26119,9 @@ name = "he_ApEvents"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/he_InitEventSystem.c"
 note = "Type conflict canonicalized: majority .c declaration 'ApEvent[256]' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:21:59+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 20480
 
 ["GOLDTL.0x007dcae0".verification]
 status = "DISPLACED"
@@ -26572,8 +26598,10 @@ section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c"
 note = "Inferred vertical-metric view at d2_Windows +0x10. Loading-screen and chart code read this base with native stride 0x3cc; the current callers give its vertical field different descriptive names. The GoldTL map supplies the existing comparison symbol."
 updated_by = "data"
-updated_at = "2026-12-08T03:46:57+00:00"
+updated_at = "2026-12-08T10:03:53+00:00"
 link_symbol = "_d2_WindowVerticalMetricsView"
+storage_kind = "alias"
+backing = "d2_Windows"
 
 ["GOLDTL.0x01015f50".verification]
 status = "DISPLACED"
@@ -26698,8 +26726,9 @@ name = "d2_ProductionPanels"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c"
 note = "Type conflict resolved from source usage evidence: indexed g_779160[i].x0/.a struct fields."
-updated_by = "rename"
-updated_at = "2026-11-28T12:22:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T09:59:23+00:00"
+size = 1408
 
 ["GOLDTL.0x00779160".verification]
 status = "DISPLACED"
@@ -108021,9 +108050,10 @@ note = "Native txt_FindTextBank GOLDDE 0x4275d9 mov esi,0x1442080; stride 0x74 t
 ["GOLDTL.0x01052c60"]
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T03:31:13+00:00"
+updated_at = "2026-12-08T09:59:23+00:00"
 name = "tb_TimerCallbacks"
 note = "Inferred callback-table label from the native timer dispatcher at 0x42dcd0 and the address-anchored declaration in client_timer.h. No change to this row's extent or storage owner."
+size = 384
 
 ["GOLDTL.0x009b0840"]
 section = ".bss"
@@ -108042,9 +108072,10 @@ note = "Inferred image argument-slot view, address-anchored in d2_gui.h. Full ba
 ["GOLDTL.0x006b86d4"]
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T03:31:13+00:00"
+updated_at = "2026-12-08T09:59:36+00:00"
 name = "d3_SceneRenderLock"
 note = "Inferred render-lock counter. Address-anchored declaration in client_lighting.h; renderer tests and guards use the counter in native code."
+size = 4
 
 ["GOLDDE.0x00618e60"]
 name = "d2_GraveSlotObjektIds"
