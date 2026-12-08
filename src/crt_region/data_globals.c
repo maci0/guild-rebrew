@@ -7,8 +7,6 @@
  *
  *
  *
- *
- *
  * Types follow the byte-verified extern declarations of the former
  * crt_region CRT-startup and allocator TUs (removed; only this
  * historical file remains): _osver/b8/bc/c0 are unsigned -- __CRT_INIT shifts them

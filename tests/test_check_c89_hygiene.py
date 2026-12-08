@@ -106,3 +106,16 @@ def test_skips_type_bound_headers_by_default(tmp_path: Path) -> None:
     assert hdr.read_text(encoding="utf-8") == original
     assert trans.read_text(encoding="utf-8") == trans_orig
     assert _run_tool(["--check", "-j", "1", str(hdr), str(trans)], cwd=tmp_path).returncode == 0
+
+
+def test_collapses_empty_comment_continuation_runs(tmp_path: Path) -> None:
+    c_file = tmp_path / "comment.c"
+    original = "/* head\n *\n *\n *\n *\n * tail\n */\nint x;\n"
+    c_file.write_text(original, encoding="utf-8")
+
+    res = _run_tool(["--apply", "--json", "-j", "1", str(c_file)], cwd=tmp_path)
+    assert res.returncode == 0, res.stderr
+    data = json.loads(res.stdout)
+    assert data["totals"]["excessive_blank_runs"] == 1
+    assert c_file.read_text(encoding="utf-8") == "/* head\n *\n *\n * tail\n */\nint x;\n"
+    assert _run_tool(["--check", "-j", "1", str(c_file)], cwd=tmp_path).returncode == 0

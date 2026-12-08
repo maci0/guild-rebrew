@@ -9,7 +9,8 @@ Checks and fixes:
    comments -> ``/* ... */``.
 2. Em dashes (U+2014) inside comments -> ``--``.
 3. Trailing whitespace on lines and excessive consecutive blank lines
-   (>= 4 consecutive blank lines -> collapsed to 2 blank lines).
+   (>= 4 consecutive blank lines -> collapsed to 2 blank lines),
+   including runs of empty block-comment continuation lines.
 
 Files bound in ``rebrew-types.toml`` are flagged read-only (reported in
 ``--dry-run`` / ``--json`` but skipped during ``--apply`` and ``--check``
@@ -37,6 +38,11 @@ from typing import Any
 
 EM_DASH = "\u2014"
 EXCESSIVE_BLANKS_RE = re.compile(r"\n{5,}")
+# Runs of 4+ empty block-comment continuation lines (indent + "*" alone).
+EMPTY_COMMENT_RUN_RE = re.compile(
+    r"^(?P<indent>[ \t]*)\*(?:[ \t]*\r?\n(?P=indent)\*[ \t]*(?:\r?\n|$)){3,}",
+    re.MULTILINE,
+)
 
 
 @dataclass(frozen=True)
@@ -212,6 +218,18 @@ def process_source(src: str, path_str: str, type_bound: bool = False) -> tuple[s
     excessive_blank_runs = len(EXCESSIVE_BLANKS_RE.findall(stage2))
     stage3 = EXCESSIVE_BLANKS_RE.sub("\n\n\n", stage2) if excessive_blank_runs else stage2
 
+    # Empty block-comment continuation lines: runs of 4+ collapse to 2.
+    comment_runs = list(EMPTY_COMMENT_RUN_RE.finditer(stage3))
+    if comment_runs:
+        excessive_blank_runs += len(comment_runs)
+
+        def _sub_comment_run(match: re.Match[str]) -> str:
+            indent = match.group("indent")
+            nl = "\r\n" if "\r\n" in match.group(0) else "\n"
+            return f"{indent}*{nl}{indent}*{nl}"
+
+        stage3 = EMPTY_COMMENT_RUN_RE.sub(_sub_comment_run, stage3)
+
     return stage3, FileResult(
         path=path_str,
         cpp_comments=cpp_comments,
@@ -225,8 +243,7 @@ def process_source(src: str, path_str: str, type_bound: bool = False) -> tuple[s
 
 def _collect_files(paths: list[str], root: Path) -> list[Path]:
     if not paths:
-        default_dir = root / "src/Develop"
-        targets = [default_dir] if default_dir.is_dir() else [root / "src"]
+        targets = [root / "src"]
     else:
         targets = [Path(p) if Path(p).is_absolute() else (root / p) for p in paths]
 
@@ -274,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Also modify/check files bound in rebrew-types.toml.",
     )
-    parser.add_argument("paths", nargs="*", help="Files or directories (default: src/Develop).")
+    parser.add_argument("paths", nargs="*", help="Files or directories (default: src).")
     args = parser.parse_args(argv)
 
     root = Path.cwd()
