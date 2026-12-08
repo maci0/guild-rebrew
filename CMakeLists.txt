@@ -3,6 +3,13 @@ cmake_minimum_required(VERSION 3.19 FATAL_ERROR)
 # MSVC runtime library flags are selected by an abstraction
 cmake_policy(SET CMP0091 NEW)
 
+# Reproducible configure: pin locale/timezone/hash seed for every rebrew
+# invocation CMake spawns (source selection, ordering, native timestamps).
+# Link steps additionally pin SOURCE_DATE_EPOCH to the reference PE time.
+set(ENV{LC_ALL} "C")
+set(ENV{TZ} "UTC")
+set(ENV{PYTHONHASHSEED} "0")
+
 project(rebrew C)
 
 include(CheckCSourceCompiles)
@@ -23,6 +30,7 @@ endif()
 file(GLOB_RECURSE rebrew_sources CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/src/*.c"
   "${PROJECT_SOURCE_DIR}/src/*.h")
+list(SORT rebrew_sources)
 file(GLOB_RECURSE _REBREW_LIBRARY_INPUTS CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/src/*.toml"
   "${PROJECT_SOURCE_DIR}/references/*.toml"
@@ -233,7 +241,9 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_C_FLAGS_RELEASE "/D \"NDEBUG\"")
   # Debug (/Od, /incremental:yes) can never byte-match the reference; refuse
   # it at configure instead of producing a plausible wrong image.
-  if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+  # $<CONFIG:Debug> matters for multi-config generators (CMAKE_BUILD_TYPE
+  # empty): a plain Debug configure must not slip through as "Release".
+  if(CMAKE_BUILD_TYPE STREQUAL "Debug" OR "$<CONFIG>" STREQUAL "Debug")
     message(FATAL_ERROR
       "CMAKE_BUILD_TYPE=Debug (/Od) cannot byte-match the reference; "
       "configure with -DCMAKE_BUILD_TYPE=Release (see docs/build.md)")

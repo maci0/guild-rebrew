@@ -1,5 +1,6 @@
 """Build modes must not mix silently, and every test file must be collected."""
 
+import os
 import re
 import subprocess
 import sys
@@ -67,3 +68,63 @@ def test_every_test_file_is_collected() -> None:
     declared = {path.relative_to(ROOT).as_posix() for path in (ROOT / "tests").glob("test_*.py")}
     missing = sorted(declared - collected)
     assert not missing, f"test files collected nowhere: {missing}"
+
+
+def test_make_lint_propagates_cmake_lint_failure(tmp_path: Path) -> None:
+    # `A && B || echo` would print "not found" and exit 0 when B fails;
+    # the recipe must dispatch explicitly and exit nonzero instead.
+    fake = tmp_path / "pre-commit"
+    fake.write_text("#!/bin/sh\nexit 7\n", encoding="utf-8")
+    fake.chmod(0o755)
+    env = dict(os.environ)
+    env["PATH"] = f"{tmp_path}{os.pathsep}{env['PATH']}"
+    result = subprocess.run(
+        ["make", "lint"], cwd=ROOT, capture_output=True, text=True, env=env, check=False
+    )
+    assert result.returncode != 0
+    assert "skipping cmake-lint" not in result.stdout + result.stderr
+
+
+def test_hermetic_env_is_pinned_in_entry_points() -> None:
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "export LC_ALL := C" in makefile
+    assert "export TZ := UTC" in makefile
+    assert "export PYTHONHASHSEED := 0" in makefile
+    for path in ("scripts/gate.sh", ".githooks/pre-push"):
+        text = (ROOT / path).read_text(encoding="utf-8")
+        assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0" in text, path
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert 'set(ENV{LC_ALL} "C")' in cmake
+    assert 'set(ENV{TZ} "UTC")' in cmake
+    assert 'set(ENV{PYTHONHASHSEED} "0")' in cmake
+    assert "list(SORT rebrew_sources)" in cmake
+
+
+def test_every_uv_run_in_gates_is_frozen_and_nosync() -> None:
+    # `uv run` without --no-sync may silently resync .venv to a drifted
+    # manifest; every gate/hook entry point must pin --no-sync --frozen.
+    offenders: list[str] = []
+    for path in (
+        ROOT / "Makefile",
+        ROOT / "scripts/gate.sh",
+        ROOT / ".githooks/pre-push",
+        ROOT / ".pre-commit-config.yaml",
+    ):
+        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            stripped = line.strip()
+            if "uv run" in stripped and "--frozen" in stripped and "--no-sync" not in stripped:
+                if stripped.startswith("#"):
+                    continue
+                offenders.append(f"{path.name}:{line_number}: {stripped}")
+    assert not offenders
+
+
+def test_dev_extras_are_exactly_pinned() -> None:
+    # Floating `>=` in pyproject silently permits `uv lock` to drift the
+    # dev toolchain; the lockfile must be reproducible from the manifest.
+    import tomllib
+
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    dev = pyproject["project"]["optional-dependencies"]["dev"]
+    assert dev
+    assert all("==" in req for req in dev), dev

@@ -5,6 +5,7 @@
 # Exit status: 0 when all enabled checks pass, 1 otherwise.
 
 set -uo pipefail
+export LC_ALL=C TZ=UTC PYTHONHASHSEED=0
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p .scratch
 
@@ -15,7 +16,7 @@ mkdir -p .scratch
 if [ -n "${REBREW_BIN:-}" ]; then
     rebrew() { "$REBREW_BIN" "$@"; }
 elif command -v uv >/dev/null 2>&1 && [ -f pyproject.toml ]; then
-    rebrew() { uv run --frozen rebrew "$@"; }
+    rebrew() { uv run --no-sync --frozen rebrew "$@"; }
 elif [ -x .venv/bin/rebrew ]; then
     rebrew() { .venv/bin/rebrew "$@"; }
 fi
@@ -81,22 +82,22 @@ fi
 # every other check. Skipped only when uv is absent; print says so.
 echo "== python lint (ruff/black/mypy)"
 if command -v uv >/dev/null 2>&1; then
-    if ! uv run --frozen --extra dev ruff check scripts tests > .scratch/gate-ruff.log 2>&1; then
+    if ! uv run --no-sync --frozen --extra dev ruff check scripts tests > .scratch/gate-ruff.log 2>&1; then
         echo "REGRESSION: ruff failed (see .scratch/gate-ruff.log)"
         cat .scratch/gate-ruff.log
         rc=1
     fi
-    if ! uv run --frozen --extra dev black --check scripts tests > .scratch/gate-black.log 2>&1; then
+    if ! uv run --no-sync --frozen --extra dev black --check scripts tests > .scratch/gate-black.log 2>&1; then
         echo "REGRESSION: black check failed (see .scratch/gate-black.log)"
         cat .scratch/gate-black.log
         rc=1
     fi
-    if ! uv run --frozen --extra dev mypy scripts tests > .scratch/gate-mypy.log 2>&1; then
+    if ! uv run --no-sync --frozen --extra dev mypy scripts tests > .scratch/gate-mypy.log 2>&1; then
         echo "REGRESSION: mypy failed (see .scratch/gate-mypy.log)"
         cat .scratch/gate-mypy.log
         rc=1
     fi
-    if ! uv run --frozen --extra dev isort --check-only scripts tests > .scratch/gate-isort.log 2>&1; then
+    if ! uv run --no-sync --frozen --extra dev isort --check-only scripts tests > .scratch/gate-isort.log 2>&1; then
         echo "REGRESSION: isort check failed (see .scratch/gate-isort.log)"
         cat .scratch/gate-isort.log
         rc=1
@@ -105,7 +106,7 @@ if command -v uv >/dev/null 2>&1; then
         echo "REGRESSION: shell syntax check failed"
         rc=1
     fi
-    if ! uv run --frozen python scripts/check_c89_hygiene.py --check; then
+    if ! uv run --no-sync --frozen python scripts/check_c89_hygiene.py --check; then
         echo "REGRESSION: c89 hygiene check failed"
         rc=1
     fi

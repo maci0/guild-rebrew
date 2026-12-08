@@ -207,7 +207,7 @@ def naming_svg(
 
 def outstanding_svg(date: str, targets: dict[str, Any], extern_counts: tuple[int, int, int]) -> str:
     panels = []
-    for target, report in targets.items():
+    for target, report in sorted(targets.items()):
         functions, data, status = report["functions"], report["data"], report["status"]
         panels.append(
             (
@@ -280,7 +280,7 @@ def main() -> None:
         "git", "log", "-1", "--format=%cs", "--", "src", "db", "layout", "rebrew-*.toml"
     ).strip()
     groups = []
-    for name, target in targets.items():
+    for name, target in sorted(targets.items()):
         total = target["functions"]["total"]
         names = function_names(name, total)
         data = data_names[name]
@@ -297,7 +297,8 @@ def main() -> None:
         )
     source_counts, extern_counts = source_name_counts()
     variables: list[tuple[str, tuple[int, ...]]] = [
-        (scope, (counts["named"], counts["placeholder"])) for scope, counts in source_counts.items()
+        (scope, (counts["named"], counts["placeholder"]))
+        for scope, counts in sorted(source_counts.items())
     ]
 
     assets = Path("docs/assets")
