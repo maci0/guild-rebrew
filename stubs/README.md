@@ -40,7 +40,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build/consolidation-baseline-p
   -DREBREW_BUILD_SERVER=OFF \
   -DREBREW_BUILD_GOLD=ON -DREBREW_BUILD_GOLDTL=ON \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build/consolidation-baseline-pp --parallel 2
+uv run --frozen cmake --build build/consolidation-baseline-pp --parallel "$(nproc)"
 ```
 
 This writes both EXEs, their maps and objects to `build/consolidation-baseline-pp/`,

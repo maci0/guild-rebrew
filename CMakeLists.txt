@@ -223,6 +223,13 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_C_FLAGS "/W3 /D \"WIN32\" /D \"_WINDOWS\" /D \"_WIN32_WINNT=0x0400\"")
   set(CMAKE_C_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
   set(CMAKE_C_FLAGS_RELEASE "/D \"NDEBUG\"")
+  # Debug (/Od, /incremental:yes) can never byte-match the reference; refuse
+  # it at configure instead of producing a plausible wrong image.
+  if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    message(FATAL_ERROR
+      "CMAKE_BUILD_TYPE=Debug (/Od) cannot byte-match the reference; "
+      "configure with -DCMAKE_BUILD_TYPE=Release (see docs/build.md)")
+  endif()
   set(CMAKE_C_FLAGS_RELWITHDEBINFO "/Zi /D \"NDEBUG\"")
   set(CMAKE_C_FLAGS_MINSIZEREL "/O1 /D \"NDEBUG\"")
 
@@ -358,14 +365,19 @@ if(EXISTS "${CLANGFORMAT_BIN}")
     if(CLANGFORMAT_VERSION VERSION_GREATER_EQUAL "${CLANGFORMAT_VERSION_REQUIRED}")
       string(REPLACE ";" "\n" rebrew_sources_lines "${rebrew_sources}")
       file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt" "${rebrew_sources_lines}\n")
-      add_custom_target(clang-format ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
+      # EXCLUDE_FROM_ALL: in-place formatting of every source is on request
+      # (`--target clang-format`), never part of a plain build.
+      add_custom_target(clang-format EXCLUDE_FROM_ALL
+        ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
     endif()
   endif()
 endif()
 
 # The deliverable is the raw toolchain output; verification reports remaining differences.
 if(MSVC_FOR_DECOMP AND TARGET server_dll)
-  add_custom_target(final
+  # EXCLUDE_FROM_ALL: verification runs on request (`--target final`); a plain
+  # build only compiles and links.
+  add_custom_target(final EXCLUDE_FROM_ALL
     COMMAND "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"

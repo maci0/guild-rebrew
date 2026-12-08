@@ -106,7 +106,9 @@ echo "toolchain images present"
 echo "== rebrew function, data and whole-binary verification"
 # One upstream report supplies function/data verdicts and all structural checks.
 # Whole-file equality also checks the physical order of import slots and names.
-if ! rebrew verify --no-cache --functions --jobs 2 --text --raw-link --data --whole-binary \
+# Parallelism matches the build step above and rebrew-project.toml (jobs = 8);
+# --jobs 2 here would throttle every function compile to two lanes.
+if ! rebrew verify --no-cache --functions --jobs "$(nproc)" --text --raw-link --data --whole-binary \
         --built build/server.dll --json --target server.dll > .scratch/gate-verify.json; then
     echo "REGRESSION: upstream verification failed (see .scratch/gate-verify.json)"
     rc=1
