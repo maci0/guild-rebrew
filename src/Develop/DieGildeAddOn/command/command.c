@@ -2010,7 +2010,7 @@ int cm_MarkAndReturn(int cmd, char* result)
 
 /*
  * Ghidra decompilation reference:
- * /+ WARNING: Unknown calling convention -- yet parameter storage is locked * / * / * [rebrew] FUNCTION: EXACT
+ * /+ WARNING: Unknown calling convention -- yet parameter storage is locked * / * / *
  *    Origin: GAME
  *    Size: 6B
  *    CFlags:
@@ -3061,7 +3061,7 @@ LAB_1000e0e7:
 
 /*
  * Ghidra decompilation reference:
- * /+ [rebrew] FUNCTION: MATCHING
+ * /+
  *    Origin: GAME
  *    Size: 346B
  *    CFlags:
@@ -4911,7 +4911,7 @@ int cm_ExAllocThemaPredigt(char* x, char* out)
 
 /*
  * Ghidra decompilation reference:
- * /+ [rebrew] FUNCTION: EXACT
+ * /+
  *    Origin: GAME
  *    Size: 3B
  *    CFlags:
@@ -5643,7 +5643,7 @@ done:
 
 /*
  * Ghidra decompilation reference:
- * /+ [rebrew] FUNCTION: EXACT
+ * /+
  *    Origin: GAME
  *    Size: 22B
  *    CFlags:
@@ -5678,7 +5678,7 @@ int cm_ExCondWrite(void* obj, char* buf)
 
 /*
  * Ghidra decompilation reference:
- * /+ [rebrew] FUNCTION: EXACT
+ * /+
  *    Origin: GAME
  *    Size: 25B
  *    CFlags:
@@ -5859,7 +5859,7 @@ cler_query:
 
 /*
  * Ghidra decompilation reference:
- * /+ [rebrew] FUNCTION: EXACT
+ * /+
  *    Origin: GAME
  *    Size: 22B
  *    CFlags:
