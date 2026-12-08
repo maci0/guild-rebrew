@@ -38942,3 +38942,25 @@ Verification: ruff/black/mypy clean on scripts+tests; affected pytest files 102 
 
 - `.pre-commit-config.yaml`: new `gate-configs` hook (`scripts/check_gate_configs.py`) selected by every gate-read config path that no tool hook selected (`.clang-format`, `.clang-tidy`, `.cmake-format.json`, `.pre-commit-config.yaml`, `scripts/gate.sh`, `.githooks/pre-push`, `pyproject.toml`, `Makefile`, managed TOML stores/fragments). A broken linter config, Makefile, or gate script previously committed with no hook running at all. The validator parses each staged file with its reading tool (clang-format `--dump-config`, clang-tidy `--list-checks` plus named-check presence, TOML/JSON parse, `make -n lint`, `bash -n`) and fails closed on a missing tool. `no-library-code` now also selects headers and `scripts/library-match-allow.txt` (a body/binding can land in a `.h`; the allow-list is a verdict input); its comment no longer claims the hook skips itself -- measured exit 2 on missing reference binaries, i.e. fail-closed. `c89-hygiene` selects `rebrew-types.toml`, which it reads for the type-bound set. `scripts/gate.sh`: absent shellcheck now prints a `SKIPPED:` line (counted) instead of continuing silently; `bash -n` coverage unchanged. Reason: a skip or unselected path that passes a broken change is the worst gate failure. Evidence: selection probe over candidate paths (config paths selected no hook before, `gate-configs` after); `pytest -q tests` 148 passed, 1 skipped (was 136 passed, 1 failed black drift, 1 skipped); `make lint` clean. Decision owner: auto-fix lane.
 - Reversal: `scripts/check_c89_hygiene.py`, `scripts/consolidate_decls.py` -- parenthesized `except (A, B)` (added for system Python 3 in the prompt-correction entry above) unparenthesized by pinned black 26.12.0 under `target-version py315`. The parenthesized form is valid Python 3 but the pinned formatter rejects it, which failed `black --check` and masked `test_make_lint_propagates_cmake_lint_failure`. Decision owner: auto-fix lane.
+
+## 2026-12-08: client fixes from the second capped Copilot round (r10 session 2)
+
+Ported from the `copilot/r10` session 2 commits (Copilot CLI, Opus 5.5, 2,152 AI credits; reviewed by Claude):
+- `gm_AddTime` (`sim.c`): `while` loops for the day carry, the shape the SERVERDE twin uses. The GOLD copy (`TIME_4FE140`) merged into the shared body.
+  GOLD 0x004fe140, GOLDTL 0x00500bb0, GOLDDE 0x004ec320 SIZE_MISMATCH -> EXACT 145/145.
+- `d2_RunActiveHistoryMissionDialog`: clear `gm_SelectedMissionIndex` before storing the message id. GOLDTL 0x004b5b40 and GOLDDE 0x004a3dd0 NEAR -> RELOC 684/684.
+- Frame and prototype corrections without a verdict change (NEAR stays NEAR, higher match):
+  - `he_RunPredigt`: fail paths merged with `||`.
+  - `he_RunSpyKillerCheck`: 16-byte position vectors.
+  - `gm_FindAvailableResidence`: `p2[3]`.
+  - `d2_RunAlternLassenDialog`: 0x200 text buffer.
+  - `d2_GetBardPoemTextId`: callee prototype takes `unsigned short`.
+- Not ported: the GOLDDE C body for `d2_OpenPokerDialog` (STUB -> RELOC). Its `#if` split beside the English naked transcription breaks lint (E023, W031).
+
+Verification on `acab6ebcb`:
+- `rebrew test` with no-promote on every anchor in the touched files: the 5 rows above went up; no client row fell.
+- 4 SERVERDE `sim.c` anchors read RELOC standalone against stored EXACT. The server code paths are unchanged, and `cmp original/de/server.dll build-serverde/server.dll` is identical.
+- Lint: see the commit.
+- The client link was not checked: main does not link either client locally. Gold has 5 unresolved externals (`d3_AttachObjectTextureSet` and the 4 `str_*` from `evt_CallScriptFunction`). GoldTL cannot find the bare `d3d8.lib` that `rebrew-project.toml` now names.
+
+Decision owner: user ("use copilot again").

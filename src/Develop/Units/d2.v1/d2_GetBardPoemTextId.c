@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/bard_event.h"
-BARD_EVENT* gm_GetBardEventEntry(int a);
+BARD_EVENT* gm_GetBardEventEntry(unsigned short a);
 
 /* ADDRESS: GOLDTL 0x004ac2c0 */
 /* ADDRESS: GOLDDE 0x0049a600 */

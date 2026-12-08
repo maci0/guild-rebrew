@@ -91,8 +91,8 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 				d2_DialogCloseRequested = 1;
 			}
 			else if (d2_CurrentElementId == r2) {
-				m2.id = slot->entity_id.s32;
 				gm_SelectedMissionIndex = -1;
+				m2.id = slot->entity_id.s32;
 				m2.vend = 0;
 				m2.vunk = 0;
 				q = cm_RequestSysMessage(10, &m2);
@@ -102,8 +102,8 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 				d2_DialogCloseRequested = 1;
 			}
 			else if (d2_CurrentElementId == r3) {
-				m3.id = slot->entity_id.s32;
 				gm_SelectedMissionIndex = -1;
+				m3.id = slot->entity_id.s32;
 				arena_done = 1;
 				m3.vend = 1;
 				m3.vunk = 0;

@@ -127,13 +127,7 @@ void he_RunPredigt(int action)
 	case 0:
 		v1 = gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].kind;
 		if (v1 != 6 && v1 != 7) {
-			if (!v3) {
-				gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-				((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
-				((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
-				return;
-			}
-			if (!ai_SelectThemaPredigt(&gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16], v3)) {
+			if (!v3 || !ai_SelectThemaPredigt(&gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16], v3)) {
 				gm_AddTime(v2 + 0x52, 0x18, 0, 0);
 				((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
 				((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);

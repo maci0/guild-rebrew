@@ -75,15 +75,6 @@ typedef struct {
 /* SIZE 0xe */
 #pragma pack(pop)
 
-#pragma pack(push, 2)
-typedef struct TIME_4FE140 {
-	int day;
-	unsigned short hour;
-	int minute;
-	int second;
-} TIME_4FE140;
-#pragma pack(pop)
-
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -392,7 +383,7 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 	char* best;
 	char* list[0x10];
 	float p1[4];
-	float p2[4];
+	float p2[3];
 	float bestd;
 	float d;
 	int n;
@@ -1088,15 +1079,15 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
 #pragma optimize("", on)
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 #pragma optimize("a", on)
+/* ADDRESS: GOLD 0x004fe140 */
 /* ADDRESS: GOLDTL 0x00500bb0 */
 /* ADDRESS: GOLDDE 0x004ec320 */
 void gm_AddTime(Time* clock, int arg2, int arg3, int arg4)
 {
 	unsigned short* p4 = &clock->hour;
 	int minutes;
-	int days;
 
 	clock->min += (arg4 + clock->sec) / 60;
 	clock->sec = (arg4 + clock->sec) % 60;
@@ -1105,52 +1096,18 @@ void gm_AddTime(Time* clock, int arg2, int arg3, int arg4)
 	clock->min = (arg3 + clock->min) % 60;
 	minutes += arg2;
 
-	days = clock->day;
-	if (minutes >= 24) {
-		days += (unsigned int) minutes / 24;
-		minutes -= (unsigned int) minutes / 24 * 24;
-		clock->day = days;
+	while (minutes >= 24) {
+		clock->day++;
+		minutes -= 24;
 	}
-	if (minutes < 0) {
-		days -= (unsigned int) (-1 - minutes) / 24 + 1;
-		clock->day = days;
-		minutes += ((unsigned int) (-1 - minutes) / 24 + 1) * 24;
+	while (minutes < 0) {
+		clock->day--;
+		minutes += 24;
 	}
 
 	clock->hour = (unsigned short) minutes;
 }
 #pragma optimize("", on)
-#endif
-
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x004fe140 */
-void gm_AddTime(TIME_4FE140* clock, int hours, int minutes, int seconds)
-{
-	unsigned short* hour = &clock->hour;
-	int value;
-	int days;
-	unsigned int q;
-
-	clock->minute += (seconds + clock->second) / 60;
-	clock->second = (seconds + clock->second) % 60;
-	clock->hour += (unsigned short) ((minutes + clock->minute) / 60);
-	value = *hour;
-	clock->minute = (minutes + clock->minute) % 60;
-	value += hours;
-	days = clock->day;
-	if (value >= 24) {
-		days += (unsigned int) value / 24;
-		value -= (unsigned int) value / 24 * 24;
-		clock->day = days;
-	}
-	if (value < 0) {
-		q = (unsigned int) (-1 - value) / 24 + 1;
-		days -= q;
-		clock->day = days;
-		value += q * 24;
-	}
-	clock->hour = (unsigned short) value;
-}
 #endif
 
 /* Sets the simulation sync parameters for the entity query
