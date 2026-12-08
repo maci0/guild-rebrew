@@ -11,29 +11,29 @@ Review the following:
 
 1. Unattributed library code reversed as game code
 - Functions in `.text` matching linked static archives (`LIBC.lib`, `LIBCMT.lib`, `d3dx8.lib`, `mss32.lib`, `CTLFWR32.lib`) or vendored libraries (`zlib`) that are still marked as game `STUB`/`NEAR_MATCHING`/`EXACT` instead of `LIBRARY`
-- D3DX8 or SDK functions leaking past `external_ranges` (checked by `rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target Europa1400Gold_TL.exe --json` in `scripts/gate.sh`)
-- Masked library wrappers hiding behind thin thunks (verify with `rebrew library match --va 0x<VA> --resolve-callees --json`)
+- D3DX8 or SDK functions leaking past `external_ranges` (checked by `uv run --frozen rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target Europa1400Gold_TL.exe --json` in `scripts/gate.sh`)
+- Masked library wrappers hiding behind thin thunks (verify with `uv run --frozen rebrew library match --va 0x<VA> --resolve-callees --json`)
 
 2. Mistaken `LIBRARY` vs game ownership claims
-- Game functions wrongly tagged as `LIBRARY` (or vice versa) that need `rebrew source binding retire` / `rebind` while preserving native extent and historical evidence
-- `rebrew todo --category identify-library --json` items waiting for FLIRT/CRT/archive matching
+- Game functions wrongly tagged as `LIBRARY` (or vice versa) that need `uv run --frozen rebrew source binding retire` / `rebind` while preserving native extent and historical evidence
+- `uv run --frozen rebrew todo --category identify-library --json` items waiting for FLIRT/CRT/archive matching
 
 3. Provider and linking hygiene
-- `LIBRARY` origin conflated with build provider: statically linked archive members must remain linked from stock `.lib`s (never copy CRT `.c` bodies or data blobs into `src/`, and never patch a `.lib`), while vendored/built-from-source libraries (such as `zlib`) must use `rebrew library bind-source <va> <source> --symbol <native-symbol>`
-- Library header inventories out of sync with `LIBRARY` rows (`rebrew library headers <file> --dry-run`)
-- Extra or missing imports caused by an unwanted archive member dragging in data/imports (`LNK4006` / `LNK4217` / `rebrew binary imports list`)
+- `LIBRARY` origin conflated with build provider: statically linked archive members must remain linked from stock `.lib`s (never copy CRT `.c` bodies or data blobs into `src/`, and never patch a `.lib`), while vendored/built-from-source libraries (such as `zlib`) must use `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol>`
+- Library header inventories out of sync with `LIBRARY` rows (`uv run --frozen rebrew library headers <file> --dry-run`); generated `src/library_*.h` files use `//` comment lines by design: never convert them to block comments or hand-edit them, and exclude them from C89 `//`-comment findings (`scripts/check_c89_hygiene.py` skips them)
+- Extra or missing imports caused by an unwanted archive member dragging in data/imports (`LNK4006` / `LNK4217` / `uv run --frozen rebrew binary imports list`)
 
 4. Per-library compiler overrides (`rebrew-libraries.toml`)
-- Independently compiled libraries or vendored directories missing or carrying wrong `rebrew-libraries.toml` flags (`rebrew library list`, `rebrew library show`)
+- Independently compiled libraries or vendored directories missing or carrying wrong `rebrew-libraries.toml` flags (`uv run --frozen rebrew library list`, `uv run --frozen rebrew library show`)
 
 Instructions:
-- Fix order: `d3dx8.lib` / SDK leaks into game sources > misattributed CRT/Miles/zlib functions > missing `rebrew library bind-source` / `adopt` bindings > stale `rebrew library headers` comments.
+- Fix order: `d3dx8.lib` / SDK leaks into game sources > misattributed CRT/Miles/zlib functions > missing `uv run --frozen rebrew library bind-source` / `adopt` bindings > stale `uv run --frozen rebrew library headers` comments.
 - In auto-fix mode follow this verification ladder (remember signature misses are inconclusive; confirm with whole-body matching):
   1. Scan with `uv run --frozen rebrew library scan-signatures --json`, `uv run --frozen rebrew library crt-match`, and `uv run --frozen rebrew library match --lib <archive> --va 0x<VA> --json` (and `--resolve-callees` for masked wrappers).
   2. Inspect archive members with `uv run --frozen rebrew library inspect <archive> --defines <symbol>` and `uv run --frozen rebrew library presence`.
   3. Record unique stock-archive matches with `uv run --frozen rebrew library adopt`, or bind built-from-source libraries (like `zlib`) with `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol>`.
   4. When retiring an incorrect game claim on a library body, preview `uv run --frozen rebrew source binding retire --dry-run --json` and apply with `--expected-digest`.
-  5. Preview library headers with `uv run --frozen rebrew library headers <file> --dry-run`, verify `rebrew library vendor` if vendored sources are touched, and run `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
+  5. Preview library headers with `uv run --frozen rebrew library headers <file> --dry-run`, verify `uv run --frozen rebrew library vendor` if vendored sources are touched, and run `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 - Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-libraries.toml`, never patch `.lib` binaries, and never use em dashes (U+2014) or AI attribution.
 - If available, use: `uv run --frozen rebrew library scan-signatures`, `uv run --frozen rebrew library crt-match`, `uv run --frozen rebrew library match`, `uv run --frozen rebrew library inspect`, `uv run --frozen rebrew library adopt`, `uv run --frozen rebrew library bind-source`, `uv run --frozen rebrew library headers`, `uv run --frozen rebrew library review-native`, `uv run --frozen rebrew library vendor`, `uv run --frozen rebrew library show|list|set`, `uv run --frozen rebrew source binding retire|rebind`, and `uv run --frozen rebrew binary imports list`. Never install tools.
 
@@ -44,8 +44,8 @@ For each finding include:
 - Location: `MODULE.0xVA`, archive/member name, source/header path, target(s)
 - Confidence: confirmed / likely / potential
 - Consequence (duplicate CRT code, SDK body reversed as game code, extra import, wrong provider)
-- Evidence (`rebrew library match` / `scan-signatures` / `crt-match` / `inspect` output)
-- Recommendation (exact `rebrew library` / `source binding` command)
+- Evidence (`uv run --frozen rebrew library match` / `scan-signatures` / `crt-match` / `inspect` output)
+- Recommendation (exact `uv run --frozen rebrew library` / `source binding` command)
 - Estimated effort
 
 Output format:
@@ -68,5 +68,5 @@ Grouped by category, using the finding template above.
 
 Important:
 - Never patch a `.lib` file or copy CRT source/data blobs into `src/` when a stock library already provides the symbol.
-- Signature misses (`scan-signatures`) are inconclusive; always confirm with whole-body `rebrew library match` or `rebrew library crt-match` before retiring a game claim.
+- Signature misses (`scan-signatures`) are inconclusive; always confirm with whole-body `uv run --frozen rebrew library match` or `uv run --frozen rebrew library crt-match` before retiring a game claim.
 - Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-libraries.toml`.

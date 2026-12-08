@@ -9,25 +9,25 @@ First decide if this review applies. It needs `rebrew-project.toml`, `docs/namin
 
 Review the following:
 
-1. Placeholder function and file names (`fcn_*`, `rebrew lint --pedantic`)
+1. Placeholder function and file names (`fcn_*`, flagged by `uv run --frozen rebrew lint --pedantic`)
 - Functions still named `fcn_XXXXXXXX` (or files `GOLD.fcn_*.c` / `GOLDTL.fcn_*.c`) that have attested strings, script commands, diagnostic paths, or twin symbols
 - Inferred names violating `docs/naming_conventions.md` (wrong module prefix such as `cm_`/`gm_`/`d2_`/`d3_`/`evt_`, missing `fio_` infix for file I/O, or invented prefixes lacking binary evidence)
 
 2. Raw data-address casts and placeholder globals (`unk_*`, `g_*`, `ADDR_*`)
-- Raw `(T *)0xVA` casts in C bodies where a verified global exists or can be resolved (`rebrew source symbolize --dry-run`, `rebrew data resolve ADDRESS --width N --json`)
+- Raw `(T *)0xVA` casts in C bodies where a verified global exists or can be resolved (`uv run --frozen rebrew source symbolize --dry-run`, `uv run --frozen rebrew data resolve ADDRESS --width N --json`)
 - Globals still using `unk_*` or `g_*` placeholders instead of attested German/English names (`lpGebaeudePROT`, `lpObjekteINST`) or `<module>_CamelCase` / `s_*` statics
 
 3. Unrecovered or drifted struct/type layouts
-- Raw pointer arithmetic (`*(int *)((char *)p + 0x1c)`) where field offsets and widths are evidenced across callers (`rebrew types recover`, `rebrew types apply --dry-run`)
-- `rebrew-types.toml` entries whose `size`, `native_size`, or `file` drifted from their header/C definitions (`rebrew types check --compile`, `rebrew types contracts`, `rebrew types reconcile`)
+- Raw pointer arithmetic (`*(int *)((char *)p + 0x1c)`) where field offsets and widths are evidenced across callers (`uv run --frozen rebrew types recover`, `uv run --frozen rebrew types apply --dry-run`)
+- `rebrew-types.toml` entries whose `size`, `native_size`, or `file` drifted from their header/C definitions (`uv run --frozen rebrew types check --compile`, `uv run --frozen rebrew types contracts`, `uv run --frozen rebrew types reconcile`)
 - Interior views or BSS padding spans treated as duplicate standalone global owners instead of views over an existing allocation
 
 4. Unsafe or incomplete renames
-- Manual search-and-replace renames that miss `rebrew-functions.toml`, `rebrew-data.toml`, `rebrew-types.toml`, or sibling targets instead of using `rebrew source rename`
+- Manual search-and-replace renames that miss `rebrew-functions.toml`, `rebrew-data.toml`, `rebrew-types.toml`, or sibling targets instead of using `uv run --frozen rebrew source rename`
 - Renaming a shared definition without `--shared-definition` / `--all-modules` awareness or without re-verifying all affected targets
 
 Instructions:
-- Fix order: `rebrew lint` / `rebrew types check` errors > symbolizing raw `(T *)0xVA` casts backed by verified globals > renaming `fcn_*` / `unk_*` with attested or strongly evidenced names > recovering and applying struct/parameter types.
+- Fix order: `uv run --frozen rebrew lint` / `uv run --frozen rebrew types check` errors > symbolizing raw `(T *)0xVA` casts backed by verified globals > renaming `fcn_*` / `unk_*` with attested or strongly evidenced names > recovering and applying struct/parameter types.
 - In auto-fix mode use locked CLI tools for every metadata/rename change:
   1. Inspect evidence first with `uv run --frozen rebrew binary function 0x<VA> --json`, `uv run --frozen rebrew binary xrefs 0x<VA> --json`, `uv run --frozen rebrew data resolve <ADDR> --width <N> --json`, and `uv run --frozen rebrew data list --json`.
   2. Rename functions, globals (`--data`), types (`--type`), or fields (`--field`) via `uv run --frozen rebrew source rename OLD NEW --dry-run`, review scope/providers/callers, then apply (never hand-edit `rebrew-functions.toml` or `rebrew-data.toml`).
@@ -44,14 +44,14 @@ For each finding include:
 - Location: file(s), `MODULE.0xVA`, symbol or data VA
 - Confidence: confirmed / likely / potential
 - Consequence (opaque placeholder, raw pointer math, `W037`/`W038` data overlap, stale type binding)
-- Evidence (strings, xrefs, `rebrew data resolve` / `types check` output)
-- Recommendation (exact `rebrew source rename` / `types` / `data` / `symbolize` command)
+- Evidence (strings, xrefs, `uv run --frozen rebrew data resolve` / `types check` output)
+- Recommendation (exact `uv run --frozen rebrew source rename` / `types` / `data` / `symbolize` command)
 - Estimated effort
 
 Output format:
 
 ## Applicability
-- Target(s), naming conventions, and `rebrew data status` / `rebrew lint --pedantic` summary; if none, stop here.
+- Target(s), naming conventions, and `uv run --frozen rebrew data status` / `uv run --frozen rebrew lint --pedantic` summary; if none, stop here.
 
 ## Executive Summary
 - Highest-value `fcn_*` / `unk_*` eliminations, symbolizations, and type recoveries
@@ -61,12 +61,12 @@ Output format:
 Grouped by category, using the finding template above.
 
 ## Type and Global Verification
-- Results of `rebrew types check`, `rebrew data list`, and `rebrew test` across affected targets
+- Results of `uv run --frozen rebrew types check`, `uv run --frozen rebrew data list`, and `uv run --frozen rebrew test` across affected targets
 
 ## Open Questions
 - Ambiguous inferred names or uncertain struct extents needing maintainer confirmation
 
 Important:
-- Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml`; use `rebrew source rename`, `rebrew data set/move`, and `rebrew types bind`.
+- Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml`; use `uv run --frozen rebrew source rename`, `uv run --frozen rebrew data set/move`, and `uv run --frozen rebrew types bind`.
 - Naming and type edits must never break C89 compilation or regress byte verdicts on any target; revert any type/cast change that alters compiled bytes unless the target already failed to match and the change improves it.
 - Keep inferred names clearly distinct from binary-attested names per `docs/naming_conventions.md`.

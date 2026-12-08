@@ -10,7 +10,7 @@ First decide if this review applies. It needs `rebrew-project.toml`, `scripts/ga
 Review the following:
 
 1. C89 source and comment hygiene (`scripts/check_c89_hygiene.py`)
-- C++ `//` comments outside string/char literals and `/* ... */` blocks
+- C++ `//` comments outside string/char literals and `/* ... */` blocks, excluding generated `src/library_*.h` headers: their `//` body lines are required (`check_c89_hygiene.py` skips them; converting them breaks `rebrew library headers` regeneration)
 - Em dashes (U+2014) anywhere in C comments or Markdown prose (replace with `--`)
 - Trailing whitespace or excessive consecutive blank lines (`>= 4`)
 - Type-bound files in `rebrew-types.toml` modified without rebinding (avoid triggering `W031` stale-type-evidence warnings; `check_c89_hygiene.py` skips type-bound files unless `--include-type-bound` is passed)
@@ -19,18 +19,18 @@ Review the following:
 2. Rebrew lint and metadata checkpoint gates
 - Any error or warning from `uv run --frozen rebrew lint --warnings-as-errors --all-targets` (`E001`, `E013`, `E023`, `E024`, `W005`, `W016`, `W028`, `W029`, `W031`, `W033`-`W038`)
 - Stored verdict regressions, lost bindings, or unexcused target-sized `STUB`s failing `uv run --frozen rebrew metadata checkpoint --base HEAD --exceptions docs/checkpoint-exceptions.txt`
-- Redundant flags or missing `SECTION` metadata fixable with `rebrew lint --fix --dry-run`
+- Redundant flags or missing `SECTION` metadata fixable with `uv run --frozen rebrew lint --fix --dry-run`
 
 3. Whole-binary verification, toolchain alignment, and `server.dll`/`server_de.dll` parity
-- `scripts/gate.sh` checks (in order): build-tree integrity (`rebrew build check`, only when `build/` is configured), `rebrew lint --warnings-as-errors --target server.dll`, CMake build errors (`LNK*`/`error C*`), toolchain-image presence, `rebrew verify --no-cache --functions --text --raw-link --data --whole-binary --built build/server.dll --target server.dll` against the `BASELINE` passed count, Wine load + exports (`Init`, `Exit`), `d3dx8.lib` lib-match (only when `references/dxsdk8/lib/d3dx8.lib` is vendored), `rebrew toolchain detect` alignment, per-file `/REBREW_TOOLCHAIN:` pin family checks, byte-for-byte deliverable equality, and PE geometry (`rebrew binary pe`)
+- `scripts/gate.sh` checks (in order): build-tree integrity (`uv run --frozen rebrew build check`, only when `build/` is configured), `uv run --frozen rebrew lint --warnings-as-errors --target server.dll`, Python checks (`ruff`/`black --check`/`mypy`/`isort --check-only` on `scripts tests`), shell syntax (`bash -n scripts/gate.sh .githooks/pre-push`), and `check_c89_hygiene.py --check`, CMake build errors (`LNK*`/`error C*`), toolchain-image presence, `uv run --frozen rebrew verify --no-cache --functions --text --raw-link --data --whole-binary --built build/server.dll --target server.dll` against the `BASELINE` passed count, Wine load + exports (`Init`, `Exit`), `d3dx8.lib` lib-match (only when `references/dxsdk8/lib/d3dx8.lib` is vendored), `uv run --frozen rebrew toolchain detect` alignment, per-file `/REBREW_TOOLCHAIN:` pin family checks, byte-for-byte deliverable equality, and PE geometry (`uv run --frozen rebrew binary pe`)
 - Byte-for-byte equality (`cmp -s original/Server/server.dll build/server.dll`; gate-covered) and, outside `gate.sh`, German-server parity (`cmp -s original/de/server.dll build-serverde/server.dll` when `build-serverde/` is built, per `docs/build.md`)
 
 4. Python helper scripts and tests
-- Formatting, lint, type-checking, and unit tests for `scripts/*.py` and `tests/*.py` (`uv run --frozen --extra dev ruff check scripts tests`, `uv run --frozen --extra dev black --check scripts tests`, `uv run --frozen --extra dev mypy scripts tests`, `uv run --frozen --extra dev isort --check-only scripts tests`, `uv run --frozen --extra dev pytest`) -- the same scope `scripts/gate.sh` and `.pre-commit-config.yaml` enforce, plus `pytest`, which the gate does not run
+- Formatting, lint, type-checking, and unit tests for `scripts/*.py` and `tests/*.py` (`uv run --frozen --extra dev ruff check scripts tests`, `uv run --frozen --extra dev black --check scripts tests`, `uv run --frozen --extra dev mypy scripts tests`, `uv run --frozen --extra dev isort --check-only scripts tests`, `uv run --frozen --extra dev pytest -q tests`) -- the same `ruff`/`black`/`mypy`/`isort` scope and `check_c89_hygiene.py --check` that `scripts/gate.sh` enforces, plus `pytest`, which neither `gate.sh` nor `.pre-commit-config.yaml` runs
 
 Instructions:
-- Fix order: build/gate failures and `rebrew lint --warnings-as-errors` errors > `server.dll` `cmp` / `rebrew verify --no-cache --functions --text --raw-link --data --whole-binary` regressions (commands `gate.sh` actually runs; it also runs `ruff`/`mypy`/`black --check`/`isort --check-only` on `scripts tests` and `check_c89_hygiene.py --check`, but not `pytest` or `verify --compare`) > `server_de.dll` `cmp` parity > C89 hygiene violations (`//` comments, U+2014 em dashes, trailing whitespace) > Python `ruff`/`mypy`/`black`/`pytest` issues.
-- In auto-fix mode make safe, localized fixes: run `uv run --frozen python scripts/check_c89_hygiene.py --dry-run` before `--apply` (never pass `--include-type-bound` unless you also rebind `rebrew-types.toml` via `rebrew types bind`), preview `uv run --frozen rebrew lint --fix --dry-run` before applying, and fix `ruff`/`black`/`mypy` issues in `scripts/*.py` without altering behavior. Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, `rebrew-types.toml`, or `build/` generated makefiles.
+- Fix order: build/gate failures and `uv run --frozen rebrew lint --warnings-as-errors` errors > `server.dll` `cmp` / `uv run --frozen rebrew verify --no-cache --functions --text --raw-link --data --whole-binary` regressions (commands `gate.sh` actually runs; it also runs `ruff`/`mypy`/`black --check`/`isort --check-only` on `scripts tests` and `check_c89_hygiene.py --check`, but not `pytest` or `verify --compare`) > `server_de.dll` `cmp` parity > C89 hygiene violations (`//` comments, U+2014 em dashes, trailing whitespace) > Python `ruff`/`mypy`/`black`/`pytest` issues.
+- In auto-fix mode make safe, localized fixes: run `uv run --frozen python scripts/check_c89_hygiene.py --dry-run` before `--apply` (never pass `--include-type-bound` unless you also rebind `rebrew-types.toml` via `uv run --frozen rebrew types bind`), preview `uv run --frozen rebrew lint --fix --dry-run` before applying, and fix `ruff`/`black`/`mypy` issues in `scripts/*.py` without altering behavior. Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, `rebrew-types.toml`, or `build/` generated makefiles.
 - Never install tools, never weaken `scripts/gate.sh` thresholds or `docs/checkpoint-exceptions.txt` to hide a regression, and never add AI attribution or em dashes.
 - If available, use: `uv run --frozen python scripts/check_c89_hygiene.py --check`, `uv run --frozen rebrew lint --warnings-as-errors --all-targets`, `uv run --frozen rebrew metadata checkpoint --base HEAD --exceptions docs/checkpoint-exceptions.txt`, `uv run --frozen rebrew verify --no-cache --functions --text --raw-link --data --whole-binary --built build/server.dll --target server.dll --json`, `uv run --frozen rebrew toolchain detect`, `bash scripts/gate.sh`, `cmp -s original/Server/server.dll build/server.dll`, `cmp -s original/de/server.dll build-serverde/server.dll` (outside `gate.sh`, when built), `uv run --frozen --extra dev pytest`, `uv run --frozen --extra dev ruff check`, `uv run --frozen --extra dev mypy`, and `uv run --frozen --extra dev black --check`. Never install tools.
 
@@ -51,19 +51,19 @@ Output format:
 - Checks, targets, and scripts available and executed; if none, stop here.
 
 ## Executive Summary
-- Gate status (`scripts/gate.sh`, `rebrew lint --warnings-as-errors --all-targets`, `rebrew verify --no-cache --functions --text --raw-link --data --whole-binary`, `cmp`, Python suite)
+- Gate status (`scripts/gate.sh`, `uv run --frozen rebrew lint --warnings-as-errors --all-targets`, `uv run --frozen rebrew verify --no-cache --functions --text --raw-link --data --whole-binary`, `cmp`, Python suite)
 - Top 3 blockers or hygiene cleanups
 
 ## Detailed Findings
 Grouped by category, using the finding template above.
 
 ## Verification Ledger
-- Exact pass/fail status of `check_c89_hygiene.py`, `rebrew lint`, `rebrew metadata checkpoint`, `rebrew verify --no-cache --functions --text --raw-link --data --whole-binary`, `scripts/gate.sh`, `cmp`, and `pytest`/`ruff`/`mypy`/`black` (`gate.sh` itself runs neither `verify --compare` nor `pytest`; it does run `ruff`/`mypy`/`black`/`isort` and the hygiene check, so attribute those results to `gate.sh`, not to a separate run)
+- Exact pass/fail status of `check_c89_hygiene.py`, `uv run --frozen rebrew lint`, `uv run --frozen rebrew metadata checkpoint`, `uv run --frozen rebrew verify --no-cache --functions --text --raw-link --data --whole-binary`, `scripts/gate.sh`, `cmp`, and `pytest`/`ruff`/`mypy`/`black` (`gate.sh` itself runs neither `verify --compare` nor `pytest`; it does run `ruff`/`mypy`/`black`/`isort` and the hygiene check, so attribute those results to `gate.sh`, not to a separate run)
 
 ## Open Questions
 - Environment prerequisites (missing Docker image, unbuilt `build-serverde/`) or policy decisions needing maintainer input
 
 Important:
 - Never touch `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml` by hand, and never edit `build/*.make` directly.
-- Do not modify `type-bound` C/header files without rebinding `rebrew-types.toml` via `rebrew types bind`.
+- Do not modify `type-bound` C/header files without rebinding `rebrew-types.toml` via `uv run --frozen rebrew types bind`.
 - Never lower `BASELINE`, add unverified `docs/checkpoint-exceptions.txt` entries, or bypass `scripts/gate.sh` checks.

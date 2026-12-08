@@ -10,24 +10,24 @@ First decide if this review applies. It needs `rebrew-project.toml`, `cmake/clie
 Review the following:
 
 1. Fragmented TUs and standalone single-function files
-- Single-function `.c` files that belong together in one evidenced original TU (check `rebrew source units --json`, native assertion/path strings, adjacent VA order, and shared file-static `s_*` state)
-- Split files whose `.data`/`.rdata` literals or static layout break the MSVC6 one-TU shape (`rebrew build check-tu-data`)
+- Single-function `.c` files that belong together in one evidenced original TU (check `uv run --frozen rebrew source units --json`, native assertion/path strings, adjacent VA order, and shared file-static `s_*` state)
+- Split files whose `.data`/`.rdata` literals or static layout break the MSVC6 one-TU shape (`uv run --frozen rebrew build check-tu-data`)
 
 2. Unmerged edition twins (`GOLD.*` / `GOLDTL.*` / `SERVER` / `SERVERDE`)
 - Divergent twin files (`GOLD.fcn_*.c`, `GOLDTL.*.c`) implementing the same function across editions instead of sharing one file via stacked `/* ADDRESS: MODULE 0xVA */` anchors and `#if defined(REBREW_*)` guards
-- Duplicate definitions or stale claims after merging twins (retire superseded claims via `rebrew source binding retire` / `rebind`, never by deleting native evidence)
+- Duplicate definitions or stale claims after merging twins (retire superseded claims via `uv run --frozen rebrew source binding retire` / `rebind`, never by deleting native evidence)
 
 3. Metadata rehoming and type-binding updates after file moves
-- File renames or merges (`git mv` / `rebrew source merge`) missing `rebrew source rehome --from OLD --to NEW` so function/data rows still point to deleted paths
-- Type entries in `rebrew-types.toml` still referencing an old `.c` path instead of being rebound with `rebrew types bind`
+- File renames or merges (`uv run --frozen rebrew source merge` plus a plain working-tree move of the `.c` file; never `git mv`, git is read-only in this runner) missing `uv run --frozen rebrew source rehome --from OLD --to NEW` so function/data rows still point to deleted paths
+- Type entries in `rebrew-types.toml` still referencing an old `.c` path instead of being rebound with `uv run --frozen rebrew types bind`
 
 4. Link-order and `.text` placement stability
-- Renamed or merged TUs shifting object contribution order in `Europa1400Gold.exe` or `Europa1400Gold_TL.exe` (`cmake/clients.cmake` `rebrew_gold_source_before`, `rebrew build order-sources`, `rebrew build link-order`)
-- `.text` placement or `.data` layout drift detected by `rebrew build check-text-placement`, `rebrew build check-data-placement`, or `rebrew source organize check`
+- Renamed or merged TUs shifting object contribution order in `Europa1400Gold.exe` or `Europa1400Gold_TL.exe` (`cmake/clients.cmake` `rebrew_gold_source_before`, `uv run --frozen rebrew build order-sources`, `uv run --frozen rebrew build link-order`)
+- `.text` placement or `.data` layout drift detected by `uv run --frozen rebrew build check-text-placement`, `uv run --frozen rebrew build check-data-placement`, or `uv run --frozen rebrew source organize check`
 - New `LNK2001`, `LNK2019`, or `LNK2005` linker errors introduced across any of the 5 targets (`server.dll`, `server_de.dll`, `Europa1400Gold_TL.exe`, `Europa1400Gold.exe`, `GildeGold_TL.exe` - shared `src/` means a move can break a target that never named the file)
 
 Instructions:
-- Fix order: broken metadata/rehome paths (`rebrew lint` errors) > merging evidenced edition twins > merging fragmented TU files with shared statics/string evidence > updating `cmake/clients.cmake` link-order anchors.
+- Fix order: broken metadata/rehome paths (`uv run --frozen rebrew lint` errors) > merging evidenced edition twins > merging fragmented TU files with shared statics/string evidence > updating `cmake/clients.cmake` link-order anchors.
 - In auto-fix mode follow this exact sequence for each merge/rehome:
   1. Preview with `uv run --frozen rebrew source organize review`, `uv run --frozen rebrew source units --json`, and `uv run --frozen rebrew build cmake-sources --target <tgt>`.
   2. Merge C89 code (`/* ... */` comments, block-top declarations, no em dashes U+2014, no AI attribution) and stack `/* ADDRESS: MODULE 0xVA */` anchors directly above shared definitions.
@@ -43,7 +43,7 @@ For each finding include:
 - Location: file(s), `MODULE.0xVA`, CMake target(s)
 - Confidence: confirmed / likely / potential
 - Consequence (fragmented TU, twin drift, `.text` shift, stale metadata path)
-- Evidence (`rebrew source units`, VA adjacency, `check-text-placement` output)
+- Evidence (`uv run --frozen rebrew source units`, VA adjacency, `check-text-placement` output)
 - Recommendation (concrete merge/rehome/anchor steps)
 - Estimated effort
 
@@ -60,12 +60,12 @@ Output format:
 Grouped by category, using the finding template above.
 
 ## Link Placement Verification
-- Results of `rebrew build check-text-placement`, `rebrew source organize check`, and multi-target relinks
+- Results of `uv run --frozen rebrew build check-text-placement`, `uv run --frozen rebrew source organize check`, and multi-target relinks
 
 ## Open Questions
 - Uncertain TU boundaries or edition divergences needing maintainer confirmation
 
 Important:
-- Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml`; use `rebrew source rehome`, `rebrew source binding`, and `rebrew types bind`.
+- Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-types.toml`; use `uv run --frozen rebrew source rehome`, `uv run --frozen rebrew source binding`, and `uv run --frozen rebrew types bind`.
 - Preserve raw-link byte agreement and zero new linker errors across every edition that compiles moved/merged files.
 - Never rename or merge files without checking `cmake/clients.cmake` object order anchors for Gold and GoldTL.
