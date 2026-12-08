@@ -16,26 +16,27 @@ Review the following:
 
 2. Mistaken `LIBRARY` vs game ownership claims
 - Game functions wrongly tagged as `LIBRARY` (or vice versa) that need `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json` (then apply with `--expected-digest DIGEST`) / `uv run --frozen rebrew source binding rebind 0x<VA> <source> --reason TEXT --dry-run --json` while preserving native extent and historical evidence
-- `uv run --frozen rebrew todo --category identify-library --json` items waiting for FLIRT/CRT/archive matching
+- `uv run --frozen rebrew todo --category identify-library --json` items waiting for FLIRT/archive matching (`crt-match` is unavailable here: no `crt_sources` in `rebrew-project.toml`)
 
 3. Provider and linking hygiene
 - `LIBRARY` origin conflated with build provider: statically linked archive members must remain linked from stock `.lib`s (never copy CRT `.c` bodies or data blobs into `src/`, and never patch a `.lib`), while vendored/built-from-source libraries (such as `zlib`) must use `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol>`
 - Library header inventories out of sync with `LIBRARY` rows (`uv run --frozen rebrew library headers <file> --dry-run`); generated `src/library_*.h` files use `//` comment lines by design: never convert them to block comments or hand-edit them, and exclude them from C89 `//`-comment findings (`scripts/check_c89_hygiene.py` skips them)
 - Extra or missing imports caused by an unwanted archive member dragging in data/imports (`LNK4006` / `LNK4217` / `uv run --frozen rebrew binary imports list`)
 
-4. Per-library compiler overrides (`rebrew-libraries.toml`)
-- Independently compiled libraries or vendored directories missing or carrying wrong `rebrew-libraries.toml` flags (`uv run --frozen rebrew library list`, `uv run --frozen rebrew library show <directory>`)
+4. Per-library compiler overrides (`references/rebrew-libraries.toml`)
+- Independently compiled libraries or vendored directories missing or carrying wrong flags in the nearest `rebrew-libraries.toml` (`uv run --frozen rebrew library list`, `uv run --frozen rebrew library show <directory>`; the tree's only store is `references/rebrew-libraries.toml`, resolved by walking up from the library directory)
 
 Instructions:
+- In auto-fix mode work one VA at a time: collect scan/match evidence first, then apply at most one binding or header change for that VA; re-run the evidence command before touching the next VA. If evidence stays inconclusive, record it and stop for that VA. Never retire a game claim on a signature miss alone.
 - Fix order: `d3dx8.lib` / SDK leaks into game sources > misattributed CRT/Miles/zlib functions > missing `uv run --frozen rebrew library bind-source` / `adopt` bindings > stale `uv run --frozen rebrew library headers` comments.
 - In auto-fix mode follow this verification ladder (remember signature misses are inconclusive; confirm with whole-body matching):
-  1. Scan with `uv run --frozen rebrew library scan-signatures --json`, `uv run --frozen rebrew library crt-match`, and `uv run --frozen rebrew library match --lib <archive> --va 0x<VA> --json` (and `--resolve-callees` for masked wrappers).
+  1. Scan with `uv run --frozen rebrew library scan-signatures <sig-dir> --json`, `uv run --frozen rebrew library crt-match 0x<VA> --json` (or `--all` for every `LIBRARY` row in the target; needs `crt_sources` in `rebrew-project.toml`, which this tree does not configure, so treat its config error as inconclusive, not as a miss), and `uv run --frozen rebrew library match --lib <archive> --va 0x<VA> --json` (and `--resolve-callees` for masked wrappers).
   2. Inspect archive members with `uv run --frozen rebrew library inspect <archive> --defines <symbol>` and `uv run --frozen rebrew library presence --object <coff-object> --json` (`--object` is required).
   3. Record unique stock-archive matches with `uv run --frozen rebrew library adopt 0x<VA> --reason TEXT --dry-run --json`, then apply with `--expected-digest DIGEST` (add `--symbol <native-symbol>` only when bytes match more than one archive alias), or bind built-from-source libraries (like `zlib`) with `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol> --dry-run --json`, then apply with `--expected-digest DIGEST`.
   4. When retiring an incorrect game claim on a library body, preview `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json` and apply with `--expected-digest DIGEST` (both `--reason` and the VA are required).
   5. Preview library headers with `uv run --frozen rebrew library headers <file> --dry-run`, verify `uv run --frozen rebrew library vendor <manifests...>` if vendored sources are touched, and run `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
-- Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-libraries.toml`, never patch `.lib` binaries, and never use em dashes (U+2014) or AI attribution.
-- If available, use: `uv run --frozen rebrew library scan-signatures`, `uv run --frozen rebrew library crt-match`, `uv run --frozen rebrew library match --lib <archive>`, `uv run --frozen rebrew library inspect <archive> --defines <symbol>`, `uv run --frozen rebrew library adopt 0x<VA> --reason TEXT --dry-run --json`, `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol> --dry-run --json`, `uv run --frozen rebrew library headers <file> --dry-run`, `uv run --frozen rebrew library review-native <va> <obj> --symbol <native-symbol> --reason <evidence>`, `uv run --frozen rebrew library vendor <manifests...>`, `uv run --frozen rebrew library show|list|set`, `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json`, `uv run --frozen rebrew source binding rebind 0x<VA> <source> --reason TEXT --dry-run --json`, and `uv run --frozen rebrew binary imports list`. Never install tools.
+- Never hand-edit `rebrew-functions.toml`, `rebrew-data.toml`, or `references/rebrew-libraries.toml`, never patch `.lib` binaries, and never use em dashes (U+2014) or AI attribution.
+- If available, use: `uv run --frozen rebrew library scan-signatures <sig-dir> --json`, `uv run --frozen rebrew library crt-match 0x<VA> --json`, `uv run --frozen rebrew library match --lib <archive>`, `uv run --frozen rebrew library inspect <archive> --defines <symbol>`, `uv run --frozen rebrew library adopt 0x<VA> --reason TEXT --dry-run --json`, `uv run --frozen rebrew library bind-source <va> <source> --symbol <native-symbol> --dry-run --json`, `uv run --frozen rebrew library headers <file> --dry-run`, `uv run --frozen rebrew library review-native <va> <obj> --symbol <native-symbol> --reason <evidence>`, `uv run --frozen rebrew library vendor <manifests...>`, `uv run --frozen rebrew library show|list|set`, `uv run --frozen rebrew source binding retire 0x<VA> --reason TEXT --dry-run --json`, `uv run --frozen rebrew source binding rebind 0x<VA> <source> --reason TEXT --dry-run --json`, and `uv run --frozen rebrew binary imports list`. Never install tools.
 
 For each finding include:
 - Title
@@ -68,5 +69,5 @@ Grouped by category, using the finding template above.
 
 Important:
 - Never patch a `.lib` file or copy CRT source/data blobs into `src/` when a stock library already provides the symbol.
-- Signature misses (`scan-signatures`) are inconclusive; always confirm with whole-body `uv run --frozen rebrew library match` or `uv run --frozen rebrew library crt-match` before retiring a game claim.
-- Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `rebrew-libraries.toml`.
+- Signature misses (`scan-signatures`) are inconclusive; always confirm with whole-body `uv run --frozen rebrew library match --lib <archive> --va 0x<VA>` or `uv run --frozen rebrew library crt-match 0x<VA>` before retiring a game claim. `crt-match` needs `crt_sources` in `rebrew-project.toml` (absent here): its config error is inconclusive, not a miss.
+- Never manually edit `rebrew-functions.toml`, `rebrew-data.toml`, or `references/rebrew-libraries.toml`.
