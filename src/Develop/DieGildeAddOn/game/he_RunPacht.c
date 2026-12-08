@@ -37,6 +37,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00554b90 */
+/* ADDRESS: GOLD 0x0054cb30 */
 /* ADDRESS: GOLDDE 0x0053af40 */
 void he_RunPacht(char* e)
 {

@@ -4,7 +4,7 @@ void he_InitEvent09e(void);
 void he_UpdateEvent09e(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_InitEvent0a3(void);
-void he_UpdateEvent0a3(void);
+void he_UpdateEvent0a3(char* a);
 void he_InitEvent0a4(void);
 void he_UpdateEvent0a4(void);
 

@@ -14,6 +14,7 @@ void he_FreeAction(char* a);
 
 
 /* ADDRESS: GOLDDE 0x00563810 */
+/* ADDRESS: GOLD 0x005754a0 */
 void he_UpdateEvent0a3(char* a)
 {
 	ENTITY_SLOT* e;

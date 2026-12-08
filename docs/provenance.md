@@ -39256,3 +39256,10 @@ clients relinked without unresolved or duplicate symbols.
 - Result: Gold SIZE_MISMATCH 254/689. The diff shows a branch body in Gold shorter than the GoldTL one (jp rel8 in Gold vs rel32 in the candidate), so the Gold source diverges there; not yet reconstructed.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold he_RunPacht, gm_SimulateWirtshaus, he_UpdateEvent0a3
+
+- Change: aligned the address-only prototypes in he_RegisterEventHandlers.c (he_RunPacht, gm_SimulateWirtshaus) and he_RegisterZigeunerHandlers.c (he_UpdateEvent0a3) to the definitions, then bound GOLD 0x0054cb30 he_RunPacht (TL 0x00554b90, SIZE_MISMATCH 409/833), 0x0054d4b0 gm_SimulateWirtshaus (TL 0x00555510, NEAR_MATCHING 1300/1317) and 0x005754a0 he_UpdateEvent0a3 (TL 0x0057d9e0, RELOC 311/311). Recorded Gold assembly evidence for the gm_SimulateWirtshaus fill block.
+- Evidence: link-order neighbor map (.scratch/nb4.csv, equal gap counts and sizes). Both registration files only pass the addresses to he_RegisterHandler; .scratch/cmp_caller.sh reported SAME on GoldTL, GoldDE and Gold. Native rep stos sequence at Gold 0x0054d4ed..0x0054d505. he_UpdateEvent09e stays unbound: its parameter type is a file-local typedef.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0 after document-assembly.

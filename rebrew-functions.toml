@@ -765299,25 +765299,36 @@ changed_at = "2026-11-24T14:11:31.250088+00:00"
 updated_by = "test"
 ["GOLD.0x005754a0"]
 size = 311
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:48+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:04:32+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a3.c"
+name = "he_UpdateEvent0a3"
+symbol = "_he_UpdateEvent0a3"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 98.058252
 
 ["GOLD.0x005754a0".verification]
-source_hash = "5be4d4b482ad84c45c982370ece22ab5d5e7ee54c4c3b27a34a074b8d5db9994"
-reference_hash = "9b7a609096f0654a41e7e58dba5d23e24b23446a742dfc3e55dd28645ffcfe33"
-reference_size = "320"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "adcb812b6ea0195c0c798366da8673fb6c1b50bb3d8dd4ad3a8e374b507f01d8"
+reference_hash = "f51cb64323a51783537ee7ab1ec884d014b6ec1f4165b0cdd0de59d4365f8a0e"
+reference_size = "311"
+headers_hash = "c2ce954c16e769f5fabb43494eb1398e0848fc95d50c11b1f106d448a2b0bac7"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5754a0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "167dab58978368d263484926281db6403bb685a89630f1fcf9ae25413b247cbc"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:59+00:00"
+defines = "REBREW_GOLD"
+input_hash = "584a04a57d17a551392db2e22a20142727caa665853a21b8bcb3875ff835b90c"
+aligned_pairs = 101
+target_instructions = 103
+candidate_instructions = 103
+hunks = 2
+similarity = 98.058252
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-08T22:04:32+00:00"
 
 [["GOLD.0x005754a0".binding_history]]
 action = "retire"
@@ -765352,6 +765363,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:59+00:00"
 
 ["GOLD.0x005754a0".binding_history.replacement]
+
+[["GOLD.0x005754a0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005754a0 pairs with GOLDTL 0x0057d9e0 he_UpdateEvent0a3: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T22:04:24.641265+00:00"
+counterpart_va = 0
+
+["GOLD.0x005754a0".binding_history.previous]
+size = 311
+
+["GOLD.0x005754a0".binding_history.previous.verification]
+source_hash = "5be4d4b482ad84c45c982370ece22ab5d5e7ee54c4c3b27a34a074b8d5db9994"
+reference_hash = "9b7a609096f0654a41e7e58dba5d23e24b23446a742dfc3e55dd28645ffcfe33"
+reference_size = "320"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5754a0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "167dab58978368d263484926281db6403bb685a89630f1fcf9ae25413b247cbc"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:59+00:00"
+
+["GOLD.0x005754a0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a3.c"
+name = "he_UpdateEvent0a3"
+symbol = "_he_UpdateEvent0a3"
+kind = "FUNCTION"
 ["GOLD.0x005e94c7"]
 size = 320
 updated_by = "rehome"
@@ -825952,7 +825995,11 @@ measured_at = "2026-10-22T08:35:54+00:00"
 ["GOLD.0x0054cb30"]
 size = 826
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:48+00:00"
+updated_at = "2026-12-08T22:03:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunPacht.c"
+name = "he_RunPacht"
+symbol = "_he_RunPacht"
+kind = "FUNCTION"
 
 ["GOLD.0x0054cb30".verification]
 source_hash = "bb8117d3a23235eb57841dd21e120e6d1069721ad03f561875c3ddfbd1d0435b"
@@ -826004,6 +826051,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x0054cb30".binding_history.replacement]
+
+[["GOLD.0x0054cb30".binding_history]]
+action = "rebind"
+reason = "GOLD 0x0054cb30 pairs with GOLDTL 0x00554b90 he_RunPacht: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T22:03:35.196139+00:00"
+counterpart_va = 0
+
+["GOLD.0x0054cb30".binding_history.previous]
+size = 826
+
+["GOLD.0x0054cb30".binding_history.previous.verification]
+source_hash = "bb8117d3a23235eb57841dd21e120e6d1069721ad03f561875c3ddfbd1d0435b"
+reference_hash = "90f7b5cc70a31a08cc5e750123a4ce65a06cf9ee9869327f7f19893a4a9f5fad"
+reference_size = "832"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x54cb30"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "cc96ddad646de6ec25d1bbaa184069c9f5c9003320d6c2e6b9c5206cd068e8fa"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x0054cb30".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_RunPacht.c"
+name = "he_RunPacht"
+symbol = "_he_RunPacht"
+kind = "FUNCTION"
 ["GOLD.0x00520bb0"]
 size = 824
 updated_by = "test"
@@ -848207,25 +848286,36 @@ symbol = "_d3_StepProjectileHeun"
 kind = "FUNCTION"
 ["GOLD.0x0054d4b0"]
 size = 1317
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:48+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:03:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c"
+name = "gm_SimulateWirtshaus"
+symbol = "_gm_SimulateWirtshaus"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 94.58128
 
 ["GOLD.0x0054d4b0".verification]
-source_hash = "b5b2ab99ad118295bccbed3ba9ac8eccbfac5d035dc163428b0411cf2915440a"
-reference_hash = "f44b784bf92fa4ef2974e0fdfa0fa87ae5a0061889090acfb1dc3fe1175acd97"
-reference_size = "1328"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "6882c3d8de9fa85257a3fe196fe50cf0685a2d863514b9fe59347e36002dc002"
+reference_hash = "91c3cb70cf3fd5a2c5a941554c210f2f5a1d498333e82eee7488dfbbe7307023"
+reference_size = "1317"
+headers_hash = "1464d359ead781af7ac17189f8f284df598f83a520bf69101d5c5abd95da88ca"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x54d4b0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "42be677baf430bae8a73e6d8d0cf96eca557853743e8fec87b69615b96a95b95"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:58+00:00"
+defines = "REBREW_GOLD"
+input_hash = "763953c1dc238ab194e830be3633cc454be126506fb8308ad980c0f1d60da18a"
+aligned_pairs = 384
+target_instructions = 406
+candidate_instructions = 406
+hunks = 17
+similarity = 94.58128
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T22:03:54+00:00"
 
 [["GOLD.0x0054d4b0".binding_history]]
 action = "retire"
@@ -848260,6 +848350,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x0054d4b0".binding_history.replacement]
+
+[["GOLD.0x0054d4b0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x0054d4b0 pairs with GOLDTL 0x00555510 gm_SimulateWirtshaus: link-order slot between anchors bound in both clients, equal gap count and sizes"
+changed_at = "2026-12-08T22:03:46.573541+00:00"
+counterpart_va = 0
+
+["GOLD.0x0054d4b0".binding_history.previous]
+size = 1317
+
+["GOLD.0x0054d4b0".binding_history.previous.verification]
+source_hash = "b5b2ab99ad118295bccbed3ba9ac8eccbfac5d035dc163428b0411cf2915440a"
+reference_hash = "f44b784bf92fa4ef2974e0fdfa0fa87ae5a0061889090acfb1dc3fe1175acd97"
+reference_size = "1328"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x54d4b0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "42be677baf430bae8a73e6d8d0cf96eca557853743e8fec87b69615b96a95b95"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x0054d4b0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c"
+name = "gm_SimulateWirtshaus"
+symbol = "_gm_SimulateWirtshaus"
+kind = "FUNCTION"
 ["GOLD.0x00497f90"]
 size = 1328
 updated_by = "verify"
@@ -877767,6 +877889,10 @@ evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd af
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c".hst_HandleRndHandelsherr.GOLD]
 source_hash = "4cd95b01933199d8dc080979ce4a7035c9a19c2b348889468cc06ecb467f5d0c"
 evidence = "native Gold 0x004afa89..0x004afaa1 holds the lea ecx,[edi+edi*2] / rep stosb / rep stosd / rep stosb fill sequence that MSVC6 C codegen does not emit for a memset; same block as the GOLDTL twin"
+
+[source.definitions."src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c".gm_SimulateWirtshaus.GOLD]
+source_hash = "99764a9c8edefb8abfdab72b56f8c47e6d482773d529c33e4d6f43faae557bb7"
+evidence = "native Gold 0x0054d4ed..0x0054d505 holds the lea ecx,[edi+edi*2] / rep stosb / rep stosd / rep stosb fill sequence that MSVC6 C codegen does not emit for a memset; same block as the GOLDTL twin"
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
 

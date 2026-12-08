@@ -898,6 +898,7 @@ const float flt_0_33 = 0;
 const float flt_0_44 = 0;
 const float flt_0_5 = 0;
 const int flt_0_6 = 0;
+float flt_0_65 = 0;
 const float flt_0_66 = 0;
 const float flt_0_7 = 0;
 const float flt_0_75 = 0;
@@ -2751,6 +2752,7 @@ char str_Run_script_s[15] = {0};
 char str_Runde_i_T_N[1] = {0};
 int str_SCENARIO = 0;
 char str_SEANCE_FORMEL_PART_i_0_i[1] = {0};
+char str_SIM_WIRTSHAUS[1] = {0};
 char str_SPIONAGE[1] = {0};
 char str_STADTAUSWAHL_s_INFO_0[24] = {0};
 char str_Schuss[7] = {0};
@@ -5416,10 +5418,6 @@ int __cdecl gm_SessionInitNoop(void)
 	return 0;
 }
 
-void __cdecl gm_SimulateWirtshaus(void)
-{
-}
-
 int __cdecl gm_SumContainerCredits(int a)
 {
 	return 0;
@@ -5682,10 +5680,6 @@ void __cdecl he_RunOfficeAudit(void)
 {
 }
 
-void __cdecl he_RunPacht(void)
-{
-}
-
 void __cdecl he_RunPeriodicApDrain(void)
 {
 }
@@ -5860,10 +5854,6 @@ void __cdecl he_StepActionTimer(void)
 }
 
 void __cdecl he_UpdateEvent09e(void)
-{
-}
-
-void __cdecl he_UpdateEvent0a3(void)
 {
 }
 
