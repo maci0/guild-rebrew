@@ -100,6 +100,14 @@ if(REBREW_BUILD_GOLD)
   # nt_packet_stats merged GOLD 0x4247e0..0x424810; keep it before FormatPacketStats.
   rebrew_gold_source_before(src/Develop/Units/net/nt_packet_stats.c
     src/Develop/Units/net/nt_FormatPacketStats.c)
+  # d3_model_lifecycle merged GOLD 0x44c5d0, 0x44cbb0, 0x44cd40; keep it at
+  # the former d3_FindModelByName slot.
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_model_lifecycle.c
+    src/Develop/Units/d3/d3_FindNearestConquerNode.c)
+  # d3_sine_table merged GOLD 0x453910 and 0x453980; keep it at the former
+  # d3_ResetGeometryScratchState slot.
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_sine_table.c
+    src/Develop/Units/d3/d3_ResetObjectAnimationContext.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

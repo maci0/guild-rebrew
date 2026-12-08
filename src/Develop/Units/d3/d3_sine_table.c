@@ -1,0 +1,39 @@
+#include "Develop/Units/d3/d3_object.h"
+
+extern int g_5fcc70;
+extern int g_5fcc6c;
+extern int g_633b0c;
+extern int g_633b08;
+extern int g_633b10;
+extern float g_fb993c[];
+extern double acos(double);
+
+/* ADDRESS: GOLD 0x00453910 */
+void d3_InitSineTable(int param_1, int param_2)
+{
+	int i;
+
+	for (i = 0; i < 0x400; i++)
+	{
+		g_fb993c[i + 1] = 1.0f - (float) acos((float) i * 0.0009765625f) * 0.636619747f;
+	}
+
+	g_5fcc70 = param_1;
+	g_5fcc6c = param_2;
+	g_633b0c = 0;
+	g_633b08 = 0;
+	g_633b10 = 0;
+}
+
+/* ADDRESS: GOLD 0x00453980 */
+int d3_ResetGeometryScratchState(void)
+{
+	int zero = 0;
+
+	*(int *) 0x5fcc6c = zero;
+	*(int *) 0x5fcc70 = zero;
+	*(int *) 0x633b0c = zero;
+	*(int *) 0x633b08 = zero;
+	LightingUpdateCount = zero;
+	return zero;
+}
