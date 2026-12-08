@@ -1070,7 +1070,6 @@ int gv_HireProductionWorker(void* req)
 #else
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
-extern int gm_SubObjectNoKill(int a, int b, int c);
 #define gv_ExtendValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
 #define gv_ExtendType(field_id) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(field_id)].category)
 #endif
@@ -1446,7 +1445,6 @@ extern int gm_AssignBuildingResidents(void* entity, int cmd_arg);
 #define gv_ValidateDispatch(entity, cmd) gm_AssignBuildingResidents((entity), *(int*) ((char*) (cmd) + 0x13))
 #else
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int gm_AssignBuildingResidents(void* entity, int cmd_arg);
 #define gv_ValidateValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
 #define gv_ValidateType(field_id) (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(field_id)].category)
 #define gv_ValidateDispatch(entity, cmd) gm_AssignBuildingResidents((entity), *(int*) ((char*) (cmd) + 0x13))

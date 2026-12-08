@@ -190,7 +190,6 @@ void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 #include "../../../Units/d3/d3_animation.h"
 
 #include "../../../Units/d3/d3_camera.h"
-extern char d3_Universes[];
 
 char d3_SetObjectVisible(char*, char);
 

@@ -105,7 +105,6 @@ void d3_UpdateSunRays(char* object)
 	}
 }
 #else
-extern int SonnenstrahlenAktiv;
 extern float flt_1;
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"

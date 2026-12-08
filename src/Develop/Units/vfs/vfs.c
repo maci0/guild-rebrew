@@ -2878,7 +2878,6 @@ int vfs_init(char* name, char flag)
  * The SERVER link discards this body. */
 /* Existing client storage and native callees; these declarations allocate nothing. */
 #ifndef REBREW_SERVER
-extern void* vfs_RootDir;
 #include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD

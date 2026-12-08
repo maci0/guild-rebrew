@@ -6199,7 +6199,6 @@ int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 /* Execution handler: allocates a graveyard worker entity by
  * delegating to gv_ExAllocGraveyardWorker. */
 
-extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f140 */

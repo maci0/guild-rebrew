@@ -54,7 +54,6 @@ extern int d2_CursorHotspotOffsetY;
 extern int d2_TooltipTargetElemId;
 extern int d2_TooltipTargetElement;
 extern void* d2_BackdropSurface;
-extern int tp_d2_SelectedControl;
 extern float flt_0_0;
 extern double dbl_1_0_alt;
 extern float d2_SpriteQuadScaleTable[];
