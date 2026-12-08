@@ -37,11 +37,11 @@ extern void d2_AddWindowScrollButtons(int, int, int, int, int);
 extern int gm_CollectGroupedEntityCrimes(int *, int *, int *, short);
 extern int d2_BuildPersonStatusDesc(Row *);
 extern void io_FormatTextBuffer(char *, char *, ...);
-extern void fcn_005be500(int, int, int, int, Row *, int);
+extern int d2_DrawPersonCard(int, int, int, int, Row *, int);
 extern void d2_ShowRightAlignedTxt(char *, int, int, int, int);
 extern void d2_SetOverlayAnimation(int, int);
 extern int d2_RunBeweiseDetailsTrialDialog(char *, char *);
-extern int fcn_005cdfe0(char *, char *);
+extern int d2_RunBeweiseSichtenDialog(char *, char *);
 extern int main_RunFrameLoop(int (*)(char *, char *), int);
 extern void d2_FreeWindowSlot(int);
 #else
@@ -158,7 +158,7 @@ int d2_RunBeweiseSichtenAltDialog(char *e, char *request)
                                 (rows[i].a != 1) + 0x1748);
             rows[i].x = 0x32;
             rows[i].y = i * 0x69 + 10;
-            fcn_005be500(0x32, i * 0x69 + 10, g_6ed938, 0x56, &rows[i], 1);
+            d2_DrawPersonCard(0x32, i * 0x69 + 10, g_6ed938, 0x56, &rows[i], 1);
             d2_ShowRightAlignedTxt(text, ((WindowMetrics*) g_f8f128)[g_6ed938].width - 0xf,
                          i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
         }
@@ -182,7 +182,7 @@ int d2_RunBeweiseSichtenAltDialog(char *e, char *request)
                 result = d2_RunBeweiseDetailsTrialDialog(e, rows[sel].who);
             }
         }
-    } while (main_RunFrameLoop(fcn_005cdfe0, 0x657c7));
+    } while (main_RunFrameLoop(d2_RunBeweiseSichtenDialog, 0x657c7));
     d2_FreeWindowSlot(dlg);
     return result;
 #else

@@ -14,7 +14,7 @@ void he_RunAbbau(char*);
 void he_AllocProduktion(char*);
 void he_RunProduktion(char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void fcn_00572770(char*);
+void he_RunFreieArbeit(char*);
 void he_StartSuchen(char*);
 void he_RunSuchen(char*);
 void he_StartResourceSuchen(char*);
@@ -26,8 +26,8 @@ void he_StartAction0x0c(char*);
 void he_RunAction0x0c(char*);
 void he_AllocGebaeudeBauen(char*);
 void gm_HandleHausbau(char*);
-void fcn_00575450(char*);
-void fcn_00575460(char*);
+void he_StartGebaeudeBauen(char*);
+void he_RunGebaeudeBauen(char*);
 void he_StartMissionCheck(char*);
 void he_RunMissionCheck(char*);
 void he_FreeActionHandlerThunk(char*);
@@ -52,7 +52,7 @@ int he_RegisterCoreActionHandlers(void)
 		return 1;
 	}
 	he_RegisterActionMeta(4, str_Produktion, 1, 0x4ff, 0xac);
-	if (he_RegisterHandler(5, he_FreeActionThunk, fcn_00572770) != 0) {
+	if (he_RegisterHandler(5, he_FreeActionThunk, he_RunFreieArbeit) != 0) {
 		return 1;
 	}
 	if (he_RegisterHandler(8, he_StartSuchen, he_RunSuchen) != 0) {
@@ -75,7 +75,7 @@ int he_RegisterCoreActionHandlers(void)
 	if (he_RegisterHandler(0xd, he_AllocGebaeudeBauen, gm_HandleHausbau) != 0) {
 		return 1;
 	}
-	if (he_RegisterHandler(0xe, fcn_00575450, fcn_00575460) != 0) {
+	if (he_RegisterHandler(0xe, he_StartGebaeudeBauen, he_RunGebaeudeBauen) != 0) {
 		return 1;
 	}
 	if (he_RegisterHandler(0x4c, he_StartMissionCheck, he_RunMissionCheck) != 0) {

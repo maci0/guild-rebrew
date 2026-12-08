@@ -50,7 +50,7 @@ extern char *g_fc2dec;
 
 void m_FreeTracked(void *);
 void d3_TransformDirectionToView(Object *, char *, Vec3 *, Vec3 *);
-void *fcn_00454bd0(Object *, char *);
+void *d3_AllocMaterialClipBuffer(Object *, char *);
 void d3_ProjectPointsToScreen(void);
 
 /* ADDRESS: GOLD 0x004554a0 */
@@ -130,7 +130,7 @@ found_material:
                 point->z * context->normal.z +
                 point->y * context->normal.y + x * point->x;
             context->buffer =
-                fcn_00454bd0(owner, selected_material);
+                d3_AllocMaterialClipBuffer(owner, selected_material);
         }
     }
     if (context->buffer != 0) return g_63344c = object;

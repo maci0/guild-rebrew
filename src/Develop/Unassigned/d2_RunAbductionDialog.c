@@ -10,7 +10,7 @@ extern int g_6f22e4, g_633444, g_144089c, g_14408cc, g_144a17c;
 extern char g_627958[], g_62c1c4[], g_62c1b0[], g_62c19c[];
 
 extern char *gm_LookupEntityRecordById(int);
-extern int fcn_004fbb80(char *, int, int, int, int, char *);
+extern int ch_CreateCharacterAtUniverse(char *, int, int, int, int, char *);
 extern void cm_RequestChrMoveToUniverse(int, int, int, char *);
 extern void d2_ClearInteractionSlots(void);
 extern int main_RunFrameLoop(void (*)(char *, char *), int);
@@ -40,7 +40,7 @@ void d2_RunAbductionDialog(char *record, char *universe)
     if (id != -1 && (entity = gm_LookupEntityRecordById(id)) != 0) {
         if (*(char **)(entity + 0x184) == 0 &&
             (kind = entity[2]) != 6 && kind != 7) {
-            created = fcn_004fbb80(entity, g_633444, 0, 0, 0, g_627958);
+            created = ch_CreateCharacterAtUniverse(entity, g_633444, 0, 0, 0, g_627958);
         }
         character = *(char **)(entity + 0x184);
         if (character != 0) {

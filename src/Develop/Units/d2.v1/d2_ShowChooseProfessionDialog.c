@@ -76,7 +76,6 @@ extern int g_5fe710;
 extern unsigned char g_75e5a3;
 extern int g_6f22a0;
 
-int fcn_0046c480(int);
 void d2_AddToRadioGroup(int, int);
 void d2_ClearRadioGroup(int);
 #endif
@@ -114,7 +113,7 @@ int d2_ShowChooseProfessionDialog(int flags)
     d2_CenterTopLevelWindows(window);
     d2_SetForm(window, 0);
     io_AppendText((char *)0x1afa);
-    list = fcn_0046c480(0);
+    list = d2_CreateRadioGroup(0);
 
     i = 0;
     do {

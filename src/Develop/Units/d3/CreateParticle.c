@@ -32,7 +32,7 @@ extern const char g_5f2900[];
 extern const float g_5eb908, g_5eb8f8;
 extern const double g_5eb7d0, g_5eb8d8, g_5eb8a8, g_5eb8f0;
 extern const double g_5eb8e8, g_5eb8e0, g_5eb830;
-extern Emitter * fcn_00455820(int, const char *, Flags, float, int, void (*)(void));
+extern Emitter * d3_CreateConfiguredEmitter(int, const char *, Flags, float, int, void (*)(void));
 extern int rand(void);
 extern void d3_UpdateBloodParticles(void);
 
@@ -50,7 +50,7 @@ Emitter * CreateParticle(int *arg)
     memset(&flags, 0, sizeof(flags));
     flags.bytes.c |= 3;
     flags.bytes.a = 0x7f;
-    emitter = fcn_00455820(100, g_5f2900, flags, 1.0f, *arg, d3_UpdateBloodParticles);
+    emitter = d3_CreateConfiguredEmitter(100, g_5f2900, flags, 1.0f, *arg, d3_UpdateBloodParticles);
     for (i = 0; i < 100; ++i) {
         height = (float)i;
         emitter->items[i].x38 = 0;

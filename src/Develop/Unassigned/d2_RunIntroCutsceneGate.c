@@ -31,9 +31,9 @@ extern void d3_ClearObjectOverlayCoords(void);
 extern void d3_CleanupObjectAuxSlots(void);
 extern char d3_VisitSceneNodes(char *, char *, unsigned int, void (*)(void));
 extern void d3_InvalidateSceneRenderCache(Byte);
-extern void fcn_005135c0(int, int);
+extern void d3_UpdateSceneDetailLevel(int, int);
 extern void d3_SelectSceneContext(int, int);
-extern void fcn_0043e090(int, int, int);
+extern void d3_ApplySceneDetailLevel(int, int, int);
 extern void d3_SetTextureQuality(Byte, int, Byte, Byte, int);
 extern void ch_SetLowPolyMode(Byte);
 extern void d3_SetCameraHeightFraction(float);
@@ -80,7 +80,7 @@ void d2_RunIntroCutsceneGate(void)
         d3_InvalidateSceneRenderCache(0);
     }
 
-    fcn_005135c0(*(int*) g_fd7c4c, 0);
+    d3_UpdateSceneDetailLevel(*(int*) g_fd7c4c, 0);
     modelOption = g_6f35c6;
     if (modelOption == 0)
         modelDetail = 2;
@@ -91,7 +91,7 @@ void d2_RunIntroCutsceneGate(void)
         context = g_633444;
         d3_ModelDetailMode = modelDetail;
         d3_SelectSceneContext(0, 0);
-        fcn_0043e090(64, 3, 0);
+        d3_ApplySceneDetailLevel(64, 3, 0);
         d3_SelectSceneContext(context, 0);
     }
 

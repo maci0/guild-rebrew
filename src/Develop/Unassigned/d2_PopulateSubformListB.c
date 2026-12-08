@@ -14,7 +14,7 @@ extern int g_143fc54[];
 
 int d2_ClearAndScrollSubform(int, int, int);
 int d2_ShowCenteredTxt(int, int, int, int, int);
-int fcn_005be500(int, int, int, int, int *, int);
+int d2_DrawPersonCard(int, int, int, int, int *, int);
 int d2_ShowRightAlignedTxt(int, int, int, int, int);
 void d2_EnableDialogItems(unsigned int, int);
 /* ADDRESS: GOLD 0x005c06a0 */
@@ -45,7 +45,7 @@ int d2_PopulateSubformListB(int param_1, int param_2, int param_3, unsigned int 
         do {
             p[-1] = 0x4b;
             *p = y;
-            fcn_005be500(0x4b, y, g_6ed938, 0x56, p - 5, 1);
+            d2_DrawPersonCard(0x4b, y, g_6ed938, 0x56, p - 5, 1);
             d2_ShowRightAlignedTxt(g_143fc54[p[6]], 0x14a, y + 0x1e, 0xc8, 0x55);
             y += 0x70;
             p += 0xe;

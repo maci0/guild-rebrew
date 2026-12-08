@@ -13,7 +13,7 @@ void d2_CenterTopLevelWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText();
 int d2_GetWindowListItem(int, int, int);
-int fcn_0046c480(int, int, int, int, int, int, int);
+int d2_CreateRadioGroup(int, ...);
 void d2_SelectRadioGroup(int, int);
 void d2_AddToRadioGroup(int, int);
 int main_RunFrameLoop(int (*)(void), int);
@@ -52,7 +52,7 @@ int d2_RunChooseMissionDialogGold(void)
         iVar7 = io_AppendText("%it[%s]", 0, 0x1acd);
         local_8 = d2_GetWindowListItem(k, 0, iVar7);
     }
-    iVar7 = fcn_0046c480(6, iVar2, iVar3, iVar4, iVar5, iVar6, iVar1);
+    iVar7 = d2_CreateRadioGroup(6, iVar2, iVar3, iVar4, iVar5, iVar6, iVar1);
     d2_SelectRadioGroup(iVar7, 0);
     iVar8 = io_AppendText(0x7e);
     iVar8 = d2_GetWindowListItem(k, 0, iVar8);

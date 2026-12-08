@@ -24,7 +24,7 @@ int d2_ShowWirtshausDiceStep();
 int d2_ShowWirtshausRoundResult();
 int d2_BuildPersonStatusDesc();
 int d2_DrawPersonCard();
-int fcn_00591990();
+int d2_ShowWirtshausRoundResultTail();
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x00597f50 */
 /* ADDRESS: GOLDTL 0x005a1130 */

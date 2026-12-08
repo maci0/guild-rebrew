@@ -1,6 +1,6 @@
 void d3_RadixSortRenderEntries(int count, int flag);
-void fcn_0043a7d0(void);
-void fcn_0043b080(void);
+void d3_FlushSortedRenderEntriesShort(void);
+void d3_FlushSortedRenderEntriesLong(void);
 
 /* ADDRESS: GOLD 0x0043b600 */
 void d3_FlushRenderQueues(void)
@@ -10,10 +10,10 @@ void d3_FlushRenderQueues(void)
 	*(int*) 0x63346c = 0;
 	if (flag != 0) {
 		d3_RadixSortRenderEntries(*(int*) 0xfc2dcc, 1);
-		fcn_0043a7d0();
+		d3_FlushSortedRenderEntriesShort();
 	} else {
 		d3_RadixSortRenderEntries(*(int*) 0xfc2dcc, 0);
-		fcn_0043b080();
+		d3_FlushSortedRenderEntriesLong();
 	}
 	*(int*) 0xfc2dc8 = *(int*) 0xfc2de0;
 	*(int*) 0xfc2dcc = 0;

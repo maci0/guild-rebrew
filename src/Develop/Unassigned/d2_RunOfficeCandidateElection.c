@@ -29,7 +29,7 @@ int amt_CollectOfficeCandidates(int role, int max, unsigned char **out);
 unsigned char * gm_LookupEntityRecordById(int id);
 int ai_SelectOfficeCandidate(int key, unsigned short *out, int *ids, int *local54);
 int d2_LoadForm(int a, int b, const char *name);
-int fcn_00475840(int handle, int flag);
+void d2_CenterForm(int handle, int flag);
 int d2_SetForm(int handle, int mode);
 int io_AppendText(int first, ...);
 int d2_GetWindowListItem(int handle, int item, int index);
@@ -73,7 +73,7 @@ int d2_RunOfficeCandidateElection(int key, unsigned short *out, int *ids, int *p
 
     param_4 = (int *)ai_SelectOfficeCandidate(key, out, ids, &l.local54);
     handle = d2_LoadForm(0, 0, "cutscenes\\sitzungen");
-    fcn_00475840(handle, 1);
+    d2_CenterForm(handle, 1);
     d2_SetForm(handle, 0);
 
     if (count < 2) {

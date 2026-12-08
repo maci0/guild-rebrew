@@ -9,7 +9,7 @@ void d2_ReleaseSurface(int);
 void d2_LockSurface(int);
 void d2_UnlockSurface(int);
 int d2_LoadBmp24Surface(char*);
-char* fcn_00475000(char*);
+char* d2_LoadGroundplanTexture(char*);
 int gm_GetBuildingTypeCategory(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
