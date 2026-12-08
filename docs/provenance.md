@@ -38790,3 +38790,5 @@ GOLD `gm_GameTimeHour` row was `int`/4 against canonical `unsigned short` in `ga
 ## 2026-12-08: restore verification and client links
 
 Restored declarations and link providers from source history, existing archive symbols and edition-specific VFS bindings. Refreshed 11 type binding fingerprints after checking native evidence. Set GOLDDE `flush_pending` to its inventoried 114 bytes and verified EXACT. Gold and GoldTL link, the German raw server DLL matches, and 89 tests pass. The English server byte comparison remains open. Decision owner: repository maintainer.
+
+Restored the byte-width writer declarations after the checkpoint found scene and floor codegen regressions. Source-target tests restore RELOC for `wr_object` and all three `d3_SaveFloor` bindings, and NEAR_MATCHING at native size for Gold `d3_WriteSceneFile`. Decision owner: repository maintainer.

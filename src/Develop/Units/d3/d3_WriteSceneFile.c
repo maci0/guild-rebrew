@@ -11,7 +11,7 @@ int vfs_Tfopen(char*, const char*, int);
 void vfs_WriteDword(int, unsigned int);
 void vfs_WriteCString(int, char*);
 void vfs_WriteVec3(int, int*);
-void vfs_WriteByte(int, int);
+void vfs_WriteByte(int, unsigned char);
 int d3_GetNextSceneNode(int);
 void wr_object(int, int);
 void d3_SaveFloor(int, char*);

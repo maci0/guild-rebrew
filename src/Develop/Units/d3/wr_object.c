@@ -75,7 +75,7 @@ struct Node {
 	int i220;
 };
 
-void vfs_WriteByte(int, int);
+void vfs_WriteByte(int, unsigned char);
 void vfs_WriteCString(int, char*);
 void vfs_WriteVec3(int, float*);
 void vfs_WriteDword(int, int);

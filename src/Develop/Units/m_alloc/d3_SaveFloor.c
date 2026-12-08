@@ -31,11 +31,14 @@ extern char str_empty[];
 
 void* m_alloc(int size, const char* tag);
 void m_FreeTracked(void* p);
+#if defined(REBREW_GOLD)
+void vfs_WriteByte(int, unsigned char);
+#else
 void vfs_WriteByte(void* s, char v);
+#endif
 void vfs_WriteDword(int, unsigned int);
 void vfs_WriteInt32(void* s, int v);
 void vfs_WriteInt(void* s, int v);
-void vfs_WriteByte(int, int);
 
 #define PART(i) ((*(FLOOR_PART_REC**) (o + 0x7da0))[i])
 
