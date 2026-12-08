@@ -841,6 +841,12 @@ def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
     assert "docker info" in makefile
     assert "unshare --user --map-root-user true" in makefile
     assert makefile.index("docker info") < makefile.index("sync --frozen --extra dev")
+    # Native builds also die without cmake / the sibling toolchain checkout;
+    # setup must name both before syncing, not pass setup and fail at
+    # configure/toolchain-build time.
+    assert "command -v cmake" in makefile
+    assert "recompile-toolchains checkout not found" in makefile
+    assert makefile.index("REBREW_TOOLCHAINS_DIR") < makefile.index("sync --frozen --extra dev")
 
 
 def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
@@ -907,6 +913,13 @@ def test_setup_python_skips_native_probes() -> None:
     recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
     assert "docker" not in recipe
     assert "unshare --user" not in recipe
+    assert "command -v cmake" not in recipe
+    assert "REBREW_TOOLCHAINS_DIR" not in recipe
+    # clang-format/clang-tidy serve only the staged C hooks; make test/lint
+    # never invoke them, so setup-python must not probe them either (the
+    # commit hook names them when a C file is staged).
+    assert "clang-format" not in recipe
+    assert "clang-tidy" not in recipe
     assert makefile.index("docker info") < makefile.index("sync --frozen --extra dev")
     assert "NOT in make check" in makefile
     build = (ROOT / "docs/build.md").read_text(encoding="utf-8")

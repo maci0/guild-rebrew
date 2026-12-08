@@ -22,7 +22,7 @@ unexport SOURCE_DATE_EPOCH
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
-setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires docker+unshare (native builds)
+setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires docker+unshare+cmake and the sibling recompile-toolchains checkout (native builds; for the Python loop only, `make setup-python` skips these)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup'" >&2; exit 1; }
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }
 	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }; done
@@ -30,20 +30,22 @@ setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and
 	@docker info >/dev/null 2>&1 || { echo "docker daemon not reachable: start docker or add your user to the docker group, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
 	@command -v unshare >/dev/null 2>&1 || { echo "unshare not found: sudo apt-get install util-linux, then re-run 'make setup' (unshare compiler backend; for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
 	@unshare --user --map-root-user true >/dev/null 2>&1 || { echo "unshare backend unavailable: 'unshare --user --map-root-user true' failed; see docs/build.md#prerequisites, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
+	@command -v cmake >/dev/null 2>&1 || { echo "cmake not found: sudo apt-get install cmake (CMake 3.21+ required, see CMakeLists.txt), then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
+	@tc="$${REBREW_TOOLCHAINS_DIR:-$$PWD/../recompile-toolchains}"; [ -d "$$tc" ] || { echo "recompile-toolchains checkout not found at $$tc: clone https://github.com/maci0/recompile-toolchains into ../recompile-toolchains and check out 76a3dced0a44424c271df63cefc78dd10a918e8e (or set REBREW_TOOLCHAINS_DIR), then re-run 'make setup' (native toolchain builds need it; for the Python loop only, 'make setup-python' skips this); see docs/build.md#prepare-compiler-images" >&2; exit 1; }
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
 	@$(UV) tool run --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version >/dev/null 2>&1 || { echo "cmake-lint cache warm-up failed (needs network once): re-run 'make setup' online; the hook runs uvx --offline and fails cold" >&2; exit 1; }
-	pre-commit install
+	@pre-commit install || { echo "pre-commit install failed (core.hooksPath set? git config --unset-all core.hooksPath, then re-run 'make setup')" >&2; exit 1; }
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
-setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache + hooks, no docker/unshare probes (native builds still need them)
+setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache + hooks, no docker/unshare/cmake/toolchain probes (native builds still need them; clang-format/clang-tidy are staged-hook tools, named at commit time)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup-python'" >&2; exit 1; }
-	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup-python'" >&2; exit 1; }
-	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup-python'" >&2; exit 1; }; done
+	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit shellcheck, then re-run 'make setup-python'" >&2; exit 1; }
+	@for tool in git shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git shellcheck, then re-run 'make setup-python'" >&2; exit 1; }; done
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
 	@$(UV) tool run --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version >/dev/null 2>&1 || { echo "cmake-lint cache warm-up failed (needs network once): re-run 'make setup-python' online; the hook runs uvx --offline and fails cold" >&2; exit 1; }
-	pre-commit install
+	@pre-commit install || { echo "pre-commit install failed (core.hooksPath set? git config --unset-all core.hooksPath, then re-run 'make setup-python')" >&2; exit 1; }
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
 test: ## Run the script tests (whole suite, or FILE=tests/test_gate.py for one file)

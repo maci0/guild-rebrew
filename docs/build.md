@@ -62,7 +62,10 @@ make setup
 `rebrew --version`, warms the `cmake-lint` tool cache once online (the
 hook runs `uvx --offline`, which fails cold), and installs both git hooks.
 It fails before syncing if `uv`, `pre-commit`, `git`, `clang-format`,
-`clang-tidy` or `shellcheck` is missing, naming the apt install for each.
+`clang-tidy`, `shellcheck`, `cmake` (3.21+), the Docker daemon, the
+`unshare` backend, or the sibling `recompile-toolchains` checkout
+(`REBREW_TOOLCHAINS_DIR` overrides) is missing, naming the install/clone
+for each.
 
 Run from the checkout root. `.python-version` selects Python 3.15.2.
 `pyproject.toml` and `uv.lock` pin dependencies. `uv` downloads that
@@ -89,7 +92,9 @@ the staged-only `clang-tidy`/`no-library-code` hooks stay out of it:
 `make fmt-c-check` -- part of `make check` -- covers changed C files,
 the commit hooks the rest).
 Python-only loops can use `make setup-python` to skip the
-docker/unshare probes in `make setup`.
+docker/unshare/cmake/toolchain probes in `make setup` (it also skips the
+`clang-format`/`clang-tidy` probes: `make test`/`make lint` never invoke
+them; the commit hooks name them when a C file is staged).
 Native `rebrew test 0x<VA>` additionally needs the reference
 binary under `original/` and the compiler images below; without them it
 fails naming the missing file.
