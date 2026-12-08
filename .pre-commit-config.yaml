@@ -93,11 +93,11 @@ repos:
         language: system
         files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+/[^/]+\.toml|stubs/[^/]+/[^/]+\.rsp|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/[^/]+\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/vendor\.toml|references/vendor/[^/]+/[^/]+\.patch|references/vendor/[^/]+/pristine\.sha256|db/inventory-[^/]+\.json)$'
 
-    -   id: mypy
-        name: mypy
-        entry: uv run --no-sync --frozen --extra dev mypy scripts tests
+    -   id: ty
+        name: ty
+        entry: uv run --no-sync --frozen --extra dev ty check scripts tests
         language: system
         pass_filenames: false
-        # pyproject.toml carries [tool.mypy]; types:[python] would AND
+        # pyproject.toml carries [tool.ty]; types:[python] would AND
         # with files: and never select a .toml commit.
         files: '^(pyproject\.toml|.*\.py)$'

@@ -42,7 +42,7 @@ script tests are the `dev` extra, so always pass `--extra dev`.
 make check   # = make lint + make test; see `make help` for each piece
 ```
 
-`make lint` is whole-tree: ruff + black --check + mypy + c89 hygiene +
+`make lint` is whole-tree: ruff + black --check + ty + c89 hygiene +
 gate-configs parse + bash -n/shellcheck + cmake-lint. It fails fast,
 before any stage runs, if `shellcheck` or `pre-commit` is missing
 (naming the apt install); the commit hooks also need

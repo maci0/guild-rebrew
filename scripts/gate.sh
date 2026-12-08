@@ -121,11 +121,11 @@ if ! rebrew lint --warnings-as-errors --json --target server.dll > .scratch/gate
 fi
 step_done "rebrew lint"
 
-# Python analysis (ruff/black/mypy on scripts+tests; ruff I rules cover import order). These ran only in
+# Python analysis (ruff/black/ty on scripts+tests; ruff I rules cover import order). These ran only in
 # pre-commit until now, so a broken config or a red run merged unseen
 # whenever hooks were not installed; the gate now blocks on them like
 # every other check. Skipped only when uv is absent; print says so.
-echo "== python lint (ruff/black/mypy)"
+echo "== python lint (ruff/black/ty)"
 if command -v uv >/dev/null 2>&1; then
     if ! uv run --no-sync --frozen --extra dev ruff check scripts tests > .scratch/gate-ruff.log 2>&1; then
         echo "REGRESSION: ruff failed (see .scratch/gate-ruff.log)"
@@ -137,9 +137,9 @@ if command -v uv >/dev/null 2>&1; then
         cat .scratch/gate-black.log
         rc=1
     fi
-    if ! uv run --no-sync --frozen --extra dev mypy scripts tests > .scratch/gate-mypy.log 2>&1; then
-        echo "REGRESSION: mypy failed (see .scratch/gate-mypy.log)"
-        cat .scratch/gate-mypy.log
+    if ! uv run --no-sync --frozen --extra dev ty check scripts tests > .scratch/gate-ty.log 2>&1; then
+        echo "REGRESSION: ty failed (see .scratch/gate-ty.log)"
+        cat .scratch/gate-ty.log
         rc=1
     fi
     # bash -n takes one file; loop so both are checked. shellcheck is not
@@ -197,7 +197,7 @@ if command -v uv >/dev/null 2>&1; then
     fi
 else
     echo "REGRESSION: uv not found -- python analysis cannot run"
-    step_skip "python lint" "uv not found -- ruff/black/mypy/bash -n/shellcheck/c89 hygiene/gate-configs parse did not run"
+    step_skip "python lint" "uv not found -- ruff/black/ty/bash -n/shellcheck/c89 hygiene/gate-configs parse did not run"
     rc=1
 fi
 step_done "python lint"
