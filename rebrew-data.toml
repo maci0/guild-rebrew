@@ -11677,10 +11677,11 @@ kind = "DATA"
 type = "const char[8]"
 size = 8
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-08T12:36:45+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_07CJME@H?3mm?3ss?$AA@"
+status = "EXACT"
 
 ["SERVER.0x100264c8".verification]
 status = "EXACT"
@@ -12164,18 +12165,19 @@ type = "unsigned char[28]"
 size = 28
 section = ".data"
 storage_kind = "span"
-updated_by = "data"
-updated_at = "2026-12-08T11:12:19+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 link_symbol = ""
+status = "EXACT"
 
 ["SERVER.0x100272f8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "780af4d813d05dbf8ea8bde1f5a1e51c73d5a63cd4b030bab71e1b1ec4e7fe9a"
-definition_hash = "82b9027a7dea1885120d6a87bf763f6b1e838af1413ffaa69ccf063aeac18575"
+input_hash = "47c8d229536e72876166d89fae29702a10da06b178afed70266acfd86438d593"
+definition_hash = "2605a77dd5703c6f22b5776ea0e6cd1cb928d11fff957f2b6c9b0623bbacc3be"
 built_va = "0x100272f8"
-placement_method = "link-symbol"
-measured_at = "2026-12-08T03:17:52+00:00"
+placement_method = "section-relative-span"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x10027314"]
 file = "src/Develop/rebrew_globals.h"
@@ -12768,18 +12770,19 @@ type = "unsigned char[0x13f8]"
 size = 5112
 section = ".data"
 storage_kind = "span"
-updated_by = "data"
-updated_at = "2026-12-08T11:12:46+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 link_symbol = ""
+status = "EXACT"
 
 ["SERVER.0x10027490".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "e6cc3311559cac536795e6ccfdc2daf41cde32577e3c13ce0c337333d8563224"
-definition_hash = "45944552a59ad97b9c54fd59bee1f08a30a34ffdbeb0f870a74e2b758470ec41"
+input_hash = "0da67021361f3cb06a31e38fc0f60c5a5d3c987a68df1bfa079db479cdfa840b"
+definition_hash = "07d467afc96479ee09b569411e4932602f5f331b8abeb62ea2abd5b131f67004"
 built_va = "0x10027490"
-placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+placement_method = "section-relative-span"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x10028888"]
 file = "src/Develop/rebrew_globals.h"
@@ -14033,19 +14036,20 @@ kind = "GLOBAL"
 type = "unsigned char[0x350]"
 size = 848
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T11:12:46+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "span"
 link_symbol = ""
+status = "EXACT"
 
 ["SERVER.0x100297a0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "24dfdd7cb8a00ee7953a78f7f33920b84d1f9b48bd28ca9ebd4fd2c885105980"
-definition_hash = "26d200df55bdced0aa39cae35363e96378600a2dd4f19cace317dc2f4e927d68"
+input_hash = "8bc710ef0b62a3d12b162dbf4654ae3a2fac0272189da52e6ddfb48084df0f50"
+definition_hash = "58bccd3c787b127826dd5f76390db48777652ab17a681d5d1b71d99dbb01d888"
 built_va = "0x100297a0"
-placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+placement_method = "section-relative-span"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x10029af0"]
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
@@ -16057,19 +16061,20 @@ kind = "GLOBAL"
 type = "unsigned char[0x54]"
 size = 84
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T11:12:46+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "span"
 link_symbol = ""
+status = "EXACT"
 
 ["SERVER.0x1002dcf4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "3aebed77674d6f917da7415939e52305e2239794921987aa2ffc16a153d029ad"
-definition_hash = "b4cd70f482dac2c315e1cfae1b6341aa92ebea728a4f7601c9956856d41ddd49"
+input_hash = "1d6144c670e0d391c5868614e6e9c8d9648490d5f89995b375f4d83b0c3ffd39"
+definition_hash = "e20fb10acd9d573269cc7011ed50e37cd68a122ca998aaa32edc766b5734b6b9"
 built_va = "0x1002dcf4"
-placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+placement_method = "section-relative-span"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x1002dd48"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
@@ -16502,19 +16507,20 @@ kind = "GLOBAL"
 type = "unsigned char[0x684]"
 size = 1668
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T11:12:46+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "span"
 link_symbol = ""
+status = "EXACT"
 
 ["SERVER.0x10030eec".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "a3bd91ec9cd7c252accef493b38a13bbb55beef713e4d31830474c42302f9230"
-definition_hash = "218a46d43c1141a613e04ebef927a16c9cdf6386d755942b3326a2a11533e4fa"
+input_hash = "868a4940f98c25326a2ec443f2ff9b34222758d05677e0375c14b2b4dba38dd7"
+definition_hash = "799be880859f657e13713c6bc22fa3da6c6d6efff48b0f727a7b18c243723e27"
 built_va = "0x10030eec"
-placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+placement_method = "section-relative-span"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x10031570"]
 file = "src/Develop/DieGildeAddOn/game/spiel.c"
@@ -16979,10 +16985,11 @@ type = "OldSbhRegion *"
 size = 4
 section = ".data"
 note = "__old_sbh_p_starting_region (V5 sbh rover)"
-updated_by = "rehome"
-updated_at = "2026-12-08T12:36:45+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "alias"
 link_symbol = "___old_sbh_p_starting_region"
+status = "EXACT"
 
 ["SERVER.0x10033b98".verification]
 status = "EXACT"
@@ -17089,9 +17096,10 @@ kind = "DATA"
 type = "unsigned char[172]"
 size = 172
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-08T12:36:45+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x10034260".verification]
 status = "EXACT"
@@ -17134,8 +17142,9 @@ section = ".data"
 storage_kind = "object"
 link_symbol = "___lconv_c"
 note = "Complete stock LIBCMT:lconv.obj struct lconv, SDK ABI 48 bytes. Nine null-pointer initializers differ by native BSS binding; retained __lconv initializer corroborates base."
-updated_by = "rehome"
-updated_at = "2026-12-08T12:36:45+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
+status = "EXACT"
 
 ["SERVER.0x10034318".verification]
 status = "EXACT"
@@ -19478,18 +19487,19 @@ kind = "DATA"
 type = "unsigned char[414720]"
 size = 414720
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-08T10:25:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x100358a0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "993acd85a91ca43c8497ee8932b40d712abff52e6c64e34def6a6fff9283168d"
-definition_hash = "25929747b5fe3fce5fd62733f597e25e3e6245e989c0423278e55c4c077456c4"
+input_hash = "663586aa95814f687a9a11d02dc6c01297b00825ce2f6577973ebffda30ecb72"
+definition_hash = "e55ea35c130ee11aab604679c2e62188629a8f6aa61f72493c3135c485bb15e9"
 built_va = "0x100358a0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x100358a2"]
 file = "src/bss_layout/bss_late.c"
@@ -19781,18 +19791,19 @@ kind = "GLOBAL"
 type = "unsigned char[2752]"
 size = 2752
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-08T10:25:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x1009aca0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "ef8c9166f2edd32e372b67bf52d0fb7a6c3ed0c3b8542e3b11f02ad4b42a4b76"
-definition_hash = "881614016c1237ff208d21b626915b3fbcead72d9ee908e40610816c17cdd622"
+input_hash = "24766a2da056a7541665de2245b98a1af891bccb1ca573a5cfe574c589023e72"
+definition_hash = "befd59712bf7410b344c2857b1c0afcf23a46ea21409ead2ee00bc6c1c673107"
 built_va = "0x1009aca0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x1009aca2"]
 file = "src/bss_layout/bss_late.c"
@@ -19919,19 +19930,20 @@ kind = "GLOBAL"
 type = "unsigned char[54480]"
 size = 54480
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-08T10:25:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 link_symbol = "_g_entity_end"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x1009b760".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "299291377cd1c4f8c3fc308d9aa4f39fdc74bb0c8d1a9f40ee5a267ad342822b"
-definition_hash = "a67a6d6deb634bbf4760018cbb9ba3341c28f43f213bbd17b99ea3dcb1c2490a"
+input_hash = "c233dc7a9723f5c7278001b0885411c0bd507dc564b81d7a40856387d2088e17"
+definition_hash = "e0d0e54588116d22324c9f0e00237e01b530e47b7f937a8fda32e6b66747f3e6"
 built_va = "0x1009b760"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x1009b764"]
 file = "src/bss_layout/bss_late.c"
@@ -20117,18 +20129,19 @@ kind = "GLOBAL"
 type = "unsigned char[3024]"
 size = 3024
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-08T10:25:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x100a8c40".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "bd62423a584c1dc4dbbd2501274a1389ab976f9283e2f1535a7825f4d1a35524"
-definition_hash = "bfc4c8ef67a672d62915b222986231fa370310764cd48c58ab7a65c0846b7550"
+input_hash = "71198633e7f6db02db2b19cf1ebe6c1b95705b0be87bfa64735771060f8f2880"
+definition_hash = "a645cd8ac9ad5857f5c1b9eb749d339f1dcd2bd4361e470f8e1d0683c24c68d2"
 built_va = "0x100a8c40"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x100a8c94"]
 file = "src/bss_layout/bss_late.c"
@@ -20506,18 +20519,19 @@ kind = "GLOBAL"
 type = "int[63]"
 size = 252
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-08T10:25:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x101de460".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "0cb4de2cd5261bbcd6932c3fcda7fed0ef67b8dd0960e101f0b814a09c9167da"
-definition_hash = "7bbe158298336adac07e1f669847b560dbd4b2e33f0491a94a0f1f0a55b08536"
+input_hash = "c8e1aa607fba01f5de6f7052b459b1e072a371d9ff9acde64cad37b08d899ba0"
+definition_hash = "0091ad1a8bf8bd594734079d81a1eb5ab9327f6efe2b0939e430ced9fb70cad5"
 built_va = "0x101de460"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x101de464"]
 file = "src/bss_layout/bss_late.c"
@@ -20994,18 +21008,19 @@ type = "unsigned char[22566276]"
 size = 22566276
 section = ".bss"
 note = "first player slot (stride 0x264264 bytes)"
-updated_by = "data"
-updated_at = "2026-12-08T10:25:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x101deb00".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "733963e6e3735315548114578bb027c2f98a9ccbe215c9647c29ba2b8aa80e17"
-definition_hash = "c8f4708124c0e51f34d127b22e1a0b816a239a0d0060396f43b681075ce03480"
+input_hash = "3cd81622934e0ae62eaf8078c90642f36e3a272e7ee03ee212a500b1541c3cbf"
+definition_hash = "19d1e1bceee46791a60a911974c85877f14a2c9e704ac1ee3a17b1ce2e52c4fb"
 built_va = "0x101deb00"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x101deb14"]
 file = "src/bss_layout/bss_late.c"
@@ -21586,8 +21601,9 @@ type = "int"
 size = 4
 section = ".bss"
 note = "__sbh_sizeHeaderList - allocated header-list size"
-updated_by = "rehome"
-updated_at = "2026-12-08T12:36:45+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
+status = "EXACT"
 
 ["SERVER.0x11766430".verification]
 status = "EXACT"
@@ -21606,8 +21622,9 @@ type = "int"
 size = 4
 section = ".bss"
 note = "__sbh_indGroupDefer - deferred group index"
-updated_by = "rehome"
-updated_at = "2026-12-08T12:36:45+00:00"
+updated_by = "verify"
+updated_at = "2026-12-08T17:46:46+00:00"
+status = "EXACT"
 
 ["SERVER.0x11766434".verification]
 status = "EXACT"

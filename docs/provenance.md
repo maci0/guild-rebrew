@@ -39150,3 +39150,11 @@ At the maintainer's request, merged three archived branches on top of
 overlaps. The merge tree matched the upstream tree before the chart refresh
 and version bump. The script suite passed all 255 tests, and both existing
 server DLLs matched their reference files byte for byte.
+
+## 2026-12-09 English server data verification
+
+At the maintainer's request, refreshed stored data verdicts from the
+unmodified `build/server.dll`. It matched `original/Server/server.dll`
+byte for byte. Rebrew found zero mismatched, missing or displaced data
+records. The README charts now show 66,664 of 66,664 initialized bytes
+and 548 of 548 data records verified at their reference addresses.
