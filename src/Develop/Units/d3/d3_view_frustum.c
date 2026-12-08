@@ -165,11 +165,9 @@ double cos(double);
 
 extern float d3_ViewportHalfWidth;
 extern float d3_ViewportHalfHeight;
-extern float d3_ProjectionDist;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_FrustumHalfFovX;
 extern float d3_FrustumHalfFovY;
-extern float d3_ViewportZNear;
 extern float d3_ViewportZFar;
 extern float flt_0_0;
 extern float d3_FrustumPlanes[24];

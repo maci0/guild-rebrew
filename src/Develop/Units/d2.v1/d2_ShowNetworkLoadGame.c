@@ -51,10 +51,8 @@ extern char s_6acfdc[];
 extern char s_6acff0[];
 extern char s_6a3a54[];
 extern int vfs_RootDir;
-extern int d2_HoveredWindow;
 extern char* g_14ac64c;
 extern char* g_14ac604;
-extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);

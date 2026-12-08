@@ -2,7 +2,6 @@
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int d3_SelectionBoxActive; /* 0x00760440 */
 
 void d3_ResetSelectionBox(void)
 {

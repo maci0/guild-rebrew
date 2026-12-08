@@ -28,7 +28,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 
 unsigned short gm_RandomMod(int);
 void cm_SendCopyEntityData(Msg*);

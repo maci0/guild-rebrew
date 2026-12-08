@@ -4,7 +4,6 @@ extern char str_BLACK[6];
 int d2_CreateOverlaySprite(int, int, int, int, int, int, int);
 void main_RunFrameLoop(int, int);
 
-extern int cut_SkipMode;
 /* ADDRESS: GOLD 0x004e3060 */
 void cut_WaitForBlackOverlay(void)
 {

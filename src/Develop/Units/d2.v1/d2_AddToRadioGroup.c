@@ -15,7 +15,6 @@ extern GuiEnt* d2_Controls; /* 0x00f8f080 */
 #endif
 extern D2_RADIO_GROUP g_102cbc4[8];
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 
 

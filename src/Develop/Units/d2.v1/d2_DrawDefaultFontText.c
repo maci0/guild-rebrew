@@ -3,7 +3,6 @@
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_CurrentFontBank;
-extern int d2_FontHeight;
 extern int d2_DefaultFontSpacing;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;

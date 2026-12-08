@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int cut_CombatActive;
 extern int cm_PacketDeltaBase;
 
 WEAPON_SPEC* gm_GetEquippedCombatGear(char*);

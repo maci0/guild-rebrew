@@ -14,7 +14,6 @@ typedef struct CUTSCENE_ENTITY_SLOT {
     char pad8[0x24];
 } CUTSCENE_ENTITY_SLOT; /* SIZE 0x2c */
 
-extern int cut_CombatCancelledEntity;               /* 0x772ea4 */
 extern unsigned short* cut_CombatAttackerEntity;   /* 0x772e98, entity pointer */
 extern unsigned short* cut_CombatDefenderEntity;   /* 0x772e9c, entity pointer */
 extern char* d3_CombatFlagObjects[];           /* 0x9b9e40, object pointer table */

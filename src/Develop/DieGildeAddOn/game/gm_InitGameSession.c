@@ -8,7 +8,6 @@ extern int gm_TurnTickCounter;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int main_QuitAppFlag;
 extern char gm_RoundSkipPromptFlag;
 extern int gm_BookSceneModelId;
 extern int d3snd_RainSampleBank;

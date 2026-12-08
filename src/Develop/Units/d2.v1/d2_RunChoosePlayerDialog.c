@@ -8,7 +8,6 @@ extern int g_14abe78;
 extern int g_14abe80;
 extern int g_14abe84;
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;

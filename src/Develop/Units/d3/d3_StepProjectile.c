@@ -5,7 +5,6 @@ extern float flt_0_0;
 extern float flt_inv_148;
 extern float flt_neg_1_0;
 extern float flt_1_2;
-extern float flt_0_5;
 extern float flt_9_81;
 extern float flt_inches_per_meter;
 extern float d3_ProjectileTimeScale;

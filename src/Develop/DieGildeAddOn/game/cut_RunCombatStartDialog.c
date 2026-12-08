@@ -3,7 +3,6 @@ extern int cut_CombatResolved;
 extern unsigned short* cut_CombatAttackerEntity;
 extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int cut_PlunderedAmount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern double dbl_0_75;
 extern double dbl_0_8;

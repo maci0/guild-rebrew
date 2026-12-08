@@ -42,7 +42,6 @@ extern int ai_MeisterDebugState;			/* owner production building */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_MeisterDebugProdCount;
 extern int ai_TrackedGoodPlanCounts[];
-extern unsigned short gm_GameTimeHour;
 
 void* gm_QueryEntities(int, int, int, int, int);
 void ai_CollectBuildingGoodsPlan(AI_MASTER_ENTITY*, void*, void*);

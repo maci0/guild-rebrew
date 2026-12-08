@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned short gm_GameTimeHour;
 
 
 /* ADDRESS: GOLDDE 0x0048d080 */

@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/he_message_35.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 extern char s_67fb2c[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);

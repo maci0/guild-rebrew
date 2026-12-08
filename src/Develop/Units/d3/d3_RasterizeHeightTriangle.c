@@ -4,7 +4,6 @@ extern int d3_RasterVertexY[];
 extern int d3_RasterVertexZ[];
 extern int d3_RasterSpanZStep;
 extern int d3_RasterRowOffset;
-extern int d3_RasterHeightParam;
 extern int d3_RasterHeightGrid;
 
 #include "Develop/Units/d3/d3_triangle_neighbors.h"

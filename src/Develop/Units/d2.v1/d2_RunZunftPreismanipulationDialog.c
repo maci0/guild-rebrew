@@ -27,7 +27,6 @@ void d2_InitWindowBounds(int);
 int main_RunFrameLoop(void*, int);
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
-extern int d2_CurrentElementId;
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define ZUNFT_FORM ((char*)0x62be34)
 #define ZUNFT_ERROR (*(int*)0x143fbd8)

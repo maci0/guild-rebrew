@@ -11,15 +11,12 @@ typedef struct {
 	char name[0x207];
 } SaveItem;
 
-extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char gm_InWorldHud;
 extern int g_14ac644;
-extern char ls_NetworkSavePath[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);

@@ -38,7 +38,6 @@ typedef struct {
 #define ADDR_99EC10 0xffff25
 #define ADDR_100DC40 0xfb5760
 #elif defined(REBREW_GOLD)
-extern unsigned short gm_GameTimeHour;
 #define ADDR_99EC10 0x91aaf0
 #define ADDR_100DC40 0xf895c0
 #else

@@ -13,7 +13,6 @@ extern float flt_30_0;
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern int d2_ScreenSurface;
 
 void d2_SetClipRect(int, int, int, int);
 int d2_DrawShapeFrame(int, int, int, void*, int);

@@ -31,10 +31,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 extern int d2_BuildMenuSelectedCategory;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern unsigned char g_entity_type_bytes[1];
 extern int io_RightButtonReleased;

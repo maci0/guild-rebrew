@@ -8,8 +8,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 extern char* cm_LoadBuf;
-extern int ls_SaveVersion;
-extern int gm_NextEntityId;
 extern int cut_NextCutsceneId;
 extern int he_NextEventSerial;
 extern pos14_7f4c00 gm_GameTime;
@@ -17,9 +15,7 @@ extern pos14_7f4c00 gm_SyncGameTime;
 extern char* gm_CityEntity;
 extern int g_773d68;
 extern int gm_CurrentHumanFamilyCount;
-extern int gm_EntityCount;
 extern int g_773d7c;
-extern int cm_LastCrimeId;
 extern int ai_NextTurnEntityIndex;
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;

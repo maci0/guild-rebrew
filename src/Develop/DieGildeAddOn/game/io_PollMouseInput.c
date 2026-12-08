@@ -43,7 +43,6 @@ extern void io_UpdateMouseClickState(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern short io_MouseY;
 extern short io_MouseWheelDelta;
-extern int io_MiddleButtonHeld;
 extern int io_MouseAcquireFlags;
 
 typedef struct {

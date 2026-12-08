@@ -38,7 +38,6 @@ typedef struct {
 
 extern int d2_PlayerBarFormId;
 extern char d2_PlayerBarEntityFilterMode;
-extern unsigned char main_ResolutionIndex;
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif

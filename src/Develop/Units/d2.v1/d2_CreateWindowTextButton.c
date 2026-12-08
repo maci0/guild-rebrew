@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 
 int d2_AddWindowTextButton(char*, int, int, int, int);

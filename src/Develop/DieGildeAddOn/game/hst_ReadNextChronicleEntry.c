@@ -1,12 +1,10 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int hst_HistoryTextSize;
 extern unsigned char hst_HistoryTextActive;
 int hst_ParseDate(int, int, int*, int);
 int hst_ParseTextPasses(char*, int, int);
 
 #if defined(REBREW_GOLD)
-extern int hst_HistoryTextCursor;
 #define gm_GameTime (*(pos14_7f4c00*) &gm_CurrentYear)
 #endif
 

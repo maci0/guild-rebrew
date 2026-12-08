@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-extern unsigned short gm_GameTimeHour;
 
 /* ADDRESS: GOLDDE 0x0058c100 */
 int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi)

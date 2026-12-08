@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-extern int gm_AllEntitiesControllable;
 
 int gm_MapBuildingCatToGuildSlot(int);
 

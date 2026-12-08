@@ -5,7 +5,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
-extern unsigned int d3_DisplayAdapterCount;
 
 int io_ReadRegistryString(int, const char*, char*);
 char d3_ParseGuid(char*, unsigned long*);

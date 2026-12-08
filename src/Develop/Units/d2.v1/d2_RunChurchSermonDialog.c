@@ -57,7 +57,6 @@ char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
 extern int gm_TargetPersonTypeMask;
 extern int gm_TargetPersonFilter;
-extern char str_dollar_C[];
 
 unsigned short* gm_QueryEntities(int container, int count, int arg, int arg2);
 char* cm_GetCommandResult(int rc);

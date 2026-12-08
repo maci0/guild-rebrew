@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* gm_HeadIconEntries;
 #include "../../Units/Error/error.h"
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
@@ -27,8 +26,6 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 #if defined(REBREW_GOLD)
 extern unsigned char* lpGebaeudeINST;
 #endif
-extern char gm_EntityAgeField[];
-extern char gm_EntityAgeLimitField[];
 extern int gm_HeadIconAllocCursor;
 extern int gm_ShapeBankIndex;
 extern char str_dot_BMP_upper[];
@@ -42,7 +39,6 @@ extern int g_99f624[9];
 extern float g_99f644;
 extern float g_99f648[8];
 extern float g_99f668[8];
-extern float flt_100_0;
 
 typedef struct { int word[2]; } QUERY_LIMIT;
 

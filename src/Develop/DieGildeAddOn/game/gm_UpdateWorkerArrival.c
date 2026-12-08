@@ -15,7 +15,6 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x21c */
 
-extern unsigned short gm_GameTimeHour;
 
 float gm_RandomFloat01(void);
 

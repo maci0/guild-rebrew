@@ -24,14 +24,11 @@ typedef struct {
 #include "Develop/Units/d2.v1/client_sprites.h"
 
 extern int main_SoundEnabledInitFlag;
-extern int d2_SuppressOverlay;
 extern char str_project_game[];
 extern Screen g_fb1024[];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern char g_75e760[];
-extern int d3snd_SoundEnabled;
-extern int msx_MusicEnabled;
 extern int d3snd_SystemSampleBank;
 extern char main_IniDirPath[];
 extern int ahm_ReloadProtoParam_2;

@@ -435,9 +435,7 @@ parse_fail:
 #if !defined(REBREW_GOLD)
 #include "client_table_names.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern int hst_CommandlineErrorFlag;
 extern int hst_CommandTagFourcc;
-extern int hst_HistoryTextBase;
 extern char str_SET_cmd[5];
 
 /* Inferred helper name; the operand-homed fill is the reviewed original

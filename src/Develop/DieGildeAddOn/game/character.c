@@ -61,7 +61,6 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #endif
 
 
-extern char* ch_ActionQueuePool;
 
 /* ADDRESS: GOLDDE 0x00404490 */
 CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void)

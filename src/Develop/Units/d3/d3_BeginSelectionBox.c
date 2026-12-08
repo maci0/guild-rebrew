@@ -1,9 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_SelectionBoxStartX;
-extern int d3_SelectionBoxStartY;
-extern int d3_SelectionBoxEndX;
-extern int d3_SelectionBoxEndY;
 
 
 #define MAX_(a, b) ((a) > (b) ? (a) : (b))

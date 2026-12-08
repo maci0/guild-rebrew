@@ -11,7 +11,6 @@ int io_SetMouseCursorPos(int, int);
 
 #if defined(REBREW_GOLD)
 extern char io_LastKeyScancode;
-extern char d2_RadioGroups[];
 extern int tp_d2_SelectedControl;
 
 typedef struct D2_RADIO_GROUP_GOLD {

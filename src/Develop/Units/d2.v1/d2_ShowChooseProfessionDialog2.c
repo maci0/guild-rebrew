@@ -57,7 +57,6 @@ typedef struct Font {
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_14a5adc[15];
-extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"

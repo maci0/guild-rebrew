@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int hst_HistoryTextCursor;
-extern int hst_HistoryTextSize;
 extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
 

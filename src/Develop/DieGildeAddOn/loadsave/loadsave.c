@@ -1289,7 +1289,6 @@ int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, vo
 #include "save_header_tail.h"
 #if !defined(REBREW_SERVER)
 extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
-extern unsigned short ls_SavePreviewPixels[];
 int d2_PackColorForPixelFormat(char a, char b, char c);
 #endif
 

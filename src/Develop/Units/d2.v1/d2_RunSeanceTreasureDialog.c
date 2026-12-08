@@ -17,7 +17,6 @@ struct house {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 extern char str_Locations_Friedhof_Friedhof[];
 extern char str_GEIST_KOMMT[];
 extern char str_GEIST_KOMMT_NICHT[];

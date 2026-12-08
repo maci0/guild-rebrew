@@ -94,7 +94,6 @@ typedef struct Slot {
 
 /* SIZE 0x3cc */
 
-extern char* d2_Controls;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern void** d2_ZOrderStack;

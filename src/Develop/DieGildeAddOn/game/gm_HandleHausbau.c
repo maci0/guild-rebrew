@@ -67,7 +67,6 @@ double sqrt(double);
 #define ADDR_68149C 0x685500
 #elif defined(REBREW_GOLD)
 #define ADDR_68149C 0x602834
-extern int gm_AllEntitiesControllable;
 extern unsigned char* lpGebaeudeINST;
 #else
 #define ADDR_68149C 0x68149c

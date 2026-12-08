@@ -10,7 +10,6 @@ int d2_DestroyForm(int);
 int main_RunFrameLoop(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #if defined(REBREW_GOLD)

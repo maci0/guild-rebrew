@@ -119,7 +119,6 @@ typedef struct
 
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 

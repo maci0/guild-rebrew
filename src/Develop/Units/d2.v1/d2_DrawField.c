@@ -19,7 +19,6 @@ typedef struct
 
 extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_HitControlId;

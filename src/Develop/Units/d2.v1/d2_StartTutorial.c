@@ -2,7 +2,6 @@ typedef char* (* pagefn)(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_TutorialPaused;
 extern char* d2_TutorialNodeList;
 extern int d2_CompletedTutorialFlags[5];
 extern pagefn d2_TutorialChapterInitFns[5];

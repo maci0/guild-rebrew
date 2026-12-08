@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern char* ch_ActionQueuePool;
 extern char* lpObjektePROT;
 
 int vfs_WriteFigure(int a, int b, unsigned int handle);

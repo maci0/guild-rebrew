@@ -51,7 +51,6 @@ int main_RunFrameLoop(int, int); void d2_DestroyForm(int);
 #endif
 #if defined(REBREW_GOLD)
 extern char io_LastKeyScancode;
-extern char d2_RadioGroups[];
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
 #define ADDR_6A9B54 0x62aa38
 #define ADDR_6A9B48 0x62aa2c

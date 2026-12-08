@@ -97,8 +97,6 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
     return 0;
 }
 #else
-extern char main_AppInstance[];
-extern int main_ShowIntroFlag;
 extern char str_BERUF[8];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x52b320: addresses read from its body (D18) */
 #define ADDR_7E23E3 0x64e85c

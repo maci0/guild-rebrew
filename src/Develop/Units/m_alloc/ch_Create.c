@@ -11,7 +11,6 @@ void ReportClientMessage(char*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x01468ae0 */
-extern void* ch_CharacterSlots[];
 
 /* ADDRESS: GOLD 0x004029c0 */
 void* ch_Create(void)

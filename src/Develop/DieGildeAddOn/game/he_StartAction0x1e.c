@@ -11,7 +11,6 @@ struct good {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_AllEntitiesControllable;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);

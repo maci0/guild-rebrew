@@ -14,7 +14,6 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 extern char str_misc_perga_rolle[];
 
 int he_HasNoActiveAction0x88(unsigned short*, void*);

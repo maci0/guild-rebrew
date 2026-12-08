@@ -7,7 +7,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned short gm_GameTimeHour;
 
 unsigned short gm_RandomMod(int n);
 void gv_AssignGraveyardField(char* o);

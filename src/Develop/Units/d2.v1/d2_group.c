@@ -24,7 +24,6 @@ typedef List8c_102cbc8 List8c;
 extern char d2_MessageBoxActiveLock;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];

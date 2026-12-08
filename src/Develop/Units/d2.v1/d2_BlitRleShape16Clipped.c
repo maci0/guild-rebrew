@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_RenderSurfaceWidth;
 void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 	int pitch;

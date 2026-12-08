@@ -20,7 +20,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern int tp_d2_SelectedControl;
-extern int d2_CurrentElementId;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);

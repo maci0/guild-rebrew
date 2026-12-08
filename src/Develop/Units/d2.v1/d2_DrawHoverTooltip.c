@@ -3,7 +3,6 @@ void d2_SetCurrentFont(int);
 void d2_RenderWrappedText(int, int, int, int, int, char*, int);
 void d2_AddDirtyRect(int, int, int, int);
 
-extern int d2_ScreenSurface;
 /* ADDRESS: GOLD 0x0052e080 */
 void d2_DrawHoverTooltip(void)
 {

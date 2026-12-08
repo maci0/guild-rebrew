@@ -38,7 +38,6 @@ extern GuiEnt* d2_Controls;
 extern D2_FORM_RECORD d2_Forms[];
 #endif
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 
 #if defined(REBREW_GOLD)

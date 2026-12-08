@@ -4,7 +4,6 @@ void d2_SetCurrentFont(int);
 unsigned char d3_GetObjectScreenRect(char*, int*);
 void d2_RenderWrappedText(int, int, int, int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-extern int d2_ScreenSurface;
 typedef struct {
     int textId;
     unsigned int time;

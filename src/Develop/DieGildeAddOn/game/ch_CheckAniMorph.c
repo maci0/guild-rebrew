@@ -10,7 +10,6 @@ extern char str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr[]; /* could not
 extern char str_ch_CheckAniMorph_huston_we_got_a_problem[]; /* huston we got a problem */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ch_MorphFrameValue;
-extern int ch_AttachFrameValue;
 
 int d3_GetContextIndex(char*);
 int d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);

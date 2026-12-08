@@ -42,7 +42,6 @@ void he_FreeAction(char*);
 #define ADDR_6A5AD8 0x626a88
 #define ADDR_7F4E0C 0x770cec
 #define ADDR_85A20C 0x7d60ec
-extern int gm_AllEntitiesControllable;
 #else
 #define ADDR_6A5AD8 0x6a5ad8
 #define ADDR_7F4E0C 0x7f4e0c

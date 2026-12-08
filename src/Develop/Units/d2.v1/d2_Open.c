@@ -30,7 +30,6 @@ SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag);
 #else
 extern int d2_MainHwnd;
 extern void** d2_ZOrderStack;
-extern char* d2_Controls;
 extern char* d2_DirtyRectBuffers;
 extern char* d2_RedrawInfo1;
 extern char* d2_RedrawInfo2;
@@ -45,7 +44,6 @@ extern signed char d2_CreateSurfFlagBit5;
 extern int d2_MaxBmpTextureSize;
 #include "Develop/Units/d2.v1/d2_window_view.h"
 extern char* d2_OverlaySprites[];
-extern int d2_DirtyMaxX;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern int d2_Forms[];
@@ -55,11 +53,7 @@ extern char d2_ResourceBaseDir[];
 extern int d2_ResourceCount;
 extern int d2_ExcludedShapeCount;
 extern char* d2_ExcludedShapeNames;
-extern float d2_UiScale;
 extern signed char d2_ResourceResolutionTier;
-extern int d2_CenterX;
-extern int d2_DialogCenterY;
-extern int d2_ScreenSurface;
 extern void* d3_Direct3DDevice8;
 extern int d2_DefaultShapeSurfaceFmt;
 #include "Develop/Units/d2.v1/d2_surface.h"
@@ -67,7 +61,6 @@ extern int d2_DefaultShapeSurfaceFmt;
 extern char* d2_BlackTexture;
 extern int d2_WinIconsResourceId;
 extern int d2_SliderInputResourceId;
-extern int d2_DefaultFont;
 extern int d2_ButtonPulldownResourceId;
 extern int d2_WinBorderResourceId;
 extern int d2_WinBorderPergaResourceId;

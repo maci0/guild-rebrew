@@ -635,8 +635,6 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 }
 #endif
 #if !defined(REBREW_SERVER)
-extern int nt_ClientSocket;
-extern int gm_NextEntityId;
 char* gm_QueryEntities(int a, int b, int c, int d, int e);
 void gm_RefreshLocalMarketStock(int season);
 

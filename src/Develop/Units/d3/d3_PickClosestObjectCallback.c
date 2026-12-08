@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern float d3_ProjectionDist;
-extern float d3_ProjectionScaleY;
 
 char d3_GetObjectBoundingSphere(char*, char*, float*, float*);
 

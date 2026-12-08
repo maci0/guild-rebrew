@@ -21,8 +21,6 @@ extern int d3_RasterVertexY[];
 extern int d3_RasterVertexZ[];
 extern int d3_RasterLeftZStep;
 extern int d3_RasterLeftXStep;
-extern int d3_RasterLeftZ;
-extern int d3_RasterLeftX;
 #define ARR_X d3_RasterVertexX
 #define ARR_Y d3_RasterVertexY
 #define ARR_Z d3_RasterVertexZ

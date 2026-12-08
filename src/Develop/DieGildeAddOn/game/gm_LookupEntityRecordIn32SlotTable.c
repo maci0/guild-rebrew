@@ -18,7 +18,6 @@ void gm_KillAllSpieler(void);
 
 /* Inferred 32-slot entity lookup. */
 #ifdef REBREW_GOLD
-extern char gm_SmallEntityTable[];
 #define gm_SMALL_ENTITY_BASE ((int)gm_SmallEntityTable)
 #elif defined(REBREW_GOLDDE)
 #define gm_SMALL_ENTITY_BASE 0x95c7c0

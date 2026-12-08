@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned short gm_GameTimeHour;
 
 
 #include <string.h>

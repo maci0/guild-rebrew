@@ -19,7 +19,6 @@ extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 
 void io_FormatTextBuffer(char*, int, ...);
 char* d2_OpenTargetPicker(Req*, char*, int, int);

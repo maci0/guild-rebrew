@@ -90,7 +90,6 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, int);
 #else
 typedef D2_WIN D2_MARKUP_WINDOW;
 extern char* d2_CurrentFontBank;
-extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_DefaultFontSpacing;
 extern int d2_SuppressTextOutput;

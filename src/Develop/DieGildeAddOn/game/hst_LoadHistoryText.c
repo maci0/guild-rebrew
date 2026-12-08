@@ -21,7 +21,6 @@ typedef struct Text {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-extern int hst_HistoryTextSize;
 extern int hst_DueEventEndOffset;
 extern char hst_HistoryTextActive;
 

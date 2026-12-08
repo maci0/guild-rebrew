@@ -49,9 +49,7 @@ float d3_SignedPlanarAngle(float *a, float *b)
 }
 #else
 extern double dbl_two_pi;
-extern float d3_BasisUpX;
 extern float d3_BasisUpY;
-extern float d3_BasisUpZ;
 
 /* ADDRESS: GOLDTL 0x00451380 */
 /* ADDRESS: GOLDDE 0x00446f60 */

@@ -15,7 +15,6 @@ typedef D2_FORM_RECORD Obj;
 #ifdef REBREW_GOLD
 extern GuiObj d2_Forms[]; /* 0x00fb1020 */
 #endif
-extern int d2_CurrentFormIndex; /* 0x006ed958 */
 #ifdef REBREW_GOLD
 extern GOLD_GUI_WINDOW* d2_CurrentWindow; /* 0x006ed980 */
 #endif

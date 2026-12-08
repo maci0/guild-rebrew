@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/rebrew_types.h"

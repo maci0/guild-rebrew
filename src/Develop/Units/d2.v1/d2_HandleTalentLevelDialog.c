@@ -17,7 +17,6 @@ typedef struct {
 } Panel;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;

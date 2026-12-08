@@ -3,7 +3,6 @@
 
 int sb_ReleaseSampleBank(void);
 #if defined(REBREW_GOLD)
-extern int cut_SkipMode;
 #endif
 
 /* ADDRESS: GOLD 0x004e3290 */

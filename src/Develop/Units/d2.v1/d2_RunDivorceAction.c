@@ -6,7 +6,6 @@
 extern double dbl_0_12;
 extern double dbl_0_08;
 extern double dbl_neg_0_04;
-extern char str_dollar_C[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);

@@ -24,7 +24,6 @@ extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern char gm_InWorldHud;
 extern char* d3snd_SystemSampleBank;
 
 int he_StartHandlungSearch(int, int, int);

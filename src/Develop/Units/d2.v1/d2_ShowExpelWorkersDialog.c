@@ -10,7 +10,6 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern unsigned short gm_GameTimeHour;
 
 int amt_FindOfficeSlotByType(int, Law*);
 int d2_LoadForm(int, int, char*);

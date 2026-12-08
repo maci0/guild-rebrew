@@ -8,7 +8,6 @@ typedef struct Handler {
 extern Handler main_FrameHandlerStack[];
 extern int main_FrameLoopDepth;
 extern volatile unsigned int gm_GameTicks;
-extern char str_dollar_C[];
 #if !defined(REBREW_GOLD)
 int d2_QuickChatLastTick = 0xffffffff;
 #endif

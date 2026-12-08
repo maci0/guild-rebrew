@@ -1489,7 +1489,6 @@ int gv_ValidateEntityAction(void* cmd)
 #undef gv_ValidateDispatch
 
 extern char* gm_CityEntity;
-extern int gm_NextEntityId;
 #if !defined(REBREW_SERVER)
 int gm_SubObjectNoKill(int a, int b, int c);
 int gm_AddObjekt(int a, int b, int c);
@@ -1501,7 +1500,6 @@ int gm_AddObjekt(int a, int b, int c);
  * (0x44 bytes, 17 dwords), clear the source, then account the produced goods
  * for the current season. */
 #if !defined(REBREW_SERVER)
-extern char gm_TownTable[];
 #endif
 /* ADDRESS: SERVER 0x10011940 */
 /* ADDRESS: SERVERDE 0x10010710 */

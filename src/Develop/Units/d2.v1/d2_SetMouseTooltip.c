@@ -9,7 +9,6 @@ void d2_SetMouseTooltip(char* text)
 	strcpy(d2_HoverTextBuffer, text);
 }
 #else
-extern char d2_HoverTextBuffer[];
 
 /* ADDRESS: GOLDTL 0x00475220 */
 /* ADDRESS: GOLDDE 0x00467f20 */

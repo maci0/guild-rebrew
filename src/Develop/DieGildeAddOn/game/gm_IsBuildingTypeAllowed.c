@@ -12,7 +12,6 @@ typedef struct Loc {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* g_entity_type_table;
-extern int gm_AllEntitiesControllable;
 int gm_GetBuildingTypeCategory(int id);
 int gm_MapBuildingCatToGuildSlot(int kind);
 

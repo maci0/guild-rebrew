@@ -6,9 +6,7 @@
 #define BUILDING_PROTOTYPE_ENTITY_CHAR
 #endif
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int io_RightButtonReleased;
 
 /* Inferred text-resource roles; indices agree in all three clients. */
 enum {

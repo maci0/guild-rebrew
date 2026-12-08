@@ -32,7 +32,6 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d3_SceneObjectHeadSentinel;
 extern char d3_SceneRootSentinel[];
-extern char* d3_SceneRootSentinelTail;
 
 void d3_VisitSceneObjects(D3_SCENE_CTX* s, D3_SCENE_OBJ* o, int mask, void* fn, void* ctx);
 void d3_TransferObjectSceneCallback(void);

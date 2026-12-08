@@ -71,7 +71,6 @@ typedef int D2_TEXT_COORD;
 
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern int d2_DefaultFont;
 extern char str_d2_ShowTxt[];
 extern char s_67d420[];
 

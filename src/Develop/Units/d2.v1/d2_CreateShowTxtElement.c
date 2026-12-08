@@ -18,9 +18,7 @@ int d2_CalcTextWidth(const char*, int);
 #define SHOWTXT_ALLOCATE d2_AllocGuiElement
 #define SHOWTXT_TAG ((const char*) 0x5fe95c)
 /* These four-byte globals supply the low-word views stored in Gold controls. */
-extern int d2_DefaultFontId;
 #define SHOWTXT_FONT d2_DefaultFontId
-extern int d2_FontHeight;
 #define SHOWTXT_HEIGHT d2_FontHeight
 #define SHOWTXT_SCREEN_HEIGHT d2_ScreenHeight
 #define SHOWTXT_SCREEN_WIDTH d2_ViewportWidth

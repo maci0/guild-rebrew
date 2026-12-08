@@ -10,7 +10,6 @@ extern char str_empty;
 extern double dbl_0_35;
 extern int d2_ObjektNameTable[];
 extern int gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 
 /* Out-parameter block of the entity search helper at 0x55be70. */
 typedef struct {

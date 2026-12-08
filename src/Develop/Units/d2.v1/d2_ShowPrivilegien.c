@@ -35,7 +35,6 @@ typedef struct Slot {
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern char str_dollar_C[];
 extern char str_dollar_A[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern volatile int gm_GameTicks;

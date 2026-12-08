@@ -4,7 +4,6 @@
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* ch_ActionQueuePool;
 extern int vfs_RootDir;
 extern char s_675504[];
 extern char s_6a24a8[];

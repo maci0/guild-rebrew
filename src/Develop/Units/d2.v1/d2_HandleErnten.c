@@ -27,7 +27,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_AllEntitiesControllable;
 extern char* g_14a555c;
 extern char* g_14a5558;
 extern int d2_ObjektNameTable[];

@@ -2,8 +2,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_empty[];
 /* ADDRESS: GOLD 0x005f3240 */
-extern int CursorOsBypass;
-extern int io_MouseLeftBound;
 extern int io_MouseTopBound;
 extern int io_MouseRightBound;
 extern int io_MouseBottomBound;

@@ -14,14 +14,9 @@ extern int d2_WindowDragSavedBottomBound;
 extern int d2_WindowDragSavedLeftBound;
 extern int d2_WindowDragSavedTopBound;
 extern int CursorOsBypass;
-extern int d2_MouseRightBoundary;
-extern int d2_MouseBottomBoundary;
 extern int io_MouseLeftBound;
-extern int d2_MouseTopBoundary;
 extern int d2_CityMapWidth;
 extern int d2_CityMapHeight;
-extern int d2_MouseX;
-extern int d2_MouseY;
 
 void io_SetMouseCursorPos(int x, int y);
 

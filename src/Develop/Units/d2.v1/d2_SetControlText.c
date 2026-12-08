@@ -49,7 +49,6 @@ typedef struct
 } D2_CTRL_TEXT_ENT;
 /* SIZE 0x2f4 */
 
-extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 D2_SHAPE_ENTRY* d2_GetBankEntry(int p, int i);

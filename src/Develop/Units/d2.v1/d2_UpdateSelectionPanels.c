@@ -5,7 +5,6 @@ typedef struct SelectProto { unsigned char kind; unsigned char rest[0x24c]; } Se
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
-extern char gm_InWorldHud;
 extern char* lpObjektePROT;
 #endif
 extern int d2_PlayerBarFormId;

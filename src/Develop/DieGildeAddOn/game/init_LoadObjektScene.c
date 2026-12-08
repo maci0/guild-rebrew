@@ -8,8 +8,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 extern char* lpObjektePROT;
-extern char gm_InWorldHud;
-extern int d2_SceneOverlayModalCount;
 extern char gm_ClientModeFlags;
 extern char d3_Universes[];
 extern char s_67d67c[];

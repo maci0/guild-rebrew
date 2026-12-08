@@ -50,12 +50,9 @@ extern char ls_SaveSlotIndex;
 typedef struct {
 	int v[0x2580];
 } Blob;
-extern unsigned short ls_SavePreviewPixels[];
 
 extern int vfs_RootDir;
-extern int d2_HoveredWindow;
 extern char* g_14ac64c;
-extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 

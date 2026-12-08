@@ -2,7 +2,6 @@
 typedef struct D2_SURF_VIEW D2_SURF_VIEW;
 void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, D2_SURF_VIEW* src, int a6, int a7, D2_SURF_VIEW* dst);
 extern void RunBidirectionalPathSearch(void);
-extern int d2_ScreenSurface;
 #define FRONT (*(D2_SURF_VIEW **) &d2_ScreenSurface)
 #define BACK (*(D2_SURF_VIEW **)0x6ed92c)
 /* ADDRESS: GOLD 0x0046cfc0 */

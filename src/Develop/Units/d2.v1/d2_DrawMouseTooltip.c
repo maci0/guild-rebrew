@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char d2_HoverTextBuffer[];
 extern char io_OptShowCursorTxt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

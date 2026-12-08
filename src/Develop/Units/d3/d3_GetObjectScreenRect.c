@@ -8,8 +8,6 @@ typedef struct Vec3 {
 	float z;
 } Vec3;
 
-extern float d3_ProjectionDist;
-extern float d3_ProjectionScaleY;
 
 void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 void d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);

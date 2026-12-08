@@ -6,7 +6,6 @@ extern char str_ob_KERKERPLAN[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-extern char gm_InWorldHud;
 extern char io_LastKeyScancode;
 extern char str_Pause[];
 extern char str_empty[];

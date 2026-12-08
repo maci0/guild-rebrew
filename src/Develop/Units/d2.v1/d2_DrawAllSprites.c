@@ -4,7 +4,6 @@
 
 int d2_DrawAnimatedSprite(int, int);
 
-extern int d2_ScreenSurface;
 void d2_DrawAllSprites(void)
 {
 	int p;

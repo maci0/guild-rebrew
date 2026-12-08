@@ -24,7 +24,6 @@ typedef struct Cmd {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeMinute;
 extern int g_7f4c0a;
 

@@ -18,7 +18,6 @@ extern int d2_ActionPopupSelectedIndex;
 extern struct slot* tp_d2_ActiveHudSlot;
 extern struct slot d2_ActionPopupSlots[16];
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 extern unsigned char gm_ClientModeFlags;
 

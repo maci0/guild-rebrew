@@ -8,7 +8,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern int gm_AllEntitiesControllable;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14b556c;
 

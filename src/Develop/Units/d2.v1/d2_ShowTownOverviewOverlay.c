@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_ScreenSurface;
 
 typedef struct D2_SURFACE_DIM {
 	int pad0;

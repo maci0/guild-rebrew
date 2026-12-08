@@ -59,7 +59,6 @@ char* d3_SpawnObject(int kind, char* name)
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern char s_67a3a0[];
 extern char s_67a384[];
-extern char d3_EditorModeEnabled;
 
 char* m_alloc(int size, char* tag);
 void strncpy(char* dst, char* src, int n);

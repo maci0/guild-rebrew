@@ -3473,7 +3473,6 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 extern unsigned short* lpObjekteINST;
-extern char* lpObjektePROT;
 #endif
 extern char* gm_CityEntity;
 
@@ -3844,7 +3843,6 @@ void gm_KillSpieler(unsigned int index, int arg2)
 #endif
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
-extern int gm_EntityCount;
 void gm_CleanupPlayerActions(void*);
 void he_NotifyStraftatExpired(void*, void*);
 void ch_DestroyCharacter(int*);

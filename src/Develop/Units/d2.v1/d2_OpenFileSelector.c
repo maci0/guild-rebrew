@@ -36,7 +36,6 @@ extern char* g_14ac654;
 extern char* d2_Controls;
 #endif
 extern char* d2_CurrentWindow;
-extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);

@@ -2,8 +2,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);

@@ -14,7 +14,6 @@ typedef struct D2_CONTROL_TL {
 #endif
 extern int d2_ObjektNameTable[];
 extern char gm_BuildingNameTable[];
-extern char d2_HoverTextBuffer[];
 extern int d2_OverlayAnimSlotId;
 extern char* sv_PrevHoveredSceneObject;
 extern char* sv_HoveredObjekt;

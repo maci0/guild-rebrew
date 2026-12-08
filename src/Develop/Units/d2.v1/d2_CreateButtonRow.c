@@ -11,7 +11,6 @@
 extern GOLD_GUI_WINDOW d2_Windows[0x60];
 #else
 extern Win_1015f40 d2_Windows[0x60];
-extern char* d2_Controls;
 #endif
 
 int d2_MeasureTextWidth(char* s, int font);

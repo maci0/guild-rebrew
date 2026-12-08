@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int *d2_TutorialState;
 extern int tp_d2_ActiveHudSlot;
-extern int d2_TutorialPaused;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_empty[];
 

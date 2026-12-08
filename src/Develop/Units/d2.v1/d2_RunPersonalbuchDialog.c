@@ -88,7 +88,6 @@ void* he_fn_Handlung(void);
 int gm_GetEntityRelation(int, int);
 void d2_SetLabelText(int, const char*);
 extern double dbl_128_0;
-extern double dbl_100_0;
 extern double dbl_0_00392156862745098;
 int d2_AddElementToWindow(int, int, int, int);
 int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);

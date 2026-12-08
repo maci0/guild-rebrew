@@ -48,7 +48,6 @@ extern char ai_TrackedGoodPlanCounts[];
 extern char ai_TrackedMeisterGoodsPlans[];
 extern char ai_MeisterDebugProdRecords[];
 extern char ai_TrackedGoodPlanEntries[];
-extern unsigned short gm_GameTimeHour;
 
 int gm_QueryEntities(int, int, int, int, int);
 void ai_CollectBuildingGoodsPlan(Bld*, int, int);

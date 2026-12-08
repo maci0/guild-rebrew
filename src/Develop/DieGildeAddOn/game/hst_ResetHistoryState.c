@@ -13,7 +13,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
 extern char str_historie_text_H_s[];
-extern int hst_HistoryTextSize;
 extern int hst_DueEventEndOffset;
 
 int sprintf(char*, char*, ...);

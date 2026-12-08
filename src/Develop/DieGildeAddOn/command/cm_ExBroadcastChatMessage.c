@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern volatile int gm_GameTicks;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 

@@ -1,6 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
-extern int d2_RenderSurfaceWidth;
 
 void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 {

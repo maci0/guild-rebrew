@@ -12,7 +12,6 @@ void cm_SendSellObjekt(int, int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
-extern int gm_LastStampedItemTime;
 extern int g_775324;
 extern int g_775328;
 extern unsigned short g_77532c;

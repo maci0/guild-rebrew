@@ -24,7 +24,6 @@ typedef struct Race {
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 extern char str_AI_Slots[];
 
 unsigned short gm_RandomMod(int n);
