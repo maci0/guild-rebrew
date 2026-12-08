@@ -5,12 +5,32 @@
 # widening belongs to the code fixes that clear them, verified per-file.
 # modernize-use-override is C++-only and can never fire on this C89 tree;
 # it was dropped (was enabled since the wholesale probe) so --list-checks
-# names only checks that can act. readability-redundant-inline-specifier
-# verified clean, e.g. on src/Develop/Units/Msx/GetSampleHandle.c.
+# names only checks that can act. The enabled set below was probed with
+# zero warnings on a spread of parseable TUs (plus the named probe), e.g.
+# src/Develop/Units/Msx/GetSampleHandle.c. Checks that named warnings in
+# that probe (readability-braces-around-statements,
+# performance-no-int-to-ptr, bugprone-implicit-widening-of-multiplication-result,
+# readability-isolate-declaration, misc-unused-parameters,
+# bugprone-reserved-identifier) stay off until their sites are fixed.
 Checks: >
   -*,
-  readability-redundant-inline-specifier
-WarningsAsErrors: 'readability-redundant-inline-specifier'
+  bugprone-branch-clone,
+  bugprone-infinite-loop,
+  bugprone-suspicious-semicolon,
+  bugprone-unused-return-value,
+  misc-redundant-expression,
+  readability-duplicate-include,
+  readability-redundant-inline-specifier,
+  readability-simplify-boolean-expr
+WarningsAsErrors: >
+  bugprone-branch-clone,
+  bugprone-infinite-loop,
+  bugprone-suspicious-semicolon,
+  bugprone-unused-return-value,
+  misc-redundant-expression,
+  readability-duplicate-include,
+  readability-redundant-inline-specifier,
+  readability-simplify-boolean-expr
 # Project headers only: system/SDK headers matched by the old catch-all
-# filter produced noise the enabled check never acted on.
+# filter produced noise the enabled checks never acted on.
 HeaderFilterRegex: "(^|/)src/.*"

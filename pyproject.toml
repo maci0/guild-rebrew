@@ -54,41 +54,37 @@ target-version = "py315"
 line-length = 100
 
 [tool.ruff.lint]
-# DTZ, RET, A, ASYNC, EXE, ICN, LOG, NPY, PD, PYI, Q, RSE, T10 and TID pass on
-# scripts+tests and are enabled outright. S is enabled with the subprocess and
-# assert uses below scoped per-file: these are local dev scripts and tests
-# driving trusted local tools, not shipped code, so the calls stay but a new
-# unscoped use fails. PLW1510 is enabled; its sites pass check=False.
-# ANN, FIX, G, YTT, PLE, RUF100 and PIE810 (TC scoped below) also pass and are
-# enabled outright; verified with `ruff check --select` on scripts+tests.
-# PLR5501/PLR1714 also pass (3 elif sites + 1 merged comparison fixed at
-# enable time); other PLR rules (complexity, magic values) sit at ceilings
-# equal to current maxima below (ratchet: lower a ceiling when a function
-# shrinks; a new violation above it fails).
-# PGH (no bare noqa), AIR/DJ/FLY/INT/SLOT/TD (DOC is preview-only; enabling
-# it needs `preview = true` and 124 fixes, left off), D100/D102, EM, FBT003, FURB,
-# ISC, PERF102/402/403, PTH, PLC0206, PLW2901, SLF, TRY003/TRY300 pass on
-# scripts+tests (verified with `ruff check --select`); their sites were
-# fixed at enable time. Complexity groups (C901/PLR091x, PLR2004) and T201
-# still fail and stay off, except ceilings below.
+# Every group below passes on scripts+tests (verified with
+# `ruff check --select <group>` plus the full select). S is enabled with the
+# subprocess and assert uses below scoped per-file: these are local dev
+# scripts and tests driving trusted local tools, not shipped code, so the
+# calls stay but a new unscoped use fails. DOC stays off: it is
+# preview-only and enabling it needs `preview = true`.
+# Still off, with sites counted at probe time: D101/D103 (docstrings on
+# public classes/functions), D205/D209/D401/D403/D413, FBT001/FBT002,
+# PERF401, PLC0415, PLR2004 (magic values are idiomatic here: exit codes,
+# argv indices, column limits), T201 (scripts print by design).
+# PLR0904/PLR0914/PLR0916/PLR1702 are preview-only; selecting them without
+# `preview = true` would silently do nothing, so they stay unselected.
+# PLR5501/PLR1714 pass (3 elif sites + 1 merged comparison fixed at enable
+# time); other PLR rules sit at ceilings equal to current maxima below
+# (ratchet: lower a ceiling when a function shrinks; a new violation above
+# it fails). D212 is the tree's docstring-summary style; D213 conflicts.
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
-  "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "DJ", "DTZ",
-  "EM101", "EM102", "ERA", "EXE", "FA", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF402", "PERF403", "PGH", "PIE810", "PT",
-  "PLC0206", "PLC0414", "PLC3002", "PLE", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLW0108", "PLW0133", "PLW0211", "PLW1510", "PLW2901", "PLR1714", "PLR5501",
-  "PTH110", "PTH123", "PYI", "Q", "RET", "RSE", "RUF005", "RUF012", "RUF013", "RUF015", "RUF016",
-  "RUF017", "RUF018", "RUF019", "RUF020", "RUF021", "RUF022", "RUF023", "RUF024",
-  "RUF026", "RUF030", "RUF034", "RUF036", "RUF037", "RUF040", "RUF041",
-  "RUF043", "RUF046", "RUF048", "RUF049", "RUF051", "RUF053", "RUF059", "RUF100",
-  "RUF006", "RUF007", "RUF008", "RUF009", "RUF010", "RUF028", "RUF032", "RUF033",
-  "RUF057", "RUF058", "RUF060", "RUF061", "RUF063", "RUF064", "RUF068", "RUF071",
-  "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY002", "TRY003", "TRY004", "TRY201", "TRY300", "TRY301", "TRY400", "TRY401",
-  "YTT", "D100", "D102",
+  "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "DJ", "DTZ",
+  "EM", "ERA", "EXE", "FA", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF102", "PERF402", "PERF403", "PGH", "PIE810", "PT",
+  "PLC0206", "PLC0414", "PLC3002", "PLE", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1704", "PLR1711", "PLR1714", "PLR1716", "PLR5501",
+  "PLW", "PTH", "PYI", "Q", "RET", "RSE", "RUF",
+  "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY",
+  "YTT", "D100", "D102", "D104", "D105", "D106", "D107",
+  "D200", "D201", "D202", "D210", "D211", "D212", "D214", "D215",
+  "D300", "D301", "D400", "D402", "D404", "D405", "D406", "D407",
+  "D408", "D409", "D410", "D411", "D412", "D414", "D415", "D416", "D417",
 ]
 ignore = ["E501"]
 # Ceilings at current maxima: new violations above them fail; lower when
-# functions shrink. PLR2004 stays off (magic values are idiomatic here:
-# exit codes, argv indices, column limits).
+# functions shrink. PLR2004 stays off (see above).
 [tool.ruff.lint.mccabe]
 max-complexity = 156
 [tool.ruff.lint.pylint]

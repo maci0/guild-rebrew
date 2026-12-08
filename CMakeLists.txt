@@ -479,7 +479,8 @@ if(EXISTS "${CLANGFORMAT_BIN}")
       # EXCLUDE_FROM_ALL: in-place formatting of every source is on request
       # (`--target clang-format`), never part of a plain build.
       add_custom_target(clang-format EXCLUDE_FROM_ALL
-        COMMAND ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt")
+        COMMAND ${CLANGFORMAT_BIN} -i "--files=${CMAKE_CURRENT_BINARY_DIR}/rebrew_sources.txt"
+        COMMENT "Format every reconstructed source in place")
     else()
       # Fail loudly: a silent skip makes --target clang-format vanish with no
       # configure-time signal that the host tool is too old.

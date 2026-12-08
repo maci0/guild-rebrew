@@ -243,7 +243,8 @@ if(REBREW_BUILD_GOLDTL)
       DEPENDS "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp" "${REBREW_BIN}"
       COMMENT "Compile the C++ CTL locale-global displacement (TL only)"
       VERBATIM)
-    add_custom_target(goldtl_ctl_locale DEPENDS "${_GOLDTL_CTL_STUB}")
+    add_custom_target(goldtl_ctl_locale DEPENDS "${_GOLDTL_CTL_STUB}"
+      COMMENT "Build the C++ CTL locale-global displacement stub")
     add_dependencies(europa1400gold_tl goldtl_ctl_locale)
     target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_CTL_STUB}")
     target_link_options(europa1400gold_tl PRIVATE
@@ -283,7 +284,8 @@ if(REBREW_BUILD_GOLDTL)
         "${REBREW_DOCKER_BIN}"
       COMMENT "Compile Europa1400Gold_TL resources with rc (MSVC 6)"
       VERBATIM)
-    add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}")
+    add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}"
+      COMMENT "Build the Europa1400Gold_TL resource file")
     add_dependencies(europa1400gold_tl goldtl_resource)
     target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_RES}")
 
@@ -305,6 +307,7 @@ foreach(_client europa1400gold europa1400gold_tl)
     add_custom_command(TARGET ${_client} PRE_LINK
       COMMAND "${CMAKE_COMMAND}" "-DMSS32_ARCHIVE=${MSS32_ARCHIVE}"
               -P "${PROJECT_SOURCE_DIR}/cmake/verify-mss32.cmake"
+      COMMENT "Verify the pinned Miles archive is the selected input"
       VERBATIM)
 
     # Client compilation uses each target's measured profile and runtime.

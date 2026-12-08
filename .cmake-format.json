@@ -6,7 +6,6 @@
   "lint": {
     "argument_var_pattern": "_?[a-z][a-z0-9_]*",
     "local_var_pattern": "_?[a-z][a-z0-9_]*|[A-Z][A-Z0-9_]*",
-    "private_var_pattern": "_(?:[a-z][a-z0-9_]*|[A-Z][A-Z0-9_]*)",
-    "disabled_codes": ["C0113"]
+    "private_var_pattern": "_(?:[a-z][a-z0-9_]*|[A-Z][A-Z0-9_]*)"
   }
 }
