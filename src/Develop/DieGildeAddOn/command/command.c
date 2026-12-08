@@ -1300,7 +1300,6 @@ dispatch_fn g_chain_handler_table[106] = {
 
 typedef unsigned long DWORD;
 
-extern int g_entity_id_counter;
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #ifdef __clang__
 #pragma clang diagnostic push

@@ -26,7 +26,6 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern HE_AP_EVENT he_ApEvents[256];	/* 0x007dcae0 */
 
 #pragma pack(2)
 typedef struct {
