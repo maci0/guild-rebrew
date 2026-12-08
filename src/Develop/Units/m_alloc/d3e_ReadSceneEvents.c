@@ -6,7 +6,7 @@ extern int d3e_EventHandlerResolver;
 #ifdef REBREW_GOLD
 int vfs_ReadDword(void* stream, void* dst);
 #else
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
 char* vfs_ReadCString(void* stream, char* text);
 int d3_FindSceneEventId(char*);
@@ -25,7 +25,7 @@ void d3e_ReadSceneEvents(void* r)
 #ifdef REBREW_GOLD
 	vfs_ReadDword(r, &n);
 #else
-	fcn_004011f0(r, &n);
+	vfs_ReadDwordTL(r, &n);
 #endif
 	for (i = 0; i < n; i++) {
 		vfs_ReadCString(r, name);

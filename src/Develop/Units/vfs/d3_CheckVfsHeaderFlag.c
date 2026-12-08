@@ -5,7 +5,7 @@ extern struct VFS_DIR* vfs_RootDir;
 
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 int vfs_ReadByte(void* stream, void* dst);
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDDE 0x00444d00 */
@@ -22,9 +22,9 @@ char d3_CheckVfsHeaderFlag(char* name)
 	if (h != 0) {
 		vfs_ReadData((char*) &magic, 4, 1, h);
 		vfs_ReadByte(h, &c);
-		fcn_004011f0(h, &v);
+		vfs_ReadDwordTL(h, &v);
 		vfs_ReadByte(h, &c);
-		fcn_004011f0(h, &v);
+		vfs_ReadDwordTL(h, &v);
 		vfs_ReadByte(h, &c);
 		if (c == 2) {
 			vfs_ReadByte(h, &c);

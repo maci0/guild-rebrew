@@ -1,6 +1,6 @@
 
 
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443620 */
 void d3_SkipMatDword(void* stream)
@@ -8,5 +8,5 @@ void d3_SkipMatDword(void* stream)
 	int x;
 
 	x = 0;
-	fcn_004011f0(stream, &x);
+	vfs_ReadDwordTL(stream, &x);
 }

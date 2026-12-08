@@ -75,7 +75,7 @@ struct Node {
 	int i220;
 };
 
-void fcn_004011f0(int, unsigned char);
+void vfs_ReadDwordTL(int, unsigned char);
 void vfs_WriteCString(int, char*);
 void vfs_WriteVec3(int, float*);
 void vfs_WriteDword(int, int);
@@ -91,7 +91,7 @@ void wr_object(int stream, Node* n)
 	int i;
 	Node* p2;
 
-	fcn_004011f0(stream, (n->b211 >> 1) & 1);
+	vfs_ReadDwordTL(stream, (n->b211 >> 1) & 1);
 	if ((n->b211 & 2) == 0)
 		goto tail;
 	kind = n->type;
@@ -107,17 +107,17 @@ void wr_object(int stream, Node* n)
 	vfs_WriteDword(stream, n->i200);
 	vfs_WriteDword(stream, n->i220);
 	vfs_WriteDword(stream, kind);
-	fcn_004011f0(stream, n->type == 1);
+	vfs_ReadDwordTL(stream, n->type == 1);
 	switch (kind) {
 	case d3_OBJECT_HIDDEN:
 	case d3_OBJECT_MODEL:
-		fcn_004011f0(stream, n->flags >> 7);
-		fcn_004011f0(stream, (n->flags >> 5) & 1);
-		fcn_004011f0(stream, (n->b211 >> 2) & 1);
-		fcn_004011f0(stream, (n->b212 >> 2) & 3);
-		fcn_004011f0(stream, (n->b212 >> 4) & 1);
-		fcn_004011f0(stream, (n->b212 >> 5) & 1);
-		fcn_004011f0(stream, (n->b212 >> 6) & 1);
+		vfs_ReadDwordTL(stream, n->flags >> 7);
+		vfs_ReadDwordTL(stream, (n->flags >> 5) & 1);
+		vfs_ReadDwordTL(stream, (n->b211 >> 2) & 1);
+		vfs_ReadDwordTL(stream, (n->b212 >> 2) & 3);
+		vfs_ReadDwordTL(stream, (n->b212 >> 4) & 1);
+		vfs_ReadDwordTL(stream, (n->b212 >> 5) & 1);
+		vfs_ReadDwordTL(stream, (n->b212 >> 6) & 1);
 		vfs_WriteDword(stream, n->i214);
 		if (n->model != 0) {
 			vfs_WriteDword(stream, n->model->count);
@@ -135,7 +135,7 @@ void wr_object(int stream, Node* n)
 	case d3_OBJECT_CAMERA:
 		vfs_WriteVec3(stream, &n->pos.x);
 		vfs_WriteVec3(stream, &n->v84.x);
-		fcn_004011f0(stream, n->b211 & 1);
+		vfs_ReadDwordTL(stream, n->b211 & 1);
 		if (n->b211 & 1) {
 			vfs_WriteVec3(stream, &n->v5c.x);
 			vfs_WriteVec3(stream, &n->v90.x);
@@ -146,7 +146,7 @@ void wr_object(int stream, Node* n)
 		}
 		break;
 	case 0:
-		fcn_004011f0(stream, n->b211 & 1);
+		vfs_ReadDwordTL(stream, n->b211 & 1);
 		vfs_WriteDword(stream, n->i68);
 		vfs_WriteVec3(stream, &n->pos.x);
 		vfs_WriteVec3(stream, &n->v5c.x);
@@ -156,8 +156,8 @@ void wr_object(int stream, Node* n)
 	case 6:
 	case 7:
 	case 8:
-		fcn_004011f0(stream, (n->flags >> 5) & 1);
-		fcn_004011f0(stream, (n->b211 >> 4) & 1);
+		vfs_ReadDwordTL(stream, (n->flags >> 5) & 1);
+		vfs_ReadDwordTL(stream, (n->b211 >> 4) & 1);
 		vfs_WriteDword(stream, *(int*) &n->v90.x);
 		vfs_WriteDword(stream, *(int*) &n->v90.y);
 		vfs_WriteDword(stream, *(int*) &n->v90.z);
@@ -184,7 +184,7 @@ void wr_object(int stream, Node* n)
 tail:
 	for (p2 = n->child; p2 != 0 && (p2->b211 & 2) == 0; p2 = p2->next)
 		;
-	fcn_004011f0(stream, p2 != 0);
+	vfs_ReadDwordTL(stream, p2 != 0);
 	if (p2 != 0)
 		wr_object(stream, p2);
 	for (p2 = n->next; p2 != 0; p2 = p2->next) {
@@ -193,7 +193,7 @@ tail:
 		if ((p2->b211 & 2) != 0)
 			break;
 	}
-	fcn_004011f0(stream, p2 != 0);
+	vfs_ReadDwordTL(stream, p2 != 0);
 	if (p2 != 0)
 		wr_object(stream, p2);
 	d3_WriteEventTable(stream, n->event);

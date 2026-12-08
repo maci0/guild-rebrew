@@ -8,7 +8,7 @@
 int vfs_ReadByte(void* stream, void* dst);
 char* vfs_ReadCString(void* stream, char* dst);
 int vfs_ReadDword(void* stream, void* dst);
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
 void ReportClientMessage(const char* msg);
 void d3_SetNodePosition(char* object, void* vector);
@@ -69,12 +69,12 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 		if (b != 0) {
 		vfs_ReadCString(stream, name);
 		if (version >= 0x3a6c00b2u) {
-			fcn_004011f0(stream, &aux_a);
+			vfs_ReadDwordTL(stream, &aux_a);
 		}
 		if (version >= 0x3a6c00abu) {
-			fcn_004011f0(stream, &aux_b);
+			vfs_ReadDwordTL(stream, &aux_b);
 		}
-		fcn_004011f0(stream, &type);
+		vfs_ReadDwordTL(stream, &type);
 		if (version < 0x3a6c00a6u) {
 			marker = 0;
 			switch (type) {
@@ -152,8 +152,8 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					}
 				}
 			}
-			fcn_004011f0(stream, &type);
-			fcn_004011f0(stream, &type);
+			vfs_ReadDwordTL(stream, &type);
+			vfs_ReadDwordTL(stream, &type);
 			if (version >= 0x3a6c00a4u) {
 				if (type > 0) {
 					vfs_ReadCString(stream, name);
@@ -239,7 +239,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				vfs_ReadVec3(stream, object + 0x84);
 				if (version >= 0x3a6c00acu) {
 					vfs_ReadDword(stream, RD_LIGHTS(object) + 0x198);
-					fcn_004011f0(stream, RD_LIGHTS(object) + 0x19c);
+					vfs_ReadDwordTL(stream, RD_LIGHTS(object) + 0x19c);
 				}
 				off = 0;
 				for (start = 0; start < count; start++) {
@@ -251,7 +251,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					vfs_ReadVec3(stream, RD_LIGHTS(object) + off * 0x38 + 0x0c);
 					if (version >= 0x3a6c00acu) {
 						vfs_ReadDword(stream, RD_LIGHTS(object) + off * 0x38 + 0x30);
-						fcn_004011f0(stream, RD_LIGHTS(object) + off * 0x38 + 0x34);
+						vfs_ReadDwordTL(stream, RD_LIGHTS(object) + off * 0x38 + 0x34);
 					}
 					off++;
 				}

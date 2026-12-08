@@ -8403,11 +8403,11 @@ measured_at = "2026-12-07T09:44:56+00:00"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-07T09:43:41+00:00"
-file = "src/Develop/Units/vfs/vfs_low.c"
-symbol = "_fcn_004011f0"
+updated_at = "2026-12-08T00:45:46+00:00"
+file = "src/Develop/Units/vfs/vfs_WriteByte.c"
+symbol = "_vfs_WriteByte"
 kind = "FUNCTION"
-name = "fcn_004011f0"
+name = "vfs_WriteByte"
 similarity = 100.0
 
 ["GOLD.0x004011f0".verification]
@@ -144300,12 +144300,12 @@ kind = "FUNCTION"
 ["GOLDTL.0x004011f0"]
 size = 23
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-07T09:43:47+00:00"
+updated_by = "rename"
+updated_at = "2026-12-08T00:56:52+00:00"
 file = "src/Develop/Units/vfs/vfs_low.c"
-symbol = "_fcn_004011f0"
+symbol = "_vfs_ReadDwordTL"
 kind = "FUNCTION"
-name = "fcn_004011f0"
+name = "vfs_ReadDwordTL"
 similarity = 100.0
 
 ["GOLDTL.0x004011f0".verification]

@@ -21,7 +21,7 @@ int CloseVfsStream(void* stream);
 int vfs_ReadByte(void* stream, void* dst);
 char* vfs_ReadCString(void* stream, char* dst);
 int vfs_ReadDword(void* stream, void* dst);
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
 void ReportClientMessage(const char* msg);
 void d3_SetNodePosition(char* object, int* vector);
@@ -76,7 +76,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	if (s == 0) {
 		return 0;
 	}
-	fcn_004011f0(s, &version);
+	vfs_ReadDwordTL(s, &version);
 	if ((version & 0xffff0000) != 0x3a6c0000 || version < 0x3a6c0001) {
 		if (stream == 0) {
 			CloseVfsStream(s);
@@ -102,10 +102,10 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			 * row counter of the geometry loop. */
 			index = 0;
 			if (version >= 0x3a6c00b7) {
-				fcn_004011f0(s, &index);
+				vfs_ReadDwordTL(s, &index);
 			}
 			*(int*) (d3_ActiveScene + 0xb4) = index;
-			fcn_004011f0(s, &fog_color);
+			vfs_ReadDwordTL(s, &fog_color);
 			vfs_ReadDword(s, &fog_a);
 			vfs_ReadDword(s, &fog_b);
 			d3_SetFog(fog_a, fog_b, fog_color);
@@ -141,7 +141,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 						 * object count read after the geometry block. */
 						count = 0;
 						do {
-							fcn_004011f0(s, &color);
+							vfs_ReadDwordTL(s, &color);
 							vfs_ReadDword(s, &discarded);
 							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].color = color;
 							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].f4 = discarded;
@@ -157,7 +157,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		if (d3_MegaCamera != 0) {
 			d3_DisposeObject(d3_MegaCamera);
 		}
-		fcn_004011f0(s, &count);
+		vfs_ReadDwordTL(s, &count);
 		index = 0;
 		if (count > 0) {
 			do {

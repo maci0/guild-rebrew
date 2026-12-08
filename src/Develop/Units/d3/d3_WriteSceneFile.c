@@ -11,7 +11,7 @@ int vfs_Tfopen(char*, const char*, int);
 void vfs_WriteDword(int, unsigned int);
 void vfs_WriteCString(int, char*);
 void vfs_WriteVec3(int, int*);
-void fcn_004011f0(int, unsigned char);
+void vfs_ReadDwordTL(int, unsigned char);
 int d3_GetNextSceneNode(int);
 void wr_object(int, int);
 void d3_SaveFloor(int, char*);
@@ -67,7 +67,7 @@ void d3_WriteSceneFile(char* path, int supplied)
         wr_object(stream, node);
         node = d3_GetNextSceneNode(node);
     }
-    fcn_004011f0(stream, d3_CurrentFloor != 0);
+    vfs_ReadDwordTL(stream, d3_CurrentFloor != 0);
     if (d3_CurrentFloor)
         d3_SaveFloor(stream, (char*) d3_CurrentFloor);
     d3_WriteEventTable(stream, *(struct Event**) (d3_ActiveScene + 0x3c8));

@@ -2,7 +2,7 @@
 #include "Develop/Units/vfs/vfs.h"
 extern char d3_FlInfoChunkTable[];
 int vfs_ReadData(char* buf, int size, int count, char* stream);
-int fcn_004011f0(void* a, void* b);
+int vfs_ReadDwordTL(void* a, void* b);
 
 /* ADDRESS: GOLDTL 0x0044e190 */
 /* ADDRESS: GOLDDE 0x00443e80 */
@@ -14,7 +14,7 @@ void d3_LoadFlInfoChunks(void* magic, int info)
 	h = magic;
 	vfs_ReadData((char*) &magic, 4, 1, h);
 	if (vfs_ReadStreamToken(h) == 0x2e) {
-		fcn_004011f0(h, &v);
+		vfs_ReadDwordTL(h, &v);
 		d3_DispatchBinaryChunks(h, (char*) &d3_FlInfoChunkTable, 7, info);
 	}
 }

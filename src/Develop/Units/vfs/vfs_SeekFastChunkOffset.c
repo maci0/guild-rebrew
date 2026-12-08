@@ -4,7 +4,7 @@ extern char str_rb[3];
 extern struct VFS_DIR* vfs_RootDir;
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 int vfs_ReadStreamToken(void* h);
-int fcn_004011f0(void* a, void* x);
+int vfs_ReadDwordTL(void* a, void* x);
 int vfs_fseek(char* s, int off, int whence);
 
 /* ADDRESS: GOLDTL 0x0044f010 */
@@ -23,8 +23,8 @@ int vfs_SeekFastChunkOffset(char* a1)
 		result = vfs_TellStream(stream);
 		marker = vfs_ReadStreamToken(stream);
 		if (marker == 0x2d) {
-			fcn_004011f0(stream, &a1);
-			fcn_004011f0(stream, &local[0]);
+			vfs_ReadDwordTL(stream, &a1);
+			vfs_ReadDwordTL(stream, &local[0]);
 			if (local[0] == 0xfab50005) {
 				CloseVfsStream(stream);
 				return result;
@@ -34,7 +34,7 @@ int vfs_SeekFastChunkOffset(char* a1)
 			CloseVfsStream(stream);
 			return -1;
 		} else {
-			fcn_004011f0(stream, &a1);
+			vfs_ReadDwordTL(stream, &a1);
 			vfs_fseek(stream, a1, 1);
 		}
 	}

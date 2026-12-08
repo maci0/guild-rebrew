@@ -1,6 +1,6 @@
 
 
-int fcn_004011f0(void* f, void* x);
+int vfs_ReadDwordTL(void* f, void* x);
 int vfs_fseek(char* f, int off, int whence);
 #include "Develop/Units/Error/error_message.h"
 void* m_alloc(int size, const char* tag);
@@ -11,8 +11,8 @@ int bio_rd_array_debug(void* f, int count, void** out, const char* tag)
 	int size;
 	int n;
 
-	fcn_004011f0(f, &size);
-	fcn_004011f0(f, &n);
+	vfs_ReadDwordTL(f, &size);
+	vfs_ReadDwordTL(f, &n);
 	if (n != count) {
 		vfs_fseek(f, n * size, 1);
 		*out = 0;

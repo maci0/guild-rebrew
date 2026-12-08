@@ -68,7 +68,7 @@ typedef struct FLOOR_OBJ {
 int ReportClientMessage(char*);
 char* vfs_ReadCString(char*, char*);
 int vfs_ReadByte(char*, char*);
-int fcn_004011f0(char*, int*);
+int vfs_ReadDwordTL(char*, int*);
 int vfs_ReadDword(char*, float*);
 int ReadVfsFourDwords(char*, void*);
 int vfs_ReadVec3(char*, void*);
@@ -135,7 +135,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		}
 		vfs_ReadCString(stream, desc.name);
 		if (desc.name[0] != 0 && version >= 0x3a6c00ad) {
-			fcn_004011f0(stream, &desc.listA);
+			vfs_ReadDwordTL(stream, &desc.listA);
 			bio_rd_array_quick(stream, desc.listA, &desc.listB);
 			if (version >= 0x3a6c00bb) {
 				bio_rd_array_quick(stream, desc.listA * 4, &desc.listC);
@@ -144,7 +144,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		if (version >= 0x3a6c00aa) {
 			vfs_ReadByte(stream, &flag);
 			if (flag != 0) {
-				fcn_004011f0(stream, &desc.count);
+				vfs_ReadDwordTL(stream, &desc.count);
 				if (desc.count > 0) {
 					if (version >= 0x3a6c00ad) {
 						bio_rd_array_quick(stream, desc.listA, &desc.listD);
@@ -196,7 +196,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 						}
 						ReadVfsFourDwords(stream, desc.recs[saved].extra);
 						if (version >= 0x3a6c00b9) {
-							fcn_004011f0(stream, &handle); desc.recs[saved].tail = handle;
+							vfs_ReadDwordTL(stream, &handle); desc.recs[saved].tail = handle;
 						} else {
 							desc.recs[saved].tail = 0;
 						}

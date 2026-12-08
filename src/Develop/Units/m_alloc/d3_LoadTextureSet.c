@@ -3,7 +3,7 @@ extern int vfs_RootDir;
 
 char* d3_AppendVfsAssetPath(char*, char*);
 void* vfs_Tfopen(const char*, const char*, void*);
-int fcn_004011f0(void*, void*);
+int vfs_ReadDwordTL(void*, void*);
 char* vfs_ReadCString(void*, char*);
 void CloseVfsStream(void*);
 
@@ -21,10 +21,10 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 		if (f != 0) {
 			f = vfs_Tfopen(f, "rb", vfs_RootDir);
 			if (f != 0) {
-				fcn_004011f0(f, &w);
+				vfs_ReadDwordTL(f, &w);
 				if (w == 0x23f209ae) {
-					fcn_004011f0(f, &w);
-					fcn_004011f0(f, &h);
+					vfs_ReadDwordTL(f, &w);
+					vfs_ReadDwordTL(f, &h);
 					if (w > 0 && h > 0) {
 						if (*tex != 0) {
 							m_FreeTracked(*tex);

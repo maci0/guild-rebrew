@@ -5,7 +5,7 @@ extern char gm_GameTicks[];
 void d3_FreeObjectAnimation(void*);
 char* d3_AppendVfsAssetPath(char*, char*);
 void* vfs_Tfopen(const char*, const char*, void*);
-int fcn_004011f0(void*, void*);
+int vfs_ReadDwordTL(void*, void*);
 char* m_alloc(int, char*);
 int bio_rd_array_quick(void*, int, void**);
 void ReportClientMessage(const char*);
@@ -36,11 +36,11 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 	p = d3_AppendVfsAssetPath(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
 		h = vfs_Tfopen(p, (char*) &str_rb, *(void**) &vfs_RootDir);
-		fcn_004011f0(h, &hdr);
+		vfs_ReadDwordTL(h, &hdr);
 		if (hdr == 0x3a610001) {
 			r = m_alloc(0x44, "d3_io:ObjAnim");
-			fcn_004011f0(h, r);
-			fcn_004011f0(h, r + 0x2c);
+			vfs_ReadDwordTL(h, r);
+			vfs_ReadDwordTL(h, r + 0x2c);
 			((unsigned char*) r)[0x2d] &= 0xdf;
 			((unsigned char*) r)[0x34] =
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2)

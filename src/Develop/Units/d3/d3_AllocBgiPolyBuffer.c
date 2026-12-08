@@ -16,7 +16,7 @@ void d3_AllocBgiPolyBuffer(void* stream, char* object)
 	}
 }
 #else
-int fcn_004011f0(void* a, void* b);
+int vfs_ReadDwordTL(void* a, void* b);
 void* m_alloc(int size, char* tag);
 
 /* ADDRESS: GOLDTL 0x0044dfb0 */
@@ -26,7 +26,7 @@ void d3_AllocBgiPolyBuffer(void* a, char* s)
 	int* n;
 
 	n = (int*) (s + 0x14);
-	fcn_004011f0(a, n);
+	vfs_ReadDwordTL(a, n);
 	if (*n > 0 && *(void**) (s + 0x20) == 0) {
 		*(int*) (s + 0x18) = 0;
 		*(int*) (s + 0x1c) = 0;

@@ -14,7 +14,7 @@ typedef struct {
 	char pad2c[0xc];
 } D3_FACE_MAT_REC;
 
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 char* vfs_ReadByte(void* stream, void* dst);
 
 /* ADDRESS: GOLDTL 0x0044de70 */
@@ -25,7 +25,7 @@ void d3_ReadFaceMaterialId(void* stream, D3_MESH_STREAM_CTX* c)
 
 	((D3_FACE_MAT_REC*) c->recs)[c->n].f24 = -1;
 	if (c->f0c > 0xfe) {
-		fcn_004011f0(stream, &((D3_FACE_MAT_REC*) c->recs)[c->n].f28);
+		vfs_ReadDwordTL(stream, &((D3_FACE_MAT_REC*) c->recs)[c->n].f28);
 		c->n++;
 		return;
 	}

@@ -5,21 +5,18 @@ extern struct VFS_DIR* vfs_RootDir;
 
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 int vfs_ReadStreamToken(void*);
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 int vfs_fseek(void*, int, int);
 #include "Develop/Units/vfs/vfs.h"
 extern char str_rb[3];
 
 #if defined(REBREW_GOLD)
-/* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0, not 0x4011f0. */
+/* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0 (vfs_ReadDword), not 0x4011f0. */
 int vfs_ReadDword(void*, void*);
-#define fcn_004011f0 vfs_ReadDword
-#define FAST_CHUNK_MODE str_rb
-#define FAST_CHUNK_ROOT vfs_RootDir
-#else
-#define FAST_CHUNK_MODE str_rb
-#define FAST_CHUNK_ROOT vfs_RootDir
+#define vfs_ReadDwordTL vfs_ReadDword
 #endif
+#define FAST_CHUNK_MODE str_rb
+#define FAST_CHUNK_ROOT vfs_RootDir
 
 /* ADDRESS: GOLDDE 0x00444db0 */
 void* vfs_OpenFastChunk(char* name)
@@ -38,8 +35,8 @@ void* vfs_OpenFastChunk(char* name)
 	for (;;) {
 		t = vfs_ReadStreamToken(h);
 		if (t == 0x2d) {
-			fcn_004011f0(h, &size);
-			fcn_004011f0(h, &id);
+			vfs_ReadDwordTL(h, &size);
+			vfs_ReadDwordTL(h, &id);
 			if (id == 0xfab50005) {
 				return h;
 			}
@@ -49,7 +46,7 @@ void* vfs_OpenFastChunk(char* name)
 				CloseVfsStream(h);
 				return 0;
 			}
-			fcn_004011f0(h, &size);
+			vfs_ReadDwordTL(h, &size);
 			vfs_fseek(h, size, 1);
 		}
 	}

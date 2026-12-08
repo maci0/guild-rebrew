@@ -16,7 +16,7 @@ extern char str_rb[3];
 void* vfs_Tfopen(const char*, const char*, void*);
 int vfs_ReadData(char*, int, int, void*);
 int vfs_ReadStreamToken(void*);
-int fcn_004011f0(void*, void*);
+int vfs_ReadDwordTL(void*, void*);
 int vfs_ReadByte(void*, void*);
 void vfs_ReadCString(void*, char*);
 void vfs_ReadVec3(void*, void*);
@@ -100,9 +100,9 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 	if (stream != 0) {
 		vfs_ReadData(v10, 4, 1, stream);
 		if (vfs_ReadStreamToken(stream) == 0x30) {
-			fcn_004011f0(stream, &v11);
+			vfs_ReadDwordTL(stream, &v11);
 			if (vfs_ReadStreamToken(stream) == 1) {
-				fcn_004011f0(stream, &v11);
+				vfs_ReadDwordTL(stream, &v11);
 				if ((unsigned int) v11 > 0xabcd0001) {
 					CloseVfsStream(stream);
 					return 0;
@@ -110,7 +110,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 			}
 			v3 = vfs_ReadStreamToken(stream);
 			if (v3 == 0x23) {
-				fcn_004011f0(stream, &frameCount);
+				vfs_ReadDwordTL(stream, &frameCount);
 				if (frameCount > 0) {
 					animation = m_alloc(0x16c, ANIM_STR_ALLOC1);
 					strncpy(animation, name, 0x3f);
@@ -133,33 +133,33 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x37) {
-				fcn_004011f0(stream, &v15);
+				vfs_ReadDwordTL(stream, &v15);
 				if (animation != 0) {
 					((D3_ANIM*) animation)->f_144 = v15;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x36) {
-				fcn_004011f0(stream, &v16);
+				vfs_ReadDwordTL(stream, &v16);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x34) {
-				fcn_004011f0(stream, &v17);
+				vfs_ReadDwordTL(stream, &v17);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x35) {
-				fcn_004011f0(stream, &v18);
+				vfs_ReadDwordTL(stream, &v18);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x29) {
-				fcn_004011f0(stream, &v19);
+				vfs_ReadDwordTL(stream, &v19);
 				if (animation != 0) {
 					((D3_ANIM*) animation)->f_150 = v19;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x2a) {
-				fcn_004011f0(stream, &v20);
+				vfs_ReadDwordTL(stream, &v20);
 				if (animation != 0) {
 					((D3_ANIM*) animation)->f_154 = v20;
 				}
@@ -175,7 +175,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				v29 = 0;
 				for (v30 = 0; v30 < v16; v30++) {
 					if (v3 == 0x18) {
-						fcn_004011f0(stream, &v21);
+						vfs_ReadDwordTL(stream, &v21);
 						if (animation != 0) {
 							*(int*) (v11 * 0xc0
 								+ (int) ((D3_ANIM*) animation)->f_15c) = v21;
@@ -184,7 +184,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					}
 					v22 = 0;
 					if (v13 != 0 && v3 == 0x19) {
-						fcn_004011f0(stream, &v22);
+						vfs_ReadDwordTL(stream, &v22);
 						if (animation != 0) {
 							if (((D3_ANIM*) animation)->f_140 != 0) {
 								if (v17 == -1
@@ -253,7 +253,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 						}
 					}
 					if (v14 != 0 && v3 == 0x1a) {
-						fcn_004011f0(stream, &v24);
+						vfs_ReadDwordTL(stream, &v24);
 						v3 = vfs_ReadStreamToken(stream);
 						if (v3 == 0x22) {
 							v3 = 0;

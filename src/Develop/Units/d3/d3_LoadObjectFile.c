@@ -3,7 +3,7 @@ extern void* vfs_RootDir;
 extern unsigned char d3_MissingLodFlag;
 
 void* vfs_Tfopen(const char*, const char*, void*);
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 void CloseVfsStream(void* f);
 void d3_AppendObjectSibling(char* object, char* sibling);
 void d3_AttachSceneNode(char* object, char* child);
@@ -28,11 +28,11 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 		s = vfs_Tfopen(path, str_rb, vfs_RootDir);
 	}
 	if (s != 0) {
-		fcn_004011f0(s, &magic);
+		vfs_ReadDwordTL(s, &magic);
 		if ((magic & 0xffff0000) == 0x3a6c0000) {
 			if (magic >= 0x3a6c00ae) {
 				d3_MissingLodFlag = 0;
-				fcn_004011f0(s, &count);
+				vfs_ReadDwordTL(s, &count);
 				for (i = 0; i < count; i++) {
 					object = rd_object(s, parent, magic, 1);
 					if (result != 0 && object != 0 && parent != 0) {

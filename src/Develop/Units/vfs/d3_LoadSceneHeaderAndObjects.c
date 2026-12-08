@@ -21,7 +21,7 @@ extern VECTOR3 d3_SceneLightingVec;
 extern char d3_CurrentLightingPreset[];
 
 void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int fcn_004011f0(void* stream, void* dst);
+int vfs_ReadDwordTL(void* stream, void* dst);
 int vfs_ReadDword(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
 int vfs_ReadByte(void* stream, void* dst);
@@ -52,13 +52,13 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 	if (s == 0) {
 		return;
 	}
-	fcn_004011f0(s, &ver);
+	vfs_ReadDwordTL(s, &ver);
 	if ((ver & 0xffff0000) == 0x3a6c0000 && ver >= 0x3a6c00b9) {
 		n = d3_GetSceneVersionSlotCount(ver);
 		vfs_ReadDword(s, &f);
 		vfs_ReadVec3(s, &d3_SceneAmbientColor);
 		vfs_ReadVec3(s, &d3_SceneLightingVec);
-		fcn_004011f0(s, &color);
+		vfs_ReadDwordTL(s, &color);
 		vfs_ReadDword(s, &f);
 		vfs_ReadDword(s, &g);
 		d3_SetFog(f, g, color);
@@ -66,7 +66,7 @@ void d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a);
 			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b);
 			for (k = 0; k < 6; k++) {
-				fcn_004011f0(s, &col);
+				vfs_ReadDwordTL(s, &col);
 				((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].color = col;
 				vfs_ReadDword(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].f4);
 				vfs_ReadDword(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].f8);

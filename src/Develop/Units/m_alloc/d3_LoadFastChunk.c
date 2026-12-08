@@ -11,7 +11,7 @@ typedef struct {
 void* m_alloc(int size, char* tag);
 void* vfs_OpenFastChunk(unsigned int a0);
 char* strncpy(char* dest, char* src, int count);
-void fcn_004011f0(void* a0, void* a1);
+void vfs_ReadDwordTL(void* a0, void* a1);
 void vfs_ReadCString(void* a0, char* a1);
 void vfs_ReadByte(void* a0, void* a1);
 void vfs_ReadDword(void* a0, void* a1);
@@ -57,9 +57,9 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 	if (inputStream != 0) {
 		chunk = m_alloc(0x2a4, "d3_io_fl:LoadFastChunk(obj)");
 		strncpy((char*)chunk, (char*)a1, 0x3f);
-		fcn_004011f0(inputStream, ((unsigned char *) chunk) + 0x1e4);
-		fcn_004011f0(inputStream, ((unsigned char *) chunk) + 0x44);
-		fcn_004011f0(inputStream, ((unsigned char *) chunk) + 0x4c);
+		vfs_ReadDwordTL(inputStream, ((unsigned char *) chunk) + 0x1e4);
+		vfs_ReadDwordTL(inputStream, ((unsigned char *) chunk) + 0x44);
+		vfs_ReadDwordTL(inputStream, ((unsigned char *) chunk) + 0x4c);
 		v11 = chunk->f_44;
 		if (v11 > 0) {
 			*(unsigned int*)(((unsigned char *) chunk) + 0x40) = (unsigned int)m_alloc((v11 * 3 + 0x18) * 8, "d3_io_fl:LoadFastChunk(pol)");
@@ -79,9 +79,9 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 		if (chunk->f_4c > 0) {
 			do {
 				v10 = v11 * 0x38;
-				fcn_004011f0(inputStream, (void*)(v10 + 0x18 + chunk->f_48));
-				fcn_004011f0(inputStream, (void*)(v10 + 0x1c + chunk->f_48));
-				fcn_004011f0(inputStream, (void*)(v10 + 0x20 + chunk->f_48));
+				vfs_ReadDwordTL(inputStream, (void*)(v10 + 0x18 + chunk->f_48));
+				vfs_ReadDwordTL(inputStream, (void*)(v10 + 0x1c + chunk->f_48));
+				vfs_ReadDwordTL(inputStream, (void*)(v10 + 0x20 + chunk->f_48));
 				vfs_ReadVec3(inputStream, v14);
 				*(float*)(v10 + chunk->f_48) = v14[0];
 				*(float*)(v10 + 8 + chunk->f_48) = v14[1];
@@ -93,7 +93,7 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 				vfs_ReadVec3(inputStream, (void*)(v10 + 0x2c + chunk->f_48));
 				*(unsigned int*)(v10 + 0x24 + chunk->f_48) = 0xffffffff;
 				if (chunk->f_1e4 > 0xfe) {
-					fcn_004011f0(inputStream, (void*)(v10 + 0x28 + chunk->f_48));
+					vfs_ReadDwordTL(inputStream, (void*)(v10 + 0x28 + chunk->f_48));
 				} else {
 					vfs_ReadByte(inputStream, &v15);
 					if ((v15 & 0xff) != 0xff) {
@@ -190,7 +190,7 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 				v28 += 1;
 			} while (v28 < chunk->f_1e4);
 		}
-		fcn_004011f0(inputStream, &v25);
+		vfs_ReadDwordTL(inputStream, &v25);
 		chunk->f_2a0 = (v25 & 0xff);
 		v11 = 0;
 		if (v25 > 0) {
