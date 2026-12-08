@@ -78,15 +78,18 @@ def _resolve_local_include(inc: str, includer: Path, root: Path) -> Path | None:
 
 
 def load_type_bound_paths(root: Path) -> set[Path]:
-    """Return resolved paths referenced by ``rebrew-types.toml`` or included by them."""
+    """Return resolved paths referenced by ``rebrew-types.toml`` or included by them.
+
+    A missing store means no type-bound files. An unreadable or malformed
+    store raises instead of returning an empty set: an empty set would
+    treat every type-bound file as actionable, so ``--apply`` would rewrite
+    it and trigger stale-type-evidence warnings.
+    """
     types_toml = root / "rebrew-types.toml"
     bound: set[Path] = set()
     if not types_toml.is_file():
         return bound
-    try:
-        data = tomllib.loads(types_toml.read_text(encoding="utf-8", errors="replace"))
-    except OSError, tomllib.TOMLDecodeError:
-        return bound
+    data = tomllib.loads(types_toml.read_text(encoding="utf-8", errors="replace"))
 
     types_tbl = data.get("types")
     if not isinstance(types_tbl, dict):
@@ -241,7 +244,13 @@ def process_source(src: str, path_str: str, type_bound: bool = False) -> tuple[s
     )
 
 
-def _collect_files(paths: list[str], root: Path) -> list[Path]:
+def _collect_files(paths: list[str], root: Path) -> tuple[list[Path], list[str]]:
+    """Collect ``.c``/``.h`` files under ``paths`` (default: ``src/``).
+
+    Returns ``(files, missing)``: ``missing`` names explicitly wanted
+    paths that do not exist. A wanted path that contributes nothing must
+    fail closed; scanning zero files and passing is a silent skip.
+    """
     if not paths:
         targets = [root / "src"]
     else:
@@ -264,7 +273,8 @@ def _collect_files(paths: list[str], root: Path) -> list[Path]:
                 ):
                     seen.add(p)
                     files.append(p)
-    return files
+    missing = [str(t) for t in targets if paths and not t.exists()]
+    return files, missing
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -295,8 +305,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path.cwd()
-    bound_paths = load_type_bound_paths(root)
-    files = _collect_files(args.paths, root)
+    try:
+        bound_paths = load_type_bound_paths(root)
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        print(f"REGRESSION: rebrew-types.toml unreadable -- type-bound set unknown: {exc}")
+        return 1
+    files, missing = _collect_files(args.paths, root)
+    if missing:
+        for rel in missing:
+            print(f"REGRESSION: wanted path missing -- not scanned: {rel}")
+        return 1
     apply_mode = bool(args.apply)
     include_bound = bool(args.include_type_bound)
 

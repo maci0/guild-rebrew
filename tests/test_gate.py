@@ -395,3 +395,9 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
     assert "== rebrew lint" in result.stdout
     assert "GATE: FAIL" in result.stdout
     assert "[timing]" in result.stdout
+
+
+def test_gate_runs_gate_configs_check() -> None:
+    text = GATE.read_text()
+    assert "scripts/check_gate_configs.py" in text
+    assert "gate configs check failed" in text

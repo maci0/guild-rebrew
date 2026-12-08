@@ -150,6 +150,28 @@ def test_include_type_bound_opts_in_and_fixes(tmp_path: Path) -> None:
     )
 
 
+def test_unreadable_types_store_fails_closed(tmp_path: Path) -> None:
+    # A malformed rebrew-types.toml must not collapse the type-bound set
+    # to empty: that would make a clean bound file actionable and let
+    # --apply rewrite it. The check fails closed and writes nothing.
+    bound = tmp_path / "bound.h"
+    original = "// clean bound\nint x;\n"
+    bound.write_text(original, encoding="utf-8")
+    (tmp_path / "rebrew-types.toml").write_text("bad = [\n", encoding="utf-8")
+    res = _run_tool(["--apply", "--json", str(bound)], cwd=tmp_path)
+    assert res.returncode == 1, res.stdout + res.stderr
+    assert "unreadable" in res.stdout + res.stderr
+    assert bound.read_text(encoding="utf-8") == original
+
+
+def test_missing_wanted_path_fails_closed(tmp_path: Path) -> None:
+    # A wanted path that does not exist scans as zero files; that must
+    # fail, not pass silently.
+    res = _run_tool(["--check", "--json", "nonexistent.c"], cwd=tmp_path)
+    assert res.returncode == 1, res.stdout + res.stderr
+    assert "nonexistent.c" in res.stdout + res.stderr
+
+
 def test_collapses_empty_comment_continuation_runs(tmp_path: Path) -> None:
     c_file = tmp_path / "comment.c"
     original = "/* head\n *\n *\n *\n *\n * tail\n */\nint x;\n"

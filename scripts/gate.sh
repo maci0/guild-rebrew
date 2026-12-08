@@ -149,10 +149,13 @@ if command -v uv >/dev/null 2>&1; then
         rc=1
     fi
     # Gate-read configs that no tool hook selects (the gate-configs pre-commit
-    # hook's set): a broken .clang-format/.clang-tidy/pyproject/Makefile or
-    # TOML store must fail the gate too, not only the commit hook.
+    # hook's set: linter configs, TOML stores, Makefile, gate scripts) parse
+    # under the tool that reads them. A broken .clang-format/.clang-tidy/
+    # pyproject/Makefile or TOML store must fail the gate too, not only the
+    # commit hook: only the pre-commit hook ran this until now, so a gate
+    # run without hooks installed passed a broken config unseen.
     if ! uv run --no-sync --frozen python scripts/check_gate_configs.py; then
-        echo "REGRESSION: gate configs parse check failed"
+        echo "REGRESSION: gate configs parse check failed (gate configs check failed)"
         rc=1
     fi
 else
