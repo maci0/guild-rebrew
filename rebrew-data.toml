@@ -438,8 +438,9 @@ name = "dbl_0_0254"
 kind = "GLOBAL"
 type = "const double"
 updated_by = "data"
-updated_at = "2026-12-07T13:46:23+00:00"
+updated_at = "2026-12-08T13:08:32+00:00"
 section = ".rdata"
+size = 8
 
 ["GOLD.0x005eba10".verification]
 status = "DISPLACED"
@@ -22853,8 +22854,9 @@ type = "char[]"
 section = ".data"
 note = "Unattested address name retained. Sentinel identity: 30 immediate references in Gold. In the zero-filled .data virtual tail beyond file-backed end 0x631000. Full static allocation extent and storage owner unknown. d3_object.h is an extern declaration home, not a storage definition. Evidence: .scratch/goal83-gold-scene/helper-followup/data-followup/REPORT.md."
 updated_by = "data"
-updated_at = "2026-12-08T11:43:48+00:00"
+updated_at = "2026-12-08T13:08:32+00:00"
 storage_kind = "alias"
+size = 504
 
 ["GOLD.0x00fc2700".verification]
 status = "DISPLACED"
@@ -26179,8 +26181,9 @@ name = "gm_TargetPersonTypeMask"
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/he_InitSpionage.c"
 note = "Type conflict canonicalized: majority .c declaration '__int64' (35 of 38 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:15+00:00"
+updated_by = "data"
+updated_at = "2026-12-08T13:08:38+00:00"
+size = 8
 
 ["GOLDTL.0x00666018".verification]
 status = "DISPLACED"
@@ -29034,6 +29037,9 @@ kind = "GLOBAL"
 name = "io_MouseEventHandle"
 type = "HANDLE"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T13:08:38+00:00"
 
 ["GOLDTL.0x006b5cc4"]
 kind = "GLOBAL"
@@ -29067,6 +29073,9 @@ kind = "GLOBAL"
 name = "dbl_0_0254"
 type = "const double"
 section = ".rdata"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-08T13:08:38+00:00"
 
 ["GOLD.0x005f6d48"]
 kind = "DATA"
@@ -29369,6 +29378,9 @@ kind = "GLOBAL"
 name = "gm_SelectedMissionIndex"
 type = "signed char"
 section = ".data"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-08T13:08:32+00:00"
 
 ["GOLD.0x00602834"]
 kind = "GLOBAL"
@@ -29942,6 +29954,9 @@ kind = "GLOBAL"
 name = "gm_TargetPersonTypeMask"
 type = "__int64"
 section = ".rdata"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-08T13:08:32+00:00"
 
 ["GOLD.0x0143a42c"]
 kind = "GLOBAL"
@@ -30438,6 +30453,9 @@ kind = "GLOBAL"
 name = "io_InputHwnd"
 type = "HWND"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDE.0x01473820"]
 kind = "GLOBAL"
@@ -30468,6 +30486,9 @@ kind = "GLOBAL"
 name = "io_MouseEventHandle"
 type = "HANDLE"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDE.0x01474800"]
 kind = "GLOBAL"
@@ -30594,6 +30615,9 @@ kind = "GLOBAL"
 name = "dbl_0_0254"
 type = "const double"
 section = ".rdata"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDE.0x0065f030"]
 kind = "GLOBAL"
@@ -31383,6 +31407,9 @@ name = "d2_Controls"
 size = 4
 type = "char *"
 section = ".data"
+storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDE.0x0071b8f0"]
 kind = "GLOBAL"
@@ -31954,6 +31981,9 @@ kind = "GLOBAL"
 name = "gm_SelectedMissionIndex"
 type = "signed char"
 section = ".data"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDE.0x00617d68"]
 kind = "GLOBAL"
@@ -33338,6 +33368,9 @@ kind = "GLOBAL"
 name = "gm_TargetPersonTypeMask"
 type = "__int64"
 section = ".rdata"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-08T13:08:44+00:00"
 
 ["GOLDDE.0x0144a4ec"]
 kind = "GLOBAL"
