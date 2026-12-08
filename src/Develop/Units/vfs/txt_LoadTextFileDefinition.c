@@ -5,7 +5,7 @@ extern char str_empty[];
 extern char txt_TextSourceDir[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-extern void* txt_TextBuffer;
+extern char* txt_TextBuffer;
 
 #include <stdio.h>
 char* fgets(char*, int, char*);
