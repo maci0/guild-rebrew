@@ -62,9 +62,7 @@ int ai_RunBeatUp = 0;
 int ai_RunBildungBeruf = 0;
 int ai_RunBlutrache = 0;
 int ai_RunEhrerbietung = 0;
-int ai_RunRepairBuilding = 0;
 int ai_RunUseSeance = 0;
-int ai_RunVerfluchen = 0;
 int ai_ScoreBuergermeister = 0;
 int ai_ScoreDrohen = 0;
 int ai_ScoreErpressen = 0;
@@ -362,7 +360,6 @@ int d2_MouseX = 0;
 int d2_MouseY = 0;
 int d2_NetLobbySelectedPlayerId = 0;
 int d2_ObjektNameTable[1] = {0};
-int d2_OpenTaschendiebstahlDialog = 0;
 int d2_OverlayAnimSlotId = 0;
 void * d2_OverlayCursorSurface = 0;
 int d2_OverlayLargeTexSlot = 0;
@@ -663,7 +660,6 @@ const float d3_UnitAxisVectors[3] = {0};
 int d3_UniverseStateFlags = 0;
 char d3_Universes = 0;
 int d3_UpdateBloodSprayParticles = 0;
-int d3_UpdateRockDebrisParticles = 0;
 char * d3_ViewedBuildingRecord = 0;
 int d3_ViewportBottom = 0;
 int d3_ViewportBottom_2 = 0;
@@ -707,7 +703,6 @@ int d3snd_DoorRoomSampleBank = 0;
 int d3snd_FanfareActive = 0;
 int d3snd_FootstepSampleBank = 0;
 int d3snd_ObjectClickSampleBank = 0;
-int d3snd_PlayNamedSceneSound = 0;
 int d3snd_PlayShopFavorGreeting = 0;
 float * d3snd_ProbeSinTable = 0;
 int * d3snd_RainDripVoice = 0;
@@ -2176,7 +2171,6 @@ int he_LastEventSlot = 0;
 int he_MaxActiveEventIndex = 0;
 int he_NextEventSerial = 0;
 char he_RumorMessageOrder[1] = {0};
-int he_RunAction0x5a = 0;
 int he_RunBetriebsPruefung = 0;
 int he_RunBuildingDamageEvent = 0;
 int he_RunCharacterDeath = 0;
@@ -2186,7 +2180,6 @@ int he_RunFreeActionStub = 0;
 int he_RunMeisterpruefung = 0;
 int he_RunMeisterpruefungPrompt = 0;
 int he_RunObjektReparatur = 0;
-int he_RunPeriodicStipend = 0;
 int he_RunSchutzgeldDialog = 0;
 int he_SalonSceneFlags = 0;
 int he_SensenmannMusicActive = 0;
@@ -2205,7 +2198,6 @@ int he_StartSideChange = 0;
 int he_StartVorkommenGefundenMsg = 0;
 int he_StreifeTargetGroup = 0;
 void * he_TradeCartSearchList = 0;
-int he_UpdateEvent0a0 = 0;
 void* hp_ProdEntryList = 0;
 const int hp_SpecialProdEntries[1] = {0};
 int hst_CommandlineErrorFlag = 0;
@@ -3704,11 +3696,6 @@ int __cdecl ai_StartAnschwaerzen(void)
 	return 0;
 }
 
-int __cdecl ai_StartApsSparen(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartBaumeister(void)
 {
 	return 0;
@@ -3989,11 +3976,6 @@ int __cdecl ch_CreateCharacterAtUniverse(char * a, int b, int c, int d, int e, c
 	return 0;
 }
 
-int __cdecl ch_ExecuteTurn90(void)
-{
-	return 0;
-}
-
 int __cdecl ch_FreeMap(void)
 {
 	return 0;
@@ -4001,11 +3983,6 @@ int __cdecl ch_FreeMap(void)
 
 void __cdecl ch_LeaveLowPolyUnchanged(char* e)
 {
-}
-
-int __cdecl ch_Move2Universe(void)
-{
-	return 0;
 }
 
 int __cdecl ch_RunDeathFallAction(void)
@@ -5628,10 +5605,6 @@ void __cdecl he_AllocLevelTraining(void)
 {
 }
 
-void __cdecl he_AllocTalentBoost(void)
-{
-}
-
 void __cdecl he_ApplyFluchEffect(char* obj)
 {
 }
@@ -5731,10 +5704,6 @@ void __cdecl he_ResetActionEndTime(void)
 {
 }
 
-void __cdecl he_RunAction0x2c(void)
-{
-}
-
 void __cdecl he_RunAction0x93(void)
 {
 }
@@ -5744,10 +5713,6 @@ void __cdecl he_RunAssassinAction(void)
 }
 
 void __cdecl he_RunBardeEvent(void)
-{
-}
-
-void __cdecl he_RunCaptiveReleaseOffer(void)
 {
 }
 
@@ -5807,10 +5772,6 @@ void __cdecl he_RunGebaeudeBauen(char* a)
 {
 }
 
-void __cdecl he_RunGebaeudeReparieren(void)
-{
-}
-
 void __cdecl he_RunGetier(void)
 {
 }
@@ -5836,10 +5797,6 @@ void __cdecl he_RunOfficeAudit(void)
 }
 
 void __cdecl he_RunPacht(void)
-{
-}
-
-void __cdecl he_RunPeriodicApDrain(void)
 {
 }
 
@@ -5880,10 +5837,6 @@ void __cdecl he_RunTaschendieb(void)
 }
 
 void __cdecl he_RunTitleGrantEvent(void)
-{
-}
-
-void __cdecl he_RunTransport(void)
 {
 }
 
@@ -6307,3 +6260,4 @@ void __cdecl vfs_WriteInt(int a, int b)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
+
