@@ -39221,3 +39221,9 @@ All three client bindings measured RELOC and both English clients relinked.
 Rebuilt the English server, confirmed both server images matched their
 originals, and recorded linked EXACT verdicts from the raw images. Refreshed
 18 stale client compile verdicts and the README charts.
+
+Follow-up measurements restored five more client matches. The fade caller
+and provider now share the measured argument widths, and the provider
+remains EXACT. The Gold animation clock read preserves its order, and all
+three rain-sound bindings dereference the effect pointer. Both English
+clients relinked without unresolved or duplicate symbols.

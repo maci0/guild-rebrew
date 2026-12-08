@@ -71,7 +71,7 @@ void d3snd_UpdateRainSoundTier(void)
 		d3snd_RainLastUpdateHour = gm_GameTimeHour;
 		d3snd_RainLastUpdateSlice = gm_GameTimeSliceDword;
 		d3snd_RainLastUpdateTail = gm_GameTimeTailWord;
-		if (d3_RainEffect != 0 && (count = d3_RainEffect) != 0) {
+		if (d3_RainEffect != 0 && (count = *(int*) d3_RainEffect) != 0) {
 			scaled = count * 8;
 			if (count >= 999) {
 				if (d3snd_RainHeavyNearVoice == 0) {

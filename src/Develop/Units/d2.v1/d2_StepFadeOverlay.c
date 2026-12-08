@@ -14,7 +14,7 @@ typedef struct {
 } FadeOverlay;
 
 
-void d2_SetBlitParams(int a0, int a1, int a2, unsigned short width, unsigned short height, unsigned char mode);
+void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short height, short mode);
 
 /* ADDRESS: GOLD 0x00476100 */
 void d2_StepFadeOverlay(FadeOverlay* s)

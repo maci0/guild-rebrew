@@ -17,12 +17,14 @@ extern volatile int gm_GameTicks;
 void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
 {
 	char* rec;
+	char* clock_base;
 	int n;
 
 	if (obj == 0) {
 		return;
 	}
-	*(int*) (*(int*) (obj + 0x18) + 0x40) = gm_GameTicks;
+	clock_base = *(char**) (obj + 0x18);
+	*(int*) (clock_base + 0x40) = gm_GameTicks;
 	rec = obj + 0x90;
 	n = 3;
 	do {
