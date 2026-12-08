@@ -43,9 +43,9 @@ _rebrew_verify_sdk_file("references/dxsdk8/lib/d3d8.lib"
 # GoldTL supplementary objects: clients.cmake links every .obj in supp/, so
 # a stray or missing member silently changes the image. Fail when the
 # directory is present but its member set differs from the documented 23
-# (docs/directx-inputs.md#supplementary-objects). Absent dir stays OK: the
-# XP archive check above already fails GoldTL configure when its input is
-# missing, and fresh clones without SDK inputs configure the server.
+# (docs/directx-inputs.md#supplementary-objects). Absent dir stays OK:
+# extract-xp-objects.cmake already fails GoldTL configure when the XP
+# archive is missing, and fresh clones without SDK inputs configure the server.
 if(IS_DIRECTORY "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp")
   # CONFIGURE_DEPENDS is invalid in -P script mode; the include() path
   # (normal configure) gets the re-glob, script mode gets the check only.

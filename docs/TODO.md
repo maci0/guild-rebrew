@@ -10,8 +10,8 @@ builds live under `build/consolidation-baseline-pp/` (absent in this
 worktree), so accounted `.text` and raw-byte scores are absent here.
 
 The English server remains byte-identical to its reference (286,720 bytes;
-647 of 653 stored data verdicts verified (6 unchecked `.bss` rows), 251 of
-320 catalog functions covered: 234 `EXACT`, 17 `RELOC`). The German server
+642 of 653 stored data verdicts verified (11 unchecked rows: 5 `.data`,
+6 `.bss`), 251 of 320 catalog functions covered: 234 `EXACT`, 17 `RELOC`). The German server
 matches 249 of its 249 functions (232 `EXACT`, 17 `RELOC`) and
 776 of 776 data comparisons.
 [Server gate](build.md#run-the-server-gate) · [Client comparison](../stubs/README.md)
