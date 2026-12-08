@@ -565,6 +565,30 @@ def test_documented_setup_is_single_dev_sync() -> None:
     assert "shellcheck" in contrib
 
 
+def test_fmt_c_check_tolerates_spaces_renames_and_deletions() -> None:
+    # Porcelain `cut -c4-` fed clang-format `old -> new` for renames, a
+    # deleted path, and split tokens for names with spaces (`xargs:
+    # unmatched double quote`); `-z` + `--diff-filter=d` keeps real
+    # paths only. Pin the shape, then run it on a spaced file.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "--diff-filter=d" in makefile
+    assert "xargs -0 -r clang-format" in makefile
+    assert "cut -c4-" not in makefile
+    probe = ROOT / "src" / "fmt probe.c"
+    probe.write_text("int x;\n", encoding="utf-8")
+    try:
+        result = subprocess.run(
+            ["make", "fmt-c-check"], cwd=ROOT, capture_output=True, text=True, check=False
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert "fmt probe.c" in result.stdout
+    finally:
+        probe.unlink(missing_ok=True)
+    clients = (ROOT / "cmake" / "clients.cmake").read_text(encoding="utf-8")
+    assert "llvm-ar not found" in clients
+    assert "apt-get install llvm" in clients
+
+
 def test_gate_uses_pinned_python3() -> None:
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
     assert ".venv/bin/python" in gate

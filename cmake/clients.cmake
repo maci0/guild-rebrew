@@ -138,7 +138,13 @@ if(REBREW_BUILD_GOLDTL)
 
   # The XP image member uses the plain-C JPEG/PNG objects selected below.
   set(_GOLDTL_XP_D3DX "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/d3dx8-xpsp1.lib")
-  find_program(_GOLDTL_LLVM_AR NAMES llvm-ar REQUIRED)
+  find_program(_GOLDTL_LLVM_AR NAMES llvm-ar)
+  if(NOT _GOLDTL_LLVM_AR)
+    message(FATAL_ERROR
+      "llvm-ar not found (needed to extract d3dx8-xpsp1.lib objects for GoldTL). "
+      "Install it (Debian/Ubuntu: sudo apt-get install llvm; see "
+      "docs/build.md#prerequisites), then re-run cmake.")
+  endif()
   set(_GOLDTL_XP_IMAGE "${CMAKE_CURRENT_BINARY_DIR}/xp-cd3dximage.obj")
   set(_GOLDTL_XP_JERROR "${CMAKE_CURRENT_BINARY_DIR}/xp-jerror.obj")
   set(XP_ARCHIVE "${_GOLDTL_XP_D3DX}")

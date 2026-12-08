@@ -48,10 +48,10 @@ fmt-check: ## Check Python formatting (black)
 
 fmt-c-check: ## Check C/C++ formatting on files changed vs HEAD (same clang-format the commit hook runs staged; whole tree is intentionally unformatted)
 	@command -v clang-format >/dev/null 2>&1 || { echo "clang-format not found: sudo apt-get install clang-format, then re-run 'make fmt-c-check'" >&2; exit 1; }
-	@files=$$(git status --porcelain -- '*.c' '*.cpp' '*.h' 2>/dev/null | cut -c4-); \
-	if [ -z "$$files" ]; then echo "fmt-c-check: no C/C++ files changed vs HEAD -- nothing to check"; exit 0; fi; \
-	echo "fmt-c-check:" $$files; \
-	printf '%s\n' $$files | xargs clang-format --style=file --dry-run --Werror
+	@{ git diff HEAD --name-only -z --diff-filter=d -- '*.c' '*.cpp' '*.h'; git ls-files --others --exclude-standard -z -- '*.c' '*.cpp' '*.h'; } 2>/dev/null | \
+	{ files=$$(cat); if [ -z "$$files" ]; then echo "fmt-c-check: no C/C++ files changed vs HEAD -- nothing to check"; exit 0; fi; \
+	printf 'fmt-c-check:'; printf '%s' "$$files" | tr '\0' ' ' | sed 's/^/ /'; echo; \
+	printf '%s' "$$files" | xargs -0 -r clang-format --style=file --dry-run --Werror; }
 
 check: ## Local verification CI-equivalent: make lint + make test (no native gate; scripts/gate.sh needs original/ + toolchain images)
 	$(MAKE) lint
