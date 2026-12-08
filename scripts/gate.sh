@@ -61,7 +61,10 @@ step_skip() { s_skipped=$((s_skipped + 1)); echo "SKIPPED: $1 -- $2"; }
 # shellcheck disable=SC2329 -- invoked via the EXIT trap string below, which shellcheck does not see as a call.
 gate_exit() {
     local trap_rc=$1
-    if [ "$trap_rc" -ne 0 ]; then
+    # Paths that already printed `[timing] total:` set gate_done; the trap
+    # must not append a second `aborted` total for an ordinary FAIL exit,
+    # or readers summing timing lines double-count the failing run.
+    if [ "$trap_rc" -ne 0 ] && [ -z "${gate_done:-}" ]; then
         echo "[timing] gate aborted rc=$trap_rc elapsed=$((SECONDS - gate_started))s" >> .scratch/gate-timings.log 2>/dev/null || true
     fi
 }
@@ -250,6 +253,8 @@ if ! docker image inspect rebrew/msvc:6.0-sp5-win32 >/dev/null 2>&1; then
     step_skip "verify/wine/lib-match/toolchain alignment/pins/deliverable/objective" "toolchain image missing, gate aborted"
     rc=1
     echo "GATE: FAIL (${s_skipped} skipped)"
+    echo "[timing] total: $((SECONDS - gate_started))s" | tee -a .scratch/gate-timings.log
+    gate_done=1
     exit "$rc"
 fi
 echo "toolchain images present"
@@ -518,6 +523,7 @@ fi
 
 step_done "objective PE geometry"
 echo "[timing] total: $((SECONDS - gate_started))s" | tee -a .scratch/gate-timings.log
+gate_done=1
 if [ "$s_skipped" -ne 0 ]; then echo "SKIPPED: $s_skipped check(s) -- see SKIPPED lines above"; fi
 [ "$rc" -eq 0 ] && echo "GATE: pass (${s_skipped} skipped)" || echo "GATE: FAIL (${s_skipped} skipped)"
 exit "$rc"

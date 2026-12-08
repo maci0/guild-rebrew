@@ -39041,3 +39041,10 @@ CMake lint findings exposed by the combined gate.
 - Evidence: layout `prefix.hex` bytes at each VA decode to the named binary32 (1/42, 1/252, 1.1, 0.4, -1e-6 = 0xb58637bd per existing GOLD note); native operands read each VA; declarations are `extern float`. No compiled bytes changed (metadata only).
 - Verification: `rebrew lint` on probe files: 0 errors, no W037/W038 on GOLD/GOLDTL (baseline also 0/0 on all five targets; remaining W031 is missing `original/`, W033 pre-existing). `data resolve` now resolves the literal rows. `metadata checkpoint` unavailable: `original/` absent (link script: primary checkout has no `original/`), so no data/placement verdict recorded.
 - Decision owner: data lane (AUTO_FIX).
+
+## 2026-12-08 build-cost pass: segment-scoped mode pins, single gate timing total
+
+- `tests/test_build_modes.py`: `--config Release`/`--parallel` now credit only the `;`/`&&`/`||`/`|` segment containing their build. A later echo/comment/other build naming the flags no longer credits an earlier bare build; `echo x | cmake --build` is now detected. Reason: whole-line matching passed a bare build beside a released one, so a wrong-mode (unoptimized) image could enter silently.
+- `scripts/gate.sh`: exactly one `[timing] total:` per run. Ordinary FAIL exits set `gate_done` so the EXIT trap no longer appends a second `aborted` total (readers summing timing lines double-counted failing runs); the toolchain-missing early abort now prints the total on stdout like every other exit. `aborted` remains for exits that never printed a total.
+- Evidence: `pytest tests/test_build_modes.py tests/test_gate.py` 85 passed (new mixed-segment cases; new `toolchain` gate stage pinning the early-abort total); full suite 219 passed, 1 skipped. No compiled bytes changed.
+- Decision owner: build-cost lane (AUTO_FIX).

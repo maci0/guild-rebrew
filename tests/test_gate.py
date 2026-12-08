@@ -277,6 +277,7 @@ def test_gate_shell_syntax_checks_both_scripts() -> None:
         "wine",
         "geometry",
         "python-analysis",
+        "toolchain",
     ],
 )
 def test_gate_entry_point_propagates_failures(
@@ -358,7 +359,7 @@ def test_gate_entry_point_propagates_failures(
 esac""",
         # Recreate equal bytes even on failure, so cmp cannot hide a lost build status.
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
-        "docker": "exit 0",
+        "docker": 'test "$FAIL_STAGE" != toolchain',
         "shellcheck": "exit 0",
         # gate.sh runs pinned cmake-lint via uvx; fake it so the fixture
         # tree needs no cmakelang cache. Fails only on the cmakelint stage.
@@ -401,9 +402,21 @@ esac""",
         check=False,
     )
     assert result.returncode == (0 if failure is None else 1), result.stdout + result.stderr
-    assert (tmp_path / ".scratch/gate-verify.json").is_file()
+    # The toolchain-missing abort exits before verify runs, so it writes
+    # no verify report; every other case reaches verify.
+    if failure == "toolchain":
+        assert not (tmp_path / ".scratch/gate-verify.json").exists()
+    else:
+        assert (tmp_path / ".scratch/gate-verify.json").is_file()
     assert ("GATE: pass" if failure is None else "GATE: FAIL") in result.stdout
     assert "[timing]" in result.stdout
+    # Exactly one total per run: a FAIL exit must not print `total:` and
+    # then have the EXIT trap append an `aborted` total for the same run.
+    assert result.stdout.count("[timing] total:") == 1, result.stdout
+    assert "[timing] gate aborted" not in result.stdout, result.stdout
+    timings_log = (tmp_path / ".scratch/gate-timings.log").read_text()
+    assert timings_log.count("[timing] total:") == 1, timings_log
+    assert "[timing] gate aborted" not in timings_log, timings_log
     # Attribution: rc==1 alone passed if gate.sh dropped the cmake-lint
     # block's rc=1 -- the fake uvx fails, gate prints REGRESSION, but
     # without rc=1 it still exits 0. Bug let through: removing rc=1 after
@@ -425,6 +438,7 @@ esac""",
         "wine": "REGRESSION: wine load check failed",
         "geometry": "OBJECTIVE NOT MET: expected .text VirtualSize 0x22846 and 100 imports",
         "python-analysis": "REGRESSION: ruff failed",
+        "toolchain": "REGRESSION: toolchain image missing",
     }
     if failure is not None:
         assert _stage_markers[failure] in result.stdout, (failure, result.stdout)
@@ -478,6 +492,8 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
     assert "== rebrew lint" in result.stdout
     assert "GATE: FAIL" in result.stdout
     assert "[timing]" in result.stdout
+    assert result.stdout.count("[timing] total:") == 1, result.stdout
+    assert "[timing] gate aborted" not in result.stdout, result.stdout
 
 
 def test_gate_runs_gate_configs_check() -> None:

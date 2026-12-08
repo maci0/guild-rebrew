@@ -30,15 +30,34 @@ def _cmake_build_lines(text: str) -> list[str]:
     return [line for line in joined.splitlines() if _CMAKE_BUILD_RE.search(line)]
 
 
-def _names_release(line: str) -> bool:
+def _invocation_segments(line: str, rel: str) -> list[str]:
+    # One invocation per segment: flags credit only the build in their own
+    # `;`/`&&`/`||`/`|` segment. `--config Release` in a later echo or a
+    # trailing comment must not credit an earlier bare build.
+    stripped = line.lstrip()
+    if stripped.startswith("#") and not rel.startswith("cmake/toolchain-"):
+        return []
+    segments: list[str] = []
+    for raw_segment in re.split(r";|&&|\|\||\|", stripped):
+        segment = raw_segment.lstrip()
+        if segment.startswith("echo "):
+            continue
+        if not rel.startswith("cmake/toolchain-"):
+            segment = segment.split("#", 1)[0]
+        if _CMAKE_BUILD_RE.search(segment):
+            segments.append(segment)
+    return segments
+
+
+def _names_release(segment: str) -> bool:
     # `--config Release` and `--config=Release` select the same mode.
-    return re.search(r"--config(?:\s+|=)Release\b", line) is not None
+    return re.search(r"--config(?:\s+|=)Release\b", segment) is not None
 
 
-def _names_parallel(line: str) -> bool:
+def _names_parallel(segment: str) -> bool:
     # `--parallel N`, `--parallel=N`, `-jN`, `-j N` all fan out; a bare
     # documented build without any of them compiles serially.
-    return re.search(r"--parallel(?:\s+|=)\S+|(?:^|\s)-j\s*\S+", line) is not None
+    return re.search(r"--parallel(?:\s+|=)\S+|(?:^|\s)-j\s*\S+", segment) is not None
 
 
 _DEBUG_INFO_ON_RE = re.compile(r"-DREBREW_DEBUG_INFO\s*=\s*(?:ON|TRUE|1)\b", re.IGNORECASE)
@@ -133,17 +152,8 @@ def _is_invocation(line: str, rel: str) -> bool:
     # copies verbatim, so those count; prose guides have no such lines.
     # The echo exemption covers only the segment echo itself:
     # `echo done; cmake --build build` still executes a bare build
-    # after the `;`, so each `;`/`&&`/`||` segment is judged alone.
-    stripped = line.lstrip()
-    if stripped.startswith("#") and not rel.startswith("cmake/toolchain-"):
-        return False
-    for raw_segment in re.split(r";|&&|\|\|", stripped):
-        segment = raw_segment.lstrip()
-        if segment.startswith("echo "):
-            continue
-        if _CMAKE_BUILD_RE.search(segment):
-            return True
-    return False
+    # after the `;`, so each segment is judged alone.
+    return bool(_invocation_segments(line, rel))
 
 
 def test_documented_builds_name_shipped_mode() -> None:
@@ -155,11 +165,10 @@ def test_documented_builds_name_shipped_mode() -> None:
     for path in _build_text_files():
         rel = path.relative_to(ROOT).as_posix()
         for line in _cmake_build_lines(path.read_text(encoding="utf-8")):
-            if not _is_invocation(line, rel):
-                continue
-            found += 1
-            if not _names_release(line):
-                offenders.append(f"{rel}: {line.strip()}")
+            for segment in _invocation_segments(line, rel):
+                found += 1
+                if not _names_release(segment):
+                    offenders.append(f"{rel}: {segment.strip()}")
     assert found > 0, "no cmake --build invocations found to pin"
     assert not offenders, "documented builds without --config Release:\n" + "\n".join(offenders)
 
@@ -173,11 +182,10 @@ def test_documented_builds_name_parallelism() -> None:
     for path in _build_text_files():
         rel = path.relative_to(ROOT).as_posix()
         for line in _cmake_build_lines(path.read_text(encoding="utf-8")):
-            if not _is_invocation(line, rel):
-                continue
-            found += 1
-            if not _names_parallel(line):
-                offenders.append(f"{rel}: {line.strip()}")
+            for segment in _invocation_segments(line, rel):
+                found += 1
+                if not _names_parallel(segment):
+                    offenders.append(f"{rel}: {segment.strip()}")
     assert found > 0, "no cmake --build invocations found to pin"
     assert not offenders, "documented builds without --parallel/-j:\n" + "\n".join(offenders)
     # Detection covers the fan-out spellings, not only `--parallel N`.
@@ -209,7 +217,8 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
     ]
     for line in bare:
         assert _is_invocation(line, "docs/build.md"), line
-        assert not _names_release(line), line
+        segments = _invocation_segments(line, "docs/build.md")
+        assert segments and all(not _names_release(s) for s in segments), line
     released = [
         "cmake --build build --config Release",
         "cmake --build build --config=Release",
@@ -217,7 +226,25 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
     ]
     for line in released:
         assert _is_invocation(line, "docs/build.md"), line
-        assert _names_release(line), line
+        segments = _invocation_segments(line, "docs/build.md")
+        assert segments and all(_names_release(s) for s in segments), line
+    # Flags credit only their own segment: a later echo or comment naming
+    # Release/--parallel, or a second released build, must not credit an
+    # earlier bare build on the same line.
+    mixed = [
+        "cmake --build build; echo use --config Release --parallel 8",
+        "cmake --build build # --config Release --parallel 8",
+        "cmake --build build && echo --config Release --parallel 8 done",
+        "cmake --build build --target x; cmake --build build2 --config Release --parallel 8",
+        "cmake --build build --config Release --parallel 8; cmake --build build2",
+        "echo x | cmake --build build",
+        "cmake --build build --config Release; cmake --build build2 --parallel 8",
+    ]
+    for line in mixed:
+        segments = _invocation_segments(line, "docs/build.md")
+        assert segments, line
+        assert not all(_names_release(s) and _names_parallel(s) for s in segments), line
+    assert _names_release("cmake --build build --config Release")
     assert not _is_invocation('echo "cmake --build build"', "scripts/gate.sh")
     assert not _is_invocation("# plain `cmake --build build` cannot", "CMakeLists.txt")
 
