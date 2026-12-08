@@ -297,33 +297,37 @@ else
     rc=1
 fi
 
-# DirectX lib-match: the GOLDTL client statically links d3dx8.lib (DX8.1 SDK).
-# Its bodies sit in .text like game code; this check vetoes them so the
-# linker-supplied bytes are not reversed by mistake (the 0x63e931 case: D3DX8
-# _jpeg_calc_output_dimensions was reversed as m_AllocTracked before this).
-# Library-attributed rows are separate from game recovery. This screen is
-# skipped when the ignored SDK archive is absent; supply it as documented in
-# docs/directx-inputs.md to run the check.
+# DirectX lib-match: the English and German clients statically link
+# d3dx8.lib (DX8.1 SDK). Its bodies sit in .text like game code; this check
+# vetoes them so the linker-supplied bytes are not reversed by mistake (the
+# 0x63e931 case: D3DX8 _jpeg_calc_output_dimensions was reversed as
+# m_AllocTracked before this). Library-attributed rows are separate from
+# game recovery. This screen is skipped when the ignored SDK archive is
+# absent; supply it as documented in docs/directx-inputs.md to run it.
 step_done "wine load + exports"
 
-echo "== lib-match d3dx8 (GOLDTL)"
+echo "== lib-match d3dx8 (GOLDTL, GOLDDE)"
 step_started=${SECONDS:-0}
 if [ -f references/dxsdk8/lib/d3dx8.lib ]; then
-    lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target Europa1400Gold_TL.exe --json 2>&1)
-    lmrc=$?
-    cnt=$(echo "$lm" | "${PYTHON3:-python3}" -c 'import json,sys
+    for d3dx_spec in "Europa1400Gold_TL.exe:GOLDTL" "GildeGold_TL.exe:GOLDDE"; do
+        d3dx_target="${d3dx_spec%%:*}"
+        d3dx_module="${d3dx_spec##*:}"
+        lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target "$d3dx_target" --json 2>&1)
+        lmrc=$?
+        cnt=$(echo "$lm" | "${PYTHON3:-python3}" -c 'import json,sys
 try: print(len(json.load(sys.stdin).get("findings", [])))
 except Exception: print("ERR")' 2>/dev/null)
-    echo "d3dx8 lib-match findings: $cnt"
-    if [ "$cnt" != "0" ] && [ "$cnt" != "ERR" ]; then
-        echo "REGRESSION: $cnt GOLDTL function(s) are D3DX8 library code"
-        echo "$lm" | head -40
-        rc=1
-    elif [ "$cnt" = "ERR" ] || [ "$lmrc" -ge 2 ]; then
-        echo "REGRESSION: rebrew library match d3dx8 failed on GOLDTL"
-        echo "$lm" | head -40
-        rc=1
-    fi
+        echo "d3dx8 lib-match findings ($d3dx_module): $cnt"
+        if [ "$cnt" != "0" ] && [ "$cnt" != "ERR" ]; then
+            echo "REGRESSION: $cnt $d3dx_module function(s) are D3DX8 library code"
+            echo "$lm" | head -40
+            rc=1
+        elif [ "$cnt" = "ERR" ] || [ "$lmrc" -ge 2 ]; then
+            echo "REGRESSION: rebrew library match d3dx8 failed on $d3dx_module"
+            echo "$lm" | head -40
+            rc=1
+        fi
+    done
 else
     step_skip "d3dx8 lib-match" "references/dxsdk8/lib/d3dx8.lib absent (ignored SDK inputs; see docs/directx-inputs.md)"
 fi

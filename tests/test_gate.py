@@ -426,3 +426,12 @@ def test_gate_runs_gate_configs_check() -> None:
     text = GATE.read_text()
     assert "scripts/check_gate_configs.py" in text
     assert "gate configs check failed" in text
+
+
+def test_gate_lib_matches_both_d3dx8_clients() -> None:
+    text = GATE.read_text()
+    # Both clients that select d3dx8.lib in rebrew-project.toml are screened;
+    # Gold (no D3DX8 external lib) and the servers are not.
+    assert '"Europa1400Gold_TL.exe:GOLDTL"' in text
+    assert '"GildeGold_TL.exe:GOLDDE"' in text
+    assert text.count("rebrew library match --lib references/dxsdk8/lib/d3dx8.lib") == 1
