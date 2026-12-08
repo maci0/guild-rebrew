@@ -227,7 +227,7 @@ if(REBREW_BUILD_GOLDTL)
       # wibo (not the host clock) + honoured SOURCE_DATE_EPOCH default: the
       # driver reads REBREW_RUNNER from the environment, so an inherited
       # REBREW_RUNNER=wine/host clock would stamp this object differently.
-      COMMAND "${CMAKE_COMMAND}" -E env REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0
+      COMMAND "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0
         "${REBREW_BIN}" build driver cl --
         /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
         "/Fo${_GOLDTL_CTL_STUB}"
@@ -260,8 +260,11 @@ if(REBREW_BUILD_GOLDTL)
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
         "${_GOLDTL_RES_DIR}"
-      COMMAND "${CMAKE_COMMAND}" -E env SOURCE_DATE_EPOCH=0
-        "${REBREW_DOCKER_BIN}" run --rm --network=none --pull=never
+      # -e flags, not a host-side env wrapper: docker does not forward the
+      # host environment into the container, so RC.EXE/wine would otherwise
+      # stamp .res from the container clock and locale.
+      COMMAND "${REBREW_DOCKER_BIN}" run --rm --network=none --pull=never
+        -e SOURCE_DATE_EPOCH=0 -e LC_ALL=C -e TZ=UTC -e PYTHONHASHSEED=0
         -v "${_GOLDTL_RES_DIR}:/work" -w /work
         --entrypoint wine "rebrew/msvc:6.0-sp5-pp-win32"
         /opt/msvc6.0-sp5-pp/Common/MSDev98/Bin/RC.EXE

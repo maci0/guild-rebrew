@@ -446,6 +446,17 @@ def test_gate_uses_pinned_python3() -> None:
     assert '"${PYTHON3:-python3}"' in gate
 
 
+def test_gate_refuses_unpinned_path_rebrew() -> None:
+    # With no REBREW_BIN/uv/.venv, gate.sh formerly fell through to whatever
+    # `rebrew` was on PATH (unpinned) or exported it as REBREW_EXECUTABLE
+    # for CMake. Like CMake, it must fail closed naming the setup remedy.
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert "command -v rebrew" not in gate
+    assert "pinned rebrew not found" in gate
+    assert "run 'make setup' first" in gate
+    assert "return 127" in gate
+
+
 def test_sdk_inputs_verified_at_configure() -> None:
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert "verify-sdk-inputs.cmake" in cmake
@@ -488,21 +499,43 @@ def test_toolchain_prefers_checkout_venv_rebrew() -> None:
     assert "run 'make setup'" in text
 
 
+def test_link_launcher_pins_full_hermetic_env() -> None:
+    # RULE_LAUNCH_LINK runs in the build shell, where the configure-time
+    # ENV pins do not persist; a launcher naming only runner/epoch inherits
+    # the caller's LC_ALL/TZ/PYTHONHASHSEED into the link driver.
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert (
+        "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine SOURCE_DATE_EPOCH=${link_epoch}"
+        in cmake
+    )
+
+
 def test_custom_driver_commands_pin_runner_and_epoch() -> None:
     # The CTL compile and RC compile run outside the compiler launcher, so
     # they must pin REBREW_RUNNER/SOURCE_DATE_EPOCH themselves; an inherited
     # runner or host clock would stamp those objects nondeterministically.
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
     assert "REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0" in clients
-    assert '"${CMAKE_COMMAND}" -E env SOURCE_DATE_EPOCH=0' in clients
+    # Full hermetic env, not just runner/epoch: `cmake -E env` inherits the
+    # rest of the build shell's environment.
+    assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0" in clients
+    # The RC step runs inside docker: the pins must be `-e` container env,
+    # because a host-side `cmake -E env` never reaches the container.
+    assert "-e SOURCE_DATE_EPOCH=0 -e LC_ALL=C -e TZ=UTC" in clients
     # REBREW_CMAKE_AR_COMMAND backs the export .lib stamps (server.cmake
     # re-pins the epoch there, but plain archives go through
-    # rules-rebrew-msvc.cmake without an env wrapper), so the command
-    # itself must carry the hermetic env.
+    # rules-rebrew-msvc.cmake), so both ar paths must carry the hermetic
+    # env; the rule file formerly wrapped neither and stamped plain
+    # archives from the build shell's clock.
     toolchain = (ROOT / "cmake/toolchain-rebrew-msvc.cmake").read_text(encoding="utf-8")
     ar_line = next(line for line in toolchain.splitlines() if "REBREW_CMAKE_AR_COMMAND" in line)
     assert "-E env" in ar_line and "SOURCE_DATE_EPOCH=0" in ar_line
     assert "REBREW_RUNNER=wibo" in ar_line
+    rules = (ROOT / "cmake/rules-rebrew-msvc.cmake").read_text(encoding="utf-8")
+    assert (
+        "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0 REBREW_RUNNER=wibo "
+        "<CMAKE_AR> build driver lib --" in rules
+    )
 
 
 def test_custom_commands_depend_on_their_tools() -> None:

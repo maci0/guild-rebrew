@@ -356,7 +356,7 @@ esac""",
     monkeypatch.setenv("BASELINE", "316")
     # Pin the entry point to the fakes: gate.sh prefers `uv run ... rebrew`
     # when uv is on PATH and pyproject.toml exists, else .venv/bin/rebrew,
-    # else PATH. Which branch runs must not depend on the host layout (a
+    # else a fail-closed stub (never PATH). Which branch runs must not depend on the host layout (a
     # missing .venv or a REBREW_BIN leaked from the caller silently swaps
     # the fake dispatch for a real rebrew); REBREW_BIN is gate.sh's own
     # documented test override.

@@ -237,8 +237,11 @@ function(rebrew_use_native_link_time target image)
   string(REPLACE ";" "\;" reference "${reference}")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${reference}")
+  # Pin the full hermetic env: `cmake -E env` otherwise inherits the build
+  # shell's LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV above does
+  # not persist into the build shell that runs the link.
   set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
-    "\"${CMAKE_COMMAND}\" -E env REBREW_RUNNER=wine SOURCE_DATE_EPOCH=${link_epoch}")
+    "\"${CMAKE_COMMAND}\" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine SOURCE_DATE_EPOCH=${link_epoch}")
   if(ARGC GREATER 2)
     set(${ARGV2} "${pe}" PARENT_SCOPE)
   endif()

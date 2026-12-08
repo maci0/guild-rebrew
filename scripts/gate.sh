@@ -26,14 +26,21 @@ PYTHON3="${PYTHON3:-python3}"
 
 # Pinned entry point: bare `rebrew` on PATH may be a different version whose
 # CLI rejects options the pinned build accepts (e.g. lint --warnings-as-errors)
-# and whose metadata schema differs. Prefer `uv run --frozen rebrew`; fall
-# back to .venv/bin/rebrew, then to PATH. REBREW_BIN overrides for tests.
+# and whose metadata schema differs. Prefer `uv run --frozen rebrew`, then
+# .venv/bin/rebrew; refuse the PATH fallback like CMake does, so a missing
+# environment fails closed instead of silently gating with a foreign tool.
+# REBREW_BIN overrides for tests.
 if [ -n "${REBREW_BIN:-}" ]; then
     rebrew() { "$REBREW_BIN" "$@"; }
 elif command -v uv >/dev/null 2>&1 && [ -f pyproject.toml ]; then
     rebrew() { uv run --no-sync --frozen rebrew "$@"; }
 elif [ -x .venv/bin/rebrew ]; then
     rebrew() { .venv/bin/rebrew "$@"; }
+else
+    rebrew() {
+        echo "REGRESSION: pinned rebrew not found (no REBREW_BIN, uv, or .venv/bin/rebrew); run 'make setup' first" >&2
+        return 127
+    }
 fi
 
 # `summary.passed` includes EXACT and RELOC rows, including library rows;
@@ -62,8 +69,6 @@ if [ -z "${REBREW_EXECUTABLE:-}" ]; then
         REBREW_EXECUTABLE="$REBREW_BIN"
     elif [ -x .venv/bin/rebrew ]; then
         REBREW_EXECUTABLE="$(pwd)/.venv/bin/rebrew"
-    elif _rb=$(command -v rebrew 2>/dev/null); then
-        REBREW_EXECUTABLE="$_rb"
     fi
     if [ -n "${REBREW_EXECUTABLE:-}" ]; then
         export REBREW_EXECUTABLE
