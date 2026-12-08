@@ -647,8 +647,31 @@
   },
   {
     "va": 4220816,
-    "size": 736,
-    "name": "fcn.00406790"
+    "size": 96,
+    "name": "fcn.00406790",
+    "extent_history": [
+      {
+        "old_size": 736,
+        "new_size": 96,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4220912,
+    "size": 629,
+    "name": "fcn.004067f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 629,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4221552,
@@ -676,8 +699,31 @@
   },
   {
     "va": 4222528,
-    "size": 960,
-    "name": "fcn.00406e40"
+    "size": 30,
+    "name": "fcn.00406e40",
+    "extent_history": [
+      {
+        "old_size": 960,
+        "new_size": 30,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4222560,
+    "size": 915,
+    "name": "fcn.00406e60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 915,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4223488,
@@ -2637,8 +2683,31 @@
   },
   {
     "va": 4285248,
-    "size": 1440,
-    "name": "fcn.00416340"
+    "size": 527,
+    "name": "fcn.00416340",
+    "extent_history": [
+      {
+        "old_size": 1440,
+        "new_size": 527,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4285776,
+    "size": 904,
+    "name": "fcn.00416550",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 904,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4286688,
@@ -11751,8 +11820,31 @@
   },
   {
     "va": 4788944,
-    "size": 640,
-    "name": "fcn.004912d0"
+    "size": 334,
+    "name": "fcn.004912d0",
+    "extent_history": [
+      {
+        "old_size": 640,
+        "new_size": 334,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4789280,
+    "size": 292,
+    "name": "fcn.00491420",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 292,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4789584,
@@ -12306,8 +12398,31 @@
   },
   {
     "va": 4816096,
-    "size": 688,
-    "name": "fcn.00497ce0"
+    "size": 494,
+    "name": "fcn.00497ce0",
+    "extent_history": [
+      {
+        "old_size": 688,
+        "new_size": 494,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4816592,
+    "size": 180,
+    "name": "fcn.00497ed0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 180,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4816784,
@@ -12394,8 +12509,31 @@
   },
   {
     "va": 4825232,
-    "size": 736,
-    "name": "fcn.0049a090"
+    "size": 496,
+    "name": "fcn.0049a090",
+    "extent_history": [
+      {
+        "old_size": 736,
+        "new_size": 496,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4825728,
+    "size": 227,
+    "name": "fcn.0049a280",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 227,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4825984,
@@ -13563,8 +13701,31 @@
   },
   {
     "va": 4896752,
-    "size": 720,
-    "name": "fcn.004ab7f0"
+    "size": 512,
+    "name": "fcn.004ab7f0",
+    "extent_history": [
+      {
+        "old_size": 720,
+        "new_size": 512,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4897264,
+    "size": 194,
+    "name": "fcn.004ab9f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 194,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4897472,
@@ -14740,8 +14901,31 @@
   },
   {
     "va": 4945840,
-    "size": 528,
-    "name": "fcn.004b77b0"
+    "size": 270,
+    "name": "fcn.004b77b0",
+    "extent_history": [
+      {
+        "old_size": 528,
+        "new_size": 270,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4946112,
+    "size": 250,
+    "name": "fcn.004b78c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 250,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 4946368,
@@ -16575,8 +16759,31 @@
   },
   {
     "va": 5014976,
-    "size": 736,
-    "name": "fcn.004c85c0"
+    "size": 478,
+    "name": "fcn.004c85c0",
+    "extent_history": [
+      {
+        "old_size": 736,
+        "new_size": 478,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5015456,
+    "size": 244,
+    "name": "fcn.004c87a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 244,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5015712,
@@ -16705,8 +16912,31 @@
   },
   {
     "va": 5019696,
-    "size": 992,
-    "name": "fcn.004c9830"
+    "size": 383,
+    "name": "fcn.004c9830",
+    "extent_history": [
+      {
+        "old_size": 992,
+        "new_size": 383,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5020080,
+    "size": 604,
+    "name": "fcn.004c99b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 604,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5020688,
@@ -16744,8 +16974,31 @@
   },
   {
     "va": 5023904,
-    "size": 512,
-    "name": "fcn.004ca8a0"
+    "size": 384,
+    "name": "fcn.004ca8a0",
+    "extent_history": [
+      {
+        "old_size": 512,
+        "new_size": 384,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5024288,
+    "size": 117,
+    "name": "fcn.004caa20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 117,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5024416,
@@ -20547,8 +20800,45 @@
   },
   {
     "va": 5204176,
-    "size": 624,
-    "name": "fcn.004f68d0"
+    "size": 208,
+    "name": "fcn.004f68d0",
+    "extent_history": [
+      {
+        "old_size": 624,
+        "new_size": 208,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5204384,
+    "size": 208,
+    "name": "fcn.004f69a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 208,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5204592,
+    "size": 203,
+    "name": "fcn.004f6a70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 203,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5204800,
@@ -23104,8 +23394,31 @@
   },
   {
     "va": 5317920,
-    "size": 656,
-    "name": "fcn.00512520"
+    "size": 432,
+    "name": "fcn.00512520",
+    "extent_history": [
+      {
+        "old_size": 656,
+        "new_size": 432,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5318352,
+    "size": 218,
+    "name": "fcn.005126d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 218,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5318576,
@@ -25602,8 +25915,31 @@
   },
   {
     "va": 5516192,
-    "size": 1728,
-    "name": "fcn.00542ba0"
+    "size": 511,
+    "name": "fcn.00542ba0",
+    "extent_history": [
+      {
+        "old_size": 1728,
+        "new_size": 511,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5516704,
+    "size": 1209,
+    "name": "fcn.00542da0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1209,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5517920,
@@ -25836,13 +26172,73 @@
   },
   {
     "va": 5542208,
-    "size": 176,
-    "name": "fcn.00549140"
+    "size": 62,
+    "name": "fcn.00549140",
+    "extent_history": [
+      {
+        "old_size": 176,
+        "new_size": 62,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5542272,
+    "size": 109,
+    "name": "fcn.00549180",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 109,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5542384,
-    "size": 368,
-    "name": "fcn.005491f0"
+    "size": 62,
+    "name": "fcn.005491f0",
+    "extent_history": [
+      {
+        "old_size": 368,
+        "new_size": 62,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5542448,
+    "size": 159,
+    "name": "fcn.00549230",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 159,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5542608,
+    "size": 137,
+    "name": "fcn.005492d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 137,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5542752,
@@ -25870,8 +26266,31 @@
   },
   {
     "va": 5544384,
-    "size": 816,
-    "name": "fcn.005499c0"
+    "size": 510,
+    "name": "fcn.005499c0",
+    "extent_history": [
+      {
+        "old_size": 816,
+        "new_size": 510,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5544896,
+    "size": 304,
+    "name": "fcn.00549bc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 304,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5545200,
@@ -26547,8 +26966,31 @@
   },
   {
     "va": 5595856,
-    "size": 3392,
-    "name": "fcn.005562d0"
+    "size": 1408,
+    "name": "fcn.005562d0",
+    "extent_history": [
+      {
+        "old_size": 3392,
+        "new_size": 1408,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5597264,
+    "size": 1972,
+    "name": "fcn.00556850",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1972,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5599248,
@@ -26669,8 +27111,31 @@
   },
   {
     "va": 5617200,
-    "size": 832,
-    "name": "fcn.0055b630"
+    "size": 336,
+    "name": "fcn.0055b630",
+    "extent_history": [
+      {
+        "old_size": 832,
+        "new_size": 336,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5617536,
+    "size": 484,
+    "name": "fcn.0055b780",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 484,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5618032,
@@ -26792,8 +27257,45 @@
   },
   {
     "va": 5630416,
-    "size": 896,
-    "name": "fcn.0055e9d0"
+    "size": 79,
+    "name": "fcn.0055e9d0",
+    "extent_history": [
+      {
+        "old_size": 896,
+        "new_size": 79,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5630496,
+    "size": 651,
+    "name": "fcn.0055ea20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 651,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5631148,
+    "size": 154,
+    "name": "fcn.0055ecac",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 154,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5631312,
@@ -27666,8 +28168,31 @@
   },
   {
     "va": 5719216,
-    "size": 864,
-    "name": "fcn.005744b0"
+    "size": 464,
+    "name": "fcn.005744b0",
+    "extent_history": [
+      {
+        "old_size": 864,
+        "new_size": 464,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5719680,
+    "size": 389,
+    "name": "fcn.00574680",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 389,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5720080,
@@ -30003,8 +30528,31 @@
   },
   {
     "va": 5916432,
-    "size": 1392,
-    "name": "fcn.005a4710"
+    "size": 783,
+    "name": "fcn.005a4710",
+    "extent_history": [
+      {
+        "old_size": 1392,
+        "new_size": 783,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5917216,
+    "size": 597,
+    "name": "fcn.005a4a20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 597,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 5917824,
@@ -31314,8 +31862,31 @@
   },
   {
     "va": 6028688,
-    "size": 656,
-    "name": "fcn.005bfd90"
+    "size": 335,
+    "name": "fcn.005bfd90",
+    "extent_history": [
+      {
+        "old_size": 656,
+        "new_size": 335,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6029024,
+    "size": 314,
+    "name": "fcn.005bfee0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 314,
+        "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
   },
   {
     "va": 6029344,

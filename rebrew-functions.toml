@@ -69313,9 +69313,9 @@ status = "RELOC"
 measured_at = "2026-12-08T17:53:23+00:00"
 
 ["GOLD.0x004b77b0"]
-size = 528
-updated_by = "verify"
-updated_at = "2026-12-01T07:00:52+00:00"
+size = 270
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_HandleMsg14FineEntity.c"
 name = "gm_HandleMsg14FineEntity"
 symbol = "_gm_HandleMsg14FineEntity"
@@ -739333,9 +739333,9 @@ name = "gm_CalcPersonBirthDate"
 symbol = "_gm_CalcPersonBirthDate"
 kind = "FUNCTION"
 ["GOLD.0x00549140"]
-size = 176
-updated_by = "verify"
-updated_at = "2026-12-03T03:43:08+00:00"
+size = 62
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_ScheduleDelayedAction.c"
 name = "he_ScheduleDelayedAction"
 symbol = "_he_ScheduleDelayedAction"
@@ -772196,9 +772196,9 @@ new_status = "RELOC"
 changed_at = "2026-11-16T15:39:23.980791+00:00"
 updated_by = "test"
 ["GOLD.0x005491f0"]
-size = 368
-updated_by = "verify"
-updated_at = "2026-12-03T03:43:53+00:00"
+size = 62
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_StartPeriodicStipend.c"
 name = "he_StartPeriodicStipend"
 symbol = "_he_StartPeriodicStipend"
@@ -791922,9 +791922,9 @@ name = "gm_CalcWorkMinutesBetween"
 symbol = "_gm_CalcWorkMinutesBetween"
 kind = "FUNCTION"
 ["GOLD.0x004ca8a0"]
-size = 512
-updated_by = "verify"
-updated_at = "2026-12-02T21:12:40+00:00"
+size = 384
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/command/cm_ExUseGate.c"
 name = "cm_ExUseGate"
 symbol = "_cm_ExUseGate"
@@ -806336,9 +806336,9 @@ name = "cut_RunTacticalCombat"
 symbol = "_cut_RunTacticalCombat"
 kind = "FUNCTION"
 ["GOLD.0x004f68d0"]
-size = 624
-updated_by = "verify"
-updated_at = "2026-12-03T00:21:33+00:00"
+size = 208
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_HandleKerkermeisterPrivilege.c"
 name = "gm_HandleKerkermeisterPrivilege"
 symbol = "_gm_HandleKerkermeisterPrivilege"
@@ -807688,9 +807688,9 @@ name = "he_RunDuellChallenge"
 symbol = "_he_RunDuellChallenge"
 kind = "FUNCTION"
 ["GOLD.0x004912d0"]
-size = 640
-updated_by = "verify"
-updated_at = "2026-12-02T19:45:10+00:00"
+size = 334
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x03.c"
 name = "ai_EvaluateLaw0x03"
 symbol = "_ai_EvaluateLaw0x03"
@@ -809577,9 +809577,9 @@ name = "fcn_0041c460"
 symbol = "_fcn_0041c460"
 kind = "FUNCTION"
 ["GOLD.0x00512520"]
-size = 656
-updated_by = "verify"
-updated_at = "2026-12-03T00:09:27+00:00"
+size = 432
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/evt_StartShopIntroScript.c"
 name = "evt_StartShopIntroScript"
 symbol = "_evt_StartShopIntroScript"
@@ -810504,9 +810504,9 @@ name = "cm_ParseChurchDebugArgument"
 symbol = "_cm_ParseChurchDebugArgument"
 kind = "FUNCTION"
 ["GOLD.0x005bfd90"]
-size = 656
-updated_by = "verify"
-updated_at = "2026-12-04T01:06:48+00:00"
+size = 335
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/Units/d2.v1/d2_CollectOfficePeers.c"
 name = "d2_CollectOfficePeers"
 symbol = "_d2_CollectOfficePeers"
@@ -813592,9 +813592,9 @@ name = "amt_InitRulerEntity"
 symbol = "_amt_InitRulerEntity"
 kind = "FUNCTION"
 ["GOLD.0x00497ce0"]
-size = 688
-updated_by = "verify"
-updated_at = "2026-12-02T20:11:44+00:00"
+size = 494
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartRepairBuilding.c"
 name = "ai_StartRepairBuilding"
 symbol = "_ai_StartRepairBuilding"
@@ -816219,9 +816219,9 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:53:19+00:00"
 ["GOLD.0x004ab7f0"]
-size = 720
-updated_by = "verify"
-updated_at = "2026-12-02T20:39:22+00:00"
+size = 512
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
 name = "ai_StartVerfluchen"
 symbol = "_ai_StartVerfluchen"
@@ -816802,9 +816802,9 @@ measured_at = "2026-10-22T08:35:59+00:00"
 
 ["GOLD.0x00551fc0".binding_history.replacement]
 ["GOLD.0x0049a090"]
-size = 736
-updated_by = "blocker"
-updated_at = "2026-12-02T20:16:54+00:00"
+size = 496
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_RunBuergerrecht.c"
 name = "ai_RunBuergerrecht"
 symbol = "_ai_RunBuergerrecht"
@@ -817299,9 +817299,9 @@ name = "he_RunEntfuehrungHostage"
 symbol = "_he_RunEntfuehrungHostage"
 kind = "FUNCTION"
 ["GOLD.0x004c85c0"]
-size = 736
-updated_by = "verify"
-updated_at = "2026-12-02T21:24:01+00:00"
+size = 478
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
 name = "cm_ExCreateEvent"
 symbol = "_cm_ExCreateEvent"
@@ -817562,9 +817562,9 @@ name = "io_InitDirectInputMouse"
 symbol = "_io_InitDirectInputMouse"
 kind = "FUNCTION"
 ["GOLD.0x00406790"]
-size = 736
-updated_by = "verify"
-updated_at = "2026-12-01T11:51:59+00:00"
+size = 96
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_dummy_nodes.c"
 name = "ch_SelectRandomDummy"
 symbol = "_ch_SelectRandomDummy"
@@ -824439,9 +824439,9 @@ measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x0049f850".binding_history.replacement]
 ["GOLD.0x005499c0"]
-size = 816
-updated_by = "verify"
-updated_at = "2026-12-03T03:44:38+00:00"
+size = 510
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c"
 name = "he_RunApTraitAction"
 symbol = "_he_RunApTraitAction"
@@ -825186,9 +825186,9 @@ name = "cut_ExecuteCombatAttack"
 symbol = "_cut_ExecuteCombatAttack"
 kind = "FUNCTION"
 ["GOLD.0x0055b630"]
-size = 832
-updated_by = "verify"
-updated_at = "2026-12-03T05:20:57+00:00"
+size = 336
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c"
 name = "he_StartGebaeudeReparieren"
 symbol = "_he_StartGebaeudeReparieren"
@@ -827698,9 +827698,9 @@ name = "d3_PickSupermapCell"
 symbol = "_d3_PickSupermapCell"
 kind = "FUNCTION"
 ["GOLD.0x005744b0"]
-size = 864
-updated_by = "verify"
-updated_at = "2026-12-03T06:25:58+00:00"
+size = 464
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_AwardEvent0a0Bonus.c"
 name = "he_AwardEvent0a0Bonus"
 symbol = "_he_AwardEvent0a0Bonus"
@@ -829513,9 +829513,9 @@ new_status = "RELOC"
 changed_at = "2026-12-02T08:09:52.257961+00:00"
 updated_by = "test"
 ["GOLD.0x0055e9d0"]
-size = 896
-updated_by = "verify"
-updated_at = "2026-12-03T05:30:34+00:00"
+size = 79
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c"
 name = "he_StartCaptiveReleaseOffer"
 symbol = "_he_StartCaptiveReleaseOffer"
@@ -833605,9 +833605,9 @@ measured_at = "2026-10-22T08:35:55+00:00"
 
 ["GOLD.0x004c2d20".binding_history.replacement]
 ["GOLD.0x00406e40"]
-size = 960
-updated_by = "verify"
-updated_at = "2026-12-01T11:56:35+00:00"
+size = 30
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_ExecFinishAnimation.c"
 name = "ch_ExecFinishAnimation"
 symbol = "_ch_ExecFinishAnimation"
@@ -835005,9 +835005,9 @@ new_status = "RELOC"
 changed_at = "2026-12-06T17:09:35.639650+00:00"
 updated_by = "test"
 ["GOLD.0x004c9830"]
-size = 992
-updated_by = "verify"
-updated_at = "2026-12-01T07:31:52+00:00"
+size = 383
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrWalkToDummy.c"
 name = "cm_ExChrWalkToDummy"
 symbol = "_cm_ExChrWalkToDummy"
@@ -849198,9 +849198,9 @@ name = "he_RunGebaeudeKaufangebot"
 symbol = "_he_RunGebaeudeKaufangebot"
 kind = "FUNCTION"
 ["GOLD.0x005a4710"]
-size = 1392
-updated_by = "verify"
-updated_at = "2026-12-03T17:35:45+00:00"
+size = 783
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunDiebesgildeInfoDialog.c"
 name = "d2_RunDiebesgildeInfoDialog"
 symbol = "_d2_RunDiebesgildeInfoDialog"
@@ -850926,9 +850926,9 @@ name = "d3_BuildFloorTileAtlasCoordinates"
 symbol = "_d3_BuildFloorTileAtlasCoordinates"
 kind = "FUNCTION"
 ["GOLD.0x00416340"]
-size = 1440
-updated_by = "verify"
-updated_at = "2026-12-01T13:18:11+00:00"
+size = 527
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/Units/d3/d3_CreateSmokeEmitter.c"
 name = "d3_CreateSmokeEmitter"
 symbol = "_d3_CreateSmokeEmitter"
@@ -856536,9 +856536,9 @@ name = "vfs_LoadBmpBuffer"
 symbol = "_vfs_LoadBmpBuffer"
 kind = "FUNCTION"
 ["GOLD.0x00542ba0"]
-size = 1728
-updated_by = "verify"
-updated_at = "2026-12-03T03:33:59+00:00"
+size = 511
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c"
 name = "he_StartCourtTrial"
 symbol = "_he_StartCourtTrial"
@@ -869063,9 +869063,9 @@ name = "d2_ShowSpielerInfoDialog"
 symbol = "_d2_ShowSpielerInfoDialog"
 kind = "FUNCTION"
 ["GOLD.0x005562d0"]
-size = 3392
-updated_by = "verify"
-updated_at = "2026-12-03T05:12:21+00:00"
+size = 1408
+updated_by = "fix-sizes"
+updated_at = "2026-12-08T21:23:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c"
 name = "he_StepTransportEntry"
 symbol = "_he_StepTransportEntry"
@@ -1117592,3 +1117592,237 @@ similarity = 15.369554576603035
 status = "STUB"
 writer = "test"
 measured_at = "2026-12-08T14:47:44+00:00"
+
+["GOLD.0x004067f0"]
+size = 629
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:07+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.ch_Move2Universe.c"
+symbol = "_ch_Move2Universe"
+name = "ch_Move2Universe"
+kind = "FUNCTION"
+
+["GOLD.0x00406e60"]
+size = 915
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.ch_ExecuteTurn90.c"
+symbol = "_ch_ExecuteTurn90"
+name = "ch_ExecuteTurn90"
+kind = "FUNCTION"
+
+["GOLD.0x00416550"]
+size = 904
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:21+00:00"
+file = "src/Develop/Units/d3/GOLD.d3_UpdateRockDebrisParticles.c"
+symbol = "_d3_UpdateRockDebrisParticles"
+name = "d3_UpdateRockDebrisParticles"
+kind = "FUNCTION"
+
+["GOLD.0x00491420"]
+size = 292
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:29+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.ai_EvaluateLaw0x04.c"
+symbol = "_ai_EvaluateLaw0x04"
+name = "ai_EvaluateLaw0x04"
+kind = "FUNCTION"
+
+["GOLD.0x00497ed0"]
+size = 180
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.ai_RunRepairBuilding.c"
+symbol = "_ai_RunRepairBuilding"
+name = "ai_RunRepairBuilding"
+kind = "FUNCTION"
+
+["GOLD.0x0049a280"]
+size = 227
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.ai_StartApsSparen.c"
+symbol = "_ai_StartApsSparen"
+name = "ai_StartApsSparen"
+kind = "FUNCTION"
+
+["GOLD.0x004ab9f0"]
+size = 194
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.ai_RunVerfluchen.c"
+symbol = "_ai_RunVerfluchen"
+name = "ai_RunVerfluchen"
+kind = "FUNCTION"
+
+["GOLD.0x004b78c0"]
+size = 250
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:24:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.gm_HandleMsg15BoostFavor.c"
+symbol = "_gm_HandleMsg15BoostFavor"
+name = "gm_HandleMsg15BoostFavor"
+kind = "FUNCTION"
+
+["GOLD.0x004c87a0"]
+size = 244
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:25:05+00:00"
+file = "src/Develop/DieGildeAddOn/command/GOLD.cm_ExSetHE.c"
+symbol = "_cm_ExSetHE"
+name = "cm_ExSetHE"
+kind = "FUNCTION"
+
+["GOLD.0x004c99b0"]
+size = 604
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:25:13+00:00"
+file = "src/Develop/DieGildeAddOn/command/GOLD.cm_ExChrGotoSceneObject.c"
+symbol = "_cm_ExChrGotoSceneObject"
+name = "cm_ExChrGotoSceneObject"
+kind = "FUNCTION"
+
+["GOLD.0x004caa20"]
+size = 117
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:25:20+00:00"
+file = "src/Develop/DieGildeAddOn/command/GOLD.cm_ExPlayCharacterAnimation.c"
+symbol = "_cm_ExPlayCharacterAnimation"
+name = "cm_ExPlayCharacterAnimation"
+kind = "FUNCTION"
+
+["GOLD.0x004f69a0"]
+size = 208
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:25:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.gm_HandleKerkermeisterSecondaryPrivilege.c"
+symbol = "_gm_HandleKerkermeisterSecondaryPrivilege"
+name = "gm_HandleKerkermeisterSecondaryPrivilege"
+kind = "FUNCTION"
+
+["GOLD.0x004f6a70"]
+size = 203
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:25:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.gm_HandlePrivilegeSlot32.c"
+symbol = "_gm_HandlePrivilegeSlot32"
+name = "gm_HandlePrivilegeSlot32"
+kind = "FUNCTION"
+
+["GOLD.0x005126d0"]
+size = 218
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:25:47+00:00"
+file = "src/Develop/Units/d3/GOLD.d3snd_PlayNamedSceneSound.c"
+symbol = "_d3snd_PlayNamedSceneSound"
+name = "d3snd_PlayNamedSceneSound"
+kind = "FUNCTION"
+
+["GOLD.0x00542da0"]
+size = 1209
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:25:55+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_RunAction0x2c.c"
+symbol = "_he_RunAction0x2c"
+name = "he_RunAction0x2c"
+kind = "FUNCTION"
+
+["GOLD.0x00549180"]
+size = 109
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_RunAction0x5a.c"
+symbol = "_he_RunAction0x5a"
+name = "he_RunAction0x5a"
+kind = "FUNCTION"
+
+["GOLD.0x00549230"]
+size = 159
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_RunPeriodicStipend.c"
+symbol = "_he_RunPeriodicStipend"
+name = "he_RunPeriodicStipend"
+kind = "FUNCTION"
+
+["GOLD.0x005492d0"]
+size = 137
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:17+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_RunPeriodicApDrain.c"
+symbol = "_he_RunPeriodicApDrain"
+name = "he_RunPeriodicApDrain"
+kind = "FUNCTION"
+
+["GOLD.0x00549bc0"]
+size = 304
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:24+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_AllocTalentBoost.c"
+symbol = "_he_AllocTalentBoost"
+name = "he_AllocTalentBoost"
+kind = "FUNCTION"
+
+["GOLD.0x00556850"]
+size = 1972
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:37+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_RunTransport.c"
+symbol = "_he_RunTransport"
+name = "he_RunTransport"
+kind = "FUNCTION"
+
+["GOLD.0x0055b780"]
+size = 484
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_RunGebaeudeReparieren.c"
+symbol = "_he_RunGebaeudeReparieren"
+name = "he_RunGebaeudeReparieren"
+kind = "FUNCTION"
+
+["GOLD.0x0055ea20"]
+size = 651
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:52+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c"
+symbol = "_he_RunCaptiveReleaseOffer"
+name = "he_RunCaptiveReleaseOffer"
+kind = "FUNCTION"
+
+["GOLD.0x0055ecac"]
+size = 154
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:26:59+00:00"
+file = "src/Develop/Unassigned/GOLD.fcn_0055ecac.c"
+symbol = "_fcn_0055ecac"
+name = "fcn_0055ecac"
+kind = "FUNCTION"
+
+["GOLD.0x00574680"]
+size = 389
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:27:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.he_UpdateEvent0a0.c"
+symbol = "_he_UpdateEvent0a0"
+name = "he_UpdateEvent0a0"
+kind = "FUNCTION"
+
+["GOLD.0x005a4a20"]
+size = 597
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:27:19+00:00"
+file = "src/Develop/Units/d2.v1/GOLD.d2_OpenTaschendiebstahlDialog.c"
+symbol = "_d2_OpenTaschendiebstahlDialog"
+name = "d2_OpenTaschendiebstahlDialog"
+kind = "FUNCTION"
+
+["GOLD.0x005bfee0"]
+size = 314
+updated_by = "skeleton"
+updated_at = "2026-12-08T21:27:26+00:00"
+file = "src/Develop/Units/d2.v1/GOLD.d2_CollectPromotionPeers.c"
+symbol = "_d2_CollectPromotionPeers"
+name = "d2_CollectPromotionPeers"
+kind = "FUNCTION"

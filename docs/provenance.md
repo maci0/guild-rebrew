@@ -39237,3 +39237,29 @@ clients relinked without unresolved or duplicate symbols.
 - 2026-12-09: Bound three more call-site-aligned Gold functions after matching caller prototypes to their definitions: `d3_SplitQuadtreeNode` (Gold SIZE_MISMATCH 315/940; GoldTL 316), `d3snd_PrepareVoiceSample` (115/594; GoldTL 60), `gm_CollectPaymentOrLiquidate` (187/1095; GoldTL 180). Changed callers compare identically before and after on GoldTL, GoldDE and Gold: `gm_CheckAndCollectEntityDebt` RELOC 322/322, `he_RunKredit` RELOC 1013/1013, `d3_PopulateQuadtreeNode` RELOC 81/81, `d3snd_PlaySoundEffect` RELOC 107/107, `d3snd_QueueSound` RELOC 89/89, `d3_BuildSceneQuadtree` RELOC 141/141. Verification: Gold relinks with regenerated stubs; full all-target lint 0 errors 0 warnings. Decision owner: lead.
 - 2026-12-09: Bound Gold `0x004276a0` `evt_AllocateLocalVariable` (RELOC 277/277, same as GoldTL) and `0x004d2170` `gm_FindBestBalancedTile` (NEAR_MATCHING 348/352, same as GoldTL) from the call-site alignment, after matching caller prototypes to the definitions. `0x004d2170` is the row import-related scored 97.9 against `gm_FindBestCombatCell`; the unanimous call-site votes and the identical comparison place `gm_FindBestBalancedTile` there instead. Changed callers compare identically before and after on GoldTL, GoldDE and Gold: `cut_AssignGuardOrder` RELOC 190/190, `evt_ParseSymbolDeclaration` RELOC 260/260, `evt_EnterFunction` 191 and 190 of 700, `evt_BindScriptCallArguments` (Gold) 183/704. Recorded Gold assembly evidence for the `int 3` in `evt_AllocateLocalVariable` (W020). Verification: Gold relinks with regenerated stubs; full all-target lint 0 errors 0 warnings. Decision owner: lead.
 - 2026-12-09: Bound nine Gold functions by link order (`.scratch/gold_neighbor_map.py`, not committed): between two consecutive Gold functions bound in both clients whose GoldTL twins are also consecutive, unbound Gold rows pair with the GoldTL rows in the same slot when both gaps hold the same number of rows and every pair has equal size. Each compares as its GoldTL twin or better: `gm_HandlePrivilege24` and `gm_HandlePrivilege25` (RELOC 208/208), `gm_HandleImperialRankPrivilege` (RELOC 224/224), `gm_HandleOfficeAppealPrivilege` (RELOC 231/231), `evt_AllocVariable` (NEAR_MATCHING 219/231), `ch_WalkOnPath58` (683/3370; GoldTL 678), `gm_FindNextMissionSpec` (60/93; GoldTL 59), `d2_ProjectMapCoordToScreen` (70/211), `hst_ParseContext` (40/440, blocker recorded: its inline `__asm` is not yet confirmed by Gold bytes). Recorded Gold assembly evidence for the `int 3` in `evt_AllocVariable` (native `0x00428ee9`) and `ch_WalkOnPath58` (native `0x00409d09`). Of 71 link-order pairs, 52 were refused by the local-prototype guard and 10 lack a GoldTL anchor. Verification: Gold relinks with regenerated stubs; full all-target lint 0 errors 0 warnings. Decision owner: lead.
+
+## 2026-12-09 Gold: 23 over-merged rows split, 26 hidden functions added
+
+A size check (stored SIZE far above the size of the same-name Europa1400Gold_TL row) found 23 Gold rows whose
+code ends on a RET at the twin's size, followed by padding and one or two functions the inventory never listed.
+Example: `0x549140` he_ScheduleDelayedAction stored 176 bytes; its code ends at +62 (the Gold_TL twin is 62 bytes),
+then two bytes of padding and `0x549180`, a 109-byte function: the size of Gold_TL `he_RunAction0x5a`, the
+function that follows the twin there.
+
+Evidence per row (capstone linear sweep of the stored extent): the head ends on a RET at an instruction boundary;
+no jump inside the row crosses the split; each new start is referenced once as a 4-byte address constant (handler
+table entries; no direct CALLs); 23 of the 26 new functions have exactly the size of the Gold_TL function in the same
+position (`0x55ea20` is 651 bytes against 672, `0x4067f0` 629 against 632, and `0x55ecac`, 154 bytes, has no
+Gold_TL counterpart and keeps a placeholder name). An unreferenced 47-byte piece at `0x556fe1` stays inside
+`0x556850` (he_RunTransport, 1972 bytes, the size of its Gold_TL twin).
+
+One `binary repair-extents --add-missing --sync-rows` call shrank the 23 head rows to their code end (trailing
+padding not counted, as for 3157 of the 3355 matched Gold rows) and added the 26 rows, guarded by the preview
+digest `f37c259e365ab01a`; bytes stay contiguous (head plus hidden plus padding equals the old extent; 11872 bytes moved
+out of head rows). `skeleton` then registered the 26 rows (25 with the Gold_TL name, as `GOLD.<name>.c`
+beside the Gold_TL file; `0x55ecac` in `src/Develop/Unassigned/`). No STATUS was written. Measured after the change
+with `rebrew test --no-promote`: 22 of the 23 head rows match in full with their current source
+(RELOC); 1 do not
+(`0x00416340` SIZE_MISMATCH 407/527).
+`rebrew lint --all-targets`: errors/warnings per target unchanged or better
+(Gold before [0, 1], after [0, 1]). Decision: user.
