@@ -1,9 +1,47 @@
 # VAs the no-library-code hook allows after a masked match against
-# ___set_app_type (msvc-6.0-sp5-pp LIBCMT, errmode.obj). Each body is a
+# ___set_app_type (msvc-6.0-sp5-pp LIBCMT/LIBC, errmode.obj). Each body is a
 # one-argument game setter (`mov [game_global], reg`); the relocation-masked
 # compare cannot tell the game global from the CRT variable, so the shapes
 # collide. The files stay: the linker does not supply them.
+# GOLD twins additionally match _srand (LIBC rand.obj) by the same masked
+# shape; callee resolution stays unresolved for both candidates.
 0x004ad2d0  # amt_SetSpecialOfficeIndex (GOLDTL) -> SPECIAL_OFFICE_INDEX
 0x00420200  # msx_SetFadeDuration (GOLDTL) -> FADE_DURATION
 0x00422140  # msx_SetSampleFadeDuration (GOLDTL) -> sb_SampleFadeDuration
 0x004c0b30  # d3snd_SetVoiceQueuePaused (GOLDTL) -> d3snd_VoiceQueuePaused
+0x004ad1b0  # amt_SetSpecialOfficeIndex (GOLD) -> amt_SelectedSpecialOfficeIdx
+0x00423e70  # msx_SetAudioFadeDuration (GOLD) -> msx_TrackFadeDuration
+0x0049b610  # amt_SetSpecialOfficeIndex (GOLDDE) -> SPECIAL_OFFICE_INDEX
+# Same masked-shape collision for the zero-argument readiness getter
+# (`mov ecx, [game_global]; xor eax,eax; test ecx,ecx; setne al; ret`):
+# matches CTLFWR32 _DllCanUnloadNow@0 (IPServer.Obj) in all three clients.
+# Kept as game code: GOLD body at 0x63319c is sb_WaveDriver, called from
+# game audio/dialog code (d2_RunMissionBriefingDialog, d2_RunSeance), and
+# GOLDDE 0x66109c / GOLDTL 0x6b7d7c are the same global in those images.
+# Do not adopt as LIBRARY on the masked match alone.
+0x004273c0  # sbs_IsReady (GOLD) -> sb_WaveDriver
+0x00425970  # sbs_IsReady (GOLDTL) -> sb_WaveDriver twin
+0x004206b0  # sbs_IsReady (GOLDDE) -> sb_WaveDriver twin
+# GOLDDE five-byte tail-jmp thunks (`jmp <game_body>`; one, srv_SeedRandom
+# at 0x00427f80, jmps to LIBCMT _srand at 0x6057db). The masked compare
+# matches any E9 rel32 stub to the 5-byte library stubs _MSS_cleanup
+# (mss32.lib cleanup.obj) and CAutomationObject::GetResourceHandle
+# (CTLFWR32 AutoObj.Obj). --resolve-callees contradicts the CTLFWR32
+# candidate at every site (jmp target is a game body, not GetResourceHandle)
+# and leaves the MSS candidate unresolved; neither candidate is the linked
+# provider. The thunks stay game wrappers in their named .c files.
+0x004bb160  # lb_DispatchLobbyCommand thunk (GOLDDE) -> jmp 0x4bbbd0
+0x004d8da0  # ahm_FindRecipeSlot thunk (GOLDDE) -> jmp 0x4d8db0
+0x004fadc0  # gm_ModifyHealth thunk (GOLDDE) -> jmp 0x4b42e0
+0x0055b650  # he_FreeActionHandlerThunk (GOLDDE) -> jmp 0x52c810
+0x00427f80  # srv_SeedRandom (GOLDDE) -> jmp _srand 0x6057db
+0x0050de10  # ls_ReloadAvatarStatesWrapper thunk (GOLDDE) -> jmp 0x4db440
+0x0045d550  # d2_CreateElement thunk (GOLDDE) -> jmp 0x45d2e0
+0x0046b4a0  # d2_DestroyQuadVertexBuffer thunk (GOLDDE) -> jmp 0x46b470
+0x0046be40  # d2_RebuildQuadVertexBuffer thunk (GOLDDE) -> jmp 0x46b440
+0x0045d1a0  # d2_RemoveElement thunk (GOLDDE) -> jmp 0x45e930
+0x00416940  # d3_FreeRenderVertexBuffers thunk (GOLDDE) -> jmp 0x416440
+0x004bb940  # d3_GetSceneEntry thunk (GOLDDE) -> jmp 0x4bb6e0
+0x004164c0  # d3_InitRenderVertexBuffers thunk (GOLDDE) -> jmp 0x416480
+0x004073e0  # ch_FreeMap thunk (GOLDDE) -> jmp 0x41b8c0
+0x0050a050  # ls_SaveAvatarStatesThunk (GOLDDE) -> jmp 0x4db3b0
