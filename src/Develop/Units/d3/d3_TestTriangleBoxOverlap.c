@@ -9,10 +9,10 @@ int d3_TestTriangleBoxOverlap(float** points, float* boxMin, float* boxMax)
 	float triMin[4];
 	float triMax[4];
 
-	triMin[0] = __min(__min(pointA[0], pointB[0]), points[2][0]);
+	triMin[0] = __min(__min((double)pointA[0], (double)pointB[0]), points[2][0]);
 	triMin[1] = __min(__min(pointA[1], pointB[1]), points[2][1]);
 	triMin[2] = __min(__min(pointA[2], pointB[2]), points[2][2]);
-	triMax[0] = __max(__max(pointA[0], pointB[0]), points[2][0]);
+	triMax[0] = __max(__max((double)pointA[0], (double)pointB[0]), points[2][0]);
 	triMax[2] = __max(__max(pointA[2], pointB[2]), points[2][2]);
 	if (!(triMax[0] < boxMin[0]) && !(triMin[0] > boxMax[0]) && !(triMin[1] > boxMax[1]) && !(triMax[2] < boxMin[2]) &&
 	    !(triMin[2] > boxMax[2]))

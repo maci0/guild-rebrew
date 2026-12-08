@@ -14,20 +14,11 @@ void cm_RequestChangeAttribute(void);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00493200 */
 /* ADDRESS: GOLDDE 0x00482050 */
+/* ADDRESS: GOLD 0x00493bd0 */
 int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 {
-	char slots[0x90];
 	char* pick;
-	int rec[2];
-	int count;
-	int left;
-	int index;
 	int roll;
-	int r;
-	int m;
-	unsigned int code;
-	unsigned int pos;
-	float f;
 	unsigned char kind;
 	char b;
 
@@ -41,6 +32,14 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 		return 0;
 	}
 	if (kind == 7) {
+		char slots[0x90];
+		int rec[6];
+		int count;
+		int left;
+		int index;
+		int r;
+		float f;
+
 		if (*(unsigned char*) (actorEntity + 0x166) == 0) {
 			goto other;
 		}
@@ -70,6 +69,9 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 			index = (index + 1) % count;
 		} while (left != 0);
 	} else if (kind == 0xa) {
+		unsigned int code;
+		unsigned int pos;
+
 		code = 0xc00;
 		if (gm_FindEntityCandidatesInRange((unsigned short*) actorEntity, 1, &code, 0.0f,
 				 (float) gm_RandomMod(0x1e) + flt_40_0, (unsigned short*) &pos) == 0) {
@@ -91,18 +93,22 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 	}
 
 other:
-	kind = *(unsigned char*) (actorEntity + 0x130);
-	if (kind != 3 && kind != 4 && roll == 0) {
-		return 0;
+	{
+		int m;
+
+		kind = *(unsigned char*) (actorEntity + 0x130);
+		if (kind != 3 && kind != 4 && roll == 0) {
+			return 0;
+		}
+		b = 1;
+		m = -1;
+		cm_BeginPacketFieldDelta(sermonObj, ((OBJECT_INSTANCE*) sermonObj)->entity_id.s32);
+		cm_AppendPacketFieldDelta(4, 1, 0x1e, &m);
+		cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
+		b = -1;
+		cm_AppendPacketFieldDelta(1, 1, 0x1c, &b);
+		cm_AppendPacketFieldDelta(1, 1, 0x1d, &b);
+		cm_RequestChangeAttribute();
+		return 1;
 	}
-	m = -1;
-	b = 1;
-	cm_BeginPacketFieldDelta(sermonObj, ((OBJECT_INSTANCE*) sermonObj)->entity_id.s32);
-	cm_AppendPacketFieldDelta(4, 1, 0x1e, &m);
-	cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
-	b = -1;
-	cm_AppendPacketFieldDelta(1, 1, 0x1c, &b);
-	cm_AppendPacketFieldDelta(1, 1, 0x1d, &b);
-	cm_RequestChangeAttribute();
-	return 1;
 }

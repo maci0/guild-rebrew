@@ -101,9 +101,9 @@ void he_RunPruegel(int eventCursor)
 			v10[3] = 0;
 			if (he_DetectNearbyPatrolAction(v10) != 0) {
 				*(int*) (eventBase + 0xcc) = gm_TryRecordCrime(0x15, 1, *(int*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long)&gm_EntityIdField), *(int*) (v4 + 4), *(int*) (v6 + 1));
+				*(int*) (eventCursor + 0xd4) = *(int*) (v10[3] + 4);
+				*(int*) (eventCursor + 0x70) = 8;
 				eventCursor += 0x52;
-				*(int*) (eventCursor + 0x1e) = 8;
-				*(int*) (eventCursor + 0x82) = *(int*) (v10[3] + 4);
 				*(pos14_7f4c00*) eventCursor = *&gm_GameTime;
 				return;
 			}
@@ -213,7 +213,7 @@ label_562e74:
 		}
 		*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 		return;
-	case 5:
+	case 5: /* refresh */
 		v6 = gm_LookupEntityRecordById(*(int*) (eventBase + 0xc8));
 		if (v6 == 0) {
 			*(int*) (eventBase + 0x70) = -1;

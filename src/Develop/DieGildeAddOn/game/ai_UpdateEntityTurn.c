@@ -1,54 +1,36 @@
-extern int gm_ResidenceBuildingMaskLo;
-extern char g_85a0a2[];
-extern char g_10085d0[];
-extern char lpGebaeudeINST[];
-extern char gm_SlotTableKindView[];
-extern int gm_GameTimeMinute;
-extern char ai_FeudTargetEntity[];
-#include "Develop/DieGildeAddOn/game/client_actions.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
+/* Reconstruction of ai_UpdateEntityTurn (Europa 1400 Gold). */
 
-#pragma pack(push, 1)
 typedef struct AI_TURN_ENTITY {
-	unsigned short id;
-	unsigned char kind;
-	char pad3;
-	unsigned int seed;
-	char pad8[0x21c - 8];
+	char bytes[0x21c];
 } AI_TURN_ENTITY;
-/* SIZE 0x21c */
 
 typedef struct AI_TURN_BUILDING {
-	unsigned char kind;
-	char pad1[4];
-	char name[0x22];
-	unsigned short x27;
-	char pad29[0x5a - 0x29];
-	unsigned char x5a;
-	char pad5b[0xa9 - 0x5b];
+	char bytes[0xa9];
 } AI_TURN_BUILDING;
-/* SIZE 0xa9 */
 
 typedef struct AI_TURN_PROTO {
-	unsigned char kind;
-	char pad1[0x223 - 1];
-	unsigned char x223;
-	char pad224[0x230 - 0x224];
-	unsigned char x230;
-	char pad231[0x24d - 0x231];
+	char bytes[0x24d];
 } AI_TURN_PROTO;
-/* SIZE 0x24d */
-#pragma pack(pop)
 
-extern unsigned char* lpGebaeudePROT;
+extern char* g_889f74;
+extern char* g_7e3f30;
+extern unsigned int g_5eed78;
+extern unsigned int g_5eed7c;
+extern char g_770b82[];
+extern char g_7d5f82[];
+extern int g_770ae4;
+extern int g_770ae6;
+extern int g_6f0468;
+extern char g_f83f50[];
 
-int ai_IsEntityTurnActive(AI_TURN_ENTITY*);
-AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY*);
-void ai_BuildActionCandidates(AI_TURN_ENTITY*);
-void cm_RequestAssignWorker(AI_TURN_BUILDING*, int, int, int);
-int ai_SelectEntityMethod(int);
-int sprintf(char*, char*, ...);
-
+int fcn_0047dd80(AI_TURN_ENTITY* entity);
+int gm_GetBuildingTypeCategory(int arg1);
+void fcn_004c55d0(AI_TURN_BUILDING* building, int arg2, int arg3, int arg4);
+int sprintf(char*, const char*, ...);
+AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg);
+void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg);
+int ai_SelectEntityMethod(int entityId);
+int ai_RunSelectedMethod(int entity_idx);
 /* ADDRESS: GOLD 0x0047e350 */
 /* ADDRESS: GOLDTL 0x0047d810 */
 /* ADDRESS: GOLDDE 0x0046c7d0 */
@@ -66,47 +48,49 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	int x223;
 	int x230;
 
-	if (!ai_IsEntityTurnActive(entity)) {
+	if (!fcn_0047dd80(entity)) {
 		return;
 	}
 	if (*(unsigned int*) ((char*) entity + 0x1cc) & 0x3000) {
 		return;
 	}
 	remaining = 0x100;
-	building = *(AI_TURN_BUILDING**) &lpGebaeudeINST;
+	building = (AI_TURN_BUILDING*) g_889f74;
 	do {
-		if (building->kind) {
-			proto = &((AI_TURN_PROTO*) lpGebaeudePROT)[building->kind];
+		if (*(unsigned char*) building) {
+			proto = &((AI_TURN_PROTO*) g_7e3f30)[*(unsigned char*) building];
 			lo = 0;
 			hi = 0;
-			if (proto->kind > 0x1f) {
-				hi = 1 << (proto->kind - 0x20);
+			if (*(unsigned char*) proto > 0x1f) {
+				hi = 1 << (*(unsigned char*) proto - 0x20);
 			}
 			else {
-				lo = 1 << proto->kind;
+				lo = 1 << *(unsigned char*) proto;
 			}
-			if (building->x27 == entity->id && !(building->x5a & 1)
-			 && ((*(unsigned int*) &gm_ResidenceBuildingMaskLo & lo) || (*(unsigned int*) ((int) &gm_ResidenceBuildingMaskLo + 0x4) & hi))) {
+			if (*(unsigned short*) ((char*) building + 0x27) == *(unsigned short*) ((char*) entity)
+			 && !(*(unsigned char*) ((char*) building + 0x5a) & 1)
+			 && ((g_5eed78 & lo) || (g_5eed7c & hi))) {
 				found = 0;
-				candidate = (char*) &gm_SlotTableKindView;
+				candidate = g_770b82;
 				do {
-					if ((int) candidate >= (int) &g_85a0a2) {
+					if ((int) candidate >= (int) g_7d5f82) {
 						break;
 					}
 					if (*(unsigned short*) (candidate - 2) != 0xffff
-					 && *(AI_TURN_BUILDING**) (candidate + 0x16a) == building
+					 && *(char**) (candidate + 0x16a) == (char*) building
 					 && (*(unsigned char*) candidate == 1 || *(unsigned char*) candidate == 2)) {
 						found = 1;
 					}
 					candidate += 0x21c;
 				} while (!found);
-				if (gm_GetBuildingTypeCategory(building->kind) != 6 && !found) {
-					proto = &((AI_TURN_PROTO*) lpGebaeudePROT)[building->kind];
-					x223 = proto->x223;
-					x230 = proto->x230;
-					cm_RequestAssignWorker(building, 1, x230, x223);
-					sprintf(buf, "%li:%02li - %s stellt Meister f\374r '%s' ein", *(unsigned short*) &gm_GameTimeHour,
-					 *&gm_GameTimeMinute, (char*) entity + 0x30, building->name);
+				if (gm_GetBuildingTypeCategory(*(unsigned char*) building) != 6 && !found) {
+					proto = &((AI_TURN_PROTO*) g_7e3f30)[*(unsigned char*) building];
+					x223 = *((unsigned char*) proto + 0x223);
+					x230 = *((unsigned char*) proto + 0x230);
+					fcn_004c55d0(building, 1, x230, x223);
+					sprintf(buf, "%li:%02li - %s stellt Meister f\374r '%s' ein",
+						g_770ae4 & 0xffff, g_770ae6,
+						(char*) entity + 0x30, (char*) building + 5);
 				}
 			}
 		}
@@ -116,14 +100,15 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	if (*(unsigned char*) ((char*) entity + 8) <= 0) {
 		return;
 	}
-	*(int*) &ai_FeudTargetEntity = (int) ai_UpdateEntityFeud(entity);
+	g_6f0468 = (int) ai_UpdateEntityFeud(entity);
 	ai_BuildActionCandidates(entity);
-	state = *((unsigned char*) entity + 0x132);
-	if (!*((char*) entity + 0x1b1) && ai_SelectEntityMethod(entity->id)) {
-		if (*((unsigned char*) entity + 0x132) != state
-		 || (*(unsigned int*) ((int) &g_10085d0 + *((unsigned char*) entity + 0x132) * 0x94) & 0x200)) {
-			ai_RunSelectedMethod(entity->id);
+	state = *(unsigned char*) ((char*) entity + 0x132);
+	if (!*(unsigned char*) ((char*) entity + 0x1b1)
+	 && ai_SelectEntityMethod(*(unsigned short*) ((char*) entity))) {
+		if (*(unsigned char*) ((char*) entity + 0x132) != state
+		 || (*(unsigned int*) ((int) &g_f83f50 + *(unsigned char*) ((char*) entity + 0x132) * 0x94) & 0x200)) {
+			ai_RunSelectedMethod(*(unsigned short*) ((char*) entity));
 		}
 	}
-	*(int*) &ai_FeudTargetEntity = 0;
+	g_6f0468 = 0;
 }

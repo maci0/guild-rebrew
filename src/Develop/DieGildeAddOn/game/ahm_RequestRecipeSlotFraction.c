@@ -32,17 +32,16 @@ int ahm_RequestRecipeSlotFraction(void* obj, int id, float fraction)
 	m.tag = ahm_SET_MATCHING_SLOT_VALUE;
 	m.obj = *(int*) ((char*) obj + 4);
 	m.id = id;
-	if (fraction > 0.0f) {
-		if (fraction < 1.0f) {
-			m.f = fraction;
-			goto send;
+	{
+		int positive;
+		float clamped;
+		positive = fraction > 0.0f;
+		clamped = positive ? fraction : 0.0f;
+		if (clamped < 1.0f) {
+			m.f = positive ? fraction : 0.0f;
+		} else {
+			m.f = 1.0f;
 		}
-		goto clamp_one;
 	}
-	m.f = 0.0f;
-	goto send;
-clamp_one:
-	m.f = 1.0f;
-send:
 	return cm_RequestAhmCommand(&m);
 }

@@ -9,6 +9,7 @@ int d3_UpdateRockDebrisParticles(char* obj, int now)
 	int flags;
 	unsigned int n;
 	float half;
+	int r2;
 	float f;
 	int color;
 	int mask;
@@ -62,17 +63,16 @@ int d3_UpdateRockDebrisParticles(char* obj, int now)
 				*(float*) (p + 8) = ((float) r * 3.0518509e-05f)
 				    * (((D3_PARTICLE_EMITTER*) obj)->f_10 * 2.0f)
 				    - ((D3_PARTICLE_EMITTER*) obj)->f_10;
-				len = sqrt((*(float*) p * *(float*) p
+				f = sqrt((*(float*) p * *(float*) p
 				    + *(float*) (p + 8) * *(float*) (p + 8)));
-				if (len > ((D3_PARTICLE_EMITTER*) obj)->f_10
-				    || len < ((D3_PARTICLE_EMITTER*) obj)->f_10 * 0.4) {
+				if (f > ((D3_PARTICLE_EMITTER*) obj)->f_10
+				    || f < ((D3_PARTICLE_EMITTER*) obj)->f_10 * 0.4) {
 					half = ((D3_PARTICLE_EMITTER*) obj)->f_10
 					    * 0.25f;
-					r = rand();
-					f = ((float) r * 3.0518509e-05f)
+					r2 = rand();
+					f = (((float) r2 * 3.0518509e-05f)
 					    * (half * 2.0f) - half
-					    + ((D3_PARTICLE_EMITTER*) obj)->f_10;
-					f = f / len;
+					    + ((D3_PARTICLE_EMITTER*) obj)->f_10) / f;
 					*(float*) p = f * *(float*) p;
 					*(float*) (p + 8) =
 					    f * *(float*) (p + 8);

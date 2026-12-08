@@ -1,30 +1,27 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
+extern int g_6772bc;
+extern int g_6772c0;
+extern int g_6b5c64;
+extern int g_6b5c6c;
+extern int g_6b5c70;
+extern int g_6b5c74;
+extern int g_6b5c80;
+extern int g_6b5c84;
 /* ADDRESS: GOLDTL 0x004127a0 */
-void d2_ToggleMouseClipBounds(int save)
+void __cdecl d2_ToggleMouseClipBounds(int save)
 {
-	int a;
-	int b;
-	int c;
-
 	if (save == 0) {
-		a = d2_MouseRightBoundary;
-		b = d2_MouseBottomBoundary;
-		c = io_MouseLeftBound;
-		*(int*) 0x6b5c64 = a;
-		*(int*) 0x6b5c6c = b;
-		*(int*) 0x6b5c70 = d2_MouseTopBoundary;
-		d2_MouseRightBoundary = 0x7d00;
-		d2_MouseBottomBoundary = 0x7d00;
-		*(int*) 0x6b5c74 = c;
-		d2_MouseTopBoundary = 0xffff8300;
-		io_MouseLeftBound = 0xffff8300;
+		g_6b5c64 = g_6772bc;
+		g_6b5c6c = g_6772c0;
+		g_6b5c70 = g_6b5c84;
+		g_6b5c74 = g_6b5c80;
+		g_6772bc = 32000;
+		g_6772c0 = 32000;
+		g_6b5c84 = -32000;
+		g_6b5c80 = -32000;
 	} else {
-		c = *(int*) 0x6b5c74;
-		a = *(int*) 0x6b5c64;
-		b = *(int*) 0x6b5c6c;
-		d2_MouseRightBoundary = a;
-		d2_MouseBottomBoundary = b;
-		d2_MouseTopBoundary = *(int*) 0x6b5c70;
-		io_MouseLeftBound = c;
+		g_6772bc = g_6b5c64;
+		g_6772c0 = g_6b5c6c;
+		g_6b5c84 = g_6b5c70;
+		g_6b5c80 = g_6b5c74;
 	}
 }

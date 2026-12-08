@@ -15619,8 +15619,17 @@
   },
   {
     "va": 4993408,
-    "size": 768,
-    "name": "fcn.004c3180"
+    "size": 760,
+    "name": "fcn.004c3180",
+    "extent_history": [
+      {
+        "old_size": 768,
+        "new_size": 760,
+        "reason": "The local pipeline measured this function at 760 bytes; the stored 768-byte extent adds trailing padding (9090909090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T20:21:44.154070+00:00"
+      }
+    ]
   },
   {
     "va": 4994176,
@@ -16695,8 +16704,17 @@
   },
   {
     "va": 5018912,
-    "size": 544,
-    "name": "fcn.004c9520"
+    "size": 529,
+    "name": "fcn.004c9520",
+    "extent_history": [
+      {
+        "old_size": 544,
+        "new_size": 529,
+        "reason": "The local pipeline measured this function at 529 bytes; the stored 544-byte extent adds trailing padding (909090909090909090909090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T20:23:15.328743+00:00"
+      }
+    ]
   },
   {
     "va": 5019456,
@@ -29900,7 +29918,7 @@
   },
   {
     "va": 5906624,
-    "size": 1072,
+    "size": 1063,
     "name": "fcn.005a20c0",
     "extent_history": [
       {
@@ -29909,6 +29927,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.383223+00:00"
+      },
+      {
+        "old_size": 1072,
+        "new_size": 1063,
+        "reason": "The local pipeline measured this function at 1063 bytes; the stored 1072-byte extent adds trailing padding (909090909090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-08T20:28:47.400965+00:00"
       }
     ]
   },

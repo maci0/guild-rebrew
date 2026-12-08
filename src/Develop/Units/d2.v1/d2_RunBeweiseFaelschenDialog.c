@@ -91,7 +91,6 @@ typedef struct FORGE_BUILDING {
 void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 {
 	FORGE_ENTITY* selectedEntity;
-	FORGE_EVIDENCE_REQ req;
 	ENTITY_QUERY_PARAMS q;
 	int amt[3];
 	int dlg;
@@ -190,6 +189,8 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 					             (unsigned int) gm_LocalPlayerSlot *
 					                 0x21c),
 					    -amt[sel]);
+					{
+					FORGE_EVIDENCE_REQ req;
 					memset(&req, 0, sizeof(req));
 					req.kind = 0x99;
 					req.code = 2;
@@ -224,6 +225,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 						}
 					}
 					id = cm_SendCopyEntityData(&req);
+					}
 					if (id != -1) {
 						do {
 							if (cm_GetCommandStatus(id) != 0)

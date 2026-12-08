@@ -4,6 +4,12 @@
 #else
 #define EHRE_TEXT_BASE 0x14b5b3c
 #endif
+#if defined(REBREW_GOLDDE)
+#define g_EhreTexts g_145aa9c
+#else
+#define g_EhreTexts g_14b5b3c
+#endif
+extern int g_EhreTexts[];
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -38,7 +44,16 @@ void d2_DestroyForm(int);
 void d2_RunEhrerbietungDialog(char* entity)
 {
     int ids[2];
-    int query[20];
+    struct {
+        int kind;
+        int flags;
+        int mask;
+        int filter;
+        int type;
+        int pad[2];
+        int ids[8];
+        int tail[5];
+    } query;
     char text[1024];
     char* target;
     int dialog;
@@ -53,13 +68,14 @@ void d2_RunEhrerbietungDialog(char* entity)
         d2_ShowGreenMessageBox(*(int*) (EHRE_TEXT_BASE + 0), *(int*) (EHRE_TEXT_BASE + 4), 0);
         return;
     }
-    memset(query, 0, sizeof(query));
-    memset(query + 7, -1, 8 * sizeof(int));
-    query[0] = 1;
-    query[1] = 0x400;
-    query[4] = 6;
-    query[2] = gm_TargetPersonTypeMask; query[3] = gm_TargetPersonFilter;
-    target = (char*) d2_OpenTargetPicker((char*) query, *(int*) (EHRE_TEXT_BASE + 8), 0, 0);
+    memset(&query, 0, sizeof(query));
+    memset(query.ids, -1, sizeof(query.ids));
+    query.mask = gm_TargetPersonTypeMask;
+    query.kind = 1;
+    query.flags = 0x400;
+    query.type = 6;
+    query.filter = gm_TargetPersonFilter;
+    target = (char*) d2_OpenTargetPicker((char*) &query, g_EhreTexts[2], 0, 0);
     if (target == 0) {
         d3_EndCameraAndUiMode();
         return;

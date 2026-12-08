@@ -1,3 +1,4 @@
+/* ADDRESS: GOLD 0x004c3180 */
 /* ADDRESS: GOLDTL 0x004c3a50 */
 /* ADDRESS: GOLDDE 0x004b1500 */
 int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)

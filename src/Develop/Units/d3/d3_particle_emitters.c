@@ -387,6 +387,9 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 				v[1] -= ((D3_EMITTER_PARTICLE*) p)->f24;
 				v[2] -= ((D3_EMITTER_PARTICLE*) p)->f28;
 				d3_NormalizeVector(v);
+				((D3_EMITTER_PARTICLE*) p)->f00 = v[0] * len;
+				((D3_EMITTER_PARTICLE*) p)->f04 = v[1] * len;
+				((D3_EMITTER_PARTICLE*) p)->f08 = v[2] * len;
 			} else {
 				if (((D3_PARTICLE_EMITTER*) e)->f_68 != flt_0_0) {
 					r = (float) rand() * RAND_UNIT_453470 *
@@ -416,10 +419,10 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) p)->f20 += v[0] * r;
 				((D3_EMITTER_PARTICLE*) p)->f24 += v[1] * r;
 				((D3_EMITTER_PARTICLE*) p)->f28 += v[2] * r;
+				((D3_EMITTER_PARTICLE*) p)->f00 = v[0] * len;
+				((D3_EMITTER_PARTICLE*) p)->f04 = v[1] * len;
+				((D3_EMITTER_PARTICLE*) p)->f08 = v[2] * len;
 			}
-			((D3_EMITTER_PARTICLE*) p)->f00 = v[0] * len;
-			((D3_EMITTER_PARTICLE*) p)->f04 = v[1] * len;
-			((D3_EMITTER_PARTICLE*) p)->f08 = v[2] * len;
 			v[0] = (float) rand() * RAND_UNIT_453470;
 			v[1] = (float) rand() * RAND_UNIT_453470;
 			v[2] = (float) rand() * RAND_UNIT_453470;
@@ -531,6 +534,6 @@ char d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 		((D3_PARTICLE_EMITTER*) e)->f_d5 &= 0xfd;
 	}
 	((D3_PARTICLE_EMITTER*) e)->f_24.u32 = tick;
-	return !((((D3_PARTICLE_EMITTER*) e)->f_d5 & 1) &&
-		((D3_PARTICLE_EMITTER*) e)->f_20.s32 >= wanted);
+	return (((D3_PARTICLE_EMITTER*) e)->f_d5 & 1) &&
+		((D3_PARTICLE_EMITTER*) e)->f_20.s32 >= wanted ? 0 : 1;
 }

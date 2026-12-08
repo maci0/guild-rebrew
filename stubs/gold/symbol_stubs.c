@@ -311,7 +311,7 @@ char d2_EnteredBuildingObjektName[1] = {0};
 int d2_EntityStatusPopupWinIds[32] = {0};
 int d2_EventBarToggleButtonId = 0;
 int d2_ExtraSymbolsResourceId = 0;
-void* d2_FileObjTable = 0;
+char * d2_FileObjTable = 0;
 int d2_FontHeight = 0;
 int d2_FormPageWindows[1] = {0};
 int d2_Forms[1] = {0};
@@ -569,6 +569,8 @@ char d3_EditorModeEnabled = 0;
 char d3_FloorFogClampEnabled = 0;
 int d3_FloorGeometryDirty = 0;
 int d3_FloorTileTexResolution = 0;
+int d3_FlushSortedRenderEntriesLong = 0;
+int d3_FlushSortedRenderEntriesShort = 0;
 char * d3_FocusedEntityObject = 0;
 int d3_FogColor = 0;
 float d3_FogCutoffZ = 0;
@@ -982,7 +984,7 @@ int g_10069a8 = 0;
 char g_10069c0 = 0;
 int g_1007ce8[1] = {0};
 int g_1008540[1] = {0};
-char g_10085d0[1] = {0};
+int g_10085d0 = 0;
 float g_10092c0[16] = {0};
 float g_1009510 = 0;
 float g_1009530 = 0;
@@ -1042,6 +1044,20 @@ char * g_14408e0 = 0;
 char * g_14408e8 = 0;
 char * g_1441500[1] = {0};
 int g_144a17c = 0;
+int g_144a888 = 0;
+int g_144a88c = 0;
+int g_144a890[1] = {0};
+int g_144a89c = 0;
+int g_144a8a0 = 0;
+char * g_144aabc = 0;
+char * g_144aac0 = 0;
+char * g_144aac4 = 0;
+char * g_144aac8 = 0;
+char * g_144aacc = 0;
+char * g_144aad0 = 0;
+char * g_144aad4 = 0;
+char * g_144aad8 = 0;
+char * g_144aae4 = 0;
 char * g_144abe0 = 0;
 char * g_144abe4 = 0;
 int g_144abe8 = 0;
@@ -1075,13 +1091,14 @@ unsigned int g_14661a0 = 0;
 int g_14661a4 = 0;
 void * g_146735c = 0;
 void* g_1467360 = 0;
+int g_1467364 = 0;
 int g_1467380 = 0;
 short g_1467382 = 0;
 int g_14673a0 = 0;
 int g_14673a8 = 0;
 int g_14673e0 = 0;
 int g_14673e2 = 0;
-int g_14673e4 = 0;
+short g_14673e4 = 0;
 int g_14673e6 = 0;
 int g_14673e8 = 0;
 int g_14673ea = 0;
@@ -1296,6 +1313,7 @@ int g_14b5574 = 0;
 int g_14b5588 = 0;
 int g_14b55a0 = 0;
 int g_14b55f0 = 0;
+int g_14b55f8 = 0;
 int g_14b5650 = 0;
 int g_14b5654 = 0;
 int g_14b5674 = 0;
@@ -1369,18 +1387,40 @@ int g_5eb8f8 = 0;
 float g_5eb910 = 0;
 float g_5eb998 = 0;
 float g_5ebaa0 = 0;
+float g_5ebb30 = 0;
 float g_5ebb94 = 0;
 float g_5ebb98 = 0;
 float g_5ebb9c = 0;
 float g_5ebba4[4] = {0};
 double g_5ebbc8 = 0;
 double g_5eed10 = 0;
+int g_5eed68 = 0;
+int g_5eed6c = 0;
+unsigned int g_5eed78 = 0;
+unsigned int g_5eed7c = 0;
+char g_5eee20[1] = {0};
+char g_5eee38[1] = {0};
+char g_5eee50[1] = {0};
+char g_5eee60[1] = {0};
 int g_5f122c = 0;
 const char g_5f2900[1] = {0};
 int g_5f3234 = 0;
 int g_5f3238 = 0;
 int g_5f323c = 0;
 int g_5f3240 = 0;
+char g_5f3254[1] = {0};
+char g_5f3274[1] = {0};
+char g_5f3294[1] = {0};
+char g_5f32b0[1] = {0};
+char g_5f32d0[1] = {0};
+char g_5f32fc[1] = {0};
+char g_5f3330[1] = {0};
+char g_5f335c[1] = {0};
+char g_5f3380[1] = {0};
+char g_5f3398[1] = {0};
+char g_5f33b8[1] = {0};
+char g_5f33d8[1] = {0};
+char g_5f33f8[1] = {0};
 char * g_5f35ec = 0;
 char g_5f65e0[1] = {0};
 char g_5f6878[1] = {0};
@@ -1397,18 +1437,23 @@ int g_5fe724 = 0;
 int g_5fe728 = 0;
 int g_5fe72c = 0;
 int g_5fe730 = 0;
-int g_5fe73c = 0;
+short g_5fe73c = 0;
+int g_5febc4 = 0;
 int g_5fed5c = 0;
 int g_5fed60 = 0;
 const char g_5fed80[1] = {0};
 char g_6024c4 = 0;
-int g_602548 = 0;
+char g_602548[1] = {0};
 int g_60d340 = 0;
 char g_62359c[1] = {0};
 int g_6237d8 = 0;
 int g_6237f0 = 0;
 int g_623808 = 0;
 int g_623810 = 0;
+int g_623848 = 0;
+int g_623858 = 0;
+int g_62385c = 0;
+int g_6238ac = 0;
 signed char g_624588 = 0;
 unsigned char g_6248a4 = 0;
 int g_6248ac = 0;
@@ -1416,7 +1461,11 @@ int g_6248b0 = 0;
 int g_6248b4 = 0;
 int g_6248b8 = 0;
 char g_6250b4[1] = {0};
+char g_625274[1] = {0};
+char g_625288[1] = {0};
 int g_627958 = 0;
+char g_628dec[1] = {0};
+char g_628e58[1] = {0};
 int g_62aa7c = 0;
 int g_62aa80 = 0;
 int g_62aa84 = 0;
@@ -1432,6 +1481,7 @@ char g_62cd9c[1] = {0};
 char g_62cda8[1] = {0};
 char g_62dbc8[1] = {0};
 int g_62e110 = 0;
+void * g_63108c = 0;
 int g_6310b0 = 0;
 int g_6310b4 = 0;
 int g_6310b8 = 0;
@@ -1444,7 +1494,7 @@ unsigned char g_631225 = 0;
 unsigned char g_631226 = 0;
 unsigned char g_631227 = 0;
 int g_633160 = 0;
-int g_6333cc = 0;
+unsigned int g_6333cc = 0;
 int g_6333fc = 0;
 void * g_633418 = 0;
 void * g_63341c = 0;
@@ -1455,8 +1505,9 @@ int g_633444 = 0;
 void * g_633448 = 0;
 void * g_63344c = 0;
 unsigned char g_633450 = 0;
-int g_633451 = 0;
+char g_633451 = 0;
 char g_63345c = 0;
+int g_63346c = 0;
 int g_633470 = 0;
 int g_633474 = 0;
 int g_633478 = 0;
@@ -1479,6 +1530,7 @@ int g_633b10 = 0;
 unsigned char g_633b14 = 0;
 void * g_633dd4 = 0;
 int g_633df8 = 0;
+void * g_633f08 = 0;
 float g_6628a8 = 0;
 float g_6628ac = 0;
 float g_662918 = 0;
@@ -1493,6 +1545,9 @@ int g_6641a0[1] = {0};
 float g_66430c = 0;
 int g_664440[1] = {0};
 int g_664e0c[1] = {0};
+float g_665288[1] = {0};
+float g_66528c[1] = {0};
+float g_665290[1] = {0};
 float g_665368 = 0;
 float g_665370 = 0;
 int g_6653bc = 0;
@@ -1502,6 +1557,8 @@ char g_67b04c[1] = {0};
 int g_68da6c[1] = {0};
 char g_68de84[1] = {0};
 int g_68ff80[29] = {0};
+float g_696540[1] = {0};
+float g_696550[1] = {0};
 int g_69938c = 0;
 unsigned int g_699390 = 0;
 unsigned short g_699394 = 0;
@@ -1577,6 +1634,8 @@ float g_6ad630 = 0;
 float g_6ad634 = 0;
 int g_6b5c48 = 0;
 int g_6b7d70 = 0;
+int g_6b8010 = 0;
+char * g_6ed918 = 0;
 int g_6ed91c = 0;
 int g_6ed920 = 0;
 void * g_6ed928 = 0;
@@ -1584,7 +1643,9 @@ char * g_6ed92c = 0;
 void * g_6ed930 = 0;
 signed char g_6ed934 = 0;
 int g_6ed938 = 0;
+int g_6ed94c = 0;
 void * g_6ed960 = 0;
+void* g_6ed964 = 0;
 int g_6ed968 = 0;
 int g_6ed96c = 0;
 int g_6ed970 = 0;
@@ -1594,16 +1655,26 @@ void * g_6ed988 = 0;
 void * g_6ed994 = 0;
 void * g_6ed998 = 0;
 void * g_6ed99c = 0;
+void* g_6ed9dc = 0;
 int g_6f0450 = 0;
+unsigned char g_6f0454 = 0;
+unsigned char g_6f0455 = 0;
+unsigned char g_6f0456 = 0;
 int g_6f0458 = 0;
 int g_6f045c = 0;
+int g_6f0468 = 0;
+int g_6f0748 = 0;
 int g_6f0e28 = 0;
 char * g_6f0e2c = 0;
 int g_6f0e30 = 0;
 char * g_6f0e34 = 0;
 int g_6f1b98 = 0;
+char g_6f1bc5 = 0;
+int g_6f1bf8 = 0;
 int g_6f22a0 = 0;
 int g_6f22bc = 0;
+void * g_6f22c0 = 0;
+char * g_6f22c8 = 0;
 int g_6f22d8 = 0;
 int g_6f22e4 = 0;
 int g_6f2308 = 0;
@@ -1635,16 +1706,24 @@ char g_6f5e42[1] = {0};
 void* g_6f5e78 = 0;
 int g_6f5e80[8] = {0};
 int g_6f5ea0 = 0;
+int g_75df00 = 0;
 unsigned char g_75e5a3 = 0;
 char g_75e760[1] = {0};
 int g_760638 = 0;
+int g_7662e0[15] = {0};
+signed char g_76fa60[1] = {0};
 int g_770ae0 = 0;
+int g_770ae4 = 0;
+int g_770ae6 = 0;
+int g_770ae8 = 0;
+short g_770aec = 0;
 int g_770b80[1] = {0};
 char g_770b82[1] = {0};
 unsigned char g_770b88[1] = {0};
 int g_770be0[1] = {0};
 unsigned char g_770ce6[1] = {0};
 int g_770d18 = 0;
+int g_77284c = 0;
 float g_772864 = 0;
 float g_772868 = 0;
 float g_772884 = 0;
@@ -1726,6 +1805,7 @@ char g_77df20[1] = {0};
 short g_77e0a4 = 0;
 int g_77e0a8 = 0;
 char g_7d4190[1] = {0};
+char g_7d5f82[1] = {0};
 int g_7d6118 = 0;
 unsigned int g_7e1fa0 = 0;
 unsigned int g_7e1fa4 = 0;
@@ -1738,7 +1818,7 @@ char g_7e22c0[260] = {0};
 unsigned char g_7e23e1 = 0;
 unsigned char g_7e23e2 = 0;
 char g_7e2430[5] = {0};
-void* g_7e3f30 = 0;
+char * g_7e3f30 = 0;
 int g_7e4408[1] = {0};
 int g_7e4468 = 0;
 int g_7e446c = 0;
@@ -1748,18 +1828,21 @@ char g_7f3ac4[1] = {0};
 char * g_7f3b24 = 0;
 char g_7f3f24[1] = {0};
 int g_7f4c00 = 0;
+int g_7f4c04 = 0;
 int g_7f4c06 = 0;
 int g_7f4c0a = 0;
 unsigned char g_7f4ca0[1] = {0};
 char g_7f4ca2[1] = {0};
 char g_7f4cf4[1] = {0};
 char g_7f4e06[1] = {0};
+void * g_7f4e1c[1] = {0};
 char g_85a0a2[1] = {0};
 char g_85a224[1] = {0};
+void* g_868050 = 0;
 int g_868058 = 0;
 char g_86834c[1] = {0};
 char g_868354[1] = {0};
-void* g_889f74 = 0;
+char * g_889f74 = 0;
 int g_91b580 = 0;
 int g_91b584 = 0;
 int g_91b5c0 = 0;
@@ -1883,6 +1966,7 @@ char g_entity_state_base[2] = {0};
 unsigned short * g_entity_table_end = 0;
 unsigned char g_entity_type_bytes[1] = {0};
 char * g_entity_type_table = 0;
+char g_f83f50[1] = {0};
 int g_f89580 = 0;
 int g_f89584 = 0;
 int g_f89594 = 0;
@@ -1901,15 +1985,21 @@ unsigned short g_f8a11c = 0;
 int g_f8a630 = 0;
 unsigned int g_f8a640 = 0;
 int g_f8a64c = 0;
+int g_f8a664 = 0;
 int g_f8a668 = 0;
+int g_f8a66c = 0;
+void* g_f8f080 = 0;
 int g_f8f084 = 0;
 short g_f8f128[1] = {0};
+char g_f8f12a[1] = {0};
 int g_f8f148[1] = {0};
 char g_f8f368[1] = {0};
 int g_f8f384[1] = {0};
+char g_f8f38c[1] = {0};
 short g_f8f39c[1] = {0};
 int g_f8f3a0[1] = {0};
 int g_fa5d20[1] = {0};
+int g_fa6020[1] = {0};
 int g_fa6158[1] = {0};
 int g_fb1024[1] = {0};
 int g_fb9060 = 0;
@@ -1919,6 +2009,8 @@ int g_fb906c = 0;
 short g_fb9070 = 0;
 short g_fb9072 = 0;
 int g_fb9078 = 0;
+int g_fb907c = 0;
+unsigned int g_fb9080 = 0;
 int g_fb90a0[32] = {0};
 int g_fb9120[32] = {0};
 int g_fb91a0 = 0;
@@ -1926,13 +2018,29 @@ void * g_fb91a4 = 0;
 int g_fb91a8 = 0;
 int g_fb91ac = 0;
 int g_fb91b0 = 0;
+int g_fb91b4 = 0;
 int g_fb91b8 = 0;
 int g_fb91dc = 0;
 unsigned int g_fb9220 = 0;
 unsigned int g_fb925c = 0;
 int g_fb9260 = 0;
 int g_fb9280 = 0;
+int g_fb9594 = 0;
 int g_fb9598 = 0;
+int g_fb95a0 = 0;
+int g_fb95a4 = 0;
+float g_fb95a8 = 0;
+float g_fb95ac = 0;
+int g_fb95b0 = 0;
+float g_fb95b4 = 0;
+int g_fb95c0 = 0;
+int g_fb95c4 = 0;
+float g_fb95c8 = 0;
+int g_fb95cc = 0;
+float g_fb95d0 = 0;
+float g_fb95d4 = 0;
+int g_fb98f4 = 0;
+int g_fb98f8 = 0;
 int g_fb9900 = 0;
 int g_fb9904 = 0;
 int g_fb9908 = 0;
@@ -1950,12 +2058,15 @@ int g_fbbd40 = 0;
 int g_fbcd40 = 0;
 int g_fc0d40 = 0;
 int g_fc2560 = 0;
+int g_fc2930[4] = {0};
 float g_fc2944 = 0;
 int g_fc29bc = 0;
 int g_fc2dc0 = 0;
 int g_fc2dc4 = 0;
+int g_fc2dc8 = 0;
 int g_fc2dcc = 0;
 float g_fc2ddc = 0;
+int g_fc2de0 = 0;
 char * g_fc2dec = 0;
 int g_fc4a40 = 0;
 int g_fc4c40 = 0;
@@ -3793,7 +3904,7 @@ int __cdecl amt_CountTownHallSeats(void)
 	return 0;
 }
 
-int __cdecl amt_ExecGebaeudeBauen(char* kontext, char* ziel, char* aktion)
+int __cdecl amt_ExecGebaeudeBauen(char* a1, char* a2, char* a3)
 {
 	return 0;
 }
@@ -3911,7 +4022,7 @@ void __cdecl cm_InitCommandQueuePool(void)
 {
 }
 
-void __cdecl cm_RequestAssignWorker(void* a, int b, int c, int d)
+void __cdecl cm_RequestAssignWorker(char* e, int a, int b, int c)
 {
 }
 
@@ -4848,14 +4959,6 @@ int __cdecl d3_FindTextureVariant(int a, char b)
 	return 0;
 }
 
-void __cdecl d3_FlushSortedRenderEntriesLong(void)
-{
-}
-
-void __cdecl d3_FlushSortedRenderEntriesShort(void)
-{
-}
-
 int __cdecl d3_FormatModelVariantName(void)
 {
 	return 0;
@@ -5172,6 +5275,54 @@ int __cdecl evt_SetScriptFlowState1(void)
 int __cdecl evt_SetScriptFlowState2(void)
 {
 	return 0;
+}
+
+void __cdecl fcn_0043a7d0(void)
+{
+}
+
+void __cdecl fcn_0043b080(void)
+{
+}
+
+int __cdecl fcn_0047dd80(void* entity)
+{
+	return 0;
+}
+
+int __cdecl fcn_004a5320(int city, char* ziel, char* aktion)
+{
+	return 0;
+}
+
+void __cdecl fcn_004c55d0(void* building, int arg2, int arg3, int arg4)
+{
+}
+
+void __cdecl fcn_00521180(char* a, int b)
+{
+}
+
+void __cdecl fcn_00521440(int a, int b, int c)
+{
+}
+
+void __cdecl fcn_00541cb0(void)
+{
+}
+
+void __cdecl fcn_005be500(int a, int b, int c, int d, void* e, int f)
+{
+}
+
+char * __cdecl fcn_005c1280(void* a, int b, int c, int d)
+{
+	return (void*) 0;
+}
+
+void * __cdecl fcn_005df860(void * a, const void * b, unsigned int c)
+{
+	return (void*) 0;
 }
 
 void __cdecl gfx_UnpackPixelRgb(int a, unsigned char* b, unsigned char* c, unsigned char* d)
@@ -6100,3 +6251,4 @@ void __cdecl vfs_WriteInt(int a, int b)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
+

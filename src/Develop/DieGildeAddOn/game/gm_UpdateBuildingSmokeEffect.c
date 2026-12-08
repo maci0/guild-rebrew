@@ -1,88 +1,89 @@
-#include "Develop/DieGildeAddOn/game/building_record.h"
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
-extern int lpGebaeudePROT;
-extern int d3_CurrentContextIndex;
-extern unsigned char g_slot_table[];
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern float gm_BuildingOpenHours[];
-extern float gm_BuildingCloseHours[];
+typedef struct {
+    unsigned char category;
+    unsigned char pad[0x24c];
+} BUILDING_PROTOTYPE;
 
-int gm_GetSeason(int*);
-void d3_SelectSceneContext(int, int);
-char* d3_FindSceneObject(int, int, int, char*);
-void* evt_LoadGfxScript(char*);
-void* evt_FindScriptById(int);
-char evt_RequestScriptExit(char*);
-void d3_TransformPoint(char*, float*, float*);
-int evt_CallScriptFunction(int, int, int, int, int);
+extern int g_7f4c00;
+extern int g_7f4c04;
+extern BUILDING_PROTOTYPE *g_868050;
+extern unsigned char g_7f4ca0[];
+extern void *g_7f4e1c[];
+extern float g_696540[];
+extern float g_696550[];
+extern int g_6b8010;
 
+int gm_GetSeason(int *);
+char d3_SelectSceneContext(int, int);
+char *d3_FindSceneObject(char *, int, int, char *);
+void *evt_LoadGfxScript(char *);
+int evt_CallScriptFunction(void *, int, int, int, int);
+void *evt_FindScriptById(int);
+void evt_RequestScriptExit(void *);
+void d3_TransformPoint(char *, float *, float *);
 /* ADDRESS: GOLDTL 0x0052db70 */
 /* ADDRESS: GOLDDE 0x00516500 */
-void gm_UpdateBuildingSmokeEffect(BUILDING_RECORD* buildingRecord)
+void gm_UpdateBuildingSmokeEffect(unsigned char *b)
 {
-	float v[4];
-	char* ent;
-	char* obj;
-	void* found;
-	int idx;
-	int sel;
-	int h;
-	int p;
-	float ft;
+    int season;
+    int i;
+    void *pSlotObj;
+    char *pScene;
+    void *pScript;
+    void *pTemp;
+    int ctx;
+    float ft;
+    float v[4];
 
-	sel = gm_GetSeason(&gm_GameTime);
+    season = gm_GetSeason(&g_7f4c00);
+    if (g_868050[*b].category == 7 || *(int *)(b + 0x61) == 0)
+        return;
 
-	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(unsigned char) buildingRecord->type.c].category == 7 ||
-	    buildingRecord->f_61.s32 == 0) {
-		return;
-	}
-	idx = 0;
-	ent = (char*) g_slot_table;
-	do {
-		if (*(unsigned char*) (ent + 8) > 0 && *(unsigned short*) ent != 0xffff &&
-		    *(unsigned char*) (ent + 2) != 10 && *(int*) (ent + 0x16c) == (int) buildingRecord &&
-		    *(unsigned char*) (ent + 0x180) == 4) {
-			found = *(void**) (g_slot_table + idx * 0x21c + 0x17c);
-			if (found != 0 && *(int*) ((char*) found + 0xc8) != 0) {
-				break;
-			}
-			if (buildingRecord->f_95 != -1) {
-				return;
-			}
-			ft = (gm_GameTimeHour & 0xffff);
-			if (!(ft >= gm_BuildingOpenHours[sel])) {
-				return;
-			}
-			if (!(ft < gm_BuildingCloseHours[sel])) {
-				return;
-			}
-			h = d3_CurrentContextIndex; d3_SelectSceneContext(0, 1);
-			obj = d3_FindSceneObject(buildingRecord->f_61.s32, 0x100, 0, "dummy_RAUCH_0");
-			if (obj == 0) {
-				goto unlock;
-			}
-			found = evt_LoadGfxScript("effekte\\Schornstein_dunkel.esc");
-			if (found == 0) {
-				goto unlock;
-			}
-			d3_TransformPoint(obj, (float*) (obj + 0x4c), v);
-			if (evt_CallScriptFunction((int) found, 3, v[0], v[1], v[2]) != 0) {
-				buildingRecord->f_95 = *(int*) ((char*) found + 0x100);
-			}
-			*(int*) ((char*) found + 0x104) = 0;
-		unlock:
-			d3_SelectSceneContext(h, 1);
-			return;
-		}
-		ent += 0x21c;
-		idx++;
-	} while ((int) ent < (int) g_slot_table + 0x65400);
-	if (buildingRecord->f_95 != -1) {
-		p = evt_FindScriptById(buildingRecord->f_95);
-		if (p != 0) {
-			evt_RequestScriptExit((char*) p);
-		}
-		buildingRecord->f_95 = -1;
-	}
+    for (i = 0; i < 0x300; i++)
+    {
+        if (*(unsigned char *)(g_7f4ca0 + i * 0x21c + 8) > 0 &&
+            *(unsigned short *)(g_7f4ca0 + i * 0x21c) != 0xffff &&
+            *(unsigned char *)(g_7f4ca0 + i * 0x21c + 2) != 10 &&
+            *(int *)(g_7f4ca0 + i * 0x21c + 0x16c) == (int)b &&
+            *(unsigned char *)(g_7f4ca0 + i * 0x21c + 0x180) == 4)
+        {
+            goto create;
+        }
+    }
+
+cleanup:
+    if (*(int *)(b + 0x95) != -1)
+    {
+        pTemp = evt_FindScriptById(*(int *)(b + 0x95));
+        if (pTemp != 0)
+            evt_RequestScriptExit(pTemp);
+        *(int *)(b + 0x95) = -1;
+    }
+    return;
+
+create:
+    pSlotObj = g_7f4e1c[i * 0x87];
+    if (pSlotObj != 0 && *(int *)((char *)pSlotObj + 0xc8) != 0)
+        goto cleanup;
+    if (*(int *)(b + 0x95) != -1)
+        return;
+    ft = (g_7f4c04 & 0xffff);
+    if (!(ft >= g_696540[season]))
+        return;
+    if (!(ft < g_696550[season]))
+        return;
+    ctx = g_6b8010;
+    d3_SelectSceneContext(0, 1);
+    pScene = d3_FindSceneObject((char *)*(int *)(b + 0x61), 0x100, 0, "dummy_RAUCH_0");
+    if (pScene != 0)
+    {
+        pScript = evt_LoadGfxScript("effekte\\Schornstein_dunkel.esc");
+        if (pScript != 0)
+        {
+            d3_TransformPoint(pScene, (float *)(pScene + 0x4c), v);
+            if (evt_CallScriptFunction(pScript, 3, (int)v[0], (int)v[1], (int)v[2]) != 0)
+                *(int *)(b + 0x95) = *(int *)((char *)pScript + 0x100);
+            *(int *)((char *)pScript + 0x104) = 0;
+        }
+    }
+    d3_SelectSceneContext(ctx, 1);
 }

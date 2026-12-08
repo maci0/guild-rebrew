@@ -23,6 +23,7 @@ typedef struct
 
 extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
+extern char* d2_FileObjTable;
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -36,6 +37,8 @@ int d2_FindResourceByName(char* name);
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 int d2_AllocGuiElement(void);
+extern D2_CREATED_FIELD g_fa6020[];
+extern short g_5fe73c;
 #endif
 
 /* ADDRESS: GOLDTL 0x00466cb0 */
@@ -52,16 +55,16 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	D2_FIELD_RES_DEF* resource;
 
 	i = 1;
-	if (((D2_CREATED_FIELD*) 0xfa6020)[1].used != 0) {
+	if (g_fa6020[1].used != 0) {
 		do {
 			i++;
-		} while (((D2_CREATED_FIELD*) 0xfa6020)[i].used != 0);
+		} while (g_fa6020[i].used != 0);
 		if (i > 0x7f) {
 			ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 			return -1;
 		}
 	}
-	f = &((D2_CREATED_FIELD*) 0xfa6020)[i];
+	f = &g_fa6020[i];
 	f->x = x;
 	f->y = y;
 	f->def = def;
@@ -108,7 +111,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	*(short*) ((char*) &d2_Controls[id] + 0x1e) = 0;
 	*(short*) ((char*) &d2_Controls[id] + 0x20) = d2_ViewportWidth;
 	*(int*) ((char*) &d2_Controls[id] + 0x0c) = (int) f;
-	*(short*) ((char*) &d2_Controls[id] + 0x74) = *(short*) 0x5fe73c;
+	*(short*) ((char*) &d2_Controls[id] + 0x74) = g_5fe73c;
 	f->ent = id;
 	return id;
 #else

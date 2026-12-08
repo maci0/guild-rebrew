@@ -6,40 +6,63 @@ void d3_ScaleSurface(void* destination, void* source)
 
 /* Inferred: expand indexed RGB palette entries to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x004202d0 */
-void d3_ExpandIndexedSurface16(unsigned int* destination,
-    unsigned int* source, unsigned char* palette)
+void d3_ExpandIndexedSurface16(unsigned int *destination,
+    unsigned int *source, unsigned char *palette)
 {
     unsigned int mask;
-    unsigned int rs, gs, bs;
-    unsigned int rb, gb, bb;
     unsigned int row;
+    unsigned int rs;
+    unsigned int bs;
+    unsigned int gs;
+    unsigned int rb;
+    unsigned int gb;
+    unsigned int bb;
     unsigned int column;
-    unsigned char* input;
-    unsigned short* output;
-    unsigned char* color;
-    rs = 0;
+    unsigned char *input;
+    unsigned short *output;
+
     mask = destination[0x16];
-    while (!(mask & 1)) { rs++; mask >>= 1; }
+    rs = 0;
+    while (!(mask & 1)) {
+        mask >>= 1;
+        rs++;
+    }
     rb = 0;
-    while (mask) { rb++; mask >>= 1; }
-    gs = 0;
+    while (mask) {
+        mask >>= 1;
+        rb++;
+    }
     mask = destination[0x17];
-    while (!(mask & 1)) { gs++; mask >>= 1; }
+    gs = 0;
+    while (!(mask & 1)) {
+        mask >>= 1;
+        gs++;
+    }
     gb = 0;
-    while (mask) { gb++; mask >>= 1; }
-    bs = 0;
+    while (mask) {
+        mask >>= 1;
+        gb++;
+    }
     mask = destination[0x18];
-    while (!(mask & 1)) { bs++; mask >>= 1; }
+    bs = 0;
+    while (!(mask & 1)) {
+        mask >>= 1;
+        bs++;
+    }
     bb = 0;
-    while (mask) { bb++; mask >>= 1; }
+    while (mask) {
+        mask >>= 1;
+        bb++;
+    }
+
     for (row = 0; row < source[2]; row++) {
-        input = (unsigned char*) (source[9] + source[4] * row);
-        output = (unsigned short*) (destination[9] + destination[4] * row);
+        input = (unsigned char *) (source[9] + source[4] * row);
+        output = (unsigned short *) (destination[9] + destination[4] * row);
         for (column = 0; column < source[3]; column++) {
-            color = palette + 4 * input[column];
-            output[column] = ((((unsigned int) color[1] >> ((8 - gb) & 31)) << gs)
-                | (((unsigned int) color[2] >> ((8 - bb) & 31)) << bs)
-                | (((unsigned int) color[0] >> ((8 - rb) & 31)) << rs));
+            output[column] = (unsigned short)
+                ((((unsigned int) palette[input[column] * 4 + 2] >> (unsigned char) (8 - (unsigned char) bb)) << bs) |
+                 (((unsigned int) palette[input[column] * 4 + 1] >> (unsigned char) (8 - (unsigned char) gb)) << gs) |
+                 (((unsigned int) palette[input[column] * 4 + 0] >> (unsigned char) (8 - (unsigned char) rb)) << rs));
         }
     }
 }
