@@ -42,8 +42,6 @@ extern unsigned long d3_LastReleaseRefCount;
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-#pragma optimize("y", off)
-
 /* ADDRESS: GOLDTL 0x0043c0d0 */
 /* ADDRESS: GOLDDE 0x00434d90 */
 void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
@@ -59,6 +57,8 @@ void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0
 		v += step;
 	}
 }
+
+#pragma optimize("y", off)
 
 #if !defined(REBREW_GOLD)
 

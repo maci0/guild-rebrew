@@ -97,7 +97,8 @@ int gm_HandleMsg2aSendAction31(Req* r)
 		if (playerCount >= 6) {
 			break;
 		}
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 0 && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].home_building_ptr == building && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[0] != 0) {
+		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 0 &&
+		    ((ENTITY_RECORD*)gm_EntitySlotTable)[i].home_building_ptr == building && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].role_flags[0] != 0) {
 			list[playerCount] = (char*) &((ENTITY_RECORD*)gm_EntitySlotTable)[i];
 			playerCount++;
 		}

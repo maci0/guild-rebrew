@@ -101,7 +101,8 @@ void gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
 	for (i = 0; i < 85; i++) {
 		kind = (*(char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[gm_SeasonTable[townRow].slots[i].objekt_id].kind);
 		if (kind != 0x17 && kind != 0x25) {
-			gm_SeasonTable[townRow].slots[i].basis_stock = (((double) gm_CalcTownSlotTargetStock(townRow, i) - gm_SeasonTable[townRow].slots[i].basis_stock) * 0.5 + gm_SeasonTable[townRow].slots[i].basis_stock);
+			gm_SeasonTable[townRow].slots[i].basis_stock = (((double) gm_CalcTownSlotTargetStock(townRow, i) - gm_SeasonTable[townRow].slots[i].basis_stock) * 0.5 +
+			    gm_SeasonTable[townRow].slots[i].basis_stock);
 		}
 		if (townRow == gm_ActiveTownIndex) {
 			gm_SeasonTable[townRow].slots[i].production_supply = gm_CalcTownSlotProductionSupply(townRow, i);

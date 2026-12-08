@@ -39208,3 +39208,16 @@ At the maintainer's request, prepared the next minor release after both
 English comparison links passed. All fetched branches were already in
 local main. All 255 script tests passed and both server images matched
 their originals. Rebrew lint warnings block publication.
+
+## 2026-12-09 Publication gate repairs
+
+At the maintainer's request, refreshed the pinned Rebrew scaffold, preserved
+the local rules, wrapped four long lines, and rechecked the existing sizes,
+offsets and native extents for 13 stale type bindings. Strict lint and all
+255 script tests passed.
+
+Restored the water interpolation helper's original optimization scope.
+All three client bindings measured RELOC and both English clients relinked.
+Rebuilt the English server, confirmed both server images matched their
+originals, and recorded linked EXACT verdicts from the raw images. Refreshed
+18 stale client compile verdicts and the README charts.

@@ -56,7 +56,8 @@ void d3_LoadTextureFromFile(char* name, int format, struct D3DTexture8Com** tex,
 		}
 		CloseVfsStream(f);
 	}
-	D3DXCreateTextureFromFileInMemoryEx(d3_Direct3DDevice8, buf, read, width >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), height >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), mips, 0,
+	D3DXCreateTextureFromFileInMemoryEx(d3_Direct3DDevice8, buf, read, width >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip),
+		height >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), mips, 0,
 	    format, 1, 0xffffffff, 0xffffffff, 0xff000000, 0, 0, tex);
 	m_FreeTracked(buf);
 }
