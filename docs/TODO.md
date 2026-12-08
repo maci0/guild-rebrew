@@ -10,8 +10,8 @@ builds live under `build/consolidation-baseline-pp/` (absent in this
 worktree), so accounted `.text` and raw-byte scores are absent here.
 
 The English server remains byte-identical to its reference (286,720 bytes;
-653 of 653 stored data verdicts verified, 251 of 320 catalog functions
-covered: 234 `EXACT`, 17 `RELOC`). The German server
+647 of 653 stored data verdicts verified (6 unchecked `.bss` rows), 251 of
+320 catalog functions covered: 234 `EXACT`, 17 `RELOC`). The German server
 matches 249 of its 249 functions (232 `EXACT`, 17 `RELOC`) and
 776 of 776 data comparisons.
 [Server gate](build.md#run-the-server-gate) · [Client comparison](../stubs/README.md)
@@ -25,9 +25,11 @@ provenance; W031: unchecked/stale type bindings).
 
 1. Replace [client placeholders](../stubs/README.md#placeholder-stubs) with
    verified function providers and data owners. GoldTL's two top data actions
-   are displaced `g_869480` and `g_90e0a0`. Review the interior vector addresses
-   `g_773e18` and `g_773e1c` and the string overlap at
-   `g_6a42f8`/`g_6a42fc` before allocating storage. Establish complete extents and
+   are displaced `gm_EntityRelationMatrix` (0x00869480) and
+   `gm_RelationDeltaMatrix` (0x0090e0a0). Review the camera-track floats at
+   `d3_CamLastTrackedPosY`/`d3_CamLastTrackedPosZ` (0x00773e18/0x00773e1c) and
+   the string overlap at `str_Beamed_home` (0x006a42f8, Gold view
+   `g_6a42fc` at 0x006253b0) before allocating storage. Establish complete extents and
    backing objects, then relink and check placement, imports, data and the whole
    file. Gold calls `ai_ComputeActionScore` through the generated
 placeholder in `stubs/gold/symbol_stubs.c`

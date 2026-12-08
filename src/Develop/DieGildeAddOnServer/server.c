@@ -108,9 +108,9 @@ int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
  * PHASE 1 (Lobby): accept connections until every player has the
  *   0x800 ready flag; announce server info every 3s; handle
  *   disconnects (0x1000) and host disconnect (0x400).
+ * PHASE 3 (Data receive): wait for host savegame data (flag 0x08).
  * PHASE 4 (Data send): stream the savegame to non-host clients in
  *   128-byte chunks (cmd 0x09), total size first (cmd 0x08).
- * PHASE 3 (Data receive): wait for host savegame data (flag 0x08).
  * PHASE 5 (Player allocation): wait for each player's character
  *   entity (flag 0x10).
  * PHASE 6 (Game loop): advance the game clock, broadcast sync
