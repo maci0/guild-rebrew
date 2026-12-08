@@ -32,31 +32,68 @@ def test_gate_builds_shipped_mode_explicitly() -> None:
     assert all("--config Release" in line for line in build_lines)
 
 
+_HISTORICAL_PREFIXES = (
+    "docs/provenance.md",
+    "docs/releases/",
+    "docs/archive/",
+    "docs/goal-history.md",
+    "references/",
+)
+_BUILD_TEXT_SUFFIXES = {".md", ".txt", ".cmake", ".sh", ".py", ".toml", ".yaml", ".yml"}
+
+
+def _build_text_files() -> list[Path]:
+    # Tracked files a newcomer or gate copies a build command from. A
+    # hand-kept list lets a new guide or script add a bare build unnoticed.
+    # Historical records quote old commands verbatim and stay out of scope.
+    listed = subprocess.run(
+        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    files: list[Path] = []
+    own = Path(__file__).resolve()
+    for rel in listed:
+        if rel.startswith(_HISTORICAL_PREFIXES):
+            continue
+        if (ROOT / rel).resolve() == own:
+            continue  # this file names the pattern it scans for
+        path = ROOT / rel
+        if (
+            path.suffix in _BUILD_TEXT_SUFFIXES
+            or path.name == "Makefile"
+            or "/.githooks/" in f"/{rel}"
+        ):
+            files.append(path)
+    return files
+
+
+def _is_invocation(line: str, rel: str) -> bool:
+    # Echo lines and comments quoting a command are messages, not builds.
+    # Toolchain headers document the build in `#` usage lines a newcomer
+    # copies verbatim, so those count; prose guides have no such lines.
+    stripped = line.lstrip()
+    if stripped.startswith("echo "):
+        return False
+    if stripped.startswith("#") and not rel.startswith("cmake/toolchain-"):
+        return False
+    return "cmake --build" in line or "cmake -" in line
+
+
 def test_documented_builds_name_shipped_mode() -> None:
     # A bare `cmake --build <tree>` takes the generator default. Single-config
     # trees configured Release honor it; a multi-config or reconfigured tree
     # silently builds Debug unless the command names Release, as gate.sh does.
-    # Toolchain headers are generated docs a newcomer copies verbatim, so
-    # they must name Release too -- not just the prose build guides.
-    rels = [
-        "docs/build.md",
-        "stubs/README.md",
-        "cmake/toolchain-msvc-6.0-sp5-docker.cmake",
-        "cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake",
-        "scripts/gate.sh",
-    ]
-    for rel in rels:
-        lines = _cmake_build_lines((ROOT / rel).read_text(encoding="utf-8"))
-        build_lines = [line for line in lines if "cmake --build" in line or "cmake -" in line]
-        build_lines = [line for line in build_lines if "--build" in line]
-        # Toolchain headers document the build in `#` usage lines a newcomer
-        # copies verbatim, so they count as documented builds; prose guides
-        # have no such lines. Keep them -- dropping `#` lines would skip the
-        # very examples this test exists to pin.
-        if rel == "scripts/gate.sh":
-            build_lines = [line for line in build_lines if line.lstrip().startswith("cmake")]
-        assert build_lines, rel
-        assert all("--config Release" in line for line in build_lines), (rel, build_lines)
+    offenders: list[str] = []
+    found = 0
+    for path in _build_text_files():
+        rel = path.relative_to(ROOT).as_posix()
+        for line in _cmake_build_lines(path.read_text(encoding="utf-8")):
+            if not _is_invocation(line, rel):
+                continue
+            found += 1
+            if "--config Release" not in line:
+                offenders.append(f"{rel}: {line.strip()}")
+    assert found > 0, "no cmake --build invocations found to pin"
+    assert not offenders, "documented builds without --config Release:\n" + "\n".join(offenders)
 
 
 def _custom_target_body(text: str, target: str) -> str:
@@ -82,6 +119,34 @@ def test_verify_and_format_targets_stay_off_default_build() -> None:
         # would truncate the body and could hide a missing EXCLUDE_FROM_ALL
         # (or credit one belonging to a later target).
         assert "EXCLUDE_FROM_ALL" in _custom_target_body(text, target), target
+
+
+# Custom targets whose output feeds a deliverable stay on the default build
+# (named via add_dependencies); every other custom target is on-request only.
+_DELIVERABLE_CUSTOM_TARGETS = {"goldtl_ctl_locale", "goldtl_resource"}
+
+
+def test_on_request_custom_targets_stay_off_default_build() -> None:
+    # Scan every build file, not a hand-kept name list: a new utility target
+    # (verify, format, ...) spelled without EXCLUDE_FROM_ALL would run on
+    # every plain build unless its author opted in loudly. Balanced-paren
+    # scan per target (see above) so a flag on a later target cannot credit
+    # an earlier one.
+    offenders: list[str] = []
+    seen: set[str] = set()
+    for path in (ROOT / "CMakeLists.txt", *sorted((ROOT / "cmake").glob("*.cmake"))):
+        text = path.read_text(encoding="utf-8")
+        for match in re.finditer(r"\badd_custom_target\(\s*([A-Za-z0-9_.-]+)", text):
+            target = match.group(1)
+            seen.add(target)
+            if target in _DELIVERABLE_CUSTOM_TARGETS:
+                continue
+            if "EXCLUDE_FROM_ALL" not in _custom_target_body(text, target):
+                offenders.append(f"{path.relative_to(ROOT).as_posix()}: {target}")
+    assert {"clang-format", "final"} <= seen, seen
+    assert not offenders, "on-request custom targets without EXCLUDE_FROM_ALL: " + ", ".join(
+        offenders
+    )
 
 
 def test_debug_mode_refused_in_every_generator_shape() -> None:
