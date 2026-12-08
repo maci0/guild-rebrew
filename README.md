@@ -1,4 +1,4 @@
-# Guild Rebrew
+# ![Guild Rebrew](docs/assets/guild-rebrew.png)
 
 A C89 reconstruction of Europa 1400: The Guild. The goal is to recover one
 shared source tree and reproduce the raw MSVC6 builds of the English and German

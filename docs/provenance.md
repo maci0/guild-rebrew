@@ -38869,3 +38869,7 @@ Named 60 English and 19 German entries. Layout spans use their bounding map symb
 ## 2026-12-08: verify embedded server data
 
 Verified the eight-byte `VC20XC00` spans in `.text` at English `0x1001e7d4` and German `0x1001ceb4`. The byte-identical raw links establish contents and placement. Both spans record EXACT through Rebrew's verifier and locked writer. The status graph now shows 548/548 English and 675/675 German data rows verified, with zero unchecked or displaced rows. Decision owner: repository maintainer.
+
+## 2026-12-08 Guild Rebrew logo
+
+Added a guildhall woodcut with a pixelated edge to identify the reconstruction in the README. The maintainer requested the logo. Verified the lettering and local image path.
