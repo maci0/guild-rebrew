@@ -11,7 +11,17 @@ if(DEFINED ENV{REBREW_EXECUTABLE} AND NOT "$ENV{REBREW_EXECUTABLE}" STREQUAL "")
     message(FATAL_ERROR "REBREW_EXECUTABLE must name an existing absolute executable path; activate the Rebrew environment and reconfigure")
   endif()
 else()
-  find_program(_REBREW_EXECUTABLE NAMES rebrew)
+  # Prefer the checkout's frozen venv, like CMakeLists.txt REBREW_BIN: a bare
+  # `cmake` configure (docs/build.md without `uv run`) has no .venv on PATH,
+  # and falling back to any host rebrew silently builds with an unpinned
+  # tool whose schema/image differ from uv.lock. REBREW_EXECUTABLE above
+  # still overrides for tests and explicit opt-ins.
+  set(_REBREW_VENV "${CMAKE_CURRENT_LIST_DIR}/../.venv/bin/rebrew")
+  if(EXISTS "${_REBREW_VENV}")
+    get_filename_component(_REBREW_EXECUTABLE "${_REBREW_VENV}" ABSOLUTE)
+  else()
+    find_program(_REBREW_EXECUTABLE NAMES rebrew)
+  endif()
 endif()
 if(NOT _REBREW_EXECUTABLE)
   message(FATAL_ERROR "rebrew not found on PATH; activate the Rebrew environment")

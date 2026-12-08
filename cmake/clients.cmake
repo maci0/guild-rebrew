@@ -224,7 +224,11 @@ if(REBREW_BUILD_GOLDTL)
     set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")
     add_custom_command(
       OUTPUT "${_GOLDTL_CTL_STUB}"
-      COMMAND "${REBREW_BIN}" build driver cl --
+      # wibo (not the host clock) + honoured SOURCE_DATE_EPOCH default: the
+      # driver reads REBREW_RUNNER from the environment, so an inherited
+      # REBREW_RUNNER=wine/host clock would stamp this object differently.
+      COMMAND "${CMAKE_COMMAND}" -E env REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0
+        "${REBREW_BIN}" build driver cl --
         /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
         "/Fo${_GOLDTL_CTL_STUB}"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
@@ -256,7 +260,8 @@ if(REBREW_BUILD_GOLDTL)
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
         "${_GOLDTL_RES_DIR}"
-      COMMAND "${REBREW_DOCKER_BIN}" run --rm --network=none --pull=never
+      COMMAND "${CMAKE_COMMAND}" -E env SOURCE_DATE_EPOCH=0
+        "${REBREW_DOCKER_BIN}" run --rm --network=none --pull=never
         -v "${_GOLDTL_RES_DIR}:/work" -w /work
         --entrypoint wine "rebrew/msvc:6.0-sp5-pp-win32"
         /opt/msvc6.0-sp5-pp/Common/MSDev98/Bin/RC.EXE

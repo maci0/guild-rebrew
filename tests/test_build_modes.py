@@ -405,3 +405,22 @@ def test_source_date_epoch_default_pinned() -> None:
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert 'set(ENV{SOURCE_DATE_EPOCH} "0")' in cmake
     assert "LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0" in cmake
+
+
+def test_toolchain_prefers_checkout_venv_rebrew() -> None:
+    # A bare `cmake` configure (no `uv run`, so no .venv on PATH) must still
+    # resolve the frozen-venv rebrew; any host rebrew on PATH may be a
+    # different version whose schema/images differ from uv.lock.
+    text = (ROOT / "cmake/toolchain-rebrew-msvc.cmake").read_text(encoding="utf-8")
+    assert "${CMAKE_CURRENT_LIST_DIR}/../.venv/bin/rebrew" in text
+    # REBREW_EXECUTABLE explicit override stays first.
+    assert text.index("REBREW_EXECUTABLE") < text.index(".venv/bin/rebrew")
+
+
+def test_custom_driver_commands_pin_runner_and_epoch() -> None:
+    # The CTL compile and RC compile run outside the compiler launcher, so
+    # they must pin REBREW_RUNNER/SOURCE_DATE_EPOCH themselves; an inherited
+    # runner or host clock would stamp those objects nondeterministically.
+    clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
+    assert "REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0" in clients
+    assert '"${CMAKE_COMMAND}" -E env SOURCE_DATE_EPOCH=0' in clients
