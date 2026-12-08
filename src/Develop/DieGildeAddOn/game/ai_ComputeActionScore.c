@@ -8,6 +8,7 @@ int gm_SumStraftatSeverity(int);
 
 /* ADDRESS: GOLDTL 0x004a4680 */
 /* ADDRESS: GOLDDE 0x00493080 */
+/* ADDRESS: GOLD 0x004a4c10 */
 int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_ENTRY* p4)
 {
 	float base;

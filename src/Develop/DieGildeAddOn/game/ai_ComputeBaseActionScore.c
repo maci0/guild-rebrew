@@ -20,6 +20,7 @@ extern AM_METHOD am_Methods[];
 
 /* ADDRESS: GOLDTL 0x004a4410 */
 /* ADDRESS: GOLDDE 0x00492e10 */
+/* ADDRESS: GOLD 0x004a49a0 */
 int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, void* actor,
 	int unused, void* firstResult, void* secondResult)
 {

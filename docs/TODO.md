@@ -31,14 +31,7 @@ provenance; W031: unchecked/stale type bindings).
    the string overlap at `str_Beamed_home` (0x006a42f8, Gold view
    `g_6a42fc` at 0x006253b0) before allocating storage. Establish complete extents and
    backing objects, then relink and check placement, imports, data and the whole
-   file. Gold calls `ai_ComputeActionScore` through the generated
-placeholder in `stubs/gold/symbol_stubs.c`
-(`int __cdecl ai_ComputeActionScore(void)`), while the shared interface in
-`client_method_registry.h` declares five arguments
-(`float*, float*, int, char*, GM_LAW_ENTRY*`) returning `int`. The shared
-body in `ai_ComputeActionScore.c` is anchored for GOLDTL/GOLDDE only; Gold
-has no binding for it. Bind Gold to the shared body or a Gold-specific twin,
-then retire the placeholder. [Data ownership](data-ownership.md)
+   file. [Data ownership](data-ownership.md)
    The law table has two distinct linked placeholders in both clients: a
    4-byte `gm_LawEntries` (`int gm_LawEntries = 0` in each
    `symbol_stubs.c`) and a zeroed `g_68ff68[0x105]` (1,044 bytes, from each

@@ -3469,16 +3469,6 @@ int __cdecl ai_CalculateMatchingMethodEffects(void)
 	return 0;
 }
 
-int __cdecl ai_ComputeActionScore(void)
-{
-	return 0;
-}
-
-int __cdecl ai_ComputeBaseActionScore(void)
-{
-	return 0;
-}
-
 int __cdecl ai_DispatchPrivilege(int a1, int a2, int a3)
 {
 	return 0;

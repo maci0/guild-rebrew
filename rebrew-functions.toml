@@ -57294,25 +57294,36 @@ changed_at = "2026-10-04T06:16:41.302819+00:00"
 updated_by = "verify"
 ["GOLD.0x004a49a0"]
 size = 309
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:56+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T19:00:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c"
+name = "ai_ComputeBaseActionScore"
+symbol = "_ai_ComputeBaseActionScore"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 98.039215
 
 ["GOLD.0x004a49a0".verification]
-source_hash = "803fadc7a8dc0982b29718c9923f0bb39a369c4c24c738d5d3a92bc2511992f7"
+source_hash = "5a44aa4aba9e72f65096697743ea9661379c90c9835a6d85467c4b282a5c394d"
 reference_hash = "eca59e2a71d0e501e390daa54d3359643a216d56694c60cb0ecf40068da0d63e"
 reference_size = "309"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "56c8de6ace00f2817a4c6d09b37df5b1b56d556176aeff3055e98df33d1c30c1"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4a49a0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "14c850ee90b81de8603470ded098984d43fadf0021c8a30837942f9e5cf40fde"
-writer = "verify"
+defines = "REBREW_GOLD"
+input_hash = "74bd174cfe8ed13c2c270d684a03779652fb7cdb8fd25493781ca62bed330dfb"
+aligned_pairs = 100
+target_instructions = 102
+candidate_instructions = 102
+hunks = 1
+similarity = 98.039215
 status = "RELOC"
-measured_at = "2026-10-22T08:35:54+00:00"
+writer = "test"
+measured_at = "2026-12-08T19:00:12+00:00"
 
 [["GOLD.0x004a49a0".binding_history]]
 action = "retire"
@@ -57346,6 +57357,38 @@ status = "RELOC"
 measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x004a49a0".binding_history.replacement]
+
+[["GOLD.0x004a49a0".binding_history]]
+action = "rebind"
+reason = "Gold ai_ScoreUseParfuem calls 0x4a4c10 and 0x4a49a0 where GoldTL twin 0x49bb00 calls ai_ComputeActionScore and ai_ComputeBaseActionScore; native sizes match"
+changed_at = "2026-12-08T19:00:04.893299+00:00"
+counterpart_va = 0
+
+["GOLD.0x004a49a0".binding_history.previous]
+size = 309
+
+["GOLD.0x004a49a0".binding_history.previous.verification]
+source_hash = "803fadc7a8dc0982b29718c9923f0bb39a369c4c24c738d5d3a92bc2511992f7"
+reference_hash = "eca59e2a71d0e501e390daa54d3359643a216d56694c60cb0ecf40068da0d63e"
+reference_size = "309"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4a49a0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "14c850ee90b81de8603470ded098984d43fadf0021c8a30837942f9e5cf40fde"
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-10-22T08:35:54+00:00"
+
+["GOLD.0x004a49a0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c"
+name = "ai_ComputeBaseActionScore"
+symbol = "_ai_ComputeBaseActionScore"
+kind = "FUNCTION"
 ["GOLD.0x004a4ae0"]
 size = 303
 updated_by = "rehome"
@@ -662985,29 +663028,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 92.03539823008849
+similarity = 92.035398
 
 ["GOLDTL.0x004a4680".verification]
-source_hash = "aa348dcd78b53d7eda9f7dbd2e2f9173260d88255ab37bb8cb5ef2b5fd312da3"
+source_hash = "bf1a3fcf2c65b0721d8eb029d54ea2c576c1ed44263553d796dc1cf0e1c3d6f8"
 reference_hash = "d6a4f24deba47ee1596eb9fae6d06fcc9377edba0a45a4eeeea7774bcc6e2fac"
 reference_size = "529"
 headers_hash = "194210ac3a648d8b1c75fa01a6dea519d06a97d8e3404563a91ebba1fca861b6"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4a4680"
 context_hash = ""
 defines = "(none)"
-input_hash = "88d158210b257aaa2ceaaaded74c49e42dea78bf2e9247e1b68948935be51b20"
+input_hash = "7598d0c2be03f021e054567b4e11f811031912af79ff51827c4a851298a037e7"
 aligned_pairs = 156
 target_instructions = 170
 candidate_instructions = 169
 hunks = 13
-similarity = 92.03539823008849
-writer = "verify"
+similarity = 92.035398
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:17+00:00"
+writer = "test"
+measured_at = "2026-12-08T19:00:23+00:00"
 
 [["GOLDTL.0x004a4680".status_history]]
 old_status = "STUB"
@@ -794438,7 +794481,11 @@ kind = "FUNCTION"
 ["GOLD.0x004a4c10"]
 size = 529
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:44+00:00"
+updated_at = "2026-12-08T18:59:53+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_ComputeActionScore.c"
+name = "ai_ComputeActionScore"
+symbol = "_ai_ComputeActionScore"
+kind = "FUNCTION"
 
 ["GOLD.0x004a4c10".verification]
 source_hash = "74c69d56d7cbf83f2721c07be2b9abe87c29489f799e70902c0aa32c17c20788"
@@ -794490,6 +794537,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x004a4c10".binding_history.replacement]
+
+[["GOLD.0x004a4c10".binding_history]]
+action = "rebind"
+reason = "Gold ai_ScoreUseParfuem calls 0x4a4c10 and 0x4a49a0 where GoldTL twin 0x49bb00 calls ai_ComputeActionScore and ai_ComputeBaseActionScore; native sizes match"
+changed_at = "2026-12-08T18:59:53.445198+00:00"
+counterpart_va = 0
+
+["GOLD.0x004a4c10".binding_history.previous]
+size = 529
+
+["GOLD.0x004a4c10".binding_history.previous.verification]
+source_hash = "74c69d56d7cbf83f2721c07be2b9abe87c29489f799e70902c0aa32c17c20788"
+reference_hash = "550f27cfdb80c36bc5d2a21bc8f91a06584d455675178989da62ccb25a39b28a"
+reference_size = "529"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4a4c10"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "c36f175d03957800fa059c00a3898d524e3c9717a7211af03636f57c76396a5a"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:54+00:00"
+
+["GOLD.0x004a4c10".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/ai_ComputeActionScore.c"
+name = "ai_ComputeActionScore"
+symbol = "_ai_ComputeActionScore"
+kind = "FUNCTION"
 ["GOLD.0x00432530"]
 size = 533
 updated_by = "test"
