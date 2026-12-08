@@ -38822,3 +38822,7 @@ A Copilot CLI session (claude-opus-5.5, capped at 1,500 AI credits, 1,078 used) 
 - `d2_GraveSlotObjektIds` moved GOLDDE 0x618e5c -> 0x618e60 and GOLDTL 0x665f84 -> 0x665f88 (`rebrew data move`): native code reads `[ebp+0x618e5c]` after `add ebp,4`, and the image holds two four-entry tables, `0xd94 0xd9a 0xda2 0xdaa` from 0x618e50 and `0x1f6 0x1f9 0x1fd 0x201` from 0x618e60 (GoldTL identical at 0x665f78). `d2_InitGraveyardSelectionList` (GOLDDE 0x00570cf0, GOLDTL 0x0058b030) and `d2_RefreshRentAGraveOptions` (GOLDDE 0x005721b0, GOLDTL 0x0058c4f0) NEAR -> RELOC; their GOLD rows stay RELOC.
 
 Lint: no new warnings. Decision owner: user ("use copilot again ... You can burn about 10k usage credits").
+
+## 2026-12-08: reconcile flight animation lanes
+
+Kept the guarded Gold, GoldTL and GoldDE definitions and bindings already consolidated in `4104081a9`. The recovered lane pointed `original` at a machine-local path. Kept the workspace reference directory and excluded that symlink from the merge. Decision owner: repository maintainer.
