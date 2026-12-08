@@ -39320,3 +39320,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv); equal sizes. All four callers: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold gm_GetEntityUiFlags
+
+- Change: all 18 caller files now declare gm_GetEntityUiFlags with the definition's `(int playerIndex, unsigned char* building, unsigned short* object, int actor)`. Files whose previous prototype had other parameter types call it through a cast to that previous type, which keeps the argument code; three files already had matching types and need no cast. Added a Gold-only `extern int gm_AllEntitiesControllable;` to gm_GetEntityUiFlags.c. Bound GOLD 0x00503530 (TL 0x00506380, SIZE_MISMATCH 311/1781).
+- Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv); equal sizes. All 18 callers: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold (54 of 54 comparisons).
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

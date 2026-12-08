@@ -10,7 +10,7 @@ extern Slot_779d00 main_CameraBookmarks[];
 
 int gm_SearchTable67(int);
 int gm_FindRecordById(int);
-char gm_GetEntityUiFlags(int, int, int, int);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d2_ClearBookmarkSlot(Slot*);
 
 /* ADDRESS: GOLDDE 0x00577930 */
@@ -31,7 +31,7 @@ void d2_PruneBookmarkSlots(void)
 				if (r == 0 && main_CameraBookmarks[i].c != -1) {
 					d2_ClearBookmarkSlot(&main_CameraBookmarks[i]);
 				}
-				else if (!(gm_GetEntityUiFlags(gm_LocalPlayerSlot, x, r, 0) & 1)) {
+				else if (!(((char (*)(int, int, int, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, x, r, 0) & 1)) {
 					d2_ClearBookmarkSlot(&main_CameraBookmarks[i]);
 				}
 			}

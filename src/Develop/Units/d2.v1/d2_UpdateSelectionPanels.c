@@ -26,7 +26,7 @@ extern char str_empty[];
 void* gm_QueryEntities(int, int, int, ...);
 int d2_SetElementEnabled(int, int);
 int gm_GetBuildingTypeCategory(int);
-int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_OpenTargetPicker(char*, int, int, void*);
 void d2_RunTechTreeDialog(char*, int);

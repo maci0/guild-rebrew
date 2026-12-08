@@ -48,7 +48,7 @@ int evt_RequestScriptExit(int a1);
 void gm_UpdateBuildingSmokeEffect(int a0);
 void d3_HandleCameraLevelKey(void);
 void d3_FocusCameraOnEntity(int a0);
-int gm_GetEntityUiFlags(int a, int b, int c, int d);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int gm_CheckEntityType(void* a0);
 void d2_EnterGebaeudeInterior(int a0);
 int gm_IsWarehouse(void* a0);
@@ -178,7 +178,7 @@ void d2_RunWorldHudLoop(void)
 			d2_ShowBuildingMenu();
 		}
 		if (d2_SelectedBuilding) {
-			v10 = gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_SelectedBuilding, 0, 0);
+			v10 = ((int (*)(int a, int b, int c, int d)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d2_SelectedBuilding, 0, 0);
 			v9 = d2_SelectedBuilding;
 			if (v9 && sv_HoveredBuilding == v9 &&
 				(io_LeftButtonDragLock || (io_LeftButtonClicked && d2_CursorStateId == 0xb)) && (v10 & 1) &&

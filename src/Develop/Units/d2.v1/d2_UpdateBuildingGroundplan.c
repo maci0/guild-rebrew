@@ -55,7 +55,7 @@ void d2_ReadSurfacePixel(int x, int y, void* s, unsigned char* dst);
 int d2_UnlockSurface(void* o);
 OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
-int gm_GetEntityUiFlags(int a, int b, void* c, int d);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void gm_ChangeBuildingRoom(int n, int v);
 void d2_SetMouseTooltip(char* a);
 void d2_EnterBuildingObjekt(int a, int b, int c);
@@ -193,7 +193,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 								&& d2_DispatchTutorialEvent(0x19, (int) d2_VisitedBuilding, 0,
 									v8->type.u16) == 1
 								&& gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
-								if (gm_GetEntityUiFlags(gm_LocalPlayerSlot,
+								if (((int (*)(int a, int b, void* c, int d)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot,
 									(int) d2_VisitedBuilding, v8, 0) & 0x4000)
 									gm_ChangeBuildingRoom(-1, v8->type.u16);
 								goto label_527db2;
@@ -230,7 +230,7 @@ label_527db2:
 								&& d2_DispatchTutorialEvent(0x19, (int) d2_InteriorBuilding, 0,
 									v8->type.u16) == 1))
 								&& gm_EntityBlockedField[gm_LocalPlayerSlot * 0x21c] <= 0) {
-								if (!(gm_GetEntityUiFlags(gm_LocalPlayerSlot,
+								if (!(((int (*)(int a, int b, void* c, int d)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot,
 									(int) d2_InteriorBuilding, v8, 0) & 0x4000))
 									goto done;
 								d2_EnterBuildingObjekt((int) d2_InteriorBuilding,

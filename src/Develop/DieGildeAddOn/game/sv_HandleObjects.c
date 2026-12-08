@@ -44,7 +44,7 @@ extern char s_6a301c[];
 extern int d3_CameraAnimDuration;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* d3_FindSceneObject(int, int, int, char*);
-extern int gm_GetEntityUiFlags(int, int, int, void*);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 extern void sv_ClearObjectSelection(void);
 extern void d3snd_PlayObjectClickSound(char*);
 extern void sv_ResetSelectionState(void);
@@ -181,7 +181,7 @@ L744:
 	}
 	sv_SelectedCharacter = selected;
 	if (sv_HoveredCharacter != 0 && sv_HoveredCharacter[8] != 0) {
-		r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter);
+		r = ((int (*)(int, int, int, void*)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter);
 		sv_ClearObjectSelection();
 		p = sv_HoveredCharacter;
 		if ((r & 0x800) != 0

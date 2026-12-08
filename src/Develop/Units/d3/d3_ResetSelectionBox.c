@@ -24,8 +24,7 @@ typedef struct D3_VERTEX80 {
     float z;
     char pad[0x44];
 } D3_VERTEX80;
-
-int gm_GetEntityUiFlags(int, int, int, char*);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 /* Inferred: update character highlight flags inside the active drag rectangle. */
 /* ADDRESS: GOLD 0x0052ef10 */
@@ -51,7 +50,7 @@ void d3_UpdateSelectionBoxHighlights(void)
         for (k = 0; k < 32; k++) {
             character = ch_ContextCharacters[k];
             if (character == 0 || character[8] == 0) continue;
-            i = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, character);
+            i = ((int (*)(int, int, int, char*)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, character);
             character[0x188] = 0;
             if ((i & 0x800) == 0) continue;
             owner = *(char**)(character + 0x184);

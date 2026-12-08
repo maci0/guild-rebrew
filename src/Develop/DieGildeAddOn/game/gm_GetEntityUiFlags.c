@@ -8,6 +8,7 @@ int gm_GetBuildingUiFlags(void* geb, void* a1, void* a2);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00506380 */
+/* ADDRESS: GOLD 0x00503530 */
 /* ADDRESS: GOLDDE 0x004f1700 */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor)
 {
@@ -19,6 +20,9 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 	unsigned char ch;
 	unsigned short id;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#if defined(REBREW_GOLD)
+extern int gm_AllEntitiesControllable;
+#endif
 	result = 0;
 	rec = 0;
 	if (building != 0) {

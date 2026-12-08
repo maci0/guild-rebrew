@@ -22,8 +22,7 @@ extern int d2_DialogCenterY;
 #define SCREEN_H d2_ScreenHeight
 #define SCREEN_W d2_ViewportWidth
 #endif
-
-extern int gm_GetEntityUiFlags(int a0, int a1, int a2, int a3);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 extern int d2_GetResourceData(int a0);
 extern void d2_SetClipRect(int a0, int a1, int a2, int a3);
 extern void d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4);
@@ -48,7 +47,7 @@ void d2_DrawCameraScrollArrows(void)
         {
             if (sv_SelectedBuilding != 0 || d2_InteriorBuilding != 0)
             {
-                d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, selection, sv_SelectedBuilding, 0);
+                d2_ScratchEntityUiFlags = ((int (*)(int a0, int a1, int a2, int a3)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, selection, sv_SelectedBuilding, 0);
                 if (!(d2_ScratchEntityUiFlags & 0x1000))
                     return;
             }

@@ -858437,7 +858437,11 @@ updated_by = "test"
 ["GOLD.0x00503530"]
 size = 1776
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:46+00:00"
+updated_at = "2026-12-08T23:27:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
+name = "gm_GetEntityUiFlags"
+symbol = "_gm_GetEntityUiFlags"
+kind = "FUNCTION"
 
 ["GOLD.0x00503530".verification]
 source_hash = "4498e4cadae90d9da198642aa8588719d65f50e7d5a266a9e435650c8ad8b724"
@@ -858489,6 +858493,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:57+00:00"
 
 ["GOLD.0x00503530".binding_history.replacement]
+
+[["GOLD.0x00503530".binding_history]]
+action = "rebind"
+reason = "GOLD 0x00503530 pairs with GOLDTL 0x00506380 gm_GetEntityUiFlags: link-order slot and aligned direct call sites both agree; equal sizes"
+changed_at = "2026-12-08T23:27:47.923144+00:00"
+counterpart_va = 0
+
+["GOLD.0x00503530".binding_history.previous]
+size = 1776
+
+["GOLD.0x00503530".binding_history.previous.verification]
+source_hash = "4498e4cadae90d9da198642aa8588719d65f50e7d5a266a9e435650c8ad8b724"
+reference_hash = "c18c3df644de731608d2e2172c933f6b188eb297956dbff686d668d51b394a4e"
+reference_size = "1776"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x503530"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "7122123935a4c987ba75b0f28d50a210161d19b143102ecdc7a667285df1ded2"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:57+00:00"
+
+["GOLD.0x00503530".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
+name = "gm_GetEntityUiFlags"
+symbol = "_gm_GetEntityUiFlags"
+kind = "FUNCTION"
 ["GOLD.0x00537490"]
 size = 1790
 updated_by = "verify"

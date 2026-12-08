@@ -45,7 +45,7 @@ int d2_AddElementToWindow(short x, short y, int kind, int owner);
 int d2_AddElementToWindow(int x, int y, int kind, int owner);
 #endif
 unsigned short* gm_ResolveParentEntity(unsigned short* e);
-int gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -97,7 +97,7 @@ void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 	rec = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*item];
 	if (store != 0 && (*rec == 2 || *rec == 6)) {
 		parent = gm_ResolveParentEntity(item);
-		fl = gm_GetEntityUiFlags(gm_LocalPlayerSlot, store, 0, 0);
+		fl = ((int (*)(int id, unsigned char* store, int a, int b)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, store, 0, 0);
 		if (*parent != gm_LocalPlayerSlot && !(fl & 0x10)) {
 			d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, g_14ad0dc);
 		} else {

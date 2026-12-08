@@ -18,9 +18,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* g_14ad474;
-
-
-int gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void io_FormatTextBuffer(void*, int, ...);
 void d2_ShowGreenMessageBox(char*, char*, int);
 
@@ -40,7 +38,7 @@ int gm_CanEnterGebaeude(unsigned char* p)
 
 	tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p[0]];
 	kind = gm_GetBuildingTypeCategory(p[0]);
-	r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, p, 0, 0);
+	r = ((int (*)(int id, unsigned char* store, int a, int b)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, p, 0, 0);
 	if ((*(unsigned short*) (p + 0x5a) & 0x400) != 0) {
 		return 0;
 	}

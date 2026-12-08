@@ -54,7 +54,7 @@ int d3_FindSceneObject(char*, int, char*, char*);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int, int);
 void ResetDisplayCounters(void);
-int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void he_AssignActionSlot(int, int, int, int);
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(unsigned char*);

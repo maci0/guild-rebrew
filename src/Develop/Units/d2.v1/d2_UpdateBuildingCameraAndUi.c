@@ -53,7 +53,7 @@ void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 void gm_UpdateAmbientAnimals(void);
 int* gm_SetupEntityQuery(char*);
-int gm_GetEntityUiFlags(int, void*, void*, int);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void sv_ResetSelectionState(void);
 void d2_HighlightSelectedControl(int);
 void d2_StepTutorialStateMachine(void);
@@ -260,9 +260,9 @@ done:
 	}
 	if ((flags & 8) && v4 != 0) {
 		if (sv_SelectedBuilding != 0) {
-			d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, sv_SelectedBuilding, 0);
+			d2_ScratchEntityUiFlags = ((int (*)(int, void*, void*, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, v4, sv_SelectedBuilding, 0);
 		} else {
-			d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, 0, 0);
+			d2_ScratchEntityUiFlags = ((int (*)(int, void*, void*, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, v4, 0, 0);
 		}
 		if (*(unsigned short*) (v4 + 0x27) == gm_LocalPlayerSlot || (d2_ScratchEntityUiFlags & 0x1000)) {
 			d3_UpdateCameraAtScreenEdges();
@@ -271,7 +271,7 @@ done:
 	if (d2_BldgUiCachedTargetEntity == v4 && d2_BldgUiCachedSelectedBldg == sv_SelectedBuilding && d2_BuildingUiRefreshNeeded == 0) {
 		return;
 	}
-	d2_SelectedEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, v4, sv_SelectedBuilding, 0);
+	d2_SelectedEntityUiFlags = ((int (*)(int, void*, void*, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, v4, sv_SelectedBuilding, 0);
 	d2_ClearStatusTextSlots();
 	d2_BldgUiCachedTargetEntity = v4;
 	d2_BldgUiCachedSelectedBldg = sv_SelectedBuilding;

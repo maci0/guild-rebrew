@@ -32,8 +32,7 @@ extern int d3_SelectionBoxEndY;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d3/d3_camera.h"
 extern float d3_ProjectionMatrix[16];
-
-int gm_GetEntityUiFlags(int, int, int, char*);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_UpdateObjectCameraTransform(char*, char*, int);
 Vec3* __stdcall D3DXVec3ProjectDispatch(Vec3*, Vec3*, char*, Mat4*, Mat4*, Mat4*);
 
@@ -67,7 +66,7 @@ void d3_UpdateCharacterBoxSelection(void)
 			if (e == 0 || e[8] == 0) {
 				continue;
 			}
-			i = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, e);
+			i = ((int (*)(int, int, int, char*)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, e);
 			e[0x188] = 0;
 			if ((i & 0x800) == 0) {
 				continue;

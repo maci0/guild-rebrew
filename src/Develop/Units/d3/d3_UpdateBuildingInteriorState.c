@@ -17,8 +17,7 @@ extern char* lpObjektePROT;
 extern int d2_EnteredBuildingObjekt;
 extern unsigned char* d2_EnteredBuildingEntity;
 extern int sv_SelectedInteriorItem;
-
-int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int gm_QueryEntities(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void d3_SetupInteriorScene(unsigned char*, int);

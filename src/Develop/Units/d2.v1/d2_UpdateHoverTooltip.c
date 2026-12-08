@@ -22,7 +22,7 @@ extern char str_empty[];
 
 unsigned short gm_RandomMod(int a);
 HE_ACTION_RECORD* he_StartHandlungSearch(int n, ...);
-int gm_GetEntityUiFlags(int a, int b, int c, int d);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int ch_FindCharacterByKey(int a, ...);
 int gm_MapEntityToCategorySlot(int a);
 int gm_MapEntityStatRange(int a);
@@ -71,7 +71,7 @@ void d2_UpdateHoverTooltip(void)
 	if (sel != 0)
 		kind = &((struct Building_531d20*) lpGebaeudePROT)[*sel];
 	if (sv_HoveredCharacter == 0
-	    || (gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter), sv_HoveredCharacter == 0))
+	    || (((int (*)(int a, int b, int c, int d)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter), sv_HoveredCharacter == 0))
 		rec = d2_HoveredSceneObject != 0 ? ch_FindCharacterByKey(d2_HoveredSceneObject) : 0;
 	else
 		rec = *(int*) (sv_HoveredCharacter + 0x184);

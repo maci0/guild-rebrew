@@ -83,8 +83,7 @@ typedef struct D2_WIN {
 #define INFOPANEL_WINDOWS d2_Windows
 #define INFOPANEL_CONTROLS d2_Controls
 #endif
-
-unsigned char gm_GetEntityUiFlags(int, unsigned char*, int, int);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 
 /* ADDRESS: GOLDTL 0x0052df40 */
 /* ADDRESS: GOLDDE 0x005168d0 */
@@ -128,7 +127,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 		} else {
 			kind = gm_GetBuildingTypeCategory(*building);
 			t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
-			r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, building, 0, 0);
+			r = ((unsigned char (*)(int, unsigned char*, int, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, building, 0, 0);
 			if (*(unsigned short*) (building + 0x27) == gm_LocalPlayerSlot || *(unsigned short*) (building + 0x25) == gm_LocalPlayerSlot || (r & 0x10) != 0) {
 				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);
 			} else {

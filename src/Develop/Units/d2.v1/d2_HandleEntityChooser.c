@@ -21,7 +21,7 @@ extern char sv_SelectionGuardFlag;
 unsigned char* d2_RunCityScrollMapDialog(int, Query*, int, int, int);
 int gm_CheckEntityType(unsigned char*);
 void d2_EnterBuildingObjekt(unsigned char*, int, char*);
-unsigned char gm_GetEntityUiFlags(int, unsigned char*, int, int);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_FocusCameraOnEntity();
 
 /* ADDRESS: GOLDDE 0x0057f2b0 */
@@ -55,7 +55,7 @@ void d2_HandleEntityChooser(void)
 		return;
 	}
 	if (gm_CheckEntityType(e) && *e == 0x47) {
-		if (gm_GetEntityUiFlags(gm_LocalPlayerSlot, e, 0, 0) & 1) {
+		if (((unsigned char (*)(int, unsigned char*, int, int)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, e, 0, 0) & 1) {
 			d2_EnterBuildingObjekt(e, 0xfd, "");
 		}
 		return;

@@ -13,7 +13,7 @@ extern unsigned char d3_CurrentSeason;
 
 extern void* gm_QueryEntities(int list, int a, int b, ...);
 extern void* gm_NextEntityQueryMatch(void);
-extern int gm_GetEntityUiFlags(int a, void* table, void* record, int mode);
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 extern void d3_SetSubtreeVisible(char* record, int mode);
 extern void* evt_LoadGfxScript(char* name);
 extern int evt_CallScriptFunction(char* handle, int a, ...);
@@ -150,7 +150,7 @@ label_59eb:
 				d3_SetSubtreeVisible(record, 1);
 				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char *) slot;
 				if ((*entry == 6 || *entry == 2) && d2_InteriorBuilding != 0) {
-					if (gm_GetEntityUiFlags(gm_LocalPlayerSlot, d3_ViewedBuildingRecord, slot, 0) & 0x4000) {
+					if (((int (*)(int a, void* table, void* record, int mode)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d3_ViewedBuildingRecord, slot, 0) & 0x4000) {
 						((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 1;
 						slot->f_18.p = record;
 						goto label_5aab;

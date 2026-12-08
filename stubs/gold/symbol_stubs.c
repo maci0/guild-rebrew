@@ -5298,11 +5298,6 @@ int __cdecl gm_GetEntitySlotIndex(char* a, void* e)
 	return 0;
 }
 
-int __cdecl gm_GetEntityUiFlags(int a, int b, int c, void* d)
-{
-	return 0;
-}
-
 int __cdecl gm_GetGedichtCount(void)
 {
 	return 0;
