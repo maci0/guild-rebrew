@@ -30,8 +30,8 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 	ENTITY_SLOT* v1;
 	ENTITY_SLOT* v8;
 	unsigned short slot;
-	float p1[3];
-	float p2[3];
+	float p1[4];
+	float p2[4];
 	float dx;
 	float dy;
 	float dz;

@@ -38982,3 +38982,24 @@ Verification: ruff/black/mypy clean on scripts+tests; full suite 162 passed, 1 s
 ## 2026-12-08 library attribution: gate screens German client for d3dx8 code
 
 - `scripts/gate.sh`: d3dx8 lib-match now runs for both clients that select `references/dxsdk8/lib/d3dx8.lib` in `rebrew-project.toml` (Europa1400Gold_TL.exe/GOLDTL and GildeGold_TL.exe/GOLDDE), not GOLDTL only. Reason: GOLDDE carries 650 D3DX8 LIBRARY rows in `src/library_d3dx8.h` and a `0x5cb000-0x604fff` external range, but no gate step vetoed D3DX8 bodies reversed as game code there; a masked whole-body match could land as FUNCTION undetected. Gold selects no D3DX8 path and stays unscreened. Skip behavior unchanged when the ignored SDK archive is absent. Evidence: `bash -n scripts/gate.sh` clean; `pytest tests/test_gate.py` 47 passed (new `test_gate_lib_matches_both_d3dx8_clients`). Binary-dependent match itself needs `original/` and the SDK archive, both absent in this lane, so no findings count is claimed. Decision owner: auto-fix lane.
+## 2026-12-08: client fixes from the second capped Copilot round (r10 session 2)
+
+Ported from the `copilot/r10` session 2 commits (Copilot CLI, Opus 5.5, 2,152 AI credits; reviewed by Claude):
+- `gm_AddTime` (`sim.c`): `while` loops for the day carry, the shape the SERVERDE twin uses. The GOLD copy (`TIME_4FE140`) merged into the shared body.
+  GOLD 0x004fe140, GOLDTL 0x00500bb0, GOLDDE 0x004ec320 SIZE_MISMATCH -> EXACT 145/145.
+- `d2_RunActiveHistoryMissionDialog`: clear `gm_SelectedMissionIndex` before storing the message id. GOLDTL 0x004b5b40 and GOLDDE 0x004a3dd0 NEAR -> RELOC 684/684.
+- Frame and prototype corrections without a verdict change (NEAR stays NEAR, higher match):
+  - `he_RunPredigt`: fail paths merged with `||`.
+  - `he_RunSpyKillerCheck`: 16-byte position vectors.
+  - `gm_FindAvailableResidence`: `p2[3]`.
+  - `d2_RunAlternLassenDialog`: 0x200 text buffer.
+  - `d2_GetBardPoemTextId`: callee prototype takes `unsigned short`.
+- Not ported: the GOLDDE C body for `d2_OpenPokerDialog` (STUB -> RELOC). Its `#if` split beside the English naked transcription breaks lint (E023, W031).
+
+Verification on `acab6ebcb`:
+- `rebrew test` with no-promote on every anchor in the touched files: the 5 rows above went up; no client row fell.
+- 4 SERVERDE `sim.c` anchors read RELOC standalone against stored EXACT. The server code paths are unchanged, and `cmp original/de/server.dll build-serverde/server.dll` is identical.
+- Lint: see the commit.
+- The client link was not checked: main does not link either client locally. Gold has 5 unresolved externals (`d3_AttachObjectTextureSet` and the 4 `str_*` from `evt_CallScriptFunction`). GoldTL cannot find the bare `d3d8.lib` that `rebrew-project.toml` now names.
+
+Decision owner: user ("use copilot again").
