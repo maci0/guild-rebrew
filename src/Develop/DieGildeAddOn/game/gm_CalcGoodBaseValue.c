@@ -24,16 +24,14 @@ extern char* g_entity_type_table;
 /* ADDRESS: GOLDDE 0x004f6880 */
 float gm_CalcGoodBaseValue(int goodId)
 {
-	unsigned char* base;
 	float acc;
 	int i;
 	int buildingType;
 
 	buildingType = ((int*) ADDR_99E0A0)[goodId];
-	base = (unsigned char*) g_entity_type_table;
 	acc = 0.0f;
 	for (i = 0; i < 2; i++) {
-		acc += base[buildingType * 0x24d + 0x233 + i] * 896.0f * 0.0013888888888888887;
+		acc += ((unsigned char*) g_entity_type_table)[buildingType * 0x24d + 0x233 + i] * 896.0f * 0.0013888888888888887;
 	}
 	return acc * ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_022
 		/ ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_036;

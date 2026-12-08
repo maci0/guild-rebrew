@@ -638933,33 +638933,31 @@ symbol = "_gm_CalcGoodBaseValue"
 name = "gm_CalcGoodBaseValue"
 kind = "FUNCTION"
 updated_by = "test"
-updated_at = "2026-12-08T06:01:22+00:00"
-status = "NEAR_MATCHING"
-blocker = "NEAR_MATCHING, 125/136 bytes match, 2 reloc sites, object size matches the target (136). Body is complete: acc = g_6628a8; base = *(unsigned char**)0x868050; t = ((int*)0x99e0a0)[id]; two-iteration loop accumulating base[t*0x24d + 0x233 + i] * *(float*)0x665be0 * *(double*)0x665bd8; tail returns acc * table[id].cap / table[id].div with Rec stride 0x41 (cap at 0x22, div at 0x36). Exact remaining diff, 8 instructions, all one MSVC callee-saved register swap: the reference keeps the id parameter in esi and the 0x868050 entity-table pointer in edi (mov esi,[esp+0x10] before push edi; mov edi,[0x868050]; mov ecx,[esi*4+0x99e0a0]; add edi,ecx; lea eax,[edi+eax*4+0x233]; mov edx,esi; add eax,esi), while this build keeps the inverse (push edi; mov edi,[esp+0x14]; mov esi,[0x868050]; mov ecx,[edi*4+0x99e0a0]; add esi,ecx; lea eax,[esi+eax*4+0x233]; mov edx,edi; add eax,edi). Every other instruction matches. Tried and rejected as no-shape-change: parameter type int vs unsigned int vs short, register-qualified locals, statement permutations, initializer-declaration forms, Rec* variable vs inline indexing (the inline tail did fix 10 bytes, 115 to 125), char* vs unsigned char* base, two-parameter signature."
-blocker_delta = 11
-similarity = 82.92682926829268
+updated_at = "2026-12-08T09:32:59+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x0050b840".verification]
-source_hash = "468dd089d8041a33008aded76a9fec20bf17af59be766d49d26ada779ccb556f"
+source_hash = "fe81add1aa961336e9d3b6df8be959bb8d0ff62ad017cab2a61c1a962130a39f"
 reference_hash = "13a4212b21000c978cdfcf76e93f0e8743f11aeffc62de9ace637068a7a61a4f"
 reference_size = "136"
-headers_hash = "cd026bceb29f86a7635fb9d660418ec1f45ff3990abc2023c352966f6ba8f532"
-compiler_hash = "ab6d4470db90535c1ac360a0626e060aeb688d24f10f71fd7921431546223eb5"
+headers_hash = "34be01040c78d131fc9f5ebd79ed4013d51ec19cc255afd2fc274e70022c1585"
+compiler_hash = "f924b0daa975d531ca344df2de4c42d7108635a8bf486526559996c90147e728"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x50b840"
 context_hash = ""
 defines = "(none)"
-input_hash = "412a36a7355274f9652149ff37a1c16ebdec0f29a3fd275ff1434a09563dde82"
-aligned_pairs = 34
+input_hash = "e0835514ea246ffb94c37648b452712618f18c8c45e4015a6358d1cfefb53569"
+aligned_pairs = 41
 target_instructions = 41
 candidate_instructions = 41
-hunks = 6
-similarity = 82.92682926829268
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-08T06:48:26+00:00"
+measured_at = "2026-12-08T09:32:59+00:00"
 
 [["GOLDTL.0x0050b840".status_history]]
 old_status = "STUB"
@@ -639013,6 +639011,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-08T06:01:22.868376+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0050b840".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-08T09:32:59.351800+00:00"
 updated_by = "test"
 ["GOLDTL.0x0060100a"]
 size = 139
@@ -727227,35 +727231,35 @@ measured_at = "2026-10-22T08:35:54+00:00"
 ["GOLD.0x005086e0"]
 size = 136
 updated_by = "test"
-updated_at = "2026-12-02T23:53:07+00:00"
+updated_at = "2026-12-08T09:33:10+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_CalcGoodBaseValue.c"
 name = "gm_CalcGoodBaseValue"
 symbol = "_gm_CalcGoodBaseValue"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 82.92682926829268
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x005086e0".verification]
-source_hash = "468dd089d8041a33008aded76a9fec20bf17af59be766d49d26ada779ccb556f"
+source_hash = "fe81add1aa961336e9d3b6df8be959bb8d0ff62ad017cab2a61c1a962130a39f"
 reference_hash = "d5d7f022ca056c4efd84d5baf805999b0c6f02b1650fe467a26eb302334df525"
 reference_size = "136"
-headers_hash = "cd026bceb29f86a7635fb9d660418ec1f45ff3990abc2023c352966f6ba8f532"
-compiler_hash = "66cee4b330fb3417dce99f691f02fd44c4508b1e6e57ea4b71605cbe4c21f7ea"
+headers_hash = "34be01040c78d131fc9f5ebd79ed4013d51ec19cc255afd2fc274e70022c1585"
+compiler_hash = "09b4e54d49b56503e89c8cd564d77078ba87fe0d2f8e1d7a690c26bf4418f960"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5086e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9245a34b7c3c0e9683847a4cbc94be5cd289a9579264d348a01c1734f08d83ed"
-aligned_pairs = 34
+input_hash = "7ff115e2908b5c71f03a8dfe878fc411cea7410e45dfcf55a2b5baab99a2dfd3"
+aligned_pairs = 41
 target_instructions = 41
 candidate_instructions = 41
-hunks = 6
-similarity = 82.92682926829268
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-07T21:00:20+00:00"
+measured_at = "2026-12-08T09:33:10+00:00"
 
 [["GOLD.0x005086e0".binding_history]]
 action = "retire"
@@ -727322,6 +727326,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_CalcGoodBaseValue.c"
 name = "gm_CalcGoodBaseValue"
 symbol = "_gm_CalcGoodBaseValue"
 kind = "FUNCTION"
+
+[["GOLD.0x005086e0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-08T09:33:10.017782+00:00"
+updated_by = "test"
 ["GOLD.0x005e6d88"]
 size = 136
 updated_by = "rehome"
@@ -976780,32 +976790,39 @@ name = "gm_CalcGoodBaseValue"
 kind = "FUNCTION"
 symbol = "_gm_CalcGoodBaseValue"
 size = 136
-status = "NEAR_MATCHING"
-similarity = 82.92682926829268
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-08T09:33:18+00:00"
 
 ["GOLDDE.0x004f6880".verification]
-source_hash = "468dd089d8041a33008aded76a9fec20bf17af59be766d49d26ada779ccb556f"
+source_hash = "fe81add1aa961336e9d3b6df8be959bb8d0ff62ad017cab2a61c1a962130a39f"
 reference_hash = "05ae590faceff3123554f64e751a56f81b646f4019b72066a88c482afb4ad4ac"
 reference_size = "136"
-headers_hash = "cd026bceb29f86a7635fb9d660418ec1f45ff3990abc2023c352966f6ba8f532"
-compiler_hash = "7f3df709dad9544615345f795bb783b6740909f1f8527ffc7b3d230cc5d3c4c2"
+headers_hash = "34be01040c78d131fc9f5ebd79ed4013d51ec19cc255afd2fc274e70022c1585"
+compiler_hash = "f924b0daa975d531ca344df2de4c42d7108635a8bf486526559996c90147e728"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4f6880"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "a18ab0c1ec5d0863fd102100b12bccaf4b8c6e9aec690501365c01c4c5acdff9"
-aligned_pairs = 34
+input_hash = "de6b7f2cc92b1b4c6235749bbdb5d3e618c872e2ffbc002eea448e99310b9746"
+aligned_pairs = 41
 target_instructions = 41
 candidate_instructions = 41
-hunks = 6
-similarity = 82.92682926829268
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-07T21:12:51+00:00"
+measured_at = "2026-12-08T09:33:18+00:00"
+
+
+[["GOLDDE.0x004f6880".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-08T09:33:18.973482+00:00"
+updated_by = "test"
 ["GOLDDE.0x004e7eb0"]
 file = "src/Develop/DieGildeAddOn/game/gm_CalcLaw00And01Factor.c"
 name = "gm_CalcLaw00And01Factor"
