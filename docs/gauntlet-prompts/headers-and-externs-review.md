@@ -18,13 +18,13 @@ Review the following:
 2. Redundant per-file `extern` declarations and raw address casts
 - Per-function `extern` declarations inside `.c` files that duplicate a declaration already provided by an included subsystem header
 - Unused `extern` declarations left behind after refactors or header moves
-- Raw `(T *)0xVA` address casts where a verified named global declaration should be included instead (check with `uv run --frozen rebrew source check-readability`)
+- Raw `(T *)0xVA` address casts where a verified named global declaration should be included instead (check with `uv run --frozen rebrew source check-readability --base HEAD --json`; preview renames with `uv run --frozen rebrew source symbolize <file> --dry-run`)
 - Calling-convention drift: explicit `__cdecl` on ordinary game functions where `/Gd` already makes `__cdecl` implicit, vs missing `WINAPI`/`CALLBACK` on Win32 entry points
 
 3. Compiler-sensitive declaration order and multi-target parity
 - Declaration order or struct/typedef visibility changes that alter MSVC6 register allocation, stack layout, or debug/metadata output in any target (`server.dll`, `server_de.dll`, `Europa1400Gold.exe`, `Europa1400Gold_TL.exe`, `GildeGold_TL.exe`)
 - Edition-specific declarations (`REBREW_SERVER`, `REBREW_SERVERDE`, `REBREW_GOLD`, `REBREW_GOLDDE`, `REBREW_LEGACY_SERVER_LAYOUT`) missing `#if defined(...)` guards or breaking sibling targets; the `Europa1400Gold_TL.exe` target defines none (there is no `REBREW_GOLDTL` guard in `rebrew-project.toml`), so TL-shared code must sit outside any edition guard
-- Header moves that break `uv run --frozen rebrew source organize guards <touched-files...>` or `uv run --frozen rebrew source organize check`
+- Header moves that break `uv run --frozen rebrew source organize guards <touched-files...>` or `uv run --frozen rebrew source organize check <before-raw-link> <after-raw-link>` (both raw links are required arguments; without preserved before/after raw links, skip `check` and rely on `test --source-targets` + `lint`)
 
 4. Type-binding integrity
 - Header edits or moves that invalidate `file` paths, `size`, or `native_size` in `rebrew-types.toml` (causing `uv run --frozen rebrew lint` `W031` or `uv run --frozen rebrew types check` failures)
@@ -35,7 +35,7 @@ Instructions:
 - In auto-fix mode make bounded, verifiable moves: move one declaration group from a catch-all header to its owning subsystem header, update affected `#include`s, remove redundant `extern`s only after confirming the header provides the exact matching signature, and rebind any moved type with `uv run --frozen rebrew types bind` (never hand-edit `rebrew-types.toml`, `rebrew-functions.toml`, or `rebrew-data.toml`).
 - Verify every touched `.c` file across every target that compiles it (`uv run --frozen rebrew test <file> --source-targets --json`; never measure a shared file on one target only) and run `uv run --frozen rebrew types check` and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`. If any byte verdict regresses, restore the compiler-sensitive declaration order and record the sensitivity.
 - Enforce C89 only (`/* ... */` comments, declarations at block top), no em dashes (U+2014), and no AI attribution.
-- If available, use: `uv run --frozen rebrew source organize review <files...> --json`, `uv run --frozen rebrew source organize guards <files...>`, `uv run --frozen rebrew source organize check`, `uv run --frozen rebrew source check-readability --json`, `uv run --frozen rebrew types check --json`, `uv run --frozen rebrew types bind`, `uv run --frozen rebrew data header --dry-run`, `uv run --frozen rebrew test <file> --source-targets --json`, and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`. Never install tools.
+- If available, use: `uv run --frozen rebrew source organize review <files...> --json`, `uv run --frozen rebrew source organize guards <files...>`, `uv run --frozen rebrew source organize check <before> <after>`, `uv run --frozen rebrew source check-readability --json`, `uv run --frozen rebrew types check --json`, `uv run --frozen rebrew types bind <identity> <file> <symbol> --size <N> --native-size <N> --evidence <text>`, `uv run --frozen rebrew data header --dry-run`, `uv run --frozen rebrew test <file> --source-targets --json`, and `uv run --frozen rebrew lint --warnings-as-errors --all-targets`. Never install tools.
 
 For each finding include:
 - Title
