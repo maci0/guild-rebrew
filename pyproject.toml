@@ -55,7 +55,7 @@ target-version = "py315"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "A", "RET", "DTZ"]
 ignore = ["E501"]
 
 [tool.black]
@@ -65,3 +65,9 @@ line-length = 100
 [tool.isort]
 profile = "black"
 line_length = 100
+
+[tool.mypy]
+disallow_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_reexport = true

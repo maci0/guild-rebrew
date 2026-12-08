@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from _pytest.monkeypatch import MonkeyPatch
 
 GATE = Path(__file__).resolve().parents[1] / "scripts/gate.sh"
 
@@ -177,10 +178,20 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
 
 @pytest.mark.parametrize(
     "failure",
-    [None, "build", "lint", "verify-command", "verify-report", "pin-input", "wine", "geometry"],
+    [
+        None,
+        "build",
+        "lint",
+        "verify-command",
+        "verify-report",
+        "pin-input",
+        "wine",
+        "geometry",
+        "python-analysis",
+    ],
 )
 def test_gate_entry_point_propagates_failures(
-    tmp_path: Path, monkeypatch, failure: str | None
+    tmp_path: Path, monkeypatch: MonkeyPatch, failure: str | None
 ) -> None:
     scripts = tmp_path / "scripts"
     scripts.mkdir()
@@ -254,7 +265,7 @@ esac""",
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
         "docker": "exit 0",
         # Gate resolves pinned rebrew via `uv run --frozen rebrew`; forward to fake.
-        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" || exit 99\nshift 3\nexec rebrew "$@"',
+        "uv": 'test "$1 $2 $3" = "run --frozen rebrew" && { shift 3; exec rebrew "$@"; }\ntest "$1 $2 $3 $4" = "run --frozen --extra dev" && { shift 4; case "$FAIL_STAGE" in python-analysis) test "$1" != ruff ;; *) true ;; esac; exit $?; }\ntest "$1 $2 $3" = "run --frozen python" && exit 0\nexit 99',
     }.items():
         command = commands / name
         command.write_text("#!/bin/bash\n" + body + "\n")

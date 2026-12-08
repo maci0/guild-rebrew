@@ -20,14 +20,14 @@ from pathlib import Path
 
 base, edited, listing = sys.argv[1], sys.argv[2], sys.argv[3]
 apply = "--apply" in sys.argv
-RENAMED = (
+RENAMED: dict[str, str] = (
     json.loads(Path(sys.argv[sys.argv.index("--names") + 1]).read_text())
     if "--names" in sys.argv
     else {}
 )
 
 
-def renamed(text):
+def renamed(text: str) -> str:
     """Old definition and callee names rewritten to their current names (whole identifiers)."""
     if not RENAMED:
         return text
@@ -38,14 +38,14 @@ ANCHOR = re.compile(r"^/\* ADDRESS: \w+ 0x[0-9a-f]+ \*/\n", re.M)
 DEF = re.compile(r"^[A-Za-z_][\w \t\*\(\)]*?\b([A-Za-z_]\w*)\s*\(([^;{}]|\n)*?\)\s*\{", re.M)
 
 
-def show(ref, path):
+def show(ref: str, path: str) -> str | None:
     r = subprocess.run(
         ["git", "show", f"{ref}:{path}"], capture_output=True, text=True, encoding="latin-1"
     )
     return r.stdout if r.returncode == 0 else None
 
 
-def defs(text):
+def defs(text: str) -> dict[str, list[tuple[int, int]]]:
     """name -> (start, end) of each definition (signature through closing brace); duplicates keep a list."""
     out = defaultdict(list)
     for m in DEF.finditer(text):
@@ -60,11 +60,11 @@ def defs(text):
     return out
 
 
-def norm(s):
+def norm(s: str) -> str:
     return re.sub(r"\s+", " ", ANCHOR.sub("", s)).strip()
 
 
-def find_current(name, hint_paths):
+def find_current(name: str, hint_paths: list[Path]) -> Path | None:
     for p in hint_paths:
         if p.exists():
             d = defs(p.read_text(encoding="latin-1")).get(name)
@@ -95,17 +95,18 @@ for old_path in [line.strip() for line in Path(listing).read_text().splitlines()
         if n in bd
         and len(ed[n]) == len(bd[n])
         and any(
-            norm(b[s:t]) != norm(e[s2:t2]) for (s, t), (s2, t2) in zip(bd[n], ed[n], strict=True)
+            norm(b[s:t_end]) != norm(e[s2:t2_end])
+            for (s, t_end), (s2, t2_end) in zip(bd[n], ed[n], strict=True)
         )
     ]
 
     # text outside definitions
-    def outside(text, d):
+    def outside(text: str, d: dict[str, list[tuple[int, int]]]) -> str:
         spans = sorted(x for v in d.values() for x in v)
         out, last = [], 0
-        for s, t in spans:
+        for s, span_end in spans:
             out.append(text[last:s])
-            last = t
+            last = span_end
         out.append(text[last:])
         return "".join(out)
 
@@ -167,9 +168,9 @@ for old_path in [line.strip() for line in Path(listing).read_text().splitlines()
 for k, v in report.items():
     print(f"{k}: {len(v)}")
     if k != "ported" and k != "top lines added":
-        for x in v[:40]:
-            print("   ", x)
+        for item in v[:40]:
+            print("   ", item)
 if apply:
-    for p, t in writes.items():
-        p.write_text(t, encoding="latin-1", newline="")
+    for p, text_out in writes.items():
+        p.write_text(text_out, encoding="latin-1", newline="")
     print("written", len(writes))

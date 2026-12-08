@@ -9,7 +9,7 @@ repos:
 
     -   id: clang-format
         name: clang-format
-        entry: clang-format -i --style=file
+        entry: clang-format --style=file --dry-run --Werror
         language: system
         types: [c]
 
@@ -42,6 +42,19 @@ repos:
         entry: uv run --frozen --extra dev ruff check
         language: system
         types: [python]
+
+    -   id: isort
+        name: isort
+        entry: uv run --frozen --extra dev isort --check-only
+        language: system
+        types: [python]
+
+    -   id: c89-hygiene
+        name: c89 hygiene
+        entry: uv run --frozen python scripts/check_c89_hygiene.py --check
+        language: system
+        pass_filenames: false
+        types: [c]
 
     -   id: mypy
         name: mypy

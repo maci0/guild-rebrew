@@ -75,6 +75,38 @@ if ! rebrew lint --warnings-as-errors --json --target server.dll > .scratch/gate
     rc=1
 fi
 
+echo "== python analysis"
+# Same rule set as .pre-commit-config.yaml: ruff, mypy, black, isort on scripts+tests.
+if command -v uv >/dev/null 2>&1; then
+    if ! uv run --frozen --extra dev ruff check scripts tests; then
+        echo "REGRESSION: ruff check failed"
+        rc=1
+    fi
+    if ! uv run --frozen --extra dev mypy scripts tests; then
+        echo "REGRESSION: mypy failed"
+        rc=1
+    fi
+    if ! uv run --frozen --extra dev black --check scripts tests; then
+        echo "REGRESSION: black --check failed"
+        rc=1
+    fi
+    if ! uv run --frozen --extra dev isort --check-only scripts tests; then
+        echo "REGRESSION: isort --check-only failed"
+        rc=1
+    fi
+    if ! bash -n scripts/gate.sh .githooks/pre-push; then
+        echo "REGRESSION: shell syntax check failed"
+        rc=1
+    fi
+    if ! uv run --frozen python scripts/check_c89_hygiene.py --check; then
+        echo "REGRESSION: c89 hygiene check failed"
+        rc=1
+    fi
+else
+    echo "REGRESSION: uv not found -- python analysis cannot run"
+    rc=1
+fi
+
 echo "== build raw server.dll"
 # Delete the output so this run must link it; check the build exit status too.
 rm -f build/server.dll

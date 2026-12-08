@@ -90,7 +90,11 @@ endif()
 # ---------------------------------------------------------------------------
 
 # Probe the compiler before enabling a warning for the build.
+# MSVC does not accept GCC-style -W flags; /W3 already covers its warnings.
 function(add_c_warning warning_name)
+  if(MSVC)
+    return()
+  endif()
   if(REBREW_WERROR)
     set(compiler_option "-Werror=${warning_name}")
   else()
@@ -99,12 +103,7 @@ function(add_c_warning warning_name)
   string(MAKE_C_IDENTIFIER "COMPILER_SUPPORTS${compiler_option}" varname)
 
   cmake_push_check_state(RESET)
-  set(CMAKE_REQUIRED_FLAGS "${compiler_option} ")
-  if(MSVC)
-    string(APPEND CMAKE_REQUIRED_FLAGS "/WX")
-  else()
-    string(APPEND CMAKE_REQUIRED_FLAGS "-Werror")
-  endif()
+  set(CMAKE_REQUIRED_FLAGS "${compiler_option} -Werror")
   check_c_source_compiles("int main(void) { return 0; }" ${varname})
   cmake_pop_check_state()
 
