@@ -729076,25 +729076,36 @@ measured_at = "2026-10-22T08:35:54+00:00"
 ["GOLD.0x00478b40".binding_history.replacement]
 ["GOLD.0x0050acf0"]
 size = 121
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:46+00:00"
+updated_by = "test"
+updated_at = "2026-12-08T22:42:02+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c"
+name = "gm_GetFreeStorageSlotCapacity"
+symbol = "_gm_GetFreeStorageSlotCapacity"
+kind = "FUNCTION"
+status = "NEAR_MATCHING"
+similarity = 71.929824
 
 ["GOLD.0x0050acf0".verification]
-source_hash = "4e611cc5154f1123c4074e2e05666aea86133c316547c00c416cc452666e5070"
-reference_hash = "b9ea89fc308a021ced49a6d4f402e92a0a583eaed6af623400174beb4a69c639"
-reference_size = "128"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "754af2d2f3f884788627275ecab336b90f3acf18740e8ce1f14bf54dd91e8e37"
+reference_hash = "87146f5bc779b9ad88d27264e73a87b3e300c190ef3696a559c3e80d18f8e3f5"
+reference_size = "121"
+headers_hash = "a3d3b78c480af5dd776987f9fd3796b14fe593e35e41342d3761b1fa41183173"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x50acf0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "01cc4108db1c6049cbe5110c7abc50c34e34953e2b98d96dce258d83cadbead7"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:57+00:00"
+defines = "REBREW_GOLD"
+input_hash = "843408b4cf7e2310e19a9b343b1476012978f20560714849d4629c9c6327f198"
+aligned_pairs = 41
+target_instructions = 57
+candidate_instructions = 57
+hunks = 15
+similarity = 71.929824
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-08T22:42:02+00:00"
 
 [["GOLD.0x0050acf0".binding_history]]
 action = "retire"
@@ -729129,6 +729140,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:57+00:00"
 
 ["GOLD.0x0050acf0".binding_history.replacement]
+
+[["GOLD.0x0050acf0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x0050acf0 pairs with GOLDTL 0x0050e170 gm_GetFreeStorageSlotCapacity: link-order slot and aligned direct call sites both agree; equal sizes"
+changed_at = "2026-12-08T22:41:54.992332+00:00"
+counterpart_va = 0
+
+["GOLD.0x0050acf0".binding_history.previous]
+size = 121
+
+["GOLD.0x0050acf0".binding_history.previous.verification]
+source_hash = "4e611cc5154f1123c4074e2e05666aea86133c316547c00c416cc452666e5070"
+reference_hash = "b9ea89fc308a021ced49a6d4f402e92a0a583eaed6af623400174beb4a69c639"
+reference_size = "128"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x50acf0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "01cc4108db1c6049cbe5110c7abc50c34e34953e2b98d96dce258d83cadbead7"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:57+00:00"
+
+["GOLD.0x0050acf0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c"
+name = "gm_GetFreeStorageSlotCapacity"
+symbol = "_gm_GetFreeStorageSlotCapacity"
+kind = "FUNCTION"
 ["GOLD.0x0041ddb0"]
 size = 119
 updated_by = "test"

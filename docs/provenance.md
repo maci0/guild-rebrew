@@ -39292,3 +39292,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv) give this pair; equal sizes. Every edited caller: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold. d2_RunGraveyardPickerDialog stays unbound: its first parameter type is file-local.
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold gm_GetFreeStorageSlotCapacity
+
+- Change: ob_TransportFromLager.c now declares gm_GetFreeStorageSlotCapacity with the definition's `(STORAGE_SLOT* slot, int itemId, int maxAmount)` (incomplete typedef) and casts its two call sites; bound GOLD 0x0050acf0 (TL 0x0050e170, NEAR_MATCHING 100/121).
+- Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv) give this pair; equal sizes. Caller: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold. The rebind guard compares declaration text, so `struct STORAGE_SLOT*` was refused and the typedef name is required.
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

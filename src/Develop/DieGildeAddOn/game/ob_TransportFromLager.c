@@ -25,7 +25,8 @@ void ReportClientMessage(const char*);
 void cm_StepCommandQueue(void);
 int d2_GetControlValue(int);
 int gm_CheckInventoryCapacity(char*, int, int);
-int gm_GetFreeStorageSlotCapacity(int, int, int);
+typedef struct STORAGE_SLOT STORAGE_SLOT;
+int gm_GetFreeStorageSlotCapacity(STORAGE_SLOT* slot, int itemId, int maxAmount);
 float gm_GetSeasonPrice(int id, unsigned char a);
 int gm_CheckEntityStock(void*, int, int);
 int gm_ConvertUnitsToAmount(int, int);
@@ -72,7 +73,7 @@ int ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
 			count = d2_GetControlValue(stockSlot[4]);
 			if (!a4) {
 				if (query) {
-					count = gm_GetFreeStorageSlotCapacity(query, *stockSlot, count);
+					count = gm_GetFreeStorageSlotCapacity((STORAGE_SLOT*) query, *stockSlot, count);
 				}
 			} else {
 				count = gm_CheckInventoryCapacity((char*)a4, *stockSlot, count);
@@ -144,7 +145,7 @@ next:
 		if (stockSlot[4] != -1 && d2_GetControlValue(stockSlot[4])) {
 			count = d2_GetControlValue(stockSlot[4]);
 			if (!a4) {
-				count = gm_GetFreeStorageSlotCapacity(query, *stockSlot, count);
+				count = gm_GetFreeStorageSlotCapacity((STORAGE_SLOT*) query, *stockSlot, count);
 			} else {
 				count = gm_CheckInventoryCapacity((char*)a4, *stockSlot, count);
 			}

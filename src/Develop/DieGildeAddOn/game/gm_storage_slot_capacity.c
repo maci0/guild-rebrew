@@ -31,6 +31,7 @@ extern unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 extern int gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x0050e170 */
+/* ADDRESS: GOLD 0x0050acf0 */
 /* ADDRESS: GOLDDE 0x004f8ec0 */
 int gm_GetFreeStorageSlotCapacity(STORAGE_SLOT* slot, int itemId, int maxAmount)
 {
