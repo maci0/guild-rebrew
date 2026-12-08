@@ -38861,3 +38861,7 @@ GoldTL and GoldDE retain their dword reader in `d3_ReadBinBones`; Gold uses its 
 ## 2026-12-08: reconcile the release checkpoint
 
 Reproduced 27 identical client findings on `93e248240` and the integration, then recorded them as inherited exceptions. Remeasured the two `gm_AdvanceRoundCounters` bindings added by the German client merge. Both measure SIZE_MISMATCH, the verdict already stored on the baseline. The checkpoint remains strict for new findings. Decision owner: repository maintainer.
+
+## 2026-12-08: name all server data rows
+
+Named 60 English and 19 German entries. Layout spans use their bounding map symbols, alias labels identify backing objects and offsets, and German compiler literals use decimal values checked against their exact bit patterns. Both embedded exception-support spans use the attested `VC20XC00` spelling. Renamed 21 English scaffold symbols to keep tiled-allocation checks aligned with their labels. Native symbols, storage owners, addresses, and extents stayed unchanged. Raw data verification matched all 652 English and 775 German comparable rows. Each eight-byte code-section span remains outside the data comparator. Decision owner: repository maintainer.

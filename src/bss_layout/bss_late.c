@@ -21,34 +21,34 @@ char g_gap_10035890[16] = {0};
 unsigned char g_slot_table[2] = {0};
 short g_entity_state_base = 0;
 int g_entity_id_field = 0;
-char g_gap_100358a8[84] = {0};
+char g_slot_table_layout_at_8[84] = {0};
 int g_entity_ref_table = 0;
-char g_gap_10035900[260] = {0};
+char g_slot_table_layout_at_96[260] = {0};
 unsigned char g_entity_type_bytes[1] = {0};
-char g_gap_10035a05 = 0;
-char g_gap_10035a06 = 0;
-char g_gap_10035a07 = 0;
-char g_gap_10035a08[4] = {0};
+char g_slot_table_layout_at_357 = 0;
+char g_slot_table_layout_at_358 = 0;
+char g_slot_table_layout_at_359 = 0;
+char g_slot_table_layout_at_360[4] = {0};
 unsigned int g_entity_records[1] = {0};
-char g_gap_10035a10[414352] = {0};
+char g_slot_table_layout_at_368[414352] = {0};
 unsigned char g_entity_base[2] = {0};
 unsigned char g_dynamic_entities = 0;
-char g_gap_1009aca3 = 0;
-char g_gap_1009aca4[88] = {0};
+char g_entity_base_layout_at_3 = 0;
+char g_entity_base_layout_at_4[88] = {0};
 int g_some_limit = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_100978e8[2648] = {0};
 #else
-char g_gap_1009ad00[2656] = {0};
+char g_entity_base_layout_at_96[2656] = {0};
 #endif
 char g_entity_end[4] = {0};
 unsigned int g_player_record_dst = 0;
-char g_gap_1009b768[8] = {0};
+char g_town_records_layout_at_8[8] = {0};
 char * g_slot_array = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_10098358[54456] = {0};
 #else
-char g_gap_1009b774[54460] = {0};
+char g_town_records_layout_at_20[54460] = {0};
 #endif
 char* g_entity_type_table = 0;
 unsigned short* g_query_base = 0;
@@ -56,12 +56,12 @@ int g_query_match_count = 0;
 char g_gap_100a8c3c[4] = {0};
 unsigned char g_city_records[84] = {0};
 unsigned int g_entity_slot_table[1] = {0};
-char g_gap_100a8c98[96] = {0};
+char g_city_records_layout_at_88[96] = {0};
 unsigned int g_player_record_src = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_100a58e0[2832] = {0};
 #else
-char g_gap_100a8cfc[2836] = {0};
+char g_city_records_layout_at_188[2836] = {0};
 #endif
 char g_gap_100a9810[16] = {0};
 char g_relationship_matrix_primary[589824] = {0};
@@ -78,10 +78,10 @@ int g_aux_entity_count = 0;
 char g_gap_101de458[8] = {0};
 int g_save_info[1] = {0};
 unsigned char g_host_flags = 0;
-char g_gap_101de465 = 0;
-char g_gap_101de466 = 0;
-char g_gap_101de467 = 0;
-char g_gap_101de468[244] = {0};
+char g_save_info_layout_at_5 = 0;
+char g_save_info_layout_at_6 = 0;
+char g_save_info_layout_at_7 = 0;
+char g_save_info_layout_at_8[244] = {0};
 BK_BOX* g_aux_entity_buffer = 0;
 int g_recv_game_buffer = 0;
 char g_gap_101de564[28] = {0};
@@ -97,12 +97,12 @@ unsigned int g_next_tick_time = 0;
 char g_gap_101deaf4[12] = {0};
 unsigned char g_connections[20] = {0};
 unsigned int g_player_slot_field = 0;
-char g_gap_101deb18[20058888] = {0};
+char g_connections_layout_at_24[20058888] = {0};
 unsigned int g_player_slot_overflow = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_114fca08[2507356] = {0};
 #else
-char g_gap_114ffe24[2507360] = {0};
+char g_connections_layout_at_20058916[2507360] = {0};
 #endif
 int srv_MaxPlayers = 0;
 int srv_ListenPort = 0;
@@ -112,7 +112,7 @@ void * srv_ThreadHandle = 0;
 char g_gap_11764098[8] = {0};
 int g_alloc_root_name = 0;
 int g_alloc_root_name_4 = 0;
-char g_gap_117640a8[8] = {0};
+char m_AllocRoot_layout_at_8[8] = {0};
 int g_alloc_root_size_total = 0;
 int g_alloc_root_count = 0;
 int g_alloc_root_size_max = 0;
