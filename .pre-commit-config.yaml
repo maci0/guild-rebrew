@@ -91,11 +91,15 @@ repos:
     # tools read but never select: layout blobs/.def/stub rsp+resources/
     # vendor patches, .python-version, checkpoint exceptions. Without
     # this hook a broken one committed clean -- no hook ran on it at all.
+    # Vendored trees (references/zlib, references/minizip,
+    # references/zlib-1.1.3) select it too: CMake configure runs
+    # `rebrew library vendor` over them and this hook runs the same
+    # check, so output/pristine drift fails at commit, not configure.
     -   id: gate-configs
         name: gate configs parse
         entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
         language: system
-        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|\.gitignore|\.gitattributes|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/.*\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/.*\.(toml|patch)|references/vendor/[^/]+/pristine\.sha256|db/inventory-[^/]+\.json)$'
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|\.gitignore|\.gitattributes|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/.*\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/.*\.(toml|patch)|references/vendor/[^/]+/pristine\.sha256|references/(zlib|minizip|zlib-1\.1\.3)/.*|db/inventory-[^/]+\.json)$'
 
     -   id: ty
         name: ty

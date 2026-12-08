@@ -69,7 +69,7 @@ fmt-check: ## Check Python formatting (black)
 fmt-c-check: ## Check C/C++ formatting on files changed vs HEAD (same clang-format the commit hook runs staged; whole tree is intentionally unformatted)
 	@command -v clang-format >/dev/null 2>&1 || { echo "clang-format not found: sudo apt-get install clang-format, then re-run 'make fmt-c-check'" >&2; exit 1; }
 	@tmp=$$(mktemp); trap 'rm -f "$$tmp"' EXIT; \
-	git diff HEAD --name-only -z --diff-filter=d -- '*.c' '*.cpp' '*.h' > "$$tmp" 2>/dev/null || exit 1; \
+	git diff --no-renames HEAD --name-only -z --diff-filter=d -- '*.c' '*.cpp' '*.h' > "$$tmp" 2>/dev/null || exit 1; \
 	git ls-files --others --exclude-standard -z -- '*.c' '*.cpp' '*.h' >> "$$tmp" 2>/dev/null || exit 1; \
 	if [ ! -s "$$tmp" ]; then echo "fmt-c-check: no C/C++ files changed vs HEAD -- nothing to check"; exit 0; fi; \
 	printf 'fmt-c-check:'; tr '\0' ' ' < "$$tmp" | sed 's/^/ /'; echo; \

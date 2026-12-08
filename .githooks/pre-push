@@ -16,8 +16,12 @@ while read -r local_ref _local_oid _remote_ref _remote_oid; do
 done
 [ "${refresh:-no}" = yes ] || { echo "SKIPPED: pre-push stats refresh -- $branch not in push refs" >&2; exit 0; }
 
-set -- src db layout references stubs scripts tests CMakeLists.txt cmake pyproject.toml uv.lock .gitignore .python-version .clang-format .clang-tidy .cmake-format.json .pre-commit-config.yaml .githooks/pre-push Makefile rebrew-project.toml goal.md 'rebrew-*.toml' 'rebrew-*.d/*.toml'
-if ! git diff --quiet HEAD -- "$@"; then
+set -- src db layout references stubs scripts tests CMakeLists.txt cmake pyproject.toml uv.lock .gitignore .python-version .clang-format .clang-tidy .cmake-format.json .pre-commit-config.yaml .githooks/pre-push Makefile rebrew-project.toml goal.md docs/de 'rebrew-*.toml' 'rebrew-*.d/*.toml'
+# --no-renames: with rename detection a rename whose content still
+# matches a stats input at its new path must still refuse (the old path
+# vanishing is the change); detection can report a pure rename clean
+# against a pathspec that names only one side.
+if ! git diff --no-renames --quiet HEAD -- "$@"; then
     echo "Commit reconstruction inputs before refreshing push statistics." >&2
     exit 1
 fi
@@ -29,7 +33,7 @@ if [ -n "$untracked" ]; then
 fi
 
 uv run --no-sync --frozen python scripts/refresh_readme_status.py
-if ! git diff --quiet HEAD -- README.md docs/assets/reconstruction-status.svg docs/assets/function-map.svg docs/assets/data-verification.svg docs/assets/catalog-naming.svg docs/assets/variable-naming.svg docs/assets/outstanding-work.svg; then
+if ! git diff --no-renames --quiet HEAD -- README.md docs/assets/reconstruction-status.svg docs/assets/function-map.svg docs/assets/data-verification.svg docs/assets/catalog-naming.svg docs/assets/variable-naming.svg docs/assets/outstanding-work.svg; then
     echo "Commit the refreshed README and graphs, then push again." >&2
     exit 1
 fi

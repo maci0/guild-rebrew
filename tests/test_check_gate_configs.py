@@ -223,7 +223,13 @@ def test_inventory_shape_and_hex_files_fail_closed(tmp_path: Path) -> None:
         assert bad_pr.returncode == 1, (bad_line, bad_pr.stdout)
         assert "pristine.sha256" in bad_pr.stdout, bad_pr.stdout
         assert "not '<sha256>  <path>'" in bad_pr.stdout, bad_pr.stdout
-    assert run("references/vendor/zlib/pristine.sha256", "a" * 64 + "  path\n").returncode == 0
+    # A shape-valid row passes the shape check but a vendor-hash wanted
+    # path now also runs the vendor-tree check (CMake configure parity):
+    # with no manifests in this fixture it fails closed naming that.
+    good_sha = run("references/vendor/zlib/pristine.sha256", "a" * 64 + "  path\n")
+    assert good_sha.returncode == 1, good_sha.stdout
+    assert "vendor manifests missing" in good_sha.stdout, good_sha.stdout
+    assert "not '<sha256>" not in good_sha.stdout, good_sha.stdout
     bad_hex = run("layout/server.dll/data.hex", "# comment\nzz\n")
     assert bad_hex.returncode == 1, bad_hex.stdout
     assert "not hex" in bad_hex.stdout, bad_hex.stdout
@@ -376,3 +382,45 @@ def test_repo_configs_pass() -> None:
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "gate configs parse" in result.stdout, result.stdout
+
+
+def test_vendored_tree_selects_vendor_check(tmp_path: Path) -> None:
+    # CMake configure runs `rebrew library vendor` over references/zlib,
+    # references/minizip and the pristine references/zlib-1.1.3 tree; a
+    # commit touching only those trees ran no hook before, so output /
+    # pristine drift committed clean. A fake pinned rebrew pins both
+    # admission (rc 0 passes) and attribution (rc 1 names the drift).
+    _fixture(tmp_path)
+    for tree, name in (
+        ("references/zlib", "inflate.c"),
+        ("references/minizip", "unzip.c"),
+        ("references/zlib-1.1.3/contrib/minizip", "unzip.c"),
+    ):
+        (tmp_path / tree).mkdir(parents=True, exist_ok=True)
+        (tmp_path / tree / name).write_text("int x;\n", encoding="utf-8")
+    (tmp_path / "references/vendor/zlib").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "references/vendor/zlib/vendor.toml").write_text("ok = 1\n", encoding="utf-8")
+    venv = tmp_path / ".venv/bin"
+    venv.mkdir(parents=True)
+    fake = venv / "rebrew"
+    fake.write_text("#!/bin/sh\necho ok\n", encoding="utf-8")
+    fake.chmod(0o755)
+
+    def run(wanted: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(tmp_path), wanted],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    assert run("references/zlib/inflate.c").returncode == 0
+    assert run("references/zlib-1.1.3/contrib/minizip/unzip.c").returncode == 0
+    # An unrelated wanted path must not run the vendor check (fake would
+    # pass anyway, so pin by making it fail: only vendor paths see it).
+    fake.write_text("#!/bin/sh\necho drift >&2\nexit 1\n", encoding="utf-8")
+    bad = run("references/minizip/unzip.c")
+    assert bad.returncode == 1, bad.stdout
+    assert "vendor trees differ" in bad.stdout, bad.stdout
+    assert run("pyproject.toml").returncode == 0

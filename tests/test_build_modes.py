@@ -908,6 +908,10 @@ def test_fmt_c_check_tolerates_spaces_renames_and_deletions(tmp_path: Path) -> N
         pytest.skip("clang-format not available; fmt-c-check unavailable")
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "--diff-filter=d" in makefile
+    # --no-renames: rename detection collapses a rename to the new path
+    # only (old path vanishes silently); without it a renamed-in file
+    # whose old path a check still reads is missed by the name list.
+    assert "git diff --no-renames HEAD --name-only" in makefile
     assert "git ls-files --others --exclude-standard -z" in makefile
     assert "xargs -0 -r clang-format" in makefile
     assert "cut -c4-" not in makefile
@@ -1158,3 +1162,22 @@ def test_readme_refresh_pins_hermetic_env() -> None:
     assert '"PYTHONHASHSEED": "0"' in text
     assert '"SOURCE_DATE_EPOCH": "0"' in text
     assert "check_output(args, text=True, env=env)" in text
+
+
+def test_pre_push_diff_is_rename_blind_and_covers_stats_inputs() -> None:
+    # Pre-push refuses on uncommitted reconstruction inputs, then
+    # regenerates stats. With rename detection, a rename can read clean
+    # against a pathspec naming one side; --no-renames keeps the
+    # deletion visible. Paths it must cover: every input the refresh
+    # script reads beyond src/db/layout/rebrew stores -- scripts/
+    # already covers scripts/records.toml and the refresh script
+    # itself, so only docs/de maps (de_bind_twins inputs the stats
+    # date/log paths name) were missing.
+    hook = (ROOT / ".githooks/pre-push").read_text(encoding="utf-8")
+    assert hook.count("git diff --no-renames --quiet") == 2, hook
+    assert " docs/de " in hook
+    # scripts/ in the pathspec already covers both; neither path is
+    # named again on the set -- line.
+    set_line = next(line for line in hook.splitlines() if line.startswith("set -- "))
+    assert "scripts/refresh_readme_status.py" not in set_line
+    assert "scripts/records.toml" not in set_line

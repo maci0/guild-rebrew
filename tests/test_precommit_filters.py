@@ -241,6 +241,13 @@ def test_build_inputs_select_gate_configs_hook() -> None:
         "stubs/goldtl/res/goldtl_app.ico",
         "references/vendor/zlib/0001-zcalloc-malloc.patch",
         "references/vendor/zlib/pristine.sha256",
+        # Vendored trees CMake compiles/configure-checks: output
+        # (references/zlib, references/minizip) and pristine upstream
+        # (references/zlib-1.1.3) selected no vendor check before.
+        "references/zlib/inflate.c",
+        "references/minizip/unzip.h",
+        "references/zlib-1.1.3/zlib.h",
+        "references/zlib-1.1.3/contrib/minizip/unzip.c",
     ):
         assert "gate-configs" in _selected(path), path
 

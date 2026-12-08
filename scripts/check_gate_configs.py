@@ -64,6 +64,15 @@ STUB_TEXT_GLOBS = ("stubs/*.txt", "stubs/*/*.txt")
 STUB_JSON_GLOB = "stubs/*/*.json"
 RESOURCE_GLOBS = ("stubs/*/res/*.rc", "stubs/*/res/*.ico")
 VENDOR_GLOBS = ("references/vendor/*/*.patch", "references/vendor/*/pristine.sha256")
+# Vendored trees CMake compiles (CMakeLists.txt: references/zlib,
+# references/minizip via references/zlib-1.1.3/contrib/minizip) and the
+# pristine upstream they must equal. CMake's configure runs
+# `rebrew library vendor` over both; a commit touching only these trees
+# selected no hook that runs it, so drift committed clean until the next
+# configure. The vendor check below runs that same command whenever a
+# wanted path is under these trees (or a vendor manifest/patch/hash).
+VENDOR_TREES = ("references/zlib", "references/minizip", "references/zlib-1.1.3")
+VENDOR_MANIFEST_GLOB = "references/vendor/*/vendor.toml"
 EXTRA_FILES = (".python-version", "docs/checkpoint-exceptions.txt", ".gitignore", ".gitattributes")
 # .gitignore decides which reconstruction inputs the pre-push hook can
 # refuse on (git ls-files --others --exclude-standard) and which build/
@@ -358,7 +367,50 @@ def _extra_covered(rel: str) -> bool:
         *RESOURCE_GLOBS,
         *VENDOR_GLOBS,
     )
-    return rel in EXTRA_FILES or any(Path(rel).match(p) for p in patterns)
+    if rel in EXTRA_FILES or any(Path(rel).match(p) for p in patterns):
+        return True
+    # Every file under a vendored tree is a vendor-check input (pristine
+    # source, generated output, or a file the manifest list omits).
+    return any(rel == tree or rel.startswith(tree + "/") for tree in VENDOR_TREES)
+
+
+def _check_vendor_trees(root: Path, wanted: set[str] | None) -> list[str]:
+    """Run the configure-time vendor check when a vendored input is wanted.
+
+    Triggers on any wanted path under a vendored tree or vendor glob, so
+    an output-only or pristine-only drift fails here instead of at the
+    next CMake configure. In all-files mode (wanted is None) it always
+    runs, like every other whole-tree check. Fails closed when no vendor
+    manifest exists to check against.
+    """
+
+    def _touched(rel: str) -> bool:
+        if any(rel == tree or rel.startswith(tree + "/") for tree in VENDOR_TREES):
+            return True
+        return any(Path(rel).match(p) for p in (*VENDOR_GLOBS, VENDOR_MANIFEST_GLOB))
+
+    if wanted is not None and not any(_touched(rel) for rel in wanted):
+        return []
+    manifests = sorted(root.glob(VENDOR_MANIFEST_GLOB))
+    if not manifests:
+        # No manifests and no vendored tree: nothing to validate (a tree
+        # deliberately removed whole, not drift). A wanted vendor path or
+        # a surviving tree with no manifest fails closed.
+        if wanted is None and not any((root / tree).is_dir() for tree in VENDOR_TREES):
+            return []
+        return ["vendor manifests missing -- vendored trees not validated"]
+    rel_manifests = [p.relative_to(root).as_posix() for p in manifests]
+    # Pinned entry point like gate.sh/CMake: the venv binary, never PATH.
+    rebrew_bin = root / ".venv/bin/rebrew"
+    if not rebrew_bin.is_file():
+        return ["pinned rebrew not found (.venv/bin/rebrew) -- vendor trees not validated"]
+    res = _run(
+        [str(rebrew_bin), "library", "vendor", *rel_manifests, "--root", str(root)], cwd=root
+    )
+    if res.returncode != 0:
+        detail = (res.stdout + res.stderr).strip()[:300]
+        return [f"vendor trees differ from pristine+patches (rebrew library vendor): {detail}"]
+    return []
 
 
 def _json_covered(rel: str) -> bool:
@@ -461,6 +513,7 @@ def validate(root: Path, paths: list[str] | None = None) -> list[str]:
         errors += _check_checkpoint_exceptions(root / "docs/checkpoint-exceptions.txt")
     if _wanted(".pre-commit-config.yaml"):
         errors += _check_precommit_config(root / ".pre-commit-config.yaml")
+    errors += _check_vendor_trees(root, wanted)
     if wanted is not None:
         handled = {
             rel
