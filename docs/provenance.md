@@ -38857,3 +38857,7 @@ Verified both byte-identical server DLLs with `rebrew verify --text --raw-link` 
 ## 2026-12-08: restore client call code generation
 
 GoldTL and GoldDE retain their dword reader in `d3_ReadBinBones`; Gold uses its separate provider. Kept the Gold cutscene entity helper out of line so the compiler emits the native call shape. Targeted tests restored RELOC for GoldTL `d3_ReadBinBones` and Gold `cut_HandleUnitDefeat`. Decision owner: repository maintainer.
+
+## 2026-12-08: reconcile the release checkpoint
+
+Reproduced 27 identical client findings on `93e248240` and the integration, then recorded them as inherited exceptions. Remeasured the two `gm_AdvanceRoundCounters` bindings added by the German client merge. Both measure SIZE_MISMATCH, the verdict already stored on the baseline. The checkpoint remains strict for new findings. Decision owner: repository maintainer.

@@ -32,3 +32,32 @@ GOLDTL 0x00559aa0 Inherited at 3f5c02b58: gm_SimulatePoliticians stores STUB and
 GOLDTL 0x0056b700 Inherited at 3f5c02b58: he_RunUeberfall stores STUB and measures STUB size 2188 on both trees
 GOLDTL 0x0058b440 Inherited at 3f5c02b58: d2_PopulateHireCandidateRows stores STUB and measures STUB size 1395 on both trees
 GOLDTL 0x005af140 Inherited at 3f5c02b58: d2_RunKerkerZelleMenu stores STUB and measures STUB size 418 on both trees
+
+# Additional findings reproduced on origin/main before the 1.40 release.
+GOLD 0x0047e350 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
+GOLD 0x0049dc00 Inherited at 93e248240: RunBuergermeister stores RELOC and measures SIZE_MISMATCH on both trees
+GOLD 0x00506000 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
+GOLD 0x005c1f40 Inherited at 93e248240: d2_RunAmtChamberMenuEntry stores RELOC and measures NEAR_MATCHING on both trees
+GOLD 0x005cf3b0 Inherited at 93e248240: d2_ShowChooseProfessionDialog2 stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDDE 0x004684d0 Inherited at 93e248240: d2_BlitSurfaceCore stores STUB and measures STUB size 690 on both trees
+GOLDDE 0x0046c7d0 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDDE 0x0048c080 Inherited at 93e248240: RunBuergermeister stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDDE 0x004f41d0 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDDE 0x00531150 Inherited at 93e248240: he_RunAction0x2c stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDDE 0x00537780 Inherited at 93e248240: he_RunChildBirth stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDDE 0x00556560 Inherited at 93e248240: he_ProcessTradeCartRoute stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDTL 0x004239b0 Inherited at 93e248240: sbs_GetLastSet stores EXACT and measures RELOC on both trees
+GOLDTL 0x004239e0 Inherited at 93e248240: sbs_GetLastRootSample stores EXACT and measures RELOC on both trees
+GOLDTL 0x00423a50 Inherited at 93e248240: sbs_FindRootSample stores EXACT and measures RELOC on both trees
+GOLDTL 0x00423ac0 Inherited at 93e248240: sbs_FindSet stores EXACT and measures RELOC on both trees
+GOLDTL 0x004246c0 Inherited at 93e248240: sbs_CountRootSamples stores EXACT and measures RELOC on both trees
+GOLDTL 0x004246e0 Inherited at 93e248240: sbs_CountSets stores EXACT and measures RELOC on both trees
+GOLDTL 0x00425850 Inherited at 93e248240: sbs_GetSBCount stores EXACT and measures RELOC on both trees
+GOLDTL 0x00476120 Inherited at 93e248240: d2_BlitSurfaceCore stores STUB and measures STUB size 690 on both trees
+GOLDTL 0x0047d810 Inherited at 93e248240: ai_UpdateEntityTurn stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDTL 0x0049d640 Inherited at 93e248240: RunBuergermeister stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDTL 0x00509050 Inherited at 93e248240: gm_GetEntityDate stores RELOC and measures SIZE_MISMATCH on both trees
+GOLDTL 0x0054ac70 Inherited at 93e248240: he_RunAction0x2c stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDTL 0x005513d0 Inherited at 93e248240: he_RunChildBirth stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDTL 0x005705a0 Inherited at 93e248240: he_ProcessTradeCartRoute stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+GOLDTL 0x00599b00 Inherited at 93e248240: d2_RunStadtBauenDialog stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
