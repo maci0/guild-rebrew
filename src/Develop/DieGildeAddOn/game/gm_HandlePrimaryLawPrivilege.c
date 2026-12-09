@@ -2,6 +2,7 @@
 void gm_FormatLawName(void*, int);
 int d2_ShowGesetzDialog(void*, void*);
 
+/* ADDRESS: GOLD 0x004f5d50 */
 /* ADDRESS: GOLDTL 0x004f8140 */
 /* ADDRESS: GOLDDE 0x004e3f20 */
 int gm_HandlePrimaryLawPrivilege(char* a1, int* a2)

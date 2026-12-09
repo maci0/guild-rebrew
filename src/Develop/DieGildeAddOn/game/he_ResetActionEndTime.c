@@ -10,6 +10,7 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0xe */
 
+/* ADDRESS: GOLD 0x00573260 */
 void he_ResetActionEndTime(char* a1)
 {
 	*(HE_END_TIME_REC*) (a1 + 0x52) = *(HE_END_TIME_REC*) (a1 + 0x44);

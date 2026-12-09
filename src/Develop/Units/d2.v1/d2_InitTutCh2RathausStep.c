@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
 
+/* ADDRESS: GOLD 0x00576b60 */
 /* ADDRESS: GOLDTL 0x0057f100 */
 /* ADDRESS: GOLDDE 0x00564ed0 */
 void d2_InitTutCh2RathausStep(void* mode)

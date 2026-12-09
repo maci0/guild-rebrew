@@ -12,6 +12,7 @@ struct OWNER_406e70 {
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
+/* ADDRESS: GOLD 0x004062d0 */
 /* ADDRESS: GOLDTL 0x00406e70 */
 /* ADDRESS: GOLDDE 0x00406010 */
 void ch_ExecuteAttachAnimation(char* task)

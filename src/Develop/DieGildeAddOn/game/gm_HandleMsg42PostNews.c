@@ -5,6 +5,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
+/* ADDRESS: GOLD 0x004bb630 */
 /* ADDRESS: GOLDTL 0x004bba20 */
 int gm_HandleMsg42PostNews(int* request)
 {

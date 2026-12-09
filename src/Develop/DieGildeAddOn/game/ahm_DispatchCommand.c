@@ -7,6 +7,7 @@ int ahm_ApplyColorComponent(char*, int);
 int ahm_SlotClearMatch(char*, int, char*);
 int ahm_AllocateEntitySlot(char*, int, char*);
 
+/* ADDRESS: GOLD 0x004cd010 */
 /* ADDRESS: GOLDTL 0x004cdb90 */
 /* ADDRESS: GOLDDE 0x004bb370 */
 int ahm_DispatchCommand(char* cfg, char* out)

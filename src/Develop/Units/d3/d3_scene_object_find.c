@@ -4,6 +4,7 @@ int _strcmpi(const char*, const char*);
 void d3_VisitSceneObjects(int, char*, int, void*, void*);
 int d3_FindSceneObjectMatchCallback(char*, char**);
 
+/* ADDRESS: GOLD 0x00449710 */
 /* ADDRESS: GOLDTL 0x00445680 */
 /* ADDRESS: GOLDDE 0x0043d410 */
 int d3_FindSceneObjectMatchCallback(char* s, char** st)

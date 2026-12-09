@@ -6,6 +6,7 @@ int gm_ConsumeRandomEntitySlotBit(char*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
+/* ADDRESS: GOLD 0x004bb4f0 */
 /* ADDRESS: GOLDTL 0x004bb8e0 */
 /* ADDRESS: GOLDDE 0x004a9950 */
 int gm_HandleMsg40ConsumeSlotBit(int* request)

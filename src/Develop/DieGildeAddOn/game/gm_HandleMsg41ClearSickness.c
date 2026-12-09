@@ -6,6 +6,7 @@ int gm_ClearRandomSicknessBit(char*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
+/* ADDRESS: GOLD 0x004bb590 */
 /* ADDRESS: GOLDTL 0x004bb980 */
 /* ADDRESS: GOLDDE 0x004a99f0 */
 int gm_HandleMsg41ClearSickness(int* request)

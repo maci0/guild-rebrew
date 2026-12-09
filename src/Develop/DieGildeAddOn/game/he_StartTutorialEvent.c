@@ -3,6 +3,7 @@
 struct unit;
 void he_FreeAction(struct unit*);
 
+/* ADDRESS: GOLD 0x00552de0 */
 /* ADDRESS: GOLDTL 0x0055af10 */
 /* ADDRESS: GOLDDE 0x005411c0 */
 void he_StartTutorialEvent(char* o)

@@ -34,9 +34,9 @@ int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 	return v + 1;
 }
 
-#if !defined(REBREW_GOLD)
 void d3_InvalidateSubTreeFlags(int a1, int a2);
 
+/* ADDRESS: GOLD 0x00435950 */
 /* ADDRESS: GOLDTL 0x00436a00 */
 /* ADDRESS: GOLDDE 0x0042ff20 */
 void d3_SetAnimFrame(int object, char* animState, int index)
@@ -64,4 +64,3 @@ void d3_SetAnimFrame(int object, char* animState, int index)
 		d3_InvalidateSubTreeFlags(object, 1);
 	}
 }
-#endif

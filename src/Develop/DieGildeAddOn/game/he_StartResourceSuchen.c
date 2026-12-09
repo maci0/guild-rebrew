@@ -12,6 +12,7 @@ typedef struct
 int gm_RandomMod(int code);
 int gm_AddTime(char* sel, int a, int b, int c);
 
+/* ADDRESS: GOLD 0x0056a600 */
 /* ADDRESS: GOLDTL 0x005729e0 */
 /* ADDRESS: GOLDDE 0x00558970 */
 void he_StartResourceSuchen(char* p)

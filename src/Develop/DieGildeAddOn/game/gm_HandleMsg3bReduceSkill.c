@@ -8,6 +8,7 @@ int gm_HasActiveSpecialObject(char* rec, int mode);
 void io_FormatTextBuffer(char* buf, int msg, int arg);
 void he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int zero);
 
+/* ADDRESS: GOLD 0x004bb030 */
 /* ADDRESS: GOLDTL 0x004bb420 */
 /* ADDRESS: GOLDDE 0x004a9490 */
 int gm_HandleMsg3bReduceSkill(unsigned short* param)

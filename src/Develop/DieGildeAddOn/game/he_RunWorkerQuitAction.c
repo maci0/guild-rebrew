@@ -23,6 +23,7 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDTL 0x005666b0 */
 /* Timed action 0x33 (HE_PERSONAL_KUENDIGEN) START: if the person still exists and is not
  * class 0x14, due = start; otherwise the action is freed. */
+/* ADDRESS: GOLD 0x0055e400 */
 /* ADDRESS: GOLDDE 0x0054c7c0 */
 void he_StartWorkerQuitAction(char* h)
 {

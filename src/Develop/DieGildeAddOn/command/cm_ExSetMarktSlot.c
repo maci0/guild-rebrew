@@ -2,6 +2,7 @@
 
 char* gm_FindSlotById(int arg1, int arg2);
 
+/* ADDRESS: GOLD 0x004cb6e0 */
 /* ADDRESS: GOLDTL 0x004cc260 */
 /* ADDRESS: GOLDDE 0x004b9a40 */
 int cm_ExSetMarktSlot(void* input, char* response)
