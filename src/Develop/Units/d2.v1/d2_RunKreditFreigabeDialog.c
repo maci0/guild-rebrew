@@ -29,7 +29,7 @@ void d2_DestroyForm(int a);
 #if defined(REBREW_GOLD)
 #define FREIGABE_FORM ((char*)0x62babc)
 #define FREIGABE_REGIONS 0x7e3f94
-#define FREIGABE_PENDING (*(int*)0x6f22dc)
+#define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 0
 #define FREIGABE_CONTROL d2_SetElementValue
 #define FREIGABE_ENTITIES 0x770b80

@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern void* tp_d2_SelectedControl;
 extern int io_MouseBottomBound, io_MouseTopBound, d2_SavedMouseBottomBound, d2_SavedMouseTopBound;
+extern int d2_HoverAnchorY;
 
 /* ADDRESS: GOLD 0x00477520 */
 void d2_ResetSelectedControl(void)
@@ -13,10 +14,10 @@ void d2_ResetSelectedControl(void)
         base = (char*) d2_Controls;
         *(int *)(base + idx * 187 * 4 + 0x2c) = 0;
         tp_d2_SelectedControl = 0;
-        if (*(int *)0x5febc4 != -1) {
+        if (d2_HoverAnchorY != -1) {
+            d2_HoverAnchorY = -1;
             io_MouseBottomBound = d2_SavedMouseBottomBound;
             io_MouseTopBound = d2_SavedMouseTopBound;
-            *(int *)0x5febc4 = -1;
         }
     }
 }

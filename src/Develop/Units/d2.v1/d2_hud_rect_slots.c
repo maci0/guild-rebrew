@@ -2,7 +2,6 @@
 
 extern int d2_HudRectSlotCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern D2_HUD_RECT_SLOT d2_HudRectSlots[];
 #include <string.h>
 
 #if defined(REBREW_GOLD)
@@ -14,11 +13,13 @@ typedef struct {
 	int e;
 	int used;
 } GoldHudRectSlot;
+extern GoldHudRectSlot d2_HudRectSlots[];
 #define HUD_RECT_SLOT GoldHudRectSlot
-#define HUD_RECT_TABLE ((GoldHudRectSlot*) 0xf8a680)
-#define HUD_RECT_COUNT (*(int*) 0xf8aa84)
-#define HUD_RECT_HOVERED (*(int*) 0x5febb4)
+#define HUD_RECT_TABLE d2_HudRectSlots
+#define HUD_RECT_COUNT d2_HudRectSlotCount
+#define HUD_RECT_HOVERED sv_ActiveSceneDialogId
 #else
+extern D2_HUD_RECT_SLOT d2_HudRectSlots[];
 #define HUD_RECT_SLOT D2_HUD_RECT_SLOT
 #define HUD_RECT_TABLE d2_HudRectSlots
 #define HUD_RECT_COUNT d2_HudRectSlotCount
@@ -54,15 +55,7 @@ int d2_AllocHudRectSlot(int a, int b, int c, int d, int e)
 void d2_FreeHudRectSlot(int i)
 {
 	if (HUD_RECT_COUNT >= 1 && i >= 0) {
-#if defined(REBREW_GOLD)
-		int* p = (int*) &HUD_RECT_TABLE[i];
-		p[0] = 0;
-		p[1] = 0;
-		p[2] = 0;
-		p[3] = 0;
-#else
 		memset(&HUD_RECT_TABLE[i], 0, sizeof(HUD_RECT_TABLE[i]));
-#endif
 		HUD_RECT_COUNT--;
 	}
 }

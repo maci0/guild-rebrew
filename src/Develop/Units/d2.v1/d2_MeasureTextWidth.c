@@ -1,13 +1,9 @@
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
-#if defined(REBREW_GOLDDE)
-#define MEASURE_TRACKING (*(int*) 0x627b8c)
-#else
-#define MEASURE_TRACKING (*(int*) 0x67d384)
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
+extern int d2_DefaultFontSpacing;
 D2_SHAPE_ENTRY* d2_GetBankEntry(char* p, int i);
 
 /* ADDRESS: GOLDTL 0x0046b520 */
@@ -31,10 +27,10 @@ int d2_MeasureTextWidth(char* inputText, int fontId)
 			if (i != 0 && inputText[i - 1] != ' ')
 				total -= entry->f_11;
 			if (c != ' ')
-				total += entry->f_15 + MEASURE_TRACKING;
+				total += entry->f_15 + d2_DefaultFontSpacing;
 			else
-				total += entry->f_15 + d2_DefaultFontSpaceWidth + MEASURE_TRACKING;
+				total += entry->f_15 + d2_DefaultFontSpaceWidth + d2_DefaultFontSpacing;
 		}
 	}
-	return MEASURE_TRACKING + total;
+	return d2_DefaultFontSpacing + total;
 }

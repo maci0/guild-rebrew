@@ -31,7 +31,7 @@ void d2_SaveScreenshot(void)
 
 	d2_ShowStatusBanner(str_empty);
 	main_RunFrameLoop(0, main_LoopFlags);
-	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", (*(int*) 0x6f2674)++);
+	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
 	p = m_alloc((d2_ScreenHeight) * (d2_ViewportWidth) * 3, "f3_sv_t:d");
 	dd_LockDrawingBuffer();
 	d2_CopySurface16ToRgb24(0, 0, d2_ViewportWidth, d2_ScreenHeight, *(int*) 0x1463590, 0, 0, p);
