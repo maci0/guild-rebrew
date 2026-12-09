@@ -132692,9 +132692,9 @@ updated_by = "test"
 ["GOLD.0x0059e360"]
 size = 517
 status = "SIZE_MISMATCH"
-updated_by = "test"
-updated_at = "2026-12-08T18:35:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CanEnterGebaeude.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:13:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 symbol = "_gm_CanEnterGebaeude"
 kind = "FUNCTION"
 name = "gm_CanEnterGebaeude"
@@ -284089,8 +284089,8 @@ measured_at = "2026-12-08T17:52:22+00:00"
 size = 517
 status = "SIZE_MISMATCH"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CanEnterGebaeude.c"
+updated_at = "2026-12-09T11:13:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 symbol = "_gm_CanEnterGebaeude"
 kind = "FUNCTION"
 name = "gm_CanEnterGebaeude"
@@ -647923,12 +647923,12 @@ name = "WideCharToMultiByte"
 symbol = "WideCharToMultiByte"
 ["GOLDTL.0x004c6940"]
 size = 186
-file = "src/Develop/DieGildeAddOn/command/cm_SendCutCommand55.c"
+file = "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
 symbol = "_cm_SendCutCommand55"
 name = "cm_SendCutCommand55"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:30:59+00:00"
+updated_at = "2026-12-09T11:14:35+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 96.15384615384616
@@ -651312,12 +651312,12 @@ changed_at = "2026-11-14T04:20:29.803652+00:00"
 updated_by = "test"
 ["GOLDTL.0x004f7120"]
 size = 229
-file = "src/Develop/DieGildeAddOn/game/gm_GetStraftatEvidenceOffer.c"
+file = "src/Develop/DieGildeAddOn/game/gm_law_entries.c"
 symbol = "_gm_GetStraftatEvidenceOffer"
 name = "gm_GetStraftatEvidenceOffer"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_at = "2026-12-09T11:17:19+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 92.61744966442953
@@ -652485,12 +652485,12 @@ changed_at = "2026-11-16T11:37:02.331484+00:00"
 updated_by = "test"
 ["GOLDTL.0x004227c0"]
 size = 249
-file = "src/Develop/Units/Msx/sb_FindOldestUnusedSample.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 symbol = "_sb_FindOldestUnusedSample"
 name = "sb_FindOldestUnusedSample"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-08T00:27:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:16:49+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 99.00990099009901
@@ -654761,12 +654761,12 @@ changed_at = "2026-10-26T19:51:39.769295+00:00"
 updated_by = "test"
 ["GOLDTL.0x00427600"]
 size = 306
-file = "src/Develop/DieGildeAddOn/game/evt_ParseFunctionArgs.c"
+file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 symbol = "_evt_ParseFunctionArgs"
 name = "evt_ParseFunctionArgs"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-07T02:06:20+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:15:35+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 96.93877551020408
@@ -656587,12 +656587,12 @@ name = "fcn_00633305"
 symbol = "fcn_00633305"
 ["GOLDTL.0x004d3070"]
 size = 342
-file = "src/Develop/DieGildeAddOn/game/gm_ScorePositionBalance.c"
+file = "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c"
 symbol = "_gm_ScorePositionBalance"
 name = "gm_ScorePositionBalance"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_at = "2026-12-09T11:21:06+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 96.7741935483871
@@ -657514,12 +657514,12 @@ changed_at = "2026-10-19T19:16:33.930165+00:00"
 updated_by = "test"
 ["GOLDTL.0x004232f0"]
 size = 364
-file = "src/Develop/Units/m_alloc/snd_ReleaseAllSampleBanks.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 symbol = "_snd_ReleaseAllSampleBanks"
 name = "snd_ReleaseAllSampleBanks"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-09T11:18:31+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 96.19047619047619
@@ -744552,9 +744552,9 @@ symbol = "_he_CreateGfxInfo"
 kind = "FUNCTION"
 ["GOLD.0x004c5dc0"]
 size = 186
-updated_by = "test"
-updated_at = "2026-12-02T21:23:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendCutCommand55.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:14:35+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
 name = "cm_SendCutCommand55"
 symbol = "_cm_SendCutCommand55"
 kind = "FUNCTION"
@@ -758956,9 +758956,9 @@ symbol = "_d2_LayoutDynastyCandidateList"
 kind = "FUNCTION"
 ["GOLD.0x00426350"]
 size = 249
-updated_by = "test"
-updated_at = "2026-12-02T02:41:08+00:00"
-file = "src/Develop/Units/Msx/sb_FindOldestUnusedSample.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:16:49+00:00"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 name = "sb_FindOldestUnusedSample"
 symbol = "_sb_FindOldestUnusedSample"
 kind = "FUNCTION"
@@ -768494,9 +768494,9 @@ symbol = "_fcn_005b1ce0"
 kind = "FUNCTION"
 ["GOLD.0x00428d70"]
 size = 306
-updated_by = "verify"
-updated_at = "2026-12-07T04:52:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseFunctionArgs.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:15:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 name = "evt_ParseFunctionArgs"
 symbol = "_evt_ParseFunctionArgs"
 kind = "FUNCTION"
@@ -768604,9 +768604,9 @@ changed_at = "2026-12-07T04:52:37.255017+00:00"
 updated_by = "verify"
 ["GOLD.0x004ef7c0"]
 size = 319
-updated_by = "rename"
-updated_at = "2026-12-06T03:04:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_FindSlotEntryFiltered.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:22:05+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_FindSlotEntryFiltered"
 symbol = "_gv_FindSlotEntryFiltered"
 kind = "FUNCTION"
@@ -771237,9 +771237,9 @@ name = "qsort"
 kind = "LIBRARY"
 ["GOLD.0x004d2010"]
 size = 342
-updated_by = "verify"
-updated_at = "2026-12-02T22:10:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ScorePositionBalance.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:21:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c"
 name = "gm_ScorePositionBalance"
 symbol = "_gm_ScorePositionBalance"
 kind = "FUNCTION"
@@ -774383,9 +774383,9 @@ name = "ld12cvt"
 kind = "LIBRARY"
 ["GOLD.0x00426db0"]
 size = 364
-updated_by = "test"
-updated_at = "2026-12-03T17:24:47+00:00"
-file = "src/Develop/Units/m_alloc/snd_ReleaseAllSampleBanks.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:18:30+00:00"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 name = "snd_ReleaseAllSampleBanks"
 symbol = "_snd_ReleaseAllSampleBanks"
 kind = "FUNCTION"
@@ -970246,7 +970246,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:41+00:00"
 ["GOLDDE.0x004b4140"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendCutCommand55.c"
+file = "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
 name = "cm_SendCutCommand55"
 kind = "FUNCTION"
 symbol = "_cm_SendCutCommand55"
@@ -970254,7 +970254,7 @@ size = 186
 status = "NEAR_MATCHING"
 similarity = 96.15384615384616
 updated_by = "rehome"
-updated_at = "2026-12-01T03:30:59+00:00"
+updated_at = "2026-12-09T11:14:35+00:00"
 
 ["GOLDDE.0x004b4140".verification]
 source_hash = "e020ad9ca92d41a9b33c63400a663235d60163fd92d8c80262bb3cbe0e884275"
@@ -982390,15 +982390,15 @@ new_status = "RELOC"
 changed_at = "2026-12-03T11:28:21.384318+00:00"
 updated_by = "test"
 ["GOLDDE.0x00422060"]
-file = "src/Develop/DieGildeAddOn/game/evt_ParseFunctionArgs.c"
+file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 name = "evt_ParseFunctionArgs"
 kind = "FUNCTION"
 symbol = "_evt_ParseFunctionArgs"
 size = 306
 status = "NEAR_MATCHING"
 similarity = 96.93877551020408
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:15:35+00:00"
 
 ["GOLDDE.0x00422060".verification]
 source_hash = "dcdb7f9012d73ca571acdfdf199a9e1aa1a515ee55aba1da46d0cb342d8b9f1c"
@@ -986694,15 +986694,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:40+00:00"
 ["GOLDDE.0x0058c1a0"]
-file = "src/Develop/DieGildeAddOn/game/gm_CanEnterGebaeude.c"
+file = "src/Develop/DieGildeAddOn/game/gm_IsGebaeudeOpen.c"
 name = "gm_CanEnterGebaeude"
 kind = "FUNCTION"
 symbol = "_gm_CanEnterGebaeude"
 size = 517
 status = "SIZE_MISMATCH"
 similarity = 97.98270893371757
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:13:36+00:00"
 
 ["GOLDDE.0x0058c1a0".verification]
 source_hash = "49c1df6f571523f73edb1ad0067733a6f3a2a5f983138ad2d3f0eabe3cac88fb"
@@ -991713,15 +991713,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:40+00:00"
 ["GOLDDE.0x004e2f00"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetStraftatEvidenceOffer.c"
+file = "src/Develop/DieGildeAddOn/game/gm_law_entries.c"
 name = "gm_GetStraftatEvidenceOffer"
 kind = "FUNCTION"
 symbol = "_gm_GetStraftatEvidenceOffer"
 size = 229
 status = "SIZE_MISMATCH"
 similarity = 92.61744966442953
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:17:19+00:00"
 
 ["GOLDDE.0x004e2f00".verification]
 source_hash = "f45ad3df9616a304d2bab6e7fbb347e3c7420cddccc71ec171b5f148ad0c26cf"
@@ -999701,15 +999701,15 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-08T17:54:40+00:00"
 ["GOLDDE.0x004c0360"]
-file = "src/Develop/DieGildeAddOn/game/gm_ScorePositionBalance.c"
+file = "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c"
 name = "gm_ScorePositionBalance"
 kind = "FUNCTION"
 symbol = "_gm_ScorePositionBalance"
 size = 342
 status = "SIZE_MISMATCH"
 similarity = 96.7741935483871
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:21:06+00:00"
 
 ["GOLDDE.0x004c0360".verification]
 source_hash = "8711516f96f2aef9ca98fe91b959e442d43127ede29f0749dd4787adbdb79b93"
@@ -1031813,15 +1031813,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:36+00:00"
 ["GOLDDE.0x0041f640"]
-file = "src/Develop/Units/Msx/sb_FindOldestUnusedSample.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 name = "sb_FindOldestUnusedSample"
 kind = "FUNCTION"
 symbol = "_sb_FindOldestUnusedSample"
 size = 249
 status = "NEAR_MATCHING"
 similarity = 99.00990099009901
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:16:49+00:00"
 
 ["GOLDDE.0x0041f640".verification]
 source_hash = "66d3ad6c3819381714a2f8e4b680718506f41f9141f02ebdf8e0525f655160ed"
@@ -1080536,15 +1080536,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:36+00:00"
 ["GOLDDE.0x004200a0"]
-file = "src/Develop/Units/m_alloc/snd_ReleaseAllSampleBanks.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 name = "snd_ReleaseAllSampleBanks"
 kind = "FUNCTION"
 symbol = "_snd_ReleaseAllSampleBanks"
 size = 364
 status = "NEAR_MATCHING"
 similarity = 96.19047619047619
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:18:31+00:00"
 
 ["GOLDDE.0x004200a0".verification]
 source_hash = "deb23c7cced66f39e46a03c8bab1534fd83449cc45a193012e8a597269852b34"
