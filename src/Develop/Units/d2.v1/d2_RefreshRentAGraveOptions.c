@@ -40,7 +40,9 @@ typedef struct D2_CONTROL_TL {
 	char pad00[0x28];
 	int value_038;
 	int value_03c;
-	char pad30[0x4c - 0x30];
+	char pad30[0xc];
+	int disabled;
+	char pad40[0xc];
 	int value_05c;
 	char pad50[0x1c0 - 0x50];
 	int flags_1d0;
@@ -77,4 +79,105 @@ void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 		*sel = 0;
 	}
 	((D2_CONTROL_TL*) d2_Controls)[ids[*sel]].value_038 = 1;
+}
+
+/* ADDRESS: GOLDDE 0x00572440 */
+int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex)
+{
+	int r;
+	int sel;
+	int i;
+
+	r = 0;
+	sel = -1;
+	for (i = 0; i < unlockedCount + 1; i++) {
+		d2_SetElementEnabled(controlIds[i], 0);
+		((D2_CONTROL_TL*) d2_Controls)[controlIds[i]].value_038 = 0;
+	}
+	for (i = unlockedCount + 1; i < 4; i++) {
+		if (gv_CheckSlotActive(*(void**) (building + 0x65), i)) {
+			r = 1;
+			d2_SetElementEnabled(controlIds[i], 1);
+			if (sel == -1) {
+				sel = i;
+			}
+		} else {
+			d2_SetElementEnabled(controlIds[i], 0);
+			((D2_CONTROL_TL*) d2_Controls)[controlIds[i]].value_038 = 0;
+		}
+	}
+	if (((D2_CONTROL_TL*) d2_Controls)[controlIds[*selectedIndex]].disabled != 0 && sel != -1) {
+		*selectedIndex = sel;
+		((D2_CONTROL_TL*) d2_Controls)[controlIds[sel]].value_038 = 1;
+	}
+	return r;
+}
+
+#include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char str_Locations_Friedhof_RentAGrave[];
+extern char str_pct_ia_brackets_s[];
+
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_InitWindowBounds(int);
+int d2_RunFriedhofDialog(char* a1, int a2, int a3, int a4);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetFormVisibility(int k, int flag);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+
+/* ADDRESS: GOLDDE 0x005727a0 */
+int d2_RunRentGraveDialog(char* p, int a1, int a2)
+{
+	int sel;
+	int res;
+	int ids[4];
+	int d;
+	int back;
+	int i;
+
+	sel = 0;
+	res = 0;
+	d = d2_LoadForm(0, 0, str_Locations_Friedhof_RentAGrave);
+	d2_SetOverlayAnimation(0, 0);
+	d2_CenterDialogWindows(d);
+	d2_SetForm(d, 0);
+	d2_InitWindowBounds(d2_CurrentWindowId);
+	d2_SetForm(d, 1);
+	io_AppendText((char*) (0x4113), 0x4112);
+	d2_RefreshRentAGraveOptions(p, d, 2, ids, &sel);
+	d2_SetForm(d, 3);
+	back = d2_GetWindowListItem(d, 3, io_AppendText(str_pct_ia_brackets_s, 0x4119));
+	d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, a1, a2, ids, &sel));
+	d2_DialogButtonAction = -1;
+	do {
+		if (io_RightButtonReleased != 0) {
+			d2_DialogCloseRequested = 1;
+		}
+		else if (d2_DialogButtonAction != -1) {
+			if (d2_CurrentElementId == back) {
+				d2_SetFormVisibility(d, 0);
+				if (d2_RunFriedhofDialog(p, a1, a2, sel) == 1) {
+					res = 1;
+					d2_DialogCloseRequested = 1;
+				}
+				d2_SetFormVisibility(d, 1);
+			}
+			else {
+				for (i = 0; i < 4; i++) {
+					if (d2_CurrentElementId == ids[i] && i != sel) {
+						goto found;
+					}
+				}
+				continue;
+found:
+				sel = i;
+				d2_RefreshRentAGraveOptions(p, d, 2, ids, &sel);
+				d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, a1, a2, ids, &sel));
+			}
+		}
+	} while (main_RunFrameLoop(d2_RunRentGraveDialog, 0x677c7) != 0);
+	d2_DestroyForm(d);
+	return res;
 }

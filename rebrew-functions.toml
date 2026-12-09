@@ -129059,8 +129059,8 @@ measured_at = "2026-12-08T17:53:26+00:00"
 size = 427
 status = "SIZE_MISMATCH"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunRentGraveDialog.c"
+updated_at = "2026-12-09T11:50:54+00:00"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 symbol = "_d2_RunRentGraveDialog"
 kind = "FUNCTION"
 name = "d2_RunRentGraveDialog"
@@ -279746,8 +279746,8 @@ measured_at = "2026-12-08T17:52:22+00:00"
 size = 263
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:39:37+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRentGraveOptions.c"
+updated_at = "2026-12-09T11:50:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 symbol = "_d2_UpdateRentGraveOptions"
 kind = "FUNCTION"
 name = "d2_UpdateRentGraveOptions"
@@ -279812,8 +279812,8 @@ measured_at = "2026-12-08T17:52:22+00:00"
 size = 427
 status = "SIZE_MISMATCH"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunRentGraveDialog.c"
+updated_at = "2026-12-09T11:50:54+00:00"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 symbol = "_d2_RunRentGraveDialog"
 kind = "FUNCTION"
 name = "d2_RunRentGraveDialog"
@@ -670266,12 +670266,12 @@ changed_at = "2026-10-26T20:02:20.282397+00:00"
 updated_by = "test"
 ["GOLDTL.0x005d2ec0"]
 size = 603
-file = "src/Develop/Units/d2.v1/d2_RunWerbungSelectDialog.c"
+file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 symbol = "_d2_RunWerbungSelectDialog"
 name = "d2_RunWerbungSelectDialog"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_at = "2026-12-09T11:49:23+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 89.52879581151832
@@ -763333,9 +763333,9 @@ symbol = "_d2_CenterWindow"
 kind = "FUNCTION"
 ["GOLD.0x005841b0"]
 size = 277
-updated_by = "test"
-updated_at = "2026-12-03T08:35:56+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateRentGraveOptions.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:50:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 name = "d2_UpdateRentGraveOptions"
 symbol = "_d2_UpdateRentGraveOptions"
 kind = "FUNCTION"
@@ -979392,7 +979392,7 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-12-08T14:58:49.234252+00:00"
 updated_by = "test"
 ["GOLDDE.0x00572440"]
-file = "src/Develop/Units/d2.v1/d2_UpdateRentGraveOptions.c"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 name = "d2_UpdateRentGraveOptions"
 kind = "FUNCTION"
 symbol = "_d2_UpdateRentGraveOptions"
@@ -979400,7 +979400,7 @@ size = 263
 status = "RELOC"
 similarity = 100.0
 updated_by = "rehome"
-updated_at = "2026-12-01T03:39:37+00:00"
+updated_at = "2026-12-09T11:50:11+00:00"
 
 ["GOLDDE.0x00572440".verification]
 source_hash = "6d5d31dcfbd407e73c0a9187b6e40edb3a52ab3d1702f31f74360737449e0e17"
@@ -1047754,15 +1047754,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:42+00:00"
 ["GOLDDE.0x005727a0"]
-file = "src/Develop/Units/d2.v1/d2_RunRentGraveDialog.c"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 name = "d2_RunRentGraveDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunRentGraveDialog"
 size = 427
 status = "SIZE_MISMATCH"
 similarity = 84.13793103448276
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:50:54+00:00"
 
 ["GOLDDE.0x005727a0".verification]
 source_hash = "340f03ae5240f09da765f2bbe08591b3752f5d201c2427f473c3530046abcec2"
@@ -1048628,15 +1048628,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:43+00:00"
 ["GOLDDE.0x005b4720"]
-file = "src/Develop/Units/d2.v1/d2_RunWerbungSelectDialog.c"
+file = "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c"
 name = "d2_RunWerbungSelectDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunWerbungSelectDialog"
 size = 603
 status = "SIZE_MISMATCH"
 similarity = 89.52879581151832
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:49:23+00:00"
 
 ["GOLDDE.0x005b4720".verification]
 source_hash = "9db82c1b1c7dd88223756f104b0d359c6809f76e63d0f6aadec9d88c9d0c5853"
