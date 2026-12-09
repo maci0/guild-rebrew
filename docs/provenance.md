@@ -39426,3 +39426,12 @@ extra imports relative to its reference. The Gold map lists stock
 The metadata checkpoint passed against `2eff998a4` with the reviewed
 exceptions. All 255 tests passed. Refreshed the published coverage
 figures from the merged builds with the pre-push environment.
+
+## 2026-12-09 Rebrew 6.134.0
+
+Pinned the requested v6.134.0 release tarball and regenerated the uv lock.
+Verified the installed version and scaffold. Both English clients linked
+with the same imports as the previous builds. Both server DLLs matched
+their references byte-for-byte. All five targets passed lint, all 255
+tests passed, and the checkpoint against `790a6f6b8` had zero unexcepted
+findings and four unmeasured rows. Decision: user.
