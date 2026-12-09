@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
+/* ADDRESS: GOLD 0x00406e40 */
 /* ADDRESS: GOLDTL 0x004079d0 */
 /* ADDRESS: GOLDDE 0x00406b70 */
 void ch_ExecFinishAnimation(struct CH_ACTION* task)

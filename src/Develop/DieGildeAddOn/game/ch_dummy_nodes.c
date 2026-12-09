@@ -40,6 +40,7 @@ int ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
 /* Fills p through the ch_CollectMatchingDummyNodes scene callback and returns a random
  * entry, or 0 when p.count is 0. The inventory entry also holds a second
  * function at 0x407390 (632 bytes). */
+/* ADDRESS: GOLD 0x00406790 */
 /* ADDRESS: GOLDTL 0x00407330 */
 /* ADDRESS: GOLDDE 0x004064d0 */
 char* ch_SelectRandomDummy(void)

@@ -108,6 +108,7 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	d2_DestroyForm(h);
 }
 
+/* ADDRESS: GOLD 0x004dfff0 */
 /* ADDRESS: GOLDTL 0x004e1900 */
 /* ADDRESS: GOLDDE 0x004ce320 */
 void d2_RunDuellPromptDialog(void)

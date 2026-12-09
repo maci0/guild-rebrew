@@ -25,6 +25,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 void he_RegisterApEvent(int, char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+/* ADDRESS: GOLD 0x005499c0 */
 /* ADDRESS: GOLDDE 0x00537dd0 */
 void he_RunApTraitAction(char* t)
 {

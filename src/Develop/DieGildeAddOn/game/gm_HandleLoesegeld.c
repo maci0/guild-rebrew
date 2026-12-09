@@ -34,6 +34,7 @@ int gm_RandomMod(int);
 #define LOESEGELD_PAY_ACTION 2
 #endif
 
+/* ADDRESS: GOLD 0x00561760 */
 /* ADDRESS: GOLDTL 0x00569a90 */
 /* ADDRESS: GOLDDE 0x0054fad0 */
 void gm_HandleLoesegeld(char* action)

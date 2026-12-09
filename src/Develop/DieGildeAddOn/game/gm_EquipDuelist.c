@@ -9,6 +9,7 @@ void cm_RequestChangeAttribute(void);
 
 /* v is a separate local: c2 homes it in the dead slot of mode, and mode
  * stays a register load (an &mode argument would force byte reloads). */
+/* ADDRESS: GOLD 0x004d0cf0 */
 /* ADDRESS: GOLDDE 0x004bf030 */
 void gm_EquipDuelist(char* obj, unsigned char mode)
 {

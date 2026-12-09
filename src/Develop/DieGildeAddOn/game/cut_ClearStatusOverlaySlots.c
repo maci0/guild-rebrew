@@ -20,6 +20,7 @@ extern struct CUT_STATUS_SLOT g_9b4bc0[32];
 #define OVERLAY_TINT_MASK 0x80
 #endif
 
+/* ADDRESS: GOLD 0x004d08c0 */
 /* ADDRESS: GOLDTL 0x004d1910 */
 /* ADDRESS: GOLDDE 0x004bec00 */
 void cut_ClearStatusOverlaySlots(void)

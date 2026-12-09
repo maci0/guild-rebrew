@@ -21,6 +21,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
  * three players whose byte 0x168 matches. Returns the count filled; with
  * max == 0, the count available. The inventory entry also holds a second
  * function at 0x5cc100 (314 bytes). */
+/* ADDRESS: GOLD 0x005bfd90 */
 /* ADDRESS: GOLDTL 0x005cbfb0 */
 /* ADDRESS: GOLDDE 0x005ada40 */
 unsigned int d2_CollectOfficePeers(char* e, unsigned int max, Sel* out, void* q)

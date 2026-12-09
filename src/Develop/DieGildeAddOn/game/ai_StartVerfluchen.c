@@ -19,6 +19,7 @@ int ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, floa
 int gm_SumQueryEntryValues(int a, char b);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+/* ADDRESS: GOLD 0x004ab7f0 */
 /* ADDRESS: GOLDTL 0x004ab910 */
 /* ADDRESS: GOLDDE 0x00499c50 */
 int ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out)

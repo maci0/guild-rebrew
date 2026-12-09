@@ -17,6 +17,7 @@ int cut_AssignGuardOrder(char*, char*);
 char* d3_FindNearestEscapeNode(char*);
 int gm_IssueEscapeOrder(char*, char*, char*);
 
+/* ADDRESS: GOLD 0x004d3120 */
 /* ADDRESS: GOLDTL 0x004d4250 */
 /* ADDRESS: GOLDDE 0x004c1470 */
 void cut_AssignCombatUnitOrder(char* rec, char* e)

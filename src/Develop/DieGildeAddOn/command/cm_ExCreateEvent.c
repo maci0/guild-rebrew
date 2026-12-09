@@ -14,6 +14,7 @@ int d2_IsPrivilegeMessageEnabled(int);
 char *he_CreateEventFromRequest(Msg *);
 char *m_alloc(int, char *);
 
+/* ADDRESS: GOLD 0x004c85c0 */
 /* ADDRESS: GOLDDE 0x004b6940 */
 int cm_ExCreateEvent(char *packet, char *reply)
 {

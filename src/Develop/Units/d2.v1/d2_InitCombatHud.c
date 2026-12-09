@@ -51,6 +51,7 @@ void d2_InitCombatUnitCards(void);
 #define HUD_DIALOG_SLOT_OFF 0xa00
 #endif
 
+/* ADDRESS: GOLD 0x004d6a50 */
 /* ADDRESS: GOLDTL 0x004d7e50 */
 /* ADDRESS: GOLDDE 0x004c4da0 */
 void d2_InitCombatHud(void)

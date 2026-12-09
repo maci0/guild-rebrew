@@ -36,6 +36,7 @@ void gm_AddTime(pos14_7f4c00* t, int a, int b, int c);
 int cm_RequestSysMessage(int kind, Req* r);
 void he_FreeAction(char* o);
 
+/* ADDRESS: GOLD 0x0055bd20 */
 /* ADDRESS: GOLDDE 0x0054a110 */
 void he_RunSellGebaeudeObjekt(char* o)
 {

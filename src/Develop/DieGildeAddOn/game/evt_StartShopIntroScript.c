@@ -19,6 +19,7 @@ int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 void evt_CallScriptFunction(int, int, int, int);
 typedef struct Player Player;
+/* ADDRESS: GOLD 0x00512520 */
 /* ADDRESS: GOLDTL 0x00515c60 */
 /* ADDRESS: GOLDDE 0x005006d0 */
 void evt_StartShopIntroScript(Player* building, OBJECT_INSTANCE* visitor)

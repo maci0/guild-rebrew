@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
+/* ADDRESS: GOLD 0x004912d0 */
 /* ADDRESS: GOLDDE 0x0047f750 */
 int ai_EvaluateLaw0x03(char* entity, int unused, int* out)
 {

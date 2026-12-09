@@ -25,6 +25,7 @@ char* ch_CreateAction(char*, int, int);
 #define CHR_DUMMY_SCENE_STRIDE 988
 #endif
 
+/* ADDRESS: GOLD 0x004c9830 */
 /* ADDRESS: GOLDTL 0x004ca3d0 */
 /* ADDRESS: GOLDDE 0x004b7bb0 */
 int cm_ExChrWalkToDummy(char* a1, char* a2)

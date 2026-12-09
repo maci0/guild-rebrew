@@ -6,6 +6,7 @@ extern pos14_7f4c00 gm_GameTime;
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 unsigned short gm_RandomMod(int);
 
+/* ADDRESS: GOLD 0x0055e9d0 */
 void he_StartCaptiveReleaseOffer(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;

@@ -7,6 +7,7 @@ void d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleI
 			  void (* callback)(char*, PickResult*));
 int d2_ShowFriedhofGehilfenDialog();
 
+/* ADDRESS: GOLD 0x00587600 */
 /* ADDRESS: GOLDDE 0x00575860 */
 void d2_OpenFriedhofGehilfenDialog(char* e)
 {
