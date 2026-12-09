@@ -31,14 +31,13 @@ void d2_DestroyForm(int);
 int main_RunFrameLoop(void*, int);
 void cm_StepCommandQueue(void);
 
+#define ABLASS_FORM "Locations\\Kirche\\Ablass2"
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
-#define ABLASS_FORM ((char*)0x62bed4)
 #define ABLASS_ENTITY(n) (&((ENTITY_SLOT*)gm_EntitySlotTable)[n])
 #define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
 #define ABLASS_BOUNDS d2_UpdateWindowSpriteBounds
 #else
-#define ABLASS_FORM ((char*)0x6ab014)
 #define ABLASS_ENTITY(n) (&((ENTITY_RECORD*)gm_EntitySlotTable)[n])
 #define ABLASS_ID(n) (*(int*)((char*)ABLASS_ENTITY(n) + 4))
 #define ABLASS_BOUNDS d2_InitWindowBounds
