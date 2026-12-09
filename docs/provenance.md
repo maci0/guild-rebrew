@@ -39435,3 +39435,12 @@ with the same imports as the previous builds. Both server DLLs matched
 their references byte-for-byte. All five targets passed lint, all 255
 tests passed, and the checkpoint against `790a6f6b8` had zero unexcepted
 findings and four unmeasured rows. Decision: user.
+
+## 2026-12-09 Release 1.45.0
+
+Bumped the project version and lockfile after confirming all local and
+remote branch history was already on main. Both English clients linked
+and the English server matched its reference byte-for-byte. All 255
+tests and five lint targets passed. The metadata checkpoint against
+`78c91c7ce` had zero unexcepted findings and four unmeasured rows.
+Decision: user.
