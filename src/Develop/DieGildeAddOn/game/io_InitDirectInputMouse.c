@@ -16,6 +16,7 @@ extern HINSTANCE io_DirectInputInstance;
 extern int io_MouseAcquireFlags;
 
 
+extern int io_ActiveInputState[];
 extern short io_MouseY;
 extern short io_MouseWheelDelta;
 extern char IID_IDirectInput8A[];
@@ -37,29 +38,49 @@ HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void*
 
 
 #if defined(REBREW_GOLD)
-#define io_DirectInputInstance (*(HINSTANCE*) 0x1467364)
-#define io_MouseAcquireFlags (*(int*) 0x6310b8)
-#define io_MouseWheelDelta (*(short*) 0x14673e4)
+extern HINSTANCE g_1467364;
+extern int g_6310b8;
+extern short g_14673e4;
+extern char g_5eee60[];
+extern char g_5eee50[];
+extern char g_5eee38[];
+extern char g_5eee20[];
+extern char g_5f33f8[];
+extern char g_5f33d8[];
+extern char g_5f33b8[];
+extern char g_5f3398[];
+extern char g_5f3380[];
+extern char g_5f335c[];
+extern char g_5f3330[];
+extern char g_5f32fc[];
+extern char g_5f32d0[];
+extern char g_5f32b0[];
+extern char g_5f3294[];
+extern char g_5f3274[];
+extern char g_5f3254[];
+#define io_DirectInputInstance g_1467364
+#define io_MouseAcquireFlags g_6310b8
+#define io_MouseWheelDelta g_14673e4
 #include "Develop/Units/d2.v1/client_cursor.h"
 #define io_ActiveInputState (&io_ActiveInputCursorX)
 #define io_MouseY CursorY2
-#define DI_PTR_SYSMOUSE ((char*) 0x5eee60)
-#define DI_PTR_SYSKEYBOARD ((char*) 0x5eee50)
-#define DI_PTR_DFDIMOUSE ((char*) 0x5eee38)
-#define DI_PTR_DFDIKEYBOARD ((char*) 0x5eee20)
-#define str_DirectInputCreate_BetadiVersion ((char*) 0x5f33f8)
-#define str_DirectInputCreate_Invalidparam ((char*) 0x5f33d8)
-#define str_DirectInputCreate_OldVersion ((char*) 0x5f33b8)
-#define str_DirectInputCreate_OutOfMemory ((char*) 0x5f3398)
-#define str_CreateDevice_SysMouse ((char*) 0x5f3380)
-#define str_SetDataFormat_SysMouse_dfDIMouse ((char*) 0x5f335c)
-#define str_SetCooperativeLevel_SysMouse_InvalidParam ((char*) 0x5f3330)
-#define str_SetCooperativeLevel_SysMouse_DIERR_NOTINITIALIZE ((char*) 0x5f32fc)
-#define str_SetCooperativeLevel_SysMouse_Unknown_error ((char*) 0x5f32d0)
-#define str_SetEventNotification_SysMouse ((char*) 0x5f32b0)
-#define str_Set_buffer_size_SysMouse ((char*) 0x5f3294)
-#define str_CreateDevice_GUID_SysKeyboard ((char*) 0x5f3274)
-#define str_SetDataFormat_c_dfDIKeyboard ((char*) 0x5f3254)
+#define DI_PTR_SYSMOUSE g_5eee60
+#define DI_PTR_SYSKEYBOARD g_5eee50
+#define DI_PTR_DFDIMOUSE g_5eee38
+#define DI_PTR_DFDIKEYBOARD g_5eee20
+#define str_DirectInputCreate_BetadiVersion g_5f33f8
+#define str_DirectInputCreate_Invalidparam g_5f33d8
+#define str_DirectInputCreate_OldVersion g_5f33b8
+#define str_DirectInputCreate_OutOfMemory g_5f3398
+#define str_CreateDevice_SysMouse g_5f3380
+#define str_SetDataFormat_SysMouse_dfDIMouse g_5f335c
+#define str_SetCooperativeLevel_SysMouse_InvalidParam g_5f3330
+#define str_SetCooperativeLevel_SysMouse_DIERR_NOTINITIALIZE g_5f32fc
+#define str_SetCooperativeLevel_SysMouse_Unknown_error g_5f32d0
+#define str_SetEventNotification_SysMouse g_5f32b0
+#define str_Set_buffer_size_SysMouse g_5f3294
+#define str_CreateDevice_GUID_SysKeyboard g_5f3274
+#define str_SetDataFormat_c_dfDIKeyboard g_5f3254
 #else
 #define DI_PTR_SYSMOUSE (&GUID_SysMouse)
 #define DI_PTR_SYSKEYBOARD (&GUID_SysKeyboard)

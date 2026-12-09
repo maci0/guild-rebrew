@@ -6,13 +6,11 @@ extern int d2_HoverAnchorY;
 /* ADDRESS: GOLD 0x00477520 */
 void d2_ResetSelectedControl(void)
 {
-    int idx;
-    char *base;
+    int i;
 
     if (tp_d2_SelectedControl != 0) {
-        idx = *(int *)((char *) tp_d2_SelectedControl + 0x134);
-        base = (char*) d2_Controls;
-        *(int *)(base + idx * 187 * 4 + 0x2c) = 0;
+        i = *(int *)((char *)tp_d2_SelectedControl + 0x134);
+        *(int *)((char*) d2_Controls + i * 187 * 4 + 0x2c) = 0;
         tp_d2_SelectedControl = 0;
         if (d2_HoverAnchorY != -1) {
             d2_HoverAnchorY = -1;

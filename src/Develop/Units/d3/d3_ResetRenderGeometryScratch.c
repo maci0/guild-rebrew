@@ -1,22 +1,41 @@
-/* Inferred from the scratch-buffer pointers, counters and UV triplets. */
-#include "Develop/DieGildeAddOn/game/game_data.h"
+/* Reset of the render-geometry scratch block. Pointer and counter
+   fields are integers (the compiler zeroes them through a shared
+   eax), while the unit-scale fields are real floats assigned 1.0f so
+   VC6 emits the immediate dword stores instead of caching the bit
+   pattern in a register. */
+extern int g_fb98f4;
+extern int g_fb9594;
+extern int g_fb98f8;
+extern int g_fb9598;
+extern int g_fb95a0;
+extern int g_fb95a4;
+extern float g_fb95a8;
+extern float g_fb95ac;
+extern int g_fb95b0;
+extern float g_fb95b4;
+extern int g_fb95c0;
+extern int g_fb95c4;
+extern float g_fb95c8;
+extern int g_fb95cc;
+extern float g_fb95d0;
+extern float g_fb95d4;
 /* ADDRESS: GOLD 0x00455620 */
 void d3_ResetRenderGeometryScratch(void)
 {
-    *(void**) &d3_SceneRenderListHead = (void*)0xfb9280;
-    *(int*)0xfb9594 = 0;
-    *(int*)0xfb98f8 = 0;
-    *(void**)0xfb9598 = (void*)0xfb95e0;
-    *(float*)0xfb95a0 = 0.0f;
-    *(float*)0xfb95a4 = 0.0f;
-    *(float*)0xfb95a8 = 1.0f;
-    *(float*)0xfb95ac = 1.0f;
-    *(float*)0xfb95b0 = 0.0f;
-    *(float*)0xfb95b4 = 1.0f;
-    *(float*)0xfb95c0 = 0.0f;
-    *(float*)0xfb95c4 = 0.0f;
-    *(float*)0xfb95c8 = 1.0f;
-    *(float*)0xfb95cc = 0.0f;
-    *(float*)0xfb95d0 = 1.0f;
-    *(float*)0xfb95d4 = 1.0f;
+    g_fb98f4 = 0xfb9280;
+    g_fb9594 = 0;
+    g_fb98f8 = 0;
+    g_fb9598 = 0xfb95e0;
+    g_fb95a0 = 0;
+    g_fb95a4 = 0;
+    g_fb95a8 = 1.0f;
+    g_fb95ac = 1.0f;
+    g_fb95b0 = 0;
+    g_fb95b4 = 1.0f;
+    g_fb95c0 = 0;
+    g_fb95c4 = 0;
+    g_fb95c8 = 1.0f;
+    g_fb95cc = 0;
+    g_fb95d0 = 1.0f;
+    g_fb95d4 = 1.0f;
 }

@@ -3,16 +3,23 @@ void* m_alloc(int, int);
 void m_FreeTracked(void*);
 int d3d_LogResultError(char*, int, char*);
 
+extern unsigned int g_fb9080;
+extern int g_fb91b4;
+extern int g_fb907c;
+extern void* g_633f08;
 /* ADDRESS: GOLD 0x0045f600 */
 void d3_InitSurfaceCache(unsigned int capacity)
 {
-	*(unsigned int*) 0xfb9080 = capacity;
-	*(int*) 0xfb91b4 = 0;
-	*(int*) 0xfb907c = 0;
-	if (capacity > 0) {
-		*(void**) 0x633f08 = m_alloc(capacity * 20, 0x5fd0b4);
+	unsigned int zero;
+
+	zero = 0;
+	g_fb9080 = capacity;
+	g_fb91b4 = zero;
+	g_fb907c = zero;
+	if (capacity > zero) {
+		g_633f08 = m_alloc(capacity * 20, 0x5fd0b4);
 	} else {
-		*(void**) 0x633f08 = 0;
+		g_633f08 = (void*)zero;
 	}
 }
 

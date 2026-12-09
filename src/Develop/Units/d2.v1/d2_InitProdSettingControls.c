@@ -36,6 +36,7 @@ int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6,
 
 /* ADDRESS: GOLDTL 0x005ce800 */
 /* ADDRESS: GOLDDE 0x005b0220 */
+/* ADDRESS: GOLD 0x005c25e0 */
 void d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
                           unsigned char* type, int text,
                           Ce800Config cfg, int* handle, int source)
@@ -43,6 +44,7 @@ void d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
     unsigned char* entry;
     int bit;
     int element;
+    int item;
     float f;
 
     d2_SetForm(id, 1);
@@ -52,8 +54,8 @@ void d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
     io_AppendText("$C$A");
 
     bit = cfg.flags & 1;
-    element = d2_GetWindowListItem(id, 2,
-                           io_AppendText((char*) (0x194f), PROD_TEXT_OPTION, text, bit + 0x1951));
+    item = io_AppendText((char*) (0x194f), PROD_TEXT_OPTION, text, bit + 0x1951);
+    element = d2_GetWindowListItem(id, 2, item);
     slots[0] = element;
     d2_SetElementValue(element, bit);
     slots[1] = -1;
@@ -62,24 +64,21 @@ void d2_InitProdSettingControls(int id, int* out, int* value, int* slots,
 
     entry = (unsigned char*) (g_entity_type_table + *type + *type * 0x24c);
     if (*entry != 5) {
-        bit = (cfg.flags >> 1) & 1;
-        element = d2_GetWindowListItem(id, 2,
-                               io_AppendText((char*) (0x1954), PROD_TEXT_OPTION, text,
-                                            bit + 0x1955));
+        bit = (cfg.flags & 2) >> 1;
+        item = io_AppendText((char*) (0x1954), PROD_TEXT_OPTION, text, bit + 0x1955);
+        element = d2_GetWindowListItem(id, 2, item);
         slots[1] = element;
         d2_SetElementValue(element, bit);
 
-        bit = (cfg.flags >> 2) & 1;
-        element = d2_GetWindowListItem(id, 2,
-                               io_AppendText((char*) (0x1957), PROD_TEXT_OPTION, text,
-                                            bit + 0x1958));
+        bit = (cfg.flags & 4) >> 2;
+        item = io_AppendText((char*) (0x1957), PROD_TEXT_OPTION, text, bit + 0x1958);
+        element = d2_GetWindowListItem(id, 2, item);
         slots[2] = element;
         d2_SetElementValue(element, bit);
 
-        bit = (cfg.flags >> 3) & 1;
-        element = d2_GetWindowListItem(id, 2,
-                               io_AppendText((char*) (0x195a), PROD_TEXT_OPTION, text,
-                                            bit + 0x195b));
+        bit = (cfg.flags & 8) >> 3;
+        item = io_AppendText((char*) (0x195a), PROD_TEXT_OPTION, text, bit + 0x195b);
+        element = d2_GetWindowListItem(id, 2, item);
         slots[3] = element;
         d2_SetElementValue(element, bit);
     }

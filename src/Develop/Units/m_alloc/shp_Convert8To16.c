@@ -12,6 +12,7 @@ void shp_WriteFrameOffsets(int*, int*);
 extern char shp_ActivePalette[];
 
 /* ADDRESS: GOLDTL 0x00479110 */
+/* ADDRESS: GOLD 0x0047beb0 */
 int shp_Convert8To16(char* raw)
 {
 	int* src;
@@ -28,26 +29,31 @@ int shp_Convert8To16(char* raw)
 	unsigned int count;
 	unsigned int j;
 	char flag;
+	unsigned int size;
+	unsigned short* color;
 
 	src = (int*) raw;
 	if (((SHP_SHAPE_HEADER*) src)->f_26.s32 == -1) {
 		ReportClientMessage(str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha);
 		return 0;
 	}
-	res = m_alloc(((SHP_SHAPE_HEADER*) src)->f_2e.u32 + *src, str_d2_shp_NewShape);
+	size = ((SHP_SHAPE_HEADER*) src)->f_2e.u32;
+	size += *src;
+	res = m_alloc(size, "d2:shp:NewShape");
 	memcpy(res, src, 0x32);
 	((SHP_SHAPE_HEADER*) res)->f_26.s32 = 0;
 	((SHP_SHAPE_HEADER*) res)->f_2e.s32 = 0;
 	*res = 0x32;
 	((SHP_SHAPE_HEADER*) res)->f_c = 1;
 	s = (unsigned char*) src + 0x36;
-	q = (unsigned int*) ((char*) src + 0x32);
 	d2 = (unsigned char*) res + 0x36;
+	q = (unsigned int*) ((char*) src + 0x32);
 	hdr = (unsigned int*) ((char*) res + 0x32);
+	color = pal;
 	for (i = 0; i < 0x100; i++) {
-		pal[i] = d2_PackColorForPixelFormat(shp_ActivePalette[i * 4], shp_ActivePalette[i * 4 + 1], shp_ActivePalette[i * 4 + 2]);
+		*color++ = d2_PackColorForPixelFormat(((unsigned char*) shp_ActivePalette)[i * 4], ((unsigned char*) shp_ActivePalette)[i * 4 + 1], ((unsigned char*) shp_ActivePalette)[i * 4 + 2]);
 	}
-	for (i = 0; i < ((SHP_SHAPE_HEADER*) src)->f_a.u16; i++) {
+	for (i = 0; i < ((SHP_SHAPE_HEADER*) raw)->f_a.u16; i++) {
 		*hdr = *q;
 		offs[i] = (char*) hdr - (char*) res;
 		*res += 4;

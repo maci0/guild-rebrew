@@ -31,6 +31,7 @@ void d3_UpdateExplosionParticles(void);
 
 /* ADDRESS: GOLDTL 0x00417d00 */
 /* ADDRESS: GOLDDE 0x00415b00 */
+/* ADDRESS: GOLD 0x00416040 */
 int* d3_CreateExplosionEmitter(char* a0, float* pos, int n, float a3, float a4, float a5, float a6, int a7)
 {
 	Bytes4 f;
@@ -58,11 +59,8 @@ int* d3_CreateExplosionEmitter(char* a0, float* pos, int n, float a3, float a4, 
 		s->y = a4;
 		s->z = a5;
 		s->q = a7;
-		i = 0;
-		if (s->count > 0) {
-			v4 = (float*) (s->particles + 0x14);
-			do {
-				*(unsigned char*) ((char*) v4 + 0x3d) |= 1;
+		for (i = 0, v4 = (float*) s->particles; i < s->count; i++, v4 += 0x15) {
+				*(unsigned char*) ((char*) v4 + 0x51) |= 1;
 				v[0] = rand() * 3.0518509447574615e-05f;
 				v[1] = rand() * 3.0518509447574615e-05f;
 				v[2] = rand() * 3.0518509447574615e-05f;
@@ -74,21 +72,18 @@ int* d3_CreateExplosionEmitter(char* a0, float* pos, int n, float a3, float a4, 
 				v[2] = v[2] - s->y * 0.05f;
 				rr = rand() * 1.9175345e-4f;
 				h = (float) sin(((float) i * inv) * 1.5707964f) * s->y;
-				*v4 = h;
+				v4[5] = h;
 				h = sqrt(s->x * s->x - h * h);
-				v4[-1] = (float) sin(rr) * h + v[0];
+				v4[4] = (float) sin(rr) * h + v[0];
 
-				*v4 = v[1] + *v4;
+				v4[5] = v[1] + v4[5];
 
-				v4[1] = (float) cos(rr) * h + v[2];
+				v4[6] = (float) cos(rr) * h + v[2];
 				if (i % n6 == 0) {
-					v4[-1] = v4[-1] * 0.4f;
-					*v4 = *v4 * 0.2f;
-					v4[1] = v4[1] * 0.4f;
+					v4[4] = v4[4] * 0.4f;
+					v4[5] = v4[5] * 0.2f;
+					v4[6] = v4[6] * 0.4f;
 				}
-				i++;
-				v4 += 0x15;
-			} while (i < s->count);
 		}
 	}
 	return (int*) s;

@@ -26,10 +26,10 @@ int d2_CheckActionBlocker(int, int);
 void cm_SendCopyEntityData(int*);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
+extern int g_14b55f8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
-#pragma optimize("y", off)
 #if defined(REBREW_GOLD)
 #define ADDR_6A9780 0x62a664
 #define ADDR_6A9768 0x62a64c
@@ -124,11 +124,11 @@ void d2_OpenFriedhofFogDialog(int building)
 	}
 	query[0] = 1;
 	query[1] = -1;
+	query[4] = 6;
 	query[2] = 0xa07c43b4;
 	query[3] = 1;
-	query[4] = 6;
 	query[0x13] = 0x727;
-	rec = d2_RunCityScrollMapDialog(1, query, *(int*) FOG_14B55F8, 0, 0);
+	rec = d2_RunCityScrollMapDialog(1, query, g_14b55f8, 0, 0);
 	if (!rec) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -142,14 +142,14 @@ void d2_OpenFriedhofFogDialog(int building)
 	io_AppendText((char*) (0x40b7), 0x40b6, ((BUILDING_RECORD*) rec)->slot_index.u16, rec);
 	firstControl = d2_AddWindowValueGauge(100, 0xa0, 200, 0, 2, 0x7b, 0x82,
 	                  *&d2_CurrentWindowId);
-	d2_CreateGuiWindow(firstControl, 0, 2, 0);
+	d2_SetElementValue(firstControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(firstControl, 0x82);
 	d2_SetValueGaugeLabel(firstControl, *(int*) FOG_14B561C);
 	d2_SetValueGaugeStepLabels(firstControl, 3, *(int*) FOG_14B5620, *(int*) FOG_14B5624,
 	             *(int*) FOG_14B5628);
 	secondControl = d2_AddWindowValueGauge(100, 0xbe, 200, 0, 2, 0x7b, 0x82,
 	                  *&d2_CurrentWindowId);
-	d2_CreateGuiWindow(secondControl, 0, 2, 0);
+	d2_SetElementValue(secondControl, 0, 2, 0);
 	d2_SetValueGaugeFlags(secondControl, 0x82);
 	d2_SetValueGaugeLabel(secondControl, *(int*) FOG_14B562C);
 	d2_SetValueGaugeStepLabels(secondControl, 3, *(int*) FOG_14B5630, *(int*) FOG_14B5634,
@@ -195,4 +195,3 @@ void d2_OpenFriedhofFogDialog(int building)
 	d2_DestroyForm(dialogId);
 	d3_EndCameraAndUiMode();
 }
-#pragma optimize("", on)

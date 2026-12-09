@@ -53,10 +53,10 @@ int cm_ReassembleQueuedCommand(CLIENT_QUEUED_PACKET* request)
                 return 0;
         }
         previous->nextseq = 0;
+        previous = part;
         memcpy(cm_IncomingPacketData + offset, part->data, 128);
         part->type = 0;
         offset += 128;
-        previous = part;
     }
     part->nextseq = 0;
     return cm_ReassembledCommandLen;

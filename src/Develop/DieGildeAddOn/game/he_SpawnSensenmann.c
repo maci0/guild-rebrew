@@ -29,6 +29,7 @@ int he_SpawnSensenmann(char* action)
     int v3;
     int v5;
     int v6;
+    int v7;
     void *out;
     int v1;
     VEC cur;
@@ -56,6 +57,7 @@ int he_SpawnSensenmann(char* action)
         v1 = *(int *)(v5 + 0x61);
         if (!v1 || !(v1 = *(int *)(v1 + 0x1cc)) || !*(int *)(v1 + 0x318))
             goto fail;
+        v7 = v5;
 
         if (((HE_ACTION_RECORD*) v3)->f_c4.s32 == 0)
         {
@@ -63,9 +65,9 @@ int he_SpawnSensenmann(char* action)
                 &cur.x);
             cur.y = cur.y + *(float *)(*(int *)(*(int *)(*(int *)(v6 + 0x61)
                 + 0x1cc) + 0x318) + 0x1d4) + 80.0f;
-            d3_TransformPoint(*(int *)(v5 + 0x61), *(int *)(v5 + 0x61) + 0x4c,
+            d3_TransformPoint(*(int *)(v7 + 0x61), *(int *)(v7 + 0x61) + 0x4c,
                 &pos.x);
-            pos.y = pos.y + *(float *)(*(int *)(*(int *)(*(int *)(v5 + 0x61)
+            pos.y = pos.y + *(float *)(*(int *)(*(int *)(*(int *)(v7 + 0x61)
                 + 0x1cc) + 0x318) + 0x1d4) + 80.0f;
             rot.x = 0;
             rot.y = 0;
@@ -77,15 +79,15 @@ int he_SpawnSensenmann(char* action)
         }
         else
         {
-            rot.x = *(float *)(v3 + 0xe0);
-            rot.y = *(float *)(v3 + 0xe4);
-            rot.z = *(float *)(v3 + 0xe8);
-            cur.x = ((HE_ACTION_RECORD*) v3)->f_d0.f32;
-            cur.y = *(float *)(v3 + 0xd4);
-            cur.z = *(float *)(v3 + 0xd8);
-            d3_TransformPoint(*(int *)(v5 + 0x61), *(int *)(v5 + 0x61) + 0x4c,
+            *(int *)&rot.x = *(int *)(v3 + 0xe0);
+            *(int *)&rot.y = *(int *)(v3 + 0xe4);
+            *(int *)&rot.z = *(int *)(v3 + 0xe8);
+            *(int *)&cur.x = ((HE_ACTION_RECORD*) v3)->f_d0.s32;
+            *(int *)&cur.y = *(int *)(v3 + 0xd4);
+            *(int *)&cur.z = *(int *)(v3 + 0xd8);
+            d3_TransformPoint(*(int *)(v7 + 0x61), *(int *)(v7 + 0x61) + 0x4c,
                 &pos.x);
-            pos.y = pos.y + *(float *)(*(int *)(*(int *)(*(int *)(v5 + 0x61)
+            pos.y = pos.y + *(float *)(*(int *)(*(int *)(*(int *)(v7 + 0x61)
                 + 0x1cc) + 0x318) + 0x1d4) + 80.0f;
             dir.x = pos.x - cur.x;
             dir.y = pos.y - cur.y;
@@ -94,14 +96,18 @@ int he_SpawnSensenmann(char* action)
         v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, str_Sensenmann);
         ((HE_ACTION_RECORD*) v3)->f_c8.s32 = v5;
         if (v5 == 0)
-            goto fail;
+        {
+            d3_SelectSceneContext(savedContext, 1);
+            return 0;
+        }
+        {
         ((HE_ACTION_RECORD*) v3)->f_c4.s32 = 1;
-        *(float *)(v3 + 0xe0) = *(float *)(v5 + 0x84);
-        *(float *)(v3 + 0xe4) = *(float *)(v5 + 0x88);
-        *(float *)(v3 + 0xe8) = *(float *)(v5 + 0x8c);
-        ((HE_ACTION_RECORD*) v3)->f_d0.f32 = *(float *)(v5 + 0x4c);
-        *(float *)(v3 + 0xd4) = *(float *)(v5 + 0x50);
-        *(float *)(v3 + 0xd8) = *(float *)(v5 + 0x54);
+        *(int *)(v3 + 0xe0) = *(int *)(v5 + 0x84);
+        *(int *)(v3 + 0xe4) = *(int *)(v5 + 0x88);
+        *(int *)(v3 + 0xe8) = *(int *)(v5 + 0x8c);
+        ((HE_ACTION_RECORD*) v3)->f_d0.s32 = *(int *)(v5 + 0x4c);
+        *(int *)(v3 + 0xd4) = *(int *)(v5 + 0x50);
+        *(int *)(v3 + 0xd8) = *(int *)(v5 + 0x54);
         *(unsigned char *)(v5 + 0x214) = *(unsigned char *)(v5 + 0x214) & 0x7f;
         *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x216) = *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x216) | 3;
         *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x217) = *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x217) & 0xfe;
@@ -109,6 +115,7 @@ int he_SpawnSensenmann(char* action)
         ((HE_ACTION_RECORD*) v3)->f_ec = gm_GameTicks;
         d3_SelectSceneContext(savedContext, 1);
         return 1;
+        }
     }
 fail:
     d3_SelectSceneContext(savedContext, 1);

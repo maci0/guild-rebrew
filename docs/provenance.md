@@ -39397,3 +39397,16 @@ Both were adopted with `rebrew library adopt <va> --symbol <name>` under each pr
 `0x5eaa27` (`__mbschr`; its callee `0x5df100` is not yet identified as `_strchr`), `0x5e0270` (`__CIasin`/`__CIacos`/
 `__CIatan`/`__CIsin` share one body) and `0x5e7f6a` (`__atodbl` or `__atoflt`), where the bytes alone do not decide.
 `rebrew lint --all-targets`: Gold errors/warnings before [0, 1], after [0, 1]. Decision: user.
+- 2026-12-09: daily integration of the local pipeline's matches onto main 43cb829b5 (rebrew pinned by uv.lock). Bound on main e81b59a4e, then rebased here after upstream checkpoints (ledgers merged row by row) and re-checked by every gate on this base. Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x00407790, 0x00410770, 0x00412640, 0x00416040, 0x0041e670, 0x004202d0, 0x0043b600, 0x0043ce60, 0x00448a50, 0x00455620, 0x0045f600, 0x00469c90, 0x00469ed0, 0x0046e700, 0x00477520, 0x0047beb0, 0x0047e350, 0x00493bd0, 0x00494e60, 0x0049dc00, 0x004a67a0, 0x004c3180, 0x004c38e0, 0x004c9520, 0x004e9a00, 0x004ecc30, 0x00521eb0, 0x00527680, 0x00537be0, 0x0056f9d0, 0x005a20c0, 0x005a2fb0, 0x005c1f40, 0x005c25e0, 0x005d8730, 0x005db260; Europa1400Gold_TL.exe: 0x004123a0, 0x004127a0, 0x00418210, 0x00453470, 0x004a6210, 0x004c4250, 0x0052db70, 0x00558370, 0x00562ba0, 0x00589d00, 0x0058dbe0, 0x005e6360.
+
+## 2026-12-09 PR integration
+
+Merged #21–#23 on one branch at the user's direction. Combined the Gold
+placeholder logs and regenerated both client stub files. Kept the named
+`RunBuergermeister`, mouse clipping and chamber menu implementations where
+the incoming bodies used raw addresses or conflicting operands. Combined
+the selected-control changes with the existing global names. Rebrew
+remeasured Gold `0x00477520`, `0x005c1f40` and GoldTL `0x004127a0` as
+NEAR_MATCHING, and Gold `0x0049dc00` as SIZE_MISMATCH. Both server raw links
+matched their references. Rebrew lint passed all five targets after a local
+scaffold refresh. Decision: user (merge), integrator (conflict resolution).

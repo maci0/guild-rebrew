@@ -14,14 +14,17 @@ void he_PostEntityMessage();
 #define ADDR_6A7EA8 0x652118
 #define ADDR_6A7E3C 0x6520ac
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x56f9d0: lea at 0x56fabc, pushes at 0x56fb52/0x56fb83/0x56fbd7 */
-#define ADDR_6A7EA8 0x628e58
-#define ADDR_6A7E3C 0x628dec
+extern char g_628e58[];
+#define ADDR_6A7EA8 g_628e58
+extern char g_628dec[];
+#define ADDR_6A7E3C g_628dec
 #else
 #define ADDR_6A7EA8 0x6a7ea8
 #define ADDR_6A7E3C 0x6a7e3c
 #endif
 /* ADDRESS: GOLDTL 0x00577e70 */
 /* ADDRESS: GOLDDE 0x0055dd40 */
+/* ADDRESS: GOLD 0x0056f9d0 */
 unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
 {
 	char message[1024];
@@ -30,9 +33,7 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 	ENTITY_SLOT* v1;
 	ENTITY_SLOT* v8;
 	unsigned short slot;
-	float p1[4];
-	float p2[4];
-	float dx;
+	struct { float p1[4], p2[4]; } positions;
 	float dy;
 	float dz;
 	float t0;
@@ -46,17 +47,17 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 			ent = gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xd8));
 			if (ent != 0 && *(int*) (ent + 0x184) != 0) {
 				v3 = (char*) *(int*) (assassin->f_184.s32 + 0x34);
-				p1[0] = *(float*) (v3 + 0x4c);
-				p1[1] = *(float*) (v3 + 0x50);
-				p1[2] = *(float*) (v3 + 0x54);
+				positions.p1[0] = (float) (double) (*(float*) (v3 + 0x4c));
+				positions.p1[1] = (float) (double) (*(float*) (v3 + 0x50));
+				positions.p1[2] = (float) (double) (*(float*) (v3 + 0x54));
 				ent = (char*) *(int*) (*(int*) (ent + 0x184) + 0x34);
-				p2[0] = *(float*) (ent + 0x4c);
-				p2[1] = *(float*) (ent + 0x50);
-				p2[2] = *(float*) (ent + 0x54);
-				dx = p1[0] - p2[0];
-				dy = p1[1] - p2[1];
-				dz = p1[2] - p2[2];
-				if ((float) sqrt(dz * dz + dy * dy + dx * dx) < 1850.0f) {
+				positions.p2[0] = (float) (double) (*(float*) (ent + 0x4c));
+				positions.p2[1] = (float) (double) (*(float*) (ent + 0x50));
+				positions.p2[2] = (float) (double) (*(float*) (ent + 0x54));
+				positions.p1[0] = positions.p1[0] - positions.p2[0];
+				dy = positions.p1[1] - positions.p2[1];
+				dz = positions.p1[2] - positions.p2[2];
+				if ((float) sqrt(dz * dz + dy * dy + positions.p1[0] * positions.p1[0]) < 1850.0f) {
 				v1 = (ENTITY_SLOT*) ((int) gm_EntitySlotTable + ((HE_ACTION_RECORD*) spyAction)->house * 0x21c);
 				v8 = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) spyAction)->f_c4.u32);
 				t0 = (float) (((HE_ACTION_RECORD*) spyAction)->f_e8 + 1) * 0.5f;

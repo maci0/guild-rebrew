@@ -26,7 +26,7 @@ extern char str_Misc_Loading_game[];
 extern int d2_LoadingScreenFormId;
 #include "Develop/client_types.h"
 extern Page_1038144 d2_FormPageWindows[];
-extern struct ctlinfo d2_WindowVerticalMetricsView[];
+extern struct ctlinfo g_1015f50[];
 
 void d2_ClearScreen(void);
 void d2_UpdateViewportCenter(int);
@@ -59,18 +59,30 @@ int d2_AddWindowSlider(int,int,int,int,int,int,int,int);
 #define d2_AddWindowValueGauge d2_AddWindowSlider
 void d2_UpdateUiAndPresent(void);
 #define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
-#define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK)0x541cb0)
-#define d2_DirtyMaxX (*(int*)0xfb9060)
-#define d2_DirtyMinX (*(int*)0xfb9068)
-#define d2_DirtyMaxY (*(int*)0xfb9064)
-#define d2_DirtyMinY (*(int*)0xfb906c)
-#define str_Misc_Loading_net ((char*)0x625288)
-#define str_Misc_Loading_game ((char*)0x625274)
-#define d2_LoadingScreenFormId (*(int*)0x75df00)
-#define LOADING_WINDOW_INDEX (*(int*)(0xfb1024 + d2_LoadingScreenFormId * 0x2ac))
+void fcn_00541cb0(void);
+#define d2_LoadingScreenTimerCallback fcn_00541cb0
+extern int g_fb9060;
+extern int g_fb9068;
+extern int g_fb9064;
+extern int g_fb906c;
+#define d2_DirtyMaxX g_fb9060
+#define d2_DirtyMinX g_fb9068
+#define d2_DirtyMaxY g_fb9064
+#define d2_DirtyMinY g_fb906c
+extern char g_625288[];
+extern char g_625274[];
+extern int g_75df00;
+extern char g_fb1024[];
+extern char g_f8f12a[];
+extern char g_f8f38c[];
+#define str_Misc_Loading_net g_625288
+#define str_Misc_Loading_game g_625274
+#define d2_LoadingScreenFormId g_75df00
+#define LOADING_WINDOW_INDEX (*(int *)(g_fb1024 + d2_LoadingScreenFormId * 0x2ac))
 #endif
 
 /* ADDRESS: GOLDDE 0x00525fd0 */
+/* ADDRESS: GOLD 0x00537be0 */
 void d2_ShowLoadingScreen(void)
 {
 	d2_SuppressOverlay = 1;
@@ -88,12 +100,12 @@ void d2_ShowLoadingScreen(void)
 		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_game);
 	}
 #if defined(REBREW_GOLD)
-	d2_MoveElement(0, (d2_ScreenHeight - *(short*)(0xf8f12a + LOADING_WINDOW_INDEX * 0x3c4) - 0x30), *(int*)(0xf8f38c + LOADING_WINDOW_INDEX * 0x3c4));
+	d2_MoveElement(0, (d2_ScreenHeight - *(short*)(g_f8f12a + LOADING_WINDOW_INDEX * 0x3c4) - 0x30), *(int*)(g_f8f38c + LOADING_WINDOW_INDEX * 0x3c4));
 	d2_CenterWindowAxes(LOADING_WINDOW_INDEX, 1);
 #else
 	d2_PositionControl(0,
-		d2_ScreenHeight - d2_WindowVerticalMetricsView[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
-		d2_WindowVerticalMetricsView[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h);
+		d2_ScreenHeight - g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
+		g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h);
 	d2_PositionWindow(((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl, 1);
 #endif
 	d2_SetForm(d2_LoadingScreenFormId, 1);

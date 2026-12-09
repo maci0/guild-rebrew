@@ -37,6 +37,7 @@ void CloseVfsStream(char* f);
 
 /* ADDRESS: GOLDTL 0x00494820 */
 /* ADDRESS: GOLDDE 0x004832e0 */
+/* ADDRESS: GOLD 0x00494e60 */
 int am_InitMethods(void)
 {
 	AM_METHOD_DATA tmp;
@@ -44,6 +45,7 @@ int am_InitMethods(void)
 	int sig;
 	unsigned int count;
 	char* f;
+	char* in;
 	int i;
 	unsigned int n;
 
@@ -71,7 +73,11 @@ int am_InitMethods(void)
 		if (f == 0) {
 			goto bad;
 		}
-		if (!(vfs_fwrite(&sig, 4, 1, f) > 0 && vfs_fwrite(&nmeth, 4, 1, f) > 0)) {
+		if (vfs_fwrite(&sig, 4, 1, f) <= 0) {
+			CloseVfsStream(f);
+			goto bad;
+		}
+		if (vfs_fwrite(&nmeth, 4, 1, f) <= 0) {
 			CloseVfsStream(f);
 			goto bad;
 		}
@@ -152,108 +158,99 @@ int am_InitMethods(void)
 		CloseVfsStream(f);
 		return 1;
 	}
-	f = vfs_Tfopen("/gamedata/ai/ai_data_2.dfn", "rb", vfs_RootDir);
-	if (f == 0) {
+	in = vfs_Tfopen("/gamedata/ai/ai_data_2.dfn", "rb", vfs_RootDir);
+	if (in == 0) {
 		goto bad;
 	}
-	if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0) {
-		CloseVfsStream(f);
+	if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0
+		|| ai_RegisterGraveyardMethods(am_MethodInitScriptBuffer) == 0
+		|| ai_RegisterDomizilMethods(am_MethodInitScriptBuffer) == 0
+		|| ai_RegisterSocialMethods(am_MethodInitScriptBuffer) == 0) {
+		CloseVfsStream(in);
 		goto bad;
 	}
-	if (ai_RegisterGraveyardMethods(am_MethodInitScriptBuffer) == 0) {
-		CloseVfsStream(f);
-		goto bad;
-	}
-	if (ai_RegisterDomizilMethods(am_MethodInitScriptBuffer) == 0) {
-		CloseVfsStream(f);
-		goto bad;
-	}
-	if (ai_RegisterSocialMethods(am_MethodInitScriptBuffer) == 0) {
-		CloseVfsStream(f);
-		goto bad;
-	}
-	if (vfs_ReadData((char*) &sig, 4, 1, f) <= 0) {
-		CloseVfsStream(f);
+	if (vfs_ReadData((char*) &sig, 4, 1, in) <= 0) {
+		CloseVfsStream(in);
 		goto bad;
 	}
 	if (sig != 0x6144466e) {
 		goto bad;
 	}
-	if (vfs_ReadData((char*) &count, 4, 1, f) <= 0) {
-		CloseVfsStream(f);
+	if (vfs_ReadData((char*) &count, 4, 1, in) <= 0) {
+		CloseVfsStream(in);
 		goto bad;
 	}
 	for (n = 0; n < count; n++) {
-		if (vfs_ReadData((char*) &tmp.type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData(tmp.name, 0x20, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData(tmp.name, 0x20, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[0].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[0].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[0].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[0].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[1].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[1].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[1].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[1].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[2].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[2].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[2].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[2].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[3].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[3].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.effects.e[3].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.effects.e[3].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[0].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[0].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[0].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[0].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[1].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[1].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[1].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[1].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[2].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[2].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[2].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[2].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[3].type, 1, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[3].type, 1, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
-		if (vfs_ReadData((char*) &tmp.other.e[3].value, 4, 1, f) <= 0) {
-			CloseVfsStream(f);
+		if (vfs_ReadData((char*) &tmp.other.e[3].value, 4, 1, in) <= 0) {
+			CloseVfsStream(in);
 			goto bad;
 		}
 		memcpy(&tmp.saved, &tmp.effects, 0x20);
@@ -265,7 +262,7 @@ int am_InitMethods(void)
 			am_Methods[tmp.type].saved = tmp.saved;
 		}
 	}
-	CloseVfsStream(f);
+	CloseVfsStream(in);
 	return 1;
 bad:
 	return 0;

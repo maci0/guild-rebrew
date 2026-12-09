@@ -19,11 +19,11 @@ void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-int gm_CheckEntityStock(char*, int, int);
+int gm_CheckEntityStock(char*, int, char);
 int cm_BeginPacketFieldDelta(char*, int);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
-int cm_RequestMoveCredits(int, int, int, int);
+int cm_RequestMoveCredits(int, int, char, int);
 void he_NotifyAblassPurchase(char*, char*, char*, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int d2_ShowModalMessageBox(char*, int);
@@ -34,7 +34,7 @@ void cm_StepCommandQueue(void);
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 #define ABLASS_FORM ((char*)0x62bed4)
-#define ABLASS_ENTITY(n) (&((ENTITY_SLOT*)0x770b80)[n])
+#define ABLASS_ENTITY(n) (&((ENTITY_SLOT*)gm_EntitySlotTable)[n])
 #define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
 #define ABLASS_BOUNDS d2_UpdateWindowSpriteBounds
 #else
@@ -64,7 +64,6 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 	int changed;
 	float scale;
 	float factor;
-	double scaledPrice;
 
 	item = -1;
 	cost = 0;
@@ -76,8 +75,7 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 		if (ABLASS_OWNER != gm_LocalPlayerSlot)
 			factor = (200.0f - gm_CalcEntityFavor(gm_LocalPlayerSlot, ABLASS_OWNER, 1)) * 0.01f;
 		cost = ((float) kind * factor * scale);
-		scaledPrice = (double) cost * 0.1;
-		cost = (320000.0 < (scaledPrice > 3200.0 ? scaledPrice : 3200.0) ? 320000.0 : (scaledPrice > 3200.0 ? scaledPrice : 3200.0));
+		cost = (((cost * 0.1) > 3200.0 ? (cost * 0.1) : 3200.0) < 320000.0 ? ((cost * 0.1) > 3200.0 ? (cost * 0.1) : 3200.0) : 320000.0);
 		if (gm_HasActiveSpecialObject((char*)ABLASS_ENTITY(gm_LocalPlayerSlot), 0x2c6) != 0)
 			cost = cost / 2;
 	}
@@ -109,7 +107,7 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 			gs_ClearTargetStraftaten(rec->entity_id.s32, count);
 			if (ABLASS_OWNER != 0xffff
 				&& ABLASS_OWNER != gm_LocalPlayerSlot) {
-				val = (cost / log10(cost));
+				val = (cost / log10((float) cost));
 				cm_RequestMoveCredits(-1, rec->entity_id.s32, gm_ActiveTownIndex, cost);
 				sel = cm_RequestMoveCredits(ABLASS_ID(ABLASS_OWNER),
 					-1, gm_ActiveTownIndex, val);
@@ -117,8 +115,12 @@ void d2_RunAblassDialog(int churchBuilding, int message)
 			} else {
 				sel = cm_RequestMoveCredits(-1, rec->entity_id.s32, gm_ActiveTownIndex, cost);
 			}
-			while (sel != -1 && cm_GetCommandStatus(sel) == 0)
-				cm_StepCommandQueue();
+			if (sel != -1)
+				do {
+					if (cm_GetCommandStatus(sel) != 0)
+						break;
+					cm_StepCommandQueue();
+				} while (1);
 			io_FormatTextBuffer(text, 0x1964, rec->f_1ac, gm_GetKircheRank(gm_LocalPlayerSlot, 0));
 			d2_ShowModalMessageBox(text, 0x100);
 			changed = 1;

@@ -1,83 +1,141 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-extern GuiEnt** d2_ZOrderStack;
-extern void* tp_d2_SelectedControl;
-void d2_DestroyElementWindow(int);
-void d2_DestroySurface(int);
-void d2_QueueDirtyRect(int, int, int, int, void*);
+typedef struct Parent {
+    char pad00[0x18];
+    int *list;
+    short count;
+    char pad1e[0x396];
+    int control;
+} Parent;
+
+typedef struct Window {
+    char pad00[0x198];
+    int active;
+} Window;
+
+typedef struct Control {
+    int id;
+    int used;
+    int resource;
+    char pad0c[4];
+    short x, y, w, h;
+    int kind;
+    char pad1c[0x14];
+    Parent *parent;
+    char pad34[0xc];
+    Window *window;
+    char pad44[0x34];
+    int data;
+    void *buffer;
+    char pad80[0x18];
+    char *surface;
+    char pad9c[0x250];
+} Control;
+
+typedef struct Resource {
+    char pad00[0x13c];
+    int ref;
+    char pad140[0x20];
+} Resource;
+
+extern Control *g_f8f080;
+extern Control **g_6ed964;
+extern int g_6ed94c;
+extern Resource *g_6ed9dc;
+extern Resource g_fa6020[];
+void __cdecl d2_FreeAnimationSlot(int);
+void __cdecl d2_DestroyElementWindow(int);
+void __cdecl d2_DecrementRefcount(int);
+int __cdecl d2_DestroySurface(char *);
+void __cdecl d2_QueueDirtyRect(int, int, int, int, Window *);
+void __cdecl d2_AddDirtyRect(int, int, int, int);
+void __cdecl m_FreeTracked(void *);
+void *__cdecl fcn_005df860(void *, const void *, unsigned int);
+void *__cdecl memset(void *, int, unsigned int);
 
 /* ADDRESS: GOLD 0x0046e700 */
-void d2_DestroyGuiElement(int index)
+void __cdecl d2_DestroyGuiElement(int slot)
 {
-    GuiEnt* element;
-    GuiWin* parent;
-    char* object;
-    int offset;
+    Control *element;
+    Parent *parent;
+    Window *window;
+    int resourceId;
+    Resource *resource;
+    Control **stack;
     int i;
-    offset = index * 0x2ec;
-    element = (GuiEnt*) ((char*) d2_Controls + offset);
-    if (*(int*) ((char*) element + 4) == 0) return;
+    int count;
+
+    element = &g_f8f080[slot];
+    if (!element->used)
+        return;
     switch (element->kind) {
     case 0x43:
-        if (element->bild_offset) m_FreeTracked((void*) element->bild_offset);
+        if (element->data)
+            m_FreeTracked((void *)element->data);
         break;
     case 4:
-        d2_FreeAnimationSlot(element->bild_offset);
+        d2_FreeAnimationSlot(element->data);
         break;
     case 0x40:
-        d2_DestroyElementWindow(element->bild_offset);
+        d2_DestroyElementWindow(element->data);
         break;
     case 0x41:
-        object = (char*) 0xfa6020 + element->bild_offset * 0x160;
-        if (tp_d2_SelectedControl == object) tp_d2_SelectedControl = 0;
-        if (*(int*) (object + 0x13c) != -1) d2_DecrementRefcount(*(int*) (object + 0x13c));
-        memset(object, 0, 0x160);
+        resourceId = element->data;
+        resource = &g_fa6020[resourceId];
+        if (g_6ed9dc == resource)
+            g_6ed9dc = 0;
+        if (resource->ref != -1)
+            d2_DecrementRefcount(resource->ref);
+        memset(&g_fa6020[resourceId], 0, sizeof(Resource));
         break;
     case 0x45:
-        d2_DestroySurface(*(int*) ((char*) element + 0x98));
+        d2_DestroySurface(element->surface);
         break;
     case 9:
-        if (element->parent) *(int*) ((char*) element->parent + 0x3b4) = 0;
+        if (element->parent)
+            element->parent->control = 0;
         break;
     case 0x47:
-        if (element->buf) {
-            m_FreeTracked(element->buf);
-            element->buf = 0;
+        if (element->buffer) {
+            m_FreeTracked(element->buffer);
+            element->buffer = 0;
         }
         break;
     }
-    if (element->kind < 0x40) d2_DecrementRefcount(element->f08);
+    if (element->kind < 0x40)
+        d2_DecrementRefcount(element->resource);
     parent = element->parent;
     if (parent) {
-        int count = parent->count;
+        count = parent->count;
         i = 0;
-        while (i < count && parent->list[i++] != index) {
+        while (i < count && parent->list[i++] != slot) {
         }
         --i;
-        if (i != count) {
-            memmove(parent->list + i, parent->list + i + 1, (count - i) * 4);
-        }
+        if (i != count)
+            fcn_005df860(parent->list + i, parent->list + i + 1, (count - i) * 4);
         --parent->count;
     }
-    object = (char*) element->f40;
-    if (object) {
-        if (*(int*) (object + 0x198)) {
-            d2_QueueDirtyRect(element->x, element->y, element->w, element->f16, object);
-        } else {
-            d2_AddSlotDirtyRect(element->x, element->y, element->w, element->f16);
-        }
+    window = element->window;
+    if (window) {
+        if (window->active)
+            d2_QueueDirtyRect(element->x, element->y, element->w, element->h, window);
+        else
+            d2_AddDirtyRect(element->x, element->y, element->w, element->h);
     } else {
-        d2_AddSlotDirtyRect(element->x, element->y, element->w, element->f16);
+        d2_AddDirtyRect(element->x, element->y, element->w, element->h);
     }
-    for (i = 0; i < 0x2ff; i++) {
-        if (d2_ZOrderStack[i] == element) {
-            if (i == 0x2ff) d2_ZOrderStack[0x2ff] = 0;
-            else memmove(d2_ZOrderStack + i, d2_ZOrderStack + i + 1, 0xbf8 - i * 4);
+    stack = g_6ed964;
+    i = 0;
+    do {
+        if (stack[i] == element) {
+            if (i == 0x2ff)
+                stack[0x2ff] = 0;
+            else
+                fcn_005df860(stack + i, stack + i + 1, 0xbf8 - i * 4);
             break;
         }
-    }
-    if (index == *(int*) 0x6ed94c) *(int*) 0x6ed94c = index - 1;
-    memset((char*) d2_Controls + offset, 0, 0x2ec);
-    ((GuiEnt*) ((char*) d2_Controls + offset))->id = index;
+        ++i;
+    } while (i < 0x2ff);
+    if (slot == g_6ed94c)
+        g_6ed94c = slot - 1;
+    memset(&g_f8f080[slot], 0, sizeof(*element));
+    g_f8f080[slot].id = slot;
 }

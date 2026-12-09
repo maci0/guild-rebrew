@@ -25,7 +25,7 @@ extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
 #ifdef REBREW_GOLD
-#include "Develop/Units/d2.v1/gold_window.h"
+extern int d2_Windows[96];
 #endif
 #if !defined(REBREW_GOLD)
 void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
@@ -52,6 +52,7 @@ typedef struct
 	char pad284[0x3c4 - 0x284];
 } D2_WIN_GOLD;
 
+extern D2_WIN_FIELD_TEX g_fa6158[];
 void d2_ReorderControlInWindow(int slot, D2_WIN_GOLD* parent);
 #endif
 /* ADDRESS: GOLDTL 0x00466ee0 */
@@ -75,7 +76,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 	d2_ReorderControlInWindow(id, w);
 	*(int*) ((char*) &d2_Controls[id] + 0x30) = (int) w;
 	*(int*) ((char*) &d2_Controls[id] + 0x40) = *(int*) ((char*) &d2_Controls[w->slot] + 0x40);
-	((D2_WIN_FIELD_TEX*) 0xfa6158)[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0] = w->f27c;
+	g_fa6158[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0] = w->f27c;
 	w->children[w->count] = id;
 	w->count++;
 	if (y > w->max_y) {

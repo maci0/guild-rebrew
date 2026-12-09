@@ -179,6 +179,15 @@ extern char* g_slot_array; /* 0x1009B770 */
 extern unsigned int g_entity_slot_table[]; /* 0x100A8C94 */
 /* Download fields are views of srv_DownloadState (download_state.h);
  * declare the backing object there, not these alias names here. */
+/* MSVC 6 /O2 orders instructions in spiel.c's gm_ObjectsAvailble and gm_AllocSpieler differently
+ * without these four declarations in the translation unit (server.dll differs by 12 bytes), so keep
+ * them in the server build wherever download_state.h's field macros are not in effect. */
+#if defined(REBREW_SERVER) && !defined(g_download_total_size)
+extern unsigned int g_download_total_size; /* 0x101DEAC0 */
+extern unsigned int srv_DownloadReceivedBytes; /* 0x101DEAC4 */
+extern unsigned int g_download_slots[8]; /* 0x101DEAC8 */
+extern unsigned int g_download_buffer; /* 0x101DEAE8 */
+#endif
 extern unsigned int g_player_slot_field; /* 0x101DEB14 */
 extern unsigned int g_player_slot_overflow; /* 0x114FFE20, overflow slot */
 extern int g_list_head; /* 0x117640C4 */
