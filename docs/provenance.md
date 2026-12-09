@@ -39348,3 +39348,11 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: https://github.com/maci0/rebrew/releases/tag/v6.122.0 (condensed docs, `rebrew build residue` raises `ResidueError` when `.text` has no comparable bytes).
 - Decided by: user request to update all rebrew users to the latest release.
 - Verified: `uv sync --frozen` then `uv run --frozen rebrew --version` printed `rebrew 6.122.0`.
+
+## 2026-12-09 data review: container kinds and Gold data verdicts
+
+- Change: the 23 container rows that hold interior view rows (`d2_Windows`, `d2_Controls`, `msx_Tracks`, `d3_SavedCameraPos`, `d3_CameraTargetRotation`, `gm_GameTime`/`gm_SyncGameTime`, `d2_DirtyRectBuffers`, `amt_OfficeSlots`, `amt_OfficeAffinityMatrix`) kept `alias` with no `backing`, so `data resolve` returned `unresolved` at the container itself. The Gold copies of `amt_OfficeSlots`, `amt_OfficeAffinityMatrix` and `msx_Tracks` were set to `object` with the locked writer, then `rebrew verify --data --built original/Europa1400Gold.exe --raw-link` (not a dry run) recorded the supported Gold verdicts: 2,330 of 2,450 rows EXACT, zero mismatched, displaced or unplaced.
+- Reason: an alias must name its backing allocation; a table that backs interior views and has no backing of its own is the object those views live in. The three Gold rows are the ones whose recomputed verdicts could be written against the unmodified reference image; the disassembly-confirmed import rows and other Gold rows also moved from DISPLACED/DRIFT to EXACT in the same run.
+- Evidence: `data resolve` now reports each container as the owner of its interior rows (for example `d2_Windows` at `d2_WindowElementIdView` offset 636 and `msx_Tracks` at `msx_PrimaryTrackActive` offset 260); aliases of an alias (`gm_GameTimeHour`, `d3_SavedCameraPosY`, ...) resolve through their container.
+- Decision owner: data review lane (AUTO_FIX).
+- Verification: `rebrew verify --data --raw-link` on the default target's reference (3,167 of 3,292 EXACT, zero mismatched), the German GoldTL (2,934 of 3,022), the English server (652 of 653 against `original/Server/server.dll`), the German server (775 of 776), and Gold (2,330 of 2,450); `rebrew lint --all-targets` 0 errors (pre-existing W033 only); `rebrew metadata checkpoint --base HEAD` reports no new findings beyond the inherited ones; `pytest tests` 255 passed.
