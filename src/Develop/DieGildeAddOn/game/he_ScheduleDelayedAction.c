@@ -4,6 +4,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 extern pos14_7f4c00 gm_GameTime;
 
 
+/* ADDRESS: GOLD 0x00549140 */
 /* ADDRESS: GOLDTL 0x00551160 */
 /* ADDRESS: GOLDDE 0x00537550 */
 void he_ScheduleDelayedAction(char* o)

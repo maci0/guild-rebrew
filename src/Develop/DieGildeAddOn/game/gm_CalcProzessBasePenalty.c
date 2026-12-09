@@ -12,6 +12,7 @@ typedef struct Action {
     int entity_id;
 } Action;
 
+/* ADDRESS: GOLD 0x004945b0 */
 /* ADDRESS: GOLDDE 0x00482a30 */
 /* ADDRESS: GOLDTL 0x00493be0 */
 int gm_CalcProzessBasePenalty(Action *action)
