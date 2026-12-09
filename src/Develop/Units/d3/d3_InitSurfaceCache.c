@@ -23,37 +23,40 @@ void d3_InitSurfaceCache(unsigned int capacity)
 	}
 }
 
+/* ADDRESS: GOLD 0x0045f640 */
 void d3_ShutdownSurfaceCache(void)
 {
 	unsigned int i;
+	unsigned int zero;
 	int* slot;
 	int* comObj;
 
-	if (*(void**) 0x633f08 == 0) {
-		*(unsigned int*) 0xfb9080 = 0;
-		*(unsigned int*) 0xfb907c = 0;
+	zero = 0;
+	if (g_633f08 == (void*)zero) {
+		g_fb9080 = zero;
+		g_fb907c = zero;
 		return;
 	}
-	slot = *(int**) 0x633f08;
-	for (i = 0; i < *(unsigned int*) 0xfb9080; i++, slot += 5) {
-		if (slot[2] != 0) {
+	slot = (int*) g_633f08;
+	for (i = zero; i < g_fb9080; i++, slot += 5) {
+		if ((unsigned int) slot[2] > zero) {
 			comObj = (int*) slot[1];
-			if (comObj != 0) {
+			if ((unsigned int) comObj != zero) {
 				*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
-				slot[1] = 0;
+				slot[1] = zero;
 			}
 			comObj = (int*) slot[0];
-			if (comObj != 0) {
+			if ((unsigned int) comObj != zero) {
 				*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
-				slot[0] = 0;
+				slot[0] = zero;
 			}
-			slot[2] = 0;
+			slot[2] = zero;
 		}
 	}
-	m_FreeTracked(*(void**) 0x633f08);
-	*(void**) 0x633f08 = 0;
-	*(unsigned int*) 0xfb9080 = 0;
-	*(unsigned int*) 0xfb907c = 0;
+	m_FreeTracked(g_633f08);
+	g_633f08 = (void*)zero;
+	g_fb9080 = zero;
+	g_fb907c = zero;
 }
 
 void d3_StoreSurfaceCacheSlot(int* slot, void* tex)
