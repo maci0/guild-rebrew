@@ -656439,12 +656439,12 @@ changed_at = "2026-11-01T08:48:22.319306+00:00"
 updated_by = "test"
 ["GOLDTL.0x0058d020"]
 size = 339
-file = "src/Develop/Units/d2.v1/d2_OpenRentAGraveDialog.c"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 symbol = "_d2_OpenRentAGraveDialog"
 name = "d2_OpenRentAGraveDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-02T20:17:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T13:07:42+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 91.07142857142857
@@ -667740,12 +667740,12 @@ changed_at = "2026-12-08T11:26:20.359859+00:00"
 updated_by = "test"
 ["GOLDTL.0x004d3c60"]
 size = 560
-file = "src/Develop/DieGildeAddOn/game/cut_GetCombatActionWeights.c"
+file = "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c"
 symbol = "_cut_GetCombatActionWeights"
 name = "cut_GetCombatActionWeights"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-08T11:59:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T13:06:52+00:00"
 status = "NEAR_MATCHING"
 blocker = "NEAR_MATCHING, 22 structural. Native loads defender into esi first, attacker into edx at second test block; ours loads attacker into edx first and swaps esi/edx compares throughout. Nested-if, cached defender/attacker locals tried: SIZE_MISMATCH 554-562, worse."
 similarity = 93.4065934065934
@@ -771076,9 +771076,9 @@ name = "NMSG_WRITE"
 kind = "LIBRARY"
 ["GOLD.0x00584a60"]
 size = 339
-updated_by = "test"
-updated_at = "2026-12-03T08:36:44+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenRentAGraveDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T13:07:42+00:00"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 name = "d2_OpenRentAGraveDialog"
 symbol = "_d2_OpenRentAGraveDialog"
 kind = "FUNCTION"
@@ -802116,9 +802116,9 @@ symbol = "_fcn_004486e0"
 kind = "FUNCTION"
 ["GOLD.0x004d2c00"]
 size = 560
-updated_by = "test"
-updated_at = "2026-12-08T11:41:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_GetCombatActionWeights.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T13:06:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c"
 name = "cut_GetCombatActionWeights"
 symbol = "_cut_GetCombatActionWeights"
 kind = "FUNCTION"
@@ -971506,15 +971506,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:39+00:00"
 ["GOLDDE.0x004c0f50"]
-file = "src/Develop/DieGildeAddOn/game/cut_GetCombatActionWeights.c"
+file = "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c"
 name = "cut_GetCombatActionWeights"
 kind = "FUNCTION"
 symbol = "_cut_GetCombatActionWeights"
 size = 560
 status = "NEAR_MATCHING"
 similarity = 93.4065934065934
-updated_by = "test"
-updated_at = "2026-12-08T11:41:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T13:06:52+00:00"
 
 ["GOLDDE.0x004c0f50".verification]
 source_hash = "bd2116ec918ea60b6eb0ce553b671fafdf9920ba4e87b312c5f8bc5148bcd31f"
@@ -1042806,15 +1042806,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:43+00:00"
 ["GOLDDE.0x00572ce0"]
-file = "src/Develop/Units/d2.v1/d2_OpenRentAGraveDialog.c"
+file = "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c"
 name = "d2_OpenRentAGraveDialog"
 kind = "FUNCTION"
 symbol = "_d2_OpenRentAGraveDialog"
 size = 339
 status = "NEAR_MATCHING"
 similarity = 91.07142857142857
-updated_by = "test"
-updated_at = "2026-12-02T20:17:11+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T13:07:42+00:00"
 
 ["GOLDDE.0x00572ce0".verification]
 source_hash = "6033f7ee049e05905d5f46631848d0e5ce40c57cd19c4c6671fe936139e73546"
