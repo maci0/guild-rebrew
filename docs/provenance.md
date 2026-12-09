@@ -39418,3 +39418,11 @@ client placeholders from the missing linker symbols. The Gold poker
 checkpoint exception reproduces on base `2eff998a4` (STUB, 359 bytes).
 Both server images remained byte-identical after relinking. Decision:
 integrator (provider and checkpoint exception).
+
+Both English clients linked without unresolved or duplicate symbols.
+GoldTL matched the reference import table. Gold had 36 missing and three
+extra imports relative to its reference. The Gold map lists stock
+`LIBC:onexit.obj` and `LIBC:getcwd.obj` as the adopted providers.
+The metadata checkpoint passed against `2eff998a4` with the reviewed
+exceptions. All 255 tests passed. Refreshed the published coverage
+figures from the merged builds with the pre-push environment.
