@@ -18,7 +18,7 @@ $(error SOURCE_DATE_EPOCH must be a non-negative integer, got '$(SOURCE_DATE_EPO
 endif
 unexport SOURCE_DATE_EPOCH
 
-.PHONY: help setup setup-python test test-file lint fmt-check fmt-c-check hooks check
+.PHONY: help setup setup-python test test-file coverage lint fmt-check fmt-c-check hooks check
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
@@ -55,6 +55,10 @@ test: ## Run the script tests (whole suite, or FILE=tests/test_gate.py for one f
 	$(UV) run --no-sync --frozen --extra dev pytest -q $(FILE)
 
 test-file: test ## Alias for `make test FILE=...` (see docs/build.md)
+
+coverage: ## Run the script tests under slipcover (line coverage of scripts/; scripts the tests run as subprocesses are not traced)
+	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('slipcover') else 1)" 2>/dev/null || { echo "dev environment missing (slipcover not installed): run 'make setup-python' first" >&2; exit 1; }
+	$(UV) run --no-sync --frozen --extra dev python -m slipcover --source scripts --skip-covered -m pytest -q $(FILE)
 
 lint: ## Run the whole-tree checks: ruff, black --check, ty, c89 hygiene, gate-configs parse (incl. clang-tidy probe), bash -n/shellcheck, cmake-lint (clang-format/no-library-code stay staged-only; shellcheck + gate-configs also run in scripts/gate.sh)
 	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('ruff') else 1)" 2>/dev/null || { echo "dev environment missing (dev tools not installed): run 'make setup-python' first (or 'make setup' for native builds)" >&2; exit 1; }

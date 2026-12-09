@@ -19,6 +19,8 @@ dev = [
     "ruff==0.17.6",
     "black==26.12.0",
     "pytest==9.2.0",
+    "pytest-xdist==3.8.0",
+    "slipcover==1.1.0",
 ]
 
 [tool.uv]
@@ -158,8 +160,13 @@ line-length = 100
 # Import sorting is ruff's `I` rules above; no separate isort dep/config.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --durations=10"
+addopts = "-ra --durations=10 -n auto --dist loadfile"
 # -ra prints each skip outside the summary count, so a skip whose
 # condition holds in every gate names itself in the run output.
 # Slowest 10 only by default: `--durations=0` listed every test and
 # buried failures under ~500 lines. Pass --durations=0 for the full list.
+# -n auto: one xdist worker per CPU. --dist loadfile keeps each test file on
+# one worker: test_build_modes.py writes a probe into docs/ that its sibling
+# doc scans read. (loadgroup marks are a no-op on pytest 9.2 + xdist 3.8:
+# xdist rewrites item._nodeid, which pytest 9.2 no longer reads.)
+# `-n 0` runs serially; `-p no:xdist` fails on the -n option here.

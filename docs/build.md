@@ -91,6 +91,11 @@ uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rej
 `make test` / `make test-file FILE=tests/test_gate.py` wrap the same
 commands and name `make setup-python` (or `make setup` for native
 builds) if the dev environment is missing.
+Tests run in parallel (`-n auto --dist loadfile` in `pyproject.toml`);
+pass `-n 0` to run serially. `make coverage` runs the suite under
+[slipcover](https://github.com/plasma-umass/slipcover) and prints line
+coverage of `scripts/`. Scripts the tests launch as subprocesses are not
+traced, so they show as uncovered.
 `make help` lists every entry point; `make check` runs `make lint` +
 `make fmt-c-check` + `make test` (the native gate below is separate, and
 the staged-only `clang-tidy`/`no-library-code` hooks stay out of it:
