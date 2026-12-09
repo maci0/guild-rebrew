@@ -14,6 +14,7 @@ typedef struct
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 void d3_ShowPflanzenMapEntries(plt_UpdatePlantStages_Entry* tab);
 
+/* ADDRESS: GOLD 0x004bc8d0 */
 /* ADDRESS: GOLDTL 0x004bceb0 */
 /* ADDRESS: GOLDDE 0x004aad30 */
 void plt_UpdatePlantStages(plt_UpdatePlantStages_Entry* tab)

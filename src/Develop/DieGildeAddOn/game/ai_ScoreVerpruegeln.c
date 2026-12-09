@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
+/* ADDRESS: GOLD 0x00499b70 */
 /* ADDRESS: GOLDTL 0x004995b0 */
 /* ADDRESS: GOLDDE 0x00487ff0 */
 int ai_ScoreVerpruegeln(float* outFirst, float* outSecond, int methodIndex,

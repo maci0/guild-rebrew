@@ -18,6 +18,7 @@ typedef struct
 /* SIZE 0x14 */
 
 
+/* ADDRESS: GOLD 0x0044f2a0 */
 /* ADDRESS: GOLDTL 0x0044dbd0 */
 /* ADDRESS: GOLDDE 0x00443910 */
 int d3_ReadMatScrollY(void* stream, D3_MAT_CHUNK_CTX* c)

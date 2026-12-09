@@ -10,6 +10,7 @@ typedef struct Buf18 {
 
 int ai_SelectPrivTarget(int, int, int, void*, void*);
 
+/* ADDRESS: GOLD 0x0049d740 */
 /* ADDRESS: GOLDTL 0x0049d180 */
 /* ADDRESS: GOLDDE 0x0048bbc0 */
 int ai_StartUsePrivs(int a1, int a2, int a3, void* firstOut, void* secondOut)

@@ -27,6 +27,7 @@ int ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2);
 int ai_PlanGraveyardAction0x90(char* e, char* q, Blk24* b1, Blk24* b2);
 int ai_PlanHauchDesVerfalls(char* e, char* q, Blk24* b1, Blk24* b2);
 
+/* ADDRESS: GOLD 0x00490680 */
 /* ADDRESS: GOLDDE 0x0047eb00 */
 int ai_StartGraveyardOwner(int a1, char* e, int a3, Blk24* o1, Blk24* o2)
 {

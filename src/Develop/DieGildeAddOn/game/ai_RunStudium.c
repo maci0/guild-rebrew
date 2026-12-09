@@ -5,6 +5,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
 void cm_SendCopyEntityData(int a1);
 void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
 
+/* ADDRESS: GOLD 0x004a1640 */
 /* ADDRESS: GOLDTL 0x004a1080 */
 /* ADDRESS: GOLDDE 0x0048fab0 */
 int ai_RunStudium(char* a0, char* a1, char* a2)

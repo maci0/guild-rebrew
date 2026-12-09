@@ -1,6 +1,7 @@
 char *strstr(const char *, const char *);
 extern char SelectTextureSet(void *e, void *o, unsigned char lod, char refresh);
 
+/* ADDRESS: GOLD 0x0040e560 */
 /* ADDRESS: GOLDTL 0x0040f470 */
 /* ADDRESS: GOLDDE 0x0040e270 */
 char d3_SelectMatchingTextureSet(void *self, void *other)

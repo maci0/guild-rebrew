@@ -8,6 +8,7 @@ typedef struct {
 } D3_BIN_MAT_ALPHA_VAL_CTX;
 
 
+/* ADDRESS: GOLD 0x0044f130 */
 /* ADDRESS: GOLDTL 0x0044da60 */
 /* ADDRESS: GOLDDE 0x004437a0 */
 int d3_ReadMatAlphaValue(void* a, D3_BIN_MAT_ALPHA_VAL_CTX* p)

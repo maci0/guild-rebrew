@@ -28,6 +28,7 @@ int gm_RandomMod(int);
 int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 void gm_ResolveEntityById(void**, int, int, int);
 
+/* ADDRESS: GOLD 0x0048f000 */
 /* ADDRESS: GOLDTL 0x0048e5b0 */
 /* ADDRESS: GOLDDE 0x0047d480 */
 int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)

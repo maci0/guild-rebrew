@@ -2,6 +2,7 @@
 int cm_RequestModifyHealth(unsigned int, int);
 int cm_SendCopyEntityData(void *);
 
+/* ADDRESS: GOLD 0x00496aa0 */
 /* ADDRESS: GOLDTL 0x00496480 */
 /* ADDRESS: GOLDDE 0x00484f20 */
 int ai_RunBildungBeruf(int *a, unsigned char *b)

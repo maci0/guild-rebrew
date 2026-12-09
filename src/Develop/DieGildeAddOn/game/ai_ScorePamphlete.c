@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
+/* ADDRESS: GOLD 0x0049d040 */
 /* ADDRESS: GOLDTL 0x0049ca80 */
 /* ADDRESS: GOLDDE 0x0048b4c0 */
 int ai_ScorePamphlete(float* firstScore, float* secondScore, int a3, unsigned char* entity,

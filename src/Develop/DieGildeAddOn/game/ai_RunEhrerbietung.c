@@ -3,6 +3,7 @@ extern void cm_RequestChangeBits(int, int, int, int, int);
 extern void gm_ModifyHealth(int, int);
 extern void cm_RequestCopyEntityData(int, int, int, int);
 
+/* ADDRESS: GOLD 0x004abe60 */
 /* ADDRESS: GOLDTL 0x004abf80 */
 /* ADDRESS: GOLDDE 0x0049a2c0 */
 int ai_RunEhrerbietung(char* entity, char* action)

@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
+/* ADDRESS: GOLD 0x0049c310 */
 /* ADDRESS: GOLDTL 0x0049bd50 */
 /* ADDRESS: GOLDDE 0x0048a790 */
 int ai_ScoreUseTrank(float* firstScore, float* secondScore, int idx, unsigned char* entity,

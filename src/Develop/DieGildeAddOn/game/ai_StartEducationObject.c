@@ -98,6 +98,7 @@ int ai_RunUseObjectAps(char* ctx, int* arg)
 #endif
 }
 
+/* ADDRESS: GOLD 0x0049ae40 */
 /* ADDRESS: GOLDTL 0x0049a880 */
 /* ADDRESS: GOLDDE 0x004892c0 */
 int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)

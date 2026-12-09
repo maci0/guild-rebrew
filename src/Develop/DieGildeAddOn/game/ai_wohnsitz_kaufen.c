@@ -194,6 +194,7 @@ fraction:
 	return 0;
 }
 
+/* ADDRESS: GOLD 0x00498460 */
 /* ADDRESS: GOLDTL 0x00497e60 */
 /* ADDRESS: GOLDDE 0x004868e0 */
 int ai_RunWohnsitzKaufen(int a1, char* a2)

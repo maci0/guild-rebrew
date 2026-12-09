@@ -10,6 +10,7 @@ void init_SetPflanzenMap(D3_PFLANZEN_MAP_ENTRY*, void*);
 void d3_SetSubtreeVisible(void*, int);
 
 
+/* ADDRESS: GOLD 0x004bcb90 */
 /* ADDRESS: GOLDTL 0x004bd150 */
 /* ADDRESS: GOLDDE 0x004aafd0 */
 void d3_ShowPflanzenMapEntries(D3_PFLANZEN_MAP_ENTRY* tab)

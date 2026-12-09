@@ -1,5 +1,6 @@
 int vfs_ReadDword(int, void *);
 
+/* ADDRESS: GOLD 0x0044f390 */
 /* ADDRESS: GOLDTL 0x0044dcc0 */
 /* ADDRESS: GOLDDE 0x00443a00 */
 int d3_ReadMatUvwRotate(int a1, int *a2)
