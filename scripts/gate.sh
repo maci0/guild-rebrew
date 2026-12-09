@@ -76,7 +76,7 @@ step_done_if_ran() { if [ "${step_skipped:-0}" -eq 0 ]; then step_done "$1"; els
 step_sub() { echo "[timing] $1: $((SECONDS - $2))s mode=Release-parallel" >> .scratch/gate-timings.log 2>/dev/null || true; }
 step_skip() { s_skipped=$((s_skipped + 1)); step_skipped=$((step_skipped + 1)); echo "SKIPPED: $1 -- $2"; echo "[timing] skipped $1: $((SECONDS - step_started))s mode=Release-parallel -- $2" >> .scratch/gate-timings.log 2>/dev/null || true; step_started=${SECONDS:-0}; }
 # Log early failures without duplicating the normal total.
-# shellcheck disable=SC2329 -- invoked via the EXIT trap string below, which shellcheck does not see as a call.
+# shellcheck disable=SC2317,SC2329 # invoked via the EXIT trap string below, which shellcheck does not see as a call.
 gate_exit() {
     local trap_rc=$1
     # Paths that already printed `[timing] total:` set gate_done; the trap
@@ -253,7 +253,7 @@ if command -v uv >/dev/null 2>&1; then
     # without a gate.sh edit; cmake-lint does not expand quoted globs.
     if command -v uvx >/dev/null 2>&1; then
         cmake_files="CMakeLists.txt $(find cmake stubs -name '*.cmake' ! -name 'rules-rebrew-msvc.cmake' ! -name 'toolchain-rebrew-msvc.cmake' | sort)"
-        # shellcheck disable=SC2086 -- word-splitting is the point:
+        # shellcheck disable=SC2086 # word-splitting is the point:
         # cmake_files is a space-separated path list built above.
         if ! uvx --offline --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json $cmake_files > .scratch/gate-cmake-lint.log 2>&1; then
             echo "REGRESSION: cmake-lint failed (see .scratch/gate-cmake-lint.log)"
