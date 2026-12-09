@@ -39341,3 +39341,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: .scratch/align_all.sh rewrote each caller with .scratch/align_decl.py and kept a function's edits only when .scratch/cmp_caller.sh reported every caller SAME on GoldTL, GoldDE and Gold; the two hst_ParseDate callers were checked separately with the same script. Functions whose callers failed to compile were reverted by the script and stay blocked: ch_DownsamplePath, d3_SetRainEffectOptions, d3_RemoveObjectFromCellTree, d2_BlitSurfaceToSurface, d2_AppendShapeToBank, ai_MeisterTradeFernEinkauf, ai_StartBaumeister, ai_LoadHistoricalDfn.
 - Decided by: project goal; committed during the requested cleanup and release.
 - Verified: full `rebrew lint --warnings-as-errors --all-targets` 0/0.
+
+## 2026-12-09: update rebrew to 6.122.0
+
+- Change: rebrew pin and `[tool.uv.sources]` tag tarball moved from 6.119.0 to 6.122.0; `uv lock` updated only rebrew.
+- Evidence: https://github.com/maci0/rebrew/releases/tag/v6.122.0 (condensed docs, `rebrew build residue` raises `ResidueError` when `.text` has no comparable bytes).
+- Decided by: user request to update all rebrew users to the latest release.
+- Verified: `uv sync --frozen` then `uv run --frozen rebrew --version` printed `rebrew 6.122.0`.

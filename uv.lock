@@ -460,8 +460,8 @@ requires-dist = [
     { name = "black", marker = "extra == 'dev'", specifier = "==26.12.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.2.0" },
     { name = "pytest-xdist", marker = "extra == 'dev'", specifier = "==3.8.0" },
-    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.119.0.tar.gz" },
-    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.119.0.tar.gz" },
+    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.122.0.tar.gz" },
+    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.122.0.tar.gz" },
     { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/releases/download/v10.0.0/recoverage-10.0.0-py3-none-any.whl" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.17.6" },
     { name = "slipcover", marker = "extra == 'dev'", specifier = "==1.1.0" },
@@ -1283,8 +1283,8 @@ wheels = [
 
 [[package]]
 name = "rebrew"
-version = "6.119.0"
-source = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.119.0.tar.gz" }
+version = "6.122.0"
+source = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.122.0.tar.gz" }
 dependencies = [
     { name = "brotli" },
     { name = "cachetools" },
@@ -1313,7 +1313,7 @@ dependencies = [
     { name = "tree-sitter-c" },
     { name = "typer" },
 ]
-sdist = { hash = "sha256:2c1ccb88aabe5baa3ef447f58bd5bcec39b7e1b91eec0c7629d199835b2b54cf" }
+sdist = { hash = "sha256:ded8b0a03d69a8b1a1a78a09466ce9fdaae6717e9af4f8d60a54b1ddeb9a7b90" }
 
 [package.optional-dependencies]
 binsync = [
