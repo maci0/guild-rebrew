@@ -33,9 +33,9 @@ unsigned int gm_FindFilteredEntity(unsigned short *entity, int filterFlags, int 
 	unsigned int len;
 	int flag;
 
-	flag = 0;
 	step = gm_RandomSearchSteps[gm_RandomMod(0x10)];
 	memset(&q, 0, sizeof(q));
+	flag = 0;
 	{
 	len = excludeCount * 2;
 	memcpy(q.name, excludeIds, len > 0x20 ? 0x20 : len);
@@ -54,8 +54,8 @@ unsigned int gm_FindFilteredEntity(unsigned short *entity, int filterFlags, int 
 			flag = 1;
 		}
 	}
-	count = 0x300;
 	found = 0;
+	count = 0x300;
 	i = gm_RandomMod(0x300);
 	while (!found && count != 0) {
 		if (gm_MatchesTargetFilter(*entity, i, &q, 0) != 0) {

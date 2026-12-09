@@ -35,11 +35,19 @@ struct Ent {
 	Vec3 x84;
 	char p90[0x158];
 	Slot* slots;
+#if defined(REBREW_GOLD)
+	char p1ec[4];
+	Ent* next;
+	char p1f4[8];
+	Ent* child;
+	char p200[0x18];
+#else
 	char p1ec[8];
 	Ent* next;
 	char p1f8[8];
 	Ent* child;
 	char p204[0x14];
+#endif
 	int kind;
 };
 

@@ -32,6 +32,8 @@ void cm_SendCopyEntityData(void*);
  * not already lock out, the fallback pass only accepts the first free one. */
 #if defined(REBREW_GOLD)
 #define ENTITY_TABLE_BASE 0x770b80
+#elif defined(REBREW_GOLDDE)
+#define ENTITY_TABLE_BASE 0x79cd40
 #else
 #define ENTITY_TABLE_BASE 0x7f4ca0
 #endif
