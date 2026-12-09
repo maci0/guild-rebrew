@@ -27,6 +27,9 @@ extern char str_menu_options_game[18];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c4a70: addresses read from its body (D18) */
 #define ADDR_774714 0x71d830
 #define ADDR_14AC4F8 0x1451458
+#elif defined(REBREW_GOLD)
+#define ADDR_774714 0x6f2358
+#define ADDR_14AC4F8 0x1441398
 #else
 #define ADDR_774714 0x774714
 #define ADDR_14AC4F8 0x14ac4f8
