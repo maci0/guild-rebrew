@@ -39382,3 +39382,18 @@ with `rebrew test --no-promote`: 22 of the 23 head rows match in full with their
 (`0x00416340` SIZE_MISMATCH 407/527).
 `rebrew lint --all-targets`: errors/warnings per target unchanged or better
 (Gold before [0, 1], after [0, 1]). Decision: user.
+
+## 2026-12-09 Gold: `_atexit` and `__getcwd` adopted as stock LIBC
+
+`rebrew library match` (stock MSVC 6.0 SP5 processor-pack LIBC, callee resolution on) found two unreconstructed Gold
+rows that are stock library code:
+
+- `0x5e0c51` (18 bytes) is `_atexit` from `onexit.obj`: unique byte match, and its one call (+5) goes to `0x5e0be4`,
+  which callee resolution supports as `__onexit`.
+- `0x5eace9` (19 bytes) is `__getcwd` from `getcwd.obj`: its one call (+11) goes to `0x5eacfc`, supported as
+  `__getdcwd`; the wide-character twin `__wgetcwd` would call `__wgetdcwd`, which callee resolution contradicts.
+
+Both were adopted with `rebrew library adopt <va> --symbol <name>` under each preview's digest. Left out on purpose:
+`0x5eaa27` (`__mbschr`; its callee `0x5df100` is not yet identified as `_strchr`), `0x5e0270` (`__CIasin`/`__CIacos`/
+`__CIatan`/`__CIsin` share one body) and `0x5e7f6a` (`__atodbl` or `__atoflt`), where the bytes alone do not decide.
+`rebrew lint --all-targets`: Gold errors/warnings before [0, 1], after [0, 1]. Decision: user.

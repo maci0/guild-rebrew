@@ -698767,24 +698767,11 @@ kind = "LIBRARY"
 ["GOLD.0x005eace9"]
 size = 19
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005eace9".verification]
-source_hash = "ca7dcea94ab5ae53ede49d59d6a075dd4f6b15ae80fbe808ed36e3f89370c983"
-reference_hash = "d0b6df6f480cc23d2d65dfed3eeab663c77133d483eef0adaa32ebbd60d788f4"
-reference_size = "19"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5eace9"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "3105b49e441541d97acf852513a4cb1e158dbeaa00082866738fc5fc02698927"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-22T23:18:22+00:00"
+updated_at = "2026-12-08T21:35:08+00:00"
+file = "src/library_libc.h"
+symbol = "__getcwd"
+name = "_getcwd"
+kind = "LIBRARY"
 
 [["GOLD.0x005eace9".binding_history]]
 action = "retire"
@@ -698819,6 +698806,38 @@ writer = "test"
 measured_at = "2026-10-22T23:18:22+00:00"
 
 ["GOLD.0x005eace9".binding_history.replacement]
+
+[["GOLD.0x005eace9".binding_history]]
+action = "rebind"
+reason = "Stock MSVC 6.0 SP5 processor-pack LIBC getcwd.obj __getcwd: `rebrew library match` byte match (19 bytes); its one call (+11) goes to 0x5eacfc, supported as __getdcwd; the wide-character twin __wgetcwd would call __wgetdcwd, which callee resolution contradicts."
+changed_at = "2026-12-08T21:35:08.127564+00:00"
+counterpart_va = 0
+
+["GOLD.0x005eace9".binding_history.previous]
+size = 19
+
+["GOLD.0x005eace9".binding_history.previous.verification]
+source_hash = "ca7dcea94ab5ae53ede49d59d6a075dd4f6b15ae80fbe808ed36e3f89370c983"
+reference_hash = "d0b6df6f480cc23d2d65dfed3eeab663c77133d483eef0adaa32ebbd60d788f4"
+reference_size = "19"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5eace9"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "3105b49e441541d97acf852513a4cb1e158dbeaa00082866738fc5fc02698927"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-22T23:18:22+00:00"
+
+["GOLD.0x005eace9".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__getcwd"
+name = "_getcwd"
+kind = "LIBRARY"
 ["GOLD.0x005dedf8"]
 size = 19
 updated_by = "rehome"
@@ -710083,25 +710102,12 @@ symbol = "_fcn_00475fe0"
 kind = "FUNCTION"
 ["GOLD.0x005e0c51"]
 size = 18
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:44:35+00:00"
-
-["GOLD.0x005e0c51".verification]
-source_hash = "09f1a14feb2cdd9028b604b6386b428901a7c2802d4b1a77c0a0858d1a4ecd8e"
-reference_hash = "ff036d10df58cdafdf987ec88a29521224a828a1124319e592e38a2e74de0d7f"
-reference_size = "65"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5e0c51"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "d8ac5de7b23041c49d73da2bcf9854845f09001515c95f051e8ebad149a433ac"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:01+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-08T21:34:45+00:00"
+file = "src/library_libc.h"
+symbol = "_atexit"
+name = "atexit"
+kind = "LIBRARY"
 
 [["GOLD.0x005e0c51".binding_history]]
 action = "retire"
@@ -710136,6 +710142,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005e0c51".binding_history.replacement]
+
+[["GOLD.0x005e0c51".binding_history]]
+action = "rebind"
+reason = "Stock MSVC 6.0 SP5 processor-pack LIBC onexit.obj _atexit: `rebrew library match` unique byte match (18 bytes); its one call (+5) goes to 0x5e0be4, which callee resolution supports as __onexit."
+changed_at = "2026-12-08T21:34:45.793946+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e0c51".binding_history.previous]
+size = 18
+
+["GOLD.0x005e0c51".binding_history.previous.verification]
+source_hash = "09f1a14feb2cdd9028b604b6386b428901a7c2802d4b1a77c0a0858d1a4ecd8e"
+reference_hash = "ff036d10df58cdafdf987ec88a29521224a828a1124319e592e38a2e74de0d7f"
+reference_size = "65"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5e0c51"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "d8ac5de7b23041c49d73da2bcf9854845f09001515c95f051e8ebad149a433ac"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005e0c51".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "_atexit"
+name = "atexit"
+kind = "LIBRARY"
 ["GOLD.0x004ebf60"]
 size = 65
 updated_by = "test"
