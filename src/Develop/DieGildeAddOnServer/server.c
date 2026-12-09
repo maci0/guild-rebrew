@@ -2282,9 +2282,10 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
 		tbl = (int*) OFFICE_STAT_BASE;
 		do {
 			if (gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164)) == *tbl) {
-				v = *(float*) ((i + j * 10) * 4 + OFFICE_STAT_VALUE);
+				code = i + j * 10;
+				v = ((float*) OFFICE_STAT_VALUE)[code];
 				if (buildingQual >= 2) {
-					v = v + (float) abs((int) v);
+					v += (float) abs((int) ((float*) OFFICE_STAT_VALUE)[code]);
 				}
 				break;
 			}
@@ -2305,21 +2306,30 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
 		code = (code & 0x200) ? 0x23 : 0;
 	}
 	if (code != 0) {
-		if ((*(int*) (actor + 0x1cc) & 0x3c00) == 0) {
-			v7 = (*(int*) (actor + 0x1cc) & 0x200) ? 0x23 : 0;
-			if (v7 == 0) {
-				j = 0;
-				tbl = (int*) OFFICE_RANK_BASE;
-				do {
-					if (*tbl == code) {
-						v = v + *(float*) ((amt_GetOfficeGroup(*(unsigned char*) (actor + 0x166)) + j * 10) * 4 +
-								   OFFICE_RANK_VALUE);
-						break;
-					}
-					tbl += 10;
-					j++;
-				} while ((int) tbl < ADDR_665260);
-			}
+		v7 = *(int*) (actor + 0x1cc);
+		if (v7 & 0x1000) {
+			v7 = 0x26;
+		} else if (v7 & 0x2000) {
+			v7 = 0x27;
+		} else if (v7 & 0x800) {
+			v7 = 0x25;
+		} else if (v7 & 0x400) {
+			v7 = 0x24;
+		} else {
+			v7 = (v7 & 0x200) ? 0x23 : 0;
+		}
+		if (v7 == 0) {
+			j = 0;
+			tbl = (int*) OFFICE_RANK_BASE;
+			do {
+				if (*tbl == code) {
+					v = v + *(float*) ((amt_GetOfficeGroup(*(unsigned char*) (actor + 0x166)) + j * 10) * 4 +
+							   OFFICE_RANK_VALUE);
+					break;
+				}
+				tbl += 10;
+				j++;
+			} while ((int) tbl < ADDR_665260);
 		}
 		if (buildingQual >= 3) {
 			v = v + 10.0f;
