@@ -38,12 +38,12 @@ void cm_SendCopyEntityData(Msg5c23b0*);
 int d2_ShowModalMessageBox(int, int);
 void d2_DestroyForm(int);
 
+extern char* txt_SellBuildingConfirmMsg;
+
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a47f0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x810154
-#define ADDR_14AB238 0x6a0145
 #else
 #define ADDR_8680B4 0x8680b4
-#define ADDR_14AB238 0x14ab238
 #endif
 /* ADDRESS: GOLDTL 0x005c23b0 */
 /* ADDRESS: GOLDDE 0x005a47f0 */
@@ -85,7 +85,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			m.other = e->entity_id.s32;
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData(&m);
-			d2_ShowModalMessageBox(*(int*) ADDR_14AB238, 0);
+			d2_ShowModalMessageBox((int) txt_SellBuildingConfirmMsg, 0);
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction == 1) {

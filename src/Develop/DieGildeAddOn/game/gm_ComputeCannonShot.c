@@ -138,9 +138,9 @@ int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	gm_CachedCannonBuildingId = *(int*) (building + 1);
 	gm_CannonShotDamage = shot.res.amount;
 	gm_CannonShotCost = shot.res.cost;
-	gm_CannonAmmoKind = shot.row + 1;
-	gm_CannonTrajectoryPtr = *(int*) &shot.trajectory;
 	gm_CannonShotPower = state;
+	gm_CannonTrajectoryPtr = *(int*) &shot.trajectory;
+	gm_CannonAmmoKind = shot.row + 1;
 	gm_CannonFxIndex = shot.col;
 	*(CannonMassEntry*) ADDR_7728A0 = shot.entry;
 #else
