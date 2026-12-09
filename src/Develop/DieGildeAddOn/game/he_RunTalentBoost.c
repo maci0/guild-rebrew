@@ -40,6 +40,7 @@ void he_RunTalentBoost(char* actionRecord)
 	int fn;
 	char* fp;
 
+	row = 0;
 	if (((HE_ACTION_RECORD*) actionRecord)->f_70 != -2) {
 		if (((HE_ACTION_RECORD*) actionRecord)->f_70 != 0) {
 			return;

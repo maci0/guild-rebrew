@@ -22,6 +22,7 @@ char d3_BindObjectTrackNodes(char* obj)
 	int i;
 	int j;
 
+	n = 0;
 	if (obj == 0) {
 		return 0;
 	}
