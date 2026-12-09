@@ -26,7 +26,7 @@ unsigned short gm_RandomMod(int n);
 int gm_QueryEntities(int, int, int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int ai_SelectRankedCandidates(char* e, int a, int* p, int b, float r, unsigned short* out);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 
 /* ADDRESS: GOLD 0x00490340 */
 /* ADDRESS: GOLDTL 0x0048f8f0 */
@@ -73,7 +73,7 @@ int ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
 		out = -1;
-		ai_FindEntityInFavorRange(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0, f, 0, 100.0f, &out);
+		((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0, f, 0, 100.0f, &out);
 		if (out == -1)
 			return 0;
 		b2->b = out;

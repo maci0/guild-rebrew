@@ -10,7 +10,7 @@ typedef struct F8 {
 
 char* gm_LookupEntityRecordById(int id);
 int gm_HasActiveSpecialObject(char* h, int n);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 int gm_ResolveEntityById(void** out, int a, int b, int id);
 unsigned short gm_RandomMod(int n);
 int gm_CalcPersonWealth(unsigned short id);
@@ -40,7 +40,7 @@ int gm_HandleMsg11GrantBonus(int* request)
 		return 0x400;
 	f.mask = 0x400000;
 	f.b = 0;
-	if (ai_FindEntityInFavorRange(h, 6, f, 0, 100.0f, &x) == 0)
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(h, 6, f, 0, 100.0f, &x) == 0)
 		return 0x400;
 	if (gm_ResolveEntityById((void**) &y, 0, 0, x) == 0)
 		return 0x400;

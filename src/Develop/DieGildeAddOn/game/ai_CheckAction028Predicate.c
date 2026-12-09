@@ -13,7 +13,7 @@ typedef struct F8 {
 } F8;
 /* SIZE 0x8 */
 
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 char* gm_StartFilteredEntitySearch(int a, int b, int id);
 
 
@@ -31,9 +31,9 @@ int ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3, char* 
 	f.mask = 0x807d4190;
 	f.b = 1;
 	if (ai_FeudTargetEntity != 0) {
-		ai_FindEntityInFavorRange(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found);
+		((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found);
 	}
-	if (found == -1 && ai_FindEntityInFavorRange(actor, 6, f, 0, gm_RandomMod(0x20) + 32.0f, &found) == 0) {
+	if (found == -1 && ((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(actor, 6, f, 0, gm_RandomMod(0x20) + 32.0f, &found) == 0) {
 		return 0;
 	}
 	q = gm_StartFilteredEntitySearch(1, 1, found);

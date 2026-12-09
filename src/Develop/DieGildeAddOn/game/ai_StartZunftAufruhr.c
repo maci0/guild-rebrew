@@ -15,7 +15,7 @@ unsigned short gm_RandomMod(int n);
 int amt_CanUpgradeBuildingTier2(char* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int gm_GetSeasonTreasury(char* e, char k);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 
 
 /* ADDRESS: GOLDTL 0x0049fa80 */
@@ -61,7 +61,7 @@ int ai_StartZunftAufruhr(int a1, char* e, int a3, char* out)
 	}
 	f.mask = 0x807d4190;
 	f.b = 1;
-	if (ai_FindEntityInFavorRange(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x20) + 0x20), &targetId) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&target), 0, 0, targetId);

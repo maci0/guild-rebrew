@@ -62,7 +62,7 @@ int d2_CheckActionBlocker(char*, int);
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void gm_ModifyHealth(int, int);
-int ai_FindEntityInFavorRange(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 int cm_SendCopyEntityData(FORGE_EVIDENCE_REQ*);
 void d3snd_PlaySoundEffect(int, int, char*, int);
 
@@ -215,7 +215,7 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 							n = -1;
 							f.mask = 0x7b4c4a0;
 							f.b = 0;
-							ai_FindEntityInFavorRange(
+							((int (*)(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*)) ai_FindEntityInFavorRange)(
 							    (unsigned short*) (gm_EntitySlotTable +
 							                       (unsigned int) gm_LocalPlayerSlot *
 							                           0x21c),

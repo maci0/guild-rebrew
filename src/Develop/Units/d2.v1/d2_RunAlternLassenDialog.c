@@ -37,7 +37,7 @@ struct f8_s {
     int b;
 };
 
-extern int ai_FindEntityInFavorRange(unsigned short*, int, struct f8_s, int, float, int*);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 extern int cm_SendCopyEntityData(char*);
 extern int sub_4c4450(int);
 extern int main_RunFrameLoop(int, int);
@@ -142,7 +142,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
                             selected = -1;
                             f.mask = 0x7b4c4a0;
                             f.b = 0;
-                            ai_FindEntityInFavorRange((unsigned short*) ((int) gm_EntitySlotTable + word_774970 * 0x21c),
+                            ((int (*)(unsigned short*, int, struct f8_s, int, float, int*)) ai_FindEntityInFavorRange)((unsigned short*) ((int) gm_EntitySlotTable + word_774970 * 0x21c),
                                 0, f, 0, 100.0f, &selected);
                             ((HE_MESSAGE_89*) msg)->f_58 = selected;
                         }

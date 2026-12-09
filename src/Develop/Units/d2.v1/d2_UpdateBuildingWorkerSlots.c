@@ -32,7 +32,7 @@ int d2_ShowTxt(int x, int y, char* text, int win);
 #endif
 void d2_SetElementEnabled(int id, int flag);
 void d2_SetForm(int screen, int flag);
-void d2_AddDisplayCounter(int key, int amount);
+void d2_AddDisplayCounter(int key, int amt);
 void d3snd_PlayObjectClickSound(char* entity);
 int gm_MapEntityToCategorySlot(int key);
 void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
@@ -245,7 +245,7 @@ label_529d30:
 				if (!(*(char*) (v13[2] * 0x21c + (WORKER_ENTITY_BASE + 0x188)))) {
 					d2_SetElementValue(v13[-2], 0);
 				} else {
-					d2_AddDisplayCounter(*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)
+					((void (*)(int key, int amount)) d2_AddDisplayCounter)(*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)
 						[v13[-2]].value_008), 1);
 					d2_SetElementValue(v13[-2], 1);
 				}

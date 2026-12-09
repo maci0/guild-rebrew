@@ -30,7 +30,7 @@ int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
 void d2_SetElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
-void d2_AddDisplayCounter(int, int);
+void d2_AddDisplayCounter(int key, int amt);
 float gm_GetEntityHealthRatio(char*);
 
 /* ADDRESS: GOLDTL 0x005c6a10 */
@@ -153,7 +153,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 			continue;
 		for (j = 0; j < 6; j++) {
 			if (d2_TrainingRows[i].item[j].button != -1 && d2_GetControlValue(d2_TrainingRows[i].item[j].button)) {
-				d2_AddDisplayCounter(d2_TrainingRows[i].item[j].objekt_id + 0xdf,
+				((void (*)(int, int)) d2_AddDisplayCounter)(d2_TrainingRows[i].item[j].objekt_id + 0xdf,
 					d2_GetControlValue(d2_TrainingRows[i].item[j].button));
 				built = 1;
 			}

@@ -10,7 +10,7 @@ typedef struct Msg {
 } Msg;
 /* SIZE 0x18 */
 
-int ai_FindMissingBuildingUpgrade(int* x, int* y, void* home, int a4);
+unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x00498570 */
@@ -22,7 +22,8 @@ int ai_StartWohnsitzUpgraden(int unused, char* e, int y, Msg* out1, Msg* out2)
 	int x;
 	int r;
 
-	if (e[2] != 3 && (y || out1->type == 0) && *(char**) (e + 0x170) && out1->type == 0 && ai_FindMissingBuildingUpgrade(&x, &y, *(char**) (e + 0x170), 0)) {
+	if (e[2] != 3 && (y || out1->type == 0) && *(char**) (e + 0x170) && out1->type == 0 && ((int (*)(int* x, int* y, void* home, int a4))
+	    ai_FindMissingBuildingUpgrade)(&x, &y, *(char**) (e + 0x170), 0)) {
 		b.type = 2;
 		b.a = x;
 		b.b = 1;

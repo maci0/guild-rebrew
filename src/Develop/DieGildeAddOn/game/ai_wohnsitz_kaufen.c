@@ -14,7 +14,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 int gm_CheckPrivilege(int, int, int);
-int ai_StartKreditNehmen(int, char*, int, char*, int);
+int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 int gm_CalculateGebaeudeValue(char*, int);
 int gm_GetSeasonTreasury(char*, char);
 int gm_BuyBuilding(int, int, int, char*, int);
@@ -189,7 +189,7 @@ fraction:
 	if ((double) (B - A) / (double) B < (double) (B - r) / (double) r * flt_neg_0_5 + 0.25f) {
 		*(int*) (decisionMsg + 8) = B - A;
 		*decisionMsg = 0x12;
-		return ai_StartKreditNehmen(0x10, entityRec, phaseFlag, decisionMsg, a5);
+		return ((int (*)(int, char*, int, char*, int)) ai_StartKreditNehmen)(0x10, entityRec, phaseFlag, decisionMsg, a5);
 	}
 	return 0;
 }

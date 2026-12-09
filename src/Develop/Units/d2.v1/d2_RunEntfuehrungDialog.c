@@ -15,7 +15,7 @@ typedef struct F8 {
 /* SIZE 0x8 */
 
 int d2_CheckActionBlocker(char* a1, int a2);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int d2_LoadForm(int a1, int a2, char* text);
 void d2_CenterDialogWindows(int a1);
@@ -61,7 +61,7 @@ int d2_RunEntfuehrungDialog(void* a0)
 	if (*(void**) ((char*) a0 + 0x170) == 0) {
 		f.mask = 0x4080a0;
 		f.b = 0;
-		if (ai_FindEntityInFavorRange(a0, 0, f, 0, 100.0f, &found) == 0)
+		if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(a0, 0, f, 0, 100.0f, &found) == 0)
 			return 0;
 		p = gm_StartFilteredEntitySearch(1, 1, found);
 	} else {

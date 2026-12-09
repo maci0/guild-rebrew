@@ -20,7 +20,7 @@ struct anim_406410 {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-void d3_SetAnimFrame(int h, struct anim_406410* a, int n);
+void d3_SetAnimFrame(int object, char* animState, int index);
 int d3_GetContextIndex(char* p);
 void d3_SelectSceneContext(int a, int b);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -40,7 +40,7 @@ void ch_RunAnimationEvent(char* ev)
 				a = ch_AttachAni(*(char**) (ev + 0x14), ev + 0xf0, 1);
 				*(struct anim_406410**) (obj + 0x70) = a;
 				*(struct anim_406410**) (obj + 0x74) = a;
-				d3_SetAnimFrame(*(int*) (obj + 0x34), a, -1);
+				((void (*)(int h, struct anim_406410* a, int n)) d3_SetAnimFrame)(*(int*) (obj + 0x34), a, -1);
 			} else {
 				a = ch_AttachAni(*(char**) (ev + 0x14), ev + 0xf0, 1);
 				*(struct anim_406410**) (obj + 0x70) = a;

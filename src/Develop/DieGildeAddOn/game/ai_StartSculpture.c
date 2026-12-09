@@ -4,7 +4,7 @@ int gm_GetTypeProductValue(int k);
 int gm_CalcBuildingCost(char* e, int k);
 int gm_SumQueryEntryValues(int a, char b);
 int ai_PrepareBuildSite(int action, char* e, int a, char* b, char* c, int d);
-int ai_StartKreditNehmen(int a, char* e, int b, char* out1, char* out2);
+int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 int _ftol(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -47,7 +47,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 								if ((float) d / (float) need < 0.25f) {
 									*(unsigned char*) out1 = 0x12;
 									*(int*) (out1 + 8) = d;
-									return ai_StartKreditNehmen(0x43, e, 0, out1, out2);
+									return ((int (*)(int a, char* e, int b, char* out1, char* out2)) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 								}
 							} else {
 								*(Rec6*) out1 = rec2;
@@ -68,7 +68,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 							if ((float) d / (float) need < 0.25f) {
 								*(unsigned char*) out1 = 0x12;
 								*(int*) (out1 + 8) = d;
-								return ai_StartKreditNehmen(0x43, e, 0, out1, out2);
+								return ((int (*)(int a, char* e, int b, char* out1, char* out2)) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 							}
 						} else {
 							*(Rec6*) out1 = rec1;

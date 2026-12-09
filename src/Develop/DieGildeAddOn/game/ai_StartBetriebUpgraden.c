@@ -16,8 +16,8 @@ typedef struct F8 {
 } F8;
 /* SIZE 0x8 */
 
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 void gm_ResolveEntityById(void** out, int, int, int id);
 
@@ -52,11 +52,11 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	one = 1;
 	f.mask = 0xa07d7bb0;
 	f.b = one;
-	if (ai_FindEntityInFavorRange(actor, 4, f, 0, 100.0f, &found) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&building), 0, 0, found);
-	if (ai_FindMissingBuildingUpgrade(&v0, &v1, building, 0) == 0) {
+	if (((int (*)(int* a, int* b, char* q, int c)) ai_FindMissingBuildingUpgrade)(&v0, &v1, building, 0) == 0) {
 		return 0;
 	}
 	b1.kind = 2;

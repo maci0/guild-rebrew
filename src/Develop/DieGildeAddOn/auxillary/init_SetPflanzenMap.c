@@ -9,7 +9,7 @@ extern char s_6815c8[];
 extern char s_7e1ae0[];
 
 extern void* plt_FindPlantInfo(int);
-extern void* d3_LoadObjectFile(char*, int, int);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 extern void ReportClientMessage(char*);
 extern void d3_SetNodePosition(void*, float*);
 
@@ -46,7 +46,7 @@ void init_SetPflanzenMap(char* a0, int a1)
 			n = 1;
 		sprintf(b1, s_681608, s_7e1ae0, info + 2, n);
 	}
-	obj = d3_LoadObjectFile(b1, 0, 0);
+	obj = ((void* (*)(char*, int, int)) d3_LoadObjectFile)(b1, 0, 0);
 	if (obj == NULL) {
 		sprintf(b2, s_6815c8, b1);
 		ReportClientMessage(b2);

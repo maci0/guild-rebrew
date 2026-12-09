@@ -15,7 +15,7 @@ void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int a, int b, char c, int n);
 void cm_SendCopyEntityData(char* msg);
-int amt_ExecGebaeudeBauen(char* actor, char* building_spec, char* target_arg);
+int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00487700 */
@@ -49,7 +49,7 @@ int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg)
 		cm_SendTraceEnd(str_building_upgrade);
 		return 0x13;
 	}
-	if (amt_ExecGebaeudeBauen(actor, building_spec, target_arg) != 0) {
+	if (((int (*)(char* actor, char* building_spec, char* target_arg)) amt_ExecGebaeudeBauen)(actor, building_spec, target_arg) != 0) {
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x1000000, 0);
 		return 0x13;
 	}

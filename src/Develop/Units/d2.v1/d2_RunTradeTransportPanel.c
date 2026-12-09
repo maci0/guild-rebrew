@@ -65,7 +65,7 @@ int d2_GetControlValue(int);
 int gm_GetStorageSlotCapacity(int, int);
 int d2_AddWindowField(int, int, int, int, int);
 int d2_UpdateActiveItemSlots(void);
-int d2_AddDisplayCounter(int, int);
+void d2_AddDisplayCounter(int key, int amt);
 int d2_CanCloseWindowDuringTutorial(void);
 void d3_EndCameraAndUiMode(void);
 float gm_GetSeasonPrice(int, int);
@@ -972,7 +972,7 @@ l_da9:
 			idx = (int) e->fD8;
 			do {
 				if (*(int*) idx != -1) {
-					d2_AddDisplayCounter(d2_Controls[*(int*) idx].f08,
+					((int (*)(int, int)) d2_AddDisplayCounter)(d2_Controls[*(int*) idx].f08,
 					             d2_GetControlValue(*(int*) idx));
 				}
 				idx += 4;

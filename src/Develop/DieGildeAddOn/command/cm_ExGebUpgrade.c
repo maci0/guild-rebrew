@@ -36,7 +36,7 @@ void gv_UpgradeField(unsigned char*);
 int vfs_ResolvePath(char*, int, int, char*);
 void d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
-int d3_LoadObjectFile(char*, int, int);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_TransformDirection(char*, float*, float*);
 float d3_SignedPlanarAngle(float*, float*);
 void d3_SetNodePosition(char*, int*);
@@ -132,7 +132,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	d3_SelectSceneContext(0, 1);
 	h = upgradeBuilding->f_61.s32;
 	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (int*) vec);
-	obj = d3_LoadObjectFile(path, 0, 0);
+	obj = ((int (*)(char*, int, int)) d3_LoadObjectFile)(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		ReportClientMessage(name);

@@ -32,7 +32,7 @@ int gm_SumQueryEntryValues(int, unsigned char);
 unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_CalcBuildingRepairCost(char*, int);
-int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
+unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 int gm_GetSeasonTreasury(char*, unsigned char);
 float gm_GetSeasonPrice(int, unsigned char);
 
@@ -105,7 +105,7 @@ int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 			goto sell;
 		}
 	}
-	if (ai_FindMissingBuildingUpgrade(&a2, &a0, (char *) w, 0)) {
+	if (((int (*)(int* a, int* b, char* q, int c)) ai_FindMissingBuildingUpgrade)(&a2, &a0, (char *) w, 0)) {
 		flag = 1;
 		c.kind = 2;
 		c.a = a2;

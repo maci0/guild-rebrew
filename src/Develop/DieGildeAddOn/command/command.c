@@ -5515,7 +5515,7 @@ int cm_ExCreateGeb(int cmd, char* result)
 #if !defined(REBREW_SERVER)
 extern void* vfs_RootDir;
 int vfs_ResolvePath(char* path, int a, int b, char* out);
-int d3_LoadObjectFile(char* path, int a, int b);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(int h, void* p);
 void d3_SetObjectRotation(int h, void* p);
 void d3_SetObjectGroundPosition(int h, void* p);
@@ -5593,7 +5593,7 @@ load:
 	pos[0] = *(int*) (request + 0x19);
 	pos[1] = *(int*) (request + 0x1d);
 	pos[2] = *(int*) (request + 0x21);
-	handle = d3_LoadObjectFile(path, 0, 0);
+	handle = ((int (*)(char* path, int a, int b)) d3_LoadObjectFile)(path, 0, 0);
 	if (handle == 0) {
 		sprintf(name,
 		        "cm_ExCreateGeb(): Could not load 3D-Object-Group '%s'...",

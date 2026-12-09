@@ -25,7 +25,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_SendSlotAddNCta(void*);
 int gm_RandomMod(int);
-int ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 void gm_ResolveEntityById(void**, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0048e5b0 */
@@ -75,7 +75,7 @@ int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
 
 	f.mask = 0xe07c43b4;
 	f.b = 1;
-	if (ai_FindEntityInFavorRange(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
+	if (((int (*)(char*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) &a1, 0, 0, out);

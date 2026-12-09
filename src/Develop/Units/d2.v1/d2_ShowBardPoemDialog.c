@@ -17,7 +17,7 @@ void d2_DestroyForm(int);
 void d2_SetForm(int, int);
 void d2_SetOverlayAnimation(int, int);
 BARD_EVENT* gm_GetBardEventEntry(unsigned short);
-void gm_ApplyBardPoemEffect(unsigned char*, int, unsigned short);
+void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3);
 int io_AppendText(char*, ...);
 void d2_InitWindowBounds(int);
 int main_RunFrameLoop(void*, int);
@@ -93,7 +93,7 @@ void d2_ShowBardPoemDialog(void)
 				d2_DialogCloseRequested = 1;
 			} else if (d2_DialogButtonAction != -1) {
 				if (d2_DialogButtonAction == BARD_ACCEPT_ACTION) {
-					gm_ApplyBardPoemEffect((unsigned char*)
+					((void (*)(unsigned char*, int, unsigned short)) gm_ApplyBardPoemEffect)((unsigned char*)
 					    ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(int) gm_LocalPlayerSlot]), (int) e2,
 					    elem->f_ac.u16);
 					r = 1;

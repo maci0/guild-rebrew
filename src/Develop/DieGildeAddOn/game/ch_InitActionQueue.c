@@ -12,7 +12,7 @@ extern char str_empty[];
 
 int ch_ExecPlayAnimation();
 int ch_RunStandUpAnimation();
-int ch_DroppingObject();
+void ch_DroppingObject(char* ev);
 int ch_ExecTurnTowards();
 int ch_Move2Universe();
 int ch_ExecuteTurn90();

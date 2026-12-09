@@ -37,7 +37,7 @@ extern char* ai_FeudTargetEntity;
 int gm_RandomMod(int n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 int ai_SelectRankedCandidates(char* e, int a, unsigned int* colors, int c, float r, unsigned short* ids);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049b1f0 */
@@ -142,8 +142,8 @@ occupied:
 		f.b = 1;
 		found = -1;
 		if (ai_FeudTargetEntity == 0 ||
-			(ai_FindEntityInFavorRange(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found), found == -1)) {
-			if (ai_FindEntityInFavorRange(e, 6, f, 0, (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
+			(((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found), found == -1)) {
+			if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
 				return 0;
 			}
 		}

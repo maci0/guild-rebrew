@@ -14,7 +14,7 @@ extern int hst_DueEventEndOffset;
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
-int hst_ParseDate(int pos, int k, Val* v, char* buf);
+int hst_ParseDate(int key, int flags, int* out, char* text);
 void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004b1a20 */
@@ -107,7 +107,7 @@ int hst_TriggerDueEvent(void)
 			rep stosb
 		}
 	}
-	if (hst_ParseDate(pos, 4, &v, buf) == 0) {
+	if (((int (*)(int pos, int k, Val* v, char* buf)) hst_ParseDate)(pos, 4, &v, buf) == 0) {
 		return 0;
 	}
 	do {
@@ -126,7 +126,7 @@ int hst_TriggerDueEvent(void)
 			return 0;
 		}
 		pos += 6;
-		if (hst_ParseDate(pos, 4, &v, buf) == 0) {
+		if (((int (*)(int pos, int k, Val* v, char* buf)) hst_ParseDate)(pos, 4, &v, buf) == 0) {
 			return 0;
 		}
 	} while (hst_DueEventReadOffset < hst_DueEventEndOffset);

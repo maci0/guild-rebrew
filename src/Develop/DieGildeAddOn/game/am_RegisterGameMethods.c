@@ -46,7 +46,7 @@ int am_RunBuergermeisterUpgrade(void);
 int ai_StartBuergermeisterKerker(void);
 int ai_StartBaumeister(void);
 int ai_RunDunkleEcke(char* e, char* a, char* b);
-int ai_StartKreditNehmen(void);
+int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3, unsigned char* e, int skip, int* a6, int* a7);
 int ai_RunChangeProfession(char* a, char* b, int c);
 int ai_RunZunftAufruhr(int a, char* e);

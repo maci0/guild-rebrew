@@ -41,7 +41,7 @@ extern char* ai_FeudTargetEntity;
 unsigned short gm_RandomMod(int n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 
 /* Slot chooser for the execution scene. A fifteen-entry slot table is matched
  * against the entity's inventory; its total, blocked and free counts
@@ -140,9 +140,9 @@ int ai_StartAlchemistryItems(int kind, char* e, int busy, Msg* a, Msg* b)
 				f.b = 1;
 				out = -1;
 				if (ai_FeudTargetEntity != 0) {
-					ai_FindEntityInFavorRange(ai_FeudTargetEntity, 4, f, 0, 100.0f, &out);
+					((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &out);
 				}
-				if (out != -1 || ai_FindEntityInFavorRange(e, 6, f, 0, (float) gm_RandomMod(0x20) + 16.0f, &out)) {
+				if (out != -1 || ((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 6, f, 0, (float) gm_RandomMod(0x20) + 16.0f, &out)) {
 					b->type = 4;
 					b->a = out;
 					b->b = -1;

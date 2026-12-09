@@ -35,7 +35,7 @@ typedef struct F8 {
 	int b;
 } F8;
 
-int ai_FindEntityInFavorRange(unsigned short*, int, F8, float, float, int*);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: str_Spy_Killer at 0x55d324/0x55d3cc */
@@ -233,7 +233,7 @@ void he_RunAssassinAction(char* e)
 		}
 		f.mask = 0xa7f4c7a0;
 		f.b = 1;
-		ai_FindEntityInFavorRange((unsigned short*) h, 0, f, 0.0f, 100.0f, (int*) (e + 0xac));
+		((int (*)(unsigned short*, int, F8, float, float, int*)) ai_FindEntityInFavorRange)((unsigned short*) h, 0, f, 0.0f, 100.0f, (int*) (e + 0xac));
 		((HE_ACTION_RECORD*) e)->f_c4.s32 = -1;
 		((HE_ACTION_RECORD*) e)->f_c8.s32 = 0;
 		cm_SendCancelCharacterActions(q->entity_id.s32);

@@ -32,7 +32,7 @@ int gm_GetSeasonTreasury(char* e, unsigned char flag);
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 unsigned short gm_RandomMod(int a);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 void gm_ResolveEntityById(int* out, int a, int b, int id);
 int he_HasNoActiveAction0x88(char* obj, char* e);
 int gm_CalculateGebaeudeValue(int* p, int n);
@@ -105,9 +105,9 @@ int ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* out2)
 		ff.b = 1;
 		id = -1;
 		if (ai_FeudTargetEntity != 0) {
-			ai_FindEntityInFavorRange(ai_FeudTargetEntity, 4, ff, 0, 100.0f, &id);
+			((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, ff, 0, 100.0f, &id);
 		}
-		if (id != -1 || ai_FindEntityInFavorRange(entity, 6, ff, 0, (float)gm_RandomMod(0x20) + 19.0f, &id) != 0) {
+		if (id != -1 || ((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(entity, 6, ff, 0, (float)gm_RandomMod(0x20) + 19.0f, &id) != 0) {
 			gm_ResolveEntityById(&targetRec, 0, 0, id);
 			if (targetRec != 0) {
 				if (((BUILDING_RECORD*) targetRec)->slot_index.u16 != 0xffff) {

@@ -27,7 +27,7 @@ int gm_QueryEntities(int, int, ...);
 void gm_FindRecordById(int);
 int gm_NextEntityQueryMatch(void);
 void d3_TransformPoint(int, int, void *);
-int d3_LoadObjectFile(char *, int, int);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(int, void *);
 void d3sm_Rebuild(int, int);
 int gm_GetBuildingTechEffect(int, int, int);
@@ -415,7 +415,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 					default:
 						break;
 					}
-					e = d3_LoadObjectFile(buf, 0, 0);
+					e = ((int (*)(char *, int, int)) d3_LoadObjectFile)(buf, 0, 0);
 					d3_SetNodePosition(e, pathbuf);
 					*(int *) (e + 0x204) = ent;
 					for (j = 0; j < 3; j++) {

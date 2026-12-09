@@ -649167,29 +649167,29 @@ updated_by = "test"
 updated_at = "2026-11-30T01:11:52+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 86.04651162790698
+similarity = 86.046511
 
 ["GOLDTL.0x004b3720".verification]
 source_hash = "bab8bb3e84180b120b13a77295af1c4725c71f25d0d10eefc6b849c3964ca491"
 reference_hash = "10677cb6017047badb879debd64a340b23909f3dd2f387d3be0e5da6f3731229"
 reference_size = "239"
 headers_hash = "b1dc0e16019f90983695b6a6759262452b10a9105cd2d75e5697b72d06002321"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4b3720"
 context_hash = ""
 defines = "(none)"
-input_hash = "956a38226e79485966e7bfe110574284e4bb6ac94d52b25031df69a069f81574"
+input_hash = "5c81e572e350dd426db25a48b3e04a1fa8884998717534081d45cfe05d8e6376"
 aligned_pairs = 74
 target_instructions = 86
 candidate_instructions = 86
 hunks = 13
-similarity = 86.04651162790698
-writer = "verify"
+similarity = 86.046511
 status = "NEAR_MATCHING"
-measured_at = "2026-12-08T17:52:17+00:00"
+writer = "test"
+measured_at = "2026-12-09T01:23:17+00:00"
 
 [["GOLDTL.0x004b3720".status_history]]
 old_status = "STUB"
@@ -753276,29 +753276,29 @@ name = "hst_ReadNextChronicleEntry"
 symbol = "_hst_ReadNextChronicleEntry"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 86.04651162790698
+similarity = 86.046511
 
 ["GOLD.0x004b35e0".verification]
-source_hash = "bab8bb3e84180b120b13a77295af1c4725c71f25d0d10eefc6b849c3964ca491"
+source_hash = "a48458fb2b653263a687745bd2607315a20316a21ae98201aa4e7f12e454c50b"
 reference_hash = "e06ac7d616ffabfc86f9cc75c09aac4efbf31f08b16c55fda9f87c57a3e8d5f3"
 reference_size = "239"
 headers_hash = "b1dc0e16019f90983695b6a6759262452b10a9105cd2d75e5697b72d06002321"
-compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+compiler_hash = "a88534d7181a4483d48bb545271bd128dd4819e00b645381894772cfe4ef61ff"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4b35e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e6b7a9012bc14509b73fdc4e64392904702f9ffee4fdd75eb7bdccb39ee7d26b"
+input_hash = "3e98290911302f44055f80bfa131c756c005bc542b93b60e7cea43325a49caae"
 aligned_pairs = 74
 target_instructions = 86
 candidate_instructions = 86
 hunks = 13
-similarity = 86.04651162790698
-writer = "verify"
+similarity = 86.046511
 status = "NEAR_MATCHING"
-measured_at = "2026-12-08T17:53:23+00:00"
+writer = "test"
+measured_at = "2026-12-09T01:23:40+00:00"
 
 [["GOLD.0x004b35e0".binding_history]]
 action = "retire"
@@ -878248,7 +878248,7 @@ source_hash = "d9cff74fdbeb8095617e0c0d62845e75e630ebf2a149747983b9a2ea8a5dd6fc"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4aafd4. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_TriggerDueEvent.c".hst_TriggerDueEvent.GOLD]
-source_hash = "84415bc9f6a65708f1afb535b2ee4699822c9767cb5b2535d87f1b7641c41f55"
+source_hash = "83ede58cb9c9289a6954c9d338a248c4ba2e9d9a2c94194120d479cf42bc7495"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4b1a6a, 0x4b1aa7, 0x4b1ad6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseContext.c".hst_ParseContext.GOLDTL]
@@ -1015879,7 +1015879,7 @@ kind = "FUNCTION"
 symbol = "_hst_ReadNextChronicleEntry"
 size = 239
 status = "NEAR_MATCHING"
-similarity = 86.04651162790698
+similarity = 86.046511
 updated_by = "test"
 updated_at = "2026-11-30T01:11:57+00:00"
 
@@ -1015888,22 +1015888,22 @@ source_hash = "bab8bb3e84180b120b13a77295af1c4725c71f25d0d10eefc6b849c3964ca491"
 reference_hash = "773f8ba056aa1572dc32eafe0e3422cca4377987a9562616b7bf62c5412ec332"
 reference_size = "239"
 headers_hash = "b1dc0e16019f90983695b6a6759262452b10a9105cd2d75e5697b72d06002321"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4a1a40"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "f811d7597d5267190e3bc8b50780700732a75f3e0509ca610f1a097faff92642"
+input_hash = "12e3c2b39512039fd994f4112341a182fc53ce87ad30d6463d39bf2106f1a66a"
 aligned_pairs = 74
 target_instructions = 86
 candidate_instructions = 86
 hunks = 13
-similarity = 86.04651162790698
-writer = "verify"
+similarity = 86.046511
 status = "NEAR_MATCHING"
-measured_at = "2026-12-08T17:54:38+00:00"
+writer = "test"
+measured_at = "2026-12-09T01:23:32+00:00"
 
 [["GOLDDE.0x004a1a40".status_history]]
 old_status = "SIZE_MISMATCH"

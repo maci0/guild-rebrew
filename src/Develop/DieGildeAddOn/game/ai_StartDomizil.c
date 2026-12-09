@@ -6,7 +6,7 @@ int he_StartHandlungSearch(int, ...);
 int gm_CalcBuildingCost(char*, int);
 int gm_SumQueryEntryValues(int, unsigned char);
 int ai_PrepareBuildSite(int, char*, int, int*, int*, int);
-int ai_StartKreditNehmen(int, char*, int, int*, int*);
+int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0048d6c0 */
 /* ADDRESS: GOLD 0x0048e110 */
@@ -39,7 +39,7 @@ int ai_StartDomizil(int a0, char* a1, int a2, int* a3, int* a4)
 						if ((float) rem / first < 0.25f) {
 							a3[2] = rem;
 							*(char*) a3 = 0x12;
-							return ai_StartKreditNehmen(0x40, entity, 0, a3, a4);
+							return ((int (*)(int, char*, int, int*, int*)) ai_StartKreditNehmen)(0x40, entity, 0, a3, a4);
 						}
 					} else {
 						memcpy(a3, v13, sizeof(v13));
@@ -61,7 +61,7 @@ int ai_StartDomizil(int a0, char* a1, int a2, int* a3, int* a4)
 					if ((float) rem / first < 0.25f) {
 						a3[2] = rem;
 						*(char*) a3 = 0x12;
-						return ai_StartKreditNehmen(0x40, entity, 0, a3, a4);
+						return ((int (*)(int, char*, int, int*, int*)) ai_StartKreditNehmen)(0x40, entity, 0, a3, a4);
 					}
 				} else {
 					memcpy(a3, v12, sizeof(v12));

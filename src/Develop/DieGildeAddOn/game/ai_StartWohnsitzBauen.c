@@ -23,7 +23,7 @@ int he_StartHandlungSearch(int, int, int, int, int);
 int gm_GetSeasonTreasury(short*, unsigned char);
 int gm_CalcBuildingCost(short*, int);
 int ai_PrepareBuildSite(int, short*, int, Cmd*, Cmd*, int);
-int ai_StartKreditNehmen(int, short*, int, Cmd*, Cmd*);
+int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 
 /* ADDRESS: GOLDTL 0x00497ec0 */
 /* ADDRESS: GOLDDE 0x00486940 */
@@ -112,7 +112,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 									if ((float) rem / (float) need < 0.25f) {
 										request->kind = 0x12;
 										request->f2 = rem;
-										return ai_StartKreditNehmen(0x11, entity, a2, request, a4);
+										return ((int (*)(int, short*, int, Cmd*, Cmd*)) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 									}
 									return 0;
 								}
@@ -134,7 +134,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 							if ((float) rem / (float) need < 0.25f) {
 								request->kind = 0x12;
 								request->f2 = rem;
-								return ai_StartKreditNehmen(0x11, entity, a2, request, a4);
+								return ((int (*)(int, short*, int, Cmd*, Cmd*)) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 							}
 						} else {
 							*request = cmd;
@@ -153,7 +153,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 						if ((float) rem / (float) a0 < 0.25f) {
 							request->kind = 0x12;
 							request->f2 = rem;
-							return ai_StartKreditNehmen(0x11, entity, a2, request, a4);
+							return ((int (*)(int, short*, int, Cmd*, Cmd*)) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 						}
 						return 0;
 					}
@@ -187,7 +187,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 						if ((float) rem / (float) need < 0.25f) {
 							request->kind = 0x12;
 							request->f2 = rem;
-							return ai_StartKreditNehmen(0x11, entity, a2, request, a4);
+							return ((int (*)(int, short*, int, Cmd*, Cmd*)) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 						}
 						return 0;
 					}
@@ -207,7 +207,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 					if ((float) rem / (float) need < 0.25f) {
 						request->kind = 0x12;
 						request->f2 = rem;
-						return ai_StartKreditNehmen(0x11, entity, a2, request, a4);
+						return ((int (*)(int, short*, int, Cmd*, Cmd*)) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
 					}
 					return 0;
 				}

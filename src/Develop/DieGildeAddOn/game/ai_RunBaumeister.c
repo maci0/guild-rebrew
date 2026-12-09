@@ -20,7 +20,7 @@ void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int a, int b, char c, int n);
 void cm_SendCopyEntityData(char* msg);
-int amt_ExecGebaeudeBauen(char* a1, char* a2, char* a3);
+int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
 
 /* ADDRESS: GOLDDE 0x0048cf00 */
 int ai_RunBaumeister(char* entity, char* a2, char* a3)
@@ -53,7 +53,7 @@ int ai_RunBaumeister(char* entity, char* a2, char* a3)
 		return 0x2f;
 	} else {
 		cm_SendLogAction(str_bau_brunnen);
-		if (amt_ExecGebaeudeBauen(gm_CityEntity, a2, a3)) {
+		if (((int (*)(char* a1, char* a2, char* a3)) amt_ExecGebaeudeBauen)(gm_CityEntity, a2, a3)) {
 			cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) b)->entity_id.s32, (*(char*)&gm_ActiveTownIndex), gm_GetTypeProductValue(*(int*) (a2 + 4)));
 			cm_SendTraceEnd(str_bau_brunnen);
 			if (*(int*) (a2 + 0x10) > 0 && *(int*) (a2 + 0x10) < 4) {

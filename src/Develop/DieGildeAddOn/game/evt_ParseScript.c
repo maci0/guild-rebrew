@@ -13,7 +13,7 @@ extern char str_evt_sc_Functions[];
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
 void evt_ReadToken(int, int*);
-int evt_ParseVarDecl(char* g, int v);
+unsigned int evt_ParseVarDecl(int script, unsigned int kind);
 void evt_IncludeScript(void);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
@@ -40,7 +40,7 @@ int evt_ParseScript(char* g)
 	for (;;) {
 		evt_ReadToken(*(int*) (evt_CurrentScript + 0x118), tok);
 		if (tok[0] == 8 && depth == 0) {
-			if (evt_ParseVarDecl(g, tok[1]) == 0) {
+			if (((int (*)(char* g, int v)) evt_ParseVarDecl)(g, tok[1]) == 0) {
 				m_FreeTracked(a);
 				m_FreeTracked(b);
 				m_FreeTracked(*(void**) (g + 0x108));

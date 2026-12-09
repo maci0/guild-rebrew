@@ -55,7 +55,7 @@ int d2_GetWindowListItem(int, int, int);
 int d2_GetControlValue(int);
 int d2_CheckActionBlocker(char*, int);
 void gm_ModifyHealth(int, int);
-int ai_FindEntityInFavorRange(unsigned short*, int, F8, int, float, int*);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 int d3snd_PlaySoundEffect(int, int, char*, int);
@@ -151,7 +151,7 @@ void d2_RunSpyCabinetDialog(int a0)
 						v16 = -1;
 						f.mask = 0x7b4c4a0;
 						f.b = 0;
-						ai_FindEntityInFavorRange((unsigned short*) (g_slot_table + gm_LocalPlayerSlot * 0x21c), 0, f, 0, 100.0f, &v16);
+						((int (*)(unsigned short*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)((unsigned short*) (g_slot_table + gm_LocalPlayerSlot * 0x21c), 0, f, 0, 100.0f, &v16);
 						req.f58 = v16;
 					}
 					id = cm_SendCopyEntityData(&req);

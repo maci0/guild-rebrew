@@ -20,7 +20,7 @@ extern struct modelent he_BuildingSceneModels[];
 #include "Develop/Units/d3/d3_object.h"
 
 void d3_SelectSceneContext(int, int);
-char* d3_LoadObjectFile(char* name, int a, int b);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(char*, struct vec3*);
 void d3_SetObjectRotation(char*, float*);
 void d3_SetSubtreeVisible(char*, int);
@@ -58,7 +58,7 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	h = d3_LoadObjectFile(name, 0, 0);
+	h = ((char* (*)(char* name, int a, int b)) d3_LoadObjectFile)(name, 0, 0);
 	if (h == 0) {
 		d3_SelectSceneContext(saved, 1);
 		return 0;
@@ -72,7 +72,7 @@ char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* k
 	h[0x214] |= 0x80;
 #endif
 	sprintf(h, "he_%i", ((HE_ACTION_RECORD*) u)->serial);
-	h = d3_LoadObjectFile(model, 0, 0);
+	h = ((char* (*)(char* name, int a, int b)) d3_LoadObjectFile)(model, 0, 0);
 	if (h == 0) {
 		d3_SelectSceneContext(saved, 1);
 		return 0;

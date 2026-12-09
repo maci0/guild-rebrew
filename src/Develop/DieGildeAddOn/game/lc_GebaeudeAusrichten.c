@@ -99,7 +99,7 @@ int d3_CollectUnusedSceneObjects(char*, void**);
 void* d3_FindNearestSceneObject(float*, void**);
 void d3_ComputeObjectYawToTarget(float*, char*);
 void d3_TransformPoint(char*, float*, float*);
-void* d3_LoadObjectFile(char*, int, int);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 int vfs_ResolvePath(char*, int, int, char*);
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
@@ -211,7 +211,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
 		sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
-		pTemp = d3_LoadObjectFile(f.cBafPfad, 0, 0);
+		pTemp = ((void* (*)(char*, int, int)) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
 		f.pObjekte[i] = pTemp;
 		d3_ObjectNoopStub(pTemp);
 		d3_SetNodePosition(pTemp, f.fPos);
@@ -253,7 +253,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 			f.iKennung2 = (unsigned short) gm_RandomMod(f.iAnzahl);
 			strcpy(f.cPfad, f.cGruppen[f.iKennung2]);
-			pAktuell = d3_LoadObjectFile(f.cPfad, 0, 0);
+			pAktuell = ((void* (*)(char*, int, int)) d3_LoadObjectFile)(f.cPfad, 0, 0);
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}

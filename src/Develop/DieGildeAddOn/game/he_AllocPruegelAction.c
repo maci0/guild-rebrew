@@ -18,7 +18,7 @@ extern pos14_7f4c00 gm_GameTime;
 char* gm_LookupEntityRecordById(int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-int ai_FindEntityInFavorRange(ENTITY_RECORD* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 
 /* ADDRESS: GOLDDE 0x00548c30 */
 void he_AllocPruegelAction(char* action)
@@ -44,7 +44,8 @@ void he_AllocPruegelAction(char* action)
 		target = gm_StartFilteredEntitySearch(1, 4, actor->entity_index.u16);
 	}
 	if (target == 0) {
-		if (ai_FindEntityInFavorRange(((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (action + 8)]), 6, (*(F8*)&gm_TargetPersonTypeMask), 0, 100.0f, &found) != 0) {
+		if (((int (*)(ENTITY_RECORD* p, int kind, F8 f, int c, float r, int* out))
+		    ai_FindEntityInFavorRange)(((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (action + 8)]), 6, (*(F8*)&gm_TargetPersonTypeMask), 0, 100.0f, &found) != 0) {
 			target = gm_StartFilteredEntitySearch(1, 1, found);
 		}
 	}

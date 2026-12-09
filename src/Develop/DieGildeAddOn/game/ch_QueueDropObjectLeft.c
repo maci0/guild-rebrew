@@ -4,7 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-void ch_DroppingObject(CH_ACTION* t);
+void ch_DroppingObject(char* ev);
 
 #if defined(REBREW_GOLD)
 #define CH_DROP_LEFT_CALLBACK ((void (*)(CH_ACTION*))0x00405fb0)

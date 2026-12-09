@@ -20,7 +20,7 @@ typedef struct F8 {
 } F8;
 /* SIZE 0x8 */
 
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 
 /* ADDRESS: GOLD 0x0048edb0 */
 /* ADDRESS: GOLDTL 0x0048e360 */
@@ -60,7 +60,7 @@ int ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 		found = -1;
 		f.mask = 0x7b4c4a0;
 		f.b = 0;
-		ai_FindEntityInFavorRange((char *) p, 0, f, 0, 100.0f, &found);
+		((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)((char *) p, 0, f, 0, 100.0f, &found);
 		((HE_MESSAGE_99*) msg)->f_58 = found;
 	}
 	cm_SendCopyEntityData(msg);

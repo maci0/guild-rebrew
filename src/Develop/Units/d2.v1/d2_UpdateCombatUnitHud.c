@@ -21,7 +21,7 @@ extern char d2_WindowElementIdView[];
 
 extern char str_empty[];
 
-void d2_AddDisplayCounter(int, int);
+void d2_AddDisplayCounter(int key, int amt);
 void io_FormatTextBuffer(char*, char*, ...);
 void d2_SetLabelText(int, char*);
 int d2_AddElementToWindow(int, int, int, int);
@@ -83,7 +83,7 @@ void d2_UpdateCombatUnitHud(void)
 				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->frame * HUD_WINDOW_STRIDE), 0);
 			} else {
 				if (v[0x188] != 0) {
-					d2_AddDisplayCounter(*(int*) (v + 0x18c), 1);
+					((void (*)(int, int)) d2_AddDisplayCounter)(*(int*) (v + 0x18c), 1);
 					d2_SetElementValue(q->icon, 1);
 					HUD_COUNTER += 1;
 				} else {

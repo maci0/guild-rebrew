@@ -10,7 +10,7 @@ void cm_SendTraceEnd(char* name);
 int gm_GetTypeProductValue(int id);
 void cm_RequestMoveCredits(int a, int b, char c, int preis);
 void cm_SendCopyEntityData(char* paket);
-int amt_ExecGebaeudeBauen(char* kontext, char* ziel, char* aktion);
+int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
 
 /* ADDRESS: GOLDDE 0x0048c080 */
 int RunBuergermeister(char* objekt, char* ziel, char* aktion)
@@ -41,7 +41,7 @@ int RunBuergermeister(char* objekt, char* ziel, char* aktion)
         return 0x2e;
     } else {
         cm_SendLogAction("bau_arbeiter_unterk");
-        if (amt_ExecGebaeudeBauen(gm_CityEntity, ziel, aktion)) {
+        if (((int (*)(char* kontext, char* ziel, char* aktion)) amt_ExecGebaeudeBauen)(gm_CityEntity, ziel, aktion)) {
             cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) spieler)->entity_id.s32, gm_ActiveTownIndex,
                 gm_GetTypeProductValue(*(int*) (ziel + 4)));
             cm_SendTraceEnd("bau_arbeiter_unterk");

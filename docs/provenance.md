@@ -39334,3 +39334,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: call-site map (.scratch/cm4.csv); equal sizes. All 56 callers: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold (168 of 168 comparisons; the 19 that report "could not derive symbol" are files with no row in that client, identical before and after).
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: align caller prototypes for remaining Gold twins
+
+- Change: callers of ch_DroppingObject, d3_StartCameraFlight, evt_ParseVarDecl, d3_SetAnimFrame, d3_LoadObjectFile, d2_AddDisplayCounter, ai_StartKreditNehmen, amt_ExecGebaeudeBauen, ai_FindMissingBuildingUpgrade, ai_FindEntityInFavorRange, gm_ApplyBardPoemEffect and two of the three hst_ParseDate callers now declare each function with its definition's prototype text and call it through a cast to their previous prototype type. No bindings change. Re-recorded the unchanged Gold assembly evidence for hst_TriggerDueEvent after its source hash moved.
+- Evidence: .scratch/align_all.sh rewrote each caller with .scratch/align_decl.py and kept a function's edits only when .scratch/cmp_caller.sh reported every caller SAME on GoldTL, GoldDE and Gold; the two hst_ParseDate callers were checked separately with the same script. Functions whose callers failed to compile were reverted by the script and stay blocked: ch_DownsamplePath, d3_SetRainEffectOptions, d3_RemoveObjectFromCellTree, d2_BlitSurfaceToSurface, d2_AppendShapeToBank, ai_MeisterTradeFernEinkauf, ai_StartBaumeister, ai_LoadHistoricalDfn.
+- Decided by: project goal; committed during the requested cleanup and release.
+- Verified: full `rebrew lint --warnings-as-errors --all-targets` 0/0.

@@ -17,7 +17,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void cm_SendCopyEntityData(char* msg);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 
 /* ADDRESS: GOLD 0x0048ef00 */
 /* ADDRESS: GOLDTL 0x0048e4b0 */
@@ -46,7 +46,7 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 	found = -1;
 	filter.mask = 0x7b4c4a0;
 	filter.b = 0;
-	ai_FindEntityInFavorRange(entity, 0, filter, 0, 100.0f, &found);
+	((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(entity, 0, filter, 0, 100.0f, &found);
 	((HE_MESSAGE_99*) msg)->f_58 = found;
 	cm_SendCopyEntityData(msg);
 	return 1;

@@ -15,7 +15,7 @@ typedef struct {
 	int b;
 } HE_FAVOR_FILTER;
 
-int ai_FindEntityInFavorRange(unsigned short*, int, HE_FAVOR_FILTER, int, float, int*);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 void gm_ResolveEntityById(void**, void**, void**, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 int gm_CalcPersonWealth(unsigned short);
@@ -53,7 +53,7 @@ void he_RunEvent053(int a)
 		p = q - 2;
 		if (*(unsigned short*) p != 0xffff && *(unsigned char*) (p + 8) >= 2
 		    && (p[2] == 6 || p[2] == 7 || p[2] == 5)) {
-			if (ai_FindEntityInFavorRange((unsigned short*) p, 4, f, 0, 100.0f, &found)) {
+			if (((int (*)(unsigned short*, int, HE_FAVOR_FILTER, int, float, int*)) ai_FindEntityInFavorRange)((unsigned short*) p, 4, f, 0, 100.0f, &found)) {
 				gm_ResolveEntityById((void**) &id, 0, 0, found);
 			}
 			if (p[2] == 6 || p[2] == 7) {

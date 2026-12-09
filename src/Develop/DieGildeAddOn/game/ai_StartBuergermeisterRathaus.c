@@ -19,11 +19,11 @@ typedef struct F8 {
 /* SIZE 0x8 */
 
 
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 int gm_ResolveEntityById(void** out, int a, int b, int c);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, unsigned char b);
-int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
+unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 float gm_GetCityStatsSummary(char* p);
 unsigned short gm_RandomMod(int n);
@@ -49,7 +49,7 @@ int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2
 	if (a1 != 0 && e[0x130] != 7 && e[0x130] != 6) {
 		return 0;
 	}
-	if (ai_FindEntityInFavorRange(e, 2, f, 0, 100.0f, &a1) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 2, f, 0, 100.0f, &a1) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) &q, 0, 0, a1);
@@ -80,7 +80,7 @@ int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2
 			}
 		}
 	}
-	if (ai_FindMissingBuildingUpgrade(&v0, &v1, q, 0) != 0) {
+	if (((int (*)(int* a, int* b, char* q, int c)) ai_FindMissingBuildingUpgrade)(&v0, &v1, q, 0) != 0) {
 		b1.kind = 2;
 		b1.a = v0;
 		b1.b = 1;

@@ -46,7 +46,7 @@ void d3_AnimateObjectTransform(int a, float* p, int b, int c, int d);
 void d2_SelectRadioGroup(int a, int b);
 int plt_FindPlantInfo(int a);
 void d3_DestroyObject(int a);
-int d3_LoadObjectFile(char* a, int b, int c);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_VisitObjectAttachments(int a, int p);
 void ReportClientMessage(char* a);
 void d2_ClearRadioGroup(int a);
@@ -282,7 +282,7 @@ void ob_HandleBepflanzung(char* gebaeude)
 			}
 			sprintf(v14, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath,
 				&v4[1]);
-			v6 = d3_LoadObjectFile(v14, 0, 0);
+			v6 = ((int (*)(char* a, int b, int c)) d3_LoadObjectFile)(v14, 0, 0);
 			if (!v6) {
 				sprintf(v15,
 					"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...",

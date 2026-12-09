@@ -29,7 +29,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);
 
-int ai_FindEntityInFavorRange(House* h, int kind, __int64 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 int gm_CheckPrivilege(int k, House* h, Query* q);
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
@@ -79,7 +79,8 @@ void he_InitSpionage(char* u)
 	}
 	gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (o == 0) {
-		ai_FindEntityInFavorRange(&((House*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house], 6, gm_TargetPersonTypeMask, 0, 100.0f, (int*) (u + 0xac));
+		((int (*)(House* h, int kind, __int64 f, int c, float r, int* out))
+		    ai_FindEntityInFavorRange)(&((House*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house], 6, gm_TargetPersonTypeMask, 0, 100.0f, (int*) (u + 0xac));
 		gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (o == 0) {
 			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);

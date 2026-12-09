@@ -52,7 +52,7 @@ void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
 int d3_FindSceneObject(char*, int, char*, char*);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-void d2_AddDisplayCounter(int, int);
+void d2_AddDisplayCounter(int key, int amt);
 void ResetDisplayCounters(void);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -286,7 +286,7 @@ La5d:
 				if (f != 0 && *(int*) (f + 1) == *(int*) (s->owner + 0x2c)
 				    && !(d2_InteriorBuilding == 0
 				         && (sv_SelectedBuilding == 0 || *(unsigned short*) sv_SelectedBuilding == 0x120))) {
-					d2_AddDisplayCounter(s->f18c, 1);
+					((void (*)(int, int)) d2_AddDisplayCounter)(s->f18c, 1);
 				}
 			}
 		}

@@ -25,7 +25,7 @@ int gm_QueryEntities(int, int, int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int ai_SelectRankedCandidates(char* e, int a, int* p, float lo, float hi,
 	unsigned short* out);
-int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 
 /* ADDRESS: GOLD 0x0048ff40 */
 /* ADDRESS: GOLDTL 0x0048f4f0 */
@@ -67,7 +67,7 @@ int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 			found = -1;
 			f.mask = 0x7b4c4a0;
 			f.b = 0;
-			ai_FindEntityInFavorRange(e, 0, f, 0, 100.0f, &found);
+			((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 0, f, 0, 100.0f, &found);
 			if (found == -1)
 				return 0;
 			b2->b = found;

@@ -1,7 +1,7 @@
 
 
 void d3_TransformPoint(char* src, char* pos, float* out);
-int d3_LoadObjectFile(char* name, int a, int b);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(char* h, float* pos);
 #include "Develop/Units/d3/d3_camera.h"
 #if defined(REBREW_GOLD)
@@ -22,7 +22,7 @@ int CreateObjectGroupAtDummy(char** name, char** a)
 		return 0;
 	}
 	d3_TransformPoint(*a, *a + 0x4c, pos);
-	h = d3_LoadObjectFile(*name, 0, 0);
+	h = ((int (*)(char* name, int a, int b)) d3_LoadObjectFile)(*name, 0, 0);
 	d3_SetNodePosition((char*)h, pos);
 	d3_GetObjectEulerRotation(*a, rot);
 	d3_SetObjectRotation((char*)h, rot);

@@ -46,7 +46,7 @@ typedef struct F8 {
 	int b;
 } F8;
 /* SIZE 0x8 */
-int ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -145,7 +145,7 @@ int d2_ShowHauntingDialog(char* subject)
 						flag = -1;
 						f.mask = 0x7b4c4a0;
 						f.b = 0;
-						ai_FindEntityInFavorRange(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0, f, 0,
+						((int (*)(char*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0, f, 0,
 						    100.0f, &flag);
 						((HE_MESSAGE_88*) req)->f_58 = flag;
 					}

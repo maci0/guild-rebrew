@@ -2,7 +2,7 @@
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 
-void d3_StartCameraFlight(int, int, int, int, int, int, int, int);
+int d3_StartCameraFlight(int duration, int count, ...);
 
 
 /* Script command: forwards its seven arguments to d3_StartCameraFlight, the first
@@ -22,7 +22,7 @@ int NewCameraFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(int (**)()) (evt_CurrentScript + 0xc60) = (int (*)()) NewCameraFlight;
 	}
-	d3_StartCameraFlight(*a1 / 14, 6, *a2, *a3, *a4, *a5, *a6, *a7);
+	((void (*)(int, int, int, int, int, int, int, int)) d3_StartCameraFlight)(*a1 / 14, 6, *a2, *a3, *a4, *a5, *a6, *a7);
 	return 1;
 #if defined(REBREW_GOLD)
 #undef d3_CameraAnimating

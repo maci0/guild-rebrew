@@ -1,4 +1,4 @@
-int amt_ExecGebaeudeBauen(char*, char*, int);
+int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_RequestSetEntityLevel(int, int);
 void gm_ModifyHealth(int, int);
@@ -9,7 +9,7 @@ void gm_ModifyHealth(int, int);
 /* ADDRESS: GOLDDE 0x0048dc60 */
 int ai_RunChangeProfession(char* a, char* b, int c)
 {
-	if (amt_ExecGebaeudeBauen(a, b, c) != 0) {
+	if (((int (*)(char*, char*, int)) amt_ExecGebaeudeBauen)(a, b, c) != 0) {
 		cm_RequestChangeBits(*(int*) (a + 4), 0x1c8, 4, 0x1000000, 0);
 		cm_RequestSetEntityLevel(*(int*) (a + 4), *(int*) (b + 0x10));
 		gm_ModifyHealth(*(int*) (a + 4), 8);

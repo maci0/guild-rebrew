@@ -49,7 +49,7 @@ int he_HasNoActiveAssassinAction(char *);
 ENTITY_TABLE_ENTRY*gm_GetEntityTableEntry(KABINETT_ENTITY_SLOT *);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void gm_ModifyHealth(int, int);
-int ai_FindEntityInFavorRange(KABINETT_ENTITY_SLOT *p, int kind, F8 f, int c, float r, int *out);
+int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
 int cm_SendCopyEntityData(char *);
 int main_RunFrameLoop(void *, int);
 int d3snd_PlaySoundEffect(int, int, char *, int);
@@ -147,7 +147,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
                         tmp = -1;
                         f.mask = 0x7b4c4a0;
                         f.b = 0;
-                        ai_FindEntityInFavorRange(&gm_EntitySlotTable[gm_LocalPlayerSlot], 0, f, 0, 100.0f, &tmp);
+                        ((int (*)(KABINETT_ENTITY_SLOT *p, int kind, F8 f, int c, float r, int *out)) ai_FindEntityInFavorRange)(&gm_EntitySlotTable[gm_LocalPlayerSlot], 0, f, 0, 100.0f, &tmp);
                         ((HE_MESSAGE_99*) msg)->f_58 = tmp;
                     }
                     tmp = cm_SendCopyEntityData(msg);
