@@ -6,15 +6,18 @@ extern int d2_AnimLastTick;
 void d2_FreeAnimationSlot(int index);
 #else
 void d2_ClearAnimationSlot(int index);
+typedef struct {
+	char* obj;
+	signed char frame;
+	unsigned char tick;
+	unsigned short cur;
+	char pad8[4];
+	char dir;
+	char padd[7];
+} D2_ANIM_SLOT_TL;
+extern D2_ANIM_SLOT_TL d2_AnimationSlots[48];
 #endif
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x469340: native 0x469386/0x469490 */
-#define ADDR_100E7A4 0xfb62e4
-#define ADDR_100EB64 0xfb66a4
-#else
-#define ADDR_100E7A4 0x100e7a4
-#define ADDR_100EB64 0x100eb64
-#endif
 /* ADDRESS: GOLDTL 0x0047a090 */
 /* ADDRESS: GOLDDE 0x00469340 */
 void d2_UpdateAnimations(void)
@@ -95,10 +98,7 @@ void d2_UpdateAnimations(void)
 	int delta;
 	int ebp;
 	int index;
-	char* p;
 	char* obj;
-	unsigned char c;
-	char cl;
 	unsigned short ax;
 
 	ebp = 1;
@@ -107,68 +107,63 @@ void d2_UpdateAnimations(void)
 	}
 	delta = (unsigned int) (tb_AnimationTicks - d2_AnimLastTick) < 1U ? 1 : tb_AnimationTicks - d2_AnimLastTick;
 	d2_AnimLastTick = tb_AnimationTicks;
-	index = 0;
-	for (p = (char*) ADDR_100E7A4; (int) p < ADDR_100EB64; p += 0x14, index++) {
-		obj = *(char**) (p - 4);
-		if (obj == 0 || *(signed char*) p < 0) {
+	for (index = 0; index < 48; index++) {
+		obj = d2_AnimationSlots[index].obj;
+		if (obj == 0 || d2_AnimationSlots[index].frame < 0) {
 			continue;
 		}
-		p[1] += (char) delta;
-		if ((unsigned char) p[1] <= 1) {
+		d2_AnimationSlots[index].tick += (char) delta;
+		if (d2_AnimationSlots[index].tick <= 1) {
 			continue;
 		}
-		cl = p[8];
-		if (cl == 0) {
-			p[0]++;
+		if (d2_AnimationSlots[index].dir == 0) {
+			d2_AnimationSlots[index].frame++;
 		}
-		if (cl == 1) {
-			p[0]--;
+		if (d2_AnimationSlots[index].dir == 1) {
+			d2_AnimationSlots[index].frame--;
 		}
-		c = p[0];
-		p[1] = 0;
-		if ((signed char) c == 0x19) {
-			p[0] = 0x19;
+		d2_AnimationSlots[index].tick = 0;
+		if (d2_AnimationSlots[index].frame == 0x19) {
+			d2_AnimationSlots[index].frame = 0x19;
 		}
-		if (*(signed char*) p >= *(unsigned short*) (obj + 4) && cl == 0) {
+		if (d2_AnimationSlots[index].frame >= *(unsigned short*) (obj + 4) && d2_AnimationSlots[index].dir == 0) {
 			if (obj[0x14] == 0) {
-				p[0] = 0;
-				*(short*) (p + 2) = 0;
+				d2_AnimationSlots[index].frame = 0;
+				d2_AnimationSlots[index].cur = 0;
 			}
 			if (obj[0x14] == 1) {
-				p[0] = 0xff;
-				*(short*) (p + 2) = 0;
+				d2_AnimationSlots[index].frame = (signed char) 0xff;
+				d2_AnimationSlots[index].cur = 0;
 			}
 			if (obj[0x14] == 3) {
-				p[0] = 0;
-				*(short*) (p + 2) = 0;
+				d2_AnimationSlots[index].frame = 0;
+				d2_AnimationSlots[index].cur = 0;
 				d2_ClearAnimationSlot(index);
 			}
 			ebp = 0;
 		}
-		c = p[0];
-		if ((signed char) c < 0 && p[8] == 1) {
+		if (d2_AnimationSlots[index].frame < 0 && d2_AnimationSlots[index].dir == 1) {
 			if (obj[0x14] == 0) {
-				c = (obj[4] - 2);
-				p[0] = c;
-				*(short*) (p + 2) = (signed char) c;
+				d2_AnimationSlots[index].frame = (signed char) (obj[4] - 2);
+				d2_AnimationSlots[index].cur = d2_AnimationSlots[index].frame;
 			}
 			if (obj[0x14] == 1) {
-				p[0] = 0xff;
-				*(short*) (p + 2) = 0;
+				d2_AnimationSlots[index].frame = (signed char) 0xff;
+				d2_AnimationSlots[index].cur = 0;
 			}
 			if (obj[0x14] == 3) {
-				p[0] = 0;
-				*(short*) (p + 2) = 0;
+				d2_AnimationSlots[index].frame = 0;
+				d2_AnimationSlots[index].cur = 0;
 				d2_ClearAnimationSlot(index);
 			}
 			ebp = 0;
 		} else if (ebp != 0) {
-			*(short*) (p + 2) = (signed char) c;
+			d2_AnimationSlots[index].cur = d2_AnimationSlots[index].frame;
 		}
-		obj = *(char**) (p - 4);
+		obj = d2_AnimationSlots[index].obj;
 		ax = *(unsigned short*) (obj + 4);
-		if (*(unsigned short*) (p + 2) > ax) {
-			*(unsigned short*) (p + 2) = (ax - 1);
+		if (d2_AnimationSlots[index].cur > ax) {
+			d2_AnimationSlots[index].cur = (ax - 1);
 		}
 	}
 #endif
