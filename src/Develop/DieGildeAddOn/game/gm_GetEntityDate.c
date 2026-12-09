@@ -4,12 +4,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
+#pragma pack(push, 2)
 struct blk14_509050 {
 	int a;
 	int b;
 	int c;
 	short d;
 };
+#pragma pack(pop)
 
 #pragma pack(push, 1)
 typedef struct {
@@ -33,10 +35,8 @@ void gm_GetEntityDate(ENTITY_SLOT* entity, PACKED_TIME509050* out)
 	unsigned int seed;
 	int year;
 
-	time.b = gm_GameTimeHour;
-	time.c = gm_GameTimeSliceDword;
-	time.d = gm_GameTimeTailWord;
-	year = *(int*) &gm_GameTime;
+	time = *(struct blk14_509050*) &gm_GameTime;
+	year = time.a;
 	if (entity->health.c == 0) {
 		year = entity->season_born;
 	}

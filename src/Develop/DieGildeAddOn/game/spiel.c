@@ -5019,7 +5019,6 @@ short* gm_GetEntityTableEntry(char* param)
 	int table_index;
 
 	type = param[2];
-#if defined(REBREW_SERVERDE)
 	table_index = ((type == 6 || type == 7 || type == 5) &&
 	               (*(unsigned short*) (param + 0x50) & 0x8000))
 	                  ? (*(short*) (param + 0x50) & 0xf)
@@ -5028,17 +5027,6 @@ short* gm_GetEntityTableEntry(char* param)
 		return (short*) 0;
 	}
 	return (short*) (&g_entity_base[table_index * 0xac]);
-#else
-	if (type == 6 || type == 7 || type == 5) {
-		if ((*(unsigned short*) (param + 0x50) & 0x8000) != 0) {
-			table_index = *(unsigned short*) (param + 0x50) & 0xf;
-			if (table_index >= 0 && table_index < 0x10) {
-				return (short*) (&g_entity_base[table_index * 0xac]);
-			}
-		}
-	}
-	return (short*) 0;
-#endif
 }
 #endif
 

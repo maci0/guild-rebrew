@@ -11,7 +11,7 @@ int gm_FindBestBalancedTile(char* self, int centerColumn, int centerRow, int sea
 	float best;
 	float f;
 	int i;
-	int k;
+	int k = 0;
 	int r;
 	int c;
 	int n;

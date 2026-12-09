@@ -46,12 +46,11 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 		? ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis / (stock < 1.0 ? 1.0 : stock)
 		: flt_1);
 	scale = scale > 0.25 ? scale : 0.25;
-	scale = scale < dbl_5_0 ? scale : 5.0;
-	stock = scale;
+	stock = (scale < dbl_5_0 ? scale : 5.0);
 	price = (eval_ObjektPreis2Credits(id, 100) * stock - last) * 0.4f + ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price;
 	if (((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price <= 0.0f) {
 		if (eval_ObjektPreis2Credits(id, 100) < 512.0f) {
-			price = 512.0f;
+			return 512.0f;
 		} else {
 			price = eval_ObjektPreis2Credits(id, 100);
 		}
