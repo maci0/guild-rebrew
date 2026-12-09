@@ -206882,8 +206882,8 @@ measured_at = "2026-12-08T17:52:16+00:00"
 size = 607
 status = "SIZE_MISMATCH"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_QueueClippedTexturedQuad.c"
+updated_at = "2026-12-09T11:36:54+00:00"
+file = "src/Develop/Units/d2.v1/d2_BuildQuadVertices.c"
 symbol = "_d2_QueueClippedTexturedQuad"
 kind = "FUNCTION"
 name = "d2_QueueClippedTexturedQuad"
@@ -226137,8 +226137,8 @@ measured_at = "2026-12-08T17:52:18+00:00"
 size = 551
 status = "SIZE_MISMATCH"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
-file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExecCommand.c"
+updated_at = "2026-12-09T11:39:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
 symbol = "_cm_ExecCommand"
 kind = "FUNCTION"
 name = "cm_ExecCommand"
@@ -659819,12 +659819,12 @@ changed_at = "2026-10-19T20:01:56.046877+00:00"
 updated_by = "test"
 ["GOLDTL.0x0049cd00"]
 size = 388
-file = "src/Develop/DieGildeAddOn/game/ai_StartAnschwaerzen.c"
+file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 symbol = "_ai_StartAnschwaerzen"
 name = "ai_StartAnschwaerzen"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-09T11:38:04+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 cflags = "/O2 /Gd /G6"
@@ -779797,8 +779797,8 @@ kind = "FUNCTION"
 ["GOLD.0x0049d2c0"]
 size = 388
 updated_by = "rehome"
-updated_at = "2026-12-08T20:50:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartAnschwaerzen.c"
+updated_at = "2026-12-09T11:38:03+00:00"
+file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 name = "ai_StartAnschwaerzen"
 symbol = "_ai_StartAnschwaerzen"
 kind = "FUNCTION"
@@ -801130,9 +801130,9 @@ changed_at = "2026-12-04T01:03:53.399775+00:00"
 updated_by = "test"
 ["GOLD.0x004c4190"]
 size = 551
-updated_by = "verify"
-updated_at = "2026-11-29T23:50:48+00:00"
-file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExecCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:39:09+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
 name = "cm_ExecCommand"
 symbol = "_cm_ExecCommand"
 kind = "FUNCTION"
@@ -947016,15 +947016,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:39+00:00"
 ["GOLDDE.0x004b2510"]
-file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExecCommand.c"
+file = "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
 name = "cm_ExecCommand"
 kind = "FUNCTION"
 symbol = "_cm_ExecCommand"
 size = 551
 status = "SIZE_MISMATCH"
 similarity = 93.61702127659575
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:39:09+00:00"
 
 ["GOLDDE.0x004b2510".verification]
 source_hash = "606af5d8bebeb92985a4697e11a8b7f88ee9641f605cae2cceb9476077d5d8c8"
@@ -962757,7 +962757,7 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-11-30T01:44:08.826525+00:00"
 updated_by = "test"
 ["GOLDDE.0x0048b740"]
-file = "src/Develop/DieGildeAddOn/game/ai_StartAnschwaerzen.c"
+file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 name = "ai_StartAnschwaerzen"
 kind = "FUNCTION"
 symbol = "_ai_StartAnschwaerzen"
@@ -962765,8 +962765,8 @@ size = 388
 cflags = "/O2 /Gd /G6"
 status = "NEAR_MATCHING"
 similarity = 91.73553719008265
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:38:03+00:00"
 
 ["GOLDDE.0x0048b740".verification]
 source_hash = "3b08607515f50d20a7d8872b6e8b5787b17dc53dd04c0b86dce98ea6373f93c6"
@@ -1043961,15 +1043961,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:43+00:00"
 ["GOLDDE.0x0046b1e0"]
-file = "src/Develop/Units/d2.v1/d2_QueueClippedTexturedQuad.c"
+file = "src/Develop/Units/d2.v1/d2_BuildQuadVertices.c"
 name = "d2_QueueClippedTexturedQuad"
 kind = "FUNCTION"
 symbol = "_d2_QueueClippedTexturedQuad"
 size = 607
 status = "SIZE_MISMATCH"
 similarity = 79.88338192419825
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-09T11:36:54+00:00"
 
 ["GOLDDE.0x0046b1e0".verification]
 source_hash = "bb33a141ecfaae809ed38a1cb9a544000784e13810374cdf8409b67e8f3d70d1"
