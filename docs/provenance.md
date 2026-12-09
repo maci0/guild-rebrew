@@ -39410,3 +39410,11 @@ remeasured Gold `0x00477520`, `0x005c1f40` and GoldTL `0x004127a0` as
 NEAR_MATCHING, and Gold `0x0049dc00` as SIZE_MISMATCH. Both server raw links
 matched their references. Rebrew lint passed all five targets after a local
 scaffold refresh. Decision: user (merge), integrator (conflict resolution).
+
+Gold's link found two `cm_ExSetHE` providers. The split 244-byte client
+entry now uses the shared client implementation and measures RELOC
+244/244. The 26-byte chain handler stays in the server builds. Regenerated
+client placeholders from the missing linker symbols. The Gold poker
+checkpoint exception reproduces on base `2eff998a4` (STUB, 359 bytes).
+Both server images remained byte-identical after relinking. Decision:
+integrator (provider and checkpoint exception).

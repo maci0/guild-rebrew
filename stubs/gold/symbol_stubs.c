@@ -338,6 +338,7 @@ int d2_HudMsgFilterBtnId = 0;
 int d2_HudPlayerStatsButtonId = 0;
 int d2_HudPlayerTitleButtonId = 0;
 int d2_HudRankingButtonId = 0;
+int d2_HudRectSlotCount = 0;
 int d2_HudRightBarSurface = 0;
 int d2_HudThemeResourceId = 0;
 int d2_HudTreasuryCitySlot = 0;
@@ -436,6 +437,7 @@ int d2_ScreenHalfHeight = 0;
 int d2_ScreenHalfWidth = 0;
 int d2_ScreenHeight = 0;
 int d2_ScreenSurface = 0;
+int d2_ScreenshotIndex = 0;
 int d2_ScrollPergaForm = 0;
 int d2_ScrollbarCountLabelId = 0;
 int d2_ScrollbarDownButtonId = 0;
@@ -3569,6 +3571,10 @@ int __cdecl d2_GetFormWindow(int a, int b, int c, int* d, int* e, int* f)
 }
 
 
+int d2_HoverAnchorY = -1;
+
+int d2_HudRectSlots[65][4] = {0};
+
 void __cdecl d2_InitPlayerBar(char* a, int b)
 {
 }
@@ -4093,6 +4099,10 @@ int __cdecl cut_UpdateCombatEffects(void)
 int __cdecl d2_AddCouncilSeatMarker(void)
 {
 	return 0;
+}
+
+void __cdecl d2_AddDirtyRect(int a, int b, int c, int d)
+{
 }
 
 void __cdecl d2_AddDisplayCounter(int key, int amt)
@@ -6193,4 +6203,3 @@ void __cdecl vfs_WriteInt(int a, int b)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
-

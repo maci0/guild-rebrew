@@ -2428,3 +2428,10 @@ void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
 }
 """
 
+
+# Gold indexes 16-byte HUD slots from 1 through 64.
+[specials.d2_HudRectSlots]
+impl = "int d2_HudRectSlots[65][4] = {0};"
+
+[specials.d2_HoverAnchorY]
+impl = "int d2_HoverAnchorY = -1;"

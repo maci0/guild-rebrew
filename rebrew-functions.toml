@@ -1124719,13 +1124719,55 @@ kind = "FUNCTION"
 
 ["GOLD.0x004c87a0"]
 size = 244
-updated_by = "skeleton"
-updated_at = "2026-12-08T21:25:05+00:00"
+updated_by = "test"
+updated_at = "2026-12-09T07:00:04+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_ExSetHE.c"
+name = "cm_ExSetHE"
+symbol = "_cm_ExSetHE"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 97.5
+
+[["GOLD.0x004c87a0".binding_history]]
+action = "rebind"
+reason = "Gold split exposes the 244-byte client handler twin. The server chain handler is a separate 26-byte function."
+changed_at = "2026-12-09T06:59:23.267343+00:00"
+counterpart_va = 0
+
+["GOLD.0x004c87a0".binding_history.previous]
+size = 244
 file = "src/Develop/DieGildeAddOn/command/GOLD.cm_ExSetHE.c"
 symbol = "_cm_ExSetHE"
 name = "cm_ExSetHE"
 kind = "FUNCTION"
 
+["GOLD.0x004c87a0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/command/cm_ExSetHE.c"
+name = "cm_ExSetHE"
+symbol = "_cm_ExSetHE"
+kind = "FUNCTION"
+
+["GOLD.0x004c87a0".verification]
+source_hash = "a477ad258bc8bbea8727913ae426c8db0650540eb10c944ef7b71ab4de27ebd1"
+reference_hash = "e77b032c8ab94c9cf86dc11f727382d8417f33e45137ddb5f9946181e1078da1"
+reference_size = "244"
+headers_hash = "b6a7f7e316f4aebdc93c2db3ffbc98d062068a4a6c59618024e681d6e65e68aa"
+compiler_hash = "3c8871a427b6cc5ba8de61122837c058e89fc39bd5a587475ebdde617a06a68e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4c87a0"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "8c6406448501ae54cac52295713314f29159cc9ff07f3dcc6bc76878bdb2958c"
+aligned_pairs = 78
+target_instructions = 80
+candidate_instructions = 80
+hunks = 2
+similarity = 97.5
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-09T07:00:04+00:00"
 ["GOLD.0x004c99b0"]
 size = 604
 updated_by = "skeleton"

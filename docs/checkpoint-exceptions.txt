@@ -61,3 +61,5 @@ GOLDTL 0x0054ac70 Inherited at 93e248240: he_RunAction0x2c stores NEAR_MATCHING 
 GOLDTL 0x005513d0 Inherited at 93e248240: he_RunChildBirth stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
 GOLDTL 0x005705a0 Inherited at 93e248240: he_ProcessTradeCartRoute stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
 GOLDTL 0x00599b00 Inherited at 93e248240: d2_RunStadtBauenDialog stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
+
+GOLD 0x005d9f30 Inherited at 2eff998a4: d2_OpenPokerDialog stores STUB and measures STUB size 359 on both trees

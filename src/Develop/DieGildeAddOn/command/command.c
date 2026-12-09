@@ -4196,7 +4196,7 @@ level_done:
  * packet at offset 0x10, then increments the global counter. */
 
 
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dec0 */
 int cm_ExSetHE(int cmd, char* result)
 {

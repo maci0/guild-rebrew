@@ -12817,3 +12817,16 @@ io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_5f3
 io_InitDirectInputMouse.c.obj : error LNK2001: unresolved external symbol _g_5f33f8
 plt_ExecutePlantSlotCommand.c.obj : error LNK2001: unresolved external symbol _g_6f0748
 plt_ExecutePlantSlotCommand.c.obj : error LNK2001: unresolved external symbol _g_76fa60
+d2_RenderAllElements.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DrawHoverTooltip.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DrawResource.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DrawStatusBannerText.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DrawValueGauge.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DrawBuildingItemLabels.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DrawElapsedTimer.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_DrawFieldSliderPopup.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
+d2_ResetSelectedControl.c.obj : error LNK2001: unresolved external symbol _d2_HoverAnchorY
+d2_SaveScreenshot.c.obj : error LNK2001: unresolved external symbol _d2_ScreenshotIndex
+d2_hud_rect_slots.c.obj : error LNK2001: unresolved external symbol _d2_HudRectSlots
+d2_hud_rect_slots.c.obj : error LNK2001: unresolved external symbol _d2_HudRectSlotCount
