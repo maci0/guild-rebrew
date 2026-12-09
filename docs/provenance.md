@@ -39356,3 +39356,29 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: `data resolve` now reports each container as the owner of its interior rows (for example `d2_Windows` at `d2_WindowElementIdView` offset 636 and `msx_Tracks` at `msx_PrimaryTrackActive` offset 260); aliases of an alias (`gm_GameTimeHour`, `d3_SavedCameraPosY`, ...) resolve through their container.
 - Decision owner: data review lane (AUTO_FIX).
 - Verification: `rebrew verify --data --raw-link` on the default target's reference (3,167 of 3,292 EXACT, zero mismatched), the German GoldTL (2,934 of 3,022), the English server (652 of 653 against `original/Server/server.dll`), the German server (775 of 776), and Gold (2,330 of 2,450); `rebrew lint --all-targets` 0 errors (pre-existing W033 only); `rebrew metadata checkpoint --base HEAD` reports no new findings beyond the inherited ones; `pytest tests` 255 passed.
+
+## 2026-12-09 Gold: 23 over-merged rows split, 26 hidden functions added
+
+A size check (stored SIZE far above the size of the same-name Europa1400Gold_TL row) found 23 Gold rows whose
+code ends on a RET at the twin's size, followed by padding and one or two functions the inventory never listed.
+Example: `0x549140` he_ScheduleDelayedAction stored 176 bytes; its code ends at +62 (the Gold_TL twin is 62 bytes),
+then two bytes of padding and `0x549180`, a 109-byte function: the size of Gold_TL `he_RunAction0x5a`, the
+function that follows the twin there.
+
+Evidence per row (capstone linear sweep of the stored extent): the head ends on a RET at an instruction boundary;
+no jump inside the row crosses the split; each new start is referenced once as a 4-byte address constant (handler
+table entries; no direct CALLs); 23 of the 26 new functions have exactly the size of the Gold_TL function in the same
+position (`0x55ea20` is 651 bytes against 672, `0x4067f0` 629 against 632, and `0x55ecac`, 154 bytes, has no
+Gold_TL counterpart and keeps a placeholder name). An unreferenced 47-byte piece at `0x556fe1` stays inside
+`0x556850` (he_RunTransport, 1972 bytes, the size of its Gold_TL twin).
+
+One `binary repair-extents --add-missing --sync-rows` call shrank the 23 head rows to their code end (trailing
+padding not counted, as for 3157 of the 3355 matched Gold rows) and added the 26 rows, guarded by the preview
+digest `f37c259e365ab01a`; bytes stay contiguous (head plus hidden plus padding equals the old extent; 11872 bytes moved
+out of head rows). `skeleton` then registered the 26 rows (25 with the Gold_TL name, as `GOLD.<name>.c`
+beside the Gold_TL file; `0x55ecac` in `src/Develop/Unassigned/`). No STATUS was written. Measured after the change
+with `rebrew test --no-promote`: 22 of the 23 head rows match in full with their current source
+(RELOC); 1 do not
+(`0x00416340` SIZE_MISMATCH 407/527).
+`rebrew lint --all-targets`: errors/warnings per target unchanged or better
+(Gold before [0, 1], after [0, 1]). Decision: user.

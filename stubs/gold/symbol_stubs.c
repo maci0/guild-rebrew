@@ -66,12 +66,10 @@ int ai_RunBlutrache = 0;
 int ai_RunBuergermeisterRathaus = 0;
 int ai_RunBuyObject = 0;
 int ai_RunEhrerbietung = 0;
-int ai_RunRepairBuilding = 0;
 int ai_RunStudium = 0;
 int ai_RunUseObjectAps = 0;
 int ai_RunUseSeance = 0;
 int ai_RunUseTrank = 0;
-int ai_RunVerfluchen = 0;
 int ai_ScoreBuergermeister = 0;
 int ai_ScoreDrohen = 0;
 int ai_ScoreErpressen = 0;
@@ -81,7 +79,6 @@ int ai_ScoreVerpruegeln = 0;
 const char ai_SlotSearchStepTable[1] = {0};
 const int ai_SmallCellSearchSteps[1] = {0};
 const int ai_SmallPrimeSteps[1] = {0};
-int ai_StartApsSparen = 0;
 int ai_StartBetriebUpgraden = 0;
 int ai_StartBildung = 0;
 int ai_StartBildungBeruf = 0;
@@ -386,7 +383,6 @@ int d2_MouseX = 0;
 int d2_MouseY = 0;
 int d2_NetLobbySelectedPlayerId = 0;
 int d2_ObjektNameTable[1] = {0};
-int d2_OpenTaschendiebstahlDialog = 0;
 int d2_OverlayAnimSlotId = 0;
 void * d2_OverlayCursorSurface = 0;
 int d2_OverlayLargeTexSlot = 0;
@@ -688,7 +684,6 @@ const float d3_UnitAxisVectors[3] = {0};
 int d3_UniverseStateFlags = 0;
 char d3_Universes = 0;
 int d3_UpdateBloodSprayParticles = 0;
-int d3_UpdateRockDebrisParticles = 0;
 char * d3_ViewedBuildingRecord = 0;
 int d3_ViewportBottom = 0;
 int d3_ViewportBottom_2 = 0;
@@ -733,7 +728,6 @@ int d3snd_DoorRoomSampleBank = 0;
 int d3snd_FanfareActive = 0;
 int d3snd_FootstepSampleBank = 0;
 int d3snd_ObjectClickSampleBank = 0;
-int d3snd_PlayNamedSceneSound = 0;
 int d3snd_PlayShopFavorGreeting = 0;
 float * d3snd_ProbeSinTable = 0;
 int * d3snd_RainDripVoice = 0;
@@ -2211,7 +2205,6 @@ int he_LastEventSlot = 0;
 int he_MaxActiveEventIndex = 0;
 int he_NextEventSerial = 0;
 char he_RumorMessageOrder[1] = {0};
-int he_RunAction0x5a = 0;
 int he_RunBetriebsPruefung = 0;
 int he_RunBuildingDamageEvent = 0;
 int he_RunCharacterDeath = 0;
@@ -2221,7 +2214,6 @@ int he_RunFreeActionStub = 0;
 int he_RunMeisterpruefung = 0;
 int he_RunMeisterpruefungPrompt = 0;
 int he_RunObjektReparatur = 0;
-int he_RunPeriodicStipend = 0;
 int he_RunSchutzgeldDialog = 0;
 int he_SalonSceneFlags = 0;
 int he_SensenmannMusicActive = 0;
@@ -2240,7 +2232,6 @@ int he_StartSideChange = 0;
 int he_StartVorkommenGefundenMsg = 0;
 int he_StreifeTargetGroup = 0;
 void * he_TradeCartSearchList = 0;
-int he_UpdateEvent0a0 = 0;
 void* hp_ProdEntryList = 0;
 const int hp_SpecialProdEntries[1] = {0};
 int hst_CommandlineErrorFlag = 0;
@@ -3657,12 +3648,12 @@ int __cdecl ai_DispatchPrivilege(int a1, int a2, int a3)
 	return 0;
 }
 
-int __cdecl ai_FindEntityInFavorRange(unsigned short * a0, int a1, int a2, int a3, int a4, float a5, int * a6)
+int __cdecl ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId)
 {
 	return 0;
 }
 
-int __cdecl ai_FindMissingBuildingUpgrade(void * a0, void * a1, char * a2, int a3)
+unsigned int __cdecl ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
 {
 	return 0;
 }
@@ -3736,7 +3727,7 @@ int __cdecl ai_StartHandleGrave(void)
 	return 0;
 }
 
-int __cdecl ai_StartKreditNehmen(int a, char* b, int c, int* d, int* e)
+int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
 	return 0;
 }
@@ -3795,7 +3786,7 @@ int __cdecl amt_CountTownHallSeats(void)
 	return 0;
 }
 
-int __cdecl amt_ExecGebaeudeBauen(char* kontext, char* ziel, char* aktion)
+int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 {
 	return 0;
 }
@@ -3861,11 +3852,6 @@ int __cdecl ch_CreateCharacterAtUniverse(char * a, int b, int c, int d, int e, c
 	return 0;
 }
 
-int __cdecl ch_ExecuteTurn90(void)
-{
-	return 0;
-}
-
 int __cdecl ch_FreeMap(void)
 {
 	return 0;
@@ -3873,11 +3859,6 @@ int __cdecl ch_FreeMap(void)
 
 void __cdecl ch_LeaveLowPolyUnchanged(char* e)
 {
-}
-
-int __cdecl ch_Move2Universe(void)
-{
-	return 0;
 }
 
 int __cdecl ch_RunDeathFallAction(void)
@@ -4011,7 +3992,7 @@ int __cdecl d2_AddCouncilSeatMarker(void)
 	return 0;
 }
 
-void __cdecl d2_AddDisplayCounter(int a, int b)
+void __cdecl d2_AddDisplayCounter(int key, int amt)
 {
 }
 
@@ -4927,9 +4908,9 @@ int __cdecl d3_LoadModelTemplateInternal(char * a, int b, int c, int d, int e)
 	return 0;
 }
 
-void* __cdecl d3_LoadObjectFile(char* a, int b, int c)
+int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
 {
-	return (void*) 0;
+	return 0;
 }
 
 void* __cdecl d3_LoadOrReuseTexture(char* a, int b, unsigned int c, unsigned int d)
@@ -5007,7 +4988,7 @@ void __cdecl d3_ResetSkyDomeNormals(int a, int b)
 {
 }
 
-void __cdecl d3_SetAnimFrame(int h, void* a, int n)
+void __cdecl d3_SetAnimFrame(int object, char* animState, int index)
 {
 }
 
@@ -5051,7 +5032,7 @@ void __cdecl d3_ShowPflanzenMapEntries(int a)
 {
 }
 
-int __cdecl d3_StartCameraFlight(int a, int b, int c, int d)
+int __cdecl d3_StartCameraFlight(int duration, int count, ...)
 {
 	return 0;
 }
@@ -5152,7 +5133,7 @@ int __cdecl evt_LoadScript(char* path)
 	return 0;
 }
 
-int __cdecl evt_ParseVarDecl(char* g, int v)
+unsigned int __cdecl evt_ParseVarDecl(int script, unsigned int kind)
 {
 	return 0;
 }
@@ -5448,10 +5429,6 @@ void __cdecl he_AllocLevelTraining(void)
 {
 }
 
-void __cdecl he_AllocTalentBoost(void)
-{
-}
-
 void __cdecl he_ApplyFluchEffect(char* obj)
 {
 }
@@ -5547,10 +5524,6 @@ void __cdecl he_ResetActionEndTime(void)
 {
 }
 
-void __cdecl he_RunAction0x2c(void)
-{
-}
-
 void __cdecl he_RunAction0x93(void)
 {
 }
@@ -5560,10 +5533,6 @@ void __cdecl he_RunAssassinAction(void)
 }
 
 void __cdecl he_RunBardeEvent(void)
-{
-}
-
-void __cdecl he_RunCaptiveReleaseOffer(void)
 {
 }
 
@@ -5623,10 +5592,6 @@ void __cdecl he_RunGebaeudeBauen(char* a)
 {
 }
 
-void __cdecl he_RunGebaeudeReparieren(void)
-{
-}
-
 void __cdecl he_RunGetier(void)
 {
 }
@@ -5648,10 +5613,6 @@ void __cdecl he_RunInvitation(void)
 }
 
 void __cdecl he_RunOfficeAudit(void)
-{
-}
-
-void __cdecl he_RunPeriodicApDrain(void)
 {
 }
 
@@ -5692,10 +5653,6 @@ void __cdecl he_RunTaschendieb(void)
 }
 
 void __cdecl he_RunTitleGrantEvent(void)
-{
-}
-
-void __cdecl he_RunTransport(void)
 {
 }
 
@@ -5833,7 +5790,7 @@ float __cdecl hp_GetProdSellPriceFactor(char* a)
 	return 0.0f;
 }
 
-int __cdecl hst_ParseDate(int pos, int n, int* out, int a1)
+int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 {
 	return 0;
 }
@@ -6098,3 +6055,4 @@ void __cdecl vfs_WriteInt(int a, int b)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
+
