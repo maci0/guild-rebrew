@@ -51,11 +51,32 @@ void d3_SetFogRange(float a, float b)
 }
 
 #if defined(REBREW_GOLD)
+extern unsigned char g_633450;
+extern unsigned char g_fe798d;
+
 /* ADDRESS: GOLD 0x0043a6f0 */
-int d3_SetFogParameters(void)
+void d3_SetFogParameters(float fog_start, float fog_end, int fog_color)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
+	char on;
+
+	if (g_633450 == 0 || (g_fe798d & 0x20) == 0) {
+		return;
+	}
+	if (fog_start < fog_end) {
+		on = 1;
+		d3_SetFogRange(fog_start, fog_end);
+		d3_SceneFogStart = fog_start;
+		d3_SceneFogEnd = fog_end;
+	} else {
+		on = 0;
+		if (d3_FogEnabled != 0) {
+			d3_SetViewport(d3_ViewportWidthF, d3_ViewportHeightF, d3_ViewportX, d3_ViewportY, d3_ViewportZNear, d3_FogCutoffZ, d3_ProjectionDist, d3_ViewportScreenWidth, d3_ViewportScreenHeight);
+		}
+		d3_SceneFogStart = fog_start;
+		d3_SceneFogEnd = fog_end;
+	}
+	d3_FogEnabled = on;
+	d3_FogColor = fog_color;
 }
 #endif
 
