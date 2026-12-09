@@ -55,7 +55,7 @@ char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int, int);
 void ResetDisplayCounters(void);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 
@@ -192,7 +192,7 @@ L6d3:
 			break;
 		}
 		if (s->f16c != 0) {
-			he_AssignActionSlot(s->f16c, 0, s->id, 0);
+			((void (*)(int, int, int, int)) he_AssignActionSlot)(s->f16c, 0, s->id, 0);
 		}
 		f = s->owner;
 		w = *(int*) (f + 0x28);
@@ -227,7 +227,7 @@ L192f:
 		}
 		cm_SendCancelCharacterActions(*(int*) (e + 4));
 		if (*(int*) (e + 0x16c) != 0) {
-			he_AssignActionSlot(*(int*) (e + 0x16c), 0, *(unsigned short*) e, 0);
+			((void (*)(int, int, int, int)) he_AssignActionSlot)(*(int*) (e + 0x16c), 0, *(unsigned short*) e, 0);
 		}
 		if (*(unsigned short*) sv_SelectedInteriorItem == 0xfd) {
 			if (d2_InteriorBuilding != 0) {

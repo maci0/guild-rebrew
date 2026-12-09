@@ -36,7 +36,7 @@ typedef union
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern float flt_inv_42;
 extern char* gm_LookupEntityRecordById(int);
-extern void he_AssignActionSlot(int, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern int ch_StartMovement(int, int, int, char*, int, char*);
 extern int cm_SendSetHE(int, char*);
 extern int cm_GetCommandStatus(int);
@@ -108,7 +108,7 @@ void he_RunUeberfall(char* obj)
 				if (*(int*) iter != -1) {
 					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
-						he_AssignActionSlot(0, 0, rec->entity_index.u16, obj);
+						((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, rec->entity_index.u16, obj);
 						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, str_Ueberfall);
 						((HE_ACTION_RECORD*) obj)->f_e4 += rec->slot_name.u8[2];
 						count++;
@@ -164,7 +164,7 @@ void he_RunUeberfall(char* obj)
 					if (rec != 0) {
 						if (ent != 0)
 							ch_StartMovement(rec->entity_id.s32, *(int*) (ent + 1), -1, 0, 0, str_Ueberfall);
-						he_AssignActionSlot(0, 0, rec->entity_index.u16, 0);
+						((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, rec->entity_index.u16, 0);
 					}
 				}
 				iter += 4;

@@ -7,7 +7,7 @@ extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/Units/Error/error_message.h"
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 /* ADDRESS: GOLDDE 0x004b9ca0 */
 int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
@@ -18,7 +18,7 @@ int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 	if (e == 0)
 		ReportClientMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
 	if (e->entity_index.u16 != 0xffff)
-		he_AssignActionSlot(e->home_building.s32, x->f_14, e->entity_index.u16, 0);
+		((void (*)(int, int, int, int)) he_AssignActionSlot)(e->home_building.s32, x->f_14, e->entity_index.u16, 0);
 	if (out != 0) {
 		out[0] = 1;
 		out[1] = 0;

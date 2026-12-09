@@ -23,7 +23,7 @@ typedef struct Ent {
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
-void he_AssignActionSlot(char* o, int a, int id, int b);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 /* ADDRESS: GOLDDE 0x00476d30 */
 void ai_CancelBlockedActions(ENTITY_SLOT* e, int k)
@@ -56,7 +56,7 @@ void ai_CancelBlockedActions(ENTITY_SLOT* e, int k)
 		if (found) {
 			for (i = 0; i < 768; i++) {
 				if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index) != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == ((char *) q)) {
-					he_AssignActionSlot(e->home_building.p, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
+					((void (*)(char* o, int a, int id, int b)) he_AssignActionSlot)(e->home_building.p, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
 				}
 			}
 		}

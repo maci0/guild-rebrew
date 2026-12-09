@@ -40,7 +40,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_RandomMod(int);
 float gm_RandomFloat01(void);
 int cm_GetCommandStatus(int);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void cm_SendCancelCharacterActions(int);
 int ch_StartMovement(int, int, int, char*, int, char*);
 void cm_SendCopyEntityData(char*);
@@ -95,7 +95,7 @@ void he_RunSchutzgeld(char* self)
 	}
 	switch (((HE_ACTION_RECORD*) self)->f_70) {
 	case 1:
-		he_AssignActionSlot((char *) p, 0, ent->entity_index.u16, self);
+		((void (*)(char*, int, int, int)) he_AssignActionSlot)((char *) p, 0, ent->entity_index.u16, self);
 		cm_SendCancelCharacterActions(ent->entity_id.s32);
 		ch_StartMovement(ent->entity_id.s32, p->entity_id.s32, -1, 0, 1, str_Schutzgeld);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
@@ -194,7 +194,7 @@ void he_RunSchutzgeld(char* self)
 			i = *(int*) (p->slot_index.u16 * 0x21c + SCHUTZGELD_OWNER_FIELD);
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, 0);
 		}
-		he_AssignActionSlot((char *) p, 0, ent->entity_index.u16, 0);
+		((void (*)(char*, int, int, int)) he_AssignActionSlot)((char *) p, 0, ent->entity_index.u16, 0);
 		cm_SendCancelCharacterActions(ent->entity_id.s32);
 		ch_StartMovement(ent->entity_id.s32, ((HE_ACTION_RECORD*) self)->f_bc, ((HE_ACTION_RECORD*) self)->f_c0, 0, 0, str_Schutzgeld);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);

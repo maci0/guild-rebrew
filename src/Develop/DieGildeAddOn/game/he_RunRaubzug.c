@@ -28,7 +28,7 @@ extern int d2_ObjektNameTable[];
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void ch_StartMovement(int, int, int, int, int, char*);
 int gm_IsEntityAtBuilding(int, int);
 void gm_AddTime(void*, int, int, int);
@@ -98,7 +98,7 @@ void he_RunRaubzug(char* actionRecord)
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (e != 0) {
-					he_AssignActionSlot((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
+					((void (*)(int, int, int, int)) he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
 					cm_SendCancelCharacterActions(*(int*) (actionRecord + 0x8c + cnt * 4));
 					ch_StartMovement(*(int*) (actionRecord + 0x8c + cnt * 4), rec1->entity_id.s32, -1, 0, 1, s_6a6dc4);
 				}
@@ -162,7 +162,7 @@ label_1bc:
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (e != 0) {
-					he_AssignActionSlot((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
+					((void (*)(int, int, int, int)) he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
 					cm_SendCancelCharacterActions(*(int*) (actionRecord + 0x8c + cnt * 4));
 					ch_StartMovement(*(int*) (actionRecord + 0x8c + cnt * 4), rec1->entity_id.s32, -1, 0, 0, s_6a6dc4);
 					cm_RequestPlayAnimation(*(int*) (actionRecord + 0x8c + cnt * 4), gestik[gm_RandomMod(3)], 1);
@@ -266,7 +266,7 @@ label_1bc:
 						ch_StartMovement(*(int*) (actionRecord + 0x8c + (8 - cnt) * 4), *(int*) (h + 1), *(int*) (q + 2), 0, 0, s_6a6dc4);
 						count++;
 						gm_GetScaledEntitySkill((char*) val, 2);
-						he_AssignActionSlot(h, 0, *(unsigned short*) val, 0);
+						((void (*)(int, int, int, int)) he_AssignActionSlot)(h, 0, *(unsigned short*) val, 0);
 					}
 				}
 				cnt--;
@@ -365,7 +365,7 @@ label_fa92:
 						val = -1;
 					}
 					ch_StartMovement(*(int*) (actionRecord + 0x8c + i * 4), val, row, 0, 0, s_6a6dc4);
-					he_AssignActionSlot(0, 0, *(unsigned short*) ent, 0);
+					((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) ent, 0);
 				}
 			}
 		}

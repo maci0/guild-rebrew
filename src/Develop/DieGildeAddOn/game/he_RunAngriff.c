@@ -15,7 +15,7 @@ extern int gm_AllEntitiesControllable;
 char* gm_StartFilteredEntitySearch(int a, int b, int c);
 char* gm_LookupEntityRecordById(int id);
 void ch_StartMovement(int a, int b, int c, int d, int e, char* label);
-int he_AssignActionSlot(int a, int b, int c, int d);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_AddTime(char* sel, int a, int b, int c);
 int gm_GetBuildingTechEffect(char* e, int a, int b);
 char* gm_QueryEntities(int a, int b, int c, int d);
@@ -83,7 +83,7 @@ void he_RunAngriff(char* ent)
 					cm_SendCancelCharacterActions(*ids);
 					ch_StartMovement(*ids, *(int*) (e2 + 1),
 					    -1, 0, 0, (char*) ANGRIFF_VA_6A6AAC);
-					he_AssignActionSlot((int) e2, 0,
+					((int (*)(int a, int b, int c, int d)) he_AssignActionSlot)((int) e2, 0,
 					    *(unsigned short*) slot,
 					    (int) ent);
 				}
@@ -313,7 +313,7 @@ tail:
 						    *(int*) ((char*) slot + 2),
 						    0, 0, (char*) ANGRIFF_VA_6A6AAC);
 					}
-					he_AssignActionSlot(0, 0,
+					((int (*)(int a, int b, int c, int d)) he_AssignActionSlot)(0, 0,
 					    *(unsigned short*) target, 0);
 				}
 			}

@@ -6,7 +6,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 unsigned short* gm_LookupEntityRecordById(int);
-void he_AssignActionSlot(int, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005463b0 */
@@ -21,7 +21,7 @@ void he_StartKraeuter(char* o)
 		e = gm_LookupEntityRecordById(((int*) (o + 0x8c))[i]);
 		if (e != 0) {
 			any |= 1;
-			he_AssignActionSlot(0, 0, *e, o);
+			((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *e, o);
 		}
 	}
 	if (any == 0) {

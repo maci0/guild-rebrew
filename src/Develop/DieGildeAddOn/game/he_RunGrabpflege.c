@@ -35,7 +35,7 @@ extern float gm_BuildingCloseHours[];
 int gm_GetSeason(int* pos);
 void gm_AddTime(pos14_7f4c00* pos, int a, int b, int c);
 char* gm_LookupEntityRecordById(int id);
-void he_AssignActionSlot(int a, int b, int id, int d);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void* gm_StartFilteredEntitySearch(int a, int b, int c);
 GV_SLOT_ENTRY* gv_GetSlotEntry(int a, int b, unsigned char c);
 int gm_GetElapsedMinutes(pos14_7f4c00* a, pos14_7f4c00* b);
@@ -81,7 +81,7 @@ void he_RunGrabpflege(char* a0)
 	}
 	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(place->x8c);
 	if (entity) {
-		he_AssignActionSlot(0, 0, entity->entity_index.u16, (int) place);
+		((void (*)(int a, int b, int id, int d)) he_AssignActionSlot)(0, 0, entity->entity_index.u16, (int) place);
 	} else {
 		place->status = -1;
 	}
@@ -136,7 +136,7 @@ void he_RunGrabpflege(char* a0)
 		}
 	}
 	if (entity) {
-		he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
+		((void (*)(int a, int b, int id, int d)) he_AssignActionSlot)(0, 0, entity->entity_index.u16, 0);
 	}
 end:
 	he_FreeAction(a0);

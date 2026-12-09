@@ -23,7 +23,7 @@ void gm_AddTime(char*, int, int, int);
 void cm_SendCancelCharacterActions(int);
 void ch_StartMovement(int, int, int, int, int, char*);
 void cm_RequestPlayAnimation(int, char*, int);
-void he_AssignActionSlot(int, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
@@ -111,7 +111,7 @@ void he_UpdateRobberyAction(char* action)
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
 					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, targetSlot->entity_id.s32,
 					    0, 0, str_Streife);
-					he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
+					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 				} else {
 					*(int*) memberPtr = -1;
 				}
@@ -149,7 +149,7 @@ ent0:
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
 				if (actor != 0 && actor->f_184.s32 != 0) {
-					he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
+					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
 					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1,
 					    str_Streife);
@@ -231,7 +231,7 @@ ent0:
 							"gestik/kinn_kratzen"
 						};
 
-						he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
+						((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 						cm_SendCancelCharacterActions(*(int*) memberPtr);
 						ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32,
 						    -1, 0, 1, str_Streife);

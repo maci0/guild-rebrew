@@ -6,7 +6,7 @@
 int gm_StartFilteredEntitySearch(int a, int b, int c);
 void* gm_QueryEntities(int a, int b, int c, int d, int e);
 void* gm_LookupEntityRecordById(int id);
-void he_AssignActionSlot(int a, int b, int c, void* d);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(void* p);
 void gm_AddTime(void* p, int a, int b, int c);
 
@@ -31,7 +31,7 @@ void he_StartRohstoffsuchen(char* event)
 		q = gm_LookupEntityRecordById(*p);
 		if (q != 0) {
 			found++;
-			he_AssignActionSlot(obj, (int) h, q->entity_index.u16, event);
+			((void (*)(int a, int b, int c, void* d)) he_AssignActionSlot)(obj, (int) h, q->entity_index.u16, event);
 		}
 		p++;
 	}

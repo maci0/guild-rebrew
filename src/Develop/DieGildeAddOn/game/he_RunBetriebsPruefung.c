@@ -24,7 +24,7 @@ extern int gm_GameTime;
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 void he_FreeAction(char* e);
-void he_AssignActionSlot(char* e, int a, int id, char* rec);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void ch_StartMovement(int a, int b, int c, int d, int e, char* tag);
 void gm_AddTime(int* pos, int a, int b, int c);
 int gm_GetEntityMood(char* e);
@@ -63,7 +63,7 @@ void he_RunBetriebsPruefung(char* event)
 	}
 	switch (state) {
 	case 0:
-		he_AssignActionSlot((char *) e, 0, record->entity_index.u16, event);
+		((void (*)(char* e, int a, int id, char* rec)) he_AssignActionSlot)((char *) e, 0, record->entity_index.u16, event);
 		cm_SendCancelCharacterActions(record->entity_id.s32);
 		ch_StartMovement(record->entity_id.s32, e->entity_id.s32, -1, 0, 1, "BetriebsPr");
 		*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
@@ -117,7 +117,7 @@ void he_RunBetriebsPruefung(char* event)
 		((HE_ACTION_RECORD*) event)->f_70 = 2;
 		return;
 	case 2:
-		he_AssignActionSlot((char *) e, 0, record->entity_index.u16, 0);
+		((void (*)(char* e, int a, int id, char* rec)) he_AssignActionSlot)((char *) e, 0, record->entity_index.u16, 0);
 		cm_SendCancelCharacterActions(record->entity_id.s32);
 		ch_StartMovement(record->entity_id.s32, ((HE_ACTION_RECORD*) event)->f_b4.s32, ((HE_ACTION_RECORD*) event)->f_b8, 0,
 			0, "BetriebsPr");

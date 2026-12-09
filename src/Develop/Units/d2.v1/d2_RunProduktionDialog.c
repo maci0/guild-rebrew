@@ -80,7 +80,7 @@ int d2_DispatchTutorialEvent(int, void*, int, unsigned int);
 int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 int cm_GetCommandResult(int);
-void he_AssignActionSlot(void*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void d2_ShowModalMessageBox(int, int);
 int d2_CanCloseWindowDuringTutorial(void);
 int gm_NextEntityQueryMatch(void);
@@ -321,7 +321,7 @@ found_row:
 											break;
 										}
 										if (r[4]) {
-											he_AssignActionSlot(p, *(int*) PROD_PLAYER_SELECTION, *r, found);
+											((void (*)(void*, int, int, int)) he_AssignActionSlot)(p, *(int*) PROD_PLAYER_SELECTION, *r, found);
 											*(unsigned char*) (*r * 0x21c + PROD_ENTITY_UPDATE) = 0;
 										}
 										r += 10;

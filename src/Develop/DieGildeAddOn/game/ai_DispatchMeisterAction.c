@@ -15,7 +15,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
 char* gm_FindBuildingPrimarySlot(unsigned char*);
 char* gm_QueryEntities(int, int, int, ...);
-void he_AssignActionSlot(int, int, unsigned int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void cm_SendCopyEntityData(char*);
 
 /* Message layout (0xf8 bytes).  The type byte at +4 selects the payload:
@@ -323,7 +323,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		if (id != 0xffff &&
 		    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
 		    *e != 0 && *(int*) (e + 0x17) == 0) {
-			he_AssignActionSlot(*(int*) (actionCtx[1] + 0x16c), v,
+			((void (*)(int, int, unsigned int, int)) he_AssignActionSlot)(*(int*) (actionCtx[1] + 0x16c), v,
 			             id, (int) rec);
 			actionCtx[8] = actionCtx[8] + 1;
 		}

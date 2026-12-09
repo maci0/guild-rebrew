@@ -5,6 +5,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_entity_type_table;
 extern char d3_Universes[];
@@ -52,6 +55,7 @@ typedef struct {
  * object type selects one of two scene-hook paths, then the shown object is
  * replaced by a4. */
 /* ADDRESS: GOLDTL 0x00529160 */
+/* ADDRESS: GOLD 0x005242a0 */
 /* ADDRESS: GOLDDE 0x00512370 */
 void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, unsigned char* newShown)
 {

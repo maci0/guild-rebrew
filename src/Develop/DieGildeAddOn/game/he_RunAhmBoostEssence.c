@@ -16,7 +16,7 @@ int gm_QueryEntities(int, int, int, int, int);
 void he_NotifyAlchemistEssence(char*, char*, int, int);
 float ahm_GetEssenceValue(char*, int);
 int ahm_RequestApplyColorComponent(char*, int, float);
-void he_AssignActionSlot(char*, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
@@ -47,7 +47,7 @@ void he_RunAhmBoostEssence(char* u)
 					he_NotifyAlchemistEssence(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
 				}
 				ahm_RequestApplyColorComponent(h, ((HE_ACTION_RECORD*) u)->f_b0, f + ((HE_ACTION_RECORD*) u)->f_b4.f32);
-				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
+				((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
 				he_FreeAction(u);
 				return;
 			}

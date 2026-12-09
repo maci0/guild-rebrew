@@ -847870,7 +847870,11 @@ kind = "FUNCTION"
 ["GOLD.0x005242a0"]
 size = 1296
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:47+00:00"
+updated_at = "2026-12-09T00:12:26+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c"
+name = "he_AssignActionSlot"
+symbol = "_he_AssignActionSlot"
+kind = "FUNCTION"
 
 ["GOLD.0x005242a0".verification]
 source_hash = "fd8b7f20c2a8cb879ea544508fe04155d2f44910b0a977d650bf22e9780b5854"
@@ -847922,6 +847926,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x005242a0".binding_history.replacement]
+
+[["GOLD.0x005242a0".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005242a0 pairs with GOLDTL 0x00529160 he_AssignActionSlot: every aligned direct call site in functions bound in both clients resolves to this pair; equal sizes"
+changed_at = "2026-12-09T00:12:26.687491+00:00"
+counterpart_va = 0
+
+["GOLD.0x005242a0".binding_history.previous]
+size = 1296
+
+["GOLD.0x005242a0".binding_history.previous.verification]
+source_hash = "fd8b7f20c2a8cb879ea544508fe04155d2f44910b0a977d650bf22e9780b5854"
+reference_hash = "c1e61d985918205e60e60b5140a6bc483e0e491a61dc3dcdae078f43451afb7d"
+reference_size = "1296"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5242a0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "e155aaa1da3e236f39eac9e0cda6d1bfe8ec217618e21c8e53b536acdb6e8a51"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x005242a0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c"
+name = "he_AssignActionSlot"
+symbol = "_he_AssignActionSlot"
+kind = "FUNCTION"
 ["GOLD.0x00512900"]
 size = 1288
 updated_by = "test"

@@ -95,7 +95,7 @@ void ai_MeisterCollectTrans(char*);
 void ai_MeisterTrade(char*, char*);
 void ai_RequestProductionGoods(char*);
 void cm_SendCopyEntityData(char*);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void cm_SendChainRecordLookup(int, int, int, int, int, int);
 void* gm_eval_SlotVoll(char*, int, int);
 int init_AllocateGebaeudeSceneSlot(char*);
@@ -224,7 +224,7 @@ done_m:
 		s = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (meister->home_building.p + 1));
 		if (s != 0) {
 			if (meister->f_17c.s32 != (int) s) {
-				he_AssignActionSlot(meister->home_building.p, 0, meister->entity_index.u16, (int) s);
+				((void (*)(char*, int, int, int)) he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) s);
 			}
 			flag = 1;
 		}
@@ -394,7 +394,7 @@ after:
 		    && *(int*) (gm_EntitySlotTable[j].f184 + 0x2c) == *(int*) (meister->home_building.p + 1)
 		    && (gm_EntitySlotTable[j].host == 0 || *(unsigned char*) gm_EntitySlotTable[j].host != 0x28)
 		    && !(flag != 0 && (char*) meister == (char*) &gm_EntitySlotTable[j])) {
-			he_AssignActionSlot(meister->home_building.p, 0, gm_EntitySlotTable[j].id, 0);
+			((void (*)(char*, int, int, int)) he_AssignActionSlot)(meister->home_building.p, 0, gm_EntitySlotTable[j].id, 0);
 			st.avail++;
 		}
 	}

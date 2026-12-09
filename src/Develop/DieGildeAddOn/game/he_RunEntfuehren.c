@@ -27,7 +27,7 @@ BUILDING_RECORD* gm_SearchTable67(int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_GetBuildingTechEffect(unsigned char*, int, int);
 void io_FormatTextBuffer(char*, int, ...);
-void he_AssignActionSlot(unsigned char*, char*, unsigned int, unsigned char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_IsEntityAtBuilding(char*, char*);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
@@ -125,7 +125,7 @@ void he_RunEntfuehren(char* action)
 		do {
 			if (*(int*) p != -1) {
 				hs = gm_LookupEntityRecordById(*(int*) p);
-				he_AssignActionSlot(0, 0, hs->entity_index.u16, (unsigned char*) action);
+				((void (*)(unsigned char*, char*, unsigned int, unsigned char*)) he_AssignActionSlot)(0, 0, hs->entity_index.u16, (unsigned char*) action);
 				cm_SendCancelCharacterActions(*(int*) p);
 				ch_StartMovement(*(int*) p, *(int*) (obj + 1), *(int*) (((char *) ent) + 2), 0, 1,
 				             (char*) ENTFUEHREN_MOVE_TAG);
@@ -288,7 +288,7 @@ void he_RunEntfuehren(char* action)
 			if (*(int*) p != -1) {
 				r = (char*) gm_LookupEntityRecordById(*(int*) p);
 				if (r != 0) {
-					he_AssignActionSlot((unsigned char*) ent, 0, *(unsigned short*) r, 0);
+					((void (*)(unsigned char*, char*, unsigned int, unsigned char*)) he_AssignActionSlot)((unsigned char*) ent, 0, *(unsigned short*) r, 0);
 				}
 			}
 			p += 4;
@@ -313,7 +313,7 @@ void he_RunEntfuehren(char* action)
 							ch_StartMovement(*(int*) p, *(int*) (obj + 1),
 							             *(int*) (i + 2), 0, 0, (char*) ENTFUEHREN_MOVE_TAG);
 						}
-						he_AssignActionSlot((unsigned char*) obj, 0, hs->entity_index.u16, 0);
+						((void (*)(unsigned char*, char*, unsigned int, unsigned char*)) he_AssignActionSlot)((unsigned char*) obj, 0, hs->entity_index.u16, 0);
 					}
 				}
 			}

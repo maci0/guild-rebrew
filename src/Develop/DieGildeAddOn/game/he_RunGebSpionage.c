@@ -24,7 +24,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern char* gm_LookupEntityRecordById(int id);
 extern void ch_StartMovement(int, int, int, char*, int, char*);
-extern void he_AssignActionSlot(char*, char*, unsigned int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern void gm_AddTime(pos14_7f4c00*, int, int, int);
 extern int gm_IsEntityAtBuilding(char*, char*);
 extern int gm_GetScaledEntitySkill(char*, int);
@@ -79,7 +79,7 @@ void he_RunGebSpionage(char* action)
 			if (e != 0) {
 				cm_SendCancelCharacterActions(*(int*)(e + 4));
 				ch_StartMovement(*(int*)(e + 4), ((BUILDING_RECORD*) h)->entity_id.s32, -1, 0, 1, "GebSpionage");
-				he_AssignActionSlot(h, 0, *(unsigned short*)e, action);
+				((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(h, 0, *(unsigned short*)e, action);
 			}
 		}
 		*(pos14_7f4c00*)(action + 0x52) = gm_GameTime;
@@ -159,7 +159,7 @@ void he_RunGebSpionage(char* action)
 				u = e;
 				cm_SendCancelCharacterActions(((int*)(action + 0x8c))[n]);
 				ch_StartMovement(((int*)(action + 0x8c))[n], ((BUILDING_RECORD*) h)->entity_id.s32, *(int*)(q + 2), 0, 0, "GebSpionage");
-				he_AssignActionSlot(h, 0, *(unsigned short*)e, 0);
+				((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(h, 0, *(unsigned short*)e, 0);
 				k++;
 			}
 		}
@@ -232,7 +232,7 @@ void he_RunGebSpionage(char* action)
 				if (h != 0) {
 					ch_StartMovement(((int*)(action + 0x8c))[n], ((BUILDING_RECORD*) h)->entity_id.s32, *(int*)(q + 2), 0, 0, "GebSpionage");
 				}
-				he_AssignActionSlot(0, 0, *(unsigned short*)e, 0);
+				((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*)e, 0);
 			}
 		}
 		he_FreeAction(action);

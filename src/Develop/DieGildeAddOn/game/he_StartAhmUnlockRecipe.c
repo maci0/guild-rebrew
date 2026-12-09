@@ -9,7 +9,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ahm_CalcUnlockDuration(char*, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_QueryEntities(int, int, int, int, int);
-void he_AssignActionSlot(char*, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0055b8e0 */
@@ -31,7 +31,7 @@ void he_StartAhmUnlockRecipe(char* u)
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) u)->f_70 = 0;
-			he_AssignActionSlot(h->home_building.p, gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
+			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(h->home_building.p, gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
 			    h->entity_index.u16, u);
 			d3snd_PlayWorkerOrderVoice();
 			return;

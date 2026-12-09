@@ -38,7 +38,7 @@ int he_fn_Handlung(void);
 int cm_SendCopyEntityData(void*);
 int cm_GetCommandResult(int);
 int main_RunFrameLoop(int, int);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void gm_CollectTradeItemsByKind(char*);
 int gm_GetMsgField(int, int);
 void d2_SetLabelText(int, char*);
@@ -199,7 +199,7 @@ located:
 									j = sv_SelectedBuilding;
 									if (!j)
 										j = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xfd);
-									he_AssignActionSlot(building, j, *p, found);
+									((void (*)(char*, int, int, int)) he_AssignActionSlot)(building, j, *p, found);
 									*(char*) (*p * 0x21c + 0x7f4e28) = 0;
 								}
 								p += 10;

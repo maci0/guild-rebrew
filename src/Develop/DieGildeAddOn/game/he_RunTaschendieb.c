@@ -21,7 +21,7 @@ int gm_AddTime(void*, int, int, int);
 int gm_SetupEntityQuery(int);
 int gm_RandomMod(unsigned short);
 int ch_StartMovement(int, int, int, int, int, char*);
-int he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_ConvertUnitsToAmount(int, unsigned char);
 int gm_GetBuildingTechEffect(int, int, int);
 int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
@@ -118,7 +118,7 @@ void he_RunTaschendieb(int event)
 						    *(int*) ((char*) v4 + 1),
 						    *(int*) ((char*) v5 + 2), 0, 0,
 						    str_Taschendieb);
-						he_AssignActionSlot(0, 0, v14->entity_index.u16, 0);
+						((int (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, v14->entity_index.u16, 0);
 					}
 					v16 += 1;
 					v17 -= 1;
@@ -230,7 +230,7 @@ void he_RunTaschendieb(int event)
 			} while (v9 != 0);
 			v9 = v13[gm_RandomMod(v5) & 0xffff];
 		}
-		he_AssignActionSlot(v9, 0, v14->entity_index.u16, event);
+		((int (*)(int, int, int, int)) he_AssignActionSlot)(v9, 0, v14->entity_index.u16, event);
 		cm_SendCancelCharacterActions(v14->entity_id.s32);
 		ch_StartMovement(v14->entity_id.s32, *(int*) ((char*) v9 + 1),
 		    -1, 0, 1, str_Taschendieb);

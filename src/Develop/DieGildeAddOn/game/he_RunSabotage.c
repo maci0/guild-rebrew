@@ -21,7 +21,7 @@ extern char str_Explosion[];
 #include "Develop/DieGildeAddOn/command/command.h"
 int cm_GetCommandResult(int);
 ENTITY_TABLE_ENTRY*gm_GetEntityTableEntry(void *);
-void he_AssignActionSlot(int, int, int, void *);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 BUILDING_RECORD*gm_StartFilteredEntitySearch(int, int, int);
 int ch_StartMovement(int, int, int, int, int, char *);
@@ -95,7 +95,7 @@ void he_RunSabotage(void *action)
 				if (e != 0)
 					*(int *)(e + 0x28) = *(int *)(e + 0x28) + ((HE_ACTION_RECORD*) p)->f_d0.s32;
 				((HE_ACTION_RECORD*) p)->f_c4.s32 = *(int *)(hand + 4);
-				he_AssignActionSlot(0, 0, *(unsigned short *)hand, p);
+				((void (*)(int, int, int, void *)) he_AssignActionSlot)(0, 0, *(unsigned short *)hand, p);
 				cm_RequestTransferCurrencyNoKill(-1, *(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4), gm_ActiveTownIndex, ((HE_ACTION_RECORD*) p)->f_d0.s32);
 				((HE_ACTION_RECORD*) p)->f_c8.s32 = -1;
 				((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;

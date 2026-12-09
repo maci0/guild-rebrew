@@ -37,7 +37,7 @@ extern char* lpObjektePROT;
 char* gm_SearchTable67(int);
 void io_FormatTextBuffer(char*, char*, ...);
 void gm_AddTime(struct pos14*, int, int, int);
-void he_AssignActionSlot(char*, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 float gm_CalcAvgEntityFavor(int, int, char*);
 
 /* ADDRESS: GOLDDE 0x005576d0 */
@@ -66,7 +66,7 @@ void he_AllocProduktion(char* e)
 	*(int*) (e + 0xc8) = 0;
 	for (i = 0; i < 768; i++) {
 		if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == e) {
-			he_AssignActionSlot(r, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), e);
+			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(r, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), e);
 		}
 	}
 	*(float*) (e + 0xcc) = (gm_CalcAvgEntityFavor(*(unsigned short*) (e + 8), 8, e + 0x8c) - 0.5) * 0.25;

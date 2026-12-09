@@ -13,7 +13,7 @@ char* gm_LookupEntityRecordById(int);
 void gm_AddTime(int*, int, int, int);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void io_FormatTextBuffer(int*, unsigned int, ...);
 void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, char*, char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -69,7 +69,7 @@ void he_RunCharacterDeath(char* eventState)
 		if (*(int*) (obj + 0x28) != -1) {
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (obj + 0x28)));
 		}
-		he_AssignActionSlot(0, 0, *(unsigned short*) s, 0);
+		((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) s, 0);
 		if ((((HE_ACTION_RECORD*) eventState)->flags.u8 & 2) != 0) {
 			if (*(char**) (s + 0x16c) != 0) {
 				c = *(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (*(char**) (s + 0x16c) + 0x27)].entity_state;

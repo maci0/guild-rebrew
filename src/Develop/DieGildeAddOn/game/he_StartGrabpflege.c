@@ -9,7 +9,7 @@ extern pos14_7f4c00 gm_GameTime;
 unsigned short* gm_LookupEntityRecordById(int);
 char* gm_SearchTable67(int);
 char* gm_QueryEntities(int, int, int, int);
-void he_AssignActionSlot(char*, char*, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0055fb50 */
@@ -24,7 +24,7 @@ void he_StartGrabpflege(char* o)
 		r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->f_10);
 		if (r != 0) {
 			q = gm_QueryEntities(((BUILDING_RECORD*) r)->f_5d.s32, 1, 0, 0xfd);
-			he_AssignActionSlot(r, q, *x, o);
+			((void (*)(char*, char*, int, char*)) he_AssignActionSlot)(r, q, *x, o);
 			((HE_ACTION_RECORD*) o)->f_ac.s32 = 0;
 			((HE_ACTION_RECORD*) o)->f_b8 = 0x1fe;
 			*(pos14_7f4c00*) (o + 0xbc) = gm_GameTime;

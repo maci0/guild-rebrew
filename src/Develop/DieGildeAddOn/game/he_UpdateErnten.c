@@ -25,7 +25,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int cm_GetCommandStatus(unsigned int);
 int init_AllocateGebaeudeSceneSlot(unsigned char*);
 void he_FreeAction(void*);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 char* evt_FindScriptById(int);
 void evt_RequestScriptExit(char*);
 EVT_SCRIPT_RECORD* evt_LoadScript(char*);
@@ -192,7 +192,7 @@ void he_UpdateErnten(char* ev)
 									break;
 								}
 							}
-							he_AssignActionSlot((char *) v4, 0, v15->entity_index.u16, 0);
+							((void (*)(char*, int, int, int)) he_AssignActionSlot)((char *) v4, 0, v15->entity_index.u16, 0);
 							he_FreeAction(ev);
 							return;
 						}
@@ -209,7 +209,7 @@ void he_UpdateErnten(char* ev)
 			}
 		}
 		if (v15 != 0) {
-			he_AssignActionSlot((char *) v4, 0, v15->entity_index.u16, 0);
+			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char *) v4, 0, v15->entity_index.u16, 0);
 		}
 	}
 	he_FreeAction(ev);

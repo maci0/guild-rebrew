@@ -22,7 +22,7 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int io_FormatTextBuffer(char*, int, int, int);
 int he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(int);
 int strcat(char*, char*);
 int strlen(char*);
@@ -70,7 +70,7 @@ void he_RunGetier(char* jobState)
 			while (i < ((HE_ACTION_RECORD*) jobState)->f_ac.u8[0]) {
 				ent = gm_LookupEntityRecordById(*(int*) (jobState + 0x8c + i * 4));
 				if (ent != 0) {
-					he_AssignActionSlot(*(int*) ((unsigned short*) ent + 0xb6), 0,
+					((void (*)(int, int, int, int)) he_AssignActionSlot)(*(int*) ((unsigned short*) ent + 0xb6), 0,
 						*(unsigned short*) ent, 0);
 				}
 				i += 1;

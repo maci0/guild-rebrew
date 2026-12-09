@@ -27,7 +27,7 @@ void sprintf(char *, char *, ...);
 void ai_RequestProductionGoods(int);
 void ai_PlanResourceRestock(int, int);
 void ai_CancelBlockedActions(int, int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void ai_MeisterCollectTrans(int);
 void ai_MeisterTrade(int, int);
 void ai_DispatchMeisterAction(void *);
@@ -371,7 +371,7 @@ tail:
 				    *(int *) (*(int *) ((char *) sp + 0x16a) + 1) &&
 			    (*(char **) ((char *) sp + 0x17a) == 0 ||
 			     **(char **) ((char *) sp + 0x17a) == 4)) {
-				he_AssignActionSlot(((ENTITY_SLOT*) entityRecord)->home_building.s32, 0, *(short *) ((char *) sp - 2), 0);
+				((void (*)(int, int, int, int)) he_AssignActionSlot)(((ENTITY_SLOT*) entityRecord)->home_building.s32, 0, *(short *) ((char *) sp - 2), 0);
 				arg.cur++;
 			}
 		}

@@ -16,7 +16,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 char* gm_QueryEntities(int, int, int, int);
 void gm_CollectTradeItemsByKind(int);
 void io_FormatTextBuffer(char*, int, int, int, int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -108,7 +108,7 @@ void he_RunResourceSuchen(char* obj)
 			for (p = (unsigned short*) ((int) &gm_GameTime + 0xa0); (int) p < ((int) &gm_GameTime + 0x654a0);
 				p += 0x10e) {
 				if (*(int*) ((char*) p + 0x17c) == (int) obj) {
-					he_AssignActionSlot((int) ref1, 0, *p, 0);
+					((void (*)(int, int, int, int)) he_AssignActionSlot)((int) ref1, 0, *p, 0);
 				}
 			}
 			he_FreeAction(obj);
@@ -120,7 +120,7 @@ void he_RunResourceSuchen(char* obj)
 		for (p = (unsigned short*) ((int) &gm_GameTime + 0xa0); (int) p < ((int) &gm_GameTime + 0x654a0);
 			p += 0x10e) {
 			if (*(int*) ((char*) p + 0x17c) == (int) obj) {
-				he_AssignActionSlot(0, 0, *p, 0);
+				((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *p, 0);
 			}
 		}
 		break;

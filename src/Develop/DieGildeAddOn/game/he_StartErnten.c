@@ -10,7 +10,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
 PLANT_RECORD* plt_FindRecordById(int a, int b);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_QueryEntities(int a, int b, int c, int d);
-void he_AssignActionSlot(char* obj, int a, int id, int b);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int cm_SendChainRecordLookup(int a, char b, char c, int d, char e, int f);
 void he_FreeAction(char* obj);
 
@@ -35,7 +35,7 @@ void he_StartErnten(char* obj)
 			if (pal != 0) {
 				if (pal->task_state != 0x28) {
 					v = gm_QueryEntities(e->f_5d.s32, 1, 0, 0xfd);
-					he_AssignActionSlot((char *) e, v, pal->entity_index.u16, (int) obj);
+					((void (*)(char* obj, int a, int id, int b)) he_AssignActionSlot)((char *) e, v, pal->entity_index.u16, (int) obj);
 					((HE_ACTION_RECORD*) obj)->f_c0 = cm_SendChainRecordLookup(((HE_ACTION_RECORD*) obj)->f_ac.s32,
 						t->f_8.c,
 						t->f_9.c,
@@ -47,7 +47,7 @@ void he_StartErnten(char* obj)
 			}
 		}
 		else if (pal != 0) {
-			he_AssignActionSlot((char *) e, 0, pal->entity_index.u16, 0);
+			((void (*)(char* obj, int a, int id, int b)) he_AssignActionSlot)((char *) e, 0, pal->entity_index.u16, 0);
 		}
 	}
 	he_FreeAction(obj);

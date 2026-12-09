@@ -36,7 +36,7 @@ void d2_AddDisplayCounter(int key, int amount);
 void d3snd_PlayObjectClickSound(char* entity);
 int gm_MapEntityToCategorySlot(int key);
 void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
-void he_AssignActionSlot(char* obj, int a, int id, int b);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 #if defined(REBREW_GOLDDE)
 #define WORKER_SLOTS_BASE 0x78b440
@@ -358,7 +358,7 @@ label_529fe5:
 			v14 = (unsigned int*) ADDR_7E30D0;
 			do {
 				if (v14[4]) {
-					he_AssignActionSlot(building, 0, *v14, 0);
+					((void (*)(char* obj, int a, int id, int b)) he_AssignActionSlot)(building, 0, *v14, 0);
 				}
 				v14 = &v14[10];
 			} while ((int) v14 < (WORKER_SLOTS_BASE + 0x510));

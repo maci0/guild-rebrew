@@ -8,7 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 char* gm_LookupEntityRecordById(int);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
-void he_AssignActionSlot(char*, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 char* ch_CreateAction(char*, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -28,7 +28,7 @@ void he_RunDeathAnimation(char* u)
 		if (*(char**) (h + 0x184) != 0 && *(int*) (*(char**) (h + 0x184) + 0x28) != -1) {
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (h + 0x184) + 0x28)));
 		}
-		he_AssignActionSlot(0, 0, *(unsigned short*) h, 0);
+		((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) h, 0);
 		(((HE_ACTION_RECORD*) u)->f_70)++;
 		break;
 	case 1:
@@ -46,7 +46,7 @@ void he_RunDeathAnimation(char* u)
 			goto kill;
 		}
 		h[8] = 0;
-		he_AssignActionSlot(0, 0, *(unsigned short*) h, 0);
+		((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) h, 0);
 		*(int*) (h + 0x16c) = 0;
 		if (*(char**) (h + 0x184) != 0) {
 			ch_CancelActionQueue(*(char**) (h + 0x184));

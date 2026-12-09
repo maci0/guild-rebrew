@@ -40,7 +40,7 @@ void d2_ResetBuildingUiSlots(void);
 char* gm_QueryEntities(int, int, int, ...);
 int gm_GetMsgField(char*, char*);
 int main_RunFrameLoop(void*, int);
-void he_AssignActionSlot(char*, char*, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void d2_RunProduktionDialog(int);
 void d2_UpdateProduktionPanels(int, int, int, char*);
 int d2_SyncWareProduktionSlotGrid(int, int);
@@ -286,7 +286,7 @@ int d2_ShowProductionDialog(char* building)
 										break;
 									}
 									if (*(int*) (q + 0x10) != 0) {
-										he_AssignActionSlot(building, sv_SelectedBuilding, n, p);
+										((void (*)(char*, char*, int, char*)) he_AssignActionSlot)(building, sv_SelectedBuilding, n, p);
 										*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x188) = 0;
 									}
 									q += 0x28;

@@ -39327,3 +39327,10 @@ clients relinked without unresolved or duplicate symbols.
 - Evidence: both the link-order map (.scratch/nb4.csv) and the call-site map (.scratch/cm4.csv); equal sizes. All 18 callers: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold (54 of 54 comparisons).
 - Decided by: project goal.
 - Verified: Gold relink exit 0; full lint 0/0.
+
+## 2026-12-09: bind Gold he_AssignActionSlot
+
+- Change: the 56 .c files that declared he_AssignActionSlot locally now include he_action.h in place of that declaration and call it through a cast to their previous prototype type, which keeps the argument code. Added a Gold-only `extern unsigned short gm_GameTimeHour;` to he_AssignActionSlot.c. Bound GOLD 0x005242a0 (TL 0x00529160, SIZE_MISMATCH 519/1296).
+- Evidence: call-site map (.scratch/cm4.csv); equal sizes. All 56 callers: .scratch/cmp_caller.sh SAME on GoldTL, GoldDE and Gold (168 of 168 comparisons; the 19 that report "could not derive symbol" are files with no row in that client, identical before and after).
+- Decided by: project goal.
+- Verified: Gold relink exit 0; full lint 0/0.

@@ -38,7 +38,7 @@ char* gm_QueryEntities(int, int, int, int);
 char* gm_SetupEntityQuery(char*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 
 /* Query state machine: state 0 rolls a random increase of the entity record
@@ -119,7 +119,7 @@ void he_RunTrainierenSkill(char* e)
 			    str_empty, "_NACHRICHTEN_HS_81");
 		}
 	tail:
-		he_AssignActionSlot(q, 0, ((ENTITY_SLOT*) who)->entity_index.u16, 0);
+		((void (*)(char*, int, int, int)) he_AssignActionSlot)(q, 0, ((ENTITY_SLOT*) who)->entity_index.u16, 0);
 		he_FreeAction(e);
 		return;
 	case -2:

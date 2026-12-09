@@ -4,7 +4,7 @@
 char* gm_LookupEntityRecordById(int);
 char* gm_StartFilteredEntitySearch(int, int, int);
 int gm_QueryEntities(int, int, int, int, int);
-int he_AssignActionSlot(char*, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_AddTime(char*, int, int, int);
 int he_FreeAction(char*);
 
@@ -30,9 +30,9 @@ int he_StartUpgraden(char* p)
 		*(pos14_7f4c00*) (p + 0x52) = gm_GameTime;
 		*(pos14_7f4c00*) (p + 0x44) = gm_GameTime;
 		if (v)
-			he_AssignActionSlot(e, v, s->entity_index.u16, p);
+			((int (*)(char*, int, int, char*)) he_AssignActionSlot)(e, v, s->entity_index.u16, p);
 		else
-			he_AssignActionSlot(e, 0, s->entity_index.u16, p);
+			((int (*)(char*, int, int, char*)) he_AssignActionSlot)(e, 0, s->entity_index.u16, p);
 		*(pos14_7f4c00*) (p + 0x60) = gm_GameTime;
 		gm_AddTime(p + 0x52, 0, 0x1e, 0);
 		*(pos14_7f4c00*) (p + 0xb8) = *(pos14_7f4c00*) (p + 0x52);

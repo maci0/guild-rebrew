@@ -53,7 +53,7 @@ int he_StartHandlungSearch(int, int, int, int, int, int, int);
 int he_fn_Handlung(void);
 int cm_SendCopyEntityData(Packet*);
 int io_FormatTextBuffer(char*, int, int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
@@ -143,7 +143,7 @@ int d2_RunTaschendiebstahlDialog(int unused, char* param)
 					for (p = (char*) &ch_ContextCharacters; (int) p < ((int) &ch_ContextCharacters + 0x80); p += 4) {
 						player = *(Player**) p;
 						if (player != 0 && player->x188 != 0)
-							he_AssignActionSlot(0, 0, *(unsigned short*) player, dlg2);
+							((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) player, dlg2);
 					}
 				}
 			}

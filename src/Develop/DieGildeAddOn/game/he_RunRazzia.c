@@ -34,7 +34,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-void he_AssignActionSlot(char*, char*, unsigned int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x534830: addresses read from its body (D18) */
@@ -93,7 +93,7 @@ void he_RunRazzia(char* e)
 				if (*(int*) p != -1) {
 					u = gm_LookupEntityRecordById(*(int*) p);
 					if (u != 0) {
-						he_AssignActionSlot(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, e);
+						((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, e);
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, -1, 0, 0,
 						             (char*) ADDR_6A5AD8);
@@ -134,7 +134,7 @@ void he_RunRazzia(char* e)
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, *(int*) (slot + 2), 0, 0,
 						             (char*) ADDR_6A5AD8);
-						he_AssignActionSlot(own, 0, u->entity_index.u16, e);
+						((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(own, 0, u->entity_index.u16, e);
 					} else {
 						*(int*) p = -1;
 					}
@@ -346,7 +346,7 @@ label_54e6a1:
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, *(int*) (slot + 2), 0, 0,
 						             (char*) ADDR_6A5AD8);
-						he_AssignActionSlot(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, 0);
+						((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, 0);
 					}
 				}
 				p += 4;

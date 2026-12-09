@@ -42,7 +42,7 @@ int cm_SendSellObjekt(int a, int b, int ware, int menge, char besitzer, int modu
 int cm_SendProdObjekt(int objekt, int ware, int menge);
 int he_MessageBoxQuickjump(int id, int arg, char* text, unsigned char flags,
     int typ, int x, int y, char* name, char* bild);
-void he_AssignActionSlot(char* objekt, int a, int besitzer, char* ereignis);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 /* Field offsets and names below are inferred from the complete native body.
  * The original event type and its complete allocation remain unresolved. */
@@ -349,7 +349,7 @@ mangel:
         }
         for (arbeiter = gm_EntitySlotTable; (int) arbeiter < (int) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[768]); arbeiter += sizeof(ENTITY_RECORD)) {
             if (*(char**) (arbeiter + 0x17c) == e) {
-                he_AssignActionSlot((char *) gebaeude, 0, *(unsigned short*) arbeiter, 0);
+                ((void (*)(char* objekt, int a, int besitzer, char* ereignis)) he_AssignActionSlot)((char *) gebaeude, 0, *(unsigned short*) arbeiter, 0);
             }
         }
         if (gebaeude != 0) {
@@ -365,7 +365,7 @@ mangel:
         }
         for (arbeiter = gm_EntitySlotTable; (int) arbeiter < (int) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[768]); arbeiter += sizeof(ENTITY_RECORD)) {
             if (*(char**) (arbeiter + 0x17c) == e) {
-                he_AssignActionSlot(0, 0, *(unsigned short*) arbeiter, 0);
+                ((void (*)(char* objekt, int a, int besitzer, char* ereignis)) he_AssignActionSlot)(0, 0, *(unsigned short*) arbeiter, 0);
             }
         }
         break;

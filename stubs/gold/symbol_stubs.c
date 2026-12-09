@@ -3248,6 +3248,8 @@ char s_6a2430[1] = "";
 char s_6a2490[1] = "";
 char s_6a2498[1] = "";
 char s_6a24a8[1] = "";
+char s_6a2e68[1] = "";
+char s_6a2e70[1] = "";
 char s_6a2f5c[1] = "";
 char s_6a2ff8[1] = "";
 char s_6a3004[1] = "";
@@ -5455,10 +5457,6 @@ void __cdecl he_ApplyFluchEffect(char* obj)
 }
 
 void __cdecl he_ArrangeEntityMarkers(char * entity)
-{
-}
-
-void __cdecl he_AssignActionSlot(char* a, char* b, unsigned int c, char* d)
 {
 }
 

@@ -12,7 +12,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 char* gm_SearchTable67(int);
-void he_AssignActionSlot(char*, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
@@ -51,7 +51,7 @@ void he_RunHeilen(char* u)
 		if (h == 0 || b == 0) {
 			break;
 		}
-		he_AssignActionSlot(b, 0, h->entity_index.u16, 0);
+		((void (*)(char*, int, int, char*)) he_AssignActionSlot)(b, 0, h->entity_index.u16, 0);
 		io_FormatTextBuffer(text, 0x1a18, b, h->entity_index.u16);
 		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id, -1, text, 0, 0x5f2, ((HE_ACTION_RECORD*) u)->f_10, -1, 0,
 		    "_NACHRICHTEN_HS_80");
@@ -61,7 +61,7 @@ void he_RunHeilen(char* u)
 	case -1:
 		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h != 0) {
-			he_AssignActionSlot(0, 0, h->entity_index.u16, 0);
+			((void (*)(char*, int, int, char*)) he_AssignActionSlot)(0, 0, h->entity_index.u16, 0);
 		}
 		break;
 	default:

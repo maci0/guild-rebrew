@@ -34,7 +34,7 @@ extern void cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
 extern void io_FormatTextBuffer(char* buf, int id, ...);
 extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e,
 	int f, int g, int h, char* i);
-extern void he_AssignActionSlot(int a, int b, int c, int d);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern char gm_EntityIdField[];
 extern int gm_SlotTableKindView[768];
 
@@ -183,7 +183,7 @@ void he_RunRohstoffsuchen(char* event)
 	for (i = 0; i < 4; i++) {
 		entity = gm_LookupEntityRecordById(*p8c);
 		if (entity != 0)
-			he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
+			((void (*)(int a, int b, int c, int d)) he_AssignActionSlot)(0, 0, entity->entity_index.u16, 0);
 		p8c++;
 	}
 	he_FreeAction(event);

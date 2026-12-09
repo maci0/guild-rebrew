@@ -35,7 +35,7 @@ void cm_BeginPacketFieldDelta(char*, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 BUILDING_RECORD* gm_SetupEntityQuery(char*);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_IsEntityAtBuilding(char*, char*);
 int he_DetectNearbyPatrolAction(int*);
 int gm_TryRecordCrime(int, int, int, int, int);
@@ -124,7 +124,7 @@ void he_RunEinbruch(char* e)
 				if (*p != -1) {
 					o = gm_LookupEntityRecordById(*p);
 					if (o != 0) {
-						he_AssignActionSlot((char *) pa, 0, o->entity_index.u16, e);
+						((void (*)(char*, int, int, int)) he_AssignActionSlot)((char *) pa, 0, o->entity_index.u16, e);
 						cm_SendCancelCharacterActions(*p);
 						ch_StartMovement(*p, pa->entity_id.s32, -1, 0, 1, "Einbruch");
 					}
@@ -311,7 +311,7 @@ void he_RunEinbruch(char* e)
 							        0, "Einbruch");
 							hits++;
 							gm_GetScaledEntitySkill((char *) o, 2);
-							he_AssignActionSlot(pb, 0, o->entity_index.u16, 0);
+							((void (*)(char*, int, int, int)) he_AssignActionSlot)(pb, 0, o->entity_index.u16, 0);
 						}
 					}
 					p++;
@@ -473,7 +473,7 @@ void he_RunEinbruch(char* e)
 						} else {
 							ch_StartMovement(*p, -1, -1, 0, 0, "Einbruch");
 						}
-						he_AssignActionSlot(0, 0, o->entity_index.u16, 0);
+						((void (*)(char*, int, int, int)) he_AssignActionSlot)(0, 0, o->entity_index.u16, 0);
 					}
 				}
 				p++;

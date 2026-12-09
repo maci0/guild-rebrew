@@ -11,7 +11,7 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 double gm_CalcAvgEntityFavor(int, int, void*);
 int gm_SearchTable67(int);
-void he_AssignActionSlot(int, int, int, void*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00571140 */
@@ -39,7 +39,7 @@ void he_StartAbbau(char* obj)
 	id = gm_SearchTable67(*(int*) (obj + 0xb8));
 	for (p = (char*) &gm_EntitySlotTable; (int) p < ((int) &gm_EntitySlotTable + 0x65400); p += 0x21c) {
 		if (*(int*) (p + 0x17c) == (int) obj) {
-			he_AssignActionSlot(id, 0, *(unsigned short*) p, obj);
+			((void (*)(int, int, int, void*)) he_AssignActionSlot)(id, 0, *(unsigned short*) p, obj);
 		}
 	}
 	gm_AddTime(dst, 0, 0, 1);

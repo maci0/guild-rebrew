@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 void gm_KillSpieler(int, int);
@@ -20,7 +20,7 @@ int cm_ExRemoveSpieler(char* x, char* out)
 	e = gm_LookupEntityRecordById(*(int*) (x + 0x10));
 	if (e != 0) {
 		ok = 1;
-		he_AssignActionSlot(0, 0, e->entity_index.u16, 0);
+		((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, e->entity_index.u16, 0);
 		if (e->f_184.p != 0 && *(int*) (e->f_184.p + 0x28) != -1)
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (e->f_184.p + 0x28)));
 		gm_KillSpieler(e->entity_index.u16, *(int*) (x + 0x14));

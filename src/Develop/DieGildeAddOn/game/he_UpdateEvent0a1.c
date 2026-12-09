@@ -6,7 +6,7 @@
 extern pos14_7f4c00 gm_GameTime;
 
 char* gm_LookupEntityRecordById(int id);
-void he_AssignActionSlot(int, int, int, char*);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_IsEntityAtBuilding(char*, char*);
 void he_FreeAction(char* unit);
 int gm_ResolveEntityById(void**, void**, void**, int);
@@ -56,7 +56,7 @@ void he_UpdateEvent0a1(char* entity)
 	v = ((HE_ACTION_RECORD*) entity)->f_70;
 	if (v == -1 || v == -2 || n == 0) {
 		for (i = 0; i < n; i++) {
-			he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
+			((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) objs[i], 0);
 		}
 		he_FreeAction(entity);
 		return;
@@ -86,7 +86,7 @@ void he_UpdateEvent0a1(char* entity)
 	((HE_ACTION_RECORD*) entity)->f_d0.s32 = *(int*) (found + 1);
 	for (i = 0; i < n; i++) {
 		o = (char*) objs[i];
-		he_AssignActionSlot(0, 0, *(unsigned short*) o, entity);
+		((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) o, entity);
 		cm_SendCancelCharacterActions(*(int*) (o + 4));
 		ch_StartMovement(*(int*) (o + 4), *(int*) (found + 1), mode, 0, flag, "Bettler");
 	}
@@ -125,7 +125,7 @@ void he_UpdateEvent0a1(char* entity)
 			}
 			if (((HE_ACTION_RECORD*) entity)->f_b0 <= 0) {
 				for (i = 0; i < n; i++) {
-					he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
+					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, *(unsigned short*) objs[i], 0);
 				}
 				he_AwardEvent0a1Yield(entity);
 				((HE_ACTION_RECORD*) entity)->f_70 = -1;

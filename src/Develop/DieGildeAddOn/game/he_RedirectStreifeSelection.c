@@ -21,7 +21,7 @@ typedef struct {
 } STREIFE_REDIRECT_MSG;
 
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void cm_SendCancelCharacterActions(int);
 void ch_StartMovement(int, int, int, int, int, int);
 int cm_SendSetHE(int, char*);
@@ -107,7 +107,7 @@ void he_RedirectStreifeSelection(void)
 					break;
 				}
 			}
-			he_AssignActionSlot((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
+			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
 			ch_StartMovement(*(int*) (row - 0x168), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
 			g = he_StreifeTargetGroup;
@@ -138,7 +138,7 @@ void he_RedirectStreifeSelection(void)
 					break;
 				}
 			}
-			he_AssignActionSlot((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
+			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
 			ch_StartMovement(*(int*) (row - 0x168), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
 			g = he_StreifeTargetGroup;

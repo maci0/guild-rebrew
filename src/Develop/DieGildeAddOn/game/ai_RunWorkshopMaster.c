@@ -61,7 +61,7 @@ int gm_RandomMod(int);
 void ai_RequestProductionGoods(void*);
 void ai_PlanResourceRestock(AI_MASTER_ENTITY*, void*);
 void ai_CancelBlockedActions(AI_MASTER_ENTITY*, int);
-void he_AssignActionSlot(int, int, unsigned short, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void ai_MeisterCollectTrans(AI_MASTER_ENTITY*);
 void ai_MeisterTrade(AI_MASTER_ENTITY*, void*);
 void ai_DispatchMeisterAction(AI_MEISTER_PLAN*);
@@ -351,7 +351,7 @@ after_start:
 		if (p != 0 && *p != 4) {
 			continue;
 		}
-		he_AssignActionSlot(e->root, 0, *(unsigned short*) slot, 0);
+		((void (*)(int, int, unsigned short, int)) he_AssignActionSlot)(e->root, 0, *(unsigned short*) slot, 0);
 		built++;
 	}
 	if (ai_MeisterDebugState == e->root) {

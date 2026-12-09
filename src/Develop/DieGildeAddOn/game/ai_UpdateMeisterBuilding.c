@@ -64,7 +64,7 @@ int gm_eval_SlotVoll(int, int, int);
 int gm_RandomMod(unsigned short);
 void ai_RequestProductionGoods(int);
 void ai_PlanResourceRestock(Bld*, int);
-void he_AssignActionSlot(int, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void ai_CancelBlockedActions(Bld*, int);
 void ai_DispatchMeisterAction(Req*);
 void ai_MeisterCollectTrans(Bld*);
@@ -288,7 +288,7 @@ done:
 			continue;
 		if (*(int*) (*(int*) (n + 0x182) + 0x2c) != *(int*) (*(int*) (n + 0x16a) + 1))
 			continue;
-		he_AssignActionSlot(bld->x16c, 0, *(unsigned short*) (n - 2), 0);
+		((void (*)(int, int, int, int)) he_AssignActionSlot)(bld->x16c, 0, *(unsigned short*) (n - 2), 0);
 		put.count = put.count + 1;
 	}
 	if (ai_MeisterDebugState == bld->x16c)

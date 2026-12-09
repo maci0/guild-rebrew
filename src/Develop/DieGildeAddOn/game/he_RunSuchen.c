@@ -35,7 +35,7 @@ unsigned short gm_RandomMod(unsigned short);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00558780 */
@@ -72,7 +72,7 @@ void he_RunSuchen(char* e)
 		    "_NACHRICHTEN_HS_08");
 		for (i = 0; i < 768; i++) {
 			if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == e) {
-				he_AssignActionSlot((char *) r, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
+				((void (*)(char*, int, int, int)) he_AssignActionSlot)((char *) r, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
 			}
 		}
 		he_FreeAction(e);
@@ -81,7 +81,7 @@ void he_RunSuchen(char* e)
 	case -1:
 		for (i = 0; i < 768; i++) {
 			if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == e) {
-				he_AssignActionSlot(0, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
+				((void (*)(char*, int, int, int)) he_AssignActionSlot)(0, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
 			}
 		}
 		break;

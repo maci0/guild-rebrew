@@ -11,7 +11,7 @@ extern double dbl_1_0_alt;
 extern char str_HAUCH_DES_VERFALLS[19];
 typedef struct CrimeProto { char pad0[0x247]; unsigned char field247; char tail[5]; } CrimeProto;
 char* gm_LookupEntityRecordById(int);
-void he_AssignActionSlot(int, int, unsigned int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int he_FreeAction(char*);
 char* gm_StartFilteredEntitySearch(int, int, int);
 void ch_StartMovement(int, unsigned int, int, int, int, int);
@@ -49,7 +49,7 @@ int he_RunHauchDesVerfalls(char* event)
 	}
 	switch (((HE_ACTION_RECORD*) event)->f_70) {
 	case 0:
-		he_AssignActionSlot(0, 0, p->entity_index.u16, (int) event);
+		((void (*)(int, int, unsigned int, int)) he_AssignActionSlot)(0, 0, p->entity_index.u16, (int) event);
 		((HE_ACTION_RECORD*) event)->f_84 = s;
 		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 	case 1:
@@ -130,7 +130,7 @@ int he_RunHauchDesVerfalls(char* event)
 	return;
 tail1:
 	if (p != 0) {
-		he_AssignActionSlot(0, 0, p->entity_index.u16, 0);
+		((void (*)(int, int, unsigned int, int)) he_AssignActionSlot)(0, 0, p->entity_index.u16, 0);
 	}
 tail2:
 	return he_FreeAction(event);

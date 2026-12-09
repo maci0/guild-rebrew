@@ -19,7 +19,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 void gm_ResolveEntityById(void*, void*, int, int);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
 int gm_GetBuildingTechEffect(char*, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
@@ -62,7 +62,7 @@ void he_RunAbbau(char* self)
 	if (node == 0) {
 		for (i = 0; i < 768; i++) {
 			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
-				he_AssignActionSlot(0, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
+				((void (*)(char*, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 		}
 		he_FreeAction(self);
 		return;
@@ -120,7 +120,7 @@ skip_map:
 						-1, buf, 0, 0x5f1, ((BUILDING_RECORD*) node)->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_07");
 					for (i = 0; i < 768; i++) {
 						if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
-							he_AssignActionSlot(node, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
+							((void (*)(char*, int, int, int)) he_AssignActionSlot)(node, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 					}
 					he_FreeAction(self);
 					return;
@@ -149,7 +149,7 @@ skip_map:
 		}
 		for (i = 0; i < 768; i++) {
 			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
-				he_AssignActionSlot(node, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
+				((void (*)(char*, int, int, int)) he_AssignActionSlot)(node, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 		}
 		he_FreeAction(self);
 		return;
@@ -157,7 +157,7 @@ skip_map:
 	case -1:
 		for (i = 0; i < 768; i++) {
 			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
-				he_AssignActionSlot(0, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
+				((void (*)(char*, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 		}
 		he_FreeAction(self);
 		return;

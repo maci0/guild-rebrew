@@ -36,7 +36,7 @@ unsigned short* gm_NextEntityQueryMatch(void);
 int cm_SendCopyEntityData(void*);
 int cm_GetCommandResult(int);
 int main_RunFrameLoop(int, int);
-void he_AssignActionSlot(char*, int, int, int);
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int gm_GetMsgField(int, int);
 void d2_SetLabelText(int, char*);
 void d2_SyncWareProduktionSlotGrid(char*, int);
@@ -189,7 +189,7 @@ located:
 								if (*p == 0xffff)
 									break;
 								if (p[4]) {
-									he_AssignActionSlot(building, sv_SelectedBuilding, *p, found);
+									((void (*)(char*, int, int, int)) he_AssignActionSlot)(building, sv_SelectedBuilding, *p, found);
 									*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].selected = 0;
 								}
 								p += 10;
