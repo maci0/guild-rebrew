@@ -1,6 +1,66 @@
-/* ADDRESS: GOLD 0x004cee20 */
-int d2_UpdateFloatingDamagePopups(void)
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include <stdio.h>
+
+typedef struct
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
+	float speed;
+	int ticks;
+	int handle;
+	char* owner;
+	int arg;
+} Timer14;
+/* SIZE 0x14 */
+
+extern Timer14 d3_ActionTimers[16];
+
+char d3_GetObjectScreenRect(void*, int*);
+void d2_MoveElement(int x, int y, int slot);
+
+/* ADDRESS: GOLD 0x004cee20 */
+void d2_UpdateFloatingDamagePopups(void)
+{
+	int r[4];
+	char buf[64];
+	int i;
+	int px;
+	int py;
+	char* owner;
+
+	for (i = 0; i < 16; i++) {
+		if (d3_ActionTimers[i].ticks == 0) {
+			continue;
+		}
+		owner = d3_ActionTimers[i].owner;
+		if (!d3_GetObjectScreenRect((void*) *(int*) (*(char**) (owner + 0x184) + 0x34), r)) {
+			if (d3_ActionTimers[i].handle != -1) {
+				d2_ApplyElementEnabled(d3_ActionTimers[i].handle, 0);
+			}
+			return;
+		}
+		px = r[0] + 0x10;
+		py = r[1] - 0x30;
+		if (d3_ActionTimers[i].handle == -1) {
+			if (d3_ActionTimers[i].arg == 1) {
+				sprintf(buf, "%c-%i%c", 0x5c, d3_ActionTimers[i].ticks, 0x5d);
+			} else if (d3_ActionTimers[i].arg == 2) {
+				sprintf(buf, "%c-%i%c", 0x5e, d3_ActionTimers[i].ticks, 0x5f);
+			} else {
+				sprintf(buf, "-%i", d3_ActionTimers[i].ticks);
+			}
+			d3_ActionTimers[i].handle = d2_CreateShowTxtElement(px, ((float) py + d3_ActionTimers[i].speed), buf);
+		} else {
+			d2_MoveElement(px, ((float) py + d3_ActionTimers[i].speed), d3_ActionTimers[i].handle);
+		}
+		if (d3_ActionTimers[i].handle != -1) {
+			d2_ApplyElementEnabled(d3_ActionTimers[i].handle, 1);
+		}
+		d3_ActionTimers[i].speed = d3_ActionTimers[i].speed - 0.5;
+		if (d3_ActionTimers[i].speed <= 0.0f) {
+			d2_DestroyGuiElement(d3_ActionTimers[i].handle);
+			d3_ActionTimers[i].ticks = 0;
+			d3_ActionTimers[i].handle = -1;
+			d3_ActionTimers[i].owner = 0;
+		}
+	}
 }
