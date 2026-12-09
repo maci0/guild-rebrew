@@ -65,7 +65,10 @@ int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
 		if (ai_SelectDrohenTarget(p, v7, v8) == 0) {
 			return 0;
 		}
-		v9 = gm_CalcSkillDuelScore(p, (char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[v8[4]], 4);
+		{
+			char* targetEnt = (char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[v8[4]];
+			v9 = gm_CalcSkillDuelScore(p, targetEnt, 4);
+		}
 		if (!(gm_RandomFloat01() + v9 >= 1.0f)) {
 			*(unsigned char*) v7 = 4;
 			v7[1] = 3;
