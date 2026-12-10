@@ -42,15 +42,16 @@ void d2_ShowTitleAward(char* o)
 		return;
 	g = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);
 	state = ((HE_ACTION_RECORD*) o)->f_70;
-	if (state == -2 || state == -1 || *slot == -1 || g == 0) {
+	if (state == -2 || state == -1 || *(unsigned short*) slot == 0xffff || g == 0) {
 		if (*(int*) (o + 0x74))
 			d2_CloseActionPopup(o);
 		he_FreeAction(o);
 		return;
 	}
-	if (state != 0) {
-		if (state != 1)
-			return;
+	switch (state) {
+	case 0:
+		break;
+	case 1:
 		id = *(int*) (o + 0x74);
 		if (id == 0) {
 			((HE_ACTION_RECORD*) o)->f_70 = 0;
@@ -70,6 +71,8 @@ void d2_ShowTitleAward(char* o)
 		d2_UiActionModalActive = 0;
 		d2_CloseActionPopup(o);
 		he_FreeAction(o);
+		return;
+	default:
 		return;
 	}
 	if (*(int*) (o + 0x74) == 0) {

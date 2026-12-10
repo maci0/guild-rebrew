@@ -32,11 +32,8 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 {
 #if defined(REBREW_GOLDDE)
 #define ai_SmallCellSearchSteps ((int*) 0x6172c8)
-#define gm_GameTimeHour (*(int*) 0x79cca4)
 #define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
 #define lpGebaeudeINST (*(unsigned char**) 0x8b6134)
-#define g_662a94 (*(float*) 0x6159b4)
-#define flt_0_0 (*(float*) 0x6157c8)
 #define AI_CREDIT_THRESHOLD_1 0x617268
 #define AI_CREDIT_THRESHOLD_2 0x617264
 #define AI_CREDIT_THRESHOLD_3 0x617260
@@ -184,10 +181,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 #undef AI_CREDIT_RATE_SCALE
 #if defined(REBREW_GOLDDE)
 #undef ai_SmallCellSearchSteps
-#undef gm_GameTimeHour
 #undef lpGebaeudePROT
 #undef lpGebaeudeINST
-#undef g_662a94
-#undef flt_0_0
 #endif
 }

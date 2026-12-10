@@ -8,6 +8,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 int ai_SelectDrohenTarget(char* e, void* a, void* b);
 float gm_RandomFloat01(void);
 
+/* ADDRESS: GOLD 0x0049ce40 */
 /* ADDRESS: GOLDTL 0x0049c880 */
 /* ADDRESS: GOLDDE 0x0048b2c0 */
 int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)

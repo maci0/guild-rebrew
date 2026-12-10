@@ -8,7 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int a2, int a3, int a4);
-double gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 int gm_HasActiveSpecialObject(char* a1, int a2);
 
 #pragma pack(1)
@@ -30,9 +30,6 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x004e1000 */
 int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
 {
-#if defined(REBREW_GOLDDE)
-#define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)
-#endif
 	GM_LAW_ENTRY rec;
 	CRIME_REPORT_MSG msg;
 	char* h1;
@@ -88,7 +85,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 		goto fail;
 	}
 	f = gm_CalcCrimeReportChance((unsigned short*) h1);
-	if (gm_RandomFloat01() >= f) {
+	if (f > gm_RandomFloat01()) {
 		goto fail;
 	}
 	if (gm_HasActiveSpecialObject(h1, 0x22a) != 0) {
@@ -96,20 +93,15 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 			goto fail;
 		}
 	}
-	{
-		msg.e = rec.id;
-		msg.f = id;
-	}
 	msg.pos = gm_GameTime;
+	msg.f = id;
+	msg.e = rec.id;
 	msg.b = targetId;
 	msg.c = origActorId;
-	msg.h = 1;
 	msg.d = (short) rec.initial_count;
+	msg.h = 1;
 	msg.g = locationId;
 	return cm_SendAddStraftat(&msg);
 fail:
 	return -1;
-#if defined(REBREW_GOLDDE)
-#undef gm_GameTime
-#endif
 }

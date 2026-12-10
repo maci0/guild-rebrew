@@ -32,6 +32,8 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 	return 1;
 }
 
+/* Client-only; the German server compiles the functions above. */
+#if !defined(REBREW_SERVERDE)
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -54,6 +56,7 @@ void main_ExitToFrameHandler(int);
 #define CM_EXEC_LAST_REQUEST 0xaed31c
 #define CM_EXEC_DISPATCH_TABLE 0x68a9e0
 #endif
+/* ADDRESS: GOLD 0x004c4190 */
 /* ADDRESS: GOLDTL 0x004c4b00 */
 /* ADDRESS: GOLDDE 0x004b2510 */
 int cm_ExecCommand(void)
@@ -160,3 +163,4 @@ int cm_ExecCommand(void)
 	}
 	return 0;
 }
+#endif

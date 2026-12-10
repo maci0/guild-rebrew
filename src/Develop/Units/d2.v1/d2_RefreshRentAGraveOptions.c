@@ -127,6 +127,8 @@ void d2_SetFormVisibility(int k, int flag);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLDTL 0x0058cae0 */
+/* ADDRESS: GOLD 0x00584520 */
 /* ADDRESS: GOLDDE 0x005727a0 */
 int d2_RunRentGraveDialog(char* p, int a1, int a2)
 {

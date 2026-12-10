@@ -551,7 +551,9 @@ void gm_BeginPlayerTurn(void)
 					}
 				}
 				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
-					if (gm_GetEntityMood(obj) < gm_RandomMod(0x5a)) {
+					unsigned short roll = gm_RandomMod(0x5a);
+
+					if (gm_GetEntityMood(obj) < roll) {
 						ENTITY_TABLE_ENTRY* ent;
 
 						cand = gm_CalculateGebaeudeValue(obj, 0x64);

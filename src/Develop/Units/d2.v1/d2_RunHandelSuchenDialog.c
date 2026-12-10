@@ -53,6 +53,7 @@ void d2_SyncWareProduktionSlotGrid(int, int);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int main_RunFrameLoop(int, int);
 void io_FormatTextBuffer(void*, int, ...);
+extern char str_fmt_s[];
 int cm_SendCopyEntityData(void*);
 int cm_GetCommandResult(int);
 void d2_ShowModalMessageBox(int, int);
@@ -65,9 +66,7 @@ void d2_OpenPlayerBar(int, int);
 void d2_SetElementEnabledVisibility(int, int);
 void d2_FreeWindowSlot(int);
 #define ADDR_6A9750 0x62a634
-#define ADDR_679060 0x5f8318
 #define ADDR_14AB324 0x14401c4
-#define ADDR_59ECC0 0x595ae0
 #define D2_CENTER_DLG d2_CenterTopLevelWindows
 #define D2_DRAW_FRAME d2_DrawWindowFrame
 #define D2_INIT_PBAR d2_OpenPlayerBar
@@ -85,9 +84,7 @@ void d2_FreeWindowSlot(int);
 #else
 #define ADDR_6A9750 0x6a9750
 #endif
-#define ADDR_679060 0x679060
 #define ADDR_14AB324 0x14ab324
-#define ADDR_59ECC0 0x59ecc0
 #define D2_CENTER_DLG d2_CenterDialogWindows
 #define D2_DRAW_FRAME d2_DrawPanelFrame
 #define D2_INIT_PBAR d2_InitPlayerBar
@@ -163,7 +160,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
 	d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
-	sel = main_RunFrameLoop(ADDR_59ECC0, 0x677c7);
+	sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	while (sel) {
 		d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
 		d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
@@ -192,7 +189,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int)ids[i] * 2 + 0x9a8);
 			}
 			else {
-				io_FormatTextBuffer(text, ADDR_679060,
+				io_FormatTextBuffer(text, (int) str_fmt_s,
 					(int) ids[i] * 2 + 0x9a8);
 			}
 			d2_SetControlText(handles[i], text);
@@ -247,7 +244,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		}
 		else if (io_RightButtonReleased != 0)
 			d2_DialogCloseRequested = 1;
-		sel = main_RunFrameLoop(ADDR_59ECC0, 0x677c7);
+		sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	}
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();

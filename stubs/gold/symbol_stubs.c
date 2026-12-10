@@ -568,8 +568,6 @@ char d3_EditorModeEnabled = 0;
 char d3_FloorFogClampEnabled = 0;
 int d3_FloorGeometryDirty = 0;
 int d3_FloorTileTexResolution = 0;
-int d3_FlushSortedRenderEntriesLong = 0;
-int d3_FlushSortedRenderEntriesShort = 0;
 char * d3_FocusedEntityObject = 0;
 int d3_FogColor = 0;
 float d3_FogCutoffZ = 0;
@@ -981,7 +979,6 @@ int g_10069a8 = 0;
 char g_10069c0 = 0;
 int g_1007ce8[1] = {0};
 int g_1008540[1] = {0};
-int g_10085d0 = 0;
 float g_10092c0[16] = {0};
 float g_1009510 = 0;
 float g_1009530 = 0;
@@ -1364,7 +1361,6 @@ int g_14b5ec4 = 0;
 int g_14b5ed8[1] = {0};
 char g_14b5f00[1] = {0};
 char * g_14b5f04 = 0;
-int g_14b5f10 = 0;
 int g_14b731c[1] = {0};
 char * g_14cbbe4 = 0;
 char g_14cbc20[1] = {0};
@@ -2179,7 +2175,6 @@ float gm_CannonSpreadAxisY = 0;
 float gm_CannonSpreadAxisZ = 0;
 int gm_CannonTowerSlotStates[8] = {0};
 int gm_CannonTowers[8] = {0};
-int gm_CannonTrajectoryPtr = 0;
 int gm_CardGamePlayers[2] = {0};
 int gm_CardGameSlots[24] = {0};
 int gm_CardGameState = 0;
@@ -3585,8 +3580,6 @@ int __cdecl d2_GetFormWindow(int a, int b, int c, int* d, int* e, int* f)
 }
 
 
-int d2_HoverAnchorY = -1;
-
 int d2_HudRectSlots[65][4] = {0};
 
 void __cdecl d2_InitPlayerBar(char* a, int b)
@@ -3782,11 +3775,6 @@ unsigned int __cdecl ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsign
 }
 
 int __cdecl ai_GatherEligibleEntities(char* a, int b, char* c, float d, float e, int f, unsigned short* g)
-{
-	return 0;
-}
-
-int __cdecl ai_IsEntityTurnActive(void* a)
 {
 	return 0;
 }

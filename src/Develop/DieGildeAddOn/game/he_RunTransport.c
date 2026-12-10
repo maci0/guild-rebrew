@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#define TRANSPORT_GAME_TIME (gm_GameTime)
 #if defined(REBREW_GOLDDE)
-#define TRANSPORT_GAME_TIME ((*(pos14_7f4c00*) 0x79cca0))
 #define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
 #define TRANSPORT_VOICE_HANDLE ((*(int*) 0x71d8ec))
 #define TRANSPORT_VISITED_BUILDING ((*(char**) 0x71d7e0))
@@ -17,7 +17,6 @@
 #define TRANSPORT_ERROR_TEXT (((char*) 0x65065c))
 #define TRANSPORT_VOICE_TAG (((char*) 0x65064c))
 #else
-#define TRANSPORT_GAME_TIME (gm_GameTime)
 #define TRANSPORT_ENTITY_SLOTS (gm_EntitySlotTable)
 #define TRANSPORT_VOICE_HANDLE (d3snd_CartSampleBank)
 #define TRANSPORT_VISITED_BUILDING (d2_VisitedBuilding)

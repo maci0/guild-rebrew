@@ -87,16 +87,12 @@ int sprintf(char*, const char*, ...);
 
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
 #if defined(REBREW_GOLDDE)
-#define hst_CommandlineErrorFlag (*(int*)0xff7ce0)
 #define txt_EntryVariantKinds ((int*)0x115ff20)
 #define io_DirectivePrefixB ((char **)0x144a360)
 #define io_DirectivePrefixU ((char **)0x144a36c)
 #define io_DirectivePrefixE ((char **)0x144a378)
 #define g_14a5450 ((char **)0x144a3b0)
 #define d2_ObjektNameTable ((char **)0x144c920)
-#define crt_MbCurMax (*(int*)0x65c0b0)
-#define crt_CtypeTablePtr (*(int*)0x65bea4)
-#define txt_EntryCount (*(int*)0x6612b8)
 #define IO_FORMAT_ENTITY_BASE 0x810154
 #elif defined(REBREW_GOLD)
 #define IO_FORMAT_ENTITY_BASE 0x7e3f94
@@ -744,16 +740,12 @@ done:
 
 #undef IO_FORMAT_ENTITY_BASE
 #if defined(REBREW_GOLDDE)
-#undef hst_CommandlineErrorFlag
 #undef txt_EntryVariantKinds
 #undef io_DirectivePrefixB
 #undef io_DirectivePrefixU
 #undef io_DirectivePrefixE
 #undef g_14a5450
 #undef d2_ObjektNameTable
-#undef crt_MbCurMax
-#undef crt_CtypeTablePtr
-#undef txt_EntryCount
 #undef str_s_s_s
 #undef str_s_s
 #undef str_s_s_3

@@ -49,6 +49,8 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 void io_FormatTextBuffer(void*, int, ...);
 void d2_ShowGreenMessageBox(char*, char*, int);
 
+/* ADDRESS: GOLDTL 0x005a74a0 */
+/* ADDRESS: GOLD 0x0059e360 */
 /* ADDRESS: GOLDDE 0x0058c1a0 */
 int gm_CanEnterGebaeude(unsigned char* p)
 {

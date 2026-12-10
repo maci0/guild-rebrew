@@ -5011,6 +5011,8 @@ short* gm_GetEntityTableEntry(char* param)
 	return (short*) 0;
 }
 #else
+/* ADDRESS: GOLDTL 0x00509570 */
+/* ADDRESS: GOLD 0x00506430 */
 /* ADDRESS: GOLDDE 0x004f4600 */
 /* ADDRESS: SERVERDE 0x10016bf0 */
 short* gm_GetEntityTableEntry(char* param)

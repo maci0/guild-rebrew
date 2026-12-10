@@ -34,7 +34,7 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	int idx;
 
 	n = 0;
-	for (i = ADDR_7F4E24; i < 0x85a224; i += 0x21c) {
+	for (i = ADDR_7F4E24; i < ADDR_7F4E24 + 0x300 * 0x21c; i += 0x21c) {
 		if (*(int*) i != 0) {
 			n += 1;
 		}
@@ -43,7 +43,7 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	if (vfs_fwrite(&count, 4, 1, handle) <= 0) {
 		return 0;
 	}
-	for (i = ADDR_7F4E24; i < 0x85a224; i += 0x21c) {
+	for (i = ADDR_7F4E24; i < ADDR_7F4E24 + 0x300 * 0x21c; i += 0x21c) {
 		n = *(int*) i;
 		if (n != 0 && !vfs_WriteFigure(n, *(int*) (i - 0x180), handle)) {
 			return 0;

@@ -104,9 +104,9 @@ void he_RunEntfuehren(char* action)
 	int cnt = 0;
 	int n;
 	int upto;
-	int t;
 	float total;
 	float countf;
+	float chance;
 
 	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
@@ -167,133 +167,132 @@ void he_RunEntfuehren(char* action)
 		hs = gm_LookupEntityRecordById(
 		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + ((HE_ACTION_RECORD*) action)->house * 0x21c));
 		ent = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
-		if (ent == 0 || obj == 0 || hs == 0) {
-			((HE_ACTION_RECORD*) action)->f_70 = -1;
-			return;
-		}
-		if (*(unsigned char*) (obj + 0x1b1) != 0) {
-			((HE_ACTION_RECORD*) action)->f_70 = -1;
-			return;
-		}
-		ent2 = (char*) gm_SetupEntityQuery((char *) ent);
-		total = 0;
-		n = 8;
-		p = action + 0x8c;
-		do {
-			if (*(int*) p != -1) {
-				cm_SendCancelCharacterActions(*(int*) p);
-				ch_StartMovement(*(int*) p, ent->entity_id.s32, *(int*) (ent2 + 2), 0, 0,
-				             (char*) ENTFUEHREN_MOVE_TAG);
-				cnt++;
-				r = (char*) gm_LookupEntityRecordById(*(int*) p);
-				total = total + (float) *(unsigned char*) (r + 0x83);
-			}
-			p += 4;
-		} while (--n != 0);
-		countf = cnt;
-		t = gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1);
-		if ((float) ((((float) t * 0.01f + dbl_1_0_alt) *
-		              (countf * 0.1f + flt_1_0) *
-		              (total / countf)) /
-		             (float) *(unsigned char*) (obj + 0x83)) >
-		    (gm_RandomFloat01() + flt_0_5)) {
-			sel = 1;
-		}
-		if (gm_HasActiveSpecialObject(obj, 0x17c) != 0) {
-			if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
-				io_FormatTextBuffer(buf, 0xff4);
-				he_PostEntityMessage(hs->entity_id.s32, -1, buf, 0, 0x5fa, 0);
-			}
-			((HE_ACTION_RECORD*) action)->f_70 = -1;
-			return;
-		}
-		if (sel != 0) {
-			if (ent->f_65.s32 != -1) {
-				((HE_ACTION_RECORD*) action)->f_70 = -1;
+		/* Native jumps the null checks to the local 0x1b1 exit, not case 0's exit. */
+		if (ent != 0 && obj != 0 && hs != 0) {
+			if (*(unsigned char*) (obj + 0x1b1) != 0) {
+				*(unsigned int*) (action + 0x70) = 0xffffffff;
 				return;
 			}
-			r = (char*) gm_QueryEntities(ent->f_5d.s32, 1, 0, 0x65);
-			if (*(int*) (obj + 0x184) != 0) {
-				cm_SendCancelCharacterActions(*(int*) (obj + 4));
-				cm_RequestChrMoveToUniverse(*(int*) (obj + 4), ent->entity_id.s32, *(int*) (r + 2),
-				             (char*) ENTFUEHREN_CAPTURE_TAG);
-			}
-			if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
-				io_FormatTextBuffer(buf, 0x19bc, 0x19c1, *(unsigned short*) obj,
-				             *(unsigned short*) obj, ent);
-				he_MessageBoxQuickjump(hs->entity_id.s32, hs->entity_id.s32, buf, 0, 0x5fa,
-				             ent->entity_id.s32, *(int*) (r + 2), 0, (char*) ENTFUEHREN_SUCCESS_TAG);
-			}
-			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
-				io_FormatTextBuffer(buf, 0x19be);
-				he_PostEntityMessage(*(int*) (obj + 4), *(int*) (obj + 4), buf, 0, 0x5fb,
-				             (char*) ENTFUEHREN_VICTIM_TAG);
-			}
-			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 5) {
-				for (n = ENTFUEHREN_PLAYER_ID_BASE; n < ENTFUEHREN_PLAYER_ID_END; n += 0x21c) {
-					if (*(unsigned char*) (n - 2) != 6 &&
-					    *(unsigned char*) (n - 2) != 7) {
-						continue;
-					}
-					if (*(int*) n == *(int*) (obj + 4) ||
-					    *(int*) n == hs->entity_id.s32) {
-						continue;
-					}
-					io_FormatTextBuffer(buf, 0x19c0, *(unsigned short*) obj);
-					he_PostEntityMessage(*(int*) n, -1, buf, 0, 0x5ec, (char*) ENTFUEHREN_WITNESS_TAG);
-				}
-			}
-			cm_BeginPacketFieldDelta((char *) ent, ent->entity_id.s32);
-			cm_AppendPacketFieldDelta(4, 1, (((char *) ent) - cm_PacketDeltaBase + 0x65), obj + 4);
-			cm_RequestChangeAttribute();
-			cm_SendBlockCharacter(*(int*) (obj + 4), 5, 0);
-			{
-				Msg_568ed0 msg;
-
-				memset(&msg, 0, sizeof(msg));
-				msg.kind = 0x3d;
-				msg.who = hs->entity_id.s32;
-				msg.target = ent->entity_id.s32;
-				msg.when = gm_GameTime;
-				msg.flag = 0x12;
-				msg.ent = *(int*) (obj + 4);
-				msg.house = ent->entity_id.s32;
-				cm_SendCopyEntityData((int) &msg);
-			}
-		} else {
-			if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
-				io_FormatTextBuffer(buf, 0x19bd, *(unsigned short*) obj, 0x19c1);
-				he_PostEntityMessage(hs->entity_id.s32, hs->entity_id.s32, buf, 1, 0x5f0,
-				             (char*) ENTFUEHREN_FAILURE_TAG);
-			}
-			if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
-				io_FormatTextBuffer(buf, 0x19bf, hs->entity_index.u16);
-				he_PostEntityMessage(*(int*) (obj + 4), *(int*) (obj + 4), buf, 1, 0x5fa, 0);
-			}
-			i = 8;
+			ent2 = (char*) gm_SetupEntityQuery((char *) ent);
+			total = 0;
+			n = 8;
 			p = action + 0x8c;
 			do {
 				if (*(int*) p != -1) {
+					cm_SendCancelCharacterActions(*(int*) p);
+					ch_StartMovement(*(int*) p, ent->entity_id.s32, *(int*) (ent2 + 2), 0, 0,
+					             (char*) ENTFUEHREN_MOVE_TAG);
+					cnt++;
 					r = (char*) gm_LookupEntityRecordById(*(int*) p);
-					upto = (unsigned short) gm_RandomMod((int) *(float*) (r + 0x1c));
-					gm_ApplyEntityHealthDelta(*(unsigned short*) r,
-					             -((double) upto * dbl_0_7 +
-					                     (double) *(float*) (r + 0x1c) * 0.5));
+					total = total + (float) *(unsigned char*) (r + 0x83);
 				}
 				p += 4;
-			} while (--i != 0);
-		}
-		p = action + 0x8c;
-		for (i = 8; i != 0; i--) {
-			if (*(int*) p != -1) {
-				r = (char*) gm_LookupEntityRecordById(*(int*) p);
-				if (r != 0) {
-					((void (*)(unsigned char*, char*, unsigned int, unsigned char*)) he_AssignActionSlot)((unsigned char*) ent, 0, *(unsigned short*) r, 0);
-				}
+			} while (--n != 0);
+			countf = cnt;
+			chance = ((float) gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1) * 0.01f + dbl_1_0_alt) *
+			         ((countf * 0.1f + flt_1_0) * (total / countf));
+			if ((float) (chance / (float) *(unsigned char*) (obj + 0x83)) >
+			    (gm_RandomFloat01() + flt_0_5)) {
+				sel = 1;
 			}
-			p += 4;
+			if (gm_HasActiveSpecialObject(obj, 0x17c) != 0) {
+				if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
+					io_FormatTextBuffer(buf, 0xff4);
+					he_PostEntityMessage(hs->entity_id.s32, -1, buf, 0, 0x5fa, 0);
+				}
+				((HE_ACTION_RECORD*) action)->f_70 = -1;
+				return;
+			}
+			if (sel != 0) {
+				if (ent->f_65.s32 != -1) {
+					((HE_ACTION_RECORD*) action)->f_70 = -1;
+					return;
+				}
+				r = (char*) gm_QueryEntities(ent->f_5d.s32, 1, 0, 0x65);
+				if (*(int*) (obj + 0x184) != 0) {
+					cm_SendCancelCharacterActions(*(int*) (obj + 4));
+					cm_RequestChrMoveToUniverse(*(int*) (obj + 4), ent->entity_id.s32, *(int*) (r + 2),
+					             (char*) ENTFUEHREN_CAPTURE_TAG);
+				}
+				if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
+					io_FormatTextBuffer(buf, 0x19bc, 0x19c1, *(unsigned short*) obj,
+					             *(unsigned short*) obj, ent);
+					he_MessageBoxQuickjump(hs->entity_id.s32, hs->entity_id.s32, buf, 0, 0x5fa,
+					             ent->entity_id.s32, *(int*) (r + 2), 0, (char*) ENTFUEHREN_SUCCESS_TAG);
+				}
+				if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
+					io_FormatTextBuffer(buf, 0x19be);
+					he_PostEntityMessage(*(int*) (obj + 4), *(int*) (obj + 4), buf, 0, 0x5fb,
+					             (char*) ENTFUEHREN_VICTIM_TAG);
+				}
+				if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 5) {
+					for (n = ENTFUEHREN_PLAYER_ID_BASE; n < ENTFUEHREN_PLAYER_ID_END; n += 0x21c) {
+						if (*(unsigned char*) (n - 2) != 6 &&
+						    *(unsigned char*) (n - 2) != 7) {
+							continue;
+						}
+						if (*(int*) n == *(int*) (obj + 4) ||
+						    *(int*) n == hs->entity_id.s32) {
+							continue;
+						}
+						io_FormatTextBuffer(buf, 0x19c0, *(unsigned short*) obj);
+						he_PostEntityMessage(*(int*) n, -1, buf, 0, 0x5ec, (char*) ENTFUEHREN_WITNESS_TAG);
+					}
+				}
+				cm_BeginPacketFieldDelta((char *) ent, ent->entity_id.s32);
+				cm_AppendPacketFieldDelta(4, 1, (((char *) ent) - cm_PacketDeltaBase + 0x65), obj + 4);
+				cm_RequestChangeAttribute();
+				cm_SendBlockCharacter(*(int*) (obj + 4), 5, 0);
+				{
+					Msg_568ed0 msg;
+
+					memset(&msg, 0, sizeof(msg));
+					msg.kind = 0x3d;
+					msg.who = hs->entity_id.s32;
+					msg.target = ent->entity_id.s32;
+					msg.when = gm_GameTime;
+					msg.flag = 0x12;
+					msg.ent = *(int*) (obj + 4);
+					msg.house = ent->entity_id.s32;
+					cm_SendCopyEntityData((int) &msg);
+				}
+			} else {
+				if (hs->entity_state.u8 == 6 || hs->entity_state.u8 == 7) {
+					io_FormatTextBuffer(buf, 0x19bd, *(unsigned short*) obj, 0x19c1);
+					he_PostEntityMessage(hs->entity_id.s32, hs->entity_id.s32, buf, 1, 0x5f0,
+					             (char*) ENTFUEHREN_FAILURE_TAG);
+				}
+				if (*(unsigned char*) (obj + 2) == 6 || *(unsigned char*) (obj + 2) == 7) {
+					io_FormatTextBuffer(buf, 0x19bf, hs->entity_index.u16);
+					he_PostEntityMessage(*(int*) (obj + 4), *(int*) (obj + 4), buf, 1, 0x5fa, 0);
+				}
+				i = 8;
+				p = action + 0x8c;
+				do {
+					if (*(int*) p != -1) {
+						r = (char*) gm_LookupEntityRecordById(*(int*) p);
+						upto = (unsigned short) gm_RandomMod((int) *(float*) (r + 0x1c));
+						gm_ApplyEntityHealthDelta(*(unsigned short*) r,
+						             -((double) upto * dbl_0_7 +
+						                     (double) *(float*) (r + 0x1c) * 0.5));
+					}
+					p += 4;
+				} while (--i != 0);
+			}
+			p = action + 0x8c;
+			for (i = 8; i != 0; i--) {
+				if (*(int*) p != -1) {
+					r = (char*) gm_LookupEntityRecordById(*(int*) p);
+					if (r != 0) {
+						((void (*)(unsigned char*, char*, unsigned int, unsigned char*)) he_AssignActionSlot)((unsigned char*) ent, 0, *(unsigned short*) r, 0);
+					}
+				}
+				p += 4;
+			}
+			he_FreeAction((int) action);
+			return;
 		}
-		he_FreeAction((int) action);
+		*(unsigned int*) (action + 0x70) = 0xffffffff;
 		return;
 	case -2:
 	case -1:

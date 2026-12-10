@@ -100,8 +100,8 @@ void d2_UpdateWindowScroll(int win)
 		SCROLL_X(w) -= SCROLL_STEP(w);
 		v = SCROLL_VX(w) += SCROLL_STEP(w);
 		if (v > 0) {
+			SCROLL_X(w) += SCROLL_VX(w);
 			SCROLL_VX(w) = 0;
-			SCROLL_X(w) = v + SCROLL_X(w);
 		}
 		if (SCROLL_X(w) >= 0) {
 			goto y_axis;
@@ -114,8 +114,8 @@ void d2_UpdateWindowScroll(int win)
 		SCROLL_X(w) += SCROLL_STEP(w);
 		v = SCROLL_VX(w) -= SCROLL_STEP(w);
 		if (v < 0) {
+			SCROLL_X(w) += SCROLL_VX(w);
 			SCROLL_VX(w) = 0;
-			SCROLL_X(w) = v + SCROLL_X(w);
 		}
 		if (SCROLL_X(w) <= w->limit) {
 			goto y_axis;
@@ -129,8 +129,8 @@ y_axis:
 		SCROLL_Y(w) -= SCROLL_STEP(w);
 		v = SCROLL_VY(w) += SCROLL_STEP(w);
 		if (v > 0) {
+			SCROLL_Y(w) += SCROLL_VY(w);
 			SCROLL_VY(w) = 0;
-			SCROLL_Y(w) = v + SCROLL_Y(w);
 		}
 	} else if (v > 0) {
 		SCROLL_Y(w) = SCROLL_Y(w) + SCROLL_STEP(w);

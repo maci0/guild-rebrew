@@ -11,7 +11,7 @@ void d3snd_PlaySoundEffect(int, int, int, int);
 /* ADDRESS: GOLDDE 0x004b12b0 */
 void d3snd_PlayShopFavorGreeting(void *arg)
 {
-	int flag;
+	volatile int flag; /* native rereads flag from its stack slot before each test */
 	unsigned char slot[0xb8];
 	int ret;
 	void *obj;
@@ -37,22 +37,22 @@ void d3snd_PlayShopFavorGreeting(void *arg)
 
 	if (score == 0) {
 		if (flag)
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, 0x68a994, 3);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", 3);
 		else
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, 0x68a994, r);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", r);
 		return;
 	}
 	if (score == 1) {
 		if (flag)
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, 0x68a984, 3);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", 3);
 		else
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, 0x68a984, r);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", r);
 		return;
 	}
 	if (score < 2)
 		return;
 	if (flag)
-		d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, 0x68a978, 3);
+		d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", 3);
 	else
-		d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, 0x68a978, r);
+		d3snd_PlaySoundEffect(*(unsigned short *) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", r);
 }

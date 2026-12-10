@@ -44,13 +44,13 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		return 0;
 	}
 	if (*(int*) (actorEntity + 0x170) == 0 && actorEntity[2] != 3) {
-		action.msg.mode = 0;
-		action.msg.f1 = 0;
-		action.msg.f2 = 0;
 		extra.msg.mode = 0;
 		extra.msg.f1 = 0;
 		extra.msg.f2 = 0;
 		extra.msg.f5 = 0x3f28f5c3;
+		action.msg.mode = 0;
+		action.msg.f1 = 0;
+		action.msg.f2 = 0;
 		r = ai_SelectBestMethod(4, *(unsigned short*) actorEntity, 1, &extra.msg, &action.msg);
 		if (r != 0) {
 			*(Out495a80*) out1 = extra.msg;

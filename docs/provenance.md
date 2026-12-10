@@ -39445,3 +39445,112 @@ tests and five lint targets passed. The metadata checkpoint against
 `78c91c7ce` had zero unexcepted findings and four unmeasured rows.
 Decision: user.
 - 2026-12-10: daily integration of the local pipeline's matches onto main 520684244 (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x00477520, 0x0047ab20, 0x00497ed0, 0x0049dc00, 0x004caa20, 0x004e9ce0, 0x004fabe0, 0x00510770, 0x00529130, 0x0052d210, 0x0052e630, 0x00536240, 0x00546410, 0x00549180, 0x00549230, 0x005492d0, 0x00589e90, 0x005c1f40, 0x005cac00, 0x005d41d0, 0x005d4dc0; Europa1400Gold_TL.exe: 0x004127a0, 0x00417570, 0x0049d640, 0x004c16c0, 0x004eea30, 0x004fd780, 0x00513d40, 0x0054e390, 0x00566360, 0x00596d70.
+
+## 2026-12-10: re-record 11 German verdicts that already match
+
+GoldDE rows whose GoldTL twins were promoted on main, with the same shared source now matching German too. Stored verdicts were stale. `rebrew test --target GildeGold_TL.exe` on `9c8c7b7fd` records RELOC with full byte counts for:
+- `ai_BuyStallGoods` 0x00476420
+- `cm_ReassembleQueuedCommand` 0x004b1c60
+- `d2_OpenFriedhofFogDialog` 0x005738a0
+- `d2_RunBeweiseFaelschenDialog` 0x0056f9c0
+- `d2_RunEhrerbietungDialog` 0x005c7620
+- `d3_UpdateDriftEmitter` 0x00448d20
+- `d3_UpdateRockDebrisParticles` 0x00416010
+- `gm_ComputeCannonShot` 0x00494c10
+- `gm_UpdateBuildingSmokeEffect` 0x00516500 (was SIZE_MISMATCH)
+- `he_RunPruegel` 0x00548d70
+- `he_SpawnSensenmann` 0x0053e6d0 (was SIZE_MISMATCH)
+
+The others were NEAR. No source change. Decision owner: user ("what the next thing we should work on is").
+
+## 2026-12-10: restore client configure and link on main
+
+- `ai_StartAnschwaerzen`, which `b02720e52` merged into `ai_SelectBestMethod.c`, still carried a per-function `/O2 /Gd /G6` override on GOLDTL and GOLDDE. `rebrew build cmake-flags` refuses a TU whose functions resolve to different flags, so GoldTL failed to configure.
+  - With `/G6` the function compiles to 23/388 bytes; with the TU's `/O2 /Gd` it is RELOC 388/388 on GOLDTL 0x0049cd00, GOLDDE 0x0048b740 and GOLD 0x0049d2c0.
+  - Cleared with `rebrew source clear-cflags` and recorded with `rebrew test` (GOLDTL/GOLDDE were NEAR; GOLD had no verdict).
+- The client links then failed on providers that changed with the latest reconstructions: GoldTL lacked `txt_SellBuildingConfirmMsg`; Gold had 5 unresolved names plus duplicate `d3_SetAnimFrame` and `gm_GetStraftatEvidenceOffer` placeholders.
+  - Regenerated `stubs/goldtl` and `stubs/gold` (`unresolved.txt`, `symbol_stubs.c`) with the recipe in `stubs/README.md`.
+  - Both clients now link with zero LNK2001/LNK2019/LNK2005.
+
+Decision owner: user ("Can you fix the configure error?").
+
+## 2026-12-10: German server builds from scratch again; stale Gold and consolidation verdicts
+
+- The same-TU consolidations `b02720e52` and `74438851e` appended `cm_ExecCommand` to `cm_IsQueuedCommandComplete.c` and `cm_SendCutCommand55` to `cm_EnqueueClientPacket.c`.
+  - The German server's `command.c` includes both files under `REBREW_SERVERDE`: LINK discards their bodies, but their relocations size the German relocation section ([decision](de/decisions.md#german-server-file-identity)).
+  - The appended client functions do not compile there (`cm_RecycleCommandQueueNode` redefinition, undeclared `main_ExitGameLoopFlag` and `cut_ActiveCutscene`), which also made 69 single-function SERVERDE measurements read COMPILE_ERROR.
+  - Incremental builds hid the break: `.c` files included into a TU are not dependency-tracked, so `build-serverde/command.c.obj` stayed at its 2026-12-08 state.
+  - Both appended blocks, with their added includes, are now under `#if !defined(REBREW_SERVERDE)`.
+  - A fresh `build-serverde-fresh` tree links a German `server.dll` identical to `original/de/server.dll`; a fresh English tree is identical to `original/Server/server.dll`.
+- Recorded verdicts that were stale on main:
+  - The consolidated functions: `cm_ExecCommand` GOLDTL 0x004c4b00 and GOLDDE 0x004b2510 SIZE_MISMATCH -> RELOC 551/551; `cm_SendCutCommand55` GOLDTL 0x004c6940 and GOLDDE 0x004b4140 NEAR -> RELOC 186/186.
+  - Gold reconstructions stored as STUB, now RELOC: `d3_AttachAnimationToContext` 0x00435550, `d3_SetFogParameters` 0x0043a6f0, `d3_SpawnModelObject` 0x00446e10, `d2_DestroyElementWindow` 0x00472df0, `d2_UpdateFloatingDamagePopups` 0x004cee20.
+
+Decision owner: user ("Can you just fix the 2 points for maci?").
+
+## 2026-12-10: checkpoint findings from `9c8c7b7fd`
+
+Bisected the three remaining checkpoint overclaims to `9c8c7b7fd` (rebrew-sr v0.33.1 batch); its parent `8e2ef75dc` measures every row as stored.
+- `gm_TryRecordCrime`: reverted that commit's store reorder (`msg.e`/`msg.f` block, `msg.d` after `msg.h`).
+  - The reorder moved GOLDTL 0x004f4f60 from NEAR 256/424 (object 424 bytes, 118 aligned instructions) to SIZE_MISMATCH (object 428, 110 aligned).
+  - It gained only one aligned instruction on GOLDDE 0x004e1000, which is SIZE_MISMATCH 258 with a 420-byte object either way.
+  - After the revert: GOLDTL NEAR 256/424 again, GOLDDE unchanged.
+- `gm_TransferEntityBuildings`: kept the commit's `ent = 0;`. Recorded the measured verdicts instead.
+  - It makes the object exactly 1,498 bytes and raises positional matches from 250 to 543 (GOLDTL), 250 to 542 (GOLDDE) and 271 to 573 (GOLD).
+  - With equal size and under half the bytes positionally matched, rebrew grades it STUB rather than SIZE_MISMATCH, so the stored verdicts fall (GOLDTL 0x005099e0, GOLDDE 0x004f4a60, GOLD 0x00506890).
+  - The code is closer to native, so the verdict drop is a grading effect.
+
+Decision owner: user ("Yes", fix the remaining checkpoint findings).
+
+## 2026-12-10: client fixes from the first r12 Copilot round
+
+Ported from `copilot/r12` (Copilot CLI, Opus 5.5, 3,002 AI credits; reviewed by Claude): source changes in 29 files.
+- Source shapes:
+  - German raw-address macros replaced by the existing externs: `gm_GameTime` and others in `gm_TryRecordCrime`, `he_RunDuellCutscene`, `he_RunTransport`, `cut_ExecuteCutscene`, `ai_StartKreditNehmen`, `gm_AllocClientSpieler`, `io_FormatTextBuffer`, `sb_ReleaseSampleBank`, and named tables in `io_LoadIniSettings`.
+  - Operand and store order: `d3_Init`, `d2_UpdateWindowScroll`, `gm_TryRecordCrime`, `he_RunEntfuehren`.
+  - Callee prototype widths: `gm_RandomFloat01` returns `float`.
+  - Control-flow shapes: `d2_ShowTitleAward`, `d2_OpenTargetPicker`.
+- New edition anchors where a twin already matched: `ai_StartDrohen`, `cm_ExecCommand`, `gm_CanEnterGebaeude`, `gm_ScorePositionBalance`, `VideoWindowProc`, `d2_QueueClippedTexturedQuad` and others.
+- `gm_TryRecordCrime` takes Copilot's version, which includes the store-order revert from the previous entry and lifts GOLDDE 0x004e1000 SIZE_MISMATCH -> NEAR 406/424.
+
+Measured all 202 anchors in the touched files with no-promote: 41 rows rose and none fell. Recorded them with `rebrew test`:
+- 24 -> RELOC, e.g. `io_LoadIniSettings` GOLDDE, `d3_Init` GOLDTL/GOLDDE, `gm_CanEnterGebaeude` on all three clients, `d2_RefreshRentAGraveOptions`.
+- 11 -> NEAR, e.g. `he_RunEntfuehren` GOLDTL STUB -> NEAR 2079/2088.
+- 6 -> SIZE_MISMATCH from STUB.
+
+Details per function are in the Copilot report. Decision owner: user ("You can spend another 7k Copilot Credits").
+
+## 2026-12-10: per-function flag overrides that hurt the match
+
+Measured all 51 function rows with a per-function `cflags` override against the TU default `/O2 /Gd` (read-only, `rebrew test --cflags`).
+- Results: 9 improve without the override, 31 are unchanged and 11 get worse.
+- Cleared the override with `rebrew source clear-cflags` on 8 of the improving rows and recorded them:
+  - `ai_StartDrohen` GOLDTL 0x0049c880 and GOLDDE 0x0048b2c0: `/G6`, SIZE_MISMATCH 50 -> RELOC 474/474.
+  - `d2_MeasureTextWidth` GOLDTL 0x0046b520 and GOLDDE 0x0045eba0: `/Oy-`, SIZE_MISMATCH -> RELOC 195/195.
+  - `d2_CollectHostilePersonList` GOLDTL 0x005cb860 (35 -> 63) and GOLDDE 0x005ad2f0 (38 -> 67): `/G6`, SIZE_MISMATCH with more matched bytes.
+  - `ai_MatchesBuildingFilter` GOLDTL 0x005cfb00 and GOLDDE 0x005b1520: `/G6`, SIZE_MISMATCH 56 -> 60.
+- Kept `d2_RunKerkerZelleMenu` GOLDTL: it would go from STUB to SIZE_MISMATCH but match fewer bytes (40 -> 14).
+- `rebrew build cmake-flags` still accepts all three client targets.
+- One override embeds a local include path (`/I/home/maci/Desktop/Projects/guild-rebrew/src`); left for the owner.
+
+Decision owner: user (Copilot round 1 reported the `/G6` overrides as a metadata blocker).
+- Correction to the r12 round 1 entry: `cut_ExecuteCutscene` GOLDTL 0x004e5a00 measures SIZE_MISMATCH 452/2033, but rebrew keeps its stored verdict at STUB, so 5 of the 6 STUB -> SIZE_MISMATCH rows were recorded.
+  - Both editions of that function now carry a blocker naming the existing `__asm` scene-table clear (lint W020).
+
+## 2026-12-10 Merge PRs 24 and 25 and de-targets-r12
+
+Merged PR #25 (ecmd object error messages), PR #24 (daily integration, 31
+functions) and branch `de-targets-r12` (7 commits) into main with `--no-ff`
+merges. Two conflicts came from overlapping generated output. In
+`rebrew-functions.toml` both sides removed the stale `/G6` override on GOLDTL
+0x49cd00 `ai_StartAnschwaerzen`. The de-targets side also re-measured that row
+(RELOC, 121/121 pairs), so its version was kept. Both clients'
+`unresolved.txt` and `symbol_stubs.c` were regenerated with the
+`stubs/README.md` recipe on the merged tree (Gold 12,873 log lines and 4,070
+unresolved names, GoldTL 15,511 and 4,207). On the merged tree both English
+clients linked with no LNK errors or warnings. The server raw link was
+byte-identical. `rebrew lint --all-targets` passed, with only the W033 warning
+for stale generated skill files that main already had. The metadata
+checkpoint against `9c8c7b7fd` had zero unexcepted findings (main had 80).
+253 of 255 tests passed; the two failures need the `pre-commit` binary, which
+is not installed on this host. Decision: user.
