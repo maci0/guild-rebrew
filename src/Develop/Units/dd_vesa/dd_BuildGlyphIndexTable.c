@@ -3,16 +3,34 @@
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLD 0x00418ce0 */
-void dd_BuildGlyphIndexTable(unsigned char *table)
+void dd_BuildGlyphIndexTable(unsigned char* table)
 {
-	volatile int size;
+	unsigned char* p;
+	int size;
 
-	if (!table)
-	{
+	if (!table) {
 		return;
 	}
 	size = 256;
-	memset(table, 0, size);
+	p = table;
+	{
+		unsigned int n = (unsigned int) size;
+		unsigned int head = n & 3;
+		unsigned int body = (n - head) >> 2;
+		unsigned int tail = n - head - (body << 2);
+		unsigned int zero = 0;
+
+		while (head--) {
+			*p++ = 0;
+		}
+		while (body--) {
+			*(unsigned int*) p = zero;
+			p += 4;
+		}
+		while (tail--) {
+			*p++ = 0;
+		}
+	}
 	table[0x20] = 0x01;
 	table['A'] = 0x02;
 	table['B'] = 0x03;

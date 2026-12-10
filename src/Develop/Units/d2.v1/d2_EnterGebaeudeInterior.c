@@ -110,9 +110,12 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		d3_InitUniverse(3);
 		if (*&d3_CurrentFloor != 0) {
 			if (*(unsigned char*) FLOOR_MODE_ADDRESS == 2) {
-				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
-			} else {
-				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
+				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
+					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
+			}
+			else {
+				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
+					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
 			}
 		}
 		d3_UpdateBuildingView((unsigned char*) *(int*) &d2_InteriorBuilding, *(unsigned short*) p);
@@ -129,26 +132,49 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 			v10 = *(int*) &d3_ActiveCamera + 0x90;
 			v11 = *(int*) &d3_ActiveCamera;
 			d3_SetObjectRotation(v11, v10);
-		} else {
+		}
+		else {
 			v10 = gm_GetBuildingTypeCategory(*buildingPtr);
 			c = *buildingPtr;
 			rec = *(int*) &lpGebaeudePROT + c + c * 0x24c;
-			if (v10 != 2) {
-				if (*(char*) rec == 0x1c) {
-					d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x5c));
-					v10 = *(int*) &d3_ActiveCamera + 0x90;
-					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
-				} else if (CompareVector3WithinTolerance((float*) (*(int*) &d3_ActiveCamera + 0x114), (float*) &d3_ZeroVec4, 0.1f) == 0
-				           && CompareVector3WithinTolerance((float*) (*(int*) &d3_ActiveCamera + 0x120), (float*) &d3_ZeroVec4, 0.1f) == 0) {
+			if (v10 == 2) {
+				if (CompareVector3WithinTolerance(
+						(float*) (*(int*) &d3_ActiveCamera + 0x114),
+						(float*) &d3_ZeroVec4,
+						0.1f
+					) == 0 &&
+					CompareVector3WithinTolerance(
+						(float*) (*(int*) &d3_ActiveCamera + 0x120),
+						(float*) &d3_ZeroVec4,
+						0.1f
+					) == 0) {
 					d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x114));
 					v10 = *(int*) &d3_ActiveCamera + 0x120;
 					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
 				}
-			} else if (CompareVector3WithinTolerance((float*) (*(int*) &d3_ActiveCamera + 0x114), (float*) &d3_ZeroVec4, 0.1f) == 0
-			           && CompareVector3WithinTolerance((float*) (*(int*) &d3_ActiveCamera + 0x120), (float*) &d3_ZeroVec4, 0.1f) == 0) {
-				d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x114));
-				v10 = *(int*) &d3_ActiveCamera + 0x120;
-				d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
+			}
+			else {
+				if (*(char*) rec == 0x1c) {
+					d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x5c));
+					v10 = *(int*) &d3_ActiveCamera + 0x90;
+					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
+				}
+				else if (
+					CompareVector3WithinTolerance(
+						(float*) (*(int*) &d3_ActiveCamera + 0x114),
+						(float*) &d3_ZeroVec4,
+						0.1f
+					) == 0 &&
+					CompareVector3WithinTolerance(
+						(float*) (*(int*) &d3_ActiveCamera + 0x120),
+						(float*) &d3_ZeroVec4,
+						0.1f
+					) == 0
+				) {
+					d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x114));
+					v10 = *(int*) &d3_ActiveCamera + 0x120;
+					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
+				}
 			}
 		}
 		*(int*) &d3_SavedCameraPos = *(int*) (*(int*) &d3_ActiveCamera + 0x4c);

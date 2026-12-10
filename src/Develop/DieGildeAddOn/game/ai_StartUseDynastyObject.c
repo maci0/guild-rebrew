@@ -43,8 +43,6 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	Msg b;
 	Msg a;
 	Slot slots[3];
-	int* p;
-	int* q;
 	ENTITY_SLOT* s;
 	ENTITY_SLOT* rec;
 	void* o;
@@ -52,6 +50,8 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	int r;
 	int n;
 	int type;
+	int* p;
+	int* q;
 
 	type = kind;
 	if (type == 0) {
@@ -78,13 +78,14 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 			break;
 		}
 	}
-	memset(&slots, 0, sizeof(slots));
+	memset(slots, 0, sizeof(slots));
 	if (s != 0) {
 		slots[0].id = 0x162;
 		slots[1].id = 0x163;
 		slots[2].id = 0x164;
 		n = 3;
-	} else if (*(int*) (e + 0x5c) == -1) {
+	}
+	else if (*(int*) (e + 0x5c) == -1) {
 		o = he_StartHandlungSearch(1, 0, 0x41);
 		while (o != 0) {
 			if (*(int*) ((char*) o + 0xac) == *(int*) (e + 4)) {
@@ -104,10 +105,10 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		slots[1].id = 0;
 		slots[2].id = 0;
 		n = 1;
-	} else {
+	}
+	else {
 		return 0;
 	}
-	rec = (ENTITY_SLOT*) e;
 build:
 	gm_CheckEntityObjectSlots(e, n, slots, &cnt);
 	if (cnt.total == 6 && cnt.free == 0) {
@@ -137,7 +138,8 @@ build:
 			*out2 = b;
 			return r;
 		}
-	} else {
+	}
+	else {
 		if (cnt.free == 0) {
 			return 0;
 		}

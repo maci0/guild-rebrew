@@ -37,16 +37,16 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	normals = context[4] != 0;
 	vertex = *(char**) mesh;
 	count = 0;
-	for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
-		vertex[0x4c] &= 0x7f;
-		delta[0] = *(float*) vertex - *(float*) (light + 0x1d8);
-		delta[1] = *(float*) (vertex + 4) - *(float*) (light + 0x1dc);
-		delta[2] = *(float*) (vertex + 8) - *(float*) (light + 0x1e0);
-		distance_squared = delta[2] * delta[2] + delta[1] * delta[1] + delta[0] * delta[0];
-		if (!(distance_squared < range_squared)) {
-			continue;
-		}
-		if (normals) {
+	if (normals) {
+		for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
+			vertex[0x4c] &= 0x7f;
+			delta[0] = *(float*) vertex - *(float*) (light + 0x1d8);
+			delta[1] = *(float*) (vertex + 4) - *(float*) (light + 0x1dc);
+			delta[2] = *(float*) (vertex + 8) - *(float*) (light + 0x1e0);
+			distance_squared = delta[2] * delta[2] + delta[1] * delta[1] + delta[0] * delta[0];
+			if (!(distance_squared < range_squared)) {
+				continue;
+			}
 			d3_NormalizeVector(delta);
 			dot = delta[2] * *(float*) (vertex + 0x28) + delta[1] * *(float*) (vertex + 0x24) +
 				  delta[0] * *(float*) (vertex + 0x20);
@@ -58,15 +58,29 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			index = (unsigned int) scaled;
 			factor = flt_1 / (attenuation * distance_squared) * strength * *(float*) 0x5ebb68;
 			factor *= ((float*) 0xfb9940)[index];
+			++count;
+			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
+			*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
+			*(float*) (vertex + 0x38) = factor * *(float*) (light + 0x64);
 		}
-		else {
+	}
+	else {
+		for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
+			vertex[0x4c] &= 0x7f;
+			delta[0] = *(float*) vertex - *(float*) (light + 0x1d8);
+			delta[1] = *(float*) (vertex + 4) - *(float*) (light + 0x1dc);
+			delta[2] = *(float*) (vertex + 8) - *(float*) (light + 0x1e0);
+			distance_squared = delta[2] * delta[2] + delta[1] * delta[1] + delta[0] * delta[0];
+			if (!(distance_squared < range_squared)) {
+				continue;
+			}
 			vertex[0x4c] |= 0x80;
 			factor = flt_1 / (attenuation * distance_squared) * strength * *(float*) 0x5ebb68;
+			++count;
+			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
+			*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
+			*(float*) (vertex + 0x38) = factor * *(float*) (light + 0x64);
 		}
-		++count;
-		*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
-		*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
-		*(float*) (vertex + 0x38) = factor * *(float*) (light + 0x64);
 	}
 	if (count == 0) {
 		return 1;

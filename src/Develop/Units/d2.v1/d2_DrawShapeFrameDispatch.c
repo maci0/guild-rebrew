@@ -7,14 +7,14 @@ int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int
 {
 	int savedPitch;
 	int entry;
-	char kind;
+	unsigned int kind;
 	char buf[128];
 
 	savedPitch = d2_RenderSurfaceWidth;
 	if (bank == 0) {
 		return 0;
 	}
-	if (*(unsigned short*) ((char*) bank + 0x2a) < (unsigned short) (frameIdx & 0xff)) {
+	if ((unsigned short) (frameIdx & 0xff) > *(unsigned short*) ((char*) bank + 0x2a)) {
 		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, (char*) bank + 10);
 		return 0;
 	}
@@ -23,17 +23,17 @@ int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int
 		return 1;
 	}
 	d2_RenderSurfaceWidth = ((int*) surf)[4];
-	kind = *(char*) (entry + 0xc);
-	if (kind == 0) {
+	kind = (unsigned char) *(char*) (entry + 0xc);
+	switch (kind) {
+	case 0:
 		return 0;
-	}
-	if (kind == 1) {
+	case 1:
 		((void (*)(int, int, void*, int)) 0x47b8f0)(x, y, surf, entry);
 		return 1;
-	}
-	if (kind == 2) {
+	case 2:
+		return 1;
+	default:
+		d2_RenderSurfaceWidth = savedPitch;
 		return 1;
 	}
-	d2_RenderSurfaceWidth = savedPitch;
-	return 1;
 }

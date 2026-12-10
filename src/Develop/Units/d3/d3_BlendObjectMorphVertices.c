@@ -36,15 +36,15 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 	active = mesh[0x194] != 0;
 	if (active) {
 		first = 1;
-		slot = mesh + 0x1c;
+		slot = mesh + 0x5c;
 		for (layer = 0; layer < 3; layer++, slot += 0x7c) {
-			if (*(char**) (slot + 0x68) != 0 && *(float*) (slot + 0x40) != 0.0f) {
-				frames = *(char**) (*(char**) (slot + 0x68) + 0x15c);
-				current = frames + *(int*) slot * 0xc0;
-				next = frames + *(int*) (slot + 4) * 0xc0;
+			if (*(char**) (slot + 0x28) != 0 && *(float*) slot != 0.0f) {
+				frames = *(char**) (*(char**) (slot + 0x28) + 0x15c);
+				current = frames + *(int*) (slot - 0x40) * 0xc0;
+				next = frames + *(int*) (slot - 0x3c) * 0xc0;
 				currentBytes = *(unsigned char**) (current + 0xb4);
 				nextBytes = *(unsigned char**) (next + 0xb4);
-				stageWeight = *(float*) (slot + 0x40);
+				stageWeight = *(float*) slot;
 				scale0[0] = stageWeight * *(float*) (current + 0x14);
 				bias0[0] = stageWeight * *(float*) (current + 8);
 				scale1[0] = stageWeight * *(float*) (next + 0x14);
@@ -57,7 +57,7 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				bias0[2] = stageWeight * *(float*) (current + 0x10);
 				scale1[2] = stageWeight * *(float*) (next + 0x1c);
 				bias1[2] = stageWeight * *(float*) (next + 0x10);
-				d3_CalcMorphFrameWeights(slot, &nextWeight, &currentWeight);
+				d3_CalcMorphFrameWeights(slot - 0x40, &nextWeight, &currentWeight);
 				vertex = *(char**) mesh;
 				if (first) {
 					for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50, currentBytes += 3, nextBytes += 3) {
