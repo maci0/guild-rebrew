@@ -36458,7 +36458,7 @@ name = "d3_UnlinkSkyLayer"
 similarity = 100.0
 
 ["GOLD.0x0045d7f0".verification]
-source_hash = "79f9b9451363461d33c3c5515f8f0708025d0208f88be892431b965d14fb51f2"
+source_hash = "f03d9b75bfc9852d08294d79c6f16913863dfaa36ab539103f9d1604712868a0"
 reference_hash = "81e1a6174be246424b6cc462203af7e81013cf60396acfce12944eba4b2cb25f"
 reference_size = "124"
 headers_hash = "6d0c737833b7c701fe4239036de117aeb1db5c6309701e7f8be60c8f95cad134"
@@ -36469,7 +36469,7 @@ module = "GOLD"
 va = "0x45d7f0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "48c1cb3f7c4725c2adb69c61bd89149522412e05af0cb927100c1f8baa1226f3"
+input_hash = "9ab5ecf057ea2b4a69e4a9fcdbd37ef8e7a4191dc0139936c5c3fbc7b0c0fe9f"
 aligned_pairs = 48
 target_instructions = 48
 candidate_instructions = 48
@@ -36477,7 +36477,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-10T11:05:20+00:00"
+measured_at = "2026-12-10T15:55:13+00:00"
 
 ["GOLD.0x0045d950"]
 size = 55
@@ -752987,37 +752987,37 @@ symbol = "_main_LoadCitySelectionScene"
 kind = "FUNCTION"
 ["GOLD.0x0045d870"]
 size = 218
-updated_by = "blocker"
-updated_at = "2026-12-02T18:32:38+00:00"
+updated_by = "test"
+updated_at = "2026-12-10T15:55:13+00:00"
 file = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
 name = "d3_AddSkyLayer"
 symbol = "_d3_AddSkyLayer"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 68.0
+status = "NEAR_MATCHING"
+similarity = 89.041095
 blocker = "Exact size 218B (15/218 matched, 51 pairs); register allocation order (ebx/ebp/esi/edi) and early-exit layout differ under MSVC 6 /O2."
 
 ["GOLD.0x0045d870".verification]
-source_hash = "f935d0ed67333d30d715d8f5104195dba7b23992086f3b7e7d28fba0350e8407"
+source_hash = "f03d9b75bfc9852d08294d79c6f16913863dfaa36ab539103f9d1604712868a0"
 reference_hash = "e22c0b58d7cd5885a59e2366bee883a9d36f45360f2985e4be75ce7896502a37"
 reference_size = "218"
 headers_hash = "6d0c737833b7c701fe4239036de117aeb1db5c6309701e7f8be60c8f95cad134"
-compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+compiler_hash = "af6e636f5f0d0ae8b0f2968943300f92a8f9506a95908c0741474ff20abbc1d2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x45d870"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "6b35c30aaf0b1755eaca52095cbb690daf2c44088447dab29ff26cc0db8c9fc8"
-aligned_pairs = 51
+input_hash = "fdd5216e2ada0c7bc93a4b79af85f80f98b55ae76a37833115bc068400c8209e"
+aligned_pairs = 65
 target_instructions = 73
-candidate_instructions = 77
-hunks = 16
-similarity = 68.0
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-08T17:53:20+00:00"
+candidate_instructions = 73
+hunks = 7
+similarity = 89.041095
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-10T15:55:13+00:00"
 
 [["GOLD.0x0045d870".status_history]]
 old_status = "STUB"
@@ -753025,6 +753025,11 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-10-23T18:20:20.243555+00:00"
 updated_by = "test"
 
+[["GOLD.0x0045d870".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-10T15:55:13.938006+00:00"
+updated_by = "test"
 [["GOLD.0x0045d870".binding_history]]
 action = "retire"
 reason = "0x45d870 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row's bytes are covered by the merged head, so the claim is retired and its anchor cannot remain a source binding."
@@ -840573,10 +840578,10 @@ name = "d3_UpsampleSurface24"
 symbol = "_d3_UpsampleSurface24"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 21.033868
+similarity = 22.061482
 
 ["GOLD.0x0041f800".verification]
-source_hash = "7892c5eeb781796fd39d50acdeab244ff8e57dcd7a9f203e4515a8d611c7c911"
+source_hash = "550405e1d6bdda6652d238d133ba28c9f75b7cf86e3744a702850cee8e095332"
 reference_hash = "d029c221f813452b376f4f6acb3d5c55b99e237802883538282e4bca24b86972"
 reference_size = "1021"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -840587,15 +840592,15 @@ module = "GOLD"
 va = "0x41f800"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "95a17b0ad02e40f60ae2ef90c2fc3f048ee26011af19ccfc954bdf9ab221b450"
-aligned_pairs = 59
+input_hash = "a52cfd2838e88bf18378693120a7e90373e3542fde8b6f672b1b0e74a5cba5f0"
+aligned_pairs = 61
 target_instructions = 289
-candidate_instructions = 272
-hunks = 49
-similarity = 21.033868
+candidate_instructions = 264
+hunks = 46
+similarity = 22.061482
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-10T12:50:16+00:00"
+measured_at = "2026-12-10T15:55:20+00:00"
 
 [["GOLD.0x0041f800".binding_history]]
 action = "retire"
@@ -851663,7 +851668,7 @@ status = "SIZE_MISMATCH"
 similarity = 27.538247
 
 ["GOLD.0x0041fc00".verification]
-source_hash = "7892c5eeb781796fd39d50acdeab244ff8e57dcd7a9f203e4515a8d611c7c911"
+source_hash = "550405e1d6bdda6652d238d133ba28c9f75b7cf86e3744a702850cee8e095332"
 reference_hash = "4ef252461e0969fa3a011731890f75e62c576b1516ff249f21b2add712fe6411"
 reference_size = "1332"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -851674,7 +851679,7 @@ module = "GOLD"
 va = "0x41fc00"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "df0c79f58fd0ce19cbbb3a98e2b26001e2f489ac6a3740eb492b1554bfb024ce"
+input_hash = "ce7b1715fe678ea80667e475f227ff3805ff2e58a4820630a078de0e018d31a2"
 aligned_pairs = 99
 target_instructions = 384
 candidate_instructions = 335
@@ -851682,7 +851687,7 @@ hunks = 63
 similarity = 27.538247
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-10T12:50:16+00:00"
+measured_at = "2026-12-10T15:55:20+00:00"
 
 [["GOLD.0x0041fc00".binding_history]]
 action = "retire"

@@ -39460,3 +39460,7 @@ An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 256, seed 1236
 ## 2026-12-10 Rewrite loop pass 4
 
 An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 64, seed 1237) rewrote 5 unmatched client function bodies in 5 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.
+
+## 2026-12-10 Rewrite loop pass 5
+
+An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 128, seed 1238) rewrote 2 unmatched client function bodies in 2 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.

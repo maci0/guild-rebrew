@@ -65,11 +65,7 @@ void* d3_AddSkyLayer(
 			if (tex != 0) {
 				d3_LoadTextureSurface(tex, 0);
 			}
-			if (prepend != 0) {
-				node[10] = *(unsigned int*) (owner + 0xac0);
-				*(unsigned int**) (owner + 0xac0) = node;
-			}
-			else {
+			if (prepend == 0) {
 				node[10] = 0;
 				cur = *(char**) (owner + 0xac0);
 				if (cur != 0) {
@@ -83,6 +79,10 @@ void* d3_AddSkyLayer(
 					*(unsigned int**) (cur + 0x28) = node;
 					return node;
 				}
+				*(unsigned int**) (owner + 0xac0) = node;
+			}
+			else {
+				node[10] = *(unsigned int*) (owner + 0xac0);
 				*(unsigned int**) (owner + 0xac0) = node;
 			}
 		}
