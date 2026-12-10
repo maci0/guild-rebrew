@@ -39590,3 +39590,39 @@ binary. The gate's linked EXACT verdicts for 275 server rows were not
 kept: the checkpoint reports them as overclaims. Bumped the project
 version and lockfile. Decision: user.
 - 2026-12-11: daily integration of the local pipeline's matches onto main 55b09882f (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x00411d10, 0x0041df80, 0x00422c90, 0x00426950, 0x0042e530, 0x00439a60, 0x0043c4e0, 0x0043d430, 0x0043fc10, 0x0043fe00, 0x00441660, 0x0044aa10, 0x0044be60, 0x00468e20, 0x0047daa0, 0x00491420, 0x0049a280, 0x004ad1c0, 0x004ad580, 0x004b78c0, 0x004c99b0, 0x004cffd0, 0x004f2e30, 0x004f6a70, 0x004f8920, 0x00532ae0, 0x00536fe0, 0x0055b780, 0x00574680, 0x00579100, 0x0057c820, 0x005a4a20, 0x005ba8a0, 0x005bf640, 0x005bfee0, 0x005d4720; Europa1400Gold_TL.exe: 0x00401ed0, 0x00406b50, 0x00412b10, 0x00440670, 0x00490c90, 0x0049cb20, 0x004a55c0, 0x004ad2e0, 0x004ba9f0, 0x004fdd70, 0x00508280, 0x005110d0, 0x00533bb0, 0x0055b020, 0x005ad000, 0x005b0f00, 0x005d4a20.
+## 2026-12-10: client fixes from the second r12 Copilot round
+
+Ported from `copilot/r12b` (Copilot CLI, Opus 5.5, 3,802 AI credits; reviewed by Claude): source changes in 11 files.
+- Raw-address macros replaced by named data:
+  - `he_StartHandelsrouteTrade`: `TRADE_OWNER_TABLE` became `gm_EntityIdField`.
+  - `d2_RunSpyCabinetDialog`: `txt_TextEntries` reads.
+- Corrected German address: `ADDR_6B8054` in `d3_RenderRootSceneObjects` was GOLDDE `d3_RenderedVertexCount` (0xff7aac). The root-object counter is 0x661374 per the data rows.
+- German-only branch: `d2_EnterBuildingObjekt`, where the German 0x0050fbe0 has no `main_LoopFlags` test.
+- Store and branch order: `d3_CreateSmokeEmitter`, `d3_StartCameraFlight`, `gm_DamageRandomBuilding`, `cm_RequestAssignWorker`, `he_RunAction0x2c`, `hst_ReadDueText`, `d3_UpdateAnimatedFloorMaterials`.
+- New GOLD anchors where the shared body matches: `he_StartHandelsrouteTrade`, `hst_ReadDueText`, `d3_CreateSmokeEmitter`.
+
+Measured all 26 anchors in the touched files with no-promote: 19 rose and none fell. Recorded them with `rebrew test`:
+- 5 -> RELOC: `he_StartHandelsrouteTrade` on GOLD/GOLDTL/GOLDDE, `d3_UpdateAnimatedFloorMaterials` on GOLDTL/GOLDDE.
+- 14 SIZE_MISMATCH -> NEAR.
+
+Decision owner: user ("You can spend another 7k Copilot Credits").
+- `d2_RunSpyCabinetDialog` now includes `txt_text_entries.h`. Gold's `game_data.h` path does not declare `txt_TextEntries`, so the named reads did not compile for GOLD 0x00581c10, a row bound without an anchor in the file.
+  - With the include, GOLD stays SIZE_MISMATCH with more matched bytes (318 -> 373, 273 -> 281 aligned instructions).
+  - GOLDTL and GOLDDE stay NEAR 1040/1110.
+
+## 2026-12-11 Merge de-targets-r13
+
+Merged branch `de-targets-r13` (r12 round 2, 19 client rows up) into main.
+Three sources conflicted with main. Each was decided by measuring both
+versions with `rebrew test --source-targets --no-promote` and keeping the
+one that did not fall on any target. `cm_RequestAssignWorker.c` took the
+branch: NEAR_MATCHING 85.7% on GOLDTL and GOLDDE, where main measured
+SIZE_MISMATCH 92.2%. `gm_DamageRandomBuilding.c` kept main: RELOC 99.4% on
+GOLDTL and GOLDDE, where the branch measured NEAR_MATCHING 98.9%.
+`d3_UpdateAnimatedFloorMaterials.c` took the branch: GOLD SIZE_MISMATCH
+94.8% against 87.6%, with GOLDTL and GOLDDE equal at RELOC. The stored
+verdicts for those rows were re-recorded from the kept sources. On the
+merged tree both English clients linked with no LNK errors or warnings,
+`scripts/gate.sh` found the server raw link byte-identical, `rebrew lint
+--all-targets` passed, all 255 tests passed, and the metadata checkpoint
+against `b22c14f6d` had zero unexcepted findings. Decision: user.

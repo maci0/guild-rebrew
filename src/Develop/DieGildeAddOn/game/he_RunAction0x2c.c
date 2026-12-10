@@ -112,6 +112,7 @@ void he_RunAction0x2c(char* action)
 		*(int*) (msg + 0x44) = ((HE_ACTION_RECORD*) action)->f_bc;
 		*(int*) (msg + 0x48) = ((HE_ACTION_RECORD*) action)->f_c0;
 		*(int*) (msg + 0x3c) = ((HE_ACTION_RECORD*) action)->f_b4.s32;
+		*(int*) (msg + 0x34) = waitId;
 		msg[0x30] =
 			((((HE_ACTION_RECORD*) action)->f_c0 != -1) + 5);
 		*(int*) (msg + 0x40) = ((HE_ACTION_RECORD*) action)->f_b8;
@@ -121,10 +122,9 @@ void he_RunAction0x2c(char* action)
 		*(int*) (msg + 0x14) = -1;
 		*(int*) (msg + 0x0c) =
 		    *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-		*(int*) (msg + 0x1c) = gm_GameTimeHour;
+		*(int*) (msg + 0x1c) = *(int*) &gm_GameTimeHour;
 		*(int*) (msg + 0x20) = gm_GameTimeSliceDword;
 		*(unsigned short*) (msg + 0x24) = gm_GameTimeTailWord;
-		*(int*) (msg + 0x34) = waitId;
 		gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x2d, 0);
 		cm_EnqueueStagedPacket(pkt);
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 2, 0);
