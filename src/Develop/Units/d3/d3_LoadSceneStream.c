@@ -9,6 +9,10 @@ extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
 extern char* d3_CurrentFloor;
 extern char* g_fc52f0;
+extern float g_5fcc74;
+extern float g_633b1c;
+extern float g_633b20;
+extern float g_633b24;
 void* vfs_Tfopen(const char*, const char*, void*);
 int CloseVfsStream(void*);
 int vfs_ReadByte(void*, void*);
@@ -77,15 +81,15 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 		vfs_ReadCString(s, name);
 		vfs_ReadDword(s, &discarded);
 		vfs_ReadVec3(s, &vec);
-		*(float*) 0x5fcc74 = discarded;
+		g_5fcc74 = discarded;
 		d3_SceneAmbientColor.x = vec.x;
-		d3_SceneAmbientColor.y = vec.y;
-		d3_SceneAmbientColor.z = vec.z;
+		d3_SceneAmbientColorG = vec.y;
+		d3_SceneAmbientColorB = vec.z;
 		if (version >= 0x3a6c00b5) {
 			vfs_ReadVec3(s, &vec);
-			(*(float*) 0x633b1c) = vec.x;
-			(*(float*) 0x633b20) = vec.y;
-			(*(float*) 0x633b24) = vec.z;
+			g_633b1c = vec.x;
+			g_633b20 = vec.y;
+			g_633b24 = vec.z;
 		}
 		if (version >= 0x3a6c00b3) {
 			/* index doubles as the scene value written below, then as the

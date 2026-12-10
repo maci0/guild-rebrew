@@ -1,5 +1,5 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) < (b) ? (b) : (a))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLD 0x0047daa0 */
 /* ADDRESS: GOLDTL 0x0047cf60 */
@@ -12,10 +12,9 @@ void ai_UpdateEntityDrives(char* e)
     int selected;
     int i;
 
-    v = *(float*) (e + 0x124) + *(float*) (e + 0x12c) - *(float*) (e + 0x128) * *(float*) (e + 0x12c);
-    *(float*) (e + 0x12c) = (float) MIN(MAX(v, 0.0), 1000.0);
-    selected = 0;
+    *(float*) (e + 0x12c) = (float) MIN(MAX(0.0, *(float*) (e + 0x124) + *(float*) (e + 0x12c) - *(float*) (e + 0x128) * *(float*) (e + 0x12c)), 1000.0);
     best = 0.0f;
+    selected = *(int*) &best;
     for (i = 0; i < 13; i++) {
         if (i != *(unsigned char*) (e + 0x130)) {
             if (i == 1) {
@@ -31,14 +30,12 @@ void ai_UpdateEntityDrives(char* e)
                 else
                     goto update;
             } else if (i == 3) {
-                v = *(float*) (e + 0xac) * *(float*) (e + 0x1e4) + *(float*) (e + 0xb4)
-                    - *(float*) (e + 0xb0) * *(float*) (e + 0xb4);
-                *(float*) (e + 0xb4) = (float) MIN(MAX(v, 0.0), 1000.0);
+                *(float*) (e + 0x90 + i * 12) = (float) MIN(MAX(0.0, *(float*) (e + 0x88 + i * 12) * *(float*) (e + 0x1e4) + *(float*) (e + 0x90 + i * 12)
+                    - *(float*) (e + 0x8c + i * 12) * *(float*) (e + 0x90 + i * 12)), 1000.0);
             } else {
 update:
                 state = (float*) (e + 0x90 + i * 12);
-                v = *(float*) (e + 0x88 + i * 12) + *state - *(float*) (e + 0x8c + i * 12) * *state;
-                *state = (float) MIN(MAX(v, 0.0), 1000.0);
+                *state = (float) MIN(MAX(0.0, *(float*) (e + 0x88 + i * 12) + *state - *(float*) (e + 0x8c + i * 12) * *state), 1000.0);
             }
         }
         if (i == *(unsigned char*) (e + 0x130)) {

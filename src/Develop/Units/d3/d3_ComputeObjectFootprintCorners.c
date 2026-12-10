@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-#define MIN(a, b) ((b) > (a) ? (a) : (b))
-#define MAX(a, b) ((b) < (a) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 
 void d3_UpdateObjectCameraTransform(char*, char*, int);
@@ -32,16 +32,19 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 	m = *(char**) (obj + 0x1cc);
 	n = *(int*) (m + 8);
 	e = *(char**) m;
-	for (i = 0; i < n; i++, e += 0x50) {
+	for (i = 0; i < n; e += 0x50, i++) {
 		if (*(float*) (e + 4) <= a1) {
 			q = *(float**) (e + 0x48);
-			lo[0] = hi[0] = q[0];
-			lo[1] = hi[1] = q[1];
-			lo[2] = hi[2] = q[2];
+			lo[0] = q[0];
+			lo[1] = q[1];
+			lo[2] = q[2];
+			hi[0] = q[0];
+			hi[1] = q[1];
+			hi[2] = q[2];
 			break;
 		}
 	}
-	for (; i < n; i++, e += 0x50) {
+	for (; i < *(int*) (m + 8); i++, e += 0x50) {
 		if (*(float*) (e + 4) <= a1) {
 			q = *(float**) (e + 0x48);
 			for (j = 0; j < 3; j++) {

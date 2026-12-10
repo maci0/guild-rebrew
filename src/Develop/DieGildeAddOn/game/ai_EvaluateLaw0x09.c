@@ -25,7 +25,6 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 	int targetVal;
 	int guildItem;
 	int treasuryStock;
-	int proposed;
 	float levelRatio;
 	float scaledVal;
 	int rangeSpan;
@@ -53,15 +52,13 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 			targetVal = targetVal + 1 + (gm_RandomMod(3) & 0xffff);
 		}
 		if (law.value - 3 > targetVal) {
-			proposed = gm_RandomMod(3) & 0xffff; proposed = law.value - proposed;
-			*outResult = proposed - 1;
-			*outResult = law.minimum > proposed - 1 ? law.minimum : proposed - 1;
+			*outResult = law.value - (gm_RandomMod(3) & 0xffff) - 1;
+			*outResult = law.minimum > *outResult ? law.minimum : *outResult;
 			return 1;
 		}
 		if (law.value + 3 < targetVal) {
-			proposed = (gm_RandomMod(3) & 0xffff) + law.value + 1;
-			*outResult = proposed;
-			*outResult = law.maximum < proposed ? law.maximum : proposed;
+			*outResult = (gm_RandomMod(3) & 0xffff) + law.value + 1;
+			*outResult = law.maximum < *outResult ? law.maximum : *outResult;
 			return 1;
 		}
 	}

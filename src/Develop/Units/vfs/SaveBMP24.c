@@ -75,17 +75,10 @@ char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 		vfs_fwrite(&header, sizeof(header), 1, stream);
 		vfs_fwrite(&info, sizeof(info), 1, stream);
 		for (y = height - 1; y >= 0; y--) {
-			src = pixels + y * width * 3;
-			if (width > 0) {
-				dst = row;
-				p = src;
-				for (x = 0; x < width; x++) {
-					dst[0] = p[2];
-					dst[1] = p[1];
-					dst[2] = p[0];
-					p += 3;
-					dst += 3;
-				}
+			for (x = 0; x < width; x++) {
+				row[x * 3] = pixels[(y * width + x) * 3 + 2];
+				row[x * 3 + 1] = pixels[(y * width + x) * 3 + 1];
+				row[x * 3 + 2] = pixels[(y * width + x) * 3];
 			}
 			vfs_fwrite(row, width * 3, 1, stream);
 		}

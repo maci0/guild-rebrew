@@ -28,11 +28,12 @@ void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
 /* ADDRESS: GOLDTL 0x00584f00 */
 /* ADDRESS: GOLDDE 0x0056abc0 */
+/* ADDRESS: GOLD 0x0057c820 */
 int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
 {
     char buf[0x200];
-    void* h;
     int r;
+    void* h;
 
     h = ahm_GetWorkshopOwner((struct BUILDING_RECORD*) building);
     if (gm_CheckEntityStock((void*) (540 * gm_LocalPlayerSlot + (int) gm_EntitySlotTable), cost,
@@ -45,13 +46,8 @@ int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
                          *(int*) (AHM_ORDER_NAME2_TBL + order->x * 4));
             if (d2_ShowModalMessageBox(buf, 1) != 0) {
                 r = ahm_DispatchAlchemistCommand(building, order);
-                if (r != -1) {
-                    int q;
-
-                    do {
-                        q = cm_GetCommandStatus(r);
-                        if (q == 0) main_RunFrameLoop(q, 0x20007);
-                    } while (q == 0);
+                while (r != -1 && cm_GetCommandStatus(r) == 0) {
+                    main_RunFrameLoop(0, 0x20007);
                 }
                 if (cm_GetCommandStatus(r) == 1) {
                     ahm_ClearDrawSlot(order);

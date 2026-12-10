@@ -78,19 +78,18 @@ void d2_DestroyForm(int);
 /* Gold native window/control/state operands verified at 0x005d4720. */
 #if defined(REBREW_GOLD)
 #include <string.h>
-#define SAVE_MENU_COPY_PREVIEW(src) memcpy(ls_SavePreviewPixels, (src), sizeof(Blob))
+extern Blob g_766320;
+#define SAVE_MENU_COPY_PREVIEW(src) (g_766320 = *(src))
 #define SAVE_MENU_WINDOW_STATE(id) (*(int*) (0xf8f370 + (id) * 0x3c4))
 #define SAVE_MENU_HOVER_PARENT (d2_Controls[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
 #define SAVE_MENU_WINDOW(id) (&((GuiWin*) 0xf8f120)[id])
 #define SAVE_MENU_CONTROL_X(id) (d2_Controls[id].x)
 #define SAVE_MENU_CONTROL_Y(id) (d2_Controls[id].y)
-#define d2_HoveredWindow (*(int*) 0xf8aad0)
 #define io_LeftButtonPressed (*(int*) 0x1467398)
 #define s_6acfdc ((char*) 0x62d82c)
 #define s_6acfcc ((char*) 0x62d81c)
 #define s_6acfb4 ((char*) 0x62d804)
 #define s_6ad004 ((char*) 0x62d854)
-#define g_14ac648 (*(char**) 0x14414e8)
 #define g_14ac64c (*(char**) 0x14414ec)
 #define ls_SavePreviewPixels ((unsigned short*) 0x766320)
 void d2_FreeWindowSlot(int);
@@ -109,6 +108,7 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #endif
 
 /* ADDRESS: GOLDDE 0x005c21b0 */
+/* ADDRESS: GOLD 0x005d4720 */
 int d2_RunSaveGameDialog(Blob* src)
 {
 	int i;

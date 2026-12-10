@@ -37,6 +37,10 @@ typedef struct Scene {
 #if defined(REBREW_GOLD)
 #define dbl_1_0_alt 1.0
 #define flt_0_5 (*(float*) 0x5eb7ac)
+extern float g_633740;
+#define D3_FLOOR_LIGHT_SCALE g_633740
+#else
+#define D3_FLOOR_LIGHT_SCALE (*(float*) D3_FLOOR_LIGHT_SCALE_BASE)
 #endif
 
 void d3_TransformPoint(char* object, float* in, float* out);
@@ -91,37 +95,26 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 	if (!(t > 0.0)) {
 		return 1;
 	}
-	scale = sqrt(t) / (*(float*) D3_FLOOR_LIGHT_SCALE_BASE + sc->f60);
+	scale = sqrt(t) / (D3_FLOOR_LIGHT_SCALE + sc->f60);
 	w = sc->width;
 	offset = w * centerY + centerX;
 	if (scale > dbl_1_0_alt) {
 		r = scale;
 		r2 = (scale * scale + flt_0_5);
-		y0 = centerY - r;
-		if (y0 < 0) {
-			y0 = 0;
-		}
-		y1 = centerY + r;
-		if (y1 > w - 1) {
-			y1 = w - 1;
-		}
-		if (y0 > y1) {
-			return 1;
-		}
-		for (y = y0; y <= y1; y++) {
-			x0 = centerX - r;
-			if (x0 < 0) {
-				x0 = 0;
-			}
-			x1 = centerX + r;
-			if (x1 > sc->width - 1) {
-				x1 = sc->width - 1;
-			}
-			for (x = x0; x <= x1; x++) {
-				if ((x - centerX) * (x - centerX) + (y - centerY) * (y - centerY) < r2) {
-					sc->data[y * sc->width + x] |= 0x80;
+		y1 = (w - 1 < centerY + r) ? w - 1 : centerY + r;
+		y = (centerY - r < 0) ? 0 : centerY - r;
+		if (y <= y1) {
+			do {
+				x1 = (sc->width - 1 < centerX + r) ? sc->width - 1 : centerX + r;
+				x0 = (centerX - r < 0) ? 0 : centerX - r;
+				for (x = x0; x <= x1; x++) {
+					if ((x - centerX) * (x - centerX) + (y - centerY) * (y - centerY) < r2) {
+						sc->data[y * sc->width + x] |= 0x80;
+					}
 				}
-			}
+				y++;
+			} while (y <= y1);
+			return 1;
 		}
 	} else {
 		sc->data[offset] |= 0x80;

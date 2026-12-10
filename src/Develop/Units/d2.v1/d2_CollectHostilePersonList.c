@@ -4,94 +4,74 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 int d2_BuildPersonStatusDesc(void*);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
-#if defined(REBREW_GOLDDE)
-#define HOSTILE_ENTITY_BEGIN 0x79cd40
-#define HOSTILE_ENTITY_END 0x802140
-#else
-#define HOSTILE_ENTITY_BEGIN 0x7f4ca0
-#define HOSTILE_ENTITY_END 0x85a0a0
-#endif
+extern char gm_EntitySlotTable[];
 
+/* ADDRESS: GOLD 0x005bf640 */
 /* ADDRESS: GOLDTL 0x005cb860 */
 /* ADDRESS: GOLDDE 0x005ad2f0 */
-unsigned int d2_CollectHostilePersonList(short* a0, unsigned int maxCount, int* a2, void* a3)
+unsigned int d2_CollectHostilePersonList(char* a0, int maxCount, char* a2, unsigned char* a3)
 {
-	unsigned char* c;
-	int* e;
-	int* p;
+	char* h;
+	int count;
+	int i;
+	int t;
 	float d;
-	unsigned int found;
-	unsigned int keep;
-	unsigned int i;
-	unsigned int kind;
-	int tmp;
-	double previous;
 
-	found = 0;
-	if (!maxCount) {
-		for (c = (unsigned char*) HOSTILE_ENTITY_BEGIN; (int) c < HOSTILE_ENTITY_END; c += 0x21c) {
-			if (c == (unsigned char*) a0)
-				continue;
-			if (*(short*) c == -1)
-				continue;
-			if ((unsigned char) (c[2] - 2) > 5)
-				continue;
-			d = gm_CalcEntityFavor((unsigned short) *a0, *(unsigned short*) c, 1);
-			if (d <= 33.0f || *(int*) (c + 0x210) == *(int*) ((char*) a0 + 4))
-				found++;
+	count = 0;
+	if (maxCount == 0) {
+		h = (char*) &gm_EntitySlotTable;
+		while ((int) h < ((int) &gm_EntitySlotTable + 0x65400)) {
+			if (h != a0 && *(unsigned short*) h != 0xffff
+			    && *(unsigned char*) (h + 2) >= 2 && *(unsigned char*) (h + 2) <= 7) {
+				d = gm_CalcEntityFavor(*(unsigned short*) a0, *(unsigned short*) h, 1);
+				if (d <= 33.0f || *(int*) (h + 0x210) == *(int*) (a0 + 4)) {
+					count++;
+				}
+			}
+			h += 0x21c;
 		}
-		return found;
+		return count;
 	}
 	memset(a2, 0, maxCount * 0x38);
-	for (i = 0; i < maxCount; i++)
-		a2[i * 14 + 11] = 100;
-	for (c = (unsigned char*) HOSTILE_ENTITY_BEGIN; (int) c < HOSTILE_ENTITY_END; c += 0x21c) {
-		if (c == (unsigned char*) a0)
-			continue;
-		if (*(short*) c == -1)
-			continue;
-		if ((unsigned char) (c[2] - 2) > 5)
-			continue;
-		if (*(int*) (c + 0x210) != *(int*) ((char*) a0 + 4)) {
-			d = gm_CalcEntityFavor((unsigned short) *a0, *(unsigned short*) c, 1);
-			if (d > 33.0f)
-				continue;
-		} else {
-			d = 0.0f;
-		}
-		e = &a2[(maxCount - 1) * 14];
-		if (!(d < (float) e[11]))
-			continue;
-		e[0] = (int) c;
-		e[11] = d;
-		found++;
-		i = maxCount - 1;
-		if (i) {
-			p = &e[-3];
-			do {
-				if (p[14] < *p) {
-					previous = *p;
-					tmp = p[-11];
-					p[-11] = p[3];
-					*p = p[14];
-					p[3] = tmp;
-					p[14] = previous;
+	for (i = 0; (unsigned int) i < (unsigned int) maxCount; i++)
+		*(int*) (a2 + i * 0x38 + 0x2c) = 100;
+	h = (char*) &gm_EntitySlotTable;
+	while ((int) h < ((int) &gm_EntitySlotTable + 0x65400)) {
+		if (h != a0 && *(unsigned short*) h != 0xffff
+		    && *(unsigned char*) (h + 2) >= 2 && *(unsigned char*) (h + 2) <= 7) {
+			if (*(int*) (h + 0x210) == *(int*) (a0 + 4)) {
+				d = 0.0f;
+			} else {
+				d = gm_CalcEntityFavor(*(unsigned short*) a0, *(unsigned short*) h, 1);
+				if (!(d <= 33.0f))
+					goto next;
+			}
+			if (d < (float) *(int*) (a2 + maxCount * 0x38 - 0xc)) {
+				*(int*) (a2 + maxCount * 0x38 - 0x38) = (int) h;
+				*(int*) (a2 + maxCount * 0x38 - 0xc) = d;
+				count++;
+				for (i = maxCount - 1; i != 0; i--) {
+					if (*(int*) (a2 + (i - 1) * 0x38 + 0x2c) > *(int*) (a2 + i * 0x38 + 0x2c)) {
+						d = *(int*) (a2 + (i - 1) * 0x38 + 0x2c);
+						t = *(int*) (a2 + (i - 1) * 0x38);
+						*(int*) (a2 + (i - 1) * 0x38) = *(int*) (a2 + i * 0x38);
+						*(int*) (a2 + (i - 1) * 0x38 + 0x2c) = *(int*) (a2 + i * 0x38 + 0x2c);
+						*(int*) (a2 + i * 0x38) = t;
+						*(int*) (a2 + i * 0x38 + 0x2c) = d;
+					}
 				}
-				p -= 14;
-				i--;
-			} while (i);
+			}
 		}
+next:
+		h += 0x21c;
 	}
-	keep = found;
-	if (found >= maxCount) {
-		keep = maxCount;
-		found = maxCount;
+	if ((unsigned int) count >= (unsigned int) maxCount) {
+		count = maxCount;
 	}
-	if ((int) keep < 1)
-		return keep;
-	for (i = 0; i < keep; i++) {
-		d2_BuildPersonStatusDesc(&a2[i * 14]);
-		a2[i * 14 + 12] = gm_MatchesTargetFilter(*a0, *(short*) *(&a2[i * 14]), a3, 0);
+	for (i = 0; i < count; i++) {
+		d2_BuildPersonStatusDesc(a2 + i * 0x38);
+		*(int*) (a2 + i * 0x38 + 0x30) = gm_MatchesTargetFilter(*(unsigned short*) a0,
+			*(unsigned short*) *(int*) (a2 + i * 0x38), a3, 0);
 	}
-	return keep;
+	return count;
 }

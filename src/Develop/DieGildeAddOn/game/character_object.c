@@ -64,26 +64,24 @@ void ch_DroppingObject(char* ev)
 		if (ev[0xf0] != 0) {
 			*(char**) (ev + 0x174) = ch_LoadCharacterMotion(obj, ev + 0xf0, 1);
 		}
-		if (*(int*) (obj + 0x80) != 0) {
+		if (*(int*) (obj + 0x80) == 0) {
+			ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
+			ch_RemoveQueueEntry(ev);
 			return;
 		}
-		ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
-		ch_RemoveQueueEntry(ev);
-		return;
 	}
-	if (*(int*) (obj + 0x80) != 0) {
-		return;
-	}
-	if (*(int**) (obj + 0x70) != 0 && **(int**) (obj + 0x70) >= *(int*) (ev + 0x30)) {
-		ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
-		*(int*) (ev + 0x30) = 99999999;
-	}
-	if (*(int*) (obj + 0x80) == 0 && ch_IsAnimationFinished(obj)) {
-		if (*(int*) (ev + 0x30) != 99999999) {
+	if (*(int*) (obj + 0x80) == 0) {
+		if (*(int**) (obj + 0x70) != 0 && **(int**) (obj + 0x70) >= *(int*) (ev + 0x30)) {
 			ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
-			sprintf(msg, "ch_DroppingObject(): object not dropped yet (should be in frame:%i)!", *(int*) (ev + 0x30));
+			*(int*) (ev + 0x30) = 99999999;
 		}
-		ch_CheckAniMorph(obj);
-		ch_RemoveQueueEntry(ev);
+		if (*(int*) (obj + 0x80) == 0 && ch_IsAnimationFinished(obj)) {
+			if (*(int*) (ev + 0x30) != 99999999) {
+				ch_SetBodyAttachment(*(char**) (ev + 0x14), *(int*) (ev + 0x38), 0);
+				sprintf(msg, "ch_DroppingObject(): object not dropped yet (should be in frame:%i)!", *(int*) (ev + 0x30));
+			}
+			ch_CheckAniMorph(obj);
+			ch_RemoveQueueEntry(ev);
+		}
 	}
 }

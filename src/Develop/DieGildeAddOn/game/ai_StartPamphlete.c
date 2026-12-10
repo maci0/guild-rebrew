@@ -35,46 +35,42 @@ int ai_StartPamphlete(int a1, char* e, int busy, Msg* out1, Msg* out2)
 			return 0;
 		}
 	}
-	if (*(char**) (e + 0x170) == 0) {
-		if (e[2] != 3) {
-			a.type = 5;
-			a.a = 4;
-			a.b = 1;
-			b.type = 0;
-			b.a = 0;
-			b.b = 0;
-			r = ai_SelectBestMethod(0x28, *(unsigned short*) e, 1, &a, &b);
-			if (r != 0) {
-				*out1 = a;
-				*out2 = b;
-			}
-			return r;
+	if (*(int*) (e + 0x170) == 0 && e[2] != 3) {
+		a.type = 5;
+		a.a = 4;
+		a.b = 1;
+		b.type = 0;
+		b.a = 0;
+		b.b = 0;
+		r = ai_SelectBestMethod(0x28, *(unsigned short*) e, 1, &a, &b);
+		if (r != 0) {
+			*out1 = a;
+			*out2 = b;
 		}
-	} else {
-		if (e[2] != 3) {
-			if (gm_QueryEntities(*(int*) (*(char**) (e + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0) {
-				a.type = 2;
-				a.a = 0x15;
-				a.b = 1;
-				a.f = 0.44f;
-				b.type = 4;
-				b.a = *(int*) (*(char**) (e + 0x170) + 1);
-				b.b = 1;
-				r = ai_SelectBestMethod(0x29, *(unsigned short*) e, 1, &a, &b);
-				if (r != 0) {
-					*out1 = a;
-					*out2 = b;
-				}
-				return r;
-			} goto fallback;
-		}
+		return r;
 	}
-	if (e[0x1e8] & 4) {
-fallback: memset(&c, 0, sizeof(c));
-		memset(&d, 0, sizeof(d));
-		if (ai_SelectPamphletTarget(e, (char*) &c, (char*) &d) == 0) {
+	if (e[2] == 3) {
+		if ((e[0x1e8] & 4) == 0) {
 			return 0;
 		}
+	} else if (gm_QueryEntities(*(int*) (*(int*) (e + 0x170) + 0x5d), 2, 6, 0, 0x15) == 0) {
+		a.type = 2;
+		a.a = 0x15;
+		a.b = 1;
+		a.f = 0.44f;
+		b.type = 4;
+		b.a = *(int*) (*(int*) (e + 0x170) + 1);
+		b.b = 1;
+		r = ai_SelectBestMethod(0x29, *(unsigned short*) e, 1, &a, &b);
+		if (r != 0) {
+			*out1 = a;
+			*out2 = b;
+		}
+		return r;
+	}
+	memset(&c, 0, sizeof(c));
+	memset(&d, 0, sizeof(d));
+	if (ai_SelectPamphletTarget(e, (char*) &c, (char*) &d) != 0) {
 		*out1 = c;
 		*out2 = d;
 		return 0x29;

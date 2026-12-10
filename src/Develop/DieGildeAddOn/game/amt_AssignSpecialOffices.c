@@ -51,16 +51,29 @@ void amt_SendSpecialOfficeSlot(int a1);
 /* Rates every listed entity against the office record, then hands the highest
  * scoring owner to the office and notifies the other guild masters. */
 #if defined(REBREW_GOLD)
-#define amt_SelectedSpecialOfficeIdx (*(int*)0x6f0720)
-#define g_664e10 ((int*)0x5edb78)
-#define amt_SpecialOfficeFlagMasks ((int*)0x5edb9c)
-#define gm_EntitySlotTable ((char*) g_slot_table)
-#define gm_GameTime gm_CurrentYear
+extern int g_6f0720;
+extern int g_5edb78[];
+extern int g_5edb9c[];
+extern unsigned char g_770b80[];
+extern int g_770ae0;
+extern int g_770ae4;
+extern int g_770ae8;
+extern short g_770aec;
+#define amt_SelectedSpecialOfficeIdx g_6f0720
+#define g_664e10 g_5edb78
+#define amt_SpecialOfficeFlagMasks g_5edb9c
+#define gm_EntitySlotTable ((char*) g_770b80)
+#define g_entity_base 0x7d5f80
+#define gm_GameTime g_770ae0
+#define gm_GameTimeHour g_770ae4
+#define gm_GameTimeSliceDword g_770ae8
+#define gm_GameTimeTailWord g_770aec
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
 #else
 #endif
 /* ADDRESS: GOLDTL 0x004ad6a0 */
 /* ADDRESS: GOLDDE 0x0049b9e0 */
+/* ADDRESS: GOLD 0x004ad580 */
 void amt_AssignSpecialOffices(void)
 {
 	Hit4ad6a0 hits[4];
@@ -123,7 +136,6 @@ void amt_AssignSpecialOffices(void)
 	if (best != 0) {
 		amt_SendOfficeCommand(info[0], best, 0, 1, 0xff);
 		if (best[2] == 6 || best[2] == 7 || best[2] == 5) {
-#if !defined(REBREW_GOLD)
 			struct { int year, hour, owner; } selected;
 			selected.year = gm_GameTime;
 			selected.hour = gm_GameTimeHour;
@@ -131,11 +143,6 @@ void amt_AssignSpecialOffices(void)
 			msg.timestamp.a = selected.year;
 			msg.timestamp.b = selected.hour;
 			selectedOwnerId = selected.owner;
-#else
-			msg.timestamp.a = gm_GameTime;
-			msg.timestamp.b = gm_GameTimeHour;
-			selectedOwnerId = *(int*) (best + 4);
-#endif
 			msg.timestamp.c = gm_GameTimeSliceDword;
 			msg.timestamp.d = gm_GameTimeTailWord;
 			msg.type = 0xa5;

@@ -126,8 +126,8 @@ void d2_ShowPrivilegien(void)
 	for (i = 0; i < 0x3a; i++) {
 		state[i] = 1;
 	}
-	now = gm_GameTicks;
 	d2_DialogButtonAction = -1;
+	now = gm_GameTicks;
 	do {
 		count = 0;
 		if (now <= (unsigned) gm_GameTicks || changed) {
@@ -149,8 +149,8 @@ void d2_ShowPrivilegien(void)
 			if (ptr != prev || (ptr == 0 && (q.kind == 2 || sel != -1))) {
 				changed = 1;
 				mode = 2;
-				q.kind = 1;
-			} else if (mode == 2) {
+			}
+			if (mode == 2) {
 				q.kind = 1;
 			} else {
 				q.kind = 2;
@@ -167,8 +167,9 @@ void d2_ShowPrivilegien(void)
 				d2_SetForm((int) dlg, 2);
 				io_AppendText((char*) ((int) str_dollar_C));
 				sel = -1;
-				*(int*) (d2_CurrentWindowId * PRIV_WINDOW_STRIDE + PRIV_WINDOW_FIRST) = 0;
-				*(int*) (d2_CurrentWindowId * PRIV_WINDOW_STRIDE + ADDR_1016198) = 0;
+				win = d2_CurrentWindowId * PRIV_WINDOW_STRIDE;
+				*(int*) (win + PRIV_WINDOW_FIRST) = 0;
+				*(int*) (win + ADDR_1016198) = 0;
 				if (mode == 2) {
 					d2_SetForm((int) dlg, 1);
 					io_AppendText((char*) (0x1cdd));
@@ -237,7 +238,7 @@ void d2_ShowPrivilegien(void)
 						d2_SetFormVisibility((int) dlg, 0);
 						q.kind = mode == 2 ? 3 : 4;
 						r = gm_CheckPrivilege(i, (char*) &((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot], &q);
-						if (r & 0x80) {
+						if ((unsigned char) r & 0x80) {
 							changed = 1;
 							state[i] = r & 0xa;
 						}
