@@ -384,6 +384,7 @@ int d2_MouseX = 0;
 int d2_MouseY = 0;
 int d2_NetLobbySelectedPlayerId = 0;
 int d2_ObjektNameTable[1] = {0};
+int d2_OpenWindowCount = 0;
 int d2_OverlayAnimSlotId = 0;
 void * d2_OverlayCursorSurface = 0;
 int d2_OverlayLargeTexSlot = 0;
@@ -547,7 +548,7 @@ unsigned char * d3_CloudSkyLayer = 0;
 int d3_CollectEnemyWareNode = 0;
 int d3_CollectedNodeCount = 0;
 char * d3_CollectedNodes[1] = {0};
-int d3_CombatFlagObjects[1] = {0};
+char * d3_CombatFlagObjects[1] = {0};
 int d3_CurrentContextIndex = 0;
 char * d3_CurrentFloor = 0;
 char d3_CurrentLightingPreset[1] = {0};
@@ -1060,6 +1061,7 @@ int g_144abe8 = 0;
 int g_144abec = 0;
 int g_144abf0 = 0;
 int g_144abf4 = 0;
+char * g_144adb0 = 0;
 int g_1460ae0 = 0;
 int g_1460ae4 = 0;
 int g_1460ae8 = 0;
@@ -1287,6 +1289,7 @@ int g_14ad2f0 = 0;
 int g_14ad318 = 0;
 char * g_14ad474 = 0;
 char * g_14ad590[1] = {0};
+char * g_14ad660 = 0;
 char * g_14b4fa8 = 0;
 char * g_14b4fac = 0;
 int g_14b5280 = 0;
@@ -1433,6 +1436,7 @@ int g_5fe728 = 0;
 int g_5fe72c = 0;
 int g_5fe730 = 0;
 short g_5fe73c = 0;
+int g_5febc4 = 0;
 int g_5fed5c = 0;
 int g_5fed60 = 0;
 const char g_5fed80[1] = {0};
@@ -1447,6 +1451,7 @@ int g_623810 = 0;
 int g_623848 = 0;
 int g_623858 = 0;
 int g_62385c = 0;
+int g_623870 = 0;
 int g_6238ac = 0;
 signed char g_624588 = 0;
 unsigned char g_6248a4 = 0;
@@ -1699,6 +1704,7 @@ void* g_6f5e78 = 0;
 int g_6f5e80[8] = {0};
 int g_6f5ea0 = 0;
 int g_75df00 = 0;
+char g_75e360[1] = {0};
 unsigned char g_75e5a3 = 0;
 char g_75e760[1] = {0};
 int g_760638 = 0;
@@ -1720,12 +1726,14 @@ float g_772884 = 0;
 float g_772888 = 0;
 int g_773d68 = 0;
 char g_773d70[1] = {0};
+char g_773d75 = 0;
 int g_773d7c = 0;
 int g_773d8c = 0;
 int g_773d94 = 0;
 unsigned char g_773d98 = 0;
 unsigned char g_773d99 = 0;
 unsigned char g_773d9a = 0;
+int g_773da8 = 0;
 int g_7749fc = 0;
 int g_774a00 = 0;
 int g_774a08 = 0;
@@ -1820,7 +1828,9 @@ char g_7f3f24[1] = {0};
 int g_7f4c00 = 0;
 int g_7f4c04 = 0;
 int g_7f4c06 = 0;
+int g_7f4c08 = 0;
 int g_7f4c0a = 0;
+short g_7f4c0c = 0;
 unsigned char g_7f4ca0[1] = {0};
 char g_7f4ca2[1] = {0};
 char g_7f4cf4[1] = {0};
@@ -1975,7 +1985,9 @@ unsigned short g_f8a11c = 0;
 int g_f8a630 = 0;
 unsigned int g_f8a640 = 0;
 int g_f8a64c = 0;
+int g_f8a664 = 0;
 int g_f8a668 = 0;
+int g_f8a66c = 0;
 void* g_f8f080 = 0;
 int g_f8f084 = 0;
 short g_f8f128[1] = {0};
@@ -2074,6 +2086,7 @@ float g_fe75fc = 0;
 float g_fe7604 = 0;
 int g_fe7670 = 0;
 int g_fe7671 = 0;
+unsigned char g_fe798d = 0;
 int g_fe79a0 = 0;
 int g_fe79c4 = 0;
 int g_field_entry_count[4] = {0};
@@ -2197,7 +2210,7 @@ int gm_EntityAgeLimitField = 0;
 char gm_EntityBlockedField[1] = {0};
 int gm_EntityCandidateCount = 0;
 int gm_EntityCount = 0;
-char gm_EntityIdField[1] = {0};
+int gm_EntityIdField[1] = {0};
 char gm_EntityNameField[1] = {0};
 char gm_EntityRelationMatrix[589824] = {0};
 int gm_EntitySlotTable[1] = {0};
@@ -3120,6 +3133,7 @@ char str_privillegien_arbeiter_ausweisen[1] = {0};
 char str_privillegien_prv_big[1] = {0};
 char str_privillegien_prv_small[1] = {0};
 char str_privillegien_prv_very_big[1] = {0};
+char str_privillegien_werbung1[22] = {0};
 char str_privillegien_werbung2[22] = {0};
 char str_project_game[1] = {0};
 char str_random_text_tag[1] = {0};
@@ -4114,7 +4128,7 @@ int __cdecl d2_AddRawWindowElement(int a, int b, int c, int d, int e)
 	return 0;
 }
 
-void __cdecl d2_AddSlotDirtyRect(int a, int b, int c, int d)
+void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
 {
 }
 
@@ -4822,6 +4836,10 @@ void __cdecl d3_BuildBasisMatrixFromDir(int b, int c, float* m)
 {
 }
 
+void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
+{
+}
+
 void __cdecl d3_ClearAuxSlotState(void)
 {
 }
@@ -5093,10 +5111,6 @@ void __cdecl d3_ResetSkyDomeNormals(int a, int b)
 {
 }
 
-void __cdecl d3_SetAnimFrame(int object, char* animState, int index)
-{
-}
-
 int __cdecl d3_SetExteriorLightingDefaults(void)
 {
 	return 0;
@@ -5262,11 +5276,19 @@ int __cdecl evt_SetScriptFlowState2(void)
 	return 0;
 }
 
+void __cdecl fcn_00401b90(char* a, int b, int c, void* d)
+{
+}
+
 void __cdecl fcn_0043a7d0(void)
 {
 }
 
 void __cdecl fcn_0043b080(void)
+{
+}
+
+void __cdecl fcn_00475840(int a, int b)
 {
 }
 
@@ -5298,6 +5320,10 @@ void __cdecl fcn_005be500(int a, int b, int c, int d, void* e, int f)
 char * __cdecl fcn_005c1280(void* a, int b, int c, int d)
 {
 	return (void*) 0;
+}
+
+void __cdecl fcn_005d3c00(int a, int b, void* c, void* d, char* e, int f)
+{
 }
 
 void * __cdecl fcn_005df860(void * a, const void * b, unsigned int c)
@@ -5364,6 +5390,11 @@ int __cdecl gm_CalcTownSlotProductionSupply(void)
 }
 
 int __cdecl gm_CalcTownSlotTargetStock(void)
+{
+	return 0;
+}
+
+int __cdecl gm_CalcWerbungSteps(int a, int b)
 {
 	return 0;
 }
@@ -5435,11 +5466,6 @@ int __cdecl gm_GetGedichtCount(void)
 }
 
 int __cdecl gm_GetJobTrainingAttributes(void)
-{
-	return 0;
-}
-
-int __cdecl gm_GetStraftatEvidenceOffer(unsigned int a, void* b, void* c, void* d, void* e)
 {
 	return 0;
 }
@@ -6203,3 +6229,4 @@ void __cdecl vfs_WriteInt(int a, int b)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
+

@@ -74,7 +74,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 			m[0] = m[5] = m[10] = m[15] = 1.0f;
 			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1f0))(o, *(char**) (o + 0x1cc), m);
 #endif
-			g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+			g_aux_entity_buffer = realloc(g_aux_entity_buffer, (1 + g_aux_entity_count) * sizeof(BK_BOX));
 			strcpy(g_aux_entity_buffer[g_aux_entity_count].name, name);
 			g_aux_entity_buffer[g_aux_entity_count].lo[0] = v->p[0];
 			g_aux_entity_buffer[g_aux_entity_count].lo[1] = v->p[1];
@@ -88,7 +88,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 				g_aux_entity_buffer[g_aux_entity_count].lo[2] = (double)v[i].p[2] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[2] ? v[i].p[2] : g_aux_entity_buffer[g_aux_entity_count].lo[2];
 				g_aux_entity_buffer[g_aux_entity_count].hi[0] = (double)v[i].p[0] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[0] ? v[i].p[0] : g_aux_entity_buffer[g_aux_entity_count].hi[0];
 				g_aux_entity_buffer[g_aux_entity_count].hi[1] = (double)v[i].p[1] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[1] ? v[i].p[1] : g_aux_entity_buffer[g_aux_entity_count].hi[1];
-				g_aux_entity_buffer[g_aux_entity_count].hi[2] = (double)v[i].p[2] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[2] ? v[i].p[2] : g_aux_entity_buffer[g_aux_entity_count].hi[2];
+				g_aux_entity_buffer[g_aux_entity_count].hi[2] = (double)v[i].p[2] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[2] ? (*(2 + v[i].p)) : (*(2 + g_aux_entity_buffer[g_aux_entity_count].hi));
 			}
 			g_aux_entity_count++;
 		}

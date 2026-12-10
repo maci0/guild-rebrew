@@ -1,7 +1,29 @@
+#include "Develop/client_types.h"
+
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+extern pos14_7f4c00 gm_GameTime;
+extern char* g_14ad660;
+
+void he_FreeAction(char*);
+void he_RegisterApEvent(int, char*, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+
 /* ADDRESS: GOLD 0x005492d0 */
-int __cdecl he_RunPeriodicApDrain(void)
+void he_RunPeriodicApDrain(char* e)
 {
-    /* TODO: Implement based on Ghidra decompilation */
-    /* Ghidra name: fcn.005492d0 */
-    return 0;
+	switch (((HE_ACTION_RECORD*) e)->f_70) {
+	case -2:
+	case -1:
+		he_FreeAction(e);
+		break;
+	case 0:
+		he_RegisterApEvent(((HE_ACTION_RECORD*) e)->house, g_14ad660, -((HE_ACTION_RECORD*) e)->f_ac.s32, 0);
+		if (--((HE_ACTION_RECORD*) e)->f_b0 == 0) {
+			he_FreeAction(e);
+			break;
+		}
+		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
+		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
+		break;
+	}
 }

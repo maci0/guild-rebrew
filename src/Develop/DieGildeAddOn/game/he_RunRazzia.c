@@ -34,7 +34,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-#include "Develop/DieGildeAddOn/game/he_action.h"
+void he_AssignActionSlot(char*, char*, unsigned int, char*);
 void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x534830: addresses read from its body (D18) */
@@ -56,6 +56,7 @@ void he_RunRazzia(char* e)
 {
 	int n;
 	float f = 1.0f;
+	char* slot;
 	char pkt[0x114];
 	char text[0x800];
 
@@ -93,7 +94,7 @@ void he_RunRazzia(char* e)
 				if (*(int*) p != -1) {
 					u = gm_LookupEntityRecordById(*(int*) p);
 					if (u != 0) {
-						((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, e);
+						he_AssignActionSlot(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, e);
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, -1, 0, 0,
 						             (char*) ADDR_6A5AD8);
@@ -115,7 +116,6 @@ void he_RunRazzia(char* e)
 		}
 		{
 			char* own;
-			char* slot;
 			ENTITY_SLOT* u;
 			char* p;
 			int i;
@@ -134,7 +134,7 @@ void he_RunRazzia(char* e)
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, *(int*) (slot + 2), 0, 0,
 						             (char*) ADDR_6A5AD8);
-						((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(own, 0, u->entity_index.u16, e);
+						he_AssignActionSlot(own, 0, u->entity_index.u16, e);
 					} else {
 						*(int*) p = -1;
 					}
@@ -200,7 +200,6 @@ label_54e6a1:
 			ENTITY_SLOT* ownrow;
 			int i;
 			int m;
-			unsigned char kc;
 			int k;
 			float limit;
 
@@ -246,11 +245,10 @@ label_54e6a1:
 						i++;
 					}
 				}
-				*(int*) (pkt + 0x100) = -1;
-				*(int*) (pkt + 0x104) = -1;
-				*(int*) (pkt + 0x108) = -1;
-				*(int*) (pkt + 0x10c) = *(int*) (gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0) + 1);
+				memset(pkt + 0x100, 0xff, 12);
+				other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 				m = 0;
+				*(int*) (pkt + 0x10c) = *(int*) (other + 1);
 				k = 0;
 				p = e + 0x8c;
 				do {
@@ -277,14 +275,14 @@ label_54e6a1:
 				own = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 				m = gm_TransferAndSellAssets((char *) own, other, (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house],
 				                 (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16]);
-				kc = *&((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state;
-				if (kc == 6 || kc == 7) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 6 ||
+				    ((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
 					io_FormatTextBuffer(text, 0x1c54, own, m);
 					he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id, -1, text, 0,
 					             0x5f0, own->entity_id.s32, -1, 0, 0);
 				}
-				kc = *&((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state;
-				if (kc == 6 || kc == 7) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 6 ||
+				    ((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 7) {
 					io_FormatTextBuffer(text, 0x1c55, own->slot_index.u16, own, m);
 					he_PostEntityMessage(((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, -1, text, 0, 0x5f0, 0);
 				}
@@ -297,8 +295,8 @@ label_54e6a1:
 			m = cut_GetBuildingCombatType(other) + 0x1125;
 			io_FormatTextBuffer(text, 0x114b, m, own->slot_index.u16, own, m);
 			he_PostEntityMessage(((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, -1, text, 0, 0x5f0, 0);
-			kc = *&((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state;
-			if (kc == 6 || kc == 7) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 6 ||
+			    ((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_state == 7) {
 				io_FormatTextBuffer(text, 0x1c56, own);
 				he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16].entity_id, -1, text, 0,
 				             0x5f0, own->entity_id.s32, -1, 0, 0);
@@ -330,7 +328,6 @@ label_54e6a1:
 		}
 		{
 			char* own;
-			char* slot;
 			char* u;
 			char* p;
 			int i;
@@ -346,7 +343,7 @@ label_54e6a1:
 						cm_SendCancelCharacterActions(*(int*) p);
 						ch_StartMovement(*(int*) p, ((BUILDING_RECORD*) own)->entity_id.s32, *(int*) (slot + 2), 0, 0,
 						             (char*) ADDR_6A5AD8);
-						((void (*)(char*, char*, unsigned int, char*)) he_AssignActionSlot)(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, 0);
+						he_AssignActionSlot(own, 0, ((ENTITY_SLOT*) u)->entity_index.u16, 0);
 					}
 				}
 				p += 4;

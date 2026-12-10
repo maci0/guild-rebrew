@@ -130,10 +130,10 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 		row = (char*) (srcBuf + (y * SHP_PITCH(srcPitch) + x) * 2);
 		do {
 			memcpy(dst, row, bytes);
+			dst += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
 			((SHP_SHAPE_HEADER*) shapeBuf)->f_2e.u32 += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16;
 			((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32 += ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
 			bytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_6.u16 * 2;
-			dst += bytes;
 			i++;
 			row += rowstride;
 		} while (i < ((SHP_SHAPE_HEADER*) shapeBuf)->f_a.u16);

@@ -31,6 +31,7 @@ extern int *gm_MarketEntity;
 extern int *d3_RainEffect;
 extern unsigned char *lpGebaeudePROT;
 extern char gm_AmbientLogBuf;
+extern char g_681820[];
 
 
 
@@ -85,7 +86,7 @@ extern char s_68a124[];
 
 /* ADDRESS: GOLDTL 0x004c16c0 */
 /* ADDRESS: GOLDDE 0x004af1e0 */
-int gm_UpdateAmbientAudio(void)
+void gm_UpdateAmbientAudio(void)
 {
 	char buf[16];
 	int tickOrOffset;
@@ -123,7 +124,7 @@ int gm_UpdateAmbientAudio(void)
 		if ((unsigned) (tickOrOffset - *(int *) (offset + 0x681830)) >
 		    (unsigned) (rand() % 2000 + *(int *) (offset + 0x68182c))) {
 			if (metric < 0x15e) {
-				*(int *) (offset + 0x681830) = tickOrOffset;
+				*(int *) (g_681820 + 0x10 + offset) = tickOrOffset;
 				offset = gm_AmbientLastSeason * 100;
 				if (1.0f < (float) rand() * 3.0518509447574615e-05f
 				    + *(float *) (offset + 0x681820)) {
@@ -149,8 +150,8 @@ int gm_UpdateAmbientAudio(void)
 				if (gm_AmbientSecondaryVoice != 0) {
 					sprintf(&gm_AmbientLogBuf, s_689f48, gm_AmbientSecondaryVoice);
 					sb_StopVoice(gm_AmbientSecondaryVoice, 0);
+					*(int *) ((char *) gm_AmbientSecondaryVoice + 0x18) = 0;
 					gm_AmbientSecondaryVoice = 0;
-					*(int *) ((char *) gm_AmbientSecondaryVoice + 0x18) = 0; /* stores through the just-cleared pointer, as in the original */
 				}
 				if (gm_AmbientPrimaryVoice != 0) {
 					sprintf(&gm_AmbientLogBuf, s_689ee8, gm_AmbientPrimaryVoice);
@@ -199,13 +200,13 @@ join:
 			if (gm_AmbientLastSeason == 1) {
 				if (gm_AmbientSecondaryVoice == 0) {
 					gm_AmbientSecondaryVoice = sb_PlayVoice(0, s_68a0c4, 0, 0x3f,
-					    (int) (*(float *) (gm_AmbientLastSeason * 100 + 0x681838) * f
+					    (int) (f * *(float *) (g_681820 + 0x18 + gm_AmbientLastSeason * 100)
 						* 127.0f) >> 1, 0, 0);
 					sprintf(&gm_AmbientLogBuf, s_68a070, gm_AmbientSecondaryVoice);
 				}
 				else {
 					sb_SetVoiceVolume(gm_AmbientSecondaryVoice,
-					    (int) (*(float *) (gm_AmbientLastSeason * 100 + 0x681838) * f
+					    (int) (f * *(float *) (g_681820 + 0x18 + gm_AmbientLastSeason * 100)
 						* 127.0f) >> 1);
 					sprintf(&gm_AmbientLogBuf, s_68a03c, gm_AmbientSecondaryVoice);
 				}
@@ -218,9 +219,9 @@ join:
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_68187C)) <
-		    (unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_681880))) {
-			*(int *) (offset + AMBIENT_681880) = tickOrOffset;
+		if ((unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_681880)) >
+		    (unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_68187C))) {
+			*(int *) (g_681820 + 0x60 + offset) = tickOrOffset;
 			offset = gm_AmbientLastSeason * 100;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (offset + 0x681820)) {
@@ -230,24 +231,21 @@ join:
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_681868)) <
-		    (unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_68186C))) {
+		if ((unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_68186C)) >
+		    (unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_681868))) {
 			*(int *) (offset + AMBIENT_68186C) = tickOrOffset;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (gm_AmbientLastSeason * 100 + AMBIENT_68185C)) {
-				p = s_689ed4;
-				if (rand() % 10 >= 5) {
-					p = s_689ec8;
-				}
+				p = rand() % 10 < 5 ? s_689ed4 : s_689ec8;
 				sb_PlayVoice(0, p, 1, 0x3f,
 				    (f * *(float *) (gm_AmbientLastSeason * 100 + AMBIENT_681860)
 					* 127.0f), 0, 0);
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_681854)) <
-		    (unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_681858))) {
-			*(int *) (offset + AMBIENT_681858) = tickOrOffset;
+		if ((unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_681858)) >
+		    (unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_681854))) {
+			*(int *) (g_681820 + 0x38 + offset) = tickOrOffset;
 			offset = gm_AmbientLastSeason * 100;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
 			    + *(float *) (offset + 0x681848)) {
@@ -294,52 +292,53 @@ join:
 		*(int *) (tickOrOffset + AMBIENT_681880) = metric;
 	}
 	if (d2_VisitedBuilding != 0 && d3snd_AmbientEnabled != 0) {
-		c = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned) *d2_VisitedBuilding].category;
-		if (c == 0x16 && sv_SelectedBuilding != 0 && *sv_SelectedBuilding == 0x120) {
+#define CAT (*(unsigned char *) offset)
+		offset = (int) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned) *d2_VisitedBuilding];
+		p = (unsigned char *) sv_SelectedBuilding;
+		if (CAT == 0x16 && p != 0 && *(short *) p == 0x120) {
 			if (msx_ActiveAmbientTrackIdx == 0) {
-				i = msx_StartAmbientTrack(s_689dfc, 5);
-				msx_ActiveAmbientTrackIdx = i;
-				return i;
+				msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack(s_689dfc, 5);
+				return;
 			}
-			i = ch_CountCharacters(d3_CurrentContextIndex, 0) * 9;
-			fv = flt_64 < (float) i ? flt_64 : (float) i;
-			return msx_SetTrackVolume(msx_ActiveAmbientTrackIdx, fv);
+			fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 9);
+			fv = flt_64 < fv ? flt_64 : fv;
+			msx_SetTrackVolume(msx_ActiveAmbientTrackIdx, fv);
+			return;
 		}
-		if (c != 0x12 && c != 0x14 && c != 8 && c != 0x15 && c != 0x0e) {
-			if (c != 7 || sv_SelectedBuilding == 0 || *sv_SelectedBuilding != 0xf7) {
+		if (CAT != 0x12 && CAT != 0x14 && CAT != 8 && CAT != 0x15 && CAT != 0x0e) {
+			if (CAT != 7 || p == 0 || *(short *) p != 0xf7) {
 				goto label;
 			}
-			i = ch_CountCharacters(d3_CurrentContextIndex, 0) * 6;
-			fv = flt_64 < (float) i ? flt_64 : (float) i;
+			fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 6);
+			fv = flt_64 < fv ? flt_64 : fv;
 			if (msx_ActiveAmbientTrackIdx == 0) {
-				i = msx_StartAmbientTrack(s_689ddc, 5);
-				msx_ActiveAmbientTrackIdx = i;
-				return i;
+				msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack(s_689ddc, fv);
+				return;
 			}
-			return msx_SetTrackVolume(msx_ActiveAmbientTrackIdx, fv);
+			msx_SetTrackVolume(msx_ActiveAmbientTrackIdx, fv);
+			return;
 		}
-		i = ch_CountCharacters(d3_CurrentContextIndex, 0) * 6;
-		fv = flt_64 < (float) i ? flt_64 : (float) i;
+		fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 6);
+		fv = flt_64 < fv ? flt_64 : fv;
 		if (msx_ActiveAmbientTrackIdx == 0) {
 			if (*(int *) ((char *) d2_VisitedBuilding + 0x95) == -1) {
-				return 0;
+				return;
 			}
-			i = msx_StartAmbientTrack(s_689dc0, fv);
-			msx_ActiveAmbientTrackIdx = i;
-			return i;
+			msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack(s_689dc0, fv);
+			return;
 		}
 		if (*(int *) ((char *) d2_VisitedBuilding + 0x95) == -1) {
 			msx_StopAmbientTrack(msx_ActiveAmbientTrackIdx);
 			msx_ActiveAmbientTrackIdx = 0;
-			return 0;
+			return;
 		}
-		return msx_SetTrackVolume(msx_ActiveAmbientTrackIdx, fv);
+		msx_SetTrackVolume(msx_ActiveAmbientTrackIdx, fv);
+		return;
 	}
 label:
 	if (msx_ActiveAmbientTrackIdx == 0) {
-		return 0;
+		return;
 	}
 	msx_StopAmbientTrack(msx_ActiveAmbientTrackIdx);
 	msx_ActiveAmbientTrackIdx = 0;
-	return 0;
 }

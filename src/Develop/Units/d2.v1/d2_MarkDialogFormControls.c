@@ -32,6 +32,15 @@ typedef struct D2_CONTROL_TL {
 	void *value_050;
 	char pad54[0x2f4 - 0x54];
 } D2_CONTROL_TL;
+
+/* Gold's form records are 0x2ac bytes (Gold_TL's 0x2bc); its controls are gold_gui.h's D2_CONTROL_GOLD */
+typedef struct D2_FORM_GOLD {
+	char pad0[0x190];
+	int x190;
+	char pad194[0x0c];
+	int x1a0;
+	char pad1a4[0x108];
+} D2_FORM_GOLD;
 #endif
 extern int d2_MarkedDialogControlCount;
 extern unsigned short d2_MarkedDialogControlIds[];
@@ -39,10 +48,35 @@ extern unsigned short d2_MarkedDialogControlIds[];
 extern D2_FORM_RECORD d2_Forms[];
 
 /* ADDRESS: GOLDDE 0x0051c5e0 */
+/* ADDRESS: GOLD 0x0052e630 */
 void d2_MarkDialogFormControls(int mark)
 {
 	int i;
 	int k;
+#if defined(REBREW_GOLD)
+	D2_FORM_GOLD* h;
+
+	if (mark != 0) {
+		d2_MarkedDialogControlCount = 0;
+		for (i = 0; i < 48; i++) {
+			if (((D2_FORM_GOLD*)d2_Forms)[i].x190 != 0 && ((D2_FORM_GOLD*)d2_Forms)[i].x1a0 != 0) {
+				h = &((D2_FORM_GOLD*)d2_Forms)[i];
+				/* Gold's native compares against 0x300 here, like GOLDDE (d2_capacity.h gives English 0x400) */
+				for (k = 0; k < 0x300; k++) {
+					if (((D2_CONTROL_GOLD*)d2_Controls)[k].kind != 0 && ((D2_CONTROL_GOLD*)d2_Controls)[k].value_040 == (int) h
+					    && ((D2_CONTROL_GOLD*)d2_Controls)[k].value_038 == 0) {
+						d2_MarkedDialogControlIds[d2_MarkedDialogControlCount++] = (unsigned short)k;
+						((D2_CONTROL_GOLD*)d2_Controls)[k].value_038 = 1;
+					}
+				}
+			}
+		}
+	} else {
+		for (i = 0; i < d2_MarkedDialogControlCount; i++) {
+			((D2_CONTROL_GOLD*)d2_Controls)[d2_MarkedDialogControlIds[i]].value_038 = 0;
+		}
+	}
+#else
 	Home* h;
 
 	if (mark != 0) {
@@ -63,4 +97,5 @@ void d2_MarkDialogFormControls(int mark)
 			(*&((D2_CONTROL_TL*)d2_Controls)[d2_MarkedDialogControlIds[i]].value_048) = 0;
 		}
 	}
+#endif
 }

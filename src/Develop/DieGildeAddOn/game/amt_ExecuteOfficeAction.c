@@ -12,6 +12,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void gm_ModifyHealth(int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+void fcn_00521180(char*, int);
 
 /* Inferred name; native Gold office-action and notification handler. */
 /* ADDRESS: GOLD 0x004e9ce0 */
@@ -66,7 +67,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
-				((int (*)(char*, int))0x521180)(buf, 0);
+				fcn_00521180(buf, 0);
 			}
 		} else {
 			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
@@ -82,7 +83,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
-				((int (*)(char*, int))0x521180)(buf, 0);
+				fcn_00521180(buf, 0);
 			}
 		}
 		return sign;
@@ -118,7 +119,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1678, target[1] + 0x1663);
-				((int (*)(char*, int))0x521180)(buf, 0);
+				fcn_00521180(buf, 0);
 			}
 		} else {
 			io_FormatTextBuffer(buf, 0x167b, target[1] + 0x1663);
@@ -130,7 +131,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1679, target[1] + 0x1663);
-				((int (*)(char*, int))0x521180)(buf, 0);
+				fcn_00521180(buf, 0);
 			}
 		}
 	} else {
@@ -144,10 +145,11 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			g = gm_GetEntitySkill((char *) e, 4);
 			value = (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
 			for (i = 0; i < n - 1; i++) {
+				k = i + 1;
 				id1 = arr[i].mplayerid;
 				if (id1 == e->entity_id.s32 || id1 == -1)
 					continue;
-				for (k = i + 1; k < n; k++) {
+				for (; k < n; k++) {
 					id2 = arr[k].mplayerid;
 					if (id2 == e->entity_id.s32 || id2 == -1)
 						continue;
@@ -179,7 +181,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166e, target[1] + 0x1663);
-				((int (*)(char*, int))0x521180)(buf, 0);
+				fcn_00521180(buf, 0);
 				return sign;
 			}
 		} else {
@@ -201,7 +203,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166f, target[1] + 0x1663);
-				((int (*)(char*, int))0x521180)(buf, 0);
+				fcn_00521180(buf, 0);
 			}
 		}
 	}

@@ -18,7 +18,7 @@ void m_FreeTracked(void*);
 void dd_LockDrawingBuffer(void);
 void d2_CopySurface16ToRgb24(int, int, int, int, int, int, int, void*);
 void dd_UnlockDrawingBuffer(void);
-void nt_InitBroadcastSocket(char*, int, int, void*);
+void fcn_00401b90(char*, int, int, void*);   /* GOLD 0x00401b90: writes the .bmp (unnamed) */
 #endif
 
 /* ADDRESS: GOLDDE 0x005780b0 */
@@ -32,11 +32,11 @@ void d2_SaveScreenshot(void)
 	d2_ShowStatusBanner(str_empty);
 	main_RunFrameLoop(0, main_LoopFlags);
 	sprintf(buf, "gamedata/screenshots/gilde%04i.bmp", d2_ScreenshotIndex++);
-	p = m_alloc((d2_ScreenHeight) * (d2_ViewportWidth) * 3, "f3_sv_t:d");
+	p = m_alloc((d2_ViewportWidth) * (d2_ScreenHeight) * 3, "f3_sv_t:d");
 	dd_LockDrawingBuffer();
 	d2_CopySurface16ToRgb24(0, 0, d2_ViewportWidth, d2_ScreenHeight, *(int*) 0x1463590, 0, 0, p);
 	dd_UnlockDrawingBuffer();
-	nt_InitBroadcastSocket(buf, d2_ViewportWidth, d2_ScreenHeight, p);
+	fcn_00401b90(buf, d2_ViewportWidth, d2_ScreenHeight, p);
 	m_FreeTracked(p);
 	d2_ShowStatusBanner(*(char**) 0x144adb4);
 #else

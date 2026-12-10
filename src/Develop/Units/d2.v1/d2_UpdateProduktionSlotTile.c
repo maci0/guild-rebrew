@@ -49,7 +49,7 @@ void d2_SetLabelText(int, char*);
 int d2_ShowTxt(int, int, char*, int);
 #endif
 float gm_GetSeasonPrice(int, unsigned char);
-void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
+void d2_FormatCurrencyString(int, unsigned char, char*);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int d2_GetControlValue(int);
@@ -107,7 +107,7 @@ void d2_DestroyGuiElement(int);
 /* ADDRESS: GOLDTL 0x00596d70 */
 /* ADDRESS: GOLDDE 0x0057c830 */
 void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, int makeIcon,
-                          unsigned int flags, unsigned char* p)
+                          unsigned char flags, unsigned char* p)
 {
 	D2_WIN_TYPE* w;
 	char text[0x20];
@@ -115,6 +115,7 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 	double f;
 	int v;
 	int n;
+	char* proto;
 
 	d2_SetForm(dialog, form);
 	w = &((D2_WIN_TYPE*) d2_Windows)[d2_FormPageWindows[D2_FORM_PAGE_IDX(dialog, form)]];
@@ -143,9 +144,10 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 			}
 		}
 		if (flags & 2) {
+			proto = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*p];
 			if (*p == 0x47) {
 				f = gm_GetSeasonPrice(r->id, p[0x65]);
-			} else if (*((char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p]) == '\n') {
+			} else if (*proto == '\n') {
 				f = gm_GetSeasonPrice(r->id, gm_ActiveTownIndex) * 1.1;
 			} else {
 				f = gm_GetSeasonPrice(r->id, gm_ActiveTownIndex) * *(float*) (p + 0x49);
@@ -219,11 +221,9 @@ void d2_UpdateProduktionSlotTile(int dialog, int form, PRODUKTION_SLOT_ROW* r, i
 			} else {
 				D2_CTL_V060(r->icon) = 1;
 			}
+			n = r->f34;
 			v = d2_GetControlValue(r->icon);
-			if (v < 0) {
-				v = 0;
-			}
-			d2_SetElementValue(r->title, 0, r->f34, r->f30 - v, r->f2c);
+			d2_SetElementValue(r->title, 0, n, r->f30 - (v < 0 ? 0 : v), r->f2c);
 		} else {
 			if (r->f30) {
 				D2_CTL_V060(r->icon) = 0;
