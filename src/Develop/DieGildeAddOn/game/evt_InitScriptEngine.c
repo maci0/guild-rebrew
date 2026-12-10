@@ -12,35 +12,38 @@ int evt_InitScriptEngine(void)
 	unsigned int n;
 	unsigned int v;
 
-	slots = (unsigned int*) m_alloc(0x64c00, "evt:script");
-	*(void**) 0x6332bc = m_alloc(0x4c00, "evt:command_entry");
-	*(void**) 0x6332c0 = m_alloc(0x20, "evt:commandLine");
-	*(void**) 0x6332c4 = m_alloc(0x400, "evt:console");
-	evt_ScriptErrorLog = m_alloc(0x1080, "evt:errorline");
+	slots = (unsigned int*) m_alloc(0x4c00, "evt:command_entry");
+	*(void**) 0x6332bc = slots;
+	slots = (unsigned int*) m_alloc(0x20, "evt:commandLine");
+	*(void**) 0x6332c0 = slots;
+	slots = (unsigned int*) m_alloc(0x400, "evt:console");
+	*(void**) 0x6332c4 = slots;
+	slots = (unsigned int*) m_alloc(0x1080, "evt:errorline");
 	*(void**) 0x14607b0 = slots;
+	slots = (unsigned int*) m_alloc(0x64c00, "evt:script");
+	*(void**) 0x6332b4 = slots;
 	n = 0x19300;
-	i = 0;
-	v = 0xffffffff;
+	v = 0;
 	while (n) {
 		*slots++ = v;
 		n--;
 	}
 	i = 0xc98;
 	do {
-		*(unsigned int*) ((char*) slots + i - 0xc98) = v;
+		*(unsigned int*) ((char*) slots + i - 0xb98) = 0xffffffff;
 		i += 0xc98;
 	} while (i < 0x64c00);
 	**(unsigned int**) 0x6332bc = 0;
 	*(unsigned short*) 0x1460782 = *(unsigned short*) 0x5f70c4;
 	*(unsigned short*) 0x1460791 = *(unsigned short*) 0x5f8328;
-	*(unsigned short*) 0x146071e = *(unsigned short*) 0x5f89d8;
+	*(unsigned short*) 0x146071e = *(unsigned short*) 0x5f89d0;
 	*(unsigned char*) 0x1460714 = *(unsigned char*) 0x5f89d2;
 	*(unsigned short*) 0x1460719 = *(unsigned short*) 0x5f89d4;
 	*(unsigned char*) 0x146071b = *(unsigned char*) 0x5f89ce;
 	*(unsigned short*) 0x146070f = *(unsigned short*) 0x5f89cc;
 	*(unsigned char*) 0x1460711 = *(unsigned char*) 0x5f89c6;
 	*(unsigned short*) 0x146070a = *(unsigned short*) 0x5f89c8;
-	*(unsigned short*) 0x1460705 = *(unsigned short*) 0x5f89c4;
+	*(unsigned short*) 0x1460705 = *(unsigned short*) 0x5f89c0;
 	*(unsigned char*) 0x1460707 = *(unsigned char*) 0x5f89c2;
 	*(unsigned short*) 0x1460723 = *(unsigned short*) 0x5f84f0;
 	*(unsigned char*) 0x1460725 = *(unsigned char*) 0x5f89c2;
@@ -63,10 +66,12 @@ int evt_InitScriptEngine(void)
 	*(unsigned short*) 0x1460773 = *(unsigned short*) 0x5f8990;
 	*(unsigned char*) 0x1460775 = *(unsigned char*) 0x5f8992;
 	*(unsigned short*) 0x1460750 = *(unsigned short*) 0x5f898c;
-	*(unsigned char*) 0x1460752 = *(unsigned char*) 0x5f8992;
+	*(unsigned char*) 0x1460752 = *(unsigned char*) 0x5f8988;
 	*(unsigned char*) 0x146075f = *(unsigned char*) 0x5f898a;
 	*(unsigned short*) 0x146075a = *(unsigned short*) 0x5f8984;
-	*(unsigned char*) 0x146075c = *(unsigned char*) 0x5f898a;
+	*(unsigned char*) 0x146075c = *(unsigned char*) 0x5f8980;
+	*(unsigned short*) 0x1460764 = *(unsigned short*) 0x5f897c;
+	*(unsigned short*) 0x1460769 = *(unsigned short*) 0x5f8974;
 	*(unsigned int*) 0x1460270 = *(unsigned int*) 0x5f8978;
 	*(unsigned char*) 0x1460262 = *(unsigned char*) 0x5f8976;
 	*(unsigned int*) 0x1460290 = *(unsigned int*) 0x5f896c;
@@ -85,7 +90,7 @@ int evt_InitScriptEngine(void)
 	*(unsigned int*) 0x14602d4 = *(unsigned int*) 0x5f8948;
 	*(unsigned int*) 0x14602e4 = *(unsigned int*) 0x5f8934;
 	*(unsigned int*) 0x14602c0 = *(unsigned int*) 0x5f8950;
-	*(unsigned int*) 0x14602e0 = *(unsigned int*) 0x5f893c;
+	*(unsigned int*) 0x14602e0 = *(unsigned int*) 0x5f8930;
 	i = 0;
 	*(unsigned int*) 0x14602c8 = *(unsigned int*) 0x5f8950;
 	*(unsigned int*) 0x14602d0 = *(unsigned int*) 0x5f8944;
@@ -95,6 +100,5 @@ int evt_InitScriptEngine(void)
 	*(unsigned int*) 0x14607a8 = i;
 	*(unsigned short*) 0x14602e8 = *(unsigned short*) 0x5f8938;
 	*(unsigned char*) 0x14602ea = *(unsigned char*) 0x5f893a;
-	*(unsigned int*) 0x14602e0 = *(unsigned int*) 0x5f8930;
 	return 1;
 }
