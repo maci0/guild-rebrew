@@ -6,7 +6,160 @@
 /* ADDRESS: GOLD 0x0041e100 */
 int d3_ClearSoftwareViewport(void)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
+	unsigned char flag;
+	int mode;
+	unsigned char* dest;
+	unsigned char* p;
+	unsigned char* q;
+	unsigned int bytes;
+	unsigned int rem;
+	unsigned int count;
+	int* rect;
+	int x;
+	int y;
+	int right;
+	int bottom;
+	int width;
+	int stride;
+	int pitch;
+	int row;
+	int surface;
+
+	flag = *(unsigned char*) 0x631222;
+	if (flag) {
+		return 0;
+	}
+
+	mode = *(int*) 0x14635ac;
+	if (mode > 4) {
+		goto done;
+	}
+
+	switch (mode) {
+	case 0:
+	case 1:
+		dest = *(unsigned char**) 0x1463584;
+		if (!dest) {
+			return 0;
+		}
+		p = dest;
+		bytes = *(unsigned int*) 0x146358c;
+		rem = bytes & 3;
+		bytes -= rem;
+		if (bytes > 0) {
+			count = bytes >> 2;
+			do {
+				*p++ = 0;
+				*p++ = 0;
+				*p++ = 0;
+				*p++ = 0;
+			} while (--count);
+		}
+		count = rem;
+		if (count > 0) {
+			do {
+				*p++ = 0;
+			} while (--count);
+		}
+		goto done;
+
+	case 2:
+		rect = *(int**) 0x1463584;
+		if (!rect) {
+			return 0;
+		}
+		x = rect[0];
+		y = rect[1];
+		right = rect[2];
+		bottom = rect[3];
+		stride = *(int*) 0x1463568;
+		pitch = *(int*) 0x1464fac;
+		width = right - x;
+		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
+		if (y >= bottom) {
+			goto done;
+		}
+		row = y;
+		do {
+			q = p;
+			count = (unsigned int) width;
+			if (count > 0) {
+				do {
+					*q++ = 0;
+				} while (--count);
+			}
+			p = q + pitch - width * stride;
+			row++;
+		} while (row < bottom);
+		goto done;
+
+	case 3:
+		rect = *(int**) 0x1463584;
+		if (!rect) {
+			return 0;
+		}
+		x = rect[0];
+		y = rect[1];
+		right = rect[2];
+		bottom = rect[3];
+		stride = *(int*) 0x1463568;
+		pitch = *(int*) 0x1464fac;
+		width = right - x;
+		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
+		if (y >= bottom) {
+			goto done;
+		}
+		row = y;
+		do {
+			q = p;
+			count = (unsigned int) width;
+			if (count > 0) {
+				do {
+					*q++ = 0;
+				} while (--count);
+			}
+			p = q + pitch - width * stride;
+			row++;
+		} while (row < bottom);
+		goto done;
+
+	case 4:
+		surface = *(int*) 0x631208;
+		if (!surface) {
+			return 0;
+		}
+		rect = *(int**) 0x1463584;
+		if (!rect) {
+			return 0;
+		}
+		x = rect[0];
+		y = rect[1];
+		right = rect[2];
+		bottom = rect[3];
+		stride = *(int*) 0x1463568;
+		pitch = *(int*) 0x1464fac;
+		width = right - x;
+		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
+		if (y >= bottom) {
+			goto done;
+		}
+		row = y;
+		do {
+			q = p;
+			count = (unsigned int) width;
+			if (count > 0) {
+				do {
+					*q++ = 0;
+				} while (--count);
+			}
+			p = q - pitch + width * stride;
+			row++;
+		} while (row < bottom);
+		goto done;
+	}
+
+done:
+	*(unsigned char*) 0x631222 = 1;
 	return 0;
 }
 

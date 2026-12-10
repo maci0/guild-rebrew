@@ -10,36 +10,44 @@
 /* ADDRESS: GOLD 0x0045a730 */
 void d3_FillFlatTriangleRows(int rows)
 {
-    int left, width, i;
-    unsigned short* output;
-    unsigned short color;
+	int left, width, i;
+	unsigned short* output;
+	unsigned short color;
 
-    if (*(unsigned char*)0xfb9268) {
-        while (rows > 0) {
-            left = CEIL16(LEFT_X);
-            width = ADD32(CEIL16(RIGHT_X),-left);
-            WIDTH = width;
-            if (width > 0)
-                memset(*(unsigned char**)0xfc2940+left, *(int*)0xfe75ac, width);
-            LEFT_X = ADD32(LEFT_X,*(int*)0xfc2de4);
-            RIGHT_X = ADD32(RIGHT_X,*(int*)0xfc2df8);
-            *(unsigned char**)0xfc2940 += *(int*)0x1463588;
-            --rows;
-        }
-    } else {
-        while (rows > 0) {
-            left = CEIL16(LEFT_X);
-            width = ADD32(CEIL16(RIGHT_X),-left);
-            WIDTH = width;
-            if (width > 0) {
-                output = *(unsigned short**)0xfe73b0+left;
-                color = *(unsigned short*)0xfe75ac;
-                for (i = 0; i < width; ++i) output[i] = color;
-            }
-            LEFT_X = ADD32(LEFT_X,*(int*)0xfc2de4);
-            RIGHT_X = ADD32(RIGHT_X,*(int*)0xfc2df8);
-            *(unsigned short**)0xfe73b0 += *(int*)0x14661a0;
-            --rows;
-        }
-    }
+	if (*(unsigned char*) 0xfb9268) {
+		while (rows > 0) {
+			left = CEIL16(LEFT_X);
+			width = ADD32(CEIL16(RIGHT_X), -left);
+			WIDTH = width;
+			if (width > 0) {
+				output = *(unsigned short**) 0xfc2940 + left;
+				color = *(unsigned short*) 0xfe75ac;
+				for (i = 0; i < width; ++i) {
+					output[i] = color;
+				}
+			}
+			LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
+			RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
+			*(unsigned short**) 0xfe73b0 += *(int*) 0x14661a0;
+			--rows;
+		}
+	}
+	else {
+		while (rows > 0) {
+			left = CEIL16(LEFT_X);
+			width = ADD32(CEIL16(RIGHT_X), -left);
+			WIDTH = width;
+			if (width > 0) {
+				output = *(unsigned short**) 0xfc2940 + left;
+				color = *(unsigned short*) 0xfe75ac;
+				for (i = 0; i < width; ++i) {
+					output[i] = color;
+				}
+			}
+			LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
+			RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
+			*(unsigned short**) 0xfe73b0 += *(int*) 0x14661a0;
+			--rows;
+		}
+	}
 }

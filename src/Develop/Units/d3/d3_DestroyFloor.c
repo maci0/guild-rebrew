@@ -13,11 +13,12 @@ void d3_DestroyFloor(char* scene)
 	char* rec;
 	char* row;
 	void** q;
+	unsigned char n;
 
 	row = scene + 0x30;
-	for (i = 0; i < 8; i++) {
+	for (i = 8; i != 0; i--) {
 		q = (void**) row;
-		for (j = 0; j < 3; j++) {
+		for (j = 3; j != 0; j--) {
 			if (*q != 0) {
 				m_FreeTracked(*q);
 				*q = 0;
@@ -27,8 +28,8 @@ void d3_DestroyFloor(char* scene)
 		row += 4;
 	}
 	rec = scene + 0x108;
-	for (i = 0; i < 8; i++) {
-		for (j = 0; j < 8; j++) {
+	for (i = 8; i != 0; i--) {
+		for (j = 8; j != 0; j--) {
 			m_FreeTracked(SLOT(rec, -0x10));
 			SLOT(rec, -0x10) = 0;
 			m_FreeTracked(SLOT(rec, 0));
@@ -69,16 +70,19 @@ void d3_DestroyFloor(char* scene)
 		SLOT(scene, 0x20) = 0;
 	}
 	if (SLOT(scene, 0x19e0) != 0) {
-		for (i = 0; i < *(unsigned char*) (scene + 0x1c6d); i++) {
-			d3_ReleaseSceneResourceRef(*(void**) ((char*) SLOT(scene, 0x19e0) + i * 0x158));
+		n = *(unsigned char*) (scene + 0x1c6d);
+		if (n > 0) {
+			for (i = 0; i < n; i++) {
+				d3_ReleaseSceneResourceRef(*(void**) ((char*) SLOT(scene, 0x19e0) + i * 0x158));
+			}
 		}
 		m_FreeTracked(SLOT(scene, 0x19e0));
 		SLOT(scene, 0x19e0) = 0;
 	}
-	for (i = 0; i < 3; i++) {
-		if (SLOT(scene, 0x24 + i * 4) != 0) {
-			m_FreeTracked(SLOT(scene, 0x24 + i * 4));
-			SLOT(scene, 0x24 + i * 4) = 0;
+	for (i = 3; i != 0; i--) {
+		if (SLOT(scene, 0x24 + (3 - i) * 4) != 0) {
+			m_FreeTracked(SLOT(scene, 0x24 + (3 - i) * 4));
+			SLOT(scene, 0x24 + (3 - i) * 4) = 0;
 		}
 	}
 	d3_ResetFloorTileCache();

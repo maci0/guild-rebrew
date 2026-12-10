@@ -30,47 +30,62 @@ void d3_UnlinkSkyLayer(char* owner, char* n)
 
 void* m_alloc(int, int);
 
-void* d3_AddSkyLayer(char* owner, int prepend, const char* texName, unsigned int style, unsigned int u0, unsigned int u4, unsigned int u18, unsigned int u14)
+void* d3_AddSkyLayer(
+	char* owner,
+	int prepend,
+	const char* texName,
+	unsigned int style,
+	unsigned int u0,
+	unsigned int u4,
+	unsigned int u18,
+	unsigned int u14
+)
 {
 	unsigned int* node;
 	SCENE_RESOURCE* tex;
 	char* cur;
 	char* next;
 
-	if (owner == 0 || texName == 0) {
-		return 0;
-	}
-	node = m_alloc(0x2c, 0x5fcf7c);
-	if (node != 0) {
-		node[0] = u0;
-		node[5] = u14;
-		node[1] = u4;
-		node[2] = 0;
-		node[6] = u18;
-		((unsigned char*) node)[0x24] = style;
-		((unsigned char*) node)[0x25] = style;
-		node[3] = 0x3f800000;
-		node[4] = 0;
-		node[8] = style;
-		tex = d3_LoadTexture(texName, style, 0, 0);
-		node[7] = (unsigned int) tex;
-		if (tex != 0) {
-			d3_LoadTextureSurface(tex, 0);
-		}
-		if (prepend != 0) {
-			node[10] = *(unsigned int*) (owner + 0xac0);
-		} else {
-			node[10] = 0;
-			cur = *(char**) (owner + 0xac0);
-			if (cur != 0) {
-				for (next = *(char**) (cur + 0x28); next != 0; next = *(char**) (next + 0x28)) {
-					cur = next;
+	node = 0;
+	if (owner != 0 && texName != 0) {
+		node = m_alloc(0x2c, 0x5fcf7c);
+		if (node != 0) {
+			node[0] = u0;
+			node[1] = u4;
+			node[2] = 0;
+			node[3] = 0x3f800000;
+			node[4] = 0;
+			node[5] = u14;
+			node[6] = u18;
+			((unsigned char*) node)[0x24] = style;
+			((unsigned char*) node)[0x25] = style;
+			node[8] = style;
+			tex = d3_LoadTexture(texName, style, 0, 0);
+			node[7] = (unsigned int) tex;
+			if (tex != 0) {
+				d3_LoadTextureSurface(tex, 0);
+			}
+			if (prepend == 0) {
+				node[10] = 0;
+				cur = *(char**) (owner + 0xac0);
+				if (cur != 0) {
+					next = *(char**) (cur + 0x28);
+					if (next != 0) {
+						do {
+							cur = next;
+							next = *(char**) (cur + 0x28);
+						} while (next != 0);
+					}
+					*(unsigned int**) (cur + 0x28) = node;
+					return node;
 				}
-				*(unsigned int**) (cur + 0x28) = node;
-				return node;
+				*(unsigned int**) (owner + 0xac0) = node;
+			}
+			else {
+				node[10] = *(unsigned int*) (owner + 0xac0);
+				*(unsigned int**) (owner + 0xac0) = node;
 			}
 		}
-		*(unsigned int**) (owner + 0xac0) = node;
 	}
 	return node;
 }

@@ -47,135 +47,148 @@ void cm_SetGameSpeedSetting(int a0);
 
 /* ADDRESS: GOLDTL 0x005145a0 */
 /* ADDRESS: GOLDDE 0x004ff040 */
-int ls_StartNetworkGame(char *path)
+int ls_StartNetworkGame(char* path)
 {
-    char text[512];
-    char file[260];
-    int msg[31];    /* 0x7c-byte message block for cm_RequestSysMessage; only [0]/[1] set */
-    int flag;
-    int session;
-    int handle;
-    int stamp;
-    int result;
-    int engine;
-    int i;
-    char *p;
+	char text[512];
+	char file[260];
+	int msg[31];
+	int flag;
+	int session;
+	int handle;
+	int stamp;
+	int result;
+	int engine;
+	int i;
+	char* p;
 
-    sprintf(text, *(char **) 0x14ac600, *&gm_PlayerCount);
-    d2_ShowNetworkLoadStatus((unsigned int) text);
-    *&nt_NetSyncFlags = 0;
-    do {
-        main_PumpWindowMessages();
-        cm_StepCommandQueue();
-    } while (*&nt_NetSyncFlags == 0);
-    if (*&nt_NetSyncFlags & 1) {
-        if (*path == 0)
-            sprintf(path, "%s/AUGSBURG.NET", "gamedata/cities");
-        d2_ShowNetworkLoadStatus(*(unsigned int *) 0x14ac5f0);
-        if (ls_SendGame(path) == 0)
-            return 1;
-    }
-    flag = *&nt_NetSyncFlags & 1;
-    d2_ShowNetworkLoadStatus(*(unsigned int *) 0x14ac5f4);
-    if (ls_WaitAndLoadNetSave() == 0)
-        return 2;
-    GetModuleFileNameA(*(void **) 0x7e1f80, file, 0x104);
-    p = strrchr(file, '\\');
-    strcpy(p, "\\game.INI");
-    engine = d3_CurrentContextIndex;
-    d2_SuppressOverlay = 0;
-    d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);
-    d3_LoadScene("scenes/*network.ed3", 0, 0);
-    d2_SetFormVisibility(*(int *) 0x7e1d40, 0);
-    d2_SuppressOverlay = 1;
-    d3_ClearSceneState();
-    d3_SelectSceneContext(engine, 0);
-    d2_SetFormVisibility(*(int *) 0x7e1d40, 1);
-    WritePrivateProfileStringA("Network", "Name", (char *) 0x7e23ea, file);
-    WritePrivateProfileStringA("Network", "Familienname", (char *) 0x7e240a, file);
-    d2_ClearSurface(*&d2_ScreenSurface);
-    d2_SetBackdropResource(((unsigned short) gm_RandomMod(2) != 1) ? 0x791 : 0x78e);
-    d2_RenderAndPresentFrame();
-    if (*&nt_NetSyncFlags & 1) {
-        msg[0] = *&gm_PlayerCount;
-        cm_RequestSysMessage(6, (char *) msg);
-    }
-    session = cm_SendAllocClientSpieler(0xffff, 0xffff, *(unsigned char *) 0x7e23e2,
-                           *(unsigned char *) 0x7e23e3,
-                           *(int *) 0x7e23e4 + 0x59a,
-                           *(unsigned char *) 0x7e23e8,
-                           *(unsigned char *) 0x7e23e9,
-                           (char *) 0x7e23ea, (char *) 0x7e240a);
-    while (session == -1) {
-        main_PumpWindowMessages();
-        cm_StepCommandQueue();
-        session = cm_SendAllocClientSpieler(0xffff, 0xffff, *(unsigned char *) 0x7e23e2,
-                               *(unsigned char *) 0x7e23e3,
-                               *(int *) 0x7e23e4 + 0x59a,
-                               *(unsigned char *) 0x7e23e8,
-                               *(unsigned char *) 0x7e23e9,
-                               (char *) 0x7e23ea, (char *) 0x7e240a);
-    }
-    while (cm_GetCommandStatus(session) == 0) {
-        main_PumpWindowMessages();
-        cm_StepCommandQueue();
-    }
-    handle = cm_GetCommandResult(session);
-    if (*&nt_NetSyncFlags & 1) {
-        *(unsigned char *) &gm_SelectedMissionIndex = 0xff;
-        msg[0] = -1;
-        stamp = timeGetTime();
-        *(int *) 0x7e1f60 = stamp;
-        msg[1] = stamp;
-        cm_RequestSysMessage(9, (char *) msg);
-    }
-    while (*(unsigned char *) &gm_SelectedMissionIndex == 0xfe) {
-        main_PumpWindowMessages();
-        cm_StepCommandQueue();
-    }
-    if (*(unsigned char *) &gm_SelectedMissionIndex != 0xff) {
-        if (*(unsigned char *) &gm_SelectedMissionIndex != 5)
-            *(int *) 0x7e1f60 = timeGetTime();
-        gm_AllocRandomMissionJob(*(int *) (handle + 4), *&gm_SelectedMissionIndex, 1);
-    }
-    result = gm_ConvertUnitsToAmount(*(int *) 0x7747fc == 0 ? 2000 : 500000,
-                          *&gm_ActiveTownIndex);
-    cm_RequestMoveCredits(*(int *) (handle + 4), -1, *&gm_ActiveTownIndex,
-                 result);
-    while ((*&nt_NetSyncFlags & 4) == 0) {
-        main_PumpWindowMessages();
-        cm_StepCommandQueue();
-    }
-    if (flag != 0) {
-        d2_ShowNetworkLoadStatus(*(unsigned int *) 0x14ac5f8);
-        gm_InitCityAndTradeState(*&gm_ActiveTownIndex);
-    }
-    sv_WaitForNetworkSync(0x24087);
-    d2_ShowNetworkLoadStatus(*(unsigned int *) 0x14ac5fc);
-    init_LocalData();
-    sv_WaitForNetworkSync(0x24087);
-    if (flag != 0) {
-        gm_RestockTownMarket(*&gm_ActiveTownIndex);
-        i = 0;
-        p = (char *) &gm_TownTable;
-        do {
-            if (*p == 0)
-                break;
-            gm_UpdateMarketStockSlots(i);
-            cm_SendRandomMarktSlotDelta(i);
-            p += 0x2f4;
-            i++;
-        } while ((int) p < 0x868c30);
-        cm_SetGameSpeedSetting(2);
-    }
-    d2_SuppressOverlay = 0;
-    if (*&gm_SelectedMissionIndex > -1 && *&gm_SelectedMissionIndex < 6) {
-        engine = d3_CurrentContextIndex;
-        d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);
-        d3_LoadScene("scenes/*network.ed3", 0, 0);
-        d2_ShowMissionForEntity(*(int *) (handle + 4));
-        d3_ClearSceneState();
-        d3_SelectSceneContext(engine, 0);
-    }
-    return 0;
+	sprintf(text, *(char**) 0x14ac600, *&gm_PlayerCount);
+	d2_ShowNetworkLoadStatus((unsigned int) text);
+	*&nt_NetSyncFlags = 0;
+	do {
+		main_PumpWindowMessages();
+		cm_StepCommandQueue();
+	} while (*&nt_NetSyncFlags == 0);
+	flag = *&nt_NetSyncFlags & 1;
+	if (flag) {
+		if (*path == 0) {
+			sprintf(path, "%s/AUGSBURG.NET", "gamedata/cities");
+		}
+		d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f0);
+		if (ls_SendGame(path) == 0) {
+			return 1;
+		}
+	}
+	d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f4);
+	if (ls_WaitAndLoadNetSave() == 0) {
+		return 2;
+	}
+	GetModuleFileNameA(*(void**) 0x7e1f80, file, 0x104);
+	p = strrchr(file, '\\');
+	strcpy(p, "\\game.INI");
+	engine = d3_CurrentContextIndex;
+	d2_SuppressOverlay = 0;
+	d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);
+	d3_LoadScene("scenes/*network.ed3", 0, 0);
+	d2_SetFormVisibility(*(int*) 0x7e1d40, 0);
+	d2_SuppressOverlay = 1;
+	d3_ClearSceneState();
+	d3_SelectSceneContext(engine, 0);
+	d2_SetFormVisibility(*(int*) 0x7e1d40, 1);
+	WritePrivateProfileStringA("Network", "Name", (char*) 0x7e23ea, file);
+	WritePrivateProfileStringA("Network", "Familienname", (char*) 0x7e240a, file);
+	d2_ClearSurface(*&d2_ScreenSurface);
+	d2_SetBackdropResource(((unsigned short) gm_RandomMod(2) != 1) ? 0x791 : 0x78e);
+	d2_RenderAndPresentFrame();
+	if (*&nt_NetSyncFlags & 1) {
+		msg[0] = *&gm_PlayerCount;
+		cm_RequestSysMessage(6, (char*) msg);
+	}
+	session = cm_SendAllocClientSpieler(
+		0xffff,
+		0xffff,
+		*(unsigned char*) 0x7e23e2,
+		*(unsigned char*) 0x7e23e3,
+		*(int*) 0x7e23e4 + 0x59a,
+		*(unsigned char*) 0x7e23e8,
+		*(unsigned char*) 0x7e23e9,
+		(char*) 0x7e23ea,
+		(char*) 0x7e240a
+	);
+	while (session == -1) {
+		main_PumpWindowMessages();
+		cm_StepCommandQueue();
+		session = cm_SendAllocClientSpieler(
+			0xffff,
+			0xffff,
+			*(unsigned char*) 0x7e23e2,
+			*(unsigned char*) 0x7e23e3,
+			*(int*) 0x7e23e4 + 0x59a,
+			*(unsigned char*) 0x7e23e8,
+			*(unsigned char*) 0x7e23e9,
+			(char*) 0x7e23ea,
+			(char*) 0x7e240a
+		);
+	}
+	while (cm_GetCommandStatus(session) == 0) {
+		main_PumpWindowMessages();
+		cm_StepCommandQueue();
+	}
+	handle = cm_GetCommandResult(session);
+	if (*&nt_NetSyncFlags & 1) {
+		*(unsigned char*) &gm_SelectedMissionIndex = 0xff;
+		msg[0] = -1;
+		stamp = timeGetTime();
+		*(int*) 0x7e1f60 = stamp;
+		msg[1] = stamp;
+		cm_RequestSysMessage(9, (char*) msg);
+	}
+	while (*(unsigned char*) &gm_SelectedMissionIndex == 0xfe) {
+		main_PumpWindowMessages();
+		cm_StepCommandQueue();
+	}
+	if (*(unsigned char*) &gm_SelectedMissionIndex != 0xff) {
+		if (*(unsigned char*) &gm_SelectedMissionIndex != 5) {
+			*(int*) 0x7e1f60 = timeGetTime();
+		}
+		gm_AllocRandomMissionJob(*(int*) (handle + 4), *&gm_SelectedMissionIndex, 1);
+	}
+	result = gm_ConvertUnitsToAmount(*(int*) 0x7747fc == 0 ? 2000 : 500000, *&gm_ActiveTownIndex);
+	cm_RequestMoveCredits(*(int*) (handle + 4), -1, *&gm_ActiveTownIndex, result);
+	while ((*&nt_NetSyncFlags & 4) == 0) {
+		main_PumpWindowMessages();
+		cm_StepCommandQueue();
+	}
+	if (flag != 0) {
+		d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f8);
+		gm_InitCityAndTradeState(*&gm_ActiveTownIndex);
+	}
+	sv_WaitForNetworkSync(0x24087);
+	d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5fc);
+	init_LocalData();
+	sv_WaitForNetworkSync(0x24087);
+	if (flag != 0) {
+		gm_RestockTownMarket(*&gm_ActiveTownIndex);
+		i = 0;
+		p = (char*) &gm_TownTable;
+		do {
+			if (*p == 0) {
+				break;
+			}
+			gm_UpdateMarketStockSlots(i);
+			cm_SendRandomMarktSlotDelta(i);
+			p += 0x2f4;
+			i++;
+		} while ((int) p < 0x868c30);
+		cm_SetGameSpeedSetting(2);
+	}
+	d2_SuppressOverlay = 0;
+	if (*&gm_SelectedMissionIndex > -1 && *&gm_SelectedMissionIndex < 6) {
+		engine = d3_CurrentContextIndex;
+		d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);
+		d3_LoadScene("scenes/*network.ed3", 0, 0);
+		d2_ShowMissionForEntity(*(int*) (handle + 4));
+		d3_ClearSceneState();
+		d3_SelectSceneContext(engine, 0);
+	}
+	return 0;
 }

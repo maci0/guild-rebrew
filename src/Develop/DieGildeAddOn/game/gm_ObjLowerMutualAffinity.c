@@ -20,7 +20,9 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 	unsigned short* firstTarget;
 	unsigned short* secondTarget;
 	int effectDelta;
-
+	int firstId;
+	int secondId;
+	char kind;
 
 	if (*(char*) (actorRec + 2) == 6) {
 		memset(q, 0, 0x50);
@@ -41,7 +43,8 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 			}
 		}
 		return 0;
-	} else {
+	}
+	else {
 		firstTarget = (unsigned short*) gm_LookupEntityRecordById(*(int*) (eventArgs + 4));
 		secondTarget = (unsigned short*) gm_LookupEntityRecordById(*(int*) (eventArgs + 8));
 		if (firstTarget == 0 || secondTarget == 0) {
@@ -50,13 +53,17 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 	}
 do_apply:
 	effectDelta = ((gm_HasActiveSpecialObject(actorRec, 0x2c5) != 0) + 1) * -0x28;
-	cm_RequestCopyEntityData(((ENTITY_SLOT*) firstTarget)->entity_id.u32, ((ENTITY_SLOT*) secondTarget)->entity_id.u32, effectDelta, 1);
-	cm_RequestCopyEntityData(((ENTITY_SLOT*) secondTarget)->entity_id.u32, ((ENTITY_SLOT*) firstTarget)->entity_id.u32, effectDelta, 1);
-	if (*((char*) firstTarget + 2) == 6 || *((char*) firstTarget + 2) == 7) {
+	firstId = ((ENTITY_SLOT*) firstTarget)->entity_id.u32;
+	secondId = ((ENTITY_SLOT*) secondTarget)->entity_id.u32;
+	cm_RequestCopyEntityData(firstId, secondId, effectDelta, 1);
+	cm_RequestCopyEntityData(secondId, firstId, effectDelta, 1);
+	kind = *((char*) firstTarget + 2);
+	if (kind == 6 || kind == 7) {
 		io_FormatTextBuffer(name, 0xfea, *secondTarget);
 		he_PostEntityMessage(((ENTITY_SLOT*) firstTarget)->entity_id.u32, -1, name, 1, 0x5fb, 0);
 	}
-	if (*((char*) secondTarget + 2) == 6 || *((char*) secondTarget + 2) == 7) {
+	kind = *((char*) secondTarget + 2);
+	if (kind == 6 || kind == 7) {
 		io_FormatTextBuffer(name, 0xfeb, *firstTarget, *firstTarget);
 		he_PostEntityMessage(((ENTITY_SLOT*) secondTarget)->entity_id.u32, -1, name, 1, 0x5fb, 0);
 	}

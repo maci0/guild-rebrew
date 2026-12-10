@@ -11,13 +11,19 @@ int d3snd_PlaySource(int, int, int, int);
 void d3snd_PlayNamedSceneSound(char* p)
 {
 	char buf[0x100];
-	int bn, br, si, v, r;
 	char* s;
 	char* d;
+	char* l;
+	char* r;
+	int bn;
+	int br;
+	int v;
+	int si;
+	int h;
 
-	r = strncmp(p, str_sfx, 4);
-	if (r != 0)
+	if (strncmp(p, str_sfx, 4) != 0) {
 		return;
+	}
 
 	s = p + 4;
 	d = buf;
@@ -26,26 +32,28 @@ void d3snd_PlayNamedSceneSound(char* p)
 		d++;
 	} while (*s++ != 0);
 
-
-	bn = (strstr(buf, str_l) == 0);
-	br = (int) strstr(buf, str_r);
+	l = strstr(buf, str_l);
+	r = strstr(buf, str_r);
+	bn = (l == 0);
+	br = (int) r;
 	if (br != 0) {
 		br = 0x7d0;
 		bn = 0;
-	} else {
+	}
+	else {
 		br = 0;
 	}
 
 	if (d3snd_SoundEnabled != 0) {
 		si = (int) sb_PrepareVoice(0, buf);
 		if (si != 0) {
-			v = (int)(*(float*)(p + 0x68)) + 0x32;
-			r = d3snd_AttachSoundSource((void*) si, p, 0x7f, v);
-			if (r != 0)
-				d3snd_PlaySource(r, 0, bn, br);
+			v = (int) (*(float*) (p + 0x68)) + 0x32;
+			h = d3snd_AttachSoundSource((void*) si, p, 0x7f, v);
+			if (h != 0) {
+				d3snd_PlaySource(h, 0, bn, br);
+			}
 		}
 	}
 
-	*(int*)(p + 0x224) = 0;
-	return;
+	*(int*) (p + 0x224) = 0;
 }

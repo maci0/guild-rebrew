@@ -7,17 +7,19 @@ int* gm_FindNextMissionSpec(int key, int* previous)
 	int i;
 	int* p;
 	char* end;
-	char* q;
 
 	if (previous == 0) {
 		i = 0;
-		p = &gm_MissionSpecs[0].key;
-		while ((int) p < ((int) &gm_MissionSpecs[0].key + 0x540)) {
+		p = (int*) ((char*) &gm_MissionSpecs[0].key + 4);
+		while (1) {
 			if (*p == key) {
-				return (int*) &gm_MissionSpecs[i];
+				return (int*) &gm_MissionSpecs[i * 7];
 			}
 			p = (int*) ((char*) p + 0x1c);
 			i++;
+			if ((int) p >= 0x681114) {
+				break;
+			}
 		}
 		return 0;
 	}

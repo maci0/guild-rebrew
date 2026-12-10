@@ -32,6 +32,10 @@ int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 	int index;
 	int block;
 	int loaded;
+	int total;
+	int limit;
+	int* sh;
+	int* st;
 
 	*out = 0;
 	if (msx_Initialized == 0) {
@@ -48,23 +52,27 @@ int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 	*(int*) ((char*) msx_WaveDrivers[index] + 8) = rate;
 	block = (unsigned int) bits >> 3;
 	loaded = block * channels;
-	*(int*) ((char*) msx_WaveDrivers[index] + 0xc) = block * channels * rate;
+	total = block * channels * rate;
+	*(int*) ((char*) msx_WaveDrivers[index] + 0xc) = total;
 	*(short*) ((char*) msx_WaveDrivers[index] + 0x10) = loaded;
 	*(short*) ((char*) msx_WaveDrivers[index] + 0x12) = bits;
 	if (AIL_waveOutOpen(msx_WaveDrivers[index], 0, 0, (char*) msx_WaveDrivers[index] + 4) != 0) {
 		m_FreeTracked(msx_WaveDrivers[index]);
 		msx_WaveDrivers[index] = 0;
-fail:
+	fail:
 		return -1;
 	}
 	if (msx_CountActiveWaveDrivers() == 1 && msx_SampleHandleLimit == 0) {
 		msx_SetSampleHandleLimit(AIL_get_preference(1));
 	}
-	msx_SampleHandles[index] = m_alloc(msx_SampleHandleLimit * 4, (char*) ADDR_679874);
-	msx_StreamHandles[index] = m_alloc(msx_SampleHandleLimit * 4, (char*) ADDR_679874);
-	memset(msx_SampleHandles[index], 0, msx_SampleHandleLimit * 4);
-	memset(msx_StreamHandles[index], 0, msx_SampleHandleLimit * 4);
-	*(int*) ((char*) msx_WaveDrivers[index] + 0x18) = msx_SampleHandleLimit;
+	limit = msx_SampleHandleLimit;
+	sh = m_alloc(limit * 4, (char*) ADDR_679874);
+	msx_SampleHandles[index] = sh;
+	st = m_alloc(limit * 4, (char*) ADDR_679874);
+	msx_StreamHandles[index] = st;
+	memset(sh, 0, limit * 4);
+	memset(st, 0, limit * 4);
+	*(int*) ((char*) msx_WaveDrivers[index] + 0x18) = limit;
 	*(int*) ((char*) msx_WaveDrivers[index] + 0x14) = 0;
 	*out = (int) msx_WaveDrivers[index];
 	return 0;

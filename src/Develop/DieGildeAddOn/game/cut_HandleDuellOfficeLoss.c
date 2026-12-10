@@ -19,6 +19,12 @@ void cut_HandleDuellOfficeLoss(char* duel)
 	int slot[6];
 	int role[6];
 	char buf[0x400];
+	int* base;
+	int* rec;
+	int id;
+	unsigned char flag;
+	unsigned short wid;
+	int val;
 
 	first = gm_LookupEntityRecordById(*(int*) (duel + 0x34));
 	second = gm_LookupEntityRecordById(*(int*) (duel + 0x38));
@@ -26,14 +32,19 @@ void cut_HandleDuellOfficeLoss(char* duel)
 		w = gm_GetEntitySkill(first, 3) > gm_GetEntitySkill(second, 3) ? second : first;
 		if (*(unsigned char*) (w + 0x166) != 0) {
 			if (srv_GetEntityOfficeSlot((unsigned char*) w, role, slot) != 0) {
-				if (*(int*) (duel + 0xc) == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
+				base = (int*) g_7f4ca2;
+				id = *(int*) (duel + 0xc);
+				if (id == *(int*) (base + 1)) {
 					amt_SendOfficeCommand(*(unsigned char*) slot, 0, 0, 4, 0xff);
 					p = g_7f4ca2;
 					do {
-						if (*p == 6 || *p == 7) {
-							io_FormatTextBuffer(buf, 0x10c7, *(unsigned short*) w,
-							    (*(unsigned char*) (w + 9) != 0) + 0x10c8);
-							he_PostEntityMessage(*(int*) (p + 2), -1, buf, 0, 0x5fe, str_empty);
+						flag = *p;
+						if (flag == 6 || flag == 7) {
+							rec = (int*) (p + 2);
+							wid = *(unsigned short*) w;
+							val = (*(unsigned char*) (w + 9) != 0) + 0x10c8;
+							io_FormatTextBuffer(buf, 0x10c7, wid, val);
+							he_PostEntityMessage(*(int*) rec, -1, buf, 0, 0x5fe, str_empty);
 						}
 						p += 0x21c;
 					} while ((int) p < (int) (g_7f4ca2 + 0x65400));

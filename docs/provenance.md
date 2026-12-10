@@ -39554,3 +39554,23 @@ for stale generated skill files that main already had. The metadata
 checkpoint against `9c8c7b7fd` had zero unexcepted findings (main had 80).
 253 of 255 tests passed; the two failures need the `pre-commit` binary, which
 is not installed on this host. Decision: user.
+
+## 2026-12-10 Rewrite loop pass 1
+
+An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 64, seed 1234) rewrote 13 unmatched client function bodies in 13 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.
+
+## 2026-12-10 Rewrite loop pass 2
+
+An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 128, seed 1235) rewrote 26 unmatched client function bodies in 25 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The gate ran by hand after the loop crashed copying the read-only metadata store. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.
+
+## 2026-12-10 Rewrite loop pass 3
+
+An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 256, seed 1236) rewrote 13 unmatched client function bodies in 13 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.
+
+## 2026-12-10 Rewrite loop pass 4
+
+An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 64, seed 1237) rewrote 5 unmatched client function bodies in 5 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.
+
+## 2026-12-10 Rewrite loop pass 5
+
+An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 128, seed 1238) rewrote 2 unmatched client function bodies in 2 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.
