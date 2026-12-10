@@ -6,6 +6,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern int d2_WindowMetricsView[1];
 extern char str_KOMMENTARE[11];
 #ifdef REBREW_GOLD
@@ -91,7 +92,7 @@ void d2_RunSpyCabinetDialog(int a0)
 	q[0] = 1;
 	q[1] = 0x400;
 	q[4] = 6;
-	targetEntity = d2_OpenTargetPicker(q, (char*) *(int*) 0x14b5310, 0, 0);
+	targetEntity = d2_OpenTargetPicker(q, txt_TextEntries[0x3ffc], 0, 0);
 	if (targetEntity == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -106,13 +107,13 @@ void d2_RunSpyCabinetDialog(int a0)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	elem = d2_ShowTxt(0, 3, (char*) *(int*) 0x14b531c, d2_CurrentWindowId);
+	elem = d2_ShowTxt(0, 3, txt_TextEntries[0x3fff], d2_CurrentWindowId);
 	*(int*) (elem * 0x2f4 + (int) d2_Controls + 0x6c) = 1;
 	*(int*) (elem * 0x2f4 + (int) d2_Controls + 0x18) = *(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView);
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(elem, 0, 2, 0, 1);
-	d2_SetValueGaugeStepLabels(elem, 3, *(int*) 0x14b5320, *(int*) 0x14b5324, *(int*) 0x14b5328);
+	d2_SetValueGaugeStepLabels(elem, 3, txt_TextEntries[0x4000], txt_TextEntries[0x4001], txt_TextEntries[0x4002]);
 	d2_SetForm(dlg, 3);
 	v16 = io_AppendText((char*) (0x4003));
 	confirmButton = d2_GetWindowListItem(dlg, 3, v16);
@@ -137,8 +138,8 @@ void d2_RunSpyCabinetDialog(int a0)
 					req.f64 = -1;
 					req.f68 = 1;
 					req.owner = *(int*) (*(unsigned short*) (a0 + 0x27) * 0x21c + (int) gm_EntityIdField);
-					req.when = gm_GameTime;
 					req.target = *(int*) (a0 + 1);
+					req.when = gm_GameTime;
 					req.f5c = *(int*) (a0 + 1);
 					linkedObject = ((ENTITY_SLOT*) targetEntity)->current_building.p;
 					req.f60 = ((ENTITY_SLOT*) targetEntity)->entity_id.s32;

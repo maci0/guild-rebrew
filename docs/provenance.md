@@ -39554,3 +39554,23 @@ for stale generated skill files that main already had. The metadata
 checkpoint against `9c8c7b7fd` had zero unexcepted findings (main had 80).
 253 of 255 tests passed; the two failures need the `pre-commit` binary, which
 is not installed on this host. Decision: user.
+
+## 2026-12-10: client fixes from the second r12 Copilot round
+
+Ported from `copilot/r12b` (Copilot CLI, Opus 5.5, 3,802 AI credits; reviewed by Claude): source changes in 11 files.
+- Raw-address macros replaced by named data:
+  - `he_StartHandelsrouteTrade`: `TRADE_OWNER_TABLE` became `gm_EntityIdField`.
+  - `d2_RunSpyCabinetDialog`: `txt_TextEntries` reads.
+- Corrected German address: `ADDR_6B8054` in `d3_RenderRootSceneObjects` was GOLDDE `d3_RenderedVertexCount` (0xff7aac). The root-object counter is 0x661374 per the data rows.
+- German-only branch: `d2_EnterBuildingObjekt`, where the German 0x0050fbe0 has no `main_LoopFlags` test.
+- Store and branch order: `d3_CreateSmokeEmitter`, `d3_StartCameraFlight`, `gm_DamageRandomBuilding`, `cm_RequestAssignWorker`, `he_RunAction0x2c`, `hst_ReadDueText`, `d3_UpdateAnimatedFloorMaterials`.
+- New GOLD anchors where the shared body matches: `he_StartHandelsrouteTrade`, `hst_ReadDueText`, `d3_CreateSmokeEmitter`.
+
+Measured all 26 anchors in the touched files with no-promote: 19 rose and none fell. Recorded them with `rebrew test`:
+- 5 -> RELOC: `he_StartHandelsrouteTrade` on GOLD/GOLDTL/GOLDDE, `d3_UpdateAnimatedFloorMaterials` on GOLDTL/GOLDDE.
+- 14 SIZE_MISMATCH -> NEAR.
+
+Decision owner: user ("You can spend another 7k Copilot Credits").
+- `d2_RunSpyCabinetDialog` now includes `txt_text_entries.h`. Gold's `game_data.h` path does not declare `txt_TextEntries`, so the named reads did not compile for GOLD 0x00581c10, a row bound without an anchor in the file.
+  - With the include, GOLD stays SIZE_MISMATCH with more matched bytes (318 -> 373, 273 -> 281 aligned instructions).
+  - GOLDTL and GOLDDE stay NEAR 1040/1110.

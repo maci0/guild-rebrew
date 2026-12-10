@@ -36,7 +36,7 @@ void d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int count, char
 	int elapsed;
 	int i;
 	unsigned int c;
-	double di;
+	float di;
 	float* o;
 	if (count <= 0) {
 		return;
@@ -67,8 +67,8 @@ void d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int count, char
 				t[2] = sin(di - cos(dbl_2_5 * di) * 6.2831854820251465 + *(float*) (matList + 0x140) + 2.2);
 				t[3] = cos(di - sin(dbl_2_6 * di + 3.1415927410125732) * 6.2831854820251465 + *(float*) (matList + 0x144) + 4.0);
 				o[0] = t[0] * *(float*) (matList + 0x28);
-				o[2] = t[2] * *(float*) (matList + 0x30);
 				o[1] = t[1] * *(float*) (matList + 0x2c);
+				o[2] = t[2] * *(float*) (matList + 0x30);
 				o[3] = t[3] * *(float*) (matList + 0x34);
 			}
 			*(int*) (matList + 0x150) = time;

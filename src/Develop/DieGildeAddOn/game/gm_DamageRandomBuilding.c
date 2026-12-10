@@ -28,10 +28,9 @@ int gm_DamageRandomBuilding(int* noticeRequest)
 	int i;
 	int end;
 	int step;
-	int stride;
 	int cat;
 
-	n = 0; found = 0; k = 0;
+	n = 0; found = 0;
 	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(noticeRequest[0]);
 	if (entity == 0)
 		return 1;
@@ -46,11 +45,12 @@ int gm_DamageRandomBuilding(int* noticeRequest)
 	}
 	if (n != 0) {
 		chosen = ents[gm_RandomMod(n)];
-		step = 1;
 		if (gm_RandomMod(2) != 0) {
+			step = 1;
 			i = 0;
 			end = 0x180;
 		} else {
+			step = 1;
 			i = 0x180;
 			end = 0x300;
 		}
@@ -60,9 +60,8 @@ int gm_DamageRandomBuilding(int* noticeRequest)
 			step = -1;
 		}
 
-		stride = step * (int)sizeof(ENTITY_RECORD);
-		for (rp = &((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state; i < end;
-		    i += step, rp += stride) {
+		for (k = 0; i < end; i += step) {
+			rp = &((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state;
 			if (rp[0] == 6 || rp[0] == 7 || rp[0] >= 0xa)
 				continue;
 			if (*(unsigned short*) (rp - 2) == 0xffff)

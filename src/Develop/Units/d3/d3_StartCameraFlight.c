@@ -146,13 +146,12 @@ int d3_StartCameraFlight(int duration, int count, ...)
 
 		ents = (Ent4cf450*) rec;
 		ents[0].type = quot;
-		ents[0].pos[0] = 0.0f;
-		ents[0].pos[1] = 0.0f;
-		ents[0].pos[2] = 0.0f;
-		ents[0].f10 = 0.0f;
 		ents[0].rot[0] = 0.0f;
 		ents[0].rot[1] = 0.0f;
 		ents[0].rot[2] = 0.0f;
+		ents[0].pos[0] = 0.0f;
+		ents[0].pos[1] = 0.0f;
+		ents[0].pos[2] = 0.0f;
 		m = 1;
 		for (k = 0; k < n; k++) {
 			e = h[k];

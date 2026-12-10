@@ -25,6 +25,7 @@ extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDTL 0x00418000 */
 /* ADDRESS: GOLDDE 0x00415e00 */
+/* ADDRESS: GOLD 0x00416340 */
 int* d3_CreateSmokeEmitter(int a1, float* pos, int n, int a4, int a5, int v0, float f6,
     int v2, float f8, float* p, int v3, int timeStep, Bytes4 color)
 {
@@ -72,10 +73,8 @@ int* d3_CreateSmokeEmitter(int a1, float* pos, int n, int a4, int a5, int v0, fl
             *(float*) (rec + 0x10) += v[0];
             *(float*) (rec + 0x14) += v[1];
             *(float*) (rec + 0x18) += v[2];
-            v[3] = (*(float*) (rec + 0x14) - *(float*) (s + 1)) / *(float*) (rec + 0x14);
+            *(float*) rec = 1.0f / (*(float*) (rec + 0x1c) = (*(float*) (rec + 0x14) - *(float*) (s + 1)) / *(float*) (rec + 0x14));
             rec[0x4f] = 0;
-            *(float*) (rec + 0x1c) = v[3];
-            *(float*) rec = 1.0f / v[3];
             *(float*) (rec + 4) = 1.0f / (1.0f - *(float*) (rec + 0x1c));
             rec[0x4e] = ((rand() & mask) + color.c);
             rec[0x4d] = ((rand() & mask) + color.b);

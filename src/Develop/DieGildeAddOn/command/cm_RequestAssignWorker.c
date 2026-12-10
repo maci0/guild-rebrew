@@ -18,12 +18,13 @@ int cm_RequestAssignWorker(int a0, char a1, int a2, int a3)
 	worker = gm_FindAndReserveEntity(a0, a2, a3);
 	*(int*) (buf + 0x10) = *(int*) (a0 + 1);
 	if (worker != 0) {
-		if (*(int*) (worker + 0x170) != 0) {
+		if (*(int*) (worker + 0x170) == 0) {
+			*(int*) (buf + 0x19) = *(int*) (worker + 4);
+			residence = gm_FindAvailableResidence(*(unsigned short*) worker, a0);
+		} else {
 			*(int*) (buf + 0x19) = *(int*) (worker + 4);
 			goto skip;
 		}
-		*(int*) (buf + 0x19) = *(int*) (worker + 4);
-		residence = gm_FindAvailableResidence(*(unsigned short*) worker, a0);
 	} else {
 		*(int*) (buf + 0x19) = -1;
 		residence = gm_FindAvailableResidence(0xffff, a0);

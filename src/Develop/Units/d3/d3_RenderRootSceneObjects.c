@@ -47,7 +47,7 @@ void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
 #define ADDR_1043028 0xfe7f28
 #define D3_DEVICE8_VA 0x65f100
-#define ADDR_6B8054 0xff7aac
+#define ADDR_6B8054 0x661374
 #else
 #define ADDR_1043028 0x1043028
 #define D3_DEVICE8_VA 0x6b5de0
@@ -96,8 +96,8 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 			p->f08 = v16;
 			p->f04 = *(int*) (a0 + 0x1ec) + 0x48;
 			p->f0c = (int) rec;
-			p->f10 = v14;
 			p->f14 = v15;
+			p->f10 = v14;
 			p->f18 = slotIndex;
 			p->f1c = (*(unsigned char*) (a0 + 0x215) & 0x20)
 			    ? v1->f49c

@@ -9,6 +9,7 @@ void hst_ParseText_Real(int out, int src);
 #define gm_GameTime gm_CurrentYear
 #endif
 
+/* ADDRESS: GOLD 0x004b3280 */
 /* ADDRESS: GOLDTL 0x004b33c0 */
 /* ADDRESS: GOLDDE 0x004a16e0 */
 int hst_ReadDueText(int a0, char* textOut)
@@ -31,7 +32,7 @@ int hst_ReadDueText(int a0, char* textOut)
 		} else {
 			if (diff <= 1) {
 				v5 = 2;
-				return v5;
+				continue;
 			}
 			v5 = 0;
 		}
