@@ -39461,3 +39461,14 @@ GoldDE rows whose GoldTL twins were promoted on main, with the same shared sourc
 - `he_SpawnSensenmann` 0x0053e6d0 (was SIZE_MISMATCH)
 
 The others were NEAR. No source change. Decision owner: user ("what the next thing we should work on is").
+
+## 2026-12-10: restore client configure and link on main
+
+- `ai_StartAnschwaerzen`, which `b02720e52` merged into `ai_SelectBestMethod.c`, still carried a per-function `/O2 /Gd /G6` override on GOLDTL and GOLDDE. `rebrew build cmake-flags` refuses a TU whose functions resolve to different flags, so GoldTL failed to configure.
+  - With `/G6` the function compiles to 23/388 bytes; with the TU's `/O2 /Gd` it is RELOC 388/388 on GOLDTL 0x0049cd00, GOLDDE 0x0048b740 and GOLD 0x0049d2c0.
+  - Cleared with `rebrew source clear-cflags` and recorded with `rebrew test` (GOLDTL/GOLDDE were NEAR; GOLD had no verdict).
+- The client links then failed on providers that changed with the latest reconstructions: GoldTL lacked `txt_SellBuildingConfirmMsg`; Gold had 5 unresolved names plus duplicate `d3_SetAnimFrame` and `gm_GetStraftatEvidenceOffer` placeholders.
+  - Regenerated `stubs/goldtl` and `stubs/gold` (`unresolved.txt`, `symbol_stubs.c`) with the recipe in `stubs/README.md`.
+  - Both clients now link with zero LNK2001/LNK2019/LNK2005.
+
+Decision owner: user ("Can you fix the configure error?").

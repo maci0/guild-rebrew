@@ -659823,34 +659823,32 @@ file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 symbol = "_ai_StartAnschwaerzen"
 name = "ai_StartAnschwaerzen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-09T11:38:04+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-cflags = "/O2 /Gd /G6"
-similarity = 91.735537
+updated_by = "test"
+updated_at = "2026-12-10T11:47:07+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x0049cd00".verification]
-source_hash = "54d8cf97d8e2c2735dbb8591d63af011b066ecc1d8018471cbf1622218f31358"
+source_hash = "0c03e4a03f209da28e3e9445a001d393ae3fe1dc505f7efa9debd12cc784bc95"
 reference_hash = "496e031d91102488db4cf35fe06c54962d8e3c7e7a77f9d41df63d022b1af340"
 reference_size = "388"
-headers_hash = "4499b0e27169e395950f3e06f8fe675be81aac81c0ccb74233496ced74c5a461"
-compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
+headers_hash = "831658792c510490a661455b7819c389bbaa821a65f44d32cffcbb7dc0a9f0ec"
+compiler_hash = "9d837246f72da26366015354e962c0dfa285a824a49b1e14e5697d85a45849f5"
 toolchain = "(default)"
-cflags = "/O2 /Gd /G6"
+cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x49cd00"
 context_hash = ""
 defines = "(none)"
-input_hash = "b483135dd1085e96336838f9813cb0a1ca05fa6b8f9f184991a03a8005c90447"
-aligned_pairs = 111
+input_hash = "6a21b1613726f6b5594fb7b2cd2f4cfc6357b9c189d507b79fab665740ced81a"
+aligned_pairs = 121
 target_instructions = 121
 candidate_instructions = 121
-hunks = 16
-similarity = 91.735537
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-08T20:51:39+00:00"
+measured_at = "2026-12-10T11:47:07+00:00"
 
 [["GOLDTL.0x0049cd00".status_history]]
 old_status = "STUB"
@@ -659862,6 +659860,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-11-16T16:35:54.690798+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0049cd00".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-10T11:47:07.947506+00:00"
 updated_by = "test"
 ["GOLDTL.0x005b39c0"]
 size = 404
@@ -779796,29 +779800,36 @@ symbol = "_fcn_00420140"
 kind = "FUNCTION"
 ["GOLD.0x0049d2c0"]
 size = 388
-updated_by = "rehome"
-updated_at = "2026-12-09T11:38:03+00:00"
+updated_by = "test"
+updated_at = "2026-12-10T11:47:37+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 name = "ai_StartAnschwaerzen"
 symbol = "_ai_StartAnschwaerzen"
 kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x0049d2c0".verification]
-source_hash = "4fd2fc2e0fa53e5625fa0e1563c26e9650fa7f211148c8c35f16788c1314d043"
-reference_hash = "e581ae679a66c8bfebf704dbd889db51d2899a510c6cdfe6a7be671adb514be2"
-reference_size = "400"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "0c03e4a03f209da28e3e9445a001d393ae3fe1dc505f7efa9debd12cc784bc95"
+reference_hash = "9b21f2dc7caa15b4376f374151fe85fba6cedf447a02562245d208a7bc5669e6"
+reference_size = "388"
+headers_hash = "831658792c510490a661455b7819c389bbaa821a65f44d32cffcbb7dc0a9f0ec"
+compiler_hash = "d5e481d69b42b86c27acd3e73ab69675cad91583456080ff4b3252ee7249154e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x49d2c0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "717c357b4b8165c33941e9931bd897c02799089ebc12f2642d57ef9ca25eefbc"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:54+00:00"
+defines = "REBREW_GOLD"
+input_hash = "72035981590f4a97c8f934a571dac8d372d02491e1dfc2316f2128014a2a2186"
+aligned_pairs = 121
+target_instructions = 121
+candidate_instructions = 121
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-10T11:47:37+00:00"
 
 [["GOLD.0x0049d2c0".binding_history]]
 action = "retire"
@@ -962774,33 +962785,39 @@ name = "ai_StartAnschwaerzen"
 kind = "FUNCTION"
 symbol = "_ai_StartAnschwaerzen"
 size = 388
-cflags = "/O2 /Gd /G6"
-status = "NEAR_MATCHING"
-similarity = 91.73553719008265
-updated_by = "rehome"
-updated_at = "2026-12-09T11:38:03+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-10T11:47:22+00:00"
 
 ["GOLDDE.0x0048b740".verification]
-source_hash = "3b08607515f50d20a7d8872b6e8b5787b17dc53dd04c0b86dce98ea6373f93c6"
+source_hash = "0c03e4a03f209da28e3e9445a001d393ae3fe1dc505f7efa9debd12cc784bc95"
 reference_hash = "c60651d95ccdf90f672356e39c3c3e3eee3a44337a972a9f0d61682d359dcdd7"
 reference_size = "388"
-headers_hash = "873e5bc24ff0c466660618968176ee5a6702686df6c4e860b47e315baebf59f0"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "831658792c510490a661455b7819c389bbaa821a65f44d32cffcbb7dc0a9f0ec"
+compiler_hash = "9d837246f72da26366015354e962c0dfa285a824a49b1e14e5697d85a45849f5"
 toolchain = "(default)"
-cflags = "/O2 /Gd /G6"
+cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x48b740"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "a55efb7de010db5893cae347e9d1855ed504fa77382c98c76ba23275f2b29419"
-aligned_pairs = 111
+input_hash = "f46c5417fae9f5403472b143870b06a1089e7122629f7c07064e513512429a8a"
+aligned_pairs = 121
 target_instructions = 121
 candidate_instructions = 121
-hunks = 16
-similarity = 91.73553719008265
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-08T17:54:38+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-10T11:47:22+00:00"
+
+
+[["GOLDDE.0x0048b740".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-10T11:47:22.635609+00:00"
+updated_by = "test"
 ["GOLDDE.0x00488700"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartApsSparen.c"
 name = "ai_StartApsSparen"
