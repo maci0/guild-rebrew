@@ -69,6 +69,8 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 	return seq;
 }
 
+/* Client-only; the German server compiles the functions above. */
+#if !defined(REBREW_SERVERDE)
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -110,3 +112,4 @@ int cm_SendCutCommand55(void* entity, int kind, void* data)
 	}
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
+#endif

@@ -39472,3 +39472,17 @@ The others were NEAR. No source change. Decision owner: user ("what the next thi
   - Both clients now link with zero LNK2001/LNK2019/LNK2005.
 
 Decision owner: user ("Can you fix the configure error?").
+
+## 2026-12-10: German server builds from scratch again; stale Gold and consolidation verdicts
+
+- The same-TU consolidations `b02720e52` and `74438851e` appended `cm_ExecCommand` to `cm_IsQueuedCommandComplete.c` and `cm_SendCutCommand55` to `cm_EnqueueClientPacket.c`.
+  - The German server's `command.c` includes both files under `REBREW_SERVERDE`: LINK discards their bodies, but their relocations size the German relocation section ([decision](de/decisions.md#german-server-file-identity)).
+  - The appended client functions do not compile there (`cm_RecycleCommandQueueNode` redefinition, undeclared `main_ExitGameLoopFlag` and `cut_ActiveCutscene`), which also made 69 single-function SERVERDE measurements read COMPILE_ERROR.
+  - Incremental builds hid the break: `.c` files included into a TU are not dependency-tracked, so `build-serverde/command.c.obj` stayed at its 2026-12-08 state.
+  - Both appended blocks, with their added includes, are now under `#if !defined(REBREW_SERVERDE)`.
+  - A fresh `build-serverde-fresh` tree links a German `server.dll` identical to `original/de/server.dll`; a fresh English tree is identical to `original/Server/server.dll`.
+- Recorded verdicts that were stale on main:
+  - The consolidated functions: `cm_ExecCommand` GOLDTL 0x004c4b00 and GOLDDE 0x004b2510 SIZE_MISMATCH -> RELOC 551/551; `cm_SendCutCommand55` GOLDTL 0x004c6940 and GOLDDE 0x004b4140 NEAR -> RELOC 186/186.
+  - Gold reconstructions stored as STUB, now RELOC: `d3_AttachAnimationToContext` 0x00435550, `d3_SetFogParameters` 0x0043a6f0, `d3_SpawnModelObject` 0x00446e10, `d2_DestroyElementWindow` 0x00472df0, `d2_UpdateFloatingDamagePopups` 0x004cee20.
+
+Decision owner: user ("Can you just fix the 2 points for maci?").

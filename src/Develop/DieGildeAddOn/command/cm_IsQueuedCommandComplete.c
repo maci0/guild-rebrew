@@ -32,6 +32,8 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 	return 1;
 }
 
+/* Client-only; the German server compiles the functions above. */
+#if !defined(REBREW_SERVERDE)
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -160,3 +162,4 @@ int cm_ExecCommand(void)
 	}
 	return 0;
 }
+#endif
