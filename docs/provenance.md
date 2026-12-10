@@ -39444,3 +39444,7 @@ and the English server matched its reference byte-for-byte. All 255
 tests and five lint targets passed. The metadata checkpoint against
 `78c91c7ce` had zero unexcepted findings and four unmeasured rows.
 Decision: user.
+
+## 2026-12-10 Rewrite loop pass 1
+
+An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 64, seed 1234) rewrote 13 unmatched client function bodies in 13 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.

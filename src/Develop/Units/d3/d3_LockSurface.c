@@ -89,35 +89,40 @@ char dd_LockDrawingBuffer(void)
 /* ADDRESS: GOLD 0x0041df80 */
 char dd_LockDrawingBufferWithWait(void)
 {
-    void* buffer;
+	void* buffer;
+	int value;
 
-    switch (*(unsigned int*)0x14635ac) {
-    case 0:
-        buffer = *(void**)0x14635a0;
-        if (buffer != 0) {
-            *(void**)0x1463590 = buffer;
-            *(int*)0x1463588 = -*(int*)0x1464fac;
-            *(int*)0x14661a0 = -*(int*)0x1463598;
-            return 1;
-        }
-        *(void**)0x1463590 = *(void**)0x1463584;
-        *(int*)0x1463588 = *(int*)0x1464fac;
-        *(int*)0x14661a0 = *(int*)0x1463598;
-        return 1;
-    case 1:
-    case 3:
-        buffer = d3_LockSurface(*(void**)0x631208, 0);
-        *(void**)0x1463590 = buffer;
-        return buffer != 0;
-    case 2:
-    case 4:
-        *(void**)0x1463590 = *(void**)0x1463584;
-        *(int*)0x1463588 = *(int*)0x1464fac;
-        *(int*)0x14661a0 = *(int*)0x1463598;
-        return 1;
-    default:
-        return 0;
-    }
+	switch (g_14635ac) {
+	case 2:
+	case 4:
+		buffer = g_1463584;
+		value = g_1464fac;
+		g_1463590 = buffer;
+		g_1463588 = value;
+		g_14661a0 = g_1463598;
+		return 1;
+	case 0:
+		buffer = g_14635a0;
+		if (buffer != 0) {
+			g_1463590 = buffer;
+			g_1463588 = -g_1464fac;
+			g_14661a0 = -g_1463598;
+			return 1;
+		}
+		buffer = g_1463584;
+		value = g_1464fac;
+		g_1463590 = buffer;
+		g_1463588 = value;
+		g_14661a0 = g_1463598;
+		return 1;
+	case 1:
+	case 3:
+		buffer = d3_LockSurface(g_631208, 0);
+		g_1463590 = buffer;
+		return buffer != 0;
+	default:
+		return 0;
+	}
 }
 
 /* Inferred name: releases the active drawing buffer for valid display modes. */
