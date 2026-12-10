@@ -96,8 +96,6 @@ void cut_ExecuteCutscene(int* event)
 #define CUT_SCENE_VA_10421A0 0xfe74a0
 #define CUT_SCENE_VA_10432A4 0xfe81a4
 #define CUT_SCENE_VA_10529C8 0xff78c8
-#define dbl_6640e8 (*(double*) 0x616fd8)
-#define dbl_6629c8 (*(double*) 0x6158e8)
 #define CUT_SCENE_CONTROL_COUNT 0x300
 #define CUT_SCENE_DISPLAY_FLAGS 0x10080
 #else
@@ -522,8 +520,4 @@ post_cleanup:
 #undef CUT_SCENE_VA_10529C8
 #undef CUT_SCENE_CONTROL_COUNT
 #undef CUT_SCENE_DISPLAY_FLAGS
-#if defined(REBREW_GOLDDE)
-#undef dbl_6640e8
-#undef dbl_6629c8
-#endif
 }

@@ -16,6 +16,8 @@ struct VIDEO_CONTROL {
 
 VIDEO_LIST_NODE* FindVideoByWindow(void* hwnd);
 
+/* ADDRESS: GOLD 0x00422c90 */
+/* ADDRESS: GOLDTL 0x0041e530 */
 /* ADDRESS: GOLDDE 0x0041bf80 */
 long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, long lp)
 {

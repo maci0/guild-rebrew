@@ -39500,3 +39500,21 @@ Bisected the three remaining checkpoint overclaims to `9c8c7b7fd` (rebrew-sr v0.
   - The code is closer to native, so the verdict drop is a grading effect.
 
 Decision owner: user ("Yes", fix the remaining checkpoint findings).
+
+## 2026-12-10: client fixes from the first r12 Copilot round
+
+Ported from `copilot/r12` (Copilot CLI, Opus 5.5, 3,002 AI credits; reviewed by Claude): source changes in 29 files.
+- Source shapes:
+  - German raw-address macros replaced by the existing externs: `gm_GameTime` and others in `gm_TryRecordCrime`, `he_RunDuellCutscene`, `he_RunTransport`, `cut_ExecuteCutscene`, `ai_StartKreditNehmen`, `gm_AllocClientSpieler`, `io_FormatTextBuffer`, `sb_ReleaseSampleBank`, and named tables in `io_LoadIniSettings`.
+  - Operand and store order: `d3_Init`, `d2_UpdateWindowScroll`, `gm_TryRecordCrime`, `he_RunEntfuehren`.
+  - Callee prototype widths: `gm_RandomFloat01` returns `float`.
+  - Control-flow shapes: `d2_ShowTitleAward`, `d2_OpenTargetPicker`.
+- New edition anchors where a twin already matched: `ai_StartDrohen`, `cm_ExecCommand`, `gm_CanEnterGebaeude`, `gm_ScorePositionBalance`, `VideoWindowProc`, `d2_QueueClippedTexturedQuad` and others.
+- `gm_TryRecordCrime` takes Copilot's version, which includes the store-order revert from the previous entry and lifts GOLDDE 0x004e1000 SIZE_MISMATCH -> NEAR 406/424.
+
+Measured all 202 anchors in the touched files with no-promote: 41 rows rose and none fell. Recorded them with `rebrew test`:
+- 24 -> RELOC, e.g. `io_LoadIniSettings` GOLDDE, `d3_Init` GOLDTL/GOLDDE, `gm_CanEnterGebaeude` on all three clients, `d2_RefreshRentAGraveOptions`.
+- 11 -> NEAR, e.g. `he_RunEntfuehren` GOLDTL STUB -> NEAR 2079/2088.
+- 6 -> SIZE_MISMATCH from STUB.
+
+Details per function are in the Copilot report. Decision owner: user ("You can spend another 7k Copilot Credits").

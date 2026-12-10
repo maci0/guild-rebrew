@@ -70,6 +70,7 @@ typedef struct Tex {
 
 void d2_SetQuadVertexColor(RENDER_QUAD* q, unsigned char r, unsigned char g, unsigned char b);
 
+/* ADDRESS: GOLDTL 0x0047c1f0 */
 /* ADDRESS: GOLDDE 0x0046b1e0 */
 RENDER_QUAD* d2_QueueClippedTexturedQuad(float u, float v, int w, int h, Tex* tex, int x, int y)
 {

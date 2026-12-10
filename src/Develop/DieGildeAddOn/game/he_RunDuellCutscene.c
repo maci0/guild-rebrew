@@ -58,10 +58,6 @@ void he_RunDuellCutscene(Order_54fd60* o)
 #if defined(REBREW_GOLDDE)
 #define gm_LocalPlayerSlot (*(unsigned short*) 0x71da90)
 #define gm_EntityIdField ((char*) 0x79cd44)
-#define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)
-#define gm_GameTimeHour (*(int*) 0x79cca4)
-#define gm_GameTimeSliceDword (*(int*) 0x79cca8)
-#define gm_GameTimeTailWord (*(short*) 0x79ccac)
 #endif
     char msg[0x114];
     Entity_54fd60* a;
@@ -142,9 +138,5 @@ void he_RunDuellCutscene(Order_54fd60* o)
 #if defined(REBREW_GOLDDE)
 #undef gm_LocalPlayerSlot
 #undef gm_EntityIdField
-#undef gm_GameTime
-#undef gm_GameTimeHour
-#undef gm_GameTimeSliceDword
-#undef gm_GameTimeTailWord
 #endif
 }

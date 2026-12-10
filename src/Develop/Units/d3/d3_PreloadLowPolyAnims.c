@@ -27,6 +27,7 @@ void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 		sprintf(low, "%s_%s_LOW.baf", name, obj + 0x230);
 		vfs_ToSlashes(low);
 		animation = d3_FindAnimByName(low);
+		if (animation == 0 && d3_LoadAnimStream(path, low, 1) == 0) { continue; }
 		memset(&opt, 0, sizeof(opt));
 		opt.queue = 1;
 		opt.reverse = 0;
@@ -34,7 +35,6 @@ void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 		*(int*) &opt = 0;
 		opt.layer = 8;
 		opt.mode = 0;
-		if (animation == 0 && d3_LoadAnimStream(path, low, 1) == 0) { continue; }
 		d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low, opt);
 		d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low);
 	}

@@ -81,9 +81,13 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 	scale = btn[8] * (int)sizeof(D2_CONTROL_TL);
 	do {
 		result = 0;
-		occupied = amt_HasOccupiedOfficeType7() != 0;
-		*(int*) (d2_Controls + scale + 0x5c) = occupied;
-		*(int*) (d2_Controls + scale + 0x1d0) = occupied * 3;
+		if (amt_HasOccupiedOfficeType7() == 0) {
+			*(int*) (d2_Controls + scale + 0x5c) = 0;
+			*(int*) (d2_Controls + scale + 0x1d0) = 0;
+		} else {
+			*(int*) (d2_Controls + scale + 0x5c) = 1;
+			*(int*) (d2_Controls + scale + 0x1d0) = 3;
+		}
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction != -1) {

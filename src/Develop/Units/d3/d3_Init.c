@@ -88,9 +88,9 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 			rep movsb
 		}
 	}
-	if (d3_InitConfig.cw + d3_InitConfig.x > d3_InitConfig.w)
+	if (d3_InitConfig.x + d3_InitConfig.cw > d3_InitConfig.w)
 		d3_InitConfig.x = d3_InitConfig.w - d3_InitConfig.cw;
-	if (d3_InitConfig.ch + d3_InitConfig.y > d3_InitConfig.h)
+	if (d3_InitConfig.y + d3_InitConfig.ch > d3_InitConfig.h)
 		d3_InitConfig.y = d3_InitConfig.h - d3_InitConfig.ch;
 	g_1042fc4 = 0;
 	g_1042fc5 = 0;

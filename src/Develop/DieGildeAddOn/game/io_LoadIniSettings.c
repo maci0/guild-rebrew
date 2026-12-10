@@ -12,7 +12,6 @@ extern char str_cur_res[8];
 #define INI_KEY(off)  ((char *)(0x656b34 + (off)))
 #define INI_PATH io_GameIniPath
 #define INI_ARR(off)  (0x78a320 + (off))
-#define INI_RES_TBL   0x656a70
 #define INI_SEC_GFX str_Gfx
 #define INI_SEC_SND str_Sound
 #define INI_SEC_GAME str_Game
@@ -23,7 +22,6 @@ extern char str_cur_res[8];
 #define INI_KEY(off)  ((char *)(0x6ad02c + (off)))
 #define INI_PATH      g_7e22c0
 #define INI_ARR(off)  (0x7e1fa0 + (off))
-#define INI_RES_TBL   0x6acf68
 #define INI_SEC_GFX   g_6a471c
 #define INI_SEC_SND   g_6a4710
 #define INI_SEC_GAME g_6a81bc
@@ -63,10 +61,8 @@ extern char str_cur_res[8];
 #define g_7766b0 (*(unsigned int *)INI_CFG(0x50))
 #define g_7766ac (*(unsigned char *)INI_CFG(0x4c))
 #define g_7766b4 (*(unsigned int *)INI_CFG(0x54))
-#define g_7766b8 (*(unsigned char *)INI_CFG(0x58))
 #define g_7766b9 (*(unsigned char *)INI_CFG(0x59))
 #define g_7766ba (*(unsigned char *)INI_CFG(0x5a))
-#define g_7766bb (*(unsigned char *)INI_CFG(0x5b))
 #define g_7766fc (*(unsigned int *)INI_CFG(0x9c))
 #define g_776700 (*(unsigned int *)INI_CFG(0xa0))
 #define g_776704 (*(unsigned int *)INI_CFG(0xa4))
@@ -134,9 +130,6 @@ extern char str_cur_res[8];
 #define g_6ad038 INI_KEY(0x00c)
 #define g_6ad02c INI_KEY(0x000)
 #define g_7766bc ((char *)INI_CFG(0x5c))
-#define g_6acf68 ((unsigned int *)INI_RES_TBL)
-#define g_6acf80 (*(unsigned int *)(INI_RES_TBL + 0x18))
-#define g_6acf84 (*(unsigned int *)(INI_RES_TBL + 0x1c))
 #else
 extern char g_6a81bc[5];
 extern char g_6a463c[9];
@@ -175,10 +168,8 @@ extern unsigned int g_7766a8;
 extern unsigned int g_7766b0;
 extern unsigned char g_7766ac;
 extern unsigned int g_7766b4;
-extern unsigned char g_7766b8;
 extern unsigned char g_7766b9;
 extern unsigned char g_7766ba;
-extern unsigned char g_7766bb;
 extern unsigned int g_7766fc;
 extern unsigned int g_776700;
 extern unsigned int g_776704;
@@ -246,10 +237,13 @@ extern char g_6ad044[];
 extern char g_6ad038[];
 extern char g_6ad02c[];
 extern char g_7766bc[64];
+#endif
+/* Named in every edition: GOLDDE raw-address stores here kept loads and pushes in English order. */
+extern unsigned char g_7766b8;
+extern unsigned char g_7766bb;
 extern unsigned int g_6acf68[6];
 extern unsigned int g_6acf80;
 extern unsigned int g_6acf84;
-#endif
 
 /* ADDRESS: GOLDDE 0x005c3200 */
 /* ADDRESS: GOLDTL 0x005e1ca0 */

@@ -77,7 +77,6 @@ int d2_RunUnterschlagungDialog(char* entity, int* request)
         return *(int*) (frame + 0);
     }
     dlg = (int) d2_LoadForm(0, 0, UNTERSCHLAGUNG_FORM);
-    *(int*) (frame + 0x8) = dlg;
     d2_SetOverlayAnimation(0, 0);
     d2_CenterDialogWindows(dlg);
     d2_SetForm(dlg, 1);
@@ -89,13 +88,12 @@ int d2_RunUnterschlagungDialog(char* entity, int* request)
                 if (d2_CheckActionBlocker(actor, 4) != 0) {
                     cm_RequestTransferCurrencyNoKill(*(int*) (actor + 4), -1, 0, h2);
                     cm_RequestModifyHealth(*(int*) (actor + 4), -4);
-                    dlg = cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000,
+                    h = cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000,
                                      0);
-                    while (cm_GetCommandStatus(dlg) == 0)
+                    while (cm_GetCommandStatus(h) == 0)
                         cm_StepCommandQueue();
                     io_FormatTextBuffer(frame + 0x14, 0x1dc3, h2);
                     d2_ShowModalMessageBox(frame + 0x14, 0);
-                    dlg = *(int*) (frame + 0x8);
                     *(int*) (frame + 0) = 0x90;
                     d2_DialogCloseRequested = 1;
                 }

@@ -11,7 +11,6 @@ void sb_StopVoice(char*, int);
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
-#define MemUsed (*(int*)0x00661094)
 #define sb_LogBuffer ((char*)0x014709e0)
 #define str_Unloading_Samplebank_s_MemUsed_before_unloading ((char*)0x00623d88)
 #define str_Finished_unloading_Samplebank_s_MemUsed_after_un ((char*)0x00623d40)

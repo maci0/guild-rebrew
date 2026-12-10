@@ -53,6 +53,7 @@ int gm_LookupEntityRecordIn32SlotTable(int search_id)
 extern unsigned short* cut_CombatDefenderEntity;
 char d3_GridPointToWorld(void*, int, int, float*);
 
+/* ADDRESS: GOLD 0x004d2010 */
 /* ADDRESS: GOLDTL 0x004d3070 */
 /* ADDRESS: GOLDDE 0x004c0360 */
 float gm_ScorePositionBalance(char* self, int x, int z, float range)
@@ -133,6 +134,7 @@ extern int cut_CombatActionWeights[];
 float gm_CalcCombatStrength(char*);
 void d3_TransformPoint(char*, char*, float*);
 
+/* ADDRESS: GOLD 0x004d2c00 */
 /* ADDRESS: GOLDTL 0x004d3c60 */
 /* ADDRESS: GOLDDE 0x004c0f50 */
 int cut_GetCombatActionWeights(int id)

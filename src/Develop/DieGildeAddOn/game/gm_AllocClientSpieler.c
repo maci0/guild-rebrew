@@ -43,8 +43,6 @@ short gm_AllocClientSpieler(int type, int mother_id, int father_id, int arg4, ch
 #define GM_ALLOC_VA_14A62D8 0x144b238
 #define gm_EntityCount (*(int*) 0x71d090)
 #define gm_NextEntityId (*(int*) 0x6438e4)
-#define g_773d68 (*(int*) 0x71d088)
-#define gm_CurrentHumanFamilyCount (*(int*) 0x71d08c)
 #define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
 #define gm_AllEntitiesControllable (*(int*) 0x71d920)
 #else
@@ -523,8 +521,6 @@ short gm_AllocClientSpieler(int type, int mother_id, int father_id, int arg4, ch
 #if defined(REBREW_GOLDDE)
 #undef gm_EntityCount
 #undef gm_NextEntityId
-#undef g_773d68
-#undef gm_CurrentHumanFamilyCount
 #undef lpGebaeudePROT
 #undef gm_AllEntitiesControllable
 #endif
