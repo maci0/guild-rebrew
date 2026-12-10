@@ -28,6 +28,7 @@ typedef struct D2_CONTROL_TL {
 /* ADDRESS: GOLDDE 0x0051c4a0 */
 void d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, ...)
 {
+#ifdef REBREW_GOLD
 	D2_WIN* winp;
 	int maxw;
 	char buf[32][64];
@@ -72,4 +73,45 @@ void d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, .
 		((D2_CONTROL_TL*) (d2_Controls))[w].font = 0x54;
 		d2_SetElementWidth(w, maxw);
 	}
+#else
+	D2_WIN* winp;
+	va_list ap;
+	char buf[32][64];
+	char* src;
+	int maxw;
+	int i;
+	int w;
+	int step;
+	int start;
+
+	winp = &((D2_WIN*) d2_Windows)[windowId];
+	maxw = 0;
+	va_start(ap, labelCount);
+	for (i = 0; i < labelCount; i++) {
+		src = va_arg(ap, char*);
+		strcpy(buf[i], src);
+		w = d2_MeasureTextWidth(src, 0x54) + 0x20;
+		if (w > maxw) {
+			maxw = w;
+		}
+	}
+	va_end(ap);
+	start = winp->width / (labelCount + 1);
+	if (maxw > start) {
+		step = maxw + 8;
+		if (step * labelCount > winp->width) {
+			start = (step * labelCount - winp->width) / 2 + step / 2;
+		} else {
+			start = (winp->width - step * labelCount) / 2 + step / 2;
+		}
+	} else {
+		step = start;
+	}
+	for (i = 0; i < labelCount; i++) {
+		w = d2_AddWindowTextButton(start + step * i - maxw / 2, a1, 0xc5, (int) buf[i], windowId);
+		a2[i] = w;
+		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[w].font)) = 0x54;
+		d2_SetElementWidth(w, maxw);
+	}
+#endif
 }

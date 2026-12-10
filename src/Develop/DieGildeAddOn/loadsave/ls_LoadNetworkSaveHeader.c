@@ -3,7 +3,7 @@
 #include "Develop/Units/vfs/vfs.h"
 extern char str_rb[3];
 
-/* Loads the network savegame header and publishes the net slot record. */
+/* Loads the network savegame header and publishes the net slot record (GOLD). */
 
 #include <stdio.h>
 #include <string.h>
@@ -44,24 +44,6 @@ extern int lb_NetSessionDifficulty;
 extern int lb_NetSessionMapOrSpeed;
 extern int lb_NetSessionStartYear;
 
-#if defined(REBREW_GOLD)
-#define nt_LocalSessionInfo (*(struct netinfo*)0x75e6e0)
-#define nt_PublishedSessionSlot (*(struct netslot*)0x936470)
-#define ls_NetworkSavePath ((char*)0x75e360)
-#define nt_IniHostName ((char*)0x75e1c0)
-#define str_gamedata_network_s_SAV ((char*)0x623168)
-#define str_127_0_0_1 ((char*)0x624b44)
-#define lb_SavedPlayerFirstName ((char*)0x9367a0)
-#define lb_SavedPlayerLastName ((char*)0x9367b0)
-#define vfs_RootDir (*(struct VFS_DIR**)0x6333fc)
-#define gm_ClientModeFlags (*(int*)0x6f23f8)
-#define gm_PlayerCount (*(unsigned char*)0x6248a4)
-#define nt_ServerPort (*(short*)0x75e6c4)
-#define lb_NetSessionFlags (*(int*)0x9367c0)
-#define lb_NetSessionDifficulty (*(int*)0x9367c4)
-#define lb_NetSessionMapOrSpeed (*(int*)0x9367c8)
-#define lb_NetSessionStartYear (*(int*)0x9367cc)
-#endif
 /* ADDRESS: GOLDTL 0x00539600 */
 /* ADDRESS: GOLDDE 0x00520e00 */
 /* ADDRESS: GOLD 0x00532ae0 */

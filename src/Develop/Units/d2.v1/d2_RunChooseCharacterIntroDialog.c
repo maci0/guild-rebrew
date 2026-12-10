@@ -19,7 +19,6 @@ void d2_CenterTopLevelWindows(int);
 void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (*)(int, ...))0x46c480)
 #define str_menu_choosecharacter_intro ((char*)0x6251d4)
 #define gm_SelectedMissionIndex (*(signed char*)0x624588)
 #define io_LastKeyScancode (*(char*)0x1468410)
@@ -30,7 +29,7 @@ void d2_FreeWindowSlot(int);
 #else
 #define CHARACTER_INTRO_ACCEPT_ACTION 2
 #endif
-
+/* ADDRESS: GOLD 0x00536fe0 */
 /* ADDRESS: GOLDDE 0x005253c0 */
 int d2_RunChooseCharacterIntroDialog(void)
 {
@@ -39,6 +38,8 @@ int d2_RunChooseCharacterIntroDialog(void)
 	int s;
 	int a;
 	int list;
+	int action;
+	char key;
 
 	result = 0;
 	h = d2_LoadForm(0, 0, str_menu_choosecharacter_intro);
@@ -52,14 +53,16 @@ int d2_RunChooseCharacterIntroDialog(void)
 	list = d2_CreateRadioGroup(2, a, d2_GetWindowListItem(h, 0, s + 1));
 	while (main_RunFrameLoop(d2_RunChooseCharacterIntroDialog, 0xc6) != 0) {
 		d2_UpdateRadioGroup(list);
-		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
+		key = io_LastKeyScancode;
+		if (io_RightButtonReleased != 0 || key == 1) {
 			result = -1;
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == CHARACTER_INTRO_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
+		action = d2_DialogButtonAction;
+		if (action == CHARACTER_INTRO_ACCEPT_ACTION || key == 0x1c) {
 			result = 1;
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction == 1) {
+		} else if (action == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

@@ -11,6 +11,7 @@ typedef struct D3_ANIM_KEYFRAME {
 extern int d3_ActiveCamera;
 extern int d3_CameraAnimating;
 extern float d3_CameraTargetPos[3];
+extern float g_14ce890[3];
 int* d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int count, void* frames);
 void d3_WrapEulerAnglesPi(void* a0, void* a1, void* a2, void* a3);
 void d3_SetObjectRotation(void* a0, void* a1);
@@ -37,8 +38,6 @@ typedef struct D3_ANIM_OPTS_BITS {
 	unsigned char pad8[3];
 } D3_ANIM_OPTS_BITS;
 
-/* The native body keeps an EBP frame (/Oy-, non-frame-omitted build). */
-#pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x00412b10 */
 /* ADDRESS: GOLDDE 0x004113a0 */
 /* ADDRESS: GOLD 0x00411680 */
@@ -96,26 +95,26 @@ unsigned int d3_AnimateObjectToTransform(
 		d3_SetObjectRotation(object, v6);
 	}
 	if (object == (char*) d3_ActiveCamera) {
-		*(float*) D3_ANIMATION_ADDRESS(0x14ce890, 0x1473790, 0x1466630) = rotation[0];
-		*(float*) D3_ANIMATION_ADDRESS(0x14ce894, 0x1473794, 0x1466634) = rotation[1];
-		*(float*) D3_ANIMATION_ADDRESS(0x14ce898, 0x1473798, 0x1466638) = rotation[2];
+		g_14ce890[0] = rotation[0];
+		g_14ce890[1] = rotation[1];
+		g_14ce890[2] = rotation[2];
 		d3_CameraTargetPos[0] = targetX;
-		*(float*) D3_ANIMATION_ADDRESS(0x14ce884, 0x1473784, 0x1466624) = targetY;
-		*(float*) D3_ANIMATION_ADDRESS(0x14ce888, 0x1473788, 0x1466628) = targetZ;
+		d3_CameraTargetPos[1] = targetY;
+		d3_CameraTargetPos[2] = targetZ;
 	}
 	delta[0] = targetX - *(float*) (object + 0x4c);
 	delta[1] = targetY - *(float*) (object + 0x50);
 	delta[2] = targetZ - *(float*) (object + 0x54);
-	frames[0].parameter = duration;
-	frames[1].position[0] = delta[0];
-	frames[1].position[1] = delta[1];
-	frames[1].position[2] = delta[2];
 	rotation[0] -= *(float*) (object + 0x84);
 	rotation[1] -= *(float*) (object + 0x88);
 	rotation[2] -= *(float*) (object + 0x8c);
 	frames[1].rotation[0] = rotation[0];
 	frames[1].rotation[1] = rotation[1];
 	frames[1].rotation[2] = rotation[2];
+	frames[1].position[0] = delta[0];
+	frames[1].position[1] = delta[1];
+	frames[1].position[2] = delta[2];
+	frames[0].parameter = duration;
 	v3 = d3_CreateObjectAnimation(object, *(D3_ANIMATION_OPTIONS*) &z, 2, frames);
 	if (object != (char*) d3_ActiveCamera) {
 		return 1;

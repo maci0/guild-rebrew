@@ -7,28 +7,39 @@ typedef struct
 } S0c;
 /* SIZE 0xc */
 
-int gm_RandomMod(unsigned short n);
+typedef struct {
+	unsigned int b0 : 4;
+	unsigned int b4 : 4;
+	unsigned int b8 : 4;
+	unsigned int b12 : 2;
+	unsigned int b14 : 3;
+	unsigned int b17 : 3;
+	unsigned int b20 : 3;
+	unsigned int b23 : 2;
+	unsigned int b25 : 4;
+} DISEASE_FLAGS;
+
+unsigned short gm_RandomMod(int);
 int gm_GetKindRecord(int, S0c*);
 void cm_BeginPacketFieldDelta(char*, int);
-void cm_AppendPacketFieldDelta(int, int, int, int*);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x00508280 */
 /* ADDRESS: GOLDDE 0x004f3400 */
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut)
 {
-	int flags;
+	DISEASE_FLAGS flags;
 	int avail[8];
 	S0c s;
-	int v;
+	DISEASE_FLAGS v;
 	int n;
 	int i;
-	int mask;
+	int id;
 	int r;
 	int cost;
 	float f;
 
-	flags = *(int*) (entity + 0x2c);
 	avail[0] = 0;
 	avail[1] = 0;
 	avail[2] = 0;
@@ -37,28 +48,29 @@ int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* value
 	avail[5] = 0;
 	avail[6] = 0;
 	avail[7] = 0;
-	if ((flags & 0xf0) == 0) {
+	flags = *(DISEASE_FLAGS*) (entity + 0x2c);
+	if (flags.b4 == 0) {
 		avail[0] = 1;
 	}
-	if ((flags & 0xf00) == 0) {
+	if (flags.b8 == 0) {
 		avail[1] = 1;
 	}
-	if ((flags & 0x3000) == 0) {
+	if (flags.b12 == 0) {
 		avail[2] = 1;
 	}
-	if ((flags & 0x1c000) == 0) {
+	if (flags.b14 == 0) {
 		avail[3] = 1;
 	}
-	if ((flags & 0xe0000) == 0) {
+	if (flags.b17 == 0) {
 		avail[4] = 1;
 	}
-	if ((flags & 0x700000) == 0) {
+	if (flags.b20 == 0) {
 		avail[5] = 1;
 	}
-	if ((flags & 0x1800000) == 0) {
+	if (flags.b23 == 0) {
 		avail[6] = 1;
 	}
-	if ((flags & 0x1e000000) == 0) {
+	if (flags.b25 == 0) {
 		avail[7] = 1;
 	}
 	i = gm_RandomMod(8) & 0xffff;
@@ -79,48 +91,43 @@ found:
 	if (i >= 8) {
 		goto fail;
 	}
-	flags = *(int*) (entity + 0x2c);
-	i += 2;
-	if (gm_GetKindRecord(i, &s) == 0) {
+	flags = *(DISEASE_FLAGS*) (entity + 0x2c);
+	id = i + 2;
+	if (gm_GetKindRecord(id, &s) == 0) {
 		goto fail;
 	}
-	r = (unsigned short) gm_RandomMod(s.c);
-	cost = (r * s.b);
+	r = gm_RandomMod(s.c);
+	cost = ((float) r * s.b);
 	if (selectionOut != 0) {
-		*selectionOut = r != 0 ? i : 0;
+		*selectionOut = r != 0 ? id : 0;
 	}
 	if (r == 0) {
 		goto fail;
 	}
-	mask = 0;
-	if (i == 2) {
-		mask = ((r << 4) ^ flags) & 0xf0;
-	} else if (i == 3) {
-		mask = ((r << 8) ^ flags) & 0xf00;
-	} else if (i == 4) {
-		mask = ((r << 0xc) ^ flags) & 0x3000;
-	} else if (i == 5) {
-		mask = ((r << 0xe) ^ flags) & 0x1c000;
-	} else if (i == 6) {
-		mask = ((r << 0x11) ^ flags) & 0xe0000;
-	} else if (i == 7) {
-		mask = ((r << 0x14) ^ flags) & 0x700000;
-	} else if (i == 8) {
-		mask = ((r << 0x17) ^ flags) & 0x1800000;
-	} else if (i == 9) {
-		mask = ((r << 0x19) ^ flags) & 0x1e000000;
+	if (id == 2) {
+		flags.b4 = r;
+	} else if (id == 3) {
+		flags.b8 = r;
+	} else if (id == 4) {
+		flags.b12 = r;
+	} else if (id == 5) {
+		flags.b14 = r;
+	} else if (id == 6) {
+		flags.b17 = r;
+	} else if (id == 7) {
+		flags.b20 = r;
+	} else if (id == 8) {
+		flags.b23 = r;
+	} else if (id == 9) {
+		flags.b25 = r;
 	}
-	flags ^= mask;
 	v = flags;
 	cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
 	cm_AppendPacketFieldDelta(4, 1, 0x2c, &v);
 	cm_RequestChangeAttribute();
 	f = gm_ApplyEntityHealthDelta(*(unsigned short*) entity, -cost);
-	if (valueOut == 0) {
-		goto fail_1;
+	if (valueOut != 0) {
+		*valueOut = f;
 	}
-	*valueOut = f;
-	goto fail_1;
-fail_1:
 	return 1;
 }

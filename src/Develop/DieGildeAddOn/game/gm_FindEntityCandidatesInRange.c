@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_FeudTargetEntity;
 
-int gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 
@@ -38,10 +38,7 @@ unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int 
 	if ((minimumScore > 0.0 || maximumScore < 100.0) && minimumScore < maximumScore) {
 		hasFavorRange = 1;
 	}
-	if (idx >= requestedCount) {
-		return 1;
-	}
-	do {
+	while (idx < requestedCount) {
 		query[1] = queryFlags[idx];
 		if (idx != 0) {
 			*(unsigned short*) ((char*) query + 0x1c + idx * 2) = outIds[idx - 1];
@@ -50,22 +47,21 @@ unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int 
 		}
 		tries = 0x300;
 		hit = 0;
-		pos = (unsigned short)gm_RandomMod(0x300);
-		do {
+		pos = gm_RandomMod(0x300);
+		while (hit == 0) {
 			if (tries == 0) break;
-			id = *actor;
-			if (gm_MatchesTargetFilter(id, pos, query, 0) != 0) {
+			if (gm_MatchesTargetFilter(*actor, pos, query, 0) != 0) {
 				if (hasFavorRange == 0 ||
-				    (favor = gm_CalcEntityFavor((unsigned short) pos, *actor, 1), !(favor < minimumScore) && !(favor > maximumScore))) {
+				    (favor = gm_CalcEntityFavor(pos, *actor, 1), !(favor < minimumScore) && !(favor > maximumScore))) {
 					hit = 1;
 					outIds[idx] = pos;
 				}
 			}
 			tries--;
 			pos = (pos + step) % 0x300;
-		} while (hit == 0);
+		}
 		if (hit == 0) return 0;
 		idx++;
-	} while (idx < requestedCount);
+	}
 	return 1;
 }

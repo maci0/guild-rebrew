@@ -16,14 +16,16 @@ struct VIDEO_CONTROL {
 
 VIDEO_LIST_NODE* FindVideoByWindow(void* hwnd);
 
-/* ADDRESS: GOLD 0x00422c90 */
 /* ADDRESS: GOLDTL 0x0041e530 */
+/* ADDRESS: GOLD 0x00422c90 */
 /* ADDRESS: GOLDDE 0x0041bf80 */
 long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, long lp)
 {
 	VIDEO_LIST_NODE* video;
 	int id;
 	VIDEO_CONTROL* ctrl;
+	long p1;
+	long p2;
 
 	switch (msg) {
 	case 2:
@@ -46,7 +48,7 @@ long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, lo
 		break;
 	case 0x9021:
 		id = lp;
-		if ((PollVideoEvents(id, (long*) &wp, &lp) - 1) == 0) {
+		if (PollVideoEvents(id, &p1, &p2) == 1) {
 			CloseVideo(id);
 			DestroyWindow(hwnd);
 			return 0;

@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int gm_PosToStatsGrid(char* a1, int* a2, int* a3);
-void gm_GetLawEntry(unsigned char a1, char* a2);
+int gm_GetLawEntry(int idx, void* dst);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char cm_CrimeRecords[];
 #if defined(REBREW_GOLD)
@@ -17,84 +17,73 @@ extern char cm_CrimeRecords[];
 #define CRIME_GRID_START 0x99ef8c
 #define CRIME_REC_END    0x9a9200
 #endif
+typedef struct {
+	float half;
+	float full;
+	int count;
+	char pad[0xc];
+} CrimeCell;
+extern CrimeCell g_0091ae6c[8][8];
+
 /* ADDRESS: GOLD 0x004f8920 */
 /* ADDRESS: GOLDTL 0x004fad10 */
 /* ADDRESS: GOLDDE 0x004e6af0 */
 void gm_RebuildCrimeGrid(void)
 {
-	int* v4;
-	int* v12;
-
+	char* rec;
 	unsigned char record[0x2d];
-	int v14;
-	int v15;
-	int v8;
-	int v19;
-	int v9;
-	int v10;
-	int v11;
-
-
 	GM_LAW_ENTRY stats;
-	unsigned char v3;
 	BUILDING_RECORD* building;
-	float v20;
-	float v21;
-	float* v6;
-	float* v7;
+	CrimeCell* p;
+	BUILDING_PROTOTYPE* proto;
+	int x;
+	int y;
+	int xmax;
+	int ymax;
+	int i;
+	int j;
+	float full;
 
-	v4 = (int*) CRIME_GRID_START;
+	p = g_0091ae6c[0];
 	do {
-		v8 = 8;
+		j = 8;
 		do {
-			v4[1] = 0;
-			*v4 = 0;
-			v4[2] = 0;
-			v4 = (int*) ((char*) v4 + 0x18);
-			v8 -= 1;
-		} while (v8);
-	} while ((int) v4 < ((int) gm_CitySkillAverages + 0xc));
-	v12 = (int*) cm_CrimeRecords;
+			*(int*) &p->full = 0;
+			*(int*) &p->half = 0;
+			p->count = 0;
+			p++;
+		} while (--j);
+	} while ((int) p < (int) g_0091ae6c + 0x600);
+	rec = cm_CrimeRecords;
 	do {
-		if (*(int*) ((char*) v12 + 0x25) != 0 && *v12 != -1) {
-			memcpy(record, v12, 0x2d);
+		if (*(int*) (rec + 0x25) != 0 && *(int*) rec != -1) {
+			memcpy(record, rec, 0x2d);
 			building = gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
 			if (building != 0 && building->type.u8 != 0) {
-				v8 = building->f_61.s32;
-				if (v8 != 0) {
-					v3 = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[building->type.u8].category;
-					if ((v3 < 0xb || v3 > 0xd) && v3 != 0x10) {
-						if (gm_PosToStatsGrid((char*) v8 + 0x4c, &v15, &v14) != 0) {
-							gm_GetLawEntry(record[0x1c], (char*) &stats);
-							v8 = v14 + v15 * 8;
-							v20 = (float) *(short*) (record + 0x1a) / (float) stats.initial_count * (float) stats.severity;
-							v21 = v20 * 0.5f;
-							*(float*) (v8 * 0x18 + CRIME_GRID_START) = v21 + *(float*) (v8 * 0x18 + CRIME_GRID_START);
-							v8 = v15 + 1 <= 8 ? v15 + 1 : 8;
-							v19 = v14 + 1 <= 8 ? v14 + 1 : 8;
-							v9 = (unsigned int) (v15 - 1 < 0) - 1 & (unsigned int) (v15 - 1);
-							if (v9 <= v8) {
-								do {
-									v11 = (unsigned int) (v14 - 1 < 0) - 1 & (unsigned int) (v14 - 1);
-									if (v11 <= v19) {
-										v6 = (float*) ((v11 + v9 * 8) * 0x18 + CRIME_GRID_START);
-										v10 = (v19 - v11) + 1;
-										do {
-											v7 = v6 + 6;
-											v10 -= 1;
-											v6[1] = v20 + v6[1];
-											*v6 = v21 + *v6;
-											v6 = v7;
-										} while (v10);
-									}
-									v9 += 1;
-								} while (v9 <= v8);
-							}
+				proto = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[building->type.u8];
+				if (building->f_61.p != 0 && (proto->category < 0xb || proto->category > 0xd) && proto->category != 0x10
+					&& gm_PosToStatsGrid(building->f_61.p + 0x4c, &x, &y) != 0) {
+					gm_GetLawEntry(record[0x1c], &stats);
+					full = (float) *(short*) (record + 0x1a) / stats.initial_count * stats.severity;
+					g_0091ae6c[x][y].half += full * 0.5f;
+					if (x + 1 > 8) {
+						xmax = 8;
+					} else {
+						xmax = x + 1;
+					}
+					ymax = y + 1;
+					if (ymax > 8) {
+						ymax = 8;
+					}
+					for (i = x - 1 < 0 ? 0 : x - 1; i <= xmax; i++) {
+						for (j = y - 1 < 0 ? 0 : y - 1; j <= ymax; j++) {
+							g_0091ae6c[i][j].full += full;
+							g_0091ae6c[i][j].half += full * 0.5f;
 						}
 					}
 				}
 			}
 		}
-		v12 = (int*) ((char*) v12 + 0x2d);
-	} while ((int) v12 < CRIME_REC_END);
+		rec += 0x2d;
+	} while ((int) rec < (int) cm_CrimeRecords + 0x5a00);
 }

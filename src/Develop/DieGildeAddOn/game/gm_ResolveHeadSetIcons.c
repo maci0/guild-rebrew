@@ -16,7 +16,6 @@ void gm_ResolveHeadSetIcons(HEAD_SET* hs)
 	char icon[0x80];
 	char* p;
 	int j;
-	int off;
 	int i;
 	int* slot;
 
@@ -29,31 +28,30 @@ void gm_ResolveHeadSetIcons(HEAD_SET* hs)
 		strcpy(kind, p + 1);
 		*p = 0;
 	}
-	for (i = 0, slot = hs->head; i < 4; slot++, i++) {
+	for (i = 0, slot = hs->head; i < 4; i++, slot++) {
 		sprintf(icon, str_s_HEAD_i_s_ICON_bmp, base, i, kind);
 		*slot = 0xff;
-		for (j = 0, off = 0; j < gm_HeadIconCount; j++, off += 0x30) {
-			p = gm_HeadIconEntries + off;
-			if (*p == 0) {
+		for (j = 0; j < gm_HeadIconCount; j++) {
+			if (gm_HeadIconEntries[j * 0x30] == 0) {
 				break;
 			}
-			if (strcmpi(icon, p) == 0) {
-				goto found;
+			if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+				*slot = j;
+				goto next;
 			}
 		}
 		sprintf(icon, str_s_HEAD_i_ICON_bmp, base, i);
 		*slot = 0xff;
-		for (j = 0, off = 0; j < gm_HeadIconCount; j++, off += 0x30) {
-			p = gm_HeadIconEntries + off;
-			if (*p == 0) {
+		for (j = 0; j < gm_HeadIconCount; j++) {
+			if (gm_HeadIconEntries[j * 0x30] == 0) {
 				break;
 			}
-			if (strcmpi(icon, p) == 0) {
-				goto found;
+			if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
+				*slot = j;
+				goto next;
 			}
 		}
-		continue;
-	found:
-		*slot = j;
+	next:
+		;
 	}
 }

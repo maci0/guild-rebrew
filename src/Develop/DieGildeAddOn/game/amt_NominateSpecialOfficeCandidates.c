@@ -11,7 +11,7 @@ typedef struct OfficeCandidateHit {
 } OfficeCandidateHit;
 
 void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
-int io_FormatTextBuffer(char* buf, int a, int b);
+void io_FormatTextBuffer(char* buf, int a, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
 #if defined(REBREW_GOLD)
@@ -42,7 +42,7 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 void amt_NominateSpecialOfficeCandidates(void)
 {
 	OfficeCandidateHit hits[4];
-	char text[0x104];
+	char text[0x100];
 	int idx;
 	int requiredMask;
 	int v4;
@@ -51,7 +51,9 @@ void amt_NominateSpecialOfficeCandidates(void)
 	int count;
 	int i;
 	int pos;
+	int j;
 	char* obj;
+	char* p;
 	ENTITY_RECORD* rec;
 	float f;
 
@@ -72,32 +74,31 @@ void amt_NominateSpecialOfficeCandidates(void)
 	if (obj == 0) {
 		return;
 	}
-	count = 0;
 	memset(hits, 0, sizeof(hits));
-	rec = (ENTITY_RECORD*) OFFICE_ENTITY_BASE;
+	count = 0;
+	p = (char*) OFFICE_ENTITY_BASE + 2;
 	do {
-		if (!(excludedMask & rec->entity_flags) && (requiredMask & rec->entity_flags) && rec->mode >= 7 &&
-		    (rec->entity_state == 6 || rec->entity_state == 7 ||
-		     rec->entity_state == 5 || rec->entity_state == 4 ||
-		     rec->entity_state == 3 || rec->entity_state == 2)) {
+		rec = (ENTITY_RECORD*) (p - 2);
+		if (!(excludedMask & *(int*) (p + 0x1ca)) && (requiredMask & *(int*) (p + 0x1ca)) &&
+		    *(unsigned char*) (p + 0xb) >= 7 &&
+		    (*p == 6 || *p == 7 || *p == 5 || *p == 4 || *p == 3 || *p == 2)) {
 			f = amt_ScoreOfficeCandidate((unsigned char*) rec, (unsigned short*) obj, v4, 0);
-			for (i = 4; i > 0; i--) {
-				if (!(f > hits[i - 1].f)) {
+			for (pos = 4; pos != 0; pos--) {
+				if (!(f > hits[pos - 1].f)) {
 					break;
 				}
 			}
-			pos = i;
 			if (pos < 4) {
-				for (i = 3; i > pos; i--) {
-					hits[i] = hits[i - 1];
+				for (i = pos + 1, j = 3; i < 4; i++, j--) {
+					hits[j] = hits[j - 1];
 				}
 				hits[pos].f = f;
 				hits[pos].p = rec;
 				count++;
 			}
 		}
-		rec++;
-	} while ((int) &rec->entity_state < ((int) g_entity_base + 0x2));
+		p += 0x21c;
+	} while ((int) p < ((int) g_entity_base + 0x2));
 	if (count >= 4) {
 		count = 4;
 	}
@@ -107,7 +108,7 @@ void amt_NominateSpecialOfficeCandidates(void)
 		}
 		cm_RequestChangeBits(hits[i].p->entity_id, 0x1cc, 4, v6, 0);
 		if ((char) hits[i].p->entity_state == 6 || (char) hits[i].p->entity_state == 7) {
-			io_FormatTextBuffer(text, 0x42b1, (hits[i].p->gender != 0 ? 0x28 : 0) + 0x253 + v4);
+			io_FormatTextBuffer(text, 0x42b1, (hits[i].p->gender != 0 ? 0x27b : 0x253) + v4);
 			he_PostEntityMessage(hits[i].p->entity_id, -1, text, 0, 0x5fd, "_NACHRICHTEN_NEU_14");
 		}
 	}

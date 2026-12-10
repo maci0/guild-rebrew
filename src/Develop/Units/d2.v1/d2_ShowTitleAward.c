@@ -1,7 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#pragma intrinsic(strcpy)
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -23,7 +22,7 @@ int gm_CompareGameTime(void*, void*);
 /* ADDRESS: GOLDDE 0x005412d0 */
 void d2_ShowTitleAward(char* o)
 {
-	short* slot;
+	unsigned short* slot;
 	char* g;
 	char buf[0x200];
 	int state;
@@ -32,8 +31,9 @@ void d2_ShowTitleAward(char* o)
 	int kind;
 	int end;
 	int id;
+	char sex;
 
-	slot = (short*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house]);
+	slot = (unsigned short*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house]);
 	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) o)->house)
 		return;
 	if (gm_InWorldHud == 0)
@@ -42,7 +42,7 @@ void d2_ShowTitleAward(char* o)
 		return;
 	g = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_bc);
 	state = ((HE_ACTION_RECORD*) o)->f_70;
-	if (state == -2 || state == -1 || *(unsigned short*) slot == 0xffff || g == 0) {
+	if (state == -2 || state == -1 || *slot == 0xffff || g == 0) {
 		if (*(int*) (o + 0x74))
 			d2_CloseActionPopup(o);
 		he_FreeAction(o);
@@ -90,25 +90,28 @@ void d2_ShowTitleAward(char* o)
 	if (g == (char*) slot) {
 		kind = 0;
 		if (g[0xd] == 9) {
+			sex = g[9];
 			code = 0x42a9;
 			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_02");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_02");
 		} else if (g[0xd] == 8) {
+			sex = g[9];
 			code = 0x42a7;
 			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_01");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_01");
 		} else {
+			sex = g[9];
 			code = 0x42a5;
 			if (g[9] == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_00");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_00");
 		}
-		if (g[9] == 1)
+		if (sex == 1)
 			code += 1;
 		d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftLang", 0, 100);
 		d3snd_QueueSound(-7, 0, buf, 0, 100);

@@ -26,15 +26,12 @@ void d3_WriteSceneFile(char* path, int supplied)
     int node;
     int count;
     int i;
-    char* preset;
-    unsigned int* value;
+    int k;
+    unsigned int* p;
 
     stream = supplied;
-    if (!stream) {
-        stream = vfs_Tfopen(path, str_wb, *(int*) &vfs_RootDir);
-        if (!stream)
-            return;
-    }
+    if (!stream && !(stream = vfs_Tfopen(path, str_wb, *(int*) &vfs_RootDir)))
+        return;
     vfs_WriteDword(stream, 0x3a6c00bb);
     vfs_WriteCString(stream, d3_MegaCamera);
     vfs_WriteDword(stream, *(unsigned int*) 0x5fcc74);
@@ -44,20 +41,17 @@ void d3_WriteSceneFile(char* path, int supplied)
     vfs_WriteDword(stream, *(unsigned int*) 0x6334a0);
     vfs_WriteDword(stream, *(unsigned int*) 0xfc29bc);
     vfs_WriteDword(stream, *(unsigned int*) 0xfc5340);
-    preset = (char*) 0xfba9cc;
-    do {
-        vfs_WriteVec3(stream, (int*) (preset - 0xc));
-        vfs_WriteVec3(stream, (int*) preset);
-        value = (unsigned int*) (preset + 0x10);
-        i = 6;
-        do {
-            vfs_WriteDword(stream, value[-1]);
-            vfs_WriteDword(stream, value[0]);
-            vfs_WriteDword(stream, value[1]);
-            value += 3;
-        } while (--i);
-        preset += 0x60;
-    } while ((int) preset < 0xfbac6c);
+    for (k = 0; k < 7; k++) {
+        vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) 0xfba9c0)[k].a);
+        vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) 0xfba9c0)[k].b);
+        p = (unsigned int*) &((D3_SCENE_SLOT*) 0xfba9c0)[k].pal[0].f4;
+        for (i = 0; i < 6; i++) {
+            vfs_WriteDword(stream, p[-1]);
+            vfs_WriteDword(stream, p[0]);
+            vfs_WriteDword(stream, p[1]);
+            p += 3;
+        }
+    }
     count = 0;
     for (node = g_fc52f0; node != (int) d3_SceneRootSentinel; node = d3_GetNextSceneNode(node))
         count++;

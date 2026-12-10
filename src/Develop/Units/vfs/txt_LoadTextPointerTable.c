@@ -1,13 +1,26 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
+#include <string.h>
 
 extern int ReportClientMessage(char* text);
-unsigned int vfs_ReadData(void* buffer, unsigned int size,
-    unsigned int count, char* file);
-char* vfs_Tfopen(char* path, char* mode, void* root);
+int vfs_ReadData(char* buffer, int size, int count, char* file);
+struct VFS_DIR;
+void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
 int vfs_fseek(char* stream, int offset, int origin);
-int CloseVfsStream(char* stream);
+int CloseVfsStream(void* stream);
+extern struct VFS_DIR* vfs_RootDir;
+extern char txt_TextRecords[][0x50];
+extern int g_6333b8;
+extern char* txt_TextEntries[];
+
+typedef struct TEXT_BANK_ENTRY {
+	char name[0x60];
+	int first;
+	int count;
+	char* text;
+	char pad[8];
+} TEXT_BANK_ENTRY;
 
 /* Gold txt_loadTextFile (GOLDTL 0x42d880): loads one text table set into the
  * next free 0x74-byte name slot at 0x1431fc0. The VFS root 0x6333fc and the
@@ -15,65 +28,55 @@ int CloseVfsStream(char* stream);
 /* ADDRESS: GOLD 0x0042e530 */
 unsigned int txt_LoadTextPointerTable(char* name)
 {
-	int a;
-	int b;
-	void* table;
-	int* pcount;
-	int* pc;
+	int i;
+	int idx;
+	int n;
+	int size;
+	char* p;
+	char* f;
+	int* ofs;
 	char path[0x104];
 	char msg[0x100];
-	char* rec;
-	char* stream;
-	int count;
-	int i; char* q; char ch; int* dst; int base;
 
 	i = 0;
-	count = 0;
-	a = 0;
-	b = 0;
-	rec = (char*) txt_TextBanks;
-	do {
-		if (*rec == 0)
-			goto found;
-		rec += 0x74;
-		count++;
-	} while ((int) rec < ((int) txt_TextBanks + 0x3a00));
-	return 0;
-found:
-	if (count >= 0x80)
+	idx = 0;
+	n = 0;
+	size = 0;
+	for (idx = 0; idx < 0x80; idx++) {
+		if (((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].name[0] == 0)
+			break;
+	}
+	if (idx >= 0x80)
 		return 0;
 	sprintf(path, "textbin_%s\\%s.res", "german", name);
-	stream = vfs_Tfopen(path, "rb", *(void**) 0x6333fc);
-	if (stream == 0) {
+	f = vfs_Tfopen(path, "rb", vfs_RootDir);
+	if (f == 0) {
 		sprintf(msg, "Could not open textfile:%s", path);
 		ReportClientMessage(msg);
 		return 0;
 	}
-	vfs_fseek(stream, 0, 0);
-	rec = (char*) (0x1431fc0 + count * 0x74);
-	pc = (int*) (rec + 0x60);
-	q = name; do { ch = *q; rec[q - name] = ch; q++; } while (ch);
-	vfs_ReadData(&a, 4, 1, stream);
-	vfs_ReadData(pc, 4, 1, stream);
-	pcount = (int*) (rec + 0x64);
-	vfs_ReadData(pcount, 4, 1, stream);
-	table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
-	vfs_ReadData(table, 4, a, stream);
-	for (i = 0; i < a; i++)
-		vfs_ReadData((char*) ((*pc + i) * 0x50 + 0xfe7e40),
-		    0x50, 1, stream);
-	for (i = 0; i < a; i++)
-		vfs_ReadData((char*) ((*pc + i) * 4 + 0x114fe60),
-		    1, 1, stream);
-	vfs_ReadData(&b, 4, 1, stream);
-	*(int*) (rec + 0x68) = (int) m_alloc(b, "txt_txt:txt_loadTextFile:Pointer");
-	vfs_ReadData((char*) *(int*) (rec + 0x68), b, 1, stream);
-	if (a > 0) { dst = (int*) ((*pc) * 4 + 0x143a1c0); base = *(int*) (rec + 0x68); for (i = 0; i < a; i++, dst++)
-		*dst =
-		    ((int*) table)[i] + base; }
-	if (*pcount > *(int*) 0x6333b8 + 1)
-		*(int*) 0x6333b8 = *pcount + 1;
-	CloseVfsStream(stream);
-	m_FreeTracked(table);
+	vfs_fseek(f, i, i);
+	strcpy(((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].name, name);
+	vfs_ReadData((char*)&n, 4, 1, f);
+	vfs_ReadData((char*)&((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first, 4, 1, f);
+	vfs_ReadData((char*)&((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count, 4, 1, f);
+	ofs = m_alloc(n * 4, "txt_txt:txt_loadTextFile:PointerTable");
+	vfs_ReadData((char*)ofs, 4, n, f);
+	for (i = 0; i < n; i++) {
+		vfs_ReadData(txt_TextRecords[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 0x50, 1, f);
+	}
+	for (i = 0; i < n; i++) {
+		vfs_ReadData((char*)&txt_EntryVariantKinds[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 1, 1, f);
+	}
+	vfs_ReadData((char*)&size, 4, 1, f);
+	((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text = (char*) m_alloc(size, "txt_txt:txt_loadTextFile:Pointer");
+	vfs_ReadData(((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text, size, 1, f);
+	for (i = 0; i < n; i++) {
+		txt_TextEntries[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i] = ((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text + ofs[i];
+	}
+	if (((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count > g_6333b8 + 1)
+		g_6333b8 = ((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count + 1;
+	CloseVfsStream(f);
+	m_FreeTracked(ofs);
 	return 1;
 }

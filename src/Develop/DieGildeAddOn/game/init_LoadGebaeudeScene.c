@@ -25,7 +25,7 @@ char d3_LoadScene(const char* filename, void* stream, int progress);
 void d3_UpdateSceneDetailLevel(char* a1, unsigned char a2);
 void gv_Free3Fields(int);
 void d3sm_Rebuild(int, int);
-char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (* cb)(char*));
+void d3_TraverseSceneObjects(int, int, int, void*);
 void d3_TransformPoint(char* src, char* pos, float* out);
 void ch_SetPosition(int, void*, int);
 char* ch_SelectRandomDummy(void);
@@ -102,21 +102,30 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		sprintf(tmp, "init_LoadGebaeudeScene: %s", name);
 		if (!d3_LoadScene(name, 0, progress)) {
 			d3_SelectSceneContext(saved, 0);
-			goto done;
+			if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
+				tb_SetCallbackPaused((void*) ADDR_538060, 0);
+			}
+			return;
 		}
 		d3_SelectSceneContext(v, 0);
 		if (d3_CurrentFloor != 0) {
 			d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
 		}
 		d3_SelectSceneContext(d3_CurrentContextIndex, 0);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (*)(char*)) ADDR_5105A0);
-		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (*)(char*)) ADDR_510BD0);
+		d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x160, (void*) ADDR_5105A0);
+		d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void*) ADDR_510BD0);
 		*p = v;
 		d3_SelectSceneContext(saved, 0);
-		goto done;
+		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
+			tb_SetCallbackPaused((void*) ADDR_538060, 0);
+		}
+		return;
 	}
 	if (!*(char*) (*p * 0x3dc + ADDR_1043695)) {
-		goto done;
+		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
+			tb_SetCallbackPaused((void*) ADDR_538060, 0);
+		}
+		return;
 	}
 	if (gm_InWorldHud != 0 && d2_SceneOverlayModalCount <= 0) {
 		flags = (main_LoopFlags & 0xfffffff7) | 0x80;
@@ -134,7 +143,10 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	strupr(name);
 	if (!d3_LoadScene(name, 0, progress)) {
 		d3_SelectSceneContext(saved, 0);
-		goto done;
+		if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
+			tb_SetCallbackPaused((void*) ADDR_538060, 0);
+		}
+		return;
 	}
 	if (d3_CurrentFloor != 0) {
 		d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
@@ -144,8 +156,8 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
 	d3sm_Rebuild(*(int*) (d3_ActiveScene + 0xb0), (int) d3_CurrentFloor);
-	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (*)(char*)) ADDR_5105A0);
-	d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (*)(char*)) ADDR_510BD0);
+	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x160, (void*) ADDR_5105A0);
+	d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void*) ADDR_510BD0);
 	for (v = ADDR_14D0020; v < ADDR_14D0C20; v += 4) {
 		char* e = *(char**) v;
 
@@ -167,7 +179,6 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 	}
 	*(char*) (*p * 0x3dc + ADDR_1043695) = 0;
 	d3_SelectSceneContext(saved, 0);
-done:
 	if ((gm_ClientModeFlags & 8) != 0 && restore != 0) {
 		tb_SetCallbackPaused((void*) ADDR_538060, 0);
 	}

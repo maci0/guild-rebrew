@@ -28,6 +28,7 @@ int cm_SendUpdateCutsceneEntitySlot(int a1, void* a2);
 
 /* ADDRESS: GOLDTL 0x004d1020 */
 /* ADDRESS: GOLDDE 0x004be310 */
+/* ADDRESS: GOLD 0x004cffd0 */
 int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 {
 	Msg2c m;
@@ -58,8 +59,8 @@ int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 	v = x->f_0;
 	if (v == 0x154 || v == 0x156 || v == 0x158 || v == 0x16e || v == 0x172 || v == 0) {
 plain:
-		m.f10 = *(int*) (obj + 4);
 		m.f0 = *(int*) (e + 4);
+		m.f10 = *(int*) (obj + 4);
 		m.f4 = 2;
 	} else if (v == 0x15e || v == 0x160) {
 		rec = gm_FindEntityActiveItem(e);
@@ -79,21 +80,21 @@ plain:
 fail:
 			return -1;
 		}
+		m.f0 = *(int*) (e + 4);
 		m.f10 = 0;
 		m.f14 = col;
 		m.f18 = row;
-		m.f0 = *(int*) (e + 4);
 		m.f4 = 2;
-	} else if (v == 0x176) {
+	} else if (v == 0x176) { /* x */
 		rec = gm_FindEntityActiveItem(e);
 		if (rec != 0 && *(int*) (rec + 0x20) <= 0) {
 			d2_ShowStatusBanner((char*) g_14a9a0c);
 			return -1;
 		}
+		m.f0 = *(int*) (e + 4);
 		m.f10 = 0;
 		m.f14 = col;
 		m.f18 = row;
-		m.f0 = *(int*) (e + 4);
 		m.f4 = 2;
 	}
 	if (*(unsigned char*) (e + 0x1c4) == 1 || *(unsigned char*) (e + 0x1c4) == 2 || *(unsigned char*) (e + 0x1c4) == 3) {
