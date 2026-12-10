@@ -125,8 +125,8 @@ int d2_RunSpionageDialog(char* rec)
 					pkt[0x36] = 2;
 					*(int*) (pkt + 0x70) = *(int*) (rec + 4);
 					ea = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
-					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
 					*(int*) (pkt + 0x90) = n;
+					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
 					cm_SendLogAction("spionage");
 					*(int*) (pkt + 0x94) = d2_GetControlValue(row2);
 					cm_SendCopyEntityData(pkt);

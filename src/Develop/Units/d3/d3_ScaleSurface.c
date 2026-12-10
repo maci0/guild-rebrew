@@ -1,7 +1,87 @@
+#include <string.h>
+
+void d3_ScaleSurface8(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source);
+void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source);
+void d3_ScatterSurface8(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source);
+void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
+
 /* ADDRESS: GOLD 0x00420140 */
 void d3_ScaleSurface(void* destination, void* source)
 {
-	/* Stub: native provider identity restored; body not recovered. */
+	unsigned int* dst;
+	unsigned int* src;
+	unsigned int bpp;
+	unsigned int pal;
+	unsigned int dst_dim;
+	unsigned int src_dim;
+	unsigned int row_bytes;
+	unsigned int y;
+
+	dst = (unsigned int*) destination;
+	src = (unsigned int*) source;
+	bpp = src[0x15];
+	if (bpp != dst[0x15]) {
+		return;
+	}
+	pal = src[0x13] & 0x20;
+	if (pal == 0 && bpp != 16 && bpp != 24 && bpp != 32) {
+		return;
+	}
+	dst_dim = dst[3];
+	src_dim = src[3];
+	if (dst_dim < src_dim) {
+		if (pal != 0) {
+			d3_ScaleSurface8(dst, src);
+			return;
+		}
+		if (bpp == 16) {
+			d3_DownsampleSurface16(dst, src);
+			return;
+		}
+		if (bpp == 24) {
+			d3_DownsampleSurface24(dst, src);
+			return;
+		}
+		if (bpp == 32) {
+			d3_DownsampleSurface32(dst, src);
+			return;
+		}
+		return;
+	}
+	if (dst_dim == src_dim) {
+		if (pal != 0) {
+			row_bytes = src_dim;
+		} else if (bpp == 16) {
+			row_bytes = src_dim * 2;
+		} else if (bpp == 24) {
+			row_bytes = src_dim * 3;
+		} else if (bpp == 32) {
+			row_bytes = src_dim * 4;
+		}
+		for (y = 0; y < dst[3]; y++) {
+			memcpy((char*) dst[9] + dst[4] * y, (char*) src[9] + src[4] * y, row_bytes);
+		}
+		return;
+	}
+	if (pal != 0) {
+		d3_ScatterSurface8(dst, src);
+		return;
+	}
+	if (bpp == 16) {
+		d3_UpsampleSurface16(dst, src);
+		return;
+	}
+	if (bpp == 24) {
+		d3_UpsampleSurface24(dst, src);
+		return;
+	}
+	if (bpp == 32) {
+		d3_UpsampleSurface32(dst, src);
+	}
 }
 
 /* Inferred: expand indexed RGB palette entries to a masked 16-bit surface. */

@@ -117,9 +117,9 @@ char d3_UpdateParticleSystem(unsigned char *P, int pos)
                             (2.0f * *(float *)(P + 0xc));
         *(float *)E *= ratio;
         *(float *)(E + 4) *= ratio;
-        *(float *)(E + 8) *= ratio;
-        *(float *)(E + 0x10) = 255.0f;
         *(int *)(E + 0x4c) = *(int *)(P + D3_PARTICLE_COLOR_OFFSET);
+        *(float *)(E + 0x10) = 255.0f;
+        *(float *)(E + 8) *= ratio;
         *(int *)(E + 0x48) = *(int *)(P + 0xe4);
         *(int *)(E + 0x30) = pos;
         E[0x51] |= 1u;
