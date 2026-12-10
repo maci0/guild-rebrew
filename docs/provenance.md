@@ -39444,3 +39444,20 @@ and the English server matched its reference byte-for-byte. All 255
 tests and five lint targets passed. The metadata checkpoint against
 `78c91c7ce` had zero unexcepted findings and four unmeasured rows.
 Decision: user.
+
+## 2026-12-10: re-record 11 German verdicts that already match
+
+GoldDE rows whose GoldTL twins were promoted on main, with the same shared source now matching German too. Stored verdicts were stale. `rebrew test --target GildeGold_TL.exe` on `9c8c7b7fd` records RELOC with full byte counts for:
+- `ai_BuyStallGoods` 0x00476420
+- `cm_ReassembleQueuedCommand` 0x004b1c60
+- `d2_OpenFriedhofFogDialog` 0x005738a0
+- `d2_RunBeweiseFaelschenDialog` 0x0056f9c0
+- `d2_RunEhrerbietungDialog` 0x005c7620
+- `d3_UpdateDriftEmitter` 0x00448d20
+- `d3_UpdateRockDebrisParticles` 0x00416010
+- `gm_ComputeCannonShot` 0x00494c10
+- `gm_UpdateBuildingSmokeEffect` 0x00516500 (was SIZE_MISMATCH)
+- `he_RunPruegel` 0x00548d70
+- `he_SpawnSensenmann` 0x0053e6d0 (was SIZE_MISMATCH)
+
+The others were NEAR. No source change. Decision owner: user ("what the next thing we should work on is").
