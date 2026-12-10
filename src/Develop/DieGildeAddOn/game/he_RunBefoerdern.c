@@ -40,6 +40,8 @@ void he_RunBefoerdern(char* action)
 	char* handle;
 	char* p;
 	int v30;
+	char* s;
+	char* d;
 
 	o = action;
 	if (((HE_ACTION_RECORD*) o)->f_84 != -1) {
@@ -48,10 +50,7 @@ void he_RunBefoerdern(char* action)
 		}
 	}
 	ent = gm_LookupEntityRecordById(*(unsigned int*) (o + 0xac));
-	if (ent == 0) {
-		he_FreeAction(o);
-		return;
-	}
+	if (ent != 0) {
 	if (ent->f_184.s32 != 0) {
 		p = gm_SearchTable67(*(unsigned int*) (o + 0x10));
 		if (p != 0 && *(int*) (ent->f_184.s32 + 0x2c) != *(int*) (p + 1)) {
@@ -82,8 +81,7 @@ void he_RunBefoerdern(char* action)
 			if ((unsigned char) o[0x78] & 2) {
 				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 			}
-			he_FreeAction(o);
-			return;
+			break;
 		}
 		handle = (char*) *(int*) (ent->f_184.s32 + 0x28);
 		if (handle != (char*) -1) {
@@ -96,13 +94,7 @@ void he_RunBefoerdern(char* action)
 		if (*(int*) (v6 + 0x28) != -1) {
 			return;
 		}
-		if (v6 == 0) {
-			if ((unsigned char) o[0x78] & 2) {
-				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
-			}
-			he_FreeAction(o);
-			return;
-		}
+		if (ent->f_184.s32 != 0) {
 		v15 = d3_CurrentContextIndex;
 		v7 = d3_GetContextIndex(*(unsigned int*) (v6 + 0x88));
 		name[0] = str_empty[0];
@@ -117,7 +109,9 @@ void he_RunBefoerdern(char* action)
 		rot[2] = *(float*) (*(int*) (v6 + 0x34) + 0x8c);
 		v3 = *(int*) (v6 + 0x2c);
 		v30 = *(int*) (v6 + 0x30);
-		strcpy(name, (char*) (v6 + 0x1a8));
+		s = (char*) (v6 + 0x1a8);
+		d = name;
+		while ((*d++ = *s++) != 0);
 		ch_DestroyCharacter((char*) v6);
 		ent->f_184.u32 = 0;
 		ent->f_1f4.c = 0;
@@ -142,19 +136,20 @@ void he_RunBefoerdern(char* action)
 		}
 		d3_SelectSceneContext(v15, 1);
 		o = action;
+		}
 		if ((unsigned char) o[0x78] & 2) {
 			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
-		he_FreeAction(o);
-		return;
+		break;
 	case -2:
 	case -1:
 		if ((unsigned char) o[0x78] & 2) {
 			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
-		he_FreeAction(o);
-		return;
+		break;
 	default:
 		return;
 	}
+	}
+	he_FreeAction(o);
 }

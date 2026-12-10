@@ -1,17 +1,22 @@
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/client_actions.h"
-#include "Develop/rebrew_types.h"
-#include "Develop/rebrew_globals.h"
-
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-void cm_SendLogAction(char* name);
-void cm_SendTraceEnd(char* name);
-int gm_GetTypeProductValue(int id);
-void cm_RequestMoveCredits(int a, int b, char c, int preis);
-void cm_SendCopyEntityData(char* paket);
-int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
 
+extern int g_7f4c00;
+extern int g_7f4c04;
+extern int g_7f4c08;
+extern short g_7f4c0c;
+extern char g_773d75;
+extern int g_773da8;
+
+char* gm_FindPublicTreasury(int building_slot);
+void cm_SendLogAction(char* name);
+int gm_GetTypeProductValue(int k);
+void cm_RequestMoveCredits(int dst_id, int src_id, char kind, int amount);
+void cm_SendCopyEntityData(char* packet);
+void cm_SendTraceEnd(char* name);
+int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2);
+/* ADDRESS: GOLDTL 0x0049d640 */
 /* ADDRESS: GOLDDE 0x0048c080 */
 int RunBuergermeister(char* objekt, char* ziel, char* aktion)
 {
@@ -28,21 +33,21 @@ int RunBuergermeister(char* objekt, char* ziel, char* aktion)
         ((HE_MESSAGE_HEADER*) paket)->f_8.s32 = *(int*) (objekt + 4);
         ((HE_MESSAGE_HEADER*) paket)->f_c.s32 = *(int*) (aktion + 4);
         paket[0x36] = 1;
-        ((HE_MESSAGE_HEADER*) paket)->f_28 = gm_CurrentYear;
-        ((HE_MESSAGE_HEADER*) paket)->f_2c.s32 = gm_GameTimeHour;
-        ((HE_MESSAGE_HEADER*) paket)->f_30 = gm_GameTimeSliceDword;
-        ((HE_MESSAGE_HEADER*) paket)->f_34.s16 = gm_GameTimeTailWord;
+        ((HE_MESSAGE_HEADER*) paket)->f_28 = g_7f4c00;
+        ((HE_MESSAGE_HEADER*) paket)->f_2c.s32 = g_7f4c04;
+        ((HE_MESSAGE_HEADER*) paket)->f_30 = g_7f4c08;
+        ((HE_MESSAGE_HEADER*) paket)->f_34.s16 = g_7f4c0c;
         *(int*) (paket + 0x58) = *(int*) (aktion + 4);
         cm_SendLogAction("upgr_arbeiter_unterk");
-        cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) spieler)->entity_id.s32, gm_ActiveTownIndex,
+        cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) spieler)->entity_id.s32, g_773d75,
             (gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f));
         cm_SendCopyEntityData(paket);
         cm_SendTraceEnd("upgr_arbeiter_unterk");
         return 0x2e;
     } else {
         cm_SendLogAction("bau_arbeiter_unterk");
-        if (((int (*)(char* kontext, char* ziel, char* aktion)) amt_ExecGebaeudeBauen)(gm_CityEntity, ziel, aktion)) {
-            cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) spieler)->entity_id.s32, gm_ActiveTownIndex,
+        if (amt_ExecGebaeudeBauen(g_773da8, ziel, aktion)) {
+            cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) spieler)->entity_id.s32, g_773d75,
                 gm_GetTypeProductValue(*(int*) (ziel + 4)));
             cm_SendTraceEnd("bau_arbeiter_unterk");
             return 0x2e;

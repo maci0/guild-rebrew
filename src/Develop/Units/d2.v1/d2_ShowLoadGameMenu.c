@@ -50,7 +50,29 @@ void d2_DestroyForm(int);
 #define LOAD_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
 #endif
 
+#if defined(REBREW_GOLD)
+/* Gold's window (0x3c4) and control (0x2ec) records, as the Gold native indexes them */
+typedef struct {
+	char pad0[0x26c];
+	int id;
+	char pad1[0x154];
+} D2_LOADMENU_WIN_GOLD;
+
+typedef struct {
+	char pad0[0x30];
+	void* parent;
+	char pad1[0x2b8];
+} D2_LOADMENU_CTL_GOLD;
+
+void fcn_00475840(int, int);                                   /* GOLD 0x00475840 (unnamed) */
+void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+void fcn_005d3c00(int, int, void*, void*, char*, int);         /* GOLD 0x005d3c00: fills the save list (unnamed) */
+/* ls_NetworkSavePath at GOLD 0x0075e360, declared as an array so strcpy compiles to Gold's indexed copy loop */
+extern char g_75e360[];
+#endif
+
 /* ADDRESS: GOLDDE 0x005c1c60 */
+/* ADDRESS: GOLD 0x005d41d0 */
 int d2_ShowLoadGameMenu(void)
 {
 	int result;
@@ -64,6 +86,48 @@ int d2_ShowLoadGameMenu(void)
 	char buf[0x4200];
 	int i;
 
+#if defined(REBREW_GOLD)
+	result = 0;
+	style = main_LoopFlags;
+	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
+	d2_PositionFormWindows(h, 1);
+	fcn_00475840(h, 2);
+	d2_SetForm(h, 0);
+	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
+	d2_SetOverlayAnimation(0, 0);
+	d2_SetForm(0, 2);
+	io_AppendText((char*) (0x1c57));
+	d2_SetForm(0, 0);
+	d2_AddSpinControl(0x214, 0x168, d2_CurrentWindowId, d2_GetWindowChildByIndex(h, 1), 0x82, &b, &c, &a);
+	fcn_005d3c00(h, 1, items, buf, "gamedata/saves", 0);
+	while (main_RunFrameLoop((void*) d2_ShowLoadGameMenu, style) != 0) {
+		if (io_RightButtonReleased != 0) {
+			d2_DialogCloseRequested = 1;
+		}
+		if (io_LeftButtonPressed != 0) {
+			for (i = 0; i < 16; i++) {
+				if (items[i].used != 0 && items[i].slot != -1
+				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
+				        || (d2_HoveredWindow != -1
+				            && (char*) ((D2_LOADMENU_CTL_GOLD*) d2_Controls)[((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[d2_HoveredWindow].id].parent
+				               == (char*) &((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[items[i].slot]))) {
+					goto found;
+				}
+			}
+			continue;
+found:
+			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) != 0) {
+				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
+				strcpy(g_75e360, text);
+				(*(int*)&gm_ClientModeFlags) = 10;
+				d2_DialogCloseRequested = 1;
+				result = 1;
+			}
+		}
+	}
+	d2_FreeWindowSlot(h);
+	return result;
+#else
 	result = 0;
 	style = main_LoopFlags;
 	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
@@ -103,4 +167,5 @@ found:
 	}
 	d2_DestroyForm(h);
 	return result;
+#endif
 }

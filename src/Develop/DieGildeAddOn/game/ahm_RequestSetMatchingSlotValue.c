@@ -14,14 +14,15 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+int ahm_CheckFlag(void* p);
 int ahm_FindRecipeSlot(void* p, int id);
 int cm_RequestAhmCommand(void* m);
-
-/* ADDRESS: GOLDTL 0x004eea30 */
 /* ADDRESS: GOLDDE 0x004dae00 */
+/* ADDRESS: GOLDTL 0x004eea30 */
 int ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
 {
 	Msg18F m;
+	int positive;
 
 	if (ahm_CheckFlag(obj) == 0) {
 		return -1;
@@ -33,17 +34,12 @@ int ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
 	m.tag = ahm_SET_MATCHING_SLOT_VALUE;
 	m.obj = obj->entity_id.s32;
 	m.id = id;
-	if (fraction > 0.0f) {
-		if (fraction < 1.0f) {
-			m.f = fraction;
-			goto send;
-		}
-		goto clamp_one;
+	if ((positive = fraction > 0.0f) && fraction < 1.0f) {
+		m.f = fraction;
+	} else if (!positive) {
+		m.f = 0.0f;
+	} else {
+		m.f = 1.0f;
 	}
-	m.f = 0.0f;
-	goto send;
-clamp_one:
-	m.f = 1.0f;
-send:
 	return cm_RequestAhmCommand(&m);
 }

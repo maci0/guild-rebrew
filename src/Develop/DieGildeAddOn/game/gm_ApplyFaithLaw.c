@@ -7,6 +7,21 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 void cm_StepCommandQueue(void);
 extern unsigned char g_entity_base[];
+typedef struct FAITH_SLOT {
+	unsigned short id;
+	unsigned char kind;
+	char pad3;
+	int entity_id;
+	char pad8[2];
+	unsigned short age;
+	unsigned char faith;
+	char padd[0x170 - 0xd];
+	char* house;
+	char pad174[0x1d0 - 0x174];
+	float piety;
+	char pad1d4[0x21c - 0x1d4];
+} FAITH_SLOT;
+extern FAITH_SLOT g_slot_table[];
 #if defined(REBREW_GOLD)
 int gm_SubmitCrimeReport(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_SubmitCrimeReport
@@ -33,11 +48,13 @@ extern int gm_QueuedCommandCount;
 void gm_ApplyFaithLaw(void)
 {
 	GM_LAW_ENTRY info;
-	char* p;
 	int mode;
 	unsigned char kind;
 	int count;
 	int arg;
+	int i;
+	int skip;
+	int crime;
 
 	if ((gm_GameTime % 4) != 0) {
 		return;
@@ -45,19 +62,18 @@ void gm_ApplyFaithLaw(void)
 	gm_GetLawEntry(2, &info);
 	mode = info.value;
 	if (mode == 2) {
-		p = (char*) FAITH_SCAN_START;
 		gm_QueuedCommandCount = 0;
-		do {
-			if (*(short*) (p - 2) != -1) {
-				kind = *(unsigned char*) p;
-				if (kind < 10 && kind > 0 && kind != 6 && kind != 7
-					&& kind != 8 && *(unsigned short*) (p + 8) >= 0xc) {
-					if (gm_RandomFloat01() * 0.2f > *(float*) (p + 0x1ce)) {
-						count = (p[0xa] == 0);
-						cm_RequestChangeFloat(*(int*) (p + 2), 0x1d0,
+		for (i = 0; i < 768; i++) {
+			if (g_slot_table[i].id != 0xffff) {
+				if (g_slot_table[i].kind < 10 && g_slot_table[i].kind > 0
+					&& g_slot_table[i].kind != 6 && g_slot_table[i].kind != 7
+					&& g_slot_table[i].kind != 8 && g_slot_table[i].age >= 0xc) {
+					if (gm_RandomFloat01() * 0.2f > g_slot_table[i].piety) {
+						count = (g_slot_table[i].faith == 0);
+						cm_RequestChangeFloat(g_slot_table[i].entity_id, 0x1d0,
 							gm_RandomFloat01() * 0.5f + 0.25f);
 						gm_QueuedCommandCount++;
-						cm_BeginPacketFieldDelta(p - 2, *(int*) (p + 2));
+						cm_BeginPacketFieldDelta(&g_slot_table[i], g_slot_table[i].entity_id);
 						cm_AppendPacketFieldDelta(1, 1, 0xc, &count);
 						cm_RequestChangeAttribute();
 						gm_QueuedCommandCount++;
@@ -68,28 +84,33 @@ void gm_ApplyFaithLaw(void)
 					}
 				}
 			}
-			p += 0x21c;
-		} while ((int) p < ((int) g_entity_base + 0x2));
+		}
 		gm_QueuedCommandCount = 0;
 		return;
 	}
+	if (mode == 0) {
+		skip = 0;
+		crime = 1;
+	} else {
+		skip = 1;
+		crime = 0;
+	}
 	gm_QueuedCommandCount = 0;
-	p = (char*) FAITH_SCAN_START;
-	do {
-		if (*(short*) (p - 2) != -1) {
-			kind = *(unsigned char*) p;
-			if (kind < 10 && kind > 0 && kind != 6 && kind != 7 && kind != 8
-				&& *(unsigned short*) (p + 8) >= 0xc
-				&& *(unsigned char*) (p + 0xa) != (mode != 0)) {
+	for (i = 0; i < 768; i++) {
+		if (g_slot_table[i].id != 0xffff) {
+			if (g_slot_table[i].kind < 10 && g_slot_table[i].kind > 0
+				&& g_slot_table[i].kind != 6 && g_slot_table[i].kind != 7
+				&& g_slot_table[i].kind != 8 && g_slot_table[i].age >= 0xc
+				&& g_slot_table[i].faith != skip) {
 				arg = -1;
-				if (*(int*) (p + 0x16e) != 0) {
-					arg = *(int*) (*(int*) (p + 0x16e) + 1);
+				if (g_slot_table[i].house != 0) {
+					arg = *(int*) (g_slot_table[i].house + 1);
 				}
-				if (GM_RECORD_CRIME(2, mode == 0, *(int*) (p + 2), -1, arg) != -1) {
+				if (GM_RECORD_CRIME(2, crime, g_slot_table[i].entity_id, -1, arg) != -1) {
 					gm_QueuedCommandCount++;
 				}
-				if (*(float*) (p + 0x1ce) > 0.1f) {
-					cm_RequestChangeFloat(*(int*) (p + 2), 0x1d0, -0.1f);
+				if (g_slot_table[i].piety > 0.1f) {
+					cm_RequestChangeFloat(g_slot_table[i].entity_id, 0x1d0, -0.1f);
 				}
 				gm_QueuedCommandCount++;
 				if (gm_QueuedCommandCount > 0x40) {
@@ -98,7 +119,6 @@ void gm_ApplyFaithLaw(void)
 				}
 			}
 		}
-		p += 0x21c;
-	} while ((int) p < ((int) g_entity_base + 0x2));
+	}
 	gm_QueuedCommandCount = 0;
 }

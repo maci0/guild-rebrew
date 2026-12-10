@@ -38,7 +38,6 @@ void d2_CenterTopLevelWindows(int);
 void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (*)(int))0x46c480)
 #define d2_CurrentWindowId (*(int*)0x6ed938)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
@@ -79,7 +78,6 @@ extern int g_6f22a0;
 void d2_AddToRadioGroup(int, int);
 void d2_ClearRadioGroup(int);
 #endif
-
 /* ADDRESS: GOLDDE 0x00524540 */
 /* ADDRESS: GOLD 0x00536240 */
 int d2_ShowChooseProfessionDialog(int flags)

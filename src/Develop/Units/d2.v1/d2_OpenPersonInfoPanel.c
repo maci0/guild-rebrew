@@ -27,7 +27,11 @@ extern char* d2_Controls;
 extern char str_panel_infopanel_personen[];
 extern char str_s_i_pct[];
 
+#if defined(REBREW_GOLD)
+int d2_LoadForm(short a, int b, char* s);   /* Gold computes the x position in 16 bits */
+#else
 int d2_LoadForm(int a, int b, char* s);
+#endif
 void d2_SetForm(int h, int mode);
 int gm_GetEntityRelation(int a, int b);
 int gm_MapEntityToCategorySlot(int k);
@@ -50,7 +54,28 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 
+#if defined(REBREW_GOLD)
+/* Gold's window records are 0x3c4 bytes with a short width (the array at GOLD 0x00f8f128 starts at
+ * that field) and its control records 0x2ec bytes; Gold_TL's are 0x3cc and 0x2f4 */
+typedef struct {
+	short width;
+	char pad[0x3c4 - 0x2];
+} D2_INFOPANEL_WIN_GOLD;
+
+typedef struct {
+	char pad0[0x4c];
+	int value_04c;
+	char pad50[0x2e8 - 0x50];
+	void* associated_object;
+} D2_INFOPANEL_CTL_GOLD;
+
+extern D2_INFOPANEL_WIN_GOLD g_f8f128[];
+extern int g_623870;      /* GOLD 0x00623870: the panel's value gauge */
+extern char* g_144adb0;   /* GOLD 0x0144adb0: text shown after the person count */
+#endif
+
 /* ADDRESS: GOLDDE 0x00517140 */
+/* ADDRESS: GOLD 0x00529130 */
 void d2_OpenPersonInfoPanel(char* e)
 {
 	char buf[512];
@@ -60,6 +85,51 @@ void d2_OpenPersonInfoPanel(char* e)
 	int x;
 	int v;
 
+#if defined(REBREW_GOLD)
+	if (d2_InfoPanelFormId != -1) {
+		return;
+	}
+	d2_InfoPanelFormId = d2_LoadForm(*(short*) &d2_ViewportWidth - 0x68, 0x106, str_panel_infopanel_personen);
+	d2_SetForm(d2_InfoPanelFormId, 1);
+	if (e != 0 && sv_SelectedPersonCount < 2) {
+		rel = gm_GetEntityRelation(gm_LocalPlayerSlot, *(unsigned short*) e);
+		kind = 0;
+		if (*(unsigned char*) (e + 0x165) != 0) {
+			kind = gm_MapEntityToCategorySlot(*(unsigned char*) (e + 0x165));
+		}
+		pct = (int) (gm_GetEntityHealthRatio(e) * 100.0);
+		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
+		io_AppendText(str_s_i_pct, buf, pct);
+		d2_SetForm(d2_InfoPanelFormId, 0);
+		x = (g_f8f128[d2_CurrentWindowId].width - 0x30) >> 1;
+		g_623870 = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
+		d2_SetElementValue(g_623870, -0x7f, 0x7f, rel);
+		if (e[2] == 5 || e[2] == 6 || e[2] == 7) {
+			d2_AddElementToWindow(x - 8, 0x30, *(int*) (e + 0x54), d2_CurrentWindowId);
+		}
+		if (kind == 0xb || kind == 0xc || kind == 0xa) {
+			v = *(unsigned char*) (e + 0x82);
+			d2_AddElementToWindow(0x19, 0x7e, 0x5df, d2_CurrentWindowId);
+			d2_DrawSegmentedBar(0x29, 0x7e, v, 0x4f1);
+			d2_AddElementToWindow(0x19, 0x8c, 0x5e0, d2_CurrentWindowId);
+			d2_DrawSegmentedBar(0x29, 0x8c, *(unsigned char*) (e + 0x83), 0x4f1);
+		}
+	}
+	else {
+		sprintf(buf, "%i %s", sv_SelectedPersonCount, g_144adb0);
+		io_AppendText(buf);
+	}
+	d2_SetForm(d2_InfoPanelFormId, 0);
+	x = (g_f8f128[d2_CurrentWindowId].width - 0x30) >> 1;
+	if (e != 0) {
+		d2_PersonPanelPortraitId = d2_AddElementToWindow(x, 0x38, *(int*) (e + 0x18c), d2_CurrentWindowId);
+		((D2_INFOPANEL_CTL_GOLD*) d2_Controls)[d2_PersonPanelPortraitId].associated_object = e;
+		((D2_INFOPANEL_CTL_GOLD*) d2_Controls)[d2_PersonPanelPortraitId].value_04c = 1;
+	}
+	else {
+		d2_AddElementToWindow(x, 0x38, 0x521, d2_CurrentWindowId);
+	}
+#else
 	if (d2_InfoPanelFormId != -1) {
 		return;
 	}
@@ -103,4 +173,5 @@ void d2_OpenPersonInfoPanel(char* e)
 	else {
 		d2_AddElementToWindow(x, 0x38, 0x521, d2_CurrentWindowId);
 	}
+#endif
 }

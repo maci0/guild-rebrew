@@ -15557,3 +15557,16 @@ plt_ExecutePlantSlotCommand.c.obj : error LNK2001: unresolved external symbol _g
 d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _io_MouseTopBound
 d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _io_MouseBottomBound
 d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _io_MouseRightBound
+RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_773da8
+RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_7f4c08
+RunBuergermeister.c.obj : error LNK2001: unresolved external symbol _g_7f4c0c
+d2_ShowSellGebaeudeDialog.c.obj : error LNK2001: unresolved external symbol _txt_SellBuildingConfirmMsg
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6772bc
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6772c0
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6b5c64
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6b5c6c
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6b5c70
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6b5c74
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6b5c80
+d2_ToggleMouseClipBounds.c.obj : error LNK2001: unresolved external symbol _g_6b5c84
+gm_UpdateAmbientAudio.c.obj : error LNK2001: unresolved external symbol _g_681820
