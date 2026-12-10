@@ -39574,3 +39574,18 @@ An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 64, seed 1237)
 ## 2026-12-10 Rewrite loop pass 5
 
 An automated rewrite loop (`.scratch/qwen-loop/`, thinking budget 128, seed 1238) rewrote 2 unmatched client function bodies in 2 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint and `scripts/gate.sh` added no finding over the loop baseline; the server raw link stayed byte-identical. The clients were not linked: their configure step fails on main (mixed cflags in `ai_SelectBestMethod.c`). Decision: user.
+
+## 2026-12-11 Release 1.46.0
+
+Merged `wip/rewrite-loop` (rewrite loop passes 1-5 and two em dash fixes)
+into main after PRs #24 and #25 and `de-targets-r12`. Both sides had
+rewritten `d2_ToggleMouseClipBounds`, so main's version was kept; it
+measures RELOC on GOLDTL. 58 of the loop's 59 functions landed. On the
+merged tree both English clients linked with no LNK errors or warnings,
+`scripts/gate.sh` passed with the server raw link byte-identical, and
+`rebrew lint --all-targets` passed. The metadata checkpoint against
+`00ea5d341` had zero unexcepted findings. All 255 tests passed with
+`pre-commit` 4.7.0 run through `uvx`, since the host has no `pre-commit`
+binary. The gate's linked EXACT verdicts for 275 server rows were not
+kept: the checkpoint reports them as overclaims. Bumped the project
+version and lockfile. Decision: user.
