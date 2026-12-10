@@ -688444,39 +688444,45 @@ file = "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c"
 symbol = "_gm_TransferEntityBuildings"
 name = "gm_TransferEntityBuildings"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Body matches the earlier ground-truth pass and compiles (C89): frame 0x1b10 with packet[0xf8], buf[0x800], list[0x80], out[0x1000], both fcn_004f1790 calls inlined into the fcn_004f22e0/fcn_004f2a10 argument positions. Remaining delta is codegen and slot scheduling: candidate 1535 bytes vs 1498, and the message-append/strcat plus 0x545d40 log sequences and local slot assignment differ from the reference."
+updated_by = "blocker"
+updated_at = "2026-12-10T13:31:23+00:00"
+status = "STUB"
+blocker = "Object size equals native 1498 bytes but under half the bytes match positionally; 56 hunks of register and block-order differences remain (9c8c7b7fd ent = 0)"
 blocker_delta = 37
-similarity = 85.021097
+similarity = 84.931506
 
 ["GOLDTL.0x005099e0".verification]
-source_hash = "d5da1a46e7adfff13a1f33c57d580807c27dc9ed70200d3df58abd3eb159af05"
+source_hash = "39f6db89a07638b07cacb47faca4bc2c20433fde09616683a7209880ac1ca1bd"
 reference_hash = "86c004f6c9055ee0562093c652edbfbe63bf0eb33e74250b84832e001559af33"
 reference_size = "1498"
 headers_hash = "88898c02ef450a864159c1347f5b10caeee79d540bfe000d5b7fc861b8a424e7"
-compiler_hash = "48fb21b0dedc110be4b3e5b17c1d979bc758c42d7d561ba115c8cf163ec466ad"
+compiler_hash = "9d837246f72da26366015354e962c0dfa285a824a49b1e14e5697d85a45849f5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5099e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "2761682d3002c29c06555c6197de283bf79afdfee2d5ae545ced352133ec245a"
+input_hash = "df7c49c5b5050f8be8d62be59bc87ec7df273330473d242093751e530fb4830c"
 aligned_pairs = 403
 target_instructions = 476
-candidate_instructions = 472
+candidate_instructions = 473
 hunks = 56
-similarity = 85.021097
-status = "SIZE_MISMATCH"
+similarity = 84.931506
+status = "STUB"
 writer = "test"
-measured_at = "2026-12-08T20:03:01+00:00"
+measured_at = "2026-12-10T13:24:51+00:00"
 
 [["GOLDTL.0x005099e0".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-24T04:42:50.376208+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005099e0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "STUB"
+changed_at = "2026-12-10T13:24:51.940360+00:00"
 updated_by = "test"
 ["GOLDTL.0x005fad9e"]
 size = 1507
@@ -857226,29 +857232,37 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x0058d800".binding_history.replacement]
 ["GOLD.0x00506890"]
 size = 1498
-updated_by = "rehome"
-updated_at = "2026-12-08T20:02:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-10T13:31:41+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c"
 name = "gm_TransferEntityBuildings"
 symbol = "_gm_TransferEntityBuildings"
 kind = "FUNCTION"
+status = "STUB"
+similarity = 84.931506
+blocker = "Object size equals native 1498 bytes but under half the bytes match positionally; 56 hunks of register and block-order differences remain (9c8c7b7fd ent = 0)"
 
 ["GOLD.0x00506890".verification]
-source_hash = "fc9cf2be4a95a8f8192453a3d247acee0a18a050754bf4546cfc64069d8b67fd"
-reference_hash = "fc61ddf9fa07a9004b5b5e56fed38f8e82b147744f70983778253783d43d87db"
-reference_size = "1504"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+source_hash = "39f6db89a07638b07cacb47faca4bc2c20433fde09616683a7209880ac1ca1bd"
+reference_hash = "1cf93eac421f54f79db920e35b03f672f7894720138de3ce41086075e04dd306"
+reference_size = "1498"
+headers_hash = "88898c02ef450a864159c1347f5b10caeee79d540bfe000d5b7fc861b8a424e7"
+compiler_hash = "d5e481d69b42b86c27acd3e73ab69675cad91583456080ff4b3252ee7249154e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x506890"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "5b39c6a89dfdf769534cfaffa22388bc032e2e03db40cfdea34bf51a36463330"
-writer = "verify"
+defines = "REBREW_GOLD"
+input_hash = "35713d8dcab7a38e458f1d531976b2cc25c5383f74eca38509889c112faebcba"
+aligned_pairs = 403
+target_instructions = 476
+candidate_instructions = 473
+hunks = 56
+similarity = 84.931506
 status = "STUB"
-measured_at = "2026-10-22T08:35:57+00:00"
+writer = "test"
+measured_at = "2026-12-10T13:25:22+00:00"
 
 [["GOLD.0x00506890".binding_history]]
 action = "retire"
@@ -1000813,32 +1000827,40 @@ name = "gm_TransferEntityBuildings"
 kind = "FUNCTION"
 symbol = "_gm_TransferEntityBuildings"
 size = 1498
-status = "SIZE_MISMATCH"
-similarity = 85.0210970464135
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+status = "STUB"
+similarity = 84.931506
+updated_by = "blocker"
+updated_at = "2026-12-10T13:31:32+00:00"
+blocker = "Object size equals native 1498 bytes but under half the bytes match positionally; 56 hunks of register and block-order differences remain (9c8c7b7fd ent = 0)"
 
 ["GOLDDE.0x004f4a60".verification]
-source_hash = "48ddd2786d82a9246759db9590137c7d3af4e45dc627ba3ca7841287aaa61423"
+source_hash = "39f6db89a07638b07cacb47faca4bc2c20433fde09616683a7209880ac1ca1bd"
 reference_hash = "cdd2afdd2b1c410de01a8d2a2de365925751509a14a78ba4edb67f8c3a1e2258"
 reference_size = "1498"
 headers_hash = "88898c02ef450a864159c1347f5b10caeee79d540bfe000d5b7fc861b8a424e7"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "9d837246f72da26366015354e962c0dfa285a824a49b1e14e5697d85a45849f5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4f4a60"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "ca2c4de53604ff1f9d5970da764e98d42ad1587933343f95a691931c8653f6f2"
+input_hash = "b021600e97d0e647dc9be7d62d310f84cf958e831e41697f88ade60effe6b427"
 aligned_pairs = 403
 target_instructions = 476
-candidate_instructions = 472
+candidate_instructions = 473
 hunks = 56
-similarity = 85.0210970464135
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:54:40+00:00"
+similarity = 84.931506
+status = "STUB"
+writer = "test"
+measured_at = "2026-12-10T13:25:07+00:00"
+
+
+[["GOLDDE.0x004f4a60".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "STUB"
+changed_at = "2026-12-10T13:25:07.359448+00:00"
+updated_by = "test"
 ["GOLDDE.0x00476920"]
 file = "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c"
 name = "gm_TryAutoUpgradeBuildingSlots"

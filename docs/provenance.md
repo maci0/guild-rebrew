@@ -39486,3 +39486,17 @@ Decision owner: user ("Can you fix the configure error?").
   - Gold reconstructions stored as STUB, now RELOC: `d3_AttachAnimationToContext` 0x00435550, `d3_SetFogParameters` 0x0043a6f0, `d3_SpawnModelObject` 0x00446e10, `d2_DestroyElementWindow` 0x00472df0, `d2_UpdateFloatingDamagePopups` 0x004cee20.
 
 Decision owner: user ("Can you just fix the 2 points for maci?").
+
+## 2026-12-10: checkpoint findings from `9c8c7b7fd`
+
+Bisected the three remaining checkpoint overclaims to `9c8c7b7fd` (rebrew-sr v0.33.1 batch); its parent `8e2ef75dc` measures every row as stored.
+- `gm_TryRecordCrime`: reverted that commit's store reorder (`msg.e`/`msg.f` block, `msg.d` after `msg.h`).
+  - The reorder moved GOLDTL 0x004f4f60 from NEAR 256/424 (object 424 bytes, 118 aligned instructions) to SIZE_MISMATCH (object 428, 110 aligned).
+  - It gained only one aligned instruction on GOLDDE 0x004e1000, which is SIZE_MISMATCH 258 with a 420-byte object either way.
+  - After the revert: GOLDTL NEAR 256/424 again, GOLDDE unchanged.
+- `gm_TransferEntityBuildings`: kept the commit's `ent = 0;`. Recorded the measured verdicts instead.
+  - It makes the object exactly 1,498 bytes and raises positional matches from 250 to 543 (GOLDTL), 250 to 542 (GOLDDE) and 271 to 573 (GOLD).
+  - With equal size and under half the bytes positionally matched, rebrew grades it STUB rather than SIZE_MISMATCH, so the stored verdicts fall (GOLDTL 0x005099e0, GOLDDE 0x004f4a60, GOLD 0x00506890).
+  - The code is closer to native, so the verdict drop is a grading effect.
+
+Decision owner: user ("Yes", fix the remaining checkpoint findings).

@@ -63,3 +63,8 @@ GOLDTL 0x005705a0 Inherited at 93e248240: he_ProcessTradeCartRoute stores NEAR_M
 GOLDTL 0x00599b00 Inherited at 93e248240: d2_RunStadtBauenDialog stores NEAR_MATCHING and measures SIZE_MISMATCH on both trees
 
 GOLD 0x005d9f30 Inherited at 2eff998a4: d2_OpenPokerDialog stores STUB and measures STUB size 359 on both trees
+
+# 2026-12-10: 9c8c7b7fd made gm_TransferEntityBuildings the native size (1498 bytes) and raised positional matches from ~250 to ~543; rebrew grades equal-size, low-positional bodies STUB.
+GOLDTL 0x005099e0 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 543
+GOLDDE 0x004f4a60 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 542
+GOLD 0x00506890 Reviewed 2026-12-10: gm_TransferEntityBuildings STUB at native size, positional matches 271 -> 573

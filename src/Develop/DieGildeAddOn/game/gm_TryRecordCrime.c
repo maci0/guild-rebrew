@@ -96,15 +96,13 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 			goto fail;
 		}
 	}
-	{
-		msg.e = rec.id;
-		msg.f = id;
-	}
 	msg.pos = gm_GameTime;
+	msg.f = id;
+	msg.e = rec.id;
 	msg.b = targetId;
 	msg.c = origActorId;
-	msg.h = 1;
 	msg.d = (short) rec.initial_count;
+	msg.h = 1;
 	msg.g = locationId;
 	return cm_SendAddStraftat(&msg);
 fail:
