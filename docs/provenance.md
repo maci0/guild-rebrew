@@ -39518,3 +39518,20 @@ Measured all 202 anchors in the touched files with no-promote: 41 rows rose and 
 - 6 -> SIZE_MISMATCH from STUB.
 
 Details per function are in the Copilot report. Decision owner: user ("You can spend another 7k Copilot Credits").
+
+## 2026-12-10: per-function flag overrides that hurt the match
+
+Measured all 51 function rows with a per-function `cflags` override against the TU default `/O2 /Gd` (read-only, `rebrew test --cflags`).
+- Results: 9 improve without the override, 31 are unchanged and 11 get worse.
+- Cleared the override with `rebrew source clear-cflags` on 8 of the improving rows and recorded them:
+  - `ai_StartDrohen` GOLDTL 0x0049c880 and GOLDDE 0x0048b2c0: `/G6`, SIZE_MISMATCH 50 -> RELOC 474/474.
+  - `d2_MeasureTextWidth` GOLDTL 0x0046b520 and GOLDDE 0x0045eba0: `/Oy-`, SIZE_MISMATCH -> RELOC 195/195.
+  - `d2_CollectHostilePersonList` GOLDTL 0x005cb860 (35 -> 63) and GOLDDE 0x005ad2f0 (38 -> 67): `/G6`, SIZE_MISMATCH with more matched bytes.
+  - `ai_MatchesBuildingFilter` GOLDTL 0x005cfb00 and GOLDDE 0x005b1520: `/G6`, SIZE_MISMATCH 56 -> 60.
+- Kept `d2_RunKerkerZelleMenu` GOLDTL: it would go from STUB to SIZE_MISMATCH but match fewer bytes (40 -> 14).
+- `rebrew build cmake-flags` still accepts all three client targets.
+- One override embeds a local include path (`/I/home/maci/Desktop/Projects/guild-rebrew/src`); left for the owner.
+
+Decision owner: user (Copilot round 1 reported the `/G6` overrides as a metadata blocker).
+- Correction to the r12 round 1 entry: `cut_ExecuteCutscene` GOLDTL 0x004e5a00 measures SIZE_MISMATCH 452/2033, but rebrew keeps its stored verdict at STUB, so 5 of the 6 STUB -> SIZE_MISMATCH rows were recorded.
+  - Both editions of that function now carry a blocker naming the existing `__asm` scene-table clear (lint W020).
