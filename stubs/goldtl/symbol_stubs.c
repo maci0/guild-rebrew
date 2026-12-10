@@ -671,7 +671,7 @@ unsigned int d3_CapsMaxTextureDim = 0;
 unsigned char * d3_CloudSkyLayer = 0;
 int d3_CollectedNodeCount = 0;
 char * d3_CollectedNodes[1] = {0};
-int d3_CombatFlagObjects[1] = {0};
+char * d3_CombatFlagObjects[1] = {0};
 unsigned char d3_CullDisabled = 0;
 char * d3_CulledObjectListHead = 0;
 int d3_CurrentContextIndex = 0;
@@ -1284,7 +1284,6 @@ int g_10069a8 = 0;
 char g_10069c0 = 0;
 int g_1007ce8[1] = {0};
 int g_1008540[1] = {0};
-int g_10085d0 = 0;
 float g_10092c0[16] = {0};
 float g_1009510 = 0;
 float g_1009530 = 0;
@@ -2260,7 +2259,6 @@ float gm_CannonSpreadAxisY = 0;
 float gm_CannonSpreadAxisZ = 0;
 int gm_CannonTowerSlotStates[8] = {0};
 int gm_CannonTowers[8] = {0};
-int gm_CannonTrajectoryPtr = 0;
 int gm_CardGamePlayers[2] = {0};
 int gm_CardGameSlots[24] = {0};
 int gm_CardGameState = 0;
@@ -2477,13 +2475,10 @@ int io_MessageBoxClickPending = 0;
 char io_MessageFormatBuf[1] = {0};
 int io_MiddleButtonHeld = 0;
 int io_MouseAcquireFlags = 0;
-int io_MouseBottomBound = 0;
 int io_MouseDevice = 0;
 int io_MouseEventHandle = 0;
 int io_MouseLeftBound = 0;
-int io_MouseRightBound = 0;
 int io_MouseSensitivityLevel = 0;
-int io_MouseTopBound = 0;
 short io_MouseWheelDelta = 0;
 int io_MouseWheelDown = 0;
 int io_MouseWheelUp = 0;
@@ -3740,6 +3735,7 @@ int txt_LabelNames = 0;
 int txt_MaleTitleFirst = 0;
 int txt_NoEntityName = 0;
 char txt_ResourceOutputDir[1] = {0};
+char * txt_SellBuildingConfirmMsg = 0;
 char * txt_TargetBuildingPrompt = 0;
 int txt_TextBankBuffers[1] = {0};
 int txt_TextBanks = 0;
@@ -4430,3 +4426,4 @@ int __cdecl vfs_FlushAndClose(int a)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
+

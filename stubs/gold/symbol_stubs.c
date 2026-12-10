@@ -384,6 +384,7 @@ int d2_MouseX = 0;
 int d2_MouseY = 0;
 int d2_NetLobbySelectedPlayerId = 0;
 int d2_ObjektNameTable[1] = {0};
+int d2_OpenWindowCount = 0;
 int d2_OverlayAnimSlotId = 0;
 void * d2_OverlayCursorSurface = 0;
 int d2_OverlayLargeTexSlot = 0;
@@ -547,7 +548,7 @@ unsigned char * d3_CloudSkyLayer = 0;
 int d3_CollectEnemyWareNode = 0;
 int d3_CollectedNodeCount = 0;
 char * d3_CollectedNodes[1] = {0};
-int d3_CombatFlagObjects[1] = {0};
+char * d3_CombatFlagObjects[1] = {0};
 int d3_CurrentContextIndex = 0;
 char * d3_CurrentFloor = 0;
 char d3_CurrentLightingPreset[1] = {0};
@@ -567,8 +568,6 @@ char d3_EditorModeEnabled = 0;
 char d3_FloorFogClampEnabled = 0;
 int d3_FloorGeometryDirty = 0;
 int d3_FloorTileTexResolution = 0;
-int d3_FlushSortedRenderEntriesLong = 0;
-int d3_FlushSortedRenderEntriesShort = 0;
 char * d3_FocusedEntityObject = 0;
 int d3_FogColor = 0;
 float d3_FogCutoffZ = 0;
@@ -980,7 +979,6 @@ int g_10069a8 = 0;
 char g_10069c0 = 0;
 int g_1007ce8[1] = {0};
 int g_1008540[1] = {0};
-int g_10085d0 = 0;
 float g_10092c0[16] = {0};
 float g_1009510 = 0;
 float g_1009530 = 0;
@@ -2074,6 +2072,7 @@ float g_fe75fc = 0;
 float g_fe7604 = 0;
 int g_fe7670 = 0;
 int g_fe7671 = 0;
+unsigned char g_fe798d = 0;
 int g_fe79a0 = 0;
 int g_fe79c4 = 0;
 int g_field_entry_count[4] = {0};
@@ -2166,7 +2165,6 @@ float gm_CannonSpreadAxisY = 0;
 float gm_CannonSpreadAxisZ = 0;
 int gm_CannonTowerSlotStates[8] = {0};
 int gm_CannonTowers[8] = {0};
-int gm_CannonTrajectoryPtr = 0;
 int gm_CardGamePlayers[2] = {0};
 int gm_CardGameSlots[24] = {0};
 int gm_CardGameState = 0;
@@ -3120,6 +3118,7 @@ char str_privillegien_arbeiter_ausweisen[1] = {0};
 char str_privillegien_prv_big[1] = {0};
 char str_privillegien_prv_small[1] = {0};
 char str_privillegien_prv_very_big[1] = {0};
+char str_privillegien_werbung1[22] = {0};
 char str_privillegien_werbung2[22] = {0};
 char str_project_game[1] = {0};
 char str_random_text_tag[1] = {0};
@@ -3768,11 +3767,6 @@ unsigned int __cdecl ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsign
 }
 
 int __cdecl ai_GatherEligibleEntities(char* a, int b, char* c, float d, float e, int f, unsigned short* g)
-{
-	return 0;
-}
-
-int __cdecl ai_IsEntityTurnActive(void* a)
 {
 	return 0;
 }
@@ -4822,6 +4816,10 @@ void __cdecl d3_BuildBasisMatrixFromDir(int b, int c, float* m)
 {
 }
 
+void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
+{
+}
+
 void __cdecl d3_ClearAuxSlotState(void)
 {
 }
@@ -5090,10 +5088,6 @@ void __cdecl d3_ReplaceObjectModel(char* e, int v)
 }
 
 void __cdecl d3_ResetSkyDomeNormals(int a, int b)
-{
-}
-
-void __cdecl d3_SetAnimFrame(int object, char* animState, int index)
 {
 }
 
@@ -5368,6 +5362,11 @@ int __cdecl gm_CalcTownSlotTargetStock(void)
 	return 0;
 }
 
+int __cdecl gm_CalcWerbungSteps(int a, int b)
+{
+	return 0;
+}
+
 int __cdecl gm_CanFireCannonShot(int a, int b, int c, int d, void* e, void* f)
 {
 	return 0;
@@ -5435,11 +5434,6 @@ int __cdecl gm_GetGedichtCount(void)
 }
 
 int __cdecl gm_GetJobTrainingAttributes(void)
-{
-	return 0;
-}
-
-int __cdecl gm_GetStraftatEvidenceOffer(unsigned int a, void* b, void* c, void* d, void* e)
 {
 	return 0;
 }
@@ -6203,3 +6197,4 @@ void __cdecl vfs_WriteInt(int a, int b)
  * src/Develop/DieGildeAddOn/game/spiel_data.c, game_float_constants.c)
  * into a client that compiles this translation unit.
  */
+
