@@ -77,8 +77,8 @@ void d2_FinishHistoryMissionDialog(int flags)
 		}
 	} else if (r == 0xff) {
 		gm_SelectedMissionIndex = -1;
-		m.id = ent->entity_id;
 		m.x10 = 1;
+		m.id = ent->entity_id;
 		h = cm_RequestSysMessage(10, &m);
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();

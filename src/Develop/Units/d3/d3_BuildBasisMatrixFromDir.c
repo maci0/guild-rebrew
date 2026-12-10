@@ -29,7 +29,7 @@ void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 	mat[4] = dotOffset * mat[8] + v[0];
 	mat[5] = dotOffset * mat[9] + v[1];
 	mat[6] = dotOffset * mat[10] + v[2];
-	if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
+	if (flt_1em7 > (float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5])) {
 		t = -mat[9];
 		mat[4] = t * mat[8] + d3_BasisUpX;
 		mat[5] = t * mat[9] + d3_BasisUpY;

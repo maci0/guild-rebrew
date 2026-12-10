@@ -50,6 +50,7 @@ void gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 	int j;
 	int newState;
 
+	ent = 0;
 	cnt = 0;
 	flag = 0;
 	if (gv_FindEntityGraveyardSlot(fromEntity, (void**) &ent, &found)) {

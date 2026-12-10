@@ -95,8 +95,8 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		return 0;
 	}
 	type = geb_type;
-	geb->type.c = geb_type;
 	rec = &prototypes[type];
+	geb->type.c = geb_type;
 	{
 	char buf[0x100];
 	char msg[0x200];

@@ -86,8 +86,8 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 				pkt[4] = 0x21;
 				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_EntityIdField +
 				                             e->filter_25.u16 * 0x21c);
-				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 				pkt[0x36] = 9;
+				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 				*(int*) (pkt + 0x58) = e->entity_id.s32;
 				*(int*) (pkt + 0x5c) = gm_ConvertUnitsToAmount(
 				    d2_GetControlValue(ctl),

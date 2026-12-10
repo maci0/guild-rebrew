@@ -66,5 +66,5 @@ int ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
 	*(int*) (msg + 0x214) = *(int*) (a2 + 4);
 	sprintf(text2, str_NPC_s_i_waehlt_s, a0 + 0x18, (int) *a0, text);
 	r = gm_CheckPrivilege(*(int*) (request + 4), a0, msg);
-	return (r & 0x60) == 0;
+	return 0 == (r & 0x60);
 }

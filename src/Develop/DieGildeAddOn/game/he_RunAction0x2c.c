@@ -105,7 +105,7 @@ void he_RunAction0x2c(char* action)
 	case 1:
 		waitId = ((HE_ACTION_RECORD*) action)->f_ac.s32;
 		msg = (unsigned char*) pkt;
-		memset(pkt, 0, sizeof pkt);
+		for (i = 0; i < (int)(sizeof(pkt) / sizeof((pkt)[0])); i++) pkt[i] = 0;
 		msg[0x74] = ((HE_ACTION_RECORD*) action)->f_c4.u8;
 		*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) action)->serial;
 		*(int*) (msg + 0x38) = ((HE_ACTION_RECORD*) action)->f_b0;

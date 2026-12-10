@@ -30,6 +30,7 @@ typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 /* ADDRESS: GOLDDE 0x0046c260 */
 AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 {
+	AI_TURN_ENTITY* ret;
 	ENTITY_SLOT* entity;
 	register char* h;
 	register ENTITY_SLOT* other;
@@ -45,7 +46,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 	entity = (ENTITY_SLOT*) entityArg;
 	if (entity->patrol_target == -1) {
 		if (entity->f_166.c == 0 && entity->grade.c == 0 && entity->entity_state.c != 5) {
-			return 0;
+			{ ret = (0); goto done; }
 		}
 		best = -1;
 		bestscore = 128.0f;
@@ -66,12 +67,12 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 			}
 		}
 		if (best == -1) {
-			return 0;
+			{ ret = (0); goto done; }
 		}
 		if (((signed char) gm_EntityRelationMatrix[best][entity->entity_index.u16] / 2
 		     + (signed char) gm_RelationDeltaMatrix[best][entity->entity_index.u16])
 		    >= -50 - ((int) gm_RandomMod(0x20) & 0xffff)) {
-			return 0;
+			{ ret = (0); goto done; }
 		}
 		b = 0;
 		cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
@@ -91,7 +92,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		cm_RequestChangeAttribute();
 		cm_RequestCopyEntityData(*(int*) (h + 4), entity->entity_id.s32, 0, 2);
 		he_NotifyFeudDeclared(entity, h);
-		return 0;
+		{ ret = (0); goto done; }
 	}
 	other = gm_LookupEntityRecordById(entity->patrol_target);
 	if ((entity->f_166.c == 0 && entity->grade.c == 0 && entity->entity_state.c != 5) || other == 0) {
@@ -112,7 +113,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		goto pulse2;
 	}
 	if ((unsigned char) entity->f_215.c > 3) {
-		return (AI_TURN_ENTITY*) other;
+		{ ret = ((AI_TURN_ENTITY*) other); goto done; }
 	}
 	b = ((int) gm_RandomMod(2) + 1);
 	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
@@ -122,10 +123,10 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 	}
 	cm_RequestChangeAttribute();
 	if ((int) (unsigned char) entity->f_215.c + b <= 3) {
-		return 0;
+		{ ret = (0); goto done; }
 	}
 	he_NotifyFeudEscalated(entity, other);
-	return (AI_TURN_ENTITY*) other;
+	{ ret = ((AI_TURN_ENTITY*) other); goto done; }
 
 reset:
 	b = 0;
@@ -145,7 +146,7 @@ reset:
 		cm_RequestCopyEntityData(entity->patrol_target, entity->entity_id.s32, 0x3c, 2);
 		he_NotifyFeudEnded(entity, other);
 	}
-	return 0;
+	{ ret = (0); goto done; }
 
 pulse:
 	b = 1;
@@ -154,7 +155,7 @@ pulse:
 	cm_AppendPacketFieldValue(1, 1, 0x215, &b);
 	cm_AppendPacketFieldDelta(1, 1, 0x218, &b2);
 	cm_RequestChangeAttribute();
-	return 0;
+	{ ret = (0); goto done; }
 
 pulse2:
 	b = (entity->f_216.c + 1);
@@ -163,6 +164,8 @@ pulse2:
 	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
 	cm_AppendPacketFieldDelta(1, 1, 0x218, &b2);
 	cm_RequestChangeAttribute();
-	return 0;
+	{ ret = (0); goto done; }
+done:
+	return ret;
 }
 unsigned char _dpad_7747b4[76];

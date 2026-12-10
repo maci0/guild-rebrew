@@ -317,12 +317,12 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		}
 		if (pmin) {
 			*pmin = lo;
-			if (!(d3_FrameMinDepth < lo))
+			if (!(lo > d3_FrameMinDepth))
 				d3_FrameMinDepth = lo;
 		}
 		if (pmax) {
 			*pmax = hi;
-			if (!(d3_FrameMaxDepth > hi))
+			if (!(hi < d3_FrameMaxDepth))
 				d3_FrameMaxDepth = hi;
 		}
 	}

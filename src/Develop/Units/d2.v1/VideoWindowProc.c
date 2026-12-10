@@ -44,7 +44,7 @@ long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, lo
 		break;
 	case 0x9021:
 		id = lp;
-		if (PollVideoEvents(id, (long*) &wp, &lp) == 1) {
+		if ((PollVideoEvents(id, (long*) &wp, &lp) - 1) == 0) {
 			CloseVideo(id);
 			DestroyWindow(hwnd);
 			return 0;

@@ -44,8 +44,8 @@ void d3_ResetSkyDomeVertices(char* sky, char flags)
 			sample = row * 8 + column;
 			vertices[sample][0] = screen_x;
 			vertices[sample][1] = screen_y;
-			vertices[sample][2] = 1.0f;
 			vertices[sample][3] = 1.0f;
+			vertices[sample][2] = 1.0f;
 			dome_samples[sample][3] = atan2(direction[0], direction[2]);
 			screen_x += column_step;
 		}

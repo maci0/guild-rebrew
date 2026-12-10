@@ -104,9 +104,9 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 			d2_DialogCloseRequested = 1;
 		}
 		if (*&d2_DialogButtonAction != -1 && msg.ctl == d2_CurrentElementId) {
-			*(int*) (msg.pkt + 0x20) = obj->entity_id.s32;
-			*(msg.pkt + 0x1c) = 0x39;
 			*(int*) (msg.pkt + 0x24) = -1;
+			*(msg.pkt + 0x1c) = 0x39;
+			*(int*) (msg.pkt + 0x20) = obj->entity_id.s32;
 			*(msg.pkt + 0x4e) = 9;
 			*(int*) (msg.pkt + 0x74) = obj->entity_id.s32;
 			*(int*) (msg.pkt + 0x70) = BRIBE_ENTITY_ID(gm_LocalPlayerSlot);

@@ -27,8 +27,8 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 	i = 0;
 	avg = 0.0f;
 	count = 0;
-	sum = 0.0f;
 	bonus = 0.0f;
+	sum = 0.0f;
 	typePrototype = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(int) *buildingData];
 	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;
 	e = gm_FindBuildingOwner((int) buildingData);

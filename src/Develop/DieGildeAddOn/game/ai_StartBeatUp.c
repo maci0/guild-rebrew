@@ -145,9 +145,9 @@ main:
 	}
 	out1->type = 7;
 	out1->a = ((ENTITY_SLOT*) entry)->entity_id.s32;
-	out1->b = 1;
-	out1->pad3 = vb;
 	out1->value = (rec.value * 2 + 1);
+	out1->pad3 = vb;
+	out1->b = 1;
 	return 0x18;
 copy_out:
 	*out1 = msg0;

@@ -84,8 +84,8 @@ int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* 
 		a.a = 0x12;
 		a.b = 0;
 		if (ai_SelectPrivilegeAction(actorKind, actor, 0, &a, &b)) {
-			*out1 = a;
 			*out2 = b;
+			*out1 = a;
 			return 0x27;
 		}
 	} else {
