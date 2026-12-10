@@ -37,15 +37,19 @@ void d3_TransposeMatrix4x4(float*, float*);
 
 char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 {
+	float* cam;
+	float m[16];
 	float px, py, pz;
 	float nx, ny;
-	float m[16];
-	float dx, dz, adx, adz;
-	double dy, maxStep;
-	float invMax, minBound, maxBound, mapSizeF;
+	float dx, dy, dz;
+	float adx, adz;
+	float invMax;
+	float minBound, maxBound, mapSizeF;
+	float stepX, stepY, stepZ;
 	int mapSize;
 	unsigned char* hmap;
-	char* cam;
+	int ix, iz;
+	float hval;
 
 	if (smap == 0) {
 		return 0;
@@ -58,38 +62,44 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	ny = ((float) sy - d3_ViewportCenterY) / *(float*) 0xfc2944;
 	d3_TransposeMatrix4x4((float*) (cam + 0x18c), m);
 	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
-	dy = (double) (m[1] * nx + m[5] * ny + m[9]) / (double) smap[5];
+	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
 	dz = (m[2] * nx + m[6] * ny + m[10]) / smap[6];
 	mapSize = ((int*) smap)[8];
 	hmap = ((unsigned char**) smap)[10];
 	adx = dx < 0.0f ? -dx : dx;
 	adz = dz < 0.0f ? -dz : dz;
 	if ((double) adx < 0.0001 && (double) adz < 0.0001) {
-		if (dy <= 0.0 || (double) hmap[mapSize * (int) pz + (int) px] >= (double) py) {
-			*outX = px;
-			*outY = pz;
+		ix = (int) px;
+		iz = (int) pz;
+		hval = (float) hmap[mapSize * iz + ix];
+		if (py <= hval) {
+			*outX = ix;
+			*outY = iz;
 			return 1;
 		}
 		return 0;
 	}
-	maxStep = (adx >= adz) ? (double) adx : (double) adz;
-	invMax = (1.0 / maxStep);
+	invMax = (float) (1.0 / ((adx >= adz) ? (double) adx : (double) adz));
 	minBound = (float) (-mapSize) * 0.75f;
 	maxBound = (float) mapSize * 1.75f;
-	mapSizeF = mapSize;
+	mapSizeF = (float) mapSize;
+	stepX = invMax * dx;
+	stepY = invMax * dy;
+	stepZ = invMax * dz;
 	while (px >= minBound && px < maxBound && pz > -maxBound && pz < maxBound) {
 		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
-			int ix = ((double) px + 0.5);
-			int iz = ((double) pz + 0.5);
-			if ((double) py <= (double) hmap[iz * mapSize + ix]) {
+			ix = (int) ((double) px + 0.5);
+			iz = (int) ((double) pz + 0.5);
+			hval = (float) hmap[iz * mapSize + ix];
+			if (py <= hval) {
 				*outX = ix;
 				*outY = iz;
 				return 1;
 			}
 		}
-		px += (float) ((1.0 / maxStep) * (double) dx);
-		py += (float) ((double) invMax * dy);
-		pz += (float) ((double) invMax * (double) dz);
+		px += stepX;
+		py += stepY;
+		pz += stepZ;
 	}
 	return 0;
 }
