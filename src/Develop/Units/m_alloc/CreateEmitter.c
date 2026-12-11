@@ -29,9 +29,9 @@ struct EMITTER_CONFIG {
 };
 
 extern EMITTER_CONFIG evt_DefaultEmitterConfig;
-extern int d3_BasisUpX;
-extern int d3_BasisUpY;
-extern int d3_BasisUpZ;
+extern float d3_BasisUpX;
+extern float d3_BasisUpY;
+extern float d3_BasisUpZ;
 extern float d3_ZeroVec4[4];
 
 void d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);

@@ -29,9 +29,9 @@ extern FILE* d2_ResourceFile;
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_capacity.h"
 #include "Develop/Units/d2.v1/d2_surface.h"
-extern int d2_DirtyRectBuffers;
-extern int d2_RedrawInfo1;
-extern int d2_RedrawInfo2;
+extern char* d2_DirtyRectBuffers;
+extern char* d2_RedrawInfo1;
+extern char* d2_RedrawInfo2;
 extern void* d2_DirtyRects;
 extern char* d2_ExcludedShapeNames;
 #ifndef REBREW_GOLD

@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_GroundplanElements[15];
-extern int d2_GroundplanMaskSurface;
+extern char* d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
 extern int d2_HudRightBarSurface;
 extern int d2_HudBottomRightSurface;
@@ -26,7 +26,7 @@ void d2_DestroyAllHudPanels(void)
 		}
 	}
 	if (d2_GroundplanMaskSurface != 0) {
-		d2_ReleaseSurface(d2_GroundplanMaskSurface);
+		d2_ReleaseSurface((int) d2_GroundplanMaskSurface);
 		d2_GroundplanMaskSurface = 0;
 	}
 	if (tp_d2_GroundplanSurface != 0) {
