@@ -34,7 +34,6 @@ void cm_RequestPlayAnimation(int entity_id, int anim_name, char count);
 int cm_FlushCommandQueue(void);
 #endif
 
-
 int cm_CheckCommandGroup(char* cmd_payload);
 int cm_ExKillSpieler(int cmd);
 extern unsigned char g_alchemy_entity_table[928];

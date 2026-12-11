@@ -5,7 +5,6 @@
  * and stores through it after the call, which MSVC 6 only emits when the callee
  * is defined in the same translation unit. Both bodies live in this file. */
 
-
 /* ADDRESS: GOLD 0x004c4450 */
 /* ADDRESS: GOLDTL 0x004c4dc0 */
 /* ADDRESS: GOLDDE 0x004b27d0 */

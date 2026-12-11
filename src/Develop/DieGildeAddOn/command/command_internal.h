@@ -61,7 +61,6 @@ extern void* gm_FindRecordById(int);
 
 /* __FILE__ string for LogMessageInternal calls in command.c */
 
-
 /* Entity query and search (correct signatures from spiel.c definitions) */
 extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern char* gm_AllocObjekt(int, int, int);
