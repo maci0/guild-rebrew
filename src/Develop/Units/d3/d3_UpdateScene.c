@@ -23,7 +23,7 @@
 extern int d3_ActiveScene;
 extern volatile int gm_GameTicks;
 extern int d3_CurrentContextIndex;
-extern int d3_ActiveCamera;
+extern char* d3_ActiveCamera;
 extern char d3_Initialized;
 
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (* cb)(char*, void*), void* ctx);

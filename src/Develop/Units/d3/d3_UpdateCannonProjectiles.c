@@ -41,7 +41,7 @@ typedef struct D3_PROJECTILE_SLOT {
 	int* data;
 } D3_PROJECTILE_SLOT;
 
-extern int gm_CannonTowers[];
+extern Slot170_7731b8 gm_CannonTowers[8];
 extern pos14_7f4c00 gm_GameTime;
 extern float flt_inv_60;
 int gm_GetElapsedMinutes(char*, char*);

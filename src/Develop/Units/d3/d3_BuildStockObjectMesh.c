@@ -12,8 +12,8 @@ long __stdcall D3DXWeldVertices(void* mesh, void* eps, int* adj_in, int* adj_out
                             int* face_remap, void** vert_remap);
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
-extern int d3_Direct3DDevice8;
-extern int d3_LastReleaseRefCount;
+extern void* d3_Direct3DDevice8;
+extern unsigned long d3_LastReleaseRefCount;
 
 typedef long(__stdcall* LockFn)(void*, int, void*);
 typedef long(__stdcall* UnlockFn)(void*);
@@ -36,7 +36,7 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
 
     r = 0;
     if (D3DXCreateMeshFVF(o->f_4c, o->f_4c * 3, 0x110, 0x112,
-                     d3_Direct3DDevice8, (int*) &mesh) < 0)
+                     (int) d3_Direct3DDevice8, (int*) &mesh) < 0)
         return r;
     o->f_27c = m_alloc(o->f_44 * 0xc,
                                              "d3io:StockObjectVertices");
@@ -104,7 +104,7 @@ int d3_BuildStockObjectMesh(D3_MESH* o)
     m_FreeTracked(buf);
     buf = 0;
     ((long(__stdcall*) (void*, int, int, int, int*)) (*mesh)[0x28 / 4])(
-        mesh, 0x660, 0x112, d3_Direct3DDevice8, &r);
+        mesh, 0x660, 0x112, (int) d3_Direct3DDevice8, &r);
     d3_LastReleaseRefCount = ((UnlockFn) (*mesh)[8 / 4])(mesh);
     return r;
 }

@@ -9,11 +9,11 @@ struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
 extern unsigned char d3_MissingLodFlag;
 extern VECTOR3 d3_SceneLightingVec;
-extern char* d3_ActiveScene;
+extern int d3_ActiveScene;
 extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
-extern char* d3_CurrentFloor;
-extern char* d3_InteriorSupermap;
+extern int d3_CurrentFloor;
+extern int* d3_InteriorSupermap;
 extern int d3_ShadowSupermapDepth;
 
 void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
@@ -104,7 +104,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			if (version >= 0x3a6c00b7) {
 				vfs_ReadDwordTL(s, &index);
 			}
-			*(int*) (d3_ActiveScene + 0xb4) = index;
+			*(int*) ((char*) d3_ActiveScene + 0xb4) = index;
 			vfs_ReadDwordTL(s, &fog_color);
 			vfs_ReadDword(s, &fog_a);
 			vfs_ReadDword(s, &fog_b);
@@ -170,7 +170,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 		vfs_ReadByte(s, &present);
 		if (present != 0) {
-			d3_CurrentFloor = d3_int_io_LoadFloor(s, version);
+			d3_CurrentFloor = (int) d3_int_io_LoadFloor(s, version);
 		}
 		obj = d3_ObjectListHead;
 		while (obj != d3_SceneObjectSentinel) {
@@ -209,7 +209,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	}
 	if (d3_CurrentFloor == 0) {
 		if (d3_InteriorSupermap != 0) {
-			d3sm_Rebuild(d3_InteriorSupermap, 0);
+			d3sm_Rebuild((char*) d3_InteriorSupermap, 0);
 		} else {
 			d3_InteriorSupermap = d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
 		}
@@ -217,21 +217,21 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		gv_Free3Fields((int*) d3_InteriorSupermap);
 		d3_InteriorSupermap = 0;
 	}
-	universe = d3_ActiveScene;
+	universe = (char*) d3_ActiveScene;
 	if (*(int*) (universe + 0xb4) == 0) {
 		*(int*) (universe + 0xb4) = d3_CurrentFloor != 0 ? 128 : 64;
-		universe = d3_ActiveScene;
+		universe = (char*) d3_ActiveScene;
 	}
 	if (d3_CurrentFloor != 0) {
-		*(char**) (universe + 0xac) = d3_CurrentFloor;
+		*(char**) (universe + 0xac) = (char*) d3_CurrentFloor;
 	}
 	d3_ReloadSceneTextureSurfaces(progress);
 	d3_SceneRenderLock--;
 	if (filename != 0) {
-		strncpy(d3_ActiveScene, filename, 0x7f);
+		strncpy((char*) d3_ActiveScene, filename, 0x7f);
 	}
-	*(unsigned char*) (d3_ActiveScene + 0x3d4) = 1;
-	*(int*) (d3_ActiveScene + 0x3d8) = 0;
+	*(unsigned char*) ((char*) d3_ActiveScene + 0x3d4) = 1;
+	*(int*) ((char*) d3_ActiveScene + 0x3d8) = 0;
 	return 1;
 }
 /* Layout scaffolding: shifts the next source object to its reference

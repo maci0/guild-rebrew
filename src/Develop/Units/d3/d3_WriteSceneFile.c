@@ -5,7 +5,8 @@
 extern char str_wb[3];
 extern char* d3_MegaCamera;
 extern int g_fc52f0;
-extern int d3_SceneAmbientColor;
+#include "Develop/client_types.h"
+extern VECTOR3 d3_SceneAmbientColor;
 extern void* vfs_RootDir;
 int vfs_Tfopen(char*, const char*, int);
 void vfs_WriteDword(int, unsigned int);
@@ -35,7 +36,7 @@ void d3_WriteSceneFile(char* path, int supplied)
     vfs_WriteDword(stream, 0x3a6c00bb);
     vfs_WriteCString(stream, d3_MegaCamera);
     vfs_WriteDword(stream, *(unsigned int*) 0x5fcc74);
-    vfs_WriteVec3(stream, &d3_SceneAmbientColor);
+    vfs_WriteVec3(stream, (int*) &d3_SceneAmbientColor);
     vfs_WriteVec3(stream, (int*) 0x633b1c);
     vfs_WriteDword(stream, *(unsigned int*) (d3_ActiveScene + 0xb4));
     vfs_WriteDword(stream, *(unsigned int*) 0x6334a0);

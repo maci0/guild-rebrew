@@ -3,8 +3,9 @@
 void d3_SaveObjectKeyframe(void);
 int d3_VisitSceneObjects(int, int, int, int, int);
 
-extern char d3_SceneAmbientColor[];
-extern float d3_SceneLightingVec;
+#include "Develop/client_types.h"
+extern VECTOR3 d3_SceneAmbientColor;
+extern VECTOR3 d3_SceneLightingVec;
 /* ADDRESS: GOLDTL 0x00445ec0 */
 void d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
 {
@@ -17,12 +18,12 @@ void d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
 	}
 	d3_VisitSceneObjects(d3_ActiveScene, 0, arg, (int) d3_SaveObjectKeyframe, idx);
 	base = idx * 96;
-	t1 = *(int*) d3_SceneAmbientColor;
+	t1 = *(int*) &d3_SceneAmbientColor.x;
 	t2 = *(int*) &d3_SceneAmbientColorG;
 	*(int*) (base + 0x1041d80) = t1;
 	t1 = *(int*) &d3_SceneAmbientColorB;
 	*(int*) (base + 0x1041d84) = t2;
-	t2 = *(int*) &d3_SceneLightingVec;
+	t2 = *(int*) &d3_SceneLightingVec.x;
 	*(int*) (base + 0x1041d88) = t1;
 	t1 = *(int*) 0x6b86c8;
 	*(int*) (base + 0x1041d8c) = t2;

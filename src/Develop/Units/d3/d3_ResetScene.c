@@ -8,7 +8,7 @@ typedef void (* D3_NODE_CLEANUP_FN)(char* node);
 extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern int d3_MegaCamera;
+extern char* d3_MegaCamera;
 
 void d3_SelectSceneContext(int a, int b);
 void d3_DisposeObject(char* p);

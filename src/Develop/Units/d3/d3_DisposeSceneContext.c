@@ -14,7 +14,7 @@ typedef struct {
 
 #include "Develop/client_types.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern int d3_MegaCamera;
+extern char* d3_MegaCamera;
 
 void d3_ClearSceneState(void);
 void d3_SelectSceneContext(int, int);

@@ -35,7 +35,7 @@ extern VECTOR3 d3_SceneLightingVec;
 VECTOR3 d3_SceneAmbientColor = { 200.0f };
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern char d3_CurrentLightingPreset[];
-extern int d3_MegaCamera;
+extern char* d3_MegaCamera;
 extern char* d3_SideViewCamera;
 extern char* d3_FrontViewCamera;
 extern char* d3_TopViewCamera;
@@ -123,9 +123,9 @@ void d3_ClearSceneState(void)
 		}
 	}
 	d3_MegaCamera = 0;
-	(*(int*)&d3_SideViewCamera) = 0;
-	(*(int*)&d3_FrontViewCamera) = 0;
-	(*(int*)&d3_TopViewCamera) = 0;
+	d3_SideViewCamera = 0;
+	d3_FrontViewCamera = 0;
+	d3_TopViewCamera = 0;
 	d3_CreateSceneCameras();
 	d3_UniverseStateFlags = 0;
 	g_67a37c = 4;

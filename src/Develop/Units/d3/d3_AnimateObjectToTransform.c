@@ -8,7 +8,7 @@ typedef struct D3_ANIM_KEYFRAME {
 	float rotation[3];
 	char unknown_020[0x58 - 0x20];
 } D3_ANIM_KEYFRAME;
-extern int d3_ActiveCamera;
+extern char* d3_ActiveCamera;
 extern int d3_CameraAnimating;
 extern float d3_CameraTargetPos[3];
 extern float g_14ce890[3];

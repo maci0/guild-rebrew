@@ -46,7 +46,7 @@ extern int d3_CamDragSavedMouseRight;
 extern int d3_CamDragSavedMouseBottom;
 extern int d3_CamDragSavedMouseLeft;
 extern int d3_CamDragSavedMouseTop;
-extern int d3_ActiveCamera;
+extern char* d3_ActiveCamera;
 extern short io_PolledCursorState;
 extern short io_PolledCursorY;
 extern int io_LeftButtonHeld;
@@ -73,7 +73,7 @@ extern double dbl_2_div_33;
 extern float flt_0_0035;
 extern float flt_0_0015;
 extern float flt_neg_2000_div_3;
-extern char* d3_ActiveScene;
+extern int d3_ActiveScene;
 extern unsigned short gm_LocalPlayerSlot;
 extern float d3_CamLastTrackedPosX;
 extern float d3_CamLastTrackedPosY;
@@ -288,8 +288,8 @@ predict:
 	v.y = cam->pos.y;
 	v.z = cam->pos.z + q.z;
 	if (CompareVector3WithinTolerance(&d3_CamLastTrackedPosX, (float*) &v, 0.1f) == 0) {
-		if (*(int*) (d3_ActiveScene + 0xb0) != 0) {
-			ent = *(char**) (d3_ActiveScene + 0xb0);
+		if (*(int*) ((char*) d3_ActiveScene + 0xb0) != 0) {
+			ent = *(char**) ((char*) d3_ActiveScene + 0xb0);
 			t = *(float*) ent + *(float*) (ent + 0x10) * flt_20_0;
 			if (v.x < t) {
 				v.x = t;

@@ -3,7 +3,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 extern volatile int gm_GameTicks;
-extern int d3_SceneAmbientColor;
+#include "Develop/client_types.h"
+extern VECTOR3 d3_SceneAmbientColor;
 
 typedef struct D3_OBJECT_LIGHT_QUERY {
 	char* ref;
@@ -53,7 +54,7 @@ char d3_UpdateObjectLighting(char* o)
 	*(int*) 0x633b18 = 0;
 	p = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
-		*(int*) (p + 0x30) = d3_SceneAmbientColor;
+		*(int*) (p + 0x30) = *(int*) &d3_SceneAmbientColor.x;
 		*(int*) (p + 0x34) = *(int*) &d3_SceneAmbientColorG;
 		*(int*) (p + 0x38) = *(int*) &d3_SceneAmbientColorB;
 	}

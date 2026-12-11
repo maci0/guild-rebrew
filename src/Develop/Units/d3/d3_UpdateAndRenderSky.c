@@ -50,7 +50,7 @@ struct D3_SKY_DEV {
 };
 #pragma pack(pop)
 
-extern char* d3_Direct3DDevice8;
+extern void* d3_Direct3DDevice8;
 extern unsigned char d3_LightingEnabled;
 extern unsigned char d3_WBufferEnabled;
 int d3_RebuildSkyDomeMesh(D3_SKY_DOME_STATE*);

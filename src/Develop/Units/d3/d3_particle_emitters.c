@@ -102,7 +102,7 @@ typedef struct EMITTER_TEXTURE_INFO {
 
 #pragma data_seg(".text")
 #include <stdlib.h>
-extern float d3_TwoPi;
+extern char d3_TwoPi[];
 
 #define STRIDE_453470 0x54
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x448510 / 0x448d20: addresses read from its body */
@@ -161,11 +161,11 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int t)
 			if ((e->d4 & 0x80) && !(e->d5 & 2))
 				continue;
 			cnt++;
-			p->f10 = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
-			p->f14 = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
-			p->f18 = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
-			p->f1c = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
-			p->f0c = (float) rand() * *(float*) ADDR_662A18 * d3_TwoPi;
+			p->f10 = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->f14 = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->f18 = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->f1c = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
+			p->f0c = (float) rand() * *(float*) ADDR_662A18 * *(float*) d3_TwoPi;
 			p->f50 = (i % den);
 			p->f4e = ((rand() & e->d3) + e->d2);
 			p->f4d = ((rand() & e->d3) + e->d1);

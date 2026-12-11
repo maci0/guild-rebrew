@@ -1,4 +1,4 @@
-extern char* d3_CurrentFloor;
+extern int d3_CurrentFloor;
 extern char gm_GameTime[];
 
 #if defined(REBREW_GOLD)
@@ -72,9 +72,9 @@ void d3_UpdateTerrainSeasonTextures(void)
 			}
 			sprintf(name, "%s_SNOW", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
-				d3_ReloadFloorTextureSlot(d3_CurrentFloor, name, i);
+				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, name, i);
 			} else {
-				d3_ReloadFloorTextureSlot(d3_CurrentFloor, buf, i);
+				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, buf, i);
 			}
 		}
 		return;
@@ -114,9 +114,9 @@ void d3_UpdateTerrainSeasonTextures(void)
 			}
 			sprintf(name, "%s_HERBST", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
-				d3_ReloadFloorTextureSlot(d3_CurrentFloor, name, i);
+				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, name, i);
 			} else {
-				d3_ReloadFloorTextureSlot(d3_CurrentFloor, buf, i);
+				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, buf, i);
 			}
 		}
 		return;
@@ -156,9 +156,9 @@ void d3_UpdateTerrainSeasonTextures(void)
 			}
 			sprintf(name, "%s_FRUEHLING", buf);
 			if (d3_ResolveTexturePath(name) != 0) {
-				d3_ReloadFloorTextureSlot(d3_CurrentFloor, name, i);
+				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, name, i);
 			} else {
-				d3_ReloadFloorTextureSlot(d3_CurrentFloor, buf, i);
+				d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, buf, i);
 			}
 		}
 		return;
@@ -198,7 +198,7 @@ void d3_UpdateTerrainSeasonTextures(void)
 			if (q != 0) {
 				*q = 0;
 				if (d3_ResolveTexturePath(buf) != 0) {
-					d3_ReloadFloorTextureSlot(d3_CurrentFloor, buf, i);
+					d3_ReloadFloorTextureSlot((char*) d3_CurrentFloor, buf, i);
 				}
 			}
 		}

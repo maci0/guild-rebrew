@@ -13,7 +13,7 @@ typedef struct D3_PICK_CELL {
 	char pad2[5];
 } D3_PICK_CELL;
 
-extern void* d3_ActiveCamera;
+extern char* d3_ActiveCamera;
 extern char d3_D3DViewport[];
 extern float d3_ProjectionMatrix[16];
 extern float d3_FrameMaxDepth;

@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-extern char d3_ActiveScene[];
+extern int d3_ActiveScene;
 
 int d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
 void d3_VisitSceneObjects(int, int, int, int, int);
@@ -9,7 +9,7 @@ void d3_VisitSceneObjects(int, int, int, int, int);
 void d3_VisitObjectAttachments(int a, int b)
 {
 	if (a != 0) {
-		d3_VisitSceneObjectsUntilStopped(*(int*) d3_ActiveScene, a, 0x240, (int) d3_SetObjectColorCallback, b);
+		d3_VisitSceneObjectsUntilStopped(d3_ActiveScene, a, 0x240, (int) d3_SetObjectColorCallback, b);
 	}
 }
 #else
@@ -20,6 +20,6 @@ void d3_VisitObjectAttachments(int a1, int a2)
 	if (a1 == 0) {
 		return;
 	}
-	d3_VisitSceneObjects(*(int*) &d3_ActiveScene, a1, 0x240, (int) d3_SetObjectColorCallback, a2);
+	d3_VisitSceneObjects(d3_ActiveScene, a1, 0x240, (int) d3_SetObjectColorCallback, a2);
 }
 #endif

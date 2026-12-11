@@ -31,10 +31,10 @@ extern int d3_FreeCamLastMouseY;
 extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
-extern int d3_ActiveCamera;
+extern char* d3_ActiveCamera;
 
 void io_SetMouseCursorPos(int x, int y);
-char d3_StepObjectBasisTransform(int obj, float* a1, float* a2, int g, char* a5,
+char d3_StepObjectBasisTransform(int obj, float* a1, float* a2, char* g, char* a5,
 	char* a6);
 void d3_SetNodePosition(int h, char* p);
 void d3_SetObjectRotation(int h, char* p);

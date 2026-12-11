@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_draw_part_gold.h"
 void* d3_SelectObjectLod(void*);
 int d3_BuildViewMatrix(void*, int, int, void*);
-extern int d3_ActiveCamera;
+extern char* d3_ActiveCamera;
 
 void d3_UpdateObjectLodMesh(void *obj)
 {

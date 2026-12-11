@@ -5,7 +5,7 @@ extern unsigned short d2_CursorStateId;
 extern short io_ActiveCursorX;
 extern int d2_InteriorBuilding;
 extern int d2_VisitedBuilding;
-extern int d3_ActiveCamera;
+extern char* d3_ActiveCamera;
 extern volatile int gm_GameTicks;
 extern int io_MouseLeftBound;
 extern int d3_ActiveScene;
@@ -267,9 +267,9 @@ done:
 		q[2] = d[1] * cos(-step) - d[0] * sin(-step);
 	}
 	q[1] = 0.0f;
-	v[0] = *(float*) (d3_ActiveCamera + 0x4c) + q[0];
-	v[1] = *(float*) (d3_ActiveCamera + 0x50);
-	v[2] = *(float*) (d3_ActiveCamera + 0x54) + q[2];
+	v[0] = *(float*) ((char*) d3_ActiveCamera + 0x4c) + q[0];
+	v[1] = *(float*) ((char*) d3_ActiveCamera + 0x50);
+	v[2] = *(float*) ((char*) d3_ActiveCamera + 0x54) + q[2];
 	if (CompareVector3WithinTolerance((float*) PAN_773E24, v, 0.1f) == 0) {
 		char* obj;
 		float t;

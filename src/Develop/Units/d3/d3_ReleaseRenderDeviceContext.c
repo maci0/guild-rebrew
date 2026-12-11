@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char d3_LastReleaseRefCount[];
+extern unsigned long d3_LastReleaseRefCount;
 typedef struct {
 	int (*f0)(void);
 	int (*f1)(void);
@@ -38,12 +38,12 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 				*(int*) (e - 4) = 0;
 				p = (int*) *(int*) (e - 0x18);
 				if (p != 0) {
-					*(int*) &d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) (e - 0x18) = 0;
 				}
 				p = (int*) *(int*) (e - 0x14);
 				if (p != 0) {
-					*(int*) &d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) (e - 0x14) = 0;
 				}
 			}
@@ -51,12 +51,12 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 			for (k = 0; k < 8; k++) {
 				p = (int*) *(int*) (s - 4);
 				if (p != 0) {
-					*(int*) &d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) (s - 4) = 0;
 				}
 				p = (int*) *(int*) s;
 				if (p != 0) {
-					*(int*) &d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
+					d3_LastReleaseRefCount = ((D3_RENDER_CTX_VTBL*) *p)->release(p);
 					*(int*) s = 0;
 				}
 				if (*(int*) (s - 0x14) != 0) {

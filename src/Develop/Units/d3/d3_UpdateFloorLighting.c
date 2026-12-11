@@ -9,8 +9,9 @@ extern float flt_0_0; /* 0.0f */
 extern float flt_neg_4_0;
 extern double dbl_neg_1023_0;
 extern float d3_UnitAxisVectors[3];
-extern float d3_SceneAmbientColor;
-extern float d3_SceneLightingVec;
+#include "Develop/client_types.h"
+extern VECTOR3 d3_SceneAmbientColor;
+extern VECTOR3 d3_SceneLightingVec;
 extern float g_6b86c8;
 extern float g_6b86cc;
 extern float d3_FloorLightFalloffTable[0x400];
@@ -181,7 +182,7 @@ void d3_UpdateFloorLighting(char* a0)
 								shade = (b0 & 0x7f);
 								shade += shade;
 								if (b0 & 0x80) {
-									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor + d3_SceneLightingVec);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x + d3_SceneLightingVec.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
@@ -194,7 +195,7 @@ void d3_UpdateFloorLighting(char* a0)
 										blu = 0xff;
 									}
 								} else {
-									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
@@ -237,7 +238,7 @@ void d3_UpdateFloorLighting(char* a0)
 								shade = (b0 & 0x7f);
 								shade += shade;
 								if (b0 & 0x80) {
-									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor + d3_SceneLightingVec);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x + d3_SceneLightingVec.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}
@@ -250,7 +251,7 @@ void d3_UpdateFloorLighting(char* a0)
 										blu = 0xff;
 									}
 								} else {
-									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor);
+									red = (shade * *(float*) (self + 0x90) + d3_SceneAmbientColor.x);
 									if ((unsigned int) red > 0xff) {
 										red = 0xff;
 									}

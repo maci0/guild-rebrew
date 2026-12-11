@@ -4,10 +4,10 @@
 #include <string.h>
 extern void* vfs_RootDir;
 extern unsigned char g_6339e4;
-extern char* d3_ActiveScene;
+extern int d3_ActiveScene;
 extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
-extern char* d3_CurrentFloor;
+extern int d3_CurrentFloor;
 extern char* g_fc52f0;
 extern float g_5fcc74;
 extern float g_633b1c;
@@ -98,7 +98,7 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 			if (version >= 0x3a6c00b7) {
 				vfs_ReadDword(s, &index);
 			}
-			*(int*) (d3_ActiveScene + 0xb4) = index;
+			*(int*) ((char*) d3_ActiveScene + 0xb4) = index;
 			vfs_ReadDword(s, &fog_color);
 			vfs_ReadDword(s, &fog_a);
 			vfs_ReadDword(s, &fog_b);
@@ -164,7 +164,7 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 		}
 		vfs_ReadByte(s, &present);
 		if (present != 0) {
-			d3_CurrentFloor = d3_int_io_LoadFloor(s, version);
+			d3_CurrentFloor = (int) d3_int_io_LoadFloor(s, version);
 		}
 		obj = g_fc52f0;
 		while (obj != d3_SceneRootSentinel) {
@@ -215,20 +215,20 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 			(*(char**) 0x633df8) = 0;
 		}
 	}
-	universe = d3_ActiveScene;
+	universe = (char*) d3_ActiveScene;
 	if (*(int*) (universe + 0xb4) == 0) {
 		*(int*) (universe + 0xb4) = d3_CurrentFloor != 0 ? 128 : 64;
-		universe = d3_ActiveScene;
+		universe = (char*) d3_ActiveScene;
 	}
 	if (d3_CurrentFloor != 0) {
-		*(char**) (universe + 0xac) = d3_CurrentFloor;
+		*(char**) (universe + 0xac) = (char*) d3_CurrentFloor;
 	}
 	d3_ReloadAllTextures(0, progress);
 	d3_SceneRenderLock--;
 	if (filename != 0) {
-		strncpy(d3_ActiveScene, filename, 0x7f);
+		strncpy((char*) d3_ActiveScene, filename, 0x7f);
 	}
-	*(unsigned char*) (d3_ActiveScene + 0x3d4) = 1;
-	*(int*) (d3_ActiveScene + 0x3d8) = 0;
+	*(unsigned char*) ((char*) d3_ActiveScene + 0x3d4) = 1;
+	*(int*) ((char*) d3_ActiveScene + 0x3d8) = 0;
 	return 1;
 }
