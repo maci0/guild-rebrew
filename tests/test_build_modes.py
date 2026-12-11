@@ -52,6 +52,13 @@ def _split_segments(stripped: str) -> list[str]:
         char = stripped[index]
         if quote:
             buf.append(char)
+            # Backslash escapes the next char inside double quotes only
+            # (`echo "a\"; cmake --build x"` keeps the `;` quoted). Single
+            # quotes have no escapes in shell, so `\'` there closes.
+            if char == "\\" and quote == '"' and index + 1 < len(stripped):
+                buf.append(stripped[index + 1])
+                index += 2
+                continue
             if char == quote:
                 quote = ""
             index += 1
@@ -66,10 +73,12 @@ def _split_segments(stripped: str) -> list[str]:
             buf = []
             index += 1
             continue
-        if char == "&" and stripped[index + 1 : index + 2] == "&":
+        if char == "&":
+            # `&&` and a lone `&` (background) both separate commands:
+            # flags after a lone `&` belong to the next command, not this one.
             segments.append("".join(buf))
             buf = []
-            index += 2
+            index += 2 if stripped[index + 1 : index + 2] == "&" else 1
             continue
         if char == "|":
             segments.append("".join(buf))
@@ -92,7 +101,7 @@ def _echo_quotes_only(segment: str) -> bool:
 
 def _invocation_segments(line: str, rel: str) -> list[str]:
     # One invocation per segment: flags credit only the build in their own
-    # `;`/`&&`/`||`/`|` segment. `--config Release` in a later echo or a
+    # `;`/`&&`/`&`/`||`/`|` segment. `--config Release` in a later echo or a
     # trailing comment must not credit an earlier bare build.
     stripped = line.lstrip()
     if stripped.startswith("#") and not rel.startswith("cmake/toolchain-"):
@@ -271,14 +280,31 @@ def _read_build_text(path: Path) -> str:
     return _BUILD_TEXT_CACHE[path]
 
 
-# A configure is `cmake -S/-B ...` or `cmake --preset ...`; both
-# spellings take the tree's default build type unless Release is named.
-# `-S.`/`-B<dir>` glue the value to the flag, so `-S`/`-B` need not be
-# followed by space/`=`.
+# A configure is `cmake -S/-B ...`, a bare `cmake <dir>` (path as the
+# first argument), or `cmake --preset ...`; all take the tree's default
+# build type unless Release is named. `-S.`/`-B<dir>` glue the value to
+# the flag, so `-S`/`-B` need not be followed by space/`=`. `cmake -P
+# <script>` runs a script and takes no build type, so it is not a
+# configure. The bare-dir form anchors the path as the first word after
+# `cmake` (`cmake ..`, `cmake ../build`, `cmake .`, optionally followed
+# by flags). Anchoring only to a path anywhere on the line read every
+# prose `cmake` mention (file lists, `cmake --version`, a `cmake-lint`
+# flag) as a configure and demanded Release for it; an unanchored first
+# word still read a later `./x` echo argument or `.scratch/...` redirect
+# as the dir, so `cmake` must be the segment's first word (after an
+# optional `uv run`/`uvx` wrapper).
 _CMAKE_CONFIGURE_RE = re.compile(
     r"(?:\bcmake\b|\bCMAKE_COMMAND\b)[^\n]*"
     r"(?:(?:\s|^)-[SB](?:\s|=|\S)|(?:\s|^)--preset(?:\s|=|$))"
 )
+_CMAKE_BARE_DIR_RE = re.compile(
+    r"^\s*(?:uv\s+(?:run\s+(?:--frozen\s+)?|x\s+)?(?:--\S+\s+)*)?(?:\S+/)?cmake\s+(?:\.\./|\.\.|/|\.|~)[\w./-]*"
+)
+# `cmake -P <script>` runs a script and takes no build type: the bare-dir
+# pattern above reads only a first-word path, and the existing `-P`
+# exclusion in `_plain_segments` keeps a script invocation out even
+# though its path could sit in first-word position after the flag.
+_CMAKE_SCRIPT_RE = re.compile(r"(?:^|\s)-P(?:\s|=|\S)")
 
 
 def _cmake_configure_lines(text: str) -> list[str]:
@@ -323,13 +349,17 @@ def _plain_segments(line: str, rel: str) -> list[str]:
             continue
         if not rel.startswith("cmake/toolchain-"):
             segment = segment.split("#", 1)[0]
-        if _CMAKE_CONFIGURE_RE.search(segment):
+        if _CMAKE_SCRIPT_RE.search(segment) and not re.search(r"--preset(?:\s|=|$)", segment):
+            continue
+        if _CMAKE_CONFIGURE_RE.search(segment) or _CMAKE_BARE_DIR_RE.search(segment):
             segments.append(segment)
     return segments
 
 
 _BUILD_TYPE_ASSIGN_RE = re.compile(
-    r"(?:^|\s)-D\s*CMAKE_BUILD_TYPE\s*=\s*(['\"]?)([^\s'\")]+)\1|(?:^|\s)-UCMAKE_BUILD_TYPE\b"
+    r"(?:^|\s)-D\s*['\"]?CMAKE_BUILD_TYPE(?:\s*:\s*[A-Za-z_]+)?\s*=\s*(['\"]?)([^\s'\")]*)\1"
+    r"|(?:^|\s)-D\s*['\"]?CMAKE_BUILD_TYPE(?:\s*:\s*[A-Za-z_]+)?(?:\s|$|['\"])"
+    r"|(?:^|\s)-U\s*['\"]?CMAKE_BUILD_TYPE\b"
 )
 
 
@@ -337,8 +367,11 @@ def _names_release_configure(segment: str) -> bool:
     # CMake takes the last `-D` (verified: Release then Debug configures
     # Debug) and `-U` unsets, so the effective value is the last
     # assignment, and an unset after it leaves the generator default.
-    # `-D NAME=VAL` (separate word) is the same assignment. A substring
-    # check passed `=ReleaseX` and `=Release ... =Debug` unchecked.
+    # `-D NAME=VAL` (separate word), the typed `-D NAME:TYPE=VAL`, and a
+    # quoted name `-D"NAME=VAL"` are the same assignment; a valueless
+    # `-D NAME` or `-DNAME=` assigns empty. A substring check passed
+    # `=ReleaseX` and `=Release ... =Debug` unchecked. The first
+    # alternative captures the value; the other two leave group 2 empty.
     effective: str | None = None
     for match in _BUILD_TYPE_ASSIGN_RE.finditer(segment):
         effective = match.group(2)  # None for a `-U` unset
@@ -372,6 +405,23 @@ def test_documented_configures_name_shipped_mode() -> None:
     )
     assert not _names_release_configure("cmake -B b -DCMAKE_BUILD_TYPE=Release -UCMAKE_BUILD_TYPE")
     assert _names_release_configure("cmake -B b -UCMAKE_BUILD_TYPE -DCMAKE_BUILD_TYPE=Release")
+    # Typed (`NAME:TYPE=VAL`), quoted-name (`-D"NAME=VAL"`), empty-value,
+    # and valueless spellings assign like the plain form: the last one
+    # wins, so a typed Debug (or empty) after Release must fail, and a
+    # lone typed Release must pass. A glued-only pattern missed every
+    # one but plain `=Release`, passing a documented Debug outright.
+    assert _names_release_configure("cmake -B b -DCMAKE_BUILD_TYPE:STRING=Release")
+    assert not _names_release_configure(
+        "cmake -B b -DCMAKE_BUILD_TYPE=Release -DCMAKE_BUILD_TYPE:STRING=Debug"
+    )
+    assert _names_release_configure('cmake -B b -D"CMAKE_BUILD_TYPE=Release"')
+    assert not _names_release_configure(
+        'cmake -B b -DCMAKE_BUILD_TYPE=Release -D"CMAKE_BUILD_TYPE=Debug"'
+    )
+    assert not _names_release_configure("cmake -B b -DCMAKE_BUILD_TYPE=Release -DCMAKE_BUILD_TYPE=")
+    assert not _names_release_configure("cmake -B b -DCMAKE_BUILD_TYPE=Release -DCMAKE_BUILD_TYPE")
+    assert not _names_release_configure("cmake -B b -D CMAKE_BUILD_TYPE")
+    assert not _names_release_configure("cmake -B b -DCMAKE_BUILD_TYPE=Release -U CMAKE_BUILD_TYPE")
 
 
 def test_documented_builds_name_shipped_mode() -> None:
@@ -427,10 +477,16 @@ def test_documented_builds_name_parallelism() -> None:
         "cmake -S. -B build",
         "cmake --preset=dev",
         "cmake --preset dev",
+        "cmake ..",
+        "cmake ../build",
+        "cmake .",
     ):
-        assert _CMAKE_CONFIGURE_RE.search(conf), conf
         segments = _plain_segments(conf, "docs/build.md")
         assert segments and all("-DCMAKE_BUILD_TYPE=Release" not in s for s in segments), conf
+    # `cmake -P <script>` runs a script and takes no build type: not a
+    # configure, so the bare-dir alternative must not read the script
+    # path as a source dir and demand Release for it.
+    assert not _plain_segments("cmake -P ../script.cmake", "docs/build.md")
 
 
 def test_untracked_build_surfaces_are_scanned() -> None:
@@ -495,6 +551,7 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
         "cmake --build build --config Release --parallel 8; cmake --build build2",
         "echo x | cmake --build build",
         "cmake --build build --config Release; cmake --build build2 --parallel 8",
+        "cmake --build build & echo --config Release --parallel 8 done",
     ]
     for line in mixed:
         segments = _invocation_segments(line, "docs/build.md")
@@ -506,6 +563,10 @@ def test_cmake_build_detection_covers_spelling_variants() -> None:
     # later Debug. A quoted separator stays inside its echo argument.
     assert not _names_release("cmake --build b --config Release --config Debug")
     assert not _is_invocation('echo "a; cmake --build build"', "docs/build.md")
+    # An escaped quote keeps the separator quoted (`echo "a\"; ..."` prints
+    # the `;`), so nothing here runs; judged naively it judged the text
+    # after the `;` as a bare build.
+    assert not _is_invocation('echo "a\\"; cmake --build build"', "docs/build.md")
     assert not _plain_segments('echo "a; cmake -B build"', "docs/build.md")
     assert _plain_segments("echo done; cmake -B build", "docs/build.md")
     assert _plain_segments("echo done && cmake -B build", "docs/build.md")

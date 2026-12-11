@@ -282,9 +282,12 @@ build_rc=0
 cmake --build build --config Release --parallel "$(nproc)" > .scratch/gate-build.log 2>&1 || build_rc=$?
 # Count from the failure class, not MSVC printed wording: MSVC wording is the
 # exit code's job; this line only names how many errors the log holds.
+# Anchored at line start (after an optional `file(line) : ` prefix) so a
+# warning or echo naming "error C1000"/"error LNK..." mid-line cannot inflate
+# the count, while a renamed message after the code still counts.
 # `grep -c` exits 1 on no match, so `|| true` keeps the count without masking
 # a real cmake failure (build_rc above still governs).
-errs=$(grep -cE "error C[0-9]+|error LNK" .scratch/gate-build.log || true)
+errs=$(grep -cE "^[^:]*\([0-9]+\) ?: (fatal )?error (C[0-9]+|LNK[0-9]+)|^(fatal )?error (C[0-9]+|LNK[0-9]+)" .scratch/gate-build.log || true)
 echo "compile/link errors: $errs   cmake exit: $build_rc  (full log: .scratch/gate-build.log)"
 if [ "$build_rc" -ne 0 ]; then
     # Wording-independent failure: the exit code is the verdict. A grep miss
