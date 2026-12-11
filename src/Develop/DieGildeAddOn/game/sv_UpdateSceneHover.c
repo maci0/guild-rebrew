@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-extern unsigned short d2_CursorStateId;
+extern short d2_CursorStateId;
 extern int sv_HoverCursorX;
 extern int sv_HoverCursorY;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -75,7 +75,7 @@ void sv_UpdateSceneHover(void)
 	unsigned int idx;
 
 	d2_HoveredSceneObject = 0;
-	w = d2_CursorStateId;
+	w = (unsigned short) d2_CursorStateId;
 	if (w >= 1 && w <= 8) {
 		d2_HoveredSceneObject = 0;
 		return;
@@ -318,7 +318,7 @@ void sv_UpdateSceneHover(void)
 					*text = c;
 					text++;
 				} while (c);
-				d2_CursorStateId = *(unsigned short*) (field + 0x44);
+				d2_CursorStateId = (short) *(unsigned short*) (field + 0x44);
 			}
 			field += 0xc8;
 			limit--;

@@ -167,7 +167,7 @@ extern char str_sp_fmt_i[];
 extern char str_s_s[];
 extern char str_CZ_s[];
 extern char io_MessageFormatBuf[];
-extern char d3_GroupsPath[];
+extern char d3_GroupsPath[256];
 extern char d2_SelectedPlayerName[];
 extern char nt_IniHostName[];
 extern char ls_NetworkSavePath[];
