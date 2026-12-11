@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int cm_ResolveSpecialEntityId(char*, int);
-
-char* gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 
 
 /* ADDRESS: GOLDTL 0x004c7140 */

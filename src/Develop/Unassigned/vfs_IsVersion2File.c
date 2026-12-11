@@ -1,10 +1,7 @@
 extern int vfs_RootDir;
 
-int vfs_Tfopen(char *filename, char *mode, int flags);
+#include "Develop/Units/vfs/vfs.h"
 int vfs_ReadData(void *buffer, int size, int count, int stream);
-int vfs_ReadByte(int stream, void *buffer);
-int vfs_ReadDword(int stream, void *buffer);
-int CloseVfsStream(int stream);
 /* ADDRESS: GOLD 0x004506e0 */
 unsigned char vfs_IsVersion2File(char *filename)
 {

@@ -5,7 +5,7 @@
 
 #pragma intrinsic(memcpy, memset)
 
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b3a50 */
 void cm_SendUpdateSlot80(char* data, char slot_kind)

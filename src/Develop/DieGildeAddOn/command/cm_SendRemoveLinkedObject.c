@@ -1,7 +1,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b3390 */
 void cm_SendRemoveLinkedObject(int entityId, int slotKind, int nodeId)

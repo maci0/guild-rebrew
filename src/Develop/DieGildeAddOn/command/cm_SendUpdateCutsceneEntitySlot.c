@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b3fc0 */
 void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload)

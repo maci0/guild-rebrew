@@ -8,10 +8,9 @@ typedef struct {
 } stamp14;
 /* SIZE 0xe */
 
-extern char he_ActionNames[115][32];
-
-int cm_EnqueueClientPacket(char*);
-void cm_StageRawPacketPayload(int, void*);
+#include "Develop/DieGildeAddOn/game/client_table_names.h"
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDE 0x004b2fe0 */
 int cm_SendSetHE(char mode, unsigned char* e)

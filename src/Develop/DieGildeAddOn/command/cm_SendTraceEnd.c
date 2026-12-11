@@ -1,9 +1,8 @@
 
 
 
-void cm_EnqueueClientPacket(void*);
-
-void strncpy(void*, int, int);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x004b2900 */
 void cm_SendTraceEnd(char* source)

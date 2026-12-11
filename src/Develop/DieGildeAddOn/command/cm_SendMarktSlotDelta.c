@@ -34,7 +34,7 @@ typedef struct {
 /* SIZE 0x9c */
 #pragma pack()
 
-char* gm_FindSlotById(unsigned int, unsigned int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b3a90 */
