@@ -136,118 +136,145 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name,
 /* ADDRESS: GOLD 0x0041c080 */
 void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 {
-    unsigned char saved;
-    unsigned int flags;
-    unsigned int raster;
-    unsigned int blend;
-    unsigned int source_blend;
-    unsigned int filter;
-    int usable;
+	unsigned char saved;
+	unsigned char filter_byte;
+	unsigned int flags;
+	unsigned int raster;
+	unsigned int blend;
+	unsigned int source_blend;
+	unsigned int filter;
+	int usable;
+	int v;
 
-    saved = device[0x30d] & 4;
-    memset(device + 0x30c, 0, 0x2c);
-    device[0x30d] = saved;
-    flags = *(unsigned int*) (caps + 4);
-    usable = (flags & 0x300) != 0 && (flags & 0x40) != 0 && (caps[0x8c] & 0x82) != 0;
-    if ((flags & 1) != 0 && *(unsigned int*) (caps + 0x18) == 1) {
-        device[0x30c] |= 8;
-    }
-    if ((flags & 0x40) != 0) {
-        raster = *(unsigned int*) (caps + 0x6c);
-        if ((raster & 0x8000) == 0) {
-            device[0x30c] |= 0x20;
-            *(int*) (device + 0x320) = 1;
-            if ((raster & 0x40000) != 0) {
-                device[0x30d] |= 0x10;
-            }
-        } else {
-            *(int*) (device + 0x320) = 0;
-        }
-        if ((raster & 1) != 0) {
-            device[0x30c] |= 0x80;
-        }
-        if ((raster & 0x800) != 0) {
-            device[0x30c] |= 0x40;
-        }
-        if ((*(unsigned int*) (caps + 0x80) & 0x5000) != 0) {
-            device[0x30c] |= 1;
-        } else if ((*(unsigned int*) (caps + 0x80) & 0x2000) != 0 || (raster & 0x200) != 0) {
-            device[0x30c] |= 2;
-        }
-        if ((device[0x30c] & 1) == 0 && (device[0x30c] & 2) != 0) {
-            device[0x30d] |= 8;
-        }
-        if ((raster & 0x80) != 0) {
-            device[0x30d] |= 0x20;
-        }
-    }
-    if (!usable) {
-        return;
-    }
-    if ((caps[0x84] & 1) != 0) {
-        device[0x30c] |= 4;
-    }
-    filter = *(unsigned int*) (caps + 0x88);
-    if ((filter & 2) != 0) {
-        device[0x30c] |= 0x10;
-    }
-    *(int*) (device + 0x334) = 1;
-    if ((device[0x30c] & 0x10) != 0) {
-        if ((filter & 0x20) != 0) {
-            *(int*) (device + 0x334) = 3;
-        } else if ((filter & 8) != 0) {
-            *(int*) (device + 0x334) = 2;
-        }
-    } else {
-        if ((filter & 0x10) != 0) {
-            *(int*) (device + 0x334) = 3;
-        } else if ((filter & 4) != 0) {
-            *(int*) (device + 0x334) = 2;
-        }
-    }
-    raster = *(unsigned int*) (caps + 0x6c);
-    if ((raster & 0x20) != 0) {
-        device[0x30d] |= 1;
-    }
-    if (*(unsigned short*) (caps + 0xfa) >= 2 && (caps[0xf4] & 8) != 0
-        && (device[0x30d] & 4) == 0) {
-        device[0x30d] |= 2;
-    }
-    *(unsigned int*) (device + 0x310) = *(unsigned int*) (caps + 0xac);
-    *(unsigned int*) (device + 0x314) = *(unsigned int*) (caps + 0xb0);
-    *(unsigned int*) (device + 0x318) = *(unsigned int*) (caps + 0xb4);
-    if (*(unsigned int*) (device + 0x318) == 0) {
-        *(unsigned int*) (device + 0x318) = 0x400;
-    }
-    *(unsigned int*) (device + 0x31c) = *(unsigned int*) (caps + 0xb8);
-    if (*(unsigned int*) (device + 0x31c) == 0) {
-        *(unsigned int*) (device + 0x31c) = 0x400;
-    }
-    blend = *(unsigned int*) (caps + 0x78);
-    source_blend = *(unsigned int*) (caps + 0x74);
-    if ((blend & 0x20) != 0 && (source_blend & 0x10) != 0) {
-        *(int*) (device + 0x324) = 6;
-        *(int*) (device + 0x328) = 5;
-    } else {
-        if ((blend & 0x20) != 0) {
-            *(int*) (device + 0x324) = 6;
-        } else if ((blend & 2) != 0 && (source_blend & 2) != 0) {
-            *(int*) (device + 0x324) = 2;
-        } else if ((blend & 4) != 0) {
-            *(int*) (device + 0x324) = 3;
-        } else if ((blend & 0x100) != 0) {
-            *(int*) (device + 0x324) = 9;
-        } else {
-            *(int*) (device + 0x324) = 1;
-            device[0x30c] &= 0xfe;
-        }
-        *(int*) (device + 0x328) = 2;
-    }
-    if ((blend & 2) != 0 && (source_blend & 2) != 0) {
-        *(int*) (device + 0x32c) = 2;
-        *(int*) (device + 0x330) = 2;
-        return;
-    }
-    *(int*) (device + 0x32c) = *(int*) (device + 0x324);
-    *(int*) (device + 0x330) = *(int*) (device + 0x328);
+	saved = device[0x30d] & 4;
+	memset(device + 0x30c, 0, 0x2c);
+	device[0x30d] = (device[0x30d] & ~4) | saved;
+
+	flags = *(unsigned int*) (caps + 4);
+	usable = (flags & 0x300) != 0 && (flags & 0x40) != 0 && (caps[0x8c] & 0x82) != 0;
+
+	if ((flags & 1) != 0 && *(unsigned int*) (caps + 0x18) == 1) {
+		device[0x30c] = (device[0x30c] & ~8) | 8;
+	}
+
+	if ((flags & 0x40) != 0) {
+		raster = *(unsigned int*) (caps + 0x6c);
+		if ((raster & 0x8000) == 0) {
+			device[0x30c] = (device[0x30c] & ~0x20) | 0x20;
+			*(int*) (device + 0x320) = 1;
+			if ((raster & 0x40000) != 0) {
+				device[0x30d] = (device[0x30d] & ~0x10) | 0x10;
+			}
+		}
+		else {
+			*(int*) (device + 0x320) = 0;
+		}
+		if ((raster & 1) != 0) {
+			device[0x30c] = (device[0x30c] & ~0x80) | 0x80;
+		}
+		if ((raster & 0x800) != 0) {
+			device[0x30c] = (device[0x30c] & ~0x40) | 0x40;
+		}
+		v = (*(unsigned int*) (caps + 0x80) & 0x5000) != 0;
+		if (v) {
+			device[0x30c] = (device[0x30c] & ~1) | 1;
+		}
+		else {
+			if ((*(unsigned int*) (caps + 0x80) & 0x2000) != 0 || (raster & 0x200) != 0) {
+				device[0x30c] = (device[0x30c] & ~2) | 2;
+			}
+		}
+		if ((device[0x30c] & 1) == 0 && (device[0x30c] & 2) != 0) {
+			device[0x30d] = (device[0x30d] & ~8) | 8;
+		}
+		if ((raster & 0x80) != 0) {
+			device[0x30d] = (device[0x30d] & ~0x20) | 0x20;
+		}
+	}
+
+	if (!usable) {
+		return;
+	}
+
+	if ((caps[0x84] & 1) != 0) {
+		device[0x30c] = (device[0x30c] & ~4) | 4;
+	}
+
+	filter = *(unsigned int*) (caps + 0x88);
+	if ((filter & 2) != 0) {
+		device[0x30c] = (device[0x30c] & ~0x10) | 0x10;
+	}
+	filter_byte = device[0x30c];
+
+	*(int*) (device + 0x334) = 1;
+	if ((filter_byte & 0x10) != 0) {
+		if ((filter & 0x20) != 0) {
+			*(int*) (device + 0x334) = 3;
+		}
+		else if ((filter & 8) != 0) {
+			*(int*) (device + 0x334) = 2;
+		}
+	}
+	else {
+		if ((filter & 0x10) != 0) {
+			*(int*) (device + 0x334) = 3;
+		}
+		else if ((filter & 4) != 0) {
+			*(int*) (device + 0x334) = 2;
+		}
+	}
+
+	raster = *(unsigned int*) (caps + 0x6c);
+	if ((raster & 0x20) != 0) {
+		device[0x30d] = (device[0x30d] & ~1) | 1;
+	}
+	v = (*(unsigned short*) (caps + 0xfa) >= 2 && (caps[0xf4] & 8) != 0 && (device[0x30d] & 4) == 0);
+	if (v) {
+		device[0x30d] = (device[0x30d] & ~2) | 2;
+	}
+
+	*(unsigned int*) (device + 0x310) = *(unsigned int*) (caps + 0xac);
+	*(unsigned int*) (device + 0x314) = *(unsigned int*) (caps + 0xb0);
+	*(unsigned int*) (device + 0x318) = *(unsigned int*) (caps + 0xb4);
+	if (*(unsigned int*) (device + 0x318) == 0) {
+		*(unsigned int*) (device + 0x318) = 0x400;
+	}
+	*(unsigned int*) (device + 0x31c) = *(unsigned int*) (caps + 0xb8);
+	if (*(unsigned int*) (device + 0x31c) == 0) {
+		*(unsigned int*) (device + 0x31c) = 0x400;
+	}
+
+	blend = *(unsigned int*) (caps + 0x78);
+	source_blend = *(unsigned int*) (caps + 0x74);
+	if ((blend & 0x20) != 0 && (source_blend & 0x10) != 0) {
+		*(int*) (device + 0x324) = 6;
+		*(int*) (device + 0x328) = 5;
+	}
+	else {
+		if ((blend & 0x20) != 0) {
+			*(int*) (device + 0x324) = 6;
+		}
+		else if ((blend & 2) != 0 && (source_blend & 2) != 0) {
+			*(int*) (device + 0x324) = 2;
+		}
+		else if ((blend & 4) != 0) {
+			*(int*) (device + 0x324) = 3;
+		}
+		else if ((blend & 0x100) != 0) {
+			*(int*) (device + 0x324) = 9;
+		}
+		else {
+			*(int*) (device + 0x324) = 1;
+			device[0x30c] &= 0xfe;
+		}
+		*(int*) (device + 0x328) = 2;
+	}
+
+	if ((blend & 2) != 0 && (source_blend & 2) != 0) {
+		*(int*) (device + 0x32c) = 2;
+		*(int*) (device + 0x330) = 2;
+		return;
+	}
+	*(int*) (device + 0x32c) = *(int*) (device + 0x324);
+	*(int*) (device + 0x330) = *(int*) (device + 0x328);
 }

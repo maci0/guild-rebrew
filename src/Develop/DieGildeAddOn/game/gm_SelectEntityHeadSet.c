@@ -32,42 +32,46 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 	int entOff;
 	int idx;
 	int portraitId;
-	unsigned char roleId;
+	unsigned int roleId;
 	unsigned char roleIdByte;
 	unsigned char gender;
 	char ch;
+	unsigned short age;
+	float ageLimit;
 
-	headSet = 0;
+	roleId = entityIndex;
 	idx = 0;
-	entOff = entityIndex * 0x21c;
-	roleId = *(entOff + g_entity_type_bytes);
-	roleIdByte = roleId;
+	entOff = roleId * 0x21c;
+	roleIdByte = *(unsigned char*) (entOff + 0x7f4e04);
 	if (!roleIdByte) {
-		if (*(unsigned short*) (entOff + gm_EntityAgeField) < *(float*) (entOff + gm_EntityAgeLimitField)) {
-			gender = *(char*) (entOff + HEAD_GENDER);
+		age = *(unsigned short*) (entOff + 0x7f4caa);
+		ageLimit = *(float*) (entOff + 0x7f4cc0);
+		if ((float) age < ageLimit) {
+			gender = *(unsigned char*) (entOff + 0x7f4ca9);
 			if (!gender) {
 				return (HEAD_SET*) 0x6905b8;
 			}
 			return (HEAD_SET*) 0x690600;
 		}
 	}
-	srcName = (char*) (entOff + ADDR_7F4E94);
-	if (*(char*) (entOff + ADDR_7F4E94) && (portraitId = *(int*) (entOff + HEAD_PORTRAIT)) != -1) {
-		*(int*) 0x773d60 = (*(int*) 0x773d60 + 1) & 0x80000007;
-		if (*(int*) 0x773d60 >= 0) {
-			idx = *(int*) 0x773d60;
+	srcName = (char*) (entOff + 0x7f4e94);
+	if (*(char*) (entOff + 0x7f4e94) && (portraitId = *(int*) (entOff + 0x7f4e2c)) != -1) {
+		idx = (*(int*) 0x773d60 + 1) & 0x80000007;
+		if (!(idx & 0x80000000)) {
+			;
 		}
 		else {
-			idx = ((*(int*) 0x773d60 - 1) | 0xfffffff8) + 1;
-			*(int*) 0x773d60 = idx;
+			idx = ((idx - 1) | 0xfffffff8) + 1;
 		}
+		*(int*) 0x773d60 = idx;
 		entOff = idx * 0x44;
-		srcName = (char*) (entOff - (int) srcName + (int) srcName);
 		idx = entOff - (int) srcName;
+		*(int*) (entOff + 0x99ed94) = portraitId;
+		srcName = (char*) (entOff + 0x99ed64);
 		do {
-			ch = *srcName;
-			srcName[idx + 0x99ed64] = ch;
-			srcName = srcName + 1;
+			ch = *(char*) ((int) srcName + idx - 0x99ed64);
+			*srcName = ch;
+			srcName++;
 		} while (ch);
 		portraitId -= 0x639;
 		*(int*) (entOff + 0x99ed94) = portraitId;
@@ -76,18 +80,16 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 		*(int*) (entOff + 0x99eda0) = portraitId;
 		return (HEAD_SET*) (entOff + 0x99ed60);
 	}
-	if (*(char*) (entOff + gm_SlotTableKindView) == 0x11) {
-		return &g_SpyHeadSets[(unsigned short) gm_RandomMod(3)];
+	if (*(char*) (entOff + 0x7f4ca2) == 0x11) {
+		return (HEAD_SET*) ((gm_RandomMod(3) & 0xffff) * 0x44 + 0x6960a8);
 	}
 	if (roleIdByte) {
-		gender = *(char*) (entOff + HEAD_GENDER);
-		if (gender) {
-			if (gender == 1) {
-				headSet = gm_FemaleHeadSets;
-			}
+		gender = *(unsigned char*) (entOff + 0x7f4ca9);
+		if (!gender) {
+			headSet = (HEAD_SET*) 0x6918e8;
 		}
-		else {
-			headSet = gm_MaleHeadSets;
+		else if (gender == 1) {
+			headSet = (HEAD_SET*) 0x693228;
 		}
 		headEntry = (int*) headSet;
 		do {
@@ -103,15 +105,14 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 		} while (idx < 0x5f);
 		return &headSet[idx];
 	}
-	if (*(unsigned char*) (entOff + HEAD_SPECIAL)) {
-		gender = *(char*) (entOff + HEAD_GENDER);
-		if (gender) {
-			if (gender == 1) {
-				headSet = gm_WorkerFemaleHeadSets;
-			}
+	roleIdByte = *(unsigned char*) (entOff + 0x7f4e05);
+	if (roleIdByte) {
+		gender = *(unsigned char*) (entOff + 0x7f4ca9);
+		if (!gender) {
+			headSet = (HEAD_SET*) 0x690648;
 		}
-		else {
-			headSet = gm_WorkerMaleHeadSets;
+		else if (gender == 1) {
+			headSet = (HEAD_SET*) 0x690f98;
 		}
 		headEntry = (int*) headSet;
 		do {
@@ -121,7 +122,7 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 				}
 				break;
 			}
-			if (*headEntry == *(unsigned char*) (entOff + HEAD_SPECIAL)) {
+			if (*headEntry == roleIdByte) {
 				gm_ResolveHeadSetIcons(&headSet[idx]);
 				return &headSet[idx];
 			}
@@ -129,12 +130,12 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 			headEntry = (int*) ((char*) headEntry + 0x44);
 		} while (idx < 0x23);
 	}
-	gender = *(char*) (entOff + HEAD_GENDER);
+	gender = *(unsigned char*) (entOff + 0x7f4ca9);
 	if (!gender) {
-		return gm_WorkerMaleHeadSets;
+		return (HEAD_SET*) 0x690648;
 	}
-	if (gender != 1) {
-		return headSet;
+	if (gender == 1) {
+		return (HEAD_SET*) 0x690f98;
 	}
-	return gm_WorkerFemaleHeadSets;
+	return headSet;
 }

@@ -108,8 +108,6 @@ void d2_SetElementEnabledVisibility(int, int);
 /* ADDRESS: GOLDDE 0x0058b590 */
 void d2_RunGeldleiheWechselDialog(char* obj)
 {
-	ListRow list1[16];
-	ListRow list2[16];
 	int i;
 	int h;
 	int w1;
@@ -120,15 +118,22 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	int sel1;
 	int sel2;
 	int cur;
-	int selected = -1;
+	int selected;
 	int cx;
 	int cy;
 	int cb;
-	int d270;
 	int label2;
 	int buttons[2];
+	int saved_sel;
+	int arg;
+	int row;
+	int s;
+	unsigned char town;
+	char* pTown;
+	ListRow list1[16];
+	ListRow list2[16];
 	char text[0x20];
-
+	selected = -1;
 	for (i = 0; i < 16; i++) {
 		list2[i].sel = -1;
 		list2[i].id = 0;
@@ -138,7 +143,7 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	for (i = 0; i < 4; i++) {
 		if (gm_TownTable[i * 0x2f4] != 0) {
 			list1[i].id = *(unsigned short*) (gm_TownTable + i * 0x2f4 + 0x54);
-			*(unsigned char*)&list1[i].idx = i;
+			*(unsigned char*) &list1[i].idx = i;
 		}
 	}
 	h = d2_LoadForm(0, 0, WECHSEL_FORM);
@@ -152,14 +157,10 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	w4 = d2_GetWindowListItem(h, 0, 4);
 	d2_SetForm(h, 0);
 	cx = WECHSEL_X(w1) - WECHSEL_WINDOW_X + 2;
-	cy = WECHSEL_HEIGHT(w1) -
-	     WECHSEL_WINDOW_Y + WECHSEL_Y(w1) +
-	     2;
+	cy = WECHSEL_HEIGHT(w1) - WECHSEL_WINDOW_Y + WECHSEL_Y(w1) + 2;
 	cb = WECHSEL_TEXT(cx, cy, WECHSEL_EMPTY, d2_CurrentWindowId);
 	cx = WECHSEL_X(w2) - WECHSEL_WINDOW_X + 2;
-	cy = WECHSEL_HEIGHT(w2) -
-	     WECHSEL_WINDOW_Y + WECHSEL_Y(w2) +
-	     2;
+	cy = WECHSEL_HEIGHT(w2) - WECHSEL_WINDOW_Y + WECHSEL_Y(w2) + 2;
 	label2 = WECHSEL_TEXT(cx, cy, WECHSEL_EMPTY, d2_CurrentWindowId);
 	WECHSEL_FONT(cb) = 0x54;
 	WECHSEL_FONT(label2) = 0x54;
@@ -173,52 +174,67 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	io_AppendText((char*) (0x1900));
 	d2_SetForm(h, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, WECHSEL_BUTTON1, WECHSEL_BUTTON2);
-
-	d270 = gm_SumContainerCredits(((BUILDING_RECORD*)obj)->f_5d.s32);
-	if (d270 <= 0) {
+	arg = ((BUILDING_RECORD*) obj)->f_5d.s32;
+	saved_sel = gm_SumContainerCredits(arg);
+	if (saved_sel <= 0) {
 		d2_SetForm(h, 5);
 		io_AppendText((char*) (0x190a), obj);
 	}
 	d2_PopulateGeldleiheRows(list1, h, 4, 0);
 	for (i = 0; i < 16; i++) {
-		if (list1[i].sel != -1)
+		if (list1[i].sel != -1) {
 			d2_SetElementEnabled(list1[i].sel, 0);
+		}
 	}
 	while (main_RunFrameLoop(WECHSEL_SELF, 0x677c7) != 0) {
 		cur = he_StartHandlungSearch(1, 0, 0x27);
 		if (cur != 0) {
-			while (cur != 0 && *(int*) (cur + 0xac) != ((BUILDING_RECORD*)obj)->entity_id.s32)
+			while (cur != 0 && *(int*) (cur + 0xac) != ((BUILDING_RECORD*) obj)->entity_id.s32) {
 				cur = he_fn_Handlung();
+			}
 		}
 		d2_SetForm(h, 2);
 		io_AppendText(str_dollar_C);
-		io_AppendText((char*) (0x1902), ((BUILDING_RECORD*)obj)->f_69.s32);
-		if (cur == 0)
+		io_AppendText((char*) (0x1902), ((BUILDING_RECORD*) obj)->f_69.s32);
+		if (cur == 0) {
 			io_AppendText((char*) (0x1903));
-		else
+		}
+		else {
 			io_AppendText((char*) (0x1901), gm_TownTable + (unsigned char) ((char*) cur)[0xb0] * 0x2f4);
-		if (io_RightButtonReleased != 0)
+		}
+		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
+		}
 		ResetDisplayCounters();
 		if (cur == 0) {
-			selected = d2_PopulateInventoryGrid(((BUILDING_RECORD*)obj)->f_5d.s32, list2, h, 5, 1);
+			arg = ((BUILDING_RECORD*) obj)->f_5d.s32;
+			selected = d2_PopulateInventoryGrid(arg, list2, h, 5, 1);
 		}
 		sel2 = d2_FindSelectedListRow(list1);
 		if (cur == 0 && sel2 != -1 && selected != -1) {
 			ResetDisplayCounters();
-			if (d2_ConfirmExchangeGoods(obj, list2[selected].id, list2[selected].idx,
-			             *(unsigned char*)&list1[sel2].idx)) {
+			row = sel2 * 8 - sel2;
+			arg = list2[selected].id;
+			s = list2[selected].idx;
+			town = *(unsigned char*) &list1[sel2].idx;
+			if (d2_ConfirmExchangeGoods(obj, arg, s, town)) {
 				WECHSEL_CLEAR();
 				for (i = 0; i < 16; i++) {
-					if (list2[i].sel != -1)
+					if (list2[i].sel != -1) {
 						WECHSEL_VALUE(list2[i].sel, 0, 0, 0);
+					}
 				}
 			}
 		}
 		for (i = 0; i < 16; i++) {
-			if (list1[i].sel != -1)
-				d2_SetElementEnabled(list1[i].sel,
-				             selected != -1 ? 1 : 0);
+			if (list1[i].sel != -1) {
+				if (selected != -1) {
+					d2_SetElementEnabled(list1[i].sel, 1);
+				}
+				else {
+					d2_SetElementEnabled(list1[i].sel, 0);
+				}
+			}
 		}
 		sel1 = d2_CountActiveListRows(list2);
 		sel2 = d2_CountActiveListRows(list1);
@@ -226,7 +242,8 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 			WECHSEL_VISIBLE(w1, 0);
 			WECHSEL_VISIBLE(w0, 0);
 			WECHSEL_VISIBLE(cb, 0);
-		} else {
+		}
+		else {
 			WECHSEL_VISIBLE(w1, 1);
 			WECHSEL_VISIBLE(w0, 1);
 			WECHSEL_VISIBLE(cb, 1);
@@ -237,7 +254,8 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 			WECHSEL_VISIBLE(w2, 0);
 			WECHSEL_VISIBLE(w3, 0);
 			WECHSEL_VISIBLE(label2, 0);
-		} else {
+		}
+		else {
 			WECHSEL_VISIBLE(w2, 1);
 			WECHSEL_VISIBLE(w3, 1);
 			WECHSEL_VISIBLE(label2, 1);
@@ -249,23 +267,28 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 			if (cur == w2) {
 				d2_SetForm(h, 4);
 				d2_ScrollWindow(0, -0x4c, d2_CurrentWindowId);
-			} else if (cur == w3) {
+			}
+			else if (cur == w3) {
 				d2_SetForm(h, 4);
 				d2_ScrollWindow(0, 0x4c, d2_CurrentWindowId);
-			} else if (cur == w1) {
+			}
+			else if (cur == w1) {
 				d2_SetForm(h, 5);
 				d2_ScrollWindow(0, -0x4c, d2_CurrentWindowId);
-			} else if (cur == w0) {
+			}
+			else if (cur == w0) {
 				d2_SetForm(h, 5);
 				d2_ScrollWindow(0, 0x4c, d2_CurrentWindowId);
 			}
 		}
 		if (d2_DialogButtonAction == WECHSEL_ACCEPT) {
 			cur = d2_CurrentElementId;
-			if (cur == buttons[0])
+			if (cur == buttons[0]) {
 				d2_RunWechselGebuehrenDialog(obj);
-			else if (cur == buttons[1])
+			}
+			else if (cur == buttons[1]) {
 				d2_ShowMoneyExchangeDialog(obj);
+			}
 		}
 	}
 	ResetDisplayCounters();

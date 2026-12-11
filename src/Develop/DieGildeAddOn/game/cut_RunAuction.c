@@ -104,31 +104,36 @@ void cut_RunAuction(int* arg)
 	bid[3] = 0;
 	result = cut_RandMod(3);
 	msx_StartMusicIfAllowed(0);
-	if (npc == 0)
+	if (npc == 0) {
 		return;
+	}
 	proto = &((Building4e33a0*) lpGebaeudePROT)[*(unsigned char*) npc];
 	if (proto->kind == 0x0b) {
 		sprintf(name, str_fmt_s, "WALDSTUECK");
-	} else if (proto->kind == 0x0d) {
+	}
+	else if (proto->kind == 0x0d) {
 		sprintf(name, str_fmt_s, "MINE");
-	} else if (proto->kind == 0x0c) {
+	}
+	else if (proto->kind == 0x0c) {
 		sprintf(name, str_fmt_s, "STEINBRUCH");
-	} else {
+	}
+	else {
 		return;
 	}
 	n = *(unsigned char*) (((char*) arg) + 0x30);
 	argRec = arg[0x7c / 4];
 	price = arg[0x80 / 4];
 	for (i = 0; i < n; i++) {
-		states[i] = 0;
 		ids[i] = arg[0x34 / 4 + i];
 		bidders[i] = gm_LookupEntityRecordById(ids[i]);
 		states[i] = bidders[i] != 0 ? 0 : -1;
 	}
-	for (; i < 8; i++) {
-		bidders[i] = 0;
-		states[i] = 0;
-		ids[i] = -1;
+	if (i < 8) {
+		for (; i < 8; i++) {
+			states[i] = 0;
+			ids[i] = -1;
+			bidders[i] = 0;
+		}
 	}
 	bank_intro = (int) sb_LoadLocalizedSampleBankIfAllowed("VERSTEIGERUNG_INTRO.sbf", 0);
 	bank_bids = (int) sb_LoadLocalizedSampleBankIfAllowed("VERSTEIGERUNG_GEBOTE.sbf", 0);
@@ -136,32 +141,35 @@ void cut_RunAuction(int* arg)
 	cut_StartSceneCutscene("Versteigerung.ed3");
 	npc = (int) d3_FindSceneObject(0, 0x40, 0, "ub_STAFELEI");
 	if (npc != 0) {
-		if (proto->kind == 0x0b)
-			i = 0;
-		else if (proto->kind == 0x0c)
-			i = 1;
-		else if (proto->kind == 0x0d)
-			i = 2;
-		else
-			return;
-		SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), i, 1);
+		if (proto->kind == 0x0b) {
+			SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 0, 1);
+		}
+		else if (proto->kind == 0x0c) {
+			SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 1, 1);
+		}
+		else if (proto->kind == 0x0d) {
+			SelectTextureSet(npc, *(int*) ((char*) npc + 0x1cc), 2, 1);
+		}
 	}
 	if (result == 0) {
 		sprintf(line, str_fmt_s, "buerger3_DICKER");
 		result = -5;
 		sprintf(label, str_fmt_s, "M1");
-	} else if (result == 1) {
+	}
+	else if (result == 1) {
 		sprintf(line, str_fmt_s, "wirt2_DICKER");
 		result = -4;
 		sprintf(label, str_fmt_s, "M2");
-	} else {
+	}
+	else {
 		sprintf(line, str_fmt_s, "buergerin2_FRAU");
 		result = -2;
 		sprintf(label, str_fmt_s, "W1");
 	}
 	auctioneer = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_AUKTIONATOR");
-	if (auctioneer != 0)
+	if (auctioneer != 0) {
 		d3_TransformPoint(auctioneer, auctioneer + 0x4c, bid);
+	}
 	auctioneer = (int) cut_CreateCharacterAtPosition(line, bid);
 	if (auctioneer != 0) {
 		ch_SetToDummy(auctioneer, npc);
@@ -171,43 +179,49 @@ void cut_RunAuction(int* arg)
 	for (i = 0; i < n; i++) {
 		sprintf(temp, (char*) AUCTION_ADDR(0x68d428, 0x60e7a8, 0x637a58), i);
 		npc2 = d3_FindSceneObject(0, 0x100, 0, temp);
-		if (npc2 != 0)
+		if (npc2 != 0) {
 			d3_TransformPoint((int) npc2, (int) npc2 + 0x4c, bid);
-		foundName = bidders[i] != 0 ? gm_SelectEntityHeadSet(*(unsigned short*) (char*) bidders[i]) : 0;
-		if (bidders[i] != 0 && foundName != 0) {
-			sprintf(temp, str_fmt_s,
-			    (char*) (foundName + 4));
-		} else {
-			switch (cut_RandMod(3)) {
-			case 1:
-				strcpy(temp, "buerger_MANN");
-				break;
-			case 2:
-				strcpy(temp, "buerger2_MANN");
-				break;
-			default:
-				strcpy(temp, "handwerker3_MANN");
-				break;
-			}
 		}
+		foundName = 0;
+		if (bidders[i] != 0) {
+			foundName = (int) gm_SelectEntityHeadSet(*(unsigned short*) (char*) bidders[i]);
+			if (foundName == 0) {
+				goto fallback;
+			}
+			sprintf(temp, str_fmt_s, (char*) (foundName + 4));
+			goto haveName;
+		}
+	fallback:
+		switch (cut_RandMod(3)) {
+		case 1:
+			strcpy(temp, "buerger_MANN");
+			break;
+		case 2:
+			strcpy(temp, "buerger2_MANN");
+			break;
+		default:
+			strcpy(temp, "handwerker3_MANN");
+			break;
+		}
+	haveName:
 		if (bidders[i] != 0) {
 			objs[i] = (int) cut_CreateCharacterAtPosition(temp, bid);
 			ch_SetToDummy(objs[i], (int) npc2);
-		} else {
+		}
+		else {
 			objs[i] = 0;
 		}
 	}
-	escBehavior = (int) evt_StartGfxScript(
-	    "cutscenes\\auktion\\behavior_auktionator.esc", (int) str_empty);
-	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc",
-	    (int) str_empty);
+	escBehavior = (int) evt_StartGfxScript("cutscenes\\auktion\\behavior_auktionator.esc", (int) str_empty);
+	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc", (int) str_empty);
 	sprintf(temp, (char*) AUCTION_ADDR(0x68d3b8, 0x60e738, 0x6379e8), label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
 	sprintf(temp, (char*) AUCTION_ADDR(0x68d3a0, 0x60e720, 0x6379d0), name);
 	d3snd_QueueSoundIfAllowed(result, bank_intro, temp, cut_RandMod(3), 500);
 	dlg = (int) d2_LoadForm(0, 0, "cutscenes\\pacht_main");
-	if (cut_SkipMode != 0)
+	if (cut_SkipMode != 0) {
 		d2_SetFormVisibility(dlg, 0);
+	}
 	d2_CenterForm(dlg, 3);
 	d2_SetForm(dlg, 0);
 	io_AppendText((void*) 0x1aa2, (void*) building, (void*) price);
@@ -216,79 +230,86 @@ void cut_RunAuction(int* arg)
 	done = 0;
 	start = 10;
 	while (start > 5) {
-		if (done != 0)
+		if (done != 0) {
 			break;
+		}
 		best = 0;
 		bestFrom = start;
 		cut_RunTurnRound((int) arg, states);
-		if (start > 6 && cut_RandMod(3) != 0)
-			d3snd_QueueSoundIfAllowed(cut_RandMod(4) != 0 ? -4 : -2,
-			    bank_comments, "_VERSTEIGERUNG_KOMMENTARE",
-			    cut_RandMod(6), cut_RandMod(0x200) + 0x32);
+		if (start > 6 && cut_RandMod(3) != 0) {
+			d3snd_QueueSoundIfAllowed(
+				cut_RandMod(4) != 0 ? -4 : -2,
+				bank_comments,
+				"_VERSTEIGERUNG_KOMMENTARE",
+				cut_RandMod(6),
+				cut_RandMod(0x200) + 0x32
+			);
+		}
 		bidCount = 0;
 		n = *(unsigned char*) (((char*) arg) + 0x30);
 		table = (int*) AUCTION_ADDR(0x9b0eb4, 0x92cb74, 0x958d34);
 		for (i = 0; i < n; i++) {
 			if (table[1] != 0 && bidders[i] != 0) {
 				states[i] = table[0];
-				if (table[0] > best) {
+				if (best < table[0]) {
 					best = table[0];
 					besti = i;
 					price = table[0];
 				}
 				bidCount++;
-			} else {
+			}
+			else {
 				states[i] = -1;
 			}
 			table = (int*) ((char*) table + 0x35c);
 		}
 		if (bidCount < 2) {
 			done = 1;
-		} else if (start > 6) {
+		}
+		else if (start > 6) {
 			n = ((unsigned) n >> 1);
 			if (bidCount < n) {
-				d3snd_QueueSoundIfAllowed(result, bank_bids,
-				    "_VERSTEIGERUNG_GEBOTE",
-				    cut_RandMod(4) + 2, 500);
-			} else {
-				d3snd_QueueSoundIfAllowed(result, bank_bids,
-				    "_VERSTEIGERUNG_GEBOTE",
-				    cut_RandMod(2), 500);
+				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(4) + 2, 500);
+			}
+			else {
+				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(2), 500);
 			}
 			price += 0x20;
 			d2_SetForm(dlg, 0);
-			io_AppendText((void*) 0x1aa3, (void*) building,
-			    (void*) (round + 2), (void*) 5,
-			    (void*) bidCount, (void*) states[besti]);
+			io_AppendText(
+				(void*) 0x1aa3,
+				(void*) building,
+				(void*) (round + 2),
+				(void*) 5,
+				(void*) bidCount,
+				(void*) states[besti]
+			);
 		}
 		cut_WaitTicks(5);
 		round++;
 		start--;
 	}
 	if (besti < 0) {
-		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 7,
-		    200);
+		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 7, 200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa5, (void*) building);
-		if (arg[3] == *(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]
-		    .entity_id)) {
-			cm_SendSetGebBesitzer(*(int*) ((char*) building + 1),
-			    *(int*) (gm_CityEntity + 4),
-			    *(int*) (gm_CityEntity + 4));
+		if (arg[3] == *(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id)) {
+			cm_SendSetGebBesitzer(
+				*(int*) ((char*) building + 1),
+				*(int*) (gm_CityEntity + 4),
+				*(int*) (gm_CityEntity + 4)
+			);
 		}
-	} else {
-		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 6,
-		    200);
+	}
+	else {
+		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 6, 200);
 		d2_SetForm(dlg, 0);
-		io_AppendText((void*) 0x1aa4,
-		    (void*) (*(unsigned short*) (char*) bidders[besti]),
-		    (void*) price);
-		if (arg[3] == *(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]
-		    .entity_id)) {
-						found = 0;
+		io_AppendText((void*) 0x1aa4, (void*) (*(unsigned short*) (char*) bidders[besti]), (void*) price);
+		if (arg[3] == *(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id)) {
+			found = 0;
 			for (j = 0; j < 0x300; j++) {
-				if (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[j])[0x166] == 0x0b) {
-					found = (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[j]));
+				if (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[j])[0x166] == 0x0b) {
+					found = (int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[j]));
 					break;
 				}
 			}
@@ -297,46 +318,60 @@ void cut_RunAuction(int* arg)
 			cm_AppendPacketFieldDelta(4, 1, 0x69, &done);
 			cm_AppendPacketFieldDelta(4, 1, 0x6d, &cur);
 			cm_RequestChangeAttribute();
-			cm_SendSetGebBesitzer(*(int*) ((char*) building + 1),
-			    *(int*) (gm_CityEntity + 4),
-			    *(int*) ((char*) bidders[besti] + 4));
+			cm_SendSetGebBesitzer(
+				*(int*) ((char*) building + 1),
+				*(int*) (gm_CityEntity + 4),
+				*(int*) ((char*) bidders[besti] + 4)
+			);
 			other = gm_GetGuildHall(1);
 			other = gm_QueryEntities(*(int*) ((char*) other + 0x5d), 2, 6, 0, 0x115);
 			if (found == bidders[besti]) {
-				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
-				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (states[besti]
-				    * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84)));
-			} else if (found != 0) {
-				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
-				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (states[besti]
-				    * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84)));
-				cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) found)->entity_id.s32,
-				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (states[besti]
-				    * flt_0_1));
-			} else {
-				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
-				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    states[besti]);
+				cm_RequestTransferCurrencyNoKill(
+					*(int*) ((char*) other + 2),
+					*(int*) ((char*) bidders[besti] + 4),
+					0,
+					(states[besti] * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84))
+				);
+			}
+			else if (found != 0) {
+				cm_RequestTransferCurrencyNoKill(
+					*(int*) ((char*) other + 2),
+					*(int*) ((char*) bidders[besti] + 4),
+					0,
+					(states[besti] * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84))
+				);
+				cm_RequestTransferCurrencyNoKill(
+					((ENTITY_SLOT*) found)->entity_id.s32,
+					*(int*) ((char*) bidders[besti] + 4),
+					0,
+					(states[besti] * flt_0_1)
+				);
+			}
+			else {
+				cm_RequestTransferCurrencyNoKill(
+					*(int*) ((char*) other + 2),
+					*(int*) ((char*) bidders[besti] + 4),
+					0,
+					states[besti]
+				);
 			}
 		}
 	}
 	d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 8, 500);
-	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Auktion_Outro.esc",
-	    (int) str_empty);
+	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Auktion_Outro.esc", (int) str_empty);
 	cut_WaitForScript(cand);
 	d2_DestroyForm(dlg);
 	cut_FadeToBlack();
 	evt_StopScriptIfActive(escBehavior);
 	cut_WaitForScript(escBehavior);
 	for (i = 0; i < *(unsigned char*) ((char*) arg + 0x30); i++) {
-		if (objs[i] != 0)
+		if (objs[i] != 0) {
 			cut_DestroyActiveCharacter(objs[i]);
+		}
 	}
-	if (auctioneer != 0)
+	if (auctioneer != 0) {
 		cut_DestroyActiveCharacter(auctioneer);
+	}
 	cut_CleanupCutscene();
 	d3snd_StopTrackedVoices();
 	cut_UnloadSampleBank(bank_intro);

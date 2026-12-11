@@ -58,6 +58,9 @@ void d2_UpdateCombatUnitHud(void)
 	GUI_ENTRY* q;
 	char* v;
 	int* r;
+	int val;
+	int saved;
+	char* item;
 
 	if (d2_DialogButtonAction != -1) {
 		q = d2_CombatUnitCards;
@@ -65,7 +68,8 @@ void d2_UpdateCombatUnitHud(void)
 			if (q->win != -1 && d2_CurrentElementId == q->icon) {
 				if (HUD_CONTROL_SELECTION(q->icon) != 0) {
 					*(char*) ((int) q->unit + 0x188) = 1;
-				} else {
+				}
+				else {
 					*(char*) ((int) q->unit + 0x188) = 0;
 				}
 			}
@@ -81,49 +85,64 @@ void d2_UpdateCombatUnitHud(void)
 			if (*(int*) (*(int*) (*(int*) (v + 0x184) + 0x34) + 0x218) == 1) {
 				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->win * HUD_WINDOW_STRIDE), 0);
 				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->frame * HUD_WINDOW_STRIDE), 0);
-			} else {
+			}
+			else {
 				if (v[0x188] != 0) {
 					((void (*)(int, int)) d2_AddDisplayCounter)(*(int*) (v + 0x18c), 1);
 					d2_SetElementValue(q->icon, 1);
 					HUD_COUNTER += 1;
-				} else {
+				}
+				else {
 					d2_SetElementValue(q->icon, 0);
 				}
-				io_FormatTextBuffer(buf, str_1N1_i, *(unsigned short*) q->unit,
-					(int) (gm_GetEntityHealthRatio(q->unit) * dbl_100_0));
+				io_FormatTextBuffer(
+					buf,
+					str_1N1_i,
+					*(unsigned short*) q->unit,
+					(int) (gm_GetEntityHealthRatio(q->unit) * dbl_100_0)
+				);
 				d2_SetLabelText(q->text, buf);
 				r = (int*) gm_GetUnitWeaponSpec(q->unit);
 				if (r != 0 && *r != 0) {
 					if (q->name != -1) {
-						if (HUD_CONTROL_VALUE(q->name) != *r + 0xdf) {
-							if (q->name != -1) {
-								d2_DestroyElement(q->name);
+						val = HUD_CONTROL_VALUE(q->name);
+						if (val != *r + 0xdf) {
+							saved = q->name;
+							if (saved != -1) {
+								d2_DestroyElement(saved);
 							}
+							q->name = -1;
 							goto relabel;
 						}
-					} else {
-relabel:
-						d2_CurrentWindowId = q->win;
-						d2_SetElementScale(q->name = d2_AddElementToWindow(0x54, 0xf,
-							*r + 0xdf, d2_CurrentWindowId), 0xfffffffe);
+						goto have_label;
 					}
+				relabel:
+					saved = q->name;
+					if (saved == -1) {
+						d2_CurrentWindowId = q->win;
+						q->name = d2_AddElementToWindow(0x54, 0xf, *r + 0xdf, d2_CurrentWindowId);
+						d2_SetElementScale(q->name, 0xfffffffe);
+					}
+				have_label:
 					if (q->label != -1) {
-						if (r[0x16] == 1 || r[0x16] == 2) {
-							v = gm_FindEntityActiveItem(q->unit);
-							if (v != 0) {
-								sprintf(buf, "%i", *(int*) (v + 0x20));
+						val = r[0x16];
+						if (val == 1 || val == 2) {
+							item = gm_FindEntityActiveItem(q->unit);
+							if (item != 0) {
+								sprintf(buf, "%i", *(int*) (item + 0x20));
 								d2_SetLabelText(q->label, buf);
 								goto next;
 							}
 						}
-						if (q->label != -1) {
-							d2_SetLabelText(q->label, str_empty);
+						saved = q->label;
+						if (saved != -1) {
+							d2_SetLabelText(saved, str_empty);
 						}
 					}
 				}
 			}
 		}
-next:
+	next:
 		q++;
 	} while ((int) q < HUD_CARD_END);
 }

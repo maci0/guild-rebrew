@@ -23,11 +23,13 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 	int t;
 	int better;
 	int full;
+	float score;
 
 	count = 0;
 	full = 0;
-	if (n <= 0)
+	if (n <= 0) {
 		return 0;
+	}
 	len = n * 4;
 	memset(picks, 0, len);
 	for (j = n - 1; j >= 0; j--) {
@@ -36,40 +38,50 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 		picks[j].rank = 0;
 	}
 	for (i = 0; i < 30; i++) {
-		float score;
+		score = 0.0f;
 
-		if (((OFFICE_SLOT*)amt_OfficeSlots)[i].status != 3)
+		if (((OFFICE_SLOT*) amt_OfficeSlots)[i].status != 3) {
 			continue;
-		t = ((OFFICE_SLOT*)amt_OfficeSlots)[i].mamt;
-		if (amt_GetOfficeAffinity((unsigned char*) who, t, &score) == 0)
+		}
+		t = ((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt;
+		if (amt_GetOfficeAffinity((unsigned char*) who, t, &score) == 0) {
 			continue;
-		if (((OFFICE_SLOT*)amt_OfficeSlots)[i].pcount >= 4) {
+		}
+		if (((OFFICE_SLOT*) amt_OfficeSlots)[i].pcount >= 4) {
 			full = 1;
 			continue;
 		}
 		better = 0;
 		for (j = n - 1; j >= 0; j--) {
-			if (better)
+			if (better) {
 				break;
-			if (picks[j].type == t)
+			}
+			if (picks[j].type == t) {
 				better = 1;
+			}
 		}
-		if (better)
+		if (better) {
 			continue;
+		}
 		better = 0;
-		for (j = n - 1; j >= 0; j--) {
-			if (picks[j].rank < (unsigned char)g_office_role_templates[t].f8)
+		j = n - 1;
+		while (j >= 0) {
+			if (picks[j].rank < (unsigned char) g_office_role_templates[t].f8) {
+				j--;
 				continue;
-			if (picks[j].rank != (unsigned char)g_office_role_templates[t].f8 || !(picks[j].score <= score)) {
+			}
+			if (picks[j].rank != (unsigned char) g_office_role_templates[t].f8 || !(picks[j].score <= score)) {
 				better = 1;
 				break;
 			}
+			j--;
 		}
 		if (j == -1) {
 			j = 0;
-			if (picks[0].rank < (unsigned char)g_office_role_templates[t].f8 ||
-			    (picks[0].rank == (unsigned char)g_office_role_templates[t].f8 && picks[0].score <= score))
+			if (picks[0].rank < (unsigned char) g_office_role_templates[t].f8 ||
+				(picks[0].rank == (unsigned char) g_office_role_templates[t].f8 && picks[0].score <= score)) {
 				better = 1;
+			}
 		}
 		if (better) {
 			count++;
@@ -78,14 +90,16 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 				picks[k].score = picks[k - 1].score;
 				picks[k].type = picks[k - 1].type;
 			}
-			picks[j].rank = g_office_role_templates[((OFFICE_SLOT*)amt_OfficeSlots)[i].mamt].f8;
+			picks[j].rank = g_office_role_templates[((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt].f8;
 			picks[j].score = score;
-			picks[j].type = ((OFFICE_SLOT*)amt_OfficeSlots)[i].mamt;
+			picks[j].type = ((OFFICE_SLOT*) amt_OfficeSlots)[i].mamt;
 		}
 	}
-	if (full_out != 0)
+	if (full_out != 0) {
 		*full_out = full;
-	if (count < n)
+	}
+	if (count < n) {
 		return count;
+	}
 	return n;
 }

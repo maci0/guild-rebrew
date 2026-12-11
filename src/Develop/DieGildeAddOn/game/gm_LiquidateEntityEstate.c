@@ -71,13 +71,14 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 	char* sp;
 	char* q;
 	unsigned char tb;
+	unsigned char type;
 
 	stop = *(unsigned char**) (entity + 0xb8);
 	prev = 0;
 	count = 0;
 	best = 0;
 	sp = (*(char**) (0x6f1bf8));
-	p = gm_StartFilteredEntitySearch(1, 3, *entity);
+	p = gm_StartFilteredEntitySearch(1, 3, *(int*) entity);
 	while (p != 0) {
 		tb = *(unsigned char*) (g_entity_type_table + *p * 0x24d);
 		mask = 0;
@@ -88,50 +89,60 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		else {
 			mask = 1 << tb;
 		}
-		cur = 0;
-		if (((*(unsigned int*) (0x5eed78)) & mask) != 0 || ((*(unsigned int*) (0x5eed7c)) & bit) != 0) {
-			score = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
-			if (score > best) {
-				if (prev != 0) {
-					list[count++] = prev;
-					cur = prev;
-				}
-				prev = p;
-				best = score;
+		if (((*(unsigned int*) (0x5eed78)) & mask) != 0) {
+			goto L_match;
+		}
+		if (((*(unsigned int*) (0x5eed7c)) & bit) == 0) {
+			goto L_skip;
+		}
+	L_match:
+		score = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
+		if (score > best) {
+			if (prev != 0) {
+				list[count++] = prev;
+				cur = prev;
 			}
 			else {
-				list[count++] = p;
-				cur = p;
+				cur = 0;
 			}
+			prev = p;
+			best = score;
+			goto L_store_cur;
 		}
-		else if (p != stop && mask == 4) {
-			list[count++] = p;
-			cur = p;
+	L_skip:
+		if (p != stop || mask != 4) {
+			goto L_next;
 		}
-		if (cur != 0) {
-			cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
-			pkt.type = 0x1b;
-			pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
-			pkt.xc = -1;
-			pkt.x36 = 2;
-			pkt.x58 = *(int*) (cur + 1);
-			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
-			cm_SendCopyEntityData(&pkt);
-			q = (char*) (0x770b84);
-			do {
-				if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (entity + 2)) {
-					memset(&pkt, 0, sizeof(pkt));
-					pkt.type = 0x31;
-					pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
-					pkt.xc = *(int*) (cur + 1);
-					pkt.name = *(Name14*) (0x770ae0);
-					pkt.x36 = 1;
-					pkt.x58 = *(int*) q;
-					cm_SendCopyEntityData(&pkt);
-				}
-				q += 0x21c;
-			} while ((int) q < 0x7d5f84);
+		cur = p;
+	L_store_cur:
+		list[count++] = p;
+	L_next:
+		if (cur == 0) {
+			goto L_iter;
 		}
+		cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
+		pkt.type = 0x1b;
+		pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
+		pkt.xc = -1;
+		pkt.x36 = 2;
+		pkt.x58 = *(int*) (cur + 1);
+		pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
+		cm_SendCopyEntityData(&pkt);
+		q = (char*) (0x770b84);
+		do {
+			if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (entity + 2)) {
+				memset(&pkt, 0, sizeof(pkt));
+				pkt.type = 0x31;
+				pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
+				pkt.xc = *(int*) (cur + 1);
+				pkt.name = *(Name14*) (0x770ae0);
+				pkt.x36 = 1;
+				pkt.x58 = *(int*) q;
+				cm_SendCopyEntityData(&pkt);
+			}
+			q += 0x21c;
+		} while ((int) q < 0x7d5f84);
+	L_iter:
 		p = gm_FindNextFilteredEntity();
 	}
 	r = gm_SumTreasury(entity);
@@ -151,11 +162,6 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		ui_pos = 100;
 		ui_f08 = 0x10;
 		ui_f14 = 3;
-		ui_f30 = 0;
-		ui_f30 = 0;
-		ui_f30 = 0;
-		ui_f30 = 0;
-		ui_f30 = 0;
 		ui_f30 = 0;
 		ui_b0b = 0;
 		ui_b0a = 0;
@@ -213,18 +219,20 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 	}
 	io_FormatTextBuffer(buf, 0x1c50);
 	strcat(outputText, buf);
-	if (count <= 0) {
-		return;
-	}
 	i = 0;
-	do {
-		if (i >= 6) {
-			break;
-		}
-		io_FormatTextBuffer(buf, 0x61ac78, list[i]);
-		strcat(outputText, buf);
-		i++;
-	} while (i < count);
+	goto L_cnt;
+L_loop:
+	if (i >= 6) {
+		goto L_tail;
+	}
+	io_FormatTextBuffer(buf, 0x61ac78, list[i]);
+	strcat(outputText, buf);
+	i++;
+L_cnt:
+	if (i < count) {
+		goto L_loop;
+	}
+L_tail:
 	if (count <= i) {
 		return;
 	}
