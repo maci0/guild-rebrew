@@ -6,7 +6,7 @@ project rules: [AGENTS.md](AGENTS.md).
 ## Setup (once per clone)
 
 ```sh
-sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract curl clang clang-format clang-tidy pre-commit shellcheck
+sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract curl wine gcc-mingw-w64-i686 clang clang-format clang-tidy pre-commit shellcheck
 make setup   # uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks; fails fast if uv/pre-commit/git/clang-format/clang-tidy/shellcheck/cmake(3.21+)/docker/unshare/llvm-ar/7z/cabextract/wine or the sibling recompile-toolchains checkout is missing/unreachable
 ```
 
@@ -43,8 +43,13 @@ make test FILE='tests/test_gate.py::test_verification_rejects_drift'  # one test
 uv run --frozen rebrew test 0x00499950 --no-promote --json  # one native function
 ```
 
-Plain `uv run --frozen pytest` fails (`Failed to spawn: pytest`): the
-script tests are the `dev` extra, so always pass `--extra dev`.
+On a fresh clone that has never synced the `dev` extra, plain
+`uv run --frozen pytest` fails (`Failed to spawn: pytest`); after
+`make setup` (which syncs `--extra dev`) the plain form works. Pass
+`--extra dev` in the raw commands below so they also work before
+that first sync. A narrowed `FILE=` runs serially (`-n 0` in the
+Makefile): xdist startup costs seconds and buys nothing for one
+file/test; the whole suite stays parallel.
 
 The native single-function loop additionally needs the reference binary
 under `original/` and the prepared compiler images

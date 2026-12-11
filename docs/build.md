@@ -25,10 +25,13 @@ and `close_range`. The namespace check covers only part of these requirements. S
 [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
 
 The client builds and SDK extraction also need `llvm-ar`, `7z` and
-`cabextract` (CMake fails to configure GoldTL without `llvm-ar`). On Debian/Ubuntu:
+`cabextract` (CMake fails to configure GoldTL without `llvm-ar`). The
+server-gate loader (`make setup` probes both; see
+[Run the server gate](#run-the-server-gate)) also needs `wine` and
+`i686-w64-mingw32-gcc`. On Debian/Ubuntu:
 
 ```sh
-sudo apt-get install llvm p7zip-full cabextract curl
+sudo apt-get install llvm p7zip-full cabextract curl wine gcc-mingw-w64-i686
 ```
 
 The pre-commit hooks (`.pre-commit-config.yaml`) also need `clang-format`,
@@ -77,9 +80,12 @@ interpreter if missing; no system Python 3.15 is required.
 
 ## Run the Python tests
 
-The script tests under `tests/` need the `dev` extra. Plain
-`uv run --frozen pytest` fails with `Failed to spawn: pytest` because
-`pytest` is not a base dependency:
+The script tests under `tests/` need the `dev` extra (`pytest`,
+`ruff` and friends are not base dependencies). On a fresh clone that
+has never synced the dev extra, `uv run --frozen pytest` fails with
+`Failed to spawn: pytest`; after `make setup` (or the equivalent sync
+below) the plain form works, because the dev tools are then in
+`.venv`:
 
 ```sh
 uv sync --frozen --extra dev                 # once (or `make setup`), creates .venv with dev tools
@@ -88,11 +94,14 @@ uv run --frozen --extra dev pytest -q tests/test_gate.py  # one file
 uv run --frozen --extra dev pytest -q 'tests/test_gate.py::test_verification_rejects_drift[None]'  # one parametrized case
 ```
 
-`make test` / `make test-file FILE=tests/test_gate.py` wrap the same
-commands and name `make setup-python` (or `make setup` for native
-builds) if the dev environment is missing.
-Tests run in parallel (`-n auto --dist loadfile` in `pyproject.toml`);
-pass `-n 0` to run serially. `make coverage` runs the suite under
+`make test` / `make test-file FILE=...` wrap the same commands and
+name `make setup-python` (or `make setup` for native builds) if the
+dev environment is missing. A narrowed `FILE=` (one file or one
+test) runs serially (`-n 0`): starting xdist workers costs several
+seconds and buys nothing for a single file. The whole suite keeps
+`-n auto --dist loadfile` from `pyproject.toml`.
+The whole suite runs in parallel (that same addopt); `-n 0` runs any
+invocation serially. `make coverage` runs the suite under
 [slipcover](https://github.com/plasma-umass/slipcover) and prints line
 coverage of `scripts/`. Scripts the tests launch as subprocesses are not
 traced, so they show as uncovered.

@@ -50,9 +50,9 @@ setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache 
 	@pre-commit install || { echo "pre-commit install failed (core.hooksPath set? git config --unset-all core.hooksPath, then re-run 'make setup-python')" >&2; exit 1; }
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
-test: ## Run the script tests (whole suite, or FILE=tests/test_gate.py for one file)
+test: ## Run the script tests (whole suite in parallel, or FILE=tests/test_gate.py for one file/test, serially)
 	@$(UV) run --no-sync --frozen --extra dev python -c "import importlib.util as u; raise SystemExit(0 if u.find_spec('pytest') else 1)" 2>/dev/null || { echo "dev environment missing (pytest not installed): run 'make setup-python' first (or 'make setup' for native builds)" >&2; exit 1; }
-	$(UV) run --no-sync --frozen --extra dev pytest -q $(FILE)
+	@if [ "$(FILE)" = "tests" ]; then $(UV) run --no-sync --frozen --extra dev pytest -q $(FILE); else $(UV) run --no-sync --frozen --extra dev pytest -q -n 0 $(FILE); fi
 
 test-file: test ## Alias for `make test FILE=...` (see docs/build.md)
 

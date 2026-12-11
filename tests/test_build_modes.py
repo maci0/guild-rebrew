@@ -921,6 +921,19 @@ def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
     assert 'for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh"' in makefile
 
 
+def test_single_test_file_runs_serially() -> None:
+    # A narrowed FILE= must not pay xdist worker startup: `make test`
+    # serialises (-n 0) whenever FILE is not the whole `tests` path,
+    # while the whole suite keeps the pyproject -n auto parallel run.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert '[ "$(FILE)" = "tests" ]' in makefile
+    assert "-n 0 $(FILE)" in makefile
+    build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
+    assert "runs serially (`-n 0`)" in build
+    contrib = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "runs serially (`-n 0` in the" in contrib
+
+
 def test_gate_recovery_hint_works_on_cmake_319() -> None:
     # docs/build.md and CMakeLists.txt require CMake 3.21+ (the version
     # --toolchain first shipped in). The gate's restore hint must use
