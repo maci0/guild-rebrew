@@ -4,7 +4,7 @@
 <rect width="715" height="1260" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#2a201a" text-anchor="start">Data verification</text>
-<text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-10</text>
+<text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-11</text>
 <text x="24" y="57" font-size="13" fill="#544940" text-anchor="start">Initialized bytes, data records and EXACT placement · separate measures</text>
 <rect x="24" y="80" width="667" height="204" rx="2" fill="#fff" stroke="#767676"/>
 <text x="40" y="107" font-size="15" fill="#2a201a" text-anchor="start">server.dll</text>
