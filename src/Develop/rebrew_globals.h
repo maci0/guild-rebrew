@@ -30,11 +30,11 @@ extern char g_log_default_name[13]; /* 0x100270E8 */
 #else
 extern char g_log_default_name[12]; /* 0x677acc */
 #endif
-extern char g_crash_newline[4]; /* 0x10027314 */
-extern char g_crash_space[4]; /* 0x10027328 */
-extern char s_m_alloc_header[1]; /* 0x10028888 */
-extern char s_Pointer_not_freed[1]; /* 0x10028AEC */
-extern char s_Memory_Shutdown_Anomaly[1]; /* 0x10028B04 */
+extern char g_crash_newline[3]; /* 0x10027314, "\r\n" literal */
+extern char g_crash_space[2]; /* 0x10027328, " " literal */
+extern char s_m_alloc_header[35]; /* 0x10028888, m_alloc.c path literal */
+extern char s_Pointer_not_freed[24]; /* 0x10028AEC, "-> Pointer not freed:%s" literal */
+extern char s_Memory_Shutdown_Anomaly[92]; /* 0x10028B04, memory-shutdown literal */
 extern char s_m_pool_alloc_tp_m_pool[24]; /* 0x10028B60 */
 extern char s_m_pool_get_free_tp_m_pool[27]; /* 0x10028B78 */
 extern unsigned char g_data_restore_gap[0xb000]; /* 0x1002A000 */
@@ -84,15 +84,15 @@ extern unsigned char* g_entity_ptr; /* 0x1014D8C0 */
 extern char* g_item_def_table; /* 0x101DE450 */
 extern char g_office_slots[0x3f0]; /* 0x101DE5A0 */
 extern int g_net_socket; /* 0x101DEAEC, listen socket */
-extern unsigned char g_connections[0x264264]; /* 0x101DEB00, first player slot (stride 0x264264 bytes) */
+extern unsigned char g_connections[22566276]; /* 0x101DEB00, 9 slots of stride 0x264264; ends at srv_MaxPlayers 0x11764084 */
 /* ADDRESS: SERVER 0x11764088 */
 extern int srv_ListenPort; /* 0x11764088 */
-extern char g_log_buffer[256]; /* 0x11766100 */
+extern char g_log_buffer[260]; /* 0x11766100, MAX_PATH; ends at g_log_file_handle 0x11766204 */
 extern int g_log_file_handle; /* 0x11766204 */
 
 /* .rdata */
 /* ADDRESS: SERVER 0x100241a0 */
-extern unsigned int crc_table[256]; /* 0x100241A0; zlib crc32.c owns storage */
+extern const unsigned long crc_table[256]; /* 0x100241A0; zlib crc32.c owns storage */
 extern const unsigned char g_rdata_restore[]; /* 0x100252E8 */
 extern double g_const_2; /* 0x10025688 */
 /* ADDRESS: SERVER 0x100256a4 */

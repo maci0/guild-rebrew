@@ -1,4 +1,4 @@
-extern unsigned char g_connections[0x264264];
+extern unsigned char g_connections[22566276]; /* 9 slots of stride 0x264264; owner bss_late.c, ends at srv_MaxPlayers */
 #include <stdio.h>
 #include <string.h>
 #include "command.h"
