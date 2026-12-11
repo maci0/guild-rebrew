@@ -105,10 +105,8 @@ int ls_LoadCrimeRecords(void* f)
 	}
 	return 1;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_99f800[16384];
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_9a1800[8192];
+#if defined(REBREW_GOLD)
+unsigned char _dpad_91f6e0[32];
+#elif defined(REBREW_GOLDDE)
+unsigned char _dpad_94b8a0[32];
 #endif
-unsigned char _dpad_9a3800[23072];

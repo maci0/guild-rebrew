@@ -59,10 +59,11 @@ int ls_LoadNetworkGame(char* name)
 	d2_SuppressOverlay = 0;
 	return 0;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_774800[332];
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_774810[8];
-unsigned char _dpad_774828[264];
+#if defined(REBREW_GOLDTL)
+/* Reference gap only; the emitted objects inside the span keep their own rows. */
+unsigned char _dpad_774949[3];
+#elif defined(REBREW_GOLD)
+unsigned char _dpad_6f258d[3];
+#elif defined(REBREW_GOLDDE)
+unsigned char _dpad_71da65[3];
 #endif

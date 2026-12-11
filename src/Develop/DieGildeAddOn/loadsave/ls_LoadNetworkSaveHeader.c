@@ -108,6 +108,8 @@ int ls_LoadNetworkSaveHeader(void)
 	}
 	return 0;
 }
-#if !defined(REBREW_GOLD)
-unsigned char _dpad_7e2520[480];
+#if defined(REBREW_GOLDTL)
+unsigned char _dpad_7e258a[374];
+#elif defined(REBREW_GOLD)
+unsigned char _dpad_75e74a[374];
 #endif

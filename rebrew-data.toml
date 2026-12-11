@@ -26783,8 +26783,10 @@ name = "nt_LocalSessionInfo"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 note = "Type conflict canonicalized: majority .c declaration 'struct netinfo' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:15:53+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T13:57:03+00:00"
+storage_kind = "object"
+size = 106
 
 ["GOLDTL.0x007e2520".verification]
 status = "DISPLACED"

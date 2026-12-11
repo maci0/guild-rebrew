@@ -245644,29 +245644,29 @@ file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_ls_LoadGraveyardData"
 kind = "FUNCTION"
 name = "ls_LoadGraveyardData"
-similarity = 98.56115107913669
+similarity = 98.561151
 
 ["GOLDTL.0x004f3bb0".verification]
-source_hash = "36a4e1f3739d7a55bace82e7b0be5121c83f7989080f7cd394856e76d919040a"
+source_hash = "d1258143f6237adea3ad2d33167e28fd8076d1fbb4ea83c1c034f361fe439cc2"
 reference_hash = "fc7330a9dd0d42852223849ea0cda67de16f40441cf42de1b9917c410ac3df44"
 reference_size = "682"
-headers_hash = "846904d74b39f63ebb9852b7f823b11b4af603f89f6a5c61e80d391853f27454"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "f1c43295b66a7e2cdbb190f5df94233968c3f5db361fa8ef3e9bcd6b510adcf8"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4f3bb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b44cbdfe463859a7e125cbe3169d0be92cdb4407da854212c5cba23ab457356f"
+input_hash = "a8f436a85d43d177f9b311422d32c13adb26ed0bcd33cb6baf8aabc1be4ba0e3"
 aligned_pairs = 274
 target_instructions = 278
 candidate_instructions = 278
 hunks = 4
-similarity = 98.56115107913669
-writer = "verify"
+similarity = 98.561151
 status = "RELOC"
-measured_at = "2026-12-08T17:52:19+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:10:38+00:00"
 
 [["GOLDTL.0x004f3bb0".status_history]]
 old_status = "RELOC"
@@ -246107,29 +246107,29 @@ file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
 symbol = "_ls_LoadCrimeRecords"
 kind = "FUNCTION"
 name = "ls_LoadCrimeRecords"
-similarity = 96.69421487603306
+similarity = 96.694214
 
 ["GOLDTL.0x004f4c40".verification]
-source_hash = "f5edeba660f35824fc3f677c97914b505586a9fde32c950dbb1833d26007fbf3"
+source_hash = "11ee5a1ad349c233ca4d34e93378f305795c4d8d08cec50dfe2e5ac434e3875b"
 reference_hash = "e85f924361948f2310f96a389c40a0f938132fa662f20179aa734742edfb7e35"
 reference_size = "617"
 headers_hash = "ddcc6e68ed699937696c1af638282c23bd12a071141f8fc2eaabd282355abf6a"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4f4c40"
 context_hash = ""
 defines = "(none)"
-input_hash = "06bb0cf840fe2f4d2c9b0f6abddda2d67a0b0e6ede57e5f0692d2e6d1912b792"
+input_hash = "5a41f43c4362a7156f63693f8970bb737f34ea7308a228987b8bf6fbb28aebb0"
 aligned_pairs = 234
 target_instructions = 242
 candidate_instructions = 242
 hunks = 8
-similarity = 96.69421487603306
-writer = "verify"
+similarity = 96.694214
 status = "RELOC"
-measured_at = "2026-12-08T17:52:19+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:01:48+00:00"
 
 ["GOLDTL.0x004f4ed0"]
 size = 144
@@ -258531,26 +258531,26 @@ name = "ls_LoadNetworkGame"
 similarity = 97.5
 
 ["GOLDTL.0x00514a20".verification]
-source_hash = "c372f0e8259c28ea27e30d69ee341b9fdca631da061639f49fa23abce41f5dd7"
+source_hash = "d22c38429964aeb5c77a813904fb59e670865ae4b63fc5eeadd33d7ebd855ef1"
 reference_hash = "7fadcfe8fdc57756fa5b03b5e03a3d8c583b321251c8764c2d342a1dafbf7907"
 reference_size = "303"
 headers_hash = "434ad6629997a40355f3be480e0e1b5cbbe65d17b9289b57d75f006d0c4f4da1"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x514a20"
 context_hash = ""
 defines = "(none)"
-input_hash = "42b72c404021d4ae1bd963dc0379bafc556c5c7f56bceb4fbc10ff86166cc13b"
+input_hash = "2e691f8403376b543be9c18a93a53a207ecc33b10c5a1ac5e7c2d66cfeaaa9d2"
 aligned_pairs = 78
 target_instructions = 80
 candidate_instructions = 80
 hunks = 2
 similarity = 97.5
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:05:33+00:00"
 
 [["GOLDTL.0x00514a20".status_history]]
 old_status = "RELOC"
@@ -259762,29 +259762,29 @@ symbol = "_ls_SaveEntities"
 kind = "FUNCTION"
 name = "ls_SaveEntities"
 blocker = "Recorded STATUS STUB is stale: current diff vs GOLDTL 0x51f480 shows 251/278 exact + 27 reloc-masked, 0 structural, sizes 682/682; full match after relocation masking, needs rebrew test to re-record RELOC."
-similarity = 73.47767253044654
+similarity = 73.477672
 
 ["GOLDTL.0x0051f480".verification]
-source_hash = "36a4e1f3739d7a55bace82e7b0be5121c83f7989080f7cd394856e76d919040a"
+source_hash = "d1258143f6237adea3ad2d33167e28fd8076d1fbb4ea83c1c034f361fe439cc2"
 reference_hash = "87f987440d8c4da7341ce33c0c40a32801cac5774315c536a091b7682c36cec4"
 reference_size = "2167"
-headers_hash = "846904d74b39f63ebb9852b7f823b11b4af603f89f6a5c61e80d391853f27454"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "f1c43295b66a7e2cdbb190f5df94233968c3f5db361fa8ef3e9bcd6b510adcf8"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x51f480"
 context_hash = ""
 defines = "(none)"
-input_hash = "b688d18c5523c2bd87d4c60afb0b360ab3c1611eb12b474f1322ecc518c975ef"
+input_hash = "b5491fe76b8d65cb6a12c77f584c8f04b385ea90c8d79c5a8b0b4fb436f92e8d"
 aligned_pairs = 543
 target_instructions = 736
 candidate_instructions = 742
 hunks = 159
-similarity = 73.47767253044654
-writer = "verify"
+similarity = 73.477672
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:10:38+00:00"
 
 [["GOLDTL.0x0051f480".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -260035,26 +260035,26 @@ name = "ls_ReadVfsDataChecked"
 similarity = 100.0
 
 ["GOLDTL.0x005218f0".verification]
-source_hash = "36a4e1f3739d7a55bace82e7b0be5121c83f7989080f7cd394856e76d919040a"
+source_hash = "d1258143f6237adea3ad2d33167e28fd8076d1fbb4ea83c1c034f361fe439cc2"
 reference_hash = "fb45bacf9574a0e74f5e559c057271cb63bc4e8b035338d46c05f237d0e58691"
 reference_size = "37"
-headers_hash = "846904d74b39f63ebb9852b7f823b11b4af603f89f6a5c61e80d391853f27454"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "f1c43295b66a7e2cdbb190f5df94233968c3f5db361fa8ef3e9bcd6b510adcf8"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5218f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d7e17c6aa40e18cdfb27205455b3a41b3a5a236b804580e3fbccbc4f4dcc15ee"
+input_hash = "043c0c5897b2c5169f2f5c46020df551255d419b90606012dcdfb2aa75b43e34"
 aligned_pairs = 15
 target_instructions = 15
 candidate_instructions = 15
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:10:38+00:00"
 
 [["GOLDTL.0x005218f0".status_history]]
 old_status = "NEAR_MATCHING"
@@ -260070,29 +260070,29 @@ file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_ls_LoadSavegameHeader"
 kind = "FUNCTION"
 name = "ls_LoadSavegameHeader"
-similarity = 99.07834101382488
+similarity = 99.078341
 
 ["GOLDTL.0x00521eb0".verification]
-source_hash = "36a4e1f3739d7a55bace82e7b0be5121c83f7989080f7cd394856e76d919040a"
+source_hash = "d1258143f6237adea3ad2d33167e28fd8076d1fbb4ea83c1c034f361fe439cc2"
 reference_hash = "3ad58ee4582453f15b263f35eaf431faf4737bfdfbaf6539aeaa602f11c5b8ac"
 reference_size = "995"
-headers_hash = "846904d74b39f63ebb9852b7f823b11b4af603f89f6a5c61e80d391853f27454"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "f1c43295b66a7e2cdbb190f5df94233968c3f5db361fa8ef3e9bcd6b510adcf8"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x521eb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "290fd98e64ba6e9992a1dc1c18e0c57437b91defd6a39c752594fc758a3928b0"
+input_hash = "1f4813bf68d8cb271a4b3be6ed998682174e33d1a5e9feab42b8387bb33f16e3"
 aligned_pairs = 430
 target_instructions = 434
 candidate_instructions = 434
 hunks = 4
-similarity = 99.07834101382488
-writer = "verify"
+similarity = 99.078341
 status = "RELOC"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:10:38+00:00"
 
 [["GOLDTL.0x00521eb0".status_history]]
 old_status = "STUB"
@@ -260180,26 +260180,26 @@ name = "ls_LoadExistingEntities"
 similarity = 100.0
 
 ["GOLDTL.0x00522390".verification]
-source_hash = "36a4e1f3739d7a55bace82e7b0be5121c83f7989080f7cd394856e76d919040a"
+source_hash = "d1258143f6237adea3ad2d33167e28fd8076d1fbb4ea83c1c034f361fe439cc2"
 reference_hash = "844b9d03e66503c966dd42cc7107d0d743a3177085508b397bf68f3131d643cd"
 reference_size = "282"
-headers_hash = "846904d74b39f63ebb9852b7f823b11b4af603f89f6a5c61e80d391853f27454"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "f1c43295b66a7e2cdbb190f5df94233968c3f5db361fa8ef3e9bcd6b510adcf8"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x522390"
 context_hash = ""
 defines = "(none)"
-input_hash = "9ffc197db022e455e1f89f92f54d305c32f120b1b0782748b7dd02ebe315bc45"
+input_hash = "c573182299ce8361482de9484162c44d24f6e508d4179ac15381fec341b7e3b7"
 aligned_pairs = 114
 target_instructions = 114
 candidate_instructions = 114
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:10:38+00:00"
 
 [["GOLDTL.0x00522390".status_history]]
 old_status = "RELOC"
@@ -260254,29 +260254,29 @@ file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_ls_LoadDynamicEntities"
 kind = "FUNCTION"
 name = "ls_LoadDynamicEntities"
-similarity = 99.35275080906149
+similarity = 99.35275
 
 ["GOLDTL.0x00522ac0".verification]
-source_hash = "36a4e1f3739d7a55bace82e7b0be5121c83f7989080f7cd394856e76d919040a"
+source_hash = "d1258143f6237adea3ad2d33167e28fd8076d1fbb4ea83c1c034f361fe439cc2"
 reference_hash = "5e82a12f410c1647030dfff18218f730749829d807af129eeddc9f480a005f33"
 reference_size = "870"
-headers_hash = "846904d74b39f63ebb9852b7f823b11b4af603f89f6a5c61e80d391853f27454"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "f1c43295b66a7e2cdbb190f5df94233968c3f5db361fa8ef3e9bcd6b510adcf8"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x522ac0"
 context_hash = ""
 defines = "(none)"
-input_hash = "1de2e7085de573ba553015320c3425b00df52145986d863f95dda49d05376599"
+input_hash = "c0612a042f5aca9c447b9de5bfecc4852b225c160942c1cf50001597655ebc8f"
 aligned_pairs = 307
 target_instructions = 309
 candidate_instructions = 309
 hunks = 2
-similarity = 99.35275080906149
-writer = "verify"
+similarity = 99.35275
 status = "RELOC"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:10:38+00:00"
 
 [["GOLDTL.0x00522ac0".status_history]]
 old_status = "STUB"
@@ -260304,29 +260304,29 @@ file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "ls_LoadEntities"
 symbol = "_ls_LoadEntities"
 kind = "FUNCTION"
-similarity = 99.19678714859438
+similarity = 99.196787
 
 ["GOLDTL.0x00522e30".verification]
-source_hash = "36a4e1f3739d7a55bace82e7b0be5121c83f7989080f7cd394856e76d919040a"
+source_hash = "d1258143f6237adea3ad2d33167e28fd8076d1fbb4ea83c1c034f361fe439cc2"
 reference_hash = "30e74b52af787cf0bc3bbbc3162129b11e1b64de9ac076562b64fc367b47ece5"
 reference_size = "2271"
-headers_hash = "846904d74b39f63ebb9852b7f823b11b4af603f89f6a5c61e80d391853f27454"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "f1c43295b66a7e2cdbb190f5df94233968c3f5db361fa8ef3e9bcd6b510adcf8"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x522e30"
 context_hash = ""
 defines = "(none)"
-input_hash = "198329baa56dcd2e81902ec18138f1cbbe66784ad077aa7399d0848cf5d9ca8d"
+input_hash = "0030e6826d6bf34af5566c76f6bde5ae20e0d4218824c397d19894b2a3d4d2fe"
 aligned_pairs = 741
 target_instructions = 747
 candidate_instructions = 747
 hunks = 6
-similarity = 99.19678714859438
-writer = "verify"
+similarity = 99.196787
 status = "RELOC"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:10:38+00:00"
 
 [["GOLDTL.0x00522e30".status_history]]
 old_status = "UNKNOWN"
@@ -662219,29 +662219,29 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-11-30T21:37:26+00:00"
 status = "RELOC"
-similarity = 83.33333333333334
+similarity = 83.333333
 
 ["GOLDTL.0x00539600".verification]
-source_hash = "d3b32b2ad82681a1d08cf7f4a7924e509a0ff2c9310e93ec83a7ef7153da202f"
+source_hash = "2aa04cc7942fab568fc2187da16e0ef9ddcaa121442a3533f6bf8577fde16f75"
 reference_hash = "6da5557963dbe3929d0b54f9adbfe5a6380d458c53bcd8a82816d60474626ed2"
 reference_size = "436"
 headers_hash = "43f8285744af175b4d8b83ec45808cbc6d663aec04acd61ca46930a5135bf8b9"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x539600"
 context_hash = ""
 defines = "(none)"
-input_hash = "3adc66584daea8921e6457acf1e1dd770fcae3efbc47a1e70217c0b97dd48779"
+input_hash = "8cd8b129331d3cf097971781674183478543371e1b51f2bd84c9d088adcc3069"
 aligned_pairs = 90
 target_instructions = 108
 candidate_instructions = 108
 hunks = 15
-similarity = 83.33333333333334
-writer = "verify"
+similarity = 83.333333
 status = "RELOC"
-measured_at = "2026-12-08T17:52:20+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:04:50+00:00"
 
 [["GOLDTL.0x00539600".status_history]]
 old_status = "STUB"
