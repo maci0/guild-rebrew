@@ -16,12 +16,12 @@ typedef struct {
     OFFICE_ROLE_TEMPLATE roleTemplate;
 } LOCALS;
 
-extern int g_60d340;
-extern int g_5fe710;
-extern int g_6f22a0;
-extern int g_f8a668;
-extern int g_6ed938;
-extern short *g_6ed980;
+extern int cut_EventLoopFlags;
+extern int d2_CurrentElementId;
+extern int d2_DialogCloseRequested;
+extern int d2_DialogButtonAction;
+extern int d2_CurrentWindowId;
+extern char *d2_CurrentWindow;
 
 int amt_FindOfficeSlotByKey(int key, void *dst);
 int amt_GetRoleTemplate(int role, void *out);
@@ -90,24 +90,24 @@ int d2_RunOfficeCandidateElection(int key, unsigned short *out, int *ids, int *p
         l.items[i] = -1;
     }
 
-    slider = d2_AddWindowSlider((g_6ed980[4] - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, g_6ed938);
+    slider = d2_AddWindowSlider((*(short *) (d2_CurrentWindow + 8) - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
     d2_UpdateProgressBar(slider, 0x5dc, 1);
-    g_f8a668 = -1;
+    d2_DialogButtonAction = -1;
 
-    result = main_RunFrameLoop(d2_RunCouncilVoteDialog, g_60d340);
+    result = main_RunFrameLoop(d2_RunCouncilVoteDialog, cut_EventLoopFlags);
     while (result != 0) {
         if (d2_UpdateProgressBar(slider, 0, 0) == 0) {
-            g_6f22a0 = 1;
-        } else if (g_f8a668 != -1) {
+            d2_DialogCloseRequested = 1;
+        } else if (d2_DialogButtonAction != -1) {
             for (i = 0; i < n; i++) {
-                if (g_5fe710 == l.items[i]) {
+                if (d2_CurrentElementId == l.items[i]) {
                     param_4 = *(int **)(l.candidates[i] + 4);
-                    g_6f22a0 = 1;
+                    d2_DialogCloseRequested = 1;
                     break;
                 }
             }
         }
-        result = main_RunFrameLoop(d2_RunCouncilVoteDialog, g_60d340);
+        result = main_RunFrameLoop(d2_RunCouncilVoteDialog, cut_EventLoopFlags);
     }
     d2_FreeWindowSlot(handle);
     return (int)param_4;

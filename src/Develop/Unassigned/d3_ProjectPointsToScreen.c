@@ -3,11 +3,11 @@ extern float g_fb9920;
 extern float g_fb991c;
 extern float g_fb9924;
 extern float g_5eb998;
-extern float g_5eb780;
-extern float g_fc5348;
-extern float g_fe75fc;
-extern float g_fc2944;
-extern float g_fe7604;
+extern float flt_1;
+extern float d3_ProjectionDist;
+extern float d3_ViewportCenterX;
+extern float d3_ProjectionScaleY;
+extern float d3_ViewportCenterY;
 /* ADDRESS: GOLD 0x00454eb0 */
 void d3_ProjectPointsToScreen(float *param_1, int param_2)
 {
@@ -22,9 +22,9 @@ void d3_ProjectPointsToScreen(float *param_1, int param_2)
         param_1[1] = g_fb991c * fVar1 + param_1[1];
         param_1[2] = g_fb9920 * fVar1 + param_1[2];
         param_1[7] = fVar1;
-        fVar1 = g_5eb780 / param_1[2];
-        param_1[4] = g_fc5348 * param_1[0] * fVar1 + g_fe75fc;
-        param_1[5] = g_fc2944 * param_1[1] * fVar1 + g_fe7604;
+        fVar1 = flt_1 / param_1[2];
+        param_1[4] = d3_ProjectionDist * param_1[0] * fVar1 + d3_ViewportCenterX;
+        param_1[5] = d3_ProjectionScaleY * param_1[1] * fVar1 + d3_ViewportCenterY;
         param_1 += 20;
         param_2--;
     } while (param_2 != 0);

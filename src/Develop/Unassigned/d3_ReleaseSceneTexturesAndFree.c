@@ -1,7 +1,7 @@
 extern char *d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 extern int g_fe79c4;
-extern int g_633444;
+extern int d3_CurrentContextIndex;
 extern int d3_CurrentFloor;
 extern char *g_5f35ec;
 extern unsigned char g_fd7c4c[];
@@ -47,7 +47,7 @@ void d3_ReleaseSceneTexturesAndFree(int param_1)
     i = 0;
     fp = g_fd7c4c;
     do {
-        if (i != g_633444 && *(int *)(fp - 0x2c) != 0 && *(void **)fp != 0)
+        if (i != d3_CurrentContextIndex && *(int *)(fp - 0x2c) != 0 && *(void **)fp != 0)
             d3_ReloadFloorTextureMipmaps(*(void **)fp);
         fp += 0x3e0;
         i++;

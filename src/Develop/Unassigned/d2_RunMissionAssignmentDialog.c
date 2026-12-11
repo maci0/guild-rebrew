@@ -1,7 +1,7 @@
-extern int g_14673a0;
-extern int g_f8a668;
-extern int g_6f22a0;
-extern char g_6024c4;
+extern int io_RightButtonReleased;
+extern int d2_DialogButtonAction;
+extern int d2_DialogCloseRequested;
+extern char str_N;
 
 char * gm_LookupMissionSpec(int key);
 int d2_LoadForm(int, int, char *);
@@ -31,23 +31,23 @@ int d2_RunMissionAssignmentDialog(int param_1, int param_2)
     d2_CenterTopLevelWindows(form);
     d2_SetForm(form, 1);
     io_AppendText(*(int *)(spec + 8) + 1);
-    io_AppendText((int)&g_6024c4);
+    io_AppendText((int)&str_N);
     io_AppendText(0x7d);
-    io_AppendText((int)&g_6024c4);
+    io_AppendText((int)&str_N);
     io_AppendText(0x7e);
     sprintf(buffer, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int *)(spec + 0xc));
     sound = d3snd_PlaySoundEffect(-7, 0, buffer, -1);
     loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, param_2);
     while (loop != 0)
     {
-        if (g_14673a0 != 0 || g_f8a668 == 1)
+        if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1)
         {
-            g_6f22a0 = 1;
+            d2_DialogCloseRequested = 1;
         }
-        if (g_f8a668 == 0)
+        if (d2_DialogButtonAction == 0)
         {
             result = 1;
-            g_6f22a0 = 1;
+            d2_DialogCloseRequested = 1;
         }
         loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, param_2);
     }

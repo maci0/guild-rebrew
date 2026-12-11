@@ -1,11 +1,11 @@
-extern unsigned char g_6248a4;
-extern int g_14673a0;
-extern int g_f8a668;
+extern unsigned char gm_PlayerCount;
+extern int io_RightButtonReleased;
+extern int d2_DialogButtonAction;
 extern char io_LastKeyScancode;
-extern int g_6f22a0;
-extern int g_5fe710;
-extern signed char g_624588;
-extern int g_760638;
+extern int d2_DialogCloseRequested;
+extern int d2_CurrentElementId;
+extern signed char gm_SelectedMissionIndex;
+extern int main_LoopFlags;
 
 int d2_RunChooseMissionDialogGold(void);
 int d2_LoadForm(int, int, char *);
@@ -48,7 +48,7 @@ int d2_RunChooseMissionDialogGold(void)
     iVar5 = d2_GetWindowListItem(k, 0, iVar1 + 3);
     iVar6 = d2_GetWindowListItem(k, 0, iVar1 + 4);
     iVar1 = d2_GetWindowListItem(k, 0, iVar1 + 5);
-    if (1 < g_6248a4) {
+    if (1 < gm_PlayerCount) {
         iVar7 = io_AppendText("%it[%s]", 0, 0x1acd);
         local_8 = d2_GetWindowListItem(k, 0, iVar7);
     }
@@ -57,45 +57,45 @@ int d2_RunChooseMissionDialogGold(void)
     iVar8 = io_AppendText(0x7e);
     iVar8 = d2_GetWindowListItem(k, 0, iVar8);
     d2_AddToRadioGroup(iVar7, iVar8);
-    iVar8 = main_RunFrameLoop(d2_RunChooseMissionDialogGold, g_760638);
+    iVar8 = main_RunFrameLoop(d2_RunChooseMissionDialogGold, main_LoopFlags);
     while (iVar8 != 0) {
         d2_UpdateRadioGroup(iVar7);
-        if (((g_14673a0 != 0) || (io_LastKeyScancode == 1)) || (g_f8a668 == 1)) {
+        if (((io_RightButtonReleased != 0) || (io_LastKeyScancode == 1)) || (d2_DialogButtonAction == 1)) {
             iVar9 = 0xff;
-            g_6f22a0 = 1;
+            d2_DialogCloseRequested = 1;
         }
-        if (g_f8a668 == 0) {
-            if (g_5fe710 == iVar2) {
-                g_624588 = -1;
+        if (d2_DialogButtonAction == 0) {
+            if (d2_CurrentElementId == iVar2) {
+                gm_SelectedMissionIndex = -1;
                 iVar9 = 0;
             }
             else {
-                if (g_5fe710 == iVar3) {
-                    g_624588 = 0;
+                if (d2_CurrentElementId == iVar3) {
+                    gm_SelectedMissionIndex = 0;
                 }
-                else if (g_5fe710 == iVar4) {
-                    g_624588 = 1;
+                else if (d2_CurrentElementId == iVar4) {
+                    gm_SelectedMissionIndex = 1;
                 }
-                else if (g_5fe710 == iVar5) {
-                    g_624588 = 2;
+                else if (d2_CurrentElementId == iVar5) {
+                    gm_SelectedMissionIndex = 2;
                 }
-                else if (g_5fe710 == iVar6) {
-                    g_624588 = 3;
+                else if (d2_CurrentElementId == iVar6) {
+                    gm_SelectedMissionIndex = 3;
                 }
-                else if (g_5fe710 == iVar1) {
-                    g_624588 = 4;
+                else if (d2_CurrentElementId == iVar1) {
+                    gm_SelectedMissionIndex = 4;
                 }
-                else if (g_5fe710 == local_8) {
-                    g_624588 = 5;
+                else if (d2_CurrentElementId == local_8) {
+                    gm_SelectedMissionIndex = 5;
                 }
                 d2_SelectRadioGroup(iVar7, 0);
-                iVar9 = d2_ChooseMission((int)g_624588);
+                iVar9 = d2_ChooseMission((int)gm_SelectedMissionIndex);
                 if (iVar9 == 0xff) goto LAB_004b4249;
             }
-            g_6f22a0 = 1;
+            d2_DialogCloseRequested = 1;
         }
 LAB_004b4249:
-        iVar8 = main_RunFrameLoop(d2_RunChooseMissionDialogGold, g_760638);
+        iVar8 = main_RunFrameLoop(d2_RunChooseMissionDialogGold, main_LoopFlags);
     }
     d2_ClearRadioGroup(iVar7);
     d2_FreeWindowSlot(k);

@@ -1,4 +1,4 @@
-extern int g_6333fc;
+extern int vfs_RootDir;
 
 char * d3_AppendVfsAssetPath(char *path, char *ext);
 void * vfs_Tfopen(char *path, char *mode, int root);
@@ -23,7 +23,7 @@ void d3_LoadTextureSetGold(int name, void **textures, int *outw, int *outh)
         if (path == 0) {
             return;
         }
-        fp = vfs_Tfopen(path, "rb", g_6333fc);
+        fp = vfs_Tfopen(path, "rb", vfs_RootDir);
     }
     if (fp == 0) {
         return;

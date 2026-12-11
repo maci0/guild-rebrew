@@ -1,4 +1,4 @@
-extern int g_6ed938;
+extern int d2_CurrentWindowId;
 extern char *g_143fc38;
 extern int g_143fc3c[];
 extern short g_f8f128[];
@@ -26,7 +26,7 @@ int d2_PopulateSubformListA(int param_1, int param_2, int param_3, unsigned int 
         return 0;
     }
     saved = d2_ClearAndScrollSubform(param_1, param_2, param_3);
-    half = *(short *)((char *)g_f8f128 + g_6ed938 * 0x3c4) / 2;
+    half = *(short *)((char *)g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2;
     io_FormatTextBuffer(buf, "%1N3", (int)*(unsigned short *)*param_5);
     dbl = half + half;
     d2_ShowCenteredTxt(buf, half, 8, dbl, 0x55);
@@ -40,14 +40,14 @@ int d2_PopulateSubformListA(int param_1, int param_2, int param_3, unsigned int 
         do {
             p[-1] = 0x4b;
             *p = y;
-            d2_DrawPersonCard(0x4b, y, g_6ed938, 0x56, p - 5, 1);
+            d2_DrawPersonCard(0x4b, y, d2_CurrentWindowId, 0x56, p - 5, 1);
             d2_ShowRightAlignedTxt(g_143fc3c[p[6]], 0x14a, y + 0x1e, 0xc8, 0x55);
             y += 0x70;
             p += 14;
         } while (--i);
     }
     d2_EnableDialogItems(param_4, param_5);
-    *(int *)(g_f8f368 + g_6ed938 * 0x3c4) = saved;
-    *(int *)((char*) g_f8f384 + g_6ed938 * 0x3c4) = 0x70;
+    *(int *)(g_f8f368 + d2_CurrentWindowId * 0x3c4) = saved;
+    *(int *)((char*) g_f8f384 + d2_CurrentWindowId * 0x3c4) = 0x70;
     return 1;
 }

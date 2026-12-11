@@ -14,18 +14,22 @@ typedef struct {
     char *universe;
 } Object;
 
-extern Byte g_6f35c4, g_6f35c5, g_6f35c6, g_6f35c7;
-extern Byte g_6f35c8, g_6f35c9, g_6f35cb;
-extern Byte g_5f122c, g_6f25ac, g_63373c;
-extern unsigned int g_fb9260, g_fb91dc, d3_ModelDetailMode;
-extern int g_633444, g_6f35cc;
+extern int d3_GfxDetails;
+extern Byte g_6f35c5, g_6f35c6, g_6f35c7;
+extern Byte d3_OptFloorMipmapping, d3_OptCameraLimits, d3_OptCharacterDetail;
+extern Byte ch_DefaultMirrorFlag;
+extern char gm_InWorldHud;
+extern Byte g_63373c;
+extern unsigned int d3_ShadowTextureSize, d3_ShadowMaxTextureSize, d3_ModelDetailMode;
+extern int d3_CurrentContextIndex, d3_FogDensitySetting;
 extern unsigned char g_fd7c4c[];
 extern int d3_ActiveScene;
-extern char *g_6f2308, *g_6f230c;
-extern float g_5fbd04, g_6f22d8;
-extern char g_fd7ba0[];
-extern Object *g_1468ae0[768];
-extern CameraPair g_6237d8[], g_6237f0[], g_623808, g_623810;
+extern char *d2_VisitedBuilding, *d2_InteriorBuilding;
+extern float d3_FogDistanceScale, d3_CameraPitchFraction;
+extern char d3_Universes[];
+extern Object *ch_CharacterSlots[768];
+extern char d3_CameraPosPresets[], d3_CameraDirPresets[];
+extern float d3_CameraMinHeight, d3_CameraMaxHeight;
 
 extern void d3_ClearObjectOverlayCoords(void);
 extern void d3_CleanupObjectAuxSlots(void);
@@ -45,7 +49,7 @@ extern void d3_SetHighlightMode(Byte);
 void d2_RunIntroCutsceneGate(void)
 {
     Byte shadowOption = g_6f35c7;
-    unsigned int oldSize = g_fb9260;
+    unsigned int oldSize = d3_ShadowTextureSize;
     unsigned int shadowSize;
     unsigned int modelDetail = 0;
     Byte shadows = 0;
@@ -59,24 +63,24 @@ void d2_RunIntroCutsceneGate(void)
     shadowSize = oldSize;
     if (shadowOption == 0) {
         shadows = g_6f35c7;
-        g_5f122c = 1;
+        ch_DefaultMirrorFlag = 1;
         shadowSize = 32;
     } else if (shadowOption == 1) {
-        g_5f122c = shadowOption;
+        ch_DefaultMirrorFlag = shadowOption;
         shadowSize = 32;
         shadows = 1;
     } else if (shadowOption == 2) {
-        g_5f122c = 0;
+        ch_DefaultMirrorFlag = 0;
         shadowSize = 64;
         shadows = 1;
     }
 
-    if (shadowSize != g_fb9260) {
+    if (shadowSize != d3_ShadowTextureSize) {
         d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 64, d3_ClearObjectOverlayCoords);
         d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 64, d3_CleanupObjectAuxSlots);
-        g_fb9260 = shadowSize;
-        if (shadowSize >= g_fb91dc)
-            g_fb9260 = g_fb91dc;
+        d3_ShadowTextureSize = shadowSize;
+        if (shadowSize >= d3_ShadowMaxTextureSize)
+            d3_ShadowTextureSize = d3_ShadowMaxTextureSize;
         d3_InvalidateSceneRenderCache(0);
     }
 
@@ -88,43 +92,43 @@ void d2_RunIntroCutsceneGate(void)
         modelDetail = 4;
 
     if (modelDetail != d3_ModelDetailMode) {
-        context = g_633444;
+        context = d3_CurrentContextIndex;
         d3_ModelDetailMode = modelDetail;
         d3_SelectSceneContext(0, 0);
         d3_ApplySceneDetailLevel(64, 3, 0);
         d3_SelectSceneContext(context, 0);
     }
 
-    d3_SetTextureQuality(g_6f35c8, 0, (Byte)(2 - g_6f35c5), shadows, 0);
+    d3_SetTextureQuality(d3_OptFloorMipmapping, 0, (Byte)(2 - g_6f35c5), shadows, 0);
 
-    if (g_6f2308 == 0 && g_6f230c == 0)
-        g_5fbd04 = 1.0 - (float)(g_6f35cc & 255) * 0.01;
+    if (d2_VisitedBuilding == 0 && d2_InteriorBuilding == 0)
+        d3_FogDistanceScale = 1.0 - (float)(d3_FogDensitySetting & 255) * 0.01;
 
-    slot = g_1468ae0;
+    slot = ch_CharacterSlots;
     do {
         object = *slot;
-        if (object != 0 && object->universe == g_fd7ba0) {
+        if (object != 0 && object->universe == d3_Universes) {
             visual = object->visual;
-            visual->flags ^= ((g_5f122c << 3) ^ visual->flags) & 8;
+            visual->flags ^= ((ch_DefaultMirrorFlag << 3) ^ visual->flags) & 8;
         }
         ++slot;
-    } while ((long)slot < (long)(g_1468ae0 + 768));
+    } while ((long)slot < (long)(ch_CharacterSlots + 768));
 
-    ch_SetLowPolyMode(g_6f35cb);
-    cameraIndex = (unsigned int)g_6f35c9 << 3;
-    g_623808 = *(CameraPair *)((char *)g_6237d8 + cameraIndex);
-    g_623810 = *(CameraPair *)((char *)g_6237f0 + cameraIndex);
+    ch_SetLowPolyMode(d3_OptCharacterDetail);
+    cameraIndex = (unsigned int)d3_OptCameraLimits << 3;
+    *(CameraPair *) &d3_CameraMinHeight = *(CameraPair *)((char *)d3_CameraPosPresets + cameraIndex);
+    *(CameraPair *) &d3_CameraMaxHeight = *(CameraPair *)((char *)d3_CameraDirPresets + cameraIndex);
 
-    if (g_6f25ac != 0)
-        d3_SetCameraHeightFraction(g_6f22d8);
+    if (gm_InWorldHud != 0)
+        d3_SetCameraHeightFraction(d3_CameraPitchFraction);
 
-    if (g_63373c != g_6f35c8)
-        d3_SetFloorTextureMode(g_6f35c8);
+    if (g_63373c != d3_OptFloorMipmapping)
+        d3_SetFloorTextureMode(d3_OptFloorMipmapping);
 
-    context = g_633444;
+    context = d3_CurrentContextIndex;
     d3_SelectSceneContext(0, 1);
     d3_ReleaseUnusedSceneObjects();
-    if (g_6f35c4 == 0)
+    if ((*(unsigned char *) &d3_GfxDetails) == 0)
         d3_SetHighlightMode(0);
     else
         d3_SetHighlightMode(1);

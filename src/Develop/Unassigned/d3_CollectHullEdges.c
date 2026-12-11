@@ -1,4 +1,4 @@
-extern float g_5ebba4[4];
+extern float d3_ZeroVec4[4];
 extern double g_5ebbc8;
 extern void d3_CalculateTriangleNormal(float *, float *, float *, float *);
 
@@ -16,7 +16,7 @@ unsigned char d3_CollectHullEdges(unsigned int count, unsigned char *flags,
             j = 0;
             do {
                 if (i != j && flags[i * count + j] == 0) {
-                    d3_CalculateTriangleNormal(g_5ebba4, points[i], points[j], normal);
+                    d3_CalculateTriangleNormal(d3_ZeroVec4, points[i], points[j], normal);
                     k = 0;
                     do {
                         if (k != i && k != j &&

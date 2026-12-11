@@ -1,5 +1,5 @@
 extern char g_62dbc8[];
-extern int g_6ed938;
+extern int d2_CurrentWindowId;
 typedef struct {
     char pad_00[0x48];
     int flag_48;
@@ -14,9 +14,9 @@ typedef struct {
 
 extern char *d2_Controls;
 extern char *g_1441500[];
-extern int g_14673a0;
+extern int io_RightButtonReleased;
 extern char io_LastKeyScancode;
-extern int g_6f22a0;
+extern int d2_DialogCloseRequested;
 
 extern int d2_LoadForm(int, int, char *);
 extern void d2_CenterTopLevelWindows(int);
@@ -45,7 +45,7 @@ void d2_ShowTutorialOptionsDialog(void)
     i = 0;
     do {
         control = d2_AddElementToWindow(8, (short)(i * 28 + 10),
-                                        i + 0x605, g_6ed938);
+                                        i + 0x605, d2_CurrentWindowId);
         slots[i] = control;
         ((Control*) d2_Controls)[control].flag_48 = 1;
         ((Control*) d2_Controls)[control].flag_4c = 1;
@@ -59,8 +59,8 @@ void d2_ShowTutorialOptionsDialog(void)
     } while (i < 9);
 
     while (main_RunFrameLoop(d2_ShowTutorialOptionsDialog, 0x677c7) != 0) {
-        if (g_14673a0 != 0 || io_LastKeyScancode == 1) {
-            g_6f22a0 = 1;
+        if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
+            d2_DialogCloseRequested = 1;
             i = 0;
             do {
                 d2_ToggleMessageFilterFlag(i + 0x605, d2_GetControlValue(slots[i]) == 0);
