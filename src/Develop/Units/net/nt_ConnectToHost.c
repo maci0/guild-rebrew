@@ -3,13 +3,13 @@
 #include <winsock.h>
 #include <stdio.h>
 
-extern int g_633160;
-extern int g_1460ae0;
-extern int g_1460ae4;
-extern int g_1460ae8;
-extern short g_1460aec;
-extern short g_1460aee;
-extern int g_1460af0;
+extern int nt_WsaInitialized;
+extern int nt_ClientSocket;
+extern char* nt_RecvBuffer;
+extern unsigned char* nt_SendBuffer;
+extern unsigned short nt_RecvOffset;
+extern unsigned short nt_SendOffset;
+extern int nt_ConnectionClosed;
 
 
 /*
@@ -40,17 +40,17 @@ int nt_ConnectToHost(char *host, int port)
 
     nt_ResetPacketStats();
     sock = (SOCKET)-1;
-    g_1460ae0 = sock;
-    g_1460ae4 = 0;
-    g_1460ae8 = 0;
-    g_1460aec = 0;
-    g_1460aee = 0;
-    g_1460af0 = 0;
+    nt_ClientSocket = sock;
+    nt_RecvBuffer = 0;
+    nt_SendBuffer = 0;
+    nt_RecvOffset = 0;
+    nt_SendOffset = 0;
+    nt_ConnectionClosed = 0;
     if (host == 0)
         return sock;
 
     WSAStartup(2, &l.startup);
-    g_633160 = 1;
+    nt_WsaInitialized = 1;
     sock = socket(2, 1, 6);
     if (sock == (SOCKET)-1)
         goto cleanup;
@@ -113,7 +113,7 @@ poll:
     l.length = 4;
     if (getopt(sock, 0xffff, 0x1002, (char *)&l.value, &l.length) != -1)
         sprintf(l.text, "getsockopt SO_RCVBUF: %d", l.value);
-    g_1460ae0 = sock;
+    nt_ClientSocket = sock;
     return sock;
 
 report:
@@ -124,7 +124,7 @@ fail:
     closesocket(sock);
 
 cleanup:
-    g_633160 = 0;
+    nt_WsaInitialized = 0;
     WSACleanup();
     return -1;
 }

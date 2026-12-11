@@ -3,10 +3,10 @@
 
 void cm_EnqueueClientPacket(void*);
 
-void strncpy(void*, int, int);
+void strncpy(void*, const char*, int);
 
 /* ADDRESS: GOLDDE 0x004b28c0 */
-void cm_SendLogAction(int source)
+void cm_SendLogAction(char* source)
 {
 	char buf[0x9c];
 

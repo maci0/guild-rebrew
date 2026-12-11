@@ -797,10 +797,10 @@ name = "nt_BroadcastSocket"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:03+00:00"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x005f10f8".verification]
 status = "EXACT"
@@ -2263,10 +2263,10 @@ name = "nt_WsaInitialized"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:03+00:00"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x00633160".verification]
 status = "EXACT"
@@ -2281,11 +2281,11 @@ file = "src/Develop/Units/net/net.h"
 name = "nt_ReceivedBytes"
 kind = "GLOBAL"
 type = "int"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:03+00:00"
 section = ".bss"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x00633174".verification]
 status = "EXACT"
@@ -2300,11 +2300,11 @@ file = "src/Develop/Units/net/net.h"
 name = "nt_ReceivedPacketCount"
 kind = "GLOBAL"
 type = "int"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:03+00:00"
 section = ".bss"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x00633178".verification]
 status = "EXACT"
@@ -2319,11 +2319,11 @@ file = "src/Develop/Units/net/net.h"
 name = "nt_SentBytes"
 kind = "GLOBAL"
 type = "int"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:03+00:00"
 section = ".bss"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x0063317c".verification]
 status = "EXACT"
@@ -2338,11 +2338,11 @@ file = "src/Develop/Units/net/net.h"
 name = "nt_SentPacketCount"
 kind = "GLOBAL"
 type = "int"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:04+00:00"
 section = ".bss"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x00633180".verification]
 status = "EXACT"
@@ -4531,10 +4531,10 @@ name = "nt_ClientSocket"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:04+00:00"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x01460ae0".verification]
 status = "EXACT"
@@ -4550,10 +4550,10 @@ name = "nt_ConnectionClosed"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:04+00:00"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x01460af0".verification]
 status = "EXACT"
@@ -4568,11 +4568,11 @@ file = "src/Develop/Units/net/net.h"
 name = "nt_PacketStats"
 kind = "GLOBAL"
 type = "int[0x6a][4]"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:45:04+00:00"
 section = ".bss"
 size = 1696
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x01460b00".verification]
 status = "EXACT"
@@ -4816,8 +4816,10 @@ name = "nt_BroadcastAddr"
 kind = "GLOBAL"
 type = "struct NT_SOCKADDR_IN"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:19:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:38:17+00:00"
+storage_kind = "object"
+size = 16
 
 ["GOLD.0x014eaae0".verification]
 status = "DISPLACED"
@@ -12306,9 +12308,9 @@ kind = "DATA"
 type = "char[4]"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:49:47+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10027030".verification]
 status = "EXACT"
@@ -27602,9 +27604,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 note = "Inferred four-byte queue pointer access view in the zero-filled native .data tail; Gold 0x4c38f8 and T&L 0x4c4268 read corresponding operands. Existing provisional name; storage owner and backing allocation are unresolved."
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T16:01:38+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00a68d24".verification]
 status = "EXACT"
@@ -27924,8 +27926,9 @@ name = "nt_BroadcastSocket"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x0066234c"]
 kind = "GLOBAL"
@@ -28107,19 +28110,20 @@ name = "nt_LocalShardIndex"
 section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:51:59+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLD.0x01460af4"]
 type = "unsigned int"
 name = "nt_LocalShardIndex"
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T15:51:01+00:00"
 size = 4
 note = "Reviewed name ledger GOLDTL.0x014cbcb4: Local client shard index set in command.c and compared to seed % gm_PlayerCount when g_14cbca0 != -1."
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x01460af4".verification]
 status = "EXACT"
@@ -29225,8 +29229,9 @@ name = "nt_ClientSocket"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x0068a9d8"]
 kind = "GLOBAL"
@@ -30243,6 +30248,10 @@ kind = "GLOBAL"
 name = "nt_BroadcastAddr"
 type = "struct NT_SOCKADDR_IN"
 section = ".data"
+storage_kind = "object"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-11T15:36:47+00:00"
 
 ["GOLDTL.0x00662360"]
 kind = "GLOBAL"
@@ -30619,7 +30628,8 @@ type = "int[0x6a][4]"
 section = ".data"
 size = 1696
 updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7d58"]
 kind = "GLOBAL"
@@ -30628,7 +30638,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7d54"]
 kind = "GLOBAL"
@@ -30637,7 +30648,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7d60"]
 kind = "GLOBAL"
@@ -30646,7 +30658,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7d5c"]
 kind = "GLOBAL"
@@ -30655,7 +30668,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x00662374"]
 kind = "GLOBAL"
@@ -30674,7 +30688,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7d40"]
 kind = "GLOBAL"
@@ -30683,7 +30698,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7e8c"]
 kind = "GLOBAL"
@@ -30930,6 +30946,9 @@ name = "cm_CommandQueueHead"
 size = 4
 type = "char *"
 section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-12-11T16:00:32+00:00"
 
 ["GOLDTL.0x0068a9cc"]
 kind = "GLOBAL"
@@ -31994,13 +32013,18 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-11T15:47:40+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x014f6f20"]
 kind = "GLOBAL"
 name = "nt_BroadcastAddr"
 type = "struct NT_SOCKADDR_IN"
 section = ".data"
+storage_kind = "object"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-11T15:39:20+00:00"
 
 ["GOLDDE.0x006152e4"]
 kind = "GLOBAL"
@@ -32804,7 +32828,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-11T15:47:40+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00615308"]
 kind = "GLOBAL"
@@ -32823,7 +32848,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-11T15:47:40+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00661060"]
 kind = "GLOBAL"
@@ -32832,7 +32858,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-11T15:47:40+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0066107c"]
 kind = "GLOBAL"
@@ -32841,7 +32868,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-11T15:47:40+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0066109c"]
 kind = "GLOBAL"
@@ -33657,7 +33685,8 @@ type = "unsigned int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-11T15:53:20+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0071d095"]
 kind = "GLOBAL"
@@ -34128,6 +34157,9 @@ name = "cm_CommandQueueHead"
 size = 4
 type = "char *"
 section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-12-11T16:02:36+00:00"
 
 ["GOLDDE.0x00635020"]
 kind = "GLOBAL"
@@ -38123,7 +38155,8 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-11T15:51:59+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006772c0"]
 type = "int"
@@ -38734,7 +38767,8 @@ name = "str_sgebaeude_s_c_ogr"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-11T15:57:48+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0068a3f8"]
 type = "char[30]"
@@ -39477,7 +39511,8 @@ name = "str_sgebaeude_s_ogr"
 size = 19
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-11T15:57:48+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x006a2288"]
 type = "char[10]"
@@ -41333,7 +41368,8 @@ name = "cm_CommandTick"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-11T16:00:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100dc3c"]
 type = "int"
@@ -41413,7 +41449,8 @@ name = "str_gb_prefix"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-11T15:57:48+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067d530"]
 type = "char[3]"
@@ -42353,7 +42390,8 @@ name = "cm_CommandQueueCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-11T16:00:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100eb64"]
 type = "int"
@@ -43414,7 +43452,8 @@ name = "str_Effekte_geb_upgrade_esc"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:29+00:00"
+updated_at = "2026-12-11T15:57:48+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0068bd2c"]
 type = "char[22]"
@@ -44457,7 +44496,8 @@ name = "cm_CommandQueueFreeHead"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-11T16:00:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100581c"]
 type = "unsigned int"
@@ -47761,9 +47801,9 @@ type = "char *"
 name = "nt_RecvBuffer"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:51:01+00:00"
+storage_kind = "object"
 
 ["GOLD.0x01460ae4".verification]
 status = "EXACT"
@@ -48458,9 +48498,9 @@ type = "char[22]"
 name = "str_sgebaeude_s_c_ogr"
 size = 22
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:57:00+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x00600458".verification]
 status = "EXACT"
@@ -49377,9 +49417,9 @@ type = "char[19]"
 name = "str_sgebaeude_s_ogr"
 size = 19
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:57:00+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x00600444".verification]
 status = "EXACT"
@@ -51996,9 +52036,9 @@ type = "unsigned int"
 name = "cm_CommandTick"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T16:01:38+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f81168".verification]
 status = "EXACT"
@@ -52081,9 +52121,9 @@ type = "char[4]"
 name = "str_gb_prefix"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:57:00+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005f8b10".verification]
 status = "EXACT"
@@ -53170,9 +53210,9 @@ type = "int"
 name = "cm_CommandQueueCount"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T16:01:38+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f81160".verification]
 status = "EXACT"
@@ -56048,9 +56088,9 @@ type = "void *"
 name = "cm_CommandQueueFreeHead"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T16:01:38+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00a68c00".verification]
 status = "EXACT"
@@ -58757,7 +58797,8 @@ name = "nt_RecvBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-11T15:53:20+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0062222c"]
 type = "int"
@@ -59328,7 +59369,8 @@ name = "str_sgebaeude_s_c_ogr"
 size = 22
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-11T15:58:45+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00634a48"]
 type = "char[30]"
@@ -60047,7 +60089,8 @@ name = "str_sgebaeude_s_ogr"
 size = 19
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-11T15:58:45+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x0064c7d4"]
 type = "char[10]"
@@ -61703,7 +61746,8 @@ name = "cm_CommandTick"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-11T16:02:36+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fb577c"]
 type = "int"
@@ -61767,7 +61811,8 @@ name = "str_gb_prefix"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-11T15:58:45+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00627d38"]
 type = "char[3]"
@@ -62699,7 +62744,8 @@ name = "cm_CommandQueueCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-11T16:02:36+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fe5a38"]
 type = "unsigned char"
@@ -63608,7 +63654,8 @@ name = "str_Effekte_geb_upgrade_esc"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:51+00:00"
+updated_at = "2026-12-11T15:58:45+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00636364"]
 type = "char[22]"
@@ -64563,7 +64610,8 @@ name = "cm_CommandQueueFreeHead"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-11T16:02:36+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fad3dc"]
 type = "unsigned int"
@@ -64803,7 +64851,8 @@ name = "cm_CommandStatusQueue"
 size = 327680
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T01:21:26+00:00"
+updated_at = "2026-12-11T16:00:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100e7a0"]
 type = "Anim_100e7a0[48]"
@@ -64977,7 +65026,8 @@ name = "cm_CommandStatusQueue"
 size = 327680
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T01:21:28+00:00"
+updated_at = "2026-12-11T16:02:36+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fb62e0"]
 type = "Anim_100e7a0[48]"
@@ -69863,9 +69913,9 @@ type = "char[40]"
 name = "str_cm_RequestCreateGeb_pos"
 size = 40
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T16:01:38+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x0060c238".verification]
 status = "EXACT"
@@ -84152,9 +84202,9 @@ type = "char[153]"
 name = "cm_RecvCommandSlot"
 size = 153
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T16:01:38+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f81180".verification]
 status = "EXACT"
@@ -85972,9 +86022,9 @@ type = "int"
 name = "nt_LastRecvSequence"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:51:01+00:00"
+storage_kind = "object"
 
 ["GOLD.0x01460ac4".verification]
 status = "EXACT"
@@ -85989,9 +86039,9 @@ type = "unsigned char *"
 name = "nt_SendBuffer"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:51:01+00:00"
+storage_kind = "object"
 
 ["GOLD.0x01460ae8".verification]
 status = "EXACT"
@@ -86006,9 +86056,9 @@ type = "unsigned short"
 name = "nt_RecvOffset"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:51:01+00:00"
+storage_kind = "object"
 
 ["GOLD.0x01460aec".verification]
 status = "EXACT"
@@ -86023,9 +86073,9 @@ type = "unsigned short"
 name = "nt_SendOffset"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:51:01+00:00"
+storage_kind = "object"
 
 ["GOLD.0x01460aee".verification]
 status = "EXACT"
@@ -86584,9 +86634,9 @@ type = "struct NT_SOCKADDR_IN"
 name = "nt_BroadcastBindAddr"
 size = 16
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-11T15:48:42+00:00"
+storage_kind = "object"
 
 ["GOLD.0x014eaaf0".verification]
 status = "EXACT"
@@ -89582,7 +89632,8 @@ name = "str_cm_RequestCreateGeb_pos"
 size = 40
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T16:00:32+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0068aed0"]
 type = "char[16]"
@@ -97501,7 +97552,8 @@ name = "cm_CommandQueuePool"
 size = 1253376
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T16:00:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x00aecde4"]
 type = "unsigned int"
@@ -97553,7 +97605,8 @@ name = "cm_RecvCommandSlot"
 size = 153
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T16:00:32+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x01005840"]
 type = "int"
@@ -98769,7 +98822,8 @@ name = "nt_LastRecvSequence"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:51:59+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x014cbca8"]
 type = "unsigned char *"
@@ -98777,7 +98831,8 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:51:59+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x014cbcac"]
 type = "unsigned short"
@@ -98785,7 +98840,8 @@ name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:51:59+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x014cbcae"]
 type = "unsigned short"
@@ -98793,7 +98849,8 @@ name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:51:59+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x014cc5b8"]
 type = "unsigned short"
@@ -99129,7 +99186,8 @@ name = "nt_BroadcastBindAddr"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:46:32+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00615060"]
 storage_kind = "import"
@@ -102048,7 +102106,8 @@ name = "str_cm_RequestCreateGeb_pos"
 size = 40
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T16:02:36+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00635520"]
 type = "char[16]"
@@ -109653,7 +109712,8 @@ name = "cm_CommandQueuePool"
 size = 1253376
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T16:02:36+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00a949a0"]
 type = "int"
@@ -109713,7 +109773,8 @@ name = "cm_RecvCommandSlot"
 size = 153
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T16:02:36+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fad400"]
 type = "int"
@@ -110913,7 +110974,8 @@ name = "nt_LastRecvSequence"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:53:20+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x01470ba8"]
 type = "unsigned char *"
@@ -110921,7 +110983,8 @@ name = "nt_SendBuffer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:53:20+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x01470bac"]
 type = "unsigned short"
@@ -110929,7 +110992,8 @@ name = "nt_RecvOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:53:20+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x01470bae"]
 type = "unsigned short"
@@ -110937,7 +111001,8 @@ name = "nt_SendOffset"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:53:20+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x014714b8"]
 type = "unsigned short"
@@ -111265,7 +111330,8 @@ name = "nt_BroadcastBindAddr"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-11T15:47:40+00:00"
+storage_kind = "object"
 
 ["SERVERDE.0x10024330"]
 type = "const float"
