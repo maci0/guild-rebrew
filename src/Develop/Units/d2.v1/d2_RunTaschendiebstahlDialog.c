@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char ch_ContextCharacters[];
+extern char *ch_ContextCharacters[32];
 #include "Develop/client_types.h"
 
 

@@ -18,7 +18,7 @@ typedef struct {
 	char pad_74[0x84];
 } D2_HEILEN_MSG;
 
-extern void* ch_ContextCharacters[];
+extern char *ch_ContextCharacters[32];
 extern int gm_EntityIdField[];
 extern pos14_7f4c00 gm_GameTime;
 

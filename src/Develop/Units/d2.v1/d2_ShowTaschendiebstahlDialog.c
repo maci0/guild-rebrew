@@ -18,6 +18,7 @@ void d3snd_PlayWorkerOrderVoice(void);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 int d3_EndCameraAndUiMode(void);
+extern char *ch_ContextCharacters[32];
 
 /* ADDRESS: GOLDTL 0x005ae000 */
 /* ADDRESS: GOLDDE 0x00592b10 */
