@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/net/net.h"
+#include <stdlib.h>
 #if !defined(REBREW_GOLD)
 extern char g_699364[];
 #endif
@@ -24,7 +25,6 @@ int gv_SetGraveHolder(char*);
 int gv_ActivateSection(char*);
 int gv_UpdateGraveCondition(char*);
 int gv_ValidateEntityAction(char*);
-int rand(void);
 #endif
 
 /* ADDRESS: GOLD 0x004ccce0 */
