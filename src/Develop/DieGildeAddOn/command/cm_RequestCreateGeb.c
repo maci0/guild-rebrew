@@ -15,7 +15,7 @@ typedef struct {
 extern char str_cm_RequestCreateGeb_pos[];
 
 int cm_EnqueueClientPacket(char*);
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDDE 0x004b3e60 */
 int cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
