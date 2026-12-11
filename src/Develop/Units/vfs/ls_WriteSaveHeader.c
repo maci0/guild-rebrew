@@ -102,33 +102,33 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	if (gm_LocalPlayerSlot != 0xffff) {
 		n = gm_LocalPlayerSlot;
 		p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[n];
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_02c[4], 0x10, 1, outputStream) <=
+		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].name_030, 0x10, 1, outputStream) <=
 			0) {
 			goto fail;
 		}
 		if (vfs_fwrite(
-				&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_02c[0x14],
+				&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].name_040,
 				0x10,
 				1,
 				outputStream
 			) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_00c, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].side, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_052[2], 4, 1, outputStream) <=
+		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].value_054, 4, 1, outputStream) <=
 			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].stat_category, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].stat_category, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].role_flags[1], 1, 1, outputStream) <=
+		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].class_166, 1, 1, outputStream) <=
 			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].mode, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].mode, 1, 1, outputStream) <= 0) {
 			goto fail;
 		}
 		tmp = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);

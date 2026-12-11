@@ -2,34 +2,36 @@
 
 #include <string.h>
 
+/* Lobby packet 0x5f subcommand 1 (toggle ready); layout matches
+ * cm_SendChatMessage's trailing info view. */
 typedef struct {
-	int g;
-	int a;
-} info8;
+	int client_id;
+	int ready;
+} LB_TOGGLE_READY_INFO;
 
 typedef struct {
 	char kind;
 	char pad1[0xf];
-	int f10;
-	info8 info;
+	int subcommand;
+	LB_TOGGLE_READY_INFO info;
 	char pad1c[0x80];
-} msg9c;
+} LB_TOGGLE_READY_PACKET;
 
-int cm_EnqueueClientPacket(msg9c*);
+int cm_EnqueueClientPacket(LB_TOGGLE_READY_PACKET*);
 
 /* ADDRESS: GOLD 0x004cd650 */
 /* ADDRESS: GOLDTL 0x004ce210 */
 /* ADDRESS: GOLDDE 0x004bb9b0 */
-int lb_RequestToggleReady(int a1)
+int lb_RequestToggleReady(int ready)
 {
-	info8 info;
-	msg9c m;
+	LB_TOGGLE_READY_INFO info;
+	LB_TOGGLE_READY_PACKET packet;
 
-	memset(&m.f10, 0, 0x80);
-	info.g = lb_LocalClientId;
-	m.kind = 0x5f;
-	m.f10 = 1;
-	info.a = a1;
-	m.info = info;
-	return cm_EnqueueClientPacket(&m);
+	memset(&packet.subcommand, 0, 0x80);
+	info.client_id = lb_LocalClientId;
+	packet.kind = 0x5f;
+	packet.subcommand = 1;
+	info.ready = ready;
+	packet.info = info;
+	return cm_EnqueueClientPacket(&packet);
 }

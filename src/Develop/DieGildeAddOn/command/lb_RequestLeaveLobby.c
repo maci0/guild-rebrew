@@ -4,16 +4,25 @@
 
 #include <string.h>
 
-void cm_EnqueueClientPacket(void*);
+/* Lobby packet 0x5f subcommand 3 (leave lobby). */
+typedef struct {
+	char kind;
+	char pad1[0xf];
+	int subcommand;
+	int client_id;
+	char pad18[0x84];
+} LB_LEAVE_LOBBY_PACKET;
+
+void cm_EnqueueClientPacket(LB_LEAVE_LOBBY_PACKET*);
 
 /* ADDRESS: GOLDDE 0x004bba00 */
 void lb_RequestLeaveLobby(int unused)
 {
-	char buf[0x9c];
+	LB_LEAVE_LOBBY_PACKET packet;
 
-	memset(buf + 0x10, 0, 0x80);
-	buf[0] = 0x5f;
-	*(int*) (buf + 0x10) = 3;
-	*(int*) (buf + 0x14) = lb_LocalClientId;
-	cm_EnqueueClientPacket(buf);
+	memset(&packet.subcommand, 0, 0x80);
+	packet.kind = 0x5f;
+	packet.subcommand = 3;
+	packet.client_id = lb_LocalClientId;
+	cm_EnqueueClientPacket(&packet);
 }

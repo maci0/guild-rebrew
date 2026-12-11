@@ -5,12 +5,12 @@ extern unsigned char g_connections[0x264264];
 #include "../../Units/Error/error.h"
 
 /* SIZE 0x24 */
-typedef struct { int count; int ids[8]; } PlayerList9;
+typedef struct { int count; int ids[8]; } LB_PLAYER_ID_LIST;
 
 /* ADDRESS: SERVERDE 0x10013220 */
 int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 {
-	PlayerList9 list;
+	LB_PLAYER_ID_LIST list;
 	unsigned int* conn;
 	int result;
 
