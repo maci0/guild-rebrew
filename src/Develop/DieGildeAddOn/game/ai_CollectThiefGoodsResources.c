@@ -117,7 +117,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					obj = gm_FindSlotById(ent->f_65.s32, id);
 					if (obj && *(int*) (obj + 4)) {
 						f1 = gm_GetSeasonPrice(id, ent->f_65.c);
-						f0 = eval_ObjektPreis2Credits(id, 100) - f1;
+						f0 = eval_ObjektPreis2Credits(id, 100);
+						f0 = f0 - f1;
 						idx = 0;
 						while (idx < ai_ResourceCount) {
 							if (pa[idx].id == id) {
@@ -151,8 +152,13 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 							ai_ResourceCount++;
 						}
 						q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-						while (q && q != slot) {
-							q = gm_NextEntityQueryMatch();
+						if (q) {
+							while (q != slot) {
+								q = gm_NextEntityQueryMatch();
+								if (!q) {
+									break;
+								}
+							}
 						}
 					}
 				label_485b77:
@@ -166,7 +172,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						obj = gm_FindSlotById(ent->f_65.s32, id);
 						if (obj && *(int*) (obj + 4)) {
 							f0 = eval_ObjektPreis2Credits(id, 100);
-							f1 = gm_GetSeasonPrice(id, ent->f_65.c) - f0;
+							f1 = gm_GetSeasonPrice(id, ent->f_65.c);
+							f1 = f1 - f0;
 							idx = 0;
 							if (1 <= ai_ProductionGoodsCount) {
 								while (idx < ai_ProductionGoodsCount) {
@@ -201,8 +208,13 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 									ai_ProductionGoodsCount++;
 								}
 								q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-								while (q && q != slot) {
-									q = gm_NextEntityQueryMatch();
+								if (q) {
+									while (q != slot) {
+										q = gm_NextEntityQueryMatch();
+										if (!q) {
+											break;
+										}
+									}
 								}
 							}
 						}
@@ -230,7 +242,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 			obj = gm_FindSlotById(gm_ActiveTownIndex, id);
 			if (obj && *(int*) (obj + 4)) {
 				f1 = gm_GetSeasonPrice(id, gm_ActiveTownIndex) * (float) *(int*) (rec + 0x45) * 0.01f;
-				f0 = eval_ObjektPreis2Credits(id, 100) - f1;
+				f0 = eval_ObjektPreis2Credits(id, 100);
+				f0 = f0 - f1;
 				idx = 0;
 				if (1 <= ai_ResourceCount) {
 					while (idx < ai_ResourceCount) {
@@ -266,8 +279,13 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					ai_ResourceCount++;
 				}
 				q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-				while (q && q != slot) {
-					q = gm_NextEntityQueryMatch();
+				if (q) {
+					while (q != slot) {
+						q = gm_NextEntityQueryMatch();
+						if (!q) {
+							break;
+						}
+					}
 				}
 			}
 		label_485f7e:
@@ -298,7 +316,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					pb[i].obj = obj;
 					pb[i].f44 = 0;
 					pb[i].f24 = 0;
-					pb[i].f34 = gm_GetSeasonPrice(pa[idx].id, gm_ActiveTownIndex) - f0;
+					pb[i].f34 = gm_GetSeasonPrice(pa[idx].id, gm_ActiveTownIndex);
+					pb[i].f34 = pb[i].f34 - f0;
 					pb[i].f38 = 0;
 					pb[i].f48 = 0x21;
 					pb[i].f54 = 0;
@@ -374,7 +393,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				t = pb[j].f50;
 			}
 			pa[i].f34 = t;
-			fa = t;
+			fa = (float) t;
 			fb = (float) (actor->f_1b8 / 4) / pa[i].f1c;
 			if (!(fa < fb)) {
 				fa = fb;

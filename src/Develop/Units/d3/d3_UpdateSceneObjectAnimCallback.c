@@ -120,541 +120,627 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	char* slot;
 	char* owner;
 	char* st;
+	char* nd;
 	int flags;
 	int cur;
 	int prev;
-	char* nd;
+	int saved2;
+	int boff2;
+	int i2;
+	int n2;
+	unsigned int now2;
+	int delta2;
+	char* ext2;
+	char* frames2;
+	char* sfr2;
+	int cnt2;
+	int bit2;
 	float f;
 
 	fs = &frame;
-	prev = SI(o + 0x40);
-	now = (unsigned int) ctx & 0x7fffffff;
-	delta = (int) now - prev;
-	SI(o + 0x40) = (int) now;
-	if (delta == 0) {
+	now2 = (unsigned int) ctx & 0x7fffffff;
+	delta2 = (int) now2 - *(int*) (o + 0x40);
+	*(int*) (o + 0x40) = (int) now2;
+	if (delta2 == 0) {
 		return 1;
 	}
-	ext = SP(o + 0x1ec);
-	if (ext != 0) {
-		if ((int) ctx >= 0 && SI(o + 0x1cc) != 0 &&
-		    !(SB(ext + 0x163d) & 0x40) && SI(o + 0x218) == 4) {
-			d3_UpdateAnimatedTextures(o, now);
+	ext2 = *(char**) (o + 0x1ec);
+	if (ext2 != 0) {
+		if ((int) ctx >= 0 && *(int*) (o + 0x1cc) != 0 && !(*(unsigned char*) (ext2 + 0x163d) & 0x40) &&
+			*(int*) (o + 0x218) == 4) {
+			d3_UpdateAnimatedTextures(o, now2);
 		}
-		n = (unsigned char) SB(ext + 0x163c);
-		if (n != 0) {
-			i = 0;
-			boff = 0;
-	bldloop:
-			bld = ext + boff;
-			if (SB(bld + 0x594) != 0) {
-				j = 0;
-	slotloop:
-				slot = bld + 0x41c + j;
-				owner = SP(slot + 0x68);
-				if (owner == 0 || !(SB(slot + 0x74) & 2)) {
+		n2 = (unsigned char) *(unsigned char*) (ext2 + 0x163c);
+		if (n2 != 0) {
+			i2 = 0;
+			boff2 = 0;
+		bldloop:
+			*(char**) ((char*) fs + 0x1c) = ext2 + boff2;
+			if (*(unsigned char*) (ext2 + boff2 + 0x594) != 0) {
+				cur = 0;
+			slotloop:
+				slot = ext2 + boff2 + 0x41c + cur;
+				owner = *(char**) (slot + 0x68);
+				if (owner == 0 || !(*(unsigned char*) (slot + 0x74) & 2)) {
 					goto slotnext;
 				}
-				flags = SB(slot + 0x6d);
-				lo = ((D3_ANIM*) owner)->f_150;
+				flags = *(unsigned char*) (slot + 0x6d);
+				*(int*) ((char*) fs + 0x50) = ((D3_ANIM*) owner)->f_150;
 				if (flags & 0x10) {
-					hi = ((D3_ANIM*) owner)->f_148 - 1;
-					if (SB(owner + 0x169) == 0) {
-						SI(slot + 0xc) = 0;
+					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->f_148 - 1;
+					if (*(unsigned char*) (owner + 0x169) == 0) {
+						*(int*) (slot + 0xc) = 0;
 					}
-				} else {
-					hi = ((D3_ANIM*) owner)->f_154;
 				}
-				max = ((D3_ANIM*) owner)->f_148;
-				SB(slot + 0x6d) = (flags & ~0x20);
+				else {
+					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->f_154;
+				}
+				*(int*) ((char*) fs + 0x2c) = ((D3_ANIM*) owner)->f_148;
+				*(unsigned char*) (slot + 0x6d) = (flags & ~0x20);
 				((D3_ANIM*) owner)->f_158 = d3_CurrentTick;
 				d3_InvalidateSubTreeFlags(o, 1);
 
-				/* interval to clock fraction */
-				cur = SI(slot + 0x34);
-				prev = SI(slot + 0x38);
+				prev = *(int*) (slot + 0x34);
+				cur = *(int*) (slot + 0x38);
 				fs->sb = 0;
-				if (cur != prev) {
-					if (!(prev > (int) now)) {
-						f = SF(slot + 0x48);
-						SI(slot + 0x38) = 0;
-						SI(slot + 0x34) = 0;
-						SF(slot + 0x40) = f;
+				if (prev != cur) {
+					if ((int) now2 >= cur) {
+						f = *(float*) (slot + 0x48);
+						*(int*) (slot + 0x38) = 0;
+						*(int*) (slot + 0x34) = 0;
 						if (f == 0.0f) {
 							fs->sb = 1;
 						}
-					} else {
-						SF(slot + 0x40) = SF(slot + 0x44) +
-							(SF(slot + 0x48) - SF(slot + 0x44)) *
-							((float) (unsigned int) ((int) now - cur) /
-							 (float) (prev - cur));
+						*(float*) (slot + 0x40) = f;
+					}
+					else {
+						*(float*) (slot + 0x40) =
+							*(float*) (slot + 0x44) + (*(float*) (slot + 0x48) - *(float*) (slot + 0x44)) *
+														  ((float) ((int) now2 - prev) / (float) (cur - prev));
 					}
 				}
 
-				/* clock carry */
-				flags = SB(slot + 0x74);
-				bit = (flags >> 1) & 1;
-				f = (float) bit * SF(slot + 0x60) * (float) delta +
-					SF(slot + 0x64);
-				SF(slot + 0x64) = f;
-				if (SB(slot + 0x6d) & 2) {
-					SI(slot + 8) -= (int) f;
-				} else {
-					SI(slot + 8) += (int) f;
+				flags = *(unsigned char*) (slot + 0x74);
+				bit2 = (flags >> 1) & 1;
+				f = (float) bit2 * *(float*) (slot + 0x60) * (float) delta2 + *(float*) (slot + 0x64);
+				if (*(unsigned char*) (slot + 0x6d) & 2) {
+					*(int*) (slot + 8) -= (int) f;
 				}
-				SF(slot + 0x64) = f - (float) (int) f;
+				else {
+					*(int*) (slot + 8) += (int) f;
+				}
+				*(float*) (slot + 0x64) = f - (float) (int) f;
 
-				/* cursor step, retried until the cursor lands in range */
-	adv:
-				flags = SB(slot + 0x6d);
+			adv:
+				flags = *(unsigned char*) (slot + 0x6d);
 				if (flags & 2) {
-					if (SI(slot + 8) >= 0) {
+					if (*(int*) (slot + 8) >= 0) {
 						goto geom;
 					}
-					if (SI(slot + 4) > lo) {
-						SI(slot) = SI(slot) - 1;
-						SI(slot + 4) = d3_StepAnimFrame(
+					if (*(int*) (slot + 4) > *(int*) ((char*) fs + 0x50)) {
+						*(int*) (slot) = *(int*) (slot) -1;
+						*(int*) (slot + 4) = d3_StepAnimFrame(
 							*(ClampBlk*) (slot + 0x6c),
-							SI(slot), lo, hi, max);
-						frames = ((D3_ANIM*) owner)->f_15c;
-						SI(slot + 8) = QI(frames +
-							SI(slot + 4) * 0xc0, 4) + SI(slot + 8);
+							*(int*) (slot),
+							*(int*) ((char*) fs + 0x50),
+							*(int*) ((char*) fs + 0x08),
+							*(int*) ((char*) fs + 0x2c)
+						);
+						frames2 = ((D3_ANIM*) owner)->f_15c;
+						*(int*) (slot + 8) = *(int*) (frames2 + *(int*) (slot + 4) * 0xc0 + 4) + *(int*) (slot + 8);
 						goto geom;
 					}
-					SB(slot + 0x74) &= ~0x10;
+					*(unsigned char*) (slot + 0x74) &= ~0x10;
 					if (flags & 1) {
-						SI(slot + 8) = -SI(slot + 8);
-						SI(slot) = lo;
+						*(int*) (slot + 8) = -*(int*) (slot + 8);
+						*(int*) (slot) = *(int*) ((char*) fs + 0x50);
 						flags &= ~2;
-						SB(slot + 0x6d) = flags;
-						SI(slot + 4) = d3_StepAnimFrame(
+						*(unsigned char*) (slot + 0x6d) = flags;
+						*(int*) (slot + 4) = d3_StepAnimFrame(
 							*(ClampBlk*) (slot + 0x6c),
-							lo, lo, hi, max);
-						if ((unsigned char) SB(slot + 0x6c) > 0) {
-							SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-							if (SB(slot + 0x6c) == 1) {
-								SB(slot + 0x6d) |= 0x10;
+							*(int*) ((char*) fs + 0x50),
+							*(int*) ((char*) fs + 0x50),
+							*(int*) ((char*) fs + 0x08),
+							*(int*) ((char*) fs + 0x2c)
+						);
+						if ((unsigned char) *(unsigned char*) (slot + 0x6c) > 0) {
+							*(unsigned char*) (slot + 0x6c) = (*(unsigned char*) (slot + 0x6c) - 1);
+							if (*(unsigned char*) (slot + 0x6c) == 1) {
+								*(unsigned char*) (slot + 0x6d) |= 0x10;
 							}
 						}
 						goto geom;
 					}
-					if ((unsigned char) SB(slot + 0x6c) > 0) {
-						SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-						if (SB(slot + 0x6c) == 1) {
-							SB(slot + 0x6d) |= 0x10;
+					if ((unsigned char) *(unsigned char*) (slot + 0x6c) > 0) {
+						*(unsigned char*) (slot + 0x6c) = (*(unsigned char*) (slot + 0x6c) - 1);
+						if (*(unsigned char*) (slot + 0x6c) == 1) {
+							*(unsigned char*) (slot + 0x6d) |= 0x10;
 						}
 					}
-					SI(slot) = hi;
-					frames = ((D3_ANIM*) owner)->f_15c;
-					SI(slot + 8) = QI(BF(hi), 4) + SI(slot + 8);
+					*(int*) (slot) = *(int*) ((char*) fs + 0x08);
+					frames2 = ((D3_ANIM*) owner)->f_15c;
+					*(int*) (slot + 8) =
+						*(int*) (frames2 + *(int*) ((char*) fs + 0x08) * 0xc0 + 4) + *(int*) (slot + 8);
 					goto clamp1;
 				}
 
-				/* forward step */
-				frames = ((D3_ANIM*) owner)->f_15c;
-				cur = SI(slot);
-				if (SI(slot + 8) < QI(BF(cur), 4)) {
+				frames2 = ((D3_ANIM*) owner)->f_15c;
+				prev = *(int*) (slot);
+				if (*(int*) (slot + 8) < *(int*) (frames2 + prev * 0xc0 + 4)) {
 					goto geom;
 				}
-				prev = cur + 1;
-				if (prev < hi) {
-					SI(slot + 8) -= QI(BF(cur), 4);
-					SI(slot) = prev;
-				} else if (flags & 0x10) {
-					SI(slot + 8) = QI(BF(cur), 4) - 1;
-					saved = hi;
+				cur = prev + 1;
+				if (cur < *(int*) ((char*) fs + 0x08)) {
+					*(int*) (slot + 8) -= *(int*) (frames2 + prev * 0xc0 + 4);
+					*(int*) (slot) = cur;
+				}
+				else if (flags & 0x10) {
+					*(int*) (slot + 8) = *(int*) (frames2 + prev * 0xc0 + 4) - 1;
+					*(int*) ((char*) fs + 0x34) = *(int*) ((char*) fs + 0x08);
 					fs->sb = 1;
-				} else if (flags & 1) {
-					SB(slot + 0x6d) = (flags | 2);
-					SI(slot) = SI(slot + 4);
-					SI(slot + 8) = QI(BF(cur), 4) -
-						((SB(slot + 0x74) >> 1) & 1) - 1;
-					if ((unsigned char) SB(slot + 0x6c) > 0) {
-						SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-						if (SB(slot + 0x6c) == 1) {
-							SB(slot + 0x6d) |= 0x10;
+				}
+				else if (flags & 1) {
+					*(unsigned char*) (slot + 0x6d) = (flags | 2);
+					*(int*) (slot) = *(int*) (slot + 4);
+					*(int*) (slot + 8) =
+						*(int*) (frames2 + prev * 0xc0 + 4) - ((*(unsigned char*) (slot + 0x74) >> 1) & 1) - 1;
+					if ((unsigned char) *(unsigned char*) (slot + 0x6c) > 0) {
+						*(unsigned char*) (slot + 0x6c) = (*(unsigned char*) (slot + 0x6c) - 1);
+						if (*(unsigned char*) (slot + 0x6c) == 1) {
+							*(unsigned char*) (slot + 0x6d) |= 0x10;
 						}
-					}
-				} else {
-					SB(slot + 0x74) &= ~0x10;
-					if ((unsigned char) SB(slot + 0x6c) > 0) {
-						SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
-						if (SB(slot + 0x6c) == 1) {
-							SB(slot + 0x6d) |= 0x10;
-						}
-					}
-					SI(slot + 8) -= QI(BF(cur), 4);
-					SI(slot) = lo;
-					if (SB(owner + 0x169) == 0) {
-						d3_ApplyAnimDelta(o, slot, SI(slot + 0xc), hi,
-							(SI(slot + 0x70) << 30) >> 30);
 					}
 				}
-	clamp1:
-				SI(slot + 4) = d3_StepAnimFrame(*(ClampBlk*) (slot + 0x6c),
-					SI(slot), lo, hi, max);
-
-	geom:
-				if (SB(slot + 0x74) & 4) {
-					frames = ((D3_ANIM*) owner)->f_15c;
-					cur = SI(slot);
-					r = QI(BF(cur), 4) / 2;
-					if (SI(slot + 8) >= 0 &&
-					    SI(slot + 8) < QI(BF(cur), 4)) {
-						r = SI(slot + 8);
+				else {
+					*(unsigned char*) (slot + 0x74) &= ~0x10;
+					if ((unsigned char) *(unsigned char*) (slot + 0x6c) > 0) {
+						*(unsigned char*) (slot + 0x6c) = (*(unsigned char*) (slot + 0x6c) - 1);
+						if (*(unsigned char*) (slot + 0x6c) == 1) {
+							*(unsigned char*) (slot + 0x6d) |= 0x10;
+						}
 					}
-					d3_EvalAnimSlotPosition(o, slot, cur, r, fs->out);
-					if (fabs(fs->out[0] - SF(slot + 0x4c)) <
-					    SF(slot + 0x5c) &&
-					    fabs(fs->out[2] - SF(slot + 0x54)) <
-					    SF(slot + 0x5c)) {
-						SB(slot + 0x74) |= 8;
-						SI(slot + 8) = r;
+					*(int*) (slot + 8) -= *(int*) (frames2 + prev * 0xc0 + 4);
+					*(int*) (slot) = *(int*) ((char*) fs + 0x50);
+					if (*(unsigned char*) (owner + 0x169) == 0) {
+						d3_ApplyAnimDelta(
+							o,
+							slot,
+							*(int*) (slot + 0xc),
+							*(int*) ((char*) fs + 0x08),
+							(*(int*) (slot + 0x70) << 30) >> 30
+						);
+					}
+				}
+			clamp1:
+				*(int*) (slot + 4) = d3_StepAnimFrame(
+					*(ClampBlk*) (slot + 0x6c),
+					*(int*) (slot),
+					*(int*) ((char*) fs + 0x50),
+					*(int*) ((char*) fs + 0x08),
+					*(int*) ((char*) fs + 0x2c)
+				);
+
+			geom:
+				if (*(unsigned char*) (slot + 0x74) & 4) {
+					frames2 = ((D3_ANIM*) owner)->f_15c;
+					cur = *(int*) (slot);
+					prev = *(int*) (frames2 + cur * 0xc0 + 4) / 2;
+					if (*(int*) (slot + 8) >= 0 && *(int*) (slot + 8) < *(int*) (frames2 + cur * 0xc0 + 4)) {
+						prev = *(int*) (slot + 8);
+					}
+					d3_EvalAnimSlotPosition(o, slot, cur, prev, fs->out);
+					if (fabs(fs->out[0] - *(float*) (slot + 0x4c)) < *(float*) (slot + 0x5c) &&
+						fabs(fs->out[2] - *(float*) (slot + 0x54)) < *(float*) (slot + 0x5c)) {
+						*(unsigned char*) (slot + 0x74) |= 8;
+						*(int*) (slot + 8) = prev;
 						fs->sb = 1;
 					}
 				}
 				if (fs->sb) {
 					goto post;
 				}
-				off = SI(slot + 8);
-				if (off < 0) {
+				saved2 = *(int*) (slot + 8);
+				if (saved2 < 0) {
 					goto adv;
 				}
-				frames = ((D3_ANIM*) owner)->f_15c;
-				if (off >= QI(BF(SI(slot)), 4)) {
-					if (!(SB(slot + 0x6d) & 2)) {
+				frames2 = ((D3_ANIM*) owner)->f_15c;
+				prev = *(int*) (slot);
+				if (saved2 >= *(int*) (frames2 + prev * 0xc0 + 4)) {
+					if (!(*(unsigned char*) (slot + 0x6d) & 2)) {
 						goto adv;
 					}
 				}
-				if (off < QI(BF(SI(slot + 4)), 4)) {
+				prev = *(int*) (slot + 4);
+				if (saved2 < *(int*) (frames2 + prev * 0xc0 + 4)) {
 					goto post;
 				}
-				if (SB(slot + 0x6d) & 2) {
+				if (*(unsigned char*) (slot + 0x6d) & 2) {
 					goto adv;
 				}
 
-	post:
-				if (SB(owner + 0x169) == 0) {
-					d3_AccumulateAnimDelta(o, slot, SI(slot + 8), SI(slot),
-						(SI(slot + 0x70) << 30) >> 30);
+			post:
+				if (*(unsigned char*) (owner + 0x169) == 0) {
+					d3_AccumulateAnimDelta(
+						o,
+						slot,
+						*(int*) (slot + 8),
+						*(int*) (slot),
+						(*(int*) (slot + 0x70) << 30) >> 30
+					);
 				}
-				if (SI(slot + 0x14) != -1 && SI(slot + 0x18) != -1 &&
-				    SI(slot + 0x1c) != -1 && SI(slot + 0x30) != 0 &&
-				    SI(slot) >= SI(slot + 0x14)) {
-					cur = SI(slot);
-					if (cur >= SI(slot + 0x18)) {
-						if (SB(slot + 0x74) & 0x40) {
-							SB(slot + 0x74) &= ~0x40;
-							SI(slot + 0x30) = 0;
-							SI(slot + 0x1c) = -1;
-							SI(slot + 0x18) = -1;
-							SI(slot + 0x14) = -1;
+				if (*(int*) (slot + 0x14) != -1 && *(int*) (slot + 0x18) != -1 && *(int*) (slot + 0x1c) != -1 &&
+					*(int*) (slot + 0x30) != 0 && *(int*) (slot) >= *(int*) (slot + 0x14)) {
+					cur = *(int*) (slot);
+					if (cur >= *(int*) (slot + 0x18)) {
+						if (*(unsigned char*) (slot + 0x74) & 0x40) {
+							*(unsigned char*) (slot + 0x74) &= ~0x40;
+							*(int*) (slot + 0x30) = 0;
+							*(int*) (slot + 0x1c) = -1;
+							*(int*) (slot + 0x18) = -1;
+							*(int*) (slot + 0x14) = -1;
 						}
-					} else {
-						if (!(SB(slot + 0x74) & 0x40)) {
-							SB(slot + 0x74) |= 0x40;
-							SI(slot + 0x20) = QI(SP(slot + 0x30), 0x4c);
-							SI(slot + 0x24) = QI(SP(slot + 0x30), 0x50);
-							SI(slot + 0x28) = QI(SP(slot + 0x30), 0x54);
+					}
+					else {
+						if (!(*(unsigned char*) (slot + 0x74) & 0x40)) {
+							*(unsigned char*) (slot + 0x74) |= 0x40;
+							*(int*) (slot + 0x20) = *(int*) (*(char**) (slot + 0x30) + 0x4c);
+							*(int*) (slot + 0x24) = *(int*) (*(char**) (slot + 0x30) + 0x50);
+							*(int*) (slot + 0x28) = *(int*) (*(char**) (slot + 0x30) + 0x54);
 						}
-						frames = ((D3_ANIM*) owner)->f_15c;
-						prev = SI(slot + 4);
-						t = (float) SI(slot + 8) /
-							(float) QI(BF(cur), 4);
+						frames2 = ((D3_ANIM*) owner)->f_15c;
+						prev = *(int*) (slot + 4);
+						f = (float) *(int*) (slot + 8) / (float) *(int*) (frames2 + cur * 0xc0 + 4);
 						d3_LerpVec3(
-							(float*) (BF(cur) +
-								SI(slot + 0x1c) * 0x18 + 0x54),
-							(float*) (BF(prev) +
-								SI(slot + 0x1c) * 0x18 + 0x54),
-							t, fs->vec);
-						fs->tan[0] = SF(BF(SI(slot + 0x14)) +
-							SI(slot + 0x1c) * 0x18 + 0x54) - fs->vec[0];
-						fs->tan[1] = SF(BF(SI(slot + 0x14)) +
-							SI(slot + 0x1c) * 0x18 + 0x58) - fs->vec[1];
-						fs->tan[2] = SF(BF(SI(slot + 0x14)) +
-							SI(slot + 0x1c) * 0x18 + 0x5c) - fs->vec[2];
+							(float*) (frames2 + cur * 0xc0 + *(int*) (slot + 0x1c) * 0x18 + 0x54),
+							(float*) (frames2 + prev * 0xc0 + *(int*) (slot + 0x1c) * 0x18 + 0x54),
+							f,
+							fs->vec
+						);
+						fs->tan[0] =
+							*(float*) (frames2 + *(int*) (slot + 0x14) * 0xc0 + *(int*) (slot + 0x1c) * 0x18 + 0x54) -
+							fs->vec[0];
+						fs->tan[1] =
+							*(float*) (frames2 + *(int*) (slot + 0x14) * 0xc0 + *(int*) (slot + 0x1c) * 0x18 + 0x58) -
+							fs->vec[1];
+						fs->tan[2] =
+							*(float*) (frames2 + *(int*) (slot + 0x14) * 0xc0 + *(int*) (slot + 0x1c) * 0x18 + 0x5c) -
+							fs->vec[2];
 						d3_TransformDirection(o, fs->tan, fs->vec);
-						nd = SP(slot + 0x30);
-						fs->vec[0] = fs->vec[2] * SF(nd + 0x1ac) +
-							fs->vec[1] * SF(nd + 0x19c) +
-							fs->vec[0] * SF(nd + 0x18c) + SF(slot + 0x20);
-						fs->vec[1] = fs->vec[2] * SF(nd + 0x1b0) +
-							fs->vec[1] * SF(nd + 0x1a0) +
-							fs->vec[0] * SF(nd + 0x190) + SF(slot + 0x24);
-						fs->vec[2] = fs->vec[2] * SF(nd + 0x1b4) +
-							fs->vec[1] * SF(nd + 0x1a4) +
-							fs->vec[0] * SF(nd + 0x194) + SF(slot + 0x28);
+						nd = *(char**) (slot + 0x30);
+						f = fs->vec[2] * *(float*) (nd + 0x1ac) + fs->vec[1] * *(float*) (nd + 0x19c) +
+							fs->vec[0] * *(float*) (nd + 0x18c) + *(float*) (slot + 0x20);
+						fs->vec[1] = fs->vec[2] * *(float*) (nd + 0x1b0) + fs->vec[1] * *(float*) (nd + 0x1a0) +
+									 fs->vec[0] * *(float*) (nd + 0x190) + *(float*) (slot + 0x24);
+						fs->vec[2] = fs->vec[2] * *(float*) (nd + 0x1b4) + fs->vec[1] * *(float*) (nd + 0x1a4) +
+									 fs->vec[0] * *(float*) (nd + 0x194) + *(float*) (slot + 0x28);
+						fs->vec[0] = f;
 						d3_SetNodePosition(o, fs->vec);
 					}
 				}
 
 				if (fs->sb) {
-					SB(slot + 0x74) &= ~2;
-					if (!(SB(slot + 0x6d) & 8)) {
-						if (SB(owner + 0x169) == 0) {
-							d3_ApplyAnimDelta(o, slot, SI(slot + 0xc),
-								saved,
-								(SI(slot + 0x70) << 30) >> 30);
+					*(unsigned char*) (slot + 0x74) &= ~2;
+					if (!(*(unsigned char*) (slot + 0x6d) & 8)) {
+						if (*(unsigned char*) (owner + 0x169) == 0) {
+							d3_ApplyAnimDelta(
+								o,
+								slot,
+								*(int*) (slot + 0xc),
+								*(int*) ((char*) fs + 0x34),
+								(*(int*) (slot + 0x70) << 30) >> 30
+							);
 						}
-						d3_RemoveObjectAnimation(ext + boff + 0xf4, owner);
-					} else {
-						SB(slot + 0x6d) |= 0x20;
+						d3_RemoveObjectAnimation(ext2 + boff2 + 0xf4, owner);
+					}
+					else {
+						*(unsigned char*) (slot + 0x6d) |= 0x20;
 					}
 				}
 
-	slotnext:
-				j += 0x7c;
-				if (j < 0x174) {
+			slotnext:
+				cur += 0x7c;
+				if (cur < 0x174) {
 					goto slotloop;
 				}
 			}
-			i++;
-			boff += 0x4a4;
-			if (i < n) {
+			i2++;
+			boff2 += 0x4a4;
+			if (i2 < n2) {
 				goto bldloop;
 			}
 		}
 	}
 
-	/* half two: walk state */
 	d3_UpdateObjectAnimPose(o);
-	st = SP(o + 0x1d0);
+	st = *(char**) (o + 0x1d0);
 	if (st == 0) {
 		return 1;
 	}
-	if (!(SB(st + 0x34) & 2)) {
+	if (!(*(unsigned char*) (st + 0x34) & 2)) {
 		return 1;
 	}
-	cnt = SI(st);
-	sfr = SP(st + 0x40);
-	flags = SB(st + 0x2d);
-	SB(st + 0x2d) = (flags & ~0x20);
-	bit = ((flags & ~0x20) >> 1) & 1;
-	if (!(bit)) {
-		cur = SI(st + 4);
-		fs->f14 = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
+	cnt2 = *(int*) (st);
+	sfr2 = *(char**) (st + 0x40);
+	flags = *(unsigned char*) (st + 0x2d);
+	*(unsigned char*) (st + 0x2d) = (flags & ~0x20);
+	bit2 = ((flags & ~0x20) >> 1) & 1;
+	if (!(bit2)) {
+		cur = *(int*) (st + 4);
+		fs->f14 = (float) *(int*) (st + 0xc) / (float) *(int*) (sfr2 + cur * 0x58);
 		fs->f18 = 1.0f - fs->f14;
-	} else {
-		cur = SI(st + 8);
-		fs->f18 = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
+	}
+	else {
+		cur = *(int*) (st + 8);
+		fs->f18 = (float) *(int*) (st + 0xc) / (float) *(int*) (sfr2 + cur * 0x58);
 		fs->f14 = 1.0f - fs->f18;
 	}
 
-	if (SB(st + 0x2d) & 4) {
-		if (bit) {
-			prev = SI(st + 4);
-			cur = SI(st + 8);
-			fs->neg[0] = -SF(WR(cur) + 0x20);
-			fs->neg[1] = -SF(WR(cur) + 0x24);
-			fs->neg[2] = -SF(WR(cur) + 0x28);
-			fs->tan[0] = -SF(WR(cur) + 0x30);
-			fs->tan[1] = -SF(WR(cur) + 0x34);
-			fs->tan[2] = -SF(WR(cur) + 0x38);
-			fs->vec[0] = d3_EvalHermiteSpline(SF(sfr + prev * 0x58 + 4),
-				SF(sfr + cur * 0x58 + 4), fs->tan[0], fs->neg[0], fs->f14);
-			fs->vec[1] = d3_EvalHermiteSpline(SF(sfr + prev * 0x58 + 8),
-				SF(sfr + cur * 0x58 + 8), fs->tan[1], fs->neg[1], fs->f14);
-			fs->vec[2] = d3_EvalHermiteSpline(SF(WR(prev) + 0xc),
-				SF(WR(cur) + 0xc), fs->tan[2], fs->neg[2], fs->f14);
-			fs->vec[0] += SF(st + 0x14);
-			fs->vec[1] += SF(st + 0x18);
-			fs->vec[2] += SF(st + 0x1c);
+	if (*(unsigned char*) (st + 0x2d) & 4) {
+		if (bit2) {
+			prev = *(int*) (st + 4);
+			cur = *(int*) (st + 8);
+			fs->neg[0] = -*(float*) (sfr2 + cur * 0x58 + 0x20);
+			fs->neg[1] = -*(float*) (sfr2 + cur * 0x58 + 0x24);
+			fs->neg[2] = -*(float*) (sfr2 + cur * 0x58 + 0x28);
+			fs->tan[0] = -*(float*) (sfr2 + cur * 0x58 + 0x30);
+			fs->tan[1] = -*(float*) (sfr2 + cur * 0x58 + 0x34);
+			fs->tan[2] = -*(float*) (sfr2 + cur * 0x58 + 0x38);
+			f = d3_EvalHermiteSpline(
+				*(float*) (sfr2 + prev * 0x58 + 4),
+				*(float*) (sfr2 + cur * 0x58 + 4),
+				fs->tan[0],
+				fs->neg[0],
+				fs->f14
+			);
+			fs->vec[0] = f;
+			f = d3_EvalHermiteSpline(
+				*(float*) (sfr2 + prev * 0x58 + 8),
+				*(float*) (sfr2 + cur * 0x58 + 8),
+				fs->tan[1],
+				fs->neg[1],
+				fs->f14
+			);
+			fs->vec[1] = f;
+			f = d3_EvalHermiteSpline(
+				*(float*) (sfr2 + prev * 0x58 + 0xc),
+				*(float*) (sfr2 + cur * 0x58 + 0xc),
+				fs->tan[2],
+				fs->neg[2],
+				fs->f14
+			);
+			fs->vec[2] = f;
+			fs->vec[0] += *(float*) (st + 0x14);
+			fs->vec[1] += *(float*) (st + 0x18);
+			fs->vec[2] += *(float*) (st + 0x1c);
 			d3_SetNodePosition(o, fs->vec);
-			if (SI(o + 0x218) < 5) {
-				fs->neg[0] = -SF(WR(cur) + 0x40);
-				fs->neg[1] = -SF(WR(cur) + 0x44);
-				fs->neg[2] = -SF(WR(cur) + 0x48);
-				fs->tan[0] = -SF(WR(cur) + 0x4c);
-				fs->tan[1] = -SF(WR(cur) + 0x50);
-				fs->tan[2] = -SF(WR(cur) + 0x54);
-				fs->vec[0] = d3_EvalHermiteSpline(SF(WR(prev) + 0x14),
-					SF(WR(cur) + 0x14), fs->tan[0], fs->neg[0], fs->f14);
-				fs->vec[1] = d3_EvalHermiteSpline(SF(WR(prev) + 0x18),
-					SF(WR(cur) + 0x18), fs->tan[1], fs->neg[1], fs->f14);
-				fs->vec[2] = d3_EvalHermiteSpline(SF(WR(prev) + 0x1c),
-					SF(WR(cur) + 0x1c), fs->tan[2], fs->neg[2], fs->f14);
-				fs->vec[0] += SF(st + 0x20);
-				fs->vec[1] += SF(st + 0x24);
-				fs->vec[2] += SF(st + 0x28);
-				d3_SetObjectRotation(o, fs->vec);
-			}
-		} else {
-			prev = SI(st + 4);
-			cur = SI(st + 8);
-			g = fs->f18;
-			fs->vec[0] = d3_EvalHermiteSpline(SF(sfr + cur * 0x58 + 4),
-				SF(sfr + prev * 0x58 + 4),
-				-SF(WR(prev) + 0x30),
-				-SF(WR(prev) + 0x20), g);
-			fs->vec[1] = d3_EvalHermiteSpline(SF(sfr + cur * 0x58 + 8),
-				SF(sfr + prev * 0x58 + 8),
-				-SF(WR(prev) + 0x34),
-				-SF(WR(prev) + 0x24), g);
-			fs->vec[2] = d3_EvalHermiteSpline(SF(WR(cur) + 0xc),
-				SF(WR(prev) + 0xc),
-				-SF(WR(prev) + 0x38),
-				-SF(WR(prev) + 0x28), g);
-			fs->vec[0] += SF(st + 0x14);
-			fs->vec[1] += SF(st + 0x18);
-			fs->vec[2] += SF(st + 0x1c);
-			d3_SetNodePosition(o, fs->vec);
-			if (SI(o + 0x218) < 5) {
-				fs->vec[0] = d3_EvalHermiteSpline(SF(WR(cur) + 0x14),
-					SF(WR(prev) + 0x14),
-					-SF(WR(prev) + 0x4c),
-					-SF(WR(prev) + 0x40), g);
-				fs->vec[1] = d3_EvalHermiteSpline(SF(WR(cur) + 0x18),
-					SF(WR(prev) + 0x18),
-					-SF(WR(prev) + 0x50),
-					-SF(WR(prev) + 0x44), g);
-				fs->vec[2] = d3_EvalHermiteSpline(SF(WR(cur) + 0x1c),
-					SF(WR(prev) + 0x1c),
-					-SF(WR(prev) + 0x54),
-					-SF(WR(prev) + 0x48), g);
-				fs->vec[0] += SF(st + 0x20);
-				fs->vec[1] += SF(st + 0x24);
-				fs->vec[2] += SF(st + 0x28);
+			if (*(int*) (o + 0x218) < 5) {
+				fs->neg[0] = -*(float*) (sfr2 + cur * 0x58 + 0x40);
+				fs->neg[1] = -*(float*) (sfr2 + cur * 0x58 + 0x44);
+				fs->neg[2] = -*(float*) (sfr2 + cur * 0x58 + 0x48);
+				fs->tan[0] = -*(float*) (sfr2 + cur * 0x58 + 0x4c);
+				fs->tan[1] = -*(float*) (sfr2 + cur * 0x58 + 0x50);
+				fs->tan[2] = -*(float*) (sfr2 + cur * 0x58 + 0x54);
+				f = d3_EvalHermiteSpline(
+					*(float*) (sfr2 + prev * 0x58 + 0x14),
+					*(float*) (sfr2 + cur * 0x58 + 0x14),
+					fs->tan[0],
+					fs->neg[0],
+					fs->f14
+				);
+				fs->vec[0] = f;
+				f = d3_EvalHermiteSpline(
+					*(float*) (sfr2 + prev * 0x58 + 0x18),
+					*(float*) (sfr2 + cur * 0x58 + 0x18),
+					fs->tan[1],
+					fs->neg[1],
+					fs->f14
+				);
+				fs->vec[1] = f;
+				f = d3_EvalHermiteSpline(
+					*(float*) (sfr2 + prev * 0x58 + 0x1c),
+					*(float*) (sfr2 + cur * 0x58 + 0x1c),
+					fs->tan[2],
+					fs->neg[2],
+					fs->f14
+				);
+				fs->vec[2] = f;
+				fs->vec[0] += *(float*) (st + 0x20);
+				fs->vec[1] += *(float*) (st + 0x24);
+				fs->vec[2] += *(float*) (st + 0x28);
 				d3_SetObjectRotation(o, fs->vec);
 			}
 		}
-	} else {
-		prev = SI(st + 4);
-		cur = SI(st + 8);
-		fs->vec[0] = SF(sfr + prev * 0x58 + 4) * fs->f18 +
-			SF(sfr + cur * 0x58 + 4) * fs->f14;
-		fs->vec[1] = SF(sfr + prev * 0x58 + 8) * fs->f18 +
-			SF(sfr + cur * 0x58 + 8) * fs->f14;
-		fs->vec[2] = SF(WR(prev) + 0xc) * fs->f18 +
-			SF(WR(cur) + 0xc) * fs->f14;
+		else {
+			prev = *(int*) (st + 4);
+			cur = *(int*) (st + 8);
+			f = fs->f18;
+			f = d3_EvalHermiteSpline(
+				*(float*) (sfr2 + cur * 0x58 + 4),
+				*(float*) (sfr2 + prev * 0x58 + 4),
+				-*(float*) (sfr2 + prev * 0x58 + 0x30),
+				-*(float*) (sfr2 + prev * 0x58 + 0x20),
+				f
+			);
+			fs->vec[0] = f;
+			f = d3_EvalHermiteSpline(
+				*(float*) (sfr2 + cur * 0x58 + 8),
+				*(float*) (sfr2 + prev * 0x58 + 8),
+				-*(float*) (sfr2 + prev * 0x58 + 0x34),
+				-*(float*) (sfr2 + prev * 0x58 + 0x24),
+				fs->f18
+			);
+			fs->vec[1] = f;
+			f = d3_EvalHermiteSpline(
+				*(float*) (sfr2 + cur * 0x58 + 0xc),
+				*(float*) (sfr2 + prev * 0x58 + 0xc),
+				-*(float*) (sfr2 + prev * 0x58 + 0x38),
+				-*(float*) (sfr2 + prev * 0x58 + 0x28),
+				fs->f18
+			);
+			fs->vec[2] = f;
+			fs->vec[0] += *(float*) (st + 0x14);
+			fs->vec[1] += *(float*) (st + 0x18);
+			fs->vec[2] += *(float*) (st + 0x1c);
+			d3_SetNodePosition(o, fs->vec);
+			if (*(int*) (o + 0x218) < 5) {
+				f = d3_EvalHermiteSpline(
+					*(float*) (sfr2 + cur * 0x58 + 0x14),
+					*(float*) (sfr2 + prev * 0x58 + 0x14),
+					-*(float*) (sfr2 + prev * 0x58 + 0x4c),
+					-*(float*) (sfr2 + prev * 0x58 + 0x40),
+					fs->f18
+				);
+				fs->vec[0] = f;
+				f = d3_EvalHermiteSpline(
+					*(float*) (sfr2 + cur * 0x58 + 0x18),
+					*(float*) (sfr2 + prev * 0x58 + 0x18),
+					-*(float*) (sfr2 + prev * 0x58 + 0x50),
+					-*(float*) (sfr2 + prev * 0x58 + 0x44),
+					fs->f18
+				);
+				fs->vec[1] = f;
+				f = d3_EvalHermiteSpline(
+					*(float*) (sfr2 + cur * 0x58 + 0x1c),
+					*(float*) (sfr2 + prev * 0x58 + 0x1c),
+					-*(float*) (sfr2 + prev * 0x58 + 0x54),
+					-*(float*) (sfr2 + prev * 0x58 + 0x48),
+					fs->f18
+				);
+				fs->vec[2] = f;
+				fs->vec[0] += *(float*) (st + 0x20);
+				fs->vec[1] += *(float*) (st + 0x24);
+				fs->vec[2] += *(float*) (st + 0x28);
+				d3_SetObjectRotation(o, fs->vec);
+			}
+		}
+	}
+	else {
+		prev = *(int*) (st + 4);
+		cur = *(int*) (st + 8);
+		fs->vec[0] = *(float*) (sfr2 + prev * 0x58 + 4) * fs->f18 + *(float*) (sfr2 + cur * 0x58 + 4) * fs->f14;
+		fs->vec[1] = *(float*) (sfr2 + prev * 0x58 + 8) * fs->f18 + *(float*) (sfr2 + cur * 0x58 + 8) * fs->f14;
+		fs->vec[2] = *(float*) (sfr2 + prev * 0x58 + 0xc) * fs->f18 + *(float*) (sfr2 + cur * 0x58 + 0xc) * fs->f14;
 		if (CompareVector3WithinTolerance(fs->vec, (float*) d3_ZeroVec4, 0.0f) == 0) {
-			fs->vec[0] += SF(st + 0x14);
-			fs->vec[1] += SF(st + 0x18);
-			fs->vec[2] += SF(st + 0x1c);
+			fs->vec[0] += *(float*) (st + 0x14);
+			fs->vec[1] += *(float*) (st + 0x18);
+			fs->vec[2] += *(float*) (st + 0x1c);
 			d3_SetNodePosition(o, fs->vec);
 		}
-		if (SI(o + 0x218) < 5) {
-			fs->vec[0] = SF(WR(prev) + 0x14) * fs->f18 +
-				SF(WR(cur) + 0x14) * fs->f14 +
-				SF(st + 0x20);
-			fs->vec[1] = SF(WR(prev) + 0x18) * fs->f18 +
-				SF(WR(cur) + 0x18) * fs->f14 +
-				SF(st + 0x24);
-			fs->vec[2] = SF(WR(prev) + 0x1c) * fs->f18 +
-				SF(WR(cur) + 0x1c) * fs->f14 +
-				SF(st + 0x28);
+		if (*(int*) (o + 0x218) < 5) {
+			fs->vec[0] = *(float*) (sfr2 + prev * 0x58 + 0x14) * fs->f18 +
+						 *(float*) (sfr2 + cur * 0x58 + 0x14) * fs->f14 + *(float*) (st + 0x20);
+			fs->vec[1] = *(float*) (sfr2 + prev * 0x58 + 0x18) * fs->f18 +
+						 *(float*) (sfr2 + cur * 0x58 + 0x18) * fs->f14 + *(float*) (st + 0x24);
+			fs->vec[2] = *(float*) (sfr2 + prev * 0x58 + 0x1c) * fs->f18 +
+						 *(float*) (sfr2 + cur * 0x58 + 0x1c) * fs->f14 + *(float*) (st + 0x28);
 			d3_SetObjectRotation(o, fs->vec);
 		}
 	}
 
-	/* drop the frame table of the segment that just ended */
-	flags = SB(st + 0x2d);
+	flags = *(unsigned char*) (st + 0x2d);
 	fs->sb = 0;
-	if ((flags & 4) && (flags & 0x10) && !(flags & 1) &&
-	    !(SB(st + 0x34) & 0x20)) {
-		cur = SI(st);
-		if (SI(st + 4) < cur - 1) {
-			SB(st + 0x34) |= 0x20;
-			sfr = SP(st + 0x40) + cur * 0x58;
-			SI(sfr - 0x38) = 0;
-			SI(sfr - 0x34) = 0;
-			SI(sfr - 0x30) = 0;
-			SI(sfr - 0x80) = 0;
-			SI(sfr - 0x7c) = 0;
-			SI(sfr - 0x78) = 0;
-			SI(sfr - 0x18) = 0;
-			SI(sfr - 0x14) = 0;
-			SI(sfr - 0x10) = 0;
-			SI(sfr - 0x64) = 0;
-			SI(sfr - 0x60) = 0;
-			SI(sfr - 0x5c) = 0;
+	if ((flags & 4) && (flags & 0x10) && !(flags & 1) && !(*(unsigned char*) (st + 0x34) & 0x20)) {
+		cur = *(int*) (st);
+		if (*(int*) (st + 4) < cur - 1) {
+			*(unsigned char*) (st + 0x34) |= 0x20;
+			sfr2 = *(char**) (st + 0x40) + cur * 0x58;
+			*(int*) (sfr2 - 0x38) = 0;
+			*(int*) (sfr2 - 0x34) = 0;
+			*(int*) (sfr2 - 0x30) = 0;
+			*(int*) (sfr2 - 0x80) = 0;
+			*(int*) (sfr2 - 0x7c) = 0;
+			*(int*) (sfr2 - 0x78) = 0;
+			*(int*) (sfr2 - 0x18) = 0;
+			*(int*) (sfr2 - 0x14) = 0;
+			*(int*) (sfr2 - 0x10) = 0;
+			*(int*) (sfr2 - 0x64) = 0;
+			*(int*) (sfr2 - 0x60) = 0;
+			*(int*) (sfr2 - 0x5c) = 0;
 		}
 	}
 
-	/* walk clock carry */
-	flags = SB(st + 0x34);
-	bit = (flags >> 1) & 1;
-	f = (float) bit * SF(st + 0x38) * (float) delta + SF(st + 0x3c);
-	SF(st + 0x3c) = f;
-	if (SB(st + 0x2d) & 2) {
-		SI(st + 0xc) -= (int) f;
-	} else {
-		SI(st + 0xc) += (int) f;
+	flags = *(unsigned char*) (st + 0x34);
+	bit2 = (flags >> 1) & 1;
+	f = (float) bit2 * *(float*) (st + 0x38) * (float) delta2 + *(float*) (st + 0x3c);
+	if (*(unsigned char*) (st + 0x2d) & 2) {
+		*(int*) (st + 0xc) -= (int) f;
 	}
-	SF(st + 0x3c) = f - (float) (int) f;
+	else {
+		*(int*) (st + 0xc) += (int) f;
+	}
+	*(float*) (st + 0x3c) = f - (float) (int) f;
 
-	sfr = SP(st + 0x40);
-	flags = SB(st + 0x2d);
+	sfr2 = *(char**) (st + 0x40);
+	flags = *(unsigned char*) (st + 0x2d);
 adv2:
 	if (flags & 2) {
-		if (SI(st + 0xc) >= 0) {
+		if (*(int*) (st + 0xc) >= 0) {
 			goto chk2;
 		}
-		if (SI(st + 8) > 0) {
+		if (*(int*) (st + 8) > 0) {
 			goto back2;
 		}
 		if (flags & 0x10) {
-			SI(st + 4) = 0;
-			SI(st + 0xc) = 0;
+			*(int*) (st + 4) = 0;
+			*(int*) (st + 0xc) = 0;
 			fs->sb = 1;
 			goto cl2;
 		}
 		if (flags & 1) {
-			SI(st + 0xc) = -SI(st + 0xc);
-			SB(st + 0x34) &= ~0x10;
-			SB(st + 0x2d) = (flags & ~2);
-			SI(st + 4) = 0;
+			*(int*) (st + 0xc) = -*(int*) (st + 0xc);
+			*(unsigned char*) (st + 0x34) &= ~0x10;
+			*(unsigned char*) (st + 0x2d) = (flags & ~2);
+			*(int*) (st + 4) = 0;
 			goto dec2c;
 		}
-		prev = cnt - 1;
-		SI(st + 4) = prev;
-		SI(st + 0xc) = SI(st + 0xc) + QI(WR(prev), 0);
-		SB(st + 0x34) &= ~0x10;
+		prev = cnt2 - 1;
+		*(int*) (st + 4) = prev;
+		*(int*) (st + 0xc) = *(int*) (st + 0xc) + *(int*) (sfr2 + prev * 0x58);
+		*(unsigned char*) (st + 0x34) &= ~0x10;
 		goto dec2c;
 	back2:
-		prev = SI(st + 4) - 1;
+		prev = *(int*) (st + 4) - 1;
 		if (prev == 0 && (flags & 0x10)) {
 			fs->sb = 1;
-			SI(st + 4) = 0;
-			SI(st + 0xc) = 0;
+			*(int*) (st + 4) = 0;
+			*(int*) (st + 0xc) = 0;
 			goto cl2;
 		}
-		SB(st + 0x34) &= ~0x10;
-		SI(st + 0xc) = SI(st + 0xc) + QI(sfr + SI(st + 8) * 0x58, 0);
-		SI(st + 4) = prev;
+		*(unsigned char*) (st + 0x34) &= ~0x10;
+		*(int*) (st + 0xc) = *(int*) (st + 0xc) + *(int*) (sfr2 + *(int*) (st + 8) * 0x58);
+		*(int*) (st + 4) = prev;
 		goto cl2;
 	dec2c:
-		if ((unsigned char) SB(st + 0x2c) > 0) {
-			SB(st + 0x2c) = (SB(st + 0x2c) - 1);
-			if (SB(st + 0x2c) == 1) {
-				SB(st + 0x2d) |= 0x10;
+		if ((unsigned char) *(unsigned char*) (st + 0x2c) > 0) {
+			*(unsigned char*) (st + 0x2c) = (*(unsigned char*) (st + 0x2c) - 1);
+			if (*(unsigned char*) (st + 0x2c) == 1) {
+				*(unsigned char*) (st + 0x2d) |= 0x10;
 			}
 		}
 	cl2:
-		SI(st + 8) = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c),
-			SI(st + 4), 0, cnt - 1, cnt);
+		*(int*) (st + 8) = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c), *(int*) (st + 4), 0, cnt2 - 1, cnt2);
 		goto place2;
 	}
 
-	/* forward step */
-	cur = SI(st + 4);
-	off = SI(st + 0xc);
-	if (off < QI(WR(cur), 0)) {
+	cur = *(int*) (st + 4);
+	prev = *(int*) (st + 0xc);
+	if (prev < *(int*) (sfr2 + cur * 0x58)) {
 		goto chk2;
 	}
-	prev = cur + 1;
-	if (prev < cnt - 1) {
+	saved2 = cur + 1;
+	if (saved2 < cnt2 - 1) {
 		goto fwd2;
 	}
 	if (!(flags & 1)) {
 		goto fwd2;
 	}
-	SB(st + 0x2d) = (flags | 2);
-	SI(st + 4) = SI(st + 8);
-	SI(st + 0xc) = QI(WR(cur), 0) -
-		((SB(st + 0x34) >> 1) & 1) - 1;
+	*(unsigned char*) (st + 0x2d) = (flags | 2);
+	*(int*) (st + 4) = *(int*) (st + 8);
+	*(int*) (st + 0xc) = *(int*) (sfr2 + cur * 0x58) - ((*(unsigned char*) (st + 0x34) >> 1) & 1) - 1;
 	goto cl2b;
 fwd2:
-	if (cur < cnt - 1) {
-		if (!(prev < cnt - 1)) {
+	if (cur < cnt2 - 1) {
+		if (!(saved2 < cnt2 - 1)) {
 			if (!(flags & 0x10)) {
 				goto prune;
 			}
@@ -663,65 +749,67 @@ fwd2:
 			}
 		}
 	prune:
-		if ((SB(st + 0x34) & 0x10) && !(flags & 0x11) && (flags & 4)) {
-			d3_ComputeSplineTangents(sfr + (SI(st) - 1) * 0x58, sfr, sfr + 0x58);
-			SB(st + 0x34) &= ~0x10;
+		if ((*(unsigned char*) (st + 0x34) & 0x10) && !(flags & 0x11) && (flags & 4)) {
+			d3_ComputeSplineTangents(sfr2 + (*(int*) (st) -1) * 0x58, sfr2, sfr2 + 0x58);
+			*(unsigned char*) (st + 0x34) &= ~0x10;
 		}
-		SI(st + 0xc) = SI(st + 0xc) - QI(sfr + SI(st + 4) * 0x58, 0);
-		SI(st + 4) = SI(st + 4) + 1;
+		prev = *(int*) (st + 4);
+		*(int*) (st + 0xc) = *(int*) (st + 0xc) - *(int*) (sfr2 + prev * 0x58);
+		*(int*) (st + 4) = prev + 1;
 		goto cl2b;
 	}
 
 reset:
 	if (flags & 0x10) {
 		if (flags & 1) {
-			SB(st + 0x2d) = (flags | 2);
-			SI(st + 4) = SI(st + 8);
-			SI(st + 0xc) = QI(WR(cur), 0) -
-				((SB(st + 0x34) >> 1) & 1) - 1;
+			*(unsigned char*) (st + 0x2d) = (flags | 2);
+			*(int*) (st + 4) = *(int*) (st + 8);
+			*(int*) (st + 0xc) = *(int*) (sfr2 + cur * 0x58) - ((*(unsigned char*) (st + 0x34) >> 1) & 1) - 1;
 			goto cl2b;
 		}
-		SI(st) = SI(st) - 1;
+		*(int*) (st) = *(int*) (st) -1;
 		fs->sb = 1;
-		SI(st + 4) = SI(st);
-		SI(st + 0xc) = QI(sfr + SI(st + 4) * 0x58, 0) - 1;
+		*(int*) (st + 4) = *(int*) (st);
+		*(int*) (st + 0xc) = *(int*) (sfr2 + *(int*) (st + 4) * 0x58) - 1;
 		goto cl2b;
 	}
 	if (flags & 1) {
-		SB(st + 0x2d) = (flags | 2);
-		SI(st + 4) = SI(st + 8);
-		SI(st + 0xc) = QI(WR(cur), 0) -
-			((SB(st + 0x34) >> 1) & 1) - 1;
+		*(unsigned char*) (st + 0x2d) = (flags | 2);
+		*(int*) (st + 4) = *(int*) (st + 8);
+		*(int*) (st + 0xc) = *(int*) (sfr2 + cur * 0x58) - ((*(unsigned char*) (st + 0x34) >> 1) & 1) - 1;
 		goto cl2b;
 	}
-	SI(st + 0xc) = off - QI(WR(cur), 0);
-	SI(st + 4) = 0;
-	if ((unsigned char) SB(st + 0x2c) > 0) {
-		SB(st + 0x2c) = (SB(st + 0x2c) - 1);
-		if (SB(st + 0x2c) == 1) {
-			SB(st + 0x2d) |= 0x10;
+	*(int*) (st + 0xc) = prev - *(int*) (sfr2 + cur * 0x58);
+	*(int*) (st + 4) = 0;
+	if ((unsigned char) *(unsigned char*) (st + 0x2c) > 0) {
+		*(unsigned char*) (st + 0x2c) = (*(unsigned char*) (st + 0x2c) - 1);
+		if (*(unsigned char*) (st + 0x2c) == 1) {
+			*(unsigned char*) (st + 0x2d) |= 0x10;
 		}
 	}
 
 cl2b:
-	SI(st + 8) = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c),
-		SI(st + 4), 0, cnt - 1, cnt);
+	*(int*) (st + 8) = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c), *(int*) (st + 4), 0, cnt2 - 1, cnt2);
 	goto place2;
 
 place2:
 	if (fs->sb) {
-		frames = sfr + SI(st + 8) * 0x58;
-		fs->vec[0] = SF(frames + 4) + SF(st + 0x14);
-		fs->vec[1] = SF(frames + 8) + SF(st + 0x18);
-		fs->vec[2] = SF(frames + 0xc) + SF(st + 0x1c);
+		sfr2 = *(char**) (st + 0x40);
+		prev = *(int*) (st + 8);
+		f = *(float*) (sfr2 + prev * 0x58 + 4) + *(float*) (st + 0x14);
+		fs->vec[0] = f;
+		f = *(float*) (sfr2 + prev * 0x58 + 8) + *(float*) (st + 0x18);
+		fs->vec[1] = f;
+		f = *(float*) (sfr2 + prev * 0x58 + 0xc) + *(float*) (st + 0x1c);
+		fs->vec[2] = f;
 		d3_SetNodePosition(o, fs->vec);
-		fs->vec[0] = SF(frames + 0x14) + SF(st + 0x20);
-		fs->vec[1] = SF(frames + 0x18) + SF(st + 0x24);
-		fs->vec[2] = SF(frames + 0x1c) + SF(st + 0x28);
+		fs->vec[0] = *(float*) (sfr2 + prev * 0x58 + 0x14) + *(float*) (st + 0x20);
+		fs->vec[1] = *(float*) (sfr2 + prev * 0x58 + 0x18) + *(float*) (st + 0x24);
+		fs->vec[2] = *(float*) (sfr2 + prev * 0x58 + 0x1c) + *(float*) (st + 0x28);
 		d3_SetObjectRotation(o, fs->vec);
-		if (SB(st + 0x2d) & 8) {
-			SB(st + 0x34) &= ~2;
-			SB(st + 0x2d) |= 0x20;
+		if (*(unsigned char*) (st + 0x2d) & 8) {
+			*(unsigned char*) (st + 0x34) &= ~2;
+			*(unsigned char*) (st + 0x2d) |= 0x20;
 			return 1;
 		}
 		d3_FreeObjectAnimation(o);
@@ -729,21 +817,23 @@ place2:
 	}
 
 chk2:
-	if (SI(st + 0xc) < 0) {
-		flags = SB(st + 0x2d);
+	if (*(int*) (st + 0xc) < 0) {
+		flags = *(unsigned char*) (st + 0x2d);
 		goto adv2;
 	}
-	if (SI(st + 0xc) >= QI(sfr + SI(st + 4) * 0x58, 0)) {
-		if (!(SB(st + 0x2d) & 2)) {
-			flags = SB(st + 0x2d);
+	prev = *(int*) (st + 4);
+	if (*(int*) (st + 0xc) >= *(int*) (sfr2 + prev * 0x58)) {
+		if (!(*(unsigned char*) (st + 0x2d) & 2)) {
+			flags = *(unsigned char*) (st + 0x2d);
 			goto adv2;
 		}
 	}
-	if (SI(st + 0xc) >= QI(sfr + SI(st + 8) * 0x58, 0)) {
+	prev = *(int*) (st + 8);
+	if (*(int*) (st + 0xc) >= *(int*) (sfr2 + prev * 0x58)) {
 		return 1;
 	}
-	if (SB(st + 0x2d) & 2) {
-		flags = SB(st + 0x2d);
+	if (*(unsigned char*) (st + 0x2d) & 2) {
+		flags = *(unsigned char*) (st + 0x2d);
 		goto adv2;
 	}
 	return 1;

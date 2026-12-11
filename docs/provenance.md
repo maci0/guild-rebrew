@@ -39654,3 +39654,7 @@ An automated rewrite loop (thinking budget 0, temperature 1, effort budget, answ
 ## 2026-12-11 Rewrite loop pass 7
 
 An automated rewrite loop (thinking budget 1024, temperature 1, effort budget, answer function, client agent, 4 candidates per call, seed 1240) went over 36 of 838 files with unmatched client functions and rewrote 3 function bodies in 3 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
+
+## 2026-12-11 Rewrite loop pass 1
+
+An automated rewrite loop (thinking budget 0, temperature 1, effort none, answer function, client text, 4 candidates per call, seed 1234) went over 89 of 838 files with unmatched client functions and rewrote 11 function bodies in 11 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
