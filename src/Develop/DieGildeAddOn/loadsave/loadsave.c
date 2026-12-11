@@ -35,7 +35,7 @@ extern int g_sequence_counter;
 
 
 
-int g_file_version = 0x1005a;
+int ls_FileVersion = 0x1005a;
 
 char g_save_header_tail[] = "Savegame";
 
@@ -680,7 +680,7 @@ int ls_SaveDynamicEntities(void* f)
 		if (vfs_fwrite((char*) g_entity_base + i * 0xac + 0x50, 4, 1, f) <= 0) {
 			return 0;
 		}
-		if (g_file_version >= 0x10014) {
+		if (ls_FileVersion >= 0x10014) {
 			if (vfs_fwrite((char*) g_entity_base + i * 0xac + 0x54, 4, 1, f) <= 0) {
 				return 0;
 			}
@@ -1315,7 +1315,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	if (!ls_ReadVfsDataChecked(dest, 4, 1, stream)) {
 		return 0;
 	}
-	g_file_version = *(int*) dest;
+	ls_FileVersion = *(int*) dest;
 	if (!ls_ReadVfsDataChecked(dest + 4, 1, 1, stream)) {
 		return 0;
 	}
@@ -1328,19 +1328,19 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	if (!ls_ReadVfsDataChecked(dest + 0x30, 1, 1, stream)) {
 		return 0;
 	}
-	if (g_file_version >= 0x10033) {
+	if (ls_FileVersion >= 0x10033) {
 		if (!ls_ReadVfsDataChecked(dest + 0x31, 1, 1, stream)) {
 			return 0;
 		}
 	}
-	if (g_file_version >= 0x10028) {
+	if (ls_FileVersion >= 0x10028) {
 		if (!ls_ReadVfsDataChecked(dest + 0x32, 0xe, 1, stream)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(dest + 0x40, 0x10, 1, stream)) {
 			return 0;
 		}
-		if (g_file_version >= 0x10054) {
+		if (ls_FileVersion >= 0x10054) {
 			if (!ls_ReadVfsDataChecked(dest + 0x50, 0x10, 1, stream)) {
 				return 0;
 			}
@@ -1369,7 +1369,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 		if (!ls_ReadVfsDataChecked(dest + 0x6d, 1, 1, stream)) {
 			return 0;
 		}
-		if (g_file_version >= 0x1002b) {
+		if (ls_FileVersion >= 0x1002b) {
 			if (!ls_ReadVfsDataChecked(dest + 0x70, 4, 1, stream)) {
 				return 0;
 			}
@@ -1381,7 +1381,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 			*(int*) (dest + 0x70) = -1;
 			*(int*) (dest + 0x74) = -1;
 		}
-		if (g_file_version >= 0x10034) {
+		if (ls_FileVersion >= 0x10034) {
 			for (i = 0; i < 8; i++) {
 				if (!ls_ReadVfsDataChecked(dest + 0x78 + i * 4, 4, 1, stream)) {
 					return 0;
@@ -1403,10 +1403,10 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	if (buf != 0) {
 		m_FreeTracked(buf);
 	}
-	if (g_file_version < 0x10025) {
+	if (ls_FileVersion < 0x10025) {
 		return 0;
 	}
-	if (g_file_version >= 0x10038) {
+	if (ls_FileVersion >= 0x10038) {
 		if (!ls_ReadVfsDataChecked(dest + 0x98, 4, 1, stream)) {
 			return 0;
 		}
@@ -1414,7 +1414,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	else {
 		*(int*) (dest + 0x98) = 2;
 	}
-	if (g_file_version >= 0x10039) {
+	if (ls_FileVersion >= 0x10039) {
 		dest += 0x9c;
 		if (!ls_ReadVfsDataChecked(dest, 0x60, 1, stream)) {
 			return 0;
@@ -1593,19 +1593,19 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 				return 0;
 			}
 
-			if (g_file_version >= 0x10028) {
+			if (ls_FileVersion >= 0x10028) {
 				if (!ls_ReadVfsDataChecked(esi + 0x49, 4, 1, stream_ctx)) {
 					return 0;
 				}
 			}
 
-			if (g_file_version < 0x10032) {
+			if (ls_FileVersion < 0x10032) {
 				if (!ls_ReadVfsDataChecked(&dummy, 4, 1, stream_ctx)) {
 					return 0;
 				}
 			}
 
-			if (g_file_version >= 0x10057) {
+			if (ls_FileVersion >= 0x10057) {
 				if (!ls_ReadVfsDataChecked(esi + 0x4d, 4, 1, stream_ctx)) {
 					return 0;
 				}
@@ -1690,7 +1690,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 				}
 			}
 			else if (esi[0] == 0x48 || esi[0] == 0x49 || esi[0] == 0x4a) {
-				if (g_file_version >= 0x10047) {
+				if (ls_FileVersion >= 0x10047) {
 					load_result = ls_LoadGraveyardData(stream_ctx, (unsigned char*) esi);
 				}
 				else {
@@ -1705,7 +1705,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 				}
 			}
 			else if (esi[0] == 0x4b || esi[0] == 0x4c || esi[0] == 0x4d) {
-				if (g_file_version >= 0x10049) {
+				if (ls_FileVersion >= 0x10049) {
 					load_result = ahm_AllocAhmInfo(stream_ctx, (int) esi);
 				}
 				else {
@@ -1729,7 +1729,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 			}
 
 		label_10012d72:
-			if (g_file_version >= 0x10043) {
+			if (ls_FileVersion >= 0x10043) {
 				if (!ls_ReadVfsDataChecked(esi + 0x99, 0x10, 1, stream_ctx)) {
 					return 0;
 				}
@@ -1804,7 +1804,7 @@ int ls_LoadDynamicEntities(void* file)
         if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x12], 4, 1, file)) {
             return 0;
         }
-        if (g_file_version >= 0x1002c) {
+        if (ls_FileVersion >= 0x1002c) {
             if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x26], 4, 1, file)) {
                 return 0;
             }
@@ -1842,7 +1842,7 @@ int ls_LoadDynamicEntities(void* file)
         if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x4e], 4, 1, file)) {
             return 0;
         }
-        if (g_file_version >= 0x10014) {
+        if (ls_FileVersion >= 0x10014) {
             if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x52], 4, 1, file)) {
                 return 0;
             }
@@ -1865,7 +1865,7 @@ int ls_LoadDynamicEntities(void* file)
                 return 0;
             }
         }
-        if (g_file_version >= 0x10056) {
+        if (ls_FileVersion >= 0x10056) {
             if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x5e], 4, 1, file)) {
                 return 0;
             }
@@ -1873,8 +1873,8 @@ int ls_LoadDynamicEntities(void* file)
         else {
             *(int*) (&g_dynamic_entities[i * 0xac + 0x5e]) = 0x3f800000;
         }
-        if (g_file_version >= 0x10015) {
-            count = (g_file_version < 0x10046) ? 0x0e : 0x11;
+        if (ls_FileVersion >= 0x10015) {
+            count = (ls_FileVersion < 0x10046) ? 0x0e : 0x11;
             for (i2 = 0; i2 < count; i2++) {
                 if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x72 + i2], 1, 1, file)) {
                     return 0;
@@ -1893,7 +1893,7 @@ int ls_LoadDynamicEntities(void* file)
         if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0xa6], 4, 1, file)) {
             return 0;
         }
-        if (g_file_version >= 0x10018) {
+        if (ls_FileVersion >= 0x10018) {
             if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x6e], 4, 1, file)) {
                 return 0;
             }
@@ -1937,7 +1937,7 @@ int ls_LoadEntities(void* ctx)
 		return 0;
 	}
 
-	if (g_file_version >= 0x10017) {
+	if (ls_FileVersion >= 0x10017) {
 		int* p = &g_save_extra_field;
 		while ((int) p < (int) &g_save_extra_field + 0x20) {
 			if (ls_ReadVfsDataChecked(p, 4, 1, ctx) == 0) {
@@ -1954,7 +1954,7 @@ int ls_LoadEntities(void* ctx)
 		slot = (char*) ((int) g_slot_table + ((int) (unsigned short) id) * 0x21c);
 		*(short*) slot = id;
 
-		if (g_file_version >= 0x1003e) {
+		if (ls_FileVersion >= 0x1003e) {
 			if (ls_ReadVfsDataChecked(slot + 0x20c, 4, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2003,7 +2003,7 @@ int ls_LoadEntities(void* ctx)
 			return 0;
 		}
 
-		if (g_file_version >= 0x1003b) {
+		if (ls_FileVersion >= 0x1003b) {
 			if (ls_ReadVfsDataChecked(slot + 0x28, 2, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2016,7 +2016,7 @@ int ls_LoadEntities(void* ctx)
 			return 0;
 		}
 
-		if (g_file_version >= 0x10031) {
+		if (ls_FileVersion >= 0x10031) {
 			if (ls_ReadVfsDataChecked(slot + 0x40, 0x10, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2038,7 +2038,7 @@ int ls_LoadEntities(void* ctx)
 			return 0;
 		}
 
-		if (g_file_version >= 0x10024) {
+		if (ls_FileVersion >= 0x10024) {
 			if (ls_ReadVfsDataChecked(slot + 0x7c, 4, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2078,7 +2078,7 @@ int ls_LoadEntities(void* ctx)
 			return 0;
 		}
 
-		if (g_file_version >= 0x10020) {
+		if (ls_FileVersion >= 0x10020) {
 			if (ls_ReadVfsDataChecked(slot + 0x174, 4, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2107,7 +2107,7 @@ int ls_LoadEntities(void* ctx)
 		if (ls_ReadVfsDataChecked(slot_ext_ptr, 4, 1, ctx) == 0) {
 			return 0;
 		}
-		if (g_file_version < 0x1003e) {
+		if (ls_FileVersion < 0x1003e) {
 			*slot_ext_ptr = 4;
 		}
 
@@ -2145,7 +2145,7 @@ int ls_LoadEntities(void* ctx)
 			return 0;
 		}
 
-		if (g_file_version >= 0x10049) {
+		if (ls_FileVersion >= 0x10049) {
 			if (ls_ReadVfsDataChecked(slot + 0x1cc, 4, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2170,13 +2170,13 @@ int ls_LoadEntities(void* ctx)
 			return 0;
 		}
 
-		if (g_file_version >= 0x1002a) {
+		if (ls_FileVersion >= 0x1002a) {
 			if (ls_ReadVfsDataChecked(slot + 0x1f0, 4, 1, ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (g_file_version >= 0x10021) {
+		if (ls_FileVersion >= 0x10021) {
 			if (ls_ReadVfsDataChecked(slot + 0x1c5, 1, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2190,13 +2190,13 @@ int ls_LoadEntities(void* ctx)
 			*(int*) (slot + 0x184) = probe;
 		}
 
-		if (g_file_version >= 0x10021) {
+		if (ls_FileVersion >= 0x10021) {
 			if (ls_ReadVfsDataChecked(slot + 0x1f4, 0x18, 1, ctx) == 0) {
 				return 0;
 			}
 		}
 
-		if (g_file_version >= 0x10036) {
+		if (ls_FileVersion >= 0x10036) {
 			if (ls_ReadVfsDataChecked(slot + 0x210, 4, 1, ctx) == 0) {
 				return 0;
 			}
@@ -2298,7 +2298,7 @@ int ls_LoadTownData(void* file)
 
 	ctx = (void*) file;
 	count = 0x3e;
-	if (g_file_version >= 0x10048) {
+	if (ls_FileVersion >= 0x10048) {
 		if (!ls_ReadVfsDataChecked(&count, 4, 1, ctx)) {
 			return 0;
 		}
@@ -2525,7 +2525,7 @@ int ls_LoadTownData(void* file)
 			return 0;
 		}
 
-		if (g_file_version >= 0x10037) {
+		if (ls_FileVersion >= 0x10037) {
 			if (!ls_ReadVfsDataChecked(b + 0x2ec, 8, 1, ctx)) {
 				return 0;
 			}
@@ -2548,11 +2548,11 @@ int ls_LoadRelationships(void* stream_ctx)
 	int i;
 	int j;
 
-	if (g_file_version < 0x1003a) {
+	if (ls_FileVersion < 0x1003a) {
 		n = 0x100;
 	}
 	else {
-		n = g_file_version < 0x10042 ? 0x200 : 0x300;
+		n = ls_FileVersion < 0x10042 ? 0x200 : 0x300;
 	}
 	for (j = 0; j < n; j++) {
 		for (i = 0; i < n; i++) {
@@ -2561,7 +2561,7 @@ int ls_LoadRelationships(void* stream_ctx)
 			}
 		}
 	}
-	if (g_file_version >= 0x10036) {
+	if (ls_FileVersion >= 0x10036) {
 		for (j = 0; j < n; j++) {
 			for (i = 0; i < n; i++) {
 				if (ls_ReadVfsDataChecked(&g_relationship_matrix_secondary[j * 0x300 + i], 1, 1, stream_ctx) == 0) {
@@ -2610,7 +2610,7 @@ unsigned int ls_ID2Ptr(void)
 		return 0;
 	}
 	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
-	if (g_file_version >= 0x10017) {
+	if (ls_FileVersion >= 0x10017) {
 		for (id_cursor = (int*) &g_save_extra_field; (int) id_cursor < (int) ((char*) &g_save_extra_field + 0x20); id_cursor++) {
 			*id_cursor = gm_LookupEntityRecordById(*id_cursor);
 		}
@@ -2756,10 +2756,10 @@ int srv_RecvGame(void)
 	}
 	ls_ReadVfsDataChecked((void*) &g_saved_dynasty_field, 4, 1, file_handle);
 	ls_ReadVfsDataChecked((void*) &g_save_session_state, 0x18, 1, file_handle);
-	if (g_file_version >= 0x10030) {
+	if (ls_FileVersion >= 0x10030) {
 		ls_ReadVfsDataChecked((void*) &g_entity_id_counter, 4, 1, file_handle);
 	}
-	if (g_file_version >= 0x1003d) {
+	if (ls_FileVersion >= 0x1003d) {
 		ls_ReadVfsDataChecked((void*) &g_sequence_counter, 4, 1, file_handle);
 	} else {
 		g_sequence_counter = 1000000;
@@ -2847,8 +2847,8 @@ int srv_RecvGame(void)
 		g_recv_game_buffer = 0;
 		return 0;
 	}
-	if (g_file_version >= 0x10045) {
-		load_status = amt_fio_LoadAemter(file_handle, g_file_version);
+	if (ls_FileVersion >= 0x10045) {
+		load_status = amt_fio_LoadAemter(file_handle, ls_FileVersion);
 		if (load_status == 0) {
 #if !defined(REBREW_SERVERDE)
 			LogMessageInternal(

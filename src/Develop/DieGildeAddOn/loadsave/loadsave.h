@@ -24,7 +24,7 @@ char d3_BindBuildingSceneObjects(char* e);
 
 
 void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* entity);
-extern int g_file_version;
+extern int ls_FileVersion;
 int ls_SaveDynamicEntities(void* f);
 int ls_SaveEntities(void* file);
 int srv_RecvGame(void);

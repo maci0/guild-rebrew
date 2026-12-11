@@ -41,7 +41,7 @@ extern unsigned char g_data_restore_gap[0xb000]; /* 0x1002A000 */
 extern char s_ahm_AllocAhmInfo[]; /* 0x1002A0F8 */
 /* ADDRESS: SERVER 0x1002c3f4 */
 extern int cm_GameSpeedIndex; /* 0x1002C3F4 */
-extern int g_file_version; /* 0x1002D4EC */
+extern int ls_FileVersion; /* 0x1002D4EC */
 /* ADDRESS: SERVER 0x1002d4f0 */
 extern char g_save_header_tail[]; /* 0x1002D4F0 */
 extern int g_producer_id_table[2720]; /* 0x1002DDE0 */

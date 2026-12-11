@@ -6,7 +6,7 @@ void cm_EnqueueClientPacket(void*);
 void strncpy(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004b2900 */
-void cm_SendTraceEnd(int source)
+void cm_SendTraceEnd(char* source)
 {
 	char buf[0x9c];
 

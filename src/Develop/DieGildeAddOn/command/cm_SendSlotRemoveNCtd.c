@@ -4,10 +4,10 @@
 
 int cm_RequestSlot170Command(int*);
 
-void cm_SendSlotRemoveNCtd(char* a)
+void cm_SendSlotRemoveNCtd(char* entity)
 {
 	int x[2];
 	x[0] = 0x6454436e;
-	x[1] = *(int*) (a + 1);
+	x[1] = *(int*) (entity + 1);
 	cm_RequestSlot170Command(x);
 }

@@ -16336,14 +16336,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002d4ec"]
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
-name = "g_file_version"
+name = "ls_FileVersion"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "rename"
+updated_at = "2026-12-11T12:37:31+00:00"
 
 ["SERVER.0x1002d4ec".verification]
 status = "EXACT"
@@ -124201,17 +124200,16 @@ placement_method = "section-relative-span"
 measured_at = "2026-12-05T06:28:35+00:00"
 ["SERVERDE.0x1002a9b0"]
 storage_kind = "object"
-link_symbol = "_g_file_version"
+link_symbol = "_ls_FileVersion"
 type = "int"
-name = "g_file_version"
+name = "ls_FileVersion"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/loadsave/loadsave.c (obj:loadsave.c.obj .data, _g_file_version, 4 B). Referenced by 37 German reloc(s) (first 0x100111e6)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
-status = "EXACT"
+updated_by = "rename"
+updated_at = "2026-12-11T12:37:31+00:00"
 
 ["SERVERDE.0x1002a9b0".verification]
 status = "EXACT"
