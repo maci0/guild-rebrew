@@ -67,6 +67,7 @@
 // GOLD 0x005e0b9b 37 __amsg_exit
 // GOLD 0x005e0bc0 36 _fast_error_exit
 // GOLD 0x005e0be4 109 __onexit
+// GOLD 0x005e0c51 18 _atexit
 // GOLD 0x005e0c92 18 __setdefaultprecision
 // GOLD 0x005e0ca4 62 __ms_p5_test_fdiv
 // GOLD 0x005e0ce2 41 __ms_p5_mp_test_fdiv
@@ -286,5 +287,6 @@
 // GOLD 0x005eab80 n/a __strcmpi
 // GOLD 0x005eac10 n/a __strnicmp
 // GOLD 0x005eacbd 44 __mkdir
+// GOLD 0x005eace9 19 __getcwd
 // GOLD 0x005eacfc 209 __getdcwd
 // GOLD 0x005eadcd 55 __validdrive
