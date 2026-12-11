@@ -1,4 +1,4 @@
-extern char g_9a3825[];
+#include "Develop/DieGildeAddOn/game/client_straftat.h"
 int cm_SendRemoveStraftat(int id, int v);
 char* he_StartHandlungSearch(int a1, int a2, int a3);
 int cm_GetCommandStatus(int i);
@@ -9,19 +9,19 @@ void cm_StepCommandQueue(void);
 /* ADDRESS: GOLDDE 0x004e18d0 */
 void cm_PruneCompletedStraftaten(void)
 {
-	int cursor;
+	int i;
 	int handle;
 	int count;
 
 	handle = -1;
 	count = 0;
-	for (cursor = (int) &g_9a3825; cursor < ((int) &g_9a3825 + 0x5a00); cursor += 0x2d) {
-		if (*(unsigned int*) cursor == 1) {
-			handle = cm_SendRemoveStraftat(*(int*) (cursor - 0x25), 0);
+	for (i = 0; i < 512; i++) {
+		if (cm_CrimeRecords[i].state == 1) {
+			handle = cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 0);
 			count++;
-		} else if (*(unsigned int*) cursor > 1) {
-			if (he_StartHandlungSearch(1, 1, *(int*) cursor) == 0) {
-				handle = cm_SendRemoveStraftat(*(int*) (cursor - 0x25), 1);
+		} else if (cm_CrimeRecords[i].state > 1) {
+			if (he_StartHandlungSearch(1, 1, cm_CrimeRecords[i].state) == 0) {
+				handle = cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 1);
 				count++;
 			}
 		}
