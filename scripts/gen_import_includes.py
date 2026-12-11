@@ -85,7 +85,8 @@ def main() -> None:
         load_order[dll] = names
     for dll in ("KERNEL32.DLL", "USER32.DLL", "WS2_32.DLL", "WINMM.DLL"):
         if dll not in load_order:
-            raise SystemExit(f"cannot read {dll} imports from {cfg.target_binary}")
+            msg = f"cannot read {dll} imports from {cfg.target_binary}"
+            raise SystemExit(msg)
     ordered = (
         load_order["KERNEL32.DLL"][:GAME_KERNEL32_IMPORTS]
         + load_order["USER32.DLL"]
