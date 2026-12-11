@@ -226425,29 +226425,29 @@ file = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
 symbol = "_cm_SendQuitGameCommand"
 kind = "FUNCTION"
 name = "cm_SendQuitGameCommand"
-similarity = 92.85714285714286
+similarity = 92.857142
 
 ["GOLDTL.0x004c4900".verification]
 source_hash = "4aedf57875cac56e8bae6ecf82f34598173d9c4f9ed24882f847c141f620200d"
 reference_hash = "9de2204134bf57fb8091c89c887e9fd047af17191d2d30fb8ab09460f2f89e51"
 reference_size = "50"
 headers_hash = "0e812339c14c8def1b684c1c20d9ba704a920c118252217a7649aebdd04c53cb"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "83ae5db52fc714826e3f39dd64a81e345f6c27eef3c45f9a5e4024082177e872"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c4900"
 context_hash = ""
 defines = "(none)"
-input_hash = "808f3328683cad710f1818a528eb46fb4b97ea108fe4c00616699e4dd80d2d87"
+input_hash = "1ede93e156459446b79e108e414d5c74620b54e0e90a049711b04a1ff3890a7d"
 aligned_pairs = 13
 target_instructions = 14
 candidate_instructions = 14
 hunks = 1
-similarity = 92.85714285714286
-writer = "verify"
+similarity = 92.857142
 status = "RELOC"
-measured_at = "2026-12-08T17:52:18+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:03:49+00:00"
 
 ["GOLDTL.0x004c4940"]
 size = 95
@@ -920836,22 +920836,22 @@ source_hash = "87823d021a2539cf84fcdafbde791c14d865bf6e722e1ab31ecc8d0474e2bb04"
 reference_hash = "8c8abdf68f6562454e7a3dd8b3a21a32f3625575cf8111a9165960c7a400efff"
 reference_size = "6"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "83ae5db52fc714826e3f39dd64a81e345f6c27eef3c45f9a5e4024082177e872"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x499db0"
 context_hash = ""
 defines = "(none)"
-input_hash = "9fe2e03e61793cb0feca79ef82e0bad11a861de101b9eda62a112a5bcf21f38a"
+input_hash = "572556fd92b66aeed69e08c79e1584154931eeb1eec24ceb377323c652de946e"
 aligned_pairs = 2
 target_instructions = 2
 candidate_instructions = 2
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-08T17:52:17+00:00"
+writer = "test"
+measured_at = "2026-12-11T14:33:36+00:00"
 
 [["GOLDTL.0x00499db0".status_history]]
 old_status = "SIZE_MISMATCH"

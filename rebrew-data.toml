@@ -1622,10 +1622,13 @@ measured_at = "2026-12-09T04:50:32+00:00"
 file = ""
 name = "cm_GameSpeedSetting"
 kind = "GLOBAL"
-type = "char[]"
+type = "int"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-04T01:34:39+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T14:19:40+00:00"
+storage_kind = "object"
+backing = "cm_GameSpeedIndex"
+size = 4
 
 ["GOLD.0x0060bd64".verification]
 status = "DISPLACED"
@@ -3659,8 +3662,11 @@ name = "gm_MarketStockTable"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:10:33+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T14:25:27+00:00"
+storage_kind = "object"
+size = 54472
+note = "First slot view of gm_SeasonTable at +0x10; native stride 0x2a90, 5 tables; extent 0xd4c8 bounded by g_entity_type_table at +0xd4c0; char[] view, client owner unresolved (SERVER g_town_records 54480 equivalent)."
 
 ["GOLD.0x007d6a70".verification]
 status = "DISPLACED"
@@ -6585,11 +6591,14 @@ measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b5c60"]
 file = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 name = "str_empty"
-kind = "GLOBAL"
-type = "char[]"
+kind = "STRING"
+type = "char[1]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:34:49+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T14:27:21+00:00"
+storage_kind = "literal"
+size = 1
+note = "Empty-string literal (single NUL) passed as dummy name; native push operand proved; extent 1, no separate allocation claimed."
 
 ["GOLDTL.0x006b5c60".verification]
 status = "DISPLACED"
@@ -7918,8 +7927,11 @@ name = "gm_MarketStockTable"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:10:33+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T14:24:58+00:00"
+storage_kind = "object"
+size = 54472
+note = "First slot view of gm_SeasonTable at +0x10; native stride 0x2a90, 5 tables; extent 0xd4c8 to lpGebaeudePROT; char[] view, client owner unresolved (SERVER g_town_records 54480 equivalent)."
 
 ["GOLDTL.0x0085ab90".verification]
 status = "DISPLACED"
@@ -22862,14 +22874,16 @@ built_va = "0xf83ec0"
 placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:32+00:00"
 ["GOLD.0x00631090"]
-type = "char[]"
+type = "char[1]"
 name = "str_empty"
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
-kind = "GLOBAL"
-note = "Inferred byte/record access view used by am_RegisterMethod; declaration only. Complete extent, backing allocation and storage owner unresolved. Goal66 native operand proof; no storage or allocation claim."
-updated_by = "rename"
-updated_at = "2026-11-28T12:34:49+00:00"
+kind = "STRING"
+note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
+updated_by = "data"
+updated_at = "2026-12-11T14:28:32+00:00"
+storage_kind = "literal"
+size = 1
 
 ["GOLD.0x00631090".verification]
 status = "DISPLACED"
@@ -30922,10 +30936,13 @@ section = ".data"
 ["GOLDTL.0x0068a9cc"]
 kind = "GLOBAL"
 name = "cm_GameSpeedSetting"
-type = "char[]"
+type = "int"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-04T01:34:39+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T14:18:50+00:00"
+storage_kind = "object"
+backing = "cm_GameSpeedIndex"
+size = 4
 
 ["GOLDTL.0x0068a9d0"]
 kind = "GLOBAL"
@@ -32101,10 +32118,15 @@ updated_by = "data"
 updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDE.0x0065ef80"]
-kind = "GLOBAL"
+kind = "STRING"
 name = "str_empty"
-type = "char[]"
+type = "char[1]"
 section = ".data"
+storage_kind = "literal"
+size = 1
+note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
+updated_by = "data"
+updated_at = "2026-12-11T14:27:51+00:00"
 
 ["GOLDDE.0x00615c70"]
 kind = "GLOBAL"
@@ -34730,6 +34752,11 @@ kind = "GLOBAL"
 name = "gm_MarketStockTable"
 type = "char[]"
 section = ".data"
+storage_kind = "object"
+size = 54472
+note = "First slot of gm_SeasonTable (season*0x2a90+0x10); extent 0xd4c8 to lpGebaeudePROT per native stride; char[] view, owner unresolved in client layout."
+updated_by = "data"
+updated_at = "2026-12-11T14:24:27+00:00"
 
 ["GOLDDE.0x00618a70"]
 kind = "GLOBAL"
@@ -35400,10 +35427,13 @@ updated_at = "2026-12-08T01:15:58+00:00"
 ["GOLDDE.0x0063501c"]
 kind = "GLOBAL"
 name = "cm_GameSpeedSetting"
-type = "char[]"
+type = "int"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-04T01:34:39+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T14:20:20+00:00"
+storage_kind = "object"
+backing = "cm_GameSpeedIndex"
+size = 4
 
 ["GOLDDE.0x0071d108"]
 kind = "GLOBAL"
