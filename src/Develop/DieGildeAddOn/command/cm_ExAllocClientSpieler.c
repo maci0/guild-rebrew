@@ -19,10 +19,11 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	ENTITY_TABLE_ENTRY* entry;
 	char* r2;
 	int off;
+	char* c;
+	unsigned int kind;
 
 	{
-		char* c = (char*) cmd;
-		unsigned int kind;
+		c = (char*) cmd;
 
 		if (nt_ClientSocket != -1)
 			gm_NextEntityId = *(int*) (c + 0x10);
