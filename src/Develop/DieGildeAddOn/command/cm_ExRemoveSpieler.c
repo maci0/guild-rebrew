@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"

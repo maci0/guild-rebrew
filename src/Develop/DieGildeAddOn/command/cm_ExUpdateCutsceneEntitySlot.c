@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_player.h"

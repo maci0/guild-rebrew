@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 int cm_EnqueueClientPacket(char*);
 void cm_StageRawPacketPayload(int, void*);

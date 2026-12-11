@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))

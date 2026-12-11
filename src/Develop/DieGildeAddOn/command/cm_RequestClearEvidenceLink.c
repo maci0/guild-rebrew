@@ -1,5 +1,3 @@
-
-
 void cm_EnqueueClientPacket(void*);
 
 typedef struct

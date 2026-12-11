@@ -1,6 +1,3 @@
-
-
-
 void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b4080 */

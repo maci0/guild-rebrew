@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 
 
