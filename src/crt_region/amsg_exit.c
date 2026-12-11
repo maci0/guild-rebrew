@@ -14,20 +14,20 @@
  * image. Do not treat this file as reversing work to finish.
  *
  * Behaviour: writes the runtime error message and calls the exit hook. The
- * __error_mode/__app_type check gates a pre-exit hook (fcn_1001fdf8) on the C
+ * __error_mode/__app_type check gates a pre-exit hook (_FF_MSGBANNER) on the C
  * runtime's "report mode" flags. */
 
 /* rterr_entry: int num + char* text = 8 bytes. */
 /* SIZE 0x8 */
 
-extern void fcn_1001fdf8(void);   /* 0x1001fdf8 - pre-exit hook */
-extern void fcn_1001fe31(int);    /* 0x1001fe31 - __NMSG_WRITE */
+extern void _FF_MSGBANNER(void);   /* 0x1001fdf8 - pre-exit hook */
+extern void _NMSG_WRITE(int);    /* 0x1001fe31 - __NMSG_WRITE */
 
 void _amsg_exit(int msg)
 {
     if (__error_mode == 1 || (__error_mode == 0 && __app_type == 1))
-        fcn_1001fdf8();
-    fcn_1001fe31(msg);
+        _FF_MSGBANNER();
+    _NMSG_WRITE(msg);
     g_crt_exit_hook(0xff);
 }
 
@@ -36,14 +36,14 @@ void _amsg_exit(int msg)
  * hook (g_crt_runtime_error_hook).  Mirrors the game's copy of crt0msg.c. */
 
 
-void fcn_1001fdf8(void)
+void _FF_MSGBANNER(void)
 {
     if (__error_mode == 1 || (__error_mode == 0 && __app_type == 1))
     {
-        fcn_1001fe31(0xfc);
+        _NMSG_WRITE(0xfc);
         if (g_crt_runtime_error_hook != NULL)
             g_crt_runtime_error_hook();
-        fcn_1001fe31(0xff);
+        _NMSG_WRITE(0xff);
     }
 }
 
@@ -51,12 +51,12 @@ void fcn_1001fdf8(void)
  * writes the message text to stderr or shows the "Runtime Error!" box via
  * __crtMessageBoxA (0x10022107).  0xfc suppresses the box (abort path). */
 
-extern char* fcn_1001f8e0(char*, const char*);    /* 0x1001f8e0 - strcat */
-extern void* fcn_1001ae20(char*, const char*, unsigned int); /* 0x1001ae20 - strncpy */
-extern int fcn_10022107(const char*, const char*, unsigned int); /* 0x10022107 - __crtMessageBoxA */
+extern char* strcat(char*, const char*);    /* 0x1001f8e0 - strcat */
+extern char* strncpy(char*, const char*, unsigned int); /* 0x1001ae20 - strncpy */
+extern int __crtMessageBoxA(const char*, const char*, unsigned int); /* 0x10022107 - __crtMessageBoxA */
 
 /* Local copies: setargv.c also defines these, but that TU is not linked. */
-static unsigned int fcn_1001bdd0(const char* str)
+static unsigned int crt_local_strlen(const char* str)
 {
     const char* eos = str;
 
@@ -65,7 +65,7 @@ static unsigned int fcn_1001bdd0(const char* str)
     return (eos - str);
 }
 
-static char* fcn_1001f8d0(char* dst, const char* src)
+static char* crt_local_strcpy(char* dst, const char* src)
 {
     char* d = dst;
 
@@ -74,7 +74,7 @@ static char* fcn_1001f8d0(char* dst, const char* src)
     return dst;
 }
 
-void fcn_1001fe31(int rterrnum)
+void _NMSG_WRITE(int rterrnum)
 {
     int i;
     int off;
@@ -92,31 +92,31 @@ void fcn_1001fe31(int rterrnum)
     {
         char** slot = &g_rterrlist[i].text;
 
-        WriteFile(GetStdHandle((DWORD)-12), *slot, fcn_1001bdd0(*slot),
+        WriteFile(GetStdHandle((DWORD)-12), *slot, crt_local_strlen(*slot),
                   (unsigned long*)&rterrnum, NULL);
         return;
     }
     if (rterrnum == 0xfc)
         return;
     if (GetModuleFileNameA(NULL, buf, 0x104) == 0)
-        fcn_1001f8d0(buf, "<program name unknown>");
+        crt_local_strcpy(buf, "<program name unknown>");
     name = buf;
-    if (fcn_1001bdd0(buf) + 1 > 0x3c)
+    if (crt_local_strlen(buf) + 1 > 0x3c)
     {
-        name = fcn_1001bdd0(buf) + (buf - 0x3b);
-        fcn_1001ae20(name, "...", 3);
+        name = crt_local_strlen(buf) + (buf - 0x3b);
+        strncpy(name, "...", 3);
     }
-    fcn_1001f8d0(buf2, "Runtime Error!\n\nProgram: ");
-    fcn_1001f8e0(buf2, name);
-    fcn_1001f8e0(buf2, "\n\n");
-    fcn_1001f8e0(buf2, g_rterrlist[i].text);
-    fcn_10022107(buf2, "Microsoft Visual C++ Runtime Library", 0x12010);
+    crt_local_strcpy(buf2, "Runtime Error!\n\nProgram: ");
+    strcat(buf2, name);
+    strcat(buf2, "\n\n");
+    strcat(buf2, g_rterrlist[i].text);
+    __crtMessageBoxA(buf2, "Microsoft Visual C++ Runtime Library", 0x12010);
 }
 
 /* _strcat (game copy of the CRT string helper; the target is the asm
  * version, this is a functional C equivalent). */
 
-char* fcn_1001f8e0(char* dst, const char* src)
+char* strcat(char* dst, const char* src)
 {
     char* d = dst;
 
@@ -141,7 +141,7 @@ char* fcn_1001f8e0(char* dst, const char* src)
  * t-first scan order homes countdown in ecx; second load once kept
  * the store-copy load from CSE. Probes: .scratch/probe_g*.c, probe_h*.c. */
 
-void* fcn_1001ae20(void* dst, const void* src, unsigned int n)
+char* strncpy(char* dst, const char* src, unsigned int n)
 {
     char* d = dst;
     const char* s = src;
@@ -269,7 +269,7 @@ end:
  * forwards the (text, caption, type) triple. */
 
 
-int fcn_10022107(const char* text, const char* caption, unsigned int type)
+int __crtMessageBoxA(const char* text, const char* caption, unsigned int type)
 {
     void* hwnd = NULL;
 
@@ -296,21 +296,4 @@ fail:
     return 0;
 }
 
-/* Historical aliases for LIBCMT dllcrt0 undecorated CRT names, using the game
- * copies above so crt0msg.obj / crtmbox.obj are not linked (their .rdata
- * strings inflate the IAT→IMPORT gap past the layout prefix). */
-void _NMSG_WRITE(int rterrnum)
-{
-    fcn_1001fe31(rterrnum);
-}
-
-void _FF_MSGBANNER(void)
-{
-    fcn_1001fdf8();
-}
-
-int _crtMessageBoxA(const char* text, const char* caption, unsigned int type)
-{
-    return fcn_10022107(text, caption, type);
-}
 unsigned char _dpad_100356e4[340];

@@ -6,13 +6,13 @@ typedef struct
 {
 	short s;
 	char c;
-} ShortChar;
+} THEMA_PREDIGT_EXTRA;
 /* SIZE 0x4 */
 
 int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3430 */
-int cm_RequestAllocThemaPredigt(int ownerId, int topic, ShortChar extra)
+int cm_RequestAllocThemaPredigt(int ownerId, int topic, THEMA_PREDIGT_EXTRA extra)
 {
 	char buf[0x9c];
 

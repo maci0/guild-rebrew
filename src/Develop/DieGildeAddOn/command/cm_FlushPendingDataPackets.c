@@ -4,9 +4,9 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 
-typedef struct pkt99_payload {
+typedef struct PKT99_PAYLOAD {
 	unsigned char b[0x80];
-} pkt99_payload;
+} PKT99_PAYLOAD;
 /* SIZE 0x80 */
 
 extern int nt_ConnectionClosed;
@@ -40,7 +40,7 @@ int cm_FlushPendingDataPackets(void)
 		p = &cm_ClientPacketPool[seq];
 		p->type = 7;
 		p->crc = ahm_GetCommandPayloadSize((unsigned char*) p);
-		*(pkt99_payload*) p->data = *(pkt99_payload*) (cm_RawPacketPayloadBuf + state.daten_offset);
+		*(PKT99_PAYLOAD*) p->data = *(PKT99_PAYLOAD*) (cm_RawPacketPayloadBuf + state.daten_offset);
 		p->flag = 0;
 		p->seq = seq;
 		p->cur = cm_CommandTick;
