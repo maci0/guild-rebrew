@@ -39662,3 +39662,19 @@ An automated rewrite loop (thinking budget 0, temperature 1, effort none, answer
 ## 2026-12-11 Rewrite loop pass 2
 
 An automated rewrite loop (thinking budget 0, temperature 1, effort none, answer edit, client text, 4 candidates per call, seed 1235) went over 146 of 838 files with unmatched client functions and rewrote 13 function bodies in 13 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
+
+## 2026-12-11 Contributor-path pass (AUTO_FIX)
+
+`make lint` failed on clean HEAD (ruff `TRY003`/`EM102` in
+`scripts/gen_import_includes.py`, `ANN001` in `tests/test_build_modes.py`,
+plus one black-drift line): fixed the three sites in the tree's existing
+style (`msg` variable, `MonkeyPatch` under `TYPE_CHECKING`) and rewrapped
+the line. `docs/build.md`'s first setup block sent a fresh clone to
+`make setup`, which fails pre-sync without the sibling
+`recompile-toolchains` checkout pinned ~130 lines later; the block now
+leads with `make setup-python` and names the section and pin before
+`make setup`. `CONTRIBUTING.md` likewise names the pinned checkout and
+`scripts/link_worktree_original.py` for linked worktrees. New pin:
+`test_documented_bootstrap_order_is_runnable`. Verification: `make lint`
+green; `make test` baseline 268 passed before edits. Decision owner:
+contributor-path lane (AUTO_FIX).

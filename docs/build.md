@@ -52,12 +52,19 @@ wine link/export steps set the reference PE epoch explicitly.
 
 ## Project environment
 
-Clone the repository and create its pinned environment:
+Clone the repository and create its pinned environment. Python-only work
+(`make test`/`make lint`) needs only the project-local sync — run
+`make setup-python` and skip the native probes below; the full
+`make setup` additionally requires Docker, `unshare`, CMake 3.21+, the
+native tools, and the sibling `recompile-toolchains` checkout pinned in
+[Prepare compiler images](#prepare-compiler-images) (clone and check out
+that pin before running it, or it fails pre-sync naming the checkout):
 
 ```sh
 git clone https://github.com/maci0/guild-rebrew.git
 cd guild-rebrew
-make setup
+make setup-python   # Python loop only: dev sync + hooks, no native probes
+make setup          # native builds too (needs the pinned sibling checkout first)
 ```
 
 `make setup` runs `uv sync --frozen --extra dev` (without `--extra dev`,

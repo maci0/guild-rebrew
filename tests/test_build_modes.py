@@ -6,6 +6,10 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from _pytest.monkeypatch import MonkeyPatch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -489,7 +493,7 @@ def test_documented_builds_name_parallelism() -> None:
     assert not _plain_segments("cmake -P ../script.cmake", "docs/build.md")
 
 
-def test_untracked_build_surfaces_are_scanned(tmp_path: Path, monkeypatch) -> None:
+def test_untracked_build_surfaces_are_scanned(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
     # A new guide is untracked until committed and docs/ is outside the
     # pre-push pathspec, so a tracked-only scan let its bare build land
     # unseen until a later suite run failed for everyone. Point the
@@ -512,9 +516,7 @@ def test_untracked_build_surfaces_are_scanned(tmp_path: Path, monkeypatch) -> No
         # Ignored files stay out: --exclude-standard is the only thing
         # keeping gitignored scratch out of the scanned set.
         (repo / ".gitignore").write_text("docs/ignored-guide.md\n", encoding="utf-8")
-        (repo / "docs" / "ignored-guide.md").write_text(
-            "cmake --build build\n", encoding="utf-8"
-        )
+        (repo / "docs" / "ignored-guide.md").write_text("cmake --build build\n", encoding="utf-8")
         _BUILD_TEXT_FILES_CACHE.clear()
         _BUILD_TEXT_CACHE.clear()
         rels = {p.relative_to(repo).as_posix() for p in _build_text_files()}
@@ -1435,3 +1437,20 @@ def test_setup_names_native_tools_when_absent() -> None:
     recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
     assert "llvm-ar" not in recipe
     assert "wine" not in recipe
+
+
+def test_documented_bootstrap_order_is_runnable() -> None:
+    # docs/build.md's first setup block sent a fresh clone to `make setup`,
+    # which fails pre-sync without the sibling recompile-toolchains checkout
+    # (introduced ~120 lines later under Prepare compiler images), so the
+    # documented first command could never succeed as written. The Python-only
+    # entry must come first and the pin must be named before it; CONTRIBUTING
+    # likewise names the link step for worktrees.
+    build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
+    section = build.split("## Project environment")[1].split("## Run the Python tests")[0]
+    block = section.split("```")[1]
+    assert block.index("\nmake setup-python") < block.index("\nmake setup ")
+    assert "prepare-compiler-images" in section
+    contrib = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    assert "scripts/link_worktree_original.py" in contrib
+    assert "76a3dce" in contrib
