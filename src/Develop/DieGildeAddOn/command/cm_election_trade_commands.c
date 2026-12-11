@@ -11,10 +11,19 @@ char* gm_LookupEntityRecordById(int);
 void he_NotifyPlotSlotPurchase(char*, char*, void*, int);
 typedef struct {
 	char pad[0x10];
-	int tag;
-	int value;
-	int name;
+	int action;
+	int character_id;
+	int building_id;
 } CM_JOIN_LEAVE_ELECTION_CMD;
+
+typedef struct {
+	char pad[0x10];
+	int action;
+	int buyer_id;
+	int building_id;
+	int good_id;
+	int amount;
+} CM_ELECTION_TRADE_CMD;
 
 extern char* gm_CityEntity;
 
@@ -23,7 +32,7 @@ void gm_HandleAllianceCommand(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x004ccf10 */
 /* ADDRESS: GOLDDE 0x004ba6f0 */
-int cm_ClientExElectionOrTrade(int cmd, char* result)
+int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 {
 	void* entity;
 	BUILDING_RECORD* site;
@@ -37,8 +46,8 @@ int cm_ClientExElectionOrTrade(int cmd, char* result)
 		*(int*) (result + 6) = 0;
 	}
 
-	if (*(int*) (cmd + 0x10) == 0x636c6572) {
-		entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
+	if (cmd->action == 0x636c6572) {
+		entity = gm_StartFilteredEntitySearch(1, 1, cmd->building_id);
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
@@ -56,13 +65,13 @@ int cm_ClientExElectionOrTrade(int cmd, char* result)
 			return 1;
 		}
 	}
-	else if (*(int*) (cmd + 0x10) == 0x62757920) {
-		rec = gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
+	else if (cmd->action == 0x62757920) {
+		rec = gm_LookupEntityRecordById(cmd->buyer_id);
 		if (rec == 0) {
 			return 1;
 		}
 
-		site = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
+		site = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, cmd->building_id);
 		if (site == 0) {
 			return 1;
 		}
@@ -71,7 +80,7 @@ int cm_ClientExElectionOrTrade(int cmd, char* result)
 			return 1;
 		}
 
-		target = *(int*) (cmd + 0x1c);
+		target = cmd->good_id;
 		for (i = 0; i < 3; i++) {
 			if (*(int*) ((char*) entity + 0x1c + i * 4) == target) {
 				break;
@@ -82,7 +91,7 @@ int cm_ClientExElectionOrTrade(int cmd, char* result)
 		}
 		*(int*) ((char*) entity + 0x1c + i * 4) = -1;
 		if (gm_LocalPlayerSlot == site->slot_index.u16)
-			he_NotifyPlotSlotPurchase(rec, ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), site, *(int*) (cmd + 0x20));
+			he_NotifyPlotSlotPurchase(rec, ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), site, cmd->amount);
 	}
 
 	if (result != (char*) 0x0) {
@@ -105,8 +114,8 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 		out[1] = 0;
 		*(int*) (out + 6) = 0;
 	}
-	if (s->tag == 0x6a6f696e) {
-		h = gm_StartFilteredEntitySearch(1, 1, s->name);
+	if (s->action == 0x6a6f696e) {
+		h = gm_StartFilteredEntitySearch(1, 1, s->building_id);
 		if (h == 0) {
 			return 1;
 		}
@@ -115,7 +124,7 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 			return 1;
 		}
 		for (i = 0; i < 4; i++) {
-			if (*(int*) (p + 0x1c + i * 4) == s->value) {
+			if (*(int*) (p + 0x1c + i * 4) == s->character_id) {
 				return 1;
 			}
 		}
@@ -129,13 +138,13 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 		}
 		if (out != 0) {
 			out[0] = 1;
-			gm_HandleAllianceCommand(s->tag, h, p, s->value);
+			gm_HandleAllianceCommand(s->action, h, p, s->character_id);
 		}
-		*(int*) (p + 0x1c + i * 4) = s->value;
+		*(int*) (p + 0x1c + i * 4) = s->character_id;
 		return 0;
 	}
-	if (s->tag == 0x6c656176) {
-		h = gm_StartFilteredEntitySearch(1, 1, s->name);
+	if (s->action == 0x6c656176) {
+		h = gm_StartFilteredEntitySearch(1, 1, s->building_id);
 		if (h == 0) {
 			return 1;
 		}
@@ -144,7 +153,7 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 			return 1;
 		}
 		for (i = 0, q = (int*) (p + 0x1c); i < 4; i++, q++) {
-			if (*q == s->value) {
+			if (*q == s->character_id) {
 				break;
 			}
 		}
@@ -153,15 +162,15 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 		}
 		if (out != 0) {
 			out[0] = 1;
-			gm_HandleAllianceCommand(s->tag, h, p, s->value);
+			gm_HandleAllianceCommand(s->action, h, p, s->character_id);
 		}
 		*(int*) (p + 0x1c + i * 4) = -1;
 		return 0;
 	}
-	if (s->tag == 0x636c6572) {
+	if (s->action == 0x636c6572) {
 		char* e;
 
-		h = gm_StartFilteredEntitySearch(1, 1, s->name);
+		h = gm_StartFilteredEntitySearch(1, 1, s->building_id);
 		if (h == 0) {
 			return 1;
 		}
@@ -179,11 +188,11 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 		}
 		if (out != 0) {
 			out[0] = 1;
-			gm_HandleAllianceCommand(s->tag, h, p, s->value);
+			gm_HandleAllianceCommand(s->action, h, p, s->character_id);
 		}
 		q = (int*) (p + 0x1c);
 		for (i = 4; i != 0; i--) {
-			if (*q == s->value) {
+			if (*q == s->character_id) {
 				*q = -1;
 			}
 			q++;

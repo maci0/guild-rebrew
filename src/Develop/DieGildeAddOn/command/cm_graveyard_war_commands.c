@@ -3,12 +3,9 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/net/net.h"
 #include <stdlib.h>
-#if !defined(REBREW_GOLD)
-extern char g_699364[];
-#endif
 typedef struct {
 	short v[7];
-} stamp14;
+} CM_WAR_EVENT_STAMP;
 
 extern int gm_NextEntityId;
 
@@ -58,7 +55,7 @@ int cm_ExUpdateWarEvent(char* input, char* response)
 		return 1;
 	(*(int*)cm_LastObjectId) = q->entity_id.s32;
 found:
-	*(stamp14*) (((char *) q) + 0x1c) = *(stamp14*) (input + 0x18);
+	*(CM_WAR_EVENT_STAMP*) (((char *) q) + 0x1c) = *(CM_WAR_EVENT_STAMP*) (input + 0x18);
 	*(int*) (((char *) q) + 0x2a) = *(int*) (input + 0x26);
 	*(int*) (((char *) q) + 0x32) = *(int*) (input + 0x2e);
 	q->f_36.c = input[0x32];
@@ -83,7 +80,7 @@ int cm_DispatchGraveyardCommand(char* input, char* response)
 		*(int*) (response + 6) = 0;
 	}
 	if (*&nt_ClientSocket != -1) {
-		*(int*) &g_699364 = *(int*) (input + 0x27);
+		gm_NextEntityId = *(int*) (input + 0x27);
 	} else {
 		*(int*) (input + 0x2b) = rand();
 	}
