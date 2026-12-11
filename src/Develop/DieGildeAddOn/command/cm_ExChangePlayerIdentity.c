@@ -2,12 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-/* SIZE 0x21c */
-typedef struct {
-	char data[0x21c];
-} Rec21c;
-
-
 int gm_LookupEntityRecordById(int h);
 int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
 unsigned char gm_GetEntitySlotIndex(int a, int* b);
@@ -31,7 +25,7 @@ int cm_ExChangePlayerIdentity(char* cmd, char* result)
 				gv_RequestAddCandidateToOfficePool(h, obj, *val, gm_GetEntitySlotIndex(*(int*) (obj + 0x65), val));
 			}
 			result[1] = 1;
-			*(Rec21c**) (result + 6) = ((Rec21c *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[idx]);
+			*(ENTITY_RECORD_VIEW**) (result + 6) = ((ENTITY_RECORD_VIEW *)gm_EntitySlotTable) + idx;
 		} else {
 			result[1] = 0;
 			*(int*) (result + 6) = 0;

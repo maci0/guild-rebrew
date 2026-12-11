@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char g_699364[];
 extern char cm_LastObjectId[];
 #include <string.h>
 
@@ -14,7 +13,7 @@ int cm_ExAllocObjektCmd(char* packet, char* response)
 	int parentId;
 
 	if (*&nt_ClientSocket != -1) {
-		*(int*) &g_699364 = *(int*) (packet + 0x35);
+		gm_NextEntityId = *(int*) (packet + 0x35);
 	}
 	parentId = cm_ResolveSpecialEntityId(packet, *(int*) (packet + 0x10));
 	*(int*) (packet + 0x10) = parentId;
