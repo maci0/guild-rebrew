@@ -167,9 +167,9 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	pTemp = (char*) f.cGruppen;
 	for (f.fPruef = 0.0f; f.fPruef < 128.0f; f.fPruef += 1.0f) {
 		if (f.fPruef != 0.0f) {
-			sprintf(f.cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, f.cName,
-				(char) (f.fPruef + 65.0f - 1.0f));
-		} else {
+			sprintf(f.cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, f.cName, (char) (f.fPruef + 65.0f - 1.0f));
+		}
+		else {
 			sprintf(f.cPfad, str_sgebaeude_s_ogr, d3_GroupsPath, f.cName);
 		}
 		if (vfs_ResolvePath(f.cPfad, vfs_RootDir, vfs_RootDir, f.cTmp) != 0) {
@@ -204,32 +204,39 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
 		return 0;
 	}
-	for (i = 0; i < f.iTreffer; i++) {
-		pAktuell = f.pListe[i];
-		if (pAktuell == 0) {
-			continue;
+	i = 0;
+	if (f.iTreffer > 0) {
+		for (;;) {
+			pAktuell = f.pListe[i];
+			if (pAktuell == 0) {
+				continue;
+			}
+			d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
+			sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
+			pTemp = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
+			f.pObjekte[i] = pTemp;
+			d3_ObjectNoopStub(pTemp);
+			d3_SetNodePosition(pTemp, f.fPos);
+			*(unsigned char*) (pTemp + 0x214) &= 0x7f;
+			memset(&f.key, 0, sizeof(f.key));
+			f.key.f.b0 = 1;
+			f.key.id = 0x80;
+			d3_ChangeObjectTransparency(pTemp, *(char**) (pTemp + 0x1cc), f.key);
+			d3_SetSubtreeColor(pTemp, 0xc0, 0xa0, 0x80);
+			dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
+			dy = f.fPos[1] - *(float*) (d3_ActiveCamera + 0x50);
+			dz = f.fPos[2] - *(float*) (d3_ActiveCamera + 0x54);
+			fDistanz = sqrt(dx * dx + dy * dy + dz * dz);
+			if (fDistanz < f.fAbstand) {
+				f.fAbstand = fDistanz;
+				f.pPrev = pTemp;
+			}
+			d3_ApplyObjectAnimation(pTemp, str_sonstiges_sp_WIMPEL_baf, 1);
+			i++;
+			if (i >= f.iTreffer) {
+				break;
+			}
 		}
-		d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
-		sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
-		pTemp = ((void* (*)(char*, int, int)) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
-		f.pObjekte[i] = pTemp;
-		d3_ObjectNoopStub(pTemp);
-		d3_SetNodePosition(pTemp, f.fPos);
-		*(unsigned char*) (pTemp + 0x214) &= 0x7f;
-		memset(&f.key, 0, sizeof(f.key));
-		f.key.f.b0 = 1;
-		f.key.id = 0x80;
-		d3_ChangeObjectTransparency(pTemp, *(char**) (pTemp + 0x1cc), f.key);
-		d3_SetSubtreeColor(pTemp, 0xc0, 0xa0, 0x80);
-		dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
-		dy = f.fPos[1] - *(float*) (d3_ActiveCamera + 0x50);
-		dz = f.fPos[2] - *(float*) (d3_ActiveCamera + 0x54);
-		fDistanz = sqrt(dx * dx + dy * dy + dz * dz);
-		if (fDistanz < f.fAbstand) {
-			f.fAbstand = fDistanz;
-			f.pPrev = pTemp;
-		}
-		d3_ApplyObjectAnimation(pTemp, str_sonstiges_sp_WIMPEL_baf, 1);
 	}
 	if (f.pPrev == 0) {
 		d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
@@ -253,7 +260,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 			f.iKennung2 = (unsigned short) gm_RandomMod(f.iAnzahl);
 			strcpy(f.cPfad, f.cGruppen[f.iKennung2]);
-			pAktuell = ((void* (*)(char*, int, int)) d3_LoadObjectFile)(f.cPfad, 0, 0);
+			pAktuell = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(f.cPfad, 0, 0);
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}
@@ -314,7 +321,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 		}
 		f.iFlag44 = 0;
-platzieren:
+	platzieren:
 		pNaechster = d3_FindNearestSceneObject((float*) (pAktuell + 0x4c), (void**) f.pListe);
 		if (pNaechster == 0) {
 			f.pPrev = 0;
@@ -349,22 +356,29 @@ platzieren:
 				f.key.id = 0xdd;
 				d3_ChangeObjectTransparency(pAktuell, *(char**) (pAktuell + 0x1cc), f.key);
 				*(unsigned char*) (pAktuell + 0x215) |= 0x80;
-				if (pNaechster != 0) {
-					if (f.iRot != 1) {
-						d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
-						f.iRot = 1;
-					}
-				} else {
+				if (pNaechster == 0) {
 					if (f.iRot != 2) {
 						d3_SetSubtreeColor(pAktuell, 0x40, 0x40, 0xc0);
 						f.iRot = 2;
+					}
+				}
+				else {
+					if (f.iRot != 1) {
+						d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
+						f.iRot = 1;
 					}
 				}
 				f.fPruef = 90.0f;
 			}
 		}
 		if (d3_UpdateCameraController() == 0) {
-			d3sm_RaycastScreenPoint((int) f.pKontext, io_ActiveCursorX, io_ActiveCursorY, (int*) &f.fAbstand, &f.iKennung2);
+			d3sm_RaycastScreenPoint(
+				(int) f.pKontext,
+				io_ActiveCursorX,
+				io_ActiveCursorY,
+				(int*) &f.fAbstand,
+				&f.iKennung2
+			);
 			if (d3_GridPointToWorld(f.pKontext, f.iKennung2, *(int*) &f.fAbstand, f.fPos) != 0) {
 				d3_SetNodePosition(pAktuell, f.fPos);
 				d3_AlignObjectToTerrain(pAktuell, 1, 0);
@@ -377,8 +391,13 @@ platzieren:
 		}
 		if (io_LeftButtonClicked != 0 && pNaechster != 0) {
 			i = gm_CalcBuildingCost((int) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), gebaeudetyp);
-			io_FormatTextBuffer(f.cText, 0x17ef, i, gebaeudetyp * 14 + 0x48e,
-				*(int*) (lpGebaeudePROT + f.iTypOffset + 0x243));
+			io_FormatTextBuffer(
+				f.cText,
+				0x17ef,
+				i,
+				gebaeudetyp * 14 + 0x48e,
+				*(int*) (lpGebaeudePROT + f.iTypOffset + 0x243)
+			);
 			if (d2_ShowModalMessageBox(f.cText, 1) != 0) {
 				f.iErgebnis = (int) f.pPrev;
 			}
@@ -390,8 +409,8 @@ platzieren:
 		if (main_RunFrameLoop((int) lc_GebaeudeAusrichten, 0x657c7) == 0) {
 			break;
 		}
+		f.iRot = 2;
 		pNaechster = 0;
-		f.iRot = 1;
 	}
 	if (f.iErgebnis != 0) {
 		strcpy(name_aus, f.cGruppen[f.iKennung]);
@@ -406,8 +425,10 @@ platzieren:
 			d3_DestroyObject(f.pObjekte[i]);
 		}
 	}
-	if (pAktuell != 0) {
-		d3_DestroyObject(pAktuell);
+	if (f.iErgebnis != 0) {
+		if (pAktuell != 0) {
+			d3_DestroyObject(pAktuell);
+		}
 	}
 	return f.iErgebnis;
 

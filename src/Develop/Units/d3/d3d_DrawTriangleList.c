@@ -39,90 +39,115 @@ typedef int (__stdcall* D3D_OPTION_STAGE)(void*, unsigned int, unsigned int, uns
 /* ADDRESS: GOLD 0x00436560 */
 void d3d_ApplyRenderOptions(unsigned char* options)
 {
-    int level;
+	int level;
+	unsigned char* opt8;
+	unsigned char* flag8;
+	unsigned char al, cl;
 
-    if (*(unsigned char*)0x633433) {
-        OPTION_STATE(7, *(unsigned int*)0xfe79a0, 0x203, 0x5fa1b8);
-        if (*(int*)0xfe7674 != *(int*)(options + 4))
-            OPTION_STATE(8, *(int*)(options + 4), 0x205, 0x5fa160);
-        if (*(int*)0xfe7678 != *(int*)(options + 8)) {
-            level = *(int*)0xfe79b4;
-            if (*(int*)(options + 8) < level)
-                level = *(int*)(options + 8);
-            OPTION_STAGE(0x12, level, 0x20c, 0x5fa108);
-        }
-        if (((*(unsigned char*)0xfe7670 ^ *options) & 8) != 0) {
-            if ((*(unsigned char*)0xfe798c & 4) && (*options & 8))
-                OPTION_STATE(4, 1, 0x212, 0x5fa0b0);
-            else
-                OPTION_STATE(4, 0, 0x214, 0x5fa050);
-        }
-        if (((*(unsigned char*)0xfe7670 ^ *options) & 2) &&
-            (*(unsigned char*)0xfe798c & 0x10)) {
-            if (*options & 2) {
-                OPTION_STAGE(0x10, 2, 0x21b, 0x5f9ff0);
-                OPTION_STAGE(0x11, 2, 0x21c, 0x5f9f90);
-            } else {
-                OPTION_STAGE(0x10, 1, 0x220, 0x5f9f38);
-                OPTION_STAGE(0x11, 1, 0x221, 0x5f9ee0);
-            }
-        }
-        if (((*(unsigned char*)0xfe7670 ^ *options) & 1) &&
-            (*(unsigned char*)0xfe798c & 0x40)) {
-            if (*options & 1)
-                OPTION_STATE(2, 2, 0x228, 0x5f9e78);
-            else
-                OPTION_STATE(2, 0, 0x22a, 0x5f9e18);
-        }
-        if (((*(unsigned char*)0xfe7670 ^ *options) & 4) &&
-            (*(unsigned char*)0xfe798c & 0x80))
-            OPTION_STATE(0x1a, (*options & 4) >> 2, 0x22e, 0x5f9dc0);
-        if (((*(unsigned char*)0xfe7670 ^ *options) & 0x10) &&
-            (*(unsigned char*)0xfe798d & 1))
-            OPTION_STATE(0x1f, (*options & 0x10) >> 4, 0x231, 0x5f9d68);
-        memcpy((void*)0xfe7670, options, 12);
-        return;
-    }
-    OPTION_STATE(7, *(unsigned int*)0xfe79a0, 0x238, 0x5fa1b8);
-    OPTION_STATE(0x17, 4, 0x239, 0x5f9d10);
-    OPTION_STATE(0x16, 1, 0x23a, 0x5f9cb8);
-    OPTION_STAGE(1, 4, 0x23b, 0x5f9c58);
-    OPTION_STATE(8, *(int*)(options + 4), 0x23c, 0x5fa160);
-    OPTION_STAGE(1, 4, 0x23e, 0x5f9c58);
-    OPTION_STAGE(2, 2, 0x23f, 0x5f9bf8);
-    OPTION_STAGE(3, 0, 0x240, 0x5f9b98);
-    OPTION_STAGE(4, 4, 0x242, 0x5f9b38);
-    OPTION_STAGE(5, 2, 0x243, 0x5f9ad8);
-    OPTION_STAGE(6, 0, 0x244, 0x5f9a78);
-    if ((*(unsigned char*)0xfe798c & 4) && (*options & 8))
-        OPTION_STATE(4, 1, 0x249, 0x5fa0b0);
-    else
-        OPTION_STATE(4, 0, 0x24b, 0x5fa050);
-    level = *(int*)0xfe79b4;
-    if (*(int*)(options + 8) < level)
-        level = *(int*)(options + 8);
-    OPTION_STAGE(0x12, level, 0x250, 0x5fa108);
-    if ((*(unsigned char*)0xfe798c & 0x10) && (*options & 2)) {
-        OPTION_STAGE(0x11, 2, 0x254, 0x5f9f90);
-        OPTION_STAGE(0x10, 2, 0x255, 0x5f9ff0);
-    } else {
-        OPTION_STAGE(0x11, 1, 0x259, 0x5f9ee0);
-        OPTION_STAGE(0x10, 1, 0x25a, 0x5f9f38);
-    }
-    d3d_LastResult = ((D3D_OPTION_STATE)(*(void***)d3d_Device)[24])(d3d_Device, 4, 0);
-    if (d3d_LastResult != 0)
-        d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x25d, (char*)0x5f9a20);
-    OPTION_STATE(0x23, 0, 0x25e, 0x5f99c0);
-    if ((*options & 1) && (*(unsigned char*)0xfe798c & 0x40))
-        OPTION_STATE(2, 2, 0x261, 0x5f9e78);
-    else
-        OPTION_STATE(2, 0, 0x263, 0x5f9e18);
-    if ((*options & 4) && (*(unsigned char*)0xfe798c & 0x80))
-        OPTION_STATE(0x1a, 1, 0x266, 0x5f9968);
-    if ((*options & 0x10) && (*(unsigned char*)0xfe798d & 1))
-        OPTION_STATE(0x1f, (*options & 0x10) >> 4, 0x269, 0x5f9d68);
-    *(unsigned char*)0x633433 = 1;
-    memcpy((void*)0xfe7670, options, 12);
+	opt8 = options;
+	flag8 = (unsigned char*) 0x633433;
+	if (*flag8) {
+		OPTION_STATE(7, *(unsigned int*) 0xfe79a0, 0x203, 0x5fa1b8);
+		if (*(int*) 0xfe7674 != *(int*) (opt8 + 4)) {
+			OPTION_STATE(8, *(int*) (opt8 + 4), 0x205, 0x5fa160);
+		}
+		if (*(int*) 0xfe7678 != *(int*) (opt8 + 8)) {
+			level = *(int*) 0xfe79b4;
+			if (*(int*) (opt8 + 8) < level) {
+				level = *(int*) (opt8 + 8);
+			}
+			OPTION_STAGE(0x12, level, 0x20c, 0x5fa108);
+		}
+		al = (unsigned char) ((*opt8 >> 3) & 1);
+		cl = (unsigned char) ((*(unsigned char*) 0xfe7670 >> 3) & 1);
+		if (cl != al) {
+			if ((*(unsigned char*) 0xfe798c & 4) && al) {
+				OPTION_STATE(4, 1, 0x212, 0x5fa0b0);
+			}
+			else {
+				OPTION_STATE(4, 0, 0x214, 0x5fa050);
+			}
+		}
+		al = (unsigned char) ((*opt8 >> 1) & 1);
+		cl = (unsigned char) ((*(unsigned char*) 0xfe7670 >> 1) & 1);
+		if (cl != al && (*(unsigned char*) 0xfe798c & 0x10)) {
+			if (al) {
+				OPTION_STAGE(0x10, 2, 0x21b, 0x5f9ff0);
+				OPTION_STAGE(0x11, 2, 0x21c, 0x5f9f90);
+			}
+			else {
+				OPTION_STAGE(0x10, 1, 0x220, 0x5f9f38);
+				OPTION_STAGE(0x11, 1, 0x221, 0x5f9ee0);
+			}
+		}
+		al = (unsigned char) (*opt8 & 1);
+		cl = (unsigned char) (*(unsigned char*) 0xfe7670 & 1);
+		if (cl != al && (*(unsigned char*) 0xfe798c & 0x40)) {
+			if (al) {
+				OPTION_STATE(2, 2, 0x228, 0x5f9e78);
+			}
+			else {
+				OPTION_STATE(2, 0, 0x22a, 0x5f9e18);
+			}
+		}
+		if (((*(unsigned char*) 0xfe7670 ^ *opt8) & 4) && (*(unsigned char*) 0xfe798c & 0x80)) {
+			OPTION_STATE(0x1a, ((unsigned int) *opt8 >> 2) & 1, 0x22e, 0x5f9dc0);
+		}
+		if (((*(unsigned char*) 0xfe7670 ^ *opt8) & 0x10) && (*(unsigned char*) 0xfe798d & 1)) {
+			OPTION_STATE(0x1f, ((unsigned int) *opt8 >> 4) & 1, 0x231, 0x5f9d68);
+		}
+		memcpy((void*) 0xfe7670, opt8, 12);
+		return;
+	}
+	OPTION_STATE(7, *(unsigned int*) 0xfe79a0, 0x238, 0x5fa1b8);
+	OPTION_STATE(0x17, 4, 0x239, 0x5f9d10);
+	OPTION_STATE(0x16, 1, 0x23a, 0x5f9cb8);
+	OPTION_STAGE(1, 4, 0x23b, 0x5f9c58);
+	OPTION_STATE(8, *(int*) (opt8 + 4), 0x23c, 0x5fa160);
+	OPTION_STAGE(1, 4, 0x23e, 0x5f9c58);
+	OPTION_STAGE(2, 2, 0x23f, 0x5f9bf8);
+	OPTION_STAGE(3, 0, 0x240, 0x5f9b98);
+	OPTION_STAGE(4, 4, 0x242, 0x5f9b38);
+	OPTION_STAGE(5, 2, 0x243, 0x5f9ad8);
+	OPTION_STAGE(6, 0, 0x244, 0x5f9a78);
+	if ((*(unsigned char*) 0xfe798c & 4) && (*opt8 & 8)) {
+		OPTION_STATE(4, 1, 0x249, 0x5fa0b0);
+	}
+	else {
+		OPTION_STATE(4, 0, 0x24b, 0x5fa050);
+	}
+	level = *(int*) 0xfe79b4;
+	if (*(int*) (opt8 + 8) < level) {
+		level = *(int*) (opt8 + 8);
+	}
+	OPTION_STAGE(0x12, level, 0x250, 0x5fa108);
+	if ((*(unsigned char*) 0xfe798c & 0x10) && (*opt8 & 2)) {
+		OPTION_STAGE(0x11, 2, 0x254, 0x5f9f90);
+		OPTION_STAGE(0x10, 2, 0x255, 0x5f9ff0);
+	}
+	else {
+		OPTION_STAGE(0x11, 1, 0x259, 0x5f9ee0);
+		OPTION_STAGE(0x10, 1, 0x25a, 0x5f9f38);
+	}
+	d3d_LastResult = ((D3D_OPTION_STATE) (*(void***) d3d_Device)[24])(d3d_Device, 4, 0);
+	if (d3d_LastResult != 0) {
+		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x25d, (char*) 0x5f9a20);
+	}
+	OPTION_STATE(0x23, 0, 0x25e, 0x5f99c0);
+	if ((*opt8 & 1) && (*(unsigned char*) 0xfe798c & 0x40)) {
+		OPTION_STATE(2, 2, 0x261, 0x5f9e78);
+	}
+	else {
+		OPTION_STATE(2, 0, 0x263, 0x5f9e18);
+	}
+	if ((*opt8 & 4) && (*(unsigned char*) 0xfe798c & 0x80)) {
+		OPTION_STATE(0x1a, 1, 0x266, 0x5f9968);
+	}
+	if ((*opt8 & 0x10) && (*(unsigned char*) 0xfe798d & 1)) {
+		OPTION_STATE(0x1f, ((*opt8 & 0x10) >> 4) & 1, 0x269, 0x5f9d68);
+	}
+	*flag8 = 1;
+	memcpy((void*) 0xfe7670, opt8, 12);
 }
 #undef OPTION_STATE
 #undef OPTION_STAGE

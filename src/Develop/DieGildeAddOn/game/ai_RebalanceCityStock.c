@@ -115,7 +115,10 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 	int want;
 	int idx;
 
-	if (*(float*) ADDR_100D0F4 <= 0.0f || *(int*) ADDR_100D10C == 0) {
+	if (*(float*) ADDR_100D0F4 <= 0.0f) {
+		return;
+	}
+	if (*(int*) ADDR_100D10C == 0) {
 		return;
 	}
 	n = 0;
@@ -139,7 +142,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 			m.ids[4] = 0;
 			m.ids[5] = 0;
 			m.f5c = 100 - (int) *(unsigned char*) (item + 0x12);
-			cm_SendCopyEntityData(&m);
+			cm_SendCopyEntityData((void*) &m);
 		}
 		else {
 			memset(&m, 0, sizeof(m));
@@ -211,7 +214,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 			}
 			amt = gm_GetStorageSlotCapacity((char*) q, *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00));
 			lim = *(int*) ADDR_100D10C;
-			if (amt < lim) {
+			if (lim > amt) {
 				lim = amt;
 			}
 			sprintf(
@@ -224,7 +227,9 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 				gm_ActiveTownIndex,
 				0
 			);
-			if (*(int*) ADDR_100D10C <= amt) {
+			if (amt < *(int*) ADDR_100D10C) {
+			}
+			else {
 				amt = *(int*) ADDR_100D10C;
 			}
 			cm_SendSellObjekt(
@@ -237,8 +242,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 			);
 			m.ids[n] = *(unsigned short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00);
 			m.slots[n] = *(int*) (*(int*) REBALANCE_ADDR(0x100d0d4, 0xf88a54, 0xfb4c14) + 1);
-			n++;
 			st.x48[0] = *(unsigned short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00);
+			n++;
 			j = 1;
 			if (n < 3) {
 				do {
@@ -284,8 +289,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 								);
 								m.ids[n] = *(unsigned short*) e;
 								m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);
-								n++;
 								st.x48[idx] = *(unsigned short*) e;
+								n++;
 							}
 						}
 					}
@@ -333,7 +338,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 					k
 				);
 				want = totals[k];
-				if (want > sum) {
+				if (sum < want) {
 					want = (want * 9) / 8;
 					cm_SendLogAction((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48, 0x628f00));
 					cm_RequestMoveCredits(
@@ -350,7 +355,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 					);
 					cm_SendTraceEnd((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48, 0x628f00));
 				}
-				else if (want * 2 < sum) {
+				else if (sum > want * 2) {
 					want = sum - (want * 9) / 8;
 					cm_SendLogAction((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48, 0x628f00));
 					cm_RequestMoveCredits(
@@ -384,7 +389,7 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 			m.f5c = lim;
 			m.f60 = o->entity_id.s32;
 			if (*(int*) REBALANCE_ADDR(0x100b0a4, 0xf86a24, 0xfb2be4) == 0) {
-				cm_SendCopyEntityData(&m);
+				cm_SendCopyEntityData((void*) &m);
 				*(int*) REBALANCE_ADDR(0x772620, 0x6f046c, 0x71b940) =
 					*(int*) REBALANCE_ADDR(0x772620, 0x6f046c, 0x71b940) + 1;
 			}

@@ -133,30 +133,29 @@ void he_RunRaubzug(char* actionRecord)
 		ENTITY_SLOT* e;
 
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		if (rec1 == 0) {
-			goto label_1bc;
+		if (rec1 != 0) {
+			row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec1->slot_index.u16]);
+			req[0] = (int) rec1;
+			req[1] = 0x451c4000;
+			req[2] = (int) actionRecord;
+			req[3] = 0;
+			if (he_DetectNearbyPatrolAction(req) != 0) {
+				h = req[3];
+				((HE_ACTION_RECORD*) actionRecord)->f_b4.s32 = gm_TryRecordCrime(
+					0x17,
+					1,
+					*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] +
+							 4),
+					*(int*) (row + 4),
+					rec1->entity_id.s32
+				);
+				((HE_ACTION_RECORD*) actionRecord)->f_b8 = *(int*) (h + 4);
+				((HE_ACTION_RECORD*) actionRecord)->f_bc = *(int*) (h + 0xb0);
+				((HE_ACTION_RECORD*) actionRecord)->f_70 = 3;
+				*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
+				return;
+			}
 		}
-		row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec1->slot_index.u16]);
-		req[0] = (int) rec1;
-		req[1] = 0x451c4000;
-		req[2] = (int) actionRecord;
-		req[3] = 0;
-		if (he_DetectNearbyPatrolAction(req) != 0) {
-			h = req[3];
-			((HE_ACTION_RECORD*) actionRecord)->f_b4.s32 = gm_TryRecordCrime(
-				0x17,
-				1,
-				*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] + 4),
-				*(int*) (row + 4),
-				rec1->entity_id.s32
-			);
-			((HE_ACTION_RECORD*) actionRecord)->f_b8 = *(int*) (h + 4);
-			((HE_ACTION_RECORD*) actionRecord)->f_bc = *(int*) (h + 0xb0);
-			((HE_ACTION_RECORD*) actionRecord)->f_70 = 3;
-			*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
-			return;
-		}
-	label_1bc:
 		for (cnt = 0; cnt < 8; cnt++) {
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
@@ -211,22 +210,22 @@ void he_RunRaubzug(char* actionRecord)
 		}
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
 		if (rec1 != 0) {
-			val = (int) gm_LookupEntityRecordById(
+			ent = (int) gm_LookupEntityRecordById(
 				*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] + 4)
 			);
 			row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (q + 8)]);
-			if (row != 0 && val != 0) {
-				ent = gm_ConvertUnitsToAmount(gm_RandomMod(200) + 0x226, gm_ActiveTownIndex);
-				io_FormatTextBuffer(buf, 0x19ea, rec1, ent, *(unsigned short*) row);
-				he_PostEntityMessage(*(int*) (val + 4), *(int*) (val + 4), buf, 1, 0x5f0, s_6a6a60);
-				io_FormatTextBuffer(buf, 0x19eb, rec1, ent);
+			if (row != 0 && ent != 0) {
+				val = gm_ConvertUnitsToAmount(gm_RandomMod(200) + 0x226, gm_ActiveTownIndex);
+				io_FormatTextBuffer(buf, 0x19ea, rec1, val, *(unsigned short*) row);
+				he_PostEntityMessage(*(int*) (ent + 4), *(int*) (ent + 4), buf, 1, 0x5f0, s_6a6a60);
+				io_FormatTextBuffer(buf, 0x19eb, rec1, val);
 				he_PostEntityMessage(*(int*) (row + 4), *(int*) (row + 4), buf, 1, 0x5f0, str_NACHRICHTEN_HS_77);
-				cm_RequestTransferCurrencyNoKill(*(int*) (row + 4), *(int*) (val + 4), gm_ActiveTownIndex, ent);
+				cm_RequestTransferCurrencyNoKill(*(int*) (row + 4), *(int*) (ent + 4), gm_ActiveTownIndex, val);
 			}
 			q = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_bc);
 			if (q != 0) {
 				cm_BeginPacketFieldDelta(q, *(int*) (q + 1));
-				cm_AppendPacketFieldValue(4, 1, 0x65, &ent);
+				cm_AppendPacketFieldValue(4, 1, 0x65, &val);
 				cm_RequestChangeAttribute();
 			}
 		}

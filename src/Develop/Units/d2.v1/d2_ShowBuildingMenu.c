@@ -179,12 +179,12 @@ void d2_ShowBuildingMenu(void)
 	unsigned char v;
 	unsigned int avail;
 
-	prevIdx = -1;
-	prev = -1;
-	mode = 0;
 	if (!d2_TutorialAllowsFlag(0x40)) {
 		return;
 	}
+	prevIdx = -1;
+	prev = -1;
+	mode = 0;
 	d2_DispatchTutorialInput(0xe, 0, 0, 0);
 	hwnd = d2_LoadForm(0, 0, (char*) ADDR_6AA298);
 	D2_CENTER_DLG(hwnd);
@@ -209,10 +209,13 @@ void d2_ShowBuildingMenu(void)
 			if (v != 0x0f && v != 0x0a) {
 				flag = 1;
 			}
-		} else {
+		}
+		else {
 			if (i == 7) {
 				v = *(gm_LocalPlayerSlot * 0x21c + g_entity_type_bytes);
-				if (v < 0x34 || v > 0x39) {
+				if (v >= 0x34 && v <= 0x39) {
+				}
+				else {
 					flag = 1;
 				}
 			}
@@ -225,7 +228,8 @@ void d2_ShowBuildingMenu(void)
 			D2_CTL_FLAGS1D0(id) = 3;
 			D2_CTL_V1CC(id) = 0x54;
 			D2_CTL_V1E0(id) = -1;
-		} else {
+		}
+		else {
 			D2_CTL_DISABLED(id) = 1;
 			D2_CTL_V060(id) = 1;
 		}
@@ -233,7 +237,7 @@ void d2_ShowBuildingMenu(void)
 		flag = 0;
 	}
 	D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = 1;
-	do {
+	while (1) {
 		if (d2_DialogButtonAction >= 0x6d4 && d2_DialogButtonAction < 0x6de) {
 			d2_BuildMenuSelectedCategory = d2_DialogButtonAction - 0x6d4;
 			D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = 1;
@@ -250,7 +254,8 @@ void d2_ShowBuildingMenu(void)
 			if (d2_BuildMenuSelectedCategory == 3) {
 				d2_HudTreasuryCitySlot = 1;
 				mode = gm_FindPublicTreasury(1);
-			} else {
+			}
+			else {
 				d2_HudTreasuryCitySlot = 0;
 			}
 			count = 0;
@@ -263,22 +268,45 @@ void d2_ShowBuildingMenu(void)
 					avail = GM_CAN_BUILD(idx, gm_LocalPlayerSlot);
 					if (avail == 1) {
 						if (p->category != 0x0f && p->category != 6) {
-							id = d2_AddElementToWindow((count % 3) * 0x46 + 0x30, (count / 3) * 0x5a + 0x0f, idx + 0x427, d2_CurrentWindowId);
+							id = d2_AddElementToWindow(
+								(count % 3) * 0x46 + 0x30,
+								(count / 3) * 0x5a + 0x0f,
+								idx + 0x427,
+								d2_CurrentWindowId
+							);
 							D2_CTL_V058(id) = 1;
 							strcpy(D2_CTL_NAME(id), *(char**) rec);
 							D2_CTL_FLAGS1D0(id) = 3;
 							D2_CTL_V1CC(id) = 0x54;
-							d2_FormatCurrencyString(gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), idx), gm_ActiveTownIndex, buf);
-							txt = d2_ShowTxt((count % 3) * 0x46 + 2, (count / 3) * 0x5a + 0x3f, str_empty, d2_CurrentWindowId);
+							d2_FormatCurrencyString(
+								gm_CalcBuildingCost(
+									(unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
+									idx
+								),
+								gm_ActiveTownIndex,
+								buf
+							);
+							txt = d2_ShowTxt(
+								(count % 3) * 0x46 + 2,
+								(count / 3) * 0x5a + 0x3f,
+								str_empty,
+								d2_CurrentWindowId
+							);
 							D2_SET_ELEM_FONT(txt, 0x54);
 							d2_SetLabelText(txt, buf);
 							D2_CTL_WIDTH(txt) = 0x8c;
 							D2_CTL_V06C(txt) = 1;
 							count++;
 						}
-					} else {
+					}
+					else {
 						if (avail == 2) {
-							id = d2_AddElementToWindow((count % 3) * 0x46 + 0x30, (count / 3) * 0x5a + 0x0f, 0x4fb, d2_CurrentWindowId);
+							id = d2_AddElementToWindow(
+								(count % 3) * 0x46 + 0x30,
+								(count / 3) * 0x5a + 0x0f,
+								0x4fb,
+								d2_CurrentWindowId
+							);
 							*(D2_CTL_NAME(id)) = str_empty[0];
 							D2_CTL_FLAGS1D0(id) = 3;
 							D2_CTL_V1CC(id) = 0x54;
@@ -304,7 +332,8 @@ void d2_ShowBuildingMenu(void)
 				if (!d2_CheckFundsAndNotify((int) mode, ((OBJECT_INSTANCE*) mode)->children, txt, gm_ActiveTownIndex)) {
 					goto skip_place;
 				}
-			} else {
+			}
+			else {
 				txt = gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), i);
 				if (!gm_CheckEntityStock(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, txt, gm_ActiveTownIndex)) {
 					goto skip_place;
@@ -324,7 +353,8 @@ void d2_ShowBuildingMenu(void)
 				msg.f0c = id;
 				if (d2_BuildMenuSelectedCategory == 3) {
 					msg.f58 = *(int*) (gm_CityEntity + 4);
-				} else {
+				}
+				else {
 					msg.f58 = id;
 				}
 				msg.f5c = i;
@@ -334,15 +364,19 @@ void d2_ShowBuildingMenu(void)
 				strncpy(msg.name, path, 0x3f);
 				cm_SendCopyEntityData((char*) &msg);
 				d2_DialogCloseRequested = 1;
-			} else {
+			}
+			else {
 				d2_SetFormVisibility(hwnd, 1);
 			}
 		}
-skip_place:
+	skip_place:
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(d2_ShowBuildingMenu, 0x657c7) != 0);
+		if (main_RunFrameLoop(d2_ShowBuildingMenu, 0x657c7) == 0) {
+			break;
+		}
+	}
 	if (hwnd != -1) {
 		D2_DESTROY_FORM(hwnd);
 	}

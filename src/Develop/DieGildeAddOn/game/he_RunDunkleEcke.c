@@ -93,17 +93,19 @@ void he_RunDunkleEcke(char* dlg)
 		tries = 0x100;
 		do {
 			hit = (BUILDING_RECORD*) (lpGebaeudeINST + scan * 0xa9);
-			kind = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[hit->type.u8].category;
+			kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[hit->type.u8].category;
 			mask = 0;
 			mask2 = 0;
 			if (kind > 0x1f) {
 				mask2 = 1u << ((kind - 0x20) & 0x1f);
-			} else {
+			}
+			else {
 				mask = 1u << kind;
 			}
-			if (((mask & 0xa7fcc3a6) || (mask2 & 1))
-			    && hit->entity_id.s32 != ((HE_ACTION_RECORD*) dlg)->f_b0) {
-				break;
+			if (mask2 & 1 || mask & 0xa7fcc3a6) {
+				if (hit->entity_id.s32 != ((HE_ACTION_RECORD*) dlg)->f_b0) {
+					break;
+				}
 			}
 			hit = 0;
 			tries--;
@@ -120,8 +122,7 @@ void he_RunDunkleEcke(char* dlg)
 		e = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) dlg)->f_ac.s32);
 		if (e != 0) {
 			cm_SendCancelCharacterActions(e->entity_id.s32);
-			ch_StartMovement(e->entity_id.s32, hit->entity_id.s32, -1, 0, 1,
-			    "Dunkle Ecke");
+			ch_StartMovement(e->entity_id.s32, hit->entity_id.s32, -1, 0, 1, "Dunkle Ecke");
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) dlg)->f_b8 = hit->entity_id.s32;
 			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(2, dlg);
@@ -154,13 +155,12 @@ void he_RunDunkleEcke(char* dlg)
 			return;
 		}
 		((HE_ACTION_RECORD*) dlg)->f_bc = ((HE_ACTION_RECORD*) dlg)->f_bc - 1;
-		f = gm_GetEntitySkill(gm_EntitySlotTable
-		    + hit->slot_index.u16 * 0x21c, 2);
+		f = gm_GetEntitySkill(gm_EntitySlotTable + hit->slot_index.u16 * 0x21c, 2);
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 < 1) {
 			((HE_ACTION_RECORD*) dlg)->f_c0 = ((HE_ACTION_RECORD*) dlg)->f_c0 + 1;
-		} else {
-			((HE_ACTION_RECORD*) dlg)->f_c0 +=
-			    (gm_RandomFloat01() * 0.5f < f);
+		}
+		else {
+			((HE_ACTION_RECORD*) dlg)->f_c0 += (gm_RandomFloat01() * 0.5f < f);
 		}
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 > 2) {
 			((HE_ACTION_RECORD*) dlg)->f_bc = 0;
@@ -172,14 +172,20 @@ void he_RunDunkleEcke(char* dlg)
 		if (hit->slot_index.s16 == -1) {
 			goto fail;
 		}
-		if (((HE_ACTION_RECORD*) dlg)->f_bc > 0) {
-			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(1, dlg);
+		if (((HE_ACTION_RECORD*) dlg)->f_bc <= 0) {
+			cm_SendCancelCharacterActions(((ENTITY_SLOT*) e)->entity_id.s32);
+			ch_StartMovement(
+				((ENTITY_SLOT*) e)->entity_id.s32,
+				hit->entity_id.s32,
+				((HE_ACTION_RECORD*) dlg)->f_b4.s32,
+				0,
+				0,
+				"Dunkle Ecke"
+			);
+			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(3, dlg);
 			return;
 		}
-		cm_SendCancelCharacterActions(((ENTITY_SLOT*) e)->entity_id.s32);
-		ch_StartMovement(((ENTITY_SLOT*) e)->entity_id.s32, hit->entity_id.s32,
-		    ((HE_ACTION_RECORD*) dlg)->f_b4.s32, 0, 0, "Dunkle Ecke");
-		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(3, dlg);
+		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(1, dlg);
 		return;
 	}
 	case 3: {
@@ -213,11 +219,11 @@ void he_RunDunkleEcke(char* dlg)
 
 			selectedCount = ((HE_ACTION_RECORD*) dlg)->f_c0;
 			if (selectedCount >= 3) {
-				selectedCount = 3;
-			} else if (selectedCount <= 0) {
-				selectedCount = 0;
+				((HE_ACTION_RECORD*) dlg)->f_c0 = 3;
 			}
-			((HE_ACTION_RECORD*) dlg)->f_c0 = selectedCount;
+			else if (selectedCount <= 0) {
+				((HE_ACTION_RECORD*) dlg)->f_c0 = 0;
+			}
 		}
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
 			found[0] = -1;
@@ -232,10 +238,9 @@ void he_RunDunkleEcke(char* dlg)
 					break;
 				}
 				rec = (char*) &cm_CrimeRecords[idx];
-				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1
-				    && *(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable
-				    + hit->slot_index.u16 * 0x21c + 4)
-				    && gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
+				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1 &&
+					*(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4) &&
+					gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
 					found[i] = *(int*) rec;
 					i++;
 				}
@@ -245,8 +250,7 @@ void he_RunDunkleEcke(char* dlg)
 			((HE_ACTION_RECORD*) dlg)->f_c0 = i;
 			j = 0;
 			while (j < i) {
-				cm_RequestLinkEvidence(found[j], *(int*) (gm_EntitySlotTable
-				    + hit->slot_index.u16 * 0x21c + 4));
+				cm_RequestLinkEvidence(found[j], *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4));
 				j++;
 			}
 			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
@@ -261,14 +265,24 @@ void he_RunDunkleEcke(char* dlg)
 				cm_RequestChangeAttribute();
 			}
 		}
-		io_FormatTextBuffer(text,
-		    ((HE_ACTION_RECORD*) dlg)->f_c0 != 0 ? 0x18a9 : 0x18aa);
-		((void (*) (int, int, char*, int, int, int, int, int, char*))
-		    he_MessageBoxQuickjump)(*(int*) (gm_EntitySlotTable
-		    + hit->slot_index.u16 * 0x21c + 4), -1, text, 0,
-		    0x5ec, hit->entity_id.s32, ((HE_ACTION_RECORD*) dlg)->f_b4.s32, 0,
-		    str_empty);
-fail:
+		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
+			io_FormatTextBuffer(text, 0x18a9);
+		}
+		else {
+			io_FormatTextBuffer(text, 0x18aa);
+		}
+		((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+			*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
+			-1,
+			text,
+			0,
+			0x5ec,
+			hit->entity_id.s32,
+			((HE_ACTION_RECORD*) dlg)->f_b4.s32,
+			0,
+			str_empty
+		);
+	fail:
 		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
 		return;
 	}
@@ -293,10 +307,8 @@ fail:
 		((HE_ACTION_RECORD*) dlg)->f_c0 = 0;
 		k = 3;
 		do {
-			f = gm_GetEntitySkill(gm_EntitySlotTable
-			    + hit->slot_index.u16 * 0x21c, 2);
-			((HE_ACTION_RECORD*) dlg)->f_c0 = ((HE_ACTION_RECORD*) dlg)->f_c0
-			    + (gm_RandomFloat01() * 0.66f < f);
+			f = gm_GetEntitySkill(gm_EntitySlotTable + hit->slot_index.u16 * 0x21c, 2);
+			((HE_ACTION_RECORD*) dlg)->f_c0 = ((HE_ACTION_RECORD*) dlg)->f_c0 + (gm_RandomFloat01() * 0.66f < f);
 			k--;
 		} while (k != 0);
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
@@ -312,10 +324,9 @@ fail:
 					break;
 				}
 				rec = (char*) &cm_CrimeRecords[idx];
-				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1
-				    && *(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable
-				    + hit->slot_index.u16 * 0x21c + 4)
-				    && gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
+				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1 &&
+					*(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4) &&
+					gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
 					found[i] = *(int*) rec;
 					i++;
 				}
@@ -325,8 +336,7 @@ fail:
 			((HE_ACTION_RECORD*) dlg)->f_c0 = i;
 			j = 0;
 			while (j < i) {
-				cm_RequestLinkEvidence(found[j], *(int*) (gm_EntitySlotTable
-				    + hit->slot_index.u16 * 0x21c + 4));
+				cm_RequestLinkEvidence(found[j], *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4));
 				j++;
 			}
 			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
@@ -334,20 +344,29 @@ fail:
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
 				j = 0;
 				while (j < 3) {
-					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase),
-					    &found[j]);
+					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase), &found[j]);
 					j++;
 				}
 				cm_RequestChangeAttribute();
 			}
 		}
-		io_FormatTextBuffer(text,
-		    ((HE_ACTION_RECORD*) dlg)->f_c0 != 0 ? 0x18a9 : 0x18aa);
-		((void (*) (int, int, char*, int, int, int, int, int, char*))
-		    he_MessageBoxQuickjump)(*(int*) (gm_EntitySlotTable
-		    + hit->slot_index.u16 * 0x21c + 4), -1, text, 0,
-		    0x5ec, hit->entity_id.s32, ((HE_ACTION_RECORD*) dlg)->f_b4.s32, 0,
-		    str_empty);
+		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
+			io_FormatTextBuffer(text, 0x18a9);
+		}
+		else {
+			io_FormatTextBuffer(text, 0x18aa);
+		}
+		((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+			*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
+			-1,
+			text,
+			0,
+			0x5ec,
+			hit->entity_id.s32,
+			((HE_ACTION_RECORD*) dlg)->f_b4.s32,
+			0,
+			str_empty
+		);
 		*(pos14_7f4c00*) (dlg + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		goto fail;
 	}

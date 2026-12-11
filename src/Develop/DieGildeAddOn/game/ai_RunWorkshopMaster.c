@@ -248,9 +248,9 @@ next_phase:
 				if ((scan->flags & 0x400) == 0) {
 					t2 = type_entry(scan->goods_id);
 					if (!((*t2 == 0x17 || *t2 == 0x25) && scan->stock >= 5) &&
-						!((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < scan->min_1 &&
-						!((OBJECT_INSTANCE*) stk)->f_1c.u8[1] < scan->min_2 &&
-						!((OBJECT_PROTOTYPE*) t2)->value_036 > scan->capacity) {
+						((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= scan->min_1 &&
+						((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= scan->min_2 &&
+						((OBJECT_PROTOTYPE*) t2)->value_036 <= scan->capacity) {
 						obj = gm_FindCityItemHolder(scan->goods_id);
 						if (obj != 0) {
 							amt = gm_eval_SlotVoll(obj, scan->goods_id, 1000000);
@@ -297,9 +297,9 @@ next_phase:
 
 			t2 = type_entry(prod->goods_id);
 			if (!((*t2 == 0x17 || *t2 == 0x25) && prod->stock >= 5) &&
-				!((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < prod->min_1 &&
-				!((OBJECT_INSTANCE*) stk)->f_1c.u8[1] < prod->min_2 &&
-				!((OBJECT_PROTOTYPE*) t2)->value_036 > prod->capacity) {
+				((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= prod->min_1 &&
+				((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= prod->min_2 &&
+				((OBJECT_PROTOTYPE*) t2)->value_036 <= prod->capacity) {
 				obj = gm_FindCityItemHolder(prod->goods_id);
 				if (obj != 0) {
 					amt = gm_eval_SlotVoll(obj, prod->goods_id, 1000000);
@@ -325,9 +325,9 @@ next_phase:
 
 			t2 = type_entry(prod->goods_id);
 			if (!((*t2 == 0x17 || *t2 == 0x25) && prod->stock >= 5) &&
-				!((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < prod->min_1 &&
-				!((OBJECT_INSTANCE*) stk)->f_1c.u8[1] < prod->min_2 &&
-				!((OBJECT_PROTOTYPE*) t2)->value_036 > prod->capacity) {
+				((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= prod->min_1 &&
+				((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= prod->min_2 &&
+				((OBJECT_PROTOTYPE*) t2)->value_036 <= prod->capacity) {
 				obj = gm_FindCityItemHolder(prod->goods_id);
 				if (obj != 0) {
 					amt = gm_eval_SlotVoll(obj, prod->goods_id, 1000000);
