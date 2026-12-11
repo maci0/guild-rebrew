@@ -1,4 +1,3 @@
-extern int sb_WaveDriver;
 extern volatile int gm_GameTicks;
 
 #include "Develop/Units/Msx/msx.h"

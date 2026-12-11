@@ -1,14 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
 extern int sb_Voices;
-extern int sb_VoicesFadingOut;
-extern int sb_SampleFadeDuration;
-extern int sb_StopAllFadeDuration;
 extern volatile int gm_GameTicks;
 
-extern int msx_GetSampleStatus(int a0);
 extern void msx_SetSampleVolume(int a0, int a1);
-extern void msx_EndSample(int a0);
 extern void sb_StopVoice(void *a0, int a1);
 extern void sb_StartVoice(void *a0, int a1, int a2);
 

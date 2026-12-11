@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int sb_WaveDriver;
 
 #include "Develop/Units/Msx/msx.h"
 int sb_LoadEntry(int a0, int* a1);
