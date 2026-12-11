@@ -9,6 +9,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
+/* ADDRESS: GOLD 0x004b78c0 */
 /* ADDRESS: GOLDTL 0x004b7c70 */
 /* ADDRESS: GOLDDE 0x004a5d20 */
 int gm_HandleMsg15BoostFavor(int* request)

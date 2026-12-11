@@ -4,6 +4,7 @@
 void io_FormatTextBuffer(char* out, int a, int b);
 void d2_ShowPrivilegMessage(void* buf, int a, int b);
 
+/* ADDRESS: GOLD 0x004f6a70 */
 /* ADDRESS: GOLDTL 0x004f8e60 */
 /* ADDRESS: GOLDDE 0x004e4c40 */
 int gm_HandlePrivilegeSlot32(char* a1, int* a2)

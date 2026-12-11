@@ -8,6 +8,7 @@ void he_FreeAction(char*);
 void he_RegisterApEvent(int, char*, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
+/* ADDRESS: GOLD 0x005492d0 */
 /* ADDRESS: GOLDTL 0x00551330 */
 /* ADDRESS: GOLDDE 0x005376e0 */
 void he_RunPeriodicApDrain(char* e)

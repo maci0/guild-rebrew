@@ -11,6 +11,7 @@ void cm_SendTraceEnd(char* s);
 void cm_RequestMoveCredits(int a, int b, char c, int n);
 void cm_SendCopyEntityData(char* msg);
 
+/* ADDRESS: GOLD 0x00497ed0 */
 /* ADDRESS: GOLDTL 0x004978d0 */
 /* ADDRESS: GOLDDE 0x00486350 */
 int ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryReq)

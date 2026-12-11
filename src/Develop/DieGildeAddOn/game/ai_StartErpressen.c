@@ -14,7 +14,6 @@ typedef struct Msg {
 
 int ai_SelectPrivTarget(int a1, int a2, int a3, Msg* a, Msg* b);
 
-/* ADDRESS: GOLD 0x0049d690 */
 /* ADDRESS: GOLDTL 0x0049d0d0 */
 /* ADDRESS: GOLDDE 0x0048bb10 */
 int ai_StartErpressen(int a1, int a2, int k, Msg* out1, Msg* out2)

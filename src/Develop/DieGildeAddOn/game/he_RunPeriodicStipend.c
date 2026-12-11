@@ -9,6 +9,7 @@ void cm_RequestMoveCredits(int, int, unsigned char, int);
 void gm_AddTime(void*, int, int, int);
 void he_FreeAction(void*);
 
+/* ADDRESS: GOLD 0x00549230 */
 /* ADDRESS: GOLDTL 0x00551250 */
 /* ADDRESS: GOLDDE 0x00537640 */
 void he_RunPeriodicStipend(char* u)

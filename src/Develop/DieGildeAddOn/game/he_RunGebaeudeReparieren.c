@@ -16,6 +16,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, void*);
 void cm_RequestChangeBits(int, int, int, int, int);
 void he_FreeAction(void*);
 
+/* ADDRESS: GOLD 0x0055b780 */
 /* ADDRESS: GOLDTL 0x005639a0 */
 /* ADDRESS: GOLDDE 0x00549b70 */
 void he_RunGebaeudeReparieren(int a)

@@ -4,6 +4,7 @@ int gm_GetCitySkillAverage(int a);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
+/* ADDRESS: GOLD 0x00491420 */
 /* ADDRESS: GOLDTL 0x004909f0 */
 /* ADDRESS: GOLDDE 0x0047f8a0 */
 int ai_EvaluateLaw0x04(char* entity, int unused, int* out)

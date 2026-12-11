@@ -14,6 +14,7 @@ typedef struct B18_499cc0 {
 
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
+/* ADDRESS: GOLD 0x0049a280 */
 /* ADDRESS: GOLDTL 0x00499cc0 */
 /* ADDRESS: GOLDDE 0x00488700 */
 int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_499cc0* out2)
