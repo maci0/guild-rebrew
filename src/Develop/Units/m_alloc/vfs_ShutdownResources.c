@@ -33,7 +33,7 @@ extern int d2_DirtyRectBuffers;
 extern int d2_RedrawInfo1;
 extern int d2_RedrawInfo2;
 extern void* d2_DirtyRects;
-extern int d2_ExcludedShapeNames;
+extern char* d2_ExcludedShapeNames;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
