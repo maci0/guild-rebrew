@@ -1,5 +1,3 @@
-
-
 int cut_FindCutsceneById(int);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 

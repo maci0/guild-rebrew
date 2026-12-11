@@ -1,4 +1,3 @@
-
 /* Historical data-gap blob, excluded from the current server build.
  * Retains reference .data bytes from the former raw-size experiment.
  * The retired postlink procedure copied reference data and rewrote operands.

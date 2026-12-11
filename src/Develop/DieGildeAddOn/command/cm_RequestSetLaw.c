@@ -1,6 +1,3 @@
-
-
-
 void cm_EnqueueClientPacket(void*);
 
 #pragma pack(push, 1)

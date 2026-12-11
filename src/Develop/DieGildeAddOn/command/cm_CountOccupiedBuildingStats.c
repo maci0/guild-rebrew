@@ -1,6 +1,3 @@
-
-
-
 int cm_GetBuildingStatCount(char*);
 
 /* ADDRESS: GOLDDE 0x004dd610 */

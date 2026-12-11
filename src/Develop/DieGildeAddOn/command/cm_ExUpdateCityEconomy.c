@@ -1,5 +1,3 @@
-
-
 void gm_UpdateCityEconomyStats(void*);
 
 /* ADDRESS: GOLDDE 0x004b9b20 */

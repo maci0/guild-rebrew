@@ -1,4 +1,3 @@
-
 /* cm_ChkOfficeCandidateGold -- amt_ValidateOfficeCandidate(arg+0x10) == 0. */
 
 int amt_ValidateOfficeCandidate(void*);
