@@ -29,13 +29,19 @@ import link_worktree_original as link_mod  # noqa: E402 - needs the sys.path ins
 def _fake_git(monkeypatch: MonkeyPatch, *, top: Path, porcelain: bytes) -> list[list[str]]:
     calls: list[list[str]] = []
 
-    def fake(argv: list[str], **_kwargs: object) -> bytes | str:
+    def fake(argv: list[str], **kwargs: object) -> bytes | str:
         calls.append(list(argv))
+        # Exact kwargs, not **_kwargs silence: the two real calls differ
+        # (rev-parse sends text=True so .rstrip("\n") works on str;
+        # worktree list sends none and splits bytes on b"\0"). A fake
+        # returning str for the bytes call (or accepting text=True
+        # there) passed unseen, and dropping text=True here fed bytes
+        # into .rstrip("\n") at runtime with every test green.
         if argv == ["git", "rev-parse", "--show-toplevel"]:
+            assert kwargs == {"text": True}, kwargs
             return str(top)
-        # Exact argv, not [1:3]: dropping `--porcelain -z` (real git then
-        # emits newline records, corrupting the NUL split) passed unseen.
         assert argv == ["git", "worktree", "list", "--porcelain", "-z"], argv
+        assert kwargs == {}, kwargs
         return porcelain
 
     monkeypatch.setattr("subprocess.check_output", fake)

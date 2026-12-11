@@ -10,7 +10,6 @@ stay covered by the pre-push gate run, not unit-tested here.
 
 from __future__ import annotations
 
-import os
 import re
 import sys
 from pathlib import Path
@@ -25,7 +24,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import refresh_readme_status as readme  # noqa: E402 - needs the sys.path insert above
 
 
-def test_capture_pins_rebrew_to_checkout_venv(tmp_path: Path) -> None:
+def test_capture_pins_rebrew_to_checkout_venv(
+    tmp_path: Path, monkeypatch: MonkeyPatch
+) -> None:
     # Bare `rebrew` on PATH floats: absent on a clean PATH, foreign version
     # elsewhere. capture() must rewrite rebrew to the checkout's
     # .venv/bin/rebrew (absolute, anchored to the script -- not cwd:
@@ -38,6 +39,10 @@ def test_capture_pins_rebrew_to_checkout_venv(tmp_path: Path) -> None:
         args, kwargs = mocked.call_args
         assert args[0][0] == expected
         assert args[0][1:] == ("status", "--json")
+        # Pin text/env exactly: a MagicMock returning "ok" for any kwargs
+        # passed with text dropped (bytes stdout then breaks .split("\0")
+        # callers) and with the hermetic env unpinned.
+        assert kwargs["text"] is True
         env = kwargs["env"]
         assert env["LC_ALL"] == "C"
         assert env["TZ"] == "UTC"
@@ -48,16 +53,16 @@ def test_capture_pins_rebrew_to_checkout_venv(tmp_path: Path) -> None:
     stray.mkdir(parents=True)
     (stray / "rebrew").write_text("#!/bin/sh\necho stray\n", encoding="utf-8")
     with patch.object(readme.subprocess, "check_output", return_value="ok") as mocked:
-        orig = Path.cwd()
-        try:
-            os.chdir(tmp_path)
-            assert readme.capture("rebrew", "--version") == "ok"
-        finally:
-            os.chdir(orig)
+        # monkeypatch.chdir restores cwd at teardown; manual os.chdir
+        # leaked the tmp cwd to sibling tests on any in-block failure.
+        monkeypatch.chdir(tmp_path)
+        assert readme.capture("rebrew", "--version") == "ok"
         assert mocked.call_args[0][0][0] == expected
     with patch.object(readme.subprocess, "check_output", return_value="ok") as mocked:
         assert readme.capture("git", "--version") == "ok"
         assert mocked.call_args[0][0][0] == "git"
+        assert mocked.call_args[1]["text"] is True
+        assert mocked.call_args[1]["env"]["LC_ALL"] == "C"
 
 
 def test_capture_fails_closed_without_pinned_rebrew(

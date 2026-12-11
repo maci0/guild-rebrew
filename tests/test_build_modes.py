@@ -1024,10 +1024,10 @@ def test_fmt_c_check_tolerates_spaces_renames_and_deletions(tmp_path: Path) -> N
     # recipe alone.
     import shutil as _shutil
 
-    if _shutil.which("clang-format") is None:
-        import pytest
-
-        pytest.skip("clang-format not available; fmt-c-check unavailable")
+    # Text pins first: they need no clang-format and must run on every
+    # host. Skipping above them made a clang-format-less CI leg report
+    # this test skipped while the recipe shape went completely
+    # unproven -- dropping --diff-filter=d or re-adding cut -c4- passed.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "--diff-filter=d" in makefile
     # --no-renames: rename detection collapses a rename to the new path
@@ -1037,6 +1037,10 @@ def test_fmt_c_check_tolerates_spaces_renames_and_deletions(tmp_path: Path) -> N
     assert "git ls-files --others --exclude-standard -z" in makefile
     assert "xargs -0 -r clang-format" in makefile
     assert "cut -c4-" not in makefile
+    if _shutil.which("clang-format") is None:
+        import pytest
+
+        pytest.skip("clang-format not available; fmt-c-check unavailable")
     _shutil.copy2(ROOT / "Makefile", tmp_path / "Makefile")
     _shutil.copy2(ROOT / ".clang-format", tmp_path / ".clang-format")
     (tmp_path / "src").mkdir()

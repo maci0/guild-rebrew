@@ -100,6 +100,50 @@ def test_port_edits_refuses_definition_changed_upstream(tmp_path: Path) -> None:
     assert src.read_text(encoding="utf-8") == upstream
 
 
+def test_port_edits_names_rename_ports_onto_renamed_definition(tmp_path: Path) -> None:
+    # --names maps the old definition name to its current name: the port
+    # must find the renamed definition, keep its new name, and take the
+    # edited body. Without the rename lookup the definition is reported
+    # not found and the edit is silently lost. Bug let through: dropping
+    # RENAMED.get(name, name) in the port loop left every renamed
+    # definition unported with rc 0.
+    import json as _json
+
+    repo, src = _repo(tmp_path)
+    src.write_text(
+        src.read_text(encoding="utf-8").replace("worker_fn", "renamed_fn"), encoding="utf-8"
+    )
+    (repo / "names.json").write_text(_json.dumps({"worker_fn": "renamed_fn"}), encoding="utf-8")
+    result = _run(repo, "--names", str(repo / "names.json"), "--apply")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "ported: 1" in result.stdout, result.stdout
+    rewritten = src.read_text(encoding="utf-8")
+    assert "int __cdecl renamed_fn(int x)" in rewritten
+    assert "return x + EDITED_OFFSET;" in rewritten
+    assert "worker_fn" not in rewritten
+
+
+def test_port_edits_missing_args_exits_with_usage() -> None:
+    # The len(sys.argv) < 4 guard: no args at all must exit 2 naming the
+    # usage line, not IndexError on sys.argv[1]. The dangling---names
+    # test below passes 5 argv elements, so deleting this guard left
+    # that test green while a bare invocation crashed with a traceback.
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert "Traceback" not in result.stdout + result.stderr
+    assert (
+        "usage: uv run --frozen python scripts/de_port_edits.py "
+        "<base-ref> <edited-ref> <files.txt> [--names names.json] [--apply]"
+    ) in result.stderr, result.stderr
+
+
 def test_port_edits_dangling_names_exits_cleanly() -> None:
     result = subprocess.run(
         [sys.executable, str(SCRIPT), "a", "b", "c", "--names"],
