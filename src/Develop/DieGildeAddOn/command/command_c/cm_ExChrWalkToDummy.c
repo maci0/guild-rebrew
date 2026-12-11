@@ -18,10 +18,8 @@ char* ch_CreateAction(char*, int, int);
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 #define sprintf sprintf
-#define CHR_DUMMY_SCENE_BUSY ((char*)0x00fd7f75)
 #define CHR_DUMMY_SCENE_STRIDE 992
 #else
-#define CHR_DUMMY_SCENE_BUSY ch_SceneBusyTable
 #define CHR_DUMMY_SCENE_STRIDE 988
 #endif
 
@@ -58,7 +56,7 @@ int cm_ExChrWalkToDummy(char* a1, char* a2)
 		k = 0;
 	if (k == -1)
 		return 2;
-	if (CHR_DUMMY_SCENE_BUSY[k * CHR_DUMMY_SCENE_STRIDE] != 0)
+	if (ch_SceneBusyTable[k * CHR_DUMMY_SCENE_STRIDE] != 0)
 		return 3;
 	if (a1[0x1c] != 0) {
 		d3_SelectSceneContext(k, 1);

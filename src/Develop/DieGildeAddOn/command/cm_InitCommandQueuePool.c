@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 /* ADDRESS: GOLDTL 0x004c3ed0 */
 void cm_InitCommandQueuePool(void)
 {
@@ -11,10 +12,10 @@ void cm_InitCommandQueuePool(void)
 
 	z = 0;
 	for (i = 0; i < 0x2000; i++) {
-		rec = (char*) 0x9bade0 + i * 0x99;
+		rec = (char*) cm_CommandQueuePool + i * 0x99;
 		rec[0] = z;
 		if (i == 0) {
-			*(int*) 0x9bae71 = z;
+			*(int*) ((char*) cm_CommandQueuePool + 0x91) = z;
 			*(int*) (rec + 0x95) = (int) (rec + 0x99);
 		} else {
 			*(int*) (rec + 0x91) = (int) (rec - 0x99);
@@ -25,11 +26,11 @@ void cm_InitCommandQueuePool(void)
 			}
 		}
 	}
-	*(int*) 0xaed200 = 0x9bade0;
+	*(int*) &cm_CommandQueueFreeHead = (int) cm_CommandQueuePool;
 	*(int*) &cm_CommandQueueHead = z;
-	*(char*) 0x1005780 = z;
-	*(int*) 0x1005768 = z;
-	*(int*) 0x1005760 = z;
+	cm_RecvCommandSlot.type = z;
+	cm_CommandTick = z;
+	*(int*) &cm_CommandQueueCount = z;
 	one = -1;
 	for (e = (char*) cm_CommandStatusQueue; (int) e < ((int) cm_CommandStatusQueue + 0x50000); e += 0xa) {
 		*(int*) (e + 2) = one;
