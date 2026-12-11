@@ -6,6 +6,7 @@ extern char str_sfx[5];
 void* sb_PrepareVoice(int, char*);
 int d3snd_AttachSoundSource(void*, void*, int, float);
 int d3snd_PlaySource(int, int, int, int);
+/* ADDRESS: GOLD 0x005126d0 */
 /* ADDRESS: GOLDTL 0x00515e10 */
 /* ADDRESS: GOLDDE 0x00500880 */
 void d3snd_PlayNamedSceneSound(char* p)

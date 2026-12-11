@@ -1,7 +1,43 @@
 #include <math.h>
 
 
+#if defined(REBREW_GOLD)
+/* Gold emitter layout: count at 0xd0, sub-object at 0xd4, count byte at
+   sub+0x70 (TL/GOLDDE: 0xd8, 0xdc, sub+0x5c). */
+typedef struct D3_PARTICLE_EMITTER {
+	float f_0;
+	float f_4;
+	float f_8;
+	float f_c;
+	float f_10;
+	float f_14;
+	float f_18;
+	float f_1c;
+	union {
+		int s32;
+		unsigned int u32;
+	} f_20;
+	union {
+		int s32;
+		unsigned int u32;
+	} f_24;
+	char* f_28;
+	char pad_2c[0x84];
+	unsigned char pad_b0[0x20];
+	int f_d8;
+	unsigned char* f_dc;
+	char pad_d8[0xc];
+	union {
+		float f32;
+		int s32;
+	} f_e4;
+} D3_PARTICLE_EMITTER;
+#define ROCK_SUB_COUNT(e) ((e)[0x70])
+#else
 #include "Develop/Units/d3/d3_particle_emitter.h"
+#define ROCK_SUB_COUNT(e) ((e)[0x5c])
+#endif
+/* ADDRESS: GOLD 0x00416550 */
 /* ADDRESS: GOLDTL 0x00418210 */
 /* ADDRESS: GOLDDE 0x00416010 */
 int d3_UpdateRockDebrisParticles(char* obj, int now)
@@ -28,8 +64,8 @@ int d3_UpdateRockDebrisParticles(char* obj, int now)
 		color = ((D3_PARTICLE_EMITTER*) obj)->f_24.s32;
 		e = ((D3_PARTICLE_EMITTER*) obj)->f_dc;
 		mask = ((unsigned char*) &color)[3];
-		if (e != 0 && e[0x5c] > 0) {
-			n = e[0x5c];
+		if (e != 0 && ROCK_SUB_COUNT(e) > 0) {
+			n = ROCK_SUB_COUNT(e);
 		}
 		p = ((D3_PARTICLE_EMITTER*) obj)->f_28;
 		for (i = 0; i < ((D3_PARTICLE_EMITTER*) obj)->f_d8; i++, p += 0x54) {
