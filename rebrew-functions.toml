@@ -223913,26 +223913,26 @@ name = "plt_UpdatePlantStages"
 similarity = 100.0
 
 ["GOLDTL.0x004bceb0".verification]
-source_hash = "d7d256eead63f169238d5831103e7fee4844681cc5b9da7a7f7a04aff63c3a63"
+source_hash = "ed4798ff079beab9842968e27dc551973cc21a0d578d236bdc789569dc37f78b"
 reference_hash = "b74e882042e61d2ab1e71432cdcfd3e138f936975fe94ca432f0681317856d55"
 reference_size = "104"
 headers_hash = "8714e69a6b7556d68400b57379c596be4f33ff046c538269ee461ea0ab74f35e"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "cf99b9b7a1ddd70448fcb41fd70c4949de915e9636ee933ec37daa4cde1bb5c8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bceb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "3efbfa235107f3eff20acb9c2529cef4c721999c7af30df527e39cca98a26b01"
+input_hash = "82918feeca22f8a8bb5f978eff61fd6cd14002c01de7c0505faedc108ad3bae8"
 aligned_pairs = 40
 target_instructions = 40
 candidate_instructions = 40
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:17+00:00"
+writer = "test"
+measured_at = "2026-12-11T12:44:49+00:00"
 
 ["GOLDTL.0x004bd150"]
 size = 69
@@ -738084,25 +738084,36 @@ measured_at = "2026-10-21T14:37:10+00:00"
 ["GOLD.0x00475840".binding_history.replacement]
 ["GOLD.0x00435950"]
 size = 159
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:39+00:00"
+updated_by = "test"
+updated_at = "2026-12-11T12:36:31+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
+name = "d3_SetAnimFrame"
+symbol = "_d3_SetAnimFrame"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00435950".verification]
-source_hash = "f471ac8f2b28cb89a3578bb64860f2b7ba9e807cf1a0ab03e55178ecbc986b01"
+source_hash = "410dc272117f64b97d53fc6668d9e1104cbdea35eae9d9eb2d04498f14360350"
 reference_hash = "a0488477092e15d64ee2b9f0622b8e0f26ebf7865b2d805f78bff171d317f36c"
 reference_size = "159"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+headers_hash = "8816c4ae89754a78a3a946cbd07d508600efc9c9c023aeb712fb6443c87ba5dc"
+compiler_hash = "06228cac91e13e5d4016c530330779a821cfc39d2abd22586e9cf290b247b8d0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x435950"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "5521ca985b27a104b3c67772c2fed7ea8bda31c6829fbbb66dbb38519d426cef"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:35:52+00:00"
+defines = "REBREW_GOLD"
+input_hash = "d4238188612b7bcb430d67381edabef3ff6bb6b930c446629fcb8b79b846b4e7"
+aligned_pairs = 54
+target_instructions = 54
+candidate_instructions = 54
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-11T12:36:31+00:00"
 
 [["GOLD.0x00435950".binding_history]]
 action = "retire"
@@ -738137,6 +738148,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x00435950".binding_history.replacement]
+
+[["GOLD.0x00435950".binding_history]]
+action = "rebind"
+reason = "retired GOLD row; GOLD native head 0x435950 byte-identical prologue to live GOLDTL 0x436a00 (mov edx,[esp+8]; push esi; test edx,edx; push edi) on same definition"
+changed_at = "2026-12-11T12:34:40.899487+00:00"
+counterpart_va = 0
+
+["GOLD.0x00435950".binding_history.previous]
+size = 159
+
+["GOLD.0x00435950".binding_history.previous.verification]
+source_hash = "f471ac8f2b28cb89a3578bb64860f2b7ba9e807cf1a0ab03e55178ecbc986b01"
+reference_hash = "a0488477092e15d64ee2b9f0622b8e0f26ebf7865b2d805f78bff171d317f36c"
+reference_size = "159"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x435950"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "5521ca985b27a104b3c67772c2fed7ea8bda31c6829fbbb66dbb38519d426cef"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x00435950".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_anim_frames.c"
+name = "d3_SetAnimFrame"
+symbol = "_d3_SetAnimFrame"
+kind = "FUNCTION"
 ["GOLD.0x00406bc0"]
 size = 159
 updated_by = "rehome"
@@ -894565,8 +894608,12 @@ symbol = "_dd_UnlockDrawingBuffer"
 kind = "FUNCTION"
 ["GOLD.0x0044f760"]
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:40+00:00"
+updated_at = "2026-12-11T12:26:55+00:00"
 size = 57
+file = "src/Develop/Units/d3/d3_SkipBinObjectInt.c"
+name = "d3_SkipBinObjectInt"
+symbol = "_d3_SkipBinObjectInt"
+kind = "FUNCTION"
 
 [["GOLD.0x0044f760".status_history]]
 old_status = "MISSING_SIZE"
@@ -894624,6 +894671,38 @@ writer = "test"
 measured_at = "2026-10-23T09:58:13+00:00"
 
 ["GOLD.0x0044f760".binding_history.replacement]
+
+[["GOLD.0x0044f760".binding_history]]
+action = "rebind"
+reason = "retired GOLD row; native GOLD head at 0x44f760 lea/jmp 0x4011d0 matches shared body tail-call shape; GOLDTL/GOLDDE anchors live on same definition"
+changed_at = "2026-12-11T12:26:55.541912+00:00"
+counterpart_va = 0
+
+["GOLD.0x0044f760".binding_history.previous]
+size = 57
+
+["GOLD.0x0044f760".binding_history.previous.verification]
+source_hash = "8d711d39f699751fc5cf4ba50d1a331101a3f76532e5baa77b4cd11359a8cc16"
+reference_hash = "235974559f2a7b97e87ab2f658e1a165c3e9475fd1f69854ddc59006d16cf771"
+reference_size = "57"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x44f760"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "c3fd17663db533e8462c5ac1170a934f82563df612f846ed4a0e3d528cf01677"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T09:58:13+00:00"
+
+["GOLD.0x0044f760".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_SkipBinObjectInt.c"
+name = "d3_SkipBinObjectInt"
+symbol = "_d3_SkipBinObjectInt"
+kind = "FUNCTION"
 ["GOLD.0x004cd5e0"]
 updated_by = "rehome"
 updated_at = "2026-12-07T09:15:26+00:00"
