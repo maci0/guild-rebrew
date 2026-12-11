@@ -8,7 +8,7 @@ struct DD_LINE_VB {
 
 extern int dd_LineVertexCount;
 extern void* d3_LineVertexBuffer;
-extern char dd_LineVertexData[];
+extern void* dd_LineVertexData;
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x00419250 */
@@ -18,5 +18,5 @@ void dd_BeginLines(void)
 		ReportClientMessage("Missing dd_EndLines!");
 	}
 	dd_LineVertexCount = 0;
-	((DD_LINE_VB*)d3_LineVertexBuffer)->vt[0x2c / 4]((d3_LineVertexBuffer), 0, 0, dd_LineVertexData, 0x2000);
+	((DD_LINE_VB*)d3_LineVertexBuffer)->vt[0x2c / 4]((d3_LineVertexBuffer), 0, 0, &dd_LineVertexData, 0x2000);
 }

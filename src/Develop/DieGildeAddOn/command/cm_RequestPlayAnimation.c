@@ -3,10 +3,10 @@
 
 void cm_EnqueueClientPacket(void*);
 
-void strncpy(void*, int, int);
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x004b3790 */
-void cm_RequestPlayAnimation(int entity_id, int anim_name, char count)
+void cm_RequestPlayAnimation(int entity_id, char* anim_name, char count)
 {
 	char buf[0x9c];
 

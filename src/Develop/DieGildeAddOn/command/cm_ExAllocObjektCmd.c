@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char cm_LastObjectId[];
+extern int cm_LastObjectId;
 #include <string.h>
 
 int cm_ResolveSpecialEntityId(char*, int);
@@ -21,7 +21,7 @@ int cm_ExAllocObjektCmd(char* packet, char* response)
 	if (p == 0) {
 		return 1;
 	}
-	*(int*) &cm_LastObjectId = ((OBJECT_INSTANCE*) p)->entity_id.s32;
+	cm_LastObjectId = ((OBJECT_INSTANCE*) p)->entity_id.s32;
 	memcpy(p + 0x1c, packet + 0x16, 0x1f);
 	if (response != 0) {
 		*response = 1;
