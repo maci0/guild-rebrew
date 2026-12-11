@@ -1126093,13 +1126093,23 @@ kind = "FUNCTION"
 
 ["GOLD.0x0055ecac"]
 size = 154
-updated_by = "skeleton"
-updated_at = "2026-12-08T21:26:59+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-11T12:36:01+00:00"
+
+[["GOLD.0x0055ecac".binding_history]]
+action = "retire"
+reason = "0x55ecac is a jump-table entry inside fcn_0055ea20, not a function start; bytes aeeb5500 are table dwords and code at 0x55ecb9 is tail of fcn_0055ea20"
+changed_at = "2026-12-11T12:36:01.654052+00:00"
+counterpart_va = 0
+
+["GOLD.0x0055ecac".binding_history.previous]
+size = 154
 file = "src/Develop/Unassigned/GOLD.fcn_0055ecac.c"
 symbol = "_fcn_0055ecac"
 name = "fcn_0055ecac"
 kind = "FUNCTION"
 
+["GOLD.0x0055ecac".binding_history.replacement]
 ["GOLD.0x00574680"]
 size = 389
 updated_by = "test"
