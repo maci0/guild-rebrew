@@ -1,9 +1,7 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include <string.h>
 
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3b80 */
 void cm_RequestUpdateEconomyStats(void* src)
@@ -12,5 +10,5 @@ void cm_RequestUpdateEconomyStats(void* src)
 
 	buf[0] = 0x41;
 	memcpy(buf + 0x10, src, 0x3a);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

@@ -1,7 +1,5 @@
-
-
-void cm_EnqueueClientPacket(void*);
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 /* ADDRESS: GOLDDE 0x004b46a0 */
 void cm_SendClearObjektResources(char* source)
 {
@@ -9,5 +7,5 @@ void cm_SendClearObjektResources(char* source)
 
 	buf[0] = 0x69;
 	*(int*) (buf + 0x10) = *(int*) (source + 2);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

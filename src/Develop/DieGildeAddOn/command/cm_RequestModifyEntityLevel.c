@@ -1,8 +1,6 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b43a0 */
 void cm_RequestModifyEntityLevel(int entityId, int index, int delta)
@@ -13,5 +11,5 @@ void cm_RequestModifyEntityLevel(int entityId, int index, int delta)
 	*(int*) (buf + 0x10) = entityId;
 	*(int*) (buf + 0x14) = index;
 	*(int*) (buf + 0x18) = delta;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

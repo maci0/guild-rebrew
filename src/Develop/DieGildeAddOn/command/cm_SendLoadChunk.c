@@ -1,8 +1,5 @@
-
-
-
-void cm_EnqueueClientPacket(void*);
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 typedef struct CM_LOAD_CHUNK_BODY {
 	int v[0x20];
 } CM_LOAD_CHUNK_BODY;
@@ -15,5 +12,5 @@ void cm_SendLoadChunk(CM_LOAD_CHUNK_BODY* data)
 
 	buf[0] = 9;
 	*(CM_LOAD_CHUNK_BODY*) (buf + 0x10) = *data;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

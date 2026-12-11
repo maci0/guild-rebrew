@@ -1,8 +1,5 @@
-
-
-
-void cm_EnqueueClientPacket(void*);
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 typedef struct CM_ADJUST_RESOURCE_SLOTS_BODY {
 	int v[0x20];
 } CM_ADJUST_RESOURCE_SLOTS_BODY;
@@ -15,5 +12,5 @@ void cm_SendAdjustResourceSlots(CM_ADJUST_RESOURCE_SLOTS_BODY* source)
 
 	buf[0] = 0x67;
 	*(CM_ADJUST_RESOURCE_SLOTS_BODY*) (buf + 0x10) = *source;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

@@ -1,8 +1,5 @@
-
-
-
-void cm_EnqueueClientPacket(void*);
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 /* ADDRESS: GOLDDE 0x004b35e0 */
 void cm_SendCreateAction0x38(int actor_id, int target_id)
 {
@@ -11,5 +8,5 @@ void cm_SendCreateAction0x38(int actor_id, int target_id)
 	buf[0] = 0x33;
 	*(int*) (buf + 0x10) = actor_id;
 	*(int*) (buf + 0x14) = target_id;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

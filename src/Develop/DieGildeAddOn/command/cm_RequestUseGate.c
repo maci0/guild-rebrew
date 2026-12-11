@@ -1,8 +1,5 @@
-
-
-
-void cm_EnqueueClientPacket(void*);
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 /* ADDRESS: GOLDDE 0x004b37e0 */
 void cm_RequestUseGate(int actorId, int buildingId, int value)
 {
@@ -12,5 +9,5 @@ void cm_RequestUseGate(int actorId, int buildingId, int value)
 	*(int*) (buf + 0x10) = actorId;
 	*(int*) (buf + 0x14) = buildingId;
 	*(int*) (buf + 0x18) = value;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

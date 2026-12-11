@@ -1,8 +1,5 @@
-
-
-
-void cm_EnqueueClientPacket(void*);
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 /* ADDRESS: GOLDDE 0x004b4240 */
 void cm_SendEntityLookup(int entity_id)
 {
@@ -10,5 +7,5 @@ void cm_SendEntityLookup(int entity_id)
 
 	buf[0] = 0x57;
 	*(int*) (buf + 0x10) = entity_id;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

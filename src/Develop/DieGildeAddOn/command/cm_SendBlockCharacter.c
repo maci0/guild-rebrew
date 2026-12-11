@@ -1,8 +1,6 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b4320 */
 void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices)
@@ -13,5 +11,5 @@ void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices)
 	*(int*) (buf + 0x10) = entityId;
 	*(int*) (buf + 0x14) = delta;
 	*(int*) (buf + 0x18) = vacateOffices;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
