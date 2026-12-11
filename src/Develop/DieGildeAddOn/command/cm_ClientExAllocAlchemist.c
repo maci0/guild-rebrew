@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_699364[];
 int rand(void);
 int srv_SeedRandom(int);
 int ahm_ExAllocAlchemist(int *);
@@ -16,7 +15,7 @@ int cm_ClientExAllocAlchemist(int *p, unsigned char *out)
         *(int *)(out + 6) = 0;
     }
     if (*&nt_ClientSocket != -1) {
-        *(int *) &g_699364 = p[5];
+        gm_NextEntityId = p[5];
     } else {
         p[4] = rand();
     }
