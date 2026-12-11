@@ -4,22 +4,24 @@
 void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep, int yStep, int transparent)
 {
 	short* dest;
-	int stride;
-	int width;
+	char* srcBase;
+	char* src;
+	int byteStride;
+	int srcStep;
 	char sprW;
 	char sprH;
 	int row;
 	int col;
-	char* src;
 	short px;
 	short* out;
 
-	stride = *(int*) (surface + 0x10);
+	src = sprite + 0x32;
+	srcBase = sprite + 0x32;
+	byteStride = *(int*) (surface + 0x10) * 2;
+	dest = (short*) (*(int*) (surface + 0x1c) + (x + *(int*) (surface + 0x10) * y) * 2);
 	sprW = sprite[6];
 	sprH = sprite[0xa];
-	dest = (short*) (*(int*) (surface + 0x1c) + (x + stride * y) * 2);
-	src = sprite + 0x32;
-	width = *(unsigned short*) (sprite + 6) * 2;
+	srcStep = *(unsigned short*) (sprite + 6) * 2;
 	if (transparent == 0) {
 		row = 0;
 		do {
@@ -31,9 +33,9 @@ void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep,
 				col += xStep;
 				out++;
 			} while ((char) (col >> 8) < sprW);
-			dest += stride;
+			dest += byteStride;
 			row += yStep;
-			src = sprite + 0x32 + ((row >> 8) & 0xff) * width;
+			src = srcBase + ((row >> 8) & 0xff) * srcStep;
 		} while ((char) (row >> 8) < sprH);
 		return;
 	}
@@ -49,8 +51,8 @@ void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep,
 			col += xStep;
 			out++;
 		} while ((char) (col >> 8) < sprW);
-		dest += stride;
+		dest += byteStride;
 		row += yStep;
-		src = sprite + 0x32 + ((row >> 8) & 0xff) * width;
+		src = srcBase + ((row >> 8) & 0xff) * srcStep;
 	} while ((char) (row >> 8) < sprH);
 }

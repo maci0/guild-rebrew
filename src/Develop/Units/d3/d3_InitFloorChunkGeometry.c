@@ -23,7 +23,8 @@ void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, u
 	}
 	count = side + 2;
 	count = count * count;
-	count = count * 80;
+	count = count * 5;
+	count = count << 4;
 	chunk->f_18 = m_alloc(count, (char*) 0x5fbae0);
 L_47:
 	if (chunk->f_28 != 0) {
@@ -31,25 +32,27 @@ L_47:
 	}
 	count = side + 1;
 	count = count * count;
-	count = count * 80;
+	count = count * 5;
+	count = count << 4;
 	chunk->f_28 = m_alloc(count, (char*) 0x5fbad0);
 L_69:
 	if (chunk->f_30 != 0) {
 		goto L_86;
 	}
 	count = side * 3 + 6;
-	count = count * 16;
+	count = count << 4;
 	chunk->f_30 = m_alloc(count, (char*) 0x5fbab8);
 L_86:
 	if (chunk->f_3c != 0) {
 		goto L_b7;
 	}
-	count = side + 1;
 	chunk->f_44 = side * 8 + 16;
-	count = count * count * 2;
+	count = side + 1;
+	count = count * count;
+	count = count * 2;
 	count = chunk->f_44 + count;
 	count = count * 3;
-	count = count * 8;
+	count = count << 3;
 	chunk->f_3c = m_alloc(count, (char*) 0x5fbaa4);
 L_b7:
 	if (chunk->f_34 != 0) {

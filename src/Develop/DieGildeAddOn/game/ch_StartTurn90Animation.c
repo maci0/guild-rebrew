@@ -29,13 +29,15 @@ int ch_StartTurn90Animation(char* owner, float angle)
 	float r0, r1, r2;
 
 	if (angle >= dbl_0_2) {
-		anim = ch_AttachAni(owner, "bewegung/dreh_90_links", 1);
-	}
-	else if (angle < *(double*) 0x6628e8) {
-		anim = ch_AttachAni(owner, "bewegung/dreh_90_rechts", 1);
+		if (angle < *(double*) 0x6628e8) {
+			anim = ch_AttachAni(owner, "bewegung/dreh_90_links", 1);
+		}
+		else {
+			anim = 0;
+		}
 	}
 	else {
-		anim = 0;
+		anim = ch_AttachAni(owner, "bewegung/dreh_90_rechts", 1);
 	}
 	*(char**) (owner + 0x70) = anim;
 	if (anim != 0) {

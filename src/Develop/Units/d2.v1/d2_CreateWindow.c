@@ -89,15 +89,15 @@ void d2_AddElementToWindow(int x, int y, int id, int layer);
 
 /* ADDRESS: GOLDTL 0x0046e940 */
 /* ADDRESS: GOLDDE 0x00461f70 */
-int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int height,
-	unsigned int flags)
+int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int height, unsigned int flags)
 {
 	WinRec* rec;
-	int v9[23];
 	unsigned int* p;
 	int i;
 	int ei;
 	int h;
+	int v9[23];
+	int* q;
 
 	d2_OpenWindowCount++;
 	if (d2_OpenWindowCount > 0x60) {
@@ -111,7 +111,7 @@ int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int heig
 	return -1;
 found:
 	if (i == -1) {
-		return i;
+		return 0;
 	}
 	rec = &((WinRec*) d2_Windows)[i];
 	rec->x4 = x;
@@ -170,20 +170,20 @@ found:
 		}
 	}
 	ei = d2_AllocateElement();
-	((D2_CONTROL_TL*)d2_Controls)[ei].kind = d2_CONTROL_WINDOW;
-	((D2_CONTROL_TL*)d2_Controls)[ei].x = rec->x4;
-	((D2_CONTROL_TL*)d2_Controls)[ei].y = rec->x8;
-	((D2_CONTROL_TL*)d2_Controls)[ei].width = rec->xc;
-	((D2_CONTROL_TL*)d2_Controls)[ei].height = rec->x10;
-	((D2_CONTROL_TL*)d2_Controls)[ei].value_008 = i + 0x400;
-	((D2_CONTROL_TL*)d2_Controls)[ei].value_088 = i;
-	((D2_CONTROL_TL*)d2_Controls)[ei].clip_top = rec->x8;
-	((D2_CONTROL_TL*)d2_Controls)[ei].clip_right = rec->xc + rec->x4;
-	((D2_CONTROL_TL*)d2_Controls)[ei].clip_left = rec->x4;
-	((D2_CONTROL_TL*)d2_Controls)[ei].clip_bottom = rec->x10 + rec->x8;
-	((D2_CONTROL_TL*)d2_Controls)[ei].mode = 2;
-	((D2_CONTROL_TL*)d2_Controls)[ei].data = rec;
-	((D2_CONTROL_TL*)d2_Controls)[ei].parent = 0;
+	((D2_CONTROL_TL*) d2_Controls)[ei].kind = d2_CONTROL_WINDOW;
+	((D2_CONTROL_TL*) d2_Controls)[ei].x = rec->x4;
+	((D2_CONTROL_TL*) d2_Controls)[ei].y = rec->x8;
+	((D2_CONTROL_TL*) d2_Controls)[ei].width = rec->xc;
+	((D2_CONTROL_TL*) d2_Controls)[ei].height = rec->x10;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = i + 0x400;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = i;
+	((D2_CONTROL_TL*) d2_Controls)[ei].clip_top = rec->x8;
+	((D2_CONTROL_TL*) d2_Controls)[ei].clip_right = rec->xc + rec->x4;
+	((D2_CONTROL_TL*) d2_Controls)[ei].clip_left = rec->x4;
+	((D2_CONTROL_TL*) d2_Controls)[ei].clip_bottom = rec->x10 + rec->x8;
+	((D2_CONTROL_TL*) d2_Controls)[ei].mode = 2;
+	((D2_CONTROL_TL*) d2_Controls)[ei].data = rec;
+	((D2_CONTROL_TL*) d2_Controls)[ei].parent = 0;
 	rec->x278 = 2;
 	rec->x27c = ei;
 	rec->x280 = 1;

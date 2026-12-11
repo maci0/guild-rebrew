@@ -321,111 +321,224 @@ static int d3_RoundWaterChannel(float value)
 /* ADDRESS: GOLD 0x004430c0 */
 void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 {
-    float normal[3], base[3], point[3], direction, level, alphaValue;
-    float height, shade, channel, inverse, distanceSquared;
-    double fog;
-    char *vertex, *material, *face, *texture, *state;
-    int *span, *queue;
-    int n, mask, row, x, end, i, j, count, faces, offset, sample, color[3];
-    unsigned int alpha, packed;
-    unsigned char light;
-    if (!floor || !chunk || !chunk[0x5e] || !chunk[0x60]) return;
-    normal[0] = *(float*)0xfbbd00;
-    normal[1] = *(float*)0xfbbd04;
-    normal[2] = *(float*)0xfbbd08;
-    d3_NormalizeVector(normal);
-    direction = *(float*)0x5eb7ac - (float)fabs(
-        *(float*)0x5ebb7c * normal[2] + *(float*)0x5ebb78 * normal[1] + *(float*)0x5ebb74 * normal[0]);
-    n = *(int*)floor;
-    mask = *(int*)(floor + 0xc);
-    count = *(int*)(chunk + 0x14);
-    faces = *(int*)(chunk + 0x24);
-    vertex = *(char**)(chunk + 0x1c);
-    span = *(int**)(chunk + 0x34);
-    while (span[1] >= 0) {
-        row = span[1];
-        x = span[2];
-        end = span[3];
-        material = *(char**)(floor + 0x19e0) + *(unsigned char*)(span + 4) * 0x158;
-        for (i = 0; i < 3; ++i) {
-            base[i] = (float)row * ((float*)0xfbb8e0)[i] + ((float*)0xfbbd30)[i];
-            base[i] = (float)x * ((float*)0xfc0d50)[i] + base[i];
-        }
-        level = direction * *(float*)(material + 0x14) + *(unsigned char*)(material + 8);
-        for (; x <= end; ++x) {
-            sample = (x & mask) + (row & mask) * n;
-            height = ((unsigned char*)*(char**)(floor + 0x18))[sample];
-            offset = ((x & 3) + (row & 3) * 4) * 0x10;
-            for (i = 0; i < 3; ++i) {
-                point[i] = height * ((float*)0xfbbd00)[i];
-                point[i] += *(float*)(material + 0x38 + offset + i * 4);
-                *(float*)(vertex + i * 4) = base[i] + point[i];
-            }
-            alphaValue = level + *(float*)(material + 0x44 + offset);
-            if (0.0f <= alphaValue && alphaValue > *(float*)0x5eb784) alphaValue = *(float*)0x5eb784;
-            else if (0.0f > alphaValue) alphaValue = *(float*)0x5eb788;
-            alpha = (unsigned int)(int)alphaValue & 0xff;
-            if ((material[0xa] & 1) != 0) {
-                *(unsigned int*)(vertex + 0x40) = alpha | (alpha << 8) | (alpha << 16);
-            } else {
-                light = ((unsigned char*)*(char**)(floor + 0x1c))[sample];
-                shade = (float)(light & 0x7f) * 2.0f;
-                for (i = 0; i < 3; ++i) {
-                    channel = ((float*)0xfbb860)[i] * shade + ((float*)0xfbbd20)[i];
-                    if (light & 0x80) channel += ((float*)0xfbb880)[i];
-                    color[i] = d3_RoundWaterChannel(channel);
-                    if (color[i] > 255) color[i] = 255;
-                }
-                packed = (alpha << 24) | ((color[0] & 0xff) << 16) | ((color[1] & 0xff) << 8) | (color[2] & 0xff);
-                *(unsigned int*)(vertex + 0x40) = packed;
-                *(unsigned int*)(vertex + 0x44) = packed;
-            }
-            for (i = 0; i < 3; ++i) base[i] += ((float*)0xfc0d50)[i];
-            vertex += 0x50;
-        }
-        span += 5;
-    }
-    d3_ClassifyMeshClipFlags(chunk[0x62], *(char**)(chunk + 0x1c), count, *(char**)(chunk + 0x2c), faces);
-    state = (char*)0xfc3020 + ((unsigned char)chunk[0x62] & 0x3f) * 0x68;
-    vertex = *(char**)(chunk + 0x1c);
-    for (j = 0; j < count; ++j, vertex += 0x50) {
-        if ((unsigned char)vertex[0x4c] & 0x80) {
-            inverse = *(float*)0x5eb780 / *(float*)(vertex + 8);
-            *(float*)(vertex + 0x10) = *(float*)0xfc5348 * *(float*)vertex * inverse + *(float*)0xfe75fc;
-            *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
-            *(float*)(vertex + 0x1c) = inverse;
-            if (*(unsigned char*)0x6334a4) {
-                distanceSquared = *(float*)vertex * *(float*)vertex + *(float*)(vertex + 4) * *(float*)(vertex + 4) + *(float*)(vertex + 8) * *(float*)(vertex + 8);
-                *(float*)0xfc294c = distanceSquared;
-                if (distanceSquared > *(float*)0xfc5330) {
-                    fog = (sqrt(distanceSquared) - *(float*)0xfc300c) * *(float*)0xfc2948;
-                    if (fog > *(double*)0x5eb978) fog = *(double*)0x5eb978;
-                    fog = *(double*)0x5eb978 - fog;
-                } else fog = *(double*)0x5eb978;
-                vertex[0x4f] = (int)fog;
-            }
-        }
-    }
-    *(int*)0xfc7b60 += faces;
-    *(int*)0xfe75b0 += count;
-    *(int*)0xfc2dc4 += count;
-    if (faces >= *(int*)0xfe73f8 - *(int*)0xfc2dcc) faces = *(int*)0xfe73f8 - *(int*)0xfc2dcc;
-    face = *(char**)(chunk + 0x2c);
-    for (j = 0; j < faces; ++j, face += 0x28) {
-        if (!((unsigned char)face[0x24] & 0x80)) continue;
-        material = *(char**)(floor + 0x19e0) + (unsigned char)face[0x25] * 0x158;
-        texture = *(char**)(material + 4);
-        queue = *(int**)0xfc2dc8;
-        queue[1] = (int)face;
-        if (texture) {
-            queue[0] = (texture - *(char**)0xfb9074) / 0x80 + 1;
-            *(int*)(texture + 0x54) = *(int*)0x63343c;
-        } else queue[0] = 0;
-        *(char**)(face + 0x14) = texture;
-        *(char**)(face + 0xc) = state;
-        *(int*)(face + 0x1c) = *(int*)(material + 0x148);
-        *(int*)(face + 0x20) = *(int*)(material + 0x14c);
-        *(int**)0xfc2dc8 = queue + 2;
-        ++*(int*)0xfc2dcc;
-    }
+	float normal[3];
+	float base[3];
+	float point[3];
+	float level, direction, height, shade, channel, alphaValue, inverse, distanceSquared, fog;
+	unsigned int packed;
+	int color[3];
+	char *vertex, *material, *face, *texture, *state;
+	int *span, *queue;
+	int n, mask, row, x, end, i, j, count, faces, offset, sample;
+	unsigned int alpha, temp;
+	unsigned char light;
+
+	normal[0] = *(float*) 0xfbbd00;
+	normal[1] = *(float*) 0xfbbd04;
+	normal[2] = *(float*) 0xfbbd08;
+	d3_NormalizeVector(normal);
+
+	direction =
+		*(float*) 0x5eb7ac -
+		(float) fabs(*(float*) 0x5ebb7c * normal[2] + *(float*) 0x5ebb78 * normal[1] + *(float*) 0x5ebb74 * normal[0]);
+
+	n = *(int*) floor;
+	mask = *(int*) (floor + 0xc);
+	count = *(int*) (chunk + 0x14);
+	faces = *(int*) (chunk + 0x24);
+	vertex = *(char**) (chunk + 0x1c);
+	span = *(int**) (chunk + 0x34);
+
+	while (span[1] >= 0) {
+		row = span[1];
+		x = span[2];
+		end = span[3];
+
+		material = *(char**) (floor + 0x19e0) + *(unsigned char*) (span + 4) * 0x158;
+
+		base[0] = (float) x * ((float*) 0xfc0d50)[0] + ((float) row * ((float*) 0xfbb8e0)[0] + ((float*) 0xfbbd30)[0]);
+		base[1] = (float) x * ((float*) 0xfc0d50)[1] + ((float) row * ((float*) 0xfbb8e4)[1] + ((float*) 0xfbbd34)[1]);
+		base[2] = (float) x * ((float*) 0xfc0d50)[2] + ((float) row * ((float*) 0xfbb8e8)[2] + ((float*) 0xfbbd38)[2]);
+
+		level = direction * *(float*) (material + 0x14) + *(unsigned char*) (material + 8);
+
+		while (x <= end) {
+			sample = (x & mask) + (row & mask) * n;
+			offset = ((x & 3) + (row & 3) * 4) * 0x10;
+
+			height = ((unsigned char*) *(char**) (floor + 0x18))[sample];
+
+			point[0] = height * ((float*) 0xfbbd00)[0] + *(float*) (material + 0x38 + offset);
+			point[1] = height * ((float*) 0xfbbd04)[0] + *(float*) (material + 0x3c + offset);
+			point[2] = height * ((float*) 0xfbbd08)[0] + *(float*) (material + 0x38 + offset + 8);
+
+			*(float*) (vertex) = base[0] + point[0];
+			*(float*) (vertex + 4) = base[1] + point[1];
+			*(float*) (vertex + 8) = base[2] + point[2];
+
+			alphaValue = level + *(float*) (material + 0x44 + offset);
+
+			if (!(0.0f <= alphaValue) || !(alphaValue > *(float*) 0x5eb784)) {
+				if (0.0f > alphaValue) {
+					alphaValue = *(float*) 0x5eb788;
+				}
+			}
+			else {
+				alphaValue = *(float*) 0x5eb784;
+			}
+
+			alpha = (unsigned int) (int) alphaValue & 0xff;
+
+			if ((material[0xa] & 1) != 0) {
+				temp = alpha;
+				packed = temp;
+				packed |= temp << 8;
+				packed |= temp << 16;
+				*(unsigned int*) (vertex + 0x40) = packed;
+			}
+			else {
+				light = ((unsigned char*) *(char**) (floor + 0x1c))[sample];
+
+				shade = (float) (light & 0x7f) * 2.0f;
+
+				if (light < 0) {
+					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0] + ((float*) 0xfbb880)[0];
+					color[2] = d3_RoundWaterChannel(channel);
+					if (color[2] > 255) {
+						color[2] = 255;
+					}
+
+					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0] + ((float*) 0xfbb884)[0];
+					color[1] = d3_RoundWaterChannel(channel);
+					if (color[1] > 255) {
+						color[1] = 255;
+					}
+
+					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0] + ((float*) 0xfbb888)[0];
+					color[0] = d3_RoundWaterChannel(channel);
+					if (color[0] > 255) {
+						color[0] = 255;
+					}
+				}
+				else {
+					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0];
+					color[2] = d3_RoundWaterChannel(channel);
+					if (color[2] > 255) {
+						color[2] = 255;
+					}
+
+					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0];
+					color[1] = d3_RoundWaterChannel(channel);
+					if (color[1] > 255) {
+						color[1] = 255;
+					}
+
+					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0];
+					color[0] = d3_RoundWaterChannel(channel);
+					if (color[0] > 255) {
+						color[0] = 255;
+					}
+				}
+
+				*(unsigned char*) (vertex + 0x40) = (unsigned char) color[0];
+				*(unsigned char*) (vertex + 0x41) = (unsigned char) color[1];
+				*(unsigned char*) (vertex + 0x42) = (unsigned char) color[2];
+				*(unsigned char*) (vertex + 0x43) = (unsigned char) alpha;
+
+				temp = *(unsigned int*) (vertex + 0x40);
+				*(unsigned int*) (vertex + 0x44) = temp;
+			}
+
+			base[0] += ((float*) 0xfc0d50)[0];
+			base[1] += ((float*) 0xfc0d54)[0];
+			base[2] += ((float*) 0xfc0d58)[0];
+
+			vertex += 0x50;
+			++x;
+		}
+		span += 5;
+	}
+
+	d3_ClassifyMeshClipFlags(chunk[0x62], *(char**) (chunk + 0x1c), count, *(char**) (chunk + 0x2c), faces);
+
+	state = (char*) 0xfc3020 + ((unsigned char) chunk[0x62] & 0x3f) * 0x68;
+
+	vertex = *(char**) (chunk + 0x1c);
+
+	if (*(unsigned char*) 0x6334a4) {
+		for (j = 0; j < count; ++j) {
+			if ((unsigned char) vertex[0x4c] & 0x80) {
+				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
+				*(float*) (vertex + 0x10) = *(float*) 0xfc5348 * *(float*) vertex * inverse + *(float*) 0xfe75fc;
+				*(float*) (vertex + 0x14) = *(float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + *(float*) 0xfe7604;
+				*(float*) (vertex + 0x1c) = inverse;
+
+				distanceSquared = *(float*) vertex * *(float*) vertex +
+								  *(float*) (vertex + 4) * *(float*) (vertex + 4) +
+								  *(float*) (vertex + 8) * *(float*) (vertex + 8);
+				*(float*) 0xfc294c = distanceSquared;
+
+				if (distanceSquared > *(float*) 0xfc5330) {
+					fog = (sqrt(distanceSquared) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
+					if (!(fog > *(double*) 0x5eb978)) {
+						fog = *(double*) 0x5eb978 - fog;
+					}
+					else {
+						fog = *(double*) 0x5eb978;
+					}
+				}
+				else {
+					fog = *(double*) 0x5eb978;
+				}
+				vertex[0x4f] = (int) fog;
+			}
+			vertex += 0x50;
+		}
+	}
+	else {
+		for (j = 0; j < count; ++j) {
+			if ((unsigned char) vertex[0x4c] & 0x80) {
+				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
+				*(float*) (vertex + 0x10) = *(float*) 0xfc5348 * *(float*) vertex * inverse + *(float*) 0xfe75fc;
+				*(float*) (vertex + 0x14) = *(float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + *(float*) 0xfe7604;
+				*(float*) (vertex + 0x1c) = inverse;
+			}
+			vertex += 0x50;
+		}
+	}
+
+	*(int*) 0xfc7b60 += faces;
+	*(int*) 0xfe75b0 += count;
+	*(int*) 0xfc2dc4 += count;
+
+	if (faces >= *(int*) 0xfe73f8 - *(int*) 0xfc2dcc) {
+		faces = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
+	}
+
+	face = *(char**) (chunk + 0x2c);
+
+	for (j = 0; j < faces; ++j) {
+		if ((unsigned char) face[0x24] & 0x80) {
+			material = *(char**) (floor + 0x19e0) + (unsigned char) face[0x25] * 0x158;
+			texture = *(char**) (material + 4);
+			queue = *(int**) 0xfc2dc8;
+			queue[1] = (int) face;
+
+			if (texture) {
+				queue[0] = (texture - *(char**) 0xfb9074) / 0x80 + 1;
+				*(int*) (texture + 0x54) = *(int*) 0x63343c;
+			}
+			else {
+				queue[0] = 0;
+			}
+
+			*(char**) (face + 0x14) = texture;
+			*(char**) (face + 0xc) = state;
+			*(int*) (face + 0x1c) = *(int*) (material + 0x148);
+			*(int*) (face + 0x20) = *(int*) (material + 0x14c);
+			*(int**) 0xfc2dc8 = queue + 2;
+			++*(int*) 0xfc2dcc;
+		}
+		face += 0x28;
+	}
 }

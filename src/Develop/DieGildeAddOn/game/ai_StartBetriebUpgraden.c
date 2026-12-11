@@ -40,19 +40,14 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	if (actionKind != 0 || actor[2] == 3) {
 		return 0;
 	}
-	if (busy == 0) {
-		if (out1->kind != 0) {
-			return 0;
-		}
-	} else {
-		if (out1->kind != 0) {
-			return 0;
-		}
+	if (out1->kind != 0) {
+		return 0;
 	}
 	one = 1;
 	f.mask = 0xa07d7bb0;
 	f.b = one;
-	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
+			 ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&building), 0, 0, found);
@@ -66,7 +61,8 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	if (v1 != -1) {
 		b2.kind = one;
 		b2.a = v1;
-	} else {
+	}
+	else {
 		b2.kind = 4;
 		b2.a = ((BUILDING_RECORD*) building)->entity_id.s32;
 	}

@@ -46,39 +46,38 @@ int d3_SelectDebugLightAxis(int a1)
 /* ADDRESS: GOLDTL 0x00449630 */
 int d3_HandleDebugObjectInput(void)
 {
-	char changed;
-	char dirty;
-	float f04;
-	int dx;
-	int dy;
-	float f10;
-	float f14;
-	float a18[3];
-	float ang;
-	int handle;
-	float p28[3];
-	float p34[3];
-	float p44[4];
 	int h;
+	int handle;
 	short mx;
 	short my;
 	unsigned int w;
 	unsigned int ht;
+	int dx;
+	int dy;
+	float f04;
+	float f10;
+	float f14;
+	float a18[3];
+	float p28[3];
+	float p34[3];
+	float p44[4];
 	float r;
 	float s;
 	u8 ok;
+	char changed;
+	char dirty;
 
 	h = d3_DebugSelectedNode;
-	dirty = 0;
 	changed = 0;
-	if (h == 0)
+	dirty = 0;
+	if (h == 0) {
 		return 0;
+	}
 	handle = d3_SelectDebugLightAxis(d3_DebugLightAxisMode);
-	ang = flt_0_0;
 	mx = io_ActiveCursorX;
-	ht = d3_ScreenHeight;
-	w = d3_ScreenWidth;
 	my = io_ActiveCursorY;
+	w = d3_ScreenWidth;
+	ht = d3_ScreenHeight;
 	p28[0] = 0.0f;
 	p28[1] = 0.0f;
 	p28[2] = 0.0f;
@@ -94,24 +93,27 @@ int d3_HandleDebugObjectInput(void)
 			d3_DebugObjLeftDragActive = 1;
 			d3_DebugObjLastMouseY = my;
 		}
-		else if (*(int*) (h + 0x218) != 0 && h != d3_TopViewCamera
-			&& h != d3_FrontViewCamera && h != d3_SideViewCamera) {
+		else if (
+			*(int*) (h + 0x218) != 0 && h != d3_TopViewCamera && h != d3_FrontViewCamera && h != d3_SideViewCamera
+		) {
 			if (d3_DebugMouseAxisXEnabled != 0) {
 				changed = 1;
 				dx = (int) mx - d3_DebugObjLastMouseX;
 			}
-			else
+			else {
 				dx = 0;
+			}
 			if (d3_DebugMouseAxisYEnabled != 0) {
 				changed = 1;
 				dy = (int) my - d3_DebugObjLastMouseY;
 			}
-			else
+			else {
 				dy = 0;
+			}
+			f14 = (float) dx / (float) w * flt_pi;
+			f10 = (float) dy / (float) ht * flt_pi;
 			d3_DebugObjLastMouseX = mx;
 			d3_DebugObjLastMouseY = my;
-			ang = (float) dx / (float) w * flt_pi;
-			f14 = (float) dy / (float) ht * flt_pi;
 			h = d3_DebugSelectedNode;
 		}
 	}
@@ -120,63 +122,71 @@ int d3_HandleDebugObjectInput(void)
 			d3_DebugObjRightDragActive = 1;
 			d3_DebugObjLastMouseX = mx;
 			d3_DebugObjLastMouseY = my;
-			goto check;
 		}
-		if (d3_DebugMouseAxisXEnabled != 0) {
-			dx = (int) mx - d3_DebugObjLastMouseX;
-			dirty = 1;
+		else {
+			if (d3_DebugMouseAxisXEnabled != 0) {
+				dirty = 1;
+				dx = (int) mx - d3_DebugObjLastMouseX;
+			}
+			else {
+				dx = 0;
+			}
+			if (d3_DebugMouseAxisYEnabled != 0) {
+				dirty = 1;
+				dy = (int) my - d3_DebugObjLastMouseY;
+			}
+			else {
+				dy = 0;
+			}
+			a18[0] = (float) dy / (float) ht;
+			d3_DebugObjLastMouseX = mx;
+			d3_DebugObjLastMouseY = my;
+			r = ((float) fabs((float) dx) + 1.0f) * 30.0f / (float) w;
+			if (3.0f < r) {
+				r = 3.0f;
+			}
+			s = ((float) fabs((float) dy) + 1.0f) * 30.0f / (float) ht;
+			if (3.0f < s) {
+				s = 3.0f;
+			}
+			f04 = (float) dx / (float) w;
+			f10 = r * f04 * 256.0f;
+			f04 = s * a18[0] * -256.0f;
+			if (dirty == 0) {
+				goto check;
+			}
 		}
-		else
-			dx = 0;
-		if (d3_DebugMouseAxisYEnabled != 0) {
-			dy = (int) my - d3_DebugObjLastMouseY;
-			dirty = 1;
-		}
-		else
-			dy = 0;
-		f04 = dx / (double) w;
-		d3_DebugObjLastMouseY = my;
-		d3_DebugObjLastMouseX = mx;
-		f10 = ht;
-		a18[0] = (double) dy / f10;
-		r = ((float) fabs((float) dx) + 1.0f) * 30.0f / (double) w;
-		if (3.0f < r)
-			r = 3.0f;
-		s = ((float) fabs((float) dy) + 1.0f) * 30.0f / (float) ht;
-		if (3.0f < s)
-			s = 3.0f;
-		f10 = r * f04 * 256.0f;
-		f04 = s * a18[0] * -256.0f;
-		if (dirty != 0)
-			goto body;
 	}
 check:
-	if (changed == 0)
+	if (changed == 0) {
 		goto out;
-body:
-	if (h == d3_MegaCamera) {
-		if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
-			p28[1] = ang;
-			p28[0] = f14;
-			goto both;
+	}
+	{
+		if (h == d3_MegaCamera) {
+			if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
+				p28[1] = f14;
+				p28[0] = f10;
+				goto both;
+			}
+			p28[2] = f14;
+			if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
+				goto both;
+			}
+			p34[2] = f04;
+			goto call;
 		}
-		p28[2] = ang;
-		if (io_ShiftKeyDown == 0 && g_14cf71d == 0)
-			goto both;
-		p34[2] = f04;
-		goto call;
+		if (io_ShiftKeyDown != 0) {
+			p28[1] = f14;
+			p34[2] = f04;
+			goto call;
+		}
+		if (g_14cf71d != 0) {
+			p28[0] = f14;
+			p34[2] = f04;
+			goto call;
+		}
+		p28[2] = f14;
 	}
-	if (io_ShiftKeyDown != 0) {
-		p28[1] = ang;
-		p34[2] = f04;
-		goto call;
-	}
-	if (g_14cf71d != 0) {
-		p28[0] = ang;
-		p34[2] = f04;
-		goto call;
-	}
-	p28[2] = ang;
 both:
 	p34[0] = f10;
 	p34[1] = f04;
@@ -184,11 +194,13 @@ call:
 	ok = d3_StepObjectBasisTransform(h, p34, p28, handle, p44, a18);
 	dirty = (ok & 1);
 	changed = (ok >> 1);
-	if (dirty != 0)
+	if (dirty != 0) {
 		d3_SetNodePosition(d3_DebugSelectedNode, p44);
-	if (changed != 0 && d3_DebugSelectedNode != d3_TopViewCamera
-		&& d3_DebugSelectedNode != d3_FrontViewCamera && d3_DebugSelectedNode != d3_SideViewCamera)
+	}
+	if (changed != 0 && d3_DebugSelectedNode != d3_TopViewCamera && d3_DebugSelectedNode != d3_FrontViewCamera &&
+		d3_DebugSelectedNode != d3_SideViewCamera) {
 		d3_SetObjectRotation(d3_DebugSelectedNode, a18);
+	}
 out:
 	if (d3_DebugObjLeftDragActive != 0 && io_LeftButtonClicked != 0) {
 		d3_DebugObjLeftDragActive = 0;
@@ -201,7 +213,8 @@ out:
 		dirty = 1;
 	}
 	ok = d3_HandleDebugCameraHotkeys();
-	if ((ok | dirty) == 0 && changed == 0)
+	if ((ok | dirty) == 0 && changed == 0) {
 		return 0;
+	}
 	return 1;
 }

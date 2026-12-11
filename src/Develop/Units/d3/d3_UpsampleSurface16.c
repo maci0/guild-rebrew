@@ -282,10 +282,10 @@ L_1f9:
 		goto L_334;
 	}
 L_2ce:
-	output[0] = (unsigned char) (left_r + xr / width);
-	output[1] = (unsigned char) (left_g + xg / width);
-	output[2] = (unsigned char) (left_b + xb / width);
 	output += 3;
+	output[-3] = (unsigned char) (left_r + xr / width);
+	output[-2] = (unsigned char) (left_g + xg / width);
+	output[-1] = (unsigned char) (left_b + xb / width);
 	xr += dxr;
 	xg += dxg;
 	xb += dxb;

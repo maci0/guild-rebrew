@@ -6,9 +6,8 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 	int clipTop;
 	int clipRight;
 	int clipBottom;
-	unsigned int srcWidth;
-	unsigned int drawWidth;
-	int drawHeight;
+	unsigned short srcWidth;
+	unsigned short drawHeight;
 	int skipLeft;
 	int skipRight;
 	int skipTop;
@@ -19,52 +18,57 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 	unsigned short* src;
 	unsigned short* lightTable;
 	unsigned short halfMask;
-	unsigned int col;
+	int col;
 	int row;
+	int end;
+	int step;
+	int total;
+	int tmp;
 
 	clipLeft = d2_ClipLeft;
 	clipTop = *(int*) 0x6f045c;
-	clipRight = d2_ClipRight;
+	clipRight = *(int*) 0x5fed5c;
 	clipBottom = *(int*) 0x5fed60;
 	srcWidth = ((unsigned short*) shape)[3];
 	drawHeight = ((unsigned short*) shape)[5];
-	clipped = 0;
 	skipLeft = 0;
 	skipRight = 0;
+	skipTop = 0;
+	clipped = 0;
 	if (x >= clipLeft) {
 		if (x > clipRight) {
-			return;
+			goto done;
 		}
-		if ((int) (srcWidth + x) < clipLeft) {
-			return;
+		end = x + (int) srcWidth;
+		if (end < clipLeft) {
+			goto done;
 		}
-		drawWidth = srcWidth;
-		if ((int) (srcWidth + x) > clipRight) {
-			skipRight = (int) (srcWidth + x) - clipRight;
+		if (end > clipRight) {
+			skipRight = end - clipRight;
 			clipped = 1;
-			drawWidth = srcWidth - (unsigned int) skipRight;
 		}
-	} else {
+	}
+	else {
 		skipLeft = clipLeft - x;
 		x = clipLeft;
 		clipped = 1;
-		drawWidth = srcWidth - (unsigned int) skipLeft;
 	}
 	if (y >= clipTop) {
 		if (y > clipBottom) {
-			return;
+			goto done;
 		}
-		if (drawHeight + y < clipTop) {
-			return;
+		end = y + (int) drawHeight;
+		if (end < clipTop) {
+			goto done;
 		}
-		skipTop = 0;
-		if (drawHeight + y > clipBottom) {
-			drawHeight = clipBottom - y;
+		if (end > clipBottom) {
+			drawHeight = (unsigned short) (clipBottom - y);
 			clipped = 1;
 		}
-	} else {
+	}
+	else {
 		skipTop = clipTop - y;
-		drawHeight -= skipTop;
+		drawHeight = (unsigned short) (drawHeight - skipTop);
 		y = clipTop;
 		clipped = 1;
 	}
@@ -77,85 +81,95 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 	if (clipped != 0) {
 		src += srcWidth * (unsigned int) skipTop;
 		if (mode == 0) {
+			step = skipLeft * 2;
+			total = skipRight * 2;
 			for (row = drawHeight; row > 0; row--) {
-				src += skipLeft;
-				for (col = drawWidth; (int) col > 0; col--) {
+				src = (unsigned short*) ((char*) src + step);
+				for (col = drawHeight; col > 0; col--) {
 					if (*src != 0) {
 						*dst = *src;
 					}
 					dst++;
 					src++;
 				}
-				src += skipRight;
-				dst += pitch - (int) drawWidth;
-			}
-		} else if (mode == 2) {
-			for (row = drawHeight; row > 0; row--) {
-				src += skipLeft;
-				for (col = drawWidth; (int) col > 0; col--) {
-					if (*src != 0) {
-						*dst = ((*dst >> 1) & halfMask);
-					}
-					dst++;
-					src++;
-				}
-				src += skipRight;
-				dst += pitch - (int) drawWidth;
-			}
-		} else if (mode == 3) {
-			for (row = drawHeight; row > 0; row--) {
-				src += skipLeft;
-				for (col = drawWidth; (int) col > 0; col--) {
-					if (*src != 0) {
-						*dst = lightTable[*dst];
-					}
-					dst++;
-					src++;
-				}
-				src += skipRight;
-				dst += pitch - (int) drawWidth;
+				src = (unsigned short*) ((char*) src + total);
+				dst += pitch - (int) drawHeight;
 			}
 		}
-	} else {
-		switch (mode) {
-		case 0:
+		else if (mode == 2) {
+			step = skipLeft * 2;
+			total = skipRight * 2;
 			for (row = drawHeight; row > 0; row--) {
-				for (col = drawWidth; (int) col > 0; col--) {
+				src = (unsigned short*) ((char*) src + step);
+				for (col = drawHeight; col > 0; col--) {
 					if (*src != 0) {
-						*dst = *src;
+						tmp = (*dst >> 1) & halfMask;
+						*dst = (unsigned short) tmp;
 					}
 					dst++;
 					src++;
 				}
-				dst += pitch - (int) drawWidth;
+				src = (unsigned short*) ((char*) src + total);
+				dst += pitch - (int) drawHeight;
 			}
-			break;
-		case 2:
+		}
+		else if (mode == 3) {
+			step = skipLeft * 2;
+			total = skipRight * 2;
 			for (row = drawHeight; row > 0; row--) {
-				for (col = drawWidth; (int) col > 0; col--) {
-					if (*src != 0) {
-						*dst = ((*dst >> 1) & halfMask);
-					}
-					dst++;
-					src++;
-				}
-				dst += pitch - (int) drawWidth;
-			}
-			break;
-		case 3:
-			for (row = drawHeight; row > 0; row--) {
-				for (col = drawWidth; (int) col > 0; col--) {
+				src = (unsigned short*) ((char*) src + step);
+				for (col = drawHeight; col > 0; col--) {
 					if (*src != 0) {
 						*dst = lightTable[*dst];
 					}
 					dst++;
 					src++;
 				}
-				dst += pitch - (int) drawWidth;
+				src = (unsigned short*) ((char*) src + total);
+				dst += pitch - (int) drawHeight;
 			}
-			break;
 		}
 	}
+	else {
+		if (mode == 0) {
+			for (row = drawHeight; row > 0; row--) {
+				for (col = drawHeight; col > 0; col--) {
+					if (*src != 0) {
+						*dst = *src;
+					}
+					dst++;
+					src++;
+				}
+				dst += pitch - (int) drawHeight;
+			}
+		}
+		else if (mode == 2) {
+			for (row = drawHeight; row > 0; row--) {
+				for (col = drawHeight; col > 0; col--) {
+					if (*src != 0) {
+						tmp = (*dst >> 1) & halfMask;
+						*dst = (unsigned short) tmp;
+					}
+					dst++;
+					src++;
+				}
+				dst += pitch - (int) drawHeight;
+			}
+		}
+		else if (mode == 3) {
+			for (row = drawHeight; row > 0; row--) {
+				for (col = drawHeight; col > 0; col--) {
+					if (*src != 0) {
+						*dst = lightTable[*dst];
+					}
+					dst++;
+					src++;
+				}
+				dst += pitch - (int) drawHeight;
+			}
+		}
+	}
+done:
 	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
 	*(unsigned short*) 0x6f044e = ((unsigned short*) shape)[5];
 }

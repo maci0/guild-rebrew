@@ -66,7 +66,6 @@ void d3_UpdateObjectTrackPose(int obj)
 	if (*((char*) plan + 0x288) != 0) {
 		fd = (char*) rec;
 		fn = sizeof(rec);
-		/* The native fill clears all four temporary pose records. */
 		memset(fd, 0, fn);
 		for (i = 0; i < 0x174; i += 0x7c) {
 			sec = (unsigned char*) *(int*) (obj + 0x1ec) + i + 0x110;
@@ -74,9 +73,11 @@ void d3_UpdateObjectTrackPose(int obj)
 			if (nblock == 0) {
 				continue;
 			}
+			edge = (Edge*) sec;
+			node = (int*) *(int*) (nblock + 0x15c);
 			for (lane = 0; lane < 4; lane++) {
 				id = sec[0x78 + lane];
-				if (id == 0xff) {
+				if ((unsigned char) id >= 0xff) {
 					continue;
 				}
 				cand = (unsigned char*) (nblock + (id + 1) * 0x40);
@@ -85,8 +86,6 @@ void d3_UpdateObjectTrackPose(int obj)
 						break;
 					}
 				}
-				edge = (Edge*) sec;
-				node = (int*) *(int*) (nblock + 0x15c);
 				if (j >= count) {
 					if (count >= 4) {
 						continue;
@@ -102,8 +101,12 @@ void d3_UpdateObjectTrackPose(int obj)
 						}
 					}
 					t = (float) edge->weight / *(int*) ((char*) node + edge->from * 0xc0 + 4);
-					d3_LerpVec3((float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x54),
-					    (float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x54), t, out);
+					d3_LerpVec3(
+						(float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x54),
+						(float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x54),
+						t,
+						out
+					);
 					out[0] -= rec[count].pos[0];
 					out[1] -= rec[count].pos[1];
 					out[2] -= rec[count].pos[2];
@@ -120,10 +123,15 @@ void d3_UpdateObjectTrackPose(int obj)
 					}
 					rec[count].flag = 1;
 					count++;
-				} else {
+				}
+				else {
 					t = (float) edge->weight / *(int*) ((char*) node + edge->from * 0xc0 + 4);
-					d3_LerpVec3((float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x54),
-					    (float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x54), t, out);
+					d3_LerpVec3(
+						(float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x54),
+						(float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x54),
+						t,
+						out
+					);
 					out[0] -= rec[j].target[0];
 					out[1] -= rec[j].target[1];
 					out[2] -= rec[j].target[2];
@@ -160,7 +168,8 @@ void d3_UpdateObjectTrackPose(int obj)
 				d3_SetObjectRotation(nblock, (float*) (names + k * 0x58 + 0xc0));
 			}
 		}
-	} else {
+	}
+	else {
 		for (i = 0; i < count; i++) {
 			w = 1.0f / (float) rec[i].flag;
 			for (k = 0; k < 3; k++) {
@@ -170,8 +179,8 @@ void d3_UpdateObjectTrackPose(int obj)
 			}
 			d3_MatrixToEulerAngles(rec[i].mat[0], q);
 			for (nblock = *(int*) (obj + 0x1fc); nblock != 0; nblock = *(int*) (nblock + 0x1f0)) {
-				if (*(int*) (nblock + 0x1ec) != 0
-				    && strcmp(rec[i].name, (char*) (*(int*) (nblock + 0x1ec) + 0xb4)) == 0) {
+				if (*(int*) (nblock + 0x1ec) != 0 &&
+					strcmp(rec[i].name, (char*) (*(int*) (nblock + 0x1ec) + 0xb4)) == 0) {
 					d3_SetNodePosition(nblock, rec[i].target);
 					d3_SetObjectRotation(nblock, q);
 				}

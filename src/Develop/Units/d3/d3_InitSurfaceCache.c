@@ -116,7 +116,7 @@ void d3_EvictOrCacheSurface(void* tex)
 		slot = (unsigned int*) g_633f08;
 		if (count > 0) {
 			do {
-				if (slot[2] != 0 && (unsigned int) slot[3] < oldestTime) {
+				if (slot[2] > 0 && slot[3] < oldestTime) {
 					oldestTime = slot[3];
 					bestSlot = (unsigned int) slot;
 				}
@@ -129,12 +129,12 @@ void d3_EvictOrCacheSurface(void* tex)
 		}
 		comObj = (unsigned int*) t[0x64 / 4];
 		if (comObj != 0) {
-			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj))(comObj);
+			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
 			t[0x64 / 4] = 0;
 		}
 		comObj = (unsigned int*) t[0x60 / 4];
 		if (comObj != 0) {
-			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj))(comObj);
+			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
 			t[0x60 / 4] = 0;
 		}
 		return;

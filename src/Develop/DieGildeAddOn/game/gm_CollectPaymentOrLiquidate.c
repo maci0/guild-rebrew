@@ -62,8 +62,7 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 			if (remaining <= 0) {
 				break;
 			}
-			cat = ent->type.u8;
-			cat = gm_GetBuildingTypeCategory(cat);
+			cat = gm_GetBuildingTypeCategory(ent->type.u8);
 			if (cat == 1 || cat == 2 || cat == 8) {
 				obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x2a);
 				if (obj == 0) {
@@ -72,8 +71,8 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 				if (obj != 0) {
 					sub = gm_QueryEntities(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
-						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x17
-							&& (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x25) {
+						if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x17 &&
+							(*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x25) {
 							div = (gm_GetSeasonPrice(sub->type.u16, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;
@@ -114,15 +113,14 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 			if (remaining <= 0) {
 				break;
 			}
-			cat = ent->type.u8;
-			cat = gm_GetBuildingTypeCategory(cat);
+			cat = gm_GetBuildingTypeCategory(ent->type.u8);
 			if (cat == 1 || cat == 2 || cat == 8) {
 				obj = gm_QueryEntities(ent->f_5d.s32, 2, 6, 0, 0x2a);
 				if (obj != 0) {
 					sub = gm_QueryEntities(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
-						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x17
-							|| (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x25) {
+						if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x17 ||
+							(*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x25) {
 							div = (gm_GetSeasonPrice(sub->type.u16, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;

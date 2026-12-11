@@ -33,25 +33,36 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 	int idx;
 	int portraitId;
 	unsigned char roleId;
+	unsigned char roleIdByte;
+	unsigned char gender;
 	char ch;
 
 	headSet = 0;
 	idx = 0;
 	entOff = entityIndex * 0x21c;
 	roleId = *(entOff + g_entity_type_bytes);
-	if (!roleId && *(unsigned short*) (entOff + gm_EntityAgeField) < *(float*) (entOff + gm_EntityAgeLimitField)) {
-		if (*(char*) (entOff + HEAD_GENDER)) {
+	roleIdByte = roleId;
+	if (!roleIdByte) {
+		if (*(unsigned short*) (entOff + gm_EntityAgeField) < *(float*) (entOff + gm_EntityAgeLimitField)) {
+			gender = *(char*) (entOff + HEAD_GENDER);
+			if (!gender) {
+				return (HEAD_SET*) 0x6905b8;
+			}
 			return (HEAD_SET*) 0x690600;
 		}
-		return (HEAD_SET*) 0x6905b8;
 	}
 	srcName = (char*) (entOff + ADDR_7F4E94);
 	if (*(char*) (entOff + ADDR_7F4E94) && (portraitId = *(int*) (entOff + HEAD_PORTRAIT)) != -1) {
 		*(int*) 0x773d60 = (*(int*) 0x773d60 + 1) & 0x80000007;
-		if (*(int*) 0x773d60 <= -1) {
-			*(int*) 0x773d60 = (*(int*) 0x773d60 - 1 | 0xfffffff8) + 1;
+		if (*(int*) 0x773d60 >= 0) {
+			idx = *(int*) 0x773d60;
 		}
-		entOff = *(int*) 0x773d60 * 0x44;
+		else {
+			idx = ((*(int*) 0x773d60 - 1) | 0xfffffff8) + 1;
+			*(int*) 0x773d60 = idx;
+		}
+		entOff = idx * 0x44;
+		srcName = (char*) (entOff - (int) srcName + (int) srcName);
 		idx = entOff - (int) srcName;
 		do {
 			ch = *srcName;
@@ -65,15 +76,17 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 		*(int*) (entOff + 0x99eda0) = portraitId;
 		return (HEAD_SET*) (entOff + 0x99ed60);
 	}
-	if (*(entOff + (char*) gm_SlotTableKindView) == 0x11) {
+	if (*(char*) (entOff + gm_SlotTableKindView) == 0x11) {
 		return &g_SpyHeadSets[(unsigned short) gm_RandomMod(3)];
 	}
-	if (roleId) {
-		if (*(char*) (entOff + HEAD_GENDER)) {
-			if (*(char*) (entOff + HEAD_GENDER) == 1) {
+	if (roleIdByte) {
+		gender = *(char*) (entOff + HEAD_GENDER);
+		if (gender) {
+			if (gender == 1) {
 				headSet = gm_FemaleHeadSets;
 			}
-		} else {
+		}
+		else {
 			headSet = gm_MaleHeadSets;
 		}
 		headEntry = (int*) headSet;
@@ -86,16 +99,18 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 				return &headSet[idx];
 			}
 			idx++;
-			headEntry = &headEntry[0x11];
+			headEntry = (int*) ((char*) headEntry + 0x44);
 		} while (idx < 0x5f);
 		return &headSet[idx];
 	}
 	if (*(unsigned char*) (entOff + HEAD_SPECIAL)) {
-		if (*(char*) (entOff + HEAD_GENDER)) {
-			if (*(char*) (entOff + HEAD_GENDER) == 1) {
+		gender = *(char*) (entOff + HEAD_GENDER);
+		if (gender) {
+			if (gender == 1) {
 				headSet = gm_WorkerFemaleHeadSets;
 			}
-		} else {
+		}
+		else {
 			headSet = gm_WorkerMaleHeadSets;
 		}
 		headEntry = (int*) headSet;
@@ -111,13 +126,14 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 				return &headSet[idx];
 			}
 			idx++;
-			headEntry = &headEntry[0x11];
+			headEntry = (int*) ((char*) headEntry + 0x44);
 		} while (idx < 0x23);
 	}
-	if (!*(char*) (entOff + HEAD_GENDER)) {
+	gender = *(char*) (entOff + HEAD_GENDER);
+	if (!gender) {
 		return gm_WorkerMaleHeadSets;
 	}
-	if (*(char*) (entOff + HEAD_GENDER) != 1) {
+	if (gender != 1) {
 		return headSet;
 	}
 	return gm_WorkerFemaleHeadSets;

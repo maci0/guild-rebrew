@@ -107,6 +107,11 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	char* dst;
 	char c;
 	int t;
+	int i;
+	int rowType;
+	int item;
+	int slot;
+	int ownerIdx;
 
 	t = *buildingRec;
 	f.sel.type = 0;
@@ -125,13 +130,12 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	f.row = tbl + t * 0x24c;
 
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
-		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cc04,
-			0x62cc18, 0x62cc2c, 0x62cc40);
-	} else {
-		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cbe4,
-			0x62cc18, 0x62cc2c, 0x62cc40);
+		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cc04, 0x62cc18, 0x62cc2c, 0x62cc40);
 	}
-	f.book = (char *) book;
+	else {
+		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cbe4, 0x62cc18, 0x62cc2c, 0x62cc40);
+	}
+	f.book = (char*) book;
 	d2_UpdatePagedPanel((int) book);
 	d2_DispatchTutorialInput(0x21, (int) book, 0, 0);
 	gm_FormatEntityName(*(unsigned short*) (buildingRec + 0x27), 1, 2, f.txt7b0);
@@ -144,8 +148,10 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 			c = *src++;
 			*dst++ = c;
 		} while (c != 0);
-	} else {
-		gm_FormatEntityName(((ENTITY_SLOT*) r)->entity_index.u16, 1, 1, f.txt204);
+	}
+	else {
+		ownerIdx = ((ENTITY_SLOT*) r)->entity_index.u16;
+		gm_FormatEntityName(ownerIdx, 1, 1, f.txt204);
 	}
 	d2_SetForm(book->f_228, 3);
 	f.v40 = d2_GetWindowListItem(book->f_228, 3, 2);
@@ -153,13 +159,89 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
 		f.v44 = d2_GetWindowListItem(book->f_228, 3, 3);
 		d2_SetElementValue(f.v44, 0, 4, *(int*) (buildingRec + 0x41));
-		d2_SetElementPipeStrings(f.v44, 5, *(int*) 0x1440a78, *(int*) 0x1440a7c,
-			*(int*) 0x1440a80, *(int*) 0x1440a84,
-			*(int*) 0x1440a88);
+		d2_SetElementPipeStrings(
+			f.v44,
+			5,
+			*(int*) 0x1440a78,
+			*(int*) 0x1440a7c,
+			*(int*) 0x1440a80,
+			*(int*) 0x1440a84,
+			*(int*) 0x1440a88
+		);
 	}
 	d2_SetForm(book->f_228, 3);
 	io_AppendText(0x62cbe0);
 	io_AppendText(0x62cbe0);
 	f.msg.f0c = d2_GetWindowListItem(book->f_228, 3, io_AppendText(0x1a20));
+
+	if (f.row[0] != 5 && f.row[0] != 9) {
+		d2_SetForm(book->f_228, 3);
+		d2_DispatchTutorialInput(0x20, 0, 0, 0);
+	}
+
+	f.v30 = 0;
+	for (i = 0; i < 4; i++) {
+		if (i == 0) {
+			d2_SetForm(book->f_228, 5);
+		}
+		else {
+			d2_SetForm(book->f_228, 4);
+		}
+		io_AppendText(0x1a1d);
+		io_AppendText(0x1a37, i);
+	}
+
+	if (f.row[0] == 4 || f.row[0] == 0x13 || f.row[0] == 0x10) {
+		item = d2_GetWindowListItem(book->f_228, 3, 3);
+		slot = d2_GetWindowListItem(book->f_228, 3, 1);
+		d2_SetElementValue(item, 0, 0, 0);
+		d2_SetElementValue(slot, 0, 0, 0);
+		f.v44 = -1;
+	}
+
+	d2_SetForm(book->f_228, 3);
+	for (i = 0; i < 12; i++) {
+		f.rows[i].type = 0;
+		f.rows[i].a04 = 0;
+		f.rows[i].a08 = 0;
+		f.rows[i].a0c = 0;
+		f.rows[i].a10 = 0;
+		f.rows[i].a12 = 0;
+		f.rows[i].a14 = 0;
+		f.rows[i].a18 = 0;
+		f.rows[i].a1c = 0;
+		f.rows[i].a1e = 0;
+		f.rows[i].a20 = 0;
+		f.rows[i].a24 = 0;
+		f.rows[i].a3c = 0;
+		f.rows[i].a58 = 0;
+	}
+
+	f.v30 = 1;
+	for (i = 0; i < 12; i++) {
+		rowType = (int) (unsigned char) f.row[i * 0x232 + 0x231] + (int) (unsigned char) f.row[i * 0x232 + 0x232];
+		if (f.v30 >= rowType) {
+			break;
+		}
+		if (((i + 1) & 0x80000001) == 0) {
+			f.v30 = f.v30 + 1;
+			continue;
+		}
+		f.v30 = f.v30 + 1;
+		if (f.v30 > 3) {
+			continue;
+		}
+		d2_SetForm(book->f_228, 3);
+		f.rows[i].type = f.v18;
+		f.rows[i].a04 = f.v1c;
+		f.rows[i].a08 = f.v20;
+		f.rows[i].a0c = f.v24;
+		f.rows[i].a14 = f.v28;
+		f.rows[i].a18 = f.v2c;
+		f.rows[i].a24 = f.v30;
+		f.rows[i].a3c = f.v34;
+		f.rows[i].a58 = f.v40;
+	}
+
 	return 0;
 }

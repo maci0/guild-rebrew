@@ -53,7 +53,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 		io_FormatTextBuffer(buf, 0x11b8, ent->entity_index.u16);
 		d2_ShowStatusBanner(buf);
 	}
-	if (*(char**) (info + FLAG_OWNER_OFF) != ((char *) ent)) {
+	if (*(char**) (info + FLAG_OWNER_OFF) != ((char*) ent)) {
 		if (*(int*) (info + FLAG_OBJ_OFF) != 0) {
 			d3_DestroyObject(*(int*) (info + FLAG_OBJ_OFF));
 			*(int*) (info + FLAG_OBJ_OFF) = 0;
@@ -67,14 +67,18 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			d3_CombatFlagObjects[cut_CombatUnitCount] = d3_CreateSceneModelObject(0, position, rotation, str_empty);
 			d3_ApplyObjectAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 			mode = (BUILDING_RECORD*) ent->home_building.ip;
-			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0) {
-				if (*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 ||
-				    *((char*) mode + 2) == 7) {
+			if (mode != 0) {
+				if (*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7) {
 					lod = mode->f_54 + 0x67;
 					if (lod != 0) {
-						SelectTextureSet(obj, *(void**) (obj + 0x1cc), lod, 1);
+						if (*(int*) ((char*) mode + 0x54) == 0) {
+							lod = 0;
+						}
 					}
 				}
+			}
+			if (lod != 0) {
+				SelectTextureSet(obj, *(void**) (obj + 0x1cc), lod, 1);
 			}
 			sprintf(obj, "CONQUER_FLAG");
 			*(int*) (obj + FLAG_OWNER_OFF) = 0;

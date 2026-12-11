@@ -39589,6 +39589,10 @@ merged tree both English clients linked with no LNK errors or warnings,
 binary. The gate's linked EXACT verdicts for 275 server rows were not
 kept: the checkpoint reports them as overclaims. Bumped the project
 version and lockfile. Decision: user.
+
+## 2026-12-11 Rewrite loop pass 1
+
+An automated rewrite loop (thinking budget 256, seed 1234) rewrote 3 unmatched client function bodies in 3 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
 - 2026-12-11: daily integration of the local pipeline's matches onto main 55b09882f (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x00411d10, 0x0041df80, 0x00422c90, 0x00426950, 0x0042e530, 0x00439a60, 0x0043c4e0, 0x0043d430, 0x0043fc10, 0x0043fe00, 0x00441660, 0x0044aa10, 0x0044be60, 0x00468e20, 0x0047daa0, 0x00491420, 0x0049a280, 0x004ad1c0, 0x004ad580, 0x004b78c0, 0x004c99b0, 0x004cffd0, 0x004f2e30, 0x004f6a70, 0x004f8920, 0x00532ae0, 0x00536fe0, 0x0055b780, 0x00574680, 0x00579100, 0x0057c820, 0x005a4a20, 0x005ba8a0, 0x005bf640, 0x005bfee0, 0x005d4720; Europa1400Gold_TL.exe: 0x00401ed0, 0x00406b50, 0x00412b10, 0x00440670, 0x00490c90, 0x0049cb20, 0x004a55c0, 0x004ad2e0, 0x004ba9f0, 0x004fdd70, 0x00508280, 0x005110d0, 0x00533bb0, 0x0055b020, 0x005ad000, 0x005b0f00, 0x005d4a20.
 ## 2026-12-10: client fixes from the second r12 Copilot round
 
@@ -39626,3 +39630,19 @@ merged tree both English clients linked with no LNK errors or warnings,
 `scripts/gate.sh` found the server raw link byte-identical, `rebrew lint
 --all-targets` passed, all 255 tests passed, and the metadata checkpoint
 against `b22c14f6d` had zero unexcepted findings. Decision: user.
+
+## 2026-12-11 Rewrite loop pass 2
+
+An automated rewrite loop (thinking budget 1024, seed 1235) rewrote 9 unmatched client function bodies in 9 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
+
+## 2026-12-11 Rewrite loop pass 3
+
+An automated rewrite loop (thinking budget 2048, seed 1236) rewrote 5 unmatched client function bodies in 5 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
+
+## 2026-12-11 Rewrite loop pass 4
+
+An automated rewrite loop (thinking budget 4096, seed 1237) rewrote 8 unmatched client function bodies in 8 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
+
+## 2026-12-11 Rewrite loop pass 5
+
+An automated rewrite loop (thinking budget 1024, temperature 1, effort budget, answer function, client agent, seed 1238) rewrote 20 unmatched client function bodies in 20 files. Each kept rewrite keeps its signature and callees, and no row of any target bound to its file lost status or similarity under `rebrew test --source-targets`. The metadata checkpoint, `scripts/gate.sh` and a link of both English clients added no finding over the loop baseline; the server raw link stayed byte-identical. Decision: user.
