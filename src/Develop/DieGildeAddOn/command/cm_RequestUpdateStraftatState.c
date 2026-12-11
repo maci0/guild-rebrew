@@ -1,7 +1,6 @@
 
-
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b3900 */
 void cm_RequestUpdateStraftatState(int actorId, int targetId, int actionId, int mode)
@@ -13,5 +12,5 @@ void cm_RequestUpdateStraftatState(int actorId, int targetId, int actionId, int 
 	*(int*) (buf + 0x14) = targetId;
 	*(int*) (buf + 0x18) = actionId;
 	*(int*) (buf + 0x1c) = mode;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

@@ -1,7 +1,6 @@
 
-
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b3bc0 */
 void cm_RequestUpdateBuildingSmoke(int building_id)
@@ -10,5 +9,5 @@ void cm_RequestUpdateBuildingSmoke(int building_id)
 
 	buf[0] = 0x42;
 	*(int*) (buf + 0x10) = building_id;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

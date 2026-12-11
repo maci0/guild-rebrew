@@ -1,7 +1,6 @@
 
-
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b4270 */
 void cm_RequestRemoveCutscene(int cutsceneId)
@@ -10,5 +9,5 @@ void cm_RequestRemoveCutscene(int cutsceneId)
 
 	buf[0] = 0x58;
 	*(int*) (buf + 0x10) = cutsceneId;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

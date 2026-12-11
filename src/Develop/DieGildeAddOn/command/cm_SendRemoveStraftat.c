@@ -1,7 +1,6 @@
 
-
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b3210 */
 void cm_SendRemoveStraftat(int crime_id, int entity_id)
@@ -11,5 +10,5 @@ void cm_SendRemoveStraftat(int crime_id, int entity_id)
 	buf[0] = 0x23;
 	*(int*) (buf + 0x10) = crime_id;
 	*(int*) (buf + 0x14) = entity_id;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

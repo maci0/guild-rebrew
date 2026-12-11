@@ -1,7 +1,6 @@
 
-
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b3250 */
 void cm_RequestLinkEvidence(int evidenceKey, int ownerId)
@@ -11,5 +10,5 @@ void cm_RequestLinkEvidence(int evidenceKey, int ownerId)
 	buf[0] = 0x24;
 	*(int*) (buf + 0x14) = ownerId;
 	*(int*) (buf + 0x10) = evidenceKey;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

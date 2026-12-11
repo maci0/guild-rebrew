@@ -2,8 +2,9 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-int cm_EnqueueClientPacket(char*);
-char* strncpy(char*, char*, int);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x004b2a50 */
 int cm_SendAllocClientSpieler(int motherId, int fatherId, short look, char face, int seed, char hair, char body, char* name, char* familyName)
@@ -20,5 +21,5 @@ int cm_SendAllocClientSpieler(int motherId, int fatherId, short look, char face,
 	buf[0x24] = body;
 	strncpy(buf + 0x25, name, 0x10);
 	strncpy(buf + 0x35, familyName, 0x10);
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

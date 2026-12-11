@@ -2,7 +2,8 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 #pragma pack(push, 1)
 
@@ -23,5 +24,5 @@ void cm_SendAssignOffice(ASSIGN_OFFICE_CMD* body)
 
 	buf[0] = cmdt_ASSIGN_OFFICE;
 	*(ASSIGN_OFFICE_CMD*) (buf + 0x10) = *body;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

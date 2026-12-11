@@ -1,7 +1,6 @@
 
-
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b33d0 */
 void cm_SendChainRecordLookup(int target_id, char op, char mode, short slot, char flag, int param)
@@ -15,5 +14,5 @@ void cm_SendChainRecordLookup(int target_id, char op, char mode, short slot, cha
 	*(short*) (buf + 0x1a) = slot;
 	buf[0x1c] = flag;
 	*(int*) (buf + 0x1d) = param;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

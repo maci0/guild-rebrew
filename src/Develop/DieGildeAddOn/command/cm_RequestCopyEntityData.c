@@ -7,9 +7,7 @@ extern float g_alchemy_one, g_alchemy_half;
 #else
 extern float ai_DifficultyRate;
 #endif
-
-
-
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b2e80 */
@@ -24,7 +22,7 @@ void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode)
 	*(int*) (buf + 0x1c) = mode;
 	*(int*) (buf + 0x20) = (*(int*)&ai_DifficultyRate);
 	*(int*) (buf + 0x24) = ai_DifficultyFactor;
-	cm_EnqueueClientPacket((struct pkt99*)buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 
 #if defined(REBREW_SERVERDE)

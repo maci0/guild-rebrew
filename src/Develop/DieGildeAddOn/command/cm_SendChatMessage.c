@@ -20,8 +20,8 @@ typedef struct {
 /* SIZE 0x9c */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-int cm_EnqueueClientPacket(CHAT_MSG*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004bba40 */
 int cm_SendChatMessage(int channel, char* text)
@@ -37,5 +37,5 @@ int cm_SendChatMessage(int channel, char* text)
 	info.text[0x3f] = 0;
 	m.sender_count = 6;
 	m.info = info;
-	return cm_EnqueueClientPacket(&m);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) &m);
 }

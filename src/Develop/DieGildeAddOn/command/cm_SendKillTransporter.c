@@ -2,7 +2,8 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b3df0 */
 void cm_SendKillTransporter(int transporter_id)
@@ -11,5 +12,5 @@ void cm_SendKillTransporter(int transporter_id)
 
 	buf[0] = cmdt_KILL_TRANSPORTER;
 	*(int*) (buf + 0x10) = transporter_id;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

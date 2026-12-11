@@ -6,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #if defined(REBREW_SERVERDE)
 extern int g_sequence_counter;
@@ -23,7 +24,7 @@ int cm_SendAddStraftat(void* crimeRecord)
 	*(int*) (buf + 0x10) = cm_LastCrimeId;
 	*(int*) (buf + 0x35) = 1;
 	*(int*) (buf + 0x39) = rand();
-	return cm_EnqueueClientPacket((struct pkt99*)buf);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 
 #if defined(REBREW_SERVERDE)

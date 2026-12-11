@@ -19,11 +19,10 @@ typedef struct {
 #if defined(REBREW_SERVERDE)
 #define gm_MarketStockTable ((char*)&g_slot_array)
 #define gm_ActiveTownIndex g_current_season
-#else
+#endif
 unsigned short gm_RandomMod(int n);
 float eval_ObjektPreis2Credits(int id, int pct);
-#endif
-void cm_SendMarktSlotDelta(Offer* o, char who);
+int cm_SendMarktSlotDelta(void* o, unsigned char who);
 
 /* ADDRESS: GOLDDE 0x004ed620 */
 void cm_SendRandomMarktSlotDelta(void)
