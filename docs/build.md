@@ -123,14 +123,15 @@ The pinned `cmakelang` release needs Python 3.14.10 because its lexer fails
 under Python 3.15; the patch version is pinned so a later 3.14.x cannot
 drift the lint result. The `--offline` form needs a warm tool cache; `make setup`
 warms it once. On a cold cache the error is `cmakelang was not found in the
-cache`; run `uvx --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version`
+cache`; run `uvx --frozen --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version`
 once (online), then retry. Use the same environment to preview formatting or
-generate a standalone HTML view of a listfile:
+generate a standalone HTML view of a listfile (all pinned `--frozen` so the
+tool environment cannot drift between runs; add `--offline` once warm):
 
 ```sh
 mkdir -p output
-uvx --python 3.14.10 --from cmakelang==0.6.13 cmake-format CMakeLists.txt > output/CMakeLists.formatted.txt
-uvx --python 3.14.10 --from cmakelang==0.6.13 --with "jinja2==3.1.6" "markupsafe==3.0.4" \
+uvx --frozen --python 3.14.10 --from cmakelang==0.6.13 cmake-format CMakeLists.txt > output/CMakeLists.formatted.txt
+uvx --frozen --python 3.14.10 --from cmakelang==0.6.13 --with "jinja2==3.1.6" "markupsafe==3.0.4" \
   cmake-annotate --format page -o output/CMakeLists.html CMakeLists.txt
 ```
 

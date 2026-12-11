@@ -253,6 +253,7 @@ if(REBREW_BUILD_GOLDTL)
         "/Fo${_GOLDTL_CTL_STUB}"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
       DEPENDS "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp" "${REBREW_BIN}"
+      DEPENDS_EXPLICIT_ONLY
       COMMENT "Compile the C++ CTL locale-global displacement (TL only)"
       VERBATIM)
     add_custom_target(goldtl_ctl_locale DEPENDS "${_GOLDTL_CTL_STUB}"
@@ -294,6 +295,7 @@ if(REBREW_BUILD_GOLDTL)
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
         "${REBREW_DOCKER_BIN}"
+      DEPENDS_EXPLICIT_ONLY
       COMMENT "Compile Europa1400Gold_TL resources with rc (MSVC 6)"
       VERBATIM)
     add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}"

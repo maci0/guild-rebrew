@@ -65,6 +65,22 @@ string(APPEND _rebrew_buildinfo "build_type=${CMAKE_BUILD_TYPE}\n")
 string(APPEND _rebrew_buildinfo "compiler=${_rebrew_rel_compiler}\n")
 string(APPEND _rebrew_buildinfo "compiler_version=${CMAKE_C_COMPILER_VERSION}\n")
 string(APPEND _rebrew_buildinfo "generator=${CMAKE_GENERATOR}\n")
+# Host formatter version: recorded before the >=18 target gate near the
+# end of this file, so a rebuild on another host can see why formatting
+# differed. Empty when clang-format is absent or unparseable, mirroring
+# the rebrew= line below.
+set(_rebrew_clang_format_version "")
+find_program(_rebrew_clang_format NAMES clang-format)
+if(_rebrew_clang_format)
+  execute_process(
+    COMMAND "${_rebrew_clang_format}" --version
+    OUTPUT_VARIABLE _rebrew_clang_format_output
+    RESULT_VARIABLE _rebrew_clang_format_rc)
+  if(_rebrew_clang_format_rc EQUAL 0 AND _rebrew_clang_format_output MATCHES "version ([0-9\\.]+)")
+    set(_rebrew_clang_format_version "${CMAKE_MATCH_1}")
+  endif()
+endif()
+string(APPEND _rebrew_buildinfo "clang_format=${_rebrew_clang_format_version}\n")
 string(APPEND _rebrew_buildinfo "source_date_epoch=$ENV{SOURCE_DATE_EPOCH}\n")
 foreach(_src IN LISTS rebrew_sources)
   file(RELATIVE_PATH _src_rel "${PROJECT_SOURCE_DIR}" "${_src}")
@@ -552,7 +568,9 @@ if(EXISTS "${CLANGFORMAT_BIN}")
         COMMENT "Format every reconstructed source in place")
     else()
       # Fail loudly: a silent skip makes --target clang-format vanish with no
-      # configure-time signal that the host tool is too old.
+      # configure-time signal that the host tool is too old. WARNING, not
+      # FATAL_ERROR: the default build never invokes this target, so an old
+      # host clang-format must not break plain builds.
       message(WARNING "clang-format ${CLANGFORMAT_VERSION} < ${CLANGFORMAT_VERSION_REQUIRED}: "
         "clang-format target disabled; upgrade clang-format or formatting differs from the tree")
     endif()

@@ -15,7 +15,10 @@ function(rebrew_server_exports target image subdir)
   # file); the export stamp needs the wine clock + reference epoch, so run
   # the bare AR driver under the wine env instead of wrapping that command.
   set(archive_command "${CMAKE_AR}" build driver lib -- "/REBREW_TOOLCHAIN:${_rebrew_cmake_profile}")
-  add_custom_command(OUTPUT "${exp}"
+  # DEPENDS_EXPLICIT_ONLY: the listed tools/inputs are the full dep set;
+  # implicit deps (command outputs, CMAKE_COMMAND) must not retrigger
+  # this stamp on every configure.
+  add_custom_command(OUTPUT "${exp}" DEPENDS_EXPLICIT_ONLY
     BYPRODUCTS "${export_dir}/server.lib"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${export_dir}"
     # Full hermetic env: `cmake -E env` inherits the build shell's

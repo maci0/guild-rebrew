@@ -1256,6 +1256,58 @@ def test_toolchain_recipe_clone_is_commit_pinned() -> None:
     )
 
 
+def test_setup_verifies_toolchains_pin_not_just_presence() -> None:
+    # Presence alone passed setup with any checkout HEAD, so the same
+    # project commit could build a different compiler image after
+    # upstream moved. `make setup` must compare HEAD to the pinned
+    # commit before syncing, naming the checkout remedy.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    assert "rev-parse HEAD" in makefile
+    assert "not pinned 76a3dced0a44424c271df63cefc78dd10a918e8e" in makefile
+    assert makefile.index("rev-parse HEAD") < makefile.index("sync --frozen --extra dev")
+    # setup-python stays probe-free: it must not gain the toolchain check.
+    python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
+    recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
+    assert "rev-parse HEAD" not in recipe
+
+
+def test_custom_commands_use_explicit_only_deps() -> None:
+    # Without DEPENDS_EXPLICIT_ONLY, implicit deps on command outputs
+    # retrigger the CTL/RC/export stamps on unrelated configures.
+    clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
+    assert clients.count("DEPENDS_EXPLICIT_ONLY") >= 2
+    server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
+    assert "DEPENDS_EXPLICIT_ONLY" in server
+
+
+def test_gate_uses_pipefail_without_aborting_on_first_error() -> None:
+    # gate.sh deliberately runs without -e: every lane latches rc=1 and
+    # the gate prints GATE: FAIL at the end (test_gate_entry_point_*).
+    # Adding -e aborts on the first unguarded failure (e.g. `find cmake`
+    # in a fake tree) and loses that verdict line. pipefail stays so a
+    # piped failure is not masked.
+    gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
+    assert "set -uo pipefail" in gate
+    assert "set -euo pipefail" not in gate
+
+
+def test_buildinfo_records_clang_format_version() -> None:
+    # Buildinfo named cmake/compiler/rebrew but not the host formatter
+    # whose version gates the clang-format target (<18 reformats
+    # differently); a rebuild elsewhere could not see why output differed.
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    assert "clang_format=${_rebrew_clang_format_version}" in cmake
+    assert '"${_rebrew_clang_format}" --version' in cmake
+
+
+def test_documented_uvx_invocations_are_frozen() -> None:
+    # Bare `uvx` (docs-only cold-cache warm-up, cmake-format preview,
+    # cmake-annotate) resolved the tool environment fresh each run.
+    build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
+    assert "uvx --python 3.14.10" not in build
+    assert "uvx --frozen --python 3.14.10" in build
+
+
 def test_supp_object_set_verified_at_configure() -> None:
     # clients.cmake links every .obj in supp/; a stray file silently
     # entered the GoldTL image. Configure must fail unless documented set.
