@@ -24877,34 +24877,34 @@ measured_at = "2026-12-08T17:53:19+00:00"
 size = 46
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:48:11+00:00"
-file = "src/Develop/Units/Msx/msx_GetSampleStatus.c"
+updated_at = "2026-12-11T18:58:57+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSampleStatus"
 kind = "FUNCTION"
 name = "msx_GetSampleStatus"
 similarity = 100.0
 
 ["GOLD.0x0042be80".verification]
-source_hash = "8b0ffabd471ab5412422d1809c4d491caf27a99b6350bc55a1dd7475d14a60ca"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "390213f34ba19e7d7331b3c6c6f042327b4c3a674094c4f004bfbf0ffabad2ac"
 reference_size = "46"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "44832b2c81daf4bf1b0bd389a4af2dac87f2b49887aa9b1493a3c8adbc4df5a7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x42be80"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "4ed666bee7eacdd0c1ec55260613bf2e91e3efaaf1706a426f0de69c1d995588"
+input_hash = "b438d717d3ebe78148743389f4a40774e8c829df41a3452cf3e352bd27c6ca25"
 aligned_pairs = 21
 target_instructions = 21
 candidate_instructions = 21
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:53:19+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:38:13+00:00"
 
 ["GOLD.0x0042beb0"]
 size = 112
@@ -169188,134 +169188,156 @@ measured_at = "2026-12-08T17:52:15+00:00"
 ["GOLDTL.0x0042a8e0"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_GetSamplePlaybackRate.c"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:12+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSamplePlaybackRate"
 kind = "FUNCTION"
 name = "msx_GetSamplePlaybackRate"
 similarity = 100.0
 
 ["GOLDTL.0x0042a8e0".verification]
-source_hash = "a27e26743944e6752e18d238dd7a702edbca6ac8af9a56e7a9d804863b80f530"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "4b39bbd48f54939ab15ccc333ce9df0130a931ac47ebe30461a4fff8c4145561"
 reference_size = "54"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a8e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "25797de91f2e7ec65f8d3e3578d8adeb56042114231ac0642784fea93cc9e022"
+input_hash = "95ace2823c2114e44d29631fb45d302e422bda277ba6c616e7e0a20341cefb49"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
+[["GOLDTL.0x0042a8e0".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:27.986331+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042a8e0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:12.554690+00:00"
+updated_by = "test"
 ["GOLDTL.0x0042a920"]
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:56:06+00:00"
-file = "src/Develop/Units/Msx/msx_sample_setters.c"
+updated_at = "2026-12-11T19:01:01+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_SetSampleVolume"
 kind = "FUNCTION"
 name = "msx_SetSampleVolume"
 similarity = 100.0
 
 ["GOLDTL.0x0042a920".verification]
-source_hash = "b812198cb74f6d0e9022cff07ed3dedc50e07db8fadf161e739ba41717b2d326"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "595b499502f2d5f03188159681a325b502232b192bd44d94f88e2cac3aa4858c"
 reference_size = "53"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a920"
 context_hash = ""
 defines = "(none)"
-input_hash = "274fc7341fe0fc4b675f5875e7dcdc9c8f0d76270ea40fb50642375f35538360"
+input_hash = "c0497b4dc01f13f41ffc6b67f18fadfc76ca81e1f4cb279a91d663db32c60179"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 ["GOLDTL.0x0042a960"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_GetSampleVolume.c"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:12+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSampleVolume"
 kind = "FUNCTION"
 name = "msx_GetSampleVolume"
 similarity = 100.0
 
 ["GOLDTL.0x0042a960".verification]
-source_hash = "e029f878b40c3be4864b00bbbbc3c4c081d4c2fb477e789b69cba99dc8057ba3"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "b7350e12f1c9698c52d8b86b04ba127b10c20846755ff27624e7b81b0d79ad22"
 reference_size = "54"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a960"
 context_hash = ""
 defines = "(none)"
-input_hash = "551d6b811e52745441655dfb0abc98f90166a9a1ab6a8c757498394f6abf8fea"
+input_hash = "187af8406d046494cd0349551f871811c145b8c77335ea719aa529459b8ea07e"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
+[["GOLDTL.0x0042a960".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:28.097789+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042a960".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:12.647417+00:00"
+updated_by = "test"
 ["GOLDTL.0x0042a9a0"]
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:56:19+00:00"
-file = "src/Develop/Units/Msx/msx_sample_setters.c"
+updated_at = "2026-12-11T19:01:02+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_SetSamplePan"
 kind = "FUNCTION"
 name = "msx_SetSamplePan"
 similarity = 100.0
 
 ["GOLDTL.0x0042a9a0".verification]
-source_hash = "b812198cb74f6d0e9022cff07ed3dedc50e07db8fadf161e739ba41717b2d326"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "f8bea1b3de471c4f6f4ab1b17e8056ca12ea90aa556f1a7d0a3581bfd3a3e895"
 reference_size = "53"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a9a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b4cf33c582ee42784b4efa0a8583f653c319b822d8912bc45902008ba21c14d1"
+input_hash = "3eb0c4e26e501e020f4da6f6ad720a86af4df2390834522816bfcae6c0511cc8"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 [["GOLDTL.0x0042a9a0".status_history]]
 old_status = "RELOC"
@@ -169331,35 +169353,35 @@ updated_by = "verify"
 ["GOLDTL.0x0042a9e0"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_GetSamplePan.c"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:12+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSamplePan"
 kind = "FUNCTION"
 name = "msx_GetSamplePan"
 similarity = 100.0
 
 ["GOLDTL.0x0042a9e0".verification]
-source_hash = "97f7f58c596ec6237f21ded07d864de653643c805f7e19163dcdb579c32c40f3"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "43be12f077af5a81cc6f5458a177fd04f4af20a0c348291c54f9067e4e51e921"
 reference_size = "54"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a9e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "951d9293ef0a082b4f81af1eda4411b6e274c1b1f05f76132f3929c08f08197e"
+input_hash = "e40e6ece3b5e3fb2597614e602e38cbd96a3f5a47c6eace5c54bdc14ba14c2df"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 [["GOLDTL.0x0042a9e0".status_history]]
 old_status = "RELOC"
@@ -169372,38 +169394,50 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-04T03:20:51.149333+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0042a9e0".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:28.163593+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042a9e0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:12.752113+00:00"
+updated_by = "test"
 ["GOLDTL.0x0042aa20"]
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:56:34+00:00"
-file = "src/Develop/Units/Msx/msx_sample_setters.c"
+updated_at = "2026-12-11T19:01:02+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_SetSampleLoopCount"
 kind = "FUNCTION"
 name = "msx_SetSampleLoopCount"
 similarity = 100.0
 
 ["GOLDTL.0x0042aa20".verification]
-source_hash = "b812198cb74f6d0e9022cff07ed3dedc50e07db8fadf161e739ba41717b2d326"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "793d83ba992ae239c1e1e62f0b79601ace1f4089f45e7032077a64304ef02e25"
 reference_size = "53"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42aa20"
 context_hash = ""
 defines = "(none)"
-input_hash = "3f0d3fc1091cccc6fe5bc7e10e15bd51324d1d07b5776b14bf6955bc4e0a28f0"
+input_hash = "a46eded007c417db5f5128eb1be6bf23b954ff4010793c5782ab8f6615ebb82e"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 [["GOLDTL.0x0042aa20".status_history]]
 old_status = "RELOC"
@@ -169419,35 +169453,35 @@ updated_by = "verify"
 ["GOLDTL.0x0042aa60"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_GetSampleLoopCount.c"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:12+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSampleLoopCount"
 kind = "FUNCTION"
 name = "msx_GetSampleLoopCount"
 similarity = 100.0
 
 ["GOLDTL.0x0042aa60".verification]
-source_hash = "2ae1e4295e383cbe0515319f03cc2ef2b8f3053c6d39b786cd5ceeedccae3064"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "18ac637918fb503fff832f93c75fe47a619784ae10ce63cd93eb169589c551c0"
 reference_size = "54"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42aa60"
 context_hash = ""
 defines = "(none)"
-input_hash = "4e6543096f650e405b8ac180efda2a22652970ad83edbc4ad91de5cd88eac035"
+input_hash = "063cb7a060795922f268aa59d1f9ac66c7e699ba9b5135b7fb94ef46a9bbe738"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 [["GOLDTL.0x0042aa60".status_history]]
 old_status = "RELOC"
@@ -169460,71 +169494,83 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-04T03:20:51.149333+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0042aa60".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:28.200778+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042aa60".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:12.820665+00:00"
+updated_by = "test"
 ["GOLDTL.0x0042aaa0"]
 size = 46
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:48:11+00:00"
-file = "src/Develop/Units/Msx/msx_GetSampleStatus.c"
+updated_at = "2026-12-11T18:58:57+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSampleStatus"
 kind = "FUNCTION"
 name = "msx_GetSampleStatus"
 similarity = 100.0
 
 ["GOLDTL.0x0042aaa0".verification]
-source_hash = "8b0ffabd471ab5412422d1809c4d491caf27a99b6350bc55a1dd7475d14a60ca"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "4b72071ea49ee214488a6fccc24fb85ac0fd188ca97d7a2c219960ae06ccccf4"
 reference_size = "46"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42aaa0"
 context_hash = ""
 defines = "(none)"
-input_hash = "04ebb49e5b606376b071728ccfc6e571f4be9bccea92809674492df2743e54ac"
+input_hash = "a81adf9aab007dd016cec9f0149f549a77584206848ba19a3816b72aa122991b"
 aligned_pairs = 21
 target_instructions = 21
 candidate_instructions = 21
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 ["GOLDTL.0x0042ab10"]
 size = 54
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_GetSamplePosition.c"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:12+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSamplePosition"
 kind = "FUNCTION"
 name = "msx_GetSamplePosition"
 similarity = 100.0
 
 ["GOLDTL.0x0042ab10".verification]
-source_hash = "b2eb5e7cd45ee8eb04484f95c93dd1b2adb5d1ac16d2c77a305dc5d01a4b6dac"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "842c4424b770cb8ec30ac19c0213723e88ea0ef092c9dcbb1d900817e829f982"
 reference_size = "54"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42ab10"
 context_hash = ""
 defines = "(none)"
-input_hash = "d5b7ad7541372a2f716ce1820e90eb45fc9162118bbe8b9a9cedffd8ed0c7f0c"
+input_hash = "c0b1e57bcf78c8de27401a2f098de18c4f15c11022d6c3ca51c20ea3a4137bd7"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 [["GOLDTL.0x0042ab10".status_history]]
 old_status = "RELOC"
@@ -169537,38 +169583,50 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-04T03:20:51.149333+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0042ab10".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:28.289211+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042ab10".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:12.940510+00:00"
+updated_by = "test"
 ["GOLDTL.0x0042ab50"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_SetSampleMsPosition.c"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:13+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_SetSampleMsPosition"
 kind = "FUNCTION"
 name = "msx_SetSampleMsPosition"
 similarity = 100.0
 
 ["GOLDTL.0x0042ab50".verification]
-source_hash = "072bb7c3dfb68788c703e689a4c62b7ac79890a5e63cc240953b92048dc95b4f"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "57d08e999518ae3088e6b125a59541d76ebf2fdabdb69f4d6441a6a2c0628854"
 reference_size = "53"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42ab50"
 context_hash = ""
 defines = "(none)"
-input_hash = "a4d1db1071c3b0ec106c559837dbe8c3636e193b844d3898dc728786473e5d6c"
+input_hash = "fcdd92de36a5b5a2639488810c0561051fbe053699afc615dea99c9c7164af06"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:13+00:00"
 
 [["GOLDTL.0x0042ab50".status_history]]
 old_status = "RELOC"
@@ -169581,38 +169639,50 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-04T03:20:51.149333+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0042ab50".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:28.290969+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042ab50".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:13.000520+00:00"
+updated_by = "test"
 ["GOLDTL.0x0042ab90"]
 size = 53
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_RegisterSampleEosCallback.c"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:13+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_RegisterSampleEosCallback"
 kind = "FUNCTION"
 name = "msx_RegisterSampleEosCallback"
 similarity = 100.0
 
 ["GOLDTL.0x0042ab90".verification]
-source_hash = "894a165e4a43bd74ca47c57631e7bcd3f43908498766938ea8ea4dc801cb4d73"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "fc05f2024b6fc8dbc858f3e1aa57cd355a06aeb7d0ce656fef0d80a295869b73"
 reference_size = "53"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42ab90"
 context_hash = ""
 defines = "(none)"
-input_hash = "64024f861c547e8db82c38dfe7b215cb9754795abf367f1177879ed875b06604"
+input_hash = "cd59ce7caf6fb3945598b3baa7bf8732db0e3502c2f00d13bdbd964d44a4fef6"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:13+00:00"
 
 [["GOLDTL.0x0042ab90".status_history]]
 old_status = "RELOC"
@@ -169625,6 +169695,18 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-04T03:20:51.149333+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0042ab90".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:28.292424+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042ab90".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:13.043628+00:00"
+updated_by = "test"
 ["GOLDTL.0x0042abd0"]
 size = 112
 status = "RELOC"
@@ -915270,41 +915352,53 @@ changed_at = "2026-12-09T23:59:15.793643+00:00"
 updated_by = "test"
 ["GOLDTL.0x0042aad0"]
 size = 54
-file = "src/Develop/Units/Msx/msx_GetSamplePositionMs.c"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 symbol = "_msx_GetSamplePositionMs"
 name = "msx_GetSamplePositionMs"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "test"
+updated_at = "2026-12-11T19:20:12+00:00"
 status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x0042aad0".verification]
-source_hash = "22b30d0eeeb6f787e942ff3f3c6bc9f13e865ffe986dcfe0c29d3307832a5263"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "0fc864a6e636728e742b58b8bfb389518168b9eff252f39be070fb6283d95e30"
 reference_size = "54"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42aad0"
 context_hash = ""
 defines = "(none)"
-input_hash = "00b0d744f7f6f95e9558c186d7c9144537f5a91ad910ff15b3643ccc72b9ab03"
+input_hash = "ab6401ed3bac5589ae2f6d089f267e9080b7a64970f5e1d274914dd61d0664b7"
 aligned_pairs = 25
 target_instructions = 25
 candidate_instructions = 25
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 
 [["GOLDTL.0x0042aad0".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-25T12:03:54.109400+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042aad0".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T19:07:28.237338+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0042aad0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T19:20:12.918582+00:00"
 updated_by = "test"
 ["GOLDTL.0x004bae94"]
 size = 198
@@ -921532,11 +921626,11 @@ measured_at = "2026-12-08T17:52:15+00:00"
 ["GOLDTL.0x0042a8b0"]
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
-file = "src/Develop/Units/Msx/msx_SetSamplePlaybackRate.c"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSamplePlaybackRate"
 symbol = "_msx_SetSamplePlaybackRate"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_at = "2026-12-11T18:46:18+00:00"
 status = "RELOC"
 size = 44
 similarity = 100.0
@@ -921548,26 +921642,26 @@ changed_at = "2026-10-25T14:41:44.196468+00:00"
 updated_by = "verify"
 
 ["GOLDTL.0x0042a8b0".verification]
-source_hash = "42c301ae05f71a7c570b0d8c9c217dfbf09c96068d885165b659fd0311ebdc42"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "45f6dfa0611e330b550e4fff37194426af619b692832d40cc00ae92543fcd88b"
 reference_size = "44"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a8b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "98d7a7ca96ae076886bbcae6a5acc6af01ca93f0d7e5e448a139033c5cc84804"
+input_hash = "4df32334d4b04280975a6b2eb4d86e0d111b0e79156b1adad37980991294c275"
 aligned_pairs = 17
 target_instructions = 17
 candidate_instructions = 17
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:20:12+00:00"
 ["GOLDTL.0x00438fc0"]
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
@@ -1031943,37 +1032037,37 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:36+00:00"
 ["GOLDDE.0x00425170"]
-file = "src/Develop/Units/Msx/msx_GetSampleStatus.c"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_GetSampleStatus"
 kind = "FUNCTION"
 symbol = "_msx_GetSampleStatus"
 size = 46
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-11T18:58:57+00:00"
 
 ["GOLDDE.0x00425170".verification]
-source_hash = "8b0ffabd471ab5412422d1809c4d491caf27a99b6350bc55a1dd7475d14a60ca"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "bef21ce654c27bda7bc5c1461aefe94f82ae8b7c5d3252484e371eb2e0553e3c"
 reference_size = "46"
-headers_hash = "b659a13693b82e27f13cd288bc44828ac15d724fcbe3f15d7ab84c7573180af8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x425170"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "39b37ec4c1d847e5ae2f55ac7792968a8104fdee67f2bbd7971cfcb9c88a5505"
+input_hash = "3a24abe07f57ac3be5d6462eb1b1b3ad2be50dae57ff24e59e3b1a8fcf520ae9"
 aligned_pairs = 21
 target_instructions = 21
 candidate_instructions = 21
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:54:36+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:32:18+00:00"
 ["GOLDDE.0x00425470"]
 file = "src/Develop/Units/Msx/msx_GetStreamLengthMs.c"
 name = "msx_GetStreamLengthMs"
@@ -1032684,7 +1032778,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:36+00:00"
 ["GOLDDE.0x00425130"]
-file = "src/Develop/Units/Msx/msx_sample_setters.c"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSampleLoopCount"
 kind = "FUNCTION"
 symbol = "_msx_SetSampleLoopCount"
@@ -1032692,31 +1032786,31 @@ size = 53
 status = "RELOC"
 similarity = 100.0
 updated_by = "rehome"
-updated_at = "2026-12-08T05:56:34+00:00"
+updated_at = "2026-12-11T19:01:01+00:00"
 
 ["GOLDDE.0x00425130".verification]
-source_hash = "b812198cb74f6d0e9022cff07ed3dedc50e07db8fadf161e739ba41717b2d326"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "9cee6bf9b22d3d654ba16bd5d3daeeabfccfc7816e7249392783b0b5f731f891"
 reference_size = "53"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x425130"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "678d05759c733ea5758966537743bab538c0b4e5c481bc36ef7604d1d3be5897"
+input_hash = "28405b7edd8d387271be9fb5063fd2848438160d9fea54c4dedd44b241bee382"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:54:36+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:32:18+00:00"
 ["GOLDDE.0x004250f0"]
-file = "src/Develop/Units/Msx/msx_sample_setters.c"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSamplePan"
 kind = "FUNCTION"
 symbol = "_msx_SetSamplePan"
@@ -1032724,31 +1032818,31 @@ size = 53
 status = "RELOC"
 similarity = 100.0
 updated_by = "rehome"
-updated_at = "2026-12-08T05:56:19+00:00"
+updated_at = "2026-12-11T19:01:01+00:00"
 
 ["GOLDDE.0x004250f0".verification]
-source_hash = "b812198cb74f6d0e9022cff07ed3dedc50e07db8fadf161e739ba41717b2d326"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "89352da23e41a8a9f03139f5831c76e5378288d00ed7c90248d7c2023ec3f268"
 reference_size = "53"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4250f0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "ddfca9f84e93c647b317a002bf0e5c6c4c7c48f78ea769a071bed459af07cbeb"
+input_hash = "34bae54c646ba1131910763dc0f600022dc5016a78d6bf4b3d259b25b72e831a"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:54:36+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:32:18+00:00"
 ["GOLDDE.0x004250b0"]
-file = "src/Develop/Units/Msx/msx_sample_setters.c"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSampleVolume"
 kind = "FUNCTION"
 symbol = "_msx_SetSampleVolume"
@@ -1032756,29 +1032850,29 @@ size = 53
 status = "RELOC"
 similarity = 100.0
 updated_by = "rehome"
-updated_at = "2026-12-08T05:56:06+00:00"
+updated_at = "2026-12-11T19:01:01+00:00"
 
 ["GOLDDE.0x004250b0".verification]
-source_hash = "b812198cb74f6d0e9022cff07ed3dedc50e07db8fadf161e739ba41717b2d326"
+source_hash = "cd018da63962619e972062fa60ed43e73722edcc03803a76ccbfaa11492fc1b4"
 reference_hash = "538b1339c6df10e7069c5fb9d9d6f80e06a62ff164cf83d68ecd7a49d6c255d8"
 reference_size = "53"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "a5664830e30760cc980124dff1e6245ea58541a02f409bfd3f36c2be342d060f"
+compiler_hash = "ff28f92eef90c3f616c1a5c0875a10f38fb38bd5dc0c447d4bc8671a0abae727"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4250b0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "186ce908195873984da4bccaa3e7c63cf2e1eb8512e988ccba404088cb76f2de"
+input_hash = "ec41e56182cd2dd79c379d3f2919df27b93b320b5a04851d8dd7166a1842c3ff"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:54:36+00:00"
+writer = "test"
+measured_at = "2026-12-11T19:32:18+00:00"
 ["GOLDDE.0x00425380"]
 file = "src/Develop/Units/Msx/msx_SetStreamLoopCount.c"
 name = "msx_SetStreamLoopCount"
