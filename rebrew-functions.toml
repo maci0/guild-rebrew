@@ -37997,11 +37997,11 @@ measured_at = "2026-12-08T17:53:20+00:00"
 ["GOLD.0x00463860"]
 size = 3152
 updated_by = "rehome"
-updated_at = "2026-12-08T19:10:15+00:00"
-file = "src/Develop/Units/vfs/InflateClientBlocks.c"
-name = "InflateClientBlocks"
-symbol = "_InflateClientBlocks"
-kind = "FUNCTION"
+updated_at = "2026-12-11T12:50:42+00:00"
+file = "references/zlib-1.1.3/infblock.c"
+symbol = "_inflate_blocks"
+kind = "LIBRARY"
+name = "inflate_blocks"
 
 ["GOLD.0x00463860".verification]
 source_hash = "fb9334c9f71807d83fe25a5286f2b54a130f486c6d21be9fd37cb152bf64ab16"
@@ -38059,6 +38059,8 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00463860".binding_history.replacement]
 
+
+
 [["GOLD.0x00463860".binding_history]]
 action = "rebind"
 reason = "GOLD 0x00463860 is a current inventory function start (size unchanged) matching GOLDTL 0x0045fd70 InflateClientBlocks by import-related masked similarity; the 2026-10-24 extent-merge retire no longer applies"
@@ -38090,6 +38092,71 @@ file = "src/Develop/Units/vfs/InflateClientBlocks.c"
 name = "InflateClientBlocks"
 symbol = "_InflateClientBlocks"
 kind = "FUNCTION"
+
+
+[["GOLD.0x00463860".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 inflate_blocks in references/zlib-1.1.3/infblock.c; scoped copy in src/Develop/Units/vfs/InflateClientBlocks.c is verbatim library body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:48:43.348227+00:00"
+counterpart_va = 0
+
+["GOLD.0x00463860".binding_history.previous]
+size = 3152
+file = "src/Develop/Units/vfs/InflateClientBlocks.c"
+name = "InflateClientBlocks"
+symbol = "_InflateClientBlocks"
+kind = "FUNCTION"
+
+["GOLD.0x00463860".binding_history.previous.verification]
+source_hash = "fb9334c9f71807d83fe25a5286f2b54a130f486c6d21be9fd37cb152bf64ab16"
+reference_hash = "b726e842bf3b1ea54daab9f741e7d118f52da7c9672c68437915481fe87da91c"
+reference_size = "3152"
+headers_hash = "b6268ba2d8bc4ac0e5b93b979a1d4dad50a9edfda9634a874d3c67b5321649ef"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x463860"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "6f9af9f7733036af82efb54a7098256d00c4153d64970dba0a5f7a2224a8c442"
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00463860".binding_history.replacement]
+
+[["GOLD.0x00463860".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib-1.1.3/infblock.c provides _inflate_blocks."
+changed_at = "2026-12-11T12:50:42.623955+00:00"
+counterpart_va = 0
+
+["GOLD.0x00463860".binding_history.previous]
+size = 3152
+
+["GOLD.0x00463860".binding_history.previous.verification]
+source_hash = "fb9334c9f71807d83fe25a5286f2b54a130f486c6d21be9fd37cb152bf64ab16"
+reference_hash = "b726e842bf3b1ea54daab9f741e7d118f52da7c9672c68437915481fe87da91c"
+reference_size = "3152"
+headers_hash = "b6268ba2d8bc4ac0e5b93b979a1d4dad50a9edfda9634a874d3c67b5321649ef"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x463860"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "6f9af9f7733036af82efb54a7098256d00c4153d64970dba0a5f7a2224a8c442"
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00463860".binding_history.replacement]
+file = "references/zlib-1.1.3/infblock.c"
+symbol = "_inflate_blocks"
+kind = "LIBRARY"
+name = "inflate_blocks"
 ["GOLD.0x004644f0"]
 size = 57
 updated_by = "verify"
@@ -41117,13 +41184,7 @@ name = "unzReadCurrentFile"
 ["GOLD.0x00468610"]
 size = 31
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:15+00:00"
-file = "src/Develop/Units/vfs/unz_GetCurrentFilePosition.c"
-name = "unz_GetCurrentFilePosition"
-symbol = "_unz_GetCurrentFilePosition"
-kind = "FUNCTION"
-status = "EXACT"
-similarity = 100.0
+updated_at = "2026-12-11T12:31:35+00:00"
 
 ["GOLD.0x00468610".verification]
 source_hash = "9222e8bc0efcf564e1f1d409adaa521387a35e012fd01a2fd93cc7da9a414b9a"
@@ -41192,6 +41253,7 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00468610".binding_history.replacement]
 
+
 [["GOLD.0x00468610".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x468610 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold-only source from wave-0 src/Develop/Unassigned/GOLD.fcn_00468610.c, identifiers renamed to upstream's names; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -41223,6 +41285,45 @@ file = "src/Develop/Unassigned/GOLD.fcn_00468610.c"
 name = "fcn_00468610"
 symbol = "_fcn_00468610"
 kind = "FUNCTION"
+
+[["GOLD.0x00468610".binding_history]]
+action = "retire"
+reason = "stock minizip unzGetCurrentFileInfo in references/minizip/unzip.c; scoped copy in src/Develop/Units/vfs/unz_GetCurrentFilePosition.c is library wrapper body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:31:35.770192+00:00"
+counterpart_va = 0
+
+["GOLD.0x00468610".binding_history.previous]
+size = 31
+file = "src/Develop/Units/vfs/unz_GetCurrentFilePosition.c"
+name = "unz_GetCurrentFilePosition"
+symbol = "_unz_GetCurrentFilePosition"
+kind = "FUNCTION"
+status = "EXACT"
+similarity = 100.0
+
+["GOLD.0x00468610".binding_history.previous.verification]
+source_hash = "9222e8bc0efcf564e1f1d409adaa521387a35e012fd01a2fd93cc7da9a414b9a"
+reference_hash = "b3aa688a614c08bd49db6719cc415949018c528c054219dda20a6c2a1382f620"
+reference_size = "31"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x468610"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "7f7b2986f391b02cda117ac8b4f871290dd4dd9b7e52355a9cf3781748d10d70"
+aligned_pairs = 12
+target_instructions = 12
+candidate_instructions = 12
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-12-08T17:53:20+00:00"
+
+["GOLD.0x00468610".binding_history.replacement]
 ["GOLD.0x00468630"]
 size = 129
 updated_by = "test"
@@ -41420,13 +41521,7 @@ name = "unzGetFilePos"
 ["GOLD.0x00468700"]
 size = 82
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:15+00:00"
-file = "src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c"
-name = "unz_ReadCurrentFileMetadata"
-symbol = "_unz_ReadCurrentFileMetadata"
-kind = "FUNCTION"
-status = "RELOC"
-similarity = 100.0
+updated_at = "2026-12-11T12:34:40+00:00"
 
 ["GOLD.0x00468700".verification]
 source_hash = "63f88414330ea777de3724dbaf72dc0bf9e9de68e9b249716adb411dfcfcacd8"
@@ -41483,6 +41578,7 @@ measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x00468700".binding_history.replacement]
 
+
 [["GOLD.0x00468700".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x468700 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold-only source from wave-0 src/Develop/Unassigned/GOLD.fcn_00468700.c, identifiers renamed to upstream's names; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -41514,6 +41610,45 @@ file = "src/Develop/Unassigned/GOLD.fcn_00468700.c"
 name = "fcn_00468700"
 symbol = "_fcn_00468700"
 kind = "FUNCTION"
+
+[["GOLD.0x00468700".binding_history]]
+action = "retire"
+reason = "stock minizip unzReadCurrentFileInfo in references/minizip/unzip.c; scoped copy in src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c is library wrapper body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:34:40.722070+00:00"
+counterpart_va = 0
+
+["GOLD.0x00468700".binding_history.previous]
+size = 82
+file = "src/Develop/Units/vfs/unz_ReadCurrentFileMetadata.c"
+name = "unz_ReadCurrentFileMetadata"
+symbol = "_unz_ReadCurrentFileMetadata"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 100.0
+
+["GOLD.0x00468700".binding_history.previous.verification]
+source_hash = "63f88414330ea777de3724dbaf72dc0bf9e9de68e9b249716adb411dfcfcacd8"
+reference_hash = "7864ad34061c46fc7efe10367da6eac4fdc832bb5c159e7c033d24cb6f6530e1"
+reference_size = "82"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x468700"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "7aca5601e6a3ca7c9e245c4e89413d36c1a285cb754a1c9f60e7ca8bc051b26c"
+aligned_pairs = 35
+target_instructions = 35
+candidate_instructions = 35
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:53:20+00:00"
+
+["GOLD.0x00468700".binding_history.replacement]
 ["GOLD.0x00468760"]
 size = 19
 updated_by = "verify"
@@ -191861,14 +191996,12 @@ kind = "LIBRARY"
 name = "deflateParams"
 ["GOLDTL.0x0045dfd0"]
 size = 431
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:02:06+00:00"
-file = "src/Develop/Units/vfs/CopyClientDeflateStream.c"
-symbol = "_CopyClientDeflateStream"
-kind = "FUNCTION"
-name = "CopyClientDeflateStream"
-similarity = 100.0
+updated_at = "2026-12-11T12:21:22+00:00"
+file = "references/zlib-1.1.3/deflate.c"
+symbol = "_deflateCopy"
+kind = "LIBRARY"
+name = "deflateCopy"
 
 ["GOLDTL.0x0045dfd0".verification]
 source_hash = "24944dfd4648be0b1c4297bd7a458c48d19bbce6a908abf32f72097a169a1ea0"
@@ -191892,6 +192025,81 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:52:16+00:00"
 
+[["GOLDTL.0x0045dfd0".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 deflateCopy in references/zlib/deflate.c; scoped copy in src/Develop/Units/vfs/CopyClientDeflateStream.c is verbatim library body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:15:50.580529+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045dfd0".binding_history.previous]
+size = 431
+status = "RELOC"
+file = "src/Develop/Units/vfs/CopyClientDeflateStream.c"
+symbol = "_CopyClientDeflateStream"
+kind = "FUNCTION"
+name = "CopyClientDeflateStream"
+similarity = 100.0
+
+["GOLDTL.0x0045dfd0".binding_history.previous.verification]
+source_hash = "24944dfd4648be0b1c4297bd7a458c48d19bbce6a908abf32f72097a169a1ea0"
+reference_hash = "e70a516c354152c855d9bf8246fb7fcbc0430bb79637610ad22d11280a2d3f91"
+reference_size = "431"
+headers_hash = "a21e0f630ee1c71179ffb3578e963d4bf243aaa40e9b4a6fe0cd925dfa6cde6d"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45dfd0"
+context_hash = ""
+defines = "(none)"
+input_hash = "55d7896a128bc4e430aab8aa8233325cd565b5ccc34e69f30f1c1fd24f4fe27c"
+aligned_pairs = 158
+target_instructions = 158
+candidate_instructions = 158
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:52:16+00:00"
+
+["GOLDTL.0x0045dfd0".binding_history.replacement]
+
+[["GOLDTL.0x0045dfd0".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib-1.1.3/deflate.c provides _deflateCopy."
+changed_at = "2026-12-11T12:21:22.544103+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045dfd0".binding_history.previous]
+size = 431
+
+["GOLDTL.0x0045dfd0".binding_history.previous.verification]
+source_hash = "24944dfd4648be0b1c4297bd7a458c48d19bbce6a908abf32f72097a169a1ea0"
+reference_hash = "e70a516c354152c855d9bf8246fb7fcbc0430bb79637610ad22d11280a2d3f91"
+reference_size = "431"
+headers_hash = "a21e0f630ee1c71179ffb3578e963d4bf243aaa40e9b4a6fe0cd925dfa6cde6d"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45dfd0"
+context_hash = ""
+defines = "(none)"
+input_hash = "55d7896a128bc4e430aab8aa8233325cd565b5ccc34e69f30f1c1fd24f4fe27c"
+aligned_pairs = 158
+target_instructions = 158
+candidate_instructions = 158
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:52:16+00:00"
+
+["GOLDTL.0x0045dfd0".binding_history.replacement]
+file = "references/zlib-1.1.3/deflate.c"
+symbol = "_deflateCopy"
+kind = "LIBRARY"
+name = "deflateCopy"
 ["GOLDTL.0x0045e180"]
 size = 147
 updated_by = "verify"
@@ -192088,14 +192296,12 @@ kind = "LIBRARY"
 name = "deflate_stored"
 ["GOLDTL.0x0045e520"]
 size = 821
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:02:43+00:00"
-file = "src/Develop/Units/vfs/vfs_DeflateClientFast.c"
-symbol = "_vfs_DeflateClientFast"
-kind = "FUNCTION"
-name = "vfs_DeflateClientFast"
-similarity = 98.91304347826086
+updated_at = "2026-12-11T12:25:27+00:00"
+file = "references/zlib-1.1.3/deflate.c"
+symbol = "_deflate_fast"
+kind = "LIBRARY"
+name = "deflate_fast"
 
 ["GOLDTL.0x0045e520".verification]
 source_hash = "84e85f333ed36d89f80d1aaded7c26b2148bbbbbc1e795e524922192dd2632f5"
@@ -192130,6 +192336,82 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-10-19T05:12:46.782229+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x0045e520".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 deflate_fast in references/zlib-1.1.3/deflate.c; scoped copy in src/Develop/Units/vfs/vfs_DeflateClientFast.c is verbatim library body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:23:29.932467+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045e520".binding_history.previous]
+size = 821
+status = "RELOC"
+file = "src/Develop/Units/vfs/vfs_DeflateClientFast.c"
+symbol = "_vfs_DeflateClientFast"
+kind = "FUNCTION"
+name = "vfs_DeflateClientFast"
+similarity = 98.91304347826086
+
+["GOLDTL.0x0045e520".binding_history.previous.verification]
+source_hash = "84e85f333ed36d89f80d1aaded7c26b2148bbbbbc1e795e524922192dd2632f5"
+reference_hash = "65eac52c75d7c2668f07b159c1e08c5bf553f51f8563cd64e6a05b9a42928ea0"
+reference_size = "821"
+headers_hash = "a21e0f630ee1c71179ffb3578e963d4bf243aaa40e9b4a6fe0cd925dfa6cde6d"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45e520"
+context_hash = ""
+defines = "(none)"
+input_hash = "b0ba48c8c795024e41e5c77c54659dc7ef8d0cf2f1c2ef11810c15d4a72f292d"
+aligned_pairs = 273
+target_instructions = 276
+candidate_instructions = 276
+hunks = 3
+similarity = 98.91304347826086
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:52:16+00:00"
+
+["GOLDTL.0x0045e520".binding_history.replacement]
+
+[["GOLDTL.0x0045e520".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib-1.1.3/deflate.c provides _deflate_fast."
+changed_at = "2026-12-11T12:25:27.622508+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045e520".binding_history.previous]
+size = 821
+
+["GOLDTL.0x0045e520".binding_history.previous.verification]
+source_hash = "84e85f333ed36d89f80d1aaded7c26b2148bbbbbc1e795e524922192dd2632f5"
+reference_hash = "65eac52c75d7c2668f07b159c1e08c5bf553f51f8563cd64e6a05b9a42928ea0"
+reference_size = "821"
+headers_hash = "a21e0f630ee1c71179ffb3578e963d4bf243aaa40e9b4a6fe0cd925dfa6cde6d"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45e520"
+context_hash = ""
+defines = "(none)"
+input_hash = "b0ba48c8c795024e41e5c77c54659dc7ef8d0cf2f1c2ef11810c15d4a72f292d"
+aligned_pairs = 273
+target_instructions = 276
+candidate_instructions = 276
+hunks = 3
+similarity = 98.91304347826086
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:52:16+00:00"
+
+["GOLDTL.0x0045e520".binding_history.replacement]
+file = "references/zlib-1.1.3/deflate.c"
+symbol = "_deflate_fast"
+kind = "LIBRARY"
+name = "deflate_fast"
 ["GOLDTL.0x0045ee00"]
 size = 21
 note = "Stock zlib 1.1.3 gzio.c: complete 21 native bytes, typed operand controls and reachable flow match the target compiler/runtime. Canonical provider replaces copied or mislabeled helper; actual raw client link remains unverified."
@@ -194864,14 +195146,12 @@ name = "gzerror"
 symbol = "_gzerror"
 ["GOLDTL.0x0045fd70"]
 size = 3140
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T23:53:49+00:00"
-file = "src/Develop/Units/vfs/InflateClientBlocks.c"
-symbol = "_InflateClientBlocks"
-kind = "FUNCTION"
-name = "InflateClientBlocks"
-similarity = 97.7859778597786
+updated_by = "rehome"
+updated_at = "2026-12-11T12:29:07+00:00"
+file = "references/zlib-1.1.3/infblock.c"
+symbol = "_inflate_blocks"
+kind = "LIBRARY"
+name = "inflate_blocks"
 
 ["GOLDTL.0x0045fd70".verification]
 source_hash = "f9b9a8770beeeab598a171ef8c5709a0eaf48aec40192119359441e154a2a341"
@@ -194930,6 +195210,82 @@ old_status = "NEAR_MATCHING"
 new_status = "RELOC"
 changed_at = "2026-12-07T23:53:49.403381+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x0045fd70".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 inflate_blocks in references/zlib-1.1.3/infblock.c; scoped copy in src/Develop/Units/vfs/InflateClientBlocks.c is verbatim library body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:27:19.011561+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045fd70".binding_history.previous]
+size = 3140
+status = "RELOC"
+file = "src/Develop/Units/vfs/InflateClientBlocks.c"
+symbol = "_InflateClientBlocks"
+kind = "FUNCTION"
+name = "InflateClientBlocks"
+similarity = 97.7859778597786
+
+["GOLDTL.0x0045fd70".binding_history.previous.verification]
+source_hash = "f9b9a8770beeeab598a171ef8c5709a0eaf48aec40192119359441e154a2a341"
+reference_hash = "2643a454e73298c6f3747593d6bb8fe50eae63bac50ec31ea75fdc649ad87a8d"
+reference_size = "3140"
+headers_hash = "fef0f81b605ca24fe2d2aa774658f6329d99a0b14bf85ab96d62fce05ecd069f"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45fd70"
+context_hash = ""
+defines = "(none)"
+input_hash = "6126637daa1929c78034fea1a432e8676fec5531b13ed6862490b8755e4f67dc"
+aligned_pairs = 1060
+target_instructions = 1070
+candidate_instructions = 1098
+hunks = 11
+similarity = 97.7859778597786
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:52:16+00:00"
+
+["GOLDTL.0x0045fd70".binding_history.replacement]
+
+[["GOLDTL.0x0045fd70".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib-1.1.3/infblock.c provides _inflate_blocks."
+changed_at = "2026-12-11T12:29:07.443637+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0045fd70".binding_history.previous]
+size = 3140
+
+["GOLDTL.0x0045fd70".binding_history.previous.verification]
+source_hash = "f9b9a8770beeeab598a171ef8c5709a0eaf48aec40192119359441e154a2a341"
+reference_hash = "2643a454e73298c6f3747593d6bb8fe50eae63bac50ec31ea75fdc649ad87a8d"
+reference_size = "3140"
+headers_hash = "fef0f81b605ca24fe2d2aa774658f6329d99a0b14bf85ab96d62fce05ecd069f"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x45fd70"
+context_hash = ""
+defines = "(none)"
+input_hash = "6126637daa1929c78034fea1a432e8676fec5531b13ed6862490b8755e4f67dc"
+aligned_pairs = 1060
+target_instructions = 1070
+candidate_instructions = 1098
+hunks = 11
+similarity = 97.7859778597786
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:52:16+00:00"
+
+["GOLDTL.0x0045fd70".binding_history.replacement]
+file = "references/zlib-1.1.3/infblock.c"
+symbol = "_inflate_blocks"
+kind = "LIBRARY"
+name = "inflate_blocks"
 ["GOLDTL.0x00460a00"]
 size = 49
 updated_by = "test"
@@ -1028090,15 +1028446,13 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:35+00:00"
 ["GOLDDE.0x00453040"]
-file = "src/Develop/Units/vfs/vfs_DeflateClientFast.c"
-name = "vfs_DeflateClientFast"
-kind = "FUNCTION"
-symbol = "_vfs_DeflateClientFast"
 size = 821
-status = "RELOC"
-similarity = 98.91304347826086
 updated_by = "rehome"
-updated_at = "2026-12-06T09:02:43+00:00"
+updated_at = "2026-12-11T12:59:23+00:00"
+file = "references/zlib-1.1.3/deflate.c"
+symbol = "_deflate_fast"
+kind = "LIBRARY"
+name = "deflate_fast"
 
 ["GOLDDE.0x00453040".verification]
 source_hash = "84e85f333ed36d89f80d1aaded7c26b2148bbbbbc1e795e524922192dd2632f5"
@@ -1028121,16 +1028475,90 @@ similarity = 98.91304347826086
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-08T17:54:37+00:00"
-["GOLDDE.0x00454550"]
-file = "src/Develop/Units/vfs/InflateClientBlocks.c"
-name = "InflateClientBlocks"
+
+[["GOLDDE.0x00453040".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 deflate_fast in references/zlib-1.1.3/deflate.c; scoped copy in src/Develop/Units/vfs/vfs_DeflateClientFast.c is verbatim library body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:57:19.898569+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00453040".binding_history.previous]
+file = "src/Develop/Units/vfs/vfs_DeflateClientFast.c"
+name = "vfs_DeflateClientFast"
 kind = "FUNCTION"
-symbol = "_InflateClientBlocks"
-size = 3140
+symbol = "_vfs_DeflateClientFast"
+size = 821
 status = "RELOC"
-similarity = 96.49522075557579
-updated_by = "test"
-updated_at = "2026-12-07T23:54:13+00:00"
+similarity = 98.91304347826086
+
+["GOLDDE.0x00453040".binding_history.previous.verification]
+source_hash = "84e85f333ed36d89f80d1aaded7c26b2148bbbbbc1e795e524922192dd2632f5"
+reference_hash = "668e5e3487921e4c8009ff988d54dcc6ac3fd34fbe151c7a6cc4a2c0dba765ee"
+reference_size = "821"
+headers_hash = "a21e0f630ee1c71179ffb3578e963d4bf243aaa40e9b4a6fe0cd925dfa6cde6d"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x453040"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "97e384628863d812d98a68528c01b9985dbaa998d2d54f83a6a11014e18e3449"
+aligned_pairs = 273
+target_instructions = 276
+candidate_instructions = 276
+hunks = 3
+similarity = 98.91304347826086
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:54:37+00:00"
+
+["GOLDDE.0x00453040".binding_history.replacement]
+
+[["GOLDDE.0x00453040".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib-1.1.3/deflate.c provides _deflate_fast."
+changed_at = "2026-12-11T12:59:23.784044+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00453040".binding_history.previous]
+size = 821
+
+["GOLDDE.0x00453040".binding_history.previous.verification]
+source_hash = "84e85f333ed36d89f80d1aaded7c26b2148bbbbbc1e795e524922192dd2632f5"
+reference_hash = "668e5e3487921e4c8009ff988d54dcc6ac3fd34fbe151c7a6cc4a2c0dba765ee"
+reference_size = "821"
+headers_hash = "a21e0f630ee1c71179ffb3578e963d4bf243aaa40e9b4a6fe0cd925dfa6cde6d"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x453040"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "97e384628863d812d98a68528c01b9985dbaa998d2d54f83a6a11014e18e3449"
+aligned_pairs = 273
+target_instructions = 276
+candidate_instructions = 276
+hunks = 3
+similarity = 98.91304347826086
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:54:37+00:00"
+
+["GOLDDE.0x00453040".binding_history.replacement]
+file = "references/zlib-1.1.3/deflate.c"
+symbol = "_deflate_fast"
+kind = "LIBRARY"
+name = "deflate_fast"
+["GOLDDE.0x00454550"]
+size = 3140
+updated_by = "rehome"
+updated_at = "2026-12-11T12:54:52+00:00"
+file = "references/zlib-1.1.3/infblock.c"
+symbol = "_inflate_blocks"
+kind = "LIBRARY"
+name = "inflate_blocks"
 
 ["GOLDDE.0x00454550".verification]
 source_hash = "f9b9a8770beeeab598a171ef8c5709a0eaf48aec40192119359441e154a2a341"
@@ -1028165,6 +1028593,82 @@ old_status = "NEAR_MATCHING"
 new_status = "RELOC"
 changed_at = "2026-12-07T23:54:13.794860+00:00"
 updated_by = "test"
+
+[["GOLDDE.0x00454550".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 inflate_blocks in references/zlib-1.1.3/infblock.c; scoped copy in src/Develop/Units/vfs/InflateClientBlocks.c is verbatim library body, attribute as LIBRARY"
+changed_at = "2026-12-11T12:52:40.550397+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00454550".binding_history.previous]
+file = "src/Develop/Units/vfs/InflateClientBlocks.c"
+name = "InflateClientBlocks"
+kind = "FUNCTION"
+symbol = "_InflateClientBlocks"
+size = 3140
+status = "RELOC"
+similarity = 96.49522075557579
+
+["GOLDDE.0x00454550".binding_history.previous.verification]
+source_hash = "f9b9a8770beeeab598a171ef8c5709a0eaf48aec40192119359441e154a2a341"
+reference_hash = "499a75bb7918fc01078b6685ec1210ca3a519cfc57e2ac1cc7863ef635729837"
+reference_size = "3140"
+headers_hash = "fef0f81b605ca24fe2d2aa774658f6329d99a0b14bf85ab96d62fce05ecd069f"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x454550"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "b815757301e99e902e5fb7ce9047bd6ac545037d4548ac37aa015ad21a59069e"
+aligned_pairs = 1060
+target_instructions = 1099
+candidate_instructions = 1098
+hunks = 11
+similarity = 96.49522075557579
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:54:37+00:00"
+
+["GOLDDE.0x00454550".binding_history.replacement]
+
+[["GOLDDE.0x00454550".binding_history]]
+action = "rebind"
+reason = "Compiled library source references/zlib-1.1.3/infblock.c provides _inflate_blocks."
+changed_at = "2026-12-11T12:54:52.502177+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00454550".binding_history.previous]
+size = 3140
+
+["GOLDDE.0x00454550".binding_history.previous.verification]
+source_hash = "f9b9a8770beeeab598a171ef8c5709a0eaf48aec40192119359441e154a2a341"
+reference_hash = "499a75bb7918fc01078b6685ec1210ca3a519cfc57e2ac1cc7863ef635729837"
+reference_size = "3140"
+headers_hash = "fef0f81b605ca24fe2d2aa774658f6329d99a0b14bf85ab96d62fce05ecd069f"
+compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x454550"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "b815757301e99e902e5fb7ce9047bd6ac545037d4548ac37aa015ad21a59069e"
+aligned_pairs = 1060
+target_instructions = 1099
+candidate_instructions = 1098
+hunks = 11
+similarity = 96.49522075557579
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-08T17:54:37+00:00"
+
+["GOLDDE.0x00454550".binding_history.replacement]
+file = "references/zlib-1.1.3/infblock.c"
+symbol = "_inflate_blocks"
+kind = "LIBRARY"
+name = "inflate_blocks"
 ["GOLDDE.0x00455e50"]
 file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
 name = "vfs_InflateClientStream"
