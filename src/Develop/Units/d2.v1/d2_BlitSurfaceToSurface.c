@@ -29,7 +29,6 @@ int d2_UnlockSurface(BlitSurf* s);
 int d2_BlitSurfaceCore(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst);
 int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int unused);
 
-/* ADDRESS: GOLD 0x00479470 */
 /* ADDRESS: GOLDTL 0x00476620 */
 /* ADDRESS: GOLDDE 0x004689d0 */
 void d2_BlitSurfaceToSurface(int x, int y, int width, int height, int src, int sx, int sy, int dst)
