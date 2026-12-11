@@ -211,7 +211,7 @@ if command -v uv >/dev/null 2>&1; then
         fi
     done
     if command -v shellcheck >/dev/null 2>&1; then
-        if ! shellcheck scripts/gate.sh .githooks/pre-push > .scratch/gate-shellcheck.log 2>&1; then
+        if ! { shellcheck --shell=bash scripts/gate.sh && shellcheck --shell=sh .githooks/pre-push; } > .scratch/gate-shellcheck.log 2>&1; then
             echo "REGRESSION: shellcheck failed (see .scratch/gate-shellcheck.log)"
             cat .scratch/gate-shellcheck.log
             rc=1

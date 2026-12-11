@@ -63,9 +63,12 @@ line-length = 100
 # calls stay but a new unscoped use fails. DOC is on (the individual
 # stable D rules below); the preview-only D rules stay off.
 # Still off, with sites counted at probe time: D103 (docstrings on
-# public functions), FBT001/FBT002,
+# public functions), FBT001/FBT002, COM812 (231 sites),
 # PLC0415, PLR2004 (magic values are idiomatic here: exit codes,
 # argv indices, column limits), T201 (scripts print by design).
+# D203/D213 stay off: they conflict with the tree's D212 summary style.
+# The PLC/PLR singles, COM818/COM819, D204/D206/D207/D208/D418/D419 and
+# T203 above were probed with `--extend-select` (zero findings).
 # D101/PERF401 pass (9 class docstrings + 12 extend sites fixed at
 # enable time, verified with `ruff check --select PERF401,D101`).
 # PERF101/PERF203 pass outright (verified with
@@ -80,15 +83,15 @@ line-length = 100
 # it fails). D212 is the tree's docstring-summary style; D213 conflicts.
 select = [
   "E", "F", "W", "I", "UP", "B", "SIM",
-  "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "DJ", "DTZ",
+  "A", "AIR", "ANN", "ARG", "ASYNC", "BLE", "C4", "C901", "COM818", "COM819", "DJ", "DTZ",
   "EM", "ERA", "EXE", "FA", "FAST", "FBT003", "FIX", "FLY", "FURB", "G", "ICN", "INT", "ISC", "LOG", "N", "NPY", "PD", "PERF101", "PERF102", "PERF203", "PERF401", "PERF402", "PERF403", "PGH", "PIE", "PT",
-  "PLC0206", "PLC0414", "PLC3002", "PLE", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1704", "PLR1711", "PLR1714", "PLR1716", "PLR5501",
+  "PLC0105", "PLC0131", "PLC0132", "PLC0205", "PLC0206", "PLC0207", "PLC0208", "PLC0414", "PLC1802", "PLC2401", "PLC2403", "PLC3002", "PLE", "PLR0124", "PLR0133", "PLR0206", "PLR0402", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1701", "PLR1704", "PLR1708", "PLR1711", "PLR1714", "PLR1716", "PLR1722", "PLR1730", "PLR1733", "PLR1736", "PLR2044", "PLR5501",
   "PLW", "PTH", "PTH123", "PYI", "Q", "RET", "RSE", "RUF100",
-  "RUF", "S", "SLF", "SLOT", "T10", "TC", "TD", "TID", "TRY",
+  "RUF", "S", "SLF", "SLOT", "T10", "T203", "TC", "TD", "TID", "TRY",
   "YTT", "D100", "D101", "D102", "D104", "D105", "D106", "D107",
-  "D200", "D201", "D202", "D210", "D211", "D212", "D214", "D215",
+  "D200", "D201", "D202", "D204", "D206", "D207", "D208", "D210", "D211", "D212", "D214", "D215",
   "D205", "D209", "D300", "D301", "D400", "D401", "D402", "D403", "D404", "D405", "D406", "D407", "D413",
-  "D408", "D409", "D410", "D411", "D412", "D414", "D415", "D416", "D417",
+  "D408", "D409", "D410", "D411", "D412", "D414", "D415", "D416", "D417", "D418", "D419",
 ]
 # E501 is on at the cap (100). The 14 files below carry legacy lines over
 # it (89 sites, verified isolated at line-length 100); scoped per-file so
@@ -109,43 +112,110 @@ max-returns = 18
 # the former tests/test_gate.py TC002 scoped ignore is gone with it.
 # C4, FA, N, PT, TRY002 and the RUF006-RUF071 singles above pass on
 # scripts+tests (verified with `ruff check --select`); N802/T019-era sites
-# were fixed at enable time. PT018 (composite assertions) stays out via the
-# per-file-ignores below: those sites assert related fields of one object
-# together, where splitting would repeat the lookup. S101 ignores below are
-# likewise scoped, not blanket.
+# were fixed at enable time. PT018 (composite assertions) stays scoped
+# per-file below (only files with sites): those sites assert related
+# fields of one object together, where splitting would repeat the lookup.
+# S101 on tests/** is by design (tests assert); script S603/S607 are
+# listed per file with sites, not as a scripts/** blanket.
 # Tests assert by design; the scripts sites are internal invariant checks on
 # already-validated local inputs (type_records.py narrows JSON shapes,
 # type_messages.py checks its own generated tables). Local tooling shells out
 # to git/rebrew/clang/uv with fixed argv and no shell, so S603/S607 stay
 # scoped to those trees instead of silencing the category everywhere.
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["PT018", "S101", "S603", "S607"]
-"scripts/type_records.py" = ["PT018", "S101", "E501"]
+"tests/**" = ["S101"]
+"tests/test_build_modes.py" = ["PT018", "S607"]
+"tests/test_check_c89_hygiene.py" = ["S603"]
+"tests/test_check_gate_configs.py" = ["PT018", "S603"]
+"tests/test_consolidate_decls.py" = ["S603", "E501"]
+"tests/test_cross_import_live.py" = ["PT018"]
+"tests/test_de_dedupe_anchors.py" = ["S603"]
+"tests/test_de_port_edits.py" = ["S603", "S607"]
+"tests/test_de_replay_usage.py" = ["S603", "S607", "E501"]
+"tests/test_drop_default_callconv.py" = ["S603"]
+"tests/test_drop_duplicate_decls.py" = ["S603"]
+"tests/test_drop_unused_externs.py" = ["S603"]
+"tests/test_flirt_markers.py" = ["PT018"]
+"tests/test_gate.py" = ["S603", "S607", "E501"]
+"tests/test_precommit_filters.py" = ["S603", "S607"]
+"tests/test_type_command_records.py" = ["S603"]
+"tests/test_type_messages.py" = ["S603", "E501"]
+"tests/test_type_records.py" = ["S603", "E501"]
+"scripts/type_records.py" = ["PT018", "S101", "E501", "S603"]
 "scripts/type_messages.py" = ["S101", "E501"]
-"scripts/**" = ["S603", "S607"]
+"scripts/check_gate_configs.py" = ["S603"]
+"scripts/de_port_edits.py" = ["S603", "S607", "E501"]
+"scripts/de_replay_fixups.py" = ["S603", "S607", "E501"]
+"scripts/de_replay_map.py" = ["S603", "S607"]
+"scripts/drop_duplicate_decls.py" = ["S603", "S607", "E501"]
+"scripts/drop_unused_externs.py" = ["S603", "S607"]
+"scripts/link_worktree_original.py" = ["S607"]
+"scripts/refresh_readme_status.py" = ["S603", "E501"]
 "scripts/consolidate_decls.py" = ["E501"]
-"scripts/de_port_edits.py" = ["E501"]
-"scripts/de_replay_fixups.py" = ["E501"]
 "scripts/drop_default_callconv.py" = ["E501"]
-"scripts/drop_duplicate_decls.py" = ["E501"]
 "scripts/gen_import_includes.py" = ["E501"]
-"scripts/refresh_readme_status.py" = ["E501"]
-"tests/test_consolidate_decls.py" = ["E501"]
-"tests/test_de_replay_usage.py" = ["E501"]
-"tests/test_gate.py" = ["E501"]
-"tests/test_type_messages.py" = ["E501"]
-"tests/test_type_records.py" = ["E501"]
 
 [tool.ty.environment]
 python-version = "3.15"
 extra-paths = ["scripts"]
 
 [tool.ty.rules]
-# Only strict rule in ty 1.3.0; every invocation passes
-# `--error-on-warning`, so warnings block like errors (ty has no
-# strict-mode flag; this config is the strictest the pinned version
-# exposes). Untyped defs are already covered: ruff ANN is selected.
+# Every invocation passes `--error-on-warning`, so warnings block like
+# errors (ty has no strict-mode flag). All warn/ignore-default rules are
+# promoted to "error" except three probed failing today:
+# truthiness-test-of-none-union (40 sites), unsound-assignment (6) and
+# unsound-return (8) -- enable each once its sites are fixed. Untyped
+# defs are already covered: ruff ANN is selected.
 redundant-condition-strict = "error"
+ambiguous-protocol-member = "error"
+blanket-ignore-comment = "error"
+deprecated = "error"
+disjoint-cast = "error"
+division-by-zero = "error"
+dynamic-function-decorator-return = "error"
+experimental-syntax = "error"
+ineffective-final = "error"
+invalid-enum-member-annotation = "error"
+invalid-ignore-comment = "error"
+invalid-legacy-positional-parameter = "error"
+invalid-named-tuple-override = "error"
+mismatched-enum-name = "error"
+mismatched-namedtuple-name = "error"
+mismatched-newtype-name = "error"
+mismatched-paramspec-name = "error"
+mismatched-sentinel-name = "error"
+mismatched-type-alias-name = "error"
+mismatched-typeddict-name = "error"
+mismatched-typevar-name = "error"
+mismatched-typevartuple-name = "error"
+missing-direct-dependency = "error"
+missing-override-decorator = "error"
+missing-type-argument = "error"
+possibly-missing-attribute = "error"
+possibly-missing-implicit-call = "error"
+possibly-missing-import = "error"
+possibly-missing-submodule = "error"
+possibly-unresolved-reference = "error"
+pydantic-discarded-extra-argument = "error"
+redundant-cast = "error"
+redundant-condition = "error"
+redundant-final-classvar = "error"
+renamed-rule-in-ignore-comment = "error"
+single-overload = "error"
+subclass-of-dataclass-with-order = "error"
+suspicious-type-is-narrowing = "error"
+truthiness-test-of-callable = "error"
+truthiness-test-of-iterable = "error"
+undefined-reveal = "error"
+unknown-rule-in-ignore-comment = "error"
+unresolved-global = "error"
+unsupported-base = "error"
+unsupported-dynamic-base = "error"
+unused-awaitable = "error"
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
+useless-overload-body = "error"
+unsound-yield = "error"
 
 [tool.ty.src]
 include = ["scripts", "tests"]

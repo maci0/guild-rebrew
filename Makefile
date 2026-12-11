@@ -69,7 +69,7 @@ lint: ## Run the whole-tree checks: ruff, black --check, ty, c89 hygiene, gate-c
 	$(UV) run --no-sync --frozen python scripts/check_c89_hygiene.py --check
 	$(UV) run --no-sync --frozen python scripts/check_gate_configs.py
 	@for sh in scripts/gate.sh .githooks/pre-push; do bash -n "$$sh" || exit 1; done
-	@if command -v shellcheck >/dev/null 2>&1; then shellcheck scripts/gate.sh .githooks/pre-push; else echo "shellcheck not found -- sudo apt-get install shellcheck (bash -n above is not shellcheck)"; exit 1; fi
+	@if command -v shellcheck >/dev/null 2>&1; then shellcheck --shell=bash scripts/gate.sh && shellcheck --shell=sh .githooks/pre-push; else echo "shellcheck not found -- sudo apt-get install shellcheck (bash -n above is not shellcheck)"; exit 1; fi
 	@if command -v pre-commit >/dev/null 2>&1; then pre-commit run cmake-lint --all-files; else echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck"; exit 1; fi
 
 fmt-check: ## Check Python formatting (black)

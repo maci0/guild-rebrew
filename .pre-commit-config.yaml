@@ -28,15 +28,21 @@ repos:
         types_or: [c, c++]
         args: ['--config-file=.clang-tidy']
 
-    # Shell scripts: gate.sh and the pre-push hook only; make lint and the
-    # server gate run the same shellcheck on both, so hook, `make lint`
-    # and gate agree. Missing shellcheck fails the commit (no --no-verify
-    # path in the hooks themselves).
-    -   id: shellcheck
-        name: shellcheck
-        entry: shellcheck
+    # Shell scripts: gate.sh (bash) and the pre-push hook (POSIX sh) only;
+    # each file carries its dialect so hook, `make lint` and gate agree
+    # without shellcheck guessing from the shebang (pre-push guessed bash
+    # before). Missing shellcheck fails the commit (no --no-verify path
+    # in the hooks themselves).
+    -   id: shellcheck-bash
+        name: shellcheck (gate.sh, bash)
+        entry: shellcheck --shell=bash
         language: system
-        files: '^(scripts/gate\.sh|\.githooks/pre-push)$'
+        files: '^scripts/gate\.sh$'
+    -   id: shellcheck-sh
+        name: shellcheck (pre-push, sh)
+        entry: shellcheck --shell=sh
+        language: system
+        files: '^\.githooks/pre-push$'
 
     # Catches reversing work that duplicates a linked library. Byte-level, so
     # it does not depend on function names matching. The stock archive is

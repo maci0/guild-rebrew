@@ -93,7 +93,8 @@ def test_config_is_valid_and_blocks_parse() -> None:
         "cmake-lint",
         "clang-format",
         "clang-tidy",
-        "shellcheck",
+        "shellcheck-bash",
+        "shellcheck-sh",
         "no-library-code",
         "black",
         "ruff",
@@ -145,8 +146,10 @@ def test_shell_scripts_select_shellcheck_hook() -> None:
     # make lint and the server gate run shellcheck on both scripts; the
     # pre-commit hook must select the same pair so green-local cannot
     # diverge from the gate on a shell edit.
-    assert "shellcheck" in _selected("scripts/gate.sh")
-    assert "shellcheck" in _selected(".githooks/pre-push")
+    assert "shellcheck-bash" in _selected("scripts/gate.sh")
+    assert "shellcheck-sh" in _selected(".githooks/pre-push")
+    assert "shellcheck-sh" not in _selected("scripts/gate.sh")
+    assert "shellcheck-bash" not in _selected(".githooks/pre-push")
     assert "gate-configs" in _selected("scripts/gate.sh")
 
 
@@ -218,7 +221,7 @@ def test_gate_covers_every_hook_or_records_why_not() -> None:
         "ty check scripts tests --error-on-warning",
         "check_c89_hygiene.py --check",
         "check_gate_configs.py",
-        "shellcheck scripts/gate.sh .githooks/pre-push",
+        "shellcheck --shell=bash scripts/gate.sh && shellcheck --shell=sh .githooks/pre-push",
         "cmake-lint --config-files=.cmake-format.json",
     ):
         assert needle in gate, needle

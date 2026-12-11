@@ -13,8 +13,10 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 #include "rebrew_globals.h"
 
 #ifdef __clang__
+#pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
+#pragma clang diagnostic pop
 #endif
 
 
@@ -1386,8 +1388,10 @@ uint gv_ExAllocGraveyardWorker(void*);
 uint ahm_ExAllocAlchemist(void*);
 
 #ifdef __clang__
+#pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #pragma clang diagnostic ignored "-Wint-to-void-pointer-cast"
+#pragma clang diagnostic pop
 #endif
 
 int ahm_CheckFlag(void*);
