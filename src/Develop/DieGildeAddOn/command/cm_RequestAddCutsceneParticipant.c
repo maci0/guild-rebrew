@@ -3,10 +3,10 @@ int cm_EnqueueClientPacket(void *);
 /* ADDRESS: GOLDTL 0x004c59e0 */
 int cm_RequestAddCutsceneParticipant(int a1, int a2)
 {
-    char buf[0x9c];
+	char buf[0x9c];
 
-    buf[0] = 0x29;
-    *(int *)(buf + 0x10) = a1;
-    *(int *)(buf + 0x14) = a2;
-    return cm_EnqueueClientPacket(buf);
+	buf[0] = 0x29;
+	*(int*) (buf + 0x10) = a1;
+	*(int*) (buf + 0x14) = a2;
+	return cm_EnqueueClientPacket(buf);
 }
