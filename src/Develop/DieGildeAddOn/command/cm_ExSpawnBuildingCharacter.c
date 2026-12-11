@@ -1,6 +1,3 @@
-
-
-
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004b8110 */

@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
