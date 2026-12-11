@@ -350,8 +350,10 @@ name = "msx_SetNamedSampleFileFn"
 kind = "GLOBAL"
 type = "MSX_SET_NAMED_SAMPLE_FILE_FN"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-12-08T14:43:10+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T18:11:14+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLD.0x005eb360".verification]
 status = "DISPLACED"
@@ -507,11 +509,11 @@ file = "src/Develop/Units/Msx/client_sound.h"
 name = "dbl_0_0254"
 kind = "GLOBAL"
 type = "const double"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T18:18:40+00:00"
 section = ".rdata"
 size = 8
-status = "EXACT"
+storage_kind = "literal"
 
 ["GOLD.0x005eba10".verification]
 status = "EXACT"
@@ -4501,8 +4503,9 @@ name = "sb_NullSampleBank"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:16:14+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T18:23:43+00:00"
+size = 324
 
 ["GOLD.0x014607c0".verification]
 status = "DISPLACED"
@@ -4516,8 +4519,9 @@ name = "sb_DummyVoice"
 kind = "GLOBAL"
 type = "SOUND_VOICE"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:10:19+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T18:22:41+00:00"
+size = 48
 
 ["GOLD.0x01460a20".verification]
 status = "DISPLACED"
@@ -4909,8 +4913,10 @@ name = "msx_SetNamedSampleFileFn"
 kind = "GLOBAL"
 type = "MSX_SET_NAMED_SAMPLE_FILE_FN"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-12-08T14:43:10+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T18:12:38+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDTL.0x00662398".verification]
 status = "DISPLACED"
@@ -23851,8 +23857,9 @@ name = "tp_VideoListHead"
 section = ".data"
 kind = "GLOBAL"
 note = "Inferred legacy video-list head identity. Native 31/34-byte searches and all head DIR32 slots in the shared allocator/unlinker agree on this address. Canonical declaration is opaque struct Node pointer. Complete backing allocation and native storage owner remain unknown; no size, file, type or backing claimed. Evidence .scratch/goal100-video-lookups/measurement.json."
-updated_by = "rename"
-updated_at = "2026-11-28T12:08:13+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T18:15:56+00:00"
+size = 4
 
 ["GOLD.0x006323a4".verification]
 status = "DISPLACED"
@@ -30526,7 +30533,8 @@ type = "const double"
 section = ".rdata"
 size = 8
 updated_by = "data"
-updated_at = "2026-12-08T13:08:38+00:00"
+updated_at = "2026-12-11T18:19:49+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005f6d48"]
 kind = "DATA"
@@ -30568,6 +30576,9 @@ measured_at = "2026-12-09T04:50:32+00:00"
 kind = "GLOBAL"
 name = "tp_VideoListHead"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-11T18:17:22+00:00"
 
 ["GOLDTL.0x00662074"]
 kind = "GLOBAL"
@@ -30715,12 +30726,18 @@ kind = "GLOBAL"
 name = "sb_DummyVoice"
 type = "SOUND_VOICE"
 section = ".data"
+size = 48
+updated_by = "data"
+updated_at = "2026-12-11T18:25:45+00:00"
 
 ["GOLDTL.0x014cb980"]
 kind = "GLOBAL"
 name = "sb_NullSampleBank"
 type = "char[]"
 section = ".data"
+size = 324
+updated_by = "data"
+updated_at = "2026-12-11T18:26:44+00:00"
 
 ["GOLD.0x014607b0"]
 kind = "GLOBAL"
@@ -32632,7 +32649,8 @@ type = "const double"
 section = ".rdata"
 size = 8
 updated_by = "data"
-updated_at = "2026-12-08T13:08:44+00:00"
+updated_at = "2026-12-11T18:21:09+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x0065f030"]
 kind = "GLOBAL"
@@ -32903,6 +32921,9 @@ kind = "GLOBAL"
 name = "sb_DummyVoice"
 type = "SOUND_VOICE"
 section = ".data"
+size = 48
+updated_by = "data"
+updated_at = "2026-12-11T18:28:00+00:00"
 
 ["GOLDDE.0x00661098"]
 kind = "GLOBAL"
@@ -32918,6 +32939,9 @@ kind = "GLOBAL"
 name = "sb_NullSampleBank"
 type = "char[]"
 section = ".data"
+size = 324
+updated_by = "data"
+updated_at = "2026-12-11T18:29:07+00:00"
 
 ["GOLDDE.0x00623dd8"]
 kind = "GLOBAL"
@@ -33050,8 +33074,10 @@ kind = "GLOBAL"
 name = "msx_SetNamedSampleFileFn"
 type = "MSX_SET_NAMED_SAMPLE_FILE_FN"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-12-08T14:43:10+00:00"
+updated_by = "data"
+updated_at = "2026-12-11T18:14:21+00:00"
+storage_kind = "import"
+size = 4
 
 ["GOLDDE.0x00615394"]
 kind = "GLOBAL"

@@ -159,7 +159,7 @@ int msx_FindSampleIndex(int key);
 #ifndef REBREW_SERVER
 void SetMasterVolume(int vol);
 extern int msx_ActiveAmbientTrackIdx;
-extern char msx_AmbientVolume[];
+extern int msx_AmbientVolume;
 extern unsigned char msx_AudioExtraSettings[4];
 extern int msx_Initialized;
 extern int msx_LastLocationCheckTick;

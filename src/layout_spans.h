@@ -234,7 +234,7 @@ extern unsigned char g_before_g_type_adjustments_secondary[0x4];
 
 extern unsigned char g_before_g_const_2[0x4];
 
-extern const float g_const_neg_1_0f;
+extern const float g_const_neg_1_0;
 
 extern const float g_const_1_over_252;
 
