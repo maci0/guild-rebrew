@@ -22,7 +22,7 @@
  */
 
 #pragma pack(push, 1)
-/* // SIZE 0x24d */
+/* SIZE 0x24d */
 typedef struct BUILDING_PROTOTYPE {
     unsigned char category;                /* 0x000 */
     char name[0x20];                       /* 0x001..0x020 */

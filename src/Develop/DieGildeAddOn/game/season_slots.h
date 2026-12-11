@@ -13,7 +13,7 @@ typedef struct {
     unsigned char unk_01[3];
     float value;
 } SEASON_SLOT_ENTRY;
-/* // SIZE 0x8 */
+/* SIZE 0x8 */
 
 typedef struct {
     unsigned short objekt_id;
@@ -30,13 +30,13 @@ typedef struct {
     SEASON_SLOT_ENTRY entries[4];
     unsigned char unk_60[0x20];
 } SEASON_SLOT;
-/* // SIZE 0x80 */
+/* SIZE 0x80 */
 
 typedef struct {
     int unk_00, unk_04, unk_08, unk_0c;
     SEASON_SLOT slots[85];
 } SEASON_TABLE;
-/* // SIZE 0x2a90 */
+/* SIZE 0x2a90 */
 
 extern SEASON_TABLE gm_SeasonTable[];
 
@@ -70,13 +70,13 @@ typedef struct MARKET_STOCK_SLOT {
         } detailed;
     } tail;
 } MARKET_STOCK_SLOT;
-/* // SIZE 0x80 */
+/* SIZE 0x80 */
 
 typedef struct MARKET_STOCK_TABLE {
     unsigned char unk_000[0x10];    /* 0x0000..0x000f */
     MARKET_STOCK_SLOT slots[0x55];  /* 0x0010..0x2a8f */
 } MARKET_STOCK_TABLE;
-/* // SIZE 0x2a90 */
+/* SIZE 0x2a90 */
 
 /* First-slot interior view of gm_SeasonTable; not an allocation. */
 extern char gm_MarketStockTable[];

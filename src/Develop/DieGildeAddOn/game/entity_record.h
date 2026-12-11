@@ -83,7 +83,7 @@ typedef struct ENTITY_RECORD {
 extern char gm_EntitySlotTable[];
 
 /* Proposed separate field view; do not use as a second allocation. */
-/* // SIZE 0x21c */
+/* SIZE 0x21c */
 typedef struct ENTITY_RECORD_VIEW {
     unsigned short entity_index;          /* 0x000, 2 bytes: self index; 0xffff is unused */
     unsigned char  entity_type;           /* 0x002, 1 byte: entity state/type; equality tests 6 and 7 */
