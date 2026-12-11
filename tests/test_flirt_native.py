@@ -85,10 +85,10 @@ def test_flirt_lookalike_soabi_would_fail_not_skip(monkeypatch: pytest.MonkeyPat
     # 3.15 on a non-lookalike platform with no qualified wheel skips
     # (source archive is the requirement), never fails.
     monkeypatch.setattr(platform, "machine", lambda: "ppc64le")
-    with pytest.raises(pytest.skip.Exception):  # type: ignore[attr-defined]
+    with pytest.raises(pytest.skip.Exception):
         test_qualified_flirt_module_hash()
     # Non-3.15 lookalike platform also skips.
     monkeypatch.setattr(platform, "machine", lambda: "x86_64")
     monkeypatch.setattr(sys, "version_info", (3, 14, 0, "final", 0))
-    with pytest.raises(pytest.skip.Exception):  # type: ignore[attr-defined]
+    with pytest.raises(pytest.skip.Exception):
         test_qualified_flirt_module_hash()

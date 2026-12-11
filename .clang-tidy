@@ -27,20 +27,43 @@
 # remaining bugprone/misc/performance groups stay off -- MSVC headers
 # and __int64 fail host-clang parse before findings on most TUs, so
 # enabling them would manufacture parse noise, not coverage.
+# The ten bugprone checks added below probed clean on 60- and 80-file
+# random spreads (with -Isrc parsing) alongside the named probes; the
+# six checks above still fire on those spreads, so they stay off.
 Checks: >
   -*,
+  bugprone-assert-side-effect,
   bugprone-branch-clone,
   bugprone-infinite-loop,
+  bugprone-macro-parentheses,
+  bugprone-macro-repeated-side-effects,
+  bugprone-multiple-statement-macro,
+  bugprone-string-literal-with-embedded-nul,
   bugprone-suspicious-semicolon,
+  bugprone-suspicious-string-compare,
+  bugprone-swapped-arguments,
+  bugprone-too-small-loop-variable,
+  bugprone-undefined-memory-manipulation,
+  bugprone-unhandled-self-assignment,
   bugprone-unused-return-value,
   misc-redundant-expression,
   readability-duplicate-include,
   readability-redundant-inline-specifier,
   readability-simplify-boolean-expr
 WarningsAsErrors: >
+  bugprone-assert-side-effect,
   bugprone-branch-clone,
   bugprone-infinite-loop,
+  bugprone-macro-parentheses,
+  bugprone-macro-repeated-side-effects,
+  bugprone-multiple-statement-macro,
+  bugprone-string-literal-with-embedded-nul,
   bugprone-suspicious-semicolon,
+  bugprone-suspicious-string-compare,
+  bugprone-swapped-arguments,
+  bugprone-too-small-loop-variable,
+  bugprone-undefined-memory-manipulation,
+  bugprone-unhandled-self-assignment,
   bugprone-unused-return-value,
   misc-redundant-expression,
   readability-duplicate-include,

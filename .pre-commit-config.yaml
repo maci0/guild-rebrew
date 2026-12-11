@@ -35,12 +35,12 @@ repos:
     # in the hooks themselves).
     -   id: shellcheck-bash
         name: shellcheck (gate.sh, bash)
-        entry: shellcheck --shell=bash
+        entry: shellcheck --shell=bash --enable=check-extra-masked-returns
         language: system
         files: '^scripts/gate\.sh$'
     -   id: shellcheck-sh
         name: shellcheck (pre-push, sh)
-        entry: shellcheck --shell=sh
+        entry: shellcheck --shell=sh --enable=check-extra-masked-returns
         language: system
         files: '^\.githooks/pre-push$'
 

@@ -39678,3 +39678,5 @@ leads with `make setup-python` and names the section and pin before
 `test_documented_bootstrap_order_is_runnable`. Verification: `make lint`
 green; `make test` baseline 268 passed before edits. Decision owner:
 contributor-path lane (AUTO_FIX).
+
+- 2026-12-11 linter-posture pass: baseline ruff/black defects fixed (EM102/TRY003 in gen_import_includes.py, ANN001 + black rewrap in test_build_modes.py); ten bugprone clang-tidy checks enabled as warnings-as-errors after clean 60/80-file spread probes (assert-side-effect, macro-parentheses, macro-repeated-side-effects, multiple-statement-macro, string-literal-with-embedded-nul, suspicious-string-compare, swapped-arguments, too-small-loop-variable, undefined-memory-manipulation, unhandled-self-assignment); shellcheck check-extra-masked-returns enabled in hook/gate/Makefile with its four SC2312 sites extracted; two unused type ignores removed from test_flirt_native.py. Evidence: ruff/black/ty/shellcheck/gate-configs clean; affected pytest files pass. Decision owner: linters review lane (AUTO_FIX).

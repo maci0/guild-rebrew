@@ -224,7 +224,10 @@ def test_gate_covers_every_hook_or_records_why_not() -> None:
         "ty check scripts tests --error-on-warning",
         "check_c89_hygiene.py --check",
         "check_gate_configs.py",
-        "shellcheck --shell=bash scripts/gate.sh && shellcheck --shell=sh .githooks/pre-push",
+        (
+            "shellcheck --shell=bash --enable=check-extra-masked-returns scripts/gate.sh"
+            " && shellcheck --shell=sh --enable=check-extra-masked-returns .githooks/pre-push"
+        ),
         "cmake-lint --config-files=.cmake-format.json",
     ):
         assert needle in gate, needle

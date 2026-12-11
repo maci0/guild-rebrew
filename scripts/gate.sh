@@ -211,7 +211,7 @@ if command -v uv >/dev/null 2>&1; then
         fi
     done
     if command -v shellcheck >/dev/null 2>&1; then
-        if ! { shellcheck --shell=bash scripts/gate.sh && shellcheck --shell=sh .githooks/pre-push; } > .scratch/gate-shellcheck.log 2>&1; then
+        if ! { shellcheck --shell=bash --enable=check-extra-masked-returns scripts/gate.sh && shellcheck --shell=sh --enable=check-extra-masked-returns .githooks/pre-push; } > .scratch/gate-shellcheck.log 2>&1; then
             echo "REGRESSION: shellcheck failed (see .scratch/gate-shellcheck.log)"
             cat .scratch/gate-shellcheck.log
             rc=1
@@ -279,7 +279,8 @@ step_started=${SECONDS:-0}
 # Delete the output so this run must link it; check the build exit status too.
 rm -f build/server.dll
 build_rc=0
-cmake --build build --config Release --parallel "$(nproc)" > .scratch/gate-build.log 2>&1 || build_rc=$?
+jobs_count=$(nproc) || jobs_count=1
+cmake --build build --config Release --parallel "$jobs_count" > .scratch/gate-build.log 2>&1 || build_rc=$?
 # Count from the failure class, not MSVC printed wording: MSVC wording is the
 # exit code's job; this line only names how many errors the log holds.
 # Anchored at line start (after an optional `file(line) : ` prefix) so a
@@ -330,7 +331,8 @@ step_started=${SECONDS:-0}
 # jobs=8 governs direct `rebrew test/verify` compiles. Matching the two would
 # oversubscribe an 8-core host set for the project default; the gate owns its
 # lanes and names them here so the split is visible, not accidental.
-if ! rebrew verify --no-cache --functions --jobs "$(nproc)" --text --raw-link --data --whole-binary \
+jobs_count=$(nproc) || jobs_count=1
+if ! rebrew verify --no-cache --functions --jobs "$jobs_count" --text --raw-link --data --whole-binary \
         --built build/server.dll --json --target server.dll > .scratch/gate-verify.json; then
     echo "REGRESSION: upstream verification failed (see .scratch/gate-verify.json)"
     rc=1
@@ -551,7 +553,8 @@ step_done "per-file toolchain pins"
 echo "== deliverable vs reference, byte for byte"
 step_started=${SECONDS:-0}
 if cmp -s original/Server/server.dll build/server.dll; then
-    echo "raw link is byte-identical to the reference ($(stat -c %s build/server.dll) bytes)"
+    built_size=$(stat -c %s build/server.dll) || built_size=unknown
+    echo "raw link is byte-identical to the reference ($built_size bytes)"
     echo "residue 0, baseline 0 held"
     echo "raw-link .data 0, baseline 0 held"
     echo "OBJECTIVE GAP: 0 bytes between the raw link and the reference"
@@ -563,7 +566,9 @@ elif [ ! -f original/Server/server.dll ] || [ ! -f build/server.dll ]; then
 else
     echo "REGRESSION: the deliverable differs from the reference"
     cmp original/Server/server.dll build/server.dll | head -3
-    echo "  size: reference $(stat -c %s original/Server/server.dll), built $(stat -c %s build/server.dll)"
+    ref_size=$(stat -c %s original/Server/server.dll) || ref_size=unknown
+    built_size=$(stat -c %s build/server.dll) || built_size=unknown
+    echo "  size: reference $ref_size, built $built_size"
     rc=1
 fi
 
