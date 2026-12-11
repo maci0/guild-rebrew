@@ -3665,10 +3665,10 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T14:25:27+00:00"
-storage_kind = "object"
-size = 54472
-note = "First slot view of gm_SeasonTable at +0x10; native stride 0x2a90, 5 tables; extent 0xd4c8 bounded by g_entity_type_table at +0xd4c0; char[] view, client owner unresolved (SERVER g_town_records 54480 equivalent)."
+updated_at = "2026-12-11T20:52:37+00:00"
+storage_kind = "alias"
+size = 54464
+note = "Interior view at gm_SeasonTable+0x10; extent 54464 (0xd4c0) to g_entity_type_table; 5*0x2a90-0x10 parent extent; no separate allocation, owner unresolved in client layout (SERVER alias of g_town_records)."
 
 ["GOLD.0x007d6a70".verification]
 status = "DISPLACED"
@@ -7936,10 +7936,10 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T14:24:58+00:00"
-storage_kind = "object"
-size = 54472
-note = "First slot view of gm_SeasonTable at +0x10; native stride 0x2a90, 5 tables; extent 0xd4c8 to lpGebaeudePROT; char[] view, client owner unresolved (SERVER g_town_records 54480 equivalent)."
+updated_at = "2026-12-11T20:54:40+00:00"
+storage_kind = "alias"
+size = 54464
+note = "Interior view at gm_SeasonTable+0x10; extent 54464 (0xd4c0) to lpGebaeudePROT; 5*0x2a90-0x10 parent extent; no separate allocation, owner unresolved in client layout (SERVER alias of g_town_records)."
 
 ["GOLDTL.0x0085ab90".verification]
 status = "DISPLACED"
@@ -34808,11 +34808,11 @@ kind = "GLOBAL"
 name = "gm_MarketStockTable"
 type = "char[]"
 section = ".data"
-storage_kind = "object"
-size = 54472
-note = "First slot of gm_SeasonTable (season*0x2a90+0x10); extent 0xd4c8 to lpGebaeudePROT per native stride; char[] view, owner unresolved in client layout."
+storage_kind = "alias"
+size = 54464
+note = "Interior view at gm_SeasonTable+0x10; extent 54464 (0xd4c0) to lpGebaeudePROT; 5*0x2a90-0x10 parent extent; no separate allocation, owner unresolved in client layout (SERVER alias of g_town_records)."
 updated_by = "data"
-updated_at = "2026-12-11T14:24:27+00:00"
+updated_at = "2026-12-11T20:56:17+00:00"
 
 ["GOLDDE.0x00618a70"]
 kind = "GLOBAL"
