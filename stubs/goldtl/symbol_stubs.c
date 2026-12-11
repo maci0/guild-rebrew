@@ -4361,11 +4361,6 @@ void __cdecl amt_UpdateEntityLinks(int a, int b)
 {
 }
 
-int __cdecl crt_toupper(int current_char)
-{
-	return 0;
-}
-
 int __cdecl d2_InitScreenControls(int a, char* b)
 {
 	return 0;
