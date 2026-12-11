@@ -43,7 +43,7 @@ int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 		msg[4] = 0xf;
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id;
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
-		msg[0x36] = 2;
+		((HE_MESSAGE_HEADER*) msg)->f_36.c = 2;
 		*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (msg + 0x28), 0, 0, 1);
 		*(int*) (msg + 0x58) = *(int*) (cart + 2);

@@ -7,14 +7,14 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_InWorldHud;
 
-unsigned char* gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void main_ExitToFrameHandler(void*);
-void amt_ReleaseEntityOffices(unsigned char*, int);
+void amt_ReleaseEntityOffices(char*, int);
 
 /* ADDRESS: GOLDDE 0x004bae70 */
 int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* x, char* out)
 {
-	unsigned char* e;
+	ENTITY_SLOT* e;
 	int v;
 
 	e = gm_LookupEntityRecordById(x->f_10);
@@ -25,12 +25,12 @@ int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* x, char* out)
 	}
 	if (e == 0)
 		return 1;
-	v = e[0x1b1] + x->f_14;
-	e[0x1b1] = MIN(MAX(v, 0), 0xff);
-	e[0x1b1] = MAX(0, e[0x1b1]);
-	if (((ENTITY_SLOT*) e)->entity_index.u16 == gm_LocalPlayerSlot && gm_InWorldHud != 0 && e[0x1b1] > 0)
+	v = e->f_1b1.u8 + x->f_14;
+	e->f_1b1.u8 = MIN(MAX(v, 0), 0xff);
+	e->f_1b1.u8 = MAX(0, e->f_1b1.u8);
+	if (e->entity_index.u16 == gm_LocalPlayerSlot && gm_InWorldHud != 0 && e->f_1b1.u8 > 0)
 		main_ExitToFrameHandler(d2_RunWorldHudLoop);
-	amt_ReleaseEntityOffices(e, x->f_18);
+	amt_ReleaseEntityOffices((char*) e, x->f_18);
 	if (out != 0)
 		out[0] = 1;
 	return 0;

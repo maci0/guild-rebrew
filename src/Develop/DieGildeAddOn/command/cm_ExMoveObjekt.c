@@ -23,7 +23,7 @@ int cm_ExMoveObjekt(char* command, char* result)
 	if (dyn != 0)
 		src = (char**) (dyn + 0x5d);
 	else if (exist != 0)
-		src = (char**) (((char *) exist) + 0x14);
+		src = (char**) &exist->children;
 	else
 		src = (char**) (stat + 0x178);
 	*(int*) (command + 0x10) = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x10));
@@ -32,7 +32,7 @@ int cm_ExMoveObjekt(char* command, char* result)
 	if (dyn != 0)
 		dst = (char**) (dyn + 0x5d);
 	else if (exist != 0)
-		dst = (char**) (((char *) exist) + 0x14);
+		dst = (char**) &exist->children;
 	else
 		dst = (char**) (stat + 0x178);
 	key = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x18));

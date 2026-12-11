@@ -1,13 +1,14 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern int dd_LineVertexCount;
 
-struct vertex_41b5f0 {
+/* SIZE 0x14 */
+typedef struct DD_LINE_VERTEX {
 	float x;
 	float y;
 	float z;
 	float rhw;
 	int color;
-};
+} DD_LINE_VERTEX;
 
 extern char dd_LineVertexData[];
 
@@ -54,17 +55,17 @@ void dd_Line(int x1, int y1, int x2, int y2, int color)
 		ReportClientMessage("dd_Line called w/o dd_BeginLines!");
 	}
 	if (dd_LineVertexCount < 0x40) {
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].x = x1;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].y = y1;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].color = color;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].x = x1;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].y = y1;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].color = color;
 		dd_LineVertexCount++;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].x = x2;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].y = y2;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
-		(*(struct vertex_41b5f0**)dd_LineVertexData)[dd_LineVertexCount].color = color;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].x = x2;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].y = y2;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].z = 0.0f;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].rhw = 1.0f;
+		(*(DD_LINE_VERTEX**)dd_LineVertexData)[dd_LineVertexCount].color = color;
 		dd_LineVertexCount++;
 	} else {
 		ReportClientMessage("Too many lines in dd_Line(): Increase dd_MAX_LINES in d8_vesa.c!");

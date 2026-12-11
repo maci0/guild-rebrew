@@ -25,7 +25,7 @@ int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
 		return 1;
 	if (e->f_e != 1)
 		return 1;
-	gm_RemoveObjectByType(((char *) f) + 0x14, request->f_14);
+	gm_RemoveObjectByType((char*) &f->children, request->f_14);
 	if (result != 0)
 		*result = 1;
 	return 0;
