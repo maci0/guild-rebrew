@@ -17,6 +17,7 @@ void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(int, int, int, char*);
 void d3_TransformPoint(char*, char*, char*);
 
+/* ADDRESS: GOLD 0x004c99b0 */
 /* ADDRESS: GOLDTL 0x004ca560 */
 /* ADDRESS: GOLDDE 0x004b7d40 */
 int cm_ExChrGotoSceneObject(char* x, char* out)
