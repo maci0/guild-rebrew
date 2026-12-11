@@ -13,6 +13,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 void ch_UseGate(char*, char*, char*, int, int, int);
+int sprintf(char*, char*, ...);
 char* strupr(char*);
 
 /* ADDRESS: GOLD 0x004ca8a0 */

@@ -7,6 +7,7 @@
 
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLDTL 0x004c5310 */
 void cm_SendAllocObjekt(int a1, unsigned short a2, char* data)
 {
 	char buf[0x9c];
