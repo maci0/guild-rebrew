@@ -47,7 +47,7 @@ int cm_SendCutCommand51(int, void*);
 int cm_RequestChTalkAction(char*, int, int, char*);
 unsigned int cut_ExecuteCombatAttack(int, unsigned int, int);
 int sprintf(char*, char*, ...);
-int _ftol(void);
+int __ftol(void);
 
 typedef struct TaskRec {
 	int type;		/* 0x00 */

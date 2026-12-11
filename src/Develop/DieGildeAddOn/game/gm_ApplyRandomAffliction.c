@@ -6,7 +6,7 @@ int gm_GetKindRecord(int, int*);
 void cm_BeginPacketFieldDelta(unsigned short*, int);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
-int _ftol(void);
+int __ftol(void);
 
 typedef struct {
 	unsigned int b0 : 14;

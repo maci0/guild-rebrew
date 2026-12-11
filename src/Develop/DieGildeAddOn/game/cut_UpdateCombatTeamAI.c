@@ -10,7 +10,7 @@ int d3_TransformPoint(char* a, char* b, void* c);
 char d3sm_3D2SuperMap(int a, void* b, void* c, void* d, void* e);
 int cm_SendUpdateCutsceneEntitySlot(int a, void* b);
 float gm_GetEntityHealthRatio(char* s);
-int _ftol(float v);
+int __ftol(void);
 void* memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x004d7fa0 */

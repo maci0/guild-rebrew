@@ -5,7 +5,7 @@ int gm_CalcBuildingCost(char* e, int k);
 int gm_SumQueryEntryValues(int a, char b);
 int ai_PrepareBuildSite(int action, char* e, int a, char* b, char* c, int d);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
-int _ftol(void);
+int __ftol(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct { unsigned char unknown00[0x247]; unsigned char level; unsigned char unknown248[5]; } BUILDING_ROW;

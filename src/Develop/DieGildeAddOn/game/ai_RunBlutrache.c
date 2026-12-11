@@ -3,7 +3,7 @@
 ENTITY_SLOT*gm_LookupEntityRecordById(int);
 void gm_ModifyHealth(int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
-int _ftol(void);
+int __ftol(void);
 void cm_RequestCopyEntityData(int, int, int, int);
 void he_ShowZigeunerGroupMessage(void *, int, int *);
 

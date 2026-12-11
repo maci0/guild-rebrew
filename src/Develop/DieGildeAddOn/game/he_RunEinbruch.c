@@ -50,7 +50,7 @@ int gm_GetBuildingTechEffect(char*, int, int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 int gm_RandomMod(int);
 double gm_RandomFloat01(void);
-int _ftol(void);
+int __ftol(void);
 int sprintf(char*, const char*, ...);
 void he_FreeAction(char*);
 int he_HasNoActiveAction0x62(char*);

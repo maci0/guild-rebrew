@@ -20,7 +20,7 @@ char *gm_FindRecordById(int);
 
 int gm_CheckEntityType(char *);
 unsigned short gm_RandomMod(int);
-int _ftol(void);
+int __ftol(void);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void cm_AppendPacketFieldDelta(int, int, int, char *);
 void cm_RequestChangeAttribute(void);

@@ -10,7 +10,7 @@ int cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 int cm_SendSellObjekt(int a1, int a2, int a3, int a4, char a5, int a6);
 float gm_GetSeasonPrice(int id, unsigned char a);
 unsigned int cut_RandMod(unsigned int n);
-int _ftol(void);
+int __ftol(void);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char* entity);
 

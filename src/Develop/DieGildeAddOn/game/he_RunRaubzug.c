@@ -51,7 +51,7 @@ void gm_GetScaledEntitySkill(char*, int);
 void gm_EvalEntityInventoryValue(char*, int*);
 float gm_GetSeasonPrice(int, unsigned char);
 int he_HasNoActiveAction0x62(char*);
-int _ftol(void);
+int __ftol(void);
 OBJECT_INSTANCE* gm_QueryEntities(int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);

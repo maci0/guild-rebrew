@@ -8,7 +8,7 @@ extern int g_6653bc;
 extern unsigned char gm_ActiveTownIndex;
 
 void gm_RandomizeIntArray(int, int *);
-int _ftol(void);
+int __ftol(void);
 int gm_RandomMod(int);
 int gm_GetRangeStatId(int, int);
 int gm_IsInRange(int);

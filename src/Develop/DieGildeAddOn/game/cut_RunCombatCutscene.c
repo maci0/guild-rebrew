@@ -71,7 +71,7 @@ void gm_CalcEntityInventoryStats(int, Query*);
 int gm_StartFilteredEntitySearch(int, int, int);
 float gm_CalcCombatStrength(Ent*);
 char gm_CheckCombatGearWear(char* entity);
-int _ftol(void);
+int __ftol(void);
 unsigned short gm_RandomMod(int);
 float gm_ApplyEntityHealthDelta(unsigned short, int);
 void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG*);

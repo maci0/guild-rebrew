@@ -25,7 +25,7 @@ int gm_LookupSlot170ByKey(int);
 void gm_GetArtilleryLimits(char*, int*, int*);
 float gm_GetCannonPowerScale(char*);
 int gm_SolveBallisticTrajectory(void*, void*, void*, void*, void*, void*, void*, void*, void*);
-int _ftol(void);
+int __ftol(void);
 float gm_CalcArtilleryVolleyCost(int, int, int);
 int gm_CanFireCannonShot(int, int, int, int, void*, void*);
 int gm_SumQueryEntryValues(int, unsigned char);

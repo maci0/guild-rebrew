@@ -61,7 +61,7 @@ void d3_ReleaseUnusedSceneObjects();
 int lc_GetGebaeudeBauplatz(void*, int);
 int gm_LookupEntityRecordById(int);
 int io_FormatTextBuffer(char*, int, ...);
-int _ftol();
+int __ftol(void);
 int sprintf(char*, char*, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 double sqrt(double);
