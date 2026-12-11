@@ -12,6 +12,7 @@
 0x004ad1b0  # amt_SetSpecialOfficeIndex (GOLD) -> amt_SelectedSpecialOfficeIdx
 0x00423e70  # msx_SetAudioFadeDuration (GOLD) -> msx_TrackFadeDuration
 0x0049b610  # amt_SetSpecialOfficeIndex (GOLDDE) -> SPECIAL_OFFICE_INDEX
+0x0041d160  # msx_SetFadeDuration (GOLDDE) -> FADE_DURATION
 0x004b3b30  # gm_SetMissionOverrideFlag (GOLDTL) -> g_7728d8
 0x0057e860  # d2_PauseTutorialUpdates (GOLDTL) -> d2_TutorialPaused
 0x0057e870  # d2_ResumeTutorialUpdates (GOLDTL) -> d2_TutorialPaused
