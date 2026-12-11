@@ -1,11 +1,13 @@
-/* cm_ExExitToFrameLoop -- main_ExitToFrameHandler(0x53bd80); if(arg2) *arg2=1; return 0. */
+/* cm_ExExitToFrameLoop -- exits to the client frame loop; if(result) *result=1; return 0. */
 
+void main_RunGameLoop(void);
 int main_ExitToFrameHandler(int);
 
+/* ADDRESS: GOLD 0x004c8990 */
 int cm_ExExitToFrameLoop(int unused, char* result)
 {
 	(void) unused;
-	main_ExitToFrameHandler(0x53bd80);
+	main_ExitToFrameHandler((int) main_RunGameLoop);
 	if (result != 0) {
 		*result = 1;
 	}
