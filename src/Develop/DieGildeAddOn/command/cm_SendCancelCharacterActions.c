@@ -1,7 +1,7 @@
 
 
 
-void cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b35b0 */
 void cm_SendCancelCharacterActions(int characterId)

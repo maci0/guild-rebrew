@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 typedef struct
 {

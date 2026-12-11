@@ -1,7 +1,7 @@
 
 
 
-void cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 void strncpy(void*, const char*, int);
 

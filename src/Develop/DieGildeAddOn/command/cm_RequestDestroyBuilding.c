@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3890 */
 void cm_RequestDestroyBuilding(int value)

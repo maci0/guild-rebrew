@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #if defined(REBREW_SERVERDE)
+extern int gm_CurrentYear;
 #define CM_GAME_CLOCK ((char*)&gm_CurrentYear)
 #else
 extern pos14_7f4c00 gm_GameTime;

@@ -1,7 +1,7 @@
 
 
 
-void cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3480 */
 void cm_RequestWalkOnPath(int entity_id, int x, int y, int target_id)

@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-void cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b4020 */
 void cm_SendCutCommand51(int cutscene_id, void* payload)

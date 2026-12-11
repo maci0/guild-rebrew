@@ -1,7 +1,7 @@
 
 
 
-void cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3620 */
 void cm_RequestSpawnBuildingCharacter(int id, int type, int sub)
