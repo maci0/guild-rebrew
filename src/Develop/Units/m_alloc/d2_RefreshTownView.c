@@ -115,11 +115,7 @@ struct town_frame {
 };
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_GameTime;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x511170: addresses read from its body (D18) */
-#define ADDR_6A24D8 0x64ca10
-#else
-#define ADDR_6A24D8 0x6a24d8
-#endif
+extern int d2_HudTopBarXOffsets[];
 #if defined(REBREW_GOLDDE)
 #define REFRESH_ADDR_14AD034 0x1451f94
 #define REFRESH_ADDR_14AD040 0x1451fa0
@@ -195,7 +191,7 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 			     d2_HudBottomRightSurface);
 	}
 	if (d2_HudTopBarSurface) {
-		d2_DrawSprite(*(int*) (ADDR_6A24D8 + main_ResolutionIndex * 4), 0, d2_ScreenSurface,
+		d2_DrawSprite(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, d2_ScreenSurface,
 			     d2_HudTopBarSurface);
 	}
 

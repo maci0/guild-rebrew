@@ -23,7 +23,7 @@ extern char str_FTInitChapter4Step2[];
 extern char str_CHAPTER_4_INTRO[];
 extern char str_FTInitChapter4Step4[];
 extern char str_FTInitChapter4Intro[];
-extern int g_774a08;
+extern int d2_TutorialSampleBanks[6];
 
 int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int*);
@@ -277,7 +277,7 @@ int* d2_CreateTutorialChapter4(void)
 	p[0x1a] = 0x1837;
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0;
-	g_774a08 = sb_LoadLocalizedSampleBank(str_TUTORIAL_CHAPTER_4_sbf, 0);
+	d2_TutorialSampleBanks[4] = sb_LoadLocalizedSampleBank(str_TUTORIAL_CHAPTER_4_sbf, 0);
 	return first;
 fail:
 	d2_FreeTutorialNodes(first);

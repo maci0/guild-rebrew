@@ -127973,3 +127973,9 @@ file = "src/Develop/Units/d2.v1/d2_CloseWindow.c"
 note = "d2_WindowActiveView: interior int view at GOLDDE d2_Windows+0x290 (WinRec used field, 0x3cc stride); no separate allocation. Shared C spelling with GOLDTL 0x10161d0 (d2_CloseWindow/d2_CloseAllWindows non-GOLD branch)."
 updated_by = "data"
 updated_at = "2026-12-08T11:20:30+00:00"
+
+["GOLDTL.0x0067d924"]
+type = "char[]"
+name = "str_gfx_tGetBMPData"
+updated_by = "data"
+updated_at = "2026-12-11T12:27:40+00:00"

@@ -42,7 +42,7 @@ extern char str_FTInitChapter1Step1[];
 extern char str_FTInitChapter1Intro[];
 
 extern char str_TUTORIAL_CHAPTER_1_sbf[];
-extern int g_7749fc;
+extern int d2_TutorialSampleBanks[6];
 int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int*);
 void d2_IsTutorialStepAllowed(void);
@@ -595,7 +595,7 @@ int* d2_CreateTutorialChapter1(void)
 	p[0x1a] = 0x1837;
 	p[0x1b] = 0;
 	p[0x1c] = 0;
-	g_7749fc = sb_LoadLocalizedSampleBank(str_TUTORIAL_CHAPTER_1_sbf, 0);
+	d2_TutorialSampleBanks[1] = sb_LoadLocalizedSampleBank(str_TUTORIAL_CHAPTER_1_sbf, 0);
 	return first;
 fail:
 	d2_FreeTutorialNodes(first);

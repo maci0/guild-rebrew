@@ -1,13 +1,14 @@
+#include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
-/* anm_InitAnimalArray: p=m_alloc(0x2480, 0x602768); [0x6f0738]=p; [0x6f0734]=0; *(int*)p=0. */
+extern int gm_ActiveAmbientAnimalCount;
 
-void* m_alloc(int, int);
+void* m_alloc(int size, char* tag);
 
 void anm_InitAnimalArray(void)
 {
 	void* p;
-	p = m_alloc(0x2480, 0x602768);
-	*(void**) 0x6f0738 = p;
-	*(int*) 0x6f0734 = 0;
+	p = m_alloc(0x2480, "anm:animals");
+	gm_AmbientAnimals = p;
+	gm_ActiveAmbientAnimalCount = 0;
 	*(int*) p = 0;
 }

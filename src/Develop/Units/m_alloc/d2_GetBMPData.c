@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 extern char str_rb[3];
-extern char g_67d924[];
+extern char str_gfx_tGetBMPData[];
 int _wfopen(void*, int);
 void* m_alloc(int, int);
 void m_FreeTracked(void*);
@@ -70,7 +70,7 @@ unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 			int n;
 			int last;
 
-			q = m_alloc(hdr.biWidth, (int) g_67d924);
+			q = m_alloc(hdr.biWidth, (int) str_gfx_tGetBMPData);
 			v9 = 0;
 			n = hdr.biHeight / 2;
 			if (v9 < n) {

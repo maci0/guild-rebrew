@@ -16,8 +16,6 @@ typedef struct VfsEntry {
 extern int d2_ResourceCount;
 extern int d2_ResourceCacheBytes;
 extern volatile int gm_GameTicks;
-extern int g_6ed91c;
-extern int g_6ed920;
 
 void d2_FreeAnimTrackList(void* p);
 
@@ -38,7 +36,7 @@ int vfs_EvictOldestCacheEntry(void)
 #endif
 
 #if defined(REBREW_GOLD)
-	count = g_6ed91c;
+	count = d2_ResourceCount;
 	i = 1;
 	best = -1;
 	stamp = gm_GameTicks;
@@ -73,7 +71,7 @@ int vfs_EvictOldestCacheEntry(void)
 	m_FreeTracked(((VfsEntry*)d2_FileObjTable)[best].data);
 	((VfsEntry*)d2_FileObjTable)[best].data = 0;
 	((VfsEntry*)d2_FileObjTable)[best].data = 0;
-	g_6ed920 -= ((VfsEntry*)d2_FileObjTable)[best].size;
+	d2_ResourceCacheBytes -= ((VfsEntry*)d2_FileObjTable)[best].size;
 #else
 	if (((VfsEntry*)d2_FileObjTable)[best].kind < 0x10) {
 		d2_FreeAnimTrackList(((VfsEntry*)d2_FileObjTable)[best].data);

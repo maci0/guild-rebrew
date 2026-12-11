@@ -58,15 +58,11 @@ void d3_ReleaseSceneResource(void* a1);
 #if defined(REBREW_GOLD)
 extern int g_f8f3a0[];
 extern int g_fa5d20[];
-extern int g_6ed920;
 extern void* g_6ed928;
 extern char* g_6ed92c;
 extern void* g_6ed930;
-extern void* g_6ed960;
-extern void* g_6ed988;
 extern void* g_6ed994;
 extern void* g_6ed998;
-extern void* g_6ed99c;
 int fclose(void* file);
 #endif
 
@@ -107,7 +103,7 @@ void vfs_ShutdownResources(void)
 			m_FreeTracked(entry->data);
 			bytes = entry->size;
 			entry->data = 0;
-			g_6ed920 -= bytes;
+			d2_ResourceCacheBytes -= bytes;
 		}
 	}
 
@@ -128,15 +124,15 @@ void vfs_ShutdownResources(void)
 		g_6ed930 = 0;
 	}
 	d2_FreeSpriteRemapLut();
-	if (g_6ed960 != 0) {
-		d3_ReleaseSceneResource(g_6ed960);
-		g_6ed960 = 0;
+	if (d2_BlackTexture != 0) {
+		d3_ReleaseSceneResource(d2_BlackTexture);
+		d2_BlackTexture = 0;
 	}
-	if (g_6ed988 != 0) {
-		fclose(g_6ed988);
+	if (d2_ResourceFile != 0) {
+		fclose(d2_ResourceFile);
 	}
 	d2_CurrentFontBank = 0;
-	g_6ed988 = 0;
+	d2_ResourceFile = 0;
 	if (d2_ZOrderStack != 0) {
 		m_FreeTracked((void*) d2_ZOrderStack);
 		d2_ZOrderStack = 0;
@@ -157,9 +153,9 @@ void vfs_ShutdownResources(void)
 		m_FreeTracked(g_6ed998);
 		g_6ed998 = 0;
 	}
-	if (g_6ed99c != 0) {
-		m_FreeTracked(g_6ed99c);
-		g_6ed99c = 0;
+	if (d2_RedrawInfo2 != 0) {
+		m_FreeTracked((void*) d2_RedrawInfo2);
+		d2_RedrawInfo2 = 0;
 	}
 	if (d2_DirtyRects != 0) {
 		m_FreeTracked((void*) d2_DirtyRects);
