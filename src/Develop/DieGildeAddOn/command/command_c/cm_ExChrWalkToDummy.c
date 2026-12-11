@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int d3_CurrentContextIndex;
 extern char ch_SceneBusyTable[];
 
 char* ch_FindCharacterByName(char*);
@@ -11,7 +11,7 @@ int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(int, int, int, char*);
-void ch_QueueStandUpAnimation(char*, char*);
+/* ch_QueueStandUpAnimation declared in game_data.h. */
 char* ch_CreateAction(char*, int, int);
 
 

@@ -1,7 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void ReportClientMessage(const char* message);
+#include "Develop/Units/Error/error_message.h"
 
 /* Inferred distinct client handler name; native diagnostic text is retained. */
 /* ADDRESS: GOLDTL 0x004c9ee0 */
