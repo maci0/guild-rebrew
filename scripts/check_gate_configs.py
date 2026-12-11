@@ -8,7 +8,7 @@ selected by those paths (see ``.pre-commit-config.yaml``) and validates
 that each still parses for the tool that reads it; a missing tool or an
 unreadable file fails closed instead of passing silently. With file
 arguments (how the hook runs) only those files are validated -- parsing
-the ~34 MB managed store on an unrelated config commit wastes seconds;
+the ~35 MB managed store on an unrelated config commit wastes seconds;
 with none, every gate-read config is validated, including script/stub/
 layout/vendor TOML and the db/ JSON inventories (parse only).
 
@@ -170,7 +170,7 @@ def _check_clang_tidy(root: Path) -> list[str]:
 
 def _check_toml(path: Path) -> list[str]:
     # Parse-only gate: the managed stores (rebrew-functions.toml alone is
-    # ~36 MB / ~1.1M lines) take ~21 s under pure-Python tomllib versus
+    # ~35 MB / ~1.1M lines) take ~21 s under pure-Python tomllib versus
     # ~6 s under rtoml (rebrew's own declared dependency, already in the
     # pinned venv). rtoml agrees with tomllib on the defect classes this
     # check exists to catch -- unclosed arrays, duplicate keys/tables,

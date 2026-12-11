@@ -1,7 +1,9 @@
 #!/bin/bash
 # gate.sh - server acceptance checks. Each check is named by its == heading below.
-# Prerequisites and scope: docs/build.md. This script refreshes server verdicts.
-# Usage: scripts/gate.sh
+# Prerequisites and scope: docs/build.md#run-the-server-gate. This script
+# records server verdicts in managed metadata; run it only while sources
+# are stable (see docs/build.md).
+# Usage: uv run --frozen bash scripts/gate.sh
 # Exit status: 0 when all enabled checks pass, 1 otherwise.
 
 set -uo pipefail
