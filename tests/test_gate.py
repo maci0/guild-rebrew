@@ -195,18 +195,41 @@ def test_pe_geometry_adapter_rejects_unreadable_report(tmp_path: Path, payload: 
     assert "PE report unreadable" in result.stdout, result.stdout + result.stderr
     assert "Traceback" not in result.stdout + result.stderr
 
-    assert _adapter(1, tmp_path / "absent.json") == 1
+    absent = _adapter_run(1, tmp_path / "absent.json")
+    assert absent.returncode == 1, absent.stdout
+    assert "PE report unreadable" in absent.stdout, absent.stdout
+    assert "Traceback" not in absent.stdout + absent.stderr
 
 
-@pytest.mark.parametrize("payload", ["{not json", "[]", "", "null", '"text"'])
-def test_verification_rejects_unreadable_report(tmp_path: Path, payload: str) -> None:
+@pytest.mark.parametrize(
+    ("payload", "needle"),
+    [
+        ("{not json", "verification report unreadable:"),
+        ("", "verification report unreadable:"),
+        ("[]", "verification report incomplete:"),
+        ("null", "verification report incomplete:"),
+        ('"text"', "verification report incomplete:"),
+    ],
+)
+def test_verification_rejects_unreadable_report(tmp_path: Path, payload: str, needle: str) -> None:
+    # rc==1 + no-Traceback alone passed if the two failure branches
+    # swapped (unreadable vs incomplete) or the message was dropped:
+    # malformed JSON must name "unreadable", valid-JSON-wrong-shape must
+    # name "incomplete" with the offending payload repr.
     path = tmp_path / "report.json"
     path.write_text(payload)
     result = _adapter_run(0, path, "2")
     assert result.returncode == 1, result.stdout
+    assert needle in result.stdout, result.stdout
+    # The wrong branch's needle must not appear alongside.
+    other = "verification report incomplete:" if "unreadable" in needle else "unreadable:"
+    assert other not in result.stdout, result.stdout
     assert "Traceback" not in result.stdout + result.stderr
 
-    assert _adapter(0, tmp_path / "absent.json", "2") == 1
+    absent = _adapter_run(0, tmp_path / "absent.json", "2")
+    assert absent.returncode == 1, absent.stdout
+    assert "verification report unreadable:" in absent.stdout, absent.stdout
+    assert "Traceback" not in absent.stdout + absent.stderr
 
 
 @pytest.mark.parametrize("wrong_server_pin", [None, "flags.make", "build.make", "link.txt"])

@@ -62,7 +62,7 @@ def _setup_main(
 ) -> Path:
     root = tmp_path
     (root / "rebrew-project.toml").write_text("[project]\n", encoding="utf-8")
-    (root / "src/crt_region").mkdir(parents=True)
+    (root / "src/crt_region").mkdir(parents=True, exist_ok=True)
     (root / "src/crt_region/crt_imports.c").write_text(
         '"#pragma comment(linker, "/include:__imp__Kernel32Extra@4")"\n'
         '"#pragma comment(linker, "/include:__imp__UserThing@0")"\n'
@@ -71,7 +71,7 @@ def _setup_main(
         '"#pragma comment(linker, "/include:__imp__WinMmThing@4")"\n',
         encoding="utf-8",
     )
-    (root / "layout/server.dll").mkdir(parents=True)
+    (root / "layout/server.dll").mkdir(parents=True, exist_ok=True)
     monkeypatch.setattr(gen, "project_root", lambda: root)
     cfg = type("Cfg", (), {"target_binary": root / "server.dll"})()
 
@@ -160,3 +160,28 @@ def test_main_empty_imports_exit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     # KeyError on KERNEL32 instead -- or, with guard removed entirely,
     # write empty rsp silently. Pin the missing file like its siblings.
     assert not (root / "layout/server.dll/import-includes.rsp").exists()
+
+
+def test_main_missing_required_dll_exits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Only KERNEL32 present: USER32/WS2_32/WINMM lookups must fail
+    # closed naming the missing DLL, not crash with a bare
+    # KeyError('USER32.DLL') traceback. Bug let through:
+    # load_order["USER32.DLL"] raised KeyError with no test covering a
+    # partial import table, unlike every sibling exit above.
+    root = _setup_main(tmp_path, monkeypatch, [_imp("KERNEL32.DLL", "K0", None, 0x1000)])
+    with pytest.raises(SystemExit, match=r"cannot read USER32\.DLL imports"):
+        gen.main()
+    assert not (root / "layout/server.dll/import-includes.rsp").exists()
+    # Each required DLL is individually required, not just the first
+    # missing in concatenation order.
+    for missing in ("WINMM.DLL", "WS2_32.DLL"):
+        full = [
+            _imp("KERNEL32.DLL", "K0", None, 0x1000),
+            _imp("USER32.DLL", "UserThing", None, 0x1500),
+            _imp("WS2_32.DLL", None, 1, 0x2000),
+            _imp("WINMM.DLL", "WinMmThing", None, 0x3000),
+        ]
+        root = _setup_main(tmp_path, monkeypatch, [i for i in full if i["dll"] != missing])
+        with pytest.raises(SystemExit, match=r"cannot read " + missing.replace(".", r"\.")):
+            gen.main()
+        assert not (root / "layout/server.dll/import-includes.rsp").exists()

@@ -489,19 +489,38 @@ def test_documented_builds_name_parallelism() -> None:
     assert not _plain_segments("cmake -P ../script.cmake", "docs/build.md")
 
 
-def test_untracked_build_surfaces_are_scanned() -> None:
+def test_untracked_build_surfaces_are_scanned(tmp_path: Path, monkeypatch) -> None:
     # A new guide is untracked until committed and docs/ is outside the
     # pre-push pathspec, so a tracked-only scan let its bare build land
-    # unseen until a later suite run failed for everyone.
-    probe = ROOT / "docs" / ".probe-untracked-build-guide.md"
+    # unseen until a later suite run failed for everyone. Point the
+    # scanner at a throwaway repo in tmp_path: writing the probe into
+    # the real tree's docs/ made the file visible to concurrent xdist
+    # workers' bare-build scans (a bare build in the probe text) and a
+    # killed/concurrent run left docs/.probe-*.md for `make check`'s
+    # untracked refusal -- flakes depending on worker scheduling.
+    repo = tmp_path / "repo"
+    (repo / "docs").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True, timeout=60)
+    probe = repo / "docs" / "probe-untracked-build-guide.md"
     probe.write_text("# Probe\n\nRun: cmake --build build\n", encoding="utf-8")
+    monkeypatch.setattr("test_build_modes.ROOT", repo)
+    _BUILD_TEXT_FILES_CACHE.clear()
+    _BUILD_TEXT_CACHE.clear()
     try:
+        rels = {p.relative_to(repo).as_posix() for p in _build_text_files()}
+        assert "docs/probe-untracked-build-guide.md" in rels
+        # Ignored files stay out: --exclude-standard is the only thing
+        # keeping gitignored scratch out of the scanned set.
+        (repo / ".gitignore").write_text("docs/ignored-guide.md\n", encoding="utf-8")
+        (repo / "docs" / "ignored-guide.md").write_text(
+            "cmake --build build\n", encoding="utf-8"
+        )
         _BUILD_TEXT_FILES_CACHE.clear()
         _BUILD_TEXT_CACHE.clear()
-        rels = {p.relative_to(ROOT).as_posix() for p in _build_text_files()}
-        assert "docs/.probe-untracked-build-guide.md" in rels
+        rels = {p.relative_to(repo).as_posix() for p in _build_text_files()}
+        assert "docs/ignored-guide.md" not in rels
+        assert "docs/probe-untracked-build-guide.md" in rels
     finally:
-        probe.unlink(missing_ok=True)
         _BUILD_TEXT_FILES_CACHE.clear()
         _BUILD_TEXT_CACHE.clear()
 
