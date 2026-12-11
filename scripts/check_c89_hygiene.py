@@ -245,10 +245,14 @@ def process_source(src: str, path_str: str, type_bound: bool = False) -> tuple[s
 
 
 DEFAULT_SCAN_DIRS = ("src", "stubs")
+# One .cpp TU (stubs/goldtl/ctl_locale_stubs.cpp) sits in the scan dirs
+# and its // comments were invisible while collection took only .c/.h:
+# the hook and clang-format already cover it, this tool must too.
+SCAN_SUFFIXES = (".c", ".h", ".cpp")
 
 
 def _collect_files(paths: list[str], root: Path) -> tuple[list[Path], list[str]]:
-    """Collect ``.c``/``.h`` files under ``paths`` (default: project dirs).
+    """Collect ``.c``/``.h``/``.cpp`` files under ``paths`` (default: project dirs).
 
     Default scope is ``src/`` plus ``stubs/`` (project-owned C): vendored
     ``references/`` stays out unless explicitly wanted, so upstream zlib
@@ -256,8 +260,11 @@ def _collect_files(paths: list[str], root: Path) -> tuple[list[Path], list[str]]
     skipped; an explicitly wanted path must exist.
 
     Returns ``(files, missing)``: ``missing`` names explicitly wanted
-    paths that do not exist. A wanted path that contributes nothing must
-    fail closed; scanning zero files and passing is a silent skip.
+    paths that do not exist or contribute no scannable file. A wanted
+    path that contributes nothing must fail closed; scanning zero files
+    and passing is a silent skip (the hook selects ``rebrew-types.toml``
+    to trigger a whole-tree rescan, so with ``pass_filenames: false``
+    it is never passed here -- an explicit one must not read as clean).
     """
     if not paths:
         targets = [(root / d) for d in DEFAULT_SCAN_DIRS if (root / d).is_dir()]
@@ -268,20 +275,27 @@ def _collect_files(paths: list[str], root: Path) -> tuple[list[Path], list[str]]
     seen: set[Path] = set()
     for t in targets:
         if t.is_file():
-            if t.suffix in (".c", ".h") and t not in seen and not _is_library_header(t):
+            if t.suffix in SCAN_SUFFIXES and t not in seen and not _is_library_header(t):
                 seen.add(t)
                 files.append(t)
         elif t.is_dir():
             for p in sorted(t.rglob("*")):
                 if (
                     p.is_file()
-                    and p.suffix in (".c", ".h")
+                    and p.suffix in SCAN_SUFFIXES
                     and p not in seen
                     and not _is_library_header(p)
                 ):
                     seen.add(p)
                     files.append(p)
     missing = [str(t) for t in targets if paths and not t.exists()]
+    if paths:
+        # An existing wanted file with a non-scannable suffix is a zero
+        # scan: fail closed naming it instead of passing clean. The one
+        # intentional exclusion -- a generated library header -- stays
+        # excluded on purpose (see _is_library_header); it is scannable
+        # by suffix, just not by policy, so it does not fail here.
+        missing.extend(str(t) for t in targets if t.is_file() and t.suffix not in SCAN_SUFFIXES)
     return files, missing
 
 
@@ -321,7 +335,15 @@ def main(argv: list[str] | None = None) -> int:
     files, missing = _collect_files(args.paths, root)
     if missing:
         for rel in missing:
-            print(f"REGRESSION: wanted path missing -- not scanned: {rel}")
+            # Nonexistent and non-scannable both fail closed; name the
+            # non-scannable case so a .toml trigger reads as a caller
+            # mistake, not a missing file.
+            reason = (
+                "wanted path missing -- not scanned"
+                if not Path(rel).exists()
+                else "wanted path not scannable (.c/.h/.cpp only) -- not scanned"
+            )
+            print(f"REGRESSION: {reason}: {rel}")
         return 1
     apply_mode = bool(args.apply)
     include_bound = bool(args.include_type_bound)

@@ -86,9 +86,12 @@ repos:
         # the checker script itself is a check input, select it too.
         # stubs/ is in the checker's default scan dirs (whole-tree --check
         # covers it), so a stubs-only // comment must select this hook too.
+        # .cpp is in the checker's scan suffixes (ctl_locale_stubs.cpp):
+        # selecting (c|h) alone left its // comments outside every gate.
         # pass_filenames stays false so --check never sees the .toml path,
-        # which _collect_files would scan as zero files and pass silently.
-        files: '(^((src|stubs)/.*\.(c|h))$|^rebrew-types\.toml$|^scripts/check_c89_hygiene\.py$)'
+        # which _collect_files would scan as zero files and pass silently
+        # (it now fails closed on a non-scannable wanted path instead).
+        files: '(^((src|stubs)/.*\.(c|h|cpp))$|^rebrew-types\.toml$|^scripts/check_c89_hygiene\.py$)'
 
     # Config files the tool hooks read but never select (they lint only
     # .c/.py/CMake files): managed TOML stores, script/stub/layout/vendor

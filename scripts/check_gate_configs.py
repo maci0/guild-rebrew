@@ -169,9 +169,28 @@ def _check_clang_tidy(root: Path) -> list[str]:
 
 
 def _check_toml(path: Path) -> list[str]:
+    # Parse-only gate: the managed stores (rebrew-functions.toml alone is
+    # ~36 MB / ~1.1M lines) take ~21 s under pure-Python tomllib versus
+    # ~6 s under rtoml (rebrew's own declared dependency, already in the
+    # pinned venv). rtoml agrees with tomllib on the defect classes this
+    # check exists to catch -- unclosed arrays, duplicate keys/tables,
+    # unterminated strings, bad bare values (pinned by test). When rtoml
+    # is absent (a bare-interpreter run outside the venv) fall back to
+    # tomllib rather than failing: absent fast parser is not a broken
+    # config, and the venv is the documented entry point.
     try:
-        tomllib.loads(path.read_text(encoding="utf-8", errors="replace"))
-    except (OSError, tomllib.TOMLDecodeError) as exc:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return [f"{path.name} unreadable as TOML: {exc}"]
+    try:
+        import rtoml
+    except ImportError:
+        parse, error_types = tomllib.loads, (tomllib.TOMLDecodeError,)
+    else:
+        parse, error_types = rtoml.loads, (rtoml.TomlParsingError,)
+    try:
+        parse(text)
+    except error_types as exc:
         return [f"{path.name} unreadable as TOML: {exc}"]
     return []
 

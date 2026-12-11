@@ -198,6 +198,32 @@ def test_missing_wanted_path_fails_closed(tmp_path: Path) -> None:
     assert "nonexistent.c" in res.stdout + res.stderr
 
 
+def test_cpp_tu_in_scan_suffixes(tmp_path: Path) -> None:
+    # stubs/goldtl/ctl_locale_stubs.cpp sits in the default scan dirs;
+    # collecting only .c/.h scanned zero files for it and passed a //
+    # comment clean in every mode (explicit, whole-tree, hook).
+    cpp_file = tmp_path / "probe.cpp"
+    cpp_file.write_text("// hi\nint x;  \n", encoding="utf-8")
+    res = _run_tool(["--check", "--json", "-j", "1", str(cpp_file)], cwd=tmp_path)
+    assert res.returncode == 1, res.stdout + res.stderr
+    data = json.loads(res.stdout)
+    assert data["files_scanned"] == 1, data
+    assert data["totals"]["cpp_comments"] == 1, data
+    assert data["totals"]["trailing_ws_lines"] == 1, data
+
+
+def test_nonscannable_wanted_path_fails_closed(tmp_path: Path) -> None:
+    # rebrew-types.toml selects the hook (bound-set trigger) but is never
+    # passed as a filename (pass_filenames: false). Passed explicitly it
+    # scanned zero files and passed clean -- a silent skip that reads as
+    # a checked tree. It must fail closed naming the suffix.
+    (tmp_path / "rebrew-types.toml").write_text("ok = 1\n", encoding="utf-8")
+    res = _run_tool(["--check", "--json", "rebrew-types.toml"], cwd=tmp_path)
+    assert res.returncode == 1, res.stdout + res.stderr
+    assert "not scannable" in res.stdout + res.stderr, res.stdout + res.stderr
+    assert "rebrew-types.toml" in res.stdout + res.stderr
+
+
 def test_collapses_empty_comment_continuation_runs(tmp_path: Path) -> None:
     c_file = tmp_path / "comment.c"
     original = "/* head\n *\n *\n *\n *\n * tail\n */\nint x;\n"

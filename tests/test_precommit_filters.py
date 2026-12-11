@@ -203,6 +203,9 @@ def test_types_store_selects_c89_hygiene() -> None:
     assert "c89-hygiene" in _selected("rebrew-types.toml")
     assert "c89-hygiene" in _selected("src/x.h")
     assert "c89-hygiene" in _selected("src/x.c")
+    # The one .cpp TU is in the checker's scan suffixes; (c|h) alone
+    # left its // comments outside the hook that runs the checker.
+    assert "c89-hygiene" in _selected("stubs/goldtl/ctl_locale_stubs.cpp")
     assert "c89-hygiene" in _selected("scripts/check_c89_hygiene.py")
     # The checker scans src/ + stubs/ whole-tree (gate/make lint); a
     # stubs-only // comment selected nothing at commit time and only

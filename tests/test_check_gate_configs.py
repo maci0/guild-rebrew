@@ -87,6 +87,42 @@ def test_own_script_validates_everything(tmp_path: Path) -> None:
     assert "rebrew-types.toml unreadable as TOML" in result.stdout, result.stdout
 
 
+def test_tomldefect_classes_fail_closed(tmp_path: Path) -> None:
+    # The managed-store parse uses rtoml when present (tomllib took ~21 s
+    # on the 36 MB store). Both parsers must reject the same defect
+    # classes this gate exists to catch, and accept clean shapes: a
+    # parser swap that silently accepted an unclosed array or a duplicate
+    # key would pass a broken store green.
+    _fixture(tmp_path)
+    store = tmp_path / "rebrew-types.toml"
+    for broken in (
+        "bad = [\n",
+        "a = 1\na = 2\n",
+        "[t]\nx = 1\n[t]\ny = 2\n",
+        'a = "unterminated\n',
+        "a = hello\n",
+    ):
+        store.write_text(broken, encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--root", str(tmp_path), "rebrew-types.toml"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 1, (broken, result.stdout)
+        assert "rebrew-types.toml unreadable as TOML" in result.stdout, result.stdout
+    store.write_text('ok = 1\n[t]\nx = "s"\n', encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(tmp_path), "rebrew-types.toml"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 def test_missing_wanted_path_fails_closed(tmp_path: Path) -> None:
     _fixture(tmp_path)
     result = subprocess.run(
