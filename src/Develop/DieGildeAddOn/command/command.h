@@ -4,6 +4,7 @@
 #include "../../game_common.h"
 #include "../../game_structs.h"
 #include "client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* Common command module declarations */
 extern int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
@@ -56,7 +57,6 @@ int cm_FlushPendingDataPackets(void);
 extern char cm_GameSpeedSetting[];
 int cm_GetBuildingSlotCount(unsigned char* cmd);
 int cm_GetCommandStatus(int i);
-#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 void cm_InitCommandQueue(void);
 void cm_InitCommandQueuePool(void);
 void cm_InitCrimeRecords(void);

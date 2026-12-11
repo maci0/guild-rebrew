@@ -1,12 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#ifdef REBREW_GOLD
-#define VA_4C4DC0 0x4c4450
-#else
-#define VA_4C4DC0 0x4c4dc0
-#endif
 
-/* The native caller 0x4C7A60 keeps a live ecx across the call to VA_4C4DC0
+/* The native caller 0x4C7A60 keeps a live ecx across the call to 0x4C4DC0
  * and stores through it after the call, which MSVC 6 only emits when the callee
  * is defined in the same translation unit. Both bodies live in this file. */
 
