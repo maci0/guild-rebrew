@@ -1911,6 +1911,7 @@ int ls_LoadDynamicEntities(void* file)
 /* ADDRESS: GOLDDE 0x0050c100 */
 int ls_LoadEntities(void* ctx)
 {
+	int* p;
 	int id;
 	int header_field;
 	char* slot;
@@ -1938,7 +1939,7 @@ int ls_LoadEntities(void* ctx)
 	}
 
 	if (ls_FileVersion >= 0x10017) {
-		int* p = &g_save_extra_field;
+		p = &g_save_extra_field;
 		while ((int) p < (int) &g_save_extra_field + 0x20) {
 			if (ls_ReadVfsDataChecked(p, 4, 1, ctx) == 0) {
 				return 0;
@@ -2287,14 +2288,16 @@ int ls_LoadEntities(void* ctx)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int ls_LoadTownData(void* file)
 {
+	char* hdr;
+	char* r;
+	char* q;
+	char* b;
+	char* inner;
+	int i;
 	int count; extern unsigned char g_city_records[];
 	int ptr;
 	int ptr2;
 	void* ctx;
-#if defined(REBREW_SERVERDE)
-	char* inner;
-	int i;
-#endif
 
 	ctx = (void*) file;
 	count = 0x3e;
@@ -2305,11 +2308,7 @@ int ls_LoadTownData(void* file)
 	}
 
 	for (ptr = (int) g_entity_end + 8; ptr < (int) g_entity_end + 0xd4d8; ptr += 0x2a90) {
-#if !defined(REBREW_SERVERDE)
-		char* inner;
-		int i;
-#endif
-		char* hdr = (char*) (ptr - 8);
+		hdr = (char*) (ptr - 8);
 		if (!ls_ReadVfsDataChecked(hdr, 4, 1, ctx)) {
 			return 0;
 		}
@@ -2327,7 +2326,7 @@ int ls_LoadTownData(void* file)
 		if (count > 0) {
 			inner = (char*) (ptr + 0x10);
 			do {
-				char* r = inner - 8;
+				r = inner - 8;
 				if (!ls_ReadVfsDataChecked(r, 2, 1, ctx)) {
 					return 0;
 				}
@@ -2370,15 +2369,8 @@ int ls_LoadTownData(void* file)
 
 	ptr2 = (int) g_city_records + 0x48;
 	while (ptr2 < (int) g_city_records + 0xc18) {
-#if defined(REBREW_SERVERDE)
-		char* q = (char*) (ptr2 - 8);
-		char* b = (char*) (ptr2 - 0x48);
-#else
-		char* q = (char*) (ptr2 - 8);
-		char* b = (char*) (ptr2 - 0x48);
-		char* inner;
-		int i;
-#endif
+		q = (char*) (ptr2 - 8);
+		b = (char*) (ptr2 - 0x48);
 
 		if (!ls_ReadVfsDataChecked(q - 0x40, 0x20, 1, ctx)) {
 			return 0;
