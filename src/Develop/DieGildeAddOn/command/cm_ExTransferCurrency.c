@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_699364[];
 #pragma pack(push, 1)
 typedef struct CM_TRANSFER_CURRENCY_CMD {
 	char pad0[0x10];
@@ -23,7 +22,7 @@ int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* obj, char* out)
 	unsigned int w;
 
 	if (*&nt_ClientSocket != -1) {
-		*(int*) &g_699364 = obj->f18;
+		gm_NextEntityId = obj->f18;
 	}
 	h = obj->h14;
 	if (h != -1) {

@@ -247065,29 +247065,29 @@ file = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
 symbol = "_cm_InitCrimeRecords"
 kind = "FUNCTION"
 name = "cm_InitCrimeRecords"
-similarity = 77.77777777777779
+similarity = 77.777777
 
 ["GOLDTL.0x004f6740".verification]
-source_hash = "487c22f8c9600a55f9f813fde4eced4b0e58944d5cb047f0a8e19ac199b70ecc"
+source_hash = "65cc543c8a601bf835301f3696447720df670f6329036a394604ad9476b5af62"
 reference_hash = "091ea87a8ab258d1f823f83b855774d703b5adb25f93b20c1cb560be99f44414"
 reference_size = "58"
 headers_hash = "4e248e12a5101588fd24156dda1d357821079f4c74276eafed10dc4157c537f8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "c8c78ea333d97d4bad27c05afa63596f45e88645c19899808fa16fd32cbbffb2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4f6740"
 context_hash = ""
 defines = "(none)"
-input_hash = "6b4de1873fca64d904c686dc5747e3d359b091ef79a35d086e604f5b1415aa7a"
+input_hash = "7f2085c66f732e787c0e7200d77d91a08e44cf1decb2976b5ef5130868138dd8"
 aligned_pairs = 14
 target_instructions = 18
 candidate_instructions = 18
 hunks = 4
-similarity = 77.77777777777779
-writer = "verify"
+similarity = 77.777777
 status = "RELOC"
-measured_at = "2026-12-08T17:52:19+00:00"
+writer = "test"
+measured_at = "2026-12-11T13:07:35+00:00"
 
 ["GOLDTL.0x004f6780"]
 size = 133
@@ -629336,29 +629336,29 @@ kind = "FUNCTION"
 updated_by = "rehome"
 updated_at = "2026-11-30T08:27:00+00:00"
 status = "RELOC"
-similarity = 95.90163934426229
+similarity = 95.355191
 
 ["GOLDTL.0x004cb7f0".verification]
-source_hash = "9e631f5c40ff0ec984456bf2ca89d55d65bf681dd913dd3178ee6581370a3e2d"
+source_hash = "70f8fd9bc1119395e8adee6e0adf9c57a8b436f7517f3e49519e191abe614664"
 reference_hash = "459bcea19cc7b40759750cebcc181798d8364017704180b31d88d6241bc22e52"
 reference_size = "1175"
 headers_hash = "414b08a5c6daec1238ba3aedbeb9ea2d8c27d803f90766d47b93714962689717"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "c8c78ea333d97d4bad27c05afa63596f45e88645c19899808fa16fd32cbbffb2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4cb7f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "1659bf40815e7b657fdc9ae53d042021bd88e796c980b59a0bc25803a69846d0"
-aligned_pairs = 351
+input_hash = "ac26ca2b00d59327364695d7a4a88023c51535f0bfea672c69667fa6e7d96a71"
+aligned_pairs = 349
 target_instructions = 366
 candidate_instructions = 366
-hunks = 12
-similarity = 95.90163934426229
-writer = "verify"
+hunks = 14
+similarity = 95.355191
 status = "RELOC"
-measured_at = "2026-12-08T17:52:18+00:00"
+writer = "test"
+measured_at = "2026-12-11T13:01:29+00:00"
 
 [["GOLDTL.0x004cb7f0".status_history]]
 old_status = "STUB"
@@ -923152,7 +923152,7 @@ updated_by = "rehome"
 updated_at = "2026-12-01T03:30:24+00:00"
 status = "RELOC"
 size = 152
-similarity = 96.42857142857143
+similarity = 96.428571
 
 [["GOLDTL.0x004c7bb0".status_history]]
 old_status = "MISSING_SIZE"
@@ -923166,26 +923166,26 @@ new_status = "RELOC"
 changed_at = "2026-10-25T23:54:00.199735+00:00"
 updated_by = "test"
 ["GOLDTL.0x004c7bb0".verification]
-source_hash = "1946f0ebdabc71a6f712ef31347ea38d40e4d15958c8fe19a5e2858f97f0b957"
+source_hash = "a3c64659562d93489c2581d26a956af8f5c6820b3554a5ea62ef44ff5b03dd58"
 reference_hash = "dd04bcea2f4e355b97222cb938e671ca1ab4c8483e9b400ef0aa13e59b119f10"
 reference_size = "152"
 headers_hash = "fe7d34f05a6296696e1788f320006cecdf1d3ac461a08548af913ed9a03af26c"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "c8c78ea333d97d4bad27c05afa63596f45e88645c19899808fa16fd32cbbffb2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c7bb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d206cee62f067d2edd6a78c7a42236850cae7ed5da0f46206aab38e2beba035e"
+input_hash = "85d4a22da8f7bf1f6e910fada3f241c9d7e3ef8b252b24b2bf49c5e63e5eda20"
 aligned_pairs = 54
 target_instructions = 56
 candidate_instructions = 56
 hunks = 2
-similarity = 96.42857142857143
-writer = "verify"
+similarity = 96.428571
 status = "RELOC"
-measured_at = "2026-12-08T17:52:18+00:00"
+writer = "test"
+measured_at = "2026-12-11T12:52:57+00:00"
 ["GOLDTL.0x004c89c0"]
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"

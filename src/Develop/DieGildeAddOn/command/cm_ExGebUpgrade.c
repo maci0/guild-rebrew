@@ -9,7 +9,7 @@ extern int gm_GameTime;
 
 extern int gm_NextEntityId;
 extern char* lpGebaeudePROT;
-extern char g_7f4ca9[];
+extern char gm_EntitySlotTable[];
 extern int str_gb_prefix;
 extern int vfs_RootDir;
 extern int d3_CurrentContextIndex;
@@ -58,14 +58,8 @@ int evt_RequestScriptExit(int);
 void gm_UpdateBuildingSmokeEffect(char*);
 void gm_RefreshLocalMarketStock(int);
 
-/* Raw addresses per edition; GOLDDE values from the pushes in its native body. */
-#if defined(REBREW_GOLDDE)
-#define UPG_SEASON_VISIT 0x4ff7f0
-#define UPG_SCENE_VISIT 0x43dab0
-#else
-#define UPG_SEASON_VISIT 0x514d80
-#define UPG_SCENE_VISIT 0x445d20
-#endif
+void d3_ReparentFackelLights(int x);
+char d3_InterpolateObjectSlotCallback(int obj, float* slotPos);
 
 /* ADDRESS: GOLDTL 0x004cb7f0 */
 /* ADDRESS: GOLDDE 0x004b8fd0 */
@@ -110,7 +104,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {
-			if (*(g_7f4ca9 + (upgradeBuilding->slot_index.u16) * 0x21c) == 1) {
+			if (*(gm_EntitySlotTable + 9 + (upgradeBuilding->slot_index.u16) * 0x21c) == 1) {
 				sprintf(path, "%sgebaeude/*%s_A.ogr", d3_GroupsPath, name);
 			} else {
 				sprintf(path, "%sgebaeude/*%s_B.ogr", d3_GroupsPath, name);
@@ -173,9 +167,9 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			else if (res == 2) d3_CurrentSeason = res;
 			else if (res == 3) d3_CurrentSeason = res;
 			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
-			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (*) (char*)) UPG_SEASON_VISIT);
+			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (*) (char*)) d3_ReparentFackelLights);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
-			d3_VisitSceneObjects(d3_ActiveScene, upgradeBuilding->f_61.s32, 0x21e, UPG_SCENE_VISIT, &f);
+			d3_VisitSceneObjects(d3_ActiveScene, upgradeBuilding->f_61.s32, 0x21e, (void*) d3_InterpolateObjectSlotCallback, &f);
 			if (upgradeBuilding->f_95 != -1) {
 				obj = (int) evt_FindScriptById(upgradeBuilding->f_95);
 				if (obj != 0) {

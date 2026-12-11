@@ -5,13 +5,6 @@ typedef Rec2d_9a3800 Rec2d;
 /* SIZE 0x2d */
 #pragma pack(pop)
 
-typedef struct
-{
-	int a;
-	int b;
-} Pair;
-/* SIZE 0x8 */
-
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
@@ -28,7 +21,7 @@ void cm_InitCrimeRecords(void)
 		cm_CrimeRecords[i].x25 = 0;
 	}
 	for (i = 0; i < 0x800; i++) {
-		((Pair*)cm_CrimeEvidenceLinks)[i].a = -1;
-		((Pair*)cm_CrimeEvidenceLinks)[i].b = -1;
+		cm_CrimeEvidenceLinks[i].owner = -1;
+		cm_CrimeEvidenceLinks[i].key = -1;
 	}
 }
