@@ -8,9 +8,6 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int he_ActionsTickEnabled;
-extern int gm_PopulationTickEnabled;
-extern int ai_TickEnabled;
 extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

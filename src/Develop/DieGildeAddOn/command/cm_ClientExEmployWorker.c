@@ -10,8 +10,7 @@ typedef struct CM_WORKPLACE_COORDS {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-
-int rand(void);
+#include <stdlib.h>
 void srv_SeedRandom(int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

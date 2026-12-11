@@ -4,8 +4,8 @@
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char gm_InWorldHud;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void main_ExitToFrameHandler(void*);
