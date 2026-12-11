@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c4b70 */
+/* ADDRESS: GOLDTL 0x004c5530 */
 /* ADDRESS: GOLDDE 0x004b2ef0 */
 void cm_SendCopyEntityData(char* packet)
 {

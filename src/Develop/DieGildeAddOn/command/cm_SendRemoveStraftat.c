@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c4e90 */
+/* ADDRESS: GOLDTL 0x004c5870 */
 /* ADDRESS: GOLDDE 0x004b3210 */
 void cm_SendRemoveStraftat(int crime_id, int entity_id)
 {

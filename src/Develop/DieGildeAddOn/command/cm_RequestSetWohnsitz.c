@@ -5,6 +5,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c5540 */
+/* ADDRESS: GOLDTL 0x004c6000 */
 /* ADDRESS: GOLDDE 0x004b38c0 */
 void cm_RequestSetWohnsitz(int entity_id, int building_id)
 {

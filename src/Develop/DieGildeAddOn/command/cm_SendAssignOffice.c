@@ -17,6 +17,8 @@ typedef struct
 
 #pragma pack(pop)
 
+/* ADDRESS: GOLD 0x004c58a0 */
+/* ADDRESS: GOLDTL 0x004c6360 */
 /* ADDRESS: GOLDDE 0x004b3c20 */
 void cm_SendAssignOffice(ASSIGN_OFFICE_CMD* body)
 {

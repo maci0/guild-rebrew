@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c4ed0 */
+/* ADDRESS: GOLDTL 0x004c58b0 */
 /* ADDRESS: GOLDDE 0x004b3250 */
 void cm_RequestLinkEvidence(int evidenceKey, int ownerId)
 {

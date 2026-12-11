@@ -5,6 +5,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c5a70 */
+/* ADDRESS: GOLDTL 0x004c6530 */
 /* ADDRESS: GOLDDE 0x004b3df0 */
 void cm_SendKillTransporter(int transporter_id)
 {

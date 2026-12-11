@@ -10,6 +10,8 @@ extern float ai_DifficultyRate;
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
+/* ADDRESS: GOLD 0x004c4b00 */
+/* ADDRESS: GOLDTL 0x004c54c0 */
 /* ADDRESS: GOLDDE 0x004b2e80 */
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode)
 {

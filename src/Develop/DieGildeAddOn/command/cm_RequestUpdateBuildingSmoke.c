@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c5840 */
+/* ADDRESS: GOLDTL 0x004c6300 */
 /* ADDRESS: GOLDDE 0x004b3bc0 */
 void cm_RequestUpdateBuildingSmoke(int building_id)
 {

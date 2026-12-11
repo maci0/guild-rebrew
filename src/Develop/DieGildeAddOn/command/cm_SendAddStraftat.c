@@ -15,6 +15,8 @@ extern int g_sequence_counter;
 #endif
 
 
+/* ADDRESS: GOLD 0x004c4e40 */
+/* ADDRESS: GOLDTL 0x004c5820 */
 /* ADDRESS: GOLDDE 0x004b31c0 */
 int cm_SendAddStraftat(void* crimeRecord)
 {

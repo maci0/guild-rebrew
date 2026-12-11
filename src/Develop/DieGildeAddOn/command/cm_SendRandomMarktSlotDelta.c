@@ -24,6 +24,8 @@ unsigned short gm_RandomMod(int n);
 float eval_ObjektPreis2Credits(int id, int pct);
 int cm_SendMarktSlotDelta(void* o, unsigned char who);
 
+/* ADDRESS: GOLD 0x004ff450 */
+/* ADDRESS: GOLDTL 0x00501fe0 */
 /* ADDRESS: GOLDDE 0x004ed620 */
 void cm_SendRandomMarktSlotDelta(void)
 {

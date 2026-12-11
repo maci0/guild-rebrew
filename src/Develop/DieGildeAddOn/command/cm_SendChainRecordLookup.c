@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c5050 */
+/* ADDRESS: GOLDTL 0x004c5aa0 */
 /* ADDRESS: GOLDDE 0x004b33d0 */
 void cm_SendChainRecordLookup(int target_id, char op, char mode, short slot, char flag, int param)
 {

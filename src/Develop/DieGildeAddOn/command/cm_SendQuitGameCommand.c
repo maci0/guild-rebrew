@@ -4,6 +4,8 @@
 
 void cm_RequestSysMessage(char kind, char* data);
 
+/* ADDRESS: GOLD 0x004c3f90 */
+/* ADDRESS: GOLDTL 0x004c4900 */
 /* ADDRESS: GOLDDE 0x004b2310 */
 void cm_SendQuitGameCommand(void)
 {

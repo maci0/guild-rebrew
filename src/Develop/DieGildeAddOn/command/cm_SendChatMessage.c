@@ -23,6 +23,8 @@ typedef struct {
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004cd6e0 */
+/* ADDRESS: GOLDTL 0x004ce2a0 */
 /* ADDRESS: GOLDDE 0x004bba40 */
 int cm_SendChatMessage(int channel, char* text)
 {

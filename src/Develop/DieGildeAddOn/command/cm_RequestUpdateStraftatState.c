@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c5580 */
+/* ADDRESS: GOLDTL 0x004c6040 */
 /* ADDRESS: GOLDDE 0x004b3900 */
 void cm_RequestUpdateStraftatState(int actorId, int targetId, int actionId, int mode)
 {
