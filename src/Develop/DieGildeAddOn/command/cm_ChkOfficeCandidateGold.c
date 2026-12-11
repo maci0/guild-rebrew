@@ -3,6 +3,7 @@
 
 int amt_ValidateOfficeCandidate(void*);
 
+/* ADDRESS: GOLD 0x004c6780 */
 int cm_ChkOfficeCandidateGold(void* a)
 {
 	return amt_ValidateOfficeCandidate((char*) a + 0x10) == 0;
