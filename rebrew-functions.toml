@@ -226168,22 +226168,22 @@ source_hash = "12a3a3666e396f360e3c4256e1ce244c1ba7c321c78b7e47dc8bed9b7f0fbf06"
 reference_hash = "aa9675326dc3f184a694eb19d07d5daca7f4e7c8ff355f627072a773ed767f2b"
 reference_size = "244"
 headers_hash = "a970310f635bc17f8428594a2b5e38dfb46306381d6732a5c92435c4b718c3e5"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "e42e8976cc71c9e0065debe4361c9fa771432a7da521821864ed80539a1450e3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c4570"
 context_hash = ""
 defines = "(none)"
-input_hash = "6ffd0511047fe91f513612511a12e88a4e7e9ff67388e1b3b6696136b3dc7d00"
+input_hash = "db7fa170b56b17be9a71f167456b128e5e6ac0cd414be72df0dc52fa96741ebe"
 aligned_pairs = 97
 target_instructions = 100
 candidate_instructions = 100
 hunks = 2
 similarity = 97.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-08T17:52:18+00:00"
+writer = "test"
+measured_at = "2026-12-11T12:54:42+00:00"
 
 ["GOLDTL.0x004c4670"]
 size = 141
@@ -943415,31 +943415,49 @@ kind = "FUNCTION"
 symbol = "_cm_InitCrimeRecords"
 size = 58
 status = "RELOC"
-similarity = 77.77777777777779
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+similarity = 77.777777
+updated_by = "test"
+updated_at = "2026-12-11T13:44:44+00:00"
 
 ["GOLDDE.0x004e2520".verification]
 source_hash = "487c22f8c9600a55f9f813fde4eced4b0e58944d5cb047f0a8e19ac199b70ecc"
 reference_hash = "d1f94c8bf8c6fb682b89d5de3df39d4c96d9955cc88e9ba8346db422e891d3b0"
 reference_size = "58"
 headers_hash = "4e248e12a5101588fd24156dda1d357821079f4c74276eafed10dc4157c537f8"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "e42e8976cc71c9e0065debe4361c9fa771432a7da521821864ed80539a1450e3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4e2520"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "89174ae3d010e3cc705a3191cc91a25e543ba92b6b190a9031ea9996c97cef67"
+input_hash = "2b0034dcc025e8a84193dcad51eb4ea15a6e8265ca899ce8bb6d626e72256e08"
 aligned_pairs = 14
 target_instructions = 18
 candidate_instructions = 18
 hunks = 4
-similarity = 77.77777777777779
-writer = "verify"
+similarity = 77.777777
 status = "RELOC"
-measured_at = "2026-12-08T17:54:40+00:00"
+writer = "test"
+measured_at = "2026-12-11T13:44:44+00:00"
+
+[["GOLDDE.0x004e2520".status_history]]
+old_status = "RELOC"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-11T13:26:20.412778+00:00"
+updated_by = "test"
+
+[["GOLDDE.0x004e2520".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-11T13:39:33.014095+00:00"
+updated_by = "test"
+
+[["GOLDDE.0x004e2520".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-11T13:44:44.231999+00:00"
+updated_by = "test"
 ["GOLDDE.0x004b1bd0"]
 file = "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
 name = "cm_IsQueuedCommandComplete"
@@ -970904,7 +970922,7 @@ kind = "FUNCTION"
 symbol = "_cm_ExCancelCharacterActions"
 size = 101
 status = "RELOC"
-similarity = 96.55172413793103
+similarity = 96.551724
 updated_by = "rehome"
 updated_at = "2026-12-02T06:05:14+00:00"
 
@@ -970913,22 +970931,22 @@ source_hash = "e8d2ebada4435345f04c463b144802158434c9ecc23d380deb4831a449398e8b"
 reference_hash = "ff767ccab2b895895c149317bc4769df4106d0e4144ab3230505931de5e49a5d"
 reference_size = "101"
 headers_hash = "d5dbf61ae014d96d6e740f28996044fd7bc5bc20ffee87f1e63c1b8ad6a86a8e"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "e42e8976cc71c9e0065debe4361c9fa771432a7da521821864ed80539a1450e3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4b7fa0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "45fdb6a7b4ff87eb00d9708918a1aac1fe50a9e368dbb9795f8923f4c4a4f5f0"
+input_hash = "28f64f6d8cc0cae1cc5debac083611dc8ae6f4854b0f983cf4bb7c57e4cf8420"
 aligned_pairs = 28
 target_instructions = 29
 candidate_instructions = 29
 hunks = 1
-similarity = 96.55172413793103
-writer = "verify"
+similarity = 96.551724
 status = "RELOC"
-measured_at = "2026-12-08T17:54:39+00:00"
+writer = "test"
+measured_at = "2026-12-11T13:16:13+00:00"
 ["GOLDDE.0x004b7d40"]
 file = "src/Develop/DieGildeAddOn/command/cm_ExChrGotoSceneObject.c"
 name = "cm_ExChrGotoSceneObject"
