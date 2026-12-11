@@ -1,6 +1,3 @@
-
-
-
 extern char *tp_ch_PathGrid;
 
 unsigned short gm_RandomMod(int);

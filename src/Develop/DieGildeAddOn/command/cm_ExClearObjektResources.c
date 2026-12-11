@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 OBJECT_INSTANCE* gm_FindRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"

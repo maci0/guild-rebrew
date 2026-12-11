@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

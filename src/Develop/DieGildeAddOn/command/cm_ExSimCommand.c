@@ -1,6 +1,3 @@
-
-
-
 int amt_SwapOfficeOccupants(char*);
 
 /* ADDRESS: GOLDDE 0x004baf30 */
