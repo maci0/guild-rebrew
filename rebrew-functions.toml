@@ -663646,38 +663646,43 @@ file = "src/Develop/DieGildeAddOnServer/server.c"
 symbol = "_amt_CalcOfficeFavor"
 name = "amt_CalcOfficeFavor"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T05:24:20+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 78.31715210355988
+updated_by = "test"
+updated_at = "2026-12-11T15:38:20+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x004e7990".verification]
-source_hash = "89923c83a15fd5af47e48f66265f569749f186f2b26731fbd25157c2d107026e"
+source_hash = "b3c08fb63e37b7a0d46940c4fd029f7db84ee5cd8a09481e05234f0ef1bad5ac"
 reference_hash = "f544c1e846f7bd78a1f4a035f44587ef1257c064acf03db76e86472058e6ed2d"
 reference_size = "469"
-headers_hash = "208db22f8cdf50859ef5fce39ba1dbcf51820cb47435df9972e98afe9063b9c5"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "958e8e28248e021f60567d0f82f2660cf9f6aeb6c35dc1477590589bdd33b145"
+compiler_hash = "ccc78f2dea684016618513aa047e42b69401f46bb85b58e97d36c069155c4a0e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4e7990"
 context_hash = ""
 defines = "(none)"
-input_hash = "4dad9bdf6fcbe2a668f295737f59b48494799c1a0ddcb29ce45f0bcee95a28e7"
-aligned_pairs = 121
+input_hash = "f9a3265d454864a09e1f99f6e17d7be82708c3b88551b9ff438ae559ea73c9b0"
+aligned_pairs = 157
 target_instructions = 157
-candidate_instructions = 152
-hunks = 20
-similarity = 78.31715210355988
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:52:19+00:00"
+candidate_instructions = 157
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-11T15:38:20+00:00"
 
 [["GOLDTL.0x004e7990".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T20:16:32.839914+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004e7990".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T15:38:20.808677+00:00"
 updated_by = "test"
 ["GOLDTL.0x00412b10"]
 size = 474
@@ -1028048,32 +1028053,39 @@ name = "amt_CalcOfficeFavor"
 kind = "FUNCTION"
 symbol = "_amt_CalcOfficeFavor"
 size = 469
-status = "SIZE_MISMATCH"
-similarity = 78.31715210355988
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-11T15:48:52+00:00"
 
 ["GOLDDE.0x004d4020".verification]
-source_hash = "89923c83a15fd5af47e48f66265f569749f186f2b26731fbd25157c2d107026e"
+source_hash = "b3c08fb63e37b7a0d46940c4fd029f7db84ee5cd8a09481e05234f0ef1bad5ac"
 reference_hash = "8d436da2fed555e1aa3937c66b7eb29848aa827a356ac96c3492e8bd369f38b1"
 reference_size = "469"
-headers_hash = "208db22f8cdf50859ef5fce39ba1dbcf51820cb47435df9972e98afe9063b9c5"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+headers_hash = "958e8e28248e021f60567d0f82f2660cf9f6aeb6c35dc1477590589bdd33b145"
+compiler_hash = "ccc78f2dea684016618513aa047e42b69401f46bb85b58e97d36c069155c4a0e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4d4020"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "8b9724284a0ef9440c642689df56251cf70a579c2b5f6b2db7e28fcafb6b71aa"
-aligned_pairs = 121
+input_hash = "30ca88fb18c038cd3c3fab83a7a0b58ae21a7f303904a2590b66a4040ff60d11"
+aligned_pairs = 157
 target_instructions = 157
-candidate_instructions = 152
-hunks = 20
-similarity = 78.31715210355988
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-08T17:54:39+00:00"
+candidate_instructions = 157
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-11T15:48:52+00:00"
+
+
+[["GOLDDE.0x004d4020".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-11T15:48:52.542274+00:00"
+updated_by = "test"
 ["GOLDDE.0x004d4200"]
 file = "src/Develop/DieGildeAddOnServer/server.c"
 name = "srv_GetEntityOfficeSlot"
@@ -1096393,33 +1096405,32 @@ name = "ProcessSendData"
 kind = "FUNCTION"
 symbol = "_ProcessSendData"
 size = 134
-blocker = "German twin of the shared SERVER 0x1000a860 definition does not reproduce the German bytes (rebrew test STUB: STUB: 113 byte diffs). German variant not reconstructed yet."
 status = "RELOC"
 updated_by = "verify"
 updated_at = "2026-12-09T04:10:07+00:00"
 similarity = 94.339622
 
 ["SERVERDE.0x10009f70".verification]
-source_hash = "89923c83a15fd5af47e48f66265f569749f186f2b26731fbd25157c2d107026e"
+source_hash = "b3c08fb63e37b7a0d46940c4fd029f7db84ee5cd8a09481e05234f0ef1bad5ac"
 reference_hash = "c2043269309adf4e77ed42590812d919ec25606ebefb9e20053a5a789825341a"
 reference_size = "134"
-headers_hash = "20fcfb8e331acdeac1edde46bfc9d177fc2d6080d54e0f87fd1b9f6af29e13b2"
-compiler_hash = "2fcc19a0abf35e21bdd5eb86844e03f8a7376890333973d2589c6bc175b887da"
+headers_hash = "b92151b7808f5d1ab99c7a78f3a574a118abab6adac99e7921c458b289c5c560"
+compiler_hash = "07f302c347218f6722d70e1f335318e80065e107b625bacb28ef177b23c01c35"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVERDE"
 va = "0x10009f70"
 context_hash = ""
 defines = "REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "42cc30779d2e1cddca3fa667c121a3eedd61d47f6ec0d3137f83ed5749927d42"
+input_hash = "d38f04b8c329eefb3a801cf1fd7c477fc91fbef10adda428838fa7eb07dc51a3"
 aligned_pairs = 50
 target_instructions = 53
 candidate_instructions = 53
 hunks = 2
 similarity = 94.339622
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-09T04:10:07+00:00"
+writer = "test"
+measured_at = "2026-12-11T15:46:08+00:00"
 
 [["SERVERDE.0x10009f70".status_history]]
 old_status = "SIZE_MISMATCH"
