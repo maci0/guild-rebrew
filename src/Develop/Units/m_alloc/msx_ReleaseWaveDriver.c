@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void (__stdcall* imp_AIL_waveOutClose)(int);
+__declspec(dllimport) unsigned int __stdcall AIL_waveOutClose(int);
 
 
 /* ADDRESS: GOLDTL 0x0042a2d0 */
@@ -13,7 +13,7 @@ int msx_ReleaseWaveDriver(int* waveDriver)
 
     r = 0;
     if (msx_Initialized != r && (i = msx_FindWaveDriverIndex((int) waveDriver)) >= r) {
-        imp_AIL_waveOutClose(*waveDriver);
+        AIL_waveOutClose(*waveDriver);
         if (msx_SampleHandles[i] != r) {
             m_FreeTracked(msx_SampleHandles[i]);
             msx_SampleHandles[i] = r;

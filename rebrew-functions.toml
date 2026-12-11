@@ -170896,29 +170896,29 @@ file = "src/Develop/Units/m_alloc/tb_StartTimer.c"
 symbol = "_tb_StartTimer"
 kind = "FUNCTION"
 name = "tb_StartTimer"
-similarity = 94.5945945945946
+similarity = 94.594594
 
 ["GOLDTL.0x0042dde0".verification]
-source_hash = "f57eccf1f201008fbc76a07e46503c7100cac8660cfe90001ab81cbb7774031d"
+source_hash = "6a227af2e319414cfe7c13c49f5273546d2a0eb8eae53e92f2e0f3c538b10897"
 reference_hash = "02e1cfd600ff452b95c3972a1a5ec5c97da20d2645ca766ceb10e0ff9abf229f"
 reference_size = "119"
 headers_hash = "b2187de9f30f0ee4aa577dfa76430a66b7306bae29c7888bb3cfb8ce6c69ac90"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "54d4fbe331c2a753b3c1f999b8402c692fcffed50b5662424e2ca382deb2946d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42dde0"
 context_hash = ""
 defines = "(none)"
-input_hash = "705da1a8919b4894628e15f8374e696ebaf076fe79be1531fc65610b5a272b8e"
+input_hash = "d8639840acadd5e773f2b85269e0c92c42c10a1339efe79fb5bb7676276c8a4c"
 aligned_pairs = 35
 target_instructions = 37
 candidate_instructions = 37
 hunks = 2
-similarity = 94.5945945945946
-writer = "verify"
+similarity = 94.594594
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T12:32:41+00:00"
 
 ["GOLDTL.0x0042de60"]
 size = 41
@@ -643769,29 +643769,29 @@ kind = "FUNCTION"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
 status = "RELOC"
-similarity = 88.88888888888889
+similarity = 88.888888
 
 ["GOLDTL.0x0042a2d0".verification]
-source_hash = "49fd8146b3924927ef89c689d18aa8bf5a7c486809ae3330fd1cd50ca791703a"
+source_hash = "797d4fa28027837abb314451f166f34f9c3ad113e9af22dd90a61a81fcff9533"
 reference_hash = "4eb74b7896e23c8c651159555c9dfda5808574d175a8fda6c96de85197f33578"
 reference_size = "125"
 headers_hash = "c4de8dc3ad06722ed89bdb0362163c97d562b894c914c2bc5636814e2986647f"
-compiler_hash = "dc3a5f8017f5f271c587adef5831ac7d5df8e2fa4733bc6931de01f2b2671c47"
+compiler_hash = "54d4fbe331c2a753b3c1f999b8402c692fcffed50b5662424e2ca382deb2946d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a2d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b7ad59981978f6b52195ee87c10e436fe7917520473504965bb53ba356094881"
+input_hash = "6ed941b32766d4698b9ca6b03bd2d319fd8abbe0339e45f52edaa263f6581d23"
 aligned_pairs = 40
 target_instructions = 45
 candidate_instructions = 45
 hunks = 4
-similarity = 88.88888888888889
-writer = "verify"
+similarity = 88.888888
 status = "RELOC"
-measured_at = "2026-12-08T17:52:15+00:00"
+writer = "test"
+measured_at = "2026-12-11T12:36:58+00:00"
 
 [["GOLDTL.0x0042a2d0".status_history]]
 old_status = "STUB"
