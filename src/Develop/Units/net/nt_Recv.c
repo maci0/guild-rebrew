@@ -25,9 +25,9 @@ void nt_RecordPacketStats(char* buf, int len, int flag);
 #define NT_RECV_FORMAT_SEQUENCE str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe
 #else
 #define NT_RECV_SYNC_COUNT cm_LastSyncCount
-#define NT_RECV_FORMAT_SYNC ((char*)0x678ba0)
-#define NT_RECV_FORMAT_TYPE_0E ((char*)0x678b60)
-#define NT_RECV_FORMAT_SEQUENCE ((char*)0x678b18)
+#define NT_RECV_FORMAT_SYNC str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn
+#define NT_RECV_FORMAT_TYPE_0E str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn
+#define NT_RECV_FORMAT_SEQUENCE str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe
 #endif
 
 /* ADDRESS: GOLDTL 0x004210a0 */

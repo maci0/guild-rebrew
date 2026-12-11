@@ -10,6 +10,19 @@ extern int d3_ActiveCamera;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned int d3_ActiveScene;
 extern float d3_UnitAxisVectors[3];
+extern char* lpGebaeudePROT;
+extern char str_Effekte_geb_upgrade_esc[24];
+extern char str_sgebaeude_s_c_ogr[22];
+extern char str_sgebaeude_s_ogr[19];
+extern int str_gb_prefix;
+extern int vfs_RootDir;
+extern int d3_SceneCellTree;
+extern unsigned char d3_CurrentSeason;
+extern int d3_DaylightPhaseIndex;
+extern float d3_DaylightPhaseFraction;
+extern int gm_CurrentYear;
+extern unsigned char g_slot_table[];
+extern char d3_GroupsPath[];
 typedef struct {
  unsigned char kind; char name; char unknown002[0x245];
  unsigned char level, max_level; char unknown249[4];
@@ -23,6 +36,7 @@ void gv_UpgradeField(unsigned char*);
 int vfs_ResolvePath(char*, int, int, char*);
 void d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
+int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_TransformDirection(char*, float*, float*);
 float d3_SignedPlanarAngle(float*, float*);
 void d3_SetNodePosition(char*, int*);
@@ -32,6 +46,10 @@ void d3_RemoveSubTreeFromCellTree(int, int);
 void d3_DestroyObject(int);
 char d3_CalcObjectBoundingSphere(char*, char*, float*, float*);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
+void evt_CallScriptFunction(char*, int, ...);
+void d3_BindEntitySceneObject(int, void*, int);
+void d3_CreateEntityFlagPennant(void*);
+void gm_UpdateBuildingSmokeEffect(char*);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
 char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
@@ -41,9 +59,7 @@ int evt_RequestScriptExit(int);
 void gm_ObjectsAvailble(int);
 
 /* Inferred command name; Gold additionally inflates and relights the replacement object. */
-#define UPG_FMT_VARIANT 0x600458
-#define UPG_GFX_SCRIPT 0x60c5c8
-#define UPG_GAME_TIME 0x770ae0
+/* Raw addresses per edition; GOLD values from the pushes in its native body. */
 #define UPG_SEASON_VISIT 0x511630
 #define UPG_SCENE_VISIT 0x449da0
 
@@ -74,7 +90,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	if (upgradeBuilding == 0) {
 		return 1;
 	}
-	rec = &((BUILDING_UPGRADE_PROTO*)(*(char**)0x7e3f30))[upgradeBuilding->type.u8];
+	rec = &((BUILDING_UPGRADE_PROTO*)lpGebaeudePROT)[upgradeBuilding->type.u8];
 	if (rec->level >= rec->max_level) {
 		ReportClientMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
@@ -86,23 +102,23 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	if (rec->kind == 0x1d) {
 		gv_UpgradeField((unsigned char *) upgradeBuilding);
 	}
-	*(int*)name = (*(int*)0x5f8b10);
-	strcat(name, &((BUILDING_UPGRADE_PROTO*)(*(char**)0x7e3f30))[upgradeBuilding->type.u8].name);
+	*(int*)name = str_gb_prefix;
+	strcat(name, &((BUILDING_UPGRADE_PROTO*)lpGebaeudePROT)[upgradeBuilding->type.u8].name);
 	_strupr(name + 2);
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {
-			if (*(((char*)0x770b89) + (upgradeBuilding->slot_index.u16) * 0x21c) == 1) {
-				sprintf(path, "%sgebaeude/*%s_A.ogr", ((char*)0x75dca0), name);
+			if (*(g_slot_table + 9 + (upgradeBuilding->slot_index.u16) * 0x21c) == 1) {
+				sprintf(path, "%sgebaeude/*%s_A.ogr", d3_GroupsPath, name);
 			} else {
-				sprintf(path, "%sgebaeude/*%s_B.ogr", ((char*)0x75dca0), name);
+				sprintf(path, "%sgebaeude/*%s_B.ogr", d3_GroupsPath, name);
 			}
 		} else if (i != 0) {
-			sprintf(path, (char*)UPG_FMT_VARIANT, ((char*)0x75dca0), name, (int)(char)(i + '@'));
+			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, name, (int)(char)(i + '@'));
 		} else {
-			sprintf(path, ((char*)0x600444), ((char*)0x75dca0), name);
+			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, name);
 		}
-		if (vfs_ResolvePath(path, (*(int*)0x6333fc), (*(int*)0x6333fc), tmp) != 0) {
+		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, tmp) != 0) {
 			break;
 		}
 		i++;
@@ -114,7 +130,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	d3_SelectSceneContext(0, 1);
 	h = upgradeBuilding->f_61.s32;
 	d3_TransformPoint((char*) h, (char*) (h + 0x4c), (int*) vec);
-	obj = (*(int (*)(char*, int, int))0x44c3f0)(path, 0, 0);
+	obj = ((int (*)(char*, int, int))d3_LoadObjectFile)(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		ReportClientMessage(name);
@@ -130,8 +146,8 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		d3_SetNodePosition((char*) obj, (int*) vec);
 		d3_SetObjectRotation((char*) obj, (int*) angles);
 		d3_SetObjectGroundPosition(obj, vec);
-		if ((*(int*)0x6f1c28) != 0) {
-			d3_RemoveSubTreeFromCellTree(upgradeBuilding->f_61.s32, (*(int*)0x6f1c28));
+		if (d3_SceneCellTree != 0) {
+			d3_RemoveSubTreeFromCellTree(upgradeBuilding->f_61.s32, d3_SceneCellTree);
 		}
 		d3_DestroyObject(upgradeBuilding->f_61.s32);
 		if (*(int*)(obj + 0x1cc) == 0) {
@@ -139,27 +155,27 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		}
 		if (*(int*) (obj + 0x1ec) != 0 && d3_CalcObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
-			h = (int) evt_LoadGfxScript(UPG_GFX_SCRIPT);
+			h = (int) evt_LoadGfxScript((int)str_Effekte_geb_upgrade_esc);
 			if (h != 0) {
-				(*(void (*)(char*, int, ...))0x429ab0)((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
+				evt_CallScriptFunction((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
 				             (int)radius, res, obj);
 				*(int*) (h + 0x104) = 0;
 			}
 		}
-		(*(void (*)(int, void*, int))0x50d380)(obj, upgradeBuilding, 2);
-		(*(void (*)(void*))0x528330)(upgradeBuilding);
+		d3_BindEntitySceneObject(obj, upgradeBuilding, 2);
+		d3_CreateEntityFlagPennant(upgradeBuilding);
 		h = upgradeBuilding->f_61.s32;
 		if (h != 0) {
 			float f;
 
-			res = gm_GetSeason((char*) UPG_GAME_TIME);
-			if (res == 1) *(unsigned char*)0x6f1c24 = res;
-			else if (res == 0) *(unsigned char*)0x6f1c24 = res;
-			else if (res == 2) *(unsigned char*)0x6f1c24 = res;
-			else if (res == 3) *(unsigned char*)0x6f1c24 = res;
+			res = gm_GetSeason((char*) &gm_CurrentYear);
+			if (res == 1) d3_CurrentSeason = res;
+			else if (res == 0) d3_CurrentSeason = res;
+			else if (res == 2) d3_CurrentSeason = res;
+			else if (res == 3) d3_CurrentSeason = res;
 			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
 			d3_VisitSceneNodes((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (*) (char*)) UPG_SEASON_VISIT);
-			f = (float) (*(int*)0x6f236c) + (*(float*)0x623e9c);
+			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
 			d3_VisitSceneObjectsUntilStopped((char*)d3_ActiveScene, upgradeBuilding->f_61.p, 0x21e, (char (*)(char*, void*))UPG_SCENE_VISIT, &f);
 			d3_UpdateObjectHierarchyLighting((char*)upgradeBuilding->f_61.s32);
 			if (upgradeBuilding->f_95 != -1) {
@@ -168,7 +184,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 					evt_RequestScriptExit(obj);
 				}
 				upgradeBuilding->f_95 = -1;
-				(*(void (*)(char*))0x5284d0)((char*) upgradeBuilding);
+				gm_UpdateBuildingSmokeEffect((char*) upgradeBuilding);
 			}
 		}
 	}
