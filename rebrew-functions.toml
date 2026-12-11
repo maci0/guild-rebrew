@@ -1121135,14 +1121135,12 @@ writer = "test"
 measured_at = "2026-12-11T12:33:47+00:00"
 ["GOLD.0x005d8730"]
 size = 1709
-updated_by = "test"
-updated_at = "2026-12-08T20:32:00+00:00"
-file = "src/Develop/Units/d2.v1/GOLD.fcn_005d8730.c"
-name = "fcn_005d8730"
-symbol = "_fcn_005d8730"
+updated_by = "rehome"
+updated_at = "2026-12-11T12:28:10+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunZigeunerBlutracheDialog.c"
+name = "d2_RunZigeunerBlutracheDialog"
+symbol = "_d2_RunZigeunerBlutracheDialog"
 kind = "FUNCTION"
-status = "RELOC"
-similarity = 97.782258
 
 [["GOLD.0x005d8730".binding_history]]
 action = "rebind"
@@ -1121159,6 +1121157,49 @@ name = "fcn_005d8730"
 symbol = "_fcn_005d8730"
 kind = "FUNCTION"
 
+
+[["GOLD.0x005d8730".binding_history]]
+action = "rebind"
+reason = "GOLD twin of GOLDTL d2_RunZigeunerBlutracheDialog: identical Locations zigeuner blutrache dialog body; GOLD compile RELOC 1709/1709 similarity 0.9778 matches fcn_005d8730 baseline"
+changed_at = "2026-12-11T12:28:10.308706+00:00"
+counterpart_va = 0
+
+["GOLD.0x005d8730".binding_history.previous]
+size = 1709
+file = "src/Develop/Units/d2.v1/GOLD.fcn_005d8730.c"
+name = "fcn_005d8730"
+symbol = "_fcn_005d8730"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 97.782258
+
+["GOLD.0x005d8730".binding_history.previous.verification]
+source_hash = "06b260cce64a40cb62f7b8f42cd2c4c9cdffd99c05203972432beda2e7604282"
+reference_hash = "2d92aeeb47b352f5df321f483126c6f7b35a6d7795bbf9fee1151a8ead63b43b"
+reference_size = "1709"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "1fce50ab5041081b521f209263268dbdb703842049cb78aedb3c5552e3e7e7d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5d8730"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "110e606789f909c45021285cc81e02536f632d5fba2d316b874a2e6fc8b3bd33"
+aligned_pairs = 485
+target_instructions = 496
+candidate_instructions = 496
+hunks = 11
+similarity = 97.782258
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-08T20:32:00+00:00"
+
+["GOLD.0x005d8730".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunZigeunerBlutracheDialog.c"
+name = "d2_RunZigeunerBlutracheDialog"
+symbol = "_d2_RunZigeunerBlutracheDialog"
+kind = "FUNCTION"
 ["GOLD.0x005d8730".verification]
 source_hash = "06b260cce64a40cb62f7b8f42cd2c4c9cdffd99c05203972432beda2e7604282"
 reference_hash = "2d92aeeb47b352f5df321f483126c6f7b35a6d7795bbf9fee1151a8ead63b43b"

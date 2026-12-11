@@ -59,8 +59,8 @@ int d2_AddWindowSlider(int,int,int,int,int,int,int,int);
 #define d2_AddWindowValueGauge d2_AddWindowSlider
 void d2_UpdateUiAndPresent(void);
 #define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
-void fcn_00541cb0(void);
-#define d2_LoadingScreenTimerCallback fcn_00541cb0
+void d2_NoOp541cb0(int, int, int, char*); /* GOLD 0x00541cb0 */
+#define d2_LoadingScreenTimerCallback d2_NoOp541cb0
 extern int g_fb9060;
 extern int g_fb9068;
 extern int g_fb9064;

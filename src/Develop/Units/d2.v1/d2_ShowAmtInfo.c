@@ -33,13 +33,15 @@ void d2_ShowAmtInfo(int k)
 }
 
 #if defined(REBREW_GOLD)
+#include "Develop/Units/vfs/txt_text_entries.h"
 void d2_RunAmtChamberMenu(void*, int, int);
 void d3_EndCameraAndUiMode(void);
+void fcn_005c1650(void); /* GOLD 0x005c1650: Amt chamber callback, no recovered definition */
 
 /* ADDRESS: GOLD 0x005c1c70 */
 void d2_RunModalDialogAndRestoreCamera(void)
 {
-	d2_RunAmtChamberMenu((void*) 0x005c1650, *(int*) 0x0143a3f0, 1);
+	d2_RunAmtChamberMenu((void*) fcn_005c1650, (int) txt_TextEntries[140], 1);
 	d3_EndCameraAndUiMode();
 }
 #endif

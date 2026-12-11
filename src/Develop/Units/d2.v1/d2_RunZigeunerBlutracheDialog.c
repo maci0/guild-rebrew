@@ -77,6 +77,7 @@ void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005e53b0 */
 /* ADDRESS: GOLDDE 0x005c6670 */
+/* ADDRESS: GOLD 0x005d8730 */
 void d2_RunZigeunerBlutracheDialog(void *arg)
 {
     ITEM items[5];

@@ -18,7 +18,7 @@ void m_FreeTracked(void*);
 void dd_LockDrawingBuffer(void);
 void d2_CopySurface16ToRgb24(int, int, int, int, int, int, int, void*);
 void dd_UnlockDrawingBuffer(void);
-void fcn_00401b90(char*, int, int, void*);   /* GOLD 0x00401b90: writes the .bmp (unnamed) */
+char SaveBMP24(char*, int, int, unsigned char*); /* GOLD 0x00401b90 SaveBMP24 */
 #endif
 
 /* ADDRESS: GOLDDE 0x005780b0 */
@@ -36,7 +36,7 @@ void d2_SaveScreenshot(void)
 	dd_LockDrawingBuffer();
 	d2_CopySurface16ToRgb24(0, 0, d2_ViewportWidth, d2_ScreenHeight, *(int*) 0x1463590, 0, 0, p);
 	dd_UnlockDrawingBuffer();
-	fcn_00401b90(buf, d2_ViewportWidth, d2_ScreenHeight, p);
+	SaveBMP24(buf, d2_ViewportWidth, d2_ScreenHeight, (unsigned char*) p);
 	m_FreeTracked(p);
 	d2_ShowStatusBanner(*(char**) 0x144adb4);
 #else
