@@ -33,7 +33,7 @@ extern GuiEnt* d2_Controls;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 #else
-/* // SIZE 0x2f4 */
+/* SIZE 0x2f4 */
 typedef struct D2_CONTROL_TL {
     int value_000; /* 0x000, 4 byte(s): allocation/index field; address and whole-record views also occur */
     int value_004; /* 0x004, 4 byte(s): used state in some views */
