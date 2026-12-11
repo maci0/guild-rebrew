@@ -24,9 +24,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import refresh_readme_status as readme  # noqa: E402 - needs the sys.path insert above
 
 
-def test_capture_pins_rebrew_to_checkout_venv(
-    tmp_path: Path, monkeypatch: MonkeyPatch
-) -> None:
+def test_capture_pins_rebrew_to_checkout_venv(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
     # Bare `rebrew` on PATH floats: absent on a clean PATH, foreign version
     # elsewhere. capture() must rewrite rebrew to the checkout's
     # .venv/bin/rebrew (absolute, anchored to the script -- not cwd:
