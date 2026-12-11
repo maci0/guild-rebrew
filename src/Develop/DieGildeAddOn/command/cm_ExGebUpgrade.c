@@ -5,7 +5,7 @@
 #include "Develop/Units/net/net.h"
 extern char str_Effekte_geb_upgrade_esc[24];
 extern char str_sgebaeude_s_c_ogr[22];
-extern int gm_GameTime;
+extern int gm_CurrentYear;
 
 extern int gm_NextEntityId;
 extern char* lpGebaeudePROT;
@@ -21,7 +21,7 @@ extern unsigned int d3_ActiveScene;
 extern int d3_DaylightPhaseIndex;
 extern float d3_DaylightPhaseFraction;
 extern float d3_UnitAxisVectors[3];
-extern char str_sgebaeude_s_ogr[];
+extern char str_sgebaeude_s_ogr[19];
 extern char d3_GroupsPath[];
 typedef struct {
  unsigned char kind; char name; char unknown002[0x245];
@@ -161,7 +161,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		if (h != 0) {
 			float f;
 
-			res = gm_GetSeason((char*) &gm_GameTime);
+			res = gm_GetSeason((char*) &gm_CurrentYear);
 			if (res == 1) d3_CurrentSeason = res;
 			else if (res == 0) d3_CurrentSeason = res;
 			else if (res == 2) d3_CurrentSeason = res;

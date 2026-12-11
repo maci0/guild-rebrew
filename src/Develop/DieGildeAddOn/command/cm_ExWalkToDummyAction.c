@@ -1,4 +1,5 @@
 int sprintf(char* buf, const char* fmt, ...);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int ch_FindCharacterByName(void* name);
 int ch_CreateAction(int a1, int a2, int a3, int a4, int a5);
 
@@ -9,7 +10,7 @@ int cm_ExWalkToDummyAction(void* params, char* out)
 	char buf[0x80];
 	int handle;
 
-	sprintf(buf, "sp_%i", *(int*) ((char*) params + 0x10));
+	sprintf(buf, str_sp_fmt_i, *(int*) ((char*) params + 0x10));
 	handle = ch_FindCharacterByName(buf);
 	if (handle == 0)
 		return 0;
