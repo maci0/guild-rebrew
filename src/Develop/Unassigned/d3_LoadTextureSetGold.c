@@ -12,19 +12,16 @@ void d3_LoadTextureSetGold(int name, void **textures, int *outw, int *outh)
 {
     void *fp;
     int h;
+    char *path;
 
     if (name == 0) {
         return;
     }
-    {
-        char *path;
-
-        path = d3_AppendVfsAssetPath((char *)name, ".TXS");
-        if (path == 0) {
-            return;
-        }
-        fp = vfs_Tfopen(path, "rb", vfs_RootDir);
+    path = d3_AppendVfsAssetPath((char *)name, ".TXS");
+    if (path == 0) {
+        return;
     }
+    fp = vfs_Tfopen(path, "rb", vfs_RootDir);
     if (fp == 0) {
         return;
     }

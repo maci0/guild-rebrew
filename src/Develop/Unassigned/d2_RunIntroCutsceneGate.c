@@ -48,11 +48,11 @@ extern void d3_SetHighlightMode(Byte);
 /* ADDRESS: GOLD 0x005d5d90 */
 void d2_RunIntroCutsceneGate(void)
 {
-    Byte shadowOption = g_6f35c7;
-    unsigned int oldSize = d3_ShadowTextureSize;
+    Byte shadowOption;
+    unsigned int oldSize;
     unsigned int shadowSize;
-    unsigned int modelDetail = 0;
-    Byte shadows = 0;
+    unsigned int modelDetail;
+    Byte shadows;
     Byte modelOption;
     int context;
     Object **slot;
@@ -60,6 +60,10 @@ void d2_RunIntroCutsceneGate(void)
     Visual *visual;
     unsigned int cameraIndex;
 
+    shadowOption = g_6f35c7;
+    oldSize = d3_ShadowTextureSize;
+    modelDetail = 0;
+    shadows = 0;
     shadowSize = oldSize;
     if (shadowOption == 0) {
         shadows = g_6f35c7;

@@ -21,6 +21,9 @@ void d2_EnableDialogItems(unsigned int, int);
 int d2_PopulateSubformListB(int param_1, int param_2, int param_3, unsigned int param_4, int param_5)
 {
     int result;
+    int y;
+    int *p;
+    unsigned int n;
 
     if (param_4 == 0)
         return 0;
@@ -34,10 +37,6 @@ int d2_PopulateSubformListB(int param_1, int param_2, int param_3, unsigned int 
                  0x55);
 
     if (param_4 > 0) {
-        int y;
-        int *p;
-        unsigned int n;
-
         y = 0x28;
         p = (int *)(param_5 + 0x14);
         n = param_4;

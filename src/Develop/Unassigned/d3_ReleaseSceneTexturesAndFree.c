@@ -18,9 +18,10 @@ void d3_ReleaseSceneTexturesAndFree(int param_1)
 {
     unsigned char *p;
     unsigned char *fp;
-    int i = 0;
+    int i;
     int ck;
 
+    i = 0;
     if (param_1 == 0)
         return;
     d3_ReleaseSceneResourceRef(*(int *)(param_1 + 0x90));

@@ -57,6 +57,7 @@ void d3_RestoreItemStates(Context *context)
     Entry *entry;
     Item *item;
     int count;
+    int left;
 
     for (node = context->list->head; node; node = node->next) {
         owner = node->owner;
@@ -72,7 +73,6 @@ void d3_RestoreItemStates(Context *context)
         if (limit->count < count)
             continue;
         if (g_633450) {
-            int left;
             entry = node->entries;
             for (left = count; left > 0; --left) {
                 item = entry->item;
@@ -80,7 +80,6 @@ void d3_RestoreItemStates(Context *context)
                 item->current.word = item->saved.word;
             }
         } else {
-            int left;
             entry = node->entries;
             for (left = count; left > 0; --left) {
                 item = entry->item;
