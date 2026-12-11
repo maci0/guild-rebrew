@@ -10,7 +10,7 @@ typedef struct {
 	int second;
 } PLANT_PAIR;
 
-PLANT_PAIR g_plant_pair_table[0x58] = {
+PLANT_PAIR plt_PairTable[0x58] = {
 	{ 0, 0 },
 	{ 0x320008, 0 },
 	{ 0x4b000c, 0 },
@@ -100,7 +100,7 @@ PLANT_PAIR g_plant_pair_table[0x58] = {
 	{ 0, 0 },
 	{ 0, 0 },
 };
-int g_plant_flag = 1;
+int plt_PlantPairsEnabled = 1;
 
 /* Simple lookup into a global table by index. Returns value
  * through out-pointer. Returns 0 if index out of range. */
@@ -111,8 +111,8 @@ int plt_TableLookup(int index, int* out)
 	if (index >= 0x58) {
 		return 0;
 	}
-	*out = *(int*) ((int) g_plant_pair_table + index * 8);
-	*(int*) ((char*) out + 4) = *(int*) ((int) g_plant_pair_table + 4 + index * 8);
+	*out = *(int*) ((int) plt_PairTable + index * 8);
+	*(int*) ((char*) out + 4) = *(int*) ((int) plt_PairTable + 4 + index * 8);
 	return 1;
 }
 unsigned char _dpad_1002da30[704];

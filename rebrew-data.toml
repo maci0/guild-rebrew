@@ -16559,14 +16559,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002da30"]
 file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
-name = "g_plant_pair_table"
+name = "plt_PairTable"
 kind = "DATA"
 type = "PLANT_PAIR[88]"
 size = 704
 section = ".data"
-status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T09:06:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-11T14:21:12+00:00"
 
 ["SERVER.0x1002da30".verification]
 status = "EXACT"
@@ -16579,14 +16578,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002dcf0"]
 file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
-name = "g_plant_flag"
+name = "plt_PlantPairsEnabled"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T09:06:53+00:00"
+updated_by = "rename"
+updated_at = "2026-12-11T14:33:09+00:00"
 
 ["SERVER.0x1002dcf0".verification]
 status = "EXACT"
@@ -112817,17 +112815,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:04:15+00:00"
 ["SERVERDE.0x1002abd8"]
 storage_kind = "object"
-link_symbol = "_g_plant_pair_table"
+link_symbol = "_plt_PairTable"
 type = "PLANT_PAIR[88]"
-name = "g_plant_pair_table"
+name = "plt_PairTable"
 size = 704
 section = ".data"
 file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/auxillary/plant_pairs.c (obj:plant_pairs.c.obj .data, _g_plant_pair_table, 704 B). Referenced by 2 German reloc(s) (first 0x10013c43)."
-updated_by = "data"
-updated_at = "2026-12-05T06:26:52+00:00"
-status = "EXACT"
+updated_by = "rename"
+updated_at = "2026-12-11T14:21:12+00:00"
 
 ["SERVERDE.0x1002abd8".verification]
 status = "EXACT"
@@ -124569,17 +124566,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:28:35+00:00"
 ["SERVERDE.0x1002ae98"]
 storage_kind = "object"
-link_symbol = "_g_plant_flag"
+link_symbol = "_plt_PlantPairsEnabled"
 type = "int"
-name = "g_plant_flag"
+name = "plt_PlantPairsEnabled"
 size = 4
 section = ".data"
 file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 kind = "GLOBAL"
 note = "Owned by src/Develop/DieGildeAddOn/auxillary/plant_pairs.c (obj:plant_pairs.c.obj .data, _g_plant_flag, 4 B)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
-status = "EXACT"
+updated_by = "rename"
+updated_at = "2026-12-11T14:33:09+00:00"
 
 ["SERVERDE.0x1002ae98".verification]
 status = "EXACT"

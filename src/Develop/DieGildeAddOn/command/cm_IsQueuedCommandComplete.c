@@ -38,6 +38,7 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 extern int cm_LastSyncCount;
+extern int cm_LastRequCount;
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 int sprintf(char*, const char*, ...);
@@ -45,15 +46,12 @@ void main_ExitToFrameHandler(int);
 
 #if defined(REBREW_GOLD)
 #define CM_EXEC_EXIT_HANDLER 0x53bd80
-#define CM_EXEC_LAST_REQUEST 0xa68d1c
 #define CM_EXEC_DISPATCH_TABLE 0x60bd78
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b2510: addresses read from its body (D18) */
 #define CM_EXEC_EXIT_HANDLER 0x52a150
-#define CM_EXEC_LAST_REQUEST 0xa94edc
 #define CM_EXEC_DISPATCH_TABLE 0x635030
 #else
 #define CM_EXEC_EXIT_HANDLER 0x5438c0
-#define CM_EXEC_LAST_REQUEST 0xaed31c
 #define CM_EXEC_DISPATCH_TABLE 0x68a9e0
 #endif
 /* ADDRESS: GOLD 0x004c4190 */
@@ -132,14 +130,14 @@ int cm_ExecCommand(void)
 					if (*(int*) (node + 4) == -1) {
 						cell = 0;
 					} else {
-						lastreq = *(int*) CM_EXEC_LAST_REQUEST;
+						lastreq = cm_LastRequCount;
 						cell = &cm_CommandStatusQueue[*(int*) (node + 4) & 0x7fff];
 						cell->f0 = 2;
 						cell->f1 = 0;
 						cell->f6 = 0;
 						seq = *(int*) (node + 8);
 						if (seq == lastreq + 1) {
-							*(int*) CM_EXEC_LAST_REQUEST = seq;
+							cm_LastRequCount = seq;
 						} else if (seq == cm_LastSyncCount) {
 							sprintf(buf1,
 								"cm_ExecCommand(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li",
@@ -152,7 +150,7 @@ int cm_ExecCommand(void)
 							sprintf(buf3,
 								"cm_ExecCommand(): Lost a Command, cmd->Count is %li, cm_LastRequCount is %li",
 								seq, lastreq);
-							*(int*) CM_EXEC_LAST_REQUEST = *(int*) (node + 8);
+							cm_LastRequCount = *(int*) (node + 8);
 						}
 					}
 					(*(void (**) (char*, char*)) ((int) (unsigned char) *node * 4 + CM_EXEC_DISPATCH_TABLE))(node, (char*) cell);
