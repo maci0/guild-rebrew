@@ -64,6 +64,10 @@ Object *d3_PrepareObjectMaterialClipPlane(Object *object, ClipContext *context)
     int face_count, i;
     unsigned char mask;
     Vec3 *normal, *point;
+    char *selected_face, *camera, *selected_material;
+    Object *owner;
+    Vec3 *direction;
+    float x;
 
     mesh = object->mesh;
     if (mesh == 0) goto done;
@@ -111,11 +115,6 @@ found_material:
             context->buffer = 0;
         }
         if (context->flags.active) {
-            char *selected_face, *camera, *selected_material;
-            Object *owner;
-            Vec3 *direction;
-            float x;
-
             selected_face = context->face;
             direction = (Vec3 *)(*(char **)(selected_face + 0x10) + 0x2c);
             camera = g_fc2dec;

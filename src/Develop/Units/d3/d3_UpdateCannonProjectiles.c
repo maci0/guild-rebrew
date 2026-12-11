@@ -63,6 +63,7 @@ void d3_UpdateCannonProjectiles(void)
 	int count;
 	int i;
 	int state;
+	int runs;
 	float step;
 
 	elapsed = gm_GetElapsedMinutes((char*) &gm_CannonLastUpdateTime, (char*) &gm_GameTime);
@@ -99,7 +100,6 @@ void d3_UpdateCannonProjectiles(void)
 							}
 						}
 					} else if (state == 1) {
-						int runs;
 						if (SLOTS[slot].mode == 0) {
 							runs = d3_StepBallisticProjectile(&SLOTS[slot].entry[i]);
 						} else {

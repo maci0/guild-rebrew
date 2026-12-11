@@ -63,6 +63,8 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index,
 	int i;
 	int j;
 	int id;
+	float fx;
+	float fy;
 
 	if (!index)
 		return 0;
@@ -99,8 +101,8 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index,
 	fr.w2 = -1.0e10f;
 	fr.t1 = -1.0e10f;
 	for (i = 0; i < 4; i++) {
-		float fx = fabs(fr.ctx.uv[i][0]);
-		float fy = fabs(fr.ctx.uv[i][1]);
+		fx = fabs(fr.ctx.uv[i][0]);
+		fy = fabs(fr.ctx.uv[i][1]);
 
 		if (fy - fx > fr.t1) {
 			fr.t1 = fy - fx;
