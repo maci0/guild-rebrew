@@ -1,16 +1,14 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/cm_ex_update_straftat_state_cmd.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDE 0x004b9580 */
-int cm_ExUpdateStraftatState(void* input, char* response)
+int cm_ExUpdateStraftatState(CM_EX_UPDATE_STRAFTAT_STATE_CMD* input, char* response)
 {
 	char b;
 
 	b = 2;
-	if (cm_UpdateStraftatState(*(int*) ((char*) input + 0x10), *(int*) ((char*) input + 0x14),
-	                 *(int*) ((char*) input + 0x18), *(int*) ((char*) input + 0x1c)) > 0) {
+	if (cm_UpdateStraftatState(input->actor_id, input->target_id,
+	                 input->action_id, input->mode) > 0) {
 		b = 1;
 	}
 	if (response != 0) {

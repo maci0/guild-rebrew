@@ -3,18 +3,17 @@
 
 void cm_EnqueueClientPacket(void*);
 
-typedef struct
-{
+typedef struct CM_ADJUST_RESOURCE_SLOTS_BODY {
 	int v[0x20];
-} Body20;
+} CM_ADJUST_RESOURCE_SLOTS_BODY;
 /* SIZE 0x80 */
 
 /* ADDRESS: GOLDDE 0x004b45e0 */
-void cm_SendAdjustResourceSlots(Body20* source)
+void cm_SendAdjustResourceSlots(CM_ADJUST_RESOURCE_SLOTS_BODY* source)
 {
 	char buf[0x9c];
 
 	buf[0] = 0x67;
-	*(Body20*) (buf + 0x10) = *source;
+	*(CM_ADJUST_RESOURCE_SLOTS_BODY*) (buf + 0x10) = *source;
 	cm_EnqueueClientPacket(buf);
 }
