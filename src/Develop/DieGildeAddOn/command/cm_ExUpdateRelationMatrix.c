@@ -113,17 +113,35 @@ int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 				gm_EntityRelationMatrix[idx4][idx5idx] = (signed char) v;
 			} else if (kind == 1) {
 				v = (signed char) gm_EntityRelationMatrix[idx4][idx5idx] + t[6];
-				v = v < -0x7f ? -0x7f : v >= 0x7f ? 0x7f : v;
+				if (v >= -0x7f) {
+					if (v >= 0x7f) {
+						v = 0x7f;
+					}
+				} else {
+					v = -0x7f;
+				}
 				gm_EntityRelationMatrix[idx4][idx5idx] = (signed char) v;
 				if (t[6] >= 0) {
 					v = v / 2;
 				}
 				v += (signed char) gm_RelationDeltaMatrix[idx4][idx5idx];
-				v = v < -0x7f ? -0x7f : v >= 0x7f ? 0x7f : v;
+				if (v >= -0x7f) {
+					if (v >= 0x7f) {
+						v = 0x7f;
+					}
+				} else {
+					v = -0x7f;
+				}
 				gm_RelationDeltaMatrix[idx4][idx5idx] = (signed char) v;
 			} else if (kind == 0) {
 				v = (signed char) gm_EntityRelationMatrix[idx4][idx5idx] + t[6];
-				v = v < -0x7f ? -0x7f : v >= 0x7f ? 0x7f : v;
+				if (v >= -0x7f) {
+					if (v >= 0x7f) {
+						v = 0x7f;
+					}
+				} else {
+					v = -0x7f;
+				}
 				gm_EntityRelationMatrix[idx4][idx5idx] = (signed char) v;
 			}
 		}

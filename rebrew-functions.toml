@@ -648631,25 +648631,25 @@ file = "src/Develop/DieGildeAddOn/command/cm_RequestAssignWorker.c"
 symbol = "_cm_RequestAssignWorker"
 name = "cm_RequestAssignWorker"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-10T17:49:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-11T15:34:14+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Scheduling: native loads worker+0x170 to ecx and worker+4 to edx before test ecx; candidate stores worker+4 first. 188B, 4-insn swap. Duplicating store breaks tail regs (residence load eax vs edx)."
 similarity = 96.428571
 
 ["GOLDTL.0x004c6090".verification]
-source_hash = "e6fc7b7c9fd94dc87c4eb9220bd00a29b6547c9030320695047c88ec75cd12d7"
+source_hash = "8a46e7b1d0eecc0f6c8b0faea5dd49bdc433c5186cbcaae86da2e42be33da7af"
 reference_hash = "119a0d6b034ce7f8d2166fd7f82814b5cb0fc982749abd05f662bab20abe258a"
 reference_size = "188"
 headers_hash = "211f586a1788d60e9b0df83fd07095fb96cb45abc9cc5d89a79c24964dde2e34"
-compiler_hash = "de711aa971f33d775125fb756a31ebb97269b9a02f87eb84631c300ac6aa7260"
+compiler_hash = "cf99b9b7a1ddd70448fcb41fd70c4949de915e9636ee933ec37daa4cde1bb5c8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c6090"
 context_hash = ""
 defines = "(none)"
-input_hash = "829f3a52bd142dbfd6ac7540b9546de9fa458d58051abb9943ef770468d18f61"
+input_hash = "1a0c8b81704f2fed3303803b2b51773ce7f8db36c75ec46f7759c54c849b5feb"
 aligned_pairs = 54
 target_instructions = 56
 candidate_instructions = 56
@@ -648657,7 +648657,7 @@ hunks = 3
 similarity = 96.428571
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-11T13:05:08+00:00"
+measured_at = "2026-12-11T14:21:49+00:00"
 
 [["GOLDTL.0x004c6090".status_history]]
 old_status = "STUB"
@@ -926072,11 +926072,11 @@ kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 name = "cm_ExUpdateRelationMatrix"
 symbol = "_cm_ExUpdateRelationMatrix"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-11T15:56:56+00:00"
 status = "SIZE_MISMATCH"
 size = 889
-blocker = "74/889 (obj 879/889). Fixed e-offset (+0x210 raw), element addr 0x300*idx4, kind4-first polarity, r1 in local. Walls: arg1 assigned edi/esi swapped vs native (native arg1=esi, r1=edi); kind4 loop spills [esp+0x18]; dispatch emits duplicate default constants (+10 bytes). GA 200+150 gens (register focus) no gain."
+blocker = "881/889B. Clamp ternaries in kind1/kind0 rewritten to if/else (jl shape, matches native). Remaining: kind4 clamp store block order, kind1 second clamp duplicated-store blocks, kind0 trailing cold block after ret. Prologue/dispatch/search/kind3 already match modulo relocs."
 similarity = 86.122448
 
 [["GOLDTL.0x004c8de0".status_history]]
@@ -943063,8 +943063,9 @@ symbol = "_cm_ExUpdateRelationMatrix"
 size = 889
 status = "SIZE_MISMATCH"
 similarity = 86.12244897959184
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-11T15:57:57+00:00"
+blocker = "881/889B. Clamp ternaries in kind1/kind0 rewritten to if/else (jl shape, matches native). Remaining: kind4 clamp store block order, kind1 second clamp duplicated-store blocks, kind0 trailing cold block after ret."
 
 ["GOLDDE.0x004b65c0".verification]
 source_hash = "192ad3d41f6a8919fc95c6a03d8f660107fedd7269730221b4222744dd6b8370"
@@ -943894,8 +943895,9 @@ symbol = "_cm_RequestAssignWorker"
 size = 188
 status = "NEAR_MATCHING"
 similarity = 96.428571
-updated_by = "test"
-updated_at = "2026-12-10T18:46:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-11T15:50:52+00:00"
+blocker = "Scheduling: native loads worker+0x170 to ecx and worker+4 to edx before test ecx; candidate stores worker+4 first. 188B, 4-insn swap. Duplicating store breaks tail regs."
 
 ["GOLDDE.0x004b3950".verification]
 source_hash = "e6fc7b7c9fd94dc87c4eb9220bd00a29b6547c9030320695047c88ec75cd12d7"
@@ -1126871,3 +1126873,7 @@ similarity = 96.610169
 status = "RELOC"
 writer = "test"
 measured_at = "2026-12-10T17:53:14+00:00"
+
+["GOLDTL.0x004b3950"]
+updated_by = "blocker"
+updated_at = "2026-12-11T15:32:58+00:00"
