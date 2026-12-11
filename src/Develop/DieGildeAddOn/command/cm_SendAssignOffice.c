@@ -8,9 +8,9 @@ void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
-	int a;
-	short b;
-	char c;
+	int owner;
+	short sel;
+	char id;
 } ASSIGN_OFFICE_CMD;
 /* SIZE 0x7 */
 

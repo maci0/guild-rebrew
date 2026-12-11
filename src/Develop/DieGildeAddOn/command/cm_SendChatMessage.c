@@ -4,38 +4,38 @@
 #include <string.h>
 
 typedef struct {
-	int g;
-	int a;
-	char name[0x40];
-} info48;
+	int sender_id;
+	int channel;
+	char text[0x40];
+} CHAT_INFO;
 /* SIZE 0x48 */
 
 typedef struct {
 	char kind;
 	char pad1[0xf];
-	int f10;
-	info48 info;
+	int sender_count;
+	CHAT_INFO info;
 	char pad5c[0x40];
-} msg9c;
+} CHAT_MSG;
 /* SIZE 0x9c */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int cm_EnqueueClientPacket(msg9c*);
+int cm_EnqueueClientPacket(CHAT_MSG*);
 
 /* ADDRESS: GOLDDE 0x004bba40 */
 int cm_SendChatMessage(int channel, char* text)
 {
-	info48 info;
-	msg9c m;
+	CHAT_INFO info;
+	CHAT_MSG m;
 
-	memset(&m.f10, 0, 0x80);
-	info.g = lb_LocalClientId;
+	memset(&m.sender_count, 0, 0x80);
+	info.sender_id = lb_LocalClientId;
 	m.kind = 0x5f;
-	info.a = channel;
-	strncpy(info.name, text, 0x3f);
-	info.name[0x3f] = 0;
-	m.f10 = 6;
+	info.channel = channel;
+	strncpy(info.text, text, 0x3f);
+	info.text[0x3f] = 0;
+	m.sender_count = 6;
 	m.info = info;
 	return cm_EnqueueClientPacket(&m);
 }
