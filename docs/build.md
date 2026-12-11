@@ -114,7 +114,7 @@ Python-only loops can use `make setup-python` to skip the
 docker/unshare/cmake/toolchain probes in `make setup` (it also skips the
 `clang-format`/`clang-tidy` probes: `make test`/`make lint` never invoke
 them; the commit hooks name them when a C file is staged).
-Native `rebrew test 0x<VA>` additionally needs the reference
+Native `rebrew test 0x<VA>` also needs the reference
 binary under `original/` and the compiler images below; without them it
 fails naming the missing file.
 

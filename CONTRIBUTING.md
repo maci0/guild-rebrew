@@ -51,7 +51,7 @@ that first sync. A narrowed `FILE=` runs serially (`-n 0` in the
 Makefile): xdist startup costs seconds and buys nothing for one
 file/test; the whole suite stays parallel.
 
-The native single-function loop additionally needs the reference binary
+The native single-function loop also needs the reference binary
 under `original/` and the prepared compiler images
 (docs/build.md#reference-inputs, docs/build.md#prepare-compiler-images);
 without them `rebrew test` exits 2 naming the missing file.

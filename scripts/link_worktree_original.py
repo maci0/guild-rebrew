@@ -1,4 +1,12 @@
-"""Expose the primary checkout's local reference binaries in a linked worktree."""
+"""Expose the primary checkout's local reference binaries in a linked worktree.
+
+usage: uv run --frozen python scripts/link_worktree_original.py
+
+Takes no arguments. Symlinks this worktree's `original/` to the primary
+checkout's `original/`; a no-op when `original/` already exists, and fails
+when the primary checkout has no `original/` or the path is occupied by a
+non-directory.
+"""
 
 import os
 import subprocess

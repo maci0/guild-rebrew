@@ -1,22 +1,24 @@
 # Current work
 
-## 2026-12-08 snapshot (UTC)
+## 2026-12-11 snapshot (UTC)
 
 `uv run --frozen rebrew status --all-targets --json` reads stored function
 verdicts. C matches are object `EXACT` plus `RELOC` stored statuses, minus
-whole-function assembly matches; the README status table is the canonical
-count (refresh it with `scripts/refresh_readme_status.py`). Client raw
+whole-function assembly matches; the README status graphics are the canonical
+count (refresh them with `scripts/refresh_readme_status.py`). Client raw
 builds live under `build/consolidation-baseline-pp/` (absent in this
 worktree), so accounted `.text` and raw-byte scores are absent here.
 
 The English server remains byte-identical to its reference (286,720 bytes;
-636 of 653 stored data verdicts verified (17 unchecked rows: 8 `.data`,
-1 `.rdata`, 8 `.bss`), 251 of 320 catalog functions covered: 234 `EXACT`, 17 `RELOC`). The German server
-matches 249 of its 249 functions (232 `EXACT`, 17 `RELOC`) and
-776 of 776 data comparisons.
+545 of 548 stored data rows verified (3 unchecked rows, all `.data`), 251 of
+251 catalog functions covered: 22 stored `EXACT`, 229 `RELOC`; linked `EXACT`
+is recorded separately and every server function also has a linked `EXACT`).
+The German server matches 249 of its 249 functions (22 stored `EXACT`,
+227 `RELOC`) and 672 of 675 data rows verified (3 unchecked rows, all
+`.data`).
 [Server gate](build.md#run-the-server-gate) · [Client comparison](../stubs/README.md)
 
-Snapshot under pinned Rebrew 6.118.0. Re-run
+Snapshot under pinned Rebrew 6.134.0 (`pyproject.toml`). Re-run
 `uv run --frozen rebrew lint --warnings-as-errors --all-targets` for current
 warnings (W020: inline `__asm` without recorded original-assembly
 provenance; W031: unchecked/stale type bindings).

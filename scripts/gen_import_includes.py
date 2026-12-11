@@ -1,5 +1,9 @@
 """Write layout/server.dll/import-includes.rsp: the /INCLUDEs that make LINK load the reference's import order.
 
+usage: uv run --frozen python scripts/gen_import_includes.py
+
+Takes no arguments.
+
 LINK numbers IAT slots by sorting the loaded import contributions with the runtime's qsort, keyed only by DLL
 name, so the slot order is a fixed function of the load order. The reference's hint/name table records that
 load order. Its KERNEL32 imports came in three library passes: the ones the game objects reference, then
