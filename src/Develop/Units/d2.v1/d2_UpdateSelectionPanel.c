@@ -74,6 +74,8 @@ void d2_UpdateSelectionPanel(void)
 	char* p;
 	unsigned char c;
 	float ratio;
+	float denom;
+	int* slotPtr;
 	int n;
 
 	ratio = 0.0f;
@@ -122,9 +124,9 @@ void d2_UpdateSelectionPanel(void)
 			ratio = 0.05f;
 			if (e != 0) {
 				if (*(int*) (e + 0x70) >= 4) {
-					ratio = (float) *(int*) (e + 0xc8) / (float) *(int*) (e + 0xc4);
+					ratio = (double) *(int*) (e + 0xc8) / (double) *(int*) (e + 0xc4);
 				}
-				if (ratio < 0.01) {
+				if (ratio < dbl_0_01) {
 					ratio = dbl_0_01;
 				}
 				if (d2_InfoPanelSlotIconIds[0] == -1) {
@@ -187,7 +189,7 @@ void d2_UpdateSelectionPanel(void)
 
 	if (d2_SelectedPerson != 0) {
 		s = (char*) d2_SelectedPerson;
-		if (sv_SelectedPersonCount < 2) {
+		if (sv_SelectedPersonCount < 2 && s != 0) {
 			d2_SetForm(d2_InfoPanelFormId, 1);
 			pct = (gm_GetEntityHealthRatio(s) * dbl_100_0);
 			io_FormatEntityNameMarkup(*(unsigned short*) s, 1, 4, name);
@@ -195,26 +197,24 @@ void d2_UpdateSelectionPanel(void)
 		}
 		if (*(int*) (s + 0x16c) != 0 && *(unsigned short*) (*(int*) (s + 0x16c) + 0x27) == gm_LocalPlayerSlot &&
 			sv_SelectedPersonCount < 2) {
-			for (i = 0; i < 4; i++) {
-				if (d2_InfoPanelSlotIconIds[i] != -1) {
-					d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
-					d2_InfoPanelSlotIconIds[i] = -1;
+			for (slotPtr = d2_InfoPanelSlotIconIds; slotPtr < d2_InfoPanelSlotIconIds + 4; slotPtr++) {
+				if (*slotPtr != -1) {
+					d2_DestroyElement(*slotPtr);
+					*slotPtr = -1;
 				}
 			}
 			d2_SetForm(d2_InfoPanelFormId, 0);
 			x = ((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1);
 			n = d2_GetEntityGearIcons(s, kinds);
-			if (n > 0) {
-				y = 0x38;
-				for (i = 0; i < n; i++) {
-					if (kinds[i] >= 0xdf && kinds[i] < 0x3bb) {
-						d2_InfoPanelSlotIconIds[i] = d2_AddWindowImage(x + 0x32, y, kinds[i], d2_CurrentWindowId, -2);
-					}
-					else {
-						d2_InfoPanelSlotIconIds[i] = d2_AddElementToWindow(x + 0x32, y, kinds[i], d2_CurrentWindowId);
-					}
-					y += 0x1a;
+			y = 0x38;
+			for (i = 0; i < n; i++) {
+				if (kinds[i] >= 0xdf && kinds[i] < 0x3bb) {
+					d2_InfoPanelSlotIconIds[i] = d2_AddWindowImage(x + 0x32, y, kinds[i], d2_CurrentWindowId, -2);
 				}
+				else {
+					d2_InfoPanelSlotIconIds[i] = d2_AddElementToWindow(x + 0x32, y, kinds[i], d2_CurrentWindowId);
+				}
+				y += 0x1a;
 			}
 			p = *(char**) (s + 0x17c);
 			if (p == 0) {
@@ -227,47 +227,51 @@ void d2_UpdateSelectionPanel(void)
 				return;
 			}
 			c = *p;
-			switch (c) {
-			case 0x8f:
+			if (c == 0x8f) {
 				n = gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				denom = (float) n;
+				if (denom != 0.0f) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 				}
-				break;
-			case 0x16:
+			}
+			else if (c == 0x16) {
 				n = gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				denom = (float) n;
+				if (denom != 0.0f) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 				}
-				break;
-			case 0x40:
+			}
+			else if (c == 0x40) {
 				if (*(int*) (p + 0x70) < 2) {
 					ratio = 0.01f;
 				}
 				else if (*(int*) (p + 0x70) == 2) {
 					n = gm_GetElapsedMinutes(p + 0x44, p + 0x52);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					denom = (float) n;
+					if (denom != 0.0f) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 					}
 				}
-				break;
-			case 0x61:
+			}
+			else if (c == 0x61) {
 				pos = *(pos14_7f4c00*) (p + 0xc4);
 				gm_AddTime(&pos, 8, 0, 0);
 				n = gm_GetElapsedMinutes(p + 0xc4, &pos);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0xc4, (char*) &gm_GameTime) / (float) n;
+				denom = (float) n;
+				if (denom != 0.0f) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0xc4, (char*) &gm_GameTime) / denom;
 				}
-				break;
-			case 0x43:
+			}
+			else if (c == 0x43) {
 				pos = *(pos14_7f4c00*) (p + 0x44);
 				gm_AddTime(&pos, 0x18, 0, 0);
 				n = gm_GetElapsedMinutes(p + 0x44, &pos);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				denom = (float) n;
+				if (denom != 0.0f) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 				}
-				break;
-			case 0x62:
+			}
+			else if (c == 0x62) {
 				if (*(int*) (p + 0x70) < 4) {
 					ratio = 0.01f;
 				}
@@ -275,12 +279,13 @@ void d2_UpdateSelectionPanel(void)
 					pos = *(pos14_7f4c00*) (p + 0x44);
 					gm_AddTime(&pos, 0x60, 0, 0);
 					n = gm_GetElapsedMinutes(p + 0x44, &pos);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					denom = (float) n;
+					if (denom != 0.0f) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 					}
 				}
-				break;
-			case 0x65:
+			}
+			else if (c == 0x65) {
 				if (*(int*) (p + 0x70) < 2) {
 					ratio = 0.01f;
 				}
@@ -288,101 +293,100 @@ void d2_UpdateSelectionPanel(void)
 					pos = *(pos14_7f4c00*) (p + 0x44);
 					gm_AddTime(&pos, 0x18, 0, 0);
 					n = gm_GetElapsedMinutes(p + 0x44, &pos);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					denom = (float) n;
+					if (denom != 0.0f) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 					}
 				}
-				break;
-			case 0x48:
+			}
+			else if (c == 0x48) {
 				if (*(int*) (p + 0x70) < 1) {
 					ratio = 0.01f;
 				}
 				else if (*(int*) (p + 0x70) == 1) {
 					n = gm_GetElapsedMinutes(p + 0x44, p + 0xcc);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					denom = (float) n;
+					if (denom != 0.0f) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 					}
 				}
-				break;
-			case 0x6c:
+			}
+			else if (c == 0x6c) {
 				n = gm_GetElapsedMinutes(p + 0x44, p + 0xb4);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				denom = (float) n;
+				if (denom != 0.0f) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / denom;
 				}
-				break;
 			}
 			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.real = ratio;
 			return;
 		}
-		for (i = 0; i < 4; i++) {
-			if (d2_InfoPanelSlotIconIds[i] != -1) {
-				d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
-				d2_InfoPanelSlotIconIds[i] = -1;
+		for (slotPtr = d2_InfoPanelSlotIconIds; slotPtr < d2_InfoPanelSlotIconIds + 4; slotPtr++) {
+			if (*slotPtr != -1) {
+				d2_DestroyElement(*slotPtr);
+				*slotPtr = -1;
 			}
 		}
 		return;
 	}
 
 	if (d2_TransporterPanelWinId == -1 || d2_SelectedItem == 0) {
-		for (i = 0; i < 4; i++) {
-			if (d2_InfoPanelSlotIconIds[i] != -1) {
-				d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
-				d2_InfoPanelSlotIconIds[i] = -1;
+		for (slotPtr = d2_InfoPanelSlotIconIds; slotPtr < d2_InfoPanelSlotIconIds + 4; slotPtr++) {
+			if (*slotPtr != -1) {
+				d2_DestroyElement(*slotPtr);
+				*slotPtr = -1;
 			}
 		}
 		return;
 	}
-	for (i = 0; i < 4; i++) {
-		if (d2_InfoPanelSlotIconIds[i] != -1) {
-			d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
-			d2_InfoPanelSlotIconIds[i] = -1;
+	for (slotPtr = d2_InfoPanelSlotIconIds; slotPtr < d2_InfoPanelSlotIconIds + 4; slotPtr++) {
+		if (*slotPtr != -1) {
+			d2_DestroyElement(*slotPtr);
+			*slotPtr = -1;
 		}
 	}
-	if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) d2_SelectedItem].kind) != 0x1d) {
-		return;
-	}
-	if (d2_InfoPanelTradeRouteBtnId != -1 && d2_DialogButtonAction != -1 &&
-		d2_CurrentElementId == d2_InfoPanelTradeRouteBtnId && (main_LoopFlags & 0x2000)) {
-		d2_RunTradeRouteEditor((char*) d2_SelectedItem);
-	}
-	if (d2_CurrentValueBar != -1) {
-		d2_SetElementValue(d2_CurrentValueBar, 0, 100, *((unsigned char*) d2_SelectedItem + 0x12));
-	}
-	d2_SetForm(d2_InfoPanelFormId, 2);
-	for (i = 0; i < 4; i++) {
-		if (d2_InfoPanelSlotIconIds[i] != -1) {
-			d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
-			d2_InfoPanelSlotIconIds[i] = -1;
+	if (d2_SelectedItem != 0 &&
+		(*((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) d2_SelectedItem].kind)) == 0x1d) {
+		if (d2_InfoPanelTradeRouteBtnId != -1 && d2_DialogButtonAction != -1 &&
+			d2_CurrentElementId == d2_InfoPanelTradeRouteBtnId && (main_LoopFlags & 0x2000)) {
+			d2_RunTradeRouteEditor((char*) d2_SelectedItem);
 		}
-	}
-	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-	e = *(char**) ((char*) d2_SelectedItem + 0x24);
-	if (e != 0) {
-		s = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb4));
-		if (s != 0) {
-			io_AppendText(str_Y_Z_s, (unsigned char) *s * 0xe + 0x48e);
+		if (d2_CurrentValueBar != -1) {
+			d2_SetElementValue(d2_CurrentValueBar, 0, 100, *((unsigned char*) d2_SelectedItem + 0x12));
 		}
-	}
-	e = gm_QueryEntities(*(int*) ((char*) d2_SelectedItem + 0x14), 1, 0, 0x1dd);
-	if (e == 0) {
-		return;
-	}
-	s = gm_QueryEntities(*(int*) (e + 0x14), 1, 5);
-	if (s == 0) {
-		return;
-	}
-	k = 0;
-	for (i = 3; i < 0x83; i += 0x20) {
-		d2_InfoPanelSlotIconIds[k] = d2_AddWindowImage(i, 0x28, *(unsigned short*) s + 0xdf, d2_CurrentWindowId, -2);
-		sprintf(buf, "%i", gm_GetMsgField((int) e, (int) s));
-		n = d2_ShowTxt(i - 2, 0x1c, buf, d2_CurrentWindowId);
-		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_A = 1;
-		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_B = 1;
-		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].width = 0x20;
-		s = gm_NextEntityQueryMatch();
-		k++;
+		d2_SetForm(d2_InfoPanelFormId, 2);
+		for (slotPtr = d2_InfoPanelSlotIconIds; slotPtr < d2_InfoPanelSlotIconIds + 4; slotPtr++) {
+			if (*slotPtr != -1) {
+				d2_DestroyElement(*slotPtr);
+				*slotPtr = -1;
+			}
+		}
+		d2_ClearWindowChildren(d2_CurrentWindowId, 1);
+		e = *(char**) ((char*) d2_SelectedItem + 0x24);
+		if (e != 0) {
+			s = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb4));
+			if (s != 0) {
+				io_AppendText(str_Y_Z_s, (unsigned char) *s * 0xe + 0x48e);
+			}
+		}
+		e = gm_QueryEntities(*(int*) ((char*) d2_SelectedItem + 0x14), 1, 0, 0x1dd);
+		if (e == 0) {
+			return;
+		}
+		s = gm_QueryEntities(*(int*) (e + 0x14), 1, 5);
 		if (s == 0) {
 			return;
+		}
+		slotPtr = d2_InfoPanelSlotIconIds;
+		for (i = 3; i < 0x83 && s != 0; i += 0x20) {
+			*slotPtr = d2_AddWindowImage(i, 0x28, *(unsigned short*) s + 0xdf, d2_CurrentWindowId, -2);
+			sprintf(buf, "%i", gm_GetMsgField((int) e, (int) s));
+			n = d2_ShowTxt(i - 2, 0x1c, buf, d2_CurrentWindowId);
+			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_A = 1;
+			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_B = 1;
+			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].width = 0x20;
+			s = gm_NextEntityQueryMatch();
+			slotPtr++;
 		}
 	}
 	return;

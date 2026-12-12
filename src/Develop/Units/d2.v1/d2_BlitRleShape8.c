@@ -3,9 +3,7 @@ extern int d2_RenderSurfaceWidth;
 
 void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 {
-	int pitch;
-	short sw;
-	unsigned short sh;
+	int stride;
 	int clipTop;
 	int over;
 	unsigned int rows;
@@ -14,32 +12,33 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	int spans;
 	unsigned int cnt;
 
-	sh = ((unsigned short*) shape)[5];
-	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	src = (int*) shape;
+	dst = (char*) dstBase;
+	if (y + ((unsigned short*) src)[5] <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
 		return;
 	}
-	sw = ((short*) shape)[3];
-	pitch = d2_RenderSurfaceWidth;
-	*(unsigned int*) 0xf8a118 = sh;
+	stride = d2_RenderSurfaceWidth - ((short*) shape)[3];
+	*(unsigned int*) 0xf8a118 = ((unsigned short*) src)[5];
 	*(int*) 0x5feee0 = 0x32;
+	dst += x;
 	clipTop = *(int*) 0x6f045c - y;
-	if (clipTop >= 1) {
-		*(int*) 0x5feee0 = *(int*) ((char*) shape + ((unsigned short*) shape)[0x15] + clipTop * 4);
-		*(unsigned int*) 0xf8a118 = (unsigned int) sh - (unsigned int) clipTop;
+	if (clipTop > 0) {
+		*(int*) 0x5feee0 = *(int*) ((char*) src + ((unsigned short*) src)[0x15] + clipTop * 4);
+		*(int*) 0xf8a118 -= clipTop;
 		y = *(int*) 0x6f045c;
 	}
-	over = (y + (int) ((short*) shape)[5]) - *(int*) 0x5fed60;
+	over = y + ((unsigned short*) src)[5] - *(int*) 0x5fed60;
 	if (over > 0) {
 		*(int*) 0xf8a118 -= over;
 	}
+	dst += (unsigned int) d2_RenderSurfaceWidth * (unsigned int) y;
 	rows = *(unsigned int*) 0xf8a118;
 	if (rows == 0) {
 		return;
 	}
-	dst = (char*) (dstBase + x + pitch * y);
-	*(unsigned short*) 0x6f044c = sw;
-	*(unsigned short*) 0x6f044e = sh;
-	src = (int*) ((char*) shape + *(int*) 0x5feee0);
+	*(short*) 0x6f044c = ((short*) src)[3];
+	*(unsigned short*) 0x6f044e = ((unsigned short*) src)[5];
+	src = (int*) ((char*) src + *(int*) 0x5feee0);
 	do {
 		spans = *src++;
 		do {
@@ -58,7 +57,7 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 			}
 			spans--;
 		} while (spans != 0);
-		dst += (pitch - (int) sw);
+		dst += stride;
 		rows--;
 	} while (rows != 0);
 }

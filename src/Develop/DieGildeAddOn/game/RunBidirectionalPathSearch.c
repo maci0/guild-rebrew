@@ -68,11 +68,11 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	ch_PathNeighborRowOffsets[6] = grid->width;
 	ch_PathNeighborRowOffsets[7] = grid->width;
 	ch_PathSearchSteps = 0;
-	node = (y << ch_PathGridShift) + x;
+	ch_PathStartNode = (y << ch_PathGridShift) + x;
+	node = ch_PathStartNode;
 	ch_PathTargetNode = (goal_y << ch_PathGridShift) + goal_x;
-	ch_PathStartNode = node;
-	++ch_PathSearchMark;
-	grid->nodes[node].mark = ch_PathSearchMark;
+	t = ++ch_PathSearchMark;
+	grid->nodes[node].mark = t;
 	grid->nodes[node].g = 0;
 	grid->nodes[node].h = 0;
 	grid->nodes[node].f = grid->nodes[node].h + grid->nodes[node].g;
@@ -84,7 +84,7 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 		return ch_PathStartNode;
 	}
 	goal = ch_PathTargetNode;
-	grid->nodes[goal].mark = ch_PathSearchMark;
+	grid->nodes[goal].mark = t;
 	grid->nodes[goal].g = 0;
 	grid->nodes[goal].h = 0;
 	grid->nodes[goal].f = grid->nodes[goal].h + grid->nodes[goal].g;
