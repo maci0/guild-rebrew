@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="1134" viewBox="0 0 715 1134" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Outstanding reconstruction work</title>
-<desc id="description">Europa1400Gold.exe. Without source: 315, Stubs: 65, Near matches: 69, Size mismatches: 412, Matched assembly: 30, Compile errors: 0, Unchecked data: 141, Displaced data: 5, Other data drift: 0. Europa1400Gold_TL.exe. Without source: 88, Stubs: 33, Near matches: 122, Size mismatches: 412, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,244, Displaced data: 16, Other data drift: 4. GildeGold_TL.exe. Without source: 365, Stubs: 11, Near matches: 122, Size mismatches: 395, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,000, Displaced data: 0, Other data drift: 0. server.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. server_de.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. Extern declarations · tracked src/. Declaration sites: 13,318, Distinct names: 5,696, No definition in src/: 4,848.</desc>
+<desc id="description">Europa1400Gold.exe. Without source: 314, Stubs: 63, Near matches: 71, Size mismatches: 402, Matched assembly: 30, Compile errors: 0, Unchecked data: 141, Displaced data: 5, Other data drift: 0. Europa1400Gold_TL.exe. Without source: 88, Stubs: 32, Near matches: 124, Size mismatches: 410, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,244, Displaced data: 16, Other data drift: 4. GildeGold_TL.exe. Without source: 365, Stubs: 10, Near matches: 124, Size mismatches: 393, Matched assembly: 0, Compile errors: 0, Unchecked data: 3,000, Displaced data: 0, Other data drift: 0. server.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. server_de.dll. Without source: 0, Stubs: 0, Near matches: 0, Size mismatches: 0, Matched assembly: 0, Compile errors: 0, Unchecked data: 0, Displaced data: 0, Other data drift: 0. Extern declarations · tracked src/. Declaration sites: 13,354, Distinct names: 5,716, No definition in src/: 4,868.</desc>
 <rect width="715" height="1134" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#2a201a">Outstanding reconstruction work</text>
-<text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-12</text>
+<text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-13</text>
 <text x="24" y="57" font-size="13" fill="#544940">Function, data and extern counts</text>
 <rect x="24" y="80" width="667" height="176" rx="2" fill="#fff" stroke="#767676"/>
 <text x="40" y="107" font-size="15" fill="#2a201a">Europa1400Gold.exe</text>
-<text x="40" y="134" font-size="19" fill="#2a201a">315</text>
+<text x="40" y="134" font-size="19" fill="#2a201a">314</text>
 <text x="40" y="151" font-size="14" fill="#544940">Without source</text>
-<text x="258" y="134" font-size="19" fill="#2a201a">65</text>
+<text x="258" y="134" font-size="19" fill="#2a201a">63</text>
 <text x="258" y="151" font-size="14" fill="#544940">Stubs</text>
-<text x="476" y="134" font-size="19" fill="#2a201a">69</text>
+<text x="476" y="134" font-size="19" fill="#2a201a">71</text>
 <text x="476" y="151" font-size="14" fill="#544940">Near matches</text>
-<text x="40" y="180" font-size="19" fill="#2a201a">412</text>
+<text x="40" y="180" font-size="19" fill="#2a201a">402</text>
 <text x="40" y="197" font-size="14" fill="#544940">Size mismatches</text>
 <text x="258" y="180" font-size="19" fill="#2a201a">30</text>
 <text x="258" y="197" font-size="14" fill="#544940">Matched assembly</text>
@@ -30,11 +30,11 @@
 <text x="40" y="295" font-size="15" fill="#2a201a">Europa1400Gold_TL.exe</text>
 <text x="40" y="322" font-size="19" fill="#2a201a">88</text>
 <text x="40" y="339" font-size="14" fill="#544940">Without source</text>
-<text x="258" y="322" font-size="19" fill="#2a201a">33</text>
+<text x="258" y="322" font-size="19" fill="#2a201a">32</text>
 <text x="258" y="339" font-size="14" fill="#544940">Stubs</text>
-<text x="476" y="322" font-size="19" fill="#2a201a">122</text>
+<text x="476" y="322" font-size="19" fill="#2a201a">124</text>
 <text x="476" y="339" font-size="14" fill="#544940">Near matches</text>
-<text x="40" y="368" font-size="19" fill="#2a201a">412</text>
+<text x="40" y="368" font-size="19" fill="#2a201a">410</text>
 <text x="40" y="385" font-size="14" fill="#544940">Size mismatches</text>
 <text x="258" y="368" font-size="19" fill="#2a201a">0</text>
 <text x="258" y="385" font-size="14" fill="#544940">Matched assembly</text>
@@ -50,11 +50,11 @@
 <text x="40" y="483" font-size="15" fill="#2a201a">GildeGold_TL.exe</text>
 <text x="40" y="510" font-size="19" fill="#2a201a">365</text>
 <text x="40" y="527" font-size="14" fill="#544940">Without source</text>
-<text x="258" y="510" font-size="19" fill="#2a201a">11</text>
+<text x="258" y="510" font-size="19" fill="#2a201a">10</text>
 <text x="258" y="527" font-size="14" fill="#544940">Stubs</text>
-<text x="476" y="510" font-size="19" fill="#2a201a">122</text>
+<text x="476" y="510" font-size="19" fill="#2a201a">124</text>
 <text x="476" y="527" font-size="14" fill="#544940">Near matches</text>
-<text x="40" y="556" font-size="19" fill="#2a201a">395</text>
+<text x="40" y="556" font-size="19" fill="#2a201a">393</text>
 <text x="40" y="573" font-size="14" fill="#544940">Size mismatches</text>
 <text x="258" y="556" font-size="19" fill="#2a201a">0</text>
 <text x="258" y="573" font-size="14" fill="#544940">Matched assembly</text>
@@ -108,11 +108,11 @@
 <text x="476" y="995" font-size="14" fill="#544940">Other data drift</text>
 <rect x="24" y="1020" width="667" height="84" rx="2" fill="#fff" stroke="#767676"/>
 <text x="40" y="1047" font-size="15" fill="#2a201a">Extern declarations · tracked src/</text>
-<text x="40" y="1074" font-size="19" fill="#2a201a">13,318</text>
+<text x="40" y="1074" font-size="19" fill="#2a201a">13,354</text>
 <text x="40" y="1091" font-size="14" fill="#544940">Declaration sites</text>
-<text x="258" y="1074" font-size="19" fill="#2a201a">5,696</text>
+<text x="258" y="1074" font-size="19" fill="#2a201a">5,716</text>
 <text x="258" y="1091" font-size="14" fill="#544940">Distinct names</text>
-<text x="476" y="1074" font-size="19" fill="#2a201a">4,848</text>
+<text x="476" y="1074" font-size="19" fill="#2a201a">4,868</text>
 <text x="476" y="1091" font-size="14" fill="#544940">No definition in src/</text>
 </g>
 </svg>

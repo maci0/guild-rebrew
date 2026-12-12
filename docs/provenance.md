@@ -39814,3 +39814,7 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 - Verification: 19 affected Gold bodies were compared. Three matched exactly and 14 matched after relocation masking. Two preceding bodies retain size mismatches. No stored verdict fell. All-target lint reports zero warnings and errors, and 270 tests pass.
 - Removed eight Gold scaffold symbols after LNK2005 identified their source providers. The rebuilt English server matches its reference byte for byte.
 - Both English clients relinked without unresolved or duplicate symbols. Their import lists match the preceding builds.
+
+## 2026-12-13 — refresh coverage graphics
+
+- Decision owner: user. Regenerated six tracked SVGs from current Rebrew metadata after the Gold inventory fix. All six parse as SVG and the diff passes whitespace checks.
