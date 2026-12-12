@@ -51,6 +51,9 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	int i;
 	unsigned short node;
 	unsigned short goal;
+	unsigned short mark;
+	unsigned short invalid;
+	float* costTable;
 
 	ch_PathGridShift = 0;
 	ch_PathGridMask = grid->width - 1;
@@ -59,6 +62,7 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 		ch_PathGridShift++;
 		t >>= 1;
 	}
+	t = x;
 	ch_PathNeighborRowOffsets[0] = 0;
 	ch_PathNeighborRowOffsets[1] = -(short) grid->width;
 	ch_PathNeighborRowOffsets[2] = 0;
@@ -68,40 +72,46 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	ch_PathNeighborRowOffsets[6] = grid->width;
 	ch_PathNeighborRowOffsets[7] = grid->width;
 	ch_PathSearchSteps = 0;
-	node = (y << ch_PathGridShift) + x;
+	node = (y << ch_PathGridShift) + t;
 	ch_PathTargetNode = (goal_y << ch_PathGridShift) + goal_x;
+	goal = ch_PathTargetNode;
 	ch_PathStartNode = node;
-	++ch_PathSearchMark;
-	grid->nodes[node].mark = ch_PathSearchMark;
+	invalid = 0xffff;
+	mark = ch_PathSearchMark;
+	mark++;
+	ch_PathSearchMark = mark;
+	grid->nodes[node].mark = mark;
 	grid->nodes[node].g = 0;
 	grid->nodes[node].h = 0;
-	grid->nodes[node].f = grid->nodes[node].h + grid->nodes[node].g;
+	grid->nodes[node].f = grid->nodes[node].h;
+	grid->nodes[node].f += grid->nodes[node].g;
 	grid->nodes[node].flags = 5;
-	grid->nodes[node].f16 = 0xffff;
-	grid->nodes[node].f18 = 0xffff;
-	grid->nodes[node].parent = 0xffff;
-	if (ch_PathStartNode == ch_PathTargetNode) {
+	grid->nodes[node].f16 = invalid;
+	grid->nodes[node].f18 = invalid;
+	grid->nodes[node].parent = invalid;
+	if (ch_PathStartNode == goal) {
 		return ch_PathStartNode;
 	}
-	goal = ch_PathTargetNode;
-	grid->nodes[goal].mark = ch_PathSearchMark;
+	grid->nodes[goal].mark = mark;
 	grid->nodes[goal].g = 0;
 	grid->nodes[goal].h = 0;
-	grid->nodes[goal].f = grid->nodes[goal].h + grid->nodes[goal].g;
+	grid->nodes[goal].f = grid->nodes[goal].h;
+	grid->nodes[goal].f += grid->nodes[goal].g;
 	grid->nodes[goal].flags = 9;
-	grid->nodes[goal].f16 = 0xffff;
-	grid->nodes[goal].f18 = 0xffff;
-	grid->nodes[goal].parent = 0xffff;
+	grid->nodes[goal].f16 = invalid;
+	grid->nodes[goal].f18 = invalid;
+	grid->nodes[goal].parent = invalid;
 	g_14cbc6c = g_678db8[kind];
 	g_14cbc78 = g_678dd0[kind];
-	ch_PathCostTable = ch_PathTerrainCostMatrix[kind];
-	if (ch_PathCostTable[grid->nodes[node].type] < 0.0 || ch_PathCostTable[grid->nodes[goal].type] < 0.0) {
-		return 0xffff;
+	costTable = ch_PathTerrainCostMatrix[kind];
+	ch_PathCostTable = costTable;
+	if (costTable[grid->nodes[node].type] < 0.0 || costTable[grid->nodes[goal].type] < 0.0) {
+		return invalid;
 	}
 	ch_PathHeuristicScale = 0;
 	for (i = 1; i < 15; i++) {
-		if (ch_PathCostTable[i] > 0.0) {
-			ch_PathHeuristicScale += ch_PathCostTable[i];
+		if (costTable[i] > 0.0) {
+			ch_PathHeuristicScale += costTable[i];
 		}
 	}
 	ch_PathHeuristicScale = 7.0f;
@@ -109,7 +119,7 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	ch_PathForwardFlag = 4;
 	ch_PathReverseFlag = 8;
 	node = ExpandPathNode(grid, node);
-	while (node != 0xffff) {
+	while (node != invalid) {
 		if (node == ch_PathTargetNode) {
 			ReversePathLinks(grid, node);
 			return ch_PathStartNode;
@@ -123,8 +133,8 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 		ch_PathForwardFlag = 8;
 		ch_PathReverseFlag = 4;
 		goal = ExpandPathNode(grid, goal);
-		if (goal == 0xffff) {
-			return 0xffff;
+		if (goal == invalid) {
+			return invalid;
 		}
 		if (goal == ch_PathStartNode) {
 			return ch_PathStartNode;
@@ -140,5 +150,5 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 		ch_PathReverseFlag = 8;
 		node = ExpandPathNode(grid, node);
 	}
-	return 0xffff;
+	return invalid;
 }

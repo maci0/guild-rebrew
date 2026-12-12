@@ -67,40 +67,40 @@ typedef struct D2_CONTROL_TL {
 /* ADDRESS: GOLDDE 0x00571100 */
 void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int a3)
 {
-	int v12[256];
+	char v12[256];
 	char v13[256];
 	char v11[4];
 	char v10[4];
 	char v9[4];
 	int* v1;
+	int rowIndex;
 	int* v15;
 	unsigned int* v2;
 	unsigned int* v4;
 	unsigned int v6;
-	unsigned int v19;
 	int v17;
 	int v14;
 	int v7;
 	int v8;
 	int rowCount;
-	int rowIndex;
+	unsigned int v19;
 	int i;
 	int count;
 	ENTITY_SLOT* v5;
 
 	v2 = a1;
 	v19 = 0;
-	rowCount = 0;
 	v1 = (int*) a1[a1[0x4d] * 4 + 0xe];
 	count = gm_PowerOfTwoMasks[*v1];
 	v4 = &a1[0x51];
+	rowCount = 0;
 	for (i = 0; i < count; i++) {
 		if (*(int*) (v1[4] + i * 0x44) != -1) {
 			v4[-1] = v1[4] + i * 0x44;
 			rowCount++;
-			v4[-2] = 0xffffffff;
-			*v4 = *(unsigned int*) (v1[4] + i * 0x44);
 			v4 += 3;
+			v4[-5] = 0xffffffff;
+			v4[-3] = *(unsigned int*) (v1[4] + i * 0x44);
 		}
 	}
 	for (i = rowCount; i < 8; i++) {

@@ -79,23 +79,23 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */
 /* ADDRESS: GOLDDE 0x00552fc0 */
-void he_RunHausbrand(char *action)
+void he_RunHausbrand(char* action)
 {
 	BUILDING_RECORD* e;
-	char *r;
-	char *m;
-	char *h;
-	int *p;
-	int *q;
+	char* r;
+	char* m;
+	char* h;
+	int* p;
+	int* q;
 	int i;
 	int n;
 	int d;
 	float f;
 
-	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) &&
-	    (n = ((HE_ACTION_RECORD*) action)->f_84) != -1) {
-		if (!cm_GetCommandStatus(n))
+	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) action)->f_84) != -1) {
+		if (!cm_GetCommandStatus(n)) {
 			return;
+		}
 		((HE_ACTION_RECORD*) action)->f_84 = -1;
 	}
 	switch (((HE_ACTION_RECORD*) action)->f_70) {
@@ -106,11 +106,12 @@ void he_RunHausbrand(char *action)
 				((HE_ACTION_RECORD*) action)->f_70 = -1;
 				return;
 			}
-			if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3)
+			if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3) {
 				goto inc_step;
+			}
 			{
 				char names[3][64] = {"dummy_FAHNE", "dummy_RAUCH_0", "dummy_BRAND"};
-				float pos[3] = {-243.0f, -90.0f, 190.0f};
+				float pos[4] = {-243.0f, -90.0f, 190.0f, 0.0f};
 				char text[0x400];
 				int v10 = d3_CurrentContextIndex;
 
@@ -118,179 +119,192 @@ void he_RunHausbrand(char *action)
 					d3_SelectSceneContext(0, 1);
 					if (action[0xb4] == 1) {
 						r = sb_PrepareVoice(0, str_Brand_l);
-						if (r != 0 &&
-						    (r = (char *)d3snd_AttachSoundSource((int)r, e->f_61.s32, 0x6b, 2200.0f)) != 0)
-							d3snd_PlaySource((int)r, 0, 0, 0);
-					} else if (action[0xb4] == 0) {
+						if (r != 0 && (r = (char*) d3snd_AttachSoundSource((int) r, e->f_61.s32, 0x6b, 2200.0f)) != 0) {
+							d3snd_PlaySource((int) r, 0, 0, 0);
+						}
+					}
+					else if (action[0xb4] == 0) {
 						r = sb_PrepareVoice(0, str_Stichflamme_s);
-						if (r != 0)
-							d3snd_PlayObjectSound((int)r, e->f_61.s32, 0x6b, 2200.0f);
+						if (r != 0) {
+							d3snd_PlayObjectSound((int) r, e->f_61.s32, 0x6b, 2200.0f);
+						}
 						if (e->slot_index.u16 == gm_LocalPlayerSlot) {
 							d3snd_QueueSound(-8, 0, str_Brand_Betroffen, 0, 100);
 							if (action[0x104]) {
 								io_FormatTextBuffer(text, 0x42d6, e);
 								he_MessageBoxQuickjump(
-									*(int *)(gm_EntityIdField + gm_LocalPlayerSlot * 0x21c),
-									-1, text, 0, 0x5ed, e->entity_id.s32, -1, 0,
-									str_empty);
+									*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c),
+									-1,
+									text,
+									0,
+									0x5ed,
+									e->entity_id.s32,
+									-1,
+									0,
+									str_empty
+								);
 							}
 						}
 					}
-					r = d3_FindSceneObject((char *)e->f_61.s32, 0x100, 0,
-							 &names[((HE_ACTION_RECORD*) action)->f_b4.u8][0]);
+					r = d3_FindSceneObject(
+						(char*) e->f_61.s32,
+						0x100,
+						0,
+						&names[((HE_ACTION_RECORD*) action)->f_b4.u8][0]
+					);
 					if (r != 0) {
 						d3_TransformPoint(r, r + 0x4c, pos);
-					} else {
-						r = d3_FindSceneObject((char *)e->f_61.s32, 0x100, 0,
-								 str_dummy_FAHNE);
+					}
+					else {
+						r = d3_FindSceneObject((char*) e->f_61.s32, 0x100, 0, str_dummy_FAHNE);
 					}
 					if (r != 0) {
 						d3_TransformPoint(r, r + 0x4c, pos);
-						pos[0] = (float)(gm_RandomMod(0x40) & 0xffff) + pos[0] - 32.0f;
-						pos[2] = (float)(gm_RandomMod(0x40) & 0xffff) + pos[2] - 32.0f;
+						pos[0] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[0] - 32.0f;
+						pos[2] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[2] - 32.0f;
 						pos[1] = pos[1] - 20.0;
 						m = evt_LoadGfxScript(str_specialEvents_hausbrand_esc);
 						if (m != 0) {
-							sprintf(m, str_brand_he_i_i, ((HE_ACTION_RECORD*) action)->serial,
-								((HE_ACTION_RECORD*) action)->f_b4.u8);
-							evt_CallScriptFunction((int)m, 3, pos[0], pos[1],
-								     pos[2]);
-							*(int *)(m + 0x104) = 0;
+							sprintf(
+								m,
+								str_brand_he_i_i,
+								((HE_ACTION_RECORD*) action)->serial,
+								((HE_ACTION_RECORD*) action)->f_b4.u8
+							);
+							evt_CallScriptFunction((int) m, 3, pos[0], pos[1], pos[2]);
+							*(int*) (m + 0x104) = 0;
 						}
 					}
-				} else if (((HE_ACTION_RECORD*) action)->flags.u8 & 2) {
+				}
+				else if (((HE_ACTION_RECORD*) action)->flags.u8 & 2) {
 					((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 					return;
 				}
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 
-
 				*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) &gm_GameTime;
-
 
 				gm_AddTime(action + 0x52, 0, 4, 0);
 				d3_SelectSceneContext(v10, 1);
 			}
-		} else {
-inc_step:
+		}
+		else {
+		inc_step:
 			(((HE_ACTION_RECORD*) action)->f_70)++;
 		}
 		if (e == 0) {
 			*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
-
-
 		}
-		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) &&
-		    ((HE_ACTION_RECORD*) action)->f_b4.u8 == 1) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && ((HE_ACTION_RECORD*) action)->f_b4.u8 == 1) {
 			i = 0;
-			n = (int)gm_FindNearestBuildingByKind((char *) e, 3);
+			n = (int) gm_FindNearestBuildingByKind((char*) e, 3);
 			if (n != 0) {
-				h = gm_EntityIdField + 0x180;
-				q = (int *)(action + 0xb8);
+				int hp;
+				hp = (int) gm_EntityIdField + 0x180;
+				q = (int*) (action + 0xb8);
 				do {
-					if (*(h - 0x17c) != 0 &&
-					    *(int *)h != 0 &&
-					    *(int *)(*(int *)h + 0x2c) == e->entity_id.s32 &&
-					    (*(h - 4) == 0 || *(h - 4) == 4) &&
-					    i < 0x10) {
-						m = (char *)*(int *)(h - 0x180);
-						*q = (int)m;
-						cm_RequestChangePlayerHe((int)m, 0, 0);
+					if (*(unsigned char*) (hp - 0x17c) != 0 && *(int*) hp != 0 &&
+						*(int*) (*(int*) hp + 0x2c) == e->entity_id.s32 &&
+						(*(unsigned char*) (hp - 4) == 0 || *(unsigned char*) (hp - 4) == 4) && i < 0x10) {
+						m = (char*) *(int*) (hp - 0x180);
+						*q = (int) m;
+						cm_RequestChangePlayerHe((int) m, 0, 0);
 						cm_SendCancelCharacterActions(*q);
-						ch_StartMovement(*q, *(int *)(n + 1), -1, 0, 1, str_Brand);
-						cm_RequestPlayAnimation(*q, str_arbeit_schoepfen,
-							     (gm_RandomMod(2) & 0xffff) + 1);
+						ch_StartMovement(*q, *(int*) (n + 1), -1, 0, 1, str_Brand);
+						cm_RequestPlayAnimation(*q, str_arbeit_schoepfen, (gm_RandomMod(2) & 0xffff) + 1);
 						i++;
 						q++;
 					}
-					h += 0x21c;
-				} while ((int)h < ((int) g_entity_base + 0x184));
+					hp += 0x21c;
+				} while (hp < (int) g_entity_base + 0x184);
 			}
 		}
-		if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3)
+		if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3) {
 			break;
+		}
 		((HE_ACTION_RECORD*) action)->f_b4.u8 = ((HE_ACTION_RECORD*) action)->f_b4.u8 + 1;
 		return;
 	case 1:
-		if (!(((HE_ACTION_RECORD*) action)->flags.u8 & 2))
+		if (!(((HE_ACTION_RECORD*) action)->flags.u8 & 2)) {
 			return;
+		}
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (((HE_ACTION_RECORD*) action)->f_b0 > 0) {
 			if (e != 0) {
+				float f;
 				float pos[3];
 				float tmp;
 				double dtmp;
 
 				f = 1.0f;
-				p = (int *)(action + 0x60);
-				tmp = (float)gm_CalcWorkMinutesBetween(p, &gm_GameTime) * (1.0f / 6.0f);
-				n = (tmp + tmp);
+				p = (int*) (action + 0x60);
+				tmp = (float) gm_CalcWorkMinutesBetween(p, &gm_GameTime) * (1.0f / 6.0f);
+				i = (tmp + tmp);
 				if (d3_RainEffect != 0) {
-					dtmp = *(int *)d3_RainEffect * 0.002;
+					dtmp = *(int*) d3_RainEffect * 0.002;
 					f = 1.0 + dtmp * 0.7;
 				}
-				((HE_ACTION_RECORD*) action)->f_b0 =
-					((float)((HE_ACTION_RECORD*) action)->f_b0 - n * f);
-				gm_AdjustGebaeudeCondition((char *) e, -n);
+				((HE_ACTION_RECORD*) action)->f_b0 = ((float) ((HE_ACTION_RECORD*) action)->f_b0 - i * f);
+				gm_AdjustGebaeudeCondition((char*) e, -i);
 				if (e->slot_index.u16 == gm_LocalPlayerSlot &&
-				    ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d < (unsigned int)tb_TimerTicks) {
-					d = e->f_5c.c - n;
+					(unsigned int) tb_TimerTicks > ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d) {
+					d = e->f_5c.c - i;
 					if (d <= 0) {
 						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 2, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
-					} else if (d <= 0xa) {
+					}
+					else if (d <= 0xa) {
 						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 1, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
-					} else if (d <= 0x19) {
+					}
+					else if (d <= 0x19) {
 						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 0, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 				}
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 
-
 				*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) &gm_GameTime;
-
 
 				e = 0;
 				gm_AddTime(action + 0x52, 0, 4, 0);
-				if (((HE_ACTION_RECORD*) action)->f_b4.u8 < 3)
+				if (((HE_ACTION_RECORD*) action)->f_b4.u8 < 3) {
 					((HE_ACTION_RECORD*) action)->f_70 = 0;
-				i = 0;
-				p = (int *)(action + 0xb8);
-				n = 0x10;
+				}
+				n = 0;
+				p = (int*) (action + 0xb8);
+				i = 0x10;
 				do {
 					if (*p != -1) {
 						if (e == 0) {
-							e = gm_StartFilteredEntitySearch(1, 1,
-										 ((HE_ACTION_RECORD*) action)->f_ac.s32);
-							i = (int)gm_FindNearestBuildingByKind((char *) e, 3);
+							e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+							n = (int) gm_FindNearestBuildingByKind((char*) e, 3);
 						}
 						r = gm_LookupEntityRecordById(*p);
-						if (r != 0 &&
-						    (m = *(char **)(r + 0x184)) != 0 &&
-						    *(int *)(m + 0x2c) == -1 &&
-						    *(int *)(m + 0x128) == 0 &&
-						    (m = d3_FindSceneObject((char *)e->f_61.s32, 0x100, 0,
-								      str_dummy_TUER)) != 0) {
+						if (r != 0 && (m = *(char**) (r + 0x184)) != 0 && *(int*) (m + 0x2c) == -1 &&
+							*(int*) (m + 0x128) == 0 &&
+							(m = d3_FindSceneObject((char*) e->f_61.s32, 0x100, 0, str_dummy_TUER)) != 0) {
 							d3_TransformPoint(m, m + 0x4c, pos);
 							if (!(CompareVector3WithinTolerance(
-								    (float *)(*(int *)(*(int *)(r + 0x184) + 0x34) + 0x4c),
-								    pos, 80.0f) != 0)) {
-								ch_StartMovement(*p, e->entity_id.s32, -1, 0, 1,
-									     str_Brand);
-							} else {
-								if (i != 0)
-									ch_StartMovement(*p, *(int *)(i + 1), -1, 0, 1,
-										     str_Brand);
+									  (float*) (*(int*) (*(int*) (r + 0x184) + 0x34) + 0x4c),
+									  pos,
+									  80.0f
+								  ) != 0)) {
+								ch_StartMovement(*p, e->entity_id.s32, -1, 0, 1, str_Brand);
+							}
+							else {
+								if (n != 0) {
+									ch_StartMovement(*p, *(int*) (n + 1), -1, 0, 1, str_Brand);
+								}
 							}
 						}
 					}
 					p++;
-				} while (--n);
+				} while (--i);
 			}
-			if (((HE_ACTION_RECORD*) action)->f_b0 > 0 && e != 0)
+			if (((HE_ACTION_RECORD*) action)->f_b0 > 0 && e != 0) {
 				return;
+			}
 		}
 		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 		return;
@@ -300,7 +314,7 @@ inc_step:
 
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && e != 0) {
-			p = (int *)(action + 0xb8);
+			p = (int*) (action + 0xb8);
 			i = 0x10;
 			do {
 				if (*p != -1) {
@@ -313,12 +327,13 @@ inc_step:
 		for (i = 0; i < 3; i++) {
 			sprintf(buf, str_brand_he_i_i, ((HE_ACTION_RECORD*) action)->serial, i);
 			n = evt_FindScriptByName(buf);
-			if (n != 0)
-				evt_RequestScriptExit((char *)n);
+			if (n != 0) {
+				evt_RequestScriptExit((char*) n);
+			}
 		}
-		if (e != 0 && e->f_61.s32 != 0 &&
-		    (n = *(int *)(e->f_61.s32 + HAUSBRAND_VOICE_FIELD)) != 0)
+		if (e != 0 && e->f_61.s32 != 0 && (n = *(int*) (e->f_61.s32 + HAUSBRAND_VOICE_FIELD)) != 0) {
 			d3snd_StopSourceVoiceSafe(n);
+		}
 		he_FreeAction(action);
 		break;
 	}

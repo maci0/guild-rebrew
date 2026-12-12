@@ -10,9 +10,7 @@
 /* ADDRESS: GOLDDE 0x0044a100 */
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth)
 {
-	float lo[4];
 	float hi[4];
-	float d[4];
 	unsigned int* p;
 	unsigned int v;
 	int first;
@@ -27,43 +25,50 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 		*((float*) (node + 9)) = -1.0e10f;
 		*((float*) (node + 10)) = -1.0e10f;
 		if (depth <= 1) {
+			float lo[4];
+			float hi[4];
 			for (p = (unsigned int*) node[0xf]; p != 0; p = (unsigned int*) p[1]) {
 				if (d3_ComputeObjectBounds((char*) *p, lo, hi)) {
-					*((float*) (node + 4)) = (*((float*) (node + 4)) < lo[0])
-						? *((float*) (node + 4)) : lo[0];
-					*((float*) (node + 5)) = (*((float*) (node + 5)) < lo[1])
-						? *((float*) (node + 5)) : lo[1];
-					*((float*) (node + 6)) = (*((float*) (node + 6)) < lo[2])
-						? *((float*) (node + 6)) : lo[2];
-					*((float*) (node + 8)) = (*((float*) (node + 8)) > hi[0])
-						? *((float*) (node + 8)) : hi[0];
-					*((float*) (node + 9)) = (*((float*) (node + 9)) > hi[1])
-						? *((float*) (node + 9)) : hi[1];
-					*((float*) (node + 10)) = (*((float*) (node + 10)) > hi[2])
-						? *((float*) (node + 10)) : hi[2];
+					*((float*) (node + 4)) = (*((float*) (node + 4)) < lo[0]) ? *((float*) (node + 4)) : lo[0];
+					*((float*) (node + 5)) = (*((float*) (node + 5)) < lo[1]) ? *((float*) (node + 5)) : lo[1];
+					*((float*) (node + 6)) = (*((float*) (node + 6)) < lo[2]) ? *((float*) (node + 6)) : lo[2];
+					*((float*) (node + 8)) = (*((float*) (node + 8)) > hi[0]) ? *((float*) (node + 8)) : hi[0];
+					*((float*) (node + 9)) = (*((float*) (node + 9)) > hi[1]) ? *((float*) (node + 9)) : hi[1];
+					*((float*) (node + 10)) = (*((float*) (node + 10)) > hi[2]) ? *((float*) (node + 10)) : hi[2];
 				}
 			}
-		} else {
+		}
+		else {
 			for (p = (unsigned int*) node[0xf]; p != 0; p = (unsigned int*) p[1]) {
-				*((float*) (node + 4)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90)) > *((float*) (node + 4)))
-					? *((float*) (node + 4)) : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90));
-				*((float*) (node + 5)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94)) > *((float*) (node + 5)))
-					? *((float*) (node + 5)) : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94));
-				*((float*) (node + 6)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98)) > *((float*) (node + 6)))
-					? *((float*) (node + 6)) : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98));
-				*((float*) (node + 8)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0)) < *((float*) (node + 8)))
-					? *((float*) (node + 8)) : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0));
-				*((float*) (node + 9)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4)) < *((float*) (node + 9)))
-					? *((float*) (node + 9)) : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4));
-				*((float*) (node + 10)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8)) < *((float*) (node + 10)))
-					? *((float*) (node + 10)) : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8));
+				*((float*) (node + 4)) = (*((float*) (node + 4)) < *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90)))
+											 ? *((float*) (node + 4))
+											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90));
+				*((float*) (node + 5)) = (*((float*) (node + 5)) < *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94)))
+											 ? *((float*) (node + 5))
+											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94));
+				*((float*) (node + 6)) = (*((float*) (node + 6)) < *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98)))
+											 ? *((float*) (node + 6))
+											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98));
+				*((float*) (node + 8)) = (*((float*) (node + 8)) > *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0)))
+											 ? *((float*) (node + 8))
+											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0));
+				*((float*) (node + 9)) = (*((float*) (node + 9)) > *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4)))
+											 ? *((float*) (node + 9))
+											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4));
+				*((float*) (node + 10)) = (*((float*) (node + 10)) > *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8)))
+											  ? *((float*) (node + 10))
+											  : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8));
 			}
 		}
 	}
 	if (depth < maxDepth && node[0xc] > splitLimit) {
+		float lo[4];
+		float d[4];
 		ok = 1;
-		d[0] = (*((float*) (node + 8)) - *((float*) (node + 4))) * 0.5f;
-		d[2] = (*((float*) (node + 10)) - *((float*) (node + 6))) * 0.5f;
+		d[0] = *((float*) (node + 8)) - *((float*) (node + 4));
+		d[2] = *((float*) (node + 10)) - *((float*) (node + 6));
+		d[0] *= 0.5f;
+		d[2] *= 0.5f;
 		first = -1;
 		lo[0] = *((float*) (node + 4));
 		lo[2] = *((float*) (node + 6));
@@ -90,9 +95,11 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 			if (v != 0) {
 				if (first < 0) {
 					first = *(int*) (v + 0x30);
-				} else {
-					if (first != *(int*) (v + 0x30))
+				}
+				else {
+					if (first != *(int*) (v + 0x30)) {
 						ok = 0;
+					}
 				}
 			}
 		}
@@ -102,7 +109,8 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 				if (ok != 0) {
 					d3_FreeQuadtreeNode((char**) v);
 					node[i] = 0;
-				} else {
+				}
+				else {
 					d3_SplitQuadtreeNode((unsigned int*) v, splitLimit, depth + 1, maxDepth);
 				}
 			}

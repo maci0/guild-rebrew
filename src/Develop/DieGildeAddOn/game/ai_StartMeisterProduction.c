@@ -95,159 +95,219 @@ void ai_StartMeisterProduction(Master47de* master)
 	char name[0x100];
 	int order[0x20];
 	Req put;
-	int craft;
-	int i;
-
-	int prod;
 	int hit;
+	int i;
+	int craft;
 	int j;
-	int r;
 	int n;
-	int val;
 	PRODUCTION_GOODS_RECORD* rec;
 
 	bld = (Bld*) master;
 	hit = 0;
-	prod = gm_QueryEntities(*(int*) (bld->x16c + 0x5d), 2, 6, 0, 0xff);
-	if (prod == 0)
+	n = gm_QueryEntities(*(int*) (bld->x16c + 0x5d), 2, 6, hit, 0xff);
+	if (n == hit) {
 		return;
-	craft = gm_QueryEntities(*(int*) (bld->x16c + 0x5d), 2, 6, 0, 0x2a);
-	if (craft == 0)
+	}
+	craft = gm_QueryEntities(*(int*) (bld->x16c + 0x5d), 2, 6, hit, 0x2a);
+	if (craft == hit) {
 		return;
-	ai_CollectBuildingGoodsPlan(bld, prod, craft);
+	}
+	ai_CollectBuildingGoodsPlan(bld, n, craft);
 	ai_ManageMeisterWorkers(bld);
 	gm_TryAutoUpgradeBuildingSlots(craft, bld, 0x4b);
 	ai_RequestAusbauUpgrade(craft, bld, 0x19);
 	ai_BuyStallGoods(bld);
-	if (gm_GameTimeHour != 0xd && gm_GameTimeHour != 8) {
+	if (gm_GameTimeHour != 8 && gm_GameTimeHour != 0xd) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
-			if (rec->goods_id != (int) bld->id)
+			if (rec->goods_id != (int) bld->id) {
 				continue;
-			if ((int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) <= rec->capacity &&
-			    ai_CanProduceGood(bld, rec, 1)) {
-				rec->flags = rec->flags | 8;
-				ai_PlanGoodIngredients(bld, rec);
-				bld->id = rec->goods_id;
-				hit = 1;
 			}
+			if (rec->capacity <
+				(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36)) {
+				break;
+			}
+			if (!ai_CanProduceGood(bld, rec, 1)) {
+				break;
+			}
+			rec->flags |= 8;
+			ai_PlanGoodIngredients(bld, rec);
+			bld->id = rec->goods_id;
+			hit = 1;
 			break;
 		}
 		bld->f1b4 = bld->f1b4 & 0xfffffeff;
-		if (hit)
+		if (hit) {
 			goto done;
+		}
 	}
-	else if (bld->f1b4 & 0x100) {
-		if (bld->id != 0) {
-			for (i = 0; i < ai_ProductionGoodsCount; i++) {
-				rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
-				if (rec->goods_id != (int) bld->id)
+	else if (!(bld->f1b4 & 0x100)) {
+		bld->id = hit;
+		bld->f1b4 = bld->f1b4 | 0x100;
+	}
+	else if (bld->id != hit) {
+		for (i = 0; i < ai_ProductionGoodsCount; i++) {
+			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
+			if (rec->goods_id != (int) bld->id) {
+				continue;
+			}
+			if (rec->capacity <
+				(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36)) {
+				break;
+			}
+			if (!ai_CanProduceGood(bld, rec, 1)) {
+				break;
+			}
+			rec->flags |= 8;
+			ai_PlanGoodIngredients(bld, rec);
+			bld->id = rec->goods_id;
+			goto done;
+		}
+	}
+	if (*(unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (bld->x16c + 0x27)]
+							   .entity_state) == 6) {
+		n = hp_PickWeightedProdItem(bld->x16c);
+		if (n != 0) {
+			for (rec = ai_ProductionGoodsPlans; (int) (char*) rec < (int) (char*) ai_ProductionGoodsPlans + 0xb00;
+				 rec = (PRODUCTION_GOODS_RECORD*) ((char*) rec + 0x58)) {
+				if (rec->goods_id != n) {
 					continue;
-				if ((int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) <= rec->capacity &&
-				    ai_CanProduceGood(bld, rec, 1)) {
-					rec->flags = rec->flags | 8;
+				}
+				if ((int) ((Craft*) craft)->x1c < rec->min_1) {
+					break;
+				}
+				if ((int) ((Craft*) craft)->x1d < rec->min_2) {
+					break;
+				}
+				if (rec->capacity <
+					(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36)) {
+					break;
+				}
+				n = gm_FindCityItemHolder(rec->goods_id);
+				if (n == 0) {
+					break;
+				}
+				if (gm_eval_SlotVoll(n, rec->goods_id, 1000000) <
+					(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36) +
+						rec->stock) {
+					break;
+				}
+				if (!ai_CanProduceGood(bld, rec, 1)) {
+					if (ai_CanProduceGood(bld, rec, 0)) {
+						ai_PlanGoodIngredients(bld, rec);
+						bld->id = rec->goods_id;
+						sprintf(
+							name,
+							"Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
+							(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 1
+						);
+						goto done;
+					}
+				}
+				else {
+					rec->flags |= 8;
 					ai_PlanGoodIngredients(bld, rec);
 					bld->id = rec->goods_id;
+					sprintf(
+						name,
+						"Produktion von %s starten, da Humanplayer es so will.",
+						(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 1
+					);
 					goto done;
 				}
 				break;
 			}
 		}
 	}
-	else {
-		bld->id = 0;
-		bld->f1b4 = bld->f1b4 | 0x100;
+	for (i = 0; i < 0x20; i++) {
+		order[i] = i;
 	}
-	if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (bld->x16c + 0x27)].entity_state) == 6) {
-		n = hp_PickWeightedProdItem(bld->x16c);
-		if (n != 0) {
-			for (rec = ai_ProductionGoodsPlans; (char*) rec < (char*) ai_ProductionGoodsPlans + 0xb00; rec = (PRODUCTION_GOODS_RECORD*) ((char*) rec + 0x58)) {
-				if (rec->goods_id != n)
-					continue;
-				if ((int) ((Craft*) craft)->x1c < rec->min_1)
-					break;
-				if ((int) ((Craft*) craft)->x1d < rec->min_2)
-					break;
-				if (rec->capacity < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
-					break;
-				val = gm_FindCityItemHolder(rec->goods_id);
-				if (val == 0)
-					break;
-				if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->stock) <= gm_eval_SlotVoll(val, rec->goods_id, 1000000)) {
-					if (ai_CanProduceGood(bld, rec, 1)) {
-						rec->flags = rec->flags | 8;
-						ai_PlanGoodIngredients(bld, rec);
-						bld->id = rec->goods_id;
-						sprintf(name, "Produktion von %s starten, da Humanplayer es so will.", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
-						goto done;
-					}
-					if (ai_CanProduceGood(bld, rec, 0)) {
-						ai_PlanGoodIngredients(bld, rec);
-						bld->id = rec->goods_id;
-						sprintf(name, "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
-						goto done;
-					}
-				}
-				break;
+	for (i = 0; i < 0x20; i++) {
+		j = gm_RandomMod(0x20) & 0xffff;
+		n = order[i];
+		order[i] = order[j];
+		order[j] = n;
+	}
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + order[i] * 0x58);
+		if ((rec->flags & 0x20) || (rec->flags & 0x200)) {
+			continue;
+		}
+		if ((((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id].kind == 0x17 ||
+			 ((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id].kind == 0x25) &&
+			rec->stock >= 5) {
+			continue;
+		}
+		if ((int) ((Craft*) craft)->x1c < rec->min_1) {
+			continue;
+		}
+		if ((int) ((Craft*) craft)->x1d < rec->min_2) {
+			continue;
+		}
+		if (rec->capacity <
+			(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36)) {
+			continue;
+		}
+		n = gm_FindCityItemHolder(rec->goods_id);
+		if (n == 0) {
+			continue;
+		}
+		if (gm_eval_SlotVoll(n, rec->goods_id, 1000000) >=
+			(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36) +
+				rec->stock) {
+			if (!ai_CanProduceGood(bld, rec, 1)) {
+				continue;
 			}
+			rec->flags |= 8;
+			ai_PlanGoodIngredients(bld, rec);
+			bld->id = rec->goods_id;
+			sprintf(
+				name,
+				"Produktion von %s starten",
+				(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 1
+			);
+			goto done;
 		}
 	}
-	for (i = 0; i < 0x20; i++)
-		order[i] = i;
-	for (i = 0; i < 0x20; i++) {
-		r = gm_RandomMod(0x20) & 0xffff;
-		val = order[i];
-		order[i] = order[r];
-		order[r] = val;
-	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + order[i] * 0x58);
-		if ((rec->flags & 0x20) || (rec->flags & 0x200))
+		if ((rec->flags & 0x20) || (rec->flags & 0x200)) {
 			continue;
-		if ((((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x17 || ((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x25) && rec->stock >= 5)
+		}
+		if ((((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id].kind == 0x17 ||
+			 ((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id].kind == 0x25) &&
+			rec->stock >= 5) {
 			continue;
-		if ((int) ((Craft*) craft)->x1c < rec->min_1)
+		}
+		if ((int) ((Craft*) craft)->x1c < rec->min_1) {
 			continue;
-		if ((int) ((Craft*) craft)->x1d < rec->min_2)
+		}
+		if ((int) ((Craft*) craft)->x1d < rec->min_2) {
 			continue;
-		if (rec->capacity < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
+		}
+		if (rec->capacity <
+			(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36)) {
 			continue;
+		}
 		n = gm_FindCityItemHolder(rec->goods_id);
-		if (n == 0)
+		if (n == 0) {
 			continue;
-		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->stock) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
-			continue;
-		if (!ai_CanProduceGood(bld, rec, 1))
-			continue;
-		rec->flags = rec->flags | 8;
-		ai_PlanGoodIngredients(bld, rec);
-		bld->id = rec->goods_id;
-		sprintf(name, "Produktion von %s starten", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
-		goto done;
-	}
-	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + order[i] * 0x58);
-		if ((rec->flags & 0x20) || (rec->flags & 0x200))
-			continue;
-		if ((((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x17 || ((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id].kind == 0x25) && rec->stock >= 5)
-			continue;
-		if ((int) ((Craft*) craft)->x1c < rec->min_1)
-			continue;
-		if ((int) ((Craft*) craft)->x1d < rec->min_2)
-			continue;
-		if (rec->capacity < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36))
-			continue;
-		n = gm_FindCityItemHolder(rec->goods_id);
-		if (n == 0)
-			continue;
-		if ((*(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x36) + rec->stock) > gm_eval_SlotVoll(n, rec->goods_id, 1000000))
-			continue;
-		if (!ai_CanProduceGood(bld, rec, 0))
-			continue;
-		ai_PlanGoodIngredients(bld, rec);
-		bld->id = rec->goods_id;
-		sprintf(name, "Produktion von %s starten obwohl Rohstoffe fehlen", (((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 1);
-		goto done;
+		}
+		if (gm_eval_SlotVoll(n, rec->goods_id, 1000000) >=
+			(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 0x36) +
+				rec->stock) {
+			if (!ai_CanProduceGood(bld, rec, 0)) {
+				continue;
+			}
+			ai_PlanGoodIngredients(bld, rec);
+			bld->id = rec->goods_id;
+			sprintf(
+				name,
+				"Produktion von %s starten obwohl Rohstoffe fehlen",
+				(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) + 1
+			);
+			goto done;
+		}
 	}
 	bld->id = 0;
 done:
@@ -258,8 +318,11 @@ done:
 			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 			if (rec->flags & 8) {
 				for (j = 0; j < 4; j++) {
-					if (ai_ResourceRequests[rec->building_indices[j]].stock < (int) *(unsigned short*) ((((char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[rec->goods_id])) + 0x26 + j * 2))
+					if (ai_ResourceRequests[rec->building_indices[j]].stock <
+						(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->goods_id])) +
+												  0x26 + j * 2)) {
 						rec->flags = rec->flags & 0xfffffff7;
+					}
 				}
 			}
 		}
@@ -267,77 +330,99 @@ done:
 	if (ai_ProductionGoodsCount > 0) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
-			val = rec->flags;
-			if ((val & 0x20) || (val & 0x200))
-				rec->flags = val & 0xfffffff7;
+			n = rec->flags;
+			if ((n & 0x20) || (n & 0x200)) {
+				rec->flags = n & 0xfffffff7;
+			}
 		}
 	}
 	if (ai_ResourceCount > 0) {
 		for (i = 0; i < ai_ResourceCount; i++) {
-			val = ai_ResourceRequests[i].flags;
-			if (((val & 0x20) || (val & 0x200)) && (val & 0x10) &&
-			    ai_ResourceRequests[i].parent_index >= 0) {
-				rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + ai_ResourceRequests[i].parent_index * 0x58);
-				rec->flags = rec->flags | 0x10;
+			n = ai_ResourceRequests[i].flags;
+			if (((n & 0x20) || (n & 0x200)) && (n & 0x10) && ai_ResourceRequests[i].parent_index >= 0) {
+				rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans +
+												  ai_ResourceRequests[i].parent_index * 0x58);
+				rec->flags |= 0x10;
 			}
 		}
 	}
 	if (ai_MeisterDebugState == bld->x16c && ai_TrackedGoodPlanCount < 4) {
 		i = 0;
-		while (i < ai_ProductionGoodsCount && ai_TrackedGoodPlanCount < 4) {
+		while (i < ai_ProductionGoodsCount) {
 			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 			memcpy(ai_TrackedMeisterGoodsPlans + ai_TrackedGoodPlanCount * 0x58, rec, 0x58);
 			for (j = 0; j < 4; j++) {
 				if (rec->building_indices[j] >= 0) {
-					n = *(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4);
-					memcpy(ai_TrackedGoodPlanEntries + (n + ai_TrackedGoodPlanCount * 4) * 0x40, &ai_ResourceRequests[rec->building_indices[j]], 0x40);
-					*(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) = *(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) + 1;
+					memcpy(
+						ai_TrackedGoodPlanEntries + (*(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) +
+													 ai_TrackedGoodPlanCount * 4) *
+														0x40,
+						&ai_ResourceRequests[rec->building_indices[j]],
+						0x40
+					);
+					(*(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4))++;
 				}
 			}
 			ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
 			i = i + 1;
+			if (ai_TrackedGoodPlanCount >= 4) {
+				break;
+			}
 		}
 	}
 	ai_CancelBlockedActions(bld, 4);
 	put.count = 0;
 	for (n = PRODUCTION_WORKERS_FIRST; n < PRODUCTION_WORKERS_END; n += 0x21c) {
-		if (*(unsigned char*) (n + 6) <= 0)
+		if (*(unsigned char*) (n + 6) <= 0) {
 			continue;
-		if (*(short*) (n - 2) == -1)
+		}
+		if (*(short*) (n - 2) == -1) {
 			continue;
-		if (*(unsigned char*) n == 0xa)
+		}
+		if (*(unsigned char*) n == 0xa) {
 			continue;
-		if (*(int*) (n + 0x16a) != bld->x16c)
+		}
+		if (*(int*) (n + 0x16a) != bld->x16c) {
 			continue;
-		if (*(unsigned char*) (n + 0x163) == 0)
+		}
+		if (*(unsigned char*) (n + 0x163) == 0) {
 			continue;
-		if (*(int*) (n + 0x182) == 0)
+		}
+		if (*(int*) (n + 0x182) == 0) {
 			continue;
-		if (*(int*) (*(int*) (n + 0x182) + 0x2c) != *(int*) (*(int*) (n + 0x16a) + 1))
+		}
+		if (*(int*) (*(int*) (n + 0x182) + 0x2c) != *(int*) (*(int*) (n + 0x16a) + 1)) {
 			continue;
+		}
 		if (*(int*) (n + 0x17a) != 0) {
-			if (*(unsigned char*) (*(int*) (n + 0x17a)) == 0x14)
+			if (*(unsigned char*) (*(int*) (n + 0x17a)) == 0x14) {
 				continue;
-			if (*(unsigned char*) (*(int*) (n + 0x17a)) == 0x15)
+			}
+			if (*(unsigned char*) (*(int*) (n + 0x17a)) == 0x15) {
 				continue;
+			}
 		}
 		((void (*)(int, int, int, int)) he_AssignActionSlot)(bld->x16c, 0, *(unsigned short*) (n - 2), 0);
 		put.count = put.count + 1;
 	}
-	if (ai_MeisterDebugState == bld->x16c)
+	if (ai_MeisterDebugState == bld->x16c) {
 		ai_MeisterHelperCount = put.count;
+	}
 	put.flags = 0;
 	if (ai_ProductionGoodsCount > 0) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
-			if (rec->flags & 8)
+			if (rec->flags & 8) {
 				put.flags = put.flags + 1;
-			if (rec->flags & 0x10)
+			}
+			if (rec->flags & 0x10) {
 				put.flags = put.flags + 1;
+			}
 		}
 	}
-	if (put.flags >= put.count)
+	if (put.flags >= put.count) {
 		put.flags = put.count;
+	}
 	if (put.count == 0 || put.flags == 0) {
 		ai_MeisterCollectTrans(bld);
 		ai_MeisterTrade(bld, craft);
@@ -351,31 +436,41 @@ done:
 		put.x1c = 0;
 		i = 0;
 		for (; i < ai_ProductionGoodsCount; i++) {
-			val = *(int*) ((char*) ai_ProductionGoodsPlans + i * 0x58 + 0x54);
-			if (val & 0x10) {
-				if (val & 0x20) {
+			n = *(int*) ((char*) ai_ProductionGoodsPlans + i * 0x58 + 0x54);
+			if (n & 0x10) {
+				if (n & 0x20) {
 					put.kind = 0x14;
 					put.rec = (int) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 					ai_DispatchMeisterAction(&put);
+					if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
+						memcpy(ai_MeisterDebugProdRecords + ai_MeisterDebugProdCount * 0x58, (void*) put.rec, 0x58);
+						ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
+					}
 				}
-				else if (val & 0x200) {
+				else if (n & 0x200) {
 					put.kind = 0x15;
 					put.rec = (int) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 					ai_DispatchMeisterAction(&put);
+					if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
+						memcpy(ai_MeisterDebugProdRecords + ai_MeisterDebugProdCount * 0x58, (void*) put.rec, 0x58);
+						ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
+					}
 				}
-				else
+				else {
 					continue;
+				}
 			}
-			else if (val & 8) {
+			else if (n & 8) {
 				put.kind = 4;
 				put.rec = (int) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 				ai_DispatchMeisterAction(&put);
+				if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
+					memcpy(ai_MeisterDebugProdRecords + ai_MeisterDebugProdCount * 0x58, (void*) put.rec, 0x58);
+					ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
+				}
 			}
-			else
+			else {
 				continue;
-			if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
-				memcpy(ai_MeisterDebugProdRecords + ai_MeisterDebugProdCount * 0x58, (void*) put.rec, 0x58);
-				ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
 			}
 		}
 	}

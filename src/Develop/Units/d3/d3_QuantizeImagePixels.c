@@ -41,7 +41,7 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 
 	i = 0;
 	if (!dither) {
-		count = (unsigned int)width * height;
+		count = (unsigned int) width * height;
 		map = malloc(32768);
 		if (!map) {
 			return 0;
@@ -49,9 +49,16 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 		for (; i < 32768; i++) {
 			if (d3_OctreeLevels[5][i].count) {
 				map[i] = d3_FindNearestPaletteColor(
-				    (unsigned char)((i >> 7) & 128) | (unsigned char)((unsigned char)(i & 4) * 2) | ((unsigned char)(i >> 1) & 16) | ((unsigned char)(i >> 3) & 32) | ((unsigned char)(i >> 5) & 64),
-				    (unsigned char)((i >> 6) & 128) | (unsigned char)((i >> 4) & 64) | (unsigned char)((i >> 2) & 32) | (unsigned char)((unsigned char)(i & 2) << 2) | ((unsigned char)i & 16),
-				    (unsigned char)(((unsigned char)(i & 1) << 2 | (unsigned char)(i & 8)) * 2) | ((unsigned char)(i >> 1) & 32) | ((unsigned char)(i >> 3) & 64) | ((unsigned char)(i >> 5) & 128));
+					(unsigned char) ((i >> 7) & 128) | (unsigned char) ((unsigned char) (i & 4) * 2) |
+						((unsigned char) (i >> 1) & 16) | ((unsigned char) (i >> 3) & 32) |
+						((unsigned char) (i >> 5) & 64),
+					(unsigned char) ((i >> 6) & 128) | (unsigned char) ((i >> 4) & 64) |
+						(unsigned char) ((i >> 2) & 32) | (unsigned char) ((unsigned char) (i & 2) << 2) |
+						((unsigned char) i & 16),
+					(unsigned char) (((unsigned char) (i & 1) << 2 | (unsigned char) (i & 8)) * 2) |
+						((unsigned char) (i >> 1) & 32) | ((unsigned char) (i >> 3) & 64) |
+						((unsigned char) (i >> 5) & 128)
+				);
 			}
 		}
 		for (i = 0; i < count; i++, input += 3) {
@@ -65,13 +72,12 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 	clamp = malloc(768);
 	clamp_mid = clamp + 256;
 	cache = malloc(65536);
-	size = entries * 2;
-	a = malloc(size);
-	b = malloc(size);
+	a = malloc(entries * 2);
+	b = malloc(entries * 2);
 	error = malloc(512);
 	if (clamp && cache && a && b && error) {
-		if (entries > 0) {
-			for (x = 0; x < entries; x++) {
+		if (width * 3 + 6 > 0) {
+			for (x = 0; x < width * 3 + 6; x++) {
 				a[x] = 0;
 			}
 		}
@@ -95,7 +101,8 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				output += width - 1;
 				up = b + 3;
 				down = a + width * 3;
-			} else {
+			}
+			else {
 				step = 1;
 				up = a + 3;
 				down = b + width * 3;
@@ -112,24 +119,36 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 					cache[key] = d3_FindNearestPaletteColor(r, g, bl);
 				}
 				up += 3;
-				down -= 3;
-				*output = *(unsigned char*)&cache[key];
+				down += -3;
+				*output = *(unsigned char*) &cache[key];
 				index = cache[key];
-				dr = (error + 256)[r - d3_OctreePalette[0][index]];
+				dr = error[256 + r - d3_OctreePalette[0][index]];
 				dg = (error + 256)[g - d3_OctreePalette[1][index]];
 				db = (error + 256)[bl - d3_OctreePalette[2][index]];
+				key = dr + dr;
 				down[0] = dr;
-				down[6] += (short)(dr * 3);
-				down[3] += (short)(dr * 5);
-				up[0] += (short)(dr * 7);
+				dr += key;
+				down[6] += dr;
+				dr += key;
+				down[3] += dr;
+				key += dr;
+				up[0] += key;
+				key = dg + dg;
 				down[1] = dg;
-				down[7] += (short)(dg * 3);
-				down[4] += (short)(dg * 5);
-				up[1] += (short)(dg * 7);
+				dg += key;
+				down[7] += dg;
+				dg += key;
+				down[4] += dg;
+				key += dg;
+				up[1] += key;
+				key = db + db;
 				down[2] = db;
-				down[8] += (short)(db * 3);
-				down[5] += (short)(db * 5);
-				up[2] += (short)(db * 7);
+				db += key;
+				down[8] += db;
+				db += key;
+				down[5] += db;
+				key += db;
+				up[2] += key;
 				input += step * 3;
 				output += step;
 			}

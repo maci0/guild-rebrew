@@ -66,13 +66,14 @@ int d2_LoadResourceFile(char* path, char* name)
 	((VfsEntry*) d2_FileObjTable)[index].flags &= 0xfd;
 	i = ((VfsEntry*) d2_FileObjTable)[index].kind;
 	if (i == 5 || i == 8) {
-		for (i = 0; i < (int) *(unsigned short*) (buf + 4) - 1; ) {
+		save = index;
+		for (size = 0; size < (int) *(unsigned short*) (buf + 4) - 1;) {
 			D2_SHAPE_ENTRY* p;
 			index++;
-			i++;
+			size++;
 			((VfsEntry*) d2_FileObjTable)[index].offset = 0;
 			*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = str_ellipsis;
-			p = d2_GetBankEntry(buf, i);
+			p = d2_GetBankEntry(buf, size);
 			((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
 			((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
 			((VfsEntry*) d2_FileObjTable)[index].kind = ((VfsEntry*) d2_FileObjTable)[save].kind;
