@@ -112,8 +112,8 @@ char* _strupr(char*);
 #define ADDR_9BADA0 0x9367a0
 #define ADDR_9BADB0 0x9367b0
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521130: addresses read from its body (D18) */
-#define ADDR_9BADA0 0xff2500
-#define ADDR_9BADB0 0xa32494
+#define ADDR_9BADA0 0x962960
+#define ADDR_9BADB0 0x962970
 #else
 #define ADDR_9BADA0 0x9bada0
 #define ADDR_9BADB0 0x9badb0

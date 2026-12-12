@@ -280,7 +280,7 @@ int d2_LoadForm(short x, short y, char* name)
 #else
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x463d60: addresses read from its body (D18) */
 #define FORM_ADDR(tl, de) (de)
-#define ADDR_1038580 0xfe5a64
+#define ADDR_1038580 0xfdd9e0
 #else
 #define FORM_ADDR(tl, de) (tl)
 #define ADDR_1038580 0x1038580

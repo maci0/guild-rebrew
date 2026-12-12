@@ -2667,7 +2667,6 @@ cleanup:
 }
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-extern int crt_toupper(int current_char);
 typedef struct {
 	unsigned char read : 1;
 	unsigned char b1 : 1;
@@ -2706,7 +2705,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		goto done;
 	}
 	for (path_cursor = mode_flags; *path_cursor != 0; path_cursor++) {
-		switch (crt_toupper(*path_cursor)) {
+		switch (toupper(*path_cursor)) {
 		case 'N':
 			mode18 = 0;
 			mode13 = 0;

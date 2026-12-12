@@ -58,32 +58,6 @@ extern char s_68a124[];
 #define flt_64 (64.0f)
 #define flt_time_scale (0.0005f)
 
-#if defined(REBREW_GOLDDE)
-#define AMBIENT_68184C 0x62be9c
-#define AMBIENT_681850 0x62bea0
-#define AMBIENT_681854 0x62bea4
-#define AMBIENT_681858 0x62bea8
-#define AMBIENT_68185C 0x62beac
-#define AMBIENT_681860 0x62beb0
-#define AMBIENT_681868 0x62beb8
-#define AMBIENT_68186C 0x62bebc
-#define AMBIENT_681874 0x62bec4
-#define AMBIENT_68187C 0x62becc
-#define AMBIENT_681880 0x62bed0
-#else
-#define AMBIENT_68184C 0x68184c
-#define AMBIENT_681850 0x681850
-#define AMBIENT_681854 0x681854
-#define AMBIENT_681858 0x681858
-#define AMBIENT_68185C 0x68185c
-#define AMBIENT_681860 0x681860
-#define AMBIENT_681868 0x681868
-#define AMBIENT_68186C 0x68186c
-#define AMBIENT_681874 0x681874
-#define AMBIENT_68187C 0x68187c
-#define AMBIENT_681880 0x681880
-#endif
-
 /* ADDRESS: GOLDTL 0x004c16c0 */
 /* ADDRESS: GOLDDE 0x004af1e0 */
 void gm_UpdateAmbientAudio(void)
@@ -121,31 +95,31 @@ void gm_UpdateAmbientAudio(void)
 			metric = *d3_RainEffect;
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (tickOrOffset - *(int *) (offset + 0x681830)) >
-		    (unsigned) (rand() % 2000 + *(int *) (offset + 0x68182c))) {
+		if ((unsigned) (tickOrOffset - *(int *) (g_681820 + 0x10 + offset)) >
+		    (unsigned) (rand() % 2000 + *(int *) (g_681820 + 0xc + offset))) {
 			if (metric < 0x15e) {
 				*(int *) (g_681820 + 0x10 + offset) = tickOrOffset;
 				offset = gm_AmbientLastSeason * 100;
 				if (1.0f < (float) rand() * 3.0518509447574615e-05f
-				    + *(float *) (offset + 0x681820)) {
+				    + *(float *) (g_681820 + offset)) {
 					sb_PlayVoice(0, s_68a124,
-					    rand() % *(int *) (gm_AmbientLastSeason * 100 + 0x681828) + 1,
+					    rand() % *(int *) (g_681820 + 0x8 + gm_AmbientLastSeason * 100) + 1,
 					    0x3f,
-					    ((*(float *) (offset + 0x681824)) * 127.0f),
+					    ((*(float *) (g_681820 + 0x4 + offset)) * 127.0f),
 					    0, 0);
 				}
 				if (rand() % 10 > 6) {
 					sb_PlayVoice(0, s_68a124,
-					    rand() % *(int *) (gm_AmbientLastSeason * 100 + 0x681828) + 1,
+					    rand() % *(int *) (g_681820 + 0x8 + gm_AmbientLastSeason * 100) + 1,
 					    0x3f,
-					    (*(float *) (gm_AmbientLastSeason * 100 + 0x681824) * 127.0f),
+					    (*(float *) (g_681820 + 0x4 + gm_AmbientLastSeason * 100) * 127.0f),
 					    0, 0);
 				}
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (tickOrOffset - *(int *) (offset + 0x681844)) <=
-		    (unsigned) (rand() % 2000 + *(int *) (offset + 0x681840)) || metric >= 100) {
+		if ((unsigned) (tickOrOffset - *(int *) (g_681820 + 0x24 + offset)) <=
+		    (unsigned) (rand() % 2000 + *(int *) (g_681820 + 0x20 + offset)) || metric >= 100) {
 			if (metric > 0x64 || gm_AmbientLastSeason == 3) {
 				if (gm_AmbientSecondaryVoice != 0) {
 					sprintf(&gm_AmbientLogBuf, s_689f48, gm_AmbientSecondaryVoice);
@@ -164,20 +138,20 @@ void gm_UpdateAmbientAudio(void)
 				sprintf(&gm_AmbientLogBuf, s_689fac, gm_AmbientPrimaryVoice, gm_AmbientSecondaryVoice);
 				if (gm_AmbientSecondaryVoice != 0) {
 					sb_SetVoiceVolume(gm_AmbientSecondaryVoice,
-					    (int) (f * *(float *) (gm_AmbientLastSeason * 100 + 0x681838)
+					    (int) (f * *(float *) (g_681820 + 0x18 + gm_AmbientLastSeason * 100)
 						* 127.0f) >> 1);
 				}
 				if (gm_AmbientPrimaryVoice != 0) {
 					sb_SetVoiceVolume(gm_AmbientPrimaryVoice,
-					    (int) (f * *(float *) (gm_AmbientLastSeason * 100 + 0x681838)
+					    (int) (f * *(float *) (g_681820 + 0x18 + gm_AmbientLastSeason * 100)
 						* 127.0f) >> 1);
 				}
 			}
 		}
 		else {
-			*(int *) (offset + 0x681844) = tickOrOffset;
+			*(int *) (g_681820 + 0x24 + offset) = tickOrOffset;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
-			    + *(float *) (gm_AmbientLastSeason * 100 + 0x681834)) {
+			    + *(float *) (g_681820 + 0x14 + gm_AmbientLastSeason * 100)) {
 				if (gm_AmbientPrimaryVoice != 0) {
 					i = *(int *) ((char *) gm_AmbientPrimaryVoice + 0xc);
 					if (i > 2) {
@@ -189,9 +163,9 @@ void gm_UpdateAmbientAudio(void)
 				}
 				sprintf(&gm_AmbientLogBuf, s_68a0d0, gm_AmbientPrimaryVoice, i);
 				gm_AmbientPrimaryVoice = sb_PlayVoice(0, s_68a0c4,
-				    rand() % *(int *) (gm_AmbientLastSeason * 100 + 0x68183c) + 2,
+				    rand() % *(int *) (g_681820 + 0x1c + gm_AmbientLastSeason * 100) + 2,
 				    0x3f,
-				    (f * *(float *) (gm_AmbientLastSeason * 100 + 0x681838)
+				    (f * *(float *) (g_681820 + 0x18 + gm_AmbientLastSeason * 100)
 					* 127.0f),
 				    0, 0);
 				sprintf(&gm_AmbientLogBuf, s_68a09c, gm_AmbientPrimaryVoice);
@@ -219,40 +193,40 @@ join:
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_681880)) >
-		    (unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_68187C))) {
+		if ((unsigned) (tickOrOffset - *(int *) (g_681820 + 0x60 + offset)) >
+		    (unsigned) (rand() % 2000 + *(int *) (g_681820 + 0x5c + offset))) {
 			*(int *) (g_681820 + 0x60 + offset) = tickOrOffset;
 			offset = gm_AmbientLastSeason * 100;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
-			    + *(float *) (offset + 0x681820)) {
+			    + *(float *) (g_681820 + offset)) {
 				sb_PlayVoice(0, s_689ee0, 1, 0x3f,
-				    (f * *(float *) (offset + AMBIENT_681874) * 127.0f),
+				    (f * *(float *) (g_681820 + 0x54 + offset) * 127.0f),
 				    0, 0);
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_68186C)) >
-		    (unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_681868))) {
-			*(int *) (offset + AMBIENT_68186C) = tickOrOffset;
+		if ((unsigned) (tickOrOffset - *(int *) (g_681820 + 0x4c + offset)) >
+		    (unsigned) (rand() % 2000 + *(int *) (g_681820 + 0x48 + offset))) {
+			*(int *) (g_681820 + 0x4c + offset) = tickOrOffset;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
-			    + *(float *) (gm_AmbientLastSeason * 100 + AMBIENT_68185C)) {
+			    + *(float *) (g_681820 + 0x3c + gm_AmbientLastSeason * 100)) {
 				p = rand() % 10 < 5 ? s_689ed4 : s_689ec8;
 				sb_PlayVoice(0, p, 1, 0x3f,
-				    (f * *(float *) (gm_AmbientLastSeason * 100 + AMBIENT_681860)
+				    (f * *(float *) (g_681820 + 0x40 + gm_AmbientLastSeason * 100)
 					* 127.0f), 0, 0);
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
-		if ((unsigned) (tickOrOffset - *(int *) (offset + AMBIENT_681858)) >
-		    (unsigned) (rand() % 2000 + *(int *) (offset + AMBIENT_681854))) {
+		if ((unsigned) (tickOrOffset - *(int *) (g_681820 + 0x38 + offset)) >
+		    (unsigned) (rand() % 2000 + *(int *) (g_681820 + 0x34 + offset))) {
 			*(int *) (g_681820 + 0x38 + offset) = tickOrOffset;
 			offset = gm_AmbientLastSeason * 100;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f
-			    + *(float *) (offset + 0x681848)) {
+			    + *(float *) (g_681820 + 0x28 + offset)) {
 				sb_PlayVoice(0, s_689ebc,
-				    rand() % *(int *) (gm_AmbientLastSeason * 100 + AMBIENT_681850) + 1,
+				    rand() % *(int *) (g_681820 + 0x30 + gm_AmbientLastSeason * 100) + 1,
 				    0x3f,
-				    (f * *(float *) (offset + AMBIENT_68184C)
+				    (f * *(float *) (g_681820 + 0x2c + offset)
 					* 127.0f), 0, 0);
 			}
 		}
@@ -285,11 +259,11 @@ join:
 			gm_AmbientPrimaryVoice = 0;
 		}
 		tickOrOffset = gm_AmbientLastSeason * 100;
-		*(int *) (tickOrOffset + 0x681830) = metric;
-		*(int *) (tickOrOffset + 0x681844) = metric;
-		*(int *) (tickOrOffset + AMBIENT_68186C) = metric;
-		*(int *) (tickOrOffset + AMBIENT_681858) = metric;
-		*(int *) (tickOrOffset + AMBIENT_681880) = metric;
+		*(int *) (g_681820 + 0x10 + tickOrOffset) = metric;
+		*(int *) (g_681820 + 0x24 + tickOrOffset) = metric;
+		*(int *) (g_681820 + 0x4c + tickOrOffset) = metric;
+		*(int *) (g_681820 + 0x38 + tickOrOffset) = metric;
+		*(int *) (g_681820 + 0x60 + tickOrOffset) = metric;
 	}
 	if (d2_VisitedBuilding != 0 && d3snd_AmbientEnabled != 0) {
 #define CAT (*(unsigned char *) offset)

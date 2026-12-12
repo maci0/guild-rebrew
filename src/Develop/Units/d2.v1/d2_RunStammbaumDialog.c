@@ -66,14 +66,9 @@ typedef struct TreeRec {
 
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
 #if defined(REBREW_GOLDDE)
-#define d2_FileObjTable (*(char**)0x71b820)
-#define d2_CurrentWindowId (*(int*)0x71b834)
-#define d2_DialogButtonAction (*(int*)0xfb66d4)
 #define d2_Controls (*(char**)0xfbb300)
 #define io_RightButtonReleased (*(int*)0x14737e0)
-#define d2_DialogCloseRequested (*(int*)0x71d770)
 #define d2_CurrentElementId (*(int*)0x627b78)
-#define gm_EntitySlotTable ((char*)0x79cd40)
 #define d2_WindowMetricsView ((s_1015f4c*)0xfbb3ac)
 #define TREE_ADDRESS(tl, de, gold) (de)
 #elif defined(REBREW_GOLD)
@@ -716,13 +711,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 
 #undef TREE_ADDRESS
 #if defined(REBREW_GOLDDE)
-#undef d2_FileObjTable
-#undef d2_CurrentWindowId
-#undef d2_DialogButtonAction
 #undef d2_Controls
 #undef io_RightButtonReleased
-#undef d2_DialogCloseRequested
 #undef d2_CurrentElementId
-#undef gm_EntitySlotTable
 #undef d2_WindowMetricsView
 #endif

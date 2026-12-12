@@ -12,8 +12,8 @@ extern volatile int gm_GameTicks;
 #define ADDR_9A9218 0x9512d8
 #define ADDR_9A921C 0x9512dc
 #define ADDR_772FF8 0x71c318
-#define ADDR_7731B8 0x7731b8
-#define ADDR_4EF250 0x4ef250
+#define ADDR_7731B8 0x71c4d8 /* gm_CannonTowers */
+#define ADDR_4EF250 0x4db5c0 /* gm_NotifyDomizilCallback */
 #elif defined(REBREW_GOLD)
 #define ADDR_9A9200 0x925100
 #define ADDR_9A9204 0x925104

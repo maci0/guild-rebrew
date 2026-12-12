@@ -41,9 +41,9 @@ int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518760: addresses read from its body (D18) */
-#define ADDR_679060 0x71d7f8
-#define ADDR_14A552C 0x71d7d8
-#define ADDR_14A5530 0x14a5530
+#define ADDR_679060 0x623dd8
+#define ADDR_14A552C 0x144a48c
+#define ADDR_14A5530 0x144a490
 #define ADDR_7E46C0 0x78c800
 #elif defined(REBREW_GOLD)
 #define ADDR_679060 0x5f8318

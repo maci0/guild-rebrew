@@ -23,6 +23,11 @@ void d2_SetGroupVisibility(int, int);
 void d2_DestroyForm(int);
 void d2_SetElementValue(int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5a5c60: paired native operands (D18) */
+#define ADDR_14A9180 0x144e0e0
+#else
+#define ADDR_14A9180 0x14a9180
+#endif
 /* ADDRESS: GOLDTL 0x005c3820 */
 /* ADDRESS: GOLDDE 0x005a5c60 */
 void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
@@ -78,7 +83,7 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 			wins[i] = label;
 			((D2_CONTROL_TL*) (d2_Controls))[label].flags_1d0 = 3;
 			((D2_CONTROL_TL*) (d2_Controls))[label].font = 0x55;
-			io_FormatTextBuffer(buf, "%s:", *(unsigned int*) (table[i] * 8 + 0x14a9180));
+			io_FormatTextBuffer(buf, "%s:", *(unsigned int*) (table[i] * 8 + ADDR_14A9180));
 			d2_SetControlText(label, buf);
 			((D2_CONTROL_TL*) (d2_Controls))[label].value_05c = 1;
 			if (table[i] == 3) {

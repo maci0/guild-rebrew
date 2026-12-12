@@ -99,7 +99,7 @@ void d2_FreeWindowSlot(int);
 #else
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x580500: addresses read from its body (D18) */
 #define ADDR_6AA148 0x6542f0
-#define ADDR_7E30D0 0x78b960
+#define ADDR_7E30D0 0x78b450
 #else
 #define ADDR_6AA148 0x6aa148
 #define ADDR_7E30D0 0x7e30d0

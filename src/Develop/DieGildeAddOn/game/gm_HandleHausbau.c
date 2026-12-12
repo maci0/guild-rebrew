@@ -67,7 +67,7 @@ int sprintf(char*, char*, ...);
 double sqrt(double);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55a440: addresses read from its body (D18) */
-#define ADDR_68149C 0x685500
+#define ADDR_68149C 0x62baec
 #elif defined(REBREW_GOLD)
 #define ADDR_68149C 0x602834
 extern unsigned char* lpGebaeudeINST;

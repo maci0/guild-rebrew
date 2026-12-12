@@ -28,6 +28,27 @@ int d2_GetControlValue(int);
 #define ADDR_778DA0 0x778da0
 #define ADDR_779120 0x779120
 #endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x57cfa0: paired native operands (D18) */
+#define ADDR_778DB0 0x721130
+#define ADDR_778DC0 0x721140
+#define ADDR_778DCC 0x72114c
+#define ADDR_778DD0 0x721150
+#define ADDR_778DD4 0x721154
+#define ADDR_779130 0x7214b0
+#define ADDR_779140 0x7214c0
+#define ADDR_779150 0x7214d0
+#define ADDR_14CE8D8 0x14737d8
+#else
+#define ADDR_778DB0 0x778db0
+#define ADDR_778DC0 0x778dc0
+#define ADDR_778DCC 0x778dcc
+#define ADDR_778DD0 0x778dd0
+#define ADDR_778DD4 0x778dd4
+#define ADDR_779130 0x779130
+#define ADDR_779140 0x779140
+#define ADDR_779150 0x779150
+#define ADDR_14CE8D8 0x14ce8d8
+#endif
 /* ADDRESS: GOLDTL 0x005974e0 */
 /* ADDRESS: GOLDDE 0x0057cfa0 */
 int d2_SyncProduktionSlotGrid(int ctx, char* panel)
@@ -132,7 +153,7 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 		do {
 			if (*v6 == (unsigned int) *v5) {
 				if (v10 < 0x10) {
-					*(unsigned int*) (v10 * 0x38 + 0x778dd0) = gm_GetMsgField(v3, (char*) v5);
+					*(unsigned int*) (v10 * 0x38 + ADDR_778DD0) = gm_GetMsgField(v3, (char*) v5);
 					goto next_match;
 				}
 				break;
@@ -168,15 +189,15 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 	store_slot:
 		v10 *= 0x38;
 		v2 = *v5;
-		*(unsigned int*) (v10 + 0x778dcc) = 0;
+		*(unsigned int*) (v10 + ADDR_778DCC) = 0;
 		*(unsigned int*) (v10 + ADDR_778DA0) = v2;
-		*(unsigned int*) (v10 + 0x778dd0) = 0;
-		*(unsigned int*) (v10 + 0x778dd4) = 0;
+		*(unsigned int*) (v10 + ADDR_778DD0) = 0;
+		*(unsigned int*) (v10 + ADDR_778DD4) = 0;
 	next_match:
 		v5 = gm_NextEntityQueryMatch();
 	}
 
-	v13 = (unsigned int*) 0x778dd0;
+	v13 = (unsigned int*) ADDR_778DD0;
 	do {
 		v9 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, v13[-0xc]);
 		if (v9) {
@@ -201,10 +222,10 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 			v13[-0xc] = 0;
 		}
 		v13 = &v13[0xe];
-	} while ((int) v13 < 0x779150);
+	} while ((int) v13 < ADDR_779150);
 
-	if ((*(unsigned int*) &d2_SelectedEntityUiFlags & 0x200) && *(int*) 0x14ce8d8 && !CountDisplayCounters()) {
-		v7 = (int*) 0x778dc0;
+	if ((*(unsigned int*) &d2_SelectedEntityUiFlags & 0x200) && *(int*) ADDR_14CE8D8 && !CountDisplayCounters()) {
+		v7 = (int*) ADDR_778DC0;
 		do {
 			if (*v7 != -1 && *v7 == d2_CurrentElementId) {
 				v10 = (int) gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, v7[-8]);
@@ -223,13 +244,13 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 				*(int*) (v10 + 0x1c) = v12_store;
 			}
 			v7 = &v7[0xe];
-		} while ((int) v7 < 0x779140);
+		} while ((int) v7 < ADDR_779140);
 	}
 
 	v10 = 0;
-	v7 = (int*) 0x778db0;
+	v7 = (int*) ADDR_778DB0;
 	do {
-		if (0x779130 <= (int) v7) {
+		if (ADDR_779130 <= (int) v7) {
 			return v10;
 		}
 		v8 = *v7;

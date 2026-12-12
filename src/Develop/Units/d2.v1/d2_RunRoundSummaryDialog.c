@@ -100,9 +100,9 @@ void d2_CenterTopLevelWindows(int);
 #define SUMMARY_BLACK "BLACK"
 #define SUMMARY_VOICE "RollenKurz_s_01"
 #define SUMMARY_WINDOW_STRIDE 0x3cc
-#define SUMMARY_SCROLL_FIELD 0x10161b4
 #define SUMMARY_ACCEPT_ACTION 2
 #if defined(REBREW_GOLDDE)
+#define SUMMARY_SCROLL_FIELD 0xfbb614
 #define SUMMARY_INCOME_A 0x79cee4
 #define SUMMARY_INCOME_B 0x79cee0
 #define SUMMARY_RECEIVED 0x79cedc
@@ -110,8 +110,7 @@ void d2_CenterTopLevelWindows(int);
 #define SUMMARY_TITLE_A 0x79cea6
 #define SUMMARY_GENDER 0x79cd49
 #define SUMMARY_TAX_FORMAT 0x64e658
-/* shortcut: native DE uses 0x79cea9; change this operand when its byte gate passes. */
-#define ADDR_7F4E09 0xff2538
+#define ADDR_7F4E09 0x79cea9
 #else
 #define SUMMARY_INCOME_A 0x7f4e44
 #define SUMMARY_INCOME_B 0x7f4e40
@@ -120,6 +119,7 @@ void d2_CenterTopLevelWindows(int);
 #define SUMMARY_TITLE_A 0x7f4e06
 #define SUMMARY_GENDER 0x7f4ca9
 #define SUMMARY_TAX_FORMAT 0x6a4340
+#define SUMMARY_SCROLL_FIELD 0x10161b4
 #define ADDR_7F4E09 0x7f4e09
 #endif
 #endif

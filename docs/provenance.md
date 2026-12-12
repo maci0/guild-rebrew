@@ -39726,3 +39726,54 @@ Decision owner: user ("Schau dir master an ...").
 
 Fast-forwarded `de-targets-r14` into main and recorded a full `rebrew verify --all-targets` (entry above). All 270 tests passed with `pre-commit` installed on the host. `scripts/gate.sh` and the client links were not rerun for this release. Removed the merged remote branches `de-targets-r13` and `de-targets-r14`. Bumped the project version and lockfile. Decision: user.
 - 2026-12-12: daily integration of the local pipeline's matches onto main 8703affbf (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x004945b0, 0x004ab9f0, 0x004e24c0, 0x004f69a0, 0x00549bc0, 0x005a1c40; Europa1400Gold_TL.exe: 0x00407800, 0x00416300, 0x004382e0, 0x0043ed30, 0x00455d30, 0x00532750, 0x005b6130, 0x005d6030.
+
+## 2026-12-12: client links fixed (duplicate zlib providers)
+
+- Change: rebound six client rows from `references/zlib-1.1.3/` back to the client vfs bodies whose `ADDRESS` anchors they carry: GOLDTL 0x0045dfd0 (`CopyClientDeflateStream.c`), GOLDTL 0x0045e520 and GOLDDE 0x00453040 (`vfs_DeflateClientFast.c`), GOLDTL 0x0045fd70, GOLD 0x00463860 and GOLDDE 0x00454550 (`InflateClientBlocks.c`), with `rebrew source binding rebind` (preview, then `--expected-digest`). Binding them to the pristine copy (`fb95d8921`) compiled `references/zlib-1.1.3/deflate.c` and `infblock.c` beside `references/zlib/`, so both clients failed with LNK2005. `vfs_OpenStream` in `vfs.c` now calls `toupper` like the rest of the file instead of the undefined alias `crt_toupper`; its `specials.toml` entry is gone. Regenerated `stubs/goldtl` with the recipe in `stubs/README.md`, which restores placeholders for `fill_window`, `flush_pending` and `longest_match`.
+- Evidence: `rebrew test src/Develop/Units/vfs/vfs.c --no-promote` on GOLDTL (37 rows) and GOLDDE (33 rows): 0 rows differ from the stored verdicts; `vfs_OpenStream` stays RELOC 91.61/90.61. The six rebound rows await a fresh verdict.
+- Data: `rebrew verify --data --raw-link` on both servers (rebuilt, `cmp`-identical): server.dll 652/652, server_de.dll 775/775 compared symbols EXACT, `VC20XC00` not comparable in each; 7 rows recorded EXACT.
+- Decided by: user ("fix the linking and duplicate zlib").
+- Verified: Gold and GoldTL link with no LNK errors (`cmake --build build/consolidation-baseline-pp`).
+## 2026-12-12: client fixes from the r14 Copilot round
+
+Ported from `copilot/r14` (Copilot CLI, Opus 5.5, 3,000 AI credits; reviewed by Claude): source changes in 75 files.
+- Most changes correct the German address twins in existing `#if defined(REBREW_GOLDDE)` branches (D18), or replace raw addresses with named globals: selection snapshots, render counters, command pools, town tables, dialog text entries.
+- Recorded verdict gain: `gm_UpdateAmbientAudio` GOLDDE 0x004af1e0 NEAR -> RELOC 2621/2621.
+
+Measured all 263 rows bound to the touched files, before and after, with no-promote.
+- No stored verdict falls.
+- Five rows measure SIZE_MISMATCH over a stored STUB, which rebrew keeps.
+- Aligned similarity rises on 17 rows and is unchanged on 239.
+- Left out the changes to `ExpandPathNode`, `d3_LoadAGF` and `d2_RunNetLobbySetup`: each lost a few matched bytes and some similarity without gaining a verdict.
+- Most of the German twin corrections sit in relocated operands, so the comparison cannot confirm them. The new values follow the native GOLDDE data rows that Copilot read.
+
+Regenerated both client placeholder files for the newly named globals.
+
+Two link problems remain, both already on main and both left for the owner:
+- duplicate zlib providers (see the previous entry);
+- `crt_toupper`, which `90bcb4b8d` leaves to LIBCMT, but the stock archive exports `_toupper`.
+
+Gate:
+- Fresh German and English server builds are identical to their references.
+- Clients: 0 compile errors.
+- Lint: 0 errors.
+- `rebrew metadata checkpoint --base origin/main`: 0 findings.
+
+Decision owner: user ("beschäftige copilot nochmal für ca. 3000 AI credits").
+
+## 2026-12-12: merged de-targets-r14 round two; links and data checked
+
+- Change: merged `origin/de-targets-r14` at 79a9980c3. One `rebrew-functions.toml` conflict (GOLDDE 0x004af1e0) took the branch's newer `rebrew test` measurement (RELOC 90.23). Rebrew bumped to 6.147.0 in its own commit.
+- Links: on the merged tree, server.dll, server_de.dll, Europa1400Gold.exe and Europa1400Gold_TL.exe build with no LNK errors; both servers `cmp`-identical to their originals.
+- Data (`rebrew verify --data --raw-link`, Rebrew 6.147.0): server.dll 652/652 and server_de.dll 775/775 compared symbols EXACT (no change to stored rows). Europa1400Gold.exe: 2,450 symbols, 155 VERIFIED, 1,933 DISPLACED, 357 DRIFT, 5 UNCHECKED. Europa1400Gold_TL.exe: 3,293 symbols, 57 VERIFIED, 2,802 DISPLACED, 432 DRIFT, 2 UNCHECKED. GildeGold_TL.exe has no build and was not checked.
+- Not recorded: the client results would turn 2,303 stored GOLD EXACT rows (all `identical-image`, measured 2026-12-09) into DISPLACED/DRIFT/VERIFIED. Left for the owner; the measured file is in .scratch/rebrew-data.client-verify-2026-12-12.toml.
+- Verified: 270 tests passed.
+
+## 2026-12-12 Release 1.48.0
+
+Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 6.147.0 bump (entries above). All 270 tests passed. Removed the merged remote branch `de-targets-r14`. Client data verdicts stay as stored, pending the owner's decision recorded above. Bumped the project version and lockfile. Decision: user.
+
+## 2026-12-12: PR #27 conflict resolution
+
+- Decision owner: user. Merged current main into PR #27, retaining main's shared worker-overlay body and metadata. The PR's four-byte placeholder cannot back the proposed overlay structure. Removed the zlib filter and CRT placeholder superseded by `35ebd118a`. Kept 13 incoming function changes.
+- Verification: no unresolved index entries. `git diff --cached --check` passes. All-target lint reported zero errors and 29 warnings.

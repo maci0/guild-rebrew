@@ -102,7 +102,11 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 #define MOUSE_FORM_ID (he_ActivePromptActorId)
 #define MOUSE_SOUND_BANK (d2_MouseSoundBank)
 #define MOUSE_CLICK_SOUND (str_MausclickLinks_s_01)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x467b80 pushes 0x6280a4 (D18) */
+#define MOUSE_ALTERNATE_SOUND ((char*) 0x6280a4)
+#else
 #define MOUSE_ALTERNATE_SOUND ((char*) 0x67d8f0)
+#endif
 #define MOUSE_PREVIOUS_BUTTON (d2_MousePreviousButton)
 #define MOUSE_PRESSED_CHILD (d2_MousePressedChildId)
 #define MOUSE_HOVERED_CONTROL (tp_d2_HoveredControl)

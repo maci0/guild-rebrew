@@ -166,14 +166,20 @@ extern unsigned char d3_CullDisabled;
 #define DEV_43ad20 ((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
 
 extern int d3_ViewportRect[4];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x433ae0: addresses read from its body (D18) */
-#define ADDR_6B8014 0x661334
-#define ADDR_1043028 0x139a1e8
-#define ADDR_6B8040 0x661358
+extern float d3_FrameMaxDepth, d3_FogStart, d3_FogEnd;
+extern float d3_ReflectionMatrix[16], d3_ReflectionNormalMatrix[16];
+extern int d3_CurrentFloor, d3_RenderedRootObjectCount, d3_LastRenderedVertexCount, d3_RenderedVertexCount;
+extern int d3_LastRenderedFaceCount, d3_LastSceneStat, d3_LastFrameFaceCount, d3_LastSceneAuxStat;
+extern int d3_PlanarReflectionTarget, d3_LastFramePolyCount;
+extern char* d3_ActiveCamera;
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x433ae0, paired with GOLDTL operands (D18) */
+#define ADDR_6B805C 0x66137c
+#define ADDR_1042A00 0xfe7900
+#define ADDR_1052BB0 0xff7ab0
 #else
-#define ADDR_6B8014 0x6b8014
-#define ADDR_1043028 0x1043028
-#define ADDR_6B8040 0x6b8040
+#define ADDR_6B805C 0x6b805c
+#define ADDR_1042A00 0x1042a00
+#define ADDR_1052BB0 0x1052bb0
 #endif
 /* ADDRESS: GOLDTL 0x0043ad20 */
 /* ADDRESS: GOLDDE 0x00433ae0 */
@@ -191,58 +197,58 @@ void d3_RenderScene(char a0, int a1)
 		v3 = 0;
 		d3_SceneRenderLock = 0;
 	}
-	if (d3_Initialized && !v3 && *(int*) ADDR_6B8014) {
+	if (d3_Initialized && !v3 && *(int*) &d3_ActiveCamera) {
 		v10 = 3;
 		d3_SceneRenderLock = 1;
-		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) 0x6b805c, 1.0f, 0);
-		*(int*) 0x1043294 = 0;
-		*(int*) 0x10432a0 = 0x501502f9;
-		if (*(int*) 0x6b8300) {
-			d3_UpdateFloorVisibility(*(int*) 0x6b8300);
+		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) ADDR_6B805C, 1.0f, 0);
+		*(int*) &d3_FrameMaxDepth = 0;
+		*(int*) &d3_FrameMinDepth = 0x501502f9;
+		if (*(int*) &d3_CurrentFloor) {
+			d3_UpdateFloorVisibility(*(int*) &d3_CurrentFloor);
 		}
-		*(int*) ADDR_1043028 = 0;
-		d3_CollectSceneLights(*(int*) ADDR_6B8014, ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) != 0);
+		*(int*) &d3_PlanarReflectionTarget = 0;
+		d3_CollectSceneLights(*(int*) &d3_ActiveCamera, ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) != 0);
 		if (a0) {
 			d3_UpdateSceneLightFlickers();
 		}
 		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
 			d3_BuildSceneShadows();
 		}
-		if (*(int*) 0x6b8300) {
+		if (*(int*) &d3_CurrentFloor) {
 			if (d3_FogEnabled && d3_FloorFogClampEnabled) {
-				fogDistance = d3_CalcFloorFogDistance(*(int*) 0x6b8300, *(int*) ADDR_6B8014 + 0x4c, *(int*) ADDR_6B8014 + 0x18c);
+				fogDistance = d3_CalcFloorFogDistance(*(int*) &d3_CurrentFloor, *(int*) &d3_ActiveCamera + 0x4c, *(int*) &d3_ActiveCamera + 0x18c);
 				if (fogDistance < d3_SceneFogEnd) {
 					d3_SetFogRange((1.0f - (d3_SceneFogEnd - fogDistance) / d3_SceneFogEnd) * d3_SceneFogStart, fogDistance);
 				} else {
 					d3_SetFogRange(d3_SceneFogStart, d3_SceneFogEnd);
 				}
 			}
-			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x24, *(int*) 0x1042ce4);
-			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x25, *(int*) 0x1042a14);
+			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x24, *(int*) &d3_FogStart);
+			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x25, *(int*) &d3_FogEnd);
 		}
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x8b, -1);
-		d3_BeginScenePass(d3_FogEnabled, *(int*) 0x6b805c, 1);
+		d3_BeginScenePass(d3_FogEnabled, *(int*) ADDR_6B805C, 1);
 		if (d3_ActiveSky) {
 			d3_UpdateAndRenderSky(d3_ActiveSky);
 		}
-		if (*(int*) 0x6b8300) {
-			d3_RenderFloorTerrain(*(int*) 0x6b8300);
+		if (*(int*) &d3_CurrentFloor) {
+			d3_RenderFloorTerrain(*(int*) &d3_CurrentFloor);
 		}
-		*(int*) 0x6b8054 = 0;
+		*(int*) &d3_RenderedRootObjectCount = 0;
 		d3_FrameUpdatedObjectCount = 0;
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 1);
 		for (v3 = (int) d3_VisibleObjectListHead; v3; v3 = *(int*) (v3 + 0x1f0)) {
 			d3_RenderRootSceneObjects(v3, 0);
 		}
-		if (*(int*) ADDR_1043028) {
-			d3_RenderPlanarReflections(*(int*) ADDR_1043028);
+		if (*(int*) &d3_PlanarReflectionTarget) {
+			d3_RenderPlanarReflections(*(int*) &d3_PlanarReflectionTarget);
 		}
 		for (outer = d3_AlphaRenderListHead; outer; outer = (int*) outer[10]) {
 			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
 			if (outer[6] >= 0) {
 				d3_SelectActiveObjectLights(outer[4], outer[5], *(int*) (*outer + 0x1cc) + 0x280, 0, 0);
 			} else {
-				d3_SelectActiveObjectLights(outer[4], outer[5], *(int*) (*outer + 0x1cc) + 0x280, 0x1040cc0, 0x1040c80);
+				d3_SelectActiveObjectLights(outer[4], outer[5], *(int*) (*outer + 0x1cc) + 0x280, (int) d3_ReflectionMatrix, (int) d3_ReflectionNormalMatrix);
 			}
 			drawNode = outer;
 			do {
@@ -263,26 +269,26 @@ void d3_RenderScene(char a0, int a1)
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, (d3_CullDisabled == 0) * 2 + 1);
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 0);
 		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
-			d3_RenderShadowPatches(*(int*) ADDR_6B8014);
+			d3_RenderShadowPatches(*(int*) &d3_ActiveCamera);
 		}
-		if (*(int*) 0x6b8300) {
-			d3_RenderWaterFloorCells(*(int*) 0x6b8300, a1);
+		if (*(int*) &d3_CurrentFloor) {
+			d3_RenderWaterFloorCells(*(int*) &d3_CurrentFloor, a1);
 		}
 		m_pool_clear((int) &d3_RenderNodePool);
 		d3_AlphaRenderListHead = 0;
 		d3_RenderSceneList();
 		d3_EndScenePass();
 		if (d3_FrameMinDepth == flt_1_0000ep10) {
-			*(int*) 0x10432a0 = 0;
+			*(int*) &d3_FrameMinDepth = 0;
 		}
-		*(int*) 0x6b8044 = *(int*) 0x1052bac;
-		*(int*) 0x6b802c = d3_RenderedFaceCount;
-		*(int*) 0x6b803c = *(int*) 0x1042a00;
-		*(int*) 0x6b8030 = d3_FrameFaceCount;
+		*(int*) &d3_LastRenderedVertexCount = *(int*) &d3_RenderedVertexCount;
+		*(int*) &d3_LastRenderedFaceCount = d3_RenderedFaceCount;
+		*(int*) &d3_LastSceneStat = *(int*) ADDR_1042A00;
+		*(int*) &d3_LastFrameFaceCount = d3_FrameFaceCount;
 		d3_SceneRenderLock -= 1;
-		*(int*) ADDR_6B8040 = d3_FrameVertexCount;
+		*(int*) &d3_LastFramePolyCount = d3_FrameVertexCount;
 		d3_AuxiliaryFrameStat = 0;
-		*(int*) 0x6b8038 = *(int*) 0x1052bb0;
+		*(int*) &d3_LastSceneAuxStat = *(int*) ADDR_1052BB0;
 	}
 }
 #endif

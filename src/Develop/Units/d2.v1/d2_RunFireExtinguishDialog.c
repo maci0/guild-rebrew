@@ -105,7 +105,7 @@ done:
 					d2_DialogCloseRequested = 1;
 					d2_SetFormVisibility(win, 1);
 				} else {
-					d2_ShowModalMessageBox((*(int*) 0x14ab300), 4);
+					d2_ShowModalMessageBox((int) txt_TextEntries[0x17f8], 4);
 					d2_SetFormVisibility(win, 1);
 				}
 			}

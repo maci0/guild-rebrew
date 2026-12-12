@@ -133,6 +133,13 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 #define MARKUP_DRAW_HIGHLIGHT d2_DrawHighlightSprite
 #endif
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x45ec70: paired native operands (D18) */
+#define ADDR_67D3B4 0x627bbc
+#define ADDR_772608 0x71b928
+#else
+#define ADDR_67D3B4 0x67d3b4
+#define ADDR_772608 0x772608
+#endif
 /* ADDRESS: GOLDTL 0x0046b5f0 */
 /* ADDRESS: GOLDDE 0x0045ec70 */
 void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit)
@@ -230,7 +237,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 				tex = MARKUP_FONT_BANK;
 				special = 0;
 #else
-				tex = (char*) d2_GetResourceData(*(int*) 0x67d3b4 + (d2_CurrentFont - d2_DefaultFont) * 2);
+				tex = (char*) d2_GetResourceData(*(int*) ADDR_67D3B4 + (d2_CurrentFont - d2_DefaultFont) * 2);
 				special = 0;
 #endif
 				break;
@@ -239,7 +246,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 				tex = MARKUP_FONT_BANK;
 				special = 0;
 #else
-				tex = (char*) d2_GetResourceData(*(int*) 0x67d3b4 + (d2_CurrentFont - d2_DefaultFont) * 2);
+				tex = (char*) d2_GetResourceData(*(int*) ADDR_67D3B4 + (d2_CurrentFont - d2_DefaultFont) * 2);
 				special = 1;
 #endif
 				break;
@@ -313,7 +320,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 								if (draw(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c)) {
 									x += glyph->adv + MARKUP_SPACING;
 #if !defined(REBREW_GOLD)
-									*(int*) 0x772608 = *(int*) 0x772608 - 1;
+									*(int*) ADDR_772608 = *(int*) ADDR_772608 - 1;
 #endif
 								}
 							}

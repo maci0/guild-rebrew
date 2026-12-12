@@ -78,20 +78,21 @@ int evt_RequestScriptExit(char *);
 void gv_Free3Fields(void *);
 void d3_DestroySkyLayer(void);
 
+extern int d2_HistoryMessageBoxForm;
+#define PARENT_PREVIOUS_FORM (d2_HistoryMessageBoxForm)
+
 #if defined(REBREW_GOLDDE)
 #define PARENT_PROFESSION_SLOTS 0x78a340
 #define PARENT_MODEL_NN_FRAU 0x64dffc
 #define PARENT_MODEL_HW_FRAU 0x64e094
 #define PARENT_MODEL_KAMPF_MANN 0x64e144
 #define PARENT_MODEL_RH_FRAU 0x64e040
-#define PARENT_PREVIOUS_FORM (*(int*) 0x64dbc8)
 #else
 #define PARENT_PROFESSION_SLOTS 0x7e1fc0
 #define PARENT_MODEL_NN_FRAU 0x6a3c34
 #define PARENT_MODEL_HW_FRAU 0x6a3ccc
 #define PARENT_MODEL_KAMPF_MANN 0x6a3d7c
 #define PARENT_MODEL_RH_FRAU 0x6a3c78
-#define PARENT_PREVIOUS_FORM (*(int*) 0x6a37f8)
 #endif
 /* ADDRESS: GOLDTL 0x0053c560 */
 /* ADDRESS: GOLDDE 0x00523d60 */

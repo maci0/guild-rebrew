@@ -345,6 +345,7 @@ int d2_GroundplanDirtyFlag = 0;
 int d2_GroundplanElements[15] = {0};
 char * d2_GroundplanMaskSurface = 0;
 int d2_HeadlineGoldBigResourceId = 0;
+int d2_HistoryMessageBoxForm = 0;
 int d2_HistoryMissionVoiceBank = 0;
 int d2_HistorySelectedMission = 0;
 int d2_HitControlId = 0;
@@ -405,6 +406,9 @@ char d2_KanoneShiftSpeedKey = 0;
 int d2_KreditButtonText = 0;
 short d2_LastDrawnShapeHeight = 0;
 short d2_LastDrawnShapeWidth = 0;
+char * d2_LastFocusedEntityObject = 0;
+char * d2_LastSelectedBuilding = 0;
+unsigned short * d2_LastSelectedItem = 0;
 int d2_LastTextHeight = 0;
 int d2_LastTextMinX = 0;
 int d2_LastTextMinY = 0;
@@ -471,6 +475,11 @@ char d2_PlayerProfession = 0;
 int d2_PlayerStatsActiveTab = 0;
 int d2_PlayerStatsBuildingCount = 0;
 int d2_PlotRadius = 0;
+void * d2_PrevInteriorBuilding = 0;
+void * d2_PrevSelectedBuilding = 0;
+int d2_PrevSelectedCount = 0;
+int d2_PrevSelectedPerson = 0;
+void * d2_PrevVisitedBuilding = 0;
 int d2_ProdSettingsFocusMode = 0;
 int d2_ProductionPanels[16] = {0};
 int d2_ProduktionCategoryFilter = 0;
@@ -761,8 +770,13 @@ int d3_LastDaylightContextIndex = 0;
 int d3_LastDaylightPhaseIndex = 0;
 int d3_LastDaylightTimelinePos = 0;
 int d3_LastFrameFaceCount = 0;
+int d3_LastFramePolyCount = 0;
 unsigned long d3_LastReleaseRefCount = 0;
+int d3_LastRenderedFaceCount = 0;
+int d3_LastRenderedVertexCount = 0;
+int d3_LastSceneAuxStat = 0;
 unsigned int d3_LastSceneScriptTick = 0;
+int d3_LastSceneStat = 0;
 int d3_LastStormHour = 0;
 float d3_LightAtten0Base = 0;
 float d3_LightAtten0Scale = 0;
@@ -809,6 +823,7 @@ unsigned char d3_OptCameraLimits = 0;
 unsigned char d3_OptCharacterDetail = 0;
 unsigned char d3_OptFloorMipmapping = 0;
 void * d3_OverlayFont = 0;
+int d3_PlanarReflectionTarget = 0;
 int d3_PointLightCount = 0;
 float d3_PointLightPowerScale = 0;
 int d3_PrefixObjectCount = 0;
@@ -847,6 +862,7 @@ int d3_RenderVertexBufferCursor = 0;
 unsigned int d3_RenderVertexFvf = 0;
 unsigned int d3_RenderVertexStride = 0;
 int d3_RenderedFaceCount = 0;
+int d3_RenderedRootObjectCount = 0;
 int d3_RenderedVertexCount = 0;
 char d3_ResolvedAssetPath[1] = {0};
 char d3_ResolvedTexturePathBuf[1] = {0};
@@ -2013,7 +2029,6 @@ unsigned char g_776709 = 0;
 unsigned char g_77670a = 0;
 unsigned char g_77670b = 0;
 unsigned char g_77670c = 0;
-int g_777cc0 = 0;
 int g_778d20 = 0;
 int g_778d24 = 0;
 int g_778d48[4] = {0};
@@ -4348,11 +4363,6 @@ void __cdecl amt_UpdateEntityLinks(int a, int b)
 {
 }
 
-int __cdecl crt_toupper(int current_char)
-{
-	return 0;
-}
-
 int __cdecl d2_InitScreenControls(int a, char* b)
 {
 	return 0;
@@ -4380,6 +4390,14 @@ void __cdecl fcn_004c55d0(void* building, int arg2, int arg3, int arg4)
 {
 }
 
+void __cdecl fill_window(void* s)
+{
+}
+
+void __cdecl flush_pending(int strm)
+{
+}
+
 void* __cdecl gfx_CreateSurface(void* a, int b)
 {
 	return (void*) 0;
@@ -4400,6 +4418,11 @@ void __cdecl he_RunGebaeudeBauen(char* a)
 
 void __cdecl he_StartGebaeudeBauen(char* a)
 {
+}
+
+int __cdecl longest_match(void* s, int cur_match)
+{
+	return 0;
 }
 
 void __cdecl memcpy_64d530(void* d, void* s, unsigned int n)

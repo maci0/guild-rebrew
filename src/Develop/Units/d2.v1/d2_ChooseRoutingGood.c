@@ -23,6 +23,11 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int main_RunFrameLoop(void* fn, int arg);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_RadioGroupItems[1];
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4ac7a0: paired native operands (D18) */
+#define ADDR_14A56E8 0x144a648
+#else
+#define ADDR_14A56E8 0x14a56e8
+#endif
 /* ADDRESS: GOLDTL 0x004bec20 */
 /* ADDRESS: GOLDDE 0x004ac7a0 */
 unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
@@ -63,7 +68,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 	d2_SetForm(g, 3);
 	k = d2_CreateRadioGroup(0);
 	for (i = 0; i < 7; i++) {
-		v6 = d2_CreateWindowTextButton(0, 4 + i * 0x1e, *(int*) (0x14a56e8 + i * 4));
+		v6 = d2_CreateWindowTextButton(0, 4 + i * 0x1e, *(int*) (ADDR_14A56E8 + i * 4));
 		handles[i] = v6;
 		v7 = gm_QueryEntities(a0->f_5d.s32, 2, 6, 0, *(ids + i));
 		*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[v6].associated_object) = v7;
