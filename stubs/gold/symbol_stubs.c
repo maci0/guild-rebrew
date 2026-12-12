@@ -3322,6 +3322,27 @@ int vfs_RootDir = 0;
 int vfs_StreamPool = 0;
 unsigned short word_774970 = 0;
 unsigned short word_7f4c0c = 0;
+int d3_NextTextureId = 0;
+short g_14683c0 = 0;
+short g_14683c2 = 0;
+int g_5fb5b0 = 0;
+int g_6f1b90 = 0;
+char * g_6f1b94 = 0;
+int g_6f268c = 0;
+int g_6f2690 = 0;
+int g_6f2698 = 0;
+int g_6f269c = 0;
+int g_6f26a4 = 0;
+int g_6f26a8 = 0;
+int g_6f26b4 = 0;
+int g_6f26b8 = 0;
+int g_6f26bc = 0;
+int g_6f4ee4 = 0;
+int g_6f4ee8 = 0;
+int g_a68d2c = 0;
+short g_f8a674 = 0;
+short g_f8a676 = 0;
+int g_fb9074 = 0;
 
 /* String literal globals */
 char s_005fe7ac[1] = "";

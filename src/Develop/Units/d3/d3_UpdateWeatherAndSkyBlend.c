@@ -27,7 +27,14 @@ void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 #define ADDR_6A2600 0x64cb38
 #define ADDR_6A2730 0x64cc68
 #define ADDR_6A2818 0x64cd50
+#define SKY_STATE 0x2a
+#elif defined(REBREW_GOLD)
+#define ADDR_6A2600 0x6238b0
+#define ADDR_6A2730 0x6239e0
+#define ADDR_6A2818 0x623ac8
+#define SKY_STATE 0x26
 #else
+#define SKY_STATE 0x2a
 #define ADDR_6A2600 0x6a2600
 #define ADDR_6A2730 0x6a2730
 #define ADDR_6A2818 0x6a2818
@@ -81,7 +88,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	}
 	f = (sqrt(f1 * f1 + f2 * f2) * (lim + 0x96) * 0.125);
 
-	if (d3_WeatherSkyLayer[0x2a] == 0) {
+	if (d3_WeatherSkyLayer[SKY_STATE] == 0) {
 		if (lim < 0x32) {
 			i = (unsigned int) gm_RandomMod(4);
 			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
@@ -107,7 +114,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 		((int*) d3_WeatherSkyLayer)[5] = *(int*) (name + 0x48);
 		d3_SetSkyLayerTransition((void*) d3_ActiveSky, d3_WeatherSkyLayer, 0xff, 1500.0f);
 	}
-	if (d3_WeatherSkyLayer[0x2a] == 0xff) {
+	if (d3_WeatherSkyLayer[SKY_STATE] == 0xff) {
 		if (lim < 0x32) {
 			i = (unsigned int) gm_RandomMod(4);
 			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {

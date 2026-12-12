@@ -1,3 +1,80 @@
+#if defined(REBREW_GOLD)
+extern int g_14673a8;
+extern short g_1467380;
+extern short g_1467382;
+extern short g_14683c0;
+extern short g_14683c2;
+extern int g_6f26bc;
+extern int g_6f26b4;
+extern int g_6f26b8;
+extern int g_6f26a4;
+extern int g_6f26a8;
+extern int g_6f2698;
+extern int g_6f268c;
+extern int g_6f269c;
+extern int g_6f2690;
+extern int g_5f3240;
+extern int g_5f3238;
+extern int g_5f323c;
+extern int g_6310b0;
+extern int g_6310b4;
+extern int g_6f4ee4;
+extern int g_6f4ee8;
+extern short g_f8a674;
+extern short g_f8a676;
+
+void io_SetMouseCursorPos(int x, int y);
+/* ADDRESS: GOLD 0x005a7b30 */
+int d2_UpdateWindowDrag(char *w)
+{
+    int dx;
+    int dy;
+    int r;
+
+    r = 0;
+    if (g_14673a8 != 0 && g_6f26bc == 0) {
+            g_5f3240 = 0;
+            g_6f26bc = 1;
+            g_6f26b4 = (int)g_1467380;
+            g_6f26b8 = (int)g_1467382;
+            g_6f26a4 = *(int *)(w + 0x258);
+            g_6f26a8 = *(int *)(w + 0x248);
+            g_6f2698 = g_5f3238;
+            g_6f268c = g_5f323c;
+            g_6f269c = g_6310b0;
+            g_6f2690 = g_6310b4;
+            g_6310b0 = g_6f26b4 - g_6f26a4;
+            g_5f3238 = g_6f4ee8 - g_6f26a4 - 0x200 + g_6f26b4;
+            g_6310b4 = g_6f26b8 - g_6f26a8;
+            g_5f323c = g_6f4ee4 - g_6f26a8 - 0x168 + g_6f26b8;
+    }
+    else if (g_14673a8 == 0) {
+        if (g_6f26bc != 0) {
+            g_5f323c = g_6f268c;
+            g_6310b0 = g_6f269c;
+            g_5f3238 = g_6f2698;
+            g_6f26b4 = 0;
+            g_6f26b8 = 0;
+            g_6310b4 = g_6f2690;
+            g_5f3240 = 1;
+            io_SetMouseCursorPos(g_f8a674, g_f8a676);
+            g_6f26bc = 0;
+            return 0;
+        }
+        goto done;
+    }
+    dx = (int)(float)(g_14683c0 - g_6f26b4);
+    dy = (int)(float)(g_14683c2 - g_6f26b8);
+    if (*(int *)(w + 0x258) != g_6f26a4 + dx
+        || *(int *)(w + 0x248) != g_6f26a8 + dy) {
+        r = 1;
+    }
+    *(int *)(w + 0x258) = g_6f26a4 + dx;
+    *(int *)(w + 0x248) = g_6f26a8 + dy;
+done:
+    return r;
+}
+#else
 extern int g_14ce8e8;
 extern short g_14ce8c0;
 extern short g_14ce8c2;
@@ -25,7 +102,6 @@ extern int g_100f1ec;
 void io_SetMouseCursorPos(int x, int y);
 /* ADDRESS: GOLDTL 0x005b0f00 */
 /* ADDRESS: GOLDDE 0x00595900 */
-/* ADDRESS: GOLD 0x005a7b30 */
 int d2_UpdateWindowDrag(char *w)
 {
     int dx;
@@ -75,3 +151,4 @@ int d2_UpdateWindowDrag(char *w)
 done:
     return r;
 }
+#endif
