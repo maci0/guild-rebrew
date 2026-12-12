@@ -1342,6 +1342,8 @@ float g_1040544[15] = {0};
 float g_1040584[15] = {0};
 char g_10405f8 = 0;
 char g_1040601 = 0;
+int g_1040620 = 0;
+int g_1040624 = 0;
 int g_1040954 = 0;
 char g_1040960[1] = {0};
 int g_1040c78 = 0;
@@ -1350,6 +1352,11 @@ float g_1042164 = 0;
 float g_1042168 = 0;
 char g_10421c0[1] = {0};
 int g_1042324 = 0;
+int g_1042580 = 0;
+int g_1042a0c = 0;
+int g_1042a1c = 0;
+int g_1042a20 = 0;
+int g_1042a2c = 0;
 char g_1042a40[1] = {0};
 int g_1042c3c = 0;
 int g_1042ef8 = 0;
@@ -1357,9 +1364,13 @@ char * g_1042efc = 0;
 char g_1042fc4 = 0;
 char g_1042fc5 = 0;
 unsigned char g_1043277 = 0;
+int g_1043290 = 0;
+int g_1043298 = 0;
 char g_1043378[1] = {0};
 char g_1043690[1] = {0};
 int g_1043698 = 0;
+int g_10529c0 = 0;
+int g_10529cc = 0;
 char g_1052a40[1] = {0};
 int g_1052ba0 = 0;
 char * g_1052ba4 = 0;
@@ -1885,6 +1896,7 @@ int g_6b5c74 = 0;
 int g_6b5c80 = 0;
 int g_6b5c84 = 0;
 int g_6b8010 = 0;
+float g_6b8308 = 0;
 float g_6b86c8 = 0;
 float g_6b86cc = 0;
 int g_6f0468 = 0;
@@ -2001,6 +2013,7 @@ unsigned char g_776709 = 0;
 unsigned char g_77670a = 0;
 unsigned char g_77670b = 0;
 unsigned char g_77670c = 0;
+int g_777cc0 = 0;
 int g_778d20 = 0;
 int g_778d24 = 0;
 int g_778d48[4] = {0};
@@ -4154,8 +4167,6 @@ int cm_LastEntityId = 0;
 
 int cm_LastObjectId = 0;
 
-
-
 int __cdecl d2_CreateGuiWindow(void* a, char* b)
 {
 	return 0;
@@ -4335,6 +4346,11 @@ int __cdecl amt_FindEntity27(int entity_id)
 
 void __cdecl amt_UpdateEntityLinks(int a, int b)
 {
+}
+
+int __cdecl crt_toupper(int current_char)
+{
+	return 0;
 }
 
 int __cdecl d2_InitScreenControls(int a, char* b)

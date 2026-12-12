@@ -26,6 +26,13 @@ void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 #define UPGRADE_TYPE_NAMES 0x14a79c0
 #define UPGRADE_BUILDING_NAMES 0x14a6558
 #endif
+
+#if !defined(REBREW_GOLD)
+typedef struct UpgradeWareRecord {
+	unsigned char kind;
+	char name[0x40];
+} UpgradeWareRecord;
+#endif
 /* ADDRESS: GOLDTL 0x00532750 */
 /* ADDRESS: GOLDDE 0x0051b0d0 */
 void d3_DrawBuildingUpgradeLabel(char* sceneNode)
@@ -36,6 +43,9 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	unsigned short* item;
 	unsigned short* hit;
 	char* ownerRec;
+#if !defined(REBREW_GOLD)
+	UpgradeWareRecord* ware;
+#endif
 
 	if ((int) d2_InteriorBuilding != 0) {
 		ownerRec = (char*) d2_InteriorBuilding;
@@ -55,8 +65,13 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 2);
 	}
 	while (item != 0) {
+#if defined(REBREW_GOLD)
 		if (strcmpi(key,
 		        (char*) (*(int*) UPGRADE_99EC10 + (int) *item * 0x40 + (int) *item + 1)) == 0) {
+#else
+		ware = (UpgradeWareRecord *) lpObjektePROT + *item;
+		if (strcmpi(key, (char *) ware + 1) == 0) {
+#endif
 			hit = item;
 			goto found;
 		}

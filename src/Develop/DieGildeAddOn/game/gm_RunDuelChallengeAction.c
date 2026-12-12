@@ -31,12 +31,10 @@ typedef struct {
 	unsigned short owner;
 	unsigned char pad64[0x94];
 } DuelRec;
-
 /* ADDRESS: GOLDTL 0x005d6030 */
 /* ADDRESS: GOLDDE 0x005b7890 */
 int gm_RunDuelChallengeAction(char* actor, char* request)
 {
-	DuelRec rec;
 	unsigned int init[20];
 	char name[64];
 	unsigned short owner;
@@ -51,24 +49,28 @@ int gm_RunDuelChallengeAction(char* actor, char* request)
 		if (found == 0) {
 			return 0x60;
 		}
-		owner = gm_RandomMod(9);
-		owner += 0x1d76;
-		id = gm_RandomMod(9);
-		id += 0x1d6d;
-		memset(&rec, 0, sizeof(rec));
-		actor_id = *(int*) (actor + 4);
-		rec.time = gm_GameTime;
-		rec.actor_a = actor_id;
-		rec.actor_b = actor_id;
-		rec.actor_c = actor_id;
-		rec.id = id;
-		rec.type = 0x47;
-		rec.flag36 = 2;
-		rec.owner = owner;
-		rec.target_id = *(int*) (found + 4);
-		cm_SendCopyEntityData(&rec);
-		cm_RequestModifyHealth(*(int*) (actor + 4), -2);
-		return 0x10;
+		{
+			DuelRec rec;
+
+			owner = gm_RandomMod(9);
+			owner += 0x1d76;
+			id = gm_RandomMod(9);
+			id += 0x1d6d;
+			memset(&rec, 0, sizeof(rec));
+			actor_id = *(int*) (actor + 4);
+			rec.type = 0x47;
+			rec.flag36 = 2;
+			rec.time = gm_GameTime;
+			rec.actor_a = actor_id;
+			rec.actor_b = actor_id;
+			rec.actor_c = actor_id;
+			rec.id = id;
+			rec.owner = owner;
+			rec.target_id = *(int*) (found + 4);
+			cm_SendCopyEntityData(&rec);
+			cm_RequestModifyHealth(*(int*) (actor + 4), -2);
+			return 0x10;
+		}
 	}
 	memset(init, 0, sizeof(init));
 	init[1] = 0x400;

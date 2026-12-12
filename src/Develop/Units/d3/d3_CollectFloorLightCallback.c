@@ -39,14 +39,18 @@ typedef struct Scene {
 #define flt_0_5 (*(float*) 0x5eb7ac)
 extern float g_633740;
 #define D3_FLOOR_LIGHT_SCALE g_633740
+#elif defined(REBREW_GOLDDE)
+extern float g_661628;
+#define D3_FLOOR_LIGHT_SCALE g_661628
 #else
-#define D3_FLOOR_LIGHT_SCALE (*(float*) D3_FLOOR_LIGHT_SCALE_BASE)
+#define dbl_1_0_alt 1.0
+extern float g_6b8308;
+#define D3_FLOOR_LIGHT_SCALE g_6b8308
 #endif
 
 void d3_TransformPoint(char* object, float* in, float* out);
 int d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int* a3,
                          unsigned int* a4, float* a5);
-
 /* ADDRESS: GOLDTL 0x0043ed30 */
 /* ADDRESS: GOLDDE 0x00437900 */
 /* ADDRESS: GOLD 0x00441660 */
