@@ -221,6 +221,24 @@ No call was rate limited and none fell back to dropping request fields. Findings
   on the text client (8.9 to 9.2 against 5.6 to 6.6) and at agent effort `high`.
 - **Answer format.** Edit blocks and whole functions are within noise at `minimal` effort.
 
+### Settings chosen for production runs
+
+The `txt-low` config: the most wins per call of the text configs, at 5.4 wins per 1M tokens.
+
+| Setting | Value |
+| --- | --- |
+| Model | `meta/muse-ember-1.1:free` through OpenRouter (`https://openrouter.ai/api/v1`), context 1,048,576 tokens, no charge |
+| Driver | microagent 0.42.0 with every built-in tool disabled, no agent files or skills, one turn (`--max-turns 1`) |
+| Reasoning effort | `low` (`--reasoning-effort low`); `none` is rejected by the provider for this model |
+| Temperature | 1.0 |
+| Candidates | 8 sampled answers per function per pass, each compiled and judged; the best improving one is kept |
+| Output budget | 16384 reasoning tokens plus 8 answer tokens per function byte (1024 to 65536) |
+| Answer | SEARCH/REPLACE edit blocks against the current function |
+| Evidence | the whole current source file, the target listing and the current compile's listing, with the differences rebrew diagnosed |
+| Skipped | functions already at similarity 0.95 or more |
+| Kept when | no row of any target bound to the file loses status or similarity, one row gains a status or at least 1 point of similarity, and the body passes the C89 hygiene check |
+| Compiler | MSVC 6.0 SP5 with the processor pack image, run by wibo in the `unshare` backend (`REBREW_RUNNER=wibo`) |
+
 ### DeepSeek sweep, 2026-12-11
 
 DeepSeek-V4.1-Flash through the DeepSeek API, text client, thinking off unless named: 80 sampled

@@ -39800,3 +39800,9 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 - Decision owner: user. Reviewed 385 versions of 71 functions across 13 sweep branches against `c3affe552`. Kept 52 function changes in 50 files. Preserved current names and operand bindings, including the native waypoint allocation breakpoint. The sortie branch supplied only generated graphs.
 - Evidence: the selected bodies gained 12,837 matching bytes across the measured client editions without a lower verdict or fewer matching bytes for any binding in a changed file. Nine stored verdicts rose. Rebrew recorded the measurements in the managed store.
 - Verification: both English clients link with their prior imports, the English server matches its reference byte for byte, and 270 tests pass. All-target lint reports zero errors and the same 24 warnings as the base.
+
+## 2026-12-13: rewrite-loop production settings
+
+- Decision owner: user. Recorded in [guild-bench](guild-bench.md) the model and settings chosen from the 2026-12-12 sweep for production rewrite-loop runs (the `txt-low` config).
+- Evidence: the config's arguments in the sweep's fleet launcher, the user's microagent configuration (model and provider endpoint only), and the scorer's constants (`MAX_PROMPT_SIMILARITY`, `MIN_GAIN`, output budget per byte).
+- Verification: each value checked against those sources; docs only.
