@@ -121,37 +121,24 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	if (d3_ShadowRenderEnabled != 0 && ((D3_SHADOW_PATCH*) s)->f10 != 0 && ((D3_SHADOW_PATCH*) s)->f14 != 0 &&
 		((D3_SHADOW_PATCH*) s)->f98 == 0) {
 		x0 = ((D3_SHADOW_PATCH*) s)->f_60;
-		if (x0 >= ((D3_SHADOW_PATCH*) s)->f14) {
-			return 0;
-		}
 		x1 = ((D3_SHADOW_PATCH*) s)->f_64;
-		if (x1 < 0) {
-			return 0;
-		}
 		z0 = ((D3_SHADOW_PATCH*) s)->f_68;
-		if (z0 >= ((D3_SHADOW_PATCH*) s)->f14) {
-			return 0;
-		}
 		z1 = ((D3_SHADOW_PATCH*) s)->f_6c;
-		if (z1 < 0) {
-			return 0;
-		}
 		w = x1 - x0;
-		if (w <= 0) {
-			return 0;
-		}
 		h = z1 - z0;
-		if (h <= 0) {
+		if (x0 >= ((D3_SHADOW_PATCH*) s)->f14 || x1 < 0 || z0 >= ((D3_SHADOW_PATCH*) s)->f14 || z1 < 0 || w <= 0 ||
+			h <= 0) {
 			return 0;
 		}
 
 		q = flt_0_5 / (float) (unsigned long) *(int*) (((D3_SHADOW_PATCH*) s)->f0 + 0x64);
 		u0 = q;
 		texV = 1.0f - q;
+		scale = 1.0f - (q + q);
 		fw = (float) w;
-		du = (1.0f - (q + q)) / fw;
+		du = scale / fw;
 		fh = (float) h;
-		dv = -(1.0f - (q + q)) / fh;
+		dv = -scale / fh;
 
 		if (x0 < 0) {
 			u0 = (float) (0 - x0) / fw;
@@ -209,8 +196,8 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 			uv.u = u0;
 			uv.du = du;
 			uv.v = texV;
-			rect[0] = x0;
 			uv.dv = dv;
+			rect[0] = x0;
 			rect[1] = x1;
 			rect[2] = z0;
 			rect[3] = z1;

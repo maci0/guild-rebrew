@@ -20,12 +20,12 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	high = extent + inset;
 
 	out = output;
-	out[0] = inset;
-	out[1] = high;
 	out[2] = inset;
 	out[3] = inset;
+	out[0] = inset;
+	out[1] = high;
 	out[4] = high;
-	out[5] = inset;
+	out[5] = high;
 	out[6] = high;
 	out[7] = inset;
 	out[8] = high;
@@ -53,17 +53,29 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		scale = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
 
 		angle[0] = 0.0f;
-		angle[1] = 0.0f;
 		angle[2] = (float) rand() * *(float*) d3_TwoPi * *(float*) 0x5eb8f8;
+		angle[1] = 0.0f;
 
 		d3_BuildEulerRotationMatrix(angle, matrix);
 
-		ux = matrix[4] * 0.0f + matrix[8] * 0.0f + matrix[0];
-		uy = matrix[5] * 0.0f + matrix[9] * 0.0f + matrix[1];
-		vx = matrix[0] * 0.0f + matrix[8] * 0.0f + matrix[4];
-		vy = matrix[1] * 0.0f + matrix[9] * 0.0f + matrix[5];
-		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
-		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
+		ux = matrix[8] * 0.0f;
+		ux += matrix[4] * 0.0f;
+		ux += matrix[0];
+		uy = matrix[9] * 0.0f;
+		uy += matrix[5] * 0.0f;
+		uy += matrix[1];
+		vx = matrix[8] * 0.0f;
+		vx += matrix[0] * 0.0f;
+		vx += matrix[4];
+		vy = matrix[9] * 0.0f;
+		vy += matrix[1] * 0.0f;
+		vy += matrix[5];
+		diagonal_x = matrix[8] * 0.0f;
+		diagonal_x += matrix[4];
+		diagonal_x += matrix[0];
+		diagonal_y = matrix[9] * 0.0f;
+		diagonal_y += matrix[5];
+		diagonal_y += matrix[1];
 
 		out[0] = vx * scale + x;
 		out[1] = vy * scale + y;
@@ -77,17 +89,29 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		scale = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
 
 		angle[0] = 0.0f;
-		angle[1] = 0.0f;
 		angle[2] = (float) rand() * *(float*) d3_TwoPi * *(float*) 0x5eb8f8;
+		angle[1] = 0.0f;
 
 		d3_BuildEulerRotationMatrix(angle, matrix);
 
-		ux = matrix[4] * 0.0f + matrix[8] * 0.0f + matrix[0];
-		uy = matrix[5] * 0.0f + matrix[9] * 0.0f + matrix[1];
-		vx = matrix[0] * 0.0f + matrix[8] * 0.0f + matrix[4];
-		vy = matrix[1] * 0.0f + matrix[9] * 0.0f + matrix[5];
-		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
-		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
+		ux = matrix[8] * 0.0f;
+		ux += matrix[4] * 0.0f;
+		ux += matrix[0];
+		uy = matrix[9] * 0.0f;
+		uy += matrix[5] * 0.0f;
+		uy += matrix[1];
+		vx = matrix[8] * 0.0f;
+		vx += matrix[0] * 0.0f;
+		vx += matrix[4];
+		vy = matrix[9] * 0.0f;
+		vy += matrix[1] * 0.0f;
+		vy += matrix[5];
+		diagonal_x = matrix[8] * 0.0f;
+		diagonal_x += matrix[4];
+		diagonal_x += matrix[0];
+		diagonal_y = matrix[9] * 0.0f;
+		diagonal_y += matrix[5];
+		diagonal_y += matrix[1];
 
 		out[6] = ux * scale + x;
 		out[7] = uy * scale + y;
@@ -101,17 +125,29 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		scale = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
 
 		angle[0] = 0.0f;
-		angle[1] = 0.0f;
 		angle[2] = (float) rand() * *(float*) d3_TwoPi * *(float*) 0x5eb8f8;
+		angle[1] = 0.0f;
 
 		d3_BuildEulerRotationMatrix(angle, matrix);
 
-		ux = matrix[4] * 0.0f + matrix[8] * 0.0f + matrix[0];
-		uy = matrix[5] * 0.0f + matrix[9] * 0.0f + matrix[1];
-		vx = matrix[0] * 0.0f + matrix[8] * 0.0f + matrix[4];
-		vy = matrix[1] * 0.0f + matrix[9] * 0.0f + matrix[5];
-		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
-		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
+		ux = matrix[8] * 0.0f;
+		ux += matrix[4] * 0.0f;
+		ux += matrix[0];
+		uy = matrix[9] * 0.0f;
+		uy += matrix[5] * 0.0f;
+		uy += matrix[1];
+		vx = matrix[8] * 0.0f;
+		vx += matrix[0] * 0.0f;
+		vx += matrix[4];
+		vy = matrix[9] * 0.0f;
+		vy += matrix[1] * 0.0f;
+		vy += matrix[5];
+		diagonal_x = matrix[8] * 0.0f;
+		diagonal_x += matrix[4];
+		diagonal_x += matrix[0];
+		diagonal_y = matrix[9] * 0.0f;
+		diagonal_y += matrix[5];
+		diagonal_y += matrix[1];
 
 		out[12] = x;
 		out[13] = y;
@@ -130,12 +166,24 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 
 		d3_BuildEulerRotationMatrix(angle, matrix);
 
-		ux = matrix[4] * 0.0f + matrix[8] * 0.0f + matrix[0];
-		uy = matrix[5] * 0.0f + matrix[9] * 0.0f + matrix[1];
-		vx = matrix[0] * 0.0f + matrix[8] * 0.0f + matrix[4];
-		vy = matrix[1] * 0.0f + matrix[9] * 0.0f + matrix[5];
-		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
-		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
+		ux = matrix[8] * 0.0f;
+		ux += matrix[4] * 0.0f;
+		ux += matrix[0];
+		uy = matrix[9] * 0.0f;
+		uy += matrix[5] * 0.0f;
+		uy += matrix[1];
+		vx = matrix[8] * 0.0f;
+		vx += matrix[0] * 0.0f;
+		vx += matrix[4];
+		vy = matrix[9] * 0.0f;
+		vy += matrix[1] * 0.0f;
+		vy += matrix[5];
+		diagonal_x = matrix[8] * 0.0f;
+		diagonal_x += matrix[4];
+		diagonal_x += matrix[0];
+		diagonal_y = matrix[9] * 0.0f;
+		diagonal_y += matrix[5];
+		diagonal_y += matrix[1];
 
 		out[18] = x;
 		out[19] = y;

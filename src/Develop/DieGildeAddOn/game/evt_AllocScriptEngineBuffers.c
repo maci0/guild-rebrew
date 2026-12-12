@@ -282,10 +282,12 @@ int evt_AllocScriptEngineBuffers(void)
 	p = *(unsigned long**) &evt_ScriptSlots;
 	n = 0x19300;
 	memset(p, 0, n * 4);
-	p = *(void**) &evt_ScriptSlots;
-	for (i = 0; i < 0x64c00; i = i + 0xc98) {
-		*(unsigned long*) (i + 0x100 + (long) p) = 0xffffffff;
-	}
+	n = -1;
+	i = 0;
+	do {
+		i = i + 0xc98;
+		*(unsigned long*) (i - 0xb98 + (long) *(unsigned long**) &evt_ScriptSlots) = n;
+	} while (i < 0x64c00);
 	*(unsigned long*) evt_CommandEntryTable = 0;
 	*(unsigned short*) ADDR_14CB8C2 = *(unsigned short*) str_space_lit;
 	*(unsigned short*) ADDR_14CB8D1 = *(unsigned short*) ADDR_6790C4;
@@ -348,11 +350,12 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned long*) ADDR_14CB424 = *(unsigned long*) ADDR_6796EC;
 	*(unsigned long*) ADDR_14CB408 = single_tail;
 	*(unsigned long*) ADDR_14CB410 = *(unsigned long*) ADDR_6796F4;
-	*(unsigned long*) &evt_GlobalVariables = 0;
+	n = 0;
+	*(unsigned long*) &evt_GlobalVariables = n;
 	*(unsigned long*) ADDR_14CB418 = *(unsigned long*) ADDR_6796FC;
 	*(unsigned long*) ADDR_14CB420 = *(unsigned long*) ADDR_6796E8;
-	*(unsigned long*) &evt_GlobalVariableCount = 0;
-	*(unsigned long*) ADDR_14CB8E8 = 0;
+	*(unsigned long*) &evt_GlobalVariableCount = n;
+	*(unsigned long*) ADDR_14CB8E8 = n;
 	*(unsigned short*) ADDR_14CB428 = *(unsigned short*) ADDR_6796F0;
 	*(unsigned char*) ADDR_14CB42A = *(unsigned char*) ADDR_6796F2;
 	return 1;

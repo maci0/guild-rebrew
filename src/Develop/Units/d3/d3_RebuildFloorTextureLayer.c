@@ -77,28 +77,36 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 
 	v6 = m_alloc(0x1c78, (char*) 0x5fbcf0);
 	raw = (char*) v6;
-	strcpy(raw + 0x19e4, (char *) floorSpec);
-	strcpy(raw + 0x1a24, ((char *) floorSpec) + 0x48);
-	*(unsigned char*) (raw + 0x1c71) = (*(unsigned char*) (raw + 0x1c71) ^ *(unsigned char*) 0x63373d) & 0xf ^ *(unsigned char*) (raw + 0x1c71);
+	strcpy(raw + 0x19e4, (char*) floorSpec);
+	strcpy(raw + 0x1a24, ((char*) floorSpec) + 0x48);
+	*(unsigned char*) (raw + 0x1c71) =
+		(*(unsigned char*) (raw + 0x1c71) ^ *(unsigned char*) 0x63373d) & 0xf ^ *(unsigned char*) (raw + 0x1c71);
 	if (floorSpec->f_40 && floorSpec->f_9c > 0) {
 		n = floorSpec->f_9c;
 		*v6 = n;
 		dst = m_alloc(n * n, (char*) 0x5fbce0);
 		v6[4] = (int) dst;
-		memcpy(dst, floorSpec->f_40, *v6 * *v6);
-	} else {
-		vfs_BuildDirPath(*(void**)0xfba940, *(void**)0x6333fc, path);
-		strcat(path, (char*)0x5fbcd8);
-		{ int j = 0; do { prefix[j] = path[j]; } while (path[j++]); }
-		strcat(path, (char *) floorSpec);
-		strcat(path, (char*)0x5fbcd0);
+		memcpy((void*) v6[4], floorSpec->f_40, *v6 * *v6);
+	}
+	else {
+		vfs_BuildDirPath(*(void**) 0xfba940, *(void**) 0x6333fc, path);
+		strcat(path, (char*) 0x5fbcd8);
+		{
+			int j = 0;
+			do {
+				prefix[j] = path[j];
+			} while (path[j++]);
+		}
+		strcat(path, (char*) floorSpec);
+		strcat(path, (char*) 0x5fbcd0);
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*v6 = width;
 			dst = m_alloc(width * width, (char*) 0x5fbce0);
 			v6[4] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
-		} else {
-			sprintf(msg, (char*)0x5fbc90, path);
+		}
+		else {
+			sprintf(msg, (char*) 0x5fbc90, path);
 		}
 	}
 	n = *v6;
@@ -108,53 +116,67 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		if (floorSpec->f_44 && floorSpec->f_9c > 0) {
 			dst = m_alloc(*v6 * *v6, (char*) 0x5fba70);
 			v6[6] = (int) dst;
-			memcpy(dst, floorSpec->f_44, *v6 * *v6);
-		} else {
-			{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
-			strcat(path, (char *) floorSpec);
-			strcat(path, (char*)0x5fbc84);
+			memcpy((void*) v6[6], floorSpec->f_44, *v6 * *v6);
+		}
+		else {
+			{
+				int j = 0;
+				do {
+					path[j] = prefix[j];
+				} while (prefix[j++]);
+			}
+			strcat(path, (char*) floorSpec);
+			strcat(path, (char*) 0x5fbc84);
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 				dst = m_alloc(*v6 * *v6, (char*) 0x5fba70);
 				v6[6] = (int) dst;
 				vfs_LoadBmpBuffer(path, dst, 0, 5);
-			} else {
-				sprintf(msg, (char*)0x5fbc44, path);
+			}
+			else {
+				sprintf(msg, (char*) 0x5fbc44, path);
 			}
 		}
 		*(unsigned char*) (raw + 0x1c6d) = floorSpec->f_98.u8;
 		dst = m_alloc((unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158, (char*) 0x5fbc2c);
 		v6[0x678] = (int) dst;
-		memcpy(dst, floorSpec->f_a0, (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158);
+		memcpy((void*) v6[0x678], floorSpec->f_a0, (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158);
 	}
 	if (floorSpec->f_88 && floorSpec->f_9c > 0) {
 		dst = m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
 		v6[5] = (int) dst;
-		memcpy(dst, floorSpec->f_88, *v6 * *v6);
-	} else {
-		{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
-		strcat(path, ((char *) floorSpec) + 0x48);
-		strcat(path, (char*)0x5fbcd0);
+		memcpy((void*) v6[5], floorSpec->f_88, *v6 * *v6);
+	}
+	else {
+		{
+			int j = 0;
+			do {
+				path[j] = prefix[j];
+			} while (prefix[j++]);
+		}
+		strcat(path, ((char*) floorSpec) + 0x48);
+		strcat(path, (char*) 0x5fbcd0);
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 			dst = m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
 			v6[5] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
-		} else {
-			sprintf(msg, (char*)0x5fbbc8, path);
+		}
+		else {
+			sprintf(msg, (char*) 0x5fbbc8, path);
 		}
 	}
 
 	if (floorSpec->f_8c && floorSpec->f_9c > 0) {
-		dst = m_alloc(*v6 * *v6 * 4, (char*)0x5fbb24);
-		v6[8] = (int)dst;
-		memcpy(dst, floorSpec->f_8c, *v6 * *v6 * 4);
+		dst = m_alloc(*v6 * *v6 * 4, (char*) 0x5fbb24);
+		v6[8] = (int) dst;
+		memcpy((void*) v6[8], floorSpec->f_8c, *v6 * *v6 * 4);
 	}
-	if (!v6[5] || !v6[4]) {
-		d3_DestroyFloor((char*)v6);
+	if (v6[5] == 0 || v6[4] == 0) {
+		d3_DestroyFloor((char*) v6);
 		return 0;
 	}
-	*(float*) (raw + 0x90) = (float) (-*v6) * floorSpec->f_90 * *(float*)0x5eb7ac;
-	*(float*) (raw + 0x94) = floorSpec->f_94 * *(float*)0x5ebae4;
-	*(float*) (raw + 0x98) = (float) *v6 * floorSpec->f_90 * *(float*)0x5eb7ac;
+	*(float*) (raw + 0x90) = ((float) -*v6 * floorSpec->f_90) * *(float*) 0x5eb7ac;
+	*(float*) (raw + 0x94) = floorSpec->f_94 * *(float*) 0x5ebae4;
+	*(float*) (raw + 0x98) = ((float) *v6 * floorSpec->f_90) * *(float*) 0x5eb7ac;
 	*(float*) (raw + 0xa0) = floorSpec->f_90;
 	*(int*) (raw + 0xa4) = 0;
 	*(int*) (raw + 0xa8) = 0;
@@ -169,12 +191,12 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	*(float*) (raw + 0x1c68) = 40.0f;
 	*(unsigned char*) (raw + 0x1c70) = *(unsigned char*) (raw + 0x1c70) & 0xe1;
 	slot = raw + 0x1a64;
-	name = ((char *) floorSpec) + 0xa4;
+	name = ((char*) floorSpec) + 0xa4;
 	i = 8;
 	do {
-		*slot = *(char*)0x631090;
+		*slot = *(char*) 0x631090;
 		if (name && *name) {
-			d3_LoadFloorTextureMipmaps((char*)v6, name, -1);
+			d3_LoadFloorTextureMipmaps((char*) v6, name, -1);
 		}
 		slot += 0x40;
 		name += 0x40;
@@ -187,10 +209,10 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	if (count >= 1) {
 		do {
 			value = *(unsigned char*) (v6[5] + i);
-			if (maxv <= value) {
+			if (value >= maxv) {
 				maxv = value;
 			}
-			if (minv >= value) {
+			if (value <= minv) {
 				minv = value;
 			}
 			i++;
@@ -199,12 +221,11 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	i = 0;
 	if (count >= 1) {
 		do {
-			cell = (int*) (v6[5] + i);
-			*(char*) cell = *(char*) cell - (char) minv;
+			*(unsigned char*) (v6[5] + i) = *(unsigned char*) (v6[5] + i) - (unsigned char) minv;
 			i++;
 		} while (i < *v6 * *v6);
 	}
-	d3_InitializeFloorGrid((char*)v6);
+	d3_InitializeFloorGrid((char*) v6);
 	return v6;
 }
 
@@ -392,12 +413,10 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 			alphaValue = level + *(float*) (material + 0x44 + offset);
 
-			if (!(0.0f <= alphaValue) || !(alphaValue > *(float*) 0x5eb784)) {
-				if (0.0f > alphaValue) {
-					alphaValue = *(float*) 0x5eb788;
-				}
+			if (alphaValue < 0.0f) {
+				alphaValue = 0.0f;
 			}
-			else {
+			else if (alphaValue > *(float*) 0x5eb784) {
 				alphaValue = *(float*) 0x5eb784;
 			}
 
@@ -415,39 +434,33 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 				shade = (float) (light & 0x7f) * 2.0f;
 
 				if ((char) light < 0) {
-					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0] + ((float*) 0xfbb880)[0];
-					color2 = (int) channel;
+					color2 = (int) (((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0] + ((float*) 0xfbb880)[0]);
 					if (color2 > 255) {
 						color2 = 255;
 					}
 
-					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0] + ((float*) 0xfbb884)[0];
-					color1 = (int) channel;
+					color1 = (int) (((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0] + ((float*) 0xfbb884)[0]);
 					if (color1 > 255) {
 						color1 = 255;
 					}
 
-					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0] + ((float*) 0xfbb888)[0];
-					color0 = (int) channel;
+					color0 = (int) (((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0] + ((float*) 0xfbb888)[0]);
 					if (color0 > 255) {
 						color0 = 255;
 					}
 				}
 				else {
-					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0];
-					color2 = (int) channel;
+					color2 = (int) (((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0]);
 					if (color2 > 255) {
 						color2 = 255;
 					}
 
-					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0];
-					color1 = (int) channel;
+					color1 = (int) (((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0]);
 					if (color1 > 255) {
 						color1 = 255;
 					}
 
-					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0];
-					color0 = (int) channel;
+					color0 = (int) (((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0]);
 					if (color0 > 255) {
 						color0 = 255;
 					}
@@ -490,17 +503,17 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 								  *(float*) (vertex + 8) * *(float*) (vertex + 8);
 				*(float*) 0xfc294c = distanceSquared;
 
-				if (distanceSquared > *(float*) 0xfc5330) {
-					fog = (float) (sqrt(distanceSquared) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
-					if (fog <= *(float*) 0x5eb978) {
-						fog = *(float*) 0x5eb978 - fog;
+				if (*(float*) 0xfc294c > *(float*) 0xfc5330) {
+					fog = (float) (sqrt(*(float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
+					if (fog <= *(double*) 0x5eb978) {
+						fog = (float) (*(double*) 0x5eb978 - fog);
 					}
 					else {
-						fog = *(float*) 0x5eb978;
+						fog = (float) *(double*) 0x5eb978;
 					}
 				}
 				else {
-					fog = *(float*) 0x5eb978;
+					fog = (float) *(double*) 0x5eb978;
 				}
 				vertex[0x4f] = (unsigned char) (int) fog;
 			}
@@ -537,7 +550,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 			queue[1] = (int) face;
 
 			if (texture) {
-				queue[0] = (texture - *(char**) 0xfb9074) / 0x80 + 1;
+				queue[0] = ((int) texture - (int) *(char**) 0xfb9074) >> 7;
+				queue[0] += 1;
 				*(int*) (texture + 0x54) = *(int*) 0x63343c;
 			}
 			else {

@@ -51,8 +51,7 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 {
 	Ev_4d89c0 ev;
 	unsigned int v7;
-	unsigned int roll;
-	int actor;
+	unsigned short roll;
 	WEAPON_SPEC* p;
 	int v8;
 	int v9;
@@ -61,59 +60,71 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	int i;
 	char v2;
 
+	ev.kind = 2;
+	ev.ent = *(unsigned int*) (actorArg + 4);
 	v7 = *(unsigned int*) (d3_ActiveScene + 0xb0);
 	memset(&ev, 0, sizeof(ev));
 	ev.ent = *(unsigned int*) (actorArg + 4);
 	v2 = *(char*) (actorArg + 0x1c4);
-	actor = actorArg;
 	ev.kind = 2;
 	ev.target = *(unsigned int*) (targetEnt + 4);
-	if (v2 == 1 || v2 == 2 || v2 == 3)
+	if (v2 == 1 || v2 == 2 || v2 == 3) {
 		ev.busy = 1;
-	p = gm_GetEquippedCombatGear(actorArg);
-	if ((p->f_58 == 1 || p->f_58 == 2)
-	    && (w = gm_FindEntityActiveItem(actor)) != 0
-	    && *(int*) (w + 0x20) <= 0)
-		goto fail;
-	v8 = p->f_0;
-	if (v8 == 0x154 || v8 == 0x156 || v8 == 0x158 || v8 == 0x16e
-	    || v8 == 0x172 || v8 == 0 || v8 == 0x176) {
-		v9 = *(int*) (targetEnt + 0x184);
-		if (p->f_c < gm_CalcEntityFlatDistance(actor, *(unsigned int*) (v9 + 0x34))) {
-			if (*(int*) (*(int*) (actor + 0x184) + 0x128) != 0)
-				goto fail;
-			if (ev.busy)
-				goto fail;
-			if (d3sm_3D2SuperMap(v7, *(int*) (v9 + 0x34) + 0x4c, (int*) &actorArg, &targetEnt, &ctx) == 0)
-				goto fail;
-			if (gm_FindNearestWalkableTile(actorArg, targetEnt, (int*) &actorArg, &targetEnt) == 0)
-				goto fail;
-			return cm_RequestChTalkAction(*(int*) (*(int*) (actor + 0x184) + 0x34), actorArg, targetEnt, 0);
-		}
 	}
-	if (*(int*) (*(int*) (actor + 0x184) + 0x128) != 0)
+	p = gm_GetEquippedCombatGear(actorArg);
+	if ((p->f_58 == 1 || p->f_58 == 2) && (w = gm_FindEntityActiveItem(actorArg)) != 0 && *(int*) (w + 0x20) <= 0) {
 		goto fail;
-	roll = (unsigned short) gm_RandomMod(0xff);
-	actorArg = *(unsigned char*) (actor + 0x83);
-	v9 = *(int*) (actor + 0x16c);
-	v8 = (*((unsigned char*) p + 4) * 0.01 * (int) actorArg);
-	if ((int) roll <= 0xff - v8) {
+	}
+	v8 = p->f_0;
+	if (v8 == 0x154 || v8 == 0x156 || v8 == 0x158 || v8 == 0x16e || v8 == 0x172 || v8 == 0 || v8 == 0x176) {
+		v9 = *(int*) (targetEnt + 0x184);
+		if (!(p->f_c < gm_CalcEntityFlatDistance(actorArg, *(unsigned int*) (v9 + 0x34)))) {
+			goto normal;
+		}
+		if (*(int*) (*(int*) (actorArg + 0x184) + 0x128) != 0) {
+			goto fail;
+		}
+		if (ev.busy) {
+			goto fail;
+		}
+		if (d3sm_3D2SuperMap(v7, *(int*) (v9 + 0x34) + 0x4c, (int*) &actorArg, &targetEnt, &ctx) == 0) {
+			goto fail;
+		}
+		if (gm_FindNearestWalkableTile(actorArg, targetEnt, (int*) &actorArg, &targetEnt) == 0) {
+			goto fail;
+		}
+		return cm_RequestChTalkAction(*(int*) (*(int*) (actorArg + 0x184) + 0x34), actorArg, targetEnt, 0);
+	normal:;
+	}
+	if (*(int*) (*(int*) (actorArg + 0x184) + 0x128) != 0) {
+		goto fail;
+	}
+	roll = gm_RandomMod(0xff);
+	actorArg = *(unsigned char*) (actorArg + 0x83);
+	v9 = *(int*) (actorArg + 0x16c);
+	v8 = (*((unsigned char*) p + 4) * ((int) actorArg * 0.01));
+	if ((int) roll > 0xff - v8) {
+		hit = 1;
+		ev.amount =
+			((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5)) +
+							 *((unsigned char*) p + 5)) *
+			 *(float*) (targetEnt + 0x1c) * 0.01);
+	}
+	else {
 		hit = 0;
 		ev.amount = 0;
-	} else {
-		hit = 1;
-		ev.amount = ((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5))
-		    + *((unsigned char*) p + 5)) * *(float*) (targetEnt + 0x1c) * 0.01);
 	}
-	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9))
+	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9)) {
 		ev.amount = (ev.amount * flt_1_25);
+	}
 	ev.done = 1;
 	ev.hit = hit;
 	if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && p->f_58 == 0) {
 		v9 = 0;
 		for (i = 0; i < *(unsigned char*) (cut_ActiveBattleContext + 0x30); i++) {
-			if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) != -1 && ctx != (int) cut_ParticipantSlots + i * 0x35c) {
-				v9 = (int) cut_ParticipantSlots + i * 0x35c;
+			if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) != -1 &&
+				ctx != (int) &cut_ParticipantSlots[i * 0x35c]) {
+				v9 = (int) &cut_ParticipantSlots[i * 0x35c];
 				break;
 			}
 		}
@@ -122,13 +133,14 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 			*(unsigned int*) (v8 + 8) = 0xffffffff;
 			if (*(int*) (v8 + 4) == 0) {
 				w = gm_FindEntityActiveItem(targetEnt);
-				if (w != 0 && *(int*) (w + 0x20) > 0)
-					*(unsigned int*) (v8 + 8) = cut_AssignTargetOrder(v9, targetEnt, actor, 0, 0);
+				if (w != 0 && *(int*) (w + 0x20) > 0) {
+					*(unsigned int*) (v8 + 8) = cut_AssignTargetOrder(v9, targetEnt, actorArg, 0, 0);
+				}
 			}
 		}
 	}
-	cm_RequestChangeBits(*(unsigned int*) (actor + 4), 0x1c8, 4, 0x20000000, 0);
-	return cm_SendCutCommand55(actor, 2, &ev);
+	cm_RequestChangeBits(*(unsigned int*) (actorArg + 4), 0x1c8, 4, 0x20000000, 0);
+	return cm_SendCutCommand55(actorArg, 2, &ev);
 fail:
 	return 0xffffffff;
 }

@@ -31,7 +31,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	float d1;
 	float z;
 	int iv;
-	double iv_scale;
+	float iv_scale;
 	float u;
 	float s;
 	float v[8];
@@ -48,8 +48,14 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[4] = o->f_10.f32;
 	v[5] = 0.0f;
 	v[6] = 0.0f;
-	for (i = 0; i < 3; i++) {
-		d3_SetObjectRotation(*(void**) (((char *) o) + 0x8c + i * 4), v + 4);
+	{
+		void** p;
+		p = (void**) (((char*) o) + 0x8c);
+		i = 3;
+		do {
+			d3_SetObjectRotation(*p, v + 4);
+			p++;
+		} while (--i);
 	}
 
 	v[4] = 0.0f;
@@ -61,23 +67,22 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	D3DXMatrixTranspose(m, ((struct node98*) o->f_98)->m);
 	v[2] = 0.0f;
 	v[4] = 0.0f;
-	v[3] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - flt_half_pi -
-	       o->f_14.f32;
+	v[3] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - flt_half_pi - o->f_14.f32;
 	d3_SetObjectRotation(o->f_9c, v + 2);
 
 	if (o->f_7c == 0) {
-		d3_UpdateCannonAimMatrices((char *) o);
+		d3_UpdateCannonAimMatrices((char*) o);
 	}
 
 	v[0] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98)->m[0] +
-	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[4] +
-	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[8]);
+		   (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[4] +
+			d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[8]);
 	v[1] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98)->m[1] +
-	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[5] +
-	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[9]);
+		   (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[5] +
+			d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[9]);
 	v[2] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98)->m[2] +
-	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[6] +
-	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[10]);
+		   (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[6] +
+			d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[10]);
 	d3_NormalizeVector(v);
 
 	v[4] = o->f_0 - v[0] * 30.0f;
@@ -87,8 +92,8 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[1] = o->f_14.f32;
 	v[2] = o->f_18.f32;
 
-	d1 = (v[0] - -0.61086524f) / ((double) 0.7853982f - (double) -0.61086524f);
-	f = (v[0] - -0.2617994f) / ((double) 0.7853982f - (double) -0.2617994f);
+	d1 = (v[0] - *(float*) 0x665f1c) / (*(float*) 0x665f20 - *(float*) 0x665f1c);
+	f = (v[0] - -0.2617994f) / (*(float*) 0x665f20 - -0.2617994f);
 	iv = d2_GetControlValue(o->f_b4);
 	iv_scale = (float) iv * 0.01f;
 	s = (0.5f - 0.25f * iv_scale) * f * o->f_20 + d1;
@@ -96,7 +101,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	u = 1.0f - o->f_20;
 	u = 0.3f * sqrt(u) + 0.7f * u;
 	u = u + iv_scale * o->f_20 * 0.5f;
-	v[0] = u * 0.61086524f * f + -0.61086524f;
+	v[0] = u * (*(float*) 0x665f24 - *(float*) 0x665f1c) * f + *(float*) 0x665f1c;
 	z = o->f_2c;
 	u = iv_scale * f * 0.5f + 1.0f;
 	u = (u * 1450.0f * f + 50.0f) * o->f_20;
@@ -108,20 +113,22 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	d3_SetObjectRotation(d3_ActiveCamera, v);
 
 	if (o->f_7c == 0) {
-		d3_UpdateCannonAimMatrices((char *) o);
+		d3_UpdateCannonAimMatrices((char*) o);
 		if (o->f_7c == 0) {
 			goto tail;
 		}
 	}
-	if (o->f_78.u32 + 0x54 > o->f_6c.u32) {
+	if (o->f_78.u32 + 0x54 <= o->f_6c.u32) {
+		o->f_7c = 0;
+		o->f_78.s32 = 0;
+		d3_SetNodePosition(o->f_9c, (float*) ADDR_665F28);
+	}
+	else {
 		if (o->f_78.u32 + 4 > o->f_6c.u32) {
-			f = (float) (o->f_6c.u32 -
-						    o->f_78.u32) *
-			    0.25f;
-		} else {
-			u = 1.0f - (float) (o->f_6c.u32 -
-							   o->f_78.u32 - 4) *
-					0.0125f;
+			f = (float) (o->f_6c.u32 - o->f_78.u32) * 0.25f;
+		}
+		else {
+			u = 1.0f - (float) (o->f_6c.u32 - o->f_78.u32 - 4) * 0.0125f;
 			f = u * u;
 		}
 		v[1] = 0.0f;
@@ -130,7 +137,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		d3_NormalizeVector(v);
 		u = 1.0f;
 		if (o->f_10.f32 > 0.0f) {
-			u = 1.0f - o->f_10.f32 / 0.7853982f;
+			u = 1.0f - o->f_10.f32 / *(float*) 0x665f20;
 		}
 		u = u * f * 50.0f;
 		v[0] = o->f_0 - u * v[0];
@@ -143,9 +150,6 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		d3_SetNodePosition(o->f_9c, v + 4);
 		return;
 	}
-	o->f_7c = 0;
-	o->f_78.s32 = 0;
-	d3_SetNodePosition(o->f_9c, (float*) ADDR_665F28);
 tail:
 	d3_SetNodePosition(o->f_98, (float*) o);
 }
