@@ -60,12 +60,10 @@ char ai_ResourceRequests[1] = {0};
 int ai_RunAblassKaufen = 0;
 int ai_RunBeatUp = 0;
 int ai_RunBildung = 0;
-int ai_RunBildungBeruf = 0;
 int ai_RunBlutrache = 0;
 int ai_RunBuergermeisterRathaus = 0;
 int ai_RunBuyObject = 0;
 int ai_RunEhrerbietung = 0;
-int ai_RunStudium = 0;
 int ai_RunUseObjectAps = 0;
 int ai_RunUseSeance = 0;
 int ai_RunUseTrank = 0;
@@ -92,7 +90,6 @@ int ai_StartRaumKaufen = 0;
 int ai_StartSabotieren = 0;
 int ai_StartSpionage = 0;
 int ai_StartStudium = 0;
-int ai_StartUseAmt = 0;
 int ai_StartUseObjectAps = 0;
 int ai_StartUsePrivs = 0;
 int ai_StartUseSeance = 0;
@@ -5012,11 +5009,6 @@ int __cdecl d3_FindCachedModel(void)
 	return 0;
 }
 
-char* __cdecl d3_FindSceneObjectByPtrOrName(char* a, int b, int c, char* d)
-{
-	return (void*) 0;
-}
-
 int __cdecl d3_FindTextureVariant(int a, char b)
 {
 	return 0;
@@ -5517,11 +5509,6 @@ void __cdecl gm_HandleAllianceCommand(int a, int b, int c, int d)
 {
 }
 
-int __cdecl gm_IsSlotEntryValid(void)
-{
-	return 0;
-}
-
 int __cdecl gm_MatchesTargetFilter(unsigned short a, unsigned short b, unsigned char* c, int d)
 {
 	return 0;
@@ -5737,10 +5724,6 @@ void __cdecl he_PickNextSensenmannTarget(void)
 {
 }
 
-void __cdecl he_ResetActionEndTime(void)
-{
-}
-
 void __cdecl he_RunAction0x93(void)
 {
 }
@@ -5950,10 +5933,6 @@ void __cdecl he_StartMeisterpruefungNotice(void)
 {
 }
 
-void __cdecl he_StartMissionCheck(char* a)
-{
-}
-
 void __cdecl he_StartRaubritter(void)
 {
 }
@@ -5979,10 +5958,6 @@ void __cdecl he_StartSkillDuelEvent(void)
 }
 
 void __cdecl he_StartTradeCartRoutes(void)
-{
-}
-
-void __cdecl he_StartTutorialEvent(void)
 {
 }
 

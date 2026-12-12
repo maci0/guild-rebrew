@@ -6726,6 +6726,20 @@
     ]
   },
   {
+    "va": 4495120,
+    "size": 81,
+    "name": "fcn.00449710",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 81,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
     "va": 4495216,
     "size": 128,
     "name": "fcn.00449770"
@@ -7195,8 +7209,31 @@
   },
   {
     "va": 4519776,
-    "size": 57,
-    "name": "fcn.0044f760"
+    "size": 13,
+    "name": "fcn.0044f760",
+    "extent_history": [
+      {
+        "old_size": 57,
+        "new_size": 13,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4519792,
+    "size": 41,
+    "name": "fcn.0044f770",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 41,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 4519840,
@@ -12321,8 +12358,31 @@
   },
   {
     "va": 4810144,
-    "size": 1376,
-    "name": "fcn.004965a0"
+    "size": 1280,
+    "name": "fcn.004965a0",
+    "extent_history": [
+      {
+        "old_size": 1376,
+        "new_size": 1280,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4811424,
+    "size": 92,
+    "name": "fcn.00496aa0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 92,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 4811520,
@@ -12444,8 +12504,31 @@
   },
   {
     "va": 4816784,
-    "size": 1328,
-    "name": "fcn.00497f90"
+    "size": 1232,
+    "name": "fcn.00497f90",
+    "extent_history": [
+      {
+        "old_size": 1328,
+        "new_size": 1232,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4818016,
+    "size": 95,
+    "name": "fcn.00498460",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 95,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 4818112,
@@ -12720,8 +12803,31 @@
   },
   {
     "va": 4836176,
-    "size": 592,
-    "name": "fcn.0049cb50"
+    "size": 462,
+    "name": "fcn.0049cb50",
+    "extent_history": [
+      {
+        "old_size": 592,
+        "new_size": 462,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4836640,
+    "size": 117,
+    "name": "fcn.0049cd20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 117,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 4836768,
@@ -12975,8 +13081,31 @@
   },
   {
     "va": 4848784,
-    "size": 1024,
-    "name": "fcn.0049fc90"
+    "size": 944,
+    "name": "fcn.0049fc90",
+    "extent_history": [
+      {
+        "old_size": 1024,
+        "new_size": 944,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4849728,
+    "size": 67,
+    "name": "fcn.004a0040",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 67,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 4849808,
@@ -13090,8 +13219,31 @@
   },
   {
     "va": 4854752,
-    "size": 784,
-    "name": "fcn.004a13e0"
+    "size": 608,
+    "name": "fcn.004a13e0",
+    "extent_history": [
+      {
+        "old_size": 784,
+        "new_size": 608,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4855360,
+    "size": 176,
+    "name": "fcn.004a1640",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 176,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 4855536,
@@ -17295,6 +17447,20 @@
     ]
   },
   {
+    "va": 5034000,
+    "size": 281,
+    "name": "fcn.004cd010",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 281,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
     "va": 5034288,
     "size": 80,
     "name": "fcn.004cd130"
@@ -17829,8 +17995,31 @@
   },
   {
     "va": 5049584,
-    "size": 688,
-    "name": "fcn.004d0cf0"
+    "size": 655,
+    "name": "fcn.004d0cf0",
+    "extent_history": [
+      {
+        "old_size": 688,
+        "new_size": 655,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5050240,
+    "size": 26,
+    "name": "fcn.004d0f80",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 26,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 5050272,
@@ -19959,6 +20148,20 @@
         "reason": "Gold provider restoration, explicitly selected lane blockers only. Native Gold evidence and per-row old/new boundary plan: .scratch/sol/19/gold-providers/repair-extents-plan.json and needed-evidence/*.json. Restore standalone starts after RET/tail JMP, preserve own switch tables, exclude alignment NOPs and independent following bodies. Prefixes 42c3a0 is JMP IAT6B;46c9d0 JMP46e7005B;5085b0 JMP5de66852B. Sync reviewed native extents to metadata and seed missing rows before guarded source binding.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-11-12T18:58:49.922310+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5175152,
+    "size": 14,
+    "name": "fcn.004ef770",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
       }
     ]
   },
@@ -26842,8 +27045,31 @@
   },
   {
     "va": 5581680,
-    "size": 672,
-    "name": "fcn.00552b70"
+    "size": 622,
+    "name": "fcn.00552b70",
+    "extent_history": [
+      {
+        "old_size": 672,
+        "new_size": 622,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5582304,
+    "size": 38,
+    "name": "fcn.00552de0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 5582352,
@@ -27291,8 +27517,31 @@
   },
   {
     "va": 5628080,
-    "size": 928,
-    "name": "fcn.0055e0b0"
+    "size": 848,
+    "name": "fcn.0055e0b0",
+    "extent_history": [
+      {
+        "old_size": 928,
+        "new_size": 848,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5628928,
+    "size": 73,
+    "name": "fcn.0055e400",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 73,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 5629008,
@@ -27738,8 +27987,31 @@
   },
   {
     "va": 5685456,
-    "size": 4112,
-    "name": "fcn.0056c0d0"
+    "size": 4000,
+    "name": "fcn.0056c0d0",
+    "extent_history": [
+      {
+        "old_size": 4112,
+        "new_size": 4000,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5689456,
+    "size": 105,
+    "name": "fcn.0056d070",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 105,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 5689568,
@@ -28098,8 +28370,31 @@
   },
   {
     "va": 5713536,
-    "size": 1040,
-    "name": "fcn.00572e80"
+    "size": 992,
+    "name": "fcn.00572e80",
+    "extent_history": [
+      {
+        "old_size": 1040,
+        "new_size": 992,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5714528,
+    "size": 35,
+    "name": "fcn.00573260",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 35,
+        "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
   },
   {
     "va": 5714576,

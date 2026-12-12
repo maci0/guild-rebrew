@@ -39806,3 +39806,11 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 - Decision owner: user. Recorded in [guild-bench](guild-bench.md) the model and settings chosen from the 2026-12-12 sweep for production rewrite-loop runs (the `txt-low` config).
 - Evidence: the config's arguments in the sweep's fleet launcher, the user's microagent configuration (model and provider endpoint only), and the scorer's constants (`MAX_PROMPT_SIMILARITY`, `MIN_GAIN`, output budget per byte).
 - Verification: each value checked against those sources; docs only.
+
+## 2026-12-13 — clear all-target lint warnings
+
+- Decision owner: user. Admitted 14 missing Gold entries at existing source anchors and corrected the extents of 11 preceding rows. Gold reference disassembly establishes the boundaries. All 14 new extents agree with their Gold TL twins.
+- Refreshed four assembly evidence records against the native fills and breakpoint. Rebound five type records after confirming reference hashes and compiling their size and offset assertions.
+- Verification: 19 affected Gold bodies were compared. Three matched exactly and 14 matched after relocation masking. Two preceding bodies retain size mismatches. No stored verdict fell. All-target lint reports zero warnings and errors, and 270 tests pass.
+- Removed eight Gold scaffold symbols after LNK2005 identified their source providers. The rebuilt English server matches its reference byte for byte.
+- Both English clients relinked without unresolved or duplicate symbols. Their import lists match the preceding builds.

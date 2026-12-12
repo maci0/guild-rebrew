@@ -2726,7 +2726,6 @@ cm_ExChrGotoBuilding.c.obj : error LNK2001: unresolved external symbol _str_cm_E
 cm_ExChrGotoBuilding.c.obj : error LNK2001: unresolved external symbol _str_dummy_EINGANG
 he_RunHireMasterJob.c.obj : error LNK2001: unresolved external symbol _str_dummy_EINGANG
 init_SpawnBuildingCharacter.c.obj : error LNK2001: unresolved external symbol _str_dummy_EINGANG
-cm_ExChrGotoBuilding.c.obj : error LNK2001: unresolved external symbol _d3_FindSceneObjectByPtrOrName
 spiel_client_004bc.c.obj : error LNK2001: unresolved external symbol _d3sm_3D2SuperMap
 d2_AddRoutePointMarker.c.obj : error LNK2001: unresolved external symbol _d3sm_3D2SuperMap
 d3_StepProjectileHeun.c.obj : error LNK2001: unresolved external symbol _d3sm_3D2SuperMap
@@ -5150,7 +5149,6 @@ main_PlayIntroMovies.c.obj : error LNK2001: unresolved external symbol _main_Ins
 ahm_LoadAlchemyDataIni.c.obj : error LNK2001: unresolved external symbol _main_Instance
 hmt_CreateBinaryFile.c.obj : error LNK2001: unresolved external symbol _main_Instance
 am_InitMethods.c.obj : error LNK2001: unresolved external symbol _am_MethodInitScriptBuffer
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunStudium
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartStudium
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartZunftPreismanipulation
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBuergermeisterKerker
@@ -5165,7 +5163,6 @@ am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_Sco
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartPamphlete
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_ScorePamphlete
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_ScoreDrohen
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartUseAmt
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunAblassKaufen
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartSpionage
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunUseTrank
@@ -5195,7 +5192,6 @@ am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_Sta
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _am_RunDummyFortpflanzung
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _am_RunDummySicherheit
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _am_RunDummyRechtschaffenheit
-am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunBildungBeruf
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBildungBeruf
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_RunBildung
 am_RegisterGameMethods.c.obj : error LNK2001: unresolved external symbol _ai_StartBildung
@@ -8236,8 +8232,6 @@ gv_BuryInGrave.c.obj : error LNK2001: unresolved external symbol _gm_PowerOfTwoM
 gv_UpdateGraveyardPlots.c.obj : error LNK2001: unresolved external symbol _gm_PowerOfTwoMasks
 spiel_client_004f.c.obj : error LNK2001: unresolved external symbol _gm_PowerOfTwoMasks
 d2_RenderCandidateStatCards.c.obj : error LNK2001: unresolved external symbol _gm_PowerOfTwoMasks
-gv_FindLowestCostSlot.c.obj : error LNK2001: unresolved external symbol _gm_IsSlotEntryValid
-gv_UpdateGraveyardPlots.c.obj : error LNK2001: unresolved external symbol _gm_IsSlotEntryValid
 gv_LookupWorkerSlot.c.obj : error LNK2001: unresolved external symbol _gm_MatchSlotEntryId
 gv_SendExtendProductionTime.c.obj : error LNK2001: unresolved external symbol _gv_EnqueueSlotCommand
 gv_SendSetGraveOwner.c.obj : error LNK2001: unresolved external symbol _gv_EnqueueSlotCommand
@@ -8376,7 +8370,6 @@ he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_InitEntlassen
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartErnten
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_InitMeisterpruefungNotice
-he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_ResetActionEndTime
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartSellGebaeudeObjekt
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartGebaeudeKaufangebot
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartGebAbreissen
@@ -8396,7 +8389,6 @@ he_RegisterAssassinHandlers.c.obj : error LNK2001: unresolved external symbol _h
 he_RegisterAssassinHandlers.c.obj : error LNK2001: unresolved external symbol _he_FreeActionEvent154Thunk
 he_RegisterAssassinHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunAssassinAction
 he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_FreeActionHandlerThunk
-he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartMissionCheck
 he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartGebaeudeBauen
 he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunGebaeudeBauen
 he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartVorkommenGefundenMsg
@@ -8408,7 +8400,6 @@ he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol 
 he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol _str_Abbau
 he_RegisterCoreActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartAbbau
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _d2_ShowTitleAward
-he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartTutorialEvent
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_AllocDailyCouncilEvent
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunDailyCouncilEvent
 he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartSideChange
