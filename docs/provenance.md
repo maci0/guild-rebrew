@@ -39767,3 +39767,7 @@ Decision owner: user ("beschäftige copilot nochmal für ca. 3000 AI credits").
 - Data (`rebrew verify --data --raw-link`, Rebrew 6.147.0): server.dll 652/652 and server_de.dll 775/775 compared symbols EXACT (no change to stored rows). Europa1400Gold.exe: 2,450 symbols, 155 VERIFIED, 1,933 DISPLACED, 357 DRIFT, 5 UNCHECKED. Europa1400Gold_TL.exe: 3,293 symbols, 57 VERIFIED, 2,802 DISPLACED, 432 DRIFT, 2 UNCHECKED. GildeGold_TL.exe has no build and was not checked.
 - Not recorded: the client results would turn 2,303 stored GOLD EXACT rows (all `identical-image`, measured 2026-12-09) into DISPLACED/DRIFT/VERIFIED. Left for the owner; the measured file is in .scratch/rebrew-data.client-verify-2026-12-12.toml.
 - Verified: 270 tests passed.
+
+## 2026-12-12 Release 1.48.0
+
+Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 6.147.0 bump (entries above). All 270 tests passed. Removed the merged remote branch `de-targets-r14`. Client data verdicts stay as stored, pending the owner's decision recorded above. Bumped the project version and lockfile. Decision: user.
