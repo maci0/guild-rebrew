@@ -52,7 +52,9 @@ int gm_UpdateDisasterState()
 	int phase;
 	int nextPhase;
 	float f;
-
+	typedef struct MsgCopy {
+		int v[9];
+	} MsgCopy;
 	if (gm_DisasterState.head != 1) {
 		return;
 	}
@@ -63,11 +65,13 @@ int gm_UpdateDisasterState()
 			if (he_StartHandlungSearch(1, 0, 0x59)) {
 				return;
 			}
-		} else if (phase == 2) {
+		}
+		else if (phase == 2) {
 			if (he_StartHandlungSearch(1, 0, 0x4e)) {
 				return;
 			}
-		} else if (phase == 3) {
+		}
+		else if (phase == 3) {
 			if (he_StartHandlungSearch(1, 0, 0x50)) {
 				return;
 			}
@@ -111,7 +115,9 @@ int gm_UpdateDisasterState()
 		sel[12] = 2;
 		sel[13] = 2;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-	} else if (st[8] == 2) {
+		goto have_next;
+	}
+	else if (st[8] == 2) {
 		sel[6] = 0;
 		sel[5] = 0;
 		sel[4] = 0;
@@ -123,7 +129,9 @@ int gm_UpdateDisasterState()
 		sel[12] = 2;
 		sel[13] = 2;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-	} else {
+		goto have_next;
+	}
+	else {
 		sel[6] = 0;
 		sel[5] = 0;
 		sel[4] = 0;
@@ -136,12 +144,13 @@ int gm_UpdateDisasterState()
 		sel[13] = 1;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
 	}
+have_next:
 	st[7] = nextPhase;
 	if (nextPhase == 1) {
 		ev[4] = 'Y';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
@@ -154,14 +163,16 @@ int gm_UpdateDisasterState()
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour < 0x17 && (unsigned short) gm_GameTimeHour >= 7) {
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
-		} else {
+		}
+		else {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
-	} else if (nextPhase == 2) {
+	}
+	else if (nextPhase == 2) {
 		ev[4] = 'N';
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		*(int*) (ev + 0x58) = -1;
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
@@ -171,14 +182,22 @@ int gm_UpdateDisasterState()
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
-		} else {
-			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
+			cm_SendCopyEntityData(ev);
+			st[8] = st[7];
+			goto send_state;
 		}
-	} else if (nextPhase == 3) {
-state3:
+		else {
+			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
+			cm_SendCopyEntityData(ev);
+			st[8] = st[7];
+			goto send_state;
+		}
+	}
+	else if (nextPhase == 3) {
+	state3:
 		ev[4] = 'P';
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
@@ -188,17 +207,19 @@ state3:
 		*(int*) (ev + 0x74) = 1000;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
-		} else {
+		}
+		else {
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
-	} else {
+	}
+	else {
 		st[8] = nextPhase;
 		goto send_state;
 	}
 	cm_SendCopyEntityData(ev);
 	st[8] = st[7];
 send_state:
-	memcpy(msg, st, sizeof(st));
+	*(MsgCopy*) msg = *(MsgCopy*) st;
 	msg[9] = 0x73657420;
 	cm_SendRandomEventState(msg);
 }

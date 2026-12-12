@@ -49,7 +49,6 @@ void ch_WalkOnPath58(char* obj)
 	float a;
 	char buf[0x100];
 	char name[0x80];
-
 	v = d3sm_GetObjectSuperMap(*(char**) (obj + 0x14));
 	inst = *(char**) (obj + 0x14);
 	if (*(int*) (obj + 0x154) != -1) {
@@ -80,28 +79,27 @@ void ch_WalkOnPath58(char* obj)
 		i = *(int*) (obj + 0x30);
 		j = *(int*) (obj + 0x34);
 		r = d3_GetContextIndex(*(int*) (inst + 0x88));
-		if (r != *(int*) (obj + 0x38)) {
-			ch_RemoveQueueEntry(obj);
+		if (r == *(int*) (obj + 0x38)) {
+			r = m_alloc(0x200, "ch_t:waypoints");
+			*(int*) (obj + 0xf4) = r;
+			if (!r) {
+				*(int*) 0 = 0;
+			}
+			*(int*) (obj + 0xf0) = 0x100;
+			*(int*) (obj + 0xf8) = 0;
+			*(int*) (obj + 0xfc) = -1;
+			t = 0;
+			do {
+				t += 2;
+				*(unsigned char*) (t - 2 + *(int*) (obj + 0xf4)) = 0;
+				*(unsigned char*) (t - 1 + *(int*) (obj + 0xf4)) = 0;
+			} while (t < 0x200);
+			d3_GridPointToWorld((char*) v, *(unsigned char*) r, *(unsigned char*) (r + 1), (float*) (obj + 0x124));
+			d3_GridPointToWorld((char*) v, i, j, (float*) (obj + 0x124));
+			*(int*) (obj + 0x104) = 0;
 			return;
 		}
-		r = m_alloc(0x200, "ch_t:waypoints");
-		*(int*) (obj + 0xf4) = r;
-		if (!r) {
-			__asm { int 3 }
-		}
-		*(int*) (obj + 0xf0) = 0x100;
-		*(int*) (obj + 0xf8) = 0;
-		*(int*) (obj + 0xfc) = -1;
-		t = 0;
-		do {
-			*(unsigned char*) (t + *(int*) (obj + 0xf4)) = 0;
-			*(unsigned char*) (t + 1 + *(int*) (obj + 0xf4)) = 0;
-			t += 2;
-		} while (t < 0x200);
-		d3_GridPointToWorld((char*) v, *(unsigned char*) r, *(unsigned char*) (r + 1),
-		             (float*) (obj + 0x124));
-		d3_GridPointToWorld((char*) v, i, j, (float*) (obj + 0x124));
-		*(int*) (obj + 0x104) = 0;
+		ch_RemoveQueueEntry(obj);
 		return;
 	}
 	if (*(int*) (obj + 0x104) == 0) {
@@ -119,10 +117,7 @@ void ch_WalkOnPath58(char* obj)
 			if (*(int*) (*(int*) (inst + 0x34) + 0x1cc) == 0) {
 				ch_EnsureCharacterMeshes(inst);
 			}
-			p = ch_AttachAni(inst,
-			                 *(int*) (inst + 0x124) != 0 ? "bewegung/karren_ziehen"
-			                                             : "bewegung/gehen",
-			                 1);
+			p = ch_AttachAni(inst, *(int*) (inst + 0x124) != 0 ? "bewegung/karren_ziehen" : "bewegung/gehen", 1);
 			*(char**) (inst + 0x70) = p;
 			if (p == 0) {
 				if (ch_SceneDebugSwitch) {
@@ -130,22 +125,24 @@ void ch_WalkOnPath58(char* obj)
 				}
 				goto remove;
 			}
-			*(unsigned char*) (p + 0x6d) &= 0xef;
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x6d) &= 0xef;
 			*(int*) (p + 0x70) = (*(int*) (p + 0x70) & 0xfffffffd) | 1;
-			*(int*) (p + 0x4c) = *(int*) (obj + 0x124);
-			*(int*) (p + 0x50) = *(int*) (obj + 0x128);
-			*(int*) (p + 0x54) = *(int*) (obj + 0x12c);
+			*(int*) (*(char**) (inst + 0x70) + 0x4c) = *(int*) (obj + 0x124);
+			*(int*) (*(char**) (inst + 0x70) + 0x50) = *(int*) (obj + 0x128);
+			*(int*) (*(char**) (inst + 0x70) + 0x54) = *(int*) (obj + 0x12c);
 			if (*(int*) (inst + 4) & 8) {
-				*(float*) (p + 0x5c) = 30.0f;
-			} else if (*(int*) (inst + 4) & 0x10) {
-				*(float*) (p + 0x5c) = 60.0f;
-			} else {
-				*(float*) (p + 0x5c) = 15.0f;
+				*(float*) (*(char**) (inst + 0x70) + 0x5c) = 30.0f;
 			}
-			*(unsigned char*) (p + 0x74) |= 2;
-			*(unsigned char*) (p + 0x74) &= 0xf7;
-			*(unsigned char*) (p + 0x74) |= 4;
-			*(unsigned char*) (p + 0x6d) &= 0xdf;
+			else if (*(int*) (inst + 4) & 0x10) {
+				*(float*) (*(char**) (inst + 0x70) + 0x5c) = 60.0f;
+			}
+			else {
+				*(float*) (*(char**) (inst + 0x70) + 0x5c) = 15.0f;
+			}
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) |= 2;
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) &= 0xf7;
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) |= 4;
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x6d) &= 0xdf;
 			*(int*) (obj + 0x104) = 1;
 		}
 	}
@@ -153,8 +150,10 @@ void ch_WalkOnPath58(char* obj)
 		sprintf(name, "%s_%s", "bewegung/gehen", inst + 0x130);
 		vfs_ToSlashes(name);
 		if (*(int*) (inst + 0x70) != 0) {
-			d3_RemoveObjectAnimation(*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4,
-			             *(int*) (*(int*) (inst + 0x70) + 0x68));
+			d3_RemoveObjectAnimation(
+				*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4,
+				*(int*) (*(int*) (inst + 0x70) + 0x68)
+			);
 		}
 		*(int*) (inst + 0x70) = 0;
 		ch_AdjustHeightToGround(obj);
@@ -164,45 +163,40 @@ void ch_WalkOnPath58(char* obj)
 		goto remove;
 	}
 	if (*(int*) (obj + 0x104) == 0) {
-		if (*(int*) (inst + 0x70) != 0) {
-			return;
+		if (*(int*) (inst + 0x70) == 0) {
+			if (ch_SceneDebugSwitch) {
+				*(unsigned short*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
+			}
+			goto remove;
 		}
-		if (ch_SceneDebugSwitch) {
-			*(unsigned short*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
-		}
-		goto remove;
 	}
 	state = ch_AdjustHeightToGround(obj);
 	p = *(char**) (inst + 0x70);
 	if (p != 0 && d3snd_FootstepSampleBank != 0 && d3_ActiveScene == *(int*) (inst + 0x88) &&
-	    ch_RenderSceneId == *(int*) (inst + 0x2c) &&
-	    *(int*) p != *(unsigned char*) (obj + 0x100) &&
-	    (*(int*) p == 4 || *(int*) p == 0x0c || *(int*) p == 0x12 ||
-	     *(int*) p == 0x18)) {
+		ch_RenderSceneId == *(int*) (inst + 0x2c) && *(int*) p != *(unsigned char*) (obj + 0x100) &&
+		(*(int*) p == 4 || *(int*) p == 0x0c || *(int*) p == 0x12 || *(int*) p == 0x18)) {
 		if ((*(unsigned char*) (inst + 4) & 1) && ch_FootstepVoicesThisFrame < 3 &&
-		    d3_GetContextIndex(*(int*) (inst + 0x88)) != 0) {
+			d3_GetContextIndex(*(int*) (inst + 0x88)) != 0) {
 			o = *(char**) (inst + 0x88);
 			if (*(int*) (o + 0xac) == 0) {
 				r = sb_PrepareVoice(d3snd_FootstepSampleBank, "normal_s");
-			} else {
+			}
+			else {
 				strcpy(buf, "Normal_s");
-				switch (state) {
-				case 6:
-				case 0x0b:
+				if (state == 6 || state == 0x0b) {
 					strcpy(buf, "Stein_s");
-					break;
-				case 3:
+				}
+				else if (state == 3) {
 					strcpy(buf, "Erde_s");
-					break;
-				case 4:
+				}
+				else if (state == 4) {
 					strcpy(buf, "Wiese_s");
-					break;
-				case 8:
+				}
+				else if (state == 8) {
 					strcpy(buf, "Stein_s");
-					break;
-				case 0x0a:
+				}
+				else if (state == 0x0a) {
 					strcpy(buf, "Pfuetze_s");
-					break;
 				}
 				r = sb_PrepareVoice(d3snd_FootstepSampleBank, buf);
 			}
@@ -217,14 +211,13 @@ void ch_WalkOnPath58(char* obj)
 		*(float*) (inst + 0x1a4) += 0.01f;
 	}
 	if (*(int*) (obj + 0xf8) == 0 ||
-	    (*(int*) (inst + 0x70) != 0 &&
-	     (*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) & 8) != 0)) {
+		(*(int*) (inst + 0x70) != 0 && (*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) & 8) != 0)) {
 		table = *(char**) (obj + 0xf4);
 		i = *(int*) (obj + 0xf8) + 1;
-		if (*(unsigned char*) (table + i * 2) == 0 &&
-		    *(unsigned char*) (table + i * 2 + 1) == 0 &&
-		    i < *(int*) (obj + 0xf0)) {
+		if (*(unsigned char*) (table + i * 2) == 0 && *(unsigned char*) (table + i * 2 + 1) == 0 &&
+			i < *(int*) (obj + 0xf0)) {
 			j = i;
+			q = table + i * 2;
 			for (;;) {
 				r = i + 0x20;
 				if (r > 0x100) {
@@ -239,15 +232,15 @@ void ch_WalkOnPath58(char* obj)
 					}
 					goto next;
 				}
-				if (*(unsigned char*) (table + j * 2) != 0 ||
-				    *(unsigned char*) (table + j * 2 + 1) != 0) {
+				if (*q != 0 || *(unsigned char*) (q + 1) != 0) {
 					break;
 				}
 				j++;
+				q += 2;
 			}
 			*(int*) (obj + 0xf8) = j - 1;
 		}
-next:
+	next:
 		i = *(int*) (obj + 0xf8) + 1;
 		*(int*) (obj + 0xf8) = i;
 		if (i >= *(int*) (obj + 0xf0)) {
@@ -264,47 +257,53 @@ next:
 		}
 		o = *(char**) (obj + 0x14);
 		q = (obj + 0x124);
-		d3_GridPointToWorld((char*) v, *(unsigned char*) (table + i * 2),
-		             *(unsigned char*) (table + i * 2 + 1), (float*) q);
+		d3_GridPointToWorld(
+			(char*) v,
+			*(unsigned char*) (table + i * 2),
+			*(unsigned char*) (table + i * 2 + 1),
+			(float*) q
+		);
 		d = d3_ComputeYawToTarget(*(char**) (o + 0x34), (float*) q);
 		*(float*) (obj + 0x108) = d;
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 		a = sqrt(
-		    (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) *
-		        (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) +
-		    (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) *
-		        (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) +
-		    (*(float*) (o + 0x54) - *(float*) (obj + 0x12c)) *
-		        (*(float*) (o + 0x54) - *(float*) (obj + 0x12c)));
+			(*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) * (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) +
+			(*(float*) (o + 0x50) - *(float*) (obj + 0x128)) * (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) +
+			(*(float*) (o + 0x54) - *(float*) (obj + 0x12c)) * (*(float*) (o + 0x54) - *(float*) (obj + 0x12c))
+		);
 		*(float*) (obj + 0x10c) = a;
 		if (*(int*) (inst + 0x70) != 0) {
-			if (*(int*) (obj + 0xf8) < *(int*) (obj + 0xf0) - 1 ||
-			    *(int*) (obj + 0xf0) <= 1) {
+			if (*(int*) (obj + 0xf8) >= *(int*) (obj + 0xf0) - 1 && *(int*) (obj + 0xf0) > 1) {
 				if (*(int*) (inst + 4) & 8) {
-					f = 45.0f;
-				} else if (*(int*) (inst + 4) & 0x10) {
-					f = 60.0f;
-				} else {
-					f = 15.0f;
+					f = 24.0f;
 				}
-			} else if (*(int*) (inst + 4) & 8) {
-				f = 24.0f;
-			} else if (*(int*) (inst + 4) & 0x10) {
+				else if (*(int*) (inst + 4) & 0x10) {
+					f = 45.0f;
+				}
+				else {
+					f = 8.0f;
+				}
+			}
+			else if (*(int*) (inst + 4) & 8) {
 				f = 45.0f;
-			} else {
-				f = 8.0f;
+			}
+			else if (*(int*) (inst + 4) & 0x10) {
+				f = 60.0f;
+			}
+			else {
+				f = 15.0f;
 			}
 			if (*(int*) (*(int*) (inst + 0x88) + 0xac) != 0) {
 				f *= 3.0f;
 			}
 			p = *(char**) (inst + 0x70);
-			*(int*) (p + 0x4c) = *(int*) (obj + 0x124);
-			*(int*) (p + 0x50) = *(int*) (obj + 0x128);
+			*(int*) (*(char**) (inst + 0x70) + 0x4c) = *(int*) (obj + 0x124);
+			*(int*) (*(char**) (inst + 0x70) + 0x50) = *(int*) (obj + 0x128);
 			*(int*) (p + 0x54) = *(int*) (obj + 0x12c);
 			*(float*) (p + 0x5c) = f;
-			*(unsigned char*) (p + 0x74) |= 2;
-			*(unsigned char*) (p + 0x74) &= 0xf7;
-			*(unsigned char*) (p + 0x6d) &= 0xdf;
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) |= 2;
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) &= 0xf7;
+			*(unsigned char*) (*(int*) (inst + 0x70) + 0x6d) &= 0xdf;
 		}
 	}
 	if (*(float*) (obj + 0x108) < 0.0f) {
@@ -316,18 +315,23 @@ next:
 			f = t * 0.9090908765792847f;
 			if (*(int*) (inst + 4) & 8) {
 				f *= 0.4f;
-			} else if (*(int*) (inst + 4) & 0x10) {
+			}
+			else if (*(int*) (inst + 4) & 0x10) {
 				f *= 1.4f;
 			}
 			if (fabs(d) > 2.094395160675049 && !(*(int*) (inst + 4) & 8)) {
 				f *= 0.32f;
-			} else if (fabs(d) > 1.5707963705062866) {
+			}
+			else if (fabs(d) > 1.5707963705062866) {
 				f *= 0.19999998807907104f;
-			} else if (fabs(d) > 1.0471975803375244) {
+			}
+			else if (fabs(d) > 1.0471975803375244) {
 				f *= 0.14f;
-			} else if (fabs(d) > 0.5235987901687622) {
+			}
+			else if (fabs(d) > 0.5235987901687622) {
 				f *= 0.08f;
-			} else {
+			}
+			else {
 				f *= 0.04f;
 			}
 			a = *(float*) (o + 0x88) - f;
@@ -338,12 +342,14 @@ next:
 			if (a < d + *(float*) (o + 0x88)) {
 				a = d + *(float*) (o + 0x88);
 			}
-		} else {
+		}
+		else {
 			a = d + *(float*) (o + 0x88);
 			*(int*) (obj + 0x108) = 0;
 		}
 		d3_SetObjectEulerRotation(o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
-	} else if (*(float*) (obj + 0x108) > 0.0f) {
+	}
+	else if (*(float*) (obj + 0x108) > 0.0f) {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 		d = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
 		*(float*) (obj + 0x108) = d;
@@ -352,18 +358,23 @@ next:
 			f = t * 0.9090908765792847f;
 			if (*(int*) (inst + 4) & 8) {
 				f *= 0.4f;
-			} else if (*(int*) (inst + 4) & 0x10) {
+			}
+			else if (*(int*) (inst + 4) & 0x10) {
 				f *= 1.4f;
 			}
 			if (fabs(d) > 2.094395160675049 && !(*(int*) (inst + 4) & 8)) {
 				a = *(float*) (o + 0x88) - f * 0.32f;
-			} else if (fabs(d) > 1.5707963705062866) {
+			}
+			else if (fabs(d) > 1.5707963705062866) {
 				a = f * 0.19999998807907104f + *(float*) (o + 0x88);
-			} else if (fabs(d) > 1.0471975803375244) {
+			}
+			else if (fabs(d) > 1.0471975803375244) {
 				a = f * 0.14f + *(float*) (o + 0x88);
-			} else if (fabs(d) > 0.5235987901687622) {
+			}
+			else if (fabs(d) > 0.5235987901687622) {
 				a = f * 0.08f + *(float*) (o + 0x88);
-			} else {
+			}
+			else {
 				a = f * 0.04f + *(float*) (o + 0x88);
 			}
 			a = fmod(a, 6.2831855f);
@@ -373,20 +384,20 @@ next:
 			if (a > d + *(float*) (o + 0x88)) {
 				a = d + *(float*) (o + 0x88);
 			}
-		} else {
+		}
+		else {
 			a = d + *(float*) (o + 0x88);
 			*(int*) (obj + 0x108) = 0;
 		}
 		d3_SetObjectEulerRotation(o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
-	} else {
+	}
+	else {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 		a = sqrt(
-		    (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) *
-		        (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) +
-		    (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) *
-		        (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) +
-		    (*(float*) (o + 0x54) - *(float*) (obj + 0x12c)) *
-		        (*(float*) (o + 0x54) - *(float*) (obj + 0x12c)));
+			(*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) * (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) +
+			(*(float*) (o + 0x50) - *(float*) (obj + 0x128)) * (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) +
+			(*(float*) (o + 0x54) - *(float*) (obj + 0x12c)) * (*(float*) (o + 0x54) - *(float*) (obj + 0x12c))
+		);
 		if (a > *(float*) (obj + 0x10c) * 1.2) {
 			if (*(int*) (obj + 0xf8) >= *(int*) (obj + 0xf0) - 1) {
 				ch_SetPosition(*(char**) (obj + 0x14), (float*) (obj + 0x124), 0);
@@ -394,10 +405,13 @@ next:
 			if (*(int*) (inst + 0x70) != 0) {
 				*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) |= 8;
 			}
-			sprintf(buf,
-			        "ch_WalkOnPath(): Have missed my treshhold... %s [%f %f]",
-			        *(char**) (*(int*) (obj + 0x14) + 0x34),
-			        *(float*) (obj + 0x124), *(float*) (obj + 0x12c));
+			sprintf(
+				buf,
+				"ch_WalkOnPath(): Have missed my treshhold... %s [%f %f]",
+				*(char**) (*(int*) (obj + 0x14) + 0x34),
+				*(float*) (obj + 0x124),
+				*(float*) (obj + 0x12c)
+			);
 		}
 	}
 	if (state == 0 || state == 0x0d || *(int*) (inst + 0x70) == 0) {
@@ -405,8 +419,7 @@ next:
 	}
 	p = *(char**) (inst + 0x70);
 	f = 0.7f;
-	if (*(int*) (inst + 0x2c) == -1 &&
-	    *(int*) (*(int*) (inst + 0x34) + 0x204) != 0) {
+	if (*(int*) (inst + 0x2c) == -1 && *(int*) (*(int*) (inst + 0x34) + 0x204) != 0) {
 		f = 1.0f;
 		if (*(int*) (inst + 0x124) == 0) {
 			f += 0.2f;
@@ -414,21 +427,19 @@ next:
 	}
 	if (*(unsigned char*) (inst + 4) & 8) {
 		if (state != 0x0b && state != 6) {
-			*(float*) (p + 0x60) =
-			    f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 1.7f;
+			*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 1.7f;
 			return;
 		}
-		*(float*) (p + 0x60) =
-		    f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 1.9f;
-	} else {
-		if (state != 0x0b && state != 6) {
-			*(float*) (p + 0x60) =
-			    f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 2.2f;
-			return;
-		}
-		*(float*) (p + 0x60) =
-		    f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 2.5f;
+		*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 1.9f;
 	}
+	else {
+		if (state != 0x0b && state != 6) {
+			*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 2.2f;
+			return;
+		}
+		*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 2.5f;
+	}
+	return;
 remove:
 	if (*(int*) (obj + 0xf4) != 0) {
 		m_FreeTracked(*(char**) (obj + 0xf4));

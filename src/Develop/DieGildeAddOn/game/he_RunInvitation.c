@@ -34,7 +34,7 @@ void he_RunInvitation(char* action)
 	int v11;
 	int v16;
 	int idx;
-	unsigned short v6;
+	int v6;
 	ENTITY_SLOT* v3;
 	ENTITY_SLOT* v7;
 	char v4;
@@ -43,112 +43,126 @@ void he_RunInvitation(char* action)
 	v13 = 0;
 	v15 = 0;
 	if (((HE_ACTION_RECORD*) action)->f_70 == -1 || ((HE_ACTION_RECORD*) action)->f_70 == -2) {
-		if (*(int*) (action + 0x74))
+		if (*(int*) (action + 0x74)) {
 			d2_CloseActionPopup(action);
+		}
 		he_FreeAction(action);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 		gm_ResolveEntityById(&v10, 0, 0, *(unsigned int*) (action + 0x10));
 		if (v10 == 0) {
-			if (*(int*) (action + 0x74))
+			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
+			}
 			he_FreeAction(action);
 			return;
 		}
 		v13 = gm_QueryEntities(((BUILDING_RECORD*) v10)->f_5d.u32, 1, 0, 0x17);
 		if (v13 == 0) {
-			if (*(int*) (action + 0x74))
+			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
+			}
 			he_FreeAction(action);
 			return;
 		}
 		if (((BUILDING_RECORD*) v10)->slot_index.u16 == 0xffff) {
-			if (*(int*) (action + 0x74))
+			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
+			}
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (ENTITY_SLOT*) ((unsigned int) ((BUILDING_RECORD*) v10)->slot_index.u16 * 0x21c + (unsigned long) &gm_EntitySlotTable);
+		v7 = &gm_EntitySlotTable[((BUILDING_RECORD*) v10)->slot_index.u16];
 		if (v7 == 0) {
-			if (*(int*) (action + 0x74))
+			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
+			}
 			he_FreeAction(action);
 			return;
 		}
-	} else if (((HE_ACTION_RECORD*) action)->f_bc == 1) {
+	}
+	else if (((HE_ACTION_RECORD*) action)->f_bc == 1) {
 		v15 = he_StartHandlungSearch(2, 1, *(unsigned int*) (action + 0xc0), 0, 0x37);
 		if (v15 == 0) {
-			if (*(int*) (action + 0x74))
+			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
+			}
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (ENTITY_SLOT*) ((unsigned int) ((HE_ACTION_RECORD*) v15)->house * 0x21c + (unsigned long) &gm_EntitySlotTable);
+		v7 = &gm_EntitySlotTable[((HE_ACTION_RECORD*) v15)->house];
 		if (v7 == 0) {
-			if (*(int*) (action + 0x74))
+			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
+			}
 			he_FreeAction(action);
 			return;
 		}
-	} else {
+	}
+	else {
 		he_FreeAction(action);
 		return;
 	}
-	v3 = (ENTITY_SLOT*) ((unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c + (unsigned long) &gm_EntitySlotTable);
-	v4 = *(char*) ((unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c + (unsigned long) &gm_SlotTableKindView);
-	if (v4 != 6 && v4 != 7)
+	v3 = &gm_EntitySlotTable[((HE_ACTION_RECORD*) action)->house];
+	v4 = *(char*) &gm_SlotTableKindView[((HE_ACTION_RECORD*) action)->house];
+	if (v4 != 6 && v4 != 7) {
 		((HE_ACTION_RECORD*) action)->f_70 = 2;
+	}
 	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 2:
-		if (ai_CheckFavorRankAcceptance((unsigned short *) v7, (unsigned short *) v3) == 1) {
+		if (ai_CheckFavorRankAcceptance((unsigned short*) v7, (unsigned short*) v3) == 1) {
 			v16 = v3->entity_id.s32;
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
+					if (*(int*) (v13 + 0x1c + idx * 4) == v16) {
 						break;
+					}
 				}
-			} else {
+			}
+			else {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v16)
+					if (*(int*) (v15 + 0xac + idx * 4) == v16) {
 						break;
+					}
 				}
 			}
-			if (idx >= 4) {
-				he_FreeAction(action);
-				return;
+			if (idx < 4) {
+				io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
+				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
-			io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
-		} else {
+		}
+		else {
 			v11 = -1;
 			v16 = v3->entity_id.s32;
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
+					if (*(int*) (v13 + 0x1c + idx * 4) == v16) {
 						break;
+					}
 				}
 				if (idx < 4) {
 					cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
 					cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &v11);
 					cm_RequestChangeAttribute();
 				}
-			} else {
+			}
+			else {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v16)
+					if (*(int*) (v15 + 0xac + idx * 4) == v16) {
 						break;
+					}
 				}
 				if (idx < 4) {
 					*(int*) (v15 + 0xac + idx * 4) = -1;
 					cm_SendSetHE(0, action);
 				}
 			}
-			if (idx >= 4) {
-				he_FreeAction(action);
-				return;
+			if (idx < 4) {
+				io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
+				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
-			io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
 		}
-		he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 		he_FreeAction(action);
 		return;
 	case 1:
@@ -157,44 +171,53 @@ void he_RunInvitation(char* action)
 			((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 			return;
 		}
-		if (he_ActivePromptActorId != *(int*) (*(int*) (action + 0x74) + 8))
+		if (he_ActivePromptActorId != *(int*) (*(int*) (action + 0x74) + 8)) {
 			return;
+		}
 		v11 = -1;
-		if (*&d2_DialogButtonAction == -1)
+		if (*&d2_DialogButtonAction == -1) {
 			return;
+		}
 		if (*&d2_DialogButtonAction == 2) {
 			v16 = v3->entity_id.s32;
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
+					if (*(int*) (v13 + 0x1c + idx * 4) == v16) {
 						break;
+					}
 				}
-			} else {
+			}
+			else {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v16)
+					if (*(int*) (v15 + 0xac + idx * 4) == v16) {
 						break;
+					}
 				}
 			}
 			if (idx < 4) {
 				io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
 				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
-		} else if (*&d2_DialogButtonAction == 1) {
+		}
+		else if (*&d2_DialogButtonAction == 1) {
 			v16 = v3->entity_id.s32;
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v13 + 0x1c + idx * 4) == v16)
+					if (*(int*) (v13 + 0x1c + idx * 4) == v16) {
 						break;
+					}
 				}
 				if (idx < 4) {
 					cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
 					cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &v11);
 					cm_RequestChangeAttribute();
 				}
-			} else {
+			}
+			else {
 				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v16)
+					if (*(int*) (v15 + 0xac + idx * 4) == v16) {
 						break;
+					}
 				}
 				if (idx < 4) {
 					*(int*) (v15 + 0xac + idx * 4) = -1;
@@ -217,10 +240,27 @@ void he_RunInvitation(char* action)
 		}
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		v6 = v7->entity_index.u16;
-		if (((HE_ACTION_RECORD*) action)->f_bc == 0)
-			io_AppendText((char*) (0x1770), ((BUILDING_RECORD*) v10)->slot_index.u16, v3->entity_index.u16, action + 0xac, v10, v6, v3->entity_index.u16);
-		else
-			io_AppendText((char*) (0x1771), ((BUILDING_RECORD*) v10)->slot_index.u16, v3->entity_index.u16, action + 0xac, v6, v3->entity_index.u16);
+		if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
+			io_AppendText(
+				(char*) (0x1770),
+				((BUILDING_RECORD*) v10)->slot_index.u16,
+				v3->entity_index.u16,
+				action + 0xac,
+				v10,
+				v6,
+				v3->entity_index.u16
+			);
+		}
+		else {
+			io_AppendText(
+				(char*) (0x1771),
+				((BUILDING_RECORD*) v10)->slot_index.u16,
+				v3->entity_index.u16,
+				action + 0xac,
+				v6,
+				v3->entity_index.u16
+			);
+		}
 		*(pos14_7f4c00*) (action + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0x18, 0, 0);

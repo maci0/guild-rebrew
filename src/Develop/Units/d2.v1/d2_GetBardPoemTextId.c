@@ -19,5 +19,5 @@ unsigned short d2_GetBardPoemTextId(unsigned short a0, unsigned short a1)
 		}
 		return v + 0x1e35;
 	}
-	return a1;
+	return *((unsigned short*) ((unsigned short*) &a0 + 1));
 }

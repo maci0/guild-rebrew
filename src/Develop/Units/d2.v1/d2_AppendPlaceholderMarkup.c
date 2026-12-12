@@ -72,9 +72,9 @@ int d2_AppendPlaceholderMarkup(int id)
 	} st;
 	char rec58[0xc];
 	char numbuf[0x14];
-
 	int tab78[8];
-	char s98[0x100]; char rec[0xac];
+	char s98[0x100];
+	char rec[0xac];
 	char b1[0x40];
 	char b2[0x40];
 	char b3[0x40];
@@ -86,9 +86,8 @@ int d2_AppendPlaceholderMarkup(int id)
 	int e;
 	char c;
 	int j;
-
-	st.w54 = 0;
 	memcpy(st.tmpl, str_XXXXXXXXX, 10);
+	st.w54 = 0;
 	memset(st.z42, 0, 6);
 	memset(st.dt, 0, 0xc);
 	state = 0;
@@ -115,14 +114,15 @@ int d2_AppendPlaceholderMarkup(int id)
 			return -1;
 		}
 		strncpy(buf, txt_TextEntries[id], 0x17c0);
-	} else {
+	}
+	else {
 		strcpy(buf, (char*) id);
 	}
 	if (strlen(buf) == 0) {
 		goto done;
 	}
 	while (i <= 0x17d0) {
-body:
+	body:
 		c = buf[i];
 		if (c != '%' && c != '$' && c != '{') {
 			i++;
@@ -132,12 +132,14 @@ body:
 			break;
 		}
 		r = buf[++i] - '0';
-		if (r >= 0 && r <= 9) {
-			i++;
-		} else {
+		if (r < 0 || r > 9) {
 			r = -1;
 		}
+		else {
+			i++;
+		}
 		c = buf[i];
+		p = buf - 1;
 		switch (c) {
 		case 'C':
 			i++;
@@ -148,7 +150,6 @@ body:
 			break;
 		case 'S':
 		case 's':
-
 			if (buf[i - 1] == '$') {
 				memmove(buf + i + 9, buf + i + 1, strlen(buf) - i);
 				memset(buf + i - 1, 0x20, 10);
@@ -166,8 +167,7 @@ body:
 					return -1;
 				}
 				e = i - k;
-				memmove(buf + e + strlen(st.tmpl), buf + i,
-					strlen(buf) - i + 2);
+				memmove(buf + e + strlen(st.tmpl), buf + i, strlen(buf) - i + 2);
 				flag = 0;
 				memcpy(buf + e, st.tmpl, strlen(st.tmpl) + 1);
 				break;
@@ -176,9 +176,9 @@ body:
 			while (e >= 0) {
 				if (crt_MbCurMax > 1) {
 					res = __isctype(buf[e], 4);
-				} else {
-					res = ((unsigned char*)
-					       crt_CtypeTablePtr)[buf[e] * 2] & 4;
+				}
+				else {
+					res = ((unsigned char*) crt_CtypeTablePtr)[buf[e] * 2] & 4;
 				}
 				if (res != 0) {
 					break;
@@ -192,12 +192,14 @@ body:
 			if (state == 1 || state == 2) {
 				if (buf[i - 1] == 's' && flag == 0) {
 					res = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 4);
-				} else {
+				}
+				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
 				}
 				if (e < 0) {
 					sprintf(tmp, str_s_s, res, st.tmpl);
-				} else {
+				}
+				else {
 					k = i - io_CopyTrailingDigits(buf, e, b3);
 					sprintf(tmp, str_s_s_s, res, b3, st.tmpl);
 				}
@@ -208,13 +210,15 @@ body:
 			if (state == 3 || state == 4) {
 				if (buf[i - 1] == 's' && flag == 0) {
 					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
-				} else {
+				}
+				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 				}
-				if (e > -1) {
+				if (e >= 0) {
 					k = i - io_CopyTrailingDigits(buf, e, b1);
 					sprintf(tmp, str_s_s_s, res, b1, st.tmpl);
-				} else {
+				}
+				else {
 					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 4) {
@@ -224,13 +228,15 @@ body:
 			if (state == 5 || state == 6) {
 				if (buf[i - 1] == 's' && flag == 0) {
 					res = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 4);
-				} else {
+				}
+				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
 				}
-				if (e > -1) {
+				if (e >= 0) {
 					k = i - io_CopyTrailingDigits(buf, e, b2);
 					sprintf(tmp, str_s_s_s, res, b2, st.tmpl);
-				} else {
+				}
+				else {
 					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 6) {
@@ -240,8 +246,7 @@ body:
 			if (strlen(tmp) + i > 0x17cb) {
 				return -1;
 			}
-			memmove(buf + (i - k) + strlen(tmp), buf + i,
-				strlen(buf) - (i - k));
+			memmove(buf + (i - k) + strlen(tmp), buf + i, strlen(buf) - (i - k));
 			strcpy(buf + (i - k), tmp);
 			state = 0;
 			flag = 0;
@@ -250,22 +255,19 @@ body:
 			i++;
 			break;
 		case 't':
-			*(int*) ((char*) base + 0x10161d4 +
-				 *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
+			*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
 			*(int*) ((char*) base + 0x10162d4) += 1;
 			i++;
 			break;
 		case 'l':
-			*(int*) ((char*) base + 0x10161d4 +
-				 *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
+			*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
 			*(int*) ((char*) base + 0x10162d4) += 1;
 			i++;
 			break;
 		case 'T':
 			if (buf[i - 1] == '%') {
 				sprintf(tmp, str_i_c, 0x3e8, 0x11);
-				memmove(buf + i - 1 + strlen(tmp), buf + i + 1,
-					strlen(buf) - i + 1);
+				memmove(buf + i - 1 + strlen(tmp), buf + i + 1, strlen(buf) - i + 1);
 				strcpy(buf + i - 1, tmp);
 			}
 			i++;
@@ -276,46 +278,43 @@ body:
 			k = strlen(buf) - i + 1;
 			goto wtail;
 		case 'i':
-			if (buf[i + 1] == 'i' || buf[i + 1] == 'c' ||
-			    buf[i + 1] == 'b' || buf[i + 1] == 'a' ||
-			    buf[i + 1] == 'n' || buf[i + 1] == 't') {
+			if (buf[i + 1] == 'i' || buf[i + 1] == 'c' || buf[i + 1] == 'b' || buf[i + 1] == 'a' || buf[i + 1] == 'n' ||
+				buf[i + 1] == 't') {
 				if (*(int*) ((char*) base + 0x10162d4) > 0x40) {
 					ReportClientMessage(str_io_Text_too_many_icons_before_redraw);
 					i += 2;
 					break;
 				}
-				*(int*) ((char*) base + 0x10161d4 +
-					 *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
 				if (buf[i + 1] == 'a') {
 					if (*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x53 ||
-					    *(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
-						*(int*) ((char*) base + 0x10161d4 +
-							 *(int*) ((char*) base + 0x10162d4) * 4) = -1;
-					} else {
-						*(int*) ((char*) base + 0x10161d4 +
-							 *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+						*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
+						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
 					}
-				} else if (buf[i + 1] == 'n') {
+					else {
+						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+					}
+				}
+				else if (buf[i + 1] == 'n') {
 					if (*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x53 ||
-					    *(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
-						*(int*) ((char*) base + 0x10161d4 +
-							 *(int*) ((char*) base + 0x10162d4) * 4) = -1;
-					} else {
-						*(int*) ((char*) base + 0x10161d4 +
-							 *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+						*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
+						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
 					}
-				} else if (buf[i + 1] == 't') {
+					else {
+						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+					}
+				}
+				else if (buf[i + 1] == 't') {
 					if (*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x53 ||
-					    *(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
-						*(int*) ((char*) base + 0x10161d4 +
-							 *(int*) ((char*) base + 0x10162d4) * 4) = 2;
-					} else {
-						*(int*) ((char*) base + 0x10161d4 +
-							 *(int*) ((char*) base + 0x10162d4) * 4) = 5;
+						*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161cc) == 0x55) {
+						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 2;
 					}
-				} else {
-					*(int*) ((char*) base + 0x10161d4 +
-						 *(int*) ((char*) base + 0x10162d4) * 4) = 2;
+					else {
+						*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 5;
+					}
+				}
+				else {
+					*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 2;
 				}
 				*(int*) ((char*) base + 0x10162d4) += 1;
 				i += 2;
@@ -329,10 +328,7 @@ body:
 				flag = 2;
 				sprintf(tmp, num, 0x3e7);
 				res = strlen(tmp) / 3 + strlen(tmp);
-				{
-					char** pp = &p;
-					*pp = num + res;
-				}
+				p = num + res;
 				e = strlen(tmp) - 1;
 				k = -1;
 				while (e >= 0) {
@@ -346,10 +342,10 @@ body:
 					e--;
 				}
 				num[res] = 0;
-				memmove(buf + i - 3 + strlen(num), buf + i,
-					strlen(buf) - i + 1);
+				memmove(buf + i - 3 + strlen(num), buf + i, strlen(buf) - i + 1);
 				memcpy(buf + i - 2, num, strlen(num));
-			} else {
+			}
+			else {
 				sprintf(num, "%i", 0x3e7);
 				flag = 2;
 				res = (strlen(num) - 2) / 3 + strlen(num);
@@ -377,13 +373,12 @@ body:
 			if (r != -1) {
 				sprintf(num, str_0_ii_2, r);
 				sprintf(tmp, num, 0x270f);
-				memmove(buf + i - 3 + strlen(tmp), buf + i,
-					strlen(buf) - i + 1);
+				memmove(buf + i - 3 + strlen(tmp), buf + i, strlen(buf) - i + 1);
 				memcpy(buf + i - 2, tmp, strlen(tmp));
-			} else {
+			}
+			else {
 				sprintf(tmp, "%i", 0x270f);
-				memmove(buf + i - 1 + strlen(tmp), buf + i + 1,
-					strlen(buf) - i + 1);
+				memmove(buf + i - 1 + strlen(tmp), buf + i + 1, strlen(buf) - i + 1);
 				strcpy(buf + i - 1, tmp);
 			}
 			break;
@@ -391,21 +386,19 @@ body:
 			c = buf[i + 1];
 			i++;
 			if (c == 't') {
-				*(int*) ((char*) base + 0x10161d4 +
-					 *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
+				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
 				*(int*) ((char*) base + 0x10162d4) += 1;
-				*(int*) ((char*) base + 0x10161d4 +
-					 *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
+				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = 0x1c70;
 				*(int*) ((char*) base + 0x10162d4) += 1;
 				i++;
-			} else if (c == 'b') {
-				*(int*) ((char*) base + 0x10161d4 +
-					 *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+			}
+			else if (c == 'b') {
+				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
 				*(int*) ((char*) base + 0x10162d4) += 1;
 				i++;
-			} else {
-				*(int*) ((char*) base + 0x10161d4 +
-					 *(int*) ((char*) base + 0x10162d4) * 4) = -1;
+			}
+			else {
+				*(int*) ((char*) base + 0x10161d4 + *(int*) ((char*) base + 0x10162d4) * 4) = -1;
 				*(int*) ((char*) base + 0x10162d4) += 1;
 			}
 			break;
@@ -420,8 +413,7 @@ body:
 			p = *(char**) ((char*) base + 0x1015f7c);
 			if (strlen(p) + strlen(buf) < 0x17cf) {
 				strncpy(p, buf, i);
-				*(short*) (p + strlen(p)) =
-					*(short*) str_space_lit;
+				*(short*) (p + strlen(p)) = *(short*) str_space_lit;
 				*(int*) ((char*) base + 0x10161b8) = 2;
 			}
 			memmove(buf, buf + i + 2, strlen(buf) - i);
@@ -429,7 +421,8 @@ body:
 			d2_SetForm(r, e);
 			if (e != -1) {
 				i += 2;
-			} else {
+			}
+			else {
 				i++;
 			}
 			break;
@@ -478,7 +471,8 @@ body:
 			e = i - k;
 			if (c == 0x20) {
 				memmove(buf + e, buf + i + 1, strlen(buf) + 2 - i);
-			} else {
+			}
+			else {
 				memmove(buf + e, buf + i + 2, strlen(buf) + 2 - i);
 			}
 			i = e - 1;
@@ -494,19 +488,17 @@ body:
 			*(int*) (tmp + 4) = g_6a2394;
 			*(int*) (tmp + 8) = g_6a2398;
 			*(int*) tmp = str_Spielername;
-			memmove(buf + i + strlen(tmp) - 4, buf + i,
-				strlen(buf) + 2 - i);
+			memmove(buf + i + strlen(tmp) - 4, buf + i, strlen(buf) + 2 - i);
 			memcpy(buf + i - 3, tmp, strlen(tmp));
 			break;
 		case 'a':
 			if (buf[i - 1] == '%') {
 				sprintf(tmp, str_i_c, 4, 0x14);
-				memmove(buf + i - 1 + strlen(tmp), buf + i + 1,
-					strlen(buf) - i + 1);
-			} else {
+				memmove(buf + i - 1 + strlen(tmp), buf + i + 1, strlen(buf) - i + 1);
+			}
+			else {
 				sprintf(tmp, str_c, 0x14);
-				memmove(buf + i - 1 + strlen(tmp), buf + i + 1,
-					strlen(buf) - i + 1);
+				memmove(buf + i - 1 + strlen(tmp), buf + i + 1, strlen(buf) - i + 1);
 			}
 			memcpy(buf + i - 1, tmp, strlen(tmp));
 			break;
@@ -521,9 +513,9 @@ body:
 			while (1) {
 				if (crt_MbCurMax > 1) {
 					res = __isctype(buf[k], 4);
-				} else {
-					res = ((unsigned char*)
-					       crt_CtypeTablePtr)[buf[k] * 2] & 4;
+				}
+				else {
+					res = ((unsigned char*) crt_CtypeTablePtr)[buf[k] * 2] & 4;
 				}
 				if (res == 0) {
 					break;
@@ -546,8 +538,7 @@ body:
 			if (p == 0) {
 				break;
 			}
-			memmove(buf + strlen(p) + (i - k) - 5, buf + i,
-				strlen(buf) - (i - k) + 5);
+			memmove(buf + strlen(p) + (i - k) - 5, buf + i, strlen(buf) - (i - k) + 5);
 			strcpy(buf + i - 1, p);
 			break;
 		case 'D':
@@ -563,7 +554,8 @@ body:
 			e = e * 2 + 0x48e;
 			if (e > 0x4800) {
 				p = (char*) e;
-			} else {
+			}
+			else {
 				(*(int*) (num + 0xc)) = txt_EntryVariantKinds[e];
 				p = txt_TextEntries[e];
 			}
@@ -576,7 +568,8 @@ body:
 			}
 			if (rec[5] != 0) {
 				sprintf(s98, str_s_s_3, p, rec + 5);
-			} else {
+			}
+			else {
 				strcpy(s98, p);
 			}
 			if (state == 0) {
@@ -584,48 +577,44 @@ body:
 					return -1;
 				}
 				if (r == -1) {
-					memmove(buf + i - 2 + strlen(s98), buf + i,
-						strlen(buf) + 2 - i);
+					memmove(buf + i - 2 + strlen(s98), buf + i, strlen(buf) + 2 - i);
 				}
 				if (r != -1) {
-					memmove(buf + i - 3 + strlen(s98), buf + i,
-						strlen(buf) + 2 - i);
+					memmove(buf + i - 3 + strlen(s98), buf + i, strlen(buf) + 2 - i);
 				}
 				memcpy(buf + i - 2, s98, strlen(s98));
 				i -= 2;
 				break;
 			}
 			if (state == 1 || state == 2) {
-				sprintf(tmp, str_s_s,
-					io_SelectDelimitedString(io_DirectivePrefixU[(*(int*) (num + 0xc))], r, 4),
-					s98);
+				res = io_SelectDelimitedString(io_DirectivePrefixU[*(int*) (num + 0xc)], r, 4);
+				sprintf(tmp, str_s_s, res, s98);
 				if (main_GetLanguage() == 0 && state == 2) {
-					tmp[0] = toupper((unsigned char) tmp[0]);
+					tmp[0] = toupper(tmp[0]);
 				}
-			} else if (state == 3 || state == 4) {
-				sprintf(tmp, str_s_s,
-					io_SelectDelimitedString(io_DirectivePrefixB[(*(int*) (num + 0xc))], r, 4),
-					s98);
+			}
+			else if (state == 3 || state == 4) {
+				res = io_SelectDelimitedString(io_DirectivePrefixB[*(int*) (num + 0xc)], r, 4);
+				sprintf(tmp, str_s_s, res, s98);
 				if (main_GetLanguage() == 0 && state == 4) {
-					tmp[0] = toupper((unsigned char) tmp[0]);
+					tmp[0] = toupper(tmp[0]);
 				}
-			} else {
-				sprintf(tmp, str_s_s,
-					io_SelectDelimitedString(io_DirectivePrefixE[(*(int*) (num + 0xc))], r, 4),
-					s98);
+			}
+			else {
+				res = io_SelectDelimitedString(io_DirectivePrefixE[*(int*) (num + 0xc)], r, 4);
+				sprintf(tmp, str_s_s, res, s98);
 				if (main_GetLanguage() == 0 && state == 6) {
-					tmp[0] = toupper((unsigned char) tmp[0]);
+					tmp[0] = toupper(tmp[0]);
 				}
 			}
 			if (strlen(tmp) + i > 0x17cb) {
 				return -1;
 			}
 			if (r == -1) {
-				memmove(buf + i - 2 + strlen(tmp), buf + i,
-					strlen(buf) + 2 - i);
-			} else {
-				memmove(buf + i - 3 + strlen(tmp), buf + i,
-					strlen(buf) + 2 - i);
+				memmove(buf + i - 2 + strlen(tmp), buf + i, strlen(buf) + 2 - i);
+			}
+			else {
+				memmove(buf + i - 3 + strlen(tmp), buf + i, strlen(buf) + 2 - i);
 			}
 			memcpy(buf + i - 2, tmp, strlen(tmp));
 			state = 0;

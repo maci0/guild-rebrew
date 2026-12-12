@@ -46,73 +46,90 @@ unsigned int gm_RebuildLoadedReferences(void)
 	int* q;
 	int savedContext;
 	int v5;
-	int v8;
-	int v7;
 	int v6;
+	int v7;
+	int v8;
 	int v9;
 
 	gm_CityEntity = (char*) gm_LookupEntityRecordById((int) gm_CityEntity);
-	if (!gm_CityEntity)
+	if (!gm_CityEntity) {
 		return 0;
+	}
 	gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 10);
 	if (ls_SaveVersion >= 0x10017) {
-		for (p = (char*) 0x773db4; (int) p < 0x773dd4; p += 4)
+		for (p = (char*) 0x773db4; (int) p < 0x773dd4; p += 4) {
 			*(int*) p = gm_LookupEntityRecordById(*(int*) p);
+		}
 	}
-	p = gm_EntitySlotTable + 0x170;
+	p = (char*) 0x7f4e10;
 	do {
 		e = (Ent525670*) (p - 0x170);
 		if ((unsigned short) e->id != 0xffff) {
-			if (e->f16c == -1)
+			if (e->f16c == -1) {
 				e->f16c = 0;
-			else
+			}
+			else {
 				gm_ResolveEntityById(&e->f16c, 0, 0, e->f16c);
-			if (e->f170 == -1)
+			}
+			if (e->f170 == -1) {
 				e->f170 = 0;
-			else
+			}
+			else {
 				gm_ResolveEntityById(&e->f170, 0, 0, e->f170);
+			}
 			v9 = e->f17c;
-			if (v9 == -1)
+			if (v9 == -1) {
 				e->f17c = 0;
-			else
+			}
+			else {
 				e->f17c = he_StartHandlungSearch(1, 1, v9);
+			}
 			e->f184 = 0;
 		}
 	} while ((int) (p += 0x21c) < 0x85a210);
 	v9 = 0;
-		while (v9 < g_773d8c) {
+	while (v9 < g_773d8c) {
 		obj = (char*) (int) lpObjekteINST + v9 * 0x43;
-		if (*(char*) ((int) &((OBJECT_PROTOTYPE *)lpObjektePROT)[
-		               (unsigned int) ((OBJECT_INSTANCE*) obj)->type.u16]) == 0x1d)
+		if (*(char*) ((int) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) ((OBJECT_INSTANCE*) obj)->type.u16]) ==
+			0x1d) {
 			*(unsigned int*) (obj + 0x24) = 0;
+		}
 		v5 = ((OBJECT_INSTANCE*) obj)->f_6.s32;
 		if (v5 != -1 && gm_ResolveEntityById(&v8, &v7, &v6, v5)) {
 			if (v8) {
-				v5 = ((BUILDING_RECORD*) v8)->f_5d.s32;
-				if (!v5) {
+				if (((BUILDING_RECORD*) v8)->f_5d.s32) {
+					v5 = ((BUILDING_RECORD*) v8)->f_5d.s32;
+					while (*(int*) (v5 + 0x3f)) {
+						v5 = *(int*) (v5 + 0x3f);
+					}
+					*(int*) (v5 + 0x3f) = (int) obj;
+				}
+				else {
 					((BUILDING_RECORD*) v8)->f_5d.s32 = (int) obj;
-				} else {
-					while (*(int*) (v5 + 0x3f))
+				}
+			}
+			else if (v7) {
+				if (((OBJECT_INSTANCE*) v7)->children) {
+					v5 = ((OBJECT_INSTANCE*) v7)->children;
+					while (*(int*) (v5 + 0x3f)) {
 						v5 = *(int*) (v5 + 0x3f);
+					}
 					*(int*) (v5 + 0x3f) = (int) obj;
 				}
-			} else if (v7) {
-				v5 = ((OBJECT_INSTANCE*) v7)->children;
-				if (!v5) {
+				else {
 					((OBJECT_INSTANCE*) v7)->children = (int) obj;
-				} else {
-					while (*(int*) (v5 + 0x3f))
+				}
+			}
+			else {
+				if (*(int*) (v6 + 0x178)) {
+					v5 = *(int*) (v6 + 0x178);
+					while (*(int*) (v5 + 0x3f)) {
 						v5 = *(int*) (v5 + 0x3f);
+					}
 					*(int*) (v5 + 0x3f) = (int) obj;
 				}
-			} else {
-				v5 = *(int*) (v6 + 0x178);
-				if (!v5) {
+				else {
 					*(int*) (v6 + 0x178) = (int) obj;
-				} else {
-					while (*(int*) (v5 + 0x3f))
-						v5 = *(int*) (v5 + 0x3f);
-					*(int*) (v5 + 0x3f) = (int) obj;
 				}
 			}
 		}
@@ -121,68 +138,78 @@ unsigned int gm_RebuildLoadedReferences(void)
 	savedContext = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);
 	for (r = (char*) 0x77e980; (int) r < 0x7d1980; r += 0x14c) {
-		if (!*(unsigned char*) r)
+		if (!*(unsigned char*) r) {
 			continue;
+		}
+		v5 = 0;
 		if (*(unsigned char*) r == 0x29 || *(unsigned char*) r == 0x2d || *(unsigned char*) r == 0x2f ||
-		    *(unsigned char*) r == 0x11 || *(unsigned char*) r == 0x25 || *(unsigned char*) r == 5 ||
-		    *(unsigned char*) r == 10 || *(unsigned char*) r == 0x26 || (*(unsigned char*) (r + 0x78) & 8)) {
+			*(unsigned char*) r == 0x11 || *(unsigned char*) r == 0x25 || *(unsigned char*) r == 5 ||
+			*(unsigned char*) r == 10 || *(unsigned char*) r == 0x26 || (*(unsigned char*) (r + 0x78) & 8)) {
 			v9 = *(int*) (r + 0x70);
 			if (v9) {
-				*(int*) (r + 0x70) = 0;
+				*(int*) (r + 0x70) = v5;
 				gm_InWorldHud = 2;
-				if (*(unsigned char*) r == 0x11)
+				if (*(unsigned char*) r == 0x11) {
 					*(unsigned char*) (r + 0xf0) &= 0xef;
-				(*(void(**)(char*)) (*(unsigned char*) r * 4 + 0x7dc440))(r);
+				}
+				(*(void (**)(char*))(*(unsigned char*) r * 4 + 0x7dc440))(r);
 				gm_InWorldHud = 0;
 				*(int*) (r + 0x70) = v9;
 			}
 		}
-		if (*(unsigned char*) r == 0xc)
+		if (*(unsigned char*) r == 0xc) {
 			continue;
+		}
 		if (*(unsigned char*) r == 0xd) {
 			gm_ResolveEntityById(&v6, 0, 0, *(int*) (r + 0xb8));
-			if (v6)
+			if (v6) {
 				d3_UpdateBuildStageMeshes(r);
+			}
 			continue;
 		}
 		if (*(unsigned char*) r == 0xf) {
 			v9 = gm_FindRecordById(*(int*) (r + 0x10));
-			if (v9)
+			if (v9) {
 				*(char**) (v9 + 0x24) = r;
+			}
 			continue;
 		}
 		if (*(unsigned char*) r == 0x78) {
-			*(int*) (r + 0xc8) = 0;
-			*(int*) (r + 0xcc) = 0;
+			*(int*) (r + 0xc8) = v5;
+			*(int*) (r + 0xcc) = v5;
 			continue;
 		}
 		if (*(unsigned char*) r == 0x76) {
-			*(int*) (r + 0xb0) = 0;
+			*(int*) (r + 0xb0) = v5;
 			continue;
 		}
 		if (*(unsigned char*) r == 0x14) {
 			gm_CountBuildingWorkers(r);
-			*(unsigned char*) (r + 0xac) =
-			    *(unsigned char*) (r + 0x14) + *(unsigned char*) (r + 0x18);
+			*(unsigned char*) (r + 0xac) = *(unsigned char*) (r + 0x14) + *(unsigned char*) (r + 0x18);
 		}
 	}
 	d3_SelectSceneContext(savedContext, 0);
 	for (q = (int*) 0x7d2020; (int) q < 0x7dc420; q += 0x29) {
 		v9 = *q;
-		if (v9)
+		if (v9) {
 			*q = he_StartHandlungSearch(1, 1, v9);
+		}
 	}
 	for (rec = (char*) 0xfb5766; (int) rec < 0x1005766; rec += 10) {
 		v9 = *(int*) rec;
 		if (v9) {
-			if (*(rec - 5) == 1)
+			if (*(rec - 5) == 1) {
 				*(int*) rec = gm_LookupEntityRecordById(v9);
-			if (*(rec - 5) == 3)
-				*(int*) rec = gm_FindRecordById(*(int*)rec);
-			if (*(rec - 5) == 2)
-				*(int*) rec = gm_SearchTable67(*(int*)rec);
-			if (*(rec - 5) == 9)
-				*(int*) rec = cut_FindCutsceneById(*(int*)rec);
+			}
+			if (*(rec - 5) == 3) {
+				*(int*) rec = gm_FindRecordById(*(int*) rec);
+			}
+			if (*(rec - 5) == 2) {
+				*(int*) rec = gm_SearchTable67(*(int*) rec);
+			}
+			if (*(rec - 5) == 9) {
+				*(int*) rec = cut_FindCutsceneById(*(int*) rec);
+			}
 		}
 	}
 	gm_ResetWarehouseStock();
