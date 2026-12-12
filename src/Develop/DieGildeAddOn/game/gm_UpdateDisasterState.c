@@ -47,6 +47,7 @@ int gm_UpdateDisasterState()
 {
 	int st[9];
 	int sel[16];
+	volatile int tmp[3];
 	unsigned char ev[0xf8];
 	int msg[10];
 	int phase;
@@ -63,11 +64,13 @@ int gm_UpdateDisasterState()
 			if (he_StartHandlungSearch(1, 0, 0x59)) {
 				return;
 			}
-		} else if (phase == 2) {
+		}
+		else if (phase == 2) {
 			if (he_StartHandlungSearch(1, 0, 0x4e)) {
 				return;
 			}
-		} else if (phase == 3) {
+		}
+		else if (phase == 3) {
 			if (he_StartHandlungSearch(1, 0, 0x50)) {
 				return;
 			}
@@ -111,7 +114,9 @@ int gm_UpdateDisasterState()
 		sel[12] = 2;
 		sel[13] = 2;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-	} else if (st[8] == 2) {
+		goto phase_ready;
+	}
+	else if (st[8] == 2) {
 		sel[6] = 0;
 		sel[5] = 0;
 		sel[4] = 0;
@@ -123,7 +128,9 @@ int gm_UpdateDisasterState()
 		sel[12] = 2;
 		sel[13] = 2;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-	} else {
+		goto phase_ready;
+	}
+	else {
 		sel[6] = 0;
 		sel[5] = 0;
 		sel[4] = 0;
@@ -136,6 +143,7 @@ int gm_UpdateDisasterState()
 		sel[13] = 1;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
 	}
+phase_ready:
 	st[7] = nextPhase;
 	if (nextPhase == 1) {
 		ev[4] = 'Y';
@@ -154,10 +162,12 @@ int gm_UpdateDisasterState()
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour < 0x17 && (unsigned short) gm_GameTimeHour >= 7) {
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
-		} else {
+		}
+		else {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
-	} else if (nextPhase == 2) {
+	}
+	else if (nextPhase == 2) {
 		ev[4] = 'N';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
@@ -171,11 +181,14 @@ int gm_UpdateDisasterState()
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
-		} else {
+		}
+		else {
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
-	} else if (nextPhase == 3) {
-state3:
+		goto send_copy;
+	}
+	else if (nextPhase == 3) {
+	state3:
 		ev[4] = 'P';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
@@ -188,17 +201,23 @@ state3:
 		*(int*) (ev + 0x74) = 1000;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
-		} else {
+		}
+		else {
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
-	} else {
+	}
+	else {
 		st[8] = nextPhase;
 		goto send_state;
 	}
+send_copy:
 	cm_SendCopyEntityData(ev);
 	st[8] = st[7];
 send_state:
-	memcpy(msg, st, sizeof(st));
+	tmp[2] = sizeof(st);
+	tmp[1] = (int) st;
+	tmp[0] = (int) msg;
+	memcpy((void*) tmp[0], (void*) tmp[1], tmp[2]);
 	msg[9] = 0x73657420;
 	cm_SendRandomEventState(msg);
 }

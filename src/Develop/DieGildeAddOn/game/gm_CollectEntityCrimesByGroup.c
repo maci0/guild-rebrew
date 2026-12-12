@@ -27,6 +27,9 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	int slot_id;
 	int pos;
 	int tmp;
+	int* tp;
+	int* fp;
+	int* gp;
 	unsigned char* rec;
 	unsigned char* p;
 
@@ -53,15 +56,14 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 		if (pos == -1) {
 			continue;
 		}
-		rec = (unsigned char*) (ADDR_9A3800 + pos * 0x2d);
-		if (*(unsigned int*) (rec + 0x25) <= 0) {
+		if (*(unsigned int*) (ADDR_9A3800 + pos * 0x2d + 0x25) <= 0) {
 			continue;
 		}
-		found[n] = (int) rec;
+		found[n] = (int) (ADDR_9A3800 + pos * 0x2d);
 		n++;
 	}
-	if (n < 1) {
-		return total;
+	if (n <= 0) {
+		goto done;
 	}
 	idx = 1;
 	vp = found;
@@ -70,21 +72,23 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 		flagcnt = 0;
 		if (rec != 0) {
 			group_id = *(int*) (rec + 0x16);
+			tmp = *(int*) (rec + 0x25);
 			total++;
 			cnt = 1;
-			if (*(int*) (rec + 0x25) == 1) {
-				flagcnt = 1;
+			if (tmp == cnt) {
+				flagcnt = cnt;
 			}
 			for (i = idx; i < 0x200; i++) {
 				p = (unsigned char*) found[i];
 				if (p == 0) {
 					continue;
 				}
-				if (*(int*) (p + 0x16) != *(int*) (rec + 0x16)) {
+				if (*(int*) (p + 0x16) != *(int*) ((unsigned char*) *vp + 0x16)) {
 					continue;
 				}
+				tmp = *(int*) (p + 0x25);
 				cnt++;
-				if (*(int*) (p + 0x25) == 1) {
+				if (tmp == 1) {
 					flagcnt++;
 				}
 				found[i] = 0;
@@ -95,18 +99,24 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 				totals[0x1f] = cnt;
 				groupIds[0x1f] = group_id;
 			}
-			for (i = 0x1e; i >= 0; i--) {
-				if (totals[i] < totals[i + 1]) {
-					tmp = totals[i];
-					totals[i] = totals[i + 1];
-					totals[i + 1] = tmp;
-					tmp = flagCounts[i];
-					flagCounts[i] = flagCounts[i + 1];
-					flagCounts[i + 1] = tmp;
-					tmp = groupIds[i];
-					groupIds[i] = groupIds[i + 1];
-					groupIds[i + 1] = tmp;
+			tp = totals + 0x1e;
+			fp = flagCounts + 0x1f;
+			gp = groupIds + 0x1f;
+			for (i = 0x1f; i != 0; i--) {
+				if (tp[1] > tp[0]) {
+					tmp = tp[1];
+					tp[1] = tp[0];
+					tp[0] = tmp;
+					tmp = fp[0];
+					fp[0] = fp[-1];
+					fp[-1] = tmp;
+					tmp = gp[0];
+					gp[0] = gp[-1];
+					gp[-1] = tmp;
 				}
+				tp--;
+				fp--;
+				gp--;
 			}
 		}
 		idx++;
@@ -115,5 +125,6 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	if (total > 0x20) {
 		return 0x20;
 	}
+done:
 	return total;
 }

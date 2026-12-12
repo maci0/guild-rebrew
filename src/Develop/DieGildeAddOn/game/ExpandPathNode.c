@@ -54,15 +54,17 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 {
 	PathNode* p;
 	PathNode* q;
+	unsigned short cursor;
 	PathNode* r;
 	float* costs;
 	int dist;
+	unsigned int goal;
+	int shift;
 	float ng;
 	float x;
 	int i;
 	unsigned short t;
 	unsigned short h;
-	unsigned short cursor;
 	float score;
 	int idx;
 	p = &grid->nodes[node];
@@ -72,8 +74,8 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 		grid->nodes[h].f18 = p->f18;
 	}
 	for (i = 0; i < 8; i++) {
-		t = ch_PathNeighborRowOffsets[i & 7];
-		t += ((short*) PATH_X_ADDRESS)[i & 7];
+		t = ch_PathNeighborRowOffsets[i];
+		t += ((short*) PATH_X_ADDRESS)[i];
 		idx = (unsigned short) (node + t);
 		q = &grid->nodes[idx];
 		if (q->mark == ch_PathSearchMark && (q->flags & ch_PathReverseFlag) != 0) {
@@ -83,7 +85,7 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 			return node;
 		}
 		costs = ch_PathCostTable;
-		ng = *(float*) (PATH_STEP_ADDRESS + i * 4) * costs[q->type] + p->g;
+		ng = ((float*) PATH_STEP_ADDRESS)[i] * costs[q->type] + p->g;
 		if (costs[q->type] >= dbl_0_0) {
 			if (q->mark == ch_PathSearchMark) {
 				if (!(ng < q->g)) {
@@ -93,19 +95,24 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 					x = q->h;
 					if (q->f18 != 0xffff) {
 						grid->nodes[q->f18].f16 = q->f16;
-					} else {
+					}
+					else {
 						h = q->f16;
 					}
 					if (q->f16 != 0xffff) {
 						grid->nodes[q->f16].f18 = q->f18;
 					}
-				} else {
+				}
+				else {
 					goto calc;
 				}
-			} else {
-calc:
-				dist = abs((int) ((unsigned int)ch_PathGoalNode >> (ch_PathGridShift & 0xffff)) - ((unsigned int)idx >> (ch_PathGridShift & 0xffff)));
-				dist += abs((ch_PathGoalNode & ch_PathGridMask) - (idx & ch_PathGridMask));
+			}
+			else {
+			calc:
+				goal = ch_PathGoalNode;
+				shift = ch_PathGridShift & 0xffff;
+				dist = abs((int) (goal >> shift) - (int) ((unsigned short) idx >> shift));
+				dist += abs((int) (goal & ch_PathGridMask) - (idx & ch_PathGridMask));
 				x = (float) dist * ch_PathHeuristicScale;
 			}
 			q->parent = node;
@@ -122,31 +129,34 @@ calc:
 					q->f18 = 0xffff;
 					q->f16 = 0xffff;
 					h = idx;
-				} else {
+				}
+				else {
+					r = &grid->nodes[h];
 					cursor = h;
-					r = &grid->nodes[cursor];
 					while (r->f16 != 0xffff) {
 						if (score < r->f) {
 							q->f16 = cursor;
 							q->f18 = r->f18;
-							if (r->f18 != 0xffff)
+							if (r->f18 != 0xffff) {
 								grid->nodes[r->f18].f16 = idx;
-							else
+							}
+							else {
 								h = idx;
+							}
 							r->f18 = idx;
 							break;
 						}
 						cursor = r->f16;
 						r = &grid->nodes[cursor];
 					}
-					if (r->f16 == 0xffff) {
+					if (grid->nodes[cursor].f16 == 0xffff) {
 						q->f18 = cursor;
 						q->f16 = 0xffff;
 						grid->nodes[cursor].f16 = idx;
 					}
 				}
 			}
-			if (idx == ch_PathGoalNode) {
+			if ((unsigned short) idx == ch_PathGoalNode) {
 				return h;
 			}
 		}

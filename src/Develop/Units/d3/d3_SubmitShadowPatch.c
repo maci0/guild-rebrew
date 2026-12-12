@@ -101,7 +101,7 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 
 	entity = ((D3_SHADOW_PATCH*) s)->f8;
 	if (d3_ShadowFormatHasAlpha == 0) {
-		scale = *(float*) (entity + 0x94) * 0.5f * 0.0039215689f;
+		scale = *(float*) (entity + 0x94) * flt_0_5 * flt_inv_255;
 		c[2] = (unsigned char) (int) ((flt_255_0 - *(float*) (entity + 0x5c)) * scale);
 		c[1] = (unsigned char) (int) ((flt_255_0 - *(float*) (entity + 0x60)) * scale);
 		c[0] = (unsigned char) (int) ((flt_255_0 - *(float*) (entity + 0x64)) * scale);
@@ -111,7 +111,7 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 		c[2] = (unsigned char) (int) *(float*) (entity + 0x5c);
 		c[1] = (unsigned char) (int) *(float*) (entity + 0x60);
 		c[0] = (unsigned char) (int) *(float*) (entity + 0x64);
-		c[3] = (unsigned char) (int) (*(float*) (entity + 0x94) * 0.5f);
+		c[3] = (unsigned char) (int) (*(float*) (entity + 0x94) * flt_0_5);
 	}
 	color = *(unsigned long*) c;
 	((D3_SHADOW_PATCH*) s)->f_94.s32 = 0;
@@ -121,125 +121,105 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	if (d3_ShadowRenderEnabled != 0 && ((D3_SHADOW_PATCH*) s)->f10 != 0 && ((D3_SHADOW_PATCH*) s)->f14 != 0 &&
 		((D3_SHADOW_PATCH*) s)->f98 == 0) {
 		x0 = ((D3_SHADOW_PATCH*) s)->f_60;
-		if (x0 >= ((D3_SHADOW_PATCH*) s)->f14) {
-			return 0;
-		}
 		x1 = ((D3_SHADOW_PATCH*) s)->f_64;
-		if (x1 < 0) {
-			return 0;
-		}
 		z0 = ((D3_SHADOW_PATCH*) s)->f_68;
-		if (z0 >= ((D3_SHADOW_PATCH*) s)->f14) {
-			return 0;
-		}
 		z1 = ((D3_SHADOW_PATCH*) s)->f_6c;
-		if (z1 < 0) {
-			return 0;
-		}
-		w = x1 - x0;
-		if (w <= 0) {
-			return 0;
-		}
-		h = z1 - z0;
-		if (h <= 0) {
-			return 0;
-		}
-
-		q = flt_0_5 / (float) (unsigned long) *(int*) (((D3_SHADOW_PATCH*) s)->f0 + 0x64);
-		u0 = q;
-		texV = 1.0f - q;
-		fw = (float) w;
-		du = (1.0f - (q + q)) / fw;
-		fh = (float) h;
-		dv = -(1.0f - (q + q)) / fh;
-
-		if (x0 < 0) {
-			u0 = (float) (0 - x0) / fw;
-			x0 = 0;
-		}
-		if (x1 >= ((D3_SHADOW_PATCH*) s)->f14) {
-			x1 = ((D3_SHADOW_PATCH*) s)->f14 - 1;
-		}
-		if (z0 < 0) {
-			texV = (float) z0 / fh;
-			z0 = 0;
-		}
-		if (z1 >= ((D3_SHADOW_PATCH*) s)->f14) {
-			z1 = ((D3_SHADOW_PATCH*) s)->f14 - 1;
-		}
 		w = x1 - x0;
 		h = z1 - z0;
+		if (x0 < ((D3_SHADOW_PATCH*) s)->f14 && x1 >= 0 && z0 < ((D3_SHADOW_PATCH*) s)->f14 && z1 >= 0 && w > 0 &&
+			h > 0) {
 
-		ib = ((D3_SHADOW_PATCH*) s)->f_84;
-		if (ib != 0 && (((D3_SHADOW_PATCH*) s)->f_88 < (h + 1) * (w + 1) || ((D3_SHADOW_PATCH*) s)->f_8c < h * w * 2)) {
-			ops = *(GOLDTL_BufferVtbl**) ib;
-			d3_LastReleaseRefCount = ops->Release(ib);
-			((D3_SHADOW_PATCH*) s)->f_84 = 0;
-			vb = ((D3_SHADOW_PATCH*) s)->f_80;
-			ops = *(GOLDTL_BufferVtbl**) vb;
-			d3_LastReleaseRefCount = ops->Release(vb);
-			((D3_SHADOW_PATCH*) s)->f_80 = 0;
-		}
-		if (((D3_SHADOW_PATCH*) s)->f_84 == 0) {
-			count = (h + 1) * (w + 1);
-			((D3_SHADOW_PATCH*) s)->f_88 = count;
-			((D3_SHADOW_PATCH*) s)->f_8c = h * w * 2;
-			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
-			device->CreateVertexBuffer(
-				d3_Direct3DDevice8,
-				(unsigned long) count * 0x18,
-				0x208,
-				0x142,
-				0,
-				(void**) (s + 0x80)
-			);
-			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
-			device->CreateIndexBuffer(
-				d3_Direct3DDevice8,
-				(unsigned long) ((D3_SHADOW_PATCH*) s)->f_8c * 6,
-				0x208,
-				0x65,
-				0,
-				(void**) (s + 0x84)
-			);
-		}
-		ib = ((D3_SHADOW_PATCH*) s)->f_84;
-		if (ib != 0) {
-			((D3_SHADOW_PATCH*) s)->f_94.s32 = (w + 1) * (h + 1);
-			uv.u = u0;
-			uv.du = du;
-			uv.v = texV;
-			rect[0] = x0;
-			uv.dv = dv;
-			rect[1] = x1;
-			rect[2] = z0;
-			rect[3] = z1;
-			if (map != 0) {
-				((D3_SHADOW_PATCH*) s)->f_90.s32 = (int) d3_BuildShadowPatchFromMap(
-					((D3_SHADOW_PATCH*) s)->f_80,
-					ib,
-					map,
-					((D3_SHADOW_PATCH*) s)->f18,
-					rect,
-					&uv,
-					color
+			q = flt_0_5 / (float) (unsigned long) *(int*) (((D3_SHADOW_PATCH*) s)->f0 + 0x64);
+			u0 = q;
+			texV = flt_1_0 - q;
+			du = (flt_1_0 - (q + q)) / (float) w;
+			dv = -(flt_1_0 - (q + q)) / (float) h;
+			if (x0 < 0) {
+				u0 = (float) (0 - x0) / (float) w;
+				x0 = 0;
+			}
+			if (x1 >= ((D3_SHADOW_PATCH*) s)->f14) {
+				x1 = ((D3_SHADOW_PATCH*) s)->f14 - 1;
+			}
+			if (z0 < 0) {
+				texV = (float) z0 / (float) h;
+				z0 = 0;
+			}
+			if (z1 >= ((D3_SHADOW_PATCH*) s)->f14) {
+				z1 = ((D3_SHADOW_PATCH*) s)->f14 - 1;
+			}
+			w = x1 - x0;
+			h = z1 - z0;
+
+			ib = ((D3_SHADOW_PATCH*) s)->f_84;
+			if (ib != 0 &&
+				(((D3_SHADOW_PATCH*) s)->f_88 < (h + 1) * (w + 1) || ((D3_SHADOW_PATCH*) s)->f_8c < h * w * 2)) {
+				ops = *(GOLDTL_BufferVtbl**) ib;
+				d3_LastReleaseRefCount = ops->Release(ib);
+				((D3_SHADOW_PATCH*) s)->f_84 = 0;
+				vb = ((D3_SHADOW_PATCH*) s)->f_80;
+				ops = *(GOLDTL_BufferVtbl**) vb;
+				d3_LastReleaseRefCount = ops->Release(vb);
+				((D3_SHADOW_PATCH*) s)->f_80 = 0;
+			}
+			if (((D3_SHADOW_PATCH*) s)->f_84 == 0) {
+				count = (h + 1) * (w + 1);
+				((D3_SHADOW_PATCH*) s)->f_88 = count;
+				((D3_SHADOW_PATCH*) s)->f_8c = h * w * 2;
+				device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+				device->CreateVertexBuffer(
+					d3_Direct3DDevice8,
+					(unsigned long) count * 0x18,
+					0x208,
+					0x142,
+					0,
+					(void**) (s + 0x80)
+				);
+				device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
+				device->CreateIndexBuffer(
+					d3_Direct3DDevice8,
+					(unsigned long) ((D3_SHADOW_PATCH*) s)->f_8c * 6,
+					0x208,
+					0x65,
+					0,
+					(void**) (s + 0x84)
 				);
 			}
-			else {
-				((D3_SHADOW_PATCH*) s)->f_90.s32 = d3_BuildShadowPatchFromHeightGrid(
-					((D3_SHADOW_PATCH*) s)->f_80,
-					ib,
-					rect,
-					((D3_SHADOW_PATCH*) s)->f14,
-					((D3_SHADOW_PATCH*) s)->f10,
-					(float*) (s + 0x3c),
-					(float*) (s + 0x2c),
-					&uv,
-					color
-				);
+			ib = ((D3_SHADOW_PATCH*) s)->f_84;
+			if (ib != 0) {
+				((D3_SHADOW_PATCH*) s)->f_94.s32 = (w + 1) * (h + 1);
+				uv.u = u0;
+				uv.du = du;
+				uv.v = texV;
+				rect[0] = x0;
+				uv.dv = dv;
+				rect[1] = x1;
+				rect[2] = z0;
+				rect[3] = z1;
+				((D3_SHADOW_PATCH*) s)->f_90.s32 = map != 0 ? (int) d3_BuildShadowPatchFromMap(
+																  ((D3_SHADOW_PATCH*) s)->f_80,
+																  ib,
+																  map,
+																  ((D3_SHADOW_PATCH*) s)->f18,
+																  rect,
+																  &uv,
+																  color
+															  )
+															: d3_BuildShadowPatchFromHeightGrid(
+																  ((D3_SHADOW_PATCH*) s)->f_80,
+																  ib,
+																  rect,
+																  ((D3_SHADOW_PATCH*) s)->f14,
+																  ((D3_SHADOW_PATCH*) s)->f10,
+																  (float*) (s + 0x3c),
+																  (float*) (s + 0x2c),
+																  &uv,
+																  color
+															  );
 			}
+			return (char) (((D3_SHADOW_PATCH*) s)->f_90.s32 > 0);
 		}
-		return (char) (((D3_SHADOW_PATCH*) s)->f_90.s32 > 0);
+		return 0;
 	}
 
 	ib = ((D3_SHADOW_PATCH*) s)->f_84;

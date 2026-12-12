@@ -41,7 +41,10 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDDE 0x0053af40 */
 void he_RunPacht(char* e)
 {
-	struct { int n; int ids[8]; } L;
+	struct {
+		int n;
+		int ids[8];
+	} L;
 	int vals[8];
 	char msg[0x114];
 	char buf[0x200];
@@ -67,7 +70,8 @@ void he_RunPacht(char* e)
 			return;
 		}
 		io_FormatTextBuffer(buf, 0x11be, r, ((HE_ACTION_RECORD*) e)->f_b0);
-		for (i = 0; i < 768; i++) { h = &gm_EntitySlotTable[i];
+		for (i = 0; i < 768; i++) {
+			h = &gm_EntitySlotTable[i];
 
 			if ((h->type == 6 || h->type == 7) && h->level > 0) {
 				he_PostEntityMessage(h->handle, h->handle, buf, 0, 0x601, 0);
@@ -83,17 +87,19 @@ void he_RunPacht(char* e)
 		memset(vals, 0, sizeof(vals));
 		memset(msg, 0, sizeof(msg));
 		L.n = 0;
-		for (i = 0; i < 768; i++) { h = &gm_EntitySlotTable[i];
+		for (i = 0; i < 768; i++) {
+			h = &gm_EntitySlotTable[i];
 
 			if (L.n >= 8) {
 				break;
 			}
-			if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 && gm_AccumulateTyped2(h) >= ((HE_ACTION_RECORD*) e)->f_b0) {
+			if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 &&
+				gm_AccumulateTyped2(h) >= ((HE_ACTION_RECORD*) e)->f_b0) {
 				((int*) (msg + 0x34))[L.n] = h->handle;
 				L.n++;
 			}
 		}
-		for (h = gm_EntitySlotTable; (int) h < (int) (gm_EntitySlotTable + 768); h++) {
+		for (h = gm_EntitySlotTable; h < gm_EntitySlotTable + 768; h++) {
 			if (h->level > 0 && h->busy == 0 && (h->type == 5 || h->type == 3 || h->type == 4)) {
 				v = gm_AccumulateTyped2(h);
 				if (v >= ((HE_ACTION_RECORD*) e)->f_b0) {
@@ -106,14 +112,15 @@ void he_RunPacht(char* e)
 						}
 					}
 					continue;
-shift:
+				shift:
 					if (k < 7) {
 						for (m = 7; m > k; m--) {
 							L.ids[m] = L.ids[m - 1];
 							vals[m] = vals[m - 1];
 						}
 					}
-put:
+					L.n = L.n;
+				put:
 					vals[k] = v;
 					L.ids[k] = h->handle;
 				}
@@ -134,8 +141,8 @@ put:
 			*(int*) (msg + 0x14) = -1;
 			msg[0x30] = L.n;
 			*(int*) (msg + 0xc) = gm_EntitySlotTable[gm_LocalPlayerSlot].handle;
-			*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) e)->f_ac.s32;
 			*(int*) (msg + 0x80) = ((HE_ACTION_RECORD*) e)->f_b0;
+			*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) e)->f_ac.s32;
 			*(int*) (msg + 0x84) = 0;
 			*(Pos_554b90*) (msg + 0x18) = gm_GameTime;
 			gm_AddTime(msg + 0x18, 0, 0x1e, 0);
