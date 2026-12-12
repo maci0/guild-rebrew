@@ -37,8 +37,8 @@ void he_SendCmdMessage(char*, char*, char*, char*);
 /* ADDRESS: GOLDDE 0x004c4400 */
 int cut_NotifyCombatCutscene(char* event)
 {
-	int i;
-	int combatType;
+	volatile int i;
+	volatile int combatType;
 	char* partyB;
 	int targetObj;
 	char buf[0x400];
@@ -80,7 +80,8 @@ int cut_NotifyCombatCutscene(char* event)
 		io_FormatTextBuffer(buf, 0x11e1, ((ENTITY_SLOT*) partyA)->entity_index.u16);
 		strcat(buf, g_14a9aa8);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
-	} else if (flags & 2) {
+	}
+	else if (flags & 2) {
 		combatType = cut_GetBuildingCombatType(gm_SearchTable67(*(int*) (event + 0x10c))) + 0x1125;
 		io_FormatTextBuffer(buf, 0x11e3, combatType, ((ENTITY_SLOT*) partyB)->entity_index.u16, targetObj);
 		strcat(buf, g_14a9ab4);
@@ -89,7 +90,8 @@ int cut_NotifyCombatCutscene(char* event)
 		strcat(buf, g_14a9ab4);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 		return 1;
-	} else if (flags & 4) {
+	}
+	else if (flags & 4) {
 		io_FormatTextBuffer(buf, 0x11e6, ((ENTITY_SLOT*) partyB)->entity_index.u16);
 		strcat(buf, g_14a9ac0);
 		he_SendCmdMessage(partyA, event, buf, str_empty);

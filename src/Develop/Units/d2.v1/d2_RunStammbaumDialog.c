@@ -131,12 +131,12 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 			w = *(short*) ((char*) d2_FileObjTable + 0x1ec2c);
 			h = *(short*) ((char*) d2_FileObjTable + 0x1ec2e);
 			memset(tabA, 0xff, sizeof tabA);
-			memset(tabB, 0xff, sizeof tabB);
-			memset(tabC, 0xff, sizeof tabC);
-			count = 0;
 			nc = 0;
+			memset(tabB, 0xff, sizeof tabB);
 			nb = 0;
+			memset(tabC, 0xff, sizeof tabC);
 			flag = 0;
+			count = 0;
 			{
 				ENTITY_SLOT* er;
 				ENTITY_SLOT* rec;
@@ -163,7 +163,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				if (rec) {
 					tabA[0].id = rec->entity_index.s16;
 					p = ((char*) rec) + 0x68;
-					k = 3;
+					idx = 3;
 					for (;;) {
 						if (slot >= 6) {
 							break;
@@ -183,8 +183,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							}
 						}
 						p += 4;
-						k++;
-						if (k < 8) {
+						idx++;
+						if (idx < 8) {
 							continue;
 						}
 						break;
@@ -282,7 +282,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					tabB[3].x = (n3 + rows2 + 0x10);
 					tabB[3].y = 0x96;
 					idx = rows2 + 0x12;
-					if ((unsigned short) tabB[3].id != 0xffff) {
+					if (tabB[3].id != -1) {
 						id = tabB[3].id & 0xffff;
 						d2_AddElementToWindow(
 							idx,
@@ -411,19 +411,19 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					for (k = 0; k < 6; k++) {
 						if (*(short*) p != -1 && k != 3) {
 							d2_DrawLine(
-								*(short*) (p + 8),
-								*(short*) (p + 0xa) + h + 5,
-								*(short*) (p + 8),
+								*(unsigned short*) (p + 8),
+								*(unsigned short*) (p + 0xa) + h + 5,
+								*(unsigned short*) (p + 8),
 								posY[1],
 								0x10,
 								0x10,
 								0x10
 							);
-							if (*(short*) (p + 8) < nb) {
-								nb = *(short*) (p + 8);
+							if (*(unsigned short*) (p + 8) < (unsigned int) nb) {
+								nb = *(unsigned short*) (p + 8);
 							}
-							if (*(short*) (p + 8) > idx) {
-								idx = *(short*) (p + 8);
+							if (*(unsigned short*) (p + 8) > (unsigned int) idx) {
+								idx = *(unsigned short*) (p + 8);
 							}
 						}
 						p += 0x10;
@@ -525,9 +525,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						);
 					}
 					p = (char*) &tabC[0].x;
-					for (k = 0; k < 5; k++) {
+					for (k = 0; k < 5; k++, p += 0x10) {
 						if (*(short*) (p - 8) == -1) {
-							break;
+							continue;
 						}
 						d2_DrawLine(
 							*(short*) p,
@@ -544,7 +544,6 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						if (*(short*) p > idx) {
 							idx = *(short*) p;
 						}
-						p += 0x10;
 					}
 					if (nc) {
 						d2_DrawLine(
@@ -575,9 +574,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					int k;
 
 					p = (char*) tabB;
-					for (k = 6; k; k--) {
+					for (k = 6; k; k--, p += 0x10) {
 						if (*(short*) p == -1) {
-							break;
+							continue;
 						}
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
 							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) || ((unsigned char) a1 & 0x10)
@@ -594,12 +593,11 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
 						}
-						p += 0x10;
 					}
 					p = (char*) tabA;
-					for (k = 2; k; k--) {
+					for (k = 2; k; k--, p += 0x10) {
 						if (*(short*) p == -1) {
-							break;
+							continue;
 						}
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
 							((unsigned char) a1 & 0xc) ? 0 : 1;
@@ -610,12 +608,11 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
 						}
-						p += 0x10;
 					}
 					p = (char*) tabC;
-					for (k = 5; k; k--) {
+					for (k = 5; k; k--, p += 0x10) {
 						if (*(short*) p == -1) {
-							break;
+							continue;
 						}
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
 							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) ||
@@ -637,7 +634,6 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
 						}
-						p += 0x10;
 					}
 				}
 			}
@@ -646,8 +642,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			int hid;
 			int rec;
+			int hid;
 			char* q;
 			int k;
 
@@ -665,7 +661,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				q += 0x10;
 			}
 			q = (char*) &tabA[0].text;
-			for (k = 0; hid == -1 && k < 2; k++) {
+			for (k = 0; k < 2 && hid == -1; k++) {
 				if (d2_CurrentElementId == *(int*) q) {
 					hid = k;
 					rec = gm_LookupEntityRecordById(
@@ -676,7 +672,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				q += 0x10;
 			}
 			q = (char*) &tabC[0].text;
-			for (k = 0; hid == -1 && k < 5; k++) {
+			for (k = 0; k < 5 && hid == -1; k++) {
 				if (d2_CurrentElementId == *(int*) q) {
 					rec = gm_LookupEntityRecordById(
 						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(tabC[k].id & 0xffff)]) + 4)

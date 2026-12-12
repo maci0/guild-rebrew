@@ -23,18 +23,18 @@ void d3_AnimateObjectTransform(char*, int*, int*, int, int);
 /* ADDRESS: GOLDDE 0x00514090 */
 void d3_UpdateCameraAtScreenEdges(void)
 {
-	int minx;
-	int maxx;
 	int miny;
+	int maxx;
+	int minx;
 	int maxy;
 	int idx;
 	float ref[4];
 	int next[4];
 	int cur[4];
 
-	minx = io_MouseLeftBound + 1;
 	miny = d2_MouseTopBoundary + 1;
 	maxx = d2_MouseRightBoundary - 1;
+	minx = io_MouseLeftBound + 1;
 	maxy = d2_MouseBottomBoundary - 1;
 	ref[0] = 0.0f;
 	ref[1] = 0.0f;
@@ -64,12 +64,14 @@ void d3_UpdateCameraAtScreenEdges(void)
 				return;
 			}
 			d3_CameraHorizontalIndex--;
-		} else if (io_ActiveCursorX > maxx) {
+		}
+		else if (io_ActiveCursorX > maxx) {
 			if (d3_CameraHorizontalIndex >= 1) {
 				return;
 			}
 			d3_CameraHorizontalIndex++;
-		} else {
+		}
+		else {
 			return;
 		}
 		idx = d3_CameraHorizontalIndex;
@@ -84,14 +86,16 @@ void d3_UpdateCameraAtScreenEdges(void)
 			next[0] = *(int*) (d3_ActiveCamera + 0xf0);
 			next[1] = *(int*) (d3_ActiveCamera + 0xf4);
 			next[2] = *(int*) (d3_ActiveCamera + 0xf8);
-		} else if (idx == 0) {
+		}
+		else if (idx == 0) {
 			cur[0] = *(int*) (d3_ActiveCamera + 0x5c);
 			cur[1] = *(int*) (d3_ActiveCamera + 0x60);
 			cur[2] = *(int*) (d3_ActiveCamera + 0x64);
 			next[0] = *(int*) (d3_ActiveCamera + 0x90);
 			next[1] = *(int*) (d3_ActiveCamera + 0x94);
 			next[2] = *(int*) (d3_ActiveCamera + 0x98);
-		} else if (idx == 1) {
+		}
+		else if (idx == 1) {
 			if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xfc), ref, 0.2f)) {
 				return;
 			}
@@ -102,7 +106,8 @@ void d3_UpdateCameraAtScreenEdges(void)
 			next[1] = *(int*) (d3_ActiveCamera + 0x10c);
 			next[2] = *(int*) (d3_ActiveCamera + 0x110);
 		}
-	} else {
+	}
+	else {
 		idx = d3_CameraVerticalStep;
 		if (io_ActiveCursorY < miny) {
 			if (idx <= -1) {
@@ -110,7 +115,8 @@ void d3_UpdateCameraAtScreenEdges(void)
 			}
 			idx--;
 			d3_CameraVerticalStep = idx;
-		} else if (io_ActiveCursorY > maxy) {
+		}
+		else if (io_ActiveCursorY > maxy) {
 			if (idx >= 1) {
 				return;
 			}
@@ -125,7 +131,8 @@ void d3_UpdateCameraAtScreenEdges(void)
 			next[0] = *(int*) (d3_ActiveCamera + 0x90);
 			next[1] = *(int*) (d3_ActiveCamera + 0x94);
 			next[2] = *(int*) (d3_ActiveCamera + 0x98);
-		} else if (idx == -1) {
+		}
+		else if (idx == -1) {
 			if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xb4), ref, 0.2f)) {
 				return;
 			}
@@ -135,7 +142,8 @@ void d3_UpdateCameraAtScreenEdges(void)
 			next[0] = *(int*) (d3_ActiveCamera + 0xc0);
 			next[1] = *(int*) (d3_ActiveCamera + 0xc4);
 			next[2] = *(int*) (d3_ActiveCamera + 0xc8);
-		} else if (idx == 1) {
+		}
+		else if (idx == 1) {
 			if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xcc), ref, 0.2f)) {
 				return;
 			}

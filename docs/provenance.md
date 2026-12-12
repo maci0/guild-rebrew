@@ -39794,3 +39794,9 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 
 - Decision owner: user. Kept the eight Gold function changes. Kept the shared worker-overlay body and verdicts from main because the incoming body removed the German addresses and required 40 bytes from a four-byte placeholder. Scoped the duel and entity-chain changes to Gold and retained the existing implementations for other editions. Kept the named weather globals and verified the Gold-specific sky offsets at 1,215/1,220 bytes (NEAR_MATCHING). Retained only new placeholders from the link logs and kept the client zlib providers from main.
 - Verification: seven Gold functions reproduced RELOC. The rebuilt English server matches the reference byte for byte. All-target lint matches main with zero errors and 24 existing warnings.
+
+## 2026-12-13: integrate measured branch improvements
+
+- Decision owner: user. Reviewed 385 versions of 71 functions across 13 sweep branches against `c3affe552`. Kept 52 function changes in 50 files. Preserved current names and operand bindings, including the native waypoint allocation breakpoint. The sortie branch supplied only generated graphs.
+- Evidence: the selected bodies gained 12,837 matching bytes across the measured client editions without a lower verdict or fewer matching bytes for any binding in a changed file. Nine stored verdicts rose. Rebrew recorded the measurements in the managed store.
+- Verification: both English clients link with their prior imports, the English server matches its reference byte for byte, and 270 tests pass. All-target lint reports zero errors and the same 24 warnings as the base.

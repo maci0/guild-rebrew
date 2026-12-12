@@ -13,7 +13,6 @@ char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix)
 	char* result;
 	int count;
 	int i;
-	int axis;
 
 	(void) object;
 	count = *(int*) (mesh + 8);
@@ -21,48 +20,77 @@ char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix)
 		return 0;
 	}
 	if (mesh[0x194]) {
-		for (axis = 0; axis < 3; axis++) {
-			low[axis] = 1.0e10f;
-			high[axis] = -1.0e10f;
-		}
-		slot = mesh + 0x1c;
-		for (i = 0; i < 3; i++) {
-			chain_ptr = *(char**) (slot + 0x68);
+		low[0] = 1.0e10f;
+		low[1] = 1.0e10f;
+		low[2] = 1.0e10f;
+		high[0] = -1.0e10f;
+		high[1] = -1.0e10f;
+		high[2] = -1.0e10f;
+		slot = mesh + 0x84;
+		for (i = 3; i != 0; i--) {
+			chain_ptr = *(char**) slot;
 			if (chain_ptr) {
-				frame = *(char**) (chain_ptr + 0x15c) + *(int*) slot * 0xc0;
-				for (axis = 0; axis < 3; axis++) {
-					if (*(float*) (frame + 0x3c + axis * 4) > low[axis]) {
-						low[axis] = *(float*) (frame + 0x3c + axis * 4);
-					}
+				frame = *(char**) (chain_ptr + 0x15c) + *(int*) (slot - 0x68) * 0xc0;
+				if (*(float*) (frame + 0x3c) > low[0]) {
+					low[0] = *(float*) (frame + 0x3c);
 				}
-				for (axis = 0; axis < 3; axis++) {
-					if (*(float*) (frame + 0x48 + axis * 4) < high[axis]) {
-						high[axis] = *(float*) (frame + 0x48 + axis * 4);
-					}
+				if (*(float*) (frame + 0x40) > low[1]) {
+					low[1] = *(float*) (frame + 0x40);
+				}
+				if (*(float*) (frame + 0x44) > low[2]) {
+					low[2] = *(float*) (frame + 0x44);
+				}
+				if (*(float*) (frame + 0x48) < high[0]) {
+					high[0] = *(float*) (frame + 0x48);
+				}
+				if (*(float*) (frame + 0x4c) < high[1]) {
+					high[1] = *(float*) (frame + 0x4c);
+				}
+				if (*(float*) (frame + 0x50) < high[2]) {
+					high[2] = *(float*) (frame + 0x50);
 				}
 			}
 			slot += 0x7c;
 		}
-		for (i = 0; i < 8; i++) {
-			corners[i][0] = (i & 1) ? high[0] : low[0];
-			corners[i][1] = (i & 2) ? high[1] : low[1];
-			corners[i][2] = (i & 4) ? high[2] : low[2];
-		}
-		output = result;
-		for (i = 0; i < 8; i++, output += 0x50) {
-			point = corners[i];
+		corners[0][0] = low[0];
+		corners[0][1] = low[1];
+		corners[0][2] = low[2];
+		corners[1][0] = high[0];
+		corners[1][1] = low[1];
+		corners[1][2] = low[2];
+		corners[2][0] = low[0];
+		corners[2][1] = high[1];
+		corners[2][2] = low[2];
+		corners[3][0] = high[0];
+		corners[3][1] = high[1];
+		corners[3][2] = low[2];
+		corners[4][0] = low[0];
+		corners[4][1] = low[1];
+		corners[4][2] = high[2];
+		corners[5][0] = high[0];
+		corners[5][1] = low[1];
+		corners[5][2] = high[2];
+		corners[6][0] = low[0];
+		corners[6][1] = high[1];
+		corners[6][2] = high[2];
+		corners[7][0] = high[0];
+		corners[7][1] = high[1];
+		corners[7][2] = high[2];
+		output = *(char**) mesh + count * 0x50;
+		point = corners[0];
+		for (i = 8; i != 0; i--, output += 0x50, point += 4) {
 			*(float*) output = point[2] * matrix[8] + point[1] * matrix[4] + point[0] * matrix[0] + matrix[12];
-			*(float*) (output + 4) = point[2] * matrix[9] + point[1] * matrix[5] + matrix[1] * point[0] + matrix[13];
-			*(float*) (output + 8) = point[2] * matrix[10] + point[1] * matrix[6] + matrix[2] * point[0] + matrix[14];
+			*(float*) (output + 4) = point[2] * matrix[9] + point[1] * matrix[5] + point[0] * matrix[1] + matrix[13];
+			*(float*) (output + 8) = point[2] * matrix[10] + point[1] * matrix[6] + point[0] * matrix[2] + matrix[14];
 		}
 	}
 	else {
-		output = result;
-		for (i = 0; i < 8; i++, output += 0x50) {
+		output = *(char**) mesh + count * 0x50;
+		for (i = 8; i != 0; i--, output += 0x50) {
 			point = *(float**) (output + 0x48);
-			*(float*) output = matrix[0] * point[0] + point[1] * matrix[4] + matrix[8] * point[2] + matrix[12];
-			*(float*) (output + 4) = matrix[1] * point[0] + point[1] * matrix[5] + matrix[9] * point[2] + matrix[13];
-			*(float*) (output + 8) = matrix[2] * point[0] + point[1] * matrix[6] + matrix[10] * point[2] + matrix[14];
+			*(float*) output = point[1] * matrix[4] + matrix[0] * point[0] + matrix[8] * point[2] + matrix[12];
+			*(float*) (output + 4) = point[2] * matrix[9] + point[1] * matrix[5] + matrix[1] * point[0] + matrix[13];
+			*(float*) (output + 8) = point[2] * matrix[10] + point[1] * matrix[6] + matrix[2] * point[0] + matrix[14];
 		}
 	}
 	result = *(char**) mesh + count * 0x50;

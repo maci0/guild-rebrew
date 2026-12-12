@@ -67,7 +67,7 @@ typedef struct D2_CONTROL_TL {
 /* ADDRESS: GOLDDE 0x00571100 */
 void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int a3)
 {
-	int v12[256];
+	char v12[256];
 	char v13[256];
 	char v11[4];
 	char v10[4];
@@ -86,27 +86,33 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	int rowIndex;
 	int i;
 	int count;
+	int savedRowCount;
 	ENTITY_SLOT* v5;
 
 	v2 = a1;
 	v19 = 0;
 	rowCount = 0;
 	v1 = (int*) a1[a1[0x4d] * 4 + 0xe];
-	count = gm_PowerOfTwoMasks[*v1];
-	v4 = &a1[0x51];
-	for (i = 0; i < count; i++) {
-		if (*(int*) (v1[4] + i * 0x44) != -1) {
-			v4[-1] = v1[4] + i * 0x44;
-			rowCount++;
-			v4[-2] = 0xffffffff;
-			*v4 = *(unsigned int*) (v1[4] + i * 0x44);
-			v4 += 3;
+	count = *(int*) ((char*) gm_PowerOfTwoMasks + *v1 * 4);
+	if (count > 0) {
+		v4 = &a1[0x51];
+		for (i = 0; i < count; i++) {
+			if (*(int*) (v1[4] + i * 0x44) != -1) {
+				v4[-1] = v1[4] + i * 0x44;
+				rowCount++;
+				v4 += 3;
+				v4[-2] = 0xffffffff;
+				v4[-3] = *(unsigned int*) (v4[-3]);
+			}
 		}
 	}
-	for (i = rowCount; i < 8; i++) {
-		a1[i * 3 + 0x50] = 0;
-		a1[i * 3 + 0x51] = 0xffffffff;
-		a1[i * 3 + 0x4f] = 0xffffffff;
+	savedRowCount = rowCount;
+	if (rowCount < 8) {
+		for (i = rowCount; i < 8; i++) {
+			a1[i * 3 + 0x50] = 0;
+			a1[i * 3 + 0x51] = 0xffffffff;
+			a1[i * 3 + 0x4f] = 0xffffffff;
+		}
 	}
 	a1[0x4e] = 0xffffffff;
 	if (a2 == (int) a1[0x4d]) {

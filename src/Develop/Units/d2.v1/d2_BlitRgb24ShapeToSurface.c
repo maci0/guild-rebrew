@@ -21,7 +21,6 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 	int v20;
 	int v21;
 
-
 	u8 v5;
 	u8 v6;
 	u8 v7;
@@ -35,11 +34,16 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 		if (*(u16*) (shape + 10) > 0) {
 			do {
 				v21 = 0;
-				v11 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 + ((v8 + y) * ((D2_SURFACE_RECORD*) surface)->f_10 + x) * 2);
+				v11 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 +
+							  ((v8 + y) * ((D2_SURFACE_RECORD*) surface)->f_10 + x) * 2);
 				if (*v13 > 0) {
 					do {
-						for (loopIndex = 0; loopIndex < (int) (*v15 / 3); loopIndex++) {
-							*v11 = 0;
+						loopIndex = 0;
+						if ((int) (*v15 / 3) > 0) {
+							do {
+								*v11 = 0;
+								loopIndex += 1;
+							} while (loopIndex < (int) (*v15 / 3));
 						}
 						loopIndex = 0;
 						v1 = (u32*) ((int) v11 + ((*v15 / 3) * 2));
@@ -52,7 +56,7 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 								v7 = *v9;
 								v9[-1] = v6 >> 3;
 								*v9 = v7 >> 3;
-								v10 = (((u16) (v5 >> 3) << 5 | (u16) (v6 >> 3)) << 5 | (u16) (v7 >> 3));
+								v10 = (((u16) (v9[-2]) << 5 | (u16) (v9[-1])) << 5 | (u16) (*v9));
 								words[loopIndex] = v10;
 								if (!v10) {
 									words[loopIndex] = 0x421;
@@ -88,11 +92,11 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 					if ((*v9) || (v9[1])) {
 						v5 = v9[1];
 						v6 = v9[2];
-						v7 = *v9 >> 3;
-						*v9 = v7;
+						v7 = *v9;
+						*v9 = v7 >> 3;
 						v9[1] = v5 >> 3;
 						v9[2] = v6 >> 3;
-						v10 = (((u16) v7 << 5 | (u16) (v5 >> 3)) << 5 | (u16) (v6 >> 3));
+						v10 = (((u16) (*v9) << 5 | (u16) (v9[1])) << 5 | (u16) (v9[2]));
 						*v18 = v10;
 						if (!v10) {
 							*v18 = 0x421;
