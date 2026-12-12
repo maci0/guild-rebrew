@@ -15535,6 +15535,3 @@ d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_1
 d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_1043298
 d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_10529c0
 d3_RasterizeTriangleSpans.c.obj : error LNK2001: unresolved external symbol _g_10529cc
-d2_UpdateWorkerOverlaySlots.c.obj : error LNK2001: unresolved external symbol _g_777cc0
-d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _gm_WeatherState
-gm_RefreshEntityChainStats.c.obj : error LNK2001: unresolved external symbol _g_a68d2c

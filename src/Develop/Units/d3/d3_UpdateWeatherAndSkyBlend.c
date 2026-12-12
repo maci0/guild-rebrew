@@ -17,23 +17,6 @@ extern unsigned char* d3_WeatherSkyLayer;
 extern unsigned char* d3_CloudSkyLayer;
 extern int d3_ActiveSky;
 
-struct gm_WeatherState_t {
-	int slots[0x18];
-	int b[0x18];
-	int pad[2];
-	float c[0x18];
-	float d[0x18];
-	int x;
-	int hour;
-	int rain;
-	int snow;
-};
-extern struct gm_WeatherState_t gm_WeatherState;
-#define W_HOUR gm_WeatherState.hour
-#define W_RAIN gm_WeatherState.rain
-#define W_SNOW gm_WeatherState.snow
-#define W_SLOTS gm_WeatherState.slots
-
 unsigned short gm_RandomMod(int);
 void d3_SetSnowEffectOptions(int, ...);
 void d3_SetRainEffectOptions(int, ...);
@@ -68,36 +51,36 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	int i;
 	char* name;
 
-	W_HOUR = gm_GameTimeHour & 0xffff;
-	if (W_SNOW != 0) {
-		d3_SetSnowEffectOptions(W_SNOW, 1, 1, W_SLOTS[W_HOUR], 1000);
+	gm_AppliedWeatherHour = gm_GameTimeHour & 0xffff;
+	if (d3_SnowEffect != 0) {
+		d3_SetSnowEffectOptions(d3_SnowEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour], 1000);
 	}
-	if (W_RAIN != 0) {
-		if (W_SNOW != 0) {
-			if (W_SLOTS[W_HOUR] & 1) {
-				d3_SetRainEffectOptions(W_RAIN, 1, 1, W_SLOTS[W_HOUR] / 5, 1000);
+	if (d3_RainEffect != 0) {
+		if (d3_SnowEffect != 0) {
+			if (gm_HourlyWeatherSlots[gm_AppliedWeatherHour] & 1) {
+				d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour] / 5, 1000);
 			} else {
-				d3_SetRainEffectOptions(W_RAIN, 1, 1, 0, 1000);
+				d3_SetRainEffectOptions(d3_RainEffect, 1, 1, 0, 1000);
 			}
 		} else {
-			d3_SetRainEffectOptions(W_RAIN, 1, 1, W_SLOTS[W_HOUR], 1000);
+			d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour], 1000);
 		}
 	}
-	f1 = gm_WeatherState.c[W_HOUR];
-	f2 = gm_WeatherState.d[W_HOUR];
-	lim = W_SLOTS[(W_HOUR + 0x17) % 0x18];
-	if (lim <= W_SLOTS[W_HOUR]) {
-		lim = W_SLOTS[W_HOUR];
+	f1 = g_7e4470[gm_AppliedWeatherHour];
+	f2 = g_7e44d0[gm_AppliedWeatherHour];
+	lim = gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 0x17) % 0x18];
+	if (lim <= gm_HourlyWeatherSlots[gm_AppliedWeatherHour]) {
+		lim = gm_HourlyWeatherSlots[gm_AppliedWeatherHour];
 	}
-	if (lim <= W_SLOTS[(W_HOUR + 1) % 0x18]) {
-		lim = W_SLOTS[(W_HOUR + 1) % 0x18];
+	if (lim <= gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 1) % 0x18]) {
+		lim = gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 1) % 0x18];
 	}
-	if (W_SNOW != 0) {
-		d3_SetSnowEffectOptions(W_SNOW, 1, 2, (int) ((double) -f1 * (double) lim * 2.0),
+	if (d3_SnowEffect != 0) {
+		d3_SetSnowEffectOptions(d3_SnowEffect, 1, 2, (int) ((double) -f1 * (double) lim * 2.0),
 		             (int) ((double) -f2 * (double) lim * 2.0), 1000);
 	}
-	if (W_RAIN != 0) {
-		d3_SetRainEffectOptions(W_RAIN, 1, 2, (int) ((double) -f1 * (double) lim * 0.5),
+	if (d3_RainEffect != 0) {
+		d3_SetRainEffectOptions(d3_RainEffect, 1, 2, (int) ((double) -f1 * (double) lim * 0.5),
 		             (int) ((double) -f2 * (double) lim * 0.5), 1000);
 	}
 	if (d3_ActiveSky == 0) {

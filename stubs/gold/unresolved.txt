@@ -13038,7 +13038,6 @@ d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_6f4ee8
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_f8a674
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_f8a676
 d3_LoadAnimatedTextureFrames.c.obj : error LNK2001: unresolved external symbol _d3_NextTextureId
-d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _gm_WeatherState
 gm_RefreshEntityChainStats.c.obj : error LNK2001: unresolved external symbol _g_a68d2c
 gm_ResolveHeadIconSlots.c.obj : error LNK2001: unresolved external symbol _g_6f1b90
 gm_ResolveHeadIconSlots.c.obj : error LNK2001: unresolved external symbol _g_6f1b94

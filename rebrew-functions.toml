@@ -663103,43 +663103,38 @@ file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
 symbol = "_d2_UpdateWorkerOverlaySlots"
 name = "d2_UpdateWorkerOverlaySlots"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-12T16:04:43+00:00"
-status = "RELOC"
-similarity = 91.40625
+updated_by = "rehome"
+updated_at = "2026-12-02T09:00:31+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Application code — pending per-function decompilation"
+similarity = 74.193548
 
 ["GOLDTL.0x005b6130".verification]
-source_hash = "4e047f5203e5332cf1ce79a5e3cdccfd62d21e2279ca24abcd5fc6268de56316"
+source_hash = "ea178a7c658d4f7133e4042165b7dff3db81e11f8a2657c3466e91adb4a717b8"
 reference_hash = "ec166fb35782c0dce3dc67e07833ea0d3febc3b9bc39fb5652918d20bb273feb"
 reference_size = "459"
 headers_hash = "c672330ae7138a0689b9783ccc28d25dc0f5625eb22d06d76822413ab7a937bf"
-compiler_hash = "1897eb983e5ca7bd3bb77214becc782ecab7639d626875f19bf119f539ef6d66"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5b6130"
 context_hash = ""
 defines = "(none)"
-input_hash = "5c0aaa98a5a0959f81369850b8c8191d3818f80b09ad429b1902e14eb83513ec"
-aligned_pairs = 117
+input_hash = "c42c1e815f61678a906b1dcff29dbedbe9b664334c254fe3edb81d002d762eb5"
+aligned_pairs = 92
 target_instructions = 128
-candidate_instructions = 128
-hunks = 11
-similarity = 91.40625
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-12T16:04:43+00:00"
+candidate_instructions = 120
+hunks = 20
+similarity = 74.193548
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-12T00:55:29+00:00"
 
 [["GOLDTL.0x005b6130".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T04:06:05.045861+00:00"
-updated_by = "test"
-
-[["GOLDTL.0x005b6130".status_history]]
-old_status = "SIZE_MISMATCH"
-new_status = "RELOC"
-changed_at = "2026-12-12T16:04:43.156807+00:00"
 updated_by = "test"
 ["GOLDTL.0x0063c6eb"]
 size = 460
@@ -850428,35 +850423,35 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x005301d0"]
 size = 1220
 updated_by = "test"
-updated_at = "2026-12-12T16:03:49+00:00"
+updated_at = "2026-12-12T16:39:21+00:00"
 file = "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c"
 name = "d3_UpdateWeatherAndSkyBlend"
 symbol = "_d3_UpdateWeatherAndSkyBlend"
 kind = "FUNCTION"
-status = "RELOC"
-similarity = 98.055555
+status = "NEAR_MATCHING"
+similarity = 97.777777
 
 ["GOLD.0x005301d0".verification]
-source_hash = "62a25ebf4d9094ee0835820e7ab5b980c610e02cde1f69b54cae814256c8177d"
+source_hash = "e3a2a17b261ac8705c449e7f8e0e2b5453e5b8541577dd5199d3e2efed1242e4"
 reference_hash = "fc0564ab782d46710e72ec12745d2589ef1d734992072294cf18f54d9d71f3c4"
 reference_size = "1220"
 headers_hash = "e41ed2540641b1ad06ce992265df12105c254908875bdf04583e09d4b4bdbab3"
-compiler_hash = "59edf348e8e863f4e92124f0e5234dc4e43c76063be2add8a0a88bd5bf412a2d"
+compiler_hash = "432f885aa3fe1527828ea716b5d25c29979dfe1057d5141b8b7542de26464c20"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5301d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "327166b77cef906a293f8184aa4c5c8853e9e0af0fb7dc45e56350eeaa63b543"
-aligned_pairs = 353
+input_hash = "0cd2494bbde059eb1ab78a62e75a9d565d290c6067458b6801037afd3c26f30c"
+aligned_pairs = 352
 target_instructions = 360
 candidate_instructions = 360
-hunks = 6
-similarity = 98.055555
-status = "RELOC"
+hunks = 8
+similarity = 97.777777
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-12T16:03:49+00:00"
+measured_at = "2026-12-12T16:39:21+00:00"
 
 [["GOLD.0x005301d0".binding_history]]
 action = "retire"
@@ -850528,6 +850523,12 @@ kind = "FUNCTION"
 old_status = "NEAR_MATCHING"
 new_status = "RELOC"
 changed_at = "2026-12-12T16:03:49.849960+00:00"
+updated_by = "test"
+
+[["GOLD.0x005301d0".status_history]]
+old_status = "RELOC"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-12T16:39:21.915291+00:00"
 updated_by = "test"
 ["GOLD.0x00595ae0"]
 size = 1222
