@@ -17,6 +17,23 @@ extern unsigned char* d3_WeatherSkyLayer;
 extern unsigned char* d3_CloudSkyLayer;
 extern int d3_ActiveSky;
 
+struct gm_WeatherState_t {
+	int slots[0x18];
+	int b[0x18];
+	int pad[2];
+	float c[0x18];
+	float d[0x18];
+	int x;
+	int hour;
+	int rain;
+	int snow;
+};
+extern struct gm_WeatherState_t gm_WeatherState;
+#define W_HOUR gm_WeatherState.hour
+#define W_RAIN gm_WeatherState.rain
+#define W_SNOW gm_WeatherState.snow
+#define W_SLOTS gm_WeatherState.slots
+
 unsigned short gm_RandomMod(int);
 void d3_SetSnowEffectOptions(int, ...);
 void d3_SetRainEffectOptions(int, ...);
@@ -27,7 +44,14 @@ void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 #define ADDR_6A2600 0x64cb38
 #define ADDR_6A2730 0x64cc68
 #define ADDR_6A2818 0x64cd50
+#define SKY_STATE 0x2a
+#elif defined(REBREW_GOLD)
+#define ADDR_6A2600 0x6238b0
+#define ADDR_6A2730 0x6239e0
+#define ADDR_6A2818 0x623ac8
+#define SKY_STATE 0x26
 #else
+#define SKY_STATE 0x2a
 #define ADDR_6A2600 0x6a2600
 #define ADDR_6A2730 0x6a2730
 #define ADDR_6A2818 0x6a2818
@@ -44,36 +68,36 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	int i;
 	char* name;
 
-	gm_AppliedWeatherHour = gm_GameTimeHour & 0xffff;
-	if (d3_SnowEffect != 0) {
-		d3_SetSnowEffectOptions(d3_SnowEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour], 1000);
+	W_HOUR = gm_GameTimeHour & 0xffff;
+	if (W_SNOW != 0) {
+		d3_SetSnowEffectOptions(W_SNOW, 1, 1, W_SLOTS[W_HOUR], 1000);
 	}
-	if (d3_RainEffect != 0) {
-		if (d3_SnowEffect != 0) {
-			if (gm_HourlyWeatherSlots[gm_AppliedWeatherHour] & 1) {
-				d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour] / 5, 1000);
+	if (W_RAIN != 0) {
+		if (W_SNOW != 0) {
+			if (W_SLOTS[W_HOUR] & 1) {
+				d3_SetRainEffectOptions(W_RAIN, 1, 1, W_SLOTS[W_HOUR] / 5, 1000);
 			} else {
-				d3_SetRainEffectOptions(d3_RainEffect, 1, 1, 0, 1000);
+				d3_SetRainEffectOptions(W_RAIN, 1, 1, 0, 1000);
 			}
 		} else {
-			d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour], 1000);
+			d3_SetRainEffectOptions(W_RAIN, 1, 1, W_SLOTS[W_HOUR], 1000);
 		}
 	}
-	f1 = g_7e4470[gm_AppliedWeatherHour];
-	f2 = g_7e44d0[gm_AppliedWeatherHour];
-	lim = gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 0x17) % 0x18];
-	if (lim <= gm_HourlyWeatherSlots[gm_AppliedWeatherHour]) {
-		lim = gm_HourlyWeatherSlots[gm_AppliedWeatherHour];
+	f1 = gm_WeatherState.c[W_HOUR];
+	f2 = gm_WeatherState.d[W_HOUR];
+	lim = W_SLOTS[(W_HOUR + 0x17) % 0x18];
+	if (lim <= W_SLOTS[W_HOUR]) {
+		lim = W_SLOTS[W_HOUR];
 	}
-	if (lim <= gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 1) % 0x18]) {
-		lim = gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 1) % 0x18];
+	if (lim <= W_SLOTS[(W_HOUR + 1) % 0x18]) {
+		lim = W_SLOTS[(W_HOUR + 1) % 0x18];
 	}
-	if (d3_SnowEffect != 0) {
-		d3_SetSnowEffectOptions(d3_SnowEffect, 1, 2, (int) ((double) -f1 * (double) lim * 2.0),
+	if (W_SNOW != 0) {
+		d3_SetSnowEffectOptions(W_SNOW, 1, 2, (int) ((double) -f1 * (double) lim * 2.0),
 		             (int) ((double) -f2 * (double) lim * 2.0), 1000);
 	}
-	if (d3_RainEffect != 0) {
-		d3_SetRainEffectOptions(d3_RainEffect, 1, 2, (int) ((double) -f1 * (double) lim * 0.5),
+	if (W_RAIN != 0) {
+		d3_SetRainEffectOptions(W_RAIN, 1, 2, (int) ((double) -f1 * (double) lim * 0.5),
 		             (int) ((double) -f2 * (double) lim * 0.5), 1000);
 	}
 	if (d3_ActiveSky == 0) {
@@ -81,7 +105,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	}
 	f = (sqrt(f1 * f1 + f2 * f2) * (lim + 0x96) * 0.125);
 
-	if (d3_WeatherSkyLayer[0x2a] == 0) {
+	if (d3_WeatherSkyLayer[SKY_STATE] == 0) {
 		if (lim < 0x32) {
 			i = (unsigned int) gm_RandomMod(4);
 			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
@@ -107,7 +131,7 @@ void d3_UpdateWeatherAndSkyBlend(void)
 		((int*) d3_WeatherSkyLayer)[5] = *(int*) (name + 0x48);
 		d3_SetSkyLayerTransition((void*) d3_ActiveSky, d3_WeatherSkyLayer, 0xff, 1500.0f);
 	}
-	if (d3_WeatherSkyLayer[0x2a] == 0xff) {
+	if (d3_WeatherSkyLayer[SKY_STATE] == 0xff) {
 		if (lim < 0x32) {
 			i = (unsigned int) gm_RandomMod(4);
 			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {

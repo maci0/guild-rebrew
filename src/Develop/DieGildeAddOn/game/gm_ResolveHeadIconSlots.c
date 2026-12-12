@@ -1,54 +1,60 @@
 #include <stdio.h>
 #include <string.h>
 
-/* Resolves the four head icon slots (+0x34..+0x40) from the name at +4:
- * "<base>_HEAD<i>_<suffix>_ICON.bmp" first, then "<base>_HEAD<i>_ICON.bmp",
- * each matched case-insensitively against the 0x30-byte icon table
- * (count at 0x6f1b90, entries at 0x6f1b94); 0xff when neither is found. */
+extern int g_6f1b90;
+extern char *g_6f1b94;
 
+typedef struct HEAD_SET {
+	int field_0;
+	char name[0x30];
+	int head[4];
+} HEAD_SET;
+
+int _strcmpi(const char *a, const char *b);
 /* ADDRESS: GOLD 0x004fb620 */
-void gm_ResolveHeadIconSlots(char* p)
+void gm_ResolveHeadIconSlots(HEAD_SET *hs)
 {
 	char file[0x80];
 	char base[0x80];
 	char suffix[0x80];
-	int* slot;
-	char* sep;
-	char* e;
-	int i;
+	char *sep;
 	int j;
-	int off;
+	int i;
+	int *slot;
 
-	slot = (int*) (p + 0x34);
-	if (*slot != 0xff)
+	if (hs->head[0] != 0xff) {
 		return;
-	strcpy(base, p + 4);
+	}
+	strcpy(base, hs->name);
 	sep = strrchr(base, '_');
 	if (sep != 0) {
 		strcpy(suffix, sep + 1);
 		*sep = 0;
 	}
-	for (i = 0; i < 4; i++, slot++) {
+	for (i = 0, slot = hs->head; i < 4; i++, slot++) {
 		sprintf(file, "%s_HEAD%i_%s_ICON.bmp", base, i, suffix);
 		*slot = 0xff;
-		for (j = 0, off = 0; j < *(int*) 0x6f1b90; j++, off += 0x30) {
-			e = (char*) (*(int*) 0x6f1b94 + off);
-			if (*e == 0)
+		for (j = 0; j < g_6f1b90; j++) {
+			if (g_6f1b94[j * 0x30] == 0) {
 				break;
-			if (strcmpi(file, e) == 0)
-				goto found;
+			}
+			if (_strcmpi(file, &g_6f1b94[j * 0x30]) == 0) {
+				*slot = j;
+				goto next;
+			}
 		}
 		sprintf(file, "%s_HEAD%i_ICON.bmp", base, i);
 		*slot = 0xff;
-		for (j = 0, off = 0; j < *(int*) 0x6f1b90; j++, off += 0x30) {
-			e = (char*) (*(int*) 0x6f1b94 + off);
-			if (*e == 0)
+		for (j = 0; j < g_6f1b90; j++) {
+			if (g_6f1b94[j * 0x30] == 0) {
 				break;
-			if (strcmpi(file, e) == 0)
-				goto found;
+			}
+			if (_strcmpi(file, &g_6f1b94[j * 0x30]) == 0) {
+				*slot = j;
+				goto next;
+			}
 		}
-		continue;
-found:
-		*slot = j;
+	next:
+		;
 	}
 }

@@ -24,6 +24,7 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 #endif
 extern Tex_102d278 g_102d278[];
+extern Tex_102d278 g_fa6158[];
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
@@ -85,8 +86,8 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 	*(short*) ((char*) &d2_Controls[id] + 0x24) = (par->height + par->top);
 	*(short*) ((char*) &d2_Controls[id] + 0x1e) = par->left;
 	*(short*) ((char*) &d2_Controls[id] + 0x20) = (par->left + par->width);
-	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0] = par->f27c;
-	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0x24 / 4] = par->left - *(short*) ((char*) &d2_Controls[id] + 0x10) - par->f12 + par->width;
+	g_fa6158[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0] = par->f27c;
+	g_fa6158[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0x24 / 4] = par->left - *(short*) ((char*) &d2_Controls[id] + 0x10) - par->f12 + par->width;
 	par->children[par->count] = id;
 	par->count++;
 	return id;

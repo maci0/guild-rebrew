@@ -13,11 +13,16 @@ int d3_ResolveTexturePath(char*);
 /* ADDRESS: GOLD 0x00460370 */
 void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigned int flags, unsigned int flags2)
 {
+	typedef struct {
+		unsigned short a;
+		unsigned char fl;
+		unsigned char b;
+	} D3StyleVal;
 	char name[0x100];
 	char buf2[0x40];
 	char buf1[0x40];
 	char buf0[0x40];
-	unsigned int outStyle;
+	D3StyleVal out;
 	char found;
 	char* p;
 	char* q;
@@ -26,6 +31,7 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigne
 	int n;
 	SCENE_RESOURCE* e;
 	unsigned int k;
+	extern int d3_NextTextureId;
 
 	found = 0;
 	strcpy(buf0, t->name);
@@ -33,16 +39,17 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigne
 	strcpy(buf2, buf0);
 	strupr(buf2);
 	i = strlen(buf0);
-	while (isdigit((unsigned char) buf0[--i]) && i > 0) {
+	while (isdigit(buf0[--i]) && i > 0) {
 		found = 1;
 	}
 	len = strlen(buf0);
 	if (i < len - 1 && i > 1 && buf2[i - 1] == 'A' && buf2[i - 2] == '_'
 	    && found != 0) {
 		n = atoi(&buf0[i + 1]);
-		if (n == 0 || (style & 0x40000) != 0) {
-			outStyle = style | 0x40000;
-			t->id = *(int*) 0xfb91a0;
+		if (n == 0 || (((D3StyleVal*)&style)->fl & 4) != 0) {
+			out = *(D3StyleVal*)&style;
+			out.fl |= 4;
+			t->id = d3_NextTextureId;
 			t->byte71 = n;
 			buf1[i + 1] = 0;
 			p = (char*) d3_ResolveTexturePath(buf0);
@@ -52,19 +59,22 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigne
 					*q = 0;
 				}
 				sprintf(name, "%s/%s%i.bmp", p, buf1, n + 1);
-				if (vfs_FileExists(name) != 0) {
+				if ((char) vfs_FileExists(name) != 0) {
 					sprintf(name, "%s%i", buf1, n + 1);
-					d3_LoadTexture(name, outStyle, flags, flags2);
+					d3_LoadTexture(name, *(unsigned int*)&out, flags, flags2);
 				} else {
 					e = d3_TextureBank;
-					for (k = 0; k < d3_TextureBankCount; k++, e++) {
-						if (e->level > 0 && e->id == *(int*) 0xfb91a0) {
+					k = 0;
+					while (k < d3_TextureBankCount) {
+						if (e->level > 0 && e->id == d3_NextTextureId) {
 							if (strstr(e->name, buf1) != 0) {
-								e->byte70 = (n + 1);
+								e->byte70 = n + 1;
 							}
 						}
+						k++;
+						e++;
 					}
-					(*(int*) 0xfb91a0)++;
+					d3_NextTextureId++;
 				}
 			}
 		}
