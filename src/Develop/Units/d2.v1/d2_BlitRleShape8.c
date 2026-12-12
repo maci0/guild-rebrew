@@ -3,42 +3,36 @@ extern int d2_RenderSurfaceWidth;
 
 void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 {
-	int pitch;
-	short sw;
-	unsigned short sh;
-	int clipTop;
-	int over;
+	int stride;
 	unsigned int rows;
 	int* src;
 	char* dst;
 	int spans;
 	unsigned int cnt;
+	int clipTop;
 
-	sh = ((unsigned short*) shape)[5];
-	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	if (y + ((unsigned short*) shape)[5] <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
 		return;
 	}
-	sw = ((short*) shape)[3];
-	pitch = d2_RenderSurfaceWidth;
-	*(unsigned int*) 0xf8a118 = sh;
+	stride = d2_RenderSurfaceWidth - ((short*) shape)[3];
+	*(unsigned int*) 0xf8a118 = ((unsigned short*) shape)[5];
 	*(int*) 0x5feee0 = 0x32;
 	clipTop = *(int*) 0x6f045c - y;
-	if (clipTop >= 1) {
+	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) ((char*) shape + ((unsigned short*) shape)[0x15] + clipTop * 4);
-		*(unsigned int*) 0xf8a118 = (unsigned int) sh - (unsigned int) clipTop;
+		*(unsigned int*) 0xf8a118 -= clipTop;
 		y = *(int*) 0x6f045c;
 	}
-	over = (y + (int) ((short*) shape)[5]) - *(int*) 0x5fed60;
-	if (over > 0) {
-		*(int*) 0xf8a118 -= over;
+	if (y + ((unsigned short*) shape)[5] - *(int*) 0x5fed60 > 0) {
+		*(unsigned int*) 0xf8a118 -= y + ((unsigned short*) shape)[5] - *(int*) 0x5fed60;
 	}
 	rows = *(unsigned int*) 0xf8a118;
 	if (rows == 0) {
 		return;
 	}
-	dst = (char*) (dstBase + x + pitch * y);
-	*(unsigned short*) 0x6f044c = sw;
-	*(unsigned short*) 0x6f044e = sh;
+	dst = (char*) (dstBase + x + (unsigned int) d2_RenderSurfaceWidth * y);
+	*(unsigned short*) 0x6f044c = ((short*) shape)[3];
+	*(unsigned short*) 0x6f044e = ((unsigned short*) shape)[5];
 	src = (int*) ((char*) shape + *(int*) 0x5feee0);
 	do {
 		spans = *src++;
@@ -58,7 +52,7 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 			}
 			spans--;
 		} while (spans != 0);
-		dst += (pitch - (int) sw);
+		dst += stride;
 		rows--;
 	} while (rows != 0);
 }

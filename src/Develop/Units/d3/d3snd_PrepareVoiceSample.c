@@ -38,7 +38,6 @@ int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 	char num[0x14];
 	char tmp[0x10];
 	char buf[0x104];
-	int res;
 
 	if (d3snd_SoundEnabled == 0) {
 		return 0;
@@ -47,50 +46,56 @@ int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 		if (code >= 0x300 || code < 0) {
 			if (code == -2) {
 				memcpy(num, str_voice_suffix_W1, 4);
-			} else if (code == -1) {
+			}
+			else if (code == -1) {
 				memcpy(num, str_voice_suffix_W2, 4);
-			} else if (code == -5) {
+			}
+			else if (code == -5) {
 				memcpy(num, str_voice_suffix_M1, 4);
-			} else if (code == -4) {
+			}
+			else if (code == -4) {
 				memcpy(num, str_voice_suffix_M2, 4);
-			} else if (code == -3) {
+			}
+			else if (code == -3) {
 				memcpy(num, str_voice_suffix_M3, 4);
-			} else if (code == -6) {
+			}
+			else if (code == -6) {
 				memcpy(num, str_voice_suffix_HS, 4);
-			} else if (code == -8) {
+			}
+			else if (code == -8) {
 				num[0] = str_empty;
 			}
-
-
-		} else {
-			if (gm_EntitySlotTable[code].type == 1) {
-				sprintf(num, str_voice_suffix_W_fmt, (gm_EntitySlotTable[code].value & 1) + 1);
-			} else if (gm_EntitySlotTable[code].type == 0) {
-				sprintf(num, str_voice_suffix_M_fmt, gm_EntitySlotTable[code].value % 3 + 1);
+		}
+		else {
+			code = (int) &gm_EntitySlotTable[code];
+			if (((VOICE_ENTITY_RECORD*) code)->type == 1) {
+				sprintf(num, str_voice_suffix_W_fmt, (((VOICE_ENTITY_RECORD*) code)->value & 1) + 1);
 			}
-
-
+			else if (((VOICE_ENTITY_RECORD*) code)->type == 0) {
+				sprintf(num, str_voice_suffix_M_fmt, ((VOICE_ENTITY_RECORD*) code)->value % 3 + 1);
+			}
 		}
 		sprintf(buf, str_s_s_2, text, num);
-		res = sb_IsSampleType2(bank, buf);
-		if (variation >= 0 && res == 0) {
+		code = sb_IsSampleType2(bank, buf);
+		if (variation >= 0 && code == 0) {
 			sprintf(tmp, str_fmt_02i, variation);
 			strcat(num, tmp);
 		}
 		sprintf(buf, str_s_s_2, text, num);
-		if (res != 0 && variation >= 0) {
-			res = sb_PreparePrioritizedVoice(bank, buf, variation);
-			if (res == 0) {
+		if (code != 0 && variation >= 0) {
+			bank = sb_PreparePrioritizedVoice(bank, buf, variation);
+			if (bank == 0) {
 				sprintf(buf, str_Voicesample_not_found_variation, text, variation);
 			}
-			return res;
+			return bank;
 		}
-	} else {
+	}
+	else {
 		sprintf(buf, text);
 	}
-	res = sb_PrepareVoice(bank, buf);
-	if (res == 0) {
+	bank = sb_PrepareVoice(bank, buf);
+	if (bank == 0) {
 		sprintf(buf, str_Voicesample_not_found, text);
 	}
-	return res;
+	return bank;
 }

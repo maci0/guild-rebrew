@@ -8,10 +8,7 @@ unsigned short d2_GetBardPoemTextId(unsigned short a0, unsigned short a1)
 	unsigned short v;
 	BARD_EVENT* r;
 
-	v = a1;
-	if (v >= 9) {
-		v = 9;
-	}
+	v = a1 >= 9 ? 9 : a1;
 	r = gm_GetBardEventEntry(a0);
 	if (r != 0) {
 		if (r->f_8 == 0) {
@@ -19,5 +16,5 @@ unsigned short d2_GetBardPoemTextId(unsigned short a0, unsigned short a1)
 		}
 		return v + 0x1e35;
 	}
-	return a1;
+	return *(volatile unsigned short*) &a1;
 }

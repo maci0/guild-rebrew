@@ -83,8 +83,6 @@ void ob_HandleBepflanzung(char* gebaeude)
 	unsigned short* v26;
 	int v3;
 
-
-
 	int v33;
 	unsigned int v34;
 	int v35;
@@ -103,17 +101,15 @@ void ob_HandleBepflanzung(char* gebaeude)
 	float place[4];
 	unsigned char color[4];
 
-
 	char v14[256];
 	char v15[256];
-
 
 	v40 = *(unsigned int*) (gebaeude + 0x71);
 	v33 = -1;
 	v24 = -1;
 	v17 = 0;
-	v6 = 0;
 	v16 = 0;
+	v6 = 0;
 	pick[0] = 0.0f;
 	pick[1] = 0.0f;
 	pick[2] = 0.0f;
@@ -141,7 +137,7 @@ void ob_HandleBepflanzung(char* gebaeude)
 	if (!v17) {
 		return;
 	}
-	v4 = gm_QueryEntities(*(unsigned int*) ((char*) v17 + 0x14), 1, 4, 0x17);
+	v4 = gm_QueryEntities(*(unsigned int*) (v17 + 0x14), 1, 4, 0x17);
 	if (v4) {
 		do {
 			v7[v16] = *v4;
@@ -161,14 +157,14 @@ void ob_HandleBepflanzung(char* gebaeude)
 	v17 = 0;
 	if (v16 > 0) {
 		do {
-			v16 = d2_AddElementToWindow(0x1a, v17 * 0x32, v7[v17] + 0xdf,
-				d2_CurrentWindowId);
+			v16 = d2_AddElementToWindow(0x1a, v17 * 0x32, v7[v17] + 0xdf, d2_CurrentWindowId);
 			v8[v17] = v16;
 			if (v24 == -1) {
 				v24 = d2_CreateRadioGroup(1, v16);
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[v16].value_038) = 1;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[v16].value_03c) = 1;
-			} else {
+			}
+			else {
 				d2_AddToRadioGroup(v24, v16);
 			}
 			v17 += 1;
@@ -177,13 +173,10 @@ void ob_HandleBepflanzung(char* gebaeude)
 	}
 	v35 = v24 * 0x23;
 	for (;;) {
-		v18 = d3_PickFloorPoint(d3_CurrentFloor, io_ActiveCursorX,
-			io_ActiveCursorY, 30.0f, pick);
+		v18 = d3_PickFloorPoint(d3_CurrentFloor, io_ActiveCursorX, io_ActiveCursorY, 30.0f, pick);
 		if (v18 != 0xffffffff && v6) {
-			v19 = v18 & 0xffff;
-			v16 = (int) v18 >> 0x10;
-			v37 = v16;
-			v34 = v19;
+			v34 = v18 & 0xffff;
+			v37 = (int) v18 >> 0x10;
 			D3DXMatrixTranspose(matrix, (float*) (d3_ActiveCamera + 0x18c));
 			world[0] = matrix[0] * pick[0] + (matrix[4] * pick[1] + matrix[8] * pick[2]);
 			world[1] = matrix[9] * pick[2] + matrix[5] * pick[1] + matrix[1] * pick[0];
@@ -192,10 +185,8 @@ void ob_HandleBepflanzung(char* gebaeude)
 			world[1] += *(float*) (d3_ActiveCamera + 0x50);
 			world[2] += *(float*) (d3_ActiveCamera + 0x54);
 			d3_SetNodePosition(v6, world);
-			if (*(unsigned char*) (*(int*) d3_CurrentFloor * v16
-					+ *(int*) (d3_CurrentFloor + 0x14) + v19) == v36
-				&& (v16 = plt_CheckZoneAvailability(v40, v19, v16,
-						(unsigned char) ((char*) v26)[0x42])) != 0) {
+			if (*(unsigned char*) (*(int*) d3_CurrentFloor * v37 + *(int*) (d3_CurrentFloor + 0x14) + v34) == v36 &&
+				(v16 = plt_CheckZoneAvailability(v40, v34, v37, (unsigned char) ((char*) v26)[0x42])) != 0) {
 				v16 = v25;
 				v1 = 1;
 				d3_SetSubtreeColor(v6, 0, 0, 0);
@@ -216,8 +207,7 @@ void ob_HandleBepflanzung(char* gebaeude)
 		}
 		v4 = v26;
 		if (io_LeftButtonClicked && v18 != 0xffffffff && v1) {
-			v20 = cm_SendChainRecordLookup(*(unsigned int*) (gebaeude + 1),
-				v34, v37, *v26, 0, 0xffffffff);
+			v20 = cm_SendChainRecordLookup(*(unsigned int*) (gebaeude + 1), v34, v37, *v26, 0, 0xffffffff);
 			v17 = cm_GetCommandStatus(v20);
 			while (!v17) {
 				main_RunFrameLoop(0, 0x677c7);
@@ -230,9 +220,12 @@ void ob_HandleBepflanzung(char* gebaeude)
 				if (v3 <= 0x400) {
 					v3 = 0x400;
 				}
-				cm_RequestMoveCredits(0xffffffff,
-					*(unsigned int*) (gm_LocalPlayerSlot * 0x21c
-						+ gm_EntityIdField), gm_ActiveTownIndex, v3);
+				cm_RequestMoveCredits(
+					0xffffffff,
+					*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),
+					gm_ActiveTownIndex,
+					v3
+				);
 				init_SetPflanzenMap(v17, 0);
 				v17 = *(int*) ((char*) v17 + 0x14);
 				if (v17) {
@@ -280,13 +273,10 @@ void ob_HandleBepflanzung(char* gebaeude)
 			if (v6) {
 				d3_DestroyObject(v6);
 			}
-			sprintf(v14, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath,
-				&v4[1]);
+			sprintf(v14, "%svegetation/*pfl_%s_04.ogr", d3_GroupsPath, &v4[1]);
 			v6 = ((int (*)(char* a, int b, int c)) d3_LoadObjectFile)(v14, 0, 0);
 			if (!v6) {
-				sprintf(v15,
-					"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...",
-					v14);
+				sprintf(v15, "ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...", v14);
 				ReportClientMessage(v15);
 				d2_DialogCloseRequested = 1;
 			}
@@ -294,11 +284,9 @@ void ob_HandleBepflanzung(char* gebaeude)
 				memset(color, 0, 4);
 				color[2] = 1;
 				color[0] = 0xdc;
-				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 =
-					((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 & 0x7f;
+				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 = ((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 & 0x7f;
 				d3_VisitObjectAttachments(v6, (int) color);
-				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 =
-					((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 | 0x80;
+				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 = ((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 | 0x80;
 			}
 			v33 = v23;
 		}

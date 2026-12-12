@@ -67,40 +67,40 @@ typedef struct D2_CONTROL_TL {
 /* ADDRESS: GOLDDE 0x00571100 */
 void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int a3)
 {
-	int v12[256];
+	char v12[256];
 	char v13[256];
 	char v11[4];
 	char v10[4];
 	char v9[4];
 	int* v1;
-	int* v15;
 	unsigned int* v2;
 	unsigned int* v4;
 	unsigned int v6;
-	unsigned int v19;
 	int v17;
 	int v14;
 	int v7;
 	int v8;
 	int rowCount;
 	int rowIndex;
+	unsigned int v19;
 	int i;
 	int count;
+	int* v15;
 	ENTITY_SLOT* v5;
 
 	v2 = a1;
 	v19 = 0;
-	rowCount = 0;
 	v1 = (int*) a1[a1[0x4d] * 4 + 0xe];
 	count = gm_PowerOfTwoMasks[*v1];
 	v4 = &a1[0x51];
+	rowCount = 0;
 	for (i = 0; i < count; i++) {
 		if (*(int*) (v1[4] + i * 0x44) != -1) {
 			v4[-1] = v1[4] + i * 0x44;
 			rowCount++;
-			v4[-2] = 0xffffffff;
-			*v4 = *(unsigned int*) (v1[4] + i * 0x44);
 			v4 += 3;
+			v4[-5] = 0xffffffff;
+			v4[-3] = *(unsigned int*) (v1[4] + i * 0x44);
 		}
 	}
 	for (i = rowCount; i < 8; i++) {
@@ -120,10 +120,10 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	io_AppendText(str_dollar_C);
 	d2_CreateWindowScrollbar(0, 0, v2[6], v2[3], HIRE_HEIGHT(v2[3]), (int*) v11, (int*) v10, (int*) v9);
 	d2_SetForm(*v2, 3);
+	v15 = (int*) &v2[0x50];
 	rowIndex = 0;
 	if (rowCount > 0) {
 		v17 = a3 == 0;
-		v15 = (int*) &v2[0x50];
 		do {
 			v14 = v2[3];
 			v8 = (HIRE_WIDTH(v14) - (int) *(short*) ((int) d2_FileObjTable + 0x2399c)) / 2;

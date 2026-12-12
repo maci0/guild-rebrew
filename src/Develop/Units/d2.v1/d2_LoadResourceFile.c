@@ -39,6 +39,7 @@ int d2_LoadResourceFile(char* path, char* name)
 	int index;
 	int save;
 	int i;
+	int kind;
 
 	f = fopen(path, str_rb);
 	fseek(f, 0, 2);
@@ -48,15 +49,15 @@ int d2_LoadResourceFile(char* path, char* name)
 	fread(buf, size, 1, f);
 	save = index = d2_ResourceCount;
 	((VfsEntry*) d2_FileObjTable)[index].kind = d2_GetResourceKind(buf) & 0xff;
-	i = ((VfsEntry*) d2_FileObjTable)[index].kind;
-	if (i == 1 || i == 5 || i == 4 || i == 8) {
+	kind = ((VfsEntry*) d2_FileObjTable)[index].kind;
+	if (kind == 1 || kind == 5 || kind == 4 || kind == 8) {
 		D2_SHAPE_ENTRY* p;
 		p = d2_GetBankEntry(buf, 0);
 		((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
 		((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
 		((VfsEntry*) d2_FileObjTable)[index].parent = index;
 	}
-	if (i == 0x11) {
+	if (kind == 0x11) {
 		((VfsEntry*) d2_FileObjTable)[index].w50 = *(short*) (buf + 0xc);
 		((VfsEntry*) d2_FileObjTable)[index].w52 = *(short*) (buf + 0xe);
 	}
@@ -66,17 +67,22 @@ int d2_LoadResourceFile(char* path, char* name)
 	((VfsEntry*) d2_FileObjTable)[index].flags &= 0xfd;
 	i = ((VfsEntry*) d2_FileObjTable)[index].kind;
 	if (i == 5 || i == 8) {
-		for (i = 0; i < (int) *(unsigned short*) (buf + 4) - 1; ) {
-			D2_SHAPE_ENTRY* p;
-			index++;
-			i++;
-			((VfsEntry*) d2_FileObjTable)[index].offset = 0;
-			*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = str_ellipsis;
-			p = d2_GetBankEntry(buf, i);
-			((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
-			((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
-			((VfsEntry*) d2_FileObjTable)[index].kind = ((VfsEntry*) d2_FileObjTable)[save].kind;
-			((VfsEntry*) d2_FileObjTable)[index].parent = save;
+		int base;
+		base = index;
+		i = 0;
+		if ((int) *(unsigned short*) (buf + 4) - 1 > i) {
+			do {
+				D2_SHAPE_ENTRY* p;
+				index++;
+				i++;
+				((VfsEntry*) d2_FileObjTable)[index].offset = 0;
+				*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = str_ellipsis;
+				p = d2_GetBankEntry(buf, i);
+				((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
+				((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
+				((VfsEntry*) d2_FileObjTable)[index].kind = ((VfsEntry*) d2_FileObjTable)[save].kind;
+				((VfsEntry*) d2_FileObjTable)[index].parent = base;
+			} while (i < (int) *(unsigned short*) (buf + 4) - 1);
 		}
 	}
 	free(buf);
