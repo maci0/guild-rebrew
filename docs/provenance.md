@@ -39759,3 +39759,11 @@ Gate:
 - `rebrew metadata checkpoint --base origin/main`: 0 findings.
 
 Decision owner: user ("beschäftige copilot nochmal für ca. 3000 AI credits").
+
+## 2026-12-12: merged de-targets-r14 round two; links and data checked
+
+- Change: merged `origin/de-targets-r14` at 79a9980c3. One `rebrew-functions.toml` conflict (GOLDDE 0x004af1e0) took the branch's newer `rebrew test` measurement (RELOC 90.23). Rebrew bumped to 6.147.0 in its own commit.
+- Links: on the merged tree, server.dll, server_de.dll, Europa1400Gold.exe and Europa1400Gold_TL.exe build with no LNK errors; both servers `cmp`-identical to their originals.
+- Data (`rebrew verify --data --raw-link`, Rebrew 6.147.0): server.dll 652/652 and server_de.dll 775/775 compared symbols EXACT (no change to stored rows). Europa1400Gold.exe: 2,450 symbols, 155 VERIFIED, 1,933 DISPLACED, 357 DRIFT, 5 UNCHECKED. Europa1400Gold_TL.exe: 3,293 symbols, 57 VERIFIED, 2,802 DISPLACED, 432 DRIFT, 2 UNCHECKED. GildeGold_TL.exe has no build and was not checked.
+- Not recorded: the client results would turn 2,303 stored GOLD EXACT rows (all `identical-image`, measured 2026-12-09) into DISPLACED/DRIFT/VERIFIED. Left for the owner; the measured file is in .scratch/rebrew-data.client-verify-2026-12-12.toml.
+- Verified: 270 tests passed.
