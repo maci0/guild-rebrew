@@ -39721,3 +39721,7 @@ Decision owner: user ("Schau dir master an ...").
 - Evidence: per-target summaries (passed/total): server.dll 316/316, server_de.dll 314/314, Europa1400Gold_TL.exe 4710/5284, GildeGold_TL.exe 4054/4583, Europa1400Gold.exe 3647/4200; compile_error 0 everywhere. Against the previous records: 0 rows removed, 37 new rows (32 SIZE_MISMATCH, 5 RELOC), GOLDTL.0x004c44a0 and GOLDDE.0x004b1eb0 EXACT to RELOC.
 - Decided by: user ("rebrew-functions can be generated. just run the verify and use that").
 - Verified: `uv run --extra dev pytest -q` 268 passed, 2 failed (both need `pre-commit`, which is not installed on this host).
+
+## 2026-12-12 Release 1.47.0
+
+Fast-forwarded `de-targets-r14` into main and recorded a full `rebrew verify --all-targets` (entry above). All 270 tests passed with `pre-commit` installed on the host. `scripts/gate.sh` and the client links were not rerun for this release. Removed the merged remote branches `de-targets-r13` and `de-targets-r14`. Bumped the project version and lockfile. Decision: user.
