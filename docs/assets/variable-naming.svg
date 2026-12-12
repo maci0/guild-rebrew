@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="292" viewBox="0 0 715 292" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">C variable naming</title>
-<desc id="description">Source declarations. File-scope variables: 1,101 other names, 0 placeholders. Source declarations. Local variables: 28,142 other names, 1,143 placeholders. Source declarations. Parameters: 10,578 other names, 895 placeholders.</desc>
+<desc id="description">Source declarations. File-scope variables: 1,100 other names, 0 placeholders. Source declarations. Local variables: 28,079 other names, 1,143 placeholders. Source declarations. Parameters: 10,562 other names, 884 placeholders.</desc>
 <rect width="715" height="292" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#2a201a">C variable naming</text>
-<text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-11</text>
+<text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-12</text>
 <text x="24" y="57" font-size="13" fill="#544940">Name counts and proportions</text>
 <text x="522" y="57" font-size="13" fill="#0f7a42" text-anchor="end">Other names</text>
 <text x="675" y="57" font-size="13" fill="#a67600" text-anchor="end">Placeholders</text>
 <rect x="24" y="80" width="667" height="182" rx="2" fill="#fff" stroke="#767676"/>
 <text x="40" y="107" font-size="15" fill="#2a201a">Source declarations</text>
 <text x="40" y="129" font-size="14" fill="#544940" text-anchor="start">File-scope variables</text>
-<text x="522" y="129" font-size="15" fill="#0f7a42" text-anchor="end">1,101</text>
+<text x="522" y="129" font-size="15" fill="#0f7a42" text-anchor="end">1,100</text>
 <text x="675" y="129" font-size="15" fill="#a67600" text-anchor="end">0</text>
 <rect x="40" y="138" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="138" width="635.00" height="10" fill="#0f7a42"/>
 <text x="40" y="177" font-size="14" fill="#544940" text-anchor="start">Local variables</text>
-<text x="522" y="177" font-size="15" fill="#0f7a42" text-anchor="end">28,142</text>
+<text x="522" y="177" font-size="15" fill="#0f7a42" text-anchor="end">28,079</text>
 <text x="675" y="177" font-size="15" fill="#a67600" text-anchor="end">1,143</text>
 <rect x="40" y="186" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="186" width="610.22" height="10" fill="#0f7a42"/>
-<rect x="650.22" y="186" width="24.78" height="10" fill="#a67600"/>
+<rect x="40.00" y="186" width="610.16" height="10" fill="#0f7a42"/>
+<rect x="650.16" y="186" width="24.84" height="10" fill="#a67600"/>
 <text x="40" y="225" font-size="14" fill="#544940" text-anchor="start">Parameters</text>
-<text x="522" y="225" font-size="15" fill="#0f7a42" text-anchor="end">10,578</text>
-<text x="675" y="225" font-size="15" fill="#a67600" text-anchor="end">895</text>
+<text x="522" y="225" font-size="15" fill="#0f7a42" text-anchor="end">10,562</text>
+<text x="675" y="225" font-size="15" fill="#a67600" text-anchor="end">884</text>
 <rect x="40" y="234" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="234" width="585.46" height="10" fill="#0f7a42"/>
-<rect x="625.46" y="234" width="49.54" height="10" fill="#a67600"/>
+<rect x="40.00" y="234" width="585.96" height="10" fill="#0f7a42"/>
+<rect x="625.96" y="234" width="49.04" height="10" fill="#a67600"/>
 </g>
 </svg>
