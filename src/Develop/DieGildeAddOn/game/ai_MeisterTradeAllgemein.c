@@ -142,8 +142,8 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47a0f0: addresses read from its body (D18) */
 #define ADDR_100B0FC 0xfb2c3c
 #define ADDR_100B0AC 0xfb2bec
-#define ADDR_100B0C0 0xffff25
-#define ADDR_67E358 0x6a168b
+#define ADDR_100B0C0 0xfb2c00
+#define ADDR_67E358 0x6289a8
 #elif defined(REBREW_GOLD)
 #define ADDR_100B0FC 0xf86a7c
 #define ADDR_100B0AC 0xf86a2c
@@ -158,7 +158,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #if defined(REBREW_GOLD)
 #define TOWN_STOCK_TABLE_BASE 0xf88a40
 #elif defined(REBREW_GOLDDE)
-#define TOWN_STOCK_TABLE_BASE 0x100d0c0
+#define TOWN_STOCK_TABLE_BASE 0xfb4c00
 #else
 #define TOWN_STOCK_TABLE_BASE 0x100d0c0
 #endif

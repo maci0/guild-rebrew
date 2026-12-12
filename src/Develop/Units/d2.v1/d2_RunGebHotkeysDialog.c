@@ -43,7 +43,7 @@ int main_RunFrameLoop(int, int); void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x577b50: addresses read from its body (D18) */
-#define ADDR_779D04 0x6a1c24
+#define ADDR_779D04 0x722084
 #elif defined(REBREW_GOLD)
 #define ADDR_779D04 0x6f5ec4
 #else
@@ -61,6 +61,17 @@ extern char io_LastKeyScancode;
 #define ADDR_779D08 0x6f5ec8
 #define ADDR_779D8C 0x6f5f4c
 #define ADDR_67D370 0x5fe710
+#elif defined(REBREW_GOLDDE) /* German twins GOLDDE 0x577b50, paired with GOLDTL operands (D18) */
+#define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
+#define ADDR_6A9B54 0x653cf8
+#define ADDR_6A9B48 0x653cec
+#define ADDR_6A9B44 0x653ce8
+#define ADDR_14AD4CC 0x145242c
+#define ADDR_14AD4C8 0x1452428
+#define ADDR_14AD494 0x14523f4
+#define ADDR_779D08 0x722088
+#define ADDR_779D8C 0x72210c
+#define ADDR_67D370 0x627b78
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define ADDR_6A9B54 0x6a9b54

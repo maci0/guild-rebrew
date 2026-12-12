@@ -8,8 +8,8 @@ unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char
 #define ADDR_9A9214 0x9512d4
 #define ADDR_9A9218 0x9512d8
 #define ADDR_9A921C 0x9512dc
-#define ADDR_7731F0 0x7731f0
-#define ADDR_773D70 0x773d70
+#define ADDR_7731F0 0x71c510 /* gm_CannonTowers 0x71c4d8 + 0x38 */
+#define ADDR_773D70 0x71d090 /* gm_CannonTowers + 0xbb8 */
 #elif defined(REBREW_GOLD)
 #define ADDR_9A9200 0x925100
 #define ADDR_9A9204 0x925104

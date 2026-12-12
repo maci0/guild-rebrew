@@ -1,9 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#if defined(REBREW_GOLDDE)
-#define UNKENDUNK_ENTITY_IDS ((char*) 0x79cd44)
-#else
 #define UNKENDUNK_ENTITY_IDS (gm_EntityIdField)
-#endif
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"

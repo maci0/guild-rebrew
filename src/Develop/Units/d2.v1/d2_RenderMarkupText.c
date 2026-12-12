@@ -251,8 +251,8 @@ int d2_GetResourceData(int table, int index);
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45fc20: addresses read from its body (D18) */
-#define ADDR_67D52C 0x627bbc
-#define ADDR_67D526 0xfb6e60
+#define ADDR_67D52C 0x627d34
+#define ADDR_67D526 0x627d2e
 #else
 #define ADDR_67D52C 0x67d52c
 #define ADDR_67D526 0x67d526

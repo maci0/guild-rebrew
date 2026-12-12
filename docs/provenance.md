@@ -39733,3 +39733,29 @@ Fast-forwarded `de-targets-r14` into main and recorded a full `rebrew verify --a
 - Data: `rebrew verify --data --raw-link` on both servers (rebuilt, `cmp`-identical): server.dll 652/652, server_de.dll 775/775 compared symbols EXACT, `VC20XC00` not comparable in each; 7 rows recorded EXACT.
 - Decided by: user ("fix the linking and duplicate zlib").
 - Verified: Gold and GoldTL link with no LNK errors (`cmake --build build/consolidation-baseline-pp`).
+## 2026-12-12: client fixes from the r14 Copilot round
+
+Ported from `copilot/r14` (Copilot CLI, Opus 5.5, 3,000 AI credits; reviewed by Claude): source changes in 75 files.
+- Most changes correct the German address twins in existing `#if defined(REBREW_GOLDDE)` branches (D18), or replace raw addresses with named globals: selection snapshots, render counters, command pools, town tables, dialog text entries.
+- Recorded verdict gain: `gm_UpdateAmbientAudio` GOLDDE 0x004af1e0 NEAR -> RELOC 2621/2621.
+
+Measured all 263 rows bound to the touched files, before and after, with no-promote.
+- No stored verdict falls.
+- Five rows measure SIZE_MISMATCH over a stored STUB, which rebrew keeps.
+- Aligned similarity rises on 17 rows and is unchanged on 239.
+- Left out the changes to `ExpandPathNode`, `d3_LoadAGF` and `d2_RunNetLobbySetup`: each lost a few matched bytes and some similarity without gaining a verdict.
+- Most of the German twin corrections sit in relocated operands, so the comparison cannot confirm them. The new values follow the native GOLDDE data rows that Copilot read.
+
+Regenerated both client placeholder files for the newly named globals.
+
+Two link problems remain, both already on main and both left for the owner:
+- duplicate zlib providers (see the previous entry);
+- `crt_toupper`, which `90bcb4b8d` leaves to LIBCMT, but the stock archive exports `_toupper`.
+
+Gate:
+- Fresh German and English server builds are identical to their references.
+- Clients: 0 compile errors.
+- Lint: 0 errors.
+- `rebrew metadata checkpoint --base origin/main`: 0 findings.
+
+Decision owner: user ("beschäftige copilot nochmal für ca. 3000 AI credits").

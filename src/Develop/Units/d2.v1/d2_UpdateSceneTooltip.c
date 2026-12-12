@@ -22,7 +22,7 @@ int d2_ShowPersonTooltip(int*);
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x576320: addresses read from its body (D18) */
-#define ADDR_774A24 0x653b94
+#define ADDR_774A24 0x71db44
 #elif defined(REBREW_GOLD)
 #define ADDR_774A24 0x6f266c
 #else

@@ -38,6 +38,11 @@ extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e,
 extern char gm_EntityIdField[];
 extern int gm_SlotTableKindView[768];
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x55f600: paired native operands (D18) */
+#define ADDR_7F4C00 0x79cca0
+#else
+#define ADDR_7F4C00 0x7f4c00
+#endif
 /* ADDRESS: GOLDTL 0x005797a0 */
 /* ADDRESS: GOLDDE 0x0055f600 */
 void he_RunRohstoffsuchen(char* event)
@@ -103,7 +108,7 @@ void he_RunRohstoffsuchen(char* event)
 		*(unsigned int*) (event + 0x70) = 0xffffffff;
 	}
 	if (((HE_ACTION_RECORD*) event)->f_70 == 0) {
-		value = gm_GetElapsedMinutes(event + 0xb8, 0x7f4c00);
+		value = gm_GetElapsedMinutes(event + 0xb8, ADDR_7F4C00);
 		if (((char)((BUILDING_PROTOTYPE*)row)->category) == 0x1d) {
 			fvalue = (float) gm_GetBuildingTechEffect(search, 0x12, 1) * 0.01f;
 		} else {

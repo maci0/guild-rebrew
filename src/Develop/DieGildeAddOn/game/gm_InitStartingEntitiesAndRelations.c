@@ -101,6 +101,14 @@ int lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, char**);
 void d3_ComputeObjectYawToTarget(float*, int);
 
+/* gm_EntitySlotTable + 0x65402: native compares against the folded constant. */
+#if defined(REBREW_GOLDDE)
+#define ENTITY_SLOTS_END_ID 0x802142
+#elif defined(REBREW_GOLD)
+#define ENTITY_SLOTS_END_ID 0x7d5f82
+#else
+#define ENTITY_SLOTS_END_ID 0x85a0a2
+#endif
 /* ADDRESS: GOLDTL 0x00512ee0 */
 /* ADDRESS: GOLDDE 0x004fda80 */
 void gm_InitStartingEntitiesAndRelations(void)
@@ -136,7 +144,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 		memset(counts, 0, sizeof(counts));
 		memset(found, 0, sizeof(found));
 		memset(handles, 0, sizeof(handles));
-		for (e = gm_EntitySlotTable + 2; (int) e < 0x85a0a2; e += sizeof(ENTITY_RECORD)) {
+		for (e = gm_EntitySlotTable + 2; (int) e < ENTITY_SLOTS_END_ID; e += sizeof(ENTITY_RECORD)) {
 			if (total >= 8) {
 				break;
 			}

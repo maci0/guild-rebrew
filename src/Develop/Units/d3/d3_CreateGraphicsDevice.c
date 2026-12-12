@@ -16,6 +16,45 @@ extern char d3_ShowDisplaySetupDialog(int a, int b);
 #else
 #define ADDR_6B5DDC 0x6b5ddc
 #endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4186b0: paired native operands (D18) */
+#define ADDR_6B5DD0 0x65f0f0
+#define ADDR_14CE72C 0x147362c
+#define ADDR_14CE730 0x1473630
+#define ADDR_14CE740 0x1473640
+#define ADDR_14CE7E0 0x14736e0
+#define ADDR_14CE824 0x1473724
+#define ADDR_14CE828 0x1473728
+#define ADDR_14CE82C 0x147372c
+#define ADDR_14CE830 0x1473730
+#define ADDR_14CE834 0x1473734
+#define ADDR_14CE838 0x1473738
+#define ADDR_14CE83C 0x147373c
+#define ADDR_14CE840 0x1473740
+#define ADDR_14CE844 0x1473744
+#define ADDR_14CE848 0x1473748
+#define ADDR_14CE84C 0x147374c
+#define ADDR_14CE850 0x1473750
+#define ADDR_14CE860 0x1473760
+#else
+#define ADDR_6B5DD0 0x6b5dd0
+#define ADDR_14CE72C 0x14ce72c
+#define ADDR_14CE730 0x14ce730
+#define ADDR_14CE740 0x14ce740
+#define ADDR_14CE7E0 0x14ce7e0
+#define ADDR_14CE824 0x14ce824
+#define ADDR_14CE828 0x14ce828
+#define ADDR_14CE82C 0x14ce82c
+#define ADDR_14CE830 0x14ce830
+#define ADDR_14CE834 0x14ce834
+#define ADDR_14CE838 0x14ce838
+#define ADDR_14CE83C 0x14ce83c
+#define ADDR_14CE840 0x14ce840
+#define ADDR_14CE844 0x14ce844
+#define ADDR_14CE848 0x14ce848
+#define ADDR_14CE84C 0x14ce84c
+#define ADDR_14CE850 0x14ce850
+#define ADDR_14CE860 0x14ce860
+#endif
 /* ADDRESS: GOLDTL 0x0041a970 */
 /* ADDRESS: GOLDDE 0x004186b0 */
 char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char windowed, unsigned char triple_buffer)
@@ -35,7 +74,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 	int ccnt;
 
 	ready = *(int *) ADDR_6B5DDC;
-	*(int *) 0x14ce730 = hwnd;
+	*(int *) ADDR_14CE730 = hwnd;
 	if (ready == 0 || d3_DisplayAdapterCount <= 0)
 		goto done;
 	slot = -1;
@@ -48,20 +87,20 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 	}
 	if (slot < 0) {
 		slot = 0;
-		entry = *(int **) (*(int *) 0x6b5dd0 + 0x504);
+		entry = *(int **) (*(int *) ADDR_6B5DD0 + 0x504);
 		pos[0] = entry[0];
 		pos[1] = entry[1];
 		pos[2] = entry[2];
 		pos[3] = entry[3];
 	}
 	if (indexCallback) {
-		index = indexCallback(*(int *) (*(int *) 0x6b5dd0 + slot * 0x508 + 0x500),
-			*(int *) (*(int *) 0x6b5dd0 + slot * 0x508 + 0x504));
-		if (index < 0 || (rec = (unsigned char *) (*(int *) 0x6b5dd0 + slot * 0x508),
+		index = indexCallback(*(int *) (*(int *) ADDR_6B5DD0 + slot * 0x508 + 0x500),
+			*(int *) (*(int *) ADDR_6B5DD0 + slot * 0x508 + 0x504));
+		if (index < 0 || (rec = (unsigned char *) (*(int *) ADDR_6B5DD0 + slot * 0x508),
 			index >= *(int *) (rec + 0x500)))
 			return 0;
 	} else {
-		rec = (unsigned char *) (*(int *) 0x6b5dd0 + slot * 0x508);
+		rec = (unsigned char *) (*(int *) ADDR_6B5DD0 + slot * 0x508);
 		best = 0x40000000;
 		entry = *(int **) (rec + 0x504);
 		for (i = 0; i < *(unsigned int *) (rec + 0x500); i++, entry += 4) {
@@ -80,19 +119,19 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 	pos[1] = entry[1];
 	pos[2] = entry[2];
 	pos[3] = entry[3];
-	*(int *) 0x14ce828 = pos[3];
+	*(int *) ADDR_14CE828 = pos[3];
 	*(int *) &d3d_PresentParams = pos[0];
-	*(int *) 0x14ce824 = pos[1];
-	*(int *) 0x14ce844 = pos[2];
-	*(int *) 0x14ce840 = pos[2] != 0;
-	*(int *) 0x14ce82c = triple_buffer + 1;
-	*(int *) 0x14ce83c = windowed;
-	*(int *) 0x14ce848 = 0;
-	*(int *) 0x14ce850 = 0;
-	*(int *) 0x14ce84c = 0;
-	*(int *) 0x14ce838 = hwnd;
-	*(int *) 0x14ce830 = 0;
-	*(int *) 0x14ce834 = 1;
+	*(int *) ADDR_14CE824 = pos[1];
+	*(int *) ADDR_14CE844 = pos[2];
+	*(int *) ADDR_14CE840 = pos[2] != 0;
+	*(int *) ADDR_14CE82C = triple_buffer + 1;
+	*(int *) ADDR_14CE83C = windowed;
+	*(int *) ADDR_14CE848 = 0;
+	*(int *) ADDR_14CE850 = 0;
+	*(int *) ADDR_14CE84C = 0;
+	*(int *) ADDR_14CE838 = hwnd;
+	*(int *) ADDR_14CE830 = 0;
+	*(int *) ADDR_14CE834 = 1;
 	ok = *(unsigned int *) (rec + 0x4cc) >= 8
 		&& (*(unsigned int *) (rec + 0x4c8) & 8)
 		&& (*(unsigned int *) (rec + 0x4c8) & 0x10);
@@ -110,7 +149,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 			if (*(int *) &d3_Direct3DDevice8)
 				goto success;
 		}
-		*(int *) 0x14ce82c = triple_buffer + 1;
+		*(int *) ADDR_14CE82C = triple_buffer + 1;
 		(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 			(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x40,
 			(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
@@ -124,7 +163,7 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 				goto success;
 		}
 	}
-	*(int *) 0x14ce82c = triple_buffer + 1;
+	*(int *) ADDR_14CE82C = triple_buffer + 1;
 	(*(VTBLFN *) (*(int *) (*(int *) ADDR_6B5DDC) + 0x3c))(
 		(void *) *(int *) ADDR_6B5DDC, slot, 1, hwnd, 0x20,
 		(void *) &d3d_PresentParams, (int *) &d3_Direct3DDevice8);
@@ -139,10 +178,10 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 		goto done;
 success:
 	ccnt = 0xd4;
-	csrc = (char *) (*(int *) 0x6b5dd0 + slot * 0x508 + 0x42c);
+	csrc = (char *) (*(int *) ADDR_6B5DD0 + slot * 0x508 + 0x42c);
 	/* Reviewed original operand-homed copy (inline fill/copy block). */
 	__asm {
-		mov edi, 0x14ce740
+		mov edi, ADDR_14CE740
 		mov esi, csrc
 		mov ebx, ccnt
 		lea ecx, [edi+edi*2]
@@ -158,13 +197,13 @@ success:
 		add ecx, ebx
 		rep movsb
 	}
-	if (*(unsigned int *) 0x14ce7e0 < 8)
-		*(int *) 0x14ce7e0 = 8;
+	if (*(unsigned int *) ADDR_14CE7E0 < 8)
+		*(int *) ADDR_14CE7E0 = 8;
 	ccnt = 0x10;
 	csrc = (char *) pos;
 	/* Reviewed original operand-homed copy (inline fill/copy block). */
 	__asm {
-		mov edi, 0x14ce860
+		mov edi, ADDR_14CE860
 		mov esi, csrc
 		mov ebx, ccnt
 		lea ecx, [edi+edi*2]
@@ -180,7 +219,7 @@ success:
 		add ecx, ebx
 		rep movsb
 	}
-	*(int *) 0x14ce72c = 1;
+	*(int *) ADDR_14CE72C = 1;
 	d3_RestoreDeviceResources();
 done:
 	return *(int *) &d3_Direct3DDevice8 != 0;

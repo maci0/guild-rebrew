@@ -60,7 +60,7 @@ int d3_EndCameraAndUiMode(void);
 char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58a6e0: addresses read from its body (D18) */
-#define ADDR_8680B4 0x8c8d00
+#define ADDR_8680B4 0x810154
 #define ADDR_7F4E18 0x79ceb8
 #else
 #define ADDR_8680B4 0x8680b4

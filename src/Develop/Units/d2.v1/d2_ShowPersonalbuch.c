@@ -171,12 +171,12 @@ int d3_EndCameraAndUiMode(void);
 
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598b00: addresses read from its body (D18) */
-#define ADDR_773D75 0x6a0071
-#define ADDR_774970 0x79cca4
-#define ADDR_14ABBF8 0xf8840f
-#define ADDR_67D370 0x1000000
-#define ADDR_7F4C00 0x1000000
-#define ADDR_7F4CA4 0xb42494
+#define ADDR_773D75 0x71d095
+#define ADDR_774970 0x71da90
+#define ADDR_14ABBF8 0x1450b58
+#define ADDR_67D370 0x627b78
+#define ADDR_7F4C00 0x79cca0
+#define ADDR_7F4CA4 0x79cd44
 #else
 #define ADDR_773D75 0x773d75
 #define ADDR_774970 0x774970
@@ -215,6 +215,11 @@ int d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_7747B0 0x7747b0
 #define PERSONAL_ADDR_6AC2B0 0x6ac2b0
 #define PERSONAL_ADDR_7F4C0C 0x7f4c0c
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x598b00: paired native operands (D18) */
+#define ADDR_77255C 0x71b87c
+#else
+#define ADDR_77255C 0x77255c
 #endif
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDE 0x00598b00 */
@@ -284,7 +289,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	f.msg.f0c = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText((char*) (0x1a20)));
 	if (f.row[0] != 5 && f.row[0] != 9) {
 		d2_SetForm(*(int*) (book + 0x228), 3);
-		d2_CreateGauge(&f.sel.a08, 0x20, *(int*) (0x77255c + 0xc) / 2 - 0x18);
+		d2_CreateGauge(&f.sel.a08, 0x20, *(int*) (ADDR_77255C + 0xc) / 2 - 0x18);
 		el = d2_ShowTxt((short) (f.sel.a10 - 0x38), (short) (f.sel.a0c - 0x20),
 			(char*) *(int*) PERSONAL_ADDR_14ABBD4, d2_CurrentWindowId);
 		G(G((int) &d2_Controls) + el * 756 + 0x6c) = 1;

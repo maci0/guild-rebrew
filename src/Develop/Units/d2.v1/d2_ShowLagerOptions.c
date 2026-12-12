@@ -89,13 +89,27 @@ int d2_RunRoomSlotDialog();
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a05a0: addresses read from its body (D18) */
 #define LAGER_ADDR(tl,de) (de)
-/* shortcut: entity/clock address corrections await a passing byte gate. */
-#define ADDR_7F4C08 0xac2484
+#define ADDR_7F4C08 0x79cca8
 #define ADDR_1015EA0 0xfbb300
 #else
 #define LAGER_ADDR(tl,de) (tl)
 #define ADDR_7F4C08 0x7f4c08
 #define ADDR_1015EA0 0x1015ea0
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5a05a0: paired native operands (D18) */
+#define ADDR_7F4C00 0x79cca0
+#define ADDR_7F4C04 0x79cca4
+#define ADDR_7F4C0C 0x79ccac
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_7F4E18 0x79ceb8
+#else
+#define ADDR_7F4C00 0x7f4c00
+#define ADDR_7F4C04 0x7f4c04
+#define ADDR_7F4C0C 0x7f4c0c
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_7F4E18 0x7f4e18
 #endif
 /* ADDRESS: GOLDTL 0x005be140 */
 /* ADDRESS: GOLDDE 0x005a05a0 */
@@ -206,17 +220,17 @@ label_5be43c:
         if (v6)
           v8 += *(int *)(v6 + 0xb4);
         v9 = d2_RunRoomSlotDialog((short *) v4,v2,v15,v8);
-        gm_SumQueryEntryValues(*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4e18),gm_ActiveTownIndex);
+        gm_SumQueryEntryValues(*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18),gm_ActiveTownIndex);
         if (v9 != 1) { /* branch-flip */
-          if ((v9 == 2) && (v11 = gm_ActiveTownIndex, v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,8000,v11))) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,8000);
+          if ((v9 == 2) && (v11 = gm_ActiveTownIndex, v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + ADDR_7F4CA0,8000,v11))) {
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),gm_ActiveTownIndex,8000);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
               v12 = cm_GetCommandStatus(v11);
             }
             if (cm_GetCommandStatus(v11) == 1) {
-              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
               if (v12)
                 *(int *)(v12 + 0x50) = *(int *)(v12 + 0x50) + 8000;
               if (!v6) {
@@ -235,11 +249,11 @@ label_5be43c:
                 v49 = 1;
                 v51 = 0;
                 v52 = 1;
-                v43 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + 0x7f4ca4);
-                v45 = (*(int *)0x7f4c00);
-                v46 = (*(int *)0x7f4c04);
+                v43 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+                v45 = (*(int *)ADDR_7F4C00);
+                v46 = (*(int *)ADDR_7F4C04);
                 v50 = v4->entity_id.u32;
-                v48 = (*(int *)0x7f4c0c);
+                v48 = (*(int *)ADDR_7F4C0C);
                 v44 = v11;
                 goto label_5be970;
               }
@@ -248,16 +262,16 @@ label_5be43c:
           }
         }
         else {
-          v10 = gm_CheckEntityStock((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0,8000,gm_ActiveTownIndex);
+          v10 = gm_CheckEntityStock((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0,8000,gm_ActiveTownIndex);
           if (v10) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,8000);
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),gm_ActiveTownIndex,8000);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
               v12 = cm_GetCommandStatus(v11);
             }
             if (cm_GetCommandStatus(v11) == 1) {
-              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
               if (v12)
                 *(int *)(v12 + 0x50) = *(int *)(v12 + 0x50) + 8000;
               if (v3) /* branch-flip */
@@ -276,12 +290,12 @@ label_5be43c:
                 v40 = 1;
                 v41 = 0;
                 v33 = ((BUILDING_RECORD*) a0)->entity_id.u32;
-                v32 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + 0x7f4ca4);
-                v34 = (*(int *)0x7f4c00);
-                v35 = (*(int *)0x7f4c04);
+                v32 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+                v34 = (*(int *)ADDR_7F4C00);
+                v35 = (*(int *)ADDR_7F4C04);
                 v39 = v4->entity_id.u32;
                 v36 = (*(int *)ADDR_7F4C08);
-                v37 = (*(int *)0x7f4c0c);
+                v37 = (*(int *)ADDR_7F4C0C);
                 v14 = (unsigned int *)(frame + 0x3c);
 label_5be96f:
 label_5be970:
@@ -292,18 +306,18 @@ label_5be970:
         }
       } else { /* branch-flip */
         if ((((*(int *)LAGER_ADDR(0x67d370, 0x627b78)) == v28) && (0 <= (*(signed char *)LAGER_ADDR(0x7747b0, 0x71d8d0)))) && (v11 = gm_ActiveTownIndex,
-             v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,0x3200,v11))) {
+             v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + ADDR_7F4CA0,0x3200,v11))) {
           io_FormatTextBuffer(v26,0x113,0x3200);
           v13 = d2_ShowModalMessageBox(v26,0x101);
           if (v13) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,0x3200);
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),gm_ActiveTownIndex,0x3200);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
               v12 = cm_GetCommandStatus(v11);
             }
             if (cm_GetCommandStatus(v11) == 1) {
-              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+              v12 = gm_GetEntityTableEntry((unsigned int)gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
               if (v12)
                 *(int *)(v12 + 0x50) = *(int *)(v12 + 0x50) + 0x3200;
               if (!v7) {
@@ -319,12 +333,12 @@ label_5be970:
                 v60 = 1;
                 v62 = 1;
                 v55 = ((BUILDING_RECORD*) a0)->entity_id.u32;
-                v54 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + 0x7f4ca4);
-                v56 = (*(int *)0x7f4c00);
-                v57 = (*(int *)0x7f4c04);
+                v54 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+                v56 = (*(int *)ADDR_7F4C00);
+                v57 = (*(int *)ADDR_7F4C04);
                 v61 = v4->entity_id.u32;
                 v58 = (*(int *)ADDR_7F4C08);
-                v59 = (*(int *)0x7f4c0c);
+                v59 = (*(int *)ADDR_7F4C0C);
                 v14 = (unsigned int *)(frame + 0x22c);
                 goto label_5be96f;
               }

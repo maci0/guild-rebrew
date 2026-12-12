@@ -29,9 +29,40 @@ int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
 void d2_ShowGreenMessageBox(void *, char *, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56a570: addresses read from its body (D18) */
-#define ADDR_67D370 0x10071d7
+#define ADDR_67D370 0x627b78
 #else
 #define ADDR_67D370 0x67d370
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x56a570: paired native operands (D18) */
+#define ADDR_5848B0 0x56a570
+#define ADDR_679060 0x623dd8
+#define ADDR_68B3F8 0x635a48
+#define ADDR_6A9380 0x653524
+#define ADDR_868060 0x810100
+#define ADDR_14B5404 0x145a364
+#define ADDR_14B5428 0x145a388
+#define ADDR_14B542C 0x145a38c
+#define ADDR_14B58E8 0x145a848
+#define ADDR_14B58EC 0x145a84c
+#define ADDR_14B58F0 0x145a850
+#define ADDR_14B58F4 0x145a854
+#define ADDR_14B5908 0x145a868
+#define ADDR_14B596C 0x145a8cc
+#else
+#define ADDR_5848B0 0x5848b0
+#define ADDR_679060 0x679060
+#define ADDR_68B3F8 0x68b3f8
+#define ADDR_6A9380 0x6a9380
+#define ADDR_868060 0x868060
+#define ADDR_14B5404 0x14b5404
+#define ADDR_14B5428 0x14b5428
+#define ADDR_14B542C 0x14b542c
+#define ADDR_14B58E8 0x14b58e8
+#define ADDR_14B58EC 0x14b58ec
+#define ADDR_14B58F0 0x14b58f0
+#define ADDR_14B58F4 0x14b58f4
+#define ADDR_14B5908 0x14b5908
+#define ADDR_14B596C 0x14b596c
 #endif
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDE 0x0056a570 */
@@ -71,12 +102,12 @@ void d2_RunAlchemyDialog(char* a0)
 		}
 	}
 	if (count == 0) {
-		io_FormatTextBuffer(msg, 0x404a, 0x868060 + gm_ActiveTownIndex * 0x2f4);
-		d2_ShowGreenMessageBox(*(void **)0x14b5404, msg, 0);
+		io_FormatTextBuffer(msg, 0x404a, ADDR_868060 + gm_ActiveTownIndex * 0x2f4);
+		d2_ShowGreenMessageBox(*(void **)ADDR_14B5404, msg, 0);
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	w = d2_LoadForm(0, 0, (void *)0x6a9380);
+	w = d2_LoadForm(0, 0, (void *)ADDR_6A9380);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(w);
 	d2_SetForm(w, 0);
@@ -103,32 +134,32 @@ void d2_RunAlchemyDialog(char* a0)
 			d2_AddToRadioGroup(idx, item[i]);
 			r = rec[off / 4];
 			rp = r;
-			io_FormatTextBuffer(buf, 0x68b3f8, *(unsigned int *)(0x14b5908 + rp->y * 4), *(unsigned int *)(0x14b596c + rp->x * 4));
+			io_FormatTextBuffer(buf, ADDR_68B3F8, *(unsigned int *)(ADDR_14B5908 + rp->y * 4), *(unsigned int *)(ADDR_14B596C + rp->x * 4));
 			id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
 			base = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = base;
 			ent[0x6c / 4] = 1;
 			d2_SetElementFont(id, 0x54);
-			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58e8);
+			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58E8);
 			id = d2_EqualizeWindowButtonWidths(0x50, y - 0x1a, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
 			d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->v.b, 0x4df);
-			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58ec);
+			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58EC);
 			id = d2_EqualizeWindowButtonWidths(0x50, y - 0xd, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
 			d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->v.c, 0x4df);
-			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58f0);
+			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58F0);
 			id = d2_EqualizeWindowButtonWidths(0x50, y, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
 			d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->v.d, 0x4df);
-			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58f4);
+			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58F4);
 			id = d2_EqualizeWindowButtonWidths(0x50, y + 0xd, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
@@ -152,7 +183,7 @@ void d2_RunAlchemyDialog(char* a0)
 		} while (i < count);
 	}
 	d2_SetForm(w, 3);
-	d2_CreateButtonRow(last, 0, pt, 2, *(int *)0x14b5428, *(int *)0x14b542c);
+	d2_CreateButtonRow(last, 0, pt, 2, *(int *)ADDR_14B5428, *(int *)ADDR_14B542C);
 	d2_DialogButtonAction = -1;
 	do {
 		r = (void *)pt[0];
@@ -173,7 +204,7 @@ void d2_RunAlchemyDialog(char* a0)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop(0x5848b0, 0x677c7));
+	} while (main_RunFrameLoop(ADDR_5848B0, 0x677c7));
 	d2_ClearRadioGroup(idx);
 	d2_DestroyForm(w);
 	d3_EndCameraAndUiMode();

@@ -38,8 +38,8 @@ typedef struct {
 } MEISTER_COPY_BLK64;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x472430: addresses read from its body (D18) */
-#define ADDR_99EC10 0xffff25
-#define ADDR_100DC40 0xfb5760
+#define ADDR_99EC10 0x946cb0
+#define ADDR_100DC40 0xfb5780
 #elif defined(REBREW_GOLD)
 #define ADDR_99EC10 0x91aaf0
 #define ADDR_100DC40 0xf895c0

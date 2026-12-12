@@ -118,7 +118,7 @@ void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 int main_RunFrameLoop(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57e060: addresses read from its body (D18) */
-#define ADDR_67F0C0 0x789e60
+#define ADDR_67F0C0 0x629710
 #else
 #define ADDR_67F0C0 0x67f0c0
 #endif

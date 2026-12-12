@@ -41,11 +41,24 @@ void FreeVideoListNode(char*);
 /* Creates the MOVIEWNDCLASS movie window for a file, opens the DirectShow
    filter graph on it and returns the movie client id, or 0 on failure. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41c0b0: addresses read from its body (D18) */
-#define ADDR_66F900 0x120958d
-#define ADDR_66F920 0x1248d8d
+#define ADDR_66F900 0x61cc70
+#define ADDR_66F920 0x61cc90
 #else
 #define ADDR_66F900 0x66f900
 #define ADDR_66F920 0x66f920
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x41c0b0: paired native operands (D18) */
+#define ADDR_66F230 0x61cc60
+#define ADDR_66F910 0x61cc80
+#define ADDR_66F940 0x61cca0
+#define ADDR_66F960 0x61ccb0
+#define ADDR_6707A0 0x61ccc0
+#else
+#define ADDR_66F230 0x66f230
+#define ADDR_66F910 0x66f910
+#define ADDR_66F940 0x66f940
+#define ADDR_66F960 0x66f960
+#define ADDR_6707A0 0x6707a0
 #endif
 /* ADDRESS: GOLDTL 0x0041e680 */
 /* ADDRESS: GOLDDE 0x0041c0b0 */
@@ -109,7 +122,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 	{ char* src = name; int offset = (v + 0x10) - src; char c; do { c = *src; src[offset] = c; src++; } while (c); }
 	*(void**) (v + 0x114) = hwnd;
 	*(int*) (v + 0xc) = flags;
-	res = CoCreateInstance((void*) 0x6707a0, 0, 1, (void*) 0x66f230, (void**) (v + 0x11c));
+	res = CoCreateInstance((void*) ADDR_6707A0, 0, 1, (void*) ADDR_66F230, (void**) (v + 0x11c));
 	if (res < 0) {
 		goto fail;
 	}
@@ -122,11 +135,11 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 		goto fail;
 	}
 	filter = *(Com**) (v + 0x11c);
-	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) 0x66f960, (void**) (v + 0x120)) < 0) {
+	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) ADDR_66F960, (void**) (v + 0x120)) < 0) {
 		goto fail;
 	}
 	filter = *(Com**) (v + 0x11c);
-	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) 0x66f940, (void**) (v + 0x124)) < 0) {
+	if ((*(long (__stdcall**) (Com*, void*, void**)) filter->vt)(filter, (void*) ADDR_66F940, (void**) (v + 0x124)) < 0) {
 		goto fail;
 	}
 	MultiByteToWideChar(0, 2, name, (int) strlen(name) + 1, wname, 0x104);
@@ -135,7 +148,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 		goto fail;
 	}
 	graph = *(Com**) (v + 0x11c);
-	if ((*(long (__stdcall**) (Com*, void*, void**)) graph->vt)(graph, (void*) 0x66f910, (void**) (v + 0x130)) < 0) {
+	if ((*(long (__stdcall**) (Com*, void*, void**)) graph->vt)(graph, (void*) ADDR_66F910, (void**) (v + 0x130)) < 0) {
 		goto fail;
 	}
 	window = *(Com**) (v + 0x130);

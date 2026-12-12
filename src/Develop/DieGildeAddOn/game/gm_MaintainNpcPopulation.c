@@ -19,8 +19,8 @@ int gm_GetRangeStatId(int, int);
 int gm_IsNpcEntityState(void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eb300: addresses read from its body (D18) */
-#define ADDR_85A0A0 0x85a0a0
-#define ADDR_85A0A2 0x6a006a
+#define ADDR_85A0A0 0x802140
+#define ADDR_85A0A2 0x802142
 #elif defined(REBREW_GOLD)
 #define ADDR_85A0A0 0x7d5f80
 #define ADDR_85A0A2 0x7d5f82

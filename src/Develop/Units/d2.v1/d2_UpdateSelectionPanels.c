@@ -34,14 +34,29 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent);
 void d2_ShowGebaeudeOptions(char*);
 
 /* Dispatch selection actions, then refresh changed panel state. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518130: addresses read from its body (D18) */
-#define ADDR_774788 0x71d8a0
-#define ADDR_774780 0x71d8a8
-#define ADDR_774648 0x71d8a0
+/* Selection snapshot globals; each has a GOLDTL, GOLD and GOLDDE data row. */
+extern char* d2_LastFocusedEntityObject;
+extern void* d2_PrevVisitedBuilding;
+extern void* d2_PrevInteriorBuilding;
+extern char* d2_LastSelectedBuilding;
+extern void* d2_PrevSelectedBuilding;
+extern unsigned short* d2_LastSelectedItem;
+extern int d2_PrevSelectedPerson;
+extern int d2_PrevSelectedCount;
+#define ADDR_774648 ((int) &d2_LastFocusedEntityObject)
+#define ADDR_774778 ((int) &d2_PrevVisitedBuilding)
+#define ADDR_77477C ((int) &d2_PrevInteriorBuilding)
+#define ADDR_774780 ((int) &d2_LastSelectedBuilding)
+#define ADDR_774784 ((int) &d2_PrevSelectedBuilding)
+#define ADDR_774788 ((int) &d2_LastSelectedItem)
+#define ADDR_77478C ((int) &d2_PrevSelectedPerson)
+#define ADDR_774794 ((int) &d2_PrevSelectedCount)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518130 (D18) */
+#define ADDR_774790 0x71d8ac
+#elif defined(REBREW_GOLD) /* GOLD native operand */
+#define ADDR_774790 0x6f23d4
 #else
-#define ADDR_774788 0x774788
-#define ADDR_774780 0x774780
-#define ADDR_774648 0x774648
+#define ADDR_774790 0x774790
 #endif
 /* ADDRESS: GOLDTL 0x0052f7b0 */
 /* ADDRESS: GOLDDE 0x00518130 */
@@ -130,13 +145,13 @@ void d2_UpdateSelectionPanels(void)
 refresh:
     d2_UpdateSelectionPanel();
     if (d2_SelectedBuilding == *(char**)ADDR_774780 &&
-        d2_InteriorBuilding == *(u8**)0x77477c &&
-        d2_VisitedBuilding == *(char**)0x774778 &&
-        sv_SelectedBuilding == *(char**)0x774784 &&
+        d2_InteriorBuilding == *(u8**)ADDR_77477C &&
+        d2_VisitedBuilding == *(char**)ADDR_774778 &&
+        sv_SelectedBuilding == *(char**)ADDR_774784 &&
         d2_SelectedItem == *(int**)ADDR_774788 &&
-        d2_SelectedPerson == *(int*)0x77478c &&
-        (unsigned char)sv_SelectionGuardFlag == *(int*)0x774790 &&
-        sv_SelectedPersonCount == *(int*)0x774794 && d2_SelectionPanelDirty == 0)
+        d2_SelectedPerson == *(int*)ADDR_77478C &&
+        (unsigned char)sv_SelectionGuardFlag == *(int*)ADDR_774790 &&
+        sv_SelectedPersonCount == *(int*)ADDR_774794 && d2_SelectionPanelDirty == 0)
         return;
     d2_SelectionPanelDirty = 0;
     d2_DestroySelectionPanel();
@@ -154,12 +169,12 @@ refresh:
         d2_OpenBuildingInfoPanel();
         goto reload;
     }
-    if (count != 0 && (focus != *(int*)0x77478c || count != *(int*)0x774794)) {
+    if (count != 0 && (focus != *(int*)ADDR_77478C || count != *(int*)ADDR_774794)) {
         if (count > 1) {
             d2_OpenPersonInfoPanel(0);
         } else {
             d2_OpenPersonInfoPanel((char*)focus);
-            *(int*)0x77478c = d2_SelectedPerson;
+            *(int*)ADDR_77478C = d2_SelectedPerson;
             d2_UpdateSelectionPanel();
         }
         goto reload;
@@ -171,24 +186,24 @@ reload:
     count = sv_SelectedPersonCount;
 snapshot:
     record = sv_SelectedBuilding;
-    *(int*)0x774790 = (unsigned char)sv_SelectionGuardFlag;
-    *(int*)0x774794 = count;
+    *(int*)ADDR_774790 = (unsigned char)sv_SelectionGuardFlag;
+    *(int*)ADDR_774794 = count;
     if (d3_FocusedEntityObject == 0 && d2_InteriorBuilding == 0 && d2_VisitedBuilding == 0) {
         *(unsigned short**)ADDR_774788 = item;
         selected = d2_SelectedBuilding;
-        *(u8**)0x77477c = 0;
-        *(char**)0x774778 = 0;
+        *(u8**)ADDR_77477C = 0;
+        *(char**)ADDR_774778 = 0;
         *(char**)ADDR_774648 = 0;
-        *(char**)0x774784 = record;
-        *(int*)0x77478c = focus;
+        *(char**)ADDR_774784 = record;
+        *(int*)ADDR_77478C = focus;
         *(char**)ADDR_774780 = selected;
         return;
     }
     selected = d2_SelectedBuilding;
-    *(u8**)0x77477c = d2_InteriorBuilding;
-    *(char**)0x774778 = d2_VisitedBuilding;
-    *(char**)0x774784 = record;
-    *(int*)0x77478c = focus;
+    *(u8**)ADDR_77477C = d2_InteriorBuilding;
+    *(char**)ADDR_774778 = d2_VisitedBuilding;
+    *(char**)ADDR_774784 = record;
+    *(int*)ADDR_77478C = focus;
     *(unsigned short**)ADDR_774788 = item;
     *(char**)ADDR_774780 = selected;
     if ((item != 0 || record != 0) && d2_InfoPanelFormId == -1) {

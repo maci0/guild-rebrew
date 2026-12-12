@@ -2769,11 +2769,7 @@ LAB_1000e0e7:
 	int amount;
 	char obj_category;
 	char log_buffer[512];
-#if defined(REBREW_GOLDDE)
-	resolve_result = *(int*) 0x1470ba0;
-#else
 	resolve_result = nt_ClientSocket;
-#endif
 	source_object = (ushort*)0;
 	dest_owner_entity = (short*)0;
 	source_owner_entity = (short*)0;
@@ -2786,11 +2782,7 @@ LAB_1000e0e7:
 	dest_existing_entity = (char*)0;
 	source_static_entity = (short*)0;
 	if (resolve_result != -1) {
-#if defined(REBREW_GOLDDE)
-		*(int*) 0x6438e4 = *(int*) (cmd + 0x1a);
-#else
 		gm_NextEntityId = *(int*) (cmd + 0x1a);
-#endif
 	}
 	if (*(int*)(cmd + 0x14) != -1) {
 		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x14));

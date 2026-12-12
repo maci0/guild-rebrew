@@ -30,12 +30,45 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x439230: addresses read from its body (D18) */
 #define ADDR_1042160 0xfe7470
-#define ADDR_6B86C8 0xffbd10
-#define ADDR_67BBE4 0x6619e8
+#define ADDR_6B86C8 0x6619e8
+#define ADDR_67BBE4 0x62649c
 #else
 #define ADDR_1042160 0x1042160
 #define ADDR_6B86C8 0x6b86c8
 #define ADDR_67BBE4 0x67bbe4
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x439230: paired native operands (D18) */
+#define ADDR_6628A4 0x6157c4
+#define ADDR_662D40 0x615c40
+#define ADDR_662D44 0x615c44
+#define ADDR_662D48 0x615c48
+#define ADDR_67BBDC 0x626494
+#define ADDR_67BBE0 0x626498
+#define ADDR_6B5DE0 0x65f100
+#define ADDR_6B86C4 0x6619e4
+#define ADDR_6B86CC 0x6619ec
+#define ADDR_1042164 0xfe7474
+#define ADDR_1042168 0xfe7478
+#define ADDR_1042A04 0xfe7904
+#define ADDR_1042A08 0xfe7908
+#define ADDR_10432A8 0xfe81a8
+#define ADDR_1052BAC 0xff7aac
+#else
+#define ADDR_6628A4 0x6628a4
+#define ADDR_662D40 0x662d40
+#define ADDR_662D44 0x662d44
+#define ADDR_662D48 0x662d48
+#define ADDR_67BBDC 0x67bbdc
+#define ADDR_67BBE0 0x67bbe0
+#define ADDR_6B5DE0 0x6b5de0
+#define ADDR_6B86C4 0x6b86c4
+#define ADDR_6B86CC 0x6b86cc
+#define ADDR_1042164 0x1042164
+#define ADDR_1042168 0x1042168
+#define ADDR_1042A04 0x1042a04
+#define ADDR_1042A08 0x1042a08
+#define ADDR_10432A8 0x10432a8
+#define ADDR_1052BAC 0x1052bac
 #endif
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDE 0x00439230 */
@@ -80,11 +113,11 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 		return;
 	}
 	v[0] = *(float*) ADDR_1042160;
-	v[1] = *(float*) 0x1042164;
-	v[2] = *(float*) 0x1042168;
+	v[1] = *(float*) ADDR_1042164;
+	v[2] = *(float*) ADDR_1042168;
 	d3_NormalizeVector(v);
 	d = 0.5f
-	    - (float) fabs(*(float*) 0x662d48 * v[2] + *(float*) 0x662d44 * v[1] + *(float*) 0x662d40 * v[0]);
+	    - (float) fabs(*(float*) ADDR_662D48 * v[2] + *(float*) ADDR_662D44 * v[1] + *(float*) ADDR_662D40 * v[0]);
 	bmp = *(char**) (m + 0x18);
 	mask = *(int*) (m + 0xc);
 	stride = *(int*) m;
@@ -113,8 +146,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 					*(float*) (o + 4) = hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + (a & 3) * 4) * 0x10) + py;
 					*(float*) (o + 8) = pz + *(float*) (r + 0x40 + ((j & 3) + (a & 3) * 4) * 0x10);
 					f = h2 + *(float*) (r + 0x44 + ((j & 3) + (a & 3) * 4) * 0x10);
-					if (0.0f <= f && f > *(float*) 0x6628a4) {
-						f = *(float*) 0x6628a4;
+					if (0.0f <= f && f > *(float*) ADDR_6628A4) {
+						f = *(float*) ADDR_6628A4;
 					} else if (0.0f > f) {
 						f = 0.0f;
 					}
@@ -133,22 +166,22 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 					*(float*) (o + 4) = hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + (a & 3) * 4) * 0x10) + py;
 					*(float*) (o + 8) = pz + *(float*) (r + 0x40 + ((j & 3) + (a & 3) * 4) * 0x10);
 					f = h2 + *(float*) (r + 0x44 + ((j & 3) + (a & 3) * 4) * 0x10);
-					if (0.0f <= f && f > *(float*) 0x6628a4) {
-						f = *(float*) 0x6628a4;
+					if (0.0f <= f && f > *(float*) ADDR_6628A4) {
+						f = *(float*) ADDR_6628A4;
 					} else if (0.0f > f) {
 						f = 0.0f;
 					}
 					col = (int) f;
 					sb = *((unsigned char*) *(char**) (m + 0x1c) + idx);
-					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x90) + *(float*) 0x67bbdc;
+					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x90) + *(float*) ADDR_67BBDC;
 					if ((sb & 0x80) != 0) {
-						f = f + *(float*) 0x6b86c4;
+						f = f + *(float*) ADDR_6B86C4;
 					}
 					c0 = (int) f;
 					if (c0 > 0xff) {
 						c0 = 0xff;
 					}
-					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x94) + *(float*) 0x67bbe0;
+					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x94) + *(float*) ADDR_67BBE0;
 					if ((sb & 0x80) != 0) {
 						f = f + *(float*) ADDR_6B86C8;
 					}
@@ -158,7 +191,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 					}
 					f = (float) (sb & 0x7f) * 2.0f * *(float*) (m + 0x98) + *(float*) ADDR_67BBE4;
 					if ((sb & 0x80) != 0) {
-						f = f + *(float*) 0x6b86cc;
+						f = f + *(float*) ADDR_6B86CC;
 					}
 					c2 = (int) f;
 					if (c2 > 0xff) {
@@ -179,22 +212,22 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 		} while (1);
 	}
 	((IDev*) c->f_1a4)->v->Unlock(c->f_1a4);
-	*(int*) 0x10432a8 = *(int*) 0x10432a8 + c->f_1b0;
-	*(int*) 0x1042a08 = *(int*) 0x1042a08 + c->f_1b0;
-	*(int*) 0x1042a04 = *(int*) 0x1042a04 + c->f_1ac;
-	*(int*) 0x1052bac = *(int*) 0x1052bac + c->f_1ac;
-	((IDev*) *(void**) 0x6b5de0)->v->f_130(*(void**) 0x6b5de0, 0x142);
-	((IDev*) *(void**) 0x6b5de0)->v->f_14c(*(void**) 0x6b5de0, 0, c->f_1a4, 0x18);
-	((IDev*) *(void**) 0x6b5de0)->v->f_154(*(void**) 0x6b5de0, c->f_1a0, 0);
+	*(int*) ADDR_10432A8 = *(int*) ADDR_10432A8 + c->f_1b0;
+	*(int*) ADDR_1042A08 = *(int*) ADDR_1042A08 + c->f_1b0;
+	*(int*) ADDR_1042A04 = *(int*) ADDR_1042A04 + c->f_1ac;
+	*(int*) ADDR_1052BAC = *(int*) ADDR_1052BAC + c->f_1ac;
+	((IDev*) *(void**) ADDR_6B5DE0)->v->f_130(*(void**) ADDR_6B5DE0, 0x142);
+	((IDev*) *(void**) ADDR_6B5DE0)->v->f_14c(*(void**) ADDR_6B5DE0, 0, c->f_1a4, 0x18);
+	((IDev*) *(void**) ADDR_6B5DE0)->v->f_154(*(void**) ADDR_6B5DE0, c->f_1a0, 0);
 	for (i = 0; i < c->f_1a8; i++) {
 		ent = *(char**) (c->f_1b4 + i * 0x14 + 0x10);
 		obj = *(char**) (ent + 4);
 		d3_SetRenderMaterialState(*((unsigned char*) ent + 8), *((unsigned char*) ent + 0xa) & 1, 0,
 		             (*((unsigned char*) ent + 0xa) >> 1) & 1, 0);
-		((IDev*) *(void**) 0x6b5de0)->v->f_c8(*(void**) 0x6b5de0, 0x2f, 0);
-		((IDev*) *(void**) 0x6b5de0)->v->f_f4(*(void**) 0x6b5de0, 0, *(int*) (obj + 0x50));
-		((IDev*) *(void**) 0x6b5de0)->v->f_11c(
-		    *(void**) 0x6b5de0, 4, *(int*) (c->f_1b4 + i * 0x14),
+		((IDev*) *(void**) ADDR_6B5DE0)->v->f_c8(*(void**) ADDR_6B5DE0, 0x2f, 0);
+		((IDev*) *(void**) ADDR_6B5DE0)->v->f_f4(*(void**) ADDR_6B5DE0, 0, *(int*) (obj + 0x50));
+		((IDev*) *(void**) ADDR_6B5DE0)->v->f_11c(
+		    *(void**) ADDR_6B5DE0, 4, *(int*) (c->f_1b4 + i * 0x14),
 		    *(int*) (c->f_1b4 + i * 0x14 + 4), *(int*) (c->f_1b4 + i * 0x14 + 8),
 		    *(int*) (c->f_1b4 + i * 0x14 + 0xc));
 	}

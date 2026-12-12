@@ -26,8 +26,13 @@ extern char gm_EntityIdField[];
 #else
 extern char str_Explosion[];
 #define CANNON_SND_NAME str_Explosion
+#if defined(REBREW_GOLDDE)
+#define CANNON_FLT_662D34 0x615c34
+#define CANNON_FLT_66414C 0x61703c
+#else
 #define CANNON_FLT_662D34 0x662d34
 #define CANNON_FLT_66414C 0x66414c
+#endif
 #endif
 
 typedef struct CANNON_HIT_SLOT {

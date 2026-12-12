@@ -42,7 +42,11 @@ void d2_DestroyGuiElement(int id);
 #define D2_CTL_V1F4(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
 #define D2_DESTROY_ELEM d2_DestroyGuiElement
 #else
+#if defined(REBREW_GOLDDE)
+#define D2_WIN_FONT(w) (*(int*) (0xfbb62c + (w) * 0x3cc))
+#else
 #define D2_WIN_FONT(w) (*(int*) (0x10161cc + (w) * 0x3cc))
+#endif
 #define D2_CTL_V05C(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_05c)
 #define D2_CTL_V1E4(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1e4)
 #define D2_CTL_V1E8(i) (((D2_CONTROL_TL*) (d2_Controls))[(i)].value_1e8)

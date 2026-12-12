@@ -15,6 +15,15 @@ int d2_GetControlValue(int handle);
 void d2_SetElementEnabled(int handle, int value);
 int d2_AddWindowField(int x, int y, int id, int group, char* name);
 int sprintf(char* buf, char* fmt, ...);
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5a80f0: paired native operands (D18) */
+#define ADDR_776C60 0x71fa00
+#define ADDR_776C64 0x71fa04
+#define ADDR_776C94 0x71fa34
+#else
+#define ADDR_776C60 0x776c60
+#define ADDR_776C64 0x776c64
+#define ADDR_776C94 0x776c94
+#endif
 /* ADDRESS: GOLDTL 0x005c5e70 */
 /* ADDRESS: GOLDDE 0x005a80f0 */
 unsigned int d2_UpdateActiveItemSlots(void)
@@ -32,7 +41,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 	if (container == 0) {
 		return 0;
 	}
-	for (slot = (int*) 0x776c64; (int) slot < 0x776c94; slot += 2) {
+	for (slot = (int*) ADDR_776C64; (int) slot < ADDR_776C94; slot += 2) {
 		if (*slot != 0) {
 			if (gm_QueryEntities(*(int*) (container + 0x178), 1, 0, *(unsigned short*) *slot) != 0) {
 				handle = d2_GetControlValue(slot[-1]);
@@ -71,17 +80,17 @@ unsigned int d2_UpdateActiveItemSlots(void)
 		}
 		if ((*(char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[match->type.u16].kind) != 9) {
 			for (i = 0; i < 6; i++) {
-				if (*(unsigned short**) (i * 8 + 0x776c64) == ((unsigned short *) match)) {
+				if (*(unsigned short**) (i * 8 + ADDR_776C64) == ((unsigned short *) match)) {
 					break;
 				}
 			}
 			if (i == 6) {
 				for (i = 0; i < 6; i++) {
-					if (*(int*) (i * 8 + 0x776c64) == 0) {
-						*(int*) (i * 8 + 0x776c64) = (int) match;
+					if (*(int*) (i * 8 + ADDR_776C64) == 0) {
+						*(int*) (i * 8 + ADDR_776C64) = (int) match;
 						handle = d2_AddWindowField((i % 3) * 0x38 + 0x15, (i / 3) * 0x36 + 0x4a,
 						    match->type.u16 + 0xdf, 10, d2_InventoryPanelWindowId);
-						*(int*) (i * 8 + 0x776c60) = handle;
+						*(int*) (i * 8 + ADDR_776C60) = handle;
 						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].flags_1d0)) = 0x23;
 						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1dc)) = 0xffffffff;
 						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1e0)) = 0;

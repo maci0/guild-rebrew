@@ -5,17 +5,10 @@ extern float flt_0_065;
 extern char str_NACHRICHTEN_HS_84[19];
 extern char str_NACHRICHTEN_HS_85[19];
 extern char str_Schutzgeld[11];
-#if defined(REBREW_GOLDDE)
-#define SCHUTZGELD_SLOT_CLASS (0x79ce70)
-#define SCHUTZGELD_SLOT_CHANCE (0x79ce54)
-#define SCHUTZGELD_SLOT_KIND (0x79cd42)
-#define SCHUTZGELD_OWNER_FIELD (0x79cd44)
-#else
-#define SCHUTZGELD_SLOT_CLASS (0x7f4dd0)
-#define SCHUTZGELD_SLOT_CHANCE (0x7f4db4)
 #define SCHUTZGELD_SLOT_KIND ((unsigned long)&gm_SlotTableKindView)
+#define SCHUTZGELD_SLOT_CLASS (SCHUTZGELD_SLOT_KIND + 0x12e)
+#define SCHUTZGELD_SLOT_CHANCE (SCHUTZGELD_SLOT_KIND + 0x112)
 #define SCHUTZGELD_OWNER_FIELD ((unsigned long)&gm_EntityIdField)
-#endif
 
 #include "Develop/client_types.h"
 
