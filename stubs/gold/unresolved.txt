@@ -13012,3 +13012,11 @@ vfs.c.obj : error LNK2001: unresolved external symbol _vfs_StreamPool
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_Crc32Table
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_WriteInt32
+GOLD.he_AllocTalentBoost.c.obj : error LNK2001: unresolved external symbol _g_5eb780
+GOLD.he_AllocTalentBoost.c.obj : error LNK2001: unresolved external symbol _g_5eceb4
+GOLD.he_AllocTalentBoost.c.obj : error LNK2001: unresolved external symbol _g_5ecedc
+GOLD.he_AllocTalentBoost.c.obj : error LNK2001: unresolved external symbol _g_6f2448
+GOLD.he_AllocTalentBoost.c.obj : error LNK2001: unresolved external symbol _g_770c00
+d2_RunKircheSpendenDialog.c.obj : error LNK2001: unresolved external symbol _g_5f320c
+d2_RunKircheSpendenDialog.c.obj : error LNK2001: unresolved external symbol _g_62beb8
+d2_RunKircheSpendenDialog.c.obj : error LNK2001: unresolved external symbol _g_7e3f94

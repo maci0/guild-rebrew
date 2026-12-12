@@ -39725,6 +39725,7 @@ Decision owner: user ("Schau dir master an ...").
 ## 2026-12-12 Release 1.47.0
 
 Fast-forwarded `de-targets-r14` into main and recorded a full `rebrew verify --all-targets` (entry above). All 270 tests passed with `pre-commit` installed on the host. `scripts/gate.sh` and the client links were not rerun for this release. Removed the merged remote branches `de-targets-r13` and `de-targets-r14`. Bumped the project version and lockfile. Decision: user.
+- 2026-12-12: daily integration of the local pipeline's matches onto main 8703affbf (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x004945b0, 0x004ab9f0, 0x004e24c0, 0x004f69a0, 0x00549bc0, 0x005a1c40; Europa1400Gold_TL.exe: 0x00407800, 0x00416300, 0x004382e0, 0x0043ed30, 0x00455d30, 0x00532750, 0x005b6130, 0x005d6030.
 
 ## 2026-12-12: client links fixed (duplicate zlib providers)
 
@@ -39771,3 +39772,13 @@ Decision owner: user ("beschäftige copilot nochmal für ca. 3000 AI credits").
 ## 2026-12-12 Release 1.48.0
 
 Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 6.147.0 bump (entries above). All 270 tests passed. Removed the merged remote branch `de-targets-r14`. Client data verdicts stay as stored, pending the owner's decision recorded above. Bumped the project version and lockfile. Decision: user.
+
+## 2026-12-12: PR #27 conflict resolution
+
+- Decision owner: user. Merged current main into PR #27, retaining main's shared worker-overlay body and metadata. The PR's four-byte placeholder cannot back the proposed overlay structure. Removed the zlib filter and CRT placeholder superseded by `35ebd118a`. Kept 13 incoming function changes.
+- Verification: no unresolved index entries. `git diff --cached --check` passes. All-target lint reported zero errors and 29 warnings.
+
+## 2026-12-12: format the command-anchor test
+
+- Decision owner: user. Applied Black to the command-anchor test to clear the formatting failure in #28.
+- Verification: targeted Black and pytest checks pass. Both English clients linked after the conflict resolution.

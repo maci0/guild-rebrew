@@ -19,7 +19,13 @@ char* d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(char*, unsigned char);
 void d2_DestroyForm(int);
 
-
+#if defined(REBREW_GOLD)
+#define AUCTION_WIDTH() (*(short*) (d2_CurrentWindow + 8))
+#define AUCTION_OK_BUTTON 0
+#else
+#define AUCTION_WIDTH() (*(int*) (d2_CurrentWindow + 0xc))
+#define AUCTION_OK_BUTTON 2
+#endif
 /* ADDRESS: GOLDTL 0x004e3de0 */
 /* ADDRESS: GOLD 0x004e24c0 */
 /* ADDRESS: GOLDDE 0x004d07f0 */
@@ -67,7 +73,7 @@ void cut_RunAuctionBidDialog(char* a, int* b)
 	io_AppendText((char*) (0x1aa7));
 	w = d2_GetWindowListItem(dlg, 0, t);
 	d2_SetElementValue(w, lo, hi, lo);
-	bar = d2_AddWindowValueGauge((*(int*) (d2_CurrentWindow + 0xc) - 0x12c) / 2 - 8, 8, 0x12c, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	bar = d2_AddWindowValueGauge((AUCTION_WIDTH() - 0x12c) / 2 - 8, 8, 0x12c, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(bar, 0x5dc, 1);
 	d2_DialogButtonAction = -1;
 	while (main_RunFrameLoop(cut_RunAuctionBidDialog, cut_EventLoopFlags) != 0) {
@@ -77,7 +83,7 @@ void cut_RunAuctionBidDialog(char* a, int* b)
 			x = d2_DialogButtonAction;
 			if (x != -1) {
 				d2_DialogCloseRequested = 1;
-				if (x != 1 && x == 2) {
+				if (x != 1 && x == AUCTION_OK_BUTTON) {
 					*(int*) (a + 0x98) = 1;
 					*(int*) (a + 0x94) = gm_ConvertUnitsToAmount(d2_GetControlValue(w), gm_ActiveTownIndex);
 				}

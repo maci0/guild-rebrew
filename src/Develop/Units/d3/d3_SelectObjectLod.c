@@ -57,60 +57,64 @@ char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 /* ADDRESS: GOLDDE 0x00431530 */
 int d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 {
-	float dx;
-	float dy;
-	float dz;
-	float fn;
-	char* ext;
+	int count;
 	char* entry;
-	int res;
-	int idx;
-	int max_idx;
-	unsigned char n;
+	char* ext;
 
-	res = 0;
+	entry = 0;
 	ext = obj->zeichendaten.p;
-	if (ext == 0) {
-		return res;
-	}
-	n = *(unsigned char*) (ext + 0x163c);
-	if (n == 0) {
-		return res;
-	}
-	if (n == 1) {
-		entry = ext + 0xf4;
-	}
-	else if ((obj->rest2.u8 & 0xc) != 0 || d3_ActiveCamera == 0) {
-		max_idx = (((obj->rest2.u8) >> 2) & 3) - 1;
-		idx = __max(0, __min(n - 1, max_idx));
-		entry = ext + 0xf4 + idx * 0x4a4;
-	}
-	else {
-		float dist;
+	if (ext != 0 && *(unsigned char*) (ext + 0x163c) > 0) {
+		if (*(unsigned char*) (ext + 0x163c) == 1) {
+			entry = ext + 0xf4;
+		}
+		else if (((obj->rest2.u8 & 0xc) == 0) && (d3_ActiveCamera != 0)) {
+			struct {
+				float x;
+				float y;
+				float z;
+				float w;
+			} vec;
+			float fn;
+			float dist;
+			int idx;
 
-		dx = obj->f_4c.f32 - *(float*) (d3_ActiveCamera + 0x4c);
-		dy = obj->f_50.f32 - *(float*) (d3_ActiveCamera + 0x50);
-		dz = obj->f_54.f32 - *(float*) (d3_ActiveCamera + 0x54);
-		fn = *(unsigned char*) (ext + 0x163c);
-		dist = sqrt(dz * dz + dy * dy + dx * dx);
-		dist = dist * fn * d3_InvViewportZFar;
-		idx = dist;
-		if (idx >= *(unsigned char*) (ext + 0x163c)) {
-			dist = fn - 1.0f;
+			vec.x = obj->f_4c.f32;
+			vec.y = obj->f_50.f32;
+			vec.z = obj->f_54.f32;
+			vec.x -= *(float*) (d3_ActiveCamera + 0x4c);
+			vec.y -= *(float*) (d3_ActiveCamera + 0x50);
+			vec.z -= *(float*) (d3_ActiveCamera + 0x54);
+			count = *(unsigned char*) (obj->zeichendaten.p + 0x163c);
+			fn = (float) count;
+			dist = sqrt(vec.z * vec.z + vec.y * vec.y + vec.x * vec.x);
+			dist *= fn;
+			dist *= d3_InvViewportZFar;
+			idx = (int) dist;
+			if (idx >= count) {
+				dist = fn - 1.0f;
+			}
+			else if (dist < flt_0_0) {
+				dist = flt_0_0;
+			}
+			idx = (int) dist;
+			entry = ext + 0xf4 + idx * 0x4a4;
 		}
-		else if (dist < flt_0_0) {
-			dist = flt_0_0;
+		else {
+			int max_idx;
+			int idx;
+
+			max_idx = (((obj->rest2.u8 >> 2) & 3) - 1);
+			idx = __max(0, __min(*(unsigned char*) (ext + 0x163c) - 1, max_idx));
+			entry = ext + 0xf4 + idx * 0x4a4;
 		}
-		idx = dist;
-		entry = ext + 0xf4 + idx * 0x4a4;
+		if (*(int*) (entry + 0x310) == 0 || *(int*) (entry + 0x314) == 0) {
+			entry = 0;
+		}
+		else if (entry != obj->kontext.p) {
+			obj->flags0.u8 |= 0x10;
+			return (int) entry;
+		}
 	}
-	if (*(int*) (entry + 0x310) == 0 || *(int*) (entry + 0x314) == 0) {
-		return res;
-	}
-	if (entry == obj->kontext.p) {
-		return (int) entry;
-	}
-	obj->flags0.u8 |= 0x10;
 	return (int) entry;
 }
 #endif
