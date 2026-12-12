@@ -1002876,13 +1002876,13 @@ name = "gm_UpdateAmbientAudio"
 kind = "FUNCTION"
 symbol = "_gm_UpdateAmbientAudio"
 size = 2621
-status = "NEAR_MATCHING"
-similarity = 94.843962
+status = "RELOC"
+similarity = 90.230664
 updated_by = "test"
-updated_at = "2026-12-11T23:43:47+00:00"
+updated_at = "2026-12-12T02:35:44+00:00"
 
 ["GOLDDE.0x004af1e0".verification]
-source_hash = "5ff0bdd318a6f5a43f6914cb2595c804faac3e47bf268a60d5decaf85d2c4763"
+source_hash = "c23e36e3ff295fa5e501ac2a5c2b0d6f2fec7cf5d506a2dde161e4ec17f0ac65"
 reference_hash = "0f06010d54b52bb57a0172519d052f4ee748bc5747dc1f4cacdc0aa669c118c5"
 reference_size = "2621"
 headers_hash = "54d916115798eb416f9b854d456ef665dbaffe4d855202bdc06cdbbb9e51a0a1"
@@ -1002893,21 +1002893,26 @@ module = "GOLDDE"
 va = "0x4af1e0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "d6b95d733bcafbe5e4acb9df6e0e4e6531e588f5d72a9d83be80de101ecf7f36"
-aligned_pairs = 699
+input_hash = "932193de9aa73b656ad590b4f77fa271c084a7e24abb926f4b15778042f8f2b0"
+aligned_pairs = 665
 target_instructions = 737
 candidate_instructions = 737
-hunks = 28
-similarity = 94.843962
-status = "NEAR_MATCHING"
+hunks = 56
+similarity = 90.230664
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-11T23:43:47+00:00"
-
+measured_at = "2026-12-12T02:35:44+00:00"
 
 [["GOLDDE.0x004af1e0".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-11T23:43:47.104466+00:00"
+updated_by = "test"
+
+[["GOLDDE.0x004af1e0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-12T02:35:44.203556+00:00"
 updated_by = "test"
 ["GOLDDE.0x00481eb0"]
 size = 405

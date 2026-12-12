@@ -29,8 +29,8 @@ void d2_RunSteinbruchInteriorHud(int a0);
 void d2_RunRaeuberInteriorHud(int a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58cdd0: addresses read from its body (D18) */
-#define ADDR_6752A8 0x654f1c
-#define ADDR_1043378 0x661ce0
+#define ADDR_6752A8 0x620220
+#define ADDR_1043378 0xfe8278
 #else
 #define ADDR_6752A8 0x6752a8
 #define ADDR_1043378 0x1043378
@@ -45,6 +45,23 @@ void d2_RunRaeuberInteriorHud(int a0);
 #define INTERIOR_RESET_ADDRESS 0x6a2520
 #endif
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x58cdd0: paired native operands (D18) */
+#define ADDR_6752AC 0x620224
+#define ADDR_6752B0 0x620228
+#define ADDR_6AADA0 0x654f18
+#define ADDR_6AADA4 0x654f1c
+#define ADDR_6AADA8 0x654f20
+#define ADDR_6B89C0 0x661ce0
+#define ADDR_1043695 0xfe8595
+#else
+#define ADDR_6752AC 0x6752ac
+#define ADDR_6752B0 0x6752b0
+#define ADDR_6AADA0 0x6aada0
+#define ADDR_6AADA4 0x6aada4
+#define ADDR_6AADA8 0x6aada8
+#define ADDR_6B89C0 0x6b89c0
+#define ADDR_1043695 0x1043695
+#endif
 /* ADDRESS: GOLDTL 0x005a80d0 */
 /* ADDRESS: GOLDDE 0x0058cdd0 */
 void d2_EnterGebaeudeInterior(unsigned char* building)
@@ -83,15 +100,15 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	s3 = *(int*) &d3_CameraTargetRotation;
 	s4 = *(int*) &d3_CameraTargetRotY;
 	s5 = *(int*) &d3_CameraTargetRotZ;
-	*(int*) ADDR_6752A8 = *(int*) 0x6aada0;
-	*(int*) 0x6752ac = *(int*) 0x6aada4;
-	*(unsigned char*) 0x6752b0 = *(unsigned char*) 0x6aada8;
+	*(int*) ADDR_6752A8 = *(int*) ADDR_6AADA0;
+	*(int*) ADDR_6752AC = *(int*) ADDR_6AADA4;
+	*(unsigned char*) ADDR_6752B0 = *(unsigned char*) ADDR_6AADA8;
 	n = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	w = n * 0x3dc;
 	*(int*) (w + ADDR_1043378) = *(int*) ADDR_1043378;
 	if (n != 0) {
 		sb_LoadBuildingVoiceBanks(buildingPtr);
-		if (n == -1 || *(char*) (w + 0x1043695) != 0) {
+		if (n == -1 || *(char*) (w + ADDR_1043695) != 0) {
 			d2_SuppressOverlay = 1;
 			main_RunFrameLoop(0, 0x603c7);
 			main_RunFrameLoop(0, 0x603c7);
@@ -219,7 +236,7 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	}
 	if (n != -1) {
 		*(int*) (w + ADDR_1043378) = 0;
-		*(int*) 0x6b89c0 = 0;
+		*(int*) ADDR_6B89C0 = 0;
 	}
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();

@@ -19,7 +19,7 @@ int m_alloc(int, char*);
 int ch_DownsamplePath(char*, void*, char*, void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4081c0: addresses read from its body (D18) */
-#define ADDR_675AD8 0x13315e8
+#define ADDR_675AD8 0x620a50
 #else
 #define ADDR_675AD8 0x675ad8
 #endif

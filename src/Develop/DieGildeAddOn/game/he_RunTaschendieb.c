@@ -33,6 +33,21 @@ int gm_AccumulateTyped2(int);
 int cm_SendCancelCharacterActions(int);
 int he_FreeAction(int);
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x538e10: paired native operands (D18) */
+#define ADDR_7F4C00 0x79cca0
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA2 0x79cd42
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_7F4CA8 0x79cd48
+#define ADDR_7F4E05 0x79cea5
+#else
+#define ADDR_7F4C00 0x7f4c00
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA2 0x7f4ca2
+#define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_7F4CA8 0x7f4ca8
+#define ADDR_7F4E05 0x7f4e05
+#endif
 /* ADDRESS: GOLDTL 0x00552a60 */
 /* ADDRESS: GOLDDE 0x00538e10 */
 void he_RunTaschendieb(int event)
@@ -54,7 +69,7 @@ void he_RunTaschendieb(int event)
 	int* t;
 	int i;
 
-	v4 = gm_GetElapsedMinutes((char*) event + 0xc4, (char*) 0x7f4c00);
+	v4 = gm_GetElapsedMinutes((char*) event + 0xc4, (char*) ADDR_7F4C00);
 	v14 = 0;
 	v17 = 0;
 	v15 = 0;
@@ -62,7 +77,7 @@ void he_RunTaschendieb(int event)
 	v6 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
 	v18 = v5;
 	if (v6 != 0 && *(unsigned short*) (v6 + 0x27) != 0xffff) {
-		v5 = *(unsigned short*) (v6 + 0x27) * 0x21c + 0x7f4ca0;
+		v5 = *(unsigned short*) (v6 + 0x27) * 0x21c + ADDR_7F4CA0;
 		v18 = v5;
 	}
 	if (((HE_ACTION_RECORD*) event)->f_70 != -2 && v5 != 0) {
@@ -170,14 +185,14 @@ void he_RunTaschendieb(int event)
 				do {
 					v6 -= 1;
 					v7 = (gm_RandomMod(0x300) & 0xffff) * 0x21c;
-					if (*(unsigned short*) (v7 + 0x7f4ca0) != 0xffff
-					    && *(unsigned char*) (v7 + 0x7f4ca8) > 0
-					    && *(unsigned char*) (v7 + 0x7f4ca2) < 10
-					    && *(char*) (v7 + 0x7f4e05) != 2
-					    && *(char*) (v7 + 0x7f4e05) != 1
-					    && *(int*) (v7 + 0x7f4ca4)
+					if (*(unsigned short*) (v7 + ADDR_7F4CA0) != 0xffff
+					    && *(unsigned char*) (v7 + ADDR_7F4CA8) > 0
+					    && *(unsigned char*) (v7 + ADDR_7F4CA2) < 10
+					    && *(char*) (v7 + ADDR_7F4E05) != 2
+					    && *(char*) (v7 + ADDR_7F4E05) != 1
+					    && *(int*) (v7 + ADDR_7F4CA4)
 					    != *(int*) (v18 + 4)
-					    && (v4 = v7 + 0x7f4ca0,
+					    && (v4 = v7 + ADDR_7F4CA0,
 					    gm_AccumulateTyped2(v4) < v5)) {
 						v4 = 0;
 					} else if (v4 != 0) {

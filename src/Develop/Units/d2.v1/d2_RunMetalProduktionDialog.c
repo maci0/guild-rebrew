@@ -74,13 +74,46 @@ typedef struct {
 } Req_59c000;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5812a0: addresses read from its body (D18) */
-#define ADDR_7E35E0 0xffffba
+#define ADDR_7E35E0 0x78b960
 #define ADDR_779160 0x7214e0
 #define FRAME_TOKEN 0x5812a0
 #else
 #define ADDR_7E35E0 0x7e35e0
 #define ADDR_779160 0x779160
 #define FRAME_TOKEN 0x59c000
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5812a0: paired native operands (D18) */
+#define ADDR_779164 0x7214e4
+#define ADDR_779174 0x7214f4 /* table delta 0x57c80, as 0x779164/0x77918c */
+#define ADDR_77918C 0x72150c
+#define ADDR_779194 0x721514
+#define ADDR_7791B0 0x721530
+#define ADDR_7796E0 0x721a60
+#define ADDR_7798C0 0x721c40
+#define ADDR_7E30D0 0x78b450
+#define ADDR_7E30E0 0x78b460
+#define ADDR_7E35D0 0x78b950
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_7F4E1C 0x79cebc
+#define ADDR_7F4E28 0x79cec8
+#define ADDR_90D520 0x8b55c0
+#define ADDR_10162E8 0xfbb748
+#else
+#define ADDR_779164 0x779164
+#define ADDR_779174 0x779174
+#define ADDR_77918C 0x77918c
+#define ADDR_779194 0x779194
+#define ADDR_7791B0 0x7791b0
+#define ADDR_7796E0 0x7796e0
+#define ADDR_7798C0 0x7798c0
+#define ADDR_7E30D0 0x7e30d0
+#define ADDR_7E30E0 0x7e30e0
+#define ADDR_7E35D0 0x7e35d0
+#define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_7F4E1C 0x7f4e1c
+#define ADDR_7F4E28 0x7f4e28
+#define ADDR_90D520 0x90d520
+#define ADDR_10162E8 0x10162e8
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLDDE 0x005812a0 */
@@ -118,7 +151,7 @@ int d2_RunMetalProduktionDialog(char* building)
 	d2_ResetBuildingUiSlots();
 	count = 0;
 	d2_SetForm(h, 0);
-	p = (int*) (0x10162e8 + d2_CurrentWindowId * 0x3cc);
+	p = (int*) (ADDR_10162E8 + d2_CurrentWindowId * 0x3cc);
 	p[0] = 0xe;
 	p[1] = 0xe;
 	p[2] = 0xe;
@@ -136,7 +169,7 @@ int d2_RunMetalProduktionDialog(char* building)
 			return 0;
 		if ((d2_DialogButtonAction != -1) && (he_ActivePromptActorId == h)) {
 			any = 0;
-			p = (int*) 0x7e30e0;
+			p = (int*) ADDR_7E30E0;
 			do {
 				if ((int) p >= ADDR_7E35E0)
 					break;
@@ -147,19 +180,19 @@ int d2_RunMetalProduktionDialog(char* building)
 				p += 10;
 			} while (!any);
 			if (count > 0) {
-				rows = (int*) 0x7798c0;
+				rows = (int*) ADDR_7798C0;
 				for (k = 0; k < count; k++) {
-					if (d2_CurrentElementId == *(int*) (0x779194 + k * 0x58)) {
+					if (d2_CurrentElementId == *(int*) (ADDR_779194 + k * 0x58)) {
 						if (any == 0) {
-							p = (int*) 0x7e30d0;
+							p = (int*) ADDR_7E30D0;
 							do {
 								if (*p == 0xffff)
 									break;
-								row = *(char**) (*p * 0x21c + 0x7f4e1c);
+								row = *(char**) (*p * 0x21c + ADDR_7F4E1C);
 								if (row && (*row == 4) && (*(int*) (row + 0x10) == *(int*) (building + 1)) && (*(unsigned short*) (row + 0xac) == *(unsigned int*) (ADDR_779160 + k * 0x58)))
-									*(char*) (*p * 0x21c + 0x7f4e28) = 1;
+									*(char*) (*p * 0x21c + ADDR_7F4E28) = 1;
 								p += 10;
-							} while ((int) p < 0x7e35d0);
+							} while ((int) p < ADDR_7E35D0);
 						} else {
 							found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (building + 1));
 							while (found) {
@@ -171,9 +204,9 @@ int d2_RunMetalProduktionDialog(char* building)
 							memset(&req, 0, sizeof(req));
 							req.flag4 = 4;
 							if (*(unsigned short*) (building + 0x27) != 0xffff)
-								req.f8 = *(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c + 0x7f4ca4);
+								req.f8 = *(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c + ADDR_7F4CA4);
 							else
-								req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
+								req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4);
 							req.c28 = gm_GameTime;
 							req.c2c = gm_GameTimeHour;
 							req.c30 = gm_GameTimeSliceDword;
@@ -191,7 +224,7 @@ int d2_RunMetalProduktionDialog(char* building)
 								main_RunFrameLoop(0, 0x20007);
 							found = cm_GetCommandResult(m);
 located:
-							p = (int*) 0x7e30d0;
+							p = (int*) ADDR_7E30D0;
 							do {
 								if (*p == 0xffff)
 									break;
@@ -200,18 +233,18 @@ located:
 									if (!j)
 										j = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xfd);
 									((void (*)(char*, int, int, int)) he_AssignActionSlot)(building, j, *p, found);
-									*(char*) (*p * 0x21c + 0x7f4e28) = 0;
+									*(char*) (*p * 0x21c + ADDR_7F4E28) = 0;
 								}
 								p += 10;
-							} while ((int) p < 0x7e35d0);
+							} while ((int) p < ADDR_7E35D0);
 							if (!*(int*) (found + 0x70))
 								*(int*) (found + 0x70) = 1;
 						}
 					}
-					ep = (int*) (0x779164 + k * 0x58);
+					ep = (int*) (ADDR_779164 + k * 0x58);
 					for (j = 0; j < 4; j++) {
 						if (d2_CurrentElementId == ep[0xe]) {
-							if (*(int*) (0x77918c + k * 0x58) != j)
+							if (*(int*) (ADDR_77918C + k * 0x58) != j)
 								d2_ProduktionCategoryFilter = *ep;
 							else
 								d2_ProduktionCategoryFilter = 0;
@@ -224,7 +257,7 @@ located:
 		}
 		if (io_RightButtonReleased) {
 			any = 0;
-			p = (int*) 0x7e30e0;
+			p = (int*) ADDR_7E30E0;
 			do {
 				if ((int) p >= ADDR_7E35E0)
 					break;
@@ -235,13 +268,13 @@ located:
 				p += 10;
 			} while (!any);
 			if (any) {
-				p = (int*) 0x7e30d0;
+				p = (int*) ADDR_7E30D0;
 				do {
 					if (*p == 0xffff)
 						break;
-					*(char*) (*p * 0x21c + 0x7f4e28) = 0;
+					*(char*) (*p * 0x21c + ADDR_7F4E28) = 0;
 					p += 10;
-				} while ((int) p < 0x7e35d0);
+				} while ((int) p < ADDR_7E35D0);
 			} else {
 				d2_DialogCloseRequested = 1;
 				d3_EndCameraAndUiMode();
@@ -249,9 +282,9 @@ located:
 		}
 		gm_CollectTradeItemsByKind(building);
 		if (count < 0x10) {
-			p = (int*) 0x90d520;
+			p = (int*) ADDR_90D520;
 			acc = (int*) (ADDR_779160 + count * 0x58);
-			for (i = 0; i < (int) gm_CollectedTradeItemCount && (int) acc < 0x7796e0; i++) {
+			for (i = 0; i < (int) gm_CollectedTradeItemCount && (int) acc < ADDR_7796E0; i++) {
 				row = (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*p]));
 				if (*row == 0x17)
 					goto nextcand;
@@ -269,7 +302,7 @@ located:
 							break;
 					}
 					if (m == count) {
-						if ((int) acc < 0x7796e0) {
+						if ((int) acc < ADDR_7796E0) {
 							*acc = *p;
 							count++;
 							acc += 0x16;
@@ -281,21 +314,21 @@ nextcand:
 			}
 		}
 		if (count > 0) {
-			acc = (int*) 0x7791b0;
+			acc = (int*) ADDR_7791B0;
 			for (k = 0; k < count; k++) {
 				*acc = 0x7fffffff;
 				for (j = 0; j < 4; j++) {
 					row = (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (ADDR_779160 + k * 0x58)]));
-					*(int*) (0x779164 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_ids[j];
-					*(int*) (0x779174 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_amounts[j];
-					if (!*(int*) (0x779164 + k * 0x58 + j * 4))
+					*(int*) (ADDR_779164 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_ids[j];
+					*(int*) (ADDR_779174 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_amounts[j];
+					if (!*(int*) (ADDR_779164 + k * 0x58 + j * 4))
 						continue;
-					m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *(int*) (0x779164 + k * 0x58 + j * 4));
+					m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *(int*) (ADDR_779164 + k * 0x58 + j * 4));
 					if (m == 0) {
 						*acc = 0;
 					} else {
-						if (*acc >= gm_GetMsgField(q, m) / *(int*) (0x779174 + k * 0x58 + j * 4))
-							*acc = gm_GetMsgField(q, m) / *(int*) (0x779174 + k * 0x58 + j * 4);
+						if (*acc >= gm_GetMsgField(q, m) / *(int*) (ADDR_779174 + k * 0x58 + j * 4))
+							*acc = gm_GetMsgField(q, m) / *(int*) (ADDR_779174 + k * 0x58 + j * 4);
 					}
 				}
 				*acc = ((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (ADDR_779160 + k * 0x58)].value_036 * *acc;

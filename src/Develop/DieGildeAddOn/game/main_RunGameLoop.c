@@ -176,11 +176,21 @@ typedef struct {
 } SyncRect;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x52a150: addresses read from its body (D18) */
+#define ADDR_7F4C00 0x79cca0
+#define ADDR_7F4C04 0x79cca4
+#define ADDR_7F4C08 0x79cca8
+#define ADDR_7F4C0C 0x79ccac
 #define ADDR_7F4CA2 0x79cd42
-#define ADDR_7F4CA4 0xffff25
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_85A0A4 0x802144
 #else
+#define ADDR_7F4C00 0x7f4c00
+#define ADDR_7F4C04 0x7f4c04
+#define ADDR_7F4C08 0x7f4c08
+#define ADDR_7F4C0C 0x7f4c0c
 #define ADDR_7F4CA2 0x7f4ca2
 #define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_85A0A4 0x85a0a4
 #endif
 #if defined(REBREW_GOLDDE)
 #define LOOP_CREDIT_END 0x802142
@@ -517,10 +527,10 @@ void main_RunGameLoop(int skipBuildingInit)
 			goto l_gate;
 		}
 		if (!(gm_ClientModeFlags & 0x46)) {
-			r3.x = *(int*) 0x7f4c00;
-			r3.y = *(int*) 0x7f4c04;
-			r3.w = *(int*) 0x7f4c08;
-			r3.h = *(short*) 0x7f4c0c;
+			r3.x = *(int*) ADDR_7F4C00;
+			r3.y = *(int*) ADDR_7F4C04;
+			r3.w = *(int*) ADDR_7F4C08;
+			r3.h = *(short*) ADDR_7F4C0C;
 			sim_SetSyncParams(&r3, 6, 0, 0);
 			x = cm_RequestSysMessage(3, &r3);
 			while (cm_GetCommandStatus(x) == 0) {
@@ -603,10 +613,10 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
 		if (!(gm_ClientModeFlags & 8)) {
-			r2.x = *(int*) 0x7f4c00;
-			r2.y = *(int*) 0x7f4c04;
-			r2.w = *(int*) 0x7f4c08;
-			r2.h = *(short*) 0x7f4c0c;
+			r2.x = *(int*) ADDR_7F4C00;
+			r2.y = *(int*) ADDR_7F4C04;
+			r2.w = *(int*) ADDR_7F4C08;
+			r2.h = *(short*) ADDR_7F4C0C;
 			while ((unsigned short) r2.y < 0x17) {
 				gm_AddTime(&r2, 0, 0x1e, 0);
 				x = cm_RequestUpdateGameTime(&r2);
@@ -634,10 +644,10 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		if (nt_ClientSocket == -1) {
 			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
-			r1.x = *(int*) 0x7f4c00;
-			r1.y = *(int*) 0x7f4c04;
-			r1.w = *(int*) 0x7f4c08;
-			r1.h = *(short*) 0x7f4c0c;
+			r1.x = *(int*) ADDR_7F4C00;
+			r1.y = *(int*) ADDR_7F4C04;
+			r1.w = *(int*) ADDR_7F4C08;
+			r1.h = *(short*) ADDR_7F4C0C;
 			while ((unsigned short) r1.y < 0x17) {
 				gm_AddTime(&r1, 0, 0x1e, 0);
 				x = cm_RequestUpdateGameTime(&r1);
@@ -654,7 +664,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			if (amt_ProcessOfficeElections() != 0) {
 				memset(msg, 0, 0x114);
 				c = 0;
-				for (p = ADDR_7F4CA4; p < 0x85a0a4; p += 0x21c) {
+				for (p = ADDR_7F4CA4; p < ADDR_85A0A4; p += 0x21c) {
 					if (*(char*) (p - 2) == 6) {
 						*(int*) (msg + 0xc) = *(int*) p;
 						*(int*) (msg + 0x34 + c * 4) = *(int*) p;
@@ -666,10 +676,10 @@ void main_RunGameLoop(int skipBuildingInit)
 					}
 				}
 				msg[0x30] = c;
-				*(int*) (msg + 0x18) = *(int*) 0x7f4c00;
-				*(int*) (msg + 0x1c) = *(int*) 0x7f4c04;
-				*(int*) (msg + 0x20) = *(int*) 0x7f4c08;
-				*(short*) (msg + 0x24) = *(short*) 0x7f4c0c;
+				*(int*) (msg + 0x18) = *(int*) ADDR_7F4C00;
+				*(int*) (msg + 0x1c) = *(int*) ADDR_7F4C04;
+				*(int*) (msg + 0x20) = *(int*) ADDR_7F4C08;
+				*(short*) (msg + 0x24) = *(short*) ADDR_7F4C0C;
 				main_LoopFlags = 0x24087;
 				msg[8] = 1;
 				*(int*) (msg + 0x14) = -1;

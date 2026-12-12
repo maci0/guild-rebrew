@@ -11890,8 +11890,16 @@ d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_Scen
 d3_UpdateCameraController.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipFormId
 d2_UpdateSelectionPanel.c.obj : error LNK2001: unresolved external symbol _str_Y_Z_s
 d2_UpdateSelectionPanel.c.obj : error LNK2001: unresolved external symbol _str_C_s_i
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_LastFocusedEntityObject
 d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_SelectionPanelDirty
 d2_DestroyAllHudPanels.c.obj : error LNK2001: unresolved external symbol _d2_SelectionPanelDirty
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_PrevSelectedCount
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_PrevSelectedPerson
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_LastSelectedItem
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_PrevSelectedBuilding
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_PrevVisitedBuilding
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_PrevInteriorBuilding
+d2_UpdateSelectionPanels.c.obj : error LNK2001: unresolved external symbol _d2_LastSelectedBuilding
 d2_UpdateTutorialProgress.c.obj : error LNK2001: unresolved external symbol _flt_400_0
 d2_UpdateVoteTallyMarkers.c.obj : error LNK2001: unresolved external symbol _d2_VoteRow2Count
 d2_UpdateVoteTallyMarkers.c.obj : error LNK2001: unresolved external symbol _d2_VoteRow1Count

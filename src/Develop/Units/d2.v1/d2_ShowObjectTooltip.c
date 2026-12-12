@@ -20,9 +20,15 @@ typedef struct D2_WIN {
 #else
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"          /* 0x01040494 */
 #define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x576830: paired native operands (D18) */
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_699058 0x6435d8
+#define ADDR_699059 0x6435d9
+#else
 #define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_699058 0x699058
 #define ADDR_699059 0x699059
+#endif
 #endif
 /*
  * Rebuild the trade-goods tooltip list for object a0: item name, weight,

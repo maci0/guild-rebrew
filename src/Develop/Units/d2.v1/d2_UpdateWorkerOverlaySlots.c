@@ -26,9 +26,13 @@ typedef struct D2_CONTROL_TL {
 #endif
 extern char str_empty[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598930: addresses read from its body (D18) */
-#define ADDR_777CD0 0x720260
+#define ADDR_777CC4 0x720264
+#define ADDR_777CD0 0x720270
+#define ADDR_777CDC 0x72027c
 #else
+#define ADDR_777CC4 0x777cc4
 #define ADDR_777CD0 0x777cd0
+#define ADDR_777CDC 0x777cdc
 #endif
 /* ADDRESS: GOLDTL 0x005b6130 */
 /* ADDRESS: GOLDDE 0x00598930 */
@@ -47,7 +51,7 @@ void d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
     if (d2_WorkerOverlayCartCount > 0) {
         v7 = 0x5a;
         do {
-            v3 = *(int*) (v4 * 4 + 0x777cc4);
+            v3 = *(int*) (v4 * 4 + ADDR_777CC4);
             v1 = *(int*) (v3 + 0x24);
             if (v1) {
                 v2 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (v1 + 0xb4));
@@ -63,7 +67,7 @@ void d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
                 v8 = 0x1a3f;
                 io_FormatTextBuffer(label, (char*) v8, v2);
             }
-            v3 = *(int*) (v4 * 4 + 0x777cdc);
+            v3 = *(int*) (v4 * 4 + ADDR_777CDC);
             if (v3 != -1) {
                 d2_SetLabelText(v3, label);
                 if ((char*) ownerName != v2 &&
@@ -98,6 +102,6 @@ void d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
                              -1, (int) str_empty);
             }
             v6 += 1;
-        } while ((int) v6 < 0x777cdc);
+        } while ((int) v6 < ADDR_777CDC);
     }
 }

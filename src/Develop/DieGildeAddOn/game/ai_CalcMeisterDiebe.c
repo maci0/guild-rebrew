@@ -74,6 +74,25 @@ float gm_RandomFloat01(void);
 
 typedef struct Master47de Master47de;
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x470360: paired native operands (D18) */
+#define ADDR_7F4C0C 0x79ccac
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA2 0x79cd42
+#define ADDR_7F4CA4 0x79cd44
+#define ADDR_7F4CD0 0x79cd70
+#define ADDR_7F4E05 0x79cea5
+#define ADDR_85A0A0 0x802140
+#define ADDR_85A205 0x8022a5
+#else
+#define ADDR_7F4C0C 0x7f4c0c
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA2 0x7f4ca2
+#define ADDR_7F4CA4 0x7f4ca4
+#define ADDR_7F4CD0 0x7f4cd0
+#define ADDR_7F4E05 0x7f4e05
+#define ADDR_85A0A0 0x85a0a0
+#define ADDR_85A205 0x85a205
+#endif
 /* ADDRESS: GOLDTL 0x004813b0 */
 /* ADDRESS: GOLDDE 0x00470360 */
 void ai_CalcMeisterDiebe(Master47de* master)
@@ -163,7 +182,7 @@ common:
 	match = 0;
 	total = 0;
 	rec->f_1b4.u32 = rec->f_1b4.u32 | 0x20;
-	for (e = (unsigned char*) gm_EntitySlotTable; (int) e < 0x85a0a0; e = e + sizeof(ENTITY_RECORD)) {
+	for (e = (unsigned char*) gm_EntitySlotTable; (int) e < ADDR_85A0A0; e = e + sizeof(ENTITY_RECORD)) {
 		if (e[8] > 0 && *(unsigned short*) e != 0xffff && e[2] != 0x0a
 		    && *(int*) (e + 0x16c) == rec->home_building.s32
 		    && e[0x165] != 0
@@ -191,7 +210,7 @@ common:
 		return;
 	}
 	{
-		unsigned char type = *(unsigned char*) ((unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c + 0x7f4ca2);
+		unsigned char type = *(unsigned char*) ((unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c + ADDR_7F4CA2);
 		if (type == 6 || type == 7) {
 			sel = gm_RandomMod(2) & 0xffff;
 			if (sel != 0 && rec->f_1c0 != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
@@ -360,12 +379,12 @@ L1a0c2:
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.f4 = 0x3f;
-		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + 0x7f4ca4);
+		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
 		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) 0x7f4c0c;
+		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
 		msg.f5c = h->entity_id.s32;
@@ -376,9 +395,9 @@ L1a0c2:
 	}
 	i = 0;
 	if (n > 0) {
-		unsigned char* p = (unsigned char*) 0x7f4e05;
+		unsigned char* p = (unsigned char*) ADDR_7F4E05;
 		for (;;) {
-			if ((int) p >= 0x85a205) {
+			if ((int) p >= ADDR_85A205) {
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff
@@ -439,12 +458,12 @@ Lcae:
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.f4 = 0x40;
-		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + 0x7f4ca4);
+		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
 		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) 0x7f4c0c;
+		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
 		msg.f5c = h->entity_id.s32;
@@ -455,9 +474,9 @@ Lcae:
 	}
 	i = 0;
 	if (n > 0) {
-		unsigned char* p = (unsigned char*) 0x7f4e05;
+		unsigned char* p = (unsigned char*) ADDR_7F4E05;
 		for (;;) {
-			if ((int) p >= 0x85a205) {
+			if ((int) p >= ADDR_85A205) {
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff
@@ -534,9 +553,9 @@ L1e81:
 					}
 					factor = (float) (gm_RandomMod(100) & 0xffff) * factor * 0.01;
 					if (best != 0) {
-						int a2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) hid * 0x21c + 0x7f4ca0));
+						int a2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) hid * 0x21c + ADDR_7F4CA0));
 						float fa = (float) a2 * factor;
-						int b2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca0));
+						int b2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ADDR_7F4CA0));
 						if (!(fa > (float) b2 * best_score)) {
 							goto L1a0c;
 						}
@@ -562,28 +581,28 @@ L1a0c:
 	}
 	owner = (char*) (((unsigned char *) rec) + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s entf\374hrt %s aus '%s'", owner,
-	          (char*) (best + 5), (char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4cd0));
+	          (char*) (best + 5), (char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ADDR_7F4CD0));
 	memset(&msg, 0, sizeof msg);
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		msg.f4 = 0x3c;
-		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + 0x7f4ca4);
+		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
 		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) 0x7f4c0c;
+		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
-		msg.f58 = *(int*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca4);
+		msg.f58 = *(int*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ADDR_7F4CA4);
 		msg.f5c = *(int*) (best + 1);
 		msg.f60 = h->entity_id.s32;
 	}
 	n = MIN(match, gm_RandomMod(3) + 1);
 	i = 0;
 	if (n > 0) {
-		unsigned char* p = (unsigned char*) 0x7f4e05;
+		unsigned char* p = (unsigned char*) ADDR_7F4E05;
 		for (;;) {
-			if ((int) p >= 0x85a205) {
+			if ((int) p >= ADDR_85A205) {
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff
@@ -624,14 +643,14 @@ L2267:
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		unsigned int id = h->slot_index.u16;
 		msg.f4 = 0x61;
-		msg.f8 = *(int*) (id * 0x21c + 0x7f4ca4);
+		msg.f8 = *(int*) (id * 0x21c + ADDR_7F4CA4);
 		msg.fc = h->entity_id.s32;
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) 0x7f4c0c;
+		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
-		msg.f80 = *(int*) (id * 0x21c + 0x7f4ca4);
+		msg.f80 = *(int*) (id * 0x21c + ADDR_7F4CA4);
 	}
 	n = match;
 	if (n > 7) {
@@ -639,9 +658,9 @@ L2267:
 	}
 	i = 0;
 	if (n > 0) {
-		unsigned char* p = (unsigned char*) 0x7f4e05;
+		unsigned char* p = (unsigned char*) ADDR_7F4E05;
 		for (;;) {
-			if ((int) p >= 0x85a205) {
+			if ((int) p >= ADDR_85A205) {
 				break;
 			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff

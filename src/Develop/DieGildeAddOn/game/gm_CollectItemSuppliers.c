@@ -9,7 +9,7 @@ int gm_GetMsgField(int, int);
 float gm_GetSeasonPrice(int id, unsigned char a);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eedf0: addresses read from its body (D18) */
-#define ADDR_86805C 0xfc158b
+#define ADDR_86805C 0x8100fc
 #elif defined(REBREW_GOLD)
 #define ADDR_86805C 0x7e3f3c
 #else

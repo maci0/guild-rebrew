@@ -409,24 +409,14 @@ typedef struct {
 void d2_DrawValueGauge(int slotIndex, int surface)
 {
 #if defined(REBREW_GOLDDE)
-/* German operands are paired with the native TL body; storage owners remain unresolved. */
+/* German operands paired with the native TL body; raw ones have no GOLDDE owner yet. */
 #define d2_Controls (*(char**) 0xfbb300)
-#define flt_0_0 (*(float*) 0x6157c8)
-#define flt_1_0 (*(float*) 0x6157c0)
-#define flt_100_0 (*(float*) 0x615bf8)
-#define d2_FontHeight (*(int*) 0xfbb304)
 #define d2_CurrentElementId (*(int*) 0x627b78)
 #define d2_CurrentFont (*(int*) 0x627b80)
-#define d2_DefaultFont (*(int*) 0x627ba0)
-#define d2_SharedTempX (*(int*) 0xfd2480)
-#define d2_SharedTempY (*(int*) 0xfd2484)
-#define d2_SliderCaptureX (*(int*) 0xfd2488)
+#define d2_DefaultFont d2_DefaultFontId
 #define d2_MouseX (*(int*) 0xfb66e0)
-#define d2_ScreenHeight (*(int*) 0xfe58f0)
-#define d2_ViewportWidth (*(int*) 0xfe58f4)
-#define str_67d43c ((char*) 0x627c44)
+#define str_67d43c str_fmt_i_pct
 #define str_67d444 ((char*) 0x627c4c)
-#define d2_WhiteSurface (*(D2_SURFACE**) 0x71b88c)
 #endif
 	D2_GAUGE_DRAW_FRAME f;
 	int* e;
@@ -914,22 +904,12 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	(*(D2_CONTROL_TL*) e).value_074 = 0;
 #if defined(REBREW_GOLDDE)
 #undef d2_Controls
-#undef flt_0_0
-#undef flt_1_0
-#undef flt_100_0
-#undef d2_FontHeight
 #undef d2_CurrentElementId
 #undef d2_CurrentFont
 #undef d2_DefaultFont
-#undef d2_SharedTempX
-#undef d2_SharedTempY
-#undef d2_SliderCaptureX
 #undef d2_MouseX
-#undef d2_ScreenHeight
-#undef d2_ViewportWidth
 #undef str_67d43c
 #undef str_67d444
-#undef d2_WhiteSurface
 #endif
 }
 #endif

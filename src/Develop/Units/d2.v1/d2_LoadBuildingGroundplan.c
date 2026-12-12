@@ -51,8 +51,6 @@ void d2_LoadBuildingGroundplan(void)
 #define GROUNDPLAN_VA_7EA380 0x7924a0
 #define GROUNDPLAN_VA_1015DA0 0xfbb200
 #define GROUNDPLAN_VA_1040494 0xfe58f4
-#define lpGebaeudePROT (*(char**) 0x8100f0)
-#define lpObjektePROT (*(char**) 0x946cb0)
 #else
 #define GROUNDPLAN_VA_6A24EC 0x6a24ec
 #define GROUNDPLAN_VA_6A2519 0x6a2519
@@ -299,8 +297,4 @@ next_pixel:
 #undef GROUNDPLAN_VA_7EA380
 #undef GROUNDPLAN_VA_1015DA0
 #undef GROUNDPLAN_VA_1040494
-#if defined(REBREW_GOLDDE)
-#undef lpGebaeudePROT
-#undef lpObjektePROT
-#endif
 }

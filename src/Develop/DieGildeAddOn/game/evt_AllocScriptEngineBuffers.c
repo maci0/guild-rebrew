@@ -14,23 +14,23 @@ extern char str_and[3];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x424340: addresses read from its body (D18) */
 #define ADDR_6B7EA0 0x6611c0
-#define ADDR_14CB8C2 0x623de8
-#define ADDR_679794 0x624498
-#define ADDR_67978E 0x624490
-#define ADDR_679780 0x62448a
-#define ADDR_67977C 0x624486
-#define ADDR_679288 0x623fac
-#define ADDR_679284 0x624480
-#define ADDR_679770 0x624474
-#define ADDR_679764 0x624468
-#define ADDR_67975E 0x624460
-#define ADDR_679750 0x624454
-#define ADDR_67974C 0x624456
-#define ADDR_679680 0x62438a
-#define ADDR_67974A 0x62444c
-#define ADDR_679742 0x624444
-#define ADDR_14CB414 0x6243f4
-#define ADDR_14CB3F8 0x624410
+#define ADDR_14CB8C2 0x1470842
+#define ADDR_679794 0x62449c
+#define ADDR_67978E 0x624496
+#define ADDR_679780 0x624488
+#define ADDR_67977C 0x624484
+#define ADDR_679288 0x623fb0
+#define ADDR_679284 0x623fac
+#define ADDR_679770 0x624478
+#define ADDR_679764 0x62446c
+#define ADDR_67975E 0x624466
+#define ADDR_679750 0x624458
+#define ADDR_67974C 0x624454
+#define ADDR_679680 0x624388
+#define ADDR_67974A 0x624452
+#define ADDR_679742 0x62444a
+#define ADDR_14CB414 0x1470394
+#define ADDR_14CB3F8 0x1470378
 #else
 #define ADDR_6B7EA0 0x6b7ea0
 #define ADDR_14CB8C2 0x14cb8c2
@@ -50,6 +50,219 @@ extern char str_and[3];
 #define ADDR_679742 0x679742
 #define ADDR_14CB414 0x14cb414
 #define ADDR_14CB3F8 0x14cb3f8
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x424340: paired native operands (D18) */
+#define ADDR_6790C4 0x623de8
+#define ADDR_6796E8 0x6243f0
+#define ADDR_6796EC 0x6243f4
+#define ADDR_6796F0 0x6243f8
+#define ADDR_6796F2 0x6243fa
+#define ADDR_6796F4 0x6243fc
+#define ADDR_6796F8 0x624400
+#define ADDR_6796FC 0x624404
+#define ADDR_679700 0x624408
+#define ADDR_679704 0x62440c
+#define ADDR_679708 0x624410
+#define ADDR_67970C 0x624414
+#define ADDR_679710 0x624418
+#define ADDR_679714 0x62441c
+#define ADDR_679718 0x624420
+#define ADDR_67971A 0x624422
+#define ADDR_67971C 0x624424
+#define ADDR_679720 0x624428
+#define ADDR_679724 0x62442c
+#define ADDR_679728 0x624430
+#define ADDR_67972A 0x624432
+#define ADDR_67972C 0x624434
+#define ADDR_67972E 0x624436
+#define ADDR_679730 0x624438
+#define ADDR_679738 0x624440
+#define ADDR_67973C 0x624444
+#define ADDR_679740 0x624448
+#define ADDR_679744 0x62444c
+#define ADDR_679748 0x624450
+#define ADDR_67974E 0x624456
+#define ADDR_679754 0x62445c
+#define ADDR_679758 0x624460
+#define ADDR_67975C 0x624464
+#define ADDR_679760 0x624468
+#define ADDR_679768 0x624470
+#define ADDR_67976C 0x624474
+#define ADDR_679774 0x62447c
+#define ADDR_679778 0x624480
+#define ADDR_67977E 0x624486
+#define ADDR_679782 0x62448a
+#define ADDR_679784 0x62448c
+#define ADDR_679788 0x624490
+#define ADDR_67978A 0x624492
+#define ADDR_67978C 0x624494
+#define ADDR_679790 0x624498
+#define ADDR_14CB3A0 0x1470320
+#define ADDR_14CB3A2 0x1470322
+#define ADDR_14CB3B0 0x1470330
+#define ADDR_14CB3B4 0x1470334
+#define ADDR_14CB3C0 0x1470340
+#define ADDR_14CB3C2 0x1470342
+#define ADDR_14CB3D0 0x1470350
+#define ADDR_14CB3D4 0x1470354
+#define ADDR_14CB3D6 0x1470356
+#define ADDR_14CB3E0 0x1470360
+#define ADDR_14CB3E4 0x1470364
+#define ADDR_14CB3F0 0x1470370
+#define ADDR_14CB3F4 0x1470374
+#define ADDR_14CB400 0x1470380
+#define ADDR_14CB404 0x1470384
+#define ADDR_14CB408 0x1470388
+#define ADDR_14CB410 0x1470390
+#define ADDR_14CB418 0x1470398
+#define ADDR_14CB420 0x14703a0
+#define ADDR_14CB424 0x14703a4
+#define ADDR_14CB428 0x14703a8
+#define ADDR_14CB42A 0x14703aa
+#define ADDR_14CB845 0x14707c5
+#define ADDR_14CB847 0x14707c7
+#define ADDR_14CB84A 0x14707ca
+#define ADDR_14CB84F 0x14707cf
+#define ADDR_14CB851 0x14707d1
+#define ADDR_14CB854 0x14707d4
+#define ADDR_14CB859 0x14707d9
+#define ADDR_14CB85B 0x14707db
+#define ADDR_14CB85E 0x14707de
+#define ADDR_14CB863 0x14707e3
+#define ADDR_14CB865 0x14707e5
+#define ADDR_14CB868 0x14707e8
+#define ADDR_14CB86D 0x14707ed
+#define ADDR_14CB872 0x14707f2
+#define ADDR_14CB877 0x14707f7
+#define ADDR_14CB87C 0x14707fc
+#define ADDR_14CB881 0x1470801
+#define ADDR_14CB886 0x1470806
+#define ADDR_14CB88B 0x147080b
+#define ADDR_14CB88D 0x147080d
+#define ADDR_14CB890 0x1470810
+#define ADDR_14CB892 0x1470812
+#define ADDR_14CB895 0x1470815
+#define ADDR_14CB89A 0x147081a
+#define ADDR_14CB89C 0x147081c
+#define ADDR_14CB89F 0x147081f
+#define ADDR_14CB8A4 0x1470824
+#define ADDR_14CB8A9 0x1470829
+#define ADDR_14CB8AE 0x147082e
+#define ADDR_14CB8B0 0x1470830
+#define ADDR_14CB8B3 0x1470833
+#define ADDR_14CB8B5 0x1470835
+#define ADDR_14CB8B8 0x1470838
+#define ADDR_14CB8BD 0x147083d
+#define ADDR_14CB8C7 0x1470847
+#define ADDR_14CB8CC 0x147084c
+#define ADDR_14CB8D1 0x1470851
+#define ADDR_14CB8E8 0x1470868
+#else
+#define ADDR_6790C4 0x6790c4
+#define ADDR_6796E8 0x6796e8
+#define ADDR_6796EC 0x6796ec
+#define ADDR_6796F0 0x6796f0
+#define ADDR_6796F2 0x6796f2
+#define ADDR_6796F4 0x6796f4
+#define ADDR_6796F8 0x6796f8
+#define ADDR_6796FC 0x6796fc
+#define ADDR_679700 0x679700
+#define ADDR_679704 0x679704
+#define ADDR_679708 0x679708
+#define ADDR_67970C 0x67970c
+#define ADDR_679710 0x679710
+#define ADDR_679714 0x679714
+#define ADDR_679718 0x679718
+#define ADDR_67971A 0x67971a
+#define ADDR_67971C 0x67971c
+#define ADDR_679720 0x679720
+#define ADDR_679724 0x679724
+#define ADDR_679728 0x679728
+#define ADDR_67972A 0x67972a
+#define ADDR_67972C 0x67972c
+#define ADDR_67972E 0x67972e
+#define ADDR_679730 0x679730
+#define ADDR_679738 0x679738
+#define ADDR_67973C 0x67973c
+#define ADDR_679740 0x679740
+#define ADDR_679744 0x679744
+#define ADDR_679748 0x679748
+#define ADDR_67974E 0x67974e
+#define ADDR_679754 0x679754
+#define ADDR_679758 0x679758
+#define ADDR_67975C 0x67975c
+#define ADDR_679760 0x679760
+#define ADDR_679768 0x679768
+#define ADDR_67976C 0x67976c
+#define ADDR_679774 0x679774
+#define ADDR_679778 0x679778
+#define ADDR_67977E 0x67977e
+#define ADDR_679782 0x679782
+#define ADDR_679784 0x679784
+#define ADDR_679788 0x679788
+#define ADDR_67978A 0x67978a
+#define ADDR_67978C 0x67978c
+#define ADDR_679790 0x679790
+#define ADDR_14CB3A0 0x14cb3a0
+#define ADDR_14CB3A2 0x14cb3a2
+#define ADDR_14CB3B0 0x14cb3b0
+#define ADDR_14CB3B4 0x14cb3b4
+#define ADDR_14CB3C0 0x14cb3c0
+#define ADDR_14CB3C2 0x14cb3c2
+#define ADDR_14CB3D0 0x14cb3d0
+#define ADDR_14CB3D4 0x14cb3d4
+#define ADDR_14CB3D6 0x14cb3d6
+#define ADDR_14CB3E0 0x14cb3e0
+#define ADDR_14CB3E4 0x14cb3e4
+#define ADDR_14CB3F0 0x14cb3f0
+#define ADDR_14CB3F4 0x14cb3f4
+#define ADDR_14CB400 0x14cb400
+#define ADDR_14CB404 0x14cb404
+#define ADDR_14CB408 0x14cb408
+#define ADDR_14CB410 0x14cb410
+#define ADDR_14CB418 0x14cb418
+#define ADDR_14CB420 0x14cb420
+#define ADDR_14CB424 0x14cb424
+#define ADDR_14CB428 0x14cb428
+#define ADDR_14CB42A 0x14cb42a
+#define ADDR_14CB845 0x14cb845
+#define ADDR_14CB847 0x14cb847
+#define ADDR_14CB84A 0x14cb84a
+#define ADDR_14CB84F 0x14cb84f
+#define ADDR_14CB851 0x14cb851
+#define ADDR_14CB854 0x14cb854
+#define ADDR_14CB859 0x14cb859
+#define ADDR_14CB85B 0x14cb85b
+#define ADDR_14CB85E 0x14cb85e
+#define ADDR_14CB863 0x14cb863
+#define ADDR_14CB865 0x14cb865
+#define ADDR_14CB868 0x14cb868
+#define ADDR_14CB86D 0x14cb86d
+#define ADDR_14CB872 0x14cb872
+#define ADDR_14CB877 0x14cb877
+#define ADDR_14CB87C 0x14cb87c
+#define ADDR_14CB881 0x14cb881
+#define ADDR_14CB886 0x14cb886
+#define ADDR_14CB88B 0x14cb88b
+#define ADDR_14CB88D 0x14cb88d
+#define ADDR_14CB890 0x14cb890
+#define ADDR_14CB892 0x14cb892
+#define ADDR_14CB895 0x14cb895
+#define ADDR_14CB89A 0x14cb89a
+#define ADDR_14CB89C 0x14cb89c
+#define ADDR_14CB89F 0x14cb89f
+#define ADDR_14CB8A4 0x14cb8a4
+#define ADDR_14CB8A9 0x14cb8a9
+#define ADDR_14CB8AE 0x14cb8ae
+#define ADDR_14CB8B0 0x14cb8b0
+#define ADDR_14CB8B3 0x14cb8b3
+#define ADDR_14CB8B5 0x14cb8b5
+#define ADDR_14CB8B8 0x14cb8b8
+#define ADDR_14CB8BD 0x14cb8bd
+#define ADDR_14CB8C7 0x14cb8c7
+#define ADDR_14CB8CC 0x14cb8cc
+#define ADDR_14CB8D1 0x14cb8d1
+#define ADDR_14CB8E8 0x14cb8e8
 #endif
 /* ADDRESS: GOLDTL 0x00429920 */
 /* ADDRESS: GOLDDE 0x00424340 */
@@ -75,72 +288,72 @@ int evt_AllocScriptEngineBuffers(void)
 	}
 	*(unsigned long*) evt_CommandEntryTable = 0;
 	*(unsigned short*) ADDR_14CB8C2 = *(unsigned short*) str_space_lit;
-	*(unsigned short*) 0x14cb8d1 = *(unsigned short*) 0x6790c4;
-	*(unsigned short*) 0x14cb85e = *(unsigned short*) ADDR_679794;
-	*(unsigned short*) 0x14cb854 = *(unsigned short*) 0x679790;
-	*(unsigned short*) 0x14cb859 = *(unsigned short*) 0x67978c;
-	*(unsigned char*) 0x14cb85b = *(unsigned char*) ADDR_67978E;
-	*(unsigned short*) 0x14cb84f = *(unsigned short*) 0x679788;
-	*(unsigned char*) 0x14cb851 = *(unsigned char*) 0x67978a;
-	*(unsigned short*) 0x14cb84a = *(unsigned short*) 0x679784;
-	*(unsigned short*) 0x14cb845 = *(unsigned short*) ADDR_679780;
-	*(unsigned char*) 0x14cb847 = *(unsigned char*) 0x679782;
-	*(unsigned short*) 0x14cb863 = *(unsigned short*) ADDR_67977C;
-	*(unsigned char*) 0x14cb865 = *(unsigned char*) 0x67977e;
-	*(unsigned short*) 0x14cb868 = *(unsigned short*) ADDR_679288;
-	*(unsigned short*) 0x14cb86d = *(unsigned short*) ADDR_679284;
-	*(unsigned short*) 0x14cb8c7 = *(unsigned short*) 0x679778;
-	*(unsigned short*) 0x14cb8cc = *(unsigned short*) 0x679774;
-	*(unsigned short*) 0x14cb87c = *(unsigned short*) ADDR_679770;
-	*(unsigned short*) 0x14cb881 = *(unsigned short*) 0x67976c;
-	*(unsigned short*) 0x14cb886 = *(unsigned short*) 0x679768;
-	*(unsigned short*) 0x14cb872 = *(unsigned short*) ADDR_679764;
-	*(unsigned short*) 0x14cb877 = *(unsigned short*) 0x679760;
-	*(unsigned short*) 0x14cb88b = *(unsigned short*) 0x67975c;
-	*(unsigned char*) 0x14cb88d = *(unsigned char*) ADDR_67975E;
-	*(unsigned short*) 0x14cb895 = *(unsigned short*) 0x679758;
-	*(unsigned short*) 0x14cb8b8 = *(unsigned short*) 0x679754;
-	*(unsigned short*) 0x14cb8bd = *(unsigned short*) ADDR_679750;
-	*(unsigned short*) 0x14cb8ae = *(unsigned short*) ADDR_67974C;
-	*(unsigned char*) 0x14cb8b0 = *(unsigned char*) 0x67974e;
-	*(unsigned short*) 0x14cb8b3 = *(unsigned short*) ADDR_679680;
-	*(unsigned char*) 0x14cb8b5 = *(unsigned char*) (str_and + 0x2);
-	*(unsigned short*) 0x14cb890 = *(unsigned short*) 0x679748;
-	*(unsigned char*) 0x14cb892 = *(unsigned char*) ADDR_67974A;
-	*(unsigned short*) 0x14cb89f = *(unsigned short*) 0x679744;
-	*(unsigned short*) 0x14cb89a = *(unsigned short*) 0x679740;
-	*(unsigned char*) 0x14cb89c = *(unsigned char*) ADDR_679742;
-	*(unsigned short*) 0x14cb8a4 = *(unsigned short*) 0x67973c;
-	*(unsigned short*) 0x14cb8a9 = *(unsigned short*) 0x679738;
-	*(unsigned long*) 0x14cb3b0 = *(unsigned long*) 0x679730;
-	*(unsigned char*) 0x14cb3a2 = *(unsigned char*) 0x67972e;
-	*(unsigned short*) 0x14cb3a0 = *(unsigned short*) 0x67972c;
-	*(unsigned long*) 0x14cb3d0 = *(unsigned long*) 0x679724;
-	*(unsigned short*) 0x14cb3b4 = *(unsigned short*) 0x679718;
-	*(unsigned char*) 0x14cb3c2 = *(unsigned char*) 0x67971a;
-	*(unsigned long*) 0x14cb3e0 = *(unsigned long*) 0x67971c;
-	*(unsigned short*) 0x14cb3c0 = *(unsigned short*) 0x679718;
-	*(unsigned char*) 0x14cb3c2 = *(unsigned char*) 0x67971a;
-	*(unsigned long*) 0x14cb3f4 = *(unsigned long*) 0x679710;
-	*(unsigned short*) 0x14cb3d4 = *(unsigned short*) 0x679728;
-	*(unsigned char*) 0x14cb3d6 = *(unsigned char*) 0x67972a;
-	single_head = *(unsigned long*) 0x679700;
-	single_tail = *(unsigned long*) 0x679708;
-	*(unsigned long*) 0x14cb404 = *(unsigned long*) 0x679704;
-	*(unsigned char*) 0x14cb3e4 = *(unsigned char*) 0x679720;
-	*(unsigned long*) 0x14cb3f0 = *(unsigned long*) 0x67970c;
-	*(unsigned long*) ADDR_14CB414 = *(unsigned long*) 0x6796f8;
-	*(unsigned char*) ADDR_14CB3F8 = *(unsigned char*) 0x679714;
-	*(unsigned long*) 0x14cb400 = single_head;
-	*(unsigned long*) 0x14cb424 = *(unsigned long*) 0x6796ec;
-	*(unsigned long*) 0x14cb408 = single_tail;
-	*(unsigned long*) 0x14cb410 = *(unsigned long*) 0x6796f4;
+	*(unsigned short*) ADDR_14CB8D1 = *(unsigned short*) ADDR_6790C4;
+	*(unsigned short*) ADDR_14CB85E = *(unsigned short*) ADDR_679794;
+	*(unsigned short*) ADDR_14CB854 = *(unsigned short*) ADDR_679790;
+	*(unsigned short*) ADDR_14CB859 = *(unsigned short*) ADDR_67978C;
+	*(unsigned char*) ADDR_14CB85B = *(unsigned char*) ADDR_67978E;
+	*(unsigned short*) ADDR_14CB84F = *(unsigned short*) ADDR_679788;
+	*(unsigned char*) ADDR_14CB851 = *(unsigned char*) ADDR_67978A;
+	*(unsigned short*) ADDR_14CB84A = *(unsigned short*) ADDR_679784;
+	*(unsigned short*) ADDR_14CB845 = *(unsigned short*) ADDR_679780;
+	*(unsigned char*) ADDR_14CB847 = *(unsigned char*) ADDR_679782;
+	*(unsigned short*) ADDR_14CB863 = *(unsigned short*) ADDR_67977C;
+	*(unsigned char*) ADDR_14CB865 = *(unsigned char*) ADDR_67977E;
+	*(unsigned short*) ADDR_14CB868 = *(unsigned short*) ADDR_679288;
+	*(unsigned short*) ADDR_14CB86D = *(unsigned short*) ADDR_679284;
+	*(unsigned short*) ADDR_14CB8C7 = *(unsigned short*) ADDR_679778;
+	*(unsigned short*) ADDR_14CB8CC = *(unsigned short*) ADDR_679774;
+	*(unsigned short*) ADDR_14CB87C = *(unsigned short*) ADDR_679770;
+	*(unsigned short*) ADDR_14CB881 = *(unsigned short*) ADDR_67976C;
+	*(unsigned short*) ADDR_14CB886 = *(unsigned short*) ADDR_679768;
+	*(unsigned short*) ADDR_14CB872 = *(unsigned short*) ADDR_679764;
+	*(unsigned short*) ADDR_14CB877 = *(unsigned short*) ADDR_679760;
+	*(unsigned short*) ADDR_14CB88B = *(unsigned short*) ADDR_67975C;
+	*(unsigned char*) ADDR_14CB88D = *(unsigned char*) ADDR_67975E;
+	*(unsigned short*) ADDR_14CB895 = *(unsigned short*) ADDR_679758;
+	*(unsigned short*) ADDR_14CB8B8 = *(unsigned short*) ADDR_679754;
+	*(unsigned short*) ADDR_14CB8BD = *(unsigned short*) ADDR_679750;
+	*(unsigned short*) ADDR_14CB8AE = *(unsigned short*) ADDR_67974C;
+	*(unsigned char*) ADDR_14CB8B0 = *(unsigned char*) ADDR_67974E;
+	*(unsigned short*) ADDR_14CB8B3 = *(unsigned short*) ADDR_679680;
+	*(unsigned char*) ADDR_14CB8B5 = *(unsigned char*) (str_and + 0x2);
+	*(unsigned short*) ADDR_14CB890 = *(unsigned short*) ADDR_679748;
+	*(unsigned char*) ADDR_14CB892 = *(unsigned char*) ADDR_67974A;
+	*(unsigned short*) ADDR_14CB89F = *(unsigned short*) ADDR_679744;
+	*(unsigned short*) ADDR_14CB89A = *(unsigned short*) ADDR_679740;
+	*(unsigned char*) ADDR_14CB89C = *(unsigned char*) ADDR_679742;
+	*(unsigned short*) ADDR_14CB8A4 = *(unsigned short*) ADDR_67973C;
+	*(unsigned short*) ADDR_14CB8A9 = *(unsigned short*) ADDR_679738;
+	*(unsigned long*) ADDR_14CB3B0 = *(unsigned long*) ADDR_679730;
+	*(unsigned char*) ADDR_14CB3A2 = *(unsigned char*) ADDR_67972E;
+	*(unsigned short*) ADDR_14CB3A0 = *(unsigned short*) ADDR_67972C;
+	*(unsigned long*) ADDR_14CB3D0 = *(unsigned long*) ADDR_679724;
+	*(unsigned short*) ADDR_14CB3B4 = *(unsigned short*) ADDR_679718;
+	*(unsigned char*) ADDR_14CB3C2 = *(unsigned char*) ADDR_67971A;
+	*(unsigned long*) ADDR_14CB3E0 = *(unsigned long*) ADDR_67971C;
+	*(unsigned short*) ADDR_14CB3C0 = *(unsigned short*) ADDR_679718;
+	*(unsigned char*) ADDR_14CB3C2 = *(unsigned char*) ADDR_67971A;
+	*(unsigned long*) ADDR_14CB3F4 = *(unsigned long*) ADDR_679710;
+	*(unsigned short*) ADDR_14CB3D4 = *(unsigned short*) ADDR_679728;
+	*(unsigned char*) ADDR_14CB3D6 = *(unsigned char*) ADDR_67972A;
+	single_head = *(unsigned long*) ADDR_679700;
+	single_tail = *(unsigned long*) ADDR_679708;
+	*(unsigned long*) ADDR_14CB404 = *(unsigned long*) ADDR_679704;
+	*(unsigned char*) ADDR_14CB3E4 = *(unsigned char*) ADDR_679720;
+	*(unsigned long*) ADDR_14CB3F0 = *(unsigned long*) ADDR_67970C;
+	*(unsigned long*) ADDR_14CB414 = *(unsigned long*) ADDR_6796F8;
+	*(unsigned char*) ADDR_14CB3F8 = *(unsigned char*) ADDR_679714;
+	*(unsigned long*) ADDR_14CB400 = single_head;
+	*(unsigned long*) ADDR_14CB424 = *(unsigned long*) ADDR_6796EC;
+	*(unsigned long*) ADDR_14CB408 = single_tail;
+	*(unsigned long*) ADDR_14CB410 = *(unsigned long*) ADDR_6796F4;
 	*(unsigned long*) &evt_GlobalVariables = 0;
-	*(unsigned long*) 0x14cb418 = *(unsigned long*) 0x6796fc;
-	*(unsigned long*) 0x14cb420 = *(unsigned long*) 0x6796e8;
+	*(unsigned long*) ADDR_14CB418 = *(unsigned long*) ADDR_6796FC;
+	*(unsigned long*) ADDR_14CB420 = *(unsigned long*) ADDR_6796E8;
 	*(unsigned long*) &evt_GlobalVariableCount = 0;
-	*(unsigned long*) 0x14cb8e8 = 0;
-	*(unsigned short*) 0x14cb428 = *(unsigned short*) 0x6796f0;
-	*(unsigned char*) 0x14cb42a = *(unsigned char*) 0x6796f2;
+	*(unsigned long*) ADDR_14CB8E8 = 0;
+	*(unsigned short*) ADDR_14CB428 = *(unsigned short*) ADDR_6796F0;
+	*(unsigned char*) ADDR_14CB42A = *(unsigned char*) ADDR_6796F2;
 	return 1;
 }

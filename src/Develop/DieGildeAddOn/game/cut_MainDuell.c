@@ -87,8 +87,8 @@ void ReportClientMessage(char* msg);
 int msx_RestoreMusicIfAllowed(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4cd040: addresses read from its body (D18) */
-#define ADDR_68BD14 0x636364
-#define ADDR_68CC9C 0x6a0003
+#define ADDR_68BD14 0x63634c
+#define ADDR_68CC9C 0x6372cc
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4ded10: native pushes at 0x4def66 and 0x4df818/0x4df91a */
 #define ADDR_68BD14 0x60d09c
 #define ADDR_68CC9C 0x60e01c

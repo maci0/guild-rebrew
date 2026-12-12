@@ -33,6 +33,19 @@ int d2_InitLandkarteDialog(void *);
 void d2_UpdateCityScrollMap(void *);
 void d2_DestroyMapDialog(void *);
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4ad980: paired native operands (D18) */
+#define ADDR_102CBC8 0xfd2028
+#define ADDR_14B5E84 0x145ade4
+#define ADDR_14B5E90 0x145adf0
+#define ADDR_14B5E94 0x145adf4
+#define ADDR_14B5E98 0x145adf8
+#else
+#define ADDR_102CBC8 0x102cbc8
+#define ADDR_14B5E84 0x14b5e84
+#define ADDR_14B5E90 0x14b5e90
+#define ADDR_14B5E94 0x14b5e94
+#define ADDR_14B5E98 0x14b5e98
+#endif
 /* ADDRESS: GOLDTL 0x004bfe00 */
 /* ADDRESS: GOLDDE 0x004ad980 */
 int d2_RunTradeRouteEditor(char *obj)
@@ -60,7 +73,7 @@ int d2_RunTradeRouteEditor(char *obj)
 	*(int *) (town + 0x14) = 0xb07d7fb0;
 	*(int *) (town + 0x4) = 0x10;
 	*(int *) (town + 0x58) = 0x723;
-	strcpy(town + 0x5c, *(char **) 0x14b5e84);
+	strcpy(town + 0x5c, *(char **) ADDR_14B5E84);
 	d2_InitLandkarteDialog(town);
 	d2_BuildCityScrollMap(town);
 	d2_RouteRadioSlotCount = 0;
@@ -87,7 +100,7 @@ int d2_RunTradeRouteEditor(char *obj)
 	}
 	d2_SetForm(*(int *) town, 2);
 	d2_LayoutCenteredButtonRow(d2_CurrentWindowId, 5, forms, 3,
-		*(int *) 0x14b5e90, *(int *) 0x14b5e94, *(int *) 0x14b5e98);
+		*(int *) ADDR_14B5E90, *(int *) ADDR_14B5E94, *(int *) ADDR_14B5E98);
 	form0 = forms[0]; form1 = forms[1]; form2 = forms[2];
 	while (main_RunFrameLoop((void *) d2_RunTradeRouteEditor, 0x657c7) != 0) {
 		if (io_RightButtonReleased != 0) {
@@ -99,7 +112,7 @@ int d2_RunTradeRouteEditor(char *obj)
 				d2_RunRoutingSettingsDialog(obj, town);
 			} else if (d2_CurrentElementId == form0) {
 				if (d2_RouteRadioGroupId != -1) {
-					v = *(int *) (d2_RouteRadioGroupId * 0x8c + 0x102cbc8);
+					v = *(int *) (d2_RouteRadioGroupId * 0x8c + ADDR_102CBC8);
 					if (v != -1) {
 						d2_EditRoutePointDialog(d2_RadioSlots[v].b, town);
 					}

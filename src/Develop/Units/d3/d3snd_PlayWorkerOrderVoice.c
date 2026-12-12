@@ -14,7 +14,7 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
  * over them and posts one of three localized messages for the winning side, or
  * -5 when that side has no identified representative. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b10a0: addresses read from its body (D18) */
-#define ADDR_68A958 0x71c18c
+#define ADDR_68A958 0x634fa8 /* str_MITTLERE_GUNST */
 #define WORKER_VOICE_TABLE 0x78c560
 #define WORKER_VOICE_TABLE_END 0x78c5e0
 #else

@@ -35,6 +35,11 @@ void io_FormatTextBuffer(char* buf, int fmt, ...);
 #define ADDR_777CE8 0x777ce8
 #define ADDR_777CC4 0x777cc4
 #endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5986b0: paired native operands (D18) */
+#define ADDR_777CD0 0x720270
+#else
+#define ADDR_777CD0 0x777cd0
+#endif
 /* ADDRESS: GOLDTL 0x005b5eb0 */
 /* ADDRESS: GOLDDE 0x005986b0 */
 void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
@@ -101,14 +106,14 @@ void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
         d2_SetElementFont(v, 0x56);
         if (entityName != name) {
             v = d2_AddElementToWindow(0, x, 5, d2_CurrentWindowId);
-            *(int*) (i * 4 + 0x777cd0) = v;
+            *(int*) (i * 4 + ADDR_777CD0) = v;
             *(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v].value_05c)) = 1;
             *(char**) (&((D2_CONTROL_TL*)d2_Controls)
-                       [*(int*) (i * 4 + 0x777cd0)].associated_object) = name;
-            d2_SetElementFont(*(int*) (i * 4 + 0x777cd0), 0x56);
-            d2_SetControlText(*(int*) (i * 4 + 0x777cd0), g_14abc14);
+                       [*(int*) (i * 4 + ADDR_777CD0)].associated_object) = name;
+            d2_SetElementFont(*(int*) (i * 4 + ADDR_777CD0), 0x56);
+            d2_SetControlText(*(int*) (i * 4 + ADDR_777CD0), g_14abc14);
             *(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)
-                              [*(int*) (i * 4 + 0x777cd0)].flags_1d0) = 3;
+                              [*(int*) (i * 4 + ADDR_777CD0)].flags_1d0) = 3;
         }
         i++;
         y += 0x6e;

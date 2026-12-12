@@ -18,6 +18,11 @@ extern void d3_SetNodePosition(void*, float*);
 extern void __stdcall D3DXMatrixTranspose(float*, float*);
 extern int d2_GetControlValue(int);
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x56d710: paired native operands (D18) */
+#define ADDR_665F28 0x618e00
+#else
+#define ADDR_665F28 0x665f28
+#endif
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDE 0x0056d710 */
 void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
@@ -140,7 +145,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	}
 	o->f_7c = 0;
 	o->f_78.s32 = 0;
-	d3_SetNodePosition(o->f_9c, (float*) 0x665f28);
+	d3_SetNodePosition(o->f_9c, (float*) ADDR_665F28);
 tail:
 	d3_SetNodePosition(o->f_98, (float*) o);
 }

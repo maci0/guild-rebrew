@@ -60,12 +60,7 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 #define WORKER_SELECTION_ADDRESS 0x7ea360
 #define WORKER_PERCENT_SCALE 0x662c38
 #endif
-#if defined(REBREW_GOLDDE)
-/* shortcut: native DE selector 0x78b450 fails the no-fall gate; revisit after matching improves. */
-#define ADDR_7E30D0 0x6a0e8b
-#else
 #define ADDR_7E30D0 (WORKER_SLOTS_BASE + 0x10)
-#endif
 /* ADDRESS: GOLDTL 0x00529890 */
 /* ADDRESS: GOLDDE 0x00512aa0 */
 void d2_UpdateBuildingWorkerSlots(char* building)

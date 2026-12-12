@@ -49,6 +49,11 @@ typedef struct EvtSymbol {
  * their parameters by type code (1 int, 2 byte, 6 string, 7 float) and resets
  * the interpreter's depth to the function's stack size. */
 
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4226a0: paired native operands (D18) */
+#define ADDR_14CB540 0x14704c0
+#else
+#define ADDR_14CB540 0x14cb540
+#endif
 /* ADDRESS: GOLDTL 0x00427c40 */
 /* ADDRESS: GOLDDE 0x004226a0 */
 void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
@@ -98,7 +103,7 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 		incoming = evt_CommandLineArgs;
 		for (k = 0; k < n; k++) {
 			if (fn->types[k] == 6) {
-				strcpy(storage[k], (char*) 0x14cb540 + k * 0x60);
+				strcpy(storage[k], (char*) ADDR_14CB540 + k * 0x60);
 			} else {
 				args[k] = incoming[k];
 			}

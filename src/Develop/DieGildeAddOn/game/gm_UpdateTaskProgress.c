@@ -82,8 +82,8 @@ static int ent34(char* e)
 #define ADDR_664F20 0x617e08
 #define ADDR_772EB4 0x71c1d4
 #define ADDR_9B0E20 0x958ca0
-#define ADDR_102D020 0x102d020
-#define ADDR_102D024 0x850fc0
+#define ADDR_102D020 0xfd2480
+#define ADDR_102D024 0xfd2484
 #define ADDR_772E9C 0x71c1bc
 #define ADDR_68BF70 0x6365a8
 #define ADDR_68BF58 0x636590

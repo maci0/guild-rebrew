@@ -31,7 +31,7 @@ extern float flt_0_7;
 extern double dbl_1_0_alt;
 extern double dbl_0_3;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e6cb0: addresses read from its body (D18) */
-#define ADDR_99F590 0x6157c0
+#define ADDR_99F590 0x947630
 #else
 #define ADDR_99F590 0x99f590
 #endif

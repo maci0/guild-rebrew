@@ -11,9 +11,24 @@ void d2_PositionControl(int, int, int);
  * EAX (overwrites at 0x005a574c). Return 0 documented as scoped
  * limitation, not native-evidenced void. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x589ed0: addresses read from its body (D18) */
-#define ADDR_6AAC68 0xc02484
+#define ADDR_6AAC68 0x654de0
 #else
 #define ADDR_6AAC68 0x6aac68
+#endif
+#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x589ed0: paired native operands (D18) */
+#define ADDR_6AAC58 0x654dd0
+#define ADDR_6AAC5C 0x654dd4
+#define ADDR_6AAC60 0x654dd8
+#define ADDR_6AAC64 0x654ddc
+#define ADDR_6AAC6C 0x654de4
+#define ADDR_8680B4 0x810154
+#else
+#define ADDR_6AAC58 0x6aac58
+#define ADDR_6AAC5C 0x6aac5c
+#define ADDR_6AAC60 0x6aac60
+#define ADDR_6AAC64 0x6aac64
+#define ADDR_6AAC6C 0x6aac6c
+#define ADDR_8680B4 0x8680b4
 #endif
 /* ADDRESS: GOLDTL 0x005a51c0 */
 /* ADDRESS: GOLDDE 0x00589ed0 */
@@ -65,29 +80,29 @@ int d2_LayoutEntityList(unsigned char* entity)
 		while (j > 0) {
 			byte_idx = &gm_ActiveTownIndex;
 			cl = *byte_idx;
-			sort_key = *(unsigned short*) (0x8680b4 + cl * 0x2f4);
+			sort_key = *(unsigned short*) (ADDR_8680B4 + cl * 0x2f4);
 			slot_val = *(int*) slot_ptr;
 			if (slot_val == (int) sort_key) {
-				*(int*) name_a = *(int*) 0x6aac64;
+				*(int*) name_a = *(int*) ADDR_6AAC64;
 				*(int*) (name_a + 4) = *(int*) ADDR_6AAC68;
-				*(unsigned short*) (name_a + 8) = *(unsigned short*) 0x6aac6c;
+				*(unsigned short*) (name_a + 8) = *(unsigned short*) ADDR_6AAC6C;
 			} else if (slot_val == 0) {
-				*(int*) name_a = *(int*) 0x6aac58;
-				*(int*) (name_a + 4) = *(int*) 0x6aac5c;
-				*(unsigned short*) (name_a + 8) = *(unsigned short*) 0x6aac60;
+				*(int*) name_a = *(int*) ADDR_6AAC58;
+				*(int*) (name_a + 4) = *(int*) ADDR_6AAC5C;
+				*(unsigned short*) (name_a + 8) = *(unsigned short*) ADDR_6AAC60;
 			} else {
 				str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
 				strcpy(name_a, str);
 			}
 			slot_val = *(int*) next_field;
 			if (slot_val == (int) sort_key) {
-				*(int*) name_b = *(int*) 0x6aac64;
+				*(int*) name_b = *(int*) ADDR_6AAC64;
 				*(int*) (name_b + 4) = *(int*) ADDR_6AAC68;
-				*(unsigned short*) (name_b + 8) = *(unsigned short*) 0x6aac6c;
+				*(unsigned short*) (name_b + 8) = *(unsigned short*) ADDR_6AAC6C;
 			} else if (slot_val == 0) {
-				*(int*) name_b = *(int*) 0x6aac58;
-				*(int*) (name_b + 4) = *(int*) 0x6aac5c;
-				*(unsigned short*) (name_b + 8) = *(unsigned short*) 0x6aac60;
+				*(int*) name_b = *(int*) ADDR_6AAC58;
+				*(int*) (name_b + 4) = *(int*) ADDR_6AAC5C;
+				*(unsigned short*) (name_b + 8) = *(unsigned short*) ADDR_6AAC60;
 			} else {
 				str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
 				strcpy(name_b, str);
