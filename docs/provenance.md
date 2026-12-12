@@ -39777,3 +39777,8 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 
 - Decision owner: user. Merged current main into PR #27, retaining main's shared worker-overlay body and metadata. The PR's four-byte placeholder cannot back the proposed overlay structure. Removed the zlib filter and CRT placeholder superseded by `35ebd118a`. Kept 13 incoming function changes.
 - Verification: no unresolved index entries. `git diff --cached --check` passes. All-target lint reported zero errors and 29 warnings.
+
+## 2026-12-12: format the command-anchor test
+
+- Decision owner: user. Applied Black to the command-anchor test to clear the formatting failure in #28.
+- Verification: targeted Black and pytest checks pass. Both English clients linked after the conflict resolution.

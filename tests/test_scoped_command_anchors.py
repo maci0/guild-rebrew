@@ -47,9 +47,7 @@ def test_scoped_commands_stack_gold_goldtl_goldde_anchors() -> None:
         # Anchors stack directly above the definition: no code between the
         # GOLDDE anchor and the next non-empty line.
         lines = text.splitlines()
-        idx = next(
-            i for i, line in enumerate(lines) if f"ADDRESS: GOLDDE {goldde}" in line
-        )
+        idx = next(i for i, line in enumerate(lines) if f"ADDRESS: GOLDDE {goldde}" in line)
         assert lines[idx - 1].strip() == f"/* ADDRESS: GOLDTL {goldtl} */", name
         assert lines[idx - 2].strip() == f"/* ADDRESS: GOLD {gold} */", name
         assert lines[idx + 1].strip(), name
