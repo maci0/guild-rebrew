@@ -9,7 +9,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dashboard = [
-    "recoverage==10.0.0",
+    "recoverage==11.2.2",
 ]
 binsync = [
     "rebrew[binsync]==6.148.2",
@@ -25,11 +25,6 @@ dev = [
 
 [tool.uv]
 package = false
-# Recoverage embeds an older engine URL; this project owns its Rebrew pin.
-exclude-dependencies = [
-  { package = { name = "recoverage", version = "10.0.0" }, dependencies = ["rebrew"] },
-]
-
 # Qualified wheels are CPython 3.15 on four platform tuples. Other interpreters,
 # including PyPy 3.15, and other Python versions or platforms keep Rebrew's
 # source archive. Markers cannot see musl or free-threading, so those hosts
@@ -49,7 +44,7 @@ override-dependencies = [
 
 [tool.uv.sources]
 rebrew = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.148.2.tar.gz" }
-recoverage = { url = "https://github.com/maci0/recoverage/releases/download/v10.0.0/recoverage-10.0.0-py3-none-any.whl" }
+recoverage = { url = "https://github.com/maci0/recoverage/archive/refs/tags/v11.2.2.tar.gz" }
 
 [tool.ruff]
 target-version = "py315"
