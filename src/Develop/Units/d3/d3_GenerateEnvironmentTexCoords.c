@@ -21,6 +21,8 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	int count;
 	int i;
 	int n;
+	int tmp;
+	int packedOffset;
 
 	if (object == 0 || mesh == 0 || (model = *(char**) (mesh + 0x10)) == 0) {
 		return;
@@ -35,25 +37,30 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 			break;
 		}
 	}
-	if (i == count) {
+	if (i >= count) {
 		return;
 	}
-	d3_BuildViewMatrix(object, (object[0x210] & 0x80) ? 0 : *(char**) 0xfc2dec, 1, matrix);
+	d3_BuildViewMatrix(object, (char*) (*(int*) 0xfc2dec * ((object[0x210] & 0x80) == 0)), 1, matrix);
 	slot = d3_SelectBaseMorphSlot(mesh);
 	frame = 0;
 	if (slot != 0) {
 		frame = *(char**) (*(char**) (slot + 0x68) + 0x15c) + *(int*) slot * 0xc0;
+	}
+	if (frame != 0) {
 		n = *(int*) (mesh + 8);
 		if (n <= 0) {
 			return;
 		}
-		for (i = 0; i < n; i++) {
-			vertex = *(char**) mesh + i * 0x50;
+		vertex = *(char**) mesh;
+		packedOffset = 0;
+		for (i = 0; i < *(int*) (mesh + 8); i++, packedOffset += 3, vertex += 0x50) {
 			if (vertex[0x4d] != 0) {
-				packed = *(unsigned char**) (frame + 0xb8) + i * 3;
-				nx = ((float) packed[0] - 128.0f) * 0.007843138f;
-				ny = ((float) packed[1] - 128.0f) * 0.007843138f;
-				nz = ((float) packed[2] - 128.0f) * 0.007843138f;
+				tmp = (*(unsigned char**) (frame + 0xb8) + packedOffset)[0];
+				nx = ((float) tmp - 128.0f) * 0.007843138f;
+				tmp = (*(unsigned char**) (frame + 0xb8) + packedOffset)[1];
+				ny = ((float) tmp - 128.0f) * 0.007843138f;
+				tmp = (*(unsigned char**) (frame + 0xb8) + packedOffset)[2];
+				nz = ((float) tmp - 128.0f) * 0.007843138f;
 				factor = (nx * *(float*) vertex + ny * *(float*) (vertex + 4) + nz * *(float*) (vertex + 8)) * -2.0f;
 				reflected[0] = factor * nx + *(float*) vertex;
 				reflected[1] = factor * ny + *(float*) (vertex + 4);
@@ -69,8 +76,8 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	if (n <= 0) {
 		return;
 	}
-	for (i = 0; i < n; i++) {
-		vertex = *(char**) mesh + i * 0x50;
+	vertex = *(char**) mesh;
+	for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 		if (vertex[0x4d] != 0) {
 			normal = *(float**) (vertex + 0x48);
 			nx = matrix[4] * normal[4] + matrix[8] * normal[5] + matrix[0] * normal[3];

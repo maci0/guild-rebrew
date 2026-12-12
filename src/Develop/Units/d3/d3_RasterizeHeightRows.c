@@ -16,6 +16,7 @@
 void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY)
 {
 	int value;
+	int value2;
 	int row;
 	int left;
 	int width;
@@ -41,11 +42,13 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	char capped;
 
 	value = 0;
+	value2 = 0;
 	capped = 0;
 	lastX = -1;
 	mark = (flags & 5) != 0;
 	if (mark && !(flags & 1)) {
 		value = 11;
+		value2 = 11;
 	}
 	row = 0;
 	if (rows <= 0) {
@@ -69,7 +72,7 @@ L_60:
 		goto L_100;
 	}
 	difference = SUB32((int) ((unsigned int) left << 16), LEFT_X);
-	adjustment = (((__int64) difference * HEIGHT_STEP) >> 16);
+	adjustment = (int) (((__int64) difference * (__int64) (unsigned int) HEIGHT_STEP) >> 16);
 	height = (unsigned int) ADD32(LEFT_HEIGHT, adjustment);
 	height = (height >> 16) | (height << 16);
 	step = (unsigned int) HEIGHT_STEP;
@@ -77,10 +80,9 @@ L_60:
 	carry = 0;
 	destination = HEIGHTS + left;
 	for (k = width; k != 0; k--) {
-		*destination++ = height;
-		sum = (unsigned __int64) height + step + carry;
-		carry = (sum >> 32);
-		height = sum;
+		*destination++ = (unsigned char) height;
+		height += step + carry;
+		carry = (height < step) ? 1 : 0;
 	}
 L_100:
 	if (!mark) {
@@ -95,9 +97,7 @@ L_100:
 		span = remaining;
 	}
 	x = SUB32(left, RADIUS);
-	if (x < 1) {
-		x = 0;
-	}
+	x &= -(x >= 1);
 	d3_FillVertexRecordValues(value, span, (int*) (GRID + x * 0x1c));
 	if (capTop == 0 || capped) {
 		goto L_1f4;
@@ -110,9 +110,7 @@ L_100:
 		}
 		growth = RADIUS - k;
 		x = left - growth;
-		if (x < 1) {
-			x = 0;
-		}
+		x &= -(x >= 1);
 		span = ROW_WIDTH + growth * 2;
 		if (span >= remaining) {
 			span = remaining;
@@ -124,7 +122,7 @@ L_1f0:
 	capped = 1;
 L_1f4:;
 L_1f9:
-	d3_FillVertexRecordValues(value, ROW_WIDTH, (int*) (GRID + left * 0x1c));
+	d3_FillVertexRecordValues(value2, ROW_WIDTH, (int*) (GRID + left * 0x1c));
 L_21c:
 	RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
 	LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
@@ -153,9 +151,7 @@ L_321:
 		}
 		growth = RADIUS - k;
 		x = lastX - growth;
-		if (x < 1) {
-			x = 0;
-		}
+		x &= -(x >= 1);
 		span = lastWidth + growth * 2;
 		remaining = stride - lastX;
 		if (span >= remaining) {

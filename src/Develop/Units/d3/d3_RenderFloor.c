@@ -1,6 +1,7 @@
 /* ADDRESS: GOLD 0x004439e0 */
 int d3_RenderFloor(void)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
+	if (*(volatile unsigned char*) 0x633450 != 0 && *(volatile unsigned int*) 0x44c6d8 != 0) {
+	}
 	return 0;
 }

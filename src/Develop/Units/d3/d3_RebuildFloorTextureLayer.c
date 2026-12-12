@@ -392,12 +392,10 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 			alphaValue = level + *(float*) (material + 0x44 + offset);
 
-			if (!(0.0f <= alphaValue) || !(alphaValue > *(float*) 0x5eb784)) {
-				if (0.0f > alphaValue) {
-					alphaValue = *(float*) 0x5eb788;
-				}
+			if (alphaValue < 0.0f) {
+				alphaValue = 0.0f;
 			}
-			else {
+			else if (alphaValue > *(float*) 0x5eb784) {
 				alphaValue = *(float*) 0x5eb784;
 			}
 
@@ -417,45 +415,59 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 				if ((char) light < 0) {
 					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0] + ((float*) 0xfbb880)[0];
 					color2 = (int) channel;
-					if (color2 > 255) {
+					if (color2 <= 255) {
+					}
+					else {
 						color2 = 255;
 					}
+					*(unsigned char*) (vertex + 0x42) = (unsigned char) color2;
 
 					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0] + ((float*) 0xfbb884)[0];
 					color1 = (int) channel;
-					if (color1 > 255) {
+					if (color1 <= 255) {
+					}
+					else {
 						color1 = 255;
 					}
+					*(unsigned char*) (vertex + 0x41) = (unsigned char) color1;
 
 					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0] + ((float*) 0xfbb888)[0];
 					color0 = (int) channel;
-					if (color0 > 255) {
+					if (color0 <= 255) {
+					}
+					else {
 						color0 = 255;
 					}
 				}
 				else {
 					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0];
 					color2 = (int) channel;
-					if (color2 > 255) {
+					if (color2 <= 255) {
+					}
+					else {
 						color2 = 255;
 					}
+					*(unsigned char*) (vertex + 0x42) = (unsigned char) color2;
 
 					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0];
 					color1 = (int) channel;
-					if (color1 > 255) {
+					if (color1 <= 255) {
+					}
+					else {
 						color1 = 255;
 					}
+					*(unsigned char*) (vertex + 0x41) = (unsigned char) color1;
 
 					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0];
 					color0 = (int) channel;
-					if (color0 > 255) {
+					if (color0 <= 255) {
+					}
+					else {
 						color0 = 255;
 					}
 				}
 
 				*(unsigned char*) (vertex + 0x40) = (unsigned char) color0;
-				*(unsigned char*) (vertex + 0x41) = (unsigned char) color1;
-				*(unsigned char*) (vertex + 0x42) = (unsigned char) color2;
 				*(unsigned char*) (vertex + 0x43) = (unsigned char) alpha;
 
 				temp = *(unsigned int*) (vertex + 0x40);
@@ -485,22 +497,22 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 				*(float*) (vertex + 0x14) = *(float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + *(float*) 0xfe7604;
 				*(float*) (vertex + 0x1c) = inverse;
 
-				distanceSquared = *(float*) vertex * *(float*) vertex +
-								  *(float*) (vertex + 4) * *(float*) (vertex + 4) +
-								  *(float*) (vertex + 8) * *(float*) (vertex + 8);
-				*(float*) 0xfc294c = distanceSquared;
+				*(float*) 0xfc294c = *(float*) (vertex + 8) * *(float*) (vertex + 8) +
+									 *(float*) (vertex + 4) * *(float*) (vertex + 4) +
+									 *(float*) vertex * *(float*) vertex;
+				distanceSquared = *(float*) 0xfc294c;
 
-				if (distanceSquared > *(float*) 0xfc5330) {
-					fog = (float) (sqrt(distanceSquared) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
-					if (fog <= *(float*) 0x5eb978) {
-						fog = *(float*) 0x5eb978 - fog;
-					}
-					else {
-						fog = *(float*) 0x5eb978;
-					}
+				if (distanceSquared <= *(float*) 0xfc5330) {
+					fog = (float) *(double*) 0x5eb978;
 				}
 				else {
-					fog = *(float*) 0x5eb978;
+					fog = (float) (sqrt((double) distanceSquared) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
+					if (fog <= *(float*) 0x5eb978) {
+						fog = (float) (*(double*) 0x5eb978 - (double) fog);
+					}
+					else {
+						fog = (float) *(double*) 0x5eb978;
+					}
 				}
 				vertex[0x4f] = (unsigned char) (int) fog;
 			}
@@ -523,8 +535,9 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	*(int*) 0xfe75b0 += count;
 	*(int*) 0xfc2dc4 += count;
 
-	if (faces >= *(int*) 0xfe73f8 - *(int*) 0xfc2dcc) {
-		faces = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
+	count = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
+	if (faces >= count) {
+		faces = count;
 	}
 
 	face = *(char**) (chunk + 0x2c);
@@ -533,22 +546,23 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 		if ((unsigned char) face[0x24] & 0x80) {
 			material = *(char**) (floor + 0x19e0) + (unsigned char) face[0x25] * 0x158;
 			texture = *(char**) (material + 4);
-			queue = *(int**) 0xfc2dc8;
-			queue[1] = (int) face;
+			*(int**) 0xfc2dc8;
+			((int*) *(int**) 0xfc2dc8)[1] = (int) face;
 
 			if (texture) {
-				queue[0] = (texture - *(char**) 0xfb9074) / 0x80 + 1;
+				((int*) *(int**) 0xfc2dc8)[0] = ((int) texture - ((int) *(char**) 0xfb9074 >> 7)) >> 7;
+				((int*) *(int**) 0xfc2dc8)[0] = (((int) texture - (int) *(char**) 0xfb9074) >> 7) + 1;
 				*(int*) (texture + 0x54) = *(int*) 0x63343c;
 			}
 			else {
-				queue[0] = 0;
+				((int*) *(int**) 0xfc2dc8)[0] = 0;
 			}
 
 			*(char**) (face + 0x14) = texture;
 			*(char**) (face + 0xc) = state;
 			*(int*) (face + 0x1c) = *(int*) (material + 0x148);
 			*(int*) (face + 0x20) = *(int*) (material + 0x14c);
-			*(int**) 0xfc2dc8 = queue + 2;
+			*(int**) 0xfc2dc8 = (int*) *(int**) 0xfc2dc8 + 2;
 			++*(int*) 0xfc2dcc;
 		}
 		face += 0x28;

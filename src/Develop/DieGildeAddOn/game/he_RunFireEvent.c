@@ -33,8 +33,8 @@ void cm_SendCopyEntityData(char*);
  * and -1 share the release body. */
 void he_RunFireEvent(char* a0)
 {
-	float best;
 	BUILDING_RECORD* found;
+	float best;
 	int i;
 	int n;
 	float p1[4];
@@ -49,7 +49,7 @@ void he_RunFireEvent(char* a0)
 	best = 1.0e8f;
 	switch (((HE_ACTION_RECORD*) a0)->f_70) {
 	case 0:
-		d3snd_QueueSound(-8, 0, str_Brand_Beginn, -1, 100);
+		d3snd_QueueSound(-8, (int) found, str_Brand_Beginn, -1, 100);
 		((HE_ACTION_RECORD*) a0)->f_70 += 1;
 		return;
 	case 1:
@@ -70,8 +70,10 @@ void he_RunFireEvent(char* a0)
 			}
 			d3_TransformPoint((char*) *(int*) (rec + 0x61), (char*) (*(int*) (rec + 0x61) + 0x4c), p1);
 			d3_TransformPoint((char*) cand->f_61.s32, (char*) (cand->f_61.s32 + 0x4c), p2);
-			d = sqrt((p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1])
-			                 + (p1[0] - p2[0]) * (p1[0] - p2[0]));
+			d = sqrt(
+				(p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1]) +
+				(p1[0] - p2[0]) * (p1[0] - p2[0])
+			);
 			if (d < best) {
 				best = d;
 				found = cand;
@@ -79,7 +81,8 @@ void he_RunFireEvent(char* a0)
 		}
 		if (found != 0) {
 			((HE_ACTION_RECORD*) a0)->f_ec = found->entity_id.s32;
-		} else {
+		}
+		else {
 			((HE_ACTION_RECORD*) a0)->f_ec = -1;
 		}
 		*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
@@ -88,11 +91,10 @@ void he_RunFireEvent(char* a0)
 	case 2:
 		if (((HE_ACTION_RECORD*) a0)->f_ec != -1) {
 			rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a0)->f_ec);
-			n = 0;
 			if (rec != 0) {
-				e = a0 + 0xac;
-				while (n < 0x10) {
+				for (n = 0, e = a0 + 0xac; n < 0x10; n++, e += 4) {
 					if (*(int*) e == *(int*) (rec + 1)) {
+						i = ((HE_ACTION_RECORD*) a0)->house;
 						*(int*) e = -1;
 						((HE_MESSAGE_HEADER*) m)->f_28 = *(int*) &gm_GameTime;
 						((HE_MESSAGE_HEADER*) m)->f_30 = gm_GameTimeSliceDword;
@@ -100,7 +102,7 @@ void he_RunFireEvent(char* a0)
 						m[0x36] = 2;
 						*(int*) (m + 0x5c) = 0x19;
 						m[0xb0] = 1;
-						((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) a0)->house * 0x21c);
+						((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) &gm_EntityIdField[i * 0x21c];
 						((HE_MESSAGE_HEADER*) m)->f_c.s32 = *(int*) (rec + 1);
 						((HE_MESSAGE_HEADER*) m)->f_2c.s32 = gm_GameTimeHour;
 						*(int*) (m + 0x58) = *(int*) (rec + 1);
@@ -108,29 +110,30 @@ void he_RunFireEvent(char* a0)
 						*(int*) (m + 0xa4) = ((HE_ACTION_RECORD*) a0)->serial;
 						cm_SendCopyEntityData(m);
 					}
-					n++;
-					e += 4;
 				}
 			}
 			*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*) (a0 + 0x52), 0, 10, 0);
+			gm_AddTime((pos14_7f4c00*) (a0 + 0x52), (int) found, 10, (int) found);
 			((HE_ACTION_RECORD*) a0)->f_70 = 1;
 			return;
 		}
 		((HE_ACTION_RECORD*) a0)->f_70 += 1;
 		return;
 	case 3:
-		rec = he_StartHandlungSearch(1, 0, 0x4f);
-		while (rec != 0 && *(int*) (rec + 0xf8) != ((HE_ACTION_RECORD*) a0)->serial) {
+		rec = he_StartHandlungSearch(1, (int) found, 0x4f);
+		while (rec != (char*) found) {
+			if (*(int*) (rec + 0xf8) == ((HE_ACTION_RECORD*) a0)->serial) {
+				break;
+			}
 			rec = he_fn_Handlung();
 		}
-		if (rec == 0) {
-			d3snd_QueueSound(-8, 0, str_Brand_Ende, -1, 100);
+		if (rec == (char*) found) {
+			d3snd_QueueSound(-8, (int) found, str_Brand_Ende, -1, 100);
 			he_FreeAction(a0);
 			return;
 		}
 		*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (a0 + 0x52), 0, 10, 0);
+		gm_AddTime((pos14_7f4c00*) (a0 + 0x52), (int) found, 10, (int) found);
 		return;
 	case -2:
 	case -1:

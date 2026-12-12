@@ -273,6 +273,7 @@ int evt_AllocScriptEngineBuffers(void)
 	int n;
 	unsigned long single_head;
 	unsigned long single_tail;
+	int zero;
 
 	evt_CommandEntryTable = m_alloc(0x4c00, (const char*) str_evt_command_entry);
 	*(void**) ADDR_6B7EA0 = m_alloc(0x20, (const char*) str_evt_commandLine);
@@ -280,12 +281,13 @@ int evt_AllocScriptEngineBuffers(void)
 	evt_ScriptErrorLog = m_alloc(0x1080, (const char*) str_evt_errorline);
 	*(void**) &evt_ScriptSlots = m_alloc(0x64c00, (const char*) str_evt_script);
 	p = *(unsigned long**) &evt_ScriptSlots;
-	n = 0x19300;
-	memset(p, 0, n * 4);
-	p = *(void**) &evt_ScriptSlots;
-	for (i = 0; i < 0x64c00; i = i + 0xc98) {
-		*(unsigned long*) (i + 0x100 + (long) p) = 0xffffffff;
-	}
+	memset(p, 0, 0x19300 * 4);
+	n = 0xffffffff;
+	i = 0;
+	do {
+		i = i + 0xc98;
+		*(unsigned long*) (i - 0xb98 + *(long*) &evt_ScriptSlots) = (unsigned long) n;
+	} while (i < 0x64c00);
 	*(unsigned long*) evt_CommandEntryTable = 0;
 	*(unsigned short*) ADDR_14CB8C2 = *(unsigned short*) str_space_lit;
 	*(unsigned short*) ADDR_14CB8D1 = *(unsigned short*) ADDR_6790C4;
@@ -317,7 +319,7 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned short*) ADDR_14CB8AE = *(unsigned short*) ADDR_67974C;
 	*(unsigned char*) ADDR_14CB8B0 = *(unsigned char*) ADDR_67974E;
 	*(unsigned short*) ADDR_14CB8B3 = *(unsigned short*) ADDR_679680;
-	*(unsigned char*) ADDR_14CB8B5 = *(unsigned char*) (str_and + 0x2);
+	*(unsigned char*) ADDR_14CB8B5 = *(unsigned char*) (ADDR_679680 + 0x2);
 	*(unsigned short*) ADDR_14CB890 = *(unsigned short*) ADDR_679748;
 	*(unsigned char*) ADDR_14CB892 = *(unsigned char*) ADDR_67974A;
 	*(unsigned short*) ADDR_14CB89F = *(unsigned short*) ADDR_679744;
@@ -337,23 +339,24 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned long*) ADDR_14CB3F4 = *(unsigned long*) ADDR_679710;
 	*(unsigned short*) ADDR_14CB3D4 = *(unsigned short*) ADDR_679728;
 	*(unsigned char*) ADDR_14CB3D6 = *(unsigned char*) ADDR_67972A;
+	zero = 0;
 	single_head = *(unsigned long*) ADDR_679700;
 	single_tail = *(unsigned long*) ADDR_679708;
-	*(unsigned long*) ADDR_14CB404 = *(unsigned long*) ADDR_679704;
-	*(unsigned char*) ADDR_14CB3E4 = *(unsigned char*) ADDR_679720;
-	*(unsigned long*) ADDR_14CB3F0 = *(unsigned long*) ADDR_67970C;
-	*(unsigned long*) ADDR_14CB414 = *(unsigned long*) ADDR_6796F8;
-	*(unsigned char*) ADDR_14CB3F8 = *(unsigned char*) ADDR_679714;
-	*(unsigned long*) ADDR_14CB400 = single_head;
-	*(unsigned long*) ADDR_14CB424 = *(unsigned long*) ADDR_6796EC;
-	*(unsigned long*) ADDR_14CB408 = single_tail;
-	*(unsigned long*) ADDR_14CB410 = *(unsigned long*) ADDR_6796F4;
-	*(unsigned long*) &evt_GlobalVariables = 0;
-	*(unsigned long*) ADDR_14CB418 = *(unsigned long*) ADDR_6796FC;
-	*(unsigned long*) ADDR_14CB420 = *(unsigned long*) ADDR_6796E8;
-	*(unsigned long*) &evt_GlobalVariableCount = 0;
-	*(unsigned long*) ADDR_14CB8E8 = 0;
-	*(unsigned short*) ADDR_14CB428 = *(unsigned short*) ADDR_6796F0;
-	*(unsigned char*) ADDR_14CB42A = *(unsigned char*) ADDR_6796F2;
+	*(unsigned long*) ADDR_14CB404 = *(unsigned long*) ADDR_679704,
+					  *(unsigned char*) ADDR_14CB3E4 = *(unsigned char*) ADDR_679720,
+					  *(unsigned long*) ADDR_14CB3F0 = *(unsigned long*) ADDR_67970C,
+					  *(unsigned long*) ADDR_14CB414 = *(unsigned long*) ADDR_6796F8,
+					  *(unsigned char*) ADDR_14CB3F8 = *(unsigned char*) ADDR_679714,
+					  *(unsigned long*) ADDR_14CB400 = single_head,
+					  *(unsigned long*) ADDR_14CB424 = *(unsigned long*) ADDR_6796EC,
+					  *(unsigned long*) ADDR_14CB408 = single_tail,
+					  *(unsigned long*) ADDR_14CB410 = *(unsigned long*) ADDR_6796F4,
+					  *(unsigned long*) &evt_GlobalVariables = (unsigned long) zero,
+					  *(unsigned long*) ADDR_14CB418 = *(unsigned long*) ADDR_6796FC,
+					  *(unsigned long*) ADDR_14CB420 = *(unsigned long*) ADDR_6796E8,
+					  *(unsigned long*) &evt_GlobalVariableCount = (unsigned long) zero,
+					  *(unsigned long*) ADDR_14CB8E8 = (unsigned long) zero,
+					  *(unsigned short*) ADDR_14CB428 = *(unsigned short*) ADDR_6796F0,
+					  *(unsigned char*) ADDR_14CB42A = *(unsigned char*) ADDR_6796F2;
 	return 1;
 }

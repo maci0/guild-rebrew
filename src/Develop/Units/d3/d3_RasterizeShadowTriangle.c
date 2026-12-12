@@ -20,8 +20,8 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	v1 = ((float**) face)[1];
 	v2 = ((float**) face)[2];
 	ymin = size << 16;
-	limit = (unsigned int) (size << 16) - 1U;
-	reverse = (v0[5] - v1[5]) * (v0[4] - v2[4]) > (v0[5] - v2[5]) * (v0[4] - v1[4]);
+	limit = size << 16;
+	reverse = (v0[5] - v2[5]) * (v0[4] - v1[4]) > (v0[5] - v1[5]) * (v0[4] - v2[4]);
 	if (reverse) {
 		if (face[0x26] & 4) {
 			return;
@@ -57,13 +57,12 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 			goto exit_func;
 		}
 	}
-	i = 0;
-	do {
+	limit = limit - 1;
+	for (i = 0; i < 3; i++) {
 		if (X[i] < 0 || X[i] > limit || Y[i] < 0 || Y[i] > limit) {
 			goto exit_func;
 		}
-		i = i + 1;
-	} while (i < 3);
+	}
 	t1 = NEXT(top);
 	if (Y[t1] == ymin) {
 		lower1 = PREV(top);
@@ -94,8 +93,8 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 		goto exit_func;
 	}
 	RIGHT(upper2, lower2);
-	start = ((unsigned int) ymin + 65535U) >> 16;
-	*(unsigned char*) 0xfb9268 = depth <= 8;
+	start = (ymin + 65535) >> 16;
+	*(unsigned char*) 0xfb9268 = (unsigned char) (depth <= 8);
 	if (depth <= 8) {
 		*(unsigned char**) 0xfc2940 = *(unsigned char**) 0x1463590 + start * *(int*) 0x1463588;
 		*(int*) 0xfe75ac = 1;
@@ -108,10 +107,10 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	y2 = Y[lower2];
 	flip = y1 < y2;
 	if (flip) {
-		count = (((unsigned int) y1 + 65535U) >> 16) - start;
+		count = ((y1 + 65535) >> 16) - start;
 	}
 	else {
-		count = (((unsigned int) y2 + 65535U) >> 16) - start;
+		count = ((y2 + 65535) >> 16) - start;
 	}
 	d3_FillFlatTriangleRows(count);
 	if (Y[lower1] == Y[lower2]) {
@@ -119,11 +118,11 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	}
 	if (flip) {
 		LEFT(lower1, lower2);
-		count = (((unsigned int) y2 + 65535U) >> 16) - (((unsigned int) y1 + 65535U) >> 16);
+		count = ((y2 + 65535) >> 16) - ((y1 + 65535) >> 16);
 	}
 	else {
 		RIGHT(lower2, lower1);
-		count = (((unsigned int) y1 + 65535U) >> 16) - (((unsigned int) y2 + 65535U) >> 16);
+		count = ((y1 + 65535) >> 16) - ((y2 + 65535) >> 16);
 	}
 	d3_FillFlatTriangleRows(count);
 exit_func:;

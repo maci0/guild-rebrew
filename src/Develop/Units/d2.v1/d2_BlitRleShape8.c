@@ -3,42 +3,43 @@ extern int d2_RenderSurfaceWidth;
 
 void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 {
-	int pitch;
-	short sw;
-	unsigned short sh;
+	int pitchSw;
 	int clipTop;
 	int over;
-	unsigned int rows;
+	int rows;
 	int* src;
 	char* dst;
 	int spans;
 	unsigned int cnt;
+	int sh;
 
-	sh = ((unsigned short*) shape)[5];
-	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	pitchSw = d2_RenderSurfaceWidth;
+	pitchSw -= ((short*) shape)[3];
+	if (y + ((unsigned short*) shape)[5] <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
 		return;
 	}
-	sw = ((short*) shape)[3];
-	pitch = d2_RenderSurfaceWidth;
-	*(unsigned int*) 0xf8a118 = sh;
+	sh = ((unsigned short*) shape)[5];
+	*(int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
+	dst = (char*) dstBase;
+	dst += x;
 	clipTop = *(int*) 0x6f045c - y;
-	if (clipTop >= 1) {
+	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) ((char*) shape + ((unsigned short*) shape)[0x15] + clipTop * 4);
-		*(unsigned int*) 0xf8a118 = (unsigned int) sh - (unsigned int) clipTop;
+		*(int*) 0xf8a118 -= clipTop;
 		y = *(int*) 0x6f045c;
 	}
-	over = (y + (int) ((short*) shape)[5]) - *(int*) 0x5fed60;
+	over = (y + ((unsigned short*) shape)[5]) - *(int*) 0x5fed60;
 	if (over > 0) {
 		*(int*) 0xf8a118 -= over;
 	}
-	rows = *(unsigned int*) 0xf8a118;
+	dst += d2_RenderSurfaceWidth * (unsigned int) y;
+	rows = *(int*) 0xf8a118;
 	if (rows == 0) {
 		return;
 	}
-	dst = (char*) (dstBase + x + pitch * y);
-	*(unsigned short*) 0x6f044c = sw;
-	*(unsigned short*) 0x6f044e = sh;
+	*(unsigned short*) 0x6f044c = ((short*) shape)[3];
+	*(unsigned short*) 0x6f044e = ((short*) shape)[5];
 	src = (int*) ((char*) shape + *(int*) 0x5feee0);
 	do {
 		spans = *src++;
@@ -51,14 +52,14 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 					*dst++ = *(char*) src;
 					src = (int*) ((char*) src + 1);
 				}
-				cnt &= ~1U;
-				memcpy(dst, src, cnt);
-				dst += cnt;
-				src = (int*) ((char*) src + cnt);
+				cnt >>= 1;
+				memcpy(dst, src, cnt * 2);
+				dst += cnt * 2;
+				src = (int*) ((char*) src + cnt * 2);
 			}
 			spans--;
 		} while (spans != 0);
-		dst += (pitch - (int) sw);
+		dst += pitchSw;
 		rows--;
 	} while (rows != 0);
 }
