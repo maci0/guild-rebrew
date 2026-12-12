@@ -12,19 +12,23 @@ int nt_ReceivePacketFragments(void)
 	char buf[256];
 	int n;
 	int err;
-	int (__stdcall* receive)(unsigned int, char*, int, int);
+	int(__stdcall * receive)(unsigned int, char*, int, int);
 
 	if (nt_ClientSocket == -1) {
 		return 1;
 	}
-	if ((*(char**) 0x01460ae4) == 0) {
+	if (!(*(char**) 0x01460ae4)) {
 		return 0;
 	}
-	receive = (*(int (__stdcall **)(unsigned int, char*, int, int)) 0x005eb2d8);
+	receive = (*(int(__stdcall**)(unsigned int, char*, int, int)) 0x005eb2d8);
 	if ((*(unsigned short*) 0x01460aec) < 3) {
-		n = receive(nt_ClientSocket, (*(char**) 0x01460ae4) + ((*(unsigned short*) 0x01460aec) & 0xffff),
-		             3 - ((*(unsigned short*) 0x01460aec) & 0xffff), 0);
-		if (n == 0) {
+		n = receive(
+			nt_ClientSocket,
+			(*(char**) 0x01460ae4) + ((*(int*) 0x01460aec) & 0xffff),
+			3 - ((*(int*) 0x01460aec) & 0xffff),
+			0
+		);
+		if (!n) {
 			goto fail;
 		}
 		if (n == -1) {
@@ -36,20 +40,25 @@ int nt_ReceivePacketFragments(void)
 			return 0;
 		}
 	}
-	n = receive(nt_ClientSocket, (*(char**) 0x01460ae4) + ((*(unsigned short*) 0x01460aec) & 0xffff),
-	             *(unsigned short*) ((*(char**) 0x01460ae4) + 1) - ((*(unsigned short*) 0x01460aec) & 0xffff), 0);
-	if (n == 0) {
+second:
+	n = receive(
+		nt_ClientSocket,
+		(*(char**) 0x01460ae4) + ((*(int*) 0x01460aec) & 0xffff),
+		*(unsigned short*) ((*(char**) 0x01460ae4) + 1) - ((*(int*) 0x01460aec) & 0xffff),
+		0
+	);
+	if (!n) {
 		nt_CloseClientConnection();
 		return 1;
 	}
 	if (n == -1) {
-got_error:
-		err = (*(int (__stdcall **)(void)) 0x005eb2c4)();
+	got_error:
+		err = (*(int(__stdcall**)(void)) 0x005eb2c4)();
 		if (err == 0x2733) {
 			return 0;
 		}
 		nt_ReportWinsockError(err);
-fail:
+	fail:
 		nt_CloseClientConnection();
 		return 1;
 	}
@@ -59,19 +68,16 @@ fail:
 		return 0;
 	}
 	if (*(int*) ((*(char**) 0x01460ae4) + 4) == -1) {
-		nt_RecordPacketStats((unsigned char*) (*(char**) 0x01460ae4), (*(unsigned short*) 0x01460aec) & 0xffff, 1);
-		(*(char**) 0x01460ae4) = 0;
-		(*(unsigned short*) 0x01460aec) = 0;
-		return 0;
+		goto purge;
 	}
 	n = *(int*) ((*(char**) 0x01460ae4) + 8);
-	if (n != (*(int*) 0x01460ac4) + 1) {
+	if ((*(int*) 0x01460ac4) + 1 != n) {
 		if (n == *(int*) 0xa687e0) {
 			sprintf(buf, (char*) 0x5f7ef8, n, *(int*) 0xa687e0);
 			goto purge;
 		}
 		if (*(unsigned char*) (*(char**) 0x01460ae4) == ' ' &&
-		    *(unsigned char*) ((*(char**) 0x01460ae4) + 0x10) == 0x0e) {
+			*(unsigned char*) ((*(char**) 0x01460ae4) + 0x10) == 0x0e) {
 			sprintf(buf, (char*) 0x5f7eb8, n, (*(int*) 0x01460ac4));
 			goto purge;
 		}

@@ -99,20 +99,21 @@ extern int d2_HistoryMessageBoxForm;
 int d2_RunParentProfessionSelection(void)
 {
 	int ret = 0;
-	Figure *rhFrau;
-	Figure *rhMann;
-	Figure *hwMann;
-	Figure *vhFrau;
-	Figure *kampfMann;
-	Figure *nnFrau;
-	Figure *vhMann;
-	Figure *hwFrau;
-	Figure *nnMann;
-	char *spr = 0;
+	Figure* rhFrau;
+	Figure* rhMann;
+	Figure* hwMann;
+	Figure* vhFrau;
+	Figure* kampfMann;
+	Figure* nnFrau;
+	Figure* vhMann;
+	Figure* hwFrau;
+	Figure* nnMann;
+	char* spr = 0;
 	Vec3 parentB;
 	int oldSound;
 	Vec3 parentA;
 	int i;
+	int pad;
 	char buf[6][48] = {
 		"dummy_GROSSVATER_VAETERLICH",
 		"dummy_GROSSMUTTER_VAETERLICH",
@@ -124,41 +125,41 @@ int d2_RunParentProfessionSelection(void)
 	int mode;
 	int flag = 1;
 	int obj;
-	Figure *obj2;
-	char *found;
+	Figure* obj2;
+	char* found;
 	int base;
 	int sub;
 	VirtFn fn;
 
-	memset((void *) PARENT_PROFESSION_SLOTS, 0, 0x2c);
-	memset((void *) PARENT_PROFESSION_SLOTS, -1, 0x18);
+	memset((void*) PARENT_PROFESSION_SLOTS, 0, 0x2c);
+	memset((void*) PARENT_PROFESSION_SLOTS, -1, 0x18);
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
 	d3_SelectSceneContext(1, 0);
 	base = d3_ActiveScene;
 	if (base != 0) {
-		sub = *(int *) (base + 0x3c8);
+		sub = *(int*) (base + 0x3c8);
 		if (sub != 0) {
-			fn = *(VirtFn *) (sub + 0x210);
-			if (fn != 0)
+			fn = *(VirtFn*) (sub + 0x210);
+			if (fn != 0) {
 				fn(base, 4, sub + 0x214, 0);
+			}
 		}
 	}
 	oldSound = evt_LastGfxScriptId;
 	if (d3_CurrentFloor != 0) {
 		base = d3_CurrentFloor;
-		*(unsigned char *) (base + 0x8036) =
-		    ((*(unsigned char *) (base + 0x8036) & 0xeb) | 8);
+		*(unsigned char*) (base + 0x8036) = ((*(unsigned char*) (base + 0x8036) & 0xeb) | 8);
 	}
-	nnMann = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_MANN, str_dieb_MANN2, 0);
-	nnFrau = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_FRAU, (char *) PARENT_MODEL_NN_FRAU, 8);
+	nnMann = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_MANN, str_dieb_MANN2, (int) spr);
+	nnFrau = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_FRAU, (char*) PARENT_MODEL_NN_FRAU, 8);
 	hwMann = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_MANN, str_handwerker_MANN, 1);
-	hwFrau = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_FRAU, (char *) PARENT_MODEL_HW_FRAU, 7);
-	kampfMann = ch_CreateCharacterAtSceneObject(str_dummy_KAMPF_MANN, (char *) PARENT_MODEL_KAMPF_MANN, 4);
+	hwFrau = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_FRAU, (char*) PARENT_MODEL_HW_FRAU, 7);
+	kampfMann = ch_CreateCharacterAtSceneObject(str_dummy_KAMPF_MANN, (char*) PARENT_MODEL_KAMPF_MANN, 4);
 	vhMann = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_MANN, str_buerger3_DICKER, 3);
 	vhFrau = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_FRAU, str_buergerin2_FRAU, 5);
 	rhMann = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_MANN, str_priester_KUTTE, 2);
-	rhFrau = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_FRAU, (char *) PARENT_MODEL_RH_FRAU, 6);
+	rhFrau = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_FRAU, (char*) PARENT_MODEL_RH_FRAU, 6);
 	obj = d2_LoadForm(0, 0, str_Menu_CHOOSECITY_HEADER);
 	d2_CenterForm(obj, 1);
 	d3_InitSkyLayer(str_Sky_Mittel_02);
@@ -172,20 +173,29 @@ int d2_RunParentProfessionSelection(void)
 	if (main_RunFrameLoop((int) d2_RunParentProfessionSelection, 0x12d6) != 0) {
 		do {
 			if (flag) {
-				for (i = 4; i < 6; i++) {
-					if (((int *) PARENT_PROFESSION_SLOTS)[i] == -1)
-						break;
+				i = 4;
+				while (i < 6 && ((int*) PARENT_PROFESSION_SLOTS)[i] != -1) {
+					i++;
 				}
 				if (i < 6) {
 					d2_SetForm(obj, 0);
 					io_AppendText(str_dollar_C);
 					io_AppendText((char*) (0x1ae6), i + 0x1aea);
 					if (i % 2) {
-						parentA = *(Vec3 *) (d3_ActiveCamera + 0xfc);
-						parentB = *(Vec3 *) (d3_ActiveCamera + 0x108);
-					} else {
-						parentA = *(Vec3 *) (d3_ActiveCamera + 0xe4);
-						parentB = *(Vec3 *) (d3_ActiveCamera + 0xf0);
+						parentA.a = ((Vec3*) (d3_ActiveCamera + 0xfc))->a;
+						parentA.b = ((Vec3*) (d3_ActiveCamera + 0xfc))->b;
+						parentA.c = ((Vec3*) (d3_ActiveCamera + 0xfc))->c;
+						parentB.a = ((Vec3*) (d3_ActiveCamera + 0x108))->a;
+						parentB.b = ((Vec3*) (d3_ActiveCamera + 0x108))->b;
+						parentB.c = ((Vec3*) (d3_ActiveCamera + 0x108))->c;
+					}
+					else {
+						parentA.a = ((Vec3*) (d3_ActiveCamera + 0xe4))->a;
+						parentA.b = ((Vec3*) (d3_ActiveCamera + 0xe4))->b;
+						parentA.c = ((Vec3*) (d3_ActiveCamera + 0xe4))->c;
+						parentB.a = ((Vec3*) (d3_ActiveCamera + 0xf0))->a;
+						parentB.b = ((Vec3*) (d3_ActiveCamera + 0xf0))->b;
+						parentB.c = ((Vec3*) (d3_ActiveCamera + 0xf0))->c;
 					}
 					d3_FreeObjectAnimation(d3_ActiveCamera);
 					d3_CameraAnimating = 0;
@@ -194,63 +204,76 @@ int d2_RunParentProfessionSelection(void)
 				}
 				flag = 0;
 			}
-			if (io_RightButtonReleased != 0)
+			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
+			}
 			if (sv_ClickedObjekt != 0) {
-				obj2 = (Figure *) *(int *) (sv_ClickedObjekt + 0x204);
+				obj2 = (Figure*) *(int*) (sv_ClickedObjekt + 0x204);
 				if (obj2 != 0) {
 					if (obj2->slot == -1) {
 						mode = 0;
-						if (obj2 == nnMann || obj2 == nnFrau)
+						if (obj2 == nnMann || obj2 == nnFrau) {
 							mode = 2;
-						else if (obj2 == vhMann || obj2 == vhFrau)
+						}
+						else if (obj2 == vhMann || obj2 == vhFrau) {
 							mode = 0;
-						else if (obj2 == kampfMann)
+						}
+						else if (obj2 == kampfMann) {
 							mode = 3;
-						else if (obj2 == rhMann || obj2 == rhFrau)
+						}
+						else if (obj2 == rhMann || obj2 == rhFrau) {
 							mode = 4;
-						else if (obj2 == hwMann || obj2 == hwFrau)
+						}
+						else if (obj2 == hwMann || obj2 == hwFrau) {
 							mode = 1;
+						}
 						if (i % 2) {
-							if (obj2 == nnFrau || obj2 == vhFrau ||
-							    obj2 == rhFrau || obj2 == hwFrau) {
+							if (obj2 == nnFrau || obj2 == vhFrau || obj2 == rhFrau || obj2 == hwFrau) {
 								i = 5;
 								goto slot_found;
 							}
-						} else if (obj2 == nnMann || obj2 == vhMann ||
-						    obj2 == rhMann || obj2 == hwMann ||
-						    obj2 == kampfMann) {
+						}
+						else if (
+							obj2 == nnMann || obj2 == vhMann || obj2 == rhMann || obj2 == hwMann || obj2 == kampfMann
+						) {
 							i = 4;
-slot_found:
-							((int *) PARENT_PROFESSION_SLOTS)[i] = mode;
+						slot_found:
+							((int*) PARENT_PROFESSION_SLOTS)[i] = mode;
 							obj2->slot = i;
 							found = d3_FindSceneObject(0, 0x100, 0, buf[i]);
-							if (found != 0)
-								ch_QueueWalkToDummyRotate((char *) obj2, found);
+							if (found != 0) {
+								ch_QueueWalkToDummyRotate((char*) obj2, found);
+							}
 						}
 					}
 					flag = 1;
 				}
 			}
-			if (i >= 6) {
+			if (!(i < 6)) {
 				d2_SetForm(obj, 0);
 				io_AppendText(str_dollar_C);
 				d2_SetFormVisibility(obj, 0);
 				d3_FreeObjectAnimation(d3_ActiveCamera);
 				d3_CameraAnimating = 0;
 				d3_ActiveCameraAnimation = 0;
-				d3_AnimateObjectTransform(d3_ActiveCamera,
-				    (Vec3 *) (d3_ActiveCamera + 0x114),
-				    (Vec3 *) (d3_ActiveCamera + 0x120), 0x50, 8);
+				d3_AnimateObjectTransform(
+					d3_ActiveCamera,
+					(Vec3*) (d3_ActiveCamera + 0x114),
+					(Vec3*) (d3_ActiveCamera + 0x120),
+					0x50,
+					8
+				);
 				if (d2_RunChooseTalentDialog()) {
 					if (d2_ShowChooseProfessionDialog(0xc6) &&
-					    d2_ChooseCharacterModel((unsigned char) d2_PlayerProfession)) {
+						d2_ChooseCharacterModel((unsigned char) d2_PlayerProfession)) {
 						d2_DialogCloseRequested = 1;
 						ret = 1;
-					} else if (!ret) {
+					}
+					else if (!ret) {
 						d2_SetFormVisibility(obj, 1);
 					}
-				} else {
+				}
+				else {
 					d2_DialogCloseRequested = 1;
 					ret = 0;
 					d2_SetFormVisibility(obj, 1);
@@ -258,56 +281,69 @@ slot_found:
 			}
 		} while (main_RunFrameLoop((int) d2_RunParentProfessionSelection, 0x12d6) != 0);
 		if (ret == 1) {
-			spr = d2_StartScreenFade(0, 0, d2_ViewportWidth,
-			    d2_ScreenHeight, str_BLACK, 0x5a, 1);
-			while ((*(unsigned char *) spr & 4) == 0)
+			spr = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 1);
+			while ((*(unsigned char*) spr & 4) == 0) {
 				main_RunFrameLoop(0, 0xc6);
+			}
 		}
 	}
-	if (nnMann != 0)
-		ch_DestroyCharacter((char *) nnMann);
-	if (nnFrau != 0)
-		ch_DestroyCharacter((char *) nnFrau);
-	if (hwMann != 0)
-		ch_DestroyCharacter((char *) hwMann);
-	if (hwFrau != 0)
-		ch_DestroyCharacter((char *) hwFrau);
-	if (kampfMann != 0)
-		ch_DestroyCharacter((char *) kampfMann);
-	if (vhMann != 0)
-		ch_DestroyCharacter((char *) vhMann);
-	if (vhFrau != 0)
-		ch_DestroyCharacter((char *) vhFrau);
-	if (rhFrau != 0)
-		ch_DestroyCharacter((char *) rhFrau);
-	if (rhMann != 0)
-		ch_DestroyCharacter((char *) rhMann);
-	if (obj != -1)
+	if (nnMann != 0) {
+		ch_DestroyCharacter((char*) nnMann);
+	}
+	if (nnFrau != 0) {
+		ch_DestroyCharacter((char*) nnFrau);
+	}
+	if (hwMann != 0) {
+		ch_DestroyCharacter((char*) hwMann);
+	}
+	if (hwFrau != 0) {
+		ch_DestroyCharacter((char*) hwFrau);
+	}
+	if (kampfMann != 0) {
+		ch_DestroyCharacter((char*) kampfMann);
+	}
+	if (vhMann != 0) {
+		ch_DestroyCharacter((char*) vhMann);
+	}
+	if (vhFrau != 0) {
+		ch_DestroyCharacter((char*) vhFrau);
+	}
+	if (rhFrau != 0) {
+		ch_DestroyCharacter((char*) rhFrau);
+	}
+	if (rhMann != 0) {
+		ch_DestroyCharacter((char*) rhMann);
+	}
+	if (obj != -1) {
 		d2_DestroyForm(obj);
+	}
 	if (oldSound != -1) {
 		found = evt_FindScriptById(oldSound);
-		if (found != 0)
+		if (found != 0) {
 			evt_RequestScriptExit(found);
+		}
 		evt_WaitForScriptExit(oldSound);
 	}
-	if (*(int *) (d3_ActiveScene + 0xb0) != 0) {
-		gv_Free3Fields((void *) *(int *) (d3_ActiveScene + 0xb0));
-		*(int *) (d3_ActiveScene + 0xb0) = 0;
+	if (*(int*) (d3_ActiveScene + 0xb0) != 0) {
+		gv_Free3Fields((void*) *(int*) (d3_ActiveScene + 0xb0));
+		*(int*) (d3_ActiveScene + 0xb0) = 0;
 	}
 	d3_DestroySkyLayer();
 	base = d3_ActiveScene;
 	if (base != 0) {
-		sub = *(int *) (base + 0x3c8);
+		sub = *(int*) (base + 0x3c8);
 		if (sub != 0) {
-			fn = *(VirtFn *) (sub + 0x294);
-			if (fn != 0)
+			fn = *(VirtFn*) (sub + 0x294);
+			if (fn != 0) {
 				fn(base, 5, sub + 0x298, 0);
+			}
 		}
 	}
 	d3_FreeObjectAnimation(d3_ActiveCamera);
 	d3_CameraAnimating = 0;
 	d3_ActiveCameraAnimation = 0;
-	if (spr != 0)
+	if (spr != 0) {
 		d2_ReleaseOverlaySprite(spr);
+	}
 	return ret;
 }

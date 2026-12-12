@@ -138,7 +138,6 @@ int d2_ShowServerBrowser(int a0)
 	char hosts[8][0x80];
 	char header1[0xfc], header2[0xfc];
 
-
 	char path[260];
 
 	char mapName[128];
@@ -146,14 +145,13 @@ int d2_ShowServerBrowser(int a0)
 
 	char savePath[260];
 
-
 	int v36;
 	int count;
 	int v38;
 	int v4;
-	int dialog;
-	int v12;
 	int group;
+	int v12;
+	int dialog;
 	int buttons[3];
 	int v32;
 	char v2;
@@ -163,7 +161,6 @@ int d2_ShowServerBrowser(int a0)
 	int v37;
 	int v39;
 	int v40;
-
 
 	int* v31;
 	int* v13;
@@ -217,13 +214,23 @@ int d2_ShowServerBrowser(int a0)
 							if (a0 != 0) {
 								goto label_539d27;
 							}
-						} else if (v11 == 0x7f && a0 == 0) {
+						}
+						else if (v11 == 0x7f && a0 == 0) {
 							goto label_539d27;
 						}
 						if (v11 == 0x3f) {
+							char* v14;
+							char* v15;
 							v8 = &((char*) hosts + 0x16)[v32];
-							strcpy(mapName, v8);
-						} else {
+							v14 = v8;
+							v15 = mapName;
+							do {
+								*v15 = *v14;
+								v15++;
+								v14++;
+							} while (*(v15 - 1) != 0);
+						}
+						else {
 							v13 = (int*) ((int) ((int*) ((char*) hosts + 0x5a)) + v32);
 							sprintf(path, s_6a3a54, &((unsigned char*) hosts + 0x36)[v32 + 4]);
 							v32 = vfs_Tfopen(path, (int) str_rb, vfs_RootDir);
@@ -241,11 +248,13 @@ int d2_ShowServerBrowser(int a0)
 										v13 = &v13[1];
 									} while (v12 < (int) ((*(unsigned int*) (header1 + 0x31)) & 0xff));
 									CloseVfsStream(v32);
-								} else {
-label_539ba4:
+								}
+								else {
+								label_539ba4:
 									CloseVfsStream(v32);
 								}
-							} else {
+							}
+							else {
 								v4 = 0;
 							}
 							v8 = &((char*) hosts + 0x16)[v34];
@@ -264,22 +273,27 @@ label_539ba4:
 							v32 = d2_AddElementToWindow(8, v34, v32, d2_CurrentWindowId);
 							*v31 = v32;
 							*(int*) (v32 * BROWSER_CONTROL_STRIDE + BROWSER_CONTROL_FLAGS + (int) d2_Controls) = 1;
-							if (*(int*) ((int) ((int*) ((char*) hosts + 0x7c)) + v34) == 0x3f
-									&& ((unsigned char*) hosts + 0x36)[v34] <= ((unsigned char*) hosts + 0x36)[v34 + 1]) {
+							if (*(int*) ((int) ((int*) ((char*) hosts + 0x7c)) + v34) == 0x3f &&
+								((unsigned char*) hosts + 0x36)[v34 + 1] >= ((unsigned char*) hosts + 0x36)[v34]) {
 								d2_SetElementEnabled(v32, 0);
 							}
 							*(int*) (v32 * BROWSER_CONTROL_STRIDE + BROWSER_CONTROL_KIND + (int) d2_Controls) = 3;
 							d2_AddToRadioGroup(group, v32);
 							v32 = d2_CreateChildWindow(0x88, v35, 400, 0x78, 0x10, d2_CurrentWindowId);
 							v31[1] = v32;
-							d2_SetElementFont(*(int*) (d2_CurrentWindowId * BROWSER_WINDOW_STRIDE + BROWSER_WINDOW_FONT), 0x53);
-							io_AppendText((char*) (0x1cbc), &((char*) hosts)[v34], v8, ((unsigned char*) hosts + 0x36)[v34]);
+							d2_SetElementFont(
+								*(int*) (d2_CurrentWindowId * BROWSER_WINDOW_STRIDE + BROWSER_WINDOW_FONT),
+								0x53
+							);
+							v3 = ((unsigned char*) hosts + 0x36)[v34];
+							io_AppendText((char*) (0x1cbc), &((char*) hosts)[v34], v8, (int) v3);
 							v12 = v37;
 							v32 = v34;
-						} else {
+						}
+						else {
 							*v31 = -1;
 						}
-label_539d27:
+					label_539d27:
 						v31 = &v31[3];
 						v32 += 0x80;
 						v12 -= 0x80;
@@ -312,7 +326,6 @@ label_539d27:
 						v38 = 1;
 						memcpy((void*) BROWSER_SESSION_BUFFER, v8, 0x80);
 
-
 						if (a0 != 0 && ((int*) ((char*) hosts + 0x7c))[v32 * 0x20] == 0x7f) {
 							unsigned char* v10;
 							v8 = &((char*) hosts + 0x16)[v12];
@@ -339,14 +352,12 @@ label_539d27:
 							sprintf(savePath, s_6a3a54, ls_NetworkSavePath);
 							memset(header2, 0, sizeof(header2));
 
-
 							v32 = vfs_Tfopen(savePath, (int) str_rb, vfs_RootDir);
 							if (v32 != 0) {
 								d2_InitScreenControls(v32, (char*) ((int*) header2));
 								CloseVfsStream(v32);
 							}
 							memset((void*) ADDR_9BADA0, 0, 0x30);
-
 
 							lb_NetSessionFlags = (*(unsigned int*) (header2 + 0x60)) & 0xff;
 							lb_NetSessionDifficulty = (*(unsigned int*) (header2 + 0x6c)) & 0xff;
@@ -368,9 +379,11 @@ label_539d27:
 							}
 						}
 					}
-				} else if (d2_CurrentElementId == buttons[1]) {
+				}
+				else if (d2_CurrentElementId == buttons[1]) {
 					v4 = 1;
-				} else if (d2_CurrentElementId == buttons[2]) {
+				}
+				else if (d2_CurrentElementId == buttons[2]) {
 					d2_SetFormVisibility(dialog, 0);
 					if (d2_PromptNetworkHost() != 0) {
 						d2_DialogCloseRequested = 1;
@@ -381,7 +394,8 @@ label_539d27:
 			}
 			if (*(int*) (group * 0x8c + BROWSER_RADIO_SELECTION) != -1) {
 				d2_SetElementEnabled(buttons[0], 1);
-			} else {
+			}
+			else {
 				d2_SetElementEnabled(buttons[0], 0);
 			}
 		} while (main_RunFrameLoop(BROWSER_CALLBACK, 0x24087) != 0);

@@ -59,12 +59,9 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00512370 */
 void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, unsigned char* newShown)
 {
-	unsigned char* old;
 	ENTITY_RECORD_VIEW* slot;
+	unsigned char* old;
 	ACTION_CONTEXT_REC* rec;
-	ACTION_CONTEXT_REC* owner;
-	char* r;
-	void* o;
 	int contextIdx;
 	int cls;
 	int obj;
@@ -87,24 +84,26 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		rec = (ACTION_CONTEXT_REC*) ((unsigned char*) g_entity_type_table + (unsigned int) activeRec->type.u8 * 0x24d);
 		if (*(short*) sceneObj != 0xfd) {
 			contextIdx = init_EnsureObjektSceneContext(sceneObj);
-		} else {
-			contextIdx = init_AllocateGebaeudeSceneSlot((unsigned char *) activeRec);
+		}
+		else {
+			contextIdx = init_AllocateGebaeudeSceneSlot((unsigned char*) activeRec);
 		}
 		cls = gm_GetSeason((int*) &gm_GameTime);
 		tick = (*(int*) &gm_GameTimeHour) & 0xffff;
-		if ((((float) (int) tick < gm_BuildingCloseHours[cls] && gm_BuildingOpenHours[cls] <= (float) (int) tick)
-		     || rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d)
-		    && contextIdx >= 0 && (owner = slot->ptr_184) != 0
-		    && (d3_Universes + contextIdx * 0x3dc) != (char*) owner->field88) {
-			r = ch_CreateAction((char*) owner, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
-			strcpy(r + 0x70, "sv_ChangePlayerHE");
-			r = ch_CreateAction(slot->ptr_184, 0x39, contextIdx);
-			strcpy(r + 0x70, "sv_ChangePlayerHE");
+		if ((((float) (int) tick < gm_BuildingCloseHours[cls] && gm_BuildingOpenHours[cls] <= (float) (int) tick) ||
+			 rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d) &&
+			contextIdx >= 0 && slot->ptr_184 != 0 &&
+			*(int*) (d3_Universes + contextIdx * 0x3dc) != ((ACTION_CONTEXT_REC*) slot->ptr_184)->field88) {
+			rec = (ACTION_CONTEXT_REC*)
+				ch_CreateAction(slot->ptr_184, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
+			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
+			rec = (ACTION_CONTEXT_REC*) ch_CreateAction(slot->ptr_184, 0x39, contextIdx);
+			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
 			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 			if (obj != -1) {
-				o = evt_FindScriptById(obj);
-				if (o != 0) {
-					evt_RequestScriptExit(o);
+				old = evt_FindScriptById(obj);
+				if (old != 0) {
+					evt_RequestScriptExit(old);
 				}
 			}
 		}
@@ -121,9 +120,8 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		case 20:
 		case 21:
 		case 140:
-			owner = slot->ptr_184;
-			if (owner != 0) {
-				obj = owner->object;
+			if (slot->ptr_184 != 0) {
+				obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 				if (obj != -1) {
 					evt_RequestScriptExit(evt_FindScriptById(obj));
 				}
@@ -156,11 +154,12 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			he_FreeAction((char*) old);
 			break;
 		}
-	} else if ((owner = slot->ptr_184) != 0 && owner->object != -1) {
-		obj = owner->object;
-		o = evt_FindScriptById(obj);
-		if (o != 0 && (strstr((char*) o, s_6a2e70) != 0 || strstr((char*) o, s_6a2e68) != 0)) {
-			evt_RequestScriptExit(o);
+	}
+	else if (slot->ptr_184 != 0 && ((ACTION_CONTEXT_REC*) slot->ptr_184)->object != -1) {
+		obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
+		old = evt_FindScriptById(obj);
+		if (old != 0 && (strstr((char*) old, s_6a2e70) != 0 || strstr((char*) old, s_6a2e68) != 0)) {
+			evt_RequestScriptExit(old);
 		}
 	}
 	if (newShown != 0) {
@@ -177,7 +176,8 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			break;
 		}
 		type = *newShown;
-	} else {
+	}
+	else {
 		type = 0;
 	}
 	if ((slot->ptr_17c == 0 || newShown != 0) && type == 0) {

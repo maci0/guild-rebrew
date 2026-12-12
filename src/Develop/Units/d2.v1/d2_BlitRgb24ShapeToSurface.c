@@ -7,36 +7,34 @@ typedef unsigned int u32;
 /* ADDRESS: GOLDDE 0x00469980 */
 unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface)
 {
+	u16 words[0x480];
+	int v8;
+	int* v13;
+	u32* v15;
 	u32* v1;
 	u16 v10;
 	u16* v11;
 	int v12;
-	int* v13;
-	u16 words[0x480];
-	u32* v15;
 	int loopIndex;
-
 	u16* v18;
-
 	int v20;
 	int v21;
-
-
 	u8 v5;
 	u8 v6;
 	u8 v7;
-	int v8;
 	u8* v9;
 
 	if (*(int*) (shape + 0x26) != -1) {
-		v8 = 0;
 		v13 = (int*) (shape + 0x32);
 		v15 = (u32*) (shape + 0x36);
+		v8 = 0;
 		if (*(u16*) (shape + 10) > 0) {
 			do {
 				v21 = 0;
-				v11 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 + ((v8 + y) * ((D2_SURFACE_RECORD*) surface)->f_10 + x) * 2);
-				if (*v13 > 0) {
+				v11 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 +
+							  ((v8 + y) * ((D2_SURFACE_RECORD*) surface)->f_10 + x) * 2);
+				v12 = *v13;
+				if (v12 > 0) {
 					do {
 						for (loopIndex = 0; loopIndex < (int) (*v15 / 3); loopIndex++) {
 							*v11 = 0;
@@ -66,7 +64,7 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 						v11 = (u16*) ((int) v1 + v15[1] * 2);
 						v15 = (u32*) ((int) v15 + v15[1] * 3 + 8);
 						v21 += 1;
-					} while (v21 < *v13);
+					} while (v21 < v12);
 				}
 				v13 = (int*) v15;
 				v15 = (u32*) (v13 + 1);
@@ -76,9 +74,11 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 		}
 		return 1;
 	}
+	v13 = (int*) surface;
+	v21 = x;
 	v20 = *(u16*) (shape + 10);
 	v8 = *(u16*) (shape + 6);
-	v18 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 + (((D2_SURFACE_RECORD*) surface)->f_10 * y + x) * 2);
+	v18 = (u16*) (((D2_SURFACE_RECORD*) v13)->f_1c.s32 + (((D2_SURFACE_RECORD*) v13)->f_10 * y + v21) * 2);
 	v9 = (u8*) (shape + 0x32);
 	if (v20 > 0) {
 		do {

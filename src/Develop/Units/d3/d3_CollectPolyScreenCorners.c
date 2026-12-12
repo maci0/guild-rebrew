@@ -143,8 +143,8 @@ char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int,
 char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int texture, float* outU, float* outV)
 {
 	CornerBoundsOut corners;
-	float* point[4];
-	float* uv[4];
+	float* uvBase;
+	float* ptBase;
 	float* p;
 	float* q;
 	float* r;
@@ -215,30 +215,26 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 		return 0;
 	}
 
-	point[0] = (float*) corners.v04;
-	point[1] = (float*) corners.v14;
-	point[2] = (float*) corners.v24;
-	point[3] = (float*) corners.v34;
-	uv[0] = (float*) corners.uv44;
-	uv[1] = (float*) corners.uv4c;
-	uv[2] = (float*) corners.uv54;
-	uv[3] = (float*) corners.uv5c;
+	uvBase = (float*) corners.uv44;
+	ptBase = (float*) corners.v04;
 
 	minimum[0] = 1.0e10f;
-	minimum[1] = *(float*) 0x5ebaa4;
+	minimum[1] = 1.0e10f;
 
 	for (i = 0; i < 4; ++i) {
-		for (j = 0; j < 2; ++j) {
-			if (!(uv[i][j] > minimum[j])) {
-				minimum[j] = uv[i][j];
-			}
+		if (!(uvBase[i * 2] > minimum[0])) {
+			minimum[0] = uvBase[i * 2];
+		}
+		if (minimum[1] > uvBase[i * 2 + 1]) {
+			minimum[1] = uvBase[i * 2 + 1];
 		}
 	}
 
 	for (i = 0; i < 4; ++i) {
-		uv[i][0] -= minimum[0];
-		uv[i][1] -= minimum[1];
-		uv[i][1] = *(float*) 0x5eb780 - uv[i][1];
+		for (j = 0; j < 2; ++j) {
+			uvBase[i * 2 + j] -= minimum[j];
+		}
+		uvBase[i * 2 + 1] = 1.0f - uvBase[i * 2 + 1];
 	}
 
 	minSum = 1.0e10f;
@@ -249,8 +245,8 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	side = -1;
 
 	for (i = 0; i < 4; ++i) {
-		x = fabs(uv[i][0]);
-		y = fabs(uv[i][1]);
+		x = fabs(uvBase[i * 2]);
+		y = fabs(uvBase[i * 2 + 1]);
 		difference = y - x;
 		if (difference > maxDifference) {
 			maxDifference = difference;
@@ -276,21 +272,52 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 		++remaining;
 	}
 
+	p = ptBase + side * 4;
+	q = ptBase + high * 4;
+	r = ptBase + low * 4;
+
+	ax = p[0] - q[0];
+	ay = p[1] - q[1];
+	az = p[2] - q[2];
+	bx = p[0] - r[0];
+	by = p[1] - r[1];
+	bz = p[2] - r[2];
+
+	nx = ay * bz - by * az;
+	ny = bx * az - bz * ax;
+	crossXY1 = ax * by;
+	crossXY2 = bx * ay;
+	nz = crossXY1 - crossXY2;
+
 	dx = screenX - *(float*) 0xfe75fc;
 	dy = -(screenY - *(float*) 0xfe7604);
 	dz = *(float*) 0xfc5348;
 
-	for (alternate = 0; alternate < 2; ++alternate) {
-		if (alternate) {
-			p = point[remaining];
-			q = point[low];
-			r = point[high];
-		}
-		else {
-			p = point[side];
-			q = point[high];
-			r = point[low];
-		}
+	denominator = (nz * dz + ny * dy) + nx * dx;
+	if (!(fabs(denominator) > *(double*) 0x5ebb38)) {
+		return 0;
+	}
+
+	distance = (((nz * p[2] + ny * p[1]) + nx * p[0]) + ((nz + ny) + nx) * *(float*) 0x5eb788) / denominator;
+
+	ix = distance * dx;
+	iy = distance * dy;
+	iz = distance * dz;
+	cx = p[0] - ix;
+	cy = p[1] - iy;
+	cz = p[2] - iz;
+
+	coefficientB = (cx * ay - cy * ax) / (crossXY2 - crossXY1);
+	cx = bx * -coefficientB + cx;
+	cy = by * -coefficientB + cy;
+	cz = bz * -coefficientB + cz;
+
+	coefficientA = ((cz / az + cy / ay) + cx / ax) * *(float*) 0x5eb948;
+
+	if (coefficientA + coefficientB > *(double*) 0x5eb8a8) {
+		p = ptBase + remaining * 4;
+		q = ptBase + low * 4;
+		r = ptBase + high * 4;
 
 		ax = p[0] - q[0];
 		ay = p[1] - q[1];
@@ -326,26 +353,25 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 
 		coefficientA = ((cz / az + cy / ay) + cx / ax) * *(float*) 0x5eb948;
 
-		if (!alternate && coefficientA + coefficientB > *(double*) 0x5eb8a8) {
-			continue;
+		if (!(coefficientA >= 0.0f && coefficientA <= 1.0f && coefficientB >= 0.0f && coefficientB <= 1.0f)) {
+			return 0;
 		}
-		break;
+
+		*outU = ((fabs(uvBase[high * 2]) - fabs(uvBase[side * 2])) * (1.0f - coefficientA) + fabs(uvBase[side * 2]));
+		*outV =
+			(*(double*) 0x5eb8a8 - ((fabs(uvBase[low * 2 + 1]) - fabs(uvBase[side * 2 + 1])) * (1.0f - coefficientB) +
+									fabs(uvBase[side * 2 + 1])));
+		return 1;
 	}
 
 	if (!(coefficientA >= 0.0f && coefficientA <= 1.0f && coefficientB >= 0.0f && coefficientB <= 1.0f)) {
 		return 0;
 	}
 
-	if (alternate) {
-		*outU = ((fabs(uv[high][0]) - fabs(uv[side][0])) * (*(float*) 0x5eb780 - coefficientA) + fabs(uv[side][0]));
-		*outV =
-			(*(double*) 0x5eb8a8 -
-			 ((fabs(uv[low][1]) - fabs(uv[side][1])) * (*(float*) 0x5eb780 - coefficientB) + fabs(uv[side][1])));
-	}
-	else {
-		*outU = ((fabs(uv[high][0]) - fabs(uv[side][0])) * coefficientA + fabs(uv[side][0]));
-		*outV = (*(double*) 0x5eb8a8 - ((fabs(uv[low][1]) - fabs(uv[side][1])) * coefficientB + fabs(uv[side][1])));
-	}
+	*outU = ((fabs(uvBase[high * 2]) - fabs(uvBase[side * 2])) * coefficientA + fabs(uvBase[side * 2]));
+	*outV =
+		(*(double*) 0x5eb8a8 -
+		 ((fabs(uvBase[low * 2 + 1]) - fabs(uvBase[side * 2 + 1])) * coefficientB + fabs(uvBase[side * 2 + 1])));
 
 	return 1;
 }

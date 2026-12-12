@@ -381,7 +381,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 				}
 
-				t0 = (*((int*) (&tabB[2].x))) & 0xffff;
+				t0 = *(unsigned short*) (&tabB[2].y);
 				posY[1] = (((int) t0 - h - 0xa) / 2) + h + 0xa;
 				{
 					char* p;
@@ -411,28 +411,25 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					for (k = 0; k < 6; k++) {
 						if (*(short*) p != -1 && k != 3) {
 							d2_DrawLine(
-								*(short*) (p + 8),
-								*(short*) (p + 0xa) + h + 5,
-								*(short*) (p + 8),
+								*(unsigned short*) (p + 8),
+								*(unsigned short*) (p + 2) + h + 5,
+								*(unsigned short*) (p + 8),
 								posY[1],
 								0x10,
 								0x10,
 								0x10
 							);
-							if (*(short*) (p + 8) < nb) {
-								nb = *(short*) (p + 8);
+							if (*(unsigned short*) (p + 8) < nb) {
+								nb = *(unsigned short*) (p + 8);
 							}
-							if (*(short*) (p + 8) > idx) {
-								idx = *(short*) (p + 8);
+							if (*(unsigned short*) (p + 8) > idx) {
+								idx = *(unsigned short*) (p + 8);
 							}
 						}
 						p += 0x10;
 					}
 				}
-				if (nb != idx) {
-					idx++;
-				}
-				d2_DrawLine(nb, posY[1], idx, posY[1], 0x10, 0x10, 0x10);
+				d2_DrawLine(nb, posY[1], idx + (nb != idx), posY[1], 0x10, 0x10, 0x10);
 				tabC[0].y = 0x122;
 				if (nc) {
 					char* p;
@@ -526,23 +523,22 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 					p = (char*) &tabC[0].x;
 					for (k = 0; k < 5; k++) {
-						if (*(short*) (p - 8) == -1) {
-							break;
-						}
-						d2_DrawLine(
-							*(short*) p,
-							*(short*) (p + 2) + h + 5,
-							*(short*) p,
-							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
-							0x10,
-							0x10,
-							0x10
-						);
-						if (*(short*) p < nb) {
-							nb = *(short*) p;
-						}
-						if (*(short*) p > idx) {
-							idx = *(short*) p;
+						if (*(short*) (p - 8) != -1) {
+							d2_DrawLine(
+								*(unsigned short*) p,
+								*(unsigned short*) (p + 2) + h + 5,
+								*(unsigned short*) p,
+								(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
+								0x10,
+								0x10,
+								0x10
+							);
+							if (*(unsigned short*) p < nb) {
+								nb = *(unsigned short*) p;
+							}
+							if (*(unsigned short*) p > idx) {
+								idx = *(unsigned short*) p;
+							}
 						}
 						p += 0x10;
 					}
@@ -576,66 +572,68 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 
 					p = (char*) tabB;
 					for (k = 6; k; k--) {
-						if (*(short*) p == -1) {
-							break;
-						}
-						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) || ((unsigned char) a1 & 0x10)
-								? 1
-								: 0;
-						io_FormatTextBuffer(
-							buf + 0x100,
-							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
-							*(unsigned short*) p
-						);
-						nb = *(unsigned short*) (p + 8);
-						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x100, nb, t0 + rows2 + 3, 0x50, 0x56);
-						if (*(short*) p == ent->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
+						if (*(short*) p != -1) {
+							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
+								(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) || ((unsigned char) a1 & 0x10)
+									? 1
+									: 0;
+							io_FormatTextBuffer(
+								buf + 0x100,
+								TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
+								*(unsigned short*) p
+							);
+							nb = *(unsigned short*) (p + 8);
+							idx = *(unsigned short*) (p + 0xa);
+							d2_ShowCenteredText(buf + 0x100, nb, idx + rows2 + 3, 0x50, 0x56);
+							if (*(short*) p == ent->entity_index.s16) {
+								d2_AddElementToWindow(nb - n3 - 0xa, idx - 0xa, ent->f_54, d2_CurrentWindowId);
+							}
 						}
 						p += 0x10;
 					}
 					p = (char*) tabA;
 					for (k = 2; k; k--) {
-						if (*(short*) p == -1) {
-							break;
-						}
-						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							((unsigned char) a1 & 0xc) ? 0 : 1;
-						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc), *(unsigned short*) p);
-						nb = *(unsigned short*) (p + 8);
-						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf, nb, t0 + rows2 + 3, 0x50, 0x56);
-						if (*(short*) p == ent->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
+						if (*(short*) p != -1) {
+							if ((unsigned char) a1 & 0xc) {
+								nb = 0;
+							}
+							else {
+								nb = 1;
+							}
+							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) = nb;
+							io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc), *(unsigned short*) p);
+							nb = *(unsigned short*) (p + 8);
+							idx = *(unsigned short*) (p + 0xa);
+							d2_ShowCenteredText(buf, nb, idx + rows2 + 3, 0x50, 0x56);
+							if (*(short*) p == ent->entity_index.s16) {
+								d2_AddElementToWindow(nb - n3 - 0xa, idx - 0xa, ent->f_54, d2_CurrentWindowId);
+							}
 						}
 						p += 0x10;
 					}
 					p = (char*) tabC;
 					for (k = 5; k; k--) {
-						if (*(short*) p == -1) {
-							break;
-						}
-						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) ||
-									((unsigned char) a1 & 2) && ((unsigned char) a1 & 8) &&
-										*(unsigned short*) (((char*) &(
-																(ENTITY_RECORD*) gm_EntitySlotTable
-															)[(*(short*) p & 0xffff)]) +
-															0xa) > 0xa
-								? 1
-								: 0;
-						io_FormatTextBuffer(
-							buf + 0x200,
-							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
-							*(unsigned short*) p
-						);
-						nb = *(unsigned short*) (p + 8);
-						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x200, nb, t0 + rows2 + 3, 0x50, 0x56);
-						if (*(short*) p == ent->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
+						if (*(short*) p != -1) {
+							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
+								(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) ||
+										((unsigned char) a1 & 2) && ((unsigned char) a1 & 8) &&
+											*(unsigned short*) (((char*) &(
+																	(ENTITY_RECORD*) gm_EntitySlotTable
+																)[(*(short*) p & 0xffff)]) +
+																0xa) > 0xa
+									? 1
+									: 0;
+							io_FormatTextBuffer(
+								buf + 0x200,
+								TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
+								*(unsigned short*) p
+							);
+							nb = *(unsigned short*) (p + 8);
+							idx = *(unsigned short*) (p + 0xa);
+							d2_ShowCenteredText(buf + 0x200, nb, idx + rows2 + 3, 0x50, 0x56);
+							if (*(short*) p == ent->entity_index.s16) {
+								d2_AddElementToWindow(nb - n3 - 0xa, idx - 0xa, ent->f_54, d2_CurrentWindowId);
+							}
 						}
 						p += 0x10;
 					}
