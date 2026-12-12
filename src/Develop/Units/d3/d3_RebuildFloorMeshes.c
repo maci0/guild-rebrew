@@ -33,7 +33,7 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 			if (*(unsigned char*) (rec + 0x18) != 0
 			    && *(int*) rec == 0) {
 				(*(void (__stdcall**)(void*, int, int, int, int, void*))
-				    (*(int**) d3_Direct3DDevice8 + 0x5c))
+				    (*(char**) d3_Direct3DDevice8 + 0x5c))
 				    (d3_Direct3DDevice8, *(int*) (rec + 8) * 6 * 4,
 				    0x208, 0x142, 0, rec);
 			}

@@ -10,9 +10,9 @@ struct EMITTER_CONFIG {
 	float f10;
 	float f50;
 	float f30;
-	int v60;
-	int v64;
-	int v68;
+	float v60;
+	float v64;
+	float v68;
 	char pad4c[0x34];
 	float one;
 	char pad84[8];

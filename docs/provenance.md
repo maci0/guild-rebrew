@@ -39680,3 +39680,37 @@ green; `make test` baseline 268 passed before edits. Decision owner:
 contributor-path lane (AUTO_FIX).
 
 - 2026-12-11 linter-posture pass: baseline ruff/black defects fixed (EM102/TRY003 in gen_import_includes.py, ANN001 + black rewrap in test_build_modes.py); ten bugprone clang-tidy checks enabled as warnings-as-errors after clean 60/80-file spread probes (assert-side-effect, macro-parentheses, macro-repeated-side-effects, multiple-statement-macro, string-literal-with-embedded-nul, suspicious-string-compare, swapped-arguments, too-small-loop-variable, undefined-memory-manipulation, unhandled-self-assignment); shellcheck check-extra-masked-returns enabled in hook/gate/Makefile with its four SC2312 sites extracted; two unused type ignores removed from test_flirt_native.py. Evidence: ruff/black/ty/shellcheck/gate-configs clean; affected pytest files pass. Decision owner: linters review lane (AUTO_FIX).
+
+## 2026-12-12: stale verdicts and build breaks after the 2026-12-11 refactors
+
+Read-only `rebrew verify` on all three clients at `eff9bc164` found 248 rows measuring above their stored verdict, and 8 below.
+
+Recorded the rows that rose with `rebrew test`; 137 took effect:
+- 3 EXACT, 118 RELOC, 8 NEAR and 8 STUB.
+- rebrew keeps STUB or unset rows that measure SIZE_MISMATCH (105 rows) at their stored value.
+- The six `LIBRARY` rows bound to `references/zlib-1.1.3/` were left without a status.
+
+Fixed the regressions and build breaks:
+- **German server compile:** `8316b00d8` dropped the `#else` that kept the client `eval_ObjektPreis2Credits`/`gm_RandomMod` declarations out of the German server's `spiel.c`, so it no longer compiled (C2371). Restored the guard in `cm_SendRandomMarktSlotDelta.c`.
+- **`cm_CommandSyncStart` definition:** the same commit turned the definition in `cm_BeginCommandSync.c` into an `extern`, leaving the symbol undefined in the German server and both clients. Restored the definition. `cm_BeginCommandSync` stays symbolic: EXACT -> RELOC 12/12 on GOLDTL/GOLDDE, with reviewed checkpoint exceptions.
+- **English server:** `cb526d859` (hoisting loadsave locals) changed the English `server.dll` layout by 16 bytes of `.text`; bisected with fresh builds. Reverted its changes to `loadsave.c` and `ls_LoadRenderSlots.c`.
+- **Gold compile:** `gm_GameTicks`/`gm_InWorldHud` are declared by `game_data.h` only outside Gold. The removed local externs are back under `#if defined(REBREW_GOLD)` in `cm_ResetCommandQueue`, `cm_ExSendCutInfo`, `cm_ExBroadcastChatMessage` and `cm_ExBlockCharacter`. All four Gold rows compile and measure RELOC.
+- **Semantics changed by the declaration alignment:**
+  - `CreateEmitter`: `d3_BasisUpX/Y/Z` became `float` while the destination fields stayed `int`, turning a copy into a float-to-int conversion. The fields are now `float` too. RELOC 297/297 again on all three clients.
+  - `d3_RebuildFloorMeshes`: `*(int**) d3_Direct3DDevice8 + 0x5c` scaled the vtable offset by 4. It is now `*(char**) ... + 0x5c`. RELOC 567/567 again on GOLDTL/GOLDDE.
+  - `msx_SetAmbientVolumeImpl`: `msx_AmbientVolume` became an `int`, so `*(int*) msx_AmbientVolume = v` wrote through its value. It is now a plain assignment; GOLD RELOC 59/59.
+- **Client placeholders:** regenerated `stubs/gold` and `stubs/goldtl` with the recipe in `stubs/README.md`. No unresolved names remain.
+
+Still open, for the owner: Gold and GoldTL link both `references/zlib/` and `references/zlib-1.1.3/` objects (LNK2005 on `deflate*`, `inflate_blocks*`).
+- `fb95d8921` bound `deflateCopy`, `deflate_fast` and `inflate_blocks` to the pristine copy, which matches them (RELOC), while the patched copy compiles them as STUB.
+- Choosing one provider affects link layout, so it is left unchanged.
+
+Verification:
+- A fresh German server build is identical to `original/de/server.dll`, and a fresh English one to `original/Server/server.dll`.
+- All 48 rows bound to the touched sources were measured; only `cm_BeginCommandSync` changed (excepted).
+
+Decision owner: user ("Schau dir master an ...").
+- Lint follow-ups from the recording:
+  - 8 GOLD-only rows that had no verdict now store STUB and carry a blocker saying their Gold bodies are not reconstructed (W005).
+  - The inline alignment-prefixed memset in `d2_CreateTutorialChapter1/2/4`, now RELOC, is documented with `rebrew source document-assembly` on the bound editions (W020).
+- Gate: `rebrew metadata checkpoint --base origin/main` 0 findings; lint 0 errors; both fresh server builds identical.

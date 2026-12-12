@@ -40,8 +40,6 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLDDE 0x004dbae0 */
 int ls_LoadRenderSlots(void* file, int version)
 {
-    char* p;
-    char* q;
     int i;
 
     if (!ls_ReadVfsDataChecked(gm_CannonLastUpdateTime, 4, 1, file)) {
@@ -75,8 +73,8 @@ int ls_LoadRenderSlots(void* file, int version)
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        p = (char*) ADDR_7731B8 + i * 0x170;
-        q = (char*) ADDR_772FF8 + i * 0x38;
+        char* p = (char*) ADDR_7731B8 + i * 0x170;
+        char* q = (char*) ADDR_772FF8 + i * 0x38;
 
         if (!ls_ReadVfsDataChecked(p, 4, 1, file)) {
             return 0;

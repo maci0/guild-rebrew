@@ -6,6 +6,10 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* game_data.h declares this for the other clients only. */
+#if defined(REBREW_GOLD)
+extern char gm_InWorldHud;
+#endif
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void main_ExitToFrameHandler(void*);

@@ -12,6 +12,10 @@ struct cut_4c9d10 {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+/* game_data.h declares this for the other clients only. */
+#if defined(REBREW_GOLD)
+extern volatile int gm_GameTicks;
+#endif
 
 int sprintf(char*, char*, ...);
 

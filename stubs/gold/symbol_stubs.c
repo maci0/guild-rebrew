@@ -10,7 +10,6 @@
 #include <time.h>
 
 int CursorOsBypass = 0;
-int CursorY1 = 0;
 int CursorY2 = 0;
 int DialogArgument1 = 0;
 int DialogArgument4 = 0;
@@ -123,7 +122,7 @@ char ch_AmbientLivestockNames[1] = {0};
 int ch_AttachFrameValue = 0;
 char ch_CharacterSlots[1] = {0};
 char * ch_ContextCharacters[32] = {0};
-unsigned char ch_DefaultMirrorFlag = 0;
+int ch_DefaultMirrorFlag = 0;
 int ch_DirtyGridMaxX = 0;
 int ch_DirtyGridMaxY = 0;
 int ch_DirtyGridMinX = 0;
@@ -155,6 +154,7 @@ int cm_CrimeRecords[512] = {0};
 int cm_GameSpeedSetting = 0;
 char cm_LastCartEscortCount = 0;
 int cm_LastCrimeId = 0;
+int cm_LastRequCount = 0;
 int cm_LastSyncCount = 0;
 char * cm_LoadBuf = 0;
 unsigned int cm_LoadBufOffset = 0;
@@ -249,6 +249,7 @@ int d2_ActiveSliderOffsetY = 0;
 int d2_AlternLassenTitleTextId = 0;
 int d2_AnimLastTick = 0;
 int d2_BildArgument2 = 0;
+char * d2_BlackTexture = 0;
 char * d2_BldgUiCachedSelectedBldg = 0;
 char * d2_BldgUiCachedTargetEntity = 0;
 int d2_BuildMenuSelectedCategory = 0;
@@ -280,7 +281,7 @@ int d2_CurrentFormIndex = 0;
 int d2_CurrentValueBar = 0;
 char * d2_CurrentWindow = 0;
 int d2_CurrentWindowId = 0;
-unsigned short d2_CursorStateId = 0;
+short d2_CursorStateId = 0;
 int d2_DealSummaryDirty = 0;
 int d2_DefaultFontId = 0;
 int d2_DefaultFontSpacing = 0;
@@ -417,8 +418,12 @@ int d2_ProgressOverlayStepCounter = 0;
 int d2_QuickChatLastTick = 0;
 int d2_RadioGroupItems[1] = {0};
 char d2_RadioGroups[1] = {0};
+char * d2_RedrawInfo2 = 0;
 int d2_RenderSurfaceWidth = 0;
 char d2_ResourceBaseDir[1] = {0};
+int d2_ResourceCacheBytes = 0;
+int d2_ResourceCount = 0;
+void* d2_ResourceFile = 0;
 int d2_ResourceOffset = 0;
 signed char d2_ResourceResolutionTier = 0;
 int d2_RunEntfuehrungDialog = 0;
@@ -436,7 +441,7 @@ int d2_SceneTooltipFormId = 0;
 int d2_ScratchEntityUiFlags = 0;
 int d2_ScreenHalfHeight = 0;
 int d2_ScreenHalfWidth = 0;
-int d2_ScreenHeight = 0;
+short d2_ScreenHeight = 0;
 int d2_ScreenSurface = 0;
 int d2_ScreenshotIndex = 0;
 int d2_ScrollPergaForm = 0;
@@ -475,7 +480,7 @@ int d2_TutorialSampleBanks[1] = {0};
 int * const d2_TutorialState = 0;
 char d2_UiActionModalActive = 0;
 int d2_UiScale = 0;
-int d2_ViewportWidth = 0;
+short d2_ViewportWidth = 0;
 int d2_VisitedBuilding = 0;
 int d2_VoteRow0Count = 0;
 int d2_VoteRow1Count = 0;
@@ -499,9 +504,9 @@ unsigned int d3_AnimCacheBudget = 0;
 int d3_AnimListHead = 0;
 int d3_AnimListSentinel = 0;
 int d3_ApplyLightingVectorsToObject = 0;
-const int d3_BasisUpX = 0;
+const float d3_BasisUpX = 0;
 const float d3_BasisUpY = 0;
-const int d3_BasisUpZ = 0;
+const float d3_BasisUpZ = 0;
 int d3_BinaryChunkDepth = 0;
 signed char d3_BuildingCategorySceneIndices[1] = {0};
 int * d3_CachedTerrainMap = 0;
@@ -562,6 +567,7 @@ int d3_DaylightLightingFrozen = 0;
 int d3_DaylightNightStartSec = 0;
 float d3_DaylightPhaseFraction = 0;
 int d3_DaylightPhaseIndex = 0;
+int d3_DefaultMipLevels = 0;
 float d3_DefaultParticleColor = 0;
 int d3_Direct3DDevice8 = 0;
 char d3_EditorModeEnabled = 0;
@@ -584,6 +590,9 @@ char * d3_FrontViewCamera = 0;
 float d3_FrustumPlanes[24] = {0};
 unsigned char d3_GfxDetails = 0;
 char d3_GroupsPath[1] = {0};
+void * d3_HiColorTextureBank = 0;
+int d3_HiColorTextureCapacity = 0;
+int d3_HiColorTextureCount = 0;
 char d3_Initialized = 0;
 float d3_InvViewportZFar = 0;
 int d3_LODMode = 0;
@@ -616,6 +625,9 @@ char d3_OctreePaletteGreen[1] = {0};
 unsigned int * d3_OctreeSqDiffTable = 0;
 int d3_OctreeSqDistCenter[1] = {0};
 int d3_OctreeTablesInitialized = 0;
+unsigned char d3_OptCameraLimits = 0;
+unsigned char d3_OptCharacterDetail = 0;
+unsigned char d3_OptFloorMipmapping = 0;
 int d3_PrefixObjectCount = 0;
 char ** d3_PrefixObjectList = 0;
 float d3_ProjectileTimeScale = 0;
@@ -630,7 +642,7 @@ char d3_ResolvedTexturePathBuf[1] = {0};
 float d3_SavedCameraPos[3] = {0};
 float d3_SavedCameraPosY = 0;
 int d3_SavedCameraPosZ = 0;
-char d3_SceneAmbientColor[1] = {0};
+int d3_SceneAmbientColor = 0;
 float d3_SceneAmbientColorB = 0;
 float d3_SceneAmbientColorG = 0;
 int d3_SceneCellTree = 0;
@@ -668,6 +680,7 @@ float d3_SkyLayer2ParamU = 0;
 float d3_SkyLayer2ParamV = 0;
 int d3_SkyLayers[6] = {0};
 int d3_SnowEffect = 0;
+int d3_SoftwareVertexCount = 0;
 int d3_SpawnCombatFlagObjects = 0;
 float d3_SummerAmbientColorPresets[28] = {0};
 int d3_TerrainLayerSurfaceTypes[8] = {0};
@@ -803,6 +816,7 @@ const double dbl_inv_90 = 0;
 const double dbl_neg_0_3 = 0;
 const double dbl_two_pi = 0;
 int dd_ComResult = 0;
+void * dd_DD = 0;
 int dd_DeviceCombo = 0;
 int dd_DeviceCount = 0;
 int dd_Devices[1] = {0};
@@ -810,6 +824,9 @@ char * dd_DialogCaption = 0;
 int dd_DriverCombo = 0;
 int dd_DriverCount = 0;
 int dd_Drivers[1] = {0};
+unsigned char dd_HasMode1024x768 = 0;
+unsigned char dd_HasMode1152x864 = 0;
+unsigned char dd_HasMode800x600 = 0;
 int dd_LastDriver = 0;
 char * dd_StaticText68 = 0;
 char * dd_StaticText69 = 0;
@@ -970,8 +987,6 @@ const float flt_pi = 0;
 const float flt_quarter_pi = 0;
 const float flt_rad_to_deg = 0;
 int g_0062de6c = 0;
-int g_0063319c = 0;
-volatile int g_006333cc = 0;
 int g_0091ae6c[64] = {0};
 char g_00f8f38c[1] = {0};
 char g_00f8f3a0[1] = {0};
@@ -1043,11 +1058,6 @@ char * g_14408e0 = 0;
 char * g_14408e8 = 0;
 char * g_1441500[1] = {0};
 int g_144a17c = 0;
-int g_144a888 = 0;
-int g_144a88c = 0;
-int g_144a890[1] = {0};
-int g_144a89c = 0;
-int g_144a8a0 = 0;
 char * g_144aabc = 0;
 char * g_144aac0 = 0;
 char * g_144aac4 = 0;
@@ -1065,11 +1075,6 @@ int g_144abf0 = 0;
 int g_144abf4 = 0;
 char * g_144adb0 = 0;
 int g_1460ae0 = 0;
-int g_1460ae4 = 0;
-int g_1460ae8 = 0;
-short g_1460aec = 0;
-short g_1460aee = 0;
-int g_1460af0 = 0;
 unsigned int g_1463568 = 0;
 unsigned char g_1463578 = 0;
 unsigned char g_1463579 = 0;
@@ -1114,7 +1119,6 @@ int g_1467414 = 0;
 int g_146741c = 0;
 int g_1467420 = 0;
 int g_1467424 = 0;
-void* g_1468ae0[768] = {0};
 char * g_14a5310[1] = {0};
 char * g_14a5398 = 0;
 char * g_14a5450[1] = {0};
@@ -1382,7 +1386,6 @@ char g_14cf70f = 0;
 short g_14cf900 = 0;
 short g_14cf902 = 0;
 char g_5c0d90[1] = {0};
-float g_5eb780 = 0;
 float g_5eb788 = 0;
 int g_5eb7d0 = 0;
 float g_5eb7d8 = 0;
@@ -1406,15 +1409,12 @@ double g_5ebbc8 = 0;
 int g_5edb78[1] = {0};
 int g_5edb9c[1] = {0};
 double g_5eed10 = 0;
-int g_5eed68 = 0;
-int g_5eed6c = 0;
 unsigned int g_5eed78 = 0;
 unsigned int g_5eed7c = 0;
 char g_5eee20[1] = {0};
 char g_5eee38[1] = {0};
 char g_5eee50[1] = {0};
 char g_5eee60[1] = {0};
-int g_5f122c = 0;
 const char g_5f2900[1] = {0};
 int g_5f3234 = 0;
 int g_5f3238 = 0;
@@ -1434,11 +1434,8 @@ char g_5f33b8[1] = {0};
 char g_5f33d8[1] = {0};
 char g_5f33f8[1] = {0};
 char * g_5f35ec = 0;
-char g_5f65e0[1] = {0};
-char g_5f6878[1] = {0};
 unsigned char g_5f9448 = 0;
 int g_5fb970 = 0;
-int g_5fbd04 = 0;
 int g_5fcc6c = 0;
 int g_5fcc70 = 0;
 float g_5fcc74 = 0;
@@ -1455,21 +1452,13 @@ int g_5febc4 = 0;
 int g_5fed5c = 0;
 int g_5fed60 = 0;
 const char g_5fed80[1] = {0};
-char g_6024c4 = 0;
-char g_602548[1] = {0};
-int g_60d340 = 0;
+int g_602548 = 0;
 char g_62359c[1] = {0};
-int g_6237d8 = 0;
-int g_6237f0 = 0;
-int g_623808 = 0;
-int g_623810 = 0;
 int g_623848 = 0;
 int g_623858 = 0;
 int g_62385c = 0;
 int g_623870 = 0;
 int g_6238ac = 0;
-signed char g_624588 = 0;
-unsigned char g_6248a4 = 0;
 int g_6248ac = 0;
 int g_6248b0 = 0;
 int g_6248b4 = 0;
@@ -1477,7 +1466,6 @@ int g_6248b8 = 0;
 char g_6250b4[1] = {0};
 char g_625274[1] = {0};
 char g_625288[1] = {0};
-int g_627958 = 0;
 char g_628dec[1] = {0};
 char g_628e58[1] = {0};
 int g_62aa7c = 0;
@@ -1499,19 +1487,13 @@ void * g_63108c = 0;
 int g_6310b0 = 0;
 int g_6310b4 = 0;
 int g_6310b8 = 0;
-void * g_631204 = 0;
 int g_631208 = 0;
 int g_63120c = 0;
 unsigned char g_631220 = 0;
 char g_631222 = 0;
 char g_631223 = 0;
-unsigned char g_631225 = 0;
-unsigned char g_631226 = 0;
-unsigned char g_631227 = 0;
-int g_633160 = 0;
 int g_6333b8 = 0;
-unsigned int g_6333cc = 0;
-int g_6333fc = 0;
+int g_6333cc = 0;
 void * g_633418 = 0;
 void * g_63341c = 0;
 void * g_633420 = 0;
@@ -1524,7 +1506,6 @@ void * g_63344c = 0;
 unsigned char g_633450 = 0;
 char g_633451 = 0;
 char g_63345c = 0;
-int g_63346c = 0;
 int g_633470 = 0;
 int g_633474 = 0;
 int g_633478 = 0;
@@ -1534,11 +1515,10 @@ int g_633484 = 0;
 int g_633488 = 0;
 int g_633494 = 0;
 int g_633498 = 0;
-int g_63349c = 0;
 unsigned int g_6334a0 = 0;
 int g_6334a4 = 0;
 int g_6334a5 = 0;
-char g_63373c = 0;
+int g_63373c = 0;
 unsigned char g_63373d = 0;
 float g_633740 = 0;
 unsigned char g_633750 = 0;
@@ -1563,7 +1543,6 @@ const double g_662a08 = 0;
 const double g_662a20 = 0;
 float g_662a94 = 0;
 float g_662a98 = 0;
-int g_662ea8[1] = {0};
 float g_66413c = 0;
 float g_664188 = 0;
 int g_6641a0[1] = {0};
@@ -1664,28 +1643,21 @@ float g_6ad634 = 0;
 int g_6b5c48 = 0;
 int g_6b5c80 = 0;
 int g_6b5c84 = 0;
-int g_6b7d70 = 0;
 int g_6b8010 = 0;
-char * g_6ed918 = 0;
 int g_6ed91c = 0;
-int g_6ed920 = 0;
 void * g_6ed928 = 0;
 char * g_6ed92c = 0;
 void * g_6ed930 = 0;
 signed char g_6ed934 = 0;
 int g_6ed938 = 0;
 int g_6ed94c = 0;
-void * g_6ed960 = 0;
 void* g_6ed964 = 0;
 int g_6ed968 = 0;
 int g_6ed96c = 0;
 int g_6ed970 = 0;
 int g_6ed974 = 0;
-short * g_6ed980 = 0;
-void * g_6ed988 = 0;
 void* g_6ed994[1] = {0};
 void * g_6ed998 = 0;
-void * g_6ed99c = 0;
 int g_6ed9a4[1] = {0};
 void* g_6ed9dc = 0;
 int g_6f0450 = 0;
@@ -1697,23 +1669,12 @@ int g_6f045c = 0;
 int g_6f0468 = 0;
 int g_6f0720 = 0;
 int g_6f0748 = 0;
-int g_6f0e28 = 0;
-char * g_6f0e2c = 0;
-int g_6f0e30 = 0;
-char * g_6f0e34 = 0;
 int g_6f1b98 = 0;
 char g_6f1bc5 = 0;
 int g_6f22a0 = 0;
-int g_6f22bc = 0;
 void * g_6f22c0 = 0;
 char * g_6f22c8 = 0;
-int g_6f22d8 = 0;
-int g_6f22e4 = 0;
-int g_6f2308 = 0;
-int g_6f230c = 0;
 unsigned int g_6f231c = 0;
-int g_6f259c = 0;
-int g_6f25ac = 0;
 unsigned short g_6f25b8 = 0;
 unsigned int g_6f263c = 0;
 int * g_6f267c = 0;
@@ -1723,14 +1684,9 @@ int g_6f2f6c = 0;
 int g_6f2f70 = 0;
 unsigned short g_6f2f74 = 0;
 int g_6f2f78 = 0;
-int g_6f35c4 = 0;
 int g_6f35c5 = 0;
 int g_6f35c6 = 0;
 int g_6f35c7 = 0;
-int g_6f35c8 = 0;
-int g_6f35c9 = 0;
-int g_6f35cb = 0;
-int g_6f35cc = 0;
 int g_6f3844 = 0;
 int g_6f3874 = 0;
 int g_6f5e00 = 0;
@@ -1747,7 +1703,6 @@ int g_75df00 = 0;
 char g_75e360[1] = {0};
 unsigned char g_75e5a3 = 0;
 char g_75e760[1] = {0};
-int g_760638 = 0;
 int g_7662e0[15] = {0};
 int g_766320 = 0;
 signed char g_76fa60[1] = {0};
@@ -1781,10 +1736,6 @@ unsigned char g_773d9a = 0;
 int g_773da8 = 0;
 int g_774654 = 0;
 unsigned short g_774970 = 0;
-int g_7749fc = 0;
-int g_774a00 = 0;
-int g_774a08 = 0;
-int g_774a0c = 0;
 int g_774a44 = 0;
 int g_774a48 = 0;
 int g_774a50 = 0;
@@ -1795,9 +1746,6 @@ int g_774a6c = 0;
 int g_774a70 = 0;
 int g_774a74 = 0;
 char g_774e80[1] = {0};
-int g_775324 = 0;
-int g_775328 = 0;
-int g_77532c = 0;
 int g_7763a4 = 0;
 int g_7763a8 = 0;
 float g_7763ac[1] = {0};
@@ -1944,9 +1892,6 @@ int g_99f724 = 0;
 int g_99f768 = 0;
 int g_99f7ac = 0;
 int g_99f7f0 = 0;
-int g_99f804[1] = {0};
-int g_9a3804[1] = {0};
-char g_9a3816[1] = {0};
 char g_9a3825[1] = {0};
 char g_9a9208[1] = {0};
 char g_9a920c[1] = {0};
@@ -1979,7 +1924,7 @@ int g_chain_id_start = 0;
 int g_citizen_count = 0;
 unsigned char g_city_records[1] = {0};
 int g_color_scale = 0;
-unsigned char g_connections[2507364] = {0};
+unsigned char g_connections[22566276] = {0};
 const float g_const_0_0 = 0;
 int g_const_0_001 = 0;
 int g_const_0_01 = 0;
@@ -2067,22 +2012,17 @@ int g_fb9068 = 0;
 int g_fb906c = 0;
 short g_fb9070 = 0;
 short g_fb9072 = 0;
-int g_fb9078 = 0;
 int g_fb907c = 0;
 unsigned int g_fb9080 = 0;
 int g_fb90a0[32] = {0};
 int g_fb9120[32] = {0};
 int g_fb91a0 = 0;
-void * g_fb91a4 = 0;
 int g_fb91a8 = 0;
 int g_fb91ac = 0;
-int g_fb91b0 = 0;
 int g_fb91b4 = 0;
 int g_fb91b8 = 0;
-int g_fb91dc = 0;
 unsigned int g_fb9220 = 0;
 unsigned int g_fb925c = 0;
-int g_fb9260 = 0;
 int g_fb9280 = 0;
 int g_fb9594 = 0;
 int g_fb9598 = 0;
@@ -2132,7 +2072,6 @@ int g_fc0d40 = 0;
 float g_fc0d60 = 0;
 int g_fc2560 = 0;
 int g_fc2930[4] = {0};
-float g_fc2944 = 0;
 int g_fc29bc = 0;
 int g_fc2dc0 = 0;
 int g_fc2dc4 = 0;
@@ -2147,16 +2086,12 @@ char * g_fc52f0 = 0;
 int g_fc5338 = 0;
 int g_fc5340 = 0;
 int g_fc5344 = 0;
-float g_fc5348 = 0;
 int g_fc7b60 = 0;
-char g_fd7ba0[1] = {0};
 unsigned char g_fd7c4c[1] = {0};
 int g_fd7c50[64] = {0};
 int g_fe73a4 = 0;
 int g_fe75b0 = 0;
 int g_fe75b4 = 0;
-float g_fe75fc = 0;
-float g_fe7604 = 0;
 int g_fe7670 = 0;
 int g_fe7671 = 0;
 unsigned char g_fe798d = 0;
@@ -2285,10 +2220,10 @@ int gm_EntityAgeLimitField = 0;
 char gm_EntityBlockedField[1] = {0};
 int gm_EntityCandidateCount = 0;
 int gm_EntityCount = 0;
-int gm_EntityIdField[1] = {0};
+char gm_EntityIdField[1] = {0};
 char gm_EntityNameField[1] = {0};
 char gm_EntityRelationMatrix[589824] = {0};
-int gm_EntitySlotTable[1] = {0};
+char gm_EntitySlotTable[1] = {0};
 char gm_EntitySlotTableEnd[1] = {0};
 int gm_EntityTurnEventHandlers[1] = {0};
 char * gm_FemaleNames[1] = {0};
@@ -2307,7 +2242,6 @@ int gm_ItemSupplierCount = 0;
 int gm_LastCityPopTime = 0;
 int gm_LastDomizilActionTick = 0;
 unsigned short gm_LastGameTimeHour = 0;
-int gm_LastStampedItemTime = 0;
 int gm_LawEntries = 0;
 short gm_LocalPlayerSlot = 0;
 int gm_LocalPrngState = 0;
@@ -2335,7 +2269,7 @@ int gm_QueuedCommandCount = 0;
 int gm_RandomSearchSteps[1] = {0};
 unsigned int gm_RandomSeed = 0;
 int gm_RecipeTable[37] = {0};
-char gm_RelationDeltaMatrix[589824] = {0};
+int gm_RelationDeltaMatrix = 0;
 const int gm_ResidenceBuildingMaskHi = 0;
 const int gm_ResidenceBuildingMaskLo = 0;
 char * gm_RichterEvangelisch = 0;
@@ -2350,7 +2284,6 @@ int gm_SlotTableKindView[768] = {0};
 char gm_SmallEntityTable[1] = {0};
 int gm_SnowMode = 0;
 int gm_SnowProbability = 0;
-int gm_StampedItemScanCursor = 0;
 int gm_SyncGameTime = 0;
 int gm_TargetCityPopulation = 0;
 int gm_TargetPersonFilter = 0;
@@ -2451,7 +2384,6 @@ int imp_AIL_sample_status = 0;
 int imp_AIL_set_digital_master_volume = 0;
 int imp_AIL_set_preference = 0;
 int imp_AIL_stream_status = 0;
-void * imp_AIL_waveOutClose = 0;
 int * imp_RegSetValueExA = 0;
 void * imp_Sleep = 0;
 int * imp_SystemParametersInfoA = 0;
@@ -2459,10 +2391,7 @@ void * imp_WSACleanup = 0;
 int * imp_closesocket = 0;
 int * imp_sendto = 0;
 void * imp_shutdown = 0;
-int imp_timeBeginPeriod = 0;
-int imp_timeGetDevCaps = 0;
 unsigned int * imp_timeGetTime = 0;
-int imp_timeSetEvent = 0;
 signed char init_SceneContextIndices[1] = {0};
 short io_ActiveCursorX = 0;
 short io_ActiveCursorY = 0;
@@ -2623,7 +2552,7 @@ int msx_SampleHandleLimit = 0;
 int * msx_SampleHandles[16] = {0};
 int msx_SavedTrackState = 0;
 char msx_SeasonTrackLogBuf[1] = {0};
-const int msx_SetNamedSampleFileFn = 0;
+int msx_SetNamedSampleFileFn = 0;
 int * msx_StreamHandles[16] = {0};
 int msx_ThreadStopFlag = 0;
 int msx_TrackDriver = 0;
@@ -2648,6 +2577,7 @@ int nt_PublishedSessionSlot = 0;
 unsigned int nt_ReceivedBytes = 0;
 int nt_ReceivedPacketCount = 0;
 char * nt_RecvBuffer = 0;
+unsigned short nt_RecvOffset = 0;
 unsigned char * nt_SendBuffer = 0;
 unsigned short nt_SendOffset = 0;
 unsigned int nt_SentBytes = 0;
@@ -2810,6 +2740,7 @@ char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER[42] = {0};
 char str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00[36] = {0};
 char str_DUELL_INTRO_NEU_0_d[21] = {0};
 char str_D_develop_Units_d3_d3_d3d_c[1] = {0};
+char str_D_develop_Units_dd_vesa_Dd_vesa_c[1] = {0};
 char str_DeleteCharacterAnimations_Invalid[1] = {0};
 char str_DeleteRain[11] = {0};
 char str_DetachAnimFromAll[18] = {0};
@@ -2817,6 +2748,7 @@ char str_DonnerMittel_s[1] = {0};
 char str_Dublicate_symbolname[22] = {0};
 char str_Dunkle_Ecke[1] = {0};
 char str_Effekte_befoerdern_esc[23] = {0};
+char str_Effekte_geb_upgrade_esc[24] = {0};
 char str_Einkauf_von_li_Einheiten_s[29] = {0};
 char str_Entlassen[1] = {0};
 char str_Error[6] = {0};
@@ -2902,7 +2834,7 @@ char str_Misc_PlayerBar_1[1] = {0};
 char str_Missing_operand[17] = {0};
 char str_MoveObject[11] = {0};
 char str_MoveObjectRelative[19] = {0};
-char str_N[3] = {0};
+char str_N = 0;
 char str_NACHRICHTEN_DOMIZIL_01[1] = {0};
 char str_NACHRICHTEN_DOMIZIL_03[1] = {0};
 char str_NACHRICHTEN_DOMIZIL_05[1] = {0};
@@ -3112,6 +3044,7 @@ char str_d3_CloneObject_lightinfo[26] = {0};
 char str_d3e_RegisterEvent_eventtable[1] = {0};
 char str_d3e_RegisterSceneEvent_eventtable[1] = {0};
 char str_d3sndw_Init[1] = {0};
+char str_dd_DD_EnumDisplayModes_bpp[1] = {0};
 char str_dollar_A[1] = {0};
 const char str_dquote[1] = {0};
 char str_duell_sbf[10] = {0};
@@ -3124,6 +3057,7 @@ char str_dummy_DUELL_SCHUSS_B[21] = {0};
 char str_dummy_DUELL_START_A[20] = {0};
 char str_dummy_DUELL_START_B[20] = {0};
 char str_dummy_EINGANG[1] = {0};
+int str_dummy_EINGANG_ZELLE = 0;
 char str_dummy_SHEEP[1] = {0};
 int str_dummy_TRANSPORTER = 0;
 char str_dummy_TRANSPORTER_ENTRY[1] = {0};
@@ -3149,6 +3083,7 @@ char str_fmt_i_pct[5] = {0};
 char str_gamedata_network_s_SAV[1] = {0};
 char str_gamedata_network_s_SRV[1] = {0};
 char str_gate[5] = {0};
+int str_gb_prefix = 0;
 char str_gestik_mit_faust_droh[1] = {0};
 char str_gestikg_herranwinken[1] = {0};
 char str_gift[5] = {0};
@@ -3172,6 +3107,7 @@ char str_kampf_stich_ausweichen[23] = {0};
 char str_kampf_taumeln[14] = {0};
 char str_katze_KATZE[1] = {0};
 char str_kuh_KUH[1] = {0};
+char str_l[3] = {0};
 char str_line_comment[3] = {0};
 char str_locations_Wirtshaus_WS_regeln[1] = {0};
 char str_locations_friedhof_schlag_FRIEDHOF_esc[1] = {0};
@@ -3219,6 +3155,7 @@ char str_privillegien_prv_very_big[1] = {0};
 char str_privillegien_werbung1[22] = {0};
 char str_privillegien_werbung2[22] = {0};
 char str_project_game[1] = {0};
+char str_r[3] = {0};
 char str_random_text_tag[1] = {0};
 char str_rb[1] = {0};
 char str_rbn[1] = {0};
@@ -3244,6 +3181,9 @@ char str_sb_Init[1] = {0};
 char str_sblib_successfully_initialzied[1] = {0};
 char str_schaf_SCHAF[1] = {0};
 char str_sensenmann_baf[16] = {0};
+char str_sfx[5] = {0};
+char str_sgebaeude_s_c_ogr[22] = {0};
+char str_sgebaeude_s_ogr[19] = {0};
 char str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha[70] = {0};
 char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[1] = {0};
 char str_shp_t_GrabBit24NoRS_ShapeHeader[32] = {0};
@@ -3255,7 +3195,7 @@ char str_slocations_s_Einkauf_s_esc[1] = {0};
 char str_sonstiges_ub_Blutlache_baf[1] = {0};
 char str_sp_CONQUER[1] = {0};
 char str_sp_ESCAPE[1] = {0};
-char str_sp_fmt_i[6] = "sp_%i";
+int str_sp_fmt_i = 0;
 const char str_space = 0;
 char str_special_amtinfo[1] = {0};
 char str_special_mission[16] = {0};
@@ -3331,7 +3271,7 @@ volatile int tb_TimerPaused = 0;
 volatile int tb_TimerTicks = 0;
 char * tp_SoundSources = 0;
 char tp_VideoListHead[1] = {0};
-char *tp_ch_PathGrid = 0;
+char * tp_ch_PathGrid = 0;
 int tp_cut_CombatAmbientTrack = 0;
 unsigned char ** tp_d2_ActiveHudSlot = 0;
 char * tp_d2_GroundplanSurface = 0;
@@ -3820,6 +3760,11 @@ int __cdecl RunScriptString(void)
 	return 0;
 }
 
+char __cdecl SaveBMP24(char* a, int b, int c, unsigned char* d)
+{
+	return 0;
+}
+
 int __cdecl StopScript(void)
 {
 	return 0;
@@ -4020,7 +3965,7 @@ int __cdecl amt_RankAvailableOffices(void* a, int b, void* c, int* d)
 	return 0;
 }
 
-void __cdecl amt_ReleaseEntityOffices(unsigned char* a, int b)
+void __cdecl amt_ReleaseEntityOffices(char* a, int b)
 {
 }
 
@@ -4123,9 +4068,9 @@ int __fastcall ctrandisp2(int param_1, int * param_2)
 	return 0;
 }
 
-int __cdecl cut_CreateCharacterAtPosition(void)
+void* __cdecl cut_CreateCharacterAtPosition(char* name, int* b)
 {
-	return 0;
+	return (void*) 0;
 }
 
 int __cdecl cut_DestroyAllActiveCharacters(void)
@@ -4364,10 +4309,6 @@ void __cdecl d2_InitHudPanels(void* a)
 int __cdecl d2_InitNetLobbyButtons(void)
 {
 	return 0;
-}
-
-void __cdecl d2_InitTutCh2GildeStep(void)
-{
 }
 
 int __cdecl d2_IsPrivilegeMessageEnabled(int a)
@@ -5185,6 +5126,14 @@ void __cdecl d3_RenderSnowLines(int a)
 {
 }
 
+void __cdecl d3_RenderSortedTrianglesHW(void)
+{
+}
+
+void __cdecl d3_RenderSortedTrianglesSW(void)
+{
+}
+
 void __cdecl d3_ReplaceObjectModel(char* e, int v)
 {
 }
@@ -5358,18 +5307,6 @@ int __cdecl evt_SetScriptFlowState2(void)
 	return 0;
 }
 
-void __cdecl fcn_00401b90(char* a, int b, int c, void* d)
-{
-}
-
-void __cdecl fcn_0043a7d0(void)
-{
-}
-
-void __cdecl fcn_0043b080(void)
-{
-}
-
 void __cdecl fcn_00475840(int a, int b)
 {
 }
@@ -5387,21 +5324,8 @@ void __cdecl fcn_00521180(char* a, int b)
 {
 }
 
-void __cdecl fcn_00521440(int a, int b, int c)
+void __cdecl fcn_005c1650(void)
 {
-}
-
-void __cdecl fcn_00541cb0(void)
-{
-}
-
-void __cdecl fcn_005be500(int a, int b, int c, int d, void* e, int f)
-{
-}
-
-char * __cdecl fcn_005c1280(void* a, int b, int c, int d)
-{
-	return (void*) 0;
 }
 
 void __cdecl fcn_005d3c00(int a, int b, void* c, void* d, char* e, int f)
@@ -5523,7 +5447,7 @@ int __cdecl gm_FindBuildingPrimarySlot(unsigned char* a)
 	return 0;
 }
 
-int __cdecl gm_FindEntityCandidatesInRange(int* a, int b, int* c, int d, int e, int* f)
+unsigned int __cdecl gm_FindEntityCandidatesInRange(void * a, unsigned int b, unsigned int * c, float d, float e, unsigned short * f)
 {
 	return 0;
 }
@@ -6136,8 +6060,9 @@ void __cdecl main_ShutdownEngine(void)
 {
 }
 
-void __cdecl msx_EndSample(int a0)
+int __cdecl msx_EndSample(void)
 {
+	return 0;
 }
 
 int __cdecl msx_FindSampleHandleIndex(int a)
@@ -6282,11 +6207,6 @@ int __cdecl sub_4c4450(int a)
 }
 
 int __cdecl tb_ShutdownTimer(void)
-{
-	return 0;
-}
-
-int __cdecl unzlocal_GetCurrentFileInfoInternal(char * a, char * b, char * c, int d, int e, int f, int g, int h, int i)
 {
 	return 0;
 }

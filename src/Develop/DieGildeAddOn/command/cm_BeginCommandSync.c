@@ -1,5 +1,5 @@
 extern unsigned int cm_CommandTick;
-extern unsigned int cm_CommandSyncStart;
+unsigned int cm_CommandSyncStart;
 
 /* ADDRESS: GOLD 0x004c3b30 */
 /* ADDRESS: GOLDTL 0x004c44a0 */

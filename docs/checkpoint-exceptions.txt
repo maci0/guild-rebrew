@@ -68,3 +68,7 @@ GOLD 0x005d9f30 Inherited at 2eff998a4: d2_OpenPokerDialog stores STUB and measu
 GOLDTL 0x005099e0 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 543
 GOLDDE 0x004f4a60 Reviewed 2026-12-10: gm_TransferEntityBuildings SIZE_MISMATCH -> STUB at native size, positional matches 250 -> 542
 GOLD 0x00506890 Reviewed 2026-12-10: gm_TransferEntityBuildings STUB at native size, positional matches 271 -> 573
+
+# 2026-12-12: 8316b00d8 replaced the raw command-sync addresses in cm_BeginCommandSync with the cm_CommandSyncStart/cm_CommandTick symbols; the body is unchanged and relocates.
+GOLDTL 0x004c44a0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols
+GOLDDE 0x004b1eb0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols
