@@ -39,6 +39,7 @@ int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 	char tmp[0x10];
 	char buf[0x104];
 	int res;
+	VOICE_ENTITY_RECORD* rec;
 
 	if (d3snd_SoundEnabled == 0) {
 		return 0;
@@ -46,30 +47,35 @@ int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 	if (code != -7) {
 		if (code >= 0x300 || code < 0) {
 			if (code == -2) {
-				memcpy(num, str_voice_suffix_W1, 4);
-			} else if (code == -1) {
-				memcpy(num, str_voice_suffix_W2, 4);
-			} else if (code == -5) {
-				memcpy(num, str_voice_suffix_M1, 4);
-			} else if (code == -4) {
-				memcpy(num, str_voice_suffix_M2, 4);
-			} else if (code == -3) {
-				memcpy(num, str_voice_suffix_M3, 4);
-			} else if (code == -6) {
-				memcpy(num, str_voice_suffix_HS, 4);
-			} else if (code == -8) {
+				*(int*) num = *(int*) str_voice_suffix_W1;
+			}
+			else if (code == -1) {
+				*(int*) num = *(int*) str_voice_suffix_W2;
+			}
+			else if (code == -5) {
+				*(int*) num = *(int*) str_voice_suffix_M1;
+			}
+			else if (code == -4) {
+				*(int*) num = *(int*) str_voice_suffix_M2;
+			}
+			else if (code == -3) {
+				*(int*) num = *(int*) str_voice_suffix_M3;
+			}
+			else if (code == -6) {
+				*(int*) num = *(int*) str_voice_suffix_HS;
+			}
+			else if (code == -8) {
 				num[0] = str_empty;
 			}
-
-
-		} else {
-			if (gm_EntitySlotTable[code].type == 1) {
-				sprintf(num, str_voice_suffix_W_fmt, (gm_EntitySlotTable[code].value & 1) + 1);
-			} else if (gm_EntitySlotTable[code].type == 0) {
-				sprintf(num, str_voice_suffix_M_fmt, gm_EntitySlotTable[code].value % 3 + 1);
+		}
+		else {
+			rec = &gm_EntitySlotTable[code];
+			if (rec->type == 1) {
+				sprintf(num, str_voice_suffix_W_fmt, (rec->value & 1) + 1);
 			}
-
-
+			else if (rec->type == 0) {
+				sprintf(num, str_voice_suffix_M_fmt, rec->value % 3 + 1);
+			}
 		}
 		sprintf(buf, str_s_s_2, text, num);
 		res = sb_IsSampleType2(bank, buf);
@@ -85,7 +91,8 @@ int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 			}
 			return res;
 		}
-	} else {
+	}
+	else {
 		sprintf(buf, text);
 	}
 	res = sb_PrepareVoice(bank, buf);

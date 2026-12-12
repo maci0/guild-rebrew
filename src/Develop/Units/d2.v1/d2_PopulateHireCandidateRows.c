@@ -98,15 +98,17 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 		if (*(int*) (v1[4] + i * 0x44) != -1) {
 			v4[-1] = v1[4] + i * 0x44;
 			rowCount++;
-			v4[-2] = 0xffffffff;
-			*v4 = *(unsigned int*) (v1[4] + i * 0x44);
 			v4 += 3;
+			v4[-2] = 0xffffffff;
+			v4[-1] = *(unsigned int*) (v1[4] + i * 0x44);
 		}
 	}
-	for (i = rowCount; i < 8; i++) {
-		a1[i * 3 + 0x50] = 0;
-		a1[i * 3 + 0x51] = 0xffffffff;
-		a1[i * 3 + 0x4f] = 0xffffffff;
+	v4 = &a1[rowCount * 3 + 0x50];
+	for (i = 8 - rowCount; i > 0; i--) {
+		v4[-1] = 0;
+		*v4 = 0xffffffff;
+		v4[-2] = 0xffffffff;
+		v4 += 3;
 	}
 	a1[0x4e] = 0xffffffff;
 	if (a2 == (int) a1[0x4d]) {
@@ -148,9 +150,9 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 			v7 += 0x12;
 			for (i = 0; i < 5; i++) {
 				io_FormatTextBuffer(v12, "%s:", i + 0x16b7);
-				v8 = d2_EqualizeWindowButtonWidths(0x28, v7, v12, v2[3]);
-				HIRE_CONTROL_WIDTH(v8) = 300;
-				d2_SetElementFont(v8, 0x54);
+				v14 = d2_EqualizeWindowButtonWidths(0x28, v7, v12, v2[3]);
+				HIRE_CONTROL_WIDTH(v14) = 300;
+				d2_SetElementFont(v14, 0x54);
 				d2_DrawSegmentedBar(0xa0, v7, *(unsigned char*) (*v15 + 0x24 + i), 0x4df);
 				v7 += 0xd;
 			}
@@ -162,13 +164,13 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	d2_SetForm(*v2, 7);
 	io_AppendText(str_dollar_C);
 	if (v1[1] == -1) {
-		v12[0] = 0;
+		*(char*) v12 = 0;
 		io_FormatTextBuffer(v12, 0x4100, *(unsigned int*) (*v1 * 4 + (char*) he_GraveSlotTextIds));
 		io_AppendText("$Z%s", (int) v12);
 	}
 	else {
 		v5 = gm_LookupEntityRecordById(v1[1]);
-		v12[0] = 0;
+		*(char*) v12 = 0;
 		if (v5) {
 			io_FormatTextBuffer(v12, "%1N3", v5->entity_index.u16);
 		}
@@ -177,7 +179,8 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 			if (rowCount > 0) {
 				v4 = &v2[0x50];
 				do {
-					if (*(int*) *v4 == v1[1]) {
+					v6 = *v4;
+					if ((int) v6 == v1[1]) {
 						d2_FormatWorkerFullName((void*) v2[v14 * 3 + 0x50], v12);
 						break;
 					}

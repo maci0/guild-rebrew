@@ -94,6 +94,7 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 	float dmin;
 	float du;
 	float dv;
+	float widthf;
 	unsigned short* id;
 	unsigned char flagbyte;
 	unsigned char ext;
@@ -119,12 +120,12 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 
 	pts = m_alloc(mesh->count * 0x50, "d3sm:Points");
 	/* pack the draw flags for the renderer */
-	flagbyte = ((2 * (((c->flags & (o->flags & 3)) == 0) |
-	    (((o->flags & 8) == 8) * 2))) | ((o->flags & 4) == 4));
+	flagbyte = ((2 * (((c->flags & (o->flags & 3)) == 0) | (((o->flags & 8) == 8) * 2))) | ((o->flags & 4) == 4));
 	steps = (int) (50.0f / c->ext[0] + 0.5f) / 4;
 	if (steps > 4) {
 		steps = 4;
-	} else if (steps < 1) {
+	}
+	else if (steps < 1) {
 		steps = 1;
 	}
 	for (i = 0; i < 3; i++) {
@@ -132,30 +133,23 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 	}
 
 	/* transform each instance vertex and project it into the viewport */
+	p = pts;
 	for (i = 0; i < mesh->count; i++) {
-		pts[i].x = ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 2] *
-		    o->matrix[10] +
-		    ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 1] *
-		    o->matrix[6] +
-		    o->matrix[2] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3] +
-		    o->matrix[14];
-		pts[i].y = ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 2] *
-		    o->matrix[11] +
-		    ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 1] *
-		    o->matrix[7] +
-		    o->matrix[3] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3] +
-		    o->matrix[15];
-		pts[i].z = ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 2] *
-		    o->matrix[12] +
-		    ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 1] *
-		    o->matrix[8] +
-		    o->matrix[4] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3] +
-		    o->matrix[16];
-		pts[i].u = (pts[i].x - c->x0) * scale[0] + 0.875f;
-		pts[i].v = (pts[i].z - c->z0) * scale[2] + 0.875f;
-		depth = (pts[i].y - c->y0) * scale[1];
+		p->x = ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 2] * o->matrix[10] +
+			   ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 1] * o->matrix[6] +
+			   o->matrix[2] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3] + o->matrix[14];
+		p->y = ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 2] * o->matrix[11] +
+			   ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 1] * o->matrix[7] +
+			   o->matrix[3] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3] + o->matrix[15];
+		p->z = ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 2] * o->matrix[12] +
+			   ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 1] * o->matrix[8] +
+			   o->matrix[4] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3] + o->matrix[16];
+		p->u = (p->x - c->x0) * scale[0] + 0.875f;
+		p->v = (p->z - c->z0) * scale[2] + 0.875f;
+		depth = (p->y - c->y0) * scale[1];
 		depth = D3_MIN(D3_MAX(depth, 1.0f), 254.0f);
-		pts[i].depth = (int) depth;
+		p->depth = (int) depth;
+		p++;
 	}
 
 	/* walk the triangles; reject and clip against near plane and viewport */
@@ -170,32 +164,32 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 
 		if (fabs(plane[1]) < 0.05 && (o->flags & 0x10) == 0) {
 			ext = 1;
-		} else {
-			area = p2->u * p1->v - p1->u * p2->v +
-			    p1->u * p0->v - p0->u * p1->v +
-			    p0->u * p2->v - p2->u * p0->v;
+		}
+		else {
+			area = p2->u * p1->v - p1->u * p2->v + p1->u * p0->v - p0->u * p1->v + p0->u * p2->v - p2->u * p0->v;
 			visible = (area < 0.0f);
 			ext = 0;
 			if (!visible) {
 				continue;
 			}
 		}
-		if (!(p0->u >= 0.0f && p0->u < (float) c->width)) {
+		widthf = (float) c->width;
+		if (!(p0->u >= 0.0f && p0->u < widthf)) {
 			continue;
 		}
-		if (!(p0->v >= 0.0f && p0->v < (float) c->width)) {
+		if (!(p0->v >= 0.0f && p0->v < widthf)) {
 			continue;
 		}
-		if (!(p1->u >= 0.0f && p1->u < (float) c->width)) {
+		if (!(p1->u >= 0.0f && p1->u < widthf)) {
 			continue;
 		}
-		if (!(p1->v >= 0.0f && p1->v < (float) c->width)) {
+		if (!(p1->v >= 0.0f && p1->v < widthf)) {
 			continue;
 		}
-		if (!(p2->u >= 0.0f && p2->u < (float) c->width)) {
+		if (!(p2->u >= 0.0f && p2->u < widthf)) {
 			continue;
 		}
-		if (!(p2->v >= 0.0f && p2->v < (float) c->width)) {
+		if (!(p2->v >= 0.0f && p2->v < widthf)) {
 			continue;
 		}
 
@@ -220,10 +214,14 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 				}
 			}
 			best = mini;
-			if (fabs(pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[mini].next]].y +
-			    pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[mini].previous]].y - dmin * 2.0f) <
-			    fabs(pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[maxi].next]].y +
-			    pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[maxi].previous]].y - dmax * 2.0f)) {
+			if (fabs(
+					pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[mini].next]].y +
+					pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[mini].previous]].y - (dmin + dmin)
+				) <
+				fabs(
+					pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[maxi].next]].y +
+					pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[maxi].previous]].y - (dmax + dmax)
+				)) {
 				best = maxi;
 			}
 			du = plane[0] * 0.875f;
@@ -236,23 +234,25 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 			n = (best + 2) % 3;
 			uvs[n * 2] += du;
 			uvs[n * 2 + 1] += dv;
+			dmax = (float) (c->width - 1);
 			for (k = 0; k < 3; k++) {
-				uvs[k * 2] = D3_MAX(D3_MIN(uvs[k * 2], (float) (c->width - 1)), 0.0f);
-				uvs[k * 2 + 1] = D3_MAX(D3_MIN(uvs[k * 2 + 1], (float) (c->width - 1)), 0.0f);
-				depths[k] = pts[arrays->index[i * 3 + k]].depth;
-			}
-		} else {
-			arrays = mesh->arrays;
-			for (k = 0; k < 3; k++) {
-				fp = &pts[arrays->index[i * 3 + k]].u;
-				uvs[k * 2] = D3_MAX(D3_MIN(*fp, (float) (c->width - 1)), 0.0f);
-				fp = &pts[arrays->index[i * 3 + k]].v;
-				uvs[k * 2 + 1] = D3_MAX(D3_MIN(*fp, (float) (c->width - 1)), 0.0f);
+				uvs[k * 2] = D3_MAX(D3_MIN(uvs[k * 2], dmax), 0.0f);
+				uvs[k * 2 + 1] = D3_MAX(D3_MIN(uvs[k * 2 + 1], dmax), 0.0f);
 				depths[k] = pts[arrays->index[i * 3 + k]].depth;
 			}
 		}
-		d3_RasterizeHeightTriangle(uvs, depths, c->f28, c->width, flagbyte, c->f24,
-		    steps);
+		else {
+			arrays = mesh->arrays;
+			dmax = (float) (c->width - 1);
+			for (k = 0; k < 3; k++) {
+				fp = &pts[arrays->index[i * 3 + k]].u;
+				uvs[k * 2] = D3_MAX(D3_MIN(*fp, dmax), 0.0f);
+				fp = &pts[arrays->index[i * 3 + k]].v;
+				uvs[k * 2 + 1] = D3_MAX(D3_MIN(*fp, dmax), 0.0f);
+				depths[k] = pts[arrays->index[i * 3 + k]].depth;
+			}
+		}
+		d3_RasterizeHeightTriangle(uvs, depths, c->f28, c->width, flagbyte, c->f24, steps);
 	}
 
 	m_FreeTracked(pts);

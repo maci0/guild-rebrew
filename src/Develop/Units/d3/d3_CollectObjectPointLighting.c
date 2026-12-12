@@ -15,7 +15,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	float delta[3];
 	float radius, range_squared, attenuation, strength, distance_squared;
 	float dot, scaled, factor, red, green, blue, maximum;
-	unsigned int i, count, index, normals;
+	int i, count, index, normals;
 	mesh = *(char**) (object + 0x1cc);
 	if (mesh == 0) {
 		return 1;
@@ -32,54 +32,57 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 		return 1;
 	}
 	range_squared = *(float*) (light + 0x90) * *(float*) (light + 0x90);
-	attenuation = *(float*) (light + 0x98);
 	strength = *(float*) (*(char**) (object + 0x1ec) + 0x958) * *(float*) (light + 0x94);
+	attenuation = *(float*) (light + 0x98);
 	normals = context[4] != 0;
 	vertex = *(char**) mesh;
 	count = 0;
 	if (normals) {
-		for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
+		i = 0;
+		while (i < *(int*) (mesh + 8)) {
 			vertex[0x4c] &= 0x7f;
 			delta[0] = *(float*) vertex - *(float*) (light + 0x1d8);
 			delta[1] = *(float*) (vertex + 4) - *(float*) (light + 0x1dc);
 			delta[2] = *(float*) (vertex + 8) - *(float*) (light + 0x1e0);
 			distance_squared = delta[2] * delta[2] + delta[1] * delta[1] + delta[0] * delta[0];
-			if (!(distance_squared < range_squared)) {
-				continue;
+			if (distance_squared < range_squared) {
+				d3_NormalizeVector(delta);
+				dot = delta[2] * *(float*) (vertex + 0x28) + delta[1] * *(float*) (vertex + 0x24) +
+					  delta[0] * *(float*) (vertex + 0x20);
+				if (dot < 0.0) {
+					scaled = dot * *(float*) 0x5ebb64;
+					vertex[0x4c] |= 0x80;
+					index = (int) scaled;
+					factor = flt_1 / (attenuation * distance_squared) * strength * *(float*) 0x5ebb68;
+					factor *= ((float*) 0xfb9940)[index];
+					++count;
+					*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
+					*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
+					*(float*) (vertex + 0x38) = factor * *(float*) (light + 0x64);
+				}
 			}
-			d3_NormalizeVector(delta);
-			dot = delta[2] * *(float*) (vertex + 0x28) + delta[1] * *(float*) (vertex + 0x24) +
-				  delta[0] * *(float*) (vertex + 0x20);
-			if (!(dot < dbl_0_0)) {
-				continue;
-			}
-			scaled = dot * *(float*) 0x5ebb64;
-			vertex[0x4c] |= 0x80;
-			index = (unsigned int) scaled;
-			factor = flt_1 / (attenuation * distance_squared) * strength * *(float*) 0x5ebb68;
-			factor *= ((float*) 0xfb9940)[index];
-			++count;
-			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
-			*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
-			*(float*) (vertex + 0x38) = factor * *(float*) (light + 0x64);
+			++i;
+			vertex += 0x50;
 		}
 	}
 	else {
-		for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
+		i = 0;
+		while (i < *(int*) (mesh + 8)) {
 			vertex[0x4c] &= 0x7f;
 			delta[0] = *(float*) vertex - *(float*) (light + 0x1d8);
 			delta[1] = *(float*) (vertex + 4) - *(float*) (light + 0x1dc);
 			delta[2] = *(float*) (vertex + 8) - *(float*) (light + 0x1e0);
 			distance_squared = delta[2] * delta[2] + delta[1] * delta[1] + delta[0] * delta[0];
-			if (!(distance_squared < range_squared)) {
-				continue;
+			if (distance_squared < range_squared) {
+				vertex[0x4c] |= 0x80;
+				factor = flt_1 / (attenuation * distance_squared) * strength * *(float*) 0x5ebb68;
+				++count;
+				*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
+				*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
+				*(float*) (vertex + 0x38) = factor * *(float*) (light + 0x64);
 			}
-			vertex[0x4c] |= 0x80;
-			factor = flt_1 / (attenuation * distance_squared) * strength * *(float*) 0x5ebb68;
-			++count;
-			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
-			*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
-			*(float*) (vertex + 0x38) = factor * *(float*) (light + 0x64);
+			++i;
+			vertex += 0x50;
 		}
 	}
 	if (count == 0) {
@@ -101,36 +104,38 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	*(char**) (node + 4) = object;
 	entry = node + 12;
 	vertex = *(char**) mesh;
-	for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
-		if (((unsigned char) vertex[0x4c] & 0x80) == 0) {
-			continue;
+	i = 0;
+	while (i < *(int*) (mesh + 8)) {
+		if (vertex[0x4c] < 0) {
+			*(char**) entry = vertex;
+			red = *(float*) (vertex + 0x30);
+			green = *(float*) (vertex + 0x34);
+			blue = *(float*) (vertex + 0x38);
+			maximum = red;
+			if (green > maximum) {
+				maximum = green;
+			}
+			if (blue > maximum) {
+				maximum = blue;
+			}
+			if (maximum > *(float*) 0x5eb784) {
+				factor = *(float*) 0x5eb784 / maximum;
+				red *= factor;
+				green *= factor;
+				blue *= factor;
+			}
+			if (*(unsigned char*) 0x633450) {
+				entry[6] = (int) red;
+				entry[5] = (int) green;
+				entry[4] = (int) blue;
+			}
+			else {
+				entry[6] = (int) (blue * *(float*) 0x5ebb34 + green * *(float*) 0x5eb99c + red * *(float*) 0x5ebb30);
+			}
+			entry += 8;
 		}
-		*(char**) entry = vertex;
-		red = *(float*) (vertex + 0x30);
-		green = *(float*) (vertex + 0x34);
-		blue = *(float*) (vertex + 0x38);
-		maximum = red;
-		if (green > maximum) {
-			maximum = green;
-		}
-		if (blue > maximum) {
-			maximum = blue;
-		}
-		if (maximum > *(float*) 0x5eb784) {
-			factor = *(float*) 0x5eb784 / maximum;
-			red *= factor;
-			green *= factor;
-			blue *= factor;
-		}
-		if (*(unsigned char*) 0x633450) {
-			entry[6] = (int) red;
-			entry[5] = (int) green;
-			entry[4] = (int) blue;
-		}
-		else {
-			entry[6] = (int) (blue * *(float*) 0x5ebb34 + green * *(float*) 0x5eb99c + red * *(float*) 0x5ebb30);
-		}
-		entry += 8;
+		++i;
+		vertex += 0x50;
 	}
 	return 1;
 }

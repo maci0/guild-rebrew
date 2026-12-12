@@ -205,13 +205,14 @@ void d2_UpdateSelectionPanel(void)
 			x = ((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1);
 			n = d2_GetEntityGearIcons(s, kinds);
 			if (n > 0) {
+				x += 0x32;
 				y = 0x38;
 				for (i = 0; i < n; i++) {
 					if (kinds[i] >= 0xdf && kinds[i] < 0x3bb) {
-						d2_InfoPanelSlotIconIds[i] = d2_AddWindowImage(x + 0x32, y, kinds[i], d2_CurrentWindowId, -2);
+						d2_InfoPanelSlotIconIds[i] = d2_AddWindowImage(x, y, kinds[i], d2_CurrentWindowId, -2);
 					}
 					else {
-						d2_InfoPanelSlotIconIds[i] = d2_AddElementToWindow(x + 0x32, y, kinds[i], d2_CurrentWindowId);
+						d2_InfoPanelSlotIconIds[i] = d2_AddElementToWindow(x, y, kinds[i], d2_CurrentWindowId);
 					}
 					y += 0x1a;
 				}
@@ -229,15 +230,15 @@ void d2_UpdateSelectionPanel(void)
 			c = *p;
 			switch (c) {
 			case 0x8f:
-				n = gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				ratio = gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
+				if (ratio != 0) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 				}
 				break;
 			case 0x16:
-				n = gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				ratio = gm_GetElapsedMinutes(p + 0x44, p + 0xb8);
+				if (ratio != 0) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 				}
 				break;
 			case 0x40:
@@ -245,26 +246,26 @@ void d2_UpdateSelectionPanel(void)
 					ratio = 0.01f;
 				}
 				else if (*(int*) (p + 0x70) == 2) {
-					n = gm_GetElapsedMinutes(p + 0x44, p + 0x52);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					ratio = gm_GetElapsedMinutes(p + 0x44, p + 0x52);
+					if (ratio != 0) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 					}
 				}
 				break;
 			case 0x61:
 				pos = *(pos14_7f4c00*) (p + 0xc4);
 				gm_AddTime(&pos, 8, 0, 0);
-				n = gm_GetElapsedMinutes(p + 0xc4, &pos);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0xc4, (char*) &gm_GameTime) / (float) n;
+				ratio = gm_GetElapsedMinutes(p + 0xc4, &pos);
+				if (ratio != 0) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0xc4, (char*) &gm_GameTime) / ratio;
 				}
 				break;
 			case 0x43:
 				pos = *(pos14_7f4c00*) (p + 0x44);
 				gm_AddTime(&pos, 0x18, 0, 0);
-				n = gm_GetElapsedMinutes(p + 0x44, &pos);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				ratio = gm_GetElapsedMinutes(p + 0x44, &pos);
+				if (ratio != 0) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 				}
 				break;
 			case 0x62:
@@ -274,9 +275,9 @@ void d2_UpdateSelectionPanel(void)
 				else if (*(int*) (p + 0x70) == 4) {
 					pos = *(pos14_7f4c00*) (p + 0x44);
 					gm_AddTime(&pos, 0x60, 0, 0);
-					n = gm_GetElapsedMinutes(p + 0x44, &pos);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					ratio = gm_GetElapsedMinutes(p + 0x44, &pos);
+					if (ratio != 0) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 					}
 				}
 				break;
@@ -287,9 +288,9 @@ void d2_UpdateSelectionPanel(void)
 				else {
 					pos = *(pos14_7f4c00*) (p + 0x44);
 					gm_AddTime(&pos, 0x18, 0, 0);
-					n = gm_GetElapsedMinutes(p + 0x44, &pos);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					ratio = gm_GetElapsedMinutes(p + 0x44, &pos);
+					if (ratio != 0) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 					}
 				}
 				break;
@@ -298,16 +299,16 @@ void d2_UpdateSelectionPanel(void)
 					ratio = 0.01f;
 				}
 				else if (*(int*) (p + 0x70) == 1) {
-					n = gm_GetElapsedMinutes(p + 0x44, p + 0xcc);
-					if (n != 0) {
-						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+					ratio = gm_GetElapsedMinutes(p + 0x44, p + 0xcc);
+					if (ratio != 0) {
+						ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 					}
 				}
 				break;
 			case 0x6c:
-				n = gm_GetElapsedMinutes(p + 0x44, p + 0xb4);
-				if (n != 0) {
-					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / (float) n;
+				ratio = gm_GetElapsedMinutes(p + 0x44, p + 0xb4);
+				if (ratio != 0) {
+					ratio = (float) gm_GetElapsedMinutes(p + 0x44, (char*) &gm_GameTime) / ratio;
 				}
 				break;
 			}

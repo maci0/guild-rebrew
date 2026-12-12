@@ -58,8 +58,8 @@ void d3_InitializeFloorGrid(char* floor);
 int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 {
 	char path[256];
-	char prefix[256];
 	char msg[256];
+	char prefix[256];
 	int width;
 	int height;
 	int n;
@@ -69,36 +69,42 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	int maxv;
 	int value;
 	int* v6;
-	char* raw;
 	void* dst;
 	char* name;
 	char* slot;
-	int* cell;
 
 	v6 = m_alloc(0x1c78, (char*) 0x5fbcf0);
-	raw = (char*) v6;
-	strcpy(raw + 0x19e4, (char *) floorSpec);
-	strcpy(raw + 0x1a24, ((char *) floorSpec) + 0x48);
-	*(unsigned char*) (raw + 0x1c71) = (*(unsigned char*) (raw + 0x1c71) ^ *(unsigned char*) 0x63373d) & 0xf ^ *(unsigned char*) (raw + 0x1c71);
+	strcpy((char*) v6 + 0x19e4, (char*) floorSpec);
+	strcpy((char*) v6 + 0x1a24, ((char*) floorSpec) + 0x48);
+	*(unsigned char*) ((char*) v6 + 0x1c71) =
+		(*(unsigned char*) ((char*) v6 + 0x1c71) ^ *(unsigned char*) 0x63373d) & 0xf ^
+		*(unsigned char*) ((char*) v6 + 0x1c71);
 	if (floorSpec->f_40 && floorSpec->f_9c > 0) {
 		n = floorSpec->f_9c;
 		*v6 = n;
 		dst = m_alloc(n * n, (char*) 0x5fbce0);
 		v6[4] = (int) dst;
 		memcpy(dst, floorSpec->f_40, *v6 * *v6);
-	} else {
-		vfs_BuildDirPath(*(void**)0xfba940, *(void**)0x6333fc, path);
-		strcat(path, (char*)0x5fbcd8);
-		{ int j = 0; do { prefix[j] = path[j]; } while (path[j++]); }
-		strcat(path, (char *) floorSpec);
-		strcat(path, (char*)0x5fbcd0);
+	}
+	else {
+		vfs_BuildDirPath(*(void**) 0xfba940, *(void**) 0x6333fc, path);
+		strcat(path, (char*) 0x5fbcd8);
+		{
+			int j = 0;
+			do {
+				prefix[j] = path[j];
+			} while (path[j++]);
+		}
+		strcat(path, (char*) floorSpec);
+		strcat(path, (char*) 0x5fbcd0);
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*v6 = width;
 			dst = m_alloc(width * width, (char*) 0x5fbce0);
 			v6[4] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
-		} else {
-			sprintf(msg, (char*)0x5fbc90, path);
+		}
+		else {
+			sprintf(msg, (char*) 0x5fbc90, path);
 		}
 	}
 	n = *v6;
@@ -109,72 +115,86 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			dst = m_alloc(*v6 * *v6, (char*) 0x5fba70);
 			v6[6] = (int) dst;
 			memcpy(dst, floorSpec->f_44, *v6 * *v6);
-		} else {
-			{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
-			strcat(path, (char *) floorSpec);
-			strcat(path, (char*)0x5fbc84);
+		}
+		else {
+			{
+				int j = 0;
+				do {
+					path[j] = prefix[j];
+				} while (prefix[j++]);
+			}
+			strcat(path, (char*) floorSpec);
+			strcat(path, (char*) 0x5fbc84);
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 				dst = m_alloc(*v6 * *v6, (char*) 0x5fba70);
 				v6[6] = (int) dst;
 				vfs_LoadBmpBuffer(path, dst, 0, 5);
-			} else {
-				sprintf(msg, (char*)0x5fbc44, path);
+			}
+			else {
+				sprintf(msg, (char*) 0x5fbc44, path);
 			}
 		}
-		*(unsigned char*) (raw + 0x1c6d) = floorSpec->f_98.u8;
-		dst = m_alloc((unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158, (char*) 0x5fbc2c);
+		*(unsigned char*) ((char*) v6 + 0x1c6d) = floorSpec->f_98.u8;
+		dst = m_alloc((unsigned int) *(unsigned char*) ((char*) v6 + 0x1c6d) * 0x158, (char*) 0x5fbc2c);
 		v6[0x678] = (int) dst;
-		memcpy(dst, floorSpec->f_a0, (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158);
+		memcpy(dst, floorSpec->f_a0, (unsigned int) *(unsigned char*) ((char*) v6 + 0x1c6d) * 0x158);
 	}
 	if (floorSpec->f_88 && floorSpec->f_9c > 0) {
 		dst = m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
 		v6[5] = (int) dst;
 		memcpy(dst, floorSpec->f_88, *v6 * *v6);
-	} else {
-		{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
-		strcat(path, ((char *) floorSpec) + 0x48);
-		strcat(path, (char*)0x5fbcd0);
+	}
+	else {
+		{
+			int j = 0;
+			do {
+				path[j] = prefix[j];
+			} while (prefix[j++]);
+		}
+		strcat(path, ((char*) floorSpec) + 0x48);
+		strcat(path, (char*) 0x5fbcd0);
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 			dst = m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
 			v6[5] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
-		} else {
-			sprintf(msg, (char*)0x5fbbc8, path);
+		}
+		else {
+			sprintf(msg, (char*) 0x5fbbc8, path);
 		}
 	}
 
 	if (floorSpec->f_8c && floorSpec->f_9c > 0) {
-		dst = m_alloc(*v6 * *v6 * 4, (char*)0x5fbb24);
-		v6[8] = (int)dst;
+		dst = m_alloc(*v6 * *v6 * 4, (char*) 0x5fbb24);
+		v6[8] = (int) dst;
 		memcpy(dst, floorSpec->f_8c, *v6 * *v6 * 4);
 	}
 	if (!v6[5] || !v6[4]) {
-		d3_DestroyFloor((char*)v6);
+		d3_DestroyFloor((char*) v6);
 		return 0;
 	}
-	*(float*) (raw + 0x90) = (float) (-*v6) * floorSpec->f_90 * *(float*)0x5eb7ac;
-	*(float*) (raw + 0x94) = floorSpec->f_94 * *(float*)0x5ebae4;
-	*(float*) (raw + 0x98) = (float) *v6 * floorSpec->f_90 * *(float*)0x5eb7ac;
-	*(float*) (raw + 0xa0) = floorSpec->f_90;
-	*(int*) (raw + 0xa4) = 0;
-	*(int*) (raw + 0xa8) = 0;
-	*(int*) (raw + 0xb0) = 0;
-	*(int*) (raw + 0xb4) = 0;
-	*(float*) (raw + 0xb8) = -floorSpec->f_90;
-	*(int*) (raw + 0xc0) = 0;
+	*(float*) ((char*) v6 + 0x90) = (float) (-*v6) * floorSpec->f_90 * *(float*) 0x5eb7ac;
 	v6[1] = *v6 / 8;
-	*(int*) (raw + 0xc8) = 0;
-	*(float*) (raw + 0xc4) = floorSpec->f_94;
-	*(float*) (raw + 0x1c64) = 20.0f;
-	*(float*) (raw + 0x1c68) = 40.0f;
-	*(unsigned char*) (raw + 0x1c70) = *(unsigned char*) (raw + 0x1c70) & 0xe1;
-	slot = raw + 0x1a64;
-	name = ((char *) floorSpec) + 0xa4;
+	*(float*) ((char*) v6 + 0x94) = floorSpec->f_94 * *(float*) 0x5ebae4;
+	*(float*) ((char*) v6 + 0x98) = (float) *v6 * floorSpec->f_90 * *(float*) 0x5eb7ac;
+	*(float*) ((char*) v6 + 0xa0) = floorSpec->f_90;
+	*(int*) ((char*) v6 + 0xa4) = 0;
+	*(int*) ((char*) v6 + 0xa8) = 0;
+	*(int*) ((char*) v6 + 0xb0) = 0;
+	*(int*) ((char*) v6 + 0xb4) = 0;
+	*(float*) ((char*) v6 + 0xb8) = -floorSpec->f_90;
+	*(int*) ((char*) v6 + 0xc0) = 0;
+	*(float*) ((char*) v6 + 0xc4) = floorSpec->f_94;
+	*(int*) ((char*) v6 + 0xc8) = 0;
+	*(float*) ((char*) v6 + 0x1c64) = 20.0f;
+	*(float*) ((char*) v6 + 0x1c68) = 40.0f;
+	*(unsigned char*) ((char*) v6 + 0x1c70) = *(unsigned char*) ((char*) v6 + 0x1c70) & 0xe1;
+	slot = (char*) v6 + 0x1a64;
+	name = ((char*) floorSpec) + 0xa4;
 	i = 8;
 	do {
-		*slot = *(char*)0x631090;
+		*slot = *(char*) 0x631090;
 		if (name && *name) {
-			d3_LoadFloorTextureMipmaps((char*)v6, name, -1);
+			d3_LoadFloorTextureMipmaps((char*) v6, name, -1);
 		}
 		slot += 0x40;
 		name += 0x40;
@@ -199,12 +219,11 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	i = 0;
 	if (count >= 1) {
 		do {
-			cell = (int*) (v6[5] + i);
-			*(char*) cell = *(char*) cell - (char) minv;
+			*(char*) (v6[5] + i) = *(char*) (v6[5] + i) - (char) minv;
 			i++;
 		} while (i < *v6 * *v6);
 	}
-	d3_InitializeFloorGrid((char*)v6);
+	d3_InitializeFloorGrid((char*) v6);
 	return v6;
 }
 
