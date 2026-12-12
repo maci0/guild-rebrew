@@ -39782,3 +39782,9 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 
 - Decision owner: user. Applied Black to the command-anchor test to clear the formatting failure in #28.
 - Verification: targeted Black and pytest checks pass. Both English clients linked after the conflict resolution.
+
+## 2026-12-12: rewrite-loop settings sweep results
+
+- Decision owner: user. Added the 2026-12-11 and 2026-12-12 rewrite-loop sweep results to [guild-bench](guild-bench.md) with six plots in `docs/assets/loop-sweep-*.svg`. The sweeps were dry runs on 120 and 80 sampled files and changed no source.
+- Evidence: per-call `results.json` records of 30 sortie configs at `1a96d65c9` and 10 DeepSeek configs, scored with the expected-wins formula in the page. Raw runs, prompts and plot scripts stay in untracked scratch.
+- Verification: every table value matches the scoring script's output for the same runs; every plot was rendered and checked by eye.

@@ -132,3 +132,108 @@ Opus had the most matches and the lowest cost per match. Its range overlaps argo
 the size of its lead is uncertain; it does not overlap the ranges of the models with one match or
 none. Places two to six are not separated by this sample. The cheapest four cost $3.03 together for
 120 rows and matched none.
+
+## Rewrite-loop settings sweeps
+
+The automated rewrite loop asks a model to rewrite one function toward the target code, compiles
+each answer and keeps it only when no row in the file loses status or similarity. These sweeps
+measured which loop settings win most per call and per token. They ran as dry runs: every
+candidate was judged against the unchanged tree and none was kept, so they changed no source.
+
+**Metric.** For a function with n candidates of which w improved, the expected wins at k
+candidates is 1 - C(n-w, k) / C(n, k). Wins per 100 calls at k=4 is the ranking metric; every
+config drew at least 4 candidates per function.
+
+### Sortie sweep, 2026-12-12
+
+- **Model.** `meta/muse-ember-1.1:free` on OpenRouter, driven by microagent 0.42.0 with the
+  user's configuration.
+- **Sample.** 120 of the 764 files with unmatched client functions at `1a96d65c9`, seed
+  `20261212`; 91 functions reached the model in every config.
+- **Runs.** One config per Grok cloud VM (4 vCPU), 30 at once, each with its own checkout,
+  compiler image and judge.
+- **Clients.** The text client has no tools and one turn, and answers with SEARCH/REPLACE edits
+  (8 candidates). The agent client keeps every tool and edits the function in place in a private
+  copy of the repository for up to 16 turns (4 candidates); the function it leaves is its answer,
+  also when it runs out of turns.
+- **Defaults.** Temperature 1.0, reasoning effort `minimal`, the target listing beside the
+  current compile's listing (diff evidence), 16384-token reasoning budget. Each config changes
+  one of these. `none` effort is not offered: this model always reasons and the provider rejects it.
+
+![Wins per call for all 30 configs](assets/loop-sweep-rank.svg)
+
+![Each setting against the baseline spread](assets/loop-sweep-experiments.svg)
+
+![Wins per call against wins per token](assets/loop-sweep-cost.svg)
+
+![Outcome of every call per config](assets/loop-sweep-outcomes.svg)
+
+![Seconds per call per config](assets/loop-sweep-time.svg)
+
+| Config | Client | Change from the defaults | Wins/100 calls k=1 | k=4 | Wins per 1M tokens k=4 | Median call |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| ag-turns64 | agent | 64 turns | 25.3 | 13.2 | 0.08 | 355 s |
+| ag-turns32 | agent | 32 turns | 18.7 | 11.5 | 0.11 | 278 s |
+| txt-low | text | effort `low` | 23.5 | 11.0 | 5.4 | 41 s |
+| base-r3 | agent | none | 17.3 | 11.0 | 0.21 | 151 s |
+| ag-low | agent | effort `low` | 17.6 | 10.7 | 0.17 | 186 s |
+| ag-tdef | agent | provider default temperature | 18.1 | 10.4 | 0.20 | 158 s |
+| txt-medium | text | effort `medium` | 22.7 | 10.3 | 3.9 | 68 s |
+| txt-tdef | text | provider default temperature | 19.4 | 9.9 | 7.2 | 12 s |
+| txt-min | text | none | 16.6 | 9.2 | 6.6 | 12 s |
+| base-r2 | agent | none | 14.6 | 9.1 | 0.17 | 157 s |
+| base-r4 | agent | none | 14.3 | 9.1 | 0.17 | 150 s |
+| txt-fn | text | whole-function answers | 17.0 | 8.9 | 6.0 | 15 s |
+| txt-t06 | text | temperature 0.6 | 17.6 | 8.8 | 6.4 | 12 s |
+| ag-t06 | agent | temperature 0.6 | 19.5 | 8.8 | 0.16 | 166 s |
+| ag-t32-high | agent | 32 turns, effort `high` | 17.3 | 8.8 | 0.05 | 390 s |
+| ag-tgt | agent | target listing only | 15.9 | 8.8 | 0.17 | 174 s |
+| base | agent | none | 17.0 | 8.8 | 0.17 | 161 s |
+| ag-turns8 | agent | 8 turns | 13.7 | 8.5 | 0.36 | 79 s |
+| ag-tdef-high | agent | effort `high`, provider default temperature | 11.3 | 8.0 | 0.11 | 210 s |
+| ag-medium | agent | effort `medium` | 13.7 | 7.7 | 0.11 | 209 s |
+| ag-high | agent | effort `high` | 11.0 | 6.9 | 0.10 | 221 s |
+| txt-fn-tgt | text | whole function, target listing only | 11.9 | 6.6 | 5.6 | 15 s |
+| txt-high | text | effort `high` | 10.4 | 6.5 | 1.9 | 110 s |
+| ag-xhigh | agent | effort `xhigh` | 8.0 | 6.3 | 0.09 | 223 s |
+| txt-tgt | text | target listing only | 9.1 | 5.6 | 5.4 | 12 s |
+| ag-tgt-high | agent | target listing only, effort `high` | 8.0 | 4.4 | 0.07 | 201 s |
+| txt-fn-high | text | whole function, effort `high` | 4.3 | 3.2 | 1.0 | 103 s |
+| ag-t13 | agent | temperature 1.3 | 2.2 | 1.6 | 0.05 | 277 s |
+| txt-t13 | text | temperature 1.3 | 1.6 | 1.5 | 0.81 | 17 s |
+| txt-xhigh | text | effort `xhigh` | 1.4 | 1.0 | 0.26 | 123 s |
+
+No call was rate limited and none fell back to dropping request fields. Findings:
+
+- **Noise.** The four identical agent baselines span 8.8 to 11.0 wins per 100 calls at k=4. A
+  smaller gap between two configs is not a result.
+- **Most wins per call:** the agent at 64 turns (13.2), the only config clearly above that spread;
+  32 turns (11.5) sits at its edge. Each costs about twice the 16-turn baseline's call time.
+- **Most wins per token:** the text client. At effort `low`, or `minimal` at the provider's
+  default temperature, it wins as often per call as the agent baselines with 25 to 40 times
+  fewer tokens per win and 12 to 41 s per call against 150 to 160 s.
+- **Effort.** `low` scores highest on both clients but within noise of `minimal`; `medium`
+  adds call time and no wins. `high` and `xhigh` lose: the text client spends the
+  whole output budget reasoning and returns nothing in 380 and 613 calls, and the agent leaves
+  the function untouched more often (149 to 171 calls against 46 to 59 at `minimal`).
+- **Temperature.** Provider default, 0.6 and 1.0 are within noise; 1.3 collapses both clients.
+- **Evidence.** The current compile's listing beside the target beats the target listing alone
+  on the text client (8.9 to 9.2 against 5.6 to 6.6) and at agent effort `high`.
+- **Answer format.** Edit blocks and whole functions are within noise at `minimal` effort.
+
+### DeepSeek sweep, 2026-12-11
+
+DeepSeek-V4.1-Flash through the DeepSeek API, text client, thinking off unless named: 80 sampled
+files (seed `20261211`), 55 functions reached the model. Config names give the answer format,
+temperature (`t1` is 1.0, `t12` is 1.2) and evidence. `b2` is `b` with whitespace-tolerant edit
+matching; `i` asks for short SEARCH blocks; `h` thinks at `low`; `e` and `h` were stopped early.
+Wins per USD price the prompt once at the cache-miss rate and k-1 times at the cache-hit rate,
+off-peak.
+
+![DeepSeek sweep: wins per call and per USD](assets/loop-sweep-deepseek.svg)
+
+SEARCH/REPLACE edits won about twice as often per call as whole functions at the same output
+length (in the sortie sweep the two formats are within noise). Temperature 1.0 beat 0.6, 1.2
+and 1.5, and thinking at `low` spent its whole allowance in 98 of 108 calls. Both sweeps agree
+that the diff evidence beats the target listing alone, that temperature above 1.0 hurts, and that
+longer reasoning loses.
