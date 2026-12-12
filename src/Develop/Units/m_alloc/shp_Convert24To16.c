@@ -11,7 +11,7 @@ void shp_WriteFrameOffsets(int*, int*);
 int shp_Convert24To16(char* raw)
 {
 	int* src;
-	int* in;
+	char* in;
 	char* out;
 	int j;
 	int i;
@@ -29,34 +29,32 @@ int shp_Convert24To16(char* raw)
 		res = m_alloc(size, str_d2_shp_NewShape);
 		memcpy(res, src, 0x32);
 
-
-
 		*res = 0x32;
 		((SHP_SHAPE_HEADER*) res)->f_c = 1;
 		((SHP_SHAPE_HEADER*) res)->f_26.s32 = 0;
 		((SHP_SHAPE_HEADER*) res)->f_2e.s32 = 0;
 		p = (char*) src + 0x36;
-		out = (char*) res + 0x36;
 		in = (char*) src + 0x32;
+		out = (char*) res + 0x36;
 		s = (char*) res + 0x32;
 		for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
-			*(int*) s = *in;
-			*res += 4;
+			*(int*) s = *(int*) in;
 			offs[j] = (s - (char*) res);
+			*res += 4;
 			for (i = 0; i < *(unsigned int*) in; i++) {
 				*(int*) out = (((unsigned int) *(int*) p * 2) / 3);
 				*(int*) (out + 4) = *(int*) (p + 4);
 				for (k = 0; k < *(unsigned int*) (p + 4); k++) {
 					work[k] = d2_PackColorForPixelFormat(
-					    *(unsigned char*) (p + 8 + k * 3),
-					    *(unsigned char*) (p + 9 + k * 3),
-					    *(unsigned char*) (p + 10 + k * 3));
+						*(unsigned char*) (p + 8 + k * 3),
+						*(unsigned char*) (p + 9 + k * 3),
+						*(unsigned char*) (p + 10 + k * 3)
+					);
 					if (work[k] == 0) {
 						work[k] = d2_PackColorForPixelFormat(5, 5, 5);
 					}
 					if (*(unsigned char*) ((char*) src + 0xd) == 1) {
-						work[k] = ((work[k] >> 1) &
-						    shp_HalfPixelMask16);
+						work[k] = ((work[k] >> 1) & shp_HalfPixelMask16);
 					}
 				}
 				memcpy(out + 8, work, *(unsigned int*) (p + 4) * 2);
@@ -80,36 +78,27 @@ int shp_Convert24To16(char* raw)
 	res = m_alloc(size, str_d2_shp_NewShape);
 	memcpy(res, src, 0x32);
 
-
-
 	((SHP_SHAPE_HEADER*) res)->f_26.s32 = -1;
 	*res = 0x32;
 	((SHP_SHAPE_HEADER*) res)->f_c = 1;
 	((SHP_SHAPE_HEADER*) res)->f_2e.s32 = 0;
-	out = (char*) res + 0x32;
-	j = 0;
-	if (*(unsigned short*) ((char*) src + 0xa) != 0) {
-		do {
-			i = 0;
-			while (i < *(unsigned short*) ((char*) src + 6)) {
-				s = (char*) src + 0x32 +
-				    (*(unsigned short*) ((char*) src + 6) * j + i) * 3;
-				work[i] = d2_PackColorForPixelFormat(
-				    *(unsigned char*) s, *((unsigned char*) s + 1),
-				    *((unsigned char*) s + 2));
-				if (*(unsigned char*) ((char*) src + 0xd) == 1) {
-					work[i] = ((work[i] >> 1) &
-					    shp_HalfPixelMask16);
-				}
-				i++;
+	in = (char*) res + 0x32;
+	for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
+		i = 0;
+		while (i < *(unsigned short*) ((char*) src + 6)) {
+			s = (char*) src + (*(unsigned short*) ((char*) src + 6) * j + i) * 3 + 0x32;
+			work[i] =
+				d2_PackColorForPixelFormat(((unsigned char*) s)[0], ((unsigned char*) s)[1], ((unsigned char*) s)[2]);
+			if (*(unsigned char*) ((char*) src + 0xd) == 1) {
+				work[i] = ((work[i] >> 1) & shp_HalfPixelMask16);
 			}
-			memcpy(out, work, *(unsigned short*) ((char*) src + 6) * 2);
+			i++;
+		}
+		memcpy(in, work, *(unsigned short*) ((char*) src + 6) * 2);
 
-
-			size = *(unsigned short*) ((char*) src + 6) * 2;
-			*res += size; out += size;
-			j++;
-		} while (j < *(unsigned short*) ((char*) src + 0xa));
+		size = *(unsigned short*) ((char*) src + 6) * 2;
+		*res += size;
+		in += size;
 	}
 	((SHP_SHAPE_HEADER*) res)->f_2a.s32 = 0;
 	return (int) res;
