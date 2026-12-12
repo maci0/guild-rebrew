@@ -2954,7 +2954,6 @@ vfs.c.obj : error LNK2001: unresolved external symbol _vfs_ItemPool
 vfs.c.obj : error LNK2001: unresolved external symbol _vfs_OpenStreamCount
 vfs.c.obj : error LNK2001: unresolved external symbol _vfs_StreamPool
 vfs.c.obj : error LNK2001: unresolved external symbol _vfs_FlushAndClose
-vfs.c.obj : error LNK2001: unresolved external symbol _crt_toupper
 d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_CurrentTick
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _d3_CurrentTick
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_CurrentTick
@@ -3908,6 +3907,9 @@ d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol 
 d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_10404c4
 d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_1040544
 d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollSpeeds
+vfs_DeflateClientFast.c.obj : error LNK2001: unresolved external symbol _flush_pending
+vfs_DeflateClientFast.c.obj : error LNK2001: unresolved external symbol _longest_match
+vfs_DeflateClientFast.c.obj : error LNK2001: unresolved external symbol _fill_window
 vfs_EvictOldestCacheEntry.c.obj : error LNK2001: unresolved external symbol _d2_ResourceCacheBytes
 d2_Show.c.obj : error LNK2001: unresolved external symbol _d2_ResourceCacheBytes
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _d2_ResourceCacheBytes

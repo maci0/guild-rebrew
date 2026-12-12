@@ -39725,3 +39725,11 @@ Decision owner: user ("Schau dir master an ...").
 ## 2026-12-12 Release 1.47.0
 
 Fast-forwarded `de-targets-r14` into main and recorded a full `rebrew verify --all-targets` (entry above). All 270 tests passed with `pre-commit` installed on the host. `scripts/gate.sh` and the client links were not rerun for this release. Removed the merged remote branches `de-targets-r13` and `de-targets-r14`. Bumped the project version and lockfile. Decision: user.
+
+## 2026-12-12: client links fixed (duplicate zlib providers)
+
+- Change: rebound six client rows from `references/zlib-1.1.3/` back to the client vfs bodies whose `ADDRESS` anchors they carry: GOLDTL 0x0045dfd0 (`CopyClientDeflateStream.c`), GOLDTL 0x0045e520 and GOLDDE 0x00453040 (`vfs_DeflateClientFast.c`), GOLDTL 0x0045fd70, GOLD 0x00463860 and GOLDDE 0x00454550 (`InflateClientBlocks.c`), with `rebrew source binding rebind` (preview, then `--expected-digest`). Binding them to the pristine copy (`fb95d8921`) compiled `references/zlib-1.1.3/deflate.c` and `infblock.c` beside `references/zlib/`, so both clients failed with LNK2005. `vfs_OpenStream` in `vfs.c` now calls `toupper` like the rest of the file instead of the undefined alias `crt_toupper`; its `specials.toml` entry is gone. Regenerated `stubs/goldtl` with the recipe in `stubs/README.md`, which restores placeholders for `fill_window`, `flush_pending` and `longest_match`.
+- Evidence: `rebrew test src/Develop/Units/vfs/vfs.c --no-promote` on GOLDTL (37 rows) and GOLDDE (33 rows): 0 rows differ from the stored verdicts; `vfs_OpenStream` stays RELOC 91.61/90.61. The six rebound rows await a fresh verdict.
+- Data: `rebrew verify --data --raw-link` on both servers (rebuilt, `cmp`-identical): server.dll 652/652, server_de.dll 775/775 compared symbols EXACT, `VC20XC00` not comparable in each; 7 rows recorded EXACT.
+- Decided by: user ("fix the linking and duplicate zlib").
+- Verified: Gold and GoldTL link with no LNK errors (`cmake --build build/consolidation-baseline-pp`).

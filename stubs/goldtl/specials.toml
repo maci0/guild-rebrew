@@ -394,9 +394,3 @@ impl = "const float flt_inv_74 = 0.01351351384f;"
 
 [specials.flt_neg_1_0]
 impl = "const float flt_neg_1_0 = -1.0f;"
-
-# Stock LIBCMT provides _toupper (toupper.obj; GOLDTL 0x64f367 LIBRARY row).
-# The vfs caller names it crt_toupper; emit no placeholder so the stock
-# archive supplies it.
-[specials.crt_toupper]
-impl = ""

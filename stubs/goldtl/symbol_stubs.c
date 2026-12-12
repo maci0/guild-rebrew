@@ -4154,8 +4154,6 @@ int cm_LastEntityId = 0;
 
 int cm_LastObjectId = 0;
 
-
-
 int __cdecl d2_CreateGuiWindow(void* a, char* b)
 {
 	return 0;
@@ -4364,6 +4362,14 @@ void __cdecl fcn_004c55d0(void* building, int arg2, int arg3, int arg4)
 {
 }
 
+void __cdecl fill_window(void* s)
+{
+}
+
+void __cdecl flush_pending(int strm)
+{
+}
+
 void* __cdecl gfx_CreateSurface(void* a, int b)
 {
 	return (void*) 0;
@@ -4384,6 +4390,11 @@ void __cdecl he_RunGebaeudeBauen(char* a)
 
 void __cdecl he_StartGebaeudeBauen(char* a)
 {
+}
+
+int __cdecl longest_match(void* s, int cur_match)
+{
+	return 0;
 }
 
 void __cdecl memcpy_64d530(void* d, void* s, unsigned int n)
