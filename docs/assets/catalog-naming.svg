@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="828" viewBox="0 0 715 828" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Function and data naming</title>
-<desc id="description">Europa1400Gold.exe · 3,537 / 4,434 C matches. Functions: 4,164 named, 270 generated, 0 unnamed. Europa1400Gold.exe · 3,537 / 4,434 C matches. Data: 2,448 named, 2 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,591 / 5,253 C matches. Functions: 5,165 named, 88 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,591 / 5,253 C matches. Data: 3,293 named, 0 generated, 0 unnamed. GildeGold_TL.exe · 3,971 / 4,865 C matches. Functions: 4,500 named, 365 generated, 0 unnamed. GildeGold_TL.exe · 3,971 / 4,865 C matches. Data: 3,022 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Data: 653 named, 0 generated, 5 unnamed. server_de.dll · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Data: 776 named, 0 generated, 0 unnamed.</desc>
+<desc id="description">Europa1400Gold.exe · 3,537 / 4,434 C matches. Functions: 4,164 named, 270 generated, 0 unnamed. Europa1400Gold.exe · 3,537 / 4,434 C matches. Data: 2,448 named, 2 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,591 / 5,253 C matches. Functions: 5,165 named, 88 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,591 / 5,253 C matches. Data: 3,293 named, 0 generated, 0 unnamed. GildeGold_TL.exe · 3,972 / 4,865 C matches. Functions: 4,500 named, 365 generated, 0 unnamed. GildeGold_TL.exe · 3,972 / 4,865 C matches. Data: 3,022 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Data: 653 named, 0 generated, 5 unnamed. server_de.dll · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Data: 776 named, 0 generated, 0 unnamed.</desc>
 <rect width="715" height="828" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#2a201a">Function and data naming</text>
@@ -41,7 +41,7 @@
 <rect x="40" y="332" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="332" width="635.00" height="10" fill="#0f7a42"/>
 <rect x="24" y="372" width="667" height="134" rx="2" fill="#fff" stroke="#767676"/>
-<text x="40" y="399" font-size="15" fill="#2a201a">GildeGold_TL.exe · 3,971 / 4,865 C matches</text>
+<text x="40" y="399" font-size="15" fill="#2a201a">GildeGold_TL.exe · 3,972 / 4,865 C matches</text>
 <text x="40" y="421" font-size="14" fill="#544940" text-anchor="start">Functions</text>
 <text x="363" y="421" font-size="15" fill="#0f7a42" text-anchor="end">4,500</text>
 <text x="522" y="421" font-size="15" fill="#a67600" text-anchor="end">365</text>
