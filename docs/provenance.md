@@ -39714,3 +39714,10 @@ Decision owner: user ("Schau dir master an ...").
   - 8 GOLD-only rows that had no verdict now store STUB and carry a blocker saying their Gold bodies are not reconstructed (W005).
   - The inline alignment-prefixed memset in `d2_CreateTutorialChapter1/2/4`, now RELOC, is documented with `rebrew source document-assembly` on the bound editions (W020).
 - Gate: `rebrew metadata checkpoint --base origin/main` 0 findings; lint 0 errors; both fresh server builds identical.
+
+## 2026-12-12: full function verify after merging de-targets-r14
+
+- Change: rebrew-functions.toml rewritten from `rebrew verify --all-targets --json` (pinned Rebrew 6.134.0, `REBREW_RUNNER=wibo`, `LC_ALL=C TZ=UTC PYTHONHASHSEED=0`, `SOURCE_DATE_EPOCH` unset, as in scripts/gate.sh). An uncommitted verify output from 2026-12-11 22:20 UTC of unknown engine version was discarded first, with the user's approval; a copy is in .scratch/.
+- Evidence: per-target summaries (passed/total): server.dll 316/316, server_de.dll 314/314, Europa1400Gold_TL.exe 4710/5284, GildeGold_TL.exe 4054/4583, Europa1400Gold.exe 3647/4200; compile_error 0 everywhere. Against the previous records: 0 rows removed, 37 new rows (32 SIZE_MISMATCH, 5 RELOC), GOLDTL.0x004c44a0 and GOLDDE.0x004b1eb0 EXACT to RELOC.
+- Decided by: user ("rebrew-functions can be generated. just run the verify and use that").
+- Verified: `uv run --extra dev pytest -q` 268 passed, 2 failed (both need `pre-commit`, which is not installed on this host).
