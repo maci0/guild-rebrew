@@ -279,13 +279,13 @@ int evt_AllocScriptEngineBuffers(void)
 	evt_ConsoleBuffer = m_alloc(0x400, (const char*) str_evt_console);
 	evt_ScriptErrorLog = m_alloc(0x1080, (const char*) str_evt_errorline);
 	*(void**) &evt_ScriptSlots = m_alloc(0x64c00, (const char*) str_evt_script);
-	p = *(unsigned long**) &evt_ScriptSlots;
-	n = 0x19300;
-	memset(p, 0, n * 4);
-	p = *(void**) &evt_ScriptSlots;
-	for (i = 0; i < 0x64c00; i = i + 0xc98) {
-		*(unsigned long*) (i + 0x100 + (long) p) = 0xffffffff;
-	}
+	memset((void*) (p = *(unsigned long**) &evt_ScriptSlots), 0, 0x19300 * 4);
+	i = 0;
+put_evt_ScriptSlots_loop:;
+	do {
+		i = i + 0xc98;
+		*(unsigned long*) ((long) *(void**) &evt_ScriptSlots + i - 0xb98) = 0xffffffff;
+	} while (i < 0x64c00);
 	*(unsigned long*) evt_CommandEntryTable = 0;
 	*(unsigned short*) ADDR_14CB8C2 = *(unsigned short*) str_space_lit;
 	*(unsigned short*) ADDR_14CB8D1 = *(unsigned short*) ADDR_6790C4;

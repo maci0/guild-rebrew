@@ -16,38 +16,66 @@ char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix)
 	int axis;
 
 	(void) object;
-	count = *(int*) (mesh + 8);
-	if (count == 0) {
+	if (*(int*) (mesh + 8) == 0) {
 		return 0;
 	}
+	count = *(int*) (mesh + 8);
 	if (mesh[0x194]) {
-		for (axis = 0; axis < 3; axis++) {
-			low[axis] = 1.0e10f;
-			high[axis] = -1.0e10f;
-		}
-		slot = mesh + 0x1c;
-		for (i = 0; i < 3; i++) {
-			chain_ptr = *(char**) (slot + 0x68);
+		low[0] = 1.0e10f;
+		low[1] = 1.0e10f;
+		low[2] = 1.0e10f;
+		high[0] = -1.0e10f;
+		high[1] = -1.0e10f;
+		high[2] = -1.0e10f;
+		slot = mesh + 0x84;
+		for (i = 0; i < 3; i++, slot += 0x7c) {
+			chain_ptr = *(char**) slot;
 			if (chain_ptr) {
 				frame = *(char**) (chain_ptr + 0x15c) + *(int*) slot * 0xc0;
-				for (axis = 0; axis < 3; axis++) {
-					if (*(float*) (frame + 0x3c + axis * 4) > low[axis]) {
-						low[axis] = *(float*) (frame + 0x3c + axis * 4);
-					}
+				if (*(float*) (frame + 0x3c) > low[0]) {
+					low[0] = *(float*) (frame + 0x3c);
 				}
-				for (axis = 0; axis < 3; axis++) {
-					if (*(float*) (frame + 0x48 + axis * 4) < high[axis]) {
-						high[axis] = *(float*) (frame + 0x48 + axis * 4);
-					}
+				if (*(float*) (frame + 0x40) > low[1]) {
+					low[1] = *(float*) (frame + 0x40);
+				}
+				if (*(float*) (frame + 0x44) > low[2]) {
+					low[2] = *(float*) (frame + 0x44);
+				}
+				if (*(float*) (frame + 0x48) < high[0]) {
+					high[0] = *(float*) (frame + 0x48);
+				}
+				if (*(float*) (frame + 0x4c) < high[1]) {
+					high[1] = *(float*) (frame + 0x4c);
+				}
+				if (*(float*) (frame + 0x50) < high[2]) {
+					high[2] = *(float*) (frame + 0x50);
 				}
 			}
-			slot += 0x7c;
 		}
-		for (i = 0; i < 8; i++) {
-			corners[i][0] = (i & 1) ? high[0] : low[0];
-			corners[i][1] = (i & 2) ? high[1] : low[1];
-			corners[i][2] = (i & 4) ? high[2] : low[2];
-		}
+		corners[0][0] = low[0];
+		corners[0][1] = low[1];
+		corners[0][2] = low[2];
+		corners[1][0] = high[0];
+		corners[1][1] = low[1];
+		corners[1][2] = low[2];
+		corners[2][0] = low[0];
+		corners[2][1] = high[1];
+		corners[2][2] = low[2];
+		corners[3][0] = high[0];
+		corners[3][1] = high[1];
+		corners[3][2] = low[2];
+		corners[4][0] = low[0];
+		corners[4][1] = low[1];
+		corners[4][2] = high[2];
+		corners[5][0] = high[0];
+		corners[5][1] = low[1];
+		corners[5][2] = high[2];
+		corners[6][0] = low[0];
+		corners[6][1] = high[1];
+		corners[6][2] = high[2];
+		corners[7][0] = high[0];
+		corners[7][1] = high[1];
+		corners[7][2] = high[2];
 		output = result;
 		for (i = 0; i < 8; i++, output += 0x50) {
 			point = corners[i];

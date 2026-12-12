@@ -45,10 +45,13 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 			do {
 				vertex = ((float**) face)[i];
 				X[i] = (int) (vertex[4] * 65536.0f);
-				Y[i] = (int) (vertex[5] * 65536.0f);
-				if (Y[i] > ymin) {
+				if ((int) (vertex[5] * 65536.0f) > ymin) {
+					Y[i] = (int) (vertex[5] * 65536.0f);
 					ymin = Y[i];
 					top = i;
+				}
+				else {
+					Y[i] = (int) (vertex[5] * 65536.0f);
 				}
 				i = i + 1;
 			} while (i < 3);

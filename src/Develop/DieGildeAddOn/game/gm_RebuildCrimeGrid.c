@@ -44,7 +44,7 @@ void gm_RebuildCrimeGrid(void)
 	int j;
 	float full;
 
-	p = g_0091ae6c[0];
+	p = (CrimeCell*) CRIME_GRID_START;
 	do {
 		j = 8;
 		do {
@@ -53,22 +53,23 @@ void gm_RebuildCrimeGrid(void)
 			p->count = 0;
 			p++;
 		} while (--j);
-	} while ((int) p < (int) g_0091ae6c + 0x600);
+	} while (CRIME_GRID_START + 0x600 > (int) p);
 	rec = cm_CrimeRecords;
 	do {
 		if (*(int*) (rec + 0x25) != 0 && *(int*) rec != -1) {
 			memcpy(record, rec, 0x2d);
 			building = gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
 			if (building != 0 && building->type.u8 != 0) {
-				proto = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[building->type.u8];
-				if (building->f_61.p != 0 && (proto->category < 0xb || proto->category > 0xd) && proto->category != 0x10
-					&& gm_PosToStatsGrid(building->f_61.p + 0x4c, &x, &y) != 0) {
+				proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building->type.u8];
+				if (building->f_61.p != 0 && (proto->category < 0xb || proto->category > 0xd) &&
+					proto->category != 0x10 && gm_PosToStatsGrid(building->f_61.p + 0x4c, &x, &y) != 0) {
 					gm_GetLawEntry(record[0x1c], &stats);
 					full = (float) *(short*) (record + 0x1a) / stats.initial_count * stats.severity;
 					g_0091ae6c[x][y].half += full * 0.5f;
 					if (x + 1 > 8) {
 						xmax = 8;
-					} else {
+					}
+					else {
 						xmax = x + 1;
 					}
 					ymax = y + 1;

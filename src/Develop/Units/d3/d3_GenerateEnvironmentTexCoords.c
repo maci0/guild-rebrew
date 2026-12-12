@@ -47,10 +47,10 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 		if (n <= 0) {
 			return;
 		}
-		for (i = 0; i < n; i++) {
-			vertex = *(char**) mesh + i * 0x50;
+		vertex = *(char**) mesh;
+		packed = *(unsigned char**) (frame + 0xb8);
+		for (i = 0; i < *(int*) (mesh + 8); i++) {
 			if (vertex[0x4d] != 0) {
-				packed = *(unsigned char**) (frame + 0xb8) + i * 3;
 				nx = ((float) packed[0] - 128.0f) * 0.007843138f;
 				ny = ((float) packed[1] - 128.0f) * 0.007843138f;
 				nz = ((float) packed[2] - 128.0f) * 0.007843138f;
@@ -62,6 +62,8 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 				*(float*) (vertex + 0x20) = (reflected[0] + 1.0f) * 0.5f;
 				*(float*) (vertex + 0x24) = (reflected[1] + 1.0f) * 0.5f;
 			}
+			packed += 3;
+			vertex += 0x50;
 		}
 		return;
 	}
@@ -69,8 +71,8 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	if (n <= 0) {
 		return;
 	}
-	for (i = 0; i < n; i++) {
-		vertex = *(char**) mesh + i * 0x50;
+	vertex = *(char**) mesh;
+	for (i = 0; i < *(int*) (mesh + 8); i++) {
 		if (vertex[0x4d] != 0) {
 			normal = *(float**) (vertex + 0x48);
 			nx = matrix[4] * normal[4] + matrix[8] * normal[5] + matrix[0] * normal[3];
@@ -84,5 +86,6 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 			*(float*) (vertex + 0x20) = (reflected[0] + 1.0f) * 0.5f;
 			*(float*) (vertex + 0x24) = (reflected[1] + 1.0f) * 0.5f;
 		}
+		vertex += 0x50;
 	}
 }

@@ -15,13 +15,14 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	float delta[3];
 	float radius, range_squared, attenuation, strength, distance_squared;
 	float dot, scaled, factor, red, green, blue, maximum;
-	unsigned int i, count, index, normals;
+	unsigned int index, normals;
+	int i, count;
 	mesh = *(char**) (object + 0x1cc);
 	if (mesh == 0) {
 		return 1;
 	}
 	d3_TransformPointToView(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
-	radius = *(float*) 0x633b18 + *(float*) (*(char**) (mesh + 0x10) + 0x1d4);
+	radius = *(float*) (*(char**) (mesh + 0x10) + 0x1d4) + *(float*) 0x633b18;
 	*(float*) (object + 0x1e4) = radius * radius;
 	light = *(char**) context;
 	delta[0] = *(float*) (object + 0x1d8) - *(float*) (light + 0x1d8);
@@ -38,7 +39,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	vertex = *(char**) mesh;
 	count = 0;
 	if (normals) {
-		for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
+		for (i = 0; i < *(int*) (mesh + 8); ++i, vertex += 0x50) {
 			vertex[0x4c] &= 0x7f;
 			delta[0] = *(float*) vertex - *(float*) (light + 0x1d8);
 			delta[1] = *(float*) (vertex + 4) - *(float*) (light + 0x1dc);
@@ -65,7 +66,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 		}
 	}
 	else {
-		for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
+		for (i = 0; i < *(int*) (mesh + 8); ++i, vertex += 0x50) {
 			vertex[0x4c] &= 0x7f;
 			delta[0] = *(float*) vertex - *(float*) (light + 0x1d8);
 			delta[1] = *(float*) (vertex + 4) - *(float*) (light + 0x1dc);
@@ -101,7 +102,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	*(char**) (node + 4) = object;
 	entry = node + 12;
 	vertex = *(char**) mesh;
-	for (i = 0; i < *(unsigned int*) (mesh + 8); ++i, vertex += 0x50) {
+	for (i = 0; i < *(int*) (mesh + 8); ++i, vertex += 0x50) {
 		if (((unsigned char) vertex[0x4c] & 0x80) == 0) {
 			continue;
 		}
