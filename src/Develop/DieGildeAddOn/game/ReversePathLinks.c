@@ -19,6 +19,7 @@ void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
 	unsigned short v;
 	unsigned short n;
 	int tail;
+	int cur;
 
 	if (grid->table[startIndex].next == 0xffff) {
 		return;
@@ -26,17 +27,22 @@ void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
 	grid->table[startIndex].prev = 0xffff;
 	v = startIndex;
 	tail = startIndex;
-	while (v != 0xffff) {
-		n = grid->table[v].next;
-		if (n != 0xffff) {
-			tail = n;
-			grid->table[n].prev = v;
+	if (v != 0xffff) {
+		do {
 			n = grid->table[v].next;
-		}
-		v = n;
+			if (n != 0xffff) {
+				grid->table[n].prev = v;
+				n = grid->table[v].next;
+				tail = n;
+			}
+			v = n;
+		} while (v != 0xffff);
 	}
-	while (tail != 0xffff) {
-		grid->table[tail].next = grid->table[tail].prev;
-		tail = grid->table[tail].prev;
+	cur = tail;
+	if (cur != 0xffff) {
+		do {
+			grid->table[cur].next = grid->table[cur].prev;
+			cur = grid->table[cur].prev;
+		} while (cur != 0xffff);
 	}
 }

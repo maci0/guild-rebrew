@@ -53,11 +53,10 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 		if (pos == -1) {
 			continue;
 		}
-		rec = (unsigned char*) (ADDR_9A3800 + pos * 0x2d);
-		if (*(unsigned int*) (rec + 0x25) <= 0) {
+		if (*(unsigned int*) (ADDR_9A3800 + pos * 0x2d + 0x25) <= 0) {
 			continue;
 		}
-		found[n] = (int) rec;
+		found[n] = (int) (ADDR_9A3800 + pos * 0x2d);
 		n++;
 	}
 	if (n < 1) {
@@ -65,22 +64,22 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	}
 	idx = 1;
 	vp = found;
+	cnt = 1;
 	while (idx - 1 < n) {
 		rec = (unsigned char*) *vp;
 		flagcnt = 0;
 		if (rec != 0) {
 			group_id = *(int*) (rec + 0x16);
 			total++;
-			cnt = 1;
-			if (*(int*) (rec + 0x25) == 1) {
-				flagcnt = 1;
+			if (*(int*) (rec + 0x25) == cnt) {
+				flagcnt = cnt;
 			}
 			for (i = idx; i < 0x200; i++) {
 				p = (unsigned char*) found[i];
 				if (p == 0) {
 					continue;
 				}
-				if (*(int*) (p + 0x16) != *(int*) (rec + 0x16)) {
+				if (*(int*) (p + 0x16) != *(int*) ((unsigned char*) *vp + 0x16)) {
 					continue;
 				}
 				cnt++;
@@ -108,6 +107,7 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 					groupIds[i + 1] = tmp;
 				}
 			}
+			cnt = 1;
 		}
 		idx++;
 		vp++;

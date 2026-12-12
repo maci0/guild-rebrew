@@ -49,14 +49,15 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		return 0;
 	}
 	remain = gm_GameTicks - obj->f_60;
-	if (d3sm_3D2SuperMap(map, (float*) (((char *) obj) + 0x30), &ox, &oy, &h) == 0) {
+	if (d3sm_3D2SuperMap(map, (float*) (((char*) obj) + 0x30), &ox, &oy, &h) == 0) {
 		obj->f_5c = 3;
 		obj->f_58.s32 = 0;
 		return 0;
 	}
 	f[0] = obj->f_50 * obj->f_40 * obj->f_40 * (obj->f_40 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * 0.5f;
-	f[1] = ((obj->f_44 > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * obj->f_44 * obj->f_44 * 0.5f;
-	f[2] = obj->f_50 * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * obj->f_48 * obj->f_48 * 0.5f;
+	f[1] =
+		((obj->f_44 > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * obj->f_44 * obj->f_44 * 0.5f;
+	f[2] = obj->f_50 * obj->f_48 * obj->f_48 * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * 0.5f;
 	n = 0;
 	while (n < remain) {
 		v[0] = obj->f_10;
@@ -82,24 +83,19 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		t[0] = (r[0] + f[0]) * inv;
 		t[1] = (r[1] + f[1]) * inv - step;
 		t[2] = (r[2] + f[2]) * inv;
-		v[0] = (t[0] + m[0]) * 0.5f + obj->f_10;
-		v[1] = (t[1] + m[1]) * 0.5f + obj->f_14;
-		v[2] = (t[2] + m[2]) * 0.5f + obj->f_18;
-		obj->f_10 = v[0];
-		obj->f_14 = v[1];
-		obj->f_18 = v[2];
-		pf[0] += v[0] * 39.37008f * flt_inv_148;
-		pf[1] += v[1] * 39.37008f * flt_inv_148;
-		pf[2] += v[2] * 39.37008f * flt_inv_148;
-		nx = ox;
-		ny = oy;
-		if (d3_TraceTerrainSegment(map, (float*) (((char *) obj) + 0x30), pf, ox, oy, &nx, &ny) != 0 && obj->f_64.u32 > 0x32) {
+		obj->f_10 = (t[0] + m[0]) * 0.5f + obj->f_10;
+		obj->f_14 = (t[1] + m[1]) * 0.5f + obj->f_14;
+		obj->f_18 = (t[2] + m[2]) * 0.5f + obj->f_18;
+		pf[0] += obj->f_10 * 39.37008f * flt_inv_148;
+		pf[1] += obj->f_14 * 39.37008f * flt_inv_148;
+		pf[2] += obj->f_18 * 39.37008f * flt_inv_148;
+		if (d3_TraceTerrainSegment(map, (float*) (((char*) obj) + 0x30), pf, ox, oy, &nx, &ny) != 0 &&
+			obj->f_64.u32 > 0x32) {
 			obj->f_30 = pf[0];
 			obj->f_34 = pf[1];
 			obj->f_38 = pf[2];
 			obj->f_5c = 2;
-			obj->f_58.f32 =
-				(obj->f_18 * obj->f_18 + obj->f_14 * obj->f_14 + obj->f_10 * obj->f_10) * obj->f_54 * 0.5f;
+			obj->f_58.f32 = (obj->f_18 * obj->f_18 + obj->f_14 * obj->f_14 + obj->f_10 * obj->f_10) * obj->f_54 * 0.5f;
 			return 0;
 		}
 		obj->f_30 = pf[0];

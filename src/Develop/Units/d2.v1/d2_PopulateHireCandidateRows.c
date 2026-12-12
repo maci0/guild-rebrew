@@ -87,26 +87,41 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	int i;
 	int count;
 	ENTITY_SLOT* v5;
-
 	v2 = a1;
 	v19 = 0;
 	rowCount = 0;
 	v1 = (int*) a1[a1[0x4d] * 4 + 0xe];
 	count = gm_PowerOfTwoMasks[*v1];
 	v4 = &a1[0x51];
-	for (i = 0; i < count; i++) {
-		if (*(int*) (v1[4] + i * 0x44) != -1) {
-			v4[-1] = v1[4] + i * 0x44;
-			rowCount++;
-			v4[-2] = 0xffffffff;
-			*v4 = *(unsigned int*) (v1[4] + i * 0x44);
-			v4 += 3;
-		}
+	if (count > 0) {
+		int offset;
+		int remaining;
+		offset = 0;
+		remaining = count;
+		do {
+			if (*(int*) (v1[4] + offset) != -1) {
+				v4[-1] = v1[4] + offset;
+				rowCount++;
+				v4 += 3;
+				v4[-2] = 0xffffffff;
+				v4[-1] = *(unsigned int*) (v1[4] + offset);
+			}
+			offset += 0x44;
+			remaining--;
+		} while (remaining != 0);
 	}
-	for (i = rowCount; i < 8; i++) {
-		a1[i * 3 + 0x50] = 0;
-		a1[i * 3 + 0x51] = 0xffffffff;
-		a1[i * 3 + 0x4f] = 0xffffffff;
+	if (rowCount < 8) {
+		unsigned int* p;
+		int remaining;
+		p = &a1[rowCount * 3 + 0x51];
+		remaining = 8 - rowCount;
+		do {
+			p[-1] = 0;
+			*p = 0xffffffff;
+			p[-2] = 0xffffffff;
+			p += 3;
+			remaining--;
+		} while (remaining != 0);
 	}
 	a1[0x4e] = 0xffffffff;
 	if (a2 == (int) a1[0x4d]) {
@@ -162,13 +177,13 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	d2_SetForm(*v2, 7);
 	io_AppendText(str_dollar_C);
 	if (v1[1] == -1) {
-		v12[0] = 0;
+		*(char*) v12 = 0;
 		io_FormatTextBuffer(v12, 0x4100, *(unsigned int*) (*v1 * 4 + (char*) he_GraveSlotTextIds));
 		io_AppendText("$Z%s", (int) v12);
 	}
 	else {
 		v5 = gm_LookupEntityRecordById(v1[1]);
-		v12[0] = 0;
+		*(char*) v12 = 0;
 		if (v5) {
 			io_FormatTextBuffer(v12, "%1N3", v5->entity_index.u16);
 		}

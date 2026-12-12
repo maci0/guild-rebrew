@@ -18,6 +18,8 @@ void ch_ApplyCharacterSeparation(char* character)
 	float out;
 	float direction[4];
 	float k;
+	float kx;
+	float kz;
 
 	float pt[4];
 	int list[16];
@@ -45,11 +47,9 @@ void ch_ApplyCharacterSeparation(char* character)
 			break;
 		}
 		e = *p;
-		if (e != 0 && character != e &&
-		    *(int*) (character + 0x2c) == *(int*) (e + 0x2c) &&
-		    *(int*) (character + 0x30) == *(int*) (e + 0x30) &&
-		    (*(unsigned short*) (character + 0x8c) & 0x18) == 0 &&
-		    *(int*) (character + 0x124) == 0) {
+		if (e != 0 && character != e && *(int*) (character + 0x2c) == *(int*) (e + 0x2c) &&
+			*(int*) (character + 0x30) == *(int*) (e + 0x30) && (*(unsigned short*) (character + 0x8c) & 0x18) == 0 &&
+			*(int*) (character + 0x124) == 0) {
 			s = *(char**) (e + 0x34);
 			if (*(int*) (s + 0x218) == 1) {
 				if (*(char**) (e + 0x22c) == 0) {
@@ -59,13 +59,16 @@ void ch_ApplyCharacterSeparation(char* character)
 					goto next;
 				}
 			}
-			if (CompareVector3WithinTolerance((float*) (*(char**) (character + 0x34) + 0x4c),
-			                 (float*) (s + 0x4c), limit) != 0) {
+			if (CompareVector3WithinTolerance(
+					(float*) (*(char**) (character + 0x34) + 0x4c),
+					(float*) (s + 0x4c),
+					limit
+				) != 0) {
 				list[i] = (int) *p;
 				i++;
 			}
 		}
-next:
+	next:
 		p++;
 	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
 	list[i] = 0;
@@ -80,9 +83,9 @@ next:
 		direction[2] = *(float*) (*(char**) (e + 0x34) + 0x54) - *(float*) (s + 0x54);
 		dist = sqrt(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]);
 		if (dist == flt_0_0) {
-			direction[0] = (rand() % 2 - 1);
-			direction[1] = (rand() % 2 - 1);
-			direction[2] = (rand() % 2 - 1);
+			direction[0] = (float) (rand() % 2 - 1);
+			direction[1] = (float) (rand() % 2 - 1);
+			direction[2] = (float) (rand() % 2 - 1);
 			dist = sqrt(direction[0] * direction[0] + direction[1] * direction[1] + direction[2] * direction[2]);
 		}
 		t = (limit - (dist + dist)) / limit;
@@ -95,13 +98,15 @@ next:
 		d3_NormalizeVector(direction);
 		k = t * flt_3_0;
 		s = *(char**) (character + 0x34);
-		pt[0] = *(float*) (s + 0x4c) + k * direction[0];
+		kx = k * direction[0];
+		kz = k * direction[2];
+		pt[0] = *(float*) (s + 0x4c) + kx;
 		pt[1] = *(float*) (s + 0x50);
-		pt[2] = *(float*) (s + 0x54) + k * direction[2];
+		pt[2] = *(float*) (s + 0x54) + kz;
 		*(unsigned short*) (character + 0x8c) |= 1;
 		*(int*) (character + 0x58) = 0;
-		*(float*) (character + 0x54) = k * direction[0];
-		*(float*) (character + 0x5c) = k * direction[2];
+		*(float*) (character + 0x54) = kx;
+		*(float*) (character + 0x5c) = kz;
 		s = *(char**) (character + 0x88);
 		e = *(char**) (s + 0xb0);
 		if (e != 0 && d3sm_3D2SuperMap((float*) e, pt, &col, &row, &out) != 0) {

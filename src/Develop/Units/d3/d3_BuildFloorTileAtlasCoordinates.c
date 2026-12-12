@@ -15,8 +15,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	int record;
 
 	inset = flt_1 / (float) *(unsigned int*) 0x633748;
-	extent = flt_1 - inset;
-	extent = extent - inset;
+	extent = flt_1 - inset - inset;
 	high = extent + inset;
 
 	out = output;
@@ -46,8 +45,8 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	out[23] = high;
 
 	out = output + 32;
-
-	for (record = 0; record < 63; ++record) {
+	record = 63;
+	do {
 		x = (float) rand() * *(float*) 0x5eb8f8;
 		y = (float) rand() * *(float*) 0x5eb8f8;
 		scale = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
@@ -65,12 +64,12 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
 		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
 
-		out[0] = vx * scale + x;
-		out[1] = vy * scale + y;
-		out[2] = x;
-		out[3] = y;
-		out[4] = ux * scale + x;
-		out[5] = uy * scale + y;
+		out[-8] = vx * scale + x;
+		out[-7] = vy * scale + y;
+		out[-6] = x;
+		out[-5] = y;
+		out[-4] = ux * scale + x;
+		out[-3] = uy * scale + y;
 
 		x = (float) rand() * *(float*) 0x5eb8f8;
 		y = (float) rand() * *(float*) 0x5eb8f8;
@@ -89,12 +88,36 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
 		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
 
-		out[6] = ux * scale + x;
-		out[7] = uy * scale + y;
+		out[0] = x;
+		out[1] = y;
+		out[2] = ux * scale + x;
+		out[3] = uy * scale + y;
+		out[4] = diagonal_x * scale + x;
+		out[5] = diagonal_y * scale + y;
+
+		x = (float) rand() * *(float*) 0x5eb8f8;
+		y = (float) rand() * *(float*) 0x5eb8f8;
+		scale = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
+
+		angle[0] = 0.0f;
+		angle[1] = 0.0f;
+		angle[2] = (float) rand() * *(float*) d3_TwoPi * *(float*) 0x5eb8f8;
+
+		d3_BuildEulerRotationMatrix(angle, matrix);
+
+		ux = matrix[4] * 0.0f + matrix[8] * 0.0f + matrix[0];
+		uy = matrix[5] * 0.0f + matrix[9] * 0.0f + matrix[1];
+		vx = matrix[0] * 0.0f + matrix[8] * 0.0f + matrix[4];
+		vy = matrix[1] * 0.0f + matrix[9] * 0.0f + matrix[5];
+		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
+		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
+
+		out[6] = vx * scale + x;
+		out[7] = vy * scale + y;
 		out[8] = diagonal_x * scale + x;
 		out[9] = diagonal_y * scale + y;
-		out[10] = vx * scale + x;
-		out[11] = vy * scale + y;
+		out[10] = x;
+		out[11] = y;
 
 		x = (float) rand() * *(float*) 0x5eb8f8;
 		y = (float) rand() * *(float*) 0x5eb8f8;
@@ -113,37 +136,13 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
 		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
 
-		out[12] = x;
-		out[13] = y;
+		out[12] = ux * scale + x;
+		out[13] = uy * scale + y;
 		out[14] = diagonal_x * scale + x;
 		out[15] = diagonal_y * scale + y;
-		out[16] = vx * scale + x;
-		out[17] = vy * scale + y;
-
-		x = (float) rand() * *(float*) 0x5eb8f8;
-		y = (float) rand() * *(float*) 0x5eb8f8;
-		scale = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
-
-		angle[0] = 0.0f;
-		angle[1] = 0.0f;
-		angle[2] = (float) rand() * *(float*) d3_TwoPi * *(float*) 0x5eb8f8;
-
-		d3_BuildEulerRotationMatrix(angle, matrix);
-
-		ux = matrix[4] * 0.0f + matrix[8] * 0.0f + matrix[0];
-		uy = matrix[5] * 0.0f + matrix[9] * 0.0f + matrix[1];
-		vx = matrix[0] * 0.0f + matrix[8] * 0.0f + matrix[4];
-		vy = matrix[1] * 0.0f + matrix[9] * 0.0f + matrix[5];
-		diagonal_x = matrix[8] * 0.0f + matrix[4] + matrix[0];
-		diagonal_y = matrix[9] * 0.0f + matrix[5] + matrix[1];
-
-		out[18] = x;
-		out[19] = y;
-		out[20] = ux * scale + x;
-		out[21] = uy * scale + y;
-		out[22] = diagonal_x * scale + x;
-		out[23] = diagonal_y * scale + y;
+		out[10] = x;
+		out[11] = y;
 
 		out += 24;
-	}
+	} while (--record);
 }

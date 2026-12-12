@@ -14,23 +14,26 @@ int ai_IsEntityTurnActive(char* entity)
 {
 	int turn_slice;
 	unsigned int seed;
+	unsigned int player_count;
 
-	if (gm_IsNpcEntityState(entity) != 0) {
-		if (gm_PlayerCount != 0) {
-			turn_slice = nt_ClientSocket;
-			seed = ((ENTITY_SLOT*) entity)->entity_id.u32;
-			if (turn_slice != -1) {
-				if (seed % gm_PlayerCount != nt_LocalShardIndex) {
-					return 0;
-				}
-			} else {
-				if (seed % gm_PlayerCount != main_PlayerTurnIndex) {
-					return 0;
-				}
-			}
-		}
-		return 1;
-	} else {
+	if (gm_IsNpcEntityState(entity) == 0) {
 		return 0;
 	}
+	if (gm_PlayerCount == 0) {
+		return 1;
+	}
+	turn_slice = nt_ClientSocket;
+	player_count = gm_PlayerCount;
+	seed = ((ENTITY_SLOT*) entity)->entity_id.u32;
+	if (turn_slice != -1) {
+		if (seed % player_count != nt_LocalShardIndex) {
+			return 0;
+		}
+	}
+	else {
+		if (seed % player_count != main_PlayerTurnIndex) {
+			return 0;
+		}
+	}
+	return 1;
 }
