@@ -101,7 +101,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 	int n3;
 	int nb;
 	int idx;
-	unsigned int t0;
+	int t0;
 
 	if (!d2_TutorialAllowsFlag(1)) {
 		return;
@@ -173,9 +173,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							if (id != er->entity_id.s32) {
 								rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 								if (rec) {
-									tabB[slot].id = rec->entity_index.s16;
+									tabB[slot++].id = rec->entity_index.s16;
 									nb++;
-									slot++;
 									if (slot == 2) {
 										slot = 4;
 									}
@@ -381,7 +380,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 				}
 
-				t0 = (*((int*) (&tabB[2].x))) & 0xffff;
+				t0 = *(unsigned short*) (&tabB[2].y);
 				posY[1] = (((int) t0 - h - 0xa) / 2) + h + 0xa;
 				{
 					char* p;
@@ -401,8 +400,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						p += 0x10;
 					}
 				}
-				idx = *(int*) (&tabA[1].x) & 0xffff;
 				nb = *(int*) (&tabA[0].x) & 0xffff;
+				idx = *(int*) (&tabA[1].x) & 0xffff;
 				{
 					char* p;
 					int k;
@@ -411,19 +410,19 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					for (k = 0; k < 6; k++) {
 						if (*(short*) p != -1 && k != 3) {
 							d2_DrawLine(
-								*(short*) (p + 8),
-								*(short*) (p + 0xa) + h + 5,
-								*(short*) (p + 8),
+								*(unsigned short*) (p + 8),
+								*(unsigned short*) (p + 0xa) + h + 5,
+								*(unsigned short*) (p + 8),
 								posY[1],
 								0x10,
 								0x10,
 								0x10
 							);
-							if (*(short*) (p + 8) < nb) {
-								nb = *(short*) (p + 8);
+							if (*(unsigned short*) (p + 8) < nb) {
+								nb = *(unsigned short*) (p + 8);
 							}
-							if (*(short*) (p + 8) > idx) {
-								idx = *(short*) (p + 8);
+							if (*(unsigned short*) (p + 8) > idx) {
+								idx = *(unsigned short*) (p + 8);
 							}
 						}
 						p += 0x10;
@@ -504,9 +503,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						p = (char*) &tabB[2].x;
 						for (k = 0; k < 2; k++) {
 							d2_DrawLine(
-								*(short*) p,
-								*(short*) (p + 2) + h + 5,
-								*(short*) p,
+								*(unsigned short*) p,
+								*(unsigned short*) (p + 2) + h + 5,
+								*(unsigned short*) p,
 								(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 								0x10,
 								0x10,
@@ -517,7 +516,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						d2_DrawLine(
 							nb,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
-							nb + 1,
+							idx + 1,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 							0x10,
 							0x10,
@@ -527,22 +526,23 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					p = (char*) &tabC[0].x;
 					for (k = 0; k < 5; k++) {
 						if (*(short*) (p - 8) == -1) {
-							break;
+							p += 0x10;
+							continue;
 						}
 						d2_DrawLine(
-							*(short*) p,
-							*(short*) (p + 2) + h + 5,
-							*(short*) p,
+							*(unsigned short*) p,
+							*(unsigned short*) (p + 2) + h + 5,
+							*(unsigned short*) p,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 							0x10,
 							0x10,
 							0x10
 						);
-						if (*(short*) p < nb) {
-							nb = *(short*) p;
+						if (*(unsigned short*) p < nb) {
+							nb = *(unsigned short*) p;
 						}
-						if (*(short*) p > idx) {
-							idx = *(short*) p;
+						if (*(unsigned short*) p > idx) {
+							idx = *(unsigned short*) p;
 						}
 						p += 0x10;
 					}
@@ -590,7 +590,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x100, nb, t0 + rows2 + 3, 0x50, 0x56);
+						d2_ShowCenteredText(buf + 0x100, nb, t0 + h + 3, 0x50, 0x56);
 						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
 						}
@@ -606,7 +606,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc), *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf, nb, t0 + rows2 + 3, 0x50, 0x56);
+						d2_ShowCenteredText(buf, nb, t0 + h + 3, 0x50, 0x56);
 						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
 						}
@@ -633,7 +633,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x200, nb, t0 + rows2 + 3, 0x50, 0x56);
+						d2_ShowCenteredText(buf + 0x200, nb, t0 + h + 3, 0x50, 0x56);
 						if (*(short*) p == ent->entity_index.s16) {
 							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, ent->f_54, d2_CurrentWindowId);
 						}
