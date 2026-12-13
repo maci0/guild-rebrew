@@ -36,7 +36,7 @@ extern int gm_SlotTableKindView[768];
 void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 {
 	BUILDING_RECORD* ent;
-	int cnt;
+	volatile int cnt;
 	void* found;
 	int type;
 	int i;
@@ -49,9 +49,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	int val;
 	int j;
 	int newState;
-	int kind;
+	unsigned char kind;
 
-	ent = 0;
 	cnt = 0;
 	flag = 0;
 	if (gv_FindEntityGraveyardSlot(fromEntity, (void**) &ent, &found)) {
@@ -62,44 +61,49 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		}
 	}
 	ent = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) fromEntity);
-	while (ent != 0) {
-		type = gm_GetBuildingTypeCategory(ent->type.u8);
-		if (type == 2) {
-			cm_SendSetGebBesitzer(ent->entity_id.s32, *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
-		}
-		else {
-			cm_SendSetGebBesitzer(ent->entity_id.s32, *(int*) ((char*) toEntity + 4), *(int*) ((char*) toEntity + 4));
-			flag = 1;
-		}
-		if (toEntity == (void*) gm_CityEntity && type != 2 && (((unsigned char*) ent)[0x5a] & 1) == 0) {
-			pkt[4] = 0x1b;
-			((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-			((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
-			pkt[0x36] = 2;
-			*(int*) (pkt + 0x58) = ent->entity_id.s32;
-			*(int*) (pkt + 0x5c) = gm_CalculateGebaeudeValue(ent, *((signed char*) ent + 0x5c));
-			cm_SendCopyEntityData(pkt);
-			it = gm_EntityIdField;
-			do {
-				if (*(int*) ((char*) it + 0x168) == (int) ent) {
-					int recipient = *(int*) it;
-					if (recipient != *(int*) ((char*) fromEntity + 4)) {
-						memset(pkt, 0, 0xf8);
-						pkt[4] = 0x31;
-						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ent->entity_id.s32;
-						*(pos14_7f4c00*) (pkt + 0x28) = gm_GameTime;
-						pkt[0x36] = 1;
-						*(int*) (pkt + 0x58) = recipient;
-						cm_SendCopyEntityData(pkt);
+	if (ent != 0) {
+		do {
+			type = gm_GetBuildingTypeCategory(ent->type.u8);
+			if (type == 2) {
+				cm_SendSetGebBesitzer(ent->entity_id.s32, *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
+			}
+			else {
+				cm_SendSetGebBesitzer(
+					ent->entity_id.s32,
+					*(int*) ((char*) toEntity + 4),
+					*(int*) ((char*) toEntity + 4)
+				);
+				flag = 1;
+			}
+			if (toEntity == (void*) gm_CityEntity && type != 2 && (((unsigned char*) ent)[0x5a] & 1) == 0) {
+				pkt[4] = 0x1b;
+				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
+				pkt[0x36] = 2;
+				*(int*) (pkt + 0x58) = ent->entity_id.s32;
+				*(int*) (pkt + 0x5c) = gm_CalculateGebaeudeValue(ent, *((signed char*) ent + 0x5c));
+				cm_SendCopyEntityData(pkt);
+				it = (void*) 0x7f4ca4;
+				do {
+					if (*(int*) ((char*) it + 0x168) == (int) ent) {
+						int recipient = *(int*) it;
+						if (recipient != *(int*) ((char*) fromEntity + 4)) {
+							memset(pkt, 0, 0xf8);
+							pkt[4] = 0x31;
+							((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+							((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ent->entity_id.s32;
+							*(pos14_7f4c00*) (pkt + 0x28) = gm_GameTime;
+							pkt[0x36] = 1;
+							*(int*) (pkt + 0x58) = recipient;
+							cm_SendCopyEntityData(pkt);
+						}
 					}
-				}
-				it = ((char*) it + 0x21c);
-			} while ((int) it < (int) gm_EntityIdField + 0x65400);
-		}
-		list[cnt] = ent;
-		cnt++;
-		ent = gm_FindNextFilteredEntity();
+					it = ((char*) it + 0x21c);
+				} while ((int) it < 0x85a0a4);
+			}
+			list[cnt++] = ent;
+			ent = gm_FindNextFilteredEntity();
+		} while (ent != 0);
 	}
 	if (toEntity != (void*) gm_CityEntity) {
 		val = gm_SumTreasury(fromEntity);
@@ -118,7 +122,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		if ((*((unsigned char*) fromEntity + 2) == 6 || *((unsigned char*) fromEntity + 2) == 7 ||
 			 *((unsigned char*) fromEntity + 2) == 5) &&
 			toEntity == (void*) gm_CityEntity) {
-			it = gm_EntityIdField;
+			it = (void*) 0x7f4ca4;
 			do {
 				if ((*((unsigned char*) it - 2) == 6 || *((unsigned char*) it - 2) == 7) &&
 					*(int*) it != *(int*) ((char*) fromEntity + 4)) {
@@ -126,23 +130,16 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 					he_PostEntityMessage(*(int*) it, -1, (int) buf, 0, 0x5fe, "_NACHRICHTEN_HS_70");
 				}
 				it = ((char*) it + 0x21c);
-			} while ((int) it < (int) gm_EntityIdField + 0x65400);
+			} while ((int) it < 0x85a0a4);
 			return;
 		}
 		for (i = 0; i < 0x300; i++) {
 			for (j = 0; j < 8; j++) {
-				kind = *(unsigned char*) (i * 0x21c + (char*) gm_SlotTableKindView);
+				kind = ((unsigned char*) gm_SlotTableKindView)[i * 0x21c];
 				if ((kind == 6 || kind == 7) &&
 					((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_05c[j] == *(int*) ((char*) fromEntity + 4)) {
 					io_FormatTextBuffer(buf, 0x1c4e, *(unsigned short*) fromEntity);
-					he_PostEntityMessage(
-						*(int*) (i * 0x21c + gm_EntityIdField),
-						-1,
-						(int) buf,
-						0,
-						0x5f4,
-						"_NACHRICHTEN_HS_63"
-					);
+					he_PostEntityMessage(*(int*) (0x7f4ca4 + i * 0x21c), -1, (int) buf, 0, 0x5f4, "_NACHRICHTEN_HS_63");
 					i = 0x300;
 				}
 			}
@@ -153,7 +150,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	if (cnt != 0) {
 		io_FormatTextBuffer(buf, 0x1c4b);
 		strcat(out, buf);
-		for (i = 0; i < cnt; i++) {
+		i = 0;
+		while (i < cnt) {
 			if (i >= 6) {
 				if (i < cnt) {
 					io_FormatTextBuffer(buf, 0xb6, cnt - i);
@@ -165,6 +163,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 				io_FormatTextBuffer(buf, (int) "%1G$A", list[i]);
 			}
 			strcat(out, buf);
+			i++;
 		}
 	}
 	val = gm_SumTreasury(fromEntity);

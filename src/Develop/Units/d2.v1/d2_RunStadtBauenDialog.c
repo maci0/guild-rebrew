@@ -85,12 +85,13 @@ void d2_RunStadtBauenDialog(void)
 	dlg = d2_LoadForm(0, 0, str_BAUEN_STADT_BAUEN);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	i = d2_CurrentWindowId * 0x3cc;
+	i = d2_CurrentWindowId * 3;
+	d2_HudTreasuryCitySlot = 1;
+	i = i * 9 * 9 * 4;
 	*(int*) (i + 0x10162e8) = 0x18;
 	*(int*) (i + 0x10162ec) = 0x18;
 	*(int*) (i + 0x10162f0) = 0x18;
 	*(int*) (i + 0x10162f4) = 0x18;
-	d2_HudTreasuryCitySlot = 1;
 	d2_SetForm(dlg, 1);
 	io_AppendText((void*) 0x17f3);
 	d2_SetForm(dlg, 2);
@@ -98,27 +99,26 @@ void d2_RunStadtBauenDialog(void)
 	row = 0x40;
 	for (i = 0; cats[i] != 0; i++) {
 		cat = cats[i];
-		kind = ((D2_STADT_BAUEN_PROTO*)lpGebaeudePROT)[cat].kind;
-		rec = &((D2_STADT_BAUEN_PROTO*)lpGebaeudePROT)[cat];
+		kind = *(unsigned char*) ((char*) lpGebaeudePROT + cat * sizeof(D2_STADT_BAUEN_PROTO));
+		rec = (D2_STADT_BAUEN_PROTO*) ((char*) lpGebaeudePROT + cat * sizeof(D2_STADT_BAUEN_PROTO));
 		if (kind != last && last != -1) {
 			row += 0x50;
 			ofs = 0;
 		}
-		cost = gm_CalcBuildingCost((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[
-		    gm_LocalPlayerSlot], cat);
+		cost =
+			gm_CalcBuildingCost((int) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD)), cat);
 		last = rec->kind;
-		raw = d2_AddElementToWindow(ofs + 0x30, row - 0x30, cat + 0x427,
-		    d2_CurrentWindowId);
+		raw = d2_AddElementToWindow(ofs + 0x30, row - 0x30, cat + 0x427, d2_CurrentWindowId);
 		/* raw is the control index. */
-		((D2_CONTROL_TL*)d2_Controls)[raw].value_05c = 1;
-		((D2_CONTROL_TL*)d2_Controls)[raw].flags_1d0 = 3;
+		((D2_CONTROL_TL*) d2_Controls)[raw].value_05c = 1;
+		((D2_CONTROL_TL*) d2_Controls)[raw].flags_1d0 = 3;
 		src = *(char**) (cat * 0x38 + 0x14a6558);
-		dst = ((char*) &((D2_CONTROL_TL*)d2_Controls)[raw] + 0xcc);
+		dst = ((char*) &((D2_CONTROL_TL*) d2_Controls)[raw] + 0xcc);
 		do {
 			c = *src++;
 			*dst++ = c;
 		} while (c != 0);
-		((D2_CONTROL_TL*)d2_Controls)[raw].value_1cc = 0x54;
+		((D2_CONTROL_TL*) d2_Controls)[raw].value_1cc = 0x54;
 		d2_FormatCurrencyString(cost, gm_ActiveTownIndex, key);
 		ent = d2_EqualizeWindowButtonWidths(ofs + 2, row, (int) &str_empty, d2_CurrentWindowId);
 		d2_SetElementFont(ent, 0x54);
@@ -135,23 +135,30 @@ void d2_RunStadtBauenDialog(void)
 				((D2_CONTROL_TL*) (d2_Controls))[selected].value_03c = 0;
 			}
 			selected = d2_CurrentElementId;
-			ent = d2_CheckFundsAndNotify(query, ((OBJECT_INSTANCE*) query)->children,
-			    gm_CalcBuildingCost((int)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), i), gm_ActiveTownIndex);
+			ent = d2_CheckFundsAndNotify(
+				query,
+				((OBJECT_INSTANCE*) query)->children,
+				gm_CalcBuildingCost((int) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD)), i),
+				gm_ActiveTownIndex
+			);
 			if (ent != 0) {
 				d2_SetFormVisibility(dlg, 0);
 				ent = lc_GebaeudeAusrichten(i, name);
 				if (ent != 0) {
 					msg.kind = 0x0d;
-					msg.actor = *(int*)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot] + 4);
+					msg.actor = *(int*) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD) + 4);
 					msg.target = msg.actor;
 					msg.pos.a = gm_GameTime.a;
-					msg.pos.b = gm_GameTimeHour;
+					msg.pos.b = *(int*) &gm_GameTimeHour;
 					msg.pos.c = gm_GameTimeSliceDword;
 					msg.pos.d = gm_GameTimeTailWord;
 					msg.mode = 2;
-					msg.owner = *(int*)(gm_CityEntity + 4);
+					msg.owner = *(int*) (gm_CityEntity + 4);
 					msg.category = i;
-					msg.cost = gm_CalcBuildingCost((int)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), i);
+					msg.cost = gm_CalcBuildingCost(
+						(int) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD)),
+						i
+					);
 					d3_TransformPoint(ent, ent + 0x4c, msg.location);
 					d3_ComputeObjectYawToTarget(msg.rotation, ent);
 					{
@@ -163,7 +170,8 @@ void d2_RunStadtBauenDialog(void)
 					}
 					cm_SendCopyEntityData(&msg);
 					d2_DialogCloseRequested = 1;
-				} else {
+				}
+				else {
 					d2_SetFormVisibility(dlg, 1);
 				}
 			}
@@ -171,15 +179,18 @@ void d2_RunStadtBauenDialog(void)
 		if (d2_DialogButtonAction == 3) {
 			d2_SetForm(dlg, 3);
 			d2_ScrollWindow(0, -0x46, d2_CurrentWindowId);
-		} else if (d2_DialogButtonAction == 4) {
+		}
+		else if (d2_DialogButtonAction == 4) {
 			d2_SetForm(dlg, 3);
 			d2_ScrollWindow(0, 0x46, d2_CurrentWindowId);
 		}
-		if (io_RightButtonReleased != 0)
+		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
+		}
 		if (main_RunFrameLoop((int) d2_RunStadtBauenDialog, 0x657c7) == 0) {
-			if (dlg != -1)
+			if (dlg != -1) {
 				d2_DestroyForm(dlg);
+			}
 			d2_HudTreasuryCitySlot = 0;
 			return;
 		}

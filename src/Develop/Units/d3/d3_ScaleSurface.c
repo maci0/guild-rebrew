@@ -12,6 +12,8 @@ void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
 /* ADDRESS: GOLD 0x00420140 */
 void d3_ScaleSurface(void* destination, void* source)
 {
+	unsigned char* src_row;
+	unsigned char* dst_row;
 	unsigned int* dst;
 	unsigned int* src;
 	unsigned int bpp;
@@ -21,8 +23,8 @@ void d3_ScaleSurface(void* destination, void* source)
 	unsigned int row_bytes;
 	unsigned int y;
 
-	dst = (unsigned int*) destination;
 	src = (unsigned int*) source;
+	dst = (unsigned int*) destination;
 	bpp = src[0x15];
 	if (bpp != dst[0x15]) {
 		return;
@@ -55,15 +57,20 @@ void d3_ScaleSurface(void* destination, void* source)
 	if (dst_dim == src_dim) {
 		if (pal != 0) {
 			row_bytes = src_dim;
-		} else if (bpp == 16) {
-			row_bytes = src_dim * 2;
-		} else if (bpp == 24) {
-			row_bytes = src_dim * 3;
-		} else if (bpp == 32) {
+		}
+		else if (bpp == 16) {
+			row_bytes = src_dim + src_dim;
+		}
+		else if (bpp == 24) {
+			row_bytes = src_dim + src_dim * 2;
+		}
+		else if (bpp == 32) {
 			row_bytes = src_dim * 4;
 		}
-		for (y = 0; y < dst[3]; y++) {
-			memcpy((char*) dst[9] + dst[4] * y, (char*) src[9] + src[4] * y, row_bytes);
+		for (y = 0; y < dst_dim; y++) {
+			src_row = (unsigned char*) src[9] + src[4] * y;
+			dst_row = (unsigned char*) dst[9] + dst[4] * y;
+			memcpy(dst_row, src_row, row_bytes);
 		}
 		return;
 	}
@@ -156,7 +163,7 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
 	unsigned int rb, gb, bb;
 	unsigned int row;
 	unsigned int column;
-	unsigned int width;
+
 	unsigned char* input;
 	unsigned short* output;
 	unsigned char* color;
@@ -170,8 +177,8 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
 	}
 	rb = 0;
 	while (mask) {
-		rb++;
 		mask >>= 1;
+		rb++;
 	}
 	gs = 0;
 	mask = destination[0x17];
@@ -181,8 +188,8 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
 	}
 	gb = 0;
 	while (mask) {
-		gb++;
 		mask >>= 1;
+		gb++;
 	}
 	bs = 0;
 	mask = destination[0x18];
@@ -192,22 +199,21 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
 	}
 	bb = 0;
 	while (mask) {
-		bb++;
 		mask >>= 1;
+		bb++;
 	}
 
-	width = source[3];
 	for (row = 0; row < source[2]; row++) {
 		input = (unsigned char*) (source[9] + source[4] * row);
 		output = (unsigned short*) (destination[9] + destination[4] * row);
-		for (column = 0; column < width; column++) {
-			color = input + 3 * column + 1;
+		for (column = 0; column < source[3]; column++) {
+			color = input + 3 * column;
 			shift_r = (unsigned char) (8 - rb);
 			shift_g = (unsigned char) (8 - gb);
 			shift_b = (unsigned char) (8 - bb);
-			output[column] = (unsigned short) (((unsigned int) color[1] >> shift_r << rs) |
+			output[column] = (unsigned short) (((unsigned int) color[0] >> shift_r << rs) |
 											   ((unsigned int) color[2] >> shift_b << bs) |
-											   ((unsigned int) color[0] >> shift_g << gs));
+											   ((unsigned int) color[1] >> shift_g << gs));
 		}
 	}
 }
