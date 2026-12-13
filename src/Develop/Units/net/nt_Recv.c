@@ -90,8 +90,8 @@ int nt_Recv(void)
 	ret_one:
 		return 1;
 	}
-	(*(int*) &nt_ReceivedBytes) += n;
 	nt_RecvOffset = nt_RecvOffset + n;
+	(*(int*) &nt_ReceivedBytes) += n;
 	err = (int) nt_RecvBuffer;
 	if (nt_RecvOffset != *(unsigned short*) ((char*) err + 1)) {
 		return 0;

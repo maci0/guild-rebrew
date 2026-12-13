@@ -352,7 +352,10 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				*(int*) (v3 - 0xbc) = *(int*) (v3 - 0x17c);
 				for (v11 = 1; v11 < frameCount; v11++) {
 					v4 = (int) ((D3_ANIM*) animation)->f_15c;
-					*(float*) (v11 * 0xc0 + 0x20 + v4) = *(float*) (v11 * 0xc0 + 0x20 + v4) - *(float*) (v4 + 0x20);
+					{
+						float base_x = *(float*) (v4 + 0x20);
+						*(float*) (v11 * 0xc0 + 0x20 + v4) = *(float*) (v11 * 0xc0 + 0x20 + v4) - base_x;
+					}
 					v4 = (int) ((D3_ANIM*) animation)->f_15c;
 					*(float*) (v11 * 0xc0 + 0x24 + v4) = *(float*) (v11 * 0xc0 + 0x24 + v4) - *(float*) (v4 + 0x24);
 					v4 = (int) ((D3_ANIM*) animation)->f_15c;

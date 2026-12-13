@@ -37,22 +37,20 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLD 0x00563c60 */
 void he_RunAngriff(char* ent)
 {
+extern char gm_SlotTableKindView[];
+#define ANGRIFF_VA_7F4CA2 ((int) gm_SlotTableKindView)
+#define ANGRIFF_VA_7F4E0C ((int) (gm_SlotTableKindView + 0x16a))
 #if defined(REBREW_GOLD)
+extern unsigned char g_slot_table[];
+#define ANGRIFF_VA_7F4CA0 ((int) g_slot_table)
 #define ANGRIFF_VA_6A6AAC 0x627a5c
-#define ANGRIFF_VA_7F4CA0 0x770b80
-#define ANGRIFF_VA_7F4CA2 0x770b82
-#define ANGRIFF_VA_7F4E0C 0x770cec
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
 #elif defined(REBREW_GOLDDE)
+#define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
 #define ANGRIFF_VA_6A6AAC 0x650d1c
-#define ANGRIFF_VA_7F4CA0 0x79cd40
-#define ANGRIFF_VA_7F4CA2 0x79cd42
-#define ANGRIFF_VA_7F4E0C 0x79ceac
 #else
+#define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
 #define ANGRIFF_VA_6A6AAC 0x6a6aac
-#define ANGRIFF_VA_7F4CA0 0x7f4ca0
-#define ANGRIFF_VA_7F4CA2 0x7f4ca2
-#define ANGRIFF_VA_7F4E0C 0x7f4e0c
 #endif
 	float value;
 	int count;

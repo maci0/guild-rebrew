@@ -61,7 +61,7 @@ typedef struct
 } Ctl;
 /* SIZE 0x2f4 */
 
-#define GUI(i) (((Ctl*) *(void**) 0x1015ea0)[i])
+#define GUI(i) (((Ctl*) d2_Controls)[i])
 
 void* d2_OpenJournalBook(unsigned int, int, char, ...);
 void d2_UpdatePagedPanel(char*);
@@ -150,12 +150,12 @@ extern unsigned char io_LastKeyScancode;
 #define ADDR_14ABC28 ((int) &txt_NoEntityName)
 #define ADDR_14CE8E0 ((int) &io_RightButtonReleased)
 #define ADDR_14CF950 ((int) &io_LastKeyScancode)
+void d2_RunPersonalbuchDialog(char* building, char* winCtx);
+#define PERSONAL_CALLBACK ((int) d2_RunPersonalbuchDialog)
 #if defined(REBREW_GOLDDE)
-#define PERSONAL_CALLBACK 0x59b0b0
 #define ADDR_14ABBB0 0x1450b10
 #define ADDR_14ABBD4 0x1450b34
 #else
-#define PERSONAL_CALLBACK 0x5b88b0
 #define ADDR_14ABBB0 0x14abbb0
 #define ADDR_14ABBD4 0x14abbd4
 #endif

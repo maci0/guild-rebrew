@@ -150,7 +150,7 @@ void he_RunRaubzug(char* actionRecord)
 					*(int*) (row + 4),
 					rec1->entity_id.s32
 				);
-				((HE_ACTION_RECORD*) actionRecord)->f_b8 = *(int*) (h + 4);
+				((HE_ACTION_RECORD*) actionRecord)->f_b8 = *(int*) (req[3] + 4);
 				((HE_ACTION_RECORD*) actionRecord)->f_bc = *(int*) (h + 0xb0);
 				((HE_ACTION_RECORD*) actionRecord)->f_70 = 3;
 				*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;

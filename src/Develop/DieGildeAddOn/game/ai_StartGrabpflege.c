@@ -1,16 +1,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-#if defined(REBREW_GOLD)
-#define GRABPFLEGE_TABLE_END 0x7d60fc
-#define GRABPFLEGE_OWNER_FIELD 0x770b84
-#elif defined(REBREW_GOLDDE)
-#define GRABPFLEGE_TABLE_END 0x8022bc
-#define GRABPFLEGE_OWNER_FIELD 0x79cd44
-#else
-#define GRABPFLEGE_TABLE_END 0x85a21c
-#define GRABPFLEGE_OWNER_FIELD 0x7f4ca4
-#endif
+extern char gm_EntityIdField[];
+#define GRABPFLEGE_OWNER_FIELD ((int) gm_EntityIdField)
+#define GRABPFLEGE_TABLE_END ((int) (gm_EntityIdField + 0x65578))
 
 #include <string.h>
 #include "Develop/client_types.h"

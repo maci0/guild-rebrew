@@ -353,7 +353,29 @@ void ch_WalkOnPath58(char* obj)
 		}
 		d3_SetObjectEulerRotation(o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
 	}
-	else if (*(float*) (obj + 0x108) > 0.0f) {
+	else if (*(float*) (obj + 0x108) <= 0.0f) {
+		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
+		dx = *(float*) (o + 0x4c) - *(float*) (obj + 0x124);
+		dy = *(float*) (o + 0x50) - *(float*) (obj + 0x128);
+		dz = *(float*) (o + 0x54) - *(float*) (obj + 0x12c);
+		a = sqrt(dx * dx + dy * dy + dz * dz);
+		if (a > *(float*) (obj + 0x10c) * 1.2) {
+			if (*(int*) (obj + 0xf8) >= *(int*) (obj + 0xf0) - 1) {
+				ch_SetPosition(*(char**) (obj + 0x14), (float*) (obj + 0x124), 0);
+			}
+			if (*(int*) (inst + 0x70) != 0) {
+				*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) |= 8;
+			}
+			sprintf(
+				buf,
+				"ch_WalkOnPath(): Have missed my treshhold... %s [%f %f]",
+				*(char**) (*(int*) (obj + 0x14) + 0x34),
+				*(float*) (obj + 0x124),
+				*(float*) (obj + 0x12c)
+			);
+		}
+	}
+	else {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 		d = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
 		*(float*) (obj + 0x108) = d;
@@ -395,28 +417,6 @@ void ch_WalkOnPath58(char* obj)
 			}
 		}
 		d3_SetObjectEulerRotation(o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
-	}
-	else {
-		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
-		dx = *(float*) (o + 0x4c) - *(float*) (obj + 0x124);
-		dy = *(float*) (o + 0x50) - *(float*) (obj + 0x128);
-		dz = *(float*) (o + 0x54) - *(float*) (obj + 0x12c);
-		a = sqrt(dx * dx + dy * dy + dz * dz);
-		if (a > *(float*) (obj + 0x10c) * 1.2) {
-			if (*(int*) (obj + 0xf8) >= *(int*) (obj + 0xf0) - 1) {
-				ch_SetPosition(*(char**) (obj + 0x14), (float*) (obj + 0x124), 0);
-			}
-			if (*(int*) (inst + 0x70) != 0) {
-				*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) |= 8;
-			}
-			sprintf(
-				buf,
-				"ch_WalkOnPath(): Have missed my treshhold... %s [%f %f]",
-				*(char**) (*(int*) (obj + 0x14) + 0x34),
-				*(float*) (obj + 0x124),
-				*(float*) (obj + 0x12c)
-			);
-		}
 	}
 	if (state == 0 || state == 0x0d || *(int*) (inst + 0x70) == 0) {
 		return;

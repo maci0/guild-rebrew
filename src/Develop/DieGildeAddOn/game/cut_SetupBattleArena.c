@@ -76,6 +76,8 @@ extern float cut_CombatDamageScale;
 #define ADDR_772EB4 ((int) &cut_ActiveBattleContext)
 #define ADDR_772E98 ((int) &cut_CombatAttackerEntity)
 #define ADDR_68B798 ((int) &cut_CombatDamageScale)
+void cut_ClearBuildingPickMask(void);
+#define ADDR_4D1FD0 ((int) cut_ClearBuildingPickMask)
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_STRIDE 0x3e0
 #define ADDR_1043378 0xfd7c58
@@ -86,7 +88,6 @@ extern float cut_CombatDamageScale;
 #define ADDR_9B8DC0 0x934980
 #define ADDR_9B4848 0x930408
 #define ADDR_9B4908 0x9304c8
-#define ADDR_4D1FD0 0x4d0f80
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bf2e0: addresses read from its body (D18) */
 #define SCENE_CTX_STRIDE 0x3dc
 #define ADDR_1043378 0xfe8278
@@ -97,7 +98,6 @@ extern float cut_CombatDamageScale;
 #define ADDR_9B8DC0 0x960b40
 #define ADDR_9B4848 0x95c5c8
 #define ADDR_9B4908 0x95c688
-#define ADDR_4D1FD0 0x4bf2c0
 #else
 #define SCENE_CTX_STRIDE 0x3dc
 #define ADDR_1043378 0x1043378
@@ -108,7 +108,6 @@ extern float cut_CombatDamageScale;
 #define ADDR_9B8DC0 0x9b8dc0
 #define ADDR_9B4848 0x9b4848
 #define ADDR_9B4908 0x9b4908
-#define ADDR_4D1FD0 0x4d1fd0
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDE 0x004bf2e0 */

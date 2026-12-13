@@ -44,21 +44,10 @@ void ai_FlagIdleWorkersForRecovery(char*);
 void ai_DispatchWorkerRecovery(char*);
 void ai_CalcAngriff(char*, int);
 
-#if defined(REBREW_GOLD)
-#define ENTITY_SCAN_END 0x7d5f80
-#elif defined(REBREW_GOLDDE)
-#define ENTITY_SCAN_END 0x802140
-#else
-#define ENTITY_SCAN_END 0x85a0a0
-#endif
-
-#if defined(REBREW_GOLDDE)
-#define ai_CRIME_GRID_BASE 0x947020
-#elif defined(REBREW_GOLD)
-#define ai_CRIME_GRID_BASE 0x91ae60
-#else
-#define ai_CRIME_GRID_BASE 0x99ef80
-#endif
+extern unsigned char g_entity_base[];
+extern char gm_CrimeGrid[];
+#define ENTITY_SCAN_END ((int) g_entity_base)
+#define ai_CRIME_GRID_BASE ((int) gm_CrimeGrid)
 
 typedef struct Master47de Master47de;
 

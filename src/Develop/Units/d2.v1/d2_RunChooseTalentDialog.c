@@ -54,8 +54,6 @@ void d2_UpdateWindowSpriteBounds(int);
 #define TALENT_CONTROL_STATE(id) (*(int*)(d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50))
 #define TALENT_WINDOW_WIDTH (*(short*)(d2_CurrentWindow + 8))
 #define TALENT_ACCEPT_ACTION 0
-#define ADDR_7E23E0 0x75e5a0
-#define ADDR_7E2430 0x75e5f0
 #else
 #define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
 #define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
@@ -63,9 +61,10 @@ void d2_UpdateWindowSpriteBounds(int);
 #define TALENT_CONTROL_STATE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_060)
 #define TALENT_WINDOW_WIDTH (*(int*)(d2_CurrentWindow + 0xc))
 #define TALENT_ACCEPT_ACTION 2
-#define ADDR_7E23E0 0x7e23e0
-#define ADDR_7E2430 0x7e2430
 #endif
+extern char d2_MenuPlayerSetup[];
+#define ADDR_7E23E0 ((int) d2_MenuPlayerSetup)
+#define ADDR_7E2430 ((int) (d2_MenuPlayerSetup + 0x50))
 
 #if defined(REBREW_GOLD)
 #define ADDR_7E1FD8 0x75e198

@@ -426,11 +426,11 @@ int d2_AppendPlaceholderMarkup(int id)
 			memmove(buf, buf + i + 2, strlen(buf) - i);
 			buf[strlen(buf) - i] = 0;
 			d2_SetForm(r, e);
-			if (e != -1) {
-				i += 2;
+			if (e == -1) {
+				i++;
 			}
 			else {
-				i++;
+				i += 2;
 			}
 			break;
 		case 'u':

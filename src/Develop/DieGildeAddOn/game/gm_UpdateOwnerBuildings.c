@@ -123,7 +123,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					}
 				}
 				else if (*def == 0xd || *def == 0xc || *def == 0xb) {
-					if (*(unsigned short*) (rec + 0x27) == gm_CityEntity[0]) {
+					if (gm_CityEntity[0] == *(unsigned short*) (rec + 0x27)) {
 						obj = gm_FindBuildingOwner(rec);
 						if (obj == 0) {
 							count++;

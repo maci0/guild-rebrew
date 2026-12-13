@@ -1,28 +1,27 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+void d2_ShowFestInvitation(int a0);
+#define FEST_CALLBACK ((int) d2_ShowFestInvitation)
 #if defined(REBREW_GOLD)
+extern unsigned char g_slot_table[];
+#define FEST_PLAYER_TABLE ((int) g_slot_table)
 #define FEST_FORM 0x62ce70
 #define FEST_LIST_LABEL 0x62ce64
 #define FEST_LAST_LABEL 0x62ce58
 #define FEST_GUEST_FORM 0x62ce40
 #define FEST_PICKER_LABEL 0x62ce2c
-#define FEST_CALLBACK 0x5b5fd0
-#define FEST_PLAYER_TABLE 0x770b80
-#elif defined(REBREW_GOLDDE)
-#define FEST_FORM 0x656128
-#define FEST_LIST_LABEL 0x65611c
-#define FEST_LAST_LABEL 0x656110
-#define FEST_GUEST_FORM 0x6560f8
-#define FEST_PICKER_LABEL 0x6560e4
-#define FEST_CALLBACK 0x5a3d20
-#define FEST_PLAYER_TABLE 0x79cd40
 #else
-#define FEST_FORM 0x6ac5bc
-#define FEST_LIST_LABEL 0x6ac5b0
-#define FEST_LAST_LABEL 0x6ac5a4
-#define FEST_GUEST_FORM 0x6ac58c
-#define FEST_PICKER_LABEL 0x6ac578
-#define FEST_CALLBACK 0x5c18e0
-#define FEST_PLAYER_TABLE 0x7f4ca0
+extern char gm_EntitySlotTable[];
+extern char str_locations_wohnsitz_fest2[25];
+extern char str_L_ia_s_A[12];
+extern char str_L_in_s[10];
+extern char str_locations_wohnsitz_fest[24];
+extern char str_ZZum_Fest_einladen[20];
+#define FEST_PLAYER_TABLE ((int) gm_EntitySlotTable)
+#define FEST_FORM ((int) str_locations_wohnsitz_fest2)
+#define FEST_LIST_LABEL ((int) str_L_ia_s_A)
+#define FEST_LAST_LABEL ((int) str_L_in_s)
+#define FEST_GUEST_FORM ((int) str_locations_wohnsitz_fest)
+#define FEST_PICKER_LABEL ((int) str_ZZum_Fest_einladen)
 #endif
 
 /* Reconstructed from native disassembly; frame slots follow the decompiler map. */

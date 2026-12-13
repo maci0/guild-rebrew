@@ -33,18 +33,15 @@ int d2_InitLandkarteDialog(void *);
 void d2_UpdateCityScrollMap(void *);
 void d2_DestroyMapDialog(void *);
 
+extern char* d2_TradeRouteDefaultName;
+#define ADDR_14B5E84 ((int) &d2_TradeRouteDefaultName)
+#define ADDR_14B5E90 ((int) ((char*) &d2_TradeRouteDefaultName + 0x0c))
+#define ADDR_14B5E94 ((int) ((char*) &d2_TradeRouteDefaultName + 0x10))
+#define ADDR_14B5E98 ((int) ((char*) &d2_TradeRouteDefaultName + 0x14))
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x4ad980: paired native operands (D18) */
 #define ADDR_102CBC8 0xfd2028
-#define ADDR_14B5E84 0x145ade4
-#define ADDR_14B5E90 0x145adf0
-#define ADDR_14B5E94 0x145adf4
-#define ADDR_14B5E98 0x145adf8
 #else
 #define ADDR_102CBC8 0x102cbc8
-#define ADDR_14B5E84 0x14b5e84
-#define ADDR_14B5E90 0x14b5e90
-#define ADDR_14B5E94 0x14b5e94
-#define ADDR_14B5E98 0x14b5e98
 #endif
 /* ADDRESS: GOLDTL 0x004bfe00 */
 /* ADDRESS: GOLDDE 0x004ad980 */
