@@ -10,14 +10,11 @@ extern unsigned short* gm_QueryCursor;
 int* gm_FindNextQueryItem(void)
 {
 	char* p;
-	char* q;
-	int limit;
-	int save;
-	int next;
-	char b;
-	char arr;
-	char hit;
-	unsigned short v;
+	register int limit;
+	register int save;
+	register unsigned char b;
+	unsigned char arr;
+	unsigned char hit;
 
 	hit = 0;
 	if (!lpObjektePROT) {
@@ -55,7 +52,10 @@ int* gm_FindNextQueryItem(void)
 		if (g_773d94 >= limit) {
 			return 0;
 		}
-		while (*(unsigned short*) p == 0) {
+		while (1) {
+			if (*(unsigned short*) p != 0) {
+				break;
+			}
 			p += 0x43;
 			gm_QueryCursor = (unsigned short*) p;
 		}
@@ -63,10 +63,20 @@ int* gm_FindNextQueryItem(void)
 	if (g_773d94 >= limit) {
 		return 0;
 	}
+adv:
 	if (!arr) {
 		p = (char*) *(int*) (p + 0x3f);
 		gm_QueryCursor = (unsigned short*) p;
-		if (!p) {
+		if (p) {
+			if (b && *(int*) (p + 0x14)) {
+				save = g_868058;
+				*(int*) (save * 4 + 0x8f9500) = *(int*) (p + 0x14);
+				save++;
+				g_868058 = save;
+				goto match;
+			}
+		}
+		else {
 			if (!b) {
 				return 0;
 			}
@@ -85,120 +95,112 @@ int* gm_FindNextQueryItem(void)
 			}
 			goto match;
 		}
-		if (b && *(int*) (p + 0x14)) {
-			save = g_868058;
-			*(int*) (save * 4 + 0x8f9500) = *(int*) (p + 0x14);
-			save++;
-			g_868058 = save;
-			goto match;
-		}
 	}
 	save = g_868058;
 match:
 	if (g_773d94 >= limit) {
 		return 0;
 	}
-	do {
-		if (g_773d9a) {
-			hit = 1;
-		}
-		next = save;
-		if (g_69938c != 0x7fff) {
-			if ((int) *(unsigned short*) p != g_69938c) {
-				goto fail;
-			}
-			hit = 1;
-		}
-		if (g_699390 != -1) {
-			if (*(int*) (p + 2) != g_699390) {
-				goto fail;
-			}
-			hit = 1;
-		}
-		if (g_699394 != 0xffff) {
-			v = gm_GetEntityType((short*) p);
-			limit = g_773d8c;
-			save = g_868058;
-			b = g_773d99;
-			p = (char*) gm_QueryCursor;
-			if (v != g_699394) {
-				goto fail;
-			}
-			hit = 1;
-		}
-		if (*(char*) &gm_QueryFilterState != -1) {
-			if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) p])) != *(char*) &gm_QueryFilterState) {
-				goto fail;
-			}
-			hit = 1;
-			goto found;
-		}
-		if (!hit) {
+top:
+	if (g_773d9a) {
+		hit = 1;
+	}
+	if (g_69938c != 0x7fff) {
+		if ((int) *(unsigned short*) p != g_69938c) {
 			goto fail;
 		}
-found:
-		q = p;
+		hit = 1;
+	}
+	if (g_699390 != -1) {
+		if (*(int*) (p + 2) != g_699390) {
+			goto fail;
+		}
+		hit = 1;
+	}
+	if (g_699394 != 0xffff) {
+		if (gm_GetEntityType((short*) p) != g_699394) {
+			p = (char*) gm_QueryCursor;
+			goto fail;
+		}
+		limit = g_773d8c;
+		save = g_868058;
+		b = g_773d99;
+		p = (char*) gm_QueryCursor;
+		hit = 1;
+	}
+	if (*(char*) &gm_QueryFilterState != -1) {
+		if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) p])) != *(char*) &gm_QueryFilterState) {
+			goto fail;
+		}
+		hit = 1;
 		goto nextcheck;
+	}
+	if (!hit) {
+		goto fail;
+	}
+	goto nextcheck;
 fail:
-		hit = 0;
-		arr = g_773d98;
-		if (arr) {
-			p += 0x43;
-			gm_QueryCursor = (unsigned short*) p;
-			if (*(unsigned short*) p) {
-				(g_773d94)++;
-			}
-			if (g_773d94 >= limit) {
-				goto nextcheck;
-			}
-			while (*(unsigned short*) p == 0) {
-				p += 0x43;
-				gm_QueryCursor = (unsigned short*) p;
-			}
+	hit = 0;
+	if (g_773d98) {
+		p += 0x43;
+		gm_QueryCursor = (unsigned short*) p;
+		if (*(unsigned short*) p) {
+			(g_773d94)++;
+		}
+		if (g_773d94 >= limit) {
 			goto nextcheck;
 		}
-		p = (char*) *(int*) (p + 0x3f);
-		gm_QueryCursor = (unsigned short*) p;
-		if (!p) {
-			goto unlink;
+		while (1) {
+			if (*(unsigned short*) p != 0) {
+				break;
+			}
+			p += 0x43;
+			gm_QueryCursor = (unsigned short*) p;
 		}
-		if (b && *(int*) (p + 0x14)) {
-			*(int*) (save * 4 + 0x8f9500) = *(int*) (p + 0x14);
-			save++;
-			g_868058 = save;
-		}
-nextcheck:
-		if (p) {
-			goto decide;
-		}
-unlink:
-		if (!b) {
-			return 0;
-		}
-		if (!save) {
-			return 0;
-		}
-		p = (char*) *(int*) (save * 4 + 0x8f94fc);
-		save--;
+		goto nextcheck;
+	}
+	p = (char*) *(int*) (p + 0x3f);
+	gm_QueryCursor = (unsigned short*) p;
+	if (!p) {
+		goto unlink;
+	}
+	if (b && *(int*) (p + 0x14)) {
+		*(int*) (save * 4 + 0x8f9500) = *(int*) (p + 0x14);
+		save++;
 		g_868058 = save;
-		gm_QueryCursor = (unsigned short*) p;
-		if (*(int*) (p + 0x14)) {
-			*(int*) (save * 4 + 0x8f9500) = *(int*) (p + 0x14);
-			save++;
-			g_868058 = save;
-		}
-decide:
-		if (hit) {
-			return (int*) p;
-		}
-		if (g_773d94 > limit) {
-			gm_QueryCursor = 0;
-			return 0;
-		}
-		if ((unsigned int) p < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
-			continue;
-		}
-		gm_QueryCursor = 0;
+	}
+nextcheck:
+	if (p) {
+		goto decide;
+	}
+unlink:
+	if (!b) {
 		return 0;
-	} while (1);
+	}
+	if (!save) {
+		return 0;
+	}
+	p = (char*) *(int*) (save * 4 + 0x8f94fc);
+	save--;
+	g_868058 = save;
+	gm_QueryCursor = (unsigned short*) p;
+	if (*(int*) (p + 0x14)) {
+		*(int*) (save * 4 + 0x8f9500) = *(int*) (p + 0x14);
+		save++;
+		g_868058 = save;
+	}
+decide:
+	if (hit) {
+		return (int*) p;
+	}
+	if (g_773d94 > limit) {
+		goto zero;
+	}
+	if ((unsigned int) p < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
+		goto top;
+	}
+zero:
+	p = 0;
+	gm_QueryCursor = (unsigned short*) p;
+	return 0;
 }

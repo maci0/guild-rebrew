@@ -12,16 +12,29 @@ unsigned short gm_PickUniqueOfferId(int count, unsigned short* ids)
 	Offer* o;
 
 	idx = gm_RandomMod(gm_SpecialObjectOfferCount);
-	for (tries = gm_SpecialObjectOfferCount; tries != 0; tries--) {
-		o = &gm_SpecialObjectOffers[idx];
-		i = 0;
-		while (i < count && ids[i] != o->id) {
-			i++;
+	tries = gm_SpecialObjectOfferCount;
+	if (tries != 0) {
+		while (1) {
+			o = &gm_SpecialObjectOffers[idx];
+			i = 0;
+			if (i >= count) {
+				return o->id;
+			}
+			while (1) {
+				if (ids[i] == o->id) {
+					break;
+				}
+				i++;
+				if (i >= count) {
+					return o->id;
+				}
+			}
+			tries--;
+			if (tries == 0) {
+				break;
+			}
+			idx = (idx + 1) % gm_SpecialObjectOfferCount;
 		}
-		if (i >= count) {
-			return o->id;
-		}
-		idx = (idx + 1) % gm_SpecialObjectOfferCount;
 	}
 	return 0;
 }
