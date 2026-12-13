@@ -39909,3 +39909,9 @@ The maintainer requested a minor release after merging PR #30. Both English clie
 ## 2026-12-13 Release 1.51.0
 
 The maintainer requested a minor release. All branch and linked worktree tips were already reachable from main. Updated the project and lockfile versions. All 272 script tests passed.
+
+## 2026-12-14 Rebrew 6.154.1 for the matchclimb fleet
+
+The maintainer asked for the second 100-VM matchclimb fleet to run on Rebrew v6.154.1. Raised the four Rebrew pins in `pyproject.toml` from 6.150.0 and relocked with `uv lock` (only Rebrew changed). This branch is the fleet's pin; main is unchanged.
+
+matchclimb's Rebrew-backed suite (parser, anchors, metadata, judge) passed 37 tests under 6.154.1, and a dry matchclimb round over `ai_PlanGoodIngredients.c` compiled and judged all eight model answers. Lint, links and the checkpoint were not run on this commit.
