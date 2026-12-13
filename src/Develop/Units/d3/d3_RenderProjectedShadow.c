@@ -183,7 +183,7 @@ void d3_RenderProjectedShadow(
 			rec[0x1a] = ((maxz - d3_InteriorSupermap[2]) / d3_InteriorSupermap[6]);
 			rec[0x1b] = ((minz - d3_InteriorSupermap[2]) / d3_InteriorSupermap[6] + 1.0);
 			if (rec[0x18] < *(int*) &d3_InteriorSupermap[8] && rec[0x19] > 0 &&
-				rec[0x1a] < *(int*) &d3_InteriorSupermap[8] && rec[0x1b] > 0) {
+				*(int*) &d3_InteriorSupermap[8] > rec[0x1a] && rec[0x1b] > 0) {
 				rec[4] = *(int*) &d3_InteriorSupermap[10];
 				rec[5] = *(int*) &d3_InteriorSupermap[8];
 				rec[0xb] = *(int*) &d3_InteriorSupermap[4];

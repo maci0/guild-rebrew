@@ -83,7 +83,7 @@ int d3_PanCameraFromInput(void)
 	} else {
 		f = 1.0f;
 	}
-	if (!(f < 4.0)) {
+	if (!(4.0 > f)) {
 		f = 4.0;
 	}
 	step = (f * 5.0);

@@ -292,11 +292,11 @@ label_5be43c:
                 v33 = ((BUILDING_RECORD*) a0)->entity_id.u32;
                 v32 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + ADDR_7F4CA4);
                 v34 = (*(int *)ADDR_7F4C00);
-                v35 = (*(int *)ADDR_7F4C04);
+                v14 = (unsigned int *)(frame + 0x3c);
                 v39 = v4->entity_id.u32;
                 v36 = (*(int *)ADDR_7F4C08);
                 v37 = (*(int *)ADDR_7F4C0C);
-                v14 = (unsigned int *)(frame + 0x3c);
+                v35 = (*(int *)ADDR_7F4C04);
 label_5be96f:
 label_5be970:
                 cm_SendCopyEntityData(v14);

@@ -109,8 +109,8 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 			*(int*) (gm_EntityIdField + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (meister->home_building.p + 1);
 		((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 		msg[0x36] = 2;
 		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (rec + 4);

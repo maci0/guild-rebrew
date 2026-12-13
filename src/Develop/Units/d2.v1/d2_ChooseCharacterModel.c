@@ -71,8 +71,8 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	int iy;
 	float fx;
 	float fy;
-	register int prev = -1;
 	int selected = 0;
+	register int prev = -1;
 	void* view;
 	void* obj = 0;
 	char maenner[17][0x20] = {

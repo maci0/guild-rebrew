@@ -55,7 +55,7 @@ void gm_UpdateMarketStockSlots(int player)
 		return;
 	}
 	s = (MARKET_STOCK_SLOT*) (gm_MarketStockTable + player * 0x2a90);
-	if (player == gm_ActiveTownIndex) {
+	if ((player - gm_ActiveTownIndex) == 0) {
 		p = s;
 		for (n = 0x55; n != 0; n--) {
 			p->active = 0;

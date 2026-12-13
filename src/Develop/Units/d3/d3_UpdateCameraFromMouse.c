@@ -169,11 +169,11 @@ L4:
 	}
 	if (d3_CamPanDragActive != 0) {
 		d2_MouseBottomBoundary = d3_CamDragSavedMouseBottom;
-		io_MouseLeftBound = d3_CamDragSavedMouseLeft;
+		d3_CamPanDragActive = 0;
 		d2_MouseRightBoundary = d3_CamDragSavedMouseRight;
 		d2_MouseTopBoundary = d3_CamDragSavedMouseTop;
 		CursorOsBypass = 1;
-		d3_CamPanDragActive = 0;
+		io_MouseLeftBound = d3_CamDragSavedMouseLeft;
 		io_SetMouseCursorPos(d3_CamDragRestoreCursorX, d3_CamDragRestoreCursorY);
 		d3_CamDragRestoreCursorX = 0;
 		d3_CamDragRestoreCursorY = 0;

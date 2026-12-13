@@ -115,9 +115,9 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 
 	t = *buildingRec;
 	f.sel.type = 0;
-	memset(&f.sel.a04, 0, 0x58);
-	f.v38 = 0;
 	tbl = (char*) *(unsigned int*) 0x7e3f30 + t;
+	f.v38 = 0;
+	memset(&f.sel.a04, 0, 0x58);
 	f.v34 = -1;
 	f.v48 = -1;
 	f.v28 = -1;

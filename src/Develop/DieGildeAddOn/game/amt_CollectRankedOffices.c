@@ -32,10 +32,14 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 	}
 	len = n * 4;
 	memset(picks, 0, len);
-	for (j = n - 1; j >= 0; j--) {
-		picks[j].score = -100.0f;
-		picks[j].type = 0;
-		picks[j].rank = 0;
+	j = n - 1;
+	if (j >= 0) {
+		do {
+			picks[j].score = -100.0f;
+			picks[j].type = 0;
+			picks[j].rank = 0;
+			j--;
+		} while (j >= 0);
 	}
 	for (i = 0; i < 30; i++) {
 		score = 0.0f;

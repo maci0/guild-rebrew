@@ -34,14 +34,16 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 		q[4] = 6;
 		*(__int64*) (q + 2) = gm_TargetPersonTypeMask;
 		firstTarget = d2_OpenTargetPicker(q, buf, zero, zero);
-		if (firstTarget == 0) {
-			return zero;
+		if (firstTarget != (unsigned short*) zero) {
+			q[5] = 3;
+			*(unsigned short*) &q[7] = *firstTarget;
+			io_FormatTextBuffer(buf, 0x9e);
+			secondTarget = d2_OpenTargetPicker(q, buf, zero, zero);
+			if (secondTarget == (unsigned short*) zero) {
+				return zero;
+			}
 		}
-		q[5] = 3;
-		*(unsigned short*) &q[7] = *firstTarget;
-		io_FormatTextBuffer(buf, 0x9e);
-		secondTarget = d2_OpenTargetPicker(q, buf, zero, zero);
-		if (secondTarget == 0) {
+		else {
 			return zero;
 		}
 	}

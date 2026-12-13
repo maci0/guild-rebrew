@@ -198,7 +198,7 @@ int d2_AppendPlaceholderMarkup(int id)
 				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
 				}
-				if (e < 0) {
+				if (e <= -1) {
 					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				else {

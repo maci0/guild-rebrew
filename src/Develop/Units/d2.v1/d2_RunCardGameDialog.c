@@ -89,7 +89,7 @@ int d2_RunCardGameDialog(void)
                 io_FormatTextBuffer(prompt, 0x4263);
                 if (d2_ShowModalMessageBox(prompt, 0x101)) d2_DialogCloseRequested = 1;
             }
-            if (D((CARDGAME_CONTROLS + 0x14)) == D(CARDGAME_SELECTED_ACTION)) {
+            if (D(CARDGAME_SELECTED_ACTION) == D((CARDGAME_CONTROLS + 0x14))) {
                 d2_SetFormVisibility(D(CARDGAME_CONTROLS), 0);
                 d2_ShowPokerHandsDialog();
                 d2_SetFormVisibility(D(CARDGAME_CONTROLS), 1);
