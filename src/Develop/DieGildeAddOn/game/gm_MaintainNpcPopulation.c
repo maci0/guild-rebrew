@@ -32,10 +32,10 @@ int gm_IsNpcEntityState(void*);
 /* ADDRESS: GOLDDE 0x004eb300 */
 void gm_MaintainNpcPopulation(void)
 {
-	unsigned char* s;
-	unsigned char* e;
 	ENTITY_SLOT* p;
 	ENTITY_SLOT* q;
+	unsigned char* s;
+	unsigned char* e;
 	int active;
 	int count;
 	int top;
@@ -45,72 +45,93 @@ void gm_MaintainNpcPopulation(void)
 	int val;
 	int syncVal;
 	int initFlag;
+	unsigned char stateF;
 
-	active = 0;
 	count = 0;
 	top = 0;
-	for (s = g_slot_table; (int) s < ADDR_85A0A0; s += 0x21c) {
-		if (*(short*) s != -1 && s[8])
+	active = 0;
+	s = g_slot_table;
+	do {
+		if (*(short*) s != -1 && s[8]) {
 			active++;
-	}
-	for (s = g_slot_table + 2; (int) s < ADDR_85A0A2; s += 0x21c) {
-		e = s - 2;
-		if (*(short*) e == -1 || !s[6] || s[0] != 3)
-			continue;
-		if ((((gm_RandomMod(4) & 0xffff) + 0x2c <= *(unsigned short*) (s + 8)) || 652.8f <= (float) active)
-		    && !s[0x164] && !s[0x166] && !s[0x167]) {
-			if (gm_IsEntityOrphaned(e)) {
-				val = (-(*(float*) (s + 0x1a) + 1.0f));
-				gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
-				active--;
-			}
 		}
-	}
-	for (s = g_slot_table + 2; (int) s < ADDR_85A0A2; s += 0x21c) {
-		e = s - 2;
-		if (*(short*) e == -1 || s[6] <= 1)
+	} while ((int) (s += 0x21c) < ADDR_85A0A0);
+	e = g_slot_table + 2;
+	do {
+		s = e - 2;
+		if (*(short*) s == -1 || !s[8] || s[2] != 3) {
 			continue;
+		}
+		if ((*(unsigned short*) (s + 10) < ((gm_RandomMod(4) & 0xffff) + 0x2c)) && (float) active < 652.8f) {
+			continue;
+		}
+		if (!s[0x166] && !s[0x168] && !s[0x169] && gm_IsEntityOrphaned(s)) {
+			handle = *(unsigned short*) s;
+			val = (-(*(float*) (s + 0x1c) + 1.0f));
+			gm_ApplyEntityHealthDelta(handle, val);
+			active--;
+		}
+	} while ((int) (e += 0x21c) < ADDR_85A0A2);
+	stateF = 15;
+	e = g_slot_table + 2;
+	do {
+		p = (ENTITY_SLOT*) (e - 2);
+		if (*(short*) p == -1 || ((unsigned char*) p)[8] <= 1) {
+			continue;
+		}
 		if ((float) active > 652.8f) {
-			if (s[0] == 8) {
-				p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
-				q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-				if ((!p || p->entity_state.u8 == 0x0f) && (!q || q->entity_state.u8 == 0x0f)) {
-					if (gm_IsEntityOrphaned(e)) {
-						val = (-(*(float*) (s + 0x1a) + 1.0f));
-						gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
+			if (((unsigned char*) p)[2] == 8) {
+				s = (unsigned char*) gm_LookupEntityRecordById(*(int*) ((unsigned char*) p + 0x60));
+				q = gm_LookupEntityRecordById(*(int*) ((unsigned char*) p + 0x64));
+				if ((!s || ((ENTITY_SLOT*) s)->entity_state.u8 == stateF) && (!q || q->entity_state.u8 == stateF)) {
+					if (gm_IsEntityOrphaned((unsigned char*) p)) {
+						handle = *(unsigned short*) p;
+						val = (-(*(float*) ((unsigned char*) p + 0x1c) + 1.0f));
+						gm_ApplyEntityHealthDelta(handle, val);
 						active--;
 					}
 					continue;
 				}
 			}
 		}
-		if (s[0] == 8 && !gm_CheckEntityAgeLimit(*(unsigned short*) e)) {
-			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
-			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((p && p->entity_state.u8 != 0x0f) || (q && q->entity_state.u8 != 0x0f))
+		if (((unsigned char*) p)[2] == 8 && !((int (*)(short)) gm_CheckEntityAgeLimit)(*(short*) p)) {
+			s = (unsigned char*) gm_LookupEntityRecordById(*(int*) ((unsigned char*) p + 0x60));
+			q = gm_LookupEntityRecordById(*(int*) ((unsigned char*) p + 0x64));
+			if ((s && ((ENTITY_SLOT*) s)->entity_state.u8 != stateF) || (q && q->entity_state.u8 != stateF)) {
 				continue;
+			}
 			syncVal = 3;
 			initFlag = 2;
-			cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
-			cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase), &syncVal);
-			if (s[0xb] < 2)
-				cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase + 0xb), &initFlag);
+			cm_BeginPacketFieldDelta(p, *(int*) ((unsigned char*) p + 4));
+			s = e - 2;
+			cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase + 2), &syncVal);
+			if (s[13] < 2) {
+				cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase + 0xd), &initFlag);
+			}
 			cm_SendSetAttribute();
-			cm_RequestTransferCurrencyNoKill(*(int*) (e + 4), -1, gm_ActiveTownIndex,
-				((gm_RandomMod(0x800) & 0xffff) + 0x800) * initFlag * 0x20);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (s + 4),
+				-1,
+				gm_ActiveTownIndex,
+				((gm_RandomMod(0x800) & 0xffff) + 0x800) * initFlag * 0x20
+			);
 			count++;
 			continue;
 		}
-		if (gm_IsNpcEntityState(e)) {
+		if (gm_IsNpcEntityState(p)) {
 			count++;
-			if (*(int*) (e + 0x1f0))
+			if (*(int*) ((unsigned char*) p + 0x1f0)) {
 				top++;
+			}
 		}
-	}
+	} while ((int) (e += 0x21c) < ADDR_85A0A2);
 	if (top < 6 && !(unsigned short) gm_RandomMod(4)) {
 		handle = cm_RequestAllocSpieler(0x10, -1, -1, gm_RandomMod(4) + 0x10, -1, 0, 0, 0);
 		if (handle != -1) {
-			while (!cm_GetCommandStatus(handle)) {
+			while (1) {
+				if (cm_GetCommandStatus(handle)) {
+					break;
+				}
 				cm_StepCommandQueue();
 			}
 		}
@@ -121,20 +142,32 @@ void gm_MaintainNpcPopulation(void)
 			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex, val);
 		}
 	}
-	if ((float) active <= 652.8f) {
-		if (count < 0x1e)
+	if (!((float) active > 652.8f)) {
+		if (count < 0x1e) {
 			val = (0x28 - count) / 2;
-		else if (count < 0x28)
+		}
+		else if (count < 0x28) {
 			val = (gm_RandomMod(2) & 0xffff) + 1;
-		else
+		}
+		else {
 			val = 0;
-		while (val > 0) {
-			rnd2 = gm_RandomMod(2);
-			passes = gm_RandomMod(0xc);
-			handle = cm_RequestAllocSpieler(3, -1, -1, 0x14, -1,
-				gm_GetRangeStatId((passes & 0xffff) + 1, (rnd2 & 0xffff) + 1), 0, 2);
+		}
+		for (count = val; count > 0; count--) {
+			handle = cm_RequestAllocSpieler(
+				3,
+				-1,
+				-1,
+				0x14,
+				-1,
+				gm_GetRangeStatId((gm_RandomMod(0xc) & 0xffff) + 1, (gm_RandomMod(2) & 0xffff) + 1),
+				0,
+				2
+			);
 			if (handle != -1) {
-				while (!cm_GetCommandStatus(handle)) {
+				while (1) {
+					if (cm_GetCommandStatus(handle)) {
+						break;
+					}
 					cm_StepCommandQueue();
 				}
 			}
@@ -142,13 +175,12 @@ void gm_MaintainNpcPopulation(void)
 				syncVal = (gm_RandomMod(0xc) & 0xffff) + 10;
 				handle = cm_GetCommandResult(handle);
 				passes = gm_RandomMod(0x400);
-				cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex,
-					((passes & 0xffff) + 0x400) * 0x40);
+				val = ((passes & 0xffff) + 0x400) * 0x40;
+				cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex, val);
 				cm_BeginPacketFieldDelta(handle, *(int*) (handle + 4));
 				cm_AppendCommandSyncField(1, 1, (handle - cm_PacketDeltaBase + 0x167), &syncVal);
 				cm_SendSetAttribute();
 			}
-			val--;
 		}
 	}
 }

@@ -58,8 +58,8 @@ void he_RunCityPopulationEvent(char* p)
 	int v38;
 	BUILDING_RECORD* ent;
 	char* obj;
-	int found;
 	int n;
+	int found;
 	int i;
 	int key;
 	int idx;
@@ -68,6 +68,7 @@ void he_RunCityPopulationEvent(char* p)
 	int v;
 	float f;
 
+	idx = -1;
 	state = ((HE_ACTION_RECORD*) p)->f_70;
 	if (state == -1 || state == -2) {
 		he_FreeAction(p);
@@ -95,7 +96,7 @@ void he_RunCityPopulationEvent(char* p)
 			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(2, p);
 			return;
 		}
-		if (0.3 < ts[3]) {
+		else if (0.3 < ts[3]) {
 			*(float*) (p + 0xb0) = fabs((ts[9] + 1.0f) * *(float*) (p + 0xb0));
 			((HE_ACTION_RECORD*) p)->f_b4.f32 = fabs(((HE_ACTION_RECORD*) p)->f_b4.f32);
 			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
@@ -107,17 +108,17 @@ void he_RunCityPopulationEvent(char* p)
 	case 2:
 		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
-inc_anim7:
+		inc_anim7:
 			((HE_ACTION_RECORD*) p)->f_58 += 1;
-anim7:
+		anim7:
 			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(7, p);
 			return;
 		}
 		f = gm_RandomFloat01();
 		if (f > *(float*) (p + 0xb0)) {
-			((HE_ACTION_RECORD*) p)->f_b8 = -1;
-			((HE_ACTION_RECORD*) p)->f_b8 = cm_RequestAllocSpieler(0xff, -1, -1,
-				gm_RandomMod(0xc) + 0xf, -1, 0, 0, 2);
+			((HE_ACTION_RECORD*) p)->f_b8 = idx;
+			((HE_ACTION_RECORD*) p)->f_b8 =
+				cm_RequestAllocSpieler(0xff, idx, idx, gm_RandomMod(0xc) + 0xf, -1, 0, 0, 2);
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0, 1);
 			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(3, p);
@@ -128,7 +129,13 @@ anim7:
 		gm_AddTime(p + 0x52, 1, 0, 0);
 		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(2, p);
 		return;
-	case 3:
+	case 3: {
+		int n;
+		int found;
+		int v;
+		int i;
+		BUILDING_RECORD* ent;
+		int type;
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_b8) == 0) {
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0, 1);
@@ -137,11 +144,12 @@ anim7:
 		}
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_b8) == 2) {
 			gm_AddTime(p + 0x52, 1, 0, 0);
-			((HE_ACTION_RECORD*) p)->f_b8 = -1;
+			((HE_ACTION_RECORD*) p)->f_b8 = idx;
 			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
 			return;
 		}
-		obj = cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_b8);
+		idx = (int) cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_b8);
+		obj = (char*) idx;
 		v38 = 0;
 		v34 = gm_RandomMod(2) & 0xffff;
 		if (obj == 0) {
@@ -153,12 +161,14 @@ anim7:
 		found = 0;
 		n = 0x100;
 		v = (unsigned short) gm_RandomMod(0x100);
-		while (n != 0) {
+		while (1) {
+			if (n == 0) {
+				break;
+			}
 			ent = (BUILDING_RECORD*) (lpGebaeudeINST + v * 0xa9);
 			type = ent->type.u8;
-			if ((char)((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category == 1 &&
-			    gm_GetBuildingSlotLimits(type, limits) != 0 &&
-			    ent->f_65.u8 < (unsigned short) limits[0]) {
+			if ((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[type].category == 1 &&
+				gm_GetBuildingSlotLimits(type, limits) != 0 && ent->f_65.u8 < (unsigned short) limits[0]) {
 				found = 1;
 			}
 			n--;
@@ -167,8 +177,9 @@ anim7:
 				break;
 			}
 		}
-		if (found)
+		if (found) {
 			cm_RequestSetWohnsitz(*(int*) (obj + 4), ent->entity_id.s32);
+		}
 		i = gm_RandomMod(0x32);
 		cm_RequestTransferCurrencyNoKill(*(int*) (obj + 4), -1, gm_ActiveTownIndex, ((i & 0xffff) + 0x33) * 0x20);
 		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 4));
@@ -180,21 +191,26 @@ anim7:
 		((HE_ACTION_RECORD*) p)->f_ac.s32 += 1;
 		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
 		return;
-	case 6:
+	}
+	case 6: {
+		int type;
+		int v;
+		int n;
+		int key;
 		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
 			goto inc_anim7;
 		}
 		f = gm_RandomFloat01();
 		if (f > *(float*) (p + 0xb0)) {
-			v = (unsigned short) gm_RandomMod(0x300);
+			type = 0xffff;
+			v = gm_RandomMod(0x300) & type;
 			n = 0x300;
 			do {
 				key = v * 0x21c;
-				if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
-				    *(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
-				    *(key + (char*) gm_SlotTableKindView) == 0 &&
-				    *(int*) (key + CITY_EVENT_SLOT_16C) == 0) {
+				if (*(unsigned short*) (key + gm_EntitySlotTable) != type &&
+					*(char*) (key + CITY_EVENT_SLOT_008) != 0 && *(key + (char*) gm_SlotTableKindView) == 0 &&
+					*(int*) (key + CITY_EVENT_SLOT_16C) == 0) {
 					gm_ApplyEntityHealthDelta(v, -2000);
 					((HE_ACTION_RECORD*) p)->f_ac.s32 += 1;
 					break;
@@ -202,7 +218,7 @@ anim7:
 				n--;
 				v = (v + 1) % 0x300;
 			} while (n != 0);
-			((HE_ACTION_RECORD*) p)->f_b8 = -1;
+			((HE_ACTION_RECORD*) p)->f_b8 = idx;
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0x1e, 0);
 			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
@@ -213,26 +229,36 @@ anim7:
 		gm_AddTime(p + 0x52, 1, 0, 0);
 		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
 		return;
-	case 7:
-		v = (unsigned short) gm_RandomMod(0x300);
+	}
+	case 7: {
+		int i;
+		BUILDING_RECORD* ent;
+		int found;
+		int maskv;
+		int v;
+		int n;
+		int idx;
+		int type;
+		int key;
+		maskv = 0xffff;
+		v = gm_RandomMod(0x300) & maskv;
 		n = 0x300;
 		do {
 			key = v * 0x21c;
-			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
-			    *(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
-			    ((*(key + (char*) gm_SlotTableKindView) == 0 &&
-			      *(int*) (key + CITY_EVENT_SLOT_170) == 0) ||
-			     (*(key + (char*) gm_SlotTableKindView) == 1 &&
-			      *(int*) (key + CITY_EVENT_SLOT_170) == 0))) {
+			if (*(unsigned short*) (key + gm_EntitySlotTable) != maskv && *(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
+				((*(key + (char*) gm_SlotTableKindView) == 0 && *(int*) (key + CITY_EVENT_SLOT_170) == 0) ||
+				 (*(key + (char*) gm_SlotTableKindView) == 1 && *(int*) (key + CITY_EVENT_SLOT_170) == 0))) {
 				found = 0;
 				i = 0x100;
 				idx = (unsigned short) gm_RandomMod(0x100);
-				while (i != 0) {
+				while (1) {
+					if (i == 0) {
+						break;
+					}
 					ent = (BUILDING_RECORD*) (lpGebaeudeINST + idx * 0xa9);
 					type = ent->type.u8;
-					if ((char)((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category == 1 &&
-					    gm_GetBuildingSlotLimits(type, limits) != 0 &&
-					    ent->f_65.u8 < (unsigned short) limits[0]) {
+					if ((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[type].category == 1 &&
+						gm_GetBuildingSlotLimits(type, limits) != 0 && ent->f_65.u8 < (unsigned short) limits[0]) {
 						found = 1;
 					}
 					i--;
@@ -242,7 +268,7 @@ anim7:
 					}
 				}
 				if (found != 0) {
-					cm_RequestSetWohnsitz(*(int*) (key + gm_EntityIdField), ent->entity_id.s32);
+					cm_RequestSetWohnsitz(*(int*) (v * 0x21c + gm_EntityIdField), ent->entity_id.s32);
 				}
 				break;
 			}
@@ -265,6 +291,7 @@ anim7:
 			return;
 		}
 		goto anim7;
+	}
 	default:
 		return;
 	}
