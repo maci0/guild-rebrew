@@ -57,7 +57,7 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 		return gm_GetElapsedMinutes((TimeKey*) start, (TimeKey*) end);
 	}
 	if (building != 0) {
-		if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) building].category == 0x1d) {
+		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) building].category == 0x1d) {
 			return gm_GetElapsedMinutes((TimeKey*) start, (TimeKey*) end);
 		}
 	}
@@ -68,11 +68,13 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 	i = t.day;
 	n = end->day;
 	if (i < n) {
-		acc = (f2 * 60.0f - (float) (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f));
+		res1 = (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f);
+		acc = (f2 * 60.0f - (float) res1);
 		++t.day;
 		sim_SetSyncParams((int) &t, (int) f1, 0, 0);
 		i = t.day;
-	} else {
+	}
+	else {
 		acc = 0;
 	}
 	if (i < n) {
@@ -82,6 +84,8 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 			acc = ((double) acc + d);
 		} while (--k != 0);
 	}
-	res1 = (int) CLAMPF((float) (end->min + end->hour * 60), f1 * 60.0f, f2 * 60.0f);
-	return acc - (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f) + res1;
+	idx = end->min + end->hour * 60;
+	res1 = (int) CLAMPF((float) idx, f1 * 60.0f, f2 * 60.0f);
+	idx = (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f);
+	return acc - idx + res1;
 }

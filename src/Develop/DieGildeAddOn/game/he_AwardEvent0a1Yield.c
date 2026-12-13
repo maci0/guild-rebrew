@@ -35,14 +35,14 @@ void he_AwardEvent0a1Yield(char* entity)
 	Slot57ceb0 slots[4];
 	Counts57ceb0 counts;
 	int handles[4];
-	unsigned short* p;
 	ENTITY_SLOT* ownerRec;
+	unsigned short* p;
 	char* item;
-	int id;
 	int n;
 	int queued;
 	int i;
 	void* resolvedTarget;
+	Slot57ceb0* sp;
 
 	ownerRec = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->owner);
 	if (ownerRec == 0) {
@@ -52,54 +52,55 @@ void he_AwardEvent0a1Yield(char* entity)
 	if (resolvedTarget == 0) {
 		return;
 	}
+	p = (unsigned short*) (entity + 0xc8);
 	memset(slots, 0, sizeof(slots));
 	n = 0;
-	p = (unsigned short*) (entity + 0xc8);
-	for (i = 0; i < 4; i++) {
+	sp = slots;
+	for (i = 4; i != 0; i--) {
 		if (*p != 0) {
-			slots[n].id = *p;
+			sp->id = *p;
 			n++;
+			sp++;
 		}
 		p++;
 	}
 	if (n != 0) {
-		gm_CheckEntityObjectSlots((char *) ownerRec, n, slots, &counts);
+		gm_CheckEntityObjectSlots((char*) ownerRec, n, slots, &counts);
 		queued = 0;
-		p = (unsigned short*) (entity + 0xc8);
-		for (i = 0; i < n; i++) {
+		for (sp = slots, p = (unsigned short*) (entity + 0xc8); n > 0; p++, sp++, n--) {
 			if (*p != 0) {
-				id = *p;
-				item = slots[i].item;
+				item = sp->item;
 				if (item != 0) {
-					if (*(int*) (item + 0xe) < 3) {
-						handles[queued++] = id;
-						cm_SendSellObjekt(ownerRec->entity_id.s32, -1, id, 1, gm_ActiveTownIndex, 0);
-						goto next;
+					if (*(int*) (item + 0xe) >= 3) {
+						((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(*p, gm_ActiveTownIndex);
 					}
-					((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
-					goto next;
+					else {
+						cm_SendSellObjekt(
+							ownerRec->entity_id.s32,
+							-1,
+							handles[queued++] = *p,
+							1,
+							gm_ActiveTownIndex,
+							0
+						);
+					}
 				}
-				if (counts.total < 6) {
+				else if (counts.total >= 6) {
+					((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(*p, gm_ActiveTownIndex);
+				}
+				else {
 					counts.total++;
-					handles[queued++] = id;
-					cm_SendSellObjekt(ownerRec->entity_id.s32, -1, id, 1, gm_ActiveTownIndex, 0);
-					goto next;
+					cm_SendSellObjekt(ownerRec->entity_id.s32, -1, handles[queued++] = *p, 1, gm_ActiveTownIndex, 0);
 				}
-				((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			}
-next:
-			p++;
 		}
 		if (queued != 0) {
 			io_FormatTextBuffer(msg, 0x41f2, *(unsigned int*) (entity + 0xac));
-		}
-		else {
-			io_FormatTextBuffer(msg, 0x41f1, *(unsigned int*) (entity + 0xac));
+			goto done_format;
 		}
 	}
-	else {
-		io_FormatTextBuffer(msg, 0x41f1, *(unsigned int*) (entity + 0xac));
-	}
+	io_FormatTextBuffer(msg, 0x41f1, *(unsigned int*) (entity + 0xac));
+done_format:
 	cm_RequestTransferCurrencyNoKill(ownerRec->entity_id.s32, -1, gm_ActiveTownIndex, *(unsigned int*) (entity + 0xac));
 	io_FormatTextBuffer(buf, 0x41f0, resolvedTarget, msg);
 	he_PostEntityMessage(ownerRec->entity_id.s32, -1, buf, 0, 0x5ff, 0);
