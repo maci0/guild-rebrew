@@ -23,7 +23,8 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 
 	if (p4 == 0) {
 		base = 1.0f;
-	} else {
+	}
+	else {
 		base = p4->severity;
 	}
 	{
@@ -31,49 +32,57 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 		v9 = (float) bonus + base;
 		v9 = (*(float*) (s + 0x10c) - 2.0f) * v9;
 	}
-	*o1 = 0.0f;
-	*o0 = 0.0f;
 	method = &am_Methods[idx];
-	if ((unsigned char) method->flags & *(unsigned char*) (s + 0x218)) {
+	*o0 = 0.0f;
+	*o1 = 0.0f;
+	if (*(unsigned char*) (s + 0x218) & (unsigned char) method->flags) {
 		v10 = flt_40_0;
 		v8 = flt_50_0;
 		found = 1;
-	} else {
+	}
+	else {
 		v10 = flt_50_0;
 		v8 = flt_100_0;
 		found = 0;
 	}
-	t = (char*) &method->effects[0].value;
-	for (i = 0; !found && i < 4; i++) {
-		if (*(t - 4) == s[0x130]
-			&& *(float*) t > 0.0f) {
-			found = 1;
+	i = 0;
+	if (!found) {
+		t = (char*) &method->effects[0].value;
+		while (!found && i < 4) {
+			if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
+				found = 1;
+			}
+			i++;
+			t += 8;
 		}
-		t += 8;
 	}
-	t = (char*) &method->other_effects[0].value;
-	for (i = 0; !found && i < 4; i++) {
-		if (*(t - 4) == s[0x130]
-			&& *(float*) t > 0.0f) {
-			found = 1;
+	i = 0;
+	if (!found) {
+		t = (char*) &method->other_effects[0].value;
+		while (!found && i < 4) {
+			if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
+				found = 1;
+			}
+			i++;
+			t += 8;
 		}
-		t += 8;
 	}
 	t = (char*) method->effects;
 	for (i = 4; i != 0; i--) {
 		if (*(float*) (t + 4) > 0.0f) {
 			if (*(unsigned char*) t == *(unsigned char*) (s + 0x130)) {
-				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc)
-					* *(float*) (t + 4)) / (v10 + v9);
-			} else {
-				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc)
-					* *(float*) (t + 4)) / (v8 + v9);
+				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc) * *(float*) (t + 4)) / (v10 + v9);
 			}
-		} else {
+			else {
+				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc) * *(float*) (t + 4)) / (v8 + v9);
+			}
+		}
+		else {
 			contribution = *(float*) (t + 4);
 			if (*(unsigned char*) t == *(unsigned char*) (s + 0x130)) {
 				contribution = contribution / v10;
-			} else {
+			}
+			else {
 				contribution = contribution / v8;
 			}
 			contribution = contribution * *(float*) (s + (*(unsigned char*) t + 0xc) * 0xc);
@@ -81,17 +90,20 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 		*o0 += contribution;
 		if (*(float*) (t + 0x44) > 0.0f) {
 			if (*(unsigned char*) (t + 0x40) == *(unsigned char*) (s + 0x130)) {
-				contribution = (*(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc)
-					* *(float*) (t + 0x44)) / (v10 + v9);
-			} else {
-				contribution = (*(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc)
-					* *(float*) (t + 0x44)) / (v8 + v9);
+				contribution =
+					(*(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc) * *(float*) (t + 0x44)) / (v10 + v9);
 			}
-		} else {
+			else {
+				contribution =
+					(*(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc) * *(float*) (t + 0x44)) / (v8 + v9);
+			}
+		}
+		else {
 			contribution = *(float*) (t + 0x44);
 			if (*(unsigned char*) (t + 0x40) == *(unsigned char*) (s + 0x130)) {
 				contribution = contribution / v10;
-			} else {
+			}
+			else {
 				contribution = contribution / v8;
 			}
 			contribution = contribution * *(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc);
