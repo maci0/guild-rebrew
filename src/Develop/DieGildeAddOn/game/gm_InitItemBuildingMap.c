@@ -28,8 +28,8 @@ void gm_InitItemBuildingMap(void)
 	int base;
 	int count;
 	int idx;
-	int value;
 	unsigned short id;
+	unsigned short* ids;
 
 	memset(KIND_BUILDING, 0, 25 * sizeof(int));
 	for (i = 0; i < ITEM_COUNT; i++) {
@@ -52,44 +52,46 @@ void gm_InitItemBuildingMap(void)
 	for (i = 0; i < BUILDING_COUNT; i++, p += BUILDING_STRIDE) {
 		key = p[0];
 		if (key != last) {
-			last = key;
 			pos = 0;
+			last = key;
 			run = 0;
 			if (i < BUILDING_COUNT) {
-				q = p;
-				for (j = i; j < BUILDING_COUNT && q[0] == key; j++) {
-					run++;
-					q += BUILDING_STRIDE;
-				}
+				for (j = i, q = p; j < BUILDING_COUNT && q[0] == key; q += BUILDING_STRIDE, run++, j++)
+					;
 			}
-		} else {
+		}
+		else {
 			pos++;
 		}
-		for (k = 0; k < p[0x22]; k++) {
-			id = ((unsigned short*) (p + 0x23))[k];
+		ids = (unsigned short*) (p + 0x23);
+		for (k = 0; k < p[0x22]; k++, ids++) {
+			id = *ids;
 			if (id == 0xffff) {
 				continue;
 			}
 			idx = id & 0x7fff;
 			base = KIND_BUILDING[(unsigned char) g_item_def_table[idx * ITEM_STRIDE + 0x21]];
-			q = (unsigned char*) g_entity_type_table + base * BUILDING_STRIDE;
-			key2 = q[0];
+			key2 = ((unsigned char*) g_entity_type_table + base * BUILDING_STRIDE)[0];
 			count = 0;
 			if (base < BUILDING_COUNT) {
-				for (j = base; j < BUILDING_COUNT && q[0] == key2; j++) {
-					count++;
-					q += BUILDING_STRIDE;
-				}
+				for (j = base, q = (unsigned char*) g_entity_type_table + base * BUILDING_STRIDE;
+					 j < BUILDING_COUNT && q[0] == key2;
+					 count++, j++, q += BUILDING_STRIDE)
+					;
 			}
-			value = base + count * pos / run;
-			if (value < ITEM_BEST[idx]) {
-				ITEM_BEST[idx] = value;
+			base += count * pos / run;
+			if (base < ITEM_BEST[idx]) {
+				ITEM_BEST[idx] = base;
 			}
 		}
 	}
-	for (i = 0; i < ITEM_COUNT; i++) {
-		if (ITEM_BEST[i] == BUILDING_COUNT) {
-			ITEM_BEST[i] = KIND_BUILDING[(unsigned char) g_item_def_table[i * ITEM_STRIDE + 0x21]];
+	p = (unsigned char*) ITEM_BEST;
+	q = (unsigned char*) g_item_def_table + 0x21;
+	while ((int) p < (int) ITEM_BEST + ITEM_COUNT * sizeof(int)) {
+		if (((int*) p)[0] == BUILDING_COUNT) {
+			((int*) p)[0] = KIND_BUILDING[(unsigned char) *q];
 		}
+		p += sizeof(int);
+		q += ITEM_STRIDE;
 	}
 }
