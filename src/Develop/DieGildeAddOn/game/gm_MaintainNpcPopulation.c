@@ -115,8 +115,8 @@ void gm_MaintainNpcPopulation(void)
 			}
 		}
 		if (cm_GetCommandStatus(handle) == 1) {
-			count++;
 			handle = cm_GetCommandResult(handle);
+			count++;
 			val = ((gm_RandomMod(0x2000) & 0xffff) + 10000) * 0x40;
 			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex, val);
 		}

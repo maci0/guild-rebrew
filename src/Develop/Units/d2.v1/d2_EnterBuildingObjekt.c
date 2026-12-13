@@ -94,8 +94,8 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 				if (g_1043690[n * 988 + 5] != 0) {
 					init_LoadObjektScene(*(unsigned short*) d2_EnteredBuildingObjekt);
 				}
-				sv_SelectedBuilding = old;
 				d2_InsideBuildingActive = 1;
+				sv_SelectedBuilding = old;
 				d2_SceneOverlayModalCount = saved;
 			}
 			main_ExitToFrameHandler(ENTER_BUILDING_HUD);

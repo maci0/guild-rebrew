@@ -18,8 +18,7 @@ int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
 		mn[1] = 1e10f;
 		mn[2] = 1e10f;
 		mx[0] = -1e10f;
-		mx[1] = -1e10f;
-		mx[2] = -1e10f;
+		mx[2] = mx[1] = -1e10f;
 		slot = (int*) (node + 0x390);
 		i = 3;
 		do {

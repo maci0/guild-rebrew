@@ -42,9 +42,9 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	*&slot->clip_left = d2_ClipLeft;
 	*&slot->y = y;
 	*&slot->clip_top = d2_ClipTop;
-	*&slot->clip_bottom = d2_ClipBottom;
-	*&slot->mode = 2;
 	*&slot->font = d2_DefaultFont;
+	*&slot->mode = 2;
+	*&slot->clip_bottom = d2_ClipBottom;
 	d2_AddRefcount(n);
 	kind = *&slot->kind;
 	if (kind == 8) {

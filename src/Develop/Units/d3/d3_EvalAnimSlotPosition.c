@@ -104,9 +104,9 @@ void d3_EvalAnimSlotPosition(Cam* cam, PathState* ps, int segmentIndex, int segm
 		cur = &segs[ps->a];
 		p[0] = cur->sx;
 		p[1] = cur->sy;
-		p[2] = cur->sz;
-		d[0] = segs[ps->b].sx - p[0];
 		d[1] = segs[ps->b].sy - p[1];
+		d[0] = segs[ps->b].sx - p[0];
+		p[2] = cur->sz;
 		d[2] = segs[ps->b].sz - p[2];
 		t = (float) ps->c / (float) cur->len;
 		p[0] += d[0] * t;

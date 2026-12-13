@@ -125,9 +125,9 @@ void d3_UpdateCameraAtScreenEdges(void)
 		}
 		d3_CameraHorizontalIndex = 0;
 		if (idx == 0) {
-			cur[0] = *(int*) (d3_ActiveCamera + 0x5c);
-			cur[1] = *(int*) (d3_ActiveCamera + 0x60);
 			next[1] = *(int*) (d3_ActiveCamera + 0x94);
+			cur[1] = *(int*) (d3_ActiveCamera + 0x60);
+			cur[0] = *(int*) (d3_ActiveCamera + 0x5c);
 			next[0] = *(int*) (d3_ActiveCamera + 0x90);
 			cur[2] = *(int*) (d3_ActiveCamera + 0x64);
 			next[2] = *(int*) (d3_ActiveCamera + 0x98);

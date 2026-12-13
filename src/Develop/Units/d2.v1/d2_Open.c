@@ -26,6 +26,11 @@ extern float d2_UiCenterScale;
 extern float flt_0_00125;
 extern signed char d2_ResourceResolutionTier;
 extern int d2_ScreenHalfWidth;
+extern int d2_ScreenHalfHeight;
+extern int d2_DirtyMaxX;
+extern int d2_DirtyMaxY;
+extern int d2_DirtyMinX;
+extern int d2_DirtyMinY;
 extern SCENE_RESOURCE* d2_BlackTexture;
 extern int d2_WinIconsResourceId;
 extern int d2_SliderInputResourceId;
@@ -176,11 +181,11 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	*(int*) d2_Controls = 0;
 	*(int*) OPEN_RESOURCES = 0;
 	OPEN_Z_ORDER[0] = 0;
-	*(int*) 0xfb9060 = 0;
-	*(int*) 0xfb9064 = 0;
-	*(int*) 0xfb9068 = 0;
+	d2_DirtyMaxX = 0;
+	d2_DirtyMaxY = 0;
+	d2_DirtyMinX = 0;
 	memset(d2_OverlaySprites, 0, 0x80);
-	*(int*) 0xfb906c = 0;
+	d2_DirtyMinY = 0;
 	for (i = 0; i < 0x30; i++) {
 		*(int*) ((char*) d2_Forms + i * 0x2ac) = i;
 	}
@@ -236,7 +241,7 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	d2_SetClipRect(0, 0, a1, screenHeight);
 
 	d2_ScreenHalfWidth = OPEN_SCREEN_HEIGHT / 2;
-	*(int*) 0xf8f088 = OPEN_SCREEN_WIDTH / 2;
+	d2_ScreenHalfHeight = OPEN_SCREEN_WIDTH / 2;
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[2] = OPEN_SCREEN_WIDTH;

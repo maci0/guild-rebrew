@@ -168,8 +168,8 @@ void d2_RunGraveyardPickerDialog(
 				if (*ip == d2_CurrentElementId && i != st.type) {
 					selft = 0;
 					st.type = i;
-					cur = -1;
 					st.selected = 0;
+					cur = -1;
 					flags |= 7;
 					found = 1;
 				}

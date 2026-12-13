@@ -60,6 +60,35 @@ int d2_ChooseTutorial(void);
 void d2_ShowGameOptions(void);
 extern unsigned char io_LastKeyScancode;
 extern int io_LeftButtonPressed;
+extern char str_s_s_2[];
+extern char str_BLACK[];
+extern char str_A_ALLGEMEIN[];
+extern char str_Stadtname[];
+extern char str_Unknown[];
+extern char main_GfxPath[];
+extern unsigned char gm_PlayerCount;
+extern char main_CitiesDataPath[];
+extern char str_scenes_ChooseCity_Europa_ed3[];
+extern char str_scenes_ChooseCity_ed3[];
+extern int d2_SuppressOverlay;
+extern int main_FrameLoopDepth;
+extern int d2_DialogCloseRequested;
+extern int main_BaseFrameLoopDepth;
+extern unsigned char gm_ClientModeFlags;
+extern int msx_MusicEnabled;
+extern int main_ExitGameLoopFlag;
+extern int main_PendingGfxApply;
+extern int main_QuitRequested;
+extern char d2_SelectedPlayerName[];
+extern char d2_MenuPlayerSetup[];
+extern int main_LoopFlags;
+extern int d2_DirtyMaxX;
+extern int d2_DirtyMaxY;
+extern int d2_DirtyMinX;
+extern int d2_DirtyMinY;
+extern int d3_ViewportZFar;
+extern int d3_ProjectionDist;
+extern int d3_ViewportZNear;
 
 /* ADDRESS: GOLD 0x005338c0 */
 void main_Menue(void)
@@ -87,44 +116,44 @@ void main_Menue(void)
 	io_PopQueuedInputState();
 	io_LastKeyScancode = 0;
 	evt_ResetCurrentContextId();
-	v4 = (char*)d2_CreateOverlaySprite(0, 0, (*(short*)0xfb9072), (*(short*)0xfb9070), 0x5fea18, 0, 1);
+	v4 = (char*)d2_CreateOverlaySprite(0, 0, (*(short*)&d2_ViewportWidth), (*(short*)&d2_ScreenHeight), (int)str_BLACK, 0, 1);
 	while ((*(unsigned char *)v4 & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
-	(*(int*)0x6ed9d4) = 1;
+	d2_SuppressOverlay = 1;
 	d3_SelectSceneContext(0, 0);
 	d3_ClearScene();
 	if (main_GetLanguageId() == 0) {
-		d3_LoadSceneStream((char*)0x624af4, 0, 0);
+		d3_LoadSceneStream(str_scenes_ChooseCity_ed3, 0, 0);
 	} else {
-		d3_LoadSceneStream((char*)0x624ad4, 0, 0);
+		d3_LoadSceneStream(str_scenes_ChooseCity_Europa_ed3, 0, 0);
 	}
 	main_DrainWindowMessages();
 	d3_SelectSceneContext(1, 0);
 	d3_ClearScene();
-	if (!d3_LoadSceneStream((char *)0x624cc0, 0, 0)) {
-		ReportClientMessage((char *)0x624c98);
+	if (!d3_LoadSceneStream("scenes/*spielerauswahl.ed3", 0, 0)) {
+		ReportClientMessage("main_Menue:Could not load 3D-scene...");
 	}
 	d3_SetViewportProjectionParams(
-		(*(short*)0xfb9072), (*(short*)0xfb9070), 0, 0,
-		(*(int*)0xfe73b4), (*(int*)0xfc2564), (*(int*)0xfc5348),
-		(*(short*)0xfb9072), (*(short*)0xfb9070));
-	(*(int*)0x6f22a4) = (*(int*)0x6f229c) + 1;
-	*(int*) &(*(unsigned char*)0x6f23f8) = 0;
+		(*(short*)&d2_ViewportWidth), (*(short*)&d2_ScreenHeight), 0, 0,
+		d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
+		(*(short*)&d2_ViewportWidth), (*(short*)&d2_ScreenHeight));
+	main_BaseFrameLoopDepth = main_FrameLoopDepth + 1;
+	*(int*) &gm_ClientModeFlags = 0;
 	v28 = 0x8c;
-	memset((void*)0x75e5a0, 0, v28);
-	(*(int*)0xfb9060) = (*(short*)0xfb9072);
-	(*(int*)0x6ed9d4) = 0;
-	(*(int*)0xfb9068) = 0;
-	(*(int*)0xfb9064) = 0;
-	(*(int*)0xfb906c) = (*(short*)0xfb9070);
+	memset(d2_MenuPlayerSetup, 0, v28);
+	d2_DirtyMaxX = (*(short*)&d2_ViewportWidth);
+	d2_SuppressOverlay = 0;
+	d2_DirtyMinX = 0;
+	d2_DirtyMaxY = 0;
+	d2_DirtyMinY = (*(short*)&d2_ScreenHeight);
 	d2_ResetDisplaySurface();
 	d2_DrawSpritesWithSurfaceRestore(0x797);
 	v29 = 0;
-	v15 = d2_LoadForm(0, 0, (char *)0x624c88);
+	v15 = d2_LoadForm(0, 0, "MENU\\MAIN_MENU");
 	d2_CenterForm(v15, 3);
 	d2_SetForm(v15, 0);
-	v5 = (*(int*)0x6ed938);
+	v5 = d2_CurrentWindowId;
 	b[4] = d2_AddStatusTextButton(0, *(int *)0x144134c, v5);
 	b[7] = d2_AddStatusTextButton(1, *(int *)0x1441330, v5);
 	b[10] = d2_AddStatusTextButton(2, *(int *)0x1449e24, v5);
@@ -137,26 +166,26 @@ void main_Menue(void)
 		b[1] = d2_AddStatusTextButton(6, (*(int*)0x1441340), v5);
 		v28 = d2_CreateRadioGroup(9, b[4], b[7], b[10], b[3], b[8], b[9], b[1], b[11], b[6]);
 	} else {
-		b[2] = d2_AddStatusTextButton(4, (int)(char *)0x624c70, v5);
-		b[5] = d2_AddStatusTextButton(5, (int)(char *)0x624c58, v5);
-		b[0] = d2_AddStatusTextButton(6, (int)(char *)0x624c48, v5);
+		b[2] = d2_AddStatusTextButton(4, (int)"Create Save with INI", v5);
+		b[5] = d2_AddStatusTextButton(5, (int)"Create Save for Network", v5);
+		b[0] = d2_AddStatusTextButton(6, (int)"Check Textfile", v5);
 		v28 = d2_CreateRadioGroup(9, b[4], b[7], b[10], b[3], b[8], b[2], b[5], b[11], b[6]);
 	}
-	if ((*(int*)0x6f2578) != 0) {
+	if (msx_MusicEnabled != 0) {
 		switch (rand() % 3) {
 		case 0:
-			*(int *)0x6f2418 = (int)msx_StartTrack((char *)0x624c04, 1);
+			*(int *)0x6f2418 = (int)msx_StartTrack("cd1\\Rittersleut.mp3", 1);
 			break;
 		case 1:
-			*(int *)0x6f2418 = (int)msx_StartTrack((char *)0x624c18, 1);
+			*(int *)0x6f2418 = (int)msx_StartTrack("cd1\\MauerUndTor.mp3", 1);
 			break;
 		case 2:
-			*(int *)0x6f2418 = (int)msx_StartTrack((char *)0x624c2c, 1);
+			*(int *)0x6f2418 = (int)msx_StartTrack("cd2\\KraeuterUndPhiolen.mp3", 1);
 			break;
 		}
 	}
 	d2_FreeOverlaySprite(v4);
-	d2_CreateOverlaySprite(0, 0, (*(short*)0xfb9072), (*(short*)0xfb9070), 0x5fea18, 0x5a, 10);
+	d2_CreateOverlaySprite(0, 0, (*(short*)&d2_ViewportWidth), (*(short*)&d2_ScreenHeight), (int)str_BLACK, 0x5a, 10);
 	io_LastKeyScancode = 0;
 	msx_SetAudioFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;
@@ -172,8 +201,8 @@ void main_Menue(void)
 				d2_NoOp541cb0();
 				gm_ResetHistoricalCursors();
 				if (d2_StartSinglePlayerChooseCity()) {
-					*(int*) &(*(unsigned char*)0x6f23f8) |= 1;
-					(*(int*)0x6f22a0) = 1;
+					*(int*) &gm_ClientModeFlags |= 1;
+					d2_DialogCloseRequested = 1;
 				} else {
 					goto label_53a8e3;
 				}
@@ -181,51 +210,51 @@ void main_Menue(void)
 				d2_ApplyElementEnabled(v5, 0);
 				if (d2_ChooseTutorial()) {
 					d2_InitDefaultMenueProfile();
-					*&(*(unsigned char*)0x6248a4) = 1;
-					strcpy(((char*)0x75dec0), (char*)0x624bf8);
-					*(int*) &(*(unsigned char*)0x6f23f8) = 0x89;
-					(*(int*)0x6f22a0) = 1;
+					gm_PlayerCount = 1;
+					strcpy(d2_SelectedPlayerName, "Tutorial");
+					*(int*) &gm_ClientModeFlags = 0x89;
+					d2_DialogCloseRequested = 1;
 				} else {
 label_53a8e3:
 					d2_ApplyElementEnabled(v5, 1);
 				}
 			} else if (d2_CurrentElementId == b[2]) {
 				d2_ApplyElementEnabled(v5, 0);
-				if (d2_OpenFileSelector(0x24087, 1, 0x624be0, 0x6248c0, 0x624bf0, v7)) {
-					sprintf(v8, (char *)0x5f320c, (char *)0x624590, v7);
-					read_profile((char *)0x62353c, (char *)0x62354c, (char *)0x623558, profileValueA, 0x60, v8);
+				if (d2_OpenFileSelector(0x24087, 1, (int)"$Z$[Load INI$]", (int)main_CitiesDataPath, (int)".INI", v7)) {
+					sprintf(v8, str_s_s_2, main_GfxPath, v7);
+					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, profileValueA, 0x60, v8);
 					main_LoadCitySelectionScene(profileValueA, 0);
 				}
 				goto label_53a8e3;
 			} else if (d2_CurrentElementId == b[5]) {
 				d2_ApplyElementEnabled(v5, 0);
-				if (d2_OpenFileSelector(0x24087, 1, 0x624be0, 0x6248c0, 0x624bf0, v10)) {
-					sprintf(v11, (char *)0x5f320c, (char *)0x624590, v10);
-					read_profile((char *)0x62353c, (char *)0x62354c, (char *)0x623558, profileValueB, 0x60, v11);
+				if (d2_OpenFileSelector(0x24087, 1, (int)"$Z$[Load INI$]", (int)main_CitiesDataPath, (int)".INI", v10)) {
+					sprintf(v11, str_s_s_2, main_GfxPath, v10);
+					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, profileValueB, 0x60, v11);
 					main_LoadCitySelectionScene(profileValueB, 1);
 				}
 				d2_ApplyElementEnabled(v5, 1);
 			} else if (d2_CurrentElementId == b[7]) {
 				d2_ApplyElementEnabled(v5, 0);
 				if (d2_ShowLoadGameMenu()) {
-					(*(int*)0x6f22a0) = 1;
+					d2_DialogCloseRequested = 1;
 				}
 				d2_ApplyElementEnabled(v5, 1);
 			} else if (d2_CurrentElementId == b[3]) {
 				d2_ApplyElementEnabled(v5, 0);
-				if (!d2_ShowChooseNetworkDialog()) {
-					d2_ApplyElementEnabled(v5, 1);
-					*(int*) &(*(unsigned char*)0x6f23f8) = 0;
+				if (d2_ShowChooseNetworkDialog()) {
+					d2_DialogCloseRequested = 1;
 				} else {
-					(*(int*)0x6f22a0) = 1;
+					d2_ApplyElementEnabled(v5, 1);
+					*(int*) &gm_ClientModeFlags = 0;
 				}
 			} else if (d2_CurrentElementId == b[9]) {
 				d2_ApplyElementEnabled(v5, 0);
 				d2_ShowGraphicsOptions();
 				d2_ApplyElementEnabled(v5, 1);
 				v29 = 1;
-				if (*(int *)0x6f25a4 != 0) {
-					(*(int*)0x6f22a0) = 1;
+				if (main_PendingGfxApply != 0) {
+					d2_DialogCloseRequested = 1;
 				}
 			} else if (d2_CurrentElementId == b[1]) {
 				d2_ApplyElementEnabled(v5, 0);
@@ -236,28 +265,28 @@ label_53a8e3:
 				d2_ShowGameOptions();
 				d2_ApplyElementEnabled(v5, 1);
 			} else if (d2_CurrentElementId == b[6]) {
-				(*(int*)0x6f259c) = 1;
-				(*(int*)0x6f25b4) = 1;
-				(*(int*)0x6f22a0) = 1;
+				main_ExitGameLoopFlag = 1;
+				main_QuitRequested = 1;
+				d2_DialogCloseRequested = 1;
 			} else if (d2_CurrentElementId == b[0]) {
 				d2_ShowAmountDialog();
 			} else if (d2_CurrentElementId == b[11]) {
 				d2_ApplyElementEnabled(v5, 0);
-				if ((*(int*)0x6f2578) != 0) {
+				if (msx_MusicEnabled != 0) {
 					msx_SetAudioFadeDuration(1000);
-					msx_StartTrack((char *)0x624bcc, 1);
+					msx_StartTrack("cd2\\ZumGutenEnd.mp3", 1);
 				}
 				d2_ShowCreditsScreen();
 				d2_ApplyElementEnabled(v5, 1);
-				if ((*(int*)0x6f2578) != 0) {
+				if (msx_MusicEnabled != 0) {
 					msx_SetAudioFadeDuration(1000);
 					msx_StartTrackInternal(*(Chan_14cc460**)0x6f2418, 1);
 				}
 			}
 		}
 		if (io_LastKeyScancode == 1) {
-			(*(int*)0x6f25b4) = 1;
-			(*(int*)0x6f22a0) = 1;
+			main_QuitRequested = 1;
+			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((int)(void *)main_Menue, 0x24087) != 0);
 	d2_ClearRadioGroup(v28);
@@ -271,9 +300,9 @@ label_53a8e3:
 	v15 = *(int *)0x6f2418;
 	if (v15 != 0) {
 		msx_StopTrack((Chan_14cc460*)v15, 1);
-		(*(int*)0x6ed9d4) = 1;
+		d2_SuppressOverlay = 1;
 		while (*(char *)(*(int *)0x6f2418 + 0x104)) {
-			main_RunFrameLoop(0, (*(int*)0x760638));
+			main_RunFrameLoop(0, main_LoopFlags);
 		}
 		Sleep(1000);
 	}
