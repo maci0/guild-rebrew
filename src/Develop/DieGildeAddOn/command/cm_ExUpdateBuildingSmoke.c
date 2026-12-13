@@ -6,6 +6,8 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 int gm_CheckEntityType(char*);
 void gm_UpdateBuildingSmokeEffect(char*);
 
+/* ADDRESS: GOLD 0x004cb7f0 */
+/* ADDRESS: GOLDTL 0x004cc370 */
 /* ADDRESS: GOLDDE 0x004b9b50 */
 int cm_ExUpdateBuildingSmoke(char* packet, char* reply)
 {

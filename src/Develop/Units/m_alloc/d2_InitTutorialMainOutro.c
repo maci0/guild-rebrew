@@ -8,6 +8,8 @@ int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int);
 
 #pragma optimize("y", off)
+/* ADDRESS: GOLD 0x0057ba10 */
+/* ADDRESS: GOLDTL 0x00584010 */
 /* ADDRESS: GOLDDE 0x00569d80 */
 int* d2_InitTutorialMainOutro(void)
 {

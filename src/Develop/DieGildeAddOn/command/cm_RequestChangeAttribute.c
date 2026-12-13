@@ -8,6 +8,8 @@
 #pragma intrinsic(memcpy, memset)
 
 
+/* ADDRESS: GOLD 0x004c49a0 */
+/* ADDRESS: GOLDTL 0x004c5360 */
 /* ADDRESS: GOLDDE 0x004b2d20 */
 void cm_RequestChangeAttribute(void)
 {

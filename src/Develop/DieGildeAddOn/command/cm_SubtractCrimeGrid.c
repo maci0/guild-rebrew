@@ -21,6 +21,8 @@ extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 unsigned short gm_RandomMod(int n);
 void gm_PosToStatsGrid(char* pos, int* x, int* y);
 
+/* ADDRESS: GOLD 0x004f8590 */
+/* ADDRESS: GOLDTL 0x004fa980 */
 /* ADDRESS: GOLDDE 0x004e6760 */
 void cm_SubtractCrimeGrid(int key, unsigned char kind)
 {

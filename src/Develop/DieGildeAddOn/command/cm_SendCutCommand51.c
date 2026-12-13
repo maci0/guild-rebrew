@@ -6,6 +6,8 @@
 
 int cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c5ca0 */
+/* ADDRESS: GOLDTL 0x004c6820 */
 /* ADDRESS: GOLDDE 0x004b4020 */
 void cm_SendCutCommand51(int cutscene_id, void* payload)
 {

@@ -43,6 +43,7 @@ void d3_SetObjectRotation(struct node_403ce0*, char*);
 typedef struct D3_OBJECT D3_OBJECT;
 
 /* Attaches a transport node to an object at the object's anchor point. */
+/* ADDRESS: GOLD 0x004034e0 */
 /* ADDRESS: GOLDTL 0x00403ce0 */
 /* ADDRESS: GOLDDE 0x00403210 */
 void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)

@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
+/* ADDRESS: GOLD 0x004c3c00 */
 /* ADDRESS: GOLDTL 0x004c4570 */
 /* ADDRESS: GOLDDE 0x004b1f80 */
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src)

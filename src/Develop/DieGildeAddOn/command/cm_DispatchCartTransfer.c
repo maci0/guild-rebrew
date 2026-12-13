@@ -25,6 +25,8 @@ void gm_CalcEntityInventoryStats(char*, char*);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void d2_DispatchTutorialInput(int, int, int, int);
 
+/* ADDRESS: GOLD 0x005ae800 */
+/* ADDRESS: GOLDTL 0x005b9df0 */
 /* ADDRESS: GOLDDE 0x0059c5f0 */
 int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 {

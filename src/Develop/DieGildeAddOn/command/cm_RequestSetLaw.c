@@ -12,6 +12,8 @@ typedef struct
 
 #pragma pack(pop)
 
+/* ADDRESS: GOLD 0x004c5930 */
+/* ADDRESS: GOLDTL 0x004c63f0 */
 /* ADDRESS: GOLDDE 0x004b3cb0 */
 void cm_RequestSetLaw(SET_LAW_BODY* body)
 {

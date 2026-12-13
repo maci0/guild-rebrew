@@ -2,6 +2,8 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+/* ADDRESS: GOLD 0x004cced0 */
+/* ADDRESS: GOLDTL 0x004cda50 */
 /* ADDRESS: GOLDDE 0x004bb230 */
 void cm_ChkGraveyardTransfer(char* a, char* b)
 {
