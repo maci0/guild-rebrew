@@ -30,6 +30,7 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x004e1000 */
 int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
 {
+	extern int _g_current_year;
 	GM_LAW_ENTRY rec;
 	CRIME_REPORT_MSG msg;
 	char* h1;
@@ -37,14 +38,13 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 
 	float f;
 
-
 	origActorId = actorId;
 	if (!gm_GetLawEntry(idx, &rec)) {
 		goto fail;
 	}
 	h1 = gm_LookupEntityRecordById(origActorId);
 	gm_LookupEntityRecordById(targetId);
-	gm_ResolveEntityById((char**)&actorId, 0, 0, locationId);
+	gm_ResolveEntityById((char**) &actorId, 0, 0, locationId);
 	switch (rec.comparison) {
 	case 1:
 		if (rec.value != id) {
@@ -93,7 +93,10 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 			goto fail;
 		}
 	}
-	msg.pos = gm_GameTime;
+	*(int*) &msg.pos = _g_current_year;
+	*(int*) ((char*) &msg.pos + 4) = *(int*) &gm_GameTimeHour;
+	*(int*) ((char*) &msg.pos + 8) = *(int*) &gm_GameTimeSliceDword;
+	*(short*) ((char*) &msg.pos + 12) = *(short*) &gm_GameTimeTailWord;
 	msg.f = id;
 	msg.e = rec.id;
 	msg.b = targetId;

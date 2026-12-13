@@ -35,5 +35,7 @@ int ahm_CalcWorkshopOutputScore(char* a0)
 			sum += *(float*) (q + 4) + *(float*) p2;
 		}
 	}
-	return (int) (sum * 500.0f + total * 500.0f) << 5;
+	sum *= 500.0f;
+	total *= 500.0f;
+	return (int) (sum + total) << 5;
 }
