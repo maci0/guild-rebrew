@@ -459,7 +459,7 @@ after_start:
 			plan.kind = 4;
 			plan.entry = (int) prod;
 			ai_DispatchMeisterAction(&plan);
-			if (ai_MeisterDebugState == e->root && ai_MeisterDebugProdCount < 4) {
+			if (e->root == ai_MeisterDebugState && ai_MeisterDebugProdCount < 4) {
 				memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58, (void*) plan.entry, 0x58);
 				ai_MeisterDebugProdCount++;
 			}

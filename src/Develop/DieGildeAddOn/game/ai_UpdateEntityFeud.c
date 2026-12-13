@@ -3,9 +3,10 @@
  * scores the houses around the actor on the 0x90e0a0/0x869480 influence
  * matrices, then raises the script events (0x210..0x218) and the ambient
  * dialogue for the chosen house. */
-#include <stdlib.h>
-#include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_matrices.h"
+
+#include <stdlib.h>
 extern unsigned char g_entity_base[];
 extern int gm_DifficultyLevel;
 
@@ -22,7 +23,6 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int he_NotifyFeudDeclared(void*, void*);
 void* he_NotifyFeudEscalated(void*, void*);
 void he_NotifyFeudEnded(void*, void*);
-
 
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 

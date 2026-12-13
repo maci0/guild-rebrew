@@ -376,8 +376,8 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned short*) ADDR_14CB8A9 = wd;
 	*(unsigned long*) ADDR_14CB3B0 = la;
 	ba = *(unsigned char*) ADDR_67972E;
-	wd = *(unsigned short*) ADDR_67972C;
 	*(unsigned char*) ADDR_14CB3A2 = ba;
+	wd = *(unsigned short*) ADDR_67972C;
 	la = *(unsigned long*) ADDR_679724;
 	*(unsigned long*) ADDR_14CB3D0 = la;
 	*(unsigned short*) ADDR_14CB3B4 = wc;

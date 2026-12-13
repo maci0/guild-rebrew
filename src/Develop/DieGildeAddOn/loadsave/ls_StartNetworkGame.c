@@ -155,12 +155,12 @@ int ls_StartNetworkGame(char* path)
 		}
 		gm_AllocRandomMissionJob(*(int*) (handle + 4), *&gm_SelectedMissionIndex, 1);
 	}
-	if (*(int*) 0x7747fc == 0) {
+	if (*(int*) 0x7747fc != 0) {
 		cm_RequestMoveCredits(
 			*(int*) (handle + 4),
 			-1,
 			*&gm_ActiveTownIndex,
-			gm_ConvertUnitsToAmount(2000, *&gm_ActiveTownIndex)
+			gm_ConvertUnitsToAmount(500000, *&gm_ActiveTownIndex)
 		);
 	}
 	else {
@@ -168,7 +168,7 @@ int ls_StartNetworkGame(char* path)
 			*(int*) (handle + 4),
 			-1,
 			*&gm_ActiveTownIndex,
-			gm_ConvertUnitsToAmount(500000, *&gm_ActiveTownIndex)
+			gm_ConvertUnitsToAmount(2000, *&gm_ActiveTownIndex)
 		);
 	}
 	while ((*&nt_NetSyncFlags & 4) == 0) {

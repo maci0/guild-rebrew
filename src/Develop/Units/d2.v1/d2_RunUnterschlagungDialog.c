@@ -27,12 +27,10 @@ int d2_CheckActionBlocker(int a, int b);
 
 #if defined(REBREW_GOLD)
 #define UNTERSCHLAGUNG_ACCEPT 0
-#define UNTERSCHLAGUNG_FORM ((char*) 0x62d538)
-#define d2_ShowModalMessageBox ((int (*)(char*, int)) 0x521180)
 #else
 #define UNTERSCHLAGUNG_ACCEPT 2
-#define UNTERSCHLAGUNG_FORM "privillegien\\unterschlagung"
 #endif
+#define UNTERSCHLAGUNG_FORM "privillegien\\unterschlagung"
 
 /* ADDRESS: GOLDTL 0x005d6c50 */
 /* ADDRESS: GOLDDE 0x005b84b0 */

@@ -1,0 +1,29 @@
+# Absolute COFF bindings for GoldTL native operands. No storage is allocated.
+.globl _CLSID_FilterGraph
+.set _CLSID_FilterGraph, 0x6707a0
+.globl _IID_IBasicAudio
+.set _IID_IBasicAudio, 0x66f920
+.globl _IID_IBasicVideo
+.set _IID_IBasicVideo, 0x66f900
+.globl _IID_IGraphBuilder
+.set _IID_IGraphBuilder, 0x66f230
+.globl _IID_IMediaControl
+.set _IID_IMediaControl, 0x66f960
+.globl _IID_IMediaEventEx
+.set _IID_IMediaEventEx, 0x66f940
+.globl _IID_IVideoWindow
+.set _IID_IVideoWindow, 0x66f910
+.globl _cut_BattleArenaScale
+.set _cut_BattleArenaScale, 0x9ba2c0
+.globl _cut_BootMarkerModel
+.set _cut_BootMarkerModel, 0x772f0c
+.globl _cut_CombatDamageScale
+.set _cut_CombatDamageScale, 0x68b798
+.globl _cut_CombatSelectedUnitCount
+.set _cut_CombatSelectedUnitCount, 0x772eb8
+.globl _cut_HoveredCombatObject
+.set _cut_HoveredCombatObject, 0x772e90
+.globl _str_Locations_Domizil_Alchemistry1
+.set _str_Locations_Domizil_Alchemistry1, 0x6a9380
+.globl _txt_FireWorkerConfirmMsg
+.set _txt_FireWorkerConfirmMsg, 0x14abbf8

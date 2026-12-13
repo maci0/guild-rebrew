@@ -21,11 +21,6 @@ void ReportClientMessage(const char*);
 #define MORPH_MODEL_STREAM 0x10
 #define MORPH_MODEL_FIELD1 0x84
 #define MORPH_MODEL_FIELD2 0x100
-#define str_character_s_s_baf ((char*)0x5f150c)
-#define str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr ((char*)0x5f14d0)
-#define str_ch_CheckAniMorph_huston_we_got_a_problem ((char*)0x5f1520)
-#define ch_AttachFrameValue (*(int*)0x5f12a0)
-#define flt_0_5 (*(float*)0x5eb7ac)
 int d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex d3_GetSceneContextIndex
 #else
@@ -141,8 +136,8 @@ void ch_CheckAniMorph(char* obj)
 	}
 	if (anim != 0 && *(char**) (obj + 0x7c) == 0 && *(char**) (obj + 0x70) == 0) {
 		/* attach the pending animation stream by name */
-		d = 0;
-		*(int*) &opt = d;
+		*(int*) &opt = 0;
+		d = *(int*) &opt;
 		*(int*) &opt = cleared;
 		opt.mode = 1;
 		*(int*) ((char*) &opt + 8) = d;
@@ -150,9 +145,9 @@ void ch_CheckAniMorph(char* obj)
 		if ((signed char) obj[0x84] >= 1) {
 			opt.mode = (unsigned char) obj[0x84];
 		}
-		*(int*) ((char*) &opt + 4) = d & 0xfffffffc;
-		opt.layer = (unsigned char) obj[0x84] == 1 ? 0x18 : 0x08;
 		*(int*) (anim + 0x14c) = *(int*) (anim + 0x14c) - 1;
+		opt.layer = (unsigned char) obj[0x84] == 1 ? 0x18 : 0x08;
+		*(int*) ((char*) &opt + 4) = d & 0xfffffffc;
 		if (d3_FindAnimByName(*(char**) (obj + 0x80)) == 0) {
 			sprintf(path, str_character_s_s_baf, obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
 			d3_LoadAnimStream(path, *(char**) (obj + 0x80), 0);
@@ -161,11 +156,11 @@ void ch_CheckAniMorph(char* obj)
 		*(char**) (obj + 0x70) = anim;
 		obj[0x85] = -1;
 		if (anim != 0) {
-			if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
+			if (d3_GetContextIndex(*(char**) (obj + 0x88)) != 0) {
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
 			}
 			else {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
 			}
 			frame = *(int*) ((char*) *(char**) (obj + 0x80) + 0x150);
 			if (frame != -1 && cleared != 0) {

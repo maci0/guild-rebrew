@@ -43,7 +43,7 @@ typedef struct D3_SHADOW_API {
 	char pad0[0x1d4];
 	float base;
 	char pad1d8[0x1f4 - 0x1d8];
-	struct D3_SHADOW_BOX*(* query)(D3_SHADOW_OBJ* o, void* ctx, char* data);
+	struct D3_SHADOW_BOX* (*query)(D3_SHADOW_OBJ* o, void* ctx, char* data);
 } D3_SHADOW_API;
 
 typedef struct D3_SHADOW_BOX {
@@ -89,7 +89,7 @@ typedef struct D3_SHADOW_H_API {
 	char pad0[0x1d4];
 	float base;
 	char pad1d8[0x1f0 - 0x1d8];
-	struct D3_SHADOW_H_BOX*(* query)(D3_SHADOW_H_OBJ* node, void* ctx, char* data);
+	struct D3_SHADOW_H_BOX* (*query)(D3_SHADOW_H_OBJ* node, void* ctx, char* data);
 } D3_SHADOW_H_API;
 
 typedef struct D3_SHADOW_H_BOX {
@@ -131,7 +131,9 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 					if (found) {
 						break;
 					}
-					if (ov->ents[i].active != 0 && ov->ents[i].x * ov->ents[i].x + ov->ents[i].y * ov->ents[i].y + ov->ents[i].z * ov->ents[i].z > 0.0f) {
+					if (ov->ents[i].active != 0 &&
+						ov->ents[i].x * ov->ents[i].x + ov->ents[i].y * ov->ents[i].y + ov->ents[i].z * ov->ents[i].z >
+							0.0f) {
 						res = ov->ents[i].value;
 						found = 1;
 					}
@@ -146,7 +148,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 		if (o->flags & 0x20) {
 			return pos.y - ctx->api->base + o->ov->height;
 		}
-		b = ctx->api->query(o, ctx, (char*)o->ov + 8);
+		b = ctx->api->query(o, ctx, (char*) o->ov + 8);
 		m = flt_1_0000ep10;
 		for (i = 0; i < 8; i++) {
 			if (!(m < b[i].y)) {
@@ -379,7 +381,8 @@ void d3_RenderObjectShadowMap(
 				*(int*) 0x1463590 = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
 				facePtr = meshBuf[1];
 				for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
-					((void (*)(int, unsigned int, unsigned int)
+					((
+						void (*)(int, unsigned int, unsigned int)
 					) 0x45a870)(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
 				}
 				d3_UnlockSurface(*(unsigned int*) (tex + 0x60));
@@ -416,7 +419,9 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 					if (found) {
 						break;
 					}
-					if (ov->ents[i].active != 0 && ov->ents[i].x * ov->ents[i].x + ov->ents[i].y * ov->ents[i].y + ov->ents[i].z * ov->ents[i].z > 0.0f) {
+					if (ov->ents[i].active != 0 &&
+						ov->ents[i].x * ov->ents[i].x + ov->ents[i].y * ov->ents[i].y + ov->ents[i].z * ov->ents[i].z >
+							0.0f) {
 						res = ov->ents[i].value;
 						found = 1;
 					}
@@ -431,7 +436,7 @@ float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 		if (node->flags & 0x10) {
 			return pos.y - ctx->api->base + node->ov->height;
 		}
-		b = ctx->api->query(node, ctx, (char*)node->ov + 8);
+		b = ctx->api->query(node, ctx, (char*) node->ov + 8);
 		m = flt_1_0000ep10;
 		for (i = 0; i < 8; i++) {
 			if (!(m < b[i].y)) {

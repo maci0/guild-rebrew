@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
-extern int d2_ResourceCount,d2_ClipLeft,d2_ClipRight,d2_ClipTop,d2_ClipBottom,d2_DefaultFont,d2_ResourceOffset;
+extern int d2_ResourceCount, d2_ClipLeft, d2_ClipRight, d2_ClipTop, d2_ClipBottom, d2_DefaultFont, d2_ResourceOffset;
 #include "Develop/Units/d2.v1/d2_gui.h"
 int d2_ResolveResourceEntry(int, int*, int*);
 int d2_AllocAnimationSlot(int, int, int, int);

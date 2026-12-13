@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <string.h>
 extern int d3_ProjectionDist;
 extern int d3_ViewportZFar;
@@ -25,7 +26,11 @@ void d3_SetObjectRotation(char*, int*);
 void d3_BlendSceneLightingPreset(int, int, float, int);
 int sprintf(char*, const char*, ...);
 char* strcpy(char*, const char*);
-typedef struct { char unknown00[9]; char name[0x100]; char path[0x107]; } CITY_MAP_FILE_SLOT;
+typedef struct {
+	char unknown00[9];
+	char name[0x100];
+	char path[0x107];
+} CITY_MAP_FILE_SLOT;
 int vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
 int vfs_Tfopen(char*, char*, int);
 int d2_InitScreenControls(int, char*);
@@ -66,41 +71,41 @@ void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 #endif
 #endif
 #if defined(REBREW_GOLD)
-#define d2_ClearStatusTextSlots ((void (*)(void))0x52e1c0)
-#define d3_BlendSceneLightingPreset ((void (*)(int,int,float,int))0x449de0)
-#define d2_InitScreenControls ((int (*)(int,char*))0x51cf10)
-#define d3_SpawnCityMapMarker ((char* (*)(char*))0x59a3a0)
-#define d3_CreateSceneModelObject ((char* (*)(int,void*,void*,char*))0x446e10)
-#define d3_ApplyObjectAnimation ((void (*)(char*,char*,int))0x411960)
-#define cut_PlayEventScript ((int (*)(char*))0x4e2bf0)
-#define d2_CenterForm ((void (*)(int,int))0x475840)
-#define d3_SetViewport ((void (*)(float,float,float,float,int,int,int,int,int))0x43b950)
+#define d2_ClearStatusTextSlots ((void (*)(void)) 0x52e1c0)
+#define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) 0x449de0)
+#define d2_InitScreenControls ((int (*)(int, char*)) 0x51cf10)
+#define d3_SpawnCityMapMarker ((char* (*)(char*) ) 0x59a3a0)
+#define d3_CreateSceneModelObject ((char* (*)(int, void*, void*, char*) ) 0x446e10)
+#define d3_ApplyObjectAnimation ((void (*)(char*, char*, int)) 0x411960)
+#define cut_PlayEventScript ((int (*)(char*)) 0x4e2bf0)
+#define d2_CenterForm ((void (*)(int, int)) 0x475840)
+#define d3_SetViewport ((void (*)(float, float, float, float, int, int, int, int, int)) 0x43b950)
 void d2_FreeWindowSlot(int);
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d3_ActiveCamera (*(char**)0xfc2dec)
-#define d2_ScreenHeight (*(short*)0xfb9070)
-#define d2_ViewportWidth (*(short*)0xfb9072)
-#define d3_ProjectionDist (*(int*)0xfc5348)
-#define d3_ViewportZFar (*(int*)0xfc2564)
-#define d3_ViewportZNear (*(int*)0xfe73b4)
-#define io_ActiveCursorX (*(short*)0x1467380)
-#define io_ActiveCursorY (*(short*)0x1467382)
-#define io_LeftButtonClicked (*(int*)0x146738c)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_CurrentElementId (*(int*)0x5fe710)
-#define sv_ClickedObjekt (*(char**)0x6f22e4)
-#define d2_HoveredSceneObject (*(char**)0x6f22e8)
-#define main_LoopFlags (*(int*)0x760638)
-#define cut_EventLoopFlags (*(int*)0x60d340)
-#define gm_PlayerCount (*(unsigned char*)0x6248a4)
-#define vfs_RootDir (*(int*)0x6333fc)
-#define g_14b5e50 (*(int*)0x144acf0)
-#define g_14b5e54 (*(int*)0x144acf4)
-#define d2_CurrentWindowId (*(int*)0x6ed938)
-#define d2_SelectedPlayerName ((char*)0x75dec0)
+#define d3_ActiveCamera (*(char**) 0xfc2dec)
+#define d2_ScreenHeight (*(short*) 0xfb9070)
+#define d2_ViewportWidth (*(short*) 0xfb9072)
+#define d3_ProjectionDist (*(int*) 0xfc5348)
+#define d3_ViewportZFar (*(int*) 0xfc2564)
+#define d3_ViewportZNear (*(int*) 0xfe73b4)
+#define io_ActiveCursorX (*(short*) 0x1467380)
+#define io_ActiveCursorY (*(short*) 0x1467382)
+#define io_LeftButtonClicked (*(int*) 0x146738c)
+#define io_RightButtonReleased (*(int*) 0x14673a0)
+#define io_LastKeyScancode (*(char*) 0x1468410)
+#define d2_DialogCloseRequested (*(int*) 0x6f22a0)
+#define d2_DialogButtonAction (*(int*) 0xf8a668)
+#define d2_CurrentElementId (*(int*) 0x5fe710)
+#define sv_ClickedObjekt (*(char**) 0x6f22e4)
+#define d2_HoveredSceneObject (*(char**) 0x6f22e8)
+#define main_LoopFlags (*(int*) 0x760638)
+#define cut_EventLoopFlags (*(int*) 0x60d340)
+#define gm_PlayerCount (*(unsigned char*) 0x6248a4)
+#define vfs_RootDir (*(int*) 0x6333fc)
+#define g_14b5e50 (*(int*) 0x144acf0)
+#define g_14b5e54 (*(int*) 0x144acf4)
+#define d2_CurrentWindowId (*(int*) 0x6ed938)
+#define d2_SelectedPlayerName ((char*) 0x75dec0)
 #define CITY_ACCEPT_ACTION 0
 #define CITY_HIGHLIGHT_MODEL 0x625174
 #define CITY_HIGHLIGHT_ANIMATION 0x625154

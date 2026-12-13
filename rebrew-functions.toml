@@ -666512,12 +666512,12 @@ changed_at = "2026-10-19T02:47:37.163644+00:00"
 updated_by = "test"
 ["GOLDTL.0x004230e0"]
 size = 521
-file = "src/Develop/Units/m_alloc/sb_ReleaseSampleBank.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 symbol = "_sb_ReleaseSampleBank"
 name = "sb_ReleaseSampleBank"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T18:29:27+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 89.873417
@@ -774202,31 +774202,37 @@ measured_at = "2026-12-03T11:23:21+00:00"
 ["GOLD.0x0058bb50".binding_history.replacement]
 ["GOLD.0x0043a000"]
 size = 343
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
+updated_by = "test"
+updated_at = "2026-12-13T22:21:26+00:00"
 file = "src/Develop/Units/d3/d3_SelectObjectLod.c"
 name = "d3_SelectObjectLod"
 symbol = "_d3_SelectObjectLod"
 kind = "FUNCTION"
-status = "STUB"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
+similarity = 76.106194
 
 ["GOLD.0x0043a000".verification]
-source_hash = "7baf912c3097b38cf408fa8b48f203521a596a8da3c8a58dcba04bf7d6cdcd10"
+source_hash = "e1c8c11e026f613966cf2087d1f3ac2341a67949027882cbd05594c093b77117"
 reference_hash = "ad46b8b7c79fe5002decd289f8e2603f6bc0da42334bd5afecc89893ec586cbd"
 reference_size = "343"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ef2ecd23a397c312787a5168f35626e270b719056edf9090192e18f6ae8d6d10"
+headers_hash = "70bacc91daf7fca0af395b296312832f84d667cc7c48d025b409d5a1333cced9"
+compiler_hash = "cd7fefda61c75120183cb0a94a78903cb3e9f2df3cc9f8627f8e6cda012f19ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x43a000"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "f4acdaf1252955c53624f9b4b1a9e9ee1eb0baea9a720e0a8b4bd01ea43e26e4"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:09:31+00:00"
+defines = "REBREW_GOLD"
+input_hash = "3ff5bec45e52541729a000f4dc37f5e2780c813c5ae7b86e333d68646ac6c863"
+aligned_pairs = 86
+target_instructions = 113
+candidate_instructions = 113
+hunks = 14
+similarity = 76.106194
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-13T22:21:26+00:00"
 
 [["GOLD.0x0043a000".binding_history]]
 action = "retire"
@@ -774293,6 +774299,12 @@ file = "src/Develop/Unassigned/GOLD.fcn_0043a000.c"
 name = "fcn_0043a000"
 symbol = "_fcn_0043a000"
 kind = "FUNCTION"
+
+[["GOLD.0x0043a000".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-13T22:21:26.977332+00:00"
+updated_by = "test"
 ["GOLD.0x005ca140"]
 size = 342
 updated_by = "test"
@@ -1103871,13 +1103883,13 @@ status = "NEAR_MATCHING"
 measured_at = "2026-12-12T00:57:37+00:00"
 
 ["GOLDDE.0x0041fe90"]
-file = "src/Develop/Units/m_alloc/sb_ReleaseSampleBank.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 name = "sb_ReleaseSampleBank"
 kind = "FUNCTION"
 symbol = "_sb_ReleaseSampleBank"
 size = 521
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:45+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T18:29:27+00:00"
 status = "NEAR_MATCHING"
 similarity = 92.405063
 

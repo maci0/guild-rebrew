@@ -74,23 +74,23 @@ float gm_RandomFloat01(void);
 
 typedef struct Master47de Master47de;
 
+extern short gm_GameTimeTailWord;
+extern char gm_EntitySlotTable[];
+extern char gm_SlotTableKindView[];
+extern char gm_EntityIdField[];
+extern char gm_EntityNameField[];
+extern char g_entity_base[];
+#define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_7F4CA2 ((int) gm_SlotTableKindView)
+#define ADDR_7F4CA4 ((int) gm_EntityIdField)
+#define ADDR_7F4CD0 ((int) gm_EntityNameField)
+#define ADDR_85A0A0 ((int) g_entity_base)
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x470360: paired native operands (D18) */
-#define ADDR_7F4C0C 0x79ccac
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_7F4CA2 0x79cd42
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_7F4CD0 0x79cd70
 #define ADDR_7F4E05 0x79cea5
-#define ADDR_85A0A0 0x802140
 #define ADDR_85A205 0x8022a5
 #else
-#define ADDR_7F4C0C 0x7f4c0c
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_7F4CA2 0x7f4ca2
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_7F4CD0 0x7f4cd0
 #define ADDR_7F4E05 0x7f4e05
-#define ADDR_85A0A0 0x85a0a0
 #define ADDR_85A205 0x85a205
 #endif
 /* ADDRESS: GOLDTL 0x004813b0 */
@@ -287,7 +287,7 @@ L176c:
 				q = p;
 				for (b = 8; b != 0; b--) {
 					float f = (float) *(unsigned short*) (q - 2) * 0.125f + (float) *(unsigned short*) q;
-					if (!(maxfactor > f)) {
+					if (!(f < maxfactor)) {
 						maxfactor = f;
 					}
 					q = q + 0xc0;

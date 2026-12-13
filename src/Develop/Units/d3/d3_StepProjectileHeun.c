@@ -71,9 +71,9 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
 		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
 		m[0] = q[0] + f[0];
-		m[1] = q[1] + f[1];
-		m[2] = q[2] + f[2];
 		m[0] *= inv;
+		m[2] = q[2] + f[2];
+		m[1] = q[1] + f[1];
 		m[1] *= inv;
 		m[2] *= inv;
 		m[1] -= step;

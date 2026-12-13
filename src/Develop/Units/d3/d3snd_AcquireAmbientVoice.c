@@ -12,9 +12,6 @@ int sb_PrepareVoice(int, char*);
 /* Native Gold ambient slots, handles, sample names and direct callees. */
 #define D3_AMBIENT_SLOT_A 0x631148
 #define D3_AMBIENT_SLOT_B 0x63119c
-#define d3snd_AmbientVoiceSlotA (*(int*)0x63117c)
-#define d3snd_AmbientVoiceSlotB (*(int*)0x6311d0)
-#define str_6776b8 ((char*)0x5f38d8)
 void d3snd_SetVoiceFlag0x10(int*, int);
 #define strncpy strncpy
 #else

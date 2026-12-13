@@ -159,64 +159,29 @@ void msx_FadeMasterVolumeIfTrackActive(float, int);
 #define OBJBYTE (*(unsigned char *) obj)
 
 #if defined(REBREW_GOLD)
-#define gm_QuerySeason ((int (*)(pos14_7f4c00*))0x5254c0)
-#define d2_StartScreenFade ((void* (*)(int,int,int,int,int,int,int))0x4767c0)
-#define d2_SetBackdropResource ((void (*)(int))0x46cfc0)
-#define d2_ClearBackdropResource ((void (*)(void))0x541cb0)
-#define d2_ReleaseOverlaySprite ((void (*)(void*))0x476850)
-#define d2_ToggleActionPopupBar ((void (*)(int))0x53dc50)
-#define d2_GetFormWindow ((int (*)(int,int))0x475fe0)
-#define d2_UpdateHudVisibility ((void (*)(int))0x522140)
-#define d2_RestoreHudPanels ((void (*)(void))0x524050)
-#define ai_IsEntityTurnActive ((int (*)(void*))0x47dd80)
-#define gm_IsNpcEntityState ((int (*)(void*))0x47e8a0)
-#define gm_FindNextFilteredEntity ((void* (*)(void))0x501030)
-#define gm_LocalPlayerSlot (*(int*)0x6f25b8)
-#define gm_ClientModeFlags (*(unsigned char*)0x6f23f8)
-#define gm_TurnTickCounter (*(int*)0x6f2598)
-#define gm_RoundSummaryShown (*(int*)0x6f25c0)
-#define he_Event0x85Enabled (*(int*)0x6f2438)
-#define io_OptHints (*(unsigned char*)0x6f366b)
-#define gm_SelectedMissionIndex (*(signed char*)0x624588)
-#define cut_PendingCutscenesReady (*(int*)0x624568)
-#define d2_InfoPanelFormId (*(int*)0x623868)
-#define d2_CurrentWindowId (*(int*)0x6ed938)
-#define gm_ActiveTownIndex (*(unsigned char*)0x6f1bc5)
-#define gm_CachedSeasonIndex (*(int*)0x760454)
-#define hst_DueHistoryScrollActive (*(int*)0xf83650)
-#define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
-#define gm_EntitySlotTable ((char*)0x770b80)
-#define lpGebaeudePROT (*(unsigned char**)0x7e3f30)
-#define he_ApEvents ((HE_AP_EVENT*)0x758ca0)
-#define gm_BuildingOpenHours ((float*)0x617810)
-#define gm_BuildingCloseHours ((float*)0x617820)
-#define flt_0_005 (*(float*)0x5eceb0)
-#define flt_0_75 (*(float*)0x5eb94c)
-#define d2_DirtyMaxX (*(int*)0xfb9060)
-#define d2_DirtyMaxY (*(int*)0xfb9064)
-#define d2_DirtyMinX (*(int*)0xfb9068)
-#define d2_DirtyMinY (*(int*)0xfb906c)
-#define d2_ScreenHeight (*(short*)0xfb9070)
-#define d2_ViewportWidth (*(short*)0xfb9072)
-#define d3_ViewportLeft_2 (*(int*)0x6248ac)
-#define d3_ViewportTop_2 (*(int*)0x6248b0)
-#define d3_ViewportRight_2 (*(int*)0x6248b4)
-#define d3_ViewportBottom_2 (*(int*)0x6248b8)
-#define str_Beamed_home (*(int*)0x6253ac)
-#define g_6a42fc (*(int*)0x6253b0)
-#define g_6a4300 (*(int*)0x6253b4)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define io_LastKeyScancode ((unsigned char*)0x1468410)
+void* d2_CreateOverlaySprite(int, int, int, int, int, int, int);
+void d2_DrawSpritesWithSurfaceRestore(int);
+void d2_NoOp541cb0(void);
+void d2_FreeOverlaySprite(void*);
+int d2_GetWindowChildByIndex(int, int);
+void d2_SetHudVisibility(int);
+void d2_ShowTownOverviewOverlay(void);
+int gm_CanEvaluateMaster(void*);
+#define d2_StartScreenFade d2_CreateOverlaySprite
+#define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
+#define d2_ClearBackdropResource d2_NoOp541cb0
+#define d2_ReleaseOverlaySprite d2_FreeOverlaySprite
+#define d2_GetFormWindow d2_GetWindowChildByIndex
+#define d2_UpdateHudVisibility d2_SetHudVisibility
+#define d2_RestoreHudPanels d2_ShowTownOverviewOverlay
+#define gm_IsNpcEntityState gm_CanEvaluateMaster
 #define TURN_ACCEPT_ACTION 0
 #define TURN_CALLBACK 0x538740
 #define TURN_PAUSED_CALLBACK 0x5315f0
 #define TURN_TRACE_NAME 0x5ff6c8
 #define TURN_WINDOW_STRIDE 0x3c4
 #define TURN_SUMMARY_BYTES 0x210
-#define imp_timeGetTime (*(unsigned int (__stdcall **)(void))0x5eb284)
 #define ADDR_10161B4 0xf8f384
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define main_LoopFlags (*(int*)0x760638)
 #else
 #define TURN_ACCEPT_ACTION 2
 #if defined(REBREW_GOLDDE)

@@ -42,9 +42,9 @@ typedef struct VFS_DIR {
 #define g_vfs_root (*(VFS_DIR **) &vfs_RootDir)
 #define g_vfs_item_pool vfs_ItemPool
 #define g_file_extension_names ((const char *)0x5eba40)
-#define vfs_FindFile ((VFS_FILE *(*)(const char *, VFS_DIR *, VFS_DIR **, char))0x42ee60)
-#define vfs_GetDirPath ((char *(*)(VFS_DIR *, VFS_DIR *, char *))0x42fbf0)
-#define m_PoolAlloc ((void *(*)(void *, int, int))0x422a20)
+VFS_FILE* vfs_FindFile(const char*, VFS_DIR*, VFS_DIR**, char);
+char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
+void* m_PoolAlloc(void*, int, int);
 
 /* Inferred name: inserts or updates sorted/pending directory file records. */
 void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)

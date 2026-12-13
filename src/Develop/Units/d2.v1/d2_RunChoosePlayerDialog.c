@@ -68,20 +68,6 @@ void d2_SelectControl(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #define d2_CreateGuiWindow d2_SetElementValue
-#define d2_CreateRadioGroup ((int (*)(int, ...))0x46c480)
-#define itoa ((char* (*)(int, char*, int))0x5e5814)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define d2_CurrentWindowId (*(int*)0x6ed938)
-#define d2_CurrentElementId (*(int*)0x5fe710)
-#define d2_Controls (*(char**)0xf8f080)
-#define tp_d2_HoveredControl (*(int*)0xf8a670)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define g_14abe74 (*(int*)0x1440d14)
-#define g_14abe78 (*(int*)0x1440d18)
-#define g_14abe80 (*(int*)0x1440d20)
-#define g_14abe84 (*(int*)0x1440d24)
 #define io_GameIniPath ((char*)0x75e480)
 #define d2_PlayerFirstName ((char*)0x75e5aa)
 #define d2_PlayerFamilyName ((char*)0x75e5ca)
@@ -144,10 +130,11 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	int firstNameField;
 	int surnameField;
 	int result;
+	int s2b;
 	int list2;
+	int s2a;
 	int list1;
 	int s1[2];
-	int s2[2];
 	int v27;
 	int i;
 	int j;
@@ -188,8 +175,8 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	d2_SetForm(dlg, 4);
 	io_AppendText((char*) (0x1ad7));
 	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, v11b, 2, g_14abe80, g_14abe84);
-	s2[0] = v11b[0];
-	s2[1] = v11b[1];
+	s2a = v11b[0];
+	s2b = v11b[1];
 	d2_SetForm(dlg, 5);
 	io_AppendText((char*) (0x1adb));
 	rows = (PLAYER_WINDOW_EXTENT - 0x20) / 0x30;
@@ -218,7 +205,7 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	d2_SetBildArgument(surnameField, 0xc);
 	list1 = d2_CreateRadioGroup(2, s1[0], s1[1]);
 	d2_SelectRadioGroup(list1, *(int*) &d2_PlayerGender & 0xff);
-	list2 = d2_CreateRadioGroup(2, s2[0], s2[1]);
+	list2 = d2_CreateRadioGroup(2, s2a, s2b);
 	d2_SelectRadioGroup(list2, (unsigned char) d2_PlayerFaith);
 	d2_ResetSelectionAndInput();
 	io_LastKeyScancode = 0;
@@ -285,12 +272,12 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 		else if (v9 == 3) {
 			d2_UpdateRadioGroup(list2);
 			if (d2_DialogButtonAction != -1) {
-				if (d2_CurrentElementId == s2[1]) {
+				if (d2_CurrentElementId == s2b) {
 					d2_PlayerFaith = 1;
 					v9 = 4;
 					redraw = 1;
 				}
-				else if (d2_CurrentElementId == s2[0]) {
+				else if (d2_CurrentElementId == s2a) {
 					d2_PlayerFaith = 0;
 					v9 = 4;
 					redraw = 1;
@@ -319,20 +306,10 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 			d2_MenuPlayerSetup[0] = 0;
 			g_7e23e1 = 0;
 			g_7e23e2 = 0x12;
-			n = PLAYER_CONTROL_RESOURCE(
+			d2_PlayerCoatOfArms = PLAYER_CONTROL_RESOURCE(
 				*(int*) (((list * 8 - list) * 5 + *(int*) (list * 0x8c + PLAYER_RADIO_SELECTED)) * 4 + PLAYER_RADIO_IDS)
 			);
-			id = *(int*) &d2_MenuPlayerSetup[0];
-			if ((char) id == -1) {
-				d2_PlayerCoatOfArms = n;
-			}
-			else {
-				d2_PlayerCoatOfArms = n;
-				result = 1;
-			}
-			if ((char) id == -1) {
-				result = a1;
-			}
+			result = d2_MenuPlayerSetup[0] == -1 ? a1 : 1;
 			d2_DialogCloseRequested = 1;
 		}
 		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {

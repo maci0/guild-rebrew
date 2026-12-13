@@ -1,5 +1,6 @@
 int sprintf(char* buf, const char* fmt, ...);
 
+void d2_DrawGrayscaleRleSprite(int, int, void*, int);
 extern int shp_SuppressDraw;
 extern int d2_RenderSurfaceWidth;
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
@@ -26,7 +27,7 @@ int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int
 		case 0:
 			return 0;
 		case 1:
-			(*(void (*)(int, int, void*, int)) 0x47b8f0)(x, y, surf, entry);
+			d2_DrawGrayscaleRleSprite(x, y, surf, entry);
 			break;
 		case 2:
 			break;

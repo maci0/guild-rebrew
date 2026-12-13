@@ -39955,3 +39955,11 @@ The maintainer requested review of the first fleet's 56 omitted files after all 
 Both English clients linked. Both raw server DLLs matched their references, and English server verification passed 316 functions and 652 data rows. Strict lint passed on five targets and all 273 tests passed. The checkpoint was unchanged from the previous integration, with four inherited findings, four unmeasured rows and zero stored falls.
 
 The host clang-tidy hook could not parse the pinned MSVC sources with its header and type context. Skipped only that hook for the replay commit. Native links, strict Rebrew lint and the remaining hooks passed.
+
+## 2026-12-14 Waves 14 through 22 integration
+
+Integrated main through 23af20f5f at the maintainer's request. Measured overlaps with Rebrew 6.155.0 and retained the strongest match status from main and the fleet for each touched binding. Resolved 21 Git conflicts. Gold link recovery added 54 absolute COFF bindings for native operands supported by prior Gold accesses, metadata or native bytes. These bindings allocate no storage. Recorded the Gold LOD function's measured NEAR_MATCHING verdict for its 343-byte body.
+
+GoldTL also needed 14 absolute bindings. Their addresses are recorded in the GoldTL data store. The maintainer approved the inherited checkpoint waiver. The remaining two d3_UpdateRain findings and the d2_EnterBuildingObjekt finding reproduce on main and were present in the approved report. Four rows remain unmeasured. The waiver excludes new findings and stored falls.
+
+The host clang-tidy hook could not parse the MSVC header and type context. Skipped that hook for this merge. Native builds, strict Rebrew lint and the remaining hooks were checked.

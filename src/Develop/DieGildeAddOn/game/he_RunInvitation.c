@@ -196,7 +196,7 @@ void he_RunInvitation(char* action)
 					}
 				}
 			}
-			if (idx < 4) {
+			if (idx <= 3) {
 				io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
 				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}

@@ -148,49 +148,43 @@ extern char str_Buch_Personalbuch_2[20];
 extern char str_Buch_Personalbuch_3[20];
 extern char str_Buch_Personalbuch_4[20];
 extern char str_Buch_Soeldnerbuch_1[20];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59a080: addresses read from its body (D18) */
-#define ADDR_6AC2BC 0x655e8c
-#else
-#define ADDR_6AC2BC 0x6ac2bc
-#endif
+extern char str_pay_worker[];
+extern int gm_GameTime;
+extern int gm_GameTimeHour;
+extern int gm_GameTimeSliceDword;
+extern short gm_GameTimeTailWord;
+extern char gm_EntitySlotTable[];
+extern int sv_SelectedBuilding;
+extern int d2_DialogCloseRequested;
+extern int d2_DialogButtonAction;
+extern int io_RightButtonReleased;
+extern unsigned char io_LastKeyScancode;
+#define ADDR_6AC2BC ((int) str_pay_worker)
+#define ADDR_67D370 ((int) &d2_CurrentElementId)
+#define ADDR_772514 ((int) &d2_CurrentWindowId)
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
+#define ADDR_7746CC ((int) &sv_SelectedBuilding)
+#define ADDR_774970 ((int) &gm_LocalPlayerSlot)
+#define ADDR_7F4C00 ((int) &gm_GameTime)
+#define ADDR_7F4C04 ((int) &gm_GameTimeHour)
+#define ADDR_7F4C08 ((int) &gm_GameTimeSliceDword)
+#define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_100F1DC ((int) &d2_DialogButtonAction)
+#define ADDR_14CE8E0 ((int) &io_RightButtonReleased)
+#define ADDR_14CF950 ((int) &io_LastKeyScancode)
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x59a080: paired native operands (D18) */
-#define ADDR_67D370 0x627b78
-#define ADDR_772514 0x71b834
-#define ADDR_774654 0x71d770
-#define ADDR_7746CC 0x71d7e8
-#define ADDR_774970 0x71da90
-#define ADDR_7F4C00 0x79cca0
-#define ADDR_7F4C04 0x79cca4
-#define ADDR_7F4C08 0x79cca8
-#define ADDR_7F4C0C 0x79ccac
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_100F1DC 0xfb66d4
 #define ADDR_1015F4C 0xfbb3ac
 #define ADDR_1015F50 0xfbb3b0 /* window-table delta 0x5aba0, as 0x1015f4c */
 #define ADDR_14ABBB0 0x1450b10
 #define ADDR_14ABBF8 0x1450b58
 #define ADDR_14ABC28 0x1450b88
-#define ADDR_14CE8E0 0x14737e0
-#define ADDR_14CF950 0x1474850
 #else
-#define ADDR_67D370 0x67d370
-#define ADDR_772514 0x772514
-#define ADDR_774654 0x774654
-#define ADDR_7746CC 0x7746cc
-#define ADDR_774970 0x774970
-#define ADDR_7F4C00 0x7f4c00
-#define ADDR_7F4C04 0x7f4c04
-#define ADDR_7F4C08 0x7f4c08
-#define ADDR_7F4C0C 0x7f4c0c
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_100F1DC 0x100f1dc
 #define ADDR_1015F4C 0x1015f4c
 #define ADDR_1015F50 0x1015f50
 #define ADDR_14ABBB0 0x14abbb0
 #define ADDR_14ABBF8 0x14abbf8
 #define ADDR_14ABC28 0x14abc28
-#define ADDR_14CE8E0 0x14ce8e0
-#define ADDR_14CF950 0x14cf950
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */
 /* ADDRESS: GOLDDE 0x0059a080 */

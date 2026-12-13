@@ -1,6 +1,6 @@
 #ifdef REBREW_GOLD
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 void d3_SelectSceneContext(int, int);
 void d3_DisposeObject(char*);
 void d3_DestroyEffect(char*);
@@ -128,7 +128,7 @@ typedef struct {
 } Slot_439490;
 /* SIZE 0x3dc */
 
-typedef void (* node_fn_439490)(char* node);
+typedef void (*node_fn_439490)(char* node);
 
 extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -167,7 +167,7 @@ void d3_Shutdown(void)
 	saved = d3_CurrentContextIndex;
 	d3_Initialized = 0;
 	for (i = 0; i < 64; i++) {
-		if (i != saved && ((Slot_439490*)d3_SceneContextSlots)[i].used != 0) {
+		if (i != saved && ((Slot_439490*) d3_SceneContextSlots)[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
 			while (d3_ObjectListHead != d3_SceneObjectSentinel) {
 				d3_DisposeObject(d3_ObjectListHead);
@@ -184,9 +184,9 @@ void d3_Shutdown(void)
 				d3_FreeSkyDome(d3_ActiveSky);
 				d3_ActiveSky = 0;
 			}
-			if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
-				m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
-				*(void**) (((char*)d3_ActiveScene) + 0x3c8) = 0;
+			if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
+				m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+				*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 			}
 		}
 	}
@@ -205,9 +205,9 @@ void d3_Shutdown(void)
 		d3_ActiveSky = 0;
 	}
 	d3_ReleaseRenderVertexBuffer();
-	if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
-		m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
-		*(void**) (((char*)d3_ActiveScene) + 0x3c8) = 0;
+	if (*(void**) (((char*) d3_ActiveScene) + 0x3c8) != 0) {
+		m_FreeTracked(*(void**) (((char*) d3_ActiveScene) + 0x3c8));
+		*(void**) (((char*) d3_ActiveScene) + 0x3c8) = 0;
 	}
 	while (d3_ModelListHead != d3_ModelListSentinel) {
 		(*(node_fn_439490*) (d3_ModelListHead + 0x1ec))(d3_ModelListHead);

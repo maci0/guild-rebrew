@@ -13,41 +13,55 @@ typedef struct {
 	int used;
 } MouseRect;
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_HoveredControlId;
+extern int d2_MouseChildIndex;
+extern int d2_HitWindowResult;
+extern int io_MessageBoxClickPending;
+extern char* d2_MouseSoundBank;
+extern int d2_MousePreviousButton;
+extern int d2_MousePressedChildId;
+extern int tp_d2_HoveredControl;
+extern int d2_MousePressedRectId;
+extern int d2_MouseHoveredRectId;
+extern int d2_ActiveFormId;
+extern int d2_FontHeight;
+void d2_NoOp541cb0(int);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 
 #define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
 #define MOUSE_RADIO ((D2_RADIO_GROUP*) 0xfa5aa4)
 #define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
-#define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) 0xf8f120)[i])
+#define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) d2_Windows)[i])
 #define MOUSE_CHILDREN(w) ((w).list)
 #define MOUSE_CONTROL_TOGGLE(s) ((s).value_028)
 #define MOUSE_CONTROL_STATE(s) ((s).value_02c)
 #define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (gold)))
 #define MOUSE_DIMENSION(v, gold, tl) (*(short*) ((v) + (gold)))
 #define MOUSE_SET_RADIO d2_SetElementValue
-#define MOUSE_SCROLL_CHANGED ((void (*)(int)) 0x541cb0)
-#define MOUSE_X (*(short*) 0xf8a674)
-#define MOUSE_Y (*(short*) 0xf8a676)
-#define MOUSE_ACTION (*(int*) 0xf8aacc)
-#define MOUSE_HIT_WINDOW (*(int*) 0x5fe72c)
-#define MOUSE_WINDOW_ID (*(int*) 0xf8aad0)
-#define MOUSE_CHILD_INDEX (*(int*) 0xf8aa80)
-#define MOUSE_CONTROL_ID (*(int*) 0x5fe710)
-#define MOUSE_CLICK (*(int*) 0x1467398)
-#define MOUSE_DOWN (*(int*) 0x1467390)
-#define MOUSE_BUTTON (*(int*) 0xf8a668)
-#define MOUSE_HANDLED (*(int*) 0x6310bc)
-#define MOUSE_FORM_ID (*(int*) 0xf8aac4)
-#define MOUSE_SOUND_BANK (*(char**) 0x6ed990)
+#define MOUSE_SCROLL_CHANGED d2_NoOp541cb0
+#define MOUSE_X (*(short*) &d2_MouseX)
+#define MOUSE_Y (*(short*) &d2_MouseY)
+#define MOUSE_ACTION d2_HoveredControlId
+#define MOUSE_HIT_WINDOW d2_HitWindowResult
+#define MOUSE_WINDOW_ID d2_HoveredWindow
+#define MOUSE_CHILD_INDEX d2_MouseChildIndex
+#define MOUSE_CONTROL_ID d2_CurrentElementId
+#define MOUSE_CLICK io_LeftButtonPressed
+#define MOUSE_DOWN io_LeftButtonHeld
+#define MOUSE_BUTTON d2_DialogButtonAction
+#define MOUSE_HANDLED io_MessageBoxClickPending
+#define MOUSE_FORM_ID d2_ActiveFormId
+#define MOUSE_SOUND_BANK d2_MouseSoundBank
 #define MOUSE_CLICK_SOUND ((const char*) 0x5febe8)
 #define MOUSE_ALTERNATE_SOUND ((const char*) 0x5febd0)
-#define MOUSE_PREVIOUS_BUTTON (*(int*) 0xf8aa9c)
-#define MOUSE_PRESSED_CHILD (*(int*) 0xf8a65c)
-#define MOUSE_HOVERED_CONTROL (*(int*) 0xf8a670)
-#define MOUSE_PRESSED_RECT (*(int*) 0x5febb0)
-#define MOUSE_HOVERED_RECT (*(int*) 0x5febb4)
-#define MOUSE_FONT_HEIGHT (*(int*) 0xf8f084)
+#define MOUSE_PREVIOUS_BUTTON d2_MousePreviousButton
+#define MOUSE_PRESSED_CHILD d2_MousePressedChildId
+#define MOUSE_HOVERED_CONTROL tp_d2_HoveredControl
+#define MOUSE_PRESSED_RECT d2_MousePressedRectId
+#define MOUSE_HOVERED_RECT d2_MouseHoveredRectId
+#define MOUSE_FONT_HEIGHT d2_FontHeight
 #else
 #include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
@@ -142,8 +156,8 @@ void d2_ProcessMouseInput(void)
 		MOUSE_CHILD_INDEX = -1;
 		v4 = 0;
 		v7 = MOUSE_WINDOW(MOUSE_HIT_WINDOW).count;
-		v5 = MOUSE_CHILDREN(MOUSE_WINDOW(MOUSE_HIT_WINDOW));
 		if (v7 > 0) {
+			v5 = MOUSE_CHILDREN(MOUSE_WINDOW(MOUSE_HIT_WINDOW));
 			do {
 				if (*v5 == MOUSE_CONTROL_ID) {
 					MOUSE_CHILD_INDEX = v4;
@@ -153,8 +167,7 @@ void d2_ProcessMouseInput(void)
 				v5 = v5 + 1;
 			} while (v4 < v7);
 		}
-	}
-	else {
+	} else {
 		MOUSE_WINDOW_ID = -1;
 	}
 	d2_UpdateMouseHoverAndScroll();
@@ -163,7 +176,7 @@ void d2_ProcessMouseInput(void)
 		if (MOUSE_ACTION != -1) {
 			v4 = (int) &MOUSE_CONTROL(MOUSE_CONTROL_ID);
 			if ((MOUSE_FIELD(v4, 0x48, 0x58) != 0 || MOUSE_FIELD(v4, 0x4c, 0x5c) != 0) &&
-				MOUSE_FIELD(v4, 0x18, 0x20) != 0x45) {
+			    MOUSE_FIELD(v4, 0x18, 0x20) != 0x45) {
 				MOUSE_BUTTON = MOUSE_ACTION;
 				MOUSE_HANDLED = 1;
 				v1 = (unsigned int*) MOUSE_FIELD(v4, 0x40, 0x50);
@@ -171,8 +184,7 @@ void d2_ProcessMouseInput(void)
 					if (v1[0x67] != 0 && v1[0x66] == 0) {
 						MOUSE_FORM_ID = *v1;
 					}
-				}
-				else {
+				} else {
 					MOUSE_FORM_ID = -1;
 				}
 				if (MOUSE_FIELD(v4, 0x48, 0x58) != 0) {
@@ -180,27 +192,21 @@ void d2_ProcessMouseInput(void)
 					MOUSE_CONTROL_STATE(MOUSE_CONTROL(MOUSE_CONTROL_ID)) =
 						MOUSE_CONTROL_TOGGLE(MOUSE_CONTROL(MOUSE_CONTROL_ID));
 					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
-				}
-				else if (MOUSE_ACTION == 1) {
-					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_ALTERNATE_SOUND, 1, 0x3f, 0x7f, 0, 0);
-				}
-				else {
+				} else if (MOUSE_ACTION != 1) {
 					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
+				} else {
+					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_ALTERNATE_SOUND, 1, 0x3f, 0x7f, 0, 0);
 				}
 				v7 = MOUSE_CONTROL_ID;
 				found = 0;
-				for (v4 = 0; v4 < 8; v4++) {
-					if (found != 0) {
-						break;
-					}
+				for (v4 = 0; found == 0 && v4 < 8; v4++) {
 					for (v6 = 0; v6 < MOUSE_RADIO[v4].count; v6++) {
 						if (MOUSE_RADIO[v4].ids[v6] == v7) {
 							for (v8 = 0; v8 < MOUSE_RADIO[v4].count; v8++) {
 								v2 = MOUSE_RADIO[v4].ids[v8];
 								if (v2 != v7) {
 									MOUSE_SET_RADIO(v2, 0);
-								}
-								else {
+								} else {
 									MOUSE_SET_RADIO(v2, 1);
 									MOUSE_RADIO[v4].sel = v8;
 								}
@@ -219,8 +225,7 @@ void d2_ProcessMouseInput(void)
 		if (v7 != -1) {
 			MOUSE_HOVERED_CONTROL = (int) &MOUSE_CONTROL(v7);
 		}
-	}
-	else {
+	} else {
 		MOUSE_BUTTON = -1;
 		MOUSE_HOVERED_CONTROL = 0;
 		MOUSE_PRESSED_CHILD = -1;
@@ -228,34 +233,38 @@ void d2_ProcessMouseInput(void)
 	MOUSE_PRESSED_RECT = -1;
 	MOUSE_HOVERED_RECT = -1;
 	v7 = 0;
-	for (rect = MOUSE_RECT_TABLE; rect < MOUSE_RECT_TABLE + 32; rect++) {
-		if (MOUSE_X >= rect->a && MOUSE_X <= rect->a + rect->c && MOUSE_Y >= rect->b && MOUSE_Y <= rect->b + rect->d &&
-			rect->used != 0) {
+	rect = MOUSE_RECT_TABLE;
+	do {
+		if (MOUSE_X >= rect->a &&
+		    MOUSE_X <= rect->a + rect->c &&
+		    MOUSE_Y >= rect->b &&
+		    MOUSE_Y <= rect->b + rect->d &&
+		    rect->used != 0) {
 			MOUSE_HOVERED_RECT = v7;
 			if (MOUSE_CLICK != 0) {
 				MOUSE_PRESSED_RECT = v7;
 			}
 			break;
 		}
+		rect++;
 		v7 += 1;
-	}
+	} while (rect < MOUSE_RECT_TABLE + 32);
 	v8 = MOUSE_WINDOW_ID;
 	if (v8 != -1) {
 		v4 = (int) &MOUSE_WINDOW(v8);
-		if (MOUSE_DOWN != 0 && (((unsigned char) MOUSE_FIELD(v4, 0xc, 0x14)) & 0x20) != 0 &&
-			MOUSE_X > MOUSE_DIMENSION(v4, 8, 0xc) + MOUSE_DIMENSION(v4, 4, 4) - 0xc) {
+		if (MOUSE_DOWN != 0 &&
+		    (((unsigned char) MOUSE_FIELD(v4, 0xc, 0x14)) & 0x20) != 0 &&
+		    MOUSE_X > MOUSE_DIMENSION(v4, 8, 0xc) + MOUSE_DIMENSION(v4, 4, 4) - 0xc) {
 			v2 = MOUSE_DIMENSION(v4, 6, 8);
 			if (MOUSE_Y > v2 + 0xa) {
 				v6 = MOUSE_DIMENSION(v4, 0xa, 0x10);
 				if (MOUSE_Y < v6 + v2 - 0xa) {
 					v6 -= 0x18;
-					v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6;
-					v6 = v7 + 4;
-					MOUSE_FIELD(v4, 0x248, 0x258) = v6;
-					v2 = v6 / MOUSE_FONT_HEIGHT;
+					MOUSE_FIELD(v4, 0x248, 0x258) = v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6 + 4;
+					v2 = v7 / MOUSE_FONT_HEIGHT;
 					MOUSE_FIELD(v4, 0x238, 0x248) = v2;
 					MOUSE_FIELD(v4, 0x34, 0x44) = MOUSE_FIELD(v4, 0x38 + v2 * 4, 0x48 + v2 * 4);
-					if (v6 != MOUSE_FIELD(v4, 0x24c, 0x25c)) {
+					if (v7 != MOUSE_FIELD(v4, 0x24c, 0x25c)) {
 						MOUSE_SCROLL_CHANGED(v8);
 					}
 				}

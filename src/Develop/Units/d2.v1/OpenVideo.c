@@ -24,7 +24,14 @@ typedef struct {
 
 __declspec(dllimport) int __stdcall IsWindow(void*);
 __declspec(dllimport) int __stdcall GetClientRect(void*, VIDEO_RECT*);
-__declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int, unsigned long, const char*, int, unsigned short*, int);
+__declspec(dllimport) int __stdcall MultiByteToWideChar(
+	unsigned int,
+	unsigned long,
+	const char*,
+	int,
+	unsigned short*,
+	int
+);
 extern long __stdcall DirectDrawCreateEx(void*, void**, void*, void*);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
 

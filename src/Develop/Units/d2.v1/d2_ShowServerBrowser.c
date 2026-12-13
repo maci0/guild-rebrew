@@ -71,35 +71,12 @@ void d2_FreeWindowSlot(int);
 int ls_LoadSavegameHeader(void*, char*);
 void d2_AssignElementFont(int, int);
 char* _strupr(char*);
-#define d2_CenterForm ((void (*)(int, int))0x475840)
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (*)(int))0x46c480)
 #define d2_InitScreenControls(stream, header) ls_LoadSavegameHeader((void*)(stream), (header))
 #define d2_SetElementFont d2_AssignElementFont
 #define __strupr _strupr
-#define d2_Controls (*(char**)0xf8f080)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define vfs_RootDir (*(int*)0x6333fc)
-#define gm_ClientModeFlags (*(unsigned char*)0x6f23f8)
-#define g_14ac5e4 (*(int*)0x1441484)
-#define g_14ac614 (*(int*)0x14414b4)
-#define g_14ac618 (*(int*)0x14414b8)
-#define g_14ac61c (*(int*)0x14414bc)
-#define lb_NetSessionFlags (*(int*)0x9367c0)
-#define lb_NetSessionDifficulty (*(int*)0x9367c4)
-#define lb_NetSessionMapOrSpeed (*(int*)0x9367c8)
-#define lb_NetSessionStartYear (*(int*)0x9367cc)
-#define io_GameIniPath ((char*)0x75e480)
-#define ls_NetworkSavePath ((char*)0x75e360)
-#define d2_SelectedPlayerName ((char*)0x75dec0)
-#define s_6a1e4c ((char*)0x623110)
-#define s_6a2e24 ((char*)0x6240d4)
-#define s_6a2e38 ((char*)0x6240e8)
-#define s_6a3a4c ((char*)0x624b74)
-#define s_6a3a54 ((char*)0x624b7c)
-#define s_6a3a6c ((char*)0x624b94)
 #define BROWSER_CALLBACK 0x532e10
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c

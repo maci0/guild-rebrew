@@ -335,22 +335,24 @@ foreach(_client europa1400gold europa1400gold_tl)
     # Client compilation uses each target's measured profile and runtime.
     if(MSVC_FOR_DECOMP)
       if(_client STREQUAL "europa1400gold")
-        # Resolve references to native addresses without allocating duplicate storage.
-        find_program(_GOLD_LLVM_MC llvm-mc REQUIRED)
-        set(_gold_native_addresses "${PROJECT_SOURCE_DIR}/stubs/gold/native-addresses.s")
-        set(_gold_native_address_obj "${CMAKE_CURRENT_BINARY_DIR}/gold-native-addresses.obj")
-        add_custom_command(OUTPUT "${_gold_native_address_obj}"
-          COMMAND "${_GOLD_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
-            "${_gold_native_addresses}" -o "${_gold_native_address_obj}"
-          DEPENDS "${_gold_native_addresses}" "${_GOLD_LLVM_MC}"
-          COMMENT "Bind Gold native addresses"
-          VERBATIM)
-        set_source_files_properties("${_gold_native_address_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
-        target_sources(europa1400gold PRIVATE "${_gold_native_address_obj}")
         set(_client_reference_target "Europa1400Gold.exe")
+        set(_client_stub_dir gold)
       else()
         set(_client_reference_target "Europa1400Gold_TL.exe")
+        set(_client_stub_dir goldtl)
       endif()
+      # Bind native addresses without allocating duplicate storage.
+      find_program(_REBREW_LLVM_MC llvm-mc REQUIRED)
+      set(_client_native_addresses "${PROJECT_SOURCE_DIR}/stubs/${_client_stub_dir}/native-addresses.s")
+      set(_client_native_address_obj "${CMAKE_CURRENT_BINARY_DIR}/${_client_stub_dir}-native-addresses.obj")
+      add_custom_command(OUTPUT "${_client_native_address_obj}"
+        COMMAND "${_REBREW_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
+          "${_client_native_addresses}" -o "${_client_native_address_obj}"
+        DEPENDS "${_client_native_addresses}" "${_REBREW_LLVM_MC}"
+        COMMENT "Bind ${_client_stub_dir} native addresses"
+        VERBATIM)
+      set_source_files_properties("${_client_native_address_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+      target_sources(${_client} PRIVATE "${_client_native_address_obj}")
       rebrew_use_native_link_time(${_client} "${_client_reference_target}" "${REBREW_PE_RUNNER}")
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"

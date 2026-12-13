@@ -28,3 +28,111 @@
 .set _d2_HoverWheelWindow, 0x5fe730
 .globl _d2_HoveredControlId
 .set _d2_HoveredControlId, 0xf8aacc
+.globl _ai_IsEntityTurnActive
+.set _ai_IsEntityTurnActive, 0x47dd80
+.globl _cut_BattleArenaScale
+.set _cut_BattleArenaScale, 0x935d00
+.globl _cut_BombThrowSlots
+.set _cut_BombThrowSlots, 0x935a00
+.globl _cut_BootMarkerModel
+.set _cut_BootMarkerModel, 0x6f0d5c
+.globl _cut_CombatDamageScale
+.set _cut_CombatDamageScale, 0x60cb38
+.globl _cut_CombatSelectedUnitCount
+.set _cut_CombatSelectedUnitCount, 0x6f0d08
+.globl _cut_HoveredCombatObject
+.set _cut_HoveredCombatObject, 0x6f0ce0
+.globl _d2_ActiveFormId
+.set _d2_ActiveFormId, 0xf8aac4
+.globl _d2_CityScrollMapDragEnabled
+.set _d2_CityScrollMapDragEnabled, 0x62c26c
+.globl _d2_CursorShapeBank
+.set _d2_CursorShapeBank, 0x6ed9cc
+.globl _d2_HeadlineGoldBigResourceId
+.set _d2_HeadlineGoldBigResourceId, 0x5fe758
+.globl _d2_MouseChildIndex
+.set _d2_MouseChildIndex, 0xf8aa80
+.globl _d2_MouseHoveredRectId
+.set _d2_MouseHoveredRectId, 0x5febb4
+.globl _d2_MousePressedChildId
+.set _d2_MousePressedChildId, 0xf8a65c
+.globl _d2_MousePressedRectId
+.set _d2_MousePressedRectId, 0x5febb0
+.globl _d2_MousePreviousButton
+.set _d2_MousePreviousButton, 0xf8aa9c
+.globl _d2_MouseSoundBank
+.set _d2_MouseSoundBank, 0x6ed990
+.globl _d2_QuickChatFormId
+.set _d2_QuickChatFormId, 0x623ed0
+.globl _d2_RunChatConsole
+.set _d2_RunChatConsole, 0x52fe40
+.globl _d3snd_AmbientVoiceSlotA
+.set _d3snd_AmbientVoiceSlotA, 0x63117c
+.globl _d3snd_AmbientVoiceSlotB
+.set _d3snd_AmbientVoiceSlotB, 0x6311d0
+.globl _flt_3_0
+.set _flt_3_0, 0x5eb790
+.globl _g_14abe74
+.set _g_14abe74, 0x1440d14
+.globl _g_14abe78
+.set _g_14abe78, 0x1440d18
+.globl _g_14abe80
+.set _g_14abe80, 0x1440d20
+.globl _g_14abe84
+.set _g_14abe84, 0x1440d24
+.globl _g_14ac5e4
+.set _g_14ac5e4, 0x1441484
+.globl _g_14ac614
+.set _g_14ac614, 0x14414b4
+.globl _g_14ac618
+.set _g_14ac618, 0x14414b8
+.globl _g_14ac61c
+.set _g_14ac61c, 0x14414bc
+.globl _g_6a42fc
+.set _g_6a42fc, 0x6253b0
+.globl _g_6a4300
+.set _g_6a4300, 0x6253b4
+.globl _gm_CachedSeasonIndex
+.set _gm_CachedSeasonIndex, 0x760454
+.globl _io_MessageBoxClickPending
+.set _io_MessageBoxClickPending, 0x6310bc
+.globl _main_PendingGfxApply
+.set _main_PendingGfxApply, 0x6f25a4
+.globl _main_QuitRequested
+.set _main_QuitRequested, 0x6f25b4
+.globl _s_6a1e4c
+.set _s_6a1e4c, 0x623110
+.globl _s_6a2e24
+.set _s_6a2e24, 0x6240d4
+.globl _s_6a2e38
+.set _s_6a2e38, 0x6240e8
+.globl _s_6a3a4c
+.set _s_6a3a4c, 0x624b74
+.globl _s_6a3a54
+.set _s_6a3a54, 0x624b7c
+.globl _s_6a3a6c
+.set _s_6a3a6c, 0x624b94
+.globl _str_6776b8
+.set _str_6776b8, 0x5f38d8
+.globl _str_A_ALLGEMEIN
+.set _str_A_ALLGEMEIN, 0x62353c
+.globl _str_Beamed_home
+.set _str_Beamed_home, 0x6253ac
+.globl _str_Locations_Domizil_Alchemistry1
+.set _str_Locations_Domizil_Alchemistry1, 0x62a264
+.globl _str_Stadtname
+.set _str_Stadtname, 0x62354c
+.globl _str_Unknown
+.set _str_Unknown, 0x623558
+.globl _str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr
+.set _str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr, 0x5f14d0
+.globl _str_ch_CheckAniMorph_huston_we_got_a_problem
+.set _str_ch_CheckAniMorph_huston_we_got_a_problem, 0x5f1520
+.globl _str_character_s_s_baf
+.set _str_character_s_s_baf, 0x5f150c
+.globl _str_scenes_ChooseCity_Europa_ed3
+.set _str_scenes_ChooseCity_Europa_ed3, 0x624ad4
+.globl _str_scenes_ChooseCity_ed3
+.set _str_scenes_ChooseCity_ed3, 0x624af4
+.globl _tp_d2_HoveredControl
+.set _tp_d2_HoveredControl, 0xf8a670

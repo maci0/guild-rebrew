@@ -1,22 +1,20 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int cut_CombatSelectedUnitCount;
+extern void* cut_HoveredCombatObject;
+extern float flt_10_0;
+#define ADDR_772EB8 ((int) &cut_CombatSelectedUnitCount)
+#define ADDR_772EA0 ((int) &cut_CombatMoveMarkerObject)
+#define ADDR_772E90 ((int) &cut_HoveredCombatObject)
+#define ADDR_6640CC ((int) &flt_10_0)
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-
 #define SCREEN_W d2_ViewportWidth
 #define SCREEN_H d2_ScreenHeight
-#define ADDR_772EB8 0x6f0d08
-#define ADDR_772EA0 0x6f0cf0
-#define ADDR_772E90 0x6f0ce0
-#define ADDR_6640CC 0x5ebb68
 #define HOVER_ENTITY_OFF 0x200
 #else
 #define SCREEN_W d2_ViewportWidth
 #define SCREEN_H d2_ScreenHeight
-#define ADDR_772EB8 0x772eb8
-#define ADDR_772EA0 0x772ea0
-#define ADDR_772E90 0x772e90
-#define ADDR_6640CC 0x6640cc
 #define HOVER_ENTITY_OFF 0x204
 #endif
 int d3_FindSceneObjectAtScreenPoint(float, float, int, int); int d3_SetObjectVisible(int, int);
@@ -56,7 +54,7 @@ void cut_UpdateCombatHoverTarget(void)
 			if ((d3sm_RaycastScreenPoint(sceneObj, *&io_ActiveCursorX + 0x1a, *&io_ActiveCursorY + 0x1a, &x, &y) & 0xff
 				) != 0xffffffff) {
 				d3_GridPointToWorld(sceneObj, x, y, buf);
-				buf[1] = buf[1] + *(float*) ADDR_6640CC;
+				buf[1] += 10.0f;
 				d2_CursorStateId = 0;
 			}
 		}

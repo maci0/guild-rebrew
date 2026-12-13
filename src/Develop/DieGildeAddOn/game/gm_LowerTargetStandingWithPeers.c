@@ -99,8 +99,8 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 					break;
 				}
 			}
-			remainingThird -= 1;
 			slotIdx = (slotIdx + 0xd) % 0x300;
+			remainingThird -= 1;
 		} while (remainingThird != 0);
 		idxOrDelta *= -0x14;
 		cm_RequestCopyEntityData(target->entity_id, peers[0]->entity_id, idxOrDelta, 1);

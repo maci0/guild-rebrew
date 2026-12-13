@@ -45,16 +45,17 @@ extern double dbl_1_0_alt;
 extern char gm_CityDisplayNames[];
 extern int gm_GameTime;
 #if defined(REBREW_GOLD)
-#define STATS_FORM ((char*) 0x62d440)
+#include "Develop/Units/d2.v1/gold_window.h"
+extern double dbl_2_5;
+extern double dbl_100_0;
+#define STATS_FORM "panel\\statistik_stadt"
 #define STATS_VALUE_05C (*(int*) (d2_Controls + n * 0x2ec + 0x4c))
 #define STATS_VALUE_058 (*(int*) (d2_Controls + n * 0x2ec + 0x48))
-#define STATS_WINDOW_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define STATS_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[1]
 #define dbl_1_0 dbl_1_0_alt
-#define dbl_2_5 (*(double*) 0x5ebaf8)
-#define dbl_100_0 (*(double*) 0x5eba38)
-#define d2_EqualizeWindowButtonWidths ((void (*)(int, int, char*, int)) 0x473640)
-#define d2_CreateGuiWindow ((int (*)(int, int)) 0x475ca0)
+#define d2_EqualizeWindowButtonWidths d2_ShowTxt
+#define d2_CreateGuiWindow d2_SetElementValue
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b5b40: addresses read from its body (D18) */
 #else
 #endif

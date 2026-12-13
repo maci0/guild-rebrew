@@ -66,9 +66,9 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 		v7 = gm_SumQueryEntryValues(((OBJECT_INSTANCE*) v6p)->children, gm_ActiveTownIndex);
 		if ((targetEntity->f_5a.c[0] & 4) == 0) {
 			if ((int) targetEntity->f_5c.c < (gm_RandomMod(0x40) + 0x25)) {
-				v12.type = 4;
-				v12.a = targetEntity->entity_id.s32;
 				v12.b = 1;
+				v12.a = targetEntity->entity_id.s32;
+				v12.type = 4;
 				if (targetEntity->f_5c.c < '!') {
 					v12.d = 0x32;
 				}

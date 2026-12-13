@@ -1,19 +1,22 @@
-#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 /* Auction house dialog. Opens the "Versteigerung" cutscene set, builds the
  * auctioneer and bidder actors, runs the bidding rounds and cleans the
  * scene up again. arg is the auction record: player at +0x30 (bidder
  * count), bidder ids at +0x34, +0x7c and +0x80 the auctioneer data. */
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern int cut_SkipMode;
 extern char* gm_CityEntity;
-typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building4e33a0;
+typedef struct {
+	unsigned char kind;
+	unsigned char unknown01[0x24c];
+} Building4e33a0;
 extern char str_fmt_s[];
 extern float flt_0_1;
 

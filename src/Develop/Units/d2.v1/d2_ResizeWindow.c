@@ -183,13 +183,8 @@ void d2_ResizeWindow(int w, int h, int win)
 	}
 	if (p->surf != 0) {
 		memset(&d, 0, sizeof(d));
-#if defined(REBREW_GOLD)
-		d.w = RESIZE_SIZE(h);
-		d.h = RESIZE_SIZE(w);
-#else
-		d.w = w;
-		d.h = h;
-#endif
+		d.w = RESIZE_SIZE(w);
+		d.h = RESIZE_SIZE(h);
 		s = RESIZE_CREATE(&d);
 		RESIZE_BLIT(0, 0, p->surf->w, p->surf->h, p->surf, 0, 0, s);
 		RESIZE_RELEASE(p->surf);

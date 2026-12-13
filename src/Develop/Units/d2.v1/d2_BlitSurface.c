@@ -48,8 +48,14 @@ typedef struct BlitRect {
 typedef struct BlitDirectDrawSurface BlitDirectDrawSurface;
 typedef struct BlitDirectDrawVtable {
 	void* entries[5];
-	int (__stdcall *Blt)(BlitDirectDrawSurface* dst, BlitRect* area,
-		BlitDirectDrawSurface* src, BlitRect* source, unsigned long flags, void* effects);
+	int(__stdcall* Blt)(
+		BlitDirectDrawSurface* dst,
+		BlitRect* area,
+		BlitDirectDrawSurface* src,
+		BlitRect* source,
+		unsigned long flags,
+		void* effects
+	);
 } BlitDirectDrawVtable;
 
 struct BlitDirectDrawSurface {
@@ -64,7 +70,6 @@ int d2_UnlockSurface(BlitSurf* s);
 int d2_BlitSurfaceCore(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst);
 #endif
 int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags);
-
 
 /* ADDRESS: GOLD 0x00479140 */
 /* ADDRESS: GOLDTL 0x004763e0 */

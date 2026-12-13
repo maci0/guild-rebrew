@@ -17,7 +17,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 
-
 typedef struct {
 	char day;
 	char month;

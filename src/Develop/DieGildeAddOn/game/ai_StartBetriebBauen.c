@@ -259,8 +259,8 @@ use_slot:
 						type = e->f_b0;
 						cap = type;
 						if (ratio < type) {
-							v = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
 							ratio = type - ratio;
+							v = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
 							if (!((((float) (type - v) / (float) v) * -0.5f + 0.25f) >
 							    (float) ratio / (float) cap)) {
 								return 0;

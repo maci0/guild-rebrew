@@ -56,8 +56,8 @@ extern char* d2_ExcludedShapeNames;
 extern signed char d2_ResourceResolutionTier;
 extern void* d3_Direct3DDevice8;
 extern int d2_DefaultShapeSurfaceFmt;
-#include "Develop/Units/d2.v1/d2_surface.h"
 #include "Develop/Units/d2.v1/d2_capacity.h"
+#include "Develop/Units/d2.v1/d2_surface.h"
 extern char* d2_BlackTexture;
 extern int d2_WinIconsResourceId;
 extern int d2_SliderInputResourceId;

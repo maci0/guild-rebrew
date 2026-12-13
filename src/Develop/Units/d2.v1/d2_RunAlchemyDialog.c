@@ -28,17 +28,18 @@ void d2_DestroyForm(void *);
 int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
 void d2_ShowGreenMessageBox(void *, char *, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56a570: addresses read from its body (D18) */
-#define ADDR_67D370 0x627b78
-#else
-#define ADDR_67D370 0x67d370
-#endif
+extern int d2_CurrentElementId;
+extern char str_fmt_s[];
+extern char str_s_s[];
+extern char str_Locations_Domizil_Alchemistry1[];
+extern char gm_TownTable[];
+#define ADDR_67D370 ((int) &d2_CurrentElementId)
+#define ADDR_679060 ((int) str_fmt_s)
+#define ADDR_68B3F8 ((int) str_s_s)
+#define ADDR_6A9380 ((int) str_Locations_Domizil_Alchemistry1)
+#define ADDR_868060 ((int) gm_TownTable)
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x56a570: paired native operands (D18) */
 #define ADDR_5848B0 0x56a570
-#define ADDR_679060 0x623dd8
-#define ADDR_68B3F8 0x635a48
-#define ADDR_6A9380 0x653524
-#define ADDR_868060 0x810100
 #define ADDR_14B5404 0x145a364
 #define ADDR_14B5428 0x145a388
 #define ADDR_14B542C 0x145a38c
@@ -50,10 +51,6 @@ void d2_ShowGreenMessageBox(void *, char *, int);
 #define ADDR_14B596C 0x145a8cc
 #else
 #define ADDR_5848B0 0x5848b0
-#define ADDR_679060 0x679060
-#define ADDR_68B3F8 0x68b3f8
-#define ADDR_6A9380 0x6a9380
-#define ADDR_868060 0x868060
 #define ADDR_14B5404 0x14b5404
 #define ADDR_14B5428 0x14b5428
 #define ADDR_14B542C 0x14b542c
