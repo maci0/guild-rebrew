@@ -63,8 +63,8 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 	unsigned int* v11;
 	char* v12;
 	unsigned int v13;
-	int* v14;
 	unsigned int v15;
+	int* v14;
 	unsigned int v16;
 	unsigned int v17;
 	unsigned int v18;
@@ -72,15 +72,15 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 	int v2;
 	unsigned int v20[95];
 	char v21[4];
-	unsigned int v22;
 	int* v23;
+	unsigned int v22;
 	int* v24;
 	char v25[2048];
 	unsigned int v26;
 	int v27;
 	int v28;
 	unsigned int* v29;
-	unsigned int* v3;
+
 	float v31;
 	float v32;
 	float v33;
@@ -126,10 +126,9 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 	if (a1 <= 0) {
 		goto label_ret0;
 	}
-	v24 = a2;
-	do {
+	for (v24 = a2; (int) v26 < a1;) {
 		if (v13 & 1) {
-			break;
+			goto label_40892d;
 		}
 		{
 			v10 = 0;
@@ -144,12 +143,12 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 				v7 = &v7[8];
 			} while (v10 < 0x10);
 			ch_CollectCharacterOccupiedCells(v35, v28, v20);
-			v28 = 0;
+			v2 = 0;
 			v11 = v20;
 			do {
 				v8 = v11[2];
 				if (!v8) {
-					break;
+					goto label_40890a;
 				}
 				if (v8 & 2) {
 					if (*v11 == v15 && (int*) v11[1] == v14) {
@@ -173,7 +172,7 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 						}
 					label_4088fe:
 						v13 = 5;
-						break;
+						goto label_40890a;
 					}
 					if (v8 & 8) {
 						v8 = *v11;
@@ -199,11 +198,12 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 								v10 += 8;
 							} while (v10 < 0x110);
 							v10 = *(int*) (v27 + 0x34);
-							v2 = **(int**) (*v24 + 0x124);
-							v31 = *(float*) (v10 + 0x4c) - *(float*) (v2 + 0x4c);
-							v32 = *(float*) (v10 + 0x50) - *(float*) (v2 + 0x50);
-							v33 = *(float*) (v10 + 0x54) - *(float*) (v2 + 0x54);
-							v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * flt_0_5 * 0.01f;
+							v31 = *(float*) (v10 + 0x4c) - *(float*) (**(int**) (*v24 + 0x124) + 0x4c);
+							v32 = *(float*) (v10 + 0x50) - *(float*) (**(int**) (*v24 + 0x124) + 0x50);
+							v33 = *(float*) (v10 + 0x54) - *(float*) (**(int**) (*v24 + 0x124) + 0x54);
+							v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33);
+							v31 *= 0.01f;
+							v31 *= flt_0_5;
 							*(float*) (v27 + 0x1a4) = v31;
 							if (flt_1_0 < v31) {
 								v31 = flt_1_0;
@@ -214,9 +214,9 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 					}
 				}
 			label_40875f:
-				v28 += 1;
+				v2 += 1;
 				v11 = &v11[3];
-			} while (v28 < 0x20);
+			} while (v2 < 0x20);
 			goto label_40890a;
 		}
 		while (1) {
@@ -233,11 +233,12 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 			}
 		}
 		v28 = *(int*) (v27 + 0x34);
-		v6 = *(int*) (*v24 + 0x34);
-		v31 = *(float*) (v28 + 0x4c) - *(float*) (v6 + 0x4c);
-		v32 = *(float*) (v28 + 0x50) - *(float*) (v6 + 0x50);
-		v33 = *(float*) (v28 + 0x54) - *(float*) (v6 + 0x54);
-		v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * flt_0_5 * 0.01f;
+		v31 = *(float*) (v28 + 0x4c) - *(float*) (*(int*) (*v24 + 0x34) + 0x4c);
+		v32 = *(float*) (v28 + 0x50) - *(float*) (*(int*) (*v24 + 0x34) + 0x50);
+		v33 = *(float*) (v28 + 0x54) - *(float*) (*(int*) (*v24 + 0x34) + 0x54);
+		v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33);
+		v31 *= 0.01f;
+		v31 *= flt_0_5;
 		*(float*) (v27 + 0x1a4) = v31;
 		if (flt_1_0 < v31) {
 			v31 = flt_1_0;
@@ -247,7 +248,7 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 	label_40890a:
 		v26 += 1;
 		v24 = &v24[1];
-	} while ((int) v26 < a1);
+	}
 	goto label_40892d;
 label_408905:
 	v13 = 1;
@@ -256,20 +257,20 @@ label_40892d:
 	if (!v13) {
 		goto label_ret0;
 	}
+	v6 = a1;
 	v29 = (unsigned int*) (v27 + 0x90);
-	v28 = 0;
-	while (v28 < 0x20) {
+	for (v28 = 0; v28 < 0x20; v28 += 1) {
 		v29[v28] = 0;
-		v28 += 1;
 	}
+	v2 = 0;
 	v11 = (unsigned int*) (v27 + 0x94);
 	do {
-		v8 = a2[v28];
+		v8 = a2[v2];
 		*v11 = v13;
 		v11[-1] = v8;
-		v28 += 1;
+		v2 += 1;
 		v11 = &v11[2];
-	} while (v28 < a1);
+	} while (v2 < v6);
 	if (!(v13 & 1)) {
 		goto label_ret0;
 	}
@@ -298,7 +299,8 @@ label_40892d:
 				if (!(v6 < *(int*) (v28 + 0xf0))) {
 					break;
 				}
-				v23 = (int*) (unsigned int) *(unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
+				v34 = *(unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
+				v23 = (int*) v34;
 				v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v6 * 2);
 				if (v6 == *(int*) (v28 + 0xf0) - 1) {
 					ch_MarkGridDiamond(v23, v22, v37, 0xd, v27);
@@ -332,9 +334,9 @@ label_40892d:
 			v4 = d3sm_3D2SuperMap(v35, *(int*) (v27 + 0x34) + 0x4c, &v23, &v22, v21);
 			v27 = v36;
 			if (v4) {
-				v10 = 9;
-				if (v36 <= 9) {
-					v10 = v36;
+				v10 = v36;
+				if (v10 > 9) {
+					v10 = 9;
 				}
 				if ((v6) && (*(int*) (v6 + 0x154) != -1)) {
 					v34 = 0;
@@ -357,12 +359,12 @@ label_40892d:
 			if (!v4) {
 				goto label_ret0;
 			}
+			v2 = *(int*) (v28 + 0xf0) + -1;
 			v6 = *(int*) (v28 + 0xf8) + 0x10;
-			v27 = *(int*) (v28 + 0xf0) + -1;
-			if (v6 < v27) {
-				v27 = v6;
+			if (v6 < v2) {
+				v2 = v6;
 			}
-			v6 = v27 + 1;
+			v6 = v2 + 1;
 			v10 = 0;
 			if (v6 < *(int*) (v28 + 0xf0)) {
 				v9 = (unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
@@ -371,13 +373,14 @@ label_40892d:
 					v10 += 1;
 					v12[-1] = *v9;
 					v12[0] = v9[1];
-					v12 = &v12[2];
 					v9 = &v9[2];
+					v12 = &v12[2];
 					v6 += 1;
 				} while (v6 < *(int*) (v28 + 0xf0));
 			}
-			v23 = (int*) (unsigned int) *(unsigned char*) (*(int*) (v28 + 0xf4) + v27 * 2);
-			v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v27 * 2);
+			v34 = *(unsigned char*) (*(int*) (v28 + 0xf4) + v2 * 2);
+			v23 = (int*) v34;
+			v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v2 * 2);
 			if ((*(int*) (a0 + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor)) {
 				v27 = 5;
 			}
@@ -414,23 +417,15 @@ label_40892d:
 					&v14,
 					&v26,
 					v36 * v27,
-					(unsigned char) (*(unsigned int*) (v28 + 0x160) | 1)
+					*(unsigned int*) (v28 + 0x160) | 1
 				);
 				if (v4) {
 					v24 = v14;
 					v15 = v26;
-					v8 = v26;
-				}
-				else {
-					v8 = v15;
-					v14 = v24;
 				}
 			}
-			else {
-				v8 = v15;
-				v14 = v24;
-			}
-			v5 = FindPath(CH_PATH_RESULT, v13, v14, v8, v23, v22, *(unsigned char*) (a0 + 0x240));
+			v8 = *(unsigned char*) (a0 + 0x240);
+			v5 = FindPath(CH_PATH_RESULT, v13, v24, v15, v23, v22, v8);
 			v27 = (*(int*) CH_PATH_RESULT);
 			if (v5 == -1) {
 				ch_RestoreGridRegion(v13);
@@ -444,30 +439,27 @@ label_40892d:
 			*(unsigned int*) (v28 + 0xf4) = v34;
 			v16 = ch_DownsamplePath(a0, CH_PATH_RESULT, v34, v13);
 			v27 = 0;
-			if (1 <= v10) {
-				v6 = v16 * 2;
-				do {
-					v2 = v27 * 2;
-					v27 += 1;
-					*(char*) (v6 + *(int*) (v28 + 0xf4)) = v25[v2];
-					*(char*) (*(int*) (v28 + 0xf4) + 1 + v6) = v25[v2 + 1];
-					v6 += 2;
-				} while (v27 < v10);
+			v6 = v16 * 2;
+			while (v27 < v10) {
+				*(char*) (v6 + *(int*) (v28 + 0xf4)) = v25[v27 * 2];
+				v27 += 1;
+				*(char*) (*(int*) (v28 + 0xf4) + 1 + v6) = v25[v27 * 2 - 1];
+				v6 += 2;
 			}
 			*(unsigned int*) (v28 + 0xf0) = v16 + v10;
 			*(unsigned int*) (v28 + 0xf8) = 0;
 			*(unsigned int*) (v28 + 0xfc) = 0xffffffff;
-			v23 = (int*) (unsigned int) *(unsigned char*) (*(int*) (v28 + 0xf4) + -2 + (v16 + v10) * 2);
-			v1 = (float*) (v28 + 0x124);
+			v34 = *(unsigned char*) (*(int*) (v28 + 0xf4) + -2 + (v16 + v10) * 2);
+			v23 = (int*) v34;
 			v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + -1 + *(int*) (v28 + 0xf0) * 2);
-			v18 = v13;
+			v1 = (float*) (v28 + 0x124);
 			d3_GridPointToWorld(v13, v23, v22, v1);
 			v27 = *(int*) (v28 + 0xf0);
 			*v1 = (*(float*) CH_PATH_OFFSET_X) + *v1;
 			*(float*) (v28 + 0x128) = (*(float*) CH_PATH_OFFSET_Y) + *(float*) (v28 + 0x128);
 			*(float*) (v28 + 300) = (*(float*) CH_PATH_OFFSET_Z) + *(float*) (v28 + 300);
-			if (((2 <= v27) &&
-				 (v6 = *(int*) (v28 + 0xf4), *(char*) (v6 + -2 + v27 * 2) == *(char*) (v6 + -4 + v27 * 2))) &&
+			if (((2 <= v27) && (v6 = *(int*) (v28 + 0xf4), *(char*) (v6 + -2 + v27 * 2) == *(char*) (v6 + -4 + v27 * 2))
+				) &&
 				(*(char*) (v6 + -1 + v27 * 2) == *(char*) (v6 + -3 + v27 * 2))) {
 				*(int*) (v28 + 0xf0) = v27 + -1;
 			}
