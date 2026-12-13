@@ -26,7 +26,7 @@ void gm_UpdateCityEconomyStats(char* a)
 	int acc[5];
 	float f14;
 	float f18;
-	char* rec;
+	int rec;
 	int j;
 	int w;
 
@@ -36,9 +36,9 @@ void gm_UpdateCityEconomyStats(char* a)
 	a += 0x2c;
 	*(int*) ((char*) ECO_STATS_BASE + 0x04) = *(int*) (a - 0x28);
 	*(int*) ((char*) ECO_STATS_BASE + 0x08) = *(int*) (a - 0x24);
-	f14 = *(float*) (a - 0x18);
-	*(int*) ((char*) ECO_STATS_BASE + 0x10) = *(int*) (a - 0x1c);
 	*(int*) ((char*) ECO_STATS_BASE + 0x0c) = *(int*) (a - 0x20);
+	*(int*) ((char*) ECO_STATS_BASE + 0x10) = *(int*) (a - 0x1c);
+	f14 = *(float*) (a - 0x18);
 	*(float*) ((char*) ECO_STATS_BASE + 0x14) = f14;
 	f18 = *(float*) (a - 0x14);
 	*(float*) ((char*) ECO_STATS_BASE + 0x18) = f18;
@@ -55,18 +55,18 @@ void gm_UpdateCityEconomyStats(char* a)
 	}
 	gm_CityPopulation = f18;
 	gm_TargetCityPopulation = f14;
-	for (rec = (char*) ECO_SLOT_START + 2; (int) rec < (int) ECO_SLOT_END; rec += 0x21c) {
-		if (*(unsigned short*) (rec - 4) != 0xffff) {
-			if (*(unsigned char*) (rec - 2) < 0xa) {
-				w = *(unsigned char*) (rec + 4);
+	for (rec = ECO_SLOT_START + 2; rec < ECO_SLOT_END; rec += 0x21c) {
+		if (*(unsigned short*) ((char*) rec - 4) != 0xffff) {
+			if (*(unsigned char*) ((char*) rec - 2) < 0xa) {
+				w = *(unsigned char*) ((char*) rec + 4);
 				if (w > 0) {
 					count++;
-					w = *(unsigned char*) (rec + 9);
+					w = *(unsigned char*) ((char*) rec + 9);
 					j = 0;
 					sum += w;
 					sum += w * 4;
 					for (; j < 5; j++) {
-						acc[j] = acc[j] + *(unsigned char*) (rec + 0x7c + j);
+						acc[j] = acc[j] + *(unsigned char*) ((char*) rec + 0x7c + j);
 					}
 				}
 			}
