@@ -17,9 +17,9 @@ char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 /* ADDRESS: GOLDTL 0x004d4430 */
 void cut_UpdateCombatTeamOrders(char* a0)
 {
-	int* p;
 	int* base;
 	int i;
+	int* p;
 	int n;
 	int v;
 	int* x;
@@ -49,11 +49,8 @@ void cut_UpdateCombatTeamOrders(char* a0)
 		p[-1] = -1;
 		p[0] = 0;
 	}
-	if ((int) cut_ActivePlayerEntity == (int) cut_CombatDefenderEntity) {
-		base = (int*) (cut_ActiveBattleContext + 0xc0);
-	} else {
-		base = (int*) (cut_ActiveBattleContext + 0x80);
-	}
+	base = (int*) (cut_ActiveBattleContext +
+				   (((int) cut_ActivePlayerEntity == (int) cut_CombatDefenderEntity) ? 0xc0 : 0x80));
 	for (i = 0; i < 16; i++) {
 		if (base[i] == -1) {
 			continue;
@@ -70,10 +67,12 @@ void cut_UpdateCombatTeamOrders(char* a0)
 			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
 			x[1] = 2;
 			x[4] = *(int*) (t + 4);
-		} else {
+		}
+		else {
+			t = *(int*) (d3_ActiveScene + 0xb0);
 			r = d3_FindNearestEscapeNode(e);
 			d3_TransformPoint(r, r + 0x4c, pos);
-			if (d3sm_3D2SuperMap(*(int*) (d3_ActiveScene + 0xb0), pos, &col, &row, &height)) {
+			if (d3sm_3D2SuperMap(t, pos, &col, &row, &height)) {
 				continue;
 			}
 			x = gm_FindOrCreateEntitySlot(a0, e);

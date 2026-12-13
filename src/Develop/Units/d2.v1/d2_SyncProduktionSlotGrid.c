@@ -53,7 +53,9 @@ int d2_GetControlValue(int);
 /* ADDRESS: GOLDDE 0x0057cfa0 */
 int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 {
-	unsigned int layoutValues[68];
+	unsigned int layoutValues[68] = {2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 3, 2, 0,
+									 0, 4, 2, 0, 0, 4, 3, 0, 0, 4, 4, 0, 0, 4, 3, 2, 0, 4, 3, 3, 0, 4, 4,
+									 3, 0, 4, 4, 4, 0, 4, 4, 3, 2, 4, 4, 3, 3, 4, 4, 4, 3, 4, 4, 4, 4};
 	unsigned int* v13;
 
 	unsigned short* v5;
@@ -68,158 +70,79 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 	int v12_store;
 
 	v3 = panel;
-	layoutValues[0] = 2;
-	layoutValues[1] = 0;
-	layoutValues[2] = 0;
-	layoutValues[3] = 0;
-	layoutValues[4] = 2;
-	layoutValues[5] = 0;
-	layoutValues[6] = 0;
-	layoutValues[7] = 0;
-	layoutValues[8] = 2;
-	layoutValues[9] = 0;
-	layoutValues[10] = 0;
-	layoutValues[0xb] = 0;
-	layoutValues[0xc] = 3;
-	layoutValues[0xd] = 0;
-	layoutValues[0xe] = 0;
-	layoutValues[0xf] = 0;
-	layoutValues[0x10] = 4;
-	layoutValues[0x11] = 0;
-	layoutValues[0x12] = 0;
-	layoutValues[0x13] = 0;
-	layoutValues[0x14] = 3;
-	layoutValues[0x15] = 2;
-	layoutValues[0x16] = 0;
-	layoutValues[0x17] = 0;
-	layoutValues[0x18] = 4;
-	layoutValues[0x19] = 2;
-	layoutValues[0x1a] = 0;
-	layoutValues[0x1b] = 0;
-	layoutValues[0x1c] = 4;
-	layoutValues[0x1d] = 3;
-	layoutValues[0x1e] = 0;
-	layoutValues[0x1f] = 0;
-	layoutValues[0x20] = 4;
-	layoutValues[0x21] = 4;
-	layoutValues[0x22] = 0;
-	layoutValues[0x23] = 0;
-	layoutValues[0x24] = 4;
-	layoutValues[0x25] = 3;
-	layoutValues[0x26] = 2;
-	layoutValues[0x27] = 0;
-	layoutValues[0x28] = 4;
-	layoutValues[0x29] = 3;
-	layoutValues[0x2a] = 3;
-	layoutValues[0x2b] = 0;
-	layoutValues[0x2c] = 4;
-	layoutValues[0x2d] = 4;
-	layoutValues[0x2e] = 3;
-	layoutValues[0x2f] = 0;
-	layoutValues[0x30] = 4;
-	layoutValues[0x31] = 4;
-	layoutValues[0x32] = 4;
-	layoutValues[0x33] = 0;
-	layoutValues[0x34] = 4;
-	layoutValues[0x35] = 4;
-	layoutValues[0x36] = 3;
-	layoutValues[0x37] = 2;
-	layoutValues[0x38] = 4;
-	layoutValues[0x39] = 4;
-	layoutValues[0x3a] = 3;
-	layoutValues[0x3b] = 3;
-	layoutValues[0x3c] = 4;
-	layoutValues[0x3d] = 4;
-	layoutValues[0x3e] = 4;
-	layoutValues[0x3f] = 3;
-	layoutValues[0x40] = 4;
-	layoutValues[0x41] = 4;
-	layoutValues[0x42] = 4;
-	layoutValues[0x43] = 4;
-	v10 = 0;
+
+	v12 = 0;
 	v13 = (unsigned int*) ADDR_778D4C;
 	do {
-		v8 = v10 + *(unsigned char*) (v3 + 0x1c) * 4;
-		v10 += 1;
 		v13 += 5;
-		*v13 = layoutValues[v8];
-		v13 -= 5;
+		v8 = v12 + *(unsigned char*) (v3 + 0x1c) * 4;
+		v12 += 1;
+		*(v13 - 5) = layoutValues[v8];
 	} while ((int) v13 < ADDR_778D9C);
 
 	v5 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 5);
 	while (v5) {
-		v10 = 0;
-		v6 = (unsigned int*) ADDR_778DA0;
-		do {
-			if (*v6 == (unsigned int) *v5) {
-				if (v10 < 0x10) {
-					*(unsigned int*) (v10 * 0x38 + ADDR_778DD0) = gm_GetMsgField(v3, (char*) v5);
-					goto next_match;
-				}
+		v12 = *v5;
+		for (v6 = (unsigned int*) ADDR_778DA0, v10 = 0; (int) v6 < ADDR_779120; v6 = &v6[0xe], v10 += 1) {
+			if (*v6 == (unsigned int) v12) {
 				break;
 			}
-			v6 = &v6[0xe];
-			v10 += 1;
-		} while ((int) v6 < ADDR_779120);
-		v10 = 0;
-		v7 = (int*) ADDR_778DA0;
-		do {
-			if (!*v7) {
-				if (v10 < 0x10) {
-					v2 = *(unsigned short*) v3;
-					if (v2 == 0x1db) {
-						goto store_slot;
-					}
-					if (v2 == 0x1dc) {
-						v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), (unsigned int) *v5);
-						if (!v8) {
-							goto store_slot;
-						}
-						if (*(int*) (v8 + 4)) {
-							goto next_match;
-						}
+		}
+		if ((int) v6 >= ADDR_779120) {
+			goto empty_slot;
+		}
+		if (v10 >= 0x10) {
+		empty_slot:
+			for (v7 = (int*) ADDR_778DA0, v10 = 0; (int) v7 < ADDR_779120; v7 = &v7[0xe], v10 += 1) {
+				if (!*v7) {
+					break;
+				}
+			}
+			if (v10 < 0x10) {
+				v2 = *(unsigned short*) v3;
+				if (v2 == 0x1db || v2 == 0x1dc) {
+					v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), v12);
+					if (v8 && !*(int*) (v8 + 4)) {
+						goto next_match;
 					}
 				}
-				break;
+				v10 *= 0x38;
+				v2 = *v5;
+				*(unsigned int*) (v10 + ADDR_778DCC) = 0;
+				*(unsigned int*) (v10 + ADDR_778DA0) = v2;
+				*(unsigned int*) (v10 + ADDR_778DD0) = 0;
+				*(unsigned int*) (v10 + ADDR_778DD4) = 0;
 			}
-			v7 = &v7[0xe];
-			v10 += 1;
-		} while ((int) v7 < ADDR_779120);
-		goto next_match;
-	store_slot:
-		v10 *= 0x38;
-		v2 = *v5;
-		*(unsigned int*) (v10 + ADDR_778DCC) = 0;
-		*(unsigned int*) (v10 + ADDR_778DA0) = v2;
-		*(unsigned int*) (v10 + ADDR_778DD0) = 0;
-		*(unsigned int*) (v10 + ADDR_778DD4) = 0;
+		}
+		else {
+			v10 *= 0x38;
+			*(unsigned int*) (v10 + ADDR_778DD0) = gm_GetMsgField(v3, (char*) v5);
+		}
 	next_match:
 		v5 = gm_NextEntityQueryMatch();
 	}
 
 	v13 = (unsigned int*) ADDR_778DD0;
 	do {
-		v9 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, v13[-0xc]);
+		v9 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, *(v13 - 12));
 		if (v9) {
 			v2 = *(unsigned short*) v3;
 			if (v2 == 0x1db || v2 == 0x1dc) {
-				v10 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), *v9);
-				if (v10 && *(int*) (v10 + 4)) {
-					*v13 = gm_GetMsgField(v3, (char*) v9);
-					v2 = *v9;
-					v13[1] = gm_GetStorageSlotCapacity(v3, v2);
+				v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), *v9);
+				if (v8 && *(int*) (v8 + 4)) {
+					v13[0] = gm_GetMsgField(v3, (char*) v9);
+					*(v13 + 1) = gm_GetStorageSlotCapacity(v3, *v9);
 				}
 			}
 			else {
-				v10 = gm_GetStorageSlotCapacity(v3, *v9);
-				v13[-1] = (unsigned int) (v10 * ((OBJECT_INSTANCE*) v9)->f_1c.s32) >> 2;
-				*v13 = gm_GetMsgField(v3, (char*) v9);
-				v2 = *v9;
-				v13[1] = gm_GetStorageSlotCapacity(v3, v2);
+				*(v13 - 1) =
+					(unsigned int) (gm_GetStorageSlotCapacity(v3, *v9) * ((OBJECT_INSTANCE*) v9)->f_1c.s32) >> 2;
+				v13[0] = gm_GetMsgField(v3, (char*) v9);
+				*(v13 + 1) = gm_GetStorageSlotCapacity(v3, *v9);
 			}
 		}
 		else {
-			v13[-0xc] = 0;
+			v13[-12] = 0;
 		}
 		v13 = &v13[0xe];
 	} while ((int) v13 < ADDR_779150);
@@ -228,18 +151,15 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 		v7 = (int*) ADDR_778DC0;
 		do {
 			if (*v7 != -1 && *v7 == d2_CurrentElementId) {
-				v10 = (int) gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, v7[-8]);
+				v8 = v7[-8];
+				v10 = (int) gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, v8);
 				if (!v10) {
 					break;
 				}
-				if (4 <= *(unsigned int*) (v10 + 0x1c)) {
-					v12 = 0;
-				}
-				else {
-					v12 = *(unsigned int*) (v10 + 0x1c) + 1;
-				}
+				v12_store = 4 <= *(unsigned int*) (v10 + 0x1c) ? 0 : *(unsigned int*) (v10 + 0x1c) + 1;
 				cm_BeginPacketFieldDelta((void*) v10, *(unsigned int*) (v10 + 2));
-				cm_AppendCommandSyncField(4, 1, (v10 - *(int*) &cm_PacketDeltaBase) + 0x1c, &v12_store);
+				v8 = v10 - *(int*) &cm_PacketDeltaBase + 0x1c;
+				cm_AppendCommandSyncField(4, 1, v8, &v12_store);
 				cm_SendSetAttribute();
 				*(int*) (v10 + 0x1c) = v12_store;
 			}
@@ -250,12 +170,11 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 	v10 = 0;
 	v7 = (int*) ADDR_778DB0;
 	do {
-		if (ADDR_779130 <= (int) v7) {
-			return v10;
+		if ((int) v7 >= ADDR_779130) {
+			break;
 		}
 		v8 = *v7;
-		if (v8 != -1 && *(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v8].kind)) == 0x41 &&
-			d2_GetControlValue(v8)) {
+		if (v8 != -1 && ((D2_CONTROL_TL*) d2_Controls)[v8].kind == 0x41 && d2_GetControlValue(v8)) {
 			v10 = 1;
 		}
 		v7 = &v7[0xe];

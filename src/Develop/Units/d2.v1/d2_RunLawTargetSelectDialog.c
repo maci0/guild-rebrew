@@ -89,14 +89,12 @@ void io_FormatTextBuffer(char*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005cff20 */
 /* ADDRESS: GOLDDE 0x005b1930 */
-int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
-                         void (* cb)(int, int))
+int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int))
 {
 	int n;
 	int flag;
 	int holder;
 	int result;
-	int shown;
 	int v;
 	int width;
 	int dlg;
@@ -110,9 +108,8 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
 	char text[0x20];
 	D2_LAW_SLOT_ITEM slots[16];
 	register unsigned short u1;
-	register unsigned short u2;
 	unsigned char type;
-	BUILDING_PROTOTYPE * ent;
+	BUILDING_PROTOTYPE* ent;
 	D2_LAW_HOUSE_SLOT* h;
 	D2_LAW_SLOT_ITEM* s;
 	int i;
@@ -129,36 +126,40 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
 		slots[0].id = u1;
 		n = 1;
 	}
-	u2 = *(unsigned short*) (rec + 0x27);
-	if (u2 != 0xffff && u1 != u2) {
-		slots[n].id = u2;
-		n++;
+	if (*(unsigned short*) (rec + 0x27) != 0xffff) {
+		if (u1 != *(unsigned short*) (rec + 0x27)) {
+			slots[n].id = *(unsigned short*) (rec + 0x27);
+			n++;
+		}
 	}
-	ent = &((BUILDING_PROTOTYPE *) lpGebaeudePROT)[*rec];
+	ent = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*rec];
 	type = ent->category;
-	if (type == 1 || type == 2) {
+	if (ent->category == 1 || ent->category == 2) {
+		s = (D2_LAW_SLOT_ITEM*) &slots[n].id;
 		h = (D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable;
 		do {
 			if (n >= 16) {
 				break;
 			}
-			if (h->f170 == (int) rec && h->id != u1 && h->id != u2) {
-				slots[n].id = h->id;
+			if (h->f170 == (int) rec && h->id != u1 && h->id != *(unsigned short*) (rec + 0x27)) {
+				*(int*) s = h->id;
 				n++;
+				s = (D2_LAW_SLOT_ITEM*) ((int*) s + 8);
 			}
 			h++;
 		} while ((int) h < (int) g_entity_base);
 	}
-	if ((type > 3 && type < 10) || (type > 10 && type < 15) || type == 16
-	    || (type > 17 && type < 23)) {
+	if ((type > 3 && type < 10) || (type > 10 && type < 15) || type == 16 || (type > 17 && type < 23)) {
+		s = (D2_LAW_SLOT_ITEM*) &slots[n].id;
 		h = (D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable;
 		do {
 			if (n >= 16) {
 				break;
 			}
-			if (h->f16c == (int) rec && h->id != u1 && h->id != u2) {
-				slots[n].id = h->id;
+			if (h->f16c == (int) rec && h->id != u1 && h->id != *(unsigned short*) (rec + 0x27)) {
+				*(int*) s = h->id;
 				n++;
+				s = (D2_LAW_SLOT_ITEM*) ((int*) s + 8);
 			}
 			h++;
 		} while ((int) h < (int) g_entity_base);
@@ -187,48 +188,52 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
 				y = 0x1e;
 				for (i = 0; i < n; i++) {
 					s = &slots[i];
-					shown = 1;
-					if (a2 != 0 && *(int*) (a2 + 4) != 0) {
-						shown = gm_MatchesTargetFilter(gm_LocalPlayerSlot, s->id,
-						                     a2, (int) rec);
-						if ((*(int*) a2 | shown) == 0) {
-							continue;
+					flag = 1;
+					if (a2 == 0 || *(int*) (a2 + 4) == 0 ||
+						((v = *(int*) a2 | (flag = gm_MatchesTargetFilter(gm_LocalPlayerSlot, s->id, a2, (int) rec))) !=
+						 0)) {
+						btn = d2_AddElementToWindow(0x96, y, 0x5db, d2_CurrentWindowId);
+						s->btn = btn;
+						if (flag) {
+							if (holder == -1) {
+								holder = d2_CreateRadioGroup(1, btn);
+							}
+							else {
+								d2_AddToRadioGroup(holder, btn);
+							}
 						}
+						progress = gm_CalcEntityFavor(gm_LocalPlayerSlot, s->id, 1);
+						s->label = d2_AddElementToWindow(
+							0x98,
+							y + 1,
+							*(int*) ((char*) gm_EntitySlotTable + s->id * 0x21c + 0x18c),
+							d2_CurrentWindowId
+						);
+						io_FormatTextBuffer(text, (int) str_1N3, s->id);
+						name = d2_ShowTxt(0x96 - (0xa0 - width) / 2, dy + y - 0x46, text, d2_CurrentWindowId);
+						s->name = name;
+						((D2_CONTROL_TL*) (d2_Controls))[name].value_06c = 1;
+						((D2_CONTROL_TL*) (d2_Controls))[name].width = 0xa0;
+						d2_SetElementFont(name, 0x56);
+						((D2_CONTROL_TL*) (d2_Controls))[btn].value_05c = flag;
+						((D2_CONTROL_TL*) (d2_Controls))[btn].value_060 = (flag == 0);
+						slider =
+							d2_AddWindowValueGauge(0x8c, dy + y + 4, 0x40, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
+						s->slider = slider;
+						d2_SetElementValue(slider, 0, 0x64, progress);
+						d2_SetElementEnabled(slider, 0);
+						d2_PositionControl(
+							((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->x -
+								(((D2_CONTROL_TL*) (d2_Controls))[slider].width - width) / 2 + 0x96,
+							((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->y + y + 4 + dy,
+							slider
+						);
+						v = 0x5a;
 					}
-					btn = d2_AddElementToWindow(0x96, y, 0x5db, d2_CurrentWindowId);
-					s->btn = btn;
-					if (shown) {
-						if (holder == -1) {
-							holder = d2_CreateRadioGroup(1, btn);
-						} else {
-							d2_AddToRadioGroup(holder, btn);
-						}
+					else {
+						v = 0;
 					}
-					progress = gm_CalcEntityFavor(gm_LocalPlayerSlot,
-					                              (unsigned short) s->id, 1);
-					s->label = d2_AddElementToWindow(0x98, y + 1,
-					                        ((D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable)[s->id].f18c,
-					                        d2_CurrentWindowId);
-					io_FormatTextBuffer(text, (int) str_1N3, s->id);
-					name = d2_ShowTxt(0x96 - (0xa0 - width) / 2,
-					                    dy + y - 0x46, text, d2_CurrentWindowId);
-					s->name = name;
-					((D2_CONTROL_TL*) (d2_Controls))[name].value_06c = 1;
-					((D2_CONTROL_TL*) (d2_Controls))[name].width = 0xa0;
-					d2_SetElementFont(name, 0x56);
-					((D2_CONTROL_TL*) (d2_Controls))[btn].value_05c = shown;
-					((D2_CONTROL_TL*) (d2_Controls))[btn].value_060 = (shown == 0);
-					slider = d2_AddWindowValueGauge(0x8c, dy + y + 4, 0x40, 0, 0x64,
-					                      0x75, 0x442, d2_CurrentWindowId);
-					s->slider = slider;
-					d2_SetElementValue(slider, 0, 0x64, progress);
-					d2_SetElementEnabled(slider, 0);
-					d2_PositionControl(((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->x
-					                 - (((D2_CONTROL_TL*) (d2_Controls))[slider].width - width) / 2
-					                 + 0x96,
-					             ((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->y + y + 4 + dy,
-					             slider);
-					y += 0x5a;
+					y += v;
 				}
 			}
 			flag = 0;
@@ -240,7 +245,7 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
 			for (i = 0; i < n; i++) {
 				if (d2_CurrentElementId == slots[i].btn) {
 					if (i > -1) {
-						chosen = (int) &((D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable)[slots[i].id];
+						chosen = (int) ((char*) gm_EntitySlotTable + slots[i].id * 0x21c);
 						result = chosen;
 						if (cb != 0) {
 							cb(chosen, (int) rec);
@@ -249,7 +254,8 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3,
 								d2_ClearRadioGroup(holder);
 							}
 							holder = -1;
-						} else {
+						}
+						else {
 							d2_DialogCloseRequested = 1;
 						}
 					}

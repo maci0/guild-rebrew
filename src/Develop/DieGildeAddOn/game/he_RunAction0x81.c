@@ -26,13 +26,14 @@ void he_RunAction0x81(char* rec)
 	int r;
 	int want;
 	char* slot;
-	unsigned short si;
+	int si;
 	int left;
 
 	cnt = 0;
 	flag = 1 - ((HE_ACTION_RECORD*) rec)->f_b4.s32;
-	if (((HE_ACTION_RECORD*) rec)->f_70 < 0 || ((HE_ACTION_RECORD*) rec)->f_b0 <= 0 ||
-	    ((HE_ACTION_RECORD*) rec)->f_ac.s32 <= 0) {
+	n = ((HE_ACTION_RECORD*) rec)->f_b0;
+	r = ((HE_ACTION_RECORD*) rec)->f_ac.s32;
+	if (((HE_ACTION_RECORD*) rec)->f_70 < 0 || n <= 0 || r <= 0) {
 		he_FreeAction(rec);
 		return;
 	}
@@ -44,32 +45,33 @@ void he_RunAction0x81(char* rec)
 	d = r;
 	if (d < ceil((r + n))) {
 		d = ((HE_ACTION_RECORD*) rec)->f_ac.s32;
-	} else {
+	}
+	else {
 		d = ceil((((HE_ACTION_RECORD*) rec)->f_b0 + ((HE_ACTION_RECORD*) rec)->f_ac.s32));
 	}
 	want = d;
-	si = gm_RandomMod(0x300);
-	left = 0x300;
-	do {
+	si = (unsigned short) gm_RandomMod(0x300);
+	for (left = 0x300; left > 0; left--) {
 		if (cnt >= want) {
 			break;
 		}
-		slot = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[si]);
+		slot = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[si]);
 		if (((ENTITY_SLOT*) slot)->entity_index.u16 != 0xffff &&
-		    *&((ENTITY_RECORD_VIEW*)slot)->entity_type <= 4 &&
-		    *&((ENTITY_RECORD_VIEW*)slot)->side == ((HE_ACTION_RECORD*) rec)->f_b4.s32) {
-			cm_BeginPacketFieldDelta(slot, *&((ENTITY_RECORD_VIEW*)slot)->entity_id);
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[si].entity_type <= 4 &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[si].side == ((HE_ACTION_RECORD*) rec)->f_b4.s32) {
+			cm_BeginPacketFieldDelta(slot, *&((ENTITY_RECORD_VIEW*) slot)->entity_id);
 			cm_AppendPacketFieldDelta(1, 1, 0xc, (char*) &flag);
 			cm_RequestChangeAttribute();
 			cnt++;
 		}
 		si = ((si + 1) % 0x300);
-	} while (--left);
+	}
 	if (cnt < want) {
 		*(pos14_7f4c00*) (rec + 0x52) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (rec + 0x52), 0, 5, 0);
+		gm_AddTime((pos14_7f4c00*) (rec + 0x52), left, 5, left);
 		((HE_ACTION_RECORD*) rec)->f_84 = cm_SendSetHE(-1, rec);
-	} else {
+	}
+	else {
 		((HE_ACTION_RECORD*) rec)->f_b0 = ((HE_ACTION_RECORD*) rec)->f_b0 - 1;
 		((HE_ACTION_RECORD*) rec)->f_ac.s32 = ((HE_ACTION_RECORD*) rec)->f_ac.s32 - want;
 		*(pos14_7f4c00*) (rec + 0x52) = gm_GameTime;

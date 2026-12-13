@@ -78,6 +78,8 @@ void gm_CalcEntityInventoryStats(int a, int* out);
 /* ADDRESS: GOLDDE 0x00474920 */
 void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int skipSell)
 {
+	register int zero;
+	register int prod;
 	int building;
 	AI_THIEF_BUY_ENTRY* pa;
 	AI_THIEF_SELL_ENTRY* pb;
@@ -98,7 +100,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	int i;
 	int j;
 	int k;
-	int id;
+	unsigned short id;
 	int idx;
 	int found;
 	int t;
@@ -108,84 +110,85 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	float fa;
 	float fb;
 
+	zero = 0;
 	building = (int) buildingPtr;
 	pa = (AI_THIEF_BUY_ENTRY*) ADDR_100B0C0;
 	pb = (AI_THIEF_SELL_ENTRY*) ADDR_100D0C0;
-	ai_ProductionGoodsCount = 0;
-	ai_ResourceCount = 0;
-	if (!skipSell) {
-		ent = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x47);
-		while (ent) {
-			cont = gm_QueryEntities(ent->f_5d.s32, 2, 0, 0x1db, 6);
+	ai_ProductionGoodsCount = zero;
+	ai_ResourceCount = zero;
+	if (skipSell == zero) {
+		ent = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, zero, 0x47);
+		while (ent != (BUILDING_RECORD*) zero) {
+			cont = gm_QueryEntities(ent->f_5d.s32, 2, zero, 0x1db, 6);
 			if (cont) {
 				slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 				while (slot) {
-					id = ((OBJECT_INSTANCE*) slot)->type.u16;
-					obj = gm_FindSlotById(ent->f_65.s32, id);
+					obj = gm_FindSlotById(ent->f_65.s32, ((OBJECT_INSTANCE*) slot)->type.u16);
 					if (obj && *(int*) (obj + 4)) {
-						f1 = gm_GetSeasonPrice(id, ent->f_65.c);
-						f0 = eval_ObjektPreis2Credits(id, 100);
+						f1 = gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
+						f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
 						f0 = f0 - f1;
 						idx = 0;
-						while (idx < ai_ResourceCount) {
-							if (pa[idx].id == id) {
-								if (f0 < pa[idx].f20) {
-									goto label_485b77;
+						if (zero < ai_ResourceCount) {
+							while (idx < ai_ResourceCount) {
+								if (pa[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
+									if (idx < ai_ResourceCount && f0 < pa[idx].f20) {
+										goto label_485b77;
+									}
+									break;
 								}
-								break;
+								idx++;
 							}
-							idx++;
-						}
-						if (0x80 <= idx) {
-							goto label_485b77;
+							if (0x80 <= idx) {
+								goto label_485b77;
+							}
 						}
 						pa[idx].f20 = f0;
-						pa[idx].id = id;
-						pa[idx].f04 = -1;
+						pa[idx].id = ((OBJECT_INSTANCE*) slot)->type.u16;
 						pa[idx].ent = (char*) ent;
+						pa[idx].f04 = -1;
 						pa[idx].obj = cont;
-						pa[idx].f10 = 0;
-						pa[idx].f14 = 0;
-						pa[idx].f18 = 0;
+						pa[idx].f10 = zero;
+						pa[idx].f14 = zero;
+						pa[idx].f18 = zero;
 						pa[idx].f1c = f1;
-						pa[idx].f24 = 0;
-						pa[idx].f28 = gm_GetMsgObjektField(building, id);
-						pa[idx].f2c = gm_eval_SlotVoll(building, id, 1000000);
+						pa[idx].f24 = zero;
 						pa[idx].f30 = 0x81;
-						pa[idx].f34 = 0;
-						pa[idx].f38 = gm_GetMsgObjektField((int) cont, id);
 						pa[idx].f3c = 0x80;
+						pa[idx].f28 = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
+						pa[idx].f2c = gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
+						pa[idx].f34 = 0;
+						pa[idx].f38 = gm_GetMsgObjektField((int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
 						if (idx == ai_ResourceCount) {
 							ai_ResourceCount++;
 						}
 						q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 						if (q) {
-							while (q != slot) {
-								q = gm_NextEntityQueryMatch();
-								if (!q) {
+							do {
+								if (q == slot) {
 									break;
 								}
-							}
+								q = gm_NextEntityQueryMatch();
+							} while (q);
 						}
 					}
 				label_485b77:
 					slot = gm_NextEntityQueryMatch();
 				}
-				cont = gm_QueryEntities(ent->f_5d.s32, 2, 0, 0x1db, 6);
+				cont = gm_QueryEntities(ent->f_5d.s32, 2, zero, 0x1db, 6);
 				if (cont) {
 					slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 					while (slot) {
-						id = ((OBJECT_INSTANCE*) slot)->type.u16;
-						obj = gm_FindSlotById(ent->f_65.s32, id);
+						obj = gm_FindSlotById(ent->f_65.s32, ((OBJECT_INSTANCE*) slot)->type.u16);
 						if (obj && *(int*) (obj + 4)) {
-							f0 = eval_ObjektPreis2Credits(id, 100);
-							f1 = gm_GetSeasonPrice(id, ent->f_65.c);
+							f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
+							f1 = gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
 							f1 = f1 - f0;
 							idx = 0;
-							if (1 <= ai_ProductionGoodsCount) {
+							if (zero < ai_ProductionGoodsCount) {
 								while (idx < ai_ProductionGoodsCount) {
-									if (pb[idx].id == id) {
-										if (f1 < pb[idx].f34) {
+									if (pb[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
+										if (idx < ai_ProductionGoodsCount && f1 < pb[idx].f34) {
 											goto label_485d61;
 										}
 										break;
@@ -193,35 +196,36 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 									idx++;
 								}
 							}
-							if (ai_ProductionGoodsCount <= 0x1f) {
-								pb[idx].id = id;
+							if (ai_ProductionGoodsCount < 0x20) {
+								pb[idx].id = ((OBJECT_INSTANCE*) slot)->type.u16;
 								pb[idx].f04 = -1;
 								pb[idx].f08 = -1;
 								pb[idx].f0c = -1;
 								pb[idx].f10 = -1;
+								pb[idx].f34 = f1;
 								pb[idx].ent = (char*) ent;
 								pb[idx].obj = cont;
-								pb[idx].f34 = f1;
+								pb[idx].f44 = 0;
 								pb[idx].f24 = 0;
 								pb[idx].f38 = 0;
-								pb[idx].f3c = gm_GetMsgObjektField(building, id);
-								pb[idx].f40 = gm_eval_SlotVoll(building, id, 1000000);
-								pb[idx].f44 = 0;
 								pb[idx].f48 = 0x21;
-								pb[idx].f4c = 0;
-								pb[idx].f50 = gm_eval_SlotVoll((int) cont, id, 1000000);
 								pb[idx].f54 = 0x100;
+								pb[idx].f3c = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
+								pb[idx].f40 = gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
+								pb[idx].f4c = 0;
+								pb[idx].f50 =
+									gm_eval_SlotVoll((int) cont, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
 								if (idx == ai_ProductionGoodsCount) {
 									ai_ProductionGoodsCount++;
 								}
 								q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 								if (q) {
-									while (q != slot) {
-										q = gm_NextEntityQueryMatch();
-										if (!q) {
+									do {
+										if (q == slot) {
 											break;
 										}
-									}
+										q = gm_NextEntityQueryMatch();
+									} while (q);
 								}
 							}
 						}
@@ -233,29 +237,29 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 			ent = (BUILDING_RECORD*) gm_FindNextFilteredEntity();
 		}
 	}
-	for (i = 0; i < 0xa900; i += 0xa9) {
+	for (i = zero, rec = (char*) lpGebaeudeINST + i; i < 0xa900; i += 0xa9, rec = (char*) lpGebaeudeINST + i) {
 		rec = (char*) lpGebaeudeINST + i;
-		t = *(unsigned char*) rec;
-		if (gm_GetBuildingTypeCategory(t) != 2) {
+		t = gm_GetBuildingTypeCategory(*(unsigned char*) rec);
+		if (t != 2) {
 			continue;
 		}
-		cont = gm_QueryEntities(*(int*) (rec + 0x5d), 2, 0, 0x2a, 6);
+		cont = gm_QueryEntities(*(int*) (rec + 0x5d), t, zero, 0x2a, 6);
 		if (!cont) {
 			continue;
 		}
 		slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 		while (slot) {
-			id = ((OBJECT_INSTANCE*) slot)->type.u16;
-			obj = gm_FindSlotById(gm_ActiveTownIndex, id);
+			obj = gm_FindSlotById(gm_ActiveTownIndex, ((OBJECT_INSTANCE*) slot)->type.u16);
 			if (obj && *(int*) (obj + 4)) {
-				f1 = gm_GetSeasonPrice(id, gm_ActiveTownIndex) * (float) *(int*) (rec + 0x45) * 0.01f;
-				f0 = eval_ObjektPreis2Credits(id, 100);
+				f1 = gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, gm_ActiveTownIndex) *
+					 (float) *(int*) (rec + 0x45) * 0.01f;
+				f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
 				f0 = f0 - f1;
 				idx = 0;
-				if (1 <= ai_ResourceCount) {
+				if (zero < ai_ResourceCount) {
 					while (idx < ai_ResourceCount) {
-						if (pa[idx].id == id) {
-							if (f0 < pa[idx].f20) {
+						if (pa[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
+							if (idx < ai_ResourceCount && f0 < pa[idx].f20) {
 								goto label_485f7e;
 							}
 							break;
@@ -268,176 +272,227 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				}
 				pa[idx].f20 = f0;
 				pa[idx].ent = rec;
-				pa[idx].id = id;
+				pa[idx].id = ((OBJECT_INSTANCE*) slot)->type.u16;
 				pa[idx].f04 = -1;
 				pa[idx].obj = cont;
-				pa[idx].f10 = 0;
-				pa[idx].f14 = 0;
-				pa[idx].f18 = 0;
+				pa[idx].f10 = zero;
+				pa[idx].f14 = zero;
+				pa[idx].f18 = zero;
 				pa[idx].f1c = f1;
-				pa[idx].f24 = 0;
+				pa[idx].f24 = zero;
 				pa[idx].f30 = 0x81;
-				pa[idx].f3c = 0;
-				pa[idx].f28 = gm_GetMsgObjektField(building, id);
-				pa[idx].f2c = gm_eval_SlotVoll(building, id, 1000000);
+				pa[idx].f3c = zero;
+				pa[idx].f28 = gm_GetMsgObjektField(building, ((OBJECT_INSTANCE*) slot)->type.u16);
+				pa[idx].f2c = gm_eval_SlotVoll(building, ((OBJECT_INSTANCE*) slot)->type.u16, 1000000);
 				pa[idx].f34 = 0;
-				pa[idx].f38 = gm_GetMsgObjektField((int) cont, id);
+				pa[idx].f38 = gm_GetMsgObjektField((int) cont, ((OBJECT_INSTANCE*) slot)->type.u16);
 				if (idx == ai_ResourceCount) {
 					ai_ResourceCount++;
 				}
 				q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 				if (q) {
-					while (q != slot) {
-						q = gm_NextEntityQueryMatch();
-						if (!q) {
+					do {
+						if (q == slot) {
 							break;
 						}
-					}
+						q = gm_NextEntityQueryMatch();
+					} while (q);
 				}
 			}
 		label_485f7e:
 			slot = gm_NextEntityQueryMatch();
 		}
 	}
-	idx = 0;
-	while (idx < ai_ResourceCount) {
-		found = 0;
+	for (idx = 0; idx < ai_ResourceCount; idx++) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			if (pa[idx].id == pb[i].id) {
-				found = 1;
 				break;
 			}
 		}
-		if (!found) {
-			obj = gm_FindCityItemHolder(pa[idx].id);
-			if (obj) {
-				f0 = eval_ObjektPreis2Credits(pa[idx].id, 100);
-				if (ai_ProductionGoodsCount <= 0x1f) {
-					i = ai_ProductionGoodsCount;
-					pb[i].id = pa[idx].id;
-					pb[i].f04 = -1;
-					pb[i].f08 = -1;
-					pb[i].f0c = -1;
-					pb[i].f10 = -1;
-					pb[i].ent = (char*) gm_MarketEntity;
-					pb[i].obj = obj;
-					pb[i].f44 = 0;
-					pb[i].f24 = 0;
-					pb[i].f34 = gm_GetSeasonPrice(pa[idx].id, gm_ActiveTownIndex);
-					pb[i].f34 = pb[i].f34 - f0;
-					pb[i].f38 = 0;
-					pb[i].f48 = 0x21;
-					pb[i].f54 = 0;
-					pb[i].f3c = gm_GetMsgObjektField(building, pa[idx].id);
-					pb[i].f40 = gm_eval_SlotVoll(building, pa[idx].id, 1000000);
-					pb[i].f4c = 0;
-					pb[i].f50 = gm_eval_SlotVoll((int) obj, pa[idx].id, 1000000);
-					ai_ProductionGoodsCount++;
-				}
-			}
-			else {
-				*(int*) &pa[idx].f20 = 0xc9742400u;
+		if (i < ai_ProductionGoodsCount) {
+			continue;
+		}
+		obj = gm_FindCityItemHolder(pa[idx].id);
+		if (obj) {
+			f0 = eval_ObjektPreis2Credits(pa[idx].id, 100);
+			fa = gm_GetSeasonPrice(pa[idx].id, gm_ActiveTownIndex);
+			fa = fa - f0;
+			if (ai_ProductionGoodsCount < 0x20) {
+				i = ai_ProductionGoodsCount;
+				pb[i].id = pa[idx].id;
+				pb[i].f04 = -1;
+				pb[i].f08 = -1;
+				pb[i].f0c = -1;
+				pb[i].f10 = -1;
+				pb[i].ent = (char*) gm_MarketEntity;
+				pb[i].obj = obj;
+				pb[i].f44 = 0;
+				pb[i].f24 = 0;
+				pb[i].f34 = fa;
+				pb[i].f38 = 0;
+				pb[i].f48 = 0x21;
+				pb[i].f54 = 0;
+				pb[i].f3c = gm_GetMsgObjektField(building, pa[idx].id);
+				pb[i].f40 = gm_eval_SlotVoll(building, pa[idx].id, 1000000);
+				pb[i].f4c = 0;
+				pb[i].f50 = gm_eval_SlotVoll((int) obj, pa[idx].id, 1000000);
+				ai_ProductionGoodsCount++;
 			}
 		}
-		idx++;
+		else {
+			*(int*) &pa[idx].f20 = 0xc9742400u;
+		}
 	}
 	rec = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (actor->home_building.p + 1));
 	while (rec) {
 		recs2 = gm_FindRecordById(*(int*) (rec + 0xac));
 		if (recs2) {
 			gm_CalcEntityInventoryStats((int) recs2, rb.recs);
+			prod = ai_ProductionGoodsCount;
 			for (i = 0; i < rb.recs[0]; i++) {
-				if (!rb.slots[i]) {
+				id = rb.slots[i];
+				if (!id) {
 					continue;
 				}
 				found = 0;
-				for (j = 0; !found && j < 3; j++) {
-					if (*(unsigned short*) (rec + 0xd0 + j * 2) == rb.slots[i]) {
+				j = 0;
+				q = rec + 0xd0;
+				while (!found && j < 3) {
+					if (*(unsigned short*) q == id) {
 						found = 1;
 					}
+					j++;
+					q += 2;
 				}
 				if (found) {
 					continue;
 				}
-				for (j = 0; j < ai_ProductionGoodsCount; j++) {
-					if (pb[j].id == (rb.slots[i] & 0xffff)) {
-						pb[j].f38 += rb.vals[i];
-					}
+				j = prod;
+				if (zero < j) {
+					q = (char*) pb;
+					do {
+						if (*(int*) q == (id & 0xffff)) {
+							*(int*) (q + 0x38) += rb.vals[i];
+						}
+						q += 0x58;
+					} while (--j);
 				}
-				for (j = 0; j < ai_ResourceCount; j++) {
-					if (pa[j].id == (rb.slots[i] & 0xffff)) {
-						pa[j].f24 += rb.vals[i];
-					}
-				}
-			}
-			for (j = 0; j < 3; j++) {
-				if (!*(unsigned short*) (rec + 0xd6 + j * 2)) {
-					continue;
-				}
-				id = *(unsigned short*) (rec + 0xd6 + j * 2);
-				k = *(int*) (rec + 0xdc + j * 4);
-				for (i = 0; i < ai_ProductionGoodsCount; i++) {
-					if (pb[i].id == id) {
-						pb[i].f38 += k;
-					}
-				}
-				for (i = 0; i < ai_ResourceCount; i++) {
-					if (pa[i].id == id) {
-						pa[i].f24 += k;
-					}
+				j = ai_ResourceCount;
+				if (0 < j) {
+					q = (char*) pa;
+					do {
+						if (*(int*) q == (id & 0xffff)) {
+							*(int*) (q + 0x24) += rb.vals[i];
+						}
+						q += 0x40;
+					} while (--j);
 				}
 			}
+			obj = rec + 0xdc;
+			q = rec + 0xd6;
+			j = 3;
+			do {
+				if (*(unsigned short*) q) {
+					k = *(int*) obj;
+					idx = prod;
+					if (zero < idx) {
+						recs2 = (char*) pb;
+						do {
+							if (*(int*) recs2 == *(unsigned short*) q) {
+								*(int*) (recs2 + 0x38) += k;
+							}
+							recs2 += 0x58;
+						} while (--idx);
+					}
+					idx = ai_ResourceCount;
+					if (0 < idx) {
+						recs2 = (char*) pa;
+						do {
+							if (*(int*) recs2 == *(unsigned short*) q) {
+								*(int*) (recs2 + 0x24) += k;
+							}
+							recs2 += 0x40;
+						} while (--idx);
+					}
+				}
+				q += 2;
+				obj += 4;
+			} while (--j);
 		}
 		rec = he_fn_Handlung();
 	}
-	for (i = 0; i < ai_ResourceCount; i++) {
-		for (j = 0; j < ai_ProductionGoodsCount; j++) {
-			if (pa[i].id != pb[j].id) {
-				continue;
+	i = ai_ResourceCount;
+	q = (char*) pa;
+	if (0 < i) {
+		do {
+			j = ai_ProductionGoodsCount;
+			if (0 < j) {
+				rec = (char*) pb;
+				do {
+					if (((AI_THIEF_BUY_ENTRY*) q)->id == ((AI_THIEF_SELL_ENTRY*) rec)->id) {
+						k = ((AI_THIEF_BUY_ENTRY*) q)->f2c < ((AI_THIEF_SELL_ENTRY*) rec)->f50
+								? ((AI_THIEF_BUY_ENTRY*) q)->f2c
+								: ((AI_THIEF_SELL_ENTRY*) rec)->f50;
+						((AI_THIEF_BUY_ENTRY*) q)->f34 = k;
+						fa = (float) k;
+						fb = (float) (actor->f_1b8 / 4) / ((AI_THIEF_BUY_ENTRY*) q)->f1c;
+						if (!(fa < fb)) {
+							fa = fb;
+						}
+						((AI_THIEF_BUY_ENTRY*) q)->f34 = fa;
+					}
+					rec += 0x58;
+				} while (--j);
 			}
-			t = pa[i].f2c;
-			if (pb[j].f50 < t) {
-				t = pb[j].f50;
-			}
-			pa[i].f34 = t;
-			fa = (float) t;
-			fb = (float) (actor->f_1b8 / 4) / pa[i].f1c;
-			if (!(fa < fb)) {
-				fa = fb;
-			}
-			pa[i].f34 = fa;
-		}
+			q += 0x40;
+		} while (--i);
 	}
-	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		t = pb[i].f3c;
-		if (pb[i].f50 < t) {
-			t = pb[i].f50;
-		}
-		pb[i].f4c = t;
+	i = ai_ProductionGoodsCount;
+	if (0 < i) {
+		q = (char*) pb;
+		do {
+			t = ((AI_THIEF_SELL_ENTRY*) q)->f50 < ((AI_THIEF_SELL_ENTRY*) q)->f3c ? ((AI_THIEF_SELL_ENTRY*) q)->f50
+																				  : ((AI_THIEF_SELL_ENTRY*) q)->f3c;
+			((AI_THIEF_SELL_ENTRY*) q)->f4c = t;
+			q += 0x58;
+			i--;
+		} while (i);
 	}
 	for (i = 0; i < ai_ResourceCount; i++) {
-		for (j = i; j < ai_ResourceCount; j++) {
+		j = i;
+		t = ai_ResourceCount - i;
+		do {
 			if ((float) pa[i].f34 * pa[i].f20 < (float) pa[j].f34 * pa[j].f20) {
 				ta = pa[i];
 				pa[i] = pa[j];
 				pa[j] = ta;
 			}
-		}
+			j++;
+		} while (--t);
 	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		for (j = i; j < ai_ProductionGoodsCount; j++) {
+		j = i;
+		t = ai_ProductionGoodsCount - i;
+		do {
 			if ((float) pb[i].f4c * pb[i].f34 < (float) pb[j].f4c * pb[j].f34) {
 				tb = pb[i];
 				pb[i] = pb[j];
 				pb[j] = tb;
 			}
-		}
+			j++;
+		} while (--t);
 	}
-	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		pb[i].f48 = i;
+	t = ai_ProductionGoodsCount;
+	q = (char*) pb + 0x48;
+	for (i = 0; i < t; i++) {
+		*(int*) q = i;
+		q += 0x58;
 	}
-	for (i = 0; i < ai_ResourceCount; i++) {
-		pa[i].f30 = i;
+	t = ai_ResourceCount;
+	q = (char*) pa + 0x30;
+	for (i = 0; i < t; i++) {
+		*(int*) q = i;
+		q += 0x40;
 	}
 	return;
 }
