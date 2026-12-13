@@ -28,7 +28,6 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 	int w;
 	int h;
 	int tw;
-	int base;
 	float ox;
 	float oy;
 	float term;
@@ -46,16 +45,15 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		h = image->f_6.u16;
 		if (d2_QueuedQuadCount >= 0x400) {
 			d2_FlushQueuedQuads(0, 0, 0);
-			if (d2_QueuedQuadCount >= 0x400)
+			if (d2_QueuedQuadCount >= 0x400) {
 				return 0;
+			}
 		}
-		base = d2_QueuedQuadCount * 0xac;
-		rec = (base + (char*) &d2_QueuedQuads);
-		if ((float) w * scale + (float) x < (float) d2_ClipLeft ||
-		    x > d2_ClipRight ||
-		    (float) h * scale + (float) y < (float) d2_ClipTop ||
-		    y > d2_ClipBottom)
+		rec = (char*) &d2_QueuedQuads + d2_QueuedQuadCount * 0xac;
+		if ((float) w * scale + (float) x < (float) d2_ClipLeft || x > d2_ClipRight ||
+			(float) h * scale + (float) y < (float) d2_ClipTop || y > d2_ClipBottom) {
 			return 0;
+		}
 		if (x < d2_ClipLeft) {
 			ox = (d2_ClipLeft - x);
 			x = d2_ClipLeft;
@@ -66,69 +64,74 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 			y = d2_ClipTop;
 			h = ((float) image->f_6.u16 - oy);
 		}
-		if ((float) w * scale + (float) x > (float) d2_ClipRight)
+		if ((float) w * scale + (float) x > (float) d2_ClipRight) {
 			w = d2_ClipRight - x;
-		if ((float) h * scale + (float) y > (float) d2_ClipBottom)
+		}
+		if ((float) h * scale + (float) y > (float) d2_ClipBottom) {
 			h = ((float) (d2_ClipBottom - y) / scale);
-		if (w <= 0 || h <= 0)
+		}
+		if (w <= 0 || h <= 0) {
 			return 0;
-		if (!d2_BuildQuadVertices(x, y, ((float) w * scale + 0.5f),
-		                  ((float) h * scale + 0.5f), (Vtx47ba20*) rec))
+		}
+		if (d2_BuildQuadVertices(x, y, ((float) w * scale + 0.5f), ((float) h * scale + 0.5f), (Vtx47ba20*) rec)) {
+			q = image->f_28.ip;
+			q = (int*) *q;
+			*(int*) (rec + 0xa8) = q[8];
+			q = image->f_28.ip;
+			q = (int*) *q;
+			tw = q[1];
+			inv = 1.0f / (float) tw;
+			ox = ox * inv;
+			oy = inv * oy;
+			term = (float) d2_DrawDepthIndex * 0.001f;
+			zt = 1.0f - term;
+			v = (Vtx47ba20*) rec;
+			v[0].z = zt;
+			rho = term + 0.01f;
+			v[0].rhw = rho;
+			tex = (float*) image->f_30.ip;
+			v[0].u = ox + tex[0];
+			tex = (float*) image->f_30.ip;
+			v[0].v = oy + tex[1];
+			v[1].z = zt;
+			v[1].rhw = rho;
+			tex = (float*) image->f_30.ip;
+			fw = (float) w / (float) tw;
+			v[1].u = fw + tex[0] + ox;
+			tex = (float*) image->f_30.ip;
+			v[1].v = oy + tex[1];
+			v[2].z = zt;
+			v[2].rhw = rho;
+			tex = (float*) image->f_30.ip;
+			v[2].u = ox + tex[0];
+			tex = (float*) image->f_30.ip;
+			fh = (float) h / (float) tw;
+			v[2].v = fh + tex[1] + oy;
+			v[3].z = zt;
+			v[3].rhw = rho;
+			tex = (float*) image->f_30.ip;
+			v[3].u = fw + tex[0] + ox;
+			tex = (float*) image->f_30.ip;
+			v[3].v = oy + tex[1];
+			v[4].z = zt;
+			v[4].rhw = rho;
+			tex = (float*) image->f_30.ip;
+			v[4].u = fw + tex[0] + ox;
+			tex = (float*) image->f_30.ip;
+			v[4].v = fh + tex[1] + oy;
+			v[5].z = zt;
+			v[5].rhw = rho;
+			tex = (float*) image->f_30.ip;
+			v[5].u = ox + tex[0];
+			tex = (float*) image->f_30.ip;
+			v[5].v = fh + tex[1] + oy;
+			d2_SetQuadVertexColor(v, 200, 200, 200);
+			d2_QueuedQuadCount = d2_QueuedQuadCount + 1;
+			d2_DrawDepthIndex = d2_DrawDepthIndex + 1;
+		}
+		else {
 			return 0;
-		q = image->f_28.ip;
-		q = (int*) *q;
-		*(int*) (rec + 0xa8) = q[8];
-		q = image->f_28.ip;
-		q = (int*) *q;
-		tw = q[1];
-		inv = 1.0f / (float) tw;
-		ox = ox * inv;
-		oy = inv * oy;
-		term = (float) d2_DrawDepthIndex * 0.001f;
-		zt = 1.0f - term;
-		v = (Vtx47ba20*) rec;
-		v[0].z = zt;
-		rho = term + 0.01f;
-		v[0].rhw = rho;
-		tex = (float*) image->f_30.ip;
-		v[0].u = ox + tex[0];
-		tex = (float*) image->f_30.ip;
-		v[0].v = oy + tex[1];
-		v[1].z = zt;
-		v[1].rhw = rho;
-		tex = (float*) image->f_30.ip;
-		fw = (float) w / (float) tw;
-		v[1].u = fw + tex[0] + ox;
-		tex = (float*) image->f_30.ip;
-		v[1].v = oy + tex[1];
-		v[2].z = zt;
-		v[2].rhw = rho;
-		tex = (float*) image->f_30.ip;
-		v[2].u = ox + tex[0];
-		tex = (float*) image->f_30.ip;
-		fh = (float) h / (float) tw;
-		v[2].v = fh + tex[1] + oy;
-		v[3].z = zt;
-		v[3].rhw = rho;
-		tex = (float*) image->f_30.ip;
-		v[3].u = fw + tex[0] + ox;
-		tex = (float*) image->f_30.ip;
-		v[3].v = oy + tex[1];
-		v[4].z = zt;
-		v[4].rhw = rho;
-		tex = (float*) image->f_30.ip;
-		v[4].u = fw + tex[0] + ox;
-		tex = (float*) image->f_30.ip;
-		v[4].v = fh + tex[1] + oy;
-		v[5].z = zt;
-		v[5].rhw = rho;
-		tex = (float*) image->f_30.ip;
-		v[5].u = ox + tex[0];
-		tex = (float*) image->f_30.ip;
-		v[5].v = fh + tex[1] + oy;
-		d2_SetQuadVertexColor(v, 200, 200, 200);
-		d2_QueuedQuadCount = d2_QueuedQuadCount + 1;
-		d2_DrawDepthIndex = d2_DrawDepthIndex + 1;
+		}
 	}
 	return (int) rec;
 }
