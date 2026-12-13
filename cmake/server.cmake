@@ -5,15 +5,13 @@ function(rebrew_server_exports target image subdir)
   rebrew_use_native_link_time(${target} "${image}" pe)
   string(JSON export_epoch GET "${pe}" export_timestamp)
   if(NOT "${export_epoch}" MATCHES "^[0-9]+$" OR export_epoch GREATER 2147483647)
-    message(FATAL_ERROR "${image}: native Wine clock requires an export timestamp in 0..2147483647, got ${export_epoch}")
+    message(FATAL_ERROR "${image}: the native clock requires an export timestamp in 0..2147483647, got ${export_epoch}")
   endif()
   string(JSON reference GET "${pe}" binary)
   string(REPLACE ";" "\;" reference "${reference}")
   set(export_dir "${CMAKE_CURRENT_BINARY_DIR}/${subdir}")
   set(exp "${export_dir}/server.exp")
-  # REBREW_CMAKE_AR_COMMAND carries its own wibo hermetic env (toolchain
-  # file); the export stamp needs the wine clock + reference epoch, so run
-  # the bare AR driver under the wine env instead of wrapping that command.
+  rebrew_clock_arg("${export_epoch}" export_clock)
   set(archive_command "${CMAKE_AR}" build driver lib -- "/REBREW_TOOLCHAIN:${_rebrew_cmake_profile}")
   # DEPENDS_EXPLICIT_ONLY: the listed tools/inputs are the full dep set;
   # implicit deps (command outputs, CMAKE_COMMAND) must not retrigger
@@ -24,7 +22,7 @@ function(rebrew_server_exports target image subdir)
     # Full hermetic env: `cmake -E env` inherits the build shell's
     # LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV pins do not
     # persist into the build shell that runs this custom command.
-    COMMAND "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine "SOURCE_DATE_EPOCH=${export_epoch}"
+    COMMAND "${CMAKE_COMMAND}" -E env "${export_clock}" ${REBREW_CMAKE_RUNNER_ENV}
       ${archive_command} /nologo /MACHINE:IX86
       "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${export_dir}/server.lib"
     DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${reference}"

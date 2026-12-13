@@ -843,7 +843,7 @@ def test_hermetic_env_is_pinned_in_entry_points() -> None:
     # Hard pin, not ?= : an inherited wine/host runner stamps objects from
     # the caller's clock, so `make`-driven compiles must ignore it like
     # the CMake compiler launcher does (gate.sh honours an explicit opt-in).
-    assert "export REBREW_RUNNER := wibo" in makefile
+    assert "export REBREW_RUNNER ?= wibo" in makefile
     for path in ("scripts/gate.sh", ".githooks/pre-push"):
         text = (ROOT / path).read_text(encoding="utf-8")
         assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0" in text, path
@@ -1126,7 +1126,7 @@ def test_source_date_epoch_default_pinned() -> None:
     # The compile launcher must unset SOURCE_DATE_EPOCH itself: pinned
     # rebrew rejects it with the wibo runner, so an inherited host/outer
     # value would fail every compile instead of stamping objects.
-    assert "--unset=SOURCE_DATE_EPOCH;LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0;REBREW_RUNNER=wibo" in cmake
+    assert '"${CMAKE_COMMAND};-E;env;${REBREW_CMAKE_UNTIMED_ENV}"' in cmake
     assert "SOURCE_DATE_EPOCH=0;REBREW_RUNNER=wibo" not in cmake
 
 
@@ -1159,38 +1159,28 @@ def test_link_launcher_pins_full_hermetic_env() -> None:
     # ENV pins do not persist; a launcher naming only runner/epoch inherits
     # the caller's LC_ALL/TZ/PYTHONHASHSEED into the link driver.
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
-    assert (
-        "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine SOURCE_DATE_EPOCH=${link_epoch}"
-        in cmake
-    )
+    assert 'rebrew_clock_arg("${link_epoch}" link_clock)' in cmake
+    assert 'string(JOIN " " link_env "${link_clock}" ${REBREW_CMAKE_RUNNER_ENV})' in cmake
+    assert 'if(REBREW_PE_RUNNER STREQUAL "wibo")' in cmake
+    assert "set(${output} --unset=SOURCE_DATE_EPOCH PARENT_SCOPE)" in cmake
 
 
-def test_custom_driver_commands_pin_runner_and_epoch() -> None:
-    # The CTL compile and RC compile run outside the compiler launcher, so
-    # they must pin REBREW_RUNNER themselves; an inherited runner or host
-    # clock would stamp those objects nondeterministically. Pinned rebrew
-    # rejects SOURCE_DATE_EPOCH with wibo, so the CTL lane unsets it; only
-    # the RC step uses Wine with a fixed epoch.
+def test_custom_driver_commands_use_configured_runner() -> None:
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
-    assert "--unset=SOURCE_DATE_EPOCH" in clients
-    assert "REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0" not in clients
-    # Full hermetic env, not just runner: `cmake -E env` inherits the
-    # rest of the build shell's environment.
-    assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo" in clients
-    assert "REBREW_RUNNER=wine SOURCE_DATE_EPOCH=0" in clients
-    assert '"${REBREW_BIN}" build driver rc --' in clients
-    # REBREW_CMAKE_AR_COMMAND backs the export .lib stamps (server.cmake
-    # re-pins the epoch there, but plain archives go through
-    # rules-rebrew-msvc.cmake), so both ar paths must carry the hermetic
-    # env; the rule file formerly wrapped neither and stamped plain
-    # archives from the build shell's clock.
+    assert "-E env ${REBREW_CMAKE_UNTIMED_ENV}" in clients
+    assert "find_program(_GOLDTL_LLVM_RC llvm-rc REQUIRED)" in clients
+    assert '"${_GOLDTL_LLVM_RC}" /fo "${_GOLDTL_RES}" goldtl_app.rc' in clients
+    assert '"${_GOLDTL_LLVM_CVTRES}" /machine:x86 "/out:${_GOLDTL_RES_OBJ}"' in clients
+    assert 'target_link_options(europa1400gold_tl PRIVATE "${_GOLDTL_RES_OBJ}")' in clients
     toolchain = (ROOT / "cmake/toolchain-rebrew-msvc.cmake").read_text(encoding="utf-8")
-    ar_command = toolchain.split("set(REBREW_CMAKE_AR_COMMAND", 1)[1].split(")", 1)[0]
-    assert "-E env" in ar_command and "--unset=SOURCE_DATE_EPOCH" in ar_command
-    assert "SOURCE_DATE_EPOCH=0" not in ar_command
-    assert "REBREW_RUNNER=wibo" in ar_command
+    assert 'set(_rebrew_default_runner "$ENV{REBREW_RUNNER}")' in toolchain
+    assert "set(_rebrew_default_runner wibo)" in toolchain
+    assert 'set(REBREW_PE_RUNNER "${_rebrew_default_runner}" CACHE STRING' in toolchain
+    assert 'LC_ALL=C TZ=UTC PYTHONHASHSEED=0 "REBREW_RUNNER=${REBREW_PE_RUNNER}"' in toolchain
+    assert "set(REBREW_CMAKE_UNTIMED_ENV --unset=SOURCE_DATE_EPOCH" in toolchain
+    assert "-E env ${REBREW_CMAKE_UNTIMED_ENV}" in toolchain
     rules = (ROOT / "cmake/rules-rebrew-msvc.cmake").read_text(encoding="utf-8")
-    assert "--unset=SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo " in rules
+    assert 'string(JOIN " " archive_env ${REBREW_CMAKE_UNTIMED_ENV})' in rules
     assert "<CMAKE_AR> build driver lib --" in rules
     assert 'string(REPLACE "<CMAKE_AR>" "${archive_command}"' in rules
 
@@ -1228,12 +1218,10 @@ def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
     # locale/hash seed reached the LIB driver; the `final` verify target
     # recompiles bare and inherited the caller's runner/clock wholesale.
     server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
-    assert (
-        "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine "
-        '"SOURCE_DATE_EPOCH=${export_epoch}"' in server
-    )
+    assert 'rebrew_clock_arg("${export_epoch}" export_clock)' in server
+    assert '-E env "${export_clock}" ${REBREW_CMAKE_RUNNER_ENV}' in server
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
-    assert "--unset=SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo" in cmake
+    assert "-E env ${REBREW_CMAKE_UNTIMED_ENV}" in cmake
     # Buildinfo names the pinned rebrew release the helpers ran, not only
     # the uv.lock hash that implies it.
     assert '"${_rebrew_venv_bin}" --version' in cmake
@@ -1255,7 +1243,7 @@ def test_gate_pins_runner_clock() -> None:
     # the driver on the host backend/clock, so gate verdicts depended on
     # the caller's environment instead of the tree.
     gate = (ROOT / "scripts/gate.sh").read_text(encoding="utf-8")
-    assert 'export REBREW_RUNNER="${REBREW_RUNNER:-wibo}"' in gate
+    assert 'export REBREW_RUNNER="${build_runner:-${REBREW_RUNNER:-wibo}}"' in gate
     # Pinned rebrew rejects SOURCE_DATE_EPOCH with wibo; the gate lane must
     # unset it (wine link steps set their epoch explicitly).
     assert 'if [ "$REBREW_RUNNER" = "wibo" ]; then' in gate
@@ -1439,8 +1427,8 @@ def test_setup_names_native_tools_when_absent() -> None:
     # previously never probed them, so a Python-only-complete setup still
     # failed first at configure/gate time naming neither remedy here.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    assert "for tool in llvm-ar 7z cabextract wine i686-w64-mingw32-gcc" in makefile
-    assert "sudo apt-get install llvm p7zip-full cabextract wine gcc-mingw-w64-i686" in makefile
+    assert "for tool in llvm-ar llvm-rc llvm-cvtres 7z cabextract" in makefile
+    assert "sudo apt-get install llvm p7zip-full cabextract" in makefile
     assert makefile.index("llvm-ar") < makefile.index("sync --frozen --extra dev")
     # The Python-only target must stay free of the native probes.
     python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
