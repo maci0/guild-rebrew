@@ -94,8 +94,8 @@ label:
 			bld = building;
 		}
 		idx += 1;
-		reqSlot += 2;
 		compSlot += 1;
+		reqSlot += 2;
 		if (idx >= (int) ((BUILDING_PROTOTYPE*)rec)->component_count) {
 			result = 0;
 			goto done;

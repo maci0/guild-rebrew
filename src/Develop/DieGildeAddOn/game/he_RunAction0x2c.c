@@ -118,8 +118,8 @@ void he_RunAction0x2c(char* action)
 		*(int*) (msg + 0x40) = ((HE_ACTION_RECORD*) action)->f_b8;
 		*(int*) (msg + 0x18) = *(int*) &gm_GameTime;
 		msg[8] = 2;
-		msg[0x26] = 0xa2;
 		*(int*) (msg + 0x14) = -1;
+		msg[0x26] = 0xa2;
 		*(int*) (msg + 0x0c) =
 		    *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 		*(int*) (msg + 0x1c) = *(int*) &gm_GameTimeHour;

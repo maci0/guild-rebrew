@@ -87,17 +87,17 @@ unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int 
 			error[256 + x] = x;
 		}
 		for (row = 0; row < height; row++) {
-			if (reverse) {
+			if (!reverse) {
+				step = 1;
+				up = a + 3;
+				down = b + width * 3;
+			}
+			else {
 				step = -1;
 				input += width * 3 - 3;
 				output += width - 1;
 				up = b + 3;
 				down = a + width * 3;
-			}
-			else {
-				step = 1;
-				up = a + 3;
-				down = b + width * 3;
 			}
 			down[2] = 0;
 			down[1] = 0;

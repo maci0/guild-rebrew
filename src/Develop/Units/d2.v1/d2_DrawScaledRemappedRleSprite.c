@@ -15,9 +15,9 @@ int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int
 	int row;
 	int emit;
 	int clip_y;
-	line_count = (unsigned int*) (sprite + 0x32);
-	run = (unsigned int*) (sprite + 0x36);
 	row_output = (unsigned short*) surface[7] + surface[4] * y + x;
+	run = (unsigned int*) (sprite + 0x36);
+	line_count = (unsigned int*) (sprite + 0x32);
 	clip_y = *(int*) 0x6f045c;
 	height = *(unsigned short*) (sprite + 0xa);
 	if (height + y < clip_y) {

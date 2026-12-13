@@ -309,11 +309,11 @@ void gm_UpdateTaskProgress(char* context)
 						if (v24) {
 							u = cut_RandMod(*((unsigned char*) ent + 6) - *((unsigned char*) ent + 5));
 							u += *((unsigned char*) ent + 5);
-							if (tgt) {
-								p->f24 = ((double) u * ((ENTITY_SLOT*) tgt)->scale.f32 * dbl_0_01);
+							if (!tgt) {
+								p->f24 = ((double) u * *(double*) ADDR_664F20);
 							}
 							else {
-								p->f24 = ((double) u * *(double*) ADDR_664F20);
+								p->f24 = ((double) u * ((ENTITY_SLOT*) tgt)->scale.f32 * dbl_0_01);
 							}
 						}
 						else {

@@ -299,7 +299,7 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 		curY = *(int*) 0x6f045c;
 	}
 	over = (y + (int) ((short*) shape)[5]) - *(int*) 0x5fed60;
-	if (over > 0) {
+	if (over >= 1) {
 		*(int*) 0xf8a118 -= over;
 		if (*(int*) 0xf8a118 < 1) {
 			return;

@@ -49,7 +49,7 @@ void d2_ShowHistoryScrollDialog(int arg)
     d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
     *(int*)(0xf8f384+w*0x3c4) = 0x18;
     d2_SetForm(h, 1);
-    io_AppendText((char*)0x601f5c, text);
+    io_AppendText("$C%s", text);
     d2_SetForm(h, 3);
     io_AppendText((char*)0x601f50, name);
     d2_DialogButtonAction = -1;

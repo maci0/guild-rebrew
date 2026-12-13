@@ -32,8 +32,8 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights,
         w = weights;
         columns = *(unsigned int*)0xfbb870;
         do {
-            a = sources[0] + pixel; b = sources[1] + pixel;
             c = sources[2] + pixel; d = sources[3] + pixel;
+            a = sources[0] + pixel; b = sources[1] + pixel;
             blue = (a[0]*w[0] + b[0]*w[1] + c[0]*w[2] + d[0]*w[3]) >> 8;
             green = (a[1]*w[0] + b[1]*w[1] + c[1]*w[2] + d[1]*w[3]) >> 8;
             red = (unsigned int)((short)(*(unsigned int*)a >> 16)*w[0]) +

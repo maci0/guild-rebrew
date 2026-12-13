@@ -179,7 +179,7 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 						v8 = *v11;
 						if ((v8 != v15) || ((int*) v11[1] != v14)) {
 						label_40874a:
-							if (v8 == v17 && v11[1] == v16) {
+							if (v8 == v17 && v16 == v11[1]) {
 								goto label_408905;
 							}
 						}

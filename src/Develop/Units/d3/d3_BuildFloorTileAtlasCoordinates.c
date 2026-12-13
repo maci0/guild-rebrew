@@ -121,7 +121,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		ux3 = matrix3[4] * 0.0f + matrix3[8] * 0.0f + matrix3[0];
 		uy3 = matrix3[5] * 0.0f + matrix3[9] * 0.0f + matrix3[1];
 		vx3 = matrix3[0] * 0.0f + matrix3[8] * 0.0f + matrix3[4];
-		vy3 = matrix3[1] * 0.0f + matrix3[9] * 0.0f + matrix3[5];
+		vy3 = matrix3[1] * 0.0f + (matrix3[9] * 0.0f + matrix3[5]);
 		diagonal_x3 = matrix3[8] * 0.0f + matrix3[4] + matrix3[0];
 		diagonal_y3 = matrix3[9] * 0.0f + matrix3[5] + matrix3[1];
 

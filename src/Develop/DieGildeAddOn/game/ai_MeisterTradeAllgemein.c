@@ -291,7 +291,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 						}
 						price = gm_GetSeasonPrice(w->id, gm_ActiveTownIndex);
 						tmp = 0x7d00 / price;
-						if (tmp < 1) {
+						if (tmp <= 0) {
 							tmp = 1;
 						}
 						w->qty44 = w->qty3c;

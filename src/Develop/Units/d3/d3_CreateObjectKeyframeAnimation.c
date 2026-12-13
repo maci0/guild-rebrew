@@ -72,9 +72,9 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 		}
 		animation[5] = *(int*) (object + 0x4c);
 		animation[6] = *(int*) (object + 0x50);
-		animation[7] = *(int*) (object + 0x54);
-		animation[8] = *(int*) (object + 0x84);
 		animation[9] = *(int*) (object + 0x88);
+		animation[8] = *(int*) (object + 0x84);
+		animation[7] = *(int*) (object + 0x54);
 		animation[10] = *(int*) (object + 0x8c);
 		if ((((unsigned char*) animation)[0x2d] & 2) == 0) {
 			animation[1] = 0;

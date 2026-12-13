@@ -41,8 +41,8 @@ int d3_CreateSceneTexture(
 	d = (((unsigned char*) p)[0x6a] ^ frameDelay) & 0x1f;
 	d = d ^ ((unsigned char*) p)[0x6a];
 	e = flagBit0 & 1;
-	b = c ^ e;
 	((unsigned char*) p)[0x6a] = d;
+	b = c ^ e;
 	((unsigned char*) p)[0x68] = b;
 	if (mipFlag != 0 && *(unsigned char*) 0xfe79c4 == 0) {
 		e = 0;

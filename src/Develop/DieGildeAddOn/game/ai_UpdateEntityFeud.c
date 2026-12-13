@@ -132,8 +132,8 @@ reset:
 	b = 0;
 	b2 = 0;
 	best = -1;
-	zeroVal = 0;
 	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
+	zeroVal = 0;
 	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
 	cm_AppendPacketFieldDelta(1, 1, 0x216, &b2);
 	cm_AppendPacketFieldDelta(4, 1, 0x210, &best);

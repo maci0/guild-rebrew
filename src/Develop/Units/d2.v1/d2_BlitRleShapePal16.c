@@ -27,7 +27,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		y = *(int*) 0x6f045c;
 	}
 	over = (y + (int) ((short*) shape)[5]) - *(int*) 0x5fed60;
-	if (over > 0) {
+	if (over >= 1) {
 		*(int*) 0xf8a118 -= over;
 	}
 	rows = *(unsigned int*) 0xf8a118;

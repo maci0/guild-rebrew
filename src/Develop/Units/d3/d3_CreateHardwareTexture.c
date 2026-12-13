@@ -53,9 +53,9 @@ int* d3_CreateHardwareTexture(
 			((unsigned char*) p)[0x6a] = bl;
 			((unsigned char*) p)[0x68] = dl;
 			p[0x10] = 1;
-			p[0x1c] = 0;
-			p[0x14] = -1;
 			((char*) p)[0x7c] = *(unsigned char*) 0xfe79e8;
+			p[0x14] = -1;
+			p[0x1c] = 0;
 			(*(int*) 0xfb91a8)++;
 			return p;
 		}

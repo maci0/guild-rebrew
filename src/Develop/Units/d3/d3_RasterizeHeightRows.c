@@ -61,7 +61,7 @@ L_60:
 	left = ADD32(LEFT_X, 0xffff) >> 16;
 	width = SUB32(ADD32(RIGHT_X, 0xffff) >> 16, left);
 	ROW_WIDTH = width;
-	if (width <= 0) {
+	if (0 >= width) {
 		goto L_21c;
 	}
 	lastGrid = GRID;

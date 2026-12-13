@@ -55,8 +55,8 @@ unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4
 	}
 	gm_GetOppositeStatIndex(*(unsigned char*) (a1 + 0x164));
 	p = (unsigned char*) (v7 + 0x75);
-	i = 0;
 	memset(&v12[1], 0, 0x3c);
+	i = 0;
 	do {
 		*(int*) ((char*) v13 + i + 4) = gm_GetOppositeStatIndex(*p);
 		i += 4;
@@ -64,7 +64,7 @@ unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4
 	} while (i < 0x3c);
 	i = 0;
 	do {
-		if (*(i + lpGebaeudeINST) != 0) {
+		if (lpGebaeudeINST[i] != 0) {
 			p = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[lpGebaeudeINST[i]];
 			v12[gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*)p)->category)]++;
 		}

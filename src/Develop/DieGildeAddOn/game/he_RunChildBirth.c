@@ -46,9 +46,9 @@ void he_RunChildBirth(char* action)
 		if (*(float*) (action + 0xac) >= 3.0) {
 			if (entry->entity_state.c == 6) {
 				rec_id = rec->entity_id.s32; memset(msg, 0, sizeof(msg));
-				((CM_CUTSCENE_PACKET_07*) msg)->f_c = entry->entity_id.s32;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_34 = entry->entity_id.s32;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_1c = gm_GameTimeHour;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_34 = entry->entity_id.s32;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_c = entry->entity_id.s32;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_18 = gm_GameTime;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_38 = rec_id;
 				msg[8] = 7;

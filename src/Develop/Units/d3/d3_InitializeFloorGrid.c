@@ -20,7 +20,7 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 
 	floor->f_1c6c.c = 255;
 	n = floor->f_0.u32;
-	floor->f_24.vp = m_alloc(n * n, (char*) 0x5fbb64);
+	floor->f_24.vp = m_alloc(n * n, "d3_fl:Divide0");
 	n = floor->f_0.u32;
 	floor->f_28 = m_alloc((n * n) >> 2, (char*) 0x5fbb54);
 	n = floor->f_0.u32;

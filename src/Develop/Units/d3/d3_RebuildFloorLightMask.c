@@ -68,7 +68,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 				}
 				channel = strength * ((float*) 0xfb9940)[(int) (dot * *(double*) 0x5ebad8)];
 				channel_int = (int) channel;
-				if (channel_int > 127) {
+				if (channel_int >= 128) {
 					channel_int = 127;
 				}
 				mask[row + x] |= (unsigned char) channel_int;

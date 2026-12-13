@@ -17,8 +17,8 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     int i;
 
     *(unsigned char*)0x63342d = 0;
-    *(int*)0x5f942c = 4;
     *(unsigned char*)0x63342c = 0;
+    *(int*)0x5f942c = 4;
     *(unsigned char*)0x63342e = 0;
     *(unsigned char*)0x63342f = 0;
     *(unsigned char*)0x633430 = 0;
