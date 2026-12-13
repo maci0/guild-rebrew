@@ -97,26 +97,30 @@ int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int heig
 	int ei;
 	int h;
 	int v9[23];
+	volatile int saved;
 	int* q;
 
 	d2_OpenWindowCount++;
 	if (d2_OpenWindowCount > 0x60) {
 		d2_OpenWindowCount = 1;
 	}
-	for (i = 0, p = (unsigned int*) (d2_Windows + 0x290); (int) p < (int) (d2_Windows + 0x16f10); p += 0xf3, i++) {
+	for (i = 0, p = (unsigned int*) d2_WindowActiveView;
+		 (int) p < (int) (unsigned int*) &((WinRec*) d2_WindowActiveView)[96];
+		 p += 0xf3, i++) {
 		if (*p == 0) {
 			goto found;
 		}
 	}
 	return -1;
 found:
+	saved = i;
 	if (i == -1) {
 		return 0;
 	}
-	rec = &((WinRec*) d2_Windows)[i];
-	rec->x4 = x;
-	rec->xc = width;
+	rec = (WinRec*) (d2_Windows + i * sizeof(WinRec));
 	rec->x8 = y;
+	rec->xc = width;
+	rec->x4 = x;
 	rec->x10 = height;
 	rec->flags = flags;
 	rec->x18 = 4;
@@ -127,7 +131,8 @@ found:
 	rec->x270 = 4;
 	rec->x274 = 0;
 	if (flags & 4) {
-		rec->x288 = d2_WinBorderResourceId;
+		h = d2_WinBorderResourceId;
+		rec->x288 = h;
 	}
 	if (flags & 0x200) {
 		rec->x254 = height;
@@ -138,31 +143,34 @@ found:
 		rec->x3a4 = 0.65f;
 	}
 	if (flags & 0x1000) {
-		memset(v9, 0, sizeof(v9));
-		v9[1] = width;
-		v9[2] = height;
-		h = d2_CreateSurface(v9, 0xb);
+		q = v9;
+		memset(q, 0, sizeof(v9));
+		q[2] = height;
+		q[1] = width;
+		h = d2_CreateSurface(q, 0xb);
 		rec->x30 = h;
 		if (h == 0) {
 			return 0;
 		}
 	}
 	if ((rec->flags & 1) && (rec->flags & 0x1000)) {
-		memset(v9, 0, sizeof(v9));
-		v9[1] = rec->xc;
-		v9[2] = rec->x10;
-		h = d2_CreateSurface(v9, 0xb);
+		q = v9;
+		memset(q, 0, sizeof(v9));
+		q[2] = rec->x10;
+		q[1] = rec->xc;
+		h = d2_CreateSurface(q, 0xb);
 		rec->x34 = h;
 		if (h == 0) {
 			return 0;
 		}
 	}
 	if (rec->flags & 0x10000) {
-		memset(v9, 0, sizeof(v9));
-		v9[1] = rec->xc;
-		v9[2] = rec->x10;
-		v9[10] = 0x15;
-		h = d2_CreateSurface(v9, 10);
+		q = v9;
+		memset(q, 0, sizeof(v9));
+		q[2] = rec->x10;
+		q[1] = rec->xc;
+		q[10] = 0x15;
+		h = d2_CreateSurface(q, 10);
 		rec->x38 = h;
 		d2_ClearSurface(h);
 		if (rec->x38 == 0) {
@@ -175,8 +183,8 @@ found:
 	((D2_CONTROL_TL*) d2_Controls)[ei].y = rec->x8;
 	((D2_CONTROL_TL*) d2_Controls)[ei].width = rec->xc;
 	((D2_CONTROL_TL*) d2_Controls)[ei].height = rec->x10;
-	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = i + 0x400;
-	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = i;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = saved;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = saved + 0x400;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_top = rec->x8;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_right = rec->xc + rec->x4;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_left = rec->x4;
@@ -194,22 +202,24 @@ found:
 	rec->x3bc = -1;
 	rec->x3b8 = -1;
 	rec->x3c0 = -1;
-	rec->x28 = m_alloc(0x600, "d2:win_obj");
+	h = m_alloc(0x600, "d2:win_obj");
+	rec->x28 = h;
 	rec->x3a8 = 0;
 	rec->x3ac = 0;
 	rec->x3b0 = 0;
 	rec->x3b4 = 0;
+	ei = saved;
 	if (flags & 8) {
-		d2_AddElementToWindow(3, 3, d2_WinIconsResourceId, i);
+		d2_AddElementToWindow(3, 3, d2_WinIconsResourceId, ei);
 	}
 	if (flags & 0x20) {
-		d2_AddElementToWindow((short) (rec->xc - 0xc), 3, d2_WinIconsResourceId + 1, i);
-		d2_AddElementToWindow((short) (rec->xc - 0xc), (short) (rec->x10 - 10), d2_WinIconsResourceId + 2, i);
+		d2_AddElementToWindow((short) (rec->xc - 0xc), 3, d2_WinIconsResourceId + 1, ei);
+		d2_AddElementToWindow((short) (rec->xc - 0xc), (short) (rec->x10 - 10), d2_WinIconsResourceId + 2, ei);
 	}
 	if (flags & 0x10) {
 		rec->x3c = m_alloc(0x17d0, "d2_t:w->txt");
 	}
-	d2_CurrentWindowId = i;
+	d2_CurrentWindowId = ei;
 	d2_CurrentWindow = (char*) rec;
-	return i;
+	return ei;
 }
