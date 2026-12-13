@@ -12,14 +12,18 @@ extern unsigned short d2_DepDiagramDepthOffsets[];
 int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, int height)
 {
 	char* rec;
+	char* pItem;
+	char* pParent;
+	char* pDef;
+	int cnt;
+	int i;
 	DEPENDENCY_DIAGRAM_NODE tmp;
 
-	int i;
 	int j;
 	int k;
-	int n;
-	int num;
+	unsigned short n;
 	int sum;
+	int num;
 	int max;
 	int min;
 	int v;
@@ -31,165 +35,192 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 	int half;
 	int d;
 	int base;
+	int flag;
 	float scale;
 
-	rec = g_entity_type_table + (int) *a0 * 0x24d;
-
-	i = 0;
-	for (; i < *(unsigned char*) (rec + 0x22); i++) {
-		if ((*(unsigned short*) (rec + 0x23 + i * 2) & 0x7fff) == *a1) {
-			break;
-		}
+	i = *a0;
+	rec = g_entity_type_table + i * 0x24d;
+	cnt = *(unsigned char*) (rec + 0x22);
+	if (cnt > 0) {
+		n = *a1;
+		pItem = rec + 0x23;
+		do {
+			if ((*(unsigned short*) pItem & 0x7fff) == n) {
+				break;
+			}
+			i++;
+			pItem += 2;
+		} while (i < cnt);
 	}
 	if (i >= *(unsigned char*) (rec + 0x22)) {
 		return 1;
 	}
 	d2_DependencyNodeCount = 0;
 
+	flag = -1;
 	i++;
-	for (; i < *(unsigned char*) (rec + 0x22); i++) {
-		j = *(unsigned short*) (rec + 0x23 + i * 2) & 0x7fff;
-		if (g_item_def_table[j * 0x41] == 2 || g_item_def_table[j * 0x41] == 6) {
+	if (i >= *(unsigned char*) (rec + 0x22)) {
+		goto countcheck;
+	}
+	pParent = rec + 0xa5 + i * 4;
+	pItem = rec + 0x23 + i * 2;
+	do {
+		j = *(unsigned short*) pItem & 0x7fff;
+		pDef = g_item_def_table + j * 0x41;
+		if (*pDef == 2 || *pDef == 6) {
 			break;
 		}
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].item_id = j;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].parent_a = *(unsigned short*) (rec + 0xa3 + i * 4);
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].parent_b = *(unsigned short*) (rec + 0xa5 + i * 4);
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].depth = 0xffff;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].x = 0;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].y = 0;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].window_id = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_ctrl_id = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_id = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].extra_icon_id = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].label_window_id = -1;
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[d2_DependencyNodeCount].state = 0xff;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].item_id = j;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].parent_a =
+			*(unsigned short*) (pParent - 2);
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].parent_b =
+			*(unsigned short*) pParent;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].depth = 0xffff;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].x = 0;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].y = 0;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].window_id = flag;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_ctrl_id = flag;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_id = flag;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].extra_icon_id = flag;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].label_window_id = flag;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].state = 0xff;
 		d2_DependencyNodeCount++;
-
-	}
-	n = d2_DependencyNodeCount;
-	if (n == 0) {
+		i++;
+		pItem += 2;
+		pParent += 4;
+	} while (i < *(unsigned char*) (rec + 0x22));
+countcheck:
+	if (d2_DependencyNodeCount == 0) {
 		return 1;
 	}
 	max = 0;
-	for (i = 0; i < n; i++) {
+	cnt = d2_DependencyNodeCount;
+	for (i = 0; i < cnt; i++) {
 		v = d2_CalculateDependencyDepth(i);
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].depth = v;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth = v;
 		if (max <= (v & 0xffff)) {
 			max = v & 0xffff;
 		}
 	}
 	max++;
 	d2_DepDiagramMaxDepth = max;
-	i = 1;
 	do {
 		v = 0;
-		for (; i < n; i++) {
-			for (j = i; j < n; j++) {
-				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[j].depth < ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i - 1].depth) {
-					tmp = ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i - 1];
-					((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i - 1] = ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[j];
+		for (i = 0; i < d2_DependencyNodeCount; i++) {
+			for (j = i + 1; j < d2_DependencyNodeCount; j++) {
+				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].depth <
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth) {
+					tmp = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i];
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i] =
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j];
 					v = 1;
-					((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[j] = tmp;
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j] = tmp;
 				}
 			}
 		}
-		i = 1;
 	} while (v);
-	d2_DepDiagramDepthOffsets[0] = 0;
-	if (n > 0) {
-		k = 0;
-		for (i = 0; i < n; i++) {
-			if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].depth > k) {
-				k++;
-				d2_DepDiagramDepthOffsets[k] = i;
-			}
+	k = 0;
+	d2_DepDiagramDepthOffsets[k] = 0;
+	for (i = 0; i < d2_DependencyNodeCount; i++) {
+		if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth > k) {
+			k++;
+			d2_DepDiagramDepthOffsets[k] = i;
 		}
 	}
-	d2_DepDiagramDepthOffsets[d2_DepDiagramMaxDepth] = n;
+	d2_DepDiagramDepthOffsets[d2_DepDiagramMaxDepth] = d2_DependencyNodeCount;
 	rootCount = d2_DepDiagramDepthOffsets[1];
 	span = width / (rootCount * 2);
-	v = span - 0x18;
-	for (i = 0; i < rootCount; i++) {
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x = v;
-		v += span * 2;
+	if (rootCount > 0) {
+		v = span * 2;
+		span -= 0x18;
+		for (i = rootCount; i > 0; i--) {
+			((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[rootCount - i].x = span;
+			span += v;
+		}
 	}
 	for (k = 1; k < d2_DepDiagramMaxDepth; k++) {
-		v = d2_DepDiagramDepthOffsets[k];
-		j = d2_DepDiagramDepthOffsets[k + 1];
-		for (i = v; i < j; i++) {
+		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
 			sum = 0;
 			num = 0;
-			for (h = 0; h < v; h++) {
-				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].item_id == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_a
-				    || ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].item_id == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_b) {
-					sum += ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].x;
+			for (h = 0; h < d2_DepDiagramDepthOffsets[k]; h++) {
+				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].item_id ==
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a ||
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].item_id ==
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b) {
+					sum += ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x;
 					num++;
 				}
 			}
 			if (num != 0) {
 				sum /= num;
 			}
-			((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x = sum;
+			((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x = sum;
 		}
 		do {
-			n = 0;
-			for (i = v + 1; i < j; i++) {
-				for (h = i; h < j; h++) {
-					if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].x < ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i - 1].x) {
-						tmp = ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i - 1];
-						((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i - 1] = ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h];
-						((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h] = tmp;
-						n = 1;
+			flag = 0;
+			for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+				for (h = i + 1; h < d2_DepDiagramDepthOffsets[k + 1]; h++) {
+					if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x <
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+						tmp = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i];
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i] =
+							((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h];
+						flag = 1;
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h] = tmp;
 					}
 				}
 			}
-		} while (n);
-		for (i = v; i < j; i++) {
-			for (h = i; h < j; h++) {
-				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].x != ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x) {
-					break;
-				}
+		} while (flag);
+		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+			h = i;
+			while (h < d2_DepDiagramDepthOffsets[k + 1] &&
+				   ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x ==
+					   ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x) {
+				h++;
 			}
-			len = h - i;
-			if (len > 1) {
-				d = (width / rootCount >> (k - 1)) - (len * 3 + 3) * 8;
-				half = d >> 1;
+			if (h > i + 1) {
+				len = h - i;
+				base = (width / rootCount >> (k - 1)) - (len * 3 + 3) * 8;
 				acc = 0;
-				for (h = i; h < i + len; h++) {
-					((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].x += acc / (len - 1) - half;
-					acc += d;
+				for (h = 0; h < len; h++) {
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i + h].x += acc / (len - 1) - (base >> 1);
+					acc += base;
 				}
 			}
 		}
-		for (i = v; i < j; i++) {
-			for (h = i + 1; h < j; h++) {
-				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].x - ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x < 0x50) {
-					d = (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].x + 0x50) >> 1;
-					((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x -= d;
-					((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[h].x += d;
+		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+			for (h = i + 1; h < d2_DepDiagramDepthOffsets[k + 1]; h++) {
+				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x -
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x <
+					0x50) {
+					d = (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x -
+						 ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x + 0x50) >>
+						1;
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x -= d;
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x += d;
 				}
 			}
 		}
 	}
-	min = width + 1;
 	max = -1;
+	min = width + 1;
 	for (k = 0; k < d2_DepDiagramMaxDepth; k++) {
 		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
-			if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x <= min) {
-				min = ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x;
+			if (min >= ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+				min = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x;
 			}
-			if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x >= max) {
-				max = ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x;
+			if (max <= ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+				max = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x;
 			}
 		}
 	}
-	if ((min - 0x18) < 0 || width <= max + 0x60) {
+	if ((min - 0x18) < 0 || max + 0x60 >= width) {
 		scale = (float) width / ((max - min) + 0x78);
 		base = -((float) (min - 0x18) * scale);
 		for (k = 0; k < d2_DepDiagramMaxDepth; k++) {
 			for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
-				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x = (int) ((float) ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x * scale) + base;
+				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x =
+					(int) ((float) ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x * scale) + base;
 			}
 		}
 	}
@@ -199,7 +230,8 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 		v = h;
 	}
 	for (i = 0; i < d2_DependencyNodeCount; i++) {
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y = ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].depth * v / d2_DepDiagramMaxDepth + 0x10;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].y =
+			((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth * v / d2_DepDiagramMaxDepth + 0x10;
 	}
 	return 0;
 }

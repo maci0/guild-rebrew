@@ -85,8 +85,8 @@ void he_RunDunkleEcke(char* dlg)
 		int scan;
 		int tries;
 		unsigned char kind;
-		unsigned int mask;
 		unsigned int mask2;
+		unsigned int mask;
 		ENTITY_SLOT* e;
 
 		scan = ((HE_ACTION_RECORD*) dlg)->f_c4.s32;
@@ -94,15 +94,15 @@ void he_RunDunkleEcke(char* dlg)
 		do {
 			hit = (BUILDING_RECORD*) (lpGebaeudeINST + scan * 0xa9);
 			kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[hit->type.u8].category;
-			mask = 0;
 			mask2 = 0;
+			mask = 0;
 			if (kind > 0x1f) {
-				mask2 = 1u << ((kind - 0x20) & 0x1f);
+				mask2 = 1u << (kind - 0x20);
 			}
 			else {
 				mask = 1u << kind;
 			}
-			if (mask2 & 1 || mask & 0xa7fcc3a6) {
+			if (mask & 0xa7fcc3a6 || mask2 & 1) {
 				if (hit->entity_id.s32 != ((HE_ACTION_RECORD*) dlg)->f_b0) {
 					break;
 				}
@@ -197,7 +197,7 @@ void he_RunDunkleEcke(char* dlg)
 		int tries;
 		int i;
 		int j;
-		unsigned int off;
+		int* foundPtr;
 
 		gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 		gm_ResolveEntityById((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
@@ -218,12 +218,8 @@ void he_RunDunkleEcke(char* dlg)
 			int selectedCount;
 
 			selectedCount = ((HE_ACTION_RECORD*) dlg)->f_c0;
-			if (selectedCount >= 3) {
-				((HE_ACTION_RECORD*) dlg)->f_c0 = 3;
-			}
-			else if (selectedCount <= 0) {
-				((HE_ACTION_RECORD*) dlg)->f_c0 = 0;
-			}
+			selectedCount = selectedCount >= 3 ? 3 : selectedCount <= 0 ? 0 : selectedCount;
+			((HE_ACTION_RECORD*) dlg)->f_c0 = selectedCount;
 		}
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
 			found[0] = -1;
@@ -237,15 +233,15 @@ void he_RunDunkleEcke(char* dlg)
 				if (i >= ((HE_ACTION_RECORD*) dlg)->f_c0) {
 					break;
 				}
-				rec = (char*) &cm_CrimeRecords[idx];
-				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1 &&
-					*(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4) &&
-					gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
-					found[i] = *(int*) rec;
+				if (*(int*) &cm_CrimeRecords[idx] != -1 && *(int*) ((char*) &cm_CrimeRecords[idx] + 0x25) == 1 &&
+					*(int*) ((char*) &cm_CrimeRecords[idx] + 0x16) !=
+						*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4) &&
+					gm_CompareGameTime(dlg + 0x44, (char*) &cm_CrimeRecords[idx] + 4) != 1) {
+					found[i] = *(int*) &cm_CrimeRecords[idx];
 					i++;
 				}
-				idx = (idx + step) % 0x200;
 				tries--;
+				idx = (idx + step) % 0x200;
 			} while (tries != 0);
 			((HE_ACTION_RECORD*) dlg)->f_c0 = i;
 			j = 0;
@@ -256,32 +252,40 @@ void he_RunDunkleEcke(char* dlg)
 			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
 			if (rec != 0) {
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
-				j = 0;
-				while (j < 3) {
-					off = (rec + 0x1c + j * 4 - cm_PacketDeltaBase);
-					cm_AppendPacketFieldDelta(4, 1, off, &found[j]);
-					j++;
+				for (foundPtr = found, j = 0; j < 3; j++, foundPtr++) {
+					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase), foundPtr);
 				}
 				cm_RequestChangeAttribute();
 			}
 		}
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
 			io_FormatTextBuffer(text, 0x18a9);
+			((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
+				-1,
+				text,
+				0,
+				0x5ec,
+				hit->entity_id.s32,
+				((HE_ACTION_RECORD*) dlg)->f_b4.s32,
+				0,
+				str_empty
+			);
 		}
 		else {
 			io_FormatTextBuffer(text, 0x18aa);
+			((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
+				-1,
+				text,
+				0,
+				0x5ec,
+				hit->entity_id.s32,
+				((HE_ACTION_RECORD*) dlg)->f_b4.s32,
+				0,
+				str_empty
+			);
 		}
-		((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
-			*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
-			-1,
-			text,
-			0,
-			0x5ec,
-			hit->entity_id.s32,
-			((HE_ACTION_RECORD*) dlg)->f_b4.s32,
-			0,
-			str_empty
-		);
 	fail:
 		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
 		return;
@@ -296,6 +300,7 @@ void he_RunDunkleEcke(char* dlg)
 		int j;
 		int k;
 		float f;
+		int* foundPtr;
 
 		gm_ResolveEntityById((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
 		if (hit == 0) {
@@ -323,15 +328,15 @@ void he_RunDunkleEcke(char* dlg)
 				if (i >= ((HE_ACTION_RECORD*) dlg)->f_c0) {
 					break;
 				}
-				rec = (char*) &cm_CrimeRecords[idx];
-				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1 &&
-					*(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4) &&
-					gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
-					found[i] = *(int*) rec;
+				if (*(int*) &cm_CrimeRecords[idx] != -1 && *(int*) ((char*) &cm_CrimeRecords[idx] + 0x25) == 1 &&
+					*(int*) ((char*) &cm_CrimeRecords[idx] + 0x16) !=
+						*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4) &&
+					gm_CompareGameTime(dlg + 0x44, (char*) &cm_CrimeRecords[idx] + 4) != 1) {
+					found[i] = *(int*) &cm_CrimeRecords[idx];
 					i++;
 				}
-				idx = (idx + step) % 0x200;
 				tries--;
+				idx = (idx + step) % 0x200;
 			} while (tries != 0);
 			((HE_ACTION_RECORD*) dlg)->f_c0 = i;
 			j = 0;
@@ -342,20 +347,13 @@ void he_RunDunkleEcke(char* dlg)
 			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
 			if (rec != 0) {
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
-				j = 0;
-				while (j < 3) {
-					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase), &found[j]);
-					j++;
+				for (foundPtr = found, j = 0; j < 3; j++, foundPtr++) {
+					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase), foundPtr);
 				}
 				cm_RequestChangeAttribute();
 			}
 		}
-		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
-			io_FormatTextBuffer(text, 0x18a9);
-		}
-		else {
-			io_FormatTextBuffer(text, 0x18aa);
-		}
+		io_FormatTextBuffer(text, ((HE_ACTION_RECORD*) dlg)->f_c0 != 0 ? 0x18a9 : 0x18aa);
 		((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
 			*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
 			-1,
@@ -367,7 +365,10 @@ void he_RunDunkleEcke(char* dlg)
 			0,
 			str_empty
 		);
-		*(pos14_7f4c00*) (dlg + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+		*(int*) (dlg + 0x52) = *(int*) &gm_GameTime;
+		*(int*) (dlg + 0x56) = *(int*) ((char*) &gm_GameTime + 4);
+		*(int*) (dlg + 0x5a) = *(int*) ((char*) &gm_GameTime + 8);
+		*(unsigned short*) (dlg + 0x5e) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
 		goto fail;
 	}
 	}

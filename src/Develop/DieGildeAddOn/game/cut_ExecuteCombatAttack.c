@@ -61,15 +61,16 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	char v2;
 	int* list;
 	char* slot;
-	unsigned char count;
+	int count;
 	int found;
+	int b;
 
 	v7 = *(unsigned int*) (d3_ActiveScene + 0xb0);
 	memset(&ev, 0, sizeof(ev));
-	v2 = *(char*) (ctx + 0x1c4);
-	ev.ent = *(unsigned int*) (ctx + 4);
+	v2 = *(char*) (actorArg + 0x1c4);
+	ev.ent = *(unsigned int*) (actorArg + 4);
 	ev.kind = 2;
-	ev.target = *(unsigned int*) (actorArg + 4);
+	ev.target = *(unsigned int*) (targetEnt + 4);
 	if (v2 == 1) {
 		ev.busy = 1;
 	}
@@ -79,9 +80,9 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	else if (v2 == 3) {
 		ev.busy = 1;
 	}
-	p = gm_GetEquippedCombatGear(ctx);
+	p = gm_GetEquippedCombatGear(actorArg);
 	if (p->f_58 == 1 || p->f_58 == 2) {
-		if ((w = gm_FindEntityActiveItem(ctx)) != 0 && *(int*) (w + 0x20) > 0) {
+		if ((w = gm_FindEntityActiveItem(actorArg)) != 0 && *(int*) (w + 0x20) <= 0) {
 			goto fail;
 		}
 	}
@@ -89,41 +90,41 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	if (v8 != 0x154 && v8 != 0x156 && v8 != 0x158 && v8 != 0x16e && v8 != 0x172 && v8 != 0 && v8 != 0x176) {
 		goto melee;
 	}
-	v9 = *(int*) (actorArg + 0x184);
-	if (!(p->f_c < gm_CalcEntityFlatDistance(ctx, *(unsigned int*) (v9 + 0x34)))) {
+	v9 = *(int*) (targetEnt + 0x184);
+	if (!(p->f_c < gm_CalcEntityFlatDistance(actorArg, *(unsigned int*) (v9 + 0x34)))) {
 		goto melee;
 	}
-	if (*(int*) (*(int*) (ctx + 0x184) + 0x128) != 0) {
+	if (*(int*) (*(int*) (actorArg + 0x184) + 0x128) != 0) {
 		goto fail;
 	}
 	if (ev.busy) {
 		goto fail;
 	}
-	if (d3sm_3D2SuperMap(v7, *(int*) (v9 + 0x34) + 0x4c, (int*) &ctx, (int*) &actorArg, &targetEnt) == 0) {
+	if (d3sm_3D2SuperMap(v7, *(int*) (v9 + 0x34) + 0x4c, (int*) &actorArg, (int*) &targetEnt, &ctx) == 0) {
 		goto fail;
 	}
-	if (gm_FindNearestWalkableTile(ctx, actorArg, (int*) &ctx, (int*) &actorArg) == 0) {
-		goto fail;
+	if (gm_FindNearestWalkableTile(actorArg, targetEnt, (int*) &actorArg, (int*) &targetEnt) != 0) {
+		return cm_RequestChTalkAction(*(int*) (*(int*) (actorArg + 0x184) + 0x34), (int) actorArg, (int) targetEnt, 0);
 	}
-	return cm_RequestChTalkAction(*(int*) (*(int*) (ctx + 0x184) + 0x34), (int) ctx, (int) actorArg, 0);
+	goto fail;
 melee:
-	if (*(int*) (*(int*) (ctx + 0x184) + 0x128) != 0) {
+	if (*(int*) (*(int*) (actorArg + 0x184) + 0x128) != 0) {
 		goto fail;
 	}
 	roll = (unsigned short) gm_RandomMod(0xff);
-	v8 = *(unsigned char*) (ctx + 0x83);
-	v9 = *(int*) (ctx + 0x16c);
-	v8 = (*((unsigned char*) p + 4) * 0.01 * v8);
-	if ((int) roll <= 0xff - v8) {
-		hit = 0;
-		ev.amount = 0;
-	}
-	else {
+	v9 = *(int*) (actorArg + 0x16c);
+	b = *((unsigned char*) p + 4);
+	v8 = (b * 0.01 * *(unsigned char*) (actorArg + 0x83));
+	if ((int) roll > 0xff - v8) {
 		hit = 1;
 		ev.amount =
 			((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5)) +
 							 *((unsigned char*) p + 5)) *
-			 *(float*) (actorArg + 0x1c) * 0.01);
+			 *(float*) (targetEnt + 0x1c) * 0.01);
+	}
+	else {
+		hit = 0;
+		ev.amount = 0;
 	}
 	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9)) {
 		ev.amount = (ev.amount * flt_1_25);
@@ -133,29 +134,41 @@ melee:
 	if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && p->f_58 == 0) {
 		found = 0;
 		count = *(unsigned char*) (cut_ActiveBattleContext + 0x30);
-		list = (int*) (cut_ActiveBattleContext + 0x34);
-		slot = cut_ParticipantSlots;
-		for (i = 0; i < count; i++) {
-			if (*list != -1 && targetEnt != (int) slot) {
-				found = (int) slot;
-				break;
+		i = 0;
+		if (i < count) {
+			list = (int*) (cut_ActiveBattleContext + 0x34);
+			slot = cut_ParticipantSlots;
+		loop_head:
+			if (*list == -1) {
+				goto loop_inc;
 			}
+			if (ctx == (int) slot) {
+				goto loop_inc;
+			}
+			found = (int) (cut_ParticipantSlots + i * 0x35c);
+			goto loop_done;
+		loop_inc:
+			i++;
 			list++;
 			slot += 0x35c;
+			if (i < count) {
+				goto loop_head;
+			}
+		loop_done:;
 		}
-		v8 = gm_FindOrCreateEntitySlot(found, (int) actorArg);
+		v8 = gm_FindOrCreateEntitySlot(found, (int) targetEnt);
 		if (*(int*) (v8 + 8) == -1 || cm_GetCommandStatus(*(int*) (v8 + 8))) {
 			*(unsigned int*) (v8 + 8) = 0xffffffff;
 			if (*(int*) (v8 + 4) == 0) {
-				w = gm_FindEntityActiveItem((int) actorArg);
+				w = gm_FindEntityActiveItem((int) targetEnt);
 				if (w != 0 && *(int*) (w + 0x20) > 0) {
-					*(unsigned int*) (v8 + 8) = cut_AssignTargetOrder(found, (int) actorArg, ctx, 0, 0);
+					*(unsigned int*) (v8 + 8) = cut_AssignTargetOrder(found, (int) targetEnt, actorArg, 0, 0);
 				}
 			}
 		}
 	}
-	cm_RequestChangeBits(*(unsigned int*) (ctx + 4), 0x1c8, 4, 0x20000000, 0);
-	return cm_SendCutCommand55(ctx, 2, &ev);
+	cm_RequestChangeBits(*(unsigned int*) (actorArg + 4), 0x1c8, 4, 0x20000000, 0);
+	return cm_SendCutCommand55(actorArg, 2, &ev);
 fail:
 	return 0xffffffff;
 }

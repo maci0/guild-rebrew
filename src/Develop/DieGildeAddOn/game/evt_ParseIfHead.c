@@ -55,7 +55,8 @@ int evt_ParseIfHead(void)
 	int type;
 	int num;
 
-	pos = LEX_427280 - strlen(evt_KeywordIf);
+	pos = LEX_427280;
+	pos -= strlen(evt_KeywordIf);
 	evt_ReadToken(LEX_427280, &t);
 	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
 		evt_LogScriptError(evt_CurrentScript, LEX_427280, "Syntax error: '(' missing!");
@@ -66,34 +67,36 @@ int evt_ParseIfHead(void)
 	FRAME_427280->loop[FRAME_427280->level].active = 2;
 	FRAME_427280->loop[FRAME_427280->level].pos = pos;
 	FRAME_427280->loop[FRAME_427280->level].cond = cond;
-	pos = LEX_427280;
-	evt_ReadToken(pos, &t);
+	evt_ReadToken(pos = LEX_427280, &t);
 	type = t.type;
 	num = t.u.num;
 	if (type == 1 && num == 8) {
 		FRAME_427280->loop[FRAME_427280->level].skip = 0;
-	} else {
+	}
+	else {
 		FRAME_427280->loop[FRAME_427280->level].skip = 1;
 		LEX_427280 = pos;
 	}
-	FRAME_427280->level++;
+	FRAME_427280->level = FRAME_427280->level + 1;
 	if (FRAME_427280->level > 8) {
 		evt_LogScriptError(evt_CurrentScript, LEX_427280, "Too many looplevel...");
 		FRAME_427280->level--;
 	}
 	if (cond == 0) {
 		if (type == 1) {
-			if (num != 8)
-				return 0;
-			LEX_427280 = pos;
-			evt_SkipBlock(type);
-		} else {
-			if (evt_SeekSemicolon() == 0) {
-				evt_LogScriptError(evt_CurrentScript, LEX_427280, "Syntax error: ';' missing!");
-				return 0;
+			if (num == 8) {
+				LEX_427280 = pos;
+				evt_SkipBlock(type);
+				LEX_427280--;
 			}
 		}
-		LEX_427280--;
+		else if (evt_SeekSemicolon() != 0) {
+			LEX_427280--;
+		}
+		else {
+			evt_LogScriptError(evt_CurrentScript, LEX_427280, "Syntax error: ';' missing!");
+			return 0;
+		}
 	}
 	return 0;
 }
