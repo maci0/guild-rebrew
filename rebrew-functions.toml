@@ -35355,7 +35355,7 @@ size = 167
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/Units/m_alloc/d3_CollectObjectsInBounds.c"
+file = "src/Develop/Units/m_alloc/d3_quadtree.c"
 symbol = "_d3_CollectObjectsInBounds"
 kind = "FUNCTION"
 name = "d3_CollectObjectsInBounds"
@@ -177204,7 +177204,7 @@ status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/m_alloc/d3_InitFloorGrid.c"
+file = "src/Develop/Units/m_alloc/d3_floor.c"
 symbol = "_d3_InitFloorGrid"
 kind = "FUNCTION"
 name = "d3_InitFloorGrid"
@@ -187531,7 +187531,7 @@ size = 167
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/m_alloc/d3_CollectObjectsInBounds.c"
+file = "src/Develop/Units/m_alloc/d3_quadtree.c"
 symbol = "_d3_CollectObjectsInBounds"
 kind = "FUNCTION"
 name = "d3_CollectObjectsInBounds"
@@ -635607,7 +635607,7 @@ note = "Goal73 native-only role: Terrain constructor; copies first two names inl
 name = "d3_LoadFloorPatch"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/m_alloc/d3_LoadFloorPatch.c"
+file = "src/Develop/Units/m_alloc/d3_floor.c"
 symbol = "_d3_LoadFloorPatch"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
@@ -678246,7 +678246,7 @@ changed_at = "2026-11-23T19:10:59.974986+00:00"
 updated_by = "test"
 ["GOLDTL.0x00454850"]
 size = 940
-file = "src/Develop/Units/m_alloc/d3_SplitQuadtreeNode.c"
+file = "src/Develop/Units/m_alloc/d3_quadtree.c"
 symbol = "_d3_SplitQuadtreeNode"
 name = "d3_SplitQuadtreeNode"
 kind = "FUNCTION"
@@ -838303,7 +838303,7 @@ kind = "FUNCTION"
 size = 940
 updated_by = "verify"
 updated_at = "2026-12-12T00:56:28+00:00"
-file = "src/Develop/Units/m_alloc/d3_SplitQuadtreeNode.c"
+file = "src/Develop/Units/m_alloc/d3_quadtree.c"
 name = "d3_SplitQuadtreeNode"
 symbol = "_d3_SplitQuadtreeNode"
 kind = "FUNCTION"
@@ -883830,19 +883830,19 @@ evidence = "The GOLD reference at 0x0042ebc0 matches the shared GOLDTL definitio
 source_hash = "6b6ee687da7a380aab1bcc570e2dc720f850493f7e1c6053d034984322081a5b"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native five cores in 0x43c640 (lane09 review, re-recorded after the 2026-11-13 correctness fixes), matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
-[source.definitions."src/Develop/Units/m_alloc/d3_InitFloorGrid.c".fill0.GOLDTL]
+[source.definitions."src/Develop/Units/m_alloc/d3_floor.c".fill0.GOLDTL]
 source_hash = "3d931da50a0b75ad00dc5926e93cd79d87e9d9498201b22fbb76228df1edfd77"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x43f76b. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
-[source.definitions."src/Develop/Units/m_alloc/d3_InitFloorGrid.c".fill0.GOLDDE]
+[source.definitions."src/Develop/Units/m_alloc/d3_floor.c".fill0.GOLDDE]
 source_hash = "3d931da50a0b75ad00dc5926e93cd79d87e9d9498201b22fbb76228df1edfd77"
 evidence = "Shared inline helper with GOLDTL. GOLDDE rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x00438260) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x43f76b. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
-[source.definitions."src/Develop/Units/m_alloc/d3_LoadFloorPatch.c".copy_43fa10.GOLDTL]
+[source.definitions."src/Develop/Units/m_alloc/d3_floor.c".copy_43fa10.GOLDTL]
 source_hash = "d10421ccdae69195e9b3e758464961a7a66dad3263ef707fa461adf4a0815ac9"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x43fac6, 0x43fc78, 0x43fde2, 0x43fe4d, matching the documented original-assembly family (725 native sites; see existing receipts). Only this block is assembly; the rest of the definition is C."
 
-[source.definitions."src/Develop/Units/m_alloc/d3_LoadFloorPatch.c".copy_43fa10.GOLDDE]
+[source.definitions."src/Develop/Units/m_alloc/d3_floor.c".copy_43fa10.GOLDDE]
 source_hash = "d10421ccdae69195e9b3e758464961a7a66dad3263ef707fa461adf4a0815ac9"
 evidence = "Shared definition with GOLDTL (d3_LoadFloorPatch, GOLDDE 0x00438580 anchor added 2026-12-01). The German native body carries the same reviewed fixed-EBX inline copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP MOVSB/MOVSD/MOVSB, operands homed from locals) at 0x438636, 0x4387e8, 0x438952 and 0x4389bd (rebrew binary asm show --target GildeGold_TL.exe; lane 180 receipts .scratch/fleet/180/ns1/001.asm), the four sites the GOLDTL evidence names at 0x43fac6, 0x43fc78, 0x43fde2 and 0x43fe4d. GOLDTL evidence: Reviewed fixed-EBX inline fill/copy core matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
@@ -1081183,7 +1081183,7 @@ writer = "verify"
 status = "SIZE_MISMATCH"
 measured_at = "2026-12-13T13:06:45+00:00"
 ["GOLDDE.0x00449ee0"]
-file = "src/Develop/Units/m_alloc/d3_CollectObjectsInBounds.c"
+file = "src/Develop/Units/m_alloc/d3_quadtree.c"
 name = "d3_CollectObjectsInBounds"
 kind = "FUNCTION"
 symbol = "_d3_CollectObjectsInBounds"
@@ -1081865,7 +1081865,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x00438260"]
-file = "src/Develop/Units/m_alloc/d3_InitFloorGrid.c"
+file = "src/Develop/Units/m_alloc/d3_floor.c"
 name = "d3_InitFloorGrid"
 kind = "FUNCTION"
 symbol = "_d3_InitFloorGrid"
@@ -1083004,7 +1083004,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x0044a100"]
-file = "src/Develop/Units/m_alloc/d3_SplitQuadtreeNode.c"
+file = "src/Develop/Units/m_alloc/d3_quadtree.c"
 name = "d3_SplitQuadtreeNode"
 kind = "FUNCTION"
 symbol = "_d3_SplitQuadtreeNode"
@@ -1103789,7 +1103789,7 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-12-12T17:27:24+00:00"
 
 ["GOLDDE.0x00438580"]
-file = "src/Develop/Units/m_alloc/d3_LoadFloorPatch.c"
+file = "src/Develop/Units/m_alloc/d3_floor.c"
 name = "d3_LoadFloorPatch"
 kind = "FUNCTION"
 symbol = "_d3_LoadFloorPatch"
