@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import pytest
+
 if TYPE_CHECKING:
     from _pytest.monkeypatch import MonkeyPatch
 
@@ -922,7 +924,7 @@ def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
     assert makefile.index("unshare --user --map-root-user true") < sync
     assert makefile.index("command -v cmake") < sync
     assert makefile.index("$(MAKE) setup-toolchains") > sync
-    assert '--registry-image "$$image"' in makefile
+    assert 'scripts/onboarding.py import "$(EDITION)"' in makefile
     assert "docker info" not in makefile
     assert "REBREW_TOOLCHAINS_DIR" not in makefile
 
@@ -1284,30 +1286,37 @@ def test_optional_toolchain_recipe_clone_is_release_pinned() -> None:
     assert "git clone --branch v1.21.0 https://github.com/maci0/recompile-toolchains.git" in build
 
 
-def test_setup_toolchains_uses_all_digest_pins(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("edition", "profiles"),
+    [
+        ("all", {"msvc-6.0-sp5", "msvc-6.0-sp5-pp", "msvc-6.0-sp5-crt"}),
+        ("goldtl", {"msvc-6.0-sp5-pp"}),
+        ("server", {"msvc-6.0-sp5", "msvc-6.0-sp5-crt"}),
+    ],
+)
+def test_setup_toolchains_uses_edition_digest_pins(
+    monkeypatch: pytest.MonkeyPatch, edition: str, profiles: set[str]
+) -> None:
     import re
 
-    pins = (ROOT / "toolchain-images.lock").read_text(encoding="utf-8").splitlines()
-    profiles = set()
-    for line in pins:
-        profile, digest = line.split()
-        assert re.fullmatch(r"ghcr\.io/maci0/guild-vc6-toolchains@sha256:[a-f0-9]{64}", digest)
-        profiles.add(profile)
-    assert profiles == {"msvc-6.0-sp5", "msvc-6.0-sp5-pp", "msvc-6.0-sp5-crt"}
-    fake_uv = tmp_path / "uv"
-    fake_uv.write_text('#!/bin/sh\nprintf "%s\\n" "$*"\n', encoding="utf-8")
-    fake_uv.chmod(0o755)
-    result = subprocess.run(  # noqa: S603
-        ["make", "setup-toolchains", f"UV={fake_uv}"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    assert result.stdout.splitlines() == [
-        f"run --no-sync --frozen rebrew toolchain pull {profile} --registry-image {image}"
-        for profile, image in map(str.split, pins)
-    ]
+    monkeypatch.syspath_prepend(str(ROOT))
+    from scripts import onboarding
+
+    calls = []
+
+    def pull(*args: str) -> subprocess.CompletedProcess[str]:
+        calls.append(args)
+        return subprocess.CompletedProcess(args, 0, '{"already_present": false}', "")
+
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(sys, "argv", ["onboarding", "import", edition])
+    monkeypatch.setattr(onboarding, "rebrew", pull)
+    assert onboarding.main() == 0
+    assert {args[2] for args in calls} == profiles
+    for args in calls:
+        assert args[:2] == ("toolchain", "pull")
+        assert args[3] == "--registry-image"
+        assert re.fullmatch(r"ghcr\.io/maci0/guild-vc6-toolchains@sha256:[a-f0-9]{64}", args[4])
 
 
 def test_custom_commands_use_explicit_only_deps() -> None:

@@ -2,6 +2,7 @@
 # commands in docs/build.md; there is no second behavior here.
 UV ?= uv
 FILE ?= tests
+EDITION ?= all
 export LC_ALL := C
 export TZ := UTC
 export PYTHONHASHSEED := 0
@@ -18,7 +19,7 @@ $(error SOURCE_DATE_EPOCH must be a non-negative integer, got '$(SOURCE_DATE_EPO
 endif
 unexport SOURCE_DATE_EPOCH
 
-.PHONY: help setup setup-python setup-toolchains test test-file coverage lint fmt-check fmt-c-check hooks check
+.PHONY: help setup setup-python setup-toolchains doctor smoke onboarding-check test test-file coverage lint fmt-check fmt-c-check hooks check
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
@@ -40,11 +41,19 @@ setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and
 	@pre-commit install || { echo "pre-commit install failed (core.hooksPath set? git config --unset-all core.hooksPath, then re-run 'make setup')" >&2; exit 1; }
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
-setup-toolchains: ## Import the pinned GHCR compiler images with Crane
-	@while read -r profile image; do \
-	  $(UV) run --no-sync --frozen rebrew toolchain pull "$$profile" --registry-image "$$image" || { \
-	    echo "Toolchain import failed for $$profile. Check GHCR access and see docs/build.md#prepare-compiler-images." >&2; exit 1; }; \
-	done < toolchain-images.lock
+setup-toolchains: ## Import pinned GHCR images for EDITION (default all)
+	$(UV) run --no-sync --frozen python scripts/onboarding.py import "$(EDITION)"
+
+doctor: ## Check native setup and smoke-test EDITION (default all)
+	$(UV) run --no-sync --frozen python scripts/onboarding.py doctor "$(EDITION)"
+
+smoke: ## Byte-compare a known function for one EDITION
+	$(UV) run --no-sync --frozen python scripts/onboarding.py smoke "$(EDITION)"
+
+onboarding-check: ## Import twice in a fresh cache with the Docker daemon unavailable
+	@cache=$$(mktemp -d) || exit; trap 'python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$$cache"' EXIT; \
+	env -u DOCKER_CONTEXT DOCKER_HOST="unix://$$cache/no-docker.sock" XDG_CACHE_HOME="$$cache/images" UV_CACHE_DIR="$$cache/uv" \
+	  $(UV) run --no-sync --frozen python scripts/onboarding.py check "$(EDITION)"
 
 setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache + hooks, no crane/unshare/cmake/toolchain probes (native builds still need them; clang-format/clang-tidy are staged-hook tools, named at commit time)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup-python'" >&2; exit 1; }

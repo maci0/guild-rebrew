@@ -39854,3 +39854,16 @@ GoldTL's resource file byte-for-byte against the Docker baseline. A fresh
 English server raw link matched the reference DLL (SHA-256
 `3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1`).
 All 270 script tests passed.
+
+## 2026-12-13 – Edition setup and onboarding diagnostics
+
+The maintainer requested smaller edition installs and a first-build check.
+Setup resolves edition profiles from project configuration and includes the
+CRT linker image for both server editions. Added reference hash checks,
+read-only smoke comparisons, and a manual cold-cache CI workflow for a
+private runner with reference binaries and GHCR access.
+
+Gold cold-cache setup imported the pinned image, reused it on retry, and
+returned RELOC with Docker unavailable. The English server doctor and both
+German smoke commands passed. All 272 script tests passed. The private CI
+runner has yet to be enrolled.

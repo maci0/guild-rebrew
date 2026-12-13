@@ -194,7 +194,22 @@ gh auth token | crane auth login ghcr.io --username "$(gh api user --jq .login)"
 make setup
 ```
 
-To refresh only the toolchain cache, run `make setup-toolchains`.
+Use `make setup EDITION=goldtl` to fetch only that edition's toolchain.
+The choices are `goldtl`, `gold`, `server`, `goldde`, `serverde`, and
+`all` (the default). To refresh only the cache, run `make setup-toolchains`
+with the same selection.
+
+After adding the reference files, run `make doctor EDITION=goldtl` to check
+host tools, GHCR or the cache, and reference hashes. If those checks pass,
+it byte-compares a known function without writing verdicts.
+`make smoke EDITION=goldtl` runs the comparison directly.
+
+The manual Native onboarding workflow uses a private self-hosted Linux x86_64
+runner labeled `guild-onboarding`. Provision the host tools, authenticate
+Crane to GHCR, and set `GUILD_REFERENCE_DIR` to an absolute path holding
+the reference files. The workflow checks a fresh import and cache reuse
+with the Docker daemon unavailable. Run the same check locally with
+`make onboarding-check EDITION=goldtl`.
 
 To build the images locally with Docker, clone the recipes next to this repo and check
 out the release required by pinned Rebrew. Set `REBREW_TOOLCHAINS_DIR` if
