@@ -71,13 +71,13 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	int v20;
 	char* p;
 	char* q;
-	char* r;
+
 	char* fileName;
 	FILE* fp;
 	int fileIndex;
 	int endPos;
 	int k;
-	int len;
+
 	int offset;
 	int fileCount;
 	int startEntry;
@@ -85,11 +85,11 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	int v44;
 	int starts[10];
 	char line[0xc8];
+	char u140[0xc];
 	char msg[0x100];
-	char path[0x104];
 	char buf250[0x80];
+	char path[0x104];
 	char rec[10][0xc4];
-	char u140[0x14];
 	char def[0x60][0x100];
 	char inc[0x80][0x100];
 
@@ -130,12 +130,14 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	memset(txt_TextEntries, 0, 0x12000);
 	memset(txt_TextBanks, 0, 0x3a00);
 	memset(txt_EntryVariantKinds, 0, 0x12000);
-	for (p = (char*) txt_EntryVariantKinds; p < (char*) (txt_EntryVariantKinds + 0x4800); p += 4) *(int*) p = 0xff;
+	for (p = (char*) txt_EntryVariantKinds; p < (char*) (txt_EntryVariantKinds + 0x4800); p += 4) {
+		*(int*) p = 0xff;
+	}
 
+	p = strrchr(definitionPath, '\\');
 	txt_EntryCount = 0;
 	txt_TextBufferSize = 0;
 	v10 = 0x4800;
-	p = strrchr(definitionPath, '\\');
 	if (p != 0) {
 		memset(txt_ResourceOutputDir, 0, 0x100);
 		memset(path, 0, 0x104);
@@ -151,9 +153,10 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (p != 0) {
 			*p = 0;
 		}
-		sprintf(path, "%s\\resources\\textbin_%s\\", "german");
+		sprintf(path, "%s\\resources\\textbin_%s\\", main_IniLanguage);
 		strcpy(txt_ResourceOutputDir, path);
-	} else {
+	}
+	else {
 		strcpy(txt_TextSourceDir, "text\\");
 		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
@@ -232,8 +235,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 		}
-pass1_done:
-		;
+	pass1_done:;
 	} while ((STREAM_FLAG(fp) & 0x10) == 0);
 	fclose(fp);
 
@@ -254,11 +256,11 @@ pass1_done:
 		do {
 			memset(line, 0, 0xc8);
 			fgets(line, 0xc8, fp);
+			v10 = 0;
 			if (strcmp(line, str_empty) == 0) {
-				break;
+				goto pass2_done;
 			}
 			lineNo++;
-			v10 = 0;
 			if (strstr(line, "#define") != 0) {
 				line[strlen(line) - 1] = 0;
 				sprintf(def[defineCount++], "%s\n", line);
@@ -291,7 +293,7 @@ pass1_done:
 					break;
 				case '{':
 					txt_ParseRandomText(p);
-					v10 = v14 + 4;
+					v14 += 4;
 					continue;
 				case '/':
 					if (line[v10 + 1] == '*') {
@@ -319,9 +321,10 @@ pass1_done:
 						fclose(fp);
 						return 0;
 					}
-					txt_LabelEntryIndices[v18] = txt_EntryCount;
 					endPos = v10;
-					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 && line[endPos] != 9) {
+					txt_LabelEntryIndices[v18] = txt_EntryCount;
+					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 &&
+						   line[endPos] != 9) {
 						endPos++;
 					}
 					memset(txt_LabelNames[v18], 0, 0x50);
@@ -329,24 +332,25 @@ pass1_done:
 					for (k = 0; k < 8; k++) {
 						if (v14 <= starts[k]) {
 							txt_LabelDepths[v18] = k;
-							memset(rec[k], 0, 0x80);
+							p = rec[k];
+							memset(p, 0, 0x80);
 							starts[k] = v14;
 							starts[k + 1] = v14 + 0xa;
 							memset(txt_FullLabelNames[v18], 0, 0x50);
 							if (k == 0) {
-								strncpy(rec[0], line + v10, endPos - v10);
-								strcpy(buf250, rec[0]);
+								strncpy(p, line + v10, endPos - v10);
+								strcpy(buf250, p);
 								for (k = 1; k < 8; k++) {
 									starts[k] = v14 + k * 0xa;
 								}
-								k = 0;
-							} else {
-								strcpy(rec[k], rec[k - 1]);
-								strncat(rec[k], line + v10, endPos - v10);
-								strcpy(buf250, rec[k - 1]);
-								strcat(buf250, rec[k]);
 							}
-							strcpy(txt_FullLabelNames[v18], rec[k]);
+							else {
+								strcpy(p, rec[k - 1]);
+								strncat(p, line + v10, endPos - v10);
+								strcpy(buf250, rec[k - 1]);
+								strcat(buf250, p);
+							}
+							strcpy(txt_FullLabelNames[v18], p);
 							v18++;
 							if (v18 > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", lineNo);
@@ -385,37 +389,39 @@ pass1_done:
 						v10 += k + 1;
 						v14 += k + 1;
 						while (p != 0) {
-							r = strstr(msg, "*/");
-							if (r < p) {
+							q = strstr(msg, "*/");
+							if (q < p) {
 								sprintf(msg, "Syntax error in file %s in line %i: Missing '/*'", fileName, lineNo);
 								MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 								break;
 							}
-							if (r == 0) {
+							if (q == 0) {
 								sprintf(msg, "Syntax error in file %s in line %i: Missing '*/'", fileName, lineNo);
 								MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 								break;
 							}
-							memmove(p, r + 2, strlen(r + 2) + 1);
+							memmove(p, q + 2, strlen(q + 2) + 1);
 							p = strstr(msg, "/*");
 						}
 						k = strlen(msg);
-						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
+						p = &txt_TextBuffer[txt_EntryCount * 0x1000];
+						if (strlen(p) + k > 0xfff) {
 							sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
 							m_FreeTracked(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
 						}
-						strncat(&txt_TextBuffer[txt_EntryCount * 0x1000], msg, k);
+						strncat(p, msg, k);
 					}
 					else {
-						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
+						p = &txt_TextBuffer[txt_EntryCount * 0x1000];
+						if (strlen(p) + k > 0xfff) {
 							sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
 							m_FreeTracked(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
 						}
-						strncat(&txt_TextBuffer[txt_EntryCount * 0x1000], line + v10, k);
+						strncat(p, line + v10, k);
 						v10 += k + 1;
 						v14 += k + 1;
 					}
@@ -471,6 +477,7 @@ pass1_done:
 				}
 			}
 		} while ((STREAM_FLAG(fp) & 0x10) == 0);
+	pass2_done:;
 		fclose(fp);
 		p = m_alloc(txt_TextBufferSize, "txt_txt:txt_textbuffer");
 		BANK(fileIndex).text = p;
@@ -485,15 +492,14 @@ pass1_done:
 		memset(p, 0, txt_TextBufferSize);
 		offset = 0;
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			memcpy(BANK(fileIndex).text + offset, &txt_TextBuffer[v10 * 0x1000],
-				strlen(&txt_TextBuffer[v10 * 0x1000]) + 1);
-			txt_TextEntries[v10] = BANK(fileIndex).text + offset;
+			memcpy(p + offset, &txt_TextBuffer[v10 * 0x1000], strlen(&txt_TextBuffer[v10 * 0x1000]) + 1);
+			txt_TextEntries[v10] = p + offset;
 			offset += (int) strlen(&txt_TextBuffer[v10 * 0x1000]) + 1;
 			if (offset > txt_TextBufferSize) {
 				ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
 			}
-			len = strlen(&txt_TextBuffer[v10 * 0x1000]);
-			for (k = 0; k < len; k++) {
+			endPos = strlen(&txt_TextBuffer[v10 * 0x1000]);
+			for (k = 0; k < endPos; k++) {
 				if (txt_TextEntries[v10][k] == '|') {
 					txt_TextEntries[v10][k] = 0;
 				}
@@ -526,8 +532,8 @@ pass1_done:
 		fwrite(&BANK(fileIndex).first, 4, 1, fp);
 		fwrite(&BANK(fileIndex).count, 4, 1, fp);
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			k = (txt_TextEntries[v10] - BANK(fileIndex).text);
-			fwrite(&k, 4, 1, fp);
+			offset = (txt_TextEntries[v10] - p);
+			fwrite(&offset, 4, 1, fp);
 		}
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
 			fwrite(txt_TextRecords[v10], 0x50, 1, fp);
@@ -536,7 +542,7 @@ pass1_done:
 			fwrite(&txt_EntryVariantKinds[v10], 1, 1, fp);
 		}
 		fwrite((int*) 0x6333c4, 4, 1, fp);
-		fwrite(BANK(fileIndex).text, txt_TextBufferSize, 1, fp);
+		fwrite(p, txt_TextBufferSize, 1, fp);
 		fclose(fp);
 		txt_TextBufferSize = 0;
 		sprintf(msg, "txt_OpenText(): %s compiled!", fileName);
@@ -557,7 +563,7 @@ pass1_done:
 		return 0;
 	}
 	fseek(fp, 0, 0);
-	if (v18 > 0) {
+	{
 		for (v10 = 0; v10 < v18; v10++) {
 			memset(line, 0, 0xc8);
 			strcpy(line, "#define ");

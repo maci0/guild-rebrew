@@ -39,63 +39,67 @@ int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 	char tmp[0x10];
 	char buf[0x104];
 	int res;
+	VOICE_ENTITY_RECORD* entity;
 
 	if (d3snd_SoundEnabled == 0) {
 		return 0;
 	}
-	if (code != -7) {
-		if (code >= 0x300 || code < 0) {
-			if (code == -2) {
-				memcpy(num, str_voice_suffix_W1, 4);
+	{
+		if (code != -7) {
+			if (code >= 0x300 || code < 0) {
+				if (code == -2) {
+					memcpy(num, str_voice_suffix_W1, 4);
+				}
+				else if (code == -1) {
+					memcpy(num, str_voice_suffix_W2, 4);
+				}
+				else if (code == -5) {
+					memcpy(num, str_voice_suffix_M1, 4);
+				}
+				else if (code == -4) {
+					memcpy(num, str_voice_suffix_M2, 4);
+				}
+				else if (code == -3) {
+					memcpy(num, str_voice_suffix_M3, 4);
+				}
+				else if (code == -6) {
+					memcpy(num, str_voice_suffix_HS, 4);
+				}
+				else if (code == -8) {
+					num[0] = str_empty;
+				}
 			}
-			else if (code == -1) {
-				memcpy(num, str_voice_suffix_W2, 4);
+			else {
+				entity = &gm_EntitySlotTable[code];
+				if (entity->type == 1) {
+					sprintf(num, str_voice_suffix_W_fmt, (entity->value & 1) + 1);
+				}
+				else if (entity->type == 0) {
+					sprintf(num, str_voice_suffix_M_fmt, entity->value % 3 + 1);
+				}
 			}
-			else if (code == -5) {
-				memcpy(num, str_voice_suffix_M1, 4);
+			sprintf(buf, str_s_s_2, text, num);
+			res = sb_IsSampleType2(bank, buf);
+			if (variation >= 0 && res == 0) {
+				sprintf(tmp, str_fmt_02i, variation);
+				strcat(num, tmp);
 			}
-			else if (code == -4) {
-				memcpy(num, str_voice_suffix_M2, 4);
-			}
-			else if (code == -3) {
-				memcpy(num, str_voice_suffix_M3, 4);
-			}
-			else if (code == -6) {
-				memcpy(num, str_voice_suffix_HS, 4);
-			}
-			else if (code == -8) {
-				num[0] = str_empty;
+			sprintf(buf, str_s_s_2, text, num);
+			if (res != 0 && variation >= 0) {
+				res = sb_PreparePrioritizedVoice(bank, buf, variation);
+				if (res == 0) {
+					sprintf(buf, str_Voicesample_not_found_variation, text, variation);
+				}
+				return res;
 			}
 		}
 		else {
-			if (gm_EntitySlotTable[code].type == 1) {
-				sprintf(num, str_voice_suffix_W_fmt, (gm_EntitySlotTable[code].value & 1) + 1);
-			}
-			else if (gm_EntitySlotTable[code].type == 0) {
-				sprintf(num, str_voice_suffix_M_fmt, gm_EntitySlotTable[code].value % 3 + 1);
-			}
+			sprintf(buf, text);
 		}
-		sprintf(buf, str_s_s_2, text, num);
-		res = sb_IsSampleType2(bank, buf);
-		if (variation >= 0 && res == 0) {
-			sprintf(tmp, str_fmt_02i, variation);
-			strcat(num, tmp);
+		res = sb_PrepareVoice(bank, buf);
+		if (res == 0) {
+			sprintf(buf, str_Voicesample_not_found, text);
 		}
-		sprintf(buf, str_s_s_2, text, num);
-		if (res != 0 && variation >= 0) {
-			res = sb_PreparePrioritizedVoice(bank, buf, variation);
-			if (res == 0) {
-				sprintf(buf, str_Voicesample_not_found_variation, text, variation);
-			}
-			return res;
-		}
+		return res;
 	}
-	else {
-		sprintf(buf, text);
-	}
-	res = sb_PrepareVoice(bank, buf);
-	if (res == 0) {
-		sprintf(buf, str_Voicesample_not_found, text);
-	}
-	return res;
 }

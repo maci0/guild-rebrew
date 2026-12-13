@@ -26,89 +26,97 @@ double sqrt(double x);
 /* ADDRESS: GOLDDE 0x004bc660 */
 int cut_UpdateActiveBombs(void)
 {
-    WEAPON_SPEC* r;
-    int count;
-    int* p;
-    int* q;
-    int obj;
-    int e;
-    int m;
-    int t;
-    int d;
-    float v[8];
-    float dist;
-    unsigned char color[4];
+	WEAPON_SPEC* r;
+	int count;
+	int* p;
+	int* q;
+	int obj;
+	int e;
+	int m;
+	int t;
+	int d;
+	float v[8];
+	float dist;
+	unsigned char color[4];
 
-    count = 0;
-    r = gm_LookupWeaponSpec(0x174);
-    p = (int*) 0x9ba1c0;
-    do {
-        if (*p != 0) {
-            count++;
-            if (gm_GameTicks > (unsigned int) (p[1] + 0x15e)) {
-                v[0] = -243.0f;
-                v[1] = -90.0f;
-                v[2] = 190.0f;
-                v[3] = 0.0f;
-                v[4] = -50.0f;
-                v[5] = 0.0f;
-                v[6] = 38.0f;
-                v[7] = 0.0f;
-                sb_PlayVoice(cut_BombSampleBank, "kampf/bauch_greifen", 1, 0x3f, 0x7f,
-                             0, 0);
-                obj = *p;
-                v[0] = *(float*) (obj + 0x4c);
-                v[1] = *(float*) (obj + 0x50);
-                v[2] = *(float*) (obj + 0x54);
-                color[2] = 0xc0;
-                color[1] = 0xc0;
-                color[0] = 0xc0;
-                color[3] = 0x3f;
-                d3_CreateSmokeEmitter(0, v, 0x1e, 15.0f, 50.0f, 100.0f, 150.0f,
-                             140.0f, 35.0f, &v[4], 0x190, 6,
-                             *(int*) color);
-                d3_SpawnRockDebrisEffect(0, v, 0x1e, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f,
-                             4.0f, 7.0f, 8.0f, *(int*) color);
-                d3_CreateExplosionEmitter(0, v, 0x1e, 120.0f, 80.0f, 20.0f, 60.0f, 0x3c);
-                for (q = (int*) 0x7e4260; (int) q < 0x7e42e0; q++) {
-                    e = *q;
-                    if (e != 0) {
-                        m = *(int*) (e + 0x184);
-                        if (*(char*) (e + 8) != 0) {
-                            obj = *p;
-                            v[0] = *(float*) (obj + 0x4c) -
-                                 *(float*) (*(int*) (m + 0x34) + 0x4c);
-                            v[1] = *(float*) (obj + 0x50) -
-                                 *(float*) (*(int*) (m + 0x34) + 0x50);
-                            v[2] = *(float*) (obj + 0x54) -
-                                 *(float*) (*(int*) (m + 0x34) + 0x54);
-                            dist = sqrt(v[2] * v[2] + v[1] * v[1] +
-                                                v[0] * v[0]);
-                            if (dist < 170.0f) {
-                                d = ((double) (cut_RandMod((unsigned char) r->f_6.c -
-                                                                 (unsigned char) r->f_5.c) +
-                                                     (unsigned char) r->f_5.c) *
-                                           (*(float*) (e + 0x1c) *
-                                            0.01));
-                                t = ((double) d *
-                                           (1.0 - dist * (1.0f / 170.0f)));
-                                *(int*) (*q + 0x24) -= t;
-                                if (*(int*) (*q + 0x16c) == *(int*) &cut_CombatDefenderEntity)
-                                    d3_ScheduleActionTimer((char*) *q, t, 1);
-                                else
-                                    d3_ScheduleActionTimer((char*) *q, t, 2);
-                                if (!cut_HandleUnitDefeat((char*) e)) {
-                                    ch_QueuePlayAnimation((char*) m, "Explosion_s", 1);
-                                }
-                            }
-                        }
-                    }
-                }
-                d3_DestroyObject((void*) *p);
-                *p = 0;
-            }
-        }
-        p += 2;
-    } while ((int) p < 0x9ba2c0);
-    return count;
+	e = 0;
+	count = 0;
+	r = gm_LookupWeaponSpec(0x174);
+	p = (int*) 0x9ba1c0;
+	do {
+		if (*p != e) {
+			count++;
+			if (gm_GameTicks > (unsigned int) (p[1] + 0x15e)) {
+				v[0] = -243.0f;
+				v[1] = -90.0f;
+				v[2] = 190.0f;
+				*(int*) &v[3] = e;
+				v[4] = -50.0f;
+				v[5] = 0.0f;
+				v[6] = 38.0f;
+				*(int*) &v[7] = e;
+				sb_PlayVoice(cut_BombSampleBank, "kampf/bauch_greifen", 1, 0x3f, 0x7f, e, e);
+				obj = *p;
+				v[0] = *(float*) (obj + 0x4c);
+				v[1] = *(float*) (obj + 0x50);
+				v[2] = *(float*) (obj + 0x54);
+				color[2] = 0xc0;
+				color[1] = 0xc0;
+				color[0] = 0xc0;
+				color[3] = 0x3f;
+				d3_CreateSmokeEmitter(
+					e,
+					v,
+					0x1e,
+					15.0f,
+					50.0f,
+					100.0f,
+					150.0f,
+					140.0f,
+					35.0f,
+					&v[4],
+					0x190,
+					6,
+					*(int*) color
+				);
+				d3_SpawnRockDebrisEffect(e, v, 0x1e, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) color);
+				d3_CreateExplosionEmitter(e, v, 0x1e, 120.0f, 80.0f, 20.0f, 60.0f, 0x3c);
+				for (q = (int*) 0x7e4260; (int) q < 0x7e42e0; q++) {
+					if (*q != 0) {
+						m = *(int*) (*q + 0x184);
+						e = *q;
+						if (*(char*) (e + 8) != 0) {
+							obj = *p;
+							v[0] = *(float*) (obj + 0x4c) - *(float*) (*(int*) (m + 0x34) + 0x4c);
+							v[1] = *(float*) (obj + 0x50) - *(float*) (*(int*) (m + 0x34) + 0x50);
+							v[2] = *(float*) (obj + 0x54) - *(float*) (*(int*) (m + 0x34) + 0x54);
+							dist = sqrt(v[2] * v[2] + v[1] * v[1] + v[0] * v[0]);
+							if (dist < 170.0f) {
+								d =
+									((double) (cut_RandMod((unsigned char) r->f_6.c - (unsigned char) r->f_5.c) +
+											   (unsigned char) r->f_5.c) *
+									 (*(float*) (e + 0x1c) * 0.01));
+								t = ((double) d * (1.0 - dist * (1.0f / 170.0f)));
+								*(int*) (*q + 0x24) -= t;
+								if (*(int*) (*q + 0x16c) == *(int*) &cut_CombatDefenderEntity) {
+									d3_ScheduleActionTimer((char*) *q, t, 1);
+								}
+								else {
+									d3_ScheduleActionTimer((char*) *q, t, 2);
+								}
+								if (!cut_HandleUnitDefeat((char*) e)) {
+									ch_QueuePlayAnimation((char*) m, "Explosion_s", 1);
+								}
+							}
+						}
+					}
+				}
+				d3_DestroyObject((void*) *p);
+				e = 0;
+				*p = e;
+			}
+		}
+		p += 2;
+	} while ((int) p < 0x9ba2c0);
+	return count;
 }
