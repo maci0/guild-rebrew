@@ -131,13 +131,11 @@ int cut_RunProzess(int a0)
 	tbl.f[4] = 0.6f;
 	gm_GetLawEntry(0, rec.i);
 	i = rec.i[6];
-	if (i < 4) {
-		if (i <= 0) {
-			i = 0;
-		}
-	}
-	else {
+	if (i >= 4) {
 		i = 4;
+	}
+	else if (i <= 0) {
+		i = 0;
 	}
 	f = tbl.f[i];
 	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
@@ -146,8 +144,13 @@ int cut_RunProzess(int a0)
 	msg.f04 = 0.0f;
 	msg.i08 = 0;
 	msg.f0c = 1000.0f;
+	msg.id[0] = *(int*) (a0 + 0x34);
+	msg.id[1] = *(int*) (a0 + 0x38);
+	msg.id[2] = *(int*) (a0 + 0x3c);
 	msg.text[0] = 10;
 	msg.text[1] = 0;
+	msg.id[3] = *(int*) (a0 + 0x40);
+	msg.id[4] = *(int*) (a0 + 0x44);
 	msg.pad[0] = 0;
 	msg.pad[1] = 0;
 	msg.pad[2] = 0;
@@ -157,11 +160,6 @@ int cut_RunProzess(int a0)
 	msg.pad[6] = 0;
 	msg.pad[7] = 0;
 	msg.pad[8] = 0;
-	msg.id[0] = *(int*) (a0 + 0x34);
-	msg.id[1] = *(int*) (a0 + 0x38);
-	msg.id[2] = *(int*) (a0 + 0x3c);
-	msg.id[3] = *(int*) (a0 + 0x40);
-	msg.id[4] = *(int*) (a0 + 0x44);
 	msg.id[5] = *(int*) (a0 + 0x48);
 	n = gs_CollectStraftatenByState(*(int*) (a0 + 0x7c), list);
 	msg.text[1] = (char) n;
@@ -500,16 +498,11 @@ int cut_RunProzess(int a0)
 			cut_WaitForScript(h);
 			h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
 			st = *(int*) (cut_TrialVerdicts + i * 0x35c) & 0xf;
-			if (st < 6) {
-				if (st > 0) {
-					msg.pad[3] = st;
-				}
-				else {
-					msg.pad[3] = 0;
-				}
+			if (st >= 6) {
+				msg.pad[3] = 6;
 			}
 			else {
-				msg.pad[3] = 6;
+				msg.pad[3] = st;
 			}
 			msg.pad[4] = gm_CalcTrialTortureRounds(&msg);
 			msg.pad[5] = 0;

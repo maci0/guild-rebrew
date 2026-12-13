@@ -80,7 +80,7 @@ void evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
 		evt_LogScriptError(ip, ip->depth, (char*) ADDR_6794EC);
 		return;
 	}
-	if (pos >= 1) {
+	if (pos > 0) {
 		ip->depth++;
 		types = fn->types;
 		storage_ptr = storage[0];
@@ -123,7 +123,7 @@ void evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
 	storage_ptr = storage[0];
 	params_ptr = (char*) fn->params;
 	for (k = 0; k < fn->argc; k++) {
-		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, types[k], 1, params_ptr);
+		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, *types, 1, params_ptr);
 		if (sym == 0) {
 			evt_LogScriptError(ip, ip->depth, (char*) 0x5f8708);
 			evt_RequestScriptExit((char*) ip);

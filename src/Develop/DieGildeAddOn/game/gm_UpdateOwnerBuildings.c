@@ -75,7 +75,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 	int off;
 	int id2;
 	int zero;
-	int v;
+	unsigned char v;
 	int b1;
 	float f;
 	char cv;
@@ -86,10 +86,10 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 	rec = lpGebaeudeINST;
 	do {
 		if (*rec != 0 && *(unsigned short*) (rec + 0x27) == (unsigned short) arg) {
-			def = ((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*rec]);
-			*(int*) (rec + 0x4d) = 0;
+			def = ((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*rec]);
 			*(int*) (rec + 0x51) = 0;
 			*(int*) (rec + 0x55) = 0;
+			*(int*) (rec + 0x4d) = 0;
 			if ((*(unsigned short*) (rec + 0x5a) & 0x3800) != 0) {
 				cm_RequestChangeBits(*(int*) (rec + 1), 0x5a, 2, 0, 0x3800);
 				count++;
@@ -100,15 +100,25 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					zero = 0;
 					cm_BeginPacketFieldDelta((char*) rec, *(int*) (rec + 1));
 					for (i = 0; i < 3; i++) {
-						cm_AppendCommandSyncField(4, 1, (int) (rec - cm_PacketDeltaBase) + 0x71 + i * 12, &zero);
+						cm_AppendCommandSyncField(
+							4,
+							1,
+							(int) (rec - cm_PacketDeltaBase) + 0x71 + ((i + i + i) << 2),
+							&zero
+						);
 					}
 					cm_SendSetAttribute();
 					count++;
 					off = (arg & 0xffff);
-					v = *&((ENTITY_RECORD*)gm_EntitySlotTable)[off].entity_state;
+					v = *&((ENTITY_RECORD*) gm_EntitySlotTable)[off].entity_state;
 					if (v != 6 && v != 7) {
-						if (gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[off]) < 160000) {
-							cm_RequestMoveCredits(*&((ENTITY_RECORD*)gm_EntitySlotTable)[off].entity_id, -1, (char) gm_ActiveTownIndex, def[0x247] * 16000);
+						if (gm_AccumulateTyped2((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[off]) < 160000) {
+							cm_RequestMoveCredits(
+								*&((ENTITY_RECORD*) gm_EntitySlotTable)[off].entity_id,
+								-1,
+								(char) gm_ActiveTownIndex,
+								def[0x247] * 16000
+							);
 							count++;
 						}
 					}
@@ -118,7 +128,12 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 						obj = gm_FindBuildingOwner(rec);
 						if (obj == 0) {
 							count++;
-							cm_RequestAssignWorker((char*) rec, 1, 0, def[0x223]);
+							cm_RequestAssignWorker(
+								(char*) rec,
+								1,
+								0,
+								((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*rec])[0x223]
+							);
 						}
 						else if ((obj[0x1b4] & 1) == 0) {
 							buf4[0] = *(int*) (obj + 0x1b4) | 1;
@@ -141,13 +156,12 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					count++;
 					if (obj[0x37] <= 5) {
 						cm_SendRemoveLinkedObject(*(int*) (rec + 1), -1, *(int*) (obj + 2));
-					} else {
+					}
+					else {
 						r = (unsigned char*) gm_SearchTable67(*(int*) (obj + 0x2a));
 						if (r != 0) {
 							cv = (obj[0x37] - gm_GetBuildingProtLevel(r) * 2);
-							if (cv < 0) {
-								cv = 0;
-							}
+							cv = cv < 0 ? 0 : cv;
 							cm_BeginPacketFieldDelta((char*) obj, *(int*) (obj + 2));
 							cm_AppendPacketFieldDelta(1, 1, (int) (obj - cm_PacketDeltaBase) + 0x37, &cv);
 							cm_RequestChangeAttribute();
@@ -159,12 +173,9 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					obj = (unsigned char*) gm_NextEntityQueryMatch();
 				}
 			}
-			if (*(unsigned short*) (rec + 0x25) == gm_CityEntity[0]
-			    && (rec[0x5a] & 3) == 0
-			    && *def != 1 && *def != 3 && *def != 6 && *def != 0xa
-			    && *def != 0xb && *def != 0xc && *def != 0xd && *def != 0xf
-			    && *def != 0x1c && *def != 0x1b && *def != 0x1a && *def != 0x19
-			    && *def != 0x18 && *def != 0x17) {
+			if (*(unsigned short*) (rec + 0x25) == gm_CityEntity[0] && (rec[0x5a] & 3) == 0 && *def != 1 && *def != 3 &&
+				*def != 6 && *def != 0xa && *def != 0xb && *def != 0xc && *def != 0xd && *def != 0xf && *def != 0x1c &&
+				*def != 0x1b && *def != 0x1a && *def != 0x19 && *def != 0x18 && *def != 0x17) {
 				(msg + 0xf8)[4] = 0x1b;
 				*(int*) ((msg + 0xf8) + 8) = *(int*) (gm_CityEntity + 2);
 				*(int*) ((msg + 0xf8) + 0xc) = -1;
@@ -174,8 +185,8 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 				cm_SendCopyEntityData((msg + 0xf8));
 			}
 			off = (arg & 0xffff);
-			v = *&((ENTITY_RECORD*)gm_EntitySlotTable)[off].entity_state;
-			if (v == 0xd || v == 0 || *&((ENTITY_RECORD*)gm_EntitySlotTable)[off].entity_id == -1) {
+			v = *&((ENTITY_RECORD*) gm_EntitySlotTable)[off].entity_state;
+			if (v == 0xd || v == 0 || *&((ENTITY_RECORD*) gm_EntitySlotTable)[off].entity_id == -1) {
 				cm_SendSetGebBesitzer(*(int*) (rec + 1), *(int*) (gm_CityEntity + 2), *(int*) (gm_CityEntity + 2));
 				count++;
 				v = *def;
@@ -188,8 +199,9 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					*(int*) (msg + 0x5c) = gm_CalculateGebaeudeValue((char*) rec, *(signed char*) (rec + 0x5c));
 					cm_SendCopyEntityData(msg);
 					count++;
-					for (i = 0; i < 768; i++) {
-						slot = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[i]);
+					for (slot = (ENTITY_SLOT*) gm_EntitySlotTable;
+						 slot < (ENTITY_SLOT*) ((unsigned char*) gm_EntitySlotTable + 768 * sizeof(ENTITY_RECORD));
+						 slot = (ENTITY_SLOT*) ((unsigned char*) slot + sizeof(ENTITY_RECORD))) {
 						if (slot->home_building.up == rec) {
 							memset(msg, 0, 0xf8);
 							msg[4] = 0x31;
@@ -204,11 +216,10 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					}
 				}
 			}
-			if (gm_RandomMod(100) > 0x1e
-			    && *def != 0xd && *def != 0xc && *def != 0xb && *def != 0x10
-			    && (rec[0x5a] & 1) == 0
-			    && *def != 0xa) {
-				gm_AdjustGebaeudeCondition((char*) rec, -(gm_RandomMod(3) & 0xffff) - 2);
+			if (gm_RandomMod(100) > 0x1e && *def != 0xd && *def != 0xc && *def != 0xb && *def != 0x10 &&
+				(rec[0x5a] & 1) == 0 && *def != 0xa) {
+				a = (gm_RandomMod(3) & 0xffff) + 2;
+				gm_AdjustGebaeudeCondition((char*) rec, -a);
 				count++;
 			}
 		}
@@ -218,155 +229,208 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 
 	idx = arg & 0xffff;
 	off = idx;
-	v = gm_GetItemGuild(*&((ENTITY_RECORD*)gm_EntitySlotTable)[off].stat_category);
-	if (v >= 2 && v <= 5) {
+	v = gm_GetItemGuild(*&((ENTITY_RECORD*) gm_EntitySlotTable)[off].stat_category);
+	if ((signed char) v >= 2 && (signed char) v <= 5) {
 		gm_HasGuildHall(v);
 	}
 	p = gm_StartFilteredEntitySearch(1, 6);
 	while (p != 0) {
 		if (p->slot_index.u16 == (unsigned short) arg) {
-			tile = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(p->slot_index.u16)]);
-			if (*(((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8])) == 0x1e) {
-				r = ahm_GetWorkshopOwner((unsigned char *) p);
+			tile = ((ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(p->slot_index.u16)]);
+			if (*(((unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->type.u8])) == 0x1e) {
+				r = ahm_GetWorkshopOwner((unsigned char*) p);
 				if (r != 0) {
-					v = ahm_CalcWorkshopOutputScore((char*) p);
-					cm_RequestTransferCurrencyNoKill(*(int*) (r + 4), tile->entity_id.s32, gm_ActiveTownIndex, v);
+					b1 = ahm_CalcWorkshopOutputScore((char*) p);
+					cm_RequestTransferCurrencyNoKill(*(int*) (r + 4), tile->entity_id.s32, gm_ActiveTownIndex, b1);
 					count++;
 				}
-			else {
-				if (gm_CollectBuildingObjectSlots((char*) p, (int*) msg)) {
-					for (a = 0; a < 2; a++) {
-						for (j = 0; j < 12; j++) {
-							f = gm_GetTypeWageBase((unsigned char *) tile, p->type.u8, -1, a);
-							v = (((double) p->f_3d * 0.01) * f);
-							id2 = ((int*) msg)[1 + a * 12 + j];
-							if (id2 == 0xffff) {
-								continue;
-							}
-							delta = 0;
-							tile2 = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id2]);
-							r = (unsigned char*) ((ENTITY_SLOT*) tile2)->f_184.s32;
-							if (r == 0) {
-								if (((ENTITY_SLOT*) tile2)->current_building.s32 != 0) {
-									q = sim_StartEntityQueryByType(((ENTITY_SLOT*) tile2)->current_building.up);
-									if (q != 0 && *(int*) (q + 2) != -1) {
-										count++;
-										init_SpawnBuildingCharacter(((ENTITY_SLOT*) tile2)->entity_id.s32, *(int*) (((ENTITY_SLOT*) tile2)->current_building.s32 + 1), *(int*) (q + 2), 0, 0);
+				else {
+					if (gm_CollectBuildingObjectSlots((char*) p, (int*) msg)) {
+						for (a = 0; a < 2; a++) {
+							for (j = 0; j < 12; j++) {
+								f = gm_GetTypeWageBase((unsigned char*) tile, p->type.u8, -1, a);
+								zero = (int) (((double) p->f_3d * 0.01) * f);
+								id2 = ((int*) msg)[1 + a * 12 + j];
+								if (id2 == 0xffff) {
+									continue;
+								}
+								delta = 0;
+								tile2 = ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id2]);
+								r = (unsigned char*) ((ENTITY_SLOT*) tile2)->f_184.s32;
+								if (r == 0) {
+									if (((ENTITY_SLOT*) tile2)->current_building.s32 != 0) {
+										q = sim_StartEntityQueryByType(((ENTITY_SLOT*) tile2)->current_building.up);
+										if (q != 0 && *(int*) (q + 2) != -1) {
+											count++;
+											init_SpawnBuildingCharacter(
+												((ENTITY_SLOT*) tile2)->entity_id.s32,
+												*(int*) (((ENTITY_SLOT*) tile2)->current_building.s32 + 1),
+												*(int*) (q + 2),
+												0,
+												0
+											);
+										}
+									}
+									else {
+										q = gm_FindBuildingPrimarySlot((unsigned char*) p);
+										if (q != 0 && *(int*) (q + 2) != -1) {
+											count++;
+											init_SpawnBuildingCharacter(
+												((ENTITY_SLOT*) tile2)->entity_id.s32,
+												p->entity_id.s32,
+												*(int*) (q + 2),
+												0,
+												0
+											);
+										}
 									}
 								}
 								else {
-									q = gm_FindBuildingPrimarySlot((unsigned char *) p);
-									if (q != 0 && *(int*) (q + 2) != -1) {
-										count++;
-										init_SpawnBuildingCharacter(((ENTITY_SLOT*) tile2)->entity_id.s32, p->entity_id.s32, *(int*) (q + 2), 0, 0);
-									}
+									r[0x8c] &= 0xfb;
 								}
-							}
-							else {
-								r[0x8c] &= 0xfb;
-							}
-							if (tile2[2] != 0x14) {
-								cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) tile2)->entity_id.s32, tile->entity_id.s32, gm_ActiveTownIndex, v);
-							}
-							count++;
-							if (p->f_3d < 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
-								b1 = (100 - p->f_3d) / 3;
-								if (b1 < 1) {
-									b1 = 1;
+								if (tile2[2] != 0x14) {
+									cm_RequestTransferCurrencyNoKill(
+										((ENTITY_SLOT*) tile2)->entity_id.s32,
+										tile->entity_id.s32,
+										gm_ActiveTownIndex,
+										zero
+									);
 								}
-								delta = -b1;
-							}
-							else if (p->f_3d > 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
-								b1 = (p->f_3d - 100) / 3;
-								if (b1 < 1) {
-									b1 = 1;
-								}
-								delta = b1;
-							}
-							if (p->f_41 < 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
-								b1 = (p->f_41 - 100) / 5;
-								if (b1 < 1) {
-									b1 = 1;
-								}
-								delta = (delta + b1);
-							}
-							else if (p->f_41 > 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
-								b1 = (100 - p->f_41) / 5;
-								if (b1 < 1) {
-									b1 = 1;
-								}
-								delta = (delta - b1);
-							}
-							if (delta != 0) {
 								count++;
-								cm_RequestCopyEntityData(tile->entity_id.s32, ((ENTITY_SLOT*) tile2)->entity_id.s32, delta, 0);
-							}
-							cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
-							cm_AppendPacketFieldDelta(4, 1, 0x19c, &v);
-							cm_RequestChangeAttribute();
-							count++;
-							b1 = gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) + delta;
-							if (b1 < -26) {
-								if (-((gm_RandomMod(0x4a) & 0xffff)) > b1) {
-									if (gm_RandomMod(100) > 0x32) {
-										memset((msg + 0x1f0), 0, 0xf8);
-										*(int*) ((msg + 0x1f0) + 0xc) = p->entity_id.s32;
-										*(int*) ((msg + 0x1f0) + 8) = *&((ENTITY_RECORD*)gm_EntitySlotTable)[off].entity_id;
-										*(pos14_7f4c00*) ((msg + 0x1f0) + 0x28) = gm_GameTime;
-										(msg + 0x1f0)[4] = 0x33;
-										(msg + 0x1f0)[0x36] = 1;
-										*(int*) ((msg + 0x1f0) + 0x58) = ((ENTITY_SLOT*) tile2)->entity_id.s32;
-										gm_AddTime((pos14_7f4c00*) ((msg + 0x1f0) + 0x28), (gm_RandomMod(6) & 0xffff) + 4, 0, 0);
-										cm_SendCopyEntityData((msg + 0x1f0));
-										count++;
+								if (p->f_3d < 100 &&
+									gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
+									b1 = (100 - p->f_3d) / 3;
+									if (b1 < 1) {
+										b1 = 1;
 									}
-									else {
-										memset((msg + 0xf8), 0, 0xf8);
-										*(int*) ((msg + 0xf8) + 8) = *&((ENTITY_RECORD*)gm_EntitySlotTable)[off].entity_id;
-										*(int*) ((msg + 0xf8) + 0xc) = p->entity_id.s32;
-										*(pos14_7f4c00*) ((msg + 0xf8) + 0x28) = gm_GameTime;
-										(msg + 0xf8)[4] = 0x34;
-										(msg + 0xf8)[0x36] = 1;
-										*(int*) ((msg + 0xf8) + 0x58) = ((ENTITY_SLOT*) tile2)->entity_id.s32;
-										gm_AddTime((pos14_7f4c00*) ((msg + 0xf8) + 0x28), (gm_RandomMod(6) & 0xffff) + 4, 0, 0);
-										cm_SendCopyEntityData((msg + 0xf8));
-										count++;
-									}
+									delta = -b1;
 								}
-								v = tile2[0x165];
-								if (v == 2 || v == 1 || v == 0x13 || v == 0x14 || v == 0x10 || v == 0xf) {
-									cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
-									b1 = tile2[0x82];
-									cv = (int) ((double) b1 * 0.9 + 0.5);
-									if (b1 > 42.0f) {
-										cm_AppendPacketFieldDelta(1, 1, (int) (tile2 - cm_PacketDeltaBase) + 0x82, &cv);
+								else if (p->f_3d > 100 &&
+										 gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
+									b1 = (p->f_3d - 100) / 3;
+									if (b1 < 1) {
+										b1 = 1;
 									}
-									b1 = tile2[0x83];
-									cv = (int) ((double) b1 * 0.9 + 0.5);
-									if (b1 > 42.0f) {
-										cm_AppendPacketFieldDelta(1, 1, (int) (tile2 - cm_PacketDeltaBase) + 0x83, &cv);
+									delta = b1;
+								}
+								if (p->f_41 < 100 &&
+									gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
+									b1 = (p->f_41 - 100) / 5;
+									if (b1 < 1) {
+										b1 = 1;
 									}
-									cm_RequestChangeAttribute();
+									delta = (delta + b1);
+								}
+								else if (p->f_41 > 100 &&
+										 gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
+									b1 = (100 - p->f_41) / 5;
+									if (b1 < 1) {
+										b1 = 1;
+									}
+									delta = (delta - b1);
+								}
+								if (delta != 0) {
 									count++;
+									cm_RequestCopyEntityData(
+										tile->entity_id.s32,
+										((ENTITY_SLOT*) tile2)->entity_id.s32,
+										delta,
+										0
+									);
+								}
+								cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
+								cm_AppendPacketFieldDelta(4, 1, 0x19c, &zero);
+								cm_RequestChangeAttribute();
+								count++;
+								b1 = gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) + delta;
+								if (b1 < -26) {
+									if (-((gm_RandomMod(0x4a) & 0xffff)) < b1) {
+										if (gm_RandomMod(100) > 0x32) {
+											memset((msg + 0x1f0), 0, 0xf8);
+											*(int*) ((msg + 0x1f0) + 0xc) = p->entity_id.s32;
+											*(int*) ((msg + 0x1f0) + 8) =
+												*&((ENTITY_RECORD*) gm_EntitySlotTable)[off].entity_id;
+											*(pos14_7f4c00*) ((msg + 0x1f0) + 0x28) = gm_GameTime;
+											(msg + 0x1f0)[4] = 0x33;
+											(msg + 0x1f0)[0x36] = 1;
+											*(int*) ((msg + 0x1f0) + 0x58) = ((ENTITY_SLOT*) tile2)->entity_id.s32;
+											gm_AddTime(
+												(pos14_7f4c00*) ((msg + 0x1f0) + 0x28),
+												(gm_RandomMod(6) & 0xffff) + 4,
+												0,
+												0
+											);
+											cm_SendCopyEntityData((msg + 0x1f0));
+											count++;
+										}
+										else {
+											memset((msg + 0xf8), 0, 0xf8);
+											*(int*) ((msg + 0xf8) + 8) =
+												*&((ENTITY_RECORD*) gm_EntitySlotTable)[off].entity_id;
+											*(int*) ((msg + 0xf8) + 0xc) = p->entity_id.s32;
+											*(pos14_7f4c00*) ((msg + 0xf8) + 0x28) = gm_GameTime;
+											(msg + 0xf8)[4] = 0x34;
+											(msg + 0xf8)[0x36] = 1;
+											*(int*) ((msg + 0xf8) + 0x58) = ((ENTITY_SLOT*) tile2)->entity_id.s32;
+											gm_AddTime(
+												(pos14_7f4c00*) ((msg + 0xf8) + 0x28),
+												(gm_RandomMod(6) & 0xffff) + 4,
+												0,
+												0
+											);
+											cm_SendCopyEntityData((msg + 0xf8));
+											count++;
+										}
+									}
+									v = tile2[0x165];
+									if (v == 2 || v == 1 || v == 0x13 || v == 0x14 || v == 0x10 || v == 0xf) {
+										cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
+										b1 = tile2[0x82];
+										cv = (int) ((double) b1 * 0.9 + 0.5);
+										if (b1 > 42.0f) {
+											cm_AppendPacketFieldDelta(
+												1,
+												1,
+												(int) (tile2 - cm_PacketDeltaBase) + 0x82,
+												&cv
+											);
+										}
+										b1 = tile2[0x83];
+										cv = (int) ((double) b1 * 0.9 + 0.5);
+										if (b1 > 42.0f) {
+											cm_AppendPacketFieldDelta(
+												1,
+												1,
+												(int) (tile2 - cm_PacketDeltaBase) + 0x83,
+												&cv
+											);
+										}
+										cm_RequestChangeAttribute();
+										count++;
+									}
 								}
 							}
 						}
-					}
-					for (j = 0; j < 12; j++) {
-						f = gm_GetTypeWageBase((unsigned char *) tile, p->type.u8, -1, 0);
-						v = (((double) p->f_3d * 0.01) * f);
-						id2 = ((int*) msg)[0x19 + j];
-						if (id2 != 0xffff) {
-							tile2 = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id2]);
-							cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) tile2)->entity_id.s32, tile->entity_id.s32, gm_ActiveTownIndex, v);
-							cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
-							cm_AppendPacketFieldDelta(4, 1, 0x19c, &v);
-							cm_RequestChangeAttribute();
-							count += 2;
+						for (j = 0; j < 12; j++) {
+							f = gm_GetTypeWageBase((unsigned char*) tile, p->type.u8, -1, 0);
+							zero = (int) (((double) p->f_3d * 0.01) * f);
+							id2 = ((int*) msg)[0x19 + j];
+							if (id2 != 0xffff) {
+								tile2 = ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id2]);
+								cm_RequestTransferCurrencyNoKill(
+									((ENTITY_SLOT*) tile2)->entity_id.s32,
+									tile->entity_id.s32,
+									gm_ActiveTownIndex,
+									zero
+								);
+								cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
+								cm_AppendPacketFieldDelta(4, 1, 0x19c, &zero);
+								cm_RequestChangeAttribute();
+								count += 2;
+							}
 						}
 					}
 				}
-			}
 			}
 		}
 		p = gm_FindNextFilteredEntity();
@@ -379,14 +443,19 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 	}
 	p = gm_StartFilteredEntitySearch(1, 4, idx);
 	while (p != 0) {
-		if (gm_CalcBuildingRoundBalance((unsigned char *) p, idx, out) != 0) {
+		if (gm_CalcBuildingRoundBalance((unsigned char*) p, idx, out) != 0) {
 			if (out[12]) {
 				r = (unsigned char*) gm_QueryEntities(p->f_5d.s32, 2, 6, 0, 0xe8);
 				if (r != 0) {
 					v = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 					if (v > 0) {
 						count++;
-						cm_RequestMoveCredits(*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(p->slot_index.u16)]) + 4), *(int*) (r + 2), (char) gm_ActiveTownIndex, v);
+						cm_RequestMoveCredits(
+							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(p->slot_index.u16)]) + 4),
+							*(int*) (r + 2),
+							(char) gm_ActiveTownIndex,
+							v
+						);
 					}
 				}
 			}
@@ -396,7 +465,12 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 					v = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 					if (v > 0) {
 						count++;
-						cm_RequestMoveCredits(*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(p->slot_index.u16)]) + 4), *(int*) (r + 2), (char) gm_ActiveTownIndex, v);
+						cm_RequestMoveCredits(
+							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(p->slot_index.u16)]) + 4),
+							*(int*) (r + 2),
+							(char) gm_ActiveTownIndex,
+							v
+						);
 					}
 				}
 			}

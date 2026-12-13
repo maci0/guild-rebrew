@@ -245,7 +245,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	f.sel.type = 0;
 	memset(&f.sel.a04, 0, 0x58);
 	f.v38 = 0;
-	tbl = (char*) (t + t * 0x24c + *(unsigned int*) PERSONAL_ADDR_868050);
+	tbl = (char*) (*(unsigned int*) PERSONAL_ADDR_868050) + t * 0x24d;
 	f.v34 = -1;
 	f.v48 = -1;
 	f.v28 = -1;
@@ -359,7 +359,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	k = 0;
 	p = f.book + 0x22c;
 	for (f.v10 = 0; f.v10 < 0xc;) {
-		if (f.v10 >= ((unsigned char) f.row[0x231] + (unsigned char) f.row[0x232])) {
+		if (f.v10 >= ((unsigned char) f.row[0x232] + (unsigned char) f.row[0x231])) {
 			break;
 		}
 		y = k / 2;
@@ -500,7 +500,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 				goto L6cb7;
 			}
 			y = (int) e / f.v38;
-			x = y % 3;
+			x = (int) ((unsigned int) y % 3);
 			trec = *(unsigned short*) ADDR_774970 * 0x21c;
 			t = gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75);
 			if (gm_CheckEntityStock((trec + PERSONAL_ADDR_7F4CA0), t) == 0) {
@@ -717,8 +717,9 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		if (d2_DialogButtonAction == -1) {
 			goto L77c4;
 		}
-		for (k = 0; k < 0xc; k++) {
-			if (G(ADDR_67D370) != f.rows[k].a0c) {
+		p = (char*) &f.rows[0].a0c;
+		for (k = 0; k < 0xc; k++, p += 0x5c) {
+			if (G(ADDR_67D370) != G((int) p)) {
 				continue;
 			}
 			p = f.book + 0x228;

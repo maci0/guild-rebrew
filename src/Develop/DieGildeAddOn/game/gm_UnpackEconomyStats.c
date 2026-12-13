@@ -4,46 +4,60 @@ extern float gm_LastCityPopTime[1];
 /* ADDRESS: GOLD 0x004f9020 */
 int gm_UnpackEconomyStats(char* src)
 {
-    int totals[5] = {0};
-    int count;
-    int sum = 0;
-    int i;
-    float a;
-    float b;
-    unsigned char* e;
-    count = 0;
-    *(int*) gm_CityStatsBuffer = *(int*) src;
-    src += 0x2c;
-    *(int*) 0x91b4c4 = *(int*) (src - 0x28);
-    *(int*) 0x91b4c8 = *(int*) (src - 0x24);
-    *(int*) 0x91b4cc = *(int*) (src - 0x20);
-    *(int*) 0x91b4d0 = *(int*) (src - 0x1c);
-    a = *(float*) (src - 0x18);
-    *(float*) 0x91b4d4 = a;
-    b = *(float*) (src - 0x14);
-    *(float*) 0x91b4d8 = b;
-    *(int*) 0x91b4dc = *(int*) (src - 0x10);
-    *(int*) 0x91b4e0 = *(int*) (src - 0xc);
-    *(int*) 0x91b4e4 = *(int*) (src - 0x8);
-    *(int*) 0x91aaf4 = *(int*) (src - 0x4);
-    *(int*) gm_LastCityPopTime = *(int*) src;
-    *(int*) ((char*) gm_LastCityPopTime + 0x4) = *(int*) (src + 0x4);
-    *(int*) ((char*) gm_LastCityPopTime + 0x8) = *(int*) (src + 0x8);
-    *(unsigned short*) ((char*) gm_LastCityPopTime + 0xc) = *(unsigned short*) (src + 0xc);
-    gm_CityPopulation = b;
-    gm_TargetCityPopulation = a;
-    for (e = g_slot_table + 2;
-         (int) e < (int) g_slot_table + 0x65402; e += 0x21c) {
-        if (*(unsigned short*) (e - 2) != 0xffff && e[0] < 10 && e[6] > 0) {
-            count++;
-            sum += e[0xb] * 5;
-            for (i = 0; i < 5; i++)
-                totals[i] += e[0x7e + i];
-        }
-    }
-    for (i = 0; i < 5; i++)
-        gm_CitySkillAverages[i] = (int) ((float) totals[i] / count);
-    gm_CitySkillAverages[0x5] = (int) ((float) sum / count);
-    gm_PostPeriodicCityReport();
-    return 0;
+	int totals[5];
+	int count;
+	int sum = 0;
+	int i;
+	float a;
+	float b;
+	unsigned char* e;
+	unsigned int v;
+	int t;
+	count = 0;
+	totals[0] = 0;
+	totals[1] = sum;
+	*(int*) gm_CityStatsBuffer = *(int*) src;
+	src += 0x2c;
+	*(int*) 0x91b4c4 = *(int*) (src - 0x28);
+	*(int*) 0x91b4c8 = *(int*) (src - 0x24);
+	*(int*) 0x91b4cc = *(int*) (src - 0x20);
+	*(int*) 0x91b4d0 = *(int*) (src - 0x1c);
+	a = *(float*) (src - 0x18);
+	*(float*) 0x91b4d4 = a;
+	b = *(float*) (src - 0x14);
+	*(float*) 0x91b4d8 = b;
+	*(int*) 0x91b4dc = *(int*) (src - 0x10);
+	*(int*) 0x91b4e0 = *(int*) (src - 0xc);
+	*(int*) 0x91b4e4 = *(int*) (src - 0x8);
+	*(int*) 0x91aaf4 = *(int*) (src - 0x4);
+	*(int*) gm_LastCityPopTime = *(int*) src;
+	*(int*) 0x91b474 = *(int*) (src + 0x4);
+	*(int*) 0x91b478 = *(int*) (src + 0x8);
+	*(unsigned short*) 0x91b47c = *(unsigned short*) (src + 0xc);
+	totals[2] = 0;
+	totals[3] = 0;
+	totals[4] = 0;
+	gm_CityPopulation = b;
+	gm_TargetCityPopulation = a;
+	for (e = (unsigned char*) 0x770b82; (int) e < 0x7d5f82; e += 0x21c) {
+		if (*(unsigned short*) (e - 2) != 0xffff && e[0] < 10 && e[6] > 0) {
+			count++;
+			v = e[0xb];
+			i = 0;
+			sum += v;
+			sum += v * 4;
+			for (; i < 5; i++) {
+				t = totals[i];
+				v = e[0x7e + i];
+				t += v;
+				totals[i] = t;
+			}
+		}
+	}
+	for (i = 0; i < 5; i++) {
+		*(unsigned char*) (0x91b460 + i) = (int) ((float) totals[i] / count);
+	}
+	*(unsigned char*) 0x91b465 = (int) ((float) sum / count);
+	gm_PostPeriodicCityReport();
+	return 0;
 }

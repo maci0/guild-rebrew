@@ -52,9 +52,10 @@ int he_FreeAction(int);
 /* ADDRESS: GOLDDE 0x00538e10 */
 void he_RunTaschendieb(int event)
 {
+	volatile int _t_9;
 	int v4;
 	int v5;
-	int v7;
+	short v7;
 	unsigned char* v8;
 	int v9;
 	int v11;
@@ -107,55 +108,6 @@ void he_RunTaschendieb(int event)
 		((HE_ACTION_RECORD*) event)->f_70 = 1;
 	}
 	switch (((HE_ACTION_RECORD*) event)->f_70) {
-	case 1:
-		v9 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
-		v14 = 0;
-		v15 = 0;
-		if (v9 != 0 && v4 != 0) {
-			v11 = gm_SetupEntityQuery(v9);
-			v16 = (int*) (event + 0x8c);
-			v17 = 6;
-			do {
-				v14 = gm_LookupEntityRecordById(*v16);
-				if (v14 != 0) {
-					v6 = (v14->slot_name.u8[2] * 0.023809524f + 1.0f);
-					v7 = (gm_RandomMod(4) & 0xffff) + 3;
-					for (i = 0; i < v7; i++) {
-						v15 = v15 + ((gm_RandomMod(((v6 + 1) * v6)) & 0xffff) + v6 * 2) * 2;
-					}
-					cm_SendCancelCharacterActions(v14->entity_id.s32);
-					ch_StartMovement(
-						v14->entity_id.s32,
-						*(int*) ((char*) v9 + 1),
-						*(int*) ((char*) v11 + 2),
-						0,
-						0,
-						str_Taschendieb
-					);
-					((int (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, v14->entity_index.u16, 0);
-				}
-				v16 += 1;
-				v17 -= 1;
-			} while (v17);
-			v14 = (ENTITY_SLOT*) gm_ConvertUnitsToAmount(v15, gm_ActiveTownIndex);
-			v7 = gm_GetBuildingTechEffect(v9, 1, 1);
-			v5 = (((float) v7 * 0.01f + 1.0f) * (int) v14);
-			cm_RequestTransferCurrencyNoKill(*(int*) (v18 + 4), -1, gm_ActiveTownIndex, v5);
-			*(int*) (v9 + 0x4d) = *(int*) (v9 + 0x4d) + v5;
-			if (*(char*) (v18 + 2) == 6) {
-				v6 = gm_GetEntityTableEntry(v18);
-				if (v6 != 0) {
-					*(int*) (v6 + 0x18) = *(int*) (v6 + 0x18) + v5;
-				}
-				v9 = gm_FindBuildingOwner(v9);
-				if (v9 == 0 || (*(unsigned char*) (v9 + 0x1b4) & 1) == 0) {
-					io_FormatTextBuffer(v12, 0x19f4, v5);
-					he_PostEntityMessage(*(int*) (v18 + 4), *(int*) (v18 + 4), v12, 0, 0x5f0, str_empty);
-				}
-			}
-		}
-		he_FreeAction(event);
-		return;
 	case 0:
 		if (v14 != 0 && *(int*) (*(int*) ((char*) v14 + 0x184) + 0x128) == 0) {
 			{
@@ -194,7 +146,8 @@ void he_RunTaschendieb(int event)
 					} while (v6);
 					*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
 					if (v15 != 0) {
-						v11 = *(unsigned char*) (v15 + 0x82) - v14->slot_name.u8[2];
+						_t_9 = *(unsigned char*) (v15 + 0x82) - v14->slot_name.u8[2];
+						v11 = _t_9;
 						if (v11 > (gm_RandomMod(0x7e) & 0xffff)) {
 							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
 								io_FormatTextBuffer(v12, 0x19f3);
@@ -244,5 +197,54 @@ void he_RunTaschendieb(int event)
 			*(int*) (event + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
 		}
 		break;
+	case 1:
+		v9 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
+		v14 = 0;
+		v15 = 0;
+		if (v9 != 0 && v4 != 0) {
+			v11 = gm_SetupEntityQuery(v9);
+			v16 = (int*) (event + 0x8c);
+			v17 = 6;
+			do {
+				v14 = gm_LookupEntityRecordById(*v16);
+				if (v14 != 0) {
+					v6 = (v14->slot_name.u8[2] * 0.023809524f + 1.0f);
+					v7 = (gm_RandomMod(4) & 0xffff) + 3;
+					for (i = 0; i < v7; i++) {
+						v15 = v15 + ((gm_RandomMod(((v6 + 1) * v6)) & 0xffff) + v6 * 2) * 2;
+					}
+					cm_SendCancelCharacterActions(v14->entity_id.s32);
+					ch_StartMovement(
+						v14->entity_id.s32,
+						*(int*) ((char*) v9 + 1),
+						*(int*) ((char*) v11 + 2),
+						0,
+						0,
+						str_Taschendieb
+					);
+					((int (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, v14->entity_index.u16, 0);
+				}
+				v16 += 1;
+				v17 -= 1;
+			} while (v17);
+			v14 = (ENTITY_SLOT*) gm_ConvertUnitsToAmount(v15, gm_ActiveTownIndex);
+			v7 = gm_GetBuildingTechEffect(v9, 1, 1);
+			v5 = (((float) v7 * 0.01f + 1.0f) * (int) v14);
+			cm_RequestTransferCurrencyNoKill(*(int*) (v18 + 4), -1, gm_ActiveTownIndex, v5);
+			*(int*) (v9 + 0x4d) = *(int*) (v9 + 0x4d) + v5;
+			if (*(char*) (v18 + 2) == 6) {
+				v6 = gm_GetEntityTableEntry(v18);
+				if (v6 != 0) {
+					*(int*) (v6 + 0x18) = *(int*) (v6 + 0x18) + v5;
+				}
+				v9 = gm_FindBuildingOwner(v9);
+				if (v9 == 0 || (*(unsigned char*) (v9 + 0x1b4) & 1) == 0) {
+					io_FormatTextBuffer(v12, 0x19f4, v5);
+					he_PostEntityMessage(*(int*) (v18 + 4), *(int*) (v18 + 4), v12, 0, 0x5f0, str_empty);
+				}
+			}
+		}
+		he_FreeAction(event);
+		return;
 	}
 }

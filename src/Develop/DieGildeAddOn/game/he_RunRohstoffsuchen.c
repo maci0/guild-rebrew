@@ -61,6 +61,7 @@ void he_RunRohstoffsuchen(char* event)
 	int handle;
 	int mode;
 	int i;
+	unsigned short house;
 	int len;
 	float fvalue;
 	float increment;
@@ -158,7 +159,8 @@ void he_RunRohstoffsuchen(char* event)
 	}
 	if (search != 0 && param != 0 && valid > 0) {
 		count = gm_FindBuildingOwner(search);
-		valid = gm_eval_SlotVoll((int) param, ((HE_ACTION_RECORD*) event)->f_ac.u16, valid);
+		value = ((HE_ACTION_RECORD*) event)->f_ac.u16;
+		valid = gm_eval_SlotVoll((int) param, value, valid);
 		if (valid != 0) {
 			cm_SendSellObjekt(
 				param->entity_id.s32,
@@ -171,8 +173,8 @@ void he_RunRohstoffsuchen(char* event)
 			if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1f) {
 				io_FormatTextBuffer(text, 0x4222, 0x421e, 0x22c, (void*) search);
 				strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
-				i = ((HE_ACTION_RECORD*) event)->f_ac.u16;
-				len = i * 2 + 0x9a8;
+				house = ((HE_ACTION_RECORD*) event)->f_ac.u16;
+				len = house * 2 + 0x9a8;
 				if (valid == 1) {
 					io_FormatTextBuffer(line, 0x4223, len);
 				}
@@ -183,8 +185,8 @@ void he_RunRohstoffsuchen(char* event)
 			else {
 				io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
 				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
-				i = ((HE_ACTION_RECORD*) event)->f_ac.u16;
-				len = i * 2 + 0x9a8;
+				house = ((HE_ACTION_RECORD*) event)->f_ac.u16;
+				len = house * 2 + 0x9a8;
 				if (valid == 1) {
 					io_FormatTextBuffer(line, 0x412d, len);
 				}

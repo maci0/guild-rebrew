@@ -157,9 +157,10 @@ void d2_BuildCityScrollMap(char* town)
 	int i;
 	int j;
 	unsigned char kind_type;
-	int kind;
+	unsigned short kind;
 	float pos[4];
 	float height;
+	float gridw;
 	unsigned char copied;
 	ScrollSlot* candidate;
 
@@ -185,12 +186,14 @@ void d2_BuildCityScrollMap(char* town)
 	offs[14] = -1;
 	offs[15] = -1;
 
-	slot = (ScrollSlot*) (town + 0xdc);
-	for (i = 0x100; i != 0; i--) {
-		slot->handle = -1;
-		slot->ent = 0;
-		slot++;
-	}
+	slot = (ScrollSlot*) (town + 0xe0);
+	i = 0x100;
+	do {
+		*(int*) ((char*) slot - 4) = -1;
+		*(char**) slot = 0;
+		slot = (ScrollSlot*) ((char*) slot + 0x18);
+		i--;
+	} while (i != 0);
 	for (i = 0; i < 0x80; i++) {
 		*(int*) (town + 0x24dc + i * 4) = -1;
 	}
@@ -199,17 +202,16 @@ void d2_BuildCityScrollMap(char* town)
 	}
 	g_town_count(town) = 0;
 
+	count = 0;
 	p = (char*) gm_StartFilteredEntitySearch(2, 5, 9, 4, gm_LocalPlayerSlot);
 	ent = gm_StartFilteredEntitySearch(1, 6);
-	count = 0;
 	slot = (ScrollSlot*) (town + 0xdc);
 	if (ent != 0) {
 		do {
 			if (count >= 0x100) {
 				break;
 			}
-			if (*ent != 'D' && *ent != 'E' && !(ent[0x5a] & 1)
-			    && (*ent != 'G' || p != 0)) {
+			if (*ent != 'D' && *ent != 'E' && !(ent[0x5a] & 1) && (*ent != 'G' || p != 0)) {
 				slot->ent = (char*) ent;
 				count++;
 				slot++;
@@ -233,36 +235,35 @@ void d2_BuildCityScrollMap(char* town)
 				slot->x = bld_x;
 				slot->y = bld_y;
 				d2_ProjectMapCoordToScreen((char*) slot, base_x, base_y);
-			} else {
+			}
+			else {
 				g_cur_dir = g_town_dir(town);
 				g_cur_building = CITY_WINDOW(g_cur_dir);
+				gridw = (float) *(int*) (tex + 0x20);
 				if (*obj == 'G') {
-					bld_x = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34]] * CITY_SCALE * 0.48f
-					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
-					bld_y = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * CITY_SCALE * 0.48f
-					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
-				} else {
-					bld_x = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34]] * CITY_SCALE * 0.435f
-					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
-					bld_y = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * CITY_SCALE * 0.435f
-					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
+					bld_x = (int) ((gridw * (float) offs[2 * (unsigned char) obj[0x34]] * CITY_SCALE * 0.48f) +
+								   (gridw * CITY_SCALE * 0.5f));
+					bld_y = (int) ((gridw * (float) offs[2 * (unsigned char) obj[0x34] + 1] * CITY_SCALE * 0.48f) +
+								   (gridw * CITY_SCALE * 0.5f));
 				}
-				slot->handle = d2_AddElementToWindow(bld_x, bld_y, *obj + 0x47f, dir);
+				else {
+					bld_x = (int) ((gridw * (float) offs[2 * (unsigned char) obj[0x34]] * CITY_SCALE * 0.435f) +
+								   (gridw * CITY_SCALE * 0.5f));
+					bld_y = (int) ((gridw * (float) offs[2 * (unsigned char) obj[0x34] + 1] * CITY_SCALE * 0.435f) +
+								   (gridw * CITY_SCALE * 0.5f));
+				}
+				slot->handle = d2_AddElementToWindow(bld_x, bld_y, (unsigned char) *obj + 0x47f, dir);
 				CITY_VISIBLE(slot->handle) = 1;
 				CITY_FLAGS(slot->handle) = 0x43;
 				CITY_MODE(slot->handle) = 0x56;
-				slot->x = bld_x - CITY_WIDTH(slot->handle) / 2;
-				slot->y = bld_y - CITY_HEIGHT(slot->handle) / 2;
+				slot->x = bld_x + (-CITY_WIDTH(slot->handle) / 2);
+				bld_y = bld_y - CITY_HEIGHT(slot->handle) / 2;
+				slot->y = bld_y;
 #if defined(REBREW_GOLD)
 				bld_x = slot->x;
 				bld_y = slot->y;
 #endif
-				CITY_POSITION(CITY_X + bld_x,
-				             CITY_Y + bld_y, slot->handle);
+				CITY_POSITION(CITY_X + bld_x, CITY_Y + bld_y, slot->handle);
 				if (*obj == 'G') {
 					p = (*(int*) (obj + 0x65) * 0x2f4 + CITY_TOWNS);
 					next = (unsigned char*) CITY_TEXT(slot->handle);
@@ -270,17 +271,20 @@ void d2_BuildCityScrollMap(char* town)
 						copied = *p++;
 						*next++ = copied;
 					} while (copied != 0);
-				} else {
-					CITY_FORMAT((int) obj,
-					             (int) CITY_TEXT(slot->handle));
+				}
+				else {
+					CITY_FORMAT((int) obj, (int) CITY_TEXT(slot->handle));
 				}
 				kind = *(unsigned short*) (obj + 0x27);
 				if (kind != 0xffff) {
 					kind_type = CITY_KIND(kind);
 					if (kind_type == 5 || kind_type == 6 || kind_type == 7) {
-						d2_AddElementToWindow(bld_x - 8, bld_y - 8,
-						             *(int*) ((char*) CITY_ENTITY(kind) + 0x54),
-						             g_cur_dir);
+						d2_AddElementToWindow(
+							bld_x - 8,
+							bld_y - 8,
+							*(int*) ((char*) CITY_ENTITY(kind) + 0x54),
+							g_cur_dir
+						);
 					}
 				}
 			}
@@ -290,35 +294,37 @@ void d2_BuildCityScrollMap(char* town)
 	}
 
 	if (g_town_count(town) > 1) {
-		for (i = 0; i < g_town_count(town) - 1; i++) {
-			slot = (ScrollSlot*) (town + 0xdc) + i;
-			for (j = i + 1; j < g_town_count(town); j++) {
-				candidate = (ScrollSlot*) (town + 0xdc) + j;
-				if (candidate->y < slot->y) {
+		i = 1;
+		slot = (ScrollSlot*) (town + 0xdc) + 1;
+		while (i < g_town_count(town)) {
+			candidate = slot;
+			j = i;
+			while (j < g_town_count(town)) {
+				if (slot->y > (candidate + 1)->y) {
 					tmp = *slot;
-					*slot = *candidate;
-					*candidate = tmp;
+					*slot = *(candidate + 1);
+					*(candidate + 1) = tmp;
 				}
+				j++;
+				candidate++;
 			}
+			i++;
+			slot++;
 		}
 	}
 
 	dir = g_town_dir(town);
 	g_cur_dir = dir;
 	g_cur_building = CITY_WINDOW(dir);
-	for (i = 0; i < 0x10; i++) {
-		*(int*) (town + 0x26dc + i * 4) = -1;
-	}
 	tab = (int*) (town + 0x26dc);
 	i = 0;
 	if (g_town_count(town) > 0) {
 		slot = (ScrollSlot*) (town + 0xdc);
 		do {
+			bld_x = slot->fx;
+			bld_y = slot->fy;
 			if (slot->handle == -1) {
-				bld_x = slot->fx;
-				bld_y = slot->fy;
-				slot->handle = d2_AddElementToWindow(bld_x, bld_y,
-				                      (unsigned char) *slot->ent + 0x47f, g_cur_dir);
+				slot->handle = d2_AddElementToWindow(bld_x, bld_y, (unsigned char) *slot->ent + 0x47f, g_cur_dir);
 				CITY_VISIBLE(slot->handle) = 1;
 				CITY_FIRST(slot->handle) = -1;
 				CITY_SECOND(slot->handle) = -1;
@@ -331,20 +337,23 @@ void d2_BuildCityScrollMap(char* town)
 						copied = *p++;
 						*next++ = copied;
 					} while (copied != 0);
-				} else {
-					CITY_FORMAT((int) slot->ent,
-					             (int) CITY_TEXT(slot->handle));
 				}
-				slot->x = bld_x - CITY_WIDTH(slot->handle) / 2;
-				slot->y = bld_y - CITY_HEIGHT(slot->handle) / 2;
+				else {
+					CITY_FORMAT((int) slot->ent, (int) CITY_TEXT(slot->handle));
+				}
+				slot->x = bld_x + (-CITY_WIDTH(slot->handle) / 2);
+				bld_y = bld_y - CITY_HEIGHT(slot->handle) / 2;
+				slot->y = bld_y;
 #if defined(REBREW_GOLD)
 				bld_x = slot->x;
 				bld_y = slot->y;
 #endif
-				CITY_POSITION(CITY_X + bld_x,
-				             CITY_Y + bld_y, slot->handle);
-				if (!gm_IsActionAllowedForEntity((unsigned short*) ((char*) CITY_ENTITY(gm_LocalPlayerSlot)),
-				                  (int*) (town + 0xc), (unsigned char*) slot->ent)) {
+				CITY_POSITION(CITY_X + bld_x, CITY_Y + bld_y, slot->handle);
+				if (!gm_IsActionAllowedForEntity(
+						(unsigned short*) ((char*) CITY_ENTITY(gm_LocalPlayerSlot)),
+						(int*) (town + 0xc),
+						(unsigned char*) slot->ent
+					)) {
 					CITY_VISIBLE(slot->handle) = 0;
 					CITY_FLAGS(slot->handle) = 0;
 				}
@@ -355,17 +364,20 @@ void d2_BuildCityScrollMap(char* town)
 	}
 
 	i = 0;
-	slot = (ScrollSlot*) (town + 0xdc);
+	slot = (ScrollSlot*) (town + 0xe0);
 	if (g_town_count(town) > 0) {
 		do {
-			if (slot->handle != -1) {
+			if (slot[-1].handle != -1) {
 				kind = *(unsigned short*) (slot->ent + 0x27);
 				if (kind != 0xffff) {
 					kind_type = CITY_KIND(kind);
 					if (kind_type == 5 || kind_type == 6 || kind_type == 7) {
-						d2_AddElementToWindow(slot->x - 8, slot->y - 8,
-						             *(int*) ((char*) CITY_ENTITY(kind) + 0x54),
-						             g_cur_dir);
+						d2_AddElementToWindow(
+							slot->x - 8,
+							slot->y - 8,
+							*(int*) ((char*) CITY_ENTITY(kind) + 0x54),
+							g_cur_dir
+						);
 					}
 				}
 			}
@@ -379,6 +391,10 @@ void d2_BuildCityScrollMap(char* town)
 		d3_SelectSceneContext(0, 1);
 		g_cur_dir = g_town_dir(town);
 		g_cur_building = CITY_WINDOW(g_town_dir(town));
+		for (i = 0x10; i != 0; i--) {
+			*tab++ = -1;
+		}
+		tab = (int*) (town + 0x26dc);
 		p = CITY_AMBUSH;
 		while (p < CITY_AMBUSH_END) {
 			obj = CITY_FIND(0, 0x100, 0, p);
@@ -408,7 +424,7 @@ void d2_BuildCityScrollMap(char* town)
 		tab = (int*) (town + 0x24dc);
 		list = (unsigned char*) CITY_OBJECTS;
 		for (i = 0; i < 0x100; i++) {
-			obj = (char*) *(int*) (list + i * 4);
+			obj = (char*) *(int*) ((char*) CITY_OBJECTS + i * 4);
 			if (obj != 0) {
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
 				CITY_SAMPLE((float*) tex, pos, &bld_x, &bld_y, &height);
@@ -425,18 +441,24 @@ void d2_BuildCityScrollMap(char* town)
 		}
 	}
 
+	handle = 0;
 	if ((int) CITY_VISITED) {
 		handle = *(int*) ((int) CITY_VISITED + 0x61);
-	} else if ((int) CITY_INTERIOR) {
-		handle = *(int*) ((int) CITY_INTERIOR + 0x61);
-	} else {
-		if ((int) CITY_CAMERA == 0) {
-			return;
+		if (handle == 0) {
+			handle = (int) CITY_CAMERA;
 		}
-		handle = 0;
+	}
+	else if ((int) CITY_INTERIOR) {
+		handle = *(int*) ((int) CITY_INTERIOR + 0x61);
+		if (handle == 0) {
+			handle = (int) CITY_CAMERA;
+		}
+	}
+	else {
+		handle = (int) CITY_CAMERA;
 	}
 	if (handle == 0) {
-		handle = (int) CITY_CAMERA;
+		return;
 	}
 
 	d3_TransformPoint((char*) handle, (float*) (handle + 0x4c), pos);
@@ -448,15 +470,11 @@ void d2_BuildCityScrollMap(char* town)
 	g_cur_building = CITY_WINDOW(g_town_dir(town));
 	bld_x = (int) tmp.fx - CITY_WIN_WIDTH / 2;
 	bld_y = (int) tmp.fy - CITY_WIN_HEIGHT / 2;
-	if (bld_x < 0) {
-		bld_x = 0;
-	}
+	bld_x = bld_x < 0 ? 0 : bld_x;
 	if (CITY_MAP_WIDTH - 0x200 < bld_x) {
 		bld_x = CITY_MAP_WIDTH - 0x200;
 	}
-	if (bld_y < 0) {
-		bld_y = 0;
-	}
+	bld_y = bld_y < 0 ? 0 : bld_y;
 	if (CITY_MAP_HEIGHT - 0x168 < bld_y) {
 		bld_y = CITY_MAP_HEIGHT - 0x168;
 	}

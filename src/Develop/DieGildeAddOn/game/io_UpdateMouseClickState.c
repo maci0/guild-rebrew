@@ -29,46 +29,47 @@ void io_UpdateMouseClickState(void)
 	int timedout;
 	int* probe;
 	int tmp;
+	int zeroflag;
 
 	t = tb_TimerTicks;
 	if (*(int*) IO_CLICK_ADDRESS(0x6b5c90, 0x6310c0, 0x65efb0)) {
 		return;
 	}
 	pressed = *(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8);
+	armed = -1;
 	other = *(int*) IO_CLICK_ADDRESS(0x6b5ca4, 0x6310d4, 0x65efc4);
 	armed = -1;
 	if (pressed != 0) {
-		tmp = t - pressed;
-		if (tmp > 0xf) {
+		if (t - pressed > 0xf) {
 			goto check_bounds;
 		}
-		tmp = (int) *(short*) &io_ActiveInputState;
-		if (tmp < other - 3) {
+		if ((int) *(short*) &io_ActiveInputState < other - 3) {
 			goto check_bounds;
 		}
-		if (tmp > other + 3) {
+		if ((int) *(short*) &io_ActiveInputState > other + 3) {
 			goto check_bounds;
 		}
-		tmp = (int) *(short*) &io_MouseY;
-		if (tmp > *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) + 3) {
+		if ((int) *(short*) &io_MouseY > *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) + 3) {
 			goto check_bounds;
 		}
-		if (tmp < *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) - 3) {
-			goto set_bounds_fail;
+		if ((int) *(short*) &io_MouseY < *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) + -3) {
 		}
-		goto load_armed;
+		else {
+			goto load_armed;
+		}
 	check_bounds:
-	set_bounds_fail:
+		pressed = 0;
+		armed = -1;
 		io_ActiveInputState[5] = 1;
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
-		pressed = 0;
 		*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = armed;
 		goto after_check;
 	load_armed:
 		armed = *(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc);
 	}
 after_check:
-	if (io_ActiveInputState[3] && io_MessageBoxClickPending) {
+	state = io_ActiveInputState[3];
+	if (state && io_MessageBoxClickPending) {
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 		io_MessageBoxClickPending = 0;
 		io_ActiveInputState[4] = 0;
@@ -76,17 +77,18 @@ after_check:
 	}
 	if (io_ActiveInputState[4] && !pressed) {
 		other = (int) *(short*) &io_ActiveInputState;
-		*(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) = (int) *(short*) &io_MouseY;
+		tmp = (int) *(short*) &io_MouseY;
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = t;
 		*(int*) IO_CLICK_ADDRESS(0x6b5ca4, 0x6310d4, 0x65efc4) = other;
+		*(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) = tmp;
 	}
 	if ((t - armed > 0x28) && (armed != -1)) {
 		armed = -1;
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 		*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = -1;
 	}
-	if (io_ActiveInputState[3]) {
-		if (armed == -1 || 0x28 <= t - armed) {
+	if (state) {
+		if (armed == -1 || !(t - armed < 0x28)) {
 			*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 			*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = t;
 			if (io_ActiveInputState[5]) {
@@ -111,16 +113,18 @@ after_check:
 	armed = *(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc);
 	pressed = io_ActiveInputState[10];
 	if (io_ActiveInputState[9]) {
-		if (!*(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc)) {
+		armed = *(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc);
+		if (!armed) {
 			other = (int) *(short*) &io_ActiveInputState;
-			*(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) = (int) *(short*) &io_MouseY;
-			*(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc) = t;
-			armed = t;
+			tmp = (int) *(short*) &io_MouseY;
 			*(int*) IO_CLICK_ADDRESS(0x6b5ca4, 0x6310d4, 0x65efc4) = other;
+			armed = t;
+			*(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc) = armed;
+			*(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) = tmp;
 			goto label_411d04;
 		}
 	label_411d08:
-		if (!io_ActiveInputState[10] && io_ActiveInputState[9]) {
+		if (!pressed && io_ActiveInputState[9]) {
 			if (t - armed > 0xf) {
 				pressed = 1;
 				*(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc) = 0;
@@ -128,7 +132,7 @@ after_check:
 			}
 			if ((int) *(short*) &io_ActiveInputState < other - 3 || (int) *(short*) &io_ActiveInputState > other + 3 ||
 				(int) *(short*) &io_MouseY > *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) + 3 ||
-				(int) *(short*) &io_MouseY < *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) - 3) {
+				(int) *(short*) &io_MouseY < *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) + -3) {
 				*(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc) = 0;
 				io_ActiveInputState[10] = 1;
 				pressed = 1;
@@ -142,7 +146,7 @@ after_check:
 		}
 	}
 	armed = io_ActiveInputState[8];
-	if (io_ActiveInputState[8]) {
+	if (armed) {
 		if (pressed) {
 			armed = 0;
 			pressed = 0;
@@ -156,12 +160,14 @@ after_check:
 	state = *(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0);
 	timedout = io_ActiveInputState[14];
 	if (io_ActiveInputState[13]) {
-		if (!*(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0)) {
+		state = *(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0);
+		if (!state) {
 			other = (int) *(short*) &io_ActiveInputState;
-			*(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) = (int) *(short*) &io_MouseY;
-			*(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0) = t;
-			state = t;
+			tmp = (int) *(short*) &io_MouseY;
 			*(int*) IO_CLICK_ADDRESS(0x6b5ca4, 0x6310d4, 0x65efc4) = other;
+			state = t;
+			*(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0) = state;
+			*(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) = tmp;
 			goto label_411ddd;
 		}
 	}
@@ -171,7 +177,7 @@ after_check:
 			goto label_411e58;
 		}
 	}
-	if (!io_ActiveInputState[14] && io_ActiveInputState[13]) {
+	if (!timedout && io_ActiveInputState[13]) {
 		if (t - state > 0xf) {
 			timedout = 1;
 			*(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0) = 0;
@@ -179,14 +185,16 @@ after_check:
 		}
 		if ((int) *(short*) &io_ActiveInputState < other - 3 || (int) *(short*) &io_ActiveInputState > other + 3 ||
 			(int) *(short*) &io_MouseY > *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) + 3 ||
-			(int) *(short*) &io_MouseY < *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) - 3) {
+			(int) *(short*) &io_MouseY < *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) + -3) {
 			*(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0) = 0;
 			io_ActiveInputState[14] = 1;
 			timedout = 1;
 		}
 	}
 label_411e58:
-	if (io_ActiveInputState[12]) {
+	state = io_ActiveInputState[12];
+	if (state) {
+		state = 0;
 		io_ActiveInputState[12] = 0;
 		if (timedout) {
 			timedout = 0;
@@ -197,20 +205,22 @@ label_411e58:
 	if ((io_ActiveInputState[3] != io_PolledCursorState[3] || io_ActiveInputState[4] != io_PolledCursorState[4] ||
 		 io_ActiveInputState[5] != io_PolledCursorState[5] || io_ActiveInputState[7] != io_PolledCursorState[7] ||
 		 armed != io_PolledCursorState[8] || io_ActiveInputState[9] != io_PolledCursorState[9] ||
-		 pressed != io_PolledCursorState[10] || io_PolledCursorState[12] ||
+		 pressed != io_PolledCursorState[10] || state != io_PolledCursorState[12] ||
 		 io_ActiveInputState[13] != io_PolledCursorState[13] || timedout != io_PolledCursorState[14] ||
 		 io_ActiveInputState[17] != io_PolledCursorState[17] || io_ActiveInputState[16] != io_PolledCursorState[16]) &&
 		!*(int*) IO_CLICK_ADDRESS(0x14cf2fc, 0x1467dbc, 0x14741fc)) {
 		probe = (int*) IO_CLICK_ADDRESS(0x14cf2fc, 0x1467dbc, 0x14741fc);
 		armed = 0x1f;
-		do {
-			probe = &probe[-0x13];
-			armed -= 1;
-			if ((int) probe < IO_CLICK_ADDRESS(0x14ce9c8, 0x1467488, 0x14738c8)) {
-				armed = 0;
-				goto label_411f42;
-			}
-		} while (!*probe);
+	loop_start:
+		probe = &probe[-0x13];
+		armed -= 1;
+		if ((int) probe < IO_CLICK_ADDRESS(0x14ce9c8, 0x1467488, 0x14738c8)) {
+			armed = 0;
+			goto label_411f42;
+		}
+		if (!*probe) {
+			goto loop_start;
+		}
 		if (armed < 0x1f) {
 		label_411f42:
 			armed += 1;

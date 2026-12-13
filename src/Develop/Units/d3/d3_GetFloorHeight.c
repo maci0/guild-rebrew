@@ -87,7 +87,14 @@ fail_1:
 #else
 /* ADDRESS: GOLDTL 0x00441720 */
 /* ADDRESS: GOLDDE 0x0043a0a0 */
-unsigned char d3_GetFloorHeight(int* floor, float* worldPos, unsigned int coarse, unsigned int* gridX, unsigned int* gridZ, float* heightOut)
+unsigned char d3_GetFloorHeight(
+	int* floor,
+	float* worldPos,
+	unsigned int coarse,
+	unsigned int* gridX,
+	unsigned int* gridZ,
+	float* heightOut
+)
 {
 	float pp[4];
 	float v13;
@@ -121,7 +128,7 @@ unsigned char d3_GetFloorHeight(int* floor, float* worldPos, unsigned int coarse
 	*gridX = v4;
 	v3 = (pp[2] + 0.5f);
 	*gridZ = v3;
-	if (v4 < 0 || v4 >= floor[0] || v3 < 0 || v3 >= floor[0]) {
+	if ((int) *gridX < 0 || (int) *gridX >= floor[0] || (int) *gridZ < 0 || (int) *gridZ >= floor[0]) {
 		return 0;
 	}
 	if (heightOut == 0) {
@@ -132,14 +139,15 @@ unsigned char d3_GetFloorHeight(int* floor, float* worldPos, unsigned int coarse
 	data = (unsigned char*) floor[9];
 	s = 1;
 	if ((unsigned char) coarse != 0) {
-		b = *(unsigned char*) ((char*) floor + (v4 / floor[1] + (v3 / floor[1]) * 8) * 500 + 0x28e);
+		v7 = v3 / floor[1];
+		b = *(unsigned char*) ((char*) floor + (v4 / floor[1] + v7 * 8) * 25 + 0x28e + v7 * 0);
 		if (b == 2 || b == 4) {
-			data = (unsigned char*) floor[(b >> 1) + 9];
 			s = b;
+			data = (unsigned char*) floor[(b >> 1) + 9];
 		}
 	}
-	v4 = v4 & ~(s - 1);
 	v3 = v3 & ~(s - 1);
+	v4 = v4 & ~(s - 1);
 	hx = (pp[0] - (float) v4) / (float) s;
 	hz = (pp[2] - (float) v3) / (float) s;
 	if (data != 0 && (*(data + (unsigned int) v4 / s + ((unsigned int) v3 / s * (int) width) / s) & 0x80) != 0) {
@@ -151,24 +159,25 @@ unsigned char d3_GetFloorHeight(int* floor, float* worldPos, unsigned int coarse
 			v12 = (float) ((unsigned char*) floor[4])[v3 * width + v9] - v13;
 			hx = 1.0f - hx;
 			hz = 1.0f - hz;
-		} else {
+		}
+		else {
 			v13 = ((unsigned char*) floor[4])[width * v3 + v4];
 			v11 = (float) ((unsigned char*) floor[4])[((v4 + s) & mask) + width * v3] - v13;
 			v12 = (float) ((unsigned char*) floor[4])[((v3 + s) & mask) * width + v4] - v13;
 		}
-	} else {
+	}
+	else {
 		if (1.0f - hz + hx > 1.0f) {
-			v9 = (v4 + s) & mask;
-			v13 = ((unsigned char*) floor[4])[width * v3 + v9];
+			v13 = ((unsigned char*) floor[4])[width * v3 + ((v4 + s) & mask)];
 			v11 = (float) ((unsigned char*) floor[4])[width * v3 + v4] - v13;
-			v12 = (float) ((unsigned char*) floor[4])[((v3 + s) & mask) * width + v9] - v13;
+			v12 = (float) ((unsigned char*) floor[4])[width * ((v3 + s) & mask) + ((v4 + s) & mask)] - v13;
 			hx = 1.0f - hx;
-		} else {
-			v7 = ((v3 + s) & mask) * width;
-			v13 = ((unsigned char*) floor[4])[v7 + v4];
-			v11 = (float) ((unsigned char*) floor[4])[((v4 + s) & mask) + v7] - v13;
-			hz = 1.0f - hz;
+		}
+		else {
+			v13 = ((unsigned char*) floor[4])[width * ((v3 + s) & mask) + v4];
+			v11 = (float) ((unsigned char*) floor[4])[width * ((v3 + s) & mask) + ((v4 + s) & mask)] - v13;
 			v12 = (float) ((unsigned char*) floor[4])[width * v3 + v4] - v13;
+			hz = 1.0f - hz;
 		}
 	}
 	*heightOut = (v11 * hx + v12 * hz + v13) * *(float*) ((char*) floor + 0x84) + *(float*) ((char*) floor + 0x54);

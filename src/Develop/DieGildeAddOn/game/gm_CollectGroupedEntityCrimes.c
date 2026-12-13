@@ -11,16 +11,16 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 	int cnt;
 	int flagcnt;
 	int group_id;
-	int slot_id;
+	register int slot_id;
 	int pos;
 	int tmp;
 	unsigned char* rec;
 	unsigned char* p;
 
+	total = 0;
 	for (i = 0; i < 0x20; i++) {
 		groupIds[i] = -1;
 	}
-	total = 0;
 	for (i = 0; i < 0x20; i++) {
 		flagCounts[i] = 0;
 	}
@@ -30,7 +30,7 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 	for (i = 0; i < 0x200; i++) {
 		found[i] = 0;
 	}
-	slot_id = *(int*) (0x770b80 + (entityIndex & 0xffff) * 0x21c + 4);
+	slot_id = *((int*) gm_EntityIdField + (entityIndex & 0xffff) * 0x87 + 1);
 	n = 0;
 	for (p = (unsigned char*) 0x91b6e4; (int) p < 0x91f6e4; p += 8) {
 		if (*(int*) (p - 4) != slot_id) {
@@ -40,15 +40,12 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 		if (pos == -1) {
 			continue;
 		}
-		rec = (unsigned char*) (0x91f700 + pos * 0x2d);
-		if (*(unsigned int*) (rec + 0x25) <= 0) {
+		if (*(unsigned int*) (0x91f725 + pos * 0x2d) <= 0) {
 			continue;
 		}
+		rec = (unsigned char*) (0x91f700 + pos * 0x2d);
 		found[n] = (int) rec;
 		n++;
-	}
-	if (n < 1) {
-		return total;
 	}
 	idx = 1;
 	vp = found;
@@ -59,19 +56,21 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 			group_id = *(int*) (rec + 0x16);
 			total++;
 			cnt = 1;
-			if (*(int*) (rec + 0x25) == 1) {
-				flagcnt = 1;
+			tmp = *(int*) (rec + 0x25);
+			if (tmp == cnt) {
+				flagcnt = cnt;
 			}
 			for (i = idx; i < 0x200; i++) {
 				p = (unsigned char*) found[i];
 				if (p == 0) {
 					continue;
 				}
-				if (*(int*) (p + 0x16) != *(int*) (rec + 0x16)) {
+				if (*(int*) (found[idx - 1] + 0x16) != *(int*) (p + 0x16)) {
 					continue;
 				}
+				tmp = *(int*) (p + 0x25);
 				cnt++;
-				if (*(int*) (p + 0x25) == 1) {
+				if (tmp == 1) {
 					flagcnt++;
 				}
 				found[i] = 0;
@@ -83,7 +82,7 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 				groupIds[0x1f] = group_id;
 			}
 			for (i = 0x1e; i >= 0; i--) {
-				if (totals[i] < totals[i + 1]) {
+				if (totals[i + 1] > totals[i]) {
 					tmp = totals[i];
 					totals[i] = totals[i + 1];
 					totals[i + 1] = tmp;

@@ -18,24 +18,24 @@ void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 /* ADDRESS: GOLDDE 0x0051afd0 */
 void d2_RenderHoverTooltips(void)
 {
-	char** q;
 	char** s;
 	char* e;
 	char* m;
 	char* name;
 	int r[4];
 	int x, y;
+	int one;
 
-	for (q = &d2_HoverTooltipEntries[0].o; (int) q < (int) &d2_HoverTooltipEntries[64].o;
-		q = (char**) ((char*) q + sizeof(struct s_7e6060))) {
-		if (*q != 0
-			&& (unsigned int) gm_GameTicks > (unsigned int) (((int*) q)[-1] + 0x12c)) {
-			*q = 0;
+	for (s = &d2_HoverTooltipEntries[0].o; (int) s < (int) &d2_HoverTooltipEntries[64].o;
+		 s = (char**) ((char*) s + sizeof(struct s_7e6060))) {
+		if (*s != 0 && (unsigned int) gm_GameTicks > (unsigned int) (((int*) s)[-1] + 0x12c)) {
+			*s = 0;
 		}
 	}
 	d2_SelectFont(0x54);
+	one = 1;
 	for (s = &d2_HoverTooltipEntries[0].o; (int) s < (int) &d2_HoverTooltipEntries[64].o;
-		s = (char**) ((char*) s + sizeof(struct s_7e6060))) {
+		 s = (char**) ((char*) s + sizeof(struct s_7e6060))) {
 		e = *s;
 		if (e == 0) {
 			continue;
@@ -44,26 +44,31 @@ void d2_RenderHoverTooltips(void)
 		if (*(int*) (m + 0x20c) != d3_ActiveScene) {
 			continue;
 		}
-		if (*(int*) (m + 0x218) != 1) {
-			if (!d3_GetObjectScreenRect(m, r)) { continue; }
-		} else {
+		if (*(int*) (m + 0x218) != one) {
+			if (!d3_GetObjectScreenRect(m, r)) {
+				continue;
+			}
+		}
+		else {
 			m = *(char**) (e + 0x22c);
 			if (m == 0) {
 				continue;
 			}
-			if (*(int*) (m + 0x218) == 1) {
+			if (*(int*) (m + 0x218) == one) {
 				continue;
 			}
-			if (!d3_GetObjectScreenRect(m, r)) { continue; }
+			if (!d3_GetObjectScreenRect(m, r)) {
+				continue;
+			}
 		}
-		x = (int) ((unsigned int) (r[2] - r[0]) / 2) + r[0] - 0x50;
 		y = r[1] - 0x40;
-		if (((char*) s)[4] != 0) {
-			name = (char*) s + 4;
-		} else {
+		x = (r[2] - r[0]) / 2 + r[0] - 0x50;
+		if (((char*) s)[4] == 0) {
 			name = txt_TextEntries[((int*) s)[-2]];
 		}
-		d2_DrawWordWrappedText(x, y, 0xa0, 0x60,
-			d2_ScreenSurface, name, 0x28);
+		else {
+			name = (char*) s + 4;
+		}
+		d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, name, 0x28);
 	}
 }

@@ -101,7 +101,6 @@ void d2_SelectControl(int slot)
 	List0474cf0* list;
 	int i;
 	int y;
-	Item0474cf0* selected;
 
 	slots = SELECT_SLOTS;
 	it = SELECT_ITEM(slots[slot]);
@@ -114,8 +113,7 @@ void d2_SelectControl(int slot)
 	}
 	SELECT_CURRENT = it;
 	SELECT_ACTIVE(slots[it->slot]) = 1;
-	selected = SELECT_CURRENT;
-	list = SELECT_LIST(SELECT_SLOTS[selected->slot]);
+	list = SELECT_LIST(SELECT_SLOTS[SELECT_CURRENT->slot]);
 	i = 0;
 	while (list != 0 && i < list->count) {
 		if (list->ids[i] == it->slot) {
@@ -123,21 +121,14 @@ void d2_SelectControl(int slot)
 		}
 		i++;
 	}
-	it = selected;
-	if ((it->flags & 0x40) &&
-	    it->x18 == 0 &&
-	    it->x1c == 0 &&
-	    CountDisplayCounters() == 0 &&
-	    it->x12c == 0) {
-		it->x12c = -1;
-		it = SELECT_CURRENT;
+	if ((SELECT_CURRENT->flags & 0x40) && SELECT_CURRENT->x18 == 0 && SELECT_CURRENT->x1c == 0 &&
+		CountDisplayCounters() == 0 && SELECT_CURRENT->x12c == 0) {
+		SELECT_CURRENT->x12c = -1;
 	}
-	if ((it->flags & 2) &&
-	    it->x18 != 0) {
-		it->x12c = 1;
-		it = SELECT_CURRENT;
+	if ((SELECT_CURRENT->flags & 2) && SELECT_CURRENT->x18 != 0) {
+		SELECT_CURRENT->x12c = 1;
 	}
-	if ((it->flags & 1) != 0) {
+	if ((SELECT_CURRENT->flags & 1) != 0) {
 		SELECT_TEXT_X = SELECT_MEASURE(it->text, it->font) + SELECT_CURRENT->x;
 		SELECT_TEXT_Y = SELECT_CURRENT->y;
 		y = SELECT_TEXT_Y - SELECT_CURSOR_OFFSET;
@@ -153,4 +144,3 @@ void d2_SelectControl(int slot)
 		SELECT_CURSOR_SLOT = -1;
 	}
 }
-

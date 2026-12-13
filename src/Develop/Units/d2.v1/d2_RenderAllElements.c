@@ -622,13 +622,13 @@ done_loop:
 			if (child) {
 				do {
 					e2 = ((char*) &((D2_CONTROL_TL*) d2_Controls)[*(int*) (child + 0x27c)]);
-					if (left < (*(D2_CONTROL_TL*) e2).clip_left) {
+					if ((*(D2_CONTROL_TL*) e2).clip_left > left) {
 						left = (*(D2_CONTROL_TL*) e2).clip_left;
 					}
 					if ((*(D2_CONTROL_TL*) e2).clip_right < right) {
 						right = (*(D2_CONTROL_TL*) e2).clip_right;
 					}
-					if (top < (*(D2_CONTROL_TL*) e2).clip_top) {
+					if ((*(D2_CONTROL_TL*) e2).clip_top > top) {
 						top = (*(D2_CONTROL_TL*) e2).clip_top;
 					}
 					if ((*(D2_CONTROL_TL*) e2).clip_bottom < bottom) {
@@ -805,16 +805,16 @@ done_loop:
 					);
 					d2_SetClipRect(left, top, right, bottom);
 					if (d2_CurrentElementId != ((D2_CONTROL_TL*) ent)->value_000) {
-						f = ((D2_CONTROL_TL*) ent)->value_1f4.real;
-						if (f > dbl_1_0_alt) {
-							f = dbl_1_0_alt;
-						}
+						child = *(char**) &((D2_CONTROL_TL*) ent)->data;
+						f = ((D2_CONTROL_TL*) ent)->value_1f4.real > dbl_1_0_alt
+								? dbl_1_0_alt
+								: ((D2_CONTROL_TL*) ent)->value_1f4.real;
 						sprintf(u.buf, str_fmt_i_pct, (int) (f * 100.0));
 						d2_SelectFont(d2_DefaultFont + 1);
 						d2_DrawWordWrappedText(
 							dx,
 							dy + ((D2_CONTROL_TL*) ent)->height - 0xf,
-							*(unsigned short*) (*(char**) &((D2_CONTROL_TL*) ent)->data + 6),
+							*(unsigned short*) (child + 6),
 							((D2_CONTROL_TL*) ent)->height,
 							d2_ScreenSurface,
 							u.buf,
@@ -910,6 +910,7 @@ done_loop:
 				if (((D2_CONTROL_TL*) ent)->mode == 2) {
 					((D2_CONTROL_TL*) ent)->mode = 1;
 				}
+				t = d2_CurrentFont;
 				d2_SelectFont(((D2_CONTROL_TL*) ent)->font);
 				flags = 0;
 				if (((D2_CONTROL_TL*) ent)->value_03c) {
@@ -937,7 +938,7 @@ done_loop:
 					flags
 				);
 				((D2_CONTROL_TL*) ent)->height = d2_LastTextHeight;
-				d2_SelectFont(d2_CurrentFont);
+				d2_SelectFont(t);
 				break;
 			case 0x45:
 				if (*(int*) &((D2_CONTROL_TL*) ent)->parent) {
@@ -975,7 +976,7 @@ label_46aadd:
 	}
 	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0 &&
 		*(int*) (tp_d2_SelectedControl + 0x12c) != -1 &&
-		*(int*) (tp_d2_SelectedControl + 0x1c) < *(int*) (tp_d2_SelectedControl + 0x18) && io_LeftButtonDoubleClicked) {
+		*(int*) (tp_d2_SelectedControl + 0x18) > *(int*) (tp_d2_SelectedControl + 0x1c) && io_LeftButtonDoubleClicked) {
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
 	}
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);

@@ -51,7 +51,7 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 {
 	Ev_4d89c0 ev;
 	unsigned int v7;
-	unsigned int roll;
+	unsigned short roll;
 	WEAPON_SPEC* p;
 	int v8;
 	int v9;
@@ -60,8 +60,7 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	int i;
 	char v2;
 	int* list;
-	char* slot;
-	unsigned char count;
+	int count;
 	int found;
 
 	v7 = *(unsigned int*) (d3_ActiveScene + 0xb0);
@@ -81,7 +80,9 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	}
 	p = gm_GetEquippedCombatGear(ctx);
 	if (p->f_58 == 1 || p->f_58 == 2) {
-		if ((w = gm_FindEntityActiveItem(ctx)) != 0 && *(int*) (w + 0x20) > 0) {
+		if ((w = gm_FindEntityActiveItem(ctx)) == 0 || *(int*) (w + 0x20) <= 0) {
+		}
+		else {
 			goto fail;
 		}
 	}
@@ -102,10 +103,10 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	if (d3sm_3D2SuperMap(v7, *(int*) (v9 + 0x34) + 0x4c, (int*) &ctx, (int*) &actorArg, &targetEnt) == 0) {
 		goto fail;
 	}
-	if (gm_FindNearestWalkableTile(ctx, actorArg, (int*) &ctx, (int*) &actorArg) == 0) {
-		goto fail;
+	if (gm_FindNearestWalkableTile(ctx, actorArg, (int*) &ctx, (int*) &actorArg) != 0) {
+		return cm_RequestChTalkAction(*(int*) (*(int*) (ctx + 0x184) + 0x34), (int) ctx, (int) actorArg, 0);
 	}
-	return cm_RequestChTalkAction(*(int*) (*(int*) (ctx + 0x184) + 0x34), (int) ctx, (int) actorArg, 0);
+	goto fail;
 melee:
 	if (*(int*) (*(int*) (ctx + 0x184) + 0x128) != 0) {
 		goto fail;
@@ -113,17 +114,17 @@ melee:
 	roll = (unsigned short) gm_RandomMod(0xff);
 	v8 = *(unsigned char*) (ctx + 0x83);
 	v9 = *(int*) (ctx + 0x16c);
-	v8 = (*((unsigned char*) p + 4) * 0.01 * v8);
-	if ((int) roll <= 0xff - v8) {
-		hit = 0;
-		ev.amount = 0;
-	}
-	else {
+	v8 = (v8 * 0.01 * *((unsigned char*) p + 4));
+	if ((int) roll > 0xff - v8) {
 		hit = 1;
 		ev.amount =
 			((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5)) +
 							 *((unsigned char*) p + 5)) *
 			 *(float*) (actorArg + 0x1c) * 0.01);
+	}
+	else {
+		hit = 0;
+		ev.amount = 0;
 	}
 	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9)) {
 		ev.amount = (ev.amount * flt_1_25);
@@ -134,14 +135,13 @@ melee:
 		found = 0;
 		count = *(unsigned char*) (cut_ActiveBattleContext + 0x30);
 		list = (int*) (cut_ActiveBattleContext + 0x34);
-		slot = cut_ParticipantSlots;
-		for (i = 0; i < count; i++) {
-			if (*list != -1 && targetEnt != (int) slot) {
-				found = (int) slot;
+		for (i = 0; i < count;) {
+			if (*list != -1 && targetEnt != (int) &cut_ParticipantSlots[i * 0x35c]) {
+				found = (int) (cut_ParticipantSlots + i * 0x35c);
 				break;
 			}
+			i++;
 			list++;
-			slot += 0x35c;
 		}
 		v8 = gm_FindOrCreateEntitySlot(found, (int) actorArg);
 		if (*(int*) (v8 + 8) == -1 || cm_GetCommandStatus(*(int*) (v8 + 8))) {

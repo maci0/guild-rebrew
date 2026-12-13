@@ -144,7 +144,7 @@ int d3_UpdateCameraFromMouse(void)
 											 d3_CameraMinPitch);
 			d2_MouseBottomBoundary =
 				d3_CamOrbitAnchorY - (int) ((1.0 - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
-			d2_MouseTopBoundary = d3_CamOrbitAnchorY - (int) (-d3_CamOrbitStartPitchFrac * flt_neg_2000_div_3);
+			d2_MouseTopBoundary = d3_CamOrbitAnchorY - (int) ((-d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
 			d3_CamOrbitStartYaw = cam->rot.y;
 		}
 	}
@@ -156,24 +156,24 @@ L4:
 	if (d3_CamOrbitDragActive != 0) {
 		d3_CamOrbitDragActive = 0;
 		d3_CamDragLastMouseY = s902;
-		n = s902 - d3_CamOrbitAnchorY;
 		d2_MouseRightBoundary = 0x7d00;
+		n = (int) d3_CamDragLastMouseY - d3_CamOrbitAnchorY;
 		d2_MouseBottomBoundary = 0x7d00;
-		d3_CamOrbitStartHeightFrac = d3_CamOrbitStartHeightFrac + n * 0.004;
 		d3_CamDragLastMouseX = io_PolledCursorState;
 		io_MouseLeftBound = -0x7d00;
 		d2_MouseTopBoundary = -0x7d00;
+		d3_CamOrbitStartHeightFrac = d3_CamOrbitStartHeightFrac + n * 0.004;
 	}
 	if (io_MiddleButtonHeld != 0) {
 		goto main;
 	}
 	if (d3_CamPanDragActive != 0) {
 		d2_MouseBottomBoundary = d3_CamDragSavedMouseBottom;
-		d3_CamPanDragActive = 0;
+		io_MouseLeftBound = d3_CamDragSavedMouseLeft;
 		d2_MouseRightBoundary = d3_CamDragSavedMouseRight;
 		d2_MouseTopBoundary = d3_CamDragSavedMouseTop;
 		CursorOsBypass = 1;
-		io_MouseLeftBound = d3_CamDragSavedMouseLeft;
+		d3_CamPanDragActive = 0;
 		io_SetMouseCursorPos(d3_CamDragRestoreCursorX, d3_CamDragRestoreCursorY);
 		d3_CamDragRestoreCursorX = 0;
 		d3_CamDragRestoreCursorY = 0;
@@ -300,24 +300,24 @@ predict:
 	if (CompareVector3WithinTolerance(&d3_CamLastTrackedPosX, (float*) &v, 0.1f) == 0) {
 		if (*(int*) ((char*) d3_ActiveScene + 0xb0) != 0) {
 			ent = *(char**) ((char*) d3_ActiveScene + 0xb0);
-			t = *(float*) ent + flt_20_0 * *(float*) (ent + 0x10);
-			if (t > v.x) {
+			t = flt_20_0 * *(float*) (ent + 0x10) + *(float*) ent;
+			if (v.x < t) {
 				v.x = t;
 			}
 			else {
 				n = *(int*) (ent + 0x20) - 20;
-				t = *(float*) ent + (float) n * *(float*) (ent + 0x10);
+				t = (float) n * *(float*) (ent + 0x10) + *(float*) ent;
 				if (v.x > t) {
 					v.x = t;
 				}
 			}
-			t = *(float*) (ent + 8) + flt_20_0 * *(float*) (ent + 0x18);
+			t = flt_20_0 * *(float*) (ent + 0x18) + *(float*) (ent + 8);
 			n = *(int*) (ent + 0x20) - 20;
-			t2 = *(float*) (ent + 8) + (float) n * *(float*) (ent + 0x18);
-			if (v.z < t2) {
+			t2 = (float) n * *(float*) (ent + 0x18) + *(float*) (ent + 8);
+			if (!(v.z >= t2)) {
 				v.z = t2;
 			}
-			if (v.z > t) {
+			if (!(v.z <= t)) {
 				v.z = t;
 			}
 		}

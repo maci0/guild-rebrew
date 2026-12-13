@@ -56,10 +56,12 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	count = *(int*) (model + 0x1e4);
 	{
 		int* ids;
+		int target;
 		ids = *(int**) (model + 0x284);
 		sp = ids;
+		target = *selectionBounds;
 		for (index = 0; index < count; index++) {
-			if (*selectionBounds == *sp) {
+			if (target == *sp) {
 				break;
 			}
 			sp++;

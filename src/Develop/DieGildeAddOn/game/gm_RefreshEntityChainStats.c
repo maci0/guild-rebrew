@@ -109,6 +109,8 @@ void gm_RefreshEntityChainStats(void)
 	int v;
 	int r;
 	int i;
+	int* p;
+	float x;
 	/* Unaligned 8-byte temp: the native body stores the ratio as a qword at
 	 * [esp+0x24] without a /Oy frame, so it cannot be a plain `double` local. */
 	float dmem[2];
@@ -118,7 +120,7 @@ void gm_RefreshEntityChainStats(void)
 
 	gm_FindRichestEntity(&flag, &n);
 	gm_QueuedCommandCount = 0;
-	for (e = (char*) g_slot_table; (int) e < (int) g_slot_table + 0x65400; e += 0x21c) {
+	for (e = (char*) g_slot_table; e < (char*) (g_slot_table + 0x65400); e += 0x21c) {
 		if (gm_QueuedCommandCount > 0x40) {
 			cm_StepCommandQueue();
 			gm_QueuedCommandCount = 0;
@@ -132,29 +134,31 @@ void gm_RefreshEntityChainStats(void)
 		if (*(unsigned char*) (e + 8) <= 0) {
 			continue;
 		}
+		r = gm_CalcPersonWealth(*(unsigned short*) e);
 		total = 0;
 		count = 0;
-		r = gm_CalcPersonWealth(*(unsigned short*) e);
 		cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
-		for (i = 0; i < 3; i++) {
-			v = *(int*) (e + 0x1d8 + i * 4);
+		p = (int*) (e + 0x1d8);
+		for (i = 0; i < 3; i++, p++) {
+			v = *p;
 			total += v;
-			count += v != 0;
-			cm_AppendPacketFieldDelta(4, 1, (int) e + 0x1d4 + i * 4 - cm_PacketDeltaBase, &v);
+			count += (v != 0);
+			cm_AppendPacketFieldDelta(4, 1, i * 4 + 0x1d4 - cm_PacketDeltaBase + (int) e, (char*) &v);
 		}
 		count = (r + total) / (count + 1);
-		cm_AppendPacketFieldDelta(4, 1, ((int) e - cm_PacketDeltaBase) + 0x1e0, &r);
-		*(double*) dmem = (double) count / (double) r;
-		if (!(*(double*) dmem < dbl_1_0_alt)) {
-			*(double*) dmem = 1.0;
-		}
+		cm_AppendPacketFieldDelta(4, 1, (int) e - cm_PacketDeltaBase + 0x1e0, (char*) &r);
+		x = (float) count / (float) r;
+		*(double*) dmem = x < 1.0 ? x : 1.0;
 		inv = 1.0f - (float) r / (float) n;
 		cm_RequestChangeAttribute();
+		x = *(double*) dmem;
+		x += inv;
+		x *= 0.5;
 		gm_QueuedCommandCount++;
-		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - (*(double*) dmem + inv) * 0.5));
+		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - x));
 		inv = (-(*(float*) (e + 0xb4) - dbl_0_95 * *(float*) (e + 0xb4)));
 		cm_BeginSecondaryPacketDelta((int*) e);
-		cm_AppendDesireDelta(3, inv);
+		cm_AppendDesireDelta(3, *(int*) &inv);
 		cm_SendChangeDesire();
 		gm_QueuedCommandCount++;
 	}

@@ -23,7 +23,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	float direction[3];
 	float strength, gradient, vertical, horizontal, vertical_squared;
 	float slope_x, slope_y, inverse_length, normal_x, normal_y, dot, channel;
-	int value, channel_int;
+	int value, channel_int, diff_x, diff_y;
 	int width, row, x, y, level, step, size;
 	int steps[3];
 
@@ -44,36 +44,49 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 		self->f_d4 = *(float*) (light + 0x60) * *(float*) 0x5eba6c;
 		self->f_d8 = *(float*) (light + 0x64) * *(float*) 0x5eba6c;
 		d3_TransformDirection(light, d3_UnitAxisVectors, direction);
-		gradient = self->f_b8 * self->f_c4.f32;
+		gradient = self->f_b8;
+		gradient *= self->f_c4.f32;
 		gradient += gradient;
 		heights = self->f_10.up;
-		vertical = self->f_b8 * self->f_a0.f32 * *(float*) 0x5ebae0;
-		horizontal = self->f_c4.f32 * self->f_a0.f32;
+		vertical = self->f_b8;
+		vertical *= self->f_a0.f32;
+		vertical *= *(float*) 0x5ebae0;
+		horizontal = self->f_a0.f32 * self->f_c4.f32;
 		horizontal += horizontal;
 		vertical_squared = vertical * vertical;
 		row = 0;
-		for (y = 1; y <= width; ++y) {
-			previous = heights + ((y - 2) & (width - 1)) * width;
-			next = heights + (y & (width - 1)) * width;
-			for (x = 0; x < width; ++x) {
-				slope_x = (float) (heights[row + ((x + 1) & (width - 1))] - heights[row + ((x - 1) & (width - 1))]) *
-						  gradient;
-				slope_y = (float) (next[x] - previous[x]) * horizontal;
-				inverse_length = flt_1 / sqrt(slope_y * slope_y + slope_x * slope_x + vertical_squared);
-				normal_x = inverse_length * slope_x;
-				normal_y = vertical * inverse_length;
-				dot = direction[2] * (inverse_length * slope_y) + direction[1] * normal_y + direction[0] * normal_x;
-				if (dot >= flt_0_0) {
-					continue;
-				}
-				channel = strength * ((float*) 0xfb9940)[(int) (dot * *(double*) 0x5ebad8)];
-				channel_int = (int) channel;
-				if (channel_int >= 128) {
-					channel_int = 127;
-				}
-				mask[row + x] |= (unsigned char) channel_int;
-			}
-			row += width;
+		y = 1;
+		if (width > 0) {
+			do {
+				previous = heights + ((y - 2) & (width - 1)) * width;
+				next = heights + (y & (width - 1)) * width;
+				x = 0;
+				do {
+					step = x + 1;
+					diff_x = heights[row + (step & (width - 1))] - heights[row + ((x - 1) & (width - 1))];
+					diff_y = next[x] - previous[x];
+					slope_x = (float) diff_x * gradient;
+					slope_y = (float) diff_y * horizontal;
+					inverse_length = 1.0f / sqrt(slope_y * slope_y + slope_x * slope_x + vertical_squared);
+					normal_x = slope_x * inverse_length;
+					normal_y = inverse_length * vertical;
+					dot = direction[2] * (slope_y * inverse_length);
+					dot += direction[1] * normal_y;
+					dot += direction[0] * normal_x;
+					if (dot < flt_0_0) {
+						channel_int = (int) (dot * *(double*) 0x5ebad8);
+						channel = strength * ((float*) 0xfb9940)[-channel_int];
+						value = (int) channel;
+						if ((unsigned int) value > 127) {
+							value = 127;
+						}
+						*(unsigned char*) (mask + row + x) |= (unsigned char) value;
+					}
+					x = step;
+				} while (x < width);
+				row += width;
+				++y;
+			} while (y - 1 < width);
 		}
 	}
 	else {
@@ -85,68 +98,80 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	steps[1] = 2;
 	steps[2] = 4;
 	for (level = 0; level < 3; ++level) {
+		unsigned char a;
+		unsigned char b;
+		unsigned char c;
+		unsigned char d;
 		step = steps[level];
 		size = self->f_0.s32 / step;
 		output = *(unsigned char**) (((char*) self) + 0x24 + level * 4);
 		for (y = 0; y < size - 1; ++y) {
 			for (x = 0; x < size - 1; ++x) {
 				corners = mask + (self->f_0.s32 * y + x) * step;
-				if (corners[0] >= 128) {
-					if (corners[step] >= 128) {
-						if (corners[self->f_0.s32 * step] >= 128) {
-							if (corners[(self->f_0.s32 + 1) * step] >= 128) {
-								continue;
+				a = corners[0] >> 7;
+				b = corners[step] >> 7;
+				c = (corners[self->f_0.s32 * step] >> 7) & 1;
+				d = (corners[(self->f_0.s32 + 1) * step] >> 7) & 1;
+				if (a) {
+					if (b) {
+						if (c) {
+							if (!d) {
+								output[y * size + x] &= 0x7f;
 							}
-							output[y * size + x] &= 0x7f;
-							continue;
 						}
-						if (corners[(self->f_0.s32 + 1) * step] >= 128) {
-							output[y * size + x] |= 0x80;
-							continue;
+						else {
+							if (!d) {
+								if (a) {
+									output[y * size + x] &= 0x7f;
+								}
+							}
+							else {
+								output[y * size + x] &= 0x7f;
+							}
 						}
-						output[y * size + x] &= 0x7f;
 					}
 					else {
-						if (corners[self->f_0.s32 * step] >= 128) {
-							if (corners[(self->f_0.s32 + 1) * step] >= 128) {
-								output[y * size + x] |= 0x80;
-								continue;
+						if (c) {
+							if (!d) {
+								output[y * size + x] &= 0x7f;
 							}
-							output[y * size + x] &= 0x7f;
-							continue;
+							else {
+								output[y * size + x] |= 0x80;
+							}
 						}
-						if (corners[(self->f_0.s32 + 1) * step] >= 128) {
-							output[y * size + x] |= 0x80;
-							continue;
+						else {
+							if (d) {
+								output[y * size + x] |= 0x80;
+							}
 						}
 					}
 				}
 				else {
-					if (corners[step] >= 128) {
-						if (corners[self->f_0.s32 * step] >= 128) {
-							if (corners[(self->f_0.s32 + 1) * step] >= 128) {
+					if (b) {
+						if (c) {
+							if (!d) {
 								output[y * size + x] &= 0x7f;
-								continue;
 							}
-							output[y * size + x] |= 0x80;
-							continue;
 						}
-						if (corners[(self->f_0.s32 + 1) * step] >= 128) {
-							continue;
+						else {
+							if (d) {
+								output[y * size + x] &= 0x7f;
+							}
 						}
-						output[y * size + x] &= 0x7f;
 					}
 					else {
-						if (corners[self->f_0.s32 * step] >= 128) {
-							if (corners[(self->f_0.s32 + 1) * step] >= 128) {
+						if (c) {
+							if (d) {
 								output[y * size + x] |= 0x80;
-								continue;
 							}
-							output[y * size + x] &= 0x7f;
-							continue;
+							else {
+								output[y * size + x] |= 0x80;
+							}
 						}
-						if (corners[(self->f_0.s32 + 1) * step] >= 128) {
-							output[y * size + x] |= 0x80;
+						else {
+							if (d) {
+								output[y * size + x] |= 0x80;
+							}
 						}
 					}
 				}

@@ -69,15 +69,13 @@ void d2_UpdateRadioGroup(int groupIndex)
 	if (*(int*) 0x5fe75c) {
 		goto scan;
 	}
-	if (*(int*) 0x633f10 != (int) io_ActiveCursorX
-		|| *(int*) 0x633f14 != (int) io_ActiveCursorY) {
+	if (*(int*) 0x633f10 != (int) io_ActiveCursorX || *(int*) 0x633f14 != (int) io_ActiveCursorY) {
 		*(int*) 0x5fe75c = 1;
-scan:
+	scan:
 		if (!tp_d2_SelectedControl) {
 			for (i = 0; i < count; i++) {
-				if (grp[groupIndex].ids[i] == d2_CurrentElementId
-					&& (!((unsigned char) grp[groupIndex].flags & 1)
-						|| *(int*) 0x146738c)) {
+				if (grp[groupIndex].ids[i] == d2_CurrentElementId &&
+					(!((unsigned char) grp[groupIndex].flags & 1) || *(int*) 0x146738c)) {
 					sel = i;
 				}
 			}
@@ -99,9 +97,7 @@ scan:
 		if (*(int*) 0x14673c4) {
 			id = grp[groupIndex].ids[sel];
 			el = &((RadioCtrlGold*) d2_Controls)[id];
-			io_SetMouseCursorPos(
-				(el->width * 0.5f + el->x),
-				(el->height * 0.5f + el->y));
+			io_SetMouseCursorPos((el->width * 0.5f + el->x), (el->height * 0.5f + el->y));
 		}
 	}
 	else if (key == (char) 0xd0 || (*(int*) 0x14673c0 && *(int*) 0x5fe730 == -1)) {
@@ -116,9 +112,7 @@ scan:
 		if (*(int*) 0x14673c0) {
 			id = grp[groupIndex].ids[sel];
 			el = &((RadioCtrlGold*) d2_Controls)[id];
-			io_SetMouseCursorPos(
-				(el->width * 0.5f + el->x),
-				(el->height * 0.5f + el->y));
+			io_SetMouseCursorPos((el->width * 0.5f + el->x), (el->height * 0.5f + el->y));
 		}
 	}
 	if (sel != -1) {
@@ -149,8 +143,8 @@ scan:
 		}
 	}
 #else
-	int count;
 	int sel;
+	int count;
 	int i;
 	int alt;
 	int id;
@@ -164,15 +158,15 @@ scan:
 	if (*(int*) RADIO_MOUSE_STATE) {
 		goto scan;
 	}
-	if (*(int*) RADIO_LAST_CURSOR_X != (int) io_ActiveCursorX
-		|| *(int*) RADIO_LAST_CURSOR_Y != (int) io_ActiveCursorY) {
+	if (*(int*) RADIO_LAST_CURSOR_X != (int) io_ActiveCursorX ||
+		*(int*) RADIO_LAST_CURSOR_Y != (int) io_ActiveCursorY) {
 		*(int*) RADIO_MOUSE_STATE = 1;
-scan:
+	scan:
 		if (!tp_d2_SelectedControl) {
 			for (i = 0; i < count; i++) {
-				if (g_102cbc4[groupIndex].ids[i] == d2_CurrentElementId
-					&& (!(*(unsigned char*) (groupIndex * 0x8c + (unsigned long)&d2_RadioGroups) & 1)
-						|| io_LeftButtonClicked)) {
+				if (g_102cbc4[groupIndex].ids[i] == d2_CurrentElementId &&
+					(!(*(unsigned char*) (groupIndex * 0x8c + (unsigned long) &d2_RadioGroups) & 1) ||
+					 io_LeftButtonClicked)) {
 					sel = i;
 				}
 			}
@@ -194,9 +188,9 @@ scan:
 	else {
 		goto skip;
 	}
-	*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
-	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
 	*(int*) RADIO_MOUSE_STATE = 0;
+	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
+	*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
 	if (sel < 0) {
 		sel = count - 1;
 	}
@@ -205,38 +199,37 @@ scan:
 		id = g_102cbc4[groupIndex].ids[sel];
 		alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
 		io_SetMouseCursorPos(
-			(((D2_CONTROL_TL*) alt)->width * 0.5
-				+ ((D2_CONTROL_TL*) alt)->x),
-			(((D2_CONTROL_TL*) alt)->height * 0.5
-				+ ((D2_CONTROL_TL*) alt)->y));
+			(((D2_CONTROL_TL*) alt)->width * 0.5 + ((D2_CONTROL_TL*) alt)->x),
+			(((D2_CONTROL_TL*) alt)->height * 0.5 + ((D2_CONTROL_TL*) alt)->y)
+		);
 	}
 skip:
-	if (sel == -1) {
-		if (g_102cbc4[groupIndex].sel != -1) {
-			d2_SelectRadioGroup(groupIndex, -1);
+	if (sel != -1) {
+		if (sel < 0) {
+			sel = g_102cbc4[groupIndex].count - 1;
+		}
+		sel %= g_102cbc4[groupIndex].count;
+		if (sel != g_102cbc4[groupIndex].sel || !*(int*) RADIO_MOUSE_STATE) {
+			d2_SelectRadioGroup(groupIndex, sel);
+		}
+		if (io_LastKeyScancode != 0x1c) {
+			return;
+		}
+		io_LeftButtonPressed = 1;
+		io_LastKeyScancode = 0;
+		id = g_102cbc4[groupIndex].ids[sel];
+		d2_CurrentElementId = id;
+		alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
+		if (((D2_CONTROL_TL*) alt)->kind == d2_CONTROL_TEXT_BUTTON) {
+			d2_DialogButtonAction = (*(unsigned char*) &((D2_CONTROL_TL*) alt)->flags_1d0 & 0x10) ? 1 : 2;
+		}
+		else {
+			d2_DialogButtonAction = ((D2_CONTROL_TL*) alt)->value_008;
 		}
 		return;
 	}
-	if (sel < 0) {
-		sel = g_102cbc4[groupIndex].count - 1;
-	}
-	sel %= g_102cbc4[groupIndex].count;
-	if (sel != g_102cbc4[groupIndex].sel || !*(int*) RADIO_MOUSE_STATE) {
-		d2_SelectRadioGroup(groupIndex, sel);
-	}
-	if (io_LastKeyScancode != 0x1c) {
-		return;
-	}
-	io_LeftButtonPressed = 1;
-	io_LastKeyScancode = 0;
-	id = g_102cbc4[groupIndex].ids[sel];
-	d2_CurrentElementId = id;
-	alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
-	if (((D2_CONTROL_TL*) alt)->kind != d2_CONTROL_TEXT_BUTTON) {
-		d2_DialogButtonAction = ((D2_CONTROL_TL*) alt)->value_008;
-	}
-	else {
-		d2_DialogButtonAction = (*(unsigned char*) &((D2_CONTROL_TL*) alt)->flags_1d0 & 0x10) ? 1 : 2;
+	if (g_102cbc4[groupIndex].sel != -1) {
+		d2_SelectRadioGroup(groupIndex, -1);
 	}
 #endif
 }

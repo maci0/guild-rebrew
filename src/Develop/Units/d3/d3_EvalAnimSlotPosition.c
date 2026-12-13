@@ -71,16 +71,26 @@ void d3_EvalAnimSlotPosition(Cam* cam, PathState* ps, int segmentIndex, int segm
 			out[2] = cam->off[2] + cam->pos[2];
 			return;
 		}
-		if (currentSegment < segmentIndex) {
+		if (segmentIndex > currentSegment) {
 			t = flt_1_0 - (float) currentOffset / (float) currentLength;
-			p[0] = (segs[currentSegment + 1].sx - cur->sx) * t;
-			p[1] = (segs[currentSegment + 1].sy - cur->sy) * t;
-			p[2] = (segs[currentSegment + 1].sz - cur->sz) * t;
+			d[0] = segs[currentSegment + 1].sx - cur->sx;
+			d[1] = segs[currentSegment + 1].sy - cur->sy;
+			d[2] = segs[currentSegment + 1].sz - cur->sz;
+			p[0] = d[0] * t;
+			p[1] = d[1] * t;
+			p[2] = d[2] * t;
 		}
-		for (i = currentSegment + 1; i < segmentIndex; i++) {
-			p[0] += segs[i + 1].sx - segs[i].sx;
-			p[1] += segs[i + 1].sy - segs[i].sy;
-			p[2] += segs[i + 1].sz - segs[i].sz;
+		i = currentSegment + 1;
+		if (i < segmentIndex) {
+			do {
+				d[0] = segs[i + 1].sx - segs[i].sx;
+				d[1] = segs[i + 1].sy - segs[i].sy;
+				d[2] = segs[i + 1].sz - segs[i].sz;
+				p[0] += d[0];
+				p[1] += d[1];
+				p[2] += d[2];
+				i++;
+			} while (i < segmentIndex);
 		}
 		if (currentSegment == segmentIndex) {
 			segmentOffset -= currentOffset;
@@ -89,9 +99,12 @@ void d3_EvalAnimSlotPosition(Cam* cam, PathState* ps, int segmentIndex, int segm
 		else {
 			t = (float) segmentOffset / (float) targetLength;
 		}
-		p[0] += (segs[segmentIndex + 1].sx - tgt->sx) * t;
-		p[1] += (segs[segmentIndex + 1].sy - tgt->sy) * t;
-		p[2] += (segs[segmentIndex + 1].sz - tgt->sz) * t;
+		d[0] = segs[segmentIndex + 1].sx - tgt->sx;
+		d[1] = segs[segmentIndex + 1].sy - tgt->sy;
+		d[2] = segs[segmentIndex + 1].sz - tgt->sz;
+		p[0] += d[0] * t;
+		p[1] += d[1] * t;
+		p[2] += d[2] * t;
 		r[0] = cam->rot[2][0] * p[2] + cam->rot[1][0] * p[1] + cam->rot[0][0] * p[0];
 		r[1] = cam->rot[2][1] * p[2] + cam->rot[1][1] * p[1] + cam->rot[0][1] * p[0];
 		r[2] = cam->rot[2][2] * p[2] + cam->rot[1][2] * p[1] + cam->rot[0][2] * p[0];

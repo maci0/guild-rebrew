@@ -101,7 +101,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 	int n3;
 	int nb;
 	int idx;
-	unsigned int t0;
+	int t0;
 
 	if (!d2_TutorialAllowsFlag(1)) {
 		return;
@@ -130,12 +130,12 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 			rows2 = rows / 2;
 			w = *(short*) ((char*) d2_FileObjTable + 0x1ec2c);
 			h = *(short*) ((char*) d2_FileObjTable + 0x1ec2e);
-			memset(tabA, 0xff, sizeof tabA);
 			nc = 0;
-			memset(tabB, 0xff, sizeof tabB);
+			memset(tabA, 0xff, sizeof tabA);
 			nb = 0;
-			memset(tabC, 0xff, sizeof tabC);
+			memset(tabB, 0xff, sizeof tabB);
 			flag = 0;
+			memset(tabC, 0xff, sizeof tabC);
 			count = 0;
 			{
 				ENTITY_SLOT* er;
@@ -342,7 +342,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							*(int*) (p + 4) = d2_AddElementToWindow(posX[k], 0x96, 0x5db, d2_CurrentWindowId);
 							*(short*) (p + 0xa) = 0x96;
 							*(short*) (p + 8) = (posX[k] + n3);
-							id = *(short*) p & 0xffff;
+							id = *(unsigned short*) p;
 							d2_AddElementToWindow(
 								posX[k] + 2,
 								0x98,
@@ -365,7 +365,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							*(int*) (p + 4) = d2_AddElementToWindow(*px, 0x96, 0x5db, d2_CurrentWindowId);
 							*(short*) (p + 0xa) = 0x96;
 							*(short*) (p + 8) = (*px + n3);
-							id = *(short*) p & 0xffff;
+							id = *(unsigned short*) p;
 							d2_AddElementToWindow(
 								*px + 2,
 								0x98,
@@ -388,7 +388,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					int k;
 
 					p = (char*) &tabA[0].x;
-					for (k = 0; k < 2; k++) {
+					for (k = 2; k; k--, p += 0x10) {
 						d2_DrawLine(
 							*(unsigned short*) p,
 							*(unsigned short*) (p + 2) + h + 5,
@@ -398,7 +398,6 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							0x10,
 							0x10
 						);
-						p += 0x10;
 					}
 				}
 				idx = *(int*) (&tabA[1].x) & 0xffff;
@@ -419,10 +418,10 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 								0x10,
 								0x10
 							);
-							if (*(unsigned short*) (p + 8) < (unsigned int) nb) {
+							if ((int) *(unsigned short*) (p + 8) < nb) {
 								nb = *(unsigned short*) (p + 8);
 							}
-							if (*(unsigned short*) (p + 8) > (unsigned int) idx) {
+							if ((int) *(unsigned short*) (p + 8) > idx) {
 								idx = *(unsigned short*) (p + 8);
 							}
 						}
@@ -497,8 +496,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					int k;
 
 					idx = *(&tabB[2].x) & 0xffff;
-					posY[0] = idx;
 					nb = idx;
+					posY[0] = nb;
 					if (flag) {
 						idx = *(&tabB[3].x) & 0xffff;
 						p = (char*) &tabB[2].x;
@@ -517,7 +516,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						d2_DrawLine(
 							nb,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
-							nb + 1,
+							idx + 1,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 							0x10,
 							0x10,
@@ -530,24 +529,24 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							continue;
 						}
 						d2_DrawLine(
-							*(short*) p,
-							*(short*) (p + 2) + h + 5,
-							*(short*) p,
+							*(unsigned short*) p,
+							*(unsigned short*) (p + 2) + h + 5,
+							*(unsigned short*) p,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 							0x10,
 							0x10,
 							0x10
 						);
-						if (*(short*) p < nb) {
-							nb = *(short*) p;
+						if ((int) *(unsigned short*) p < nb) {
+							nb = *(unsigned short*) p;
 						}
-						if (*(short*) p > idx) {
-							idx = *(short*) p;
+						if ((int) *(unsigned short*) p > idx) {
+							idx = *(unsigned short*) p;
 						}
 					}
 					if (nc) {
 						d2_DrawLine(
-							idx,
+							nb,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 							idx + 1,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
@@ -617,8 +616,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
 							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) ||
 									((unsigned char) a1 & 2) && ((unsigned char) a1 & 8) &&
-										*(unsigned short*) (((char*) &(
-																(ENTITY_RECORD*) gm_EntitySlotTable
+										*(unsigned short*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable
 															)[(*(short*) p & 0xffff)]) +
 															0xa) > 0xa
 								? 1

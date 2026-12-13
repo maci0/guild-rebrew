@@ -65,9 +65,9 @@ extern char* tp_ch_PathGrid[];
 int cm_ExChrGotoBuilding(char* e, char* out)
 {
 	BUILDING_RECORD* C;
-	int row;
+	char* u;
 	int col;
-	BUILDING_RECORD* B;
+	int row;
 	float height;
 	float pos[4];
 	int saved;
@@ -75,7 +75,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	char buf[0x80];
 	char buf2[0x80];
 	char* o;
-	char* u;
+	BUILDING_RECORD* B;
 	OBJECT_INSTANCE* q;
 	char* r;
 	char* m;
@@ -135,7 +135,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			d3_SelectSceneContext(k, 1);
 			u = d3_FindSceneObject(0, 0x100, 0, str_dummy_TRANSPORTER_ENTRY);
 			if (u != 0) {
-				m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
+				m = *(tp_ch_PathGrid + k * PATHGRID_STRIDE);
 				d3_TransformPoint(u, u + 0x4c, pos);
 				if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
 					r = ch_CreateAction(o, 0x2d, col, row, k);
@@ -167,8 +167,8 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				}
 				*(float*) (r + 0x180) = pos[0];
 				*(float*) (r + 0x184) = pos[1];
-				*(float*) (r + 0x188) = pos[2];
 				r[0x17c] = 1;
+				*(float*) (r + 0x188) = pos[2];
 			}
 		}
 	}
@@ -182,7 +182,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			ch_QueueStandUpAnimation(o, str_sitzend_aufstehen);
 			u = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG);
 			if (u != 0) {
-				m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
+				m = *(tp_ch_PathGrid + k * PATHGRID_STRIDE);
 				d3_TransformPoint(u, u + 0x4c, pos);
 				if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
 					r = ch_CreateAction(o, 0x2d, col, row, k);
@@ -199,7 +199,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				goto after;
 			}
 			strcpy(r + 0x70, e + 0x3d);
-			memcpy(r + 0xf0, &str_dummy_TUER, 11);
+			*(TLBLK11*) (r + 0xf0) = str_dummy_TUER;
 			if (C == 0) {
 				goto after;
 			}
@@ -223,7 +223,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 after:
 	if (gm_CheckEntityType((char*) B) == 0) {
 		d3_SelectSceneContext(0, 1);
-		if (e[0x1d] != 0) {
+		if (*(char*) (e + 0x1d) != 0) {
 			u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
 		}
 		else if (B->f_61.s32 != 0) {
@@ -317,7 +317,11 @@ after:
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, -1);
 			if (r != 0) {
 				strcpy(r + 0x70, e + 0x3d);
-				memcpy(r + 0xf0, &str_dummy_TRANSPORTER, 18);
+				((TLBLK18*) (r + 0xf0))->a = str_dummy_TRANSPORTER.a;
+				((TLBLK18*) (r + 0xf0))->b = str_dummy_TRANSPORTER.b;
+				((TLBLK18*) (r + 0xf0))->c = str_dummy_TRANSPORTER.c;
+				((TLBLK18*) (r + 0xf0))->d = str_dummy_TRANSPORTER.d;
+				((TLBLK18*) (r + 0xf0))->e = str_dummy_TRANSPORTER.e;
 			}
 			ch_CreateAction(o, 0x38, 1);
 		}
@@ -346,7 +350,7 @@ after:
 			if (u == 0) {
 				goto saved_exit;
 			}
-			m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
+			m = *(tp_ch_PathGrid + k * PATHGRID_STRIDE);
 			d3_TransformPoint(u, u + 0x4c, pos);
 			if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
 				r = ch_CreateAction(o, 0x2d, col, row, k);

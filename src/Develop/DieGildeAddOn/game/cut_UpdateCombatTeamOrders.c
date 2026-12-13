@@ -18,17 +18,20 @@ char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 void cut_UpdateCombatTeamOrders(char* a0)
 {
 	int* p;
-	int* base;
+	register int* base;
 	int i;
 	int n;
 	int v;
 	int* x;
 	int t;
+
 	char* e;
 	char* r;
 	float pos[4]; /* native frame has one more word than three floats */
 	int col;
 	int row;
+	int colIn;
+	int eid;
 	float height;
 
 	if (cut_DuelTurnCounter < 1) {
@@ -49,10 +52,11 @@ void cut_UpdateCombatTeamOrders(char* a0)
 		p[-1] = -1;
 		p[0] = 0;
 	}
-	if ((int) cut_ActivePlayerEntity == (int) cut_CombatDefenderEntity) {
-		base = (int*) (cut_ActiveBattleContext + 0xc0);
-	} else {
-		base = (int*) (cut_ActiveBattleContext + 0x80);
+	if (cut_ActivePlayerEntity == cut_CombatDefenderEntity) {
+		base = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
+	}
+	else {
+		base = (int*) ((char*) cut_ActiveBattleContext + 0x80);
 	}
 	for (i = 0; i < 16; i++) {
 		if (base[i] == -1) {
@@ -61,26 +65,34 @@ void cut_UpdateCombatTeamOrders(char* a0)
 		e = gm_LookupEntityRecordIn32SlotTable(base[i]);
 		gm_FindOrCreateEntitySlot(a0, e);
 		v = (gm_GetEntityHealthRatio(e) * 100.0);
-		if (v >= 20 || (unsigned short) gm_RandomMod(100) <= 0x1e) {
-			t = cut_FindCombatTarget(e);
-			if (t == 0) {
-				continue;
-			}
-			x = gm_FindOrCreateEntitySlot(a0, e);
-			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
-			x[1] = 2;
-			x[4] = *(int*) (t + 4);
-		} else {
-			r = d3_FindNearestEscapeNode(e);
-			d3_TransformPoint(r, r + 0x4c, pos);
-			if (d3sm_3D2SuperMap(*(int*) (d3_ActiveScene + 0xb0), pos, &col, &row, &height)) {
-				continue;
-			}
-			x = gm_FindOrCreateEntitySlot(a0, e);
-			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
-			x[1] = 3;
-			x[4] = col;
-			x[5] = row;
+		if (v >= 20) {
+			goto combat;
 		}
+		if ((unsigned short) gm_RandomMod(100) <= 0x1e) {
+			goto combat;
+		}
+		colIn = *(int*) (d3_ActiveScene + 0xb0);
+		r = d3_FindNearestEscapeNode(e);
+		d3_TransformPoint(r, r + 0x4c, pos);
+		if (d3sm_3D2SuperMap(colIn, pos, &col, &row, &height)) {
+			continue;
+		}
+		x = gm_FindOrCreateEntitySlot(a0, e);
+		eid = ((ENTITY_SLOT*) e)->entity_id.s32;
+		x[1] = 3;
+		x[0] = eid;
+		x[4] = col;
+		x[5] = row;
+		continue;
+	combat:
+		t = cut_FindCombatTarget(e);
+		if (t == 0) {
+			continue;
+		}
+		x = gm_FindOrCreateEntitySlot(a0, e);
+		eid = ((ENTITY_SLOT*) e)->entity_id.s32;
+		x[1] = 2;
+		x[0] = eid;
+		x[4] = *(int*) (t + 4);
 	}
 }

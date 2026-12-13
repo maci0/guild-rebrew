@@ -205,9 +205,10 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	int bx0, bx1, by0, by1;
 	int bx, by, byNext;
 	int yStart, yEnd, xStart, xEnd;
-	unsigned char step, hbyte;
+	unsigned int ustep;
 	char built;
-	double curV, curU, curZ, curX, nextV, fStep;
+	float curV, curU, curZ, curX, nextV, fStep;
+	double dstep;
 	int rowPtr;
 	int* face;
 	float* pos;
@@ -225,10 +226,12 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	oz = ((float*) map)[0x26];
 	sx = ((float*) map)[0x28];
 	sy = ((float*) map)[0x31];
+
 	hmapBase = map[4];
 	sz = ((float*) map)[0x2e];
 	mapWidth = map[0];
 	blockSize = map[1];
+	col = mapWidth;
 	by1 = bounds[3] / (int) blockSize;
 	built = 0;
 	bx1 = bounds[1] / (int) blockSize;
@@ -238,116 +241,135 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	by = yStart / (int) blockSize;
 	byNext = by + 1;
 	while (by <= by1) {
-		if (by != by1) {
-			yEnd = byNext * (int) blockSize;
-		} else {
+		if (by == by1) {
 			yEnd = bounds[3];
+		}
+		else {
+			yEnd = byNext * (int) blockSize;
 		}
 		xStart = bounds[0];
 		curU = uv[0];
 		for (bx = bx0; bx <= bx1; bx++) {
-			if (by >= 0 && by <= 7 && bx >= 0 && bx <= 7) {
-				step = ((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e];
-				if (step != 0) {
-					fStep = step;
+			if (by >= 0 && by < 8 && bx >= 0 && bx < 8) {
+				ustep = ((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e];
+				if (ustep > 0) {
 					built = 1;
-					flagsBase = map[(step >> 1) + 9];
-					du = uv[1];
-					dv = uv[3];
-					if (bx != bx1) {
-						xEnd = (bx + 1) * (int) blockSize;
-					} else {
+					col = (int) (mapWidth / ustep);
+					flagsBase = map[(ustep >> 1) + 9];
+					dstep = (double) ustep;
+					du = (float) (dstep * (double) uv[1]);
+					dv = (float) (dstep * (double) uv[3]);
+
+					if (bx == bx1) {
 						xEnd = bounds[1];
 					}
+					else {
+						xEnd = (bx + 1) * (int) blockSize;
+					}
+					fStep = sx * (float) dstep;
 					face = (int*) (outMesh[1] + outMesh[3] * 0x28);
 					pos = (float*) (*(int*) 0xfb9258 + *(int*) 0xfb9220 * 0x18);
 					vertBase = outMesh[2] * 0x50 + outMesh[0];
 					uvOut = (float*) (*(int*) 0xfb9218 + *(int*) 0xfb925c * 0x18);
-					curZ = (double) yStart * (double) sz + (double) oz;
-					rowPtr = yStart * (int) mapWidth + (int) hmapBase;
-					vertCur = vertBase;
-					for (y = yStart; (int) y <= yEnd; y += step) {
-						curX = (float) ((double) xStart * (double) sx + (double) ox);
-						for (x = xStart; (int) x <= xEnd; x += step) {
-							hbyte = *(unsigned char*) (rowPtr + (int) x);
-							pos[0] = curX;
-							pos[1] = ((double) hbyte * (double) sy + (double) (float) ((double) oy + 1.0));
-							pos[2] = curZ;
-							*(unsigned int*) (vertCur + 0x44) = color;
-							*(float**) (vertCur + 0x48) = pos;
-							pos += 6;
-							(*(int*) 0xfb9220)++;
-							curX += (double) (float) ((double) sx * fStep);
-							outMesh[2]++;
-							vertCur += 0x50;
-						}
-						rowPtr += (int) (step * mapWidth);
-						curZ += (double) (float) (fStep * (double) sz);
+					oy += 1.0f;
+					curZ = (float) yStart * sz + oz;
+					if (yStart <= yEnd) {
+						rowPtr = yStart * (int) mapWidth + (int) hmapBase;
+						vertCur = vertBase;
+						y = yStart;
+						do {
+							curX = (float) xStart * sx + ox;
+							x = xStart;
+							if ((int) x <= xEnd) {
+								do {
+									vertCur += 0x50;
+									pos[0] = curX;
+									pos[1] = (float) (*(unsigned char*) (rowPtr + (int) x)) * sy + oy;
+									pos[2] = curZ;
+									*(unsigned int*) (vertCur - 0xc) = color;
+									*(float**) (vertCur - 8) = pos;
+									pos += 6;
+									(*(int*) 0xfb9220)++;
+									curX += fStep;
+									outMesh[2]++;
+									x += ustep;
+								} while ((int) x <= xEnd);
+							}
+							rowPtr += (int) (ustep * mapWidth);
+							curZ += (float) ustep * sz;
+							y += ustep;
+						} while ((int) y <= yEnd);
 					}
-					rows = (unsigned int) (yEnd - yStart) / (unsigned int) step;
-					cols = (unsigned int) (xEnd - xStart) / (unsigned int) step;
-					flagsRow = ((unsigned int) xStart / (unsigned int) step) + flagsBase + ((unsigned int) yStart / (unsigned int) step) * (mapWidth / (unsigned int) step);
-					if ((int) rows >= 1) {
+					rows = (unsigned int) (yEnd - yStart) / ustep;
+					cols = (unsigned int) (xEnd - xStart) / ustep;
+					flagsRow = ((unsigned int) xStart / ustep) + flagsBase +
+							   ((unsigned int) yStart / ustep) * (unsigned int) col;
+					if ((int) rows > 0) {
 						vRow0 = vertBase + 0x50;
 						rowStride = ((cols * 5 + 5) * 0x10);
 						vRow1 = vertBase + rowStride;
 						curZ = curV;
 						do {
-							nextV = (double) (float) (fStep * (double) dv) + curZ;
+							*(&nextV) = curZ;
+							nextV += dv;
 							cVert0 = vRow0;
 							cVert1 = vRow1;
 							curX = curU;
-							for (col = 0; col < (int) cols; col++) {
-								u0 = curX;
-								hbyte = *(unsigned char*) (flagsRow + (unsigned int) col);
-								face[2] = cVert1;
-								if (hbyte & 0x80) {
-									face[1] = cVert0;
-									uvOut[3] = curZ;
-									curX = (double) u0 + (double) (float) (fStep * (double) du);
-									face[11] = cVert1 + 0x50;
-									face[10] = cVert0;
-									face[12] = cVert1;
-									uvOut[10] = u0;
-									uvOut[6] = curX;
-									uvOut[9] = nextV;
-								} else {
-									face[1] = cVert1 + 0x50;
-									uvOut[3] = nextV;
-									face[10] = cVert0 - 0x50;
-									face[11] = cVert0;
-									face[12] = cVert1 + 0x50;
-									uvOut[9] = curZ;
-									curX = (double) u0 + (double) (float) (fStep * (double) du);
-									uvOut[6] = u0;
-									uvOut[10] = curX;
-								}
-								((unsigned char*) face)[0x4e] &= 0xfd;
-								((unsigned char*) face)[0x26] &= 0xfd;
-								face[14] = (int) &uvOut[6];
-								*(float*) &face[16] = -1.0f;
-								*(float*) &face[6] = -1.0f;
-								face[0] = cVert0 - 0x50;
-								face[4] = (int) uvOut;
-								face[15] = tex;
-								face[5] = tex;
-								uvOut[1] = curZ;
-								face += 20;
-								uvOut[2] = curX;
-								uvOut[0] = u0;
-								uvOut[4] = u0;
-								uvOut[5] = nextV;
-								cVert1 += 0x50;
-								uvOut[7] = curZ;
-								cVert0 += 0x50;
-								uvOut[8] = curX;
-								uvOut[11] = nextV;
-								uvOut += 12;
-								*(int*) 0xfb925c += 2;
-								outMesh[3] += 2;
+							col = 0;
+							if ((int) cols > 0) {
+								do {
+									u0 = curX;
+									face[2] = cVert1;
+									if (*(unsigned char*) (flagsRow + (unsigned int) col) & 0x80) {
+										face[1] = cVert0;
+										uvOut[3] = curZ;
+										curX = u0 + du;
+										face[11] = cVert1 + 0x50;
+										face[10] = cVert0;
+										face[12] = cVert1;
+										uvOut[10] = u0;
+										uvOut[6] = curX;
+										uvOut[9] = nextV;
+									}
+									else {
+										face[1] = cVert1 + 0x50;
+										uvOut[3] = nextV;
+										face[10] = cVert0 - 0x50;
+										face[11] = cVert0;
+										face[12] = cVert1 + 0x50;
+										uvOut[9] = curZ;
+										curX = u0 + du;
+										uvOut[6] = u0;
+										uvOut[10] = curX;
+									}
+									((unsigned char*) face)[0x4e] &= 0xfd;
+									((unsigned char*) face)[0x26] &= 0xfd;
+									face[14] = (int) &uvOut[6];
+									*(float*) &face[16] = -1.0f;
+									*(float*) &face[6] = -1.0f;
+									face[0] = cVert0 - 0x50;
+									face[4] = (int) uvOut;
+									face[15] = tex;
+									face[5] = tex;
+									uvOut[1] = curZ;
+									face += 20;
+									uvOut[2] = curX;
+									uvOut[0] = u0;
+									uvOut[4] = u0;
+									uvOut[5] = nextV;
+									cVert1 += 0x50;
+									uvOut[7] = curZ;
+									cVert0 += 0x50;
+									uvOut[8] = curX;
+									uvOut[11] = nextV;
+									uvOut += 12;
+									*(int*) 0xfb925c += 2;
+									outMesh[3] += 2;
+									col++;
+								} while (col < (int) cols);
 							}
-							curZ += (double) (float) (fStep * (double) dv);
-							flagsRow += mapWidth / (unsigned int) step;
+							curZ = nextV;
+							flagsRow += (unsigned int) mapWidth / ustep;
 							vRow1 += rowStride;
 							vRow0 += rowStride;
 							rows--;
@@ -368,21 +390,35 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	return built;
 }
 
-char d3_BuildShadowGridMesh(int* bounds, int stride, unsigned char* heightmap, float* origin, float* step, float* uv, int* outMesh, int tex, unsigned int color)
+char d3_BuildShadowGridMesh(
+	int* bounds,
+	int stride,
+	unsigned char* heightmap,
+	float* origin,
+	float* step,
+	float* uv,
+	int* outMesh,
+	int tex,
+	unsigned int color
+)
 {
 	int x0, x1, y, cols, rows;
 	int vertBase;
 	int* face;
 	float* pos;
 	float* uvOut;
-	float bias, stepX, origX, origY;
-	double curZ, curX, curV, curU, diff;
+	float bias;
+	float curZ, curX, curV, curU;
+	double diff;
 	unsigned char* rowPtr;
 	char* vertCur;
-	int x, r, c, rowStride;
+	int x, r, c, rowStride, hb;
 	int vRow0, vRow1, cVert0, cVert1;
 	float h0, h1, h2, h3;
-	unsigned char steep;
+	float biasY;
+	int steep;
+	int posBase, uvBase;
+	int vertBaseDup, posBaseDup, uvBaseDup;
 
 	x1 = bounds[1];
 	x0 = bounds[0];
@@ -390,23 +426,29 @@ char d3_BuildShadowGridMesh(int* bounds, int stride, unsigned char* heightmap, f
 	y = bounds[2];
 	rows = bounds[3] - y;
 	face = (int*) (outMesh[1] + outMesh[3] * 0x28);
-	vertBase = outMesh[2] * 0x50 + outMesh[0];
-	pos = (float*) (*(int*) 0xfb9258 + *(int*) 0xfb9220 * 0x18);
-	uvOut = (float*) (*(int*) 0xfb9218 + *(int*) 0xfb925c * 0x18);
+	posBase = *(int*) 0xfb9258;
+	posBaseDup = posBase;
+	vertBase = outMesh[0] + outMesh[2] * 0x50;
+	vertBaseDup = vertBase;
+	pos = (float*) (posBaseDup + *(int*) 0xfb9220 * 0x18);
+	uvBase = *(int*) 0xfb9218;
+	uvBaseDup = uvBase;
+	uvOut = (float*) (uvBaseDup + *(int*) 0xfb925c * 0x18);
 	bias = (*(unsigned char*) 0x63342d != 0) ? 2.0f : 1.0f;
-	stepX = step[0];
-	origX = origin[0];
-	origY = origin[1];
-	curZ = (double) y * (double) step[2] + (double) origin[2];
+	biasY = bias + origin[1];
+	curZ = (float) y * step[2] + origin[2];
 	if (y <= bounds[3]) {
 		rowPtr = heightmap + y * stride;
-		vertCur = (char*) vertBase;
+		vertCur = (char*) vertBaseDup;
 		do {
-			curX = (float) ((double) x0 * (double) stepX + (double) origX);
+			curX = (float) x0 * step[0] + origin[0];
 			x = bounds[0];
-			if (x <= x1) {
+			if (x <= bounds[1]) {
 				do {
-					pos[1] = (((double) rowPtr[x] + (double) bias) * (double) step[1] + (double) (float) ((double) bias + (double) origY));
+					hb = 0;
+					hb = rowPtr[x];
+					pos[1] = (float) hb + bias;
+					pos[1] = pos[1] * step[1] + biasY;
 					pos[0] = curX;
 					pos[2] = curZ;
 					*(unsigned int*) (vertCur + 0x44) = color;
@@ -414,26 +456,25 @@ char d3_BuildShadowGridMesh(int* bounds, int stride, unsigned char* heightmap, f
 					pos += 6;
 					(*(int*) 0xfb9220)++;
 					outMesh[2]++;
-					curX += (double) step[0];
+					curX += step[0];
 					x++;
-					x1 = bounds[1];
 					vertCur += 0x50;
-				} while (x <= x1);
+				} while (x <= bounds[1]);
 			}
 			rowPtr += stride;
-			curZ += (double) step[2];
+			curZ += step[2];
 			y++;
 		} while (y <= bounds[3]);
 	}
 	curV = uv[2];
-	if (rows >= 1) {
+	if (rows > 0) {
 		rowStride = (cols * 5 + 5) * 0x10;
 		vRow0 = vertBase + 0x98;
 		vRow1 = vertBase + rowStride + 0x98;
 		r = rows;
 		do {
 			curU = uv[0];
-			if (cols >= 1) {
+			if (cols > 0) {
 				cVert0 = vRow0;
 				cVert1 = vRow1;
 				c = cols;
@@ -448,57 +489,57 @@ char d3_BuildShadowGridMesh(int* bounds, int stride, unsigned char* heightmap, f
 					face[5] = tex;
 					*(float*) &face[6] = -1.0f;
 					diff = (double) h0 - (double) h1;
-					if (diff < 0.0) diff = -diff;
-					steep = (diff > 25.0);
+					steep = diff > 25.0 || diff < -25.0;
 					if (!steep) {
 						diff = (double) h0 - (double) h2;
-						if (diff < 0.0) diff = -diff;
-						steep = (diff > 25.0);
+						steep = diff > 25.0 || diff < -25.0;
 					}
-					((unsigned char*) face)[0x26] = ((((steep << 1) ^ ((unsigned char*) face)[0x26]) & 2) ^ ((unsigned char*) face)[0x26]);
+					((unsigned char*) face)[0x26] =
+						((((steep << 1) ^ ((unsigned char*) face)[0x26]) & 2) ^ ((unsigned char*) face)[0x26]);
 					uvOut[0] = curU;
 					uvOut[1] = curV;
-					uvOut[2] = (curU + (double) uv[1]);
+					uvOut[2] = curU + uv[1];
 					uvOut[3] = curV;
 					uvOut[4] = curU;
-					uvOut[5] = (curV + (double) uv[3]);
+					uvOut[5] = curV + uv[3];
 					(*(int*) 0xfb925c)++;
 					outMesh[3]++;
-					face[10] = cVert0 - 0x48;
-					face[11] = cVert1 - 0x48;
+					face += 10;
+					uvOut += 6;
+					face[0] = cVert0 - 0x48;
+					face[1] = cVert1 - 0x48;
 					h3 = *(float*) (*(int*) cVert1 + 4);
-					face[14] = (int) &uvOut[6];
-					face[12] = cVert1 - 0x98;
-					face[15] = tex;
-					*(float*) &face[16] = -1.0f;
+					face[4] = (int) &uvOut[0];
+					face[2] = cVert1 - 0x98;
+					face[5] = tex;
+					*(float*) &face[6] = -1.0f;
 					diff = (double) h3 - (double) h1;
-					if (diff < 0.0) diff = -diff;
-					steep = (diff > 25.0);
+					steep = diff > 25.0 || diff < -25.0;
 					if (!steep) {
 						diff = (double) h3 - (double) h2;
-						if (diff < 0.0) diff = -diff;
-						steep = (diff > 25.0);
+						steep = diff > 25.0 || diff < -25.0;
 					}
-					((unsigned char*) face)[0x4e] = ((((steep << 1) ^ ((unsigned char*) face)[0x4e]) & 2) ^ ((unsigned char*) face)[0x4e]);
-					uvOut[6] = (curU + (double) uv[1]);
-					uvOut[7] = curV;
-					uvOut[8] = (curU + (double) uv[1]);
-					uvOut[9] = (curV + (double) uv[3]);
-					uvOut[10] = curU;
-					uvOut[11] = (curV + (double) uv[3]);
+					((unsigned char*) face)[0x26] =
+						((((steep << 1) ^ ((unsigned char*) face)[0x26]) & 2) ^ ((unsigned char*) face)[0x26]);
+					uvOut[0] = curU + uv[1];
+					uvOut[1] = curV;
+					uvOut[2] = curU + uv[1];
+					uvOut[3] = curV + uv[3];
+					uvOut[4] = curU;
+					uvOut[5] = curV + uv[3];
 					(*(int*) 0xfb925c)++;
 					outMesh[3]++;
-					curU += (double) uv[1];
+					curU += uv[1];
 					cVert0 += 0x50;
 					cVert1 += 0x50;
-					uvOut += 12;
-					face += 20;
+					uvOut += 6;
+					face += 10;
 					c--;
 				} while (c != 0);
 			}
 			vRow1 += rowStride;
 			vRow0 += rowStride;
-			curV += (double) uv[3];
+			curV += uv[3];
 			r--;
 		} while (r != 0);
 	}
@@ -512,7 +553,8 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 	int tex;
 	float* mat;
 	unsigned int color;
-	unsigned char r, g, b, a;
+	unsigned char r;
+	float fx, fy, fz;
 	char ok;
 	int gridW, x0, x1, y0, y1, dx, dy;
 	int bounds[4];
@@ -520,45 +562,64 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 	unsigned int cells, maxVerts, needVerts, curFaces;
 	int* face;
 	int vertBase;
-	int* pos;
-	int vertBaseBuf, vertUsed;
+	int vertCur;
+	float* pos;
+	int vertUsed;
+	int pad0;
+	unsigned int pad1;
+	int pad2;
 
-	vertBaseBuf = *(int*) 0xfb9258;
-	vertUsed = *(int*) 0xfb9220;
-	drawData = *(int*) (*(int*) 0x633448 + 0x1ec);
 	ok = 0;
-	mat = (float*) decal[1];
 	tex = decal[0];
-	outMesh = (int*) (drawData + 0xf4);
-	r = (int) mat[0x5c / 4];
-	g = (int) mat[0x60 / 4];
-	b = (int) mat[0x64 / 4];
-	a = (int) (mat[0x94 / 4] * 0.5f);
-	color = ((unsigned int) a << 24) | ((unsigned int) r << 16) | ((unsigned int) g << 8) | (unsigned int) b;
+	mat = (float*) decal[1];
+	drawData = *(int*) (*(int*) 0x633448 + 0x1ec) + 0xf4;
+	((unsigned char*) &color)[0] = (unsigned char) (int) mat[0x5c / 4];
+	((unsigned char*) &color)[1] = (unsigned char) (int) mat[0x60 / 4];
+	((unsigned char*) &color)[2] = (unsigned char) (int) mat[0x64 / 4];
+	((unsigned char*) &color)[3] = (unsigned char) (int) (mat[0x94 / 4] * 0.5f);
 	if (*(unsigned char*) 0xfb91f0 != 0 && decal[3] != 0 && decal[4] != 0 && *(char*) &decal[0x1f] == 0) {
 		gridW = decal[4];
 		x0 = decal[0x17];
 		x1 = decal[0x18];
 		y0 = decal[0x19];
 		y1 = decal[0x1a];
-		if (x0 >= gridW || x1 < 0 || y0 >= gridW || y1 < 0 || x1 <= x0 || y1 <= y0) {
-			return 0;
+		if (x0 >= gridW) {
+			goto fail_zero;
 		}
-		uv[0] = 0.0f;
-		uv[2] = 0.0f;
+		if (x1 < 0) {
+			goto fail_zero;
+		}
+		if (y0 >= gridW) {
+			goto fail_zero;
+		}
+		if (y1 < 0) {
+			goto fail_zero;
+		}
 		dx = x1 - x0;
+		if (dx <= 0) {
+			goto fail_zero;
+		}
 		dy = y1 - y0;
-		uv[1] = (1.0 / (double) dx);
-		uv[3] = (1.0 / (double) (float) dy);
+		if (dy <= 0) {
+			goto fail_zero;
+		}
+		pad0 = x0;
+		bounds[1] = x1;
+		pad1 = (unsigned int) y0;
+		bounds[3] = y1;
+		uv[0] = 0.0f;
+		uv[1] = (1.0f / (float) dx);
+		uv[2] = 0.0f;
+		uv[3] = (1.0f / (float) dy);
 		if (x0 < 0) {
-			uv[0] = ((double) (-x0) / (double) dx);
+			uv[0] = ((float) (-x0) / (float) dx);
 			x0 = 0;
 		}
 		if (x1 >= gridW) {
 			x1 = gridW - 1;
 		}
 		if (y0 < 0) {
-			uv[2] = ((double) (-y0) / (double) (float) dy);
+			uv[2] = ((float) (-y0) / (float) dy);
 			y0 = 0;
 		}
 		if (y1 >= gridW) {
@@ -567,70 +628,109 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 		dy = y1 - y0;
 		dx = x1 - x0;
 		cells = *(unsigned int*) 0x633dc4;
-		if ((unsigned int) (dy * 2 * dx + *(int*) (drawData + 0x100)) >= cells * 2) {
-			return 0;
+		if ((unsigned int) (dy * 2 * dx + *(int*) (drawData + 0xc)) >= cells + cells) {
+			goto fail_ok;
 		}
 		needVerts = ((dy + 1) * (dx + 1));
 		maxVerts = (cells >> 4) * 25;
-		if ((unsigned int) (*(int*) (drawData + 0xfc)) + needVerts >= maxVerts) {
-			return 0;
+		if ((unsigned int) (*(int*) (drawData + 8)) + needVerts >= maxVerts) {
+			goto fail_ok;
 		}
-		bounds[0] = x0;
-		bounds[1] = x1;
-		bounds[2] = y0;
-		bounds[3] = y1;
-		if (lodMap == 0) {
-			return d3_BuildShadowGridMesh(bounds, gridW, (unsigned char*) decal[3], (float*) &decal[0xe], (float*) &decal[10], uv, outMesh, tex, color);
+		bounds[0] = pad0;
+		bounds[1] = pad2;
+		bounds[2] = (int) pad1;
+		bounds[3] = x1;
+		if (lodMap != 0) {
+			unsigned int lodVerts;
+			lodVerts = (dx / ((int*) lodMap)[1] + 1) * dy;
+			lodVerts += (dy / ((int*) lodMap)[1] + 1) * dx;
+			lodVerts += *(int*) (drawData + 8);
+			lodVerts += needVerts;
+			if (lodVerts < maxVerts) {
+				return d3_BuildShadowLodMesh(lodMap, bounds, uv, (int*) drawData, tex, color);
+			}
+			goto fail_ok;
 		}
-		if ((unsigned int) ((dy / ((int*) lodMap)[1] + 1) * dx + *(int*) (drawData + 0xfc) + (dx / ((int*) lodMap)[1] + 1) * dy + (int) needVerts) < maxVerts) {
-			return d3_BuildShadowLodMesh(lodMap, bounds, uv, outMesh, tex, color);
-		}
-	} else {
-		curFaces = *(unsigned int*) (drawData + 0x100);
-		if (curFaces < *(unsigned int*) 0x633dc4 * 2 - 2) {
-			face = (int*) (*(int*) (drawData + 0xf8) + curFaces * 0x28);
-			vertBase = *(int*) (drawData + 0xfc) * 0x50 + outMesh[0];
-			pos = (int*) (vertBaseBuf + vertUsed * 0x18);
+		return d3_BuildShadowGridMesh(
+			bounds,
+			gridW,
+			(unsigned char*) decal[3],
+			(float*) &decal[0xe],
+			(float*) &decal[10],
+			uv,
+			(int*) drawData,
+			tex,
+			color
+		);
+	}
+	else {
+		curFaces = *(unsigned int*) (drawData + 0xc);
+		if (!(curFaces >= *(unsigned int*) 0x633dc4 + *(unsigned int*) 0x633dc4 - 2)) {
+			tex = decal[0];
+			face = (int*) (*(int*) (drawData + 4) + curFaces * 0x28);
+			vertUsed = *(int*) (drawData + 8);
+			vertBase = *(int*) drawData + vertUsed * 0x50;
+			pos = (float*) (*(int*) 0xfb9258 + *(int*) 0xfb9220 * 0x18);
 			face[0] = vertBase;
 			face[4] = (int) &d3_RasterHeightParam;
 			face[2] = vertBase + 0xa0;
-			face[1] = vertBase + 0x50;
+			vertCur = vertBase + 0x50;
+			face[1] = vertCur;
 			face[5] = tex;
-			face[11] = vertBase + 0xf0;
-			face[12] = vertBase + 0xa0;
-			face[10] = vertBase + 0x50;
-			face[14] = 0xfb9240;
-			face[15] = tex;
-			*(int*) (drawData + 0x100) += 2;
-			*(int**) (vertBase + 0x48) = pos;
-			pos[0] = decal[0x12];
-			pos[1] = decal[0x16];
-			pos[2] = decal[0x15];
+			face += 10;
+			face[1] = vertBase + 0xf0;
+			face[2] = vertBase + 0xa0;
+			face[0] = vertCur;
+			face[4] = 0xfb9240;
+			face[5] = tex;
+			*(int*) (drawData + 0xc) += 2;
+			*(float**) (vertBase + 0x48) = pos;
+			fx = ((float*) decal)[0x12];
+			pos[0] = fx;
+			fy = ((float*) decal)[0x16];
+			pos += 6;
+			pos[-5] = fy;
+			fz = ((float*) decal)[0x15];
+			pos[-4] = fz;
 			*(unsigned int*) (vertBase + 0x40) = color;
 			*(unsigned int*) (vertBase + 0x44) = color;
-			*(int**) (vertBase + 0x98) = &pos[6];
-			pos[6] = decal[0x13];
-			pos[7] = decal[0x16];
-			pos[8] = decal[0x15];
-			*(unsigned int*) (vertBase + 0x90) = color;
-			*(unsigned int*) (vertBase + 0x94) = color;
-			*(int**) (vertBase + 0xe8) = &pos[12];
-			pos[12] = decal[0x12];
-			pos[13] = decal[0x16];
-			pos[14] = decal[0x14];
-			*(unsigned int*) (vertBase + 0xe0) = color;
-			*(unsigned int*) (vertBase + 0xe4) = color;
-			*(int**) (vertBase + 0x138) = &pos[18];
-			pos[18] = decal[0x13];
-			pos[19] = decal[0x16];
-			pos[20] = decal[0x14];
-			*(unsigned int*) (vertBase + 0x130) = color;
-			*(unsigned int*) (vertBase + 0x134) = color;
+			*(float**) (vertCur + 0x48) = pos;
+			fx = ((float*) decal)[0x13];
+			pos[0] = fx;
+			fy = ((float*) decal)[0x16];
+			pos[1] = fy;
+			fz = ((float*) decal)[0x15];
+			pos[2] = fz;
+			*(unsigned int*) (vertCur + 0x40) = color;
+			*(unsigned int*) (vertCur + 0x44) = color;
+			pos += 6;
+			*(float**) (vertCur + 0x98) = pos;
+			vertCur += 0xa0;
+			fx = ((float*) decal)[0x12];
+			pos[0] = fx;
+			fy = ((float*) decal)[0x16];
+			pos[1] = fy;
+			fz = ((float*) decal)[0x14];
+			pos[2] = fz;
+			pos += 6;
+			*(float**) (vertCur + 0x48) = pos;
+			fx = ((float*) decal)[0x13];
+			pos[0] = fx;
+			fy = ((float*) decal)[0x16];
+			pos[1] = fy;
+			fz = ((float*) decal)[0x14];
+			pos[2] = fz;
+			*(unsigned int*) (vertCur + 0x40) = color;
+			*(unsigned int*) (vertCur + 0x44) = color;
 			ok = 1;
-			*(int*) (drawData + 0xfc) += 4;
+			*(int*) (drawData + 8) += 4;
 			*(int*) 0xfb9220 += 4;
 		}
 	}
+	return ok;
+fail_zero:
+	return 0;
+fail_ok:
 	return ok;
 }
 #endif

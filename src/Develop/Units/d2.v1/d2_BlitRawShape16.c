@@ -18,8 +18,8 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 	int step;
 	int total;
 
-	srcWidth = ((unsigned short*) shape)[3];
 	drawHeight = ((unsigned short*) shape)[5];
+	srcWidth = ((unsigned short*) shape)[3];
 	width = srcWidth;
 	skipLeft = 0;
 	skipRight = 0;
@@ -32,31 +32,31 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 		clipped = 1;
 	}
 	else {
-		if (x > *(int*) 0x5fed5c) {
+		if (x > d2_ClipRight) {
 			return;
 		}
-		end = x + width;
+		end = width + x;
 		if (end < d2_ClipLeft) {
 			return;
 		}
-		if (end > *(int*) 0x5fed5c) {
-			skipRight = width - *(int*) 0x5fed5c + x;
+		if (end > d2_ClipRight) {
+			skipRight = width - d2_ClipRight + x;
 			width -= skipRight;
 			clipped = 1;
 		}
 	}
-	if (y < *(int*) 0x6f045c) {
-		skipTop = *(int*) 0x6f045c - y;
+	if (y < d2_ClipTop) {
+		skipTop = d2_ClipTop - y;
 		drawHeight -= skipTop;
-		y = *(int*) 0x6f045c;
+		y = d2_ClipTop;
 		clipped = 1;
 	}
 	else {
 		if (y > *(int*) 0x5fed60) {
 			return;
 		}
-		end = drawHeight + y;
-		if (end < *(int*) 0x6f045c) {
+		end = y + drawHeight;
+		if (end < d2_ClipTop) {
 			return;
 		}
 		if (end > *(int*) 0x5fed60) {

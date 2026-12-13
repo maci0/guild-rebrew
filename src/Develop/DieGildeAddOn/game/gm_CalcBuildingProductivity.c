@@ -11,12 +11,11 @@ float gm_CalcAvgEntityFavor(int k, int n, int* ids);
 /* ADDRESS: GOLDDE 0x004faf30 */
 float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int idsAddress)
 {
-	float a;
-	float f;
-	float sum;
-	float avg;
 	float bonus;
 	int count;
+	float sum;
+	float a;
+	float f;
 	int i;
 	char* typePrototype;
 	char* e;
@@ -25,22 +24,19 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 
 	arr = (int*) idsAddress;
 	i = 0;
-	avg = 0.0f;
-	count = 0;
-	bonus = 0.0f;
 	sum = 0.0f;
-	typePrototype = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(int) *buildingData];
+	bonus = 0.0f;
+	count = 0;
+	typePrototype = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *buildingData];
 	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;
 	e = gm_FindBuildingOwner((int) buildingData);
 	if (e == 0) {
-		e = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
+		e = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
 	}
-	if (((ENTITY_SLOT*) e)->entity_state.u8 == 6 || ((ENTITY_SLOT*) e)->entity_state.u8 == 7) {
-		f = (((ENTITY_SLOT*) e)->slot_name.u8[1] * 0.000992063492063492);
-	} else {
-		f = 0.0f;
-	}
-	a = a + f;
+	a +=
+		((((ENTITY_SLOT*) e)->entity_state.u8 == 6 || ((ENTITY_SLOT*) e)->entity_state.u8 == 7)
+			 ? (((ENTITY_SLOT*) e)->slot_name.u8[1] * 0.000992063492063492)
+			 : 0.0f);
 	if (countArg > 0) {
 		do {
 			if (arr[i] != -1) {
@@ -57,7 +53,7 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 		} while (i < countArg);
 	}
 	if (count != 0) {
-		avg = sum * (1.0f / count);
+		sum = sum * (1.0f / count);
 		bonus = (1.0f / count) * bonus;
 	}
 	f = (gm_CalcAvgEntityFavor(*(unsigned short*) (buildingData + 0x27), countArg, idsAddress) - 0.5);
@@ -66,5 +62,5 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 		a = a + 0.1f;
 	}
 	f = (f + a + (*(int*) (buildingData + 0x41) - 2) * 0.1);
-	return (bonus + avg) * f;
+	return (bonus + sum) * f;
 }

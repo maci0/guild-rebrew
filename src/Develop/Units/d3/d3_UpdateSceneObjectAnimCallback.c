@@ -150,18 +150,16 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			*(int*) (o + 0x218) == 4) {
 			d3_UpdateAnimatedTextures(o, now2);
 		}
-		n2 = (unsigned char) *(unsigned char*) (ext2 + 0x163c);
-		if (n2 != 0) {
+		if (*(unsigned char*) (ext2 + 0x163c) != 0) {
 			i2 = 0;
 			boff2 = 0;
 		bldloop:
-			*(char**) ((char*) fs + 0x1c) = ext2 + boff2;
 			if (*(unsigned char*) (ext2 + boff2 + 0x594) != 0) {
-				cur = 0;
+				cnt2 = 0;
 			slotloop:
-				slot = ext2 + boff2 + 0x41c + cur;
+				slot = ext2 + boff2 + 0x41c + cnt2;
 				owner = *(char**) (slot + 0x68);
-				if (owner == 0 || !(*(unsigned char*) (slot + 0x74) & 2)) {
+				if (owner == 0 || (*(unsigned char*) (slot + 0x74) & 2) == 0) {
 					goto slotnext;
 				}
 				flags = *(unsigned char*) (slot + 0x6d);
@@ -184,7 +182,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				cur = *(int*) (slot + 0x38);
 				fs->sb = 0;
 				if (prev != cur) {
-					if ((int) now2 >= cur) {
+					if ((unsigned int) now2 >= (unsigned int) cur) {
 						f = *(float*) (slot + 0x48);
 						*(int*) (slot + 0x38) = 0;
 						*(int*) (slot + 0x34) = 0;
@@ -438,14 +436,15 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				}
 
 			slotnext:
-				cur += 0x7c;
-				if (cur < 0x174) {
+				cnt2 += 0x7c;
+				if (cnt2 < 0x174) {
 					goto slotloop;
 				}
 			}
 			i2++;
 			boff2 += 0x4a4;
-			if (i2 < n2) {
+			ext2 = *(char**) (o + 0x1ec);
+			if (i2 < (unsigned char) *(unsigned char*) (ext2 + 0x163c)) {
 				goto bldloop;
 			}
 		}
@@ -643,19 +642,18 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		cur = *(int*) (st);
 		if (*(int*) (st + 4) < cur - 1) {
 			*(unsigned char*) (st + 0x34) |= 0x20;
-			sfr2 = *(char**) (st + 0x40) + cur * 0x58;
-			*(int*) (sfr2 - 0x38) = 0;
-			*(int*) (sfr2 - 0x34) = 0;
-			*(int*) (sfr2 - 0x30) = 0;
-			*(int*) (sfr2 - 0x80) = 0;
-			*(int*) (sfr2 - 0x7c) = 0;
-			*(int*) (sfr2 - 0x78) = 0;
-			*(int*) (sfr2 - 0x18) = 0;
-			*(int*) (sfr2 - 0x14) = 0;
-			*(int*) (sfr2 - 0x10) = 0;
-			*(int*) (sfr2 - 0x64) = 0;
-			*(int*) (sfr2 - 0x60) = 0;
-			*(int*) (sfr2 - 0x5c) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x38) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x34) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x30) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x80) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x7c) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x78) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x18) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x14) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x10) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x64) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x60) = 0;
+			*(int*) (*(char**) (st + 0x40) + *(int*) (st) * 0x58 - 0x5c) = 0;
 		}
 	}
 

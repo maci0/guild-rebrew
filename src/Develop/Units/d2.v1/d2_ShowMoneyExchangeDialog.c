@@ -121,23 +121,24 @@ void d2_ResetSelectedControl(void);
 /* ADDRESS: GOLDDE 0x0058a6e0 */
 int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 {
-	int v1, v2, v3, v4, v5, v6, v7, dialogId;
-	int v17, v18, v19;
+	int v7;
+	int v1, v2, v3, v4, v5, v6, dialogId;
+	int v17;
 	int e0, e1, e2, e3, e4;
 	int h1, h2;
-	int v15, v16, v28, v29, v30, v31;
+	int v15, v16, v28, v30, v31, v29;
 	Lrow ownRows[16];
 	Lrow globRows[16];
 	char buf[256];
 	float value, fee, factor;
 
 	v7 = 0;
-	v31 = 0;
+	v31 = v7;
 	do {
-		*(int*)((char*)ownRows + v7) = -1;
-		*(int*)((char*)ownRows + v7 + 0xc) = 0;
-		*(int*)((char*)globRows + v7) = -1;
-		*(int*)((char*)globRows + v7 + 0xc) = 0;
+		*(int*) ((char*) ownRows + v7) = -1;
+		*(int*) ((char*) ownRows + v7 + 0xc) = 0;
+		*(int*) ((char*) globRows + v7) = -1;
+		*(int*) ((char*) globRows + v7 + 0xc) = 0;
 		v7 += 0x1c;
 	} while (v7 < 0x1c0);
 	dialogId = d2_LoadForm(0, 0, EXCH_FORM);
@@ -146,35 +147,44 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 	e3 = d2_GetWindowListItem(dialogId, 0, 3);
 	e1 = d2_GetWindowListItem(dialogId, 0, 1);
 	e0 = d2_GetWindowListItem(dialogId, 0, 0);
-	e4 = d2_GetWindowListItem(dialogId, 0, 4);
+	v7 = d2_GetWindowListItem(dialogId, 0, 4);
+	e4 = v7;
 	d2_SetForm(dialogId, 0);
 	EXCH_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
 	d2_SetForm(dialogId, 0);
-	h1 = d2_ShowTxt((EXCH_X(e1) - EXCH_WINDOW_X) + 2,
-		(EXCH_HEIGHT(e1) - EXCH_WINDOW_Y) + 2
-			+ EXCH_Y(e1),
-		EXCH_EMPTY, d2_CurrentWindowId);
-	h2 = d2_ShowTxt((EXCH_X(e2) - EXCH_WINDOW_X) + 2,
-		(EXCH_HEIGHT(e2) - EXCH_WINDOW_Y) + 2
-			+ EXCH_Y(e2),
-		EXCH_EMPTY, d2_CurrentWindowId);
+	h1 = d2_ShowTxt(
+		(EXCH_X(e1) - EXCH_WINDOW_X) + 2,
+		(EXCH_HEIGHT(e1) - EXCH_WINDOW_Y) + 2 + EXCH_Y(e1),
+		EXCH_EMPTY,
+		d2_CurrentWindowId
+	);
+	h2 = d2_ShowTxt(
+		(EXCH_X(e2) - EXCH_WINDOW_X) + 2,
+		(EXCH_HEIGHT(e2) - EXCH_WINDOW_Y) + 2 + EXCH_Y(e2),
+		EXCH_EMPTY,
+		d2_CurrentWindowId
+	);
 	EXCH_FONT(h1) = 0x54;
 	EXCH_FONT(h2) = 0x54;
 	EXCH_VALUE54(e4) = 1;
 	d2_SetForm(dialogId, 0);
 
 #if defined(REBREW_GOLD)
-    v7 = d2_CurrentWindowId * 964;
+	v7 = d2_CurrentWindowId * 964;
 #endif
-    EXCH_MARGIN(0) = 0xe;
+	EXCH_MARGIN(0) = 0xe;
 	EXCH_MARGIN(4) = 0x18;
 	EXCH_MARGIN(8) = 0xe;
 	EXCH_MARGIN(12) = 0xe;
 	d2_SetForm(dialogId, 1);
 	io_AppendText((char*) (0x18f5));
 	d2_SetForm(dialogId, 2);
-	io_AppendText((char*) (0x18f6), a0->f_69.s32,
-		*(unsigned short*)(gm_ActiveTownIndex * 0x2f4 + EXCH_REGIONS) * 2 + 0x9a8, a0->f_6d);
+	io_AppendText(
+		(char*) (0x18f6),
+		a0->f_69.s32,
+		*(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + EXCH_REGIONS) * 2 + 0x9a8,
+		a0->f_6d
+	);
 	d2_SetMouseTooltip(EXCH_TOOLTIP);
 	d2_SetOverlayAnimation(0, 0);
 	v29 = -1;
@@ -183,12 +193,15 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 			if (CountDisplayCounters()) {
 				EXCH_CLEAR();
 				for (v15 = 0; v15 < 0x1c0; v15 += 0x1c) {
-					if (*(int*)((char*)ownRows + v15) != -1)
-						d2_SetElementValue(*(int*)((char*)ownRows + v15), 0, 0, 0);
-					if (*(int*)((char*)globRows + v15) != -1)
-						d2_SetElementValue(*(int*)((char*)globRows + v15), 0, 0, 0);
+					if (*(int*) ((char*) ownRows + v15) != -1) {
+						d2_SetElementValue(*(int*) ((char*) ownRows + v15), 0, 0, 0);
+					}
+					if (*(int*) ((char*) globRows + v15) != -1) {
+						d2_SetElementValue(*(int*) ((char*) globRows + v15), 0, 0, 0);
+					}
 				}
-			} else {
+			}
+			else {
 				d2_DialogCloseRequested = 1;
 			}
 		}
@@ -200,46 +213,50 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 					io_FormatTextBuffer(buf, 0x18fa, ownRows[v29].x14, ownRows[v29].val * 2 + 0x9a8);
 					d2_SetMouseTooltip(buf);
 				}
-				v31 = 1;
+				v6 = 0x4f8;
 				v30 = v29;
-				d2_SetElementImage(e4, 0x4f8);
+				v31 = 1;
 				goto label_image_done;
 			}
 		}
 		v29 = d2_PopulateInventoryGrid(EXCH_PLAYER_LIST, globRows, dialogId, 4, 1);
 		if (v29 == -1) {
-			v30 = -1;
+			v30 = v29;
 			v31 = 0;
 			d2_SetMouseTooltip(EXCH_TOOLTIP);
 			d2_SetElementImage(e4, 0x4f7);
-		} else {
-			if (!EXCH_HOVER || !v31) {
-				io_FormatTextBuffer(buf, 0x18f8, globRows[v29].x14, globRows[v29].val * 2 + 0x9a8);
-				d2_SetMouseTooltip(buf);
-			}
-			v31 = 2;
-			v30 = v29;
-			d2_SetElementImage(e4, 0x4f9);
+			goto label_counts;
 		}
+		if (!EXCH_HOVER || !v31) {
+			io_FormatTextBuffer(buf, 0x18f8, globRows[v29].x14, globRows[v29].val * 2 + 0x9a8);
+			d2_SetMouseTooltip(buf);
+		}
+		v6 = 0x4f9;
+		v30 = v29;
+		v31 = 2;
 	label_image_done:
+		d2_SetElementImage(e4, v6);
+	label_counts:
 		v15 = d2_CountActiveListRows(ownRows);
 		v16 = d2_CountActiveListRows(globRows);
-		if (!(v15 > 4)) {
+		if (v15 <= 4) {
 			EXCH_VISIBLE(e1, 0);
 			EXCH_VISIBLE(e0, 0);
 			EXCH_VISIBLE(h1, 0);
-		} else {
+		}
+		else {
 			EXCH_VISIBLE(e1, 1);
 			EXCH_VISIBLE(e0, 1);
 			EXCH_VISIBLE(h1, 1);
 			itoa(v15, buf, 10);
 			d2_SetLabelText(h1, buf);
 		}
-		if (!(v16 > 4)) {
+		if (v16 <= 4) {
 			EXCH_VISIBLE(e2, 0);
 			EXCH_VISIBLE(e3, 0);
 			EXCH_VISIBLE(h2, 0);
-		} else {
+		}
+		else {
 			EXCH_VISIBLE(e2, 1);
 			EXCH_VISIBLE(e3, 1);
 			EXCH_VISIBLE(h2, 1);
@@ -250,13 +267,16 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 			if (d2_CurrentElementId == e2) {
 				d2_SetForm(dialogId, 4);
 				d2_ScrollWindow(0, -0x4c, d2_CurrentWindowId);
-			} else if (d2_CurrentElementId == e3) {
+			}
+			else if (d2_CurrentElementId == e3) {
 				d2_SetForm(dialogId, 4);
 				d2_ScrollWindow(0, 0x4c, d2_CurrentWindowId);
-			} else if (d2_CurrentElementId == e1) {
+			}
+			else if (d2_CurrentElementId == e1) {
 				d2_SetForm(dialogId, 5);
 				d2_ScrollWindow(0, -0x4c, d2_CurrentWindowId);
-			} else if (d2_CurrentElementId == e0) {
+			}
+			else if (d2_CurrentElementId == e0) {
 				d2_SetForm(dialogId, 5);
 				d2_ScrollWindow(0, 0x4c, d2_CurrentWindowId);
 			}
@@ -266,20 +286,29 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 			if (v16 != -1) {
 				v2 = globRows[v16].val;
 				v3 = ownRows[v30].val;
-				if (v2 != v3) {
+				if (v2 == v3) {
+					d2_SetMouseTooltip(EXCH_SAME_CURRENCY);
+				}
+				else {
 					v4 = ownRows[v30].x14;
 					factor = (a0->f_6d * 0.01);
 					value = gm_TradeUnitsToAmount(v4, v3);
 					if (gm_LocalPlayerSlot != a0->slot_index.u16) {
 						fee = value * factor;
 						v17 = gm_TradeUnitsToAmount(1, v3);
-						if (!((float) v17 < fee)) fee = gm_TradeUnitsToAmount(1, v3);
-					} else fee = 0.0f;
+						if (!((float) v17 < fee)) {
+							fee = gm_TradeUnitsToAmount(1, v3);
+						}
+					}
+					else {
+						fee = 0.0f;
+					}
 					v17 = gm_TradeUnitsToAmount(globRows[v16].x18, v2);
 					if ((float) v17 < value) {
 						io_FormatTextBuffer(buf, 0x18fd, v2 * 2 + 0x9a8);
 						d2_SetMouseTooltip(buf);
-					} else {
+					}
+					else {
 						v28 = value;
 						v17 = gm_TradeUnitsToAmount(v4, v3);
 						cm_SendLogAction(EXCH_LOG);
@@ -288,34 +317,53 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 						cm_SendSellObjekt(-1, a0->entity_id.s32, v3, v17, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(a0->entity_id.s32, -1, v2, (v17 + fee), gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(EXCH_LOG);
-						while (!cm_GetCommandStatus(v5)) main_RunFrameLoop(0, 0x677c7);
+						while (!cm_GetCommandStatus(v5)) {
+							main_RunFrameLoop(0, 0x677c7);
+						}
 						d2_PopulateInventoryGrid(EXCH_PLAYER_LIST, globRows, dialogId, 4, 1);
 						d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
 						d2_ShowStatusBanner(EXCH_SUCCESS);
 						EXCH_CLEAR();
 						for (v15 = 0; v15 < 0x1c0; v15 += 0x1c) {
-							if (*(int*)((char*)ownRows + v15) != -1) d2_SetElementValue(*(int*)((char*)ownRows + v15), 0, 0, 0);
-							if (*(int*)((char*)globRows + v15) != -1) d2_SetElementValue(*(int*)((char*)globRows + v15), 0, 0, 0);
+							if (*(int*) ((char*) ownRows + v15) != -1) {
+								d2_SetElementValue(*(int*) ((char*) ownRows + v15), 0, 0, 0);
+							}
+							if (*(int*) ((char*) globRows + v15) != -1) {
+								d2_SetElementValue(*(int*) ((char*) globRows + v15), 0, 0, 0);
+							}
 						}
 					}
-				} else d2_SetMouseTooltip(EXCH_SAME_CURRENCY);
+				}
 			}
-		} else if (v31 == 2) {
+		}
+		else if (v31 == 2) {
 			v16 = d2_FindSelectedListRow(ownRows);
 			if (v16 != -1) {
 				v2 = ownRows[v16].val;
 				v3 = globRows[v30].val;
-				if (v3 != v2) {
+				if (v3 == v2) {
+					d2_ShowStatusBanner(EXCH_SAME_CURRENCY);
+				}
+				else {
 					v4 = globRows[v30].x14;
 					v1 = ownRows[v16].x18 < v4 ? ownRows[v16].x18 : v4;
 					value = gm_TradeUnitsToAmount(v1, v2);
 					if (gm_LocalPlayerSlot != a0->slot_index.u16) {
 						fee = (a0->f_6d * 0.01 * value);
 						v17 = gm_TradeUnitsToAmount(1, v3);
-						if (!((float) v17 < fee)) fee = gm_TradeUnitsToAmount(1, v3);
-					} else fee = 0.0f;
+						if (!((float) v17 < fee)) {
+							fee = gm_TradeUnitsToAmount(1, v3);
+						}
+					}
+					else {
+						fee = 0.0f;
+					}
 					v17 = gm_TradeUnitsToAmount(globRows[v30].x18, v3);
-					if (!((float) v17 < value)) {
+					if ((float) v17 < value) {
+						io_FormatTextBuffer(buf, 0x18fd, v2 * 2 + 0x9a8);
+						d2_ShowStatusBanner(buf);
+					}
+					else {
 						gm_TradeUnitsToAmount(v1, v3);
 						cm_SendLogAction(EXCH_LOG);
 						v28 = value;
@@ -325,20 +373,23 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 						cm_SendSellObjekt(-1, a0->entity_id.s32, v2, v17, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(a0->entity_id.s32, -1, v3, v28, gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(EXCH_LOG);
-						while (!cm_GetCommandStatus(v5)) main_RunFrameLoop(0, 0x677c7);
+						while (!cm_GetCommandStatus(v5)) {
+							main_RunFrameLoop(0, 0x677c7);
+						}
 						d2_PopulateInventoryGrid(EXCH_PLAYER_LIST, globRows, dialogId, 4, 1);
 						d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
 						d2_ShowStatusBanner(EXCH_SUCCESS);
 						EXCH_CLEAR();
 						for (v15 = 0; v15 < 0x1c0; v15 += 0x1c) {
-							if (*(int*)((char*)ownRows + v15) != -1) d2_SetElementValue(*(int*)((char*)ownRows + v15), 0, 0, 0);
-							if (*(int*)((char*)globRows + v15) != -1) d2_SetElementValue(*(int*)((char*)globRows + v15), 0, 0, 0);
+							if (*(int*) ((char*) ownRows + v15) != -1) {
+								d2_SetElementValue(*(int*) ((char*) ownRows + v15), 0, 0, 0);
+							}
+							if (*(int*) ((char*) globRows + v15) != -1) {
+								d2_SetElementValue(*(int*) ((char*) globRows + v15), 0, 0, 0);
+							}
 						}
-					} else {
-						io_FormatTextBuffer(buf, 0x18fd, v2 * 2 + 0x9a8);
-						d2_ShowStatusBanner(buf);
 					}
-				} else d2_ShowStatusBanner(EXCH_SAME_CURRENCY);
+				}
 			}
 		}
 	} while (main_RunFrameLoop(d2_ShowMoneyExchangeDialog, 0x677c7));

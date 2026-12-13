@@ -50,61 +50,67 @@ int sb_InitializeVoicePlayback(int* voice, int fade_in, int limit)
 	type = *(unsigned char*) (ent + 0x36);
 	if (type == 1) {
 		entry = (char*) *(int*) (ent + 0x38);
-	} else if (type == 2) {
+	}
+	else if (type == 2) {
 		p2 = (int*) *(int*) (ent + 0x38);
 		if ((*(unsigned char*) ((char*) voice + 0x14) & 4) != 0) {
 			index = voice[8];
-		} else {
+		}
+		else {
 			index = rand() % p2[0];
 		}
-		entry = (char*) p2[1] + index * 0xc;
-	} else {
+		entry = (char*) (index * 0xc + p2[1]);
+	}
+	else {
 		result = -1;
 		goto done;
 	}
 	type = *(unsigned char*) entry;
 	if (type == 1) {
-		#if defined(REBREW_GOLD)
-        v = 0x5f8310;
+#if defined(REBREW_GOLD)
+		v = 0x5f8310;
 #else
-        v = 0x678fb8;
+		v = 0x678fb8;
 #endif
-	} else if (type == 2) {
-		#if defined(REBREW_GOLD)
-        v = 0x5f8308;
+	}
+	else if (type == 2) {
+#if defined(REBREW_GOLD)
+		v = 0x5f8308;
 #else
-        v = 0x678fb0;
+		v = 0x678fb0;
 #endif
-	} else {
+	}
+	else {
 		result = -1;
 		goto done;
 	}
 	if (msx_SetSampleData(*voice, v, *(int*) (entry + 8), *(int*) (entry + 4)) == -1) {
 		result = -1;
-		goto done;
 	}
-	if (fade_in == 0) {
-		msx_SetSampleVolume(*voice, voice[9]);
-	} else {
-		voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4
-			+ gm_GameTicks;
-		voice[5] |= 1;
-		msx_SetSampleVolume(*voice, 0);
+	else {
+		if (fade_in != 0) {
+			voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+			voice[5] |= 1;
+			msx_SetSampleVolume(*voice, 0);
+		}
+		else {
+			msx_SetSampleVolume(*voice, voice[9]);
+		}
+		msx_SetSamplePan(*voice, voice[10]);
+		if ((*(unsigned char*) ((char*) voice + 0x14) & 4) == 0 && limit != 0) {
+			msx_SetSampleLoopCount(*voice, 1);
+			voice[7] = 0;
+			voice[6] = limit;
+		}
+		else {
+			msx_SetSampleLoopCount(*voice, voice[3]);
+			voice[6] = 0;
+		}
+		stamp = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
+		((int*) voice[1])[0xf] = voice[2] = stamp;
+		voice[5] &= ~8;
+		msx_StartSample(*voice);
 	}
-	msx_SetSamplePan(*voice, voice[10]);
-	if ((*(unsigned char*) ((char*) voice + 0x14) & 4) == 0 && limit != 0) {
-		msx_SetSampleLoopCount(*voice, 1);
-		voice[7] = 0;
-		voice[6] = limit;
-	} else {
-		msx_SetSampleLoopCount(*voice, voice[3]);
-		voice[6] = 0;
-	}
-	stamp = (gm_GameTicks * 2 + gm_GameTicks) * 4
-		+ gm_GameTicks;
-	((int*) voice[1])[0xf] = voice[2] = stamp;
-	voice[5] &= ~8;
-	msx_StartSample(*voice);
 done:
 	return result;
 }

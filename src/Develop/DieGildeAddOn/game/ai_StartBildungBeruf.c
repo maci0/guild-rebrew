@@ -49,7 +49,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 
 	int cands[5];
 	int marks[5];
-	int frame[0x88];
+	int frame[0x87];
 
 	(void) unused;
 	best1 = 0;
@@ -136,7 +136,12 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 			extra.values[loop] = 0xfc;
 		}
 		r = gm_CheckPrivilege(cands[loop], obj, frame);
-		bonus = (r & 2) ? -1.0f : 0.0f;
+		if ((r & 2) != 0) {
+			bonus = -1.0f;
+		}
+		else {
+			bonus = 0.0f;
+		}
 		if ((unsigned char) obj[loop + 0x80] < 0x2a) {
 			costs[loop] = 1;
 		}
@@ -159,11 +164,11 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		if (costs[loop] > *(unsigned int*) (obj + 0x194)) {
 			marks[loop] = 0;
 		}
-		else if ((float) (unsigned char) obj[loop + 0x80] != 252.0f) {
-			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
+		else if ((float) (unsigned char) obj[loop + 0x80] == 252.0f) {
+			marks[loop] = 0;
 		}
 		else {
-			marks[loop] = 0;
+			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
 		}
 	}
 	r = marks[idx2] + marks[idx1];
@@ -186,7 +191,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		return r;
 	}
 	if (r != 0) {
-		if (((r == 2) ? (unsigned short) gm_RandomMod(r) : marks[idx1]) == 0) {
+		if ((r == 2 ? (unsigned short) gm_RandomMod(r) : marks[idx2]) == 0) {
 			idx1 = idx2;
 		}
 		if (obj[2] == 3) {

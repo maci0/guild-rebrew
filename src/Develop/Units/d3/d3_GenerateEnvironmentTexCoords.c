@@ -45,8 +45,8 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 			for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 				if (vertex[0x4d] != 0) {
 					reflected[0] = ((float) (*(unsigned char**) (frame + 0xb8))[i * 3] - 128.0f) * 0.007843138f;
-					reflected[2] = ((float) (*(unsigned char**) (frame + 0xb8))[i * 3 + 2] - 128.0f) * 0.007843138f;
 					reflected[1] = ((float) (*(unsigned char**) (frame + 0xb8))[i * 3 + 1] - 128.0f) * 0.007843138f;
+					reflected[2] = ((float) (*(unsigned char**) (frame + 0xb8))[i * 3 + 2] - 128.0f) * 0.007843138f;
 					nx = matrix[8] * reflected[2] + matrix[4] * reflected[1] + matrix[0] * reflected[0];
 					ny = matrix[9] * reflected[2] + matrix[5] * reflected[1] + matrix[1] * reflected[0];
 					nz = matrix[10] * reflected[2] + matrix[6] * reflected[1] + matrix[2] * reflected[0];
@@ -67,9 +67,9 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 		if (vertex[0x4d] != 0) {
 			normal = *(float**) (vertex + 0x48);
-			nx = matrix[0] * normal[3] + matrix[8] * normal[5] + matrix[4] * normal[4];
-			ny = matrix[1] * normal[3] + matrix[9] * normal[5] + matrix[5] * normal[4];
-			nz = matrix[2] * normal[3] + matrix[10] * normal[5] + matrix[6] * normal[4];
+			nx = (matrix[0] * normal[3] + matrix[8] * normal[5]) + matrix[4] * normal[4];
+			ny = (matrix[1] * normal[3] + matrix[9] * normal[5]) + matrix[5] * normal[4];
+			nz = (matrix[2] * normal[3] + matrix[10] * normal[5]) + matrix[6] * normal[4];
 			factor = (nx * *(float*) vertex + ny * *(float*) (vertex + 4) + nz * *(float*) (vertex + 8)) * -2.0f;
 			reflected[0] = factor * nx + *(float*) vertex;
 			reflected[1] = factor * ny + *(float*) (vertex + 4);

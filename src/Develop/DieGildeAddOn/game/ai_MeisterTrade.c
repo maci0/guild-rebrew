@@ -256,7 +256,7 @@ int ai_MeisterTrade(char* o, char* bld)
 			continue;
 		}
 		qty = pr->id;
-		if (gm_GetStorageSlotCapacity(bld, qty) / 3 >= pr->qty28) {
+		if (pr->qty28 <= gm_GetStorageSlotCapacity(bld, qty) / 3) {
 			continue;
 		}
 		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *(((ENTITY_SLOT*) o)->home_building.p)].category ==
@@ -283,7 +283,7 @@ int ai_MeisterTrade(char* o, char* bld)
 				tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
 				if (*(unsigned char*) (MEISTER_TRADE_ADDR_7F4CA2 + tp->slot_index.u16 * 0x21c) == 6) {
 					fr = hp_GetProdSellPriceFactor((char*) tp);
-					if (!(fr > gm_GetSeasonPrice(t->id, gm_ActiveTownIndex) / eval_ObjektPreis2Credits(t->id, 100))) {
+					if (fr <= gm_GetSeasonPrice(t->id, gm_ActiveTownIndex) / eval_ObjektPreis2Credits(t->id, 100)) {
 						t->qty44 = t->qty3c;
 						if (o == ai_CurrentMeisterBuilding) {
 							sprintf(
@@ -297,7 +297,7 @@ int ai_MeisterTrade(char* o, char* bld)
 				}
 				else {
 					fr = eval_ObjektPreis2Credits(t->id, 100) / gm_GetSeasonPrice(t->id, gm_ActiveTownIndex);
-					if (!(fr >= flt_1_0) && fr <= gm_RandomFloat01() * flt_1_25 + 0.25) {
+					if (fr < flt_1_0 && fr <= gm_RandomFloat01() * flt_1_25 + 0.25) {
 						t->qty44 = t->qty3c;
 						if (o == ai_CurrentMeisterBuilding) {
 							sprintf(
@@ -338,13 +338,12 @@ int ai_MeisterTrade(char* o, char* bld)
 					continue;
 				}
 				price = (int) gm_GetSeasonPrice(t->id, gm_ActiveTownIndex);
-				slot = price;
 				j = 0x7d00 / price;
 				if (j < 1) {
 					j = 1;
 				}
 				t->qty44 = j < t->qty3c ? j : t->qty3c;
-				tmp += slot * j;
+				tmp += price * j;
 				if (o == ai_CurrentMeisterBuilding) {
 					sprintf(
 						v.line,
@@ -366,16 +365,14 @@ int ai_MeisterTrade(char* o, char* bld)
 				if (t->qty3c <= tmp) {
 					continue;
 				}
-				t->qty44 = t->qty3c / 4;
-				if (t->qty44 < 5) {
-					t->qty44 = 5;
+				price = t->qty3c / 4;
+				if (price < 5) {
+					price = 5;
 				}
-				if (t->qty44 <= t->qty3c) {
-					/* keep */
+				if (price > t->qty3c) {
+					price = t->qty3c;
 				}
-				else {
-					t->qty44 = t->qty3c;
-				}
+				t->qty44 = price;
 				if (o == ai_CurrentMeisterBuilding) {
 					sprintf(
 						v.line,
@@ -419,8 +416,9 @@ int ai_MeisterTrade(char* o, char* bld)
 	}
 
 	tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
-	type = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) tp->type.c].category;
-	if (type == 0xd || type == 0xb || type == 0xc) {
+	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) tp->type.c].category == 0xd ||
+		((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) tp->type.c].category == 0xb ||
+		((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) tp->type.c].category == 0xc) {
 		/* 0x0420-0x04b7: drop town requests already being handled */
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			t = (Town*) TOWN_STOCK_TABLE_BASE + i;
@@ -1000,17 +998,16 @@ next_request:
 		}
 	}
 
-tail:
-	{
-		BUILDING_RECORD* tpx = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
-		char* nx = (char*) gm_QueryEntities(tpx->f_5d.s32, 3, 6, 4, 0x1d, 3, tpx->slot_index.u16);
+tail: {
+	BUILDING_RECORD* tpx = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
+	char* nx = (char*) gm_QueryEntities(tpx->f_5d.s32, 3, 6, 4, 0x1d, 3, tpx->slot_index.u16);
 
-		if (nx != ((char*) r)) {
-			while (gm_NextEntityQueryMatch() != ((char*) r)) {
-				;
-			}
+	if (nx != ((char*) r)) {
+		while (gm_NextEntityQueryMatch() != ((char*) r)) {
+			;
 		}
-		r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 	}
+	r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+}
 	goto next_request;
 }

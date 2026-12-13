@@ -20,9 +20,11 @@ void d3_ScaleSurface(void* destination, void* source)
 	unsigned int src_dim;
 	unsigned int row_bytes;
 	unsigned int y;
+	char* src_ptr;
+	char* dst_ptr;
 
-	dst = (unsigned int*) destination;
 	src = (unsigned int*) source;
+	dst = (unsigned int*) destination;
 	bpp = src[0x15];
 	if (bpp != dst[0x15]) {
 		return;
@@ -55,15 +57,20 @@ void d3_ScaleSurface(void* destination, void* source)
 	if (dst_dim == src_dim) {
 		if (pal != 0) {
 			row_bytes = src_dim;
-		} else if (bpp == 16) {
-			row_bytes = src_dim * 2;
-		} else if (bpp == 24) {
+		}
+		else if (bpp == 16) {
+			row_bytes = src_dim + src_dim;
+		}
+		else if (bpp == 24) {
 			row_bytes = src_dim * 3;
-		} else if (bpp == 32) {
+		}
+		else if (bpp == 32) {
 			row_bytes = src_dim * 4;
 		}
-		for (y = 0; y < dst[3]; y++) {
-			memcpy((char*) dst[9] + dst[4] * y, (char*) src[9] + src[4] * y, row_bytes);
+		for (y = 0; y < dst_dim; y++) {
+			src_ptr = (char*) src[9] + src[4] * y;
+			dst_ptr = (char*) dst[9] + dst[4] * y;
+			memcpy(dst_ptr, src_ptr, row_bytes);
 		}
 		return;
 	}

@@ -76,14 +76,15 @@ void d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int 
 				unsigned char* out;
 				i = 1;
 				ym = yy & mask;
-				f3 = (base[((ym + step) & mask) * w + xx] - base[((ym - step) & mask) * w + xx]);
+				j = yy;
 				y2 = (yy + step) & mask;
 				f1 = base[ym * w + xx];
 				f2 = base[y2 * w + xx];
+				f3 = (base[((ym + step) & mask) * w + xx] - base[((ym - step) & mask) * w + xx]);
 				out = base + (yy + 1) * w + xx;
 				f4 = (base[((y2 + step) & mask) * w + xx] - base[((y2 - step) & mask) * w + xx]);
 				t = inv;
-				j = yy + 1;
+				j++;
 				if (i < step) {
 					do {
 						if (j >= w) {
@@ -118,32 +119,30 @@ void d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int 
 		int i;
 		int xm;
 		int x2;
-		xx = x;
-		if (xx < x1) {
-			do {
-				idx = xx;
-				xx += step;
-				xm = idx & mask;
-				x2 = xx & mask;
-				f1 = base[rowbase + xm];
-				f2 = base[rowbase + x2];
-				f3 = (base[rowbase + ((xm + step) & mask)] - base[rowbase + ((xm - step) & mask)]);
-				f4 = (base[rowbase + ((x2 + step) & mask)] - base[rowbase + ((x2 - step) & mask)]);
-				t = inv;
-				if (i < step) {
-					do {
-						if (idx + i >= w) {
-							break;
-						}
-						if (idx + i >= 0) {
-							v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
-							base[rowbase + i + idx] = (int) v;
-						}
-						t += inv;
-						i++;
-					} while (i < step);
-				}
-			} while (xx < x1);
+		for (xx = x; x1 > xx;) {
+			yy = xx;
+			xm = xx & mask;
+			xx += step;
+			x2 = xx & mask;
+			f1 = base[rowbase + xm];
+			f2 = base[rowbase + x2];
+			f3 = (base[rowbase + ((xm + step) & mask)] - base[rowbase + ((xm - step) & mask)]);
+			f4 = (base[rowbase + ((x2 + step) & mask)] - base[rowbase + ((x2 - step) & mask)]);
+			t = inv;
+			i = 1;
+			if (1 < step && step > i) {
+				do {
+					if (w <= yy + i) {
+						break;
+					}
+					if (yy + i >= 0) {
+						v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
+						base[rowbase + (yy + i)] = (int) v;
+					}
+					t += inv;
+					i++;
+				} while (i < step);
+			}
 		}
 		rowbase += w;
 		rows--;

@@ -164,7 +164,16 @@ int d3_LockSurface(unsigned int surf, int flags);
 void d3_UnlockSurface(unsigned int surf);
 void d3_BuildTextureMipMaps(unsigned int surf, int a);
 
-void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* lodMap, float* lightDir, float* lightPos, void* lightObj, int* decal)
+void d3_RenderObjectShadowMap(
+	void* obj,
+	void* ctx,
+	unsigned int* meshBuf,
+	int* lodMap,
+	float* lightDir,
+	float* lightPos,
+	void* lightObj,
+	int* decal
+)
 {
 	int tex;
 	float planeY;
@@ -199,22 +208,33 @@ void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* 
 		maxX = pt[0] + 16.0f;
 		minZ = pt[2] - 16.0f;
 		maxZ = pt[2] + 16.0f;
-	} else {
-		(*(void (**)(void*, unsigned int*, int)) (meshBuf[4] + 0x1f0))(obj, meshBuf, ((int*) obj)[0x7b] + 8);
+	}
+	else {
+		(*(void (**)(void*, unsigned int*, int))(meshBuf[4] + 0x1f0))(obj, meshBuf, ((int*) obj)[0x7b] + 8);
 		((unsigned char*) obj)[0x210] |= 0x10;
 		v = (float*) meshBuf[0];
 		if (((unsigned char*) lightObj)[0x211] & 0x10) {
+			t = 1.0 / -(double) lightDir[1];
 			for (i = 0; i < (int) meshBuf[2]; i++, v += 0x14) {
-				t = ((double) v[1] - (double) planeY) * (1.0 / -(double) lightDir[1]);
+				t = ((double) v[1] - (double) planeY) * t;
 				v[0] = (t * (double) lightDir[0] + (double) v[0]);
 				v[1] = (t * (double) lightDir[1] + (double) v[1]);
 				v[2] = (t * (double) lightDir[2] + (double) v[2]);
-				if (!(minZ < v[2])) minZ = v[2];
-				if (maxZ <= v[2]) maxZ = v[2];
-				if (!(minX < v[0])) minX = v[0];
-				if (maxX <= v[0]) maxX = v[0];
+				if (!(minZ < v[2])) {
+					minZ = v[2];
+				}
+				if (maxZ < v[2]) {
+					maxZ = v[2];
+				}
+				if (!(minX < v[0])) {
+					minX = v[0];
+				}
+				if (maxX < v[0]) {
+					maxX = v[0];
+				}
 			}
-		} else {
+		}
+		else {
 			for (i = 0; i < (int) meshBuf[2]; i++, v += 0x14) {
 				dx = lightPos[0] - v[0];
 				dy = lightPos[1] - v[1];
@@ -223,35 +243,48 @@ void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* 
 				v[0] = ((double) dx * t + (double) lightPos[0]);
 				v[1] = ((double) dy * t + (double) lightPos[1]);
 				v[2] = ((double) dz * t + (double) lightPos[2]);
-				if (!(minZ < v[2])) minZ = v[2];
-				if (maxZ <= v[2]) maxZ = v[2];
-				if (!(minX < v[0])) minX = v[0];
-				if (maxX <= v[0]) maxX = v[0];
+				if (!(minZ < v[2])) {
+					minZ = v[2];
+				}
+				if (maxZ < v[2]) {
+					maxZ = v[2];
+				}
+				if (!(minX < v[0])) {
+					minX = v[0];
+				}
+				if (maxX < v[0]) {
+					maxX = v[0];
+				}
 			}
 		}
 	}
-	a1 = maxX; if (a1 < 0.0) a1 = -a1;
-	a2 = minX; if (a2 < 0.0) a2 = -a2;
-	a3 = maxZ; if (a3 < 0.0) a3 = -a3;
-	a4 = minZ; if (a4 < 0.0) a4 = -a4;
-	adx = (double) maxX - (double) minX; if (adx < 0.0) adx = -adx;
-	adz = (double) maxZ - (double) minZ; if (adz < 0.0) adz = -adz;
-	if (a1 <= 16384.0 && a2 <= 16384.0 && a3 <= 16384.0 && a4 <= 16384.0 && adx <= 16384.0 && adz <= 16384.0) {
+	if (!((a1 = maxX) < 0.0 ? -a1 : a1) > 16384.0 && !((a2 = minX) < 0.0 ? -a2 : a2) > 16384.0 &&
+				!((a3 = maxZ) < 0.0 ? -a3 : a3) > 16384.0 && !((a4 = minZ) < 0.0 ? -a4 : a4) > 16384.0 &&
+				(adx = (double) maxX - (double) minX) >= 0.0
+			? !(adx > 16384.0)
+		: !(-adx > 16384.0) && (adz = (double) maxZ - (double) minZ) >= 0.0 ? !(adz > 16384.0)
+																			: !(adz > 16384.0)) {
 		decal[0x1b] = -1;
 		decal[3] = 0;
 		decal[4] = 0;
 		if (*(unsigned char*) 0xfb91f0 != 0) {
 			if (lodMap != 0 && *(char*) &decal[0x1f] == 0) {
 				decal[0x17] = (((double) minX - (double) ((float*) lodMap)[0x24]) / (double) ((float*) lodMap)[0x28]);
-				decal[0x18] = (((double) maxX - (double) ((float*) lodMap)[0x24]) / (double) ((float*) lodMap)[0x28] + 1.0);
+				decal[0x18] =
+					(((double) maxX - (double) ((float*) lodMap)[0x24]) / (double) ((float*) lodMap)[0x28] + 1.0);
 				decal[0x19] = (((double) maxZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e]);
-				decal[0x1a] = (((double) minZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e] + 1.0);
+				decal[0x1a] =
+					(((double) minZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e] + 1.0);
 				mapW = lodMap[0];
 				if (decal[0x17] < mapW && decal[0x18] >= 1 && decal[0x19] < mapW && decal[0x1a] >= 1) {
 					bx1 = decal[0x18];
-					if (bx1 > mapW - 1) bx1 = mapW - 1;
+					if (bx1 > mapW - 1) {
+						bx1 = mapW - 1;
+					}
 					by1 = decal[0x1a];
-					if (by1 > mapW - 1) by1 = mapW - 1;
+					if (by1 > mapW - 1) {
+						by1 = mapW - 1;
+					}
 					bx0 = decal[0x17] < 0 ? 0 : decal[0x17];
 					by0 = decal[0x19] < 0 ? 0 : decal[0x19];
 					decal[0x1c] = bx0 / lodMap[1];
@@ -277,11 +310,15 @@ void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* 
 						mask = ~(maxStep - 1);
 						decal[0x17] = ((unsigned int) decal[0x17] & mask);
 						v16 = decal[0x18];
-						if (v16 & (maxStep - 1)) v16 = (v16 + maxStep) & mask;
+						if (v16 & (maxStep - 1)) {
+							v16 = (v16 + maxStep) & mask;
+						}
 						decal[0x18] = v16;
 						decal[0x19] = ((unsigned int) decal[0x19] & mask);
 						v17 = decal[0x1a];
-						if (v17 & (maxStep - 1)) v17 = (v17 + maxStep) & mask;
+						if (v17 & (maxStep - 1)) {
+							v17 = (v17 + maxStep) & mask;
+						}
 						decal[0x1a] = v17;
 					}
 					decal[3] = lodMap[4];
@@ -297,13 +334,15 @@ void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* 
 					minZ = ((double) decal[0x19] * (double) ((float*) lodMap)[0x2e] + (double) ((float*) lodMap)[0x26]);
 					maxZ = ((double) decal[0x1a] * (double) ((float*) lodMap)[0x2e] + (double) ((float*) lodMap)[0x26]);
 				}
-			} else if (*(float**) 0x633df8 != 0 && *(char*) &decal[0x1f] == 0) {
+			}
+			else if (*(float**) 0x633df8 != 0 && *(char*) &decal[0x1f] == 0) {
 				smap = *(float**) 0x633df8;
 				decal[0x17] = (((double) minX - (double) smap[0]) / (double) smap[4]);
 				decal[0x18] = (((double) maxX - (double) smap[0]) / (double) smap[4] + 1.0);
 				decal[0x19] = (((double) maxZ - (double) smap[2]) / (double) smap[6]);
 				decal[0x1a] = (((double) minZ - (double) smap[2]) / (double) smap[6] + 1.0);
-				if (decal[0x17] < ((int*) smap)[8] && decal[0x18] >= 1 && decal[0x19] < ((int*) smap)[8] && decal[0x1a] >= 1) {
+				if (decal[0x17] < ((int*) smap)[8] && decal[0x18] >= 1 && decal[0x19] < ((int*) smap)[8] &&
+					decal[0x1a] >= 1) {
 					decal[3] = ((int*) smap)[10];
 					decal[4] = ((int*) smap)[8];
 					decal[10] = ((int*) smap)[4];
@@ -340,7 +379,8 @@ void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* 
 				*(int*) 0x1463590 = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
 				facePtr = meshBuf[1];
 				for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
-					((void (*)(int, unsigned int, unsigned int)) 0x45a870)(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
+					((void (*)(int, unsigned int, unsigned int)
+					) 0x45a870)(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
 				}
 				d3_UnlockSurface(*(unsigned int*) (tex + 0x60));
 				*(int*) 0x1463590 = 0;

@@ -146,22 +146,22 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 		b5 = ((flags & 0x100000) && (g_slot_table[off + 2] == 6 || g_slot_table[off + 2] == 7));
 		b4 = b5;
 		b5 = ((flags & 0x200000) && g_slot_table[off + 2] == 5);
-		b6 = ((flags & 0x400000) && g_slot_table[off + 2] != 5 && gm_IsNpcEntityState(g_slot_table + off) != 0);
 		b4 |= b5;
+		b6 = ((flags & 0x400000) && g_slot_table[off + 2] != 5 && gm_IsNpcEntityState(g_slot_table + off) != 0);
 		b4 |= b6;
 		b7 = ((*(unsigned int*) (p + 4) & 0x800000) && !g_slot_table[off + 2]);
-		if (!(b4 | b7)) {
+		if (!(b7 | b4)) {
 			return 0;
 		}
 	}
 	if (!*(int*) (p + 0x40)) {
 		goto ret1;
 	}
-	f = gm_CalcEntityFavor((int) (self & 0xffff), (int) (candidate & 0xffff), 1);
+	f = gm_CalcEntityFavor((int) (self & 0xffff), (int) idx, 1);
 	if (f < *(float*) (p + 0x44)) {
-		goto ret1;
-	}
-	if (f <= *(float*) (p + 0x48)) {
+		if (f > *(float*) (p + 0x48)) {
+			return 0;
+		}
 		goto ret1;
 	}
 	return 0;

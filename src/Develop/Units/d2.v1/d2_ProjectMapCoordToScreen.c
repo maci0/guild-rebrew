@@ -17,19 +17,21 @@ void d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 
 	t = (double) *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5;
 	a = ((*(int*) (obj + 8) - t) * flt_5_33);
-	b = ((*(int*) (obj + 0xc) - t) * flt_5_33);
+	b = (flt_5_33 * (*(int*) (obj + 0xc) - t));
 	v = fabs(a) / ((float) d2_CityMapWidth * 0.5f);
 	w = (float) fabs(b) / ((float) d2_CityMapHeight * 0.5f);
-	if (!(0.0f > a)) {
-		v = v * 51.0f + a;
-	} else {
+	if (a < 0.0f) {
 		v = a - v * 51.0f;
 	}
-	if (!(b < 0.0f)) {
-		w = w * 51.0f + b;
-	} else {
+	else {
+		v = v * 51.0f + a;
+	}
+	if (b < 0.0f) {
 		w = b - w * 51.0f;
 	}
-	*(float*) (obj + 0x10) = (float) offsetX + ((float) d2_CityMapWidth * 0.5f + v);
+	else {
+		w = w * 51.0f + b;
+	}
+	*(float*) (obj + 0x10) = (float) offsetX + (float) d2_CityMapWidth * 0.5f + v;
 	*(float*) (obj + 0x14) = (float) d2_CityMapHeight * 0.5f + (float) offsetY + w;
 }

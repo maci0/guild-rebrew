@@ -38,104 +38,112 @@ extern int d2_RadioGroupItems[1];
 /* ADDRESS: GOLDDE 0x0059c180 */
 void d2_ShowNewCartDialog(int sourceObj)
 {
-    int choiceIndex;
-    int confirmButton;
-    int groupId;
-    int groupOffset;
-    int optionButtons[3];
-    char messageBuf[512];
-    char confirmBuf[1024];
-    int h;
-    int i;
-    int priceValue;
-    ENTITY_TABLE_ENTRY* v;
+	int choiceIndex;
+	int confirmButton;
+	int groupId;
+	volatile int groupOffset;
+	int optionButtons[3];
+	char messageBuf[512];
+	char confirmBuf[1024];
+	int h;
+	int i;
+	int priceValue;
+	ENTITY_TABLE_ENTRY* v;
 
-    choiceIndex = 0;
-    if (gm_CollectEntityCarts(sourceObj, 0) >= 3)
-    {
-        io_FormatTextBuffer(messageBuf, (char *)0xf1, 3);
-        d2_ShowModalMessageBox(messageBuf, 0);
-        return;
-    }
-    h = d2_LoadForm(0, 0, (char *)ADDR_6AC354);
-    d2_CenterDialogWindows(h);
-    d2_SetForm(h, 2);
-    io_AppendText((char*) (0xd8));
-    optionButtons[0] = d2_GetWindowListItem(h, 1, 0);
-    optionButtons[1] = d2_GetWindowListItem(h, 1, 1);
-    optionButtons[2] = d2_GetWindowListItem(h, 1, 2);
-    d2_SetForm(h, 0);
-    d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x741);
-    d2_SetForm(h, 3);
-    confirmButton = d2_GetWindowListItem(h, 3, io_AppendText((char*) (0xdb)));
-    groupId = d2_CreateRadioGroup(3, optionButtons[0], optionButtons[1], optionButtons[2]);
-    d2_SelectRadioGroup(groupId, 0);
-    groupOffset = 35 * groupId;
-    do
-    {
-        if (d2_DialogButtonAction >= 0x5e2 && d2_DialogButtonAction <= 0x5e4)
-        {
-            for (i = 0; i < 3; i++)
-            {
-                if (d2_CurrentElementId == optionButtons[i])
-                    choiceIndex = i;
-            }
-        }
-        else if (d2_DialogButtonAction ==
+	choiceIndex &= 0;
+	if (gm_CollectEntityCarts(sourceObj, 0) >= 3) {
+		io_FormatTextBuffer(messageBuf, (char*) 0xf1, 3);
+		d2_ShowModalMessageBox(messageBuf, 0);
+		return;
+	}
+	h = d2_LoadForm(0, 0, (char*) ADDR_6AC354);
+	d2_CenterDialogWindows(h);
+	d2_SetForm(h, 2);
+	io_AppendText((char*) (0xd8));
+	optionButtons[0] = d2_GetWindowListItem(h, 1, 0);
+	optionButtons[1] = d2_GetWindowListItem(h, 1, 1);
+	optionButtons[2] = d2_GetWindowListItem(h, 1, 2);
+	d2_SetForm(h, 0);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x741);
+	d2_SetForm(h, 3);
+	confirmButton = d2_GetWindowListItem(h, 3, io_AppendText((char*) (0xdb)));
+	groupId = d2_CreateRadioGroup(3, optionButtons[0], optionButtons[1], optionButtons[2]);
+	d2_SelectRadioGroup(groupId, 0);
+	groupOffset = 35 * groupId;
+	do {
+		if (d2_DialogButtonAction >= 0x5e2 && d2_DialogButtonAction <= 0x5e4) {
+			for (i = 0; i < 3; i++) {
+				if (d2_CurrentElementId == optionButtons[i]) {
+					choiceIndex = i;
+				}
+			}
+		}
+		else if (d2_DialogButtonAction ==
 #if defined(REBREW_GOLD)
-            0
+				 0
 #else
-            2
+				 2
 #endif
-        )
-        {
-            if (d2_CurrentElementId == confirmButton)
-            {
-                priceValue = eval_ObjektPreis2Credits(choiceIndex + 0x134, 100);
-                if (gm_CheckEntityStock((gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable), priceValue,
-                        (priceValue & 0xffffff00) | gm_ActiveTownIndex))
-                {
-                    switch (main_GetLanguage())
-                    {
-                    case 1:
-                        io_FormatTextBuffer(confirmBuf, (char *)0xd9, choiceIndex * 2 + 0xc10, priceValue);
-                        break;
-                    case 0:
-                        io_FormatTextBuffer(confirmBuf, (char *)0xd9, priceValue, choiceIndex * 2 + 0xc10);
-                        break;
-                    }
-                    if (d2_ShowModalMessageBox(confirmBuf, 0x101))
-                    {
-                        cm_RequestTransferCurrencyNoKill(-1, *(int *)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),
-                            gm_ActiveTownIndex, priceValue);
-                        v = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable);
-                        if (v != 0)
-                            v->f_50 = v->f_50 + priceValue;
-                        cm_SendSellObjekt(*(int *)(sourceObj + 1), -1, choiceIndex + 0x134, 1,
-                            gm_ActiveTownIndex, 0);
-                        d2_DialogCloseRequested = 1;
-                    }
-                }
-            }
-        }
-        if (*(int *)((int) d2_RadioGroupItems + groupOffset * 4) != -1)
-        {
-            io_FormatTextBuffer(messageBuf, (char *)0xda, choiceIndex * 2 + 0xc10,
-                (int) eval_ObjektPreis2Credits(choiceIndex + 0x134, 100));
-            d2_SetControlText(confirmButton, messageBuf);
-            d2_CenterElement(confirmButton);
-        }
-        if (io_RightButtonReleased != 0)
-            d2_DialogCloseRequested = 1;
-    } while (main_RunFrameLoop((void *)
+		) {
+			if (d2_CurrentElementId == confirmButton) {
+				priceValue = eval_ObjektPreis2Credits(choiceIndex + 0x134, 100);
+				if (gm_CheckEntityStock(
+						(gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable),
+						priceValue,
+						(priceValue & 0xffffff00) | gm_ActiveTownIndex
+					)) {
+					switch (main_GetLanguage()) {
+					case 1:
+						io_FormatTextBuffer(confirmBuf, (char*) 0xd9, choiceIndex * 2 + 0xc10, priceValue);
+						break;
+					case 0:
+						io_FormatTextBuffer(confirmBuf, (char*) 0xd9, priceValue, choiceIndex * 2 + 0xc10);
+						break;
+					}
+					if (d2_ShowModalMessageBox(confirmBuf, 0x101)) {
+						cm_RequestTransferCurrencyNoKill(
+							-1,
+							*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),
+							gm_ActiveTownIndex,
+							priceValue
+						);
+						v = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(
+							gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable
+						);
+						if (v != 0) {
+							v->f_50 = v->f_50 + priceValue;
+						}
+						cm_SendSellObjekt(*(int*) (sourceObj + 1), -1, choiceIndex + 0x134, 1, gm_ActiveTownIndex, 0);
+						d2_DialogCloseRequested = 1;
+					}
+				}
+			}
+		}
+		if (*(int*) ((int) d2_RadioGroupItems + groupOffset * 4) != -1) {
+			io_FormatTextBuffer(
+				messageBuf,
+				(char*) 0xda,
+				choiceIndex * 2 + 0xc10,
+				(int) eval_ObjektPreis2Credits(choiceIndex + 0x134, 100)
+			);
+			d2_SetControlText(confirmButton, messageBuf);
+			d2_CenterElement(confirmButton);
+		}
+		if (io_RightButtonReleased != 0) {
+			d2_DialogCloseRequested = 1;
+		}
+	} while (main_RunFrameLoop(
+				 (void*)
 #if defined(REBREW_GOLD)
-        0x5ae390
+					 0x5ae390
 #elif defined(REBREW_GOLDDE)
-        0x59c180
+					 0x59c180
 #else
-        0x5b9980
+					 0x5b9980
 #endif
-    , 0x677c7) != 0);
-    d2_DestroyForm(h);
-    d2_ClearRadioGroup(groupId);
+				 ,
+				 0x677c7
+			 ) != 0);
+	d2_DestroyForm(h);
+	d2_ClearRadioGroup(groupId);
 }

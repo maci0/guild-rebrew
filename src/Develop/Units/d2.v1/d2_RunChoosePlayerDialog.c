@@ -144,11 +144,10 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	int firstNameField;
 	int surnameField;
 	int result;
-	int s2b;
 	int list2;
-	int s2a;
 	int list1;
 	int s1[2];
+	int s2[2];
 	int v27;
 	int i;
 	int j;
@@ -189,8 +188,8 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	d2_SetForm(dlg, 4);
 	io_AppendText((char*) (0x1ad7));
 	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, v11b, 2, g_14abe80, g_14abe84);
-	s2a = v11b[0];
-	s2b = v11b[1];
+	s2[0] = v11b[0];
+	s2[1] = v11b[1];
 	d2_SetForm(dlg, 5);
 	io_AppendText((char*) (0x1adb));
 	rows = (PLAYER_WINDOW_EXTENT - 0x20) / 0x30;
@@ -219,7 +218,7 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	d2_SetBildArgument(surnameField, 0xc);
 	list1 = d2_CreateRadioGroup(2, s1[0], s1[1]);
 	d2_SelectRadioGroup(list1, *(int*) &d2_PlayerGender & 0xff);
-	list2 = d2_CreateRadioGroup(2, s2a, s2b);
+	list2 = d2_CreateRadioGroup(2, s2[0], s2[1]);
 	d2_SelectRadioGroup(list2, (unsigned char) d2_PlayerFaith);
 	d2_ResetSelectionAndInput();
 	io_LastKeyScancode = 0;
@@ -286,12 +285,12 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 		else if (v9 == 3) {
 			d2_UpdateRadioGroup(list2);
 			if (d2_DialogButtonAction != -1) {
-				if (d2_CurrentElementId == s2b) {
+				if (d2_CurrentElementId == s2[1]) {
 					d2_PlayerFaith = 1;
 					v9 = 4;
 					redraw = 1;
 				}
-				else if (d2_CurrentElementId == s2a) {
+				else if (d2_CurrentElementId == s2[0]) {
 					d2_PlayerFaith = 0;
 					v9 = 4;
 					redraw = 1;
@@ -320,10 +319,20 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 			d2_MenuPlayerSetup[0] = 0;
 			g_7e23e1 = 0;
 			g_7e23e2 = 0x12;
-			d2_PlayerCoatOfArms = PLAYER_CONTROL_RESOURCE(
+			n = PLAYER_CONTROL_RESOURCE(
 				*(int*) (((list * 8 - list) * 5 + *(int*) (list * 0x8c + PLAYER_RADIO_SELECTED)) * 4 + PLAYER_RADIO_IDS)
 			);
-			result = d2_MenuPlayerSetup[0] == -1 ? a1 : 1;
+			id = *(int*) &d2_MenuPlayerSetup[0];
+			if ((char) id == -1) {
+				d2_PlayerCoatOfArms = n;
+			}
+			else {
+				d2_PlayerCoatOfArms = n;
+				result = 1;
+			}
+			if ((char) id == -1) {
+				result = a1;
+			}
 			d2_DialogCloseRequested = 1;
 		}
 		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {

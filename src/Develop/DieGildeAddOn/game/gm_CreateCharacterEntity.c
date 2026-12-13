@@ -73,14 +73,28 @@ short gm_CreateCharacterEntity(
 	char* p;
 	float weight;
 
-	for (idx = 0; idx < 0x300; idx++) {
-		if (W((char*) CHARACTER_ENTITIES + idx * 0x21c, 0) == 0xffff) {
+	slot = (char*) CHARACTER_ENTITIES;
+	idx = 0;
+	for (;;) {
+		if (W(slot, 0) == 0xffff) {
+			break;
+		}
+		slot += 0x21c;
+		++idx;
+		if (slot >= (char*) CHARACTER_ENTITIES + 0x300 * 0x21c) {
 			break;
 		}
 	}
 	if (idx == 0x300) {
-		for (idx = 0; idx < 0x300; idx++) {
-			if (B((char*) CHARACTER_TYPE_BYTES + idx * 0x21c, 0) == 0xf) {
+		slot = (char*) CHARACTER_TYPE_BYTES;
+		idx = 0;
+		for (;;) {
+			if (B(slot, 0) == 0xf) {
+				break;
+			}
+			slot += 0x21c;
+			++idx;
+			if (slot >= (char*) CHARACTER_TYPE_BYTES + 0x300 * 0x21c) {
 				break;
 			}
 		}
@@ -93,13 +107,13 @@ short gm_CreateCharacterEntity(
 	}
 	slot = (char*) CHARACTER_ENTITIES + idx * 0x21c;
 	memset(slot, 0, 0x21c);
-	D((char*) CHARACTER_ENTITIES + idx * 0x21c, 4) = -1;
-	W((char*) CHARACTER_ENTITIES + idx * 0x21c, 0) = 0xffff;
+	D(slot, 4) = -1;
+	W(slot, 0) = 0xffff;
 	for (n = 0; n < 8; n++) {
-		D((char*) CHARACTER_ENTITIES + idx * 0x21c, 0x5c + n * 4) = -1;
+		D(slot, 0x5c + n * 4) = -1;
 	}
 	(CHARACTER_ACTIVE_COUNT)++;
-	W((char*) CHARACTER_ENTITIES + idx * 0x21c, 0) = idx;
+	W(slot, 0) = idx;
 	B(slot, 2) = type;
 	D(slot, 0x170) = 0;
 	D(slot, 0x16c) = 0;
@@ -139,12 +153,12 @@ short gm_CreateCharacterEntity(
 			D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->f_0;
 			B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->f_d4;
 			B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->f_d5;
-			D(slot, 0x80) = ((PRESET_CHARACTER_VIEW*) ent)->f_24;
+			B(slot, 0xc) = ((PRESET_CHARACTER_VIEW*) ent)->f_d6;
 			strcpy(slot + 0x30, ent + 4);
 			strcpy(slot + 0x40, ent + 0x14);
-			B(slot, 0xc) = ((PRESET_CHARACTER_VIEW*) ent)->f_d6;
-			B(slot, 0x84) = ((PRESET_CHARACTER_VIEW*) ent)->f_28;
 			strcpy(slot + 0x1f4, ent + 0xd7);
+			D(slot, 0x80) = ((PRESET_CHARACTER_VIEW*) ent)->f_24;
+			B(slot, 0x84) = ((PRESET_CHARACTER_VIEW*) ent)->f_28;
 			memcpy(slot + 0x88, ent + 0x2c, 0xa8);
 			F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
 			D(slot, 0x18c) = gm_FindHeadIconIndex(ent + 0xd7) + 0x639;
@@ -283,11 +297,11 @@ short gm_CreateCharacterEntity(
 		}
 		F(slot, 0x124) = ((gm_RandomFloat01() + 2.0) * 8.0);
 		F(slot, 0x128) = ((double) F(slot, 0x124) * 0.001);
-		for (n = 0; n < 0x300; n++) {
-			B((char*) CHARACTER_RELATION_FLAGS + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
-			B((char*) CHARACTER_RELATIONS + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) CHARACTER_RELATIONS + W(slot, 0) + n * 0x300, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) CHARACTER_RELATION_FLAGS + W(slot, 0) + n * 0x300, 0) = 0;
+		for (n = 0, rnd = 0; n < 0x90000; n += 0x300, rnd++) {
+			B((char*) CHARACTER_RELATIONS + W(slot, 0) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) CHARACTER_RELATION_FLAGS + ((W(slot, 0) * 3) << 8) + rnd, 0) = 0;
+			B((char*) CHARACTER_RELATIONS + ((W(slot, 0) * 3) << 8) + rnd, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) CHARACTER_RELATION_FLAGS + W(slot, 0) + n, 0) = 0;
 		}
 		B(slot, 0xc) = (char) gm_RandomMod(2);
 		F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
@@ -378,15 +392,15 @@ short gm_CreateCharacterEntity(
 			D(slot, 0x1d0) = D(father, 0x1d0);
 			B(slot, 0x217) = B(father, 0x217);
 		}
-		else if (B(mother, 0xd) < B(father, 0xd)) {
-			D(slot, 0x1d0) = D(father, 0x1d0);
-			B(slot, 0xc) = B(father, 0xc);
-			B(slot, 0x217) = B(father, 0x217);
-		}
-		else {
-			B(slot, 0x217) = B(mother, 0x217);
+		else if (B(mother, 0xd) >= B(father, 0xd)) {
 			B(slot, 0xc) = B(mother, 0xc);
 			D(slot, 0x1d0) = D(mother, 0x1d0);
+			B(slot, 0x217) = B(mother, 0x217);
+		}
+		else {
+			B(slot, 0xc) = B(father, 0xc);
+			D(slot, 0x1d0) = D(father, 0x1d0);
+			B(slot, 0x217) = B(father, 0x217);
 		}
 		dst = slot + 0x88;
 		for (n = 0; n < 0xe; n++) {
@@ -472,11 +486,11 @@ short gm_CreateCharacterEntity(
 		F(slot, 0x10) =
 			((double) (F(slot, 0x1c) * 0.33f) + (double) (unsigned short) gm_RandomMod((int) (F(slot, 0x1c) * 0.2)) -
 			 (double) (F(slot, 0x1c) * 0.1f));
-		for (n = 0; n < 0x300; n++) {
-			B((char*) CHARACTER_RELATION_FLAGS + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
-			B((char*) CHARACTER_RELATIONS + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) CHARACTER_RELATIONS + W(slot, 0) + n * 0x300, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) CHARACTER_RELATION_FLAGS + W(slot, 0) + n * 0x300, 0) = 0;
+		for (n = 0, rnd = 0; n < 0x90000; n += 0x300, rnd++) {
+			B((char*) CHARACTER_RELATIONS + W(slot, 0) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) CHARACTER_RELATION_FLAGS + ((W(slot, 0) * 3) << 8) + rnd, 0) = 0;
+			B((char*) CHARACTER_RELATIONS + ((W(slot, 0) * 3) << 8) + rnd, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) CHARACTER_RELATION_FLAGS + W(slot, 0) + n, 0) = 0;
 		}
 		B((char*) CHARACTER_RELATIONS + ((W(slot, 0) * 3) << 8) + W(father, 0), 0) = (char) (0x7f - gm_RandomMod(0x20));
 		B((char*) CHARACTER_RELATIONS + ((W(mother, 0) * 3) << 8) + W(slot, 0), 0) = (char) (0x7f - gm_RandomMod(0x20));

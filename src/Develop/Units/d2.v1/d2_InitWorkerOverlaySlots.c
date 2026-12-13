@@ -44,19 +44,21 @@ void io_FormatTextBuffer(char* buf, int fmt, ...);
 /* ADDRESS: GOLDDE 0x005986b0 */
 void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
 {
+	int _dummy_11;
+	char _pad_22[8];
 	int workerIcons[4];
 	char buf[512];
 	int* p;
 	int i;
-	int y;
+	register int y;
 	int x;
 	int sx;
 	int zx;
 	int v;
 	char* name;
 
-	d2_WorkerOverlayCartCount = 0;
 	p = (int*) ADDR_777CDC;
+	d2_WorkerOverlayCartCount = 0;
 	do {
 		p[-3] = -1;
 		p[0] = -1;
@@ -69,10 +71,9 @@ void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
 	v = gm_CollectEntityCarts(entityName, (void**) ADDR_777CC4);
 	d2_WorkerOverlayCartCount = v;
 	if (v > 3) {
-		v = 3;
-		d2_WorkerOverlayCartCount = v;
+		d2_WorkerOverlayCartCount = 3;
 	}
-	i = 0;
+	i ^= i;
 	if (i < d2_WorkerOverlayCartCount) {
 		x = 0x5a;
 		y = 10;
@@ -113,7 +114,7 @@ void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
 			v = d2_ShowTxt(0, sx, buf, d2_CurrentWindowId);
 			*(int*) (i * 4 + ADDR_777CDC) = v;
 			d2_SetElementFont(v, 0x56);
-			if (entityName != name) {
+			if (entityName != (name)) {
 				v = d2_AddElementToWindow(0, x, 5, d2_CurrentWindowId);
 				*(int*) (i * 4 + ADDR_777CD0) = v;
 				*(volatile unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v].value_05c)) = 1;

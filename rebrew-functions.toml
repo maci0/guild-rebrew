@@ -773861,14 +773861,15 @@ symbol = "_he_DeclineDuell"
 kind = "FUNCTION"
 ["GOLD.0x00441c50"]
 size = 346
-updated_by = "test"
-updated_at = "2026-12-10T12:49:55+00:00"
+updated_by = "match"
+updated_at = "2026-12-13T17:40:50+00:00"
 file = "src/Develop/Units/d3/d3_InitFloorChunkGeometry.c"
 name = "d3_InitFloorChunkGeometry"
 symbol = "_d3_InitFloorChunkGeometry"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.145299
+blocker = "GA_CEILING: register-only byte delta (effective match), not byte-reproducible from portable C (compiler register allocation); GA exhausted 60 generations at best score 1400.00; run `rebrew prove` for PROVEN"
 
 ["GOLD.0x00441c50".verification]
 source_hash = "e6692bdf3a59b457c8562de3559991537ae2bbf655d2d23a4b73f66a5cfd7139"
@@ -1130551,3 +1130552,8 @@ similarity = 100.0
 writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-12T17:42:14+00:00"
+
+["GOLDDE.0x005db8e0"]
+blocker = "GA_CEILING: register-only byte delta (effective match), not byte-reproducible from portable C (compiler register allocation); GA exhausted 60 generations at best score 10400.00; run `rebrew prove` for PROVEN"
+updated_by = "match"
+updated_at = "2026-12-13T17:39:11+00:00"

@@ -32,12 +32,12 @@ void d2_SetElementValue(int, ...);
 /* ADDRESS: GOLDDE 0x005a5c60 */
 void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 {
-	int table[37] = { 1, 2, 0xb, 0xc, 9, 5, 6, 3, 4, 0xa, 0xd, 0xe, 0xf,
-		0x10, 0x11, 7, 8, 0 };
+	int table[37] = {1, 2, 0xb, 0xc, 9, 5, 6, 3, 4, 0xa, 0xd, 0xe, 0xf, 0x10, 0x11, 7, 8, 0};
 	int elems[37];
 	int wins[37];
 	char buf[1024];
 	int count;
+	int height;
 	int window;
 	int elem;
 	int label;
@@ -45,10 +45,9 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 	int found;
 	int id;
 	int step;
-	int height;
-	int i;
 	int entry;
 	int type;
+	int i;
 
 	id = *(int*) (building + 1);
 	for (i = 0; i < 0x24; i++) {
@@ -69,31 +68,37 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 	entry = table[0];
 	count = 0;
 	if (entry != 0) {
-		for (i = 0; table[i] != 0; i++) {
-			if (gm_SumBuildingComponentValues(building[0], table[i]) != 0) {
+		i = 0;
+		for (;;) {
+			if (gm_SumBuildingComponentValues(building[0], entry) != 0) {
 				count++;
+			}
+			entry = table[++i];
+			if (entry == 0) {
+				break;
 			}
 		}
 	}
 	step = (10.0f / count * 24.0f);
 	height = (*(int*) (d2_CurrentWindow + 0x10) - step * count) / 2 + 0xe;
 	for (i = 0; table[i] != 0; i++) {
-		if (gm_SumBuildingComponentValues(building[0], table[i]) != 0) {
+		entry = table[i];
+		if (gm_SumBuildingComponentValues(building[0], entry) != 0) {
 			label = d2_AddElementToWindow(0, height, 2, d2_CurrentWindowId);
 			wins[i] = label;
 			((D2_CONTROL_TL*) (d2_Controls))[label].flags_1d0 = 3;
 			((D2_CONTROL_TL*) (d2_Controls))[label].font = 0x55;
-			io_FormatTextBuffer(buf, "%s:", *(unsigned int*) (table[i] * 8 + ADDR_14A9180));
+			io_FormatTextBuffer(buf, "%s:", *(unsigned int*) (entry * 8 + ADDR_14A9180));
 			d2_SetControlText(label, buf);
 			((D2_CONTROL_TL*) (d2_Controls))[label].value_05c = 1;
-			if (table[i] == 3) {
+			if (entry == 3) {
 				type = 6;
 			}
-			else if (table[i] == 0x24) {
+			else if (entry == 0x24) {
 				type = 4;
 			}
 			else {
-				type = gm_SumBuildingComponentValues(building[0], table[i]);
+				type = gm_SumBuildingComponentValues(building[0], entry);
 			}
 			gauge = d2_AddWindowValueGauge(0x140, height, 0x82, 0, type, 0x6f, 0x56, d2_CurrentWindowId);
 			elems[i] = gauge;
@@ -110,39 +115,42 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 		if ((a1[0x5b] & 4) != 0 || found == 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && elem == d2_CurrentElementId)) {
+		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == elem)) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; table[i] != 0; i++) {
-				if (wins[i] != -1 && d2_CurrentElementId == wins[i]) {
-					io_FormatTextBuffer(buf, "$Z$[%s$]$N%s", table[i] * 2 + 0xf98,
-					    table[i] * 2 + 0xf99);
-					d2_SetGroupVisibility(window, 0);
-					d2_ShowModalMessageBox(buf, 0x10);
-					d2_SetGroupVisibility(window, 1);
+				entry = table[i];
+				if (wins[i] != -1) {
+					if (d2_CurrentElementId == wins[i]) {
+						io_FormatTextBuffer(buf, "$Z$[%s$]$N%s", entry * 2 + 0xf98, entry * 2 + 0xf99);
+						d2_SetGroupVisibility(window, 0);
+						d2_ShowModalMessageBox(buf, 0x10);
+						d2_SetGroupVisibility(window, 1);
+					}
 				}
 			}
 		}
 		for (i = 0; table[i] != 0; i++) {
-			if (gm_SumBuildingComponentValues(building[0], table[i]) != 0 && elems[i] != -1) {
-				if (table[i] == 3) {
+			entry = table[i];
+			if (gm_SumBuildingComponentValues(building[0], entry) != 0 && elems[i] != -1) {
+				if (entry == 3) {
 					type = 6;
 				}
-				else if (table[i] == 0x24) {
+				else if (entry == 0x24) {
 					type = 4;
 				}
 				else {
-					type = gm_SumBuildingComponentValues(building[0], table[i]);
+					type = gm_SumBuildingComponentValues(building[0], entry);
 				}
-					{
-						int v0;
-						int v1;
-						gm_GetBuildingTechEffect(building, table[i], 0);
-						v0 = gm_GetBuildingTechEffect(building, table[i], 0);
-						v1 = gm_GetBuildingTechEffect(building, table[i], 1);
-						d2_SetElementValue(elems[i], 0, type, v1, v0);
-					}
+				{
+					int v0;
+					int v1;
+					gm_GetBuildingTechEffect(building, entry, 0);
+					v0 = gm_GetBuildingTechEffect(building, entry, 0);
+					v1 = gm_GetBuildingTechEffect(building, entry, 1);
+					d2_SetElementValue(elems[i], 0, type, v1, v0);
+				}
 			}
 		}
 		if (main_RunFrameLoop((void*) d2_ShowTechTreeEffects, 0x677c7) == 0) {

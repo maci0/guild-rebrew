@@ -93,6 +93,7 @@ int d2_RunChooseTalentDialog(void)
 	int j;
 	int k;
 	int y;
+	int act;
 
 	v_ret = 0;
 	memset((void*) ADDR_7E1FD8, 0, 24);
@@ -101,10 +102,12 @@ int d2_RunChooseTalentDialog(void)
 	memcpy(st, (void*) ADDR_7E1FC0, 44);
 	v_id = -1;
 	for (i = 4; i < 6; i++) {
-		if (i < 4)
+		if (i < 4) {
 			st[6 + st[i]] = (st[6 + st[i]] + 21.0f);
-		else
+		}
+		else {
 			st[6 + st[i]] = (st[6 + st[i]] + 63.0);
+		}
 	}
 	memcpy((void*) ADDR_7E1FC0, st, 44);
 	dlg = d2_LoadForm(0, 0, s_6a3bd4);
@@ -115,8 +118,9 @@ int d2_RunChooseTalentDialog(void)
 	io_AppendText((char*) (0x1ae2));
 	if (main_RunFrameLoop((void*) d2_RunChooseTalentDialog, 0x12d6) != 0) {
 		do {
-			if (io_RightButtonReleased != 0)
+			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
+			}
 			if (v_first != 0) {
 				d2_SetForm(dlg, 1);
 				io_AppendText((char*) ((int) s_6a3bcc));
@@ -138,11 +142,12 @@ int d2_RunChooseTalentDialog(void)
 				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);
 				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1ae4)));
 				for (i = 0; i < 5; i++) {
-					if (st[6 + i] > ((int*)ADDR_7E1FD8)[i]) {
+					if (st[6 + i] > ((int*) ADDR_7E1FD8)[i]) {
 						id = ids[2 * i];
 						TALENT_CONTROL_DISABLED(id) = 0;
 						TALENT_CONTROL_STATE(id) = 0;
-					} else {
+					}
+					else {
 						id = ids[2 * i];
 						TALENT_CONTROL_DISABLED(id) = 1;
 						TALENT_CONTROL_STATE(id) = 1;
@@ -151,7 +156,8 @@ int d2_RunChooseTalentDialog(void)
 						id = ids[2 * i + 1];
 						TALENT_CONTROL_DISABLED(id) = 0;
 						TALENT_CONTROL_STATE(id) = 0;
-					} else {
+					}
+					else {
 						id = ids[2 * i + 1];
 						TALENT_CONTROL_DISABLED(id) = 1;
 						TALENT_CONTROL_STATE(id) = 1;
@@ -159,15 +165,19 @@ int d2_RunChooseTalentDialog(void)
 				}
 				v_first = 0;
 			}
-			if (v_len != 0)
+			if (v_len != 0) {
 				d2_SetElementEnabled(v_id, 0);
-			else
+			}
+			else {
 				d2_SetElementEnabled(v_id, 1);
-			if (d2_DialogButtonAction != -1) {
-				if (d2_DialogButtonAction == TALENT_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
+			}
+			act = d2_DialogButtonAction;
+			if (act != -1) {
+				if (act == TALENT_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
 					v_ret = 1;
-					for (i = 0; i < 5; i++)
+					for (i = 0; i < 5; i++) {
 						((char*) ADDR_7E2430)[i] = st[6 + i];
+					}
 					switch (st[4]) {
 					case 0:
 						*(char*) ADDR_7E23E0 = 0x1c;
@@ -202,24 +212,27 @@ int d2_RunChooseTalentDialog(void)
 						*(char*) (ADDR_7E23E0 + 1) = 0x49;
 						break;
 					}
-					memcpy((void*) ADDR_7E1FC0, st, 44);
 					d2_DialogCloseRequested = 1;
-				} else if (d2_DialogButtonAction == 1) {
+					memcpy((void*) ADDR_7E1FC0, st, 44);
+				}
+				else if (act == 1) {
 					d2_DialogCloseRequested = 1;
 					continue;
 				}
-				if (d2_DialogButtonAction == 0x519 || d2_DialogButtonAction == 0x51a) {
+				if (act == 0x519 || act == 0x51a) {
 					v_first = 1;
 					for (j = 0; j < 0xc; j++) {
-						if (d2_CurrentElementId != ids[j])
+						if (d2_CurrentElementId != ids[j]) {
 							continue;
+						}
 						k = j / 2;
 						if (j % 2 != 0) {
 							if (v_len > 0) {
 								st[6 + k] = (st[6 + k] + 21.0f);
 								v_len = (v_len - 21.0f);
 							}
-						} else if (st[6 + k] > ((int*) ADDR_7E1FD8)[k]) {
+						}
+						else if (st[6 + k] > ((int*) ADDR_7E1FD8)[k]) {
 							st[6 + k] = (st[6 + k] - 21.0f);
 							v_len = (v_len + 21.0f);
 						}

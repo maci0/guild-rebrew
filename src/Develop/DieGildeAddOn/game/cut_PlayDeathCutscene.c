@@ -115,7 +115,8 @@ void cut_PlayDeathCutscene(void* arg)
 				}
 				if ((float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f) < 1.0f) {
 					f10 = (float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f);
-				} else {
+				}
+				else {
 					f10 = 1.0f;
 				}
 				d3_InterpolateSceneFog(0, 1, f10);
@@ -128,20 +129,27 @@ void cut_PlayDeathCutscene(void* arg)
 	d2_SuppressOverlay = 0;
 	r = gm_CountChildren(obj, &yslot);
 	if (r != 0) {
-		if ((obj->entity_flags.s32 & 1) == 0)
+		if ((obj->entity_flags.s32 & 1) == 0) {
 			goto dialog_fallback;
-		if ((obj->entity_flags.s32 & 2) != 0)
+		}
+		if ((obj->entity_flags.s32 & 2) != 0) {
 			goto dialog_fallback;
+		}
 		idxval = obj->entity_index.u16;
 		io_FormatTextBuffer(buf1, 0x40fb, 0x40f5, idxval);
 		if (d2_ShowMessageBox(buf1, 0x10) == 0) {
 		dialog_fallback:
-			d2_RunStammbaumDialog(*(int*) (gm_EntityIdField + 540 * gm_LocalPlayerSlot), 0xa, *(int*) DEATH_DIALOG_ARGUMENT, cut_EventLoopFlags);
-		} else {
+			d2_RunStammbaumDialog(
+				*(int*) (gm_EntityIdField + 540 * gm_LocalPlayerSlot),
+				0xa,
+				*(int*) DEATH_DIALOG_ARGUMENT,
+				cut_EventLoopFlags
+			);
+		}
+		else {
 			int alo;
 			alo = 0;
-			r = obj->entity_id.s32;
-			cm_BeginPacketFieldDelta(obj, r);
+			cm_BeginPacketFieldDelta(obj, obj->entity_id.s32);
 			f10 = 100.0f;
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &f10);
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &alo);
@@ -151,13 +159,13 @@ void cut_PlayDeathCutscene(void* arg)
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
 		}
-	} else {
+	}
+	else {
 		if ((obj->entity_flags.s32 & 1) != 0 && (obj->entity_flags.s32 & 2) == 0) {
 			float alo;
-			idxval = obj->entity_index.u16;
 			*(int*) &f10 = 0;
 			alo = 100.0f;
-			io_FormatTextBuffer(buf1, 0x40fc, 0x40f5, idxval);
+			io_FormatTextBuffer(buf1, 0x40fc, 0x40f5, obj->entity_index.u16);
 			d2_ShowMessageBox(buf1, 0x10);
 			cm_BeginPacketFieldDelta(obj, obj->entity_id.s32);
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &alo);
@@ -167,18 +175,20 @@ void cut_PlayDeathCutscene(void* arg)
 #if !defined(REBREW_GOLDDE)
 			obj->health.c = 100;
 #endif
-		} else if ((gm_ClientModeFlags & 8) != 0) {
+		}
+		else if ((gm_ClientModeFlags & 8) != 0) {
 			obj->health.c = 0;
-			idxval = yslot;
 			main_ExitGameLoopFlag = 1;
-			if (idxval != 0) {
+			if (yslot != 0) {
 				io_FormatTextBuffer(buf1, 0x1ab4);
-			} else {
+			}
+			else {
 				io_FormatTextBuffer(buf1, 0x1ab3, obj->entity_index.u16);
 			}
 			d2_ShowMessageBox(buf1, 0);
 			main_ExitToFrameHandler(DEATH_FRAME_CALLBACK);
-		} else {
+		}
+		else {
 			gm_LiquidateEntityAssets(obj, buf2, 1);
 			d2_ShowMessageBox(buf2, 0x10);
 		}

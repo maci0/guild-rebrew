@@ -14,15 +14,18 @@ extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags;
 /* ADDRESS: GOLDTL 0x005af140 */
 void d2_RunKerkerZelleMenu(void* a0, void* a1)
 {
-	void *esi, *edi, *ebx, *ebp;
-	long made, cur;
+	void* esi;
+	void* edi;
+	void* ebp;
+	void* ebx;
+	volatile long made;
 	int v, w;
-	void** pCtx;
+	void* p;
 
 	esi = 0;
 	edi = 0;
-	ebx = 0;
 	ebp = 0;
+	ebx = 0;
 	made = 0;
 
 	v = *(int*) ((char*) a0 + 0x65);
@@ -36,8 +39,8 @@ void d2_RunKerkerZelleMenu(void* a0, void* a1)
 			}
 			if (((ENTITY_SLOT*) esi)->f_184.vp != 0) {
 				v = *(int*) ((char*) a1 + 2);
-				w = *(int*) (((ENTITY_SLOT*) esi)->f_184.p + 0x30);
-				if (w != v) {
+				a1 = 0;
+				if (*(int*) ((char*) ((ENTITY_SLOT*) esi)->f_184.p + 0x30) != v) {
 					cm_RequestChrMoveToUniverse(
 						((ENTITY_SLOT*) esi)->entity_id.vp,
 						*(int*) ((char*) a0 + 1),
@@ -51,45 +54,33 @@ void d2_RunKerkerZelleMenu(void* a0, void* a1)
 
 	d2_ClearStatusTextSlots();
 	if (main_RunFrameLoop(0x5af140, 0x67fff)) {
-		for (;;) {
-			if (d2_SelectedEntityUiFlags & 0x200) {
+		do {
+			v = d2_SelectedEntityUiFlags;
+			if ((unsigned char) (v >> 8) & 2) {
 				edi = RegisterStatusText(0x6ab334, *(long*) 0x14ab9fc, 0x16);
-				ebx = RegisterStatusText(0x6ab320, *(long*) 0x14aba2c, 0x16);
+				ebp = RegisterStatusText(0x6ab320, *(long*) 0x14aba2c, 0x16);
 			}
 			if (esi != 0) {
-				if (*(int*) (gm_EntityIdField + (unsigned long) (gm_LocalPlayerSlot) * 540) ==
-					((ENTITY_SLOT*) esi)->entity_id.s32) {
+				v = ((ENTITY_SLOT*) esi)->entity_id.s32;
+				if (((int*) gm_EntityIdField)[(unsigned short) gm_LocalPlayerSlot * 135] == v) {
 					if ((unsigned char) *((char*) esi + 0x1b1) > 0) {
-						ebp = RegisterStatusText(0x6ab30c, *(long*) 0x14b52dc, 0x16);
+						ebx = RegisterStatusText(0x6ab30c, *(long*) 0x14b52dc, 0x16);
 					}
 				}
 			}
-			cur = sv_ClickedObjekt;
-			if (cur != 0) {
-				if (cur == (long) edi) {
-					pCtx = &made;
+			v = sv_ClickedObjekt;
+			if (v != 0) {
+				if (v == (long) edi) {
 					d2_StartEntfuehrungDialog(made);
 				}
-				else if (cur == (long) ebx) {
-					pCtx = &made;
+				else if (v == (long) ebp) {
 					d2_RunLoesegeldDialog(made);
 				}
-				else if (cur == (long) ebp) {
-					pCtx = &made;
+				else if (v == (long) ebx) {
 					d2_AttemptThiefRescue(made);
 				}
-				else {
-					pCtx = 0;
-				}
-				if (pCtx != 0) {
-					goto L_done;
-				}
 			}
-			if (!main_RunFrameLoop(0x5af140, 0x67fff)) {
-				break;
-			}
-		}
-	L_done:;
+		} while (main_RunFrameLoop(0x5af140, 0x67fff));
 	}
 
 	if (made != 0 && esi != 0) {

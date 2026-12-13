@@ -19,8 +19,8 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 	int* p;
 	int ingredient;
 	int found;
-	int i;
 	int idx;
+	int i;
 	int scale;
 	int word;
 	int clamp;
@@ -34,8 +34,8 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 	AI_SUPPLY_CANDIDATE* rec;
 	GOODS_PLAN_ENTRY* seg;
 
-	p = goodsPlan + 1;
 	ingredient = 0;
+	p = goodsPlan + 1;
 	do {
 		if (*p < 0) {
 			goto next;
@@ -57,10 +57,10 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 				}
 				else {
 					gm_CollectItemSuppliers(seg->goods_id);
-					rec = ai_SupplyCandidates;
 					found = 0;
 					idx = 0;
 					i = 0x26;
+					rec = ai_SupplyCandidates;
 					while (1) {
 						if (idx >= gm_ItemSupplierCount) {
 							goto check_found;
@@ -75,12 +75,14 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 								}
 								else {
 									sc = *(int*) ((char*) goodsPlan + 0x40) >> 1;
-									if (sc <= 0) {
+									if (sc < 1) {
 										sc = 1;
 									}
 									w = *(unsigned short*) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]] +
 															i);
-									t = w * sc - seg->stock - seg->allocated;
+									t = w * sc;
+									t -= seg->stock;
+									t -= seg->allocated;
 
 									n = (seg->capacity >> 1) - seg->allocated;
 									if (t <= n) {

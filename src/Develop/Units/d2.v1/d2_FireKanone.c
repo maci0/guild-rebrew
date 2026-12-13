@@ -85,7 +85,10 @@ int d2_FireKanone(Emitter* emitter, char* building)
 	Particle p0;
 	Particle p1;
 	Particle p2;
-	Vec3 pos0; Vec3 dir1; Vec3 dir2; Vec3 dir3;
+	Vec3 pos0;
+	Vec3 dir1;
+	Vec3 dir2;
+	Vec3 dir3;
 	Vec3 pos1;
 	Vec3 pos2;
 	float spread;
@@ -115,108 +118,157 @@ int d2_FireKanone(Emitter* emitter, char* building)
 	ex = 0;
 	ey = 0;
 	ez = 0;
+	slot0 = 0;
+	slot1 = 0;
 	slot0 = d2_GetControlValue(emitter->slot0);
 	slot1 = d2_GetControlValue(emitter->slot1);
-	if (!gm_CanFireCannonShot((char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
-			slot0, slot1, emitter->mode + 1, &o1, &o2)) {
+	if (!gm_CanFireCannonShot(
+			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			slot0,
+			slot1,
+			emitter->mode + 1,
+			&o1,
+			&o2
+		)) {
 		return 0;
 	}
 	gm_CalcArtillerySpread(building, &spread, &scale);
 	k = gm_GetCannonPowerScale(building);
 #if defined(REBREW_GOLD)
 	row = (CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE + slot0;
-	b = row->f08;
 	speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
+	b = row->f08;
 #else
-	b = ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f08;
-	speed = (k * ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f04
-			- ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f00)
-		* ((float) slot1 * 0.01f)
-		+ ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f00;
+	speed = (k * ((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f04 -
+			 ((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f00) *
+				((float) slot1 * 0.01f) +
+			((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f00;
+	b = ((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f08;
 #endif
 	d2_ResetKanoneHitTable();
-	dir1 = emitter->dir1; dir2 = emitter->dir2; dir3 = emitter->dir3;
+	dir1 = emitter->dir1;
+	dir2 = emitter->dir2;
+	dir3 = emitter->dir3;
 	if (emitter->mode == 0) {
-		pos0.x = dir1.x * 50.0f; pos0.y = dir1.y * 50.0f; pos0.z = dir1.z * 50.0f;
-		pos0.x += emitter->pos.x; pos0.y += emitter->pos.y;
+		pos0.x = dir1.x * 50.0f;
+		pos0.y = dir1.y * 50.0f;
+		pos0.z = dir1.z * 50.0f;
+		pos0.x += emitter->pos.x;
+		pos0.y += emitter->pos.y;
 		pos0.z += emitter->pos.z;
 		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, 7874.0f);
-		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3,
-			scale);
-		h = gm_SendCannonVolleys(building,
+		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
+		h = gm_SendCannonVolleys(
+			building,
 			(char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
-			(unsigned int*) &p0, 0, 0,
-			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, o2);
+			(unsigned int*) &p0,
+			0,
+			0,
+			gm_CalcArtilleryVolleyCost(slot0, slot1, 1),
+			o1,
+			o2
+		);
 		sel = 1;
-	} else if (emitter->mode == 1) {
+		dx = 0;
+		dy = 0;
+		ey = 50;
+	}
+	else if (emitter->mode == 1) {
 		px = dir1.x * 40.0f + emitter->pos.x;
 		py = dir1.y * 40.0f + emitter->pos.y;
 		pz = dir1.z * 40.0f + emitter->pos.z;
-		pos1.x = dir2.x * 5.0f + px;
-		pos1.y = dir2.y * 5.0f + py;
-		pos1.z = dir2.z * 5.0f + pz;
-		pos0.x = dir2.x * (-5.0f) + px;
-		pos0.y = dir2.y * (-5.0f) + py;
-		pos0.z = dir2.z * (-5.0f) + pz;
+		pos1.x = dir2.x * 5.0f;
+		pos1.x += px;
+		pos1.y = dir2.y * 5.0f;
+		pos1.y += py;
+		pos1.z = dir2.z * 5.0f;
+		pos1.z += pz;
+		pos0.x = dir2.x * (-5.0f);
+		pos0.x += px;
+		pos0.y = dir2.y * (-5.0f);
+		pos0.y += py;
+		pos0.z = dir2.z * (-5.0f);
+		pos0.z += pz;
 		d3_SpawnPhysicsParticle(&p1, &pos1, &emitter->dir1, speed, b, 7874.0f);
 		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, 7874.0f);
-		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3,
-			scale);
-		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3,
-			scale);
-		h = gm_SendCannonVolleys(building,
-			(char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
-			(unsigned int*) &p1, (unsigned int*) &p0, 0,
-			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, o2);
+		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3, scale);
+		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
+		h = gm_SendCannonVolleys(
+			building,
+			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			(unsigned int*) &p1,
+			(unsigned int*) &p0,
+			0,
+			gm_CalcArtilleryVolleyCost(slot0, slot1, 1),
+			o1,
+			o2
+		);
 		sel = 2;
 		dx = -5;
 		dy = 0;
 		ey = 40;
-	} else if (emitter->mode == 2) {
+	}
+	else if (emitter->mode == 2) {
 		px = dir1.x * 40.0f + emitter->pos.x;
 		py = dir1.y * 40.0f + emitter->pos.y;
 		pz = dir1.z * 40.0f + emitter->pos.z;
-		pos2.x = dir2.x * 5.0f
-			+ dir3.x * (-3.0f) + px;
-		pos2.y = dir2.y * 5.0f
-			+ dir3.y * (-3.0f) + py;
-		pos2.z = dir2.z * 5.0f
-			+ dir3.z * (-3.0f) + pz;
-		pos1.x = dir3.x * 5.0f + px;
-		pos1.y = dir3.y * 5.0f + py;
-		pos1.z = dir3.z * 5.0f + pz;
-		pos0.x = dir2.x * (-5.0f)
-			+ dir3.x * (-3.0f) + px;
-		pos0.y = dir2.y * (-5.0f)
-			+ dir3.y * (-3.0f) + py;
-		pos0.z = dir2.z * (-5.0f)
-			+ dir3.z * (-3.0f) + pz;
+		pos2.x = dir2.x * 5.0f;
+		pos2.x += dir3.x * (-3.0f);
+		pos2.x += px;
+		pos2.y = dir2.y * 5.0f;
+		pos2.y += dir3.y * (-3.0f);
+		pos2.y += py;
+		pos2.z = dir2.z * 5.0f;
+		pos2.z += dir3.z * (-3.0f);
+		pos2.z += pz;
+		pos1.x = dir3.x * 5.0f;
+		pos1.x += px;
+		pos1.y = dir3.y * 5.0f;
+		pos1.y += py;
+		pos1.z = dir3.z * 5.0f;
+		pos1.z += pz;
+		pos0.x = dir2.x * (-5.0f);
+		pos0.x += dir3.x * (-3.0f);
+		pos0.x += px;
+		pos0.y = dir2.y * (-5.0f);
+		pos0.y += dir3.y * (-3.0f);
+		pos0.y += py;
+		pos0.z = dir2.z * (-5.0f);
+		pos0.z += dir3.z * (-3.0f);
+		pos0.z += pz;
 		d3_SpawnPhysicsParticle(&p2, &pos2, &emitter->dir1, speed, b, 7874.0f);
 		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, 7874.0f);
 		d3_SpawnPhysicsParticle(&p1, &pos1, &emitter->dir1, speed, b, 7874.0f);
-		d3_PerturbParticleVelocity((float*) &p2, spread, &emitter->dir2, spread, &emitter->dir3,
-			scale);
-		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3,
-			scale);
-		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3,
-			scale);
-		h = gm_SendCannonVolleys(building,
-			(char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
-			(unsigned int*) &p2, (unsigned int*) &p0, (unsigned int*) &p1,
-			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, o2);
+		d3_PerturbParticleVelocity((float*) &p2, spread, &emitter->dir2, spread, &emitter->dir3, scale);
+		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
+		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3, scale);
+		h = gm_SendCannonVolleys(
+			building,
+			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			(unsigned int*) &p2,
+			(unsigned int*) &p0,
+			(unsigned int*) &p1,
+			gm_CalcArtilleryVolleyCost(slot0, slot1, 1),
+			o1,
+			o2
+		);
 		sel = 3;
 		dx = -5;
 		dy = -3;
 		ex = 5;
 		ey = 40;
 		ez = 40;
-	} else {
+	}
+	else {
 		return 0;
 	}
 	if (h != -1) {
-		while (!cm_GetCommandStatus(h)) {
+		do {
+			if (cm_GetCommandStatus(h)) {
+				break;
+			}
 			main_RunFrameLoop(0, 0x20007);
-		}
+		} while (!cm_GetCommandStatus(h));
 	}
 	if (sel == 0) {
 		return 0;
@@ -233,11 +285,11 @@ int d2_FireKanone(Emitter* emitter, char* building)
 	if (sel == 2) {
 		h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
 		h2 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		evt_CallScriptFunction(h, 4, 5, 0, 40, emitter->frame1);
+		evt_CallScriptFunction(h, 4, 5, dy, ey, emitter->frame1);
 		evt_CallScriptFunction(h2, 4, dx, dy, ey, emitter->frame1);
 		return sb_PlayPrioritizedVoice(0, "Explosion", 2, 1, 0x3f, 0x7f, 0);
 	}
 	h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-	evt_CallScriptFunction(h, 4, 0, 0, 50, emitter->frame0);
+	evt_CallScriptFunction(h, 4, dx, dy, ey, emitter->frame0);
 	return sb_PlayPrioritizedVoice(0, "Explosion", 3, 1, 0x3f, 0x7f, 0);
 }

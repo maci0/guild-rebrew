@@ -91,7 +91,10 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 			goto fail;
 		}
 	}
-	msg.pos = gm_GameTime;
+	*(int*) &msg.pos = *(int*) &gm_GameTime;
+	*(((int*) &msg.pos) + 1) = *(int*) &gm_GameTimeHour;
+	*(((int*) &msg.pos) + 2) = *(int*) &gm_GameTimeSliceDword;
+	*(short*) (((int*) &msg.pos) + 3) = *(short*) &gm_GameTimeTailWord;
 	msg.f = id;
 	msg.e = rec.id;
 	msg.b = targetId;

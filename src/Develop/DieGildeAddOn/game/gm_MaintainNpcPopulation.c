@@ -49,34 +49,52 @@ void gm_MaintainNpcPopulation(void)
 	active = 0;
 	count = 0;
 	top = 0;
-	for (s = g_slot_table; (int) s < ADDR_85A0A0; s += 0x21c) {
-		if (*(short*) s != -1 && s[8])
-			active++;
-	}
-	for (s = g_slot_table + 2; (int) s < ADDR_85A0A2; s += 0x21c) {
-		e = s - 2;
-		if (*(short*) e == -1 || !s[6] || s[0] != 3)
+	s = g_slot_table;
+	do {
+		if (*(short*) s == -1) {
 			continue;
-		if ((((gm_RandomMod(4) & 0xffff) + 0x2c <= *(unsigned short*) (s + 8)) || 652.8f <= (float) active)
-		    && !s[0x164] && !s[0x166] && !s[0x167]) {
+		}
+		if (!s[8]) {
+			continue;
+		}
+		active++;
+	} while ((int) (s += 0x21c) < ADDR_85A0A0);
+	s = g_slot_table;
+	s += 2;
+	do {
+		if (*(short*) (s - 2) == -1) {
+			continue;
+		}
+		e = s - 2;
+		if (!e[8] || e[2] != 3) {
+			continue;
+		}
+		if (((*(unsigned short*) (e + 10) >= ((gm_RandomMod(4) & 0xffff) + 0x2c)) || ((float) active > 652.8f)) &&
+			!e[0x166] && !e[0x168] && !e[0x169]) {
 			if (gm_IsEntityOrphaned(e)) {
-				val = (-(*(float*) (s + 0x1a) + 1.0f));
+				val = (-(*(float*) (e + 0x1c) + 1.0f));
 				gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
 				active--;
 			}
 		}
-	}
-	for (s = g_slot_table + 2; (int) s < ADDR_85A0A2; s += 0x21c) {
-		e = s - 2;
-		if (*(short*) e == -1 || s[6] <= 1)
+	} while ((int) (s += 0x21c) < ADDR_85A0A2);
+	s = g_slot_table;
+	s += 2;
+	do {
+		if (*(short*) (s - 2) == -1) {
 			continue;
+		}
+		e = s - 2;
+		if (e[8] <= 1) {
+			continue;
+		}
 		if ((float) active > 652.8f) {
-			if (s[0] == 8) {
+			if (e[2] == 8) {
 				p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 				q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
 				if ((!p || p->entity_state.u8 == 0x0f) && (!q || q->entity_state.u8 == 0x0f)) {
 					if (gm_IsEntityOrphaned(e)) {
-						val = (-(*(float*) (s + 0x1a) + 1.0f));
+						val = (-(*(float*) (e + 0x1c) + 1.0f));
 						gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
 						active--;
 					}
@@ -84,35 +102,40 @@ void gm_MaintainNpcPopulation(void)
 				}
 			}
 		}
-		if (s[0] == 8 && !gm_CheckEntityAgeLimit(*(unsigned short*) e)) {
+		if (e[2] == 8 && !gm_CheckEntityAgeLimit(*(short*) e)) {
 			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((p && p->entity_state.u8 != 0x0f) || (q && q->entity_state.u8 != 0x0f))
+			if ((p && p->entity_state.u8 != 0x0f) || (q && q->entity_state.u8 != 0x0f)) {
 				continue;
+			}
 			syncVal = 3;
 			initFlag = 2;
 			cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
-			cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase), &syncVal);
-			if (s[0xb] < 2)
-				cm_AppendCommandSyncField(1, 1, ((int) s - cm_PacketDeltaBase + 0xb), &initFlag);
+			cm_AppendCommandSyncField(1, 1, ((int) e - cm_PacketDeltaBase + 2), &syncVal);
+			if (e[0xd] < 2) {
+				cm_AppendCommandSyncField(1, 1, ((int) e - cm_PacketDeltaBase + 0xd), &initFlag);
+			}
 			cm_SendSetAttribute();
-			cm_RequestTransferCurrencyNoKill(*(int*) (e + 4), -1, gm_ActiveTownIndex,
-				((gm_RandomMod(0x800) & 0xffff) + 0x800) * initFlag * 0x20);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (e + 4),
+				-1,
+				gm_ActiveTownIndex,
+				((gm_RandomMod(0x800) & 0xffff) + 0x800) * initFlag * 0x20
+			);
 			count++;
 			continue;
 		}
 		if (gm_IsNpcEntityState(e)) {
 			count++;
-			if (*(int*) (e + 0x1f0))
+			if (*(int*) (e + 0x1f0)) {
 				top++;
+			}
 		}
-	}
+	} while ((int) (s += 0x21c) < ADDR_85A0A2);
 	if (top < 6 && !(unsigned short) gm_RandomMod(4)) {
 		handle = cm_RequestAllocSpieler(0x10, -1, -1, gm_RandomMod(4) + 0x10, -1, 0, 0, 0);
-		if (handle != -1) {
-			while (!cm_GetCommandStatus(handle)) {
-				cm_StepCommandQueue();
-			}
+		while (handle != -1 && !cm_GetCommandStatus(handle)) {
+			cm_StepCommandQueue();
 		}
 		if (cm_GetCommandStatus(handle) == 1) {
 			count++;
@@ -121,29 +144,42 @@ void gm_MaintainNpcPopulation(void)
 			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex, val);
 		}
 	}
-	if ((float) active <= 652.8f) {
-		if (count < 0x1e)
+	if ((float) active > 652.8f) {
+	}
+	else {
+		if (count < 0x1e) {
 			val = (0x28 - count) / 2;
-		else if (count < 0x28)
+		}
+		else if (count < 0x28) {
 			val = (gm_RandomMod(2) & 0xffff) + 1;
-		else
+		}
+		else {
 			val = 0;
+		}
 		while (val > 0) {
-			rnd2 = gm_RandomMod(2);
-			passes = gm_RandomMod(0xc);
-			handle = cm_RequestAllocSpieler(3, -1, -1, 0x14, -1,
-				gm_GetRangeStatId((passes & 0xffff) + 1, (rnd2 & 0xffff) + 1), 0, 2);
-			if (handle != -1) {
-				while (!cm_GetCommandStatus(handle)) {
-					cm_StepCommandQueue();
-				}
+			handle = cm_RequestAllocSpieler(
+				3,
+				-1,
+				-1,
+				0x14,
+				-1,
+				gm_GetRangeStatId(((gm_RandomMod(0xc) & 0xffff) + 1), ((gm_RandomMod(2) & 0xffff) + 1)),
+				0,
+				2
+			);
+			while (handle != -1 && !cm_GetCommandStatus(handle)) {
+				cm_StepCommandQueue();
 			}
 			if (cm_GetCommandStatus(handle) == 1) {
 				syncVal = (gm_RandomMod(0xc) & 0xffff) + 10;
 				handle = cm_GetCommandResult(handle);
 				passes = gm_RandomMod(0x400);
-				cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex,
-					((passes & 0xffff) + 0x400) * 0x40);
+				cm_RequestTransferCurrencyNoKill(
+					*(int*) (handle + 4),
+					-1,
+					gm_ActiveTownIndex,
+					((passes & 0xffff) + 0x400) * 0x40
+				);
 				cm_BeginPacketFieldDelta(handle, *(int*) (handle + 4));
 				cm_AppendCommandSyncField(1, 1, (handle - cm_PacketDeltaBase + 0x167), &syncVal);
 				cm_SendSetAttribute();

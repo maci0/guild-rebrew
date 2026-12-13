@@ -24,7 +24,7 @@ int ch_StartTurn90Animation(char* owner, float angle)
 	float x, y, z;
 	float a0, a1, a2;
 
-	if (angle >= dbl_0_2) {
+	if (!(angle >= dbl_0_2)) {
 		if (angle < *(double*) 0x6628e8) {
 			*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_links", 1);
 		}
@@ -32,16 +32,17 @@ int ch_StartTurn90Animation(char* owner, float angle)
 	else {
 		*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_rechts", 1);
 	}
+	if (0) {
+		*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_links", 1);
+	}
 	if (*(char**) (owner + 0x70) != 0) {
 		stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
 		frame = *(char**) (stream + 0x15c) + *(int*) (stream + 0x148) * 0xc0;
-		x = *(float*) (frame - 0x94);
-		y = *(float*) (frame - 0x90);
-		z = *(float*) (frame - 0x8c);
-		a2 = -z;
-		a0 = -x;
-		a1 = angle - y;
-		type = *(int*) (frame - 0xc0) - 0x1e;
+		a0 = -*(float*) (frame - 0x94);
+		a1 = angle - *(float*) (frame - 0x90);
+		a2 = -*(float*) (frame - 0x8c);
+		type = *(int*) (((char*) frames[0].drehung) - 0xc) + *(int*) (frame - 0xc0) - 0x1e -
+			   *(int*) (((char*) frames[0].drehung) - 0xc);
 		*(int*) &flags = 0;
 		*(int*) ((char*) &flags + 4) = 0;
 		*(int*) ((char*) &flags + 8) = 0;

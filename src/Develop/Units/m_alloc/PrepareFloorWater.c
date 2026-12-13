@@ -263,39 +263,55 @@ void PrepareFloorWater(char* e)
 	v7 = m_alloc(((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0, str_d3_fl_Water_CalcRegions);
 	memset(v7, 0xff, ((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0);
 	v13 = 0;
-	do {
-		v14 = 0;
+	v17 = ((D3_FLOOR_TL*) e)->f_0 - 1;
+	if (v17 > 0) {
 		do {
-			if (v7[((D3_FLOOR_TL*) e)->f_0 * v13 + v14] == 0xff &&
-				*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + ((D3_FLOOR_TL*) e)->f_0 * v13 + v14) > 0 &&
-				*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + (v13 + 1) * ((D3_FLOOR_TL*) e)->f_0 + v14) > 0 &&
-				*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + ((D3_FLOOR_TL*) e)->f_0 * v13 + v14 + 1) > 0 &&
-				*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + (v13 + 1) * ((D3_FLOOR_TL*) e)->f_0 + v14 + 1) > 0) {
-				v7[((D3_FLOOR_TL*) e)->f_0 * v13 + v14] = 0xfe;
+			v14 = 0;
+			if (v17 > 0) {
+				do {
+					v8 = (int) (v7 + ((D3_FLOOR_TL*) e)->f_0 * v13 + v14);
+					if (*(unsigned char*) v8 == 0xff &&
+						*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + ((D3_FLOOR_TL*) e)->f_0 * v13 + v14) > 0 &&
+						*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + (v13 + 1) * ((D3_FLOOR_TL*) e)->f_0 + v14) >
+							0 &&
+						*(unsigned char*) (*(int*) (e + 0x18) + ((D3_FLOOR_TL*) e)->f_0 * v13 + v14 + 1) > 0 &&
+						*(unsigned char*) (*(int*) (e + 0x18) + (v13 + 1) * ((D3_FLOOR_TL*) e)->f_0 + v14 + 1) > 0) {
+						*(unsigned char*) v8 = 0xfe;
+					}
+					v14++;
+					v17 = ((D3_FLOOR_TL*) e)->f_0 - 1;
+				} while (v14 < v17);
 			}
-			v14++;
-		} while (v14 < ((D3_FLOOR_TL*) e)->f_0 - 1);
-		v13++;
-	} while (v13 < ((D3_FLOOR_TL*) e)->f_0 - 1);
+			v13++;
+			v17 = ((D3_FLOOR_TL*) e)->f_0 - 1;
+		} while (v13 < v17);
+	}
 
 	v13 = 0;
-	do {
-		v14 = 0;
+	v17 = ((D3_FLOOR_TL*) e)->f_0 - 1;
+	if (v17 > 0) {
 		do {
-			if (v7[((D3_FLOOR_TL*) e)->f_0 * v13 + v14] == 0xfe) {
-				d3_FillWaterRegion(
-					(unsigned char*) v7,
-					((D3_FLOOR_TL*) e)->f_0,
-					v14,
-					v13,
-					0xfe,
-					(((D3_FLOOR_TL*) e)->f_8035)++
-				);
+			v14 = 0;
+			if (v17 > 0) {
+				do {
+					if ((unsigned char) v7[((D3_FLOOR_TL*) e)->f_0 * v13 + v14] == 0xfe) {
+						d3_FillWaterRegion(
+							(unsigned char*) v7,
+							((D3_FLOOR_TL*) e)->f_0,
+							v14,
+							v13,
+							0xfe,
+							(((D3_FLOOR_TL*) e)->f_8035)++
+						);
+					}
+					v14++;
+					v17 = ((D3_FLOOR_TL*) e)->f_0 - 1;
+				} while (v14 < v17);
 			}
-			v14++;
-		} while (v14 < ((D3_FLOOR_TL*) e)->f_0 - 1);
-		v13++;
-	} while (v13 < ((D3_FLOOR_TL*) e)->f_0 - 1);
+			v13++;
+			v17 = ((D3_FLOOR_TL*) e)->f_0 - 1;
+		} while (v13 < v17);
+	}
 
 	if (((D3_FLOOR_TL*) e)->f_8035 != v4) {
 		v10 = (int) m_alloc(((D3_FLOOR_TL*) e)->f_8035 * 0x158, str_d3_fl_Water_Regions);
@@ -395,9 +411,9 @@ void PrepareFloorWater(char* e)
 									}
 								}
 								if (v2 != 0 && flag == 0) {
-									if ((v9 < (v13 + 1) * v12 && v15 < v17 && v7[v4] < 0xff) ||
-										(v9 > v13 * v12 && v7[v4 - ((D3_FLOOR_TL*) e)->f_0] < 0xff) ||
-										(v15 > v14 * v12 && v7[v4 - 1] < 0xff)) {
+									if ((v9 < (v13 + 1) * v12 && v15 < v17 && (unsigned char) v7[v4] < 0xff) ||
+										(v9 > v13 * v12 && (unsigned char) v7[v4 - ((D3_FLOOR_TL*) e)->f_0] < 0xff) ||
+										(v15 > v14 * v12 && (unsigned char) v7[v4 - 1] < 0xff)) {
 										flag = 1;
 										*(int*) (rec + 0) = v8;
 										*(int*) (rec + 4) = v9;
@@ -406,7 +422,7 @@ void PrepareFloorWater(char* e)
 										*(unsigned char*) (rec + 0x10) = 0xff;
 									}
 								}
-								if (v9 < (v13 + 1) * v12 && v15 < v17 && v7[v4] < 0xff) {
+								if (v9 < (v13 + 1) * v12 && v15 < v17 && (unsigned char) v7[v4] < 0xff) {
 									v11 += 2;
 								}
 								v15++;

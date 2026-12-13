@@ -18,13 +18,13 @@ void d3_InitFloorTileCache(unsigned int count)
 	pp = &dst;
 	offset = 0;
 	for (i = 0; i < *(unsigned int*) 0x633744;) {
-		*(int*) (*(char**) 0x63374c + offset + 4) = 0;
-		(*(char**) 0x63374c)[offset + 0x40] = 0;
 		*(int*) (*(char**) 0x63374c + offset) = 0;
+		(*(char**) 0x63374c)[offset + 0x40] = 0;
+		*(int*) (*(char**) 0x63374c + offset + 4) = 0;
 		*(int*) (*(char**) 0x63374c + offset + 8) = 0;
 		*pp = *(char**) 0x63374c + offset + 0x24;
 		*ps = 25;
-		memset(dst, 0, count);
+		memset(dst, 0, *ps);
 		++i;
 		offset += 0x44;
 	}

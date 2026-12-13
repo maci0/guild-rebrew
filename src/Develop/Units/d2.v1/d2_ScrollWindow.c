@@ -44,6 +44,7 @@ void d2_ScrollWindow(int delta, int step, int k)
 	int base;
 	int sum;
 	int v;
+	int* sp;
 
 	scroll = *&SCROLL_WINDOWS[k].scroll;
 	base = SCROLL_WINDOWS[k].base;
@@ -60,7 +61,8 @@ void d2_ScrollWindow(int delta, int step, int k)
 		if (step < v) {
 			v = step;
 		}
-		SCROLL_WINDOWS[k].scroll += v;
+		sp = &SCROLL_WINDOWS[k].scroll;
+		*sp += v;
 	}
 	SCROLL_WINDOWS[k].total += delta;
 }

@@ -72,28 +72,29 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 		ix = (int) px;
 		iz = (int) pz;
 		hval = (float) hmap[mapSize * iz + ix];
-		if (py <= hval) {
-			*outX = ix;
-			*outY = iz;
-			return 1;
+		if (py > hval) {
+			return 0;
 		}
-		return 0;
+		*outX = ix;
+		*outY = iz;
+		return 1;
 	}
 	invMax = (float) (1.0 / ((adx >= adz) ? (double) adx : (double) adz));
 	mapSizeF = (float) mapSize;
-	maxBound = (float) mapSize * 1.75f;
+	adx = (float) (-mapSize) * 1.75f;
 	minBound = (float) (-mapSize) * 0.75f;
 	stepX = invMax * dx;
 	stepY = invMax * dy;
 	stepZ = invMax * dz;
-	while (px >= minBound && px < maxBound && pz > -maxBound && pz < maxBound) {
+	maxBound = (float) mapSize * 1.75f;
+	while (px >= minBound && px < maxBound && pz > adx && pz < maxBound) {
 		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
 			ix = (int) ((double) px + 0.5);
 			iz = (int) ((double) pz + 0.5);
 			hval = (float) hmap[iz * mapSize + ix];
 			if (py <= hval) {
-				*outX = ix;
-				*outY = iz;
+				*outX = (int) ((double) px + 0.5);
+				*outY = (int) ((double) pz + 0.5);
 				return 1;
 			}
 		}

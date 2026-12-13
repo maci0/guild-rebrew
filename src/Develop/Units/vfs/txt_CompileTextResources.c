@@ -130,7 +130,9 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	memset(txt_TextEntries, 0, 0x12000);
 	memset(txt_TextBanks, 0, 0x3a00);
 	memset(txt_EntryVariantKinds, 0, 0x12000);
-	for (p = (char*) txt_EntryVariantKinds; p < (char*) (txt_EntryVariantKinds + 0x4800); p += 4) *(int*) p = 0xff;
+	for (p = (char*) txt_EntryVariantKinds; p < (char*) (txt_EntryVariantKinds + 0x4800); p += 4) {
+		*(int*) p = 0xff;
+	}
 
 	txt_EntryCount = 0;
 	txt_TextBufferSize = 0;
@@ -153,7 +155,8 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		}
 		sprintf(path, "%s\\resources\\textbin_%s\\", "german");
 		strcpy(txt_ResourceOutputDir, path);
-	} else {
+	}
+	else {
 		strcpy(txt_TextSourceDir, "text\\");
 		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
@@ -232,8 +235,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 		}
-pass1_done:
-		;
+	pass1_done:;
 	} while ((STREAM_FLAG(fp) & 0x10) == 0);
 	fclose(fp);
 
@@ -321,7 +323,8 @@ pass1_done:
 					}
 					txt_LabelEntryIndices[v18] = txt_EntryCount;
 					endPos = v10;
-					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 && line[endPos] != 9) {
+					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 &&
+						   line[endPos] != 9) {
 						endPos++;
 					}
 					memset(txt_LabelNames[v18], 0, 0x50);
@@ -340,7 +343,8 @@ pass1_done:
 									starts[k] = v14 + k * 0xa;
 								}
 								k = 0;
-							} else {
+							}
+							else {
 								strcpy(rec[k], rec[k - 1]);
 								strncat(rec[k], line + v10, endPos - v10);
 								strcpy(buf250, rec[k - 1]);
@@ -484,20 +488,31 @@ pass1_done:
 		}
 		memset(p, 0, txt_TextBufferSize);
 		offset = 0;
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			memcpy(BANK(fileIndex).text + offset, &txt_TextBuffer[v10 * 0x1000],
-				strlen(&txt_TextBuffer[v10 * 0x1000]) + 1);
-			txt_TextEntries[v10] = BANK(fileIndex).text + offset;
-			offset += (int) strlen(&txt_TextBuffer[v10 * 0x1000]) + 1;
-			if (offset > txt_TextBufferSize) {
-				ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
-			}
-			len = strlen(&txt_TextBuffer[v10 * 0x1000]);
-			for (k = 0; k < len; k++) {
-				if (txt_TextEntries[v10][k] == '|') {
-					txt_TextEntries[v10][k] = 0;
+		v10 = startEntry;
+		if (startEntry < txt_EntryCount) {
+			do {
+				memcpy(
+					BANK(fileIndex).text + offset,
+					&txt_TextBuffer[v10 * 0x1000],
+					strlen(&txt_TextBuffer[v10 * 0x1000]) + 1
+				);
+				txt_TextEntries[v10] = BANK(fileIndex).text + offset;
+				offset += (int) strlen(&txt_TextBuffer[v10 * 0x1000]) + 1;
+				if (offset > txt_TextBufferSize) {
+					ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
 				}
-			}
+				len = strlen(&txt_TextBuffer[v10 * 0x1000]);
+				k = 0;
+				if (len > 0) {
+					do {
+						if (txt_TextEntries[v10][k] == '|') {
+							txt_TextEntries[v10][k] = 0;
+						}
+						k++;
+					} while (k < len);
+				}
+				v10++;
+			} while (v10 < txt_EntryCount);
 		}
 		strcpy(line, txt_ResourceOutputDir);
 		strcat(line, fileName);
@@ -525,15 +540,26 @@ pass1_done:
 		fwrite(&v10, 4, 1, fp);
 		fwrite(&BANK(fileIndex).first, 4, 1, fp);
 		fwrite(&BANK(fileIndex).count, 4, 1, fp);
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			k = (txt_TextEntries[v10] - BANK(fileIndex).text);
-			fwrite(&k, 4, 1, fp);
+		if (startEntry < txt_EntryCount) {
+			do {
+				k = (txt_TextEntries[v10] - BANK(fileIndex).text);
+				fwrite(&k, 4, 1, fp);
+				v10++;
+			} while (v10 < txt_EntryCount);
 		}
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			fwrite(txt_TextRecords[v10], 0x50, 1, fp);
+		if (startEntry < txt_EntryCount) {
+			v10 = startEntry;
+			do {
+				fwrite(txt_TextRecords[v10], 0x50, 1, fp);
+				v10++;
+			} while (v10 < txt_EntryCount);
 		}
-		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			fwrite(&txt_EntryVariantKinds[v10], 1, 1, fp);
+		if (startEntry < txt_EntryCount) {
+			v10 = startEntry;
+			do {
+				fwrite(&txt_EntryVariantKinds[v10], 1, 1, fp);
+				v10++;
+			} while (v10 < txt_EntryCount);
 		}
 		fwrite((int*) 0x6333c4, 4, 1, fp);
 		fwrite(BANK(fileIndex).text, txt_TextBufferSize, 1, fp);

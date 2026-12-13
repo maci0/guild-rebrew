@@ -101,79 +101,108 @@ int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, Bl
 		w -= src->left - x;
 		x = src->left;
 	}
-	if (sy + h > dst->bottom)
+	if (sy + h > dst->bottom) {
 		h = dst->bottom - sy;
-	if (y + h > src->bottom)
+	}
+	if (y + h > src->bottom) {
 		h = src->bottom - y;
-	if (sx + w > dst->right)
+	}
+	if (sx + w > dst->right) {
 		w = dst->right - sx;
-	if (x + w > src->right)
+	}
+	if (x + w > src->right) {
 		w = src->right - x;
-	if (h <= 0 || w <= 0)
+	}
+	if (h <= 0 || w <= 0) {
 		return 0;
-	dstLocked = dst->locked;
-	srcLocked = src->locked;
+	}
 #if defined(REBREW_GOLD)
 	sbase = src->pitch * y + (src->bpp >> 3) * x;
+	srcLocked = src->locked;
 	dbase = dst->pitch * sy + (dst->bpp >> 3) * sx;
+	dstLocked = dst->locked;
 	if (dst->a != 0 && src->a != 0 && dst->flag == 0 && src->flag == 0) {
-		if (dstLocked)
+		if (dstLocked) {
 			d3_UnlockSurfaceHandle(dst);
-		if (src->locked)
+		}
+		if (src->locked) {
 			d3_UnlockSurfaceHandle(src);
+		}
 
-		destination.left = sx;
-		destination.top = sy;
+		source.top = y;
+		source.bottom = y + h;
+		source.left = x;
+		source.right = x + w;
 		destination.right = sx + w;
 		destination.bottom = sy + h;
-		source.left = x;
-		source.top = y;
-		source.right = x + w;
-		source.bottom = y + h;
-		blit_flags = flags & 1 ? 0x1008000UL : 0x1000000UL;
-		if (dst->a->vtable->Blt(dst->a, &destination, src->a, &source, blit_flags, 0) != 0)
+		destination.left = sx;
+		destination.top = sy;
+		blit_flags = 0x1000000UL;
+		if (flags & 1) {
+			blit_flags = 0x1008000UL;
+		}
+		if (dst->a->vtable->Blt(dst->a, &destination, src->a, &source, blit_flags, 0) != 0) {
 			return 0;
-		if (d3d_LastResult != (int) 0x80004001)
+		}
+		if (d3d_LastResult != (int) 0x80004001) {
 			goto restore_locks;
+		}
 		dst->flag = 1;
 		src->flag = 1;
+		d2_LockSurface((char*) dst);
+		d2_LockSurface((char*) src);
+		for (y = 0; y < h; y++) {
+			memcpy(dst->bits + dst->pitch * y + dbase, src->bits + src->pitch * y + sbase, (src->bpp >> 3) * w);
+		}
+		goto restore_locks;
 	}
 	d2_LockSurface((char*) dst);
 	d2_LockSurface((char*) src);
 	for (y = 0; y < h; y++) {
-		memcpy(dst->bits + dst->pitch * y + dbase,
-		       src->bits + src->pitch * y + sbase, (src->bpp >> 3) * w);
+		memcpy(dst->bits + dst->pitch * y + dbase, src->bits + src->pitch * y + sbase, (src->bpp >> 3) * w);
 	}
 restore_locks:
-	if (dstLocked)
+	if (dstLocked) {
 		d2_LockSurface((char*) dst);
-	else
+	}
+	else {
 		d3_UnlockSurfaceHandle(dst);
-	if (srcLocked)
+	}
+	if (srcLocked) {
 		d2_LockSurface((char*) src);
-	else
+	}
+	else {
 		d3_UnlockSurfaceHandle(src);
+	}
 #else
+	dstLocked = dst->locked;
+	srcLocked = src->locked;
+	sbase = src->pitch * y + (src->bpp >> 3) * x;
+	dbase = dst->pitch * sy + (dst->bpp >> 3) * sx;
 	if (((dst->a != 0 && src->a != 0) || (dst->b != 0 && src->b != 0)) && dst->flag == 0 && src->flag == 0) {
-		if (d2_BlitSurfaceCore(x, y, w, h, src, sx, sy, dst) == 0)
+		if (d2_BlitSurfaceCore(x, y, w, h, src, sx, sy, dst) == 0) {
 			return 0;
-	} else if (d2_LockSurface(dst) != 0 && d2_LockSurface(src) != 0) {
+		}
+	}
+	else if (d2_LockSurface(dst) != 0 && d2_LockSurface(src) != 0) {
 		sbase = src->pitch * y + (src->bpp >> 3) * x;
 		dbase = dst->pitch * sy + (dst->bpp >> shift) * sx;
 		for (y = 0; y < h; y++) {
-			memcpy(dst->bits + dst->pitch * y + dbase,
-			       src->pitch * y + sbase + src->bits,
-			       (src->bpp >> 3) * w);
+			memcpy(dst->bits + dst->pitch * y + dbase, src->pitch * y + sbase + src->bits, (src->bpp >> 3) * w);
 		}
 	}
-	if (dstLocked)
+	if (dstLocked) {
 		d2_LockSurface(dst);
-	else
+	}
+	else {
 		d2_UnlockSurface(dst);
-	if (srcLocked)
+	}
+	if (srcLocked) {
 		d2_LockSurface(src);
-	else
+	}
+	else {
 		d2_UnlockSurface(src);
+	}
 #endif
 	return 1;
 }

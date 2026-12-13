@@ -25,8 +25,9 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	}
 	d3_TransformPointToView(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
 
-	*(float*) (object + 0x1e4) = (*(float*) 0x633b18 + *(float*) (*(char**) (mesh + 0x10) + 0x1d4)) *
-								 (*(float*) 0x633b18 + *(float*) (*(char**) (mesh + 0x10) + 0x1d4));
+	range_squared = *(float*) 0x633b18;
+	*(float*) (object + 0x1e4) = (range_squared + *(float*) (*(char**) (mesh + 0x10) + 0x1d4)) *
+								 (range_squared + *(float*) (*(char**) (mesh + 0x10) + 0x1d4));
 	count = 0;
 	light = *(char**) context;
 	delta[0] = *(float*) (object + 0x1d8) - *(float*) (light + 0x1d8);
@@ -60,7 +61,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			scaled = dot * *(float*) 0x5ebb64;
 			index_ptr = (char*) &index;
 			vertex[0x4c] |= 0x80;
-			*(int*) index_ptr = (int) scaled;
+			*(int*) index_ptr = scaled;
 			factor = 1.0f / (distance_squared * attenuation);
 			factor *= strength;
 			factor *= *(float*) 0x5ebb68;
@@ -94,9 +95,8 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	if (count == 0) {
 		return 1;
 	}
-	entry = *(char**) (light + 0x1e8);
-	if (*(char**) (entry + 0x198) != 0) {
-		tail = *(char**) (entry + 0x198);
+	if (*(char**) (*(char**) (light + 0x1e8) + 0x198) != 0) {
+		tail = *(char**) (*(char**) (light + 0x1e8) + 0x198);
 		while (*(char**) (tail + 8) != 0) {
 			tail = *(char**) (tail + 8);
 		}

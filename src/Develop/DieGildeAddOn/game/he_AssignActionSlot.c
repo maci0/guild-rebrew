@@ -105,6 +105,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 				if (old != 0) {
 					evt_RequestScriptExit(old);
 				}
+				old = slot->ptr_17c;
 			}
 		}
 	}
@@ -127,8 +128,8 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 				}
 			}
 			if (*(int*) (old + 0x70) < 3) {
-				*(int*) (old + 0x70) = -1;
 				*(pos14_7f4c00*) (old + 0x52) = gm_GameTime;
+				*(int*) (old + 0x70) = -1;
 			}
 			break;
 		case 22:
@@ -180,8 +181,10 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 	else {
 		type = 0;
 	}
-	if ((slot->ptr_17c == 0 || newShown != 0) && type == 0) {
-		return;
+	if (slot->ptr_17c == 0 || newShown != 0) {
+		if (type == 0) {
+			return;
+		}
 	}
 	cm_BeginPacketFieldDelta((char*) slot, slot->entity_id);
 	cm_AppendCommandSyncField(1, 1, 0x180, &type);

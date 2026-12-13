@@ -17,30 +17,25 @@ int d3_CreateConfiguredParticleEmitter(
 {
 	char* system;
 	int kind;
-	int callback;
+	owner = 0;
 	kind = *(int*) configuration;
 	if (kind == 0) {
-		system = ((
-			char* (*)(unsigned int, char*, int, float, int, int)
-		) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x456340);
+		system = ((char* (*) (unsigned int, char*, int, float, int, int
+		) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x456340);
 		owner = (int) system;
 	}
 	else if (kind == 1) {
-		callback = 0x456b50;
-		system = ((
-			char* (*)(unsigned int, char*, int, float, int, int)
-		) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback);
+		system = ((char* (*) (unsigned int, char*, int, float, int, int
+		) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x456b50);
 		owner = (int) system;
 	}
 	else if (kind == 2) {
-		callback = 0x457450;
-		system = ((
-			char* (*)(unsigned int, char*, int, float, int, int)
-		) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback);
+		system = ((char* (*) (unsigned int, char*, int, float, int, int
+		) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x457450);
 		owner = (int) system;
 	}
 	else {
-		return 0;
+		return owner;
 	}
 	if (owner != 0) {
 		d3_SetEffectPosition((char*) owner, position);

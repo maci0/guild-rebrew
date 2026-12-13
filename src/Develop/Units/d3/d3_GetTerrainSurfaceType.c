@@ -166,35 +166,37 @@ void d3_CalculateTriangleNormal(void*, void*, void*, float*);
 
 char d3_ProjectObjectToSupermap(void* obj, void* smap)
 {
-	unsigned char flags;
+	unsigned char _mk_38 = 0x10;
+	unsigned char _mk_43;
+	int _dummy_6;
 	float invScale[4];
 	float* v;
+	unsigned char flags;
 	int i, count;
-	float h;
 	int* face;
+	float h;
 	int v0, v1, v2;
 	signed char fbyte;
 	int cflag;
-	int maxH;
+	register int maxH;
+	_mk_43 = 2;
 
 	if (((int**) obj)[0x73] != 0) {
 		flags = ((unsigned char*) obj)[0x212];
-		if (((flags >> 2) & 3) & ((unsigned char*) smap)[0x30]) {
-			if ((flags & 0x10) == 0) {
-				return 1;
-			}
+		if ((((flags >> 2) & 3) & ((unsigned char*) smap)[0x30]) && ((flags & 0x10) == 0)) {
+			return 1;
 		}
-		for (i = 0; i < 3; i++) {
-			invScale[i] = 1.0f / ((float*) smap)[4 + i];
+		for (i = 0; i < 3; ++i) {
+			*(invScale + i) = 1.0f / ((float*) smap)[4 + i];
 		}
 		/* fabs intrinsic target pattern */
 		v = (float*) ((int**) obj)[0x73][0];
-		for (i = 0; i < ((int**) obj)[0x73][2]; i++, v += 0x14) {
-			v[4] = (v[0] - ((float*) smap)[0]) * invScale[0] + 0.875f;
-			v[5] = (v[2] - ((float*) smap)[2]) * invScale[2] + 0.875f;
+		for (i = 0; i < ((int**) obj)[0x73][_mk_43]; i++, v += 0x14) {
+			v[4] = (v[0] - ((float*) smap)[0]) * 0 [invScale] + 0.875f;
+			v[5] = 2 [invScale] * (v[2] - ((float*) smap)[2]) + 0.875f;
 			h = (v[1] - ((float*) smap)[1]) * invScale[1];
 			h = 254.0f < (1.0f > h ? 1.0 : h) ? 254.0f : (1.0f > h ? 1.0f : h);
-			((unsigned char*) v)[0x42] = (int) h;
+			((unsigned char*) v)[0x42] = h;
 			flags = ((unsigned char*) obj)[0x212];
 			((unsigned char*) v)[0x41] =
 				((((((flags >> 2) & 3) & ((unsigned char*) smap)[0x30]) == 0) | (((flags & 0x20) == 0x20) << 1)) << 1 |
@@ -205,46 +207,52 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 			count = ((int**) obj)[0x73][3];
 		}
 		face = (int*) ((int**) obj)[0x73][1];
-		for (; count > 0; count--, face += 10) {
+		for (; count > 0; --count, face += 10) {
+			v2 = 2 [face];
 			v0 = face[0];
 			v1 = face[1];
-			v2 = face[2];
 			d3_CalculateTriangleNormal((void*) v0, (void*) v1, (void*) v2, invScale);
 			if (fabs(invScale[1]) < 0.05 && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {
-				fbyte = (((unsigned char*) face)[0x24] | 0xc0);
+				fbyte = (0xc0 | ((unsigned char*) face)[0x24]);
+				((unsigned char*) face)[0x24] = fbyte;
 			}
 			else {
-				cflag =
-					((((unsigned char*) face)[0x26] & 4) != 0 ||
-					 (*(float*) (v1 + 0x14) * *(float*) (v2 + 0x10) - *(float*) (v1 + 0x10) * *(float*) (v2 + 0x14) +
-						  *(float*) (v1 + 0x10) * *(float*) (v0 + 0x14) -
-						  *(float*) (v1 + 0x14) * *(float*) (v0 + 0x10) +
-						  *(float*) (v2 + 0x14) * *(float*) (v0 + 0x10) -
-						  *(float*) (v2 + 0x10) * *(float*) (v0 + 0x14) <
-					  0.0f))
-						? 1
-						: 0;
+				if (!(((((unsigned char*) face)[0x26] & 4) != 0 ||
+					   (*(float*) (v1 + 0x14) * *(float*) (v2 + 0x10) - *(float*) (0x10 + v1) * *(float*) (v2 + 0x14) +
+							*(float*) (v1 + _mk_38) * *(float*) (v0 + 0x14) -
+							(*(float*) (v1 + 0x14)) * (*(float*) (v0 + 0x10)) +
+							*(float*) (v2 + 0x14) * *(float*) (v0 + 0x10) -
+							*(float*) (v2 + 0x10) * *(float*) (v0 + 0x14) <
+						0.0f)))) {
+					cflag = 1;
+				}
+				else {
+					cflag &= 0;
+				}
 				fbyte = (((cflag << 7) & 0x80) ^ (((unsigned char*) face)[0x24] & 0x3f));
 			}
 			((unsigned char*) face)[0x24] = fbyte;
-			if (0 > fbyte && (((unsigned char*) face)[0x26] & 2) == 0 && *(float*) (v0 + 0x10) >= 0.0f &&
-				*(float*) (v0 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v0 + 0x14) >= 0.0f &&
-				*(float*) (v0 + 0x14) < (float) ((int*) smap)[8] && *(float*) (v1 + 0x10) >= 0.0f &&
-				*(float*) (v1 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v1 + 0x14) >= 0.0f &&
-				*(float*) (v1 + 0x14) < (float) ((int*) smap)[8] && *(float*) (v2 + 0x10) >= 0.0f &&
-				*(float*) (v2 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v2 + 0x14) >= 0.0f &&
-				*(float*) (v2 + 0x14) < (float) ((int*) smap)[8]) {
-				((int*) *(int**) 0xfc2dc8)[1] = (int) face;
+			if ((0 > fbyte && (((unsigned char*) face)[0x26] & 2) == 0 && *(float*) (v0 + 0x10) >= 0.0f &&
+				 *(float*) (v0 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v0 + 0x14) >= 0.0f &&
+				 *(float*) (v0 + 0x14) < (float) ((int*) smap)[8] && *(float*) (v1 + 0x10) >= 0.0f &&
+				 *(float*) (v1 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v1 + 0x14) >= 0.0f &&
+				 *(float*) (v1 + 0x14) < (float) ((int*) smap)[8] && *(float*) (v2 + 0x10) >= 0.0f &&
+				 *(float*) (v2 + 0x10) < (float) ((int*) smap)[8] && *(float*) (v2 + 0x14) >= 0.0f) &&
+				(*(float*) (v2 + 0x14) < (float) ((int*) smap)[8])) {
+				((int*) *(int**) 0xfc2dc8)[1] = face;
 				(*(int*) 0xfc2dcc)++;
-				maxH = *(unsigned char*) (v0 + 0x42);
+				maxH = *(signed char*) (v0 + 0x42);
 				if (maxH <= *(unsigned char*) (v1 + 0x42)) {
 					maxH = *(unsigned char*) (v1 + 0x42);
 				}
 				if (maxH <= *(unsigned char*) (v2 + 0x42)) {
 					maxH = *(unsigned char*) (v2 + 0x42);
 				}
-				((int*) *(int**) 0xfc2dc8)[0] = (maxH * 0x300);
-				*(int**) 0xfc2dc8 = (int**) ((int*) *(int**) 0xfc2dc8 + 2);
+				{
+					register int _reg_96;
+					((int*) *(int**) 0xfc2dc8)[0] = (maxH * 0x300);
+					*(int**) 0xfc2dc8 = (int**) ((int*) *(int**) 0xfc2dc8 + 2);
+				}
 			}
 		}
 	}

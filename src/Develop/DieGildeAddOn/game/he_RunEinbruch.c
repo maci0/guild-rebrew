@@ -116,19 +116,23 @@ void he_RunEinbruch(char* e)
 			((HE_ACTION_RECORD*) e)->f_70 = -1;
 			return;
 		}
-		p = (int*) (e + 0x8c);
-		n = 8;
-		do {
-			if (*p != -1) {
-				o = gm_LookupEntityRecordById(*p);
-				if (o != 0) {
-					((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) pa, 0, o->entity_index.u16, e);
-					cm_SendCancelCharacterActions(*p);
-					ch_StartMovement(*p, pa->entity_id.s32, -1, 0, 1, "Einbruch");
+		{
+			int c;
+
+			p = (int*) (e + 0x8c);
+			c = 8;
+			do {
+				if (*p != -1) {
+					o = gm_LookupEntityRecordById(*p);
+					if (o != 0) {
+						((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) pa, 0, o->entity_index.u16, e);
+						cm_SendCancelCharacterActions(*p);
+						ch_StartMovement(*p, pa->entity_id.s32, -1, 0, 1, "Einbruch");
+					}
 				}
-			}
-			p++;
-		} while (--n);
+				p++;
+			} while (--c);
+		}
 		MSG_COPY(e + 0x52);
 		gm_AddTime(e + 0x52, 0, 4, 0);
 		((HE_ACTION_RECORD*) e)->f_70 = 1;
@@ -334,7 +338,7 @@ void he_RunEinbruch(char* e)
 			if (cnt2 != 0) {
 				n = cnt2->f_37;
 				fv = (float) n * 0.01;
-				if (fv < 0.001f) {
+				if (0.001f > fv) {
 					fv = 0.001f;
 				}
 			}
@@ -344,7 +348,7 @@ void he_RunEinbruch(char* e)
 			px = (char*) ((char*) &gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
 			num = gm_GetBuildingTechEffect((char*) pa, 7, 1);
 			*(float*) &num = (float) num * flt_0_01;
-			flag = gm_RandomFloat01() < (fv - *(float*) &num * dbl_0_35);
+			flag = (fv - *(float*) &num * dbl_0_35) > gm_RandomFloat01();
 		}
 		else {
 			flag = 0;

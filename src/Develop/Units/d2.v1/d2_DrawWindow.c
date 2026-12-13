@@ -104,7 +104,7 @@ void d2_DrawWindow(int windowIndex, int a1)
 
 	if (*(int*) (b + 0x3b8) != -1 || *(int*) (b + 0x3bc) != -1) {
 		rec = *(int*) (b + 0x3bc);
-		sw = (char*) &d2_Windows[*(int*) (d2_Controls + 0x1f0 + rec * 0x2f4)];
+		sw = DRAW_WINDOW_AT(*(int*) (d2_Controls + 0x1f0 + rec * DRAW_CONTROL_STRIDE));
 		if (rec != -1) {
 			if (*(int*) (sw + 0x254) < *(int*) (sw + 0x274) + *(int*) (sw + 0x10)) {
 				d2_SetElementEnabled(rec, 0);

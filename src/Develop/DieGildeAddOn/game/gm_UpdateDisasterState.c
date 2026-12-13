@@ -46,7 +46,7 @@ extern short gm_GameTimeTailWord;
 int gm_UpdateDisasterState()
 {
 	int st[9];
-	int copyInfo[3];
+	volatile int copyInfo[3];
 	int sel[16];
 	unsigned char ev[0xf8];
 	int msg[10];
@@ -89,6 +89,8 @@ int gm_UpdateDisasterState()
 	st[2] = *(int*) ADDR_7F4C00;
 	if (st[8] >= 4) {
 		st[8] = 0;
+		st[7] = 3;
+		goto state3;
 	}
 	if (st[8] == 0) {
 		st[7] = 3;
@@ -112,7 +114,6 @@ int gm_UpdateDisasterState()
 		sel[12] = 2;
 		sel[13] = 2;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-		goto dispatch;
 	}
 	else if (st[8] == 2) {
 		sel[6] = 0;
@@ -126,7 +127,6 @@ int gm_UpdateDisasterState()
 		sel[12] = 2;
 		sel[13] = 2;
 		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-		goto dispatch;
 	}
 	else {
 		sel[6] = 0;
@@ -175,7 +175,7 @@ dispatch:
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = 1;
-		*(int*) (ev + 0x74) = 1000;
+		*(int*) (ev + 0x9c) = 1000;
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
@@ -198,7 +198,7 @@ dispatch:
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = 2;
 		*(int*) (ev + 0x58) = -1;
-		*(int*) (ev + 0x74) = 1000;
+		*(int*) (ev + 0x9c) = 1000;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
@@ -210,6 +210,7 @@ dispatch:
 		st[8] = nextPhase;
 		goto send_state;
 	}
+send_copy:
 	cm_SendCopyEntityData(ev);
 	st[8] = st[7];
 send_state:

@@ -60,6 +60,8 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];
 	char names[12][0x40];
+	char buf[0x100];
+	char msg[0x200];
 	volatile unsigned int type;
 	BuildingProto5043d0* rec;
 	BuildingProto5043d0* prototypes;
@@ -78,7 +80,6 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	if (prototypes == 0) {
 		return 0;
 	}
-	room_mode = 0;
 	geb = gm_SearchStruct();
 	if (geb == 0) {
 		return 0;
@@ -87,8 +88,6 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	geb->type.c = geb_type;
 	rec = &prototypes[type];
 	{
-		char buf[0x100];
-		char msg[0x200];
 		sprintf(buf, "----->GebID= %i GebProt= %i", gm_NextEntityId, (int) type);
 		geb->entity_id.s32 = gm_NextEntityId;
 		gm_NextEntityId = gm_NextEntityId + 1;
@@ -113,8 +112,8 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 			}
 		}
 		memset(((char*) geb) + 0x99, 0, 0x10);
-		geb->f_a5 = -1;
 		geb->f_99 |= 1;
+		geb->f_a5 = -1;
 		memset(((char*) geb) + 0x65, 0, 0x30);
 		n = 0;
 		alias = BUILDING_NAMES[type].alias;
@@ -151,6 +150,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	if (n != 0) {
 		strcpy(((char*) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
 	}
+	room_mode = 0;
 	for (i = 0; i < 0x40; i++) {
 		comp = rec->components[i];
 		if (comp == 0) {
@@ -176,14 +176,15 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	}
 	q = gm_QueryEntities(geb->f_5d.s32, 1, 4, 2);
 	if (q != 0) {
-		while (*(unsigned short*) q == 0xfd) {
+		while (1) {
+			if (*(unsigned short*) q != 0xfd) {
+				geb->f_29 = *(unsigned short*) q;
+				break;
+			}
 			q = gm_NextEntityQueryMatch();
 			if (q == 0) {
 				break;
 			}
-		}
-		if (q != 0) {
-			geb->f_29 = *(unsigned short*) q;
 		}
 	}
 	q = gm_SetupEntityQuery((char*) geb);
@@ -271,7 +272,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 		geb->f_29 = 0x10e;
 	}
 	gm_SetBuildingWorkerLimits((char*) geb);
-	gm_GetBuildingTypeCategory((unsigned char) geb->type.c);
+	gm_GetBuildingTypeCategory(geb->type.c);
 	gm_InitBuildingStartingGoods((char*) geb);
 	return (char*) geb;
 }

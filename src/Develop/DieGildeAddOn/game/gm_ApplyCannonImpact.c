@@ -138,7 +138,8 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 		rec = (char*) g_entity_ptr + off;
 		k = -1;
 		type = 0;
-		rr = *(float*) (in + 0x58) * flt_0_1;
+		rr = *(float*) (in + 0x58);
+		rr *= flt_0_1;
 		if (*(int*) (rec + 1) == -1) {
 			continue;
 		}
@@ -148,8 +149,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 		if (*(int*) (rec + 0x61) == 0) {
 			continue;
 		}
-		d3_TransformPoint(*(char**) (rec + 0x61), *(char**) (rec + 0x61) + 0x4c,
-		             &pv.x);
+		d3_TransformPoint(*(char**) (rec + 0x61), *(char**) (rec + 0x61) + 0x4c, &pv.x);
 		s1 = cx - pv.x;
 		s2 = cy - pv.y;
 		tmp = cz - pv.z;
@@ -158,41 +158,51 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 			bestdist = dist;
 			best = rec;
 		}
-		s1 = 1.0f /
-		     (dist * flt_0_005 + 1.0f);
-		s2 = 1.0f /
-		     ((dist * flt_0_0002 + flt_0_005) * dist +
-		      1.0f);
+		s1 = dist;
+		s1 *= flt_0_005;
+		s1 += 1.0f;
+		s1 = 1.0f / s1;
+		s2 = dist;
+		s2 *= flt_0_0002;
+		s2 += flt_0_005;
+		s2 *= dist;
+		s2 += 1.0f;
+		s2 = 1.0f / s2;
 		d3_CalcObjectWorldBounds(&va.x, &vb.x, *(char**) (rec + 0x61));
-		vb.x = (vb.x - va.x) * 0.5f;
-		vb.y = (vb.y - va.y) * 0.5f;
-		vb.z = (vb.z - va.z) * 0.5f;
-		xlo = pv.x - vb.x;
-		xhi = pv.x + vb.x;
-		ylo = pv.y - vb.y;
-		yhi = pv.y + vb.y;
-		zlo = pv.z - vb.z;
-		zhi = pv.z + vb.z;
-		if (cx < xlo || cx > xhi || cy < ylo || cy > yhi || cz < zlo ||
-		    cz > zhi) {
-			rr += rr;
-			if (rr + cx < xlo || cx - rr > xhi || rr + cy < ylo ||
-			    cy - rr > yhi || rr + cz < zlo || cz - rr > zhi) {
-				continue;
-			}
-			type = 2;
-			scale = s2;
-		} else {
+		va.x = vb.x - va.x;
+		va.y = vb.y - va.y;
+		va.z = vb.z - va.z;
+		va.x *= 0.5f;
+		va.y *= 0.5f;
+		va.z *= 0.5f;
+		xlo = pv.x - va.x;
+		ylo = pv.y - va.y;
+		zlo = pv.z - va.z;
+		xhi = pv.x + va.x;
+		yhi = pv.y + va.y;
+		zhi = pv.z + va.z;
+		if (cx >= xlo && cx <= xhi && cy >= ylo && cy <= yhi && cz >= zlo && cz <= zhi) {
 			type = 1;
 			scale = s1;
 		}
+		else {
+			rr += rr;
+			if (cx + rr >= xlo && cx - rr <= xhi && cy + rr >= ylo && cy - rr <= yhi && cz + rr >= zlo &&
+				cz - rr <= zhi) {
+				type = 2;
+				scale = s2;
+			}
+			else {
+				continue;
+			}
+		}
 		scale = scale * *(float*) (in + 0x58);
-		if (flt_100_0 >= scale) {
+		if (scale <= flt_100_0) {
 			continue;
 		}
 		count = count + 1;
 		tmp = scale * 0.01f;
-		if (tmp >= flt_100_0) {
+		if (!(tmp <= flt_100_0)) {
 			tmp = flt_100_0;
 		}
 		best = rec;
@@ -203,48 +213,74 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 			}
 		}
 		if (k >= 0) {
-			out.slot[k].strength = tmp;
-			out.slot[k].id = *(int*) (rec + 1);
-			out.slot[k].type = type;
 			out.slot[k].dist = dist;
-		} else {
+			out.slot[k].strength = tmp;
+			out.slot[k].type = type;
+			out.slot[k].id = *(int*) (rec + 1);
+		}
+		else {
 			for (i = 0; i < 3; i++) {
-				if (out.slot[i].strength < tmp &&
-				    (k == -1 || out.slot[i].strength < out.slot[k].strength)) {
-					k = i;
+				if (out.slot[i].strength < tmp) {
+					if (k == -1) {
+						k = i;
+					}
+					else if (out.slot[i].strength < out.slot[k].strength) {
+						k = i;
+					}
 				}
 			}
 			if (k != -1) {
-				out.slot[k].strength = tmp;
-				out.slot[k].id = *(int*) (rec + 1);
-				out.slot[k].type = type;
 				out.slot[k].dist = dist;
+				out.slot[k].strength = tmp;
+				out.slot[k].type = type;
+				out.slot[k].id = *(int*) (rec + 1);
 			}
 		}
 	}
-	rr = *(float*) (in + 0x58) * flt_0_1;
+	rr = *(float*) (in + 0x58);
+	rr *= flt_0_1;
 	f1 = *(float*) (in + 0x4c);
 	col.r = 0xc0;
 	col.g = 0xc0;
 	col.b = 0xc0;
 	col.a = 0x7f;
-	xhi = f1 * *(float*) (in + 0x40);
-	zhi = f1 * *(float*) (in + 0x48);
-	yhi = 0.0f;
-	cy = cy + flt_10_0;
-	d3_CreateSmokeEmitter(0, &cx, 200, 25.0f, 70.0f,
-	             rr * flt_0_25, 900.0f, 100.0f, 70.0f, &xhi,
-	             0x5dc, 7, *(int*) &col);
-	d3_SpawnRockDebrisEffect(0, &cx, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f,
-	                 7.0f, 8.0f, *(int*) &col);
+	ov.x = *(float*) (in + 0x40);
+	ov.z = *(float*) (in + 0x48);
+	ov.x *= f1;
+	ov.z *= f1;
+	cy += flt_10_0;
+	ov.y = 0.0f;
+	d3_CreateSmokeEmitter(
+		0,
+		&cx,
+		200,
+		25.0f,
+		70.0f,
+		rr * flt_0_25,
+		900.0f,
+		100.0f,
+		70.0f,
+		&ov.x,
+		0x5dc,
+		7,
+		*(int*) &col
+	);
+	d3_SpawnRockDebrisEffect(0, &cx, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) &col);
 	if (count != 0) {
-		f1 = rr * flt_0_03;
-		f2 = rr * *(float*) CANNON_FLT_662D34;
-		f3 = rr * flt_0_2;
-	} else {
-		f1 = rr * 0.01f;
-		f2 = rr * *(float*) CANNON_FLT_66414C;
-		f3 = rr * flt_0_1;
+		f1 = rr;
+		f1 *= flt_0_03;
+		f2 = rr;
+		f2 *= *(float*) CANNON_FLT_662D34;
+		f3 = rr;
+		f3 *= flt_0_2;
+	}
+	else {
+		f1 = rr;
+		f1 *= 0.01f;
+		f2 = rr;
+		f2 *= *(float*) CANNON_FLT_66414C;
+		f3 = rr;
+		f3 *= flt_0_1;
 	}
 	d3_CreateExplosionEmitter(0, &cx, 0x96, f3, f2, f1, 80.0f, 200);
 	p = (char*) sb_PrepareVoice(0, CANNON_SND_NAME);
@@ -256,7 +292,6 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 			if (out.slot[i].id == -1) {
 				continue;
 			}
-			p = 0;
 			gm_ResolveEntityById(&p, 0, 0, out.slot[i].id);
 			if (p == 0) {
 				continue;
@@ -265,11 +300,10 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 				msg[4] = 0x4f;
 				if (*(unsigned short*) (p + 0x27) == 0xffff) {
 					((HE_MESSAGE_ENVELOPE*) msg)->f_8 = *(int*) (gm_CityEntity + 4);
-				} else {
+				}
+				else {
 					((HE_MESSAGE_ENVELOPE*) msg)->f_8 =
-					    *(int*) (gm_EntityIdField +
-					             (*(unsigned short*) (p + 0x27) &
-					              0xffff) * 0x21c);
+						*(int*) (gm_EntityIdField + (*(unsigned short*) (p + 0x27) & 0xffff) * 0x21c);
 				}
 				((HE_MESSAGE_ENVELOPE*) msg)->f_c = *(int*) (p + 1);
 				((HE_MESSAGE_ENVELOPE*) msg)->f_28 = *(int*) &gm_GameTime;
@@ -278,11 +312,11 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 				((HE_MESSAGE_ENVELOPE*) msg)->f_34 = gm_GameTimeTailWord;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = *(int*) (p + 1);
-				*(int*) (msg + 0x5c) =
-				    out.slot[i].strength;
+				*(int*) (msg + 0x5c) = out.slot[i].strength;
 				msg[0xb0] = 1;
 				cm_SendCopyEntityData(msg);
-			} else if (out.slot[i].type == 2) {
+			}
+			else if (out.slot[i].type == 2) {
 				neg = (int) -out.slot[i].strength;
 				cm_BeginPacketFieldDelta(p, *(int*) (p + 1));
 				cm_AppendPacketFieldValue(1, 1, 0x5c, &neg);

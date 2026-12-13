@@ -16,28 +16,35 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x0041ede0 */
 void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
 {
-	int tail;
-	int cur;
+	unsigned short _mk_20;
+	unsigned int tail;
+	register int cur;
+	_mk_20 = 0xffff;
 
 	tail = startIndex;
-	cur = startIndex;
 	if (grid->table[startIndex].next == 0xffff) {
 		return;
 	}
 	grid->table[startIndex].prev = 0xffff;
-	while (cur != 0xffff) {
-		if (grid->table[cur].next != 0xffff) {
-			grid->table[grid->table[cur].next].prev = cur;
-			tail = grid->table[cur].next;
-		}
-		cur = grid->table[cur].next;
+_loop_260:
+	if (!(cur != 0xffff)) {
+		goto _end_260;
 	}
+	if (grid->table[cur].next != 0xffff) {
+		grid->table[grid->table[cur].next].prev = cur;
+		tail = grid->table[cur].next;
+	}
+	cur = grid->table[cur].next;
+	goto _loop_260;
+_end_260:;
 	cur = tail;
-	if ((cur - 0xffff) == 0) {
+	if ((cur - 0x10001) == 0) {
 		return;
 	}
 	do {
 		grid->table[cur].next = grid->table[cur].prev;
 		cur = grid->table[cur].prev;
+
+		break;
 	} while (cur != 0xffff);
 }

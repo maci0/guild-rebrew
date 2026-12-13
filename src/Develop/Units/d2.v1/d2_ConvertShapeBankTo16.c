@@ -15,16 +15,21 @@ extern void d2_AppendShapeToBank(void*, void*);
 /* ADDRESS: GOLDTL 0x00479660 */
 void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 {
-	int size = bank->f_30;
+	int _t312;
+	char* p;
+	int* q;
+	int total;
+	int size;
 	int sum = 0;
 	D2_SHAPE_BANK* n;
-	char* p;
-	int total;
 
-	if (size == 0)
+	q = (int*) (((char*) bank) + 0x45);
+	size = bank->f_30;
+	if (size == 0) {
 		return 0;
-	for (total = 0; total < bank->f_2a; total++) {
-		sum += *(int*) (((char *) bank) + ((int*) (((char *) bank) + 0x45))[total] + 0x2e);
+	}
+	for (total = bank->f_2a; total > 0; total--) {
+		sum += *(volatile int*) (((char*) bank) + *q++ + 0x2e);
 	}
 	if (bank->f_34 == 2 && mode == 1) {
 		n = m_alloc(size - sum, s_67da58);
@@ -33,39 +38,43 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 		n->f_34 = 1;
 		n->f_2a = 0;
 		for (total = 0; total < bank->f_2a; total++) {
-			p = (char*) shp_ConvertTo16(((char *) bank) + ((int*) (((char *) bank) + 0x45))[total], 1);
+			p = (char*) shp_ConvertTo16(((char*) bank) + ((int*) (((char*) bank) + 0x45))[total], 1);
 			d2_AppendShapeToBank(p, n);
-			if (p)
+			if (p) {
 				m_FreeTracked(p);
+			}
 		}
 		if (bank->f_3e != 0) {
 			n->f_3e = n->f_30;
-			memcpy(((char *) n) + n->f_30, ((char *) bank) + bank->f_3e,
-				bank->f_43 * 8);
+			memcpy(((char*) n) + n->f_30, ((char*) bank) + bank->f_3e, bank->f_43 * 8);
 		}
-		if (keepOriginal == 0)
+		if (keepOriginal == 0) {
 			m_FreeTracked(bank);
+		}
 		return n;
 	}
-	if (bank->f_34 != 0 || mode != 1)
+	if (bank->f_34 != 0 || mode != 1) {
 		return bank;
-	n = m_alloc(size + sum, s_67da58);
+	}
+	n = m_alloc(sum + size, s_67da58);
 	memcpy(n, bank, 0x845);
 	n->f_30 = 0;
 	n->f_34 = 1;
 	n->f_2a = 0;
 	for (total = 0; total < bank->f_2a; total++) {
-		p = (char*) shp_ConvertTo16(((char *) bank) + ((int*) (((char *) bank) + 0x45))[total], 1);
+		_t312 = ((char*) bank) + ((int*) (((char*) bank) + 0x45))[total];
+		p = (char*) shp_ConvertTo16(_t312, 1);
 		d2_AppendShapeToBank(p, n);
-		if (p)
+		if (p) {
 			m_FreeTracked(p);
+		}
 	}
 	if (bank->f_3e != 0) {
 		n->f_3e = n->f_30;
-		memcpy(((char *) n) + n->f_30, ((char *) bank) + bank->f_3e,
-			bank->f_43 * 8);
+		memcpy(((char*) n) + n->f_30, ((char*) bank) + bank->f_3e, bank->f_43 * 8);
 	}
-	if (keepOriginal == 0)
+	if (keepOriginal == 0) {
 		m_FreeTracked(bank);
+	}
 	return n;
 }

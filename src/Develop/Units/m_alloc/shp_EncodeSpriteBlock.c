@@ -30,6 +30,7 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	unsigned short miny;
 	unsigned short maxy;
 	unsigned int color;
+	unsigned short keyg;
 	int offs[865];
 	char* b;
 	char* block;
@@ -53,10 +54,12 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	runs = 0;
 	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, str_shp_t_GrabBit8_ShapeHeader);
 	g = (char*) a5;
-	p = (char*) (a5 + (a1 + a2 * SHP_PITCH(a7)) * 2);
-	for (i = 0; i < height; i++) {
+	i = 0;
+	if (height > 0) {
+		p = (char*) (a5 + (a1 + a2 * SHP_PITCH(a7)) * 2);
+		do {
 			q = p;
-			for (j = 0; j < width; j++) {
+			for (j = 0; j < width;) {
 				if (*(unsigned short*) q != 0) {
 					if (j > maxx) {
 						maxx = j;
@@ -71,29 +74,27 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 						miny = i;
 					}
 				}
+				j++;
 				q += 2;
 			}
-		p += SHP_PITCH(a7) * 2;
+			p += SHP_PITCH(a7) * 2;
+			i++;
+		} while (i < height);
 	}
-	if (maxx < minx) {
+	if (maxx < minx || maxy < miny) {
 		minx = 0;
 		miny = 0;
 		maxx = 0;
-		maxy = 0;
-	} else if (maxy < miny) {
-		minx = 0;
-		maxx = 0;
-		miny = 0;
 		maxy = 0;
 	}
 	((SHP_SHAPE_HEADER*) b)->f_4.u16 = minx;
-	((SHP_SHAPE_HEADER*) b)->f_6.u16 = (maxx + 1);
+	((SHP_SHAPE_HEADER*) b)->f_6.u16 = maxx + 1;
 	((SHP_SHAPE_HEADER*) b)->f_8.u16 = miny;
-	((SHP_SHAPE_HEADER*) b)->f_a.u16 = (maxy + 1);
+	((SHP_SHAPE_HEADER*) b)->f_a.u16 = maxy + 1;
 	((SHP_SHAPE_HEADER*) b)->f_e.u16 = minx;
 	((SHP_SHAPE_HEADER*) b)->f_10.u16 = miny;
-	((SHP_SHAPE_HEADER*) b)->f_12.u16 = (maxx + 1);
-	((SHP_SHAPE_HEADER*) b)->f_14.u16 = (maxy + 1);
+	((SHP_SHAPE_HEADER*) b)->f_12.u16 = maxx + 1;
+	((SHP_SHAPE_HEADER*) b)->f_14.u16 = maxy + 1;
 	((SHP_SHAPE_HEADER*) b)->f_16.u16 = minx;
 	((SHP_SHAPE_HEADER*) b)->f_18.u16 = miny;
 	((SHP_SHAPE_HEADER*) b)->f_1a.u16 = maxx;
@@ -102,58 +103,61 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 #if defined(REBREW_GOLD)
 	color = SHP_PACK_RGB(shp_KeyColor.r, shp_KeyColor.g, shp_KeyColor.b);
 #else
-	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR,
-	                     *(unsigned short*) (SHP_KEY_RGB_ADDR + 1),
-	                     *(unsigned char*) (SHP_KEY_RGB_ADDR + 2));
+	keyg = *(unsigned short*) (SHP_KEY_RGB_ADDR + 1);
+	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR, keyg, keyg >> 8);
 #endif
 	g = (char*) a5;
 	rowstride = a2 * SHP_PITCH(a7);
-	if (((SHP_SHAPE_HEADER*) b)->f_a.u16 != 0) {
-		for (i = 0; i < ((SHP_SHAPE_HEADER*) b)->f_a.u16; i++) {
+	{
+		for (i = 0; i < ((SHP_SHAPE_HEADER*) b)->f_a.u16;) {
 			bytes = ((SHP_SHAPE_HEADER*) b)->f_0.s32;
 			block = b + bytes;
 			total = 0;
 			((SHP_SHAPE_HEADER*) b)->f_0.s32 = bytes + 4;
 			offs[i] = (block - b);
 			q = b + ((SHP_SHAPE_HEADER*) b)->f_0.s32;
-			if (((SHP_SHAPE_HEADER*) b)->f_6.u16 != 0) {
-				rb = rowstride + a1;
-				for (j = 0; j < ((SHP_SHAPE_HEADER*) b)->f_6.u16; j++) {
-					q = b + ((SHP_SHAPE_HEADER*) b)->f_0.s32;
+			{
+				for (j = 0; j < ((SHP_SHAPE_HEADER*) b)->f_6.u16;) {
 					*(int*) q = 0;
 					*(int*) (q + 4) = 0;
-					while (j < ((SHP_SHAPE_HEADER*) b)->f_6.u16
-					       && *(unsigned short*) (g + (rb + j) * 2) == (unsigned short) color) {
-						(*(int*) q)++;
-						j++;
+					if (*(unsigned short*) (g + (rowstride + a1 + j) * 2) == (unsigned short) color) {
+						do {
+							(*(int*) q)++;
+							j++;
+						} while (j < ((SHP_SHAPE_HEADER*) b)->f_6.u16 &&
+								 *(unsigned short*) (g + (rowstride + a1 + j) * 2) == (unsigned short) color);
 					}
 					*(int*) q = *(int*) q * 2;
-					while ((unsigned int) (j + *(int*) (q + 4)) < ((SHP_SHAPE_HEADER*) b)->f_6.u16
-					       && *(unsigned short*) (g + (rb + j + *(int*) (q + 4)) * 2) != (unsigned short) color) {
+					while ((unsigned int) (j + *(int*) (q + 4)) < ((SHP_SHAPE_HEADER*) b)->f_6.u16 &&
+						   *(unsigned short*) (g + (rowstride + a1 + j + *(int*) (q + 4)) * 2) != (unsigned short) color
+					) {
 						(*(int*) (q + 4))++;
 					}
-					memcpy(q + 8, g + (rb + j) * 2, *(int*) (q + 4) * 2);
+					memcpy(q + 8, g + (rowstride + a1 + j) * 2, *(int*) (q + 4) * 2);
 					count = *(int*) (q + 4);
-					if (count != 0) {
-						j--;
+					if ((unsigned int) count > 0) {
+						j = j + count - 1;
+					}
+					else {
+						j = j + count;
 					}
 					((SHP_SHAPE_HEADER*) b)->f_2e.s32 = ((SHP_SHAPE_HEADER*) b)->f_2e.s32 + count;
 					runs++;
 					((SHP_SHAPE_HEADER*) b)->f_0.s32 = ((SHP_SHAPE_HEADER*) b)->f_0.s32 + *(int*) (q + 4) * 2 + 8;
 					total++;
-					j = j + count;
+					j++;
 				}
 			}
 			*(int*) block = total;
+			i++;
 			rowstride = rowstride + SHP_PITCH(a7);
 		}
 	}
-	bytes = ((SHP_SHAPE_HEADER*) b)->f_0.s32;
-	((SHP_SHAPE_HEADER*) b)->f_2a.s32 = bytes;
-	((SHP_SHAPE_HEADER*) b)->f_0.s32 = bytes + ((SHP_SHAPE_HEADER*) b)->f_a.u16 * 4;
+	((SHP_SHAPE_HEADER*) b)->f_2a.s32 = ((SHP_SHAPE_HEADER*) b)->f_0.s32;
+	((SHP_SHAPE_HEADER*) b)->f_0.s32 = ((SHP_SHAPE_HEADER*) b)->f_0.s32 + ((SHP_SHAPE_HEADER*) b)->f_a.u16 * 4;
 	shp_WriteFrameOffsets(&offs[0], b);
-	((SHP_SHAPE_HEADER*) b)->f_26.s32 = runs;
 	b[0xd] = a8;
+	((SHP_SHAPE_HEADER*) b)->f_26.s32 = runs;
 	out = (char*) m_alloc(((SHP_SHAPE_HEADER*) b)->f_0.s32, str_shp_t_ShapeHeader);
 	q = out;
 	p = b;

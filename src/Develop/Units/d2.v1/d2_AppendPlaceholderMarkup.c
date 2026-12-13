@@ -88,14 +88,14 @@ int d2_AppendPlaceholderMarkup(int id)
 	char c;
 	int j;
 
-	st.w54 = 0;
+	i = 0;
 	memcpy(st.tmpl, str_XXXXXXXXX, 10);
 	memset(st.z42, 0, 6);
 	memset(st.dt, 0, 0xc);
+	st.w54 = 0;
 	state = 0;
-	flag = 0;
-	i = 0;
 	*(int*) (num + 0xc) = 0;
+	flag = 0;
 	st.dt[0] = 4;
 	memset(rec, 0, 0xa9);
 	rec[0] = 0x0b;
@@ -163,7 +163,7 @@ int d2_AppendPlaceholderMarkup(int id)
 				break;
 			}
 			i++;
-			k = (r != -1) ? 3 : 2;
+			k = (r != -1) + 2;
 			if (state == 0) {
 				if (strlen(st.tmpl) + i > 0x17cb) {
 					return -1;
@@ -216,12 +216,12 @@ int d2_AppendPlaceholderMarkup(int id)
 				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 				}
-				if (e > -1) {
-					k = i - io_CopyTrailingDigits(buf, e, b1);
-					sprintf(tmp, str_s_s_s, res, b1, st.tmpl);
+				if (e <= -1) {
+					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				else {
-					sprintf(tmp, str_s_s, res, st.tmpl);
+					k = i - io_CopyTrailingDigits(buf, e, b1);
+					sprintf(tmp, str_s_s_s, res, b1, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 4) {
 					tmp[0] = toupper(tmp[0]);
@@ -234,12 +234,12 @@ int d2_AppendPlaceholderMarkup(int id)
 				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
 				}
-				if (e > -1) {
-					k = i - io_CopyTrailingDigits(buf, e, b2);
-					sprintf(tmp, str_s_s_s, res, b2, st.tmpl);
+				if (e <= -1) {
+					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				else {
-					sprintf(tmp, str_s_s, res, st.tmpl);
+					k = i - io_CopyTrailingDigits(buf, e, b2);
+					sprintf(tmp, str_s_s_s, res, b2, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 6) {
 					tmp[0] = toupper(tmp[0]);
@@ -433,21 +433,21 @@ int d2_AppendPlaceholderMarkup(int id)
 			}
 			break;
 		case 'u':
-			k = (r != -1) ? 2 : 1;
+			k = (r != -1) + 1;
 			e = i - k;
 			state = 1;
 			memmove(buf + e, buf + i + 1, strlen(buf) - i);
 			i = e - 1;
 			break;
 		case 'U':
-			k = (r != -1) ? 2 : 1;
+			k = (r != -1) + 1;
 			e = i - k;
 			state = 2;
 			memmove(buf + e, buf + i + 1, strlen(buf) - i);
 			i = e - 1;
 			break;
 		case 'b':
-			k = (r != -1) ? 2 : 1;
+			k = (r != -1) + 1;
 			e = i - k;
 			if (buf[e] != '%') {
 				i++;
@@ -458,7 +458,7 @@ int d2_AppendPlaceholderMarkup(int id)
 			i = e - 1;
 			break;
 		case 'B':
-			k = (r != -1) ? 2 : 1;
+			k = (r != -1) + 1;
 			e = i - k;
 			if (buf[e] != '%') {
 				i++;
@@ -475,7 +475,7 @@ int d2_AppendPlaceholderMarkup(int id)
 			state = 6;
 		join:
 			c = buf[i + 1];
-			k = (r != -1) ? 2 : 1;
+			k = (r != -1) + 1;
 			e = i - k;
 			if (c != 0x20) {
 				memmove(buf + e, buf + i + 2, strlen(buf) + 2 - i);
