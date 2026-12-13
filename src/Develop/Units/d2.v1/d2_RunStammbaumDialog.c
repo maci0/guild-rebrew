@@ -101,7 +101,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 	int n3;
 	int nb;
 	int idx;
-	unsigned int t0;
+	int t0;
 
 	if (!d2_TutorialAllowsFlag(1)) {
 		return;
@@ -184,10 +184,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						}
 						p += 4;
 						idx++;
-						if (idx < 8) {
-							continue;
+						if (idx >= 8) {
+							break;
 						}
-						break;
 					}
 				}
 				p = (char*) tabC;
@@ -381,7 +380,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 				}
 
-				t0 = (*((int*) (&tabB[2].x))) & 0xffff;
+				t0 = (*((int*) (&tabB[2].y))) & 0xffff;
 				posY[1] = (((int) t0 - h - 0xa) / 2) + h + 0xa;
 				{
 					char* p;
@@ -419,10 +418,10 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 								0x10,
 								0x10
 							);
-							if (*(unsigned short*) (p + 8) < (unsigned int) nb) {
+							if (*(unsigned short*) (p + 8) < nb) {
 								nb = *(unsigned short*) (p + 8);
 							}
-							if (*(unsigned short*) (p + 8) > (unsigned int) idx) {
+							if (*(unsigned short*) (p + 8) > idx) {
 								idx = *(unsigned short*) (p + 8);
 							}
 						}
@@ -496,9 +495,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					char* p;
 					int k;
 
-					idx = *(&tabB[2].x) & 0xffff;
+					nb = *(&tabB[2].x) & 0xffff;
+					idx = nb;
 					posY[0] = idx;
-					nb = idx;
 					if (flag) {
 						idx = *(&tabB[3].x) & 0xffff;
 						p = (char*) &tabB[2].x;
@@ -517,7 +516,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						d2_DrawLine(
 							nb,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
-							nb + 1,
+							idx + 1,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 							0x10,
 							0x10,
@@ -538,18 +537,18 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							0x10,
 							0x10
 						);
-						if (*(short*) p < nb) {
-							nb = *(short*) p;
+						if (*(unsigned short*) p < nb) {
+							nb = *(unsigned short*) p;
 						}
-						if (*(short*) p > idx) {
-							idx = *(short*) p;
+						if (*(unsigned short*) p > idx) {
+							idx = *(unsigned short*) p;
 						}
 					}
 					if (nc) {
 						d2_DrawLine(
-							idx,
+							nb,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
-							idx + 1,
+							nb + 1,
 							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
 							0x10,
 							0x10,
@@ -599,8 +598,12 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						if (*(short*) p == -1) {
 							continue;
 						}
-						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							((unsigned char) a1 & 0xc) ? 0 : 1;
+						if ((unsigned char) a1 & 0xc) {
+							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) = 0;
+						}
+						else {
+							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) = 1;
+						}
 						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc), *(unsigned short*) p);
 						nb = *(unsigned short*) (p + 8);
 						t0 = *(unsigned short*) (p + 0xa);
@@ -617,8 +620,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
 							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) ||
 									((unsigned char) a1 & 2) && ((unsigned char) a1 & 8) &&
-										*(unsigned short*) (((char*) &(
-																(ENTITY_RECORD*) gm_EntitySlotTable
+										*(unsigned short*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable
 															)[(*(short*) p & 0xffff)]) +
 															0xa) > 0xa
 								? 1
@@ -647,10 +649,10 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 			char* q;
 			int k;
 
-			hid = -1;
 			rec = 0;
+			hid = -1;
 			q = (char*) &tabB[0].text;
-			for (k = 0; k < 6; k++) {
+			for (k = 0; k < 6; k++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
 					hid = k;
 					rec = gm_LookupEntityRecordById(
@@ -658,10 +660,9 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					);
 					break;
 				}
-				q += 0x10;
 			}
 			q = (char*) &tabA[0].text;
-			for (k = 0; k < 2 && hid == -1; k++) {
+			for (k = 0; k < 2 && hid == -1; k++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
 					hid = k;
 					rec = gm_LookupEntityRecordById(
@@ -669,21 +670,22 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					);
 					break;
 				}
-				q += 0x10;
 			}
 			q = (char*) &tabC[0].text;
-			for (k = 0; k < 5 && hid == -1; k++) {
+			for (k = 0; k < 5 && hid == -1; k++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
 					rec = gm_LookupEntityRecordById(
 						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(tabC[k].id & 0xffff)]) + 4)
 					);
 					break;
 				}
-				q += 0x10;
 			}
 			if (rec) {
 				d2_SetFormVisibility(win, 0);
-				if (!((unsigned char) a1 & 0x10) && ((unsigned char) a1 & 8)) {
+				if ((unsigned char) a1 & 0x10) {
+					d2_ShowSpielerInfoDialog((void*) rec, 0);
+				}
+				else if ((unsigned char) a1 & 8) {
 					if (ent != rec) {
 						d2_ShowSpielerInfoDialog((void*) rec, 1);
 					}
