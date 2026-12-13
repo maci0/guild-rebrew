@@ -39883,3 +39883,7 @@ rechecked the Gold walk-buffer INT3 at `0x00408628` and GoldTL floor fill
 at `0x00440105..0x00440132`. Refreshed their existing assembly evidence
 after confirming that the new C assignment order left both assembly blocks
 intact. No stored verdicts changed relative to the new main tip.
+
+## 2026-12-13 Release 1.49.0
+
+The maintainer requested a minor release. Main already contained the onboarding branch and all linked worktree tips. Bumped the project version and lockfile and recorded the source checkpoint. The workspace-isolated script suite passed all 272 tests.
