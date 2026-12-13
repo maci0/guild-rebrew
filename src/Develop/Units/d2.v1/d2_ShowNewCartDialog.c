@@ -34,10 +34,13 @@ extern int d2_RadioGroupItems[1];
 #else
 #define ADDR_6AC354 0x6ac354
 #endif
+/* ADDRESS: GOLD 0x005ae390 */
 /* ADDRESS: GOLDTL 0x005b9980 */
 /* ADDRESS: GOLDDE 0x0059c180 */
 void d2_ShowNewCartDialog(int sourceObj)
 {
+    int h;
+    int priceValue;
     int choiceIndex;
     int confirmButton;
     int groupId;
@@ -45,9 +48,7 @@ void d2_ShowNewCartDialog(int sourceObj)
     int optionButtons[3];
     char messageBuf[512];
     char confirmBuf[1024];
-    int h;
     int i;
-    int priceValue;
     ENTITY_TABLE_ENTRY* v;
 
     choiceIndex = 0;
@@ -120,8 +121,8 @@ void d2_ShowNewCartDialog(int sourceObj)
         }
         if (*(int *)((int) d2_RadioGroupItems + groupOffset * 4) != -1)
         {
-            io_FormatTextBuffer(messageBuf, (char *)0xda, choiceIndex * 2 + 0xc10,
-                (int) eval_ObjektPreis2Credits(choiceIndex + 0x134, 100));
+            priceValue = eval_ObjektPreis2Credits(choiceIndex + 0x134, 100);
+            io_FormatTextBuffer(messageBuf, (char *)0xda, choiceIndex * 2 + 0xc10, priceValue);
             d2_SetControlText(confirmButton, messageBuf);
             d2_CenterElement(confirmButton);
         }

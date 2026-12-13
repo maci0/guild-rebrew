@@ -18,7 +18,6 @@ void cm_EnqueueStagedPacket(void* msg);
 void gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
 void he_FreeAction(char* unit);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
-
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDE 0x00531150 */
 void he_RunAction0x2c(char* action)
@@ -33,7 +32,6 @@ void he_RunAction0x2c(char* action)
 	ENTITY_SLOT* g;
 	unsigned char kind;
 	unsigned char* msg;
-	int i;
 	int waitId;
 
 	if (((HE_ACTION_RECORD*) action)->f_70 == -1 || ((HE_ACTION_RECORD*) action)->f_70 == -2) {
@@ -105,26 +103,23 @@ void he_RunAction0x2c(char* action)
 	case 1:
 		waitId = ((HE_ACTION_RECORD*) action)->f_ac.s32;
 		msg = (unsigned char*) pkt;
-		for (i = 0; i < (int)(sizeof(pkt) / sizeof((pkt)[0])); i++) pkt[i] = 0;
+		memset(pkt, 0, sizeof(pkt));
 		msg[0x74] = ((HE_ACTION_RECORD*) action)->f_c4.u8;
 		*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) action)->serial;
+		*(int*) (msg + 0x34) = waitId;
 		*(int*) (msg + 0x38) = ((HE_ACTION_RECORD*) action)->f_b0;
+		*(int*) (msg + 0x3c) = ((HE_ACTION_RECORD*) action)->f_b4.s32;
+		*(int*) (msg + 0x40) = ((HE_ACTION_RECORD*) action)->f_b8;
 		*(int*) (msg + 0x44) = ((HE_ACTION_RECORD*) action)->f_bc;
 		*(int*) (msg + 0x48) = ((HE_ACTION_RECORD*) action)->f_c0;
-		*(int*) (msg + 0x3c) = ((HE_ACTION_RECORD*) action)->f_b4.s32;
-		*(int*) (msg + 0x34) = waitId;
 		msg[0x30] =
 			((((HE_ACTION_RECORD*) action)->f_c0 != -1) + 5);
-		*(int*) (msg + 0x40) = ((HE_ACTION_RECORD*) action)->f_b8;
-		*(int*) (msg + 0x18) = *(int*) &gm_GameTime;
 		msg[8] = 2;
-		*(int*) (msg + 0x14) = -1;
 		msg[0x26] = 0xa2;
+		*(int*) (msg + 0x14) = -1;
 		*(int*) (msg + 0x0c) =
 		    *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-		*(int*) (msg + 0x1c) = *(int*) &gm_GameTimeHour;
-		*(int*) (msg + 0x20) = gm_GameTimeSliceDword;
-		*(unsigned short*) (msg + 0x24) = gm_GameTimeTailWord;
+		*(pos14_7f4c00*) (msg + 0x18) = *(pos14_7f4c00*) &gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x2d, 0);
 		cm_EnqueueStagedPacket(pkt);
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 2, 0);

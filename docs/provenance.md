@@ -39909,3 +39909,4 @@ The maintainer requested a minor release after merging PR #30. Both English clie
 ## 2026-12-13 Release 1.51.0
 
 The maintainer requested a minor release. All branch and linked worktree tips were already reachable from main. Updated the project and lockfile versions. All 272 script tests passed.
+- 2026-12-14: daily integration of the local pipeline's matches onto main 23af20f5f (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x0043c240, 0x00476ff0, 0x005ae390, 0x005b21e0; Europa1400Gold_TL.exe: 0x00406560, 0x00420db0, 0x00441720, 0x0054ac70.

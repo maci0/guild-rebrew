@@ -19,6 +19,15 @@ unsigned char IID_IDirectDraw4[16] = {0};
 [specials.fcn_004c2d90]
 impl = ""
 
+# Same placeholder as BASE's symbol_stubs.c; rebrew 6.150.0 asks for a reviewed ABI (conditional
+# callable alias). Gold has no binding of d2_AddDirtyRect.c yet.
+[specials.d2_AddDirtyRect]
+impl = """
+void __cdecl d2_AddDirtyRect(int a, int b, int c, int d)
+{
+}
+"""
+
 # Shared C video-list providers replace these comparison functions.
 [specials.fcn_0041f5f0]
 impl = ""

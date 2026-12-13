@@ -2,6 +2,7 @@
 #define U32(p) (*(unsigned int*)(p))
 #define F32(p) (*(float*)(p))
 
+long _ftol(double);
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004463b0 */
 char d3_GetFloorHeight(char* terrain, float* position, char coarse, int* outX, int* outY, float* height)
@@ -87,93 +88,84 @@ fail_1:
 #else
 /* ADDRESS: GOLDTL 0x00441720 */
 /* ADDRESS: GOLDDE 0x0043a0a0 */
-unsigned char d3_GetFloorHeight(int* floor, float* worldPos, unsigned int coarse, unsigned int* gridX, unsigned int* gridZ, float* heightOut)
+unsigned char d3_GetFloorHeight(int* floor, float* worldPos, unsigned char coarse, unsigned int* gridX, unsigned int* gridZ, float* heightOut)
 {
+	int ix;
+	int iz;
 	float pp[4];
-	float v13;
+	float base;
 	float hx;
 	float hz;
 	unsigned char* data;
-	unsigned int mask;
-	unsigned int width;
 	int b;
 	unsigned int s;
-	int v4;
-	int v3;
-	int v7;
-	int v9;
-	int v6;
-	float v11;
-	float v12;
+	int gz;
+	int gx;
+	float diffX;
+	float diffZ;
 
 	if (floor == 0) {
 		return 0;
 	}
-	pp[0] = worldPos[0] - *(float*) ((char*) floor + 0x50);
-	pp[2] = worldPos[2] - *(float*) ((char*) floor + 0x58);
-	if (*(float*) ((char*) floor + 0x60) != 0.0f) {
-		pp[0] = pp[0] / *(float*) ((char*) floor + 0x60);
+	pp[0] = worldPos[0] - *(float*)((char*)floor + 0x50);
+	pp[2] = worldPos[2] - *(float*)((char*)floor + 0x58);
+	if (*(float*)((char*)floor + 0x60) != 0.0f) {
+		pp[0] = pp[0] / *(float*)((char*)floor + 0x60);
 	}
-	if (*(float*) ((char*) floor + 0x78) != 0.0f) {
-		pp[2] = pp[2] / *(float*) ((char*) floor + 0x78);
+	if (*(float*)((char*)floor + 0x78) != 0.0f) {
+		pp[2] = pp[2] / *(float*)((char*)floor + 0x78);
 	}
-	v4 = (pp[0] + 0.5f);
-	*gridX = v4;
-	v3 = (pp[2] + 0.5f);
-	*gridZ = v3;
-	if (v4 < 0 || v4 >= floor[0] || v3 < 0 || v3 >= floor[0]) {
+	ix = (int)(pp[0] + 0.5f);
+	*gridX = ix;
+	iz = (int)(pp[2] + 0.5f);
+	*gridZ = iz;
+	if ((int)*gridX < 0 || (int)*gridX >= floor[0] || (int)*gridZ < 0 || (int)*gridZ >= floor[0]) {
 		return 0;
 	}
 	if (heightOut == 0) {
-		goto fail_1;
+		goto success;
 	}
-	width = floor[0];
-	mask = floor[3];
-	data = (unsigned char*) floor[9];
+	data = (unsigned char*)floor[9];
 	s = 1;
-	if ((unsigned char) coarse != 0) {
-		b = *(unsigned char*) ((char*) floor + (v4 / floor[1] + (v3 / floor[1]) * 8) * 500 + 0x28e);
+	if (coarse != 0) {
+		b = *(unsigned char*)((char*)floor + ((iz / floor[1]) * 8 + ix / floor[1]) * 500 + 0x28e);
 		if (b == 2 || b == 4) {
-			data = (unsigned char*) floor[(b >> 1) + 9];
 			s = b;
+			data = (unsigned char*)floor[(b >> 1) + 9];
 		}
 	}
-	v4 = v4 & ~(s - 1);
-	v3 = v3 & ~(s - 1);
-	hx = (pp[0] - (float) v4) / (float) s;
-	hz = (pp[2] - (float) v3) / (float) s;
-	if (data != 0 && (*(data + (unsigned int) v4 / s + ((unsigned int) v3 / s * (int) width) / s) & 0x80) != 0) {
+	gx = ix & ~(s - 1);
+	gz = iz & ~(s - 1);
+	hx = (pp[0] - (float)gx) / (float)s;
+	hz = (pp[2] - (float)gz) / (float)s;
+	if (data != 0 && (*(data + ((gz / s) * floor[0]) / s + gx / s) & 0x80) != 0) {
 		if (hz + hx > 1.0f) {
-			v6 = ((v3 + s) & mask) * width;
-			v9 = (v4 + s) & mask;
-			v13 = ((unsigned char*) floor[4])[v9 + v6];
-			v11 = (float) ((unsigned char*) floor[4])[v6 + v4] - v13;
-			v12 = (float) ((unsigned char*) floor[4])[v3 * width + v9] - v13;
+			base = (float)((unsigned char*)floor[4])[((gx + s) & floor[3]) + ((gz + s) & floor[3]) * floor[0]];
+			diffX = (float)((unsigned char*)floor[4])[((gz + s) & floor[3]) * floor[0] + gx] - base;
+			diffZ = (float)((unsigned char*)floor[4])[gz * floor[0] + ((gx + s) & floor[3])] - base;
 			hx = 1.0f - hx;
 			hz = 1.0f - hz;
 		} else {
-			v13 = ((unsigned char*) floor[4])[width * v3 + v4];
-			v11 = (float) ((unsigned char*) floor[4])[((v4 + s) & mask) + width * v3] - v13;
-			v12 = (float) ((unsigned char*) floor[4])[((v3 + s) & mask) * width + v4] - v13;
+			base = (float)((unsigned char*)floor[4])[gz * floor[0] + gx];
+			diffX = (float)((unsigned char*)floor[4])[gz * floor[0] + ((gx + s) & floor[3])] - base;
+			diffZ = (float)((unsigned char*)floor[4])[((gz + s) & floor[3]) * floor[0] + gx] - base;
 		}
 	} else {
 		if (1.0f - hz + hx > 1.0f) {
-			v9 = (v4 + s) & mask;
-			v13 = ((unsigned char*) floor[4])[width * v3 + v9];
-			v11 = (float) ((unsigned char*) floor[4])[width * v3 + v4] - v13;
-			v12 = (float) ((unsigned char*) floor[4])[((v3 + s) & mask) * width + v9] - v13;
+			base = (float)((unsigned char*)floor[4])[((gx + s) & floor[3]) + gz * floor[0]];
+			diffX = (float)((unsigned char*)floor[4])[gz * floor[0] + gx] - base;
+			diffZ = (float)((unsigned char*)floor[4])[((gz + s) & floor[3]) * floor[0] + ((gx + s) & floor[3])] - base;
 			hx = 1.0f - hx;
 		} else {
-			v7 = ((v3 + s) & mask) * width;
-			v13 = ((unsigned char*) floor[4])[v7 + v4];
-			v11 = (float) ((unsigned char*) floor[4])[((v4 + s) & mask) + v7] - v13;
+			base = (float)((unsigned char*)floor[4])[((gz + s) & floor[3]) * floor[0] + gx];
+			diffX = (float)((unsigned char*)floor[4])[((gz + s) & floor[3]) * floor[0] + ((gx + s) & floor[3])] - base;
+			diffZ = (float)((unsigned char*)floor[4])[gz * floor[0] + gx] - base;
 			hz = 1.0f - hz;
-			v12 = (float) ((unsigned char*) floor[4])[width * v3 + v4] - v13;
 		}
 	}
-	*heightOut = (v11 * hx + v12 * hz + v13) * *(float*) ((char*) floor + 0x84) + *(float*) ((char*) floor + 0x54);
-	goto fail_1;
-fail_1:
+	*heightOut = (diffX * hx + diffZ * hz + base) * *(float*)((char*)floor + 0x84) + *(float*)((char*)floor + 0x54);
+	goto success;
+success:
 	return 1;
 }
 #endif
