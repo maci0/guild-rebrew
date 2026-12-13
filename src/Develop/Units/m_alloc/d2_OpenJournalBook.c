@@ -23,97 +23,88 @@ extern void sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a5, int a
 #endif
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDE 0x0051d530 */
-int *d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
+int* d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
 {
-    int *blk;
-    int *v3;
-    int v4;
-    int v5;
-    int v7;
-    int i;
-    int index;
-    char v8[96];
-    char v9[96];
-    char *v6;
-    unsigned int *v10;
-    unsigned int *v1;
+	int v4;
+	int* v3;
+	int v5;
+	int index;
+	char* v6;
+	char v8[96];
+	char v9[96];
+	unsigned int* v10;
 
-    v3 = m_alloc(0x274, str_f3_sv_OpenBook_b);
-    if (v3 == 0)
-        return 0;
-    v4 = d3_FindSceneObjectByName(a0, 1);
-    *v3 = v4;
-    if (v4 == 0)
-    {
-        m_FreeTracked(v3);
-        return 0;
-    }
-    if (a1 != 0)
-    {
-        d3_SetObjectVisible(v4, 0);
-        v4 = *v3;
-        v3[1] = v4;
-        *v3 = d3_CreateSceneModelObject(*(int *)(v4 + 0x1fc), v4 + 0x4c, v4 + 0x84, a1);
-    }
-    else
-        v3[1] = 0;
-    index = 0;
-    *(unsigned char *)(*v3 + 0x215) = *(unsigned char *)(*v3 + 0x215) & 0xf7;
-    *((char *)v3 + 0x271) = a2;
-    *((char *)v3 + 0x270) = 0;
-    v3[0x9a] = -1;
-    v3[0x9b] = -1;
-    v5 = a2;
-    if (v5 <= 0)
-        goto finish;
-    v6 = &a2;
-    v10 = (unsigned int *)&v3[0x8a];
-    for (;;)
-    {
-        v1 = (unsigned int *)(v6 + 4);
-        v6 = v6 + 4;
-        *v10 = d2_CreateRenderableForm(0, 0, *v1);
-        if (*v10 == 0)
-            break;
-        v4 = index + 1;
-        sprintf(v8, str_Buch_Seite_i_oben_ns_nm, v4);
-        sprintf(v9, str_Buch_Seite_i_unten_ns_nm, v4);
-        d2_CaptureFormPageTextures(*v10, v8, v9);
-        for (i = 0; i < *(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x318) + 0x1e4); i++)
-        {
-            if (strcmpi(*(char **)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4), v8) == 0)
-            {
-                *(unsigned int *)(*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
-                    *(unsigned int *)(*(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
-                v7 = *(int *)(*v10 * 700 + D2_BOOK_FORM_TABLE_BASE);
-            }
-            else
-            {
-                if (strcmpi(*(char **)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4), v9) != 0)
-                    continue;
-                *(unsigned int *)(*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
-                    *(unsigned int *)(*(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
-                v7 = *(int *)(*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 4));
-            }
-            *(unsigned int *)(*(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50) =
-                *(unsigned int *)(v7 + 0x20);
-        }
-        d2_RenderFormToTextures(*v10);
-        if (v5 > 2)
-            d2_SetGroupVisibility(*v10, 0);
-        v10 = v10 + 1;
-        if (v5 <= v4)
-            goto finish;
-        index = v4;
-    }
-    m_FreeTracked(v3);
-    return 0;
+	v3 = m_alloc(0x274, str_f3_sv_OpenBook_b);
+	if (v3 == 0) {
+		return 0;
+	}
+	v4 = d3_FindSceneObjectByName(a0, 1);
+	*v3 = v4;
+	if (v4 == 0) {
+		m_FreeTracked(v3);
+		return 0;
+	}
+	if (a1 != 0) {
+		d3_SetObjectVisible(v4, 0);
+		v4 = *v3;
+		v3[1] = v4;
+		*v3 = d3_CreateSceneModelObject(*(int*) (v4 + 0x1fc), v4 + 0x4c, v4 + 0x84, a1);
+	}
+	else {
+		v3[1] = 0;
+	}
+	v4 = 0;
+	index = 0;
+	*(unsigned char*) (*v3 + 0x215) &= 0xf7;
+	*((char*) v3 + 0x271) = a2;
+	*((char*) v3 + 0x270) = 0;
+	v5 = a2;
+	v3[0x9a] = -1;
+	v3[0x9b] = -1;
+	if (v4 < v5) {
+		v6 = &a2;
+		v10 = (unsigned int*) &v3[0x8a];
+		while (v4 < v5) {
+			v6 = v6 + 4;
+			*v10 = d2_CreateRenderableForm(0, 0, *(unsigned int*) v6);
+			if (*v10 == 0) {
+				m_FreeTracked(v3);
+				return 0;
+			}
+			v4 = index + 1;
+			sprintf(v8, str_Buch_Seite_i_oben_ns_nm, v4);
+			sprintf(v9, str_Buch_Seite_i_unten_ns_nm, v4);
+			d2_CaptureFormPageTextures(*v10, v8, v9);
+			{
+				int i;
+				for (i = 0; i < *(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x318) + 0x1e4); i++) {
+					if (strcmpi(*(char**) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4), v8) == 0) {
+						*(unsigned int*) (*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
+						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50) =
+							*(unsigned int*) (*(int*) (*v10 * 700 + D2_BOOK_FORM_TABLE_BASE) + 0x20);
+					}
+					else if (strcmpi(*(char**) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4), v9) == 0) {
+						*(unsigned int*) (*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50);
+						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*v3 + 0x1cc) + 0x31c) + i * 4) + 0x50) =
+							*(unsigned int*) (*(int*) (*v10 * 700 + (D2_BOOK_FORM_TABLE_BASE + 4)) + 0x20);
+					}
+				}
+			}
+			d2_RenderFormToTextures(*v10);
+			if (index > 2) {
+				d2_SetGroupVisibility(*v10, 0);
+			}
+			index = v4;
+			v10 = v10 + 1;
+		}
+	}
 finish:
-    if ((unsigned char)(*(int *)&d3_WBufferEnabled) != 0)
-    {
-        *((char *)v3 + 0x272) = (*(int *)&d3_WBufferEnabled);
-        d3_SetFogEnabled(0);
-    }
-    sb_PlayVoice(d3snd_BookSampleBank, str_Aufklappen_s, 1, 0x3f, 0x7f, 0, 0);
-    return v3;
+	if ((unsigned char) (*(int*) &d3_WBufferEnabled) != 0) {
+		*((char*) v3 + 0x272) = (*(int*) &d3_WBufferEnabled);
+		d3_SetFogEnabled(0);
+	}
+	sb_PlayVoice(d3snd_BookSampleBank, str_Aufklappen_s, 1, 0x3f, 0x7f, 0, 0);
+	return v3;
 }

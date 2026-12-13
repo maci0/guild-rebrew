@@ -123,23 +123,23 @@ int d2_ShowProductionDialog(char* building)
 {
 	Msg59b msg;
 	char buf[4];
+	char* e;
 	int v15;
 	int v16;
 	int item;
+	int i;
 	int count;
 	int hasAny;
 	int n;
-	int i;
 	int k;
 	int h;
-	OBJECT_INSTANCE* p1;
 	char* p2;
+	OBJECT_INSTANCE* p1;
 	char* p3;
 	char* p;
 	char* q;
-	char* e;
 	int v;
-	int prev;
+	int win;
 
 	if (d2_CheckOwnerBlocked((int) building) != 0) {
 		return 0;
@@ -153,13 +153,15 @@ int d2_ShowProductionDialog(char* building)
 	*(int*) d2_ProductionPanels = 0;
 	count = 1;
 	d2_SetForm(h, 0);
-	k = d2_CurrentWindowId * D2_WIN_STRIDE;
+	win = d2_CurrentWindowId;
+	k = win * D2_WIN_STRIDE;
 	D2_WIN_MARGIN(k, 0) = 0xe;
 	D2_WIN_MARGIN(k, 4) = 0xe;
 	D2_WIN_MARGIN(k, 8) = 0xe;
 	D2_WIN_MARGIN(k, 12) = 0xe;
-	D2_DRAW_FRAME(d2_CurrentWindowId, 0x70b, 0x742);
-	D2_CREATE_SCROLLBAR(0x270, 0x15e, d2_CurrentWindowId, D2_GET_FORM_WIN(h, 2, 0x78, &v16, &v15, &item));
+	D2_DRAW_FRAME(win, 0x70b, 0x742);
+	i = D2_GET_FORM_WIN(h, 2, 0x78, &v16, &v15, &item);
+	D2_CREATE_SCROLLBAR(0x270, 0x15e, d2_CurrentWindowId, i);
 	D2_CTL_FONT(item) = 0x54;
 	d2_SetOverlayAnimation(0, 0);
 	do {
@@ -176,136 +178,145 @@ int d2_ShowProductionDialog(char* building)
 		if (p3 == 0) {
 			return 0;
 		}
-		if (d2_DialogButtonAction != -1 && he_ActivePromptActorId == h) {
-			hasAny = 0;
-			q = (char*) ADDR_7E30E0;
-			do {
-				if (q >= (char*) ADDR_7E35E0) {
-					break;
-				}
-				if (*(int*) (q - 0x10) == 0xffff) {
-					break;
-				}
-				if (*(int*) q != 0) {
-					hasAny = 1;
-				}
-				q += 0x28;
-			} while (hasAny == 0);
-			i = 0;
-			if (count > 0) {
+		if (d2_DialogButtonAction != -1) {
+			if (he_ActivePromptActorId == h) {
+				hasAny = 0;
+				q = (char*) ADDR_7E30E0;
 				do {
-					e = (char*) ((int) d2_ProductionPanels + i * 0x58);
-					if (d2_CurrentElementId == *(int*) (e + 0x34)) {
-						if (hasAny == 0) {
-							q = (char*) ADDR_7E30D0;
-							do {
-								n = *(int*) q;
-								if (n == 0xffff) {
-									break;
-								}
-								p = *(char**) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x17c);
-								if (i == 0) {
-									if (p != 0 && *p == 9 && *(int*) (p + 0x10) == *(int*) (building + 1)) {
-										*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x188) = 0;
-									}
-								}
-								else {
-									if (p != 0 && *p == 8 && *(int*) (p + 0x10) == *(int*) (building + 1)
-										&& *(unsigned short*) (p + 0xac) == *(int*) e) {
-										*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x188) = 1;
-									}
-								}
-								q += 0x28;
-							} while (q < (char*) ADDR_7E35D0);
-						} else {
-							if (i == 0) {
-								d3snd_PlayWorkerOrderVoice();
-								p = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (building + 1));
-								if (p == 0) {
-									memset(&msg, 0, 0xf8);
-									msg.timestamp.a = gm_GameTime.a;
-									msg.timestamp.c = gm_GameTimeSliceDword;
-									msg.type = 9;
-									msg.f08 = *(&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned)gm_LocalPlayerSlot].entity_id);
-									msg.f0c = *(int*) (building + 1);
-									msg.f10 = 0;
-									msg.f14 = 0;
-									msg.f36 = 1;
-									msg.timestamp.b = gm_GameTimeHour;
-									msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
-									msg.f58 = *(int*) (building + 1);
-									msg.f5c = p1->entity_id.s32;
-									msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
-									k = cm_SendCopyEntityData((char*) &msg);
-									e = (char*) cm_GetCommandStatus(k);
-									while (e == 0) {
-										main_RunFrameLoop(0, 0x20007);
-										e = (char*) cm_GetCommandStatus(k);
-									}
-									p = cm_GetCommandResult(k);
-								}
-							}
-							else {
-								d3snd_PlayWorkerOrderVoice();
-								p = he_StartHandlungSearch(2, 0, 8, 3, *(int*) (building + 1));
-								while (p != 0) {
-									if (*(unsigned short*) (p + 0xac) == *(int*) e) {
-										break;
-									}
-									p = he_fn_Handlung();
-								}
-								if (p == 0) {
-									memset(&msg, 0, 0xf8);
-									msg.timestamp.a = gm_GameTime.a;
-									msg.type = 8;
-									msg.timestamp.c = gm_GameTimeSliceDword;
-									msg.f36 = 1;
-									*(unsigned short*) &msg.f58 = *(int*) e;
-									msg.f08 = *(&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned)gm_LocalPlayerSlot].entity_id);
-									msg.f10 = 0;
-									msg.f14 = 0;
-									msg.f0c = *(int*) (building + 1);
-									msg.timestamp.b = gm_GameTimeHour;
-									msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
-									msg.f5c = *(int*) (building + 1);
-									msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
-									k = cm_SendCopyEntityData((char*) &msg);
-									e = (char*) cm_GetCommandStatus(k);
-									while (e == 0) {
-										main_RunFrameLoop(0, 0x20007);
-										e = (char*) cm_GetCommandStatus(k);
-									}
-									p = cm_GetCommandResult(k);
-								}
-							}
-							if (p != 0) {
+					if ((int) q >= (int) ADDR_7E35E0) {
+						break;
+					}
+					if (*(int*) (q - 0x10) == 0xffff) {
+						break;
+					}
+					if (*(int*) q != 0) {
+						hasAny = 1;
+					}
+					q += 0x28;
+				} while (hasAny == 0);
+				i = 0;
+				if (count > 0) {
+					do {
+						e = d2_ProductionPanels + i * 0x58;
+						if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + i * 0x58 + 0x34)) {
+							if (hasAny == 0) {
 								q = (char*) ADDR_7E30D0;
 								do {
 									n = *(int*) q;
 									if (n == 0xffff) {
 										break;
 									}
-									if (*(int*) (q + 0x10) != 0) {
-										((void (*)(char*, char*, int, char*)) he_AssignActionSlot)(building, sv_SelectedBuilding, n, p);
-										*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x188) = 0;
+									if (i == 0) {
+										p = *(char**) ((char*) gm_EntitySlotTable + n * 540 + 0x17c);
+										if (p != 0 && *p == 9 && *(int*) (p + 0x10) == *(int*) (building + 1)) {
+											*(unsigned char*) ((char*) gm_EntitySlotTable + n * 540 + 0x188) = 0;
+										}
+									}
+									else {
+										p = *(char**) ((char*) gm_EntitySlotTable + n * 540 + 0x17c);
+										if (p != 0 && *p == 8 && *(int*) (p + 0x10) == *(int*) (building + 1) &&
+											*(unsigned short*) (p + 0xac) == *(int*) e) {
+											*(unsigned char*) ((char*) gm_EntitySlotTable + n * 540 + 0x188) = 1;
+										}
 									}
 									q += 0x28;
-								} while (q < (char*) ADDR_7E35D0);
-								if (*(int*) (p + 0x70) == 0) {
-									*(int*) (p + 0x70) = 1;
+								} while ((int) q < (int) ADDR_7E35D0);
+							}
+							else {
+								if (i == 0) {
+									d3snd_PlayWorkerOrderVoice();
+									p = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (building + 1));
+									if (p == 0) {
+										memset(&msg, 0, 0xf8);
+										msg.timestamp.a = gm_GameTime.a;
+										msg.timestamp.c = gm_GameTimeSliceDword;
+										msg.type = 9;
+										msg.f10 = 0;
+										msg.f14 = 0;
+										msg.f36 = 1;
+										msg.f08 = ((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned) gm_LocalPlayerSlot]
+													  .entity_id;
+										msg.timestamp.b = gm_GameTimeHour;
+										msg.f0c = *(int*) (building + 1);
+										msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
+										msg.f58 = *(int*) (building + 1);
+										msg.f5c = p1->entity_id.s32;
+										msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
+										k = cm_SendCopyEntityData((char*) &msg);
+										e = (char*) cm_GetCommandStatus(k);
+										while (e == 0) {
+											main_RunFrameLoop(0, 0x20007);
+											e = (char*) cm_GetCommandStatus(k);
+										}
+										p = cm_GetCommandResult(k);
+									}
+								}
+								else {
+									d3snd_PlayWorkerOrderVoice();
+									p = he_StartHandlungSearch(2, 0, 8, 3, *(int*) (building + 1));
+									while (p != 0) {
+										v = *(unsigned short*) (p + 0xac);
+										if (*(int*) e == v) {
+											break;
+										}
+										p = he_fn_Handlung();
+									}
+									if (p == 0) {
+										memset(&msg, 0, 0xf8);
+										msg.timestamp.a = gm_GameTime.a;
+										msg.timestamp.c = gm_GameTimeSliceDword;
+										msg.type = 8;
+										msg.f36 = 1;
+										*(unsigned short*) &msg.f58 = *(int*) e;
+										msg.f08 = ((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned) gm_LocalPlayerSlot]
+													  .entity_id;
+										msg.f10 = 0;
+										msg.f14 = 0;
+										msg.f0c = *(int*) (building + 1);
+										msg.timestamp.b = gm_GameTimeHour;
+										msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
+										msg.f5c = *(int*) (building + 1);
+										msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
+										k = cm_SendCopyEntityData((char*) &msg);
+										e = (char*) cm_GetCommandStatus(k);
+										while (e == 0) {
+											main_RunFrameLoop(0, 0x20007);
+											e = (char*) cm_GetCommandStatus(k);
+										}
+										p = cm_GetCommandResult(k);
+									}
+								}
+								if (p != 0) {
+									q = (char*) ADDR_7E30D0;
+									do {
+										n = *(int*) q;
+										if (n == 0xffff) {
+											break;
+										}
+										if (*(int*) (q + 0x10) != 0) {
+											((void (*)(char*, char*, int, char*)
+											) he_AssignActionSlot)(building, sv_SelectedBuilding, n, p);
+											*(unsigned char*) ((char*) gm_EntitySlotTable + *(int*) q * 540 + 0x188) =
+												0;
+										}
+										q += 0x28;
+									} while ((int) q < (int) ADDR_7E35D0);
+									if (*(int*) (p + 0x70) == 0) {
+										*(int*) (p + 0x70) = 1;
+									}
 								}
 							}
 						}
-					}
-					i++;
-				} while (i < count);
+						i++;
+					} while (i < count);
+				}
 			}
 		}
 		if (io_RightButtonReleased != 0) {
 			hasAny = 0;
 			q = (char*) ADDR_7E30E0;
-			do {
-				if (q >= (char*) ADDR_7E35E0) {
+			while (hasAny == 0) {
+				if ((int) q >= (int) ADDR_7E35E0) {
 					break;
 				}
 				if (*(int*) (q - 0x10) == 0xffff) {
@@ -315,7 +326,7 @@ int d2_ShowProductionDialog(char* building)
 					hasAny = 1;
 				}
 				q += 0x28;
-			} while (hasAny == 0);
+			}
 			if (hasAny != 0) {
 				q = (char*) ADDR_7E30D0;
 				do {
@@ -323,9 +334,9 @@ int d2_ShowProductionDialog(char* building)
 					if (n == 0xffff) {
 						break;
 					}
-					*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x188) = 0;
+					*(unsigned char*) ((char*) gm_EntitySlotTable + n * 540 + 0x188) = 0;
 					q += 0x28;
-				} while (q < (char*) ADDR_7E35D0);
+				} while ((int) q < (int) ADDR_7E35D0);
 			}
 			else {
 				d2_DialogCloseRequested = 1;
@@ -334,57 +345,61 @@ int d2_ShowProductionDialog(char* building)
 		}
 		e = gm_QueryEntities(p1->children, 1, 4, 0x17);
 		if (e != 0) {
-			k = count;
-			p = (char*) ((int) d2_ProductionPanels + count * 0x58);
+			p = d2_ProductionPanels + count * 0x58;
 			do {
-				if (*(int*) (e + 0xe) > 1) {
-					v = 0;
-					for (n = 1; n < k; n++) {
-						if (*(int*) ((int) d2_ProductionPanels + n * 0x58) == *(unsigned short*) e) {
-							v = 1;
+				if (1 < *(int*) (e + 0xe)) {
+					v = 1;
+					n = 1;
+					do {
+						if (n >= count) {
 							break;
 						}
-					}
-					if (v == 0 && p < (d2_ProductionPanels + 0x580)) {
+						i = *(unsigned short*) e;
+						if (*(int*) (d2_ProductionPanels + n * 0x58) == i) {
+							v = 0;
+						}
+						n++;
+					} while (v != 0);
+					if (v != 0 && (int) p < (int) (d2_ProductionPanels + 0x580)) {
+						count++;
 						*(int*) p = *(unsigned short*) e;
 						p += 0x58;
-						k++;
 					}
 				}
 				e = gm_NextEntityQueryMatch();
 			} while (e != 0);
-			count = k;
 		}
 		if (count > 1) {
 			n = count - 1;
-			p = (d2_ProductionPanels + 0xa8);
+			p = d2_ProductionPanels + 0xa8;
 			do {
 				q = p - 0x4c;
 				*(int*) p = 0x7fffffff;
 				k = 0x26;
 				do {
 					i = *(int*) (p - 0x50);
-					v = *(unsigned short*) (g_item_def_table + i * 0x41 + k + 8);
+					v = *(unsigned short*) (g_item_def_table + k + (i << 6) + i + 8);
 					*(int*) q = v;
-					prev = *(unsigned short*) (g_item_def_table + i * 0x41 + k);
-					*(int*) (q + 0x10) = prev;
-					if (v != 0) {
-						e = gm_QueryEntities(((OBJECT_INSTANCE*) p2)->children, 1, 0, v);
+					i = *(int*) (p - 0x50);
+					v = *(unsigned short*) (g_item_def_table + k + (i << 6) + i);
+					*(int*) (q + 0x10) = v;
+					if (*(int*) q != 0) {
+						e = gm_QueryEntities(((OBJECT_INSTANCE*) p2)->children, 1, 0, *(int*) q);
 						if (e == 0) {
 							*(int*) p = 0;
 						}
 						else {
-							prev = *(int*) p;
+							i = *(int*) p;
 							v = gm_GetMsgField(p2, e);
 							i = *(int*) (p - 0x50);
-							v /= *(unsigned short*) (g_item_def_table + i * 0x41 + k);
-							if (prev >= v) {
-								v = gm_GetMsgField(p2, e);
-								i = *(int*) (p - 0x50);
-								v /= *(unsigned short*) (g_item_def_table + i * 0x41 + k);
+							v /= *(unsigned short*) (g_item_def_table + k + (i << 6) + i);
+							if (i < v) {
+								v = i;
 							}
 							else {
-								v = prev;
+								v = gm_GetMsgField(p2, e);
+								i = *(int*) (p - 0x50);
+								v /= *(unsigned short*) (g_item_def_table + k + (i << 6) + i);
 							}
 							*(int*) p = v;
 						}
@@ -393,7 +408,7 @@ int d2_ShowProductionDialog(char* building)
 					q += 4;
 				} while (k < 0x2e);
 				i = *(int*) (p - 0x50);
-				v = *(unsigned short*) (g_item_def_table + i * 0x41 + 0x36);
+				v = *(unsigned short*) (g_item_def_table + (i << 6) + i + 0x36);
 				*(int*) p *= v;
 				e = gm_QueryEntities(((OBJECT_INSTANCE*) p2)->children, 1, 0, i);
 				if (e != 0) {

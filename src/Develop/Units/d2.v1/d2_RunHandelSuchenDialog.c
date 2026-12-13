@@ -108,7 +108,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	int cnt;
 	char* p;
 	unsigned int ids[7];
-	int y;
+	volatile int y;
 	int total;
 	int handles[3];
 	D2_HANDEL_SUCHEN_REQ req;
@@ -118,8 +118,9 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	ids[1] = 0x1c2;
 	ids[2] = 0x1c3;
 	ids[6] = gm_QueryEntities(*(int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
-	if (d2_CheckOwnerBlocked(gebaeude))
+	if (d2_CheckOwnerBlocked(gebaeude)) {
 		return;
+	}
 	for (i = 3; i < 6; i++) {
 		ids[i] = 0;
 	}
@@ -145,7 +146,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	d2_ResetBuildingUiSlots();
 	D2_CENTER_DLG(total);
 	d2_SetForm(total, 2);
-	y = -0x80 + D2_WIN_WIDTH(d2_CurrentWindowId) / 2;
+	y = D2_WIN_WIDTH(d2_CurrentWindowId) / 2 + -0x80;
 	for (x = 0x19, cnt = 0; x < 0x109; x += 0x50, cnt++) {
 		h = d2_AddElementToWindow(y, x, (int) ids[cnt] + 0xdf, d2_CurrentWindowId);
 		D2_CTL_V05C(h) = 1;
@@ -183,21 +184,21 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		for (i = 0; i < 3; i++) {
 			D2_SET_ENABLED(handles[i], 1);
 			if (ids[i + 3] == 1) {
-				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int)ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
 			}
-			else if ((int)ids[i + 3] > 1) {
-				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int)ids[i] * 2 + 0x9a8);
+			else if ((int) ids[i + 3] > 1) {
+				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
 			}
 			else {
-				io_FormatTextBuffer(text, (int) str_fmt_s,
-					(int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, (int) str_fmt_s, (int) ids[i] * 2 + 0x9a8);
 			}
 			d2_SetControlText(handles[i], text);
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (sel = 0; sel < 3; sel++) {
-				if (handles[sel] == d2_CurrentElementId)
+				if (handles[sel] == d2_CurrentElementId) {
 					goto found;
+				}
 			}
 			goto skip_req;
 		found:
@@ -205,24 +206,24 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 				memset(&req, 0, 0xf8);
 				req.kind = 0x15;
 				req.f36 = 1;
-				req.f08 = *(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c
-					+ gm_EntityIdField);
+				req.f08 = ((int*) gm_EntityIdField)[*(unsigned short*) (gebaeude + 0x27) * 135];
 				req.f0c = *(int*) (gebaeude + 1);
-				*(pos14_7f4c00*)&req.f28 = gm_GameTime;
+				*(pos14_7f4c00*) &req.f28 = gm_GameTime;
 
 				req.f5a = ids[sel];
 				req.f60 = *(int*) (a1 + 2);
 				cnt = 0;
 				p = gm_EntityIdField;
 				do {
-					if (cnt >= 6)
+					if (cnt >= 6) {
 						break;
+					}
 					if (p[0x184] != 0) {
 						req.list[cnt] = *(unsigned int*) p;
 						cnt++;
 					}
 					p += 0x21c;
-				} while ((int) p < ((int) g_entity_base + 0x4));
+				} while ((int) p < 0x85a0a4);
 				for (i = cnt; i < 6; i++) {
 					req.list[i] = -1;
 				}
@@ -240,10 +241,11 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 					d2_ShowModalMessageBox(*(int*) ADDR_14AB324, 4);
 				}
 			}
-		skip_req: ;
+		skip_req:;
 		}
-		else if (io_RightButtonReleased != 0)
+		else if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
+		}
 		sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	}
 	sv_ClearObjectSelection();

@@ -59,15 +59,20 @@ typedef int (* Fn_5305d0)(char*, int, char*, int);
 void sv_HandleObjects(void)
 {
 	char buf[0x80];
-	char* selected;
-	char* p;
-	char* list;
 	int created;
-	int match;
 	char* v;
+	char* selected;
+	char* list;
+	int match;
 	int r;
 	int i;
+	int zero;
+	char* p;
+	char* a;
+	char* b;
 
+	zero = 0;
+	created = 0;
 	match = 0;
 	p = 0;
 	he_StreifeTargetGroup = 0;
@@ -75,11 +80,9 @@ void sv_HandleObjects(void)
 	sv_ClickedObjekt = 0;
 	sv_ActiveSceneCharacter = 0;
 	sv_SelectedInteriorItem = 0;
-	created = 0;
 	list = 0;
-	selected = d2_HoveredSceneObject;
-	if (d2_SelectedPerson != 0 && d2_SelectedPerson[0x188] == 0) {
-		d2_SelectedPerson = 0;
+	if (d2_SelectedPerson != zero && d2_SelectedPerson[0x188] == zero) {
+		d2_SelectedPerson = zero;
 	}
 	if (d2_InsideBuildingActive != 0) {
 		v = d2_VisitedBuilding;
@@ -87,14 +90,13 @@ void sv_HandleObjects(void)
 			v = d2_InteriorBuilding;
 		}
 		if (v == d2_EnteredBuildingEntity) {
-			if (d2_EnteredBuildingObjekt == sv_SelectedBuilding ||
+			if (sv_SelectedBuilding == d2_EnteredBuildingObjekt ||
 				(d2_InteriorBuilding != 0 && sv_SelectedBuilding == 0 && d2_EnteredBuildingObjekt != 0 &&
 				 *(short*) d2_EnteredBuildingObjekt == 0xfd)) {
-				if (d2_EnteredBuildingObjektName[0] != 0) {
-					p = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuildingObjektName);
-					if (p != 0) {
-						selected = p;
-						d2_HoveredSceneObject = p;
+				if (d2_EnteredBuildingObjektName[0] != zero) {
+					selected = d3_FindSceneObject(zero, 0x60, zero, d2_EnteredBuildingObjektName);
+					if (selected != zero) {
+						d2_HoveredSceneObject = selected;
 						created = 1;
 						d2_InsideBuildingActive = 0;
 						goto L_103;
@@ -113,12 +115,11 @@ void sv_HandleObjects(void)
 				if (d2_EnteredBuildingObjekt != 0 && *(short*) d2_EnteredBuildingObjekt != 0xfd) {
 					goto L_174;
 				}
-				if (d2_EnteredBuildingObjektName[0] != 0) {
-					p = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuildingObjektName);
-					if (p != 0) {
-						selected = p;
+				if (d2_EnteredBuildingObjektName[0] != zero) {
+					selected = d3_FindSceneObject(zero, 0x60, zero, d2_EnteredBuildingObjektName);
+					if (selected != zero) {
 						created = 1;
-						d2_HoveredSceneObject = p;
+						d2_HoveredSceneObject = selected;
 						d2_InsideBuildingActive = 0;
 						goto L_174;
 					}
@@ -132,37 +133,36 @@ void sv_HandleObjects(void)
 			selected = d2_HoveredSceneObject;
 		}
 	}
+	else {
+		selected = d2_HoveredSceneObject;
+	}
 L_174:
 	if (io_LeftButtonClicked != 0 && d3_ActiveCameraAnimation == 0 && io_ActiveCursorX > d3_ViewportLeft_2 &&
 		io_ActiveCursorX < d3_ViewportRight_2 && io_ActiveCursorY > d3_ViewportTop_2 &&
-		io_ActiveCursorY < d3_ViewportBottom_2 && (d2_HoveredWindow == -1 || sv_ActiveSceneDialogId == -1)) {
+		io_ActiveCursorY < d3_ViewportBottom_2 && d2_HoveredWindow == -1 && sv_ActiveSceneDialogId == -1) {
 	}
-	else if (created != 0) {
+	else if (created != zero) {
 	}
 	else {
 		return;
 	}
-	if (selected != 0) {
+	if (selected != zero) {
 		list = sv_HoveredObjekt;
-		if (list != 0) {
+		v = sv_HoveredCharacter;
+		he_StreifeTargetGroup = (int) sv_HoveredBuilding;
+		sv_SelectedObjekt = (unsigned short*) list;
+		sv_ClickedObjekt = selected;
+		sv_ActiveSceneCharacter = v;
+		sv_SelectedInteriorItem = (int) sv_HoveredInteriorItem;
+		if (list != zero) {
 			p = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) *(unsigned short*) list]);
 		}
-		else {
-			p = 0;
+		a = selected;
+		b = s_6a3004;
+		i = 8;
+		while (i-- && *a++ == *b++) {
 		}
-		if (memcmp(selected, s_6a3004, 8) != 0) {
-			if ((p != 0 && *p == 6) || sv_HoveredInteriorItem != 0) {
-				match = 1;
-			}
-		}
-		else {
-			match = 1;
-		}
-		he_StreifeTargetGroup = (int) sv_HoveredBuilding;
-		sv_SelectedObjekt = (unsigned short*) sv_HoveredObjekt;
-		sv_ActiveSceneCharacter = sv_HoveredCharacter;
-		sv_SelectedInteriorItem = (int) sv_HoveredInteriorItem;
-		sv_ClickedObjekt = selected;
+		match = (i == -1) || (p != 0 && *p == 6) || sv_HoveredInteriorItem != 0;
 		if ((*(unsigned char*) (selected + 0x214) & 0x40) != 0 && match == 0) {
 			d3_AnimateCameraToNode(selected, d3_CameraAnimDuration);
 			d2_ActiveCameraSceneObject = d2_HoveredSceneObject;
@@ -176,23 +176,26 @@ L_174:
 			}
 			d2_CameraUiFrameLoopDepth = main_FrameLoopDepth;
 			list = sv_HoveredObjekt;
+			v = sv_HoveredCharacter;
 		}
 		sv_SelectedCharacter = selected;
-		if (sv_HoveredCharacter != 0 && sv_HoveredCharacter[8] != 0) {
-			r = ((int (*)(int, int, int, void*)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter);
+		if (v != 0 && v[8] != 0) {
+			r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, v);
 			sv_ClearObjectSelection();
 			p = sv_HoveredCharacter;
-			if ((r & 0x800) != 0 && (p[0x165] != 0x1c || (*(unsigned char*) (p + 0x1b4) & 1) == 0)) {
-				d2_SelectedPerson = p;
-				*(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[12] = 1;
-				sv_SelectedPersonCount = 1;
-				g_6b5c48 = *(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
-				d3snd_PlayObjectClickSound(p);
-				p = sv_HoveredCharacter;
+			if ((r & 0x800) != 0) {
+				if (p[0x165] == 0x1c && (*(unsigned char*) (p + 0x1b4) & 1) != 0) {
+				}
+				else {
+					d2_SelectedPerson = p;
+					*(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[12] = 1;
+					sv_SelectedPersonCount = 1;
+					g_6b5c48 = *(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
+					d3snd_PlayObjectClickSound(p);
+					p = sv_HoveredCharacter;
+				}
 			}
 			g_6b5c48 = *(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
-			selected = d2_HoveredSceneObject;
-			list = sv_HoveredObjekt;
 		}
 		if (sv_SelectedPersonCount == 0 && sv_SelectionGuardFlag == 0 && sv_HoveredBuilding != 0 &&
 			d2_SelectedItem == 0) {
@@ -205,7 +208,8 @@ L_174:
 		}
 		if (list != 0) {
 			d3_FocusedEntityObject = selected;
-			if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) *(unsigned short*) list])) == 0x1d) {
+			p = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) *(unsigned short*) list]);
+			if (*p == 0x1d) {
 				sv_ClearObjectSelection();
 				return;
 			}

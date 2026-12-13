@@ -86,7 +86,6 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	int rowIndex;
 	int i;
 	int count;
-	int savedRowCount;
 	ENTITY_SLOT* v5;
 
 	v2 = a1;
@@ -95,18 +94,20 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	v1 = (int*) a1[a1[0x4d] * 4 + 0xe];
 	count = *(int*) ((char*) gm_PowerOfTwoMasks + *v1 * 4);
 	if (count > 0) {
+		i = 0;
 		v4 = &a1[0x51];
-		for (i = 0; i < count; i++) {
-			if (*(int*) (v1[4] + i * 0x44) != -1) {
-				v4[-1] = v1[4] + i * 0x44;
+		do {
+			if (*(int*) (v1[4] + i) != -1) {
+				v4[-2] = v1[4] + i;
 				rowCount++;
 				v4 += 3;
-				v4[-2] = 0xffffffff;
-				v4[-3] = *(unsigned int*) (v4[-3]);
+				v4[-3] = 0xffffffff;
+				v4[-2] = *(unsigned int*) (v1[4] + i);
 			}
-		}
+			i += 0x44;
+			count--;
+		} while (count != 0);
 	}
-	savedRowCount = rowCount;
 	if (rowCount < 8) {
 		for (i = rowCount; i < 8; i++) {
 			a1[i * 3 + 0x50] = 0;
@@ -152,14 +153,16 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 			HIRE_CONTROL_WIDTH(v14) = HIRE_WIDTH(v2[3]);
 			d2_SetElementFont(v14, 0x54);
 			v7 += 0x12;
-			for (i = 0; i < 5; i++) {
+			i = 0;
+			do {
 				io_FormatTextBuffer(v12, "%s:", i + 0x16b7);
 				v8 = d2_EqualizeWindowButtonWidths(0x28, v7, v12, v2[3]);
 				HIRE_CONTROL_WIDTH(v8) = 300;
 				d2_SetElementFont(v8, 0x54);
 				d2_DrawSegmentedBar(0xa0, v7, *(unsigned char*) (*v15 + 0x24 + i), 0x4df);
+				i++;
 				v7 += 0xd;
-			}
+			} while (i < 5);
 			rowIndex += 1;
 			v15 = &v15[3];
 		} while (rowIndex < rowCount);
@@ -169,7 +172,7 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 	io_AppendText(str_dollar_C);
 	if (v1[1] == -1) {
 		v12[0] = 0;
-		io_FormatTextBuffer(v12, 0x4100, *(unsigned int*) (*v1 * 4 + (char*) he_GraveSlotTextIds));
+		io_FormatTextBuffer(v12, 0x4100, *(int*) (*v1 * 4 + (char*) he_GraveSlotTextIds));
 		io_AppendText("$Z%s", (int) v12);
 	}
 	else {
