@@ -39867,3 +39867,13 @@ Gold cold-cache setup imported the pinned image, reused it on retry, and
 returned RELOC with Docker unavailable. The English server doctor and both
 German smoke commands passed. All 272 script tests passed. The private CI
 runner has yet to be enrolled.
+
+## 2026-12-13 – Refresh Gold fill evidence for the merge
+
+The maintainer requested merging onboarding to main. Rechecked the native
+fill in Gold `gm_SimulateWirtshaus` at `0x0054d4ed..0x0054d506`. The old
+receipt became stale when the C loop bound moved into `count`. Refreshed
+it through `rebrew source document-assembly` after revisiting the native
+EBX count and three REP passes. Source and stored verdicts stayed intact.
+All five lint targets passed. Both English clients linked with Docker
+unavailable and no unresolved or duplicate symbol errors.
