@@ -75,13 +75,14 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 	int handle;
 	int changed;
 	int line;
-	int x;
 	int height;
+	int x;
 	int j;
 	int i;
 	int found;
 	int* q;
 	char* p;
+	int tmp;
 
 	vals[0] = 0;
 	vals[1] = 0;
@@ -90,7 +91,7 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 	seen[1] = -1;
 	seen[2] = -1;
 	memset(sel, 0, sizeof(sel));
-	handle = d2_LoadForm(0, 0, EVIDENCE_FORM);
+	handle = d2_LoadForm(0, 0, (char*) 0x6aa95c);
 	d2_CenterDialogWindows(handle);
 	d2_SetForm(handle, 0);
 	EVIDENCE_BOUNDS(d2_CurrentWindowId);
@@ -98,16 +99,23 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 	memset(sel, 0, sizeof(sel));
 	changed = 1;
 	do {
-		for (j = 0; j < 3; j++) {
-			q = (int*) (a1 + 0x1c + j * 4);
-			if (gm_GetStraftatEvidenceOffer(*q, ((*(unsigned short*) (building + 0x27)) * 0x21c + gm_EntitySlotTable),
-				&out1, out2, &idx[j])) {
-				if (seen[j] != *q)
+		q = (int*) (a1 + 0x1c);
+		for (j = 0; j < 3; j++, q++) {
+			if (gm_GetStraftatEvidenceOffer(
+					*q,
+					(gm_EntitySlotTable + (*(unsigned short*) (building + 0x27)) * 0x21c),
+					&out1,
+					out2,
+					&idx[j]
+				)) {
+				if (*q != seen[j]) {
 					changed = 1;
+				}
 				seen[j] = *q;
+				sel[j].who = gm_EntitySlotTable + (out2[0] & 0xffff) * 0x21c;
 				vals[j] = out1;
-				sel[j].who = ((out2[0] & 0xffff) * 0x21c + gm_EntitySlotTable);
-			} else if (seen[j] != -1) {
+			}
+			else if (seen[j] != -1) {
 				changed = 1;
 				sel[j].who = 0;
 				seen[j] = -1;
@@ -119,54 +127,75 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x18a3));
 			line = 0x46;
-			x = EVIDENCE_WINDOW_WIDTH / 2;
-			height = *(short*) (d2_FileObjTable + 0x1ebd8);
-			for (j = 0; j < 3; j++) {
+			height = EVIDENCE_WINDOW_WIDTH / 2;
+			x = height;
+			height -= *(short*) (d2_FileObjTable + 0x1ebd8);
+
+			height -= 0x28;
+			j = 0;
+			do {
 				sel[j].x14 = line - 0x1e;
-				sel[j].x10 = (x - height) - 0x28;
+				sel[j].x10 = height;
 				sel[j].used = (sel[j].who != 0);
 				d2_BuildPersonStatusDesc(&sel[j]);
 				d2_DrawPersonCard(sel[j].x10, sel[j].x14, d2_CurrentWindowId, 0x54, &sel[j], 1);
-				if (seen[j] != -1)
-					io_FormatTextBuffer(buf, 0x18a5, idx[j] * 5 + 0x13fd, vals[j]);
-				else
+				if (seen[j] == -1) {
 					io_FormatTextBuffer(buf, 0x18a6);
+				}
+				else {
+					i = idx[j] * 5 + 0x13fd;
+					io_FormatTextBuffer(buf, 0x18a5, i, vals[j]);
+				}
 				d2_ShowWrappedText(buf, x, line, 0xf0, 0x54);
 				line += 0x69;
-			}
+				j++;
+			} while (line < 0x181);
 			changed = 0;
 		}
 		if (d2_DialogButtonAction != -1) {
-			for (j = 0; j < 3; j++) {
-				if (d2_CurrentElementId == *(int*) sel[j].pad4)
+			found = -1;
+			for (i = 0; i < 3; i++) {
+				if (d2_CurrentElementId == *(int*) sel[i].pad4) {
+					found = i;
 					break;
+				}
 			}
-			if (3 > j) {
+			if (found != -1) {
 				for (i = 0; i < 3; i++) {
-					if (*(int*) (a1 + 0x1c + i * 4) == seen[j]) {
-						if (gm_CheckEntityStock((gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable),
-							vals[j], gm_ActiveTownIndex)) {
+					if (*(int*) (a1 + 0x1c + i * 4) == seen[found]) {
+						if (gm_CheckEntityStock(
+								(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
+								vals[found],
+								gm_ActiveTownIndex
+							)) {
 							out2[1] = 0x62757920;
-							out2[2] = *(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
 							out2[3] = *(unsigned int*) (building + 1);
-							out2[4] = seen[j];
-							out2[5] = vals[j];
-							cm_SendLogAction(EVIDENCE_LOG);
+							out2[2] = *(unsigned int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
+							out2[4] = seen[found];
+							out2[5] = vals[found];
+							cm_SendLogAction((char*) 0x67fb68);
 							cm_RequestElectionOrTrade(&out2[1]);
-							cm_RequestLinkEvidence(seen[j],
-								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField));
+							cm_RequestLinkEvidence(
+								seen[found],
+								*(unsigned int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)
+							);
 							cm_RequestTransferCurrencyNoKill(
-								*(unsigned int*) ((*(unsigned short*) (building + 0x27)) * 0x21c + gm_EntityIdField),
-								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), 0, vals[j]);
-							cm_SendTraceEnd(EVIDENCE_LOG);
+								*(unsigned int*) (gm_EntityIdField + (*(unsigned short*) (building + 0x27)) * 0x21c),
+								*(unsigned int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c),
+								0,
+								vals[found]
+							);
+							cm_SendTraceEnd((char*) 0x67fb68);
 						}
 						break;
 					}
 				}
-				if (j == 3)
-					d2_ShowModalMessageBox(EVIDENCE_GONE_MESSAGE, 0);
+				if (found == 3) {
+					d2_ShowModalMessageBox((char*) 0x6aa97c, 0);
+				}
 			}
-		} else if (io_RightButtonReleased != 0) {
+		}
+		else if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(EVIDENCE_CALLBACK, 0x677c7) != 0);

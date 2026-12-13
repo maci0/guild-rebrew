@@ -6,6 +6,7 @@ char* vfs_BuildFilePath(unsigned int* a0, char* a1, char* a2, char* out)
 	char buf[0x100];
 	char* cur;
 	char** link;
+	char* tmp;
 
 	if (a1 == 0) {
 		return 0;
@@ -15,32 +16,39 @@ char* vfs_BuildFilePath(unsigned int* a0, char* a1, char* a2, char* out)
 		if (a0 != 0) {
 			strcat(out, (char*) *a0);
 			link = (char**) (a1 + 0x110);
-			if (*link == 0)
+			if (*link == 0) {
 				goto done;
+			}
 			do {
 				cur = *link;
-				if (cur == a2)
+				tmp = a2;
+				if (cur == tmp) {
 					goto done;
+				}
 				strcpy(buf, cur);
 				strcat(buf, out);
 				strcpy(out, buf);
 				link = (char**) (cur + 0x110);
-			} while (*link != 0);
+			} while (*(char**) (cur + 0x110) != 0);
 			return out;
-		} else {
+		}
+		else {
 			out[strlen(out) - 1] = '\0';
 			link = (char**) (a1 + 0x110);
-			if (*link == 0)
+			if (*link == 0) {
 				goto done;
+			}
 			do {
 				cur = *link;
-				if (cur == a2)
+				tmp = a2;
+				if (cur == tmp) {
 					goto done;
+				}
 				strcpy(buf, cur);
 				strcat(buf, out);
 				strcpy(out, buf);
 				link = (char**) (cur + 0x110);
-			} while (*link != 0);
+			} while (*(char**) (cur + 0x110) != 0);
 			return out;
 		}
 	}

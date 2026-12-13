@@ -177,8 +177,9 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	int hA;
 	int sel;
 	int tv;
+	int tv3;
 	int tv2;
-	int tv3; int thirds;
+	int thirds;
 	int hB;
 	int hC;
 	unsigned char* ent;
@@ -192,9 +193,9 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	char txtNum[0x80];
 	char txtWorker[0x80];
 	char txtDefault[0x80];
-	int slots[0x26];
-	char numA[0x60];
-	char numB[0x60];
+	int slots[0x2e];
+	char numA[0x70];
+	char numB[0x30];
 	char textA[0x200];
 	char textB[0x400];
 	Row old[12];
@@ -204,7 +205,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	Row* r;
 
 	cnt = 0;
-	ent = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) building];
+	ent = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) building];
 	nSlots = 0;
 	hA = -1;
 	sel = -1;
@@ -212,38 +213,48 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	hC = -1;
 	hD = -1;
 
-	win = d2_OpenJournalBook((unsigned int) winCtx, (int) str_Buch, 4, (int) str_Buch_Soeldnerbuch_1, (int) str_Buch_Personalbuch_2, (int) str_Buch_Personalbuch_3,
-	                          (int) str_Buch_Personalbuch_4);
+	win = d2_OpenJournalBook(
+		(unsigned int) winCtx,
+		(int) str_Buch,
+		4,
+		(int) str_Buch_Soeldnerbuch_1,
+		(int) str_Buch_Personalbuch_2,
+		(int) str_Buch_Personalbuch_3,
+		(int) str_Buch_Personalbuch_4
+	);
 	d2_UpdatePagedPanel(win);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x27), 1, 2, numA);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x25), 1, 2, numB);
 	p = gm_FindBuildingOwner((int) building);
 	if (p == 0) {
 		strcpy(txtName, *(char**) ADDR_14ABC28);
-	} else {
+	}
+	else {
 		gm_FormatEntityTitleAndName(*(unsigned short*) p, 1, 1, txtName);
 	}
 
 	d2_SetForm(*(int*) (win + 0x228), 3);
 	io_AppendText((char*) ADDR_68BEAC);
 	io_AppendText((char*) ADDR_6AC33C);
-	hE = d2_GetWindowListItem(*(int*) (win + 0x228), 3,
-	                  io_AppendText((char*) 0x413e));
+	hE = d2_GetWindowListItem(*(int*) (win + 0x228), 3, io_AppendText((char*) 0x413e));
 	d2_SetForm(*(int*) (win + 0x228), 3);
-	for (i = 0; i < 4; i++) {
+	for (i = 0; i < 4;) {
 		d2_SetForm(*(int*) (win + 0x228 + i * 4), 1);
 		io_AppendText((char*) 0x413d);
 		if (i == 0) {
 			d2_SetForm(*(int*) (win + 0x228), 5);
-		} else {
+		}
+		else {
 			d2_SetForm(*(int*) (win + 0x228 + i * 4), 4);
 		}
-		io_AppendText((char*) ADDR_6A2310, (char*) 0x4143, i);
+		io_AppendText((char*) ADDR_6A2310, (char*) 0x4143, ++i);
 	}
 	d2_SetForm(*(int*) (win + 0x230), 3);
 
-	tv3 = *(int*) (ADDR_1015F4C + *(int*) ADDR_772514 * 0x3cc) / 2;
-	tv2 = *(int*) (ADDR_1015F50 + *(int*) ADDR_772514 * 0x3cc) / 2;
+	cnt = *(int*) ADDR_772514;
+	pIt = (int*) (ADDR_1015F4C + cnt * 0x3cc);
+	tv3 = *pIt / 2;
+	tv2 = pIt[1] / 2;
 
 	for (i = 0; i < 12; i++) {
 		rows[i].obj = 0;
@@ -255,11 +266,13 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	pg = 1;
 	i = 0;
 	while (1) {
-		if (((((BUILDING_PROTOTYPE*)ent)->capacity_232) + (((BUILDING_PROTOTYPE*)ent)->capacity_231)) <= i) {
+		if (i >= (((BUILDING_PROTOTYPE*) ent)->capacity_232 + ((BUILDING_PROTOTYPE*) ent)->capacity_231)) {
 			break;
 		}
-		if (cnt / 2 >= 2) {
+		tv = cnt / 2;
+		if (tv >= 2) {
 			cnt = 0;
+			tv = 0;
 			pg++;
 			pIt++;
 			if (pg > 3) {
@@ -267,37 +280,32 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 			}
 		}
 		d2_SetForm(*pIt, 3);
-		tv = cnt % 2 * tv3 + 0x10;
 		rows[i].win = *pIt;
-		rows[i].x = tv;
-		rows[i].y = cnt / 2 * tv2 + 0x11;
-		tv = tv + 0x18;
-		rows[i].icon = d2_AddElementToWindow(tv, rows[i].y, 0x5db, *(int*) ADDR_772514);
+		rows[i].x = cnt % 2 * tv3 + 0x10;
+		sel = tv * tv2 + 0x11;
+		rows[i].y = sel;
+		tv = rows[i].x + 0x18;
+		rows[i].icon = d2_AddElementToWindow(tv, sel, 0x5db, *(int*) ADDR_772514);
 		if (i == 0) {
 			hB = d2_CreateRadioGroup(1, rows[i].icon);
-		} else {
+		}
+		else {
 			d2_AddToRadioGroup(hB, rows[i].icon);
 		}
 		tv -= 0x36;
-		rows[i].label = d2_ShowTxt(tv, rows[i].y - 0x11,
-		                           *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
+		rows[i].label = d2_ShowTxt(tv, sel - 0x11, *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
 		GUI(rows[i].icon).f5c = 1;
 		GUI(rows[i].label).w = 0xa0;
 		GUI(rows[i].label).f6c = 1;
-		r = &rows[i];
-		rows[i].value = d2_ShowTxt(tv, r->y + 0x44, (char*) ADDR_6B5C60,
-		                           *(int*) ADDR_772514);
+		rows[i].value = d2_ShowTxt(tv, sel + 0x44, (char*) ADDR_6B5C60, *(int*) ADDR_772514);
 		rows[i].obj = 0;
 		GUI(rows[i].value).w = 0xa0;
 		GUI(rows[i].value).f6c = 1;
 		rows[i].x1c = -1;
 		rows[i].bar = -1;
-		rows[i].a[0] = -1;
-		rows[i].a[1] = -1;
-		rows[i].a[2] = -1;
-		rows[i].a[3] = -1;
-		rows[i].a[4] = -1;
-		rows[i].a[5] = -1;
+		for (tv = 0; tv < 6; tv++) {
+			rows[i].a[tv] = -1;
+		}
 		i++;
 		cnt++;
 		if (i >= 12) {
@@ -308,8 +316,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	tv2 = i;
 	d2_SetForm(*(int*) (win + 0x228), 3);
 	d2_CreateGauge(*(int*) (*(int*) ADDR_77255C + 0xc) / 2 - 0x18, 0x20, &gage);
-	cnt = d2_ShowTxt(gage.x, gage.y - 0x20, *(char**) ADDR_14ABBD4,
-	                 *(int*) ADDR_772514);
+	cnt = d2_ShowTxt(gage.x, gage.y - 0x20, *(char**) ADDR_14ABBD4, *(int*) ADDR_772514);
 	GUI(cnt).f6c = 1;
 	GUI(cnt).w = 0x64;
 	d2_InitWorkerOverlaySlots(win, building);
@@ -331,105 +338,102 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		if (win[0x270]) {
 			goto packet2;
 		}
-		if (*(int*) ADDR_100F1DC != -1 && *(int*) ADDR_67D370 == hE && nSlots != 0
-		    && (ret = d2_RunBonusAmountDialog()) != 0) {
+		if (*(int*) ADDR_100F1DC != -1 && *(int*) ADDR_67D370 == hE && nSlots != 0 &&
+			(ret = d2_RunBonusAmountDialog()) != 0) {
 			tv = ret / nSlots;
 			thirds = tv / 3;
-			tv3 = gm_ConvertUnitsToAmount(ret, *(unsigned char*) ADDR_773D75);
-			if (gm_CheckEntityStock((void*) (ADDR_7F4CA0
-			                          + *(unsigned short*) ADDR_774970 * 0x21c),
-			                 tv3, *(unsigned char*) ADDR_773D75)) {
-				for (i = 0; i < tv2; i++) {
-					if (rows[i].obj == 0) {
-						continue;
-					}
-					cm_SendLogAction(ADDR_6AC2BC);
-					tv3 = gm_ConvertUnitsToAmount(tv, *(unsigned char*) ADDR_773D75);
-					cm_RequestMoveCredits(*(int*) (rows[i].obj + 4), -1,
-					             *(unsigned char*) ADDR_773D75, tv3);
-					cm_RequestCopyEntityData(*(int*) (ADDR_7F4CA4
-					                      + *(unsigned short*) ADDR_774970
-					                            * 0x21c),
-					             *(int*) (rows[i].obj + 4), thirds, 0);
-					cm_SendTraceEnd(ADDR_6AC2BC);
+			pg = *(unsigned char*) ADDR_773D75;
+			tv3 = gm_ConvertUnitsToAmount(ret, pg);
+			if (gm_CheckEntityStock(
+					(void*) (ADDR_7F4CA0 + *(unsigned short*) ADDR_774970 * 0x21c),
+					tv3,
+					*(unsigned char*) ADDR_773D75
+				)) {
+				r = rows;
+				i = tv2;
+				if (tv2 > 0) {
+					do {
+						if (r->obj != 0) {
+							cm_SendLogAction(ADDR_6AC2BC);
+							tv3 = gm_ConvertUnitsToAmount(tv, *(unsigned char*) ADDR_773D75);
+							cm_RequestMoveCredits(*(int*) (r->obj + 4), -1, *(unsigned char*) ADDR_773D75, tv3);
+							cm_RequestCopyEntityData(
+								*(int*) (ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c),
+								*(int*) (r->obj + 4),
+								thirds,
+								0
+							);
+							cm_SendTraceEnd(ADDR_6AC2BC);
+						}
+						r++;
+					} while (--i);
 				}
-			cm_RequestMoveCredits(-1,
-			             *(int*) (ADDR_7F4CA4
-			                      + *(unsigned short*) ADDR_774970 * 0x21c),
-			             *(unsigned char*) ADDR_773D75,
-			             gm_ConvertUnitsToAmount(ret, *(unsigned char*) ADDR_773D75));
+				cm_RequestMoveCredits(
+					-1,
+					*(int*) (ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c),
+					*(unsigned char*) ADDR_773D75,
+					gm_ConvertUnitsToAmount(ret, *(unsigned char*) ADDR_773D75)
+				);
 			}
 		}
 		p = gm_FindBuildingOwner((int) building);
-		if (p != 0) {
-			if (*(unsigned short*) p != *(unsigned short*) ADDR_774970) {
-				if (p[8] == 0) {
-					goto clear_gage;
-				}
-				if (gage.x1c != -1) {
-					goto keep_gage;
-				}
+		if (p != 0 && *(unsigned short*) p != *(unsigned short*) ADDR_774970 && p[8] != 0) {
+			if (gage.x1c == -1) {
 				gage.obj = (unsigned char*) p;
 				d2_UpdateGauge((int) p, (int) &gage, 0);
-				goto after_gage;
 			}
 		}
-keep_gage:
-		if (p != 0 && p[8] != 0) {
-			goto after_gage;
+		else if (p == 0 || p[8] == 0) {
+			if (gage.x1c != -1) {
+				gage.obj = 0;
+				d2_ClearGauge(&gage);
+				hA = -1;
+			}
 		}
-clear_gage:
-		if (gage.x1c != -1) {
-			gage.obj = 0;
-			d2_ClearGauge(&gage);
-			hA = -1;
-		}
-after_gage:
-		if (*(int*) ADDR_100F1DC != -1 && *(int*) ADDR_67D370 == gage.icon
-		    && gage.icon != -1) {
-			for (i = 0; i < 3; i++) {
-				d2_SetForm(*(int*) (win + 0x228 + i * 4), 2);
+		if (*(int*) ADDR_100F1DC != -1 && *(int*) ADDR_67D370 == gage.icon && gage.icon != -1) {
+			pIt = (int*) (win + 0x228);
+			for (i = 3; i; i--) {
+				d2_SetForm(*pIt, 2);
 				io_AppendText((char*) ADDR_6811B0);
+				pIt++;
 			}
 			hA = -1;
 			sel = cnt;
 			if (gage.obj == 0 && gage.state != 2) {
+				pg = *(unsigned char*) building;
+				tv = (int) gm_GetHireWage(
+					(unsigned char*) (ADDR_7F4CA0 + *(unsigned short*) (building + 0x27) * 0x21c),
+					pg,
+					0,
+					-1
+				);
 				d2_SetForm(gage.win, 2);
-				hD = d2_GetWindowListItem(gage.win, 2,
-				                  io_AppendText((char*) 0x1a22,
-				                                (int) gm_GetHireWage(
-				                                    (unsigned char*) building, building[0],
-				                                    0, -1),
-				                                (((BUILDING_PROTOTYPE*)ent)->worker_kind[0]) + 0x130));
+				hD = d2_GetWindowListItem(
+					gage.win,
+					2,
+					io_AppendText((char*) 0x1a22, tv, (((BUILDING_PROTOTYPE*) ent)->worker_kind[0]) + 0x130)
+				);
 			}
-			if (gage.state == 1) {
+			else if (gage.state == 1) {
 				d2_SetForm(gage.win, 2);
 				io_AppendText((char*) ADDR_6811B0);
-				hB = d2_GetWindowListItem(gage.win, 2,
-				                  io_AppendText((char*) 0x1a21,
-				                                *(unsigned short*) gage.obj));
+				hB = d2_GetWindowListItem(gage.win, 2, io_AppendText((char*) 0x1a21, *(unsigned short*) gage.obj));
 			}
 		}
 		if (*(int*) ADDR_100F1DC == -1) {
 			goto after2;
 		}
-		if (*(int*) ADDR_67D370 != hD || gage.obj != 0) {
+		if (*(int*) ADDR_67D370 != hD || p != 0) {
 			goto packet2;
 		}
-		p = he_StartHandlungSearch(2, 0, 7, 3, *(int*) (building + 1));
+		p = he_StartHandlungSearch(2, (int) p, 7, 3, *(int*) (building + 1));
 		if (p != 0) {
-			if (p[0xac] == 0) {
-				goto packet2;
-			}
-			for (;;) {
-				p = he_fn_Handlung();
-				if (p == 0) {
-					break;
-				}
+			do {
 				if (p[0xac] == 0) {
 					goto packet2;
 				}
-			}
+				p = he_fn_Handlung();
+			} while (p != 0);
 		}
 		memset(pkt, 0, 0xf8);
 		((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (building + 1);
@@ -437,22 +441,22 @@ after_gage:
 		((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 1;
 		((HE_MESSAGE_HEADER*) pkt)->f_30 = *(int*) ADDR_7F4C08;
 		*(int*) (pkt + 0x5c) = 1;
-		((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (ADDR_7F4CA4
-		                             + *(unsigned short*) ADDR_774970 * 0x21c);
+		((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 		((HE_MESSAGE_HEADER*) pkt)->f_28 = *(int*) ADDR_7F4C00;
 		((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = *(int*) ADDR_7F4C04;
 		((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = *(unsigned short*) ADDR_7F4C0C;
 		if (gm_CheckEntityType((int) building)) {
 			*(int*) (pkt + 0x5c) = -1;
-		} else {
+		}
+		else {
 			*(int*) (pkt + 0x5c) = *(int*) (*(int*) ADDR_7746CC + 2);
 		}
 		*(unsigned char*) (pkt + 0x58) = 0;
 		cm_SendCopyEntityData(pkt);
-		io_FormatTextBuffer(textA, (char*) 0x1939, (((BUILDING_PROTOTYPE*)ent)->worker_kind[0]) + 0x130);
+		io_FormatTextBuffer(textA, (char*) 0x1939, (((BUILDING_PROTOTYPE*) ent)->worker_kind[0]) + 0x130);
 		d2_ShowModalMessageBox(textA, 0);
 
-packet2:
+	packet2:
 		if (*(int*) ADDR_100F1DC == -1 || *(int*) ADDR_67D370 != hE) {
 			goto after2;
 		}
@@ -470,8 +474,7 @@ packet2:
 		((HE_MESSAGE_HEADER*) pkt)->f_4.u8 = 0x31;
 		((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 1;
 		((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (building + 1);
-		((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (ADDR_7F4CA4
-		                             + *(unsigned short*) ADDR_774970 * 0x21c);
+		((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
 		((HE_MESSAGE_HEADER*) pkt)->f_28 = *(int*) ADDR_7F4C00;
 		((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = *(int*) ADDR_7F4C04;
 		((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = *(unsigned short*) ADDR_7F4C0C;
@@ -483,10 +486,10 @@ packet2:
 			io_AppendText((char*) ADDR_6811B0);
 		}
 		hA = -1;
-		hC = -1;
+		hB = -1;
 		sel = -1;
 
-after2:
+	after2:
 		for (i = 0; i < 0x114; i++) {
 			((int*) old)[i] = ((int*) rows)[i];
 		}
@@ -541,44 +544,48 @@ after2:
 		hC = tv2;
 		i = 0;
 		if (tv2 > 0) {
-			tv3 = tv2;
 			r = rows;
 			do {
 				if (r->obj != 0) {
 					if (r->x1c == -1) {
 						d2_SetForm(r->win, 3);
-						r->x1c = d2_AddElementToWindow(
-						    r->x + 0x1a, r->y,
-						    *(int*) (r->obj + 0x18c),
-						    *(int*) ADDR_772514);
-						gm_FormatEntityTitleAndName(*(unsigned short*) r->obj, 1, 1,
-						             txtNum);
+						r->x1c =
+							d2_AddElementToWindow(r->x + 0x1a, r->y, *(int*) (r->obj + 0x18c), *(int*) ADDR_772514);
+						gm_FormatEntityTitleAndName(*(unsigned short*) r->obj, 1, 1, txtNum);
 						d2_SetLabelText(r->label, txtNum);
 						GUI(r->label).f6c = 1;
 						GUI(r->label).w = 0xa0;
-						r->value = d2_AddWindowValueGauge(
-						    r->x + 0xc, r->y + 0x32, 0x40, 0, 0x64,
-						    0x75, 0x42, *(int*) ADDR_772514);
+						r->bar = d2_AddWindowValueGauge(
+							r->x + 0xc,
+							r->y + 0x32,
+							0x40,
+							0,
+							0x64,
+							0x75,
+							0x42,
+							*(int*) ADDR_772514
+						);
 						r->state = 1;
-						GUI(r->value).f4c = 1;
+						GUI(r->bar).f4c = 1;
 					}
 					if (r->bar != -1) {
-						tv = gm_GetEntityRelation(
-						    *(unsigned short*) r->obj,
-						    *(unsigned short*) ADDR_774970);
+						tv = gm_GetEntityRelation(*(unsigned short*) ADDR_774970, *(unsigned short*) r->obj);
 						d2_SetElementValue(
-						    r->bar, 0, 0x64,
-						    (int) ((tv + dbl_128_0) * dbl_0_00392156862745098
-						           * dbl_100_0));
+							r->bar,
+							0,
+							0x64,
+							(int) ((tv + dbl_128_0) * dbl_100_0 * dbl_0_00392156862745098)
+						);
 					}
-				} else if (p != 0 && p[0xac] == 0x13
-				           && *pIt != 0) {
+				}
+				else if (p != 0 && p[0xac] == 0x13 && *pIt != 0) {
 					strcpy(txtWorker, *(char**) ADDR_14ABBB0);
 					r->state = 2;
 					d2_SetLabelText(r->label, txtWorker);
 					GUI(r->label).w = 0xa0;
 					GUI(r->label).h = 0x28;
-				} else {
+				}
+				else {
 					if (r->x1c != -1) {
 						d2_DestroyElement(r->x1c);
 						r->x1c = -1;
@@ -594,6 +601,7 @@ after2:
 						}
 					}
 					strcpy(txtDefault, *(char**) ADDR_14ABC28);
+					r->state = 0;
 					d2_SetLabelText(r->label, txtDefault);
 					GUI(r->label).w = 0xa0;
 					GUI(r->label).h = 0x28;
@@ -601,8 +609,7 @@ after2:
 				}
 				r++;
 				pIt++;
-				tv3--;
-			} while (tv3);
+			} while (--hC);
 		}
 		if (hA != -1 && sel != -1 && rows[sel].obj == 0) {
 			hA = -1;
@@ -627,14 +634,14 @@ after2:
 					d2_SetForm(rows[i].win, 2);
 					io_AppendText((char*) ADDR_6811B0);
 					hA = d2_GetWindowListItem(
-					    rows[i].win, 2,
-					    io_AppendText((char*) 0x413f,
-					                  *(unsigned short*) rows[i].obj));
+						rows[i].win,
+						2,
+						io_AppendText((char*) 0x413f, *(unsigned short*) rows[i].obj)
+					);
 				}
 			}
 			if (*(int*) ADDR_67D370 == hA && sel != -1) {
-				io_FormatTextBuffer(textB, (char*) 0x4140,
-				             *(unsigned short*) rows[sel].obj);
+				io_FormatTextBuffer(textB, (char*) 0x4140, *(unsigned short*) rows[sel].obj);
 				if (d2_ShowModalMessageBox(textB, 1) != 0) {
 					for (i = 0; i < 3; i++) {
 						d2_SetForm(*(int*) (win + 0x228 + i * 4), 2);
@@ -647,8 +654,8 @@ after2:
 		}
 	}
 
-	if (hD != -1) {
-		d2_ClearRadioGroup(hD);
+	if (hB != -1) {
+		d2_ClearRadioGroup(hB);
 	}
 	d3_CloseBookPagerDialog(win);
 	d3_EndCameraAndUiMode();
