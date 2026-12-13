@@ -39905,3 +39905,7 @@ Rebrew compiled and compared 36 affected bindings across three client editions w
 ## 2026-12-13 Release 1.50.0
 
 The maintainer requested a minor release after merging PR #30. Both English clients linked and the server matched the reference byte for byte. Updated the package and lockfile versions and refreshed the coverage graphs.
+
+## 2026-12-13 Release 1.51.0
+
+The maintainer requested a minor release. All branch and linked worktree tips were already reachable from main. Updated the project and lockfile versions. All 272 script tests passed.
