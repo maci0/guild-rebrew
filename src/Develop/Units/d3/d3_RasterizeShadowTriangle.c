@@ -12,48 +12,49 @@
 /* ADDRESS: GOLD 0x0045a870 */
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 {
-	float *v0, *v1, *v2, *vertex;
-	int top, ymin, limit, i, source, t1, t2;
-	int upper1, lower1, upper2, lower2, y1, y2, start, flip, count;
+	float *v0, *v2, *v1;
+	int limit, top, flip, i, t1, t2;
+	int upper1, lower1, upper2, lower2, start, count;
+	unsigned char flip8;
 
+	limit = size << 16;
+	size <<= 16;
 	v0 = ((float**) face)[0];
-	v1 = ((float**) face)[1];
 	v2 = ((float**) face)[2];
-	ymin = size << 16;
-	limit = ymin - 1;
-	if ((v0[5] - v1[5]) * (v0[4] - v2[4]) > (v0[5] - v2[5]) * (v0[4] - v1[4])) {
+	v1 = ((float**) face)[1];
+	if ((v0[4] - v1[4]) * (v0[5] - v2[5]) < (v0[4] - v2[4]) * (v0[5] - v1[5])) {
+		if (!(face[0x26] & 4)) {
+			return;
+		}
 		for (i = 0; i < 3; i++) {
-			vertex = ((float**) face)[i];
-			X[i] = (int) (vertex[4] * 65536.0f);
-			Y[i] = (int) (vertex[5] * 65536.0f);
-			if (Y[i] > ymin) {
-				ymin = Y[i];
+			d3_RasterVertexX[i] = (int) (((float**) face)[2 - i][4] * 65536.0f);
+			d3_RasterVertexY[i] = (int) (((float**) face)[2 - i][5] * 65536.0f);
+			if (d3_RasterVertexY[i] <= size) {
+				size = d3_RasterVertexY[i];
 				top = i;
 			}
 		}
 	}
 	else {
-		if (!(face[0x26] & 4)) {
-			return;
-		}
 		for (i = 0; i < 3; i++) {
-			source = 2 - i;
-			vertex = ((float**) face)[source];
-			X[i] = (int) (vertex[4] * 65536.0f);
-			Y[i] = (int) (vertex[5] * 65536.0f);
-			if (Y[i] > ymin) {
-				ymin = Y[i];
+			d3_RasterVertexX[i] = (int) (((float**) face)[i][4] * 65536.0f);
+			d3_RasterVertexY[i] = (int) (((float**) face)[i][5] * 65536.0f);
+			if (d3_RasterVertexY[i] <= size) {
+				size = d3_RasterVertexY[i];
 				top = i;
 			}
 		}
 	}
 	for (i = 0; i < 3; i++) {
-		if (X[i] < 0 || X[i] > limit || Y[i] < 0 || Y[i] > limit) {
+		if (d3_RasterVertexX[i] < 0 || d3_RasterVertexX[i] > limit - 1 || d3_RasterVertexY[i] < 0 ||
+			d3_RasterVertexY[i] > limit - 1) {
 			goto exit_func;
 		}
 	}
-	t1 = NEXT(top);
-	if (Y[t1] == ymin) {
+	upper2 = top;
+	lower2 = NEXT(top);
+	t1 = lower2;
+	if (d3_RasterVertexY[t1] == size) {
 		lower1 = PREV(top);
 		upper1 = top;
 		upper2 = t1;
@@ -61,54 +62,47 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	}
 	else {
 		t2 = PREV(top);
-		if (Y[t2] == ymin) {
+		if (d3_RasterVertexY[t2] == size) {
 			lower1 = PREV(t2);
 			upper1 = t2;
-			upper2 = top;
-			lower2 = t1;
 		}
 		else {
-			upper1 = top;
 			lower1 = t2;
-			upper2 = top;
-			lower2 = t1;
+			upper1 = top;
 		}
 	}
-	if (Y[lower1] - Y[upper1] <= 0) {
+	if (d3_RasterVertexY[lower1] - d3_RasterVertexY[upper1] <= 0) {
 		goto exit_func;
 	}
 	LEFT(upper1, lower1);
-	if (Y[lower2] - Y[upper2] <= 0) {
+	if (d3_RasterVertexY[lower2] - d3_RasterVertexY[upper2] <= 0) {
 		goto exit_func;
 	}
 	RIGHT(upper2, lower2);
-	start = (ymin + 65535) >> 16;
-	*(unsigned char*) 0xfb9268 = depth <= 8;
-	if (depth <= 8) {
-		*(unsigned char**) 0xfc2940 = *(unsigned char**) 0x1463590 + start * *(int*) 0x1463588;
+	start = (size + 65535) >> 16;
+	flip8 = depth <= 8;
+	*(unsigned char*) 0xfb9268 = flip8;
+	if (flip8) {
 		*(int*) 0xfe75ac = 1;
+		*(unsigned char**) 0xfc2940 = start * *(int*) 0x1463588 + *(unsigned char**) 0x1463590;
 	}
 	else {
-		*(unsigned short**) 0xfe73b0 = *(unsigned short**) 0x1463590 + start * *(int*) 0x14661a0;
 		*(int*) 0xfe75ac = 0xffff;
+		*(unsigned short**) 0xfe73b0 = *(unsigned short**) 0x1463590 + start * *(int*) 0x14661a0;
 	}
-	y1 = Y[lower1];
-	y2 = Y[lower2];
-	flip = y1 < y2;
-	count = ((flip ? y1 + 65535 : y2 + 65535) >> 16) - start;
+	flip = d3_RasterVertexY[lower1] < d3_RasterVertexY[lower2];
+	count = (flip ? CEIL16(d3_RasterVertexY[lower1]) : CEIL16(d3_RasterVertexY[lower2])) - start;
 	d3_FillFlatTriangleRows(count);
-	y1 = Y[lower1];
-	y2 = Y[lower2];
-	if (y1 == y2) {
+	if (d3_RasterVertexY[lower1] == d3_RasterVertexY[lower2]) {
 		goto exit_func;
 	}
 	if (flip) {
 		LEFT(lower1, lower2);
-		count = ((y2 + 65535) >> 16) - ((y1 + 65535) >> 16);
+		d3_FillFlatTriangleRows(CEIL16(d3_RasterVertexY[lower2]) - CEIL16(d3_RasterVertexY[lower1]));
 	}
 	else {
 		RIGHT(lower2, lower1);
-		count = ((y1 + 65535) >> 16) - ((y2 + 65535) >> 16);
+		d3_FillFlatTriangleRows(CEIL16(d3_RasterVertexY[lower1]) - CEIL16(d3_RasterVertexY[lower2]));
 	}
 	d3_FillFlatTriangleRows(count);
 exit_func:;

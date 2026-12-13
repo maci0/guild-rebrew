@@ -87,80 +87,95 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLDTL 0x0058bb10 */
 /* ADDRESS: GOLD 0x00583500 */
 /* ADDRESS: GOLDDE 0x005717d0 */
-void d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleId, int mode,
-			  void (* callback)(char*, PickResult*))
+void d2_RunGraveyardPickerDialog(
+	PickResult* result,
+	char* graveyard,
+	int titleId,
+	int mode,
+	void (*callback)(char*, PickResult*)
+)
 {
 
 	DialogState st;
 
-	PickResult rec; PickResult rec1;
+	PickResult rec;
+	PickResult rec1;
 
+	unsigned int deadline = gm_GameTicks;
+	int dlg;
+	int* ip;
+	DialogEntry* ep;
+	int* rp;
 	int saved;
-	unsigned int deadline;
 	int cur;
 	int selft;
 	int i;
 	int flags;
 	int found;
 
-	deadline = gm_GameTicks;
 	if (result != 0) {
 		result->item = 0;
 		result->item2 = 0;
 	}
-	st.handle = d2_LoadForm(0, 0, str_Locations_Friedhof_Graves);
+	dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Graves);
+	st.handle = dlg;
 
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(st.handle);
-	d2_SetForm(st.handle, 0);
+	d2_CenterDialogWindows(dlg);
+	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
-	d2_SetForm(st.handle, 1);
+	d2_SetForm(dlg, 1);
 	st.filter = d2_CurrentWindowId;
 
 	io_AppendText((char*) ((int) str_CZ_s), titleId);
-	d2_SetForm(st.handle, 2);
+	d2_SetForm(dlg, 2);
 	st.slot = d2_CurrentWindowId;
-	d2_SetForm(st.handle, 3);
+	d2_SetForm(dlg, 3);
 	st.trade_form = d2_CurrentWindowId;
-	d2_SetForm(st.handle, 6);
+	d2_SetForm(dlg, 6);
 	st.font = d2_CurrentWindowId;
-	d2_SetForm(st.handle, 4);
+	d2_SetForm(dlg, 4);
 	st.owner = d2_CurrentWindowId;
-	d2_SetForm(st.handle, 5);
+	d2_SetForm(dlg, 5);
 	st.form5 = d2_CurrentWindowId;
-	d2_SetForm(st.handle, 7);
+	d2_SetForm(dlg, 7);
 	st.form7 = d2_CurrentWindowId;
 
-	st.type = 0; st.selected = 0; st.row = 0;
-	d2_InitGraveyardSelectionList(graveyard, (SelDlg*)&st);
+	st.type = 0;
+	st.selected = 0;
+	st.row = 0;
+	d2_InitGraveyardSelectionList(graveyard, (SelDlg*) &st);
 	d2_PopulateBuildingSlotList(graveyard, &st, 0xffffffff);
 	d2_PopulateHireCandidateRows((unsigned int) graveyard, (unsigned int*) &st, -1, mode);
 	d2_DialogButtonAction = -1;
 	deadline += 0x96;
 	selft = st.selected;
+	flags = 0;
 
 	for (;;) {
 		flags = 0;
 		cur = selft;
 		saved = st.type;
 		found = 0;
-		if ((unsigned int)gm_GameTicks > deadline) {
+		if ((unsigned int) gm_GameTicks > deadline) {
 			flags = 7;
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
-			for (i = 0; i < 4 && !found; i++) {
-				if (st.ids[i] == d2_CurrentElementId && i != st.type) {
+		}
+		else if (d2_DialogButtonAction != -1) {
+			for (i = 0, ip = st.ids; !found && i < 4; i++, ip++) {
+				if (*ip == d2_CurrentElementId && i != st.type) {
 					selft = 0;
-					st.type = i; cur = -1;
+					st.type = i;
+					cur = -1;
 					st.selected = 0;
 					flags |= 7;
 					found = 1;
 				}
 			}
-			for (i = 0; !found && i < 16; i++) {
-				if (st.entries[i].btn == d2_CurrentElementId && i != cur) {
+			for (i = 0, ep = st.entries; !found && i < 16; i++, ep++) {
+				if (ep->btn == d2_CurrentElementId && i != selft) {
 					selft = i;
 					st.selected = i;
 					flags |= 3;
@@ -168,32 +183,34 @@ void d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleI
 				}
 			}
 			if (mode == 0) {
-				for (i = 0; !found && i < 8; i++) {
-					if (st.rows[i][0] == d2_CurrentElementId) {
+				for (i = 0, rp = &st.rows[0][1]; !found && i < 8; i++, rp += 3) {
+					if (*(rp - 1) == d2_CurrentElementId) {
 						st.row = i;
 						found = 1;
 						if (result != 0) {
 							result->item = st.entries[selft].item;
 							result->value = *(int*) result->item;
 							result->kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), result->item);
-							result->item2 = (char*) st.rows[i][1];
+							result->item2 = (char*) *rp;
 							result->value2 = *(int*) result->item2;
 						}
 						if (callback != 0) {
 							rec.item = st.entries[selft].item;
 							rec.value = *(int*) rec.item;
 							rec.kind = gm_GetEntitySlotIndex(*(int*) (graveyard + 0x65), rec.item);
-							rec.item2 = (char*) st.rows[i][1];
+							rec.item2 = (char*) *rp;
 							rec.value2 = *(int*) rec.item2;
 							d2_SetFormVisibility(st.handle, 0);
 							callback(graveyard, &rec);
 							d2_SetFormVisibility(st.handle, 1);
-						} else if (result != 0) {
+						}
+						else if (result != 0) {
 							d2_DialogCloseRequested = 1;
 						}
 					}
 				}
-			} else if (mode == 1 && st.button == d2_CurrentElementId) {
+			}
+			else if (mode == 1 && st.button == d2_CurrentElementId) {
 				if (result != 0) {
 					result->item = st.entries[selft].item;
 					result->value = *(int*) result->item;
@@ -210,13 +227,14 @@ void d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleI
 					d2_SetFormVisibility(st.handle, 0);
 					callback(graveyard, &rec1);
 					d2_SetFormVisibility(st.handle, 1);
-				} else if (result != 0) {
+				}
+				else if (result != 0) {
 					d2_DialogCloseRequested = 1;
 				}
 			}
 		}
 		if (flags & 4) {
-			d2_InitGraveyardSelectionList(graveyard, (SelDlg*)&st);
+			d2_InitGraveyardSelectionList(graveyard, (SelDlg*) &st);
 			selft = st.selected;
 		}
 		if (flags & 2) {
