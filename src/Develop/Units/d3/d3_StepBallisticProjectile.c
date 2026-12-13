@@ -36,9 +36,9 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x005e9870 */
 /* ADDRESS: GOLDDE 0x005ca390 */
-int d3_StepBallisticProjectile(Sefde0Entry *entry)
+int d3_StepBallisticProjectile(Sefde0Entry* entry)
 {
-	char *obj;
+	char* obj;
 	float step;
 	float inv;
 	float f[3];
@@ -48,6 +48,8 @@ int d3_StepBallisticProjectile(Sefde0Entry *entry)
 	float t[3];
 	float pf[3];
 	float v[3];
+	float s[3];
+
 	float h;
 	int remain;
 	int n;
@@ -57,10 +59,10 @@ int d3_StepBallisticProjectile(Sefde0Entry *entry)
 	int ny;
 	int map;
 
-	obj = (char *)entry;
+	obj = (char*) entry;
 	map = tp_ch_PathGrid;
-	step = *(float *)PROJECTILE_TIME_STEP * flt_9_81;
-	inv = *(float *)PROJECTILE_TIME_STEP / ((D3_PROJECTILE_ENTRY*) obj)->f_54;
+	step = *(float*) PROJECTILE_TIME_STEP * flt_9_81;
+	inv = *(float*) PROJECTILE_TIME_STEP / ((D3_PROJECTILE_ENTRY*) obj)->f_54;
 	if (((D3_PROJECTILE_ENTRY*) obj)->f_5c != 1) {
 		return 0;
 	}
@@ -70,56 +72,77 @@ int d3_StepBallisticProjectile(Sefde0Entry *entry)
 		((D3_PROJECTILE_ENTRY*) obj)->f_58.s32 = 0;
 		return 0;
 	}
-	f[0] = ((D3_PROJECTILE_ENTRY*) obj)->f_50 * ((D3_PROJECTILE_ENTRY*) obj)->f_40 * ((D3_PROJECTILE_ENTRY*) obj)->f_40 * (((D3_PROJECTILE_ENTRY*) obj)->f_40 >
-		0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * 0.5f;
-	f[1] = ((((D3_PROJECTILE_ENTRY*) obj)->f_44 > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * ((D3_PROJECTILE_ENTRY*) obj)->f_44
-		* ((D3_PROJECTILE_ENTRY*) obj)->f_44 * 0.5f;
-	f[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_50 * (((D3_PROJECTILE_ENTRY*) obj)->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * ((D3_PROJECTILE_ENTRY*) obj)->f_48 *
-		((D3_PROJECTILE_ENTRY*) obj)->f_48 * 0.5f;
-	n = 0;
-	while (n < remain) {
+	f[0] = ((D3_PROJECTILE_ENTRY*) obj)->f_50 * ((D3_PROJECTILE_ENTRY*) obj)->f_40 *
+		   ((D3_PROJECTILE_ENTRY*) obj)->f_40 * (((D3_PROJECTILE_ENTRY*) obj)->f_40 > 0.0f ? 1.0f : -1.0f) *
+		   d3_ProjectileTimeScale * 1.2f;
+	f[0] *= 0.5f;
+	f[1] = ((((D3_PROJECTILE_ENTRY*) obj)->f_44 > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 *
+			d3_ProjectileTimeScale * 1.2f) *
+		   ((D3_PROJECTILE_ENTRY*) obj)->f_44 * ((D3_PROJECTILE_ENTRY*) obj)->f_44 * 0.5f;
+	f[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_48 * ((D3_PROJECTILE_ENTRY*) obj)->f_48 *
+		   (((D3_PROJECTILE_ENTRY*) obj)->f_48 > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 *
+		   d3_ProjectileTimeScale * 1.2f;
+	f[2] *= 0.5f;
+	for (n = 0; n < remain; n++) {
 		v[0] = ((D3_PROJECTILE_ENTRY*) obj)->f_10;
 		v[1] = ((D3_PROJECTILE_ENTRY*) obj)->f_14;
 		v[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_18;
-		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
-		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
-		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
-		m[0] = (q[0] + f[0]) * inv;
-		m[1] = (q[1] + f[1]) * inv - step;
-		m[2] = (q[2] + f[2]) * inv;
-		v[0] += m[0];
-		v[1] += m[1];
-		v[2] += m[2];
-		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
-		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
-		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
+		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+			   v[0] * v[0] * 0.5f;
+		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+			   v[1] * v[1] * 0.5f;
+		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+			   v[2] * v[2] * 0.5f;
+		s[0] = q[0] + f[0];
+		s[1] = q[1] + f[1];
+		s[2] = q[2] + f[2];
+		m[0] = s[0] * inv;
+		m[1] = s[1] * inv;
+		m[2] = s[2] * inv;
+		m[1] -= step;
+		v[0] = m[0] + v[0];
+		v[1] = m[1] + v[1];
+		v[2] = m[2] + v[2];
+		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+			   v[0] * v[0] * 0.5f;
+		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+			   v[1] * v[1] * 0.5f;
+		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+			   v[2] * v[2] * 0.5f;
 		pf[0] = ((D3_PROJECTILE_ENTRY*) obj)->f_30;
 		pf[1] = ((D3_PROJECTILE_ENTRY*) obj)->f_34;
 		pf[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_38;
 		((D3_PROJECTILE_ENTRY*) obj)->f_60 += 1;
 		((D3_PROJECTILE_ENTRY*) obj)->f_64.s32 += 1;
-		t[0] = (r[0] + f[0]) * inv;
-		t[1] = (r[1] + f[1]) * inv - step;
-		t[2] = (r[2] + f[2]) * inv;
-		v[0] = (t[0] + m[0]) * 0.5f + ((D3_PROJECTILE_ENTRY*) obj)->f_10;
-		v[1] = (t[1] + m[1]) * 0.5f + ((D3_PROJECTILE_ENTRY*) obj)->f_14;
-		v[2] = (t[2] + m[2]) * 0.5f + ((D3_PROJECTILE_ENTRY*) obj)->f_18;
-		((D3_PROJECTILE_ENTRY*) obj)->f_10 = v[0];
-		((D3_PROJECTILE_ENTRY*) obj)->f_14 = v[1];
-		((D3_PROJECTILE_ENTRY*) obj)->f_18 = v[2];
-		pf[0] += v[0] * 39.37008f * *(float *)PROJECTILE_TIME_STEP;
-		pf[1] += v[1] * 39.37008f * *(float *)PROJECTILE_TIME_STEP;
-		pf[2] += v[2] * 39.37008f * *(float *)PROJECTILE_TIME_STEP;
+		s[0] = r[0] + f[0];
+		s[1] = r[1] + f[1];
+		s[2] = r[2] + f[2];
+		t[0] = s[0] * inv;
+		t[1] = s[1] * inv;
+		t[2] = s[2] * inv;
+		t[1] -= step;
+		v[0] = (t[0] + m[0]) * 0.5f;
+		v[1] = (t[1] + m[1]) * 0.5f;
+		v[2] = (t[2] + m[2]) * 0.5f;
+		((D3_PROJECTILE_ENTRY*) obj)->f_10 = v[0] + ((D3_PROJECTILE_ENTRY*) obj)->f_10;
+		((D3_PROJECTILE_ENTRY*) obj)->f_14 = v[1] + ((D3_PROJECTILE_ENTRY*) obj)->f_14;
+		((D3_PROJECTILE_ENTRY*) obj)->f_18 = v[2] + ((D3_PROJECTILE_ENTRY*) obj)->f_18;
+		pf[0] += ((D3_PROJECTILE_ENTRY*) obj)->f_10 * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
+		pf[1] += ((D3_PROJECTILE_ENTRY*) obj)->f_14 * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
+		pf[2] += ((D3_PROJECTILE_ENTRY*) obj)->f_18 * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
 		nx = ox;
 		ny = oy;
-		if (d3_TraceTerrainSegment(map, (float*) (obj + 0x30), pf, ox, oy, &nx, &ny) != 0 && ((D3_PROJECTILE_ENTRY*) obj)->f_64.u32 > 0x32) {
+		if (d3_TraceTerrainSegment(map, (float*) (obj + 0x30), pf, ox, oy, &nx, &ny) != 0 &&
+			((D3_PROJECTILE_ENTRY*) obj)->f_64.u32 > 0x32) {
 			((D3_PROJECTILE_ENTRY*) obj)->f_30 = pf[0];
+			((D3_PROJECTILE_ENTRY*) obj)->f_5c = 2;
 			((D3_PROJECTILE_ENTRY*) obj)->f_34 = pf[1];
 			((D3_PROJECTILE_ENTRY*) obj)->f_38 = pf[2];
-			((D3_PROJECTILE_ENTRY*) obj)->f_5c = 2;
 			((D3_PROJECTILE_ENTRY*) obj)->f_58.f32 =
-				(((D3_PROJECTILE_ENTRY*) obj)->f_18 * ((D3_PROJECTILE_ENTRY*) obj)->f_18 + ((D3_PROJECTILE_ENTRY*) obj)->f_14 * ((D3_PROJECTILE_ENTRY*) obj)->f_14 +
-					((D3_PROJECTILE_ENTRY*) obj)->f_10 * ((D3_PROJECTILE_ENTRY*) obj)->f_10) * ((D3_PROJECTILE_ENTRY*) obj)->f_54 * 0.5f;
+				(((D3_PROJECTILE_ENTRY*) obj)->f_18 * ((D3_PROJECTILE_ENTRY*) obj)->f_18 +
+				 ((D3_PROJECTILE_ENTRY*) obj)->f_14 * ((D3_PROJECTILE_ENTRY*) obj)->f_14 +
+				 ((D3_PROJECTILE_ENTRY*) obj)->f_10 * ((D3_PROJECTILE_ENTRY*) obj)->f_10) *
+				((D3_PROJECTILE_ENTRY*) obj)->f_54 * 0.5f;
 			return 0;
 		}
 		((D3_PROJECTILE_ENTRY*) obj)->f_30 = pf[0];
@@ -127,7 +150,6 @@ int d3_StepBallisticProjectile(Sefde0Entry *entry)
 		((D3_PROJECTILE_ENTRY*) obj)->f_38 = pf[2];
 		ox = nx;
 		oy = ny;
-		n++;
 	}
 	return 1;
 }

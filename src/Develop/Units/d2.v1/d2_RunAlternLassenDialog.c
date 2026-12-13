@@ -58,111 +58,124 @@ struct hand_s {
 /* ADDRESS: GOLDDE 0x00575360 */
 void d2_RunAlternLassenDialog(const unsigned char* entity)
 {
-    unsigned long query[20];
-    char msg[0xf8];
-    char text[0x200];
-    struct hand_s* hdl;
-    struct entry_s* found;
-    int dlg;
-    int ok;
-    int cancel;
-    int selected;
-    int r;
-    int i;
-    int denied;
-    unsigned char* pe;
-    struct f8_s f;
+	unsigned long query[20];
+	char msg[0xf8];
+	char text[0x200];
+	struct hand_s* hdl;
+	struct entry_s* found;
+	int dlg;
+	int ok;
+	int cancel;
+	int selected;
+	int r;
+	int i;
+	int denied;
+	unsigned char* pe;
+	struct f8_s f;
 
-    memset(query, 0, sizeof(query));
-    memset(query + 7, 0xff, 8 * sizeof(*query));
-    query[0] = 1;
-    query[1] = 0x400;
-    query[4] = 6;
-    hdl = (struct hand_s*) d2_OpenTargetPicker((char*) query, d2_AlternLassenTitleTextId, 0, 0);
-    if (hdl == 0) {
-        d3_EndCameraAndUiMode();
-        return;
-    }
-    d2_InitPlayerBar((int) entity, 0);
-    dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
-    d2_SetOverlayAnimation(0, 0);
-    d2_CenterDialogWindows(dlg);
-    d2_SetForm(dlg, 0);
-    d2_InitWindowBounds(dword_772514);
-    d2_SetForm(dlg, 1);
-    io_AppendText(0x40a4, 0x40a3, *(unsigned short*) hdl, 4);
-    d2_SetForm(dlg, 2);
-    r = io_AppendText(0x40a5);
-    ok = d2_GetWindowListItem(dlg, 2, r);
-    cancel = d2_GetWindowListItem(dlg, 2, r + 1);
-    dword_100f1dc = -1;
-    do {
-        if (dword_14ce8e0 != 0) {
-            dword_774654 = 1;
-        } else if (dword_100f1dc != -1) {
-            if (dword_67d370 == ok) {
-                denied = 0;
-                found = 0;
-                r = d2_CheckActionBlocker((int) gm_EntitySlotTable + word_774970 * 0x21c, 4);
-                if (r == 0) {
-                    denied = 1;
-                }
-                i = 0;
-                pe = byte_7f4e28;
-                do {
-                    if (*pe != 0) {
-                        found = (struct entry_s*) ((int) gm_EntitySlotTable + i * 0x21c);
-                        break;
-                    }
-                    i++;
-                    pe += 0x21c;
-                } while ((int) pe < ((int) g_entity_base + 0x188));
-                if (denied == 0) {
-                    if (found == 0) {
-                        d2_ShowModalMessageBox((char*) dword_14b556c, 0);
-                    } else {
-                        memset(msg, 0, sizeof(msg));
-                        msg[4] = 0x89;
-                        msg[0x36] = 1;
-                        ((HE_MESSAGE_89*) msg)->f_64 = 4;
-                        ((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
-                        ((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity + 1);
-                        ((HE_MESSAGE_HEADER*) msg)->f_28 = dword_7f4c00;
-                        ((HE_MESSAGE_HEADER*) msg)->f_30 = dword_7f4c08;
-                        ((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = dword_7f4c04;
-                        ((HE_MESSAGE_89*) msg)->f_60 = *(int*) (found->data + 4);
-                        ((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (found->data + 4);
-                        ((HE_MESSAGE_89*) msg)->f_5c = *(int*) (hdl->pad + 4);
-                        ((HE_MESSAGE_HEADER*) msg)->f_34.u16 = word_7f4c0c;
-                        if (hdl->a170 != 0) {
-                            ((HE_MESSAGE_89*) msg)->f_58 = *(int*) ((char*) hdl->a170 + 1);
-                        } else if (hdl->a16c != 0) {
-                            ((HE_MESSAGE_89*) msg)->f_58 = *(int*) ((char*) hdl->a16c + 1);
-                        } else {
-                            selected = -1;
-                            f.mask = 0x7b4c4a0;
-                            f.b = 0;
-                            ((int (*)(unsigned short*, int, struct f8_s, int, float, int*)) ai_FindEntityInFavorRange)((unsigned short*) ((int) gm_EntitySlotTable + word_774970 * 0x21c),
-                                0, f, 0, 100.0f, &selected);
-                            ((HE_MESSAGE_89*) msg)->f_58 = selected;
-                        }
-                        r = cm_SendCopyEntityData(msg);
-                        while (r != -1 && sub_4c4450(r) == 0) {
-                            main_RunFrameLoop(0, 0x20007);
-                        }
-                        dword_7e46ac = 0x677c7;
-                        io_FormatTextBuffer(text, 0x40a7, *(unsigned short*) found->data);
-                        d2_ShowModalMessageBox(text, 0);
-                        dword_774654 = 1;
-                    }
-                }
-            } else if (dword_67d370 == cancel) {
-                dword_774654 = 1;
-            }
-        }
-    } while (main_RunFrameLoop((int) d2_RunAlternLassenDialog, 0x677c7) != 0);
-    d2_DestroyForm(dlg);
-    d2_RestoreHudAfterDialog();
-    sv_ClearObjectSelection();
-    d3_EndCameraAndUiMode();
+	memset(query, 0, sizeof(query));
+	memset(query + 7, 0xff, 8 * sizeof(*query));
+	query[0] = 1;
+	query[1] = 0x400;
+	query[4] = 6;
+	hdl = (struct hand_s*) d2_OpenTargetPicker((char*) query, d2_AlternLassenTitleTextId, 0, 0);
+	if (hdl == 0) {
+		d3_EndCameraAndUiMode();
+		return;
+	}
+	d2_InitPlayerBar((int) entity, 0);
+	dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
+	d2_SetOverlayAnimation(0, 0);
+	d2_CenterDialogWindows(dlg);
+	d2_SetForm(dlg, 0);
+	d2_InitWindowBounds(dword_772514);
+	d2_SetForm(dlg, 1);
+	io_AppendText(0x40a4, 0x40a3, *(unsigned short*) hdl, 4);
+	d2_SetForm(dlg, 2);
+	r = io_AppendText(0x40a5);
+	ok = d2_GetWindowListItem(dlg, 2, r);
+	cancel = d2_GetWindowListItem(dlg, 2, r + 1);
+	dword_100f1dc = -1;
+	do {
+		if (dword_14ce8e0 != 0) {
+			dword_774654 = 1;
+		}
+		else if (dword_100f1dc != -1) {
+			if (dword_67d370 == ok) {
+				denied = 0;
+				found = 0;
+				r = d2_CheckActionBlocker((int) gm_EntitySlotTable + word_774970 * 0x21c, 4);
+				if (r == 0) {
+					denied = 1;
+				}
+				i = 0;
+				pe = byte_7f4e28;
+				do {
+					if (*pe != 0) {
+						found = (struct entry_s*) ((int) gm_EntitySlotTable + i * 0x21c);
+						break;
+					}
+					i++;
+					pe += 0x21c;
+				} while ((int) pe < ((int) g_entity_base + 0x188));
+				if (denied == 0) {
+					if (found == 0) {
+						d2_ShowModalMessageBox((char*) dword_14b556c, 0);
+					}
+					else {
+						memset(msg, 0, sizeof(msg));
+						msg[4] = 0x89;
+						msg[0x36] = 1;
+						((HE_MESSAGE_89*) msg)->f_64 = 4;
+						((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+							*(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
+						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity + 1);
+						((HE_MESSAGE_HEADER*) msg)->f_28 = dword_7f4c00;
+						((HE_MESSAGE_HEADER*) msg)->f_30 = dword_7f4c04;
+						((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = dword_7f4c08;
+						((HE_MESSAGE_89*) msg)->f_60 = *(int*) (found->data + 4);
+						((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (found->data + 4);
+						pe = (unsigned char*) hdl->a170;
+						((HE_MESSAGE_HEADER*) msg)->f_34.u16 = word_7f4c0c;
+						((HE_MESSAGE_89*) msg)->f_5c = *(int*) (hdl->pad + 4);
+						if (pe != 0) {
+							((HE_MESSAGE_89*) msg)->f_58 = *(int*) (pe + 1);
+						}
+						else if (hdl->a16c != 0) {
+							((HE_MESSAGE_89*) msg)->f_58 = *(int*) ((char*) hdl->a16c + 1);
+						}
+						else {
+							selected = -1;
+							f.mask = 0x7b4c4a0;
+							f.b = 0;
+							((int (*)(unsigned short*, int, struct f8_s, int, float, int*)) ai_FindEntityInFavorRange)(
+								(unsigned short*) ((int) gm_EntitySlotTable + word_774970 * 0x21c),
+								0,
+								f,
+								0,
+								100.0f,
+								&selected
+							);
+							((HE_MESSAGE_89*) msg)->f_58 = selected;
+						}
+						r = cm_SendCopyEntityData(msg);
+						while (r != -1 && sub_4c4450(r) == 0) {
+							main_RunFrameLoop(0, 0x20007);
+						}
+						dword_7e46ac = 0x677c7;
+						io_FormatTextBuffer(text, 0x40a7, *(unsigned short*) found->data);
+						d2_ShowModalMessageBox(text, 0);
+						dword_774654 = 1;
+					}
+				}
+			}
+			else if (dword_67d370 == cancel) {
+				dword_774654 = 1;
+			}
+		}
+	} while (main_RunFrameLoop((int) d2_RunAlternLassenDialog, 0x677c7) != 0);
+	d2_DestroyForm(dlg);
+	d2_RestoreHudAfterDialog();
+	sv_ClearObjectSelection();
+	d3_EndCameraAndUiMode();
 }

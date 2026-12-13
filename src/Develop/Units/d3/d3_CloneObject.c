@@ -37,71 +37,106 @@ void d3_SetObjectRotation(char* o, int* v);
 /* ADDRESS: GOLD 0x0043d180 */
 char* d3_CloneObject(char* object)
 {
+	Obj* volatile holder[1];
 	Obj* src;
-	Obj* o;
+	volatile Obj* o;
 	Obj* r;
-	unsigned char* p;
+	volatile unsigned char* volatile p;
+	int* volatile pa[1];
+	int* volatile pc[1];
 
-	src = (Obj*)object;
+	src = (Obj*) object;
 	r = 0;
 	if (src) {
-	o = m_alloc(0x228, str_d3_CloneObject);
-	if (*(int*) ((char*) src + 0x218) >= 5) {
-		o->light = m_alloc(0x1ac, str_d3_CloneObject_lightinfo);
-	}
-	d3_InitSceneObject((char*)o);
-	strcpy(o->name, src->name);
-	*(unsigned short*)(o->name + strlen(o->name)) = *(unsigned short*)0x5fa650;
-	o->a.v[0] = src->a.v[0];
-	o->a.v[1] = src->a.v[1];
-	o->a.v[2] = src->a.v[2];
-	o->a.v[3] = src->a.v[3];
-	o->a.v[4] = src->a.v[4];
-	o->a.v[5] = src->a.v[5];
-	o->a.v[6] = src->a.v[6];
-	o->a.v[7] = src->a.v[7];
-	o->c.v[0] = src->c.v[0];
-	o->c.v[1] = src->c.v[1];
-	o->c.v[2] = src->c.v[2];
-	o->c.v[3] = src->c.v[3];
-	o->c.v[4] = src->c.v[4];
-	o->c.v[5] = src->c.v[5];
-	o->b.v[0] = src->b.v[0];
-	o->b.v[1] = src->b.v[1];
-	o->b.v[2] = src->b.v[2];
-	o->b.v[3] = src->b.v[3];
-	o->b.v[4] = src->b.v[4];
-	o->b.v[5] = src->b.v[5];
-	o->f1d0 = 0;
-	o->f1cc = 0;
-	if (src->light) memcpy(o->light, src->light, 0x188);
-	memcpy(o->body, src->body, 0xf0);
-	{
-        p = o->flags;
-        memcpy(p, src->flags, 0x18);
-    }
-	if (src->ext) {
-		d3_AddObjectDrawData((char*)o);
-		*(int*) (o->ext + 0x954) = *(int*) (src->ext + 0x954);
-		*(int*) (o->ext + 0x958) = *(int*) (src->ext + 0x958);
-		if (*(unsigned char*) (src->ext + 0x96c) > 0) {
-			((void (*)(char*, int, int))0x44cbb0)((char*)o, 0, *(int*)(src->ext + 0x104));
+		o = m_alloc(0x228, str_d3_CloneObject);
+		holder[0] = o;
+		if (*(int*) ((char*) src + 0x218) >= 5) {
+			o->light = m_alloc(0x1ac, str_d3_CloneObject_lightinfo);
 		}
-	}
-	{
-		unsigned char a;
-		unsigned char b;
+		d3_InitSceneObject((char*) o);
+		strcpy(o->name, src->name);
+		strcat(o->name, "_");
+		pa[0] = (int*) &o->a;
+		o->a.v[0] = src->a.v[0];
+		o->a.v[1] = src->a.v[1];
+		o->a.v[2] = src->a.v[2];
+		o->a.v[3] = src->a.v[3];
+		o->a.v[4] = src->a.v[4];
+		o->a.v[5] = src->a.v[5];
+		o->a.v[6] = src->a.v[6];
+		o->a.v[7] = src->a.v[7];
+		pc[0] = (int*) &o->c;
+		o->c.v[0] = src->c.v[0];
+		o->c.v[1] = src->c.v[1];
+		o->c.v[2] = src->c.v[2];
+		o->c.v[3] = src->c.v[3];
+		o->c.v[4] = src->c.v[4];
+		o->c.v[5] = src->c.v[5];
+		o->b.v[0] = src->b.v[0];
+		o->b.v[1] = src->b.v[1];
+		o->b.v[2] = src->b.v[2];
+		o->b.v[3] = src->b.v[3];
+		o->b.v[4] = src->b.v[4];
+		o->b.v[5] = src->b.v[5];
+		o->f1d0 = 0;
+		o->f1cc = 0;
+		if (src->light) {
+			volatile char* d;
+			volatile char* s;
+			volatile int n;
+			n = 0x188;
+			s = src->light;
+			d = o->light;
+			memcpy((void*) d, (void*) s, n);
+			o = holder[0];
+		}
+		{
+			volatile char* d;
+			volatile char* s;
+			volatile int n;
+			n = 0xf0;
+			s = src->body;
+			d = o->body;
+			memcpy((void*) d, (void*) s, n);
+			o = holder[0];
+			src = (Obj*) object;
+		}
+		{
+			volatile char* d;
+			volatile char* s;
+			volatile int n;
+			n = 0x18;
+			s = src->flags;
+			d = (char*) (p = o->flags);
+			memcpy((void*) d, (void*) s, n);
+			o = holder[0];
+			src = (Obj*) object;
+		}
+		if (src->ext) {
+			d3_AddObjectDrawData((char*) o);
+			*(int*) (o->ext + 0x954) = *(int*) (src->ext + 0x954);
+			*(int*) (o->ext + 0x958) = *(int*) (src->ext + 0x958);
+			if (*(unsigned char*) (src->ext + 0x96c) > 0) {
+				((void (*)(char*, int, int)) 0x44cbb0)((char*) o, 0, *(int*) (src->ext + 0x104));
+			}
+		}
+		{
+			unsigned char a;
+			unsigned char b;
 
-		a = p[0];
-		b = o->flags[1];
-		o->flags[1] = b & 0x9f;
-		p[0] = (a & 0xfc) | 4;
+			a = p[0];
+			b = o->flags[1];
+			a &= 0xfc;
+			b &= 0x9f;
+			a |= 4;
+			o->flags[1] = b;
+			p[0] = a;
+		}
+		d3_SetNodePosition((char*) o, pa[0]);
+		d3_SetObjectRotation((char*) o, pc[0]);
+		r = o;
 	}
-	d3_SetNodePosition((char*)o, (int*)&o->a);
-	d3_SetObjectRotation((char*)o, (int*)&o->c);
-	r = o;
-	}
-	return (char*)r;
+	return (char*) r;
 }
 
 #else
