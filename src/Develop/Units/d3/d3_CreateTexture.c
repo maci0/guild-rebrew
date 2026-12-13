@@ -61,7 +61,7 @@ int* d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colo
 	p[0x12] = -1;
 	b = ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
 	((unsigned char*) p)[0x56] = (((((unsigned char*) p)[0x56] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x56]);
-	((unsigned char*) p)[0x54] = ((((((noMipmaps == 0) << 2) ^ b) & 4) ^ b));
+	((unsigned char*) p)[0x54] = (((((noMipmaps == 0) * 4) ^ b) & 4) ^ b);
 	CREATE_TEXTURE_COUNT++;
 	d3_CreateTextureSurface((char*) p, format, mipFlag);
 	return p;

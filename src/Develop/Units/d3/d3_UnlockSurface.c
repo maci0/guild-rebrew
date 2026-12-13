@@ -82,8 +82,8 @@ void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
 	stride = *(int*) 0x14661a0;
 	*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
 	if (dx > dy) {
-		increment = (dy - dx) * 2;
 		error = dy * 2 - dx;
+		increment = (dy - dx) * 2;
 		do {
 			x += stepX;
 			if (error >= 0) {

@@ -65,8 +65,8 @@ int d3_UpdateMineExplosions(void)
 			count++;
 			if ((*(unsigned char*) (p->d + 0x2d) & 0x20) != 0) {
 				*(int*) &position[3] = 0;
-				position[1] = -90.0f;
 				position[0] = -243.0f;
+				position[1] = -90.0f;
 				position[2] = 190.0f;
 				v7[0] = -50.0f;
 				v7[1] = 0.0f;

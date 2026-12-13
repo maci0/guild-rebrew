@@ -125,7 +125,10 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 	v13 = (unsigned int*) ADDR_778DD0;
 	do {
 		v9 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, *(v13 - 12));
-		if (v9) {
+		if (!v9) {
+			v13[-12] = 0;
+		}
+		else {
 			v2 = *(unsigned short*) v3;
 			if (v2 == 0x1db || v2 == 0x1dc) {
 				v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), *v9);
@@ -140,9 +143,6 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
 				v13[0] = gm_GetMsgField(v3, (char*) v9);
 				*(v13 + 1) = gm_GetStorageSlotCapacity(v3, *v9);
 			}
-		}
-		else {
-			v13[-12] = 0;
 		}
 		v13 = &v13[0xe];
 	} while ((int) v13 < ADDR_779150);

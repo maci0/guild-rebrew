@@ -93,7 +93,7 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 			gm_AddTime(&a, ACTION_CLOCK.a * 24 + (unsigned short) h, 0, 0);
 			gm_AddTime(&a, -(unsigned short) h - d * 24, 0, 0);
 			*out = a;
-			return v / num;
+			return (v / num);
 		}
 	}
 	return 1.0f;

@@ -86,8 +86,8 @@ void d2_FinishHistoryMissionDialog(int flags)
 		main_ExitToGameLoop(flags);
 	} else {
 		gm_AllocMissionJob(ent->entity_id, r, 1);
-		m.id = ent->entity_id;
 		m.x10 = 0;
+		m.id = ent->entity_id;
 		h = cm_RequestSysMessage(10, &m);
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();

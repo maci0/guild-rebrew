@@ -75,7 +75,7 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 								}
 								else {
 									sc = *(int*) ((char*) goodsPlan + 0x40) >> 1;
-									if (sc < 1) {
+									if (sc <= 0) {
 										sc = 1;
 									}
 									w = *(unsigned short*) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]] +

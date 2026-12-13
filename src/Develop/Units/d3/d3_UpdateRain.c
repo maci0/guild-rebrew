@@ -86,7 +86,10 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	self->x = *(float*) (d3_ActiveCamera + 0x84);
 	{
 		float camY;
-		camY = *(float*) (d3_ActiveCamera + 0x88);
+		{
+			float camYVal = *(float*) (d3_ActiveCamera + 0x88);
+			camY = camYVal;
+		}
 		self->y = camY;
 	}
 	self->z = *(float*) (d3_ActiveCamera + 0x8c);

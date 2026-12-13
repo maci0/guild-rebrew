@@ -61,7 +61,6 @@ int d3_BuildShadowPatchFromHeightGrid(
 	int height;
 	int h0;
 	int h1;
-	int h2;
 	int h3;
 	int th;
 	int wp;
@@ -144,8 +143,8 @@ int d3_BuildShadowPatchFromHeightGrid(
 			do {
 				h0 = *(unsigned char*) (base + (rect[2] + i) * stride + rect[0] + j);
 				h1 = *(unsigned char*) (base + (rect[2] + i) * stride + rect[0] + j + 1);
-				h2 = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j);
-				if (abs(h0 - h1) <= th && abs(h0 - h2) <= th && abs(h1 - h2) <= th) {
+				y = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j);
+				if (abs(h0 - h1) <= th && abs(h0 - y) <= th && abs(h1 - y) <= th) {
 					((unsigned short*) idxs)[0] = (i * wp + j);
 					((unsigned short*) idxs)[1] = (i * wp + j + 1);
 					((unsigned short*) idxs)[2] = ((i + 1) * wp + j);
@@ -153,7 +152,7 @@ int d3_BuildShadowPatchFromHeightGrid(
 					count++;
 				}
 				h3 = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j + 1);
-				if (abs(h3 - h1) <= th && abs(h3 - h2) <= th && abs(h1 - h2) <= th) {
+				if (abs(h3 - h1) <= th && abs(h3 - y) <= th && abs(h1 - y) <= th) {
 					((unsigned short*) idxs)[0] = (i * wp + j + 1);
 					((unsigned short*) idxs)[1] = ((i + 1) * wp + j + 1);
 					((unsigned short*) idxs)[2] = ((i + 1) * wp + j);

@@ -87,8 +87,8 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	*(int*) (msg + 0x58) = ((BUILDING_RECORD*) esi)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	msg[4] = 0x76;
-	*(short*) (msg + 0x6e) = 0x177;
 	msg[0x36] = 0xa;
+	*(short*) (msg + 0x6e) = 0x177;
 	cm_SendCopyEntityData(msg);
 	cm_BeginPacketFieldDelta(*(int*) action, *(int*) (*(int*) action + 2));
 	h = *(short*) action;

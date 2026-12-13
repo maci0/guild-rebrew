@@ -83,13 +83,13 @@ int sb_InitializeVoicePlayback(int* voice, int fade_in, int limit)
 		result = -1;
 		goto done;
 	}
-	if (fade_in != 0) {
+	if (fade_in == 0) {
+		msx_SetSampleVolume(*voice, voice[9]);
+	} else {
 		voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4
 			+ gm_GameTicks;
 		voice[5] |= 1;
 		msx_SetSampleVolume(*voice, 0);
-	} else {
-		msx_SetSampleVolume(*voice, voice[9]);
 	}
 	msx_SetSamplePan(*voice, voice[10]);
 	if ((*(unsigned char*) ((char*) voice + 0x14) & 4) == 0 && limit != 0) {

@@ -166,8 +166,8 @@ void gv_UpdateGraveyardPlots(char* entity)
 						result
 					);
 					n++;
-					count++;
 					total += out;
+					count++;
 					continue;
 				}
 				handle = gv_SendSetGraveOwner(

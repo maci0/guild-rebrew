@@ -301,7 +301,7 @@ predict:
 		if (*(int*) ((char*) d3_ActiveScene + 0xb0) != 0) {
 			ent = *(char**) ((char*) d3_ActiveScene + 0xb0);
 			t = *(float*) ent + flt_20_0 * *(float*) (ent + 0x10);
-			if (v.x < t) {
+			if (t > v.x) {
 				v.x = t;
 			}
 			else {

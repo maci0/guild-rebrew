@@ -174,8 +174,8 @@ void d2_UpdateSceneTooltip(void)
 		d2_SceneTooltipFormId = tooltipWindow;
 	after_store:
 		if (tooltipWindow != -1) {
-			*(int*) ADDR_6A99EC = v3;
 			*(int*) ADDR_6A99F0 = *(int*) (tooltipWindow * D2_FORM_STRIDE + (unsigned long) &d2_FormPageWindows);
+			*(int*) ADDR_6A99EC = v3;
 			if (io_MiddleButtonHeld != 0) {
 				CursorOsBypass = 0;
 			}

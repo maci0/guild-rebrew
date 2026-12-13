@@ -7,6 +7,7 @@ extern unsigned int g_fb9080;
 extern int g_fb91b4;
 extern int g_fb907c;
 extern void* g_633f08;
+extern unsigned int d3_CurrentTick;
 /* ADDRESS: GOLD 0x0045f600 */
 void d3_InitSurfaceCache(unsigned int capacity)
 {
@@ -111,7 +112,7 @@ void d3_EvictOrCacheSurface(void* tex)
 
 	count = g_fb9080;
 	if (g_fb907c == count) {
-		oldestTime = *(unsigned int*) 0x63343c;
+		oldestTime = d3_CurrentTick;
 		bestSlot = 0;
 		slot = (unsigned int*) g_633f08;
 		if (count > 0) {

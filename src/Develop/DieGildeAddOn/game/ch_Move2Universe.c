@@ -101,8 +101,8 @@ void ch_Move2Universe(char* a0)
 			}
 			else {
 				*(int*) name = *(int*) MOVE_DEFAULT_NAME;
-				*(int*) (name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
 				*(int*) (name + 8) = *(int*) ((char*) MOVE_DEFAULT_NAME + 8);
+				*(int*) (name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
 				*(short*) (name + 12) = *(short*) ((char*) MOVE_DEFAULT_NAME + 12);
 			}
 			p = d3_FindSceneObject(0, 0x100, 0, name);
