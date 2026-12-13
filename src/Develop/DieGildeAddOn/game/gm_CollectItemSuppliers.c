@@ -54,11 +54,11 @@ int gm_CollectItemSuppliers(int itemId)
 	if (!lpGebaeudePROT) {
 		return 1;
 	}
-	*(int*) ADDR_86805C = 0;
-	n = 0x58;
+	count = 0;
+	*(int*) ADDR_86805C = count;
 	p = (char*) g_entity_ptr;
+	n = 0x58;
 	do {
-		v5 = itemId;
 		if (*p) {
 			v4 = 0;
 			count = *(int*) ADDR_86805C * 0x18;
@@ -66,26 +66,26 @@ int gm_CollectItemSuppliers(int itemId)
 			*(int*) (count + ADDR_868C48) = 0;
 			*(int*) (count + ADDR_868C54) = 0;
 			if (p == gm_MarketEntity) {
-				v6 = gm_FindCityItemHolder(itemId);
+				v5 = itemId;
+				v6 = gm_FindCityItemHolder(v5);
 				if (v6) {
-					v7 = gm_QueryEntities(*(int*) (v6 + 0x14), 1, 0, v5);
+					v7 = gm_QueryEntities(*(int*) (v6 + 0x14), 1, v4, itemId);
 					if (v7) {
 						count = *(int*) ADDR_86805C * 0x18;
 						*(char**) (count + ADDR_868C40) = p;
 						*(int*) (count + ADDR_868C44) = v6;
 						*(void**) (count + ADDR_868C48) = (void*) v7;
-						v3 = *(unsigned short*) v7;
-add:
-						v8 = gm_GetStorageSlotCapacity(v6, v3);
-						v9 = gm_GetMsgField(v6, v7);
-						t = *(int*) (v7 + 0x1c);
-						v9 = v9 - ((unsigned int) (v8 * t) >> 2);
-						*(int*) (*(int*) ADDR_86805C * 0x18 + ADDR_868C4C) = v9;
+						v9 = gm_GetMsgField(v6, v7) -
+							 ((unsigned int) (gm_GetStorageSlotCapacity(v6, *(unsigned short*) v7) * *(int*) (v7 + 0x1c)
+							  ) >>
+							  2);
+						count = *(int*) ADDR_86805C;
+						((int*) ADDR_868C40)[count * 6 + 3] = v9;
 						if (v9 < 0) {
 							v9 = 0;
+							((int*) ADDR_868C40)[count * 6 + 3] = v9;
 						}
-						*(int*) (*(int*) ADDR_86805C * 0x18 + ADDR_868C4C) = v9;
-						*(int*) ADDR_86805C = *(int*) ADDR_86805C + 1;
+						*(int*) ADDR_86805C = count + 1;
 					}
 				}
 			}
@@ -95,8 +95,9 @@ add:
 					v7 = gm_QueryEntities(*(int*) (v7 + 0x14), 1, 0, itemId);
 					if (v7) {
 						v4 = 1;
-						*(char**) (*(int*) ADDR_86805C * 0x18 + ADDR_868C40) = p;
-						*(int*) (*(int*) ADDR_86805C * 0x18 + ADDR_868C54) = 1;
+						count = *(int*) ADDR_86805C * 0x18;
+						*(char**) (count + ADDR_868C40) = p;
+						*(int*) (count + ADDR_868C54) = 1;
 					}
 				}
 				v6 = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x2a);
@@ -107,55 +108,57 @@ add:
 						*(char**) (count + ADDR_868C40) = p;
 						*(int*) (count + ADDR_868C44) = v6;
 						*(void**) (count + ADDR_868C48) = (void*) v7;
-						v3 = *(unsigned short*) v7;
-						goto add;
+						v9 = gm_GetMsgField(v6, v7) -
+							 ((unsigned int) (gm_GetStorageSlotCapacity(v6, *(unsigned short*) v7) * *(int*) (v7 + 0x1c)
+							  ) >>
+							  2);
+						count = *(int*) ADDR_86805C;
+						((int*) ADDR_868C40)[count * 6 + 3] = v9;
+						if (v9 < 0) {
+							v9 = 0;
+							((int*) ADDR_868C40)[count * 6 + 3] = v9;
+						}
+						*(int*) ADDR_86805C = count + 1;
+						goto done;
 					}
 				}
 				if (v4) {
 					*(int*) ADDR_86805C = *(int*) ADDR_86805C + 1;
 				}
 			}
+			goto done;
+		done:
+			v5 = 0;
 		}
 		p += 0xa9;
-		n--;
-		if (!n) {
-			break;
-		}
-	} while (1);
+	} while (--n);
 	v6 = 0;
-	if (*(int*) ADDR_86805C > 0) {
+	count = *(int*) ADDR_86805C;
+	if (count > 0) {
 		p = (char*) ADDR_868C50;
 		do {
 			f = gm_GetSeasonPrice(itemId, gm_ActiveTownIndex);
+			count = *(int*) ADDR_86805C;
 			v6++;
 			*(float*) p = f * *(float*) (*(int*) (p - 0x10) + 0x49);
 			p += 0x18;
-		} while (v6 < *(int*) ADDR_86805C);
+		} while (v6 < count);
 	}
 	count = *(int*) ADDR_86805C;
-	if (count <= 0) {
-		goto fail_0;
-	}
-	v4 = 1;
-	v5 = 0;
-	do {
-		if (v4 < count) {
-			v7 = v5 + ADDR_868C58;
-			n = count - v4;
-			do {
-				if (*(float*) (v5 + ADDR_868C50) < *(float*) (v7 + 0x10)) {
-					memcpy(tmp, (void*) (v5 + ADDR_868C40), 0x18);
-					memcpy((void*) (v5 + ADDR_868C40), (void*) v7, 0x18);
-					memcpy((void*) v7, tmp, 0x18);
+	if (count > 0) {
+		for (v4 = 1, v5 = 0; v4 - 1 < count; v4++, v5 += 0x18) {
+			if (v4 < count) {
+				v7 = v5 + ADDR_868C58;
+				for (n = count - v4; n; n--) {
+					if (*(float*) (v7 + 0x10) > *(float*) (v5 + ADDR_868C50)) {
+						memcpy(tmp, (void*) (v5 + ADDR_868C40), 0x18);
+						memcpy((void*) (v5 + ADDR_868C40), (void*) v7, 0x18);
+						memcpy((void*) v7, tmp, 0x18);
+					}
+					v7 += 0x18;
 				}
-				v7 += 0x18;
-				n--;
-			} while (n);
+			}
 		}
-		v4++;
-		v5 += 0x18;
-	} while (v4 - 1 < count);
-	goto fail_0;
-fail_0:
+	}
 	return 0;
 }

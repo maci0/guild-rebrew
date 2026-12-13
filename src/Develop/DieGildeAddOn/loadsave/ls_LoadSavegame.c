@@ -91,16 +91,20 @@ int ls_LoadSavegame(char* cpath)
 {
 	void* stream;
 	int version;
+	int zero;
+	int i;
+	char c;
 
 	stream = vfs_Tfopen(cpath, str_rb, vfs_RootDir);
+	zero = 0;
 	if (stream == 0) {
 		return 0;
 	}
 	gm_KillAllSpieler();
 	ch_ClearCharacters();
-	gm_CityEntity = 0;
-	gm_RichterKatholisch = 0;
-	gm_RichterEvangelisch = 0;
+	gm_CityEntity = zero;
+	gm_RichterKatholisch = zero;
+	gm_RichterEvangelisch = zero;
 	d3_ClearAllSceneContexts();
 	if (ls_LoadSavegameHeader(stream, g_7f39c0) == 0) {
 		CloseVfsStream(stream);
@@ -111,14 +115,14 @@ int ls_LoadSavegame(char* cpath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&g_773d68, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, stream) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&g_773d68, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, stream) == 0 ||
+		ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -135,7 +139,8 @@ int ls_LoadSavegame(char* cpath)
 	}
 	if (ls_SaveVersion >= 0x1003d) {
 		ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, stream);
-	} else {
+	}
+	else {
 		cm_LastCrimeId = 1000000;
 	}
 	if (ls_LoadExistingEntities(stream) == 0) {
@@ -158,7 +163,8 @@ int ls_LoadSavegame(char* cpath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10045 && amt_fio_LoadAemter(stream, ls_SaveVersion) == 0) {
+	version = ls_SaveVersion;
+	if (version >= 0x10045 && amt_fio_LoadAemter(stream, version) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -168,15 +174,16 @@ int ls_LoadSavegame(char* cpath)
 	}
 	if (g_7f39c0[4] & 2) {
 		CloseVfsStream(stream);
-		gm_RichterKatholisch = 0;
-		gm_RichterEvangelisch = 0;
+		gm_RichterKatholisch = zero;
+		gm_RichterEvangelisch = zero;
 		if (gm_RebuildLoadedReferences() == 0) {
 			CloseVfsStream(stream);
 			return 0;
 		}
 		return 1;
 	}
-	if (ls_SaveVersion < 0x10045 && amt_fio_LoadAemter(stream, ls_SaveVersion) == 0) {
+	version = ls_SaveVersion;
+	if (version < 0x10045 && amt_fio_LoadAemter(stream, version) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -221,13 +228,13 @@ int ls_LoadSavegame(char* cpath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	d3_SelectSceneContext(0, 1);
+	d3_SelectSceneContext(zero, 1);
 	d3_RebuildWorldScene();
 	d3_RebuildSceneQuadtree();
 	if (ls_LoadCharacter(stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		cm_LoadBuf = zero;
 		return 0;
 	}
 	gm_RichterKatholisch = gm_LookupEntityRecordById((int) gm_RichterKatholisch);
@@ -235,37 +242,37 @@ int ls_LoadSavegame(char* cpath)
 	if (ls_LoadMissionJobs(stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		cm_LoadBuf = zero;
 		return 0;
 	}
 	if (ls_SaveVersion >= 0x10029 && ls_LoadSlot779d00(stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		cm_LoadBuf = zero;
 		return 0;
 	}
 	if (ls_SaveVersion >= 0x10047 && ls_LoadList774a78(stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		cm_LoadBuf = zero;
 		return 0;
 	}
 	if (ls_SaveVersion >= 0x10049 && ls_LoadAlchemyDrawSlots(stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		cm_LoadBuf = zero;
 		return 0;
 	}
 	if (ls_SaveVersion >= 0x10052 && ls_LoadHighOfficeTargets(stream, ls_SaveVersion) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		cm_LoadBuf = zero;
 		return 0;
 	}
 	if (ls_SaveVersion >= 0x10053 && ls_LoadRoutePoints((int) stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		cm_LoadBuf = zero;
 		return 0;
 	}
 	CloseVfsStream(stream);
@@ -273,6 +280,11 @@ int ls_LoadSavegame(char* cpath)
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
 	d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
-	strcpy(ls_CurrentSaveTitle, g_7f3a5c);
+	i = 0;
+	do {
+		c = g_7f3a5c[i];
+		ls_CurrentSaveTitle[i] = c;
+		i++;
+	} while (c);
 	return 1;
 }

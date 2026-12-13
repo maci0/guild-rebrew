@@ -71,7 +71,7 @@ void sv_ClearObjectSelection(void);
 int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 {
 	int cnt;
-	int ret;
+	volatile int ret;
 	ObjMsg msg;
 	char buf_a[0x100];
 	char buf_b[0x400];
@@ -89,16 +89,18 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 
 	cnt = 0;
 	ret = 0;
+	rec = 0;
 	if (obj != 0 && *(unsigned short*) (obj + 0x27) != 0xffff) {
 		if (he_HasNoActiveAction0x62(obj) == 0) {
 			io_FormatTextBuffer(buf_b, 0x1a92, *(unsigned short*) (obj + 0x27), obj);
 			d2_ShowModalMessageBox(buf_b, 0);
-		} else {
-			rec = 0;
+		}
+		else {
 			n = 0;
 			if (d2_VisitedBuilding) {
 				rec = d2_VisitedBuilding;
-			} else if (d2_InteriorBuilding) {
+			}
+			else if (d2_InteriorBuilding) {
 				rec = d2_InteriorBuilding;
 			}
 			typerec = &((TypeRec*) lpGebaeudePROT)[d2_VisitedBuilding[0]];
@@ -126,7 +128,8 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 			if (n >= (typerec->maxcount * 2)) {
 				io_FormatTextBuffer(buf_a, 0x19fa, n, d2_VisitedBuilding);
 				d2_ShowModalMessageBox(buf_a, 0);
-			} else {
+			}
+			else {
 				ent = &gm_EntitySlotTable[*(unsigned short*) (obj + 0x27)];
 				dlg = d2_LoadForm(0, 0, s_6ab1b8);
 				d2_CenterDialogWindows((int) dlg);
@@ -145,9 +148,9 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 							for (i = 0; i < 8; i = i + 1) {
 								msg.ids[i] = -1;
 							}
+							msg.owner = *((int*) (obj + 1));
 							msg.type = 0x40;
 							msg.flag = 1;
-							msg.owner = *((int*) (obj + 1));
 							msg.value = gm_EntitySlotTable[gm_LocalPlayerSlot].field4;
 							msg.owner2 = *((int*) (d2_VisitedBuilding + 1));
 							t = (char*) &gm_EntitySlotTable[0].field4;
@@ -166,12 +169,13 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 								cm_SendCopyEntityData(&msg);
 								ret = 1;
 								d3snd_PlayWorkerOrderVoice();
-								d2_DialogCloseRequested = 1;
-							} else {
-								d2_ShowModalMessageBox((char*) g_14abc98, 0);
-								d2_DialogCloseRequested = 1;
 							}
-						} else if (d2_CurrentElementId == r1) {
+							else {
+								d2_ShowModalMessageBox((char*) g_14abc98, 0);
+							}
+							d2_DialogCloseRequested = 1;
+						}
+						else if (d2_CurrentElementId == r1) {
 							d2_DialogCloseRequested = 1;
 						}
 					}

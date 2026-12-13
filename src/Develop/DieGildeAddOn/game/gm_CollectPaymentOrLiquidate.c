@@ -32,6 +32,7 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 	BUILDING_RECORD* ent;
 	OBJECT_INSTANCE* obj;
 	OBJECT_INSTANCE* sub;
+	OBJECT_PROTOTYPE* prot;
 	int cat;
 	int amount;
 	int remaining;
@@ -71,23 +72,22 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 				if (obj != 0) {
 					sub = gm_QueryEntities(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
-						if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x17 &&
-							(*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) != 0x25) {
+						prot = &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16];
+						if (prot->kind != 0x17 && prot->kind != 0x25) {
 							div = (gm_GetSeasonPrice(sub->type.u16, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;
 								if (amount <= 1) {
 									amount = 1;
 								}
-								if (gm_GetMsgField(obj, sub) <= amount) {
+								if (amount >= gm_GetMsgField(obj, sub)) {
 									amount = gm_GetMsgField(obj, sub);
 								}
 								cm_SendSellObjekt(-1, obj->entity_id.s32, sub->type.u16, amount, gm_ActiveTownIndex, 0);
-								div *= amount;
-								total += div;
-								remaining -= div;
-								written += div;
-								if (div != 0) {
+								remaining -= amount * div;
+								total += amount * div;
+								written += amount * div;
+								if (amount * div != 0) {
 									found = 0;
 								}
 							}
@@ -119,23 +119,22 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 				if (obj != 0) {
 					sub = gm_QueryEntities(obj->children, 1, 5);
 					while (sub != 0 && remaining > 0) {
-						if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x17 ||
-							(*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16].kind) == 0x25) {
+						prot = &((OBJECT_PROTOTYPE*) lpObjektePROT)[sub->type.u16];
+						if (prot->kind == 0x17 || prot->kind == 0x25) {
 							div = (gm_GetSeasonPrice(sub->type.u16, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;
 								if (amount <= 1) {
 									amount = 1;
 								}
-								if (gm_GetMsgField(obj, sub) <= amount) {
+								if (amount >= gm_GetMsgField(obj, sub)) {
 									amount = gm_GetMsgField(obj, sub);
 								}
 								cm_SendSellObjekt(-1, obj->entity_id.s32, sub->type.u16, amount, gm_ActiveTownIndex, 0);
-								div *= amount;
-								total += div;
-								remaining -= div;
-								written += div;
-								if (div != 0) {
+								remaining -= amount * div;
+								total += amount * div;
+								written += amount * div;
+								if (amount * div != 0) {
 									found = 0;
 								}
 							}

@@ -46,10 +46,10 @@ extern short gm_GameTimeTailWord;
 int gm_UpdateDisasterState()
 {
 	int st[9];
-	int copyInfo[3];
+	volatile int copyInfo[3];
 	int sel[16];
 	unsigned char ev[0xf8];
-	int msg[10];
+	char msg[40];
 	int phase;
 	int nextPhase;
 	float f;
@@ -86,9 +86,11 @@ int gm_UpdateDisasterState()
 	}
 	memset(ev, 0, sizeof(ev));
 	st[1] += 1;
-	st[2] = *(int*) ADDR_7F4C00;
+	st[2] = gm_GameTime;
 	if (st[8] >= 4) {
-		st[8] = 0;
+		*(volatile int*) &st[8] = 0;
+		st[7] = 3;
+		goto state3;
 	}
 	if (st[8] == 0) {
 		st[7] = 3;
@@ -111,22 +113,7 @@ int gm_UpdateDisasterState()
 		sel[11] = 2;
 		sel[12] = 2;
 		sel[13] = 2;
-		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-		goto dispatch;
-	}
-	else if (st[8] == 2) {
-		sel[6] = 0;
-		sel[5] = 0;
-		sel[4] = 0;
-		sel[3] = 0;
-		sel[2] = 0;
-		sel[9] = 2;
-		sel[10] = 2;
-		sel[11] = 2;
-		sel[12] = 2;
-		sel[13] = 2;
-		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
-		goto dispatch;
+		nextPhase = sel[gm_RandomMod(0x10) & 0xffff];
 	}
 	else {
 		sel[6] = 0;
@@ -134,16 +121,26 @@ int gm_UpdateDisasterState()
 		sel[4] = 0;
 		sel[3] = 0;
 		sel[2] = 0;
-		sel[9] = 1;
-		sel[10] = 1;
-		sel[11] = 1;
-		sel[12] = 1;
-		sel[13] = 1;
-		nextPhase = sel[gm_RandomMod(0x10) & 0xffff] + 1;
+		if (st[8] == 2) {
+			sel[9] = 2;
+			sel[10] = 2;
+			sel[11] = 2;
+			sel[12] = 2;
+			sel[13] = 2;
+			nextPhase = sel[gm_RandomMod(0x10) & 0xffff];
+		}
+		else {
+			sel[9] = 1;
+			sel[10] = 1;
+			sel[11] = 1;
+			sel[12] = 1;
+			sel[13] = 1;
+			nextPhase = sel[gm_RandomMod(0x10) & 0xffff];
+		}
 	}
-dispatch:
+	nextPhase++;
 	st[7] = nextPhase;
-	if (nextPhase == 1) {
+	if (st[7] == 1) {
 		ev[4] = 'Y';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
@@ -158,24 +155,24 @@ dispatch:
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
 		((Time14*) (ev + 0x28))->min = 0;
-		if ((unsigned short) gm_GameTimeHour < 0x17 && (unsigned short) gm_GameTimeHour >= 7) {
-			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
-		}
-		else {
+		if ((unsigned short) gm_GameTimeHour >= 0x17 || (unsigned short) gm_GameTimeHour < 7) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
+		else {
+			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
+		}
 	}
-	else if (nextPhase == 2) {
+	else if (st[7] == 2) {
 		ev[4] = 'N';
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		*(int*) (ev + 0x58) = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = 1;
-		*(int*) (ev + 0x74) = 1000;
+		*(int*) (ev + 0x9c) = 1000;
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
@@ -184,10 +181,9 @@ dispatch:
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
 		cm_SendCopyEntityData(ev);
-		st[8] = st[7];
-		goto send_state;
+		goto assign8;
 	}
-	else if (nextPhase == 3) {
+	else if (st[7] == 3) {
 	state3:
 		ev[4] = 'P';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
@@ -198,7 +194,7 @@ dispatch:
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = 2;
 		*(int*) (ev + 0x58) = -1;
-		*(int*) (ev + 0x74) = 1000;
+		*(int*) (ev + 0x9c) = 1000;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime((Time14*) (ev + 0x28), (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 		}
@@ -207,16 +203,17 @@ dispatch:
 		}
 	}
 	else {
-		st[8] = nextPhase;
-		goto send_state;
+		goto assign8;
 	}
+send_copy:
 	cm_SendCopyEntityData(ev);
+assign8:
 	st[8] = st[7];
 send_state:
 	copyInfo[2] = sizeof(st);
 	copyInfo[0] = (int) st;
 	copyInfo[1] = (int) msg;
 	memcpy((void*) copyInfo[1], (void*) copyInfo[0], copyInfo[2]);
-	msg[9] = 0x73657420;
+	*(int*) (msg + 0x24) = 0x73657420;
 	cm_SendRandomEventState(msg);
 }
