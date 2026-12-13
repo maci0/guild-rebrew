@@ -81,7 +81,7 @@ void he_RunDailyRoutine(char* action)
 	int idx;
 	int count;
 	unsigned char kind;
-	int c2;
+	unsigned char c2;
 	int id;
 	float dist;
 	char* list[0x20];
@@ -89,95 +89,87 @@ void he_RunDailyRoutine(char* action)
 	float v11[4];
 
 	v18 = 0;
-	found = 0;
 	hour = gm_GetSeason((int*) &gm_GameTime);
 	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
-		idx = 0;
-		p = (char*) DAILY_7F4E0C;
-		while ((int) p < ADDR_85A20C) {
-			if (1 <= found) {
+		for (idx = 0, p = (char*) (DAILY_7F4E0C - 0x18); (int) p < ADDR_85A20C - 0x18; p += 0x21c, idx += 1) {
+			if (1 <= v18) {
 				break;
 			}
-			if ((p[-7] != 0 || p[-8] != 0) && *(int*) p != 0 && *(int*) (p + 0x18) != 0
-			    && (*(unsigned int*) (p + 0x5c) & 0x1000) == 0
-			    && he_GetEntityReturnTarget(p - 0x16c, &out1, &out2) != 0) {
-				if (out1 != *(int*) (*(int*) (p + 0x18) + 0x2c)) {
-					v18 = *(int*) p;
-					if (gm_CheckEntityType((char*) v18) != 0 || *(int*) (*(int*) p + 0x61) == 0) {
-						cm_RequestCancelEntityEvent(*(int*) (p - 0x168));
-						cm_RequestChrMoveToUniverse(*(int*) (p - 0x168), out1, out2, "dummy_EINGANG");
-						cm_RequestChrWalkToDummy(*(int*) (p - 0x168), out1, out2, str_empty);
-						*(unsigned int*) (p + 0x5c) |= 0x1000;
+			if ((p[0x11] != 0 || p[0x10] != 0) && *(int*) (p + 0x18) != 0 && *(int*) (p + 0x30) != 0 &&
+				(*(unsigned int*) (p + 0x74) & 0x1000) == 0 && he_GetEntityReturnTarget(p - 0x154, &out1, &out2) != 0) {
+				if (out1 != *(int*) (*(int*) (p + 0x30) + 0x2c)) {
+					v18 = *(int*) (p + 0x18);
+					if (gm_CheckEntityType((char*) v18) != 0 || *(int*) (*(int*) (p + 0x18) + 0x61) == 0) {
+						cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
+						cm_RequestChrMoveToUniverse(*(int*) (p - 0x150), out1, out2, "dummy_EINGANG");
+						cm_RequestChrWalkToDummy(*(int*) (p - 0x150), out1, out2, str_empty);
+						*(unsigned int*) (p + 0x74) |= 0x1000;
 					}
 					else {
-						kind = *(unsigned char*) (DAILY_7F4CA2
-						       + *(unsigned short*) (*(int*) p + 0x27) * 0x21c);
+						kind =
+							*(unsigned char*) (DAILY_7F4CA2 + *(unsigned short*) (*(int*) (p + 0x18) + 0x27) * 0x21c);
 						if (kind != 6 && kind != 7 && ch_CountCharacters(0, 0) < 0x20) {
-							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x18) + 0x2c));
+							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x30) + 0x2c));
 							if (other != 0 && other->f_61.s32 != 0) {
 								char* src;
 								char* dst;
 
-								src = *(char**) (*(int*) p + 0x61);
-								dst = other->f_61.p;
+								src = *(char**) (*(int*) (p + 0x18) + 0x61);
+
 								d3_TransformPoint(src, src + 0x4c, v10);
-								d3_TransformPoint(dst, dst + 0x4c, v11);
+								d3_TransformPoint(other->f_61.p, other->f_61.p + 0x4c, v11);
 								dist = sqrt(
-								    (v10[0] - v11[0]) * (v10[0] - v11[0])
-								    + (v10[1] - v11[1]) * (v10[1] - v11[1])
-								    + (v10[2] - v11[2]) * (v10[2] - v11[2]));
+									(v10[2] - v11[2]) * (v10[2] - v11[2]) + (v10[1] - v11[1]) * (v10[1] - v11[1]) +
+									(v10[0] - v11[0]) * (v10[0] - v11[0])
+								);
 								if (!(dist < flt_7000_0)) {
-									((HE_ACTION_RECORD*) action)->f_ac.s32 = idx;
-									goto next0;
+									goto store0;
 								}
 							}
 							if ((float) (gm_GameTimeHour & 0xffff) < gm_BuildingOpenHours[hour] - 1.0f) {
-								cm_RequestCancelEntityEvent(*(int*) (p - 0x168));
-								ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 0, "Go to work");
-								found += 1;
-								*(unsigned int*) (p + 0x5c) |= 0x1000;
+								cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
+								ch_StartMovement(*(int*) (p - 0x150), out1, out2, 0, 0, "Go to work");
+								v18 += 1;
+								*(unsigned int*) (p + 0x74) |= 0x1000;
 							}
 						}
 					}
+				store0:
 					((HE_ACTION_RECORD*) action)->f_ac.s32 = idx;
 				}
 			}
-next0:
-			p += 0x21c;
-			idx += 1;
 		}
-		if (found != 0) {
-			((HE_ACTION_RECORD*) action)->f_52 = *(int*) &gm_GameTime;
+		if (v18 != 0) {
+			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
 			*(int*) (action + 0x56) = gm_GameTimeHour;
 			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
-			((HE_ACTION_RECORD*) action)->f_5e.u16 = gm_GameTimeTailWord;
+			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
 			gm_AddTime(action + 0x52, 0, 5, 0);
 		}
-		if ((float) (gm_GameTimeHour & 0xffff) < gm_BuildingOpenHours[hour]) {
-			return;
-		}
-		p = (char*) DAILY_7F4E04;
-		while ((int) p < DAILY_85A204) {
-			if ((p[1] != 0 || p[0] != 0) && *(int*) (p + 8) != 0 && *(int*) (p + 0x20) != 0
-			    && (*(unsigned int*) (p + 0x64) & 0x1000) == 0
-			    && he_GetEntityReturnTarget(p - 0x164, &out2, &out1) != 0) {
-				if (out2 != *(int*) (*(int*) (p + 0x20) + 0x2c)) {
-					cm_RequestCancelEntityEvent(*(int*) (p - 0x160));
-					cm_RequestChrMoveToUniverse(*(int*) (p - 0x160), out2, out1, "dummy_EINGANG");
-					cm_RequestChrWalkToDummy(*(int*) (p - 0x160), out2, out1, str_empty);
-					*(unsigned int*) (p + 0x64) |= 0x1000;
+		if ((float) (gm_GameTimeHour & 0xffff) >= gm_BuildingOpenHours[hour]) {
+			p = (char*) (DAILY_7F4E04 - 8);
+			while ((int) p < DAILY_85A204 - 8) {
+				if ((p[9] != 0 || p[8] != 0) && *(int*) (p + 0x10) != 0 && *(int*) (p + 0x28) != 0 &&
+					(*(unsigned int*) (p + 0x6c) & 0x1000) == 0 &&
+					he_GetEntityReturnTarget(p - 0x15c, &out2, &out1) != 0) {
+					if (out2 != *(int*) (*(int*) (p + 0x28) + 0x2c)) {
+						cm_RequestCancelEntityEvent(*(int*) (p - 0x158));
+						cm_RequestChrMoveToUniverse(*(int*) (p - 0x158), out2, out1, "dummy_EINGANG");
+						cm_RequestChrWalkToDummy(*(int*) (p - 0x158), out2, out1, str_empty);
+						*(unsigned int*) (p + 0x6c) |= 0x1000;
+					}
 				}
+				p += 0x21c;
 			}
-			p += 0x21c;
+			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
+			*(int*) (action + 0x56) = gm_GameTimeHour;
+			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
+			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
+			sim_SetSyncParams((int*) (action + 0x52), gm_BuildingCloseHours[hour], 0, 0);
+			((HE_ACTION_RECORD*) action)->f_70 = 1;
+			((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		}
-		((HE_ACTION_RECORD*) action)->f_52 = *(int*) &gm_GameTime;
-		*(int*) (action + 0x56) = gm_GameTimeHour;
-		*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
-		((HE_ACTION_RECORD*) action)->f_5e.u16 = gm_GameTimeTailWord;
-		sim_SetSyncParams((int*) (action + 0x52), gm_BuildingCloseHours[hour], 0, 0);
-		((HE_ACTION_RECORD*) action)->f_70 = 1;
-		((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		return;
 	case 1:
 		if ((signed char) gm_ClientModeFlags < 0) {
@@ -196,134 +188,117 @@ next0:
 					break;
 				}
 				if (q->slot_index.u16 != 0xffff && q->f_61.s32 != 0) {
-					list[count] = (char *) q;
+					list[count] = (char*) q;
 					count += 1;
 				}
 				q = gm_FindNextFilteredEntity();
 			} while (q != 0);
 		}
-		found = 0;
-		idx = 0;
-		p = (char*) DAILY_7F4E24;
-		while ((int) p < DAILY_85A224) {
-			if ((p[-0x1f] != 0 || p[-0x20] != 0) && *(int*) (p - 0x18) != 0 && *(int*) p != 0
-			    && (kind = *(unsigned char*) (lpGebaeudePROT
-			                + (unsigned char) ** (char**) (p - 0x18) * 0x24d)) != 4
-			    && kind != 0x10 && kind != 0x13
-			    && he_GetEntityHomeTarget(p - 0x184, &out1, &out2, 0) != 0
-			    && (out1 != *(int*) (*(int*) p + 0x2c) || out2 != *(int*) (*(int*) p + 0x30))) {
-				if ((*(unsigned int*) (p + 0x44) & 0x800) == 0) {
-					c2 = *(unsigned char*) (DAILY_7F4CA2
-					     + *(unsigned short*) (*(int*) (p - 0x18) + 0x27) * 0x21c);
+		for (found = 0, idx = 0, p = (char*) (DAILY_7F4E24 + 0x18); (int) p < DAILY_85A224 + 0x18;
+			 p += 0x21c, idx += 1) {
+			if ((p[-7] != 0 || p[-8] != 0) && *(int*) (p + 0x18) != 0 && *(int*) p != 0 &&
+				(kind = *(unsigned char*) (lpGebaeudePROT + (unsigned char) **(char**) p * 0x24d)) != 4 &&
+				kind != 0x10 && kind != 0x13 && he_GetEntityHomeTarget(p - 0x16c, &out1, &out2, 0) != 0 &&
+				(out1 != *(int*) (*(int*) (p + 0x18) + 0x2c) || out2 != *(int*) (*(int*) (p + 0x18) + 0x30))) {
+				if ((*(unsigned int*) (p + 0x5c) & 0x800) == 0) {
+					c2 = *(unsigned char*) (DAILY_7F4CA2 + *(unsigned short*) (*(int*) p + 0x27) * 0x21c);
 					if (c2 == 6 || c2 == 7) {
-						cm_RequestCancelEntityEvent(*(int*) (p - 0x180));
-						if (count != 0 && gm_AccumulateTyped2(p - 0x184) > 0xc80
-						    && gm_RandomMod(2) != 0) {
-							if (he_PickNearestWirtshaus(p - 0x184, count, list, &out1, &out2) != 0) {
-								ch_StartMovement(*(int*) (p - 0x180), out1, out2, 0, 0, "Go to wirtshaus");
+						cm_RequestCancelEntityEvent(*(int*) (p - 0x168));
+						if (count != 0 && gm_AccumulateTyped2(p - 0x16c) > 0xc80 && (short) gm_RandomMod(2) != 0) {
+							if (he_PickNearestWirtshaus(p - 0x16c, count, list, &out1, &out2) != 0) {
+								ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 0, "Go to wirtshaus");
 							}
 						}
 						else {
 							if (out2 == -1) {
-								ch_StartMovement(*(int*) (p - 0x180), out1, out2, 0, 1, "Go home");
-							} else {
+								ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 1, "Go home");
+							}
+							else {
 								if (found >= 0x40) {
 									goto after1;
 								}
-								ch_StartMovement(*(int*) (p - 0x180), out1, out2, 0, 0, "Go home");
+								ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 0, "Go home");
 							}
 						}
-after1:
-						*(unsigned int*) (p + 0x44) |= 0x800;
-						cm_RequestChangeBits(*(int*) (p - 0x180), 0x1c8, 4, 0x800, 0x1000);
+					after1:
+						*(unsigned int*) (p + 0x5c) |= 0x800;
+						cm_RequestChangeBits(*(int*) (p - 0x168), 0x1c8, 4, 0x800, 0x1000);
 						((HE_ACTION_RECORD*) action)->f_ac.s32 = idx;
 						found += 1;
 					}
 				}
 			}
-			p += 0x21c;
-			idx += 1;
 		}
-		moved = found;
-		idx = 0;
-		p = (char*) DAILY_7F4E0C;
-		while ((int) p < ADDR_85A20C) {
-			if (1 <= moved) {
+		v18 = found;
+		for (idx = 0, p = (char*) (DAILY_7F4E0C - 0x18); (int) p < ADDR_85A20C - 0x18; p += 0x21c, idx += 1) {
+			if (1 <= v18) {
 				break;
 			}
-			if ((p[-7] != 0 || p[-8] != 0) && *(int*) p != 0 && *(int*) (p + 0x18) != 0
-			    && (kind = *(unsigned char*) (lpGebaeudePROT
-			                + (unsigned char) ** (char**) p * 0x24d)) != 4
-			    && kind != 0x10 && kind != 0x13
-			    && he_GetEntityHomeTarget(p - 0x16c, &out1, &out2, 0) != 0
-			    && (out1 != *(int*) (*(int*) (p + 0x18) + 0x2c)
-			        || out2 != *(int*) (*(int*) (p + 0x18) + 0x30))
-			    && (*(unsigned int*) (p + 0x5c) & 0x800) == 0) {
-				cm_RequestCancelEntityEvent(*(int*) (p - 0x168));
-				if (count != 0 && gm_AccumulateTyped2(p - 0x16c) > 0xc80 && gm_RandomMod(2) != 0) {
-					if (he_PickNearestWirtshaus(p - 0x16c, count, list, &out1, &out2) != 0) {
-						ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 0, "Go to wirtshaus");
+			if ((p[0x11] != 0 || p[0x10] != 0) && *(int*) (p + 0x18) != 0 && *(int*) (p + 0x30) != 0 &&
+				(kind = *(unsigned char*) (lpGebaeudePROT + (unsigned char) **(char**) (p + 0x18) * 0x24d)) != 4 &&
+				kind != 0x10 && kind != 0x13 && he_GetEntityHomeTarget(p - 0x154, &out1, &out2, 0) != 0 &&
+				(out1 != *(int*) (*(int*) (p + 0x30) + 0x2c) || out2 != *(int*) (*(int*) (p + 0x30) + 0x30)) &&
+				(*(unsigned int*) (p + 0x74) & 0x800) == 0) {
+				cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
+				if (count != 0 && gm_AccumulateTyped2(p - 0x154) > 0xc80 && (short) gm_RandomMod(2) != 0) {
+					if (he_PickNearestWirtshaus(p - 0x154, count, list, &out1, &out2) != 0) {
+						ch_StartMovement(*(int*) (p - 0x150), out1, out2, 0, 0, "Go to wirtshaus");
 					}
 				}
 				else {
-					if (out2 != -1) {
-						ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 0, "Go home");
+					if (out2 == -1) {
+						ch_StartMovement(*(int*) (p - 0x150), out1, out2, 0, 1, "Go home");
 					}
 					else {
-						ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 1, "Go home");
+						ch_StartMovement(*(int*) (p - 0x150), out1, out2, 0, 0, "Go home");
 					}
 				}
-				*(unsigned int*) (p + 0x5c) |= 0x800;
-				cm_RequestChangeBits(*(int*) (p - 0x168), 0x1c8, 4, 0x800, 0x1000);
-				moved += 1;
+				*(unsigned int*) (p + 0x74) |= 0x800;
+				cm_RequestChangeBits(*(int*) (p - 0x150), 0x1c8, 4, 0x800, 0x1000);
+				v18 += 1;
 				((HE_ACTION_RECORD*) action)->f_ac.s32 = idx;
 			}
-			p += 0x21c;
-			idx += 1;
 		}
-		if (moved != 0) {
-			((HE_ACTION_RECORD*) action)->f_52 = *(int*) &gm_GameTime;
+		if (v18 != 0) {
+			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
 			*(int*) (action + 0x56) = gm_GameTimeHour;
 			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
-			((HE_ACTION_RECORD*) action)->f_5e.u16 = gm_GameTimeTailWord;
+			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
 			gm_AddTime(action + 0x52, 0, 5, 0);
 		}
-		if ((float) (gm_GameTimeHour & 0xffff) <= gm_BuildingCloseHours[hour] + 2.0f) {
-			return;
-		}
-		p = (char*) DAILY_7F4E04;
-		while ((int) p < DAILY_85A204) {
-			if ((p[1] != 0 || p[0] != 0) && *(int*) (p + 8) != 0
-			    && *(int*) (p + 0xc) != 0 && *(int*) (p + 0x20) != 0
-			    && (kind = *(unsigned char*) (lpGebaeudePROT
-			                + (unsigned char) ** (char**) (p + 8) * 0x24d)) != 4
-			    && kind != 0x10 && kind != 0x13
-			    && he_GetEntityHomeTarget(p - 0x164, &out2, &out1, 0) != 0
-			    && (out2 != *(int*) (*(int*) (p + 0x20) + 0x2c)
-			        || out1 != *(int*) (*(int*) (p + 0x20) + 0x30))
-			    && (*(unsigned int*) (p + 0x64) & 0x800) == 0) {
-				cm_RequestCancelEntityEvent(*(int*) (p - 0x160));
-				if (count != 0 && gm_AccumulateTyped2(p - 0x164) > 0xc80 && gm_RandomMod(2) != 0) {
-					if (he_PickNearestWirtshaus(p - 0x164, count, list, &out2, &out1) != 0) {
-						cm_RequestChrMoveToUniverse(*(int*) (p - 0x160), out2, out1, "dummy_EINGANG");
-						cm_RequestChrWalkToDummy(*(int*) (p - 0x160), out2, out1, str_empty);
+		if (!((float) (gm_GameTimeHour & 0xffff) < gm_BuildingCloseHours[hour] + 2.0f)) {
+			p = (char*) (DAILY_7F4E04 - 8);
+			while ((int) p < DAILY_85A204 - 8) {
+				if ((p[9] != 0 || p[8] != 0) && *(int*) (p + 0x10) != 0 && *(int*) (p + 0x14) != 0 &&
+					*(int*) (p + 0x28) != 0 &&
+					(kind = *(unsigned char*) (lpGebaeudePROT + (unsigned char) **(char**) (p + 0x10) * 0x24d)) != 4 &&
+					kind != 0x10 && kind != 0x13 && he_GetEntityHomeTarget(p - 0x15c, &out2, &out1, 0) != 0 &&
+					(out2 != *(int*) (*(int*) (p + 0x28) + 0x2c) || out1 != *(int*) (*(int*) (p + 0x28) + 0x30))) {
+					if ((*(unsigned int*) (p + 0x6c) & 0x800) == 0) {
+						cm_RequestCancelEntityEvent(*(int*) (p - 0x158));
+						if (count != 0 && gm_AccumulateTyped2(p - 0x15c) > 0xc80 && (short) gm_RandomMod(2) != 0) {
+							if (he_PickNearestWirtshaus(p - 0x15c, count, list, &out2, &out1) != 0) {
+								cm_RequestChrMoveToUniverse(*(int*) (p - 0x158), out2, out1, "dummy_EINGANG");
+								cm_RequestChrWalkToDummy(*(int*) (p - 0x158), out2, out1, str_empty);
+							}
+						}
+						else {
+							if (out1 != -1) {
+								cm_RequestChrMoveToUniverse(*(int*) (p - 0x158), out2, out1, "dummy_EINGANG");
+								cm_RequestChrWalkToDummy(*(int*) (p - 0x158), out2, out1, str_empty);
+							}
+							else {
+								cm_RequestChrMoveToUniverse(*(int*) (p - 0x158), out2, -1, "dummy_TUER");
+							}
+						}
+						*(unsigned int*) (p + 0x6c) |= 0x800;
+						cm_RequestChangeBits(*(int*) (p - 0x158), 0x1c8, 4, 0x800, 0x1000);
 					}
 				}
-				else {
-					if (out1 != -1) {
-						cm_RequestChrMoveToUniverse(*(int*) (p - 0x160), out2, out1, "dummy_EINGANG");
-						cm_RequestChrWalkToDummy(*(int*) (p - 0x160), out2, out1, str_empty);
-					}
-					else {
-						cm_RequestChrMoveToUniverse(*(int*) (p - 0x160), out2, -1, "dummy_TUER");
-					}
-				}
-				*(unsigned int*) (p + 0x64) |= 0x800;
-				cm_RequestChangeBits(*(int*) (p - 0x160), 0x1c8, 4, 0x800, 0x1000);
+				p += 0x21c;
 			}
-			p += 0x21c;
+			he_FreeAction(action);
 		}
-		he_FreeAction(action);
 		return;
 	case -2:
 	case -1:
