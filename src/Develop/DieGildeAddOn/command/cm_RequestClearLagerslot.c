@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c4960 */
+/* ADDRESS: GOLDTL 0x004c52d0 */
 /* ADDRESS: GOLDDE 0x004b2ce0 */
 void cm_RequestClearLagerslot(int entity_id, unsigned short item_id)
 {

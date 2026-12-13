@@ -1,5 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
+/* ADDRESS: GOLD 0x004cd180 */
+/* ADDRESS: GOLDTL 0x004cdd00 */
 /* ADDRESS: GOLDDE 0x004bb4e0 */
 int cm_ExDispatchSlotNCt(char* request, char* response)
 {

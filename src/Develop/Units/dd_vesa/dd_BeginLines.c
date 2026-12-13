@@ -11,6 +11,7 @@ extern void* d3_LineVertexBuffer;
 extern void* dd_LineVertexData;
 #include "Develop/Units/Error/error_message.h"
 
+/* ADDRESS: GOLDTL 0x0041b5b0 */
 /* ADDRESS: GOLDDE 0x00419250 */
 void dd_BeginLines(void)
 {

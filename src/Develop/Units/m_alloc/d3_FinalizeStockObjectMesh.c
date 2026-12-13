@@ -76,6 +76,7 @@ void m_FreeTracked(void* p);
 StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
 StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 
+/* ADDRESS: GOLDTL 0x0044a770 */
 /* ADDRESS: GOLDDE 0x00440d50 */
 void d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
 {

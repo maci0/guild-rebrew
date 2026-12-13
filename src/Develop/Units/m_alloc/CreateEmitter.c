@@ -46,6 +46,8 @@ union word4 {
 };
 
 #pragma optimize("y", off)
+/* ADDRESS: GOLD 0x0040ef90 */
+/* ADDRESS: GOLDTL 0x0040fea0 */
 /* ADDRESS: GOLDDE 0x0040eca0 */
 void CreateEmitter(union word4 u, int* emitterKind, int* count, int* scale, int* parentNode, unsigned char* tagLow, unsigned char* tagFlag)
 {

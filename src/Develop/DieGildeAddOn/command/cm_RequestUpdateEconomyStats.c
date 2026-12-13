@@ -3,6 +3,8 @@
 #include <string.h>
 
 
+/* ADDRESS: GOLD 0x004c5800 */
+/* ADDRESS: GOLDTL 0x004c62c0 */
 /* ADDRESS: GOLDDE 0x004b3b80 */
 void cm_RequestUpdateEconomyStats(void* src)
 {

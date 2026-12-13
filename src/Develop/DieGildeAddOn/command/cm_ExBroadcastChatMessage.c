@@ -10,6 +10,8 @@ extern char str_dollar_A[];
 extern volatile int gm_GameTicks;
 #endif
 
+/* ADDRESS: GOLD 0x004cbbd0 */
+/* ADDRESS: GOLDTL 0x004cc750 */
 /* ADDRESS: GOLDDE 0x004b9f30 */
 int cm_ExBroadcastChatMessage(char* cmd, char* result)
 {

@@ -31,6 +31,8 @@ void d2_UpdateTutCh4Cat12Msg10Step(void);
 void d2_GrantTutorialGold(void);
 void d2_FocusTutorialBuilding0x12(void);
 
+/* ADDRESS: GOLD 0x0057ad40 */
+/* ADDRESS: GOLDTL 0x00583330 */
 /* ADDRESS: GOLDDE 0x005690a0 */
 int* d2_CreateTutorialChapter4(void)
 {
