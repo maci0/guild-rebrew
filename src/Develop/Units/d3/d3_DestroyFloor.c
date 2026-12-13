@@ -70,11 +70,8 @@ void d3_DestroyFloor(char* scene)
 		SLOT(scene, 0x20) = 0;
 	}
 	if (SLOT(scene, 0x19e0) != 0) {
-		n = *(unsigned char*) (scene + 0x1c6d);
-		if (n > 0) {
-			for (i = 0; i < n; i++) {
-				d3_ReleaseSceneResourceRef(*(void**) ((char*) SLOT(scene, 0x19e0) + i * 0x158));
-			}
+		for (i = 0; i < *(volatile unsigned char*) (scene + 0x1c6d); i++) {
+			d3_ReleaseSceneResourceRef(*(void**) ((char*) SLOT(scene, 0x19e0) + i * 0x158));
 		}
 		m_FreeTracked(SLOT(scene, 0x19e0));
 		SLOT(scene, 0x19e0) = 0;

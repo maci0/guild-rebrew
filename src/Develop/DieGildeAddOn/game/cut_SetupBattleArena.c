@@ -155,235 +155,272 @@ typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDE 0x004bf2e0 */
-void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
+void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 {
+	register int cur;
 	int first;
-	int cur;
-	int base;
+	BUILDING_PROTOTYPE* base;
 	int mode;
 	int i;
 	int j;
 	int k;
 	int n;
 	int m;
-	int *p;
+	int* p;
 	int ent;
 	int e;
 	int t;
-	int r;
+
 	int h;
 	int containerId;
 	int v10;
 	int slots[3];
 	char ids[12];
 	unsigned char c;
-	short *sp;
-	int **pp;
+	unsigned short* sp;
+	int** pp;
 	unsigned char pathbuf[0x10];
 	char buf[0x100];
 	mode = 0xa;
-	if ((((unsigned char *) arg)[0x7c] & 1) != 0) {
-		if ((((unsigned char *) arg)[0x7c] & 8) != 0)
+	if ((((unsigned char*) arg)[0x7c] & 1) != 0) {
+		if ((((unsigned char*) arg)[0x7c] & 8) != 0) {
 			cut_StartSceneCutscene("Kampfszenario_STADT.ed3");
-		else
+		}
+		else {
 			cut_StartSceneCutscene("Kampfszenario_BERGPASS.ed3");
-	} else {
-		if ((((unsigned char *) arg)[0x7c] & 4) != 0) {
+		}
+	}
+	else {
+		if ((((unsigned char*) arg)[0x7c] & 4) != 0) {
 			cut_StartSceneCutscene("Kampfszenario_BERGPASS.ed3");
-		} else {
-			ent = (int) gm_StartFilteredEntitySearch(1, 1, *(int *) ((unsigned char *) arg + 0x14));
-			if (gm_CheckEntityType((void *) ent) != 0) {
-				c = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char *) ent].category;
+		}
+		else {
+			ent = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x14));
+			if (gm_CheckEntityType((void*) ent) != 0) {
+				base = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) ent];
+				c = base->category;
 				if (c == 0x10) {
 					cut_StartSceneCutscene("Kampfszenario_RAEUBERLAGER.ed3");
 					mode = 0xf;
-				} else if (c == 0xc)
+				}
+				else if (c == 0xc) {
 					cut_StartSceneCutscene("Kampfszenario_STEINBRUCH.ed3");
-				else if (c == 0xb)
+				}
+				else if (c == 0xb) {
 					cut_StartSceneCutscene("Kampfszenario_WALDSTUECK.ed3");
-				else if (c == 0xd)
+				}
+				else if (c == 0xd) {
 					cut_StartSceneCutscene("Kampfszenario_MINE.ed3");
-			} else {
-				base = (int) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char *) ent];
-				c = ((BUILDING_PROTOTYPE*)base)->category;
+				}
+			}
+			else {
+				base = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) ent];
+				c = base->category;
 				if (c == 4) {
-					c = ((BUILDING_PROTOTYPE*)base)->level;
-					if (c == 1)
+					c = ((BUILDING_PROTOTYPE*) base)->level;
+					if (c == 1) {
 						cut_StartSceneCutscene("Kampfszenario_SCHMUGGLERLOCH.ed3");
-					else if (c == 2)
+					}
+					else if (c == 2) {
 						cut_StartSceneCutscene("Kampfszenario_UNTERSCHLUPF.ed3");
-					else if (c == 3)
+					}
+					else if (c == 3) {
 						cut_StartSceneCutscene("Kampfszenario_DIEBESGILDE.ed3");
-				} else if (c == 0x13) {
-					c = ((BUILDING_PROTOTYPE*)base)->level;
-					if (c == 1)
+					}
+				}
+				else if (c == 0x13) {
+					c = ((BUILDING_PROTOTYPE*) base)->level;
+					if (c == 1) {
 						cut_StartSceneCutscene("Kampfszenario_STADTWACHE_KLEIN.ed3");
-					else if (c == 2)
+					}
+					else if (c == 2) {
 						cut_StartSceneCutscene("Kampfszenario_STADTWACHE_MITTEL.ed3");
-					else if (c == 3)
+					}
+					else if (c == 3) {
 						cut_StartSceneCutscene("Kampfszenario_STADTWACHE_GROSS.ed3");
+					}
 				}
 			}
 		}
 	}
-	cur = *(int *) (*&d3_ActiveScene + 0xb0);
+	cur = *(int*) (*&d3_ActiveScene + 0xb0);
 	d3_UpdateSeasonTextures();
 	if (*&d3_CurrentFloor != 0) {
-		*(int *) (*&d3_CurrentContextIndex * SCENE_CTX_STRIDE + ADDR_1043378) = *(int *) ADDR_1043378;
-		d3_ActiveSky = *(int *) ADDR_1043378;
+		*(int*) (*&d3_CurrentContextIndex * SCENE_CTX_STRIDE + ADDR_1043378) = *(int*) ADDR_1043378;
+		d3_ActiveSky = *(int*) ADDR_1043378;
 		d3_UpdateWeatherAndSkyBlend();
 		d3_ResetSkyDomeNormals(d3_ActiveSky, 1);
 	}
-	for (p = (int *) ADDR_9BA2E0, i = 0x20; i != 0; i--)
+	for (p = (int*) ADDR_9BA2E0, i = 0x20; i != 0; i--) {
 		*p++ = -1;
-	for (p = (int *) ADDR_9B4904; p < (int *) ADDR_9B4A44; p += 5) {
+	}
+	for (p = (int*) ADDR_9B4904; (int) p < (int) ADDR_9B4A44; p += 5) {
 		p[1] = -1;
 		p[0] = 0;
 		p[2] = 0;
 	}
-	for (p = (int *) ADDR_9B8E40, i = 0x400; i != 0; i--)
+	for (p = (int*) ADDR_9B8E40, i = 0x400; i != 0; i--) {
 		*p++ = 0;
-	for (p = (int *) &d3_ActiveBombs, i = 0x40; i != 0; i--)
+	}
+	for (p = (int*) &d3_ActiveBombs, i = 0x40; i != 0; i--) {
 		*p++ = 0;
-	for (p = (int *) ADDR_9B9EC0, i = 0x80; i != 0; i--)
+	}
+	for (p = (int*) ADDR_9B9EC0, i = 0x80; i != 0; i--) {
 		*p++ = 0;
-	for (p = (int *) ADDR_9B4A40, i = 0x10e0; i != 0; i--)
+	}
+	for (p = (int*) ADDR_9B4A40, i = 0x10e0; i != 0; i--) {
 		*p++ = 0;
-	for (sp = (short *) ADDR_9B4A40; sp < (short *) ADDR_9B8DC0; sp += 0x10e)
-		*sp = -1;
-	for (p = (int *) ADDR_9B4848; p < (int *) ADDR_9B4908; p += 8)
+	}
+	for (sp = (unsigned short*) ADDR_9B4A40; (int) sp < (int) ADDR_9B8DC0; sp += 0x10e) {
+		*sp = 0xffff;
+	}
+	for (p = (int*) ADDR_9B4848; (int) p < (int) ADDR_9B4908; p += 8) {
 		*p = -1;
-	*(int *) ADDR_772EBC = sb_LoadSampleBank("kampf.sbf", 1);
-	*(int *) ADDR_772EC0 = sb_LoadSampleBank("kampf\\armbrust.sbf", 1);
+	}
+	*(int*) ADDR_772EBC = sb_LoadSampleBank("kampf.sbf", 1);
+	*(int*) ADDR_772EC0 = sb_LoadSampleBank("kampf\\armbrust.sbf", 1);
 	*&cut_BombSampleBank = sb_LoadSampleBank("kampf\\bombeundtopf.sbf", 1);
-	*(int *) ADDR_772EC8 = sb_LoadSampleBank("kampf\\dolche.sbf", 1);
-	*(int *) ADDR_772ECC = sb_LoadSampleBank("kampf\\pistole.sbf", 1);
-	*(int *) ADDR_772ED0 = sb_LoadSampleBank("kampf\\schwerter.sbf", 1);
-	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int *) ((unsigned char *) arg + 0x10c));
-	if (first != 0)
-		*(int *) ADDR_772F00 = cut_GetBuildingCombatType((void *) first);
-	t = *(int *) ADDR_772F00;
+	*(int*) ADDR_772EC8 = sb_LoadSampleBank("kampf\\dolche.sbf", 1);
+	*(int*) ADDR_772ECC = sb_LoadSampleBank("kampf\\pistole.sbf", 1);
+	*(int*) ADDR_772ED0 = sb_LoadSampleBank("kampf\\schwerter.sbf", 1);
+	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x10c));
+	t = first != 0 ? *(int*) ADDR_772F00 = cut_GetBuildingCombatType((void*) first) : *(int*) ADDR_772F00;
 	if (t == 2) {
-		*(int *) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
-		*(int *) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
-		*(int *) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
-		*(int *) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
-		*(int *) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
-	} else if (t == 1) {
-		*(int *) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
-		*(int *) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
-		*(int *) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
-		*(int *) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
-		*(int *) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
-	} else if (t == 0) {
-		*(int *) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
-		*(int *) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
-		*(int *) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
-		*(int *) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
-		*(int *) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
+		*(int*) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
+		*(int*) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
+		*(int*) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
+		*(int*) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
+		*(int*) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
 	}
-	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int *) ((unsigned char *) arg + 0x14));
-	if (first != 0)
-		*(int *) ADDR_772F04 = cut_GetBuildingCombatType((void *) first);
-	t = *(int *) ADDR_772F04;
-	if (t != *(int *) ADDR_772F00) {
+	else if (t == 1) {
+		*(int*) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
+		*(int*) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
+		*(int*) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
+		*(int*) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
+		*(int*) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
+	}
+	else if (t == 0) {
+		*(int*) ADDR_772ED4 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
+		*(int*) ADDR_772EDC = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
+		*(int*) ADDR_772EE4 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
+		*(int*) ADDR_772EEC = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
+		*(int*) ADDR_772EF4 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
+	}
+	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x14));
+	t = first != 0 ? *(int*) ADDR_772F04 = cut_GetBuildingCombatType((void*) first) : *(int*) ADDR_772F04;
+	if (t != *(int*) ADDR_772F00) {
 		if (t == 2) {
-			*(int *) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
-			*(int *) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
-			*(int *) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
-			*(int *) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
-			*(int *) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
-		} else if (t == 1) {
-			*(int *) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
-			*(int *) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
-			*(int *) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
-			*(int *) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
-			*(int *) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
-		} else if (t == 0) {
-			*(int *) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
-			*(int *) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
-			*(int *) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
-			*(int *) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
-			*(int *) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
+			*(int*) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
+			*(int*) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_DIEBE.sbf", 0);
+			*(int*) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_DIEBE.sbf", 0);
+			*(int*) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_DIEBE.sbf", 0);
+			*(int*) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_DIEBE.sbf", 0);
 		}
-	} else {
-		*(int *) ADDR_772ED8 = *(int *) ADDR_772ED4;
-		*(int *) ADDR_772EE0 = *(int *) ADDR_772EDC;
-		*(int *) ADDR_772EE8 = *(int *) ADDR_772EE4;
-		*(int *) ADDR_772EF0 = *(int *) ADDR_772EEC;
-		*(int *) ADDR_772EF8 = *(int *) ADDR_772EF4;
+		else if (t == 1) {
+			*(int*) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_RAEUBER.sbf", 0);
+			*(int*) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_RAEUBER.sbf", 0);
+			*(int*) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_RAEUBER.sbf", 0);
+			*(int*) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_RAEUBER.sbf", 0);
+			*(int*) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_RAEUBER.sbf", 0);
+		}
+		else if (t == 0) {
+			*(int*) ADDR_772ED8 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_SOELDNER.sbf", 0);
+			*(int*) ADDR_772EE0 = sb_LoadLocalizedSampleBank("K_C2C_ANGRIFF_SOELDNER.sbf", 0);
+			*(int*) ADDR_772EE8 = sb_LoadLocalizedSampleBank("K_C2C_BEFEHL_ERHALTEN_SOELDNER.sbf", 0);
+			*(int*) ADDR_772EF0 = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
+			*(int*) ADDR_772EF8 = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
+		}
 	}
-	*(int *) ADDR_772F0C = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
+	else {
+		t = *(int*) ADDR_772ED4;
+		e = *(int*) ADDR_772EDC;
+		ent = *(int*) ADDR_772EE4;
+		*(int*) ADDR_772ED8 = t;
+		containerId = *(int*) ADDR_772EEC;
+		*(int*) ADDR_772EE0 = e;
+		v10 = *(int*) ADDR_772EF4;
+		*(int*) ADDR_772EE8 = ent;
+		*(int*) ADDR_772EF0 = containerId;
+		*(int*) ADDR_772EF8 = v10;
+	}
+	*(int*) ADDR_772F0C = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
 	if (cur == 0) {
-		cur = d3sm_CreateMap(*&d3_CurrentFloor, *(int *) (*&d3_ActiveScene + 0xb4), 2);
-		*(int *) (*&d3_ActiveScene + 0xb0) = cur;
-		cur = *(int *) (*&d3_ActiveScene + 0xb0);
+		t = *&d3_CurrentFloor;
+		cur = d3sm_CreateMap(t, *(int*) (*&d3_ActiveScene + 0xb4), 2);
+		*(int*) (*&d3_ActiveScene + 0xb0) = cur;
+		cur = *(int*) (*&d3_ActiveScene + 0xb0);
 	}
-	*(float *) ADDR_9BA2C0 = (*(float *) (cur + 0x10) * dbl_1_1);
-	*(int *) ADDR_6A2570 = 0x3e19999a;
+	*(float*) ADDR_9BA2C0 = (*(float*) (cur + 0x10) * dbl_1_1);
+	*(int*) ADDR_6A2570 = 0x3e19999a;
 	cut_CameraUpdateEnabled[0] = 0;
-	*(void **) ADDR_772EB4 = arg;
+	*(void**) ADDR_772EB4 = arg;
 	d3_CollectCombatArenaMarkers();
-	*(int *) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int *) ((unsigned char *) arg + 0x34));
-	*(int *) ADDR_772E98 = gm_LookupEntityRecordById(*(int *) ((unsigned char *) arg + 0x38));
-	if (*(int *) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField) == cut_CombatActive && (((unsigned char *) arg)[0x7c] & 1) != 0) {
+	*(int*) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x34));
+	*(int*) ADDR_772E98 = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x38));
+	if (((int*) &gm_EntityIdField)[*&gm_LocalPlayerSlot * 135] == cut_CombatActive &&
+		(((unsigned char*) arg)[0x7c] & 1) != 0) {
 		cm_BeginCommandSync();
-		for (p = (int *) ((unsigned char *) arg + 0x100), i = 3; i != 0; i--, p++) {
-			if (*p != -1)
-				cm_SendSellObjekt(-2, -1, 0x154, 1, *&gm_ActiveTownIndex, 0);
+		for (p = (int*) ((unsigned char*) arg + 0x100), i = 3; i != 0; i--, p++) {
+			if (*p != -1) {
+				c = *&gm_ActiveTownIndex;
+				cm_SendSellObjekt(-2, -1, 0x154, 1, c, 0);
+			}
 		}
 		cm_EndCommandSync();
-		while (cm_AreQueuedCommandsDone() == 0)
+		while (cm_AreQueuedCommandsDone() == 0) {
 			cm_StepCommandQueue();
+		}
 	}
-	for (p = (int *) ((unsigned char *) arg + 0xc0), i = 0x10; i != 0; i--, p++) {
+	for (p = (int*) ((unsigned char*) arg + 0xc0), i = 0x10; i != 0; i--, p++) {
 		if (*p != -1) {
 			e = cut_SpawnCombatActor(*p, "dummy_OFFENSE_ENTRY");
-			*(int *) (e + 0x16c) = *(int *) &cut_CombatDefenderEntity;
-			if (*(int *) (e + 0x184) != 0) {
-				t = *(int *) (*(int *) (e + 0x184) + 0x34);
-				SelectTextureSet(t, *(int *) (t + 0x1cc), 5, 1);
+			*(int*) (e + 0x16c) = *(int*) &cut_CombatDefenderEntity;
+			if (*(int*) (e + 0x184) != 0) {
+				t = *(int*) (*(int*) (e + 0x184) + 0x34);
+				SelectTextureSet(t, *(int*) (t + 0x1cc), 5, 1);
 			}
 		}
 	}
-	for (p = (int *) ((unsigned char *) arg + 0x80), i = 0x10; i != 0; i--, p++) {
+	for (p = (int*) ((unsigned char*) arg + 0x80), i = 0x10; i != 0; i--, p++) {
 		if (*p != -1) {
 			e = cut_SpawnCombatActor(*p, "dummy_DEFENSE_ENTRY");
-			*(int *) (e + 0x16c) = *(int *) ADDR_772E98;
-			*(float *) (*(int *) (e + 0x184) + 0x1a0) =
-				(*(float *) (*(int *) (e + 0x184) + 0x1a0) * 1.2);
-			if (*(int *) (e + 0x184) != 0) {
-				t = *(int *) (*(int *) (e + 0x184) + 0x34);
-				SelectTextureSet(t, *(int *) (t + 0x1cc), 4, 1);
+			*(int*) (e + 0x16c) = *(int*) ADDR_772E98;
+			*(float*) (*(int*) (e + 0x184) + 0x1a0) = (*(float*) (*(int*) (e + 0x184) + 0x1a0) * 1.2);
+			if (*(int*) (e + 0x184) != 0) {
+				t = *(int*) (*(int*) (e + 0x184) + 0x34);
+				SelectTextureSet(t, *(int*) (t + 0x1cc), 4, 1);
 			}
 		}
 	}
 	d3_TraverseSceneObjects(*&d3_ActiveScene, 0, 0xc0, ADDR_4D1FD0);
-	base = *&d3_ActiveScene;
-	pp = (int **) &ch_ContextCharacters;
-	for (i = 0x20; i != 0; i--)
+	base = (BUILDING_PROTOTYPE*) *&d3_ActiveScene;
+	pp = (int**) &ch_ContextCharacters;
+	for (i = 0x20; i != 0; i--) {
 		*pp++ = 0;
-	pp = (int **) &ch_ContextCharacters;
-	for (sp = (short *) ADDR_9B4A40; sp < (short *) ADDR_9B8DC0; sp += 0x10e) {
-		if (*sp != -1 && *(int *) (sp + 0xc2) != 0
-			&& *(int *) (*(int *) (sp + 0xc2) + 0x88) == base)
-			*pp++ = (int *) sp;
 	}
-	for (i = 1; i < 9; i++) {
-		sprintf(buf, "WARE_0%i", i);
-		h = d3_FindSceneObject(0, 0x40, 0, buf);
-		if (h != 0)
-			d3_SetObjectVisible(h, 0);
+	pp = (int**) &ch_ContextCharacters;
+	for (sp = (unsigned short*) ADDR_9B4A40; (int) sp < (int) ADDR_9B8DC0; sp += 0x10e) {
+		if (*sp != 0xffff && *(int*) (sp + 0xc2) != 0 && *(int*) (*(int*) (sp + 0xc2) + 0x88) == (int) base) {
+			*pp++ = (int*) sp;
+		}
 	}
 	i = 0;
-	p = (int *) ((unsigned char *) arg + 0x100);
+	do {
+		i++;
+		sprintf(buf, "WARE_0%i", i);
+		h = d3_FindSceneObject(0, 0x40, 0, buf);
+		if (h != 0) {
+			d3_SetObjectVisible(h, 0);
+		}
+	} while (i < 9);
+	p = (int*) ((unsigned char*) arg + 0x100);
+	i = 0;
 	do {
 		slots[0] = 0;
 		slots[1] = 0;
 		slots[2] = 0;
 		gm_ShuffleBytes(9, ids);
-		i++;
-		sprintf(buf, "dummy_KARREN_0%i", i);
+		sprintf(buf, "dummy_KARREN_0%i", i + 1);
 		h = d3_FindSceneObject(0, 0x100, 0, buf);
 		if (h != 0) {
 			if (*p != -1) {
@@ -391,8 +428,9 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 				if (ent == 0) {
 					gm_FindRecordById(*p);
 					*p = -1;
-				} else {
-					containerId = *(int *) (ent + 0x14);
+				}
+				else {
+					containerId = *(int*) (ent + 0x14);
 					v10 = gm_QueryEntities(containerId, 1, 0, 0x1dd);
 					n = 0;
 					m = gm_QueryEntities(((OBJECT_INSTANCE*) v10)->children, 1, 5, containerId);
@@ -402,60 +440,61 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 						m = gm_NextEntityQueryMatch();
 					}
 					d3_TransformPoint(h, h + 0x4c, pathbuf);
-					switch (*(short *) ent) {
-					case 0x134:
+					if (*(short*) ent == 0x134) {
 						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", d3_GroupsPath);
-						break;
-					case 0x135:
-						sprintf(buf, "%s*ob_KARREN_MITTEL_KAMPF.ogr", d3_GroupsPath);
-						break;
-					case 0x136:
-						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", d3_GroupsPath);
-						break;
-					default:
-						break;
 					}
-					e = ((int (*)(char *, int, int)) d3_LoadObjectFile)(buf, 0, 0);
+					else if (*(short*) ent == 0x135) {
+						sprintf(buf, "%s*ob_KARREN_MITTEL_KAMPF.ogr", d3_GroupsPath);
+					}
+					else if (*(short*) ent == 0x136) {
+						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", d3_GroupsPath);
+					}
+					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
 					d3_SetNodePosition(e, pathbuf);
-					*(int *) (e + 0x204) = ent;
-					for (j = 0; j < 3; j++) {
-						sprintf(buf, "WARE_0%i", ids[j] + 1);
+					*(int*) (e + 0x204) = ent;
+					ent = (int) ids;
+					for (j = 0; j < 3; j++, ent++) {
+						sprintf(buf, "WARE_0%i", *(char*) ent + 1);
 						h = d3_FindSceneObject(0, 0xc0, 0, buf);
 						if (h != 0) {
-							if (n - 1 < j)
+							if (j > n - 1) {
 								d3_SetObjectVisible(h, 0);
+							}
 							else {
-								*(int *) (h + 0x204) = slots[j];
+								*(int*) (h + 0x204) = slots[j];
 								d3_SetObjectVisible(h, 1);
-								*(int *) (h + 0x224) = 1;
+								*(int*) (h + 0x224) = 1;
 							}
 						}
 					}
 				}
-			} else {
+			}
+			else {
 				d3_SetSubtreeVisible(h, 0);
 			}
 		}
+		i++;
 		p++;
 	} while (i < 3);
-	d3sm_Rebuild(*(int *) (*&d3_ActiveScene + 0xb0), *&d3_CurrentFloor);
-	if (mode > 0) {
-		n = *(int *) (cur + 0x20);
-		for (k = 0; k < mode; k++) {
+	d3sm_Rebuild(*(int*) (*&d3_ActiveScene + 0xb0), *&d3_CurrentFloor);
+	n = mode;
+	{
+		for (k = 0; k < n; k++) {
 			m = k;
-			while (m < n) {
-				*(int *) (*(int *) (cur + 0x24) + ((n - 1) * k + m) * 0x1c) = 0xd;
-				*(int *) (*(int *) (cur + 0x24) + (((n - k) - 1) * n + m) * 0x1c) = 0xd;
-				*(int *) (*(int *) (cur + 0x24) + (n * m + k) * 0x1c) = 0xd;
+			while (m < *(int*) (cur + 0x20)) {
+				*(int*) (*(int*) (cur + 0x24) + ((*(int*) (cur + 0x20) - 1) * k + m) * 0x1c) = 0xd;
+				*(int*) (*(int*) (cur + 0x24) + (((*(int*) (cur + 0x20) - k) - 1) * *(int*) (cur + 0x20) + m) * 0x1c) =
+					0xd;
+				*(int*) (*(int*) (cur + 0x24) + (*(int*) (cur + 0x20) * m + k) * 0x1c) = 0xd;
 				m++;
-				*(int *) (*(int *) (cur + 0x24) + ((n * m - k) - 1) * 0x1c) = 0xd;
-				n = *(int *) (cur + 0x20);
+				*(int*) (*(int*) (cur + 0x24) + ((*(int*) (cur + 0x20) * m - k) - 1) * 0x1c) = 0xd;
 			}
 		}
 	}
 	if (first != 0) {
-		*(float *) ADDR_68B798 = (float) gm_GetBuildingTechEffect(first, 6, 1) + 1.4f;
-	} else {
-		*(float *) ADDR_68B798 = 1.0f;
+		*(float*) ADDR_68B798 = (float) gm_GetBuildingTechEffect(first, 6, 1) + 1.4f;
+	}
+	else {
+		*(float*) ADDR_68B798 = 1.0f;
 	}
 }

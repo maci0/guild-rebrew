@@ -94,9 +94,9 @@ void d2_RunGebHotkeysDialog(void)
 	int old_sel;
 	int last_win;
 	int redraw;
-	int sel;
 	int item;
 	int y;
+	int yy;
 	int i;
 	int slot;
 	BUILDING_RECORD* ent;
@@ -107,9 +107,9 @@ void d2_RunGebHotkeysDialog(void)
 	int b3;
 	char buf[0x100];
 
-	sel = -1;
-	old_sel = -1;
 	last_win = -1;
+	old_sel = -1;
+	redraw = 1;
 	d2_PruneBookmarkSlots();
 	win = d2_LoadForm(0, 0, (char*) ADDR_6A9B54);
 	item = win;
@@ -120,82 +120,89 @@ void d2_RunGebHotkeysDialog(void)
 	d2_SetForm(win, 2);
 	io_AppendText((char*) (0x205b));
 	d2_SetForm(win, 0);
-	d2_CreateWindowScrollbar(0x214, 0x168, *&d2_CurrentWindowId,
-		d2_GetFormWindow(win, 1),
-		0x38, &b1, &b2, &b3);
+	d2_CreateWindowScrollbar(0x214, 0x168, *&d2_CurrentWindowId, d2_GetFormWindow(win, redraw), 0x38, &b1, &b2, &b3);
 	d2_SetForm(win, 3);
-	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, clicks, 2,
-		*(int*) ADDR_14AD4CC, *(int*) ADDR_14AD4C8);
+	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, clicks, 2, *(int*) ADDR_14AD4CC, *(int*) ADDR_14AD4C8);
 	d2_ResetSelectionAndInput();
-	redraw = 1;
 	y = -0x8c;
 	do {
 		if (redraw) {
 			d2_SetForm(win, 1);
 			if (last_win != -1) {
-				old_sel = *(int*) (y + (unsigned long)&d2_RadioGroupItems);
+				old_sel = *(int*) ((char*) d2_RadioGroupItems + y);
 				d2_ClearRadioGroup(last_win);
 			}
 			d2_ClearWindowChildren(*&d2_CurrentWindowId, 1);
 			last_win = d2_CreateRadioGroup(0);
-			i = 0;
-			y = 9;
-			row = (int*) ADDR_779D08;
 			slot = last_win * 0x8c;
-			*(int*) (slot + (unsigned long)&d2_RadioGroups) = 1;
+			y = slot;
+			*(int*) ((char*) d2_RadioGroups + y) = 1;
+			i = 0;
 			do {
 				ent = 0;
 				res = 0;
-				item = d2_AddElementToWindow(0x10, y - 5, i + 0x769, *&d2_CurrentWindowId);
+				item = d2_AddElementToWindow(0x10, (i * 0x38 + 9) - 5, i + 0x769, *&d2_CurrentWindowId);
 				d2_AddToRadioGroup(last_win, item);
-				if (row[-1] != -1)
-					ent = gm_SearchTable67(row[-1]);
-				if (row[0] != -1)
-					res = gm_FindRecordById(row[0]);
+				if (((int*) ADDR_779D08)[i * 3 - 1] != -1) {
+					ent = gm_SearchTable67(((int*) ADDR_779D08)[i * 3 - 1]);
+				}
+				if (((int*) ADDR_779D08)[i * 3] != -1) {
+					res = gm_FindRecordById(((int*) ADDR_779D08)[i * 3]);
+				}
 				if (ent != 0) {
-					d2_AddElementToWindow(0x60, y - 9, ent->type.u8 + 0x427, *&d2_CurrentWindowId);
-					io_FormatTextBuffer(buf, ADDR_6A9B48, ent->slot_index.u16, ent);
-					v3 = d2_ShowTxt(0x9c, y, buf, *&d2_CurrentWindowId);
+					d2_AddElementToWindow(0x60, (i * 0x38 + 9) - 9, ent->type.u8 + 0x427, *&d2_CurrentWindowId);
+					v3 = ent->slot_index.u16;
+					io_FormatTextBuffer(buf, ADDR_6A9B48, v3, ent);
+					v3 = d2_ShowTxt(0x9c, i * 0x38 + 9, buf, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[v3].width = 0x80;
 					D2_CTRL_ARR[v3].font = 0x54;
-				} else {
-					v3 = d2_ShowTxt(0x60, y, *(char**) ADDR_14AD494, *&d2_CurrentWindowId);
+				}
+				else {
+					v3 = d2_ShowTxt(0x60, i * 0x38 + 9, *(char**) ADDR_14AD494, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[v3].font = 0x53;
 				}
 				if (res != 0 && *res != 0xfd) {
-					d2_AddElementToWindow(0x128, y - 9, *res + 0xdf, *&d2_CurrentWindowId);
+					d2_AddElementToWindow(0x128, (i * 0x38 + 9) - 9, *res + 0xdf, *&d2_CurrentWindowId);
 					io_FormatTextBuffer(buf, ADDR_6A9B44, (int) *res * 2 + 0x9a8);
-					v3 = d2_ShowTxt(0x164, y + 9, buf, *&d2_CurrentWindowId);
+					v3 = d2_ShowTxt(0x164, (i * 0x38 + 9) + 9, buf, *&d2_CurrentWindowId);
 					D2_CTRL_ARR[v3].width = 0x80;
 					D2_CTRL_ARR[v3].font = 0x54;
 				}
-				row += 3;
-				i++;
-				y += 0x38;
-			} while ((int) row < ADDR_779D8C);
+			} while (++i < 11);
 			d2_SelectRadioGroup(last_win, old_sel);
 			redraw = 0;
-			item = old_sel;
-			y = slot;
 		}
-		if (io_RightButtonReleased != 0 || *&io_LastKeyScancode == 'X' || *&io_LastKeyScancode == 1)
+		if (io_RightButtonReleased != 0 || *&io_LastKeyScancode == 'X' || *&io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
+		}
 		if (*&d2_DialogButtonAction != -1) {
-			sel = *(int*) ADDR_67D370;
-			if (*(int*) ADDR_67D370 == clicks[1] && *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1) {
-				d2_ClearBookmarkSlot((char*) (*(int*) (y + (unsigned long)&d2_RadioGroupItems) * 0xc + (unsigned long)&main_CameraBookmarks));
-				redraw = 1;
+			if (d2_CurrentElementId == clicks[1]) {
+				if (*(int*) ((char*) d2_RadioGroupItems + y) != -1) {
+					d2_ClearBookmarkSlot((char*) &main_CameraBookmarks[*(int*) ((char*) d2_RadioGroupItems + y)]);
+					redraw = 1;
+				}
 			}
-			if (sel == clicks[0] && *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1) {
-				d2_SaveBookmarkSlot(*(int*) (y + (unsigned long)&d2_RadioGroupItems));
-				redraw = 1;
+			if (d2_CurrentElementId == clicks[0]) {
+				if (*(int*) ((char*) d2_RadioGroupItems + y) != -1) {
+					d2_SaveBookmarkSlot(*(int*) ((char*) d2_RadioGroupItems + y));
+					redraw = 1;
+				}
 			}
 		}
 		d2_UpdateRadioGroup(last_win);
-		i = *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1 &&
-			*(int*) (*(int*) (y + (unsigned long)&d2_RadioGroupItems) * 0xc + ADDR_779D04) != -1;
-		d2_SetElementEnabled(clicks[1], i);
-		d2_SetElementEnabled(clicks[0], *(int*) (y + (unsigned long)&d2_RadioGroupItems) != -1);
+		item = *(int*) ((char*) d2_RadioGroupItems + y);
+		if (item != -1 && *(int*) (item * 0xc + ADDR_779D04) != -1) {
+			d2_SetElementEnabled(clicks[1], 1);
+		}
+		else {
+			d2_SetElementEnabled(clicks[1], 0);
+		}
+		if (*(int*) ((char*) d2_RadioGroupItems + y) != -1) {
+			d2_SetElementEnabled(clicks[0], 1);
+		}
+		else {
+			d2_SetElementEnabled(clicks[0], 0);
+		}
 		d2_FocusBookmarkSlot();
 	} while (main_RunFrameLoop((int) d2_RunGebHotkeysDialog, 0x657c7));
 	d2_ClearRadioGroup(last_win);

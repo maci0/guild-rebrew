@@ -73,7 +73,6 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	FxRow_4a6550* entry;
 	int p2;
 	int p1;
-	int kind;
 
 	if (gm_CachedCannonActorId != *(int*) (actor + 4) || gm_CachedCannonBuildingId != *(int*) (cannon + 1)) {
 		return 0;
@@ -84,74 +83,85 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	p1 = gm_CannonShotCost;
 	entry = &((FxRow_4a6550*) ADDR_665288)[gm_CannonFxIndex];
 	bits = entry->f08;
-	speed = (factor * entry->f04 - entry->f00)
-		* ((float) gm_CannonShotPower * 0.01f) + entry->f00;
-	kind = gm_CannonAmmoKind;
-	if (kind == 1) {
+	speed = (factor * entry->f04 - entry->f00) * ((float) gm_CannonShotPower * 0.01f) + entry->f00;
+	if (gm_CannonAmmoKind == 1) {
 		pos.x = flt_50_0 * gm_CannonShotVelocity[0];
 		pos.y = flt_50_0 * g_772864;
 		pos.z = flt_50_0 * g_772868;
 		pos.x += gm_CannonOriginX;
 		pos.y += gm_CannonOriginY;
 		pos.z += gm_CannonOriginZ;
-		d3_SpawnPhysicsParticle(buf1, &pos.x, gm_CannonShotVelocity, speed,
-			bits, flt_7874_0);
-		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
-			gm_CannonShotDirection, ss[1]);
-		gm_SendCannonVolleys(cannon, actor, (float*) buf1, 0, 0,
-			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 1), p2, p1);
+		d3_SpawnPhysicsParticle(buf1, &pos.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);
+		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0], gm_CannonShotDirection, ss[1]);
+		gm_SendCannonVolleys(
+			cannon,
+			actor,
+			(float*) buf1,
+			0,
+			0,
+			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 1),
+			p2,
+			p1
+		);
 		return 1;
 	}
-	if (kind == 2) {
+	if (gm_CannonAmmoKind == 2) {
+		pos3.x = flt_40_0 * gm_CannonShotVelocity[0];
+		pos3.y = flt_40_0 * g_772864;
+		pos3.z = flt_40_0 * g_772868;
+		pos.x = pos3.x + gm_CannonOriginX;
+		pos.y = pos3.y + gm_CannonOriginY;
+		pos.z = pos3.z + gm_CannonOriginZ;
+		pos2.x = pos3.x + gm_CannonOriginX;
+		pos2.y = pos3.y + gm_CannonOriginY;
+		pos2.z = pos3.z + gm_CannonOriginZ;
+		delta.x = flt_5_0 * gm_CannonSpreadAxisX;
+		delta.y = flt_5_0 * gm_CannonSpreadAxisY;
+		delta.z = flt_5_0 * gm_CannonSpreadAxisZ;
+		pos.x += delta.x;
+		pos.y += delta.y;
+		pos.z += delta.z;
+		delta.x = flt_neg_5_0 * gm_CannonSpreadAxisX;
+		delta.y = flt_neg_5_0 * gm_CannonSpreadAxisY;
+		delta.z = flt_neg_5_0 * gm_CannonSpreadAxisZ;
+		pos2.x += delta.x;
+		pos2.y += delta.y;
+		pos2.z += delta.z;
+		d3_SpawnPhysicsParticle(buf2, &pos.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);
+		d3_SpawnPhysicsParticle(buf1, &pos2.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);
+		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) ADDR_772870, ss[0], gm_CannonShotDirection, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0], gm_CannonShotDirection, ss[1]);
+		gm_SendCannonVolleys(
+			cannon,
+			actor,
+			(float*) buf2,
+			(float*) buf1,
+			0,
+			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 2),
+			p2,
+			p1
+		);
+		return 1;
+	}
+	if (gm_CannonAmmoKind == 3) {
 		tx = flt_40_0 * gm_CannonShotVelocity[0];
 		ty = flt_40_0 * g_772864;
 		tz = flt_40_0 * g_772868;
-		tx += gm_CannonOriginX;
-		ty += gm_CannonOriginY;
-		tz += gm_CannonOriginZ;
-		pos.x = tx;
-		pos.y = ty;
-		pos.z = tz;
-		pos2.x = tx;
-		pos2.y = ty;
-		pos2.z = tz;
-		pos.x += 5.0f * gm_CannonSpreadAxisX;
-		pos.y += 5.0f * gm_CannonSpreadAxisY;
-		pos.z += 5.0f * gm_CannonSpreadAxisZ;
-		pos2.x += flt_neg_5_0 * gm_CannonSpreadAxisX;
-		pos2.y += flt_neg_5_0 * gm_CannonSpreadAxisY;
-		pos2.z += flt_neg_5_0 * gm_CannonSpreadAxisZ;
-		d3_SpawnPhysicsParticle(buf2, &pos.x, gm_CannonShotVelocity, speed,
-			bits, flt_7874_0);
-		d3_SpawnPhysicsParticle(buf1, &pos2.x, gm_CannonShotVelocity, speed,
-			bits, flt_7874_0);
-		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) ADDR_772870, ss[0],
-			gm_CannonShotDirection, ss[1]);
-		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
-			gm_CannonShotDirection, ss[1]);
-		gm_SendCannonVolleys(cannon, actor, (float*) buf2, (float*) buf1, 0,
-			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 2), p2, p1);
-		return 1;
-	}
-	if (kind == 3) {
-		tx = flt_40_0 * gm_CannonShotVelocity[0];
-		ty = flt_40_0 * g_772864;
-		tz = flt_40_0 * g_772868;
-		tx += gm_CannonOriginX;
-		ty += gm_CannonOriginY;
-		tz += gm_CannonOriginZ;
-		pos3.x = tx;
-		pos3.y = ty;
-		pos3.z = tz;
-		pos2.x = tx;
-		pos2.y = ty;
-		pos2.z = tz;
-		pos.x = tx;
-		pos.y = ty;
-		pos.z = tz;
-		pos.x += 5.0f * gm_CannonShotDirection[0];
-		pos.y += 5.0f * g_772884;
-		pos.z += 5.0f * g_772888;
+		pos3.x = tx + gm_CannonOriginX;
+		pos3.y = ty + gm_CannonOriginY;
+		pos3.z = tz + gm_CannonOriginZ;
+		pos2.x = tx + gm_CannonOriginX;
+		pos2.y = ty + gm_CannonOriginY;
+		pos2.z = tz + gm_CannonOriginZ;
+		pos.x = tx + gm_CannonOriginX;
+		pos.y = ty + gm_CannonOriginY;
+		pos.z = tz + gm_CannonOriginZ;
+		delta.x = flt_5_0 * gm_CannonShotDirection[0];
+		delta.y = flt_5_0 * g_772884;
+		delta.z = flt_5_0 * g_772888;
+		pos.x += delta.x;
+		pos.y += delta.y;
+		pos.z += delta.z;
 		delta.x = flt_neg_3_0 * gm_CannonShotDirection[0];
 		delta.y = flt_neg_3_0 * g_772884;
 		delta.z = flt_neg_3_0 * g_772888;
@@ -161,26 +171,34 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		pos2.x += delta.x;
 		pos2.y += delta.y;
 		pos2.z += delta.z;
-		pos3.x += 5.0f * gm_CannonSpreadAxisX;
-		pos3.y += 5.0f * gm_CannonSpreadAxisY;
-		pos3.z += 5.0f * gm_CannonSpreadAxisZ;
-		pos2.x += flt_neg_5_0 * gm_CannonSpreadAxisX;
-		pos2.y += flt_neg_5_0 * gm_CannonSpreadAxisY;
-		pos2.z += flt_neg_5_0 * gm_CannonSpreadAxisZ;
-		d3_SpawnPhysicsParticle(buf3, &pos3.x, gm_CannonShotVelocity, speed,
-			bits, flt_7874_0);
-		d3_SpawnPhysicsParticle(buf1, &pos2.x, gm_CannonShotVelocity, speed,
-			bits, flt_7874_0);
-		d3_SpawnPhysicsParticle(buf2, &pos.x, gm_CannonShotVelocity, speed,
-			bits, flt_7874_0);
-		d3_PerturbParticleVelocity((float*) buf3, ss[0], (float*) ADDR_772870, ss[0],
-			gm_CannonShotDirection, ss[1]);
-		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
-			gm_CannonShotDirection, ss[1]);
-		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) ADDR_772870, ss[0],
-			gm_CannonShotDirection, ss[1]);
-		gm_SendCannonVolleys(cannon, actor, (float*) buf3, (float*) buf1, (float*) buf2,
-			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 3), p2, p1);
+		delta.x = flt_5_0 * gm_CannonSpreadAxisX;
+		delta.y = flt_5_0 * gm_CannonSpreadAxisY;
+		delta.z = flt_5_0 * gm_CannonSpreadAxisZ;
+		pos3.x += delta.x;
+		pos3.y += delta.y;
+		pos3.z += delta.z;
+		delta.x = flt_neg_5_0 * gm_CannonSpreadAxisX;
+		delta.y = flt_neg_5_0 * gm_CannonSpreadAxisY;
+		delta.z = flt_neg_5_0 * gm_CannonSpreadAxisZ;
+		pos2.x += delta.x;
+		pos2.y += delta.y;
+		pos2.z += delta.z;
+		d3_SpawnPhysicsParticle(buf3, &pos3.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);
+		d3_SpawnPhysicsParticle(buf1, &pos2.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);
+		d3_SpawnPhysicsParticle(buf2, &pos.x, gm_CannonShotVelocity, speed, bits, flt_7874_0);
+		d3_PerturbParticleVelocity((float*) buf3, ss[0], (float*) ADDR_772870, ss[0], gm_CannonShotDirection, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0], gm_CannonShotDirection, ss[1]);
+		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) ADDR_772870, ss[0], gm_CannonShotDirection, ss[1]);
+		gm_SendCannonVolleys(
+			cannon,
+			actor,
+			(float*) buf3,
+			(float*) buf1,
+			(float*) buf2,
+			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 3),
+			p2,
+			p1
+		);
 		return 1;
 	}
 	return 0;
