@@ -28,19 +28,21 @@ int gm_CalcPersonWealth(int idx);
 /* ADDRESS: GOLDDE 0x004e8f30 */
 int gm_FindRichestEntity(short* out, int* value)
 {
-	int* rec;
 	int now;
 	int limit;
 	int best;
 	int i;
 	int v;
 	unsigned char* p;
+	int* cache;
+	int result;
 
-	rec = *(int**) RICHEST_CACHE;
+	cache = *(int**) RICHEST_CACHE;
 	now = gm_GameTime.a;
 	best = -100000;
 	limit = 0xffff;
-	if (rec == 0 || *(int*) RICHEST_CACHE_YEAR < now || *(unsigned short*) rec == 0xffff || ((unsigned char*) rec)[8] == 0) {
+	if (cache == 0 || *(int*) RICHEST_CACHE_YEAR < now || *(unsigned short*) cache == 0xffff ||
+		((unsigned char*) cache)[8] == 0) {
 		*(int*) RICHEST_CACHE_YEAR = now;
 		i = 0;
 		p = (unsigned char*) RICHEST_SCAN_START;
@@ -56,22 +58,24 @@ int gm_FindRichestEntity(short* out, int* value)
 			i++;
 		}
 		if (limit != 0xffff) {
-			rec = (int*) (RICHEST_ENTITY_BASE + limit * 0x21c);
 			*(int*) RICHEST_CACHE_VALUE = best;
-			*(int**) RICHEST_CACHE = rec;
-		} else {
+			cache = (int*) (RICHEST_ENTITY_BASE + limit * 0x21c);
+			*(int**) RICHEST_CACHE = cache;
+		}
+		else {
 			*(int**) RICHEST_CACHE = 0;
 			*(int*) RICHEST_CACHE_VALUE = 0xc80;
-			goto no_record;
+			cache = 0;
 		}
 	}
-	if (rec != 0) {
-		*out = *(short*) rec;
-		*value = *(int*) RICHEST_CACHE_VALUE;
-		return 1;
+	if (cache != 0) {
+		result = 1;
+		*out = *(short*) cache;
 	}
-no_record:
-	*out = -1;
+	else {
+		result = 0;
+		*out = -1;
+	}
 	*value = *(int*) RICHEST_CACHE_VALUE;
-	return 0;
+	return result;
 }

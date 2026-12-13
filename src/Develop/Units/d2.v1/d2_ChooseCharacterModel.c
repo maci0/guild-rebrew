@@ -64,32 +64,62 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 {
 	float pos[4];
 	char name[0x20];
-	char maenner[17][0x20] = {
-		"patrizier_MANN2", "wirt_DICKER", "arbeiter_MANN", "wirt3_MANN",
-		"wirt2_DICKER", "buerger_MANN", "buerger2_MANN", "domherr_KUTTE",
-		"buerger3_DICKER", "patrizier_MANN2", "offizier_SOLDAT", "DIEB2_KUTTE",
-		"raeubermeister_SOLDAT", "Nekromant_MEISTER", "zigeunermeister_MANN3",
-		"schneider3_DICKER"
-	};
-	char frauen[17][0x20] = {
-		"patrizierin_FRAU", "handwerkerin3_FRAU", "handwerkerin2_FRAU",
-		"handwerkerin_FRAU", "magd_FRAU", "buergerin3_FRAU", "Bauerin_FRAU",
-		"minerin2_FRAU", "buergerin2_FRAU", "buergerin2_FRAU",
-		"buergerin_FRAU", "arbeiterin_FRAU", "minerin_FRAU",
-		"feldarbeiterin_FRAU", "zigeunerin_FRAU", "schneiderin3_FRAU"
-	};
-	void* view;
-	void* obj;
-	void* dev;
-	int id1;
+	register int id1;
 	int id2;
 	int id3;
+	int ix;
+	int iy;
+	float fx;
+	float fy;
+	register int prev = -1;
+	int selected = 0;
+	void* view;
+	void* obj = 0;
+	char maenner[17][0x20] = {
+		"patrizier_MANN2",
+		"wirt_DICKER",
+		"arbeiter_MANN",
+		"wirt3_MANN",
+		"wirt2_DICKER",
+		"buerger_MANN",
+		"buerger2_MANN",
+		"domherr_KUTTE",
+		"buerger3_DICKER",
+		"patrizier_MANN2",
+		"offizier_SOLDAT",
+		"DIEB2_KUTTE",
+		"raeubermeister_SOLDAT",
+		"Nekromant_MEISTER",
+		"zigeunermeister_MANN3",
+		"schneider3_DICKER",
+		""
+	};
+	char frauen[17][0x20] = {
+		"patrizierin_FRAU",
+		"handwerkerin3_FRAU",
+		"handwerkerin2_FRAU",
+		"handwerkerin_FRAU",
+		"magd_FRAU",
+		"buergerin3_FRAU",
+		"Bauerin_FRAU",
+		"minerin2_FRAU",
+		"buergerin2_FRAU",
+		"buergerin2_FRAU",
+		"buergerin_FRAU",
+		"arbeiterin_FRAU",
+		"minerin_FRAU",
+		"feldarbeiterin_FRAU",
+		"zigeunerin_FRAU",
+		"schneiderin3_FRAU",
+		""
+	};
+	void* dev;
 	int count;
 	int count2;
-	int idx;
-	int prev = -1;
-	int selected = 0;
+	register int idx;
 	char* p;
+	register int i;
+	register char c;
 
 	idx = gm_MapEntityStatRange(jobCode);
 
@@ -98,18 +128,23 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 		d3_TransformPoint(dev, (char*) dev + 0x4c, pos);
 	}
 
-	id1 = d2_CreateElement((int) (d2_UiScale * 150.0f + d2_UiScale * 330.0f),
-		(int) (d2_UiScale * 370.0f), 0x1a);
+	id1 = d2_CreateElement(
+		ix = (int) (fx = d2_UiScale * 150.0f + d2_UiScale * 330.0f),
+		iy = (int) (fy = d2_UiScale * 370.0f),
+		0x1a
+	);
 	MODEL_CONTROL_VALUE(id1) = 1;
 	MODEL_CONTROL_FLAGS(id1) = 3;
 
-	id2 = d2_CreateElement((int) (d2_UiScale * 330.0f),
-		(int) (d2_UiScale * 370.0f), 0x1b);
+	id2 = d2_CreateElement(ix = (int) (d2_UiScale * 330.0f), iy = (int) (fy = d2_UiScale * 370.0f), 0x1b);
 	MODEL_CONTROL_VALUE(id2) = 1;
 	MODEL_CONTROL_FLAGS(id2) = 3;
 
-	id3 = d2_CreateElement((int) (d2_UiScale * 70.0f + d2_UiScale * 330.0f),
-		(int) (d2_UiScale * 45.0f + d2_UiScale * 370.0f), 0x51b);
+	id3 = d2_CreateElement(
+		ix = (int) (fx = d2_UiScale * 70.0f + d2_UiScale * 330.0f),
+		iy = (int) (fx = d2_UiScale * 45.0f + d2_UiScale * 370.0f),
+		0x51b
+	);
 	MODEL_CONTROL_VALUE(id3) = 1;
 	MODEL_CONTROL_FLAGS(id3) = 3;
 
@@ -123,35 +158,25 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	}
 	count2 = 0;
 	if (maenner[0][0] != 0) {
-		p = &maenner[0][0];
-		do {
-			p += 0x20;
+		for (p = &maenner[0][0]; *p != 0; p += 0x20) {
 			count2 += 1;
-		} while (*p != 0);
+		}
 	}
-
-	obj = 0;
-
 
 	while (main_RunFrameLoop(MODEL_SELECTION_CALLBACK, 0x12d6)) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 			selected = 0;
 		}
-		if (io_LastKeyScancode != 'N'
-			&& (d2_DialogButtonAction == -1 || d2_CurrentElementId != id1)) {
-			if (io_LastKeyScancode != 'J'
-				&& (d2_DialogButtonAction == -1 || d2_CurrentElementId != id2)) {
-				if (io_LastKeyScancode == 0x1c
-					|| (d2_DialogButtonAction != -1 && d2_CurrentElementId == id3)) {
-					d2_DialogCloseRequested = 1;
-					selected = 1;
-				}
-			} else {
-				idx -= 1;
-			}
-		} else {
+		if (io_LastKeyScancode == 'N' || (d2_DialogButtonAction != -1 && d2_CurrentElementId == id1)) {
 			idx += 1;
+		}
+		else if (io_LastKeyScancode == 'J' || (d2_DialogButtonAction != -1 && d2_CurrentElementId == id2)) {
+			idx -= 1;
+		}
+		else if (io_LastKeyScancode == 0x1c || (d2_DialogButtonAction != -1 && d2_CurrentElementId == id3)) {
+			d2_DialogCloseRequested = 1;
+			selected = 1;
 		}
 		if (obj != 0) {
 			((CH_CHARACTER_RECORD*) obj)->f_8c |= 8;
@@ -159,11 +184,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 		if (prev != idx) {
 			view = evt_LoadGfxScript("Effekte/choose_character.esc");
 			if (view != 0) {
-				evt_CallScriptFunction(view, 6,
-					(int) pos[0],
-					(int) pos[1] + 0x14,
-					(int) pos[2],
-					0x28, 0x5a, str_empty);
+				evt_CallScriptFunction(view, 6, (int) pos[0], (int) pos[1] + 0x14, (int) pos[2], 0x28, 0x5a, str_empty);
 			}
 			if (obj != 0) {
 				ch_CreateAction(obj, 0x38, 0);
@@ -180,20 +201,26 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 					idx = count - 1;
 				}
 				strcpy(name, maenner[idx]);
-			} else {
+			}
+			else {
 				idx = idx % count2;
 				if (idx < 0) {
 					idx = count2 - 1;
 				}
 				strcpy(name, frauen[idx]);
 			}
-			obj = 0;
-			strcpy(MODEL_SELECTION_NAME, name);
+			i = 0;
+			do {
+				c = name[i];
+				MODEL_SELECTION_NAME[i] = c;
+				i += 1;
+			} while (c != 0);
 			d2_PlayerHeadIcon = gm_FindHeadIconIndex(name) + 0x639;
 			obj = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(obj, dev);
 			ch_SetVisible(obj, 0);
-			*(unsigned char*) (((CH_CHARACTER_RECORD*) obj)->f_34.s32 + MODEL_SELECTION_FLAG_OFFSET) &= MODEL_SELECTION_FLAG_MASK;
+			*(unsigned char*) (((CH_CHARACTER_RECORD*) obj)->f_34.s32 + MODEL_SELECTION_FLAG_OFFSET) &=
+				MODEL_SELECTION_FLAG_MASK;
 			((CH_CHARACTER_RECORD*) obj)->f_8c |= 8;
 			ch_CreateAction(obj, 0x38, 1);
 			prev = idx;
