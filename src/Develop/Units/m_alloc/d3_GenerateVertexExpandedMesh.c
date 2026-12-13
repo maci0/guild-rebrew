@@ -42,27 +42,27 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00440fd0 */
 void d3_GenerateVertexExpandedMesh(MeshObj* m)
 {
-	int* counts;
-	int* repeat;
-	int* list;
-	int* p;
-	int max;
-	int v;
-	int f;
-	int k;
-	int i;
-	int j;
-	int cnt;
 	int total;
-	int entry;
-	int other;
+	int max;
+	int* repeat;
+	int* q;
+	int i;
+	int* list;
+	int j;
+	int* p;
 	int face;
 	int corner;
+	int f;
+	int k;
+	int entry;
+	int other;
+	int oface;
+	int ocorner;
 	int uv_index;
 	int stride;
 	unsigned short* ip;
 
-	counts = m_alloc(m->nverts * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
+	repeat = m_alloc(m->nverts * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
 	m->indices = m_alloc(m->nfaces * 6, str_d3io_StockObjectIndices);
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {
@@ -71,54 +71,59 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	}
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {
-			counts[m->faces[f].idx[k]]++;
+			repeat[m->faces[f].idx[k]]++;
 		}
 	}
 	max = 0;
-	for (v = 0; v < m->nverts; v++) {
-		max = max > counts[v] ? max : counts[v];
+	for (f = 0; f < m->nverts; f++) {
+		if (max <= repeat[f]) {
+			max = repeat[f];
+		}
 	}
 	max = max + 1;
-	m_FreeTracked(counts);
+	m_FreeTracked(repeat);
 	repeat = m_alloc(m->nverts * max * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
 	corner = 0;
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {
-			v = m->faces[f].idx[k];
-			repeat[v * max + 1 + repeat[v * max]] = corner | 0x40000000;
-			repeat[v * max]++;
+			repeat[m->faces[f].idx[k] * max + 1 + repeat[m->faces[f].idx[k] * max]] = corner | 0x40000000;
+			repeat[m->faces[f].idx[k] * max]++;
 			corner++;
 		}
 	}
 	total = 0;
-	list = repeat;
-	for (v = 0; v < m->nverts; v++) {
-		cnt = list[0];
-		total += cnt;
-		if (cnt > 0) {
-			for (i = 1; i < cnt; i++) {
-				entry = list[i];
-				if (!(entry & 0x40000000)) {
-					continue;
-				}
+	for (f = 0; f < m->nverts; f++) {
+		list = repeat + f * max;
+		total += list[0];
+		if (list[0] > 0) {
+			for (p = list + 1, i = 1; i - 1 < list[0]; p++, i++) {
+				entry = *p;
 				face = (entry & 0x3ffffff) / 3;
 				corner = (entry & 0x3ffffff) % 3;
-				for (j = i + 1; j < cnt; j++) {
-					other = list[j];
-					if (!(other & 0x40000000)) {
-						continue;
-					}
-					if ((float) fabs(m->faces[face].uv[corner].u -
-					         m->faces[(other & 0x3ffffff) / 3].uv[(other & 0x3ffffff) % 3].u) <= 9.99999975e-05f
-					    && (float) fabs(m->faces[face].uv[corner].v -
-					         m->faces[(other & 0x3ffffff) / 3].uv[(other & 0x3ffffff) % 3].v) <= 9.99999975e-05f) {
-						list[j] = other & 0x3fffffff;
-						total--;
+				if ((entry & 0x40000000) != 0) {
+					j = i;
+					if (j < list[0]) {
+						q = p + 1;
+						do {
+							other = *q;
+							if ((other & 0x40000000) != 0) {
+								oface = (other & 0x3ffffff) / 3;
+								ocorner = (other & 0x3ffffff) % 3;
+								if ((float) fabs(m->faces[face].uv[corner].u - m->faces[oface].uv[ocorner].u) <=
+										9.99999975e-05f &&
+									(float) fabs(m->faces[face].uv[corner].v - m->faces[oface].uv[ocorner].v) <=
+										9.99999975e-05f) {
+									*q = other & 0x3fffffff;
+									total--;
+								}
+							}
+							j++;
+							q++;
+						} while (j < list[0]);
 					}
 				}
 			}
 		}
-		list += max;
 	}
 	if (total <= m->nverts) {
 		total = m->nverts;
@@ -126,40 +131,46 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	m->uvs = m_alloc(total * 8, (char*) ADDR_67AE64);
 	m->vrepeat = m_alloc(m->nverts * 4, (char*) ADDR_67AE44);
 	uv_index = 0;
-	list = repeat;
-	stride = max * 4;
-	for (v = 0; v < m->nverts; v++) {
-		p = list + 1;
-		for (i = 0; i < list[0]; i++, p++) {
-			entry = *p;
-			face = (entry & 0x3ffffff) / 3;
-			corner = (entry & 0x3ffffff) % 3;
-			if (!(entry & 0x40000000)) {
-				continue;
-			}
-			m->uvs[uv_index].u = m->faces[face].uv[corner].u;
-			m->uvs[uv_index].v = m->faces[face].uv[corner].v;
-			if (m->vrepeat[v] > 0) {
-				for (k = 0; k < m->nfaces * 3; k++) {
-					ip = &m->indices[k];
-					other = *ip & 0xffff;
-					if (other >= uv_index) {
-						(*ip)++;
-					}
-					else if (other == uv_index - m->vrepeat[v]) {
-						if ((float) fabs(m->faces[k / 3].uv[k % 3].u -
-						         m->uvs[uv_index].u) <= 9.99999975e-05f
-						    && (float) fabs(m->faces[k / 3].uv[k % 3].v -
-						         m->uvs[uv_index].v) <= 9.99999975e-05f) {
-							*ip = uv_index;
+	{
+		int t;
+		int* r;
+		for (f = 0; f < m->nverts; f++) {
+			list = repeat + f * max;
+			t = 0;
+			if (list[0] > 0) {
+				r = list + 1;
+				do {
+					entry = *r;
+					face = (entry & 0x3ffffff) / 3;
+					corner = (entry & 0x3ffffff) % 3;
+					if (entry & 0x40000000) {
+						m->uvs[uv_index].u = m->faces[face].uv[corner].u;
+						m->uvs[uv_index].v = m->faces[face].uv[corner].v;
+						if (m->vrepeat[f] > 0) {
+							for (k = 0; k < m->nfaces * 3; k++) {
+								ip = &m->indices[k];
+								other = *ip & 0xffff;
+								if (other >= uv_index) {
+									(*ip)++;
+								}
+								else if (other == uv_index - m->vrepeat[f]) {
+									if ((float) fabs(m->faces[k / 3].uv[k % 3].u - m->uvs[uv_index].u) <=
+											9.99999975e-05f &&
+										(float) fabs(m->faces[k / 3].uv[k % 3].v - m->uvs[uv_index].v) <=
+											9.99999975e-05f) {
+										*ip = uv_index;
+									}
+								}
+							}
 						}
+						m->vrepeat[f]++;
+						uv_index++;
 					}
-				}
+					t++;
+					r++;
+				} while (t < list[0]);
 			}
-			m->vrepeat[v]++;
-			uv_index++;
 		}
-		list = (int*) ((char*) list + stride);
 	}
 	m->total = total;
 	m_FreeTracked(repeat);
