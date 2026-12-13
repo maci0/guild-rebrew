@@ -50,17 +50,20 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	char* cam;
 	float* m;
 	float* s;
-	Vec4_415710 b;
 	Vec4_415710 in;
+	Vec4_415710 b;
 	float out[16];
 	float u[4];
 	float t[4];
-	float k;
 	float dz;
+	float k;
 	float w[4];
 	float transform[4];
-	float d0; float d1; float d2;
-	float wind_x; float wind_z;
+	float d0;
+	float d1;
+	float d2;
+	float wind_x;
+	float wind_z;
 	float hw;
 	float hh;
 	float half;
@@ -94,19 +97,19 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	transform[2] = d2 * m[10] + d1 * m[6] + d0 * m[2];
 	transform[0] *= 0.0025f;
 	transform[1] *= 0.0025f;
+	self->px = *(float*) (cam + 0x4c);
 	transform[2] *= 0.0025f;
-	self->px = *(float*) (d3_ActiveCamera + 0x4c);
 	self->py = *(float*) (d3_ActiveCamera + 0x50);
 	self->pz = *(float*) (d3_ActiveCamera + 0x54);
 	wind_x = self->wind_x;
 	wind_z = self->wind_z;
 	m = (float*) (d3_ActiveCamera + 0x18c);
 	t[0] = wind_z * m[8] + wind_x * m[0] + m[4] * 0.0f;
-	t[1] = wind_z * m[9] + wind_x * m[1] + m[5] * 0.0f;
+	t[1] = wind_x * m[1] + wind_z * m[9] + m[5] * 0.0f;
 	t[2] = wind_z * m[10] + wind_x * m[2] + m[6] * 0.0f;
 	u[0] = (m[8] + m[0]) * 0.0f - m[4] * 0.75f;
-	u[1] = (m[9] + m[1]) * 0.0f - m[5] * 0.75f;
-	u[2] = (m[10] + m[2]) * 0.0f - m[6] * 0.75f;
+	u[1] = (m[1] + m[9]) * 0.0f - m[5] * 0.75f;
+	u[2] = (m[2] + m[10]) * 0.0f - m[6] * 0.75f;
 	hw = ((d3_ViewportRight - d3_ViewportLeft) >> 1);
 	hh = ((d3_ViewportBottom - d3_ViewportTop) >> 1);
 	half = (hw > hh) ? hw : hh;
@@ -118,7 +121,7 @@ void d3_UpdateRain(Rain415710* self, float dt)
 		dz = transform[2] + transform[2];
 		k = half * 0.33333334f;
 		do {
-			w[0] = u[0] * s[5] + t[0] * s[4];
+			w[0] = t[0] * s[4] + u[0] * s[5];
 			s[0] = w[0] * dt + s[0] + transform[0] + b.x;
 			if (s[0] < -1000.0 || s[0] > 1000.0) {
 				sprintf(msg[0], "Drop %li: X is %f", (long) i, (double) s[0]);
@@ -135,7 +138,7 @@ void d3_UpdateRain(Rain415710* self, float dt)
 					s[0] -= 2.0;
 				} while (s[0] >= 1.0);
 			}
-			w[1] = u[1] * s[5] + t[1] * s[4];
+			w[1] = t[1] * s[4] + u[1] * s[5];
 			s[1] = (w[1] * dt + transform[1] + b.y) + s[1];
 			if (s[1] < -1000.0 || s[1] > 1000.0) {
 				sprintf(msg[1], "Drop %li: Y is %f", (long) i, (double) s[1]);
@@ -152,8 +155,8 @@ void d3_UpdateRain(Rain415710* self, float dt)
 					s[1] -= 2.0;
 				} while (s[1] >= 1.0);
 			}
-			w[2] = u[2] * s[5] + t[2] * s[4];
-			s[2] = w[2] * dt + dz + s[2];
+			w[2] = t[2] * s[4] + u[2] * s[5];
+			s[2] = (w[2] * dt + dz) + s[2];
 			if (s[2] < -1000.0 || s[2] > 1000.0) {
 				sprintf(msg[2], "Drop %li: Z is %f", (long) i, (double) s[2]);
 				sprintf(msg[2], "    Rain->WindX: %f    Rain->WindZ: %f", (double) self->wind_x, (double) self->wind_z);
@@ -173,9 +176,9 @@ void d3_UpdateRain(Rain415710* self, float dt)
 			f = num / (s[2] + s[2] + 3.0f);
 			s[6] = f * s[0] + cx;
 			s[7] = cy - f * s[1];
-			w[0] = s[3] * w[0];
-			w[1] = s[3] * w[1];
-			sv = s[3] * w[2] + s[2];
+			w[0] = w[0] * s[3];
+			w[1] = w[1] * s[3];
+			sv = w[2] * s[3] + s[2];
 			f2 = num / (sv + sv + 3.0f);
 			s[8] = (w[0] + s[0]) * f2 + cx;
 			s[9] = cy - (w[1] + s[1]) * f2;

@@ -2,31 +2,46 @@
 /* ADDRESS: GOLD 0x0043f080 */
 void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
 {
-    unsigned int row, column;
-    int step, y, top, bottom, top_step, bottom_step, right_top, right_bottom;
-    unsigned char* pixel;
-    step = 256U / size;
-    y = 0;
-    for (row = 0; row < size; ++row) {
-        bottom = y << 8;
-        top = 65535 - bottom;
-        top_step = (top >> 8) * step;
-        bottom_step = (bottom >> 8) * step;
-        right_top = 0;
-        right_bottom = 0;
-        pixel = output;
-        for (column = 0; column < size; ++column) {
-            pixel[0] = (top >> 8);
-            pixel[1] = (right_top >> 8);
-            pixel[2] = (bottom >> 8);
-            pixel[3] = (right_bottom >> 8);
-            top -= top_step;
-            bottom -= bottom_step;
-            right_top += top_step;
-            right_bottom += bottom_step;
-            pixel += 4;
-        }
-        y += step;
-        output += size * 4;
-    }
+	int step;
+	step = 256U / size;
+	if (size > 0) {
+		int y;
+		unsigned char* pixel;
+		unsigned int row;
+		y = 0;
+		pixel = output + 2;
+		row = size;
+		do {
+			int bottom;
+			int top;
+			int right_bottom;
+			int right_top;
+			int top_step;
+			int bottom_step;
+			int neg_top_step;
+			int neg_bottom_step;
+			unsigned char* p;
+			unsigned int column;
+			bottom = y << 8;
+			top = 65535 - bottom;
+			right_bottom = 0;
+			right_top = 0;
+			top_step = (top >> 8) * step;
+			neg_top_step = -top_step;
+			bottom_step = (bottom >> 8) * step;
+			neg_bottom_step = -bottom_step;
+			for (p = pixel, column = size; column != 0; p += 4, --column) {
+				p[-2] = (top >> 8);
+				p[-1] = (right_top >> 8);
+				p[0] = (bottom >> 8);
+				p[1] = (right_bottom >> 8);
+				top += neg_top_step;
+				right_top += top_step;
+				bottom += neg_bottom_step;
+				right_bottom += bottom_step;
+			}
+			y += step;
+			pixel += size * 4;
+		} while (--row != 0);
+	}
 }

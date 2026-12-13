@@ -41,6 +41,7 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 	int h;
 	int rev;
 	int align;
+	int row;
 	int i;
 	int y;
 	int x;
@@ -59,19 +60,22 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 			h = bi.height;
 			rev = h >= 0;
 			bi.height = abs(h);
-			buf = m_alloc(abs(bi.height) * bi.width * 3,
-			    str_tmp);
+			buf = m_alloc(abs(bi.height) * bi.width * 3, str_tmp);
 			i = 0;
+			row = bi.width * 3;
 			if (bi.height > 0) {
-			align = (bi.width * 3) & 3;
-			do {
-				if (!rev)
-					fread(buf + i * bi.width * 3, 1, bi.width * 3, f);
-				else
-					fread(buf + (bi.height - i - 1) * bi.width * 3, 1, bi.width * 3, f);
-				if (align != 0)
-					fseek(f, 4 - align, 1);
-			} while (++i < bi.height);
+				align = row & 3;
+				do {
+					if (!rev) {
+						fread(buf + i * row, 1, row, f);
+					}
+					else {
+						fread(buf + (bi.height - i - 1) * row, 1, row, f);
+					}
+					if (align != 0) {
+						fseek(f, 4 - align, 1);
+					}
+				} while (++i < bi.height);
 			}
 			fclose(f);
 			i = 0;
@@ -90,13 +94,15 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 					for (x = 0; x < bi.width; x++) {
 						p = buf + (y * bi.width + x) * 3;
 						b = p[0];
-						d = (unsigned char*) (s->pixels + s->pitch * y + x);
 						g = p[1];
 						r = p[2];
-						if (b + g + r == 0)
+						d = (unsigned char*) (s->pixels + s->pitch * y + x);
+						if (b + g + r == 0) {
 							d[3] = 0;
-						else
+						}
+						else {
 							d[3] = 0xff;
+						}
 						d[2] = p[0];
 						d[1] = p[1];
 						d[0] = p[2];

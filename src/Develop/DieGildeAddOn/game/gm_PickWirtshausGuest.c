@@ -19,7 +19,7 @@ int gm_PickWirtshausGuest(int kind)
 	int cs;
 	int resultBits;
 	int sel;
-	int v;
+	volatile int v;
 	int bl;
 	unsigned char sex;
 	char* src;
@@ -43,39 +43,50 @@ int gm_PickWirtshausGuest(int kind)
 	r = gm_RandomFloat01();
 	if (kind == 1) {
 		row = 0;
-	} else {
+	}
+	else {
 		row = (kind != 2) + 1;
 	}
-	i = 0; threshold = tab + row * 5; do {
-		i++; if (r <= *threshold) {
-			kind = i;
+	i = 0;
+	threshold = tab + row * 5;
+	do {
+		i++;
+		if (r <= *threshold) {
+			v = i;
 			break;
 		}
-		threshold++; } while (i < 5);
+		threshold++;
+	} while (i < 5);
 	if (row == 1) {
 		cs = gm_RandomMod(3);
-	} else {
-		v = gm_RandomMod(2);
-		cs = row == 0 ? v : row - v;
+	}
+	else if (row == 0) {
+		cs = gm_RandomMod(2);
+	}
+	else {
+		cs = row - gm_RandomMod(2);
 	}
 	r = gm_RandomFloat01();
-	resultBits = kind;
-	for (col = 0; col < 5; col++) {
+	col = 0;
+	do {
 		if (r <= tab[cs * 5 + col]) {
 			resultBits = (col + 1) * 0x100;
-			break;
+			goto done;
 		}
-	}
-	memset(((char *)gm_WirtshausGuestScratch), 0, 0x21c);
+		col++;
+	} while (col < 5);
+	resultBits = v;
+done:
+	memset(gm_WirtshausGuestScratch, 0, 0x21c);
 	sex = gm_RandomMod(2);
 	gm_WirtshausGuestScratch[9] = sex;
 	if (sex == 0) {
-		src = g_14a5dbc[gm_RandomMod(0xbf) & 0xffff];
-	} else {
-		src = gm_FemaleNames[gm_RandomMod(0x70) & 0xffff];
+		strncpy((char*) (gm_WirtshausGuestScratch + 0x30), g_14a5dbc[gm_RandomMod(0xbf) & 0xffff], 0xf);
 	}
-	strncpy(((char *)gm_WirtshausGuestScratch) + 0x30, src, 0xf);
-	switch (kind) {
+	else {
+		strncpy((char*) (gm_WirtshausGuestScratch + 0x30), gm_FemaleNames[gm_RandomMod(0x70) & 0xffff], 0xf);
+	}
+	switch (v) {
 	case 1:
 		bl = 0x15;
 		sel = 0x2a;
@@ -97,13 +108,14 @@ int gm_PickWirtshausGuest(int kind)
 		sel = 0x54;
 		break;
 	default:
-		bl = (unsigned char) kind;
-		sel = kind;
+		bl = v;
+		sel = v;
 		break;
 	}
 	for (i = 0; i < 5; i++) {
-		((char *)gm_WirtshausGuestScratch)[0x80 + i] = (gm_RandomMod(sel) + bl + 1);
+		gm_WirtshausGuestScratch[0x80 + i] = (gm_RandomMod(sel) + bl + 1);
 	}
-	((char *)gm_WirtshausGuestScratch)[2] = 10;
-	return resultBits | kind;
+	resultBits |= v;
+	gm_WirtshausGuestScratch[2] = 10;
+	return resultBits;
 }

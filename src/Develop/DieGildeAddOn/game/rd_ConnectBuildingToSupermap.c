@@ -32,19 +32,18 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	char name[0x40];
 	char ctx[0x54];
 
-
-	float pos[4];
-	float ox1;
-	float oy1;
+	int j;
+	int i;
+	float step;
+	float rate;
+	float pos[3];
 	float ox2;
 	float oy2;
+	float oy1;
 	float dx;
 	float dy;
-	float rate;
-	float step;
+	float ox1;
 	int count;
-	int i;
-	int j;
 	int k;
 	char* box;
 	char* map;
@@ -67,7 +66,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	k = 0;
 	n = 0;
 	do {
-		p = (char*) (rd_SupermapScenePtr) + 0x7e24 + n;
+		p = (char*) ((int) rd_SupermapScenePtr + n + 0x7e24);
 		d = name - p;
 		do {
 			c = *p;
@@ -91,20 +90,18 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		rd_SupermapNodeKindB = 2;
 	}
 	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapScenePtr);
-	i = lc_GetBauplatzPrefix(typeIdArg, ctx);
-	if (i == 0) {
+	if (lc_GetBauplatzPrefix(typeIdArg, ctx) == 0) {
 		gv_Free3Fields(rd_SupermapPathMap);
 		return 0;
 	}
 	pos[0] = 0.0f;
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
-	d3_TransformToObjectSpace((char*) sceneObjectArg, pos, (float*)(ctx + 0x40));
+	d3_TransformToObjectSpace((char*) sceneObjectArg, pos, (float*) (ctx + 0x40));
 	*(int*) (ctx + 0x50) = 0;
 	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
 	if (*(int*) (ctx + 0x50) == 0) {
-		gv_Free3Fields(rd_SupermapPathMap);
-		return 0;
+		goto fail;
 	}
 	box = rd_GetBKSize(*(char**) (ctx + 0x50));
 	if (box == 0) {
@@ -112,66 +109,75 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		return 0;
 	}
 	pos[0] = *(float*) (rd_SupermapScenePtr + 0x18) + *(float*) (box + 0x40);
-	pos[1] = *(float*) (box + 0x44);
+	pos[1] = *(volatile float*) (box + 0x44);
 	pos[2] = *(float*) (rd_SupermapScenePtr + 0x1e) + *(float*) (box + 0x48);
-	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**)(ctx + 0x50), (char**) &rd_SupermapScenePtr);
+	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
 	pos[0] = *(float*) (box + 0x50) - *(float*) (rd_SupermapScenePtr + 0x18);
-	pos[1] = *(float*) (box + 0x44);
+	pos[1] = *(volatile float*) (box + 0x44);
 	pos[2] = *(float*) (rd_SupermapScenePtr + 0x1e) + *(float*) (box + 0x48);
-	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**)(ctx + 0x50), (char**) &rd_SupermapScenePtr);
-	if (ai_FindPathFromNearestWalkable((int)&rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
-        gv_Free3Fields(rd_SupermapPathMap);
-        return 0;
-    }
+	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
+		gv_Free3Fields(rd_SupermapPathMap);
+		return 0;
+	}
 	memcpy((char*) rd_SupermapPathOutputBuf, (char*) rd_SupermapScratchBuf, 0x800);
-
 
 	rd_SupermapPathLength = rd_SupermapSubpathLength;
 	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
-		gv_Free3Fields(rd_SupermapPathMap);
-		return 0;
+		goto fail;
 	}
 	if (rd_SupermapPathLength > rd_SupermapSubpathLength) {
 		if (rd_SupermapPathLength >= 5) {
 			memcpy((char*) rd_SupermapPathOutputBuf, (char*) rd_SupermapScratchBuf, 0x800);
 			rd_SupermapPathLength = rd_SupermapSubpathLength;
-		} else {
-			memcpy((char*) rd_SupermapPathOutputBuf + rd_SupermapPathLength * 2, (char*) rd_SupermapScratchBuf, 0x800);
+		}
+		else {
+			memcpy(rd_SupermapPathOutputBuf + rd_SupermapPathLength * 2, (char*) rd_SupermapScratchBuf, 0x800);
 			rd_SupermapPathLength += rd_SupermapSubpathLength;
 		}
-	} else if (rd_SupermapPathLength < 5) {
-		memcpy((char*) rd_SupermapPathOutputBuf + rd_SupermapPathLength * 2, (char*) rd_SupermapScratchBuf, 0x800);
+	}
+	else if (rd_SupermapPathLength < 5) {
+		memcpy(rd_SupermapPathOutputBuf + rd_SupermapPathLength * 2, (char*) rd_SupermapScratchBuf, 0x800);
 		rd_SupermapPathLength += rd_SupermapSubpathLength;
 	}
 	dy = oy2 - oy1;
 	dx = ox2 - ox1;
 	if (fabs(dy) > fabs(dx)) {
 		rate = (dx / fabs(dy));
-		step = (dy > 0.0f) ? 1.0f : -1.0f;
-		if ((int) oy1 != (int) oy2) {
+		step = ((oy2 - oy1) > 0.0f) ? 1.0f : -1.0f;
+		dy = oy1;
+		dx = ox1;
+		k = rd_SupermapPathLength;
+		if ((int) dy != (int) oy2) {
 			do {
-				rd_SupermapPathOutputBuf[rd_SupermapPathLength * 2] = (int) oy1;
-				rd_SupermapPathOutputBuf[rd_SupermapPathLength * 2 + 1] = (int) ox1;
-				rd_SupermapPathLength++;
+				rd_SupermapPathOutputBuf[k * 2] = (int) dy;
+				(rd_SupermapPathOutputBuf + 1)[*(volatile int*) &rd_SupermapPathLength * 2] = (int) dx;
+				rd_SupermapPathLength = ++k;
 				map = *(char**) (rd_SupermapPathMap + 0x24);
-				*(int*) (map + ((int) ox1 * *rd_SupermapScenePtr + (int) oy1) * 0x1c) = 6;
-				oy1 += step;
-				ox1 += rate;
-			} while ((int) oy1 != (int) oy2);
+				*(int*) (map + ((int) dx * *rd_SupermapScenePtr + (int) dy) * 0x1c) = 6;
+				dy += step;
+				dx += rate;
+				k = rd_SupermapPathLength;
+			} while ((int) dy != (int) oy2);
 		}
-	} else {
+	}
+	else {
 		rate = (dy / fabs(dx));
-		step = (dx > 0.0f) ? 1.0f : -1.0f;
-		if ((int) ox1 != (int) ox2) {
+		step = ((ox2 - ox1) > 0.0f) ? 1.0f : -1.0f;
+		dy = oy1;
+		dx = ox1;
+		k = rd_SupermapPathLength;
+		if ((int) dx != (int) ox2) {
 			do {
-				rd_SupermapPathOutputBuf[rd_SupermapPathLength * 2] = (int) oy1;
-				rd_SupermapPathOutputBuf[rd_SupermapPathLength * 2 + 1] = (int) ox1;
-				rd_SupermapPathLength++;
+				rd_SupermapPathOutputBuf[k * 2] = (int) dy;
+				(rd_SupermapPathOutputBuf + 1)[*(volatile int*) &rd_SupermapPathLength * 2] = (int) dx;
+				rd_SupermapPathLength = ++k;
 				map = *(char**) (rd_SupermapPathMap + 0x24);
-				*(int*) (map + ((int) ox1 * *rd_SupermapScenePtr + (int) oy1) * 0x1c) = 6;
-				ox1 += step;
-				oy1 += rate;
-			} while ((int) ox1 != (int) ox2);
+				*(int*) (map + ((int) dx * *rd_SupermapScenePtr + (int) dy) * 0x1c) = 6;
+				dx += step;
+				dy += rate;
+				k = rd_SupermapPathLength;
+			} while ((int) dx != (int) ox2);
 		}
 	}
 	dst = d3_FindSceneObject((char*) sceneObjectArg, 0x100, 0, s_68149c);
@@ -179,46 +185,64 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		dst = (char*) sceneObjectArg;
 	}
 	d3_TransformPoint(dst, dst + 0x4c, pos);
-	i = 0;
-	j = 0;
-	if (d3sm_3D2SuperMap(rd_SupermapPathMap, pos, &i, &j, 0) != 0) {
-		if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, i, j, -1, -1) != 0) {
-			gv_Free3Fields(rd_SupermapPathMap);
-			if (d2_CityMapWidth >= 0x780) {
-					for (n = 0; n < rd_SupermapPathLength; n++) {
-						map = *(char**) (rd_SupermapScenePtr + 5);
-						*(map + (unsigned int) rd_SupermapPathOutputBuf[n * 2 + 1] * *rd_SupermapScenePtr + (unsigned int) rd_SupermapPathOutputBuf[n * 2]) = (unsigned char) rd_SupermapNodeKindB;
-					}
-					for (n = 0; n < rd_SupermapSubpathLength; n++) {
-						map = *(char**) (rd_SupermapScenePtr + 5);
-						*(map + (unsigned int) rd_SupermapScratchBuf[n * 2 + 1] * *rd_SupermapScenePtr + (unsigned int) rd_SupermapScratchBuf[n * 2]) = (unsigned char) rd_SupermapNodeKindB;
-					}
-				} else {
-					p = (char*) rd_SupermapPathOutputBuf;
-					for (n = 0; n < rd_SupermapPathLength; n++, p += 2) {
-						for (k = -1; k < 2; k++) {
-							for (i = -1; i < 2; i++) {
-								map = *(char**) (rd_SupermapScenePtr + 5);
-								*(map + ((unsigned int) (unsigned char) p[1] + k) * *rd_SupermapScenePtr + (unsigned int) (unsigned char) p[0] + i) = (unsigned char) rd_SupermapNodeKindB;
-							}
-						}
-					}
-					p = (char*) rd_SupermapScratchBuf;
-					for (n = 0; n < rd_SupermapSubpathLength; n++, p += 2) {
-						for (k = -1; k < 2; k++) {
-							for (i = -1; i < 2; i++) {
-								map = *(char**) (rd_SupermapScenePtr + 5);
-								*(map + ((unsigned int) (unsigned char) p[1] + k) * *rd_SupermapScenePtr + (unsigned int) (unsigned char) p[0] + i) = (unsigned char) rd_SupermapNodeKindB;
-							}
-						}
-					}
-				}
-			if ((g_1043698 & 2) == 0) {
-				d3_FloorGeometryDirty = 1;
-			}
-			return 1;
-		}
+	if (d3sm_3D2SuperMap(rd_SupermapPathMap, pos, &i, &j, 0) == 0) {
+		goto fail;
 	}
+	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, i, j, -1, -1) == 0) {
+		goto fail;
+	}
+	{
+		gv_Free3Fields(rd_SupermapPathMap);
+		if (d2_CityMapWidth >= 0x780) {
+			for (n = 0; n < rd_SupermapPathLength; n++) {
+				*(*(char**) (rd_SupermapScenePtr + 5) +
+				  (unsigned int) rd_SupermapPathOutputBuf[n * 2 + 1] * *rd_SupermapScenePtr +
+				  (unsigned int) rd_SupermapPathOutputBuf[n * 2]) = (unsigned char) rd_SupermapNodeKindB;
+			}
+			for (n = 0; n < rd_SupermapSubpathLength; n++) {
+				*(*(char**) (rd_SupermapScenePtr + 5) +
+				  (unsigned int) rd_SupermapScratchBuf[n * 2 + 1] * *rd_SupermapScenePtr +
+				  (unsigned int) rd_SupermapScratchBuf[n * 2]) = (unsigned char) rd_SupermapNodeKindB;
+			}
+		}
+		else {
+			n = 0;
+			if (rd_SupermapPathLength > 0) {
+				p = (char*) rd_SupermapPathOutputBuf;
+				do {
+					for (d = -1; d < 2; d++) {
+						for (count = -1; count < 2; count++) {
+							map = *(char**) (rd_SupermapScenePtr + 5);
+							*(map + ((unsigned int) (unsigned char) p[1] + d) * *rd_SupermapScenePtr +
+							  (unsigned int) (unsigned char) p[0] + count) = (unsigned char) rd_SupermapNodeKindB;
+						}
+					}
+					n++;
+					p += 2;
+				} while (n < rd_SupermapPathLength);
+			}
+			n = 0;
+			if (rd_SupermapSubpathLength > 0) {
+				p = (char*) rd_SupermapScratchBuf;
+				do {
+					for (d = -1; d < 2; d++) {
+						for (count = -1; count < 2; count++) {
+							map = *(char**) (rd_SupermapScenePtr + 5);
+							*(map + ((unsigned int) (unsigned char) p[1] + d) * *rd_SupermapScenePtr +
+							  (unsigned int) (unsigned char) p[0] + count) = (unsigned char) rd_SupermapNodeKindB;
+						}
+					}
+					n++;
+					p += 2;
+				} while (n < rd_SupermapSubpathLength);
+			}
+		}
+		if ((g_1043698 & 2) == 0) {
+			d3_FloorGeometryDirty = 1;
+		}
+		return 1;
+	}
+fail:
 	gv_Free3Fields(rd_SupermapPathMap);
 	return 0;
 }

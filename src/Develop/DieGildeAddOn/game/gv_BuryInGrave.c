@@ -26,23 +26,24 @@ int gv_BuryInGrave(char* e)
 {
 	BUILDING_RECORD* p;
 	ENTITY_SLOT* q;
+	ENTITY_SLOT* r;
 	char* ent;
 	GV_SLOT_ENTRY* slot;
 	int* base;
-	int* cur;
 	int* best;
+	int* cur;
 	int i;
 	int n;
 	int kind;
 	int slot_index;
 
 	gm_ResolveEntityById((void**) &p, 0, 0, *(int*) (e + 8));
-	if (p == 0 || p->slot_index.u16 == 0xffff
-		|| ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[p->slot_index.u16]) == gm_CityEntity) {
+	if (p == 0 || p->slot_index.u16 == 0xffff ||
+		((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[p->slot_index.u16]) == gm_CityEntity) {
 		return -1;
 	}
 	kind = p->type.u8;
-	if (((char)(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[kind].category)) != 0x1d) {
+	if (((char) (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[kind].category)) != 0x1d) {
 		return -2;
 	}
 	ent = p->f_65.p;
@@ -56,32 +57,34 @@ int gv_BuryInGrave(char* e)
 	if (q == 0) {
 		return -6;
 	}
-	slot_index = *(int*) (e + 0xc);
-	slot = gv_GetSlotEntry((int) ent, slot_index, e[0x10]);
-	if (slot == 0 || slot->f_8.s16 != q->max_hp.s16) {
+	r = q;
+	slot = gv_GetSlotEntry((int) ent, slot_index = *(int*) (e + 0xc), e[0x10]);
+	if (slot == 0 || slot->f_8.s16 != r->max_hp.s16) {
 		return -7;
 	}
 	base = (int*) slot->f_10;
 	n = gm_PowerOfTwoMasks[slot_index];
 	best = base;
-	cur = base;
-	for (i = 0; i < n; i++, cur += 0x11) {
-		if (*best == -1) {
-			break;
+	i = 0;
+	if (i < n) {
+		cur = base;
+		for (; i < n; i++, cur += 0x11) {
+			if (*best == -1) {
+				break;
+			}
+			if (*cur == -1) {
+				best = base + i * 0x11;
+				break;
+			}
+			if (best[0x10] > cur[0x10]) {
+				best = cur;
+			}
 		}
-		if (*cur == -1) {
-			best = base + i * 0x11;
-			break;
-		}
-		if (best[0x10] > cur[0x10]) {
-			best = cur;
-		}
-
 	}
-	*best = q->entity_id.s32;
-	strcpy((char*) best + 4, ((char *) q) + 0x30);
-	strcpy((char*) best + 0x14, ((char *) q) + 0x40);
-	*(PoolEntry5*) ((char*) best + 0x24) = *(PoolEntry5*) (((char *) q) + 0x80);
+	*best = r->entity_id.s32;
+	strcpy((char*) best + 4, ((char*) q) + 0x30);
+	strcpy((char*) best + 0x14, ((char*) q) + 0x40);
+	*(PoolEntry5*) ((char*) best + 0x24) = *(PoolEntry5*) (((char*) q) + 0x80);
 	*(int*) ((char*) best + 0x2c) = q->f_167.u8;
 	*(int*) ((char*) best + 0x30) = q->is_active.u8;
 	*(int*) ((char*) best + 0x34) = q->age.u8;

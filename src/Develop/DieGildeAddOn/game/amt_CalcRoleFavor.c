@@ -16,7 +16,7 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 	int i;
 	int j;
 	int code;
-	int v7;
+	volatile int v7;
 	int* tbl;
 
 	i = amt_GetOfficeGroup(*(unsigned char*) (target + 0x166));
@@ -26,9 +26,10 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 		tbl = (int*) 0x5edc90;
 		do {
 			if (gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164)) == *tbl) {
-				v = *(float*) ((i + j * 10) * 4 + 0x5edc94);
+				code = i + j * 10;
+				v = *(float*) (code * 4 + 0x5edc94);
 				if (buildingQual >= 2) {
-					v = v + (float) abs(v);
+					v = v + (float) abs(*(float*) (code * 4 + 0x5edc94));
 				}
 				break;
 			}
@@ -37,17 +38,12 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 		} while ((int) tbl < 0x5edee8);
 	}
 	code = *(int*) (target + 0x1cc);
-	if (code & 0x1000) {
-		code = 0x26;
-	} else if (code & 0x2000) {
-		code = 0x27;
-	} else if (code & 0x800) {
-		code = 0x25;
-	} else if (code & 0x400) {
-		code = 0x24;
-	} else {
-		code = (code & 0x200) ? 0x23 : 0;
-	}
+	code = (code & 0x1000)   ? 0x26
+		   : (code & 0x2000) ? 0x27
+		   : (code & 0x800)  ? 0x25
+		   : (code & 0x400)  ? 0x24
+		   : (code & 0x200)  ? 0x23
+							 : 0;
 	if (code != 0) {
 		if ((*(int*) (actor + 0x1cc) & 0x3c00) == 0) {
 			v7 = (*(int*) (actor + 0x1cc) & 0x200) ? 0x23 : 0;
@@ -55,9 +51,9 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 				j = 0;
 				tbl = (int*) 0x5edef0;
 				do {
-					if (*tbl == code) {
-						v = v + *(float*) ((amt_GetOfficeGroup(*(unsigned char*) (actor + 0x166)) + j * 10) * 4 +
-								   0x5edef4);
+					if (code == *tbl) {
+						v = v +
+							*(float*) ((amt_GetOfficeGroup(*(unsigned char*) (actor + 0x166)) + j * 10) * 4 + 0x5edef4);
 						break;
 					}
 					tbl += 10;

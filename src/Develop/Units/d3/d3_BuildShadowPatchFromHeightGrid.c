@@ -35,8 +35,17 @@ extern unsigned char d3_WBufferEnabled;
 
 /* ADDRESS: GOLDTL 0x00457f40 */
 /* ADDRESS: GOLDDE 0x0044d700 */
-int d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride, int base,
-	float* offset, float* scale, GOLDTL_TileUv* uv, unsigned long diffuse)
+int d3_BuildShadowPatchFromHeightGrid(
+	void* vb,
+	void* ib,
+	int* rect,
+	int stride,
+	int base,
+	float* offset,
+	float* scale,
+	GOLDTL_TileUv* uv,
+	unsigned long diffuse
+)
 {
 	GOLDTL_BufferVtbl* ops;
 
@@ -55,22 +64,33 @@ int d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride,
 	int h2;
 	int h3;
 	int th;
+	int wp;
+	int hp;
 	float fx;
 	float fy;
 	float fz;
 	float sx;
 	float su;
 	float u2;
+	float sz;
+	float sv;
+	float hf;
+	int vbytes;
+	int ibytes;
 
+	w = rect[1] - rect[0];
+	h = rect[3] - rect[2];
 	verts = 0;
 	idxs = 0;
 	count = 0;
-	w = rect[1] - rect[0];
-	h = rect[3] - rect[2];
+	wp = w + 1;
+	hp = h + 1;
+	vbytes = hp * wp * 0x18;
+	ibytes = h * w * 0xc;
 	ops = *(GOLDTL_BufferVtbl**) vb;
-	ops->Lock(vb, 0, (h + 1) * (w + 1) * 0x18, &verts, 0x2000);
+	ops->Lock(vb, 0, vbytes, &verts, 0x2000);
 	ops = *(GOLDTL_BufferVtbl**) ib;
-	ops->Lock(ib, 0, h * w * 0xc, &idxs, 0x2000);
+	ops->Lock(ib, 0, ibytes, &idxs, 0x2000);
 	if (verts == 0) {
 		goto cleanup;
 	}
@@ -80,9 +100,11 @@ int d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride,
 
 	fx = (float) rect[0] * scale[0] + offset[0];
 	fy = (d3_WBufferEnabled ? 2.5f : 1.5f) + offset[1];
+	fz = (float) rect[2] * scale[2] + offset[2];
 	y = rect[2];
-	fz = (float) y * scale[2] + offset[2];
 	u2 = uv->v;
+	sz = fz;
+	sv = uv->v;
 
 	while (y <= rect[3]) {
 		x = rect[0];
@@ -90,19 +112,22 @@ int d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride,
 		su = uv->u;
 		while (x <= rect[1]) {
 			height = *(unsigned char*) (base + y * stride + x);
+			hf = (float) height;
 			((GOLDTL_TerrainVertex*) verts)->x = sx;
-			((GOLDTL_TerrainVertex*) verts)->y = (float) height * scale[1] + fy;
-			((GOLDTL_TerrainVertex*) verts)->z = fz;
+			((GOLDTL_TerrainVertex*) verts)->y = hf * scale[1] + fy;
+			((GOLDTL_TerrainVertex*) verts)->z = sz;
 			((GOLDTL_TerrainVertex*) verts)->diffuse = diffuse;
 			((GOLDTL_TerrainVertex*) verts)->u = su;
-			((GOLDTL_TerrainVertex*) verts)->v = u2;
+			((GOLDTL_TerrainVertex*) verts)->v = sv;
 			verts = (GOLDTL_TerrainVertex*) verts + 1;
 			sx += scale[0];
 			su += uv->du;
 			x++;
 		}
 		fz += scale[2];
+		sz += scale[2];
 		u2 += uv->dv;
+		sv += uv->dv;
 		y++;
 	}
 
@@ -110,6 +135,7 @@ int d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride,
 	ops->Unlock(vb);
 	verts = 0;
 	th = (25.0f / scale[1]);
+	wp = w + 1;
 
 	i = 0;
 	while (i < h) {
@@ -119,20 +145,18 @@ int d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int stride,
 				h0 = *(unsigned char*) (base + (rect[2] + i) * stride + rect[0] + j);
 				h1 = *(unsigned char*) (base + (rect[2] + i) * stride + rect[0] + j + 1);
 				h2 = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j);
-				if (abs(h0 - h1) <= th && abs(h0 - h2) <= th
-					&& abs(h1 - h2) <= th) {
-					((unsigned short*) idxs)[0] = (i * (w + 1) + j);
-					((unsigned short*) idxs)[1] = (i * (w + 1) + j + 1);
-					((unsigned short*) idxs)[2] = ((i + 1) * (w + 1) + j);
+				if (abs(h0 - h1) <= th && abs(h0 - h2) <= th && abs(h1 - h2) <= th) {
+					((unsigned short*) idxs)[0] = (i * wp + j);
+					((unsigned short*) idxs)[1] = (i * wp + j + 1);
+					((unsigned short*) idxs)[2] = ((i + 1) * wp + j);
 					idxs = (char*) idxs + 6;
 					count++;
 				}
-				h3 = *(unsigned char*)(base + (rect[2] + i + 1) * stride + rect[0] + j + 1);
-				if (abs(h3 - h1) <= th && abs(h3 - h2) <= th
-					&& abs(h1 - h2) <= th) {
-					((unsigned short*) idxs)[0] = (i * (w + 1) + j + 1);
-					((unsigned short*) idxs)[1] = ((i + 1) * (w + 1) + j + 1);
-					((unsigned short*) idxs)[2] = ((i + 1) * (w + 1) + j);
+				h3 = *(unsigned char*) (base + (rect[2] + i + 1) * stride + rect[0] + j + 1);
+				if (abs(h3 - h1) <= th && abs(h3 - h2) <= th && abs(h1 - h2) <= th) {
+					((unsigned short*) idxs)[0] = (i * wp + j + 1);
+					((unsigned short*) idxs)[1] = ((i + 1) * wp + j + 1);
+					((unsigned short*) idxs)[2] = ((i + 1) * wp + j);
 					idxs = (char*) idxs + 6;
 					count++;
 				}

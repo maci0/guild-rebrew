@@ -39,9 +39,9 @@ int io_AppendText(char*, ...);
 /* ADDRESS: GOLDDE 0x0053b2b0 */
 void he_RunTitleGrantEvent(char* obj)
 {
-	ENTITY_RECORD_VIEW* rec;
-	char* h;
 	ENTITY_RECORD_VIEW* p;
+	char* h;
+	ENTITY_RECORD_VIEW* rec;
 	char* name;
 
 	rec = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) obj)->house];
@@ -56,7 +56,8 @@ void he_RunTitleGrantEvent(char* obj)
 		return;
 	}
 	p = (ENTITY_RECORD_VIEW*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
-	if (((HE_ACTION_RECORD*) obj)->f_70 == -2 || ((HE_ACTION_RECORD*) obj)->f_70 == -1 || rec->entity_index == 0xffff || p == 0) {
+	if (((HE_ACTION_RECORD*) obj)->f_70 == -2 || ((HE_ACTION_RECORD*) obj)->f_70 == -1 || rec->entity_index == 0xffff ||
+		p == 0) {
 		if (*(int*) (obj + 0x74) != 0) {
 			d2_CloseActionPopup(obj);
 		}
@@ -68,7 +69,8 @@ void he_RunTitleGrantEvent(char* obj)
 		if (*(char**) (obj + 0x74) == 0) {
 			if (p == rec) {
 				d2_CreateActionPopupSlot(obj, 0, 0, str_SPECIAL_TITEL, 0x5fd);
-			} else {
+			}
+			else {
 				d2_CreateActionPopupSlot(obj, 0, 0, str_SPECIAL_TITEL_ANDERE, 0x5fe);
 			}
 		}
@@ -89,74 +91,119 @@ void he_RunTitleGrantEvent(char* obj)
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
 				io_AppendText((char*) (0x42a3), name);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
 				io_AppendText((char*) (0x42a1), name);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
 				io_AppendText((char*) (0x429f), name);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] != 2) {
-				io_AppendText((char*) (0x1617),
-					((char (*)[0x2f4]) gm_CityDisplayNames)[gm_ActiveTownIndex],
-					name, p->entity_index,
-					(p->gender == 0)
-						? (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x114)
-						: (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x11e));
-			} else {
-				io_AppendText((char*) (0x1618),
-					((char (*)[0x2f4]) gm_CityDisplayNames)[gm_ActiveTownIndex],
-					name, p->entity_index,
-					(p->gender != 0) ? 0x120 : 0x116);
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] != 2) {
+				io_AppendText(
+					(char*) (0x1617),
+					&gm_CityDisplayNames[gm_ActiveTownIndex * 0x2f4],
+					name,
+					p->entity_index,
+					(p->gender == 0) ? (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x114)
+									 : (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x11e)
+				);
+			}
+			else {
+				io_AppendText(
+					(char*) (0x1618),
+					&gm_CityDisplayNames[gm_ActiveTownIndex * 0x2f4],
+					name,
+					p->entity_index,
+					0x116 + p->gender * 10
+				);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
 				d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftKurz, 0, 0x64);
 				d3snd_QueueSound(-8, 0, str_VERLEIHUNG_BUERGERRECHT, 0, 0xfa);
-				d3snd_QueueSound(-8, 0, (p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
+				d3snd_QueueSound(
+					-8,
+					0,
+					(p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH,
+					((HE_ACTION_RECORD*) obj)->f_ac.u8[0],
+					0x64
+				);
 				d3snd_QueueSound(-7, 0, str_MausclickLinks_s_01, -1, 0);
-			} else {
+			}
+			else {
 				if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] <= 3) {
 					d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftKurz, 0, 0x64);
-				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 6) {
+				}
+				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 6) {
 					d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftMittel, 0, 0x64);
-				} else {
+				}
+				else {
 					d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftLang, 0, 0x64);
 				}
 				if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 7) {
 					d3snd_QueueSound(-8, 0, str_VERLEIHUNG_TITEL, 0, 0xfa);
-					d3snd_QueueSound(-8, 0, (p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
-				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
+					d3snd_QueueSound(
+						-8,
+						0,
+						(p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH,
+						((HE_ACTION_RECORD*) obj)->f_ac.u8[0],
+						0x64
+					);
+				}
+				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
 					d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_ERHALTEN_HS_02, -1, 0x64);
-				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
+				}
+				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
 					d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_03", -1, 0x64);
-				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
+				}
+				else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
 					d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_04", -1, 0x64);
 				}
 				d3snd_QueueSound(-7, 0, str_MausclickLinks_s_01, -1, 0);
 			}
-		} else {
+		}
+		else {
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
-				io_AppendText((char*) (0x42a4), p->entity_index, (p->gender != 0) ? 0x127 : 0x11d, p->entity_index);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
-				io_AppendText((char*) (0x42a2), p->entity_index, (p->gender != 0) ? 0x126 : 0x11c, p->entity_index);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
-				io_AppendText((char*) (0x42a0), p->entity_index, (p->gender != 0) ? 0x125 : 0x11b, p->entity_index);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] != 2) {
-				io_AppendText((char*) (0x161a), p->entity_index, p->entity_index,
-					(p->gender == 0)
-						? (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x114)
-						: (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x11e),
-					p->entity_index);
-			} else {
+				io_AppendText((char*) (0x42a4), p->entity_index, 0x11d + p->gender * 10, p->entity_index);
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
+				io_AppendText((char*) (0x42a2), p->entity_index, 0x11c + p->gender * 10, p->entity_index);
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
+				io_AppendText((char*) (0x42a0), p->entity_index, 0x11b + p->gender * 10, p->entity_index);
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] != 2) {
+				io_AppendText(
+					(char*) (0x161a),
+					p->entity_index,
+					p->entity_index,
+					(p->gender == 0) ? (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x114)
+									 : (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x11e),
+					p->entity_index
+				);
+			}
+			else {
 				io_AppendText((char*) (0x161b), p->entity_index);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
 				d3snd_QueueSound(-8, 0, str_VERLEIHUNG_BUERGERRECHT_KONKURENT, 0, 0x64);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 7) {
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 7) {
 				d3snd_QueueSound(-8, 0, str_VERLEIHUNG_TITEL_KONKURENT, 0, 0x64);
-				d3snd_QueueSound(-8, 0, (p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
+				d3snd_QueueSound(
+					-8,
+					0,
+					(p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH,
+					((HE_ACTION_RECORD*) obj)->f_ac.u8[0],
+					0x64
+				);
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
 				d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_FB_HS_02, -1, 0x64);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
 				d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_FB_HS_03, -1, 0x64);
-			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
+			}
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
 				d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_FB_HS_04, -1, 0x64);
 			}
 		}

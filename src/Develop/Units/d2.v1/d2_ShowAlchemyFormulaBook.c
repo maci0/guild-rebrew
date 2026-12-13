@@ -81,7 +81,9 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 {
 	char* e;
 	char* data;
-	int* src; int* records;
+	int* src;
+	int* records;
+	int wnd;
 	int* ids;
 	int items[6];
 	int two[2];
@@ -92,7 +94,6 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	int owner;
 	float frac;
 	int win;
-	int wnd;
 	int list;
 	int sel;
 	int prev;
@@ -101,7 +102,6 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	int i;
 	int x;
 	int y;
-	int item;
 	int dlg;
 
 	e = (char*) alchemyObjectArg;
@@ -146,16 +146,15 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		}
 		x = (count & 1) * 0xf0 + 10;
 		y = (count / 2) * 0x50 + 10;
-		item = d2_AddElementToWindow(x, y, src[0] + 0xdf, wnd);
-		*ids = item;
-		((D2_CONTROL_TL*) d2_Controls)[item].value_05c = 1;
-		*(int*) (&((D2_CONTROL_TL*) d2_Controls)[item].associated_object) = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[src[0]]);
-		d2_AddToRadioGroup(list, item);
+		*ids = dlg = d2_AddElementToWindow(x, y, src[0] + 0xdf, wnd);
+		((D2_CONTROL_TL*) d2_Controls)[dlg].value_05c = 1;
+		((D2_CONTROL_TL*) d2_Controls)[dlg].associated_object = &((OBJECT_PROTOTYPE*) lpObjektePROT)[src[0]];
+		d2_AddToRadioGroup(list, dlg);
 		io_FormatTextBuffer(buf, str_fmt_s, src[0] * 2 + 0x9a8);
-		item = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
-		((D2_CONTROL_TL*) d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[wnd].width / 2 - 10;
-		d2_SetElementFont(item, 0x54);
-		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (*(float*) (src + 1) * g_66413c), 0x4df);
+		dlg = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
+		((D2_CONTROL_TL*) d2_Controls)[dlg].width = ((Screen*) d2_Windows)[wnd].xc / 2 - 10;
+		d2_SetElementFont(dlg, 0x54);
+		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (g_66413c * (*(float*) (src + 1))), 0x4df);
 		count++;
 		ids++;
 	}
@@ -164,18 +163,29 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		d2_SetForm(win, 4);
 		io_AppendText(str_dollar_C);
 		if (sel != 0) {
-			dlg = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
+			dlg = d2_AddWindowValueGauge(
+				(((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2,
+				0x12,
+				0x12c,
+				0,
+				0x64,
+				0x75,
+				0x42,
+				d2_CurrentWindowId
+			);
 			if (sel == 1) {
 				io_FormatTextBuffer(buf, (char*) 0x404b);
-			} else if (sel == 2) {
+			}
+			else if (sel == 2) {
 				io_FormatTextBuffer(buf, (char*) 0x404c, owner * 2 + 0x9a8);
-			} else if (sel == 3) {
+			}
+			else if (sel == 3) {
 				io_FormatTextBuffer(buf, (char*) 0x404d, owner + 0x4172);
 			}
-			item = d2_ShowTxt(0, 0, buf, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) d2_Controls)[item].width = ((Screen*) d2_CurrentWindow)->xc;
-			((D2_CONTROL_TL*) d2_Controls)[item].value_06c = 1;
-			d2_SetElementFont(item, 0x54);
+			x = d2_ShowTxt(0, 0, buf, d2_CurrentWindowId);
+			((D2_CONTROL_TL*) d2_Controls)[x].width = ((Screen*) d2_CurrentWindow)->xc;
+			((D2_CONTROL_TL*) d2_Controls)[x].value_06c = 1;
+			d2_SetElementFont(x, 0x54);
 			d2_SetElementValue(dlg, 0, 0x64, (int) (frac * flt_100_0));
 		}
 		d2_SetElementEnabled(btn1, d2_RadioGroupItems[list].n != -1 && count != 0 && sel == 0);
@@ -197,16 +207,15 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				}
 				x = (count & 1) * 0xf0 + 10;
 				y = (count / 2) * 0x50 + 10;
-				item = d2_AddElementToWindow(x, y, src[0] + 0xdf, wnd);
-				*ids = item;
-				((D2_CONTROL_TL*) d2_Controls)[item].value_05c = 1;
-				*(int*) (&((D2_CONTROL_TL*) d2_Controls)[item].associated_object) = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[src[0]]);
-				d2_AddToRadioGroup(list, item);
+				*ids = dlg = d2_AddElementToWindow(x, y, src[0] + 0xdf, wnd);
+				((D2_CONTROL_TL*) d2_Controls)[dlg].value_05c = 1;
+				((D2_CONTROL_TL*) d2_Controls)[dlg].associated_object = &((OBJECT_PROTOTYPE*) lpObjektePROT)[src[0]];
+				d2_AddToRadioGroup(list, dlg);
 				io_FormatTextBuffer(buf2, str_fmt_s, src[0] * 2 + 0x9a8);
-				item = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
-				((D2_CONTROL_TL*) d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[wnd].width / 2 - 10;
-				d2_SetElementFont(item, 0x54);
-				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (*(float*) (src + 1) * g_66413c), 0x4df);
+				dlg = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
+				((D2_CONTROL_TL*) d2_Controls)[dlg].width = ((Screen*) d2_Windows)[wnd].xc / 2 - 10;
+				d2_SetElementFont(dlg, 0x54);
+				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (g_66413c * (*(float*) (src + 1))), 0x4df);
 				count++;
 				ids++;
 			}
@@ -215,7 +224,8 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
 				for (i = 0; i < 6; i++) {
 					if (d2_RadioGroupItems[list].n != i) {
@@ -223,11 +233,13 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 					}
 					if (ahm_PickRandomUnknownRecipe((int) data) != 0) {
 						he_SendEvent096(e, records, i);
-					} else {
+					}
+					else {
 						d2_ShowModalMessageBox(g_14b59e0, 0);
 					}
 				}
-			} else if (d2_CurrentElementId == btn0) {
+			}
+			else if (d2_CurrentElementId == btn0) {
 				d2_SendAlchemyResearch(e, records);
 			}
 		}

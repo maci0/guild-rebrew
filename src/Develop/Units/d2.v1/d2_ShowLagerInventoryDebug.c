@@ -41,10 +41,12 @@ void d2_ShowLagerInventoryDebug(void)
 	int id;
 	int slot;
 	int v1c;
+	D2_WIN* win;
 
 	idx = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
-	d2_SetElementFont(((D2_WIN*)d2_Windows)[idx].slot, 0x54);
+	d2_SetElementFont(((D2_WIN*) d2_Windows)[idx].slot, 0x54);
 	if (main_RunFrameLoop((void*) 0x5b39c0, 0x657c7) != 0) {
+		win = &((D2_WIN*) d2_Windows)[idx];
 		do {
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
@@ -63,13 +65,22 @@ void d2_ShowLagerInventoryDebug(void)
 				p = save;
 				do {
 					rec = (Rec80*) (p - 0x1c);
-					if (*(unsigned short*) (p - 0x1c) != 0 && rec->f04 != 0) {
-						id = rec->f00;
-						slot = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]);
+					if (*(volatile unsigned short*) (p - 0x1c) != 0 && rec->f04 != 0) {
+						id = *(unsigned short*) (p - 0x1c);
+						slot = (int) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id]);
 						v1c = rec->f1c;
-						io_AppendText((char*) (0x6ab804), slot + 1, (int) rec->f20, rec->f24,
-							(int) rec->f38, (int) eval_ObjektPreis2Credits(id, 100), rec->f10,
-							rec->f14, v1c, rec->f18);
+						io_AppendText(
+							(char*) (0x6ab804),
+							slot + 1,
+							(int) rec->f20,
+							rec->f24,
+							(int) rec->f38,
+							(int) eval_ObjektPreis2Credits(id, 100),
+							rec->f14,
+							rec->f10,
+							v1c,
+							rec->f18
+						);
 					}
 					p += 0x80;
 					n--;
@@ -77,7 +88,7 @@ void d2_ShowLagerInventoryDebug(void)
 				base += 0x2f4;
 				save += 0x2a90;
 			} while ((int) base < 0x868c30);
-			d2_UpdateWindowDrag(&((D2_WIN*)d2_Windows)[idx]);
+			d2_UpdateWindowDrag(win);
 		} while (main_RunFrameLoop((void*) 0x5b39c0, 0x657c7) != 0);
 	}
 	d2_CloseWindow(idx);

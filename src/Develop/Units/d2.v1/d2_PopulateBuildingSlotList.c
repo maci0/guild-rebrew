@@ -45,42 +45,45 @@ typedef struct DialogState {
 /* ADDRESS: GOLDDE 0x00570eb0 */
 void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int type)
 {
-	SlotItem* item;
-	DialogEntry* de;
 	int saved;
+	int id1;
 	int count;
 	int i;
-	int id1;
+	int y;
+	SlotItem* item;
+	DialogEntry* de;
 
-	count = 0;
 	saved = 0;
 	if (type == (unsigned int) st->type) {
-		saved = *(int*) (g_1016198 + st->slot * 0x3cc);
+		saved = *(int*) (0x1016198 + st->slot * 0x3cc);
 	}
 	d2_SetForm(st->handle, 2);
 	io_AppendText((char*) ((int) str_dollar_C));
 	d2_SetForm(st->handle, 4);
 	io_AppendText((char*) ((int) str_dollar_C));
-	{
-		int id2;
-		d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &id2, &id1, (int*) &type);
-	}
+	d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &count, &id1, (int*) &type);
 
 	item = FindSlotEntryFiltered(0, building, 0, 0, st->type);
+	count = 0;
 	if (item != 0) {
-		register int y = 2;
+		y = 2;
 		de = st->entries;
 		do {
 			de->item = item;
 			de->id = item->id;
-			de->kind = gm_GetEntitySlotIndex(*(int*) (building + 0x65), (int*) item);
-			de->btn = d2_AddElementToWindow(1, y, (item->flag == -1) ? d2_GraveSlotIconIds[st->type] : d2_GraveyardActiveSlotIcons[st->type], st->slot);
-			if (he_HasActiveGrabpflege(building, item->id, de->kind)) {
+			de->kind = gm_GetEntitySlotIndex(*(int*) (*(char* volatile*) &building + 0x65), (int*) item);
+			de->btn = d2_AddElementToWindow(
+				1,
+				y,
+				(item->flag == -1) ? d2_GraveSlotIconIds[st->type] : d2_GraveyardActiveSlotIcons[st->type],
+				st->slot
+			);
+			if (he_HasActiveGrabpflege(*(char* volatile*) &building, item->id, de->kind)) {
 				d2_AddElementToWindow(0xf, y + 7, 0x7de, st->slot);
 			}
 			*(int*) ((char*) d2_Controls + 0x5c + de->btn * 0x2f4) = 1;
 			*(int*) ((char*) d2_Controls + 0x1d0 + de->btn * 0x2f4) = 3;
-			item = FindSlotEntryFiltered(0, building, item, 0, st->type);
+			item = FindSlotEntryFiltered(0, *(char* volatile*) &building, item, 0, st->type);
 			count++;
 			y += 0x35;
 			de++;
@@ -100,7 +103,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 			de->btn = -1;
 		}
 	}
-	*(int*) (g_1016198 + st->slot * 0x3cc) = saved;
-	*(int*) (g_1016198 + st->slot * 0x3cc + 0x1c) = 0x35;
+	*(int*) (0x1016198 + st->slot * 0x3cc) = saved;
+	*(int*) (0x1016198 + st->slot * 0x3cc + 0x1c) = 0x35;
 	d2_UpdateWindowScroll(st->slot);
 }

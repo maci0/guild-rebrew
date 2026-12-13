@@ -71,7 +71,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	ai_ProductionGoodsCount = 0;
 	goodsSlot = gm_QueryEntities(prod->children, 1, 5);
 	while (goodsSlot != 0) {
-		if (((OBJECT_INSTANCE*) goodsSlot)->f_e  > 1 && ai_ProductionGoodsCount < 0x20) {
+		if (((OBJECT_INSTANCE*) goodsSlot)->f_e > 1 && ai_ProductionGoodsCount < 0x20) {
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].goods_id = ((OBJECT_INSTANCE*) goodsSlot)->type.u16;
 			for (j = 0; j < 4; j++) {
 				ai_ProductionGoodsPlans[ai_ProductionGoodsCount].building_indices[j] = -1;
@@ -93,9 +93,10 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	ai_ResourceCount = 0;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		for (j = 0; j < 4; j++) {
-			if (((OBJECT_PROTOTYPE *)lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j] != 0) {
+			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j] != 0) {
 				for (k = 0; k < ai_ResourceCount; k++) {
-					if (ai_ResourceRequests[k].goods_id == ((OBJECT_PROTOTYPE *)lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j]) {
+					if (ai_ResourceRequests[k].goods_id ==
+						((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j]) {
 						ai_ProductionGoodsPlans[i].building_indices[j] = k;
 						break;
 					}
@@ -104,7 +105,8 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					if (ai_ResourceCount >= 0x80) {
 						return;
 					}
-					ai_ResourceRequests[ai_ResourceCount].goods_id = ((OBJECT_PROTOTYPE *)lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j];
+					ai_ResourceRequests[ai_ResourceCount].goods_id =
+						((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j];
 					ai_ResourceRequests[ai_ResourceCount].parent_index = -1;
 					ai_ResourceRequests[ai_ResourceCount].supplier = 0;
 					ai_ResourceRequests[ai_ResourceCount].unk_10 = 0;
@@ -122,18 +124,21 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
+	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0xe || kind == 8 || kind == 0x20) {
 		for (i = 0; i < ai_ResourceCount; i++) {
 			if (ai_ResourceRequests[i].goods_id == 0x1c7 || ai_ResourceRequests[i].goods_id == 0x1c4 ||
-			    ai_ResourceRequests[i].goods_id == 0x1c5 || ai_ResourceRequests[i].goods_id == 0x1c6 ||
-			    ai_ResourceRequests[i].goods_id == 0x2af || ai_ResourceRequests[i].goods_id == 0x2b0) {
+				ai_ResourceRequests[i].goods_id == 0x1c5 || ai_ResourceRequests[i].goods_id == 0x1c6 ||
+				ai_ResourceRequests[i].goods_id == 0x2af || ai_ResourceRequests[i].goods_id == 0x2b0) {
 				ai_ResourceRequests[i].flags |= 0x24;
 				for (k = 0; k < ai_ProductionGoodsCount; k++) {
 					if (ai_ProductionGoodsPlans[k].goods_id == ai_ResourceRequests[i].goods_id) {
 						ai_ProductionGoodsPlans[k].flags |= 0x24;
 						break;
 					}
+				}
+				if (k < ai_ProductionGoodsCount) {
+					goto next_resource;
 				}
 				if (k >= ai_ProductionGoodsCount) {
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].goods_id = ai_ResourceRequests[i].goods_id;
@@ -150,10 +155,11 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x24;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
+					goto next_resource;
 				}
 			}
 			if (ai_ResourceRequests[i].goods_id == 0x1c1 || ai_ResourceRequests[i].goods_id == 0x1c2 ||
-			           ai_ResourceRequests[i].goods_id == 0x1c3) {
+				ai_ResourceRequests[i].goods_id == 0x1c3) {
 				ai_ResourceRequests[i].flags |= 0x204;
 				for (k = 0; k < ai_ProductionGoodsCount; k++) {
 					if (ai_ProductionGoodsPlans[k].goods_id == ai_ResourceRequests[i].goods_id) {
@@ -176,16 +182,18 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].plan_index = 0x21;
 					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].flags = 0x204;
 					ai_ProductionGoodsCount = ai_ProductionGoodsCount + 1;
+				next_resource:;
 				}
 			}
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
+	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0x1d || kind == 0x1f) {
 		for (i = 0; i < ai_ResourceCount; i++) {
-			if (ai_ResourceRequests[i].goods_id == 0x225 || ai_ResourceRequests[i].goods_id == 0x226 || ai_ResourceRequests[i].goods_id == 0x227 ||
-			    ai_ResourceRequests[i].goods_id == 0x293 || ai_ResourceRequests[i].goods_id == 0x294 || ai_ResourceRequests[i].goods_id == 0x295) {
+			if (ai_ResourceRequests[i].goods_id == 0x225 || ai_ResourceRequests[i].goods_id == 0x226 ||
+				ai_ResourceRequests[i].goods_id == 0x227 || ai_ResourceRequests[i].goods_id == 0x293 ||
+				ai_ResourceRequests[i].goods_id == 0x294 || ai_ResourceRequests[i].goods_id == 0x295) {
 				ai_ResourceRequests[i].flags |= 0x404;
 				for (k = 0; k < ai_ProductionGoodsCount; k++) {
 					if (ai_ProductionGoodsPlans[k].goods_id == ai_ResourceRequests[i].goods_id) {
@@ -226,31 +234,29 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		goodsSlot = gm_QueryEntities(((OBJECT_INSTANCE*) craft)->children, 1, 0, ai_ProductionGoodsPlans[i].goods_id);
 		if (goodsSlot == 0) {
 			ai_ProductionGoodsPlans[i].stock = 0;
-		} else {
+		}
+		else {
 			ai_ProductionGoodsPlans[i].stock = gm_GetMsgField(craft, goodsSlot);
 		}
-		ai_ProductionGoodsPlans[i].capacity =
-		    gm_eval_SlotVoll(craft, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
+		ai_ProductionGoodsPlans[i].capacity = gm_eval_SlotVoll(craft, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
 	}
 
 	for (i = 0; i < ai_ResourceCount; i++) {
 		goodsSlot = gm_QueryEntities(((OBJECT_INSTANCE*) craft)->children, 1, 0, ai_ResourceRequests[i].goods_id);
 		if (goodsSlot == 0) {
 			ai_ResourceRequests[i].stock = 0;
-		} else {
+		}
+		else {
 			ai_ResourceRequests[i].stock = gm_GetMsgField(craft, goodsSlot);
 			if (ai_ResourceRequests[i].stock == 0) {
 				cm_RequestClearLagerslot(((OBJECT_INSTANCE*) craft)->entity_id.s32, ai_ResourceRequests[i].goods_id);
 			}
 		}
-		ai_ResourceRequests[i].capacity =
-		    gm_eval_SlotVoll(craft, ai_ResourceRequests[i].goods_id, 0xf4240);
+		ai_ResourceRequests[i].capacity = gm_eval_SlotVoll(craft, ai_ResourceRequests[i].goods_id, 0xf4240);
 	}
 
-	for (action = he_StartHandlungSearch(2, 0, 0xb, 3,
-	                     *(int*) (entity->home_building.p + 1));
-	     action != 0;
-	     action = he_fn_Handlung()) {
+	for (action = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+		 action = he_fn_Handlung()) {
 		actor = gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (actor == 0) {
 			continue;
@@ -297,59 +303,47 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
+	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 8 || kind == 0xe) {
-		for (action = he_StartHandlungSearch(2, 0, 0x14, 3,
-		                     *(int*) (entity->home_building.p + 1));
-		     action != 0;
-		     action = he_fn_Handlung()) {
+		for (action = he_StartHandlungSearch(2, 0, 0x14, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+			 action = he_fn_Handlung()) {
 			for (i = 0; i < ai_ResourceCount; i++) {
-				if (ai_ResourceRequests[i].goods_id !=
-				    (int) *(unsigned short*) (action + 0xae)) {
+				if (ai_ResourceRequests[i].goods_id != (int) *(unsigned short*) (action + 0xae)) {
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) *
-				               flt_7_5 +
-				           (float) ai_ResourceRequests[i].allocated);
+					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * flt_7_5 +
+					 (float) ai_ResourceRequests[i].allocated);
 			}
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
+	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 8) {
-		for (action = he_StartHandlungSearch(2, 0, 0x15, 3,
-		                     *(int*) (entity->home_building.p + 1));
-		     action != 0;
-		     action = he_fn_Handlung()) {
+		for (action = he_StartHandlungSearch(2, 0, 0x15, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+			 action = he_fn_Handlung()) {
 			for (i = 0; i < ai_ResourceCount; i++) {
-				if (ai_ResourceRequests[i].goods_id !=
-				    (int) *(unsigned short*) (action + 0xae)) {
+				if (ai_ResourceRequests[i].goods_id != (int) *(unsigned short*) (action + 0xae)) {
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) *
-				               flt_7_5 +
-				           (float) ai_ResourceRequests[i].allocated);
+					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * flt_7_5 +
+					 (float) ai_ResourceRequests[i].allocated);
 			}
 		}
 	}
 
-	kind = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
+	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0x1d || kind == 0x1f) {
-		for (action = he_StartHandlungSearch(2, 0, 0x8c, 3,
-		                     *(int*) (entity->home_building.p + 1));
-		     action != 0;
-		     action = he_fn_Handlung()) {
+		for (action = he_StartHandlungSearch(2, 0, 0x8c, 3, *(int*) (entity->home_building.p + 1)); action != 0;
+			 action = he_fn_Handlung()) {
 			for (i = 0; i < ai_ResourceCount; i++) {
-				if (ai_ResourceRequests[i].goods_id !=
-				    (int) ((HE_ACTION_RECORD*) action)->f_ac.u16) {
+				if (ai_ResourceRequests[i].goods_id != (int) ((HE_ACTION_RECORD*) action)->f_ac.u16) {
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) *
-				               flt_7_5 +
-				           (float) ai_ResourceRequests[i].allocated);
+					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * flt_7_5 +
+					 (float) ai_ResourceRequests[i].allocated);
 			}
 		}
 	}

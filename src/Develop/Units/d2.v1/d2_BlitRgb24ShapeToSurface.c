@@ -28,10 +28,10 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 	u8* v9;
 
 	if (*(int*) (shape + 0x26) != -1) {
-		v8 = 0;
 		v13 = (int*) (shape + 0x32);
 		v15 = (u32*) (shape + 0x36);
-		if (*(u16*) (shape + 10) > 0) {
+		v8 = 0;
+		if (*(u16*) (shape + 10) > v8) {
 			do {
 				v21 = 0;
 				v11 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 +
@@ -80,38 +80,36 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 		}
 		return 1;
 	}
+	v8 = 0;
 	v20 = *(u16*) (shape + 10);
 	v8 = *(u16*) (shape + 6);
-	v18 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 + (((D2_SURFACE_RECORD*) surface)->f_10 * y + x) * 2);
+	v9 = (u8*) (((D2_SURFACE_RECORD*) surface)->f_10 * y + x);
+	v18 = (u16*) (((D2_SURFACE_RECORD*) surface)->f_1c.s32 + (int) v9 * 2);
 	v9 = (u8*) (shape + 0x32);
-	if (v20 > 0) {
-		do {
-			if (v8 > 0) {
-				v12 = v8;
-				do {
-					if ((*v9) || (v9[1])) {
-						v5 = v9[1];
-						v6 = v9[2];
-						v7 = *v9;
-						*v9 = v7 >> 3;
-						v9[1] = v5 >> 3;
-						v9[2] = v6 >> 3;
-						v10 = (((u16) (*v9) << 5 | (u16) (v9[1])) << 5 | (u16) (v9[2]));
-						*v18 = v10;
-						if (!v10) {
-							*v18 = 0x421;
-						}
-						*(u8*) ((int) v18 + 1) = *(u8*) ((int) v18 + 1) | 0x80;
+	while (v20 > 0) {
+		if (v8 > 0) {
+			v12 = v8;
+			do {
+				if ((*v9) || (v9[1])) {
+					v5 = v9[1];
+					v6 = v9[2];
+					v7 = *v9;
+					*v9 = v7 >> 3;
+					v9[1] = v5 >> 3;
+					v9[2] = v6 >> 3;
+					v10 = (((u16) (*v9) << 5 | (u16) (v9[1])) << 5 | (u16) (v9[2]));
+					*v18 = v10;
+					if (!v10) {
+						*v18 = 0x421;
 					}
-					v18 = v18 + 1;
-					v9 = v9 + 3;
-					v12 -= 1;
-				} while (v12);
-			}
-			v18 = v18 + ((D2_SURFACE_RECORD*) surface)->f_10 - v8;
-			v20 -= 1;
-		} while (v20);
-		return 1;
+					*(u8*) ((int) v18 + 1) = *(u8*) ((int) v18 + 1) | 0x80;
+				}
+				v18 = v18 + 1;
+				v9 = v9 + 3;
+			} while (--v12);
+		}
+		v18 = v18 + (((D2_SURFACE_RECORD*) surface)->f_10 - v8);
+		v20--;
 	}
 	return 1;
 }

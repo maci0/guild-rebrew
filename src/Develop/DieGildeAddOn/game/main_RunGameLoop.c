@@ -205,19 +205,16 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x0052a150 */
 void main_RunGameLoop(int skipBuildingInit)
 {
-	SyncRect r1;
-	SyncRect r2;
-	SyncRect r3;
+	SyncRect r[3];
+	unsigned char buf[0x280];
 	char name[0x104];
 	char path[0x104];
-	unsigned char msg[0x114];
-	unsigned char buf[0xf8];
 	int h;
 	int n;
 	int x;
 	int p;
 	int c;
-	unsigned short count;
+	int count;
 	void* fp;
 	void* base;
 	void* proc;
@@ -233,15 +230,17 @@ void main_RunGameLoop(int skipBuildingInit)
 			if (CheckGameDisc() != 1) {
 				int r;
 
+				n = 0x24087;
 				do {
-					main_LoopFlags = 0x24087;
-					io_FormatTextBuffer(buf, 0x79);
-					r = d2_ShowModalMessageBox(buf, 1);
-					if (r != 0) {
-						d2_RenderAndPresentFrame();
-						Sleep(1000);
+					main_LoopFlags = n;
+					io_FormatTextBuffer(buf + 0x6c, 0x79);
+					r = d2_ShowModalMessageBox(buf + 0x6c, 1);
+					if (r == 0) {
+						break;
 					}
-				} while (r != 0);
+					d2_RenderAndPresentFrame();
+					Sleep(1000);
+				} while (1);
 				main_QuitAppFlag = 0;
 				main_ExitGameLoopFlag = 1;
 				return;
@@ -291,18 +290,19 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (CheckGameDisc() != 1) {
 			int r;
 
-			for (;;) {
+			n = 0x24087;
+			do {
 				d2_SuppressOverlay = 0;
-				main_LoopFlags = 0x24087;
-				io_FormatTextBuffer(buf, 0x79);
-				r = d2_ShowModalMessageBox(buf, 1);
+				main_LoopFlags = n;
+				io_FormatTextBuffer(buf + 0x6c, 0x79);
+				r = d2_ShowModalMessageBox(buf + 0x6c, 1);
 				if (r == 0) {
 					break;
 				}
 				d2_SuppressOverlay = 1;
 				d2_RenderAndPresentFrame();
 				Sleep(1000);
-			}
+			} while (1);
 			main_QuitAppFlag = 0;
 			main_ExitGameLoopFlag = 1;
 			return;
@@ -326,13 +326,11 @@ void main_RunGameLoop(int skipBuildingInit)
 	d2_ShowLoadingScreen();
 	d2_SetForm(d2_LoadingScreenFormId, 1);
 	if (gm_ClientModeFlags & 4) {
-		n = g_14ac5d4;
+		d2_SetProgressPercent(g_14ac5d4, 5);
 	}
 	else {
-		n = g_14a54d4;
+		d2_SetProgressPercent(g_14a54d4, 5);
 	}
-	n = n;
-	d2_SetProgressPercent(n, 5);
 	main_PumpWindowMessages();
 	d2_SetProgressPercent(g_14a54d0, 5);
 	gm_InitGameSession();
@@ -348,9 +346,9 @@ void main_RunGameLoop(int skipBuildingInit)
 				return;
 			}
 			gm_CreateSetupFamily();
-			gm_InitCityAndTradeState(gm_ActiveTownIndex);
+			((void (*)(int)) & gm_InitCityAndTradeState)((int) gm_ActiveTownIndex);
 			init_LocalData();
-			gm_RestockTownMarket(gm_ActiveTownIndex);
+			((void (*)(int)) & gm_RestockTownMarket)((int) gm_ActiveTownIndex);
 			d2_SetProgressPercent(0, 100);
 			d2_SetProgressPercent(0, 100);
 			if (gm_BonusStartEnabled != 0) {
@@ -358,30 +356,34 @@ void main_RunGameLoop(int skipBuildingInit)
 			}
 		}
 		else {
-			if (nt_ClientSocket == -1) {
+			if (nt_ClientSocket != -1) {
+				if (gm_ClientModeFlags & 0x40) {
+					ls_LoadNetworkGame(g_7e254a);
+				}
+				else {
+					ls_StartNetworkGame(ls_NetworkSavePath);
+				}
+				gm_DifficultyLevel = 2;
+			}
+			else {
 				d2_ShowModalMessageBox(g_14ac5d0, 0);
 				gm_ShutdownGameRuntime();
 				main_FadeOutToBlack();
 				return;
 			}
-			if (gm_ClientModeFlags & 0x40) {
-				ls_LoadNetworkGame(g_7e254a);
-			}
-			else {
-				ls_StartNetworkGame(ls_NetworkSavePath);
-			}
-			gm_DifficultyLevel = 2;
 		}
 	}
 	else if (gm_ClientModeFlags & 0x40) {
 		gm_DifficultyLevel = 2;
-		if (nt_ClientSocket == -1) {
+		if (nt_ClientSocket != -1) {
+			ls_LoadNetworkGame(ls_NetworkSavePath);
+		}
+		else {
 			d2_ShowModalMessageBox(g_14ac5d0, 0);
 			gm_ShutdownGameRuntime();
 			main_FadeOutToBlack();
 			return;
 		}
-		ls_LoadNetworkGame(ls_NetworkSavePath);
 	}
 	else if (gm_ClientModeFlags & 2) {
 		gm_DifficultyLevel = io_OptDifficultyLevel;
@@ -399,9 +401,9 @@ void main_RunGameLoop(int skipBuildingInit)
 	init_AllocateKind0bSceneSlot();
 	if (gm_ClientModeFlags & 1) {
 		if (!(gm_ClientModeFlags & 4)) {
-			r3.x = 0;
-			sim_SetSyncParams(&r3, 6, 0, 0);
-			x = cm_RequestSysMessage(3, &r3);
+			r[2].x = 0;
+			sim_SetSyncParams(&r[2], 6, 0, 0);
+			x = cm_RequestSysMessage(3, &r[2]);
 			while (cm_GetCommandStatus(x) == 0) {
 				cm_StepCommandQueue();
 			}
@@ -414,8 +416,9 @@ void main_RunGameLoop(int skipBuildingInit)
 			p = ADDR_7F4CA2;
 			do {
 				if ((*(char*) (p + 6) != 0) && ((*(char*) p == 6) || (*(char*) p == 7))) {
-					c = gm_ConvertUnitsToAmount(n, gm_ActiveTownIndex);
-					cm_RequestMoveCredits(*(int*) (p + 2), -1, gm_ActiveTownIndex, c);
+					c = ((int (*)(int, unsigned char)) & gm_ConvertUnitsToAmount)(n, gm_ActiveTownIndex);
+					((void (*)(int, int, unsigned char, int)) &
+					 cm_RequestMoveCredits)(*(int*) (p + 2), -1, gm_ActiveTownIndex, c);
 				}
 				p += 0x21c;
 			} while (p < LOOP_CREDIT_END);
@@ -456,32 +459,34 @@ void main_RunGameLoop(int skipBuildingInit)
 			d2_SceneOverlayModalCount = 2;
 			if ((base != 0) && (x != 0)) {
 				init_LoadObjektScene(*(unsigned short*) x);
-				c = *(int*) (x + 2);
+				d2_EnterBuildingObjekt(base, *(int*) (x + 2), str_empty);
 			}
 			else {
 				init_LoadGebaeudeScene(*(unsigned char*) base);
-				c = -1;
+				d2_EnterBuildingObjekt(base, -1, str_empty);
 			}
-			d2_EnterBuildingObjekt(base, c, str_empty);
 		}
 	}
-	for (;;) {
-		if ((gm_LocalPlayerSlot >= 0x300) || (main_ExitGameLoopFlag != 0)) {
-			break;
-		}
-		if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
-			break;
-		}
-		gm_LocalPlayerSlot++;
+	if (gm_LocalPlayerSlot < 0x300) {
+		do {
+			if (main_ExitGameLoopFlag != 0) {
+				break;
+			}
+			if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
+				break;
+			}
+			gm_LocalPlayerSlot++;
+		} while (gm_LocalPlayerSlot < 0x300);
 	}
 	if (gm_ClientModeFlags & 0x80) {
 		d2_StartTutorial();
-		memset(buf, 0, 0xf8);
-		buf[4] = 0x87;
-		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
-		buf[0x36] = 9;
-		((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4);
-		cm_SendCopyEntityData(buf);
+		memset(buf + 0x6c, 0, 0xf8);
+		buf[0x70] = 0x87;
+		((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_c.s32 = -1;
+		buf[0xa2] = 9;
+		((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_8.s32 =
+			*(int*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4);
+		cm_SendCopyEntityData(buf + 0x6c);
 	}
 	for (;;) {
 		if (main_ExitGameLoopFlag != 0) {
@@ -493,46 +498,47 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (gm_TurnTickCounter >= 0x320) {
 			break;
 		}
-		(*(int*) &main_PlayerTurnIndex) = 0;
+		c = 0;
+		(*(int*) &main_PlayerTurnIndex) = c;
 		if (!(gm_ClientModeFlags & 0x42)) {
 			gm_LocalPlayerSlot = 0;
 			(*(int*) &main_PlayerTurnIndex) = 0;
 			main_RundenBeginn();
 		}
 		else {
-			c = 0;
-			count = gm_LocalPlayerSlot;
-			if (count != 0) {
+			count = *(int*) &gm_LocalPlayerSlot & 0xffff;
+			if (count > 0) {
 				p = ADDR_7F4CA2;
 				do {
 					if (*(char*) p == 6) {
 						c++;
 					}
 					p += 0x21c;
-					count--;
-				} while (count != 0);
+				} while (--count != 0);
 				(*(int*) &main_PlayerTurnIndex) = c;
 			}
 		}
-		for (;;) {
-			if ((gm_LocalPlayerSlot >= 0x300) || (main_ExitGameLoopFlag != 0)) {
-				break;
-			}
-			if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
-				break;
-			}
-			gm_LocalPlayerSlot++;
+		if (gm_LocalPlayerSlot < 0x300) {
+			do {
+				if (main_ExitGameLoopFlag != 0) {
+					break;
+				}
+				if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
+					break;
+				}
+				gm_LocalPlayerSlot++;
+			} while (gm_LocalPlayerSlot < 0x300);
 		}
-		if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) != 6) {
+		if (*(char*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) != 6) {
 			goto l_gate;
 		}
 		if (!(gm_ClientModeFlags & 0x46)) {
-			r3.x = *(int*) ADDR_7F4C00;
-			r3.y = *(int*) ADDR_7F4C04;
-			r3.w = *(int*) ADDR_7F4C08;
-			r3.h = *(short*) ADDR_7F4C0C;
-			sim_SetSyncParams(&r3, 6, 0, 0);
-			x = cm_RequestSysMessage(3, &r3);
+			r[2].y = *(int*) ADDR_7F4C04;
+			r[2].x = *(int*) ADDR_7F4C00;
+			r[2].w = *(int*) ADDR_7F4C08;
+			r[2].h = *(short*) ADDR_7F4C0C;
+			sim_SetSyncParams(&r[2], 6, 0, 0);
+			x = cm_RequestSysMessage(3, &r[2]);
 			while (cm_GetCommandStatus(x) == 0) {
 				cm_StepCommandQueue();
 			}
@@ -592,12 +598,12 @@ void main_RunGameLoop(int skipBuildingInit)
 			}
 			else {
 				if (gm_ClientModeFlags & 0x10) {
-					memset(buf, 0, 0x7c);
-					((HE_MESSAGE_HEADER*) buf)->f_4.s32 = *(int*) str_AUTOSAVE;
-					buf[0] = 0;
-					((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (str_AUTOSAVE + 4);
-					buf[0xc] = str_AUTOSAVE[8];
-					x = cm_RequestSysMessage(15, buf);
+					memset(buf + 0x6c, 0, 0x7c);
+					((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_4.s32 = *(int*) str_AUTOSAVE;
+					*(int*) (buf + 0x6c) = 0;
+					((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_8.s32 = *(int*) (str_AUTOSAVE + 4);
+					buf[0x78] = str_AUTOSAVE[8];
+					x = cm_RequestSysMessage(15, buf + 0x6c);
 					while (cm_GetCommandStatus(x) == 0) {
 						cm_StepCommandQueue();
 					}
@@ -605,34 +611,35 @@ void main_RunGameLoop(int skipBuildingInit)
 			}
 		}
 		d2_ToggleActionPopupBar(gm_LocalPlayerSlot & 0xffff);
-		ai_SysMessageRoundFlag = 0;
-		main_RoundEndRequested = 0;
+		c = 0;
+		ai_SysMessageRoundFlag = c;
+		main_RoundEndRequested = c;
 		d2_RunWorldHudLoop();
-		if (main_ExitGameLoopFlag != 0) {
+		if (main_ExitGameLoopFlag != c) {
 			goto l_inc;
 		}
 		tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
 		if (!(gm_ClientModeFlags & 8)) {
-			r2.x = *(int*) ADDR_7F4C00;
-			r2.y = *(int*) ADDR_7F4C04;
-			r2.w = *(int*) ADDR_7F4C08;
-			r2.h = *(short*) ADDR_7F4C0C;
-			while ((unsigned short) r2.y < 0x17) {
-				gm_AddTime(&r2, 0, 0x1e, 0);
-				x = cm_RequestUpdateGameTime(&r2);
+			r[1].x = *(int*) ADDR_7F4C00;
+			r[1].y = *(int*) ADDR_7F4C04;
+			r[1].w = *(int*) ADDR_7F4C08;
+			r[1].h = *(short*) ADDR_7F4C0C;
+			while ((unsigned short) r[1].y < 0x17) {
+				gm_AddTime(&r[1], c, 0x1e, c);
+				x = cm_RequestUpdateGameTime(&r[1]);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
 			}
 		}
 		d2_RunRoundSummaryDialog();
-		if (main_ExitGameLoopFlag != 0) {
+		if (main_ExitGameLoopFlag != c) {
 			goto l_inc;
 		}
-		if (main_QuitAppFlag != 0) {
+		if (main_QuitAppFlag != c) {
 			goto l_inc;
 		}
-		gm_ClientModeFlags &= 0xbd;
+		*(int*) &gm_ClientModeFlags &= 0xbd;
 		(*(int*) &main_PlayerTurnIndex) += 1;
 		goto l_gate;
 	l_inc:
@@ -644,47 +651,48 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		if (nt_ClientSocket == -1) {
 			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
-			r1.x = *(int*) ADDR_7F4C00;
-			r1.y = *(int*) ADDR_7F4C04;
-			r1.w = *(int*) ADDR_7F4C08;
-			r1.h = *(short*) ADDR_7F4C0C;
-			while ((unsigned short) r1.y < 0x17) {
-				gm_AddTime(&r1, 0, 0x1e, 0);
-				x = cm_RequestUpdateGameTime(&r1);
+			r[0].x = *(int*) ADDR_7F4C00;
+			r[0].y = *(int*) ADDR_7F4C04;
+			r[0].w = *(int*) ADDR_7F4C08;
+			r[0].h = *(short*) ADDR_7F4C0C;
+			while ((unsigned short) r[0].y < 0x17) {
+				gm_AddTime(&r[0], 0, 0x1e, 0);
+				x = cm_RequestUpdateGameTime(&r[0]);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
 			}
-			gm_AddTime(&r1, 0x18, 0, 0);
-			sim_SetSyncParams(&r1, 6, 0, 0);
-			cm_RequestUpdateGameTime(&r1);
+			gm_AddTime(&r[0], 0x18, 0, 0);
+			sim_SetSyncParams(&r[0], 6, 0, 0);
+			cm_RequestUpdateGameTime(&r[0]);
 			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 0);
 		}
 		if (((nt_NetSyncFlags & 8) != 0) || (nt_ClientSocket == -1)) {
 			if (amt_ProcessOfficeElections() != 0) {
-				memset(msg, 0, 0x114);
+				memset(buf + 0x16c, 0, 0x114);
 				c = 0;
 				for (p = ADDR_7F4CA4; p < ADDR_85A0A4; p += 0x21c) {
 					if (*(char*) (p - 2) == 6) {
-						*(int*) (msg + 0xc) = *(int*) p;
-						*(int*) (msg + 0x34 + c * 4) = *(int*) p;
+						n = *(int*) p;
+						*(int*) ((buf + 0x16c) + 0xc) = n;
+						*(int*) ((buf + 0x16c) + 0x34 + c * 4) = n;
 						c++;
 					}
 					else if (*(char*) (p - 2) == 7) {
-						*(int*) (msg + 0x34 + c * 4) = *(int*) p;
+						*(int*) ((buf + 0x16c) + 0x34 + c * 4) = *(int*) p;
 						c++;
 					}
 				}
-				msg[0x30] = c;
-				*(int*) (msg + 0x18) = *(int*) ADDR_7F4C00;
-				*(int*) (msg + 0x1c) = *(int*) ADDR_7F4C04;
-				*(int*) (msg + 0x20) = *(int*) ADDR_7F4C08;
-				*(short*) (msg + 0x24) = *(short*) ADDR_7F4C0C;
+				(buf + 0x16c)[0x30] = c;
+				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ADDR_7F4C04;
+				*(int*) ((buf + 0x16c) + 0x18) = *(int*) ADDR_7F4C00;
+				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ADDR_7F4C08;
+				*(short*) ((buf + 0x16c) + 0x24) = *(short*) ADDR_7F4C0C;
 				main_LoopFlags = 0x24087;
-				msg[8] = 1;
-				*(int*) (msg + 0x14) = -1;
-				msg[0x26] = 0x61;
-				x = cm_EnqueueStagedPacket(msg);
+				(buf + 0x16c)[8] = 1;
+				*(int*) ((buf + 0x16c) + 0x14) = -1;
+				(buf + 0x16c)[0x26] = 0x61;
+				x = cm_EnqueueStagedPacket(buf + 0x16c);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
@@ -711,7 +719,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	}
 	if (gm_ClientModeFlags & 4) {
 		if (cm_SessionQuitEntityId != -1) {
-			if (cm_SessionQuitEntityId != *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4)) {
+			if (cm_SessionQuitEntityId != *(int*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4)) {
 				d2_ShowModalMessageBox(str_player_left_terminated, 0);
 			}
 		}

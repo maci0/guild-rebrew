@@ -29,9 +29,9 @@ void cm_SendCopyEntityData(int a1);
 /* ADDRESS: GOLDDE 0x004721a0 */
 void ai_StartGrabpflege(char* obj)
 {
-	ENTITY_RECORD* p;
 	char* e;
 	char* found;
+	ENTITY_RECORD* p;
 	char* parent;
 	char* q;
 	char* r;
@@ -50,14 +50,13 @@ void ai_StartGrabpflege(char* obj)
 	if (he_StartHandlungSearch(2, 0, 0x8d, 3, *(int*) ((char*) ((ENTITY_SLOT*) obj)->home_building.s32 + 1)) != 0) {
 		return;
 	}
-	e = (char*) gv_FindLowestCostSlot((char*) ((ENTITY_SLOT*) obj)->home_building.s32,
-	    (gm_RandomMod(0x40) + 0x80));
+	e = (char*) gv_FindLowestCostSlot((char*) ((ENTITY_SLOT*) obj)->home_building.s32, (gm_RandomMod(0x40) + 0x80));
 	if (e == 0) {
 		return;
 	}
 	found = 0;
 	p = (ENTITY_RECORD*) gm_EntitySlotTable;
-	do {
+	while (found == 0) {
 		if ((int) &p->unk_17c >= GRABPFLEGE_TABLE_END) {
 			break;
 		}
@@ -76,26 +75,25 @@ void ai_StartGrabpflege(char* obj)
 			}
 		}
 		p++;
-	} while (found == 0);
-	if (found == 0) {
-		return;
 	}
-	{
-		BUILDING_RECORD* c;
+	if (found != 0) {
+		{
+			BUILDING_RECORD* c;
 
-		memset(s, 0, sizeof(s));
-		c = (BUILDING_RECORD*) ((ENTITY_SLOT*) obj)->home_building.s32;
-		s[4] = 0x8d;
-		((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (c->slot_index.u16 * 0x21c + GRABPFLEGE_OWNER_FIELD);
-		((HE_MESSAGE_HEADER*) s)->f_c.s32 = c->entity_id.s32;
-		((HE_MESSAGE_HEADER*) s)->f_28 = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) s)->f_2c.s32 = gm_GameTime.b;
-		((HE_MESSAGE_HEADER*) s)->f_30 = gm_GameTime.c;
-		((HE_MESSAGE_HEADER*) s)->f_34.u16 = gm_GameTime.d;
-		s[0x36] = 1;
-		*(int*) (s + 0x5c) = *(int*) e;
-		s[0x60] = gm_GetEntitySlotIndex(c->f_65.p, e);
-		((HE_MESSAGE_HEADER*) s)->f_38 = *(int*) (found + 4);
-		cm_SendCopyEntityData((int) s);
+			memset(s, 0, sizeof(s));
+			c = (BUILDING_RECORD*) ((ENTITY_SLOT*) obj)->home_building.s32;
+			s[4] = 0x8d;
+			((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (c->slot_index.u16 * 0x21c + GRABPFLEGE_OWNER_FIELD);
+			((HE_MESSAGE_HEADER*) s)->f_c.s32 = c->entity_id.s32;
+			((HE_MESSAGE_HEADER*) s)->f_28 = gm_GameTime.a;
+			((HE_MESSAGE_HEADER*) s)->f_2c.s32 = gm_GameTime.b;
+			((HE_MESSAGE_HEADER*) s)->f_30 = gm_GameTime.c;
+			((HE_MESSAGE_HEADER*) s)->f_34.u16 = gm_GameTime.d;
+			s[0x36] = 1;
+			*(int*) (s + 0x5c) = *(int*) e;
+			s[0x60] = gm_GetEntitySlotIndex(c->f_65.p, e);
+			((HE_MESSAGE_HEADER*) s)->f_38 = *(int*) (found + 4);
+			cm_SendCopyEntityData((int) s);
+		}
 	}
 }

@@ -38,70 +38,71 @@ extern char str_empty[];
 /* ADDRESS: GOLDDE 0x00598930 */
 void d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
 {
-    char label[512];
-    int v1;
-    char* v2;
-    int v3;
-    int v4;
-    unsigned int v8;
-    int* v6;
-    int v7;
+	char label[512];
+	int v1;
+	register char* v2;
+	int v3;
+	int v4;
+	unsigned int v8;
+	int* v6;
+	register int v7;
 
-    v4 = 0;
-    if (d2_WorkerOverlayCartCount > 0) {
-        v7 = 0x5a;
-        do {
-            v3 = *(int*) (v4 * 4 + ADDR_777CC4);
-            v1 = *(int*) (v3 + 0x24);
-            if (v1) {
-                v2 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (v1 + 0xb4));
-                if (v2) {
-                    v8 = 0x1a3e;
-                    io_FormatTextBuffer(label, (char*) v8, v2);
-                }
-            } else {
-                v2 = gm_EntityAccumulate(v3);
-                if (*v2 == 'D') {
-                    v2 = gm_MarketEntity;
-                }
-                v8 = 0x1a3f;
-                io_FormatTextBuffer(label, (char*) v8, v2);
-            }
-            v3 = *(int*) (v4 * 4 + ADDR_777CDC);
-            if (v3 != -1) {
-                d2_SetLabelText(v3, label);
-                if ((char*) ownerName != v2 &&
-                    *(int*) (v4 * 4 + ADDR_777CD0) == -1) {
-                    v3 = d2_AddElementToWindow(0, v7, 5, d2_CurrentWindowId);
-                    *(int*) (v4 * 4 + ADDR_777CD0) = v3;
-                    *(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[v3].value_05c) = 1;
-                    *(char**) (&((D2_CONTROL_TL*) d2_Controls)[
-                               *(int*) (v4 * 4 + ADDR_777CD0)].associated_object) = v2;
-                    d2_SetElementFont(*(unsigned int*) (v4 * 4 + ADDR_777CD0),
-                                 0x56);
-                    *(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[
-                                      *(int*) (v4 * 4 + ADDR_777CD0)].flags_1d0) = 3;
-                }
-                v3 = *(int*) (v4 * 4 + ADDR_777CD0);
-                if (v3 != -1) {
-                    d2_SetControlText(v3, g_14abc14);
-                }
-            }
-            v4 += 1;
-            v7 += 0x78;
-        } while (v4 < d2_WorkerOverlayCartCount);
-    }
+	v4 = 0;
+	if (d2_WorkerOverlayCartCount > 0) {
+		v7 = 0x5a;
+		do {
+			v3 = *(int*) (v4 * 4 + ADDR_777CC4);
+			v1 = *(int*) (v3 + 0x24);
+			if (v1) {
+				v2 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (v1 + 0xb4));
+				if (v2) {
+					v8 = 0x1a3e;
+					io_FormatTextBuffer(label, (char*) v8, v2);
+				}
+			}
+			else {
+				v2 = gm_EntityAccumulate(v3);
+				if (*v2 == 'D') {
+					v2 = gm_MarketEntity;
+				}
+				v8 = 0x1a3f;
+				io_FormatTextBuffer(label, (char*) v8, v2);
+			}
+			v3 = *(int*) (v4 * 4 + ADDR_777CDC);
+			if (v3 != -1) {
+				d2_SetLabelText(v3, label);
+				if ((char*) ownerName != v2 && *(volatile int*) (v4 * 4 + ADDR_777CD0) == -1) {
+					v3 = d2_AddElementToWindow(0, v7, 5, d2_CurrentWindowId);
+					*(int*) (v4 * 4 + ADDR_777CD0) = v3;
+					*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[v3].value_05c) = 1;
+					*(char**) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v4 * 4 + ADDR_777CD0)]
+									.associated_object) = v2;
+					d2_SetElementFont(*(volatile unsigned int*) (v4 * 4 + ADDR_777CD0), 0x56);
+					*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v4 * 4 + ADDR_777CD0)].flags_1d0
+					) = 3;
+				}
+				v3 = *(int*) (v4 * 4 + ADDR_777CD0);
+				if (v3 != -1) {
+					d2_SetControlText(v3, g_14abc14);
+				}
+			}
+			v4 += 1;
+			v7 += 0x78;
+		} while (v4 < d2_WorkerOverlayCartCount);
+	}
 
-    if (*(char*) (panelState + 0x270) == 2 && d2_DialogButtonAction == 5) {
-        v6 = (int*) ADDR_777CD0;
-        do {
-            v4 = *v6;
-            if (v4 != -1 && d2_CurrentElementId == v4) {
-                d2_EnterBuildingObjekt(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[
-                                        v4].associated_object),
-                             -1, (int) str_empty);
-            }
-            v6 += 1;
-        } while ((int) v6 < ADDR_777CDC);
-    }
+	if (*(char*) (panelState + 0x270) == 2 && d2_DialogButtonAction == 5) {
+		v6 = (int*) ADDR_777CD0;
+		do {
+			v4 = *v6;
+			if (v4 != -1 && d2_CurrentElementId == v4) {
+				d2_EnterBuildingObjekt(
+					*(char**) (&((D2_CONTROL_TL*) d2_Controls)[v4].associated_object),
+					-1,
+					(int) str_empty
+				);
+			}
+			v6 += 1;
+		} while ((int) v6 < ADDR_777CDC);
+	}
 }

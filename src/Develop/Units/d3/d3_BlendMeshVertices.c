@@ -72,77 +72,82 @@ void d3_CalcMorphFrameWeights(unsigned char* blend, float* w1, float* w0);
 /* ADDRESS: GOLDDE 0x0042ee30 */
 void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float* bounds)
 {
+	unsigned char* first;
 	unsigned char* layout;
-	unsigned char* grid;
 	int* ids;
 	unsigned char* layer;
-	unsigned char* b;
-	unsigned char* first;
-	unsigned char* recs;
 	Rec* r0;
 	Rec* r1;
+	unsigned char* tapA[3][2];
+	unsigned char* tapB[3][2];
+	float m[3][2];
 	float wC[3][2][3];
 	float wA[3][2][3];
-	unsigned char* tapB[3][2];
-	unsigned char* tapA[3][2];
-	float m[3][2];
-	float t0, t1, t2, t3, t4, t5;
-	float t6, t7, t8, t9, t10, t11;
 	int count;
 	int layers;
 	int ei;
-	int n;
 	int item;
 	int k;
-	int c;
 	int o;
+	int o1;
+	int o2;
 	Vertex* v;
 	float *p0, *p1, *p2, *p3, *p4, *p5;
+	float t0, t1, t2, t3, t4, t5;
+	float t6, t7, t8, t9, t10, t11;
 
 	first = (unsigned char*) d3_SelectBaseMorphSlot(entity);
 	layout = (unsigned char*) *(int*) ((unsigned char*) entity + 0x318);
-	grid = (unsigned char*) *(int*) (layout + 0x294);
-	ids = (int*) grid;
+	ids = (int*) *(int*) (layout + 0x294);
 	count = 1;
 	layer = (unsigned char*) entity + LAYER_BASE;
 	layers = 3;
 
 	/* ---- layer walk: blend both records of every visible layer ---- */
 	do {
-		if (*(unsigned char**) (layer + 0x64) != 0 &&
-		    *(float*) (layer + 0x3c) != 0.0f) {
-			b = layer - 4;
-			ei = (b == first) ? 0 : count;
-			recs = (unsigned char*) *(int*) (*(int*) (layer + 0x64) + 0x15c);
-			r0 = (Rec*) (recs + *(int*) (layer - 4) * REC_STRIDE);
-			r1 = (Rec*) (recs + *(int*) (layer) * REC_STRIDE);
+		if (*(unsigned char**) (layer + 0x64) != 0 && *(float*) (layer + 0x3c) != 0.0f) {
+			ei = first != (unsigned char*) (layer - 4) ? count : 0;
+			r0 = (Rec*) ((unsigned char*) *(int*) (*(int*) (layer + 0x64) + 0x15c) + *(int*) (layer - 4) * REC_STRIDE);
 
-			t0 = *(float*) (layer + 0x3c) * r0->a[0];
+			t0 = *(float*) (layer + 0x3c);
+			t0 *= r0->a[0];
 			wA[ei][0][0] = t0;
-			t1 = *(float*) (layer + 0x3c) * r0->a[1];
+			t1 = *(float*) (layer + 0x3c);
+			t1 *= r0->a[1];
 			wA[ei][0][1] = t1;
-			t2 = *(float*) (layer + 0x3c) * r0->a[2];
+			t2 = *(float*) (layer + 0x3c);
+			t2 *= r0->a[2];
 			wA[ei][0][2] = t2;
-			t3 = *(float*) (layer + 0x3c) * r0->b[0];
+			t3 = *(float*) (layer + 0x3c);
+			t3 *= r0->b[0];
 			wC[ei][0][0] = t3;
-			t4 = *(float*) (layer + 0x3c) * r0->b[1];
+			t4 = *(float*) (layer + 0x3c);
+			t4 *= r0->b[1];
 			wC[ei][0][1] = t4;
-			t5 = *(float*) (layer + 0x3c) * r0->b[2];
+			t5 = *(float*) (layer + 0x3c);
+			t5 *= r0->b[2];
 			wC[ei][0][2] = t5;
-			t6 = *(float*) (layer + 0x3c) * r1->a[0];
+			r1 = (Rec*) ((unsigned char*) *(int*) (*(int*) (layer + 0x64) + 0x15c) + *(int*) (layer) *REC_STRIDE);
+			t6 = *(float*) (layer + 0x3c);
+			t6 *= r1->a[0];
 			wA[ei][1][0] = t6;
-			t7 = *(float*) (layer + 0x3c) * r1->a[1];
+			t7 = *(float*) (layer + 0x3c);
+			t7 *= r1->a[1];
 			wA[ei][1][1] = t7;
-			t8 = *(float*) (layer + 0x3c) * r1->a[2];
+			t8 = *(float*) (layer + 0x3c);
+			t8 *= r1->a[2];
 			wA[ei][1][2] = t8;
-			t9 = *(float*) (layer + 0x3c) * r1->b[0];
+			t9 = *(float*) (layer + 0x3c);
+			t9 *= r1->b[0];
 			wC[ei][1][0] = t9;
-			t10 = *(float*) (layer + 0x3c) * r1->b[1];
+			t10 = *(float*) (layer + 0x3c);
+			t10 *= r1->b[1];
 			wC[ei][1][1] = t10;
-			t11 = *(float*) (layer + 0x3c) * r1->b[2];
+			t11 = *(float*) (layer + 0x3c);
+			t11 *= r1->b[2];
 			wC[ei][1][2] = t11;
 
-			d3_CalcMorphFrameWeights(b, &m[ei][1], &m[ei][0]);
+			d3_CalcMorphFrameWeights(layer - 4, &m[ei][1], &m[ei][0]);
 
 			wA[ei][0][0] = m[ei][0] * t0;
 			wA[ei][0][1] = m[ei][0] * t1;
@@ -157,16 +162,13 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 			wC[ei][1][1] = m[ei][1] * t10;
 			wC[ei][1][2] = m[ei][1] * t11;
 
-			tapA[ei][0] = r0->p0;
 			tapA[ei][1] = r1->p0;
+			tapA[ei][0] = r0->p0;
 			tapB[ei][1] = r1->p1;
 			tapB[ei][0] = r0->p1;
 
-			/* the macro expands MIN twice, so the native re-reads the
-			   two +0x38 fields for the second MIN */
 			if (bounds != 0) {
-				*bounds = MAX(*bounds, MIN(*(float*) ((char*) r0 + 0x38),
-					*(float*) ((char*) r1 + 0x38)));
+				*bounds = MAX(*bounds, MAX(*(float*) ((char*) r0 + 0x38), *(float*) ((char*) r1 + 0x38)));
 			}
 			if (ei > 0) {
 				count++;
@@ -178,57 +180,47 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	/* ---- emission: one unrolled block per visible layer count ---- */
 	switch (count) {
 	case 3:
-		n = *(int*) ((unsigned char*) entity + 0x310);
-		if (n <= 0) {
-			return;
-		}
 		v = vertices;
-		for (item = 0; n > item; item++) {
-			o = item * CELL_STRIDE;
+		o = 0;
+		for (item = 0; item < *(int*) ((unsigned char*) entity + 0x310); item++) {
+			o2 = o + 2;
+			o1 = o + 1;
 			p0 = &v->f[0];
-			*p0 = (float) tapA[2][1][o] * wA[2][1][0] +
-				(float) tapA[1][0][o] * wA[1][0][0] +
-				(float) tapA[0][0][o] * wA[0][0][0] +
-				(float) tapA[0][1][o] * wA[0][1][0] +
-				(float) tapA[2][0][o] * wA[2][0][0] +
-				(float) tapA[1][1][o] * wA[1][1][0] +
-				((float*) *(int*) (layout + 0x27c))[o] + wC[2][1][0] + wC[2][0][0] +
-				wC[1][1][0] + wC[1][0][0] + wC[0][1][0] + wC[0][0][0];
+			*p0 = (float) tapA[2][1][o] * wA[2][1][0] + (float) tapA[1][0][o] * wA[1][0][0] +
+				  (float) tapA[0][0][o] * wA[0][0][0] + (float) tapA[0][1][o] * wA[0][1][0] +
+				  (float) tapA[2][0][o] * wA[2][0][0] + (float) tapA[1][1][o] * wA[1][1][0] +
+				  ((float*) *(int*) (layout + 0x27c))[o] + wC[2][1][0] + wC[2][0][0] + wC[1][1][0] + wC[1][0][0] +
+				  wC[0][1][0] + wC[0][0][0];
 			p1 = &v->f[1];
-			*p1 = (float) tapA[2][1][o + 1] * wA[2][1][1] +
-				(float) tapA[1][0][o + 1] * wA[1][0][1] +
-				(float) tapA[0][0][o + 1] * wA[0][0][1] +
-				(float) tapA[0][1][o + 1] * wA[0][1][1] +
-				(float) tapA[2][0][o + 1] * wA[2][0][1] +
-				(float) tapA[1][1][o + 1] * wA[1][1][1] +
-				((float*) *(int*) (layout + 0x27c))[o + 1] + wC[2][1][1] + wC[2][0][1] +
-				wC[1][1][1] + wC[1][0][1] + wC[0][1][1] + wC[0][0][1];
+			*p1 = (float) tapA[2][1][o1] * wA[2][1][1] + (float) tapA[1][0][o1] * wA[1][0][1] +
+				  (float) tapA[0][0][o1] * wA[0][0][1] + (float) tapA[0][1][o1] * wA[0][1][1] +
+				  (float) tapA[2][0][o1] * wA[2][0][1] + (float) tapA[1][1][o1] * wA[1][1][1] +
+				  ((float*) *(int*) (layout + 0x27c))[o1] + wC[2][1][1] + wC[2][0][1] + wC[1][1][1] + wC[1][0][1] +
+				  wC[0][1][1] + wC[0][0][1];
 			p2 = &v->f[2];
-			*p2 = (float) tapA[2][1][o + 2] * wA[2][1][2] +
-				(float) tapA[1][0][o + 2] * wA[1][0][2] +
-				(float) tapA[0][0][o + 2] * wA[0][0][2] +
-				(float) tapA[0][1][o + 2] * wA[0][1][2] +
-				(float) tapA[2][0][o + 2] * wA[2][0][2] +
-				(float) tapA[1][1][o + 2] * wA[1][1][2] +
-				((float*) *(int*) (layout + 0x27c))[o + 2] + wC[2][1][2] + wC[2][0][2] +
-				wC[1][1][2] + wC[1][0][2] + wC[0][1][2] + wC[0][0][2];
+			*p2 = (float) tapA[2][1][o2] * wA[2][1][2] + (float) tapA[1][0][o2] * wA[1][0][2] +
+				  (float) tapA[0][0][o2] * wA[0][0][2] + (float) tapA[0][1][o2] * wA[0][1][2] +
+				  (float) tapA[2][0][o2] * wA[2][0][2] + (float) tapA[1][1][o2] * wA[1][1][2] +
+				  ((float*) *(int*) (layout + 0x27c))[o2] + wC[2][1][2] + wC[2][0][2] + wC[1][1][2] + wC[1][0][2] +
+				  wC[0][1][2] + wC[0][0][2];
 			p3 = &v->f[3];
-			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
+			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] + ((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
 			p4 = &v->f[4];
 			*p4 = (((float) tapB[0][0][o + 1] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o + 1] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
+				   ((float) tapB[0][1][o + 1] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
 			p5 = &v->f[5];
 			*p5 = (((float) tapB[0][0][o + 2] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
-			c = *vertexCounts;
-			if (c > 0) {
+				   ((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
+			if (*vertexCounts > 0) {
 				v->id[0] = ids[0];
 				v->id[1] = ids[1];
 				ids += 2;
 			}
 			v++;
-			for (k = 1; k < c; k++) {
+			for (k = 1; k < *vertexCounts; k++) {
 				v->f[0] = *p0;
 				v->f[1] = *p1;
 				v->f[2] = *p2;
@@ -241,55 +233,46 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v++;
 			}
 			vertexCounts++;
+			o += CELL_STRIDE;
 		}
 		return;
 
 	case 2:
-		n = *(int*) ((unsigned char*) entity + 0x310);
-		if (n <= 0) {
-			return;
-		}
 		v = vertices;
-		for (item = 0; item < n; item++) {
-			o = item * CELL_STRIDE;
+		o = 0;
+		for (item = 0; item < *(int*) ((unsigned char*) entity + 0x310); item++) {
+			o2 = o + 2;
+			o1 = o + 1;
 			p0 = &v->f[0];
-			*p0 = (float) tapA[1][1][o] * wA[1][1][0] +
-				(float) tapA[1][0][o] * wA[1][0][0] +
-				(float) tapA[0][1][o] * wA[0][1][0] +
-				(float) tapA[0][0][o] * wA[0][0][0] +
-				((float*) *(int*) (layout + 0x27c))[o] + wC[1][1][0] + wC[1][0][0] +
-				wC[0][1][0] + wC[0][0][0];
+			*p0 = (float) tapA[1][1][o] * wA[1][1][0] + (float) tapA[1][0][o] * wA[1][0][0] +
+				  (float) tapA[0][1][o] * wA[0][1][0] + (float) tapA[0][0][o] * wA[0][0][0] +
+				  ((float*) *(int*) (layout + 0x27c))[o] + wC[1][1][0] + wC[1][0][0] + wC[0][1][0] + wC[0][0][0];
 			p1 = &v->f[1];
-			*p1 = (float) tapA[1][1][o + 1] * wA[1][1][1] +
-				(float) tapA[1][0][o + 1] * wA[1][0][1] +
-				(float) tapA[0][1][o + 1] * wA[0][1][1] +
-				(float) tapA[0][0][o + 1] * wA[0][0][1] +
-				((float*) *(int*) (layout + 0x27c))[o + 1] + wC[1][1][1] + wC[1][0][1] +
-				wC[0][1][1] + wC[0][0][1];
+			*p1 = (float) tapA[1][1][o1] * wA[1][1][1] + (float) tapA[1][0][o1] * wA[1][0][1] +
+				  (float) tapA[0][1][o1] * wA[0][1][1] + (float) tapA[0][0][o1] * wA[0][0][1] +
+				  ((float*) *(int*) (layout + 0x27c))[o1] + wC[1][1][1] + wC[1][0][1] + wC[0][1][1] + wC[0][0][1];
 			p2 = &v->f[2];
-			*p2 = (float) tapA[1][1][o + 2] * wA[1][1][2] +
-				(float) tapA[1][0][o + 2] * wA[1][0][2] +
-				(float) tapA[0][1][o + 2] * wA[0][1][2] +
-				(float) tapA[0][0][o + 2] * wA[0][0][2] +
-				((float*) *(int*) (layout + 0x27c))[o + 2] + wC[1][1][2] + wC[1][0][2] +
-				wC[0][1][2] + wC[0][0][2];
+			*p2 = (float) tapA[1][1][o2] * wA[1][1][2] + (float) tapA[1][0][o2] * wA[1][0][2] +
+				  (float) tapA[0][1][o2] * wA[0][1][2] + (float) tapA[0][0][o2] * wA[0][0][2] +
+				  ((float*) *(int*) (layout + 0x27c))[o2] + wC[1][1][2] + wC[1][0][2] + wC[0][1][2] + wC[0][0][2];
 			p3 = &v->f[3];
-			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
+			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] + ((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
 			p4 = &v->f[4];
 			*p4 = (((float) tapB[0][0][o + 1] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o + 1] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
+				   ((float) tapB[0][1][o + 1] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
 			p5 = &v->f[5];
 			*p5 = (((float) tapB[0][0][o + 2] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
-			c = *vertexCounts;
-			if (c > 0) {
+				   ((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
+			if (*vertexCounts > 0) {
 				v->id[0] = ids[0];
 				v->id[1] = ids[1];
 				ids += 2;
 			}
 			v++;
-			for (k = 1; k < c; k++) {
+			for (k = 1; k < *vertexCounts; k++) {
 				v->f[0] = *p0;
 				v->f[1] = *p1;
 				v->f[2] = *p2;
@@ -302,46 +285,43 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v++;
 			}
 			vertexCounts++;
+			o += CELL_STRIDE;
 		}
 		return;
 
 	case 1:
-		n = *(int*) ((unsigned char*) entity + 0x310);
-		if (n <= 0) {
-			return;
-		}
 		v = vertices;
-		for (item = 0; item < n; item++) {
-			o = item * CELL_STRIDE;
+		o = 0;
+		for (item = 0; item < *(int*) ((unsigned char*) entity + 0x310); item++) {
+			o2 = o + 2;
+			o1 = o + 1;
 			p0 = &v->f[0];
-			*p0 = (float) tapA[0][1][o] * wA[0][1][0] +
-				(float) tapA[0][0][o] * wA[0][0][0] +
-				((float*) *(int*) (layout + 0x27c))[o] + wC[0][1][0] + wC[0][0][0];
+			*p0 = (float) tapA[0][1][o] * wA[0][1][0] + (float) tapA[0][0][o] * wA[0][0][0] +
+				  ((float*) *(int*) (layout + 0x27c))[o] + wC[0][1][0] + wC[0][0][0];
 			p1 = &v->f[1];
-			*p1 = (float) tapA[0][1][o + 1] * wA[0][1][1] +
-				(float) tapA[0][0][o + 1] * wA[0][0][1] +
-				((float*) *(int*) (layout + 0x27c))[o + 1] + wC[0][1][1] + wC[0][0][1];
+			*p1 = (float) tapA[0][1][o1] * wA[0][1][1] + (float) tapA[0][0][o1] * wA[0][0][1] +
+				  ((float*) *(int*) (layout + 0x27c))[o1] + wC[0][1][1] + wC[0][0][1];
 			p2 = &v->f[2];
-			*p2 = (float) tapA[0][1][o + 2] * wA[0][1][2] +
-				(float) tapA[0][0][o + 2] * wA[0][0][2] +
-				((float*) *(int*) (layout + 0x27c))[o + 2] + wC[0][1][2] + wC[0][0][2];
+			*p2 = (float) tapA[0][1][o2] * wA[0][1][2] + (float) tapA[0][0][o2] * wA[0][0][2] +
+				  ((float*) *(int*) (layout + 0x27c))[o2] + wC[0][1][2] + wC[0][0][2];
 			p3 = &v->f[3];
-			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
+			*p3 = (((float) tapB[0][0][o] - F_STEP_BIAS) * m[0][0] + ((float) tapB[0][1][o] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
 			p4 = &v->f[4];
 			*p4 = (((float) tapB[0][0][o + 1] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o + 1] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
+				   ((float) tapB[0][1][o + 1] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
 			p5 = &v->f[5];
 			*p5 = (((float) tapB[0][0][o + 2] - F_STEP_BIAS) * m[0][0] +
-				((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) * F_STEP_K;
-			c = *vertexCounts;
-			if (c > 0) {
+				   ((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) *
+				  F_STEP_K;
+			if (*vertexCounts > 0) {
 				v->id[0] = ids[0];
 				v->id[1] = ids[1];
 				ids += 2;
 			}
 			v++;
-			for (k = 1; k < c; k++) {
+			for (k = 1; k < *vertexCounts; k++) {
 				v->f[0] = *p0;
 				v->f[1] = *p1;
 				v->f[2] = *p2;
@@ -354,6 +334,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v++;
 			}
 			vertexCounts++;
+			o += CELL_STRIDE;
 		}
 		return;
 	}

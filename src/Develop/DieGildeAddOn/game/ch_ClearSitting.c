@@ -18,14 +18,15 @@ void ch_ClearSitting(unsigned char* ch)
 	if ((ch[0x8c] & 0x10) != 0) {
 		p = *(unsigned char**) (ch + 0x74);
 		if (p != 0) {
-			if ((*(int**) (ch + 0x34))[0x73] == 0) {
-				ch_EnsureCharacterMeshes((char*) ch);
-				p = *(unsigned char**) (ch + 0x74);
+			ent = *(int**) (ch + 0x34);
+			if (ent[0x73] == 0) {
+				p = ((unsigned char*(__cdecl*) (char*) ) ch_EnsureCharacterMeshes)((char*) ch);
 			}
 			ent = *(int**) (ch + 0x34);
 			q = *(char**) (p + 0x68);
-			if (q != 0)
+			if (q != 0) {
 				d3_RemoveObjectAnimation((char*) ent[0x7b] + 0xf4, q);
+			}
 			*(void**) (ch + 0x74) = 0;
 		}
 		ch[0x8c] &= 0xef;

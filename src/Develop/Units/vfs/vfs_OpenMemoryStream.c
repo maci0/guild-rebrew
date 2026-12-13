@@ -30,8 +30,13 @@ void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_fla
 	char* path_cursor;
 	void* result;
 	int mode14;
+	int read_arg;
+	int comp_arg;
 	unsigned char mode13;
 	unsigned char mode18;
+	unsigned char stream_flags;
+	unsigned char read_flag;
+	unsigned char magic_byte;
 
 	result = 0;
 	*(unsigned char*) &mode14 = 1;
@@ -61,18 +66,23 @@ void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_fla
 		}
 	}
 	stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
-	*(unsigned char*) (stream + 0x13c) = ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
-	if (*(unsigned char*) &mode14 != 0) {
+	read_flag = *(unsigned char*) &mode14;
+	stream_flags = ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
+	if (read_flag != 0) {
+		*(unsigned char*) (stream + 0x13c) = stream_flags;
 		if (mode13 != 0) {
 			if (size <= 10) {
 				mode18 = 0;
-			} else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
+			}
+			else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
 				mode18 = 1;
 				goto inflate_setup;
-			} else {
+			}
+			else {
 				mode18 = 0;
 			}
-		} else if (mode18 != 0) {
+		}
+		else if (mode18 != 0) {
 			goto inflate_setup;
 		}
 		*(unsigned char**) (stream + 0x100) = buf;
@@ -86,16 +96,18 @@ void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_fla
 		*(int*) (stream + 0x110) = 0;
 		*(int*) (stream + 0x120) = 0;
 		*(int*) (stream + 0x124) = 0;
-		if (inflateInit2_((stream + 0x100), -0xf, "1.1.3", 0x38) == 0) {
+		if (inflateInit2_(stream + 0x100, -0xf, "1.1.3", 0x38) == 0) {
 			goto finalize;
 		}
 		goto cleanup;
 	}
+	*(unsigned char*) (stream + 0x13c) = stream_flags;
 	if (mode18 != 0) {
 		if (size < 0x12) {
 			goto cleanup;
 		}
-		buf[0] = *(unsigned char*) VFS_CLIENT_GZIP_MAGIC_1F;
+		magic_byte = *(unsigned char*) VFS_CLIENT_GZIP_MAGIC_1F;
+		buf[0] = magic_byte;
 		buf[1] = *(unsigned char*) VFS_CLIENT_GZIP_MAGIC_8B;
 		buf[2] = 8;
 		buf[8] = 0;
@@ -116,16 +128,19 @@ void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_fla
 			goto cleanup;
 		}
 		*(int*) (stream + 0x114) = 0xa;
-	} else {
+	}
+	else {
 		*(unsigned char**) (stream + 0x10c) = buf;
 		*(unsigned int*) (stream + 0x110) = size;
 		*(int*) (stream + 0x114) = 0;
 	}
 finalize:
-	vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
+	read_arg = (unsigned char) mode14;
+	comp_arg = (unsigned char) mode18;
+	vfs_OpenStreamCount++;
 	((vfs_mode_bits_tl*) (stream + 0x13c))->read = *(unsigned char*) &mode14;
 	((vfs_mode_bits_tl*) (stream + 0x13c))->compressed = mode18;
-	sprintf(stream, "0x%08X -> length: %u, read: %u compressed: %u", buf, size, (unsigned char) mode14, mode18);
+	sprintf(stream, "0x%08X -> length: %u, read: %u compressed: %u", buf, size, read_arg, comp_arg);
 	result = stream;
 done:
 	return result;

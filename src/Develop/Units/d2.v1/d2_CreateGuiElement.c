@@ -15,17 +15,22 @@ int d2_CreateGuiElement(int x, int y, int type)
 	int id;
 	int handle;
 
+	handle = type;
+	id = *(int*) 0x6ed91c;
 	data = 0;
-	if (*(int*) 0x6ed91c < type)
+	if (handle > id) {
 		return -1;
+	}
 	id = d2_AllocGuiElement();
 	s = &d2_Controls[id];
-	if (id >= 0x300)
+	if (id >= 0x300) {
 		return -1;
-	d2_ResolveResourceData(type, &data, &type);
+	}
+	d2_ResolveResourceData(handle, &data, &type);
 	s->data = data;
-	s->f08 = type;
-	s->kind = *(int*) (d2_FileObjTable + type * 0x54 + 0x3c);
+	handle = type;
+	s->f08 = handle;
+	s->kind = *(int*) (d2_FileObjTable + handle * 0x54 + 0x3c);
 	s->x = x;
 	s->y = y;
 	s->f1e = *(short*) &d2_ClipLeft;
@@ -33,9 +38,10 @@ int d2_CreateGuiElement(int x, int y, int type)
 	s->f22 = *(short*) 0x6f045c;
 	s->f24 = *(short*) 0x5fed60;
 	s->f1c = 2;
-	d2_AddRefcount(type);
-	if (s->kind == 8)
+	d2_AddRefcount(handle);
+	if (s->kind == 8) {
 		s->f4c = 1;
+	}
 	*(int*) ((char*) s + 0x1d4) = -1;
 	*(int*) ((char*) s + 0x1d8) = 0;
 	*(int*) ((char*) s + 0x1dc) = 0;

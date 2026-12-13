@@ -30,51 +30,61 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 /* ADDRESS: GOLD 0x0052ef10 */
 void d3_UpdateSelectionBoxHighlights(void)
 {
-    int x, y, left, top, right, bottom, k, i;
-    int minX, maxX, minY, maxY;
-    float reciprocal;
-    char *character, *owner;
-    D3_VERTEX80 *v;
-    D3_VEC4 c;
-    if (d3_SelectionBoxActive != 0) {
-        minX = *(int*)0xfc2930;
-        maxX = *(int*)0xfc2938 - 1;
-        d3_SelectionBoxEndX = MINV(MAXV(minX, io_CursorXGold), maxX);
-        minY = *(int*)0xfc2934;
-        maxY = *(int*)0xfc293c - 1;
-        d3_SelectionBoxEndY = MINV(MAXV(minY, io_CursorYGold), maxY);
-        left = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-        top = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
-        right = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-        bottom = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
-        for (k = 0; k < 32; k++) {
-            character = ch_ContextCharacters[k];
-            if (character == 0 || character[8] == 0) continue;
-            i = ((int (*)(int, int, int, char*)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, character);
-            character[0x188] = 0;
-            if ((i & 0x800) == 0) continue;
-            owner = *(char**)(character + 0x184);
-            if (owner == 0 || *(int*)(owner + 0x88) != d3_ActiveScene) continue;
-            owner = *(char**)(owner + 0x34);
-            if (*(char**)(owner + 0x1cc) == 0) continue;
-            c.x = 0.0f;
-            c.y = 0.0f;
-            c.z = 0.0f;
-            v = **(D3_VERTEX80***)(owner + 0x1cc);
-            for (i = 0; i < 8; i++) {
-                c.x += v[i].x;
-                c.y += v[i].y;
-                c.z += v[i].z;
-            }
-            c.x = (c.x * 0.125);
-            c.y = (c.y * 0.125);
-            /* Native52f081..52f090 converts the reciprocal to int before projection. */
-            reciprocal = (int)(1.0 / (c.z * 0.125));
-            x = (d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
-            y = (*(float*)0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
-            if (x >= left && x <= right && y >= top && y <= bottom) character[0x188] = 1;
-        }
-    }
+	int x, y, left, top, right, bottom, k, i;
+	int minX, maxX, minY, maxY;
+	float reciprocal;
+	char *character, *owner;
+	D3_VERTEX80* v;
+	D3_VEC4 c;
+	if (d3_SelectionBoxActive != 0) {
+		minX = *(int*) 0xfc2930;
+		maxX = *(int*) 0xfc2938 - 1;
+		d3_SelectionBoxEndX = MINV(MAXV(io_CursorXGold, minX), maxX);
+		minY = *(int*) 0xfc2934;
+		maxY = *(int*) 0xfc293c - 1;
+		d3_SelectionBoxEndY = MINV(MAXV(io_CursorYGold, minY), maxY);
+		left = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		top = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		right = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		bottom = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		for (k = 0; k < 32; k++) {
+			character = ch_ContextCharacters[k];
+			if (character == 0 || character[8] == 0) {
+				continue;
+			}
+			i = ((int (*)(int, int, int, char*)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, character);
+			character[0x188] = 0;
+			if ((i & 0x800) == 0) {
+				continue;
+			}
+			owner = *(char**) (character + 0x184);
+			if (owner == 0 || d3_ActiveScene != *(int*) (owner + 0x88)) {
+				continue;
+			}
+			owner = *(char**) (owner + 0x34);
+			if (*(char**) (owner + 0x1cc) == 0) {
+				continue;
+			}
+			c.x = 0.0f;
+			c.y = 0.0f;
+			c.z = 0.0f;
+			v = **(D3_VERTEX80***) (owner + 0x1cc);
+			for (i = 0; i < 8; i++) {
+				c.x += v[i].x;
+				c.y += v[i].y;
+				c.z += v[i].z;
+			}
+			c.x = (c.x * 0.125);
+			c.y = (c.y * 0.125);
+			/* Native52f081..52f090 converts the reciprocal to int before projection. */
+			reciprocal = (int) (1.0 / (c.z * 0.125));
+			x = (d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
+			y = (*(float*) 0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
+			if (x >= left && x <= right && y >= top && y <= bottom) {
+				character[0x188] = 1;
+			}
+		}
+	}
 }
 
 int gm_GetEntityControlMask(int, char*);
@@ -83,51 +93,61 @@ int gm_GetEntityControlMask(int, char*);
 /* ADDRESS: GOLD 0x0052f100 */
 void d3_UpdateControllableBoxHighlights(void)
 {
-    int x, y, left, top, right, bottom, k, i;
-    int minX, maxX, minY, maxY;
-    float reciprocal;
-    char *character, *owner;
-    D3_VERTEX80 *v;
-    D3_VEC4 c;
-    if (d3_SelectionBoxActive != 0) {
-        minX = *(int*)0xfc2930;
-        maxX = *(int*)0xfc2938 - 1;
-        d3_SelectionBoxEndX = MINV(MAXV(minX, io_CursorXGold), maxX);
-        minY = *(int*)0xfc2934;
-        maxY = *(int*)0xfc293c - 1;
-        d3_SelectionBoxEndY = MINV(MAXV(minY, io_CursorYGold), maxY);
-        left = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-        top = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
-        right = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
-        bottom = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
-        for (k = 0; k < 32; k++) {
-            character = ch_ContextCharacters[k];
-            if (character == 0 || character[8] == 0) continue;
-            i = gm_GetEntityControlMask(gm_LocalPlayerSlot, character);
-            character[0x188] = 0;
-            if ((i & 0x800) == 0) continue;
-            owner = *(char**)(character + 0x184);
-            if (owner == 0 || *(int*)(owner + 0x88) != d3_ActiveScene) continue;
-            owner = *(char**)(owner + 0x34);
-            if (*(char**)(owner + 0x1cc) == 0) continue;
-            c.x = 0.0f;
-            c.y = 0.0f;
-            c.z = 0.0f;
-            v = **(D3_VERTEX80***)(owner + 0x1cc);
-            for (i = 0; i < 8; i++) {
-                c.x += v[i].x;
-                c.y += v[i].y;
-                c.z += v[i].z;
-            }
-            c.x = (c.x * 0.125);
-            c.y = (c.y * 0.125);
-            /* Native52f26d..52f27c converts the reciprocal to int before projection. */
-            reciprocal = (int)(1.0 / (c.z * 0.125));
-            x = (d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
-            y = (*(float*)0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
-            if (x >= left && x <= right && y >= top && y <= bottom) character[0x188] = 1;
-        }
-    }
+	int x, y, left, top, right, bottom, k, i;
+	int minX, maxX, minY, maxY;
+	float reciprocal;
+	char *character, *owner;
+	D3_VERTEX80* v;
+	D3_VEC4 c;
+	if (d3_SelectionBoxActive != 0) {
+		minX = *(int*) 0xfc2930;
+		maxX = *(int*) 0xfc2938 - 1;
+		d3_SelectionBoxEndX = MINV(MAXV(io_CursorXGold, minX), maxX);
+		minY = *(int*) 0xfc2934;
+		maxY = *(int*) 0xfc293c - 1;
+		d3_SelectionBoxEndY = MINV(MAXV(io_CursorYGold, minY), maxY);
+		left = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		top = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		right = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		bottom = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		for (k = 0; k < 32; k++) {
+			character = ch_ContextCharacters[k];
+			if (character == 0 || character[8] == 0) {
+				continue;
+			}
+			i = gm_GetEntityControlMask(gm_LocalPlayerSlot, character);
+			character[0x188] = 0;
+			if ((i & 0x800) == 0) {
+				continue;
+			}
+			owner = *(char**) (character + 0x184);
+			if (owner == 0 || d3_ActiveScene != *(int*) (owner + 0x88)) {
+				continue;
+			}
+			owner = *(char**) (owner + 0x34);
+			if (*(char**) (owner + 0x1cc) == 0) {
+				continue;
+			}
+			c.x = 0.0f;
+			c.y = 0.0f;
+			c.z = 0.0f;
+			v = **(D3_VERTEX80***) (owner + 0x1cc);
+			for (i = 0; i < 8; i++) {
+				c.x += v[i].x;
+				c.y += v[i].y;
+				c.z += v[i].z;
+			}
+			c.x = (c.x * 0.125);
+			c.y = (c.y * 0.125);
+			/* Native52f26d..52f27c converts the reciprocal to int before projection. */
+			reciprocal = (int) (1.0 / (c.z * 0.125));
+			x = (d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
+			y = (*(float*) 0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
+			if (x >= left && x <= right && y >= top && y <= bottom) {
+				character[0x188] = 1;
+			}
+		}
+	}
 }
 
 

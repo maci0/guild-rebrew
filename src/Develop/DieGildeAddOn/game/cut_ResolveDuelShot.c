@@ -53,11 +53,13 @@ void cut_ResolveDuelShot(char* task)
 	if ((e == cut_DuelFighterB && cut_DuelAccuracyBoostB) || (e == cut_DuelFighterA && cut_DuelAccuracyBoostA)) {
 		a = a * dbl_0_66;
 	}
-	if (cut_RandFloat() < a) {
-		hit = 1;
-		if ((e == cut_DuelFighterB && cut_DuelDamageReductionB) || (e == cut_DuelFighterA && cut_DuelDamageReductionA)) {
+	hit = cut_RandFloat() < a;
+	if (hit) {
+		if ((e == cut_DuelFighterB && cut_DuelDamageReductionB) ||
+			(e == cut_DuelFighterA && cut_DuelDamageReductionA)) {
 			n = cut_RandMod(0xf) + 5;
-		} else {
+		}
+		else {
 			n = cut_RandMod(0x1e) + 0xf;
 		}
 		if (gm_HasActiveSpecialObject(foe, 0x2b5) != 0) {
@@ -65,15 +67,15 @@ void cut_ResolveDuelShot(char* task)
 		}
 		if (foe == cut_DuelFighterB) {
 			cut_DuelHitPointsDeltaB = cut_DuelHitPointsDeltaB + n;
-		} else {
+		}
+		else {
 			cut_DuelHitPointsDeltaA = cut_DuelHitPointsDeltaA + n;
 		}
-		d3_ScheduleActionTimer(foe, (*(float*) (foe + 0x1c) * 0.01 * n), 0);
-	} else {
-		hit = 0;
+		d3_ScheduleActionTimer(foe, (*(float*) (foe + 0x1c) * dbl_0_01 * n), 0);
+	}
+	else {
 		n = 0;
 	}
-
 
 	sb_PlayVoice(0, str_Schuss, 1, 0x3f, 0x7f, 0, 0);
 	if (gm_CheckDuelKnockout(foe, n) == 0) {
@@ -90,12 +92,13 @@ void cut_ResolveDuelShot(char* task)
 				float x;
 				float y;
 
-				y = *(float*) (foe + 0x1c) * 0.01 * n;
+				y = *(float*) (foe + 0x1c) * n * dbl_0_01;
 				x = (float) *(int*) (foe + 0x24) - y;
 				*(int*) (foe + 0x24) = x;
 				gm_ApplyEntityHealthDelta(*(unsigned short*) foe, -y);
 			}
-		} else {
+		}
+		else {
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {
 				ch_QueuePlayAnimation(*(char**) (foe + 0x184), str_kampf_stich_ausweichen, 1);
 			}
@@ -103,7 +106,8 @@ void cut_ResolveDuelShot(char* task)
 			io_AppendText((char*) ((int) task + 0x1109), *(unsigned short*) foe);
 			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN, (int) task);
 		}
-	} else {
+	}
+	else {
 		cut_DuelFinishedFlag = 1;
 	}
 }

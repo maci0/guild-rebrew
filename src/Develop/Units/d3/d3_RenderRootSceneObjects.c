@@ -67,11 +67,11 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 	int* rec;
 	Particle4385e0* p;
 	unsigned char flag;
+	extern int d3_RenderedRootObjectCount;
 
-	slotIndex = 0; v1 = *(Obj4385e0**) (a0 + 0x1cc);
-	if (v1->mesh == 0
-	    || v1->mesh->f264 == 0
-	    || *(int*) (a0 + 0x1ec) == 0) {
+	slotIndex = 0;
+	v1 = *(Obj4385e0**) (a0 + 0x1cc);
+	if (v1->mesh == 0 || v1->mesh->f264 == 0 || *(int*) (a0 + 0x1ec) == 0) {
 		goto tail;
 	}
 	v16 = (int) d3_GetObjectMesh((char*) v1, &v14);
@@ -88,52 +88,56 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 	}
 	for (; slotIndex < m->count; slotIndex++, m = v1->mesh) {
 		rec = (int*) v1->f31c[m->count + slotIndex];
-		if (v16 != m->f268
-		    && (*(unsigned char*) ((char*) rec + 0x58) < 0xff
-			|| (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
+		if (v16 != m->f268 &&
+			(*(unsigned char*) ((char*) rec + 0x58) < 0xff || (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
 			p = m_PoolAlloc(&d3_RenderNodePool, 0x2c, 0x10);
 			p->f00 = a0;
-			p->f08 = v16;
 			p->f04 = *(int*) (a0 + 0x1ec) + 0x48;
+			p->f08 = v16;
 			p->f0c = (int) rec;
-			p->f14 = v15;
 			p->f10 = v14;
+			p->f14 = v15;
 			p->f18 = slotIndex;
-			p->f1c = (*(unsigned char*) (a0 + 0x215) & 0x20)
-			    ? v1->f49c
-			    : *(int*) ((char*) rec + 0x58);
+			p->f1c = (*(unsigned char*) (a0 + 0x215) & 0x20) ? v1->f49c : *(int*) ((char*) rec + 0x58);
 			p->f20 = *(int*) ((char*) rec + 0x6c) | v1->f324;
 			p->f24 = v17;
 			if (v17 != 0) {
 				p->f28 = *(int*) (v17 + 0x28);
 				v17 = (int) p;
-			} else {
+			}
+			else {
 				p->f28 = (int) d3_AlphaRenderListHead;
 				d3_AlphaRenderListHead = p;
 			}
-		} else {
+		}
+		else {
 			if (!flag) {
 				d3_SelectActiveObjectLights(v14, v15, v1->f280, 0, 0);
-				(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) D3_DEVICE8_VA) + 0x94))
-				    ((void*) *(int*) D3_DEVICE8_VA, 0x100,
-					(void*) (*(int*) (a0 + 0x1ec) + 0x48));
+				(*(void(__stdcall**)(void*, int, void*))(*(int*) (*(int*) D3_DEVICE8_VA) + 0x94))(
+					(void*) *(int*) D3_DEVICE8_VA,
+					0x100,
+					(void*) (*(int*) (a0 + 0x1ec) + 0x48)
+				);
 				flag = 1;
 			}
-			(*(void (__stdcall**)(void*, int, void*)) (*(int*) (*(int*) D3_DEVICE8_VA) + 0xf4))
-			    ((void*) *(int*) D3_DEVICE8_VA, 0,
-				(void*) *(int*) ((char*) rec + 0x50));
-			d3_SetRenderMaterialState(*(unsigned char*) ((char*) rec + 0x58),
-			    (*(unsigned char*) ((char*) rec + 0x54) & 1) * 2
-				| (*(unsigned char*) ((char*) rec + 0x5a) & 1),
-			    *(int*) ((char*) rec + 0x6c) | v1->f324,
-			    (*(unsigned char*) ((char*) rec + 0x5a) >> 1) & 1,
-			    (*(unsigned char*) ((char*) rec + 0x54) >> 3) & 1);
-			(*(void (__stdcall**)(int, int)) (*(int*) v16 + 0xc))(v16, slotIndex);
+			(*(void(__stdcall**)(int, int, int))(*(int*) (*(int*) D3_DEVICE8_VA) + 0xf4))(
+				*(int*) D3_DEVICE8_VA,
+				0,
+				rec[0x14]
+			);
+			d3_SetRenderMaterialState(
+				*(unsigned char*) ((char*) rec + 0x58),
+				(*(unsigned char*) ((char*) rec + 0x54) & 1) * 2 | (*(unsigned char*) ((char*) rec + 0x5a) & 1),
+				*(int*) ((char*) rec + 0x6c) | v1->f324,
+				(*(unsigned char*) ((char*) rec + 0x5a) >> 1) & 1,
+				(*(unsigned char*) ((char*) rec + 0x54) >> 3) & 1
+			);
+			(*(void(__stdcall**)(int, int))(*(int*) v16 + 0xc))(v16, slotIndex);
 		}
 	}
 tail:
 	d3_RenderedVertexCount += v1->f310;
-	(*(int*) ADDR_6B8054)++;
 	d3_RenderedFaceCount += v1->f314;
+	d3_RenderedRootObjectCount++;
 	return 1;
 }

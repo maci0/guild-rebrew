@@ -42,10 +42,7 @@ int amt_InitOfficeHolders(void)
 	float v50;
 	int v25[50];
 	int v35[6];
-	int v39[6];
-	int v41[6];
 	int shuffledIds[30];
-	int v40[6];
 	int v34[6];
 	int v26[30];
 	int v33[30];
@@ -53,39 +50,39 @@ int amt_InitOfficeHolders(void)
 	int n;
 	int m;
 	int k;
-	char *p;
+	char* p;
 
-	v25[1] = 0x12;
-	v25[5] = 0x12;
-	v25[9] = 0x12;
-	v25[16] = 0x1d;
-	v25[17] = 0x1d;
-	v25[22] = 0x1d;
-	v25[23] = 0x1d;
-	v25[26] = 0x1d;
-	v25[2] = 0x14;
-	v25[6] = 0x14;
-	v25[10] = 0x14;
-	m = 0;
 	v25[0] = 0x10;
+	v25[1] = 0x12;
+	v25[2] = 0x14;
 	v25[3] = 0x18;
 	v25[4] = 0x10;
+	v25[5] = 0x12;
+	v25[6] = 0x14;
 	v25[7] = 0x18;
 	v25[8] = 0x10;
+	v25[9] = 0x12;
+	v25[10] = 0x14;
 	v25[11] = 0x18;
 	v25[12] = 0x16;
 	v25[13] = 0x18;
 	v25[14] = 0x19;
 	v25[15] = 0x1b;
+	v25[16] = 0x1d;
+	v25[17] = 0x1d;
 	v25[18] = 0x16;
 	v25[19] = 0x18;
 	v25[20] = 0x19;
 	v25[21] = 0x1b;
+	v25[22] = 0x1d;
+	v25[23] = 0x1d;
 	v25[24] = 0x19;
 	v25[25] = 0x1b;
+	v25[26] = 0x1d;
 	v25[27] = 0x20;
 	v25[28] = 0x22;
 	v25[29] = 0x25;
+	m = 0;
 	gm_RandomizeIntArray(4, &v25[0]);
 	gm_RandomizeIntArray(4, &v25[4]);
 	gm_RandomizeIntArray(4, &v25[8]);
@@ -95,8 +92,8 @@ int amt_InitOfficeHolders(void)
 	for (i = 0; i < 0x1e; i++) {
 		v26[i] = 0;
 	}
-	for (i = 0; i < 0x1e; i++) {
-		v25[i] = v25[i] + gm_RandomMod(3);
+	for (i = 0; i < 0x78; i += 4) {
+		*(int*) ((char*) v25 + i) += gm_RandomMod(3);
 	}
 	n = 0;
 	p = gm_EntitySlotTable;
@@ -124,21 +121,16 @@ int amt_InitOfficeHolders(void)
 	gm_RandomizeIntArray(6, &shuffledIds[12]);
 	gm_RandomizeIntArray(6, &shuffledIds[18]);
 	gm_RandomizeIntArray(6, &shuffledIds[24]);
-	amt_CalcOfficeHolderAges(0x1e - n, &v33[n], (unsigned char *) &shuffledIds[n]);
+	amt_CalcOfficeHolderAges(0x1e - n, &v33[n], (unsigned char*) &shuffledIds[n]);
 	i = n;
 	while (i < 0x1e) {
 		cm_BeginCommandSync();
-		if (m < 3 && i > 0xc) {
-			if ((gm_RandomMod(4) & 0xffff) == 0) {
-				k = cm_RequestAllocSpieler(0x10, -1, -1, 0x10, -1, 0, 0, 0);
-				m++;
-			} else {
-				k = cm_RequestAllocSpieler(3, -1, -1, 0x10, -1,
-						 (unsigned char) v33[i], 0, 2);
-			}
-		} else {
-			k = cm_RequestAllocSpieler(3, -1, -1, 0x10, -1,
-					 (unsigned char) v33[i], 0, 2);
+		if (m < 3 && i > 0xc && (gm_RandomMod(4) & 0xffff) == 0) {
+			k = cm_RequestAllocSpieler(0x10, -1, -1, 0x10, -1, 0, 0, 0);
+			m++;
+		}
+		else {
+			k = cm_RequestAllocSpieler(3, -1, -1, 0x10, -1, (unsigned char) v33[i], 0, 2);
 		}
 		cm_EndCommandSync();
 		while (cm_AreQueuedCommandsDone() == 0) {
@@ -152,16 +144,16 @@ int amt_InitOfficeHolders(void)
 	v25[30] = 1;
 	v25[31] = 3;
 	v25[32] = 3;
-	v25[35] = 5;
 	v25[33] = 4;
 	v25[34] = 4;
+	v25[35] = 5;
 	v25[36] = 6;
 	v25[37] = 7;
 	v25[38] = 7;
 	v25[39] = 7;
+	v25[40] = 1000;
 	v25[41] = 10000;
 	v25[42] = 10000;
-	v25[40] = 1000;
 	v25[43] = 20000;
 	v25[44] = 20000;
 	v25[45] = 40000;
@@ -173,63 +165,66 @@ int amt_InitOfficeHolders(void)
 		v36 = 2;
 		amt_FindOfficeSlotByKey(shuffledIds[i], v34);
 		amt_GetRoleTemplate(v34[2] & 0xff, v35);
-		v37 = (int) ((float) gm_RandomMod(0x2a) +
-				    (float) ((v35[2] & 0xff) / 3 + 1) *
-				    21.0f);
+		v37 = (int) ((float) gm_RandomMod(0x2a) + (float) ((v35[2] & 0xff) / 3 + 1) * 21.0f);
 		v36 = (gm_RandomMod(2) & 0xffff) + v25[(v35[2] & 0xff) + 30];
 		v38 = v25[(v35[2] & 0xff) + 40];
 
-		v49 = gm_ConvertUnitsToAmount(v38 - (int) ((float) v38 *
-						 gm_RandomFloat01() *
-						 -0.5f),
-				   gm_ActiveTownIndex);
-		p = (char *) v26[i];
-		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex,
-			     v49);
+		v49 = gm_ConvertUnitsToAmount(v38 - (int) (gm_RandomFloat01() * v38 * -0.5f), gm_ActiveTownIndex);
+		p = (char*) v26[i];
+		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex, v49);
 		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &v36);
 		if (((ENTITY_SLOT*) p)->entity_state.u8 == 3) {
 			cm_AppendPacketFieldDelta(1, 1, 0x84, &v37);
 			if ((gm_RandomMod(2) & 0xffff) != 0) {
-				v50 = gm_RandomFloat01() + 1.0f;
+				v50 = (float) gm_RandomFloat01() + 1.0f;
 				v42 = (gm_RandomMod(8) & 0xffff) + 1;
-				v38 = ((float) v42 * v50 *
-					     (float) v49 *
-					     0.01f);
+				v38 = (v42 * v50 * v49 * 0.01f);
 				cm_AppendPacketFieldDelta(4, 1, 0x1ac, &v38);
 			}
 		}
 		cm_RequestChangeAttribute();
-		gm_SetEntityAge(p, v25[i] & 0xffff);
+		gm_SetEntityAge(p, (unsigned short) v25[i]);
 		k = amt_AssignOfficeHolder((unsigned char) shuffledIds[i], p, 0xff);
 		if (k != -1) {
-			while (cm_GetCommandStatus(k) == 0) {
+			while (1) {
+				if (cm_GetCommandStatus(k) != 0) {
+					break;
+				}
 				cm_StepCommandQueue();
 			}
 		}
-		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x18 ||
-		    ((ENTITY_SLOT*) p)->f_166.u8 == 0x1a ||
-		    ((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
+		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x18 || ((ENTITY_SLOT*) p)->f_166.u8 == 0x1a ||
+			((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
 			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x80, 0);
-		} else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x16 ||
-			   ((ENTITY_SLOT*) p)->f_166.u8 == 0x17 ||
-			   ((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
+		}
+		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x16 || ((ENTITY_SLOT*) p)->f_166.u8 == 0x17 ||
+				 ((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
 			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x40, 0);
-		} else {
+		}
+		else {
 			k = -1;
 		}
 		if (k != -1) {
-			while (cm_GetCommandStatus(k) == 0) {
+			while (1) {
+				if (cm_GetCommandStatus(k) != 0) {
+					break;
+				}
 				cm_StepCommandQueue();
 			}
 		}
 		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
+			int v39[6];
 			amt_FindOfficeSlotByType(0x25, v39);
 			amt_AssignOfficeHolder(v39[0], p, 0xff);
-		} else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1a) {
+		}
+		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1a) {
+			int v40[6];
 			amt_FindOfficeSlotByType(0x24, v40);
 			amt_AssignOfficeHolder(v40[0], p, 0xff);
-		} else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
+		}
+		else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
+			int v41[6];
 			amt_FindOfficeSlotByType(0x23, v41);
 			amt_AssignOfficeHolder(v41[0], p, 0xff);
 		}
@@ -239,66 +234,68 @@ int amt_InitOfficeHolders(void)
 		i = 0;
 		n = 0;
 		do {
-			if (n != 0 && m != 0) {
+			if (m != 0 && n != 0) {
 				break;
 			}
-			p = (char *) v26[i];
+			p = (char*) v26[i];
 			if (((ENTITY_SLOT*) p)->profession_type >= 0x17) {
-				if (m == 0 &&
-				    ((ENTITY_SLOT*) p)->gender.u8 == 0 &&
-				    ((ENTITY_SLOT*) p)->f_5c == -1) {
+				if (m == 0 && ((ENTITY_SLOT*) p)->gender.u8 == 0 && ((ENTITY_SLOT*) p)->f_5c == -1) {
 					m = (int) p;
-				} else if (n == 0 &&
-					   ((ENTITY_SLOT*) p)->gender.u8 == 1 &&
-					   ((ENTITY_SLOT*) p)->f_5c == -1) {
+				}
+				else if (n == 0 && ((ENTITY_SLOT*) p)->gender.u8 == 1 && ((ENTITY_SLOT*) p)->f_5c == -1) {
 					n = (int) p;
 				}
 			}
 			i++;
 		} while (i < 0x1e);
+		v36 = n;
 		if (m == 0 || n == 0) {
 			break;
 		}
-		v42 = *(unsigned short *) (n + 0xa) - 0x12;
-		v36 = n;
-		cm_BeginPacketFieldDelta((char *) m, *(int *) (m + 4));
-		cm_AppendPacketFieldDelta(4, 1, 0x5c, (char *) (n + 4));
+		v42 = *(unsigned short*) (n + 0xa) - 0x12;
+		cm_BeginPacketFieldDelta((char*) m, *(int*) (m + 4));
+		cm_AppendPacketFieldDelta(4, 1, 0x5c, (char*) (n + 4));
 		cm_RequestChangeAttribute();
-		cm_BeginPacketFieldDelta((char *) n, *(int *) (n + 4));
-		cm_AppendPacketFieldDelta(4, 1, 0x5c, (char *) (m + 4));
+		cm_BeginPacketFieldDelta((char*) n, *(int*) (n + 4));
+		cm_AppendPacketFieldDelta(4, 1, 0x5c, (char*) (m + 4));
 		cm_RequestChangeAttribute();
 		if (v42 > 5) {
 			if ((gm_RandomMod(2) & 0xffff) != 0) {
-				k = *(unsigned char *) (m + 0x164);
-			} else {
-				k = *(unsigned char *) (n + 0x164);
+				k = *(unsigned char*) (m + 0x164);
+			}
+			else {
+				k = *(unsigned char*) (n + 0x164);
 			}
 			k = gm_GetRangeStatId(gm_MapEntityStatRange(k), 1);
 			v38 = 2;
-			k = cm_RequestAllocSpieler(8, *(int *) (m + 4), *(int *) (n + 4),
-					 v42, -1, k, 0, 2);
+			k = cm_RequestAllocSpieler(8, *(int*) (m + 4), *(int*) (n + 4), v42, -1, k, 0, 2);
 			if (k != -1) {
-				while (cm_GetCommandStatus(k) == 0) {
+				while (1) {
+					if (cm_GetCommandStatus(k) != 0) {
+						break;
+					}
 					cm_StepCommandQueue();
 				}
 			}
 			p = cm_GetCommandResult(k);
 			k = gm_RandomMod(0x400);
-			cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1,
-				     gm_ActiveTownIndex,
-				     ((k & 0xffff) + 0x200) << 5);
+			cm_RequestMoveCredits(
+				((ENTITY_SLOT*) p)->entity_id.s32,
+				-1,
+				gm_ActiveTownIndex,
+				((k & 0xffff) + 0x200) << 5
+			);
 			cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 			cm_AppendPacketFieldDelta(1, 1, 0xd, &v38);
 			cm_RequestChangeAttribute();
 		}
-		k = gm_RandomMod(0x20);
-		cm_RequestCopyEntityData(*(int *) (m + 4), *(int *) (n + 4),
-			     (k & 0xffff) + 0x60, 0);
-		k = gm_RandomMod(0x20);
-		k = cm_RequestCopyEntityData(*(int *) (n + 4), *(int *) (m + 4),
-				 (k & 0xffff) + 0x60, 0);
+		cm_RequestCopyEntityData(*(int*) (m + 4), *(int*) (n + 4), (gm_RandomMod(0x20) & 0xffff) + 0x60, 0);
+		k = cm_RequestCopyEntityData(*(int*) (n + 4), *(int*) (m + 4), (gm_RandomMod(0x20) & 0xffff) + 0x60, 0);
 		if (k != -1) {
-			while (cm_GetCommandStatus(k) == 0) {
+			while (1) {
+				if (cm_GetCommandStatus(k) != 0) {
+					break;
+				}
 				cm_StepCommandQueue();
 			}
 		}
@@ -307,34 +304,52 @@ int amt_InitOfficeHolders(void)
 	do {
 		v36 = 2;
 		v42 = (gm_RandomMod(9) & 0xffff) + 1;
-		k = gm_GetRangeStatId((gm_RandomMod(2) & 0xffff) + 1,
-				 (gm_RandomMod(0xc) & 0xffff) + 1);
-		k = cm_RequestAllocSpieler(3, -1, -1, gm_RandomMod(4) + 0xf, -1, k, 0, 0);
+		k = cm_RequestAllocSpieler(
+			3,
+			-1,
+			-1,
+			gm_RandomMod(4) + 0xf,
+			-1,
+			gm_GetRangeStatId((gm_RandomMod(0xc) & 0xffff) + 1, (gm_RandomMod(2) & 0xffff) + 1),
+			0,
+			0
+		);
 		if (k != -1) {
-			while (cm_GetCommandStatus(k) == 0) {
+			while (1) {
+				if (cm_GetCommandStatus(k) != 0) {
+					break;
+				}
 				cm_StepCommandQueue();
 			}
 		}
 		p = cm_GetCommandResult(k);
 		k = gm_RandomMod(0x400);
-		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex,
-			     ((k & 0xffff) + 0x200) << 5);
+		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex, ((k & 0xffff) + 0x200) << 5);
 		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &v36);
 		cm_AppendPacketFieldDelta(1, 1, 0x167, &v42);
 		cm_RequestChangeAttribute();
-		k = gm_GetRangeStatId((gm_RandomMod(2) & 0xffff) + 1,
-				 (gm_RandomMod(0xc) & 0xffff) + 1);
-		k = cm_RequestAllocSpieler(3, -1, -1, gm_RandomMod(4) + 0xe, -1, k, 0, 1);
+		k = cm_RequestAllocSpieler(
+			3,
+			-1,
+			-1,
+			gm_RandomMod(4) + 0xe,
+			-1,
+			gm_GetRangeStatId((gm_RandomMod(0xc) & 0xffff) + 1, (gm_RandomMod(2) & 0xffff) + 1),
+			0,
+			1
+		);
 		if (k != -1) {
-			while (cm_GetCommandStatus(k) == 0) {
+			while (1) {
+				if (cm_GetCommandStatus(k) != 0) {
+					break;
+				}
 				cm_StepCommandQueue();
 			}
 		}
 		p = cm_GetCommandResult(k);
 		k = gm_RandomMod(0x400);
-		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex,
-			     ((k & 0xffff) + 0x200) << 5);
+		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex, ((k & 0xffff) + 0x200) << 5);
 		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &v36);
 		cm_AppendPacketFieldDelta(1, 1, 0x167, &v42);

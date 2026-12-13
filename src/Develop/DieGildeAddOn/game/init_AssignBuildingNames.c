@@ -27,21 +27,21 @@ void ReportClientMessage(char*);
 void init_AssignBuildingNames(void)
 {
 	int cnt;
-	char* p;
+	char* volatile p;
 	unsigned char* e;
 	char* q;
+	int i;
 	char line[0x100];
 	char tmp[0x200];
 	char tbl[0x300];
 	char msg[0x200];
 	char* src;
 	unsigned char* p2;
-	int i;
 	int j;
 
 	e = gm_StartFilteredEntitySearch(1, 6);
 	while (e != 0) {
-		if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category != 0x1c) {
+		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category != 0x1c) {
 			e[5] = str_empty[0];
 		}
 		e = gm_FindNextFilteredEntity();
@@ -51,9 +51,9 @@ void init_AssignBuildingNames(void)
 		return;
 	}
 	do {
-		if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category != 0x1c) {
-			cnt = 0;
+		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category != 0x1c) {
 			e[5] = str_empty[0];
+			cnt = 0;
 			p = tbl;
 			for (i = 0; i < 0xc; i++) {
 				src = (char*) *(int*) ((i + (int) *e * 0xe) * 4 + BUILDING_NAME_TABLE);
@@ -69,22 +69,23 @@ void init_AssignBuildingNames(void)
 				}
 				if (j >= 0x100) {
 					if (strlen(line) < 0x20) {
-						char* dest = p;
 						cnt++;
+						strcpy(p, line);
 						p += 0x40;
-						strcpy(dest, line);
-					} else {
+					}
+					else {
 						sprintf(msg, BUILDING_NAME_FORMAT, line);
 					}
 				}
 			}
 			if (cnt != 0) {
 				q = tbl + (gm_RandomMod((unsigned char) cnt) & 0xffff) * 0x40;
-				if (strlen(q) >= 0x20) {
+				if (strlen(q) < 0x20) {
+					strcpy((char*) (e + 5), q);
+				}
+				else {
 					sprintf(tmp, BUILDING_NAME_FORMAT, q);
 					ReportClientMessage(tmp);
-				} else {
-					strcpy((char*) (e + 5), q);
 				}
 			}
 		}

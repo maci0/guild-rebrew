@@ -44,12 +44,15 @@ void ch_Move2Universe(char* a0)
 		ch_RemoveQueueEntry(action);
 		return;
 	}
-	if ((contextIndex == 0) == (*(int*) (action + 0x34) != -1)) {
-		if (contextIndex == 0) {
+	if (contextIndex == 0) {
+		if (*(int*) (action + 0x34) != -1) {
 			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and_2);
-		} else {
-			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
+			ch_RemoveQueueEntry(action);
+			return;
 		}
+	}
+	else if (*(int*) (action + 0x34) == -1) {
+		ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
 		ch_RemoveQueueEntry(action);
 		return;
 	}
@@ -60,32 +63,51 @@ void ch_Move2Universe(char* a0)
 		return;
 	}
 	{
-		int saved = d3_CurrentContextIndex;
+		int saved;
+		int renderSceneId;
+		int characterSceneId;
 
+		saved = d3_CurrentContextIndex;
 		d3_SelectSceneContext(*(int*) (action + 0x30), 1);
+		renderSceneId = ch_RenderSceneId;
+		characterSceneId = *(int*) (character + 0x2c);
 		if (*(int*) (action + 0x30) == 0) {
-			if (ch_RenderSceneId == *(int*) (character + 0x2c))
-				SelectTextureSet(*(void**) (character + 0x34),
+			if (renderSceneId == characterSceneId) {
+				SelectTextureSet(
+					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
-					0, 0);
-		} else {
-			if (ch_RenderSceneId == *(int*) (character + 0x2c))
-				SelectTextureSet(*(void**) (character + 0x34),
+					0,
+					0
+				);
+			}
+		}
+		else {
+			if (renderSceneId == characterSceneId) {
+				SelectTextureSet(
+					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
-					*(unsigned char*) (character + 0x23a), 1);
+					*(unsigned char*) (character + 0x23a),
+					1
+				);
+			}
 		}
 		ch_ClearSitting((unsigned char*) character);
 		if (action[0x17c]) {
 			ch_SetPosition(character, (float*) (action + 0x180), 0);
-		} else {
+		}
+		else {
 			if (action[0xf0]) {
 				strcpy(name, action + 0xf0);
-			} else {
-				memcpy(name, MOVE_DEFAULT_NAME, 14);
+			}
+			else {
+				*(int*) name = *(int*) MOVE_DEFAULT_NAME;
+				*(int*) (name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
+				*(int*) (name + 8) = *(int*) ((char*) MOVE_DEFAULT_NAME + 8);
+				*(short*) (name + 12) = *(short*) ((char*) MOVE_DEFAULT_NAME + 12);
 			}
 			p = d3_FindSceneObject(0, 0x100, 0, name);
-			if (p != 0 || (p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0
-				|| (p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0) {
+			if (p != 0 || (p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0 ||
+				(p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0) {
 				d3_TransformPoint(p, p + 0x4c, (float*) v8);
 				ch_SetPosition(character, (float*) v8, 0);
 			}
@@ -97,13 +119,14 @@ void ch_Move2Universe(char* a0)
 		*(int*) (character + 0x40) = 0;
 		ch_SetVisible(character, 1);
 		if (saved == *(int*) (action + 0x30)) {
-			if ((*(int*) (character + 0x2c) != -1 && ch_RenderSceneId != *(int*) (character + 0x2c))
-				|| (ch_RenderSectorId != -1 && ch_RenderSectorId != *(int*) (character + 0x30)))
+			if ((*(int*) (character + 0x2c) != -1 && ch_RenderSceneId != *(int*) (character + 0x2c)) ||
+				(ch_RenderSectorId != -1 && ch_RenderSectorId != *(int*) (character + 0x30))) {
 				ch_SetVisible(character, 0);
+			}
 		}
-		if (*(int*) (action + 0x28) != 0
-			&& *(char*) (*(int*) (action + 0x28) + 9) == 0x38)
+		if (*(int*) (action + 0x28) != 0 && *(char*) (*(int*) (action + 0x28) + 9) == 0x38) {
 			ch_SetVisible(character, 0);
+		}
 		d3_SelectSceneContext(saved, 1);
 		ch_RemoveQueueEntry(action);
 	}

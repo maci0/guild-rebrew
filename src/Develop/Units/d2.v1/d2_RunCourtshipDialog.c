@@ -46,7 +46,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDDE 0x005b4980 */
 int d2_RunCourtshipDialog(int entity, int* request)
 {
-	int mode;
+	register int mode;
 	int id;
 	int h;
 	int base;
@@ -63,6 +63,8 @@ int d2_RunCourtshipDialog(int entity, int* request)
 	char* s;
 	int i;
 	int v;
+	register int t0;
+	register int t1;
 
 	mode = 1;
 	base = 0;
@@ -90,14 +92,18 @@ int d2_RunCourtshipDialog(int entity, int* request)
 		if (p == 0 || p->health.c == 0) {
 			return 0x20;
 		}
+		q = p->entity_id.s32;
 		memset(buf, 0, 0xf8);
-		*(pos14_7f4c00*) (buf + 0x28) = gm_GameTime;
+		*(int*) (buf + 0x28) = *(int*) &gm_GameTime;
 		((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
 		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = *(int*) (entity + 4);
+		*(int*) (buf + 0x2c) = *(int*) ((char*) &gm_GameTime + 4);
 		*(int*) (buf + 0x58) = *(int*) (entity + 4);
+		*(int*) (buf + 0x30) = *(int*) ((char*) &gm_GameTime + 8);
+		*(unsigned short*) (buf + 0x34) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
 		buf[0x04] = 0x41;
 		buf[0x36] = 2;
-		*(int*) (buf + 0x5c) = p->entity_id.s32;
+		*(int*) (buf + 0x5c) = q;
 		cm_SendCopyEntityData(buf);
 		return 0x10;
 	}
@@ -114,31 +120,35 @@ int d2_RunCourtshipDialog(int entity, int* request)
 		d = *(e + 0xb9);
 		d -= *(e + 0xb8);
 		d = d < 0 ? 0 : d;
-		io_AppendText((char*) (0x1ce7), *(unsigned short*) entity, p->entity_index.u16, d, 0x5d);
-	} else if (mode == 3) {
+		q = *(unsigned short*) entity;
+		v = p->entity_index.u16;
+		io_AppendText((char*) (0x1ce7), q, v, d, 0x5d);
+	}
+	else if (mode == 3) {
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 		io_AppendText((char*) (0x1ce3));
 		io_AppendText((char*) (0x1d31), p->entity_index.u16);
-	} else if (mode == 4) {
+	}
+	else if (mode == 4) {
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 		lv[0] = ((HE_ACTION_RECORD*) e)->f_c0;
 		lv[1] = ((HE_ACTION_RECORD*) e)->f_c4.s32;
 		lv[2] = ((HE_ACTION_RECORD*) e)->f_c8.s32;
+		t0 = lv[0];
+		t1 = lv[1];
 		base = p->is_active.u8;
 		s = e + 0xbc;
 		for (i = 0; i < 0xc; i += 4) {
-			*(int*) ((char*) &lv[3] + i) = *(unsigned char*) s;
+			d = *(unsigned char*) s;
+			*(int*) ((char*) &lv[3] + i) = d;
 			s++;
 		}
 		d = *(e + 0xb9);
 		d -= *(e + 0xb8);
 		io_AppendText((char*) (0x1cf4), p->entity_index.u16, 0x5d, d, 0x5d);
-		ids[0] = d2_GetWindowListItem((char*) h, 1,
-		                      (char*) io_AppendText((char*) (0x1cf5), lv[3] + 0x1d11, lv[0]));
-		ids[1] = d2_GetWindowListItem((char*) h, 1,
-		                      (char*) io_AppendText((char*) (0x1cf6), lv[4] + 0x1d11, lv[1]));
-		ids[2] = d2_GetWindowListItem((char*) h, 1,
-		                      (char*) io_AppendText((char*) (0x1cf7), lv[5] + 0x1d11, lv[2]));
+		ids[0] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf5), lv[3] + 0x1d11, t0));
+		ids[1] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf6), lv[4] + 0x1d11, t1));
+		ids[2] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf7), lv[5] + 0x1d11, lv[2]));
 		ids[3] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf8)));
 	}
 	d2_DialogButtonAction = -1;
@@ -153,7 +163,11 @@ int d2_RunCourtshipDialog(int entity, int* request)
 				}
 			}
 			if (i < 3) {
-				if (gm_CheckEntityStock(gm_EntitySlotTable + gm_LocalPlayerSlot * 540, lv[i], gm_ActiveTownIndex) != 0) {
+				if (gm_CheckEntityStock(
+						(char*) gm_EntitySlotTable + gm_LocalPlayerSlot * 540,
+						lv[i],
+						gm_ActiveTownIndex
+					) != 0) {
 					n = 0;
 					p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 					q = lv[i];
@@ -162,27 +176,32 @@ int d2_RunCourtshipDialog(int entity, int* request)
 						float f;
 
 						f = (float) d * (1.0f / 9.0f);
-						if (!(f > flt_0_0)) {
-							f = flt_0_0;
+						if (!(f > 0.0f)) {
+							f = 0.0f;
 						}
 						v = (f * flt_3_0 + flt_0_5);
 					}
 					if (v > 0) {
 						if (v >= 3) {
 							n = 3;
-						} else {
+						}
+						else {
 							n = v;
 						}
 						if (v == 1) {
-							v = 0x1d02 + (gm_RandomMod(5) & 0xffff) + 5;
-						} else if (v == 2) {
-							v = 0x1d02 + (gm_RandomMod(4) & 0xffff) + 9;
-						} else {
-							v = 0x1d02 + (gm_RandomMod(3) & 0xffff) + 0xc;
+							v = (gm_RandomMod(5) & 0xffff) + 5;
 						}
-					} else {
-						v = 0x1d02 + (gm_RandomMod(5) & 0xffff);
+						else if (v == 2) {
+							v = (gm_RandomMod(4) & 0xffff) + 9;
+						}
+						else {
+							v = (gm_RandomMod(3) & 0xffff) + 0xc;
+						}
 					}
+					else {
+						v = gm_RandomMod(5) & 0xffff;
+					}
+					v += 0x1d02;
 					io_FormatTextBuffer(buf2, 0x1cf9, p->entity_index.u16, v);
 					e[0xb8] += n;
 					if (e[0xb8] >= e[0xb9]) {
@@ -196,7 +215,8 @@ int d2_RunCourtshipDialog(int entity, int* request)
 					mode = mode;
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (i == 3) {
+			}
+			else if (i == 3) {
 				p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 				io_FormatTextBuffer(buf3, 0x1cfa, p->entity_index.u16);
 				e[0xba] = 0;

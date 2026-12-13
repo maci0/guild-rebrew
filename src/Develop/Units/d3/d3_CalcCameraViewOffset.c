@@ -31,19 +31,15 @@ void d3_CalcCameraViewOffset(float* out, float amount)
 	D3DXMatrixTranspose(blk.m, (float*) (base + 0x18c));
 	neg = -amount;
 	scale = neg * flt_0_0;
-	*(float*) (blk.hole + 4) = scale;
+	*(volatile float*) (blk.hole + 4) = scale;
 	a = blk.m[8] * neg;
 	a = a + blk.m[4] * scale;
-	a = a + blk.m[0] * *(float*) (blk.hole + 4);
-	x = a;
-	a = blk.m[9] * neg;
-	a = a + blk.m[5] * scale;
-	a = a + blk.m[1] * *(float*) (blk.hole + 4);
-	y = a;
-	a = blk.m[10] * neg;
-	a = a + blk.m[6] * scale;
-	a = a + blk.m[2] * *(float*) (blk.hole + 4);
-	out[0] = x + cam[0];
-	out[1] = y + cam[1];
-	out[2] = a + cam[2];
+	a = a + blk.m[0] * *(volatile float*) (blk.hole + 4);
+	*(volatile float*) (blk.hole + 0x14) = a;
+	a = blk.m[9] * neg + blk.m[5] * scale + *(volatile float*) (blk.hole + 4) * blk.m[1];
+	*(volatile float*) (blk.hole + 0x18) = a;
+	x = blk.m[10] * neg + blk.m[6] * scale + *(volatile float*) (blk.hole + 4) * blk.m[2];
+	out[0] = *(volatile float*) (blk.hole + 0x14) + cam[0];
+	out[1] = *(volatile float*) (blk.hole + 0x18) + cam[1];
+	out[2] = x + cam[2];
 }

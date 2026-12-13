@@ -34,77 +34,88 @@ void nt_RecordPacketStats(char* buf, int len, int flag);
 /* ADDRESS: GOLDDE 0x0041df70 */
 int nt_Recv(void)
 {
+	int(__stdcall * receive)(unsigned int, char*, int, int);
 	char buf[256];
 	int n;
 	int err;
-	int (__stdcall* receive)(unsigned int, char*, int, int);
+	int seq;
+	int last;
 
 	if (nt_ClientSocket == -1) {
-		return 1;
+		goto ret_one;
 	}
 	if (nt_RecvBuffer == 0) {
 		return 0;
 	}
 	receive = imp_recv;
 	if (nt_RecvOffset < 3) {
-		n = receive(nt_ClientSocket, nt_RecvBuffer + (nt_RecvOffset & 0xffff),
-		             3 - (nt_RecvOffset & 0xffff), 0);
+		n = receive(
+			nt_ClientSocket,
+			nt_RecvBuffer + (*(int*) &nt_RecvOffset & 0xffff),
+			3 - (*(int*) &nt_RecvOffset & 0xffff),
+			0
+		);
 		if (n == 0) {
 			goto fail;
 		}
 		if (n == -1) {
 			goto got_error;
 		}
-		(*(int *)&nt_ReceivedBytes) += n;
+		(*(int*) &nt_ReceivedBytes) += n;
 		nt_RecvOffset = nt_RecvOffset + n;
 		if (nt_RecvOffset < 3) {
 			return 0;
 		}
 	}
-	n = receive(nt_ClientSocket, nt_RecvBuffer + (nt_RecvOffset & 0xffff),
-	             *(unsigned short*) (nt_RecvBuffer + 1) - (nt_RecvOffset & 0xffff), 0);
+	err = (int) nt_RecvBuffer;
+	n = receive(
+		nt_ClientSocket,
+		nt_RecvBuffer + (*(int*) &nt_RecvOffset & 0xffff),
+		*(unsigned short*) ((char*) err + 1) - (*(int*) &nt_RecvOffset & 0xffff),
+		0
+	);
 	if (n == 0) {
 		nt_CloseClientConnection();
 		return 1;
 	}
 	if (n == -1) {
-got_error:
+	got_error:
 		err = imp_WSAGetLastError();
 		if (err == 0x2733) {
 			return 0;
 		}
 		nt_LogWinsockError(err);
-fail:
+	fail:
 		nt_CloseClientConnection();
+	ret_one:
 		return 1;
 	}
-	(*(int *)&nt_ReceivedBytes) += n;
+	(*(int*) &nt_ReceivedBytes) += n;
 	nt_RecvOffset = nt_RecvOffset + n;
-	if (nt_RecvOffset != *(unsigned short*) (nt_RecvBuffer + 1)) {
+	err = (int) nt_RecvBuffer;
+	if (nt_RecvOffset != *(unsigned short*) ((char*) err + 1)) {
 		return 0;
 	}
-	if (*(int*) (nt_RecvBuffer + 4) == -1) {
-		nt_RecordPacketStats(nt_RecvBuffer, nt_RecvOffset & 0xffff, 1);
-		nt_RecvBuffer = 0;
-		nt_RecvOffset = 0;
-		return 0;
+	if (*(int*) ((char*) err + 4) == -1) {
+		goto purge;
 	}
-	n = *(int*) (nt_RecvBuffer + 8);
-	if (n != nt_LastRecvSequence + 1) {
-		if (n == NT_RECV_SYNC_COUNT) {
-			sprintf(buf, NT_RECV_FORMAT_SYNC, n, NT_RECV_SYNC_COUNT);
+	last = nt_LastRecvSequence;
+	seq = *(int*) ((char*) err + 8);
+	if (seq != last + 1) {
+		if (seq == NT_RECV_SYNC_COUNT) {
+			sprintf(buf, NT_RECV_FORMAT_SYNC, (err = seq), NT_RECV_SYNC_COUNT);
 			goto purge;
 		}
-		if (*(unsigned char*) nt_RecvBuffer == ' ' &&
-		    *(unsigned char*) (nt_RecvBuffer + 0x10) == 0x0e) {
-			sprintf(buf, NT_RECV_FORMAT_TYPE_0E, n, nt_LastRecvSequence);
+		if (*(unsigned char*) (char*) err == ' ' && *(unsigned char*) ((char*) err + 0x10) == 0x0e) {
+			sprintf(buf, NT_RECV_FORMAT_TYPE_0E, *(int*) (nt_RecvBuffer + 8), nt_LastRecvSequence);
 			goto purge;
 		}
-		sprintf(buf, NT_RECV_FORMAT_SEQUENCE, n, nt_LastRecvSequence);
+		sprintf(buf, NT_RECV_FORMAT_SEQUENCE, *(int*) ((char*) err + 8), last);
+		seq = *(int*) ((char*) err + 8);
 	}
-	nt_LastRecvSequence = n;
+	nt_LastRecvSequence = seq;
 purge:
-	nt_RecordPacketStats(nt_RecvBuffer, nt_RecvOffset & 0xffff, 1);
+	nt_RecordPacketStats(nt_RecvBuffer, *(int*) &nt_RecvOffset & 0xffff, 1);
 	nt_RecvBuffer = 0;
 	nt_RecvOffset = 0;
 	return 0;

@@ -52,11 +52,11 @@ void he_RunRohstoffsuchen(char* event)
 	char line[512];
 	unsigned int* p8c;
 	ENTITY_SLOT* entity;
+	OBJECT_INSTANCE* param;
 	BUILDING_RECORD* search;
 	char* row;
-	OBJECT_INSTANCE* param;
-	int count;
 	int valid;
+	int count;
 	int value;
 	int handle;
 	int mode;
@@ -73,8 +73,7 @@ void he_RunRohstoffsuchen(char* event)
 	mode = 0;
 	valid = 0;
 	value = (gm_GameTimeHour & 0xffff);
-	if ((*(float*) (handle * 4 + (int) gm_BuildingCloseHours) <= (float) value ||
-		 (float) value < *(float*) (handle * 4 + (int) gm_BuildingOpenHours)) &&
+	if ((gm_BuildingCloseHours[handle] <= (float) value || (float) value < gm_BuildingOpenHours[handle]) &&
 		((HE_ACTION_RECORD*) event)->f_70 != -1 && ((HE_ACTION_RECORD*) event)->f_70 != -2) {
 		gm_AddTime(event + 0x52, 0, 5, 0);
 		return;
@@ -137,11 +136,11 @@ void he_RunRohstoffsuchen(char* event)
 		p8c[2] = gm_GameTimeSliceDword;
 		*(short*) (p8c + 3) = gm_GameTimeTailWord;
 		p8c = (unsigned int*) (event + 0x52);
+		gm_AddTime((char*) p8c, 0, 5, 0);
 		p8c[0] = gm_GameTime;
 		p8c[1] = gm_GameTimeHour;
 		p8c[2] = gm_GameTimeSliceDword;
 		*(short*) (p8c + 3) = gm_GameTimeTailWord;
-		gm_AddTime((char*) p8c, 0, 5, 0);
 		if (((HE_ACTION_RECORD*) event)->f_b4.s32 < 0) {
 			*(unsigned int*) (event + 0x70) = 0xffffffff;
 		}
@@ -172,7 +171,8 @@ void he_RunRohstoffsuchen(char* event)
 			if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1f) {
 				io_FormatTextBuffer(text, 0x4222, 0x421e, 0x22c, (void*) search);
 				strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
-				len = ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8;
+				i = ((HE_ACTION_RECORD*) event)->f_ac.u16;
+				len = i * 2 + 0x9a8;
 				if (valid == 1) {
 					io_FormatTextBuffer(line, 0x4223, len);
 				}
@@ -183,7 +183,8 @@ void he_RunRohstoffsuchen(char* event)
 			else {
 				io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
 				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
-				len = ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8;
+				i = ((HE_ACTION_RECORD*) event)->f_ac.u16;
+				len = i * 2 + 0x9a8;
 				if (valid == 1) {
 					io_FormatTextBuffer(line, 0x412d, len);
 				}
@@ -204,10 +205,11 @@ void he_RunRohstoffsuchen(char* event)
 			}
 		}
 		i = ((HE_ACTION_RECORD*) event)->house * 0x21c;
-		if ((*(i + (char*) gm_SlotTableKindView) == 6 || *(i + (char*) gm_SlotTableKindView) == 7) &&
+		if ((*(unsigned char*) ((char*) gm_SlotTableKindView + i) == 6 ||
+			 *(unsigned char*) ((char*) gm_SlotTableKindView + i) == 7) &&
 			(count == 0 || (*(unsigned char*) (count + 0x1b4) & 1) == 0)) {
 			he_MessageBoxQuickjump(
-				*(int*) (i + gm_EntityIdField),
+				*(int*) ((char*) gm_EntityIdField + i),
 				-1,
 				text,
 				0,

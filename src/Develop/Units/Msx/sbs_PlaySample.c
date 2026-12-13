@@ -22,7 +22,7 @@ void m_FreeTracked(void* pointer);
 int sbs_PlaySample(char* name, char* ext)
 {
 	char path[0x104];
-	int result;
+	volatile int result;
 	char* found;
 	char* file;
 	SBS_SET_RECORD* data;
@@ -58,49 +58,52 @@ int sbs_PlaySample(char* name, char* ext)
 			goto fail;
 		}
 		file = _wfopen(path, str_rb);
-		if (file == 0) {
-			goto free_failed;
-		}
-		if (fread(sbs_PreviewSampleData, size, 1, file) != 1) {
-			goto close_failed;
-		}
-		if (sbs_GetAudioFormat(name) == 1) {
-			found = ".wav";
-		} else {
-			found = ".mp3";
-		}
-		result = msx_SetSampleData((int) sbs_ActivePreviewSample, found, sbs_PreviewSampleData, size);
-		if (result == 0) {
-			msx_StartSample((int) sbs_ActivePreviewSample);
+		if (file != 0) {
+			if (fread(sbs_PreviewSampleData, size, 1, file) == 1) {
+				if (sbs_GetAudioFormat(name) == 1) {
+					found = ".wav";
+				}
+				else {
+					found = ".mp3";
+				}
+				if (msx_SetSampleData((int) sbs_ActivePreviewSample, found, sbs_PreviewSampleData, size) == 0) {
+					msx_StartSample((int) sbs_ActivePreviewSample);
+				}
+				else {
+					m_FreeTracked(sbs_PreviewSampleData);
+					sbs_PreviewSampleData = 0;
+					result = -1;
+				}
+			}
+			else {
+				m_FreeTracked(sbs_PreviewSampleData);
+				sbs_PreviewSampleData = 0;
+				result = -1;
+			}
 			fclose(file);
 			return result;
 		}
-close_failed:
 		m_FreeTracked(sbs_PreviewSampleData);
 		sbs_PreviewSampleData = 0;
-		result = -1;
-		fclose(file);
-		return result;
-free_failed:
-		m_FreeTracked(sbs_PreviewSampleData);
-		sbs_PreviewSampleData = 0;
-fail:
+	fail:
 		result = -1;
 		return result;
-	} else {
+	}
+	else {
 		size = sbs_CountSetEntries(name);
 		index = rand() % size;
 		data = sbs_FindSet(name);
-		if (data == 0) {
-			goto fail;
+		if (data != 0) {
+			found = data->f_38.p;
+			while (found != 0 && index-- != 0) {
+				found = *(char**) (found + 0x104);
+			}
+			if (found != 0) {
+				result = sbs_PlaySample(found, ext);
+				return result;
+			}
+			return result;
 		}
-		found = data->f_38.p;
-		while (found != 0 && index-- != 0) {
-			found = *(char**) (found + 0x104);
-		}
-		if (found != 0) {
-			result = sbs_PlaySample(found, ext);
-		}
-		return result;
+		goto fail;
 	}
 }

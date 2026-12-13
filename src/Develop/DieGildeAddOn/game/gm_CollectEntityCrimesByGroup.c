@@ -16,9 +16,9 @@
 int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
 {
 	int found[0x200];
+	int idx;
 	int* vp;
 	int i;
-	int idx;
 	int n;
 	int total;
 	int cnt;
@@ -29,6 +29,7 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	int tmp;
 	unsigned char* rec;
 	unsigned char* p;
+	int* pp;
 
 	for (i = 0; i < 0x20; i++) {
 		groupIds[i] = -1;
@@ -43,7 +44,8 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	for (i = 0; i < 0x200; i++) {
 		found[i] = 0;
 	}
-	slot_id = *(int*) (CRIME_ENTITY_BASE + (entityIndex & 0xffff) * 0x21c + 4);
+	pp = (int*) CRIME_ENTITY_BASE + (entityIndex & 0xffff) * 0x87;
+	slot_id = pp[1];
 	n = 0;
 	for (p = (unsigned char*) CRIME_PAIR_BEGIN; (int) p < CRIME_PAIR_END; p += 8) {
 		if (*(int*) (p - 4) != slot_id) {
@@ -56,14 +58,15 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 		if (*(unsigned int*) (ADDR_9A3800 + pos * 0x2d + 0x25) <= 0) {
 			continue;
 		}
-		found[n] = (int) (ADDR_9A3800 + pos * 0x2d);
+		rec = &((unsigned char*) ADDR_9A3800)[pos * 0x2d];
+		found[n] = (int) rec;
 		n++;
 	}
 	if (n > 0) {
 		idx = 1;
-		vp = found;
+		p = (unsigned char*) found;
 		while (idx - 1 < n) {
-			rec = (unsigned char*) *vp;
+			rec = (unsigned char*) *(int*) p;
 			flagcnt = 0;
 			if (rec != 0) {
 				group_id = *(int*) (rec + 0x16);
@@ -73,41 +76,45 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 					flagcnt = cnt;
 				}
 				for (i = idx; i < 0x200; i++) {
-					p = (unsigned char*) found[i];
-					if (p == 0) {
+					pp = (int*) found[i];
+					if (pp == 0) {
 						continue;
 					}
-					if (*(int*) (p + 0x16) != *(int*) ((unsigned char*) *vp + 0x16)) {
+					if (*(int*) ((unsigned char*) pp + 0x16) != *(int*) ((unsigned char*) *(int*) p + 0x16)) {
 						continue;
 					}
 					cnt++;
-					if (*(int*) (p + 0x25) == 1) {
+					if (*(int*) ((unsigned char*) pp + 0x25) == 1) {
 						flagcnt++;
 					}
 					found[i] = 0;
 				}
-				*vp = 0;
-				if (cnt > totals[0x1f]) {
+				if (cnt > flagCounts[0x1f]) {
+					vp = (int*) p;
+					*vp = 0;
 					flagCounts[0x1f] = flagcnt;
 					totals[0x1f] = cnt;
 					groupIds[0x1f] = group_id;
 				}
-				for (i = 0x1e; i >= 0; i--) {
-					if (totals[i + 1] > totals[i]) {
-						tmp = flagCounts[i + 1];
-						flagCounts[i + 1] = flagCounts[i];
-						flagCounts[i] = tmp;
-						tmp = totals[i + 1];
-						totals[i + 1] = totals[i];
-						totals[i] = tmp;
-						tmp = groupIds[i + 1];
-						groupIds[i + 1] = groupIds[i];
-						groupIds[i] = tmp;
+				else {
+					*(int*) p = 0;
+				}
+				for (i = 0x1f; i > 0; i--) {
+					tmp = totals[i];
+					if (tmp > totals[i - 1]) {
+						pos = groupIds[i];
+						flagcnt = flagCounts[i];
+						groupIds[i] = groupIds[i - 1];
+						totals[i] = totals[i - 1];
+						flagCounts[i] = flagCounts[i - 1];
+						groupIds[i - 1] = pos;
+						totals[i - 1] = tmp;
+						flagCounts[i - 1] = flagcnt;
 					}
 				}
 			}
 			idx++;
-			vp++;
+			p += 4;
 		}
 	}
 	if (total > 0x20) {

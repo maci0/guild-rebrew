@@ -118,7 +118,12 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 	x0 = (colw - ((Font*) d2_FileObjTable)->w) / 2;
 	io_AppendText((char*) (0x1a9a), (p->female != 0) + 0x1aa0, p->id, n);
 	for (i = 1; i <= 15; i++) {
-		id = d2_AddElementToWindow((i - 1) % 5 * colw + x0 + 0x20, (i - 1) / 5 * rowh + x0 + 0x64, i - 1 + 0x5a2, d2_CurrentWindowId);
+		id = d2_AddElementToWindow(
+			(i - 1) % 5 * colw + x0 + 0x20,
+			(i - 1) / 5 * rowh + x0 + 0x64,
+			i - 1 + 0x5a2,
+			d2_CurrentWindowId
+		);
 		PROFESSION_SHOWN = 1;
 		PROFESSION_FLAGS = 3;
 		s = g_14a5adc[i - 1];
@@ -133,10 +138,12 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 	while (main_RunFrameLoop(d2_ShowChooseProfessionDialog2, main_LoopFlags) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (io_LeftButtonPressed != 0) {
+		}
+		else if (io_LeftButtonPressed != 0) {
 			result = 1;
 			for (i = 0; i <= 15; i++) {
 				if (d2_DialogButtonAction == i + 0x5a2) {
+					result = 1;
 					m.b36 = 0x12;
 					m.f8 = p->handle;
 					m.b4 = 0x5e;

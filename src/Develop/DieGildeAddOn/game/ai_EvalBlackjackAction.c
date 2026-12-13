@@ -23,13 +23,13 @@ typedef struct
 /* ADDRESS: GOLDDE 0x00481d00 */
 int ai_EvalBlackjackAction(BLACKJACK_STATE* a, char* b)
 {
-	unsigned char* p;
-	int count;
 	int sum;
+	int count;
+	unsigned char* p;
 	int sw;
 	unsigned char selfCardCount;
 	unsigned char otherCardCount;
-	int extra;
+	volatile int extra;
 	int i;
 	int n;
 	float v;
@@ -39,25 +39,28 @@ int ai_EvalBlackjackAction(BLACKJACK_STATE* a, char* b)
 		return 0;
 	}
 	if ((void*) b == a->link0) {
+		sum = 0;
 		sw = a->f28;
 		count = a->f14;
 		selfCardCount = a->f10;
 		p = a->arr0;
 		otherCardCount = a->f34;
 		extra = 0;
-	} else if ((void*) b == a->link1) {
+	}
+	else if ((void*) b == a->link1) {
+		sum = 0;
 		sw = a->f4c;
 		count = a->f38;
 		selfCardCount = a->f34;
-		otherCardCount = a->f10;
 		p = a->arr1;
+		otherCardCount = a->f10;
 		extra = 1;
-	} else {
+	}
+	else {
 		return 0;
 	}
 	count &= 0xff;
-	sum = 0;
-	for (i = 0; i < selfCardCount; i++) {
+	for (i = 0; (int) selfCardCount > i; i++) {
 		sum += p[i];
 	}
 	switch (sw) {

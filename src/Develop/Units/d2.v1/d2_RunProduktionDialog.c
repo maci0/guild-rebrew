@@ -97,7 +97,6 @@ void d2_RestoreHudAfterDialog(void);
 /* ADDRESS: GOLDDE 0x00579f90 */
 unsigned int d2_RunProduktionDialog(unsigned char* building)
 {
-	unsigned char* p;
 	int window;
 	int saved;
 	int item;
@@ -107,22 +106,18 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	int limit;
 	int i;
 	int n;
-	int row;
+	volatile int row;
 	int rowsLeft;
 	unsigned int id;
-	unsigned int v33;
+
 	unsigned int v34;
-	unsigned int v37;
-	unsigned int v38;
-	unsigned int v39;
+
 	int listControl;
 	int rect1;
 	int rect2;
-	int list[10];
+	int list[1];
 	char tmpl[0xf8];
-	unsigned short v3;
 
-	p = building;
 	idx = 1;
 	item = d2_CheckOwnerBlocked(building);
 	if (item) {
@@ -132,11 +127,11 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	window = d2_LoadForm(0, 0, str_Handel_Handel_PRODUKTION);
 	saved = window;
 	d2_CenterDialogWindows(window);
-	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*p].category == 0x1e) {
-		d2_InitPlayerBar(p, 2);
+	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category == 0x1e) {
+		d2_InitPlayerBar(building, 2);
 	}
 	else {
-		d2_InitPlayerBar(p, 0);
+		d2_InitPlayerBar(building, 0);
 	}
 	d2_SetForm(window, 3);
 	io_AppendText((char*) (0xb7));
@@ -145,7 +140,11 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	d2_SetForm(window, 0);
 	id = 0x70b;
 	{
-		unsigned char cat = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*p].category;
+		unsigned char* prow;
+		unsigned char cat;
+
+		prow = (unsigned char*) ((int) lpGebaeudePROT + *building + *building * 0x24c);
+		cat = *prow;
 		if (cat == 0x13 || cat == 0x04 || cat == 0x10) {
 			id = 0x72f;
 		}
@@ -180,11 +179,11 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 		int* r;
 
 		d2_SetForm(window, 2);
-		limit = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0xff);
+		limit = gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0xff);
 		if (!limit) {
 			return 0;
 		}
-		entry = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x2a);
+		entry = gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x2a);
 		if (!entry) {
 			return 0;
 		}
@@ -200,7 +199,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				}
 				r += 10;
 			} while (!any);
-			if (1 <= count) {
+			if (0 < count) {
 				row = 0;
 				rowsLeft = count;
 				do {
@@ -218,7 +217,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 								}
 								base = *r2 * 0x21c;
 								obj = *(unsigned char**) (base + PROD_ENTITY_INSTANCE);
-								if (obj && *obj == 0x04 && *(int*) (obj + 0x10) == *(int*) (p + 1) &&
+								if (obj && *obj == 0x04 && *(int*) (obj + 0x10) == *(int*) (building + 1) &&
 									!(*(unsigned int*) (base + PROD_ENTITY_FLAGS) & 0x800) &&
 									*(unsigned short*) (obj + 0xac) == *(unsigned int*) (row + PROD_ROWS)) {
 									*(unsigned char*) (base + PROD_ENTITY_UPDATE) = 1;
@@ -230,15 +229,17 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 							int ok;
 							int rec;
 							int handle;
+							unsigned char* slot;
+							int row2;
 
 							ok = 1;
-							handle = *(int*) (row + PROD_ROWS);
-							rec = (int) lpObjektePROT + handle * 0x40;
-							v3 = *(unsigned short*) (handle + 0x36 + rec);
-							if (!(gm_eval_SlotVoll(entry, handle, v3))) {
+							item = *(int*) (row + PROD_ROWS);
+							rec = (int) lpObjektePROT + item * 0x40;
+							slot = (unsigned char*) (item + rec);
+							if (!(gm_eval_SlotVoll(entry, item, *(unsigned short*) (slot + 0x36)))) {
 								unsigned char kind;
 
-								kind = *(unsigned char*) (handle + rec);
+								kind = *slot;
 								if (kind != '%' && kind != 0x17) {
 									d2_ShowModalMessageBox(*(int*) PROD_MESSAGE_FULL, 0);
 								}
@@ -251,7 +252,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 								unsigned short* q;
 
 								k = 0;
-								q = (unsigned short*) (handle + rec + 0x2e);
+								q = (unsigned short*) (slot + 0x2e);
 								do {
 									unsigned short val;
 
@@ -263,7 +264,10 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 										int got;
 
 										got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, val);
-										if (!got || ((OBJECT_INSTANCE*) got)->f_e < (int) q[-4]) {
+										if (!got) {
+											ok = 0;
+										}
+										else if (((OBJECT_INSTANCE*) got)->f_e < (int) q[-4]) {
 											ok = 0;
 										}
 									}
@@ -276,47 +280,59 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 								else {
 									int found;
 
-									found = he_StartHandlungSearch(2, 0, 4, 3, *(int*) (p + 1));
-									while (found) {
-										if (*(unsigned short*) (found + 0xac) == *(unsigned int*) (row + PROD_ROWS)) {
+									ok = 0;
+									found = he_StartHandlungSearch(2, ok, 4, 3, *(int*) (building + 1));
+									row2 = row;
+									while (found != ok &&
+										   *(unsigned short*) (found + 0xac) != *(unsigned int*) (row + PROD_ROWS)) {
+										if (*(unsigned short*) (found + 0xac) == *(unsigned int*) (row2 + PROD_ROWS)) {
 											goto found_row;
 										}
 										found = he_fn_Handlung();
 									}
-									if (d2_DispatchTutorialEvent(0x20, p, 0, *(unsigned int*) (row + PROD_ROWS)) == 1) {
+									if (d2_DispatchTutorialEvent(
+											0x20,
+											building,
+											ok,
+											*(unsigned int*) (row2 + PROD_ROWS)
+										) == 1) {
 										for (i = 0; i < 0x3e; i++) {
 											*(int*) (tmpl + i * 4) = 0;
 										}
-										if (*(unsigned short*) (p + 0x27) != 0xffff) {
-											v33 = *(unsigned int*) (*(unsigned short*) (p + 0x27) * 0x21c +
-																	PROD_ENTITY_ID);
+										tmpl[0x04] = 4;
+										if (*(unsigned short*) (building + 0x27) != 0xffff) {
+											((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 =
+												*(unsigned int*) (*(unsigned short*) (building + 0x27) * 0x21c +
+																  PROD_ENTITY_ID);
 										}
 										else {
-											v33 = *(unsigned int*) (gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID);
+											((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 =
+												*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID);
 										}
-										v34 = *(unsigned int*) (p + 1);
-										tmpl[0x04] = 4;
-										((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 = v33;
-										((HE_MESSAGE_HEADER*) tmpl)->f_c.s32 = v34;
-										((HE_MESSAGE_HEADER*) tmpl)->f_10 = 0;
-										((HE_MESSAGE_HEADER*) tmpl)->f_14 = 0;
+										v34 = *(unsigned int*) (building + 1);
 										((HE_MESSAGE_HEADER*) tmpl)->f_28 = *(int*) PROD_CLOCK_0;
 										((HE_MESSAGE_HEADER*) tmpl)->f_2c.s32 = *(int*) PROD_CLOCK_4;
 										((HE_MESSAGE_HEADER*) tmpl)->f_30 = *(int*) PROD_CLOCK_8;
 										((HE_MESSAGE_HEADER*) tmpl)->f_34.u16 = *(unsigned short*) PROD_CLOCK_12;
+										*(unsigned short*) (tmpl + 0x58) = *(unsigned short*) (row2 + PROD_ROWS);
+										((HE_MESSAGE_HEADER*) tmpl)->f_c.s32 = v34;
+										((HE_MESSAGE_HEADER*) tmpl)->f_10 = ok;
+										((HE_MESSAGE_HEADER*) tmpl)->f_14 = ok;
 										tmpl[0x36] = 1;
-										*(unsigned short*) (tmpl + 0x58) = *(unsigned short*) (row + PROD_ROWS);
 										*(int*) (tmpl + 0x5c) = 0xffffffff;
 										*(int*) (tmpl + 0x68) = v34;
 										*(int*) (tmpl + 0x6c) = ((OBJECT_INSTANCE*) entry)->entity_id.s32;
 										found = cm_SendCopyEntityData(tmpl);
 										if (found != -1) {
-											while (!cm_GetCommandStatus(found)) {
-												main_RunFrameLoop(0, 0x20007);
-											}
+											do {
+												if (cm_GetCommandStatus(found)) {
+													break;
+												}
+												main_RunFrameLoop((void*) ok, 0x20007);
+											} while (1);
 										}
 										found = cm_GetCommandResult(found);
-										d2_DispatchTutorialInput(0x20, 0, 0, 0);
+										d2_DispatchTutorialInput(0x20, ok, ok, ok);
 									}
 								found_row:
 									d3snd_PlayWorkerOrderVoice();
@@ -325,14 +341,19 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 										if (*r == 0xffff) {
 											break;
 										}
-										if (r[4]) {
-											((void (*)(void*, int, int, int))
-												 he_AssignActionSlot)(p, *(int*) PROD_PLAYER_SELECTION, *r, found);
+										if (r[4] != ok) {
+											slot = (unsigned char*) *r;
+											((void (*)(void*, int, int, int)) he_AssignActionSlot)(
+												building,
+												*(int*) PROD_PLAYER_SELECTION,
+												(int) slot,
+												found
+											);
 											*(unsigned char*) (*r * 0x21c + PROD_ENTITY_UPDATE) = 0;
 										}
 										r += 10;
 									} while ((int) r < PROD_WORKER_END);
-									if (found && !*(int*) (found + 0x70)) {
+									if (found != ok && *(int*) (found + 0x70) == ok) {
 										*(unsigned int*) (found + 0x70) = 1;
 									}
 								}
@@ -347,7 +368,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 		if (io_RightButtonReleased) {
 			any = 0;
 			r = (int*) PROD_WORKER_SELECTED;
-			do {
+			while (!any) {
 				if ((int) r >= PROD_WORKER_SELECTED_END || r[-4] == 0xffff) {
 					break;
 				}
@@ -355,27 +376,25 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 					any = 1;
 				}
 				r += 10;
-			} while (!any);
-			if (!any) {
-				if (d2_CanCloseWindowDuringTutorial() == 1) {
-					d2_DialogCloseRequested = 1;
-					d3_EndCameraAndUiMode();
-				}
-				goto after_input;
 			}
-			r = (int*) PROD_WORKER_IDS;
-			do {
-				int slot;
+			if (any) {
+				r = (int*) PROD_WORKER_IDS;
+				do {
+					int slot;
 
-				slot = *r;
-				if (slot == 0xffff) {
-					break;
-				}
-				r += 10;
-				*(unsigned char*) (slot * 0x21c + PROD_ENTITY_UPDATE) = 0;
-			} while ((int) r < PROD_WORKER_END);
+					slot = *r;
+					if (slot == 0xffff) {
+						break;
+					}
+					r += 10;
+					*(unsigned char*) (slot * 0x21c + PROD_ENTITY_UPDATE) = 0;
+				} while ((int) r < PROD_WORKER_END);
+			}
+			else if (d2_CanCloseWindowDuringTutorial() == 1) {
+				d2_DialogCloseRequested = 1;
+				d3_EndCameraAndUiMode();
+			}
 		}
-	after_input:
 		{
 			OBJECT_INSTANCE* shop;
 			int* cell;
@@ -386,35 +405,26 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				cell = (int*) (count * 0x58 + PROD_ROWS);
 				do {
 					int dup;
+					int k;
 
-					dup = 1;
-					if (2 <= shop->f_e) {
-						int k;
-						int* c;
-
-						k = 0;
-						c = (int*) PROD_ROWS;
-						do {
-							if (count <= k) {
-								if (dup && (int) cell <= PROD_ROW_LAST) {
-									count++;
-									*cell = shop->type.u16;
-									cell += 0x16;
-								}
-								break;
-							}
-							if (*c == (int) shop->type.u16) {
+					dup = shop->f_e > 1;
+					if (dup) {
+						for (k = 0; dup && k < count; k++) {
+							if (*(int*) (PROD_ROWS + k * 0x58) == (int) shop->type.u16) {
 								dup = 0;
 							}
-							k++;
-							c += 0x16;
-						} while (dup);
+						}
+						if (dup && (int) cell < PROD_ROW_LAST + 1) {
+							count++;
+							*cell = shop->type.u16;
+							cell += 0x16;
+						}
 					}
 					shop = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 				} while (shop);
 				n = count;
 			}
-			if (1 <= n) {
+			if (0 < n) {
 				int* r3;
 				int rows;
 
@@ -427,31 +437,29 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 
 					cells = r3 - 0x13;
 					*r3 = 0x7fffffff;
-					off = 0x26;
-					do {
-						*cells = *(unsigned short*) (off + r3[-0x14] * 0x41 + 8 + (int) lpObjektePROT);
-						cells[4] = *(unsigned short*) (off + r3[-0x14] * 0x41 + (int) lpObjektePROT);
+					for (off = 0x26; off < 0x2e; off += 2, cells++) {
+						item = r3[-0x14];
+						*cells = *(unsigned short*) (item + off + item * 0x40 + (int) lpObjektePROT + 8);
+						item = r3[-0x14];
+						cells[4] = *(unsigned short*) (item + off + item * 0x40 + (int) lpObjektePROT);
 						if (*cells) {
 							got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, *cells);
 							if (!(got)) {
 								*r3 = 0;
 							}
 							else {
-								int best;
-								int t;
-
-								best = *r3;
-								t = gm_GetMsgField(entry, got) /
-									*(unsigned short*) (off + r3[-0x14] * 0x41 + (int) lpObjektePROT);
-								if (t <= best) {
-									*r3 = t;
-								}
+								*r3 = *r3 < gm_GetMsgField(entry, got) /
+												  *(unsigned short*) (r3[-0x14] + off + r3[-0x14] * 0x40 +
+																	  (int) lpObjektePROT)
+										  ? *r3
+										  : gm_GetMsgField(entry, got) /
+												*(unsigned short*) (r3[-0x14] + off + r3[-0x14] * 0x40 +
+																	(int) lpObjektePROT);
 							}
 						}
-						off += 2;
-						cells++;
-					} while (off < 0x2e);
-					*r3 = *(unsigned short*) (r3[-0x14] * 0x41 + 0x36 + (int) lpObjektePROT) * *r3;
+					}
+					item = r3[-0x14];
+					*r3 = *(unsigned short*) (item + item * 0x40 + 0x36 + (int) lpObjektePROT) * *r3;
 					got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, r3[-0x14]);
 					if (got) {
 						r3[1] = gm_GetMsgField(entry, got);
@@ -463,12 +471,12 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 					rows--;
 				} while (rows);
 			}
-			itoa(count, list, 10);
+			itoa(n, list, 10);
 			d2_SetLabelText(listControl, list);
 			window = saved;
 			*(unsigned int*) ((int) d2_Controls + 0x6c + listControl * 0x2f4) = 1;
 			*(unsigned int*) ((int) d2_Controls + 0x18 + listControl * 0x2f4) = 0x30;
-			d2_RenderProduktionStockRows(saved, 2, count, entry, 0);
+			d2_RenderProduktionStockRows(saved, 2, n, entry, 0);
 			if (idx) {
 				d2_SetForm(saved, 2);
 				idx = 0;

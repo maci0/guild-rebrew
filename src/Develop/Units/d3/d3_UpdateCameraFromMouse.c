@@ -92,6 +92,7 @@ float d3_WrapYawDelta(float*, float*);
 /* ADDRESS: GOLDDE 0x00514d80 */
 int d3_UpdateCameraFromMouse(void)
 {
+	short s902;
 	Vec4 v;
 	Vec4 q;
 	Vec4 d;
@@ -105,7 +106,6 @@ int d3_UpdateCameraFromMouse(void)
 	float ang;
 	float t;
 	float t2;
-	short s902;
 	char* ent;
 	View* cam;
 
@@ -140,8 +140,10 @@ int d3_UpdateCameraFromMouse(void)
 			d3_CamOrbitAnchorX = io_PolledCursorState;
 			d3_CamOrbitAnchorY = s902;
 			d3_CamOrbitStartPitchFrac = d3_CameraPitchFraction;
-			d3_CamOrbitBaseY = cam->pos.y - ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CamOrbitStartHeightFrac + d3_CameraMinPitch);
-			d2_MouseBottomBoundary = d3_CamOrbitAnchorY - (int) ((1.0 - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
+			d3_CamOrbitBaseY = cam->pos.y - (d3_CamOrbitStartHeightFrac * (d3_CameraMaxHeight - d3_CameraMinHeight) +
+											 d3_CameraMinPitch);
+			d2_MouseBottomBoundary =
+				d3_CamOrbitAnchorY - (int) ((1.0 - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
 			d2_MouseTopBoundary = d3_CamOrbitAnchorY - (int) (-d3_CamOrbitStartPitchFrac * flt_neg_2000_div_3);
 			d3_CamOrbitStartYaw = cam->rot.y;
 		}
@@ -154,7 +156,7 @@ L4:
 	if (d3_CamOrbitDragActive != 0) {
 		d3_CamOrbitDragActive = 0;
 		d3_CamDragLastMouseY = s902;
-		n = d3_CamDragLastMouseY - d3_CamOrbitAnchorY;
+		n = s902 - d3_CamOrbitAnchorY;
 		d2_MouseRightBoundary = 0x7d00;
 		d2_MouseBottomBoundary = 0x7d00;
 		d3_CamOrbitStartHeightFrac = d3_CamOrbitStartHeightFrac + n * 0.004;
@@ -175,6 +177,7 @@ L4:
 		io_SetMouseCursorPos(d3_CamDragRestoreCursorX, d3_CamDragRestoreCursorY);
 		d3_CamDragRestoreCursorX = 0;
 		d3_CamDragRestoreCursorY = 0;
+		d3_CamOrbitDragActive = 0;
 		return 0;
 	}
 
@@ -191,27 +194,30 @@ main:
 	if (d3_CamOrbitDragActive == 0) {
 		goto afterFirst;
 	}
+	n = d3_CamOrbitAnchorX;
 	dt = io_MouseWheelDown - io_MouseWheelUp;
 	f = (float) dt * 5.0f;
 	f = f + s902;
 	f = f - d3_CamOrbitAnchorY;
 	f = f * flt_0_0015;
-	d3_CameraHeightFraction = d3_CamOrbitStartHeightFrac + f;
+	t = d3_CamOrbitStartHeightFrac + f;
+	d3_CameraHeightFraction = t;
 	pos.x = cam->pos.x;
 	pos.y = cam->pos.y;
 	pos.z = cam->pos.z;
-	pos.y = (d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CamOrbitBaseY;
-	d3_CameraPitchFraction = d3_CamOrbitStartPitchFrac + f;
+	pos.y = (d3_CameraMaxHeight - d3_CameraMinHeight) * t + d3_CamOrbitBaseY;
+	t2 = d3_CamOrbitStartPitchFrac + f;
+	d3_CameraPitchFraction = t2;
 	rot.x = cam->rot.x;
 	rot.y = cam->rot.y;
 	rot.z = cam->rot.z;
-	rot.x = (d3_CameraMaxPitch - d3_CameraMinPitch) * d3_CameraPitchFraction + d3_CameraMinPitch;
-	rot.y = d3_CamOrbitStartYaw - ((int) io_PolledCursorState - d3_CamOrbitAnchorX) * flt_0_0035;
-	if (CompareVector3WithinTolerance((float*) &cam->pos, (float*) &pos, 0.1f) == 0
-	    || CompareVector3WithinTolerance((float*) &cam->rot, (float*) &rot, 0.001f) == 0) {
+	rot.x = (d3_CameraMaxPitch - d3_CameraMinPitch) * t2 + d3_CameraMinPitch;
+	rot.y = d3_CamOrbitStartYaw - ((int) io_PolledCursorState - n) * flt_0_0035;
+	if (CompareVector3WithinTolerance((float*) &cam->pos, (float*) &pos, 0.1f) == 0 ||
+		CompareVector3WithinTolerance((float*) &((View*) d3_ActiveCamera)->rot, (float*) &rot, 0.001f) == 0) {
 		d3_SetNodePosition((void*) d3_ActiveCamera, &pos);
 		d3_SetObjectRotation((void*) d3_ActiveCamera, &rot);
-		ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+		ent = gm_GetEntityTableEntry((ENTITY_RECORD_VIEW*) gm_EntitySlotTable + gm_LocalPlayerSlot);
 		if (ent != 0) {
 			*(float*) (ent + 0x88) = d3_CameraPitchFraction;
 			*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
@@ -234,15 +240,16 @@ afterFirst:
 	if (dt == 0) {
 		goto predict;
 	}
-	d3_CameraHeightFraction = d3_CameraHeightFraction + (float) dt * 0.1f;
-	if (d3_CameraHeightFraction > 1.0) {
-		d3_CameraHeightFraction = 1.0;
+	f = d3_CameraHeightFraction + (float) dt * 0.1f;
+	d3_CameraHeightFraction = f;
+	if (f > 1.0) {
+		f = 1.0;
 	}
-	if (d3_CameraHeightFraction < 0.0) {
-		d3_CameraHeightFraction = 0.0;
+	if (f < 0.0) {
+		f = 0.0;
 	}
-	d3_SetCameraHeightFraction(d3_CameraHeightFraction);
-	ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+	d3_SetCameraHeightFraction(f);
+	ent = gm_GetEntityTableEntry((ENTITY_RECORD_VIEW*) gm_EntitySlotTable + gm_LocalPlayerSlot);
 	if (ent != 0) {
 		*(float*) (ent + 0x88) = d3_CameraPitchFraction;
 		*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
@@ -267,20 +274,23 @@ predict:
 	q.y = 0.0f;
 	t = (float) io_OptScrollSpeed * dbl_2_div_33;
 	d.x = (float) ((int) io_PolledCursorState - d3_CamDragLastMouseX) * t;
-	d.y = -((float) ((int) io_PolledCursorY - d3_CamDragLastMouseY)) * t;
-	q.x = mat[8] * d3_UnitAxisVectors[2] + mat[4] * d3_UnitAxisVectors[1] + mat[0] * d3_UnitAxisVectors[0];
-	q.z = mat[10] * d3_UnitAxisVectors[2] + mat[6] * d3_UnitAxisVectors[1] + mat[2] * d3_UnitAxisVectors[0];
-	if ((float) sqrt((q.x * q.x + q.z * q.z)) < 0.1f) {
+	d.y = t * -((float) ((int) io_PolledCursorY - d3_CamDragLastMouseY));
+	q.x = mat[0] * d3_UnitAxisVectors[0] + mat[4] * d3_UnitAxisVectors[1] + mat[8] * d3_UnitAxisVectors[2];
+	q.z = mat[2] * d3_UnitAxisVectors[0] + mat[6] * d3_UnitAxisVectors[1] + mat[10] * d3_UnitAxisVectors[2];
+	if ((float) sqrt((q.z * q.z + q.x * q.x)) < 0.1f) {
 		v.y = d.y;
 		v.z = 0.0f;
 		q.x = mat[0] * d.x + mat[4] * d.y + mat[8] * 0.0f;
 		q.z = mat[2] * d.x + mat[6] * d.y + mat[10] * 0.0f;
-	} else {
+	}
+	else {
 		ang = -d3_WrapYawDelta(d3_UnitAxisVectors, &q.x);
+		t = (float) sin(ang);
 		v.y = 0.0f;
 		v.z = d.y;
-		q.x = d.x * (float) cos(ang) + d.y * (float) sin(ang);
-		q.z = d.y * (float) cos(ang) - d.x * (float) sin(ang);
+		t2 = (float) cos(ang);
+		q.x = d.x * t2 + d.y * t;
+		q.z = d.y * t2 - d.x * t;
 	}
 	v.x = d.x;
 	cam = (View*) d3_ActiveCamera;
@@ -290,27 +300,29 @@ predict:
 	if (CompareVector3WithinTolerance(&d3_CamLastTrackedPosX, (float*) &v, 0.1f) == 0) {
 		if (*(int*) ((char*) d3_ActiveScene + 0xb0) != 0) {
 			ent = *(char**) ((char*) d3_ActiveScene + 0xb0);
-			t = *(float*) ent + *(float*) (ent + 0x10) * flt_20_0;
+			t = *(float*) ent + flt_20_0 * *(float*) (ent + 0x10);
 			if (v.x < t) {
 				v.x = t;
 			}
-			n = *(int*) (ent + 0x20) - 20;
-			t = *(float*) ent + (float) n * *(float*) (ent + 0x10);
-			if (v.x > t) {
-				v.x = t;
+			else {
+				n = *(int*) (ent + 0x20) - 20;
+				t = *(float*) ent + (float) n * *(float*) (ent + 0x10);
+				if (v.x > t) {
+					v.x = t;
+				}
 			}
-			t = *(float*) (ent + 8) + *(float*) (ent + 0x18) * flt_20_0;
+			t = *(float*) (ent + 8) + flt_20_0 * *(float*) (ent + 0x18);
 			n = *(int*) (ent + 0x20) - 20;
 			t2 = *(float*) (ent + 8) + (float) n * *(float*) (ent + 0x18);
-			if (v.z <= t2) {
+			if (v.z < t2) {
 				v.z = t2;
 			}
-			if (v.z >= t) {
+			if (v.z > t) {
 				v.z = t;
 			}
 		}
 		d3_SetNodePosition((void*) d3_ActiveCamera, &v);
-		ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+		ent = gm_GetEntityTableEntry((ENTITY_RECORD_VIEW*) gm_EntitySlotTable + gm_LocalPlayerSlot);
 		if (ent != 0) {
 			*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
 			*(int*) (ent + 0x90) = *(int*) &((View*) d3_ActiveCamera)->pos.y;

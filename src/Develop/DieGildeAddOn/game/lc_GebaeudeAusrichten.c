@@ -133,9 +133,12 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	float fDistanz;
 	char* pAktuell;
 	char* pNaechster;
+	char* pCandidate;
 	char* pTemp;
 	BUILDING_RECORD* pSuch;
 	int i;
+	int iCount;
+	unsigned char cTyp;
 
 	f.iFlag48 = 1;
 	f.iFlag44 = 1;
@@ -146,7 +149,8 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	f.pPrev = 0;
 	f.fAbstand = 1.0e9f;
 	f.iTypOffset = gebaeudetyp * 0x24d;
-	if (lpGebaeudePROT[f.iTypOffset] == 2) {
+	cTyp = lpGebaeudePROT[f.iTypOffset];
+	if (cTyp == 2) {
 		pSuch = gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
 		while (pSuch != 0) {
 			if (pSuch->type.u8 == gebaeudetyp) {
@@ -173,9 +177,9 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			sprintf(f.cPfad, str_sgebaeude_s_ogr, d3_GroupsPath, f.cName);
 		}
 		if (vfs_ResolvePath(f.cPfad, vfs_RootDir, vfs_RootDir, f.cTmp) != 0) {
+			f.iAnzahl++;
 			strcpy(pTemp, f.cPfad);
 			pTemp += 0x60;
-			f.iAnzahl++;
 		}
 		else {
 			if (f.fPruef != 0.0f) {
@@ -190,7 +194,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	}
 	f.iKennung = (unsigned short) gm_RandomMod(f.iAnzahl);
 	if (lpGebaeudePROT[f.iTypOffset] == 0x21) {
-		f.iKennung = (*(unsigned char*) (gm_EntitySlotTable + 9 + gm_LocalPlayerSlot * 0x21c) != 1);
+		f.iKennung = (*(unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 9) != 1);
 	}
 	if (lc_GetBauplatzPrefix(gebaeudetyp, f.cOgrName) == 0) {
 		return 0;
@@ -205,40 +209,39 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		return 0;
 	}
 	i = 0;
-	if (f.iTreffer > 0) {
-		for (;;) {
+	pCandidate = 0;
+	iCount = f.iTreffer;
+	{
+		do {
 			pAktuell = f.pListe[i];
-			if (pAktuell == 0) {
-				continue;
+			if (pAktuell != 0) {
+				d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
+				sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
+				pTemp = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
+				f.pObjekte[i] = pTemp;
+				d3_ObjectNoopStub(pTemp);
+				d3_SetNodePosition(pTemp, f.fPos);
+				memset(&f.key, 0, sizeof(f.key));
+				*((unsigned char*) &f.key + 2) = 1;
+				*(unsigned char*) &f.key = 0x80;
+				*(unsigned char*) (pTemp + 0x214) &= 0x7f;
+				d3_ChangeObjectTransparency(pTemp, *(char**) (pTemp + 0x1cc), f.key);
+				d3_SetSubtreeColor(pTemp, 0xc0, 0xa0, 0x80);
+				dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
+				dy = f.fPos[1] - *(float*) (d3_ActiveCamera + 0x50);
+				dz = f.fPos[2] - *(float*) (d3_ActiveCamera + 0x54);
+				fDistanz = sqrt(dx * dx + dy * dy + dz * dz);
+				if (fDistanz < f.fAbstand) {
+					f.fAbstand = fDistanz;
+					pCandidate = pTemp;
+					f.pPrev = pCandidate;
+				}
+				d3_ApplyObjectAnimation(pTemp, str_sonstiges_sp_WIMPEL_baf, 1);
 			}
-			d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
-			sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
-			pTemp = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
-			f.pObjekte[i] = pTemp;
-			d3_ObjectNoopStub(pTemp);
-			d3_SetNodePosition(pTemp, f.fPos);
-			*(unsigned char*) (pTemp + 0x214) &= 0x7f;
-			memset(&f.key, 0, sizeof(f.key));
-			f.key.f.b0 = 1;
-			f.key.id = 0x80;
-			d3_ChangeObjectTransparency(pTemp, *(char**) (pTemp + 0x1cc), f.key);
-			d3_SetSubtreeColor(pTemp, 0xc0, 0xa0, 0x80);
-			dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
-			dy = f.fPos[1] - *(float*) (d3_ActiveCamera + 0x50);
-			dz = f.fPos[2] - *(float*) (d3_ActiveCamera + 0x54);
-			fDistanz = sqrt(dx * dx + dy * dy + dz * dz);
-			if (fDistanz < f.fAbstand) {
-				f.fAbstand = fDistanz;
-				f.pPrev = pTemp;
-			}
-			d3_ApplyObjectAnimation(pTemp, str_sonstiges_sp_WIMPEL_baf, 1);
 			i++;
-			if (i >= f.iTreffer) {
-				break;
-			}
-		}
+		} while (i < iCount);
 	}
-	if (f.pPrev == 0) {
+	if (pCandidate == 0) {
 		d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
 		return 0;
 	}
@@ -260,7 +263,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 			f.iKennung2 = (unsigned short) gm_RandomMod(f.iAnzahl);
 			strcpy(f.cPfad, f.cGruppen[f.iKennung2]);
-			pAktuell = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(f.cPfad, 0, 0);
+			pAktuell = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(f.cPfad, 0, 0);
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}
@@ -282,7 +285,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			else {
 				d2_ShowStatusBanner((char*) g_14ab2e4);
 				if (f.iRot != 2) {
-					d3_SetSubtreeColor(pAktuell, 0x40, 0x40, 0xc0);
+					d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
 					f.iRot = 2;
 				}
 			}
@@ -323,15 +326,14 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		f.iFlag44 = 0;
 	platzieren:
 		pNaechster = d3_FindNearestSceneObject((float*) (pAktuell + 0x4c), (void**) f.pListe);
-		if (pNaechster == 0) {
-			f.pPrev = 0;
-			d2_ShowStatusBanner((char*) g_14ab2e4);
-			if (f.iRot != 2) {
-				d3_SetSubtreeColor(pAktuell, 0x40, 0x40, 0xc0);
-				f.iRot = 2;
+		if (pNaechster != 0) {
+			if (pNaechster != f.pPrev) {
+				d3_TransformPoint(pNaechster, (float*) (pNaechster + 0x4c), f.fPos);
+				f.pPrev = pNaechster;
+				d3_SetNodePosition(pAktuell, f.fPos);
+				d3_ComputeObjectYawToTarget(f.fAusrichtung, pNaechster);
+				d3_SetObjectRotation(pAktuell, f.fAusrichtung);
 			}
-		}
-		else if (pNaechster == f.pPrev) {
 			d2_ShowStatusBanner(str_space_lit);
 			if (f.iRot != 1) {
 				d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
@@ -339,47 +341,48 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 		}
 		else {
-			d3_TransformPoint(pNaechster, (float*) (pNaechster + 0x4c), f.fPos);
-			f.pPrev = pNaechster;
-			d3_SetNodePosition(pAktuell, f.fPos);
-			d3_ComputeObjectYawToTarget(f.fAusrichtung, pNaechster);
-			d3_SetObjectRotation(pAktuell, f.fAusrichtung);
+			f.pPrev = 0;
+			d2_ShowStatusBanner((char*) g_14ab2e4);
+			if (f.iRot != 2) {
+				d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
+				f.iRot = 2;
+			}
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (pAktuell != 0) {
 			if (f.fPruef < 90.0f) {
-				*(unsigned char*) (pAktuell + 0x215) &= 0x7f;
 				memset(&f.key, 0, sizeof(f.key));
-				f.key.f.b0 = 1;
-				f.key.id = 0xdd;
+				*((unsigned char*) &f.key + 2) = 1;
+				*(unsigned char*) &f.key = 0xdd;
+				*(unsigned char*) (pAktuell + 0x215) &= 0x7f;
 				d3_ChangeObjectTransparency(pAktuell, *(char**) (pAktuell + 0x1cc), f.key);
 				*(unsigned char*) (pAktuell + 0x215) |= 0x80;
-				if (pNaechster == 0) {
-					if (f.iRot != 2) {
-						d3_SetSubtreeColor(pAktuell, 0x40, 0x40, 0xc0);
-						f.iRot = 2;
-					}
-				}
-				else {
+				if (pNaechster != 0) {
 					if (f.iRot != 1) {
 						d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
 						f.iRot = 1;
+					}
+				}
+				else {
+					if (f.iRot != 2) {
+						d3_SetSubtreeColor(pAktuell, 0xc0, 0x40, 0x40);
+						f.iRot = 2;
 					}
 				}
 				f.fPruef = 90.0f;
 			}
 		}
 		if (d3_UpdateCameraController() == 0) {
-			d3sm_RaycastScreenPoint(
-				(int) f.pKontext,
-				io_ActiveCursorX,
-				io_ActiveCursorY,
-				(int*) &f.fAbstand,
-				&f.iKennung2
-			);
-			if (d3_GridPointToWorld(f.pKontext, f.iKennung2, *(int*) &f.fAbstand, f.fPos) != 0) {
+			if (d3sm_RaycastScreenPoint(
+					(int) f.pKontext,
+					io_ActiveCursorX,
+					io_ActiveCursorY,
+					(int*) &f.fAbstand,
+					&f.iKennung2
+				) != 0 &&
+				d3_GridPointToWorld(f.pKontext, f.iKennung2, *(int*) &f.fAbstand, f.fPos) != 0) {
 				d3_SetNodePosition(pAktuell, f.fPos);
 				d3_AlignObjectToTerrain(pAktuell, 1, 0);
 			}
@@ -398,13 +401,14 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				gebaeudetyp * 14 + 0x48e,
 				*(int*) (lpGebaeudePROT + f.iTypOffset + 0x243)
 			);
-			if (d2_ShowModalMessageBox(f.cText, 1) != 0) {
-				f.iErgebnis = (int) f.pPrev;
+			if (d2_ShowModalMessageBox(f.cText, 1) == 0) {
+				f.iErgebnis = 0;
+				d2_DialogCloseRequested = 1;
 			}
 			else {
-				f.iErgebnis = 0;
+				f.iErgebnis = (int) f.pPrev;
+				d2_DialogCloseRequested = 1;
 			}
-			d2_DialogCloseRequested = 1;
 		}
 		if (main_RunFrameLoop((int) lc_GebaeudeAusrichten, 0x657c7) == 0) {
 			break;
@@ -412,19 +416,22 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		f.iRot = 2;
 		pNaechster = 0;
 	}
-	if (f.iErgebnis != 0) {
-		strcpy(name_aus, f.cGruppen[f.iKennung]);
-	}
-	else {
+	if (f.iErgebnis == 0) {
 		d3_DestroyObject(pAktuell);
 		*name_aus = str_empty;
 		pAktuell = 0;
 	}
-	for (i = 0; i < f.iTreffer; i++) {
+	else {
+		strcpy(name_aus, f.cGruppen[f.iKennung]);
+	}
+	iCount = f.iTreffer;
+	i = 0;
+	do {
 		if (f.pObjekte[i] != 0) {
 			d3_DestroyObject(f.pObjekte[i]);
 		}
-	}
+		i++;
+	} while (i < iCount);
 	if (f.iErgebnis != 0) {
 		if (pAktuell != 0) {
 			d3_DestroyObject(pAktuell);
@@ -435,10 +442,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 laden_fehlgeschlagen:
 	sprintf(f.cName, str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G, f.cPfad);
 	ReportClientMessage(f.cName);
-	for (i = 0; i < f.iTreffer; i++) {
+	iCount = f.iTreffer;
+	i = 0;
+	do {
 		if (f.pObjekte[i] != 0) {
 			d3_DestroyObject(f.pObjekte[i]);
 		}
-	}
+		i++;
+	} while (i < iCount);
 	return 0;
 }

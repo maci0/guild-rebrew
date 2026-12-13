@@ -58,7 +58,14 @@ int he_RunHauchDesVerfalls(char* event)
 			((HE_ACTION_RECORD*) event)->f_70 = s;
 			return;
 		}
-		ch_StartMovement(((HE_ACTION_RECORD*) event)->f_b4.s32, ((BUILDING_RECORD*) q)->entity_id.u32, s, 0, 1, (int) str_HAUCH_DES_VERFALLS);
+		ch_StartMovement(
+			((HE_ACTION_RECORD*) event)->f_b4.s32,
+			((BUILDING_RECORD*) q)->entity_id.u32,
+			s,
+			0,
+			1,
+			(int) str_HAUCH_DES_VERFALLS
+		);
 		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 	case 2:
 		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
@@ -80,9 +87,14 @@ int he_RunHauchDesVerfalls(char* event)
 		if (n != 0) {
 			if (t + gm_RandomFloat01() > dbl_1_0_alt) {
 				o = ((ENTITY_SLOT*) m)->home_building.p;
-				c = ((BUILDING_RECORD*) o)->type.u8;
+				tbl = (char*) &((CrimeProto*) lpGebaeudePROT)[((BUILDING_RECORD*) o)->type.u8];
 				((HE_ACTION_RECORD*) event)->f_bc = 1;
-				gm_IncreaseEntityStat(n, ((CrimeProto*)lpGebaeudePROT)[c].field247 * 2 + (unsigned short) gm_RandomMod(3) + ((BUILDING_RECORD*) o)->f_5c.s8 / 50, 3);
+				s = (unsigned short) gm_RandomMod(3);
+				gm_IncreaseEntityStat(
+					n,
+					s + ((CrimeProto*) tbl)->field247 * 2 + ((BUILDING_RECORD*) o)->f_5c.s8 / 50,
+					3
+				);
 				he_NotifyFriedhof12(n);
 				return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 			}
@@ -96,7 +108,14 @@ int he_RunHauchDesVerfalls(char* event)
 			((HE_ACTION_RECORD*) event)->f_70 = s;
 			return;
 		}
-		ch_StartMovement(((HE_ACTION_RECORD*) event)->f_b4.s32, ((BUILDING_RECORD*) o)->entity_id.u32, s, 0, 0, (int) str_HAUCH_DES_VERFALLS);
+		ch_StartMovement(
+			((HE_ACTION_RECORD*) event)->f_b4.s32,
+			((BUILDING_RECORD*) o)->entity_id.u32,
+			s,
+			0,
+			0,
+			(int) str_HAUCH_DES_VERFALLS
+		);
 		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 	case 4:
 		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
@@ -111,7 +130,7 @@ int he_RunHauchDesVerfalls(char* event)
 		}
 		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
 		n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b0);
-		tbl = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house];
+		tbl = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house];
 		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (n == 0 || tbl == 0 || m == 0) {
 			((HE_ACTION_RECORD*) event)->f_70 = -1;
@@ -119,7 +138,7 @@ int he_RunHauchDesVerfalls(char* event)
 		}
 		if (((HE_ACTION_RECORD*) event)->f_bc != 0) {
 			t = 1.0f - gm_GetEntitySkill(m, 1);
-			he_NotifyHauchDesVerfalls(tbl, m, n, t + gm_RandomFloat01() > dbl_1_0_alt ? 0 : 1);
+			he_NotifyHauchDesVerfalls(tbl, m, n, !(t + gm_RandomFloat01() > dbl_1_0_alt));
 			((HE_ACTION_RECORD*) event)->f_70 = -1;
 			return;
 		}

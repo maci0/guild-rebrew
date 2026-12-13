@@ -58,35 +58,38 @@ void ch_UpdateContextCharacters(void)
 					continue;
 				}
 				d = gm_LookupWeaponSpec(0x16e);
-				num = cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5];
-				t = ((double) num * *(float*) (e + 0x1c) * 0.01);
-				cm_RequestReduceLifespan(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
+				t = (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5]) *
+					*(float*) (e + 0x1c) * 0.01;
+				c = *(unsigned char*) (e + 8);
+				cm_RequestReduceLifespan(*(int*) (e + 4), t, c);
 			}
 		}
 	}
 	for (i = 0; i < 32; i++) {
-		found = 0;
 		e = ch_ContextCharacters[i];
-		if (e == 0) {
+		found = 0;
+		if (e == (char*) found) {
 			continue;
 		}
 		s = gm_GetEquippedCombatGear(e);
-		if (s != 0 && *(int*) s == 0x172) {
+		if (s != (char*) found && *(int*) s == 0x172) {
 			t = 0;
-			if ((*(char**) &cut_ActivePlayerEntity) != 0) {
+			if ((*(char**) &cut_ActivePlayerEntity) != (char*) found) {
 				t = gm_GetEntityControlMask(*(unsigned short*) (*(char**) &cut_ActivePlayerEntity), e);
 			}
 			o = *(char**) (e + 0x184);
 			if (t & 0x800) {
-				memset(&color, 0, sizeof(color));
-				color.c = 0; color.a = 0x80;
+				memset(&color, found, sizeof(color));
+				color.c = 0;
+				color.a = 0x80;
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 				d3_SetSubtreeVisible((int) e34, 1);
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 				*(unsigned char*) (e34 + 0x212) &= 0xfd;
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 				d3_ChangeObjectTransparency(e34, *(char**) (e34 + 0x1cc), color);
-			} else {
+			}
+			else {
 				best = 999999.0f;
 				for (j = 0; j < 32; j++) {
 					g = ch_ContextCharacters[j];
@@ -107,17 +110,18 @@ void ch_UpdateContextCharacters(void)
 						}
 					}
 				}
-				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-				d3_SetSubtreeVisible((int) e34, found);
+				d3_SetSubtreeVisible((int) *(char**) (*(char**) (e + 0x184) + 0x34), found);
 				if (found) {
-					t = (255.0f - flt_0_01 * best * 255.0f);
+					t = (255.0f - best * flt_0_01 * 255.0f);
 					memset(&color, 0, sizeof(color));
-					color.c = 0; color.a = t;
+					color.c = 0;
+					color.a = t;
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 					*(unsigned char*) (e34 + 0x212) &= 0xfd;
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 					d3_ChangeObjectTransparency(e34, *(char**) (e34 + 0x1cc), color);
-				} else {
+				}
+				else {
 					goto other_effect;
 				}
 			}
@@ -130,20 +134,25 @@ void ch_UpdateContextCharacters(void)
 			g = gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
 			if (g != 0) {
 				o = *(char**) (e + 0x184);
-				g34 = *(char**) (*(char**) (g + 0x184) + 0x34);
-				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-				if (CompareVector3WithinTolerance((float*) (e34 + 0x4c), (float*) (g34 + 0x4c), 10.0f) == 0) {
-					g34 = *(char**) (*(char**) (g + 0x184) + 0x34);
-					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-					v = d3_ComputeYawToTarget(e34, (float*) (g34 + 0x4c));
+				if (CompareVector3WithinTolerance(
+						(float*) (*(char**) (o + 0x34) + 0x4c),
+						(float*) (*(char**) (*(char**) (g + 0x184) + 0x34) + 0x4c),
+						10.0f
+					) == 0) {
+					v = d3_ComputeYawToTarget(
+						*(char**) (o + 0x34),
+						(float*) (*(char**) (*(char**) (g + 0x184) + 0x34) + 0x4c)
+					);
 					o = *(char**) (e + 0x184);
 					s = (char*) *(int*) (o + 0x128);
 					if (s == 0 || (s[9] != 0x2d && s[9] != 0x3a)) {
 						if (0.08 < fabs(v)) {
-							double d;
-							d = v * 0.25;
-							e34 = *(char**) (o + 0x34);
-							d3_SetObjectEulerRotation(e34, *(int*) (e34 + 0x84), d + *(float*) (e34 + 0x88), *(int*) (e34 + 0x8c));
+							d3_SetObjectEulerRotation(
+								*(char**) (o + 0x34),
+								*(int*) (*(char**) (o + 0x34) + 0x84),
+								v * 0.25 + *(float*) (*(char**) (o + 0x34) + 0x88),
+								*(int*) (*(char**) (o + 0x34) + 0x8c)
+							);
 						}
 					}
 				}

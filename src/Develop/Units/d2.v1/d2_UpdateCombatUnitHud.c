@@ -61,9 +61,10 @@ void d2_UpdateCombatUnitHud(void)
 	int val;
 	int saved;
 	char* item;
+	int i;
 
 	if (d2_DialogButtonAction != -1) {
-		q = d2_CombatUnitCards;
+		q = (GUI_ENTRY*) (HUD_CARD_END - 0xc0);
 		do {
 			if (q->win != -1 && d2_CurrentElementId == q->icon) {
 				if (HUD_CONTROL_SELECTION(q->icon) != 0) {
@@ -78,71 +79,78 @@ void d2_UpdateCombatUnitHud(void)
 	}
 	ResetDisplayCounters();
 	HUD_COUNTER = 0;
-	q = d2_CombatUnitCards;
-	do {
-		if (q->win != -1) {
-			v = q->unit;
+	for (i = 0; i < 6; i++) {
+		if (d2_CombatUnitCards[i].win != -1) {
+			v = d2_CombatUnitCards[i].unit;
 			if (*(int*) (*(int*) (*(int*) (v + 0x184) + 0x34) + 0x218) == 1) {
-				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->win * HUD_WINDOW_STRIDE), 0);
-				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + q->frame * HUD_WINDOW_STRIDE), 0);
+				d2_SetSlotVisibility(
+					((int*) d2_WindowElementIdView)[d2_CombatUnitCards[i].win * (HUD_WINDOW_STRIDE / 4)],
+					0
+				);
+				d2_SetSlotVisibility(
+					((int*) d2_WindowElementIdView)[d2_CombatUnitCards[i].frame * (HUD_WINDOW_STRIDE / 4)],
+					0
+				);
 			}
 			else {
 				if (v[0x188] != 0) {
 					((void (*)(int, int)) d2_AddDisplayCounter)(*(int*) (v + 0x18c), 1);
-					d2_SetElementValue(q->icon, 1);
+					d2_SetElementValue(d2_CombatUnitCards[i].icon, 1);
 					HUD_COUNTER += 1;
 				}
 				else {
-					d2_SetElementValue(q->icon, 0);
+					d2_SetElementValue(d2_CombatUnitCards[i].icon, 0);
 				}
+				v = d2_CombatUnitCards[i].unit;
 				io_FormatTextBuffer(
 					buf,
 					str_1N1_i,
-					*(unsigned short*) q->unit,
-					(int) (gm_GetEntityHealthRatio(q->unit) * dbl_100_0)
+					*(unsigned short*) d2_CombatUnitCards[i].unit,
+					(int) (gm_GetEntityHealthRatio(v) * dbl_100_0)
 				);
-				d2_SetLabelText(q->text, buf);
-				r = (int*) gm_GetUnitWeaponSpec(q->unit);
+				d2_SetLabelText(d2_CombatUnitCards[i].text, buf);
+				r = (int*) gm_GetUnitWeaponSpec(d2_CombatUnitCards[i].unit);
 				if (r != 0 && *r != 0) {
-					if (q->name != -1) {
-						val = HUD_CONTROL_VALUE(q->name);
+					if (d2_CombatUnitCards[i].name != -1) {
+						val = HUD_CONTROL_VALUE(d2_CombatUnitCards[i].name);
 						if (val != *r + 0xdf) {
-							saved = q->name;
+							saved = d2_CombatUnitCards[i].name;
 							if (saved != -1) {
 								d2_DestroyElement(saved);
 							}
-							q->name = -1;
 							goto relabel;
 						}
 						goto have_label;
 					}
 				relabel:
-					saved = q->name;
-					if (saved == -1) {
-						d2_CurrentWindowId = q->win;
-						q->name = d2_AddElementToWindow(0x54, 0xf, *r + 0xdf, d2_CurrentWindowId);
-						d2_SetElementScale(q->name, 0xfffffffe);
-					}
+					d2_CurrentWindowId = d2_CombatUnitCards[i].win;
+					d2_CombatUnitCards[i].name = d2_AddElementToWindow(0x54, 0xf, *r + 0xdf, d2_CurrentWindowId);
+					d2_SetElementScale(d2_CombatUnitCards[i].name, 0xfffffffe);
 				have_label:
-					if (q->label != -1) {
+					if (d2_CombatUnitCards[i].label != -1) {
 						val = r[0x16];
 						if (val == 1 || val == 2) {
-							item = gm_FindEntityActiveItem(q->unit);
+							item = gm_FindEntityActiveItem(d2_CombatUnitCards[i].unit);
 							if (item != 0) {
 								sprintf(buf, "%i", *(int*) (item + 0x20));
-								d2_SetLabelText(q->label, buf);
-								goto next;
+								d2_SetLabelText(d2_CombatUnitCards[i].label, buf);
+							}
+							else {
+								saved = d2_CombatUnitCards[i].label;
+								if (saved != -1) {
+									d2_SetLabelText(saved, str_empty);
+								}
 							}
 						}
-						saved = q->label;
-						if (saved != -1) {
-							d2_SetLabelText(saved, str_empty);
+						else {
+							saved = d2_CombatUnitCards[i].label;
+							if (saved != -1) {
+								d2_SetLabelText(saved, str_empty);
+							}
 						}
 					}
 				}
 			}
 		}
-	next:
-		q++;
-	} while ((int) q < HUD_CARD_END);
+	}
 }

@@ -41,11 +41,13 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 	int surface_src;
 	int locked;
 	int v;
+	char* p;
 
 	if ((*(unsigned char*) dest & 0x10) != 0 && *(void**) &d2_RenderToSurface != 0) {
 		if (d2_BuildQuadVertices(left, top, width, height, frame) == 0) {
 			return 0;
 		}
+		*(char**) &frame[41] = src;
 		locked = *(int*) (src + 0x20);
 		if ((*(int(__stdcall**)(int, int, int, int*, int))(*(char**) *(void**) &tp_d2_QuadVertexBuffer + 0x2c))(
 				*&tp_d2_QuadVertexBuffer,
@@ -56,7 +58,8 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 			) < 0) {
 			return 0;
 		}
-		memcpy(&locked, frame, 0xa8);
+		memcpy((void*) locked, frame, 0xa8);
+		frame[40] = 0;
 		(*(int(__stdcall**)(int))(*(char**) *(void**) &tp_d2_QuadVertexBuffer + 0x30))(*&tp_d2_QuadVertexBuffer);
 		(*(int(__stdcall**)(int, int, int, int))(*(char**) *&d3_Direct3DDevice8 + 0x14c))(
 			*(int*) &d3_Direct3DDevice8,
@@ -65,14 +68,16 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 			0x1c
 		);
 		(*(int(__stdcall**)(int, int))(*(char**) *&d3_Direct3DDevice8 + 0x130))(*(int*) &d3_Direct3DDevice8, 0x144);
-		d3_SetRenderMaterialState(0xfe, 0, 0, 1, 1);
-		(*(int(__stdcall**)(int, int, int))(*(char**) *&d3_Direct3DDevice8 + 0xc8))(*(int*) &d3_Direct3DDevice8, 7, 0);
-		area[0] = 0;
-		area[1] = 0;
+		p = *(char**) &frame[41];
+		v = frame[40];
+		d3_SetRenderMaterialState(0xfe, v, v, 1, 1);
+		(*(int(__stdcall**)(int, int, int))(*(char**) *&d3_Direct3DDevice8 + 0xc8))(*(int*) &d3_Direct3DDevice8, 7, v);
 		area[2] = *(int*) (dest + 0x54);
 		area[3] = *(int*) (dest + 0x58);
-		area[4] = 0;
+		area[0] = v;
+		area[1] = v;
 		area[5] = 0x3f800000;
+		area[4] = v;
 		if ((*(int(__stdcall**)(int, int, void*))(*(char**) *(void**) &d2_RenderToSurface + 0x14))(
 				*&d2_RenderToSurface,
 				*(int*) (dest + 0x24),
@@ -81,26 +86,26 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 			(*(int(__stdcall**)(int, int, int))(*(char**) *&d3_Direct3DDevice8 + 0xc8))(
 				*(int*) &d3_Direct3DDevice8,
 				7,
-				0
+				v
 			);
 			(*(int(__stdcall**)(int, int, int, int, int, int, int))(*(char**) *&d3_Direct3DDevice8 + 0x90))(
 				*(int*) &d3_Direct3DDevice8,
-				0,
-				0,
+				v,
+				v,
 				1,
 				0xff,
 				0x3f800000,
-				0
+				v
 			);
 			(*(int(__stdcall**)(int, int, int))(*(char**) *&d3_Direct3DDevice8 + 0xf4))(
 				*(int*) &d3_Direct3DDevice8,
-				0,
-				*(int*) (src + 0x20)
+				v,
+				*(int*) (p + 0x20)
 			);
 			(*(int(__stdcall**)(int, int, int, int))(*(char**) *&d3_Direct3DDevice8 + 0x118))(
 				*(int*) &d3_Direct3DDevice8,
 				4,
-				0,
+				v,
 				2
 			);
 			(*(int(__stdcall**)(int))(*(char**) *(void**) &d2_RenderToSurface + 0x18))(*&d2_RenderToSurface);
@@ -109,11 +114,12 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 		return 1;
 	}
 
-	area[0] = left;
-	area[1] = top;
-	area[2] = left + width;
-	area[3] = top + height;
 	params[0] = sx;
+	area[1] = top;
+	params[1] = sy;
+	area[3] = top + height;
+	area[0] = left;
+	area[2] = left + width;
 	if (*(int*) (dest + 0x20) != 0 && *(int*) (dest + 0x24) == 0) {
 		if ((*(int(__stdcall**)(int, int, int*))(*(char**) *(int*) (dest + 0x20) + 0x3c))(
 				*(int*) (dest + 0x20),
@@ -127,7 +133,20 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 	else {
 		surface_dest = *(int*) (dest + 0x24);
 	}
-	params[1] = sy;
+	p = src;
+	if (*(int*) (p + 0x20) != 0 && *(int*) (p + 0x24) == 0) {
+		if ((*(int(__stdcall**)(int, int, int*))(*(char**) *(int*) (p + 0x20) + 0x3c))(
+				*(int*) (p + 0x20),
+				0,
+				&surface_src
+			) != 0) {
+			return 0;
+		}
+		*(int*) (p + 0x24) = surface_src;
+	}
+	else {
+		surface_src = *(int*) (p + 0x24);
+	}
 	(*(int(__stdcall**)(int, int, int*, int, int, int*))(*(char**) *&d3_Direct3DDevice8 + 0x70))(
 		*(int*) &d3_Direct3DDevice8,
 		surface_src,
@@ -136,18 +155,5 @@ int d2_BlitSurfaceCore(int left, int top, int width, int height, char* src, int 
 		surface_dest,
 		params
 	);
-	if (*(int*) (src + 0x20) != 0 && *(int*) (src + 0x24) == 0) {
-		if ((*(int(__stdcall**)(int, int, int*))(*(char**) *(int*) (src + 0x20) + 0x3c))(
-				*(int*) (src + 0x20),
-				0,
-				&surface_src
-			) != 0) {
-			return 0;
-		}
-		*(int*) (src + 0x24) = surface_src;
-	}
-	else {
-		surface_src = *(int*) (src + 0x24);
-	}
 	return 1;
 }

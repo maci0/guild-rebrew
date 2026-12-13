@@ -18,47 +18,39 @@ extern const float d3_UnitAxisVectors[3];
  * when the entity has none), the direction vector is rotated into that basis
  * and both out-points receive the tracker and the position marker. */
 /* ADDRESS: GOLDTL 0x00448cc0 */
-int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos, void* view,
-                         float* outA, float* outB)
+int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos, void* view, float* outA, float* outB)
 {
-	unsigned char valid;
-	unsigned char same;
-	unsigned char written;
 	float x;
 	float y;
 	float z;
 	float len;
 	unsigned char flag;
 	float ang;
+	unsigned char valid;
+	unsigned char written;
+	unsigned char same;
 	float t[3];
 	float m[16];
 	float v[4];
 	float p[16];
 	float q[16];
 	float r[16];
-	void* src;
-	int r1;
-	int r2;
 
 	v[0] = 0.0f;
 	v[1] = 0.0f;
 	v[2] = 0.0f;
 	v[3] = 0.0f;
-	r1 = CompareVector3WithinTolerance(dir, v, 0.001f);
+	same = (CompareVector3WithinTolerance(dir, v, 0.001f) == 0);
 	written = 0;
-	same = (r1 == 0);
-	r2 = CompareVector3WithinTolerance(pos, v, 0.001f);
-	valid = 0;
-	valid = (r2 == 0 && self->flags2.s32 != 0);
+	valid = (CompareVector3WithinTolerance(pos, v, 0.001f) == 0 && self->flags2.s32 != 0);
 	flag = 0;
 	if (self->eltern.s32 != 0) {
-		d3_ComposeObserverMatrix(self->eltern.vp,
-		             ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
-		src = p;
-	} else {
-		src = (unsigned char*) view + 0x18c;
+		d3_ComposeObserverMatrix(self->eltern.vp, ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
+		D3DXMatrixTranspose(m, p);
 	}
-	D3DXMatrixTranspose(m, (float*) src);
+	else {
+		D3DXMatrixTranspose(m, (float*) ((unsigned char*) view + 0x18c));
+	}
 	if (self->flags2.s32 == 3) {
 		if (valid) {
 			outB[0] = self->f_84.f32 + pos[0];
@@ -67,55 +59,79 @@ int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos,
 			flag = 1;
 		}
 		if (same) {
-			if (((unsigned char *) self) == *(unsigned char**) 0x6b8484 && d3_QuadViewEnabled == 0) {
-				t[0] = m[0] * d3_UnitAxisVectors[0] + m[4] * d3_UnitAxisVectors[1]
-				    + m[8] * d3_UnitAxisVectors[2];
-				t[2] = m[2] * d3_UnitAxisVectors[0] + m[6] * d3_UnitAxisVectors[1]
-				    + m[10] * d3_UnitAxisVectors[2];
-				t[1] = 0.0f; len = sqrt(t[0] * t[0] + t[2] * t[2]);
-				if (!(len < 0.1f)) {
+			if (((unsigned char*) self) == *(unsigned char**) 0x6b8484 && d3_QuadViewEnabled == 0) {
+				t[0] = m[0] * d3_UnitAxisVectors[0] + m[4] * d3_UnitAxisVectors[1] + m[8] * d3_UnitAxisVectors[2];
+				t[2] = m[2] * d3_UnitAxisVectors[0] + m[6] * d3_UnitAxisVectors[1] + m[10] * d3_UnitAxisVectors[2];
+				t[1] = 0.0f;
+				len = sqrt(t[0] * t[0] + t[2] * t[2]);
+				if (len < flt_0_1) {
+					t[1] = dir[1];
+					x = t[1] * m[4] + dir[0] * m[0] + 0.0f * m[8];
+					t[0] = dir[0];
+					z = t[1] * m[6] + t[0] * m[2] + 0.0f * m[10];
+				}
+				else {
 					ang = -d3_WrapYawDelta((float*) 0x662d40, t);
-					t[0] = dir[0]; t[2] = dir[1];
+					t[2] = dir[1];
+					t[0] = dir[0];
 					x = (float) cos(ang) * t[0] + (float) sin(ang) * t[2];
 					z = (float) cos(ang) * t[2] - (float) sin(ang) * t[0];
-				} else {
-					t[0] = dir[0]; t[1] = dir[1]; x = t[1] * m[4] + t[0] * m[0] + flt_0_0 * m[8];
-					z = t[1] * m[6] + t[0] * m[2] + flt_0_0 * m[10];
 				}
 				written = 1;
 				outA[0] = x + self->f_4c.f32;
-				outA[1] = self->f_50.f32 + dir[2];
+				outA[1] = self->f_50.f32;
 				outA[2] = z + self->f_54.f32;
-			} else {
-				x = m[8] * dir[2] + m[0] * dir[0] + m[4] * dir[1];
-				y = m[9] * dir[2] + m[1] * dir[0] + m[5] * dir[1];
-				outA[0] = x + self->f_4c.f32;
+				outA[1] = dir[2] + outA[1];
+			}
+			else {
+				x = m[8] * dir[2];
+				x += m[0] * dir[0];
+				x += m[4] * dir[1];
+				t[0] = x;
+				y = m[9] * dir[2];
+				y += m[1] * dir[0];
+				y += m[5] * dir[1];
+				t[1] = y;
+				z = m[10] * dir[2];
+				z += m[2] * dir[0];
+				z += m[6] * dir[1];
+				t[2] = z;
 				written = 1;
-				z = m[10] * dir[2] + m[2] * dir[0] + m[6] * dir[1];
-				outA[1] = y + self->f_50.f32;
-				outA[2] = z + self->f_54.f32;
+				outA[0] = t[0] + self->f_4c.f32;
+				outA[1] = t[1] + self->f_50.f32;
+				outA[2] = t[2] + self->f_54.f32;
 			}
 		}
-	} else {
+	}
+	else {
 		if (same) {
-			x = m[8] * dir[2] + m[0] * dir[0] + m[4] * dir[1];
-			y = m[9] * dir[2] + m[1] * dir[0] + m[5] * dir[1];
-			z = m[10] * dir[2] + m[2] * dir[0] + m[6] * dir[1];
+			x = m[8] * dir[2];
+			x += m[0] * dir[0];
+			x += m[4] * dir[1];
+			t[0] = x;
+			y = m[9] * dir[2];
+			y += m[1] * dir[0];
+			y += m[5] * dir[1];
+			t[1] = y;
+			z = m[10] * dir[2];
+			z += m[2] * dir[0];
+			z += m[6] * dir[1];
+			t[2] = z;
 			written = 1;
-			outA[0] = x + self->f_4c.f32;
-			outA[1] = y + self->f_50.f32;
-			outA[2] = z + self->f_54.f32;
+			outA[0] = t[0] + self->f_4c.f32;
+			outA[1] = t[1] + self->f_50.f32;
+			outA[2] = t[2] + self->f_54.f32;
 		}
 		if (valid) {
-			d3_ComposeObserverMatrix(self,
-			             ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
+			d3_ComposeObserverMatrix(self, ((self->flags0.u8 & 0x20) ? 0 : view), 1, p);
 			d3_BuildEulerRotationMatrix(pos, r);
 			D3DXMatrixMultiplyDispatch(q, p, r);
-			if (self->flags0.u8 & 0x20) {
-				d3_MatrixToEulerAngles(q, outB);
-			} else {
+			if (!(self->flags0.u8 & 0x20)) {
 				D3DXMatrixMultiplyDispatch(p, q, m);
 				d3_MatrixToEulerAngles(p, outB);
+			}
+			else {
+				d3_MatrixToEulerAngles(q, outB);
 			}
 			flag = 1;
 		}

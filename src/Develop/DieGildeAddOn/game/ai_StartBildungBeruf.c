@@ -27,28 +27,29 @@ int gm_QueryEntities(int a, int b, int c, int d);
 /* ADDRESS: GOLDDE 0x00484a80 */
 int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 {
-	union { AI_METHOD_OUT msg; float ratios[5]; } action;
-	AI_STAT_RECORD sel; AI_STAT_RECORD attributes; union { AI_METHOD_OUT msg; unsigned int values[5]; } extra;
-	int marks[5];
-
-	int cands[5];
-	int frame[0x88];
-	unsigned int loop;
-	int best1;
-	unsigned int costs[5];
-	int maxIdx;
-
 	int idx1;
 	int idx2;
+	int maxIdx;
+	union {
+		AI_METHOD_OUT msg;
+		unsigned int values[5];
+	} extra;
+	union {
+		AI_METHOD_OUT msg;
+		float ratios[5];
+	} action;
+	int best1;
+	AI_STAT_RECORD sel;
+	AI_STAT_RECORD attributes;
+	unsigned int costs[5];
+	unsigned int loop;
 	int kind;
-	int i;
 	int r;
-	int n;
-	unsigned short w1;
-	unsigned short w2;
-	unsigned char pct;
-	unsigned char tmp8; float bonus;
-	int* pi;
+	float bonus;
+
+	int cands[5];
+	int marks[5];
+	int frame[0x88];
 
 	(void) unused;
 	best1 = 0;
@@ -63,26 +64,29 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 	if (flag != 0) {
 		return 0;
 	}
-	tmp8 = obj[0x164];
-	if (tmp8 == 0) {
+	if (obj[0x164] == 0) {
 		action.msg.mode = 0xe;
 		action.msg.f1 = 0;
 		action.msg.f2 = 0;
-
 
 		extra.msg.mode = 0;
 		extra.msg.f1 = 0;
 		extra.msg.f2 = 0;
 		r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &action.msg, &extra.msg);
-		if (r == 0) {
-			return r;
+		if (r != 0) {
+			for (loop = 0; loop < 6; loop++) {
+				out1[loop] = ((int*) &action.msg)[loop];
+			}
+			for (loop = 0; loop < 6; loop++) {
+				out2[loop] = ((int*) &extra.msg)[loop];
+			}
 		}
-		goto tail;
+		return r;
 	}
 
-	pi = gm_GetStatRecord(&sel, tmp8);
-	attributes.x = pi[0];
-	attributes.y = *(unsigned short*) (pi + 1);
+	kind = (int) gm_GetStatRecord(&sel, (unsigned char) obj[0x164]);
+	attributes.x = ((int*) kind)[0];
+	attributes.y = *(unsigned short*) (((int*) kind) + 1);
 	if (*(int*) (obj + 0x170) == 0 && obj[2] != 3) {
 		action.msg.mode = 0;
 		action.msg.f1 = 0;
@@ -93,93 +97,115 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		extra.msg.f1 = 0;
 		extra.msg.f2 = 0;
 		r = ai_SelectBestMethod(4, *(unsigned short*) obj, 1, &action.msg, &extra.msg);
-		if (r == 0) {
-			return r;
+		if (r != 0) {
+			for (loop = 0; loop < 6; loop++) {
+				out1[loop] = ((int*) &action.msg)[loop];
+			}
+			for (loop = 0; loop < 6; loop++) {
+				out2[loop] = ((int*) &extra.msg)[loop];
+			}
 		}
-		goto tail;
+		return r;
 	}
 	r = he_StartHandlungSearch(2, 2, *(unsigned short*) obj, 0, 0x60);
 	if (r != 0) {
 		return 0;
 	}
-	w1 = gm_RandomMod(5);
-	w2 = gm_RandomMod(5);
-	idx1 = w1;
-	idx2 = w2;
-	loop = 0;
-	do {
-		for (i = 0; i < 0x88; i++) {
-			frame[i] = 0;
+	idx1 = (unsigned short) gm_RandomMod(5);
+	idx2 = (unsigned short) gm_RandomMod(5);
+	for (loop = 0; loop < 5; loop++) {
+		for (kind = 0; kind < 0x88; kind++) {
+			frame[kind] = 0;
 		}
 		frame[0] = 1;
-		pct = ((unsigned char*) &attributes.x)[loop];
-		if (best1 < (int) pct) {
+		if ((int) ((unsigned char*) &attributes.x)[loop] > best1) {
 			if (best1 > 0) {
-				maxIdx = best1;
 				idx2 = idx1;
+				maxIdx = best1;
 			}
-			idx1 = loop; best1 = pct;
-		} else if (maxIdx < (int) pct) {
+			idx1 = loop;
+			best1 = ((unsigned char*) &attributes.x)[loop];
+		}
+		else if ((int) ((unsigned char*) &attributes.x)[loop] > maxIdx) {
 			idx2 = loop;
-			maxIdx = pct;
+			maxIdx = ((unsigned char*) &attributes.x)[loop];
 		}
 		marks[loop] = 1;
 		extra.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
 		if (extra.values[loop] == 0) {
 			extra.values[loop] = 0xfc;
 		}
-		r = gm_CheckPrivilege(cands[loop], obj, frame); bonus = (r & 2) ? -1.0f : flt_0_0;
-		tmp8 = obj[loop + 0x80];
-		if (tmp8 < 0x2a) {
+		r = gm_CheckPrivilege(cands[loop], obj, frame);
+		bonus = (r & 2) ? -1.0f : 0.0f;
+		if ((unsigned char) obj[loop + 0x80] < 0x2a) {
 			costs[loop] = 1;
-		} else if (tmp8 < 0x54) {
+		}
+		else if ((unsigned char) obj[loop + 0x80] < 0x54) {
 			costs[loop] = 2;
-		} else if (tmp8 < 0x7e) {
+		}
+		else if ((unsigned char) obj[loop + 0x80] < 0x7e) {
 			costs[loop] = 4;
-		} else if (tmp8 < 0xa8) {
+		}
+		else if ((unsigned char) obj[loop + 0x80] < 0xa8) {
 			costs[loop] = 6;
-		} else if (tmp8 < 0xd2) {
+		}
+		else if ((unsigned char) obj[loop + 0x80] < 0xd2) {
 			costs[loop] = 9;
-		} else {
+		}
+		else {
 			costs[loop] = 0xc;
 		}
 		costs[loop] = (costs[loop] + bonus);
-		if (*(unsigned int*) (obj + 0x194) < costs[loop]) {
+		if (costs[loop] > *(unsigned int*) (obj + 0x194)) {
 			marks[loop] = 0;
-		} else if ((float) tmp8 != g_66413c) {
+		}
+		else if ((float) (unsigned char) obj[loop + 0x80] == 252.0f) {
 
-			action.ratios[loop] = ((double) tmp8 / (double) extra.values[loop]);
-		} else {
 			marks[loop] = 0;
 		}
-		loop++;
-	} while (loop < 5);
-	i = marks[idx2] + marks[idx1];
-	if (i != 0) {
-		if (i == 2) {
-			r = gm_RandomMod(2) == 0;
-		} else {
-			r = marks[idx1] == 0;
+		else {
+			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
 		}
-		if (r) {
+	}
+	r = marks[idx2] + marks[idx1];
+	if (r == 0) {
+		action.msg.mode = 0xf;
+		action.msg.f1 = 0;
+		action.msg.f2 = 0;
+		extra.msg.mode = 0;
+		extra.msg.f1 = 0;
+		extra.msg.f2 = 0;
+		r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &action.msg, &extra.msg);
+		if (r != 0) {
+			for (loop = 0; loop < 6; loop++) {
+				out1[loop] = ((int*) &action.msg)[loop];
+			}
+			for (loop = 0; loop < 6; loop++) {
+				out2[loop] = ((int*) &extra.msg)[loop];
+			}
+		}
+		return r;
+	}
+	if (r != 0) {
+		if (((r == 2) ? (unsigned short) gm_RandomMod(r) : marks[idx1]) == 0) {
 			idx1 = idx2;
 		}
 		if (obj[2] == 3) {
-			if (idx1 == 4) {
-				if ((obj[0x1e8] & 4) == 0) {
-					return 0;
-				}
-			} else if (idx1 == 3) {
-				if ((obj[0x1e8] & 8) == 0) {
-					return 0;
-				}
-			} else if (idx1 == 2 && (obj[0x1e8] & 2) == 0) {
+			if (idx1 == 4 && (obj[0x1e8] & 4) == 0) {
 				return 0;
 			}
-		} else if (1 < idx1) {
+			else if (idx1 == 3 && (obj[0x1e8] & 8) == 0) {
+				return 0;
+			}
+			else if (idx1 == 2 && (obj[0x1e8] & 2) == 0) {
+				return 0;
+			}
+		}
+		else if (idx1 > 1) {
 			if (idx1 == 4) {
 				kind = 0x15;
-			} else {
+			}
+			else {
 				kind = (idx1 == 3) ? 0x17 : 0x14;
 			}
 			r = gm_QueryEntities(*(int*) (*(int*) (obj + 0x170) + 0x5d), 1, 0, kind);
@@ -193,32 +219,20 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 				extra.msg.f1 = *(int*) (*(int*) (obj + 0x170) + 1);
 				extra.msg.f2 = 1;
 				r = ai_SelectBestMethod(5, *(unsigned short*) obj, 1, &action.msg, &extra.msg);
-				goto tail;
+				if (r != 0) {
+					for (loop = 0; loop < 6; loop++) {
+						out1[loop] = ((int*) &action.msg)[loop];
+					}
+					for (loop = 0; loop < 6; loop++) {
+						out2[loop] = ((int*) &extra.msg)[loop];
+					}
+				}
+				return r;
 			}
 		}
-		*(unsigned char*) out1 = 0xe;
-		out1[1] = idx1;
-		out1[4] = costs[idx1];
-		return 5;
 	}
-	action.msg.mode = 0xf;
-	action.msg.f1 = 0;
-	action.msg.f2 = 0;
-
-
-	extra.msg.mode = 0;
-	extra.msg.f1 = 0;
-	extra.msg.f2 = 0;
-	r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &action.msg, &extra.msg);
-tail:
-	if (r == 0) {
-		return r;
-	}
-	for (i = 0; i < 6; i++) {
-		out1[i] = ((int*) &action.msg)[i];
-	}
-	for (i = 0; i < 6; i++) {
-		out2[i] = ((int*) &extra.msg)[i];
-	}
-	return r;
+	*(unsigned char*) out1 = 0xe;
+	out1[1] = idx1;
+	out1[4] = costs[idx1];
+	return 5;
 }

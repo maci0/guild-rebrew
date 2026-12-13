@@ -47,13 +47,13 @@ void ReversePathLinks(PathGrid* grid, unsigned short node);
 /* ADDRESS: GOLDDE 0x0041e390 */
 unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
 {
-	int t;
 	int i;
-	unsigned short node;
+	int t;
 	unsigned short goal;
+	unsigned short node;
 
-	ch_PathGridShift = 0;
 	ch_PathGridMask = grid->width - 1;
+	ch_PathGridShift = 0;
 	t = grid->width >> 1;
 	while (t != 0) {
 		ch_PathGridShift++;
@@ -67,10 +67,10 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	ch_PathNeighborRowOffsets[5] = -(short) grid->width;
 	ch_PathNeighborRowOffsets[6] = grid->width;
 	ch_PathNeighborRowOffsets[7] = grid->width;
-	ch_PathSearchSteps = 0;
-	node = (y << ch_PathGridShift) + x;
+	ch_PathStartNode = (y << ch_PathGridShift) + x;
+	node = ch_PathStartNode;
 	ch_PathTargetNode = (goal_y << ch_PathGridShift) + goal_x;
-	ch_PathStartNode = node;
+	ch_PathSearchSteps = 0;
 	++ch_PathSearchMark;
 	grid->nodes[node].mark = ch_PathSearchMark;
 	grid->nodes[node].g = 0;
@@ -81,7 +81,7 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	grid->nodes[node].f18 = 0xffff;
 	grid->nodes[node].parent = 0xffff;
 	if (ch_PathStartNode == ch_PathTargetNode) {
-		return ch_PathStartNode;
+		return node;
 	}
 	goal = ch_PathTargetNode;
 	grid->nodes[goal].mark = ch_PathSearchMark;
@@ -92,9 +92,9 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	grid->nodes[goal].f16 = 0xffff;
 	grid->nodes[goal].f18 = 0xffff;
 	grid->nodes[goal].parent = 0xffff;
+	ch_PathCostTable = &ch_PathTerrainCostMatrix[kind][0];
 	g_14cbc6c = g_678db8[kind];
 	g_14cbc78 = g_678dd0[kind];
-	ch_PathCostTable = ch_PathTerrainCostMatrix[kind];
 	if (ch_PathCostTable[grid->nodes[node].type] < 0.0 || ch_PathCostTable[grid->nodes[goal].type] < 0.0) {
 		return 0xffff;
 	}
@@ -109,7 +109,10 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 	ch_PathForwardFlag = 4;
 	ch_PathReverseFlag = 8;
 	node = ExpandPathNode(grid, node);
-	while (node != 0xffff) {
+	if (node == 0xffff) {
+		return 0xffff;
+	}
+	while (1) {
 		if (node == ch_PathTargetNode) {
 			ReversePathLinks(grid, node);
 			return ch_PathStartNode;
@@ -139,6 +142,8 @@ unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal
 		ch_PathForwardFlag = 4;
 		ch_PathReverseFlag = 8;
 		node = ExpandPathNode(grid, node);
+		if (node == 0xffff) {
+			return 0xffff;
+		}
 	}
-	return 0xffff;
 }

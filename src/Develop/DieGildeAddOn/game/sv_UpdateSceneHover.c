@@ -61,7 +61,6 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 void sv_UpdateSceneHover(void)
 {
 	char key[0x60];
-	char* cur;
 	char* target;
 	char* name;
 	char* field;
@@ -70,25 +69,27 @@ void sv_UpdateSceneHover(void)
 	unsigned int v;
 	int n;
 	char c;
-	int limit;
 	unsigned short w;
 	unsigned int idx;
+	int eleven;
+	int cursorX;
+	int cursorY;
 
 	d2_HoveredSceneObject = 0;
 	w = (unsigned short) d2_CursorStateId;
 	if (w >= 1 && w <= 8) {
-		d2_HoveredSceneObject = 0;
 		return;
 	}
-	sv_HoverCursorX = io_ActiveCursorX;
-	sv_HoverCursorY = io_ActiveCursorY;
-	if (sv_HoverCursorX <= d3_ViewportLeft_2 || d3_ViewportRight_2 <= sv_HoverCursorX ||
-		sv_HoverCursorY <= d3_ViewportTop_2 || (d3_ViewportBottom_2 <= sv_HoverCursorY || d2_HoveredWindow != -1) ||
-		sv_ActiveSceneDialogId != -1 ||
-		((d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(sv_HoverCursorX, sv_HoverCursorY, 0x20, 1)) == 0 &&
-		 (d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(io_ActiveCursorX, io_ActiveCursorY, 0x40, 1)) == 0)) {
-		if (d2_CurrentElementId == -1 ||
-			!(*(unsigned char*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId].flags_1d0)) & 0x40)) {
+	sv_HoverCursorX = cursorX = io_ActiveCursorX;
+	sv_HoverCursorY = cursorY = io_ActiveCursorY;
+	if (cursorX > d3_ViewportLeft_2 && cursorX < d3_ViewportRight_2 && cursorY > d3_ViewportTop_2 &&
+		cursorY < d3_ViewportBottom_2 && d2_HoveredWindow == -1 && sv_ActiveSceneDialogId == -1) {
+		if ((d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(cursorX, cursorY, 0x20, 1)) == 0) {
+			d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(io_ActiveCursorX, io_ActiveCursorY, 0x40, 1);
+		}
+	}
+	if (!d2_HoveredSceneObject) {
+		if (d2_CurrentElementId == -1 || !(((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId].flags_1d0 & 0x40)) {
 			d2_HoverTextBuffer[0] = 0;
 		}
 		if (d2_OverlayAnimSlotId != -1) {
@@ -106,7 +107,7 @@ void sv_UpdateSceneHover(void)
 	if (!(main_LoopFlags & 0x10)) {
 		return;
 	}
-	if (sv_HoverHighlightEnabled) {
+	if ((unsigned char) sv_HoverHighlightEnabled) {
 		return;
 	}
 	if (!d2_HoveredSceneObject) {
@@ -125,24 +126,29 @@ void sv_UpdateSceneHover(void)
 	sv_HoverCharacterSubstate = 0;
 	d2_CursorStateId = 0;
 	sv_HoveredObjekt = 0;
-	sv_HoveredBuilding = 0;
+	sv_HoveredBuilding = target;
 	sv_HoveredCharacter = 0;
 	sv_HoveredInteriorItem = 0;
-	cur = d2_HoveredSceneObject;
-	c = cur[0x4b];
+	c = d2_HoveredSceneObject[0x4b];
+	n = 8;
+	eleven = 0xb;
 	switch (c) {
 	case 1:
-		sv_HoveredObjekt = *(char**) (cur + 0x204);
+		sv_HoveredObjekt = *(char**) (d2_HoveredSceneObject + 0x204);
 		target = d2_InteriorBuilding;
-		d2_ScratchEntityUiFlags = ((
-			int (*)(int a0, char* a1, unsigned short* a2, int a3)
-		) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, target, (unsigned short*) sv_HoveredObjekt, 0);
+		if (target) {
+			d2_ScratchEntityUiFlags =
+				gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, (unsigned short*) sv_HoveredObjekt, 0);
+		}
+		else {
+			d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, (unsigned short*) sv_HoveredObjekt, 0);
+		}
 		if (sv_HoveredObjekt) {
 			v = *(unsigned short*) sv_HoveredObjekt;
-			c = g_item_def_table[v * 0x41];
-			if (!((c != 6 && c != 2) || !(d2_ScratchEntityUiFlags & 0x4000))) {
+			c = *(g_item_def_table + (v << 6) + v);
+			if ((c == 6 || c == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
 				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) ADDR_14A552C);
-				d2_CursorStateId = 0xb;
+				d2_CursorStateId = (short) eleven;
 			}
 			else {
 				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, d2_ObjektNameTable[v * 2]);
@@ -150,122 +156,126 @@ void sv_UpdateSceneHover(void)
 			}
 		}
 		sv_HoverBuildingSubstate = d2_ScratchEntityUiFlags;
-		target = sv_HoveredBuilding;
 		break;
 	case 2:
-		sv_HoveredBuilding = *(char**) (cur + 0x204);
-		d2_ScratchEntityUiFlags = ((int (*)(int a0, char* a1, unsigned short* a2, int a3))
-									   gm_GetEntityUiFlags)(gm_LocalPlayerSlot, sv_HoveredBuilding, 0, 0);
+		sv_HoveredBuilding = *(char**) (d2_HoveredSceneObject + 0x204);
+		d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, sv_HoveredBuilding, 0, 0);
 		if (sv_HoveredBuilding && !(sv_HoveredBuilding[0x5a] & 1)) {
 			if (sv_HoveredBuilding[5]) {
 				idx = *(unsigned char*) sv_HoveredBuilding;
 				sprintf(
 					d2_HoverTextBuffer,
 					s_6a2308,
-					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+					*(unsigned int*) (gm_BuildingNameTable + idx * 0x38),
 					sv_HoveredBuilding + 5
 				);
-				sv_HoverCategoryFlag = d2_ScratchEntityUiFlags;
-				target = sv_HoveredBuilding;
 			}
 			else {
 				idx = *(unsigned char*) sv_HoveredBuilding;
-				field = *(char**) (idx * 0x38 + (int) gm_BuildingNameTable);
-				strcpy(d2_HoverTextBuffer, field);
-				target = sv_HoveredBuilding;
-				sv_HoverCategoryFlag = d2_ScratchEntityUiFlags;
+				field = *(char**) (gm_BuildingNameTable + idx * 0x38);
+				name = d2_HoverTextBuffer;
+				do {
+					c = *field;
+					field++;
+					*name = c;
+					name++;
+				} while (c);
 			}
 		}
-		else {
-			target = sv_HoveredBuilding;
-			sv_HoverCategoryFlag = d2_ScratchEntityUiFlags;
-		}
+		sv_HoverCategoryFlag = d2_ScratchEntityUiFlags;
 		break;
 	case 3:
-		sv_HoveredCharacter = *(char**) (cur + 0x204);
-		d2_ScratchEntityUiFlags = ((int (*)(int a0, char* a1, unsigned short* a2, int a3))
-									   gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter);
+		sv_HoveredCharacter = *(char**) (d2_HoveredSceneObject + 0x204);
+		d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter);
 		if (sv_HoveredCharacter &&
 			(gm_FormatEntityTitleAndName(*(unsigned short*) sv_HoveredCharacter, 1, 4, d2_HoverTextBuffer),
 			 *(char*) ((int) sv_HoveredCharacter + 0x165) == 0x1c) &&
 			((*(unsigned char*) (sv_HoveredCharacter + 0x1b4) & 1) &&
 			 ((d2_ScratchEntityUiFlags & 0x800) && d3_CurrentContextIndex))) {
-			io_FormatTextBuffer(d2_HoverTextBuffer, 0x414c, *(unsigned short*) sv_HoveredCharacter);
+			w = *(unsigned short*) sv_HoveredCharacter;
+			io_FormatTextBuffer(d2_HoverTextBuffer, 0x414c, w);
 			d2_CursorStateId = 0x2e;
 		}
 		sv_HoverCharacterSubstate = d2_ScratchEntityUiFlags;
-		target = sv_HoveredBuilding;
 		break;
 	default:
 		d2_HoverTextBuffer[0] = 0;
-		target = sv_HoveredBuilding;
 		break;
 	}
-	if (d2_SelectedBuilding && target == d2_SelectedBuilding && (sv_HoverCategoryFlag & 1) && !(target[0x5a] & 1)) {
-		d2_CursorStateId = 0xb;
+	if (d2_SelectedBuilding && sv_HoveredBuilding == d2_SelectedBuilding && (sv_HoverCategoryFlag & 1) &&
+		!(sv_HoveredBuilding[0x5a] & 1)) {
+		d2_CursorStateId = (short) eleven;
 	}
 	target = d2_InteriorBuilding;
-	if ((d2_InteriorBuilding || (target = d2_VisitedBuilding, d2_VisitedBuilding)) && cur) {
-		if (!strncmp(cur, s_6a300c, 0xd)) {
-			field = d2_HoveredSceneObject + 0x10;
-			strcpy(key, field);
-			if (d2_InteriorBuilding) {
-				v = *(unsigned int*) (target + 0x5d);
-				n = 6;
-			}
-			else {
-				v = *(unsigned int*) (target + 0x5d);
-				n = 2;
-			}
-			rec = (unsigned short*) gm_QueryEntities(v, 1, 4, n);
-			while (rec) {
-				name = g_item_def_table + *rec * 0x41;
-				if (!strcmpi(key, name + 1)) {
-					sv_HoveredInteriorItem = rec;
-					break;
-				}
-				rec = gm_NextEntityQueryMatch();
-			}
-			if (rec == 0) {
+	if (target || (target = d2_VisitedBuilding)) {
+		if (d2_HoveredSceneObject) {
+			if (!strncmp(d2_HoveredSceneObject, s_6a300c, 0xd)) {
+				strcpy(key, d2_HoveredSceneObject + 0x10);
 				if (d2_InteriorBuilding) {
-					rec = (unsigned short*) gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 0, 0xfd);
-					sv_HoveredInteriorItem = rec;
+					text = gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 4, 6);
+				}
+				else {
+					text = gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 4, 2);
+				}
+				while (text) {
+					name = g_item_def_table + (*(unsigned short*) text << 6) + *(unsigned short*) text;
+					if (!strcmpi(key, name + 1)) {
+						break;
+					}
+					text = gm_NextEntityQueryMatch();
+				}
+				if (text) {
+					sv_HoveredInteriorItem = rec = (unsigned short*) text;
+				}
+				else if (d2_InteriorBuilding) {
+					rec = sv_HoveredInteriorItem =
+						(unsigned short*) gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 0, 0xfd);
 				}
 				else {
 					rec = sv_HoveredInteriorItem;
 				}
-			}
-			if (rec) {
-				d2_ScratchEntityUiFlags = ((int (*)(int a0, char* a1, unsigned short* a2, int a3))
-											   gm_GetEntityUiFlags)(gm_LocalPlayerSlot, target, rec, 0);
-				if (d2_ScratchEntityUiFlags & 1) {
-					d2_CursorStateId = 0xb;
-					if (*sv_HoveredInteriorItem == 0xfd) {
-						text = *(char**) ADDR_14A5530;
-						if (sv_SelectedBuilding) {
-							v = d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2];
+				if (rec) {
+					d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, rec, 0);
+					if (d2_ScratchEntityUiFlags & 1) {
+						d2_CursorStateId = (short) eleven;
+						if (*sv_HoveredInteriorItem == 0xfd) {
+							if (sv_SelectedBuilding) {
+								sprintf(
+									d2_HoverTextBuffer,
+									s_68b3f8,
+									d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2],
+									*(char**) ADDR_14A5530
+								);
+							}
+							else {
+								idx = *(unsigned char*) target;
+								sprintf(
+									d2_HoverTextBuffer,
+									s_68b3f8,
+									*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+									*(char**) ADDR_14A5530
+								);
+							}
 						}
 						else {
-							idx = *(unsigned char*) target;
-							v = *(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable);
+							sprintf(
+								d2_HoverTextBuffer,
+								s_68b3f8,
+								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
+								*(char**) ADDR_14A552C
+							);
 						}
 					}
 					else {
-						v = d2_ObjektNameTable[*sv_HoveredInteriorItem * 2];
-						text = *(char**) ADDR_14A552C;
+						sv_HoveredInteriorItem = 0;
 					}
-					sprintf(d2_HoverTextBuffer, s_68b3f8, v, text);
-				}
-				else {
-					sv_HoveredInteriorItem = 0;
 				}
 			}
 		}
-		cur = d2_HoveredSceneObject;
 	}
-	if (memcmp(cur, s_6a3004, 8) == 0 && (target = *(char**) (cur + 0x204)) != 0) {
+	if (memcmp(d2_HoveredSceneObject, s_6a3004, n) == 0 && (target = *(char**) (d2_HoveredSceneObject + 0x204)) != 0) {
 		if (d2_ScratchEntityUiFlags & 1) {
-			d2_CursorStateId = 0xb;
+			d2_CursorStateId = (short) eleven;
 			if (target[5]) {
 				idx = *(unsigned char*) target;
 				sprintf(
@@ -275,17 +285,27 @@ void sv_UpdateSceneHover(void)
 					target + 5,
 					*(char**) ADDR_14A552C
 				);
-				cur = d2_HoveredSceneObject;
 				goto done;
 			}
 			idx = *(unsigned char*) target;
-			name = s_68b3f8;
-			text = *(char**) ADDR_14A552C;
-			v = *(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable);
+			sprintf(
+				d2_HoverTextBuffer,
+				s_68b3f8,
+				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+				*(char**) ADDR_14A552C
+			);
 		}
 		else {
-			text = target + 5;
-			if (!target[5]) {
+			if (target[5]) {
+				idx = *(unsigned char*) target;
+				sprintf(
+					d2_HoverTextBuffer,
+					s_6a2308,
+					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
+					target + 5
+				);
+			}
+			else {
 				idx = *(unsigned char*) target;
 				field = *(char**) (idx * 0x38 + (int) gm_BuildingNameTable);
 				name = d2_HoverTextBuffer;
@@ -295,44 +315,29 @@ void sv_UpdateSceneHover(void)
 					*name = c;
 					name++;
 				} while (c);
-				cur = d2_HoveredSceneObject;
 				goto done;
 			}
-			idx = *(unsigned char*) target;
-			name = s_6a2308;
-			v = *(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable);
 		}
-		sprintf(d2_HoverTextBuffer, name, v, text);
-		cur = d2_HoveredSceneObject;
 	}
 	else {
+		eleven = 0x20;
 		field = (char*) ADDR_7E46C0;
-		limit = 0x20;
 		do {
-			if (*(char**) field == cur) {
-				name = field + 0x48;
-				text = d2_HoverTextBuffer;
-				do {
-					c = *name;
-					name++;
-					*text = c;
-					text++;
-				} while (c);
+			if (*(char**) field == d2_HoveredSceneObject) {
+				strcpy(d2_HoverTextBuffer, field + 0x48);
 				d2_CursorStateId = (short) *(unsigned short*) (field + 0x44);
 			}
 			field += 0xc8;
-			limit--;
-		} while (limit);
+			eleven--;
+		} while (eleven);
 	}
 done:
-	if (d2_OverlayAnimSlotId == -1) {
-		sv_PrevHoveredSceneObject = cur;
-		return;
+	if (d2_OverlayAnimSlotId != -1) {
+		d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
+		d2_OverlayAnimSlotId = -1;
+		sv_SceneHoverTimer = 0;
 	}
-	d2_ClearAnimationSlot(d2_OverlayAnimSlotId);
-	d2_OverlayAnimSlotId = -1;
 	sv_PrevHoveredSceneObject = d2_HoveredSceneObject;
-	sv_SceneHoverTimer = 0;
 	return;
 }
 unsigned char _dpad_100f1e4[1756];

@@ -68,9 +68,9 @@ void d2_ShowGreenMessageBox(void *, char *, int);
 /* ADDRESS: GOLDDE 0x0056a570 */
 void d2_RunAlchemyDialog(char* a0)
 {
-	char msg[992];
+	char msg[1024];
 	char buf[256];
-	unsigned int pt[2];
+	unsigned int pt[7];
 	ALCHEMY_DRAW_SLOT* rec[3];
 	int val[3];
 	int item[3];
@@ -82,16 +82,19 @@ void d2_RunAlchemyDialog(char* a0)
 	int idx;
 	int keep;
 	int last;
-	int base;
-	void *r;
-	void *w;
+	int midx;
+	void* r;
+	void* w;
 	unsigned int exp;
-	int *fields;
-	int *ent;
+	int* fields;
+	int* ent;
 	ALCHEMY_DRAW_SLOT* rp;
 
-	memset(rec, 0, sizeof(rec));
 	count = 0;
+	pt[1] = 0;
+	rec[0] = 0;
+	rec[1] = 0;
+	rec[2] = 0;
 	pt[0] = gm_FindOrAllocHeadSet(0, 0x52);
 	for (i = 0; i < 3; i++) {
 		r = ahm_GetDrawSlot(i);
@@ -102,12 +105,12 @@ void d2_RunAlchemyDialog(char* a0)
 		}
 	}
 	if (count == 0) {
-		io_FormatTextBuffer(msg, 0x404a, ADDR_868060 + gm_ActiveTownIndex * 0x2f4);
-		d2_ShowGreenMessageBox(*(void **)ADDR_14B5404, msg, 0);
+		io_FormatTextBuffer(msg, 0x404a, gm_ActiveTownIndex * 0x2f4 + ADDR_868060);
+		d2_ShowGreenMessageBox(*(void**) ADDR_14B5404, msg, 0);
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	w = d2_LoadForm(0, 0, (void *)ADDR_6A9380);
+	w = d2_LoadForm(0, 0, (void*) ADDR_6A9380);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(w);
 	d2_SetForm(w, 0);
@@ -121,90 +124,85 @@ void d2_RunAlchemyDialog(char* a0)
 	io_AppendText((char*) (0x4039));
 	d2_SetForm(w, 2);
 	idx = d2_CreateRadioGroup(0);
-	y = 0x31;
 	i = 0;
+	y = 0x31;
 	off = 0;
-	if (count > 0) {
-		do {
-			item[i] = d2_AddElementToWindow(5, y - 0x19, 0x6c7, keep);
-			fields = (int *)((char *)pt[0] + 0x34);
-			item[i] = d2_AddElementToWindow(7, y - 0x17, fields[i % 2] + 0x639, keep);
-			ent = (int *)((unsigned int)d2_Controls + item[i] * 0x2f4);
-			ent[0x5c / 4] = 1;
-			d2_AddToRadioGroup(idx, item[i]);
-			r = rec[off / 4];
-			rp = r;
-			io_FormatTextBuffer(buf, ADDR_68B3F8, *(unsigned int *)(ADDR_14B5908 + rp->y * 4), *(unsigned int *)(ADDR_14B596C + rp->x * 4));
-			id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
-			base = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = base;
-			ent[0x6c / 4] = 1;
-			d2_SetElementFont(id, 0x54);
-			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58E8);
-			id = d2_EqualizeWindowButtonWidths(0x50, y - 0x1a, buf, keep);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
-			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->v.b, 0x4df);
-			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58EC);
-			id = d2_EqualizeWindowButtonWidths(0x50, y - 0xd, buf, keep);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
-			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->v.c, 0x4df);
-			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58F0);
-			id = d2_EqualizeWindowButtonWidths(0x50, y, buf, keep);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
-			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->v.d, 0x4df);
-			io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int *)ADDR_14B58F4);
-			id = d2_EqualizeWindowButtonWidths(0x50, y + 0xd, buf, keep);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
-			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y + 0xd, (unsigned char) rp->v.e, 0x4df);
-			io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->v.k);
-			id = d2_EqualizeWindowButtonWidths(0xfa, y - 0x1b, buf, keep);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
-			io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(r));
-			id = d2_EqualizeWindowButtonWidths(0xfa, y - 0xe, buf, keep);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
-			io_FormatTextBuffer(buf, 0x4041, rp->v.f * 2 + 0x9a8);
-			id = d2_EqualizeWindowButtonWidths(0xfa, y - 1, buf, keep);
-			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
-			off += 4;
-			y += 0x64;
-			i++;
-		} while (i < count);
+	while (i < count) {
+		*(int*) ((char*) item + off) = d2_AddElementToWindow(5, y - 0x19, 0x6c7, keep);
+		fields = (int*) ((char*) pt[0] + 0x34);
+		*(int*) ((char*) item + off) = d2_AddElementToWindow(7, y - 0x17, fields[i % 2] + 0x639, keep);
+		*(int*) ((unsigned int) d2_Controls + *(int*) ((char*) item + off) * 0x2f4 + 0x5c) = 1;
+		d2_AddToRadioGroup(idx, *(int*) ((char*) item + off));
+		rp = rec[i];
+		io_FormatTextBuffer(
+			buf,
+			ADDR_68B3F8,
+			*(unsigned int*) (ADDR_14B5908 + rp->y * 4),
+			*(unsigned int*) (ADDR_14B596C + rp->x * 4)
+		);
+		id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
+		midx = keep * 0xF3;
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx];
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x6c) = 1;
+		d2_SetElementFont(id, 0x54);
+		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58E8);
+		id = d2_EqualizeWindowButtonWidths(0x50, y - 0x1a, buf, keep);
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		d2_SetElementFont(id, 0x54);
+		d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->v.b, 0x4df);
+		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58EC);
+		id = d2_EqualizeWindowButtonWidths(0x50, y - 0xd, buf, keep);
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		d2_SetElementFont(id, 0x54);
+		d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->v.c, 0x4df);
+		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F0);
+		id = d2_EqualizeWindowButtonWidths(0x50, y, buf, keep);
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		d2_SetElementFont(id, 0x54);
+		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->v.d, 0x4df);
+		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F4);
+		id = d2_EqualizeWindowButtonWidths(0x50, y + 0xd, buf, keep);
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		d2_SetElementFont(id, 0x54);
+		d2_DrawSegmentedBar(0x8c, y + 0xd, (unsigned char) rp->v.e, 0x4df);
+		io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->v.k);
+		id = d2_EqualizeWindowButtonWidths(0xfa, y - 0x1b, buf, keep);
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(rp));
+		id = d2_EqualizeWindowButtonWidths(0xfa, y - 0xe, buf, keep);
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		io_FormatTextBuffer(buf, 0x4041, rp->v.f * 2 + 0x9a8);
+		id = d2_EqualizeWindowButtonWidths(0xfa, y - 1, buf, keep);
+		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		y += 0x64;
+		i++;
+		off += 4;
 	}
 	d2_SetForm(w, 3);
-	d2_CreateButtonRow(last, 0, pt, 2, *(int *)ADDR_14B5428, *(int *)ADDR_14B542C);
+	d2_CreateButtonRow(last, 0, pt, 2, *(int*) ADDR_14B5428, *(int*) ADDR_14B542C);
 	d2_DialogButtonAction = -1;
 	do {
-		r = (void *)pt[0];
-		exp = *(unsigned int *)((char*) d2_RadioGroupItems + idx * 0x8c);
-		d2_SetElementEnabled(r, (exp != 0xffffffff) && (i != 0));
+		r = (void*) pt[0];
+		d2_SetElementEnabled(r, d2_RadioGroupItems[idx * 0x23] != -1 && i != 0);
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
-			if (*(unsigned int *)ADDR_67D370 == pt[0]) {
+		}
+		else if (d2_DialogButtonAction != -1) {
+			exp = *(unsigned int*) ADDR_67D370;
+			if (exp == (unsigned int) r) {
 				for (id = 0; id < 3; id++) {
-					if (exp == (unsigned int)id) {
+					if (d2_RadioGroupItems[idx * 0x23] == id) {
 						if (d2_DispatchAlchemyOrder(a0, rec[id], val[id])) {
 							d2_DialogCloseRequested = 1;
 						}
 					}
 				}
-			} else if (*(unsigned int *)ADDR_67D370 == pt[1]) {
+			}
+			else if (exp == pt[1]) {
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop(ADDR_5848B0, 0x677c7));
+	} while (main_RunFrameLoop((int) d2_RunAlchemyDialog, 0x677c7));
 	d2_ClearRadioGroup(idx);
 	d2_DestroyForm(w);
 	d3_EndCameraAndUiMode();

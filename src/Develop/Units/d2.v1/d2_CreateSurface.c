@@ -30,15 +30,12 @@ int d2_CreateSurface(int* src, int flags)
 	} TexDesc;
 
 	int* tex;
-	int* target;
-	void* device;
 	int width;
 	int height;
 	int format;
 	int rh;
 	int rw;
 	int n;
-	int* cb;
 	TexDesc desc;
 
 	tex = m_alloc(0x5c, str_gfx_gfx_CreateSurface_s);
@@ -55,10 +52,12 @@ int d2_CreateSurface(int* src, int flags)
 	if (flags & 1) {
 		format = d3_RenderPixelFormat;
 		((D2_SURFACE_RECORD*) tex)->f_14 = 0;
-	} else {
+	}
+	else {
 		if (((D2_SURFACE_RECORD*) tex)->f_14 == 0x10) {
 			format = 0x17;
-		} else if (((D2_SURFACE_RECORD*) tex)->f_14 == 0x18 || ((D2_SURFACE_RECORD*) tex)->f_14 == 0x20) {
+		}
+		else if (((D2_SURFACE_RECORD*) tex)->f_14 == 0x18 || ((D2_SURFACE_RECORD*) tex)->f_14 == 0x20) {
 			format = 0x15;
 			((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
 		}
@@ -66,7 +65,8 @@ int d2_CreateSurface(int* src, int flags)
 	if (((D2_SURFACE_RECORD*) tex)->f_14 == 0) {
 		if (format != 0x17 && format != 0x19) {
 			((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
-		} else {
+		}
+		else {
 			((D2_SURFACE_RECORD*) tex)->f_14 = 0x10;
 		}
 	}
@@ -83,7 +83,7 @@ int d2_CreateSurface(int* src, int flags)
 			rh >>= 1;
 			n++;
 		} while (n < 0x18);
-		rh = (1U << ((n - 1) & 31));
+		rh = (1U << (n - 1));
 		if (rh < height) {
 			rh = ((unsigned int) rh * 2U);
 		}
@@ -95,7 +95,7 @@ int d2_CreateSurface(int* src, int flags)
 			rw >>= 1;
 			n++;
 		} while (n < 0x18);
-		rw = (1U << ((n - 1) & 31));
+		rw = (1U << (n - 1));
 		if (rw < width) {
 			rw = ((unsigned int) rw * 2U);
 		}
@@ -107,14 +107,14 @@ int d2_CreateSurface(int* src, int flags)
 		rh = rw;
 	}
 	if (tex[0x10] != 0) {
-		cb = (int*) tex[9];
-		if (cb != 0) {
-			(*(int (__stdcall**) (void*, TexDesc*)) (*cb + 0x20))(cb, &desc);
+		if (tex[9] != 0) {
+			(*(int(__stdcall**)(void*, TexDesc*))(*(int*) tex[9] + 0x20))((void*) tex[9], &desc);
 			tex[2] = desc.height;
 			tex[1] = desc.width;
 			if (desc.format == 0x16) {
 				((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
-			} else if (desc.format == 0x17) {
+			}
+			else if (desc.format == 0x17) {
 				((D2_SURFACE_RECORD*) tex)->f_14 = 0x10;
 			}
 			tex[7] = 0;
@@ -124,35 +124,44 @@ int d2_CreateSurface(int* src, int flags)
 			goto done;
 		}
 	}
-	target = 0;
-	if (flags & 0x10) {
-		D3DXCreateTexture(d3_Direct3DDevice8, rw, rh, 1, 1, format, 0, &target);
-	} else if (flags & 0x20) {
-		device = d3_Direct3DDevice8;
-		(*(void (__stdcall**) (void*, int, int, int, int*)) (*(int*) device + 0x6c))(device, rw, rh,
-			format, &tex[9]);
-		goto created;
-	} else {
-		D3DXCreateTexture(d3_Direct3DDevice8, rw, rh, 1, 0, format, 1, &target);
-	}
-created:
-	if (target != 0) {
-		tex[8] = (int) target;
-		if ((*(int (__stdcall**) (void*, int, int*)) (*target + 0x3c))(target, 0, &tex[9]) != 0) {
-			m_FreeTracked(tex);
-			return 0;
+	{
+		int* target;
+		target = 0;
+		if (flags & 0x10) {
+			D3DXCreateTexture(d3_Direct3DDevice8, rw, rh, 1, 1, format, 0, &target);
 		}
+		else if (flags & 0x20) {
+			(*(void(__stdcall**)(void*, int, int, int, int*))(*(int*) d3_Direct3DDevice8 + 0x6c))(
+				d3_Direct3DDevice8,
+				rw,
+				rh,
+				format,
+				&tex[9]
+			);
+			goto created;
+		}
+		else {
+			D3DXCreateTexture(d3_Direct3DDevice8, rw, rh, 1, 0, format, 1, &target);
+		}
+	created:
+		if (target != 0) {
+			tex[8] = (int) target;
+			if ((*(int(__stdcall**)(void*, int, int*))(*(int*) target + 0x3c))(target, 0, &tex[9]) != 0) {
+				m_FreeTracked(tex);
+				return 0;
+			}
+		}
+		tex[10] = format;
+		tex[0x15] = rw;
+		tex[0x16] = rh;
+		d2_GetSurfaceDesc(tex, &desc);
+		tex[0x13] = desc.pitch + 0x5c;
 	}
-	tex[10] = format;
-	tex[0x15] = rw;
-	tex[0x16] = rh;
-	d2_GetSurfaceDesc(tex, &desc);
-	tex[0x13] = desc.pitch + 0x5c;
 done:
 	tex[4] = 0;
 	tex[0xb] = 0;
-	tex[0xc] = 0;
 	tex[0xd] = src[1];
+	tex[0xc] = 0;
 	tex[0xe] = src[2];
 	return (int) tex;
 }

@@ -58,25 +58,27 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 /* ADDRESS: GOLDDE 0x0046b530 */
 int d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 {
-	int start;
+	int out;
 	int count;
 	int i;
-	int j;
 	int id;
 	RENDER_QUAD* first;
 	RENDER_QUAD* rec;
-	BankData *data;
+	BankData* data;
 	RENDER_QUAD* p;
 	Sample s;
+	Device* dev;
 
-	start = idx;
-	if ((tp_d2_QuadVertexBuffer)->vtbl->Lock(tp_d2_QuadVertexBuffer, 0, d2_QueuedQuadCount * 0x18 - idx * 0x18, &idx, 0x2000) < 0) {
+	dev = tp_d2_QuadVertexBuffer;
+	i = d2_QueuedQuadCount * 0x18;
+	id = idx * 0x18;
+	if ((tp_d2_QuadVertexBuffer)->vtbl->Lock(dev, 0, i - id, &out, 0x2000) < 0) {
 		return 0;
 	}
-	data = (BankData*) idx;
-	first = &d2_QueuedQuads[start];
+	data = (BankData*) out;
+	first = d2_QueuedQuads + idx;
 	rec = first;
-	for (i = start; i < d2_QueuedQuadCount; i++) {
+	for (i = idx; i < d2_QueuedQuadCount; i++) {
 		*data = *(BankData*) rec;
 		rec++;
 		data++;
@@ -98,24 +100,23 @@ int d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 				goto done;
 			}
 			d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 7, 0);
-		} else {
+		}
+		else {
 			if (d3_Direct3DDevice8->vtbl->Begin(d3_Direct3DDevice8) < 0) {
 				goto done;
 			}
 		}
 		rec = first;
-		for (i = start; i < d2_QueuedQuadCount; i += count, rec += count) {
+		for (i = idx; i < d2_QueuedQuadCount; i += count, rec += count) {
 			id = rec->tex;
 			p = rec;
 			count = 0;
-			j = i;
 			do {
-				if (j >= d2_QueuedQuadCount) {
+				if (i + count >= d2_QueuedQuadCount) {
 					break;
 				}
 				p++;
 				count++;
-				j++;
 			} while (id == p->tex);
 			d3_Direct3DDevice8->vtbl->SelectBank(d3_Direct3DDevice8, 0, id);
 			d3_Direct3DDevice8->vtbl->SelectSample(d3_Direct3DDevice8, 4, i * 6, count * 2);
@@ -123,12 +124,13 @@ int d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 		if (snd != 0) {
 			snd->vtbl->Release(snd);
 			d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 7, 1);
-		} else {
+		}
+		else {
 			d3_Direct3DDevice8->vtbl->End(d3_Direct3DDevice8);
 		}
 	}
 done:
-	d2_QueuedQuadCount = start;
+	d2_QueuedQuadCount = idx;
 	d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 7, 1);
 	d3_Direct3DDevice8->vtbl->SetRenderState(d3_Direct3DDevice8, 0x88, 1);
 	d2_ResetQuadDeviceState();

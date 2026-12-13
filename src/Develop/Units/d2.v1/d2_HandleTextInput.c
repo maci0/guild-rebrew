@@ -77,7 +77,7 @@ void d2_HandleTextInput(void)
 	if (io_LastKeyScancode == 0) {
 		return;
 	}
-	switch (io_LastKeyScancode) {
+	switch ((unsigned char) io_LastKeyScancode) {
 	case 14: {
 		int len;
 
@@ -128,16 +128,18 @@ void d2_HandleTextInput(void)
 		return;
 	case 15: {
 		ComboList* list;
+		int* p;
 		int i;
+		D2_CTRL_VIEW* controls;
 
 		list = (ComboList*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].parent);
 		if (io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 			if (d2_ComboCycleIndex >= list->count - 1) {
 				d2_ComboCycleIndex = -1;
 			}
-			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+			for (i = d2_ComboCycleIndex + 1, p = list->items + i; i < list->count; i++, p++) {
+				if (((D2_CTRL_VIEW*) d2_Controls)[*p].kind == 0x41 &&
+					((D2_CTRL_VIEW*) d2_Controls)[*p].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
@@ -146,9 +148,9 @@ void d2_HandleTextInput(void)
 			if (d2_ComboCycleIndex == 0) {
 				d2_ComboCycleIndex = list->count;
 			}
-			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
-				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
-					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
+			for (i = d2_ComboCycleIndex - 1, p = list->items + i; i >= 0; i--, p--) {
+				if (((D2_CTRL_VIEW*) d2_Controls)[*p].kind == 0x41 &&
+					((D2_CTRL_VIEW*) d2_Controls)[*p].D2_CTRL_HIDDEN == 0) {
 					goto found15;
 				}
 			}
@@ -156,12 +158,13 @@ void d2_HandleTextInput(void)
 		goto tail15;
 	found15:
 		d2_ComboCycleIndex = i;
-		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
-		(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].data);
-		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
+		*(volatile int*) &(((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG) = 0;
+		controls = *(volatile D2_CTRL_VIEW**) &d2_Controls;
+		(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
+		controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
 		d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
 		d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-		d2_ActiveControlIdleState = 0;
+		*(volatile int*) &d2_ActiveControlIdleState = 0;
 	tail15:
 		if (d2_TextCaretElementId != -1) {
 			d2_DestroyElement(d2_TextCaretElementId);
@@ -191,8 +194,8 @@ void d2_HandleTextInput(void)
 	default: {
 		int len;
 		if ((*(Combo**) &tp_d2_SelectedControl)->flags & 2) {
-			if (io_LastKeyScancode >= 2 && io_LastKeyScancode <= 0xb && io_RightShiftKeyDown == 0 &&
-				io_ShiftKeyDown == 0) {
+			if ((unsigned char) io_LastKeyScancode >= 2 && (unsigned char) io_LastKeyScancode <= 0xb &&
+				io_RightShiftKeyDown == 0 && io_ShiftKeyDown == 0) {
 				_itoa((*(Combo**) &tp_d2_SelectedControl)->text_len, (*(Combo**) &tp_d2_SelectedControl)->text, 10);
 			}
 			else {

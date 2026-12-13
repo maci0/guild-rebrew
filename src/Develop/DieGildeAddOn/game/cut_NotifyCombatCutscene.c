@@ -55,9 +55,10 @@ int cut_NotifyCombatCutscene(char* event)
 	}
 	if (event[0x7c] & 1) {
 		targetIds = (int*) (event + 0x100);
-		for (i = 0; i < 3; i++) {
-			if (targetIds[i] != -1) {
-				entry = gm_FindRecordById(targetIds[i]);
+		i = 0;
+		do {
+			if (*targetIds != -1) {
+				entry = gm_FindRecordById(*targetIds);
 				if (entry == 0) {
 					return 0;
 				}
@@ -66,7 +67,9 @@ int cut_NotifyCombatCutscene(char* event)
 					return 0;
 				}
 			}
-		}
+			targetIds++;
+			i++;
+		} while (i < 3);
 	}
 	targetObj = gm_SearchTable67(*(int*) (event + 0x14));
 	if (!gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0x10c))) {
@@ -82,8 +85,13 @@ int cut_NotifyCombatCutscene(char* event)
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 	}
 	else if (flags & 2) {
-		combatType = cut_GetBuildingCombatType(gm_SearchTable67(*(int*) (event + 0x10c))) + 0x1125;
-		io_FormatTextBuffer(buf, 0x11e3, combatType, ((ENTITY_SLOT*) partyB)->entity_index.u16, targetObj);
+		io_FormatTextBuffer(
+			buf,
+			0x11e3,
+			combatType = cut_GetBuildingCombatType(gm_SearchTable67(*(int*) (event + 0x10c))) + 0x1125,
+			((ENTITY_SLOT*) partyB)->entity_index.u16,
+			targetObj
+		);
 		strcat(buf, g_14a9ab4);
 		he_SendCmdMessage(partyA, event, buf, str_empty);
 		io_FormatTextBuffer(buf, 0x11e4, ((ENTITY_SLOT*) partyA)->entity_index.u16, combatType, targetObj);

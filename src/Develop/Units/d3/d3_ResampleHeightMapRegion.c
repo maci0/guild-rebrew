@@ -35,19 +35,21 @@ void d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int 
 	int y;
 	int xx;
 	int yy;
-	int i;
 	int j;
+	int i;
 	int y2;
 	int rowbase;
 	int rows;
 	int idx;
+	int ym;
 	unsigned char* out;
+	unsigned char* img;
 
 	if (step == 1) {
 		return;
 	}
-	x1 = MIN(w, MAX(x0 + size, 0));
-	y1 = MIN(w, MAX(y0 + size, 0));
+	x1 = MIN(w, MAX(size + x0, 0));
+	y1 = MIN(w, MAX(size + y0, 0));
 	inv = flt_1_0 / (float) step;
 	mask = w - 1;
 	x = x0;
@@ -58,68 +60,90 @@ void d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int 
 	while (y + step <= 0) {
 		y += step;
 	}
-	xx = x;
-	while (xx < x1) {
-		if (xx >= 0 && y < y1) {
-			yy = y;
-			while (yy < y1) {
+	for (xx = x; xx < x1; xx += step) {
+		if (xx >= 0) {
+			for (yy = y; yy < y1; yy += step) {
+				float t;
+				float f1;
+				float f2;
+				float f3;
+				float f4;
+				float v;
+				int y2;
+				int ym;
+				int i;
+				int j;
+				unsigned char* out;
+				i = 1;
+				ym = yy & mask;
 				out = base + (yy + 1) * w + xx;
-				idx = (yy & mask) * w + xx;
 				y2 = (yy + step) & mask;
-				f1 = base[idx];
+				f1 = base[ym * w + xx];
 				f2 = base[y2 * w + xx];
-				f3 = (base[(((yy & mask) + step) & mask) * w + xx] -
-					      base[((yy - step) & mask) * w + xx]);
-				f4 = (base[((y2 + step) & mask) * w + xx] -
-					      base[((y2 - step) & mask) * w + xx]);
+				f3 = (base[((ym + step) & mask) * w + xx] - base[((ym - step) & mask) * w + xx]);
+				f4 = (base[((y2 + step) & mask) * w + xx] - base[((y2 - step) & mask) * w + xx]);
 				t = inv;
 				j = yy + 1;
-				for (i = 1; i < step; i++) {
-					if (j >= w) {
-						break;
-					}
-					if (j >= 0) {
-						v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
-						*out = (int) v;
-					}
-					t += inv;
-					out += w;
-					j++;
+				if (i < step) {
+					do {
+						if (j >= w) {
+							break;
+						}
+						if (j >= 0) {
+							v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
+							*out = (int) v;
+						}
+						t += inv;
+						out += w;
+						i++;
+						j++;
+					} while (i < step);
 				}
-				yy += step;
 			}
 		}
-		xx += step;
 	}
-	y = MAX(y, 0);
-	if (y >= y1) {
+	ym = MAX(y, 0);
+	if (ym >= y1) {
 		return;
 	}
-	rowbase = y * w;
-	rows = y1 - y;
+	rowbase = ym * w;
+	rows = y1 - ym;
 	do {
+		float t;
+		float f1;
+		float f2;
+		float f3;
+		float f4;
+		float v;
+		int i;
+		int xm;
+		int x2;
 		xx = x;
-		while (xx < x1) {
-			y2 = (xx + step) & mask;
-			idx = xx & mask;
-			f1 = base[rowbase + idx];
-			f2 = base[rowbase + y2];
-			f3 = (base[rowbase + ((idx + step) & mask)] -
-				      base[rowbase + ((idx - step) & mask)]);
-			f4 = (base[rowbase + ((y2 + step) & mask)] -
-				      base[rowbase + ((y2 - step) & mask)]);
-			t = inv;
-			for (i = 1; i < step; i++) {
-				if (xx + i >= w) {
-					break;
+		if (xx < x1) {
+			do {
+				idx = xx;
+				xx += step;
+				xm = idx & mask;
+				x2 = xx & mask;
+				f1 = base[rowbase + xm];
+				f2 = base[rowbase + x2];
+				f3 = (base[rowbase + ((xm + step) & mask)] - base[rowbase + ((xm - step) & mask)]);
+				f4 = (base[rowbase + ((x2 + step) & mask)] - base[rowbase + ((x2 - step) & mask)]);
+				t = inv;
+				if (i < step) {
+					do {
+						if (idx + i >= w) {
+							break;
+						}
+						if (idx + i >= 0) {
+							v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
+							base[rowbase + i + idx] = (int) v;
+						}
+						t += inv;
+						i++;
+					} while (i < step);
 				}
-				if (xx + i >= 0) {
-					v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
-					base[rowbase + xx + i] = (int) v;
-				}
-				t += inv;
-			}
-			xx += step;
+			} while (xx < x1);
 		}
 		rowbase += w;
 		rows--;

@@ -87,13 +87,14 @@ int gm_GetMsgField(char*, char*);
 /* ADDRESS: GOLDDE 0x00550030 */
 void he_RunEinbruch(char* e)
 {
+	int* p;
 	int flag;
 	char* px;
 	OBJECT_INSTANCE* cnt2;
 	int num;
-	BUILDING_RECORD* pa;
-	int hits;
 	char* pb;
+	int hits;
+	BUILDING_RECORD* pa;
 	char* q;
 	char* pc;
 	float fv;
@@ -104,8 +105,8 @@ void he_RunEinbruch(char* e)
 	char b100[0x100];
 	char b400[0x400];
 
-	num = 0;
 	pc = 0;
+	num = 0;
 	hits = 0;
 	cnt2 = 0;
 	switch (((HE_ACTION_RECORD*) e)->f_70) {
@@ -115,23 +116,19 @@ void he_RunEinbruch(char* e)
 			((HE_ACTION_RECORD*) e)->f_70 = -1;
 			return;
 		}
-		{
-			int* p;
-
-			p = (int*) (e + 0x8c);
-			n = 8;
-			do {
-				if (*p != -1) {
-					o = gm_LookupEntityRecordById(*p);
-					if (o != 0) {
-						((void (*)(char*, int, int, int)) he_AssignActionSlot)((char *) pa, 0, o->entity_index.u16, e);
-						cm_SendCancelCharacterActions(*p);
-						ch_StartMovement(*p, pa->entity_id.s32, -1, 0, 1, "Einbruch");
-					}
+		p = (int*) (e + 0x8c);
+		n = 8;
+		do {
+			if (*p != -1) {
+				o = gm_LookupEntityRecordById(*p);
+				if (o != 0) {
+					((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) pa, 0, o->entity_index.u16, e);
+					cm_SendCancelCharacterActions(*p);
+					ch_StartMovement(*p, pa->entity_id.s32, -1, 0, 1, "Einbruch");
 				}
-				p++;
-			} while (--n);
-		}
+			}
+			p++;
+		} while (--n);
 		MSG_COPY(e + 0x52);
 		gm_AddTime(e + 0x52, 0, 4, 0);
 		((HE_ACTION_RECORD*) e)->f_70 = 1;
@@ -144,20 +141,21 @@ void he_RunEinbruch(char* e)
 		}
 		{
 			int* p;
+			int c;
 
 			p = (int*) (e + 0x8c);
-			for (num = 0; num < 8; num++) {
+			for (c = 0; c < 8; c++, p++) {
 				if (*p != -1) {
 					o = gm_LookupEntityRecordById(*p);
 					if (o != 0 && o->f_184.s32 != 0) {
-						if (gm_IsEntityAtBuilding((char *) o, (char *) pa) == 0) {
-							MSG_COPY(e + 0x52);
-							gm_AddTime(e + 0x52, 0, 4, 0);
+						if (gm_IsEntityAtBuilding((char*) o, (char*) pa) == 0) {
+							e += 0x52;
+							MSG_COPY(e);
+							gm_AddTime(e, 0, 4, 0);
 							return;
 						}
 					}
 				}
-				p++;
 			}
 		}
 		MSG_COPY(e + 0x52);
@@ -168,18 +166,24 @@ void he_RunEinbruch(char* e)
 		pa = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (pa != 0) {
 			s.obj = pa;
+			px = (char*) ((char*) &gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
 			s.radius = 5000.0f;
 			s.owner = e;
 			s.found = 0;
-			px = (char*) ((int) gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
 			if (he_DetectNearbyPatrolAction((int*) &s) != 0) {
-				((HE_ACTION_RECORD*) e)->f_b4.s32 = gm_TryRecordCrime(0x17, 1,
-				        *(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) e)->house * 0x21c),
-				        *(int*) (px + 4), pa->entity_id.s32);
-				((HE_ACTION_RECORD*) e)->f_b8 = *(int*) ((char*) s.found + 4);
-				((HE_ACTION_RECORD*) e)->f_bc = *(int*) ((char*) s.found + 0xb0);
+				q = (char*) s.found;
+				((HE_ACTION_RECORD*) e)->f_b4.s32 = gm_TryRecordCrime(
+					0x17,
+					1,
+					*(int*) ((char*) &gm_EntityIdField + ((HE_ACTION_RECORD*) e)->house * 0x21c),
+					*(int*) (px + 4),
+					pa->entity_id.s32
+				);
+				((HE_ACTION_RECORD*) e)->f_b8 = *(int*) (q + 4);
+				((HE_ACTION_RECORD*) e)->f_bc = *(int*) (q + 0xb0);
 				((HE_ACTION_RECORD*) e)->f_70 = 3;
-				MSG_COPY(e + 0x52);
+				e += 0x52;
+				MSG_COPY(e);
 				return;
 			}
 		}
@@ -202,7 +206,7 @@ void he_RunEinbruch(char* e)
 		if (((HE_ACTION_RECORD*) e)->f_b4.s32 == -1) {
 			goto fail;
 		}
-		px = (char*) ((int) gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
+		px = (char*) ((int) &gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
 		q = cm_GetCommandResult(((HE_ACTION_RECORD*) e)->f_b4.s32);
 		if (px != 0 && q != 0) {
 			cm_RequestLinkEvidence(*(int*) q, *(int*) (px + 4));
@@ -222,20 +226,18 @@ void he_RunEinbruch(char* e)
 		}
 		pa = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (pa != 0) {
-			pc = 0;
 			q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 			if (q != 0) {
-				pc = (char*) gm_LookupEntityRecordById(*(int*) (gm_EntityIdField + *(unsigned short*) (q + 0x27) * 0x21c));
+				pc = (char*) gm_LookupEntityRecordById(*(int*) ((char*) gm_EntityIdField +
+																*(unsigned short*) (q + 0x27) * 0x21c));
 			}
-			px = (char*) ((int) gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
+			px = (char*) ((char*) &gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
 			if (px != 0 && pc != 0) {
 				num = gm_ConvertUnitsToAmount((gm_RandomMod(0xc8) & 0xffff) + 0x226, (char) gm_ActiveTownIndex);
 				io_FormatTextBuffer(b200, 0x19ea, pa, num, *(unsigned short*) px);
-				he_PostEntityMessage(*(int*) (pc + 4), *(int*) (pc + 4), b200, 1, 0x5f0,
-				        "_NACHRICHTEN_HS_76");
+				he_PostEntityMessage(*(int*) (pc + 4), *(int*) (pc + 4), b200, 1, 0x5f0, "_NACHRICHTEN_HS_76");
 				io_FormatTextBuffer(b200, 0x19eb, pa, num);
-				he_PostEntityMessage(*(int*) (px + 4), *(int*) (px + 4), b200, 1, 0x5f0,
-				        "_NACHRICHTEN_HS_77");
+				he_PostEntityMessage(*(int*) (px + 4), *(int*) (px + 4), b200, 1, 0x5f0, "_NACHRICHTEN_HS_77");
 				cm_RequestTransferCurrencyNoKill(*(int*) (pc + 4), *(int*) (px + 4), gm_ActiveTownIndex, num);
 			}
 			q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_bc);
@@ -271,8 +273,7 @@ void he_RunEinbruch(char* e)
 				do {
 					if (*p != -1) {
 						cm_SendCancelCharacterActions(*p);
-						ch_StartMovement(*p, *(int*) (q + 1), *(int*) (pc + 2), 0,
-						        0, "Entdeckt");
+						ch_StartMovement(*p, *(int*) (q + 1), *(int*) (pc + 2), 0, 0, "Entdeckt");
 					}
 					p++;
 				} while (--n);
@@ -284,19 +285,20 @@ void he_RunEinbruch(char* e)
 		pa = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		pb = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 		if (pb != 0) {
-			pc = (char*) gm_LookupEntityRecordById(*(int*) (gm_EntityIdField + *(unsigned short*) (pb + 0x27) * 0x21c));
+			pc = (char*) gm_LookupEntityRecordById(*(int*) ((char*) gm_EntityIdField +
+															*(unsigned short*) (pb + 0x27) * 0x21c));
 		}
 		if (pa == 0 || pc == 0) {
 			goto fail;
 		}
-		px = (char*) ((int) gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
+		px = (char*) ((char*) &gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
 		if (px == 0) {
 			((HE_ACTION_RECORD*) e)->f_70 = -1;
 			return;
 		}
 		if (pb != 0) {
 			q = (char*) gm_SetupEntityQuery(pb);
-			num = gm_QueryEntities(*(int*) (pb + 0x5d), 2, 6, 0, 0x116);
+			hits = gm_QueryEntities(*(int*) (pb + 0x5d), 2, 6, 0, 0x116);
 			{
 				int* p;
 
@@ -307,10 +309,9 @@ void he_RunEinbruch(char* e)
 						o = gm_LookupEntityRecordById(*p);
 						if (o != 0) {
 							cm_SendCancelCharacterActions(*p);
-							ch_StartMovement(*p, *(int*) (pb + 1), *(int*) (q + 2), 0,
-							        0, "Einbruch");
+							ch_StartMovement(*p, *(int*) (pb + 1), *(int*) (q + 2), 0, 0, "Einbruch");
 							hits++;
-							gm_GetScaledEntitySkill((char *) o, 2);
+							gm_GetScaledEntitySkill((char*) o, 2);
 							((void (*)(char*, int, int, int)) he_AssignActionSlot)(pb, 0, o->entity_index.u16, 0);
 						}
 					}
@@ -319,52 +320,56 @@ void he_RunEinbruch(char* e)
 			}
 			cnt2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (pb + 0x5d), 1, 0, 0xca);
 			if (cnt2 != 0) {
-				while (*(int*) (((char *) cnt2) + 0x2a) != pa->entity_id.s32) {
-					cnt2 = gm_NextEntityQueryMatch();
-					if (cnt2 == 0) {
+				OBJECT_INSTANCE* it;
+
+				it = cnt2;
+				do {
+					if (*(int*) (((char*) it) + 0x2a) == pa->entity_id.s32) {
 						break;
 					}
-				}
+					it = gm_NextEntityQueryMatch();
+					cnt2 = it;
+				} while (it != 0);
 			}
-			if (cnt2 == 0) {
-				fv = 0.001f;
-			} else {
-				num = cnt2->f_37;
-				fv = (float) num * 0.01;
-				if (0.001f > fv) {
+			if (cnt2 != 0) {
+				n = cnt2->f_37;
+				fv = (float) n * 0.01;
+				if (fv < 0.001f) {
 					fv = 0.001f;
 				}
 			}
-			num = gm_GetBuildingTechEffect((char *) pa, 7, 1);
-			*(float*) &num = (float) num * flt_0_01;
-			fv = fv - *(float*) &num * dbl_0_35;
-			if (fv > gm_RandomFloat01()) {
-				flag = 1;
-			} else {
-				flag = 0;
+			else {
+				fv = 0.001f;
 			}
+			px = (char*) ((char*) &gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
+			num = gm_GetBuildingTechEffect((char*) pa, 7, 1);
+			*(float*) &num = (float) num * flt_0_01;
+			flag = gm_RandomFloat01() < (fv - *(float*) &num * dbl_0_35);
 		}
-		if (he_HasNoActiveAction0x62((char *) pa) == 0) {
+		else {
 			flag = 0;
 		}
-		gm_TryRecordCrime(0x17, 1,
-		        *(int*) (gm_EntityIdField + *(unsigned short*) (pb + 0x27) * 0x21c),
-		        *(int*) (px + 4), pa->entity_id.s32);
+		if (he_HasNoActiveAction0x62((char*) pa) == 0) {
+			flag = 0;
+		}
+		gm_TryRecordCrime(
+			0x17,
+			1,
+			*(int*) ((char*) gm_EntityIdField + *(unsigned short*) (pb + 0x27) * 0x21c),
+			*(int*) (px + 4),
+			pa->entity_id.s32
+		);
 		if (flag != 0) {
-			memset(b400, 0, 0x400);
 			b400[0] = str_empty;
-		}
-		pa = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
-		if (pa == 0) {
-			goto after;
-		}
-		if (flag != 0) {
+			memset(b400 + 1, 0, 0x3ff);
+			pa = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
+			if (pa == 0) {
+				goto loot;
+			}
 			num = gm_QueryEntities(pa->f_5d.s32, 2, 6, 0, 0x2a);
-			gm_EvalEntityInventoryValue((char *) pa, (int*) &cnt2);
-			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f
-			        + 1.0) * (float) (int) cnt2);
-			num = (((float) gm_GetBuildingTechEffect((char *) pa, 7, 1) * 0.0025f
-			        + 1.0f) * (float) hits);
+			gm_EvalEntityInventoryValue((char*) pa, (int*) &cnt2);
+			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) (int) cnt2);
+			num = (((float) gm_GetBuildingTechEffect((char*) pa, 7, 1) * 0.0025f + 1.0f) * (float) hits);
 			num = num < 0 ? 0 : num;
 			io_FormatTextBuffer(b400, EINBRUCH_AMOUNT_FORMAT, num);
 			strcat(b400, b100);
@@ -372,55 +377,76 @@ void he_RunEinbruch(char* e)
 			cm_BeginPacketFieldDelta(pb, *(int*) (pb + 1));
 			cm_AppendPacketFieldValue(4, 1, 0x69, &flag);
 			cm_RequestChangeAttribute();
-		} else {
+		}
+		else {
 			pa = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			if (pa == 0) {
 				goto after;
 			}
 			if (pc[2] == 6 || pc[2] == 7) {
 				io_FormatTextBuffer(b200, 0x19e7, 0x19c1, *(unsigned short*) px, pa);
-				he_MessageBoxQuickjump(*(int*) (pc + 4), *(int*) (pc + 4), b200, 1, 0x5f0,
-				        pa->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_75");
+				he_MessageBoxQuickjump(
+					*(int*) (pc + 4),
+					*(int*) (pc + 4),
+					b200,
+					1,
+					0x5f0,
+					pa->entity_id.s32,
+					-1,
+					0,
+					"_NACHRICHTEN_HS_75"
+				);
 			}
 			if (px[2] == 6 || px[2] == 7) {
 				io_FormatTextBuffer(b200, 0x19e9, pa);
-				he_MessageBoxQuickjump(*(int*) (px + 4), *(int*) (px + 4), b200, 1, 0x5f0,
-				        pa->entity_id.s32, -1, 0, 0);
+				he_MessageBoxQuickjump(*(int*) (px + 4), *(int*) (px + 4), b200, 1, 0x5f0, pa->entity_id.s32, -1, 0, 0);
 			}
+			goto after;
 		}
+	loot:
 		if (cnt2 != 0) {
 			if (num != 0) {
-				cnt2 = (OBJECT_INSTANCE*) gm_QueryEntities(cnt2->children, 1, 5);
-				while (cnt2 != 0) {
-					unsigned short r;
+				o = (ENTITY_SLOT*) gm_QueryEntities(cnt2->children, 1, 5);
+				if (o != 0) {
+					do {
+						unsigned short r;
 
-					r = gm_RandomMod(0x64) & 0xffff;
-					if (r > 0x32 && cnt2->type.u16 != 0x1c7
-					        && cnt2->type.u16 != 0x1c4
-					        && cnt2->type.u16 != 0x1c5
-					        && cnt2->type.u16 != 0x1c6
-					        && cnt2->type.u16 != 0x2af
-					        && cnt2->type.u16 != 0x2b0
-					        && cnt2->type.u16 != 0x1c1
-					        && cnt2->type.u16 != 0x1c2
-					        && cnt2->type.u16 != 0x1c3) {
-						num = ((float) gm_GetMsgField((char *) pa, (char *) cnt2)
-						        * ((float) hits * 0.1));
-						if (num < 1) {
-							num = 1;
+						r = gm_RandomMod(0x64) & 0xffff;
+						if (r > 0x32 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x1c7 &&
+							((OBJECT_INSTANCE*) o)->type.u16 != 0x1c4 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x1c5 &&
+							((OBJECT_INSTANCE*) o)->type.u16 != 0x1c6 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x2af &&
+							((OBJECT_INSTANCE*) o)->type.u16 != 0x2b0 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x1c1 &&
+							((OBJECT_INSTANCE*) o)->type.u16 != 0x1c2 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x1c3) {
+							num = ((float) gm_GetMsgField((char*) pa, (char*) o) * ((float) hits * 0.1));
+							if (num < 1) {
+								num = 1;
+							}
+							sprintf(
+								b100,
+								"%i %s$A",
+								num,
+								*(char**) (((OBJECT_INSTANCE*) o)->type.u16 * 8 + (int) d2_ObjektNameTable)
+							);
+							strcat(b400, b100);
+							cm_SendSellObjekt(
+								*(int*) (pb + 2),
+								*(int*) (q + 2),
+								((OBJECT_INSTANCE*) o)->type.u16,
+								((OBJECT_INSTANCE*) o)->entity_id.s32,
+								(unsigned char) gm_ActiveTownIndex
+							);
+							flag =
+								(gm_GetSeasonPrice(
+									 ((OBJECT_INSTANCE*) o)->type.u16,
+									 (unsigned char) gm_ActiveTownIndex
+								 ) * (float) num +
+								 (float) flag);
 						}
-						sprintf(b100, "%i %s$A", num,
-						        *(char**) (cnt2->type.u16 * 8 + (int) d2_ObjektNameTable));
-						strcat(b400, b100);
-						cm_SendSellObjekt(*(int*) (pb + 2), *(int*) (q + 2),
-						        cnt2->type.u16, cnt2->entity_id.s32,
-						        (char) gm_ActiveTownIndex);
-						flag = (gm_GetSeasonPrice(cnt2->type.u16,
-						        (char) gm_ActiveTownIndex) * (float) num + (float) flag);
-					}
-					cnt2 = gm_NextEntityQueryMatch();
+						o = (ENTITY_SLOT*) gm_NextEntityQueryMatch();
+					} while (o != 0);
 				}
-			} else {
+			}
+			else {
 				strcpy(b400, *(char**) EINBRUCH_EMPTY_LOOT_TEXT);
 			}
 		}
@@ -432,13 +458,31 @@ void he_RunEinbruch(char* e)
 		if (pc[2] == 6 || pc[2] == 7) {
 			io_FormatTextBuffer(b200, 0x19e6, 0x19c1, *(unsigned short*) px, pa);
 			strcat(b200, b400);
-			he_MessageBoxQuickjump(*(int*) (pc + 4), *(int*) (pc + 4), b200, 1, 0x5f0,
-			        pa->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_74");
+			he_MessageBoxQuickjump(
+				*(int*) (pc + 4),
+				*(int*) (pc + 4),
+				b200,
+				1,
+				0x5f0,
+				pa->entity_id.s32,
+				-1,
+				0,
+				"_NACHRICHTEN_HS_74"
+			);
 		}
 		if (px[2] == 6 || px[2] == 7) {
 			io_FormatTextBuffer(b200, 0x19e8, pa, flag);
-			he_MessageBoxQuickjump(*(int*) (px + 4), *(int*) (px + 4), b200, 0, 0x5f0,
-			        pa->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_27");
+			he_MessageBoxQuickjump(
+				*(int*) (px + 4),
+				*(int*) (px + 4),
+				b200,
+				0,
+				0x5f0,
+				pa->entity_id.s32,
+				-1,
+				0,
+				"_NACHRICHTEN_HS_27"
+			);
 		}
 	after:
 		if (cnt2 != 0) {
@@ -468,9 +512,9 @@ void he_RunEinbruch(char* e)
 					if (o != 0) {
 						cm_SendCancelCharacterActions(*p);
 						if (pb != 0 && px != 0) {
-							ch_StartMovement(*p, *(int*) (pb + 1), *(int*) (px + 2), 0,
-							        0, "Einbruch");
-						} else {
+							ch_StartMovement(*p, *(int*) (pb + 1), *(int*) (px + 2), 0, 0, "Einbruch");
+						}
+						else {
 							ch_StartMovement(*p, -1, -1, 0, 0, "Einbruch");
 						}
 						((void (*)(char*, int, int, int)) he_AssignActionSlot)(0, 0, o->entity_index.u16, 0);

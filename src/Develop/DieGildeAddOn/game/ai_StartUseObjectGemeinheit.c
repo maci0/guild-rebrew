@@ -47,15 +47,15 @@ int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out
 {
 	Slot slot[12];
 	Counts cnt;
-	Msg a;
-	Msg b;
-	unsigned int colors[2];
-	unsigned short ids[2];
-	F8 f;
 	Slot* sv;
+	Msg a;
+	unsigned int colors[2];
+	Msg b;
+	F8 f;
+	unsigned short ids[2];
+	int found;
 	int k;
 	int ncolors;
-	int found;
 	int r;
 	int i;
 
@@ -94,42 +94,47 @@ int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out
 		while (slot[i].a != 0) {
 			i = (i + 1) % 12;
 		}
-		a.type = 2;
+		r = *(int*) (e + 4);
 		a.a = slot[i].id;
 		a.b = 1;
+		b.b = 1;
+		a.type = 2;
 		a.f = 0.05f;
 		b.type = 7;
-		b.a = *(int*) (e + 4);
-		b.b = 1;
-		r = ai_SelectBestMethod(k, *(unsigned short*) e, 2, &a, &b);
-		if (r == 0) {
-			return 0;
-		}
-		*out1 = a;
-		*out2 = b;
-		return r;
+		b.a = r;
+		goto sel2;
 	}
 	if (cnt.free == 0) {
 		return 0;
 	}
 occupied:
-	i = (unsigned short) gm_RandomMod(0xc);
-	while (slot[i].a < 1) {
-		i = (i + 1) % 12;
+	i = (ids[0] = gm_RandomMod(0xc), ids[0]);
+	if (slot[i].a >= 1) {
+		goto occdone;
 	}
+occagain:
+	i = (i + 1) % 12;
+	if (slot[i].a < 1) {
+		goto occagain;
+	}
+occdone:
 	a.type = 1;
 	a.b = 1;
-	a.a = slot[i].b;
 	a.f = 0.05f;
+	a.a = slot[i].b;
 	sv = &slot[i];
 	if (sv->id != 0x169 && sv->id != 0x16d) {
 		ncolors = 1;
 		if (sv->id == 0x29a) {
-			colors[0] = 0xf00d00;
-		} else {
-			colors[0] = 0xf00500;
+			goto cred;
 		}
-	} else {
+		colors[0] = 0xf00500;
+		goto cdone;
+	cred:
+		colors[0] = 0xf00d00;
+	cdone:;
+	}
+	else {
 		ncolors = 2;
 		colors[0] = 0xf00500;
 		colors[1] = 0xf00500;
@@ -141,15 +146,17 @@ occupied:
 		f.mask = 0xa07c4390;
 		f.b = 1;
 		found = -1;
-		if (ai_FeudTargetEntity == 0 ||
-			(((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found), found == -1)) {
-			if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)) ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
+		if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)
+										 ) ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
+										 found == -1)) {
+			if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)
+				) ai_FindEntityInFavorRange)(e, 6, f, 0, (gm_RandomMod(0x40) & 0xffff), &found) == 0) {
 				return 0;
 			}
 		}
-	} else {
-		if (ai_SelectRankedCandidates(e, ncolors, colors, 0,
-			(gm_RandomMod(0x40) & 0xffff), ids) == 0) {
+	}
+	else {
+		if (ai_SelectRankedCandidates(e, ncolors, colors, 0, (gm_RandomMod(0x40) & 0xffff), ids) == 0) {
 			return 0;
 		}
 	}
@@ -169,13 +176,14 @@ occupied:
 	case 0x29a:
 	case 0x29c:
 		b.type = 7;
-		b.a = *(int*) (gm_EntityIdField + (ids[0] & 0xffff) * 540);
 		b.b = -1;
+		b.a = *(int*) (gm_EntityIdField + (ids[0] & 0xffff) * 540);
 		break;
 	case 0x177:
 		b.type = 4;
-		b.a = *(int*) (*(char**) (gm_EntityIdField + (ids[0] & 0xffff) * 540 + 0x16c) + 1);
+		found = *(int*) (*(char**) (gm_EntityIdField + (ids[0] & 0xffff) * 540 + 0x16c) + 1);
 		b.b = -1;
+		b.a = found;
 		break;
 	case 0x178:
 		b.type = 4;
@@ -188,11 +196,19 @@ occupied:
 	b.d = 0x21;
 	r = 0x21;
 	if (i > 1) {
-		r = ai_SelectBestMethod(k, *(unsigned short*) e, 4, &a, &b);
-		if (r == 0) {
-			return 0;
-		}
+		goto sel4;
 	}
+	goto copyout;
+sel2:
+	r = ai_SelectBestMethod(k, *(unsigned short*) e, 2, &a, &b);
+	goto selcheck;
+sel4:
+	r = ai_SelectBestMethod(k, *(unsigned short*) e, 4, &a, &b);
+selcheck:
+	if (r == 0) {
+		return 0;
+	}
+copyout:
 	*out1 = a;
 	*out2 = b;
 	return r;

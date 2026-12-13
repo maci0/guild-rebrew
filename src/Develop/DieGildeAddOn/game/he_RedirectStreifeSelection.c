@@ -42,27 +42,29 @@ void cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
 void he_RedirectStreifeSelection(void)
 {
 	STREIFE_REDIRECT_MSG msg;
-	int* cursor;
-	char* row;
-	char* hit;
-	char* p;
-	OBJECT_INSTANCE* r;
-	int count;
-	int first;
-	int state;
 	int done;
-	int g;
+	int state;
+	int first;
+	register int g;
+	register char* hit;
+	register char* row;
+	int* cursor;
+	int count;
+	register OBJECT_INSTANCE* r;
 	int i;
+	register int rowId;
+	int rowField;
 
 	g = he_StreifeTargetGroup;
-	cursor = msg.ids;
 	count = 0;
 	done = 0;
 	state = 0;
 	hit = 0;
 	first = 0;
 	msg.kind = 0;
-	for (row = (char*) STREIFE_SELECTION_BEGIN; (int) row < STREIFE_SELECTION_END; row += 0x21c) {
+	cursor = msg.ids;
+	row = (char*) STREIFE_SELECTION_BEGIN;
+	do {
 		if (done != 0) {
 			break;
 		}
@@ -70,35 +72,38 @@ void he_RedirectStreifeSelection(void)
 			continue;
 		}
 		if (state == 0) {
-			p = *(char**) (row + 0x10);
-			if (p == 0 || *(int*) row == 0) {
+			if (*(char**) (row + 0x10) == 0) {
+				goto next;
+			}
+			rowField = *(int*) row;
+			if (rowField == 0) {
 				goto next;
 			}
 			state = 0x43;
-			hit = p;
-			if (*p != 'C') {
+			hit = *(char**) (row + 0x10);
+			if (*hit != 'C') {
 				goto next;
 			}
-			if (*(int*) row != g) {
+			if (rowField != g) {
 				msg.kind = 'C';
 				msg.flag36 = 2;
-				first = *(int*) row;
+				first = rowField;
 				cursor++;
 				msg.owner = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				msg.v58 = *(int*) (g + 1);
-				msg.v5c = *(int*) (*(int*) row + 1);
-				cursor[-1] = *(int*) (row - 0x168);
+				msg.v5c = *(int*) (first + 1);
+				rowId = *(int*) (row - 0x168);
+				cursor[-1] = rowId;
 				count++;
 				if (count < 4) {
-					for (i = 0; i < 4 - count; i++) {
-						cursor[i] = -1;
+					for (i = count; i < 4; i++) {
+						cursor[i - count] = -1;
 					}
 				}
 				for (i = 0; i < 4; i++) {
-					if (*(int*) (hit + 0xc4 + i * 4) == *(int*) (row - 0x168)) {
+					if (*(int*) (hit + 0xc4 + i * 4) == rowId) {
 						*(int*) (hit + 0xc4 + i * 4) = -1;
-						g = he_StreifeTargetGroup;
-						break;
+						goto state0_tail;
 					}
 				}
 				goto next;
@@ -110,20 +115,25 @@ void he_RedirectStreifeSelection(void)
 					break;
 				}
 			}
-			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
+			i = *(unsigned short*) (row - 0x16c);
+			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, i, 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
 			ch_StartMovement(*(int*) (row - 0x168), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
+		state0_tail:
 			g = he_StreifeTargetGroup;
-		} else {
+		}
+		else {
 			if (state != 0x43 || *(int*) row != first || *(char**) (row + 0x10) != hit) {
 				goto next;
 			}
-			if (*(int*) row != g) {
-				*cursor = *(int*) (row - 0x168);
+			rowField = *(int*) row;
+			if (rowField != g) {
+				rowId = *(int*) (row - 0x168);
+				*cursor = rowId;
 				count++;
 				cursor++;
 				for (i = 0; i < 4; i++) {
-					if (*(int*) (hit + 0xc4 + i * 4) == *(int*) (row - 0x168)) {
+					if (*(int*) (hit + 0xc4 + i * 4) == rowId) {
 						*(int*) (hit + 0xc4 + i * 4) = -1;
 						g = he_StreifeTargetGroup;
 						break;
@@ -141,14 +151,15 @@ void he_RedirectStreifeSelection(void)
 					break;
 				}
 			}
-			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
+			i = *(unsigned short*) (row - 0x16c);
+			((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) he_StreifeTargetGroup, 0, i, 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
 			ch_StartMovement(*(int*) (row - 0x168), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
-			g = he_StreifeTargetGroup;
 		}
 	next:
 		row[0x1c] = 0;
-	}
+		row += 0x21c;
+	} while ((int) row < (int) STREIFE_SELECTION_END);
 	if (hit != 0) {
 		cm_SendSetHE(((HE_ACTION_RECORD*) hit)->f_70, hit);
 	}

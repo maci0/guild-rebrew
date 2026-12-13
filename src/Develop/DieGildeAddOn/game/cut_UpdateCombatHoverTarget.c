@@ -30,7 +30,7 @@ int* gm_GetEquippedCombatGear(int);
 /* ADDRESS: GOLDDE 0x004bd9c0 */
 void cut_UpdateCombatHoverTarget(void)
 {
-	float buf[3];
+	float buf[4];
 	char* obj;
 	int* rec;
 	int* meta;
@@ -48,49 +48,62 @@ void cut_UpdateCombatHoverTarget(void)
 	i = 0;
 	*(int*) &d2_HoveredSceneObject = 0;
 	d2_CursorStateId = 0;
-	if (*&io_ActiveCursorX > 0 && *&io_ActiveCursorX < SCREEN_W
-		&& *&io_ActiveCursorY > 0 && *&io_ActiveCursorY < SCREEN_H
-		&& d2_CurrentElementId == -1) {
-		*(int*) &d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(*&io_ActiveCursorX, *&io_ActiveCursorY, 0x40, 1);
+	if (*&io_ActiveCursorX > 0 && *&io_ActiveCursorX < SCREEN_W && *&io_ActiveCursorY > 0 &&
+		*&io_ActiveCursorY < SCREEN_H && d2_CurrentElementId == -1) {
+		*(int*) &d2_HoveredSceneObject =
+			d3_FindSceneObjectAtScreenPoint(*&io_ActiveCursorX, *&io_ActiveCursorY, 0x40, 1);
 		if (*(int*) &d2_HoveredSceneObject == 0 && *(int*) ADDR_772EB8 != 0) {
-			if ((d3sm_RaycastScreenPoint(sceneObj, *&io_ActiveCursorX + 0x1a, *&io_ActiveCursorY + 0x1a, &x, &y) & 0xff) != 0xffffffff) {
+			if ((d3sm_RaycastScreenPoint(sceneObj, *&io_ActiveCursorX + 0x1a, *&io_ActiveCursorY + 0x1a, &x, &y) & 0xff
+				) != 0xffffffff) {
 				d3_GridPointToWorld(sceneObj, x, y, buf);
 				buf[1] = buf[1] + *(float*) ADDR_6640CC;
 				d2_CursorStateId = 0;
 			}
-		} else {
+		}
+		else {
 			same = *(int*) ADDR_772EA0;
 			if (same != 0) {
 				d3_SetObjectVisible(same, 0);
 			}
 		}
-		if (*(int*) &d2_HoveredSceneObject == 0) {
-			goto no_hover;
-		}
-	} else {
-no_hover:
+	}
+	if (*(int*) &d2_HoveredSceneObject == 0) {
 		*(int*) ADDR_772E90 = 0;
 		*(int*) &sv_HoveredCharacter = 0;
 		return;
 	}
-
 	count = 0;
 	for (rec = (int*) &ch_ContextCharacters; (int) rec < (int) &ch_ContextCharacters[31]; rec++) {
 		i = *rec;
 		if (i != 0 && *(char*) (i + 0x188) != 0) {
-			if ((gm_GetEntityControlMask(*cut_ActivePlayerEntity, i) & 0x800) != 0
-				&& io_RightShiftKeyDown == 0) {
+			if ((gm_GetEntityControlMask(*cut_ActivePlayerEntity, i) & 0x800) != 0 && io_RightShiftKeyDown == 0) {
 				kind = 0;
 				meta = gm_GetEquippedCombatGear(i);
 				if (meta != 0) {
-					if (*meta == 0x160) code = 0x18;
-					else if (*meta == 0x174) code = 0x19;
-					else if (*meta == 0x16e) code = 0x1e;
-					else if (*meta == 0x154) code = 0x1a;
-					else if (*meta == 0x158) code = 0x1f;
-					else if (*meta == 0x15e) code = 0x21;
-					else if (*meta == 0x156) code = 0x23;
-					else if (*meta == 0x176) code = 0x25;
+					if (*meta == 0x160) {
+						code = 0x18;
+					}
+					else if (*meta == 0x174) {
+						code = 0x19;
+					}
+					else if (*meta == 0x16e) {
+						code = 0x1e;
+					}
+					else if (*meta == 0x154) {
+						code = 0x1a;
+					}
+					else if (*meta == 0x158) {
+						code = 0x1f;
+					}
+					else if (*meta == 0x15e) {
+						code = 0x21;
+					}
+					else if (*meta == 0x156) {
+						code = 0x23;
+					}
+					else if (*meta == 0x176) {
+						code = 0x25;
+					}
 				}
 				count += 1;
 			}
@@ -106,30 +119,26 @@ no_hover:
 	obj = (char*) *(int*) &d2_HoveredSceneObject;
 	if (strcmp(obj, "sp_ESCAPE") == 0 && count != 0) {
 		d2_CursorStateId = 0x1c;
-		*(int*) ADDR_772E90 = *(int*) &d2_HoveredSceneObject;
-		return;
 	}
-	if (strncmp((char*) *(int*) &d2_HoveredSceneObject, "sp_CONQUER", 10) == 0 && count != 0) {
+	else if (strncmp((char*) *(int*) &d2_HoveredSceneObject, "sp_CONQUER", 10) == 0 && count != 0) {
 		d2_CursorStateId = 0x1b;
-		*(int*) ADDR_772E90 = *(int*) &d2_HoveredSceneObject;
-		return;
 	}
-	if (strncmp((char*) *(int*) &d2_HoveredSceneObject, "WARE", 4) == 0 && count != 0) {
+	else if (strncmp((char*) *(int*) &d2_HoveredSceneObject, "WARE", 4) == 0 && count != 0) {
 		d2_CursorStateId = 0xe;
-		*(int*) ADDR_772E90 = *(int*) &d2_HoveredSceneObject;
-		return;
 	}
-	if (*(int*) (*(int*) &d2_HoveredSceneObject + 0x220) == 2 && count != 0) {
-		sceneObj = *(unsigned int*) (*(int*) &d2_HoveredSceneObject + HOVER_ENTITY_OFF);
-		if ((gm_GetEntityControlMask(*cut_ActivePlayerEntity, sceneObj) & 0x800) == 0
-			|| io_RightShiftKeyDown != 0) {
+	else if (*(int*) (*(int*) &d2_HoveredSceneObject + 0x220) == 2 && count != 0) {
+		if ((gm_GetEntityControlMask(
+				 *cut_ActivePlayerEntity,
+				 *(int*) (*(int*) &d2_HoveredSceneObject + HOVER_ENTITY_OFF)
+			 ) &
+			 0x800) == 0 ||
+			io_RightShiftKeyDown != 0) {
 			d2_CursorStateId = code;
-			*(int*) ADDR_772E90 = *(int*) &d2_HoveredSceneObject;
-			return;
 		}
 	}
 	else {
 		d2_CursorStateId = 0;
 	}
-	*(int*) ADDR_772E90 = *(int*) &d2_HoveredSceneObject;
+	sceneObj = *(unsigned int*) &d2_HoveredSceneObject;
+	*(int*) ADDR_772E90 = sceneObj;
 }

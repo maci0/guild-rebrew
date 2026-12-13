@@ -39818,3 +39818,9 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 ## 2026-12-13 — refresh coverage graphics
 
 - Decision owner: user. Regenerated six tracked SVGs from current Rebrew metadata after the Gold inventory fix. All six parse as SVG and the diff passes whitespace checks.
+
+## 2026-12-13 — integrate loop shard rebuild gains
+
+- Decision owner: user. Reviewed 462 function rewrites from 50 shard branches against `bfc33a8ae`. Kept 232 rewrites in 227 files. Preserved existing names and bindings and excluded conflicting, regressing, unlinked, or unverified operand changes.
+- Evidence: 772 native comparisons per pass across Gold, Gold TL, and German Gold. Retained files gained 155,049 matching bytes in aggregate. 153 stored verdicts rose and none fell.
+- Verification: both English clients linked with unchanged imports. The rebuilt server matches its reference byte for byte. All 270 tests pass and strict lint reports zero warnings and errors on all five targets. Rechecked both native mipmap fills and refreshed their assembly evidence.

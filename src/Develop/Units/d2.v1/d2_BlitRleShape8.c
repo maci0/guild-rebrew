@@ -4,64 +4,72 @@ extern int d2_RenderSurfaceWidth;
 void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
-	short sw;
-	unsigned short sh;
 	int clipTop;
 	int over;
 	unsigned int rows;
-	int* src;
+	char* src;
 	char* dst;
+	unsigned short* sdst;
+	unsigned short* ssrc;
 	int spans;
 	unsigned int cnt;
 	unsigned int words;
 	int adj;
+	int curY;
+	int bottom;
 
-	sh = ((unsigned short*) shape)[5];
-	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	src = (char*) shape;
+	curY = y;
+	bottom = curY + ((unsigned short*) src)[5];
+	if (bottom <= *(int*) 0x6f045c || curY >= *(int*) 0x5fed60) {
 		return;
 	}
-	sw = ((short*) shape)[3];
 	pitch = d2_RenderSurfaceWidth;
-	adj = pitch - (int) sw;
-	*(unsigned int*) 0xf8a118 = (unsigned int) sh;
+	adj = pitch - ((unsigned short*) src)[3];
+	*(unsigned int*) 0xf8a118 = ((unsigned short*) src)[5];
 	*(int*) 0x5feee0 = 0x32;
-	clipTop = *(int*) 0x6f045c - y;
+	dst = (char*) dstBase + x;
+	clipTop = *(int*) 0x6f045c - curY;
 	if (clipTop > 0) {
-		*(int*) 0x5feee0 = *(int*) ((char*) shape + ((unsigned short*) shape)[0x15] + clipTop * 4);
+		*(int*) 0x5feee0 = *(int*) (src + ((unsigned short*) src)[0x15] + clipTop * 4);
 		*(unsigned int*) 0xf8a118 -= (unsigned int) clipTop;
-		y = *(int*) 0x6f045c;
+		curY = *(int*) 0x6f045c;
 	}
-	over = y + (int) sh - *(int*) 0x5fed60;
+	bottom = curY + ((unsigned short*) src)[5];
+	over = bottom - *(int*) 0x5fed60;
 	if (over > 0) {
 		*(unsigned int*) 0xf8a118 -= (unsigned int) over;
 	}
-	dst = (char*) dstBase + x;
-	dst += d2_RenderSurfaceWidth * (unsigned int) y;
+	dst += (unsigned int) d2_RenderSurfaceWidth * (unsigned int) curY;
 	rows = *(unsigned int*) 0xf8a118;
 	if (rows == 0) {
 		return;
 	}
-	*(unsigned short*) 0x6f044c = (unsigned short) sw;
-	*(unsigned short*) 0x6f044e = sh;
-	src = (int*) ((char*) shape + *(int*) 0x5feee0);
+	*(unsigned short*) 0x6f044c = ((unsigned short*) src)[3];
+	*(unsigned short*) 0x6f044e = ((unsigned short*) src)[5];
+	src += *(int*) 0x5feee0;
 	do {
-		spans = *src++;
+		spans = *(int*) src;
+		src += 4;
 		do {
-			dst += src[0];
-			cnt = src[1];
-			src += 2;
+			dst += *(int*) src;
+			cnt = *(unsigned int*) (src + 4);
+			src += 8;
 			if (cnt != 0) {
-				if (cnt & 1U) {
-					*dst++ = *(char*) src;
-					src = (int*) ((char*) src + 1);
+				if ((cnt & 1U) != 0) {
+					*dst++ = *src;
+					src++;
 				}
 				words = cnt >> 1;
-				while (words != 0) {
-					*(unsigned short*) dst = *(unsigned short*) src;
-					dst += 2;
-					src = (int*) ((char*) src + 2);
-					words--;
+				sdst = (unsigned short*) dst;
+				ssrc = (unsigned short*) src;
+				if (words != 0) {
+					do {
+						*sdst++ = *ssrc++;
+					} while (--words != 0);
 				}
+				dst = (char*) sdst;
+				src = (char*) ssrc;
 			}
 		} while (--spans != 0);
 		dst += adj;

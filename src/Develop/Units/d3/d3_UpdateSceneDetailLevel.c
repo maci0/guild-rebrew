@@ -12,38 +12,50 @@ void d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 	int unit;
 
 	unit = 0;
-	if (scene == 0)
+	if (scene == 0) {
 		return;
+	}
 	al = *(unsigned char*) (scene + 0x8036);
 	oldmode = (al >> 2) & 7;
 	if (d3_CurrentContextIndex == 0) {
-		if (*(int*) scene == 0x40 || d2_CityMapWidth >= 0x780) {
-			al = ((al & 0xe7) | 4);
-			*(unsigned char*) (scene + 0x8036) = al;
-			d3_FloorDetailStep = 1;
-			unit = 1;
-		} else if (d3_TerrainDetailSetting == 0) {
-			al = ((al & 0xf3) | 0x10);
-			*(unsigned char*) (scene + 0x8036) = al;
-			d3_FloorDetailStep = 4;
-			unit = 4;
-		} else if (d3_TerrainDetailSetting == 1) {
-			al = ((al & 0xeb) | 8);
-			*(unsigned char*) (scene + 0x8036) = al;
-			d3_FloorDetailStep = 2;
-			unit = 2;
-		} else if (d3_TerrainDetailSetting == 2) {
+		if (*(int*) scene == 0x40) {
 			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
 			d3_FloorDetailStep = 1;
 			unit = 1;
 		}
-	} else {
+		else if (d2_CityMapWidth >= 0x780) {
+			al = ((al & 0xe7) | 4);
+			*(unsigned char*) (scene + 0x8036) = al;
+			d3_FloorDetailStep = 1;
+			unit = 1;
+		}
+		else if (d3_TerrainDetailSetting == 0) {
+			al = ((al & 0xf3) | 0x10);
+			*(unsigned char*) (scene + 0x8036) = al;
+			d3_FloorDetailStep = 4;
+			unit = 4;
+		}
+		else if (d3_TerrainDetailSetting == 1) {
+			al = ((al & 0xeb) | 8);
+			*(unsigned char*) (scene + 0x8036) = al;
+			d3_FloorDetailStep = 2;
+			unit = 2;
+		}
+		else if (d3_TerrainDetailSetting == 2) {
+			al = ((al & 0xe7) | 4);
+			*(unsigned char*) (scene + 0x8036) = al;
+			d3_FloorDetailStep = 1;
+			unit = 1;
+		}
+	}
+	else {
 		if (d3_TerrainDetailSetting == 2) {
 			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
 			unit = 1;
-		} else {
+		}
+		else {
 			al = ((al & 0xeb) | 8);
 			*(unsigned char*) (scene + 0x8036) = al;
 			unit = 2;
