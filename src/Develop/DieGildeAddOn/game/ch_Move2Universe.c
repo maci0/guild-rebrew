@@ -37,26 +37,24 @@ void ch_Move2Universe(char* a0)
 	char name[0x80];
 
 	action = a0;
-	contextIndex = *(int*) (a0 + 0x30);
 	character = *(char**) (a0 + 0x14);
-	if (contextIndex < 0) {
+	if (*(int*) (action + 0x30) < 0) {
 		ReportClientMessage(str_ch_Move2Universe_Invalid_universe_0);
 		ch_RemoveQueueEntry(action);
 		return;
 	}
-	if (contextIndex == 0) {
-		if (*(int*) (action + 0x34) != -1) {
-			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and_2);
-			ch_RemoveQueueEntry(action);
-			return;
+	if ((*(int*) (action + 0x30) == 0 && (contextIndex = *(int*) (action + 0x34)) != -1) ||
+		(*(int*) (action + 0x30) != 0 && (contextIndex = *(int*) (action + 0x34)) == -1)) {
+		if (*(int*) (action + 0x30) != 0 || contextIndex == -1) {
+			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
 		}
-	}
-	else if (*(int*) (action + 0x34) == -1) {
-		ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
+		else {
+			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and_2);
+		}
 		ch_RemoveQueueEntry(action);
 		return;
 	}
-	v5 = ch_MoveCharacter2Universe(character, d3_Universes + contextIndex * 0x3dc);
+	v5 = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * 0x3dc]);
 	if (v5 == 0) {
 		ReportClientMessage(str_ch_Move2Universe_Could_not_change_universe);
 		ch_RemoveQueueEntry(action);
@@ -72,7 +70,7 @@ void ch_Move2Universe(char* a0)
 		renderSceneId = ch_RenderSceneId;
 		characterSceneId = *(int*) (character + 0x2c);
 		if (*(int*) (action + 0x30) == 0) {
-			if (renderSceneId == characterSceneId) {
+			if (characterSceneId == renderSceneId) {
 				SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
@@ -82,7 +80,7 @@ void ch_Move2Universe(char* a0)
 			}
 		}
 		else {
-			if (renderSceneId == characterSceneId) {
+			if (characterSceneId == renderSceneId) {
 				SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
@@ -100,7 +98,7 @@ void ch_Move2Universe(char* a0)
 				strcpy(name, action + 0xf0);
 			}
 			else {
-				*(int*) name = *(int*) MOVE_DEFAULT_NAME;
+				*(int*) name = *(int*) str_dummy_EINGANG;
 				*(int*) (name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
 				*(int*) (name + 8) = *(int*) ((char*) MOVE_DEFAULT_NAME + 8);
 				*(short*) (name + 12) = *(short*) ((char*) MOVE_DEFAULT_NAME + 12);
@@ -113,9 +111,9 @@ void ch_Move2Universe(char* a0)
 			}
 		}
 		*(int*) (character + 0x2c) = *(int*) (action + 0x34);
-		*(int*) (character + 0x3c) = 0;
-		*(int*) (character + 0x38) = 0;
 		*(int*) (character + 0x30) = *(int*) (action + 0x38);
+		*(int*) (character + 0x38) = 0;
+		*(int*) (character + 0x3c) = 0;
 		*(int*) (character + 0x40) = 0;
 		ch_SetVisible(character, 1);
 		if (saved == *(int*) (action + 0x30)) {
