@@ -41,7 +41,7 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 		return -1;
 	}
 	info.id = officeKind;
-	*(Blk4e7d40*) info.data = *(Blk4e7d40*) ((char*)g_office_role_templates + amt_OfficeSlots[i].type * 0x18);
+	*(Blk4e7d40*) info.data = *(Blk4e7d40*) ((char*) g_office_role_templates + amt_OfficeSlots[i].type * 0x18);
 	info.sel = 0xff;
 	info.alt = 0xff;
 	if (info.data[4] != 0) {
@@ -61,13 +61,11 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 		if (i < 0x1e && amt_OfficeSlots[i].x4 == -1 && amt_OfficeSlots[i].x10 == 3 && amt_OfficeSlots[i].xc < 4) {
 			if (first) {
 				info.alt = amt_OfficeSlots[i].id;
-			} else {
+			}
+			else {
 				info.owner = *(int*) (entityRecord + 4);
 				info.sel = amt_OfficeSlots[i].id;
-				cm_SendLogAction(str_Amtsbewerbung);
-				res = cm_SendAssignOffice(&info);
-				cm_SendTraceEnd(str_Amtsbewerbung);
-				return res;
+				flag = 1;
 			}
 		}
 		if (flag) {
@@ -86,8 +84,8 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 	if (amt_OfficeSlots[i].xc >= 4) {
 		return -1;
 	}
-	info.sel = amt_OfficeSlots[i].id;
 	info.owner = *(int*) (entityRecord + 4);
+	info.sel = amt_OfficeSlots[i].id;
 	cm_SendLogAction(str_Amtsbewerbung);
 	res = cm_SendAssignOffice(&info);
 	cm_SendTraceEnd(str_Amtsbewerbung);
