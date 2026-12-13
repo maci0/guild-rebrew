@@ -2,100 +2,104 @@
 int d2_DrawAnimatedSprite(void)
 {
 	int* sprite;
-	int* anim;
+	int* volatile anim;
 	int flags;
 	int frame;
-	int x, y, w, h;
-	int cx, cy, cw, ch;
-	int scale_num, scale_den;
+	int x, y;
+	int cx;
 	int has_frame;
 	float alpha;
-	int tmp;
+	__int64 tmp;
 	float ftmp;
-	int i;
+	int ticks;
 
+	ticks = *(volatile int*) 0x6333d8;
 	sprite = (int*) *(int*) 0x6333d8;
-	anim = (int*) *(int*) 0x6333d8;
+	anim = sprite;
 	has_frame = 0;
-	frame = 0;
-	tmp = sprite - *(int*) ((char*) sprite + 0x58);
-	if ((unsigned int) (anim - *(int*) ((char*) sprite + 0x5c)) > 3) {
+	tmp = (unsigned int) (ticks - *(int*) ((char*) sprite + 0x58));
+	ftmp = (float) tmp;
+	if ((unsigned int) (*(volatile int*) 0x6333d8 - *(int*) ((char*) sprite + 0x5c)) > 3) {
 		frame = *(int*) ((char*) sprite + 0x5c) - *(int*) ((char*) sprite + 0x58) + 3;
+		ftmp = (float) frame;
 	}
-	alpha = 1.0f;
 	flags = *sprite;
 	if (flags & 1) {
-		alpha = (float) *(int*) ((char*) sprite + 0x54) / alpha;
-		if (flags & 2) {
-			alpha = alpha - *(float*) 0x5eb780;
-		}
+		alpha = ftmp / *(int*) ((char*) sprite + 0x54);
 	}
 	else if (flags & 2) {
-		alpha = (float) *(int*) ((char*) sprite + 0x54) / alpha;
-		alpha = alpha - *(float*) 0x5eb780;
+		alpha = 1.0f - ftmp / *(int*) ((char*) sprite + 0x54);
 	}
-	if (alpha < *(float*) 0x5eb788) {
+	if (!(alpha > 0.0f)) {
 		alpha = 0.0f;
 	}
-	else if (alpha == *(float*) 0x5eb780) {
+	else if (!(alpha < 1.0f)) {
 		alpha = 1.0f;
 	}
-	cx = *(int*) ((char*) sprite + 0x4c);
-	cy = *(int*) ((char*) sprite + 0x44);
-	cw = *(int*) ((char*) sprite + 0x50);
-	ch = *(int*) ((char*) sprite + 0x48);
-	x = cx / 2 + cy;
-	y = cw / 2 + ch;
-	if (*(int*) ((char*) *(int*) 0x6333d8 + 0x34)) {
-		((void (*)(int*)) 0x4790d0)(*(int*) 0x6333d8);
+	x = *(int*) ((char*) sprite + 0x4c) / 2 + *(int*) ((char*) sprite + 0x44);
+	y = *(int*) ((char*) sprite + 0x50) / 2 + *(int*) ((char*) sprite + 0x48);
+	if (*(int*) ((char*) anim + 0x34)) {
+		((void (*)(int*)) 0x4790d0)(anim);
 		has_frame = 1;
 	}
-	scale_num = (int) (*(int*) ((char*) sprite + 0x60) + *(int*) ((char*) sprite + 0x74));
-	scale_den = *(int*) ((char*) sprite + 0x50);
-	((void (*)(int, int, int, int, int, int, int)) 0x448270)(cx, x, y, cw, scale_num, scale_den, 0);
+	tmp = *(unsigned int*) ((char*) *(int*) ((char*) sprite + 0x60) + 0x74);
+	((void (*)(int*, int, int, int, float, float, float)) 0x448270)(
+		*(int*) ((char*) sprite + 0x60),
+		x,
+		y,
+		0,
+		(float) *(int*) ((char*) sprite + 0x4c) / (float) tmp,
+		(float) *(int*) ((char*) sprite + 0x50) / (float) tmp,
+		alpha
+	);
 	if (has_frame) {
-		((void (*)(int*)) 0x479010)(*(int*) 0x6333d8);
+		((void (*)(int*)) 0x479010)(anim);
 	}
 	flags = *sprite;
 	if ((flags & 4) && (flags & 8)) {
-		if (cx + cy > *(int*) 0xfb9068) {
-			((
-				void (*)(int, int, int, int)
-			) 0x468ea0)(*(int*) 0xfb9068, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070, 0);
+		frame = *(int*) ((char*) sprite + 0x4c);
+		frame += *(int*) ((char*) sprite + 0x44);
+		if (frame > *(int*) 0xfb9068) {
+			((void (*)(int, int, int, int)
+			) 0x468ea0)(*(int*) 0xfb9068, 0, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070);
+			cx = *(int*) 0xfb9068;
 		}
-		if (cw < *(int*) 0xfb9064) {
-			((
-				void (*)(int, int, int, int)
-			) 0x468ea0)(*(int*) 0xfb9064, *(int*) 0xfb9064 - cw, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, cw);
-		}
-		if (cw + ch > *(int*) 0xfb906c) {
+		if (*(int*) ((char*) sprite + 0x48) < *(int*) 0xfb9064) {
 			((void (*)(int, int, int, int)) 0x468ea0)(
-				*(int*) 0xfb906c,
-				cw + ch - *(int*) 0xfb906c,
-				(short) *(short*) 0xfb9072 - *(int*) 0xfb9068,
-				*(int*) 0xfb906c
+				cx,
+				*(int*) ((char*) sprite + 0x48),
+				(short) *(short*) 0xfb9072 - cx,
+				*(int*) 0xfb9064 - *(int*) ((char*) sprite + 0x48)
 			);
+			cx = *(int*) 0xfb9068;
+		}
+		frame = *(int*) ((char*) sprite + 0x50);
+		frame += *(int*) ((char*) sprite + 0x48);
+		if (frame > *(int*) 0xfb906c) {
+			((void (*)(int, int, int, int)
+			) 0x468ea0)(cx, *(int*) 0xfb906c, (short) *(short*) 0xfb9072 - cx, frame - *(int*) 0xfb906c);
 		}
 		((void (*)(int*)) 0x476850)(sprite);
 	}
 	else {
-		if ((flags & 1) && alpha < *(double*) 0x5eb8a8) {
+		if ((flags & 1) && alpha == 1.0) {
 			*sprite = flags | 4;
 		}
-		else if ((flags & 2) && alpha >= *(double*) 0x5eb830) {
+		else if ((flags & 2) && alpha == 0.0) {
 			*sprite = flags | 4;
 		}
-		if (cx + cy > *(int*) 0xfb9068) {
-			((
-				void (*)(int, int, int, int)
-			) 0x468ea0)(*(int*) 0xfb9068, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070, 0);
+		if (*(int*) ((char*) sprite + 0x4c) + *(int*) ((char*) sprite + 0x44) > *(int*) 0xfb9068) {
+			((void (*)(int, int, int, int)
+			) 0x468ea0)(*(int*) 0xfb9068, 0, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070);
 		}
-		if (cw + ch > *(int*) 0xfb906c) {
-			((
-				void (*)(int, int, int, int)
-			) 0x468ea0)(*(int*) 0xfb906c, cw + ch - *(int*) 0xfb906c, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, 0);
+		if (*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) > *(int*) 0xfb906c) {
+			((void (*)(int, int, int, int)) 0x468ea0)(
+				0,
+				*(int*) 0xfb906c,
+				(short) *(short*) 0xfb9072,
+				*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) - *(int*) 0xfb906c
+			);
 		}
 		*(int*) ((char*) sprite + 0x5c) = *(int*) 0x6333d8;
-	}
-	return 0;
+	};
 }
