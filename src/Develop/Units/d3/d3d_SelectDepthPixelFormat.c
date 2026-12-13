@@ -8,9 +8,10 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 	unsigned int count;
 	unsigned int first;
 	unsigned int last;
-	unsigned int span;
+	unsigned char* dst;
 
 	type = format[1];
+	last = format[3];
 	if (type != 0x400) {
 		return 1;
 	}
@@ -18,17 +19,19 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 	count = selection[5];
 	if (count != 0) {
 		first = selection[0];
-		last = format[3];
 		if (last < first) {
 			return 1;
 		}
-		span = count - first;
-		if (last - first > span) {
+		count = count - first;
+		last = last - first;
+		if (last > count) {
 			return 1;
 		}
 	}
 
-	memcpy(selection + 2, format, 32);
+	*(volatile unsigned int*) &selection = 32;
+	*(volatile unsigned char**) &dst = (unsigned char*) selection + 8;
+	memcpy(dst, format, *(volatile unsigned int*) &selection);
 
 	return 1;
 }
