@@ -63,15 +63,11 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 unsigned int d2_ChooseCharacterModel(int jobCode)
 {
 	float pos[4];
-	char name[0x20];
-	register int id1;
+	char name[0x30];
+	int id1;
 	int id2;
 	int id3;
-	int ix;
-	int iy;
-	float fx;
-	float fy;
-	register int prev = -1;
+	int prev = -1;
 	int selected = 0;
 	void* view;
 	void* obj = 0;
@@ -116,10 +112,10 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	void* dev;
 	int count;
 	int count2;
-	register int idx;
+	int idx;
 	char* p;
-	register int i;
-	register char c;
+	int i;
+	char c;
 
 	idx = gm_MapEntityStatRange(jobCode);
 
@@ -129,20 +125,24 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	}
 
 	id1 = d2_CreateElement(
-		ix = (int) (fx = d2_UiScale * 150.0f + d2_UiScale * 330.0f),
-		iy = (int) (fy = d2_UiScale * 370.0f),
+		(int) (*(volatile float*) &d2_UiScale * 150.0f + *(volatile float*) &d2_UiScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiScale * 370.0f),
 		0x1a
 	);
 	MODEL_CONTROL_VALUE(id1) = 1;
 	MODEL_CONTROL_FLAGS(id1) = 3;
 
-	id2 = d2_CreateElement(ix = (int) (d2_UiScale * 330.0f), iy = (int) (fy = d2_UiScale * 370.0f), 0x1b);
+	id2 = d2_CreateElement(
+		(int) (*(volatile float*) &d2_UiScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiScale * 370.0f),
+		0x1b
+	);
 	MODEL_CONTROL_VALUE(id2) = 1;
 	MODEL_CONTROL_FLAGS(id2) = 3;
 
 	id3 = d2_CreateElement(
-		ix = (int) (fx = d2_UiScale * 70.0f + d2_UiScale * 330.0f),
-		iy = (int) (fx = d2_UiScale * 45.0f + d2_UiScale * 370.0f),
+		(int) (*(volatile float*) &d2_UiScale * 70.0f + *(volatile float*) &d2_UiScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiScale * 45.0f + *(volatile float*) &d2_UiScale * 370.0f),
 		0x51b
 	);
 	MODEL_CONTROL_VALUE(id3) = 1;
@@ -213,15 +213,16 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			do {
 				c = name[i];
 				MODEL_SELECTION_NAME[i] = c;
-				i += 1;
+				i++;
 			} while (c != 0);
+			MODEL_SELECTION_NAME[i] = 0;
 			d2_PlayerHeadIcon = gm_FindHeadIconIndex(name) + 0x639;
 			obj = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(obj, dev);
 			ch_SetVisible(obj, 0);
 			*(unsigned char*) (((CH_CHARACTER_RECORD*) obj)->f_34.s32 + MODEL_SELECTION_FLAG_OFFSET) &=
 				MODEL_SELECTION_FLAG_MASK;
-			((CH_CHARACTER_RECORD*) obj)->f_8c |= 8;
+			*(unsigned char*) ((char*) obj + 0x8c) |= 8;
 			ch_CreateAction(obj, 0x38, 1);
 			prev = idx;
 		}
