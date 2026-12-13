@@ -145,8 +145,8 @@ L_174:
 		list = sv_HoveredObjekt;
 		he_StreifeTargetGroup = (int) sv_HoveredBuilding;
 		sv_SelectedObjekt = (unsigned short*) list;
-		sv_ClickedObjekt = selected;
 		sv_ActiveSceneCharacter = sv_HoveredCharacter;
+		sv_ClickedObjekt = selected;
 		sv_SelectedInteriorItem = (int) sv_HoveredInteriorItem;
 		if (list != 0) {
 			p = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) *(unsigned short*) list]);

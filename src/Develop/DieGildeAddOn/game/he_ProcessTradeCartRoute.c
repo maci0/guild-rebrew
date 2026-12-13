@@ -132,8 +132,8 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		found = gm_EntityAccumulate(rec);
 		if (found != 0) {
 			memset(&job, 0, sizeof(job));
-			job.f08 = ((ENTITY_SLOT*) entity)->entity_id.u32;
 			job.f58 = rec->entity_id.u32;
+			job.f08 = ((ENTITY_SLOT*) entity)->entity_id.u32;
 			job.timestamp.c = gm_GameTimeSliceDword;
 			job.timestamp.a = gm_GameTime;
 			job.timestamp.b = *(int*) &gm_GameTimeHour;

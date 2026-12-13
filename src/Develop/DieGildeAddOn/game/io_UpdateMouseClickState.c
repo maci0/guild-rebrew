@@ -80,7 +80,7 @@ after_check:
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = t;
 		*(int*) IO_CLICK_ADDRESS(0x6b5ca4, 0x6310d4, 0x65efc4) = other;
 	}
-	if (armed != -1 && t - armed > 0x28) {
+	if ((t - armed > 0x28) && (armed != -1)) {
 		armed = -1;
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 		*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = -1;

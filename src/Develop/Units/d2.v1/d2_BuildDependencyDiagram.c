@@ -165,8 +165,8 @@ countcheck:
 						tmp = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i];
 						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i] =
 							((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h];
-						flag = 1;
 						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h] = tmp;
+						flag = 1;
 					}
 				}
 			}

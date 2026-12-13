@@ -68,11 +68,11 @@ void he_RunRohstoffsuchen(char* event)
 
 	handle = gm_GetSeason(&gm_GameTime);
 	search = 0;
-	row = 0;
+	value = (gm_GameTimeHour & 0xffff);
 	param = 0;
 	mode = 0;
 	valid = 0;
-	value = (gm_GameTimeHour & 0xffff);
+	row = 0;
 	if ((gm_BuildingCloseHours[handle] <= (float) value || (float) value < gm_BuildingOpenHours[handle]) &&
 		((HE_ACTION_RECORD*) event)->f_70 != -1 && ((HE_ACTION_RECORD*) event)->f_70 != -2) {
 		gm_AddTime(event + 0x52, 0, 5, 0);

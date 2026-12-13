@@ -535,7 +535,7 @@ ltail: {
 					0xb) {
 					st.kind = 0x28;
 					ai_DispatchMeisterAction((int*) &st);
-					if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
+					if (meister->home_building.s32 == ai_MeisterDebugState && *(int*) RESOURCE_COPY_COUNT < 4) {
 						*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
 							*(PRODUCTION_GOODS_RECORD*) st.rec;
 						*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;

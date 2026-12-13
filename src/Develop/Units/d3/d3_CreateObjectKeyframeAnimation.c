@@ -76,16 +76,16 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 		animation[8] = *(int*) (object + 0x84);
 		animation[7] = *(int*) (object + 0x54);
 		animation[10] = *(int*) (object + 0x8c);
-		if ((((unsigned char*) animation)[0x2d] & 2) == 0) {
-			animation[1] = 0;
-			animation[3] = 0;
-			animation[2] = 1;
-		}
-		else {
+		if ((((unsigned char*) animation)[0x2d] & 2) != 0) {
 			last = animation[0] - 1;
 			animation[1] = last;
 			animation[3] = *(int*) ((char*) animation[16] + last * 0x58) - 1;
 			animation[2] = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animation + 11), last, 0, last, last);
+		}
+		else {
+			animation[1] = 0;
+			animation[3] = 0;
+			animation[2] = 1;
 		}
 		((void (*)(void*)) 0x00433b50)(animation);
 	}

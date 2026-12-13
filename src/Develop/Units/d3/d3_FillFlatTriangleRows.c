@@ -33,15 +33,19 @@ void d3_FillFlatTriangleRows(int rows)
 		}
 	}
 	else {
-		while (rows > 0) {
+		while (rows >= 1) {
 			left = CEIL16(LEFT_X);
 			width = ADD32(CEIL16(RIGHT_X), -left);
 			WIDTH = width;
-			if (width > 0) {
+			if (0 < width) {
 				output = *(unsigned short**) 0xfc2940 + left;
 				color = *(unsigned short*) 0xfe75ac;
-				for (i = 0; i < width; ++i) {
-					output[i] = color;
+				i = 0;
+				if (i < width) {
+					do {
+						output[i] = color;
+						++i;
+					} while (i < width);
 				}
 			}
 			LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);

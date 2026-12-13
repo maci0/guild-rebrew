@@ -113,9 +113,9 @@ void ch_Move2Universe(char* a0)
 			}
 		}
 		*(int*) (character + 0x2c) = *(int*) (action + 0x34);
-		*(int*) (character + 0x3c) = 0;
-		*(int*) (character + 0x38) = 0;
 		*(int*) (character + 0x40) = 0;
+		*(int*) (character + 0x38) = 0;
+		*(int*) (character + 0x3c) = 0;
 		*(int*) (character + 0x30) = *(int*) (action + 0x38);
 		ch_SetVisible(character, 1);
 		if (saved == *(int*) (action + 0x30)) {

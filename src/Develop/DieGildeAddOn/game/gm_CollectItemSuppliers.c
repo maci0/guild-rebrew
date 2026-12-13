@@ -55,9 +55,9 @@ int gm_CollectItemSuppliers(int itemId)
 		return 1;
 	}
 	count = 0;
-	*(int*) ADDR_86805C = count;
-	n = 0x58;
 	p = (char*) g_entity_ptr;
+	n = 0x58;
+	*(int*) ADDR_86805C = count;
 	do {
 		if (*p) {
 			v10 = count * 0x18;

@@ -100,7 +100,7 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	*(int*) WALK_PATH_CAPACITY = 0x200;
 	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v14, v13,
 	                  *(unsigned char*) (v1 + 0x240));
-	if (pathResult == -1) {
+	if ((pathResult - -1) == 0) {
 		return 0;
 	}
 	if (*(int*) (self + 0xf4)) {

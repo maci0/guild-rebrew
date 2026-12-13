@@ -15,14 +15,14 @@ void d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int base, int s
 	unsigned char flags, int grid, int r)
 {
 	int ymin = size << 16;
-	int i = 0;
+	int t2;
 	int top = -1;
 	int upper1;
 	int lower1;
 	int upper2;
 	int lower2;
 	int t1;
-	int t2;
+	int i = 0;
 	int flip;
 	int y1;
 	int y2;

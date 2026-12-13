@@ -297,9 +297,9 @@ int evt_AllocScriptEngineBuffers(void)
 	} while (i < 0x64c00);
 	*(unsigned long*) evt_CommandEntryTable = 0;
 	wc = *(unsigned short*) str_space_lit;
-	wd = *(unsigned short*) ADDR_6790C4;
-	wa = *(unsigned short*) ADDR_679794;
 	*(unsigned short*) ADDR_14CB8C2 = wc;
+	wa = *(unsigned short*) ADDR_679794;
+	wd = *(unsigned short*) ADDR_6790C4;
 	wc = *(unsigned short*) ADDR_679790;
 	*(unsigned short*) ADDR_14CB8D1 = wd;
 	wd = *(unsigned short*) ADDR_67978C;

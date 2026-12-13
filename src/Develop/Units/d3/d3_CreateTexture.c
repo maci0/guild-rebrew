@@ -57,8 +57,8 @@ int* d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colo
 	p[0x1b] = (g << 8 | g) << 8 | g;
 	p[0x17] = 0;
 	p[0x18] = format;
-	p[0x10] = 1;
 	p[0x12] = -1;
+	p[0x10] = 1;
 	b = ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
 	((unsigned char*) p)[0x56] = (((((unsigned char*) p)[0x56] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x56]);
 	((unsigned char*) p)[0x54] = (((((noMipmaps == 0) * 4) ^ b) & 4) ^ b);

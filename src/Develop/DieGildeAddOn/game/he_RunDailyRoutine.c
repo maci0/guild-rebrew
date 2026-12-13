@@ -300,7 +300,7 @@ after1:
 			    && kind != 0x10 && kind != 0x13
 			    && he_GetEntityHomeTarget(p - 0x164, &out2, &out1, 0) != 0
 			    && (out2 != *(int*) (*(int*) (p + 0x20) + 0x2c)
-			        || out1 != *(int*) (*(int*) (p + 0x20) + 0x30))
+			        || *(int*) (*(int*) (p + 0x20) + 0x30) != out1)
 			    && (*(unsigned int*) (p + 0x64) & 0x800) == 0) {
 				cm_RequestCancelEntityEvent(*(int*) (p - 0x160));
 				if (count != 0 && gm_AccumulateTyped2(p - 0x164) > 0xc80 && gm_RandomMod(2) != 0) {

@@ -1,3 +1,5 @@
+extern int d2_ClipTop;
+
 /* ADDRESS: GOLD 0x0047b630 */
 int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int factor)
 {
@@ -18,7 +20,7 @@ int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int
 	row_output = (unsigned short*) surface[7] + surface[4] * y + x;
 	run = (unsigned int*) (sprite + 0x36);
 	line_count = (unsigned int*) (sprite + 0x32);
-	clip_y = *(int*) 0x6f045c;
+	clip_y = d2_ClipTop;
 	height = *(unsigned short*) (sprite + 0xa);
 	if (height + y < clip_y) {
 		return 0;
@@ -66,7 +68,7 @@ int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int
 				if (emit) {
 					pixels = (unsigned short*) (run + 2);
 					for (n = 0; n < (run[1] + carry) / (unsigned int) divisor; n++) {
-						if (row / divisor + y >= *(int*) 0x6f045c) {
+						if (row / divisor + y >= d2_ClipTop) {
 							*output = (*(unsigned short**) 0x6f0460)[*pixels];
 						}
 						pixels += divisor;

@@ -33,7 +33,6 @@ int sbs_Compile(char* name)
 	int root;
 	int n2;
 	int sum;
-	int i;
 
 	result = 0;
 	count = 0;
@@ -76,16 +75,16 @@ int sbs_Compile(char* name)
 			if (n1 != 0) {
 				node = *(char**) (sbs_BankManager + 0x38);
 				if (node != 0) {
-					i = 0;
+					n1 = 0;
 					if (result == 0) {
 						do {
-							*(*(char**) (sb_BankListHead + 0x138) + i + 0x36) = 1;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + i) = offset;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + i + 0x38) = 0;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + i + 0x3c) = 0;
+							*(*(char**) (sb_BankListHead + 0x138) + n1 + 0x36) = 1;
+							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1) = offset;
+							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x38) = 0;
+							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x3c) = 0;
 							p = (char*) (root + offset);
 							result = sbs_ExtractBaseName(node,
-							    *(char**) (sb_BankListHead + 0x138) + i + 4, 0x32);
+							    *(char**) (sb_BankListHead + 0x138) + n1 + 4, 0x32);
 							if (result == 0) {
 								*(int*) (p + 4) = *(int*) (node + 0x100);
 								*p = sbs_GetAudioFormat(node);
@@ -106,7 +105,7 @@ int sbs_Compile(char* name)
 								}
 							}
 							count++;
-							i += 0x40;
+							n1 += 0x40;
 							node = *(char**) (node + 0x104);
 						} while (node != 0 && result == 0);
 					}
@@ -134,13 +133,13 @@ int sbs_Compile(char* name)
 							sum = 0;
 							child = *(char**) (node + 0x38);
 							if (child != 0) {
-								i = 0;
+								n1 = 0;
 								if (result == 0) {
 									do {
-										*(char*) (*(int*) (p + 4) + i) = sbs_GetAudioFormat(child);
-										if (*(char*) (*(int*) (p + 4) + i) != 0) {
-											*(int*) (*(int*) (p + 4) + i + 8) = root + *(int*) p * 12 + sum + offset;
-											*(int*) (*(int*) (p + 4) + i + 4) = *(int*) (child + 0x100);
+										*(char*) (*(int*) (p + 4) + n1) = sbs_GetAudioFormat(child);
+										if (*(char*) (*(int*) (p + 4) + n1) != 0) {
+											*(int*) (*(int*) (p + 4) + n1 + 8) = root + *(int*) p * 12 + sum + offset;
+											*(int*) (*(int*) (p + 4) + n1 + 4) = *(int*) (child + 0x100);
 											sum += *(int*) (child + 0x100);
 											strcpy(buf, child);
 											if ((m = strstr(buf, str_pct_lang)) != 0) {
@@ -149,12 +148,12 @@ int sbs_Compile(char* name)
 												strcat(buf, &child[5 + (m - buf)]);
 											}
 											result = sbs_ReadSampleFile(buf,
-											    (char*) (*(int*) (p + 4) + i));
+											    (char*) (*(int*) (p + 4) + n1));
 										} else {
 											result = -1;
 										}
 										child = *(char**) (child + 0x104);
-										i += 0xc;
+										n1 += 0xc;
 									} while (child != 0 && result == 0);
 								}
 							}

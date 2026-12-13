@@ -1,8 +1,11 @@
 #include "Develop/Units/d3/d3_object.h"
 
-#define LEFT_X (*(int*)0xfc5334)
+extern int d3_RasterLeftX;
+extern int d3_RasterLeftZ;
+
+#define LEFT_X d3_RasterLeftX
 #define RIGHT_X (*(int*)0xfc533c)
-#define LEFT_HEIGHT (*(int*)0xfc2de8)
+#define LEFT_HEIGHT d3_RasterLeftZ
 #define HEIGHT_STEP (*(int*)0xfe73b8)
 #define ROW_WIDTH (*(int*)0xfe73a0)
 #define GRID (*(char**)0xfb9270)

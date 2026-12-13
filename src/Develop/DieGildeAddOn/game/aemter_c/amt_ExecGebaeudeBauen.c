@@ -63,12 +63,12 @@ int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 	_strupr(buildingName + 2);
 	v4 = 0;
 	for (;;) {
-		if (v4) {
-			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName,
-				(char) (v4 + '@'));
+		if (!v4) {
+			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, buildingName);
 		}
 		else {
-			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, buildingName);
+			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName,
+				(char) (v4 + '@'));
 		}
 		v6 = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
 		if (v6) {

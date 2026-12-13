@@ -229,8 +229,8 @@ snapshot:
 		*(char**) ADDR_774780 = selected;
 		return;
 	}
-	*(u8**) ADDR_77477C = (u8*) kind;
 	*(char**) ADDR_774778 = d2_VisitedBuilding;
+	*(u8**) ADDR_77477C = (u8*) kind;
 	*(char**) ADDR_774784 = record;
 	*(int*) ADDR_77478C = focus;
 	*(unsigned short**) ADDR_774788 = item;

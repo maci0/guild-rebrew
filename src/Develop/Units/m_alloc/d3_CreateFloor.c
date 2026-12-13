@@ -55,9 +55,9 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	*(float*) (obj + 0x18) = a4;
 	*(float*) (obj + 0x14) = (float) (-gridSize) * a4 * *(float*) 0x6628cc;
 	obj[1] = gridSize / 8;
-	obj[0x19] = 0;
-	obj[0x1a] = 0;
 	*(float*) (obj + 0x15) = a5 * *(float*) 0x662cac;
+	obj[0x1a] = 0;
+	obj[0x19] = 0;
 	obj[0x1c] = 0;
 	obj[0x1d] = 0;
 	obj[0x20] = 0;

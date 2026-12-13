@@ -221,9 +221,9 @@ main:
 		if (ent != 0) {
 			*(float*) (ent + 0x88) = d3_CameraPitchFraction;
 			*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
-			*(int*) (ent + 0x90) = *(int*) &((View*) d3_ActiveCamera)->pos.y;
-			*(int*) (ent + 0x94) = *(int*) &((View*) d3_ActiveCamera)->pos.z;
 			*(int*) (ent + 0x9c) = *(int*) &((View*) d3_ActiveCamera)->rot.x;
+			*(int*) (ent + 0x94) = *(int*) &((View*) d3_ActiveCamera)->pos.z;
+			*(int*) (ent + 0x90) = *(int*) &((View*) d3_ActiveCamera)->pos.y;
 			*(int*) (ent + 0xa0) = *(int*) &((View*) d3_ActiveCamera)->rot.y;
 			*(int*) (ent + 0xa4) = *(int*) &((View*) d3_ActiveCamera)->rot.z;
 		}
