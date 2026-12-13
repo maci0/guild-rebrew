@@ -26,35 +26,43 @@ void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 /* ADDRESS: GOLD 0x00504510 */
 float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 {
+	extern unsigned char g_entity_type_bytes[];
 	int r;
 	int k;
 	int n;
 	int d;
-	unsigned short h;
+	int h;
 	float v;
-	float f;
 	float num;
 
-	r = gm_GetOppositeStatIndex(ACTION_ENTITIES[idx].stat);
-	if (r == 0 || r >= 6)
+	r = gm_GetOppositeStatIndex(g_entity_type_bytes[idx * 540]);
+	if (r == 0 || r >= 6) {
 		return 0.0f;
-	k = gm_MapEntityStatRange(ACTION_ENTITIES[idx].stat);
-	if (k == 0xb)
-		v = gm_GetEntitySkill(&ACTION_ENTITIES[idx], 2);
-	else if (k == 0xc)
-		v = gm_GetEntitySkill(&ACTION_ENTITIES[idx], 3);
-	else if (k == 0xa)
-		v = gm_GetEntitySkill(&ACTION_ENTITIES[idx], 3);
-	else if (k == 8)
-		v = gm_GetEntitySkill(&ACTION_ENTITIES[idx], 0);
-	else if (k == 9)
-		v = gm_GetEntitySkill(&ACTION_ENTITIES[idx], 4);
-	else
-		v = gm_GetEntitySkill(&ACTION_ENTITIES[idx], 1);
-	if (!(v > 0.25f))
+	}
+	k = gm_MapEntityStatRange(g_entity_type_bytes[idx * 540]);
+	if (k == 0xb) {
+		v = gm_GetEntitySkill((Ent*) (g_slot_table + idx * 540), 2);
+	}
+	else if (k == 0xc) {
+		v = gm_GetEntitySkill((Ent*) (g_slot_table + idx * 540), 3);
+	}
+	else if (k == 0xa) {
+		v = gm_GetEntitySkill((Ent*) (g_slot_table + idx * 540), 3);
+	}
+	else if (k == 8) {
+		v = gm_GetEntitySkill((Ent*) (g_slot_table + idx * 540), 0);
+	}
+	else if (k == 9) {
+		v = gm_GetEntitySkill((Ent*) (g_slot_table + idx * 540), 4);
+	}
+	else {
+		v = gm_GetEntitySkill((Ent*) (g_slot_table + idx * 540), 1);
+	}
+	if (!(v > 0.25f)) {
 		v = 0.25f;
+	}
 	num = (float) r * 16.0f + 72.0f;
-	n = (num / (v + 1.0f));
+	r = (num / (v + 1.0f));
 	{
 		GAME_TIMESTAMP a;
 		GAME_TIMESTAMP b;
@@ -63,24 +71,26 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 		memset(&b, 0, sizeof(b));
 		memset(&z, 0, sizeof(z));
 
-		a.unit_0 = ((double) n * 0.041666666666666664);
-		a.hour = (int) fmod(n, 24.0);
+		a.unit_0 = ((double) r * 0.041666666666666664);
+		a.hour = (int) fmod(r, 24.0);
 		if ((float) a.hour > 21.0f) {
 			a.unit_0++;
 			a.hour = (int) ((float) a.hour - 21.0f + 7.0f);
-		} else if ((float) a.hour < 7.0f) {
+		}
+		else if ((float) a.hour < 7.0f) {
 			a.hour += 6;
 		}
-		d = ACTION_ENTITIES[idx].day;
-		h = (unsigned short) ACTION_CLOCK.b;
+		d = ((Ent*) 0x770b80)[idx].day;
+		h = ACTION_CLOCK.b;
 		b.unit_0 = d;
 		b.hour = h;
 		if (gm_CompareGameTime(&b, &a) < 0) {
-			f = (float) gm_GetElapsedMinutes(&z, &b) / (float) gm_GetElapsedMinutes(&z, &a);
-			gm_AddTime(&a, ACTION_CLOCK.a * 24 + h, 0, 0);
-			gm_AddTime(&a, -h - d * 24, 0, 0);
-			*out = a;
-			return f;
+			r = gm_GetElapsedMinutes(&z, &b);
+			return (float) r / (n = gm_GetElapsedMinutes(&z, &a),
+								gm_AddTime(&a, ACTION_CLOCK.a * 24 + (unsigned short) h, 0, 0),
+								gm_AddTime(&a, -(unsigned short) h - d * 24, 0, 0),
+								*out = a,
+								(float) n);
 		}
 	}
 	return 1.0f;

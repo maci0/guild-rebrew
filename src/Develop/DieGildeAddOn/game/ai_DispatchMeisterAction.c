@@ -35,6 +35,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 {
 	char m[0xf8];
 	char* e;
+	char* p;
 	char* rec;
 	char* r;
 	char* free_rec;
@@ -47,34 +48,30 @@ void ai_DispatchMeisterAction(int* actionCtx)
 	if (actionCtx[0] == 0x28) {
 		base = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x71);
 		if (actionCtx[5] > 1 && actionCtx[7] == 0) {
-			n = actionCtx[8] + actionCtx[6] % actionCtx[5] + actionCtx[6] / actionCtx[5];
-		} else {
+			n = actionCtx[8];
+			n = n + actionCtx[6] % actionCtx[5];
+			n = n + actionCtx[6] / actionCtx[5];
+		}
+		else {
 			n = actionCtx[6] / actionCtx[5] + actionCtx[8];
 		}
-		for (rec = he_StartHandlungSearch(2, 0, 0x28, 3,
-		                        *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1));
-		     rec != 0; rec = he_fn_Handlung()) {
+		for (rec = he_StartHandlungSearch(2, 0, 0x28, 3, *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1)); rec != 0;
+			 rec = he_fn_Handlung()) {
 			v = (int) plt_FindRecordById((char*) base, *(int*) (rec + 0xb8));
-			if (v != 0 &&
-			    *(unsigned short*) (v + 0xa) == *(int*) actionCtx[2]) {
+			if (v != 0 && *(unsigned short*) (v + 0xa) == *(int*) actionCtx[2]) {
 				n = n - 1;
 			}
 		}
-		for (e = (char*) WORKER_SCAN_BEGIN;
-		     actionCtx[8] < n && (int) e < ((int) g_entity_base + 0x165); e += 0x21c) {
-			r = e - 0x165;
-			if (*(short*) (e - 0x165) == -1 ||
-			    *(int*) (e + 7) != *(int*) (actionCtx[1] + 0x16c) ||
-			    *e == 0 || *(int*) (e + 0x17) != 0 ||
-			    *(int*) (e + 0x1f) == 0 ||
-			    *(int*) (*(int*) (e + 0x1f) + 0x2c) !=
-			        *(int*) (*(int*) (e + 7) + 1)) {
+		for (p = (char*) WORKER_SCAN_BEGIN - 0x165; actionCtx[8] < n && p + 0x165 < (char*) WORKER_SCAN_BEGIN + 0x65400;
+			 p += 0x21c) {
+			if (*(short*) p == -1 || *(int*) (p + 0x16c) != *(int*) (actionCtx[1] + 0x16c) || *(p + 0x165) == 0 ||
+				*(int*) (p + 0x17c) != 0 || *(int*) (p + 0x184) == 0 ||
+				*(int*) (*(int*) (p + 0x184) + 0x2c) != *(int*) (*(int*) (p + 0x16c) + 1)) {
 				continue;
 			}
 			free_rec = 0;
 			for (k = 0; free_rec == 0 && k < 0x40; k++) {
-				if (*((char*) base + k * 0x18 + 0xd) > 1 &&
-				    *(int*) ((char*) base + k * 0x18 + 0x10) == -1) {
+				if (*((char*) base + k * 0x18 + 0xd) > 1 && *(int*) ((char*) base + k * 0x18 + 0x10) == -1) {
 					free_rec = (char*) base + k * 0x18;
 				}
 			}
@@ -83,19 +80,19 @@ void ai_DispatchMeisterAction(int* actionCtx)
 			}
 			memset(m, 0, sizeof(m));
 			m[4] = actionCtx[0];
-			((HE_MESSAGE_ENVELOPE*) m)->f_8 = *(int*) (gm_EntityIdField +
-			                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
+			((HE_MESSAGE_ENVELOPE*) m)->f_8 =
+				*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 			((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
 			((HE_MESSAGE_ENVELOPE*) m)->f_28 = *(int*) &gm_GameTime;
 			((HE_MESSAGE_ENVELOPE*) m)->f_2c = gm_GameTimeHour;
-			((HE_MESSAGE_ENVELOPE*) m)->f_30 = gm_GameTimeSliceDword;
-			((HE_MESSAGE_ENVELOPE*) m)->f_34 = gm_GameTimeTailWord;
 			((HE_MESSAGE_ENVELOPE*) m)->f_10 = 1;
 			((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
+			((HE_MESSAGE_ENVELOPE*) m)->f_30 = gm_GameTimeSliceDword;
+			((HE_MESSAGE_ENVELOPE*) m)->f_34 = gm_GameTimeTailWord;
 			m[0x36] = 1;
 			*(int*) (m + 0x64) = *(int*) free_rec;
 			*(int*) (m + 0x58) = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
-			*(int*) (m + 0x5c) = *(int*) (r + 0x169);
+			*(int*) (m + 0x5c) = *(int*) (p + 0x169);
 			cm_SendCopyEntityData(m);
 			actionCtx[8] = actionCtx[8] + 1;
 		}
@@ -104,14 +101,17 @@ void ai_DispatchMeisterAction(int* actionCtx)
 	}
 	if (actionCtx[0] == 0x14) {
 		if (actionCtx[5] > 1 && actionCtx[7] == 0) {
-			n = actionCtx[8] + actionCtx[6] / actionCtx[5] + actionCtx[6] % actionCtx[5];
-		} else {
+			n = actionCtx[8];
+			n = n + actionCtx[6] / actionCtx[5];
+			n = n + actionCtx[6] % actionCtx[5];
+		}
+		else {
 			n = actionCtx[6] / actionCtx[5] + actionCtx[8];
 		}
 		memset(m, 0, sizeof(m));
 		m[4] = actionCtx[0];
-		((HE_MESSAGE_ENVELOPE*) m)->f_8 = *(int*) (gm_EntityIdField +
-		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
+		((HE_MESSAGE_ENVELOPE*) m)->f_8 =
+			*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
 		((HE_MESSAGE_ENVELOPE*) m)->f_10 = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
@@ -121,18 +121,13 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->f_34 = gm_GameTimeTailWord;
 		m[0x36] = 1;
 		*(short*) (m + 0x5a) = *(short*) actionCtx[2];
-		*(int*) (m + 0x5c) =
-		    *(int*) (gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c)) + 2);
-		for (e = (char*) WORKER_SCAN_BEGIN;
-		     actionCtx[8] < n && (int) e < ((int) g_entity_base + 0x165); e += 0x21c) {
-			if (*(short*) (e - 0x165) != -1 &&
-			    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
-			    *e != 0 && *(int*) (e + 0x17) == 0 &&
-			    *(int*) (e + 0x1f) != 0 &&
-			    *(int*) (*(int*) (e + 0x1f) + 0x2c) ==
-			        *(int*) (*(int*) (e + 7) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) =
-				    *(int*) (e + 4);
+		*(int*) (m + 0x5c) = *(int*) (gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c)) + 2);
+		for (p = (char*) WORKER_SCAN_BEGIN - 0x165; actionCtx[8] < n && p + 0x165 < (char*) WORKER_SCAN_BEGIN + 0x65400;
+			 p += 0x21c) {
+			if (*(short*) p != -1 && *(int*) (p + 0x16c) == *(int*) (actionCtx[1] + 0x16c) && *(p + 0x165) != 0 &&
+				*(int*) (p + 0x17c) == 0 && *(int*) (p + 0x184) != 0 &&
+				*(int*) (*(int*) (p + 0x184) + 0x2c) == *(int*) (*(int*) (p + 0x16c) + 1)) {
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) = *(int*) (p + 0x169);
 				((HE_MESSAGE_ENVELOPE*) m)->f_10 = ((HE_MESSAGE_ENVELOPE*) m)->f_10 + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
@@ -152,16 +147,18 @@ void ai_DispatchMeisterAction(int* actionCtx)
 	}
 	if (actionCtx[0] == 0x15) {
 		if (actionCtx[5] > 1 && actionCtx[7] == 0) {
-			n = actionCtx[8] + actionCtx[6] % actionCtx[5] + actionCtx[6] / actionCtx[5];
-		} else {
+			n = actionCtx[8];
+			n = n + actionCtx[6] % actionCtx[5];
+			n = n + actionCtx[6] / actionCtx[5];
+		}
+		else {
 			n = actionCtx[6] / actionCtx[5] + actionCtx[8];
 		}
-		rec = gm_QueryEntities(*(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x5d), 2, 6, 0,
-		                   0xdd);
+		rec = gm_QueryEntities(*(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x5d), 2, 6, 0, 0xdd);
 		memset(m, 0, sizeof(m));
 		m[4] = actionCtx[0];
-		((HE_MESSAGE_ENVELOPE*) m)->f_8 = *(int*) (gm_EntityIdField +
-		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
+		((HE_MESSAGE_ENVELOPE*) m)->f_8 =
+			*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
 		((HE_MESSAGE_ENVELOPE*) m)->f_10 = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
@@ -173,24 +170,23 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		*(short*) (m + 0x5a) = *(short*) actionCtx[2];
 		if (rec != 0) {
 			*(int*) (m + 0x60) = *(int*) (rec + 2);
-		} else {
+		}
+		else {
 			rec = gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c));
 			if (rec != 0) {
 				*(int*) (m + 0x60) = *(int*) (rec + 2);
-			} else {
+			}
+			else {
 				*(int*) (m + 0x60) = -1;
 			}
 		}
-		for (e = (char*) WORKER_SCAN_BEGIN;
-		     actionCtx[8] < n && (int) e < ((int) g_entity_base + 0x165); e += 0x21c) {
-			if (*(unsigned short*) (e - 0x165) != 0xffff &&
-			    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
-			    *e != 0 && *(int*) (e + 0x17) == 0 &&
-			    *(int*) (e + 0x1f) != 0 &&
-			    *(int*) (*(int*) (e + 0x1f) + 0x2c) ==
-			        *(int*) (*(int*) (e + 7) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) =
-				    *(int*) (e + 4);
+		id = 0xffff;
+		for (p = (char*) WORKER_SCAN_BEGIN - 0x165; actionCtx[8] < n && p + 0x165 < (char*) WORKER_SCAN_BEGIN + 0x65400;
+			 p += 0x21c) {
+			if (*(unsigned short*) p != id && *(int*) (p + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
+				*(p + 0x165) != 0 && *(int*) (p + 0x17c) == 0 && *(int*) (p + 0x184) != 0 &&
+				*(int*) (*(int*) (p + 0x184) + 0x2c) == *(int*) (*(int*) (p + 0x16c) + 1)) {
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) = *(int*) (p + 0x169);
 				((HE_MESSAGE_ENVELOPE*) m)->f_10 = ((HE_MESSAGE_ENVELOPE*) m)->f_10 + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
@@ -211,14 +207,17 @@ void ai_DispatchMeisterAction(int* actionCtx)
 	if (actionCtx[0] == 0x8c) {
 		gm_QueryEntities(*(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x5d), 1, 0, 0xfd);
 		if (actionCtx[5] > 1 && actionCtx[7] == 0) {
-			n = actionCtx[8] + actionCtx[6] % actionCtx[5] + actionCtx[6] / actionCtx[5];
-		} else {
+			n = actionCtx[6] % actionCtx[5];
+			n = n + actionCtx[8];
+			n = n + actionCtx[6] / actionCtx[5];
+		}
+		else {
 			n = actionCtx[6] / actionCtx[5] + actionCtx[8];
 		}
 		memset(m, 0, sizeof(m));
 		m[4] = actionCtx[0];
-		((HE_MESSAGE_ENVELOPE*) m)->f_8 = *(int*) (gm_EntityIdField +
-		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
+		((HE_MESSAGE_ENVELOPE*) m)->f_8 =
+			*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
 		((HE_MESSAGE_ENVELOPE*) m)->f_10 = 0;
 		((HE_MESSAGE_ENVELOPE*) m)->f_14 = 0;
@@ -228,16 +227,12 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->f_34 = gm_GameTimeTailWord;
 		m[0x36] = 1;
 		*(short*) (m + 0x58) = *(short*) actionCtx[2];
-		for (e = (char*) WORKER_SCAN_BEGIN;
-		     actionCtx[8] < n && (int) e < ((int) g_entity_base + 0x165); e += 0x21c) {
-			if (*(short*) (e - 0x165) != -1 &&
-			    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
-			    *e != 0 && *(int*) (e + 0x17) == 0 &&
-			    *(int*) (e + 0x1f) != 0 &&
-			    *(int*) (*(int*) (e + 0x1f) + 0x2c) ==
-			        *(int*) (*(int*) (e + 7) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) =
-				    *(int*) (e + 4);
+		for (p = (char*) WORKER_SCAN_BEGIN - 0x165; actionCtx[8] < n && p + 0x165 < (char*) WORKER_SCAN_BEGIN + 0x65400;
+			 p += 0x21c) {
+			if (*(short*) p != -1 && *(int*) (p + 0x16c) == *(int*) (actionCtx[1] + 0x16c) && *(p + 0x165) != 0 &&
+				*(int*) (p + 0x17c) == 0 && *(int*) (p + 0x184) != 0 &&
+				*(int*) (*(int*) (p + 0x184) + 0x2c) == *(int*) (*(int*) (p + 0x16c) + 1)) {
+				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->f_10 * 4) = *(int*) (p + 0x169);
 				((HE_MESSAGE_ENVELOPE*) m)->f_10 = ((HE_MESSAGE_ENVELOPE*) m)->f_10 + 1;
 				actionCtx[8] = actionCtx[8] + 1;
 			}
@@ -254,19 +249,15 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		actionCtx[7] = actionCtx[7] + 1;
 		return;
 	}
-	rec = he_StartHandlungSearch(2, 0, actionCtx[0], 3,
-	                   *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1));
+	rec = he_StartHandlungSearch(2, 0, actionCtx[0], 3, *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1));
 	while (rec != 0) {
-		if (actionCtx[0] == 4 &&
-		    *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) {
+		if (actionCtx[0] == 4 && *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) {
 			break;
 		}
-		if (actionCtx[0] == 8 &&
-		    *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) {
+		if (actionCtx[0] == 8 && *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) {
 			break;
 		}
-		if (actionCtx[0] == 3 &&
-		    *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) {
+		if (actionCtx[0] == 3 && *(unsigned short*) (rec + 0xac) == *(int*) actionCtx[2]) {
 			break;
 		}
 		rec = he_fn_Handlung();
@@ -274,8 +265,8 @@ void ai_DispatchMeisterAction(int* actionCtx)
 	if (rec == 0) {
 		memset(m, 0, sizeof(m));
 		m[4] = actionCtx[0];
-		((HE_MESSAGE_ENVELOPE*) m)->f_8 = *(int*) (gm_EntityIdField +
-		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
+		((HE_MESSAGE_ENVELOPE*) m)->f_8 =
+			*(int*) (gm_EntityIdField + *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		((HE_MESSAGE_ENVELOPE*) m)->f_c = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
 		((HE_MESSAGE_ENVELOPE*) m)->f_28 = *(int*) &gm_GameTime;
 		((HE_MESSAGE_ENVELOPE*) m)->f_2c = gm_GameTimeHour;
@@ -306,25 +297,27 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		return;
 	}
 	if (actionCtx[5] > 1 && actionCtx[7] == 0) {
-		n = actionCtx[8] + actionCtx[6] % actionCtx[5] + actionCtx[6] / actionCtx[5];
-	} else {
+		n = actionCtx[8];
+		n = n + actionCtx[6] / actionCtx[5];
+		n = n + actionCtx[6] % actionCtx[5];
+	}
+	else {
 		n = actionCtx[6] / actionCtx[5] + actionCtx[8];
 	}
 	v = 0;
 	if (actionCtx[0] == 8 || actionCtx[0] == 3) {
-		v = (int) gm_QueryEntities(*(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x5d), 1,
-		                       0, 0x37);
-	} else if (actionCtx[0] == 4) {
+		v = (int) gm_QueryEntities(*(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x5d), 1, 0, 0x37);
+	}
+	else if (actionCtx[0] == 4) {
 		v = (int) gm_FindBuildingPrimarySlot((unsigned char*) *(int*) (actionCtx[1] + 0x16c));
 	}
-	for (e = (char*) WORKER_SCAN_BEGIN;
-	     actionCtx[8] < n && (int) e < ((int) g_entity_base + 0x165); e += 0x21c) {
-		id = *(unsigned short*) (e - 0x165);
-		if (id != 0xffff &&
-		    *(int*) (e + 7) == *(int*) (actionCtx[1] + 0x16c) &&
-		    *e != 0 && *(int*) (e + 0x17) == 0) {
-			((void (*)(int, int, unsigned int, int)) he_AssignActionSlot)(*(int*) (actionCtx[1] + 0x16c), v,
-			             id, (int) rec);
+	for (p = (char*) WORKER_SCAN_BEGIN - 0x165; actionCtx[8] < n && p + 0x165 < (char*) WORKER_SCAN_BEGIN + 0x65400;
+		 p += 0x21c) {
+		id = *(unsigned short*) p;
+		if (id != 0xffff && *(int*) (p + 0x16c) == *(int*) (actionCtx[1] + 0x16c) && *(p + 0x165) != 0 &&
+			*(int*) (p + 0x17c) == 0) {
+			((void (*)(int, int, unsigned int, int)
+			) he_AssignActionSlot)(*(int*) (actionCtx[1] + 0x16c), v, id, (int) rec);
 			actionCtx[8] = actionCtx[8] + 1;
 		}
 	}

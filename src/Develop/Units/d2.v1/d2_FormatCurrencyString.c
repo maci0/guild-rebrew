@@ -25,39 +25,39 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 		if (scaled != 0) {
 			if (scaled >= 1000) {
 
+				itoa(scaled, digits, 10);
+				written = -1;
+				n = strlen(digits);
+				p = (strlen(digits) - 1) * flt_one_third + strlen(digits);
 
-			itoa(scaled, digits, 10); written = -1;
-			n = strlen(digits);
-			p = ((double) (strlen(digits) - 1) * flt_one_third
-				+ strlen(digits));
-
-
-			i = strlen(digits);
-			if (i >= 0) {
-				char* c;
-				c = text + p;
-				do {
-					*c = digits[i];
-					c--;
-					if (i != 0 && written > 0 && (written + 1) % 3 == 0) {
-						*c = '.';
+				i = strlen(digits);
+				if (i >= 0) {
+					char* c;
+					c = text + p;
+					do {
+						*c = digits[i];
 						c--;
-					}
-					written++;
-				} while (--i >= 0);
+						if (i != 0 && written > 0 && (written + 1) % 3 == 0) {
+							*c = '.';
+							c--;
+						}
+						written++;
+					} while (--i >= 0);
+				}
+				text[p] = 0;
+				sprintf(dst, "-%s%c", text, 0x11);
+				return;
 			}
-			text[p] = 0;
-			sprintf(dst, "-%s%c", text, 0x11);
-			return; }
-			sprintf(dst, "-%i%c", scaled, 0x11); return; }
-	} else if (scaled >= 1000) {
+			sprintf(dst, "-%i%c", scaled, 0x11);
+			return;
+		}
+	}
+	else if (scaled >= 1000) {
 
-
-		itoa(scaled, digits, 10); written = -1;
+		itoa(scaled, digits, 10);
+		written = -1;
 		n = strlen(digits);
-		p = ((double) (strlen(digits) - 1) * flt_one_third
-			+ (int) strlen(digits));
-
+		p = (strlen(digits) - 1) * flt_one_third + strlen(digits);
 
 		i = strlen(digits);
 		if (i >= 0) {
@@ -76,6 +76,10 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 		text[p] = 0;
 		sprintf(dst, "%s%c", text, 0x11);
 		return;
-	} else if (scaled != 0) { sprintf(dst, "%i%c", scaled, 0x11); return; }
+	}
+	else if (scaled != 0) {
+		sprintf(dst, "%i%c", scaled, 0x11);
+		return;
+	}
 	sprintf(dst, "0%c", 0x11);
 }
