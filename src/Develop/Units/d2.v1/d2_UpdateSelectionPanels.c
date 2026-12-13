@@ -62,6 +62,7 @@ extern int d2_PrevSelectedCount;
 /* ADDRESS: GOLDDE 0x00518130 */
 void d2_UpdateSelectionPanels(void)
 {
+	int _dummy_87;
 	int query[20];
 	char* selected;
 	char* record;
@@ -128,7 +129,7 @@ void d2_UpdateSelectionPanels(void)
 				d2_ShowGebaeudeOptions(d2_SelectedBuilding);
 			}
 			else {
-				d2_RunGebaeudeOptionenDialog((BUILDING_RECORD*) d2_SelectedBuilding);
+				(d2_RunGebaeudeOptionenDialog)((BUILDING_RECORD*) d2_SelectedBuilding);
 			}
 		}
 	}
@@ -155,8 +156,11 @@ void d2_UpdateSelectionPanels(void)
 			 d2_CurrentElementId == d2_InfoPanelPickerBtnId && (main_LoopFlags & 0x2000)) {
 		if (d2_TutorialAllowsFlag(0x80) == 1) {
 			memset(query, 0, sizeof(query));
-			query[1] = 0;
-			query[5] = 4;
+			{
+				register int _reg_8;
+				query[1] = 0;
+				query[5] = 4;
+			}
 			d2_DispatchTutorialInput(0xf, 0, 0, 0);
 			d2_OpenTargetPicker((char*) query, (int) str_empty, (int) str_empty, (void*) d2_NoopTargetPickerCallback);
 			d2_DispatchTutorialInput(0xf, 0, 1, 0);
@@ -171,7 +175,7 @@ refresh:
 		sv_SelectedPersonCount == *(int*) ADDR_774794 && d2_SelectionPanelDirty == 0) {
 		return;
 	}
-	d2_SelectionPanelDirty = 0;
+	d2_SelectionPanelDirty &= 0;
 	d2_DestroySelectionPanel();
 	item = (unsigned short*) d2_SelectedItem;
 	focus = d2_SelectedPerson;
@@ -180,7 +184,7 @@ refresh:
 		d2_OpenTransporterInfoPanel(item);
 		goto reload;
 	}
-	if (!d3_FocusedEntityObject && !sv_SelectionGuardFlag) {
+	if (!sv_SelectionGuardFlag && (!d3_FocusedEntityObject)) {
 		if (count == 0) {
 			record = sv_SelectedBuilding;
 			if (record == 0 && focus == 0) {
@@ -229,8 +233,8 @@ snapshot:
 		*(char**) ADDR_774780 = selected;
 		return;
 	}
-	*(u8**) ADDR_77477C = (u8*) kind;
 	*(char**) ADDR_774778 = d2_VisitedBuilding;
+	*(u8**) ADDR_77477C = (u8*) kind;
 	*(char**) ADDR_774784 = record;
 	*(int*) ADDR_77478C = focus;
 	*(unsigned short**) ADDR_774788 = item;
