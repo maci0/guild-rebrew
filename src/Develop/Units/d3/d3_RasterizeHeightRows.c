@@ -15,31 +15,31 @@
 /* ADDRESS: GOLD 0x00459fa0 */
 void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY)
 {
-	int value;
+	char capped;
+	char mark;
+	int lastX;
 	int capValue;
 	int row;
-	int left;
-	int width;
-	int lastX;
+	int testY;
+	int value;
+	unsigned char* destination;
+	unsigned int carry;
+	unsigned int height;
+	int gridStep;
 	int lastWidth;
 	char* lastGrid;
+	int left;
+	int width;
 	int span;
 	int remaining;
 	int rowOffset;
-	int testY;
 	int growth;
 	int x;
 	int k;
 	int difference;
 	int adjustment;
-	unsigned int height;
 	unsigned int step;
-	unsigned int carry;
 	unsigned __int64 sum;
-	unsigned char* destination;
-	int gridStep;
-	char mark;
-	char capped;
 
 	value = 0;
 	capValue = 0;
@@ -54,12 +54,14 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	if (rows <= 0) {
 		goto L_321;
 	}
-	gridStep = stride * 0x1c;
+	*(&gridStep) = stride * 0x1c;
 	goto L_60;
 L_5d:
 L_60:
-	left = ADD32(LEFT_X, 0xffff) >> 16;
-	width = SUB32(ADD32(RIGHT_X, 0xffff) >> 16, left);
+	difference = LEFT_X;
+	left = ADD32(difference, 0xffff) >> 16;
+	width = ADD32(RIGHT_X, 0xffff) >> 16;
+	width -= left;
 	ROW_WIDTH = width;
 	if (width <= 0) {
 		goto L_21c;
@@ -70,14 +72,19 @@ L_60:
 	if (!(flags & 2)) {
 		goto L_100;
 	}
-	difference = SUB32((int) ((unsigned int) left << 16), LEFT_X);
-	height = (unsigned int) ADD32(LEFT_HEIGHT, (int) (((__int64) difference * HEIGHT_STEP) >> 16));
-	step = (unsigned int) HEIGHT_STEP;
+	difference = SUB32((int) ((unsigned int) left << 16), difference);
+	sum = (unsigned __int64) ((__int64) difference * HEIGHT_STEP);
+	difference = (int) ((__int64) sum >> 16);
 	destination = HEIGHTS + left;
-	for (k = width; k != 0; k--) {
-		*destination++ = (unsigned char) (height >> 16);
+	step = (unsigned int) HEIGHT_STEP;
+	k = ROW_WIDTH;
+	height = (unsigned int) LEFT_HEIGHT + (unsigned int) difference;
+	height = (height >> 16) | (height << 16);
+	step = (step >> 16) | (step << 16);
+	do {
+		*destination++ = (unsigned char) height;
 		height += step;
-	}
+	} while (--k != 0);
 L_100:
 	if (!mark) {
 		goto L_21c;
@@ -87,26 +94,31 @@ L_100:
 	}
 	span = ADD32(ROW_WIDTH, RADIUS * 2);
 	x = SUB32(left, RADIUS);
-	x = x < 1 ? 0 : x;
+	x = x <= 0 ? 0 : x;
 	remaining = SUB32(stride, left);
-	span = span < remaining ? span : remaining;
+	if (span >= remaining) {
+		span = remaining;
+	}
 	d3_FillVertexRecordValues(capValue, span, (int*) (GRID + x * 0x1c));
 	if (capTop == 0 || capped) {
 		goto L_1f4;
 	}
 	rowOffset = RADIUS * stride;
 	testY = ADD32(SUB32(row, RADIUS), startY);
-	for (k = RADIUS; k > 0; k--, testY++, rowOffset -= stride) {
-		if (testY <= 0) {
-			goto L_1e5;
+	carry = (unsigned int) -stride;
+	for (k = RADIUS; k > 0; k--) {
+		if (testY > 0) {
+			growth = RADIUS - k;
+			x = left - growth;
+			x = x <= 0 ? 0 : x;
+			span = ROW_WIDTH + growth * 2;
+			if (span >= remaining) {
+				span = remaining;
+			}
+			d3_FillVertexRecordValues(capValue, span, (int*) (GRID + (x - rowOffset) * 0x1c));
 		}
-		growth = RADIUS - k;
-		x = left - growth;
-		x = x < 1 ? 0 : x;
-		span = ROW_WIDTH + growth * 2;
-		span = span < remaining ? span : remaining;
-		d3_FillVertexRecordValues(capValue, span, (int*) (GRID + (x - rowOffset) * 0x1c));
-	L_1e5:;
+		testY++;
+		rowOffset += (int) carry;
 	}
 L_1f0:
 	capped = 1;
@@ -118,7 +130,7 @@ L_21c:
 	LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
 	LEFT_HEIGHT = ADD32(LEFT_HEIGHT, *(int*) 0xfc2dd0);
 	HEIGHTS += stride;
-	GRID += gridStep;
+	GRID += *(&gridStep);
 	row++;
 	if (row < rows) {
 		goto L_5d;
@@ -135,19 +147,17 @@ L_321:
 	}
 	testY = RADIUS + rows + startY;
 	rowOffset = RADIUS * stride;
-	for (k = RADIUS; k > 0; k--, testY--, rowOffset -= stride) {
-		if (testY > stride) {
-			goto L_316;
+	carry = (unsigned int) -stride;
+	for (k = RADIUS; k > 0; k--) {
+		if (testY <= stride) {
+			growth = RADIUS - k;
+			x = lastX - growth;
+			x = x <= 0 ? 0 : x;
+			span = lastWidth + growth * 2;
+			remaining = span < stride - lastX ? span : stride - lastX;
+			d3_FillVertexRecordValues(capValue, remaining, (int*) (lastGrid + (x + rowOffset) * 0x1c));
 		}
-		growth = RADIUS - k;
-		x = lastX - growth;
-		x = x < 1 ? 0 : x;
-		span = lastWidth + growth * 2;
-		remaining = stride - lastX;
-		if (span < remaining) {
-			remaining = span;
-		}
-		d3_FillVertexRecordValues(capValue, remaining, (int*) (lastGrid + (x + rowOffset) * 0x1c));
-	L_316:;
+		testY--;
+		rowOffset += (int) carry;
 	}
 }
