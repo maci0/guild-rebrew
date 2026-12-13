@@ -126,7 +126,7 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 	if (a1 <= 0) {
 		goto label_ret0;
 	}
-	v24 = a2;
+	v23 = a2;
 	do {
 		if (v13 & 1) {
 			break;
@@ -134,7 +134,7 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 		{
 			v10 = 0;
 			v7 = (unsigned char*) (v27 + 0x94);
-			v28 = *v24;
+			v28 = *v23;
 			v6 = *(int*) (v28 + 0x128);
 			do {
 				if ((*(int*) &v7[-4] == v28) && (*v7 & 1)) {
@@ -192,18 +192,18 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 								if (!*(int*) (v10 + v27)) {
 									break;
 								}
-								if ((*(int*) (*v24 + v10) == v27) && (*(unsigned char*) (*v24 + 4 + v10) & 2)) {
+								if ((*(int*) (*v23 + v10) == v27) && (*(unsigned char*) (*v23 + 4 + v10) & 2)) {
 									v13 = 1;
 									goto label_40875f;
 								}
 								v10 += 8;
 							} while (v10 < 0x110);
 							v10 = *(int*) (v27 + 0x34);
-							v2 = **(int**) (*v24 + 0x124);
+							v2 = **(int**) (*v23 + 0x124);
 							v31 = *(float*) (v10 + 0x4c) - *(float*) (v2 + 0x4c);
 							v32 = *(float*) (v10 + 0x50) - *(float*) (v2 + 0x50);
 							v33 = *(float*) (v10 + 0x54) - *(float*) (v2 + 0x54);
-							v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * flt_0_5 * 0.01f;
+							v31 = (float) sqrt(v31 * v31 + v32 * v32 + v33 * v33) * 0.01f * flt_0_5;
 							*(float*) (v27 + 0x1a4) = v31;
 							if (flt_1_0 < v31) {
 								v31 = flt_1_0;
@@ -220,7 +220,7 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 			goto label_40890a;
 		}
 		while (1) {
-			if ((*(int*) (*v24 + v28) == v27) && (*(unsigned char*) (*v24 + 4 + v28) & 2)) {
+			if ((*(int*) (*v23 + v28) == v27) && (*(unsigned char*) (*v23 + 4 + v28) & 2)) {
 				goto label_408905;
 			}
 			v28 += 8;
@@ -233,11 +233,11 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 			}
 		}
 		v28 = *(int*) (v27 + 0x34);
-		v6 = *(int*) (*v24 + 0x34);
+		v6 = *(int*) (*v23 + 0x34);
 		v31 = *(float*) (v28 + 0x4c) - *(float*) (v6 + 0x4c);
 		v32 = *(float*) (v28 + 0x50) - *(float*) (v6 + 0x50);
 		v33 = *(float*) (v28 + 0x54) - *(float*) (v6 + 0x54);
-		v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * flt_0_5 * 0.01f;
+		v31 = (float) sqrt(v31 * v31 + v32 * v32 + v33 * v33) * 0.01f * flt_0_5;
 		*(float*) (v27 + 0x1a4) = v31;
 		if (flt_1_0 < v31) {
 			v31 = flt_1_0;
@@ -246,7 +246,7 @@ int ch_ReplanBlockedPath(int a0, int a1, int* a2)
 		v13 = 2;
 	label_40890a:
 		v26 += 1;
-		v24 = &v24[1];
+		v23 = &v23[1];
 	} while ((int) v26 < a1);
 	goto label_40892d;
 label_408905:
@@ -263,6 +263,7 @@ label_40892d:
 		v28 += 1;
 	}
 	v11 = (unsigned int*) (v27 + 0x94);
+	v28 = 0;
 	do {
 		v8 = a2[v28];
 		*v11 = v13;
@@ -294,26 +295,27 @@ label_40892d:
 				v6 = 1;
 			}
 			v10 = v6 + 2;
-			while (v6 < v10) {
-				if (!(v6 < *(int*) (v28 + 0xf0))) {
-					break;
-				}
-				v23 = (int*) (unsigned int) *(unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
-				v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v6 * 2);
-				if (v6 == *(int*) (v28 + 0xf0) - 1) {
-					ch_MarkGridDiamond(v23, v22, v37, 0xd, v27);
-				}
-				else {
-					ch_MarkGridDiamond(v23, v22, v37, 1, v27);
-				}
-				v6 = v6 + 1;
+			if (v6 < v10) {
+				do {
+					if (!(v6 < *(int*) (v28 + 0xf0))) {
+						break;
+					}
+					v23 = (int*) (unsigned int) *(unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
+					v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v6 * 2);
+					if (v6 == *(int*) (v28 + 0xf0) - 1) {
+						ch_MarkGridDiamond(v23, v22, v37, 0xd, v27);
+					}
+					else {
+						ch_MarkGridDiamond(v23, v22, v37, 1, v27);
+					}
+					v6 = v6 + 1;
+				} while (v6 < v10);
 			}
 		}
 		v26 += 1;
 	} while ((int) v26 < a1);
 	v28 = 0;
 	do {
-		v13 = v35;
 		v27 = a2[v28];
 		v6 = *(int*) (v27 + 0x128);
 		if ((((v6) && (*(char*) (v6 + 9) == '-')) && (*(int*) (v6 + 0xf4))) && (*(int*) (v6 + 0x154) == -1)) {
@@ -332,20 +334,16 @@ label_40892d:
 			v4 = d3sm_3D2SuperMap(v35, *(int*) (v27 + 0x34) + 0x4c, &v23, &v22, v21);
 			v27 = v36;
 			if (v4) {
-				v10 = 9;
-				if (v36 <= 9) {
-					v10 = v36;
-				}
+				v10 = v27 > 9 ? 9 : v27;
 				if ((v6) && (*(int*) (v6 + 0x154) != -1)) {
-					v34 = 0;
+					ch_MarkGridDiamond(v23, v22, v37, 0, v10);
 				}
 				else {
-					v34 = 0xd;
+					ch_MarkGridDiamond(v23, v22, v37, 0xd, v10);
 				}
-				ch_MarkGridDiamond(v23, v22, v37, v34, v10);
 			}
 			if ((*(int**) (a2[v28] + 0x124)) &&
-				(v6 = **(int**) (a2[v28] + 0x124), d3sm_3D2SuperMap(v13, v6 + 0x4c, &v23, &v22, v21))) {
+				(v6 = **(int**) (a2[v28] + 0x124), d3sm_3D2SuperMap(v35, v6 + 0x4c, &v23, &v22, v21))) {
 				v34 = 0xd;
 				ch_MarkGridDiamond(v23, v22, v37, v34, v27 * 2);
 			}
@@ -357,28 +355,30 @@ label_40892d:
 			if (!v4) {
 				goto label_ret0;
 			}
-			v6 = *(int*) (v28 + 0xf8) + 0x10;
-			v27 = *(int*) (v28 + 0xf0) + -1;
-			if (v6 < v27) {
-				v27 = v6;
+			v27 = *(int*) (v28 + 0xf8) + 0x10;
+			v6 = *(int*) (v28 + 0xf0) + -1;
+			if (v27 < v6) {
+				v6 = v27;
 			}
-			v6 = v27 + 1;
-			v10 = 0;
-			if (v6 < *(int*) (v28 + 0xf0)) {
-				v9 = (unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
+			v10 = v6 + 1;
+			v27 = 0;
+			if (v10 < *(int*) (v28 + 0xf0)) {
+				v9 = (unsigned char*) (*(int*) (v28 + 0xf4) + v10 * 2);
 				v12 = &v25[1];
 				do {
-					v10 += 1;
 					v12[-1] = *v9;
+					v27 += 1;
 					v12[0] = v9[1];
-					v12 = &v12[2];
 					v9 = &v9[2];
-					v6 += 1;
-				} while (v6 < *(int*) (v28 + 0xf0));
+					v12 = &v12[2];
+					v10 += 1;
+				} while (v10 < *(int*) (v28 + 0xf0));
 			}
-			v23 = (int*) (unsigned int) *(unsigned char*) (*(int*) (v28 + 0xf4) + v27 * 2);
-			v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v27 * 2);
-			if ((*(int*) (a0 + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor)) {
+			v8 = *(unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
+			v23 = (int*) v8;
+			v22 = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v6 * 2);
+			v6 = *(int*) (a0 + 0x88);
+			if ((v6 == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor)) {
 				v27 = 5;
 			}
 			v4 = ch_FindWalkableCell(
@@ -402,9 +402,11 @@ label_40892d:
 			(*(int*) (CH_PATH_RESULT + 8)) = CH_PATH_STORAGE;
 			(*(int*) (CH_PATH_RESULT + 4)) = 0x200;
 			if (*(int*) (*(int*) (v35 + 0x24) + (int) (*(int*) (v35 + 0x20) * v15 + (int) v24) * 0x1c) == 0xd) {
-				if ((*(int*) (a0 + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor)) {
+				v6 = *(int*) (a0 + 0x88);
+				if ((v6 == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor)) {
 					v27 = 5;
 				}
+				v8 = *(unsigned int*) (v28 + 0x160) | 1;
 				v4 = ch_FindWalkableCell(
 					v35,
 					*(int*) (a0 + 0x34) + 0x4c,
@@ -414,7 +416,7 @@ label_40892d:
 					&v14,
 					&v26,
 					v36 * v27,
-					(unsigned char) (*(unsigned int*) (v28 + 0x160) | 1)
+					v8
 				);
 				if (v4) {
 					v24 = v14;
@@ -430,7 +432,8 @@ label_40892d:
 				v8 = v15;
 				v14 = v24;
 			}
-			v5 = FindPath(CH_PATH_RESULT, v13, v14, v8, v23, v22, *(unsigned char*) (a0 + 0x240));
+			v3 = (int*) (unsigned int) *(unsigned char*) (a0 + 0x240);
+			v5 = FindPath(CH_PATH_RESULT, v13, v14, v8, v23, v22, (unsigned int) v3);
 			v27 = (*(int*) CH_PATH_RESULT);
 			if (v5 == -1) {
 				ch_RestoreGridRegion(v13);
@@ -443,16 +446,13 @@ label_40892d:
 			v34 = m_alloc((v27 + v10) * 2, str_ch_GetNewPath);
 			*(unsigned int*) (v28 + 0xf4) = v34;
 			v16 = ch_DownsamplePath(a0, CH_PATH_RESULT, v34, v13);
-			v27 = 0;
-			if (1 <= v10) {
-				v6 = v16 * 2;
-				do {
-					v2 = v27 * 2;
-					v27 += 1;
-					*(char*) (v6 + *(int*) (v28 + 0xf4)) = v25[v2];
-					*(char*) (*(int*) (v28 + 0xf4) + 1 + v6) = v25[v2 + 1];
-					v6 += 2;
-				} while (v27 < v10);
+			v6 = 0;
+			v27 = v16 * 2;
+			while (v6 < v10) {
+				*(char*) (v27 + *(int*) (v28 + 0xf4)) = v25[v6 * 2];
+				v6 += 1;
+				*(char*) (*(int*) (v28 + 0xf4) + 1 + v27) = v25[v6 * 2 - 1];
+				v27 += 2;
 			}
 			*(unsigned int*) (v28 + 0xf0) = v16 + v10;
 			*(unsigned int*) (v28 + 0xf8) = 0;
@@ -466,8 +466,8 @@ label_40892d:
 			*v1 = (*(float*) CH_PATH_OFFSET_X) + *v1;
 			*(float*) (v28 + 0x128) = (*(float*) CH_PATH_OFFSET_Y) + *(float*) (v28 + 0x128);
 			*(float*) (v28 + 300) = (*(float*) CH_PATH_OFFSET_Z) + *(float*) (v28 + 300);
-			if (((2 <= v27) &&
-				 (v6 = *(int*) (v28 + 0xf4), *(char*) (v6 + -2 + v27 * 2) == *(char*) (v6 + -4 + v27 * 2))) &&
+			if (((2 <= v27) && (v6 = *(int*) (v28 + 0xf4), *(char*) (v6 + -2 + v27 * 2) == *(char*) (v6 + -4 + v27 * 2))
+				) &&
 				(*(char*) (v6 + -1 + v27 * 2) == *(char*) (v6 + -3 + v27 * 2))) {
 				*(int*) (v28 + 0xf0) = v27 + -1;
 			}
