@@ -75,6 +75,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	int kind;
 	int m;
 	int id;
+	int guildHallId;
 
 	rec = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[buildingEntry->type.u8];
 	id = buildingEntry->entity_id.s32;
@@ -91,7 +92,8 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 				d2_ShowModalMessageBox(buf, 0);
 				return;
 			}
-		} else {
+		}
+		else {
 			if (gm_CanBuildBuildingType(buildingEntry->type.u8 + 1, gm_LocalPlayerSlot) != 1) {
 				io_FormatTextBuffer(buf, 0x17d9);
 				d2_ShowModalMessageBox(buf, 0);
@@ -99,7 +101,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 			}
 		}
 	}
-	lc_GetGebaeudeBauplatz(&bp, (unsigned char *) buildingEntry);
+	lc_GetGebaeudeBauplatz(&bp, (unsigned char*) buildingEntry);
 	if (bp.node != 0) {
 		lc_GetBauplatzPrefix(buildingEntry->type.u8 + 1, (char*) &msg);
 		if (strstr((char*) &msg, bp.node) == 0) {
@@ -107,7 +109,8 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 			d2_ShowModalMessageBox(buf, 0);
 			return;
 		}
-	} else {
+	}
+	else {
 		lc_GetBauplatzPrefix(buildingEntry->type.u8 + 1, (char*) &msg);
 		if (strcmpi((char*) &msg, bp.name) != 0) {
 			io_FormatTextBuffer(buf, 0x17d8, buildingEntry->type.u8 * 14 + 0x49c);
@@ -121,8 +124,11 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		if (d2_ShowModalMessageBox(buf, 0x11) == 0) {
 			return;
 		}
-		if (gm_CheckEntityStock(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], quotedCost,
-		                 gm_ActiveTownIndex) == 0) {
+		if (gm_CheckEntityStock(
+				&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+				quotedCost,
+				gm_ActiveTownIndex
+			) == 0) {
 			return;
 		}
 		m = gm_SearchTable67(id);
@@ -143,8 +149,12 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		msg.f34 = gm_GameTime.d;
 		msg.f58 = msg.fc;
 		cm_SendLogAction(str_building_upgrade);
-		cm_RequestMoveCredits(-1, ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
-		             gm_ActiveTownIndex, quotedCost);
+		cm_RequestMoveCredits(
+			-1,
+			((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+			gm_ActiveTownIndex,
+			quotedCost
+		);
 		cm_SendCopyEntityData((char*) &msg);
 		cm_SendTraceEnd(str_building_upgrade);
 		io_FormatTextBuffer(text, 0x17da, buildingEntry->type.u8 * 14 + 0x49c);
@@ -152,13 +162,14 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		return;
 	}
 	if (kind == 3) {
-		id = *(int*) ((char*) gm_GetGuildHall(1) + 0x5d);
-		m = gm_QueryEntities(id, 2, 6, 0, 0x115);
+		guildHallId = *(int*) ((char*) gm_GetGuildHall(1) + 0x5d);
+		m = gm_QueryEntities(guildHallId, 2, 6, 0, 0x115);
 		if (d2_ShowModalMessageBox(buf, 0x11) == 0) {
 			return;
 		}
-	} else {
-		m = gm_FindBuildingTreasury((unsigned char *) buildingEntry);
+	}
+	else {
+		m = gm_FindBuildingTreasury((unsigned char*) buildingEntry);
 		if (d2_ShowModalMessageBox(buf, 0x11) == 0) {
 			return;
 		}
@@ -171,14 +182,14 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	}
 	memset(&msg, 0, sizeof msg);
 	msg.f4 = 0x1e;
-	msg.f58 = buildingEntry->entity_id.s32;
-	msg.f34 = gm_GameTime.d;
-	msg.f36 = 1;
-	msg.fc = buildingEntry->entity_id.s32;
 	msg.f8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-	msg.f30 = gm_GameTime.c;
-	msg.f2c = gm_GameTime.b;
+	msg.fc = buildingEntry->entity_id.s32;
+	msg.f36 = 1;
 	msg.f28 = gm_GameTime.a;
+	msg.f2c = gm_GameTime.b;
+	msg.f30 = gm_GameTime.c;
+	msg.f34 = gm_GameTime.d;
+	msg.f58 = msg.fc;
 	cm_SendLogAction(str_building_upgrade);
 	cm_RequestMoveCredits(-1, *(int*) (m + 2), gm_ActiveTownIndex, quotedCost);
 	cm_SendCopyEntityData((char*) &msg);
