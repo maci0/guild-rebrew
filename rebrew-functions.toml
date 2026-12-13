@@ -171427,7 +171427,7 @@ size = 58
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-12-06T09:01:06+00:00"
-file = "src/Develop/Units/Error/DumpErrorContext.c"
+file = "src/Develop/Units/Error/ErrorContext.c"
 symbol = "_DumpErrorContext"
 kind = "FUNCTION"
 name = "DumpErrorContext"
@@ -642156,7 +642156,7 @@ symbol = "_fcn_00406120"
 kind = "FUNCTION"
 ["GOLDTL.0x0042e120"]
 size = 86
-file = "src/Develop/Units/Error/PushErrorContext.c"
+file = "src/Develop/Units/Error/ErrorContext.c"
 symbol = "_PushErrorContext"
 name = "PushErrorContext"
 kind = "FUNCTION"
@@ -646924,7 +646924,7 @@ changed_at = "2026-11-01T07:42:19.284931+00:00"
 updated_by = "test"
 ["GOLDTL.0x0042e180"]
 size = 159
-file = "src/Develop/Units/Error/PopErrorContext.c"
+file = "src/Develop/Units/Error/ErrorContext.c"
 symbol = "_PopErrorContext"
 name = "PopErrorContext"
 kind = "FUNCTION"
@@ -883765,6 +883765,7 @@ evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter1.c".d2_CreateTutorialChapter1.GOLDTL]
 source_hash = "3a39a3c04822316cdf88a59cb835f68237972a2855ce0748cc7c770d457ab3e0"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLD]
 source_hash = "48ef5a7cd914e3ec0f1ca2cecebb2cd2ed10baf2b89c1f5141f04252bc71d2b5"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
@@ -883772,6 +883773,7 @@ evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c".d2_CreateTutorialChapter2.GOLDDE]
 source_hash = "48ef5a7cd914e3ec0f1ca2cecebb2cd2ed10baf2b89c1f5141f04252bc71d2b5"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c".d2_CreateTutorialChapter4.GOLD]
 source_hash = "7b94eee9cd95b2f31ab191a415db2a8661ac97a3dd258941d824a2a129622887"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
@@ -883783,6 +883785,7 @@ evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c".d2_CreateTutorialChapter4.GOLDTL]
 source_hash = "7b94eee9cd95b2f31ab191a415db2a8661ac97a3dd258941d824a2a129622887"
 evidence = "Native body inlines the alignment-prefixed memset as lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep stosb/stosd/stosb, which MSVC 6 SP5 PP cannot emit from a C memset (docs/codegen-walls.md 6b); the __asm block reproduces that hand-written sequence"
+
 [source.definitions."src/Develop/Units/m_alloc/d2_InitTutorialMainOutro.c".d2_InitTutorialMainOutro.GOLD]
 source_hash = "9f8122d9b1ff9cb2e01da746981205feed3964ba213a4cd3534cda65638d048a"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x57ba52. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -884139,7 +884142,7 @@ evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (
 source_hash = "909f1364e519e7067c53717a657bdd6905d5784cee71cf8d766d97fa9764d6be"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a10e8. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
-[source.definitions."src/Develop/Units/Error/PopErrorContext.c".fill0_42e180.GOLDTL]
+[source.definitions."src/Develop/Units/Error/ErrorContext.c".fill0_42e180.GOLDTL]
 source_hash = "c595463228bcaa3bef1e20c4d23de40fd117d96c8a63c371fe0f20b4347a1fa7"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205, matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
