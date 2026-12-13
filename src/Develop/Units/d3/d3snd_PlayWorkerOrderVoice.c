@@ -30,8 +30,9 @@ void d3snd_PlayWorkerOrderVoice(void)
 	int average;
 	int quiet;
 	int loud;
-	int quietId;
-	int loudId;
+	register int quietId;
+	register int loudId;
+	int bank;
 
 	loud = 0;
 	quiet = 0;
@@ -42,7 +43,7 @@ void d3snd_PlayWorkerOrderVoice(void)
 	if (gm_RandomFloat01() > 0.4) {
 		return;
 	}
-	if (d3snd_WorkerOrderSampleBank == 0) {
+	if (*(volatile int*) &d3snd_WorkerOrderSampleBank == 0) {
 		d3snd_WorkerOrderSampleBank = sb_LoadLocalizedSampleBank(str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf, 0);
 	}
 	for (p = (int*) WORKER_VOICE_TABLE; (int) p < WORKER_VOICE_TABLE_END; p++) {
@@ -56,7 +57,8 @@ void d3snd_PlayWorkerOrderVoice(void)
 			quiet++;
 			quietId = *(unsigned short*) *p;
 			average = (gm_CalcEntityFavor(gm_LocalPlayerSlot, quietId, 1) + average);
-		} else {
+		}
+		else {
 			loud++;
 			loudId = *(unsigned short*) *p;
 			average = (gm_CalcEntityFavor(gm_LocalPlayerSlot, loudId, 1) + average);
@@ -67,9 +69,11 @@ void d3snd_PlayWorkerOrderVoice(void)
 	}
 	if (average < 0x32) {
 		average = 0;
-	} else if (average < 0x4b) {
+	}
+	else if (average < 0x4b) {
 		average = 1;
-	} else if (average > 0x4b) {
+	}
+	else if (average > 0x4b) {
 		average = 2;
 	}
 	if (quiet < loud) {
@@ -80,35 +84,36 @@ void d3snd_PlayWorkerOrderVoice(void)
 			return;
 		}
 		if (average == 0) {
-			d3snd_PlaySoundEffect(loudId, d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
+			d3snd_PlaySoundEffect(loudId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
 			return;
 		}
 		if (average == 1) {
-			d3snd_PlaySoundEffect(loudId, d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
+			d3snd_PlaySoundEffect(loudId, *(volatile int*) &d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
 			return;
 		}
 		if (average >= 2) {
-			d3snd_PlaySoundEffect(loudId, d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+			d3snd_PlaySoundEffect(loudId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
 			return;
 		}
 		return;
 	}
 	if (quietId == 0xffff) {
-no_representative:
+	no_representative:
+		bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
 		quietId = -5;
-		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
+		d3snd_PlaySoundEffect(quietId, bank, (char*) ADDR_68A958, -1);
 		return;
 	}
 	if (average == 0) {
-		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
+		d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
 		return;
 	}
 	if (average == 1) {
-		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
+		d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
 		return;
 	}
 	if (average >= 2) {
-		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+		d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
 		return;
 	}
 	return;
