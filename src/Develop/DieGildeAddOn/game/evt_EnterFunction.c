@@ -111,8 +111,8 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 	}
 
 	ip->frame = &ip->frames[pos];
-	ip->frames[pos].splice = ip->splice;
 	ip->frames[pos].code = (char*) fn;
+	ip->frames[pos].splice = ip->splice;
 	for (k = 0, sp = (char*) storage; k < fn->argc; k++, sp += 0x60) {
 		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, fn->types[k], 1, (char*) fn->params[k]);
 		if (sym == 0) {

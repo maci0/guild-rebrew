@@ -28,8 +28,8 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 	u8* v9;
 
 	if (*(int*) (shape + 0x26) != -1) {
-		v13 = (int*) (shape + 0x32);
 		v15 = (u32*) (shape + 0x36);
+		v13 = (int*) (shape + 0x32);
 		v8 = 0;
 		if (*(u16*) (shape + 10) > v8) {
 			do {

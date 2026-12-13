@@ -99,7 +99,7 @@ int* d3_CreateSmokeEmitter(
 				++i;
 				sum += timeStep;
 				rec += 0x54;
-			} while (s[D3_SMOKE_PARTICLE_COUNT_INDEX] > i);
+			} while (i < s[D3_SMOKE_PARTICLE_COUNT_INDEX]);
 		}
 	}
 	return s;

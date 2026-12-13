@@ -105,7 +105,8 @@ void d3snd_PlayWorkerOrderVoice(void)
 		return;
 	}
 	if (average == 0) {
-		d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
+		bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
+		d3snd_PlaySoundEffect(quietId, bank, str_SCHLECHTE_GUNST, -1);
 		return;
 	}
 	if (average == 1) {

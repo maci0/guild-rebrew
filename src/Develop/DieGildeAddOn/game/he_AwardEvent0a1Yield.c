@@ -54,8 +54,8 @@ void he_AwardEvent0a1Yield(char* entity)
 	}
 	p = (unsigned short*) (entity + 0xc8);
 	memset(slots, 0, sizeof(slots));
-	n = 0;
 	sp = slots;
+	n = 0;
 	for (i = 4; i != 0; i--) {
 		if (*p != 0) {
 			sp->id = *p;

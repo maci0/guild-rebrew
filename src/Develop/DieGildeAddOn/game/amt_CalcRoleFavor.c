@@ -51,7 +51,7 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 				j = 0;
 				tbl = (int*) 0x5edef0;
 				do {
-					if (code == *tbl) {
+					if (*tbl == code) {
 						v = v +
 							*(float*) ((amt_GetOfficeGroup(*(unsigned char*) (actor + 0x166)) + j * 10) * 4 + 0x5edef4);
 						break;

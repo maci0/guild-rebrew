@@ -48,7 +48,6 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 	int n;
 	int k;
 	int acc;
-	int res1;
 
 	idx = gm_GetSeason((int*) start);
 	f1 = gm_BuildingOpenHours[idx];
@@ -83,8 +82,9 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 		} while (--k != 0);
 	}
 	{
-		int endMin = end->min;
-		res1 = (int) CLAMPF((float) (endMin + end->hour * 60), f1 * 60.0f, f2 * 60.0f);
+		int endMin;
+		endMin = end->hour * 60 + end->min;
+		idx = (int) CLAMPF((float) endMin, f1 * 60.0f, f2 * 60.0f);
 	}
-	return acc - (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f) + res1;
+	return acc - (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f) + idx;
 }

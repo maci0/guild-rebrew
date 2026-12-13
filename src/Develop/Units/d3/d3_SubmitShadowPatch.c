@@ -161,12 +161,10 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 
 		ib = ((D3_SHADOW_PATCH*) s)->f_84;
 		if (ib != 0 && (((D3_SHADOW_PATCH*) s)->f_88 < (h + 1) * (w + 1) || ((D3_SHADOW_PATCH*) s)->f_8c < h * w * 2)) {
-			ops = *(GOLDTL_BufferVtbl**) ib;
-			d3_LastReleaseRefCount = ops->Release(ib);
+			d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) ib)->Release(ib);
 			((D3_SHADOW_PATCH*) s)->f_84 = 0;
 			vb = ((D3_SHADOW_PATCH*) s)->f_80;
-			ops = *(GOLDTL_BufferVtbl**) vb;
-			d3_LastReleaseRefCount = ops->Release(vb);
+			d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) vb)->Release(vb);
 			((D3_SHADOW_PATCH*) s)->f_80 = 0;
 		}
 		if (((D3_SHADOW_PATCH*) s)->f_84 == 0) {
@@ -233,12 +231,10 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 
 	ib = ((D3_SHADOW_PATCH*) s)->f_84;
 	if (ib != 0 && (((D3_SHADOW_PATCH*) s)->f_88 < 4 || ((D3_SHADOW_PATCH*) s)->f_8c < 2)) {
-		ops = *(GOLDTL_BufferVtbl**) ib;
-		d3_LastReleaseRefCount = ops->Release(ib);
+		d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) ib)->Release(ib);
 		((D3_SHADOW_PATCH*) s)->f_84 = 0;
 		vb = ((D3_SHADOW_PATCH*) s)->f_80;
-		ops = *(GOLDTL_BufferVtbl**) vb;
-		d3_LastReleaseRefCount = ops->Release(vb);
+		d3_LastReleaseRefCount = (*(GOLDTL_BufferVtbl**) vb)->Release(vb);
 		((D3_SHADOW_PATCH*) s)->f_80 = 0;
 	}
 	if (((D3_SHADOW_PATCH*) s)->f_84 == 0) {

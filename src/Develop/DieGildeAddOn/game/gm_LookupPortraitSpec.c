@@ -55,7 +55,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 		*(int*) (0x91ac80 + i * 0x44) = value;
 		return (CHARACTER_PORTRAIT_SPEC*) (0x91ac40 + i * 0x44);
 	}
-	if (gm_EntitySlotTable[off + 2] == 0x11) {
+	if ((gm_EntitySlotTable[off + 2] - 0x11) == 0) {
 		return &((CHARACTER_PORTRAIT_SPEC*) g_SpyHeadSets)[(unsigned short) gm_RandomMod(3)];
 	}
 	if (g_entity_type_bytes[off]) {

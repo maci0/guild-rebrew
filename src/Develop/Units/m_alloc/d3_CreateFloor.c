@@ -22,8 +22,8 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 
 	obj = m_alloc(0x8038, str_d3_fl_Floor);
 	obj[0] = gridSize;
-	obj[3] = gridSize - 1;
 	obj[2] = (gridSize * gridSize - 1) | (gridSize - 1);
+	obj[3] = gridSize - 1;
 	p = m_alloc(gridSize * gridSize, str_d3_fl_Height);
 	obj[4] = (int) p;
 	n = obj[0] * obj[0];

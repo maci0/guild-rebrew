@@ -194,9 +194,9 @@ scan:
 	else {
 		goto skip;
 	}
-	*(int*) RADIO_MOUSE_STATE = 0;
-	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
 	*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
+	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
+	*(int*) RADIO_MOUSE_STATE = 0;
 	if (sel < 0) {
 		sel = count - 1;
 	}

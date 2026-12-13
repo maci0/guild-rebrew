@@ -89,7 +89,10 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 			if (d2_CheckActionBlocker(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n)) {
 				gm_ModifyHealth(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -n);
 				d2_SetFormVisibility(win, 0);
-				if (gm_RandomFloat01() < p) {
+				if (!(gm_RandomFloat01() < p)) {
+					d2_ShowModalMessageBox((int) txt_TextEntries[0x17f8], 4);
+					d2_SetFormVisibility(win, 1);
+				} else {
 					ent = he_StartHandlungSearch(1, 0, 0x4f);
 					if (ent != 0) {
 						do {
@@ -103,9 +106,6 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 					}
 done:
 					d2_DialogCloseRequested = 1;
-					d2_SetFormVisibility(win, 1);
-				} else {
-					d2_ShowModalMessageBox((int) txt_TextEntries[0x17f8], 4);
 					d2_SetFormVisibility(win, 1);
 				}
 			}

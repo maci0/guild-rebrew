@@ -38,10 +38,10 @@ int ch_StartTurn90Animation(char* owner, float angle)
 		x = *(float*) (frame - 0x94);
 		y = *(float*) (frame - 0x90);
 		z = *(float*) (frame - 0x8c);
-		type = *(int*) (frame - 0xc0) - 0x1e;
+		a2 = -z;
 		a0 = -x;
 		a1 = angle - y;
-		a2 = -z;
+		type = *(int*) (frame - 0xc0) - 0x1e;
 		*(int*) &flags = 0;
 		*(int*) ((char*) &flags + 4) = 0;
 		*(int*) ((char*) &flags + 8) = 0;

@@ -66,8 +66,8 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 					for (k = 3; k >= 0; --k) {
 						if (score[k + 1] > score[k]) {
 							old = score[k];
-							old_id = ids[k];
 							score[k] = score[k + 1];
+							old_id = ids[k];
 							score[k + 1] = old;
 							ids[k] = ids[k + 1];
 							ids[k + 1] = old_id;

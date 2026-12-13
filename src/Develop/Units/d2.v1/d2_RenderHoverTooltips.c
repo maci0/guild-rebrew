@@ -57,7 +57,7 @@ void d2_RenderHoverTooltips(void)
 			if (!d3_GetObjectScreenRect(m, r)) { continue; }
 		}
 		y = r[1] - 0x40;
-		x = (r[2] - r[0]) / 2 + r[0] - 0x50;
+		x = (int) ((unsigned int) (r[2] - r[0]) / 2) + r[0] - 0x50;
 		if (((char*) s)[4] != 0) {
 			name = (char*) s + 4;
 		} else {
