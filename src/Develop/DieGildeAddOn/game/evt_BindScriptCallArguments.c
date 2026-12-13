@@ -56,15 +56,14 @@ typedef struct EvtSymbol {
 void evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
 {
 	EvtSymbol* sym;
-	EvtCallFrame* slot;
 	int args[8];
 	char storage[8][0x60];
 	int pos;
-	int n;
 	int k;
-	int* incoming;
-	int (*param)[8];
-	int* type;
+	int* types;
+	char* storage_ptr;
+	char* params_ptr;
+	int offset;
 
 	pos = 0;
 	if (fn == 0) {
@@ -83,57 +82,72 @@ void evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
 	}
 	if (pos > 0) {
 		ip->depth++;
+		types = fn->types;
+		storage_ptr = storage[0];
 		for (k = 0; k < fn->argc; k++) {
 			sym = (EvtSymbol*) evt_EvaluateExpression(0);
-			if (fn->types[k] == 6) {
-				strcpy(storage[k], (char*) sym);
-			} else {
+			if (types[k] == 6) {
+				strcpy(storage_ptr, (char*) sym);
+			}
+			else {
 				args[k] = (int) sym;
 			}
+			storage_ptr += 0x60;
+			types++;
 		}
 		if (fn->argc == 0) {
 			ip->depth++;
 		}
 		ip->frame->depth = ip->depth;
-	} else {
-		n = fn->argc;
-		incoming = *(int**) 0x6332c0;
-		for (k = 0; k < n; k++) {
-			if (fn->types[k] == 6) {
-				strcpy(storage[k], (char*) 0x1460400 + k * 0x60);
-			} else {
-				args[k] = incoming[k];
+	}
+	else {
+		types = fn->types;
+		offset = 0;
+		for (k = 0; k < fn->argc; k++) {
+			if (types[k] == 6) {
+				strcpy(storage[k], (char*) (0x1460400 + offset));
 			}
+			else {
+				args[k] = (*(int**) 0x6332c0)[k];
+			}
+			offset += 0x60;
+			types++;
 		}
 	}
 
-	slot = &ip->frames[pos];
-	ip->frame = slot;
-	slot->splice = ip->splice;
-	slot->code = (char*) fn;
-	for (k = 0, param = fn->params, type = fn->types; k < fn->argc; k++, param++, type++) {
-		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, *type, 1, (char*) *param);
+	offset = ip->splice;
+	ip->frame = &ip->frames[pos];
+	ip->frames[pos].splice = offset;
+	ip->frames[pos].code = (char*) fn;
+	types = fn->types;
+	storage_ptr = storage[0];
+	params_ptr = (char*) fn->params;
+	for (k = 0; k < fn->argc; k++) {
+		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, types[k], 1, params_ptr);
 		if (sym == 0) {
 			evt_LogScriptError(ip, ip->depth, (char*) 0x5f8708);
 			evt_RequestScriptExit((char*) ip);
 			return;
 		}
 		switch (sym->kind) {
+		case 2:
+			*sym->data = args[k];
+			break;
 		case 1:
-            *(int*) sym->data = args[k];
-            break;
-        case 2:
-            *sym->data = args[k];
-            break;
+			*(int*) sym->data = args[k];
+			break;
 		case 7:
 			*(float*) sym->data = args[k];
 			break;
 		case 6:
-			strcpy(sym->data, storage[k]);
+			strcpy(sym->data, storage_ptr);
 			break;
 		default:
 			break;
 		}
+		params_ptr += 0x20;
+		types++;
+		storage_ptr += 0x60;
 	}
 	ip->depth = fn->stack_depth;
 	ip->frame->depth = fn->stack_depth;

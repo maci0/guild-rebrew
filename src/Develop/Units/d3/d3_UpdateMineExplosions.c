@@ -73,33 +73,57 @@ int d3_UpdateMineExplosions(void)
 				v7[2] = 38.0f;
 				*(int*) &v7[3] = 0;
 				position[0] = *(float*) (p0 + 0x4c);
-				position[1] = *(float*) (p0 + 0x50);
-				position[2] = *(float*) (p0 + 0x54);
 				color[2] = 0xc0;
 				color[1] = 0xc0;
 				color[0] = 0xc0;
 				color[3] = 0x3f;
-				d3_CreateSmokeEmitter(0, position, 0x1e, 15.0f, 50.0f, 100.0f, 150.0f,
-				    140.0f, 35.0f, v7, 0x190, 6, *(int*) color);
-				d3_SpawnRockDebrisEffect(0, position, 0x1e, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f,
-				    4.0f, 7.0f, 8.0f, *(int*) color);
-				d3_CreateExplosionEmitter(0, position, 0x1e, 70.0f, 50.0f, 20.0f, 60.0f,
-				    0x3c);
-				map = d3_CurrentFloor;
-				n = p->x + p->z * *(int*) map;
-				if (*(unsigned char*) (n + *(int*) (map + 0x14)) != 0) {
-					*(unsigned char*) (n + *(int*) (map + 0x10)) += 0xfb;
+				position[1] = *(float*) (p0 + 0x50);
+				position[2] = *(float*) (p0 + 0x54);
+				d3_CreateSmokeEmitter(
+					0,
+					position,
+					0x1e,
+					15.0f,
+					50.0f,
+					100.0f,
+					150.0f,
+					140.0f,
+					35.0f,
+					v7,
+					0x190,
+					6,
+					*(int*) color
+				);
+				d3_SpawnRockDebrisEffect(
+					0,
+					position,
+					0x1e,
+					5.0f,
+					2.5f,
+					1.0f,
+					3.0f,
+					-3.0f,
+					4.0f,
+					7.0f,
+					8.0f,
+					*(int*) color
+				);
+				d3_CreateExplosionEmitter(0, position, 0x1e, 70.0f, 50.0f, 20.0f, 60.0f, 0x3c);
+				n = p->x + p->z * *(int*) d3_CurrentFloor;
+				if (*(unsigned char*) (n + *(int*) (d3_CurrentFloor + 0x14)) != 0) {
+					map = *(int*) (d3_CurrentFloor + 0x10) + n;
+					*(unsigned char*) map += 0xfb;
 					*(unsigned char*) (p->z * *(int*) d3_CurrentFloor + *(int*) (d3_CurrentFloor + 0x14) + p->x) = 0;
 					d3_BuildFloorGeometry(d3_CurrentFloor);
 					d3_UpdateFloorLighting(d3_CurrentFloor);
 				}
-				sb_PlayVoice((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f,
-				    0x7f, 0, 0);
+				sb_PlayVoice((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, 0, 0);
 				q = (int*) ch_ContextCharacters;
 				do {
 					e = (char*) *q;
 					if (e != 0) {
-						other = *(int*) (e + 0x184);
+						other = *(int*) ((char*) *q + 0x184);
+						e = (char*) *q;
 						if (e[8] != 0) {
 							d3_GridPointToWorld(world, p->x, p->z, position);
 							position[0] -= *(float*) (*(int*) (other + 0x34) + 0x4c);
@@ -107,13 +131,19 @@ int d3_UpdateMineExplosions(void)
 							position[2] -= *(float*) (*(int*) (other + 0x34) + 0x54);
 							d = sqrt(position[2] * position[2] + position[1] * position[1] + position[0] * position[0]);
 							if (d < 100.0f) {
-								n = cut_RandMod(((unsigned char) ((char*) obj)[6] - (unsigned char) ((char*) obj)[5]));
-								dmg = ((double) (unsigned int) (n + (unsigned char) ((char*) obj)[5]) * (*(float*) (e + 0x1c) * 0.01));
+								dmg =
+									((double) (unsigned int) (cut_RandMod(
+																  (unsigned char) ((char*) obj)[6] -
+																  (unsigned char) ((char*) obj)[5]
+															  ) +
+															  (unsigned char) ((char*) obj)[5]) *
+									 (*(float*) (e + 0x1c) * 0.01));
 								dmg2 = ((double) dmg * (1.0 - d * 0.01f));
 								*(int*) (*(char**) q + 0x24) -= dmg2;
 								if (*(int*) (*(char**) q + 0x16c) == cut_CombatDefenderEntity) {
 									d3_ScheduleActionTimer(*q, dmg2, 1);
-								} else {
+								}
+								else {
 									d3_ScheduleActionTimer(*q, dmg2, 2);
 								}
 								if (!cut_HandleUnitDefeat(e)) {
@@ -129,6 +159,6 @@ int d3_UpdateMineExplosions(void)
 			}
 		}
 		p++;
-	} while ((int) p < 0x9ba0c0);
+	} while ((int) &p->z < 0x9ba0cc);
 	return count;
 }

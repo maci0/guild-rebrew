@@ -89,16 +89,17 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 	int i;
 	unsigned char kind;
 	int h;
-	int ent;
 	int pos;
 	int found;
+	int ent;
 	rec35c* rec;
 	int* ids;
+	int* f8s;
 
 	saved = cut_GetRandSeed();
 	cut_ResetEventSlots(cutscene);
 	if (gm_ClientModeFlags & 4) {
-		if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
+		if (*(int*) (cutscene + 0xc) == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 			if (cut_SkipMode != 0) {
 				goto label_4e526f;
 			}
@@ -107,7 +108,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			sprintf(msg.text, s_68d580, cutscene[8]);
 			cm_RequestSysMessage(0x11, &msg);
 		}
-label_4e526f:
+	label_4e526f:
 		if (cut_SkipMode == 0) {
 			cm_WaitNetworkSyncBanner(g_14ac5e8);
 		}
@@ -126,33 +127,33 @@ label_4e526f:
 			}
 			rec = &((rec35c*) cut_ParticipantSlots)[i];
 			if (*(unsigned char*) (cut_ActivePlayerEntity + 2) == 6) {
-				cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
+				cut_ClockDeadline = cut_CurrentTick + cut_TurnDurationTicks;
 				cut_ClockExpired = 0;
-				(cut_CmdEntryTable)[cutscene[8]].f0(rec, id);
-			} else if ((cut_CmdEntryTable)[cutscene[8]].f4 != 0) {
-				(cut_CmdEntryTable)[cutscene[8]].f4(rec, id);
+				cut_CmdEntryTable[cutscene[8]].f0(rec, id);
+			}
+			else if (cut_CmdEntryTable[cutscene[8]].f4 != 0) {
+				cut_CmdEntryTable[cutscene[8]].f4(rec, id);
 			}
 			d2_SetForm(*(int*) (cutscene + 0x2c), 0);
 			io_AppendText((char*) ((int) ((char*) rec + 0x14)));
 			io_AppendText((char*) ((int) s_68b300));
 		}
-	} else if (gm_ClientModeFlags & 4) {
-		cut_ActivePlayerEntity = (unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable;
-		kind = *(unsigned char*) ((unsigned int) cutscene[8] * 0x14 + ADDR_9B084C);
+	}
+	else if (gm_ClientModeFlags & 4) {
+		cut_ActivePlayerEntity = (int) gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c;
+		kind = cut_CmdEntryTable[cutscene[8]].f8;
 		if (kind == 1) {
-			if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
-				rec = (rec35c*) cut_ParticipantSlots;
-				ids = (int*) (cutscene + 0x34);
-				for (i = 0; i < (int) cutscene[0x30]; i++, ids++) {
+			if (*(int*) (cutscene + 0xc) == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
+				for (i = 0, ids = (int*) (cutscene + 0x34), rec = (rec35c*) cut_ParticipantSlots;
+					 i < (int) cutscene[0x30];
+					 i++, ids++, rec++) {
 					ent = gm_LookupEntityRecordById(*ids);
-					if (ent != 0
-							&& *(unsigned char*) (ent + 2) != 6
-							&& *(unsigned char*) (ent + 2) != 7
-							&& rec->f8 == 0) {
+					if (ent != 0 && *(unsigned char*) (ent + 2) != 6 && *(unsigned char*) (ent + 2) != 7 &&
+						rec->f8 == 0) {
 						c1 = *rec;
 						cut_ActivePlayerEntity = ent;
-						if ((cut_CmdEntryTable)[cutscene[8]].f4 != 0) {
-							(cut_CmdEntryTable)[cutscene[8]].f4(&c1, id);
+						if (cut_CmdEntryTable[cutscene[8]].f4 != 0) {
+							cut_CmdEntryTable[cutscene[8]].f4(&c1, id);
 						}
 						c1.f8 = 1;
 						c1.fc = 0;
@@ -164,17 +165,16 @@ label_4e526f:
 						d2_AppendPendingPlayerNames(cutscene);
 						main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
 					}
-					rec++;
 				}
 			}
-			cut_ActivePlayerEntity = (unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable;
-			ent = *(int*) (cut_ActivePlayerEntity + 4);
+			cut_ActivePlayerEntity = (int) gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c;
 			for (i = 0; i < (int) cutscene[0x30]; i++) {
+				ent = *(int*) (cut_ActivePlayerEntity + 4);
 				if (*(int*) (cutscene + 0x34 + i * 4) == ent) {
 					c1 = ((rec35c*) cut_ParticipantSlots)[i];
-					cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
+					cut_ClockDeadline = cut_CurrentTick + cut_TurnDurationTicks;
 					cut_ClockExpired = 0;
-					(cut_CmdEntryTable)[cutscene[8]].f0(&c1, id);
+					cut_CmdEntryTable[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
 					c1.fc = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
@@ -190,11 +190,13 @@ label_4e526f:
 				d2_ShowStatusBanner(g_14ac5ec);
 				main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
 			}
-		} else if (kind == 0) {
+		}
+		else if (kind == 0) {
 			pos = -1;
 			found = -1;
+			ent = *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 			for (i = 0; i < (int) cutscene[0x30]; i++) {
-				if (*(int*) (cutscene + 0x34 + i * 4) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
+				if (*(int*) (cutscene + 0x34 + i * 4) == ent) {
 					pos = i;
 					if (pos != -1) {
 						found = cut_FindPrevActiveSlot(cutscene, pos);
@@ -205,16 +207,15 @@ label_4e526f:
 			while (cut_AreAllPlayersDone(cutscene) == 0) {
 				d2_AppendPendingPlayerNames(cutscene);
 				main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
-				if (pos != -1
-						&& (pos == 0 || ((rec35c*) cut_ParticipantSlots)[found].f8 == 1)
-						&& ((rec35c*) cut_ParticipantSlots)[pos].f8 == 0) {
+				if (pos != -1 && (pos == 0 || ((rec35c*) cut_ParticipantSlots)[found].f8 == 1) &&
+					((rec35c*) cut_ParticipantSlots)[pos].f8 == 0) {
 					cut_DuelTurnPhase = pos;
 					c1 = ((rec35c*) cut_ParticipantSlots)[pos];
 					cut_ActivePlayerEntity = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + pos * 4));
 					d2_AppendPendingPlayerNames(cutscene);
-					cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
+					cut_ClockDeadline = cut_CurrentTick + cut_TurnDurationTicks;
 					cut_ClockExpired = 0;
-					(cut_CmdEntryTable)[cutscene[8]].f0(&c1, id);
+					cut_CmdEntryTable[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
 					c1.fc = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
@@ -225,24 +226,26 @@ label_4e526f:
 					d2_AppendPendingPlayerNames(cutscene);
 					main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
 				}
-				if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
-					for (i = 0; i < (int) cutscene[0x30]; i++) {
-						ent = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + i * 4));
-						if (ent != 0
-								&& *(unsigned char*) (ent + 2) != 6
-								&& *(unsigned char*) (ent + 2) != 7
-								&& (i == 0 || ((rec35c*) cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)].f8 == 1)
-								&& ((rec35c*) cut_ParticipantSlots)[i].f8 == 0) {
+				if (*(int*) (cutscene + 0xc) ==
+					*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
+					for (i = 0, ids = (int*) (cutscene + 0x34), f8s = (int*) ((char*) cut_ParticipantSlots + 8);
+						 i < (int) cutscene[0x30];
+						 i++, ids++, f8s = (int*) ((char*) f8s + 0x35c)) {
+						found = gm_LookupEntityRecordById(*ids);
+						if (found != 0 && *(unsigned char*) (found + 2) != 6 && *(unsigned char*) (found + 2) != 7 &&
+							(f8s == (int*) ((char*) cut_ParticipantSlots + 8) ||
+							 ((rec35c*) cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)].f8 == 1) &&
+							*f8s == 0) {
 							cut_DuelTurnPhase = i;
 							c2 = ((rec35c*) cut_ParticipantSlots)[i];
-							cut_ActivePlayerEntity = ent;
-							if ((cut_CmdEntryTable)[cutscene[8]].f4 != 0) {
-								(cut_CmdEntryTable)[cutscene[8]].f4(&c2, id);
+							cut_ActivePlayerEntity = found;
+							if (cut_CmdEntryTable[cutscene[8]].f4 != 0) {
+								cut_CmdEntryTable[cutscene[8]].f4(&c2, id);
 							}
 							c2.f8 = 1;
 							c2.fc = 0;
 							cm_StageRawPacketPayload(0x35c, &c2);
-							h = cm_RequestSendCutInfo(*(int*) (ent + 4), *(int*) cutscene);
+							h = cm_RequestSendCutInfo(*(int*) (found + 4), *(int*) cutscene);
 							while (cm_GetCommandStatus(h) == 0) {
 								cm_StepCommandQueue();
 							}

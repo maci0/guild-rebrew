@@ -81,17 +81,17 @@ int d2_AppendPlaceholderMarkup(int id)
 	char b3[0x40];
 	char buf[0x17d0];
 	char tmp[0x17d0];
-	int i;
 	int k;
-	int r;
+	int i;
 	int e;
-	char c;
+	int r;
 	int j;
+	char c;
 
-	st.w54 = 0;
 	memcpy(st.tmpl, str_XXXXXXXXX, 10);
 	memset(st.z42, 0, 6);
 	memset(st.dt, 0, 0xc);
+	st.w54 = 0;
 	state = 0;
 	flag = 0;
 	i = 0;
@@ -152,9 +152,10 @@ int d2_AppendPlaceholderMarkup(int id)
 		case 'S':
 		case 's':
 
-			if (buf[i - 1] == '$') {
-				memmove(buf + i + 9, buf + i + 1, strlen(buf) - i);
-				memset(buf + i - 1, 0x20, 10);
+			p = buf + i - 1;
+			if (*p == '$') {
+				memmove(p + 10, p + 2, strlen(buf) - i);
+				memset(p, 0x20, 10);
 				break;
 			}
 			*(int*) (num + 0xc) = 0xff;
@@ -198,7 +199,7 @@ int d2_AppendPlaceholderMarkup(int id)
 				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
 				}
-				if (e < 0) {
+				if (e <= -1) {
 					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				else {
@@ -216,12 +217,12 @@ int d2_AppendPlaceholderMarkup(int id)
 				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 				}
-				if (e > -1) {
-					k = i - io_CopyTrailingDigits(buf, e, b1);
-					sprintf(tmp, str_s_s_s, res, b1, st.tmpl);
+				if (e <= -1) {
+					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				else {
-					sprintf(tmp, str_s_s, res, st.tmpl);
+					k = i - io_CopyTrailingDigits(buf, e, b1);
+					sprintf(tmp, str_s_s_s, res, b1, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 4) {
 					tmp[0] = toupper(tmp[0]);
@@ -234,12 +235,12 @@ int d2_AppendPlaceholderMarkup(int id)
 				else {
 					res = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
 				}
-				if (e > -1) {
-					k = i - io_CopyTrailingDigits(buf, e, b2);
-					sprintf(tmp, str_s_s_s, res, b2, st.tmpl);
+				if (e <= -1) {
+					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				else {
-					sprintf(tmp, str_s_s, res, st.tmpl);
+					k = i - io_CopyTrailingDigits(buf, e, b2);
+					sprintf(tmp, str_s_s_s, res, b2, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 6) {
 					tmp[0] = toupper(tmp[0]);
@@ -330,10 +331,7 @@ int d2_AppendPlaceholderMarkup(int id)
 				flag = 2;
 				sprintf(tmp, num, 0x3e7);
 				res = strlen(tmp) / 3 + strlen(tmp);
-				{
-					char** pp = &p;
-					*pp = num + res;
-				}
+				p = num + res;
 				e = strlen(tmp) - 1;
 				k = -1;
 				while (e >= 0) {
@@ -529,10 +527,9 @@ int d2_AppendPlaceholderMarkup(int id)
 			} while (res != 0);
 			strncpy((char*) tab78, buf + i + 3, k - i - 4);
 			res = atoi((char*) tab78);
-			for (j = id; j < txt_EntryCount; j++) {
-				if (txt_EntryVariantKinds[j] == e) {
-					break;
-				}
+			j = id;
+			while (j < txt_EntryCount && txt_EntryVariantKinds[j] != e) {
+				j++;
 			}
 			if (j >= txt_EntryCount) {
 				ReportClientMessage(str_io_Text_Missing_Random_Text_e_g_r1);
@@ -592,19 +589,22 @@ int d2_AppendPlaceholderMarkup(int id)
 				break;
 			}
 			if (state == 1 || state == 2) {
-				sprintf(tmp, str_s_s, io_SelectDelimitedString(io_DirectivePrefixU[(*(int*) (num + 0xc))], r, 4), s98);
+				res = io_SelectDelimitedString(io_DirectivePrefixU[(*(int*) (num + 0xc))], r, 4);
+				sprintf(tmp, str_s_s, res, s98);
 				if (main_GetLanguage() == 0 && state == 2) {
 					tmp[0] = toupper(tmp[0]);
 				}
 			}
 			if (state == 3 || state == 4) {
-				sprintf(tmp, str_s_s, io_SelectDelimitedString(io_DirectivePrefixB[(*(int*) (num + 0xc))], r, 4), s98);
+				res = io_SelectDelimitedString(io_DirectivePrefixB[(*(int*) (num + 0xc))], r, 4);
+				sprintf(tmp, str_s_s, res, s98);
 				if (main_GetLanguage() == 0 && state == 4) {
 					tmp[0] = toupper(tmp[0]);
 				}
 			}
 			if (state == 5 || state == 6) {
-				sprintf(tmp, str_s_s, io_SelectDelimitedString(io_DirectivePrefixE[(*(int*) (num + 0xc))], r, 4), s98);
+				res = io_SelectDelimitedString(io_DirectivePrefixE[(*(int*) (num + 0xc))], r, 4);
+				sprintf(tmp, str_s_s, res, s98);
 				if (main_GetLanguage() == 0 && state == 6) {
 					tmp[0] = toupper(tmp[0]);
 				}
@@ -612,7 +612,12 @@ int d2_AppendPlaceholderMarkup(int id)
 			if (strlen(tmp) + i > 0x17cb) {
 				return -1;
 			}
-			memmove(buf + i + strlen(tmp) - (r == -1 ? 2 : 3), buf + i, strlen(buf) + 2 - i);
+			if (r != -1) {
+				memmove(buf + i - 3 + strlen(tmp), buf + i, strlen(buf) + 2 - i);
+			}
+			if (r == -1) {
+				memmove(buf + i - 2 + strlen(tmp), buf + i, strlen(buf) + 2 - i);
+			}
 			memcpy(buf + i - 2, tmp, strlen(tmp));
 			state = 0;
 			i -= 2;
