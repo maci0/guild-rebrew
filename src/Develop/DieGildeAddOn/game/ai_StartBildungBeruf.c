@@ -27,8 +27,8 @@ int gm_QueryEntities(int a, int b, int c, int d);
 /* ADDRESS: GOLDDE 0x00484a80 */
 int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 {
-	int idx1;
 	int idx2;
+	int idx1;
 	int maxIdx;
 	union {
 		AI_METHOD_OUT msg;
@@ -159,11 +159,11 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		if (costs[loop] > *(unsigned int*) (obj + 0x194)) {
 			marks[loop] = 0;
 		}
-		else if ((float) (unsigned char) obj[loop + 0x80] != 252.0f) {
-			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
+		else if ((float) (unsigned char) obj[loop + 0x80] == 252.0f) {
+			marks[loop] = 0;
 		}
 		else {
-			marks[loop] = 0;
+			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
 		}
 	}
 	r = marks[idx2] + marks[idx1];
@@ -186,7 +186,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		return r;
 	}
 	if (r != 0) {
-		if (((r == 2) ? (unsigned short) gm_RandomMod(r) : marks[idx1]) == 0) {
+		if (r == 2 ? (unsigned short) gm_RandomMod(r) == 0 : marks[idx1] == 0) {
 			idx1 = idx2;
 		}
 		if (obj[2] == 3) {

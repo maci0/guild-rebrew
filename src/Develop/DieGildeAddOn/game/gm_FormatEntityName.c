@@ -62,7 +62,19 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		break;
 	case 2:
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
-			if (p[0x40]) {
+			if (!p[0x40]) {
+				sprintf(
+					outBuf,
+					"%s %s",
+					txt_GetPackedStringEntry(
+						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
+						1,
+						4
+					),
+					p + 0x30
+				);
+			}
+			else {
 				sprintf(
 					outBuf,
 					"%s %s %s",
@@ -73,18 +85,6 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 					),
 					p + 0x30,
 					p + 0x40
-				);
-			}
-			else {
-				sprintf(
-					outBuf,
-					"%s %s",
-					txt_GetPackedStringEntry(
-						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
-						1,
-						4
-					),
-					p + 0x30
 				);
 			}
 		}
@@ -141,7 +141,7 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 				outBuf,
 				"%s %s",
 				txt_GetPackedStringEntry(
-					txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + ((ENTITY_SLOT*) p)->age.u8],
+					txt_TextEntries[((ENTITY_SLOT*) p)->age.u8 + (p[9] != 0 ? 0x18f : 0x130)],
 					1,
 					4
 				),
@@ -298,7 +298,12 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		else {
 			strcpy((char*) b1, p + 0x30);
 		}
-		sprintf(outBuf, "%s %s", (char*) (i != 0 ? b2 : b3), (char*) b1);
+		if (i != 0) {
+			sprintf(outBuf, "%s %s", (char*) b2, (char*) b1);
+		}
+		else {
+			sprintf(outBuf, "%s %s", (char*) b3, (char*) b1);
+		}
 		break;
 	}
 	return 1;

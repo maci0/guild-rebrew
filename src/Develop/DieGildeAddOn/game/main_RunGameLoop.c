@@ -499,10 +499,10 @@ void main_RunGameLoop(int skipBuildingInit)
 			break;
 		}
 		c = 0;
-		(*(int*) &main_PlayerTurnIndex) = c;
+		main_PlayerTurnIndex = c;
 		if (!(gm_ClientModeFlags & 0x42)) {
 			gm_LocalPlayerSlot = 0;
-			(*(int*) &main_PlayerTurnIndex) = 0;
+			main_PlayerTurnIndex = 0;
 			main_RundenBeginn();
 		}
 		else {
@@ -515,7 +515,7 @@ void main_RunGameLoop(int skipBuildingInit)
 					}
 					p += 0x21c;
 				} while (--count != 0);
-				(*(int*) &main_PlayerTurnIndex) = c;
+				main_PlayerTurnIndex = c;
 			}
 		}
 		if (gm_LocalPlayerSlot < 0x300) {
@@ -533,9 +533,12 @@ void main_RunGameLoop(int skipBuildingInit)
 			goto l_gate;
 		}
 		if (!(gm_ClientModeFlags & 0x46)) {
-			r[2].y = *(int*) ADDR_7F4C04;
-			r[2].x = *(int*) ADDR_7F4C00;
-			r[2].w = *(int*) ADDR_7F4C08;
+			n = *(int*) ADDR_7F4C04;
+			x = *(int*) ADDR_7F4C00;
+			c = *(int*) ADDR_7F4C08;
+			r[2].y = n;
+			r[2].x = x;
+			r[2].w = c;
 			r[2].h = *(short*) ADDR_7F4C0C;
 			sim_SetSyncParams(&r[2], 6, 0, 0);
 			x = cm_RequestSysMessage(3, &r[2]);
@@ -620,9 +623,12 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
 		if (!(gm_ClientModeFlags & 8)) {
-			r[1].x = *(int*) ADDR_7F4C00;
-			r[1].y = *(int*) ADDR_7F4C04;
-			r[1].w = *(int*) ADDR_7F4C08;
+			n = *(int*) ADDR_7F4C00;
+			x = *(int*) ADDR_7F4C04;
+			p = *(int*) ADDR_7F4C08;
+			r[1].x = n;
+			r[1].y = x;
+			r[1].w = p;
 			r[1].h = *(short*) ADDR_7F4C0C;
 			while ((unsigned short) r[1].y < 0x17) {
 				gm_AddTime(&r[1], c, 0x1e, c);
@@ -639,8 +645,10 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (main_QuitAppFlag != c) {
 			goto l_inc;
 		}
-		*(int*) &gm_ClientModeFlags &= 0xbd;
-		(*(int*) &main_PlayerTurnIndex) += 1;
+		n = *(int*) &gm_ClientModeFlags;
+		*(unsigned char*) &n &= 0xbd;
+		*(int*) &gm_ClientModeFlags = n;
+		main_PlayerTurnIndex += 1;
 		goto l_gate;
 	l_inc:
 		(*(int*) &main_PlayerTurnIndex) += 1;
@@ -651,9 +659,12 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		if (nt_ClientSocket == -1) {
 			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
-			r[0].x = *(int*) ADDR_7F4C00;
-			r[0].y = *(int*) ADDR_7F4C04;
-			r[0].w = *(int*) ADDR_7F4C08;
+			n = *(int*) ADDR_7F4C00;
+			x = *(int*) ADDR_7F4C04;
+			p = *(int*) ADDR_7F4C08;
+			r[0].x = n;
+			r[0].y = x;
+			r[0].w = p;
 			r[0].h = *(short*) ADDR_7F4C0C;
 			while ((unsigned short) r[0].y < 0x17) {
 				gm_AddTime(&r[0], 0, 0x1e, 0);
@@ -683,15 +694,18 @@ void main_RunGameLoop(int skipBuildingInit)
 						c++;
 					}
 				}
+				n = *(int*) ADDR_7F4C00;
+				x = *(int*) ADDR_7F4C08;
 				(buf + 0x16c)[0x30] = c;
-				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ADDR_7F4C04;
-				*(int*) ((buf + 0x16c) + 0x18) = *(int*) ADDR_7F4C00;
-				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ADDR_7F4C08;
-				*(short*) ((buf + 0x16c) + 0x24) = *(short*) ADDR_7F4C0C;
+				p = *(int*) ADDR_7F4C04;
+				*(int*) ((buf + 0x16c) + 0x1c) = p;
+				*(int*) ((buf + 0x16c) + 0x18) = n;
 				main_LoopFlags = 0x24087;
 				(buf + 0x16c)[8] = 1;
-				*(int*) ((buf + 0x16c) + 0x14) = -1;
 				(buf + 0x16c)[0x26] = 0x61;
+				*(int*) ((buf + 0x16c) + 0x14) = -1;
+				*(int*) ((buf + 0x16c) + 0x20) = x;
+				*(short*) ((buf + 0x16c) + 0x24) = *(short*) ADDR_7F4C0C;
 				x = cm_EnqueueStagedPacket(buf + 0x16c);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();

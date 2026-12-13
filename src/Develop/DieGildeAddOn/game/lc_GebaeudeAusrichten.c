@@ -131,14 +131,17 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	float dy;
 	float dz;
 	float fDistanz;
-	char* pAktuell;
 	char* pNaechster;
 	char* pCandidate;
 	char* pTemp;
+	char* pGruppe;
+	char* pAktuell;
 	BUILDING_RECORD* pSuch;
 	int i;
 	int iCount;
+	int iIndex;
 	unsigned char cTyp;
+	unsigned char cFlag;
 
 	f.iFlag48 = 1;
 	f.iFlag44 = 1;
@@ -156,7 +159,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			if (pSuch->type.u8 == gebaeudetyp) {
 				io_FormatTextBuffer((char*) f.pObjekte, 0x17f2, gebaeudetyp * 14 + 0x48e);
 				if (d2_ShowModalMessageBox((char*) f.pObjekte, 1) == 0) {
-					return 0;
+					goto ret0_5988b0;
 				}
 				break;
 			}
@@ -168,7 +171,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	*(int*) f.cName = str_gb_prefix;
 	strcat(f.cName, (char*) (lpGebaeudePROT + f.iTypOffset + 1));
 	_strupr(f.cName + 2);
-	pTemp = (char*) f.cGruppen;
+	pGruppe = (char*) f.cGruppen;
 	for (f.fPruef = 0.0f; f.fPruef < 128.0f; f.fPruef += 1.0f) {
 		if (f.fPruef != 0.0f) {
 			sprintf(f.cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, f.cName, (char) (f.fPruef + 65.0f - 1.0f));
@@ -178,8 +181,8 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		if (vfs_ResolvePath(f.cPfad, vfs_RootDir, vfs_RootDir, f.cTmp) != 0) {
 			f.iAnzahl++;
-			strcpy(pTemp, f.cPfad);
-			pTemp += 0x60;
+			strcpy(pGruppe, f.cPfad);
+			pGruppe += 0x60;
 		}
 		else {
 			if (f.fPruef != 0.0f) {
@@ -193,11 +196,11 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		return 0;
 	}
 	f.iKennung = (unsigned short) gm_RandomMod(f.iAnzahl);
-	if (lpGebaeudePROT[f.iTypOffset] == 0x21) {
-		f.iKennung = (*(unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 9) != 1);
+	if (*(unsigned char*) (lpGebaeudePROT + f.iTypOffset) == 0x21) {
+		f.iKennung = (*(unsigned char*) (gm_EntitySlotTable + 9 + gm_LocalPlayerSlot * 0x21c) != 1);
 	}
 	if (lc_GetBauplatzPrefix(gebaeudetyp, f.cOgrName) == 0) {
-		return 0;
+		goto ret0_5988b0;
 	}
 	f.iTreffer = d3_CollectUnusedSceneObjects(f.cOgrName, (void**) f.pListe);
 	d2_CityScrollMapObjects = (char*) f.pListe;
@@ -205,8 +208,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	f.fObjektPos[1] = 0.0f;
 	f.fObjektPos[2] = 0.0f;
 	if (f.iTreffer <= 0) {
-		d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
-		return 0;
+		goto no_obj_5988b0;
 	}
 	i = 0;
 	pCandidate = 0;
@@ -221,10 +223,11 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				f.pObjekte[i] = pTemp;
 				d3_ObjectNoopStub(pTemp);
 				d3_SetNodePosition(pTemp, f.fPos);
+				cFlag = *(unsigned char*) (pTemp + 0x214) & 0x7f;
 				memset(&f.key, 0, sizeof(f.key));
 				*((unsigned char*) &f.key + 2) = 1;
 				*(unsigned char*) &f.key = 0x80;
-				*(unsigned char*) (pTemp + 0x214) &= 0x7f;
+				*(unsigned char*) (pTemp + 0x214) = cFlag;
 				d3_ChangeObjectTransparency(pTemp, *(char**) (pTemp + 0x1cc), f.key);
 				d3_SetSubtreeColor(pTemp, 0xc0, 0xa0, 0x80);
 				dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
@@ -242,8 +245,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		} while (i < iCount);
 	}
 	if (pCandidate == 0) {
-		d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
-		return 0;
+		goto no_obj_5988b0;
 	}
 	UpdateSceneLighting(1);
 	io_ClearInputButtonFlags(2);
@@ -261,21 +263,21 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				f.fObjektPos[2] = *(float*) (pAktuell + 0x8c);
 				d3_DestroyObject(pAktuell);
 			}
-			f.iKennung2 = (unsigned short) gm_RandomMod(f.iAnzahl);
-			strcpy(f.cPfad, f.cGruppen[f.iKennung2]);
+			iIndex = (unsigned short) gm_RandomMod(f.iAnzahl);
+			strcpy(f.cPfad, f.cGruppen[iIndex]);
 			pAktuell = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(f.cPfad, 0, 0);
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}
 			*(unsigned char*) (pAktuell + 0x214) &= 0x7f;
 			d3_SetNodePosition(pAktuell, f.fPos);
-			d3_AlignObjectToTerrain(pAktuell, f.iRot, 0);
+			d3_AlignObjectToTerrain(pAktuell, 1, 0);
 			pNaechster = d3_FindNearestSceneObject(f.fPos, (void**) f.pListe);
 			f.pPrev = pNaechster;
 			if (pNaechster != 0) {
 				d3_ComputeObjectYawToTarget(f.fObjektPos, pNaechster);
 				d3_SetObjectRotation(pAktuell, f.fObjektPos);
-				d3_AlignObjectToTerrain(pAktuell, f.iRot, 0);
+				d3_AlignObjectToTerrain(pAktuell, 1, 0);
 				d2_ShowStatusBanner(str_space_lit);
 				if (f.iRot != 1) {
 					d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
@@ -353,10 +355,11 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		if (pAktuell != 0) {
 			if (f.fPruef < 90.0f) {
+				cFlag = *(unsigned char*) (pAktuell + 0x215) & 0x7f;
 				memset(&f.key, 0, sizeof(f.key));
 				*((unsigned char*) &f.key + 2) = 1;
 				*(unsigned char*) &f.key = 0xdd;
-				*(unsigned char*) (pAktuell + 0x215) &= 0x7f;
+				*(unsigned char*) (pAktuell + 0x215) = cFlag;
 				d3_ChangeObjectTransparency(pAktuell, *(char**) (pAktuell + 0x1cc), f.key);
 				*(unsigned char*) (pAktuell + 0x215) |= 0x80;
 				if (pNaechster != 0) {
@@ -411,11 +414,26 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 		}
 		if (main_RunFrameLoop((int) lc_GebaeudeAusrichten, 0x657c7) == 0) {
-			break;
+			goto ende_5988b0;
 		}
 		f.iRot = 2;
 		pNaechster = 0;
 	}
+
+laden_fehlgeschlagen:
+	sprintf(f.cName, str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G, f.cPfad);
+	ReportClientMessage(f.cName);
+	iCount = f.iTreffer;
+	i = 0;
+	do {
+		if (f.pObjekte[i] != 0) {
+			d3_DestroyObject(f.pObjekte[i]);
+		}
+		i++;
+	} while (i < iCount);
+	return 0;
+
+ende_5988b0:
 	if (f.iErgebnis == 0) {
 		d3_DestroyObject(pAktuell);
 		*name_aus = str_empty;
@@ -432,23 +450,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		i++;
 	} while (i < iCount);
-	if (f.iErgebnis != 0) {
-		if (pAktuell != 0) {
-			d3_DestroyObject(pAktuell);
-		}
+	if (pAktuell != 0) {
+		d3_DestroyObject(pAktuell);
 	}
 	return f.iErgebnis;
 
-laden_fehlgeschlagen:
-	sprintf(f.cName, str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G, f.cPfad);
-	ReportClientMessage(f.cName);
-	iCount = f.iTreffer;
-	i = 0;
-	do {
-		if (f.pObjekte[i] != 0) {
-			d3_DestroyObject(f.pObjekte[i]);
-		}
-		i++;
-	} while (i < iCount);
+no_obj_5988b0:
+	d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
+ret0_5988b0:
 	return 0;
 }

@@ -183,6 +183,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		return 0;
 	}
 	*(float*) (raw + 0x90) = (float) (-*v6) * floorSpec->f_90 * 0.5f;
+	v6[1] = *v6 / 8;
 	*(float*) (raw + 0x94) = floorSpec->f_94 * *(float*) 0x5ebae4;
 	*(float*) (raw + 0x98) = (float) *v6 * floorSpec->f_90 * 0.5f;
 	*(float*) (raw + 0xa0) = floorSpec->f_90;
@@ -192,12 +193,11 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	*(int*) (raw + 0xb4) = width;
 	*(float*) (raw + 0xb8) = -floorSpec->f_90;
 	*(int*) (raw + 0xc0) = width;
-	v6[1] = *v6 / 8;
+	*(unsigned char*) (raw + 0x1c70) &= 0xe1;
 	*(int*) (raw + 0xc8) = width;
 	*(float*) (raw + 0xc4) = floorSpec->f_94;
 	*(float*) (raw + 0x1c64) = 20.0f;
 	*(float*) (raw + 0x1c68) = 40.0f;
-	*(unsigned char*) (raw + 0x1c70) = *(unsigned char*) (raw + 0x1c70) & 0xe1;
 	p48 = raw + 0x1a64;
 	name = ((char*) floorSpec) + 0xa4;
 	count = 8;
@@ -216,21 +216,21 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	if (count > 0) {
 		do {
 			value = *(unsigned char*) (v6[5] + width);
-			if (value >= maxv) {
+			if (maxv <= value) {
 				maxv = value;
 			}
-			if (value <= minv) {
+			if (minv >= value) {
 				minv = value;
 			}
 			width++;
 		} while (width < count);
 	}
-	width = 0;
+	value = 0;
 	if (count > 0) {
 		do {
-			*(char*) (v6[5] + width) = *(char*) (v6[5] + width) - (char) minv;
-			width++;
-		} while (width < *v6 * *v6);
+			*(char*) (v6[5] + value) = *(char*) (v6[5] + value) - (char) minv;
+			value++;
+		} while (value < *v6 * *v6);
 	}
 	d3_InitializeFloorGrid((char*) v6);
 	return v6;
@@ -362,16 +362,19 @@ static int d3_RoundWaterChannel(float value)
 void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 {
 	float base[3];
-	float level, direction, alphaValue, shade, channel, inverse, distanceSquared, fog;
+	float level, direction, alphaValue, shade, channel, inverse;
+	double fog;
 	unsigned int packed;
-	char *vertex, *material, *face, *texture, *state;
-	int *span, *queue;
-	int n, mask, row, x, end, i, count, faces, offset, sample;
-	unsigned int alpha, temp;
-	unsigned char light;
-	int color0, color1, color2;
-	int gridX, gridY;
-	float qx, qy, qz, tx, ty, tz, height;
+	char *vertex, *material, *face, *texture, *state, *heightBase, *lightBase;
+	int* span;
+	int* volatile cursor;
+	int count, faces, n, mask, row, x, i, offset, sample, limit, rowOffset;
+	volatile int conv;
+	unsigned int temp;
+	unsigned char light, alpha;
+	unsigned int masked;
+	int* convp;
+	float point[3], height;
 
 	if (!floor || !chunk || chunk[0x5e] == 0 || chunk[0x60] == 0) {
 		return;
@@ -382,143 +385,145 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	base[2] = *(float*) 0xfbbd08;
 	d3_NormalizeVector(base);
 
-	direction =
-		*(float*) 0x5eb7ac -
-		(float) fabs(*(float*) 0x5ebb7c * base[2] + *(float*) 0x5ebb78 * base[1] + *(float*) 0x5ebb74 * base[0]);
-
 	n = *(int*) floor;
 	mask = *(int*) (floor + 0xc);
 	count = *(int*) (chunk + 0x14);
 	faces = *(int*) (chunk + 0x24);
 	vertex = *(char**) (chunk + 0x1c);
 	span = *(int**) (chunk + 0x34);
+	heightBase = *(char**) (floor + 0x18);
+	lightBase = *(char**) (floor + 0x1c);
 
-	while (span[1] >= 0) {
-		row = span[1];
-		x = span[2];
-		end = span[3];
+	direction =
+		*(float*) 0x5eb7ac -
+		(float) fabs(base[2] * *(float*) 0x5ebb7c + base[1] * *(float*) 0x5ebb78 + base[0] * *(float*) 0x5ebb74);
 
-		temp = *(unsigned char*) (span + 4);
-		material = *(char**) (floor + 0x19e0) + temp * 0x158;
-
-		qx = (float) row * ((float*) 0xfbb8e0)[0] + ((float*) 0xfbbd30)[0];
-		qy = (float) row * ((float*) 0xfbb8e4)[0] + ((float*) 0xfbbd34)[0];
-		qz = (float) row * ((float*) 0xfbb8e8)[0] + ((float*) 0xfbbd38)[0];
-
-		base[0] = (float) x * ((float*) 0xfc0d50)[0] + qx;
-		base[1] = (float) x * ((float*) 0xfc0d54)[0] + qy;
-		base[2] = (float) x * ((float*) 0xfc0d58)[0] + qz;
-
-		level = direction * *(float*) (material + 0x14) + (float) temp;
-
-		if (x > end) {
-			span += 5;
-			continue;
-		}
-
+	cursor = span + 2;
+	if (cursor[-1] >= 0) {
 		do {
-			float px, py, pz;
-			sample = (x & mask) + (row & mask) * n;
-			offset = ((x & 3) + (row & 3) * 4) * 0x10;
+			temp = *(unsigned char*) (cursor + 2);
+			material = *(char**) (floor + 0x19e0) + temp * 0x158;
+			row = cursor[-1];
+			x = cursor[0];
+			rowOffset = (row & mask) * n;
 
-			height = (float) ((unsigned char*) *(char**) (floor + 0x18))[sample];
+			base[0] = (float) row * *(float*) 0xfbb8e0 + *(float*) 0xfbbd30;
+			base[1] = (float) row * *(float*) 0xfbb8e4 + *(float*) 0xfbbd34;
+			base[2] = (float) row * *(float*) 0xfbb8e8 + *(float*) 0xfbbd38;
 
-			px = height * ((float*) 0xfbbd00)[0] + *(float*) (material + 0x38 + offset);
-			py = height * ((float*) 0xfbbd04)[0] + *(float*) (material + 0x3c + offset);
-			pz = height * ((float*) 0xfbbd08)[0] + *(float*) (material + 0x40 + offset);
+			base[0] = (float) x * *(float*) 0xfc0d50 + base[0];
+			base[1] = (float) x * *(float*) 0xfc0d54 + base[1];
+			base[2] = (float) x * *(float*) 0xfc0d58 + base[2];
 
-			*(float*) (vertex) = base[0] + px;
-			*(float*) (vertex + 4) = base[1] + py;
-			*(float*) (vertex + 8) = base[2] + pz;
+			temp = *(unsigned char*) (material + 8);
+			level = direction * *(float*) (material + 0x14) + (float) temp;
 
-			alphaValue = level + *(float*) (material + 0x44 + offset);
+			if (x <= cursor[1]) {
 
-			if (alphaValue >= 0.0f) {
-				if (alphaValue > *(float*) 0x5eb784) {
-					alphaValue = *(float*) 0x5eb784;
-				}
+				do {
+					sample = (x & mask) + rowOffset;
+					height = (float) (unsigned char) heightBase[sample];
+
+					point[0] = height * *(float*) 0xfbbd00;
+					point[1] = height * *(float*) 0xfbbd04;
+					point[2] = height * *(float*) 0xfbbd08;
+					point[0] += *(float*) (material + 0x38 + ((x & 3) + (row & 3) * 4) * 0x10);
+					point[1] += *(float*) (material + 0x3c + ((x & 3) + (row & 3) * 4) * 0x10);
+					point[2] += *(float*) (material + 0x40 + ((x & 3) + (row & 3) * 4) * 0x10);
+
+					*(float*) (vertex) = base[0] + point[0];
+					*(float*) (vertex + 4) = base[1] + point[1];
+					*(float*) (vertex + 8) = base[2] + point[2];
+
+					alphaValue = level + *(float*) (material + 0x44 + ((x & 3) + (row & 3) * 4) * 0x10);
+
+					alphaValue = 0.0f > alphaValue ? 0.0f : (255.0f < alphaValue ? 255.0f : alphaValue);
+
+					alpha = (unsigned char) (int) alphaValue;
+
+					if ((material[0xa] & 1) != 0) {
+						temp = alpha;
+						packed = temp;
+						packed |= temp << 8;
+						packed |= temp << 16;
+						*(unsigned int*) (vertex + 0x40) = packed;
+					}
+					else {
+						light = (unsigned char) lightBase[sample];
+						masked = light & 0x7f;
+						shade = (float) (masked & 0xff) * 2.0f;
+
+						if ((char) light < 0) {
+							convp = &conv;
+							channel = *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20 + *(float*) 0xfbb880;
+							*convp = channel;
+							if (*convp > 255) {
+								*convp = 255;
+							}
+							*(unsigned char*) (vertex + 0x42) = (unsigned char) *convp;
+
+							channel = *(float*) 0xfbb864 * shade + *(float*) 0xfbbd24 + *(float*) 0xfbb884;
+							*convp = channel;
+							if (*convp > 255) {
+								*convp = 255;
+							}
+							*(unsigned char*) (vertex + 0x41) = (unsigned char) *convp;
+
+							channel = *(float*) 0xfbb868 * shade + *(float*) 0xfbbd28 + *(float*) 0xfbb888;
+							*convp = channel;
+							if (*convp > 255) {
+								*convp = 255;
+							}
+							*(unsigned char*) (vertex + 0x40) = (unsigned char) *convp;
+						}
+						else {
+							convp = &conv;
+							channel = *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20;
+							*convp = channel;
+							if (*convp > 255) {
+								*convp = 255;
+							}
+							*(unsigned char*) (vertex + 0x42) = (unsigned char) *convp;
+
+							channel = *(float*) 0xfbb864 * shade + *(float*) 0xfbbd24;
+							*convp = channel;
+							if (*convp > 255) {
+								*convp = 255;
+							}
+							*(unsigned char*) (vertex + 0x41) = (unsigned char) *convp;
+
+							channel = *(float*) 0xfbb868 * shade + *(float*) 0xfbbd28;
+							*convp = channel;
+							if (*convp > 255) {
+								*convp = 255;
+							}
+							*(unsigned char*) (vertex + 0x40) = (unsigned char) *convp;
+						}
+
+						*(unsigned char*) (vertex + 0x43) = alpha;
+
+						temp = *(unsigned int*) (vertex + 0x40);
+						*(unsigned int*) (vertex + 0x44) = temp;
+					}
+
+					base[0] = *(float*) 0xfc0d50 + base[0];
+					base[1] = *(float*) 0xfc0d54 + base[1];
+					base[2] = *(float*) 0xfc0d58 + base[2];
+
+					vertex += 0x50;
+					++x;
+				} while (x <= cursor[1]);
 			}
-			else if (alphaValue < 0.0f) {
-				alphaValue = *(float*) 0x5eb788;
-			}
-
-			alpha = (unsigned int) (int) alphaValue & 0xff;
-
-			if ((material[0xa] & 1) != 0) {
-				temp = alpha;
-				packed = temp;
-				packed |= temp << 8;
-				packed |= temp << 16;
-				*(unsigned int*) (vertex + 0x40) = packed;
-			}
-			else {
-				light = ((unsigned char*) *(char**) (floor + 0x1c))[sample];
-				shade = (float) (light & 0x7f) * 2.0f;
-
-				if ((char) light < 0) {
-					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0] + ((float*) 0xfbb880)[0];
-					color2 = (int) channel;
-					if (color2 > 255) {
-						color2 = 255;
-					}
-
-					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0] + ((float*) 0xfbb884)[0];
-					color1 = (int) channel;
-					if (color1 > 255) {
-						color1 = 255;
-					}
-
-					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0] + ((float*) 0xfbb888)[0];
-					color0 = (int) channel;
-					if (color0 > 255) {
-						color0 = 255;
-					}
-				}
-				else {
-					channel = ((float*) 0xfbb860)[0] * shade + ((float*) 0xfbbd20)[0];
-					color2 = (int) channel;
-					if (color2 > 255) {
-						color2 = 255;
-					}
-
-					channel = ((float*) 0xfbb864)[0] * shade + ((float*) 0xfbbd24)[0];
-					color1 = (int) channel;
-					if (color1 > 255) {
-						color1 = 255;
-					}
-
-					channel = ((float*) 0xfbb868)[0] * shade + ((float*) 0xfbbd28)[0];
-					color0 = (int) channel;
-					if (color0 > 255) {
-						color0 = 255;
-					}
-				}
-
-				*(unsigned char*) (vertex + 0x42) = (unsigned char) color2;
-				*(unsigned char*) (vertex + 0x41) = (unsigned char) color1;
-				*(unsigned char*) (vertex + 0x40) = (unsigned char) color0;
-				*(unsigned char*) (vertex + 0x43) = (unsigned char) alpha;
-
-				temp = *(unsigned int*) (vertex + 0x40);
-				*(unsigned int*) (vertex + 0x44) = temp;
-			}
-
-			base[0] += ((float*) 0xfc0d50)[0];
-			base[1] += ((float*) 0xfc0d54)[0];
-			base[2] += ((float*) 0xfc0d58)[0];
-
-			vertex += 0x50;
-			++x;
-		} while (x <= end);
-		span += 5;
+			cursor += 5;
+		} while (cursor[-1] >= 0);
 	}
 
 	d3_ClassifyMeshClipFlags(chunk[0x62], *(char**) (chunk + 0x1c), count, *(char**) (chunk + 0x2c), faces);
 
 	state = (char*) 0xfc3020 + ((unsigned char) chunk[0x62] & 0x3f) * 0x68;
-	vertex = *(char**) (chunk + 0x1c);
 
 	if (*(unsigned char*) 0x6334a4) {
+		vertex = *(char**) (chunk + 0x1c);
 		for (i = 0; i < count; ++i) {
 			if ((unsigned char) vertex[0x4c] & 0x80) {
 				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
@@ -526,22 +531,21 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + *(float*) 0xfe7604;
 				*(float*) (vertex + 0x1c) = inverse;
 
-				distanceSquared = *(float*) vertex * *(float*) vertex +
-								  *(float*) (vertex + 4) * *(float*) (vertex + 4) +
-								  *(float*) (vertex + 8) * *(float*) (vertex + 8);
-				*(float*) 0xfc294c = distanceSquared;
+				*(volatile float*) 0xfc294c = *(float*) vertex * *(float*) vertex +
+											  *(float*) (vertex + 4) * *(float*) (vertex + 4) +
+											  *(float*) (vertex + 8) * *(float*) (vertex + 8);
 
-				if (!(distanceSquared > *(float*) 0xfc5330)) {
-					fog = *(float*) 0x5eb978;
-				}
-				else {
-					fog = (float) (sqrt(*(float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
-					if (!(fog > *(float*) 0x5eb978)) {
-						fog = *(float*) 0x5eb978 - fog;
+				if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
+					fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
+					if (fog > *(double*) 0x5eb978) {
+						fog = 0.0;
 					}
 					else {
-						fog = *(float*) 0x5eb978;
+						fog = *(double*) 0x5eb978 - fog;
 					}
+				}
+				else {
+					fog = *(double*) 0x5eb978;
 				}
 				vertex[0x4f] = (unsigned char) (int) fog;
 			}
@@ -549,6 +553,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 		}
 	}
 	else {
+		vertex = *(char**) (chunk + 0x1c);
 		for (i = 0; i < count; ++i) {
 			if ((unsigned char) vertex[0x4c] & 0x80) {
 				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
@@ -564,8 +569,9 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	*(int*) 0xfe75b0 += count;
 	*(int*) 0xfc2dc4 += count;
 
-	if (faces >= *(int*) 0xfe73f8 - *(int*) 0xfc2dcc) {
-		faces = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
+	limit = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
+	if (faces >= limit) {
+		faces = limit;
 	}
 
 	face = *(char**) (chunk + 0x2c);
@@ -574,23 +580,24 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 		if ((unsigned char) face[0x24] & 0x80) {
 			material = *(char**) (floor + 0x19e0) + (unsigned char) face[0x25] * 0x158;
 			texture = *(char**) (material + 4);
-			queue = *(int**) 0xfc2dc8;
-			queue[1] = (int) face;
+			(*(int**) 0xfc2dc8)[1] = (int) face;
 
 			if (texture) {
-				queue[0] = ((int) (texture - *(char**) 0xfb9074) >> 7) + 1;
+				(*(int**) 0xfc2dc8)[0] = ((int) (texture - *(char**) 0xfb9074) >> 7) + 1;
 				*(int*) (texture + 0x54) = *(int*) 0x63343c;
 			}
 			else {
-				queue[0] = 0;
+				(*(int**) 0xfc2dc8)[0] = 0;
 			}
 
 			*(char**) (face + 0x14) = texture;
 			*(char**) (face + 0xc) = state;
 			*(int*) (face + 0x1c) = *(int*) (material + 0x148);
 			*(int*) (face + 0x20) = *(int*) (material + 0x14c);
-			*(int**) 0xfc2dc8 = queue + 2;
-			++*(int*) 0xfc2dcc;
+			offset = *(int*) 0xfc2dcc;
+			cursor = *(int**) 0xfc2dc8;
+			*(int**) 0xfc2dc8 = cursor + 2;
+			*(int*) 0xfc2dcc = offset + 1;
 		}
 		face += 0x28;
 	}

@@ -37,16 +37,19 @@ void init_SetPflanzenMap(char* a0, int a1)
 	info = plt_FindPlantInfo(*(unsigned short*) (a0 + 0xa));
 	if (a1 == 0) {
 		n = *(signed char*) (a0 + 0xd) / (unsigned char) info[0x43];
-		if (n < 1)
+		if (n < 1) {
 			n = 1;
+		}
 		sprintf(b1, s_68162c, s_7e1ae0, info + 2, n);
-	} else {
+	}
+	else {
 		n = *(signed char*) (a0 + 0xd) / (unsigned char) info[0x43];
-		if (n < 1)
+		if (n < 1) {
 			n = 1;
+		}
 		sprintf(b1, s_681608, s_7e1ae0, info + 2, n);
 	}
-	obj = ((void* (*)(char*, int, int)) d3_LoadObjectFile)(b1, 0, 0);
+	obj = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(b1, 0, 0);
 	if (obj == NULL) {
 		sprintf(b2, s_6815c8, b1);
 		ReportClientMessage(b2);
@@ -57,8 +60,9 @@ void init_SetPflanzenMap(char* a0, int a1)
 	strcat(obj, b2);
 	((D3_OBJECT_VIEW_TL*) obj)->unbekannt_220.s32 = 1;
 	mat = (char*) *(int*) ADDR_6B8300;
-	if (mat == NULL)
+	if (mat == NULL) {
 		return;
+	}
 	pos[0] = *(float*) (mat + 0x50);
 	pos[1] = *(float*) (mat + 0x54);
 	pos[2] = *(float*) (mat + 0x58);
@@ -70,14 +74,17 @@ void init_SetPflanzenMap(char* a0, int a1)
 	pos[0] += (float) iv * *(float*) (mat + 0x70);
 	pos[1] += (float) iv * *(float*) (mat + 0x74);
 	pos[2] += (float) iv * *(float*) (mat + 0x78);
-	pos[0] += (float) *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] +
-					     *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
-		  *(float*) (mat + 0x80);
-	pos[1] += (float) *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] +
-					     *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
-		  *(float*) (mat + 0x84);
-	pos[2] += (float) *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] +
-					     *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
-		  *(float*) (mat + 0x88);
+	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]),
+	pos[0] += (float) iv *
+			  *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
+			  *(float*) (mat + 0x80);
+	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]),
+	pos[1] += (float) iv *
+			  *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
+			  *(float*) (mat + 0x84);
+	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]),
+	pos[2] += (float) iv *
+			  *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
+			  *(float*) (mat + 0x88);
 	d3_SetNodePosition(obj, pos);
 }

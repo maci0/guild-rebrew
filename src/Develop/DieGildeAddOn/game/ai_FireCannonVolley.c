@@ -85,9 +85,9 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	bits = entry->f08;
 	speed = (factor * entry->f04 - entry->f00) * ((float) gm_CannonShotPower * 0.01f) + entry->f00;
 	if (gm_CannonAmmoKind == 1) {
-		pos.x = flt_50_0 * gm_CannonShotVelocity[0];
-		pos.y = flt_50_0 * g_772864;
-		pos.z = flt_50_0 * g_772868;
+		pos.x = gm_CannonShotVelocity[0] * flt_50_0;
+		pos.y = g_772864 * flt_50_0;
+		pos.z = g_772868 * flt_50_0;
 		pos.x += gm_CannonOriginX;
 		pos.y += gm_CannonOriginY;
 		pos.z += gm_CannonOriginZ;
@@ -106,9 +106,9 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		return 1;
 	}
 	if (gm_CannonAmmoKind == 2) {
-		pos3.x = flt_40_0 * gm_CannonShotVelocity[0];
-		pos3.y = flt_40_0 * g_772864;
-		pos3.z = flt_40_0 * g_772868;
+		pos3.x = gm_CannonShotVelocity[0] * flt_40_0;
+		pos3.y = g_772864 * flt_40_0;
+		pos3.z = g_772868 * flt_40_0;
 		pos.x = pos3.x + gm_CannonOriginX;
 		pos.y = pos3.y + gm_CannonOriginY;
 		pos.z = pos3.z + gm_CannonOriginZ;
@@ -121,9 +121,9 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		pos.x += delta.x;
 		pos.y += delta.y;
 		pos.z += delta.z;
-		delta.x = flt_neg_5_0 * gm_CannonSpreadAxisX;
-		delta.y = flt_neg_5_0 * gm_CannonSpreadAxisY;
-		delta.z = flt_neg_5_0 * gm_CannonSpreadAxisZ;
+		delta.x = gm_CannonSpreadAxisX * flt_neg_5_0;
+		delta.y = gm_CannonSpreadAxisY * flt_neg_5_0;
+		delta.z = gm_CannonSpreadAxisZ * flt_neg_5_0;
 		pos2.x += delta.x;
 		pos2.y += delta.y;
 		pos2.z += delta.z;
@@ -144,9 +144,9 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		return 1;
 	}
 	if (gm_CannonAmmoKind == 3) {
-		tx = flt_40_0 * gm_CannonShotVelocity[0];
-		ty = flt_40_0 * g_772864;
-		tz = flt_40_0 * g_772868;
+		tx = gm_CannonShotVelocity[0] * flt_40_0;
+		ty = g_772864 * flt_40_0;
+		tz = g_772868 * flt_40_0;
 		pos3.x = tx + gm_CannonOriginX;
 		pos3.y = ty + gm_CannonOriginY;
 		pos3.z = tz + gm_CannonOriginZ;
@@ -156,30 +156,30 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		pos.x = tx + gm_CannonOriginX;
 		pos.y = ty + gm_CannonOriginY;
 		pos.z = tz + gm_CannonOriginZ;
-		delta.x = flt_5_0 * gm_CannonShotDirection[0];
-		delta.y = flt_5_0 * g_772884;
+		delta.x = gm_CannonShotDirection[0] * flt_5_0;
+		delta.y = g_772884 * flt_5_0;
+		delta.z = g_772888 * flt_5_0;
 		pos.x += delta.x;
-		delta.z = flt_5_0 * g_772888;
 		pos.y += delta.y;
 		pos.z += delta.z;
-		delta.x = flt_neg_3_0 * gm_CannonShotDirection[0];
-		delta.y = flt_neg_3_0 * g_772884;
-		delta.z = flt_neg_3_0 * g_772888;
+		delta.x = gm_CannonShotDirection[0] * flt_neg_3_0;
+		delta.y = g_772884 * flt_neg_3_0;
+		delta.z = g_772888 * flt_neg_3_0;
 		pos3.x += delta.x;
 		pos3.y += delta.y;
 		pos3.z += delta.z;
 		pos2.x += delta.x;
 		pos2.y += delta.y;
 		pos2.z += delta.z;
-		delta.x = flt_5_0 * gm_CannonSpreadAxisX;
-		delta.y = flt_5_0 * gm_CannonSpreadAxisY;
-		delta.z = flt_5_0 * gm_CannonSpreadAxisZ;
+		delta.x = gm_CannonSpreadAxisX * flt_5_0;
+		delta.y = gm_CannonSpreadAxisY * flt_5_0;
+		delta.z = gm_CannonSpreadAxisZ * flt_5_0;
 		pos3.x += delta.x;
 		pos3.y += delta.y;
 		pos3.z += delta.z;
-		delta.x = flt_neg_5_0 * gm_CannonSpreadAxisX;
-		delta.y = flt_neg_5_0 * gm_CannonSpreadAxisY;
-		delta.z = flt_neg_5_0 * gm_CannonSpreadAxisZ;
+		delta.x = gm_CannonSpreadAxisX * flt_neg_5_0;
+		delta.y = gm_CannonSpreadAxisY * flt_neg_5_0;
+		delta.z = gm_CannonSpreadAxisZ * flt_neg_5_0;
 		pos2.x += delta.x;
 		pos2.y += delta.y;
 		pos2.z += delta.z;

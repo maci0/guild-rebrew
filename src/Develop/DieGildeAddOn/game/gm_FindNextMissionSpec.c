@@ -10,10 +10,10 @@ int* gm_FindNextMissionSpec(int key, int* previous)
 
 	if (previous == 0) {
 		i = 0;
-		p = (int*) ((char*) &gm_MissionSpecs[0].key + 4);
+		p = (int*) &gm_MissionSpecs[0].key;
 		while (1) {
 			if (*p == key) {
-				return (int*) &gm_MissionSpecs[i * 7];
+				return (int*) &gm_MissionSpecs[i * 8 - i];
 			}
 			p = (int*) ((char*) p + 0x1c);
 			i++;
@@ -23,7 +23,7 @@ int* gm_FindNextMissionSpec(int key, int* previous)
 		}
 		return 0;
 	}
-	end = (char*) &gm_MissionSpecs[47];
+	end = (char*) 0x6810f4;
 	if ((char*) previous >= end) {
 		return 0;
 	}

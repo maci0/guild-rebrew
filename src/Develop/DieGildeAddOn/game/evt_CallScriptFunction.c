@@ -28,8 +28,11 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 {
 	int obj;
 	int i;
-	int kind; int* kinds; char* text;
+	int kind;
+	int* kinds;
 	int* argp;
+	int logIndex;
+	int flags;
 
 	if (scriptCtx == 0) {
 		return 0;
@@ -49,27 +52,30 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	}
 	argp = &argCount;
 	kinds = (int*) (obj + 0x28);
-	text = (char*) ADDR_14CB540;
 	for (i = 0; i < *(char*) (obj + 0x24); i++) {
 		kind = *kinds;
 		if (kind == 6) {
-			strcpy(text, (char*) *(argp + 1));
+			strcpy((char*) ADDR_14CB540 + i * 0x60, (char*) *(argp + 1));
 			argp++;
-		} else if (kind == 1) {
-			((int*) evt_CommandLineArgs)[kinds - (int*) (obj + 0x28)] = *(argp + 1);
+		}
+		else if (kind == 1) {
+			*(int*) ((char*) evt_CommandLineArgs + ((char*) kinds - (char*) (obj + 0x28))) = *(argp + 1);
 			argp++;
-		} else if (kind == 2) {
-			((int*) evt_CommandLineArgs)[kinds - (int*) (obj + 0x28)] = *(char*) (argp + 1);
+		}
+		else if (kind == 2) {
+			*(int*) ((char*) evt_CommandLineArgs + ((char*) kinds - (char*) (obj + 0x28))) = *(char*) (argp + 1);
 			argp++;
 		}
 		kinds++;
-		text += 0x60;
 	}
 	evt_EnterFunction((int) scriptCtx, obj);
-	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | evt_SCRIPT_RUNNING;
+	flags = *(int*) (scriptCtx + 0x124) | evt_SCRIPT_RUNNING;
+	*(int*) (scriptCtx + 0x124) = flags;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
-	sprintf((char*) &evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21 + 1], str_Run_script_s, scriptCtx);
-	evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21] = 0;
+	logIndex = evt_ScriptErrorCount * 0x21;
+	sprintf((char*) &evt_ScriptErrorLog[logIndex + 1], str_Run_script_s, scriptCtx);
+	logIndex = evt_ScriptErrorCount * 0x21;
+	evt_ScriptErrorLog[logIndex] = 0;
 	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;
 	if (evt_ScriptErrorCount > 0x1e) {
 		evt_ScriptErrorCount = 0;

@@ -36,14 +36,15 @@ int gm_FindRichestEntity(short* out, int* value)
 	int v;
 	unsigned char* p;
 
-	rec = *(int**) RICHEST_CACHE;
 	now = gm_GameTime.a;
+	rec = *(int**) RICHEST_CACHE;
 	best = -100000;
 	limit = 0xffff;
-	if (rec == 0 || *(int*) RICHEST_CACHE_YEAR < now || *(unsigned short*) rec == 0xffff || ((unsigned char*) rec)[8] == 0) {
-		p = (unsigned char*) RICHEST_SCAN_START;
-		i = 0;
+	if (rec == 0 || *(int*) RICHEST_CACHE_YEAR < now || *(unsigned short*) rec == 0xffff ||
+		((unsigned char*) rec)[8] == 0) {
 		*(int*) RICHEST_CACHE_YEAR = now;
+		i = 0;
+		p = (unsigned char*) RICHEST_SCAN_START;
 		while ((int) p < RICHEST_SCAN_END) {
 			if (*(unsigned short*) (p - 2) != 0xffff && *p < 0xa && p[6] > 0) {
 				v = gm_CalcPersonWealth(i);
@@ -59,15 +60,16 @@ int gm_FindRichestEntity(short* out, int* value)
 			rec = (int*) (RICHEST_ENTITY_BASE + limit * 0x21c);
 			*(int*) RICHEST_CACHE_VALUE = best;
 			*(int**) RICHEST_CACHE = rec;
-		} else {
+		}
+		else {
 			*(int**) RICHEST_CACHE = 0;
 			*(int*) RICHEST_CACHE_VALUE = 0xc80;
 			goto no_record;
 		}
 	}
 	if (rec != 0) {
-		*value = *(int*) RICHEST_CACHE_VALUE;
 		*out = *(short*) rec;
+		*value = *(int*) RICHEST_CACHE_VALUE;
 		return 1;
 	}
 no_record:

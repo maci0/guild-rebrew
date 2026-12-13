@@ -170,53 +170,39 @@ typedef int (__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 /* ADDRESS: GOLD 0x0041e390 */
 void dd_PresentDrawingBuffer(void)
 {
-	unsigned int flipFlags;
-	unsigned int pad;
-	void* buffer;
-	void* primary;
-	int result;
+	volatile unsigned int flipFlags;
+	volatile void* buffer;
+	POINT origin;
 	RECT destination;
 	RECT source;
-	POINT origin;
-	size_t n;
+	void* primary;
+	int result;
+	int mode;
+	int flags;
+	HDC dc;
+	HDC memoryDC;
 
-	flipFlags = *(unsigned char*) 0x631221 ? 1 : 9;
-	pad = 0;
+	flags = 1;
+	flipFlags = flags;
+	if (*(unsigned char*) 0x631221 == 0) {
+		flipFlags = 9;
+		flags = flipFlags;
+	}
+	mode = *(int*) 0x14635ac;
 	*(unsigned char*) 0x631222 = 0;
 	*(unsigned char*) 0x631223 = 0;
-	switch (*(int*) 0x14635ac) {
+	switch (mode) {
 	case 4:
-		buffer = dd_LockPrimarySurface(*(void**) 0x631208);
+		buffer = (void*) dd_LockPrimarySurface(*(void**) 0x631208);
 		if (buffer == 0) {
-			break;
+			return;
 		}
-		n = *(unsigned int*) 0x146358c;
-		if (n > 3) {
-			memcpy(buffer, *(void**) 0x1463584, n & ~3u);
-			memcpy((char*) buffer + (n & ~3u), (char*) *(void**) 0x1463584 + (n & ~3u), n & 3);
-		}
-		else {
-			memcpy(buffer, *(void**) 0x1463584, n);
-		}
+		memcpy(buffer, *(void**) 0x1463584, *(int*) 0x146358c);
 		d3_UnlockSurface(*(void**) 0x631208);
 		do {
 			primary = *(void**) 0x631210;
 			result = ((DD_PRESENT_FLIP) (*(void***) primary)[11])(primary, 0, flipFlags);
 			if (result == 0) {
-				*(int*) 0x63120c = *(int*) 0x63120c == 0;
-				return;
-			}
-			if (result != (int) 0x887601c2) {
-				return;
-			}
-		} while (dd_RestoreAllSurfacesIfActive());
-		return;
-	case 3:
-		do {
-			primary = *(void**) 0x631210;
-			result = ((DD_PRESENT_FLIP) (*(void***) primary)[11])(primary, 0, flipFlags);
-			if (result == 0) {
-				*(int*) 0x63120c = *(int*) 0x63120c == 0;
 				return;
 			}
 			if (result != (int) 0x887601c2) {
@@ -225,28 +211,34 @@ void dd_PresentDrawingBuffer(void)
 		} while (dd_RestoreAllSurfacesIfActive());
 		return;
 	case 2:
-		buffer = dd_LockPrimarySurface(*(void**) 0x631208);
-		if (buffer == 0) {
-			break;
+		buffer = (void*) dd_LockPrimarySurface(*(void**) 0x631208);
+		if (buffer) {
+			memcpy(buffer, *(void**) 0x1463584, *(int*) 0x146358c);
+			d3_UnlockSurface(*(void**) 0x631208);
+			GetClientRect(*(HWND*) 0x1463574, &destination);
+			flags = 0;
+			origin.x = origin.y = flags;
+			ClientToScreen(*(HWND*) 0x1463574, &origin);
+			OffsetRect(&destination, origin.x, origin.y);
+			do {
+				primary = *(void**) 0x631210;
+				result = ((DD_PRESENT_BLT) (*(void***) primary
+				)[5])(primary, &destination, *(void**) 0x631208, (void*) flags, 0x1000000, flags);
+				if (result == 0) {
+					return;
+				}
+				if (result != (int) 0x887601c2) {
+					return;
+				}
+			} while (dd_RestoreAllSurfacesIfActive());
+			return;
 		}
-		n = *(unsigned int*) 0x146358c;
-		if (n > 3) {
-			memcpy(buffer, *(void**) 0x1463584, n & ~3u);
-			memcpy((char*) buffer + (n & ~3u), (char*) *(void**) 0x1463584 + (n & ~3u), n & 3);
-		}
-		else {
-			memcpy(buffer, *(void**) 0x1463584, n);
-		}
-		d3_UnlockSurface(*(void**) 0x631208);
-		GetClientRect(*(HWND*) 0x1463574, &destination);
-		origin.x = origin.y = 0;
-		ClientToScreen(*(HWND*) 0x1463574, &origin);
-		OffsetRect(&destination, origin.x, origin.y);
+	case 3:
 		do {
 			primary = *(void**) 0x631210;
-			result =
-				((DD_PRESENT_BLT) (*(void***) primary)[5])(primary, &destination, *(void**) 0x631208, 0, 0x1000000, 0);
+			result = ((DD_PRESENT_FLIP) (*(void***) primary)[11])(primary, 0, flags);
 			if (result == 0) {
+				*(int*) 0x63120c = (*(int*) 0x63120c == 0);
 				return;
 			}
 			if (result != (int) 0x887601c2) {
@@ -256,40 +248,25 @@ void dd_PresentDrawingBuffer(void)
 		return;
 	case 1:
 		GetClientRect(*(HWND*) 0x1463574, &destination);
-		origin.x = origin.y = 0;
+		flags = 0;
+		origin.x = origin.y = flags;
 		ClientToScreen(*(HWND*) 0x1463574, &origin);
 		OffsetRect(&destination, origin.x, origin.y);
-		source.left = source.top = 0;
-		source.right = *(int*) 0x1463598;
+		source.left = source.top = flags;
 		source.bottom = *(int*) 0x1463594;
+		source.right = *(int*) 0x1463598;
 		primary = *(void**) 0x631210;
-		((DD_PRESENT_BLT) (*(void***) primary)[5])(primary, &destination, *(void**) 0x631208, &source, 0x1000200, 0);
+		((DD_PRESENT_BLT) (*(void***) primary
+		)[5])(primary, &destination, *(void**) 0x631208, &source, 0x1000200, flags);
 		return;
-	case 0: {
-		HDC dc;
-		HDC memoryDC;
-		HGDIOBJ oldBitmap;
+	case 0:
 		dc = GetDC(*(HWND*) 0x1463574);
 		memoryDC = CreateCompatibleDC(dc);
-		oldBitmap = SelectObject(memoryDC, *(HGDIOBJ*) 0x14650e0);
+		buffer = (void*) SelectObject(memoryDC, *(HGDIOBJ*) 0x14650e0);
 		BitBlt(dc, 0, 0, *(int*) 0x1463598, *(int*) 0x1463594, memoryDC, 0, 0, 0xcc0020);
 		ReleaseDC(*(HWND*) 0x1463574, dc);
-		SelectObject(memoryDC, oldBitmap);
+		SelectObject(memoryDC, (HGDIOBJ) buffer);
 		DeleteDC(memoryDC);
-	}
 		return;
-	}
-	{
-		do {
-			primary = *(void**) 0x631210;
-			result = ((DD_PRESENT_FLIP) (*(void***) primary)[11])(primary, 0, flipFlags);
-			if (result == 0) {
-				*(int*) 0x63120c = *(int*) 0x63120c == 0;
-				return;
-			}
-			if (result != (int) 0x887601c2) {
-				return;
-			}
-		} while (dd_RestoreAllSurfacesIfActive());
 	}
 }

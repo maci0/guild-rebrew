@@ -35,35 +35,41 @@ extern int d3_RasterLeftXStep;
 /* ADDRESS: GOLDDE 0x0044bbc0 */
 void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 {
+	int dy;
 	int y0;
 	int x0;
 	int z0;
-	int dy;
 	int slope;
 	int sx;
 	int sz;
 	int span;
+	__int64 t;
 
-	x0 = ARR_X[topIdx];
+	dy = ARR_Y[botIdx] - ARR_Y[topIdx];
 	y0 = ARR_Y[topIdx];
+	x0 = ARR_X[topIdx];
 
-	dy = ARR_Y[botIdx] - y0;
 	if (dy < 0x10000) {
-		slope = 0x40000000 / dy;
 		z0 = ARR_Z[topIdx];
-		sx = (ARR_X[botIdx] - x0 * slope) >> 14;
-		sz = (ARR_Z[botIdx] - z0 * slope) >> 14;
+		slope = 0x40000000 / dy;
+		sx = ARR_X[botIdx];
+		sx -= x0 * slope;
+		sx >>= 14;
+		sz = ARR_Z[botIdx];
+		sz -= z0 * slope;
 		STEP_X = sx;
+		sz >>= 14;
 	}
 	else {
 		sx = (((__int64) ARR_X[botIdx] - x0) * 0x10000 / dy);
 		z0 = ARR_Z[topIdx];
-		sz = (((__int64) ARR_Z[botIdx] - z0) * 0x10000 / dy);
+		t = (__int64) ARR_Z[botIdx] - z0;
 		STEP_X = sx;
+		sz = (int) (t * 0x10000 / dy);
 	}
 
 	STEP_Z = sz;
 	span = ((y0 + 0xffff) & 0xffff0000) - y0;
-	CUR_X = (sx * span >> 16) + x0;
-	CUR_Z = (sz * span >> 16) + z0;
+	CUR_X = x0 + ((sx * span) >> 16);
+	CUR_Z = z0 + ((sz * span) >> 16);
 }

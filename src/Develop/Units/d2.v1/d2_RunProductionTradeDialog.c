@@ -83,16 +83,16 @@ typedef struct {
 int d2_RunProductionTradeDialog(char* building)
 {
 	Req_59ba40 req;
-	char buf[4];
-	int v15;
-	int v16;
 	int item;
-	int count;
-	int any;
-	int r;
-	int h;
-	int q;
+	int v15;
 	int t;
+	char buf[4];
+	int v16;
+	int q;
+	int h;
+	int r;
+	int any;
+	int count;
 	int found;
 	int i;
 	int k;
@@ -101,8 +101,9 @@ int d2_RunProductionTradeDialog(char* building)
 	int* acc;
 	char* row;
 
-	if (d2_CheckOwnerBlocked((int) building))
+	if (d2_CheckOwnerBlocked((int) building)) {
 		return 0;
+	}
 	h = d2_LoadForm(0, 0, "Handel\\Handel_PRODUKTION");
 	d2_CenterDialogWindows(h);
 	d2_InitPlayerBar(building, 0);
@@ -118,50 +119,66 @@ int d2_RunProductionTradeDialog(char* building)
 	*(int*) (m + ADDR_10162F0) = 0xe;
 	*(int*) (m + ADDR_10162F4) = 0xe;
 	d2_DrawPanelFrame(k, 0x70b, 0x742);
-	d2_CreateWindowScrollbar(0x270, 0x15e, d2_CurrentWindowId, d2_GetFormWindow(h, 2, 0x78, &v16, &v15, &item));
+	p = (int*) &v16;
+	acc = (int*) &v15;
+	q = d2_GetFormWindow(h, 2, 0x78, p, acc, (int*) &item);
+	d2_CreateWindowScrollbar(0x270, 0x15e, d2_CurrentWindowId, q);
 	*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[item].font = 0x54;
 	do {
 		d2_SetForm(h, 2);
 		t = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 2, 6, 0, 0xff);
-		if (!t)
+		if (!t) {
 			return 0;
+		}
 		q = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xfe);
-		if (!q)
+		if (!q) {
 			return 0;
+		}
 		r = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 2, 6, 0, 0x2a);
-		if (!r)
+		if (!r) {
 			return 0;
+		}
 		if ((d2_DialogButtonAction != -1) && (he_ActivePromptActorId == h)) {
 			any = 0;
 			p = (int*) 0x7e30e0;
 			do {
-				if ((int) p >= 0x7e35e0)
+				if ((int) p >= 0x7e35e0) {
 					break;
-				if (p[-4] == 0xffff)
+				}
+				if (p[-4] == 0xffff) {
 					break;
-				if (*p)
+				}
+				if (*p) {
 					any = 1;
+				}
 				p += 10;
 			} while (!any);
-			if (count >= 1) {
+			if (count > 0) {
 				for (k = 0; k < count; k++) {
-					if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + 0x34 + k * 0x58)) {
+					if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + k * 0x58 + 0x34)) {
 						if (!any) {
 							p = (int*) 0x7e30d0;
 							do {
-								if (*p == 0xffff)
+								if (*p == 0xffff) {
 									break;
-								row = *(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].ptr_17c;
-								if (row && (*row == 3) && (*(int*) (row + 0x10) == *(int*) (building + 1)) && (*(unsigned short*) (row + 0xac) == *(unsigned int*) (d2_ProductionPanels + k * 0x58)))
-									*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].selected = 1;
+								}
+								row = *(char**) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].ptr_17c;
+								if (row && (*row == 3) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
+									(*(unsigned short*) (row + 0xac) ==
+									 *(unsigned int*) (d2_ProductionPanels + k * 0x58))) {
+									*(char*) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].selected = 1;
+								}
 								p += 10;
 							} while ((int) p < 0x7e35d0);
-						} else {
+						}
+						else {
 							d3snd_PlayWorkerOrderVoice();
 							found = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (building + 1));
 							while (found) {
-								if (*(unsigned short*) (found + 0xac) == *(unsigned int*) (d2_ProductionPanels + k * 0x58))
+								if (*(unsigned short*) (found + 0xac) ==
+									*(unsigned int*) (d2_ProductionPanels + k * 0x58)) {
 									goto located;
+								}
 								found = he_fn_Handlung();
 							}
 							memset(&req, 0, sizeof(req));
@@ -169,7 +186,8 @@ int d2_RunProductionTradeDialog(char* building)
 							req.f16 = 0;
 							req.f20 = 0;
 							req.flag36 = 1;
-							req.f8 = *(unsigned int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)].entity_id;
+							req.f8 = *(unsigned int*) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (building + 0x27)]
+										  .entity_id;
 							req.f12 = *(unsigned int*) (building + 1);
 							req.c28 = gm_GameTime;
 							req.c2c = gm_GameTimeHour;
@@ -180,22 +198,26 @@ int d2_RunProductionTradeDialog(char* building)
 							req.f70 = ((OBJECT_INSTANCE*) r)->entity_id.u32;
 							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
-							while (!cm_GetCommandStatus(m))
+							while (!cm_GetCommandStatus(m)) {
 								main_RunFrameLoop(0, 0x20007);
+							}
 							found = cm_GetCommandResult(m);
-located:
+						located:
 							p = (int*) 0x7e30d0;
 							do {
-								if (*p == 0xffff)
+								if (*p == 0xffff) {
 									break;
+								}
 								if (p[4]) {
-									((void (*)(char*, int, int, int)) he_AssignActionSlot)(building, sv_SelectedBuilding, *p, found);
-									*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].selected = 0;
+									((void (*)(char*, int, int, int)
+									) he_AssignActionSlot)(building, sv_SelectedBuilding, *p, found);
+									*(char*) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].selected = 0;
 								}
 								p += 10;
 							} while ((int) p < 0x7e35d0);
-							if (!*(int*) (found + 0x70))
+							if (!*(int*) (found + 0x70)) {
 								*(int*) (found + 0x70) = 1;
+							}
 						}
 					}
 				}
@@ -203,25 +225,28 @@ located:
 		}
 		if (io_RightButtonReleased) {
 			any = 0;
-			p = (int*) 0x7e30e0;
-			do {
-				if ((int) p >= 0x7e35e0)
+			for (p = (int*) 0x7e30e0; !any; p += 10) {
+				if ((int) p >= 0x7e35e0) {
 					break;
-				if (p[-4] == 0xffff)
+				}
+				if (p[-4] == 0xffff) {
 					break;
-				if (*p)
+				}
+				if (*p) {
 					any = 1;
-				p += 10;
-			} while (!any);
+				}
+			}
 			if (any) {
 				p = (int*) 0x7e30d0;
 				do {
-					if (*p == 0xffff)
+					if (*p == 0xffff) {
 						break;
-					*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*p].selected = 0;
+					}
+					*(char*) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].selected = 0;
 					p += 10;
 				} while ((int) p < 0x7e35d0);
-			} else {
+			}
+			else {
 				d2_DialogCloseRequested = 1;
 				d3_EndCameraAndUiMode();
 			}
@@ -232,12 +257,24 @@ located:
 			do {
 				if (*(int*) (m + 0xe) > 1) {
 					found = 1;
-					for (i = 0; (i < count) && found; i++) {
-						if (*(unsigned int*) (d2_ProductionPanels + i * 0x58) == *(unsigned short*) m)
+					i = 0;
+					p = (int*) d2_ProductionPanels;
+					while (1) {
+						if (i >= count) {
+							break;
+						}
+						k = *(unsigned short*) m;
+						if (*(unsigned int*) p == k) {
 							found = 0;
+						}
+						i++;
+						p += 0x16;
+						if (!found) {
+							break;
+						}
 					}
 					if (found) {
-						if ((int) acc < 0x7796e0) {
+						if (acc < (int*) (d2_ProductionPanels + 0x580)) {
 							count++;
 							*acc = *(unsigned short*) m;
 							acc += 0x16;
@@ -248,24 +285,31 @@ located:
 			} while (m);
 		}
 		if (count > 0) {
-			acc = (int*) d2_ProductionPanels;
-			for (i = count; i > 0; i--) {
-				m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, *acc);
-				if (m)
-					acc[0x14] = *(int*) (m + 0xe);
-				else
-					acc[0x14] = 0;
-				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *acc);
-				if (m)
-					acc[0x15] = gm_GetMsgField(q, m);
-				else
-					acc[0x15] = 0;
+			row = d2_ProductionPanels;
+			i = count;
+			do {
+				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *(int*) row);
+				if (m) {
+					*(int*) (row + 0x50) = *(int*) (m + 0xe);
+				}
+				else {
+					*(int*) (row + 0x50) = 0;
+				}
+				m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, *(int*) row);
+				if (m) {
+					*(int*) (row + 0x54) = gm_GetMsgField(r, m);
+				}
+				else {
+					*(int*) (row + 0x54) = 0;
+				}
+				row += 0x58;
+				acc = (int*) (row - 0x54);
+				acc[0] = 0;
 				acc[1] = 0;
 				acc[2] = 0;
 				acc[3] = 0;
-				acc[4] = 0;
-				acc += 0x16;
-			}
+				i--;
+			} while (i);
 		}
 		itoa(count, buf, 10);
 		d2_SetLabelText(item, buf);

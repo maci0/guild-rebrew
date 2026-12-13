@@ -46,6 +46,7 @@ void cm_SendCopyEntityData(void*);
 /* ADDRESS: GOLDDE 0x005a19c0 */
 int d2_RunSpionageDialog(char* rec)
 {
+	char* p;
 	HE_ACTION_RECORD* q;
 	char* h;
 	int tries;
@@ -63,23 +64,22 @@ int d2_RunSpionageDialog(char* rec)
 	float f;
 	float f2;
 
-	ret = 0; tries = 0;
+	ret = 0;
+	tries = 0;
 	q = he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x18);
+	p = rec;
 	if (q != 0) {
-		for (;;) {
-			if (q->f_c4.s32 == *(int*) (rec + 4)) {
-				io_FormatTextBuffer(buf, 0x42c1, *(unsigned short*) rec);
+		while (q != 0) {
+			if (q->f_c4.s32 == *(int*) (p + 4)) {
+				io_FormatTextBuffer(buf, 0x42c1, *(unsigned short*) p);
 				if (d2_ShowModalMessageBox(buf, 0x101) != 0) {
-					*(pos14_7f4c00*) (((char *) q) + 0x52) = gm_GameTime;
+					*(pos14_7f4c00*) (((char*) q) + 0x52) = gm_GameTime;
 					q->f_84 = cm_SendSetHE(-1, (unsigned char*) q);
 				}
 				return 0;
 			}
 			tries++;
 			q = he_fn_Handlung();
-			if (q != 0)
-				continue;
-			break;
 		}
 		if (tries >= 5) {
 			io_FormatTextBuffer(buf, 0x42c0, 5);
@@ -94,8 +94,8 @@ int d2_RunSpionageDialog(char* rec)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm((int) h, 2);
 	row = d2_EqualizeWindowButtonWidths(0, 3, g_14b5e18, d2_CurrentWindowId);
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[row].value_06c)) = 1;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[row].width)) = ((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[row].value_06c)) = 1;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[row].width)) = ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width;
 	d2_SetElementFont(row, 0x54);
 	row2 = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 0x82, d2_CurrentWindowId);
 	d2_CreateGuiWindow(row2, 0, 2, 0, 1);
@@ -103,39 +103,48 @@ int d2_RunSpionageDialog(char* rec)
 	d2_SetForm((int) h, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, sel, 2, g_14b5e04, g_14b5e08);
 	while (main_RunFrameLoop((void*) d2_RunSpionageDialog, 0x677c7) != 0) {
-		if (io_RightButtonReleased != 0 || *(unsigned short*) rec == 0xffff) {
+		if (io_RightButtonReleased != 0 || *(unsigned short*) p == 0xffff) {
 			d2_DialogCloseRequested = 1;
-		} else {
+		}
+		else {
 			v = d2_GetControlValue(row2);
 			f = (float) v * 0.33f + 1.0f;
-			w1 = gm_CalcPersonWealth(*(unsigned short*) (((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
+			w1 = gm_CalcPersonWealth(
+				*(unsigned short*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]))
+			);
 			f2 = (float) w1 * 0.005f;
-			w2 = gm_CalcPersonWealth(*(unsigned short*) rec);
+			w2 = gm_CalcPersonWealth(*(unsigned short*) p);
 			n = ((float) w2 * 0.005f + f2);
 			n = ((float) n * f);
 			d2_SetForm((int) h, 1);
 			io_AppendText(str_dollar_C);
-			io_AppendText((char*) (0x42b8), n, *(unsigned short*) rec);
+			io_AppendText((char*) (0x42b8), n, *(unsigned short*) p);
 			if (d2_DialogButtonAction != -1) {
-				if (d2_CurrentElementId == sel[0]
-					&& gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n, gm_ActiveTownIndex) != 0) {
+				if (d2_CurrentElementId == sel[0] &&
+					gm_CheckEntityStock(
+						((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+						n,
+						gm_ActiveTownIndex
+					) != 0) {
 					pkt[4] = 0x18;
-					((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					((HE_MESSAGE_HEADER*) pkt)->f_8.s32 =
+						*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 					pkt[0x36] = 2;
-					*(int*) (pkt + 0x70) = *(int*) (rec + 4);
-					ea = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
-					*(int*) (pkt + 0x90) = n;
+					*(int*) (pkt + 0x70) = *(int*) (p + 4);
+					ea = *(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
 					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
+					*(int*) (pkt + 0x90) = n;
 					cm_SendLogAction("spionage");
 					*(int*) (pkt + 0x94) = d2_GetControlValue(row2);
 					cm_SendCopyEntityData(pkt);
 					cm_SendTraceEnd("spionage");
-					io_FormatTextBuffer(buf, 0x42bf, *(unsigned short*) rec);
+					io_FormatTextBuffer(buf, 0x42bf, *(unsigned short*) p);
 					d2_ShowModalMessageBox(buf, 0x100);
 					d2_DialogCloseRequested = 1;
 					ret = 1;
-				} else if (d2_CurrentElementId == sel[1]) {
+				}
+				else if (d2_CurrentElementId == sel[1]) {
 					d2_DialogCloseRequested = 1;
 				}
 			}

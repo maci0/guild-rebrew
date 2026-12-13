@@ -99,7 +99,6 @@ void d2_ShowCabinetSpyDialog(char* building)
 	int amt;
 	int j;
 	int target;
-	int neg;
 	float f;
 
 	act.count = gm_CalcPersonWealth(*&gm_LocalPlayerSlot);
@@ -152,8 +151,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 						*(char*) &gm_ActiveTownIndex
 					) &&
 					he_HasNoActiveAssassinAction(building)) {
-					p = gm_GetEntityTableEntry(
-						(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
+					p = gm_GetEntityTableEntry((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
 
 					);
 					if (p) {
@@ -170,17 +168,16 @@ void d2_ShowCabinetSpyDialog(char* building)
 					memset(&m, 0, sizeof(m));
 					m.kind = 0x99;
 					m.code = 2;
-					neg = -1;
-					m.f60 = neg;
-					m.f64 = neg;
+					m.f60 = -1;
+					m.f64 = -1;
 					m.f68 = 3;
 					m.f6c = j;
-					act.count = neg;
+					act.count = -1;
 					m.owner = ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)].entity_id;
 					*(int*) ((char*) &m.when + 4) = *(int*) ((char*) &gm_GameTime + 4);
 					target = *(int*) (building + 1);
-					*(short*) ((char*) &m.when + 12) = *(short*) ((char*) &gm_GameTime + 12);
 					*(int*) ((char*) &m.when) = *(int*) ((char*) &gm_GameTime);
+					*(short*) ((char*) &m.when + 12) = *(short*) ((char*) &gm_GameTime + 12);
 					*(int*) ((char*) &m.when + 8) = *(int*) ((char*) &gm_GameTime + 8);
 					m.target = target;
 					m.f5c = target;
@@ -197,7 +194,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 					);
 					m.f58 = act.count;
 					i = cm_SendCopyEntityData(&m);
-					while (i != neg && !cm_GetCommandStatus(i)) {
+					while (i != -1 && !cm_GetCommandStatus(i)) {
 						main_RunFrameLoop(0, 0x20007);
 					}
 					d3snd_PlaySoundEffect(-7, 0, str_KOMMENTARE, 0);
