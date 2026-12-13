@@ -13,6 +13,7 @@ extern unsigned short d3_OctreeMortonR[256];
 /* ADDRESS: GOLDDE 0x0041a110 */
 unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither)
 {
+	volatile int _t_29;
 	unsigned int i;
 	unsigned int count;
 	unsigned char* map;
@@ -104,7 +105,8 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 			}
 			else {
 				step = 1;
-				down = b + width * 3;
+				_t_29 = b + width * 3;
+				down = _t_29;
 				up = a + 3;
 			}
 			down[2] = 0;
