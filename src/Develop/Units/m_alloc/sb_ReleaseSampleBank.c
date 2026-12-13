@@ -21,14 +21,16 @@ void sb_StopVoice(char*, int);
 /* ADDRESS: GOLDDE 0x0041fe90 */
 int sb_ReleaseSampleBank(char* a0)
 {
-	int r;
+	int i;
 	char* bank;
 	char* prev;
 	char* name;
 	char* s;
 
-	int i;
+	int r;
 	int left;
+	int v;
+	char* data;
 
 	r = 0;
 	prev = 0;
@@ -36,14 +38,15 @@ int sb_ReleaseSampleBank(char* a0)
 		return 1;
 	}
 	if (MemUsed == 0 || a0 == 0) {
-		r = -1; goto done;
+		r = -1;
+		goto done;
 	}
 	bank = sb_BankListHead;
 	if (bank == 0) {
 		goto done;
 	}
 	do {
-		if ((bank - a0) == 0) {
+		if (bank == a0) {
 			goto found;
 		}
 		prev = bank;
@@ -57,7 +60,8 @@ found:
 	}
 	if (prev != 0) {
 		*(char**) (prev + 0x13c) = *(char**) (bank + 0x13c);
-	} else {
+	}
+	else {
 		sb_BankListHead = *(char**) (bank + 0x13c);
 	}
 	name = a0 + 0x32;
@@ -65,28 +69,32 @@ found:
 	i = 0;
 	if (*(int*) (bank + 0x134) > 0) {
 		do {
-			if (*(int*) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) != 0) {
-				*(int*) &a0 = 0;
-				s = sb_FindVoiceBySample(*(char**) (bank + 0x138) + i * 0x40, (int*) &a0);
+			data = *(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38);
+			prev = *(char**) (bank + 0x138) + i * 0x40;
+			if (data != 0) {
+				v = 0;
+				s = sb_FindVoiceBySample(prev, &v);
 				while (s != 0) {
 					sb_StopVoice(s, 0);
 					*(int*) (s + 4) = 0;
-					(*(int*) &a0)++;
-					s = sb_FindVoiceBySample(*(char**) (bank + 0x138) + i * 0x40, (int*) &a0);
+					s = sb_FindVoiceBySample(*(char**) (bank + 0x138) + i * 0x40 + (v++, 0), &v);
 				}
 				if (*(*(char**) (bank + 0x138) + i * 0x40 + 0x36) == 1) {
 					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 4);
-				} else {
+				}
+				else {
 					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 8);
 				}
 				m_FreeTracked(*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38));
+				*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
 				*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
 			}
 			i++;
 		} while (i < *(int*) (bank + 0x134));
 	}
-	MemUsed += -0x144 - *(int*) (bank + 0x134) * 0x40;
+	MemUsed -= 0x144 + *(int*) (bank + 0x134) * 0x40;
 	sprintf(sb_LogBuffer, str_Finished_unloading_Samplebank_s_MemUsed_after_un, name, MemUsed);
 	m_FreeTracked(bank);
-done: return r;
+done:
+	return r;
 }
