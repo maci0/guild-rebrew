@@ -1431,7 +1431,7 @@ def test_setup_names_native_tools_when_absent() -> None:
     # previously never probed them, so a Python-only-complete setup still
     # failed first at configure/gate time naming neither remedy here.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    assert "for tool in llvm-ar llvm-rc llvm-cvtres 7z cabextract" in makefile
+    assert "for tool in llvm-ar llvm-rc llvm-cvtres llvm-mc 7z cabextract" in makefile
     assert "sudo apt-get install llvm p7zip-full cabextract" in makefile
     assert makefile.index("llvm-ar") < makefile.index("sync --frozen --extra dev")
     # The Python-only target must stay free of the native probes.
