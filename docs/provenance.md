@@ -39925,3 +39925,7 @@ The maintainer approved Wine for server export generation and linking to retain 
 ## 2026-12-14 Rebrew 6.154.2
 
 The maintainer requested a Rebrew release for the unshare Wine overlay fix. Updated the package pins and lockfile to the verified release. Both English clients linked and both raw server DLLs matched their references byte for byte. Strict lint passed on all five targets and all 273 script tests passed.
+
+## 2026-12-14 Rebrew 6.155.0
+
+The maintainer requested the latest Rebrew release on main. Rebrew 6.155.0 adds `rebrew metadata checkpoint --timeout` and writes the GA ceiling blocker under the run target's module instead of a twin module at the same address. Updated the package pins and lockfile from 6.154.2. `rebrew --version` reports 6.155.0 and all 273 script tests passed. The full project gate runs on the matchclimb fleet branches built on this commit.
