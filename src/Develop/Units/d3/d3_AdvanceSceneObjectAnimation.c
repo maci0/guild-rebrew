@@ -50,8 +50,8 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 	unsigned char f74;
 	int zero;
 
-	now = (unsigned int) ctx & 0x7fffffff;
 	signBit = ((unsigned int) ctx >> 31) & 1;
+	now = (unsigned int) ctx & 0x7fffffff;
 	prev = SI(o + 0x40);
 	delta = (int) now - prev;
 	SI(o + 0x40) = now;
@@ -72,14 +72,12 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 		if (n > 0) {
 			boff = 0;
 		bldloop:
-			ext = SP(o + 0x1ec);
 			bld = ext + boff;
 			if (SB(bld + 0x288) != 0) {
 				j = 0;
 			slotloop:
 				slot = SP(o + 0x1ec) + boff + 0x110 + j;
 				owner = SP(slot + 0x68);
-				zero = 0;
 				if (owner == 0 || (SB(slot + 0x74) & 2) == 0) {
 					goto slotnext;
 				}
@@ -88,6 +86,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				}
 				flags = SB(slot + 0x6d);
 				lo = ((D3_ANIM*) owner)->f_150;
+				zero = 0;
 				if (flags & 0x10) {
 					hi = ((D3_ANIM*) owner)->f_148 - 1;
 					if (SB(owner + 0x169) == 0) {
@@ -108,9 +107,9 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				completed = 0;
 				if (cur != prev) {
 					if ((unsigned int) prev <= now) {
+						f = SF(slot + 0x48);
 						SI(slot + 0x38) = zero;
 						SI(slot + 0x34) = zero;
-						f = SF(slot + 0x48);
 						SF(slot + 0x40) = f;
 						if (f == 0.0) {
 							completed = 1;
@@ -125,10 +124,12 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 
 				/* clock carry */
 				f74 = SB(slot + 0x74);
+				saved = delta;
 				bit = (f74 >> 1) & 1;
-				f = (float) bit * SF(slot + 0x60) * (float) delta + SF(slot + 0x64);
+				flags = SB(slot + 0x6d);
+				f = (float) bit * SF(slot + 0x60) * (float) saved + SF(slot + 0x64);
 				SF(slot + 0x64) = f;
-				if (SB(slot + 0x6d) & 2) {
+				if (flags & 2) {
 					SI(slot + 8) -= (int) f;
 				}
 				else {
@@ -243,8 +244,8 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 						r = SI(slot + 8);
 					}
 					d3_EvalAnimSlotPosition(o, slot, cur, r, sampled);
-					if (fabs(sampled[0] - SF(slot + 0x4c)) < SF(slot + 0x5c) &&
-						fabs(sampled[2] - SF(slot + 0x54)) < SF(slot + 0x5c)) {
+					if (fabs(SF(slot + 0x4c) - sampled[0]) < SF(slot + 0x5c) &&
+						fabs(SF(slot + 0x54) - sampled[2]) < SF(slot + 0x5c)) {
 						SI(slot + 8) = r;
 						SB(slot + 0x74) |= 8;
 						completed = 1;
@@ -351,7 +352,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 			i++;
 			boff += 0x198;
 			ext = SP(o + 0x1ec);
-			if ((unsigned char) SB(ext + 0x96c) > i) {
+			if (i < (unsigned char) SB(ext + 0x96c)) {
 				goto bldloop;
 			}
 		}
@@ -554,10 +555,12 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 
 	/* walk clock carry */
 	flags = SB(st + 0x34);
+	saved = delta;
 	bit = (flags >> 1) & 1;
-	f = (float) bit * SF(st + 0x38) * (float) delta + SF(st + 0x3c);
+	n = SB(st + 0x2d);
+	f = (float) bit * SF(st + 0x38) * (float) saved + SF(st + 0x3c);
 	SF(st + 0x3c) = f;
-	if (SB(st + 0x2d) & 2) {
+	if (n & 2) {
 		SI(st + 0xc) -= (int) f;
 	}
 	else {
