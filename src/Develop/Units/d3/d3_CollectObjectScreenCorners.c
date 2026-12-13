@@ -29,32 +29,41 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	int index;
 	int i;
 	int m;
-	int j;
-	int px;
-	int py;
+	int triB;
+	int triI;
+	int rem;
+	int v;
+	float inv;
+	float tmp;
+	unsigned short idx;
 
-	if (*(int*) (sceneObject + 0x1ec) == 0)
+	if (*(int*) (sceneObject + 0x1ec) == 0) {
 		return 1;
+	}
 	holder = *(char**) (sceneObject + 0x1cc);
-	if (holder == 0)
+	if (holder == 0) {
 		return 1;
+	}
 	model = *(char**) (holder + 0x318);
-	if (model == 0)
+	if (model == 0) {
 		return 1;
+	}
 	count = *(int*) (model + 0x1e4);
 	index = 0;
 	if (count > 0) {
 		int* ids;
 		ids = *(int**) (model + 0x284);
 		do {
-			if (*ids == *selectionBounds)
+			if (*ids == *selectionBounds) {
 				break;
+			}
 			index++;
 			ids++;
 		} while (index < count);
 	}
-	if (index >= count)
+	if (index >= count) {
 		return 1;
+	}
 	view[14] = 0.0f;
 	view[13] = 0.0f;
 	view[12] = 0.0f;
@@ -72,95 +81,132 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	view[5] = 1.0f;
 	view[0] = 1.0f;
 	d3_UpdateObjectCameraTransform(sceneObject, d3_ActiveCamera, 0);
-	total = *(int*) (model + 0x44);
-	verts = m_alloc(total * 0x18, "!d3:TransformedPoints");
-	if (*(char*) (*(int*) (sceneObject + 0x1cc) + 0x4a0) != 0
-		&& (*(unsigned char*) (model + 0x2a1) & 2) != 0) {
-		bbox = m_alloc(total << 5, "!d3int:GetTextureBBoxVertices");
-		flags = m_alloc(total << 2, "!d3int:GetTextureBBoxRepeat");
-		for (i = 0; i < total; i++)
+	verts = m_alloc(*(int*) (model + 0x44) * 0x18, "!d3:TransformedPoints");
+	if (*(char*) (*(int*) (sceneObject + 0x1cc) + 0x4a0) != 0 && (*(unsigned char*) (model + 0x2a1) & 2) != 0) {
+		bbox = m_alloc(*(int*) (model + 0x44) << 5, "!d3int:GetTextureBBoxVertices");
+		flags = m_alloc(*(int*) (model + 0x44) << 2, "!d3int:GetTextureBBoxRepeat");
+		for (i = 0; i < *(int*) (model + 0x44); i++) {
 			flags[i] = 1;
+		}
 		d3_BlendMeshVertices(*(unsigned int*) (sceneObject + 0x1cc), flags, bbox, 0);
 		m_FreeTracked(flags);
-		if (total > 0) {
-			for (i = 0; i < total; i++) {
-				src[0] = *(unsigned int*) ((char*) bbox + i * 0x20);
-				src[1] = *(unsigned int*) ((char*) bbox + i * 0x20 + 4);
-				src[2] = *(unsigned int*) ((char*) bbox + i * 0x20 + 8);
-				f = verts + i * 6;
-				D3DXVec3TransformCoordDispatch(f + 3, src, (void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
-				f[0] = d3_ProjectionDist * (flt_1_0 / f[5]) * f[3] + d3_ViewportCenterX;
-				f[1] = d3_ProjectionScaleY * f[4] * (flt_1_0 / f[5]) + d3_ViewportCenterY;
-			}
+		i = 0;
+		if (*(int*) (model + 0x44) > 0) {
+			char* b;
+			float* p;
+			unsigned int s0;
+			unsigned int s1;
+			unsigned int s2;
+			b = (char*) bbox + 8;
+			p = verts + 3;
+			do {
+				s0 = *(unsigned int*) (b - 8);
+				s1 = *(unsigned int*) (b - 4);
+				s2 = *(unsigned int*) b;
+				src[0] = s0;
+				src[1] = s1;
+				src[2] = s2;
+				D3DXVec3TransformCoordDispatch(p, src, (void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
+				inv = flt_1_0 / p[2];
+				tmp = d3_ProjectionDist * inv;
+				p[-3] = tmp * p[0] + d3_ViewportCenterX;
+				tmp = d3_ProjectionScaleY * p[1];
+				p[-2] = tmp * inv + d3_ViewportCenterY;
+				b += 0x20;
+				p += 6;
+			} while (++i < *(int*) (model + 0x44));
 		}
 		m_FreeTracked(bbox);
-	} else {
-		if (total > 0) {
-			for (i = 0; i < total; i++) {
-				src[0] = *(unsigned int*) (*(int*) (model + 0x27c) + i * 0xc);
-				src[1] = *(unsigned int*) (*(int*) (model + 0x27c) + i * 0xc + 4);
-				src[2] = *(unsigned int*) (*(int*) (model + 0x27c) + i * 0xc + 8);
-				f = verts + i * 6;
-				D3DXVec3ProjectDispatch(f, src, d3_D3DViewport, d3_ProjectionMatrix, view,
-					(void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
-				D3DXVec3TransformCoordDispatch(f + 3, src,
-					(void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
-			}
+	}
+	else {
+		i = 0;
+		if (*(int*) (model + 0x44) > 0) {
+			float* p;
+			int off;
+			char* s;
+			char* t;
+			off = 0;
+			p = verts;
+			do {
+				s = *(char**) (model + 0x27c);
+				t = s + off;
+				src[0] = *(unsigned int*) t;
+				src[1] = *(unsigned int*) (t + 4);
+				src[2] = *(unsigned int*) (t + 8);
+				D3DXVec3ProjectDispatch(
+					p,
+					src,
+					d3_D3DViewport,
+					d3_ProjectionMatrix,
+					view,
+					(void*) (*(int*) (sceneObject + 0x1ec) + 0x48)
+				);
+				D3DXVec3TransformCoordDispatch(p + 3, src, (void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
+				off += 0xc;
+				p += 6;
+			} while (++i < *(int*) (model + 0x44));
 		}
 	}
-	total = *(int*) (model + 0x4c);
-	for (i = 0; i < total; i++) {
-		if (*(int*) (*(int*) (model + 0x288) + i * 4) != index)
+	for (i = 0, triB = 0, triI = 0; i < *(int*) (model + 0x4c); i++, triB += 0x18, triI += 6) {
+		if (*(int*) (*(int*) (model + 0x288) + i * 4) != index) {
 			continue;
+		}
 		*(char*) (selectionBounds + 0x21) = 1;
-		j = 0;
+		m = triB;
+		total = triI;
+		rem = 3;
 		do {
-			int idx;
-			idx = *(unsigned short*) (*(int*) (model + 0x280) + (i * 3 + j) * 2);
-			f = verts + idx * 6;
+			int px;
+			int py;
+			idx = *(unsigned short*) (*(int*) (model + 0x280) + total);
+			v = idx;
+			v += v;
+			f = verts + v * 3;
 			px = f[0];
 			py = f[1];
-			m = i * 3 + j;
 			if (py + px < selectionBounds[0x1a] + selectionBounds[0x19]) {
 				selectionBounds[0x19] = px;
 				selectionBounds[0x1a] = py;
-				selectionBounds[0x11] = *(int*) (*(int*) (model + 0x28c) + m * 8);
-				selectionBounds[0x12] = *(int*) (*(int*) (model + 0x28c) + m * 8 + 4);
-				selectionBounds[1] = *(int*) (f + 3);
+				selectionBounds[0x11] = *(int*) (*(int*) (model + 0x28c) + m);
+				selectionBounds[0x12] = *(int*) (*(int*) (model + 0x28c) + m + 4);
+				selectionBounds[1] = *(int*) (verts + v * 3 + 3);
 				selectionBounds[2] = *(int*) (f + 4);
 				selectionBounds[3] = *(int*) (f + 5);
 			}
-			if ((unsigned int) ((d3_ScreenWidth - px) - 1 + py)
-				< (unsigned int) ((selectionBounds[0x1c] - selectionBounds[0x1b]) - 1 + d3_ScreenWidth)) {
+			if ((unsigned int) ((d3_ScreenWidth - px + py) - 1) <
+				(unsigned int) ((selectionBounds[0x1c] - selectionBounds[0x1b] + d3_ScreenWidth) - 1)) {
 				selectionBounds[0x1b] = px;
 				selectionBounds[0x1c] = py;
-				selectionBounds[0x13] = *(int*) (*(int*) (model + 0x28c) + m * 8);
-				selectionBounds[0x14] = *(int*) (*(int*) (model + 0x28c) + m * 8 + 4);
-				selectionBounds[5] = *(int*) (f + 3);
+				selectionBounds[0x13] = *(int*) (*(int*) (model + 0x28c) + m);
+				selectionBounds[0x14] = *(int*) (*(int*) (model + 0x28c) + m + 4);
+				selectionBounds[5] = *(int*) (verts + v * 3 + 3);
 				selectionBounds[6] = *(int*) (f + 4);
 				selectionBounds[7] = *(int*) (f + 5);
 			}
-			if ((unsigned int) ((d3_ScreenHeight - py) - 1 + px)
-				< (unsigned int) ((selectionBounds[0x1d] - selectionBounds[0x1e]) - 1 + d3_ScreenHeight)) {
+			if ((unsigned int) ((d3_ScreenHeight - py + px) - 1) <
+				(unsigned int) ((selectionBounds[0x1d] - selectionBounds[0x1e] + d3_ScreenHeight) - 1)) {
 				selectionBounds[0x1d] = px;
 				selectionBounds[0x1e] = py;
-				selectionBounds[0x15] = *(int*) (*(int*) (model + 0x28c) + m * 8);
-				selectionBounds[0x16] = *(int*) (*(int*) (model + 0x28c) + m * 8 + 4);
-				selectionBounds[9] = *(int*) (f + 3);
+				selectionBounds[0x15] = *(int*) (*(int*) (model + 0x28c) + m);
+				selectionBounds[0x16] = *(int*) (*(int*) (model + 0x28c) + m + 4);
+				selectionBounds[9] = *(int*) (verts + v * 3 + 3);
 				selectionBounds[10] = *(int*) (f + 4);
 				selectionBounds[0x0b] = *(int*) (f + 5);
 			}
-			if ((unsigned int) (((d3_ScreenHeight - py) - px) - 2 + d3_ScreenWidth)
-				< (unsigned int) (((d3_ScreenHeight - selectionBounds[0x20]) - selectionBounds[0x1f]) - 2 + d3_ScreenWidth)) {
+			if ((unsigned int) (((d3_ScreenHeight - py) - px) + d3_ScreenWidth - 2) <
+				(unsigned int) (((d3_ScreenHeight - selectionBounds[0x20]) - selectionBounds[0x1f]) + d3_ScreenWidth - 2
+				)) {
 				selectionBounds[0x1f] = px;
 				selectionBounds[0x20] = py;
-				selectionBounds[0x17] = *(int*) (*(int*) (model + 0x28c) + m * 8);
-				selectionBounds[0x18] = *(int*) (*(int*) (model + 0x28c) + m * 8 + 4);
-				selectionBounds[0x0d] = *(int*) (f + 3);
+				selectionBounds[0x17] = *(int*) (*(int*) (model + 0x28c) + m);
+				selectionBounds[0x18] = *(int*) (*(int*) (model + 0x28c) + m + 4);
+				selectionBounds[0x0d] = *(int*) (verts + v * 3 + 3);
 				selectionBounds[0x0e] = *(int*) (f + 4);
 				selectionBounds[0x0f] = *(int*) (f + 5);
 			}
-		} while (++j < 3);
+			total += 2;
+			m += 8;
+		} while (--rem != 0);
 	}
 	m_FreeTracked(verts);
 	return 1;
