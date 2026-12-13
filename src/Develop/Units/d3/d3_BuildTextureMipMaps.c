@@ -34,8 +34,8 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 		return;
 	}
 	if (back == 0) {
-		back = (unsigned int*) 0x7c;
 		x8 = (char*) ddsd_back;
+		back = (unsigned int*) 0x7c;
 		__asm {
 			mov edi, x8
 			mov ebx, back
@@ -476,9 +476,9 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
         memset(rgba, 0, sizeof(rgba));
         for (i = 0; i < count; ++i) {
             rgba[i * 4 + 3] = 255;
-            rgba[i * 4] = rgb[i * 3];
-            rgba[i * 4 + 1] = rgb[i * 3 + 1];
             rgba[i * 4 + 2] = rgb[i * 3 + 2];
+            rgba[i * 4 + 1] = rgb[i * 3 + 1];
+            rgba[i * 4] = rgb[i * 3];
         }
         rgba[3] = 0;
         dd = *(void**)0x631204;
@@ -547,8 +547,7 @@ void d3d_CreateSquareTexture(unsigned int size, unsigned int* format, void** sur
     memset(desc, 0, sizeof(desc));
     desc[0] = 124;
     if (size > *(unsigned int*)0xfe7998) {
-        desc[3] = *(unsigned int*)0xfe7998;
-        desc[2] = *(unsigned int*)0xfe7998;
+        desc[2] = desc[3] = *(unsigned int*)0xfe7998;
     } else if (size < *(unsigned int*)0xfe7990) {
         desc[3] = *(unsigned int*)0xfe7990;
         desc[2] = *(unsigned int*)0xfe7990;

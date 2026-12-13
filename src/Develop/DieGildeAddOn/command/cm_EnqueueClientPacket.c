@@ -71,6 +71,50 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 
 /* Client-only; the German server compiles the functions above. */
 #if !defined(REBREW_SERVERDE)
+#include "Develop/DieGildeAddOn/command/command_ids.h"
+int gm_FindAndReserveEntity(int a, int b, int c);
+void* gm_FindAvailableResidence(int a, int b);
+
+/* ADDRESS: GOLDTL 0x004c6090 */
+/* ADDRESS: GOLDDE 0x004b3950 */
+int cm_RequestAssignWorker(int a0, char a1, int a2, int a3)
+{
+	char buf[0x9c];
+	char* residence;
+	int worker;
+
+	buf[0] = cmdt_EMPLOY_WORKER;
+	if (a0 == 0) {
+		return -1;
+	}
+	worker = gm_FindAndReserveEntity(a0, a2, a3);
+	*(int*) (buf + 0x10) = *(int*) (a0 + 1);
+	if (worker != 0) {
+		*(int*) (buf + 0x19) = *(int*) (worker + 4);
+		if (*(int*) (worker + 0x170) == 0) {
+			residence = gm_FindAvailableResidence(*(unsigned short*) worker, a0);
+		}
+		else {
+			goto skip;
+		}
+	}
+	else {
+		*(int*) (buf + 0x19) = -1;
+		residence = gm_FindAvailableResidence(0xffff, a0);
+	}
+	if (residence != 0) {
+		*(int*) (buf + 0x14) = *(int*) (residence + 1);
+	}
+	else {
+	skip:
+		*(int*) (buf + 0x14) = -1;
+	}
+	buf[0x18] = a1;
+	buf[0x1d] = a2;
+	buf[0x1e] = a3;
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

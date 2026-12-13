@@ -193,7 +193,7 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 			v[4] = (v[0] - ((float*) smap)[0]) * invScale[0] + 0.875f;
 			v[5] = (v[2] - ((float*) smap)[2]) * invScale[2] + 0.875f;
 			h = (v[1] - ((float*) smap)[1]) * invScale[1];
-			h = 254.0f < (1.0f > h ? 1.0f : h) ? 254.0f : (1.0f > h ? 1.0f : h);
+			h = 254.0f < (1.0f > h ? 1.0 : h) ? 254.0f : (1.0f > h ? 1.0f : h);
 			((unsigned char*) v)[0x42] = (int) h;
 			flags = ((unsigned char*) obj)[0x212];
 			((unsigned char*) v)[0x41] =

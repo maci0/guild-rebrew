@@ -58,7 +58,7 @@ void d3_UpdateSelectionBoxHighlights(void)
 				continue;
 			}
 			owner = *(char**) (character + 0x184);
-			if (owner == 0 || d3_ActiveScene != *(int*) (owner + 0x88)) {
+			if (owner == 0 || *(int*) (owner + 0x88) != d3_ActiveScene) {
 				continue;
 			}
 			owner = *(char**) (owner + 0x34);
@@ -121,7 +121,7 @@ void d3_UpdateControllableBoxHighlights(void)
 				continue;
 			}
 			owner = *(char**) (character + 0x184);
-			if (owner == 0 || d3_ActiveScene != *(int*) (owner + 0x88)) {
+			if (owner == 0 || *(int*) (owner + 0x88) != d3_ActiveScene) {
 				continue;
 			}
 			owner = *(char**) (owner + 0x34);

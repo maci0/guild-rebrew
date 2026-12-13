@@ -42,7 +42,7 @@ int hst_ParseText_Fake_1st_Pass(char* output, int id)
         p = ((char**)0x143a1c0)[id];
         if (p == 0) return 0;
         if (strlen(p) > 0x17c0) {
-            sprintf(message, (char*)0x601c88, id);
+            sprintf(message, "hst_ParseText_Fake_1st_Pass() failed: Label %i is too long", id);
             return 0;
         }
         strncpy(buffer, p, 0x17c0);
@@ -407,9 +407,9 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
                 q = expansion;
                 while (*q != 0) *d++ = *q++;
                 *d++ = *s;
-                in_label = 0;
-                dashes = 0;
                 ++s;
+                dashes = 0;
+                in_label = 0;
             }
         } while (*s != 0);
     }

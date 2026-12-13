@@ -70,7 +70,7 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 		}
 		al = (unsigned char) ((*opt8 >> 1) & 1);
 		cl = (unsigned char) ((*(unsigned char*) 0xfe7670 >> 1) & 1);
-		if (cl != al && (*(unsigned char*) 0xfe798c & 0x10)) {
+		if ((*(unsigned char*) 0xfe798c & 0x10) && cl != al) {
 			if (al) {
 				OPTION_STAGE(0x10, 2, 0x21b, 0x5f9ff0);
 				OPTION_STAGE(0x11, 2, 0x21c, 0x5f9f90);
@@ -159,7 +159,7 @@ void d3d_SetViewportProjection(float width, float height, float x, float y,
 {
     if (d3d_Device == 0 || *(void**)0x63341c == 0)
         return;
-    if (width != *(float*)0x5f9430 || height != *(float*)0x5f9434 ||
+    if (*(float*)0x5f9430 != width || height != *(float*)0x5f9434 ||
         x != *(float*)0x5f9438 || y != *(float*)0x5f943c) {
         unsigned int viewport[11];
         void* object;
@@ -169,9 +169,9 @@ void d3d_SetViewportProjection(float width, float height, float x, float y,
         viewport[1] = x;
         viewport[2] = y;
         viewport[3] = width;
-        viewport[4] = height;
-        ((float*)viewport)[5] = -1.0f;
         ((float*)viewport)[6] = height / width;
+        ((float*)viewport)[5] = -1.0f;
+        viewport[4] = height;
         ((float*)viewport)[7] = 2.0f;
         ((float*)viewport)[8] = ((float*)viewport)[6] + ((float*)viewport)[6];
         viewport[9] = 0;

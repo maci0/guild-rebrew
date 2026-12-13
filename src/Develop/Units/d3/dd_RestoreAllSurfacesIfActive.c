@@ -208,7 +208,7 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 
 	*(int*) (device + 0x334) = 1;
 	if ((filter_byte & 0x10) != 0) {
-		if ((filter & 0x20) != 0) {
+		if (0 != (filter & 0x20)) {
 			*(int*) (device + 0x334) = 3;
 		}
 		else if ((filter & 8) != 0) {

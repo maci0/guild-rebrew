@@ -80,9 +80,9 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 		return 0;
 	}
 	invMax = (float) (1.0 / ((adx >= adz) ? (double) adx : (double) adz));
-	minBound = (float) (-mapSize) * 0.75f;
-	maxBound = (float) mapSize * 1.75f;
 	mapSizeF = (float) mapSize;
+	maxBound = (float) mapSize * 1.75f;
+	minBound = (float) (-mapSize) * 0.75f;
 	stepX = invMax * dx;
 	stepY = invMax * dy;
 	stepZ = invMax * dz;

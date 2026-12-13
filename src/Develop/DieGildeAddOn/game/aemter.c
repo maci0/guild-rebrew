@@ -578,7 +578,7 @@ found2:
 		goto fail;
 	}
 	rec = ((OFFICE_ROLE_VIEW*) g_office_role_templates)[((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].tag];
-	if (rec.f0 != c) {
+	if (c != rec.f0) {
 		goto fail;
 	}
 	if (rec.f4 == 0) {

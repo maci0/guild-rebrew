@@ -99,9 +99,9 @@ char d3_DrawRotatedTextureQuad(
 	corners[0][0] = halfWidth;
 	corners[0][1] = halfHeight;
 	corners[0][2] = 1;
-	corners[0][3] = 1;
-	corners[1][0] = -halfWidth;
 	corners[1][1] = halfHeight;
+	corners[1][0] = -halfWidth;
+	corners[0][3] = 1;
 	corners[1][2] = 0;
 	corners[1][3] = 1;
 	corners[2][0] = -halfWidth;

@@ -51,7 +51,7 @@ void d2_ShowHistoryScrollDialog(int arg)
     d2_SetForm(h, 1);
     io_AppendText("$C%s", text);
     d2_SetForm(h, 3);
-    io_AppendText((char*)0x601f50, name);
+    io_AppendText("$C$Z$[%s$]", name);
     d2_DialogButtonAction = -1;
     do {
         d2_UpdateScrollPerga();

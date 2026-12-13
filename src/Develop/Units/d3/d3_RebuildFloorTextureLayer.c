@@ -310,8 +310,8 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	zz = *(float*) 0xfbbd08 * z;
 	*(float*) 0x6335f8 = zx + tx;
 	*(float*) 0x6335fc = zy + ty;
-	*(float*) 0x633600 = zz + tz;
 	qx = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
+	*(float*) 0x633600 = zz + tz;
 	qy = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
 	qz = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
 	tx = *(float*) 0xfbb8e0 * fy0 + qx;

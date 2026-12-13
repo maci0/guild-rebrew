@@ -159,7 +159,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 {
 	unsigned char* t;
 	unsigned char mask;
-	unsigned char levels;
+	char levels;
 	unsigned int* p60;
 	unsigned int* p64;
 	unsigned int width;
@@ -183,7 +183,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 
 void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
-	unsigned int count;
+	int count;
 	unsigned int* slot;
 	unsigned char* t;
 	unsigned char flags;

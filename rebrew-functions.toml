@@ -648992,12 +648992,12 @@ changed_at = "2026-10-29T11:21:26.372360+00:00"
 updated_by = "verify"
 ["GOLDTL.0x004c6090"]
 size = 188
-file = "src/Develop/DieGildeAddOn/command/cm_RequestAssignWorker.c"
+file = "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
 symbol = "_cm_RequestAssignWorker"
 name = "cm_RequestAssignWorker"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-11T15:34:14+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:25:47+00:00"
 status = "NEAR_MATCHING"
 blocker = "Scheduling: native loads worker+0x170 to ecx and worker+4 to edx before test ecx; candidate stores worker+4 first. 188B, 4-insn swap. Duplicating store breaks tail regs (residence load eax vs edx)."
 similarity = 96.428571
@@ -668819,12 +668819,12 @@ changed_at = "2026-11-30T01:11:36.337291+00:00"
 updated_by = "test"
 ["GOLDTL.0x00434970"]
 size = 553
-file = "src/Develop/Units/d3/d3_AttachAnimationToContext.c"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 symbol = "_d3_AttachAnimationToContext"
 name = "d3_AttachAnimationToContext"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-08T11:58:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:24:15+00:00"
 status = "NEAR_MATCHING"
 blocker = "NEAR_MATCHING 513/553, 30 structural. Zero constant in ebx (ours) vs edx (native); ebx reused for f_15c index in native. Named frameIdx temp tried: 507/553 NEAR. Zero variable tried: SIZE_MISMATCH 561. Inverted f_169 branch: 502/553."
 similarity = 84.615384
@@ -794105,9 +794105,9 @@ symbol = "_d2_CollectHighFavorEntities"
 kind = "FUNCTION"
 ["GOLD.0x00435550"]
 size = 487
-updated_by = "test"
-updated_at = "2026-12-10T13:07:15+00:00"
-file = "src/Develop/Units/d3/d3_AttachAnimationToContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:25:03+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_AttachAnimationToContext"
 symbol = "_d3_AttachAnimationToContext"
 kind = "FUNCTION"
@@ -945560,15 +945560,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDE.0x004b3950"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestAssignWorker.c"
+file = "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
 name = "cm_RequestAssignWorker"
 kind = "FUNCTION"
 symbol = "_cm_RequestAssignWorker"
 size = 188
 status = "NEAR_MATCHING"
 similarity = 96.428571
-updated_by = "blocker"
-updated_at = "2026-12-11T15:50:52+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:25:47+00:00"
 blocker = "Scheduling: native loads worker+0x170 to ecx and worker+4 to edx before test ecx; candidate stores worker+4 first. 188B, 4-insn swap. Duplicating store breaks tail regs."
 
 ["GOLDDE.0x004b3950".verification]
@@ -1062642,15 +1062642,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x0042df30"]
-file = "src/Develop/Units/d3/d3_AttachAnimationToContext.c"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_AttachAnimationToContext"
 kind = "FUNCTION"
 symbol = "_d3_AttachAnimationToContext"
 size = 553
 status = "NEAR_MATCHING"
 similarity = 84.615384
-updated_by = "test"
-updated_at = "2026-12-08T11:26:38+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:26:08+00:00"
 
 ["GOLDDE.0x0042df30".verification]
 source_hash = "f43fa9e25d700b0a32a6ffc066873d87eca800336475e1719dc601e9210e8d80"

@@ -114,9 +114,9 @@ char d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 				}
 				if (*(int*) 0x1463594 - y + x - 1 < out->bl_x - out->bl_y + *(int*) 0x1463594 - 1) {
 					out->bl_x = x;
-					out->bl_y = y;
-					out->uv54[0] = poly->uv[k].u;
 					out->uv54[1] = poly->uv[k].v;
+					out->uv54[0] = poly->uv[k].u;
+					out->bl_y = y;
 					out->v24[0] = poly->verts[k]->p0;
 					out->v24[1] = poly->verts[k]->p1;
 					out->v24[2] = poly->verts[k]->p2;
@@ -272,7 +272,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 			maxSum = sum;
 			high = i;
 		}
-		if (sum < minSum) {
+		if (minSum > sum) {
 			minSum = sum;
 			low = i;
 		}

@@ -204,11 +204,11 @@ label_53a8e3:
 				d2_ApplyElementEnabled(v5, 1);
 			} else if ((*(int*)0x5fe710) == b[3]) {
 				d2_ApplyElementEnabled(v5, 0);
-				if (d2_ShowChooseNetworkDialog()) {
-					(*(int*)0x6f22a0) = 1;
-				} else {
+				if (!d2_ShowChooseNetworkDialog()) {
 					d2_ApplyElementEnabled(v5, 1);
 					*(int*) &(*(unsigned char*)0x6f23f8) = 0;
+				} else {
+					(*(int*)0x6f22a0) = 1;
 				}
 			} else if ((*(int*)0x5fe710) == b[9]) {
 				d2_ApplyElementEnabled(v5, 0);
