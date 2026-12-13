@@ -49,6 +49,8 @@ void d2_IsTutorialStepAllowed(void);
 void d2_UpdateTutCh1FocusStep(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+/* ADDRESS: GOLD 0x00578830 */
+/* ADDRESS: GOLDTL 0x00580e20 */
 /* ADDRESS: GOLDDE 0x00566b90 */
 int* d2_CreateTutorialChapter1(void)
 {

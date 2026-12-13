@@ -8,6 +8,8 @@ void cm_EnqueueClientPacket(void*);
 
 #include "Develop/Units/Error/error_message.h"
 
+/* ADDRESS: GOLD 0x004c51b0 */
+/* ADDRESS: GOLDTL 0x004c5c00 */
 /* ADDRESS: GOLDDE 0x004b3530 */
 void cm_RequestChrMoveToUniverse(int a1, int a2, int a3, char* dummyName)
 {

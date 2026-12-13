@@ -20,6 +20,7 @@ void cm_SendCopyEntityData(void*);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 
+/* ADDRESS: GOLD 0x004b0d40 */
 /* ADDRESS: GOLDTL 0x004b0e80 */
 /* ADDRESS: GOLDDE 0x0049f1a0 */
 int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)

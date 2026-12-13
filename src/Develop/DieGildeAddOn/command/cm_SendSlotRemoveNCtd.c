@@ -4,6 +4,7 @@
 
 int cm_RequestSlot170Command(int*);
 
+/* ADDRESS: GOLDTL 0x004f0900 */
 void cm_SendSlotRemoveNCtd(char* entity)
 {
 	int x[2];

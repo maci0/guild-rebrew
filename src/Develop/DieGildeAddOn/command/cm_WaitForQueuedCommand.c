@@ -7,6 +7,8 @@ extern volatile int gm_GameTicks;
 
 int cm_PollCommandQueue(void);
 
+/* ADDRESS: GOLD 0x004c4030 */
+/* ADDRESS: GOLDTL 0x004c49a0 */
 /* ADDRESS: GOLDDE 0x004b23b0 */
 char* cm_WaitForQueuedCommand(char kind, int timeout)
 {

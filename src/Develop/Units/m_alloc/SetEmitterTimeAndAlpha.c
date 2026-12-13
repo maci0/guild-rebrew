@@ -4,6 +4,7 @@ extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 
+/* ADDRESS: GOLDTL 0x00410400 */
 /* ADDRESS: GOLDDE 0x0040f200 */
 int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 {
