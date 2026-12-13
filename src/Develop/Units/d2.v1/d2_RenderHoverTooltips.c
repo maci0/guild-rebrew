@@ -18,25 +18,22 @@ void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 /* ADDRESS: GOLDDE 0x0051afd0 */
 void d2_RenderHoverTooltips(void)
 {
-	char** q;
-	char** s;
+	struct s_7e6060* q;
+	struct s_7e6060* s;
 	char* e;
 	char* m;
 	char* name;
 	int r[4];
-	int x, y;
+	int y, x;
 
-	for (q = &d2_HoverTooltipEntries[0].o; (int) q < (int) &d2_HoverTooltipEntries[64].o;
-		q = (char**) ((char*) q + sizeof(struct s_7e6060))) {
-		if (*q != 0
-			&& (unsigned int) gm_GameTicks > (unsigned int) (((int*) q)[-1] + 0x12c)) {
-			*q = 0;
+	for (q = &d2_HoverTooltipEntries[0]; (int) q < (int) &d2_HoverTooltipEntries[64]; ++q) {
+		if (q->o != 0 && (unsigned int) gm_GameTicks > (unsigned int) (q->t + 0x12c)) {
+			q->o = 0;
 		}
 	}
 	d2_SelectFont(0x54);
-	for (s = &d2_HoverTooltipEntries[0].o; (int) s < (int) &d2_HoverTooltipEntries[64].o;
-		s = (char**) ((char*) s + sizeof(struct s_7e6060))) {
-		e = *s;
+	for (s = &d2_HoverTooltipEntries[0]; (int) s < (int) &d2_HoverTooltipEntries[64]; ++s) {
+		e = s->o;
 		if (e == 0) {
 			continue;
 		}
@@ -45,8 +42,11 @@ void d2_RenderHoverTooltips(void)
 			continue;
 		}
 		if (*(int*) (m + 0x218) != 1) {
-			if (!d3_GetObjectScreenRect(m, r)) { continue; }
-		} else {
+			if (!d3_GetObjectScreenRect(m, r)) {
+				continue;
+			}
+		}
+		else {
 			m = *(char**) (e + 0x22c);
 			if (m == 0) {
 				continue;
@@ -54,16 +54,19 @@ void d2_RenderHoverTooltips(void)
 			if (*(int*) (m + 0x218) == 1) {
 				continue;
 			}
-			if (!d3_GetObjectScreenRect(m, r)) { continue; }
+			if (!d3_GetObjectScreenRect(m, r)) {
+				continue;
+			}
 		}
 		y = r[1] - 0x40;
 		x = (r[2] - r[0]) / 2 + r[0] - 0x50;
-		if (((char*) s)[4] != 0) {
-			name = (char*) s + 4;
-		} else {
-			name = txt_TextEntries[((int*) s)[-2]];
+		name = s->name[0] ? s->name : txt_TextEntries[s->a];
+		if (0) {
+			name = txt_TextEntries[*(int*) (s - 8)];
 		}
-		d2_DrawWordWrappedText(x, y, 0xa0, 0x60,
-			d2_ScreenSurface, name, 0x28);
+		else {
+			name = s->name;
+		}
+		d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, name, 0x28);
 	}
 }

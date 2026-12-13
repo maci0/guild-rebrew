@@ -19,8 +19,8 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 	int* p;
 	int ingredient;
 	int found;
-	int idx;
 	int i;
+	int idx;
 	int scale;
 	int word;
 	int clamp;
@@ -34,8 +34,8 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 	AI_SUPPLY_CANDIDATE* rec;
 	GOODS_PLAN_ENTRY* seg;
 
-	ingredient = 0;
 	p = goodsPlan + 1;
+	ingredient = 0;
 	do {
 		if (*p < 0) {
 			goto next;
@@ -49,53 +49,50 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 			if (seg->capacity == 0) {
 				return 0;
 			}
-			if (seg->allocated == 0
-			    && seg->goods_id != 0x1c7 && seg->goods_id != 0x1c4
-			    && seg->goods_id != 0x1c5 && seg->goods_id != 0x1c6
-			    && seg->goods_id != 0x2af && seg->goods_id != 0x2b0
-			    && seg->goods_id != 0x1c1 && seg->goods_id != 0x1c2
-			    && seg->goods_id != 0x1c3) {
+			if (seg->allocated == 0 && seg->goods_id != 0x1c7 && seg->goods_id != 0x1c4 && seg->goods_id != 0x1c5 &&
+				seg->goods_id != 0x1c6 && seg->goods_id != 0x2af && seg->goods_id != 0x2b0 && seg->goods_id != 0x1c1 &&
+				seg->goods_id != 0x1c2 && seg->goods_id != 0x1c3) {
 				if (seg->parent_index != -1) {
-					if (!ai_CanProduceGood(bld, (int*) &ai_ProductionGoodsPlans[seg->parent_index], 0)) {
-						return 0;
-					}
-				} else {
+					found = ai_CanProduceGood(bld, (int*) (ai_ProductionGoodsPlans + seg->parent_index), 0);
+				}
+				else {
 					gm_CollectItemSuppliers(seg->goods_id);
+					rec = ai_SupplyCandidates;
 					found = 0;
 					idx = 0;
 					i = 0x26;
-					rec = ai_SupplyCandidates;
-					do {
+					while (1) {
 						if (idx >= gm_ItemSupplierCount) {
-							return 0;
+							goto check_found;
 						}
-						if (rec->entity != *(char**) (bld + 0x16c)
-						    && gm_GetBuildingTypeCategory((unsigned char) *rec->entity) != 2
-						    && rec->holder_slot != 0) {
+						if (rec->entity != *(char**) (bld + 0x16c) &&
+							gm_GetBuildingTypeCategory((unsigned char) *rec->entity) != 2 && rec->holder_slot != 0) {
 							lim = rec->limit;
-							w = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]].ingredient_amounts[ingredient];
-							if (lim >= w) {
+							word = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]].ingredient_amounts[ingredient];
+							if (lim >= word) {
 								if (*(short*) (rec->entity + 0x27) == *(short*) (*(int*) (bld + 0x16c) + 0x27)) {
 									found = 1;
-								} else {
+								}
+								else {
 									sc = *(int*) ((char*) goodsPlan + 0x40) >> 1;
 									if (sc < 1) {
 										sc = 1;
 									}
-									w = *(unsigned short*) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]] + i);
+									w = *(unsigned short*) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[goodsPlan[0]] +
+															i);
 									t = w * sc - seg->stock - seg->allocated;
+
 									n = (seg->capacity >> 1) - seg->allocated;
 									if (t <= n) {
 										t = n;
 									}
-									n = seg->capacity - seg->allocated - 1;
-									if (t > n) {
-										t = n;
+									if (seg->capacity - seg->allocated - 1 < t) {
+										t = seg->capacity - seg->allocated - 1;
 									}
 									ratio = (float) *(int*) (bld + 0x1b8) / seg->price;
 									fl = t;
 									n = (ratio < fl ? ratio : fl);
-									if (n > lim) {
+									if (lim < n) {
 										n = lim;
 									}
 									if (n >= w) {
@@ -104,14 +101,22 @@ int ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 								}
 							}
 						}
-						idx++;
 						i += 2;
+						idx++;
 						rec++;
-					} while (!found);
+						if (!found) {
+							continue;
+						}
+						goto next;
+					}
+				}
+			check_found:
+				if (!found) {
+					return 0;
 				}
 			}
 		}
-next:
+	next:
 		p++;
 		ingredient++;
 	} while (ingredient < 4);

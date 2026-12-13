@@ -38,6 +38,8 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 	int dg;
 	int db;
 	unsigned char* clamp_mid;
+	unsigned char* clamp_hi;
+	char* error_mid;
 
 	i = 0;
 	if (!dither) {
@@ -68,13 +70,15 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 		return 1;
 	}
 	reverse = 0;
+	size = width * 3 + 6;
 	clamp = malloc(768);
 	clamp_mid = clamp + 256;
+	clamp_hi = clamp_mid + 256;
 	cache = malloc(65536);
-	size = (width * 3 + 6) * 2;
-	a = malloc(size);
-	b = malloc(size);
+	a = malloc(size * 2);
+	b = malloc(size * 2);
 	error = malloc(512);
+	error_mid = error + 256;
 	if (clamp && cache && a && b && error) {
 		if (width * 3 + 6 > 0) {
 			for (x = 0; x < width * 3 + 6; x++) {
@@ -83,13 +87,13 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 		}
 		memset(cache, 255, 65536);
 		for (x = 0; x < 256; x++) {
-			clamp[x] = 0;
 			clamp_mid[x] = x;
-			clamp_mid[x + 256] = 255;
+			clamp[x] = 0;
+			clamp_hi[x] = 255;
 		}
 		for (x = 0; x < 256; x++) {
 			error[x] = -20;
-			error[256 + x] = 20;
+			error_mid[x] = 20;
 		}
 		for (x = -20; x <= 20; x++) {
 			error[256 + x] = x;
@@ -99,13 +103,13 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				step = -1;
 				input += width * 3 - 3;
 				output += width - 1;
-				down = a + width * 3;
 				up = b + 3;
+				down = a + width * 3;
 			}
 			else {
 				step = 1;
-				down = b + width * 3;
 				up = a + 3;
+				down = b + width * 3;
 			}
 			down[2] = 0;
 			down[1] = 0;
@@ -118,16 +122,16 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				if (cache[key] < 0) {
 					cache[key] = d3_FindNearestPaletteColor(r, g, bl);
 				}
-				down -= 3;
 				up += 3;
+				down -= 3;
 				*output = *(unsigned char*) &cache[key];
 				index = cache[key];
 				r -= d3_OctreePalette[0][index];
-				dr = (error + 256)[r];
+				dr = error_mid[r];
 				g -= d3_OctreePalette[1][index];
-				dg = (error + 256)[g];
+				dg = error_mid[g];
 				bl -= d3_OctreePalette[2][index];
-				db = (error + 256)[bl];
+				db = error_mid[bl];
 				entries = dr + dr;
 				down[0] = dr;
 				dr += entries;
