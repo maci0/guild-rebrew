@@ -52,54 +52,63 @@ int gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 	float mult;
 	int count;
 	int total;
-	float sign;
-	int base;
 	int n;
 	PREDIGT_LAW_STAT st;
 	PREDIGT_ENTITY* me;
 	PREDIGT_ENTITY* ent;
 	float v;
-	float r;
 	int i;
-	int amt;
+	unsigned char* p;
 
 	total = 0;
 	count = 0;
-	gm_FindRichestEntity((int*) &mult, &base);
-	if (building->slot_index.u16 == 0xffff)
+	gm_FindRichestEntity((int*) &mult, (int*) &st);
+	if (building->slot_index.u16 == 0xffff) {
 		return 0;
+	}
 	me = &gm_EntitySlotTable[building->slot_index.u16];
 	gm_GetEntitySkill(me, 4);
 	gm_GetLawEntry(2, &st);
-	mult = gm_GetBuildingTechEffect((char *) building, 9, 1) * 0.0125f + 1.0f;
-	for (i = 0; i < 768; i++) {
-		ent = &gm_EntitySlotTable[i];
-		if (ent->id == 0xffff || ent->kind == 6 || ent->kind == 7 || ent->kind == 8 || ent->kind >= 10)
+	mult = gm_GetBuildingTechEffect((char*) building, 9, 1) * 0.0125f + 1.0f;
+	for (p = (unsigned char*) gm_EntitySlotTable + 2;
+		 p < (unsigned char*) gm_EntitySlotTable + 2 + 768 * sizeof(PREDIGT_ENTITY);
+		 p += sizeof(PREDIGT_ENTITY)) {
+		ent = (PREDIGT_ENTITY*) (p - 2);
+		if (ent->id == 0xffff || ent->kind == 6 || ent->kind == 7 || ent->kind == 8 || ent->kind >= 10) {
 			continue;
-		if (ent->h == me->h)
-			continue;
-		r = ent->rank * 0.25f;
-		if (ent->side == me->side) {
-			v = r * mult;
-			sign = 0.05f;
-		} else {
-			if (st.side == 2)
-				v = r * mult * 0.8;
-			else if (me->side == st.side)
-				v = r * mult * 0.7;
-			else
-				v = r * mult * 0.6;
-			sign = -0.05f;
 		}
-		if (!(gm_RandomFloat01() * 2.0f <= v))
+		if (ent->h == me->h) {
 			continue;
-		st.fb = base;
-		amt = ((MAX(gm_CalcPersonWealth(ent->id) / st.fb * 160.0f, 0.0f) + 160.0f) * v);
-		total += amt;
-		cm_RequestTransferCurrencyNoKill(-1, ent->h, gm_ActiveTownIndex, amt);
+		}
+		n = ent->side == me->side;
+		v = ent->rank * 0.25f;
+		if (n) {
+			v *= mult;
+			*(int*) ((char*) &st + 8) = 0x3d4ccccd;
+		}
+		else {
+			if (st.side == 2) {
+				v *= mult * 0.8;
+			}
+			else if (me->side == st.side) {
+				v *= mult * 0.7;
+			}
+			else {
+				v *= mult * 0.6;
+			}
+			*(int*) ((char*) &st + 8) = 0xbd4ccccd;
+		}
+		if (!(gm_RandomFloat01() * 2.0f <= v)) {
+			continue;
+		}
+		st.fb = *(int*) &st;
+		n = ((MAX(gm_CalcPersonWealth(ent->id) / st.fb * 160.0f, 0.0f) + 160.0f) * v);
+		total += n;
+		cm_RequestTransferCurrencyNoKill(-1, ent->h, gm_ActiveTownIndex, n);
 		count++;
-		if (ent->mood < 0.95f && ent->mood > 0.05f)
-			cm_RequestChangeFloat(ent->h, 0x1d0, sign);
+		if (ent->mood < 0.95f && ent->mood > 0.05f) {
+			cm_RequestChangeFloat(ent->h, 0x1d0, *(float*) ((char*) &st + 8));
+		}
 		if (out->who != 0) {
 			n = (gm_CalcSkillDuelScore(me, ent, 4) * 10.0f + 1.0f);
 			cm_RequestCopyEntityData(*(int*) (out->who + 4), ent->h, n, 1);
