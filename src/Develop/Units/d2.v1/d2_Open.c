@@ -3,11 +3,46 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
+extern int d2_MainHwnd;
+extern void** d2_ZOrderStack;
+extern char* d2_FileObjTable;
+extern int d2_ResourceCount;
+extern FILE* d2_ResourceFile;
+extern char d2_ResourceFilePath[];
+extern char d2_ResourceBaseDir[];
+extern char* d2_DirtyRectBuffers;
+extern char* d2_RedrawInfo1;
+extern char* d2_RedrawInfo2;
+extern char* d2_DirtyRects;
+extern char* d2_OverlaySprites[];
+extern int d2_Forms[];
+extern int d3_ScreenHeight;
+extern int d3_ScreenWidth;
+extern float d2_UiCenterScale;
+extern float flt_0_00125;
+extern signed char d2_ResourceResolutionTier;
+extern int d2_ScreenHalfWidth;
+extern SCENE_RESOURCE* d2_BlackTexture;
+extern int d2_WinIconsResourceId;
+extern int d2_SliderInputResourceId;
+extern int d2_DefaultFontId;
+extern int d2_ButtonPulldownResourceId;
+extern int d2_WinBorderResourceId;
+extern int d2_WinBorderPergaResourceId;
+extern int d2_MiscResourceId;
+extern int d2_MouseCursorResourceId;
+extern int d2_ExtraSymbolsResourceId;
+extern int d2_HeadlineGoldBigResourceId;
+extern char str_FONT[];
+
 void ReportClientMessage(const char* text);
 int d2_FindResourceByName(const char* name);
+int d2_Show(int idx, char* path);
+int shp_InitRenderState(int a0, int a1);
 void d2_SetClipRect(int x, int y, int w, int h);
 int gfx_CreateSurface(int* descriptor, int flags);
 int d2_QuerySurfaceDesc(char* surface, int* out);
@@ -17,16 +52,16 @@ int d3_UnlockSurfaceHandle(void* surface);
 int d2_SetCurrentFont(int id);
 SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag);
 
-#define OPEN_Z_ORDER (*(void***) 0x6ed964)
-#define OPEN_RESOURCES (*(char**) 0x6ed918)
-#define OPEN_RESOURCE_COUNT (*(int*) 0x6ed91c)
-#define OPEN_RESOURCE_FILE (*(FILE**) 0x6ed988)
-#define OPEN_SHAPE_ROOT ((char*) 0xf8ef80)
-#define OPEN_SCREEN_WIDTH (*(int*) 0x1463594)
-#define OPEN_SCREEN_HEIGHT (*(int*) 0x1463598)
-#define OPEN_MAIN_SURFACE (*(char**) 0x6ed924)
+#define OPEN_Z_ORDER d2_ZOrderStack
+#define OPEN_RESOURCES d2_FileObjTable
+#define OPEN_RESOURCE_COUNT d2_ResourceCount
+#define OPEN_RESOURCE_FILE d2_ResourceFile
+#define OPEN_SHAPE_ROOT d2_ResourceBaseDir
+#define OPEN_SCREEN_WIDTH d3_ScreenWidth
+#define OPEN_SCREEN_HEIGHT d3_ScreenHeight
+#define OPEN_MAIN_SURFACE (*(char**) &d2_ScreenSurface)
 #define OPEN_TEMP_SURFACE (*(char**) 0x6ed92c)
-#define OPEN_FONT ((const char*) 0x5fe800)
+#define OPEN_FONT str_FONT
 #else
 extern int d2_MainHwnd;
 extern void** d2_ZOrderStack;
@@ -129,28 +164,28 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	char* separator;
 	int i;
 
-	*(int*) 0xf8eee0 = 0;
-	OPEN_Z_ORDER = m_alloc(0xc00, (const char*) 0x5feabc);
-	d2_Controls = m_alloc(0x8c400, (const char*) 0x5feab4);
-	OPEN_RESOURCES = m_alloc(0x2a000, (const char*) 0x5feaa8);
-	*(void**) 0x6ed994 = m_alloc(0x3000, (const char*) 0x5fea94);
-	*(void**) 0x6ed998 = m_alloc(0x3000, (const char*) 0x5fea80);
-	*(void**) 0x6ed99c = m_alloc(0x3000, (const char*) 0x5fea6c);
-	*(void**) 0x6ed9a0 = m_alloc(0x3c00, (const char*) 0x5fea54);
-	memset((void*) 0xf8f120, 0, 0x16980);
+	d2_MainHwnd = 0;
+	OPEN_Z_ORDER = m_alloc(0xc00, "d2:zorder");
+	d2_Controls = m_alloc(0x8c400, "d2:obj");
+	OPEN_RESOURCES = m_alloc(0x2a000, "d2:fileobj");
+	d2_DirtyRectBuffers = m_alloc(0x3000, "d2:d2_RedrawInfo0");
+	d2_RedrawInfo1 = m_alloc(0x3000, "d2:d2_RedrawInfo1");
+	d2_RedrawInfo2 = m_alloc(0x3000, "d2:d2_RedrawInfo2");
+	d2_DirtyRects = m_alloc(0x3c00, "d2:RedrawInfoVirtual");
+	memset(d2_Windows, 0, 0x16980);
 	*(int*) d2_Controls = 0;
 	*(int*) OPEN_RESOURCES = 0;
 	OPEN_Z_ORDER[0] = 0;
 	*(int*) 0xfb9060 = 0;
 	*(int*) 0xfb9064 = 0;
 	*(int*) 0xfb9068 = 0;
-	memset((void*) 0xf8f0a0, 0, 0x80);
+	memset(d2_OverlaySprites, 0, 0x80);
 	*(int*) 0xfb906c = 0;
 	for (i = 0; i < 0x30; i++) {
-		*(int*) (0xfb1020 + i * 0x2ac) = i;
+		*(int*) ((char*) d2_Forms + i * 0x2ac) = i;
 	}
 	for (i = 0; i < 0x60; i++) {
-		*(int*) (0xf8f120 + i * 0x3c4) = i;
+		*(int*) ((char*) d2_Windows + i * 0x3c4) = i;
 	}
 	for (i = 0; i < 0x300; i++) {
 		((D2_CONTROL_GOLD*) d2_Controls)[i].value_000 = i;
@@ -159,48 +194,48 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	if (OPEN_RESOURCE_FILE) {
 		return 0;
 	}
-	sprintf(path, (const char*) 0x5fea48, a3, a4);
-	strcpy((char*) 0xfa5f20, path);
+	sprintf(path, "%sgfx\\%s", a3, a4);
+	strcpy(d2_ResourceFilePath, path);
 	strcpy(OPEN_SHAPE_ROOT, path);
 	separator = strrchr(OPEN_SHAPE_ROOT, '\\');
 	if (separator) {
 		separator[1] = 0;
 	}
-	OPEN_RESOURCE_FILE = fopen(path, (const char*) 0x5f1084);
+	OPEN_RESOURCE_FILE = fopen(path, "rb");
 	if (OPEN_RESOURCE_FILE == 0) {
 		return 0;
 	}
 	fread(&OPEN_RESOURCE_COUNT, 4, 1, OPEN_RESOURCE_FILE);
 	if (OPEN_RESOURCE_COUNT > 0x800) {
 		fclose(OPEN_RESOURCE_FILE);
-		ReportClientMessage((const char*) 0x5fea20);
+		ReportClientMessage("d2_Open:Too many Objects in GFX-File...");
 		return 0;
 	}
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
 		fread(OPEN_RESOURCES + i * 0x54, 0x54, 1, OPEN_RESOURCE_FILE);
 	}
 	fclose(OPEN_RESOURCE_FILE);
-	((void (*)(int, int)) 0x479de0)(0, 1);
+	shp_InitRenderState(0, 1);
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
 		entry = OPEN_RESOURCES + i * 0x54;
 		if ((entry[0x44] & 1) && *(int*) (entry + 0x38)) {
-			((int (*)(int, char*)) 0x4688f0)(i, 0);
+			d2_Show(i, 0);
 		}
 	}
-	*(float*) 0x5fe708 = (float) a1 * *(const float*) 0x5ece38;
+	d2_UiCenterScale = (float) a1 * flt_0_00125;
 	if (a1 == 0x320) {
-		*(unsigned char*) 0x6ed934 = 0;
+		d2_ResourceResolutionTier = 0;
 	} else if (a1 == 0x400) {
-		*(unsigned char*) 0x6ed934 = 1;
+		d2_ResourceResolutionTier = 1;
 	} else if (a1 == 0x480) {
-		*(unsigned char*) 0x6ed934 = 2;
+		d2_ResourceResolutionTier = 2;
 	}
-	*(int*) 0xf8eee0 = a0;
+	d2_MainHwnd = a0;
 	d2_ScreenHeight = screenHeight;
 	d2_ViewportWidth = a1;
 	d2_SetClipRect(0, 0, a1, screenHeight);
 
-	*(int*) 0xf8f08c = OPEN_SCREEN_HEIGHT / 2;
+	d2_ScreenHalfWidth = OPEN_SCREEN_HEIGHT / 2;
 	*(int*) 0xf8f088 = OPEN_SCREEN_WIDTH / 2;
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = OPEN_SCREEN_HEIGHT;
@@ -239,22 +274,22 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 		d3_UnlockSurfaceHandle(OPEN_MAIN_SURFACE);
 	}
 	d2_SetCurrentFont(d2_FindResourceByName(OPEN_FONT));
-	*(SCENE_RESOURCE**) 0x6ed960 = d3_CreateSceneResource((const char*) 0x5fea18, 0);
-	if (*(SCENE_RESOURCE**) 0x6ed960 == 0) {
-		ReportClientMessage((const char*) 0x5fe9f0);
+	d2_BlackTexture = d3_CreateSceneResource("BLACK", 0);
+	if (d2_BlackTexture == 0) {
+		ReportClientMessage("d2_Open: Could not init transparency...");
 	}
-	*(int*) 0x5fe734 = d2_FindResourceByName((const char*) 0x5fe9e4);
-	*(int*) 0x5fe738 = d2_FindResourceByName((const char*) 0x5fe9d4);
-	*(int*) 0x5fe73c = d2_FindResourceByName(OPEN_FONT);
-	*(int*) 0x5fe740 = d2_FindResourceByName((const char*) 0x5fe9c0);
-	*(int*) 0x5fe744 = d2_FindResourceByName((const char*) 0x5fe9b4);
-	*(int*) 0x5fe748 = d2_FindResourceByName((const char*) 0x5fe9a0);
-	*(int*) 0x5fe74c = d2_FindResourceByName((const char*) 0x5fe998);
-	*(int*) 0x5fe750 = d2_FindResourceByName((const char*) 0x5fe988);
-	*(int*) 0x5fe754 = d2_FindResourceByName((const char*) 0x5fe978);
-	*(int*) 0x5fe758 = d2_FindResourceByName((const char*) 0x5fe968);
-	if (*(int*) 0x5fe758 == -1) {
-		*(int*) 0x5fe758 = *(int*) 0x5fe754 + 8;
+	d2_WinIconsResourceId = d2_FindResourceByName("_WIN_ICONS");
+	d2_SliderInputResourceId = d2_FindResourceByName("_SLIDER_INPUT");
+	d2_DefaultFontId = d2_FindResourceByName(OPEN_FONT);
+	d2_ButtonPulldownResourceId = d2_FindResourceByName("_BUTTON_PULLDOWN");
+	d2_WinBorderResourceId = d2_FindResourceByName("_WIN_BORDER");
+	d2_WinBorderPergaResourceId = d2_FindResourceByName("_WIN_BORDER_PERGA");
+	d2_MiscResourceId = d2_FindResourceByName("_MISC");
+	d2_MouseCursorResourceId = d2_FindResourceByName("_MOUSE_CURSOR");
+	d2_ExtraSymbolsResourceId = d2_FindResourceByName("_EXTRA_SYMBOLS");
+	d2_HeadlineGoldBigResourceId = d2_FindResourceByName("_TEXT_CURSOR");
+	if (d2_HeadlineGoldBigResourceId == -1) {
+		d2_HeadlineGoldBigResourceId = d2_ExtraSymbolsResourceId + 8;
 	}
 	return 1;
 #else

@@ -135,7 +135,7 @@ melee:
 		count = *(unsigned char*) (cut_ActiveBattleContext + 0x30);
 		list = (int*) (cut_ActiveBattleContext + 0x34);
 		slot = cut_ParticipantSlots;
-		for (i = 0; i < count; i++) {
+		for (i = count; i > 0; i--) {
 			if (*list != -1 && targetEnt != (int) slot) {
 				found = (int) slot;
 				break;

@@ -11,28 +11,28 @@ char d3_GetObjectScreenRect(void*, int*);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
 #if defined(REBREW_GOLD)
-#define UPGRADE_99EC10 0x91aaf0
+extern int d2_ObjektNameTable[];
+extern char* lpObjektePROT;
+extern int d2_LastTextWidth;
+extern int d2_LastTextHeight;
+void d2_AddDirtyRect(int x, int y, int w, int h);
 #define UPGRADE_14A5530 0x143a3d0
 #define UPGRADE_TYPE_NAMES 0x143c860
-#define UPGRADE_BUILDING_NAMES 0x14a6558
+#define UPGRADE_BUILDING_NAMES ((char*) d2_ObjektNameTable - 0x1468)
 #elif defined(REBREW_GOLDDE)
-#define UPGRADE_99EC10 0x946cb0
 #define UPGRADE_14A5530 0x144a490
 #define UPGRADE_TYPE_NAMES 0x144c920
 #define UPGRADE_BUILDING_NAMES 0x144b4b8
 #else
-#define UPGRADE_99EC10 0x99ec10
 #define UPGRADE_14A5530 0x14a5530
 #define UPGRADE_TYPE_NAMES 0x14a79c0
 #define UPGRADE_BUILDING_NAMES 0x14a6558
 #endif
 
-#if !defined(REBREW_GOLD)
 typedef struct UpgradeWareRecord {
 	unsigned char kind;
 	char name[0x40];
 } UpgradeWareRecord;
-#endif
 /* ADDRESS: GOLDTL 0x00532750 */
 /* ADDRESS: GOLDDE 0x0051b0d0 */
 void d3_DrawBuildingUpgradeLabel(char* sceneNode)
@@ -43,9 +43,7 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	unsigned short* item;
 	unsigned short* hit;
 	char* ownerRec;
-#if !defined(REBREW_GOLD)
 	UpgradeWareRecord* ware;
-#endif
 
 	if ((int) d2_InteriorBuilding != 0) {
 		ownerRec = (char*) d2_InteriorBuilding;
@@ -65,13 +63,8 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 2);
 	}
 	while (item != 0) {
-#if defined(REBREW_GOLD)
-		if (strcmpi(key,
-		        (char*) (*(int*) UPGRADE_99EC10 + (int) *item * 0x40 + (int) *item + 1)) == 0) {
-#else
 		ware = (UpgradeWareRecord *) lpObjektePROT + *item;
 		if (strcmpi(key, (char *) ware + 1) == 0) {
-#endif
 			hit = item;
 			goto found;
 		}
@@ -92,7 +85,7 @@ found:
 				*(char**) UPGRADE_14A5530);
 		} else {
 			sprintf(value, str_s_s,
-				*(char**) ((int) *(unsigned char*) ownerRec * 0x38 + UPGRADE_BUILDING_NAMES),
+				*(char**) (UPGRADE_BUILDING_NAMES + *(unsigned char*) ownerRec * 0x38),
 				*(char**) UPGRADE_14A5530);
 		}
 	} else {
@@ -100,7 +93,14 @@ found:
 			*(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), txt_HoverEnterBuildingHint);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {
+#if defined(REBREW_GOLD)
+		int y = rc[1];
+		int x = (rc[2] - rc[0]) / 2 + rc[0] - 0x50;
+		d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, value, 0x28);
+		d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
+#else
 		d2_DrawWordWrappedText((rc[2] - rc[0]) / 2 + rc[0] - 0x50, rc[1], 0xa0, 0x60,
 			d2_ScreenSurface, value, 0x28);
+#endif
 	}
 }

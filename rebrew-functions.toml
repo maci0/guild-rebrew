@@ -666512,12 +666512,12 @@ changed_at = "2026-10-19T02:47:37.163644+00:00"
 updated_by = "test"
 ["GOLDTL.0x004230e0"]
 size = 521
-file = "src/Develop/Units/m_alloc/sb_ReleaseSampleBank.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 symbol = "_sb_ReleaseSampleBank"
 name = "sb_ReleaseSampleBank"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T18:29:27+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 89.873417
@@ -1103869,13 +1103869,13 @@ status = "NEAR_MATCHING"
 measured_at = "2026-12-12T00:57:37+00:00"
 
 ["GOLDDE.0x0041fe90"]
-file = "src/Develop/Units/m_alloc/sb_ReleaseSampleBank.c"
+file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
 name = "sb_ReleaseSampleBank"
 kind = "FUNCTION"
 symbol = "_sb_ReleaseSampleBank"
 size = 521
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:45+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T18:29:27+00:00"
 status = "NEAR_MATCHING"
 similarity = 92.405063
 

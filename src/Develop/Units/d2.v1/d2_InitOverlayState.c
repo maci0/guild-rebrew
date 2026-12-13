@@ -33,6 +33,8 @@ extern void* d2_OverlayCursorSurface;
 extern TexSlot d2_OverlayTexSlots[3];
 extern TexSlot d2_OverlayLargeTexSlot;
 #if defined(REBREW_GOLD)
+extern int d2_ExtraSymbolsResourceId;
+extern int d2_HeadlineGoldBigResourceId;
 int gfx_CreateSurface(int* descriptor, int flags);
 #define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)
 #define OVERLAY_CURSOR_STATE (*(short*) &d2_CursorStateId)
@@ -60,7 +62,7 @@ void d2_InitOverlayState(void)
 	OVERLAY_BANK = 0;
 	OVERLAY_CURSOR_STATE = 0;
 #if defined(REBREW_GOLD)
-	*(int*) 0x5febac = (*(int*) 0x5fe758 == *(int*) 0x5fe754) ? -7 : 0;
+	*(int*) 0x5febac = (d2_HeadlineGoldBigResourceId == d2_ExtraSymbolsResourceId) ? -7 : 0;
 #endif
 	memset(&d, 0, sizeof(d));
 	d.w = 0x40;

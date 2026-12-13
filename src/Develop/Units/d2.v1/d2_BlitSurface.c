@@ -122,9 +122,9 @@ int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, Bl
 		if (src->locked)
 			d3_UnlockSurfaceHandle(src);
 
-		destination.left = sx;
-		destination.top = sy;
 		destination.right = sx + w;
+		destination.top = sy;
+		destination.left = sx;
 		destination.bottom = sy + h;
 		source.left = x;
 		source.top = y;

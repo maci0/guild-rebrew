@@ -55,8 +55,8 @@ void d2_DrawElementTooltip(char* e)
 		}
 		d2_SetCurrentFont(*(int*) (e + 0x1bc) != 0 ? *(int*) (e + 0x1bc) : d2_DefaultFontId + 1);
 		if (*(int*) (e + 0x1c0) & 0x20) {
-			d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
 			tex = d2_BlackTexture;
+			d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(
 				tex,
 				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,

@@ -83,9 +83,7 @@ void gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
 		if (gm_SeasonCurveTable[townRow].b[k].key >= year)
 			break;
 	}
-	if (k >= n - 1) {
-		gm_SeasonTable[townRow].unk_08 = gm_SeasonCurveTable[townRow].b[n].val;
-	} else {
+	if (k < n - 1) {
 		if (year == gm_SeasonCurveTable[townRow].b[k].key) {
 			v = (stamp.month + (year - gm_SeasonCurveTable[townRow].b[k].key) * 12) * (gm_SeasonCurveTable[townRow].b[k + 2].val - gm_SeasonCurveTable[townRow].b[k + 1].val)
 			    / ((gm_SeasonCurveTable[townRow].b[k + 1].key - gm_SeasonCurveTable[townRow].b[k].key) * 12) + gm_SeasonCurveTable[townRow].b[k + 1].val;
@@ -96,6 +94,8 @@ void gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
 			v = gm_SeasonCurveTable[townRow].b[1].val;
 		}
 		gm_SeasonTable[townRow].unk_08 = v;
+	} else {
+		gm_SeasonTable[townRow].unk_08 = gm_SeasonCurveTable[townRow].b[n].val;
 	}
 	gm_SeasonTable[townRow].unk_08 = gm_SeasonTable[townRow].unk_0c * gm_SeasonTable[townRow].unk_08 / 1000;
 	for (i = 0; i < 85; i++) {
