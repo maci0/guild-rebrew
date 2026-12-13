@@ -37,29 +37,33 @@ void he_SendCmdMessage(char*, char*, char*, char*);
 /* ADDRESS: GOLDDE 0x004c4400 */
 int cut_NotifyCombatCutscene(char* event)
 {
+	int _t770;
 	volatile int i;
 	volatile int combatType;
 	char* partyB;
 	int targetObj;
 	char buf[0x400];
 	Stats st;
-	char* partyA;
+	volatile char* partyA;
 	char* entry;
 	int* targetIds;
-	unsigned char flags;
+	signed char flags;
 
 	partyA = gm_LookupEntityRecordById(*(int*) (event + 0x34));
-	partyB = gm_LookupEntityRecordById(*(int*) (event + 0x38));
+	partyB = ((int (*)(int)) gm_LookupEntityRecordById)(*(int*) (event + 0x38));
 	if (partyA == 0 || partyB == 0 || partyA == partyB) {
-		return 0;
+		goto ret_false;
 	}
-	if (event[0x7c] & 1) {
-		i = 0;
+	if (0x7c [event] & 1) {
+		int _alias_i;
+		_alias_i = i;
+		i ^= _alias_i;
 		targetIds = (int*) (event + 0x100);
 		do {
 			if (*targetIds != -1) {
 				entry = gm_FindRecordById(*targetIds);
 				if (entry == 0) {
+				ret_false:
 					return 0;
 				}
 				gm_CalcEntityInventoryStats(entry, &st);
@@ -69,6 +73,8 @@ int cut_NotifyCombatCutscene(char* event)
 			}
 			targetIds++;
 			i++;
+
+			break;
 		} while (i < 3);
 	}
 	targetObj = gm_SearchTable67(*(int*) (event + 0x14));
@@ -78,22 +84,28 @@ int cut_NotifyCombatCutscene(char* event)
 	flags = event[0x7c];
 	if (flags & 1) {
 		io_FormatTextBuffer(buf, 0x11e0, ((ENTITY_SLOT*) partyB)->entity_index.u16);
-		strcat(buf, g_14a9aa8);
-		he_SendCmdMessage(partyA, event, buf, str_empty);
+		{
+			register int _reg_87;
+			strcat(buf, g_14a9aa8);
+			he_SendCmdMessage(partyA, event, buf, str_empty);
+		}
 		io_FormatTextBuffer(buf, 0x11e1, ((ENTITY_SLOT*) partyA)->entity_index.u16);
 		strcat(buf, g_14a9aa8);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 	}
 	else if (flags & 2) {
+		_t770 = gm_SearchTable67(*(int*) (event + 0x10c));
 		io_FormatTextBuffer(
 			buf,
 			0x11e3,
-			combatType = cut_GetBuildingCombatType(gm_SearchTable67(*(int*) (event + 0x10c))) + 0x1125,
+			combatType = cut_GetBuildingCombatType(_t770) + 0x1125,
 			((ENTITY_SLOT*) partyB)->entity_index.u16,
 			targetObj
 		);
 		strcat(buf, g_14a9ab4);
 		he_SendCmdMessage(partyA, event, buf, str_empty);
+		if (0) {
+		}
 		io_FormatTextBuffer(buf, 0x11e4, ((ENTITY_SLOT*) partyA)->entity_index.u16, combatType, targetObj);
 		strcat(buf, g_14a9ab4);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
