@@ -3,6 +3,9 @@
 /* m is a double compared as !(m < b[i].y): that is the spelling that loads the
  * float first and copies m for fld/fld st(1)/fcompp with the test ah,5 mask. */
 
+void d3_AcquireCachedSurface(int, int, int);
+void d3_RasterizeShadowTriangle(int, unsigned int, unsigned int);
+
 typedef struct D3_SHADOW_VEC4 {
 	float x;
 	float y;
@@ -333,14 +336,14 @@ void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* 
 				v[5] = (((double) v[2] - (double) minZ) * (double) scaleZ);
 			}
 			if (*(int*) (tex + 0x60) == 0 && *(unsigned char*) 0x633450 != 0) {
-				((void (*)(int, int, int)) 0x45f8c0)(tex, 2, 0x5ebbe0);
+				d3_AcquireCachedSurface(tex, 2, 0x5ebbe0);
 			}
 			if (*(int*) (tex + 0x60) != 0) {
 				dd_FillSurfaceRect(*(int*) (tex + 0x60), 0, 0);
 				*(int*) 0x1463590 = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
 				facePtr = meshBuf[1];
 				for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
-					((void (*)(int, unsigned int, unsigned int)) 0x45a870)(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
+					d3_RasterizeShadowTriangle(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
 				}
 				d3_UnlockSurface(*(unsigned int*) (tex + 0x60));
 				*(int*) 0x1463590 = 0;

@@ -94,8 +94,8 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	a0 = v14;
 	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c),
 	             (float*) (self + 0x144), v12, v11, &v14, &v13, 4, 0);
-	v12 = v14;
 	v11 = v13;
+	v12 = v14;
 	*(int*) WALK_PATH_CELLS_PTR = WALK_PATH_CELLS;
 	*(int*) WALK_PATH_CAPACITY = 0x200;
 	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v14, v13,

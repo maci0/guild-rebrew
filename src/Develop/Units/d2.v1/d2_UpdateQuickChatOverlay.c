@@ -22,24 +22,17 @@ int io_AppendText(char*, ...);
 
 #if defined(REBREW_GOLD)
 void d2_FreeWindowSlot(int);
-#define QUICK_IN_CONSOLE (*(unsigned int*)(0x75f780 + *(int*)0x6f229c * 8) == 0x52fe40)
-#define QUICK_LAST_TICK d2_QuickChatLastTick
-#define QUICK_FORM (*(int*)0x623ed0)
-#define QUICK_NAME ((char*)0x6244dc)
-#define QUICK_CENTER ((void (*)(int, int))0x475840)
 #define QUICK_DESTROY d2_FreeWindowSlot
-#define QUICK_PREFIX str_dollar_C
-#define QUICK_BUFFER ((char*)0x75fba0)
 #else
+#define QUICK_DESTROY d2_DestroyForm
+#endif
 #define QUICK_IN_CONSOLE (main_FrameHandlerStack[main_FrameLoopDepth].fn == d2_RunChatConsole)
 #define QUICK_LAST_TICK d2_QuickChatLastTick
 #define QUICK_FORM d2_QuickChatFormId
 #define QUICK_NAME "misc\\quickchat"
 #define QUICK_CENTER d2_CenterForm
-#define QUICK_DESTROY d2_DestroyForm
 #define QUICK_PREFIX str_dollar_C
 #define QUICK_BUFFER lb_QuickChatBuffer
-#endif
 /* ADDRESS: GOLDTL 0x00536b10 */
 /* ADDRESS: GOLDDE 0x0051e4d0 */
 /* ADDRESS: GOLD 0x00530130 */

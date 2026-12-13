@@ -121,8 +121,8 @@ void ai_ScheduleLevelTraining(void)
 						stat = v29;
 						arg = v6;
 					} else if (!v6 && v8) {
-						chosen = (unsigned char *) e0;
 						stat = v7;
+						chosen = (unsigned char *) e0;
 						arg = v8;
 					} else if (rec[2] == 5) {
 						chosen = rec;

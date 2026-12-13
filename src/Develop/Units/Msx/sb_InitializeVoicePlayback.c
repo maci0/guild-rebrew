@@ -10,12 +10,12 @@ void msx_StartSample(int a0);
 
 #if defined(REBREW_GOLD)
 #include "msx_handle_ops.h"
+void msx_StartSamplePlayback(int a0);
 /* Native Gold callees have independent provider names. */
-#define sb_LoadEntry ((int (*)(int, int *))0x426660)
 #define msx_SetSampleVolume msx_SetSampleVolumeChecked
 #define msx_SetSamplePan msx_SetSamplePanChecked
 #define msx_SetSampleLoopCount msx_SetSampleLoopCountChecked
-#define msx_StartSample ((void (*)(int))0x42bd30)
+#define msx_StartSample msx_StartSamplePlayback
 #endif
 
 /* Inferred name: configures and starts an allocated voice. */

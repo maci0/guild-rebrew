@@ -129,9 +129,9 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 	{ ret = ((AI_TURN_ENTITY*) other); goto done; }
 
 reset:
-	b = 0;
-	b2 = 0;
 	best = -1;
+	b2 = 0;
+	b = 0;
 	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
 	zeroVal = 0;
 	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
