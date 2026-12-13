@@ -416,9 +416,9 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 						bestd = d;
 					}
 				} else if (best == 0) {
-					selected.word[1] = currentExtra;
-					best_n = n;
 					best = e;
+					best_n = n;
+					selected.word[1] = currentExtra;
 				} else {
 					if ((float) *(unsigned char*) (e + 0x65) / (float) (n & 0xffff)
 					    < (float) *(unsigned char*) (best + 0x65) / (float) (best_n & 0xffff)) {

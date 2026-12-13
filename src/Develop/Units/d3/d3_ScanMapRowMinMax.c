@@ -165,8 +165,8 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 			right = bx;
 			hit = d3_ScanMapRowMinMax((Map*) map, (int*) &d, (int*) &e, left, right, ay);
 			slope_a = ((double) (cx - ax) / (double) (cy - ay));
-			left += slope_a;
 			slope_b = ((double) (cx - bx) / (double) (cy - by));
+			left += slope_a;
 			right += slope_b;
 			for (y = ay + 1; y <= cy; y++) {
 				hit &= d3_ScanMapRowMinMax((Map*) map, (int*) &d, (int*) &e, left, right, y);

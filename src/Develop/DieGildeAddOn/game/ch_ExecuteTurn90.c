@@ -86,8 +86,8 @@ void ch_ExecuteTurn90(char* task)
 			flags.bit_1_2 = 1;
 			flags.bit_1_4 = 1;
 			frames[1].drehung[0] = -dir.v[0];
-			frames[1].drehung[1] = angle - dir.v[1];
 			dir.v[2] = -dir.v[2];
+			frames[1].drehung[1] = angle - dir.v[1];
 			flags.bit_8_1 = 1;
 			flags.bit_1_3 = 1;
 			frames[1].drehung[2] = dir.v[2];

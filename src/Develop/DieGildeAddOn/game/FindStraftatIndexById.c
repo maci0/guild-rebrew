@@ -95,9 +95,9 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 	for (i = 0; i < 0x200; i++) {
 		v = *(int*) p;
 		if (v != -1) {
-			*(int*) p = -1;
-			n++;
 			c = 1;
+			n++;
+			*(int*) p = -1;
 			for (j = i + 1; j < 0x200; j++) {
 				if (list[j] == v) {
 					c++;

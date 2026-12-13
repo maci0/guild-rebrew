@@ -104,8 +104,8 @@ void he_RunFireEvent(char* a0)
 					}
 					if (*(int*) e == *(int*) (rec + 1)) {
 						hi = ((HE_ACTION_RECORD*) a0)->house;
-						((HE_MESSAGE_HEADER*) m)->f_30 = gm_GameTimeSliceDword;
 						((HE_MESSAGE_HEADER*) m)->f_28 = *(int*) &gm_GameTime;
+						((HE_MESSAGE_HEADER*) m)->f_30 = gm_GameTimeSliceDword;
 						*(int*) e = -1;
 						m[4] = 0x4f;
 						m[0x36] = 2;

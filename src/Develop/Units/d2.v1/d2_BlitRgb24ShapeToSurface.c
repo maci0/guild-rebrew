@@ -7,7 +7,7 @@ typedef unsigned int u32;
 /* ADDRESS: GOLDDE 0x00469980 */
 unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface)
 {
-	u32* v1;
+	u32* v1 = 0;
 	u16 v10;
 	u16* v11;
 	int v12;

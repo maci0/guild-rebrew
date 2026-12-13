@@ -131,8 +131,8 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 							*(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
 						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity + 1);
 						((HE_MESSAGE_HEADER*) msg)->f_28 = dword_7f4c00;
-						((HE_MESSAGE_HEADER*) msg)->f_30 = dword_7f4c04;
 						((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = dword_7f4c08;
+						((HE_MESSAGE_HEADER*) msg)->f_30 = dword_7f4c04;
 						((HE_MESSAGE_89*) msg)->f_60 = *(int*) (found->data + 4);
 						((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (found->data + 4);
 						pe = (unsigned char*) hdl->a170;

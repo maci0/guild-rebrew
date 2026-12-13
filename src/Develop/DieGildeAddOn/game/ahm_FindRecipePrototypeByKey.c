@@ -28,13 +28,13 @@ int ahm_CalcWorkshopOutputScore(char* a0)
 {
 	char* p;
 	char* e;
-	char* q;
 	char* p2;
 	float total;
 	float sum;
 	float r;
 	int n;
 
+	total = 0;
 	sum = 0;
 	p = ahm_GetWorkshopOwner(a0);
 	if (p == 0) {
@@ -50,10 +50,12 @@ int ahm_CalcWorkshopOutputScore(char* a0)
 	r = ahm_GetEssenceValue(p, 3);
 	total = r * r + total;
 	for (p2 = e + 0x10, n = 6; n != 0; n--, p2 += 8) {
-		q = (char*) ahm_FindRecipePrototypeByKey(*(int*) (p2 - 4));
-		if (q != 0) {
-			sum += *(float*) (q + 4) + *(float*) p2;
+		e = (char*) ahm_FindRecipePrototypeByKey(*(int*) (p2 - 4));
+		if (e != 0) {
+			sum += *(float*) (e + 4) + *(float*) p2;
 		}
 	}
-	return (int) (sum * 500.0f + total * 500.0f) << 5;
+	sum *= 500.0f;
+	total *= 500.0f;
+	return (int) (sum + total) << 5;
 }

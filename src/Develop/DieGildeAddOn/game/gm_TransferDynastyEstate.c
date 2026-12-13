@@ -82,8 +82,8 @@ int gm_TransferDynastyEstate(int sourceId, int targetId)
 	amt_ClearEntityOffices(p);
 
 	memcpy(&rec_a, q, 0x21c);
-	rec_a.entity_state = p->entity_state;
 	rec_a.current_building = p->current_building;
+	rec_a.entity_state = p->entity_state;
 	rec_a.entity_id = p->entity_id;
 	rec_a.entity_index = p->entity_index;
 	rec_a.is_active = p->is_active;
