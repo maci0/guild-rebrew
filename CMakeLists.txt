@@ -5,13 +5,11 @@ cmake_policy(SET CMP0091 NEW)
 
 # Reproducible configure: pin locale/timezone/hash seed for every rebrew
 # invocation CMake spawns (source selection, ordering, native timestamps).
-# Link steps additionally pin SOURCE_DATE_EPOCH to the reference PE time.
+# Clock-capable runners receive the reference PE time at link.
 set(ENV{LC_ALL} "C")
 set(ENV{TZ} "UTC")
 set(ENV{PYTHONHASHSEED} "0")
-# Deterministic default for steps that read SOURCE_DATE_EPOCH (e.g. wibo/clock);
-# per-target link steps override with the reference PE timestamp via
-# rebrew_use_native_link_time().
+# Default epoch for steps that support SOURCE_DATE_EPOCH.
 if(NOT DEFINED ENV{SOURCE_DATE_EPOCH} OR "$ENV{SOURCE_DATE_EPOCH}" STREQUAL "")
   set(ENV{SOURCE_DATE_EPOCH} "0")
 elseif(NOT "$ENV{SOURCE_DATE_EPOCH}" MATCHES "^[0-9]+$")
@@ -81,6 +79,7 @@ if(_rebrew_clang_format)
   endif()
 endif()
 string(APPEND _rebrew_buildinfo "clang_format=${_rebrew_clang_format_version}\n")
+string(APPEND _rebrew_buildinfo "pe_runner=${REBREW_PE_RUNNER}\n")
 string(APPEND _rebrew_buildinfo "source_date_epoch=$ENV{SOURCE_DATE_EPOCH}\n")
 foreach(_src IN LISTS rebrew_sources)
   file(RELATIVE_PATH _src_rel "${PROJECT_SOURCE_DIR}" "${_src}")
@@ -233,10 +232,7 @@ endif()
 message(STATUS "MSVC for decompilation: ${MSVC_FOR_DECOMP}")
 
 if(MSVC_FOR_DECOMP AND DEFINED REBREW_CMAKE_AR_COMMAND)
-  # Pinned rebrew rejects SOURCE_DATE_EPOCH with the wibo runner (only the
-  # wine clock honours it); wibo objects take no timestamp, so unset it here
-  # instead of pinning 0. Wine link/export steps keep a real epoch.
-  set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;--unset=SOURCE_DATE_EPOCH;LC_ALL=C;TZ=UTC;PYTHONHASHSEED=0;REBREW_RUNNER=wibo")
+  set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;${REBREW_CMAKE_UNTIMED_ENV}")
 endif()
 
 # ---------------------------------------------------------------------------
@@ -312,8 +308,17 @@ function(rebrew_load_target_inputs image edition)
   set(${edition}_EXTERNAL_LIBS "${REBREW_EXTERNAL_LIBS}" PARENT_SCOPE)
 endfunction()
 
-# Track the reference image and give LINK its original PE timestamp.
-function(rebrew_use_native_link_time target image)
+# Use native epochs only with runners that support a guest clock.
+function(rebrew_clock_arg runner epoch output)
+  if(runner STREQUAL "wibo")
+    set(${output} --unset=SOURCE_DATE_EPOCH PARENT_SCOPE)
+  else()
+    set(${output} "SOURCE_DATE_EPOCH=${epoch}" PARENT_SCOPE)
+  endif()
+endfunction()
+
+# Track the reference image and its link timestamp.
+function(rebrew_use_native_link_time target image runner)
   execute_process(
     COMMAND "${REBREW_BIN}" binary pe --target "${image}" --json
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
@@ -321,7 +326,7 @@ function(rebrew_use_native_link_time target image)
     COMMAND_ERROR_IS_FATAL ANY)
   string(JSON link_epoch GET "${pe}" timestamp)
   if(NOT "${link_epoch}" MATCHES "^[0-9]+$" OR link_epoch GREATER 2147483647)
-    message(FATAL_ERROR "${image}: native Wine clock requires a link timestamp in 0..2147483647, got ${link_epoch}")
+    message(FATAL_ERROR "${image}: the native clock requires a link timestamp in 0..2147483647, got ${link_epoch}")
   endif()
   string(JSON reference GET "${pe}" binary)
   string(REPLACE ";" "\;" reference "${reference}")
@@ -330,10 +335,12 @@ function(rebrew_use_native_link_time target image)
   # Pin the full hermetic env: `cmake -E env` otherwise inherits the build
   # shell's LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV above does
   # not persist into the build shell that runs the link.
+  rebrew_clock_arg("${runner}" "${link_epoch}" link_clock)
+  string(JOIN " " link_env "${link_clock}" ${REBREW_CMAKE_ENV} "REBREW_RUNNER=${runner}")
   set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
-    "\"${CMAKE_COMMAND}\" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine SOURCE_DATE_EPOCH=${link_epoch}")
-  if(ARGC GREATER 2)
-    set(${ARGV2} "${pe}" PARENT_SCOPE)
+    "\"${CMAKE_COMMAND}\" -E env ${link_env}")
+  if(ARGC GREATER 3)
+    set(${ARGV3} "${pe}" PARENT_SCOPE)
   endif()
 endfunction()
 
@@ -577,7 +584,7 @@ if(MSVC_FOR_DECOMP AND TARGET server_dll)
   # like a direct `rebrew test` (see Makefile/gate.sh) instead of inheriting
   # the build shell's LC_ALL/TZ/PYTHONHASHSEED/SOURCE_DATE_EPOCH/runner.
   add_custom_target(final EXCLUDE_FROM_ALL
-    COMMAND "${CMAKE_COMMAND}" -E env --unset=SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo
+    COMMAND "${CMAKE_COMMAND}" -E env ${REBREW_CMAKE_UNTIMED_ENV}
       "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"

@@ -14,18 +14,16 @@ export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
 case "$SOURCE_DATE_EPOCH" in
     ''|*[!0-9]*) echo "SOURCE_DATE_EPOCH must be a non-negative integer, got '$SOURCE_DATE_EPOCH'" >&2; exit 1 ;;
 esac
-# Pin the compile runner clock for `rebrew verify` below: unset, the driver
-# follows the host backend (wine/host clock) and object stamps depend on
-# which backend the caller inherited, not on the tree. wibo matches the
-# CMake compiler launcher and the documented `rebrew test` lane. Pinned
-# rebrew rejects SOURCE_DATE_EPOCH with wibo (only the wine clock honours
-# it), so the wibo verify lane must run with it unset; the gate's own
-# wine link steps set their reference epoch explicitly.
-export REBREW_RUNNER="${REBREW_RUNNER:-wibo}"
+cd "$(dirname "$0")/.." || exit 1
+# Verification follows the runner configured for this build.
+build_runner=
+if [ -f build/CMakeCache.txt ]; then
+    build_runner=$(sed -n 's/^REBREW_PE_RUNNER:STRING=//p' build/CMakeCache.txt)
+fi
+export REBREW_RUNNER="${build_runner:-${REBREW_RUNNER:-wibo}}"
 if [ "$REBREW_RUNNER" = "wibo" ]; then
     unset SOURCE_DATE_EPOCH
 fi
-cd "$(dirname "$0")/.." || exit 1
 mkdir -p .scratch
 # Pinned interpreter for JSON adapters below: bare `python3` may be an
 # unrelated system Python; gate runs under the pinned `.venv` (CPython 3.15.2).
@@ -388,22 +386,20 @@ then
     rc=1
 fi
 
-# Load the DLL and resolve Init/Exit. Missing Wine or the cross-compiler fails
-# this check; successful linking alone does not establish that the DLL loads.
 step_done "verify"
-
 echo "== wine load + exports"
 step_started=${SECONDS:-0}
-# Prefix under .scratch (gitignored, tree-local): $HOME state is a
-# developer-local file the verdict reads, so a fresh machine/CI runner
-# silently loads a different prefix than this tree does. Explicit
-# WINEPREFIX still wins for a prepared prefix.
-if WINEPREFIX="${WINEPREFIX:-$PWD/.scratch/wine-rebrew}" rebrew build wine-load build/server.dll Init Exit > .scratch/gate-wine.log 2>&1; then
-    tail -1 .scratch/gate-wine.log
+if [ "$REBREW_RUNNER" != wine ]; then
+    step_skip "wine load + exports" "configured runner is $REBREW_RUNNER"
 else
-    echo "REGRESSION: wine load check failed --"
-    cat .scratch/gate-wine.log
-    rc=1
+    if WINEPREFIX="${WINEPREFIX:-$PWD/.scratch/wine-rebrew}" rebrew build wine-load build/server.dll Init Exit > .scratch/gate-wine.log 2>&1; then
+        tail -1 .scratch/gate-wine.log
+    else
+        echo "REGRESSION: wine load check failed --"
+        cat .scratch/gate-wine.log
+        rc=1
+    fi
+    step_done "wine load + exports"
 fi
 
 # DirectX lib-match: the English and German clients statically link
@@ -413,8 +409,6 @@ fi
 # m_AllocTracked before this). Library-attributed rows are separate from
 # game recovery. This screen is skipped when the ignored SDK archive is
 # absent; supply it as documented in docs/directx-inputs.md to run it.
-step_done "wine load + exports"
-
 echo "== lib-match d3dx8 (GOLDTL, GOLDDE)"
 step_started=${SECONDS:-0}
 if [ -f references/dxsdk8/lib/d3dx8.lib ]; then

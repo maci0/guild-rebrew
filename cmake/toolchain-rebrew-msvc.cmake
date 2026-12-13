@@ -32,8 +32,20 @@ set(CMAKE_C_COMPILER "${_REBREW_EXECUTABLE}")
 set(CMAKE_C_COMPILER_ARG1 "build driver cl -- /REBREW_TOOLCHAIN:${_rebrew_cmake_profile}")
 set(CMAKE_LINKER "${_REBREW_EXECUTABLE}")
 set(CMAKE_AR "${_REBREW_EXECUTABLE}")
+set(_rebrew_default_runner "$ENV{REBREW_RUNNER}")
+if(_rebrew_default_runner STREQUAL "")
+  set(_rebrew_default_runner wibo)
+endif()
+set(REBREW_PE_RUNNER "${_rebrew_default_runner}" CACHE STRING "PE runner for Rebrew build tools")
+if(NOT REBREW_PE_RUNNER MATCHES "^(wibo|wine|zine)$")
+  message(FATAL_ERROR "REBREW_PE_RUNNER must be wibo, wine, or zine")
+endif()
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES REBREW_PE_RUNNER)
+set(REBREW_CMAKE_ENV LC_ALL=C TZ=UTC PYTHONHASHSEED=0)
+set(REBREW_CMAKE_RUNNER_ENV ${REBREW_CMAKE_ENV} "REBREW_RUNNER=${REBREW_PE_RUNNER}")
+set(REBREW_CMAKE_UNTIMED_ENV --unset=SOURCE_DATE_EPOCH ${REBREW_CMAKE_RUNNER_ENV})
 set(REBREW_CMAKE_AR_COMMAND
-  "${CMAKE_COMMAND}" -E env --unset=SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo
+  "${CMAKE_COMMAND}" -E env ${REBREW_CMAKE_UNTIMED_ENV}
   "${_REBREW_EXECUTABLE}" build driver lib -- /REBREW_TOOLCHAIN:${_rebrew_cmake_profile})
 set(CMAKE_USER_MAKE_RULES_OVERRIDE_C "${CMAKE_CURRENT_LIST_DIR}/rules-rebrew-msvc.cmake")
 

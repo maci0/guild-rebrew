@@ -24,15 +24,14 @@ runner also needs rootless overlayfs, `openat2`, `pidfd_open` and `close_range`.
 The namespace check covers only part of these requirements. See the
 [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
 
-The client builds and SDK extraction also need `llvm-ar`, `7z` and
-`cabextract` (CMake fails to configure GoldTL without `llvm-ar`). The
-server-gate loader (`make setup` probes both; see
-[Run the server gate](#run-the-server-gate)) also needs `wine` and
-`i686-w64-mingw32-gcc`. On Debian/Ubuntu:
+For client builds and SDK extraction on Debian/Ubuntu:
 
 ```sh
-sudo apt-get install llvm p7zip-full cabextract curl wine gcc-mingw-w64-i686
+sudo apt-get install llvm p7zip-full cabextract curl
 ```
+
+The optional Wine loader check also requires `wine` and `i686-w64-mingw32-gcc`
+when the configured runner is Wine.
 
 The pre-commit hooks (`.pre-commit-config.yaml`) also need `clang-format`,
 `clang-tidy` and `pre-commit` (missing executables fail the hook). On Debian/Ubuntu:
@@ -41,14 +40,16 @@ The pre-commit hooks (`.pre-commit-config.yaml`) also need `clang-format`,
 sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
 ```
 
-CMake compiles C through the configured backend (`unshare` in
-`rebrew-project.toml`) inside the pinned image, with the compiler launcher
-pinned to `REBREW_RUNNER=wibo`. Timestamped links and export generation use
-Wine (`REBREW_RUNNER=wine`) to reproduce the native clocks. For direct object
-comparisons, run `REBREW_RUNNER=wibo uv run --frozen rebrew test` (`make`
-pins it the same way). Pinned rebrew rejects `SOURCE_DATE_EPOCH` with the
-wibo runner (only the wine clock honours it), so every wibo lane unsets it;
-wine link/export steps set the reference PE epoch explicitly.
+CMake runs the pinned tools through `unshare`, as configured in
+`rebrew-project.toml`. The configured PE runner handles compilation, archives and
+client links. On the first configure, `REBREW_PE_RUNNER` takes `REBREW_RUNNER` from the
+environment and defaults to `wibo`. To change an existing build, reconfigure
+with `-DREBREW_PE_RUNNER=<runner>`. GoldTL resources use `llvm-rc` and `llvm-cvtres` to produce a COFF object.
+
+Server export generation and linking use the toolchain image’s Wine with
+the reference timestamps. The pinned Wibo uses the current clock. The raw
+server byte comparison includes timestamps. The gate runs its Wine DLL
+loader check only when Wine is the configured runner.
 
 ## Project environment
 

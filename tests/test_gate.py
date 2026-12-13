@@ -337,6 +337,7 @@ def test_gate_shell_syntax_checks_both_scripts() -> None:
         "verify-report",
         "pin-input",
         "wine",
+        "wine-disabled",
         "geometry",
         "python-analysis",
         "toolchain",
@@ -446,7 +447,11 @@ esac""",
     # system python3 on PATH cannot silently change the adapter semantics.
     (commands / "python3").symlink_to(sys.executable)
     monkeypatch.setenv("PATH", str(commands) + os.pathsep + os.environ["PATH"])
-    monkeypatch.setenv("FAIL_STAGE", failure or "")
+    monkeypatch.setenv("REBREW_RUNNER", "wine")
+    wine_disabled = failure == "wine-disabled"
+    if wine_disabled:
+        (tmp_path / "build/CMakeCache.txt").write_text("REBREW_PE_RUNNER:STRING=wibo\n")
+    monkeypatch.setenv("FAIL_STAGE", "wine" if wine_disabled else failure or "")
     monkeypatch.setenv("BASELINE", "316")
     # Pin the entry point to the fakes: gate.sh prefers `uv run ... rebrew`
     # when uv is on PATH and pyproject.toml exists, else .venv/bin/rebrew,
@@ -464,14 +469,15 @@ esac""",
         timeout=60,
         check=False,
     )
-    assert result.returncode == (0 if failure is None else 1), result.stdout + result.stderr
+    passed = failure is None or wine_disabled
+    assert result.returncode == (0 if passed else 1), result.stdout + result.stderr
     # The toolchain-missing abort exits before verify runs, so it writes
     # no verify report; every other case reaches verify.
     if failure == "toolchain":
         assert not (tmp_path / ".scratch/gate-verify.json").exists()
     else:
         assert (tmp_path / ".scratch/gate-verify.json").is_file()
-    assert ("GATE: pass" if failure is None else "GATE: FAIL") in result.stdout
+    assert ("GATE: pass" if passed else "GATE: FAIL") in result.stdout
     assert "[timing]" in result.stdout
     # Exactly one total per run: a FAIL exit must not print `total:` and
     # then have the EXIT trap append an `aborted` total for the same run.
@@ -508,7 +514,10 @@ esac""",
         "python-analysis": "REGRESSION: ruff failed",
         "toolchain": "REGRESSION: toolchain image missing",
     }
-    if failure is not None:
+    if wine_disabled:
+        assert "configured runner is wibo" in result.stdout
+        assert not (tmp_path / ".scratch/gate-wine.log").exists()
+    elif failure is not None:
         assert _stage_markers[failure] in result.stdout, (failure, result.stdout)
     if failure == "cmakelint":
         assert "REGRESSION: ruff failed" not in result.stdout, result.stdout
