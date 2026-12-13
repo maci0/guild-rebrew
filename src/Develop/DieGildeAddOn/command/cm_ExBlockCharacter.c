@@ -15,6 +15,8 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void main_ExitToFrameHandler(void*);
 void amt_ReleaseEntityOffices(char*, int);
 
+/* ADDRESS: GOLD 0x004ccb10 */
+/* ADDRESS: GOLDTL 0x004cd690 */
 /* ADDRESS: GOLDDE 0x004bae70 */
 int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* x, char* out)
 {

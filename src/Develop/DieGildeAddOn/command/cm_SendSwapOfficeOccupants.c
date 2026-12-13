@@ -1,6 +1,5 @@
 
 
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
@@ -16,6 +15,8 @@ typedef struct
 
 #pragma pack(pop)
 
+/* ADDRESS: GOLD 0x004c5fe0 */
+/* ADDRESS: GOLDTL 0x004c6b60 */
 /* ADDRESS: GOLDDE 0x004b4360 */
 void cm_SendSwapOfficeOccupants(Small10* body)
 {

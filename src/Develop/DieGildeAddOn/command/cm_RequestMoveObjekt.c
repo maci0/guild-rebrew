@@ -3,6 +3,8 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 int cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c4920 */
+/* ADDRESS: GOLDTL 0x004c5290 */
 /* ADDRESS: GOLDDE 0x004b2ca0 */
 void cm_RequestMoveObjekt(int srcObjId, int dstObjId, int count)
 {

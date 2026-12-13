@@ -156,6 +156,7 @@ void d2_FreeTutorialNodes(int*);
 #define ADDR_57ECF0 0x57ecf0
 #define ADDR_57FCE0 0x57fce0
 #endif
+/* ADDRESS: GOLD 0x00579830 */
 /* ADDRESS: GOLDTL 0x00581e20 */
 /* ADDRESS: GOLDDE 0x00567b90 */
 TaskNode* d2_CreateTutorialChapter3(void)

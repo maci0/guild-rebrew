@@ -37,6 +37,8 @@ typedef struct {
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
+/* ADDRESS: GOLD 0x004c5710 */
+/* ADDRESS: GOLDTL 0x004c61d0 */
 /* ADDRESS: GOLDDE 0x004b3a90 */
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind)
 {

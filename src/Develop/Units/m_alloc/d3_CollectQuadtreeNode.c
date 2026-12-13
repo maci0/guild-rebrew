@@ -10,7 +10,7 @@ typedef struct Link {
 
 extern char d3_QuadtreeLinkPool[];
 
-
+/* ADDRESS: GOLD 0x00457c80 */
 char d3_CollectQuadtreeNode(char* e, char* ctx)
 {
 	char* d;

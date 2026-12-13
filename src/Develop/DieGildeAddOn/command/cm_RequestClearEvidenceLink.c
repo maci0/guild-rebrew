@@ -8,6 +8,8 @@ typedef struct
 } EVIDENCE_CLEAR_ARGS;
 /* SIZE 0xc */
 
+/* ADDRESS: GOLD 0x004c4f10 */
+/* ADDRESS: GOLDTL 0x004c58f0 */
 /* ADDRESS: GOLDDE 0x004b3290 */
 void cm_RequestClearEvidenceLink(int key, int owner, int unused)
 {
