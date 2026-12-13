@@ -53,20 +53,27 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 	case 0x111:
 		switch (wparam & 0xffff) {
 		case 0x66:
-			r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0);
-			if (r == d3_DisplaySetupLastAdapter) {
+			h = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0);
+			if (h == d3_DisplaySetupLastAdapter) {
 				return 1;
 			}
-			d3_DisplaySetupLastAdapter = r;
+			d3_DisplaySetupLastAdapter = h;
 			SendMessageA(*(HWND*) ADDR_6B5DD4, 0x14b, 0, 0);
-			rows = (*(char**) 0x6b5dd0 + r * 0x508);
-			for (i = 0; i < *(unsigned int*) (rows + 0x500); i++) {
-				row = (char*) (*(int*) (rows + 0x504) + i * 0x10);
-				v = d3_GetFormatBpp(*(int*) (row + 0xc), (int) d3_GetFormatName(*(int*) (row + 0xc)));
-				sprintf(text, str_i_x_i_x_i_s, *(int*) row, *(int*) (row + 4), v);
+			h = h * 0x508;
+			for (i = 0; i < *(unsigned int*) (*(char**) 0x6b5dd0 + h + 0x500); i++) {
+				v = d3_GetFormatBpp(
+					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 0xc),
+					(int) d3_GetFormatName(*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 0xc))
+				);
+				sprintf(
+					text,
+					str_i_x_i_x_i_s,
+					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10),
+					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 4),
+					v
+				);
 				v = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x143, 0, (LPARAM) text);
-				SendMessageA(*(HWND*) ADDR_6B5DD4, 0x151, v,
-				    *(int*) (rows + 0x504) + i * 0x10);
+				SendMessageA(*(HWND*) ADDR_6B5DD4, 0x151, v, *(int*) (*(char**) 0x6b5dd0 + h + 0x504) + i * 0x10);
 			}
 			SendMessageA(*(HWND*) ADDR_6B5DD4, 0x14e, 0, 0);
 			return 1;
@@ -89,11 +96,20 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14b, 0, 0);
 		for (i = 0; i < *(unsigned int*) ADDR_6B5DE8; i++) {
 			row = (*(char**) 0x6b5dd0 + i * 0x508);
-			sprintf(text, str_s_s_i_i_i_i, row + 0x200, row,
-			    *(unsigned short*) (row + 0x406), *(unsigned short*) (row + 0x404),
-			    *(unsigned short*) (row + 0x402), *(unsigned short*) (row + 0x400));
+			v = *(unsigned short*) (row + 0x400);
+			sprintf(
+				text,
+				str_s_s_i_i_i_i,
+				row + 0x200,
+				row,
+				*(unsigned short*) (row + 0x406),
+				*(unsigned short*) (row + 0x404),
+				*(unsigned short*) (row + 0x402),
+				v
+			);
 			v = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x143, 0, (LPARAM) text);
-			SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x151, v, (LPARAM) (*(char**) 0x6b5dd0 + i * 0x508 + 0x418));
+			r = (int) (*(char**) 0x6b5dd0 + i * 0x508 + 0x418);
+			SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x151, v, (LPARAM) r);
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14e, 0, 0);
 		if (d3_WindowedModeFlag != 0) {
@@ -107,25 +123,15 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 	case 0x10:
 		h = io_OpenRegistryKey((char*) ADDR_677804, 2);
 		if (h != 0) {
-			r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0);
-			if (r >= 0) {
-				r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x150, r, 0);
-				if (r != 0) {
-					r = (int) d3_FormatGuid((Guid*) r, buf);
-					if (r != 0) {
-						io_WriteRegistryString(h, 0x6777fc, (char*) r);
-					}
-				}
+			if ((r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0)) >= 0 &&
+				(r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x150, r, 0)) != 0 &&
+				(r = (int) d3_FormatGuid((Guid*) r, buf)) != 0) {
+				io_WriteRegistryString(h, 0x6777fc, (char*) r);
 			}
-			r = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x147, 0, 0);
-			if (r >= 0) {
-				r = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x150, r, 0);
-				if (r != 0) {
-					r = (int) d3_FormatDisplayMode((int*) r, buf);
-					if (r != 0) {
-						io_WriteRegistryString(h, 0x6777f4, (char*) r);
-					}
-				}
+			if ((r = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x147, 0, 0)) >= 0 &&
+				(r = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x150, r, 0)) != 0 &&
+				(r = (int) d3_FormatDisplayMode((int*) r, buf)) != 0) {
+				io_WriteRegistryString(h, 0x6777f4, (char*) r);
 			}
 			io_CloseRegistryKey(h);
 		}

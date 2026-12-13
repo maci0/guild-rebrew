@@ -49,13 +49,12 @@ void init_BuildObjectProducerTables(void)
 	int n;
 
 	memset((void*) ADDR_8F9480, 0, 0x64);
-	run = 0;
-	count = 0;
-	i = 0;
 	for (n = 0; n < 0x2dc; n++) {
 		((int*) ADDR_99E0A0)[n] = 0x58;
 	}
 	bld = lpGebaeudePROT;
+	run = 0;
+	count = 0;
 	((int*) ADDR_8F9480)[8] = 0x2f;
 	((int*) ADDR_8F9480)[7] = 0x32;
 	((int*) ADDR_8F9480)[6] = 0x29;
@@ -66,62 +65,45 @@ void init_BuildObjectProducerTables(void)
 	((int*) ADDR_8F9480)[11] = 0x17;
 	((int*) ADDR_8F9480)[12] = 0x35;
 	((int*) ADDR_8F9480)[9] = 0x14;
+	i = 0;
 	prev = 0x58;
-	do {
-		type = ((BUILDING_PROTOTYPE*)bld)->category;
+	for (; i < 0x58; i++, bld += 0x24d) {
+		type = ((BUILDING_PROTOTYPE*) bld)->category;
 		if (type != prev) {
 			run = 0;
 			count = 0;
 			prev = type;
 			if (i < 0x58) {
-				j = i;
-				r = bld;
-				do {
-					if (((BUILDING_PROTOTYPE*)r)->category != type) {
-						break;
-					}
+				for (j = i, r = bld; j < 0x58 && ((BUILDING_PROTOTYPE*) r)->category == type; j++, r += 0x24d) {
 					count++;
-					j++;
-					r += 0x24d;
-				} while (j < 0x58);
+				}
 			}
 		}
 		else {
 			run++;
 		}
 		k = 0;
-		if (((BUILDING_PROTOTYPE*)bld)->component_count > 0) {
-			r = bld + 0x23;
-			do {
+		if (((BUILDING_PROTOTYPE*) bld)->component_count > 0) {
+			for (r = bld + 0x23; k < (int) ((BUILDING_PROTOTYPE*) bld)->component_count; k++, r += 2) {
 				if (*(unsigned short*) r != 0xffff) {
 					id = *(unsigned short*) r & 0x7fff;
 					tgt = ((int*) ADDR_8F9480)[((OBJECT_PROTOTYPE*) lpObjektePROT)[id].subtype];
-					t = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[tgt];
-					kind = ((BUILDING_PROTOTYPE*)t)->category;
+					kind = ((BUILDING_PROTOTYPE*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[tgt])->category;
 					cnt = 0;
-					j = tgt;
 					if (tgt < 0x58) {
-						do {
-							if (((BUILDING_PROTOTYPE*)t)->category != kind) {
-								break;
-							}
+						t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[tgt];
+						for (j = tgt; j < 0x58 && ((BUILDING_PROTOTYPE*) t)->category == kind; j++, t += 0x24d) {
 							cnt++;
-							j++;
-							t += 0x24d;
-						} while (j < 0x58);
+						}
 					}
 					tgt += cnt * run / count;
 					if (tgt < ((int*) ADDR_99E0A0)[id]) {
 						((int*) ADDR_99E0A0)[id] = tgt;
 					}
 				}
-				k++;
-				r += 2;
-			} while (k < (int) ((BUILDING_PROTOTYPE*)bld)->component_count);
+			}
 		}
-		bld += 0x24d;
-		i++;
-	} while (i < 0x58);
+	}
 	r = (unsigned char*) ADDR_99E0A0;
 	t = (unsigned char*) lpObjektePROT + 0x21;
 	do {

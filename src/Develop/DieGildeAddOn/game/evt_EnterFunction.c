@@ -59,15 +59,12 @@ typedef struct EvtSymbol {
 void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 {
 	EvtSymbol* sym;
-	EvtCallFrame* slot;
 	int args[8];
 	char storage[8][0x60];
 	int pos;
-	int n;
 	int k;
-	int* incoming;
-	int (*param)[8];
-	int* type;
+	int off;
+	char* sp;
 
 	pos = 0;
 	if (fn == 0) {
@@ -90,7 +87,8 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 			sym = evt_EvaluateExpression(0);
 			if (fn->types[k] == 6) {
 				strcpy(storage[k], (char*) sym);
-			} else {
+			}
+			else {
 				args[k] = (int) sym;
 			}
 		}
@@ -98,41 +96,42 @@ void evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 			ip->depth++;
 		}
 		ip->frame->depth = ip->depth;
-	} else {
-		n = fn->argc;
-		incoming = evt_CommandLineArgs;
-		for (k = 0; k < n; k++) {
+	}
+	else {
+		off = 0;
+		for (k = 0; k < fn->argc; k++) {
 			if (fn->types[k] == 6) {
-				strcpy(storage[k], (char*) ADDR_14CB540 + k * 0x60);
-			} else {
-				args[k] = incoming[k];
+				strcpy((char*) storage + off, (char*) ADDR_14CB540 + off);
 			}
+			else {
+				args[k] = ((int*) evt_CommandLineArgs)[k];
+			}
+			off += 0x60;
 		}
 	}
 
-	slot = &ip->frames[pos];
-	ip->frame = slot;
-	slot->splice = ip->splice;
-	slot->code = (char*) fn;
-	for (k = 0, param = fn->params, type = fn->types; k < fn->argc; k++, param++, type++) {
-		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, *type, 1, (char*) *param);
+	ip->frame = &ip->frames[pos];
+	ip->frames[pos].splice = ip->splice;
+	ip->frames[pos].code = (char*) fn;
+	for (k = 0, sp = (char*) storage; k < fn->argc; k++, sp += 0x60) {
+		sym = (EvtSymbol*) evt_AllocateLocalVariable((char*) ip, fn->types[k], 1, (char*) fn->params[k]);
 		if (sym == 0) {
 			evt_LogScriptError(ip, ip->depth, str_Could_not_allocate_symbol_out_of_memory);
 			evt_RequestScriptExit((char*) ip);
 			return;
 		}
 		switch (sym->kind) {
+		case 2:
+			*sym->data = args[k];
+			break;
 		case 1:
-            *(int*) sym->data = args[k];
-            break;
-        case 2:
-            *sym->data = args[k];
-            break;
+			*(int*) sym->data = args[k];
+			break;
 		case 7:
 			*(float*) sym->data = args[k];
 			break;
 		case 6:
-			strcpy(sym->data, storage[k]);
+			strcpy(sym->data, sp);
 			break;
 		default:
 			break;
