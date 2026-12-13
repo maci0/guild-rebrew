@@ -69,7 +69,8 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	int tick;
 	int i;
 
-	if ((*(short*) &gm_GameTimeHour) != 7 && (*(short*) &gm_GameTimeHour) != 0xc && (*(short*) &gm_GameTimeHour) != 0x12) {
+	if ((*(short*) &gm_GameTimeHour) != 7 && (*(short*) &gm_GameTimeHour) != 0xc &&
+		(*(short*) &gm_GameTimeHour) != 0x12) {
 		meister->f_1b4.u32 &= 0xffffffbf;
 		return;
 	}
@@ -77,13 +78,14 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		return;
 	}
 	meister->f_1b4.u32 |= 0x40;
-	if ((*(unsigned char*) ((char*) ADDR_7F4CA0
-	                        + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 6
-	     || *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 7)
-	    && !(meister->f_1b4.u32 & 2)) {
+	if ((*(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) ==
+			 6 ||
+		 *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 7
+		) &&
+		!(meister->f_1b4.u32 & 2)) {
 		return;
 	}
-	ent = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)];
+	ent = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)];
 	for (p = ADDR_7F4E05; p < ADDR_85A205; p += 0x21c) {
 		rec = (char*) (p - 0x165);
 		if (*(unsigned short*) rec == 0xffff) {
@@ -95,7 +97,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		if (rec[0x165] == 0) {
 			continue;
 		}
-		if (rec[0x165] != (char)((BUILDING_PROTOTYPE*)ent)->role_230) {
+		if (rec[0x165] != (char) ((BUILDING_PROTOTYPE*) ent)->role_230) {
 			continue;
 		}
 		if (*(int*) (rec + 0x174) < 4) {
@@ -103,12 +105,12 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		}
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x32;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_EntityIdField
-		                           + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+			*(int*) (gm_EntityIdField + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (meister->home_building.p + 1);
 		((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
 		msg[0x36] = 2;
 		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (rec + 4);
@@ -137,15 +139,13 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 			sp += 4;
 		}
 	}
-	if (n >= (((BUILDING_PROTOTYPE*)lpGebaeudePROT)
-	                                    [*(unsigned char*) (meister->home_building.p)].capacity_231
-	                + ((BUILDING_PROTOTYPE*)lpGebaeudePROT)
-	                                     [*(unsigned char*) (meister->home_building.p)].capacity_232)) {
+	p = *(unsigned char*) (meister->home_building.p);
+	if (n >= (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p].capacity_231 +
+			  ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p].capacity_232)) {
 		return;
 	}
-	tick = gm_GetHireWage((unsigned char*) ((char*) ADDR_7F4CA0
-	                                           + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c),
-	                          *(unsigned char*) (meister->home_building.p), -1, 1);
+	rec = (char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c;
+	tick = gm_GetHireWage((unsigned char*) rec, p, -1, 1);
 	if (n != 0) {
 		if (meister->f_1c8.u32 & 8) {
 			return;
@@ -162,8 +162,8 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 6;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_EntityIdField
-	                           + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
+		*(int*) (gm_EntityIdField + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (meister->home_building.p + 1);
 	((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
 	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
@@ -174,8 +174,7 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	gm_CheckEntityType((unsigned char*) meister->home_building.p);
 	*(int*) (msg + 0x8c) = -1;
 	msg[0x59] = 1;
-	msg[0x58] = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)
-	                             [*(unsigned char*) (meister->home_building.p)].role_230;
+	msg[0x58] = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].role_230;
 	cm_SendCopyEntityData(msg);
 	meister->f_1b8 -= tick;
 }

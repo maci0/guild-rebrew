@@ -110,7 +110,7 @@ void d2_RunStadtStatistikDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1f0e), (int) gm_ActiveTownIndex * 0x2f4 + (int) gm_CityDisplayNames, (int) &gm_GameTime);
+	io_AppendText((char*) (0x1f0e), (int) (gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4), (int) &gm_GameTime);
 	gm_GetCityStatsSummary(&gfx);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x1f14), (int) gm_CityPopulation);
@@ -132,9 +132,9 @@ void d2_RunStadtStatistikDialog(void)
 	d2_SetForm(dlg, 4);
 	cp = (char*) &colors[1];
 	row = 0;
-	for (i = 4; i < 0x9a; i += 0x1e) {
-		mask = (1 << row) & d2_CityStatsSeriesMask;
-		mask = mask != 0;
+	i = 4;
+	do {
+		mask = ((1 << row) & d2_CityStatsSeriesMask) != 0;
 		n = d2_AddElementToWindow(5, i + 1, 2, d2_CurrentWindowId);
 		items[row] = n;
 		io_FormatTextBuffer(buf, row + 0x1f25);
@@ -142,17 +142,27 @@ void d2_RunStadtStatistikDialog(void)
 		STATS_VALUE_05C = 1;
 		STATS_VALUE_058 = 1;
 		d2_CreateGuiWindow(n, mask);
-		*(char*) &r = cp[-1];
-		*(char*) &g = cp[0];
 		*(char*) &b = cp[1];
-		for (j = i + 5; j < i + 15; j++) {
-			d2_DrawLine(STATS_WINDOW_WIDTH - 1, j,
-				STATS_WINDOW_WIDTH - 0xb, j, r, g, b);
-		}
+		*(char*) &g = cp[0];
+		*(char*) &r = cp[-1];
+		j = i + 5;
+		do {
+			d2_DrawLine(
+				*(int*) ((char*) d2_Windows + d2_CurrentWindowId * 0x3c4) - 1,
+				j,
+				*(int*) ((char*) d2_Windows + d2_CurrentWindowId * 0x3c4) - 0xb,
+				j,
+				r,
+				g,
+				b
+			);
+		} while (++j < i + 15);
 		row++;
 		cp += 3;
-	}
-	d2_DialogButtonAction = -1; for (;;) {
+		i += 0x1e;
+	} while (i < 0x9a);
+	d2_DialogButtonAction = -1;
+	for (;;) {
 		if (d2_DialogButtonAction != -1) {
 			d2_CityStatsSeriesMask = 0;
 			for (i = 0; i < 5; i++) {

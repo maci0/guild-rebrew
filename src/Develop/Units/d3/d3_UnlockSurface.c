@@ -21,16 +21,16 @@ void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
 
 	if (y == endY) {
 		stride = *(int*) 0x14661a0;
-		if (endX >= x) {
-			pixel = *(unsigned short**) 0x1463590 + stride * y + x;
-			dy = endX - x;
-		}
-		else {
-			pixel = *(unsigned short**) 0x1463590 + stride * y + endX;
+		if (endX < x) {
+			increment = stride * y + endX;
 			dy = x - endX;
 		}
+		else {
+			increment = stride * y + x;
+			dy = endX - x;
+		}
 		if (dy > 0) {
-			error = (int) pixel * 2;
+			error = increment * 2;
 			do {
 				base = *(unsigned short**) 0x1463590;
 				error += 2;
@@ -42,48 +42,48 @@ void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
 	}
 	if (x == endX) {
 		stride = *(int*) 0x14661a0;
-		if (endY >= y) {
-			pixel = *(unsigned short**) 0x1463590 + stride * y + x;
-			dy = endY - y;
+		if (endY < y) {
+			increment = stride * endY + x;
+			dy = y - endY;
 		}
 		else {
-			pixel = *(unsigned short**) 0x1463590 + stride * endY + x;
-			dy = y - endY;
+			increment = stride * y + x;
+			dy = endY - y;
 		}
 		if (dy > 0) {
 			do {
 				base = *(unsigned short**) 0x1463590;
-				*pixel = color;
+				*(unsigned short*) ((char*) base + increment * 2) = color;
 				stride = *(int*) 0x14661a0;
-				pixel += stride;
+				increment += stride;
 				--dy;
 			} while (dy != 0);
 		}
 		return;
 	}
-	if (x >= endX) {
-		stepX = -1;
-		dx = x - endX;
-	}
-	else {
+	if (x < endX) {
 		stepX = 1;
 		dx = endX - x;
 	}
-	if (y >= endY) {
-		stepY = -1;
-		dy = y - endY;
-	}
 	else {
+		stepX = -1;
+		dx = x - endX;
+	}
+	if (y < endY) {
 		stepY = 1;
 		dy = endY - y;
+	}
+	else {
+		stepY = -1;
+		dy = y - endY;
 	}
 	stride = *(int*) 0x14661a0;
 	base = *(unsigned short**) 0x1463590;
 	stride = *(int*) 0x14661a0;
 	*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
 	if (dx > dy) {
-		error = dy * 2 - dx;
 		increment = (dy - dx) * 2;
+		error = dy * 2 - dx;
 		do {
 			x += stepX;
 			if (error >= 0) {
@@ -102,8 +102,8 @@ void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
 		} while (1);
 	}
 	else {
-		error = dx * 2 - dy;
 		increment = (dx - dy) * 2;
+		error = dx * 2 - dy;
 		do {
 			y += stepY;
 			if (error >= 0) {
