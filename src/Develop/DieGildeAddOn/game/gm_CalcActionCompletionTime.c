@@ -34,23 +34,31 @@ float gm_CalcActionCompletionTime(int idx, GAME_TIMESTAMP* out)
 	float num;
 
 	r = gm_GetOppositeStatIndex(gm_EntitySlotTable[idx].stat);
-	if (r == 0 || r >= 6)
+	if (r == 0 || r >= 6) {
 		return 0.0f;
+	}
 	k = gm_MapEntityStatRange(gm_EntitySlotTable[idx].stat);
-	if (k == 0xb)
+	if (k == 0xb) {
 		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 2);
-	else if (k == 0xc)
+	}
+	else if (k == 0xc) {
 		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 3);
-	else if (k == 0xa)
+	}
+	else if (k == 0xa) {
 		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 3);
-	else if (k == 8)
+	}
+	else if (k == 8) {
 		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 0);
-	else if (k == 9)
+	}
+	else if (k == 9) {
 		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 4);
-	else
+	}
+	else {
 		v = gm_GetEntitySkill(&gm_EntitySlotTable[idx], 1);
-	if (!(v > 0.25f))
+	}
+	if (!(v > 0.25f)) {
 		v = 0.25f;
+	}
 	num = (float) r * 16.0f + 72.0f;
 	n = (num / (v + 1.0f));
 	{
@@ -66,7 +74,8 @@ float gm_CalcActionCompletionTime(int idx, GAME_TIMESTAMP* out)
 		if ((float) a.hour > 21.0f) {
 			a.unit_0++;
 			a.hour = (int) ((float) a.hour - 21.0f + 7.0f);
-		} else if ((float) a.hour < 7.0f) {
+		}
+		else if ((float) a.hour < 7.0f) {
 			a.hour += 6;
 		}
 		d = gm_EntitySlotTable[idx].day;
@@ -74,11 +83,12 @@ float gm_CalcActionCompletionTime(int idx, GAME_TIMESTAMP* out)
 		b.unit_0 = d;
 		b.hour = h;
 		if (gm_CompareGameTime(&b, &a) < 0) {
-			f = (float) gm_GetElapsedMinutes(&z, &b) / (float) gm_GetElapsedMinutes(&z, &a);
+			n = gm_GetElapsedMinutes(&z, &b);
+			d = gm_GetElapsedMinutes(&z, &a);
 			gm_AddTime(&a, gm_GameTime.a * 24 + h, 0, 0);
 			gm_AddTime(&a, -h - d * 24, 0, 0);
 			*out = a;
-			return f;
+			return (float) n / (float) d;
 		}
 	}
 	return 1.0f;
