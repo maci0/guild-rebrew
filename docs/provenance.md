@@ -39947,3 +39947,11 @@ Both clients link after restoring native Gold address bindings. For three Wave 1
 The host clang-tidy hook cannot parse several of the MSVC translation units and flags native branch structure. Skipped that hook for the fleet merge commit only. Native compilation, Rebrew lint and the remaining commit hooks ran separately.
 
 The final candidate retains the highest measured status from Wave 13 and both combined fleet inputs for every touched binding. Both server DLLs match their references byte for byte. English server verification passed 316 functions and 652 data rows. Strict lint was clean across five targets and all 273 tests passed. The checkpoint found no stored falls. Its four findings and four unmeasured rows are inherited from Wave 13, which had 25 findings and the same unmeasured count.
+
+## 2026-12-14 First-fleet shard replay
+
+The maintainer requested review of the first fleet's 56 omitted files after all 94 shard refs were restored. Compared shard and integrated bodies using Rebrew 6.155.0. Recovered 24 files with 50 improved target/function measurements, including five stronger statuses. No measured status or similarity fell in the accepted files. Kept the four moved definitions in their current translation units because the transplanted versions were weaker or tied. Left out the nine known unowned-storage candidates and the floor-light-mask candidate that also failed the Gold link.
+
+Both English clients linked. Both raw server DLLs matched their references, and English server verification passed 316 functions and 652 data rows. Strict lint passed on five targets and all 273 tests passed. The checkpoint was unchanged from the previous integration, with four inherited findings, four unmeasured rows and zero stored falls.
+
+The host clang-tidy hook could not parse the pinned MSVC sources with its header and type context. Skipped only that hook for the replay commit. Native links, strict Rebrew lint and the remaining hooks passed.

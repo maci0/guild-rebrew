@@ -78,8 +78,8 @@ int d3_PanCameraFromInput(void)
 	if (d3_ActiveCameraAnimation != 0 || d3_CameraAnimating != 0) {
 		return 0;
 	}
-	f = *(int*) ADDR_774750 != 0 ? (double) (unsigned int) (gm_GameTicks - *(int*) ADDR_774750) * 0.4 : 1.0f;
-	if (f < 4.0) {
+	f = *(int*) ADDR_774750 == 0 ? 1.0f : (double) (unsigned int) (gm_GameTicks - *(int*) ADDR_774750) * 0.4;
+	if (!(f < 4.0)) {
 		f = 4.0;
 	}
 	step = (f * 5.0);
@@ -154,7 +154,7 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 7;
 		goto done;
 	}
-	if (pos == io_MouseLeftBound || io_LeftKeyDown != 0) {
+	if (pos == io_MouseLeftBound || io_LeftKeyDown) {
 		if (*(float*) ADDR_774744 == 0.0f) {
 			*(float*) ADDR_774744 = -10.0f;
 		}
@@ -164,7 +164,7 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 4;
 		goto xdamp;
 	}
-	if (pos == d2_MouseRightBoundary || io_RightKeyDown != 0) {
+	if (pos == d2_MouseRightBoundary || io_RightKeyDown) {
 		if (*(float*) ADDR_774744 == 0.0f) {
 			*(float*) ADDR_774744 = 10.0f;
 		}
@@ -174,7 +174,7 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 3;
 		goto xdamp;
 	}
-	if (typ == d2_MouseBottomBoundary || io_DownKeyDown != 0) {
+	if (typ == d2_MouseBottomBoundary || io_DownKeyDown) {
 		if (*(float*) ADDR_77474C == 0.0f) {
 			*(float*) ADDR_77474C = -10.0f;
 		}
@@ -184,7 +184,7 @@ int d3_PanCameraFromInput(void)
 		skipx = 1;
 		d2_CursorStateId = 1;
 	}
-	else if (typ == d2_MouseTopBoundary || io_UpKeyDown != 0) {
+	else if (typ == d2_MouseTopBoundary || io_UpKeyDown) {
 		if (*(float*) ADDR_77474C == 0.0f) {
 			*(float*) ADDR_77474C = 10.0f;
 		}
@@ -235,13 +235,14 @@ done:
 	else if (d2_VisitedBuilding != 0) {
 		f = f * 0.25;
 	}
-	step = (d3_CameraHeightFraction * 1.5 + 0.6) * *(float*) PAN_6A2570 * f;
+	step = (d3_CameraHeightFraction * 1.5 + 0.6) * (*(float*) PAN_6A2570 * f);
 	D3DXMatrixTranspose(mat, (float*) ((char*) d3_ActiveCamera + 0x18c));
 	d[0] = *(float*) ADDR_774744 * step * 1.1;
 	d[1] = *(float*) ADDR_77474C * step * 1.1;
-	q[0] = mat[0] * d3_UnitAxisVectors[0] + mat[4] * d3_UnitAxisVectors[1] + mat[8] * d3_UnitAxisVectors[2];
-	q[2] = mat[2] * d3_UnitAxisVectors[0] + mat[6] * d3_UnitAxisVectors[1] + mat[10] * d3_UnitAxisVectors[2];
-	if ((float) sqrt((q[2] * q[2] + q[0] * q[0])) < 0.1f) {
+	q[0] = d3_UnitAxisVectors[0] * mat[0] + d3_UnitAxisVectors[1] * mat[4] + d3_UnitAxisVectors[2] * mat[8];
+	q[2] = d3_UnitAxisVectors[0] * mat[2] + d3_UnitAxisVectors[1] * mat[6] + d3_UnitAxisVectors[2] * mat[10];
+	v[0] = d[0];
+	if ((float) sqrt((q[0] * q[0] + q[2] * q[2])) < 0.1f) {
 		v[1] = d[1];
 		v[2] = 0.0f;
 		q[0] = mat[0] * d[0] + mat[4] * v[1] + mat[8] * v[2];
@@ -261,6 +262,7 @@ done:
 	if (CompareVector3WithinTolerance((float*) PAN_773E24, v, 0.1f) == 0) {
 		char* obj;
 		float t;
+		float u;
 		int n;
 
 		obj = (char*) d3_ActiveScene;
@@ -279,12 +281,11 @@ done:
 			}
 			t = *(float*) (obj + 8) + *(float*) (obj + 0x18) * 20.0f;
 			n = *(int*) (obj + 0x20) - 20;
-			t = *(float*) (obj + 8) + (float) n * *(float*) (obj + 0x18);
-			if (!(v[2] > t)) {
-				v[2] = t;
+			u = *(float*) (obj + 8) + (float) n * *(float*) (obj + 0x18);
+			if (v[2] > u) {
+				v[2] = u;
 			}
-			t = *(float*) (obj + 8) + *(float*) (obj + 0x18) * 20.0f;
-			if (!(v[2] < t)) {
+			if (v[2] < t) {
 				v[2] = t;
 			}
 		}

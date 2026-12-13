@@ -8,6 +8,9 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 {
 	unsigned char* dice;
 	unsigned char* diceCount;
+	char* entity;
+	float* tab;
+	float* p;
 	unsigned char skillTier;
 	int mode;
 	int i;
@@ -29,16 +32,17 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		diceCount = (unsigned char*) (gameContext + 0x34);
 	}
 	else {
-		dice = (unsigned char*) *(char**) &playerEntity;
-		diceCount = (unsigned char*) *(char**) &playerEntity;
+		dice = (unsigned char*) *(volatile char**) &playerEntity;
+		diceCount = (unsigned char*) *(volatile char**) &playerEntity;
 	}
-	skill = gm_GetEntitySkill(playerEntity, 2);
+	entity = playerEntity;
+	skill = gm_GetEntitySkill(entity, 2);
 	skillTier = ((int) (skill * 100.0f) / 20);
-	skillTier = (skillTier >= 4) ? 4 : skillTier;
+	if (skillTier >= 4) {
+		skillTier = 4;
+	}
 	if (initialRoll != 0) {
 		float r1;
-		float* tab;
-		float* p;
 		mode = gm_RandomMod(3);
 		*diceCount = 3;
 		if (skill > 0.8888f) {
@@ -54,23 +58,25 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 			tier = (gm_RandomMod(8) == 0) ? 1 : 0;
 		}
 		r1 = gm_RandomFloat01();
-		tab = (float*) ((char*) 0x6641e8 + skillTier * 24);
-		for (i = 0; i < 6; i++) {
-			if (r1 <= tab[i]) {
-				n0 = i + 1;
+		tab = (float*) 0x6641e8 + skillTier * 6;
+		for (i = 0, p = tab; i < 6;) {
+			i++;
+			if (r1 <= *p) {
+				n0 = i;
 				break;
 			}
+			p++;
 		}
 		r1 = gm_RandomFloat01();
-		for (i = 0; i < 6; i++) {
-			if (r1 <= tab[i]) {
+		for (i = 0, p = tab; i < 6; i++, p++) {
+			if (r1 <= *p) {
 				n1 = i + 1;
 				break;
 			}
 		}
 		r1 = gm_RandomFloat01();
-		for (i = 0; i < 6; i++) {
-			if (r1 <= tab[i]) {
+		for (i = 0, p = tab; i < 6; i++, p++) {
+			if (r1 <= *p) {
 				n2 = i + 1;
 				break;
 			}
@@ -85,15 +91,11 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 			return;
 		}
 		if (mode == 0) {
-			for (i = 0; tier != 0; i++, tier--) {
-				if (i >= 3) {
-					break;
-				}
-				val = dice[i] + 1;
-				if (val > 6) {
-					val = 6;
-				}
-				dice[i] = val;
+			i = 0;
+			while (i < 3 && tier != 0) {
+				dice[i] = dice[i] + 1 > 6 ? 6 : dice[i] + 1;
+				i++;
+				tier--;
 			}
 		}
 		else if (mode == 1) {
@@ -109,55 +111,63 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 			if (minIdx <= -1) {
 				return;
 			}
-			val = dice[minIdx] + tier;
-			if (val > 6) {
-				val = 6;
-			}
-			dice[minIdx] = val;
+			dice[minIdx] = dice[minIdx] + tier > 6 ? 6 : dice[minIdx] + tier;
 		}
 		else {
 			int idx = gm_RandomMod(3);
-			val = dice[idx] + tier;
-			if (val > 6) {
-				val = 6;
-			}
-			dice[idx] = val;
+			dice[idx] = dice[idx] + tier > 6 ? 6 : dice[idx] + tier;
 		}
 	}
 	else {
 		float r2;
-		float* tab;
-		float* p;
-		unsigned char die;
-		skill = gm_GetEntitySkill(playerEntity, 0);
+		int die;
+		skill = gm_GetEntitySkill(entity, 0);
 		r2 = gm_RandomFloat01();
-		sum = 0;
 		val = *diceCount;
 		i = 0;
+		sum = 0;
 		while (i < val) {
 			sum += dice[i];
 			i++;
 		}
 		if (skill > 0.66) {
-			off = (sum > 12) ? -1 : (sum < 6) ? 1 : (int) (gm_RandomMod(3) - 1);
+			if (sum > 12) {
+				off = -1;
+			}
+			else if (sum < 6) {
+				off = 1;
+			}
+			else {
+				off = gm_RandomMod(3) - 1;
+			}
 		}
 		else if (skill > 0.44) {
-			off = (sum > 13) ? -1 : (sum < 5) ? 1 : (int) (gm_RandomMod(3) - 1);
+			if (sum > 13) {
+				off = -1;
+			}
+			else if (sum < 5) {
+				off = 1;
+			}
+			else {
+				off = gm_RandomMod(3) - 1;
+			}
 		}
 		else {
-			off = (sum > 14) ? -1 : (sum < 4) ? 1 : (int) (gm_RandomMod(3) - 1);
+			if (sum > 14) {
+				off = -1;
+			}
+			else if (sum < 4) {
+				off = 1;
+			}
+			else {
+				off = gm_RandomMod(3) - 1;
+			}
 		}
-		tab = (float*) ((char*) 0x6641e8 + skillTier * 24);
+		tab = (float*) 0x6641e8 + skillTier * 6;
 		for (i = 0; i < 6; i++) {
 			if (r2 <= tab[i]) {
 				val = off + i + 1;
-				if (val >= 6) {
-					val = 6;
-				}
-				else if (val <= 1) {
-					val = 1;
-				}
-				die = val;
+				die = val >= 6 ? 6 : val <= 1 ? 1 : val < 6 ? val : 6;
 				break;
 			}
 		}

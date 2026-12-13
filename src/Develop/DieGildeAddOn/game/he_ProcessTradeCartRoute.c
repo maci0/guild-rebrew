@@ -1,11 +1,10 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
-
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern int gm_GameTime;
 extern int cm_PacketDeltaBase;
 extern float flt_0_008;
@@ -132,10 +131,10 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		found = gm_EntityAccumulate(rec);
 		if (found != 0) {
 			memset(&job, 0, sizeof(job));
-			job.f58 = rec->entity_id.u32;
 			job.f08 = ((ENTITY_SLOT*) entity)->entity_id.u32;
-			job.timestamp.c = gm_GameTimeSliceDword;
 			job.timestamp.a = gm_GameTime;
+			job.timestamp.c = gm_GameTimeSliceDword;
+			job.f58 = rec->entity_id.u32;
 			job.timestamp.b = *(int*) &gm_GameTimeHour;
 			job.f04 = 0x0f;
 			job.f0c = -1;
@@ -165,10 +164,12 @@ void he_RunRouteSupervisor(char* h)
 	char* e;
 	int phase;
 
-	if (!gm_InWorldHud)
+	if (!gm_InWorldHud) {
 		return;
-	if (((HE_ACTION_RECORD*) h)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) h)->f_84))
+	}
+	if (((HE_ACTION_RECORD*) h)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) h)->f_84)) {
 		return;
+	}
 	phase = ((HE_ACTION_RECORD*) h)->f_70;
 	((HE_ACTION_RECORD*) h)->f_84 = -1;
 	if (phase >= -2) {
@@ -178,15 +179,17 @@ void he_RunRouteSupervisor(char* h)
 				e = gm_QueryEntities(0, 2, 7, 4, 0x1d);
 				if (e) {
 					do {
-						if (((OBJECT_INSTANCE*) e)->f_29.s32 && !(e[0x20] & 1) && !(e[0x13] & 0x20) && e[0x33])
+						if (((OBJECT_INSTANCE*) e)->f_29.s32 && !(e[0x20] & 1) && !(e[0x13] & 0x20) && e[0x33]) {
 							he_ProcessTradeCartRoute((int) h, e);
+						}
 						e = (char*) gm_NextEntityQueryMatch();
 					} while (e);
 				}
 				*(pos14_7f4c00*) (h + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 				gm_AddTime(h + 0x52, 0, 0xf, 0);
 			}
-		} else {
+		}
+		else {
 			he_FreeAction(h);
 		}
 	}

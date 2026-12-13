@@ -46,29 +46,31 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 		v10 = flt_40_0;
 		if (0) {
 		}
-		found = 1;
 		v8 = flt_50_0;
+		found = 1;
 	}
 	else {
-		if (0) {
-		}
 		v10 = flt_50_0;
 		v8 = flt_100_0;
 		found = 0;
 	}
-	t = (char*) &method->effects[0].value;
-	for (i = 0; !found && i < 4; ++i) {
-		if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
-			found = 1;
+	i = 0;
+	if (!found) {
+		t = (char*) &method->effects[0].value;
+		for (; !found && i < 4; i++, t += 8) {
+			if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
+				found = 1;
+			}
 		}
-		t += 8;
 	}
-	t = (char*) &method->other_effects[0].value;
-	for (i = 0; !found && i < 4; i++) {
-		if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
-			found = 1;
+	i = 0;
+	if (!found) {
+		t = (char*) &method->other_effects[0].value;
+		for (; !found && i < 4; i++, t += 8) {
+			if (*(t - 4) == s[0x130] && *(float*) t > 0.0f) {
+				found = 1;
+			}
 		}
-		t += 8;
 	}
 	t = (char*) method->effects;
 	for (i = 4; i != 0; --i) {
@@ -77,7 +79,7 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc) * *(float*) (t + 4)) / (v10 + v9);
 			}
 			else {
-				contribution = (*(float*) (s + 0xc * (*(unsigned char*) t + 0xc)) * *(float*) (t + 4)) / (v8 + v9);
+				contribution = (*(float*) (s + (*(unsigned char*) t + 0xc) * 0xc) * *(float*) (t + 4)) / (v8 + v9);
 			}
 			*o0 += contribution;
 		}
@@ -91,8 +93,8 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 			}
 			if (0) {
 			}
-			contribution = contribution * *(float*) (s + 0xc * (*(unsigned char*) t + 0xc));
-			*o0 += (contribution);
+			contribution = contribution * *(float*) (s + (*(unsigned char*) t + 0xc) * 0xc);
+			*o0 += contribution;
 		}
 		if (*(float*) (t + 0x44) > 0.0f) {
 			if (*(unsigned char*) (t + 0x40) == *(unsigned char*) (s + 0x130)) {

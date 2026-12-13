@@ -23,35 +23,36 @@
 #define CARDGAME_RESET_INPUT (0x14cf71e)
 #endif
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <stdio.h>
 #include <string.h>
-#include "Develop/Units/d2.v1/client_dialog_state.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#define D(a) (*(int *)(a))
-#define B(a) (*(unsigned char *)(a))
-#define W(a) (*(unsigned short *)(a))
-#define F(a) (*(float *)(a))
-ENTITY_TABLE_ENTRY*gm_GetEntityTableEntry(char *);
+#define D(a) (*(int*) (a))
+#define B(a) (*(unsigned char*) (a))
+#define W(a) (*(unsigned short*) (a))
+#define F(a) (*(float*) (a))
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
 int gm_CalcPersonWealth(unsigned short);
 int gm_AmountToUnits(int, unsigned char);
 int gm_ConvertUnitsToAmount(int, int);
 float gm_RandomFloat01(void);
 int gm_RandomMod(unsigned short);
-int d2_LoadForm(int, int, char *);
+int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
-void io_FormatTextBuffer(char *, int, ...);
+void io_FormatTextBuffer(char*, int, ...);
 int io_AppendText(char*, ...);
-int main_RunFrameLoop(void *, int);
+int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 int d2_OpenPokerDialog(void);
-int gm_InitCardGame(char *, void *);
+int gm_InitCardGame(char*, void*);
 unsigned short gm_StepCardGameRound(void);
 void d2_SetElementEnabled(int, int);
-int d2_ShowModalMessageBox(char *, int);
+int d2_ShowModalMessageBox(char*, int);
 void d2_SetFormVisibility(int, int);
 int d2_ShowPokerHandsDialog(void);
-void d2_LayoutCardGameRow(int, int, void *);
+void d2_LayoutCardGameRow(int, int, void*);
 int d2_SetForm(int, int);
 int d2_GetControlValue(int);
 
@@ -71,7 +72,7 @@ int d2_RunCardGameDialog(void)
 	}
 	money = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
 	if (gm_RandomFloat01() < entry->f_60 && W(CARDGAME_TIME) > 11 && money >= 10000) {
-		entry->f_60 = F(CARDGAME_CHANCE_SCALE) * entry->f_60 - flt_0_1;
+		entry->f_60 = entry->f_60 * F(CARDGAME_CHANCE_SCALE) - flt_0_1;
 		B(CARDGAME_RESET_INPUT) = 0;
 		if (!d2_OpenPokerDialog()) {
 			return 0;
@@ -91,18 +92,19 @@ int d2_RunCardGameDialog(void)
 			d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0x10)), flags & 0x10);
 			d2_UpdateCardGameBetGauge((flags & 1) && (flags & 0x20));
 			if (d2_DialogButtonAction != -1) {
-				if (D(CARDGAME_SELECTED_ACTION) == D((CARDGAME_CONTROLS + 0x8))) {
+				if (D((CARDGAME_CONTROLS + 0x8)) == D(CARDGAME_SELECTED_ACTION)) {
 					io_FormatTextBuffer(prompt, 0x4263);
 					if (d2_ShowModalMessageBox(prompt, 0x101)) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
-				if (D(CARDGAME_SELECTED_ACTION) == D((CARDGAME_CONTROLS + 0x14))) {
+				if (D((CARDGAME_CONTROLS + 0x14)) == D(CARDGAME_SELECTED_ACTION)) {
 					d2_SetFormVisibility(D(CARDGAME_CONTROLS), 0);
 					d2_ShowPokerHandsDialog();
 					d2_SetFormVisibility(D(CARDGAME_CONTROLS), 1);
 				}
 			}
+			choice = D(CARDGAME_SELECTED_ACTION);
 			switch (D(CARDGAME_ROUND)) {
 			case 1:
 				if (previous != 1) {
@@ -112,26 +114,20 @@ int d2_RunCardGameDialog(void)
 					d2_LayoutCardGameRow(0, 0, 0);
 				}
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				if (!D((CARDGAME_ROUND + 0xb0))) {
-					{
-						char* src = (char*) D((CARDGAME_TEXT + 0x4));
-						char* dst = text - src;
-						char ch;
-						do {
-							ch = *src;
-							*(src + (dst - text)) = ch;
-							src++;
-						} while (ch);
-					}
+				choice = D((CARDGAME_ROUND + 0xb0));
+				if (!choice) {
+					strcpy(text, (char*) D((CARDGAME_TEXT + 0x4)));
 					io_AppendText(text);
 					if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x4)) == D(CARDGAME_SELECTED_ACTION)) {
-						choice = d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18)));
-						D((CARDGAME_ROUND + 0xac)) = gm_ConvertUnitsToAmount(choice, gm_ActiveTownIndex);
+						D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
+							d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
+							gm_ActiveTownIndex
+						);
 						flags = gm_StepCardGameRound();
 					}
 				}
 				else {
-					choice = *(int*) ((char*) (CARDGAME_ROUND + 0x4) + D((CARDGAME_ROUND + 0xb0)) * 0x34);
+					choice = ((int*) (CARDGAME_ROUND + 4))[choice * 13];
 					sprintf(text, (char*) D(CARDGAME_TEXT), choice + 0x30, choice + 0x40);
 					io_AppendText(text);
 					io_FormatTextBuffer(text, 0x4251, D((CARDGAME_ROUND + 0xa4)));
@@ -161,17 +157,19 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 3:
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x4)) == D(CARDGAME_SELECTED_ACTION)) {
+					if (D((CARDGAME_CONTROLS + 0x4)) == choice) {
 						if (!D((CARDGAME_ROUND + 0xb0))) {
-							choice = d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18)));
-							D((CARDGAME_ROUND + 0xac)) = gm_ConvertUnitsToAmount(choice, gm_ActiveTownIndex);
+							D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
+								d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
+								gm_ActiveTownIndex
+							);
 						}
 						flags = gm_StepCardGameRound();
 						d2_LayoutCardGameRow(0, 4, (void*) (CARDGAME_ROUND + 0xc));
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == D(CARDGAME_SELECTED_ACTION)) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -199,17 +197,19 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 5:
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x4)) == D(CARDGAME_SELECTED_ACTION)) {
+					if (D((CARDGAME_CONTROLS + 0x4)) == choice) {
 						if (!D((CARDGAME_ROUND + 0xb0))) {
-							choice = d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18)));
-							D((CARDGAME_ROUND + 0xac)) = gm_ConvertUnitsToAmount(choice, gm_ActiveTownIndex);
+							D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
+								d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
+								gm_ActiveTownIndex
+							);
 						}
 						flags = gm_StepCardGameRound();
 						d2_LayoutCardGameRow(0, 4, (void*) (CARDGAME_ROUND + 0xc));
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == D(CARDGAME_SELECTED_ACTION)) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -228,15 +228,14 @@ int d2_RunCardGameDialog(void)
 				D(D(CARDGAME_CONTROL_TABLE) + 0x5c + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 1;
 				D(D(CARDGAME_CONTROL_TABLE) + 0x1d0 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 3;
 				if (d2_DialogButtonAction != -1) {
-					int clk = D(CARDGAME_SELECTED_ACTION);
-					if (D((CARDGAME_CONTROLS + 0x20)) == clk) {
+					if (D((CARDGAME_CONTROLS + 0x20)) == choice) {
 						control = D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4;
 						D(control) = !D(control);
 						D(D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 0;
 						control = D((CARDGAME_CONTROLS + 0x20));
 						goto set_btn;
 					}
-					else if (D((CARDGAME_CONTROLS + 0x24)) == clk) {
+					else if (D((CARDGAME_CONTROLS + 0x24)) == choice) {
 						control = D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4;
 						D(control) = !D(control);
 						D(D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4) = 0;
@@ -249,7 +248,7 @@ int d2_RunCardGameDialog(void)
 							d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0xc)), 0);
 						}
 					}
-					else if (D((CARDGAME_CONTROLS + 0xc)) == clk) {
+					else if (D((CARDGAME_CONTROLS + 0xc)) == choice) {
 						d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0xc)), 0);
 						if (D(D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4)) {
 							gm_ReplaceActivePlayerCardSlot(0);
@@ -262,14 +261,14 @@ int d2_RunCardGameDialog(void)
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x10)) == clk) {
+					else if (D((CARDGAME_CONTROLS + 0x10)) == choice) {
 						d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0xc)), 0);
 						flags = gm_StepCardGameRound();
 						d2_LayoutCardGameRow(0, 4, (void*) (CARDGAME_ROUND + 0xc));
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == clk) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -287,37 +286,21 @@ int d2_RunCardGameDialog(void)
 				io_FormatTextBuffer(text, 0x4252, D((CARDGAME_ROUND + 0xa0)));
 				io_AppendText(text);
 				if (D((CARDGAME_ROUND + 0x5c)) != -1) {
-					sprintf(
-						text,
-						(char*) D((CARDGAME_TEXT + 0x34)),
-						D((CARDGAME_ROUND + 0x38)) + 0x30,
-						D((CARDGAME_ROUND + 0x38)) + 0x40
-					);
+					choice = D((CARDGAME_ROUND + 0x38));
+					sprintf(text, (char*) D((CARDGAME_TEXT + 0x34)), choice + 0x30, choice + 0x40);
 				}
 				else {
-					sprintf(
-						text,
-						(char*) D((CARDGAME_TEXT + 0x38)),
-						D((CARDGAME_ROUND + 0x38)) + 0x30,
-						D((CARDGAME_ROUND + 0x38)) + 0x40
-					);
+					choice = D((CARDGAME_ROUND + 0x38));
+					sprintf(text, (char*) D((CARDGAME_TEXT + 0x38)), choice + 0x30, choice + 0x40);
 				}
 				io_AppendText(text);
 				if (D((CARDGAME_ROUND + 0x90)) != -1) {
-					sprintf(
-						text,
-						(char*) D((CARDGAME_TEXT + 0x34)),
-						D((CARDGAME_ROUND + 0x6c)) + 0x30,
-						D((CARDGAME_ROUND + 0x6c)) + 0x40
-					);
+					choice = D((CARDGAME_ROUND + 0x6c));
+					sprintf(text, (char*) D((CARDGAME_TEXT + 0x34)), choice + 0x30, choice + 0x40);
 				}
 				else {
-					sprintf(
-						text,
-						(char*) D((CARDGAME_TEXT + 0x38)),
-						D((CARDGAME_ROUND + 0x6c)) + 0x30,
-						D((CARDGAME_ROUND + 0x6c)) + 0x40
-					);
+					choice = D((CARDGAME_ROUND + 0x6c));
+					sprintf(text, (char*) D((CARDGAME_TEXT + 0x38)), choice + 0x30, choice + 0x40);
 				}
 				io_AppendText(text);
 				if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x10)) == D(CARDGAME_SELECTED_ACTION)) {
@@ -344,17 +327,19 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 9:
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x4)) == D(CARDGAME_SELECTED_ACTION)) {
+					if (D((CARDGAME_CONTROLS + 0x4)) == choice) {
 						if (!D((CARDGAME_ROUND + 0xb0))) {
-							choice = d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18)));
-							D((CARDGAME_ROUND + 0xac)) = gm_ConvertUnitsToAmount(choice, gm_ActiveTownIndex);
+							D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
+								d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
+								gm_ActiveTownIndex
+							);
 						}
 						flags = gm_StepCardGameRound();
 						d2_LayoutCardGameRow(0, 5, (void*) (CARDGAME_ROUND + 0xc));
 						d2_LayoutCardGameRow(1, 5, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 5, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == D(CARDGAME_SELECTED_ACTION)) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -365,11 +350,12 @@ int d2_RunCardGameDialog(void)
 				d2_LayoutCardGameRow(1, 5, (void*) (CARDGAME_ROUND + 0x40));
 				d2_LayoutCardGameRow(2, 5, (void*) (CARDGAME_ROUND + 0x74));
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				if (!(D((CARDGAME_ROUND + 0xb8)) & 0xffff)) {
+				choice = D((CARDGAME_ROUND + 0xb8));
+				if (!W((CARDGAME_ROUND + 0xb8))) {
 					io_FormatTextBuffer(text, 0x4265, D((CARDGAME_ROUND + 0xbc)) + 0x4266, D((CARDGAME_ROUND + 0xa0)));
 				}
 				else {
-					choice = *(int*) ((char*) (CARDGAME_ROUND + 0x4) + (D((CARDGAME_ROUND + 0xb8)) & 0xffff) * 0x34);
+					choice = ((int*) (CARDGAME_ROUND + 4))[(choice & 0xffff) * 13];
 					io_FormatTextBuffer(
 						text,
 						0x4264,

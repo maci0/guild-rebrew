@@ -1,9 +1,9 @@
-#include <string.h>
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/ch_character_record.h"
+
+#include <string.h>
 extern int io_RightButtonReleased, d2_CurrentElementId, d2_PlayerHeadIcon;
 extern char str_empty[], d2_PlayerGender;
 void ch_SetVisible(void* obj, int value);
@@ -27,32 +27,32 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #define d2_CreateElement d2_CreateElementAt
 #define d2_DestroyElement d2_DestroyGuiElement
-#define evt_CallScriptFunction ((void (*)(void*, int, ...))0x429ab0)
-#define d2_Controls (*(char**)0xf8f080)
-#define d2_UiScale (*(float*)0x5fe708)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define d2_CurrentElementId (*(int*)0x5fe710)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define d2_PlayerHeadIcon (*(int*)0x75e628)
-#define d2_PlayerGender (*(char*)0x75e5a8)
-#define str_empty ((char*)0x631090)
-#define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
-#define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
+#define evt_CallScriptFunction ((void (*)(void*, int, ...)) 0x429ab0)
+#define d2_Controls (*(char**) 0xf8f080)
+#define d2_UiScale (*(float*) 0x5fe708)
+#define io_RightButtonReleased (*(int*) 0x14673a0)
+#define io_LastKeyScancode (*(char*) 0x1468410)
+#define d2_CurrentElementId (*(int*) 0x5fe710)
+#define d2_DialogButtonAction (*(int*) 0xf8a668)
+#define d2_DialogCloseRequested (*(int*) 0x6f22a0)
+#define d2_PlayerHeadIcon (*(int*) 0x75e628)
+#define d2_PlayerGender (*(char*) 0x75e5a8)
+#define str_empty ((char*) 0x631090)
+#define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
+#define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
 #define MODEL_SELECTION_CALLBACK 0x534ba0
-#define MODEL_SELECTION_NAME ((char*)0x75e5f5)
+#define MODEL_SELECTION_NAME ((char*) 0x75e5f5)
 #define MODEL_SELECTION_FLAG_OFFSET 0x211
 #define MODEL_SELECTION_FLAG_MASK 0xfb
 #else
-#define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
-#define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
+#define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
+#define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
 #if defined(REBREW_GOLDDE)
 #define MODEL_SELECTION_CALLBACK 0x522eb0
-#define MODEL_SELECTION_NAME ((char*)0x78a7b5)
+#define MODEL_SELECTION_NAME ((char*) 0x78a7b5)
 #else
 #define MODEL_SELECTION_CALLBACK 0x53b6b0
-#define MODEL_SELECTION_NAME ((char*)0x7e2435)
+#define MODEL_SELECTION_NAME ((char*) 0x7e2435)
 #endif
 #define MODEL_SELECTION_FLAG_OFFSET 0x215
 #define MODEL_SELECTION_FLAG_MASK 0xfe
@@ -63,16 +63,12 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 unsigned int d2_ChooseCharacterModel(int jobCode)
 {
 	float pos[4];
-	char name[0x20];
-	register int id1;
+	char name[0x30];
+	int id1;
 	int id2;
 	int id3;
-	int ix;
-	int iy;
-	float fx;
-	float fy;
+	int prev = -1;
 	int selected = 0;
-	register int prev = -1;
 	void* view;
 	void* obj = 0;
 	char maenner[17][0x20] = {
@@ -116,10 +112,10 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	void* dev;
 	int count;
 	int count2;
-	register int idx;
+	int idx;
 	char* p;
-	register int i;
-	register char c;
+	int i;
+	char c;
 
 	idx = gm_MapEntityStatRange(jobCode);
 
@@ -129,20 +125,24 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	}
 
 	id1 = d2_CreateElement(
-		ix = (int) (fx = d2_UiScale * 150.0f + d2_UiScale * 330.0f),
-		iy = (int) (fy = d2_UiScale * 370.0f),
+		(int) (*(volatile float*) &d2_UiScale * 150.0f + *(volatile float*) &d2_UiScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiScale * 370.0f),
 		0x1a
 	);
 	MODEL_CONTROL_VALUE(id1) = 1;
 	MODEL_CONTROL_FLAGS(id1) = 3;
 
-	id2 = d2_CreateElement(ix = (int) (d2_UiScale * 330.0f), iy = (int) (fy = d2_UiScale * 370.0f), 0x1b);
+	id2 = d2_CreateElement(
+		(int) (*(volatile float*) &d2_UiScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiScale * 370.0f),
+		0x1b
+	);
 	MODEL_CONTROL_VALUE(id2) = 1;
 	MODEL_CONTROL_FLAGS(id2) = 3;
 
 	id3 = d2_CreateElement(
-		ix = (int) (fx = d2_UiScale * 70.0f + d2_UiScale * 330.0f),
-		iy = (int) (fx = d2_UiScale * 45.0f + d2_UiScale * 370.0f),
+		(int) (*(volatile float*) &d2_UiScale * 70.0f + *(volatile float*) &d2_UiScale * 330.0f),
+		(int) (*(volatile float*) &d2_UiScale * 45.0f + *(volatile float*) &d2_UiScale * 370.0f),
 		0x51b
 	);
 	MODEL_CONTROL_VALUE(id3) = 1;
@@ -213,15 +213,16 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			do {
 				c = name[i];
 				MODEL_SELECTION_NAME[i] = c;
-				i += 1;
+				i++;
 			} while (c != 0);
+			MODEL_SELECTION_NAME[i] = 0;
 			d2_PlayerHeadIcon = gm_FindHeadIconIndex(name) + 0x639;
 			obj = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(obj, dev);
 			ch_SetVisible(obj, 0);
 			*(unsigned char*) (((CH_CHARACTER_RECORD*) obj)->f_34.s32 + MODEL_SELECTION_FLAG_OFFSET) &=
 				MODEL_SELECTION_FLAG_MASK;
-			((CH_CHARACTER_RECORD*) obj)->f_8c |= 8;
+			*(unsigned char*) ((char*) obj + 0x8c) |= 8;
 			ch_CreateAction(obj, 0x38, 1);
 			prev = idx;
 		}

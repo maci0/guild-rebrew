@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-#include "Develop/DieGildeAddOn/game/season_slots.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/season_slots.h"
 extern char* gm_MarketEntity;
 /* SIZE 0x80 */
 typedef struct {
@@ -48,14 +48,14 @@ void gm_UpdateMarketStockSlots(int player)
 	int v;
 	int n;
 	int i;
-	int codes[8] = { 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x2db, 0 };
+	int codes[8] = {0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x2db, 0};
 
 	gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 10);
 	if (gm_MarketEntity == 0) {
 		return;
 	}
-	s = (MARKET_STOCK_SLOT*) (gm_MarketStockTable + player * 0x2a90);
-	if ((player - gm_ActiveTownIndex) == 0) {
+	s = p = (MARKET_STOCK_SLOT*) (gm_MarketStockTable + player * 0x2a90);
+	if ((unsigned char) player == gm_ActiveTownIndex) {
 		p = s;
 		for (n = 0x55; n != 0; n--) {
 			p->active = 0;
@@ -63,15 +63,16 @@ void gm_UpdateMarketStockSlots(int player)
 		}
 		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
 		while (e != 0) {
-			if ((char)((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e].category != 0x0a) {
+			if ((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category != 0x0a) {
 				ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (e + 0x5d), 1, 0, 0xff);
 				i = 0;
 				if (ent != 0) {
-					for (p = s; i < 0x55; i++, p = (MARKET_STOCK_SLOT*) ((char*) p + 0x80)) {
-						if (p->objekt_id != 0 &&
-						    gm_QueryEntities(ent->children, 1, 0, p->objekt_id) != 0) {
+					p = s;
+					while (i < 0x55) {
+						if (p->objekt_id != 0 && gm_QueryEntities(ent->children, 1, 0, p->objekt_id) != 0) {
 							p->active = 1;
-							item = (unsigned short*) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[p->objekt_id] + 0x2e);
+							o = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[p->objekt_id];
+							item = (unsigned short*) (o + 0x2e);
 							for (q = s, n = 0x55; n != 0; n--) {
 								for (v = 4, item2 = item; v != 0; v--) {
 									if (q->objekt_id == *item2) {
@@ -82,14 +83,17 @@ void gm_UpdateMarketStockSlots(int player)
 								q = (MARKET_STOCK_SLOT*) ((char*) q + 0x80);
 							}
 						}
+						i++;
+						p = (MARKET_STOCK_SLOT*) ((char*) p + 0x80);
 					}
 				}
 			}
 			e = gm_FindNextFilteredEntity();
 		}
 		p = s;
-		for (n = 0x55; n != 0; n--) {
-			rec = *(Slot*)s;
+		n = 0x55;
+		do {
+			rec = *(Slot*) s;
 			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, p->target_id);
 			if (ent != 0) {
 				ent2 = gm_QueryEntities(ent->children, 1, 0, 0xff);
@@ -107,11 +111,18 @@ void gm_UpdateMarketStockSlots(int player)
 							cm_StepCommandQueue();
 						}
 					}
-				} else {
+				}
+				else {
 					o = gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 0, p->objekt_id);
 					if (o != 0) {
-						v = cm_SendSellObjekt(-1, *(int*) (ent2 + 2), p->objekt_id,
-								 ((OBJECT_INSTANCE*) o)->f_e, gm_ActiveTownIndex, 0);
+						v = cm_SendSellObjekt(
+							-1,
+							*(int*) (ent2 + 2),
+							p->objekt_id,
+							((OBJECT_INSTANCE*) o)->f_e,
+							gm_ActiveTownIndex,
+							0
+						);
 						while (cm_GetCommandStatus(v) == 0) {
 							cm_StepCommandQueue();
 						}
@@ -121,31 +132,31 @@ void gm_UpdateMarketStockSlots(int player)
 			}
 			s = (MARKET_STOCK_SLOT*) ((char*) s + 0x80);
 			p = (MARKET_STOCK_SLOT*) ((char*) p + 0x80);
-		}
+		} while (--n != 0);
 		ip = codes;
 		for (v = *ip; v != 0; v = *++ip) {
-			int count;
-			count = 0;
+			i = 0;
 			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, v);
 			if (ent != 0) {
 				ent2 = gm_QueryEntities(ent->children, 1, 0, 0xff);
 				if (ent2 != 0) {
 					o = gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 5);
 					while (o != 0) {
+						i++;
 						o = gm_NextEntityQueryMatch();
-						count++;
 					}
 					o = gm_QueryEntities(ent->children, 1, 4, 0x11);
-					if (o != 0 && (int) ((OBJECT_INSTANCE*) o)->f_1c.u8[0] < count) {
-						count -= ((OBJECT_INSTANCE*) o)->f_1c.u8[0];
+					if (o != 0 && (int) ((OBJECT_INSTANCE*) o)->f_1c.u8[0] < i) {
+						i -= ((OBJECT_INSTANCE*) o)->f_1c.u8[0];
 						cm_BeginPacketFieldDelta(o, ((OBJECT_INSTANCE*) o)->entity_id.s32);
-						cm_AppendPacketFieldValue(1, 1, o - cm_PacketDeltaBase + 0x1c, &count);
+						cm_AppendPacketFieldValue(1, 1, o - cm_PacketDeltaBase + 0x1c, &i);
 						cm_RequestChangeAttribute();
 					}
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		e = gm_FindKind47ByOwner(player);
 		if (e == 0) {
 			return;
@@ -160,25 +171,28 @@ void gm_UpdateMarketStockSlots(int player)
 		}
 		cm_BeginCommandSync();
 		p = s;
-		for (n = 0x55; n != 0; n--) {
-			rec = *(Slot*)p;
+		n = 0x55;
+		do {
+			rec = *(Slot*) p;
 			if (rec.id != 0) {
-				if (gm_QueryEntities(ent->children, 1, 0, rec.id) != 0 ||
-				    gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 0, rec.id) != 0) {
+				if (gm_QueryEntities(ent->children, 1, 0, rec.id) == 0 &&
+					gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 0, rec.id) == 0) {
+					rec.active = 0;
+				}
+				else {
 					if (rec.value == 0) {
 						rec.value = gm_RandomMod(0xff);
 						rec.active = rec.value <= 0x80;
-					} else {
+					}
+					else {
 						rec.value += (unsigned char) gm_RandomMod(8) + 0x18;
 						rec.active = rec.value <= 0x80;
 					}
-				} else {
-					rec.active = 0;
 				}
 				cm_SendUpdateSlot80((char*) &rec, player);
 			}
 			p = (MARKET_STOCK_SLOT*) ((char*) p + 0x80);
-		}
+		} while (--n != 0);
 		cm_EndCommandSync();
 		while (cm_AreQueuedCommandsDone() == 0) {
 			cm_StepCommandQueue();

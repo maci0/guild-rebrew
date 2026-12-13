@@ -20,15 +20,18 @@ void d3_RasterizeHeightTriangle(
 	int r
 )
 {
-	volatile int top;
-	int ymin;
-	int i;
+	int top = -1;
+	float* p5 = v + 5;
+	float* p4;
+	unsigned char* cp;
+	volatile float ztmp;
+	int ymin = size << 16;
+	int i = 0;
 	int upper1;
 	int lower1;
 	int upper2;
 	int lower2;
 	int t1;
-	int t2;
 	int flip;
 	int y1;
 	int y2;
@@ -38,20 +41,22 @@ void d3_RasterizeHeightTriangle(
 	float dy1;
 	float dy2;
 
-	ymin = size << 16;
 	det = v[3] * v[4] - v[2] * v[5] + v[2] * v[1] - v[0] * v[3] + v[0] * v[5] - v[4] * v[1];
-	i = 0;
-	top = -1;
 	if (det > 0.0) {
+		p4 = v + 4;
+		cp = colors + 2;
 		do {
-			d3_RasterVertexX[i] = (v[4 - 2 * i] * 65536.0f);
-			d3_RasterVertexY[i] = (v[5 - 2 * i] * 65536.0f);
-			d3_RasterVertexZ[i] = colors[2 - i] << 16;
+			d3_RasterVertexX[i] = (*p4 * 65536.0f);
+			d3_RasterVertexY[i] = (*p5 * 65536.0f);
+			d3_RasterVertexZ[i] = *cp << 16;
 			if (d3_RasterVertexY[i] <= ymin) {
 				ymin = d3_RasterVertexY[i];
 				top = i;
 			}
 			i++;
+			p5 -= 2;
+			p4 -= 2;
+			cp--;
 		} while (i < 3);
 	}
 	else {
@@ -86,15 +91,14 @@ void d3_RasterizeHeightTriangle(
 		upper1 = top;
 	}
 	else {
-		t2 = d3_TriangleVertexNeighbors[top].previous;
-		if (d3_RasterVertexY[t2] == ymin) {
-			lower1 = d3_TriangleVertexNeighbors[t2].previous;
-			upper1 = t2;
+		upper1 = d3_TriangleVertexNeighbors[top].previous;
+		if (d3_RasterVertexY[upper1] == ymin) {
+			lower1 = d3_TriangleVertexNeighbors[upper1].previous;
 			upper2 = top;
 			lower2 = t1;
 		}
 		else {
-			lower1 = t2;
+			lower1 = upper1;
 			upper1 = top;
 			upper2 = top;
 			lower2 = t1;
@@ -107,15 +111,14 @@ void d3_RasterizeHeightTriangle(
 		d3_RasterSpanZStep = 0;
 	}
 	else {
-		det = ((colors[0] - colors[1]) * dy1 - (colors[2] - colors[1]) * dy2) * (65536.0f / det);
-		d3_RasterSpanZStep = det;
+		ztmp = (((colors[0] - colors[1]) * dy1 - (colors[2] - colors[1]) * dy2) * (65536.0f / det));
+		d3_RasterSpanZStep = ztmp;
 	}
 	if (d3_RasterVertexY[lower1] - d3_RasterVertexY[upper1] <= 0) {
 		return;
 	}
 	d3_SetupLeftEdgeStep(upper1, lower1);
-	y2 = d3_RasterVertexY[lower2];
-	if (y2 - d3_RasterVertexY[upper2] <= 0) {
+	if (d3_RasterVertexY[lower2] - d3_RasterVertexY[upper2] <= 0) {
 		return;
 	}
 	d3_SetupRightEdgeStep(upper2, lower2);
@@ -123,9 +126,8 @@ void d3_RasterizeHeightTriangle(
 	d3_RasterRowOffset = ymin * size + base;
 	d3_RasterHeightGrid = grid;
 	d3_RasterHeightParam = r;
-	y1 = d3_RasterVertexY[lower1];
-	flip = y1 < y2;
-	count = (((flip ? y1 : y2) + 0xffff) >> 16) - ymin;
+	flip = d3_RasterVertexY[lower1] < d3_RasterVertexY[lower2];
+	count = (((flip ? d3_RasterVertexY[lower1] : d3_RasterVertexY[lower2]) + 0xffff) >> 16) - ymin;
 	d3_RasterizeTriangleSpans(count, size, flags, 1, ymin);
 	y1 = d3_RasterVertexY[lower1];
 	y2 = d3_RasterVertexY[lower2];
@@ -133,13 +135,13 @@ void d3_RasterizeHeightTriangle(
 		return;
 	}
 	ymid = ymin + count;
-	if (!flip) {
-		d3_SetupRightEdgeStep(lower2, lower1);
-		count = ((y1 + 0xffff) >> 16) - ((y2 + 0xffff) >> 16);
+	if (flip) {
+		d3_SetupLeftEdgeStep(lower1, lower2);
+		count = ((d3_RasterVertexY[lower2] + 0xffff) >> 16) - ((d3_RasterVertexY[lower1] + 0xffff) >> 16);
 	}
 	else {
-		d3_SetupLeftEdgeStep(lower1, lower2);
-		count = ((y2 + 0xffff) >> 16) - ((y1 + 0xffff) >> 16);
+		d3_SetupRightEdgeStep(lower2, lower1);
+		count = ((y1 + 0xffff) >> 16) - ((y2 + 0xffff) >> 16);
 	}
 	d3_RasterizeTriangleSpans(count, size, flags, 0, ymid);
 }

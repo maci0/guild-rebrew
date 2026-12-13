@@ -1,27 +1,28 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 
 /* Message object handed to cm_SendCopyEntityData: 0xf8 bytes, same field layout the
  * other packet builders in this unit store into. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct GOLDTL_Msg5c30 {
-	int f0;                     /* 0x00 */
-	unsigned char f4;           /* 0x04 */
+	int f0;           /* 0x00 */
+	unsigned char f4; /* 0x04 */
 	char pad5[3];
-	int f8;                     /* 0x08 */
-	int fc;                     /* 0x0c */
+	int f8; /* 0x08 */
+	int fc; /* 0x0c */
 	char pad10[0x18];
-	int f28;                    /* 0x28 */
-	int f2c;                    /* 0x2c */
-	int f30;                    /* 0x30 */
-	unsigned short f34;         /* 0x34 */
-	unsigned char f36;          /* 0x36 */
+	int f28;            /* 0x28 */
+	int f2c;            /* 0x2c */
+	int f30;            /* 0x30 */
+	unsigned short f34; /* 0x34 */
+	unsigned char f36;  /* 0x36 */
 	char pad37[0x21];
-	int f58;                    /* 0x58 */
+	int f58; /* 0x58 */
 	char pad5c[0x9c];
-} GOLDTL_Msg5c30;               /* SIZE 0xf8 */
+} GOLDTL_Msg5c30; /* SIZE 0xf8 */
 
 /* Entity type record, stride 0x24d. */
 typedef struct GOLDTL_EntType5c30 {
@@ -33,10 +34,8 @@ typedef struct GOLDTL_EntType5c30 {
 
 /* One player/house slot, stride 0x21c. */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
@@ -186,8 +185,8 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	msg.fc = buildingEntry->entity_id.s32;
 	msg.f36 = 1;
 	msg.f28 = gm_GameTime.a;
-	msg.f30 = gm_GameTime.c;
 	msg.f2c = gm_GameTime.b;
+	msg.f30 = gm_GameTime.c;
 	msg.f34 = gm_GameTime.d;
 	msg.f58 = msg.fc;
 	cm_SendLogAction(str_building_upgrade);

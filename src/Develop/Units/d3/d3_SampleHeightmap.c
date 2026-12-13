@@ -25,9 +25,15 @@ char d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
 	if (out != 0) {
 		s = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * y + x] + 0.5f) * tex[5] + tex[1];
 		fy = (pt[2] - (y * tex[6] + tex[2])) / tex[6];
-		t10 = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * ((y + 1) & (*(int*) (tex + 8) - 1)) + x] + 0.5f) * tex[5] + tex[1];
+		t10 = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * ((y + 1) & (*(int*) (tex + 8) - 1)) + x] +
+			   0.5f) *
+				  tex[5] +
+			  tex[1];
 		fx = (pt[0] - (x * tex[4] + tex[0])) / tex[4];
-		t01 = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * y + ((x + 1) & (*(int*) (tex + 8) - 1))] + 0.5f) * tex[5] + tex[1];
+		t01 = ((float) (*(unsigned char**) (tex + 10))[*(int*) (tex + 8) * y + ((x + 1) & (*(int*) (tex + 8) - 1))] +
+			   0.5f) *
+				  tex[5] +
+			  tex[1];
 		*out = (t01 - s) * fx + (t10 - s) * fy + s;
 	}
 	return 1;
@@ -42,12 +48,10 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	float px, py, pz;
 	float nx, ny;
 	float dx, dy, dz;
-	float adx, adz;
+	double adx, adz;
 	float invMax;
 	float minBound, maxBound, mapSizeF;
-	float stepX, stepY, stepZ;
 	int mapSize;
-	unsigned char* hmap;
 	int ix, iz;
 	float hval;
 
@@ -55,52 +59,53 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 		return 0;
 	}
 	cam = d3_ActiveCamera;
-	px = (*(float*) (cam + 0x4c) - smap[0]) / smap[4];
-	py = (*(float*) (cam + 0x50) - smap[1]) / smap[5];
-	pz = (*(float*) (cam + 0x54) - smap[2]) / smap[6];
+	px = (*(float*) ((char*) cam + 0x4c) - smap[0]) / smap[4];
+	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
+	pz = (*(float*) ((char*) cam + 0x54) - smap[2]) / smap[6];
 	nx = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
 	ny = ((float) sy - d3_ViewportCenterY) / *(float*) 0xfc2944;
-	d3_TransposeMatrix4x4((float*) (cam + 0x18c), m);
+	d3_TransposeMatrix4x4((float*) ((char*) cam + 0x18c), m);
 	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
 	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
 	dz = (m[2] * nx + m[6] * ny + m[10]) / smap[6];
 	mapSize = ((int*) smap)[8];
-	hmap = ((unsigned char**) smap)[10];
-	adx = dx < 0.0f ? -dx : dx;
-	adz = dz < 0.0f ? -dz : dz;
-	if ((double) adx < 0.0001 && (double) adz < 0.0001) {
+	adx = dx < 0.0 ? -dx : dx;
+	adz = dz < 0.0 ? -dz : dz;
+	if (adx < 0.0001 && adz < 0.0001) {
 		ix = (int) px;
 		iz = (int) pz;
-		hval = (float) hmap[mapSize * iz + ix];
-		if (py > hval) {
-			return 0;
+		hval = (float) ((unsigned char**) smap)[10][mapSize * iz + ix];
+		if (py <= hval) {
+			*outX = ix;
+			*outY = iz;
+			return 1;
 		}
-		*outX = ix;
-		*outY = iz;
-		return 1;
+		return 0;
 	}
-	invMax = (float) (1.0 / ((adx >= adz) ? (double) adx : (double) adz));
-	mapSizeF = (float) mapSize;
-	adx = (float) (-mapSize) * 1.75f;
+	invMax = 1.0f / ((adx >= adz) ? adx : adz);
+	dx = invMax * dx;
+	dy = invMax * dy;
+	dz = invMax * dz;
 	minBound = (float) (-mapSize) * 0.75f;
-	stepX = invMax * dx;
-	stepY = invMax * dy;
-	stepZ = invMax * dz;
-	maxBound = (float) mapSize * 1.75f;
-	while (px >= minBound && px < maxBound && pz > adx && pz < maxBound) {
+	if (px < minBound) {
+		return 0;
+	}
+	mapSizeF = (float) mapSize;
+	maxBound = mapSizeF * 1.75f;
+	while (px < maxBound && pz > -maxBound && pz < maxBound && px >= minBound) {
 		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
-			ix = (int) ((double) px + 0.5);
-			iz = (int) ((double) pz + 0.5);
-			hval = (float) hmap[iz * mapSize + ix];
+			iz = (int) (pz + 0.5f);
+			ix = (int) (px + 0.5f);
+			hval = (float) ((unsigned char**) smap)[10][iz * mapSize + ix];
 			if (py <= hval) {
-				*outX = (int) ((double) px + 0.5);
-				*outY = (int) ((double) pz + 0.5);
+				*outX = (int) (px + 0.5f);
+				*outY = (int) (pz + 0.5f);
 				return 1;
 			}
 		}
-		px += stepX;
-		py += stepY;
-		pz += stepZ;
+		px += dx;
+		py += dy;
+		pz += dz;
 	}
 	return 0;
 }
