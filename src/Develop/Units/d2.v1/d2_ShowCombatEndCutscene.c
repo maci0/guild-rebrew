@@ -78,6 +78,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	char* side;
 	OBJECT_INSTANCE* rec;
 	int pay;
+	int pay2;
 	int screen;
 	int qlo;
 	int qhi;
@@ -87,19 +88,20 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	char buf[0x400];
 	char cat[0x400];
 	char msg[0x400];
+	char pad[0x400];
 	int* id;
 	int n;
 	int tally;
 	char* ent;
 	char* cur;
-	int flags;
+	unsigned char flags;
 	unsigned char kind;
 	char* row;
-	int i;
+	int sum;
 	int col;
 	int line;
 	int bonus;
-	int sum;
+	int i;
 	int choice;
 	char* p;
 	int mask;
@@ -108,8 +110,8 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	char* self;
 
 	self = (char*) ctx;
-	mode = 0;
 	rec = 0;
+	mode = 0;
 	d2_SetMouseTooltip(str_empty);
 	d2_ShowStatusBanner(str_empty);
 	if (*(int*) (self + 0x10c) != -1) {
@@ -119,7 +121,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			rec = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
 		}
 	}
-	if (cut_CombatActive == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
+	if (cut_CombatActive == ((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87]) {
 		for (id = (int*) (self + 0x80), n = 16; n != 0; n--, id++) {
 			if (*id != -1) {
 				ent = gm_LookupEntityRecordById(*id);
@@ -160,26 +162,22 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				}
 			}
 		}
-		p = (char*) cut_CombatAttackerEntity;
-		if (n > tally) {
-			p = cut_CombatDefenderEntity;
-		}
-		side = p;
+		p = n > tally ? cut_CombatDefenderEntity : (char*) cut_CombatAttackerEntity;
 	}
 	else {
-		side = (char*) cut_CombatAttackerEntity;
-		if ((char*) cut_CombatCancelledEntity != cut_CombatDefenderEntity) {
-			side = cut_CombatDefenderEntity;
-		}
+		p = (char*) cut_CombatCancelledEntity == cut_CombatDefenderEntity ? (char*) cut_CombatAttackerEntity
+																		  : cut_CombatDefenderEntity;
 	}
+	side = p;
 	screen = d2_LoadForm(0, 0, "cutscenes\\combat_end");
 	d2_CenterForm(screen, 3);
 	d2_SetForm(screen, 2);
 	io_AppendText((char*) (0x7d));
 	d2_SetForm(screen, 1);
-	if (*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c) == *(int*) (side + 4)) {
+	if (((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87] == *(int*) (side + 4)) {
+		flags = self[0x7c];
 		if (side == (char*) cut_CombatAttackerEntity) {
-			if (self[0x7c] & 1) {
+			if (flags & 1) {
 				io_AppendText((char*) (0x1189), *cut_CombatAttackerEntity, *(unsigned short*) cut_CombatDefenderEntity);
 				io_AppendText((char*) (0x118a));
 			}
@@ -203,16 +201,21 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	else {
 		io_AppendText((char*) (0x118f), *(unsigned short*) cut_CombatDefenderEntity, *cut_CombatAttackerEntity);
 	}
-	while (main_RunFrameLoop(d2_ShowCombatEndCutscene, 0x7d6c6) != 0) {
-		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 2) {
-			d2_DialogCloseRequested = 1;
-		}
+	n = 1;
+	if (main_RunFrameLoop(d2_ShowCombatEndCutscene, 0x7d6c6) != 0) {
+		do {
+			i = 2;
+			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == i) {
+				d2_DialogCloseRequested = n;
+			}
+		} while (main_RunFrameLoop(d2_ShowCombatEndCutscene, 0x7d6c6) != 0);
 	}
 	d2_SetForm(screen, 1);
 	io_AppendText((char*) ((int) "$C"));
 	io_AppendText((char*) (0x1191));
 	ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10c));
-	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *ent].category;
+	row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *ent];
+	kind = *row;
 	if (kind == 0x13) {
 		mode = 0;
 	}
@@ -225,20 +228,19 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	io_AppendText((char*) (0x1193), *(unsigned short*) cut_CombatDefenderEntity, mode + 0x1125);
 	d2_DrawCombatParticipants(self + 0xc0, 0, 0x64);
 	ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x14));
-	if (ent == 0) {
-		mode = 0;
+	id = (int*) &mode;
+	if (ent != 0) {
+		row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *ent];
+		kind = *row;
 	}
-	else {
-		kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *ent].category;
-		if (kind == 0x13) {
-			mode = 0;
-		}
-		else if (kind == 0x10) {
-			mode = 1;
-		}
-		else if (kind == 4) {
-			mode = 2;
-		}
+	if (ent == 0 || kind == 0x13) {
+		*id = 0;
+	}
+	else if (kind == 0x10) {
+		*id = 1;
+	}
+	else if (kind == 4) {
+		*id = 2;
 	}
 	io_AppendText((char*) ((int) "$7A"));
 	io_AppendText((char*) (0x1193), *cut_CombatAttackerEntity, mode + 0x1125);
@@ -251,23 +253,28 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	d2_SetForm(screen, 1);
 	io_AppendText((char*) ((int) "$C"));
 	io_AppendText((char*) (0x1197));
-	flags = (unsigned char) self[0x7c];
+	flags = self[0x7c];
 	if (flags & 1) {
-		if (*cut_CombatAttackerEntity == gm_LocalPlayerSlot) {
+		if (gm_LocalPlayerSlot == *cut_CombatAttackerEntity) {
 			d2_DrawPartyStoreItems(0x24, 0x32, 2);
 		}
-		else if (*(unsigned short*) cut_CombatDefenderEntity == gm_LocalPlayerSlot) {
-			pay = d2_DrawPartyStoreItems(0x24, 0x32, side == cut_CombatDefenderEntity ? 0 : 1);
+		else if (gm_LocalPlayerSlot == *(unsigned short*) cut_CombatDefenderEntity) {
+			if (side == cut_CombatDefenderEntity) {
+				pay2 = d2_DrawPartyStoreItems(0x24, 0x32, 0);
+			}
+			else {
+				pay2 = d2_DrawPartyStoreItems(0x24, 0x32, 1);
+			}
 			cur = gm_GetEntityTableEntry(cut_CombatDefenderEntity);
 			if (cur != 0) {
-				*(int*) (cur + 0x1c) += pay;
+				*(int*) (cur + 0x1c) += pay2;
 			}
 			if (*(int*) (self + 0x10c) != -1) {
 				ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10c));
-				*(int*) (ent + 0x4d) += pay;
+				*(int*) (ent + 0x4d) += pay2;
 			}
 		}
-		for (id = (int*) (self + 0x100), n = 3; n != 0; n--, id++) {
+		for (id = (int*) (self + 0x100), i = 3; i != 0; i--, id++) {
 			if (*id == -1) {
 				continue;
 			}
@@ -278,10 +285,10 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				if (side == cut_CombatDefenderEntity) {
 					*(int*) (cur + 0xa) = *(unsigned short*) cut_CombatDefenderEntity;
 				}
-				if (*(int*) (cur + 0xa) == *(unsigned short*) cut_CombatDefenderEntity && rec != 0) {
-					if (cut_CombatActive == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
+				if (*(int*) (cur + 0xa) == *(unsigned short*) cut_CombatDefenderEntity) {
+					if (rec != 0 && cut_CombatActive == ((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87]) {
 						gm_ResolveParentEntity(cur);
-						cm_SendSellObjekt(
+						((void (*)(int, int, int, int, unsigned char, int)) cm_SendSellObjekt)(
 							rec->entity_id.s32,
 							*(int*) (cur + 6),
 							*(unsigned short*) cur,
@@ -296,18 +303,22 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			}
 		}
 	sync:
-		while (main_RunFrameLoop(d2_ShowCombatEndCutscene, 0x7d6c6) != 0) {
-			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 2) {
-				d2_DialogCloseRequested = 1;
+		n = 2;
+		i = 1;
+		for (;;) {
+			if (main_RunFrameLoop(d2_ShowCombatEndCutscene, 0x7d6c6) == 0) {
+				break;
+			}
+			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == n) {
+				d2_DialogCloseRequested = i;
 			}
 		}
 	}
 	else if ((flags & 2) && side == cut_CombatDefenderEntity && *(unsigned short*) side == gm_LocalPlayerSlot) {
 		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x14));
 		io_FormatTextBuffer(msg, 0x119f, ent, *(unsigned short*) cut_CombatDefenderEntity, ent);
-		kind = *ent;
-		if (kind != 0x1e && kind != 0x20 && kind != 0x1f) {
-			io_FormatTextBuffer(cat, 0x11a0, (int) kind * 14 + 0x48e);
+		if (*ent != 0x1e && *ent != 0x20 && *ent != 0x1f) {
+			io_FormatTextBuffer(cat, 0x11a0, (unsigned char) *ent * 14 + 0x48e);
 			strcat(msg, cat);
 		}
 		io_FormatTextBuffer(cat, 0x11a1);
@@ -317,7 +328,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 		io_FormatTextBuffer(cat, 0x11a3);
 		strcat(msg, cat);
 		choice = d2_ShowMessageBox(msg, 0x11);
-		if (kind == 0x1e || kind == 0x20 || kind == 0x1f) {
+		if (*ent == 0x1e || *ent == 0x20 || *ent == 0x1f) {
 			choice++;
 		}
 		if (choice == 1) {
@@ -342,19 +353,16 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			if (cur == 0) {
 				cur = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x116);
 			}
-			pay = gm_AccumulateTyped2((char*) cut_CombatAttackerEntity);
-			if (pay >= 0x9c400) {
-				pay = 0x9c400;
+			sum = gm_AccumulateTyped2((char*) cut_CombatAttackerEntity);
+			if (sum >= 0x9c400) {
+				sum = 0x9c400;
 			}
-			qhi = 0;
 			qlo = cut_RandMod(0x32);
-			if (pay < 0) {
-				pay = 0;
-			}
-			sum = (((double) qlo * 0.001 + 0.07) * pay);
+			qhi = 0;
+			sum = (((double) *(__int64*) &qlo * 0.001 + 0.07) * (sum < 0 ? 0 : sum));
 			io_FormatTextBuffer(buf, (int) "$Z%T$A", sum);
-			*&mode = sum;
-			cm_RequestMoveCredits(
+			mode = sum;
+			((void (*)(int, int, unsigned char, int)) cm_RequestMoveCredits)(
 				*(int*) (cut_CombatDefenderEntity + 4),
 				*(int*) ((char*) cut_CombatAttackerEntity + 4),
 				gm_ActiveTownIndex,
@@ -365,14 +373,14 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				while (ent != 0) {
 					qlo = cut_RandMod(0x14) + 0x50;
 					qhi = 0;
-					n = (*(int*) (ent + 0xe) * ((double) (unsigned) qlo * 0.01));
+					n = (*(int*) (ent + 0xe) * ((double) *(__int64*) &qlo * 0.01));
 					if (n < 1) {
 						n = 1;
 					}
 					sprintf(small, "%i %s$A", n, d2_ObjektNameTable[*(unsigned short*) ent * 2]);
 					strcat(buf, small);
-					if (cut_CombatActive == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
-						cm_SendSellObjekt(
+					if (((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87] == cut_CombatActive) {
+						((void (*)(int, int, int, int, unsigned char, int)) cm_SendSellObjekt)(
 							rec->entity_id.s32,
 							*(int*) (cur + 2),
 							*(unsigned short*) ent,
@@ -381,7 +389,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 							0
 						);
 					}
-					sum = (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (double) n + (double) sum);
+					mode = (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (double) n + (double) mode);
 					ent = gm_NextEntityQueryMatch();
 				}
 			}
@@ -393,7 +401,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			memset(buf + 1, 0, 0x3ff);
 			io_FormatTextBuffer(buf, 0x11a6, *(unsigned short*) cut_CombatDefenderEntity, ent);
 			d2_ShowMessageBox(buf, 0);
-			if (cut_CombatActive == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
+			if (((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87] == cut_CombatActive) {
 				gm_AdjustGebaeudeCondition(ent, 0x14 - cut_RandMod(0x14));
 			}
 		}
@@ -434,24 +442,27 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				if (cur[8] == 0) {
 					bonus = (*(unsigned char*) (cur + 0x83) * (1.0f / 42.0f) + 1.0f);
 					d2_AddElementToWindow(col + 6, line + 6, 0x3b, d2_CurrentWindowId);
-					bonus = gm_ConvertUnitsToAmount(bonus * 40, gm_ActiveTownIndex);
+					bonus = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(bonus * 40, gm_ActiveTownIndex);
 				}
-				if (side == cut_CombatDefenderEntity && cur[8] != 0) {
-					cm_BeginPacketFieldDelta(cur, *(int*) (cur + 4));
-					pay = 0;
-					cm_AppendCommandSyncField(4, 1, (int) cur - cm_PacketDeltaBase + 0x16c, &pay);
-					cm_RequestChangeAttribute();
+				if (side == cut_CombatDefenderEntity) {
+					if ((unsigned char) cur[8] > 0) {
+						cm_BeginPacketFieldDelta(cur, *(int*) (cur + 4));
+						pay = 0;
+						cm_AppendCommandSyncField(4, 1, (int) cur - cm_PacketDeltaBase + 0x16c, &pay);
+						cm_RequestChangeAttribute();
+					}
+					io_FormatTextBuffer(small, (int) "%T", bonus);
+					if (bonus != 0) {
+						d2_ShowTxt(col, line + 0x50, small, d2_CurrentWindowId);
+					}
+					sum += bonus;
 				}
-				io_FormatTextBuffer(small, (int) "%T", bonus);
-				if (bonus != 0) {
-					d2_ShowTxt(col, line + 0x50, small, d2_CurrentWindowId);
-				}
-				sum += bonus;
 			}
 			if (sum != 0) {
-				cm_RequestMoveCredits(*(int*) (cut_CombatDefenderEntity + 4), -1, gm_ActiveTownIndex, sum);
+				((void (*)(int, int, unsigned char, int)
+				) cm_RequestMoveCredits)(*(int*) (cut_CombatDefenderEntity + 4), -1, gm_ActiveTownIndex, sum);
 			}
-			else if (*(unsigned short*) cut_CombatDefenderEntity == gm_LocalPlayerSlot) {
+			else if (gm_LocalPlayerSlot == *(unsigned short*) cut_CombatDefenderEntity) {
 				io_AppendText((char*) (0x11b6));
 			}
 			if (*(int*) (self + 0x10c) != -1) {
@@ -461,98 +472,88 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 			goto sync;
 		}
 	}
-	else if (self[0x7c] != 0 && side == cut_CombatDefenderEntity && cut_CombatDefenderEntity[2] != 6 &&
+	else if ((flags & 2) && side == cut_CombatDefenderEntity && cut_CombatDefenderEntity[2] != 6 &&
 			 cut_CombatDefenderEntity[2] != 7) {
-		i = gm_MapBuildingCatToGuildSlot((unsigned char) *ent);
-		if (gm_CheckStatLevel(*(unsigned short*) cut_CombatDefenderEntity, i) == 0 || *ent == 0xd || *ent == 0xc ||
-			*ent == 0xb) {
+		i = gm_MapBuildingCatToGuildSlot((unsigned char) *row);
+		choice = 0;
+		if (gm_CheckStatLevel(*(unsigned short*) cut_CombatDefenderEntity, i) == 0 || *row == 0xd || *row == 0xc ||
+			*row == 0xb) {
 			mask = 0xffff;
 			choice = (gm_RandomMod(3) & mask) + 1;
-			if (choice != 0) {
-				if (choice == 2) {
-					buf[0] = str_empty[0];
-					memset(buf + 1, 0, 0x3ff);
-					io_FormatTextBuffer(buf, 0x11a5, *(unsigned short*) cut_CombatDefenderEntity, ent);
-					d2_ShowMessageBox(buf, 0);
-					cur = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
-					if (cur == 0) {
-						cur = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x116);
+		}
+		if (choice == 2) {
+			buf[0] = str_empty[0];
+			memset(buf + 1, 0, 0x3ff);
+			io_FormatTextBuffer(buf, 0x11a5, *(unsigned short*) cut_CombatDefenderEntity, ent);
+			d2_ShowMessageBox(buf, 0);
+			cur = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
+			if (cur == 0) {
+				cur = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x116);
+			}
+			sum = gm_AccumulateTyped2((char*) cut_CombatAttackerEntity);
+			if (sum >= 0x9c400) {
+				sum = 0x9c400;
+			}
+			flo = cut_RandMod(0x32);
+			fhi = 0;
+			sum = (((double) *(__int64*) &flo * 0.001 + 0.07) * (sum < 0 ? 0 : sum));
+			io_FormatTextBuffer(buf, (int) "$Z%T$A", sum);
+			mode = sum;
+			((void (*)(int, int, unsigned char, int)) cm_RequestMoveCredits)(
+				*(int*) (cut_CombatDefenderEntity + 4),
+				*(int*) ((char*) cut_CombatAttackerEntity + 4),
+				gm_ActiveTownIndex,
+				sum
+			);
+			if (cur != 0 && rec != 0) {
+				p = gm_QueryEntities(*(int*) (cur + 0x14), 1, 5);
+				while (p != 0) {
+					qlo = cut_RandMod(0x14) + 0x50;
+					qhi = 0;
+					n = (*(int*) (p + 0xe) * ((double) *(__int64*) &qlo * 0.01));
+					if (n < 1) {
+						n = 1;
 					}
-					pay = gm_AccumulateTyped2((char*) cut_CombatAttackerEntity);
-					if (pay >= 0x9c400) {
-						pay = 0x9c400;
+					sprintf(small, "%i %s$A", n, d2_ObjektNameTable[*(unsigned short*) p * 2]);
+					strcat(buf, small);
+					if (((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87] == cut_CombatActive) {
+						((void (*)(int, int, int, int, unsigned char, int)) cm_SendSellObjekt)(
+							rec->entity_id.s32,
+							*(int*) (cur + 2),
+							*(unsigned short*) p,
+							n,
+							gm_ActiveTownIndex,
+							0
+						);
 					}
-					flo = cut_RandMod(0x32);
-					fhi = 0;
-					if (pay < 0) {
-						pay = 0;
-					}
-					sum = (((double) flo * 0.001 + 0.07) * pay);
-					io_FormatTextBuffer(buf, (int) "$Z%T$A", sum);
-					cm_RequestMoveCredits(
-						*(int*) (cut_CombatDefenderEntity + 4),
-						*(int*) ((char*) cut_CombatAttackerEntity + 4),
-						gm_ActiveTownIndex,
-						sum
-					);
-					if (cur != 0 && rec != 0) {
-						p = gm_QueryEntities(*(int*) (cur + 0x14), 1, 5);
-						while (p != 0) {
-							qlo = cut_RandMod(0x14) + 0x50;
-							qhi = 0;
-							n = (*(int*) (p + 0xe) * ((double) (unsigned) qlo * 0.01));
-							if (n < 1) {
-								n = 1;
-							}
-							sprintf(small, "%i %s$A", n, d2_ObjektNameTable[*(unsigned short*) p * 2]);
-							strcat(buf, small);
-							if (cut_CombatActive == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
-								cm_SendSellObjekt(
-									rec->entity_id.s32,
-									*(int*) (cur + 2),
-									*(unsigned short*) p,
-									n,
-									gm_ActiveTownIndex,
-									0
-								);
-							}
-							sum =
-								(gm_GetSeasonPrice(*(unsigned short*) p, gm_ActiveTownIndex) * (double) n + (double) sum
-								);
-							p = gm_NextEntityQueryMatch();
-						}
-					}
-					goto settle;
+					mode = (gm_GetSeasonPrice(*(unsigned short*) p, gm_ActiveTownIndex) * (double) n + (double) mode);
+					p = gm_NextEntityQueryMatch();
 				}
-				else if (choice == 3) {
-					goto reduce;
+			}
+			goto settle;
+		}
+		else if (choice == 3) {
+			goto reduce;
+		}
+		else if (choice == 1) {
+			io_FormatTextBuffer(
+				cat,
+				0x11a7,
+				*(unsigned short*) cut_CombatDefenderEntity,
+				*(unsigned short*) cut_CombatDefenderEntity
+			);
+			d2_ShowMessageBox(cat, 0);
+			for (row = gm_EntitySlotTable + 0x164; row < gm_EntitySlotTable + 0x65564; row += 0x21c) {
+				if (*(unsigned short*) (row - 0x164) == 0xffff || *(unsigned char*) (row - 0x15c) == 0) {
+					continue;
 				}
-				else if (choice == 1) {
-					io_FormatTextBuffer(
-						cat,
-						0x11a7,
-						*(unsigned short*) cut_CombatDefenderEntity,
-						*(unsigned short*) cut_CombatDefenderEntity
-					);
-					d2_ShowMessageBox(cat, 0);
-					for (row = gm_EntitySlotTable + 0x164; row < gm_EntitySlotTable + 0x65564; row += 0x21c) {
-						if (*(unsigned short*) (row - 0x164) == 0xffff || *(unsigned char*) (row - 0x15c) == 0) {
-							continue;
-						}
-						i = gm_MapEntityStatRange(*(unsigned char*) row);
-						if (i == 0xa || i == 0xb || i == 0xc) {
-							cm_RequestCopyEntityData(
-								*(int*) (cut_CombatDefenderEntity + 4),
-								*(int*) (row - 0x160),
-								6,
-								1
-							);
-						}
-					}
+				i = gm_MapEntityStatRange(*(unsigned char*) row);
+				if (i == 0xa || i == 0xb || i == 0xc) {
+					cm_RequestCopyEntityData(*(int*) (cut_CombatDefenderEntity + 4), *(int*) (row - 0x160), 6, 1);
 				}
 			}
 		}
-		else {
+		else if (choice == 0) {
 			io_FormatTextBuffer(cat, 0x11a4, *(unsigned short*) cut_CombatDefenderEntity, ent);
 			d2_ShowMessageBox(cat, 0);
 		}
@@ -563,11 +564,11 @@ settle:
 	io_AppendText((char*) ((int) buf));
 	cur = gm_GetEntityTableEntry(cut_CombatDefenderEntity);
 	if (cur != 0) {
-		*(int*) (cur + 0x1c) += sum;
+		*(int*) (cur + 0x1c) += mode;
 	}
 	if (*(int*) (self + 0x10c) != -1) {
 		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10c));
-		*(int*) (ent + 0x4d) += sum;
+		*(int*) (ent + 0x4d) += mode;
 	}
 	goto sync;
 done:
