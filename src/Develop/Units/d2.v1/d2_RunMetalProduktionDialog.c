@@ -125,18 +125,18 @@ int d2_RunMetalProduktionDialog(char* building)
 	int v16;
 	int item;
 	int h;
-	int q;
 	int t;
 	int found;
 	int i;
 	int k;
 	int j;
 	int m;
-	int count;
+	int* rows;
 	int any;
+	int count;
+	int q;
 	int sel;
 	int* p;
-	int* rows;
 	int* ep;
 	int* acc;
 	char* row;
@@ -210,9 +210,9 @@ int d2_RunMetalProduktionDialog(char* building)
 						}
 						else {
 							found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (building + 1));
-							;
+							ep = rows;
 							while (found) {
-								if (*(unsigned short*) (found + 0xac) == *rows) {
+								if (*(unsigned short*) (found + 0xac) == *ep) {
 									goto located;
 								}
 								found = he_fn_Handlung();
@@ -226,17 +226,18 @@ int d2_RunMetalProduktionDialog(char* building)
 							else {
 								req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4);
 							}
+							m = *(unsigned int*) (building + 1);
 							req.c28 = gm_GameTime;
 							req.c2c = gm_GameTimeHour;
 							req.c30 = gm_GameTimeSliceDword;
 							req.c34 = gm_GameTimeTailWord;
 							req.id = *(unsigned short*) (ADDR_779160 + k);
-							req.f12 = *(unsigned int*) (building + 1);
+							req.f12 = m;
 							req.f16 = 0;
 							req.f20 = 0;
 							req.flag36 = 1;
 							req.neg5c = -1;
-							req.f68 = *(unsigned int*) (building + 1);
+							req.f68 = m;
 							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
 							while (!cm_GetCommandStatus(m)) {
@@ -286,7 +287,7 @@ int d2_RunMetalProduktionDialog(char* building)
 		if (io_RightButtonReleased) {
 			any = 0;
 			p = (int*) ADDR_7E30E0;
-			do {
+			while (1) {
 				if ((int) p >= ADDR_7E35E0) {
 					break;
 				}
@@ -297,7 +298,10 @@ int d2_RunMetalProduktionDialog(char* building)
 					any = 1;
 				}
 				p += 10;
-			} while (!any);
+				if (any) {
+					break;
+				}
+			}
 			if (any) {
 				p = (int*) ADDR_7E30D0;
 				do {
@@ -314,10 +318,10 @@ int d2_RunMetalProduktionDialog(char* building)
 			}
 		}
 		gm_CollectTradeItemsByKind(building);
+		i = 0;
 		if (count < 0x10) {
 			p = (int*) ADDR_90D520;
 			acc = (int*) (ADDR_779160 + count * 0x58);
-			i = 0;
 			do {
 				if (i >= (int) gm_CollectedTradeItemCount) {
 					break;

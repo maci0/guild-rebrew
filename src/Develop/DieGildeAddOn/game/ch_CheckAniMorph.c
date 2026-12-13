@@ -141,8 +141,8 @@ void ch_CheckAniMorph(char* obj)
 	}
 	if (anim != 0 && *(char**) (obj + 0x7c) == 0 && *(char**) (obj + 0x70) == 0) {
 		/* attach the pending animation stream by name */
-		*(int*) &opt = 0;
-		d = *(int*) &opt;
+		d = 0;
+		*(int*) &opt = d;
 		*(int*) &opt = cleared;
 		opt.mode = 1;
 		*(int*) ((char*) &opt + 8) = d;
@@ -161,11 +161,11 @@ void ch_CheckAniMorph(char* obj)
 		*(char**) (obj + 0x70) = anim;
 		obj[0x85] = -1;
 		if (anim != 0) {
-			if (d3_GetContextIndex(*(char**) (obj + 0x88)) != 0) {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
+			if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
 			}
 			else {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
 			}
 			frame = *(int*) ((char*) *(char**) (obj + 0x80) + 0x150);
 			if (frame != -1 && cleared != 0) {
