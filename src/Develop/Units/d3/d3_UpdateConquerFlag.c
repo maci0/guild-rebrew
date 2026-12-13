@@ -37,20 +37,17 @@ void d3_UpdateConquerFlag(int* orderRecord)
 	float rotation[3];
 	float position[4];
 	char* info;
-	ENTITY_SLOT* ent;
+	ENTITY_SLOT* ent = 0;
 	char* obj;
 	BUILDING_RECORD* mode;
 	unsigned char lod;
-
-	lod = 0;
-	ent = 0;
 	if (orderRecord[1] == 0) {
 		return;
 	}
 	info = d3_FindSceneObject(0, 0x40, 0, (char*) orderRecord + 0x10);
 	if (orderRecord[0] != -1) {
 		ent = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(orderRecord[0]);
-		*(unsigned char*) (ent->f_184.s32 + 0x8d) |= 4;
+		((char*) ent->f_184.s32)[0x8d] |= 4;
 		io_FormatTextBuffer(buf, 0x11b8, ent->entity_index.u16);
 		d2_ShowStatusBanner(buf);
 	}
@@ -69,17 +66,14 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			d3_ApplyObjectAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 			mode = (BUILDING_RECORD*) ent->home_building.ip;
 			if (mode != 0) {
-				if (*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7) {
-					lod = mode->f_54 + 0x67;
-					if (lod != 0) {
-						if (*(int*) ((char*) mode + 0x54) == 0) {
-							lod = 0;
+				if (*(int*) ((char*) mode + 0x54) != 0) {
+					if (*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7) {
+						lod = mode->f_54 + 0x67;
+						if (lod != 0) {
+							SelectTextureSet(obj, *(void**) (obj + 0x1cc), lod, 1);
 						}
 					}
 				}
-			}
-			if (lod != 0) {
-				SelectTextureSet(obj, *(void**) (obj + 0x1cc), lod, 1);
 			}
 			sprintf(obj, "CONQUER_FLAG");
 			*(int*) (obj + FLAG_OWNER_OFF) = 0;
