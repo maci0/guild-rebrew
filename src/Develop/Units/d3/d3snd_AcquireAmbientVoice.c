@@ -30,7 +30,6 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 	int which;
 	char* name;
 	int* voice;
-	int* src;
 
 	r = 0;
 	which = *cacheSlot;
@@ -47,17 +46,15 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			if (voice == 0) {
 				goto fail_a;
 			}
-			src = (int*) *(int*) ((char*) voice + 4);
-			if (src == 0) {
-				goto fail_a;
+			if (*(int*) ((char*) voice + 4) != 0) {
+				goto success_a;
 			}
-			d3snd_SetVoiceFlag0x10(voice, 1);
-			strncpy((char*) D3_AMBIENT_SLOT_A, (char*) src + 4, 0x32);
+			goto fail_a;
 			*cacheSlot = 0;
 			goto done;
 		fail_a:
 			r = 0;
-			*cacheSlot = 0;
+			*cacheSlot = r;
 			goto done;
 		}
 		name = str_6776b8 + sampleIndex * 0x19;
@@ -76,19 +73,18 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			voice = (int*) sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
 			d3snd_AmbientVoiceSlotB = (int) voice;
 			if (voice == 0) {
-				goto fail_b;
+				goto fail_common;
 			}
-			src = (int*) *(int*) ((char*) voice + 4);
-			if (src == 0) {
-				goto fail_b;
+			if (*(int*) ((char*) voice + 4) == 0) {
+				goto fail_common;
 			}
 			d3snd_SetVoiceFlag0x10(voice, 1);
-			strncpy((char*) D3_AMBIENT_SLOT_B, (char*) src + 4, 0x32);
+			strncpy((char*) D3_AMBIENT_SLOT_B, (char*) *(int*) ((char*) d3snd_AmbientVoiceSlotB + 4) + 4, 0x32);
 			*cacheSlot = 1;
 			goto done;
-		fail_b:
+		fail_common:
 			r = 0;
-			goto done;
+			return r;
 		}
 		name = str_6776b8 + sampleIndex * 0x19;
 		if (strcmp((char*) D3_AMBIENT_SLOT_B, name) != 0) {
@@ -107,25 +103,22 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			voice = (int*) sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
 			d3snd_AmbientVoiceSlotA = (int) voice;
 			if (voice == 0) {
-				goto fail_a2;
+				goto fail_common;
 			}
-			src = (int*) *(int*) ((char*) voice + 4);
-			if (src == 0) {
-				goto fail_a2;
+			if (*(int*) ((char*) voice + 4) == 0) {
+				goto fail_common;
 			}
+		success_a:
 			d3snd_SetVoiceFlag0x10(voice, 1);
-			strncpy((char*) D3_AMBIENT_SLOT_A, (char*) src + 4, 0x32);
+			strncpy((char*) D3_AMBIENT_SLOT_A, (char*) *(int*) ((char*) d3snd_AmbientVoiceSlotA + 4) + 4, 0x32);
 			*cacheSlot = 0;
-			goto done;
-		fail_a2:
-			r = 0;
 			goto done;
 		}
 		name = str_6776b8 + sampleIndex * 0x19;
 		if (strcmp((char*) D3_AMBIENT_SLOT_A, name) == 0) {
-			*cacheSlot = 0;
 			r = D3_AMBIENT_SLOT_A;
-			return r;
+			*cacheSlot = 0;
+			goto done;
 		}
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_B)) {
 			voice = (int*) d3snd_AmbientVoiceSlotB;
@@ -136,18 +129,14 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			voice = (int*) sb_PrepareVoice(0, name);
 			d3snd_AmbientVoiceSlotB = (int) voice;
 			if (voice == 0) {
-				goto fail_b2;
+				goto fail_common;
 			}
-			src = (int*) *(int*) ((char*) voice + 4);
-			if (src == 0) {
-				goto fail_b2;
+			if (*(int*) ((char*) voice + 4) == 0) {
+				goto fail_common;
 			}
 			d3snd_SetVoiceFlag0x10(voice, 1);
-			strncpy((char*) D3_AMBIENT_SLOT_B, (char*) src + 4, 0x32);
+			strncpy((char*) D3_AMBIENT_SLOT_B, (char*) *(int*) ((char*) d3snd_AmbientVoiceSlotB + 4) + 4, 0x32);
 			*cacheSlot = 1;
-			goto done;
-		fail_b2:
-			r = 0;
 			goto done;
 		}
 		if (strcmp((char*) D3_AMBIENT_SLOT_B, name) != 0) {
