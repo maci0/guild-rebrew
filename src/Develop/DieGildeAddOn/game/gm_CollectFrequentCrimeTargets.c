@@ -27,6 +27,7 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 	int list[0x200];
 	ENTITY_SLOT* e;
 	char* p;
+	int eid;
 
 	int n;
 	int m;
@@ -44,24 +45,24 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 		d[i] = 0;
 	}
 	memset(list, 0xff, 0x200 * 4);
-	e = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[k]);
+	e = (ENTITY_SLOT*) ((char*) gm_EntitySlotTable + k * sizeof(Obj));
+	eid = ((int*) ((char*) gm_EntityIdField + k * sizeof(Obj)))[0];
 
 	for (i = 0; i < 0x800; i++) {
-		if (cm_CrimeEvidenceLinks[i].owner == e->entity_id.s32) {
-			s = FindStraftatIndexById(cm_CrimeEvidenceLinks[i].key);
-			if (s != -1 && cm_CrimeRecords[s].x25 == 1) {
-				list[m] = cm_CrimeRecords[s].x16;
+		if (((Pair*) 0x99f800)[i].owner == eid) {
+			s = FindStraftatIndexById(((Pair*) 0x99f800)[i].key);
+			if (s != -1 && ((Rec2d*) 0x9a3800)[s].x25 == 1) {
+				list[m] = ((Rec2d*) 0x9a3800)[s].x16;
 				m++;
 			}
 		}
 	}
-	p = list;
-	for (i = 0; i < 0x200; i++) {
+	for (i = 0, p = list; i < 0x200; i++) {
 		v = *(int*) p;
 		if (v != -1) {
-			*(int*) p = -1;
-			n++;
 			c = 1;
+			n++;
+			*(int*) p = -1;
 			for (j = i + 1; j < 0x200; j++) {
 				if (list[j] == v) {
 					c++;
@@ -74,11 +75,13 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 			}
 			for (j = 0x1f; j > 0; j--) {
 				if (d[j] > d[j - 1]) {
-					t = ids[j];
-					ids[j] = ids[j - 1];
 					s = d[j];
-					d[j] = d[j - 1];
-					ids[j - 1] = t;
+					t = ids[j - 1];
+					v = ids[j];
+					ids[j] = t;
+					t = d[j - 1];
+					d[j] = t;
+					ids[j - 1] = v;
 					d[j - 1] = s;
 				}
 			}

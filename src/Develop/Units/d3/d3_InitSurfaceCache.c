@@ -104,24 +104,25 @@ void d3_EvictOrCacheSurface(void* tex)
 	unsigned int* t;
 	unsigned int* slot;
 	unsigned int* comObj;
-	unsigned int count;
 	unsigned int oldestTime;
 	unsigned int bestSlot;
+	unsigned int remaining;
+	unsigned int index;
 
 	t = (unsigned int*) tex;
 	bestSlot = 0;
-	count = g_fb9080;
 	oldestTime = *(unsigned int*) 0x63343c;
-	if (g_fb907c == count) {
+	if (g_fb907c == g_fb9080) {
 		slot = (unsigned int*) g_633f08;
-		if (count > 0) {
+		if (g_fb9080 > 0) {
+			remaining = g_fb9080;
 			do {
 				if (slot[2] > 0 && slot[3] < oldestTime) {
 					oldestTime = slot[3];
 					bestSlot = (unsigned int) slot;
 				}
 				slot += 5;
-			} while (--count > 0);
+			} while (--remaining > 0);
 			if (bestSlot != 0) {
 				d3_StoreSurfaceCacheSlot((int*) bestSlot, tex);
 				return;
@@ -140,7 +141,7 @@ void d3_EvictOrCacheSurface(void* tex)
 		return;
 	}
 	slot = (unsigned int*) g_633f08;
-	count = 0;
+	index = 0;
 	if (g_fb9080 > 0) {
 		do {
 			if (slot[2] == 0) {
@@ -148,9 +149,9 @@ void d3_EvictOrCacheSurface(void* tex)
 				g_fb907c = g_fb907c + 1;
 				return;
 			}
-			count++;
+			index++;
 			slot += 5;
-		} while (count < g_fb9080);
+		} while (index < g_fb9080);
 	}
 	return;
 }
@@ -158,15 +159,13 @@ void d3_EvictOrCacheSurface(void* tex)
 void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
 	unsigned char* t;
-	unsigned char mask;
-	unsigned char levels;
+	unsigned int levels;
 	unsigned int* p60;
 	unsigned int* p64;
 	unsigned int width;
 
 	t = tex;
-	mask = t[0x68] & 8;
-	levels = (unsigned char) (*(unsigned int*) 0x5fd0b0 & (unsigned int) (0 - (int) mask));
+	*(unsigned char*) &levels = *(unsigned int*) 0x5fd0b0 & ~((t[0x68] & 8) ? -1 : 0);
 	if (t[0x68] & 4) {
 		width = *(unsigned int*) (t + 0x74);
 		p60 = (unsigned int*) (t + 0x60);
@@ -183,20 +182,18 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 
 void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
-	unsigned int count;
+	unsigned int i;
 	unsigned int* slot;
 	unsigned char* t;
 	unsigned char flags;
 	unsigned char mask;
 	unsigned int width;
-	unsigned int* comObj;
 
+	i = 0;
 	t = (unsigned char*) tex;
-	count = *(unsigned int*) 0xfb907c;
-	if (count > 0) {
-		slot = (unsigned int*) *(unsigned int**) 0x633f08;
-		count = *(unsigned int*) 0xfb9080;
-		if (count > 0) {
+	if (g_fb907c > 0) {
+		slot = (unsigned int*) g_633f08;
+		if (g_fb9080 > 0) {
 			width = *(unsigned int*) (t + 0x74);
 			do {
 				if (slot[2] == width) {
@@ -215,17 +212,17 @@ void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char
 					goto match;
 				}
 			next:
+				i++;
 				slot += 5;
-			} while (--count > 0);
+			} while (i < g_fb9080);
 		}
 	}
 	d3_AllocTextureSurface(tex, paletteCount, rgb);
 	return;
 match:
 	slot[2] = 0;
-	*(unsigned int*) 0xfb907c = *(unsigned int*) 0xfb907c - 1;
-	comObj = (unsigned int*) slot[0];
-	*(unsigned int*) (t + 0x60) = (unsigned int) comObj;
+	g_fb907c--;
+	*(unsigned int*) (t + 0x60) = slot[0];
 	*(unsigned int*) (t + 0x64) = slot[1];
-	d3d_SetTexturePaletteAndColorKey(0, (void*) comObj, paletteCount, rgb);
+	d3d_SetTexturePaletteAndColorKey(0, (void*) *(unsigned int*) (t + 0x60), paletteCount, rgb);
 }

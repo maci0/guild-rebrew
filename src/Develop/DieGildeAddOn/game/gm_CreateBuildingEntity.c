@@ -60,8 +60,9 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];
 	char names[12][0x40];
-	unsigned int type;
-	BuildingProto5043d0* rec; BuildingProto5043d0* prototypes;
+	volatile unsigned int type;
+	BuildingProto5043d0* rec;
+	BuildingProto5043d0* prototypes;
 	BUILDING_RECORD* geb;
 	unsigned short comp;
 	char* obj;
@@ -69,7 +70,8 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	unsigned char comp_type;
 	char* q;
 	int i;
-	int n; int room_mode;
+	int n;
+	int room_mode;
 	char** alias;
 
 	prototypes = (BuildingProto5043d0*) g_entity_type_table;
@@ -85,68 +87,71 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	geb->type.c = geb_type;
 	rec = &prototypes[type];
 	{
-	char buf[0x100];
-	char msg[0x200];
-	sprintf(buf, "----->GebID= %i GebProt= %i", gm_NextEntityId, (int) type);
-	geb->entity_id.s32 = gm_NextEntityId;
-	gm_NextEntityId = gm_NextEntityId + 1;
-	geb->filter_25.u16 = owner;
-	geb->slot_index.u16 = owner;
-	geb->f_29 = 0;
-	geb->f_2b = 0;
-	geb->f_2f = 0;
-	geb->f_5d.s32 = 0;
-	geb->f_61.s32 = 0;
-	geb->f_30 = 0;
-	geb->f_39 = 0x7d00;
-	geb->f_3d = 0x64;
-	geb->f_41 = 2;
-	geb->f_45 = 0x64;
-	geb->f_49.s32 = 0x3f800000;
-	geb->f_5c.c = 0x64;
-	geb->f_95 = -1;
-	if (owner != 0xffff) {
-		if (((ENTITY_RECORD*) g_slot_table)[owner].entity_state == 6) {
-			hp_AddProdSetting((char *) geb);
-		}
-	}
-	memset(((char *) geb) + 0x99, 0, 0x10);
-	geb->f_a5 = -1;
-	geb->f_99 |= 1;
-	memset(((char *) geb) + 0x65, 0, 0x30);
-	n = 0;
-	alias = BUILDING_NAMES[type].alias;
-	if (**alias != 0) {
-		strcpy(((char *) geb) + 5, BUILDING_NAMES[type].name);
-		i = 0;
-	} else {
-		geb->f_5.c = str_empty[0];
-		i = 0;
-	}
-	for (; i < 12; i++, alias++) {
-		int j;
-
-		if (**alias == 0) {
-			continue;
-		}
-		strcpy(tmp, BUILDING_NAMES[type].alias[i]);
-		for (j = 0; j < 0x100; j++) {
-			if (((char*)g_entity_ptr)[j * 0xa9] != 0 && strcmp(((char*)g_entity_ptr) + j * 0xa9 + 5, tmp) == 0) {
-				break;
+		char buf[0x100];
+		char msg[0x200];
+		sprintf(buf, "----->GebID= %i GebProt= %i", gm_NextEntityId, (int) type);
+		geb->entity_id.s32 = gm_NextEntityId;
+		gm_NextEntityId = gm_NextEntityId + 1;
+		geb->filter_25.u16 = owner;
+		geb->slot_index.u16 = owner;
+		geb->f_29 = 0;
+		geb->f_2b = 0;
+		geb->f_2f = 0;
+		geb->f_5d.s32 = 0;
+		geb->f_61.s32 = 0;
+		geb->f_30 = 0;
+		geb->f_39 = 0x7d00;
+		geb->f_3d = 0x64;
+		geb->f_41 = 2;
+		geb->f_45 = 0x64;
+		geb->f_49.s32 = 0x3f800000;
+		geb->f_5c.c = 0x64;
+		geb->f_95 = -1;
+		if (owner != 0xffff) {
+			if (((ENTITY_RECORD*) g_slot_table)[owner].entity_state == 6) {
+				hp_AddProdSetting((char*) geb);
 			}
 		}
-		if (j < 0x100) {
-			continue;
+		memset(((char*) geb) + 0x99, 0, 0x10);
+		geb->f_a5 = -1;
+		geb->f_99 |= 1;
+		alias = (char**) (((char*) geb) + 0x65);
+		memset((char*) alias, 0, 0x30);
+		n = 0;
+		alias = BUILDING_NAMES[type].alias;
+		if (**alias != 0) {
+			strcpy(((char*) geb) + 5, alias[-2]);
+			i = 0;
 		}
-		if (strlen(tmp) < 0x20) {
-			strcpy(names[n++], tmp);
-		} else {
-			sprintf(msg, "Building name too long: %s", tmp);
+		else {
+			geb->f_5.c = str_empty[0];
+			i = 0;
 		}
-	}
+		for (; i < 12; i++, alias++) {
+			int j;
+
+			if (**alias == 0) {
+				continue;
+			}
+			strcpy(tmp, BUILDING_NAMES[type].alias[i]);
+			for (j = 0; j < 0x100; j++) {
+				if (((char*) g_entity_ptr)[j * 0xa9] != 0 && strcmp(((char*) g_entity_ptr) + j * 0xa9 + 5, tmp) == 0) {
+					break;
+				}
+			}
+			if (j < 0x100) {
+				continue;
+			}
+			if (strlen(tmp) < 0x20) {
+				strcpy(names[n++], tmp);
+			}
+			else {
+				sprintf(msg, "Building name too long: %s", tmp);
+			}
+		}
 	}
 	if (n != 0) {
-		strcpy(((char *) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
+		strcpy(((char*) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
 	}
 	for (i = 0; i < 0x40; i++) {
 		comp = rec->components[i];
@@ -154,7 +159,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 			break;
 		}
 		if (comp != 0xffff) {
-			proto = &((OBJECT_PROTOTYPE *)g_item_def_table)[comp & 0x7fff];
+			proto = &((OBJECT_PROTOTYPE*) g_item_def_table)[comp & 0x7fff];
 			comp_type = proto->kind;
 			if (comp_type == 2 || comp_type == 6) {
 				room_mode = 1;
@@ -162,26 +167,29 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 			if ((comp & 0x8000) != 0) {
 				if (comp_type == 2 || comp_type == 6) {
 					room_mode = 1;
-					gm_AllocRaum((char *) geb, comp & 0x7fff);
-				} else if (room_mode == 0) {
+					gm_AllocRaum((char*) geb, comp & 0x7fff);
+				}
+				else if (room_mode == 0) {
 					gm_AllocObjekt(geb->entity_id.s32, comp & 0x7fff, 1);
 				}
 			}
 		}
 	}
 	q = gm_QueryEntities(geb->f_5d.s32, 1, 4, 2);
-	while (q != 0) {
-		if (*(unsigned short*) q != 0xfd) {
-			geb->f_29 = *(unsigned short*) q;
-			break;
-		}
-		q = gm_NextEntityQueryMatch();
+	if (q != 0) {
+		do {
+			if (*(unsigned short*) q != 0xfd) {
+				geb->f_29 = *(unsigned short*) q;
+				break;
+			}
+			q = gm_NextEntityQueryMatch();
+		} while (q != 0);
 	}
-	q = gm_SetupEntityQuery((char *) geb);
+	q = gm_SetupEntityQuery((char*) geb);
 	if (q != 0) {
 		geb->f_29 = *(unsigned short*) q;
 	}
-	if (gm_CheckEntityType((char *) geb) != 0) {
+	if (gm_CheckEntityType((char*) geb) != 0) {
 		geb->f_30 = 0x1388;
 	}
 	switch (type) {
@@ -189,10 +197,14 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 5:
 	case 6:
 	case 7:
-		*(pos14_7f4c00*) (((char *) geb) + 0x69) = (*(pos14_7f4c00*)0x770ae0);
+		*(int*) (((char*) geb) + 0x69) = *(int*) 0x770ae0;
+		*(int*) (((char*) geb) + 0x6d) = *(int*) 0x770ae4;
+		*(int*) (((char*) geb) + 0x71) = *(int*) 0x770ae8;
+		*(unsigned short*) (((char*) geb) + 0x75) = *(unsigned short*) 0x770aec;
 		if (owner != 0xffff) {
 			geb->f_65.s32 = ((ENTITY_RECORD*) g_slot_table)[owner].entity_id;
-		} else {
+		}
+		else {
 			geb->f_65.s32 = -1;
 		}
 		break;
@@ -201,10 +213,11 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 0x16:
 		obj = gm_AllocObjekt(geb->entity_id.s32, 0x1b5, 1);
 		if (obj != 0) {
+			comp = 0xffff;
 			obj[0x22] = 0;
-			obj[0x1c] = -1;
-			obj[0x1d] = -1;
-			*(int*) (obj + 0x1e) = -1;
+			obj[0x1c] = (char) comp;
+			obj[0x1d] = (char) comp;
+			*(int*) (obj + 0x1e) = (int) (short) comp;
 		}
 		break;
 	case 0x47:
@@ -213,8 +226,8 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 0x1e:
 		geb->f_71.s32 = (int) m_alloc(0x600, "f3_gm:PlantMap");
 		for (i = 0; i < 0x40; i++) {
-			(*(PlotRecord5043d0**) (((char *) geb) + 0x71))[i].owner = 0xff;
-			(*(PlotRecord5043d0**) (((char *) geb) + 0x71))[i].value = 0;
+			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].owner = 0xff;
+			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].value = 0;
 		}
 	case 0x1f:
 	case 0x20:
@@ -226,7 +239,7 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 0x37:
 		geb->f_65.s32 = 0;
 		geb->f_69.u16 = 0;
-		*(unsigned short*) (((char *) geb) + 0x6b) = 0;
+		*(unsigned short*) (((char*) geb) + 0x6b) = 0;
 		geb->f_6d = 0;
 		break;
 	case 0xb:
@@ -244,8 +257,8 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 0x48:
 	case 0x49:
 	case 0x4a:
-		geb->f_65.s32 = (int) gv_AllocGraveyardField((char *) geb);
-		gm_AssignBuildingResidents((char *) geb, 3);
+		geb->f_65.s32 = (int) gv_AllocGraveyardField((char*) geb);
+		gm_AssignBuildingResidents((char*) geb, 3);
 		break;
 	case 0x4b:
 	case 0x4c:
@@ -260,8 +273,8 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	if (geb->type.c == 0x26) {
 		geb->f_29 = 0x10e;
 	}
-	gm_SetBuildingWorkerLimits((char *) geb);
+	gm_SetBuildingWorkerLimits((char*) geb);
 	gm_GetBuildingTypeCategory((unsigned char) geb->type.c);
-	gm_InitBuildingStartingGoods((char *) geb);
-	return (char *) geb;
+	gm_InitBuildingStartingGoods((char*) geb);
+	return (char*) geb;
 }

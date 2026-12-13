@@ -48,143 +48,148 @@ void gm_CollectOccupancyStats(float* out)
 	char* rec;
 	char* ent;
 	char* pos;
-	unsigned char type; BUILDING_PROTOTYPE* proto;
-	int total;
-	int slot0_count;
-	int slot1_count;
-	int sum_a;
-	int sum_b;
-	int sum_c;
-	int sum_d;
-	int slot0_e;
-	int slot1_e;
-	int x;
-	int y; int x2; int y2;
+	unsigned char type;
+	BUILDING_PROTOTYPE* proto;
+	int* oi;
 	int n;
 	int idx;
 	int limit;
-	int* oi;
 	int weight_a;
-	int weight_b;
-	float normalized;
-	float accum;
-	float scale;
-	float cell;
-	float lit;
+	int total;
 	float f;
+	int sum_a;
+	int sum_b;
+	int sum_d;
+	int slot0_e;
+	int sum_c;
+	int weight_b;
+	float accum;
+	int slot1_count;
+	int slot0_count;
+	float cell;
 	int buf_a[12];
-	double w;
+	float scale;
+	float normalized;
+	float tmpd;
 
 	oi = (int*) out;
 	total = 0;
 	slot1_count = 0;
 	slot0_count = 0;
-	sum_a = 0;
-	sum_b = 0;
-	sum_c = 0;
-	sum_d = 0;
-	slot0_e = 0;
-	slot1_e = 0;
 	weight_a = 0;
+	sum_c = 0;
 	weight_b = 0;
+	cell = 0.0f;
 	accum = 0.0f;
 	gm_RebuildCrimeGrid();
-	rec = (char*) g_7f4e0c; do {
-		if (*(short*) (rec - 0x16c) == -1) {
-			continue;
-		}
-		if (*(unsigned char*) (rec - 0x16a) != 0
-		    && *(unsigned char*) (rec - 0x16a) != 1) {
-			continue;
-		}
-		total++;
-		ent = *(char**) rec;
-		if (ent != 0) {
-			proto = (BUILDING_PROTOTYPE*)lpGebaeudePROT; type = *(unsigned char*)ent;
-			pos = *(char**) (ent + 0x61); proto += type; slot0_count++;
-			if (pos != 0) {
-				type = proto->category;
-				if (!(type >= 0x0b && type <= 0x0d) && type != 0x10) {
-					if (gm_PosToStatsGrid(pos + 0x4c, &x, &y) != 0) {
-						idx = y + x * 8;
-						g_99ef94[idx * 6] = g_99ef94[idx * 6] + flt_1_0;
+	rec = (char*) 0x7f4e0c;
+	do {
+		if (*(short*) (rec - 0x16c) != -1) {
+			if (*(unsigned char*) (rec - 0x16a) == 0 || *(unsigned char*) (rec - 0x16a) == 1) {
+				ent = *(char**) rec;
+				total++;
+				if (ent != 0) {
+					proto = (BUILDING_PROTOTYPE*) lpGebaeudePROT;
+					type = *(unsigned char*) ent;
+					pos = *(char**) (ent + 0x61);
+					proto = &proto[type];
+					slot0_count++;
+					type = *(unsigned char*) proto;
+					if (pos != 0) {
+						int x;
+						int y;
+						if (!(type >= 0x0b && type <= 0x0d) && type != 0x10) {
+							if (gm_PosToStatsGrid(pos + 0x4c, &x, &y) != 0) {
+								idx = y + x * 8;
+								((float*) 0x99ef94)[idx * 6] = ((float*) 0x99ef94)[idx * 6] + flt_1_0;
+							}
+						}
+					}
+				}
+				ent = *(char**) (rec + 4);
+				if (ent != 0) {
+					proto = (BUILDING_PROTOTYPE*) lpGebaeudePROT;
+					type = *(unsigned char*) ent;
+					pos = *(char**) (ent + 0x61);
+					proto = &proto[type];
+					slot1_count++;
+					type = *(unsigned char*) proto;
+					if (pos != 0) {
+						int x2;
+						int y2;
+						if (!(type >= 0x0b && type <= 0x0d) && type != 0x10) {
+							if (gm_PosToStatsGrid(pos + 0x4c, &x2, &y2) != 0) {
+								idx = y2 + x2 * 8;
+								((float*) 0x99ef94)[idx * 6] = ((float*) 0x99ef94)[idx * 6] + flt_1_0;
+							}
+						}
 					}
 				}
 			}
 		}
-		ent = *(char**) (rec + 4);
-		if (ent != 0) {
-			proto = (BUILDING_PROTOTYPE*)lpGebaeudePROT; type = *(unsigned char*)ent;
-			pos = *(char**) (ent + 0x61); proto += type; slot1_count++;
-			if (pos != 0) {
-				type = proto->category;
-				if (!(type >= 0x0b && type <= 0x0d) && type != 0x10) {
-					if (gm_PosToStatsGrid(pos + 0x4c, &x2, &y2) != 0) {
-						idx = y2 + x2 * 8;
-						g_99ef94[idx * 6] = g_99ef94[idx * 6] + flt_1_0;
-					}
-				}
-			}
-		}
-	} while ((int) (rec += 0x21c) < ((int) g_entity_base + 0x16c));
-	rec = (char*)lpGebaeudeINST;
+		rec += 0x21c;
+	} while ((int) rec < 0x85a20c);
+	rec = (char*) lpGebaeudeINST;
+	sum_d = 0;
+	sum_a = 0;
+	slot0_e = 0;
+	sum_b = 0;
 	for (n = 0x100; n != 0; n--) {
-		type = *(unsigned char*) rec;
-		if (type > 0 && type < 0x44 && *(short*) (rec + 0x27) != -1) {
-			proto = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type]; weight_a = weight_a + *(gm_BuildingSlotLimits + type * 4);
-			weight_b = weight_b + *(gm_BuildingSlotLimits + type * 4 + 2);
-			sum_c = sum_c + *(gm_BuildingSlotLimits + type * 4 + 1);
-			if (*(gm_BuildingSlotLimits + type * 4 + 1) != 0) {
-				sum_a = sum_a
-				    + proto->level;
-				sum_b = sum_b
-				    + proto->level_limit;
+		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(short*) (rec + 0x27) != -1) {
+			idx = *(unsigned char*) rec;
+			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx];
+			weight_a = weight_a + *(((unsigned short*) 0x696178) + idx * 4);
+			weight_b = weight_b + *(((unsigned short*) 0x696178) + idx * 4 + 2);
+			sum_c = sum_c + *(((unsigned short*) 0x696178) + idx * 4 + 1);
+			if (*(((unsigned short*) 0x696178) + idx * 4 + 1) > 0) {
+				sum_a = sum_a + proto->level;
+				sum_b = sum_b + proto->level_limit;
 			}
-			if (*(gm_BuildingSlotLimits + type * 4 + 3) != 0) {
-				sum_d = sum_d
-				    + proto->level;
-				slot0_e = slot0_e
-				    + proto->level_limit;
+			if (*(((unsigned short*) 0x696178) + idx * 4 + 3) != 0) {
+				sum_d = sum_d + proto->level;
+				slot0_e = slot0_e + proto->level_limit;
 			}
 		}
 		rec += 0xa9;
 	}
-	limit = (int) g_696180 * 2;
+	limit = (*(int*) 0x696180 & 0xffff) * 2;
 	if (weight_a <= limit) {
 		weight_a = limit;
 	}
 	f = total;
+	out[5] =
+		((((double) sum_a / (double) sum_b) * ((double) sum_d / (double) slot0_e) + dbl_0_5) * (f / weight_a) *
+		 (double) sum_c);
 	oi[7] = weight_b;
 	oi[4] = total;
 	oi[8] = weight_a;
-	out[5] = ((((double) sum_a / (double) sum_b)
-	    * ((double) sum_d / (double) slot0_e) + dbl_0_5)
-	    * ((double) f / (double) weight_a) * (double) sum_c);
 	out[0] = gm_GetJusticeRating();
-	out[3] = flt_1_0 - (double) slot1_count / f;
-	out[1] = flt_1_0 - (double) slot0_count / f;
+	out[3] = flt_1_0 - (double) slot1_count / (double) f;
+	rec = (char*) 0x99ef90;
+	out[1] = flt_1_0 - (double) slot0_count / (double) f;
 	scale = flt_1_0 / (f + f);
-	for (rec = (char*) g_99ef90; rec < (char*) ADDR_99F590;) {
+	do {
 		for (n = 8; n != 0; n--) {
-			f = *(float*) rec;
-			if (!(f > flt_1_0)) {
-				f = flt_1_0;
+			if (cell < *(float*) (rec - 4)) {
+				cell = *(float*) (rec - 4);
 			}
-			*(float*) rec = f;
+			*(float*) rec = (*(float*) rec > flt_1_0) ? *(float*) rec : flt_1_0;
+			f = *(float*) rec;
 			normalized = scale * *(float*) (rec + 4);
 			*(float*) (rec + 4) = normalized;
-			accum = (*(float*) (rec - 4) / f) * normalized + accum;
 			rec += 0x18;
+			accum += (*(float*) (rec - 0x1c) / f) * normalized;
 		}
-	}
-	lit = gm_CalcWeightedLawFactor(buf_a);
-	w = gm_CalcLaw00And01Factor(buf_a);
-	out[2] = ((dbl_1_0_alt - ((double) lit * (double) flt_0_7
-	    + w * dbl_0_3)) * (double) accum);
-	f = flt_1_0 - out[2];
-	cell = f * out[0] * (flt_1_0 - out[1]) * (flt_1_0 - out[3]);
-	out[9] = (cell + cell + (f + out[0] + (flt_1_0 - out[1])
-	    + (flt_1_0 - out[3])) * flt_0_25) * flt_one_third;
+	} while ((int) rec < (int) ADDR_99F590);
+	tmpd = (double) gm_CalcWeightedLawFactor(buf_a);
+	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * dbl_0_3 + flt_0_7 * tmpd)) * (double) accum);
+	f = flt_1_0 - out[3];
+	scale = flt_1_0 - out[1];
+	cell = out[0];
+	normalized = flt_1_0 - out[2];
+	out[9] = ((((normalized + cell) + scale) + f) * flt_0_25 + ((normalized * cell) * scale) * f +
+			  ((normalized * cell) * scale) * f) *
+			 flt_one_third;
 }
 #if !defined(REBREW_GOLD)
 unsigned short gm_BuildingSlotLimits[1] = { 0 };
