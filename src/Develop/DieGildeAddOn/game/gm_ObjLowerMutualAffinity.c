@@ -14,7 +14,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x005d0dc0 */
 unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 {
-	unsigned int q[20];
+	int zero;
 	char buf[0x100];
 	char name[0x400];
 	unsigned short* firstTarget;
@@ -22,7 +22,7 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 	int effectDelta;
 	int secondId;
 	char kind;
-	int zero;
+	unsigned int q[20];
 
 	memset(&zero, 0, sizeof(zero));
 	if (*(char*) (actorRec + 2) == 6) {
@@ -30,18 +30,22 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 		memset(q + 7, 0xff, 0x20);
 		io_FormatTextBuffer(buf, 0x9c);
 		q[0] = zero;
-		q[1] = 0x400;
+		1 [q] = 0x400;
 		q[4] = 6;
 		*(__int64*) (q + 2) = gm_TargetPersonTypeMask;
-		firstTarget = d2_OpenTargetPicker(q, buf, zero, zero);
-		if (firstTarget == 0) {
-			return zero;
+		if (0) {
 		}
-		q[5] = 3;
-		*(unsigned short*) &q[7] = *firstTarget;
-		io_FormatTextBuffer(buf, 0x9e);
-		secondTarget = d2_OpenTargetPicker(q, buf, zero, zero);
-		if (secondTarget == 0) {
+		firstTarget = d2_OpenTargetPicker(q, buf, zero, zero);
+		if (firstTarget != 0) {
+			q[5] = 3;
+			*(unsigned short*) &7 [q] = *firstTarget;
+			io_FormatTextBuffer(buf, 0x9e);
+			secondTarget = d2_OpenTargetPicker(q, buf, zero, zero);
+			if (secondTarget == 0) {
+				return zero;
+			}
+		}
+		else {
 			return zero;
 		}
 	}
