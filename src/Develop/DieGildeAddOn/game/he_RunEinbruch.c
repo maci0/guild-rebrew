@@ -99,6 +99,7 @@ void he_RunEinbruch(char* e)
 	char* pc;
 	float fv;
 	int n;
+	int c0;
 	ENTITY_SLOT* o;
 	SEARCH s;
 	char b200[0x200];
@@ -117,7 +118,7 @@ void he_RunEinbruch(char* e)
 			return;
 		}
 		p = (int*) (e + 0x8c);
-		n = 8;
+		c0 = 8;
 		do {
 			if (*p != -1) {
 				o = gm_LookupEntityRecordById(*p);
@@ -128,7 +129,7 @@ void he_RunEinbruch(char* e)
 				}
 			}
 			p++;
-		} while (--n);
+		} while (--c0);
 		MSG_COPY(e + 0x52);
 		gm_AddTime(e + 0x52, 0, 4, 0);
 		((HE_ACTION_RECORD*) e)->f_70 = 1;
@@ -334,7 +335,7 @@ void he_RunEinbruch(char* e)
 			if (cnt2 != 0) {
 				n = cnt2->f_37;
 				fv = (float) n * 0.01;
-				if (fv < 0.001f) {
+				if (0.001f > fv) {
 					fv = 0.001f;
 				}
 			}
@@ -344,7 +345,7 @@ void he_RunEinbruch(char* e)
 			px = (char*) ((char*) &gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
 			num = gm_GetBuildingTechEffect((char*) pa, 7, 1);
 			*(float*) &num = (float) num * flt_0_01;
-			flag = gm_RandomFloat01() < (fv - *(float*) &num * dbl_0_35);
+			flag = (fv - *(float*) &num * dbl_0_35) > gm_RandomFloat01();
 		}
 		else {
 			flag = 0;
