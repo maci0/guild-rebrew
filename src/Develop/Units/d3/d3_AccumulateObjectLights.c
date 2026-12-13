@@ -21,20 +21,24 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 	char* ltBase;
 	float* face;
 	float falloff;
-	float intensity;
+	volatile float intensity;
 	float radiusSq;
 	float distSq;
 	float dot;
 	float att;
 	float invScale;
 	float minY;
-	int idx;
+	volatile int idx;
 	float vec[3];
 	float delta[3];
 	float mat[16];
 	float lt[3];
-	float accum[3];
+	volatile float accum[3];
 	float triNorm[3];
+	volatile float conv;
+	int* pIdx;
+	char** listPtr;
+	D3_LIGHT_ACCUM_QUERY* volatile vq;
 
 	mesh = *(int**) (o + 0x1cc);
 	if (mesh == 0) {
@@ -57,10 +61,13 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				distSq = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
 				if (distSq < radiusSq) {
 					d3_NormalizeVector(vec);
-					dot = vec[0] * vert[8] + vec[1] * vert[9] + vec[2] * vert[10];
+					dot = vec[2] * vert[10] + vec[1] * vert[9] + vec[0] * vert[8];
 					if (dot < 0.0) {
-						idx = (dot * -1023.0f);
-						att = (1.0f / (distSq * falloff)) * intensity * ((float*) 0xfb9940)[idx];
+						conv = dot * -1023.0f;
+						pIdx = (volatile int*) &idx;
+						*pIdx = conv;
+						att = (1.0f / (distSq * falloff)) * intensity;
+						att = att * ((float*) 0xfb9940)[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
@@ -70,7 +77,8 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 					}
 				}
 			}
-		} else {
+		}
+		else {
 			vert = (float*) mesh[0];
 			for (j = 0; j < mesh[2]; j++, vert += 20) {
 				vec[0] = vert[0] - *(float*) (light + 0x1d8);
@@ -98,7 +106,12 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 		return 1;
 	}
 	if (*(int*) (o + 0x220) == 1) {
-		d3_BuildViewMatrix(o, (*(unsigned char*) (o + 0x210) & 0x80) ? 0 : *(char**) 0xfc2dec, 1, mat);
+		d3_BuildViewMatrix(
+			o,
+			(char*) ((unsigned int) *(char**) 0xfc2dec & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
+			1,
+			mat
+		);
 		invScale = 20.0f / *(float*) (mesh[4] + 0x1d4);
 		minY = *(float*) (mesh[4] + 0x6c);
 		for (i = sunStart; i < q->count; i++) {
@@ -106,10 +119,15 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			if (*(int*) (light + 0x218) != 7) {
 				continue;
 			}
-			intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.01f;
-			lt[0] = *(float*) (*(char**) (light + 0x1e8) + 0x188);
-			lt[1] = *(float*) (*(char**) (light + 0x1e8) + 0x18c);
-			lt[2] = *(float*) (*(char**) (light + 0x1e8) + 0x190);
+			intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958);
+			ltBase = *(char**) (light + 0x1e8);
+			lt[0] = *(float*) (ltBase + 0x188);
+			intensity = intensity * *(float*) (light + 0x94);
+			ltBase = *(char**) (light + 0x1e8);
+			lt[1] = *(float*) (ltBase + 0x18c);
+			intensity = intensity * 0.01f;
+			ltBase = *(char**) (light + 0x1e8);
+			lt[2] = *(float*) (ltBase + 0x190);
 			vert = (float*) mesh[0] + 12;
 			for (j = 0; j < mesh[2]; j++, vert += 20) {
 				normSrc = *(float**) (vert + 6);
@@ -121,17 +139,23 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				delta[1] = mat[1] * vec[0] + mat[5] * vec[1] + mat[9] * vec[2];
 				delta[2] = mat[2] * vec[0] + mat[6] * vec[1] + mat[10] * vec[2];
 				d3_NormalizeVector(delta);
-				dot = delta[0] * lt[0] + delta[1] * lt[1] + delta[2] * lt[2];
+				dot = lt[2] * delta[2] + lt[1] * delta[1] + lt[0] * delta[0];
 				if (dot < 0.0) {
-					idx = (dot * -1023.0f);
+					conv = dot * -1023.0f;
+					pIdx = (volatile int*) &idx;
+					*pIdx = conv;
 					att = intensity * ((float*) 0xfb9940)[idx];
-					vert[0] += att * *(float*) (light + 0x5c);
-					vert[1] += att * *(float*) (light + 0x60);
-					vert[2] += att * *(float*) (light + 0x64);
+					delta[0] = att * *(float*) (light + 0x5c);
+					delta[1] = att * *(float*) (light + 0x60);
+					delta[2] = att * *(float*) (light + 0x64);
+					vert[0] += delta[0];
+					vert[1] += delta[1];
+					vert[2] += delta[2];
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		face = (float*) mesh[1];
 		for (j = 0; j < mesh[3]; j++, face += 10) {
 			d3_CalculateTriangleNormal(*(float**) face, *(float**) (face + 1), *(float**) (face + 2), triNorm);
@@ -143,13 +167,20 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				if (*(int*) (light + 0x218) == 7) {
 					ltBase = *(char**) (light + 0x1e8);
 					intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.001f;
-					dot = triNorm[0] * *(float*) (ltBase + 0x188) + triNorm[1] * *(float*) (ltBase + 0x18c) + triNorm[2] * *(float*) (ltBase + 0x190);
+					dot = triNorm[2] * *(float*) (ltBase + 0x190);
+					dot += triNorm[1] * *(float*) (ltBase + 0x18c);
+					dot += triNorm[0] * *(float*) (ltBase + 0x188);
 					if (dot < 0.0f) {
-						idx = (dot * -1023.0f);
+						conv = dot * -1023.0f;
+						pIdx = (volatile int*) &idx;
+						*pIdx = conv;
 						att = intensity * ((float*) 0xfb9940)[idx];
-						accum[0] += att * *(float*) (light + 0x5c);
-						accum[1] += att * *(float*) (light + 0x60);
-						accum[2] += att * *(float*) (light + 0x64);
+						delta[0] = att * *(float*) (light + 0x5c);
+						delta[1] = att * *(float*) (light + 0x60);
+						delta[2] = att * *(float*) (light + 0x64);
+						accum[0] += delta[0];
+						accum[1] += delta[1];
+						accum[2] += delta[2];
 					}
 				}
 			}

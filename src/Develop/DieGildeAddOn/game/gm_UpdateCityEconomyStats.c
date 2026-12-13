@@ -28,51 +28,48 @@ void gm_UpdateCityEconomyStats(char* a)
 	float f18;
 	char* rec;
 	int j;
-	unsigned char w;
+	int w;
 
 	count = 0;
 	sum = 0;
 	*(int*) ((char*) ECO_STATS_BASE + 0x00) = *(int*) (a + 0x00);
-	*(int*) ((char*) ECO_STATS_BASE + 0x04) = *(int*) (a + 0x04);
-	*(int*) ((char*) ECO_STATS_BASE + 0x08) = *(int*) (a + 0x08);
-	*(int*) ((char*) ECO_STATS_BASE + 0x0c) = *(int*) (a + 0x0c);
-	*(int*) ((char*) ECO_STATS_BASE + 0x10) = *(int*) (a + 0x10);
-	f14 = *(float*) (a + 0x14);
+	a += 0x2c;
+	*(int*) ((char*) ECO_STATS_BASE + 0x04) = *(int*) (a - 0x28);
+	*(int*) ((char*) ECO_STATS_BASE + 0x08) = *(int*) (a - 0x24);
+	*(int*) ((char*) ECO_STATS_BASE + 0x0c) = *(int*) (a - 0x20);
+	*(int*) ((char*) ECO_STATS_BASE + 0x10) = *(int*) (a - 0x1c);
+	f14 = *(float*) (a - 0x18);
 	*(float*) ((char*) ECO_STATS_BASE + 0x14) = f14;
-	f18 = *(float*) (a + 0x18);
+	f18 = *(float*) (a - 0x14);
 	*(float*) ((char*) ECO_STATS_BASE + 0x18) = f18;
-	*(int*) ((char*) ECO_STATS_BASE + 0x1c) = *(int*) (a + 0x1c);
-	*(int*) ((char*) ECO_STATS_BASE + 0x20) = *(int*) (a + 0x20);
-	*(int*) ((char*) ECO_STATS_BASE + 0x24) = *(int*) (a + 0x24);
-	*(int*) ECO_FIELD_EC14 = *(int*) (a + 0x28);
-	*(int*) (ECO_TIME_BASE + 0x00) = *(int*) (a + 0x2c);
-	*(int*) (ECO_TIME_BASE + 0x04) = *(int*) (a + 0x30);
-	*(int*) (ECO_TIME_BASE + 0x08) = *(int*) (a + 0x34);
-	*(unsigned short*) (ECO_TIME_BASE + 0x0c) = *(unsigned short*) (a + 0x38);
+	*(int*) ((char*) ECO_STATS_BASE + 0x1c) = *(int*) (a - 0x10);
+	*(int*) ((char*) ECO_STATS_BASE + 0x20) = *(int*) (a - 0x0c);
+	*(int*) ((char*) ECO_STATS_BASE + 0x24) = *(int*) (a - 0x08);
+	*(int*) ECO_FIELD_EC14 = *(int*) (a - 0x04);
+	*(int*) (ECO_TIME_BASE + 0x00) = *(int*) (a + 0x00);
+	*(int*) (ECO_TIME_BASE + 0x04) = *(int*) (a + 0x04);
+	*(int*) (ECO_TIME_BASE + 0x08) = *(int*) (a + 0x08);
+	*(unsigned short*) (ECO_TIME_BASE + 0x0c) = *(unsigned short*) (a + 0x0c);
+	for (j = 0; j < 5; j++) {
+		acc[j] = 0;
+	}
 	gm_CityPopulation = f18;
 	gm_TargetCityPopulation = f14;
-
-	acc[0] = 0;
-	acc[1] = 0;
-	acc[2] = 0;
-	acc[3] = 0;
-	acc[4] = 0;
-	for (rec = (char*) ECO_SLOT_START; (int) rec < (int) ECO_SLOT_END; rec += 0x21c) {
-		if (*(short*) (rec - 2) == -1) {
-			continue;
-		}
-		if (*(unsigned char*) rec >= 0xa) {
-			continue;
-		}
-		if (*(unsigned char*) (rec + 6) == 0) {
-			continue;
-		}
-		count++;
-		w = *(unsigned char*) (rec + 0xb);
-		sum += w;
-		sum += w * 4;
-		for (j = 0; j < 5; j++) {
-			acc[j] += *(unsigned char*) (rec + 0x7e + j);
+	for (rec = (char*) ECO_SLOT_START + 2; (int) rec < (int) ECO_SLOT_END; rec += 0x21c) {
+		if (*(unsigned short*) (rec - 4) != 0xffff) {
+			if (*(unsigned char*) (rec - 2) < 0xa) {
+				w = *(unsigned char*) (rec + 4);
+				if (w > 0) {
+					count++;
+					w = *(unsigned char*) (rec + 9);
+					j = 0;
+					sum += w;
+					sum += w * 4;
+					for (; j < 5; j++) {
+						acc[j] = acc[j] + *(unsigned char*) (rec + 0x7c + j);
+					}
+				}
+			}
 		}
 	}
 	for (j = 0; j < 5; j++) {

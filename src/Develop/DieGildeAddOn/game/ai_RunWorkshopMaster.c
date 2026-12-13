@@ -160,8 +160,10 @@ void ai_RunWorkshopMaster(Master47de* master)
 	char* slot;
 	char* type;
 	char* p;
-	void* rec;
 	void* stk;
+	void* rec;
+	void* obj;
+	int amt;
 	int order[0x20];
 	char msg[0x100];
 	int built;
@@ -172,7 +174,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 	int t;
 	int n;
 	int id;
-	int hour;
+	unsigned short hour;
 
 	e = (AI_MASTER_ENTITY*) master;
 	rec = gm_QueryEntities(*(int*) ((char*) e->root + 0x5d), 2, 6, 0, 0xff);
@@ -206,14 +208,11 @@ void ai_RunWorkshopMaster(Master47de* master)
 						ai_ProductionGoodsPlans[i].flags |= 8;
 						ai_PlanGoodIngredients(e, &ai_ProductionGoodsPlans[i]);
 						e->item = ai_ProductionGoodsPlans[i].goods_id;
-						found = 1;
+						goto after_start;
 					}
 					break;
 				}
 			}
-		}
-		if (found) {
-			goto after_start;
 		}
 		goto next_phase;
 	}
@@ -236,49 +235,51 @@ void ai_RunWorkshopMaster(Master47de* master)
 	}
 
 next_phase:
-	slot = slot_at(*(unsigned short*) ((char*) e->root + 0x27));
-	if (slot[2] == 6 && (id = hp_PickWeightedProdItem(e->root)) != 0) {
+	if (*(char*) ((char*) gm_EntitySlotTable + *(unsigned short*) ((char*) e->root + 0x27) * 0x21c + 2) == 6 &&
+		(id = hp_PickWeightedProdItem(e->root)) != 0) {
 		scan = ai_ProductionGoodsPlans;
-		while ((char*) scan < (char*) WORKSHOP_GOODS_END) {
+		i = 0;
+		do {
 			if (scan->goods_id == id) {
-				char* t2;
-				void* obj;
-				int amt;
-
-				if ((scan->flags & 0x400) == 0) {
-					t2 = type_entry(scan->goods_id);
-					if (!((*t2 == 0x17 || *t2 == 0x25) && scan->stock >= 5) &&
-						((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= scan->min_1 &&
-						((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= scan->min_2 &&
-						((OBJECT_PROTOTYPE*) t2)->value_036 <= scan->capacity) {
-						obj = gm_FindCityItemHolder(scan->goods_id);
-						if (obj != 0) {
-							amt = gm_eval_SlotVoll(obj, scan->goods_id, 1000000);
-							if (amt >= ((OBJECT_PROTOTYPE*) type_entry(scan->goods_id))->value_036 + scan->stock) {
-								if (ai_CanProduceGood(e, scan, 1) != 0) {
-									scan->flags |= 8;
-									ai_PlanGoodIngredients(e, scan);
-									e->item = scan->goods_id;
-									wsprintfA(msg, (char*) WORKSHOP_FMT_PRIMARY, type_entry(scan->goods_id) + 1);
-									goto after_start;
-								}
-								if (ai_CanProduceGood(e, scan, 0) != 0) {
-									scan->flags |= 8;
-									ai_PlanGoodIngredients(e, scan);
-									e->item = scan->goods_id;
-									wsprintfA(msg, (char*) WORKSHOP_FMT_FALLBACK, type_entry(scan->goods_id) + 1);
-									goto after_start;
-								}
-							}
-						}
-					}
+				prod = &ai_ProductionGoodsPlans[i];
+				if (((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < prod->min_1) {
+					goto random_phase;
 				}
-				break;
+				if (((OBJECT_INSTANCE*) stk)->f_1c.u8[1] < prod->min_2) {
+					goto random_phase;
+				}
+				if (prod->capacity < ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036) {
+					goto random_phase;
+				}
+				obj = gm_FindCityItemHolder(prod->goods_id);
+				if (obj == 0) {
+					goto random_phase;
+				}
+				amt = gm_eval_SlotVoll(obj, prod->goods_id, 1000000);
+				if (amt < ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 + prod->stock) {
+					goto random_phase;
+				}
+				if (ai_CanProduceGood(e, prod, 1) == 0) {
+					if (ai_CanProduceGood(e, prod, 0) == 0) {
+						goto random_phase;
+					}
+					ai_PlanGoodIngredients(e, prod);
+					e->item = prod->goods_id;
+					wsprintfA(msg, (char*) WORKSHOP_FMT_PRIMARY, type_entry(prod->goods_id) + 1);
+					goto after_start;
+				}
+				prod->flags |= 8;
+				ai_PlanGoodIngredients(e, prod);
+				e->item = prod->goods_id;
+				wsprintfA(msg, (char*) WORKSHOP_FMT_FALLBACK, type_entry(prod->goods_id) + 1);
+				goto after_start;
 			}
 			scan = (PRODUCTION_GOODS_RECORD*) ((char*) scan + 0x58);
-		}
+			i++;
+		} while ((int) scan < (int) WORKSHOP_GOODS_END);
 	}
 
+random_phase:
 	for (i = 0; i < 0x20; i++) {
 		order[i] = i;
 	}
@@ -290,65 +291,81 @@ next_phase:
 	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		prod = &ai_ProductionGoodsPlans[order[i]];
-		if ((prod->flags & 0x400) == 0) {
-			char* t2;
-			void* obj;
-			int amt;
-
-			t2 = type_entry(prod->goods_id);
-			if (!((*t2 == 0x17 || *t2 == 0x25) && prod->stock >= 5) &&
-				((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= prod->min_1 &&
-				((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= prod->min_2 &&
-				((OBJECT_PROTOTYPE*) t2)->value_036 <= prod->capacity) {
-				obj = gm_FindCityItemHolder(prod->goods_id);
-				if (obj != 0) {
-					amt = gm_eval_SlotVoll(obj, prod->goods_id, 1000000);
-					if (amt >= ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 + prod->stock) {
-						if (ai_CanProduceGood(e, prod, 1) != 0) {
-							prod->flags |= 8;
-							ai_PlanGoodIngredients(e, prod);
-							e->item = prod->goods_id;
-							wsprintfA(msg, (char*) WORKSHOP_FMT_RANDOM_PRIMARY, type_entry(prod->goods_id) + 1);
-							goto after_start;
-						}
-					}
-				}
-			}
+		if ((ai_ProductionGoodsPlans[order[i]].flags & 0x400) != 0) {
+			continue;
 		}
+		if ((*(char*) type_entry(prod->goods_id) == 0x17 || *(char*) type_entry(prod->goods_id) == 0x25) &&
+			prod->stock >= 5) {
+			continue;
+		}
+		if (((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < prod->min_1) {
+			continue;
+		}
+		if (((OBJECT_INSTANCE*) stk)->f_1c.u8[1] < prod->min_2) {
+			continue;
+		}
+		if (prod->capacity < ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036) {
+			continue;
+		}
+		obj = gm_FindCityItemHolder(prod->goods_id);
+		if (obj == 0) {
+			continue;
+		}
+		amt = gm_eval_SlotVoll(obj, prod->goods_id, 1000000);
+		if (amt < ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 + prod->stock) {
+			continue;
+		}
+		if (ai_CanProduceGood(e, prod, 1) == 0) {
+			continue;
+		}
+		ai_ProductionGoodsPlans[order[i]].flags |= 8;
+		ai_PlanGoodIngredients(e, &ai_ProductionGoodsPlans[order[i]]);
+		e->item = ai_ProductionGoodsPlans[order[i]].goods_id;
+		wsprintfA(msg, (char*) WORKSHOP_FMT_RANDOM_PRIMARY, type_entry(ai_ProductionGoodsPlans[order[i]].goods_id) + 1);
+		goto after_start;
 	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		prod = &ai_ProductionGoodsPlans[order[i]];
-		if ((prod->flags & 0x400) == 0) {
-			char* t2;
-			void* obj;
-			int amt;
-
-			t2 = type_entry(prod->goods_id);
-			if (!((*t2 == 0x17 || *t2 == 0x25) && prod->stock >= 5) &&
-				((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= prod->min_1 &&
-				((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= prod->min_2 &&
-				((OBJECT_PROTOTYPE*) t2)->value_036 <= prod->capacity) {
-				obj = gm_FindCityItemHolder(prod->goods_id);
-				if (obj != 0) {
-					amt = gm_eval_SlotVoll(obj, prod->goods_id, 1000000);
-					if (amt >= ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 + prod->stock) {
-						if (ai_CanProduceGood(e, prod, 0) != 0) {
-							prod->flags |= 8;
-							ai_PlanGoodIngredients(e, prod);
-							e->item = prod->goods_id;
-							wsprintfA(msg, (char*) WORKSHOP_FMT_RANDOM_FALLBACK, type_entry(prod->goods_id) + 1);
-							goto after_start;
-						}
-					}
-				}
-			}
+		if ((ai_ProductionGoodsPlans[order[i]].flags & 0x400) != 0) {
+			continue;
+		}
+		if ((*(char*) type_entry(prod->goods_id) == 0x17 || *(char*) type_entry(prod->goods_id) == 0x25) &&
+			prod->stock >= 5) {
+			continue;
+		}
+		if (((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < prod->min_1) {
+			continue;
+		}
+		if (((OBJECT_INSTANCE*) stk)->f_1c.u8[1] < prod->min_2) {
+			continue;
+		}
+		if (prod->capacity < ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036) {
+			continue;
+		}
+		obj = gm_FindCityItemHolder(prod->goods_id);
+		if (obj == 0) {
+			continue;
+		}
+		amt = gm_eval_SlotVoll(obj, prod->goods_id, 1000000);
+		if (amt < ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 + prod->stock) {
+			continue;
+		}
+		if (ai_CanProduceGood(e, prod, 0) != 0) {
+			ai_PlanGoodIngredients(e, &ai_ProductionGoodsPlans[order[i]]);
+			e->item = ai_ProductionGoodsPlans[order[i]].goods_id;
+			wsprintfA(
+				msg,
+				(char*) WORKSHOP_FMT_RANDOM_FALLBACK,
+				type_entry(ai_ProductionGoodsPlans[order[i]].goods_id) + 1
+			);
+			goto after_start;
 		}
 	}
 	e->item = 0;
 
 after_start:
-	ai_RequestProductionGoods(rec);
-	ai_PlanResourceRestock(e, rec);
+	ai_RequestProductionGoods(stk);
+	ai_PlanResourceRestock(e, stk);
 
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		prod = &ai_ProductionGoodsPlans[i];
@@ -375,15 +392,16 @@ after_start:
 		}
 	}
 
+	i = 0;
 	if (ai_MeisterDebugState == e->root && ai_TrackedGoodPlanCount < 4) {
-		i = 0;
+		prod = ai_ProductionGoodsPlans;
 		do {
-			if (ai_ProductionGoodsCount <= i) {
+			if (i >= ai_ProductionGoodsCount) {
 				break;
 			}
-			memcpy((char*) WORKSHOP_GOODS_SNAPSHOT + ai_TrackedGoodPlanCount * 0x58, &ai_ProductionGoodsPlans[i], 0x58);
+			memcpy((char*) WORKSHOP_GOODS_SNAPSHOT + ai_TrackedGoodPlanCount * 0x58, prod, 0x58);
 			for (k = 0; k < 4; k++) {
-				id = *(int*) ((char*) &ai_ProductionGoodsPlans[i] + 4 + k * 4);
+				id = *(int*) ((char*) prod + 4 + k * 4);
 				if (id >= 0) {
 					memcpy(
 						(char*) WORKSHOP_RESOURCE_SNAPSHOT +
@@ -396,6 +414,7 @@ after_start:
 			}
 			ai_TrackedGoodPlanCount++;
 			i++;
+			prod = (PRODUCTION_GOODS_RECORD*) ((char*) prod + 0x58);
 		} while (ai_TrackedGoodPlanCount < 4);
 	}
 
@@ -455,26 +474,30 @@ after_start:
 		return;
 	}
 
+	plan.ent = (int) e;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		prod = &ai_ProductionGoodsPlans[i];
-		plan.ent = (int) e;
-		plan.entry = (int) prod;
-		if ((prod->flags & 0x10) != 0) {
-			if ((prod->flags & 0x400) == 0) {
+		if ((ai_ProductionGoodsPlans[i].flags & 0x10) != 0) {
+			if ((ai_ProductionGoodsPlans[i].flags & 0x400) == 0) {
 				continue;
 			}
 			plan.kind = 0x8c;
+			plan.entry = (int) &ai_ProductionGoodsPlans[i];
 			ai_DispatchMeisterAction(&plan);
 		}
-		else if ((prod->flags & 8) != 0) {
+		else if ((ai_ProductionGoodsPlans[i].flags & 8) != 0) {
 			plan.kind = 4;
+			plan.entry = (int) &ai_ProductionGoodsPlans[i];
 			ai_DispatchMeisterAction(&plan);
 		}
 		else {
 			continue;
 		}
 		if (ai_MeisterDebugState == e->root && ai_MeisterDebugProdCount < 4) {
-			memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58, prod, 0x58);
+			memcpy(
+				(char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58,
+				&ai_ProductionGoodsPlans[i],
+				0x58
+			);
 			ai_MeisterDebugProdCount++;
 		}
 	}
