@@ -93,29 +93,26 @@ void d3snd_PlayWorkerOrderVoice(void)
 		}
 		if (average >= 2) {
 			d3snd_PlaySoundEffect(loudId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+		}
+	}
+	else {
+		if (quietId == 0xffff) {
+		no_representative:
+			bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
+			d3snd_PlaySoundEffect(quietId = -5, bank, (char*) ADDR_68A958, -1);
 			return;
 		}
-		return;
-	}
-	if (quietId == 0xffff) {
-	no_representative:
-		bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
-		quietId = -5;
-		d3snd_PlaySoundEffect(quietId, bank, (char*) ADDR_68A958, -1);
-		return;
-	}
-	if (average == 0) {
-		bank = *(volatile int*) &d3snd_WorkerOrderSampleBank;
-		d3snd_PlaySoundEffect(quietId, bank, str_SCHLECHTE_GUNST, -1);
-		return;
-	}
-	if (average == 1) {
-		d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
-		return;
-	}
-	if (average >= 2) {
-		d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
-		return;
+		if (average == 0) {
+			d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
+			return;
+		}
+		if (average == 1) {
+			d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
+			return;
+		}
+		if (average >= 2) {
+			d3snd_PlaySoundEffect(quietId, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+		}
 	}
 	return;
 }
