@@ -24,8 +24,8 @@ int d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
 /* ADDRESS: GOLDDE 0x005ca8c0 */
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 {
-	float step;
 	float inv;
+	float step;
 	float f[3];
 	float q[3];
 	float m[3];
@@ -33,6 +33,8 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 	float t[3];
 	float pf[3];
 	float v[3];
+	float a[3];
+	float d[3];
 	float h;
 	int remain;
 	int n;
@@ -54,12 +56,12 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		obj->f_58.s32 = 0;
 		return 0;
 	}
-	f[0] = obj->f_50 * obj->f_40 * obj->f_40 * (obj->f_40 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f;
-	f[0] = f[0] * 0.5f;
+	f[0] =
+		(obj->f_50 * obj->f_40 * obj->f_40) * (obj->f_40 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * 0.5f;
 	f[1] =
 		((obj->f_44 > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * obj->f_44 * obj->f_44 * 0.5f;
-	f[2] = obj->f_50 * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * obj->f_48 * obj->f_48;
-	f[2] = f[2] * 0.5f;
+	f[2] =
+		(obj->f_50 * obj->f_48 * obj->f_48) * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * 0.5f;
 	n = 0;
 	while (n < remain) {
 		v[0] = obj->f_10;
@@ -68,9 +70,13 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
 		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
 		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
-		m[0] = (q[0] + f[0]) * inv;
-		m[1] = (q[1] + f[1]) * inv - step;
-		m[2] = (q[2] + f[2]) * inv;
+		m[0] = q[0] + f[0];
+		m[1] = q[1] + f[1];
+		m[2] = q[2] + f[2];
+		m[0] *= inv;
+		m[1] *= inv;
+		m[2] *= inv;
+		m[1] -= step;
 		v[0] += m[0];
 		v[1] += m[1];
 		v[2] += m[2];
@@ -82,26 +88,34 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		pf[2] = obj->f_38;
 		obj->f_60 = obj->f_60 + 1;
 		obj->f_64.s32 = obj->f_64.s32 + 1;
-		t[0] = (r[0] + f[0]) * inv;
-		t[1] = (r[1] + f[1]) * inv - step;
-		t[2] = (r[2] + f[2]) * inv;
-		obj->f_10 = (t[0] + m[0]) * 0.5f + obj->f_10;
-		v[0] = obj->f_10;
-		obj->f_14 = (t[1] + m[1]) * 0.5f + obj->f_14;
-		v[1] = obj->f_14;
-		obj->f_18 = (t[2] + m[2]) * 0.5f + obj->f_18;
-		v[2] = obj->f_18;
-		pf[0] += (v[0] * 39.37008f) * flt_inv_148;
-		pf[1] += (v[1] * 39.37008f) * flt_inv_148;
-		pf[2] += (v[2] * 39.37008f) * flt_inv_148;
-		nx = ox;
-		ny = oy;
+		t[0] = r[0] + f[0];
+		t[1] = r[1] + f[1];
+		t[2] = r[2] + f[2];
+		t[0] *= inv;
+		t[1] *= inv;
+		t[2] *= inv;
+		t[1] -= step;
+		a[0] = t[0] + m[0];
+		a[1] = t[1] + m[1];
+		a[2] = t[2] + m[2];
+		a[0] *= 0.5f;
+		a[1] *= 0.5f;
+		a[2] *= 0.5f;
+		obj->f_10 = a[0] + obj->f_10;
+		d[0] = obj->f_10;
+		obj->f_14 = a[1] + obj->f_14;
+		d[1] = obj->f_14;
+		obj->f_18 = a[2] + obj->f_18;
+		d[2] = obj->f_18;
+		pf[0] += (d[0] * 39.37008f) * flt_inv_148;
+		pf[1] += (d[1] * 39.37008f) * flt_inv_148;
+		pf[2] += (d[2] * 39.37008f) * flt_inv_148;
 		if (d3_TraceTerrainSegment(map, (float*) (((char*) obj) + 0x30), pf, ox, oy, &nx, &ny) != 0 &&
 			obj->f_64.u32 > 0x32) {
 			obj->f_30 = pf[0];
+			obj->f_5c = 2;
 			obj->f_34 = pf[1];
 			obj->f_38 = pf[2];
-			obj->f_5c = 2;
 			obj->f_58.f32 = (obj->f_18 * obj->f_18 + obj->f_14 * obj->f_14 + obj->f_10 * obj->f_10) * obj->f_54 * 0.5f;
 			return 0;
 		}
