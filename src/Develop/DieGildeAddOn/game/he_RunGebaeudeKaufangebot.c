@@ -61,8 +61,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
 		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (q == 0 || p == 0) {
-			he_FreeAction(e);
-			return;
+			goto offer_cleanup;
 		}
 		type = *(unsigned char*) (p->filter_25.u16 * 0x21c + (char*) gm_SlotTableKindView);
 		if (type == 6 || type == 7) {
@@ -78,46 +77,62 @@ void he_RunGebaeudeKaufangebot(char* e)
 		f = 15.0f;
 		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
 		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
-		rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8];
-		n = gm_CalculateGebaeudeValue((unsigned char *) p, (char) p->f_5c.u8);
-		if ((((BUILDING_PROTOTYPE*)rec)->category) == 2) {
-			unsigned char* v4;
-
-			v4 = OFFER_OWNER_BUILDING(p->filter_25.u16);
-			if (v4 != 0 && v4 == ((unsigned char *) p)) {
+		rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->type.u8];
+		n = gm_CalculateGebaeudeValue((unsigned char*) p, (char) p->f_5c.u8);
+		if ((((BUILDING_PROTOTYPE*) rec)->category) == 2) {
+			if (OFFER_OWNER_BUILDING(p->filter_25.u16) != 0 &&
+				OFFER_OWNER_BUILDING(p->filter_25.u16) == (unsigned char*) p) {
 				f = 5.0f;
-			} else if (v4 != 0 && *v4 < p->type.u8) {
+			}
+			else if (OFFER_OWNER_BUILDING(p->filter_25.u16) != 0 &&
+					 *OFFER_OWNER_BUILDING(p->filter_25.u16) < p->type.u8) {
 				f = 1.2f;
 			}
-		} else {
+		}
+		else {
 			k = 0;
-			ptype = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8].category;
-			c = *(unsigned short*) (p->filter_25.u16 * 0x21c + gm_EntitySlotTable);
-			if (gm_StartFilteredEntitySearch(2, 4, c, 5, ptype) != 0) {
+			rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->type.u8];
+			ptype = ((BUILDING_PROTOTYPE*) rec)->category;
+			if (gm_StartFilteredEntitySearch(
+					2,
+					4,
+					*(unsigned short*) (p->filter_25.u16 * 0x21c + gm_EntitySlotTable),
+					5,
+					ptype
+				) != 0) {
 				do {
 					k++;
 				} while (gm_FindNextFilteredEntity());
 			}
 			if (k <= 1) {
-				ptype = *(unsigned char*) (p->filter_25.u16 * 0x21c + (char*) gm_SlotTableKindView);
-				if (ptype == 6 || ptype == 7 || ptype == 5) {
+				type = *(unsigned char*) (p->filter_25.u16 * 0x21c + (char*) gm_SlotTableKindView);
+				if (type == 6 || type == 7 || type == 5) {
 					f = 8.0f;
-				} else {
+				}
+				else {
 					f = 1.6f;
 				}
-			} else {
+			}
+			else {
 				f = 1.6f;
 			}
 		}
-		if ((double)n * ((double)f * (dbl_1_5 - (double)gm_CalcEntityFavor(q->entity_index.u16, p->filter_25.u16, 1) * flt_0_01)) < (double) ((HE_ACTION_RECORD*) e)->f_b0) {
+		if ((double) f * (dbl_1_5 - (double) gm_CalcEntityFavor(q->entity_index.u16, p->filter_25.u16, 1) * flt_0_01) *
+				(double) n <
+			(double) ((HE_ACTION_RECORD*) e)->f_b0) {
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
-			cm_RequestTransferCurrencyNoKill(*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
-				q->entity_id.s32, gm_ActiveTownIndex, ((HE_ACTION_RECORD*) e)->f_b0);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
+				q->entity_id.s32,
+				gm_ActiveTownIndex,
+				((HE_ACTION_RECORD*) e)->f_b0
+			);
 			if (p->slot_index.s16 == p->filter_25.s16) {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
-			} else {
+			}
+			else {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, -1);
 			}
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 2);
@@ -129,6 +144,7 @@ void he_RunGebaeudeKaufangebot(char* e)
 		cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x200);
 		d2_CloseActionPopup(e);
 		he_FreeAction(e);
+	offer_cleanup:
 		he_FreeAction(e);
 		return;
 	case 1:
@@ -144,11 +160,16 @@ void he_RunGebaeudeKaufangebot(char* e)
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
-			cm_RequestTransferCurrencyNoKill(*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
-				q->entity_id.s32, gm_ActiveTownIndex, ((HE_ACTION_RECORD*) e)->f_b0);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
+				q->entity_id.s32,
+				gm_ActiveTownIndex,
+				((HE_ACTION_RECORD*) e)->f_b0
+			);
 			if (p->slot_index.s16 == p->filter_25.s16) {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
-			} else {
+			}
+			else {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, -1);
 			}
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 2);

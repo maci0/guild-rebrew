@@ -12,43 +12,45 @@
 /* ADDRESS: GOLD 0x0045a870 */
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 {
-	float *v0, *v1, *v2, *vertex;
-	int top, ymin, limit, i, source, t1, t2;
+	float *v0, *v1, *v2, *vertex, **vp;
+	int top, ymin, limit, i, j, k, m, source, t1, t2;
 	int upper1, lower1, upper2, lower2, y1, y2, start, flip, count;
 
-	v0 = ((float**) face)[0];
-	v1 = ((float**) face)[1];
 	v2 = ((float**) face)[2];
+	v1 = ((float**) face)[1];
 	ymin = size << 16;
-	limit = ymin - 1;
-	if ((v0[5] - v1[5]) * (v0[4] - v2[4]) > (v0[5] - v2[5]) * (v0[4] - v1[4])) {
-		for (i = 0; i < 3; i++) {
-			vertex = ((float**) face)[i];
-			X[i] = (int) (vertex[4] * 65536.0f);
-			Y[i] = (int) (vertex[5] * 65536.0f);
-			if (Y[i] > ymin) {
-				ymin = Y[i];
-				top = i;
+	limit = ymin;
+	top = depth;
+	v0 = ((float**) face)[0];
+	if ((v0[5] - v2[5]) * (v0[4] - v1[4]) < (v0[5] - v1[5]) * (v0[4] - v2[4])) {
+		if (!(face[0x26] & 4)) {
+			return;
+		}
+		for (j = 0; j < 3; j++) {
+			source = 2 - j;
+			vertex = ((float**) face)[source];
+			X[j] = (int) (vertex[4] * 65536.0f);
+			Y[j] = (int) (vertex[5] * 65536.0f);
+			if (Y[j] <= ymin) {
+				ymin = Y[j];
+				top = j;
 			}
 		}
 	}
 	else {
-		if (!(face[0x26] & 4)) {
-			return;
-		}
-		for (i = 0; i < 3; i++) {
-			source = 2 - i;
-			vertex = ((float**) face)[source];
-			X[i] = (int) (vertex[4] * 65536.0f);
-			Y[i] = (int) (vertex[5] * 65536.0f);
-			if (Y[i] > ymin) {
-				ymin = Y[i];
-				top = i;
+		vp = (float**) face;
+		for (k = 0; k < 3; k++) {
+			vertex = *vp++;
+			X[k] = (int) (vertex[4] * 65536.0f);
+			Y[k] = (int) (vertex[5] * 65536.0f);
+			if (Y[k] <= ymin) {
+				ymin = Y[k];
+				top = k;
 			}
 		}
 	}
-	for (i = 0; i < 3; i++) {
-		if (X[i] < 0 || X[i] > limit || Y[i] < 0 || Y[i] > limit) {
+	for (m = 0; m < 3; m++) {
+		if (X[m] < 0 || X[m] > limit - 1 || Y[m] < 0 || Y[m] > limit - 1) {
 			goto exit_func;
 		}
 	}
@@ -62,14 +64,14 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	else {
 		t2 = PREV(top);
 		if (Y[t2] == ymin) {
-			lower1 = PREV(t2);
 			upper1 = t2;
+			lower1 = PREV(t2);
 			upper2 = top;
 			lower2 = t1;
 		}
 		else {
-			upper1 = top;
 			lower1 = t2;
+			upper1 = top;
 			upper2 = top;
 			lower2 = t1;
 		}
@@ -83,32 +85,33 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	}
 	RIGHT(upper2, lower2);
 	start = (ymin + 65535) >> 16;
-	*(unsigned char*) 0xfb9268 = depth <= 8;
-	if (depth <= 8) {
-		*(unsigned char**) 0xfc2940 = *(unsigned char**) 0x1463590 + start * *(int*) 0x1463588;
+	t1 = depth <= 8;
+	*(unsigned char*) 0xfb9268 = t1;
+	if (t1) {
 		*(int*) 0xfe75ac = 1;
+		*(unsigned char**) 0xfc2940 = *(unsigned char**) 0x1463590 + start * *(int*) 0x1463588;
 	}
 	else {
-		*(unsigned short**) 0xfe73b0 = *(unsigned short**) 0x1463590 + start * *(int*) 0x14661a0;
 		*(int*) 0xfe75ac = 0xffff;
+		*(unsigned short**) 0xfe73b0 = *(unsigned short**) 0x1463590 + start * *(int*) 0x14661a0;
 	}
-	y1 = Y[lower1];
-	y2 = Y[lower2];
-	flip = y1 < y2;
-	count = ((flip ? y1 + 65535 : y2 + 65535) >> 16) - start;
+	flip = Y[lower1] < Y[lower2];
+	count = ((flip ? Y[lower1] + 65535 : Y[lower2] + 65535) >> 16) - start;
 	d3_FillFlatTriangleRows(count);
-	y1 = Y[lower1];
-	y2 = Y[lower2];
-	if (y1 == y2) {
+	if (Y[lower1] == Y[lower2]) {
 		goto exit_func;
 	}
 	if (flip) {
 		LEFT(lower1, lower2);
-		count = ((y2 + 65535) >> 16) - ((y1 + 65535) >> 16);
+		t1 = (Y[lower2] + 65535) >> 16;
+		t2 = (Y[lower1] + 65535) >> 16;
+		count = t1 - t2;
 	}
 	else {
 		RIGHT(lower2, lower1);
-		count = ((y1 + 65535) >> 16) - ((y2 + 65535) >> 16);
+		t1 = (Y[lower1] + 65535) >> 16;
+		t2 = (Y[lower2] + 65535) >> 16;
+		count = t1 - t2;
 	}
 	d3_FillFlatTriangleRows(count);
 exit_func:;

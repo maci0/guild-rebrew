@@ -17,8 +17,8 @@ void* memcpy(void* dst, const void* src, unsigned int n);
 int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 {
 	int level;
-	int count80;
 	int countC0;
+	int count80;
 	int i;
 	char* base;
 	char* list;
@@ -28,7 +28,7 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	char* found;
 	int tmp[11];
 	float point[3];
-	int map_x;
+	int map_y;
 	int entityId;
 	int status;
 	double ratio;
@@ -41,7 +41,8 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	list = cut_ActiveBattleContext;
 	if (teamPtr == (int) cut_CombatDefenderEntity) {
 		base = list + 0xc0;
-	} else {
+	}
+	else {
 		base = list + 0x80;
 	}
 	count80 = 0;
@@ -66,7 +67,8 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	}
 	if (teamPtr == (int) cut_CombatDefenderEntity) {
 		ratio = (double) countC0 / (double) count80;
-	} else {
+	}
+	else {
 		ratio = (double) count80 / (double) countC0;
 	}
 	if (ratio <= 0.5 && gm_RandomMod(0x64) > 0x14) {
@@ -102,25 +104,26 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			if (status == 0) {
 				continue;
 			}
-			targetPtr = (char*) status;
-			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
 			tmp[1] = 2;
-			tmp[5] = *(int*) (targetPtr + 4);
+			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
+			tmp[5] = *(int*) (status + 4);
 			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
-		} else {
+		}
+		else {
+			int scene;
+			int map_x;
 			float height;
+			scene = *(int*) (d3_ActiveScene + 0xb0);
 			targetPtr = d3_FindNearestEscapeNode(s);
 			d3_TransformPoint(targetPtr, targetPtr + 0x4c, point);
-			map_x = ctx;
-			status = d3sm_3D2SuperMap(*(int*) (d3_ActiveScene + 0xb0),
-			    point, &map_x, &countC0, &height);
+			status = d3sm_3D2SuperMap(scene, point, &map_x, &map_y, &height);
 			if (status != 0) {
 				continue;
 			}
 			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
-			tmp[1] = 3;
 			tmp[4] = map_x;
-			tmp[5] = countC0;
+			tmp[1] = 3;
+			tmp[5] = map_y;
 			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
 		}
 	}

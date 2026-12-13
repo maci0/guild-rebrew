@@ -103,6 +103,7 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	char* tbl;
 	D2_BOOK_RECORD* book;
 	char* r;
+	char* own;
 	char* src;
 	char* dst;
 	char c;
@@ -113,23 +114,24 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	int slot;
 	int ownerIdx;
 
-	t = *buildingRec;
 	f.sel.type = 0;
 	memset(&f.sel.a04, 0, 0x58);
-	f.v38 = 0;
+	f.v28 = 0;
+	t = *buildingRec;
 	tbl = (char*) *(unsigned int*) 0x7e3f30 + t;
-	f.v34 = -1;
-	f.v48 = -1;
-	f.v28 = -1;
-	f.v1c = -1;
-	f.v20 = -1;
-	f.v44 = -1;
+	f.v24 = -1;
+	f.v38 = -1;
 	f.v18 = -1;
-	f.v40 = -1;
+	f.v0c = -1;
+	f.v10 = -1;
+	f.v34 = -1;
+	f.v08 = -1;
+	f.v30 = -1;
 	f.v3c = -1;
-	f.row = tbl + t * 0x24c;
+	r = tbl + t * 0x24c;
+	f.row = r;
 
-	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
+	if (r[0] != 4 && r[0] != 0x13 && r[0] != 0x10) {
 		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cc04, 0x62cc18, 0x62cc2c, 0x62cc40);
 	}
 	else {
@@ -140,23 +142,24 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	d2_DispatchTutorialInput(0x21, (int) book, 0, 0);
 	gm_FormatEntityName(*(unsigned short*) (buildingRec + 0x27), 1, 2, f.txt7b0);
 	gm_FormatEntityName(*(unsigned short*) (buildingRec + 0x25), 1, 2, f.txt760);
-	r = (char*) gm_FindBuildingOwner(buildingRec);
-	if (r == 0) {
+	own = (char*) gm_FindBuildingOwner(buildingRec);
+	if (own == 0) {
 		src = *(char**) 0x1440ac8;
 		dst = f.txt204;
+		t = (int) dst - (int) src;
 		do {
-			c = *src++;
-			*dst++ = c;
+			c = *src;
+			*(char*) (t + (int) src) = c;
+			src++;
 		} while (c != 0);
 	}
 	else {
-		ownerIdx = ((ENTITY_SLOT*) r)->entity_index.u16;
-		gm_FormatEntityName(ownerIdx, 1, 1, f.txt204);
+		gm_FormatEntityName(*(unsigned short*) own, 1, 1, f.txt204);
 	}
 	d2_SetForm(book->f_228, 3);
 	f.v40 = d2_GetWindowListItem(book->f_228, 3, 2);
 	d2_SetElementValue(f.v40, 0x32, 0x96, *(int*) (buildingRec + 0x3d));
-	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
+	if (r[0] != 4 && r[0] != 0x13 && r[0] != 0x10) {
 		f.v44 = d2_GetWindowListItem(book->f_228, 3, 3);
 		d2_SetElementValue(f.v44, 0, 4, *(int*) (buildingRec + 0x41));
 		d2_SetElementPipeStrings(
@@ -174,24 +177,26 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	io_AppendText(0x62cbe0);
 	f.msg.f0c = d2_GetWindowListItem(book->f_228, 3, io_AppendText(0x1a20));
 
-	if (f.row[0] != 5 && f.row[0] != 9) {
+	if (r[0] != 5 && r[0] != 9) {
+		(void) own;
 		d2_SetForm(book->f_228, 3);
 		d2_DispatchTutorialInput(0x20, 0, 0, 0);
 	}
 
 	f.v30 = 0;
 	for (i = 0; i < 4; i++) {
+		d2_SetForm(*(int*) ((char*) book + 0x228 + i * 4), 1);
+		io_AppendText(0x1a1d);
 		if (i == 0) {
 			d2_SetForm(book->f_228, 5);
 		}
 		else {
-			d2_SetForm(book->f_228, 4);
+			d2_SetForm(*(int*) ((char*) book + 0x228 + i * 4), 4);
 		}
-		io_AppendText(0x1a1d);
-		io_AppendText(0x1a37, i);
+		io_AppendText(0x1a37, i + 1);
 	}
 
-	if (f.row[0] == 4 || f.row[0] == 0x13 || f.row[0] == 0x10) {
+	if (r[0] == 4 || r[0] == 0x13 || r[0] == 0x10) {
 		item = d2_GetWindowListItem(book->f_228, 3, 3);
 		slot = d2_GetWindowListItem(book->f_228, 3, 1);
 		d2_SetElementValue(item, 0, 0, 0);
@@ -202,19 +207,7 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	d2_SetForm(book->f_228, 3);
 	for (i = 0; i < 12; i++) {
 		f.rows[i].type = 0;
-		f.rows[i].a04 = 0;
-		f.rows[i].a08 = 0;
-		f.rows[i].a0c = 0;
-		f.rows[i].a10 = 0;
-		f.rows[i].a12 = 0;
-		f.rows[i].a14 = 0;
-		f.rows[i].a18 = 0;
-		f.rows[i].a1c = 0;
-		f.rows[i].a1e = 0;
-		f.rows[i].a20 = 0;
-		f.rows[i].a24 = 0;
-		f.rows[i].a3c = 0;
-		f.rows[i].a58 = 0;
+		f.rows[i].a04 = -1;
 	}
 
 	f.v30 = 1;

@@ -10,30 +10,30 @@ int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int
 	unsigned int kind;
 	char buf[128];
 
-	savedPitch = d2_RenderSurfaceWidth;
 	if (bank == 0) {
 		return 0;
 	}
-	if ((unsigned short) (frameIdx & 0xff) > *(unsigned short*) ((char*) bank + 0x2a)) {
+	if ((unsigned short) (unsigned char) frameIdx > *(unsigned short*) ((char*) bank + 0x2a)) {
 		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, (char*) bank + 10);
 		return 0;
 	}
 	entry = *(int*) ((char*) bank + (frameIdx & 0xff) * 4 + 0x45) + (int) bank;
-	if (shp_SuppressDraw != 0) {
-		return 1;
+	if (shp_SuppressDraw == 0) {
+		savedPitch = d2_RenderSurfaceWidth;
+		d2_RenderSurfaceWidth = ((int*) surf)[4];
+		kind = (unsigned char) *(char*) (entry + 0xc);
+		switch (kind) {
+		case 0:
+			return 0;
+		case 1:
+			(*(void (*)(int, int, void*, int)) 0x47b8f0)(x, y, surf, entry);
+			break;
+		case 2:
+			break;
+		default:
+			d2_RenderSurfaceWidth = savedPitch;
+			return 1;
+		}
 	}
-	d2_RenderSurfaceWidth = ((int*) surf)[4];
-	kind = (unsigned char) *(char*) (entry + 0xc);
-	switch (kind) {
-	case 0:
-		return 0;
-	case 1:
-		((void (*)(int, int, void*, int)) 0x47b8f0)(x, y, surf, entry);
-		return 1;
-	case 2:
-		return 1;
-	default:
-		d2_RenderSurfaceWidth = savedPitch;
-		return 1;
-	}
+	return 1;
 }
