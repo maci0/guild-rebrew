@@ -28,48 +28,36 @@ struct IDev {
 void d3_NormalizeVector(float* v);
 void d3_SetRenderMaterialState(int, int, int, int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x439230: addresses read from its body (D18) */
-#define ADDR_1042160 0xfe7470
-#define ADDR_6B86C8 0x6619e8
-#define ADDR_67BBE4 0x62649c
-#else
-#define ADDR_1042160 0x1042160
-#define ADDR_6B86C8 0x6b86c8
-#define ADDR_67BBE4 0x67bbe4
-#endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x439230: paired native operands (D18) */
-#define ADDR_6628A4 0x6157c4
-#define ADDR_662D40 0x615c40
-#define ADDR_662D44 0x615c44
-#define ADDR_662D48 0x615c48
-#define ADDR_67BBDC 0x626494
-#define ADDR_67BBE0 0x626498
-#define ADDR_6B5DE0 0x65f100
-#define ADDR_6B86C4 0x6619e4
-#define ADDR_6B86CC 0x6619ec
-#define ADDR_1042164 0xfe7474
-#define ADDR_1042168 0xfe7478
-#define ADDR_1042A04 0xfe7904
-#define ADDR_1042A08 0xfe7908
-#define ADDR_10432A8 0xfe81a8
-#define ADDR_1052BAC 0xff7aac
-#else
-#define ADDR_6628A4 0x6628a4
-#define ADDR_662D40 0x662d40
-#define ADDR_662D44 0x662d44
-#define ADDR_662D48 0x662d48
-#define ADDR_67BBDC 0x67bbdc
-#define ADDR_67BBE0 0x67bbe0
-#define ADDR_6B5DE0 0x6b5de0
-#define ADDR_6B86C4 0x6b86c4
-#define ADDR_6B86CC 0x6b86cc
-#define ADDR_1042164 0x1042164
-#define ADDR_1042168 0x1042168
-#define ADDR_1042A04 0x1042a04
-#define ADDR_1042A08 0x1042a08
-#define ADDR_10432A8 0x10432a8
-#define ADDR_1052BAC 0x1052bac
-#endif
+extern float d3_FloorCellAxisZ[3];
+extern float flt_255_0;
+extern float d3_UnitAxisVectors[3];
+extern float d3_SceneAmbientColor[3];
+extern float d3_SceneAmbientColorG;
+extern float d3_SceneAmbientColorB;
+extern void* d3_Direct3DDevice8;
+extern float d3_SceneLightingVec[3];
+extern int d3_FrameVertexCount;
+extern int d3_RenderedFaceCount;
+extern int d3_FrameFaceCount;
+extern int d3_RenderedVertexCount;
+#define ADDR_1042160 ((int) d3_FloorCellAxisZ)
+#define ADDR_1042164 ((int) &d3_FloorCellAxisZ[1])
+#define ADDR_1042168 ((int) &d3_FloorCellAxisZ[2])
+#define ADDR_6628A4 ((int) &flt_255_0)
+#define ADDR_662D40 ((int) d3_UnitAxisVectors)
+#define ADDR_662D44 ((int) &d3_UnitAxisVectors[1])
+#define ADDR_662D48 ((int) &d3_UnitAxisVectors[2])
+#define ADDR_67BBDC ((int) d3_SceneAmbientColor)
+#define ADDR_67BBE0 ((int) &d3_SceneAmbientColorG)
+#define ADDR_67BBE4 ((int) &d3_SceneAmbientColorB)
+#define ADDR_6B5DE0 ((int) &d3_Direct3DDevice8)
+#define ADDR_6B86C4 ((int) d3_SceneLightingVec)
+#define ADDR_6B86C8 ((int) &d3_SceneLightingVec[1])
+#define ADDR_6B86CC ((int) &d3_SceneLightingVec[2])
+#define ADDR_1042A04 ((int) &d3_FrameVertexCount)
+#define ADDR_1042A08 ((int) &d3_RenderedFaceCount)
+#define ADDR_10432A8 ((int) &d3_FrameFaceCount)
+#define ADDR_1052BAC ((int) &d3_RenderedVertexCount)
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDE 0x00439230 */
 void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)

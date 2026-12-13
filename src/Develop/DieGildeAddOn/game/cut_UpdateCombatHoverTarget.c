@@ -54,7 +54,7 @@ void cut_UpdateCombatHoverTarget(void)
 			if ((d3sm_RaycastScreenPoint(sceneObj, *&io_ActiveCursorX + 0x1a, *&io_ActiveCursorY + 0x1a, &x, &y) & 0xff
 				) != 0xffffffff) {
 				d3_GridPointToWorld(sceneObj, x, y, buf);
-				buf[1] = buf[1] + *(float*) ADDR_6640CC;
+				buf[1] += 10.0f;
 				d2_CursorStateId = 0;
 			}
 		}

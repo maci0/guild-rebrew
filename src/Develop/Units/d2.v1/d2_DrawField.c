@@ -79,29 +79,26 @@ void d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
 void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x45a0d0: paired native operands (D18) */
-#define ADDR_6629C8 0x6158e8
-#define ADDR_662A20 0x615940
-#define ADDR_662C38 0x615b38
-#define ADDR_664060 0x616f60
-#define ADDR_67D43C 0x627c44
-#define ADDR_67D444 0x627c4c
-#define ADDR_67D448 0x627c50
-#define ADDR_67D454 0x627c5c
-#define ADDR_67D45C 0x627c64
-#define ADDR_67D464 0x627c6c
-#else
-#define ADDR_6629C8 0x6629c8
-#define ADDR_662A20 0x662a20
-#define ADDR_662C38 0x662c38
-#define ADDR_664060 0x664060
-#define ADDR_67D43C 0x67d43c
-#define ADDR_67D444 0x67d444
-#define ADDR_67D448 0x67d448
-#define ADDR_67D454 0x67d454
-#define ADDR_67D45C 0x67d45c
-#define ADDR_67D464 0x67d464
-#endif
+extern double dbl_1_0_alt;
+extern double dbl_0_001;
+extern double dbl_100_0;
+extern double dbl_1e_6;
+extern char str_fmt_i_pct[];
+extern char str_fmt_i[];
+extern char str_0_ii_Stk[];
+extern char str_1f_t[];
+extern char str_1f_kg[];
+extern char str_li_g[];
+#define ADDR_6629C8 ((int) &dbl_1_0_alt)
+#define ADDR_662A20 ((int) &dbl_0_001)
+#define ADDR_662C38 ((int) &dbl_100_0)
+#define ADDR_664060 ((int) &dbl_1e_6)
+#define ADDR_67D43C ((int) str_fmt_i_pct)
+#define ADDR_67D444 ((int) str_fmt_i)
+#define ADDR_67D448 ((int) str_0_ii_Stk)
+#define ADDR_67D454 ((int) str_1f_t)
+#define ADDR_67D45C ((int) str_1f_kg)
+#define ADDR_67D464 ((int) str_li_g)
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDE 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */

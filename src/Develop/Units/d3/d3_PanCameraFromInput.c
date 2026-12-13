@@ -138,7 +138,7 @@ int d3_PanCameraFromInput(void)
 		if (*(float*) ADDR_77474C > -50.0) {
 			*(float*) ADDR_77474C = *(float*) ADDR_77474C - step;
 		}
-		if (*(float*) ADDR_774744 == 0.0f) {
+		if (0.0f == *(float*) ADDR_774744) {
 			*(float*) ADDR_774744 = 10.0f;
 		}
 		if (*(float*) ADDR_774744 < 50.0) {
@@ -225,7 +225,7 @@ xdamp:
 		if (*(float*) ADDR_77474C < 0.0f) {
 			*(float*) ADDR_77474C = 0.0f;
 		}
-	} else if (*(float*) ADDR_77474C < 0.0f) {
+	} else if (0.0f > *(float*) ADDR_77474C) {
 		*(float*) ADDR_77474C = *(float*) ADDR_77474C + step;
 		if (*(float*) ADDR_77474C > 0.0f) {
 			*(float*) ADDR_77474C = 0.0f;

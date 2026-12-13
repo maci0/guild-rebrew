@@ -319,8 +319,8 @@ void d2_ShowWirtshausDialog(void)
 											v2 = 0;
 											d2_SetForm(windowId, 4);
 											d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
-											io_AppendText((char*) (WIRT_EMPTY_TEXT));
 											v10 = v22;
+											io_AppendText((char*) (WIRT_EMPTY_TEXT));
 											v31 = 3;
 											do {
 												if (gm_IsDiceStageValid(&v14, v3, v10[1])) {

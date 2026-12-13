@@ -40,26 +40,20 @@ void FreeVideoListNode(char*);
 
 /* Creates the MOVIEWNDCLASS movie window for a file, opens the DirectShow
    filter graph on it and returns the movie client id, or 0 on failure. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41c0b0: addresses read from its body (D18) */
-#define ADDR_66F900 0x61cc70
-#define ADDR_66F920 0x61cc90
-#else
-#define ADDR_66F900 0x66f900
-#define ADDR_66F920 0x66f920
-#endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x41c0b0: paired native operands (D18) */
-#define ADDR_66F230 0x61cc60
-#define ADDR_66F910 0x61cc80
-#define ADDR_66F940 0x61cca0
-#define ADDR_66F960 0x61ccb0
-#define ADDR_6707A0 0x61ccc0
-#else
-#define ADDR_66F230 0x66f230
-#define ADDR_66F910 0x66f910
-#define ADDR_66F940 0x66f940
-#define ADDR_66F960 0x66f960
-#define ADDR_6707A0 0x6707a0
-#endif
+extern const GUID IID_IBasicVideo;
+extern const GUID IID_IBasicAudio;
+extern const GUID IID_IGraphBuilder;
+extern const GUID IID_IVideoWindow;
+extern const GUID IID_IMediaEventEx;
+extern const GUID IID_IMediaControl;
+extern const GUID CLSID_FilterGraph;
+#define ADDR_66F900 ((int) &IID_IBasicVideo)
+#define ADDR_66F920 ((int) &IID_IBasicAudio)
+#define ADDR_66F230 ((int) &IID_IGraphBuilder)
+#define ADDR_66F910 ((int) &IID_IVideoWindow)
+#define ADDR_66F940 ((int) &IID_IMediaEventEx)
+#define ADDR_66F960 ((int) &IID_IMediaControl)
+#define ADDR_6707A0 ((int) &CLSID_FilterGraph)
 /* ADDRESS: GOLDTL 0x0041e680 */
 /* ADDRESS: GOLDDE 0x0041c0b0 */
 int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int h, int flags)
