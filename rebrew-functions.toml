@@ -932242,14 +932242,15 @@ measured_at = "2026-12-12T00:56:26+00:00"
 
 ["GOLDTL.0x005c02a0"]
 size = 969
-updated_by = "rehome"
-updated_at = "2026-12-02T08:24:21+00:00"
+updated_by = "match"
+updated_at = "2026-12-13T10:43:11+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c"
 symbol = "_d2_RunPaymentTargetDialog"
 name = "d2_RunPaymentTargetDialog"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 95.904436
+blocker = "GA_CEILING: register-only byte delta (effective match), not byte-reproducible from portable C (compiler register allocation); GA exhausted 60 generations at best score 2900.00; run `rebrew prove` for PROVEN"
 
 ["GOLDTL.0x005c02a0".verification]
 source_hash = "708475321f5805797eab9027ce5a19e8c8b76b84c95a82d173c7760964be2e68"

@@ -29,17 +29,16 @@ int d3_UpdateMouseDragCamera(void)
 	int r;
 
 	r = 0;
-	mx = *(short*) io_PolledCursorState;
-	i = io_MiddleButtonHeld;
 	my = io_PolledCursorY;
-	if (i != 0 && *(int*) 0x774740 == 0) {
+	mx = *(short*) io_PolledCursorState;
+	if (io_MiddleButtonHeld != 0 && *(int*) 0x774740 == 0) {
 		*(int*) 0x774738 = mx;
 		*(int*) 0x774740 = 1;
 		*(int*) 0x77473c = my;
 	}
-	p = d3_ActiveCamera;
 	if (io_LeftButtonHeld != 0) {
-		if (p != 0 && i != 0) {
+		p = d3_ActiveCamera;
+		if (p != 0 && io_MiddleButtonHeld != 0) {
 			if (g_14cf70f != 0) {
 				d[0] = (float) ((int) my - *(int*) 0x77473c) * flt_0_0025 + *(float*) (p + 0x84);
 				*(float*) 0x7e26f0 = d[0];
@@ -73,23 +72,27 @@ int d3_UpdateMouseDragCamera(void)
 			r = 1;
 		}
 	}
-	if (i == 0 && *(int*) 0x774740 != 0) {
+	else {
+		p = d3_ActiveCamera;
+	}
+	if (io_MiddleButtonHeld == 0 && *(int*) 0x774740 != 0) {
 		*(int*) 0x774740 = 0;
 		return 0;
 	}
-	if (p != 0 && i != 0 && io_LeftButtonHeld == 0) {
+	if (p != 0 && io_MiddleButtonHeld != 0 && io_LeftButtonHeld == 0) {
 		p += 0x18c;
 		D3DXMatrixTranspose(m, (float*) p);
-		d[0] = ((int) *(short*) io_PolledCursorState - *(int*) 0x774738);
+		d[0] = (float) ((int) *(short*) io_PolledCursorState - *(int*) 0x774738);
 		d[1] = d[0] * 0.0f;
 		d[2] = d[0] * 0.0f;
-		v[0] = m[0] * d[0] + m[4] * d[1] + m[8] * d[2];
-		v[1] = m[1] * d[0] + m[5] * d[1] + m[9] * d[2];
-		v[2] = m[2] * d[0] + m[6] * d[1] + m[10] * d[2];
+		v[0] = m[8] * d[2] + m[4] * d[1] + m[0] * d[0];
+		v[1] = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
+		v[2] = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
 		if (g_14cf70f != 0) {
-			b[1] = ((double) (*(int*) 0x77473c - (int) io_PolledCursorY) * dbl_2_5);
-			b[2] = ((double) b[1] * 0.0);
-			b[0] = ((double) b[1] * 0.0);
+			sc = ((double) (*(int*) 0x77473c - (int) io_PolledCursorY) * dbl_2_5);
+			b[0] = ((double) sc * 0.0);
+			b[1] = (float) sc;
+			b[2] = ((double) sc * 0.0);
 			v[0] = v[0] + b[0];
 			v[1] = v[1] + b[1];
 			v[2] = v[2] + b[2];
@@ -134,10 +137,10 @@ int d3_UpdateMouseDragCamera(void)
 		*(int*) 0x773e08 = *(int*) &v[1];
 		*(int*) 0x773e0c = *(int*) &v[2];
 		*(int*) 0x773e04 = *(int*) v;
-		*(int*) 0x773e10 = *(int*) &v[3];
 		*(int*) 0x774738 = *(short*) io_PolledCursorState;
+		*(int*) 0x773e10 = *(int*) &v[3];
 		*(int*) 0x77473c = io_PolledCursorY;
-		return 1;
+		r = 1;
 	}
 	return r;
 }
