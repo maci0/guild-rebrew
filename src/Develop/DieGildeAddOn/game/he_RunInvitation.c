@@ -28,10 +28,10 @@ extern char str_NACHRICHTEN_HS_28[19];
 void he_RunInvitation(char* action)
 {
 	char text[512];
-	char* v10;
 	ENTITY_SLOT* v3;
-	char* v13;
 	char* v15;
+	char* v13;
+	char* v10;
 	int v11;
 	int v16;
 	int idx;
@@ -73,7 +73,7 @@ void he_RunInvitation(char* action)
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
+		v7 = (ENTITY_SLOT*) ((char*) gm_EntitySlotTable +
 							 (unsigned int) ((BUILDING_RECORD*) v10)->slot_index.u16 * 0x21c);
 		if (v7 == 0) {
 			if (*(int*) (action + 0x74)) {
@@ -92,7 +92,7 @@ void he_RunInvitation(char* action)
 			he_FreeAction(action);
 			return;
 		}
-		v7 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) ((HE_ACTION_RECORD*) v15)->house * 0x21c);
+		v7 = (ENTITY_SLOT*) ((char*) gm_EntitySlotTable + (unsigned int) ((HE_ACTION_RECORD*) v15)->house * 0x21c);
 		if (v7 == 0) {
 			if (*(int*) (action + 0x74)) {
 				d2_CloseActionPopup(action);
@@ -105,8 +105,8 @@ void he_RunInvitation(char* action)
 		he_FreeAction(action);
 		return;
 	}
-	v4 = *(char*) ((char*) &gm_SlotTableKindView + (unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c);
-	v3 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c);
+	v4 = *(char*) ((char*) gm_SlotTableKindView + (unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c);
+	v3 = (ENTITY_SLOT*) ((char*) gm_EntitySlotTable + (unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c);
 	if (v4 != 6 && v4 != 7) {
 		((HE_ACTION_RECORD*) action)->f_70 = 2;
 	}
@@ -132,9 +132,6 @@ void he_RunInvitation(char* action)
 				return;
 			}
 			io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
-			he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
-			he_FreeAction(action);
-			return;
 		}
 		v11 = -1;
 		if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
@@ -165,6 +162,7 @@ void he_RunInvitation(char* action)
 			return;
 		}
 		io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
+	post2:
 		he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 		he_FreeAction(action);
 		return;
@@ -230,6 +228,7 @@ void he_RunInvitation(char* action)
 				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
 		}
+	cleanup1:
 		d2_CloseActionPopup(action);
 		he_FreeAction(action);
 		return;
