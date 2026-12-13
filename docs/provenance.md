@@ -39901,3 +39901,7 @@ The maintainer requested a minor release. Main already contained the onboarding 
 The maintainer requested the merge of PR #30. Kept 14 non-overlapping function changes and retained the existing sitting, currency, and text-loading implementations. Carried over the single-provider zlib fix and the daily scaffold updates.
 
 Rebrew compiled and compared 36 affected bindings across three client editions with no measured verdict below its stored rank. All-target lint reported zero warnings and errors. The script suite passed 272 tests.
+
+## 2026-12-13 Release 1.50.0
+
+The maintainer requested a minor release after merging PR #30. Both English clients linked and the server matched the reference byte for byte. Updated the package and lockfile versions and refreshed the coverage graphs.
