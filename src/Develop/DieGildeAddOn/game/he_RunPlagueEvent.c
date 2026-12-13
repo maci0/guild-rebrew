@@ -45,7 +45,7 @@ void he_RunPlagueEvent(char* ev)
 	int slot_no;
 	int bit_lo;
 	int bit_hi;
-	unsigned char sel;
+	unsigned char* sel;
 	int left;
 	int i;
 	int n;
@@ -98,18 +98,16 @@ void he_RunPlagueEvent(char* ev)
 		n = 0x100;
 		do {
 			bit_hi = 0;
-			listp = (BUILDING_RECORD*) (lpGebaeudeINST + slot_no * 0xa9);
-			rec = listp;
-			sel = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[listp->type.u8].category;
+			rec = (BUILDING_RECORD*) (lpGebaeudeINST + slot_no * 0xa9);
+			sel = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec->type.u8].category;
 			bit_lo = 0;
-			if (sel > 0x1f) {
-				bit_hi = 1 << ((sel - 0x20) & 0x1f);
+			if (*sel > 0x1f) {
+				bit_hi = 1 << (*sel - 0x20);
 			}
 			else {
-				bit_lo = 1 << (sel & 0x1f);
+				bit_lo = 1 << *sel;
 			}
-			if (listp->slot_index.u16 != 0xffff
-				&& ((bit_lo & 0x807c4110) || (bit_hi & 1))) {
+			if (rec->slot_index.u16 != 0xffff && ((bit_lo & 0x807c4110) || (bit_hi & 1))) {
 				break;
 			}
 			rec = 0;
@@ -129,8 +127,7 @@ void he_RunPlagueEvent(char* ev)
 			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
 			if (p) {
 				cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
-				ch_StartMovement(*(unsigned int*) ((char*) p + 4),
-					rec->entity_id.u32, -1, 0, 1, s_6a5b84);
+				ch_StartMovement(*(unsigned int*) ((char*) p + 4), rec->entity_id.u32, -1, 0, 1, s_6a5b84);
 				count++;
 			}
 		}
@@ -155,17 +152,16 @@ void he_RunPlagueEvent(char* ev)
 			}
 		}
 		if (rec->slot_index.u16 != 0xffff) {
-			slot = (char*) g_slot_table
-				+ rec->slot_index.u16 * 0x21c;
-			found = 0;
+			slot = (char*) g_entity_base + rec->slot_index.u16 * 0x21c;
 			i = 0;
-			nent = 0;
+			left = 0;
+			found = 0;
 			best = 1000.0f;
 			for (n = 0; n < 16; n++) {
 				picks[n] = -1;
 			}
-			ent = (char*) g_slot_table + 0x16c;
-			left = 0;
+			nent = 0;
+			ent = (char*) g_entity_base + 0x16c;
 			do {
 				if (nent >= 16) {
 					break;
@@ -180,7 +176,7 @@ void he_RunPlagueEvent(char* ev)
 				}
 				ent += 0x21c;
 				i++;
-			} while ((int) ent < ((int) g_entity_base + 0x16c));
+			} while ((int) ent < (int) ((char*) g_entity_base + 0x5b56c));
 			if (nent == 0) {
 				goto after_scan;
 			}
@@ -189,13 +185,15 @@ void he_RunPlagueEvent(char* ev)
 				f = 1.0f;
 			}
 			f = f * nent;
-			if (!(f > 1.0f)) {
+			if (f >= 1.0f) {
+			}
+			else {
 				f = 1.0f;
 			}
 			count = f;
 			for (n = 0; n < count; n++) {
 				left = 1;
-				scores[n] = gm_ApplyPlagueInfection((char*) g_slot_table + picks[n] * 0x21c);
+				scores[n] = gm_ApplyPlagueInfection((char*) g_entity_base + picks[n] * 0x21c);
 			}
 			p = found;
 			if (found && !gm_RandomMod(8)) {
@@ -210,37 +208,41 @@ void he_RunPlagueEvent(char* ev)
 			}
 			for (n = 0; n < count; n++) {
 				if (scores[n] < g_6640b4) {
-					he_ResolveAccidentOutcome(ev, (char*) g_slot_table + picks[n] * 0x21c,
-						slot, (char*) rec, 1, scores[n]);
+					he_ResolveAccidentOutcome(
+						ev,
+						(char*) g_entity_base + picks[n] * 0x21c,
+						slot,
+						(char*) rec,
+						1,
+						scores[n]
+					);
 				}
 			}
 			if (best < g_6640b4) {
 				he_ResolveAccidentOutcome(ev, found, slot, (char*) rec, 1, best);
 			}
 		}
-after_scan:
-		state = ((HE_ACTION_RECORD*) ev)->f_ac.s32 - 1;
-		((HE_ACTION_RECORD*) ev)->f_ac.s32 = state;
-		if (state > 0) {
-			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
+	after_scan:
+		state = --((HE_ACTION_RECORD*) ev)->f_ac.s32;
+		if (state <= 0) {
+			gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
+			if (!rec) {
+				break;
+			}
+			count = 0;
+			for (i = 0; i < 4; i++) {
+				p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
+				if (p) {
+					cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
+					ch_StartMovement(*(unsigned int*) ((char*) p + 4), rec->entity_id.u32, -1, 0, 1, s_6a5b84);
+					count++;
+				}
+			}
+			gm_AddTime(ev + 0x52, 0, count > 0 ? 1 : 10, 0);
+			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);
 			return;
 		}
-		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
-		if (!rec) {
-			break;
-		}
-		count = 0;
-		for (i = 0; i < 4; i++) {
-			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
-			if (p) {
-				cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
-				ch_StartMovement(*(unsigned int*) ((char*) p + 4),
-					rec->entity_id.u32, -1, 0, 1, s_6a5b84);
-				count++;
-			}
-		}
-		gm_AddTime(ev + 0x52, 0, count > 0 ? 1 : 10, 0);
-		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);
+		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
 		return;
 	case 3:
 		gm_AddTime(ev + 0x52, 0, 5, 0);

@@ -132,8 +132,9 @@ void d2_RunStadtStatistikDialog(void)
 	d2_SetForm(dlg, 4);
 	cp = (char*) &colors[1];
 	row = 0;
-	for (i = 4; i < 0x9a; i += 0x1e) {
-		mask = (1 << row) & d2_CityStatsSeriesMask;
+	i = 4;
+	while (i < 0x9a) {
+		mask = (1 << row) & (unsigned short) *(int*) &d2_CityStatsSeriesMask;
 		mask = mask != 0;
 		n = d2_AddElementToWindow(5, i + 1, 2, d2_CurrentWindowId);
 		items[row] = n;
@@ -142,17 +143,20 @@ void d2_RunStadtStatistikDialog(void)
 		STATS_VALUE_05C = 1;
 		STATS_VALUE_058 = 1;
 		d2_CreateGuiWindow(n, mask);
-		*(char*) &r = cp[-1];
-		*(char*) &g = cp[0];
 		*(char*) &b = cp[1];
-		for (j = i + 5; j < i + 15; j++) {
-			d2_DrawLine(STATS_WINDOW_WIDTH - 1, j,
-				STATS_WINDOW_WIDTH - 0xb, j, r, g, b);
-		}
+		*(char*) &g = cp[0];
+		*(char*) &r = cp[-1];
+		j = i + 5;
+		do {
+			d2_DrawLine(STATS_WINDOW_WIDTH - 1, j, STATS_WINDOW_WIDTH - 0xb, j, r, g, b);
+			j++;
+		} while (j < i + 15);
+		i += 0x1e;
 		row++;
 		cp += 3;
 	}
-	d2_DialogButtonAction = -1; for (;;) {
+	d2_DialogButtonAction = -1;
+	for (;;) {
 		if (d2_DialogButtonAction != -1) {
 			d2_CityStatsSeriesMask = 0;
 			for (i = 0; i < 5; i++) {
