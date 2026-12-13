@@ -918612,7 +918612,7 @@ kind = "FUNCTION"
 ["GOLDTL.0x005dd3c0".binding_history.replacement]
 ["GOLDTL.0x004c59e0"]
 size = 50
-file = "src/Develop/DieGildeAddOn/command/cm_RequestAddCutsceneParticipant.c"
+file = "src/Develop/DieGildeAddOn/command/cm_scoped_cutscene.c"
 symbol = "_cm_RequestAddCutsceneParticipant"
 name = "cm_RequestAddCutsceneParticipant"
 kind = "FUNCTION"
@@ -928069,7 +928069,7 @@ measured_at = "2026-12-12T00:55:25+00:00"
 ["GOLDTL.0x004c59b0"]
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/command/cm_RequestCreateCutscene.c"
+file = "src/Develop/DieGildeAddOn/command/cm_scoped_cutscene.c"
 name = "cm_RequestCreateCutscene"
 symbol = "_cm_RequestCreateCutscene"
 updated_by = "rehome"
