@@ -39895,3 +39895,9 @@ The maintainer requested a minor release. Main already contained the onboarding 
 - Both English clients linked with their previous import sets. Both server DLLs matched their references byte for byte. Rebrew lint reported zero warnings and errors across all five targets. Regenerated all six coverage graphs. All 272 tests passed.
 - Rechecked the 557-byte GoldTL profession-change function and promoted its stale STUB to RELOC. The host Clang hooks were skipped after reproducing formatting and compiler-context failures on the base.
 - The maintainer waived this merge's 22 inherited checkpoint findings and four unmeasured rows after reproducing them on `59c1b3b53`. No stored verdict fell. The waiver applies to this merge.
+
+## 2026-12-13 Daily integration
+
+The maintainer requested the merge of PR #30. Kept 14 non-overlapping function changes and retained the existing sitting, currency, and text-loading implementations. Carried over the single-provider zlib fix and the daily scaffold updates.
+
+Rebrew compiled and compared 36 affected bindings across three client editions with no measured verdict below its stored rank. All-target lint reported zero warnings and errors. The script suite passed 272 tests.

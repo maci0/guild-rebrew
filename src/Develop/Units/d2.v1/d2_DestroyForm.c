@@ -3,7 +3,6 @@
 
 extern int d2_CloseWindow(int a1);
 extern int d2_ReleaseSurface(void* o);
-
 /* ADDRESS: GOLDTL 0x00471e30 */
 /* ADDRESS: GOLDDE 0x00465330 */
 void d2_DestroyForm(int dialogIndex)
@@ -19,11 +18,11 @@ void d2_DestroyForm(int dialogIndex)
 		}
 	}
 	base = &d2_Forms[dialogIndex];
-	if (d2_Forms[dialogIndex].used == 0) {
+	if (base->used == 0) {
 		return;
 	}
 	items = (int*) d2_FormPageWindows;
-	for (i = base->count - 1; i >= 0; i--) {
+	for (i = d2_Forms[dialogIndex].count - 1; i >= 0; i--) {
 		d2_CloseWindow(items[dialogIndex * 175 + i]);
 	}
 	slot = (int*) base->h;

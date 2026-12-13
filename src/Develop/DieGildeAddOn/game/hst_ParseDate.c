@@ -12,6 +12,7 @@ typedef struct Parts {
 	char a;
 	char b;
 	short year;
+	int extra[2];
 } Parts;
 
 /*
@@ -122,7 +123,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 		if (key < 0x4800) {
 			src = txt_TextEntries[key];
 			if (src == 0) {
-				break;
+				return 0;
 			}
 			if (strlen(src) > 0x17c0) {
 				break;
@@ -131,10 +132,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 		} else {
 			strcpy(buf, (char*) key);
 		}
-		if (strlen(buf) != 0xa) {
-			sprintf(buf, (char*) HST_DATE_DIAGNOSTIC, key - hst_HistoryTextBase);
-			break;
-		}
+		if (strlen(buf) == 0xa) {
 		copy0((char*) tmp, buf, 2);
 		a = atoi(tmp);
 		copy0((char*) tmp, buf + 3, 2);
@@ -230,6 +228,8 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 			}
 		}
 		return 1;
+		}
+		sprintf(buf, (char*) HST_DATE_DIAGNOSTIC, key - hst_HistoryTextBase);
 	} while (0);
 	return 0;
 #undef HST_DATE_DIAGNOSTIC

@@ -1,3 +1,4 @@
+extern int g_6b5cb0;
 #if defined(REBREW_GOLD)
 typedef struct DevData16 {
 	unsigned int ofs;
@@ -115,7 +116,6 @@ void io_PollKeyboardInput(void)
 	INPUT_DEVICE* dev;
 	int hr;
 	unsigned int ofs;
-	unsigned char cur;
 	unsigned char key;
 	int stamp;
 
@@ -143,24 +143,23 @@ void io_PollKeyboardInput(void)
 			((unsigned char*) IO_KEY_UP_ADDRESS)[ofs] = one;
 		}
 	} while (hr >= 0);
-	cur = io_LastKeyScancode;
-	if (cur != 0) {
-		key = cur;
+	if (io_LastKeyScancode != 0) {
 		stamp = tb_TimerTicks;
-		*(unsigned char*) IO_REPEAT_KEY_ADDRESS = key;
+		key = io_LastKeyScancode;
 		stamp = stamp + 9;
+		*(unsigned char*) &g_6b5cb0 = key;
 		io_RepeatKeyTick = stamp;
 	} else {
 		stamp = io_RepeatKeyTick;
-		key = *(unsigned char*) IO_REPEAT_KEY_ADDRESS;
+		key = *(unsigned char*) &g_6b5cb0;
 	}
 	if (key != 0) {
-		if (cur == 0 && ((unsigned char*) IO_KEY_DOWN_ADDRESS)[*(int*) IO_REPEAT_KEY_ADDRESS & 0xff] != 0 && (unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
+		if (io_LastKeyScancode == 0 && ((unsigned char*) IO_KEY_DOWN_ADDRESS)[g_6b5cb0 & 0xff] != 0 && (unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
 			io_LastKeyScancode = key;
 			io_RepeatKeyTick = tb_TimerTicks;
 		}
-		if (((unsigned char*) IO_KEY_DOWN_ADDRESS)[*(int*) IO_REPEAT_KEY_ADDRESS & 0xff] == 0) {
-			*(unsigned char*) IO_REPEAT_KEY_ADDRESS = 0;
+		if (((unsigned char*) IO_KEY_DOWN_ADDRESS)[g_6b5cb0 & 0xff] == 0) {
+			*(unsigned char*) &g_6b5cb0 = 0;
 			io_RepeatKeyTick = 0x4e729fff;
 		}
 	}
