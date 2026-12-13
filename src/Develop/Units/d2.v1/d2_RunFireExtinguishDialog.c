@@ -42,19 +42,19 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLDDE 0x005a6100 */
 void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 {
-	HE_ACTION_RECORD* ent;
 	int id;
 	int win;
 	int base;
+	HE_ACTION_RECORD* ent;
+	int n;
 	int h1;
 	int h2;
 	int h3;
 	int cur;
-	int n;
 	float p;
 
-	id = e->entity_id.s32;
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Brand_loeschen");
+	id = e->entity_id.s32;
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 1);
 	io_AppendText((char*) (0x17e4), e);
@@ -67,52 +67,58 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		cur = gm_SearchTable67(id);
-		if ((e->f_5a.u8[1] & 4) != 0 || cur == 0) {
+		if ((e->f_5a.u16 & 0x400) != 0 || cur == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		n = 1;
 		if (io_RightButtonReleased != 0) {
-			d2_DialogCloseRequested = 1;
+			d2_DialogCloseRequested = n;
 		}
 		if (d2_DialogButtonAction == FIRE_CONFIRM_ACTION) {
 			if (d2_CurrentElementId == h1) {
 				p = 0.2f;
-			} else if (d2_CurrentElementId == h2) {
+			}
+			else if (d2_CurrentElementId == h2) {
 				p = 0.5f;
 				n = 2;
-			} else if (d2_CurrentElementId == h3) {
+			}
+			else if (d2_CurrentElementId == h3) {
 				p = 0.8f;
 				n = 4;
-			} else {
+			}
+			else {
 				goto next;
 			}
-			if (d2_CheckActionBlocker(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n)) {
-				gm_ModifyHealth(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -n);
+			if (d2_CheckActionBlocker(((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), n)) {
+				gm_ModifyHealth(
+					*&((ENTITY_RECORD_VIEW*) ((char*) gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id,
+					-n
+				);
 				d2_SetFormVisibility(win, 0);
-				if (gm_RandomFloat01() < p) {
+				if ((float) gm_RandomFloat01() < p) {
 					ent = he_StartHandlungSearch(1, 0, 0x4f);
 					if (ent != 0) {
 						do {
 							if (ent->f_ac.s32 == e->entity_id.s32) {
 								ent->f_84 = cm_SendSetHE(-1, (int) ent);
 								d2_ShowModalMessageBox((*(int*) FIRE_SUCCESS_SLOT), 4);
-								goto done;
+								break;
 							}
 							ent = he_fn_Handlung();
 						} while (ent != 0);
 					}
-done:
 					d2_DialogCloseRequested = 1;
-					d2_SetFormVisibility(win, 1);
-				} else {
-					d2_ShowModalMessageBox((int) txt_TextEntries[0x17f8], 4);
-					d2_SetFormVisibility(win, 1);
 				}
+				else {
+					d2_ShowModalMessageBox(*(int*) ((char*) FIRE_SUCCESS_SLOT + 4), 4);
+				}
+				d2_SetFormVisibility(win, 1);
 			}
-		} else if (d2_DialogButtonAction == n) {
+		}
+		else if (d2_DialogButtonAction == n) {
 			d2_DialogCloseRequested = n;
 		}
-next:
+	next:
 		if (main_RunFrameLoop((void*) d2_RunFireExtinguishDialog, 0x677c7) == 0) {
 			break;
 		}

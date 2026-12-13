@@ -40,22 +40,22 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 		}
 		else {
 			for (p = (unsigned int*) node[0xf]; p != 0; p = (unsigned int*) p[1]) {
-				*((float*) (node + 4)) = (*((float*) (node + 4)) < *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90)))
+				*((float*) (node + 4)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90)) > *((float*) (node + 4)))
 											 ? *((float*) (node + 4))
 											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x90));
-				*((float*) (node + 5)) = (*((float*) (node + 5)) < *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94)))
+				*((float*) (node + 5)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94)) > *((float*) (node + 5)))
 											 ? *((float*) (node + 5))
 											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x94));
-				*((float*) (node + 6)) = (*((float*) (node + 6)) < *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98)))
+				*((float*) (node + 6)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98)) > *((float*) (node + 6)))
 											 ? *((float*) (node + 6))
 											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0x98));
-				*((float*) (node + 8)) = (*((float*) (node + 8)) > *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0)))
+				*((float*) (node + 8)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0)) < *((float*) (node + 8)))
 											 ? *((float*) (node + 8))
 											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa0));
-				*((float*) (node + 9)) = (*((float*) (node + 9)) > *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4)))
+				*((float*) (node + 9)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4)) < *((float*) (node + 9)))
 											 ? *((float*) (node + 9))
 											 : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa4));
-				*((float*) (node + 10)) = (*((float*) (node + 10)) > *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8)))
+				*((float*) (node + 10)) = (*((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8)) < *((float*) (node + 10)))
 											  ? *((float*) (node + 10))
 											  : *((float*) (*(unsigned int*) (*p + 0x1ec) + 0xa8));
 			}

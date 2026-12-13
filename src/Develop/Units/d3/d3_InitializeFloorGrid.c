@@ -9,14 +9,18 @@ void d3_RebuildFloorLightMask(char* floor);
 /* ADDRESS: GOLD 0x00441f50 */
 void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 {
-	unsigned int n;
-	char* chunk;
-	int i, j;
-	int count;
-	char* end;
+	volatile char* chunk;
+	volatile int j;
+	volatile int i;
+	volatile int count;
+	volatile char* end;
 	char* p;
-	unsigned int mask;
-	unsigned int geom;
+	unsigned int n;
+	char** ppchunk;
+	int* pj;
+	int* pi;
+	int* pcount;
+	char** pend;
 
 	floor->f_1c6c.c = 255;
 	n = floor->f_0.u32;
@@ -31,26 +35,27 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 		n = floor->f_0.u32;
 		floor->f_20.vp = m_alloc(n * n * 4, (char*) 0x5fbb24);
 	}
-	count = 0x64;
-	chunk = ((char*) floor) + 0xe0;
-	i = 8;
-	while (i != 0) {
-		j = 8;
+	ppchunk = &chunk;
+	pj = &j;
+	pi = &i;
+	pcount = &count;
+	pend = &end;
+	*pcount = 0x64;
+	p = ((char*) floor) + 0xe0;
+	*pi = 8;
+	do {
+		*ppchunk = p;
+		*pj = 8;
 		do {
-			p = chunk;
-			end = p + count;
-			mask = (unsigned int) p & 3;
-			count = count - mask;
-			if (count > 0) {
-				memset(p, 0, count);
-			}
-			geom = floor->f_4.u32;
-			d3_InitFloorChunkGeometry(p, geom, (floor->f_1c71 & 15));
-			chunk = p + 0x64;
-			--j;
-		} while (j != 0);
-		--i;
-	}
+			*pend = p;
+			memset(*pend, 0, *pcount);
+			d3_InitFloorChunkGeometry(p, floor->f_4.u32, (floor->f_1c71 & 15));
+			*ppchunk += 0x64;
+			--*pj;
+			p = *ppchunk;
+		} while (*pj != 0);
+		--*pi;
+	} while (*pi != 0);
 	d3_BuildFloorGeometry((int*) floor);
 	d3_RebuildFloorLightMask((char*) floor);
 	floor->f_1c70.c |= 1;
