@@ -9,14 +9,18 @@ cmake_policy(SET CMP0091 NEW)
 set(ENV{LC_ALL} "C")
 set(ENV{TZ} "UTC")
 set(ENV{PYTHONHASHSEED} "0")
+# CMake identifies the compiler before it installs the untimed launcher.
+set(_rebrew_configure_epoch "$ENV{SOURCE_DATE_EPOCH}")
+unset(ENV{SOURCE_DATE_EPOCH})
+project(rebrew C)
+set(ENV{SOURCE_DATE_EPOCH} "${_rebrew_configure_epoch}")
+
 # Default epoch for steps that support SOURCE_DATE_EPOCH.
 if(NOT DEFINED ENV{SOURCE_DATE_EPOCH} OR "$ENV{SOURCE_DATE_EPOCH}" STREQUAL "")
   set(ENV{SOURCE_DATE_EPOCH} "0")
 elseif(NOT "$ENV{SOURCE_DATE_EPOCH}" MATCHES "^[0-9]+$")
   message(FATAL_ERROR "SOURCE_DATE_EPOCH must be a non-negative integer, got '$ENV{SOURCE_DATE_EPOCH}'")
 endif()
-
-project(rebrew C)
 
 include("${PROJECT_SOURCE_DIR}/cmake/verify-sdk-inputs.cmake")
 

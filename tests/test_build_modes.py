@@ -1123,6 +1123,9 @@ def test_sdk_inputs_verified_at_configure() -> None:
 def test_source_date_epoch_default_pinned() -> None:
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert 'set(ENV{SOURCE_DATE_EPOCH} "0")' in cmake
+    compiler_probe = cmake.index("project(rebrew C)")
+    assert cmake.index("unset(ENV{SOURCE_DATE_EPOCH})") < compiler_probe
+    assert compiler_probe < cmake.index('set(ENV{SOURCE_DATE_EPOCH} "${_rebrew_configure_epoch}")')
     # The compile launcher must unset SOURCE_DATE_EPOCH itself: pinned
     # rebrew rejects it with the wibo runner, so an inherited host/outer
     # value would fail every compile instead of stamping objects.

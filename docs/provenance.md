@@ -39929,3 +39929,9 @@ The maintainer requested a Rebrew release for the unshare Wine overlay fix. Upda
 ## 2026-12-14 Rebrew 6.155.0
 
 The maintainer requested the latest Rebrew release on main. Rebrew 6.155.0 adds `rebrew metadata checkpoint --timeout` and writes the GA ceiling blocker under the run target's module instead of a twin module at the same address. Updated the package pins and lockfile from 6.154.2. `rebrew --version` reports 6.155.0 and all 273 script tests passed. The full project gate runs on the matchclimb fleet branches built on this commit.
+
+## 2026-12-14 Rebrew 6.155.0 integration
+
+Merged the fleet release pin on top of current main. A clean Wibo configure now identifies the compiler with its clock unset. Refreshed four original-assembly records after reviewing the surrounding C changes and retaining their native evidence.
+
+The Gold link exposed undefined raster globals already referenced by main. Restored the documented Gold addresses and kept descriptive names. Rebrew measures the same SIZE_MISMATCH status, with 57 positional matches versus 54 on main and a 796-byte body versus 804 against the 808-byte reference.
