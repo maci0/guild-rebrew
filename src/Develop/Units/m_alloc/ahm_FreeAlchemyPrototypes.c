@@ -9,8 +9,9 @@ extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 void m_FreeTracked(int);
 
-/* ADDRESS: GOLDDE 0x004da130 */
 /* ADDRESS: GOLD 0x004ebf60 */
+/* ADDRESS: GOLDTL 0x004edce0 */
+/* ADDRESS: GOLDDE 0x004da130 */
 void ahm_FreeAlchemyPrototypes(void)
 {
 	if (ahm_PlayerPrototypes != 0) {

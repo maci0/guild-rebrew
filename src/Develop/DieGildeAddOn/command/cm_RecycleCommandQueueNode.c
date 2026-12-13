@@ -3,6 +3,8 @@
 extern char* cm_CommandQueueFreeHead;
 extern char* cm_CommandQueueHead;
 
+/* ADDRESS: GOLD 0x004c4130 */
+/* ADDRESS: GOLDTL 0x004c4aa0 */
 /* ADDRESS: GOLDDE 0x004b24b0 */
 void cm_RecycleCommandQueueNode(char* node)
 {

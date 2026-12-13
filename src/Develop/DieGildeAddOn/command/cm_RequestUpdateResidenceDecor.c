@@ -3,6 +3,8 @@
 
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c5870 */
+/* ADDRESS: GOLDTL 0x004c6330 */
 /* ADDRESS: GOLDDE 0x004b3bf0 */
 void cm_RequestUpdateResidenceDecor(int entityId)
 {

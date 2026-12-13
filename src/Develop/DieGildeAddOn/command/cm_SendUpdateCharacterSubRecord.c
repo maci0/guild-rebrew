@@ -4,6 +4,7 @@
 
 int cm_EnqueueClientPacket(char*);
 
+/* ADDRESS: GOLDTL 0x004c6700 */
 int cm_SendUpdateCharacterSubRecord(char* e)
 {
 	char tmp[2][2];

@@ -14,6 +14,8 @@ extern int d2_SelectionPanelDirty;
 void d2_ReleaseSurface(int h);
 void d2_CloseWindow(int h);
 
+/* ADDRESS: GOLD 0x00522400 */
+/* ADDRESS: GOLDTL 0x00527420 */
 /* ADDRESS: GOLDDE 0x00510630 */
 void d2_DestroyAllHudPanels(void)
 {

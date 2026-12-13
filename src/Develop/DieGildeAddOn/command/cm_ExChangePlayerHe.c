@@ -9,6 +9,8 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
+/* ADDRESS: GOLD 0x004cb940 */
+/* ADDRESS: GOLDTL 0x004cc4c0 */
 /* ADDRESS: GOLDDE 0x004b9ca0 */
 int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 {

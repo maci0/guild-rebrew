@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
 CUTSCENE_RECORD* cut_FindCutsceneById(int);
 
+/* ADDRESS: GOLD 0x004cd130 */
+/* ADDRESS: GOLDTL 0x004cdcb0 */
 /* ADDRESS: GOLDDE 0x004bb490 */
 int cm_ExSetCutsceneState(char* request, char* result)
 {

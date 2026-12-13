@@ -13,6 +13,8 @@ typedef struct {
 void d3_VisitSceneObjects(int a, int b, int c, void (* cb)(void), Query* q);
 void d3_CollectMatchingSubObjects(void);
 
+/* ADDRESS: GOLD 0x0040d7b0 */
+/* ADDRESS: GOLDTL 0x0040e6e0 */
 /* ADDRESS: GOLDDE 0x0040d4e0 */
 int GetRndSubObjectHandle(int* a, char** name)
 {

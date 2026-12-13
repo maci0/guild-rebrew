@@ -21,6 +21,7 @@ COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 unsigned int cm_CommandTick;
 CLIENT_QUEUED_PACKET* cm_CommandQueueCount;
 
+/* ADDRESS: GOLD 0x004c39c0 */
 /* ADDRESS: GOLDTL 0x004c4330 */
 /* ADDRESS: GOLDDE 0x004b1d40 */
 int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
@@ -121,6 +122,7 @@ int cm_RequestAssignWorker(int a0, char a1, int a2, int a3)
 #include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
 ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
 
+/* ADDRESS: GOLD 0x004c5dc0 */
 /* ADDRESS: GOLDTL 0x004c6940 */
 /* ADDRESS: GOLDDE 0x004b4140 */
 int cm_SendCutCommand55(void* entity, int kind, void* data)
