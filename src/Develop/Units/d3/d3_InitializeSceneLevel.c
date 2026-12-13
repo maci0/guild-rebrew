@@ -9,8 +9,11 @@ void d3_SetObjectRotation(char*, float*);
 /* ADDRESS: GOLD 0x004475f0 */
 char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 {
-	char *camera, *slot, *src;
-	int i, n;
+	char *slot, *camera, *dst;
+	volatile char* src;
+	volatile int n;
+	int i;
+	char flags, glow;
 	if (!level || level->f_80 || level->f_a4) {
 		return 0;
 	}
@@ -22,17 +25,19 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	*(char**) (((char*) level) + 0x9c) = 0;
 	*(char**) (((char*) level) + 0xa0) = 0;
 	d3_SetObjectRotation(camera, (float*) (((char*) level) + 0x98));
-	camera[0x210] |= 3;
+	flags = camera[0x210];
 	*(char**) (camera + 0x208) = (char*) level;
 	*(void**) (camera + 0x1f0) = (void*) 0xfc2700;
 	*(void**) (camera + 0x1f4) = (void*) 0xfc5100;
+	camera[0x210] = flags | 3;
 	level->f_88 = camera;
 	level->f_84 = camera;
 	level->f_80 = camera;
 	level->f_a4 = (void*) 0xfb9280;
 	level->f_a8 = (void*) 0xfb95e0;
+	glow = *(char*) 0x633450;
 	level->f_3d8 = 0;
-	level->f_3dc = *(char*) 0x633450;
+	level->f_3dc = glow;
 	*(int*) (((char*) level) + 0xbc) = 0x43480000;
 	*(int*) (((char*) level) + 0xc0) = 0x43480000;
 	*(int*) (((char*) level) + 0xc4) = 0x43480000;
@@ -63,7 +68,8 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		*(int*) (slot + 8) = *(int*) (((char*) level) + 0xc8);
 		*(int*) (slot + 0xc) = *(int*) (((char*) level) + 0xcc);
 		*(int*) (slot + 0x10) = *(int*) (((char*) level) + 0xd0);
-		memcpy(slot + 0x14, src, n);
+		dst = slot + 0x14;
+		memcpy(dst, (char*) src, n);
 		slot += 0x60;
 	}
 	level->f_3cc = 4;
