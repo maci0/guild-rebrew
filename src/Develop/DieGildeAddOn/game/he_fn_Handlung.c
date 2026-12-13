@@ -27,18 +27,20 @@ HE_ACTION* he_fn_Handlung(void)
 
 	matched = 0;
 	base = 0;
+	e = he_HandlungSearchCursor;
 	if (he_LastEventSlot < 0 || he_LastEventSlot >= 0x400) {
 		ReportClientMessage((const char*) str_he_fn_Handlung_invalid_Handlungen_LAST);
-	} else {
+	}
+	else {
 		base = &he_ActionSlots[he_LastEventSlot];
 	}
-	e = he_HandlungSearchCursor;
 	if (e == 0 || e == base || (unsigned int) e > (unsigned int) base) {
 		return 0;
 	}
 	if (he_HandlungSearchInitFlag != 0) {
 		he_HandlungSearchInitFlag = 0;
-	} else {
+	}
+	else {
 		e++;
 		he_HandlungSearchCursor = e;
 	}
@@ -77,9 +79,9 @@ HE_ACTION* he_fn_Handlung(void)
 			break;
 		}
 		goto next;
-nomatch:
+	nomatch:
 		matched = 0;
-next:
+	next:
 		if ((unsigned int) e >= (unsigned int) base) {
 			e = 0;
 			he_HandlungSearchCursor = e;
