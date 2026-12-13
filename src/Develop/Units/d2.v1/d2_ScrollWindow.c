@@ -54,8 +54,9 @@ void d2_ScrollWindow(int delta, int step, int k)
 			v = step;
 		}
 		SCROLL_WINDOWS[k].scroll = v;
-	} else if (sum + SCROLL_WINDOWS[k].height < SCROLL_WINDOWS[k].limit && step > 0) {
-		v = SCROLL_WINDOWS[k].limit - SCROLL_WINDOWS[k].height - base - scroll;
+	}
+	else if (sum + SCROLL_WINDOWS[k].height < SCROLL_WINDOWS[k].limit && step > 0) {
+		v = SCROLL_WINDOWS[k].limit - *(int*) ((char*) &SCROLL_WINDOWS[k].height) - base - scroll;
 		if (step < v) {
 			v = step;
 		}
