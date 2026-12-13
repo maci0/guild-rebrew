@@ -258,11 +258,7 @@ if(REBREW_BUILD_GOLDTL)
     set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")
     add_custom_command(
       OUTPUT "${_GOLDTL_CTL_STUB}"
-      # wibo (not the host clock): the driver reads REBREW_RUNNER from the
-      # environment, so an inherited REBREW_RUNNER=wine/host clock would
-      # stamp this object differently. Pinned rebrew rejects
-      # SOURCE_DATE_EPOCH with wibo, so unset it rather than pinning 0.
-      COMMAND "${CMAKE_COMMAND}" -E env --unset=SOURCE_DATE_EPOCH LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo
+      COMMAND "${CMAKE_COMMAND}" -E env ${REBREW_CMAKE_UNTIMED_ENV}
         "${REBREW_BIN}" build driver cl --
         /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
         "/Fo${_GOLDTL_CTL_STUB}"
@@ -284,35 +280,36 @@ if(REBREW_BUILD_GOLDTL)
 
     # Resource section, TL only. The reference .rsrc holds RT_ICON ids 1 and 2
     # (32x32 and 16x16, 4bpp) under RT_GROUP_ICON id 101 in language 0x407.
-    # Both images were extracted from original/Europa1400Gold_TL.exe; rc from
-    # the msvc-6.0-sp5-pp image compiles them into a .res, and LINK builds the
-    # .rsrc section from it.
+    # Compile the reference icons with the host resource compiler.
+    find_program(_GOLDTL_LLVM_RC llvm-rc REQUIRED)
+    find_program(_GOLDTL_LLVM_CVTRES llvm-cvtres REQUIRED)
     set(_GOLDTL_RES_DIR "${CMAKE_CURRENT_BINARY_DIR}/goldtl-res")
     set(_GOLDTL_RES "${_GOLDTL_RES_DIR}/goldtl_app.res")
+    set(_GOLDTL_RES_OBJ "${_GOLDTL_RES_DIR}/goldtl_app.obj")
     add_custom_command(
-      OUTPUT "${_GOLDTL_RES}"
+      OUTPUT "${_GOLDTL_RES_OBJ}"
+      BYPRODUCTS "${_GOLDTL_RES}"
       COMMAND "${CMAKE_COMMAND}" -E make_directory "${_GOLDTL_RES_DIR}"
       COMMAND "${CMAKE_COMMAND}" -E copy_if_different
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
         "${_GOLDTL_RES_DIR}"
       COMMAND "${CMAKE_COMMAND}" -E chdir "${_GOLDTL_RES_DIR}"
-        "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine SOURCE_DATE_EPOCH=0
-        "${REBREW_BIN}" build driver rc -- /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp
-        /fo "${_GOLDTL_RES}" "${_GOLDTL_RES_DIR}/goldtl_app.rc"
+        "${_GOLDTL_LLVM_RC}" /fo "${_GOLDTL_RES}" goldtl_app.rc
+      COMMAND "${_GOLDTL_LLVM_CVTRES}" /machine:x86 "/out:${_GOLDTL_RES_OBJ}" "${_GOLDTL_RES}"
       DEPENDS
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
-        "${REBREW_BIN}"
+        "${_GOLDTL_LLVM_RC}" "${_GOLDTL_LLVM_CVTRES}"
       DEPENDS_EXPLICIT_ONLY
-      COMMENT "Compile Europa1400Gold_TL resources with rc (MSVC 6)"
+      COMMENT "Compile Europa1400Gold_TL resources with llvm-rc"
       VERBATIM)
-    add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}"
+    add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES_OBJ}"
       COMMENT "Build the Europa1400Gold_TL resource file")
     add_dependencies(europa1400gold_tl goldtl_resource)
-    # CMake may repeat libraries. Pass the resource directly to LINK once.
-    target_link_options(europa1400gold_tl PRIVATE "${_GOLDTL_RES}")
-    set_property(TARGET europa1400gold_tl APPEND PROPERTY LINK_DEPENDS "${_GOLDTL_RES}")
+    # Convert .res ahead of LINK so it needs no temporary resource object.
+    target_link_options(europa1400gold_tl PRIVATE "${_GOLDTL_RES_OBJ}")
+    set_property(TARGET europa1400gold_tl APPEND PROPERTY LINK_DEPENDS "${_GOLDTL_RES_OBJ}")
 
   else()
     message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs -- skipping")
@@ -342,7 +339,7 @@ foreach(_client europa1400gold europa1400gold_tl)
       else()
         set(_client_reference_target "Europa1400Gold_TL.exe")
       endif()
-      rebrew_use_native_link_time(${_client} "${_client_reference_target}")
+      rebrew_use_native_link_time(${_client} "${_client_reference_target}" "${REBREW_PE_RUNNER}")
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"
         "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")

@@ -39909,3 +39909,31 @@ The maintainer requested a minor release after merging PR #30. Both English clie
 ## 2026-12-13 Release 1.51.0
 
 The maintainer requested a minor release. All branch and linked worktree tips were already reachable from main. Updated the project and lockfile versions. All 272 script tests passed.
+
+## 2026-12-13 Rebrew 6.154.0
+
+The maintainer requested the latest Rebrew release. Updated the pins and lockfile, refreshed the generated instructions, and rechecked the GoldTL and German texture-fill evidence. All 272 tests passed and strict lint passed on all five targets. The Gold link returned LNK1104 with 6.154.0 and succeeded with 6.150.0 using the same link command. The checkpoint reported 24 findings and four unmeasured rows.
+
+## 2026-12-14 Configured Rebrew runner
+
+The maintainer requested one runner across build and verification steps. CMake selects Wibo by default and passes the configured runner to each MSVC tool. LLVM converts GoldTL resources to COFF for direct linking. All 273 script tests passed, and both English clients and the English server linked with Wibo under unshare. The pinned Wibo leaves two server timestamp fields different from the reference. A separate trial with upstream Wibo revision 9f6f2cf and the reference epoch produced a byte-identical server.
+
+## 2026-12-14 Server reference clock
+
+The maintainer approved Wine for server export generation and linking to retain raw byte identity. The released unshare overlay returned LNK1104 with both the existing and a fresh image cache. An isolated test that raised the overlay limit produced a server DLL identical to the reference. All 273 script tests passed.
+
+## 2026-12-14 Rebrew 6.154.2
+
+The maintainer requested a Rebrew release for the unshare Wine overlay fix. Updated the package pins and lockfile to the verified release. Both English clients linked and both raw server DLLs matched their references byte for byte. Strict lint passed on all five targets and all 273 script tests passed.
+
+## 2026-12-14 Rebrew 6.155.0
+
+The maintainer requested the latest Rebrew release on main. Rebrew 6.155.0 adds `rebrew metadata checkpoint --timeout` and writes the GA ceiling blocker under the run target's module instead of a twin module at the same address. Updated the package pins and lockfile from 6.154.2. `rebrew --version` reports 6.155.0 and all 273 script tests passed. The full project gate runs on the matchclimb fleet branches built on this commit.
+
+## 2026-12-14 Rebrew 6.155.0 integration
+
+Merged the fleet release pin on top of current main. A clean Wibo configure now identifies the compiler with its clock unset. Refreshed four original-assembly records after reviewing the surrounding C changes and retaining their native evidence.
+
+The Gold link exposed undefined raster globals already referenced by main. Restored the documented Gold addresses and kept descriptive names. Rebrew measures the same SIZE_MISMATCH status, with 57 positional matches versus 54 on main and a 796-byte body versus 804 against the 808-byte reference.
+
+Both English clients linked. Both server DLLs matched the references byte for byte, and English server verification passed 316 functions and 652 data rows. Strict lint passed on all five targets and 273 script tests passed. The candidate and main produced identical checkpoint reports with no stored falls, 24 inherited findings and four unmeasured rows. Matched the function map's cache epoch to the status snapshot and refreshed all six graphs.

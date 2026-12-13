@@ -361,7 +361,11 @@ def main() -> None:
                 state: (MAP_FILLS[state], label)
                 for state, (_, label) in progress_svg.MAP_COLORS.items()
             }
-            with patch.dict(progress_svg.MAP_COLORS, palette):
+            # Cache selection must use the same epoch as the status subprocess.
+            with (
+                patch.dict(progress_svg.MAP_COLORS, palette),
+                patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "0"}),
+            ):
                 progress = progress_svg.render_map(progress_svg.collect_map(report), date)
         else:
             progress = progress_svg.render(report, date, data=mode == "data")
