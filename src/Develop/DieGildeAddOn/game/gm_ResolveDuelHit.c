@@ -28,15 +28,9 @@ void d2_ShowStatusBanner(char*);
 /* Message-dialog handler: look up the topic text and the current page, pick
    the reply text by message kind, then lay out the portrait, the speaker and
    the page counter. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c18a0: addresses read from its body (D18) */
-#define ADDR_772ECC 0x71c1ec
-#define ADDR_772EC8 0x71c1e8
-#define ADDR_772ED0 0x71c1f0
-#else
-#define ADDR_772ECC 0x772ecc
-#define ADDR_772EC8 0x772ec8
-#define ADDR_772ED0 0x772ed0
-#endif
+#define ADDR_772ECC ((int) cut_PistolSampleBank)
+#define ADDR_772EC8 ((int) cut_DaggerSampleBank)
+#define ADDR_772ED0 ((int) cut_SwordSampleBank)
 /* ADDRESS: GOLDTL 0x004d4950 */
 /* ADDRESS: GOLDDE 0x004c18a0 */
 void gm_ResolveDuelHit(int ctx)

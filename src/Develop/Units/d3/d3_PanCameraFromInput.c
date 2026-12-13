@@ -18,19 +18,12 @@ extern char io_UpKeyDown;
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 void d3_SetNodePosition(char* p, int* v);
 
-#if defined(REBREW_GOLD)
-#define ADDR_774750 0x6f2394
-#define ADDR_77474C 0x6f2390
-#define ADDR_774744 0x6f2388
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x514440: 0x514481, 0x514519, 0x514559 */
-#define ADDR_774750 0x71d86c
-#define ADDR_77474C 0x71d868
-#define ADDR_774744 0x71d860
-#else
-#define ADDR_774750 0x774750
-#define ADDR_77474C 0x77474c
-#define ADDR_774744 0x774744
-#endif
+extern int d3_CameraPanLastTick;
+extern float d3_CameraPanVelY;
+extern float d3_CameraPanVelX;
+#define ADDR_774750 ((int) &d3_CameraPanLastTick)
+#define ADDR_77474C ((int) &d3_CameraPanVelY)
+#define ADDR_774744 ((int) &d3_CameraPanVelX)
 #if defined(REBREW_GOLD)
 #define PAN_6A2570 0x623820
 #define PAN_773E24 0x6f1c74
