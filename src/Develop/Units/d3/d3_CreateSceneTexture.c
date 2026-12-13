@@ -16,65 +16,67 @@ int d3_CreateSceneTexture(
 )
 {
 	int* p;
-	int outIdx;
+	volatile char* outIdx;
+	volatile int n;
 	unsigned char b;
 	unsigned char c;
 	unsigned char d;
+	unsigned char f;
+	int g;
 	unsigned char e;
-	unsigned char bpp;
+	int bpp;
 	char buf[256];
 
-	p = (int*) d3_AllocTextureSlot(colorKey, &outIdx);
+	p = (int*) d3_AllocTextureSlot(colorKey, (int*) &outIdx);
+	outIdx = (char*) p;
 	if (p == 0) {
 		return 0;
 	}
-	memset(p, 0, 4);
-	strncpy((char*) p, name, 0x3f);
-	p[0x1d] = texSize;
-	p[0x1e] = texSize;
-	p[0x1b] = colorKey;
-	p[0x13] = (texSize * texSize - 1) | (texSize - 1);
-	p[0x11] = 0;
-	p[0x18] = 0;
-	p[0x19] = 0;
-	c = (((unsigned char*) p)[0x68] & 0xfc);
-	d = (((unsigned char*) p)[0x6a] ^ frameDelay) & 0x1f;
-	d = d ^ ((unsigned char*) p)[0x6a];
-	e = flagBit0 & 1;
-	b = c ^ e;
-	((unsigned char*) p)[0x6a] = d;
-	((unsigned char*) p)[0x68] = b;
-	if (mipFlag != 0 && *(unsigned char*) 0xfe79c4 == 0) {
-		e = 0;
-	}
-	else {
-		e = 1;
-	}
-	d = (e << 2) ^ b;
-	d = d & 4;
-	d = d ^ b;
-	e = (noMipmaps == 0) << 3;
-	e = e ^ d;
-	e = e & 8;
-	e = e ^ d;
-	((unsigned char*) p)[0x68] = e;
-	bpp = *(unsigned char*) 0xfe79e8;
-	if ((e & 4) != 0) {
-		goto L_bpp;
-	}
-	bpp = *(unsigned char*) 0xfe79c0;
-L_bpp:
-	p[0x10] = 1;
-	((char*) p)[0x7c] = bpp;
-	((char*) p)[0x7d] = bpp;
-	p[0x1c] = 0;
-	p[0x14] = -1;
-	(*(int*) 0xfb91a8)++;
-	if (*(unsigned char*) 0x633450 != 0) {
-		((void (*)(int*, unsigned int, unsigned int)) 0x45f8c0)(p, fmtMode, palPtr);
+	{
+		n = 4;
+		memset((void*) outIdx, 0, n);
+		strncpy((char*) p, name, 0x3f);
+		p[0x1d] = texSize;
+		p[0x1e] = texSize;
+		p[0x1b] = colorKey;
+		p[0x13] = (texSize * texSize - 1) | (texSize - 1);
+		d = ((unsigned char*) p)[0x6a];
+		c = ((unsigned char*) p)[0x68] & 0xfc;
+		p[0x11] = 0;
+		d = (d ^ frameDelay) & 0x1f;
+		p[0x18] = 0;
+		d ^= ((unsigned char*) p)[0x6a];
+		b = c ^ (flagBit0 & 1);
+		p[0x19] = 0;
+		p[0x17] = 0;
+		p[0x16] = 0;
+		p[0x15] = 0;
+		((unsigned char*) p)[0x6a] = d;
+		((unsigned char*) p)[0x68] = b;
+		g = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
+		f = (unsigned char) ((g << 2) ^ c);
+		f &= 4;
+		f ^= c;
+		e = (unsigned char) (((noMipmaps == 0) << 3) ^ f);
+		e &= 8;
+		e ^= f;
+		((unsigned char*) p)[0x68] = e;
+		bpp = (e & 4) ? *(int*) 0xfe79e8 : *(int*) 0xfe79c0;
+		bpp &= 0xff;
+		p[0x10] = 1;
+		((char*) p)[0x7c] = (char) bpp;
+		((char*) p)[0x7d] = (char) bpp;
+		p[0x1c] = 0;
+		p[0x14] = -1;
+		b = *(unsigned char*) 0x633450;
+		(*(int*) 0xfb91a8)++;
+		if (b != 0) {
+			((void (*)(int*, unsigned int, unsigned int)) 0x45f8c0)(p, fmtMode, palPtr);
+			return (int) p;
+		}
+		p[0x12] = ((int (*)(unsigned int, unsigned int, char*)) 0x45ff60)(palPtr, fmtMode, buf);
+		p[0x11] = (int) m_alloc(p[0x1d] * p[0x1d], 0x5fd168);
 		return (int) p;
 	}
-	p[0x12] = ((int (*)(unsigned int, unsigned int, char*)) 0x45ff60)(palPtr, fmtMode, buf);
-	p[0x11] = (int) m_alloc(p[0x1d] * p[0x1d], 0x5fd168);
-	return (int) p;
+	return 0;
 }
