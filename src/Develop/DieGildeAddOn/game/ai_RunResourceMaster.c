@@ -126,11 +126,12 @@ typedef struct Master47de Master47de;
 void ai_RunResourceMaster(Master47de* master)
 {
 	ENTITY_SLOT* meister;
-	Msg st;
 	char* prod_slot;
+	char* craft_slot;
+	OBJECT_INSTANCE* store_slot;
+	Msg st;
 	int* p2;
 	int i;
-	OBJECT_INSTANCE* store_slot;
 	int t;
 	int flag;
 	BUILDING_RECORD* h;
@@ -138,7 +139,7 @@ void ai_RunResourceMaster(Master47de* master)
 	int j;
 	int n;
 	int v;
-	char* craft_slot;
+	Ent* ep;
 
 	meister = (ENTITY_SLOT*) master;
 	prod_slot = gm_QueryEntities(*(int*) (meister->home_building.p + 0x5d), 2, 6, 0, 0xff);
@@ -156,17 +157,22 @@ void ai_RunResourceMaster(Master47de* master)
 	ai_CollectBuildingGoodsPlan((char*) meister, prod_slot, craft_slot);
 
 	if (ai_ProductionGoodsCount > 0) {
+		int* fp;
+		int parent;
+
 		p2 = &ai_ProductionGoodsPlans[0].building_indices[0];
 		for (n = ai_ProductionGoodsCount; n != 0; n--) {
 			q = (char*) p2;
 			for (i = 4; i != 0; i--) {
 				if (*(int*) q >= 0 && ai_ResourceRequests[*(int*) q].parent_index >= 0) {
-					ai_ProductionGoodsPlans[ai_ResourceRequests[*(int*) q].parent_index].flags |= 4;
-					for (j = 0; j < ai_ResourceCount; j++) {
-						if (ai_ProductionGoodsPlans[ai_ResourceRequests[*(int*) q].parent_index].goods_id ==
-							ai_ResourceRequests[j].goods_id) {
-							ai_ResourceRequests[j].flags |= 4;
+					parent = ai_ResourceRequests[*(int*) q].parent_index;
+					ai_ProductionGoodsPlans[parent].flags |= 4;
+					fp = (int*) &ai_ResourceRequests[0].flags;
+					for (j = ai_ResourceCount; j != 0; j--) {
+						if (ai_ProductionGoodsPlans[*(int*) ((char*) fp - 0x38)].goods_id == fp[-15]) {
+							*fp |= 4;
 						}
+						fp = (int*) ((char*) fp + 0x40);
 					}
 				}
 				q += 4;
@@ -183,17 +189,16 @@ void ai_RunResourceMaster(Master47de* master)
 		((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
 		q = gm_QueryEntities(((OBJECT_INSTANCE*) prod_slot)->children, 1, 4, 0x17);
 		if (q != 0) {
-			for (;;) {
+			while (1) {
 				if (*(int*) (q + 0xe) == 1) {
 					break;
 				}
 				q = gm_NextEntityQueryMatch();
 				if (q == 0) {
-					meister->f_1c8.s32 |= 0x10;
-					goto done_m;
+					break;
 				}
 			}
-			{
+			if (q != 0) {
 				char m[0xf8];
 				memset(m, 0, sizeof(m));
 				h = (BUILDING_RECORD*) meister->home_building.p;
@@ -212,9 +217,8 @@ void ai_RunResourceMaster(Master47de* master)
 				*(int*) (m + 0x60) = store_slot->entity_id.s32;
 				cm_SendCopyEntityData(m);
 			}
+			meister->f_1c8.s32 |= 0x10;
 		}
-		meister->f_1c8.s32 |= 0x10;
-	done_m:;
 	}
 	else {
 		q = prod_slot;
@@ -226,8 +230,8 @@ void ai_RunResourceMaster(Master47de* master)
 		s = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (meister->home_building.p + 1));
 		if (s != 0) {
 			if (meister->f_17c.s32 != (int) s) {
-				((void (*)(char*, int, int, int))
-					 he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) s);
+				((void (*)(char*, int, int, int)
+				) he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) s);
 			}
 			flag = 1;
 		}
@@ -274,14 +278,16 @@ found:
 			(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
 			goto scan;
 		}
-		ai_ProductionGoodsPlans[i].flags |= 8;
 	}
-	else if (ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 1)) {
-		ai_ProductionGoodsPlans[i].flags |= 8;
+	else if (!ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 1)) {
+		if (!ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 0)) {
+			goto scan;
+		}
+		ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
+		goto after;
 	}
-	else if (!ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 0)) {
-		goto scan;
-	}
+	t = ai_ProductionGoodsPlans[i].flags;
+	ai_ProductionGoodsPlans[i].flags = t | 8;
 	ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
 	goto after;
 
@@ -290,12 +296,10 @@ scan:
 		if (ai_ProductionGoodsPlans[i].flags & 4) {
 			continue;
 		}
-		v = (int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0];
-		if (v < ai_ProductionGoodsPlans[i].min_1) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
 			continue;
 		}
-		v = (int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1];
-		if (v < ai_ProductionGoodsPlans[i].min_2) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 			continue;
 		}
 		if (ai_ProductionGoodsPlans[i].capacity <
@@ -320,15 +324,13 @@ scan:
 				(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
 				continue;
 			}
-			ai_ProductionGoodsPlans[i].flags |= 8;
-			ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
-			goto after;
 		}
-		else if (ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 1)) {
-			ai_ProductionGoodsPlans[i].flags |= 8;
-			ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
-			goto after;
+		else if (!ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 1)) {
+			continue;
 		}
+		ai_ProductionGoodsPlans[i].flags |= 8;
+		ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
+		goto after;
 	}
 
 after:
@@ -339,12 +341,10 @@ after:
 		if (ai_ProductionGoodsPlans[i].flags & 4) {
 			continue;
 		}
-		v = (int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0];
-		if (v < ai_ProductionGoodsPlans[i].min_1) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
 			continue;
 		}
-		v = (int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1];
-		if (v < ai_ProductionGoodsPlans[i].min_2) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 			continue;
 		}
 		if (ai_ProductionGoodsPlans[i].capacity <
@@ -388,12 +388,17 @@ after:
 			}
 		}
 		else {
-			for (j = 0; j != 4; j++) {
-				if (ai_ResourceRequests[ai_ProductionGoodsPlans[i].building_indices[j]].stock <
-					(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id]
-						.ingredient_amounts[0]) {
+			unsigned short* ing;
+			int* idx;
+
+			ing = ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_amounts;
+			idx = &ai_ProductionGoodsPlans[i].building_indices[0];
+			for (j = 4; j != 0; j--) {
+				if (ai_ResourceRequests[*idx].stock < (int) *ing) {
 					ai_ProductionGoodsPlans[i].flags &= ~8;
 				}
+				ing++;
+				idx++;
 			}
 		}
 	}
@@ -403,33 +408,36 @@ after:
 	ai_CancelBlockedActions((char*) meister, 3);
 
 	st.avail = 0;
-	for (j = 0; j < 0x300; j++) {
-		if (gm_EntitySlotTable[j].f8 > 0 && gm_EntitySlotTable[j].id != 0xffff && gm_EntitySlotTable[j].f2 != 0xa &&
-			gm_EntitySlotTable[j].f16c == meister->home_building.s32 && gm_EntitySlotTable[j].f165 != 0 &&
-			gm_EntitySlotTable[j].f184 != 0 &&
-			*(int*) (gm_EntitySlotTable[j].f184 + 0x2c) == *(int*) (meister->home_building.p + 1) &&
-			(gm_EntitySlotTable[j].host == 0 || *(unsigned char*) gm_EntitySlotTable[j].host != 0x28) &&
-			!(flag != 0 && (char*) meister == (char*) &gm_EntitySlotTable[j])) {
-			((void (*)(char*, int, int, int))
-				 he_AssignActionSlot)(meister->home_building.p, 0, gm_EntitySlotTable[j].id, 0);
+	q = (char*) gm_EntitySlotTable + 2;
+	do {
+		if (*(unsigned char*) (q + 6) > 0 && *(unsigned short*) (q - 2) != 0xffff && *(unsigned char*) q != 0xa &&
+			*(int*) (q + 0x16a) == meister->home_building.s32 && *(unsigned char*) (q + 0x163) != 0 &&
+			*(char**) (q + 0x182) != 0 &&
+			*(int*) (*(char**) (q + 0x182) + 0x2c) == *(int*) (meister->home_building.p + 1) &&
+			(*(char**) (q + 0x17a) == 0 || *(unsigned char*) *(char**) (q + 0x17a) != 0x28) &&
+			!(flag != 0 && (char*) meister == q - 2)) {
+			((void (*)(char*, int, int, int)
+			) he_AssignActionSlot)(meister->home_building.p, 0, *(unsigned short*) (q - 2), 0);
 			st.avail++;
 		}
-	}
+		q += 0x21c;
+	} while (q < (char*) gm_EntitySlotTable + 2 + 0x300 * 0x21c);
 	if (ai_MeisterDebugState == meister->home_building.s32) {
 		ai_MeisterHelperCount = st.avail;
 	}
 	st.want = 0;
 	{
 		int* f;
+		BUILDING_PROTOTYPE* gp;
 
 		f = &ai_ProductionGoodsPlans[0].flags;
-		for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		gp = (BUILDING_PROTOTYPE*) lpGebaeudePROT;
+		for (i = ai_ProductionGoodsCount; i != 0; i--) {
 			if (*f & 8) {
 				st.want++;
 			}
 			if (*f & 0x10) {
-				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category !=
-					0xb) {
+				if (gp[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
 					st.want++;
 				}
 			}
@@ -469,15 +477,15 @@ after:
 	{
 		int ch;
 		char* g;
+		unsigned short r;
 
-		ch = -1;
 		for (i = 0; i < 8; i++) {
 			if (strstr((char*) p2 + 0x7e24 + i * 0x40, str_PFLANZBAR) != 0) {
 				ch = i;
 			}
 		}
 		for (i = 0; i < ai_ProductionGoodsCount * 4; i++) {
-			j = gm_RandomMod(ai_ProductionGoodsCount) & 0xffff;
+			j = (unsigned short) gm_RandomMod(ai_ProductionGoodsCount);
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[j].goods_id].kind == 0x17) {
 				break;
 			}
@@ -510,53 +518,51 @@ after:
 lflag:
 	meister->f_1b4.s32 |= 0x20;
 
-ltail:
-	{
-		char* rec;
+ltail: {
+	char* rec;
 
-		rec = (char*) &ai_ProductionGoodsPlans[0];
-		for (i = 0; i < ai_ProductionGoodsCount; i++) {
-			if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 0x10) {
-				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category !=
-					0xb) {
-					st.kind = 8;
-					st.rec = rec;
-					ai_DispatchMeisterAction((int*) &st);
-				}
+	rec = (char*) &ai_ProductionGoodsPlans[0];
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 0x10) {
+			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
+				st.kind = 8;
+				st.rec = rec;
+				ai_DispatchMeisterAction((int*) &st);
 			}
-			if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 8) {
-				if (((OBJECT_PROTOTYPE*) lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) rec)->goods_id].kind == 0x17) {
-					st.rec = rec;
-					if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category ==
-						0xb) {
-						st.kind = 0x28;
-						ai_DispatchMeisterAction((int*) &st);
-						if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
-							*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
-								*(PRODUCTION_GOODS_RECORD*) st.rec;
-							*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
-						}
-						goto next_rec;
+		}
+		if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 8) {
+			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) rec)->goods_id].kind == 0x17) {
+				st.rec = rec;
+				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category ==
+					0xb) {
+					st.kind = 0x28;
+					ai_DispatchMeisterAction((int*) &st);
+					if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
+						*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
+							*(PRODUCTION_GOODS_RECORD*) st.rec;
+						*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
 					}
-					else {
-						st.kind = 3;
-					}
+					goto next_rec;
 				}
 				else {
-					st.kind = 4;
-					st.rec = rec;
-				}
-				ai_DispatchMeisterAction((int*) &st);
-				if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
-					*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
-						*(PRODUCTION_GOODS_RECORD*) st.rec;
-					*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
+					st.kind = 3;
 				}
 			}
-		next_rec:
-			rec += 0x58;
+			else {
+				st.kind = 4;
+				st.rec = rec;
+			}
+			ai_DispatchMeisterAction((int*) &st);
+			if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
+				*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
+					*(PRODUCTION_GOODS_RECORD*) st.rec;
+				*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
+			}
 		}
+	next_rec:
+		rec += 0x58;
 	}
+}
 
 	ai_RequestProductionGoods(craft_slot);
 	ai_MeisterCollectTrans((char*) meister);

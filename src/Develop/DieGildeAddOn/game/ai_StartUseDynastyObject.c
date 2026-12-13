@@ -132,7 +132,7 @@ build:
 			b.b = 1;
 			r = ai_SelectBestMethod(type, *(unsigned short*) e, 2, &a, &b);
 			if (r == 0) {
-				return 0;
+				goto done;
 			}
 			*out1 = a;
 			*out2 = b;
@@ -177,7 +177,7 @@ build:
 	if (slots[r].id == 0x170) {
 		r = ai_SelectBestMethod(type, *(unsigned short*) e, 3, &a, &b);
 		if (r == 0) {
-			return 0;
+			goto done;
 		}
 		*out1 = a;
 		*out2 = b;
@@ -186,4 +186,6 @@ build:
 	*out1 = a;
 	*out2 = b;
 	return 0x20;
+done:
+	return r;
 }
