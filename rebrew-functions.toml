@@ -1130068,3 +1130068,8 @@ similarity = 100.0
 writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-12T17:42:14+00:00"
+
+["GOLDDE.0x005db8e0"]
+blocker = "GA_CEILING: register-only byte delta (effective match), not byte-reproducible from portable C (compiler register allocation); GA exhausted 60 generations at best score 10400.00; run `rebrew prove` for PROVEN"
+updated_by = "match"
+updated_at = "2026-12-13T11:06:59+00:00"
