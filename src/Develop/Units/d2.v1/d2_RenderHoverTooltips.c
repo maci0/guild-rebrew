@@ -41,15 +41,10 @@ void d2_RenderHoverTooltips(void)
 			continue;
 		}
 		m = *(char**) (e + 0x34);
-		if (*(int*) (m + 0x20c) != d3_ActiveScene) {
+		if (d3_ActiveScene != *(int*) (m + 0x20c)) {
 			continue;
 		}
-		if (*(int*) (m + 0x218) != one) {
-			if (!d3_GetObjectScreenRect(m, r)) {
-				continue;
-			}
-		}
-		else {
+		if (*(int*) (m + 0x218) == one) {
 			m = *(char**) (e + 0x22c);
 			if (m == 0) {
 				continue;
@@ -57,6 +52,11 @@ void d2_RenderHoverTooltips(void)
 			if (*(int*) (m + 0x218) == one) {
 				continue;
 			}
+			if (!d3_GetObjectScreenRect(m, r)) {
+				continue;
+			}
+		}
+		else {
 			if (!d3_GetObjectScreenRect(m, r)) {
 				continue;
 			}

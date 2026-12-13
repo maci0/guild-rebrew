@@ -34,21 +34,13 @@ int gm_AccumulateTyped2(int);
 int cm_SendCancelCharacterActions(int);
 int he_FreeAction(int);
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x538e10: paired native operands (D18) */
-#define ADDR_7F4C00 0x79cca0
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_7F4CA2 0x79cd42
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_7F4CA8 0x79cd48
-#define ADDR_7F4E05 0x79cea5
-#else
-#define ADDR_7F4C00 0x7f4c00
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_7F4CA2 0x7f4ca2
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_7F4CA8 0x7f4ca8
-#define ADDR_7F4E05 0x7f4e05
-#endif
+extern char gm_EntitySlotTable[];
+#define ADDR_7F4C00 ((int) &gm_GameTime)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_7F4CA2 ((int) (gm_EntitySlotTable + 2))
+#define ADDR_7F4CA4 ((int) (gm_EntitySlotTable + 4))
+#define ADDR_7F4CA8 ((int) (gm_EntitySlotTable + 8))
+#define ADDR_7F4E05 ((int) (gm_EntitySlotTable + 0x165))
 /* ADDRESS: GOLDTL 0x00552a60 */
 /* ADDRESS: GOLDDE 0x00538e10 */
 void he_RunTaschendieb(int event)

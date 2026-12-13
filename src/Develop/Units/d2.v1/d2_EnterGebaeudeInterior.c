@@ -28,38 +28,31 @@ void d3_HideSubtreeEntries(int a0);
 void d2_RunSteinbruchInteriorHud(int a0);
 void d2_RunRaeuberInteriorHud(int a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58cdd0: addresses read from its body (D18) */
-#define ADDR_6752A8 0x620220
-#define ADDR_1043378 0xfe8278
-#else
-#define ADDR_6752A8 0x6752a8
-#define ADDR_1043378 0x1043378
-#endif
+extern unsigned int d3_LastSceneScriptTick;
+extern char d3_TerrainDetailSetting;
+#define ADDR_6752A8 ((int) ch_StepSampleName)
+#define ADDR_6752AC ((int) (ch_StepSampleName + 4))
+#define ADDR_6752B0 ((int) (ch_StepSampleName + 8))
+#define FLOOR_MODE_ADDRESS ((int) &d3_TerrainDetailSetting)
+#define INTERIOR_RESET_ADDRESS ((int) &d3_LastSceneScriptTick)
+#define ADDR_6B89C0 ((int) &d3_ActiveSky)
 #if defined(REBREW_GOLD)
-#define FLOOR_MODE_ADDRESS 0x6f35ca
 #define FLOOR_FLAGS_OFFSET 0x1c70
-#define INTERIOR_RESET_ADDRESS 0x6237d0
 #else
-#define FLOOR_MODE_ADDRESS 0x77666a
 #define FLOOR_FLAGS_OFFSET 0x8036
-#define INTERIOR_RESET_ADDRESS 0x6a2520
 #endif
 
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x58cdd0: paired native operands (D18) */
-#define ADDR_6752AC 0x620224
-#define ADDR_6752B0 0x620228
+#define ADDR_1043378 0xfe8278
 #define ADDR_6AADA0 0x654f18
 #define ADDR_6AADA4 0x654f1c
 #define ADDR_6AADA8 0x654f20
-#define ADDR_6B89C0 0x661ce0
 #define ADDR_1043695 0xfe8595
 #else
-#define ADDR_6752AC 0x6752ac
-#define ADDR_6752B0 0x6752b0
+#define ADDR_1043378 0x1043378
 #define ADDR_6AADA0 0x6aada0
 #define ADDR_6AADA4 0x6aada4
 #define ADDR_6AADA8 0x6aada8
-#define ADDR_6B89C0 0x6b89c0
 #define ADDR_1043695 0x1043695
 #endif
 /* ADDRESS: GOLDTL 0x005a80d0 */

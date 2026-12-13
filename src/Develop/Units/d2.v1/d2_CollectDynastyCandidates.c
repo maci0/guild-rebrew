@@ -85,7 +85,7 @@ int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filte
 			}
 			key = e->key;
 			for (i = 0; i < 8; i++) {
-				if (subject->sel[i] == key) {
+				if ((subject->sel[i] - key) == 0) {
 					goto matched1;
 				}
 			}

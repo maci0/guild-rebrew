@@ -175,32 +175,19 @@ typedef struct {
 	short h;
 } SyncRect;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x52a150: addresses read from its body (D18) */
-#define ADDR_7F4C00 0x79cca0
-#define ADDR_7F4C04 0x79cca4
-#define ADDR_7F4C08 0x79cca8
-#define ADDR_7F4C0C 0x79ccac
-#define ADDR_7F4CA2 0x79cd42
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_85A0A4 0x802144
-#else
-#define ADDR_7F4C00 0x7f4c00
-#define ADDR_7F4C04 0x7f4c04
-#define ADDR_7F4C08 0x7f4c08
-#define ADDR_7F4C0C 0x7f4c0c
-#define ADDR_7F4CA2 0x7f4ca2
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_85A0A4 0x85a0a4
-#endif
-#if defined(REBREW_GOLDDE)
-#define LOOP_CREDIT_END 0x802142
-#define LOOP_FRAME_CALLBACK 0x52a150
-#define LOOP_PAUSE_CALLBACK 0x51f960
-#else
-#define LOOP_CREDIT_END 0x85a0a2
-#define LOOP_FRAME_CALLBACK 0x5438c0
-#define LOOP_PAUSE_CALLBACK 0x538060
-#endif
+extern char gm_SlotTableKindView[];
+void main_RunGameLoop(int skipBuildingInit);
+void gm_AdvanceGameClock(void);
+#define ADDR_7F4C00 ((int) gm_GameTime)
+#define ADDR_7F4C04 ((int) (gm_GameTime + 4))
+#define ADDR_7F4C08 ((int) (gm_GameTime + 8))
+#define ADDR_7F4C0C ((int) (gm_GameTime + 12))
+#define ADDR_7F4CA2 ((int) gm_SlotTableKindView)
+#define ADDR_7F4CA4 ((int) (gm_SlotTableKindView + 2))
+#define ADDR_85A0A4 ((int) (gm_SlotTableKindView + 0x65402))
+#define LOOP_CREDIT_END ((int) (gm_SlotTableKindView + 0x65400))
+#define LOOP_FRAME_CALLBACK ((int) main_RunGameLoop)
+#define LOOP_PAUSE_CALLBACK ((int) gm_AdvanceGameClock)
 /* ADDRESS: GOLDTL 0x005438c0 */
 /* ADDRESS: GOLDDE 0x0052a150 */
 void main_RunGameLoop(int skipBuildingInit)

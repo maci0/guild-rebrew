@@ -16,12 +16,12 @@ void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep,
 	short* out;
 
 	src = sprite + 0x32;
-	srcBase = src;
-	dest = (short*) (*(int*) (surface + 0x1c) + (x + *(int*) (surface + 0x10) * y) * 2);
-	byteStride = *(int*) (surface + 0x10) * 2;
 	sprW = sprite[6];
-	sprH = sprite[0xa];
+	dest = (short*) (*(int*) (surface + 0x1c) + (x + *(int*) (surface + 0x10) * y) * 2);
 	srcStep = *(unsigned short*) (sprite + 6) * 2;
+	srcBase = src;
+	sprH = sprite[0xa];
+	byteStride = *(int*) (surface + 0x10) * 2;
 	if (transparent == 0) {
 		row = 0;
 		do {

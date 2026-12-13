@@ -98,8 +98,8 @@ void ai_SendAction0x8f(char* e)
 		v = *(unsigned char*) (p + 0x82);
 		u = *(unsigned char*) (p + 0x81);
 		if (!(u < v)) {
-			*(int*) (s + 0x5c) = 2;
 			*(unsigned int*) (p + 0x1b4) = f & ~0x10;
+			*(int*) (s + 0x5c) = 2;
 			*(int*) (s + 0x58) = *(int*) (p + 4);
 			if (v < *(unsigned char*) (p + 0x84)) {
 				cm_SendCopyEntityData((int) s);

@@ -111,20 +111,20 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 		}
 		if ((targetEntity->f_5a.c[0] & 0x41) == 0) {
 			gm_GetCityStatsSummary(v15);
-			if (targetEntity->type.c == 0x11) {
-				v19 = 0x12;
-				rv = gm_RandomMod(0x200);
-				if ((float) rv + v15[6] < 1250.0f) {
-					return 0;
-				}
-			}
-			else {
+			if (targetEntity->type.c != 0x11) {
 				if (targetEntity->type.c != 0x12) {
 					return 0;
 				}
 				v19 = 0x13;
 				rv = gm_RandomMod(0x400);
 				if ((float) rv + v15[6] < 5000.0f) {
+					return 0;
+				}
+			}
+			else {
+				v19 = 0x12;
+				rv = gm_RandomMod(0x200);
+				if ((float) rv + v15[6] < 1250.0f) {
 					return 0;
 				}
 			}

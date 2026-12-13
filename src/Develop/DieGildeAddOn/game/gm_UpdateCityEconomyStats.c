@@ -1,21 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLDDE)
-#define ECO_STATS_BASE 0x947680
-#define ECO_FIELD_EC14 0x946cb4
-#define ECO_TIME_BASE  0x947630
-#define ECO_AVG_BASE   0x947620
-#define ECO_AVG_5      0x947625
-#define ECO_SLOT_START 0x79cd42
-#define ECO_SLOT_END   0x802142
-#else
-#define ECO_STATS_BASE 0x99f5e0
-#define ECO_FIELD_EC14 0x99ec14
-#define ECO_TIME_BASE  0x99f590
-#define ECO_AVG_BASE   0x99f580
-#define ECO_AVG_5      0x99f585
-#define ECO_SLOT_START 0x7f4ca2
-#define ECO_SLOT_END   0x85a0a2
-#endif
+extern char gm_CityStatsBuffer[];
+extern float gm_CityPopulationSlope;
+extern char gm_LastCityPopTime[];
+extern unsigned char gm_CitySkillAverages[16];
+#define ECO_STATS_BASE ((int) gm_CityStatsBuffer)
+#define ECO_FIELD_EC14 ((int) &gm_CityPopulationSlope)
+#define ECO_TIME_BASE  ((int) gm_LastCityPopTime)
+#define ECO_AVG_BASE   ((int) gm_CitySkillAverages)
+#define ECO_AVG_5      ((int) (gm_CitySkillAverages + 5))
+#define ECO_SLOT_START ((int) (gm_EntitySlotTable + 2))
+#define ECO_SLOT_END   ((int) (gm_EntitySlotTable + 2 + 0x65400))
 
 /* ADDRESS: GOLDTL 0x004fb4e0 */
 /* ADDRESS: GOLDDE 0x004e71f0 */

@@ -1,34 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4db650: addresses read from its body (D18) */
-#define ADDR_9A9200 0x9512c0
-#define ADDR_9A9204 0x9512c4
-#define ADDR_9A9208 0x9512c8
-#define ADDR_9A9214 0x9512d4
-#define ADDR_9A9218 0x9512d8
-#define ADDR_9A921C 0x9512dc
-#define ADDR_7731F0 0x71c510 /* gm_CannonTowers 0x71c4d8 + 0x38 */
-#define ADDR_773D70 0x71d090 /* gm_CannonTowers + 0xbb8 */
-#elif defined(REBREW_GOLD)
-#define ADDR_9A9200 0x925100
-#define ADDR_9A9204 0x925104
-#define ADDR_9A9208 0x925108
-#define ADDR_9A9214 0x925114
-#define ADDR_9A9218 0x925118
-#define ADDR_9A921C 0x92511c
-#define ADDR_7731F0 0x6f1040
-#define ADDR_773D70 0x6f1bc0
-#else
-#define ADDR_9A9200 0x9a9200
-#define ADDR_9A9204 0x9a9204
-#define ADDR_9A9208 0x9a9208
-#define ADDR_9A9214 0x9a9214
-#define ADDR_9A9218 0x9a9218
-#define ADDR_9A921C 0x9a921c
-#define ADDR_7731F0 0x7731f0
-#define ADDR_773D70 0x773d70
-#endif
+extern int d2_ActiveCannonUiState[8];
+extern char gm_CannonTowers[];
+#define ADDR_9A9200 ((int) &d2_ActiveCannonUiState[0])
+#define ADDR_9A9204 ((int) &d2_ActiveCannonUiState[1])
+#define ADDR_9A9208 ((int) &d2_ActiveCannonUiState[2])
+#define ADDR_9A9214 ((int) &d2_ActiveCannonUiState[5])
+#define ADDR_9A9218 ((int) &d2_ActiveCannonUiState[6])
+#define ADDR_9A921C ((int) &d2_ActiveCannonUiState[7])
+#define ADDR_7731F0 ((int) (gm_CannonTowers + 0x38))
+#define ADDR_773D70 ((int) &g_citizen_count)
 /* ADDRESS: GOLD 0x004ed480 */
 /* ADDRESS: GOLDTL 0x004ef2e0 */
 /* ADDRESS: GOLDDE 0x004db650 */

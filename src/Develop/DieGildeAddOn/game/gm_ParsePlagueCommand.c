@@ -18,18 +18,18 @@ int gm_ParsePlagueCommand(int a1, int a2, char* s)
 		return 0;
 	}
 	v = atoi(s + 1);
-	if (v <= 10) {
+	if (v > 10) {
+		v = 10;
+	}
+	else {
 		if (v <= 1) {
 			v = 1;
 		}
 	}
-	else {
-		v = 10;
-	}
 	memset(buf, 0, 0xf8);
 	buf[4] = 0x59;
-	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 	*(int*) (buf + 0x58) = v;
+	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 	((HE_MESSAGE_HEADER*) buf)->f_28 = gm_GameTime.a;
 	((HE_MESSAGE_HEADER*) buf)->f_2c.s32 = *(int*) &gm_GameTimeHour;
 	tail = gm_GameTimeTailWord;

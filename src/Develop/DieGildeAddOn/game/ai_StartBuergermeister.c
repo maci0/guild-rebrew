@@ -78,8 +78,8 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 		if (vals[0] != 0 && ptrs[0] != 0) {
 			*(unsigned char*) a3 = 4;
 			a3[1] = 2;
-			e = (unsigned char*) ptrs[0];
 			n = gm_GetTypeProductValue(2);
+			e = (unsigned char*) ptrs[0];
 		}
 		else if (vals[1] != 0 && ptrs[1] != 0) {
 			*(unsigned char*) a3 = 4;

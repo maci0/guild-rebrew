@@ -4,15 +4,6 @@
 #define PROD_WORKER_END 0x78b950
 #define PROD_WORKER_SELECTED 0x78b460
 #define PROD_WORKER_SELECTED_END 0x78b960
-#define PROD_ENTITY_INSTANCE 0x79cebc
-#define PROD_ENTITY_FLAGS 0x79cf08
-#define PROD_ENTITY_UPDATE 0x79cec8
-#define PROD_ENTITY_ID 0x79cd44
-#define PROD_CLOCK_0 0x79cca0
-#define PROD_CLOCK_4 0x79cca4
-#define PROD_CLOCK_8 0x79cca8
-#define PROD_CLOCK_12 0x79ccac
-#define PROD_PLAYER_SELECTION 0x71d7e8
 #define PROD_ROWS 0x7214e0
 #define PROD_ROW_CONTROL 0x721514
 #define PROD_ROW_LAST 0x721a5f
@@ -28,15 +19,6 @@
 #define PROD_WORKER_END 0x7e35d0
 #define PROD_WORKER_SELECTED 0x7e30e0
 #define PROD_WORKER_SELECTED_END 0x7e35e0
-#define PROD_ENTITY_INSTANCE 0x7f4e1c
-#define PROD_ENTITY_FLAGS 0x7f4e68
-#define PROD_ENTITY_UPDATE 0x7f4e28
-#define PROD_ENTITY_ID 0x7f4ca4
-#define PROD_CLOCK_0 0x7f4c00
-#define PROD_CLOCK_4 0x7f4c04
-#define PROD_CLOCK_8 0x7f4c08
-#define PROD_CLOCK_12 0x7f4c0c
-#define PROD_PLAYER_SELECTION 0x7746cc
 #define PROD_ROWS 0x779160
 #define PROD_ROW_CONTROL 0x779194
 #define PROD_ROW_LAST 0x7796df
@@ -56,6 +38,17 @@ extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
 /* Runs the town trade/settlement dialog: opens the window, collects the shop
    list, draws the goods rows and processes input until the player closes it. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int gm_GameTime;
+extern char* sv_SelectedBuilding;
+#define PROD_ENTITY_INSTANCE ((int) (gm_EntitySlotTable + 0x17c))
+#define PROD_ENTITY_FLAGS ((int) (gm_EntitySlotTable + 0x1c8))
+#define PROD_ENTITY_UPDATE ((int) (gm_EntitySlotTable + 0x188))
+#define PROD_ENTITY_ID ((int) (gm_EntitySlotTable + 4))
+#define PROD_CLOCK_0 ((int) &gm_GameTime)
+#define PROD_CLOCK_4 ((int) &gm_GameTimeHour)
+#define PROD_CLOCK_8 ((int) &gm_GameTimeSliceDword)
+#define PROD_CLOCK_12 ((int) &gm_GameTimeTailWord)
+#define PROD_PLAYER_SELECTION ((int) &sv_SelectedBuilding)
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } BUILDING_ROW;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_Handel_Handel_PRODUKTION[25];

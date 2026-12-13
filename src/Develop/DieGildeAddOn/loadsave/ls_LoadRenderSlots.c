@@ -4,37 +4,19 @@ extern volatile int gm_GameTicks;
 /* Load the eight 0x170-byte render-object records from a save stream.  Older
    versions (before 0x10055) carry no rotation block, so the two rotation
    floats are forced to 1.0f. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4dbae0: addresses read from its body (D18) */
-#define ADDR_9A9200 0x9512c0
-#define ADDR_9A9204 0x9512c4
-#define ADDR_9A9208 0x9512c8
-#define ADDR_9A9214 0x9512d4
-#define ADDR_9A9218 0x9512d8
-#define ADDR_9A921C 0x9512dc
-#define ADDR_772FF8 0x71c318
-#define ADDR_7731B8 0x71c4d8 /* gm_CannonTowers */
-#define ADDR_4EF250 0x4db5c0 /* gm_NotifyDomizilCallback */
-#elif defined(REBREW_GOLD)
-#define ADDR_9A9200 0x925100
-#define ADDR_9A9204 0x925104
-#define ADDR_9A9208 0x925108
-#define ADDR_9A9214 0x925114
-#define ADDR_9A9218 0x925118
-#define ADDR_9A921C 0x92511c
-#define ADDR_772FF8 0x6f0e48
-#define ADDR_7731B8 0x6f1008
-#define ADDR_4EF250 0x4ed3f0
-#else
-#define ADDR_9A9200 0x9a9200
-#define ADDR_9A9204 0x9a9204
-#define ADDR_9A9208 0x9a9208
-#define ADDR_9A9214 0x9a9214
-#define ADDR_9A9218 0x9a9218
-#define ADDR_9A921C 0x9a921c
-#define ADDR_772FF8 0x772ff8
-#define ADDR_7731B8 0x7731b8
-#define ADDR_4EF250 0x4ef250
-#endif
+extern int d2_ActiveCannonUiState[8];
+extern char gm_CannonTowerSlotStates[];
+extern char gm_CannonTowers[];
+void gm_NotifyDomizilCallback(void);
+#define ADDR_9A9200 ((int) &d2_ActiveCannonUiState[0])
+#define ADDR_9A9204 ((int) &d2_ActiveCannonUiState[1])
+#define ADDR_9A9208 ((int) &d2_ActiveCannonUiState[2])
+#define ADDR_9A9214 ((int) &d2_ActiveCannonUiState[5])
+#define ADDR_9A9218 ((int) &d2_ActiveCannonUiState[6])
+#define ADDR_9A921C ((int) &d2_ActiveCannonUiState[7])
+#define ADDR_772FF8 ((int) gm_CannonTowerSlotStates)
+#define ADDR_7731B8 ((int) gm_CannonTowers)
+#define ADDR_4EF250 ((unsigned int) gm_NotifyDomizilCallback)
 /* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDE 0x004dbae0 */

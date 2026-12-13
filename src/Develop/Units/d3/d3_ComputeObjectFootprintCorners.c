@@ -81,7 +81,7 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 			p += 3;
 		} while (i < n);
 	}
-	if (i < n) {
+	if (i <= n - 1) {
 		p = (float*) *(char**) (m + 0x27c) + i * 3;
 		e = *(char**) (obj + 0x1ec);
 		n -= i;

@@ -27,40 +27,38 @@ int d2_CreateElement(int, int, int);
 int sprintf(char*, const char*, ...);
 char* strrchr(const char*, int);
 
+extern char* d2_VisitedBuilding;
+extern unsigned char* d2_InteriorBuilding;
+extern int d2_GroundplanElements[15];
+extern char d2_ResourceBaseDir[256];
+#if !defined(REBREW_GOLD)
+extern char* d2_GroundplanMaskSurface;
+extern int tp_d2_GroundplanSurface;
+#endif
 /* ADDRESS: GOLDTL 0x00527540 */
 /* ADDRESS: GOLDDE 0x00510750 */
 void d2_LoadBuildingGroundplan(void)
 {
+#define GROUNDPLAN_VA_7746C4 ((int) &d2_VisitedBuilding)
+#define GROUNDPLAN_VA_7746C8 ((int) &d2_InteriorBuilding)
+#define GROUNDPLAN_VA_7EA380 ((int) d2_GroundplanElements)
+#define GROUNDPLAN_VA_1015DA0 ((int) d2_ResourceBaseDir)
+#define GROUNDPLAN_VA_1040494 ((int) &d2_ViewportWidth)
 #if defined(REBREW_GOLD)
 #define GROUNDPLAN_VA_6A24EC 0x62379c
 #define GROUNDPLAN_VA_6A2519 0x6237c9
 #define GROUNDPLAN_VA_774680 0x6f22c4
 #define GROUNDPLAN_VA_774684 0x6f22c8
-#define GROUNDPLAN_VA_7746C4 0x6f2308
-#define GROUNDPLAN_VA_7746C8 0x6f230c
-#define GROUNDPLAN_VA_7EA380 0x7662e0
-#define GROUNDPLAN_VA_1015DA0 0xf8ef80
-#define GROUNDPLAN_VA_1040494 0xfb9072
 #elif defined(REBREW_GOLDDE)
 #define GROUNDPLAN_VA_6A24EC 0x64ca24
 #define GROUNDPLAN_VA_6A2519 0x64ca51
-#define GROUNDPLAN_VA_774680 0x71d79c
-#define GROUNDPLAN_VA_774684 0x71d7a0
-#define GROUNDPLAN_VA_7746C4 0x71d7e0
-#define GROUNDPLAN_VA_7746C8 0x71d7e4
-#define GROUNDPLAN_VA_7EA380 0x7924a0
-#define GROUNDPLAN_VA_1015DA0 0xfbb200
-#define GROUNDPLAN_VA_1040494 0xfe58f4
+#define GROUNDPLAN_VA_774680 ((int) &d2_GroundplanMaskSurface)
+#define GROUNDPLAN_VA_774684 ((int) &tp_d2_GroundplanSurface)
 #else
 #define GROUNDPLAN_VA_6A24EC 0x6a24ec
 #define GROUNDPLAN_VA_6A2519 0x6a2519
-#define GROUNDPLAN_VA_774680 0x774680
-#define GROUNDPLAN_VA_774684 0x774684
-#define GROUNDPLAN_VA_7746C4 0x7746c4
-#define GROUNDPLAN_VA_7746C8 0x7746c8
-#define GROUNDPLAN_VA_7EA380 0x7ea380
-#define GROUNDPLAN_VA_1015DA0 0x1015da0
-#define GROUNDPLAN_VA_1040494 0x1040494
+#define GROUNDPLAN_VA_774680 ((int) &d2_GroundplanMaskSurface)
+#define GROUNDPLAN_VA_774684 ((int) &tp_d2_GroundplanSurface)
 #endif
 	char buf[256];
 	char key[4];

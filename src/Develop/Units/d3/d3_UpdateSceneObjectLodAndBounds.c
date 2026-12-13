@@ -21,9 +21,9 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 	float* src;
 	int i;
 
-	result = o[0] | 0x40;
 	d3_FrameUpdatedObjectCount = d3_FrameUpdatedObjectCount + 1;
 	transformObject = d3_SelectObjectLod((unsigned int) o);
+	result = o[0] | 0x40;
 	if (transformObject != 0) {
 		p = *(int*) (o + 0x1ec);
 		d3_FrameFaceCount = d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
@@ -32,7 +32,7 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 		*(int*) (o + 0x1cc) = transformObject;
 		flags = (((sel & 1) << 3) ^ (*(unsigned char*) (o + 0x214) & 0xf3));
 		*(unsigned char*) (o + 0x214) = flags;
-		if (*(int*) (p + 0xb0) == d3_CurrentTick) {
+		if (d3_CurrentTick == *(int*) (p + 0xb0)) {
 			tickFlags = *(unsigned char*) (p + 0x163d) | 0x40;
 			*(unsigned char*) (p + 0x163d) = tickFlags;
 			return tickFlags;

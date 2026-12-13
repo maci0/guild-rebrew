@@ -93,7 +93,7 @@ extern double dbl_0_95;
 #endif
 
 void cm_BeginPacketFieldDelta(char*, int);
-void cm_AppendPacketFieldDelta(int, int, int, int*);
+int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void cm_RequestChangeAttribute(void);
 void cm_StepCommandQueue(void);
 void cm_RequestChangeFloat(int, int, float);
@@ -120,12 +120,12 @@ void gm_RefreshEntityChainStats(void)
 
 	gm_FindRichestEntity(&flag, &n);
 	gm_QueuedCommandCount = 0;
-	for (e = (char*) g_slot_table; e < (char*) (g_slot_table + 0x65400); e += 0x21c) {
+	for (e = (char*) g_slot_table; (int) e < (int) (g_slot_table + 0x65400); e += 0x21c) {
 		if (gm_QueuedCommandCount > 0x40) {
 			cm_StepCommandQueue();
 			gm_QueuedCommandCount = 0;
 		}
-		if (*(short*) e == -1) {
+		if (*(unsigned short*) e == 0xffff) {
 			continue;
 		}
 		if (*(unsigned char*) (e + 2) >= 0xa) {
@@ -134,9 +134,9 @@ void gm_RefreshEntityChainStats(void)
 		if (*(unsigned char*) (e + 8) <= 0) {
 			continue;
 		}
-		r = gm_CalcPersonWealth(*(unsigned short*) e);
 		total = 0;
 		count = 0;
+		r = gm_CalcPersonWealth(*(unsigned short*) e);
 		cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
 		p = (int*) (e + 0x1d8);
 		for (i = 0; i < 3; i++, p++) {
@@ -156,7 +156,7 @@ void gm_RefreshEntityChainStats(void)
 		x *= 0.5;
 		gm_QueuedCommandCount++;
 		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - x));
-		inv = (-(*(float*) (e + 0xb4) - dbl_0_95 * *(float*) (e + 0xb4)));
+		inv = (-(*(float*) (e + 0xb4) - 0.95 * *(float*) (e + 0xb4)));
 		cm_BeginSecondaryPacketDelta((int*) e);
 		cm_AppendDesireDelta(3, *(int*) &inv);
 		cm_SendChangeDesire();

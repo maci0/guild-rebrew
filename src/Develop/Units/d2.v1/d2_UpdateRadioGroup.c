@@ -36,15 +36,10 @@ typedef struct RadioCtrlGold {
 } RadioCtrlGold;
 #endif
 
-#if defined(REBREW_GOLDDE)
-#define RADIO_MOUSE_STATE 0x627bd8
-#define RADIO_LAST_CURSOR_X 0x661e18
-#define RADIO_LAST_CURSOR_Y 0x661e1c
-#else
-#define RADIO_MOUSE_STATE 0x67d3d0
-#define RADIO_LAST_CURSOR_X 0x6b8af8
-#define RADIO_LAST_CURSOR_Y 0x6b8afc
-#endif
+extern int d2_RadioGroupCursorInit, d2_RadioGroupLastMouseX, d2_RadioGroupLastMouseY;
+#define RADIO_MOUSE_STATE ((int) &d2_RadioGroupCursorInit)
+#define RADIO_LAST_CURSOR_X ((int) &d2_RadioGroupLastMouseX)
+#define RADIO_LAST_CURSOR_Y ((int) &d2_RadioGroupLastMouseY)
 
 /* ADDRESS: GOLD 0x0046c6b0 */
 /* ADDRESS: GOLDTL 0x00469630 */

@@ -82,9 +82,9 @@ int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 			sprintf(event + 0x9c, str_fmt_s, path);
 			v6 = *(unsigned int*) (a0 + 4);
 			((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = v6;
-			*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
-			((HE_MESSAGE_0D*) event)->f_58 = v6;
 			v4 = *(unsigned int*) (a1 + 4);
+			((HE_MESSAGE_0D*) event)->f_58 = v6;
+			*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
 			event[4] = 13;
 			event[0x36] = 2;
 			((HE_MESSAGE_0D*) event)->f_5c = v4;

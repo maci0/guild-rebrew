@@ -75,45 +75,34 @@ static int ent34(char* e)
 	return *(int*)(*(int*)(e + 0x184) + 0x34);
 }
 
+extern char str_cmb_i[7];
+extern unsigned short* cut_CombatAttackerEntity;
+extern float cut_CombatDamageScale;
+extern void* cut_ActiveBattleContext;
+extern char cut_ParticipantSlots[];
+extern int d2_SharedTempX;
+extern int d2_SharedTempY;
+extern unsigned short* cut_CombatDefenderEntity;
+extern char str_dummy_sp_OFF_WARENSAVE[23];
+extern char str_dummy_sp_DEF_WARENSAVE[23];
+extern int gm_TaskProgressCounter;
+#define ADDR_68B85C ((int) str_cmb_i)
+#define ADDR_772E98 ((int) &cut_CombatAttackerEntity)
+#define ADDR_68B798 ((int) &cut_CombatDamageScale)
+#define ADDR_772EB4 ((int) &cut_ActiveBattleContext)
+#define ADDR_9B0E20 ((int) cut_ParticipantSlots)
+#define ADDR_102D020 ((int) &d2_SharedTempX)
+#define ADDR_102D024 ((int) &d2_SharedTempY)
+#define ADDR_772E9C ((int) &cut_CombatDefenderEntity)
+#define ADDR_68BF70 ((int) str_dummy_sp_OFF_WARENSAVE)
+#define ADDR_68BF58 ((int) str_dummy_sp_DEF_WARENSAVE)
+#define ADDR_9B0000 ((int) &gm_TaskProgressCounter)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c59f0: addresses read from its body (D18) */
-#define ADDR_68B85C 0x635e94
-#define ADDR_772E98 0x71c1b8
-#define ADDR_68B798 0x635de8
 #define ADDR_664F20 0x617e08
-#define ADDR_772EB4 0x71c1d4
-#define ADDR_9B0E20 0x958ca0
-#define ADDR_102D020 0xfd2480
-#define ADDR_102D024 0xfd2484
-#define ADDR_772E9C 0x71c1bc
-#define ADDR_68BF70 0x6365a8
-#define ADDR_68BF58 0x636590
-#define ADDR_9B0000 0x958080
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4d76a0: native addresses from 0x4d7804..0x4d8864 */
-#define ADDR_68B85C 0x60cbe4
-#define ADDR_772E98 0x6f0ce8
-#define ADDR_68B798 0x60cb38
 #define ADDR_664F20 0x5edc78
-#define ADDR_772EB4 0x6f0d04
-#define ADDR_9B0E20 0x92cae0
-#define ADDR_102D020 0xfa5f00
-#define ADDR_102D024 0xfa5f04
-#define ADDR_772E9C 0x6f0cec
-#define ADDR_68BF70 0x60d2f8
-#define ADDR_68BF58 0x60d2e0
-#define ADDR_9B0000 0x92bec0
 #else
-#define ADDR_68B85C 0x68b85c
-#define ADDR_772E98 0x772e98
-#define ADDR_68B798 0x68b798
 #define ADDR_664F20 0x664f20
-#define ADDR_772EB4 0x772eb4
-#define ADDR_9B0E20 0x9b0e20
-#define ADDR_102D020 0x102d020
-#define ADDR_102D024 0x102d024
-#define ADDR_772E9C 0x772e9c
-#define ADDR_68BF70 0x68bf70
-#define ADDR_68BF58 0x68bf58
-#define ADDR_9B0000 0x9b0000
 #endif
 /* ADDRESS: GOLDTL 0x004d8d00 */
 /* ADDRESS: GOLDDE 0x004c59f0 */
