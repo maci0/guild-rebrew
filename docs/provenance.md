@@ -39963,3 +39963,8 @@ Integrated main through 23af20f5f at the maintainer's request. Measured overlaps
 GoldTL also needed 14 absolute bindings. Their addresses are recorded in the GoldTL data store. The maintainer approved the inherited checkpoint waiver. The remaining two d3_UpdateRain findings and the d2_EnterBuildingObjekt finding reproduce on main and were present in the approved report. Four rows remain unmeasured. The waiver excludes new findings and stored falls.
 
 The host clang-tidy hook could not parse the MSVC header and type context. Skipped that hook for this merge. Native builds, strict Rebrew lint and the remaining hooks were checked.
+- 2026-12-14: daily integration of the local pipeline's matches onto main 23af20f5f (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x0043c240, 0x00476ff0, 0x005ae390, 0x005b21e0; Europa1400Gold_TL.exe: 0x00406560, 0x00420db0, 0x00441720, 0x0054ac70.
+
+## 2026-12-14 Daily integration PR 31
+
+Integrated seven stronger function bodies. Kept main's cart dialog because the versions tied on all three clients and recorded the retained body's Gold RELOC verdict. The floor-height and shutdown candidates improved the affected targets without a rank loss on their twins. Kept established hover globals where their native addresses agree. Added address bindings for the Gold and GoldTL link inputs and retained the existing comparison stubs. The Gold stub generator's dry run passes with the explicit d2_AddDirtyRect ABI.

@@ -27,3 +27,9 @@
 .set _str_Locations_Domizil_Alchemistry1, 0x6a9380
 .globl _txt_FireWorkerConfirmMsg
 .set _txt_FireWorkerConfirmMsg, 0x14abbf8
+.globl _d3_CameraPanLastTick
+.set _d3_CameraPanLastTick, 0x774750
+.globl _d3_CameraPanVelX
+.set _d3_CameraPanVelX, 0x774744
+.globl _d3_CameraPanVelY
+.set _d3_CameraPanVelY, 0x77474c

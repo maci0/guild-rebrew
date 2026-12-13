@@ -1,5 +1,3 @@
-
-
 extern int d2_CityMapPreviewSurface;
 extern char gm_TownTable[];
 extern char d2_ResourceBaseDir[];
@@ -28,7 +26,7 @@ void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
 void d3_UnlockSurfaceHandle(int);
 void d2_DestroySurface(Bmp24Surf*);
 #endif
-
+/* ADDRESS: GOLD 0x005b21e0 */
 /* ADDRESS: GOLDDE 0x0059ffc0 */
 void d2_LoadCityMapImage(void)
 {
@@ -39,19 +37,18 @@ void d2_LoadCityMapImage(void)
 	sprintf(path, "%sbmp\\maps\\%s.bmp", d2_ResourceBaseDir, gm_TownTable + gm_ActiveTownIndex * 756);
 	img = (Bmp24Surf*) d2_LoadBmp24Surface(path);
 	if (img != 0) {
-		int desc[16];
-		memset(desc, 0, sizeof(desc));
-		desc[1] = img->w;
-		desc[2] = img->h;
-		d2_CityMapPreviewSurface = gfx_CreateSurface(desc, 0xb);
-		d2_LockSurface(d2_CityMapPreviewSurface);
-		d2_CopyRgb24ToSurface16(0, 0, img->w, img->h, img->pixels, 0, 0, d2_CityMapPreviewSurface);
-		d2_CityMapWidth = img->w;
-		d2_CityMapHeight = img->h;
-		flt_5_33 = 7.5f;
-		if (d2_CityMapWidth < 0x780) {
-			flt_5_33 = 5.33f;
+		{
+			int desc[16];
+			memset(desc, 0, sizeof(desc));
+			desc[1] = img->w;
+			desc[2] = img->h;
+			d2_CityMapPreviewSurface = gfx_CreateSurface(desc, 0xb);
+			d2_LockSurface(d2_CityMapPreviewSurface);
+			d2_CopyRgb24ToSurface16(0, 0, img->w, img->h, img->pixels, 0, 0, d2_CityMapPreviewSurface);
+			d2_CityMapWidth = img->w;
+			d2_CityMapHeight = img->h;
 		}
+		flt_5_33 = (d2_CityMapWidth >= 0x780) ? 7.5f : 5.33f;
 		d3_UnlockSurfaceHandle(d2_CityMapPreviewSurface);
 		d2_DestroySurface(img);
 	}

@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 extern int gm_CollectEntityCarts(int a0, int a1);
-extern int io_FormatTextBuffer(char *a0, char *a1, ...);
-extern int d2_ShowModalMessageBox(char *a0, int a1);
-extern int d2_LoadForm(int a0, int a1, char *a2);
+extern int io_FormatTextBuffer(char* a0, char* a1, ...);
+extern int d2_ShowModalMessageBox(char* a0, int a1);
+extern int d2_LoadForm(int a0, int a1, char* a2);
 extern void d2_CenterDialogWindows(int a0);
 extern void d2_SetForm(int a0, int a1);
 int io_AppendText(char*, ...);
@@ -15,12 +15,12 @@ extern void d2_DrawPanelFrame(int a0, int a1, int a2);
 extern int d2_CreateRadioGroup(int a0, int a1, int a2, int a3);
 extern int d2_SelectRadioGroup(int a0, int a1);
 
-extern int main_RunFrameLoop(void *a0, int a1);
+extern int main_RunFrameLoop(void* a0, int a1);
 extern void d2_DestroyForm(int a0);
 extern int d2_ClearRadioGroup(int a0);
 extern float eval_ObjektPreis2Credits(int a0, int a1);
-extern int gm_CheckEntityStock(char *a0, int a1, unsigned char a2);
-extern void d2_SetControlText(int a0, char *a1);
+extern int gm_CheckEntityStock(char* a0, int a1, unsigned char a2);
+extern void d2_SetControlText(int a0, char* a1);
 extern void d2_CenterElement(int a0);
 extern void cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
 extern int gm_GetEntityTableEntry(int a0);
@@ -78,11 +78,12 @@ void d2_ShowNewCartDialog(int sourceObj)
 				}
 			}
 		}
-		else if (d2_DialogButtonAction ==
+		else if (
+			d2_DialogButtonAction ==
 #if defined(REBREW_GOLD)
-				 0
+			0
 #else
-				 2
+			2
 #endif
 		) {
 			if (d2_CurrentElementId == confirmButton) {

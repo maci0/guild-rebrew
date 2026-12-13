@@ -1,3 +1,29 @@
+void d3_ShutdownShadowSystem(void);
+extern unsigned char g_633451;
+extern unsigned char g_63345c;
+extern unsigned int g_633dc4;
+extern char* g_633448;
+extern int g_633444;
+extern char g_fd7c20;
+extern char g_fe7420;
+extern char* g_fc52f0;
+extern char g_fc2700;
+extern char* g_fb98f4;
+extern char g_fb9280;
+extern int g_6338c4;
+extern char* g_633738;
+extern char* g_633dd4;
+extern char* g_5fb5b0;
+extern char* g_fc2ffc;
+extern char g_fc4a40;
+extern char* g_fc26e0;
+extern char g_fe7440;
+extern int g_fb9900;
+extern int g_fb9904;
+extern void* g_fb9908;
+extern void* g_fc2de0;
+extern void* g_fe75c0;
+extern void* g_fba940;
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -19,105 +45,94 @@ void d3_Shutdown(void)
 	int saved;
 	int i;
 	char* context;
-	char* t;
+	char* temp;
 
-	if (*(unsigned char*) 0x633451 == 0) {
+	if (g_633451 == 0) {
 		return;
 	}
-	*(unsigned int*) (*(char**) (*(char**) 0x633448 + 0x1ec) + 0xfc) = (*(unsigned int*) 0x633dc4 >> 4) * 25;
-	*(unsigned char*) 0x633451 = 0;
-	saved = *(int*) 0x633444;
-	*(unsigned int*) (*(char**) (*(char**) 0x633448 + 0x1ec) + 0x100) =
-		*(unsigned int*) 0x633dc4 + *(unsigned int*) 0x633dc4;
-	d3_DisposeObject(*(char**) 0x633448);
-	*(char**) 0x633448 = 0;
-	context = (char*) 0xfd7c20;
-	for (i = 0; (int) context < (int) 0xfe7420; context += 0x3e0, ++i) {
+	g_633451 = 0;
+	saved = g_633444;
+	(*(int**) (g_633448 + 0x1ec))[0x3f] = (g_633dc4 >> 4) * 25;
+	(*(int**) (g_633448 + 0x1ec))[0x40] = g_633dc4 * 2;
+	d3_DisposeObject(g_633448);
+	g_633448 = 0;
+	i = 0;
+	context = &g_fd7c20;
+	do {
 		if (i != saved && *(int*) context != 0) {
 			d3_SelectSceneContext(i, 1);
-			t = *(char**) 0xfc52f0;
-			while (t != (char*) 0xfc2700) {
-				d3_DisposeObject(t);
-				t = *(char**) 0xfc52f0;
+			while ((temp = g_fc52f0) != &g_fc2700) {
+				d3_DisposeObject(temp);
 			}
-			t = *(char**) 0xfb98f4;
-			*(int*) 0x6338c4 = 0;
-			while (t != (char*) 0xfb9280) {
-				d3_DestroyEffect(t);
-				t = *(char**) 0xfb98f4;
+			g_6338c4 = 0;
+			while ((temp = g_fb98f4) != &g_fb9280) {
+				d3_DestroyEffect(temp);
 			}
-			t = *(char**) 0x633738;
-			if (t != 0) {
-				d3_DestroyFloor(t);
-				*(char**) 0x633738 = 0;
+			temp = g_633738;
+			if (temp != 0) {
+				d3_DestroyFloor(temp);
+				g_633738 = 0;
 			}
-			t = *(char**) 0x633dd4;
-			if (t != 0) {
-				d3_DestroySky(t);
-				*(char**) 0x633dd4 = 0;
+			temp = g_633dd4;
+			if (temp != 0) {
+				d3_DestroySky(temp);
+				g_633dd4 = 0;
 			}
-			t = *(char**) (*(char**) 0x5fb5b0 + 0x3c8);
-			if (t != 0) {
-				m_FreeTracked(t);
-				*(void**) (*(char**) 0x5fb5b0 + 0x3c8) = 0;
+			temp = *(char**) (g_5fb5b0 + 0x3c8);
+			if (temp != 0) {
+				m_FreeTracked(temp);
+				*(char**) (g_5fb5b0 + 0x3c8) = 0;
 			}
 		}
-	}
-	if (saved != *(int*) 0x633444) {
+		context += 0x3e0;
+		i++;
+	} while ((int) context < (int) &g_fe7420);
+	if (saved != g_633444) {
 		d3_SelectSceneContext(saved, 1);
 	}
-	t = *(char**) 0xfc52f0;
-	while (t != (char*) 0xfc2700) {
-		d3_DisposeObject(t);
-		t = *(char**) 0xfc52f0;
+	while ((temp = g_fc52f0) != &g_fc2700) {
+		d3_DisposeObject(temp);
 	}
-	t = *(char**) 0x633738;
-	if (t != 0) {
-		d3_DestroyFloor(t);
-		*(char**) 0x633738 = 0;
+	temp = g_633738;
+	if (temp != 0) {
+		d3_DestroyFloor(temp);
+		g_633738 = 0;
 	}
-	t = *(char**) 0x633dd4;
-	if (t != 0) {
-		d3_DestroySky(t);
-		*(char**) 0x633dd4 = 0;
+	temp = g_633dd4;
+	if (temp != 0) {
+		d3_DestroySky(temp);
+		g_633dd4 = 0;
 	}
 	d3_DestroyAllEffects();
-	t = *(char**) (*(char**) 0x5fb5b0 + 0x3c8);
-	if (t != 0) {
-		m_FreeTracked(t);
-		*(void**) (*(char**) 0x5fb5b0 + 0x3c8) = 0;
+	temp = *(char**) (g_5fb5b0 + 0x3c8);
+	if (temp != 0) {
+		m_FreeTracked(temp);
+		*(char**) (g_5fb5b0 + 0x3c8) = 0;
 	}
-	t = *(char**) 0xfc2ffc;
-	while (t != (char*) 0xfc4a40) {
-		(*(void (**)(char*))(t + 0x1e8))(t);
-		t = *(char**) 0xfc2ffc;
+	while ((temp = g_fc2ffc) != &g_fc4a40) {
+		(*(void (**)(char*))(temp + 0x1e8))(temp);
 	}
-	t = *(char**) 0xfc26e0;
-	while (t != (char*) 0xfe7440) {
-		d3_ReleaseAnim(t, 1);
-		t = *(char**) 0xfc26e0;
+	while ((temp = g_fc26e0) != &g_fe7440) {
+		d3_ReleaseAnim(temp, 1);
 	}
-	if (*(int*) 0xfb9900 != 0 && *(void**) 0xfb9908 != 0) {
-		m_FreeTracked(*(void**) 0xfb9908);
-		*(void**) 0xfb9908 = 0;
-		*(int*) 0xfb9900 = 0;
-		*(int*) 0xfb9904 = 0;
+	if (g_fb9900 != 0 && (temp = (char*) g_fb9908) != 0) {
+		m_FreeTracked(temp);
+		g_fb9908 = 0;
+		g_fb9900 = 0;
+		g_fb9904 = 0;
 	}
-	m_FreeTracked(*(void**) 0xfc2de0);
-	m_FreeTracked(*(void**) 0xfe75c0);
-	*(void**) 0xfc2de0 = 0;
-	*(void**) 0xfe75c0 = 0;
+	m_FreeTracked(g_fc2de0);
+	g_fc2de0 = 0;
+	m_FreeTracked(g_fe75c0);
+	g_fe75c0 = 0;
 	d3_DestroyActiveSky();
-	((void (*)(void)) 0x45aed0)();
+	d3_ShutdownShadowSystem();
 	d3_ShutdownFloorTiles();
-	((void (*)(void)) 0x45fcf0)();
+	d3_ReleaseAllRenderTextures();
 	d3_ResetGeometryScratchState();
-	if (*(unsigned char*) 0x63345c != 0) {
-		*(int*) 0xfba940 = 0;
+	g_fba940 = 0;
+	if (g_63345c != 0) {
 		d3d_ReleaseRenderDevice();
-	}
-	else {
-		*(int*) 0xfba940 = 0;
 	}
 	dd_ReleaseDisplayResources();
 }

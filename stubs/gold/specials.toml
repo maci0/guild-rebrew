@@ -19,6 +19,14 @@ unsigned char IID_IDirectDraw4[16] = {0};
 [specials.fcn_004c2d90]
 impl = ""
 
+# Explicit ABI for the existing Gold comparison stub.
+[specials.d2_AddDirtyRect]
+impl = """
+void __cdecl d2_AddDirtyRect(int a, int b, int c, int d)
+{
+}
+"""
+
 # Shared C video-list providers replace these comparison functions.
 [specials.fcn_0041f5f0]
 impl = ""

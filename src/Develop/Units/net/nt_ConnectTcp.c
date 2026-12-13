@@ -65,78 +65,69 @@ int nt_ConnectTcp(char* host, int port)
 	unsigned int s;
 	int i;
 	int r;
+	int (__stdcall *lasterror)(void);
 
 	nt_ResetPacketStats();
-	nt_ClientSocket = -1;
+	s = (unsigned int) -1;
+	nt_ClientSocket = s;
 	nt_RecvBuffer = 0;
 	nt_SendBuffer = 0;
 	nt_RecvOffset = 0;
 	nt_SendOffset = 0;
 	nt_ConnectionClosed = 0;
-	if (host == 0) {
-		return -1;
-	}
+	if (host == 0)
+		return s;
 	WSAStartup(2, wsa);
 	nt_WsaInitialized = 1;
 	s = socket(2, 1, 6);
-	if (s != (unsigned int) -1) {
-		opt = 1;
-		if (setsockopt(s, 0xffff, 4, (char*) &opt, 4) == -1) {
+	if (s == (unsigned int) -1)
+		goto cleanup;
+	opt = 1;
+	if (setsockopt(s, 0xffff, 4, (char*) &opt, 4) == -1)
+		goto fail;
+	opt = 1;
+	if (setsockopt(s, 0xffff, ~0x80, (char*) &opt, 4) == -1)
+		goto fail;
+	opt = 0x40000;
+	if (setsockopt(s, 0xffff, 0x1002, (char*) &opt, 4) == -1)
+		goto fail;
+	opt = 0x20000;
+	if (setsockopt(s, 0xffff, 0x1001, (char*) &opt, 4) == -1)
+		goto fail;
+	opt = 1;
+	if (ioctlsocket(s, 0x8004667e, (unsigned long*) &opt) == -1)
+		goto fail;
+	addr.sin_family = 2;
+	addr.sin_addr = inet_addr(host);
+	if (addr.sin_addr == 0xffffffff) {
+		h = gethostbyname(host);
+		if (h == 0)
 			goto fail;
-		}
-		opt = 1;
-		if (setsockopt(s, 0xffff, ~0x80, (char*) &opt, 4) == -1) {
-			goto fail;
-		}
-		opt = 0x40000;
-		if (setsockopt(s, 0xffff, 0x1002, (char*) &opt, 4) == -1) {
-			goto fail;
-		}
-		opt = 0x20000;
-		if (setsockopt(s, 0xffff, 0x1001, (char*) &opt, 4) == -1) {
-			goto fail;
-		}
-		opt = 1;
-		if (ioctlsocket(s, 0x8004667e, (unsigned long*) &opt) == -1) {
-			goto fail;
-		}
-		addr.sin_family = 2;
-		addr.sin_addr = inet_addr(host);
-		if (addr.sin_addr == 0xffffffff) {
-			h = gethostbyname(host);
-			if (h == 0) {
-				goto fail;
-			}
-			addr.sin_addr = **(unsigned long**) h->h_addr_list;
-		}
-		addr.sin_port = htons(port);
-		if (connect(s, &addr, 16) != 0 && WSAGetLastError() != 0x2733) {
-			nt_LogWinsockError(WSAGetLastError());
-			goto fail;
-		}
-		tv.tv_sec = 0;
-		tv.tv_usec = 500000;
-		for (i = 0; i < 16; i++) {
-			fds.fd_array[0] = s;
-			fds.fd_count = 1;
-			r = select(1, 0, &fds, 0, &tv);
-			if (r == -1) {
-				break;
-			}
-			if (r != 0) {
-				goto connected;
-			}
-		}
-		nt_LogWinsockError(WSAGetLastError());
-fail:
-		shutdown(s, 2);
-		closesocket(s);
+		addr.sin_addr = **(unsigned long**) h->h_addr_list;
 	}
-	nt_WsaInitialized = 0;
-	WSACleanup();
-	s = -1;
-	return s;
-connected:
+	addr.sin_port = htons(port);
+	if (connect(s, &addr, 16) != 0) {
+		lasterror = WSAGetLastError;
+		if (lasterror() != 0x2733) {
+			nt_LogWinsockError(lasterror());
+			goto fail;
+		}
+	}
+	i = 0;
+	tv.tv_sec = 0;
+	tv.tv_usec = 500000;
+poll:
+	fds.fd_array[0] = s;
+	fds.fd_count = 1;
+	r = select(1, 0, &fds, 0, &tv);
+	if (r == -1)
+		goto report;
+	if (r == 0) {
+		i++;
+		if (i < 16)
+			goto poll;
+		goto report;
+	}
 	len = 4;
 	if (getsockopt(s, 0xffff, 0x1001, (char*) &opt, &len) != -1) {
 		sprintf(buf, "getsockopt SO_SNDBUF: %d", opt);
@@ -147,4 +138,13 @@ connected:
 	}
 	nt_ClientSocket = s;
 	return s;
+report:
+	nt_LogWinsockError(WSAGetLastError());
+fail:
+	shutdown(s, 2);
+	closesocket(s);
+cleanup:
+	nt_WsaInitialized = 0;
+	WSACleanup();
+	return -1;
 }

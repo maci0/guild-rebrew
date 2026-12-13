@@ -10,10 +10,10 @@
 .set _d2_HitWindowResult, 0x5fe72c
 .globl _d2_CurrentFont
 .set _d2_CurrentFont, 0x5fe718
-.globl _d2_HoverAnchorX
-.set _d2_HoverAnchorX, 0x5febbc
-.globl _d2_HoverAnchorY
-.set _d2_HoverAnchorY, 0x5febc0
+.globl _d2_GoldHoverAnchorX
+.set _d2_GoldHoverAnchorX, 0x5febbc
+.globl _d2_GoldHoverAnchorY
+.set _d2_GoldHoverAnchorY, 0x5febc0
 .globl _d2_HoverPendingFlag
 .set _d2_HoverPendingFlag, 0x6ed9e4
 .globl _d2_HoverPreviousControlId
@@ -136,3 +136,31 @@
 .set _str_scenes_ChooseCity_ed3, 0x624af4
 .globl _tp_d2_HoveredControl
 .set _tp_d2_HoveredControl, 0xf8a670
+.globl _d3_CameraPanLastTick
+.set _d3_CameraPanLastTick, 0x6f2394
+.globl _d3_CameraPanVelX
+.set _d3_CameraPanVelX, 0x6f2388
+.globl _d3_CameraPanVelY
+.set _d3_CameraPanVelY, 0x6f2390
+.globl _g_6333d0
+.set _g_6333d0, 0x6333d0
+.globl _g_6338c4
+.set _g_6338c4, 0x6338c4
+.globl _g_633dc4
+.set _g_633dc4, 0x633dc4
+.globl _g_fba940
+.set _g_fba940, 0xfba940
+.globl _g_fc26e0
+.set _g_fc26e0, 0xfc26e0
+.globl _g_fc2700
+.set _g_fc2700, 0xfc2700
+.globl _g_fc2ffc
+.set _g_fc2ffc, 0xfc2ffc
+.globl _g_fd7c20
+.set _g_fd7c20, 0xfd7c20
+.globl _g_fe7420
+.set _g_fe7420, 0xfe7420
+.globl _g_fe7440
+.set _g_fe7440, 0xfe7440
+.globl _g_fe75c0
+.set _g_fe75c0, 0xfe75c0
