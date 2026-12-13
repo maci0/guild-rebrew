@@ -68,7 +68,7 @@ int ls_SaveRenderSlots(int f)
 	if (vfs_fwrite((void*) ADDR_9A921C, 4, 1, stream) <= 0) {
 		return 0;
 	}
-	p = ADDR_7731F0;
+	p = (int) &g_citizen_count - 0xb80;
 	do {
 		if (vfs_fwrite((void*) (p - 0x38), 4, 1, stream) <= 0) {
 			return 0;
@@ -170,6 +170,6 @@ int ls_SaveRenderSlots(int f)
 			return 0;
 		}
 		p += 0x170;
-	} while (p < ADDR_773D70);
+	} while (p < (int) &g_citizen_count);
 	return 1;
 }
