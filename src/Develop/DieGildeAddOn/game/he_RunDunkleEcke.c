@@ -97,12 +97,12 @@ void he_RunDunkleEcke(char* dlg)
 			mask = 0;
 			mask2 = 0;
 			if (kind > 0x1f) {
-				mask2 = 1u << ((kind - 0x20) & 0x1f);
+				mask2 = 1u << (kind - 0x20);
 			}
 			else {
 				mask = 1u << kind;
 			}
-			if (mask2 & 1 || mask & 0xa7fcc3a6) {
+			if ((mask & 0xa7fcc3a6) || (mask2 & 1)) {
 				if (hit->entity_id.s32 != ((HE_ACTION_RECORD*) dlg)->f_b0) {
 					break;
 				}
@@ -169,7 +169,7 @@ void he_RunDunkleEcke(char* dlg)
 		if (hit == 0) {
 			goto fail;
 		}
-		if (hit->slot_index.s16 == -1) {
+		if (hit->slot_index.u16 == 0xffff) {
 			goto fail;
 		}
 		if (((HE_ACTION_RECORD*) dlg)->f_bc <= 0) {
@@ -204,7 +204,7 @@ void he_RunDunkleEcke(char* dlg)
 		if (hit == 0) {
 			goto fail;
 		}
-		if (hit->slot_index.s16 == -1) {
+		if (hit->slot_index.u16 == 0xffff) {
 			goto fail;
 		}
 		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) dlg)->f_ac.s32);
@@ -218,12 +218,8 @@ void he_RunDunkleEcke(char* dlg)
 			int selectedCount;
 
 			selectedCount = ((HE_ACTION_RECORD*) dlg)->f_c0;
-			if (selectedCount >= 3) {
-				((HE_ACTION_RECORD*) dlg)->f_c0 = 3;
-			}
-			else if (selectedCount <= 0) {
-				((HE_ACTION_RECORD*) dlg)->f_c0 = 0;
-			}
+			selectedCount = selectedCount >= 3 ? 3 : selectedCount <= 0 ? 0 : selectedCount >= 3 ? 3 : selectedCount;
+			((HE_ACTION_RECORD*) dlg)->f_c0 = selectedCount;
 		}
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
 			found[0] = -1;
@@ -255,39 +251,56 @@ void he_RunDunkleEcke(char* dlg)
 			}
 			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
 			if (rec != 0) {
+				int* fp;
+
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
 				j = 0;
-				while (j < 3) {
+				fp = found;
+				do {
 					off = (rec + 0x1c + j * 4 - cm_PacketDeltaBase);
-					cm_AppendPacketFieldDelta(4, 1, off, &found[j]);
+					cm_AppendPacketFieldDelta(4, 1, off, fp);
 					j++;
-				}
+					fp++;
+				} while (j < 3);
 				cm_RequestChangeAttribute();
 			}
 		}
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
 			io_FormatTextBuffer(text, 0x18a9);
+			((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
+				-1,
+				text,
+				0,
+				0x5ec,
+				hit->entity_id.s32,
+				((HE_ACTION_RECORD*) dlg)->f_b4.s32,
+				0,
+				str_empty
+			);
 		}
 		else {
 			io_FormatTextBuffer(text, 0x18aa);
+			((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
+				*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
+				-1,
+				text,
+				0,
+				0x5ec,
+				hit->entity_id.s32,
+				((HE_ACTION_RECORD*) dlg)->f_b4.s32,
+				0,
+				str_empty
+			);
 		}
-		((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
-			*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
-			-1,
-			text,
-			0,
-			0x5ec,
-			hit->entity_id.s32,
-			((HE_ACTION_RECORD*) dlg)->f_b4.s32,
-			0,
-			str_empty
-		);
 	fail:
 		((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
 		return;
 	}
 	case 4: {
 		char* rec;
+		char* txt;
+		char* tm;
 		int found[3];
 		int idx;
 		int step;
@@ -301,7 +314,7 @@ void he_RunDunkleEcke(char* dlg)
 		if (hit == 0) {
 			goto fail;
 		}
-		if (hit->slot_index.s16 == -1) {
+		if (hit->slot_index.u16 == 0xffff) {
 			goto fail;
 		}
 		((HE_ACTION_RECORD*) dlg)->f_c0 = 0;
@@ -341,20 +354,25 @@ void he_RunDunkleEcke(char* dlg)
 			}
 			rec = gm_QueryEntities(hit->f_5d.s32, 2, 6, 0, 0x12c);
 			if (rec != 0) {
+				int* fp;
+
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
 				j = 0;
-				while (j < 3) {
-					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase), &found[j]);
+				fp = found;
+				do {
+					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase), fp);
 					j++;
-				}
+					fp++;
+				} while (j < 3);
 				cm_RequestChangeAttribute();
 			}
 		}
+		txt = text;
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 != 0) {
-			io_FormatTextBuffer(text, 0x18a9);
+			io_FormatTextBuffer(txt, 0x18a9);
 		}
 		else {
-			io_FormatTextBuffer(text, 0x18aa);
+			io_FormatTextBuffer(txt, 0x18aa);
 		}
 		((void (*)(int, int, char*, int, int, int, int, int, char*)) he_MessageBoxQuickjump)(
 			*(int*) (gm_EntitySlotTable + hit->slot_index.u16 * 0x21c + 4),
@@ -367,7 +385,8 @@ void he_RunDunkleEcke(char* dlg)
 			0,
 			str_empty
 		);
-		*(pos14_7f4c00*) (dlg + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+		tm = dlg + 0x52;
+		*(pos14_7f4c00*) tm = *(pos14_7f4c00*) &gm_GameTime;
 		goto fail;
 	}
 	}
