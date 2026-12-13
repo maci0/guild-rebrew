@@ -883476,8 +883476,8 @@ source_hash = "d10421ccdae69195e9b3e758464961a7a66dad3263ef707fa461adf4a0815ac9"
 evidence = "Shared definition with GOLDTL (d3_LoadFloorPatch, GOLDDE 0x00438580 anchor added 2026-12-01). The German native body carries the same reviewed fixed-EBX inline copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP MOVSB/MOVSD/MOVSB, operands homed from locals) at 0x438636, 0x4387e8, 0x438952 and 0x4389bd (rebrew binary asm show --target GildeGold_TL.exe; lane 180 receipts .scratch/fleet/180/ns1/001.asm), the four sites the GOLDTL evidence names at 0x43fac6, 0x43fc78, 0x43fde2 and 0x43fe4d. GOLDTL evidence: Reviewed fixed-EBX inline fill/copy core matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
 [source.definitions."src/Develop/Units/m_alloc/d3_CreateFloor.c".d3_CreateFloor.GOLDTL]
-source_hash = "991a15acc80eab47340ff97cf73cd6e7af328085c4b5e736908b33753ef6462d"
-evidence = "native 0x440105..0x440132 is the reviewed fixed-EBX nonzero fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; real pointer/count/value locals; same core as fcn_004c0a80 (sol-07)"
+source_hash = "b2af83778ad9e32166b6c5c11b7737a328d2d3e59c7d430b161b77473f589904"
+evidence = "GoldTL native 0x440105..0x440132 retains the reviewed nonzero fill family with the fixed EBX count, LEA(3*EDI)&3 alignment and REP passes. The reviewed fill is unchanged after the preceding C field assignments were reordered."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLDTL]
 source_hash = "38750792e1304598a8bfcf016a248cd06b931de69654bb29295ab0be56bf3658"
@@ -883748,8 +883748,8 @@ source_hash = "cbfe80d57377bc4e34135c34008cd40e63ed7894ad5fe6683395eb95dbb46173"
 evidence = "German native 0x4d22e6..0x4d2308 is the fixed-EBX zero-fill core (mov edi,0x9587c0; mov ebx,[ebp+8]; xor eax,eax; lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; jle; rep stosb; mov ecx,ebx; and ebx,3; shr ecx,2; rep stosd), instruction for instruction the TL core at 0x4e5a96..0x4e5ab8 except the EDI address (TL 0x9b0940). The LEA/AND 3 head is not MSVC 6 memset output; checked with rebrew binary asm show on both targets."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c".ch_BuildWalkPathBuffer.GOLD]
-source_hash = "c1733ad29322a70adcc30ee9c353b034f32b997980383fa4f3f1fc69280c79ca"
-evidence = "Gold native 0x408628 is a bare int3 (cc) directly after test eax,eax / jne 0x408629 on the allocation result stored at [esi+0xf4]; the TL twin has the same sequence with int3 at 0x409268. MSVC 6 emits no int3 for C code here, so the breakpoint is hand-written; checked with rebrew binary asm show on both targets."
+source_hash = "96391577ed1978eb3a5c06778d937ab1a5e334228708f52a2787e6117fdcf7ac"
+evidence = "Gold native 0x408628 retains the reviewed bare INT3 immediately after the allocation test and branch. The reviewed INT3 is unchanged after the preceding C local assignments were reordered."
 
 [source.definitions."src/Develop/Units/d3/d3_AnimateObjectToTransform.c".d3_AnimateObjectToTransform.GOLD]
 source_hash = "dda786b422911effdb2f6c78c694309377b48de4d75aee103d2c4f4a8146cf5d"

@@ -39877,3 +39877,9 @@ it through `rebrew source document-assembly` after revisiting the native
 EBX count and three REP passes. Source and stored verdicts stayed intact.
 All five lint targets passed. Both English clients linked with Docker
 unavailable and no unresolved or duplicate symbol errors.
+
+The remote main advanced before the push. Integrated its changes and
+rechecked the Gold walk-buffer INT3 at `0x00408628` and GoldTL floor fill
+at `0x00440105..0x00440132`. Refreshed their existing assembly evidence
+after confirming that the new C assignment order left both assembly blocks
+intact. No stored verdicts changed relative to the new main tip.
