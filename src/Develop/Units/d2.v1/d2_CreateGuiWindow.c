@@ -25,21 +25,21 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	if (I32(0x6ed9b4) > 0x60) {
 		I32(0x6ed9b4) = 1;
 	}
-	for (element = 0; element < 0x60; element++) {
+	for (element = 0;; element++) {
+		if (element >= 0x60) {
+			return -1;
+		}
 		if (d2_Windows[element].active == 0) {
 			break;
 		}
 	}
-	if (element >= 0x60) {
-		return -1;
-	}
-	if (element < 0) {
-		return 0;
+	if (element == -1) {
+		return element;
 	}
 	index = element;
-	window = (char*) &d2_Windows[index];
-	U16(window + 6) = y;
+	window = (char*) d2_Windows + index * sizeof(d2_Windows[0]);
 	U16(window + 4) = x;
+	U16(window + 6) = y;
 	U16(window + 8) = width;
 	U16(window + 0xa) = height;
 	I32(window + 0xc) = flags;
@@ -54,9 +54,10 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 		I32(window + 0x278) = I32(0x5fe744);
 	}
 	if (flags & 0x200) {
-		I32(window + 0x244) = height;
-		I32(window + 0x248) = -height;
-		I32(window + 0x24c) = -height;
+		element = height;
+		I32(window + 0x244) = element;
+		I32(window + 0x248) = -element;
+		I32(window + 0x24c) = -element;
 	}
 	if (flags & 1) {
 		I32(window + 0x394) = 0x3f266666;
