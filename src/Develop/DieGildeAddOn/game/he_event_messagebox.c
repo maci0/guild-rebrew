@@ -146,7 +146,7 @@ void he_RunEventMessagebox(char* e)
 		}
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) {
 			str = *(char**) (e + 0x7c);
-			str = str + strlen(str) + 1;
+			str = strlen(str) + str + 1;
 			memcpy(text, str, strlen(str) + 1);
 			((HE_ACTION_RECORD*) e)->f_ec = d3snd_QueueSound(-7, 0, text, 0, 0x7d0);
 		}
@@ -230,13 +230,14 @@ void he_RunEventMessagebox(char* e)
 				goto exit_a;
 			}
 		body1: {
-			unsigned char flags = ((HE_ACTION_RECORD*) e)->f_f0.u8;
-			if (flags & 4) {
+			unsigned char mask16;
+			mask16 = 0x10;
+			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
 				rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
 				if (rec != 0) {
 					if (*(unsigned char*) (rec + 0x26) & 0x80) {
-						if (!((flags & 2) && ((HE_ACTION_RECORD*) e)->f_b0 != -1 &&
-							  (*(unsigned char*) (rec + 0x26) & 0x10))) {
+						if (!((((HE_ACTION_RECORD*) e)->f_f0.u8 & 2) && ((HE_ACTION_RECORD*) e)->f_b0 != -1 &&
+							  (*(unsigned char*) (rec + 0x26) & mask16))) {
 							*(int*) (rec + 4) = 1;
 						}
 					}
@@ -254,11 +255,11 @@ void he_RunEventMessagebox(char* e)
 					}
 				}
 			}
-			if ((flags & 0x10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
+			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask16) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
 				sb_StopVoice(*(void**) (e + 0xec), 0);
 				((HE_ACTION_RECORD*) e)->f_ec = 0;
 			}
-			if (flags & 0x40) {
+			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
 				if (!(*&gm_ClientModeFlags & 4)) {
 					*(int*) &tb_TimerPaused = 0;
 				}
@@ -275,10 +276,12 @@ void he_RunEventMessagebox(char* e)
 			return;
 		}
 		else {
+			unsigned char mask16;
+			mask16 = 0x10;
 			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
 				rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
 				if (!((((HE_ACTION_RECORD*) e)->f_f0.u8 & 2) && ((HE_ACTION_RECORD*) e)->f_b0 != -1 &&
-					  (*(unsigned char*) (rec + 0x26) & 0x10))) {
+					  (*(unsigned char*) (rec + 0x26) & mask16))) {
 					*(int*) (rec + 4) = 1;
 				}
 			}
@@ -289,13 +292,13 @@ void he_RunEventMessagebox(char* e)
 				}
 				d2_EnterBuildingObjekt(rec, ((HE_ACTION_RECORD*) e)->f_b4.s32, e + 0xbc);
 			}
-			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
+			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask16) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
 				sb_StopVoice(*(void**) (e + 0xec), 0);
-				((HE_ACTION_RECORD*) e)->f_ec = 0;
+				((HE_ACTION_RECORD*) e)->f_ec = mask16;
 			}
 			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
 				if (!(*&gm_ClientModeFlags & 4)) {
-					*(int*) &tb_TimerPaused = 0;
+					*(int*) &tb_TimerPaused = mask16;
 				}
 			}
 			if (io_LeftButtonPressed != 0) {

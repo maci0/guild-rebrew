@@ -68,26 +68,29 @@ int ls_StartNetworkGame(char* path)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	} while (*&nt_NetSyncFlags == 0);
-	flag = *&nt_NetSyncFlags & 1;
-	if (flag) {
+	if (*&nt_NetSyncFlags & 1) {
 		if (*path == 0) {
-			sprintf(path, "%s/AUGSBURG.NET", "gamedata/cities");
+			sprintf(path, "%s/AUGSBURG.NET", main_CitiesDataPath);
 		}
 		d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f0);
 		if (ls_SendGame(path) == 0) {
 			return 1;
 		}
 	}
+	flag = *&nt_NetSyncFlags & 1;
 	d2_ShowNetworkLoadStatus(*(unsigned int*) 0x14ac5f4);
 	if (ls_WaitAndLoadNetSave() == 0) {
 		return 2;
 	}
 	GetModuleFileNameA(*(void**) 0x7e1f80, file, 0x104);
 	p = strrchr(file, '\\');
-	strcpy(p, "\\game.INI");
+	*(int*) p = *(int*) "\\game.INI";
+	*(int*) (p + 4) = *(int*) ((char*) "\\game.INI" + 4);
+	*(short*) (p + 8) = *(short*) ((char*) "\\game.INI" + 8);
 	engine = d3_CurrentContextIndex;
 	d2_SuppressOverlay = 0;
-	d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);
+	session = d3_FindFreeSceneContext();
+	d3_SelectSceneContext(session, 0);
 	d3_LoadScene("scenes/*network.ed3", 0, 0);
 	d2_SetFormVisibility(*(int*) 0x7e1d40, 0);
 	d2_SuppressOverlay = 1;
@@ -152,8 +155,22 @@ int ls_StartNetworkGame(char* path)
 		}
 		gm_AllocRandomMissionJob(*(int*) (handle + 4), *&gm_SelectedMissionIndex, 1);
 	}
-	result = gm_ConvertUnitsToAmount(*(int*) 0x7747fc == 0 ? 2000 : 500000, *&gm_ActiveTownIndex);
-	cm_RequestMoveCredits(*(int*) (handle + 4), -1, *&gm_ActiveTownIndex, result);
+	if (*(int*) 0x7747fc == 0) {
+		cm_RequestMoveCredits(
+			*(int*) (handle + 4),
+			-1,
+			*&gm_ActiveTownIndex,
+			gm_ConvertUnitsToAmount(2000, *&gm_ActiveTownIndex)
+		);
+	}
+	else {
+		cm_RequestMoveCredits(
+			*(int*) (handle + 4),
+			-1,
+			*&gm_ActiveTownIndex,
+			gm_ConvertUnitsToAmount(500000, *&gm_ActiveTownIndex)
+		);
+	}
 	while ((*&nt_NetSyncFlags & 4) == 0) {
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
@@ -182,9 +199,10 @@ int ls_StartNetworkGame(char* path)
 		cm_SetGameSpeedSetting(2);
 	}
 	d2_SuppressOverlay = 0;
-	if (*&gm_SelectedMissionIndex > -1 && *&gm_SelectedMissionIndex < 6) {
+	if (*&gm_SelectedMissionIndex > -1 && *&gm_SelectedMissionIndex <= 5) {
 		engine = d3_CurrentContextIndex;
-		d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);
+		session = d3_FindFreeSceneContext();
+		d3_SelectSceneContext(session, 0);
 		d3_LoadScene("scenes/*network.ed3", 0, 0);
 		d2_ShowMissionForEntity(*(int*) (handle + 4));
 		d3_ClearSceneState();

@@ -32,22 +32,24 @@ extern int d2_RadioGroupItems[1];
 /* ADDRESS: GOLDDE 0x004ac7a0 */
 unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 {
-	int handles[7];
-	int ids[7];
-	int list[0x30];
-	int items[0x30];
-	int g;
-	int closeButton;
-	int v6;
-	unsigned int v7;
+	int k;
+	int i;
+	int n;
 	unsigned int selection;
 	int v18;
 	int v2;
-	int i;
-	int k;
-	int n;
+	int closeButton;
+	int g;
+	int v6;
+	unsigned int v7;
+	int x;
+	int y;
 	char* p;
 	OBJECT_INSTANCE* p2;
+	int ids[7];
+	int list[0x30];
+	int items[0x30];
+	int handles[0x4c];
 
 	selection = a2;
 	v2 = 1;
@@ -67,38 +69,51 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 	closeButton = d2_GetWindowListItem(g, 4, io_AppendText((char*) (0x7d)));
 	d2_SetForm(g, 3);
 	k = d2_CreateRadioGroup(0);
-	for (i = 0; i < 7; i++) {
-		v6 = d2_CreateWindowTextButton(0, 4 + i * 0x1e, *(int*) (ADDR_14A56E8 + i * 4));
-		handles[i] = v6;
-		v7 = gm_QueryEntities(a0->f_5d.s32, 2, 6, 0, *(ids + i));
+	n = 4;
+	i = 0;
+	do {
+		v6 = d2_CreateWindowTextButton(0, n, *(int*) (ADDR_14A56E8 + i));
+		handles[i >> 2] = v6;
+		v7 = gm_QueryEntities(a0->f_5d.s32, 2, 6, 0, *(ids + (i >> 2)));
 		*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[v6].associated_object) = v7;
 		d2_AddToRadioGroup(k, v6);
-	}
+		n += 0x1e;
+		i += 4;
+	} while (n < 0xd6);
 	d2_SelectRadioGroup(k, 0);
 	d2_ResetSelectionAndInput();
+	n = k * 0x23;
 	for (;;) {
-		n = k * 0x8c;
-		if (io_RightButtonReleased != 0 || selection != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == closeButton)) {
+		if (io_RightButtonReleased != 0 || selection != 0 ||
+			(d2_DialogButtonAction != -1 && d2_CurrentElementId == closeButton)) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (*(int*) ((char*) d2_RadioGroupItems + n) != v18 || v2) {
+		if (*(d2_RadioGroupItems + n) != v18 || v2) {
 			d2_SetForm(g, 2);
 			d2_ClearWindowChildren(d2_GetFormWindow(g, 2), 0);
 			for (i = 0; i < 0x30; i++) {
 				list[i] = -1;
 			}
 			i = 0;
-			v6 = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[handles[*(int*) ((char*) d2_RadioGroupItems + n)]].associated_object);
-			if (v6 != 0) {
-				v7 = *(unsigned int*) (v6 + 0x14);
-			} else {
-				v7 = a0->f_5d.u32;
-			}
-			p = gm_QueryEntities(v7, 1, 0, 0xff);
+			v6 = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[handles[d2_RadioGroupItems[n]]].associated_object);
+			p = gm_QueryEntities(
+				(v6 = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[handles[*(d2_RadioGroupItems + n)]].associated_object),
+				 v6 != 0 ? *(unsigned int*) (v6 + 0x14) : a0->f_5d.u32),
+				1,
+				0,
+				0xff
+			);
 			if (p != 0) {
-				p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (p + 0x14), 1, 5, 0);
+				p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (p + 0x14), 1, 5);
 				while (p2 != 0) {
-					v6 = d2_AddElementToWindow((i % 4) * 0x40, (i / 4) * 0x40, p2->type.u16 + 0xdf, d2_CurrentWindowId);
+					y = (i / 4) * 0x40;
+					x = (i % 4) * 0x40;
+					v6 = d2_AddElementToWindow(
+						(x = (i % 4) * 0x40, x),
+						(y = (i / 4) * 0x40, y),
+						(v7 = p2->type.u16, v7 + 0xdf),
+						d2_CurrentWindowId
+					);
 					list[i] = v6;
 					((D2_CONTROL_TL*) (d2_Controls))[v6].value_05c = 1;
 					((D2_CONTROL_TL*) (d2_Controls))[v6].flags_1d0 = 3;
@@ -114,7 +129,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 			v2 = 0;
 			((D2_CONTROL_TL*) (d2_Controls))[v6].value_05c = 1;
 			((D2_CONTROL_TL*) (d2_Controls))[v6].flags_1d0 = 3;
-			v18 = *(int*) ((char*) d2_RadioGroupItems + n);
+			v18 = *(d2_RadioGroupItems + n);
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < 0x30; i++) {
