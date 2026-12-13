@@ -8,13 +8,8 @@ nor storage ownership. [Current work](../docs/TODO.md) owns build status.
 
 Install the [host prerequisites](../docs/build.md#prerequisites), create the
 [project environment](../docs/build.md#project-environment) and supply both
-[client references](../docs/build.md#reference-inputs). Clone and select the
-[toolchain recipes](../docs/build.md#prepare-compiler-images), then build the
-client Processor Pack image:
-
-```sh
-uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
-```
+[client references](../docs/build.md#reference-inputs). Prepare the
+[Processor Pack image](../docs/build.md#prepare-compiler-images).
 
 Supply the pinned [Miles 6.1c archive](../references/mss-6.1c/README.md).
 GoldTL also needs `llvm-ar` and the local archives and supplementary objects

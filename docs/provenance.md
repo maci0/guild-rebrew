@@ -39824,3 +39824,19 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 - Decision owner: user. Reviewed 462 function rewrites from 50 shard branches against `bfc33a8ae`. Kept 232 rewrites in 227 files. Preserved existing names and bindings and excluded conflicting, regressing, unlinked, or unverified operand changes.
 - Evidence: 772 native comparisons per pass across Gold, Gold TL, and German Gold. Retained files gained 155,049 matching bytes in aggregate. 153 stored verdicts rose and none fell.
 - Verification: both English clients linked with unchanged imports. The rebuilt server matches its reference byte for byte. All 270 tests pass and strict lint reports zero warnings and errors on all five targets. Rechecked both native mipmap fills and refreshed their assembly evidence.
+
+## 2026-12-13 – Prebuilt VC6 toolchains
+
+The maintainer requested prebuilt images to remove local recipe builds from
+onboarding. Built SP5, SP5 Processor Pack, and SP5 CRT from
+`recompile-toolchains v1.21.0` (`310134f10a5d4663ff6fa4055470a8689fea8392`),
+the release required by Rebrew 6.148.2. Published to a private GHCR package.
+[Build guide](build.md#prepare-compiler-images) records the three verified
+registry digests. Setup no longer requires the recipe checkout.
+
+All three compiler smoke hashes passed. The development Crane importer
+populated a fresh cache for all three profiles. With Docker unavailable,
+Rebrew matched Gold `0x004076b0` at RELOC and GoldTL `0x0041FA00` at EXACT.
+The development resource driver reproduced the Docker-built GoldTL resource
+bytes (SHA-256 `9f0d1a8bfd530196c3fb81298e9412bc4bebf341defe343e125d60a68fbe02b2`).
+`make setup` passed. Full link gates remain pending.

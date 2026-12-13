@@ -56,15 +56,14 @@ Clone the repository and create its pinned environment. Python-only work
 (`make test`/`make lint`) needs only the project-local sync — run
 `make setup-python` and skip the native probes below; the full
 `make setup` additionally requires Docker, `unshare`, CMake 3.21+, the
-native tools, and the sibling `recompile-toolchains` checkout pinned in
-[Prepare compiler images](#prepare-compiler-images) (clone and check out
-that pin before running it, or it fails pre-sync naming the checkout):
+and native tools. [Prepare compiler images](#prepare-compiler-images)
+before the first native build:
 
 ```sh
 git clone https://github.com/maci0/guild-rebrew.git
 cd guild-rebrew
 make setup-python   # Python loop only: dev sync + hooks, no native probes
-make setup          # native builds too (needs the pinned sibling checkout first)
+make setup          # native builds too
 ```
 
 `make setup` runs `uv sync --frozen --extra dev` (without `--extra dev`,
@@ -75,9 +74,7 @@ It fails before syncing if `uv`, `pre-commit`, `git`, `clang-format`,
 `clang-tidy`, `shellcheck`, `cmake` (3.21+; an older `cmake` is named
 with its parsed version, not only a missing one), the Docker daemon, the
 `unshare` backend, `llvm-ar`, `7z`, `cabextract`, `wine` or
-`i686-w64-mingw32-gcc`, or the sibling `recompile-toolchains` checkout
-(`REBREW_TOOLCHAINS_DIR` overrides) is missing, naming the install/clone
-for each. `wine`/`gcc-mingw-w64-i686` are the server-gate loader tools
+`i686-w64-mingw32-gcc` is missing, naming the install for each. `wine`/`gcc-mingw-w64-i686` are the server-gate loader tools
 (`apt-get install wine gcc-mingw-w64-i686`, see
 [Run the server gate](#run-the-server-gate)).
 
@@ -185,26 +182,40 @@ download, extraction and hash steps.
 
 ## Prepare compiler images
 
-Clone the toolchain recipes next to this repo (Rebrew auto-detects the
-sibling checkout; `REBREW_TOOLCHAINS_DIR` overrides it for other layouts):
+Contributors with read access can download the
+[private GHCR images](https://github.com/users/maci0/packages/container/package/guild-vc6-toolchains)
+built from `recompile-toolchains v1.21.0`. Authenticate with
+`docker login ghcr.io` using a token with package read access, then pull
+and tag the images for Rebrew 6.148.2:
 
 ```sh
-git clone https://github.com/maci0/recompile-toolchains.git ../recompile-toolchains
-git -C ../recompile-toolchains checkout 76a3dced0a44424c271df63cefc78dd10a918e8e
-# optional, only if the checkout is not a sibling: export REBREW_TOOLCHAINS_DIR="$PWD/../recompile-toolchains"
+(
+set -e
+repo=ghcr.io/maci0/guild-vc6-toolchains
+while read -r variant digest; do
+  image="$repo@sha256:$digest"
+  docker pull --platform linux/amd64 "$image"
+  docker tag "$image" "rebrew/msvc:6.0-$variant-win32"
+done <<'IMAGES'
+sp5 f5d72906febbf9a1de78c7f1d5c2177214665ed5a74fc80262be251be5cc45e4
+sp5-pp d87e78e7c9cdc6c80f6df9a3b46a1d13d708c08087c3e26404054b4c5e2276a1
+sp5-crt 21da5a7e300f705181ea98d55de5ad2aa6163fcf19399775f0ef7a4d8e788578
+IMAGES
+)
 ```
 
-Pin the recipe checkout: an unpinned clone tracks upstream HEAD, so the
-same project commit can build a different compiler image over time. The
-commit above is the one `docs/community-research.md` records as probed.
-
-Prepare the linker and CRT image.
+To build the images locally, clone the recipes next to this repo and check
+out the release required by pinned Rebrew. Set `REBREW_TOOLCHAINS_DIR` if
+the checkout lives elsewhere.
 
 ```sh
+git clone --branch v1.21.0 https://github.com/maci0/recompile-toolchains.git ../recompile-toolchains
+uv run --frozen rebrew toolchain build msvc-6.0-sp5
+uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
 ```
 
-Each recipe below prepares its edition's VC6 compiler image (English server
+Each build below uses its edition's VC6 compiler image (English server
 `/MT`/LIBCMT; Gold `/ML`/LIBC; see `rebrew-project.toml`).
 [Build facts](general-knowledge.md#configured-build)
 
@@ -229,11 +240,10 @@ The client tree is inside `build/`, so deleting `build/` deletes it too.
 
 ## Build the server
 
-Build the plain VC6 SP5 compiler image for the English edition and configure
-`build/`, the server tree.
+Prepare the VC6 SP5 image as described above, then configure the server
+in `build/`.
 
 ```sh
-uv run --frozen rebrew toolchain build msvc-6.0-sp5
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build \
   -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
@@ -297,12 +307,11 @@ and the Visual Studio .NET 2003 Platform SDK import libraries in
 `references/vs2003-psdk/lib/`. Check the library hashes against the
 [Platform SDK input list](platform-sdk-inputs.md#local-files).
 
-Prepare the shared linker image as described above, then build the VC6 SP5
-Processor Pack compiler image. This edition builds in `build-serverde/`, the
+Prepare the shared linker and VC6 SP5 Processor Pack images as described
+above. This edition builds in `build-serverde/`, the
 raw-link path `rebrew-project.toml` names for `server_de.dll`.
 
 ```sh
-uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build-serverde \
   -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
