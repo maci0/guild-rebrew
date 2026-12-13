@@ -4073,10 +4073,6 @@ void __cdecl cm_InitCommandQueuePool(void)
 {
 }
 
-void __cdecl cm_RequestAssignWorker(char* e, int a, int b, int c)
-{
-}
-
 int __cdecl cm_RunApsSparen(void)
 {
 	return 0;
@@ -5448,11 +5444,6 @@ int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind)
 	return 0;
 }
 
-int __cdecl gm_CollectFrequentCrimeTargets(void)
-{
-	return 0;
-}
-
 int __cdecl gm_CollectPopulationStats(void)
 {
 	return 0;
@@ -5469,6 +5460,11 @@ int __cdecl gm_EvalSkill3PrivilegeCheck(int a0, int a1, int a2)
 
 void __cdecl gm_ExecZunftAufruhr(int a, int* b)
 {
+}
+
+void* __cdecl gm_FindAvailableResidence(int a, int b)
+{
+	return (void*) 0;
 }
 
 int __cdecl gm_FindBuildingPrimarySlot(unsigned char* a)

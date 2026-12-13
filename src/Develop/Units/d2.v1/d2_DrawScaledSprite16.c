@@ -3,22 +3,22 @@
 /* ADDRESS: GOLDTL 0x00478eb0 */
 void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep, int yStep, int transparent)
 {
-	short* dest;
-	char* srcBase;
 	char* src;
+	char* srcBase;
 	int byteStride;
+	short* dest;
 	int srcStep;
 	char sprW;
 	char sprH;
-	int row;
-	int col;
+	unsigned int row;
+	unsigned int col;
 	short px;
 	short* out;
 
 	src = sprite + 0x32;
-	srcBase = sprite + 0x32;
-	byteStride = *(int*) (surface + 0x10) * 2;
+	srcBase = src;
 	dest = (short*) (*(int*) (surface + 0x1c) + (x + *(int*) (surface + 0x10) * y) * 2);
+	byteStride = *(int*) (surface + 0x10) * 2;
 	sprW = sprite[6];
 	sprH = sprite[0xa];
 	srcStep = *(unsigned short*) (sprite + 6) * 2;
@@ -28,8 +28,7 @@ void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep,
 			col = 0;
 			out = dest;
 			do {
-				px = *(short*) (src + ((col >> 8) & 0xff) * 2);
-				*out = px;
+				*out = *(short*) (src + ((col >> 8) & 0xff) * 2);
 				col += xStep;
 				out++;
 			} while ((char) (col >> 8) < sprW);

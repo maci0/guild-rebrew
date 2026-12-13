@@ -104,8 +104,7 @@ int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int heig
 	if (d2_OpenWindowCount > 0x60) {
 		d2_OpenWindowCount = 1;
 	}
-	for (i = 0, p = (unsigned int*) d2_WindowActiveView;
-		 (int) p < (int) (unsigned int*) &((WinRec*) d2_WindowActiveView)[96];
+	for (i = 0, p = (unsigned int*) d2_WindowActiveView; (int) p < (int) &((WinRec*) d2_WindowActiveView)[96];
 		 p += 0xf3, i++) {
 		if (*p == 0) {
 			goto found;
@@ -117,7 +116,7 @@ found:
 	if (i == -1) {
 		return 0;
 	}
-	rec = (WinRec*) (d2_Windows + i * sizeof(WinRec));
+	rec = (WinRec*) &d2_Windows[i * sizeof(WinRec)];
 	rec->x8 = y;
 	rec->x10 = height;
 	rec->x4 = x;
@@ -156,8 +155,8 @@ found:
 	if ((rec->flags & 1) && (rec->flags & 0x1000)) {
 		q = v9;
 		memset(q, 0, sizeof(v9));
-		q[2] = rec->x10;
 		q[1] = rec->xc;
+		q[2] = rec->x10;
 		h = d2_CreateSurface(q, 0xb);
 		rec->x34 = h;
 		if (h == 0) {
@@ -167,8 +166,8 @@ found:
 	if (rec->flags & 0x10000) {
 		q = v9;
 		memset(q, 0, sizeof(v9));
-		q[2] = rec->x10;
 		q[1] = rec->xc;
+		q[2] = rec->x10;
 		q[10] = 0x15;
 		h = d2_CreateSurface(q, 10);
 		rec->x38 = h;
@@ -183,8 +182,8 @@ found:
 	((D2_CONTROL_TL*) d2_Controls)[ei].y = rec->x8;
 	((D2_CONTROL_TL*) d2_Controls)[ei].width = rec->xc;
 	((D2_CONTROL_TL*) d2_Controls)[ei].height = rec->x10;
-	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = saved;
 	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = saved + 0x400;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = saved;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_top = rec->x8;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_right = rec->xc + rec->x4;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_left = rec->x4;

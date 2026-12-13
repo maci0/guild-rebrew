@@ -28,91 +28,120 @@ int sprintf(char* buf, char* fmt, ...);
 /* ADDRESS: GOLDDE 0x005a80f0 */
 unsigned int d2_UpdateActiveItemSlots(void)
 {
-	int* slot;
-	unsigned int result;
 	int container;
+	volatile unsigned int result;
+	volatile int* slot;
+	volatile int* button;
 	int handle;
 	int used;
 	OBJECT_INSTANCE* match;
 	int i;
+	int zero;
+	int type_id;
 
+	zero = 0;
 	container = d2_InventoryPanelEntity;
-	result = 0;
-	if (container == 0) {
-		return 0;
+	result = zero;
+	if (container == zero) {
+		return zero;
 	}
-	for (slot = (int*) ADDR_776C64; (int) slot < ADDR_776C94; slot += 2) {
-		if (*slot != 0) {
-			if (gm_QueryEntities(*(int*) (container + 0x178), 1, 0, *(unsigned short*) *slot) != 0) {
+	slot = (volatile int*) ADDR_776C64;
+	while ((int) ADDR_776C94 > (int) slot) {
+		match = (OBJECT_INSTANCE*) *slot;
+		if (match != (OBJECT_INSTANCE*) zero) {
+			if (gm_QueryEntities(*(int*) (container + 0x178), 1, zero, (int) *(unsigned short*) match) == zero) {
+				d2_DestroyElement(slot[-1]);
+				*slot = zero;
+				slot[-1] = -1;
+			}
+			else {
 				handle = d2_GetControlValue(slot[-1]);
-				d2_SetElementValue(slot[-1], 0, *(unsigned int*) (*slot + 0xe), handle);
-				sprintf(((char*)&((D2_CONTROL_TL*)d2_Controls)[slot[-1]] + 0xcc), "%s~ %li %s",
-				    (unsigned int) d2_ObjektNameTable[*(unsigned short*) *slot * 2], *(unsigned int*) (*slot + 0xe), g_14b52c4);
-				used = gm_LookupSpecialObject(*(unsigned short*) *slot);
+				d2_SetElementValue(slot[-1], zero, *(unsigned int*) (*slot + 0xe), handle);
+				sprintf(
+					((char*) &((D2_CONTROL_TL*) d2_Controls)[slot[-1]] + 0xcc),
+					"%s~ %li %s",
+					(unsigned int) d2_ObjektNameTable[*(unsigned short*) *slot * 2],
+					*(unsigned int*) (*slot + 0xe),
+					g_14b52c4
+				);
+				type_id = (int) *(unsigned short*) *slot;
+				used = gm_LookupSpecialObject(type_id);
 				if (used != 0) {
-					if (*(int*) (*slot + 0x21) != 0) {
-						d2_SetElementEnabled(slot[-1], 0);
-						*(float*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[slot[-1]].value_1f4)) = 1.0
-						    - (float) *(int*) (*slot + 0x1c) / ((SPECIAL_OBJECT_OFFER*) used)->f_4;
+					if (*(int*) (*slot + 0x21) != zero) {
+						d2_SetElementEnabled(slot[-1], zero);
+						*(float*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[slot[-1]].value_1f4)) =
+							1.0 - (float) *(int*) (*slot + 0x1c) / ((SPECIAL_OBJECT_OFFER*) used)->f_4;
 					}
 					else {
 						d2_SetElementEnabled(slot[-1], 1);
-						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[slot[-1]].value_060)) = 0;
-						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[slot[-1]].value_1f4)) = 0;
+						*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[slot[-1]].value_060)) = zero;
+						*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[slot[-1]].value_1f4)) = zero;
 					}
 				}
-				if (handle != 0) {
-					d2_SetDisplayCounter(*(unsigned short*) *slot + 0xdf, handle);
+				if (handle != zero) {
+					d2_SetDisplayCounter((int) *(unsigned short*) *slot + 0xdf, handle);
 					result = 1;
 				}
 			}
-			else {
-				*slot = 0;
-				d2_DestroyElement(slot[-1]);
-				slot[-1] = -1;
-			}
 		}
+		slot += 2;
 	}
 	match = gm_QueryEntities(*(int*) (container + 0x178), 1, 5);
-	for (;;) {
-		if (match == 0) {
-			return result;
-		}
-		if ((*(char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[match->type.u16].kind) != 9) {
-			for (i = 0; i < 6; i++) {
-				if (*(unsigned short**) (i * 8 + ADDR_776C64) == ((unsigned short *) match)) {
-					break;
-				}
-			}
-			if (i == 6) {
-				for (i = 0; i < 6; i++) {
-					if (*(int*) (i * 8 + ADDR_776C64) == 0) {
-						*(int*) (i * 8 + ADDR_776C64) = (int) match;
-						handle = d2_AddWindowField((i % 3) * 0x38 + 0x15, (i / 3) * 0x36 + 0x4a,
-						    match->type.u16 + 0xdf, 10, d2_InventoryPanelWindowId);
-						*(int*) (i * 8 + ADDR_776C60) = handle;
-						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].flags_1d0)) = 0x23;
-						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1dc)) = 0xffffffff;
-						*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1e0)) = 0;
-						sprintf(((char*)&((D2_CONTROL_TL*)d2_Controls)[handle] + 0x0cc), "%s~ %li St",
-						    (unsigned int) d2_ObjektNameTable[match->type.u16 * 2],
-						    *(unsigned int*) ((char*) match + 0xe));
-						used = gm_LookupSpecialObject(match->type.u16);
-						if (used != 0) {
-							if (match->f_21.s32 != 0) {
-								d2_SetElementEnabled(handle, 0);
-								*(float*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1f4)) = 1.0
-								    - (float) match->f_1c.s32 / ((SPECIAL_OBJECT_OFFER*) used)->f_4;
-							}
-							else {
-								d2_SetElementEnabled(handle, 1);
-							}
-						}
+	if (match != (OBJECT_INSTANCE*) zero) {
+		do {
+			if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[match->type.u16].kind) != 9) {
+				i = 0;
+				while (i < 6) {
+					if (*(int*) (i * 8 + ADDR_776C64) == (int) match) {
 						break;
+					}
+					i++;
+				}
+				if (i >= 6) {
+					for (i = 0; i < 6; i++) {
+						if (*(int*) (i * 8 + ADDR_776C64) == zero) {
+							slot = (int*) (i * 8 + ADDR_776C64);
+							button = (int*) (i * 8 + ADDR_776C60);
+							*slot = (int) match;
+							type_id = (int) *(unsigned short*) match + 0xdf;
+							handle = d2_AddWindowField(
+								(i % 3) * 0x38 + 0x15,
+								(i / 3) * 0x36 + 0x4a,
+								type_id,
+								10,
+								d2_InventoryPanelWindowId
+							);
+							*button = handle;
+							*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[*button].flags_1d0)) = 0x23;
+							*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[*button].value_1dc)) =
+								0xffffffff;
+							*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[*button].value_1e0)) = zero;
+							sprintf(
+								((char*) &((D2_CONTROL_TL*) d2_Controls)[*button] + 0x0cc),
+								"%s~ %li St",
+								(unsigned int) d2_ObjektNameTable[*(unsigned short*) *slot * 2],
+								*(unsigned int*) (*slot + 0xe)
+							);
+							type_id = (int) *(unsigned short*) *slot;
+							used = gm_LookupSpecialObject(type_id);
+							if (used != 0) {
+								if (((OBJECT_INSTANCE*) *slot)->f_21.s32 != zero) {
+									d2_SetElementEnabled(*button, zero);
+									*(float*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[*button].value_1f4)) =
+										1.0 - (float) ((OBJECT_INSTANCE*) *slot)->f_1c.s32 /
+												  ((SPECIAL_OBJECT_OFFER*) used)->f_4;
+								}
+								else {
+									d2_SetElementEnabled(*button, 1);
+								}
+							}
+							break;
+						}
 					}
 				}
 			}
-		}
-		match = gm_NextEntityQueryMatch();
+			match = gm_NextEntityQueryMatch();
+		} while (match != (OBJECT_INSTANCE*) zero);
 	}
+	return result;
 }

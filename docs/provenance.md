@@ -39887,3 +39887,10 @@ intact. No stored verdicts changed relative to the new main tip.
 ## 2026-12-13 Release 1.49.0
 
 The maintainer requested a minor release. Main already contained the onboarding branch and all linked worktree tips. Bumped the project version and lockfile and recorded the source checkpoint. The workspace-isolated script suite passed all 272 tests.
+
+## 2026-12-13 Fleet branch integration
+
+- The maintainer requested a selective merge of all 94 fleet branch tips. Compared 173 source files against `f2cdeab60` and preserved newer source and names from `59c1b3b53`. Retained 71 rewrites across 172 edition bindings, gaining 41,983 matching bytes. Excluded changes with no measured gain, weaker results, unverified operands, or missing link providers.
+- Standard GoldTL and German GoldTL flags match all 511 parser bytes after relocation masking. Removed the conflicting overrides and two retired Gold anchors. Rechecked both native assembly receipts and refreshed the Gold placeholders for the providers reported by the linker.
+- Both English clients linked with their previous import sets. Both server DLLs matched their references byte for byte. Rebrew lint reported zero warnings and errors across all five targets. Regenerated all six coverage graphs. All 272 tests passed.
+- Rechecked the 557-byte GoldTL profession-change function and promoted its stale STUB to RELOC. The host Clang hooks were skipped after reproducing formatting and compiler-context failures on the base.

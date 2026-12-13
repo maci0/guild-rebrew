@@ -158,7 +158,6 @@ typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 {
 	register int cur;
-	int first;
 	BUILDING_PROTOTYPE* base;
 	int mode;
 	int i;
@@ -170,6 +169,8 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	int ent;
 	int e;
 	int t;
+	int first;
+	char* cp;
 
 	int h;
 	int containerId;
@@ -198,18 +199,17 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			ent = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x14));
 			if (gm_CheckEntityType((void*) ent) != 0) {
 				base = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) ent];
-				c = base->category;
-				if (c == 0x10) {
+				if (base->category == 0x10) {
 					cut_StartSceneCutscene("Kampfszenario_RAEUBERLAGER.ed3");
 					mode = 0xf;
 				}
-				else if (c == 0xc) {
+				else if (base->category == 0xc) {
 					cut_StartSceneCutscene("Kampfszenario_STEINBRUCH.ed3");
 				}
-				else if (c == 0xb) {
+				else if (base->category == 0xb) {
 					cut_StartSceneCutscene("Kampfszenario_WALDSTUECK.ed3");
 				}
-				else if (c == 0xd) {
+				else if (base->category == 0xd) {
 					cut_StartSceneCutscene("Kampfszenario_MINE.ed3");
 				}
 			}
@@ -354,15 +354,16 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	*(int*) ADDR_6A2570 = 0x3e19999a;
 	cut_CameraUpdateEnabled[0] = 0;
 	*(void**) ADDR_772EB4 = arg;
+	;
 	d3_CollectCombatArenaMarkers();
 	*(int*) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x34));
 	*(int*) ADDR_772E98 = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x38));
-	if (((int*) &gm_EntityIdField)[*&gm_LocalPlayerSlot * 135] == cut_CombatActive &&
+	if (cut_CombatActive == ((int*) gm_EntityIdField)[*&gm_LocalPlayerSlot * 135] &&
 		(((unsigned char*) arg)[0x7c] & 1) != 0) {
 		cm_BeginCommandSync();
 		for (p = (int*) ((unsigned char*) arg + 0x100), i = 3; i != 0; i--, p++) {
 			if (*p != -1) {
-				c = *&gm_ActiveTownIndex;
+				c = *(unsigned char*) &gm_ActiveTownIndex;
 				cm_SendSellObjekt(-2, -1, 0x154, 1, c, 0);
 			}
 		}
@@ -374,7 +375,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	for (p = (int*) ((unsigned char*) arg + 0xc0), i = 0x10; i != 0; i--, p++) {
 		if (*p != -1) {
 			e = cut_SpawnCombatActor(*p, "dummy_OFFENSE_ENTRY");
-			*(int*) (e + 0x16c) = *(int*) &cut_CombatDefenderEntity;
+			*(int*) (e + 0x16c) = (int) cut_CombatDefenderEntity;
 			if (*(int*) (e + 0x184) != 0) {
 				t = *(int*) (*(int*) (e + 0x184) + 0x34);
 				SelectTextureSet(t, *(int*) (t + 0x1cc), 5, 1);
@@ -420,7 +421,8 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		slots[1] = 0;
 		slots[2] = 0;
 		gm_ShuffleBytes(9, ids);
-		sprintf(buf, "dummy_KARREN_0%i", i + 1);
+		j = i + 1;
+		sprintf(buf, "dummy_KARREN_0%i", j);
 		h = d3_FindSceneObject(0, 0x100, 0, buf);
 		if (h != 0) {
 			if (*p != -1) {
@@ -452,16 +454,16 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
 					d3_SetNodePosition(e, pathbuf);
 					*(int*) (e + 0x204) = ent;
-					ent = (int) ids;
-					for (j = 0; j < 3; j++, ent++) {
-						sprintf(buf, "WARE_0%i", *(char*) ent + 1);
+					cp = ids;
+					for (k = 0; k < 3; k++, cp++) {
+						sprintf(buf, "WARE_0%i", *cp + 1);
 						h = d3_FindSceneObject(0, 0xc0, 0, buf);
 						if (h != 0) {
-							if (j > n - 1) {
+							if (k > n - 1) {
 								d3_SetObjectVisible(h, 0);
 							}
 							else {
-								*(int*) (h + 0x204) = slots[j];
+								*(int*) (h + 0x204) = slots[k];
 								d3_SetObjectVisible(h, 1);
 								*(int*) (h + 0x224) = 1;
 							}
@@ -473,7 +475,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 				d3_SetSubtreeVisible(h, 0);
 			}
 		}
-		i++;
+		i = j;
 		p++;
 	} while (i < 3);
 	d3sm_Rebuild(*(int*) (*&d3_ActiveScene + 0xb0), *&d3_CurrentFloor);

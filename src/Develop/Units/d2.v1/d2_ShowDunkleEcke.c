@@ -75,8 +75,8 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 	int handle;
 	int changed;
 	int line;
-	int x;
 	int height;
+	int x;
 	int j;
 	int i;
 	int found;
@@ -99,17 +99,23 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 	changed = 1;
 	do {
 		for (j = 0; j < 3; j++) {
-			q = (int*) (a1 + 0x1c + j * 4);
-			if (gm_GetStraftatEvidenceOffer(*q, ((*(unsigned short*) (building + 0x27)) * 0x21c + gm_EntitySlotTable),
-				&out1, out2, &idx[j])) {
-				if (seen[j] != *q)
+			if (gm_GetStraftatEvidenceOffer(
+					*(int*) (a1 + 0x1c + j * 4),
+					(char*) &g_slot_table[(*(unsigned short*) (building + 0x27)) * 0x21c],
+					&out1,
+					out2,
+					&idx[j]
+				)) {
+				if (*(int*) (a1 + 0x1c + j * 4) != seen[j]) {
 					changed = 1;
-				seen[j] = *q;
+				}
+				seen[j] = *(int*) (a1 + 0x1c + j * 4);
+				sel[j].who = (char*) &g_slot_table[(out2[0] & 0xffff) * 0x21c];
 				vals[j] = out1;
-				sel[j].who = ((out2[0] & 0xffff) * 0x21c + gm_EntitySlotTable);
-			} else if (seen[j] != -1) {
-				sel[j].who = 0;
+			}
+			else if (seen[j] != -1) {
 				changed = 1;
+				sel[j].who = 0;
 				seen[j] = -1;
 				vals[j] = 0;
 			}
@@ -118,55 +124,71 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 			d2_SetForm(handle, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x18a3));
-			height = *(short*) (d2_FileObjTable + 0x1ebd8);
-			x = EVIDENCE_WINDOW_WIDTH / 2;
-			line = 0x46;
-			for (j = 0; j < 3; j++) {
+			height = EVIDENCE_WINDOW_WIDTH / 2;
+			x = height;
+			found = *(short*) (d2_FileObjTable + 0x1ebd8);
+			height -= found;
+			height -= 0x28;
+			for (line = 0x46, j = 0; line < 0x181; line += 0x69, j++) {
 				sel[j].x14 = line - 0x1e;
-				sel[j].x10 = (x - height) - 0x28;
+				sel[j].x10 = height;
 				sel[j].used = (sel[j].who != 0);
 				d2_BuildPersonStatusDesc(&sel[j]);
 				d2_DrawPersonCard(sel[j].x10, sel[j].x14, d2_CurrentWindowId, 0x54, &sel[j], 1);
-				if (seen[j] != -1)
-					io_FormatTextBuffer(buf, 0x18a5, idx[j] * 5 + 0x13fd, vals[j]);
-				else
+				if (seen[j] == -1) {
 					io_FormatTextBuffer(buf, 0x18a6);
+				}
+				else {
+					io_FormatTextBuffer(buf, 0x18a5, idx[j] * 5 + 0x13fd, vals[j]);
+				}
 				d2_ShowWrappedText(buf, x, line, 0xf0, 0x54);
-				line += 0x69;
 			}
 			changed = 0;
 		}
 		if (d2_DialogButtonAction != -1) {
-			for (j = 0; j < 3; j++) {
-				if (d2_CurrentElementId == *(int*) sel[j].pad4)
+			j = -1;
+			for (i = 0; i < 3; i++) {
+				if (d2_CurrentElementId == *(int*) sel[i].pad4) {
+					j = i;
 					break;
+				}
 			}
-			if (3 > j) {
+			if (j != -1) {
 				for (i = 0; i < 3; i++) {
 					if (*(int*) (a1 + 0x1c + i * 4) == seen[j]) {
-						if (gm_CheckEntityStock((gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable),
-							vals[j], gm_ActiveTownIndex)) {
+						if (gm_CheckEntityStock(
+								(char*) &g_slot_table[gm_LocalPlayerSlot * 0x21c],
+								vals[j],
+								gm_ActiveTownIndex
+							)) {
 							out2[1] = 0x62757920;
-							out2[2] = *(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
 							out2[3] = *(unsigned int*) (building + 1);
 							out2[4] = seen[j];
 							out2[5] = vals[j];
+							out2[2] = *(unsigned int*) &gm_EntityIdField[gm_LocalPlayerSlot * 0x21c];
 							cm_SendLogAction(EVIDENCE_LOG);
 							cm_RequestElectionOrTrade(&out2[1]);
-							cm_RequestLinkEvidence(seen[j],
-								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField));
+							cm_RequestLinkEvidence(
+								seen[j],
+								*(unsigned int*) &gm_EntityIdField[gm_LocalPlayerSlot * 0x21c]
+							);
 							cm_RequestTransferCurrencyNoKill(
-								*(unsigned int*) ((*(unsigned short*) (building + 0x27)) * 0x21c + gm_EntityIdField),
-								*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), 0, vals[j]);
+								*(unsigned int*) &gm_EntityIdField[(*(unsigned short*) (building + 0x27)) * 0x21c],
+								*(unsigned int*) &gm_EntityIdField[gm_LocalPlayerSlot * 0x21c],
+								0,
+								vals[j]
+							);
 							cm_SendTraceEnd(EVIDENCE_LOG);
 						}
 						break;
 					}
 				}
-				if (j == 3)
+				if (j == 3) {
 					d2_ShowModalMessageBox(EVIDENCE_GONE_MESSAGE, 0);
+				}
 			}
-		} else if (io_RightButtonReleased != 0) {
+		}
+		else if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(EVIDENCE_CALLBACK, 0x677c7) != 0);

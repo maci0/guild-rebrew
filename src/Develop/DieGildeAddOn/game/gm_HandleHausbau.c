@@ -113,7 +113,6 @@ void gm_HandleHausbau(char* a0)
 	int v8;
 	unsigned char v9;
 	int v11;
-	int v13;
 	int v24;
 	int v31;
 	int v27;
@@ -121,10 +120,11 @@ void gm_HandleHausbau(char* a0)
 	unsigned char* v15;
 	float v21;
 	float v29;
+	int v13;
 	int savedContext;
 	float v17[4];
-	char v20[14];
 	int v36;
+	char v20[16];
 	char v16[0x54];
 	int v18[33];
 	char v19[128];
@@ -278,7 +278,7 @@ void gm_HandleHausbau(char* a0)
 		v29 = 0.0f;
 		v11 = 0;
 		do {
-			v14 = (unsigned char*) ((int) lpGebaeudeINST + v11);
+			v14 = lpGebaeudeINST + v11;
 			if (v14 != v15 && *v14 && (v24 = *(int*) (v14 + 0x61)) != 0) {
 				d3_TransformPoint((char*) v24, (char*) (v24 + 0x4c), v17);
 				v17[0] = v17[0] - *(float*) (v16 + 0x40);
@@ -286,7 +286,7 @@ void gm_HandleHausbau(char* a0)
 				v17[2] = v17[2] - *(float*) (v16 + 0x48);
 				v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 				if (v29 < v21 &&
-					d3_FindSceneObject(*(int*) ((int) lpGebaeudeINST + v11 + 0x61), 0x100, 0, ADDR_68149C)) {
+					d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)) {
 					v13 = (int) lpGebaeudeINST + v11;
 					v21 = v29;
 				}
@@ -303,13 +303,9 @@ void gm_HandleHausbau(char* a0)
 		}
 		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, HAUSBAU_VISITOR, v18);
 		((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = 0;
-		v21 = 0.0f;
 		for (v11 = 0; v11 < v18[32]; v11++) {
 			v8 = v18[v11];
-			{
-				int sceneId = *(int*) (v13 + 0x61);
-				v14 = (unsigned char*) d3_FindSceneObject(sceneId, 0x100, 0, ADDR_68149C);
-			}
+			v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
 			if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
 				v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
 				if (v24) {
@@ -340,10 +336,11 @@ void gm_HandleHausbau(char* a0)
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
+		v13 = *(int*) (v16 + 0x50);
 		for (v11 = 0; v11 < 33; v11++) {
 			v18[v11] = 0;
 		}
-		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, HAUSBAU_VISITOR, v18);
+		d3_VisitSceneObjects(d3_ActiveScene, v13, 0x2c0, HAUSBAU_VISITOR, v18);
 		for (v11 = 0; v11 < v18[32]; v11++) {
 			if (d3_SceneCellTree) {
 				d3_RemoveSubTreeFromCellTree(v18[v11], d3_SceneCellTree);
@@ -372,14 +369,14 @@ void gm_HandleHausbau(char* a0)
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc == -1 && ((HE_ACTION_RECORD*) buildAction)->f_c8.s32 >= 2) {
 			d3_SelectSceneContext(0, 1);
+			v13 = 0;
 			sprintf(v19, (char*) HAUSBAU_FORMAT, ((HE_ACTION_RECORD*) buildAction)->serial);
-			v8 = d3_FindSceneObject(0, 0x1c0, 0, v19);
+			v8 = d3_FindSceneObject(v13, 0x1c0, 0, v19);
 			d3_TransformPoint((char*) v8, (char*) (v8 + 0x4c), (float*) v20);
 			v21 = 1e+35f;
-			v13 = 0;
 			v11 = 0;
 			do {
-				v14 = (unsigned char*) ((int) lpGebaeudeINST + v11);
+				v14 = lpGebaeudeINST + v11;
 				if (v14 != v15 && *v14 && (v24 = *(int*) (v14 + 0x61)) != 0) {
 					d3_TransformPoint((char*) v24, (char*) (v24 + 0x4c), v17);
 					v17[0] = v17[0] - *(float*) (v20 + 0);
@@ -387,7 +384,7 @@ void gm_HandleHausbau(char* a0)
 					v17[2] = v17[2] - *(float*) (v20 + 8);
 					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 					if (v29 < v21 &&
-						(v24 = d3_FindSceneObject(*(int*) ((int) lpGebaeudeINST + v11 + 0x61), 0x100, 0, ADDR_68149C)
+						(v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)
 						) != 0) {
 						v13 = v24;
 						v21 = v29;
@@ -489,10 +486,7 @@ void gm_HandleHausbau(char* a0)
 			if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) {
 				cm_RequestChangeBits(((BUILDING_RECORD*) v15)->entity_id.s32, 0x5a, 2, 0, 1);
 				if (*v15 >= 4 && *v15 <= 7) {
-					*(int*) v20 = gm_GameTime.a;
-					*(int*) (v20 + 4) = gm_GameTime.b;
-					*(int*) (v20 + 8) = gm_GameTime.c;
-					*(unsigned short*) (v20 + 12) = gm_GameTime.d;
+					*(pos14_7f4c00*) v20 = gm_GameTime;
 					cm_BeginPacketFieldDelta(v15, ((BUILDING_RECORD*) v15)->entity_id.s32);
 					cm_AppendPacketFieldDelta(1, 0xe, 0x69, v20);
 					cm_RequestChangeAttribute();

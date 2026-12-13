@@ -21,29 +21,31 @@ void gm_RebuildPopulationStats(void)
 {
 	char* p;
 	int i;
-	int idx;
+	short idx;
+	float* pMaxHealth;
 
-	p = ((char*)g_slot_table);
+	p = ((char*) g_slot_table);
 	memset(POP_STATS_BYTES, 0, 0x68);
 	i = 0;
 	do {
-		if (*(short*) p != -1
-		    && *(unsigned char*) (p + 8) > 0
-		    && *(unsigned char*) (p + 2) < 0xa) {
+		if (*(short*) p != -1 && *(unsigned char*) (p + 8) > 0 && *(unsigned char*) (p + 2) < 0xa) {
 			*(int*) &POP_STATS_BYTES[0] += 1;
 			idx = (int) MAX(MIN(gm_GetEntityAge(i) * 0.1f, 7.0f), 0.0f);
 			POP_AGE_COUNTS[idx] += 1;
-			if (gm_CheckEntityAgeLimit(i) != 0)
+			if (gm_CheckEntityAgeLimit(i) != 0) {
 				POP_ELIGIBLE_FRACTION += 1.0f;
+			}
 			POP_HEALTH_TOTALS[idx] += gm_GetEntityHealth(p);
-			POP_MAX_HEALTH_TOTALS[idx] += gm_GetEntityMaxHealth(p);
+			pMaxHealth = &POP_MAX_HEALTH_TOTALS[idx];
+			*pMaxHealth += gm_GetEntityMaxHealth(p);
 		}
 		p += 0x21c;
 		i++;
-	} while ((int) p < (int)((char*)g_slot_table + 0x65400));
+	} while (p < (char*) g_slot_table + 0x65400);
 	for (p = POP_STATS_BYTES + 0x48; (int) p < (int) (POP_STATS_BYTES + 0x68); p += 4) {
 		*(float*) (p - 0x20) = (*(float*) (p - 0x20) / *(float*) p) * flt_100_0;
 		*(float*) p = *(float*) p / (float) *(int*) (p - 0x44);
 	}
-	POP_ELIGIBLE_FRACTION = (POP_ELIGIBLE_FRACTION / (float) *(int*) &POP_STATS_BYTES[0]) * flt_100_0;
+	POP_ELIGIBLE_FRACTION /= (float) *(int*) &POP_STATS_BYTES[0];
+	POP_ELIGIBLE_FRACTION *= flt_100_0;
 }

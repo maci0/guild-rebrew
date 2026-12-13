@@ -48,15 +48,16 @@ unsigned int txt_loadTextFile(char* name)
 	a = count;
 	b = count;
 	rec = (char*) TEXT_FILE_SLOTS;
-	do {
+	while (1) {
 		if (*rec == 0) {
-			goto found;
+			break;
 		}
 		rec += 0x74;
 		i++;
-	} while ((int) rec < TEXT_FILE_SLOTS_END);
-	return 0;
-found:
+		if ((int) rec >= TEXT_FILE_SLOTS_END) {
+			return 0;
+		}
+	}
 	if (i >= 0x80) {
 		return 0;
 	}

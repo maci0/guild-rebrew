@@ -64,8 +64,8 @@ void he_RunHireWorkerJob(char* ctx)
 			break;
 		}
 		state = rec->slot_index.u16;
-		tmp = rec->type.u8;
-		ver = gm_GetHireWage((unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[state]), tmp, -1, 1);
+		ent = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[state];
+		ver = gm_GetHireWage((unsigned char*) ent, rec->type.u8, -1, 1);
 		if (ver > gm_AccumulateTyped2((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16])) {
 			io_FormatTextBuffer(text, 0x1a40, rec);
 			he_MessageBoxQuickjump(
@@ -151,8 +151,8 @@ void he_RunHireWorkerJob(char* ctx)
 				continue;
 			}
 			state = rec->slot_index.u16;
-			tmp = rec->type.u8;
-			ver = gm_GetHireWage((unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[state]), tmp, -1, 1);
+			ent = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[state];
+			ver = gm_GetHireWage((unsigned char*) ent, rec->type.u8, -1, 1);
 			*(int*) (ctx + 0xb0 + i * 4) = *(int*) (ctx + 0xb0 + i * 4) - 1;
 			bank = ((HE_ACTION_RECORD*) ctx)->house;
 			kind = ((ENTITY_RECORD*) gm_EntitySlotTable)[bank].entity_state;

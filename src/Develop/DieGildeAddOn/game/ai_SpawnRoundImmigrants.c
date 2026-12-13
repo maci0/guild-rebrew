@@ -79,9 +79,9 @@ void ai_SpawnRoundImmigrants(void)
 	int cnt2[33];
 	int cnt[33];
 	float thr;
-	int n7a = 0;
 	int n7b = 0;
-	int sel = 0;
+	int n7a = 0;
+	int sel;
 	int sw;
 	int a;
 	int b;
@@ -93,8 +93,8 @@ void ai_SpawnRoundImmigrants(void)
 	int lvl;
 	int e2;
 	int* p;
-	u2 r;
-	u2 v;
+	int r;
+	int v;
 	float p1;
 	float p2;
 	float p3;
@@ -109,31 +109,26 @@ void ai_SpawnRoundImmigrants(void)
 	int zer;
 
 	wi = gm_DifficultyLevel;
-	if (wi > 4) {
-		wi = 4;
-	}
-	else if (wi <= 0) {
-		wi = 0;
-	}
+	wi = wi > 4 ? 4 : wi <= 0 ? 0 : wi;
 	a = gm_GameTime / 4 + 1;
-	thr = (float) a / ((float) a + *(float*) (wi * 4 + (char*) &flt_4_0));
+	thr = (float) a / ((float) a + ((float*) &flt_4_0)[wi]);
 	gm_ReplenishPersonFunds();
 	memset(cnt, 0, 0x84);
 	memset(cnt2, 0, 0x84);
 	rp = (u8*) lpGebaeudeINST;
 	tb = lpGebaeudePROT;
-	wp = (u2*) gm_CityEntity;
 	for (j = 0; j < 0x100; j++, rp += REC_SIZE) {
 		if (*rp != 0) {
 			q = (u8*) &((BuildingProtoEntry*) tb)[*rp];
-			t = *q;
-			if (t < 0x21) {
-				cnt[t]++;
+			if (*q < 0x21) {
+				cnt[*q]++;
 				w = *(u2*) (rp + 0x27);
+				wp = (u2*) gm_CityEntity;
+				tb = lpGebaeudePROT;
 				if ((w == 0xffff) || (w == *wp)) {
-					cnt2[t]++;
+					cnt2[*q]++;
 				}
-				else if (t == 7) {
+				else if (*q == 7) {
 					if (*(u8*) ((u32) w * 0x21c + IMM_SLOT_F0C) == 0) {
 						n7a++;
 					}
@@ -151,6 +146,7 @@ void ai_SpawnRoundImmigrants(void)
 		b = cnt[19] - cnt2[19];
 		msk = 0;
 		zer = 0;
+		sel = 0;
 		if (a < 3) {
 			msk |= 1;
 		}
@@ -170,43 +166,39 @@ void ai_SpawnRoundImmigrants(void)
 			zer |= 4;
 		}
 		if (zer != 0) {
-			r = gm_RandomMod(3);
-			for (j = 3; j != 0; j--) {
+			r = (u2) gm_RandomMod(3);
+			j = 3;
+			while (j != 0) {
 				if ((msk & (1 << r)) != 0) {
-					sel = 1 << r;
+					msk = 1 << r;
+					sel = msk;
 					break;
 				}
 				r = ((r + 1) % 3);
+				j--;
 			}
 		}
 		else {
 			if (gm_RandomFloat01() > thr) {
 				return;
 			}
-			if (a + c > b * 2) {
-				if ((msk & 2) != 0) {
-					sel = 2;
-					goto L_24a;
-				}
-				if (a + c >= b * 2) {
-					sel = 1 << gm_RandomMod(3);
-					goto L_24a;
-				}
+			if ((a + c > b * 2) && ((msk & 2) != 0)) {
+				sel = 2;
 			}
-			else if (a + c >= b * 2) {
-				sel = 1 << gm_RandomMod(3);
-				goto L_24a;
-			}
-			if (a >= c) {
-				if ((msk & 4) != 0) {
+			else if (a + c < b * 2) {
+				if (a < c) {
+					if ((msk & 1) != 0) {
+						sel = 1;
+					}
+				}
+				else if ((msk & 4) != 0) {
 					sel = 4;
 				}
 			}
-			else if ((msk & 1) != 0) {
-				sel = 1;
+			else {
+				sel = 1 << gm_RandomMod(3);
 			}
 		}
-	L_24a:
 		if ((msk & sel) != 0) {
 			if (sel == 1) {
 				if (cnt[4] < 3) {
@@ -242,7 +234,10 @@ void ai_SpawnRoundImmigrants(void)
 			}
 			u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, 0);
 			if (u != -1) {
-				while (cm_GetCommandStatus(u) == 0) {
+				while (1) {
+					if (cm_GetCommandStatus(u) != 0) {
+						break;
+					}
 					cm_StepCommandQueue();
 				}
 			}
@@ -258,22 +253,11 @@ void ai_SpawnRoundImmigrants(void)
 		return;
 	}
 	if (sw == 2) {
-		p1 = 0.0f;
-		if (cnt[18] > 0) {
-			p1 = (float) cnt2[18] / (float) cnt[18];
-		}
-		p2 = 0.0f;
-		if (cnt[21] > 0) {
-			p2 = (float) cnt2[21] / (float) cnt[21];
-		}
-		p3 = 0.0f;
-		if (cnt[20] > 0) {
-			p3 = (float) cnt2[20] / (float) cnt[20];
-		}
-		p4 = 0.0f;
-		if (cnt[14] > 0) {
-			p4 = (float) cnt2[14] / (float) cnt[14];
-		}
+		p1 = cnt[18] > 0 ? (float) cnt2[18] / (float) cnt[18] : 0.0f;
+		p2 = cnt[21] > 0 ? (float) cnt2[21] / (float) cnt[21] : 0.0f;
+		p3 = cnt[20] > 0 ? (float) cnt2[20] / (float) cnt[20] : 0.0f;
+		p4 = cnt[14] > 0 ? (float) cnt2[14] / (float) cnt[14] : 0.0f;
+		a = cnt[20];
 		msk = 0;
 		zer = 0;
 		if ((cnt[18] < 3) || (p1 >= 0.5f)) {
@@ -288,9 +272,9 @@ void ai_SpawnRoundImmigrants(void)
 				zer |= 2;
 			}
 		}
-		if ((cnt[20] < 3) || (p3 >= 0.5f)) {
+		if ((a < 3) || (p3 >= 0.5f)) {
 			msk |= 4;
-			if (cnt[20] == 0) {
+			if (a == 0) {
 				zer |= 4;
 			}
 		}
@@ -301,26 +285,28 @@ void ai_SpawnRoundImmigrants(void)
 			}
 		}
 		if (zer != 0) {
-			sel = zer;
+			msk = zer;
 		}
 		else {
 			if (gm_RandomFloat01() > thr) {
 				return;
 			}
-			r = gm_RandomMod(4);
-			for (j = 4; j != 0; j--) {
+			r = (u2) gm_RandomMod(4);
+			j = 4;
+			do {
 				if ((msk & (1 << r)) != 0) {
-					sel = 1 << r;
+					msk = 1 << r;
 					break;
 				}
+				j--;
 				r = ((r + 1) % 4);
-			}
+			} while (j != 0);
 		}
-		for (j = 0; j < 4; j++) {
-			if ((sel & (1 << j)) == 0) {
-				continue;
+		for (m = 0; m < 4; m++) {
+			if (msk == 0) {
+				break;
 			}
-			if (j == 0) {
+			if ((msk & (1 << m)) == 1) {
 				if (cnt[18] < 3) {
 					e2 = gm_GetTypeProductValue(0x29) * 2;
 					lvl = gm_GetRangeStatId(1, 1);
@@ -334,7 +320,7 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(1, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			else if (j == 1) {
+			else if ((msk & (1 << m)) == 2) {
 				if (cnt[21] < 3) {
 					e2 = gm_GetTypeProductValue(0x32) * 2;
 					lvl = gm_GetRangeStatId(3, 1);
@@ -348,8 +334,8 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(3, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			else if (j == 2) {
-				if (cnt[20] < 3) {
+			else if ((msk & (1 << m)) == 4) {
+				if (a < 3) {
 					e2 = gm_GetTypeProductValue(0x2f) * 2;
 					lvl = gm_GetRangeStatId(2, 1);
 				}
@@ -362,7 +348,7 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(2, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			else {
+			else if ((msk & (1 << m)) == 8) {
 				if (cnt[14] < 3) {
 					e2 = gm_GetTypeProductValue(0x21) * 2;
 					lvl = gm_GetRangeStatId(5, 1);
@@ -376,9 +362,15 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(5, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
+			else {
+				continue;
+			}
 			u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, gm_RandomMod(2));
 			if (u != -1) {
-				while (cm_GetCommandStatus(u) == 0) {
+				while (1) {
+					if (cm_GetCommandStatus(u) != 0) {
+						break;
+					}
 					cm_StepCommandQueue();
 				}
 			}
@@ -394,19 +386,14 @@ void ai_SpawnRoundImmigrants(void)
 		return;
 	}
 	if (sw == 3) {
-		p1 = 0.0f;
-		if (cnt[8] > 0) {
-			p1 = (float) cnt2[8] / (float) cnt[8];
-		}
-		p2 = 0.0f;
-		if (cnt[22] > 0) {
-			p2 = (float) cnt2[22] / (float) cnt[22];
-		}
+		p1 = cnt[8] > 0 ? (float) cnt2[8] / (float) cnt[8] : 0.0f;
+		p2 = cnt[22] > 0 ? (float) cnt2[22] / (float) cnt[22] : 0.0f;
+		a = cnt[8];
 		msk = 0;
 		zer = 0;
-		if ((cnt[8] < 3) || (p1 >= 0.5f)) {
+		if ((a < 3) || (p1 >= 0.5f)) {
 			msk |= 1;
-			if (cnt[8] == 0) {
+			if (a == 0) {
 				zer |= 1;
 			}
 		}
@@ -417,27 +404,29 @@ void ai_SpawnRoundImmigrants(void)
 			}
 		}
 		if (zer != 0) {
-			sel = zer;
+			msk = zer;
 		}
 		else {
 			if (gm_RandomFloat01() > thr) {
 				return;
 			}
-			r = gm_RandomMod(2);
-			for (j = 2; j != 0; j--) {
+			r = (u2) gm_RandomMod(2);
+			j = 2;
+			do {
 				if ((msk & (1 << r)) != 0) {
-					sel = 1 << r;
+					msk = 1 << r;
 					break;
 				}
+				j--;
 				r = ((r + 1) % 2);
-			}
+			} while (j != 0);
 		}
-		for (j = 0; j < 2; j++) {
-			if ((sel & (1 << j)) == 0) {
-				continue;
+		for (m = 0; m < 2; m++) {
+			if (msk == 0) {
+				break;
 			}
-			if (j == 0) {
-				if (cnt[8] < 3) {
+			if ((msk & (1 << m)) == 1) {
+				if (a < 3) {
 					e2 = gm_GetTypeProductValue(0x17) * 2;
 					lvl = gm_GetRangeStatId(6, 1);
 				}
@@ -450,7 +439,7 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(6, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			else {
+			else if ((msk & (1 << m)) == 2) {
 				if (cnt[22] < 3) {
 					e2 = gm_GetTypeProductValue(0x35) * 2;
 					lvl = gm_GetRangeStatId(4, 1);
@@ -464,9 +453,15 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(4, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
+			else {
+				continue;
+			}
 			u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, gm_RandomMod(2));
 			if (u != -1) {
-				while (cm_GetCommandStatus(u) == 0) {
+				while (1) {
+					if (cm_GetCommandStatus(u) != 0) {
+						break;
+					}
 					cm_StepCommandQueue();
 				}
 			}
@@ -482,20 +477,15 @@ void ai_SpawnRoundImmigrants(void)
 		return;
 	}
 	if (sw == 0) {
-		p1 = 0.0f;
-		if (cnt[9] > 0) {
-			p1 = (float) cnt2[9] / (float) cnt[9];
-		}
-		p2 = 0.0f;
-		if (cnt[5] > 0) {
-			p2 = (float) cnt2[5] / (float) cnt[5];
-		}
-		v = gm_RandomMod(2);
+		p1 = cnt[9] > 0 ? (float) cnt2[9] / (float) cnt[9] : 0.0f;
+		p2 = cnt[5] > 0 ? (float) cnt2[5] / (float) cnt[5] : 0.0f;
+		a = cnt[9];
 		msk = 0;
 		zer = 0;
-		if ((cnt[9] < 2) || (p1 >= 0.5f)) {
+		v = gm_RandomMod(2) & 0xffff;
+		if ((a < 2) || (p1 >= 0.5f)) {
 			msk |= 1;
-			if (cnt[9] == 0) {
+			if (a == 0) {
 				zer |= 1;
 			}
 		}
@@ -512,27 +502,27 @@ void ai_SpawnRoundImmigrants(void)
 			}
 		}
 		if (zer != 0) {
-			sel = zer;
+			msk = zer;
 		}
 		else {
 			if (gm_RandomFloat01() > thr) {
 				return;
 			}
-			r = gm_RandomMod(3);
+			r = (u2) gm_RandomMod(3);
 			for (j = 3; j != 0; j--) {
 				if ((msk & (1 << r)) != 0) {
-					sel = 1 << r;
+					msk = 1 << r;
 					break;
 				}
 				r = ((r + 1) % 3);
 			}
 		}
-		for (j = 0; j < 3; j++) {
-			if ((sel & (1 << j)) == 0) {
-				continue;
+		for (m = 0; m < 3; m++) {
+			if (msk == 0) {
+				break;
 			}
-			if (j == 0) {
-				if (cnt[9] < 2) {
+			if ((msk & (1 << m)) == 1) {
+				if (a < 2) {
 					e2 = gm_GetTypeProductValue(0x1a) * 2;
 					lvl = gm_GetRangeStatId(8, 1);
 				}
@@ -545,7 +535,7 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(8, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			else if (j == 1) {
+			else if ((msk & (1 << m)) == 2) {
 				if (n7a < n7b) {
 					v = 0;
 				}
@@ -566,7 +556,7 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(7, 3);
 				}
 			}
-			else {
+			else if ((msk & (1 << m)) == 4) {
 				if (cnt[5] < 1) {
 					e2 = gm_GetTypeProductValue(0xe) * 2;
 					lvl = gm_GetRangeStatId(9, 1);
@@ -580,9 +570,15 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(9, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
+			else {
+				continue;
+			}
 			u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, gm_RandomMod(2));
 			if (u != -1) {
-				while (cm_GetCommandStatus(u) == 0) {
+				while (1) {
+					if (cm_GetCommandStatus(u) != 0) {
+						break;
+					}
 					cm_StepCommandQueue();
 				}
 			}
@@ -599,18 +595,9 @@ void ai_SpawnRoundImmigrants(void)
 		return;
 	}
 	if (sw == 4) {
-		p1 = 0.0f;
-		if (cnt[32] > 0) {
-			p1 = (float) cnt2[32] / (float) cnt[32];
-		}
-		p2 = 0.0f;
-		if (cnt[31] > 0) {
-			p2 = (float) cnt2[31] / (float) cnt[31];
-		}
-		p3 = 0.0f;
-		if (cnt[29] > 0) {
-			p3 = (float) cnt2[29] / (float) cnt[29];
-		}
+		p1 = cnt[32] > 0 ? (float) cnt2[32] / (float) cnt[32] : 0.0f;
+		p2 = cnt[31] > 0 ? (float) cnt2[31] / (float) cnt[31] : 0.0f;
+		p3 = cnt[29] > 0 ? (float) cnt2[29] / (float) cnt[29] : 0.0f;
 		msk = 0;
 		zer = 0;
 		if ((cnt[32] < 3) || (p1 >= 0.5f)) {
@@ -632,28 +619,28 @@ void ai_SpawnRoundImmigrants(void)
 			}
 		}
 		if (zer != 0) {
-			sel = zer;
+			msk = zer;
 		}
 		else {
 			if (gm_RandomFloat01() > thr) {
 				return;
 			}
-			r = gm_RandomMod(3);
+			r = (u2) gm_RandomMod(3);
 			for (j = 3; j != 0; j--) {
 				if ((msk & (1 << r)) != 0) {
-					sel = 1 << r;
+					msk = 1 << r;
 					break;
 				}
 				r = ((r + 1) % 3);
 			}
 		}
-		for (j = 0; j < 3; j++) {
-			v = 0;
-			if ((sel & (1 << j)) == 0) {
-				continue;
+		for (m = 0; m < 3; m++) {
+			if (msk == 0) {
+				break;
 			}
-			if (j == 0) {
-				v = gm_RandomMod(2);
+			r = 0;
+			if ((msk & (1 << m)) == 1) {
+				r = (u2) gm_RandomMod(2);
 				if (cnt[32] < 3) {
 					e2 = gm_GetTypeProductValue(0x51) * 2;
 					lvl = gm_GetRangeStatId(0xf, 1);
@@ -667,7 +654,7 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(0xf, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			else if (j == 1) {
+			else if ((msk & (1 << m)) == 2) {
 				if (cnt[31] < 3) {
 					e2 = gm_GetTypeProductValue(0x4e) * 2;
 					lvl = gm_GetRangeStatId(0xe, 1);
@@ -681,7 +668,7 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(0xe, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			else {
+			else if ((msk & (1 << m)) == 4) {
 				if (cnt[29] < 3) {
 					e2 = gm_GetTypeProductValue(0x48) * 2;
 					lvl = gm_GetRangeStatId(0xd, 1);
@@ -695,9 +682,15 @@ void ai_SpawnRoundImmigrants(void)
 					lvl = gm_GetRangeStatId(0xd, (u32) ((BuildingProtoEntry*) q)->level * 2 - 1);
 				}
 			}
-			u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, v);
+			else {
+				continue;
+			}
+			u = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, lvl, 0, r);
 			if (u != -1) {
-				while (cm_GetCommandStatus(u) == 0) {
+				while (1) {
+					if (cm_GetCommandStatus(u) != 0) {
+						break;
+					}
 					cm_StepCommandQueue();
 				}
 			}

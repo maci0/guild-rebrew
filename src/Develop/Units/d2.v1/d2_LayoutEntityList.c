@@ -43,8 +43,7 @@ int d2_LayoutEntityList(unsigned char* entity)
 	char* slot_ptr;
 	char* prev_ptr;
 	char* next_field;
-	char* next_record;
-	unsigned short sort_key;
+	int sort_key;
 	int slot_val;
 	unsigned char cl;
 	char name_a[0x80];
@@ -58,9 +57,6 @@ int d2_LayoutEntityList(unsigned char* entity)
 	int cmp;
 
 	slot = 0;
-	slot_ptr = (char*) entity + 0xc;
-	next_field = slot_ptr + 0x1c;
-	prev_ptr = slot_ptr - 0xc;
 	p = (int*) (entity + 0x1a4);
 	i = 0xf;
 	do {
@@ -72,77 +68,72 @@ int d2_LayoutEntityList(unsigned char* entity)
 		p = (int*) ((char*) p - 0x1c);
 	} while (i >= 0);
 	if (slot > 0) {
-		k = 1;
-	sort_check:
-		if (k < slot) {
-			remaining = slot - k;
-			prev_ptr = slot_ptr - 0xc;
-			next_field = slot_ptr + 0x1c;
-			j = remaining;
-			do {
-				cl = gm_ActiveTownIndex;
-				sort_key = *(unsigned short*) (ADDR_8680B4 + cl * 0x2f4);
-				slot_val = *(int*) slot_ptr;
-				if (slot_val == (int) sort_key) {
-					strcpy(name_a, "AAAAAAAAA");
-				}
-				else if (slot_val != 0) {
-					str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
-					strcpy(name_a, str);
-				}
-				else {
-					strcpy(name_a, "ZZZZZZZZZ");
-				}
-				slot_val = *(int*) next_field;
-				if (slot_val == (int) sort_key) {
-					strcpy(name_b, "AAAAAAAAA");
-				}
-				else if (slot_val == 0) {
-					strcpy(name_b, "ZZZZZZZZZ");
-				}
-				else {
-					str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
-					strcpy(name_b, str);
-				}
-				cmp = strcmp(name_a, name_b);
-				if (cmp == 1) {
-					next_record = next_field - 0xc;
-					memcpy(tmp, prev_ptr, 0x1c);
-					memcpy(prev_ptr, next_record, 0x1c);
-					memcpy(next_record, tmp, 0x1c);
-				}
-				next_field += 0x1c;
-			} while (--j);
+		slot_ptr = (char*) entity + 0xc;
+		for (k = 1; k - 1 < slot; k++, slot_ptr += 0x1c) {
+			if (k < slot) {
+				remaining = slot - k;
+				prev_ptr = slot_ptr - 0xc;
+				next_field = slot_ptr + 0x1c;
+				j = remaining;
+				do {
+					cl = gm_ActiveTownIndex;
+					sort_key = *(unsigned short*) (ADDR_8680B4 + cl * 0x2f4);
+					slot_val = *(int*) slot_ptr;
+					if (slot_val == sort_key) {
+						strcpy(name_a, "AAAAAAAAA");
+					}
+					else if (slot_val == 0) {
+						strcpy(name_a, "ZZZZZZZZZ");
+					}
+					else {
+						str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
+						strcpy(name_a, str);
+					}
+					slot_val = *(int*) next_field;
+					if (slot_val == sort_key) {
+						strcpy(name_b, "AAAAAAAAA");
+					}
+					else if (slot_val == 0) {
+						strcpy(name_b, "ZZZZZZZZZ");
+					}
+					else {
+						str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
+						strcpy(name_b, str);
+					}
+					cmp = strcmp(name_a, name_b);
+					if (cmp == 1) {
+						memcpy(tmp, prev_ptr, 0x1c);
+						memcpy(prev_ptr, next_field - 0xc, 0x1c);
+						memcpy(next_field - 0xc, tmp, 0x1c);
+					}
+					next_field += 0x1c;
+				} while (--j);
+			}
 		}
-		k++;
-		slot_ptr += 0x1c;
-		if (k - 1 < slot) {
-			goto sort_check;
-		}
-		if (slot > 0) {
-			p = (int*) entity;
-			off = 0;
-			count = slot;
-			do {
-				int owner;
-				int rec1;
-				owner = p[0];
-				if (owner != -1) {
-					gbase = (int*) d2_CurrentWindow;
-					obj_tbl = (int*) d2_Controls;
-					d2_PositionControl(*&((D2_CONTROL_TL*) obj_tbl)[owner].x, *(int*) ((char*) gbase + 8) + off, owner);
-					gbase = (int*) d2_CurrentWindow;
-					obj_tbl = (int*) d2_Controls;
-					rec1 = p[1];
-					d2_PositionControl(
-						*&((D2_CONTROL_TL*) obj_tbl)[rec1].x,
-						*(int*) ((char*) gbase + 8) + off + 0x30,
-						rec1
-					);
-					off += 0x4c;
-				}
-				p = (int*) ((char*) p + 0x1c);
-			} while (--count);
-		}
+	}
+	if (slot > 0) {
+		p = (int*) entity;
+		off = 0;
+		count = slot;
+		do {
+			int owner;
+			int rec1;
+			owner = p[0];
+			if (owner != -1) {
+				gbase = (int*) d2_CurrentWindow;
+				obj_tbl = (int*) d2_Controls;
+				d2_PositionControl(*&((D2_CONTROL_TL*) obj_tbl)[owner].x, *(int*) ((char*) gbase + 8) + off, owner);
+				gbase = (int*) d2_CurrentWindow;
+				obj_tbl = (int*) d2_Controls;
+				rec1 = p[1];
+				d2_PositionControl(
+					*&((D2_CONTROL_TL*) obj_tbl)[rec1].x,
+					*(int*) ((char*) gbase + 8) + off + 0x30,
+					rec1
+				);
+				off += 0x4c;
+			}
+			p = (int*) ((char*) p + 0x1c);
+		} while (--count);
 	}
 }

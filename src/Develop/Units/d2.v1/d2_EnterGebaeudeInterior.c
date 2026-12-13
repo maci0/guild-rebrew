@@ -68,38 +68,42 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 {
 	unsigned char* buildingPtr;
 	int n;
-	int id;
 	int w;
+	unsigned char* p;
+	int id;
 	int rec;
 	int v10;
 	int v11;
-	int s0;
-	int s1;
-	int s2;
-	int s3;
-	int s4;
-	int s5;
-	unsigned char* p;
-	int c;
+	int depth;
+	struct {
+		int s0;
+		int s1;
+		int s2;
+		int pad;
+		int s3;
+		int s4;
+		int s5;
+	} saved;
 
 	buildingPtr = building;
 	id = -1;
-	n = gm_CanEnterGebaeude(building);
+	n = gm_CanEnterGebaeude(buildingPtr);
 	if (n == 0) {
 		*&d2_InsideBuildingActive = 0;
 		return;
 	}
-	main_BaseFrameLoopDepth = main_FrameLoopDepth + 1;
+	depth = main_FrameLoopDepth;
 	building = (unsigned char*) *&d3_CurrentContextIndex;
+	main_BaseFrameLoopDepth = depth + 1;
 	*(int*) INTERIOR_RESET_ADDRESS = 0;
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
-	s0 = *(int*) &d3_SavedCameraPos;
-	s1 = *(int*) &d3_SavedCameraPosY;
-	s2 = *(int*) &d3_SavedCameraPosZ;
-	s3 = *(int*) &d3_CameraTargetRotation;
-	s4 = *(int*) &d3_CameraTargetRotY;
-	s5 = *(int*) &d3_CameraTargetRotZ;
+	saved.s0 = *(int*) &d3_SavedCameraPos;
+	saved.s1 = *(int*) &d3_SavedCameraPosY;
+	saved.s2 = *(int*) &d3_SavedCameraPosZ;
+	saved.s3 = *(int*) &d3_CameraTargetRotation;
+	saved.s4 = *(int*) &d3_CameraTargetRotY;
+	saved.s5 = *(int*) &d3_CameraTargetRotZ;
 	*(int*) ADDR_6752A8 = *(int*) ADDR_6AADA0;
 	*(int*) ADDR_6752AC = *(int*) ADDR_6AADA4;
 	*(unsigned char*) ADDR_6752B0 = *(unsigned char*) ADDR_6AADA8;
@@ -144,16 +148,9 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 			}
 		}
 		id = *&evt_LastGfxScriptId;
-		if (*(unsigned short*) (buildingPtr + 0x27) == *&gm_LocalPlayerSlot) {
-			d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x5c));
-			v10 = *(int*) &d3_ActiveCamera + 0x90;
-			v11 = *(int*) &d3_ActiveCamera;
-			d3_SetObjectRotation(v11, v10);
-		}
-		else {
+		if (*(unsigned short*) (buildingPtr + 0x27) != *&gm_LocalPlayerSlot) {
 			v10 = gm_GetBuildingTypeCategory(*buildingPtr);
-			c = *buildingPtr;
-			rec = *(int*) &lpGebaeudePROT + c + c * 0x24c;
+			rec = *(int*) &lpGebaeudePROT + *buildingPtr + *buildingPtr * 0x24c;
 			if (v10 == 2) {
 				if (CompareVector3WithinTolerance(
 						(float*) (*(int*) &d3_ActiveCamera + 0x114),
@@ -176,23 +173,27 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 					v10 = *(int*) &d3_ActiveCamera + 0x90;
 					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
 				}
-				else if (
-					CompareVector3WithinTolerance(
-						(float*) (*(int*) &d3_ActiveCamera + 0x114),
-						(float*) &d3_ZeroVec4,
-						0.1f
-					) == 0 &&
-					CompareVector3WithinTolerance(
-						(float*) (*(int*) &d3_ActiveCamera + 0x120),
-						(float*) &d3_ZeroVec4,
-						0.1f
-					) == 0
-				) {
+				else if (CompareVector3WithinTolerance(
+							 (float*) (*(int*) &d3_ActiveCamera + 0x114),
+							 (float*) &d3_ZeroVec4,
+							 0.1f
+						 ) == 0 &&
+						 CompareVector3WithinTolerance(
+							 (float*) (*(int*) &d3_ActiveCamera + 0x120),
+							 (float*) &d3_ZeroVec4,
+							 0.1f
+						 ) == 0) {
 					d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x114));
 					v10 = *(int*) &d3_ActiveCamera + 0x120;
 					d3_SetObjectRotation(*(int*) &d3_ActiveCamera, v10);
 				}
 			}
+		}
+		else {
+			d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x5c));
+			v10 = *(int*) &d3_ActiveCamera + 0x90;
+			v11 = *(int*) &d3_ActiveCamera;
+			d3_SetObjectRotation(v11, v10);
 		}
 		*(int*) &d3_SavedCameraPos = *(int*) (*(int*) &d3_ActiveCamera + 0x4c);
 		*(int*) &d3_SavedCameraPosY = *(int*) (*(int*) &d3_ActiveCamera + 0x50);
@@ -204,12 +205,12 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		d3_CameraVerticalStep = 0;
 	}
 	switch (*buildingPtr) {
+	case 0x1f:
+		d2_RunSteinbruchInteriorHud(*(int*) &d2_InteriorBuilding);
+		break;
 	case 0x1e:
 		d2_RunHolzfaellerInteriorHud(*(int*) &d2_InteriorBuilding);
 		d3_HideSubtreeEntries(*(int*) (buildingPtr + 0x71));
-		break;
-	case 0x1f:
-		d2_RunSteinbruchInteriorHud(*(int*) &d2_InteriorBuilding);
 		break;
 	case 0x20:
 		d2_RunSchmiedeInteriorHud(*(int*) &d2_InteriorBuilding);
@@ -250,9 +251,9 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		}
 	}
 	if (*&d3_ActiveScene != 0) {
-		n = *(int*) (*&d3_ActiveScene + 0x3c8);
-		if (n != 0 && *(int*) (n + 0x294) != 0) {
-			(*(Cb5a80d0b*) (n + 0x294))(*&d3_ActiveScene, 5, n + 0x298, 0);
+		v10 = *(int*) (*&d3_ActiveScene + 0x3c8);
+		if (v10 != 0 && *(int*) (v10 + 0x294) != 0) {
+			(*(Cb5a80d0b*) (v10 + 0x294))(*&d3_ActiveScene, 5, v10 + 0x298, 0);
 		}
 	}
 	if (*&evt_LastGfxScriptId != -1) {
@@ -268,10 +269,10 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	ch_RenderSceneId = -1;
 	ch_RenderSectorId = -1;
 	d3_ResetWorldSceneState();
-	*(int*) &d3_SavedCameraPos = s0;
-	*(int*) &d3_SavedCameraPosY = s1;
-	*(int*) &d3_SavedCameraPosZ = s2;
-	*(int*) &d3_CameraTargetRotation = s3;
-	*(int*) &d3_CameraTargetRotY = s4;
-	*(int*) &d3_CameraTargetRotZ = s5;
+	*(int*) &d3_SavedCameraPos = saved.s0;
+	*(int*) &d3_SavedCameraPosY = saved.s1;
+	*(int*) &d3_SavedCameraPosZ = saved.s2;
+	*(int*) &d3_CameraTargetRotation = saved.s3;
+	*(int*) &d3_CameraTargetRotY = saved.s4;
+	*(int*) &d3_CameraTargetRotZ = saved.s5;
 }

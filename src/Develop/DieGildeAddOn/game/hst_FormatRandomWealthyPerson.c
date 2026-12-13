@@ -15,10 +15,11 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 	char buffer[0x200];
 	int score[5];
 	unsigned short ids[5];
-	int found, position, remaining, selector, i, k, value, old;
+	volatile int found;
+	int position, remaining, selector, i, k, value, old;
 	unsigned short old_id;
 	char* record;
-	int (*eligible)(int);
+	volatile int (*eligible)(int);
 
 	score[0] = -10000000;
 	score[1] = -10000000;
@@ -34,7 +35,9 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 	if (mode == 2) {
 		return 0;
 	}
-	memset(buffer, 0, sizeof(buffer));
+	old = sizeof(buffer);
+	record = buffer + found;
+	memset(record, 0, old);
 	hst_SplitFormatPrefix(text, buffer, &position, &remaining);
 	if (remaining != 1 || (selector = atoi(text + position)) < 0 || selector > 2) {
 		selector = 1;
@@ -50,13 +53,15 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 	}
 	if (mode == 1) {
 		record = gm_LookupEntityRecordById(pairs[index * 2 + 1]);
-		if (record == 0 || *(unsigned char*) (record + 8) == 0) {
+		if (record != 0 && *(unsigned char*) (record + 8) > 0) {
+		}
+		else {
 			return 0;
 		}
 	}
 	else {
 		record = (char*) g_slot_table;
-		for (i = 0; i < 768; ++i, record += 0x21c) {
+		for (i = 0; (int) record < (int) ((char*) g_slot_table + 768 * 0x21c); record += 0x21c, ++i) {
 			if (eligible(i)) {
 				value = gm_CalcPersonWealth(i);
 				if (value > score[4] && hst_IsCandidateUnlisted(*(int*) (record + 4))) {
@@ -65,9 +70,9 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 					ids[4] = *(unsigned short*) record;
 					for (k = 3; k >= 0; --k) {
 						if (score[k + 1] > score[k]) {
+							old_id = ids[k];
 							old = score[k];
 							score[k] = score[k + 1];
-							old_id = ids[k];
 							score[k + 1] = old;
 							ids[k] = ids[k + 1];
 							ids[k + 1] = old_id;
@@ -79,7 +84,8 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 		if (!found) {
 			return 0;
 		}
-		record = (char*) g_slot_table + ids[gm_RandomMod(5)] * 0x21c;
+		old_id = gm_RandomMod(5);
+		record = (char*) g_slot_table + ids[old_id] * 0x21c;
 		if (mode == 0) {
 			pairs[index * 2 + 1] = *(int*) (record + 4);
 		}

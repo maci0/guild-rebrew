@@ -105,52 +105,58 @@ void d3_EvictOrCacheSurface(void* tex)
 	unsigned int* slot;
 	unsigned int* comObj;
 	unsigned int count;
+	unsigned int index;
 	unsigned int oldestTime;
-	unsigned int bestSlot;
+	unsigned int* bestSlot;
 
-	t = (unsigned int*) tex;
-	bestSlot = 0;
 	count = g_fb9080;
-	oldestTime = *(unsigned int*) 0x63343c;
 	if (g_fb907c == count) {
+		oldestTime = *(unsigned int*) 0x63343c;
+		bestSlot = 0;
 		slot = (unsigned int*) g_633f08;
 		if (count > 0) {
+			unsigned int remaining;
+
+			remaining = count;
 			do {
 				if (slot[2] > 0 && slot[3] < oldestTime) {
 					oldestTime = slot[3];
-					bestSlot = (unsigned int) slot;
+					bestSlot = slot;
 				}
 				slot += 5;
-			} while (--count > 0);
-			if (bestSlot != 0) {
-				d3_StoreSurfaceCacheSlot((int*) bestSlot, tex);
-				return;
-			}
+			} while (--remaining > 0);
 		}
-		comObj = (unsigned int*) t[0x64 / 4];
-		if (comObj != 0) {
-			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
-			t[0x64 / 4] = 0;
+		if (bestSlot != 0) {
+			d3_StoreSurfaceCacheSlot((int*) bestSlot, tex);
+			return;
 		}
-		comObj = (unsigned int*) t[0x60 / 4];
-		if (comObj != 0) {
-			*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
-			t[0x60 / 4] = 0;
+	}
+	else {
+		slot = (unsigned int*) g_633f08;
+		index = 0;
+		if (count > 0) {
+			do {
+				if (slot[2] == 0) {
+					d3_StoreSurfaceCacheSlot((int*) slot, tex);
+					g_fb907c = g_fb907c + 1;
+					return;
+				}
+				index++;
+				slot += 5;
+			} while (index < count);
 		}
 		return;
 	}
-	slot = (unsigned int*) g_633f08;
-	count = 0;
-	if (g_fb9080 > 0) {
-		do {
-			if (slot[2] == 0) {
-				d3_StoreSurfaceCacheSlot((int*) slot, tex);
-				g_fb907c = g_fb907c + 1;
-				return;
-			}
-			count++;
-			slot += 5;
-		} while (count < g_fb9080);
+	t = (unsigned int*) tex;
+	comObj = (unsigned int*) t[0x64 / 4];
+	if (comObj != 0) {
+		*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
+		t[0x64 / 4] = 0;
+	}
+	comObj = (unsigned int*) t[0x60 / 4];
+	if (comObj != 0) {
+		*(unsigned int*) &dd_ComResult = (*(unsigned int(__stdcall**)(unsigned int*))(*comObj + 8))(comObj);
+		t[0x60 / 4] = 0;
 	}
 	return;
 }

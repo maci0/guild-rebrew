@@ -160,50 +160,47 @@ int ls_LoadCharacter(void* stream)
 					ch_StartLoopingAnimation(rec, rec + 0x1e8);
 				}
 				u = *(unsigned int**) (rec + 0x12c);
-				if (u != 0) {
-					if ((unsigned int) u >= (int) gm_EntitySlotTable && (unsigned int) u < (int) g_entity_base) {
-						d3_SetObjectRotation(*(char**) (rec + 0x34), rec + 0x48);
-						sprintf(*(char**) (rec + 0x34), s_68b0d8, u[1]);
-						*(unsigned int*) (*(char**) (rec + 0x34) + LS_SCENE_ENTITY_OFFSET) = (unsigned int) u;
-						*(unsigned int*) (*(char**) (rec + 0x34) + 0x48) =
-							(unsigned int) *(unsigned short*) u | 0x3000000;
-						*(unsigned int*) ((char*) u + 0x184) = (unsigned int) rec;
-						if (*(char**) ((char*) u + 0x17c) != 0) {
-							*((char*) u + 0x180) = **(char**) ((char*) u + 0x17c);
-						}
-						ch_UpdateHeldObjectAttachment(u);
+				if (u != 0 && (unsigned int) u >= (int) gm_EntitySlotTable && (unsigned int) u < (int) g_entity_base) {
+					d3_SetObjectRotation(*(char**) (rec + 0x34), rec + 0x48);
+					sprintf(*(char**) (rec + 0x34), s_68b0d8, u[1]);
+					*(unsigned int*) (*(char**) (rec + 0x34) + LS_SCENE_ENTITY_OFFSET) = (unsigned int) u;
+					*(unsigned int*) (*(char**) (rec + 0x34) + 0x48) = (unsigned int) *(unsigned short*) u | 0x3000000;
+					*(unsigned int*) ((char*) u + 0x184) = (unsigned int) rec;
+					if (*(char**) ((char*) u + 0x17c) != 0) {
+						*((char*) u + 0x180) = **(char**) ((char*) u + 0x17c);
+					}
+					ch_UpdateHeldObjectAttachment(u);
+				}
+				else if (u != 0) {
+					d3_BindEntitySceneObject(*(char**) (rec + 0x34), u, 1);
+					sprintf(*(char**) (rec + 0x34), s_68b0d8, *(unsigned int*) ((char*) u + 2));
+					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
+					if (*(unsigned short*) u == 0x134) {
+						found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699784);
+					}
+					else if (*(unsigned short*) u == 0x135) {
+						found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699770);
+					}
+					else if (*(unsigned short*) u == 0x136) {
+						found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699760);
 					}
 					else {
-						d3_BindEntitySceneObject(*(char**) (rec + 0x34), u, 1);
-						sprintf(*(char**) (rec + 0x34), s_68b0d8, *(unsigned int*) ((char*) u + 2));
-						*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
-						if (*(unsigned short*) u == 0x134) {
-							found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699784);
-						}
-						else if (*(unsigned short*) u == 0x135) {
-							found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699770);
-						}
-						else if (*(unsigned short*) u == 0x136) {
-							found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699760);
+						found = 0;
+					}
+					if (found != 0) {
+						e = (char*) gm_ResolveEntityOwnerBuilding((short*) u);
+						if (e != 0 && *(int*) (e + 0x54) != 0 &&
+							(*(unsigned char*) (e + 2) == 5 || *(unsigned char*) (e + 2) == 6 ||
+							 *(unsigned char*) (e + 2) == 7)) {
+							*(unsigned char*) &tex = *(unsigned char*) (e + 0x54) + 0x67;
 						}
 						else {
-							found = 0;
+							*(unsigned char*) &tex = 0;
 						}
-						if (found != 0) {
-							e = (char*) gm_ResolveEntityOwnerBuilding((short*) u);
-							if (e != 0 && *(int*) (e + 0x54) != 0 &&
-								(*(unsigned char*) (e + 2) == 5 || *(unsigned char*) (e + 2) == 6 ||
-								 *(unsigned char*) (e + 2) == 7)) {
-								*(unsigned char*) &tex = *(unsigned char*) (e + 0x54) + 0x67;
-							}
-							else {
-								*(unsigned char*) &tex = 0;
-							}
-							SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
-							ch_AttachTransport(rec, found);
-							*(unsigned int*) ((char*) found + 0x224) = 1;
-							d3_BindEntitySceneObject(found, u, 1);
-						}
+						SelectTextureSet(found, *(void**) ((char*) found + 0x1cc), tex, 1);
+						ch_AttachTransport(rec, found);
+						*(unsigned int*) ((char*) found + 0x224) = 1;
+						d3_BindEntitySceneObject(found, u, 1);
 					}
 				}
 			}
@@ -267,54 +264,56 @@ int ls_LoadCharacter(void* stream)
 		rec = (ch_ActionQueuePool + i);
 		u = (unsigned int*) rec;
 		type = *(unsigned char*) (rec + 9);
-		if (type == 0) {
-			goto check_actions;
-		}
-		v = ((unsigned int*) ch_CharacterSlots)[u[5]];
-		u[5] = v;
-		if (v == 0) {
-			goto clear_record;
-		}
-		v = ch_GetQueueEntryByIndex(u[9]);
-		u[9] = v;
-		u[10] = ch_GetQueueEntryByIndex(u[10]);
-		u[3] = 0;
-		*u = ((unsigned int*) ch_ActionDefinitions)[type * 19];
-		if (v == 0) {
-			if (u[5] != 0) {
-				if (*(int*) ((char*) u[5] + 0x128) != 0) {
-					ch_ClearActionQueue((void*) u[5]);
+		if (type != 0) {
+			v = ((unsigned int*) ch_CharacterSlots)[u[5]];
+			u[5] = v;
+			if (v != 0) {
+				v = ch_GetQueueEntryByIndex(u[9]);
+				u[9] = v;
+				u[10] = ch_GetQueueEntryByIndex(u[10]);
+				u[3] = 0;
+				*u = ((unsigned int*) ch_ActionDefinitions)[type * 19];
+				if (v == 0) {
+					if (u[5] != 0) {
+						if (*(int*) ((char*) u[5] + 0x128) != 0) {
+							ch_ClearActionQueue((void*) u[5]);
+						}
+						*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
+					}
+					else {
+						sprintf(path, s_6a2430, type);
+						rec[9] = 0;
+					}
 				}
-				*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
+				if (type == 0x33) {
+					e = (char*) gm_StartFilteredEntitySearch(1, 1, u[0xd]);
+					if (e != 0) {
+						alloc = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (e + 0x5d), 2, 6, 1, u[0xe]);
+						if (alloc != 0 && alloc->type.s16 != 0xfd) {
+							v = init_EnsureObjektSceneContext((char*) alloc);
+						}
+						else {
+							v = init_AllocateGebaeudeSceneSlot(e);
+						}
+						u[0xc] = v;
+						u[0x5c] = v;
+					}
+					else {
+						u[0xc] = 0;
+						u[0x5c] = 0;
+					}
+				}
+				else if (type == 0x2d) {
+					u[0x55] = 0xffffffff;
+					u[0x3d] = 0;
+				}
 			}
 			else {
-				sprintf(path, s_6a2430, type);
-				rec[9] = 0;
+				memset(rec, 0, 0x194);
+				i += 0x194;
+				continue;
 			}
 		}
-		if (rec[9] == 0x33) {
-			e = (char*) gm_StartFilteredEntitySearch(1, 1, u[0xd]);
-			if (e != 0) {
-				alloc = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (e + 0x5d), 2, 6, 1, u[0xe]);
-				if (alloc != 0 && alloc->type.s16 != 0xfd) {
-					v = init_EnsureObjektSceneContext((char*) alloc);
-				}
-				else {
-					v = init_AllocateGebaeudeSceneSlot(e);
-				}
-				u[0xc] = v;
-				u[0x5c] = v;
-			}
-			else {
-				u[0xc] = 0;
-				u[0x5c] = 0;
-			}
-		}
-		else if (rec[9] == 0x2d) {
-			u[0x55] = 0xffffffff;
-			u[0x3d] = 0;
-		}
-	check_actions:
 		if (u[9] == 0xffffffff || u[10] == 0xffffffff) {
 			sprintf(path, s_6a23e0, *(unsigned char*) (rec + 9));
 			u[9] = 0;
@@ -329,7 +328,6 @@ int ls_LoadCharacter(void* stream)
 				}
 				n += 0x194;
 			} while (n < 0xc5440);
-		clear_record:
 			memset(rec, 0, 0x194);
 		}
 		i += 0x194;

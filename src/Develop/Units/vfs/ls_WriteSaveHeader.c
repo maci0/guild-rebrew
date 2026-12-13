@@ -28,7 +28,7 @@ int gm_AmountToUnits(int, unsigned char);
 int ls_WriteSaveHeader(void* outputStream, int a1)
 {
 	char hdr[0x10];
-	char name[0x20];
+	char name[0xf0];
 	char zq[4];
 	char b0;
 	char b1;
@@ -50,7 +50,10 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	int i;
 	int j;
 	int n;
+	int neg;
 
+	neg = -1;
+	i = 0;
 	*(int*) hdr = str_SCENARIO;
 	*(int*) (hdr + 9) = 0;
 	*(short*) (hdr + 0xd) = 0;
@@ -58,12 +61,7 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	hdr[8] = g_6a23c0;
 	hdr[0xf] = 0;
 	b0 = b1 = b2 = b3 = 0;
-	zq[0] = 0;
-	zq[1] = 0;
-	zq[2] = 0;
-	zq[3] = 0;
-	tmp = -1;
-	i = 0;
+	v22 = neg;
 	buf = m_alloc(0xe100, str_ls_tmp);
 	v11 = 0x1005a;
 	ls_SaveVersion = 0x1005a;
@@ -75,15 +73,18 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	if (r <= 0) {
 		goto fail;
 	}
-	base = gm_TownTable + gm_ActiveTownIndex * 0x2f4;
+	base = &gm_TownTable[gm_ActiveTownIndex * 0x2f4];
 	p = name;
 	t = base;
-	while ((*p++ = *t++) != 0) {
-	}
+	do {
+		*p = *t;
+		p++;
+	} while (*t++ != 0);
 	pair[0] = *(unsigned int*) (base + 0x40);
-	pair[1] = *(unsigned int*) (base + 0x44);
+	tmp = *(unsigned int*) (base + 0x44);
 	v14 = base[0x48];
 	v15 = gm_PlayerCount;
+	pair[1] = tmp;
 	if (vfs_fwrite(name, 0x20, 1, outputStream) <= 0) {
 		goto fail;
 	}
@@ -102,8 +103,12 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	if (gm_LocalPlayerSlot != 0xffff) {
 		n = gm_LocalPlayerSlot;
 		p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[n];
-		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].name_030, 0x10, 1, outputStream) <=
-			0) {
+		if (vfs_fwrite(
+				&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].name_030,
+				0x10,
+				1,
+				outputStream
+			) <= 0) {
 			goto fail;
 		}
 		if (vfs_fwrite(
@@ -121,7 +126,12 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 			0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].stat_category, 1, 1, outputStream) <= 0) {
+		if (vfs_fwrite(
+				&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].stat_category,
+				1,
+				1,
+				outputStream
+			) <= 0) {
 			goto fail;
 		}
 		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].class_166, 1, 1, outputStream) <=
@@ -163,30 +173,35 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	if (vfs_fwrite(&ls_SaveSlotIndex, 1, 1, outputStream) <= 0) {
 		return 0;
 	}
-	v22 = -1;
 	if (d2_VisitedBuilding != 0) {
 		v22 = *(unsigned int*) (d2_VisitedBuilding + 1);
 	}
 	else if (d2_InteriorBuilding != 0) {
 		v22 = *(unsigned int*) (d2_InteriorBuilding + 1);
 	}
+	else {
+		v22 = neg;
+	}
 	vfs_fwrite(&v22, 4, 1, outputStream);
 	if (sv_SelectedBuilding != 0) {
 		v22 = *(unsigned int*) (sv_SelectedBuilding + 2);
 	}
 	else {
-		v22 = -1;
+		v22 = neg;
 	}
 	vfs_fwrite(&v22, 4, 1, outputStream);
-	for (n = 0; n < 8; n++) {
-		vfs_fwrite(g_7f3ac4 + n * 8, 4, 1, outputStream);
+	p = g_7f3ac4;
+	while (p < g_7f3ac4 + 0x40) {
+		vfs_fwrite(p, 4, 1, outputStream);
+		p += 8;
 	}
 	tmp = 0x78;
 	do {
 		p = buf + i * 3 + 1;
 		j = 0xa0;
 		do {
-			gfx_UnpackPixelRgb(ls_SavePreviewPixels[i], p - 1, p, p + 1);
+			r = ls_SavePreviewPixels[i];
+			gfx_UnpackPixelRgb(r, p - 1, p, p + 1);
 			i = i + 1;
 			p = p + 3;
 			j = j - 1;

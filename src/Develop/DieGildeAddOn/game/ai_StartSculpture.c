@@ -23,7 +23,6 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 	char* e;
 	int need;
 	int have;
-	int d;
 	Rec6* second;
 
 	e = ent;
@@ -32,45 +31,55 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 			if (he_StartHandlungSearch(2, 0, 0xd, 2, *(unsigned short*) e) == 0) {
 				if (ent != 0) {
 					c = *(unsigned char*) ent;
-					if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[c].level < 3
-						&& (*(unsigned char*) (ent + 0x5a) & 0x41) == 0) {
+					if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[c].level < 3 &&
+						(*(unsigned char*) (ent + 0x5a) & 0x41) == 0) {
 						*(rec2.v + 1) = c + 1;
 						*(rec2.v + 2) = 1;
 						*(unsigned char*) rec1.v = 4;
 						*(rec1.v + 1) = *(int*) (ent + 1);
 						*(rec1.v + 2) = 1;
-						need = ((float) gm_GetTypeProductValue(c + 1) * 0.3f);
+						ent = (char*) gm_GetTypeProductValue(c + 1);
+						need = ((float) (int) ent * 0.3f);
+						opt = (char*) need;
 						if (ai_PrepareBuildSite(action, e, 0, (char*) rec2.v, (char*) rec1.v, 0) != 0) {
-							have = ((float) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex) * 0.5f);
+							ent = (char*) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex);
+							have = ((float) (int) ent * 0.5f);
 							if (have < need) {
-								d = need - have;
-								if ((float) d / (float) need < 0.25f) {
+								ent = (char*) (need - have);
+								if ((float) (int) ent / (float) (int) opt < 0.25f) {
+									*(int*) (out1 + 8) = (int) ent;
 									*(unsigned char*) out1 = 0x12;
-									*(int*) (out1 + 8) = d;
-									return ((int (*)(int a, char* e, int b, char* out1, char* out2)) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+									return ((int (*)(int a, char* e, int b, char* out1, char* out2)
+									) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 								}
-							} else {
+							}
+							else {
 								*(Rec6*) out1 = rec2;
 								second = &rec1;
 								goto done;
 							}
 						}
 					}
-				} else {
+				}
+				else {
 					*(unsigned char*) rec1.v = 5;
 					*(rec1.v + 1) = 0x54;
 					*(rec1.v + 2) = 1;
 					if (ai_PrepareBuildSite(action, e, 0, (char*) rec1.v, (char*) rec2.v, 1) != 0) {
 						need = gm_CalcBuildingCost(e, *(rec1.v + 1));
-						have = ((float) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex) * 0.5f);
+						opt = (char*) need;
+						ent = (char*) gm_SumQueryEntryValues(*(int*) (e + 0x178), gm_ActiveTownIndex);
+						have = ((float) (int) ent * 0.5f);
 						if (have < need) {
-							d = need - have;
-							if ((float) d / (float) need < 0.25f) {
+							ent = (char*) (need - have);
+							if ((float) (int) ent / (float) (int) opt < 0.25f) {
+								*(int*) (out1 + 8) = (int) ent;
 								*(unsigned char*) out1 = 0x12;
-								*(int*) (out1 + 8) = d;
-								return ((int (*)(int a, char* e, int b, char* out1, char* out2)) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
+								return ((int (*)(int a, char* e, int b, char* out1, char* out2)
+								) ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 							}
-						} else {
+						}
+						else {
 							*(Rec6*) out1 = rec1;
 							second = &rec2;
 							goto done;

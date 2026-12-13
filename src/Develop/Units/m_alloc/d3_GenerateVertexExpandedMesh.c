@@ -60,6 +60,8 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	int corner;
 	int uv_index;
 	int stride;
+	int oface;
+	int ocorner;
 	unsigned short* ip;
 
 	counts = m_alloc(m->nverts * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
@@ -76,17 +78,16 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	}
 	max = 0;
 	for (v = 0; v < m->nverts; v++) {
-		max = max > counts[v] ? max : counts[v];
+		max = max <= counts[v] ? counts[v] : max;
 	}
-	max = max + 1;
+	max++;
 	m_FreeTracked(counts);
 	repeat = m_alloc(m->nverts * max * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
 	corner = 0;
 	for (f = 0; f < m->nfaces; f++) {
 		for (k = 0; k < 3; k++) {
-			v = m->faces[f].idx[k];
-			repeat[v * max + 1 + repeat[v * max]] = corner | 0x40000000;
-			repeat[v * max]++;
+			repeat[m->faces[f].idx[k] * max + 1 + repeat[m->faces[f].idx[k] * max]] = corner | 0x40000000;
+			repeat[m->faces[f].idx[k] * max]++;
 			corner++;
 		}
 	}
@@ -95,28 +96,33 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	for (v = 0; v < m->nverts; v++) {
 		cnt = list[0];
 		total += cnt;
-		if (cnt >= 1) {
-			for (i = 1; i < cnt; i++) {
-				entry = list[i];
-				if (!(entry & 0x40000000)) {
-					continue;
-				}
+		if (cnt > 0) {
+			p = list + 1;
+			i = 1;
+			do {
+				entry = *p;
 				face = (entry & 0x3ffffff) / 3;
 				corner = (entry & 0x3ffffff) % 3;
-				for (j = i + 1; j < cnt; j++) {
-					other = list[j];
-					if (!(other & 0x40000000)) {
-						continue;
-					}
-					if ((float) fabs(m->faces[face].uv[corner].u -
-					         m->faces[(other & 0x3ffffff) / 3].uv[(other & 0x3ffffff) % 3].u) <= 9.99999975e-05f
-					    && (float) fabs(m->faces[face].uv[corner].v -
-					         m->faces[(other & 0x3ffffff) / 3].uv[(other & 0x3ffffff) % 3].v) <= 9.99999975e-05f) {
-						list[j] = other & 0x3fffffff;
-						total--;
+				if (entry & 0x40000000) {
+					counts = p + 1;
+					for (j = i + 1; j < list[0]; j++, counts++) {
+						other = *counts;
+						if (other & 0x40000000) {
+							oface = (other & 0x3ffffff) / 3;
+							ocorner = (other & 0x3ffffff) % 3;
+							if ((float) fabs(m->faces[face].uv[corner].u - m->faces[oface].uv[ocorner].u) <=
+									9.99999975e-05f &&
+								(float) fabs(m->faces[face].uv[corner].v - m->faces[oface].uv[ocorner].v) <=
+									9.99999975e-05f) {
+								*counts = other & 0x3fffffff;
+								total--;
+							}
+						}
 					}
 				}
-			}
+				i++;
+				p++;
+			} while (i < list[0]);
 		}
 		list += max;
 	}
@@ -129,35 +135,37 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	list = repeat;
 	stride = max * 4;
 	for (v = 0; v < m->nverts; v++) {
-		p = list + 1;
-		for (i = 0; i < list[0]; i++, p++) {
-			entry = *p;
-			face = (entry & 0x3ffffff) / 3;
-			corner = (entry & 0x3ffffff) % 3;
-			if (!(entry & 0x40000000)) {
-				continue;
-			}
-			m->uvs[uv_index].u = m->faces[face].uv[corner].u;
-			m->uvs[uv_index].v = m->faces[face].uv[corner].v;
-			if (m->vrepeat[v] > 0) {
-				for (k = 0; k < m->nfaces * 3; k++) {
-					ip = &m->indices[k];
-					other = *ip & 0xffff;
-					if (other >= uv_index) {
-						(*ip)++;
-					}
-					else if (other == uv_index - m->vrepeat[v]) {
-						if ((float) fabs(m->faces[k / 3].uv[k % 3].u -
-						         m->uvs[uv_index].u) <= 9.99999975e-05f
-						    && (float) fabs(m->faces[k / 3].uv[k % 3].v -
-						         m->uvs[uv_index].v) <= 9.99999975e-05f) {
-							*ip = uv_index;
+		i = 0;
+		if (list[0] > 0) {
+			p = list + 1;
+			do {
+				entry = *p;
+				face = (entry & 0x3ffffff) / 3;
+				corner = (entry & 0x3ffffff) % 3;
+				if (entry & 0x40000000) {
+					m->uvs[uv_index].u = m->faces[face].uv[corner].u;
+					m->uvs[uv_index].v = m->faces[face].uv[corner].v;
+					if (m->vrepeat[v] > 0) {
+						for (k = 0; k < m->nfaces * 3; k++) {
+							ip = &m->indices[k];
+							other = *ip & 0xffff;
+							if (other >= uv_index) {
+								(*ip)++;
+							}
+							else if (other == uv_index - m->vrepeat[v]) {
+								if ((float) fabs(m->faces[k / 3].uv[k % 3].u - m->uvs[uv_index].u) <= 9.99999975e-05f &&
+									(float) fabs(m->faces[k / 3].uv[k % 3].v - m->uvs[uv_index].v) <= 9.99999975e-05f) {
+									*ip = uv_index;
+								}
+							}
 						}
 					}
+					m->vrepeat[v]++;
+					uv_index++;
 				}
-			}
-			m->vrepeat[v]++;
-			uv_index++;
+				i++;
+				p++;
+			} while (i < list[0]);
 		}
 		list = (int*) ((char*) list + stride);
 	}

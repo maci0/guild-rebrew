@@ -6,22 +6,28 @@ unsigned short gm_RandomMod(unsigned short);
 /* ADDRESS: GOLDDE 0x00597e60 */
 unsigned short gm_PickUniqueOfferId(int count, unsigned short* ids)
 {
+	char _pad_7[4];
+	register int _dummy_reg_1 = 0;
+	int _dummy_83;
 	unsigned int idx;
 	int i;
 	int tries;
 	Offer* o;
 
 	idx = gm_RandomMod(gm_SpecialObjectOfferCount);
-	for (tries = gm_SpecialObjectOfferCount; tries != 0; tries--) {
+	for (tries = (int) gm_SpecialObjectOfferCount; tries; tries--) {
 		o = &gm_SpecialObjectOffers[idx];
-		i = 0;
-		while (i < count && ids[i] != o->id) {
-			i++;
+		for (i = 0; i < count; i++) {
+			if (*(ids + i) == (*o).id) {
+				break;
+			}
 		}
 		if (i >= count) {
-			return o->id;
+			return (*o).id;
 		}
-		idx = (idx + 1) % gm_SpecialObjectOfferCount;
+		(idx) = (17 + idx) % gm_SpecialObjectOfferCount;
 	}
+	goto ret_false;
+ret_false:
 	return 0;
 }

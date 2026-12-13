@@ -4676,9 +4676,6 @@ ai_PlanGraveyardAction0x90.c.obj : error LNK2001: unresolved external symbol _ai
 ai_RunSelectedMethod.c.obj : error LNK2001: unresolved external symbol _ai_FeudTargetEntity
 ai_CheckAction02aPredicate.c.obj : error LNK2001: unresolved external symbol _flt_60_0_ai
 ai_CheckAction02aPredicate.c.obj : error LNK2001: unresolved external symbol _flt_77_0
-ai_CheckAction02cPredicate.c.obj : error LNK2001: unresolved external symbol _gm_CollectFrequentCrimeTargets
-ai_PreparePriv0x03.c.obj : error LNK2001: unresolved external symbol _gm_CollectFrequentCrimeTargets
-ai_PreparePrivErpressung.c.obj : error LNK2001: unresolved external symbol _gm_CollectFrequentCrimeTargets
 gm_ResolveDinnerParty.c.obj : error LNK2001: unresolved external symbol _amt_GetEffectiveRoleLevel
 gm_law_entries.c.obj : error LNK2001: unresolved external symbol _amt_GetEffectiveRoleLevel
 he_RollTripletEventScores.c.obj : error LNK2001: unresolved external symbol _amt_GetEffectiveRoleLevel
@@ -7596,14 +7593,6 @@ gm_HandleVerhoer.c.obj : error LNK2001: unresolved external symbol _s_6ace58
 gm_IncreaseEntitySkill.c.obj : error LNK2001: unresolved external symbol _g_665368
 gm_InitCardGame.c.obj : error LNK2001: unresolved external symbol _gm_CardGamePlayers
 gm_InitCityAndTradeState.c.obj : error LNK2001: unresolved external symbol _gm_TradeRouteInitGateFlag
-he_AllocRndGeselle.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
-he_RunHireMasterJob.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
-he_StartInitBetrieb.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
-init_SetupBetriebWorkers.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
-gm_InitCivicBuildings.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
-gm_InitStartingBuildingsAndWorkers.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
-gm_InitStartingEntitiesAndRelations.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
-gm_UpdateOwnerBuildings.c.obj : error LNK2001: unresolved external symbol _cm_RequestAssignWorker
 gm_InitCivicBuildings.c.obj : error LNK2001: unresolved external symbol _str_Home_Sweet_Home
 gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _gm_AllocAmbientAnimals
 gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _gm_SessionInitNoop
@@ -13032,3 +13021,4 @@ d3_LoadAnimatedTextureFrames.c.obj : error LNK2001: unresolved external symbol _
 gm_RefreshEntityChainStats.c.obj : error LNK2001: unresolved external symbol _g_a68d2c
 gm_ResolveHeadIconSlots.c.obj : error LNK2001: unresolved external symbol _g_6f1b90
 gm_ResolveHeadIconSlots.c.obj : error LNK2001: unresolved external symbol _g_6f1b94
+cm_EnqueueClientPacket.c.obj : error LNK2001: unresolved external symbol _gm_FindAvailableResidence
