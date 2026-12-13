@@ -33,15 +33,6 @@ extern float flt_0_0;
 extern char str_privillegien_werbung2[22];
 extern pos14_7f4c00 gm_GameTime;
 
-#if defined(REBREW_GOLD)
-#define flt_3_0 (*(float*) 0x5eb790)
-#define flt_0_5 (*(float*) 0x5eb7ac)
-#define flt_0_0 (*(float*) 0x5eb788)
-#define d2_RunWerbungSelectDialog ((int (*)(char*, int*)) 0x5c6bf0)
-#define d2_ShowModalMessageBox ((int (*)(char*, int)) 0x521180)
-#else
-#endif
-
 /* ADDRESS: GOLDTL 0x005d3120 */
 /* ADDRESS: GOLDDE 0x005b4980 */
 int d2_RunCourtshipDialog(int entity, int* request)

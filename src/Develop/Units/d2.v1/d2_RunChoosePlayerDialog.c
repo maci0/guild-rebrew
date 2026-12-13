@@ -68,20 +68,6 @@ void d2_SelectControl(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #define d2_CreateGuiWindow d2_SetElementValue
-#define d2_CreateRadioGroup ((int (*)(int, ...))0x46c480)
-#define itoa ((char* (*)(int, char*, int))0x5e5814)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define d2_CurrentWindowId (*(int*)0x6ed938)
-#define d2_CurrentElementId (*(int*)0x5fe710)
-#define d2_Controls (*(char**)0xf8f080)
-#define tp_d2_HoveredControl (*(int*)0xf8a670)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define g_14abe74 (*(int*)0x1440d14)
-#define g_14abe78 (*(int*)0x1440d18)
-#define g_14abe80 (*(int*)0x1440d20)
-#define g_14abe84 (*(int*)0x1440d24)
 #define io_GameIniPath ((char*)0x75e480)
 #define d2_PlayerFirstName ((char*)0x75e5aa)
 #define d2_PlayerFamilyName ((char*)0x75e5ca)

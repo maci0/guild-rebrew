@@ -150,9 +150,9 @@ void ch_CheckAniMorph(char* obj)
 		if ((signed char) obj[0x84] >= 1) {
 			opt.mode = (unsigned char) obj[0x84];
 		}
-		*(int*) ((char*) &opt + 4) = d & 0xfffffffc;
-		opt.layer = (unsigned char) obj[0x84] == 1 ? 0x18 : 0x08;
 		*(int*) (anim + 0x14c) = *(int*) (anim + 0x14c) - 1;
+		opt.layer = (unsigned char) obj[0x84] == 1 ? 0x18 : 0x08;
+		*(int*) ((char*) &opt + 4) = d & 0xfffffffc;
 		if (d3_FindAnimByName(*(char**) (obj + 0x80)) == 0) {
 			sprintf(path, str_character_s_s_baf, obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
 			d3_LoadAnimStream(path, *(char**) (obj + 0x80), 0);

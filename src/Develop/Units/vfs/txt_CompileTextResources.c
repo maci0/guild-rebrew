@@ -52,9 +52,7 @@ char* strncat(char* dst, char* src, int n);
 #define txt_EntryCount (*(int *)0x6333b8)
 #define txt_TextBuffer (*(char **)0x6333c0)
 #define txt_TextBanks ((char (*)[0x74])0x1431fc0)
-#define txt_ParseTextVariants ((int (*)(char *, int))0x42c4b0)
-#define txt_ParseRandomText ((void (*)(char *))0x42c950)
-#define itoa ((char *(*)(int, char *, int))0x5e5814)
+char* itoa(int, char*, int);
 
 /* Reads the stdio EOF flag at FILE+0xc. */
 #define STREAM_FLAG(f) (*(int*) ((char*) (f) + 0xc))

@@ -242,9 +242,9 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 		f2 = rr * *(float*) CANNON_FLT_662D34;
 		f3 = rr * flt_0_2;
 	} else {
-		f1 = rr * 0.01f;
-		f2 = rr * *(float*) CANNON_FLT_66414C;
 		f3 = rr * flt_0_1;
+		f2 = rr * *(float*) CANNON_FLT_66414C;
+		f1 = rr * 0.01f;
 	}
 	d3_CreateExplosionEmitter(0, &cx, 0x96, f3, f2, f1, 80.0f, 200);
 	p = (char*) sb_PrepareVoice(0, CANNON_SND_NAME);

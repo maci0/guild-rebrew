@@ -83,11 +83,11 @@ void gm_CollectOccupancyStats(float* out)
 	sum_b = 0;
 	sum_c = 0;
 	sum_d = 0;
-	slot0_e = 0;
+	accum = 0.0f;
 	slot1_e = 0;
 	weight_a = 0;
 	weight_b = 0;
-	accum = 0.0f;
+	slot0_e = 0;
 	gm_RebuildCrimeGrid();
 	rec = (char*) g_7f4e0c; do {
 		if (*(short*) (rec - 0x16c) == -1) {
