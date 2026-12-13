@@ -39921,3 +39921,7 @@ The maintainer requested one runner across build and verification steps. CMake s
 ## 2026-12-14 Server reference clock
 
 The maintainer approved Wine for server export generation and linking to retain raw byte identity. The released unshare overlay returned LNK1104 with both the existing and a fresh image cache. An isolated test that raised the overlay limit produced a server DLL identical to the reference. All 273 script tests passed.
+
+## 2026-12-14 Rebrew 6.154.2
+
+The maintainer requested a Rebrew release for the unshare Wine overlay fix. Updated the package pins and lockfile to the verified release. Both English clients linked and both raw server DLLs matched their references byte for byte. Strict lint passed on all five targets and all 273 script tests passed.
