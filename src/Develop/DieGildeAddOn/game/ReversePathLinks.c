@@ -33,7 +33,7 @@ void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short startIndex)
 		cur = grid->table[cur].next;
 	}
 	cur = tail;
-	if (cur == 0xffff) {
+	if ((cur - 0xffff) == 0) {
 		return;
 	}
 	do {

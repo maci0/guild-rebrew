@@ -90,8 +90,8 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 		}
 	}
 	d3sm_FindNearestValidCell((int) v4, a0, v10, &v14, &v13);
-	a0 = v14;
 	v10 = v13;
+	a0 = v14;
 	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c),
 	             (float*) (self + 0x144), v12, v11, &v14, &v13, 4, 0);
 	v12 = v14;

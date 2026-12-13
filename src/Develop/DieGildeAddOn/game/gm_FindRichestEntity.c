@@ -41,9 +41,9 @@ int gm_FindRichestEntity(short* out, int* value)
 	best = -100000;
 	limit = 0xffff;
 	if (rec == 0 || *(int*) RICHEST_CACHE_YEAR < now || *(unsigned short*) rec == 0xffff || ((unsigned char*) rec)[8] == 0) {
-		*(int*) RICHEST_CACHE_YEAR = now;
-		i = 0;
 		p = (unsigned char*) RICHEST_SCAN_START;
+		i = 0;
+		*(int*) RICHEST_CACHE_YEAR = now;
 		while ((int) p < RICHEST_SCAN_END) {
 			if (*(unsigned short*) (p - 2) != 0xffff && *p < 0xa && p[6] > 0) {
 				v = gm_CalcPersonWealth(i);

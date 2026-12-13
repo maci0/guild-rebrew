@@ -74,10 +74,10 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 			}
 			for (j = 0x1f; j > 0; j--) {
 				if (d[j] > d[j - 1]) {
-					t = ids[j];
-					ids[j] = ids[j - 1];
 					s = d[j];
 					d[j] = d[j - 1];
+					t = ids[j];
+					ids[j] = ids[j - 1];
 					ids[j - 1] = t;
 					d[j - 1] = s;
 				}

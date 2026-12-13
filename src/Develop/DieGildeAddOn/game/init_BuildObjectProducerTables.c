@@ -71,8 +71,8 @@ void init_BuildObjectProducerTables(void)
 		type = ((BUILDING_PROTOTYPE*) bld)->category;
 		if (type != prev) {
 			run = 0;
-			count = 0;
 			prev = type;
+			count = 0;
 			if (i < 0x58) {
 				for (j = i, r = bld; j < 0x58 && ((BUILDING_PROTOTYPE*) r)->category == type; j++, r += 0x24d) {
 					count++;

@@ -72,8 +72,8 @@ L:
 		(*(float*) (nextFrame + 0x28) - *(float*) (firstFrame + 0x28)) * t + *(float*) (firstFrame + 0x28);
 	*(float*) (interpObj + 0x98) =
 		(*(float*) (nextFrame + 0x2c) - *(float*) (firstFrame + 0x2c)) * t + *(float*) (firstFrame + 0x2c);
-	nextFrame += 0x18;
 	firstFrame += 0x18;
+	nextFrame += 0x18;
 	dst = interpObj + 0x5c;
 	idx = 0;
 	do {

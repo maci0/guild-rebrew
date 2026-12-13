@@ -101,7 +101,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 			main_ExitToFrameHandler(ENTER_BUILDING_HUD);
 			return;
 		}
-		if (main_FrameLoopDepth > main_BaseFrameLoopDepth) {
+		if (main_FrameLoopDepth >= main_BaseFrameLoopDepth + 1) {
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			return;
 		}

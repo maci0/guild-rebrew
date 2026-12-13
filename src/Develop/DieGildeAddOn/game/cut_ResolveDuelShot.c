@@ -92,7 +92,10 @@ void cut_ResolveDuelShot(char* task)
 				float x;
 				float y;
 
-				y = *(float*) (foe + 0x1c) * n * dbl_0_01;
+				{
+					float foeStat = *(float*) (foe + 0x1c);
+					y = foeStat * n * dbl_0_01;
+				}
 				x = (float) *(int*) (foe + 0x24) - y;
 				*(int*) (foe + 0x24) = x;
 				gm_ApplyEntityHealthDelta(*(unsigned short*) foe, -y);

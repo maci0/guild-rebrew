@@ -58,9 +58,9 @@ int* d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
 	*(unsigned char*) (*v3 + 0x215) &= 0xf7;
 	*((char*) v3 + 0x271) = a2;
 	*((char*) v3 + 0x270) = 0;
-	v5 = a2;
 	v3[0x9a] = -1;
 	v3[0x9b] = -1;
+	v5 = a2;
 	if (v4 < v5) {
 		v6 = &a2;
 		v10 = (unsigned int*) &v3[0x8a];

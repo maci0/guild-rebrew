@@ -106,8 +106,8 @@ void ai_SendAction0x8f(char* e)
 				*(int*) (s + 0x5c) = 4;
 			}
 		}
-		cm_SendCopyEntityData((int) s);
 		cnt--;
+		cm_SendCopyEntityData((int) s);
 		*(int*) (p + 0x1c8) |= 4;
 next:
 		p += 0x21c;
