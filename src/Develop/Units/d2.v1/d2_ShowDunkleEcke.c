@@ -118,9 +118,9 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 			d2_SetForm(handle, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x18a3));
-			line = 0x46;
-			x = EVIDENCE_WINDOW_WIDTH / 2;
 			height = *(short*) (d2_FileObjTable + 0x1ebd8);
+			x = EVIDENCE_WINDOW_WIDTH / 2;
+			line = 0x46;
 			for (j = 0; j < 3; j++) {
 				sel[j].x14 = line - 0x1e;
 				sel[j].x10 = (x - height) - 0x28;

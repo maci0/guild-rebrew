@@ -117,7 +117,10 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	ids[0] = 0x1c1;
 	ids[1] = 0x1c2;
 	ids[2] = 0x1c3;
-	ids[6] = gm_QueryEntities(*(int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
+	{
+		int owner = *(int*) (gebaeude + 0x5d);
+		ids[6] = gm_QueryEntities(owner, 2, 6, 0, 0x2a);
+	}
 	if (d2_CheckOwnerBlocked(gebaeude))
 		return;
 	for (i = 3; i < 6; i++) {

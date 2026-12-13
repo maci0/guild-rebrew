@@ -33,9 +33,9 @@ int gm_ParsePlagueCommand(int a1, int a2, char* s)
 	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = w;
 	((HE_MESSAGE_HEADER*) buf)->f_28 = gm_GameTime.a;
 	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
-	((HE_MESSAGE_HEADER*) buf)->f_36.u8 = 2;
-	((HE_MESSAGE_HEADER*) buf)->f_30 = gm_GameTimeSliceDword;
 	((HE_MESSAGE_HEADER*) buf)->f_34.u16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) buf)->f_30 = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) buf)->f_36.u8 = 2;
 	((HE_MESSAGE_HEADER*) buf)->f_2c.u16 = 0xb;
 	cm_SendCopyEntityData(buf);
 	return 1;

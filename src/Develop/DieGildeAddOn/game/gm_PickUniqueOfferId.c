@@ -6,7 +6,7 @@ unsigned short gm_RandomMod(unsigned short);
 /* ADDRESS: GOLDDE 0x00597e60 */
 unsigned short gm_PickUniqueOfferId(int count, unsigned short* ids)
 {
-	int idx;
+	unsigned int idx;
 	int i;
 	int tries;
 	Offer* o;
