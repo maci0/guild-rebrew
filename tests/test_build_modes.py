@@ -1159,9 +1159,9 @@ def test_link_launcher_pins_full_hermetic_env() -> None:
     # ENV pins do not persist; a launcher naming only runner/epoch inherits
     # the caller's LC_ALL/TZ/PYTHONHASHSEED into the link driver.
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
-    assert 'rebrew_clock_arg("${link_epoch}" link_clock)' in cmake
-    assert 'string(JOIN " " link_env "${link_clock}" ${REBREW_CMAKE_RUNNER_ENV})' in cmake
-    assert 'if(REBREW_PE_RUNNER STREQUAL "wibo")' in cmake
+    assert 'rebrew_clock_arg("${runner}" "${link_epoch}" link_clock)' in cmake
+    assert '"${link_clock}" ${REBREW_CMAKE_ENV} "REBREW_RUNNER=${runner}"' in cmake
+    assert 'if(runner STREQUAL "wibo")' in cmake
     assert "set(${output} --unset=SOURCE_DATE_EPOCH PARENT_SCOPE)" in cmake
 
 
@@ -1176,7 +1176,8 @@ def test_custom_driver_commands_use_configured_runner() -> None:
     assert 'set(_rebrew_default_runner "$ENV{REBREW_RUNNER}")' in toolchain
     assert "set(_rebrew_default_runner wibo)" in toolchain
     assert 'set(REBREW_PE_RUNNER "${_rebrew_default_runner}" CACHE STRING' in toolchain
-    assert 'LC_ALL=C TZ=UTC PYTHONHASHSEED=0 "REBREW_RUNNER=${REBREW_PE_RUNNER}"' in toolchain
+    assert "set(REBREW_CMAKE_ENV LC_ALL=C TZ=UTC PYTHONHASHSEED=0)" in toolchain
+    assert '${REBREW_CMAKE_ENV} "REBREW_RUNNER=${REBREW_PE_RUNNER}"' in toolchain
     assert "set(REBREW_CMAKE_UNTIMED_ENV --unset=SOURCE_DATE_EPOCH" in toolchain
     assert "-E env ${REBREW_CMAKE_UNTIMED_ENV}" in toolchain
     rules = (ROOT / "cmake/rules-rebrew-msvc.cmake").read_text(encoding="utf-8")
@@ -1218,8 +1219,8 @@ def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
     # locale/hash seed reached the LIB driver; the `final` verify target
     # recompiles bare and inherited the caller's runner/clock wholesale.
     server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
-    assert 'rebrew_clock_arg("${export_epoch}" export_clock)' in server
-    assert '-E env "${export_clock}" ${REBREW_CMAKE_RUNNER_ENV}' in server
+    assert 'rebrew_clock_arg(wine "${export_epoch}" export_clock)' in server
+    assert '-E env "${export_clock}" ${REBREW_CMAKE_ENV} REBREW_RUNNER=wine' in server
     cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
     assert "-E env ${REBREW_CMAKE_UNTIMED_ENV}" in cmake
     # Buildinfo names the pinned rebrew release the helpers ran, not only

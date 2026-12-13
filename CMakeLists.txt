@@ -309,8 +309,8 @@ function(rebrew_load_target_inputs image edition)
 endfunction()
 
 # Use native epochs only with runners that support a guest clock.
-function(rebrew_clock_arg epoch output)
-  if(REBREW_PE_RUNNER STREQUAL "wibo")
+function(rebrew_clock_arg runner epoch output)
+  if(runner STREQUAL "wibo")
     set(${output} --unset=SOURCE_DATE_EPOCH PARENT_SCOPE)
   else()
     set(${output} "SOURCE_DATE_EPOCH=${epoch}" PARENT_SCOPE)
@@ -318,7 +318,7 @@ function(rebrew_clock_arg epoch output)
 endfunction()
 
 # Track the reference image and its link timestamp.
-function(rebrew_use_native_link_time target image)
+function(rebrew_use_native_link_time target image runner)
   execute_process(
     COMMAND "${REBREW_BIN}" binary pe --target "${image}" --json
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
@@ -335,12 +335,12 @@ function(rebrew_use_native_link_time target image)
   # Pin the full hermetic env: `cmake -E env` otherwise inherits the build
   # shell's LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV above does
   # not persist into the build shell that runs the link.
-  rebrew_clock_arg("${link_epoch}" link_clock)
-  string(JOIN " " link_env "${link_clock}" ${REBREW_CMAKE_RUNNER_ENV})
+  rebrew_clock_arg("${runner}" "${link_epoch}" link_clock)
+  string(JOIN " " link_env "${link_clock}" ${REBREW_CMAKE_ENV} "REBREW_RUNNER=${runner}")
   set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
     "\"${CMAKE_COMMAND}\" -E env ${link_env}")
-  if(ARGC GREATER 2)
-    set(${ARGV2} "${pe}" PARENT_SCOPE)
+  if(ARGC GREATER 3)
+    set(${ARGV3} "${pe}" PARENT_SCOPE)
   endif()
 endfunction()
 

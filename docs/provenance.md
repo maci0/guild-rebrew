@@ -39917,3 +39917,7 @@ The maintainer requested the latest Rebrew release. Updated the pins and lockfil
 ## 2026-12-14 Configured Rebrew runner
 
 The maintainer requested one runner across build and verification steps. CMake selects Wibo by default and passes the configured runner to each MSVC tool. LLVM converts GoldTL resources to COFF for direct linking. All 273 script tests passed, and both English clients and the English server linked with Wibo under unshare. The pinned Wibo leaves two server timestamp fields different from the reference. A separate trial with upstream Wibo revision 9f6f2cf and the reference epoch produced a byte-identical server.
+
+## 2026-12-14 Server reference clock
+
+The maintainer approved Wine for server export generation and linking to retain raw byte identity. The released unshare overlay returned LNK1104 with both the existing and a fresh image cache. An isolated test that raised the overlay limit produced a server DLL identical to the reference. All 273 script tests passed.

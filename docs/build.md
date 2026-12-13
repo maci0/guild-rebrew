@@ -41,15 +41,15 @@ sudo apt-get install clang clang-format clang-tidy pre-commit shellcheck
 ```
 
 CMake runs the pinned tools through `unshare`, as configured in
-`rebrew-project.toml`. One PE runner handles compilation, archives, exports and
-links. On the first configure, `REBREW_PE_RUNNER` takes `REBREW_RUNNER` from the
+`rebrew-project.toml`. The configured PE runner handles compilation, archives and
+client links. On the first configure, `REBREW_PE_RUNNER` takes `REBREW_RUNNER` from the
 environment and defaults to `wibo`. To change an existing build, reconfigure
 with `-DREBREW_PE_RUNNER=<runner>`. GoldTL resources use `llvm-rc` and `llvm-cvtres` to produce a COFF object.
 
-Wibo link and export timestamps come from the current clock. Clock-capable
-runners receive the reference PE and export epochs. The raw server byte
-comparison still checks timestamps. The gate runs its Wine DLL loader check
-only when the build selects Wine.
+Server export generation and linking use the toolchain image’s Wine with
+the reference timestamps. The pinned Wibo uses the current clock. The raw
+server byte comparison includes timestamps. The gate runs its Wine DLL
+loader check only when Wine is the configured runner.
 
 ## Project environment
 

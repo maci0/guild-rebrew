@@ -2,7 +2,7 @@
 
 # LIB stamps the export directory separately from the PE header.
 function(rebrew_server_exports target image subdir)
-  rebrew_use_native_link_time(${target} "${image}" pe)
+  rebrew_use_native_link_time(${target} "${image}" wine pe)
   string(JSON export_epoch GET "${pe}" export_timestamp)
   if(NOT "${export_epoch}" MATCHES "^[0-9]+$" OR export_epoch GREATER 2147483647)
     message(FATAL_ERROR "${image}: the native clock requires an export timestamp in 0..2147483647, got ${export_epoch}")
@@ -11,7 +11,7 @@ function(rebrew_server_exports target image subdir)
   string(REPLACE ";" "\;" reference "${reference}")
   set(export_dir "${CMAKE_CURRENT_BINARY_DIR}/${subdir}")
   set(exp "${export_dir}/server.exp")
-  rebrew_clock_arg("${export_epoch}" export_clock)
+  rebrew_clock_arg(wine "${export_epoch}" export_clock)
   set(archive_command "${CMAKE_AR}" build driver lib -- "/REBREW_TOOLCHAIN:${_rebrew_cmake_profile}")
   # DEPENDS_EXPLICIT_ONLY: the listed tools/inputs are the full dep set;
   # implicit deps (command outputs, CMAKE_COMMAND) must not retrigger
@@ -22,10 +22,10 @@ function(rebrew_server_exports target image subdir)
     # Full hermetic env: `cmake -E env` inherits the build shell's
     # LC_ALL/TZ/PYTHONHASHSEED, and the configure-time ENV pins do not
     # persist into the build shell that runs this custom command.
-    COMMAND "${CMAKE_COMMAND}" -E env "${export_clock}" ${REBREW_CMAKE_RUNNER_ENV}
+    COMMAND "${CMAKE_COMMAND}" -E env "${export_clock}" ${REBREW_CMAKE_ENV} REBREW_RUNNER=wine
       ${archive_command} /nologo /MACHINE:IX86
       "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${export_dir}/server.lib"
-    DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${reference}"
+    DEPENDS "${CMAKE_CURRENT_FUNCTION_LIST_FILE}" "${PROJECT_SOURCE_DIR}/src/server.def" "${reference}"
       "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${REBREW_BIN}"
     COMMENT "Build the server export library"
     VERBATIM)

@@ -339,7 +339,7 @@ foreach(_client europa1400gold europa1400gold_tl)
       else()
         set(_client_reference_target "Europa1400Gold_TL.exe")
       endif()
-      rebrew_use_native_link_time(${_client} "${_client_reference_target}")
+      rebrew_use_native_link_time(${_client} "${_client_reference_target}" "${REBREW_PE_RUNNER}")
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"
         "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
