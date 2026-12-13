@@ -63,12 +63,14 @@ int init_AllocateGebaeudeSceneSlot(unsigned char*);
 /* ADDRESS: GOLDDE 0x00519fa0 */
 void sv_UpdateObjectSelection(void)
 {
-	SELECTION_SCENE_MAP* map;
+	SELECTION_SCENE_MAP* volatile map;
 	SELECTION_ENTITY_SLOT* s;
 	char* ent;
+	char** pp;
 	char* p;
 	char* e;
 	char* f;
+	int one;
 	union {
 		char buf[0x80];
 		int offs[9][2];
@@ -77,21 +79,25 @@ void sv_UpdateObjectSelection(void)
 	int b;
 	int ix;
 	int iy;
-	int k;
+	int k = 0;
+	int cell;
 	int idx;
 	int c;
-	int cell;
 	int dimension;
 	int ei;
 	int w;
+	double fx;
+	double fz;
 
 	ent = 0;
 	a = -1;
 	b = -1;
+	one = 1;
 	map = *(SELECTION_SCENE_MAP**) ((char*) d3_ActiveScene + 0xb0);
 	if (d2_VisitedBuilding != 0) {
 		ent = d2_VisitedBuilding;
-	} else if (d2_InteriorBuilding != 0) {
+	}
+	else if (d2_InteriorBuilding != 0) {
 		ent = (char*) d2_InteriorBuilding;
 	}
 	if (io_LeftButtonDoubleClicked != 0) {
@@ -108,8 +114,8 @@ void sv_UpdateObjectSelection(void)
 
 L684:
 	if (io_RightButtonHeld == 0) {
-		if (d3_SelectionBoxActive == 0 && CursorOsBypass != 0 && d2_HoveredWindow == -1
-		    && ent != 0 && *(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
+		if (d3_SelectionBoxActive == 0 && CursorOsBypass != 0 && d2_HoveredWindow == -1 && ent != 0 &&
+			*(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
 			d3_BeginSelectionBox();
 		}
 		goto La5d;
@@ -125,7 +131,7 @@ L6d3:
 	if (sv_ClickedObjekt != 0) {
 		goto La50;
 	}
-	if ((*(int *)&sv_SelectedObjekt) != 0) {
+	if ((*(int*) &sv_SelectedObjekt) != 0) {
 		goto La50;
 	}
 	if (he_StreifeTargetGroup != 0) {
@@ -135,9 +141,8 @@ L6d3:
 	if (map == 0 || ent == 0 || io_LeftButtonClicked == 0 || d2_HoveredWindow != -1) {
 		goto La5d;
 	}
-	k = 0;
 	for (idx = 0; idx < 0x300; idx++) {
-		s = &((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx];
+		s = (SELECTION_ENTITY_SLOT*) gm_EntitySlotTable + idx;
 		if (s->flag == 0) {
 			continue;
 		}
@@ -150,6 +155,7 @@ L6d3:
 		if (s->owner == 0) {
 			continue;
 		}
+		k = 0;
 		u.offs[0][0] = 0;
 		u.offs[0][1] = 0;
 		u.offs[1][0] = -1;
@@ -158,51 +164,55 @@ L6d3:
 		u.offs[2][1] = -1;
 		u.offs[3][0] = 0;
 		u.offs[3][1] = -1;
-		u.offs[4][0] = 1;
+		u.offs[4][0] = one;
 		u.offs[4][1] = -1;
-		u.offs[5][0] = 1;
+		u.offs[5][0] = one;
 		u.offs[5][1] = 0;
-		u.offs[6][0] = 1;
-		u.offs[6][1] = 1;
+		u.offs[6][0] = one;
+		u.offs[6][1] = one;
 		u.offs[7][0] = 0;
-		u.offs[7][1] = 1;
+		u.offs[7][1] = one;
 		u.offs[8][0] = -1;
-		u.offs[8][1] = 1;
-		if (d3sm_RaycastScreenPoint((int) map, io_ActiveCursorX, io_ActiveCursorY, &b, &a) == 0) {
-			continue;
-		}
-		cell = 0;
-		dimension = map->n;
-		for (;;) {
-			ix = (u.offs[k][0] * (50.0 / map->sx) + b);
-			iy = (u.offs[k][1] * (50.0 / map->sz) + a);
-			if (ix < dimension && iy < dimension) {
-				cell = ((SELECTION_MAP_CELL*) map->cells)[dimension * iy + ix].id;
-			}
-			k++;
-			if (k >= 8) {
-				ix = b;
-				iy = a;
+		u.offs[8][1] = one;
+		if (d3sm_RaycastScreenPoint((int) map, io_ActiveCursorX, io_ActiveCursorY, &b, &a) != 0) {
+			dimension = map->n;
+			fx = 50.0 / map->sx;
+			fz = 50.0 / map->sz;
+			cell = 0;
+			for (;;) {
+				ix = (int) (u.offs[k][0] * fx + b);
+				iy = (int) (u.offs[k][1] * fz + a);
+				if (ix < dimension && iy < dimension) {
+					cell = ((SELECTION_MAP_CELL*) map->cells)[dimension * iy + ix].id;
+				}
+				k++;
+				if (k >= 8) {
+					ix = b;
+					iy = a;
+					break;
+				}
+				if (ix < 0 || ix >= dimension || iy < 0 || iy >= dimension || cell == 0 || cell == 0xd) {
+					continue;
+				}
 				break;
 			}
-			if (ix < 0 || ix >= dimension || iy < 0 || iy >= dimension
-			    || cell == 0 || cell == 0xd) {
-				continue;
+			if (s->f16c != 0) {
+				((void (*)(int, int, int, int)) he_AssignActionSlot)(s->f16c, 0, s->id, 0);
 			}
-			break;
-		}
-		if (s->f16c != 0) {
-			((void (*)(int, int, int, int)) he_AssignActionSlot)(s->f16c, 0, s->id, 0);
-		}
-		f = s->owner;
-		w = *(int*) (f + 0x28);
-		if (w != -1) {
-			f = evt_FindScriptById(w);
-			if (f != 0) {
-				evt_RequestScriptExit(f);
+			f = s->owner;
+			w = *(int*) (f + 0x28);
+			if (w != -1) {
+				f = evt_FindScriptById(w);
+				if (f != 0) {
+					evt_RequestScriptExit(f);
+				}
 			}
+			cm_RequestWalkOnPath(s->handle, ix, iy, d3_CurrentContextIndex);
+			cell = 0;
 		}
-		cm_RequestWalkOnPath(s->handle, ix, iy, d3_CurrentContextIndex);
+		else {
+			cell = 0;
+		}
 	}
 	if (sv_SelectedInteriorItem == 0) {
 		goto La50;
@@ -218,7 +228,9 @@ L192f:
 	}
 	ei = -1;
 	for (idx = 0; idx < 32; idx++) {
-		e = ch_ContextCharacters[idx]; p = 0;
+		pp = ch_ContextCharacters + idx;
+		e = *pp;
+		p = 0;
 		if (e == 0) {
 			continue;
 		}
@@ -229,25 +241,21 @@ L192f:
 		if (*(int*) (e + 0x16c) != 0) {
 			((void (*)(int, int, int, int)) he_AssignActionSlot)(*(int*) (e + 0x16c), 0, *(unsigned short*) e, 0);
 		}
-		if (*(unsigned short*) sv_SelectedInteriorItem == 0xfd) {
-			if (d2_InteriorBuilding != 0) {
-				ei = init_AllocateGebaeudeSceneSlot(d2_InteriorBuilding);
-			} else if (d2_VisitedBuilding != 0) {
-				ei = 0;
-				p = d2_VisitedBuilding;
-				goto L1a0d;
-			} else {
-				goto L1a0d;
-			}
-		} else {
+		if (*(unsigned short*) sv_SelectedInteriorItem != 0xfd) {
 			ei = init_EnsureObjektSceneContext((char*) sv_SelectedInteriorItem);
+		}
+		else if (d2_InteriorBuilding != 0) {
+			ei = init_AllocateGebaeudeSceneSlot(d2_InteriorBuilding);
+		}
+		else if (d2_VisitedBuilding != 0) {
+			ei = 0;
 		}
 		if (d2_InteriorBuilding != 0) {
 			p = (char*) d2_InteriorBuilding;
-		} else if (d2_VisitedBuilding != 0) {
+		}
+		else if (d2_VisitedBuilding != 0) {
 			p = d2_VisitedBuilding;
 		}
-L1a0d:
 		if (ei >= 0) {
 			cm_RequestUseGate(*(int*) (e + 4), *(int*) (p + 1), *(int*) ((char*) sv_SelectedInteriorItem + 2));
 		}
@@ -263,30 +271,29 @@ La50:
 La5d:
 	sv_SelectedPersonCount = 0;
 	ResetDisplayCounters();
-	c = 0;
-	for (idx = 0; idx < 0x300; idx++) {
-		s = &((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx];
-		e = s->owner;
+	p = (char*) gm_EntitySlotTable + 0x184;
+	for (idx = 0; idx < 0x300; idx++, p += 0x21c) {
+		s = (SELECTION_ENTITY_SLOT*) (p - 0x184);
+		e = *(char**) p;
 		if (e != 0) {
-			c = s->flag;
-			if (c != sv_EntityGreyTintFlags[idx] && (*(unsigned char*) (e + 0x8c) & 0x40) == 0) {
-				if (c != 0) {
-					d3_SetObjectGreyTint(*(int*) (e + 0x34), 1);
-				} else {
+			if (s->flag != sv_EntityGreyTintFlags[idx] && (*(unsigned char*) (e + 0x8c) & 0x40) == 0) {
+				if (s->flag != 0) {
+					d3_SetObjectGreyTint(*(int*) (e + 0x34), one);
+				}
+				else {
 					d3_SetObjectGreyTint(*(int*) (e + 0x34), 0);
 				}
 			}
-			c = s->flag;
-			if (c != 0) {
+			if (s->flag != 0) {
 				if (sv_SelectedPersonCount == 0) {
 					d2_SelectedPerson = (int) s;
 				}
 				sv_SelectedPersonCount = sv_SelectedPersonCount + 1;
 				f = (char*) s->f16c;
-				if (f != 0 && *(int*) (f + 1) == *(int*) (s->owner + 0x2c)
-				    && !(d2_InteriorBuilding == 0
-				         && (sv_SelectedBuilding == 0 || *(unsigned short*) sv_SelectedBuilding == 0x120))) {
-					((void (*)(int, int)) d2_AddDisplayCounter)(s->f18c, 1);
+				if (f != 0 && *(int*) (f + 1) == *(int*) (s->owner + 0x2c) &&
+					!(d2_InteriorBuilding == 0 &&
+					  (sv_SelectedBuilding == 0 || *(unsigned short*) sv_SelectedBuilding == 0x120))) {
+					((void (*)(int, int)) d2_AddDisplayCounter)(s->f18c, one);
 				}
 			}
 		}

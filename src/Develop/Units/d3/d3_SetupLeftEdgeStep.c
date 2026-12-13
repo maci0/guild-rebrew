@@ -43,22 +43,24 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 	int sx;
 	int sz;
 	int span;
+	__int64 dy64;
 
-	x0 = ARR_X[topIdx];
+	dy = ARR_Y[botIdx] - ARR_Y[topIdx];
 	y0 = ARR_Y[topIdx];
-
-	dy = ARR_Y[botIdx] - y0;
+	x0 = ARR_X[topIdx];
 	if (dy < 0x10000) {
 		slope = 0x40000000 / dy;
 		z0 = ARR_Z[topIdx];
 		sx = (ARR_X[botIdx] - x0 * slope) >> 14;
-		sz = (ARR_Z[botIdx] - z0 * slope) >> 14;
+		sz = ARR_Z[botIdx] - z0 * slope;
 		STEP_X = sx;
+		sz >>= 14;
 	}
 	else {
-		sx = (((__int64) ARR_X[botIdx] - x0) * 0x10000 / dy);
+		dy64 = dy;
+		sx = (((__int64) ARR_X[botIdx] - x0) * 0x10000 / dy64);
 		z0 = ARR_Z[topIdx];
-		sz = (((__int64) ARR_Z[botIdx] - z0) * 0x10000 / dy);
+		sz = (((__int64) ARR_Z[botIdx] - z0) * 0x10000 / dy64);
 		STEP_X = sx;
 	}
 
