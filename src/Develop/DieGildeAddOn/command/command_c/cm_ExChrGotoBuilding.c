@@ -67,8 +67,8 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	BUILDING_RECORD* C;
 	int row;
 	int col;
-	BUILDING_RECORD* B;
 	float height;
+	BUILDING_RECORD* B;
 	float pos[4];
 	int saved;
 	BUILDING_RECORD* A;
@@ -167,13 +167,13 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				}
 				*(float*) (r + 0x180) = pos[0];
 				*(float*) (r + 0x184) = pos[1];
-				*(float*) (r + 0x188) = pos[2];
 				r[0x17c] = 1;
+				*(float*) (r + 0x188) = pos[2];
 			}
 		}
 	}
 	else {
-		if (((CH_CHARACTER_RECORD*) o)->f_2c != A->entity_id.s32 && ((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
+		if (A->entity_id.s32 != ((CH_CHARACTER_RECORD*) o)->f_2c && ((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
 			k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
 			if (k < 0) {
 				goto end;
@@ -199,7 +199,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				goto after;
 			}
 			strcpy(r + 0x70, e + 0x3d);
-			memcpy(r + 0xf0, &str_dummy_TUER, 11);
+			*(TLBLK11*) (r + 0xf0) = str_dummy_TUER;
 			if (C == 0) {
 				goto after;
 			}
@@ -223,7 +223,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 after:
 	if (gm_CheckEntityType((char*) B) == 0) {
 		d3_SelectSceneContext(0, 1);
-		if (e[0x1d] != 0) {
+		if (e[0x1d]) {
 			u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
 		}
 		else if (B->f_61.s32 != 0) {
