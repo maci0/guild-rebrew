@@ -67,62 +67,64 @@
  * frame with 8-byte stack alignment). Block comments use native offsets.
  * Special request type 0x116 delegates to ai_MeisterTradeAllgemein.
  */
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/DieGildeAddOn/command/command.h"
+
 #include <stdio.h>
 #include <string.h>
-extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword, ai_DispatchedTradeCount; extern short gm_GameTimeTailWord;
+extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword, ai_DispatchedTradeCount;
+extern short gm_GameTimeTailWord;
 /* Request message, 0xf8 bytes. */
 typedef struct {
-	int f00;			/* +0x00 */
-	unsigned char type;		/* +0x04 */
+	int f00;            /* +0x00 */
+	unsigned char type; /* +0x04 */
 	unsigned char f05;
-	unsigned char flag;		/* +0x06 */
+	unsigned char flag; /* +0x06 */
 	unsigned char f07;
-	int state;			/* +0x08 */
-	int f0c;			/* +0x0c */
+	int state; /* +0x08 */
+	int f0c;   /* +0x0c */
 	int f10;
 	int f14;
 	int f18;
 	char pad1c[0x28 - 0x1c];
-	int p28;			/* +0x28 */
+	int p28; /* +0x28 */
 	int p2c;
 	int p30;
-	unsigned short p34;		/* +0x34 */
-	unsigned char flag2;		/* +0x36 */
+	unsigned short p34;  /* +0x34 */
+	unsigned char flag2; /* +0x36 */
 	char pad37[0x58 - 0x37];
-	int f58;			/* +0x58 */
-	int f5c;			/* +0x5c */
-	int f60;			/* +0x60 */
-	int slots[6];			/* +0x64 */
-	unsigned short ids[6];		/* +0x7c */
-	int f88[4];			/* +0x88 */
+	int f58;               /* +0x58 */
+	int f5c;               /* +0x5c */
+	int f60;               /* +0x60 */
+	int slots[6];          /* +0x64 */
+	unsigned short ids[6]; /* +0x7c */
+	int f88[4];            /* +0x88 */
 	char pad98[0xf8 - 0x98];
 } Msg;
 /* Producer record, 0x40 bytes. */
 typedef struct {
-	int id;				/* +0x00 */
+	int id; /* +0x00 */
 	int f04;
 	int f08;
 	int f0c;
 	int f10;
 	int f14;
-	int qty18;			/* +0x18 */
+	int qty18; /* +0x18 */
 	int f1c;
 	int f20;
 	int f24;
-	int qty28;			/* +0x28 */
+	int qty28; /* +0x28 */
 	int f2c;
 	int f30;
 	int f34;
 	int f38;
-	int flags;			/* +0x3c */
+	int flags; /* +0x3c */
 } Prod;
 
 /* Town stock record, 0x58 bytes. */
 typedef struct {
-	int id;				/* +0x00 */
+	int id; /* +0x00 */
 	int f04;
 	int f08;
 	int f0c;
@@ -137,35 +139,40 @@ typedef struct {
 	int f30;
 	int f34;
 	int f38;
-	int qty3c;			/* +0x3c */
+	int qty3c; /* +0x3c */
 	int f40;
-	int qty44;			/* +0x44 */
+	int qty44; /* +0x44 */
 	int f48;
 	int f4c;
 	int f50;
-	int flags54;			/* +0x54 */
+	int flags54; /* +0x54 */
 } Town;
 
 /* Stock/Stats record filled by gm_CollectBuildingStock and gm_CalcEntityInventoryStats, 0xb8 bytes. */
 typedef struct {
-	int cap;			/* +0x00 */
-	int n;				/* +0x04 */
-	int caps[16];			/* +0x08 */
-	unsigned short ids[16];		/* +0x48 */
-	int vals[16];			/* +0x68 */
+	int cap;                /* +0x00 */
+	int n;                  /* +0x04 */
+	int caps[16];           /* +0x08 */
+	unsigned short ids[16]; /* +0x48 */
+	int vals[16];           /* +0x68 */
 	int xa8;
 	int xac;
 	int xb0;
 	char* xb4;
 } Stock;
 
-extern unsigned char gm_ActiveTownIndex; extern int ai_ResourceCount, ai_ProductionGoodsCount;
+extern unsigned char gm_ActiveTownIndex;
+extern int ai_ResourceCount, ai_ProductionGoodsCount;
 extern unsigned char* lpGebaeudePROT;
-typedef struct BuildingRow489a70 { unsigned char kind; char fields[0x24c]; } BuildingRow489a70;
+typedef struct BuildingRow489a70 {
+	unsigned char kind;
+	char fields[0x24c];
+} BuildingRow489a70;
 extern char* gm_MarketEntity;
 extern float flt_1_0;
 extern float flt_1_25;
-extern char* ai_CurrentMeisterBuilding; extern char* lpObjektePROT;
+extern char* ai_CurrentMeisterBuilding;
+extern char* lpObjektePROT;
 
 int ai_MeisterTradeAllgemein(char* o, char* bld);
 int gm_GetStorageSlotCapacity(char* pkt, int item_id);
@@ -183,8 +190,7 @@ int ai_GetMaxActiveTradeActions(void);
 int he_CountActiveTradeActions(void);
 void gm_AddTime(void*, int, int, int);
 void cm_BeginPacketFieldDelta(char* a, int b);
-int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count,
-	unsigned short off, char* src);
+int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void cm_RequestChangeAttribute(void);
 int cm_SendSellObjekt(int a1, int a2, short a3, int a4, char a5, int a6);
 void cm_SendCopyEntityData(int a1);
@@ -996,16 +1002,17 @@ next_request:
 		}
 	}
 
-tail: {
-	BUILDING_RECORD* tpx = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
-	char* nx = (char*) gm_QueryEntities(tpx->f_5d.s32, 3, 6, 4, 0x1d, 3, tpx->slot_index.u16);
+tail:
+	{
+		BUILDING_RECORD* tpx = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
+		char* nx = (char*) gm_QueryEntities(tpx->f_5d.s32, 3, 6, 4, 0x1d, 3, tpx->slot_index.u16);
 
-	if (nx != ((char*) r)) {
-		while (gm_NextEntityQueryMatch() != ((char*) r)) {
-			;
+		if (nx != ((char*) r)) {
+			while (gm_NextEntityQueryMatch() != ((char*) r)) {
+				;
+			}
 		}
+		r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 	}
-	r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
-}
 	goto next_request;
 }

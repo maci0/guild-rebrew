@@ -17,7 +17,6 @@ void d3_ReleaseAllRenderTextures(void)
 {
 	unsigned int i;
 	SCENE_RESOURCE* p;
-	char* palBase;
 
 	p = d3_TextureBank;
 	for (i = 0; i < d3_TextureBankCount; i++, p++) {
@@ -28,12 +27,11 @@ void d3_ReleaseAllRenderTextures(void)
 	m_FreeTracked(d3_TextureBank);
 	d3_TextureBank = 0;
 	for (i = 0; i < (unsigned int) d3_HiColorTextureCount; i++) {
-		palBase = (char*) d3_HiColorTextureBank + i * 0x308;
-		m_FreeTracked(*(void**) palBase);
-		*(void**) palBase = 0;
+		m_FreeTracked(*(void**) ((char*) d3_HiColorTextureBank + i * 0x308));
+		*(void**) ((char*) d3_HiColorTextureBank + i * 0x308) = 0;
 	}
 	d3_TextureRootDir = 0;
-	if (d3_HiColorTextureCapacity != 0) {
+	if ((unsigned int) d3_HiColorTextureCapacity > 0) {
 		m_FreeTracked(d3_HiColorTextureBank);
 		d3_HiColorTextureBank = 0;
 	}

@@ -884067,8 +884067,8 @@ source_hash = "cbfe80d57377bc4e34135c34008cd40e63ed7894ad5fe6683395eb95dbb46173"
 evidence = "German native 0x4d22e6..0x4d2308 is the fixed-EBX zero-fill core (mov edi,0x9587c0; mov ebx,[ebp+8]; xor eax,eax; lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; jle; rep stosb; mov ecx,ebx; and ebx,3; shr ecx,2; rep stosd), instruction for instruction the TL core at 0x4e5a96..0x4e5ab8 except the EDI address (TL 0x9b0940). The LEA/AND 3 head is not MSVC 6 memset output; checked with rebrew binary asm show on both targets."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_BuildWalkPathBuffer.c".ch_BuildWalkPathBuffer.GOLD]
-source_hash = "f37742fa5bbe09b8e7382e0f6e5340500010a4c2bab7bad77be746a9ee5feebc"
-evidence = "Gold native 0x408628 retains the reviewed bare INT3 immediately after the allocation test and branch. The reviewed INT3 is unchanged after the preceding C local assignments were reordered. The C change rewrites the FindPath failure test. The original assembly block is unchanged."
+source_hash = "6d647fb6f7f4a3acad8b7a1426e935bd4401d95c92233a27d8e5c30c2f6f5239"
+evidence = "The native Gold body has int3 after failed waypoint allocation. Kept the reviewed original instruction while integrating the surrounding C changes."
 
 [source.definitions."src/Develop/Units/d3/d3_AnimateObjectToTransform.c".d3_AnimateObjectToTransform.GOLD]
 source_hash = "dda786b422911effdb2f6c78c694309377b48de4d75aee103d2c4f4a8146cf5d"
@@ -884107,8 +884107,8 @@ source_hash = "60be19af364691239c7d7da3951264c77dfdbe3d13e3c43df4e99b9eed5421cd"
 evidence = "Native Gold 0x00428eb0 carries a single int3 (0xCC) at 0x00428ee9 in the invalid-kind branch; C has no construct that emits it"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLD]
-source_hash = "9f27f852b900d1633f336cafc8901bf379b43f6760bfcd55a3dd210561711271"
-evidence = "Native Gold 0x00409bd0 carries a single int3 (0xCC) at 0x00409d09 after the failed waypoint allocation; C has no construct that emits it"
+source_hash = "dc1f9cfb2d961ad279e52978349f01d007d7d8b51f9d09406e96e1a55c89a30a"
+evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 after failed waypoint allocation. The fleet revision retains that instruction."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLD]
 source_hash = "244280b39552937101cc2f38d43b41a35f104eb7690fc64f940f10bf545d39db"

@@ -14,7 +14,8 @@ char d3_IsFloorBlockUniform(int* img, int x, int y, int n)
 			off = (img[3] & j) * img[0] + (img[3] & i);
 			if (c == 0xff) {
 				c = ((unsigned char*) img[5])[off];
-			} else if (c != ((unsigned char*) img[5])[off]) {
+			}
+			else if (c != ((unsigned char*) img[5])[off]) {
 				return 0;
 			}
 		}
@@ -27,6 +28,7 @@ char d3_IsFloorBlockUniform(int* img, int x, int y, int n)
  * heights, and lets the texture code rebuild the surfaces. */
 
 #include "Develop/Units/d3/d3_object.h"
+
 #include <stdlib.h>
 
 typedef struct Tile Tile;
@@ -59,19 +61,26 @@ void d3_BuildFloorGeometry(int* floor)
 	unsigned char c;
 	unsigned char* rec;
 
-	mask = floor[3];
 	div[0] = 1;
 	div[1] = 2;
 	div[2] = 4;
 	w = floor[0];
+	mask = floor[3];
 	for (y = 0; y < w; y++) {
-		y1 = (y + 1) & mask;
+		y1 = y + 1;
+		y1 &= mask;
+		y1 *= w;
+		row = y * w;
 		for (x = 0; x < w; x++) {
 			h = (unsigned char*) floor[4];
 			x1 = (x + 1) & mask;
-			((unsigned char*) floor[9])[y * w + x] =
-			    ((abs(h[y * w + x] - h[y1 * w + x1]) <= abs(h[y * w + x1] - h[y1 * w + x])) * 2
-			     | d3_IsFloorBlockUniform(floor, x, y, 1)) * 0x40;
+			((unsigned char*) floor[9])[row + x] = ((abs(h[y1 + x1] - h[row + x]) <= abs(h[y1 + x] - h[row + x1])) * 2 |
+													d3_IsFloorBlockUniform(floor, x, y, 1)) *
+												   0x40;
+			row += w;
+			y1 -= w;
+			row -= w;
+			y1 += w;
 		}
 	}
 	for (lv = 1; lv < 3; lv++) {
@@ -79,13 +88,15 @@ void d3_BuildFloorGeometry(int* floor)
 		n = floor[0] / s;
 		for (y = 0; y < n; y++) {
 			y1 = (y * s + s) & mask;
+			y1 *= floor[0];
 			for (x = 0; x < n; x++) {
 				x1 = (x * s + s) & mask;
 				h = (unsigned char*) floor[4];
 				((unsigned char*) floor[10 + lv - 1])[y * n + x] =
-				    ((abs(h[(floor[0] * y + x) * s] - h[y1 * floor[0] + x1])
-				      <= abs(h[floor[0] * s * y + x1] - h[y1 * floor[0] + x * s])) * 2
-				     | d3_IsFloorBlockUniform(floor, x * s, y * s, s)) * 0x40;
+					((abs(h[y1 + x1] - h[(floor[0] * y + x) * s]) <= abs(h[y1 + x * s] - h[floor[0] * s * y + x1])) *
+						 2 |
+					 d3_IsFloorBlockUniform(floor, x * s, y * s, s)) *
+					0x40;
 			}
 		}
 	}
@@ -98,23 +109,29 @@ void d3_BuildFloorGeometry(int* floor)
 #endif
 	for (ty = 0; ty < 8; ty++) {
 		for (tx = 0; tx < 8; tx++) {
-			mn = 0xff;
 			mx = 0;
+			mn = 0xff;
+			x1 = floor[1] * tx;
+			y1 = floor[1] * ty;
 			for (j = 0; j <= floor[1]; j++) {
-				row = ((floor[1] * ty + j) & mask) * floor[0];
+				row = ((y1 + j) & mask) * floor[0];
 				for (i = 0; i <= floor[1]; i++) {
-					c = ((unsigned char*) floor[4])[((floor[1] * tx + i) & mask) + row];
-					if (mx <= c)
+					c = ((unsigned char*) floor[4])[((x1 + i) & mask) + row];
+					if (mx <= c) {
 						mx = c;
-					if (mn >= c)
+					}
+					if (mn >= c) {
 						mn = c;
+					}
 					if (floor[6] != 0) {
-						c = ((unsigned char*) floor[6])[((floor[1] * tx + i) & mask) + row];
+						c = ((unsigned char*) floor[6])[((x1 + i) & mask) + row];
 						if (c > 0) {
-							if (mx <= c)
+							if (mx <= c) {
 								mx = c;
-							if (mn >= c)
+							}
+							if (mn >= c) {
 								mn = c;
+							}
 						}
 					}
 				}

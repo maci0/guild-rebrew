@@ -27,7 +27,6 @@ typedef struct {
 /* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
 
-
 /* SIZE 0x2f4 */
 #if !defined(REBREW_GOLD)
 typedef struct {
@@ -40,9 +39,9 @@ typedef struct {
 } Ctl;
 #endif
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
@@ -91,10 +90,18 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define d2_CreateWindowScrollbar d2_AddSpinControl
 #else
 #define NETWORK_SAVE_WINDOW_STATE(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x224])
-#define NETWORK_SAVE_HOVER_PARENT ((D2_WIN*) ((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent)
+#define NETWORK_SAVE_HOVER_PARENT                                                                                      \
+	((D2_WIN*) ((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent)
 #define NETWORK_SAVE_WINDOW(id) (&((D2_WIN*) d2_Windows)[id])
 #define NETWORK_SAVE_CONTROL_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
 #define NETWORK_SAVE_CONTROL_Y(id) (((D2_CONTROL_TL*) d2_Controls)[id].y)
+#endif
+
+#if defined(REBREW_GOLD)
+#define g_14ac64c (*(char**) 0x14414ec)
+#define s_6a3a54 ((char*) 0x624b7c)
+#define s_6acff0 ((char*) 0x62d840)
+#define s_6acfdc ((char*) 0x62d82c)
 #endif
 
 /* ADDRESS: GOLDDE 0x005c24f0 */
@@ -148,14 +155,19 @@ int d2_ShowNetworkLoadGame(void)
 					flag = 1;
 				}
 				d2_SetSlotVisibility(slots[i].h, 0);
-				if (!d2_EditSlotTextInput(NETWORK_SAVE_CONTROL_X(slots[i].h), NETWORK_SAVE_CONTROL_Y(slots[i].h), slots[i].rec.text)) {
+				if (!d2_EditSlotTextInput(
+						NETWORK_SAVE_CONTROL_X(slots[i].h),
+						NETWORK_SAVE_CONTROL_Y(slots[i].h),
+						slots[i].rec.text
+					)) {
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
 				if (!flag || d2_ConfirmTextIdMessageBox(g_14ac64c, 0x101)) {
 					if (!ls_CanSaveGame()) {
 						d2_ShowStatusBanner(g_14ac604);
-					} else {
+					}
+					else {
 						memset(&m, 0, sizeof(m));
 						m.f0 = i;
 						strcpy(m.name, slots[i].rec.text);

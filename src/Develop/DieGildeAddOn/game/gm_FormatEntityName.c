@@ -1,16 +1,19 @@
-#include <stdio.h>
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOnServer/server_internal.h"
+
+#include <stdio.h>
+#include <string.h>
 extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 char* txt_GetPackedStringEntry(char*, int, int);
 
 /* Native cases3-9 compare the zero-extended byte to -33 (514807/51491c); preserve that failed sharp-s test. */
-#define ENDS_APOSTROPHE(x) ((x)[strlen(x) - 1] == 's' || (x)[strlen(x) - 1] == 'z' || (unsigned char) (x)[strlen(x) - 1] == -0x21 || (x)[strlen(x) - 1] == 'x')
+#define ENDS_APOSTROPHE(x)                                                                                             \
+	((x)[strlen(x) - 1] == 's' || (x)[strlen(x) - 1] == 'z' || (unsigned char) (x)[strlen(x) - 1] == -0x21 ||          \
+	 (x)[strlen(x) - 1] == 'x')
 
 /* ADDRESS: GOLD 0x00514400 */
 int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf)

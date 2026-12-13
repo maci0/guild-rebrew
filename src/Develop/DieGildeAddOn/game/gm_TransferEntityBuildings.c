@@ -1,31 +1,31 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-int gv_FindEntityGraveyardSlot(void *, void **, void **);
-int gm_GetEntitySlotIndex(void *, void *);
-void gv_RequestAddCandidateToOfficePool(void *, void *, int, int);
-void gv_SendSetGraveOwner(void *, void *, int, int);
-BUILDING_RECORD*gm_StartFilteredEntitySearch(int, int, int);
+#include "Develop/client_types.h"
+
+#include <string.h>
+int gv_FindEntityGraveyardSlot(void*, void**, void**);
+int gm_GetEntitySlotIndex(void*, void*);
+void gv_RequestAddCandidateToOfficePool(void*, void*, int, int);
+void gv_SendSetGraveOwner(void*, void*, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 int gm_GetBuildingTypeCategory(int);
 void cm_SendSetGebBesitzer(int, int, int);
-int gm_CalculateGebaeudeValue(void *, int);
-void cm_SendCopyEntityData(void *);
-BUILDING_RECORD*gm_FindNextFilteredEntity(void);
-int gm_SumTreasury(void *);
+int gm_CalculateGebaeudeValue(void*, int);
+void cm_SendCopyEntityData(void*);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int gm_SumTreasury(void*);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 int gm_CalcPersonWealth(unsigned short);
-void cm_BeginPacketFieldDelta(void *, int);
-void cm_AppendPacketFieldValue(int, int, int, void *);
-void cm_AppendPacketFieldDelta(int, int, int, void *);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendPacketFieldValue(int, int, int, void*);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
-void io_FormatTextBuffer(char *, int, ...);
-void he_PostEntityMessage(int, int, int, int, int, char *);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, int, int, int, char*);
 
-extern char *gm_CityEntity;
+extern char* gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
 extern int cm_PacketDeltaBase;
 extern int gm_SlotTableKindView[768];
@@ -82,8 +82,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 			it = gm_EntityIdField;
 			do {
 				if (*(int*) ((char*) it + 0x168) == (int) ent) {
-					int recipient = *(int*) it;
-					if (recipient != *(int*) ((char*) fromEntity + 4)) {
+					if (*(int*) it != *(int*) ((char*) fromEntity + 4)) {
 						memset(pkt, 0, 0xf8);
 						pkt[4] = 0x31;
 						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
@@ -91,14 +90,14 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 						*(int*) (pkt + 0x28) = *(int*) &gm_GameTime;
 						*(int*) (pkt + 0x2c) = *(int*) ((char*) &gm_GameTime + 4);
 						*(int*) (pkt + 0x30) = *(int*) ((char*) &gm_GameTime + 8);
-						*(short*) (pkt + 0x34) = *(short*) ((char*) &gm_GameTime + 12);
 						pkt[0x36] = 1;
-						*(int*) (pkt + 0x58) = recipient;
+						*(unsigned short*) (pkt + 0x34) = *(unsigned short*) ((char*) &gm_GameTime + 12);
+						*(int*) (pkt + 0x58) = *(int*) it;
 						cm_SendCopyEntityData(pkt);
 					}
 				}
 				it = ((char*) it + 0x21c);
-			} while ((int) it < (int) ((char*) gm_EntityIdField + 0x65400));
+			} while ((int) it < 0x85a0a4);
 		}
 		list[cnt] = ent;
 		cnt++;
@@ -129,14 +128,15 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 					he_PostEntityMessage(*(int*) it, -1, (int) buf, 0, 0x5fe, "_NACHRICHTEN_HS_70");
 				}
 				it = ((char*) it + 0x21c);
-			} while ((int) it < (int) ((char*) gm_EntityIdField + 0x65400));
+			} while ((int) it < 0x85a0a4);
 			return;
 		}
 		for (i = 0; i < 0x300; i++) {
 			for (j = 0; j < 8; j++) {
-				kind = *(unsigned char*) ((char*) gm_SlotTableKindView + i * 0x21c);
-				if ((kind == 6 || kind == 7) && ((ENTITY_RECORD*) ((char*) gm_EntityIdField - 4))[i].unk_05c[j] ==
-													*(int*) ((char*) fromEntity + 4)) {
+				if ((*(unsigned char*) (i * 0x21c + (char*) gm_SlotTableKindView) == 6 ||
+					 *(unsigned char*) (i * 0x21c + (char*) gm_SlotTableKindView) == 7) &&
+					*(int*) ((char*) gm_EntitySlotTable + i * 0x21c + j * 4 + 0x5c) ==
+						*(int*) ((char*) fromEntity + 4)) {
 					io_FormatTextBuffer(buf, 0x1c4e, *(unsigned short*) fromEntity);
 					he_PostEntityMessage(
 						*(int*) ((char*) gm_EntityIdField + i * 0x21c),

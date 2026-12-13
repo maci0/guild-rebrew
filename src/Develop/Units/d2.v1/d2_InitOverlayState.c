@@ -25,8 +25,8 @@ typedef struct Tag {
 } Tag;
 /* SIZE 0xc */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 
 extern char* d2_CursorShapeBank;
 extern void* d2_OverlayCursorSurface;
@@ -34,7 +34,7 @@ extern TexSlot d2_OverlayTexSlots[3];
 extern TexSlot d2_OverlayLargeTexSlot;
 #if defined(REBREW_GOLD)
 int gfx_CreateSurface(int* descriptor, int flags);
-#define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)
+#define OVERLAY_BANK (*(void**) 0x6ed9cc)
 #define OVERLAY_CURSOR_STATE (*(short*) &d2_CursorStateId)
 #define OVERLAY_CURSOR_SURFACE d2_OverlayCursorSurface
 #define OVERLAY_SLOTS d2_OverlayTexSlots
@@ -81,7 +81,7 @@ void d2_InitOverlayState(void)
 	d.h = 0x100;
 	OVERLAY_LARGE_SLOT.tex = OVERLAY_CREATE(&d, 3);
 	for (i = 0; i < 6; i++) {
-		((Tag*)d2_DisplayCounters)[i].id = -1;
-		((Tag*)d2_DisplayCounters)[i].val = 0;
+		((Tag*) d2_DisplayCounters)[i].id = -1;
+		((Tag*) d2_DisplayCounters)[i].val = 0;
 	}
 }

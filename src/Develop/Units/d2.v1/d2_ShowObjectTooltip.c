@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_win.h"
 #if defined(REBREW_GOLD)
 typedef struct D2_WIN {
 	char pad00[4];
@@ -18,7 +18,7 @@ typedef struct D2_WIN {
 #define ADDR_699058 0x61a328
 #define ADDR_699059 0x61a329
 #else
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"          /* 0x01040494 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h" /* 0x01040494 */
 #define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x576830: paired native operands (D18) */
 #define ADDR_7F4CA0 0x79cd40
@@ -35,11 +35,11 @@ typedef struct D2_WIN {
  * quality bar and the "contains" product rows, then place the window.
  */
 
-extern char* g_item_def_table; /* 0x0099ec10 */
+extern char* g_item_def_table;           /* 0x0099ec10 */
 extern unsigned char gm_ActiveTownIndex; /* 0x00773d75 */
 extern int d2_VisitedBuilding;           /* 0x007746c4 */
-extern int d2_InteriorBuilding;           /* 0x007746c8 */
-extern int d2_SelectedBuilding;           /* 0x007e2aa0 */
+extern int d2_InteriorBuilding;          /* 0x007746c8 */
+extern int d2_SelectedBuilding;          /* 0x007e2aa0 */
 
 extern char s_6811b0[]; /* "$C" */
 extern char s_6a9a28[]; /* "%s$N" */
@@ -75,10 +75,9 @@ int d2_ShowObjectTooltip(int itemId)
 	int n;
 	int item;
 	char* p;
-	char* q;
 	int v;
-	int t;
 	int val;
+	int v2;
 	float quality;
 
 	rec = gm_LookupWeaponSpec(itemId);
@@ -91,10 +90,12 @@ int d2_ShowObjectTooltip(int itemId)
 	}
 	d2_CenterDialogWindows(win);
 	n = D2_FORM_WIN0(win);
-	rec = (int*) &((D2_WIN*) d2_Windows)[n];
-	val = ((D2_WIN*) rec)->width;
-	if (((D2_WIN*) rec)->left + val > d2_ViewportWidth - 0x10) {
-		d2_PositionControl(d2_ViewportWidth - 0x10 - val, ((D2_WIN*) rec)->top, ((D2_WIN*) rec)->slot);
+	ent = (int*) &((D2_WIN*) d2_Windows)[n];
+	val = ((D2_WIN*) ent)->width;
+	if (((D2_WIN*) ent)->left + val <= d2_ViewportWidth - 0x10) {
+	}
+	else {
+		d2_PositionControl(d2_ViewportWidth - 0x10 - val, ((D2_WIN*) ent)->top, ((D2_WIN*) ent)->slot);
 	}
 	d2_SetForm(0, 2);
 	d2_AddElementToWindow(0, 0, itemId + 0xdf, d2_CurrentWindowId);
@@ -127,25 +128,22 @@ int d2_ShowObjectTooltip(int itemId)
 		slot = 0;
 		gm_GetBuildingTechEffect((int) ent, 1, 1);
 		p = (char*) gm_FindBuildingOwner((int) ent);
-		q = (char*) ADDR_7F4CA0;
+		count = ADDR_7F4CA0;
 		for (i = 0x300; i != 0; i--) {
-			if (*(int*) (q + 0x16c) == (int) ent && p != q) {
-				arr[slot] = *(int*) (q + 4);
+			if (*(int*) (count + 0x16c) == (int) ent && count != (int) p) {
+				arr[slot] = *(int*) (count + 4);
 				slot++;
 			}
-			q += 0x21c;
+			count += 0x21c;
 		}
 		quality = gm_CalcBuildingProductivity((int) ent, slot, arr);
 		p = (char*) gm_FindBuildingOwner((int) ent);
 		if (p == 0) {
 			p = (char*) (ADDR_7F4CA0 + *(unsigned short*) ((char*) ent + 0x27) * 0x21c);
 		}
-		val = *(int*) (def + 0x22);
-		t = *(unsigned char*) (p + 0x81);
-		io_AppendText(
-			(char*) (0x22),
-			(int) ((double) (unsigned int) val / ((double) t * 0.000992063492063492 + quality))
-		);
+		v = *(int*) (def + 0x22);
+		v2 = (unsigned char) *(char*) (p + 0x81);
+		io_AppendText((char*) (0x22), (int) ((double) v / ((double) v2 * 0.000992063492063492 + quality)));
 	}
 	d2_SetForm(0, 4);
 	io_AppendText((char*) (0x25));
@@ -165,44 +163,40 @@ int d2_ShowObjectTooltip(int itemId)
 	io_AppendText((char*) (0x26));
 	slot = 0;
 	for (i = 0; i < 0x309; i += 0x15) {
-		q = (char*) (ADDR_699059 + i);
 		val = slot * 0x16 + 0x28;
 		for (n = 10; n != 0; n--) {
-			if (*(unsigned short*) q == itemId && itemId != 0x1cd) {
-				d2_AddWindowImage(6, val, *(unsigned char*) (ADDR_699058 + i) + 0x427, d2_CurrentWindowId, -2);
-				io_AppendText((char*) ((int) s_6a9a28), *(unsigned char*) (ADDR_699058 + i) * 0xe + 0x48e);
+			p = (char*) (ADDR_699059 + i + 0xa - n << 1);
+			if (*(unsigned short*) p == itemId && itemId != 0x1cd) {
+				v2 = (unsigned char) *(char*) (ADDR_699058 + i);
+				d2_AddWindowImage(6, val, v2 + 0x427, d2_CurrentWindowId, -2);
+				v = (unsigned char) *(char*) (ADDR_699058 + i);
+				io_AppendText((char*) ((int) s_6a9a28), v * 0xe + 0x48e);
 				slot++;
 				val += 0x16;
 			}
-			q += 2;
 		}
 	}
-	n = slot;
+	i = 0;
 	if (def[0] == 0x17 || def[0] == 0x25) {
-		i = 0;
-		if (itemId == 0x225 || itemId == 0x226 || itemId == 0x227 || itemId == 0x293 || itemId == 0x294 ||
-			itemId == 0x295) {
-			if (itemId == 0x225 || itemId == 0x226 || itemId == 0x227) {
-				arr[0] = 0x48;
-				arr[1] = 0x49;
-				arr[2] = 0x4a;
-				i = 3;
-			}
-			else {
-				arr[0] = 0x4e;
-				arr[1] = 0x4f;
-				arr[2] = 0x50;
-				i = 3;
-			}
+		if (itemId == 0x225 || itemId == 0x226 || itemId == 0x227) {
+			arr[0] = 0x48;
+			arr[1] = 0x49;
+			arr[2] = 0x4a;
+			i = 3;
+		}
+		else if (itemId == 0x293 || itemId == 0x294 || itemId == 0x295) {
+			arr[0] = 0x4e;
+			arr[1] = 0x4f;
+			arr[2] = 0x50;
+			i = 3;
 		}
 		else if (itemId == 0x1c1 || itemId == 0x1c2 || itemId == 0x1c3) {
 			arr[0] = 0x18;
 			arr[1] = 0x19;
 			i = 2;
 		}
-		else {
-			if (itemId != 0x1c7 &&
-				(itemId == 0x1c4 || itemId == 0x1c5 || itemId == 0x1c6 || itemId == 0x2af || itemId == 0x2b0)) {
+		else if (itemId != 0x1c7) {
+			if (itemId == 0x1c4 || itemId == 0x1c5 || itemId == 0x1c6 || itemId == 0x2af || itemId == 0x2b0) {
 				arr[0] = 0x1e;
 				i = 1;
 			}
@@ -219,27 +213,32 @@ int d2_ShowObjectTooltip(int itemId)
 				i = 1;
 			}
 		}
-		n = slot;
-		count = 0;
-		if (i > 0) {
-			n = slot + i;
-			val = slot * 0x16 + 0x28;
-			for (; count < i; count++) {
-				item = arr[count];
-				d2_AddWindowImage(6, val, item + 0x427, d2_CurrentWindowId, -2);
-				io_AppendText((char*) ((int) s_6a9a28), item * 0xe + 0x48e);
-				val += 0x16;
-			}
-		}
-		if ((itemId != 0x1c1 && itemId != 0x1c2 && itemId != 0x1c3 &&
-			 (itemId == 0x1c7 ||
-			  (itemId != 0x1c4 && itemId != 0x1c5 && itemId != 0x1c6 && itemId != 0x2af && itemId != 0x2b0))) &&
-			(def[0] == 0x17 || def[0] == 0x25)) {
-			d2_AddWindowImage(6, n * 0x16 + 0x28, 0x444, d2_CurrentWindowId, -2);
-			io_AppendText((char*) ((int) s_6a9a28), 0x624);
-			n++;
+	}
+	n = slot;
+	if (i > 0) {
+		n = slot + i;
+		val = slot * 0x16 + 0x28;
+		for (count = 0; count < i; count++) {
+			item = arr[count];
+			d2_AddWindowImage(6, val, item + 0x427, d2_CurrentWindowId, -2);
+			io_AppendText((char*) ((int) s_6a9a28), item * 0xe + 0x48e);
+			val += 0x16;
 		}
 	}
+	if (itemId != 0x1c1 && itemId != 0x1c2 && itemId != 0x1c3 && itemId != 0x1c7 && itemId != 0x1c4 &&
+		itemId != 0x1c5 && itemId != 0x1c6 && itemId != 0x2af && itemId != 0x2b0) {
+	}
+	else if (itemId == 0x1c7) {
+	}
+	else {
+		goto done2;
+	}
+	if (def[0] == 0x17 || def[0] == 0x25) {
+		d2_AddWindowImage(6, n * 0x16 + 0x28, 0x444, d2_CurrentWindowId, -2);
+		io_AppendText((char*) ((int) s_6a9a28), 0x624);
+		n++;
+	}
+done2:
 done:
 	if (n == 0) {
 		io_AppendText((char*) ((int) s_6811b0));

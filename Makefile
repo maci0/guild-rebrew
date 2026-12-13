@@ -19,7 +19,7 @@ unexport SOURCE_DATE_EPOCH
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
-setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires crane+unshare+cmake(3.21+)/llvm-ar/llvm-rc/7z/cabextract (native builds; for the Python loop only, `make setup-python` skips these)
+setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires crane+unshare+cmake(3.21+)/llvm-ar/llvm-rc/llvm-mc/7z/cabextract (native builds; for the Python loop only, `make setup-python` skips these)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup'" >&2; exit 1; }
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }
 	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }; done
@@ -29,7 +29,7 @@ setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and
 	@command -v cmake >/dev/null 2>&1 || { echo "cmake not found: sudo apt-get install cmake (CMake 3.21+ required, see CMakeLists.txt), then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
 	@ver=$$(cmake --version 2>/dev/null | sed -n 's/^cmake version \([0-9][0-9]*\)\.\([0-9][0-9]*\).*/\1.\2/p' | head -n 1); maj=$${ver%%.*}; min=$${ver##*.}; case "$$ver" in '') echo "cmake version could not be parsed (3.21+ required, see CMakeLists.txt): run 'cmake --version', then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1;; esac; if [ "$${maj:-0}" -lt 3 ] || { [ "$${maj:-0}" -eq 3 ] && [ "$${min:-0}" -lt 21 ]; }; then echo "cmake $$ver too old (3.21+ required, see CMakeLists.txt): upgrade cmake, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; fi
 	@pkg-config --exists json-c || { echo "json-c development files or pkg-config missing: sudo apt-get install pkg-config libjson-c-dev" >&2; exit 1; }
-	@for tool in llvm-ar llvm-rc llvm-cvtres 7z cabextract; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install llvm p7zip-full cabextract, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this); see docs/build.md#prerequisites" >&2; exit 1; }; done
+	@for tool in llvm-ar llvm-rc llvm-cvtres llvm-mc 7z cabextract; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install llvm p7zip-full cabextract, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this); see docs/build.md#prerequisites" >&2; exit 1; }; done
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
 	$(MAKE) setup-toolchains

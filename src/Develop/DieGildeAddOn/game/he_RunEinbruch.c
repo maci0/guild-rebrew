@@ -1,10 +1,11 @@
-#include <string.h>
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/command/command.h"
+
+#include <string.h>
 extern char str_empty;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
@@ -16,10 +17,10 @@ extern int gm_GameTime;
 
 /* Out-parameter block of the entity search helper at 0x55be70. */
 typedef struct {
-	void* obj;      /* +0x00 */
-	float radius;   /* +0x04 */
-	void* owner;    /* +0x08 */
-	void* found;    /* +0x0c */
+	void* obj;    /* +0x00 */
+	float radius; /* +0x04 */
+	void* owner;  /* +0x08 */
+	void* found;  /* +0x0c */
 } SEARCH;
 
 int io_FormatTextBuffer(void*, int, ...);
@@ -73,13 +74,13 @@ int gm_GetMsgField(char*, char*);
 #endif
 
 /* The 14-byte message block published by the server at EINBRUCH_TIME_HEAD. */
-#define MSG_COPY(dst) \
-	do { \
-		char* _msg = (dst); \
-		*(int*) _msg = gm_GameTime; \
-		*(int*) (_msg + 4) = *(int*) &gm_GameTimeHour; \
-		*(int*) (_msg + 8) = EINBRUCH_TIME_SLICE; \
-		*(unsigned short*) (_msg + 12) = *(unsigned short*) &gm_GameTimeTailWord; \
+#define MSG_COPY(dst)                                                                                                  \
+	do {                                                                                                               \
+		char* _msg = (dst);                                                                                            \
+		*(int*) _msg = gm_GameTime;                                                                                    \
+		*(int*) (_msg + 4) = *(int*) &gm_GameTimeHour;                                                                 \
+		*(int*) (_msg + 8) = EINBRUCH_TIME_SLICE;                                                                      \
+		*(unsigned short*) (_msg + 12) = *(unsigned short*) &gm_GameTimeTailWord;                                      \
 	} while (0)
 
 /* Advances the active message of the player object through its states. */
@@ -117,19 +118,23 @@ void he_RunEinbruch(char* e)
 			((HE_ACTION_RECORD*) e)->f_70 = -1;
 			return;
 		}
-		p = (int*) (e + 0x8c);
-		c0 = 8;
-		do {
-			if (*p != -1) {
-				o = gm_LookupEntityRecordById(*p);
-				if (o != 0) {
-					((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) pa, 0, o->entity_index.u16, e);
-					cm_SendCancelCharacterActions(*p);
-					ch_StartMovement(*p, pa->entity_id.s32, -1, 0, 1, "Einbruch");
+		{
+			int c;
+
+			p = (int*) (e + 0x8c);
+			c = 8;
+			do {
+				if (*p != -1) {
+					o = gm_LookupEntityRecordById(*p);
+					if (o != 0) {
+						((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) pa, 0, o->entity_index.u16, e);
+						cm_SendCancelCharacterActions(*p);
+						ch_StartMovement(*p, pa->entity_id.s32, -1, 0, 1, "Einbruch");
+					}
 				}
-			}
-			p++;
-		} while (--c0);
+				p++;
+			} while (--c);
+		}
 		MSG_COPY(e + 0x52);
 		gm_AddTime(e + 0x52, 0, 4, 0);
 		((HE_ACTION_RECORD*) e)->f_70 = 1;

@@ -129,7 +129,7 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	float edge_ca[4];
 	float row_fraction;
 	float alpha_value;
-	float (*directions)[8][4];
+	float* directions;
 	short* indices;
 	void* locked_indices;
 	void* index_buffer;
@@ -139,102 +139,89 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	int index_count;
 	int sample_index;
 	unsigned char* alpha_cell;
-	unsigned char (*visible)[8];
-	unsigned char (*alpha)[8];
+	unsigned char* visible_cell;
+	unsigned char* alpha;
 
 	sky = (unsigned char*) sky_handle;
 	if (sky == 0) {
 		return;
 	}
 	camera_matrix = (float*) (d3_ActiveCamera + 0x18c);
-	heading[0] = d3_UnitAxisVectors[0] * camera_matrix[0]
-		+ d3_UnitAxisVectors[1] * camera_matrix[4]
-		+ d3_UnitAxisVectors[2] * camera_matrix[8];
-	heading[1] = d3_UnitAxisVectors[0] * camera_matrix[1]
-		+ d3_UnitAxisVectors[1] * camera_matrix[5]
-		+ d3_UnitAxisVectors[2] * camera_matrix[9];
-	heading[2] = d3_UnitAxisVectors[0] * camera_matrix[2]
-		+ d3_UnitAxisVectors[1] * camera_matrix[6]
-		+ d3_UnitAxisVectors[2] * camera_matrix[10];
-	*(float*) (sky + 0x14) = (float) fmod(d3_SignedPlanarAngle((float*) d3_UnitAxisVectors, heading), 6.2831854820251465);
+	heading[0] = d3_UnitAxisVectors[0] * camera_matrix[0] + d3_UnitAxisVectors[1] * camera_matrix[4] +
+				 d3_UnitAxisVectors[2] * camera_matrix[8];
+	heading[1] = d3_UnitAxisVectors[0] * camera_matrix[1] + d3_UnitAxisVectors[1] * camera_matrix[5] +
+				 d3_UnitAxisVectors[2] * camera_matrix[9];
+	heading[2] = d3_UnitAxisVectors[0] * camera_matrix[2] + d3_UnitAxisVectors[1] * camera_matrix[6] +
+				 d3_UnitAxisVectors[2] * camera_matrix[10];
+	*(float*) (sky + 0x14) =
+		(float) fmod(d3_SignedPlanarAngle((float*) d3_UnitAxisVectors, heading), 6.2831854820251465);
 	*(unsigned int*) (sky + 0xc) = 0x30;
 	camera_matrix = (float*) (d3_ActiveCamera + 0x18c);
 	D3DXMatrixTranspose(matrix, camera_matrix);
-	corner_d[0] = d3_FrustumCornerRays[12] * matrix[0]
-		+ d3_FrustumCornerRays[13] * matrix[4]
-		+ d3_FrustumCornerRays[14] * matrix[8];
-	corner_d[1] = d3_FrustumCornerRays[12] * matrix[1]
-		+ d3_FrustumCornerRays[13] * matrix[5]
-		+ d3_FrustumCornerRays[14] * matrix[9];
-	corner_d[2] = d3_FrustumCornerRays[12] * matrix[2]
-		+ d3_FrustumCornerRays[13] * matrix[6]
-		+ d3_FrustumCornerRays[14] * matrix[10];
-	corner_c[0] = d3_FrustumCornerRays[8] * matrix[0]
-		+ d3_FrustumCornerRays[9] * matrix[4]
-		+ d3_FrustumCornerRays[10] * matrix[8];
-	corner_c[1] = d3_FrustumCornerRays[8] * matrix[1]
-		+ d3_FrustumCornerRays[9] * matrix[5]
-		+ d3_FrustumCornerRays[10] * matrix[9];
-	corner_c[2] = d3_FrustumCornerRays[8] * matrix[2]
-		+ d3_FrustumCornerRays[9] * matrix[6]
-		+ d3_FrustumCornerRays[10] * matrix[10];
-	corner_b[0] = d3_FrustumCornerRays[4] * matrix[0]
-		+ d3_FrustumCornerRays[5] * matrix[4]
-		+ d3_FrustumCornerRays[6] * matrix[8];
-	corner_b[1] = d3_FrustumCornerRays[4] * matrix[1]
-		+ d3_FrustumCornerRays[5] * matrix[5]
-		+ d3_FrustumCornerRays[6] * matrix[9];
-	corner_b[2] = d3_FrustumCornerRays[4] * matrix[2]
-		+ d3_FrustumCornerRays[5] * matrix[6]
-		+ d3_FrustumCornerRays[6] * matrix[10];
-	corner_a[0] = d3_FrustumCornerRays[0] * matrix[0]
-		+ d3_FrustumCornerRays[1] * matrix[4]
-		+ d3_FrustumCornerRays[2] * matrix[8];
-	corner_a[1] = d3_FrustumCornerRays[0] * matrix[1]
-		+ d3_FrustumCornerRays[1] * matrix[5]
-		+ d3_FrustumCornerRays[2] * matrix[9];
-	corner_a[2] = d3_FrustumCornerRays[0] * matrix[2]
-		+ d3_FrustumCornerRays[1] * matrix[6]
-		+ d3_FrustumCornerRays[2] * matrix[10];
-	directions = (float (*)[8][4]) (sky + 0x90);
-	visible = (unsigned char (*)[8]) (sky + 0x30);
-	alpha = (unsigned char (*)[8]) (sky + 0x60);
+	corner_d[0] = d3_FrustumCornerRays[12] * matrix[0] + d3_FrustumCornerRays[13] * matrix[4] +
+				  d3_FrustumCornerRays[14] * matrix[8];
+	corner_d[1] = d3_FrustumCornerRays[12] * matrix[1] + d3_FrustumCornerRays[13] * matrix[5] +
+				  d3_FrustumCornerRays[14] * matrix[9];
+	corner_d[2] = d3_FrustumCornerRays[12] * matrix[2] + d3_FrustumCornerRays[13] * matrix[6] +
+				  d3_FrustumCornerRays[14] * matrix[10];
+	corner_c[0] = d3_FrustumCornerRays[8] * matrix[0] + d3_FrustumCornerRays[9] * matrix[4] +
+				  d3_FrustumCornerRays[10] * matrix[8];
+	corner_c[1] = d3_FrustumCornerRays[8] * matrix[1] + d3_FrustumCornerRays[9] * matrix[5] +
+				  d3_FrustumCornerRays[10] * matrix[9];
+	corner_c[2] = d3_FrustumCornerRays[8] * matrix[2] + d3_FrustumCornerRays[9] * matrix[6] +
+				  d3_FrustumCornerRays[10] * matrix[10];
+	corner_b[0] =
+		d3_FrustumCornerRays[4] * matrix[0] + d3_FrustumCornerRays[5] * matrix[4] + d3_FrustumCornerRays[6] * matrix[8];
+	corner_b[1] =
+		d3_FrustumCornerRays[4] * matrix[1] + d3_FrustumCornerRays[5] * matrix[5] + d3_FrustumCornerRays[6] * matrix[9];
+	corner_b[2] = d3_FrustumCornerRays[4] * matrix[2] + d3_FrustumCornerRays[5] * matrix[6] +
+				  d3_FrustumCornerRays[6] * matrix[10];
+	corner_a[0] =
+		d3_FrustumCornerRays[0] * matrix[0] + d3_FrustumCornerRays[1] * matrix[4] + d3_FrustumCornerRays[2] * matrix[8];
+	corner_a[1] =
+		d3_FrustumCornerRays[0] * matrix[1] + d3_FrustumCornerRays[1] * matrix[5] + d3_FrustumCornerRays[2] * matrix[9];
+	corner_a[2] = d3_FrustumCornerRays[0] * matrix[2] + d3_FrustumCornerRays[1] * matrix[6] +
+				  d3_FrustumCornerRays[2] * matrix[10];
+	directions = (float*) (sky + 0x94);
+	visible_cell = sky + 0x30;
+	alpha = sky + 0x60;
 	for (row = 0; row < 6; row++) {
 		row_fraction = (float) row * 0.2f;
 		d3_LerpVec3(corner_d, corner_b, row_fraction, edge_db);
 		d3_LerpVec3(corner_c, corner_a, row_fraction, edge_ca);
 		for (column = 0; column < 8; column++) {
-			d3_LerpVec3(edge_db, edge_ca, (float) column * 0.14285715f, directions[row][column]);
-			d3_NormalizeVector(directions[row][column]);
-			visible[row][column] = directions[row][column][1] > *(float*) (sky + 0x18);
-			alpha_value = (directions[row][column][1] - *(float*) (sky + 0x1c)) * *(float*) (sky + 0x20);
-			if (!(0.0f > alpha_value) && 255.0f < alpha_value) {
-				alpha_value = 255.0f;
-			} else if (0.0f > alpha_value) {
+			d3_LerpVec3(edge_db, edge_ca, (float) column * 0.14285715f, directions - 1);
+			d3_NormalizeVector(directions - 1);
+			*visible_cell = directions[0] > *(float*) (sky + 0x18);
+			alpha_value = (directions[0] - *(float*) (sky + 0x1c)) * *(float*) (sky + 0x20);
+			if (!(0.0f > alpha_value)) {
+				if (255.0f < alpha_value) {
+					alpha_value = 255.0f;
+				}
+			}
+			else {
 				alpha_value = 0.0f;
 			}
-			alpha[row][column] = (unsigned char) alpha_value;
+			*alpha = (unsigned char) alpha_value;
+			directions += 4;
+			visible_cell++;
+			alpha++;
 		}
 	}
 	index_count = 0;
 	index_buffer = *(void**) (sky + 4);
 	buffer_vtable = *(void***) index_buffer;
-	((void (__stdcall*) (void*, unsigned int, unsigned int, void**, unsigned int)) buffer_vtable[11])(
-		index_buffer, 0, 0x1a4, &locked_indices, 0x2000);
+	((void(__stdcall*)(void*, unsigned int, unsigned int, void**, unsigned int)
+	) buffer_vtable[11])(index_buffer, 0, 0x1a4, &locked_indices, 0x2000);
 	indices = locked_indices;
+	alpha_cell = sky + 0x60;
+	sample_index = 0;
 	for (row = 0; row < 5; row++) {
-		alpha_cell = sky + 0x60 + row * 8;
-		for (column = 0; column < 7; column++, alpha_cell++) {
-			sample_index = column + row * 8;
-			if (sky[0x30 + sample_index]
-				&& sky[0x31 + sample_index]
-				&& sky[0x38 + sample_index]
-				&& sky[0x39 + sample_index]) {
+		for (column = 0; column < 7; column++, alpha_cell++, sample_index++) {
+			if (alpha_cell[-0x30] && sky[0x31 + sample_index] && sky[0x38 + sample_index] && sky[0x39 + sample_index]) {
 				/* Native code reuses visibility for the final alpha test. */
-				if (alpha_cell[0] > 0
-					|| sky[0x61 + sample_index] > 0
-					|| sky[0x68 + sample_index] > 0
-					|| sky[0x39 + sample_index] > 0) {
+				if (alpha_cell[0] > 0 || sky[0x61 + sample_index] > 0 || sky[0x68 + sample_index] > 0 ||
+					sky[0x39 + sample_index] > 0) {
 					indices[index_count] = (short) sample_index;
 					index_count++;
 					indices[index_count] = (short) (sample_index + 1);
@@ -253,7 +240,7 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	}
 	index_buffer = *(void**) (sky + 4);
 	buffer_vtable = *(void***) index_buffer;
-	((void (__stdcall*) (void*)) buffer_vtable[12])(index_buffer);
+	((void(__stdcall*)(void*)) buffer_vtable[12])(index_buffer);
 	*(int*) (sky + 0x10) = index_count;
 }
 #endif

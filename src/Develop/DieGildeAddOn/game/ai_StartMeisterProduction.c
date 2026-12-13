@@ -3,21 +3,21 @@
  * tries the current goods record, then walks the building table in random
  * order looking for a producer that can start.
  */
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
-#include <stdio.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <stdio.h>
+#include <string.h>
 typedef struct {
 	char pad0[0x16c];
-	int x16c;          /* +0x16c: shared building state */
+	int x16c; /* +0x16c: shared building state */
 	char pad170[0x1b4 - 0x170];
-	int f1b4;          /* +0x1b4: selection flags */
+	int f1b4; /* +0x1b4: selection flags */
 	int pad1b8;
 	unsigned short id; /* +0x1bc: current goods record id */
 } Bld;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/production_goods.h"
-
 
 typedef struct {
 	char pad0[0x1c];
@@ -26,21 +26,21 @@ typedef struct {
 } Craft;
 
 typedef struct {
-	int kind;          /* +0x00: request kind */
-	int bld;           /* +0x04: owning building */
-	int rec;           /* +0x08: building record */
-	int craft;         /* +0x0c: crafting slot */
-	int x10;           /* +0x10 */
-	int flags;         /* +0x14: flagged record count */
-	int count;         /* +0x18: scanned record count */
-	int x1c;           /* +0x1c */
-	int x20;           /* +0x20 */
-} Req; /* 0x24 */
+	int kind;  /* +0x00: request kind */
+	int bld;   /* +0x04: owning building */
+	int rec;   /* +0x08: building record */
+	int craft; /* +0x0c: crafting slot */
+	int x10;   /* +0x10 */
+	int flags; /* +0x14: flagged record count */
+	int count; /* +0x18: scanned record count */
+	int x1c;   /* +0x1c */
+	int x20;   /* +0x20 */
+} Req;         /* 0x24 */
 
-extern char* lpObjektePROT;  /* +0x41 stride goods records: type byte, name */
+extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 
 extern int ai_ResourceCount;        /* ware count */
-extern int ai_ProductionGoodsCount;        /* building count */
+extern int ai_ProductionGoodsCount; /* building count */
 extern int ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
@@ -127,8 +127,8 @@ void ai_StartMeisterProduction(Master47de* master)
 				continue;
 			}
 			if (ai_ProductionGoodsPlans[i].capacity <
-				(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT
-										  )[ai_ProductionGoodsPlans[i].goods_id])) +
+				(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*)
+														  lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id])) +
 										  0x36)) {
 				break;
 			}
@@ -158,8 +158,8 @@ void ai_StartMeisterProduction(Master47de* master)
 				continue;
 			}
 			if (ai_ProductionGoodsPlans[i].capacity <
-				(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT
-										  )[ai_ProductionGoodsPlans[i].goods_id])) +
+				(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*)
+														  lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id])) +
 										  0x36)) {
 				break;
 			}
@@ -330,7 +330,8 @@ done:
 			if (ai_ProductionGoodsPlans[i].flags & 8) {
 				for (j = 0; j < 4; j++) {
 					if (ai_ResourceRequests[ai_ProductionGoodsPlans[i].building_indices[j]].stock <
-						(int) *(unsigned short*) ((((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT
+						(int) *(unsigned short*) ((((char*) &(
+													  (OBJECT_PROTOTYPE*) lpObjektePROT
 												  )[ai_ProductionGoodsPlans[i].goods_id])) +
 												  0x26 + j * 2)) {
 						ai_ProductionGoodsPlans[i].flags = ai_ProductionGoodsPlans[i].flags & 0xfffffff7;

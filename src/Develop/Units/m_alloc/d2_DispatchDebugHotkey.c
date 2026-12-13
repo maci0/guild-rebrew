@@ -1,11 +1,10 @@
-#include "Develop/DieGildeAddOn/game/ch_queue.h"
-#include "Develop/client_types.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_04.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
+#include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/client_types.h"
 extern unsigned char io_LastKeyScancode;
 extern char str_empty[];
 extern char* d2_SelectedBuilding;
@@ -18,8 +17,8 @@ extern unsigned char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern int gm_ClientModeFlags;
 extern int g_774804;
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 
 void ch_QueuePlayAnimation(char*, char*, int);
 char* CreateAnimationEvent(char*, char*);

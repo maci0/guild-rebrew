@@ -154,11 +154,13 @@ int d2_RunChooseCityDialog(int unused, int network)
 	int result;
 	int highlight;
 	int prev;
+	int one;
 
 	result = 0;
 	obj = 0;
 	prev = 0;
 	highlight = -1;
+	one = 0;
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
 	d3_SelectSceneContext(0, 0);
@@ -167,7 +169,8 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
 	if (network == 0) {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B8, data.names);
-	} else {
+	}
+	else {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B0, data.names);
 	}
 	for (i = 0; i < count; i++) {
@@ -189,8 +192,13 @@ int d2_RunChooseCityDialog(int unused, int network)
 			idx = txt_FindEntryIndex(data.keybuf);
 			if (idx != -1) {
 				strcpy(data.langName, txt_TextEntries[idx]);
-			} else {
-				strcpy(data.langName, data.hdr + 5);
+			}
+			else {
+				idx = 0;
+				do {
+					data.langName[idx] = data.hdr[5 + idx];
+					idx++;
+				} while (data.langName[idx - 1] != 0);
 			}
 			sprintf(data.namebuf, str_stadt_s, data.hdr + 5);
 			strcpy(city, data.namebuf);
@@ -207,16 +215,20 @@ int d2_RunChooseCityDialog(int unused, int network)
 		dir[0] = 0.0f;
 		dir[1] = 0.0f;
 		dir[2] = 0.0f;
+		one = 1;
 		obj = d3_CreateSceneModelObject(0, pos, dir, (char*) CITY_HIGHLIGHT_MODEL);
 #if defined(REBREW_GOLD)
 		obj[0x211] |= 4;
 		obj[0x212] = (obj[0x212] & 0xf7) | 4;
-		((void (*)(char*))0x453270)(obj);
+		((void (*)(char*)) 0x453270)(obj);
 #else
 		obj[0x215] = obj[0x215] | 1;
 		obj[0x216] = (obj[0x216] & 0xfd) | 1;
 #endif
-		d3_ApplyObjectAnimation(obj, (char*) CITY_HIGHLIGHT_ANIMATION, 1);
+		d3_ApplyObjectAnimation(obj, (char*) CITY_HIGHLIGHT_ANIMATION, one);
+	}
+	else {
+		one = 1;
 	}
 	d3_SetObjectVisible(city, 0);
 	main_LoopFlags = 0x12d6;
@@ -224,13 +236,23 @@ int d2_RunChooseCityDialog(int unused, int network)
 	cut_WaitForScript(cut_PlayEventScript((char*) CITY_LEAVE_SCRIPT));
 	win1 = d2_LoadForm(0, 0, (char*) CITY_MAIN_FORM);
 	d2_CenterForm(win1, 3);
-	d2_PositionFormWindows(win1, 1);
+	d2_PositionFormWindows(win1, one);
 	d2_SetForm(win1, 0);
 	io_AppendText((char*) (0x1abb));
-	d3_SetViewport((float) d2_ViewportWidth, (float) d2_ScreenHeight, 0.0f, 0.0f, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, d2_ViewportWidth, d2_ScreenHeight);
+	d3_SetViewport(
+		(float) d2_ViewportWidth,
+		(float) d2_ScreenHeight,
+		0.0f,
+		0.0f,
+		d3_ViewportZNear,
+		d3_ViewportZFar,
+		d3_ProjectionDist,
+		d2_ViewportWidth,
+		d2_ScreenHeight
+	);
 	win2 = d2_LoadForm(0, 0, (char*) CITY_INFO_FORM);
 	d2_CenterForm(win2, 3);
-	d2_PositionFormWindows(win2, 1);
+	d2_PositionFormWindows(win2, one);
 	d2_SetForm(win2, 2);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, tmp_ids, 2, g_14b5e50, g_14b5e54);
 	ok_id = tmp_ids[0];
@@ -241,7 +263,8 @@ int d2_RunChooseCityDialog(int unused, int network)
 		d2_HoveredSceneObject = image;
 		if (io_LeftButtonClicked != 0) {
 			sv_ClickedObjekt = image;
-		} else if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
+		}
+		else if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (sv_ClickedObjekt != 0 && strncmp(sv_ClickedObjekt, (char*) CITY_OBJECT_PREFIX, 6) == 0) {
@@ -277,19 +300,20 @@ int d2_RunChooseCityDialog(int unused, int network)
 						d3_SetObjectVisible(sel, 0);
 						highlight = data.values[i];
 					}
-				} else if (data.cities[i] != 0) {
-					d3_SetObjectVisible(data.cities[i], 1);
+				}
+				else if (data.cities[i] != 0) {
+					d3_SetObjectVisible(data.cities[i], one);
 				}
 			}
 			prev = sel;
 		}
 		if (d2_DialogButtonAction == CITY_ACCEPT_ACTION) {
-			if (info_id == d2_CurrentElementId) {
+			if (d2_CurrentElementId == info_id) {
 				d2_SetFormVisibility(win2, 0);
 				d2_SetFormVisibility(win1, 0);
 				d2_RunChooseOpponentsDialog(highlight);
-				d2_SetFormVisibility(win2, 1);
-				d2_SetFormVisibility(win1, 1);
+				d2_SetFormVisibility(win2, one);
+				d2_SetFormVisibility(win1, one);
 				if (d2_DialogButtonAction != CITY_ACCEPT_ACTION) {
 					goto not_checked;
 				}
@@ -298,24 +322,25 @@ int d2_RunChooseCityDialog(int unused, int network)
 				goto accepted;
 			}
 		}
-not_checked:
+	not_checked:
 		if (io_LastKeyScancode != 0x1c) {
 			continue;
 		}
-accepted:
+	accepted:
 		d2_SetFormVisibility(win2, 0);
 		d2_SetFormVisibility(win1, 0);
 		if (network != 0) {
 			d2_DialogCloseRequested = 1;
 			result = 1;
-		} else {
+		}
+		else {
 			if (d2_RunChooseIntroMenu() != 0 && d2_RunChooseHistoryDialog() != 0) {
 				d2_DialogCloseRequested = 1;
 				result = 1;
-				d2_SetFormVisibility(win2, 1);
+				d2_SetFormVisibility(win2, one);
 			}
-			d2_SetFormVisibility(win2, 1);
-			d2_SetFormVisibility(win1, 1);
+			d2_SetFormVisibility(win2, one);
+			d2_SetFormVisibility(win1, one);
 		}
 	}
 	if (win2 != -1) {

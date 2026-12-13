@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/Units/d3/d3_object.h"
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
 extern int d2_CurrentWindowId;
 extern char d2_ProductionPanels[];
 #ifndef REBREW_GOLD
@@ -209,8 +209,8 @@ int d2_RunProductionTradeDialog(char* building)
 									break;
 								}
 								if (p[4]) {
-									((void (*)(char*, int, int, int)
-									) he_AssignActionSlot)(building, sv_SelectedBuilding, *p, found);
+									((void (*)(char*, int, int, int))
+										 he_AssignActionSlot)(building, sv_SelectedBuilding, *p, found);
 									*(char*) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].selected = 0;
 								}
 								p += 10;

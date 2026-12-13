@@ -128,6 +128,8 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	char* entry;
 	char* separator;
 	int i;
+	int j;
+	char c;
 
 	*(int*) 0xf8eee0 = 0;
 	OPEN_Z_ORDER = m_alloc(0xc00, (const char*) 0x5feabc);
@@ -160,8 +162,18 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 		return 0;
 	}
 	sprintf(path, (const char*) 0x5fea48, a3, a4);
-	strcpy((char*) 0xfa5f20, path);
-	strcpy(OPEN_SHAPE_ROOT, path);
+	i = 0;
+	do {
+		c = path[i];
+		((char*) 0xfa5f20)[i] = c;
+		i++;
+	} while (c);
+	i = 0;
+	do {
+		c = path[i];
+		OPEN_SHAPE_ROOT[i] = c;
+		i++;
+	} while (c);
 	separator = strrchr(OPEN_SHAPE_ROOT, '\\');
 	if (separator) {
 		separator[1] = 0;
@@ -190,9 +202,11 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	*(float*) 0x5fe708 = (float) a1 * *(const float*) 0x5ece38;
 	if (a1 == 0x320) {
 		*(unsigned char*) 0x6ed934 = 0;
-	} else if (a1 == 0x400) {
+	}
+	else if (a1 == 0x400) {
 		*(unsigned char*) 0x6ed934 = 1;
-	} else if (a1 == 0x480) {
+	}
+	else if (a1 == 0x480) {
 		*(unsigned char*) 0x6ed934 = 2;
 	}
 	*(int*) 0xf8eee0 = a0;
@@ -203,8 +217,8 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	*(int*) 0xf8f08c = OPEN_SCREEN_HEIGHT / 2;
 	*(int*) 0xf8f088 = OPEN_SCREEN_WIDTH / 2;
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[2] = OPEN_SCREEN_WIDTH;
+	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	OPEN_TEMP_SURFACE = (char*) gfx_CreateSurface(descriptor, 0xb);
 	if (OPEN_TEMP_SURFACE == 0) {
 		return 0;
@@ -217,16 +231,16 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[2] = OPEN_SCREEN_WIDTH;
+	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[10] = *(int*) 0x631208;
 	OPEN_MAIN_SURFACE = (char*) gfx_CreateSurface(descriptor, 4);
 	if (OPEN_MAIN_SURFACE == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[2] = OPEN_SCREEN_WIDTH;
+	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[10] = *(int*) 0x631210;
 	*(int*) 0x6ed928 = gfx_CreateSurface(descriptor, 6);
 	if (*(int*) 0x6ed928 == 0) {
@@ -252,9 +266,10 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	*(int*) 0x5fe74c = d2_FindResourceByName((const char*) 0x5fe998);
 	*(int*) 0x5fe750 = d2_FindResourceByName((const char*) 0x5fe988);
 	*(int*) 0x5fe754 = d2_FindResourceByName((const char*) 0x5fe978);
+	j = *(int*) 0x5fe754;
 	*(int*) 0x5fe758 = d2_FindResourceByName((const char*) 0x5fe968);
 	if (*(int*) 0x5fe758 == -1) {
-		*(int*) 0x5fe758 = *(int*) 0x5fe754 + 8;
+		*(int*) 0x5fe758 = j + 8;
 	}
 	return 1;
 #else
@@ -394,16 +409,19 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	}
 	shp_InitRenderState(0, 1);
 	for (i = 0; i < d2_ResourceCount; i++) {
-		if ((*(unsigned char*) (d2_FileObjTable + i * 0x54 + 0x44) & 1) && *(int*) (d2_FileObjTable + i * 0x54 + 0x38)) {
+		if ((*(unsigned char*) (d2_FileObjTable + i * 0x54 + 0x44) & 1) &&
+			*(int*) (d2_FileObjTable + i * 0x54 + 0x38)) {
 			d2_Show(i, 0);
 		}
 	}
 	d2_UiScale = (float) a1 * flt_0_00125;
 	if (a1 == 0x320) {
 		d2_ResourceResolutionTier = 0;
-	} else if (a1 == 0x400) {
+	}
+	else if (a1 == 0x400) {
 		d2_ResourceResolutionTier = 1;
-	} else if (a1 == 0x480) {
+	}
+	else if (a1 == 0x480) {
 		d2_ResourceResolutionTier = 2;
 	}
 	d2_ViewportWidth = a1;
@@ -418,7 +436,12 @@ int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 	d2_ScreenSurface = 0;
 	*(int*) (info + 4) = d3_ScreenWidth;
 	*(int*) (info + 8) = d3_ScreenHeight;
-	(*(void (__stdcall**) (void*, int, int, void*)) (*(char**) d3_Direct3DDevice8 + 0x40))(d3_Direct3DDevice8, 0, 0, info + 0x24);
+	(*(void(__stdcall**)(void*, int, int, void*))(*(char**) d3_Direct3DDevice8 + 0x40))(
+		d3_Direct3DDevice8,
+		0,
+		0,
+		info + 0x24
+	);
 	d2_ScreenSurface = d2_CreateSurface(info, 4);
 	if (!d2_ScreenSurface) {
 		return 0;

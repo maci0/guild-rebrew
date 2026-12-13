@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
-#include <string.h>
-#include <ctype.h>
 
+#include <ctype.h>
+#include <string.h>
 
 /*
  * io_Text: localized markup formatter. Native frame 0x3294, locals

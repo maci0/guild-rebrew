@@ -45,6 +45,7 @@ CMake runs the pinned tools through `unshare`, as configured in
 client links. On the first configure, `REBREW_PE_RUNNER` takes `REBREW_RUNNER` from the
 environment and defaults to `wibo`. To change an existing build, reconfigure
 with `-DREBREW_PE_RUNNER=<runner>`. GoldTL resources use `llvm-rc` and `llvm-cvtres` to produce a COFF object.
+Gold uses `llvm-mc` to bind native addresses without allocating storage.
 
 Server export generation and linking use the toolchain image’s Wine with
 the reference timestamps. The pinned Wibo uses the current clock. The raw

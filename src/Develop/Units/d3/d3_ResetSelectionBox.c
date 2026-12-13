@@ -48,7 +48,7 @@ void d3_UpdateSelectionBoxHighlights(void)
 		right = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
 		bottom = MAXV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
 		for (k = 0; k < 32; k++) {
-			character = ch_ContextCharacters[k];
+			character = **(char***) (ch_ContextCharacters + k);
 			if (character == 0 || character[8] == 0) {
 				continue;
 			}
@@ -70,9 +70,10 @@ void d3_UpdateSelectionBoxHighlights(void)
 			c.z = 0.0f;
 			v = **(D3_VERTEX80***) (owner + 0x1cc);
 			for (i = 0; i < 8; i++) {
-				c.x += v[i].x;
-				c.y += v[i].y;
-				c.z += v[i].z;
+				c.x += v->x;
+				c.y += v->y;
+				c.z += v->z;
+				v++;
 			}
 			c.x = (c.x * 0.125);
 			c.y = (c.y * 0.125);

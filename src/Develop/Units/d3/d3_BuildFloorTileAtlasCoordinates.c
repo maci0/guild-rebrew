@@ -7,7 +7,7 @@ extern float flt_1;
 /* ADDRESS: GOLD 0x0043f300 */
 void d3_BuildFloorTileAtlasCoordinates(float* output)
 {
-	float inset, extent;
+	float inset, extent, full_extent;
 	float x1, y1, scale1;
 	float x2, y2, scale2;
 	float x3, y3, scale3;
@@ -31,27 +31,27 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	out[2] = inset;
 	out[3] = inset;
 	out[0] = inset;
-	extent = extent + inset;
-	out[1] = extent;
-	out[4] = extent;
+	full_extent = extent + inset;
+	out[1] = full_extent;
+	out[4] = full_extent;
 	out[5] = inset;
-	out[6] = extent;
+	out[6] = full_extent;
 	out[7] = inset;
-	out[8] = extent;
+	out[8] = full_extent;
 	out[9] = extent;
 	out[10] = inset;
-	out[11] = extent;
+	out[11] = full_extent;
 	out[12] = inset;
 	out[13] = inset;
-	out[14] = extent;
+	out[14] = full_extent;
 	out[15] = extent;
 	out[16] = inset;
-	out[17] = extent;
+	out[17] = full_extent;
 	out[18] = inset;
 	out[19] = inset;
-	out[20] = extent;
+	out[20] = full_extent;
 	out[21] = inset;
-	out[22] = extent;
+	out[22] = full_extent;
 	out[23] = extent;
 
 	out = output + 32;

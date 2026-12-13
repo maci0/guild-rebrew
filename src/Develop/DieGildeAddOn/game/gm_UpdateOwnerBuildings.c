@@ -1,21 +1,21 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern unsigned char* lpGebaeudeINST;
 extern unsigned short* gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
-extern void (__stdcall* imp_Sleep)(unsigned int);
+extern void(__stdcall* imp_Sleep)(unsigned int);
 
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_AppendCommandSyncField(int, int, int, void*);
@@ -305,8 +305,10 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 								}
 								delta = -b1;
 							}
-							else if (p->f_3d > 100 &&
-									 gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
+							else if (
+								p->f_3d > 100 &&
+								gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100
+							) {
 								b1 = (p->f_3d - 100) / 3;
 								delta = b1 < 1 ? 1 : b1;
 							}
@@ -318,8 +320,10 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 								}
 								delta = (delta + b1);
 							}
-							else if (p->f_41 > 100 &&
-									 gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
+							else if (
+								p->f_41 > 100 &&
+								gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100
+							) {
 								b1 = (100 - p->f_41) / 5;
 								if (b1 < 1) {
 									b1 = 1;

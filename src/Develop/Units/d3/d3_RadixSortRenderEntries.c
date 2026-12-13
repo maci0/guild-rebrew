@@ -8,8 +8,9 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	unsigned char* base_ptr;
 	unsigned int* hist_ptr;
 	volatile unsigned int size;
-	unsigned char index;
-	int counter;
+	unsigned int index;
+	unsigned int offset;
+	unsigned int counter;
 
 	if (count <= 1) {
 		return;
@@ -19,77 +20,73 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfe75c0;
 
 	size = 0x400;
-	memset((unsigned char*) 0xfc29c0, 0, size);
+	hist_ptr = (unsigned int*) 0xfc29c0;
+	memset(hist_ptr, 0, size);
 
 	size = 0;
 	counter = count;
 	src_ptr = *(unsigned char**) 0xfe73c0 + size;
+	index = 0;
 	do {
-		index = *src_ptr;
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		++*hist_ptr;
+		offset = *src_ptr;
+		((unsigned int*) 0xfc29c0)[offset]++;
 		src_ptr += 8;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
 	counter = 255;
 	hist_ptr = (unsigned int*) 0xfc29c0;
 	do {
-		*(hist_ptr + 1) += *hist_ptr;
+		hist_ptr[1] += hist_ptr[0];
 		hist_ptr++;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
-	counter = count - 1;
+	index = count - 1;
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + size;
 	destination = *(unsigned char**) 0xfc50c8;
 	do {
-		index = src_ptr[counter * 8];
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		--*hist_ptr;
-		*(unsigned int*) (destination + *hist_ptr * 8) = *(unsigned int*) (base_ptr + counter * 8);
-		*(unsigned int*) (destination + *hist_ptr * 8 + 4) = *(unsigned int*) (base_ptr + counter * 8 + 4);
-		--counter;
-	} while (counter >= 0);
+		offset = *src_ptr;
+		offset = --((unsigned int*) 0xfc29c0)[offset];
+		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
+		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
+		src_ptr += 0;
+	} while ((int) --index >= 0);
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfe75c0;
 	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfc2de0;
 
 	size = 0x400;
-	memset((unsigned char*) 0xfc29c0, 0, size);
+	hist_ptr = (unsigned int*) 0xfc29c0;
+	memset(hist_ptr, 0, size);
 
 	size = 1;
 	counter = count;
 	src_ptr = *(unsigned char**) 0xfe73c0 + size;
+	index = 0;
 	do {
-		index = *src_ptr;
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		++*hist_ptr;
+		offset = *src_ptr;
+		((unsigned int*) 0xfc29c0)[offset]++;
 		src_ptr += 8;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
 	counter = 255;
 	hist_ptr = (unsigned int*) 0xfc29c0;
 	do {
-		*(hist_ptr + 1) += *hist_ptr;
+		hist_ptr[1] += hist_ptr[0];
 		hist_ptr++;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
-	counter = count - 1;
+	index = count - 1;
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + size;
 	destination = *(unsigned char**) 0xfc50c8;
 	do {
-		index = src_ptr[counter * 8 + 1];
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		--*hist_ptr;
-		*(unsigned int*) (destination + *hist_ptr * 8) = *(unsigned int*) (base_ptr + counter * 8);
-		*(unsigned int*) (destination + *hist_ptr * 8 + 4) = *(unsigned int*) (base_ptr + counter * 8 + 4);
-		--counter;
-	} while (counter >= 0);
+		offset = *src_ptr;
+		offset = --((unsigned int*) 0xfc29c0)[offset];
+		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
+		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
+		src_ptr += 0;
+	} while ((int) --index >= 0);
 
 	if (short_keys) {
 		return;
@@ -98,76 +95,72 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfc2de0;
 	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfe75c0;
 
-	*(volatile unsigned int*) &short_keys = 0x400;
-	memset((unsigned char*) 0xfc29c0, 0, *(volatile unsigned int*) &short_keys);
+	size = 0x400;
+	hist_ptr = (unsigned int*) 0xfc29c0;
+	memset(hist_ptr, 0, size);
 
 	*(volatile unsigned int*) &short_keys = 2;
 	counter = count;
-	src_ptr = *(unsigned char**) 0xfe73c0 + *(volatile unsigned int*) &short_keys;
+	src_ptr = *(unsigned char**) 0xfe73c0 + size;
+	index = 0;
 	do {
-		index = *src_ptr;
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		++*hist_ptr;
+		offset = *src_ptr;
+		((unsigned int*) 0xfc29c0)[offset]++;
 		src_ptr += 8;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
 	counter = 255;
 	hist_ptr = (unsigned int*) 0xfc29c0;
 	do {
-		*(hist_ptr + 1) += *hist_ptr;
+		hist_ptr[1] += hist_ptr[0];
 		hist_ptr++;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
-	counter = count - 1;
+	index = count - 1;
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + *(volatile unsigned int*) &short_keys;
 	destination = *(unsigned char**) 0xfc50c8;
 	do {
-		index = src_ptr[counter * 8 + 2];
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		--*hist_ptr;
-		*(unsigned int*) (destination + *hist_ptr * 8) = *(unsigned int*) (base_ptr + counter * 8);
-		*(unsigned int*) (destination + *hist_ptr * 8 + 4) = *(unsigned int*) (base_ptr + counter * 8 + 4);
-		--counter;
-	} while (counter >= 0);
+		offset = *src_ptr;
+		offset = --((unsigned int*) 0xfc29c0)[offset];
+		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
+		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
+		src_ptr += 0;
+	} while ((int) --index >= 0);
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfe75c0;
 	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfc2de0;
 
-	*(volatile unsigned int*) &short_keys = 0x400;
-	memset((unsigned char*) 0xfc29c0, 0, *(volatile unsigned int*) &short_keys);
+	size = 0x400;
+	hist_ptr = (unsigned int*) 0xfc29c0;
+	memset(hist_ptr, 0, size);
 
 	*(volatile unsigned int*) &short_keys = 3;
 	counter = count;
-	src_ptr = *(unsigned char**) 0xfe73c0 + *(volatile unsigned int*) &short_keys;
+	src_ptr = *(unsigned char**) 0xfe73c0 + size;
+	index = 0;
 	do {
-		index = *src_ptr;
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		++*hist_ptr;
+		offset = *src_ptr;
+		((unsigned int*) 0xfc29c0)[offset]++;
 		src_ptr += 8;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
 	counter = 255;
 	hist_ptr = (unsigned int*) 0xfc29c0;
 	do {
-		*(hist_ptr + 1) += *hist_ptr;
+		hist_ptr[1] += hist_ptr[0];
 		hist_ptr++;
-		--counter;
-	} while (counter != 0);
+	} while (--counter != 0);
 
-	counter = count - 1;
+	index = count - 1;
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + *(volatile unsigned int*) &short_keys;
 	destination = *(unsigned char**) 0xfc50c8;
 	do {
-		index = src_ptr[counter * 8 + 3];
-		hist_ptr = (unsigned int*) 0xfc29c0 + index;
-		--*hist_ptr;
-		*(unsigned int*) (destination + *hist_ptr * 8) = *(unsigned int*) (base_ptr + counter * 8);
-		*(unsigned int*) (destination + *hist_ptr * 8 + 4) = *(unsigned int*) (base_ptr + counter * 8 + 4);
-		--counter;
-	} while (counter >= 0);
+		offset = *src_ptr;
+		offset = --((unsigned int*) 0xfc29c0)[offset];
+		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
+		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
+		src_ptr += 0;
+	} while ((int) --index >= 0);
 }

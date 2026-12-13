@@ -17,29 +17,31 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 {
 	int value;
 	int capValue;
-	int row;
-	int left;
-	int width;
+	char capped;
+	char mark;
 	int lastX;
-	int lastWidth;
-	char* lastGrid;
+	int row;
+	int difference;
+	int width;
+	int left;
+	int step;
+	int testY;
 	int span;
 	int remaining;
 	int rowOffset;
-	int testY;
 	int growth;
 	int x;
 	int k;
-	int difference;
 	int adjustment;
+	int carry;
 	unsigned int height;
-	unsigned int step;
-	unsigned int carry;
-	unsigned __int64 sum;
+	unsigned int stepU;
+	int rawLeft;
 	unsigned char* destination;
 	int gridStep;
-	char mark;
-	char capped;
+	int lastWidth;
+	char* lastGrid;
+	__int64 sum;
 
 	value = 0;
 	capValue = 0;
@@ -58,7 +60,8 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	goto L_60;
 L_5d:
 L_60:
-	left = ADD32(D3_RASTER_LEFT_X, 0xffff) >> 16;
+	rawLeft = D3_RASTER_LEFT_X;
+	left = ADD32(rawLeft, 0xffff) >> 16;
 	width = SUB32(ADD32(RIGHT_X, 0xffff) >> 16, left);
 	ROW_WIDTH = width;
 	if (0 >= width) {
@@ -70,14 +73,19 @@ L_60:
 	if (!(flags & 2)) {
 		goto L_100;
 	}
-	difference = SUB32((int) ((unsigned int) left << 16), D3_RASTER_LEFT_X);
+	difference = SUB32((int) ((unsigned int) left << 16), rawLeft);
 	height = (unsigned int) ADD32(D3_RASTER_LEFT_Z, (int) (((__int64) difference * HEIGHT_STEP) >> 16));
-	step = (unsigned int) HEIGHT_STEP;
+	stepU = (unsigned int) HEIGHT_STEP;
 	destination = HEIGHTS + left;
-	for (k = width; k != 0; k--) {
-		*destination++ = (unsigned char) (height >> 16);
-		height += step;
-	}
+	height = (height << 16) | (height >> 16);
+	stepU = (stepU << 16) | (stepU >> 16);
+	k = width;
+	do {
+		*destination = (unsigned char) height;
+		height += stepU;
+		destination++;
+		k--;
+	} while (k != 0);
 L_100:
 	if (!mark) {
 		goto L_21c;
@@ -87,7 +95,7 @@ L_100:
 	}
 	span = ADD32(ROW_WIDTH, RADIUS * 2);
 	x = SUB32(left, RADIUS);
-	x = x < 1 ? 0 : x;
+	x = x <= 0 ? 0 : x;
 	remaining = SUB32(stride, left);
 	span = span < remaining ? span : remaining;
 	d3_FillVertexRecordValues(capValue, span, (int*) (GRID + x * 0x1c));
@@ -96,23 +104,28 @@ L_100:
 	}
 	rowOffset = RADIUS * stride;
 	testY = ADD32(SUB32(row, RADIUS), startY);
-	for (k = RADIUS; k > 0; k--, testY++, rowOffset -= stride) {
-		if (testY <= 0) {
-			goto L_1e5;
-		}
-		growth = RADIUS - k;
-		x = left - growth;
-		x = x < 1 ? 0 : x;
-		span = ROW_WIDTH + growth * 2;
-		span = span < remaining ? span : remaining;
-		d3_FillVertexRecordValues(capValue, span, (int*) (GRID + (x - rowOffset) * 0x1c));
-	L_1e5:;
+	k = RADIUS;
+	if (k > 0) {
+		do {
+			if (testY > 0) {
+				growth = RADIUS - k;
+				x = left - growth;
+				x = x <= 0 ? 0 : x;
+				span = ROW_WIDTH + growth * 2;
+				span = span < remaining ? span : remaining;
+				d3_FillVertexRecordValues(capValue, span, (int*) (GRID + (x - rowOffset) * 0x1c));
+			}
+		L_1e5:
+			k--;
+			testY++;
+			rowOffset -= stride;
+		} while (k > 0);
 	}
 L_1f0:
 	capped = 1;
 L_1f4:;
 L_1f9:
-	d3_FillVertexRecordValues(value, ROW_WIDTH, (int*) (GRID + left * 0x1c));
+	d3_FillVertexRecordValues(value, width, (int*) (GRID + left * 0x1c));
 L_21c:
 	RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
 	D3_RASTER_LEFT_X = ADD32(D3_RASTER_LEFT_X, *(int*) 0xfc2de4);
@@ -135,19 +148,19 @@ L_321:
 	}
 	testY = RADIUS + rows + startY;
 	rowOffset = RADIUS * stride;
-	for (k = RADIUS; k > 0; k--, testY--, rowOffset -= stride) {
-		if (testY > stride) {
-			goto L_316;
+	k = RADIUS;
+	do {
+		if (testY <= stride) {
+			growth = RADIUS - k;
+			x = lastX - growth;
+			x = x <= 0 ? 0 : x;
+			span = lastWidth + growth * 2;
+			remaining = span < SUB32(stride, lastX) ? span : SUB32(stride, lastX);
+			d3_FillVertexRecordValues(capValue, remaining, (int*) (lastGrid + (x + rowOffset) * 0x1c));
 		}
-		growth = RADIUS - k;
-		x = lastX - growth;
-		x = x < 1 ? 0 : x;
-		span = lastWidth + growth * 2;
-		remaining = stride - lastX;
-		if (span < remaining) {
-			remaining = span;
-		}
-		d3_FillVertexRecordValues(capValue, remaining, (int*) (lastGrid + (x + rowOffset) * 0x1c));
-	L_316:;
-	}
+	L_316:
+		k--;
+		testY--;
+		rowOffset -= stride;
+	} while (k > 0);
 }

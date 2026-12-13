@@ -172,9 +172,14 @@ int d2_RunParentProfessionSelection(void)
 	d2_SuppressOverlay = (int) obj2;
 	if (main_RunFrameLoop((int) d2_RunParentProfessionSelection, 0x12d6) != 0) {
 		do {
-			if (flag) {
-				for (i = 4; i < 6; i++) {
-					if (*(int*) (PARENT_PROFESSION_SLOTS + i * 4) == -1) {
+			if (flag != (int) obj2) {
+				i = 4;
+				for (;;) {
+					if (((int*) PARENT_PROFESSION_SLOTS)[i] == -1) {
+						break;
+					}
+					i++;
+					if (i >= 6) {
 						break;
 					}
 				}
@@ -205,10 +210,10 @@ int d2_RunParentProfessionSelection(void)
 				}
 				flag = 0;
 			}
-			if (io_RightButtonReleased != 0) {
+			if (io_RightButtonReleased != (int) obj2) {
 				d2_DialogCloseRequested = 1;
 			}
-			if (sv_ClickedObjekt != 0) {
+			if (sv_ClickedObjekt != (int) obj2) {
 				obj2 = (Figure*) *(int*) (sv_ClickedObjekt + 0x204);
 				if (obj2 != 0) {
 					if (obj2->slot == -1) {
@@ -288,31 +293,31 @@ int d2_RunParentProfessionSelection(void)
 			}
 		}
 	}
-	if (nnMann != 0) {
+	if (nnMann != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) nnMann);
 	}
-	if (nnFrau != 0) {
+	if (nnFrau != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) nnFrau);
 	}
-	if (hwMann != 0) {
+	if (hwMann != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) hwMann);
 	}
-	if (hwFrau != 0) {
+	if (hwFrau != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) hwFrau);
 	}
-	if (kampfMann != 0) {
+	if (kampfMann != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) kampfMann);
 	}
-	if (vhMann != 0) {
+	if (vhMann != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) vhMann);
 	}
-	if (vhFrau != 0) {
+	if (vhFrau != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) vhFrau);
 	}
-	if (rhFrau != 0) {
+	if (rhFrau != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) rhFrau);
 	}
-	if (rhMann != 0) {
+	if (rhMann != (Figure*) obj2) {
 		ch_DestroyCharacter((char*) rhMann);
 	}
 	if (obj != -1) {

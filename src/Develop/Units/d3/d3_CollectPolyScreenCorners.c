@@ -139,8 +139,7 @@ char d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 }
 
 #include <math.h>
-char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int,
-    char (*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
 
 /* Inferred: recover a texture's coordinates at a screen point from its four corners. */
 /* ADDRESS: GOLD 0x00448e60 */
@@ -199,8 +198,8 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	float d[3];
 	float inter[3];
 	float c[3];
-	float coefficientA;
-	float coefficientB;
+	volatile float coefficientA;
+	volatile float coefficientB;
 	int i;
 	int j;
 	int low;
@@ -213,11 +212,15 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 		return 0;
 	}
 
+	corners.tl_y = *(int*) 0x1463594 - 1;
 	corners.target_tex = texture;
-	corners.tl_x = corners.bl_x = *(int*) 0x1463598 - 1;
-	corners.tl_y = corners.tr_y = *(int*) 0x1463594 - 1;
-	corners.tr_x = corners.br_x = 0;
-	corners.bl_y = corners.br_y = 0;
+	corners.tl_x = *(int*) 0x1463598 - 1;
+	corners.bl_x = corners.tl_x;
+	corners.tr_y = corners.tl_y;
+	corners.tr_x = 0;
+	corners.bl_y = 0;
+	corners.br_x = 0;
+	corners.br_y = 0;
 	corners.found = 0;
 
 	d3_VisitSceneObjectsUntilStopped(
@@ -271,7 +274,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 			maxSum = sum;
 			high = i;
 		}
-		if (minSum > sum) {
+		if (sum < minSum) {
 			minSum = sum;
 			low = i;
 		}
@@ -321,9 +324,10 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	c[2] = p[2] - inter[2];
 
 	coefficientB = (c[0] * a[1] - c[1] * a[0]) / (crossXY2 - crossXY1);
-	c[0] += b[0] * -coefficientB;
-	c[1] += b[1] * -coefficientB;
-	c[2] += b[2] * -coefficientB;
+	ex = -coefficientB;
+	c[0] = c[0] + b[0] * ex;
+	c[1] = c[1] + b[1] * ex;
+	c[2] = c[2] + b[2] * ex;
 
 	coefficientA = ((c[2] / a[2] + c[1] / a[1]) + c[0] / a[0]) * *(float*) 0x5eb948;
 
@@ -348,20 +352,21 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 			return 0;
 		}
 
-		distance = (((n[2] * p[2] + n[1] * p[1]) + n[0] * p[0]) + ((n[2] + n[1]) + n[0]) * *(float*) 0x5eb788) /
-				   ((n[2] * d[2] + n[1] * d[1]) + n[0] * d[0]);
+		distance2 = (((n[2] * p[2] + n[1] * p[1]) + n[0] * p[0]) + ((n[2] + n[1]) + n[0]) * *(float*) 0x5eb788) /
+					((n[2] * d[2] + n[1] * d[1]) + n[0] * d[0]);
 
-		inter[0] = distance * d[0];
-		inter[1] = distance * d[1];
-		inter[2] = distance * d[2];
+		inter[0] = distance2 * d[0];
+		inter[1] = distance2 * d[1];
+		inter[2] = distance2 * d[2];
 		c[0] = p[0] - inter[0];
 		c[1] = p[1] - inter[1];
 		c[2] = p[2] - inter[2];
 
 		coefficientB = (c[0] * a[1] - c[1] * a[0]) / (crossXY4 - crossXY3);
-		c[0] += b[0] * -coefficientB;
-		c[1] += b[1] * -coefficientB;
-		c[2] += b[2] * -coefficientB;
+		ex = -coefficientB;
+		c[0] = c[0] + b[0] * ex;
+		c[1] = c[1] + b[1] * ex;
+		c[2] = c[2] + b[2] * ex;
 
 		coefficientA = ((c[2] / a[2] + c[1] / a[1]) + c[0] / a[0]) * *(float*) 0x5eb948;
 

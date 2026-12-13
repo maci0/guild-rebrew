@@ -1,24 +1,24 @@
-#include <math.h>
-
 #include "Develop/Units/d3/d3_floor_cell.h"
+
+#include <math.h>
 typedef struct IDev IDev;
 /* SIZE 0x158 */
 typedef struct IDevVtbl {
 	void* s0[11];
-	long (__stdcall* Lock)(IDev*, int, int, void**, int);
-	long (__stdcall* Unlock)(IDev*);
+	long(__stdcall* Lock)(IDev*, int, int, void**, int);
+	long(__stdcall* Unlock)(IDev*);
 	void* s1[37];
-	long (__stdcall* f_c8)(IDev*, int, int);
+	long(__stdcall* f_c8)(IDev*, int, int);
 	void* s2[10];
-	long (__stdcall* f_f4)(IDev*, int, int);
+	long(__stdcall* f_f4)(IDev*, int, int);
 	void* s3[9];
-	long (__stdcall* f_11c)(IDev*, int, int, int, int, int);
+	long(__stdcall* f_11c)(IDev*, int, int, int, int, int);
 	void* s4[4];
-	long (__stdcall* f_130)(IDev*, int);
+	long(__stdcall* f_130)(IDev*, int);
 	void* s5[6];
-	long (__stdcall* f_14c)(IDev*, int, void*, int);
+	long(__stdcall* f_14c)(IDev*, int, void*, int);
 	void* s6[1];
-	long (__stdcall* f_154)(IDev*, void*, int);
+	long(__stdcall* f_154)(IDev*, void*, int);
 } IDevVtbl;
 
 struct IDev {
@@ -119,6 +119,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	mask = *(int*) (m + 0xc);
 	bmp = *(char**) (m + 0x18);
 	stride = *(int*) m;
+	d = 0.5f - (float) fabs(*(float*) ADDR_662D48 * v[2] + *(float*) ADDR_662D44 * v[1] + *(float*) ADDR_662D40 * v[0]);
 	((IDev*) c->f_1a4)->v->Lock(c->f_1a4, 0, 0, (void**) &o, 0x2000);
 	map = c->f_1b8;
 	e = (int*) map + 1;

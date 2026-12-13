@@ -118,7 +118,7 @@ void d3_DestroySunRayObject(char*);
 /* ADDRESS: GOLDDE 0x00416660 */
 void d3_UpdateSunRays(char* obj)
 {
-	float vec[3];
+	float vec[4];
 	float x;
 	float result;
 	float a;
@@ -143,8 +143,8 @@ void d3_UpdateSunRays(char* obj)
 		if (light != 0) {
 			a = light->f_88.f32 - *(float*) (obj + 0x88);
 			if (fabs(a) >= 0.01) {
-				pos[1] = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
 				pos[0] = 0.0f;
+				pos[1] = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
 				pos[2] = 0.0f;
 				d3_SetObjectRotation(obj, pos);
 			}
@@ -152,15 +152,14 @@ void d3_UpdateSunRays(char* obj)
 	}
 	{
 		char* camera;
+		float v;
 		camera = d3_ActiveCamera;
 		a = fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), dbl_two_pi);
 		if (a < flt_0_0) {
 			a += 6.2831855f;
 		}
-		a = fmod(a, dbl_two_pi);
-		if (a > flt_pi) {
-			a = flt_pi - (a - flt_pi);
-		}
+		v = fmod(a, dbl_two_pi);
+		a = v > flt_pi ? flt_pi - (v - flt_pi) : v;
 		x = d3_Smoothstep(1.0995574f, 3.1415927f, a);
 		a = fmod(*(float*) (camera + 0x84), dbl_two_pi);
 		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, dbl_two_pi));
@@ -170,7 +169,8 @@ void d3_UpdateSunRays(char* obj)
 		if (a >= dbl_1_0) {
 			SonnenstrahlenAktiv = 0;
 		}
-	} else if (SonnenstrahlenAktiv == -1) {
+	}
+	else if (SonnenstrahlenAktiv == -1) {
 		a = flt_1 - (float) (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
 		if (a <= 0.0) {
 			SonnenstrahlenAktiv = 0;
@@ -178,7 +178,8 @@ void d3_UpdateSunRays(char* obj)
 			SonnenstrahlenObjekt = 0;
 			return;
 		}
-	} else {
+	}
+	else {
 		a = flt_1;
 	}
 	{

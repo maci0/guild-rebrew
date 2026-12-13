@@ -20,8 +20,8 @@ extern int g_14b731c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 extern int txt_LabelCount;
-#include "txt_text_buffer.h"
 #include "Develop/Units/vfs/vfs.h"
+#include "txt_text_buffer.h"
 
 char* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
@@ -35,26 +35,26 @@ int fputs(char* s, FILE* f);
 char* strncat(char* dst, char* src, int n);
 
 /* Native Gold text storage and helper entry views; no storage allocated here. */
-#define txt_ResourceOutputDir ((char *)0xfe7c40)
-#define txt_TextSourceDir ((char *)0xfe7d40)
-#define txt_HeaderFileName ((char *)0x12c9e80)
-#define g_13350d0 ((char *)0x12c9f50)
-#define txt_TextRecords ((char (*)[0x50])0xfe7e40)
-#define txt_LabelNames ((char (*)[0x50])0x1161e80)
-#define txt_FullLabelNames ((char (*)[0x50])0x12c9fa0)
-#define txt_LabelEntryIndices ((int *)0x144c1e0)
-#define g_14b731c ((int *)0x144c1dc)
-#define txt_LabelDepths ((unsigned char *)0x14359c0)
-#define txt_LabelCount (*(int *)0x6333bc)
-#define txt_TextBufferSize (*(int *)0x6333c4)
-#define txt_EntryVariantKinds ((int *)0x114fe60)
-#define hst_CommandlineErrorFlag (*(int *)0xfe7c20)
-#define txt_EntryCount (*(int *)0x6333b8)
-#define txt_TextBuffer (*(char **)0x6333c0)
-#define txt_TextBanks ((char (*)[0x74])0x1431fc0)
-#define txt_ParseTextVariants ((int (*)(char *, int))0x42c4b0)
-#define txt_ParseRandomText ((void (*)(char *))0x42c950)
-#define itoa ((char *(*)(int, char *, int))0x5e5814)
+#define txt_ResourceOutputDir ((char*) 0xfe7c40)
+#define txt_TextSourceDir ((char*) 0xfe7d40)
+#define txt_HeaderFileName ((char*) 0x12c9e80)
+#define g_13350d0 ((char*) 0x12c9f50)
+#define txt_TextRecords ((char (*)[0x50]) 0xfe7e40)
+#define txt_LabelNames ((char (*)[0x50]) 0x1161e80)
+#define txt_FullLabelNames ((char (*)[0x50]) 0x12c9fa0)
+#define txt_LabelEntryIndices ((int*) 0x144c1e0)
+#define g_14b731c ((int*) 0x144c1dc)
+#define txt_LabelDepths ((unsigned char*) 0x14359c0)
+#define txt_LabelCount (*(int*) 0x6333bc)
+#define txt_TextBufferSize (*(int*) 0x6333c4)
+#define txt_EntryVariantKinds ((int*) 0x114fe60)
+#define hst_CommandlineErrorFlag (*(int*) 0xfe7c20)
+#define txt_EntryCount (*(int*) 0x6333b8)
+#define txt_TextBuffer (*(char**) 0x6333c0)
+#define txt_TextBanks ((char (*)[0x74]) 0x1431fc0)
+#define txt_ParseTextVariants ((int (*)(char*, int)) 0x42c4b0)
+#define txt_ParseRandomText ((void (*)(char*)) 0x42c950)
+#define itoa ((char* (*)(int, char*, int) ) 0x5e5814)
 
 /* Reads the stdio EOF flag at FILE+0xc. */
 #define STREAM_FLAG(f) (*(int*) ((char*) (f) + 0xc))
@@ -323,8 +323,8 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					}
 					txt_LabelEntryIndices[v18] = txt_EntryCount;
 					v44 = v10;
-					while ((unsigned int) v44 < strlen(line) && line[v44] != 0xa && line[v44] != 0x20 && line[v44] != 9
-					) {
+					while ((unsigned int) v44 < strlen(line) && line[v44] != 0xa && line[v44] != 0x20 &&
+						   line[v44] != 9) {
 						v44++;
 					}
 					memset((char*) txt_LabelNames + v50, 0, 0x50);

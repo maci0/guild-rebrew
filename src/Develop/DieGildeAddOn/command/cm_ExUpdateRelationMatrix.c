@@ -38,65 +38,90 @@ int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 	if (kind == 4) {
 		mode = (unsigned int) t[9] <= 0 ? 0 : (unsigned int) t[9] >= 4 ? 4 : t[9];
 		if (mode <= 0) {
-			hi = 0x64; lo = -0x4b; hiadd = -5; loadd = 0xb;
-		} else if (mode == 4) {
-			hi = 0x28; lo = -0x73; hiadd = -0x14; loadd = 3;
-		} else if (mode == 3) {
-			hi = 0x37; lo = -0x69; hiadd = -0x10; loadd = 5;
-		} else if (mode == 2) {
-			hi = 0x46; lo = -0x5f; hiadd = -0xc; loadd = 7;
-		} else if (mode == 1) {
-			hi = 0x55; lo = -0x55; hiadd = -8; loadd = 9;
-		} else {
-			hi = 0x64; lo = -0x4b; hiadd = -5; loadd = 0xb;
+			hi = 0x64;
+			lo = -0x4b;
+			hiadd = -5;
+			loadd = 0xb;
+		}
+		else if (mode == 4) {
+			hi = 0x28;
+			lo = -0x73;
+			hiadd = -0x14;
+			loadd = 3;
+		}
+		else if (mode == 3) {
+			hi = 0x37;
+			lo = -0x69;
+			hiadd = -0x10;
+			loadd = 5;
+		}
+		else if (mode == 2) {
+			hi = 0x46;
+			lo = -0x5f;
+			hiadd = -0xc;
+			loadd = 7;
+		}
+		else if (mode == 1) {
+			hi = 0x55;
+			lo = -0x55;
+			hiadd = -8;
+			loadd = 9;
+		}
+		else {
+			hi = 0x64;
+			lo = -0x4b;
+			hiadd = -5;
+			loadd = 0xb;
 		}
 		for (i = 0; i < 0x300; i++) {
 			for (j = 0; j < 0x300; j++) {
 				v = (signed char) gm_EntityRelationMatrix[i][j];
-				if (i != j && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff &&
-				    ((ENTITY_RECORD*)gm_EntitySlotTable)[j].entity_index != 0xffff) {
+				if (i != j && ((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+					((ENTITY_RECORD*) gm_EntitySlotTable)[j].entity_index != 0xffff) {
 					if (v > hi) {
 						v += hiadd;
-					} else if (v < lo) {
+					}
+					else if (v < lo) {
 						v += loadd;
 					}
-					if (v > -0x7f) {
-					if (v >= 0x7f) {
+					if (v <= -0x7f) {
+						v = -0x7f;
+					}
+					else if (v >= 0x7f) {
 						v = 0x7f;
 					}
-				} else {
-					v = -0x7f;
-				}
 					gm_EntityRelationMatrix[i][j] = (signed char) v;
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		for (idx4 = 0; idx4 < 0x300; idx4++) {
-			if (((ENTITY_RECORD*)gm_EntitySlotTable)[idx4].entity_id == idx5) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[idx4].entity_id == idx5) {
 				break;
 			}
 		}
-		if (idx4 >= 0x300 || ((ENTITY_RECORD*)gm_EntitySlotTable)[idx4].entity_index == 0xffff) {
+		if (idx4 >= 0x300 || ((ENTITY_RECORD*) gm_EntitySlotTable)[idx4].entity_index == 0xffff) {
 			return 1;
 		}
 		if (kind == 3) {
-			e = ((ENTITY_RECORD*)gm_EntitySlotTable)[idx4].relationship_id;
+			e = ((ENTITY_RECORD*) gm_EntitySlotTable)[idx4].relationship_id;
 			p = &gm_RelationDeltaMatrix[0][idx4];
 			for (i = 0; i < 0x300; i++) {
-				if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id != e) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_id != e) {
 					*p = (int) ((float) *p * *(float*) (t + 8));
 				}
 				p += 0x300;
 			}
-		} else {
+		}
+		else {
 			idx5idx = idx4;
 			for (idx4 = 0; idx4 < 0x300; idx4++) {
-				if (((ENTITY_RECORD*)gm_EntitySlotTable)[idx4].entity_id == r1) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[idx4].entity_id == r1) {
 					break;
 				}
 			}
-			if (idx4 >= 0x300 || ((ENTITY_RECORD*)gm_EntitySlotTable)[idx4].entity_index == 0xffff) {
+			if (idx4 >= 0x300 || ((ENTITY_RECORD*) gm_EntitySlotTable)[idx4].entity_index == 0xffff) {
 				return 1;
 			}
 			if (kind == 2) {
@@ -107,17 +132,20 @@ int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 					if (v >= 0x7f) {
 						v = 0x7f;
 					}
-				} else {
+				}
+				else {
 					v = -0x7f;
 				}
 				gm_EntityRelationMatrix[idx4][idx5idx] = (signed char) v;
-			} else if (kind == 1) {
+			}
+			else if (kind == 1) {
 				v = (signed char) gm_EntityRelationMatrix[idx4][idx5idx] + t[6];
 				if (v >= -0x7f) {
 					if (v >= 0x7f) {
 						v = 0x7f;
 					}
-				} else {
+				}
+				else {
 					v = -0x7f;
 				}
 				gm_EntityRelationMatrix[idx4][idx5idx] = (signed char) v;
@@ -129,25 +157,29 @@ int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 					if (v >= 0x7f) {
 						v = 0x7f;
 					}
-				} else {
+				}
+				else {
 					v = -0x7f;
 				}
 				gm_RelationDeltaMatrix[idx4][idx5idx] = (signed char) v;
-			} else if (kind == 0) {
+			}
+			else if (kind == 0) {
 				v = (signed char) gm_EntityRelationMatrix[idx4][idx5idx] + t[6];
 				if (v >= -0x7f) {
 					if (v >= 0x7f) {
 						v = 0x7f;
 					}
-				} else {
+				}
+				else {
 					v = -0x7f;
 				}
 				gm_EntityRelationMatrix[idx4][idx5idx] = (signed char) v;
 			}
 		}
 	}
-	if (changed != 0) {
-		*changed = 1;
+	if (changed == 0) {
+		return 0;
 	}
+	*changed = 1;
 	return 0;
 }

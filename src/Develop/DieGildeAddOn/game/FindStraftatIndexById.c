@@ -80,7 +80,7 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 		d[i] = 0;
 	}
 	memset(list, 0xff, 0x200 * 4);
-	e = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[k]);
+	e = ((ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[k]);
 
 	for (i = 0; i < 0x800; i++) {
 		if (cm_CrimeEvidenceLinks[i].owner == e->entity_id.s32) {
@@ -110,12 +110,14 @@ int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 			}
 			for (j = 0x1f; j > 0; j--) {
 				if (d[j] > d[j - 1]) {
-					s = d[j];
-					d[j] = d[j - 1];
-					t = ids[j];
-					ids[j] = ids[j - 1];
-					ids[j - 1] = t;
-					d[j - 1] = s;
+					v = d[j];
+					t = ids[j - 1];
+					s = ids[j];
+					ids[j] = t;
+					t = d[j - 1];
+					d[j] = t;
+					ids[j - 1] = s;
+					d[j - 1] = v;
 				}
 			}
 		}

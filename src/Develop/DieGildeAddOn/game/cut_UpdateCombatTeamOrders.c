@@ -18,17 +18,20 @@ char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 void cut_UpdateCombatTeamOrders(char* a0)
 {
 	int* p;
-	int* base;
+	register int* base;
 	int i;
 	int n;
 	int v;
 	int* x;
 	int t;
+
 	char* e;
 	char* r;
 	float pos[4]; /* native frame has one more word than three floats */
 	int col;
 	int row;
+	int colIn;
+	int eid;
 	float height;
 	char* volatile self;
 

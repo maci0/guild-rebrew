@@ -2,7 +2,6 @@
 #if defined(REBREW_GOLD)
 #include <math.h>
 
-
 /* ADDRESS: GOLD 0x004391d0 */
 void d3_UpdateViewFrustum(void)
 {
@@ -19,141 +18,186 @@ void d3_UpdateViewFrustum(void)
 	unsigned int i;
 	char* entry;
 
-	angle_x = atan2((*(float*)0xfe75f8), (*(float*)0xfc5348));
-	(*(float*)0xfc4a20) = angle_x;
+	angle_x = atan2((*(float*) 0xfe75f8), (*(float*) 0xfc5348));
+	(*(float*) 0xfc4a20) = angle_x;
 	s = sin(angle_x);
 	c = cos(angle_x);
-	((float*)0xfc5068)[0] = c;
-	((float*)0xfc5068)[1] = 0.0f;
-	((float*)0xfc5068)[2] = s;
-	((float*)0xfc5068)[3] = (-2e-6f);
-	((float*)0xfc5068)[4] = -c;
-	((float*)0xfc5068)[5] = 0.0f;
-	((float*)0xfc5068)[6] = s;
-	((float*)0xfc5068)[7] = 2e-6f;
-	angle_y = atan2((*(float*)0xfe75b8), -(*(float*)0xfc2944));
-	(*(float*)0xfc4c4c) = angle_y;
-	((float*)0xfc5068)[8] = 0.0f;
+	((float*) 0xfc5068)[0] = c;
+	((float*) 0xfc5068)[1] = 0.0f;
+	((float*) 0xfc5068)[2] = s;
+	((float*) 0xfc5068)[3] = (-2e-6f);
+	((float*) 0xfc5068)[4] = -c;
+	((float*) 0xfc5068)[5] = 0.0f;
+	((float*) 0xfc5068)[6] = s;
+	((float*) 0xfc5068)[7] = 2e-6f;
+	angle_y = atan2((*(float*) 0xfe75b8), -(*(float*) 0xfc2944));
+	(*(float*) 0xfc4c4c) = angle_y;
+	((float*) 0xfc5068)[8] = 0.0f;
 	s = sin(angle_y);
 	c = cos(angle_y);
-	((float*)0xfc5068)[9] = c;
-	((float*)0xfc5068)[10] = s;
-	((float*)0xfc5068)[11] = 2e-6f;
-	((float*)0xfc5068)[12] = 0.0f;
-	((float*)0xfc5068)[13] = -c;
-	((float*)0xfc5068)[14] = s;
-	((float*)0xfc5068)[15] = (-2e-6f);
+	((float*) 0xfc5068)[9] = c;
+	((float*) 0xfc5068)[10] = s;
+	((float*) 0xfc5068)[11] = 2e-6f;
+	((float*) 0xfc5068)[12] = 0.0f;
+	((float*) 0xfc5068)[13] = -c;
+	((float*) 0xfc5068)[14] = s;
+	((float*) 0xfc5068)[15] = (-2e-6f);
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*)0xfc2960)[0] = (m[0] + m[4]) * (*(float*)0x5eb788) + m[8];
-	((float*)0xfc2960)[1] = (m[1] + m[5]) * (*(float*)0x5eb788) + m[9];
-	((float*)0xfc2960)[2] = (m[2] + m[6]) * (*(float*)0x5eb788) + m[10];
+	((float*) 0xfc2960)[0] = (m[0] + m[4]) * (*(float*) 0x5eb788) + m[8];
+	((float*) 0xfc2960)[1] = (m[1] + m[5]) * (*(float*) 0x5eb788) + m[9];
+	((float*) 0xfc2960)[2] = (m[2] + m[6]) * (*(float*) 0x5eb788) + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*)0xfc2960)[4] = (m[0] + m[4]) * (*(float*)0x5eb788) + m[8];
-	((float*)0xfc2960)[5] = (m[1] + m[5]) * (*(float*)0x5eb788) + m[9];
-	((float*)0xfc2960)[6] = (m[2] + m[6]) * (*(float*)0x5eb788) + m[10];
+	((float*) 0xfc2960)[4] = (m[0] + m[4]) * (*(float*) 0x5eb788) + m[8];
+	((float*) 0xfc2960)[5] = (m[1] + m[5]) * (*(float*) 0x5eb788) + m[9];
+	((float*) 0xfc2960)[6] = (m[2] + m[6]) * (*(float*) 0x5eb788) + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*)0xfc2960)[8] = (m[0] + m[4]) * (*(float*)0x5eb788) + m[8];
-	((float*)0xfc2960)[9] = (m[1] + m[5]) * (*(float*)0x5eb788) + m[9];
-	((float*)0xfc2960)[10] = (m[2] + m[6]) * (*(float*)0x5eb788) + m[10];
+	((float*) 0xfc2960)[8] = (m[0] + m[4]) * (*(float*) 0x5eb788) + m[8];
+	((float*) 0xfc2960)[9] = (m[1] + m[5]) * (*(float*) 0x5eb788) + m[9];
+	((float*) 0xfc2960)[10] = (m[2] + m[6]) * (*(float*) 0x5eb788) + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*)0xfc2960)[16] = 0.0f;
-	((float*)0xfc2960)[17] = 0.0f;
-	((float*)0xfc2960)[18] = 1.0f;
-	((float*)0xfc5068)[16] = 0.0f;
-	((float*)0xfc5068)[17] = 0.0f;
-	((float*)0xfc5068)[18] = 1.0f;
-	((float*)0xfc5068)[19] = (*(float*)0xfe73b4);
-	((float*)0xfc5068)[20] = 0.0f;
-	((float*)0xfc2960)[12] = (m[0] + m[4]) * (*(float*)0x5eb788) + m[8];
-	((float*)0xfc2960)[13] = (m[1] + m[5]) * (*(float*)0x5eb788) + m[9];
-	((float*)0xfc2960)[14] = (m[2] + m[6]) * (*(float*)0x5eb788) + m[10];
-	((float*)0xfc5068)[21] = 0.0f;
-	((float*)0xfc5068)[22] = -1.0f;
-	((float*)0xfc5068)[23] = -(*(float*)0xfc2564);
+	((float*) 0xfc2960)[16] = 0.0f;
+	((float*) 0xfc2960)[17] = 0.0f;
+	((float*) 0xfc2960)[18] = 1.0f;
+	((float*) 0xfc5068)[16] = 0.0f;
+	((float*) 0xfc5068)[17] = 0.0f;
+	((float*) 0xfc5068)[18] = 1.0f;
+	((float*) 0xfc5068)[19] = (*(float*) 0xfe73b4);
+	((float*) 0xfc5068)[20] = 0.0f;
+	((float*) 0xfc2960)[12] = (m[0] + m[4]) * (*(float*) 0x5eb788) + m[8];
+	((float*) 0xfc2960)[13] = (m[1] + m[5]) * (*(float*) 0x5eb788) + m[9];
+	((float*) 0xfc2960)[14] = (m[2] + m[6]) * (*(float*) 0x5eb788) + m[10];
+	((float*) 0xfc5068)[21] = 0.0f;
+	((float*) 0xfc5068)[22] = -1.0f;
+	((float*) 0xfc5068)[23] = -(*(float*) 0xfc2564);
 
-    for (mask = 0; mask < 64; ++mask) {
-        entry = (char*)0xfc3020 + mask * 0x68;
-        count = 0;
-        for (bits = mask; bits != 0; bits >>= 1)
-            if (bits & 1)
-                ++count;
-        *(unsigned int*)entry = count;
-        entry[4] = 0;
-        count = 0;
-        for (plane = 0; plane < 6; ++plane) {
-            if (mask & (1U << plane)) {
-                for (i = 0; i < 4; ++i)
-                    ((int*)(entry + 8))[count * 4 + i] = ((int*)0xfc5068)[plane * 4 + i];
-                ++count;
-            }
-        }
-    }
+	for (mask = 0; mask < 64; ++mask) {
+		entry = (char*) 0xfc3020 + mask * 0x68;
+		count = 0;
+		for (bits = mask; bits != 0; bits >>= 1) {
+			if (bits & 1) {
+				++count;
+			}
+		}
+		*(unsigned int*) entry = count;
+		entry[4] = 0;
+		count = 0;
+		for (plane = 0; plane < 6; ++plane) {
+			if (mask & (1U << plane)) {
+				for (i = 0; i < 4; ++i) {
+					((int*) (entry + 8))[count * 4 + i] = ((int*) 0xfc5068)[plane * 4 + i];
+				}
+				++count;
+			}
+		}
+	}
 }
-
 
 /* ADDRESS: GOLD 0x00439650 */
 unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 {
-    unsigned char mask;
-    unsigned char common;
-    unsigned char flags;
-    float lo;
-    float hi;
-    float* q;
-    float* planes;
-    int i;
+	union {
+		unsigned char b;
+		struct {
+			unsigned char b0 : 1;
+			unsigned char b1 : 1;
+			unsigned char b2 : 1;
+			unsigned char b3 : 1;
+			unsigned char b4 : 1;
+			unsigned char b5 : 1;
+			unsigned char b6 : 1;
+			unsigned char b7 : 1;
+		} s;
+	} f;
+	union {
+		unsigned char b;
+		struct {
+			unsigned char b0 : 1;
+			unsigned char b1 : 1;
+			unsigned char b2 : 1;
+			unsigned char b3 : 1;
+			unsigned char b4 : 1;
+			unsigned char b5 : 1;
+			unsigned char b6 : 1;
+			unsigned char b7 : 1;
+		} s;
+	} common;
+	union {
+		unsigned char b;
+		struct {
+			unsigned char b0 : 1;
+			unsigned char b1 : 1;
+			unsigned char b2 : 1;
+			unsigned char b3 : 1;
+			unsigned char b4 : 1;
+			unsigned char b5 : 1;
+			unsigned char b6 : 1;
+			unsigned char b7 : 1;
+		} s;
+	} flags;
+	float lo;
+	float hi;
+	int i;
+	float* q;
 
-    flags = 0;
-    common = 0x3f;
-    planes = (float*)0xfc5068;
-    q = p + 2;
-    for (i = 0; i < 8; ++i) {
-        mask = (planes[0] * q[-2] + (planes[1] * q[-1] + planes[2] * q[0]) < planes[3]);
-        mask |= (planes[4] * q[-2] + (planes[5] * q[-1] + planes[6] * q[0]) < planes[7]) << 1;
-        mask |= (planes[8] * q[-2] + (planes[9] * q[-1] + planes[10] * q[0]) < planes[11]) << 2;
-        mask |= (planes[12] * q[-2] + (planes[13] * q[-1] + planes[14] * q[0]) < planes[15]) << 3;
-        mask |= (q[0] < *(float*)0xfe73b4) << 4;
-        mask |= (q[0] > *(float*)0xfc2564) << 5;
-        flags |= mask;
-        common &= mask;
-        q += 0x14;
-    }
-    flags |= (common != 0) << 6;
-    if (!(flags & 0x40)) {
-        lo = 1e10f;
-        hi = -1e10f;
-        q = p + 2;
-        for (i = 0; i < 8; ++i) {
-            if (!(q[0] > lo))
-                lo = q[0];
-            if (!(hi > q[0]))
-                hi = q[0];
-            q += 0x14;
-        }
-        if (pmin) {
-            *pmin = lo;
-            if (!(*(float*)0xfc5344 < lo))
-                *(float*)0xfc5344 = lo;
-        }
-        if (pmax) {
-            *pmax = hi;
-            if (!(*(float*)0xfc5338 > hi))
-                *(float*)0xfc5338 = hi;
-        }
-    }
-    return flags;
+	flags.b = 0;
+	common.b = 0x3f;
+	q = p + 2;
+	for (i = 8; i != 0; --i) {
+		f.b = (q[0] * ((float*) 0xfc5068)[2] + q[-1] * ((float*) 0xfc5068)[1] + q[-2] * ((float*) 0xfc5068)[0] <
+			   ((float*) 0xfc5068)[3]) &
+			  1;
+		f.s.b1 = q[0] * ((float*) 0xfc5068)[6] + q[-1] * ((float*) 0xfc5068)[5] + q[-2] * ((float*) 0xfc5068)[4] <
+				 ((float*) 0xfc5068)[7];
+		f.s.b2 = q[0] * ((float*) 0xfc5068)[10] + q[-1] * ((float*) 0xfc5068)[9] + q[-2] * ((float*) 0xfc5068)[8] <
+				 ((float*) 0xfc5068)[11];
+		f.s.b3 = q[0] * ((float*) 0xfc5068)[14] + q[-1] * ((float*) 0xfc5068)[13] + q[-2] * ((float*) 0xfc5068)[12] <
+				 ((float*) 0xfc5068)[15];
+		f.s.b4 = (q[0] < *(float*) 0xfe73b4);
+		f.s.b5 = (q[0] > *(float*) 0xfc2564);
+		flags.b |= f.b;
+		common.b &= f.b;
+		q += 0x14;
+	}
+	flags.s.b6 = (common.b != 0);
+	if ((flags.b & 0x40) == 0) {
+		lo = 1e10f;
+		hi = -1e10f;
+		q = p + 2;
+		for (i = 8; i != 0; --i) {
+			if (!(q[0] > lo)) {
+				lo = q[0];
+			}
+			if (!(hi > q[0])) {
+				hi = q[0];
+			}
+			q += 0x14;
+		}
+		if (pmin) {
+			*pmin = lo;
+			if (!(*(float*) 0xfc5344 < lo)) {
+				*(float*) 0xfc5344 = lo;
+			}
+		}
+		if (pmax) {
+			*pmax = hi;
+			if (!(hi < *(float*) 0xfc5338)) {
+				*(float*) 0xfc5338 = hi;
+			}
+		}
+	}
+	return flags.b;
 }
 
 #else
@@ -289,14 +333,18 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 	common.b = 0x3f;
 	q = p + 2;
 	for (i = 0; i < 8; i++) {
-		f.b = (d3_FrustumPlanes[0] * q[-2] + d3_FrustumPlanes[1] * q[-1]
-			+ d3_FrustumPlanes[2] * q[0] < d3_FrustumPlanes[3]) & 1;
-		f.s.b1 = (d3_FrustumPlanes[4] * q[-2] + d3_FrustumPlanes[5] * q[-1]
-			+ d3_FrustumPlanes[6] * q[0] < d3_FrustumPlanes[7]);
-		f.s.b2 = (d3_FrustumPlanes[8] * q[-2] + d3_FrustumPlanes[9] * q[-1]
-			+ d3_FrustumPlanes[10] * q[0] < d3_FrustumPlanes[11]);
-		f.s.b3 = (d3_FrustumPlanes[12] * q[-2] + d3_FrustumPlanes[13] * q[-1]
-			+ d3_FrustumPlanes[14] * q[0] < d3_FrustumPlanes[15]);
+		f.b = (d3_FrustumPlanes[0] * q[-2] + d3_FrustumPlanes[1] * q[-1] + d3_FrustumPlanes[2] * q[0] <
+			   d3_FrustumPlanes[3]) &
+			  1;
+		f.s.b1 =
+			(d3_FrustumPlanes[4] * q[-2] + d3_FrustumPlanes[5] * q[-1] + d3_FrustumPlanes[6] * q[0] <
+			 d3_FrustumPlanes[7]);
+		f.s.b2 =
+			(d3_FrustumPlanes[8] * q[-2] + d3_FrustumPlanes[9] * q[-1] + d3_FrustumPlanes[10] * q[0] <
+			 d3_FrustumPlanes[11]);
+		f.s.b3 =
+			(d3_FrustumPlanes[12] * q[-2] + d3_FrustumPlanes[13] * q[-1] + d3_FrustumPlanes[14] * q[0] <
+			 d3_FrustumPlanes[15]);
 		f.s.b4 = (q[0] < d3_ViewportZNear);
 		f.s.b5 = (q[0] > d3_ViewportZFar);
 		flags.b |= f.b;
@@ -309,21 +357,25 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		hi = -1e10f;
 		q = p + 2;
 		for (i = 0; i < 8; i++) {
-			if (!(q[0] > lo))
+			if (q[0] <= lo) {
 				lo = q[0];
-			if (!(hi > q[0]))
+			}
+			if (!(q[0] < hi)) {
 				hi = q[0];
+			}
 			q += 0x14;
 		}
 		if (pmin) {
 			*pmin = lo;
-			if (lo <= d3_FrameMinDepth)
+			if (!(d3_FrameMinDepth < lo)) {
 				d3_FrameMinDepth = lo;
+			}
 		}
 		if (pmax) {
 			*pmax = hi;
-			if (!(hi < d3_FrameMaxDepth))
+			if (!(d3_FrameMaxDepth > hi)) {
 				d3_FrameMaxDepth = hi;
+			}
 		}
 	}
 	return flags.b;

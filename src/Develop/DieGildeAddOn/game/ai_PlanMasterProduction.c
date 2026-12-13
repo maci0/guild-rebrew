@@ -1,12 +1,12 @@
-#include "production_goods.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "production_goods.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-#include "Develop/DieGildeAddOn/game/goods_plan.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/goods_plan.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern int ai_MeisterDebugState;
 extern int ai_MeisterDebugProdCount;
 int gm_QueryEntities(int, int, int, int, int);
@@ -17,21 +17,20 @@ void ai_RequestAusbauUpgrade(int, int, int);
 void ai_BuyStallGoods(int);
 void ai_FlagWorkerTrainingNeeded(int);
 void gm_UpdateWorkerArrival(int);
-int ai_CanProduceGood(int, void *, int);
-void ai_PlanGoodIngredients(int, void *);
+int ai_CanProduceGood(int, void*, int);
+void ai_PlanGoodIngredients(int, void*);
 int gm_RandomMod(unsigned short);
 int hp_PickWeightedProdItem(int);
 int gm_FindCityItemHolder(int);
 int gm_eval_SlotVoll(int, int, int);
-void sprintf(char *, char *, ...);
+void sprintf(char*, char*, ...);
 void ai_RequestProductionGoods(int);
 void ai_PlanResourceRestock(int, int);
 void ai_CancelBlockedActions(int, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void ai_MeisterCollectTrans(int);
 void ai_MeisterTrade(int, int);
-void ai_DispatchMeisterAction(void *);
-
+void ai_DispatchMeisterAction(void*);
 
 typedef struct {
 	int v[0x10];

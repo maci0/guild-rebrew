@@ -107,32 +107,36 @@ extern char str_BERUF[8];
 #endif
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDE 0x0052b320 */
-int WINAPI WinMain(void *instance, void *previous, char *command, int show)
+int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 {
 	char text[0x100];
 	char pbuf[0x8c];
-	void *mutex;
+	void* mutex;
 	int server;
 	int windowed;
-	char *p;
-	char *e;
-	char *q;
-	int i;
-	int n;
+	char* p;
+	char* e;
+	char* q;
 	int mode;
 	int val;
+	int i;
+	int n;
 
 	server = 0;
 	*(void**) main_AppInstance = instance;
 	{
-	OSVERSIONINFOA os;
-	os.dwOSVersionInfoSize = sizeof(os);
-	GetVersionExA(&os);
-	main_IsWindowsNT = (os.dwPlatformId != 1);
+		OSVERSIONINFOA os;
+		os.dwOSVersionInfoSize = sizeof(os);
+		GetVersionExA(&os);
+		main_IsWindowsNT = (os.dwPlatformId != 1);
 	}
 
 	GetModuleFileNameA(*(HMODULE*) main_AppInstance, (char*) 0x7e22c0, 0x104);
-	strcpy((char*) 0x7e2080, (char*) 0x7e22c0);
+	n = 0;
+	do {
+		((char*) 0x7e2080)[n] = ((char*) 0x7e22c0)[n];
+	} while (((char*) 0x7e22c0)[n++] != 0);
+	((char*) 0x7e2080)[n - 1] = 0;
 	p = strrchr((char*) 0x7e2080, 0x5c);
 	*p = 0;
 	p = strrchr((char*) 0x7e22c0, 0x5c) + 1;
@@ -141,7 +145,11 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 	main_LoadMessageFilterMask((char*) 0x7e22c0);
 
 	GetPrivateProfileStringA("Network", "Server", "Server\\Server.dll", (char*) 0x7e1be0, 0x104, (char*) 0x7e22c0);
-	strcpy((char*) 0x7e25e0, (char*) 0x7e1be0);
+	n = 0;
+	do {
+		((char*) 0x7e25e0)[n] = ((char*) 0x7e1be0)[n];
+	} while (((char*) 0x7e1be0)[n++] != 0);
+	((char*) 0x7e25e0)[n - 1] = 0;
 	p = strrchr((char*) 0x7e25e0, 0x5c);
 	*p = 0;
 	_strupr(command);
@@ -154,11 +162,13 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 
 	GetPrivateProfileStringA("General", "Bildmodus", "FULLSCREEN", text, 0x100, (char*) 0x7e22c0);
 	_strupr(text);
-	windowed = (memcmp(text, (void*) 0x6a46cc, 0xd) == 0);
-	if (strstr(command, (char*) 0x6a46cc) != 0)
+	windowed = (memcmp((void*) 0x6a46cc, text, 0xd) == 0);
+	if (strstr(command, (char*) 0x6a46cc) != 0) {
 		windowed = 1;
-	if (strstr(command, (char*) 0x6a46f0) != 0)
+	}
+	if (strstr(command, (char*) 0x6a46f0) != 0) {
 		windowed = 0;
+	}
 
 	GetPrivateProfileStringA("General", "GfxPath", "\\project\\gfx\\", (char*) 0x6a3448, 0x104, (char*) 0x7e22c0);
 	GetPrivateProfileStringA("General", "GamePath", "\\project\\game\\", (char*) 0x6a3550, 0x104, (char*) 0x7e22c0);
@@ -168,71 +178,72 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 	main_ShowIntroFlag = GetPrivateProfileIntA("General", "show_intro", 0, (char*) 0x7e22c0);
 	main_ResolutionIndex = GetPrivateProfileIntA("Gfx", "cur_res", 0, (char*) 0x7e22c0);
 	i = main_ResolutionIndex;
-	q = (char*) 0x6acf68 + i * 8;
-	*(int*) 0x6acf80 = *(int*) q;
-	*(int*) 0x6acf84 = *(int*) (q + 4);
-	if (strstr(command, (char*) 0x6a4648) != 0)
+	i <<= 3;
+	val = *(int*) (0x6acf68 + i);
+	mode = *(int*) (0x6acf6c + i);
+	*(int*) 0x6acf80 = val;
+	*(int*) 0x6acf84 = mode;
+	if (strstr(command, (char*) 0x6a4648) != 0) {
 		*(int*) 0x7747fc = 1;
+	}
 
 	GetPrivateProfileStringA("General", "Stadt", "Augsburg", (char*) 0x7e1d00, 0x40, (char*) 0x7e22c0);
 	GetPrivateProfileStringA("Network", "Host", "128.0.0.1", nt_IniHostName, 0x80, (char*) 0x7e22c0);
 	*(int*) &nt_ServerPort = GetPrivateProfileIntA("Network", "Port", 0x1d6b, (char*) 0x7e22c0);
 
-	p = strstr(command, (char*) 0x6a4618);
-	if (p != 0) {
+	if ((p = strstr(command, (char*) 0x6a4618)) != 0) {
 		p += 7;
-		e = strchr(p, 0x22);
 		q = (char*) 0x7e1d00;
+		e = strchr(p, 0x22);
 		if (e != 0) {
-			while (e > p)
+			while (p < e) {
 				*q++ = *p++;
+			}
 		}
 		*q = 0;
 	}
 
-	p = strstr(command, str_BERUF);
-	if (p != 0) {
+	if ((p = strstr(command, str_BERUF)) != 0) {
 		p += 7;
-		e = strchr(p, 0x22);
 		q = (char*) 0x774828;
+		e = strchr(p, 0x22);
 		if (e != 0) {
-			while (p < e)
+			while (p < e) {
 				*q++ = *p++;
+			}
 		}
 		*q = 0;
 	}
 
-	p = strstr(command, (char*) 0x6a4608);
-	if (p != 0) {
+	if ((p = strstr(command, (char*) 0x6a4608)) != 0) {
 		p += 4;
-		e = strchr(p, 0x22);
 		q = nt_IniHostName;
+		e = strchr(p, 0x22);
 		if (e != 0) {
-			while (p < e)
+			while (p < e) {
 				*q++ = *p++;
+			}
 		}
 		*q = 0;
 		server = 1;
-	} else {
-		n = server;
 	}
 
-	p = strstr(command, (char*) 0x6a4600);
-	if (p != 0) {
+	if ((p = strstr(command, (char*) 0x6a4600)) != 0) {
 		p += 6;
+		q = pbuf;
 		e = strchr(p, 0x22);
 		if (e != 0 && p < e) {
 			i = e - p;
 			memcpy(pbuf, p, i);
-			pbuf[i] = 0;
-		} else {
-			pbuf[0] = 0;
+			q = pbuf + i;
 		}
+		*q = 0;
 		*(int*) &nt_ServerPort = atoi(pbuf);
 	}
 
-	if (main_CheckExistingInstance(&mutex) != 0)
+	if (main_CheckExistingInstance(&mutex) != 0) {
 		exit(1);
+	}
 
 	if (main_CreateWindow((HINSTANCE) instance, show, windowed) == 0) {
 		main_ShutdownEngine();
@@ -242,8 +253,9 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 		main_ShutdownEngine();
 		return 0;
 	}
-	if (main_ShowIntroFlag != 0)
+	if (main_ShowIntroFlag != 0) {
 		main_PlayIntroMovies();
+	}
 	if (main_CreateGameWindowAndDevice(windowed) == 0) {
 		main_ShutdownEngine();
 		return 0;
@@ -256,14 +268,34 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 	mode = 9;
 	val = 0x59a;
 	do {
-		if (*(int*) 0x7747ec != 0) {
+		if (*(int*) 0x7747ec == 0) {
+			if (server == 0) {
+				main_Menue();
+				if (*(int*) 0x77495c != 0) {
+					main_ShutdownSubsystems();
+					main_PumpWindowMessages();
+					if (main_CreateGameWindowAndDevice(windowed) == 0) {
+						main_ShutdownEngine();
+						return 0;
+					}
+					*(int*) 0x77495c = server;
+					main_PumpWindowMessages();
+				}
+			}
+			else {
+				*(int*) &gm_ClientModeFlags = 5;
+			}
+		}
+		else {
 			n = 0x38;
 			if (*(char*) 0x774828 != 0) {
-				for (i = 0; i < 0x5f; i++) {
+				i = 0;
+				while (i < 0x5f) {
 					if (strcmpi((char*) 0x774828, *(char**) (0x14a57e0 + i * 4)) == 0) {
 						n = i;
 						break;
 					}
+					i++;
 				}
 			}
 			*(int*) &gm_ClientModeFlags = mode;
@@ -274,10 +306,12 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 			*(int*) 0x7e23e4 = val;
 			*(char*) 0x7e23e8 = 0;
 			*(char*) 0x7e23e9 = 1;
+			i = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
 			strcpy((char*) 0x7e23ea, "Tobias");
+			*(int*) 0x7e2468 = i;
 			strcpy((char*) 0x7e240a, "Severin");
-			*(int*) 0x7e2468 = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
-			p = (char*) gm_GetStatRecord((Rec6*) (pbuf + 4), (int) *(unsigned char*) ADDR_7E23E3);
+			val = *(unsigned char*) ADDR_7E23E3;
+			p = (char*) gm_GetStatRecord((Rec6*) (pbuf + 4), val);
 			*(int*) 0x7e2430 = *(int*) p;
 			*(short*) pbuf = *(short*) (p + 4);
 			*(char*) ADDR_7E2434 = *(short*) pbuf;
@@ -285,20 +319,6 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 			*(char*) 0x7e2430 = 0;
 			*(char*) 0x7e2431 = 0;
 			hst_SetHistoryScrollModeFlag(1);
-		} else if (server != 0) {
-			*(int*) &gm_ClientModeFlags = 5;
-		} else {
-			main_Menue();
-			if (*(int*) 0x77495c != 0) {
-				main_ShutdownSubsystems();
-				main_PumpWindowMessages();
-				if (main_CreateGameWindowAndDevice(windowed) == 0) {
-					main_ShutdownEngine();
-					return 0;
-				}
-				*(int*) 0x77495c = server;
-				main_PumpWindowMessages();
-			}
 		}
 		main_QuitAppFlag = 1;
 		if (*(int*) &gm_ClientModeFlags != 0 && *(int*) 0x77496c == 0) {
@@ -306,15 +326,17 @@ int WINAPI WinMain(void *instance, void *previous, char *command, int show)
 				main_RunGameLoop(0);
 			} while (main_QuitAppFlag != 0);
 		}
-		if (*(int*) 0x7747ec != 0 || server != 0)
+		if (*(int*) 0x7747ec != 0 || server != 0) {
 			*(int*) 0x77496c = 1;
+		}
 		d2_DialogCloseRequested = 0;
 		*(int*) 0x774650 = 0;
 	} while (*(int*) 0x77496c == 0);
 
 	main_ShutdownEngine();
-	if (main_ScreensaverWasActive != 0)
+	if (main_ScreensaverWasActive != 0) {
 		main_SetScreensaverActive((void*) 1);
+	}
 	return 1;
 }
 #endif

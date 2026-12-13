@@ -1,8 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include <string.h>
-#include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
-extern char evt_KeywordWhile[]; extern int crt_MbCurMax, crt_CtypeTablePtr;
+
+#include <stdlib.h>
+#include <string.h>
+extern char evt_KeywordWhile[];
+extern int crt_MbCurMax, crt_CtypeTablePtr;
 extern char* evt_CurrentScript;
 extern int evt_LastTokenKind;
 extern int evt_BraceDepth;
@@ -24,7 +26,6 @@ int evt_ClassifyScriptType(char*);
 void* evt_FindDefinition(char*, char*);
 void* evt_FindCommand(char*);
 void* evt_FindChildScript(char*, char*);
-
 
 /* Lexes the next token of the script text at s. */
 /* ADDRESS: GOLDTL 0x00426680 */
@@ -65,7 +66,8 @@ void evt_ReadToken(char* s, void* t_arg)
 				if (j == 0x1d) {
 					if (crt_MbCurMax > 1) {
 						r = _isctype(s[i - 1], 4);
-					} else {
+					}
+					else {
 						r = *((unsigned char*) crt_CtypeTablePtr + s[i - 1] * 2) & 4;
 					}
 					if (r != 0) {
@@ -92,14 +94,16 @@ void evt_ReadToken(char* s, void* t_arg)
 
 	c = buf[0];
 	for (j = 1; j < 9; j++) {
-		if (c == *(evt_KeywordWhile + (j - 1) * 0x10) && evt_MatchTokenPrefix(buf, (evt_KeywordWhile + (j - 1) * 0x10)) != 0) {
+		if (c == *(evt_KeywordWhile + (j - 1) * 0x10) &&
+			evt_MatchTokenPrefix(buf, (evt_KeywordWhile + (j - 1) * 0x10)) != 0) {
 			t->type = evt_TOKEN_KEYWORD;
 			t->u.num = j;
 			return;
 		}
 	}
 	for (j = 1; j < 0x1e; j++) {
-		if (c == *(char*) (((int) &evt_KeywordWhile + 0x490) + j * 5) && evt_MatchTokenPrefix(buf, (char*) (((int) &evt_KeywordWhile + 0x490) + j * 5)) != 0) {
+		if (c == *(char*) (((int) &evt_KeywordWhile + 0x490) + j * 5) &&
+			evt_MatchTokenPrefix(buf, (char*) (((int) &evt_KeywordWhile + 0x490) + j * 5)) != 0) {
 			t->type = evt_TOKEN_DELIMITER;
 			t->u.num = j;
 			if (j == 0xe) {
@@ -125,18 +129,21 @@ void evt_ReadToken(char* s, void* t_arg)
 	}
 	if (crt_MbCurMax > 1) {
 		r = _isctype(c, 4);
-	} else {
+	}
+	else {
 		r = *((unsigned char*) crt_CtypeTablePtr + c * 2) & 4;
 	}
 	if (r != 0) {
 		if (strchr(buf, '.')) {
 			t->type = evt_TOKEN_FLOAT;
 			t->u.fnum = atof(buf);
-		} else {
+		}
+		else {
 			t->type = evt_TOKEN_INTEGER;
 			t->u.num = atoi(buf);
 		}
-	} else {
+	}
+	else {
 		if ((p = evt_FindSymbol(evt_CurrentScript, buf)) != 0) {
 			t->type = evt_TOKEN_SYMBOL;
 			t->u.sym = p;
@@ -168,7 +175,6 @@ void evt_ReadToken(char* s, void* t_arg)
 	}
 	strcpy(t->u.text, buf);
 }
-
 
 void evt_LogScriptError(char* script, unsigned int position, const char* message);
 
@@ -208,6 +214,7 @@ int evt_SeekSemicolon(void);
 
 #if defined(REBREW_GOLD)
 int evt_EvaluateScriptExpression(int a);
+#define evt_KeywordIf ((char*) 0x1460280)
 #define evt_EvaluateExpression evt_EvaluateScriptExpression
 #endif
 
@@ -239,7 +246,8 @@ int evt_ParseIfHead(void)
 	num = t.u.num;
 	if (type == 1 && num == 8) {
 		FRAME_427280->loop[FRAME_427280->level].skip = 0;
-	} else {
+	}
+	else {
 		FRAME_427280->loop[FRAME_427280->level].skip = 1;
 		LEX_427280 = pos;
 	}
@@ -250,8 +258,9 @@ int evt_ParseIfHead(void)
 	}
 	if (cond == 0) {
 		if (type == 1) {
-			if (num != 8)
+			if (num != 8) {
 				return 0;
+			}
 			LEX_427280 = pos;
 			evt_SkipBlock(type);
 			LEX_427280--;

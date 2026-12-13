@@ -1,12 +1,9 @@
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-#include "Develop/DieGildeAddOn/game/game_player.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);

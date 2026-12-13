@@ -11,8 +11,8 @@ extern char str_privillegien_Beweise_Details[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
-#include "Develop/Units/d2.v1/crime_description.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/crime_description.h"
 
 int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
 void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
@@ -31,6 +31,11 @@ void d2_DestroyForm(int);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetElementEnabled(int, int);
 int gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
+
+#if defined(REBREW_GOLD)
+#define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
+#define str_privillegien_Beweise_Details ((char*) 0x62cd7c)
+#endif
 
 /* ADDRESS: GOLDTL 0x005d9f70 */
 /* ADDRESS: GOLDDE 0x005bb7d0 */
@@ -90,7 +95,8 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	d2_SetForm(dlg, 3);
 	if (gm_CheckPrivilege(0x16, other, q) & 2) {
 		io_AppendText((char*) (0x174a));
-	} else {
+	}
+	else {
 		sel = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1745)));
 		if (flag == 0) {
 			d2_SetElementEnabled(sel, 0);

@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <string.h>
 
 void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)

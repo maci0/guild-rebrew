@@ -1,7 +1,8 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+
+#include <string.h>
 extern char str_Taschendieb[12];
 extern char str_NACHRICHTEN_HS_19[19];
 extern char str_empty[];
@@ -52,9 +53,10 @@ int he_FreeAction(int);
 /* ADDRESS: GOLDDE 0x00538e10 */
 void he_RunTaschendieb(int event)
 {
+	volatile int _t_9;
 	int v4;
 	int v5;
-	int v7;
+	short v7;
 	unsigned char* v8;
 	int v9;
 	int v11;
@@ -100,13 +102,102 @@ void he_RunTaschendieb(int event)
 		t[1] = *(int*) &gm_GameTimeHour;
 		t[2] = gm_GameTimeSliceDword;
 		*(unsigned short*) (t + 3) = gm_GameTimeTailWord;
-		gm_AddTime((void*) t, 0, 6, 0);
+		gm_AddTime((void*) (event + 0x52), 0, 6, 0);
 		((HE_ACTION_RECORD*) event)->f_d0.u8[2] = (((HE_ACTION_RECORD*) event)->f_d0.u8[2] % 6);
 	}
 	else {
 		((HE_ACTION_RECORD*) event)->f_70 = 1;
 	}
 	switch (((HE_ACTION_RECORD*) event)->f_70) {
+	case 0:
+		if (v14 != 0 && *(int*) (*(int*) ((char*) v14 + 0x184) + 0x128) == 0) {
+			{
+				int targetId = *(int*) (event + 0xac + v17 * 4);
+				v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, targetId);
+			}
+			i = 0;
+			v13[0] = 10;
+			v13[1] = 5;
+			v13[2] = 7;
+			v13[3] = 0x16;
+			v13[4] = 0xf;
+			v9 = v13[gm_RandomMod(5) & 0xffff];
+			if (v8 != 0) {
+				v6 = (v14->slot_name.u8[2] * 0.023809524f + 1.0f);
+				v9 = (gm_RandomMod(((v6 + 1) * v6)) & 0xffff) + v6 * 2;
+				v9 *= 2;
+				v5 = gm_ConvertUnitsToAmount(v9, gm_ActiveTownIndex);
+				if (*(char*) (event + 0xd8) != 0) {
+					v15 = 0;
+					v6 = 0x20;
+					do {
+						v7 = gm_RandomMod(0x300) & 0xffff;
+						v6 -= 1;
+						v7 *= 0x21c;
+						if (*(unsigned short*) (v7 + ADDR_7F4CA0) != 0xffff &&
+							*(unsigned char*) (v7 + ADDR_7F4CA8) > 0 && *(unsigned char*) (v7 + ADDR_7F4CA2) < 10 &&
+							*(char*) (v7 + ADDR_7F4E05) != 2 && *(char*) (v7 + ADDR_7F4E05) != 1 &&
+							*(int*) (v7 + ADDR_7F4CA4) != *(int*) (v18 + 4) &&
+							(v15 = v7 + ADDR_7F4CA0, gm_AccumulateTyped2(v15) < v5)) {
+							v15 = 0;
+						}
+						else if (v15 != 0) {
+							break;
+						}
+					} while (v6);
+					*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
+					if (v15 != 0) {
+						_t_9 = *(unsigned char*) (v15 + 0x82) - v14->slot_name.u8[2];
+						v11 = _t_9;
+						if (v11 > (gm_RandomMod(0x7e) & 0xffff)) {
+							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
+								io_FormatTextBuffer(v12, 0x19f3);
+								he_PostEntityMessage(*(int*) (v15 + 4), *(int*) (v15 + 4), v12, 0, 0x5f0, 0);
+							}
+						}
+						else {
+							cm_RequestTransferCurrencyNoKill(-1, *(int*) (v15 + 4), gm_ActiveTownIndex, v5);
+							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
+								io_FormatTextBuffer(v12, 0x19f2, v5);
+								he_PostEntityMessage(
+									*(int*) (v15 + 4),
+									*(int*) (v15 + 4),
+									v12,
+									0,
+									0x5f0,
+									str_NACHRICHTEN_HS_19
+								);
+							}
+						}
+					}
+				}
+				v11 = *v8;
+				v8 = (unsigned char*) lpGebaeudePROT + v11 + v11 * 588;
+				do {
+					v9 = v13[gm_RandomMod(5) & 0xffff];
+				} while (*v8 == v9);
+			}
+			v9 = gm_StartFilteredEntitySearch(1, 5, v9);
+			if (v9 == 0) {
+				v9 = gm_StartFilteredEntitySearch(1, 5, 10);
+			}
+			else {
+				do {
+					if (4 <= i) {
+						break;
+					}
+					v13[i] = v9;
+					i += 1;
+					v9 = gm_FindNextFilteredEntity();
+				} while (v9 != 0);
+				v9 = v13[gm_RandomMod(i) & 0xffff];
+			}
+			((int (*)(int, int, int, int)) he_AssignActionSlot)(v9, 0, v14->entity_index.u16, event);
+			cm_SendCancelCharacterActions(v14->entity_id.s32);
+			ch_StartMovement(v14->entity_id.s32, *(int*) ((char*) v9 + 1), -1, 0, 1, str_Taschendieb);
+			*(int*) (event + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
+		}
+		break;
 	case 1:
 		v9 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
 		v14 = 0;
@@ -156,95 +247,5 @@ void he_RunTaschendieb(int event)
 		}
 		he_FreeAction(event);
 		return;
-	case 0:
-		if (v14 != 0 && *(int*) (*(int*) ((char*) v14 + 0x184) + 0x128) == 0) {
-			{
-				int targetId = *(int*) (event + 0xac + v17 * 4);
-				v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, targetId);
-			}
-			i = 0;
-			v13[0] = 10;
-			v13[1] = 5;
-			v13[2] = 7;
-			v13[3] = 0x16;
-			v13[4] = 0xf;
-			v9 = v13[gm_RandomMod(5) & 0xffff];
-			if (v8 != 0) {
-				v7 = v14->slot_name.u8[2];
-				v6 = (v7 * 0.023809524f + 1.0f);
-				v9 = (gm_RandomMod(((v6 + 1) * v6)) & 0xffff) + v6 * 2;
-				v9 = v9 + v9;
-				v5 = gm_ConvertUnitsToAmount(v9, gm_ActiveTownIndex);
-				if (*(char*) (event + 0xd8) != 0) {
-					v15 = 0;
-					v6 = 0x20;
-					do {
-						v7 = gm_RandomMod(0x300) & 0xffff;
-						v6 -= 1;
-						v7 *= 0x21c;
-						if (*(unsigned short*) (v7 + ADDR_7F4CA0) != 0xffff &&
-							*(unsigned char*) (v7 + ADDR_7F4CA8) > 0 && *(unsigned char*) (v7 + ADDR_7F4CA2) < 10 &&
-							*(char*) (v7 + ADDR_7F4E05) != 2 && *(char*) (v7 + ADDR_7F4E05) != 1 &&
-							*(int*) (v18 + 4) != *(int*) (v7 + ADDR_7F4CA4) &&
-							(v15 = v7 + ADDR_7F4CA0, gm_AccumulateTyped2(v15) < v5)) {
-							v15 = 0;
-						}
-						else if (v15 != 0) {
-							break;
-						}
-					} while (v6);
-					*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
-					if (v15 != 0) {
-						v11 = *(unsigned char*) (v15 + 0x82);
-						v11 -= v14->slot_name.u8[2];
-						if (v11 > (gm_RandomMod(0x7e) & 0xffff)) {
-							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
-								io_FormatTextBuffer(v12, 0x19f3);
-								he_PostEntityMessage(*(int*) (v15 + 4), *(int*) (v15 + 4), v12, 0, 0x5f0, 0);
-							}
-						}
-						else {
-							cm_RequestTransferCurrencyNoKill(-1, *(int*) (v15 + 4), gm_ActiveTownIndex, v5);
-							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
-								io_FormatTextBuffer(v12, 0x19f2, v5);
-								he_PostEntityMessage(
-									*(int*) (v15 + 4),
-									*(int*) (v15 + 4),
-									v12,
-									0,
-									0x5f0,
-									str_NACHRICHTEN_HS_19
-								);
-							}
-						}
-					}
-				}
-				v11 = *v8;
-				v8 = (unsigned char*) lpGebaeudePROT + v11 * 588 + v11;
-				do {
-					v9 = v13[gm_RandomMod(5) & 0xffff];
-				} while (*v8 == v9);
-			}
-			v9 = gm_StartFilteredEntitySearch(1, 5, v9);
-			if (v9 == 0) {
-				v9 = gm_StartFilteredEntitySearch(1, 5, 10);
-			}
-			else {
-				do {
-					if (4 <= i) {
-						break;
-					}
-					v13[i] = v9;
-					i += 1;
-					v9 = gm_FindNextFilteredEntity();
-				} while (v9 != 0);
-				v9 = v13[gm_RandomMod(i) & 0xffff];
-			}
-			((int (*)(int, int, int, int)) he_AssignActionSlot)(v9, 0, v14->entity_index.u16, event);
-			cm_SendCancelCharacterActions(v14->entity_id.s32);
-			ch_StartMovement(v14->entity_id.s32, *(int*) ((char*) v9 + 1), -1, 0, 1, str_Taschendieb);
-			*(int*) (event + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
-		}
-		break;
 	}
 }

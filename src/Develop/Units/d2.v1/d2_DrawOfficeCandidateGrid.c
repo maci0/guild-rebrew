@@ -28,6 +28,7 @@ int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned 
 	int v17;
 	char caption[256];
 
+	v4 = 1;
 	if (a1 != 1 && a1 != 2 && a1 != 3) {
 		if (a1 != 4 && a1 != 5 && a1 != 6) {
 			if (a1 != 8) {
@@ -43,7 +44,8 @@ int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned 
 			*(int*) (a4 + 0xf0) = 0x65;
 			*(int*) (a4 + 0x84) = 0x80;
 			*(int*) (a4 + 0xf4) = 0x100;
-		} else {
+		}
+		else {
 			*(int*) (a4 + 0x10) = 0xca;
 			*(int*) (a4 + 0xf0) = 0xca;
 			*(int*) (a4 + 0x48) = 0x65;
@@ -56,7 +58,8 @@ int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned 
 			*(int*) (a4 + 0xf4) = 0x100;
 			*(int*) (a4 + 300) = 0x100;
 		}
-	} else {
+	}
+	else {
 		*(int*) (a4 + 0x80) = 0x65;
 		*(int*) (a4 + 0x10) = 0xca;
 		*(int*) (a4 + 0x48) = 0xca;
@@ -66,10 +69,9 @@ int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned 
 		*(int*) (a4 + 0x84) = 0x100;
 	}
 	*(int*) (a4 + 0xbc) = 0x100;
-	v4 = 1;
 label_5ca044:
 	v17 = 0;
-	if (a3 < 1) {
+	if (a3 <= 0) {
 		return 0;
 	}
 	v15 = (int*) (a4 + 0x18);
@@ -89,49 +91,93 @@ label_5ca044:
 			if (v1 == 6 || v1 == 7 || v1 == 5) {
 				d2_AddElementToWindow(v11 - 0x20, v10, *(unsigned int*) (v2 + 0x54), d2_CurrentWindowId);
 			}
-			v5 = d2_AddElementToWindow(((v6 - (int) *(short*) ((int) d2_FileObjTable + 0x50 + *(int*) (v15[-6] + 0x18c) * 0x54) / 2) - 3), v10 + 1, *(int*) (v15[-6] + 0x18c), d2_CurrentWindowId);
+			v5 = d2_AddElementToWindow(
+				((v6 - (int) *(short*) ((int) d2_FileObjTable + 0x50 + *(int*) (v15[-6] + 0x18c) * 0x54) / 2) - 3),
+				v10 + 1,
+				*(int*) (v15[-6] + 0x18c),
+				d2_CurrentWindowId
+			);
 			*v15 = v5;
 			d2_AddElementToWindow(v11 + 3, v10 + 3, v15[1], d2_CurrentWindowId);
 			if (v15[2]) {
-				d2_AddElementToWindow(v11 + 3, (int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + -0x13 + v10, v15[2], d2_CurrentWindowId);
+				d2_AddElementToWindow(
+					v11 + 3,
+					(int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + -0x13 + v10,
+					v15[2],
+					d2_CurrentWindowId
+				);
 			}
 			if (v15[3]) {
-				d2_AddElementToWindow((int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + -0x10 + v11, v10 + 3, v15[3], d2_CurrentWindowId);
+				d2_AddElementToWindow(
+					(int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + -0x10 + v11,
+					v10 + 3,
+					v15[3],
+					d2_CurrentWindowId
+				);
 			}
-			d2_AddElementToWindow((int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + -0x10 + v11, (int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + -0x13 + v10, v15[4], d2_CurrentWindowId);
-			if (a1 == 8) {
-				v12 = *(int*) &((unsigned short*) v15[-6])[0xe6];
-				if (v12 & 0x1000) {
-					v12 = 0x26;
-				} else if (v12 & 0x2000) {
-					v12 = 0x27;
-				} else if (v12 & 0x800) {
-					v12 = 0x25;
-				} else if (v12 & 0x400) {
-					v12 = 0x24;
-				} else {
-					v12 = -(unsigned int) ((v12 & 0x200) != 0) & 0x23;
-				}
-				io_FormatTextBuffer(caption, (int) str_1N7, *(unsigned short*) v15[-6]);
-				d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
-				io_FormatTextBuffer(caption, "%s", (-(unsigned int) (*(char*) (v15[-6] + 9) != 0) & 0x28) + 0x253 + v12);
-				d2_ShowCenteredText(caption, v6, v15[-1] + 0xf, 0xca, 0x56);
-			} else {
+			d2_AddElementToWindow(
+				(int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + -0x10 + v11,
+				(int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + -0x13 + v10,
+				v15[4],
+				d2_CurrentWindowId
+			);
+			if (a1 != 8) {
 				v3 = (unsigned short*) v15[-6];
-				io_FormatTextBuffer(caption, (int) str_s_1N7, (-(unsigned int) (*(char*) ((int) v3 + 9) != 0) & 10) + 0x114 + (unsigned int) *(unsigned char*) ((int) v3 + 0xd), *v3);
+				v1 = *(char*) ((int) v3 + 9);
+				io_FormatTextBuffer(
+					caption,
+					(int) str_s_1N7,
+					(-(unsigned int) v1 & 10) + 0x114 + (unsigned int) *(unsigned char*) ((int) v3 + 0xd),
+					*v3
+				);
 				d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
 				io_FormatTextBuffer(caption, (int) str_1N5, *(unsigned short*) v15[-6]);
 				d2_ShowCenteredText(caption, v6, v15[-1] + 0xf, 0xca, 0x56);
 			}
+			else {
+				v12 = *(int*) &((unsigned short*) v15[-6])[0xe6];
+				if (v12 & 0x1000) {
+					v12 = 0x26;
+				}
+				else if (v12 & 0x2000) {
+					v12 = 0x27;
+				}
+				else if (v12 & 0x800) {
+					v12 = 0x25;
+				}
+				else if (v12 & 0x400) {
+					v12 = 0x24;
+				}
+				else {
+					v12 &= 0x200;
+					v12 = -(v12 != 0);
+					v12 &= 0x23;
+				}
+				io_FormatTextBuffer(caption, (int) str_1N7, *(unsigned short*) v2);
+				d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
+				v1 = *(char*) (v2 + 9);
+				io_FormatTextBuffer(caption, "%s", (-(unsigned int) v1 & 0x28) + 0x253 + v12);
+				d2_ShowCenteredText(caption, v6, v15[-1] + 0xf, 0xca, 0x56);
+			}
 			v3 = a5;
 			if ((unsigned short*) v15[-6] != a5 && *(char*) &((unsigned short*) v15[-6])[1] != 6) {
-				v5 = d2_AddWindowValueGauge(v6 - 0x23, (int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + 5 + v10, 0x40, 0, 100, 0x75, 0x442, d2_CurrentWindowId);
+				v5 = d2_AddWindowValueGauge(
+					v6 - 0x23,
+					(int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + 5 + v10,
+					0x40,
+					0,
+					100,
+					0x75,
+					0x442,
+					d2_CurrentWindowId
+				);
 				v15[-4] = v5;
-				if (*(char*) &((unsigned short*) v15[-6])[1] != 7) {
+				if (*(char*) &((unsigned short*) v15[-6])[1] == 7) {
+					d2_SetElementValue(v5, 0, 100, 0);
+				}
+				else {
 					v5 = gm_CalcEntityFavor(*v3, *(unsigned short*) v15[-6], 1);
 					d2_SetElementValue(v15[-4], 0, 100, v5);
-				} else {
-					d2_SetElementValue(v5, 0, 100, 0);
 				}
 				d2_SetElementEnabled(v15[-4], 1);
 #if defined(REBREW_GOLD)
@@ -141,7 +187,12 @@ label_5ca044:
 #endif
 			}
 			if (v3 != 0 && *(char*) &v3[1] == 6 && *(int*) (v15[-6] + 0x210) == *(int*) &v3[2]) {
-				d2_AddElementToWindow((int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + v11, v10, 0x6d3, d2_CurrentWindowId);
+				d2_AddElementToWindow(
+					(int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + v11,
+					v10,
+					0x6d3,
+					d2_CurrentWindowId
+				);
 			}
 			if (a2 == 0 || gm_MatchesTargetFilter(gm_LocalPlayerSlot, *(unsigned short*) v15[-6], a2, 0) != 0) {
 #if defined(REBREW_GOLD)
@@ -154,8 +205,14 @@ label_5ca044:
 				*(int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].associated_object) = v15[-6];
 #endif
 			}
-		} else {
-			d2_AddElementToWindow((v6 - (int) *(short*) ((int) d2_FileObjTable + 0x1a2ac) / 2) - 3, v10 + 1, 0x4fb, d2_CurrentWindowId);
+		}
+		else {
+			d2_AddElementToWindow(
+				(v6 - (int) *(short*) ((int) d2_FileObjTable + 0x1a2ac) / 2) - 3,
+				v10 + 1,
+				0x4fb,
+				d2_CurrentWindowId
+			);
 			io_FormatTextBuffer(caption, "%s", v15[-3] + 0x253);
 			d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
 #if defined(REBREW_GOLD)

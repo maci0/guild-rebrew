@@ -15,7 +15,7 @@ void d2_MoveElement(short x, short y, int slot);
 #define CENTER_H(w) ((w)->height)
 #define CENTER_ID(w) ((w)->id)
 #define CENTER_ORIGIN (*(int*) &d2_ScreenHalfWidth)
-#define CENTER_SCALE (*(float*) &d2_UiCenterScale)
+#define CENTER_SCALE (*(float*) 0x5fe708)
 #define CENTER_SCREEN_WIDTH d2_ViewportWidth
 #define CENTER_SCREEN_HEIGHT d2_ScreenHeight
 #define CENTER_MOVE d2_MoveElement
@@ -83,15 +83,15 @@ void d2_CenterWindow(int idx, unsigned char flags)
 	p = CENTER_WINDOW(idx);
 	if (flags & 1) {
 		t = CENTER_W(p) / 2;
-		value = (float) (CENTER_X(p) + t)
-			- (float) CENTER_ORIGIN / CENTER_SCALE
-			+ (float) CENTER_ORIGIN - (float) t;
-	} else {
+		value = (float) (CENTER_X(p) + t) - (float) CENTER_ORIGIN / CENTER_SCALE + (float) CENTER_ORIGIN - (float) t;
+	}
+	else {
 		value = (float) CENTER_X(p);
 	}
 	if (flags & 2) {
 		bound = (float) (CENTER_Y(p) + CENTER_H(p) / 2) * CENTER_SCALE - (float) (CENTER_H(p) / 2);
-	} else {
+	}
+	else {
 		bound = (float) CENTER_Y(p);
 	}
 	t = CENTER_SCREEN_WIDTH - CENTER_W(p);
@@ -116,7 +116,8 @@ void d2_CenterForm(int k, int flags)
 /* ADDRESS: GOLDTL 0x00471ee0 */
 void d2_SetControlValue(int i, int v)
 {
-	*(&((D2_CONTROL_TL*)d2_Controls)[(*(int*) (((char*)d2_Forms) + d2_CurrentFormIndex * 0x2bc + 0x194) + i)].value_038) = v;
+	*(&((D2_CONTROL_TL*) d2_Controls)[(*(int*) (((char*) d2_Forms) + d2_CurrentFormIndex * 0x2bc + 0x194) + i)]
+		   .value_038) = v;
 }
 
 /* ADDRESS: GOLDTL 0x00471f20 */
@@ -124,11 +125,11 @@ char* d2_GetFormControl(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
+	m = (D2_WIN*) (((char*) d2_Windows) + ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
 	if (j > m->count) {
 		return 0;
 	}
-	return (char*)&((D2_CONTROL_TL*)d2_Controls)[(m->children)[j]];
+	return (char*) &((D2_CONTROL_TL*) d2_Controls)[(m->children)[j]];
 }
 
 /* ADDRESS: GOLDTL 0x00471ff0 */
@@ -136,7 +137,7 @@ int d2_GetFormControlValue(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
+	m = (D2_WIN*) (((char*) d2_Windows) + ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
 	if (j > m->count) {
 		return 0;
 	}

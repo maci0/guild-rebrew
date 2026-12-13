@@ -45,6 +45,15 @@ void d2_DestroyForm(int);
 #define CONFIRM_KIND (((D2_CONTROL_TL*) d2_Controls)[id].kind)
 #endif
 
+#if defined(REBREW_GOLD)
+#define s_68d704 ((char*) 0x60ea48)
+#define s_68d714 ((char*) 0x60ea58)
+#define s_68d730 ((char*) 0x60ea74)
+#define s_68d74c ((char*) 0x60ea90)
+#define s_68d760 ((char*) 0x60eaa4)
+#define d2_ConfirmTextMsgBoxLock (*(char*) 0x6f2f95)
+#endif
+
 /* ADDRESS: GOLDDE 0x005c1410 */
 int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 {

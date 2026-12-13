@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_0d.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+
 #include <stdio.h>
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
-#include "Develop/DieGildeAddOn/game/he_message_0d.h"
 extern int vfs_RootDir;
-
 
 int vfs_ResolvePath(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
@@ -46,55 +46,54 @@ int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 	char resolvedPath[256];
 	char event[0xf8];
 
-
 	int v3;
 	int v4;
 	int v6;
+	int v7;
+	char* v8;
 
-	if (*a1 != 5) {
-		return 0;
+	if (*a1 == 5) {
+		if (*a2 == 12) {
+			v3 = *(unsigned int*) (a2 + 4);
+			*(int*) buildingName = str_gb_prefix;
+			strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
+			_strupr(buildingName + 2);
+			v4 = 0;
+			for (;;) {
+				if (v4) {
+					sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName, (char) (v4 + '@'));
+				}
+				else {
+					sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, buildingName);
+				}
+				v6 = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
+				if (v6) {
+					break;
+				}
+				if (v4) {
+					v7 = *(int*) (a1 + 4);
+					v8 = (char*) lpGebaeudePROT + v7;
+					v8 += v7 * 588 + 1;
+					sprintf(buildingName, str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde, v8);
+					return 0;
+				}
+				v4 = 1;
+			}
+			sprintf(event + 0x9c, str_fmt_s, path);
+			v6 = *(unsigned int*) (a0 + 4);
+			((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = v6;
+			*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
+			((HE_MESSAGE_0D*) event)->f_58 = v6;
+			v4 = *(unsigned int*) (a1 + 4);
+			event[4] = 13;
+			event[0x36] = 2;
+			((HE_MESSAGE_0D*) event)->f_5c = v4;
+			((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(a0, v4);
+			d3_GetObjectWorldPosition(event + 0x80, v3);
+			d3_ComputeObjectYawToTarget((float*) (event + 0x90), v3);
+			cm_SendCopyEntityData((int) event);
+			return 1;
+		}
 	}
-	if (*a2 != 12) {
-		return 0;
-	}
-	v3 = *(unsigned int*) (a2 + 4);
-	*(int*) buildingName = str_gb_prefix;
-	strcat(buildingName, ((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
-	_strupr(buildingName + 2);
-	v4 = 0;
-	for (;;) {
-		if (!v4) {
-			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, buildingName);
-		}
-		else {
-			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName,
-				(char) (v4 + '@'));
-		}
-		v6 = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
-		if (v6) {
-			break;
-		}
-		if (v4) {
-			sprintf(buildingName, str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde,
-				((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
-			return 0;
-		}
-		v4 = 1;
-	}
-	sprintf(event + 0x9c, str_fmt_s, path);
-	*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
-	v6 = *(unsigned int*) (a0 + 4);
-
-	((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = v6;
-	((HE_MESSAGE_0D*) event)->f_58 = v6;
-
-	v4 = *(unsigned int*) (a1 + 4);
-	event[4] = 13;
-
-	event[0x36] = 2;
-	((HE_MESSAGE_0D*) event)->f_5c = v4; ((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(a0, v4);
-	d3_GetObjectWorldPosition(event + 0x80, v3);
-	d3_ComputeObjectYawToTarget((float*) (event + 0x90), v3);
-	cm_SendCopyEntityData((int) event);
-	return 1;
+	return 0;
 }

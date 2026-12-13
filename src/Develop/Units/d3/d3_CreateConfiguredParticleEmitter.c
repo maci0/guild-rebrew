@@ -1,4 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <string.h>
 typedef struct EMITTER_CONFIG EMITTER_CONFIG;
 void d3_SetEffectDirection(char*, int, int);
@@ -24,20 +25,23 @@ int d3_CreateConfiguredParticleEmitter(
 	system = 0;
 	kind = *(int*) configuration;
 	if (kind == 0) {
-		system = ((char* (*) (unsigned int, char*, int, float, int, int
-		) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x456340);
+		system = ((
+			char* (*)(unsigned int, char*, int, float, int, int)
+		) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x456340);
 		result = (int) system;
 		goto ready;
 	}
 	else if (kind == 1) {
 		callback = 0x456b50;
-		result = (int) (system = ((char* (*) (unsigned int, char*, int, float, int, int
-						) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback));
+		result = (int) (system = ((
+							char* (*)(unsigned int, char*, int, float, int, int)
+						) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback));
 	}
 	else if (kind == 2) {
 		callback = 0x457450;
-		result = (int) (system = ((char* (*) (unsigned int, char*, int, float, int, int
-						) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback));
+		result = (int) (system = ((
+							char* (*)(unsigned int, char*, int, float, int, int)
+						) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback));
 	}
 	else {
 		goto finish;

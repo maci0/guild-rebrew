@@ -34,45 +34,61 @@ void d2_DestroyScrollPerga(void);
 /* ADDRESS: GOLD 0x004b36d0 */
 void d2_ShowHistoryScrollDialog(int arg)
 {
-    char text[0x1fb8], name[0x100];
-    int h, w;
+	int h;
+	int w;
+	int* volatile q;
+	char name[0x100], text[0x1fb8];
+	volatile char* p;
+	volatile int sz;
 
-    memset(name, 0, sizeof(name));
-    memset(text, 0, sizeof(text));
-    if (hst_ReadNextChronicleEntry((int)name, text, arg) != 1) return;
-    h = d2_CreateScrollPerga();
-    d2_SetOverlayAnimation(0, 0);
-    d2_SetForm(h, 1);
-    w = d2_CurrentWindowId;
-    d2_SetForm(h, 2);
-    io_AppendText((char*)0x10b0);
-    d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-    *(int*)(0xf8f384+w*0x3c4) = 0x18;
-    d2_SetForm(h, 1);
-    io_AppendText("$C%s", text);
-    d2_SetForm(h, 3);
-    io_AppendText("$C$Z$[%s$]", name);
-    d2_DialogButtonAction = -1;
-    do {
-        d2_UpdateScrollPerga();
-        if (d2_DialogButtonAction == 0) {
-            memset(text, 0, sizeof(text));
-            memset(name, 0, sizeof(name));
-            if (hst_ReadNextChronicleEntry((int)name, text, arg) != 1) d2_DialogCloseRequested = 1;
-            else {
-                d2_SetForm(h, 2);
-                io_AppendText((char*)0x10b0);
-                d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-                *(int*)(0xf8f384+w*0x3c4) = 0x18;
-                d2_SetForm(h, 1);
-                io_AppendText((char*)0x601f5c, text);
-                *(int*)(*(int*)0x6ed980+0x248) = 0;
-                *(unsigned char*)(*(int*)0x6ed980+0x260) = 2;
-                d2_SetForm(h, 3);
-                io_AppendText((char*)0x601f50, name);
-            }
-        }
-    } while (main_RunFrameLoop((int)d2_ShowHistoryScrollDialog, 0x66087) != 0);
-    d2_DestroyScrollPerga();
+	p = name;
+	sz = sizeof(name);
+	memset((void*) p, 0, sz);
+	p = text;
+	sz = sizeof(text);
+	memset((void*) p, 0, sz);
+	if (hst_ReadNextChronicleEntry((int) name, text, arg) == 1) {
+		h = d2_CreateScrollPerga();
+		d2_SetOverlayAnimation(0, 0);
+		d2_SetForm(h, 1);
+		w = d2_CurrentWindowId;
+		d2_SetForm(h, 2);
+		io_AppendText((char*) 0x10b0);
+		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
+		q = (int*) (0xf8f384 + w * 0x3c4);
+		*q = 0x18;
+		d2_SetForm(h, 1);
+		io_AppendText((char*) 0x601f5c, text);
+		d2_SetForm(h, 3);
+		io_AppendText((char*) 0x601f50, name);
+		d2_DialogButtonAction = -1;
+		do {
+			d2_UpdateScrollPerga();
+			if (d2_DialogButtonAction == 0) {
+				p = text;
+				sz = sizeof(text);
+				memset((void*) p, 0, sz);
+				p = name;
+				sz = sizeof(name);
+				memset((void*) p, 0, sz);
+				if (hst_ReadNextChronicleEntry((int) name, text, arg) != 1) {
+					d2_DialogCloseRequested = 1;
+				}
+				else {
+					d2_SetForm(h, 2);
+					io_AppendText((char*) 0x10b0);
+					d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
+					*q = 0x18;
+					d2_SetForm(h, 1);
+					io_AppendText((char*) 0x601f5c, text);
+					*(int*) (*(int*) 0x6ed980 + 0x248) = 0;
+					*(unsigned char*) (*(int*) 0x6ed980 + 0x260) = 2;
+					d2_SetForm(h, 3);
+					io_AppendText((char*) 0x601f50, name);
+				}
+			}
+		} while (main_RunFrameLoop((int) d2_ShowHistoryScrollDialog, 0x66087) != 0);
+		d2_DestroyScrollPerga();
+	}
 }
 #endif

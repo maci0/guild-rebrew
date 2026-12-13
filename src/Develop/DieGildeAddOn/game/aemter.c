@@ -521,6 +521,7 @@ int amt_ValidateOfficeApplication(unsigned char* arg)
 	int i;
 	int j;
 
+	other = (OFFICE_SLOT_VIEW*) g_office_slots;
 	owner = (unsigned char*) gm_LookupEntityRecordById(*(int*) arg);
 	if (owner == 0) {
 		goto fail;
@@ -532,8 +533,9 @@ int amt_ValidateOfficeApplication(unsigned char* arg)
 		goto fail;
 	}
 	want = arg[4];
-	slot = (OFFICE_SLOT_VIEW*) amt_OfficeSlots;
-	for (i = 0; (int) slot < (int) amt_OfficeSlots + 0x2d0; slot++, i++) {
+	i = 0;
+	slot = other;
+	for (; (int) slot < (int) (((OFFICE_SLOT_VIEW*) g_office_slots) + 30); slot++, i++) {
 		if (slot->type == want) {
 			goto found;
 		}
@@ -545,63 +547,64 @@ found:
 		goto fail;
 	}
 	c = arg[6];
-	if (c != ((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].tag) {
+	if (c != ((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag) {
 		goto fail;
 	}
-	if (arg[5] == 0xff) {
-		if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].id != -1) {
+	if (arg[5] != 0xff) {
+		want = arg[5];
+		j = 0;
+		other = (OFFICE_SLOT_VIEW*) g_office_slots;
+		for (; (int) other < (int) (((OFFICE_SLOT_VIEW*) g_office_slots) + 30); other++, j++) {
+			if (other->type == want) {
+				goto found2;
+			}
+		}
+		return 0;
+	found2:
+		if (j >= 0x1e) {
 			goto fail;
 		}
-		if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].state != 3) {
+		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag != ((OFFICE_SLOT_VIEW*) g_office_slots)[j].tag) {
 			goto fail;
 		}
-		if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].count >= 4) {
+		rec = *(OFFICE_ROLE_VIEW*) &g_office_role_templates[((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag];
+		if (rec.f0 != c) {
 			goto fail;
 		}
-		*(unsigned char*) (owner + 0x168) = c;
-		((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].count++;
+		if (rec.f4 == 0) {
+			goto fail;
+		}
+		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].id != -1) {
+			goto fail;
+		}
+		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].state != 3) {
+			goto fail;
+		}
+		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].count >= 4) {
+			goto fail;
+		}
+		if (((OFFICE_SLOT_VIEW*) g_office_slots)[j].id != -1) {
+			goto fail;
+		}
+		if (((OFFICE_SLOT_VIEW*) g_office_slots)[j].count >= 4) {
+			goto fail;
+		}
+		*(unsigned char*) (owner + 0x168) = ((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag;
+		((OFFICE_SLOT_VIEW*) g_office_slots)[i].count++;
+		((OFFICE_SLOT_VIEW*) g_office_slots)[j].count++;
 		return 1;
 	}
-	want = arg[5];
-	other = (OFFICE_SLOT_VIEW*) amt_OfficeSlots;
-	for (j = 0; (int) other < (int) amt_OfficeSlots + 0x2d0; other++, j++) {
-		if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[j].type == want) {
-			goto found2;
-		}
-	}
-	return 0;
-found2:
-	if (j >= 0x1e) {
+	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].id != -1) {
 		goto fail;
 	}
-	if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].tag != ((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[j].tag) {
+	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].state != 3) {
 		goto fail;
 	}
-	rec = ((OFFICE_ROLE_VIEW*) g_office_role_templates)[((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].tag];
-	if (c != rec.f0) {
-		goto fail;
-	}
-	if (rec.f4 == 0) {
-		goto fail;
-	}
-	if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].id != -1) {
-		goto fail;
-	}
-	if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].state != 3) {
-		goto fail;
-	}
-	if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].count >= 4) {
-		goto fail;
-	}
-	if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[j].id != -1) {
-		goto fail;
-	}
-	if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[j].count >= 4) {
+	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].count >= 4) {
 		goto fail;
 	}
 	*(unsigned char*) (owner + 0x168) = c;
-	((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].count++;
-	((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[j].count++;
+	((OFFICE_SLOT_VIEW*) g_office_slots)[i].count++;
 	return 1;
 }
 #endif

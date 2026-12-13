@@ -62,7 +62,8 @@ void msx_UpdateTracks(void)
 				}
 				if (c->f120 != 0) {
 					n = c->f120 * msx_TrackFadeDuration / c->f118;
-				} else {
+				}
+				else {
 					n = msx_TrackFadeDuration;
 				}
 				if (n != 0 && n > c->f10c - c->f110) {
@@ -71,12 +72,14 @@ void msx_UpdateTracks(void)
 						c->f114 = 0;
 						c->f11c = c->f118;
 					}
-				} else {
+				}
+				else {
 					c->f114 = 0;
 					c->f11c = c->f118;
 				}
 				msx_SetStreamVolume(c->handle, c->f11c);
-			} else if (c->f114 == 2) {
+			}
+			else if (c->f114 == 2) {
 				if (c->f10c < c->f110) {
 					c->f10c = c->f110;
 				}
@@ -87,7 +90,8 @@ void msx_UpdateTracks(void)
 					c->f11c = v;
 					if (v > 2) {
 						msx_SetStreamVolume(c->handle, v);
-					} else {
+					}
+					else {
 						c->f114 = 0;
 						c->f11c = 0;
 						msx_SetStreamVolume(c->handle, 0);
@@ -101,7 +105,8 @@ void msx_UpdateTracks(void)
 							c->next = 0;
 						}
 					}
-				} else {
+				}
+				else {
 					c->f114 = v;
 					c->f11c = v;
 					msx_SetStreamVolume(c->handle, v);
@@ -117,12 +122,15 @@ void msx_UpdateTracks(void)
 				}
 			}
 		}
-		if (0.0f <= msx_MasterFadeTarget) {
+		if (msx_MasterFadeTarget >= 0.0f) {
 			t = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
 			t -= msx_MasterFadeStartTime;
 			if (t < msx_MasterFadeDuration) {
-				msx_MasterFadeScale = (msx_MasterFadeTarget - msx_MasterFadeStart) / (float) msx_MasterFadeDuration * (float) t + msx_MasterFadeStart;
-			} else {
+				msx_MasterFadeScale =
+					(msx_MasterFadeTarget - msx_MasterFadeStart) / (float) msx_MasterFadeDuration * (float) t +
+					msx_MasterFadeStart;
+			}
+			else {
 				msx_MasterFadeScale = msx_MasterFadeTarget;
 				msx_MasterFadeTarget = -1.0f;
 			}

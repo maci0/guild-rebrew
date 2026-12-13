@@ -1,12 +1,11 @@
-#include "client_game_tables.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "client_game_tables.h"
+
+#include <string.h>
 extern float flt_0_01667;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
@@ -32,8 +31,7 @@ extern int gm_FindBuildingOwner(void* p);
 extern int gm_eval_SlotVoll(int a, int b, int c);
 extern void cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
 extern void io_FormatTextBuffer(char* buf, int id, ...);
-extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e,
-	int f, int g, int h, char* i);
+extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e, int f, int g, int h, char* i);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern char gm_EntityIdField[];
 extern int gm_SlotTableKindView[768];
@@ -61,6 +59,7 @@ void he_RunRohstoffsuchen(char* event)
 	int handle;
 	int mode;
 	int i;
+	unsigned short house;
 	int len;
 	float fvalue;
 	float increment;

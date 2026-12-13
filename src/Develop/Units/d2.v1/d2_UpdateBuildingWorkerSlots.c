@@ -1,7 +1,7 @@
-#include <stdio.h>
-
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdio.h>
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x08];
@@ -16,12 +16,14 @@ typedef struct D2_CONTROL_TL {
 	char pad5c[0x10];
 	int value_06c;
 	char pad70[0x2f0 - 0x70];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 #endif
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_empty[]; extern int d2_PlayerBarFormId; extern char d2_PlayerBarEntityFilterMode;
+extern char str_empty[];
+extern int d2_PlayerBarFormId;
+extern char d2_PlayerBarEntityFilterMode;
 
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
 void d2_CloseWindow(int id);
@@ -154,7 +156,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					v13 = &v13[10];
 					v6 += 1;
 				} while ((int) v13 < (WORKER_SLOTS_BASE + 0x510));
-				if (0x20 < v6) {
+				if (v6 > 0x20) {
 					break;
 				}
 				gm_FormatEntityTitleAndName(v3, 1, 1, v8);
@@ -171,10 +173,10 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v15].value_06c)) = 1;
 				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + (WORKER_SLOTS_BASE + 0x14))]
 									   .width) = 0x5f;
-				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)].value_058
-				) = 1;
-				*(char**) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)].associated_object
-				) = v11 - 0x165;
+				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)]
+									   .value_058) = 1;
+				*(char**) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)]
+								.associated_object) = v11 - 0x165;
 				if (*(int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) != -1) {
 					d2_CloseWindow(*(int*) (v6 + (WORKER_SLOTS_BASE + 0x18)));
 					*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) = 0xffffffff;

@@ -45,68 +45,98 @@ void gm_UpdateTownSeasonPrices(int townRow, char* timeSource)
 	int k;
 	int i;
 	int v;
+	int pi;
+	int sp;
 	char kind;
 
 	gm_PackGameTime(timeSource, &stamp);
 	year = stamp.year;
 
 	for (n = 0; n < 9; n++) {
-		if (gm_SeasonCurveTable[townRow].a[n].key >= gm_SeasonCurveTable[townRow].a[n + 1].key)
+		if (((CurveRow*) 0x8680c0)[townRow].a[n].key >= ((CurveRow*) 0x8680c0)[townRow].a[n + 1].key) {
 			break;
+		}
 	}
-	if (n >= 9)
+	if (n >= 9) {
 		n = 9;
+	}
 	for (k = 0; k < n; k++) {
-		if (gm_SeasonCurveTable[townRow].a[k].key >= year)
+		if (((CurveRow*) 0x8680c0)[townRow].a[k].key >= year) {
 			break;
+		}
 	}
 	if (k >= n - 1) {
-		gm_SeasonTable[townRow].unk_00 = gm_SeasonCurveTable[townRow].a[n].val;
-	} else if (year == gm_SeasonCurveTable[townRow].a[k].key) {
-		gm_SeasonTable[townRow].unk_00 = (stamp.month + (year - gm_SeasonCurveTable[townRow].a[k].key) * 12) * (gm_SeasonCurveTable[townRow].a[k + 2].val - gm_SeasonCurveTable[townRow].a[k + 1].val)
-		    / ((gm_SeasonCurveTable[townRow].a[k + 1].key - gm_SeasonCurveTable[townRow].a[k].key) * 12) + gm_SeasonCurveTable[townRow].a[k + 1].val;
-	} else if (k > 0) {
-		gm_SeasonTable[townRow].unk_00 = (stamp.month + (year - gm_SeasonCurveTable[townRow].a[k - 1].key) * 12) * (gm_SeasonCurveTable[townRow].a[k + 1].val - gm_SeasonCurveTable[townRow].a[k].val)
-		    / ((gm_SeasonCurveTable[townRow].a[k].key - gm_SeasonCurveTable[townRow].a[k - 1].key) * 12) + gm_SeasonCurveTable[townRow].a[k].val;
-	} else {
-		gm_SeasonTable[townRow].unk_00 = gm_SeasonCurveTable[townRow].a[1].val;
+		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = ((CurveRow*) 0x8680c0)[townRow].a[n].val;
 	}
-	gm_SeasonTable[townRow].unk_00 = gm_SeasonTable[townRow].unk_04 * gm_SeasonTable[townRow].unk_00 / 1000;
+	else if (year == ((CurveRow*) 0x8680c0)[townRow].a[k].key) {
+		v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].a[k].key) * 12) *
+				(((CurveRow*) 0x8680c0)[townRow].a[k + 2].val - ((CurveRow*) 0x8680c0)[townRow].a[k + 1].val) /
+				((((CurveRow*) 0x8680c0)[townRow].a[k + 1].key - ((CurveRow*) 0x8680c0)[townRow].a[k].key) * 12) +
+			((CurveRow*) 0x8680c0)[townRow].a[k + 1].val;
+		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = v;
+	}
+	else if (k > 0) {
+		v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].a[k - 1].key) * 12) *
+				(((CurveRow*) 0x8680c0)[townRow].a[k + 1].val - ((CurveRow*) 0x8680c0)[townRow].a[k].val) /
+				((((CurveRow*) 0x8680c0)[townRow].a[k].key - ((CurveRow*) 0x8680c0)[townRow].a[k - 1].key) * 12) +
+			((CurveRow*) 0x8680c0)[townRow].a[k].val;
+		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = v;
+	}
+	else {
+		*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = ((CurveRow*) 0x8680c0)[townRow].a[1].val;
+	}
+	sp = *(int*) ((char*) 0x85ab80 + townRow * 0x2a90);
+	*(int*) ((char*) 0x85ab80 + townRow * 0x2a90) = *(int*) ((char*) 0x85ab84 + townRow * 0x2a90) * sp / 1000;
 
 	for (n = 0; n < 9; n++) {
-		if (gm_SeasonCurveTable[townRow].b[n].key >= gm_SeasonCurveTable[townRow].b[n + 1].key)
+		if (((CurveRow*) 0x8680c0)[townRow].b[n].key >= ((CurveRow*) 0x8680c0)[townRow].b[n + 1].key) {
 			break;
+		}
 	}
-	if (n >= 9)
+	if (n >= 9) {
 		n = 9;
+	}
 	for (k = 0; k < n; k++) {
-		if (gm_SeasonCurveTable[townRow].b[k].key >= year)
+		if (((CurveRow*) 0x8680c0)[townRow].b[k].key >= year) {
 			break;
+		}
 	}
 	if (k >= n - 1) {
-		gm_SeasonTable[townRow].unk_08 = gm_SeasonCurveTable[townRow].b[n].val;
-	} else {
-		if (year == gm_SeasonCurveTable[townRow].b[k].key) {
-			v = (stamp.month + (year - gm_SeasonCurveTable[townRow].b[k].key) * 12) * (gm_SeasonCurveTable[townRow].b[k + 2].val - gm_SeasonCurveTable[townRow].b[k + 1].val)
-			    / ((gm_SeasonCurveTable[townRow].b[k + 1].key - gm_SeasonCurveTable[townRow].b[k].key) * 12) + gm_SeasonCurveTable[townRow].b[k + 1].val;
-		} else if (k > 0) {
-			v = (stamp.month + (year - gm_SeasonCurveTable[townRow].b[k - 1].key) * 12) * (gm_SeasonCurveTable[townRow].b[k + 1].val - gm_SeasonCurveTable[townRow].b[k].val)
-			    / ((gm_SeasonCurveTable[townRow].b[k].key - gm_SeasonCurveTable[townRow].b[k - 1].key) * 12) + gm_SeasonCurveTable[townRow].b[k].val;
-		} else {
-			v = gm_SeasonCurveTable[townRow].b[1].val;
-		}
-		gm_SeasonTable[townRow].unk_08 = v;
+		*(int*) ((char*) 0x85ab88 + townRow * 0x2a90) = ((CurveRow*) 0x8680c0)[townRow].b[n].val;
 	}
-	gm_SeasonTable[townRow].unk_08 = gm_SeasonTable[townRow].unk_0c * gm_SeasonTable[townRow].unk_08 / 1000;
+	else {
+		if (year == ((CurveRow*) 0x8680c0)[townRow].b[k].key) {
+			v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].b[k].key) * 12) *
+					(((CurveRow*) 0x8680c0)[townRow].b[k + 2].val - ((CurveRow*) 0x8680c0)[townRow].b[k + 1].val) /
+					((((CurveRow*) 0x8680c0)[townRow].b[k + 1].key - ((CurveRow*) 0x8680c0)[townRow].b[k].key) * 12) +
+				((CurveRow*) 0x8680c0)[townRow].b[k + 1].val;
+		}
+		else if (k > 0) {
+			v = (stamp.month + (year - ((CurveRow*) 0x8680c0)[townRow].b[k - 1].key) * 12) *
+					(((CurveRow*) 0x8680c0)[townRow].b[k + 1].val - ((CurveRow*) 0x8680c0)[townRow].b[k].val) /
+					((((CurveRow*) 0x8680c0)[townRow].b[k].key - ((CurveRow*) 0x8680c0)[townRow].b[k - 1].key) * 12) +
+				((CurveRow*) 0x8680c0)[townRow].b[k].val;
+		}
+		else {
+			v = ((CurveRow*) 0x8680c0)[townRow].b[1].val;
+		}
+		*(int*) ((char*) 0x85ab88 + townRow * 0x2a90) = v;
+	}
+	sp = *(int*) ((char*) 0x85ab88 + townRow * 0x2a90);
+	*(int*) ((char*) 0x85ab88 + townRow * 0x2a90) = *(int*) ((char*) 0x85ab8c + townRow * 0x2a90) * sp / 1000;
 	for (i = 0; i < 85; i++) {
-		kind = (*(char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[gm_SeasonTable[townRow].slots[i].objekt_id].kind);
+		pi = (int) lpObjektePROT + gm_SeasonTable[townRow].slots[i].objekt_id * sizeof(OBJECT_PROTOTYPE);
+		kind = *(char*) pi;
 		if (kind != 0x17 && kind != 0x25) {
-			gm_SeasonTable[townRow].slots[i].basis_stock = (((double) gm_CalcTownSlotTargetStock(townRow, i) - gm_SeasonTable[townRow].slots[i].basis_stock) * 0.5 +
-			    gm_SeasonTable[townRow].slots[i].basis_stock);
+			gm_SeasonTable[townRow].slots[i].basis_stock =
+				(((double) gm_CalcTownSlotTargetStock(townRow, i) - gm_SeasonTable[townRow].slots[i].basis_stock) *
+					 0.5 +
+				 gm_SeasonTable[townRow].slots[i].basis_stock);
 		}
 		if (townRow == gm_ActiveTownIndex) {
 			gm_SeasonTable[townRow].slots[i].production_supply = gm_CalcTownSlotProductionSupply(townRow, i);
-		} else {
+		}
+		else {
 			gm_SeasonTable[townRow].slots[i].production_supply = gm_SeasonTable[townRow].slots[i].supply_stock;
 		}
 		gm_SeasonTable[townRow].slots[i].price = gm_CalcMarketSlotPrice(townRow, i);

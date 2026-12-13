@@ -1,8 +1,8 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 #include "Develop/DieGildeAddOn/game/he_message_envelope.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern unsigned char g_entity_base[];
 
 extern pos14_7f4c00 gm_GameTime;
@@ -314,8 +314,8 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		 e += 0x21c) {
 		if ((id = *(unsigned short*) e) != 0xffff && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
 			*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0) {
-			((void (*)(int, int, unsigned int, int)
-			) he_AssignActionSlot)(*(int*) (actionCtx[1] + 0x16c), v, id, (int) rec);
+			((void (*)(int, int, unsigned int, int))
+				 he_AssignActionSlot)(*(int*) (actionCtx[1] + 0x16c), v, id, (int) rec);
 			actionCtx[8] = actionCtx[8] + 1;
 		}
 	}

@@ -2,10 +2,11 @@
  * Reports the goods stock of one town building to the server: collects the
  * producers, sums the segment stock and sends the message packet.
  */
-#include <string.h>
-#include <stdio.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <stdio.h>
+#include <string.h>
 extern float g_100b0e0;
 extern int g_100b0f4, ai_TradeCartCount, ai_ResourceCount, ai_ProductionGoodsCount;
 extern void* ai_TradeCartList[16];
@@ -21,13 +22,13 @@ typedef struct {
 	char* xb4;
 } Stats; /* 0xb8 */
 typedef struct {
-	int f00;              /* +0x00 */
-	unsigned char type;   /* +0x04 */
+	int f00;            /* +0x00 */
+	unsigned char type; /* +0x04 */
 	unsigned char f05;
-	unsigned char flag;   /* +0x06 */
+	unsigned char flag; /* +0x06 */
 	unsigned char f07;
-	int state;            /* +0x08 */
-	int f0c;              /* +0x0c */
+	int state; /* +0x08 */
+	int f0c;   /* +0x0c */
 	int f10;
 	int f14;
 	int f18;
@@ -36,16 +37,16 @@ typedef struct {
 	int p2c;
 	int p30;
 	unsigned short p34;
-	unsigned char flag2;  /* +0x36 */
+	unsigned char flag2; /* +0x36 */
 	char pad37[0x58 - 0x37];
 	int f58;
 	int f5c;
-	int f60;              /* +0x60 */
-	int slots[6];         /* +0x64 */
-	unsigned short ids[6];/* +0x7c */
-	int f88[4];           /* +0x88 */
+	int f60;               /* +0x60 */
+	int slots[6];          /* +0x64 */
+	unsigned short ids[6]; /* +0x7c */
+	int f88[4];            /* +0x88 */
 	char pad98[0x9d - 0x98];
-	unsigned char skip;   /* +0x9d */
+	unsigned char skip; /* +0x9d */
 	char pad9e[0xf8 - 0x9e];
 } Msg; /* 0xf8 */
 extern int lpObjektePROT;

@@ -1,17 +1,17 @@
-#include "character_stat_record.h"
-#include <string.h>
-#include <stdio.h>
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+#include "character_stat_record.h"
+
+#include <stdio.h>
+#include <string.h>
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
-#include "Develop/rebrew_types.h"
-#include "Develop/rebrew_globals.h"
-
 #include "Develop/DieGildeAddOn/game/preset_character.h"
+#include "Develop/rebrew_globals.h"
+#include "Develop/rebrew_types.h"
 extern unsigned char g_slot_table[];
 
 int gm_RandomMod(unsigned short n);
@@ -29,20 +29,20 @@ void amt_InitRulerEntity(int type, int a, int b, char* rec);
 
 /* Native Gold views; none allocate additional storage. */
 #define CHARACTER_SKILL_RANGES 0x5ee160
-#define CHARACTER_CLASS_DEFAULT_KIND ((char*)gm_CharacterStatRecords + 5)
+#define CHARACTER_CLASS_DEFAULT_KIND ((char*) gm_CharacterStatRecords + 5)
 #define CHARACTER_ENTITIES g_slot_table
 #define CHARACTER_TYPE_BYTES (g_slot_table + 2)
 #define CHARACTER_ICON_FIELDS (g_slot_table + 0x54)
 #define CHARACTER_ICON_FIELDS_END (g_slot_table + 0x65454)
-#define CHARACTER_RELATIONS ((char*)gm_EntityRelationMatrix)
-#define CHARACTER_RELATION_FLAGS ((char*)0x889f80)
+#define CHARACTER_RELATIONS ((char*) gm_EntityRelationMatrix)
+#define CHARACTER_RELATION_FLAGS ((char*) 0x889f80)
 #define CHARACTER_MALE_NAMES 0x143ac5c
 #define CHARACTER_FEMALE_NAMES 0x143af70
 #define CHARACTER_SURNAMES 0x143b178
-#define CHARACTER_ACTIVE_COUNT (*(int*)0x6f1bc0)
-#define CHARACTER_HUMAN_FAMILY_COUNT (*(int*)0x6f1bbc)
-#define CHARACTER_FAMILY_SEQUENCE (*(int*)0x6f1bb8)
-#define CHARACTER_ASSIGN_HEAD_ICON ((void (*)(char*))0x4fb890)
+#define CHARACTER_ACTIVE_COUNT (*(int*) 0x6f1bc0)
+#define CHARACTER_HUMAN_FAMILY_COUNT (*(int*) 0x6f1bbc)
+#define CHARACTER_FAMILY_SEQUENCE (*(int*) 0x6f1bb8)
+#define CHARACTER_ASSIGN_HEAD_ICON ((void (*)(char*)) 0x4fb890)
 #define CHARACTER_ID_FORMAT "----->SpID= %i playermode= %i"
 #define CHARACTER_DEBUG_FORMAT "----->PlayerID= %i PlayerName= %s"
 

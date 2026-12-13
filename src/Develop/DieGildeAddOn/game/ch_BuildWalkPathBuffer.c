@@ -12,8 +12,8 @@ char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #if defined(REBREW_GOLD)
 char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #endif
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/Units/d3/d3_object.h"
 void m_FreeTracked(int);
 int m_alloc(int, char*);
 int ch_DownsamplePath(char*, void*, char*, void*);
@@ -63,44 +63,37 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 
 	v1 = *(int*) (self + 0x14);
 	v4 = d3sm_GetObjectSuperMap(v1);
-	if (!d3sm_3D2SuperMap((float*) v4,
-	                  (float*) (*(int*) (*(int*) (self + 0x14) + 0x34) + 0x4c),
-	                  &a0, &v10, (float*) v9)) {
+	if (!d3sm_3D2SuperMap(
+			(float*) v4,
+			(float*) (*(int*) (*(int*) (self + 0x14) + 0x34) + 0x4c),
+			&a0,
+			&v10,
+			(float*) v9
+		)) {
 		return 0;
 	}
-	if (!d3sm_3D2SuperMap((float*) v4,
-	                  (float*) (*(int*) (*(int*) (self + 0x110) + 0x34) + 0x4c),
-	                  (int*) &v12, &v11, (float*) v9)) {
+	if (!d3sm_3D2SuperMap(
+			(float*) v4,
+			(float*) (*(int*) (*(int*) (self + 0x110) + 0x34) + 0x4c),
+			(int*) &v12,
+			&v11,
+			(float*) v9
+		)) {
 		return 0;
 	}
-	if (a0 < 1) {
-		a0 = 1;
-	} else {
-		v8 = *(int*) (v4 + 0x20) - 2;
-		if (a0 > v8) {
-			a0 = v8;
-		}
-	}
-	if (v10 < 1) {
-		v10 = 1;
-	} else {
-		v8 = *(int*) (v4 + 0x20) - 2;
-		if (v10 > v8) {
-			v10 = v8;
-		}
-	}
+	v10 = 1 > v10 ? 1 : (v10 > *(int*) (v4 + 0x20) + -2 ? *(int*) (v4 + 0x20) + -2 : v10);
+	a0 = 1 > a0 ? 1 : (a0 > *(int*) (v4 + 0x20) + -2 ? *(int*) (v4 + 0x20) + -2 : a0);
 	d3sm_FindNearestValidCell((int) v4, a0, v10, &v14, &v13);
 	v10 = v13;
 	a0 = v14;
-	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c),
-	             (float*) (self + 0x144), v12, v11, &v14, &v13, 4, 0);
+	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c), (float*) (self + 0x144), v12, v11, &v14, &v13, 4, 0);
 	v12 = v14;
 	v11 = v13;
 	*(int*) WALK_PATH_CELLS_PTR = WALK_PATH_CELLS;
 	*(int*) WALK_PATH_CAPACITY = 0x200;
-	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v14, v13,
-	                  *(unsigned char*) (v1 + 0x240));
-	if ((pathResult - -1) == 0) {
+	pathResult =
+		FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v12, v11, (int) *(unsigned char*) (v1 + 0x240));
+	if (pathResult == -1) {
 		return 0;
 	}
 	if (*(int*) (self + 0xf4)) {
@@ -112,15 +105,13 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	if (v6 == 0) {
 		__asm { int 3 }
 	}
-	*(int*) (self + 0xf0) =
-	    ch_DownsamplePath((char*) v1, (void*) WALK_PATH_COUNT, (char*) *(int*) (self + 0xf4),
-	                 v4);
-	v1 = *(int*) (self + 0x110);
+	*(int*) (self + 0xf0) = ch_DownsamplePath((char*) v1, (void*) WALK_PATH_COUNT, (char*) *(int*) (self + 0xf4), v4);
+	v6 = *(int*) (self + 0x110);
 	*(int*) (self + 0xf8) = 0;
 	*(int*) (self + 0xfc) = 0xffffffff;
-	*(int*) (self + 0x134) = *(int*) (*(int*) (v1 + 0x34) + 0x4c);
-	*(int*) (self + 0x138) = *(int*) (*(int*) (v1 + 0x34) + 0x50);
-	*(int*) (self + 0x13c) = *(int*) (*(int*) (v1 + 0x34) + 0x54);
+	*(int*) (self + 0x134) = *(int*) (*(int*) (v6 + 0x34) + 0x4c);
+	*(int*) (self + 0x138) = *(int*) (*(int*) (v6 + 0x34) + 0x50);
+	*(int*) (self + 0x13c) = *(int*) (*(int*) (v6 + 0x34) + 0x54);
 	return 1;
 #undef WALK_PATH_COUNT
 #undef WALK_PATH_CAPACITY

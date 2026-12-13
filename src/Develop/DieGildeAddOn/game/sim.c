@@ -378,12 +378,12 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 	char* e;
 	char* best;
 	char* list[0x10];
+	QUERY_LIMIT selected;
 	float p1[4];
 	float p2[3];
 	float bestd;
 	float d;
 	int n;
-	QUERY_LIMIT selected;
 	int currentExtra;
 	int best_n;
 
@@ -396,12 +396,12 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 		do {
 			{
 				QUERY_LIMIT current;
-				gm_GetBuildingSlotLimits(*(unsigned char*)e, current.word);
+				gm_GetBuildingSlotLimits(*(unsigned char*) e, current.word);
 				n = current.word[0];
 				currentExtra = current.word[1];
 			}
-			if ((unsigned short) *(unsigned char*) (e + 0x65) < (unsigned short)n
-			    && (*(unsigned char*) (e + 0x5a) & 1) == 0) {
+			if ((unsigned short) *(unsigned char*) (e + 0x65) < (unsigned short) n &&
+				(*(unsigned char*) (e + 0x5a) & 1) == 0) {
 				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && *(int*) (e + 0x61) != 0) {
 					d3_TransformPoint(*(int*) (e + 0x61), *(int*) (e + 0x61) + 0x4c, p1);
 					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, p2);
@@ -415,32 +415,34 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 						selected.word[1] = currentExtra;
 						bestd = d;
 					}
-				} else if (best == 0) {
+				}
+				else if (best == 0) {
 					best = e;
 					best_n = n;
 					selected.word[1] = currentExtra;
-				} else {
-					if ((float) *(unsigned char*) (e + 0x65) / (float) (n & 0xffff)
-					    < (float) *(unsigned char*) (best + 0x65) / (float) (best_n & 0xffff)) {
+				}
+				else {
+					if ((float) *(unsigned char*) (e + 0x65) / (float) (n & 0xffff) <
+						(float) *(unsigned char*) (best + 0x65) / (float) (best_n & 0xffff)) {
 						best = e;
 					}
 				}
 			}
 			e = gm_FindNextFilteredEntity();
 		} while (e != 0);
-		if (best != 0) {
-			return best;
+	}
+	if (best == 0) {
+		e = gm_StartFilteredEntitySearch(1, 5, 0x16);
+		memset(list, 0, sizeof(list));
+		n = 0;
+		while (e != 0 && (*(unsigned char*) (e + 0x5a) & 1) == 0 && n < 0x10) {
+			list[n] = e;
+			e = gm_FindNextFilteredEntity();
+			n++;
 		}
+		return list[gm_RandomMod((unsigned short) n) & 0xffff];
 	}
-	e = gm_StartFilteredEntitySearch(1, 5, 0x16);
-	memset(list, 0, sizeof(list));
-	n = 0;
-	while (e != 0 && (*(unsigned char*) (e + 0x5a) & 1) == 0 && n < 0x10) {
-		list[n] = e;
-		n++;
-		e = gm_FindNextFilteredEntity();
-	}
-	return list[gm_RandomMod((unsigned short) n) & 0xffff];
+	return best;
 }
 #endif
 
@@ -951,6 +953,7 @@ void gm_CollectPopulationStats(void)
 	char* p;
 	int i;
 	int idx;
+	float* q;
 #if defined(REBREW_GOLDDE)
 	const int entityTableEnd = 0x802140;
 #else
@@ -961,25 +964,26 @@ void gm_CollectPopulationStats(void)
 	memset(gm_SimCityStatsRecord, 0, 0x68);
 	i = 0;
 	do {
-		if (*(short*) p != -1
-		    && *(unsigned char*) (p + 8) > 0
-		    && *(unsigned char*) (p + 2) < 0xa) {
+		if (*(unsigned short*) p != 0xffff && *(unsigned char*) (p + 8) > 0 && *(unsigned char*) (p + 2) < 0xa) {
 			*(int*) &gm_SimCityStatsRecord[0] += 1;
 			idx = (int) MAX(MIN(gm_GetEntityAge(i) * 0.1f, 7.0f), 0.0f);
-			g_99f624[idx] += 1;
-			if (gm_CheckEntityAgeLimit(i) != 0)
-				g_99f644 += 1.0f;
-			g_99f648[idx] += gm_GetEntityHealth(p);
-			g_99f668[idx] += gm_GetEntityMaxHealth(p);
+			((int*) 0x99f624)[idx] += 1;
+			if (gm_CheckEntityAgeLimit(i) != 0) {
+				*(float*) 0x99f644 += 1.0f;
+			}
+			((float*) 0x99f648)[idx] += gm_GetEntityHealth(p);
+			((float*) 0x99f668)[idx] += gm_GetEntityMaxHealth(p);
 		}
 		p += 0x21c;
 		i++;
 	} while ((int) p < entityTableEnd);
-	for (p = gm_SimCityStatsRecord + 0x48; (int) p < (int) (gm_SimCityStatsRecord + 0x68); p += 4) {
-		*(float*) (p - 0x20) = (*(float*) (p - 0x20) / *(float*) p) * flt_100_0;
-		*(float*) p = *(float*) p / (float) *(int*) (p - 0x44);
-	}
-	g_99f644 = (g_99f644 / (float) *(int*) &gm_SimCityStatsRecord[0]) * flt_100_0;
+	q = (float*) 0x99f668;
+	do {
+		*(q - 8) = (*(q - 8) / *q) * flt_100_0;
+		*q = *q / (float) *(int*) ((char*) q - 0x44);
+		q++;
+	} while ((int) q < 0x99f688);
+	*(float*) 0x99f644 = (*(float*) 0x99f644 / (float) *(int*) &gm_SimCityStatsRecord[0]) * flt_100_0;
 }
 #endif
 

@@ -98,8 +98,6 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 	unsigned short* dst;
 	unsigned int* line;
 	unsigned int* q;
-	unsigned int* end;
-	unsigned int height;
 	unsigned int off;
 	int row;
 	unsigned int i;
@@ -107,41 +105,46 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 	unsigned int n;
 	unsigned int r;
 	unsigned short* d;
-	unsigned int* src;
-	unsigned int first;
+	unsigned short* src;
+	int first;
 	unsigned int h;
+	unsigned short height;
+	unsigned short width;
 
 	q = (unsigned int*) ((char*) spr + 0x36);
 	line = (unsigned int*) ((char*) spr + 0x32);
-	dst = (unsigned short*) (*(int*) (s + 0x1c)
-	 + (*(int*) (s + 0x10) * (int) y + x) * 2);
+	dst = (unsigned short*) (*(int*) (s + 0x1c) + (*(int*) (s + 0x10) * (int) y + x) * 2);
+	height = 0;
 	height = *(unsigned short*) ((char*) spr + 0xa);
 	if ((int) (height + y) < d2_ClipTop) {
 		return 0;
 	}
-	h = *(unsigned short*) ((char*) spr + 6);
-	if (x + (int) h / (int) zoom > d2_ClipRight) {
+	width = 0;
+	width = *(unsigned short*) ((char*) spr + 6);
+	if (x + (int) width / (int) zoom > d2_ClipRight) {
 		return 0;
 	}
-	if (x + (int) h < d2_ClipLeft) {
+	if (x + (int) width < d2_ClipLeft) {
 		return 0;
 	}
-	if (d2_ClipBottom < ((int) height / (int) zoom + (int) y)) {
-		height = (d2_ClipBottom - (int) y) * zoom;
+	if ((int) height / (int) zoom + (int) y > *(int*) 0x67d968) {
+		h = (*(int*) 0x67d968 - (int) y) * zoom;
+	}
+	else {
+		h = height;
 	}
 	off = 0;
 	row = 0;
 	if ((int) y >= d2_ClipTop) {
-		while (row < (int) height) {
+		while (row < (int) h) {
 			first = (row % (int) zoom) == 0;
-			end = q;
 			d = dst;
+			k = 0;
 			if (*line > 0) {
-				k = 0;
 				do {
 					r = (*q >> 1) + off;
-					off = r % zoom;
 					d += r / zoom;
+					off = r % zoom;
 					if (first) {
 						src = q + 2;
 						r = 0;
@@ -158,35 +161,32 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 					}
 					k++;
 					q = (unsigned int*) ((char*) q + q[1] * 2 + 8);
-					end = q;
 				} while (k < *line);
 			}
 			if (first) {
-				dst += *(int*) (s + 0x10);
+				dst = (unsigned short*) ((char*) dst + *(int*) (s + 0x10) * 2);
 			}
-			q = end + 1;
-			line = end;
+			line = q;
+			q++;
 			row++;
 		}
 		return 1;
 	}
-	while (row < (int) height) {
+	while (row < (int) h) {
 		first = (row % (int) zoom) == 0;
-		end = q;
 		d = dst;
+		k = 0;
 		if (*line > 0) {
-			k = 0;
 			do {
-				r = off + (*q >> 1);
-				off = r % zoom;
-				d += r / zoom;
+				off += *q >> 1;
+				d += off / zoom;
 				if (first) {
 					src = q + 2;
 					r = 0;
 					n = (q[1] + off) / zoom;
 					if (n > 0) {
 						do {
-							if (d2_ClipTop <= (row / (int) zoom + (int) y)) {
+							if ((row / (int) zoom + (int) y) >= d2_ClipTop) {
 								*d = *(unsigned short*) src;
 							}
 							src = (unsigned int*) ((char*) src + zoom * 2);
@@ -198,14 +198,13 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 				}
 				k++;
 				q = (unsigned int*) ((char*) q + q[1] * 2 + 8);
-				end = q;
 			} while (k < *line);
 		}
 		if (first) {
 			dst += *(int*) (s + 0x10);
 		}
-		q = end + 1;
-		line = end;
+		line = q;
+		q++;
 		row++;
 	}
 

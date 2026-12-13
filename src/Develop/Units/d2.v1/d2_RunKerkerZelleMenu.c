@@ -1,15 +1,15 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern void *gm_LookupEntityRecordById(int);
-extern void *ch_SpawnEntityCharacter(void *, void *, int, int, int, unsigned long);
-extern void cm_RequestChrMoveToUniverse(void *, int, int, unsigned long);
+extern void* gm_LookupEntityRecordById(int);
+extern void* ch_SpawnEntityCharacter(void*, void*, int, int, int, unsigned long);
+extern void cm_RequestChrMoveToUniverse(void*, int, int, unsigned long);
 extern int main_RunFrameLoop(unsigned long, int);
-extern void *RegisterStatusText(unsigned long, long, int);
+extern void* RegisterStatusText(unsigned long, long, int);
 extern void d2_StartEntfuehrungDialog(long);
 extern void d2_RunLoesegeldDialog(long);
 extern void d2_AttemptThiefRescue(long);
-extern void ch_DestroyCharacter(void *);
+extern void ch_DestroyCharacter(void*);
 extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags;
 /* ADDRESS: GOLDTL 0x005af140 */
 void d2_RunKerkerZelleMenu(void* a0, void* a1)
@@ -25,8 +25,8 @@ void d2_RunKerkerZelleMenu(void* a0, void* a1)
 	v = *(int*) ((char*) a0 + 0x65);
 	esi = 0;
 	edi = 0;
-	ebx = 0;
 	ebp = 0;
+	ebx = 0;
 	made = 0;
 	if (v != -1) {
 		esi = gm_LookupEntityRecordById(v);
@@ -58,14 +58,14 @@ void d2_RunKerkerZelleMenu(void* a0, void* a1)
 			v = d2_SelectedEntityUiFlags;
 			if (v & 0x200) {
 				edi = RegisterStatusText(0x6ab334, *(long*) 0x14ab9fc, 0x16);
-				ebx = RegisterStatusText(0x6ab320, *(long*) 0x14aba2c, 0x16);
+				ebp = RegisterStatusText(0x6ab320, *(long*) 0x14aba2c, 0x16);
 			}
 			if (esi != 0) {
 				w = ((ENTITY_SLOT*) esi)->entity_id.s32;
 				v = gm_LocalPlayerSlot;
-				if (((int(*)[135]) gm_EntityIdField)[v][0] == w) {
+				if (((int (*)[135]) gm_EntityIdField)[v][0] == w) {
 					if ((unsigned char) *((char*) esi + 0x1b1) > 0) {
-						ebp = RegisterStatusText(0x6ab30c, *(long*) 0x14b52dc, 0x16);
+						ebx = RegisterStatusText(0x6ab30c, *(long*) 0x14b52dc, 0x16);
 					}
 				}
 			}

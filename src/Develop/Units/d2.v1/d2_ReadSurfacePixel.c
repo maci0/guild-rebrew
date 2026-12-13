@@ -21,11 +21,16 @@ void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, un
 void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 {
 	char* b;
+	Surf* p;
 	int off;
-	int n; unsigned char c0, c1, c2;
+	int n;
+	int v;
+	unsigned char c0, c1, c2;
 
-	n = s->bpp >> 3;
-	switch (s->bpp) {
+	p = s;
+	v = p->bpp;
+	n = v >> 3;
+	switch (v) {
 	case 15:
 	case 16:
 #if defined(REBREW_GOLD)
@@ -38,18 +43,25 @@ void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 #endif
 		break;
 	case 24:
-		off = (s->pitch * y + x) * n;
+		off = s->pitch * y + x;
+		off *= n;
 		b = s->bits + off;
-		c0 = b[0]; c1 = b[1]; c2 = b[2];
+		c0 = b[0];
+		c1 = b[1];
+		c2 = b[2];
 
 		break;
 	case 32:
 		off = s->pitch * y + x;
 		b = s->bits + off * 4;
 #if defined(REBREW_GOLD)
-		c0 = b[0]; c1 = b[4]; c2 = b[8];
+		c0 = b[0];
+		c1 = b[4];
+		c2 = b[8];
 #else
-		c0 = b[2]; c1 = b[1]; c2 = b[0];
+		c0 = b[2];
+		c1 = b[1];
+		c2 = b[0];
 #endif
 
 		break;
@@ -64,5 +76,7 @@ void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 #endif
 		break;
 	}
-	dst[0] = c0; dst[1] = c1; dst[2] = c2;
+	dst[0] = c0;
+	dst[1] = c1;
+	dst[2] = c2;
 }

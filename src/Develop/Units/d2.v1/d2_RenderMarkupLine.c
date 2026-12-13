@@ -164,10 +164,10 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	int special;
 	int hflag;
 	int x;
-	int lastc;
+	char lastc;
 	int cnt;
 	D2_MARKUP_DRAW draw;
-	char c;
+	int uc;
 
 	w = MARKUP_WINDOW(win);
 	savedFlags = MARKUP_FLAGS(w);
@@ -184,9 +184,11 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 #endif
 	special = -1;
 	step = MARKUP_GAP;
+	lastc = 0;
 	if (newflags != 0) {
 		MARKUP_FLAGS(w) = newflags;
 	}
+	cnt = MARKUP_FONT_HEIGHT;
 	if (MARKUP_SKIP_DRAW == 1) {
 		goto out;
 	}
@@ -198,8 +200,8 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	if (base < w->count) {
 		for (k = base; k < w->count; k++) {
 			tile = &MARKUP_TILES[w->children[k]];
-			if (MARKUP_SKIP(tile) == 0 && MARKUP_Y(tile) < y + MARKUP_FONT_HEIGHT
-			    && y < MARKUP_Y(tile) + MARKUP_HEIGHT(tile) && newflags != 0x40) {
+			if (MARKUP_SKIP(tile) == 0 && y + cnt > MARKUP_Y(tile) && y < MARKUP_Y(tile) + MARKUP_HEIGHT(tile) &&
+				newflags != 0x40) {
 				sum += 6 + MARKUP_WIDTH(tile) + MARKUP_SPACING;
 			}
 		}
@@ -207,20 +209,21 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	x = xstart;
 	if ((MARKUP_FLAGS(w) & 0x80) && MARKUP_COUNT > 1 && (char) flag == 0) {
 		n = (xlimit - sum) - xstart;
-		step = n / (MARKUP_COUNT - 1);
-		rem = n % (MARKUP_COUNT - 1);
-	} else if (MARKUP_FLAGS(w) & 0x40) {
+		cnt = MARKUP_COUNT - 1;
+		step = n / cnt;
+		rem = n % cnt;
+	}
+	else if (MARKUP_FLAGS(w) & 0x40) {
 		x = (xlimit - (MARKUP_COUNT - 1) * step) - sum;
-	} else if (MARKUP_FLAGS(w) & 0x100) {
+	}
+	else if (MARKUP_FLAGS(w) & 0x100) {
 		x = xstart + (((xlimit - (MARKUP_COUNT - 1) * step) - sum) - xstart) / 2;
 	}
-	for (i = 0; i < MARKUP_COUNT; i++) {
-		rec = MARKUP_TOKEN(i);
+	for (i = 0, rec = MARKUP_TOKEN(0); i < MARKUP_COUNT; i++, rec++) {
 		base = MARKUP_CHILD_BASE(MARKUP_FLAGS(w));
-		c = rec->text[0];
 		flag = 0;
 		special = -1;
-		if (c == '$') {
+		if (rec->text[0] == '$') {
 			switch (rec->text[1]) {
 			case 'H':
 				hflag = 1;
@@ -259,11 +262,13 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 			back = d2_CurrentFont;
 			if (d2_CurrentFont == 0x55) {
 				d2_SelectFont(0x53);
-			} else if (d2_CurrentFont == 0x56) {
+			}
+			else if (d2_CurrentFont == 0x56) {
 				d2_SelectFont(0x54);
 			}
 #endif
-		} else {
+		}
+		else {
 			draw = MARKUP_DRAW_PLAIN;
 		}
 		if (flag == 0) {
@@ -271,11 +276,22 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 				for (k = base; k < w->count; k++) {
 					tile = &MARKUP_TILES[w->children[k]];
 					if (MARKUP_SKIP(tile) == 0) {
-						while (MARKUP_X(tile) < rec->f108 + x
-						       && x < MARKUP_X(tile) + MARKUP_WIDTH(tile) + 6
-						       && y + MARKUP_FONT_HEIGHT > MARKUP_Y(tile)
-						       && y < MARKUP_Y(tile) + MARKUP_HEIGHT(tile)
-						       && newflags != 0x40) {
+						for (;;) {
+							if (x + rec->f108 <= MARKUP_X(tile)) {
+								break;
+							}
+							if (x >= MARKUP_X(tile) + MARKUP_WIDTH(tile) + 6) {
+								break;
+							}
+							if (MARKUP_Y(tile) >= y + MARKUP_FONT_HEIGHT) {
+								break;
+							}
+							if (y >= MARKUP_Y(tile) + MARKUP_HEIGHT(tile)) {
+								break;
+							}
+							if (newflags == 0x40) {
+								break;
+							}
 							x = MARKUP_X(tile) + MARKUP_WIDTH(tile) + 6;
 						}
 					}
@@ -286,16 +302,16 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 					if ((int) strlen(rec->text) > 0) {
 						j = 0;
 						do {
-							c = rec->text[j];
-							lastc = (unsigned char) c;
-							if (c != '~') {
-								glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, (unsigned char) c);
+							lastc = rec->text[j];
+							uc = (unsigned char) lastc;
+							if (lastc != '~') {
+								glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, uc & 0xff);
 								if (j != 0) {
 									x -= glyph->w;
 								}
-								if (MARKUP_DRAW_HIGHLIGHT(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c)) {
+								if (MARKUP_DRAW_HIGHLIGHT(x, y, surf, MARKUP_FONT_BANK, uc & 0xff)) {
 #if defined(REBREW_GOLD)
-									d2_DrawShapeFrameHighlighted(x, y, surf, MARKUP_FONT_BANK, c);
+									d2_DrawShapeFrameHighlighted(x, y, surf, MARKUP_FONT_BANK, lastc);
 #endif
 									x += glyph->adv + MARKUP_SPACING;
 								}
@@ -306,18 +322,19 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 							j++;
 						} while (j < (int) strlen(rec->text));
 					}
-				} else {
+				}
+				else {
 					if ((int) strlen(rec->text) > 0) {
 						j = 0;
 						do {
-							c = rec->text[j];
-							lastc = (unsigned char) c;
-							if (c != '~') {
-								glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, (unsigned char) c);
+							lastc = rec->text[j];
+							uc = (unsigned char) lastc;
+							if (lastc != '~') {
+								glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, uc & 0xff);
 								if (j != 0) {
 									x -= glyph->w;
 								}
-								if (draw(x, y, surf, MARKUP_FONT_BANK, (unsigned char) c)) {
+								if (draw(x, y, surf, MARKUP_FONT_BANK, uc & 0xff)) {
 									x += glyph->adv + MARKUP_SPACING;
 #if !defined(REBREW_GOLD)
 									*(int*) ADDR_772608 = *(int*) ADDR_772608 - 1;
@@ -332,7 +349,8 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 					}
 				}
 				hflag = 0;
-			} else {
+			}
+			else {
 				glyph = MARKUP_GLYPH(tex, special);
 				if (MARKUP_DRAW_PLAIN(x, y, surf, tex, special)) {
 					x += glyph->adv + MARKUP_SPACING;

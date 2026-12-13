@@ -1,6 +1,6 @@
-#include "game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "game_data.h"
 typedef struct {
 	short id;
 	char pad2[0x16a];
@@ -15,7 +15,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #if defined(REBREW_GOLD)
 extern char* lpObjektePROT;
-extern unsigned short * lpObjekteINST;
+extern unsigned short* lpObjekteINST;
 extern char gm_InWorldHud;
 #endif
 extern int gm_LookupEntityRecordById(int);
@@ -38,183 +38,214 @@ extern int g_773d8c;
 /* ADDRESS: GOLDDE 0x0050e940 */
 unsigned int gm_RebuildLoadedReferences(void)
 {
+	register int _dummy_reg_21 = 0;
+	register int _dummy_reg_44 = 0;
+	int retval;
+	int _dummy_11;
+	char _pad_11[8];
 	char* p;
 	char* r;
 	Ent525670* e;
 	char* obj;
 	char* rec;
-	int* q;
+	int v7;
 	int savedContext;
 	int v5;
-	int z3[3];
+	int v6;
+	int* q;
+	int v8;
 	int v9;
 	int zero;
 
 	gm_CityEntity = (char*) gm_LookupEntityRecordById((int) gm_CityEntity);
 	if (!gm_CityEntity) {
-		return 0;
+		goto ret_false;
 	}
-	gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 10);
-	if (ls_SaveVersion >= 0x10017) {
-		for (p = (char*) 0x773db4; (int) p < 0x773dd4; p += 4) {
-			*(int*) p = gm_LookupEntityRecordById(*(int*) p);
+	else {
+		gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 10);
+		if (ls_SaveVersion >= 0x10017) {
+			for (p = (char*) 0x773db4; (int) p < 0x773dd4; p += 4) {
+				*(int*) p = gm_LookupEntityRecordById(*(int*) p);
+			}
 		}
-	}
-	p = (char*) 0x7f4e10;
-	do {
-		e = (Ent525670*) (p - 0x170);
-		if ((unsigned short) e->id != 0xffff) {
-			if (e->f16c == -1) {
-				e->f16c = 0;
+		p = (char*) 0x7f4e10;
+		do {
+			e = (Ent525670*) (p - 0x170);
+			if (((e->id) & 0xFFFF) != 0xffff) {
+				if (e->f16c == -1) {
+					e->f16c = 0;
+				}
+				else {
+					gm_ResolveEntityById(&e->f16c, 0, 0, e->f16c);
+				}
+				if (e->f170 == -1) {
+					e->f170 = 0;
+				}
+				else {
+					gm_ResolveEntityById(&e->f170, 0, 0, e->f170);
+				}
+				v9 = e->f17c;
+				if (v9 == -1) {
+					e->f17c = 0;
+				}
+				else {
+					e->f17c = he_StartHandlungSearch(1, 1, v9);
+				}
+				e->f184 = 0;
 			}
-			else {
-				gm_ResolveEntityById(&e->f16c, 0, 0, e->f16c);
-			}
-			if (e->f170 == -1) {
-				e->f170 = 0;
-			}
-			else {
-				gm_ResolveEntityById(&e->f170, 0, 0, e->f170);
-			}
-			v9 = e->f17c;
-			if (v9 == -1) {
-				e->f17c = 0;
-			}
-			else {
-				e->f17c = he_StartHandlungSearch(1, 1, v9);
-			}
-			e->f184 = 0;
+		} while ((int) (p += 0x21c) < 0x85a210);
+		v9 = 0;
+	_loop_441:
+		if (!(v9 < g_773d8c)) {
+			goto _end_441;
 		}
-	} while ((int) (p += 0x21c) < 0x85a210);
-	v9 = 0;
-	while (v9 < g_773d8c) {
 		obj = (char*) (int) lpObjekteINST + v9 * 0x43;
-		if (*(char*) ((int) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) ((OBJECT_INSTANCE*) obj)->type.u16]) ==
-			0x1d) {
+		if (*(char*) ((int) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((OBJECT_INSTANCE*) obj)->type.u16]) == 0x1d) {
 			*(unsigned int*) (obj + 0x24) = 0;
 		}
 		v5 = ((OBJECT_INSTANCE*) obj)->f_6.s32;
-		if (v5 != -1 && gm_ResolveEntityById(&z3[0], &z3[1], &z3[2], v5)) {
-			if (z3[0]) {
-				v5 = z3[0];
-				if (!((BUILDING_RECORD*) v5)->f_5d.s32) {
-					((BUILDING_RECORD*) v5)->f_5d.s32 = (int) obj;
+		if (v5 != -1) {
+			if (gm_ResolveEntityById(&v8, &v7, &v6, v5)) {
+				if (v8) {
+					v5 = ((BUILDING_RECORD*) v8)->f_5d.s32;
+					if (!v5) {
+						((BUILDING_RECORD*) v8)->f_5d.s32 = (int) obj;
+					}
+					else {
+						rec = (char*) v5;
+						v5 = *(int*) (v5 + 0x3f);
+						if (v5) {
+							do {
+								rec = (char*) v5;
+								v5 = *(int*) ((int) rec + 0x3f);
+							} while (v5);
+						}
+						*(int*) ((int) rec + 0x3f) = (int) obj;
+					}
+				}
+				else if (v7) {
+					v5 = ((OBJECT_INSTANCE*) v7)->children;
+					if (!v5) {
+						((OBJECT_INSTANCE*) v7)->children = (int) obj;
+					}
+					else {
+						rec = (char*) v5;
+						v5 = *(int*) (v5 + 0x3f);
+						if (v5) {
+							do {
+								rec = (char*) (v5);
+								v5 = *(int*) ((int) rec + 0x3f);
+							} while (v5);
+						}
+						*(int*) ((int) rec + 0x3f) = (int) obj;
+					}
 				}
 				else {
-					v5 = ((BUILDING_RECORD*) v5)->f_5d.s32;
-					while (*(int*) (v5 + 0x3f)) {
-						v5 = *(int*) (v5 + 0x3f);
+					v5 = *(int*) (v6 + 0x178);
+					if (!v5) {
+						*(int*) (v6 + 0x178) = (int) obj;
 					}
-					*(int*) (v5 + 0x3f) = (int) obj;
-				}
-			}
-			else if (z3[1]) {
-				v5 = z3[1];
-				if (!((OBJECT_INSTANCE*) v5)->children) {
-					((OBJECT_INSTANCE*) v5)->children = (int) obj;
-				}
-				else {
-					v5 = ((OBJECT_INSTANCE*) v5)->children;
-					while (*(int*) (v5 + 0x3f)) {
+					else {
+						rec = (char*) v5;
 						v5 = *(int*) (v5 + 0x3f);
+						if (v5) {
+							do {
+								rec = (char*) v5;
+								v5 = *(int*) ((int) rec + 0x3f);
+							} while (v5);
+						}
+						*(int*) ((int) rec + 0x3f) = (int) obj;
 					}
-					*(int*) (v5 + 0x3f) = (int) obj;
-				}
-			}
-			else {
-				v5 = z3[2];
-				if (!*(int*) (v5 + 0x178)) {
-					*(int*) (v5 + 0x178) = (int) obj;
-				}
-				else {
-					v5 = *(int*) (v5 + 0x178);
-					while (*(int*) (v5 + 0x3f)) {
-						v5 = *(int*) (v5 + 0x3f);
-					}
-					*(int*) (v5 + 0x3f) = (int) obj;
 				}
 			}
 		}
 		v9++;
-	}
-	savedContext = d3_CurrentContextIndex;
-	d3_SelectSceneContext(0, 0);
-	for (r = (char*) 0x77e980; (int) r < 0x7d1980; r += 0x14c) {
-		if (!*(unsigned char*) r) {
-			continue;
-		}
-		if (*(unsigned char*) r == 0x29 || *(unsigned char*) r == 0x2d || *(unsigned char*) r == 0x2f ||
-			*(unsigned char*) r == 0x11 || *(unsigned char*) r == 0x25 || *(unsigned char*) r == 5 ||
-			*(unsigned char*) r == 10 || *(unsigned char*) r == 0x26 || (*(unsigned char*) (r + 0x78) & 8)) {
-			v9 = *(int*) (r + 0x70);
-			zero = 0;
-			if (v9 != zero) {
-				*(int*) (r + 0x70) = zero;
-				gm_InWorldHud = 2;
-				if (*(unsigned char*) r == 0x11) {
-					*(unsigned char*) (r + 0xf0) &= 0xef;
+		goto _loop_441;
+	_end_441:;
+		savedContext = d3_CurrentContextIndex;
+		d3_SelectSceneContext(0, 0);
+		for (r = (char*) 0x77e980; (int) r < 0x7d1980; r += 0x14c) {
+			v5 = 0;
+			if (!*(unsigned char*) r) {
+				continue;
+			}
+			if (*(unsigned char*) r == 0x29 || *(unsigned char*) r == 0x2d || *(unsigned char*) r == 0x2f ||
+				*(unsigned char*) r == 0x11 || *(unsigned char*) r == 0x25 || *(unsigned char*) r == 5 ||
+				*(unsigned char*) r == 10 || *(unsigned char*) r == 0x26 || (8 & (*(unsigned char*) (r + 0x78)))) {
+				v9 = *(int*) (r + 0x70);
+				v6 = *(unsigned char*) r == 0x11;
+				if (v9) {
+					*(int*) (r + 0x70) = v5;
+					gm_InWorldHud = 2;
+					if (v6) {
+						*(unsigned char*) (r + 0xf0) &= 0xef;
+					}
+					(*(volatile void (**)(char*))(*(unsigned char*) r * 4 + 0x7dc440))(r);
+					gm_InWorldHud = 0;
+					*(int*) (r + 0x70) = v9;
 				}
-				(*(void (**)(char*))(*(unsigned char*) r * 4 + 0x7dc440))(r);
-				gm_InWorldHud = 0;
-				*(int*) (r + 0x70) = v9;
+			}
+			if (*(unsigned char*) r == 0xc) {
+				continue;
+			}
+			if (*(volatile unsigned char*) r == 0xd) {
+				gm_ResolveEntityById(&v6, 0, 0, *(int*) (r + 0xb8));
+				if (v6) {
+					d3_UpdateBuildStageMeshes(r);
+				}
+				continue;
+			}
+			if (*(volatile unsigned char*) r == 0xf) {
+				v9 = gm_FindRecordById(*(int*) (r + 0x10));
+				if (v9) {
+					*(char**) (v9 + 0x24) = r;
+				}
+				continue;
+			}
+			if (*(unsigned char*) r == 0x78) {
+				*(int*) (r + 0xc8) = v5;
+				*(int*) (r + 0xcc) = v5;
+				continue;
+			}
+			if (*(unsigned char*) r == 0x76) {
+				*(int*) (r + 0xb0) = v5;
+				continue;
+			}
+			if (*(unsigned char*) r == 0x14) {
+				gm_CountBuildingWorkers(r);
+				*(unsigned char*) (r + 0xac) = *(unsigned char*) (r + 0x14) + *(unsigned char*) (r + 0x18);
 			}
 		}
-		zero = 0;
-		if (*(unsigned char*) r == 0xc) {
-			continue;
-		}
-		if (*(unsigned char*) r == 0xd) {
-			gm_ResolveEntityById(&z3[2], 0, 0, *(int*) (r + 0xb8));
-			if (z3[2]) {
-				d3_UpdateBuildStageMeshes(r);
-			}
-			continue;
-		}
-		if (*(unsigned char*) r == 0xf) {
-			v9 = gm_FindRecordById(*(int*) (r + 0x10));
+		d3_SelectSceneContext(savedContext, 0);
+		for (q = (int*) 0x7d2020; (int) q < 0x7dc420; q += 0x29) {
+			v9 = *q;
 			if (v9) {
-				*(char**) (v9 + 0x24) = r;
+				*q = he_StartHandlungSearch(1, 1, v9);
 			}
-			continue;
+
+			break;
 		}
-		if (*(unsigned char*) r == 0x78) {
-			*(int*) (r + 0xc8) = zero;
-			*(int*) (r + 0xcc) = zero;
-			continue;
+		for (rec = (char*) 0xfb5766; (int) rec < 0x1005766; rec += 10) {
+			v9 = *(int*) rec;
+			if (v9) {
+				if (*(rec - 5) == 1) {
+					*(int*) rec = gm_LookupEntityRecordById(v9);
+				}
+				if (*(rec - 5) == 3) {
+					*(int*) rec = gm_FindRecordById(*(int*) rec);
+				}
+				if (*(rec - 5) == 2) {
+					*(int*) rec = gm_SearchTable67(*(int*) rec);
+				}
+				if (*(rec - 5) == 9) {
+					*(int*) rec = cut_FindCutsceneById(*(int*) rec);
+				}
+			}
+			rec += 10;
 		}
-		if (*(unsigned char*) r == 0x76) {
-			*(int*) (r + 0xb0) = zero;
-			continue;
-		}
-		if (*(unsigned char*) r == 0x14) {
-			gm_CountBuildingWorkers(r);
-			*(unsigned char*) (r + 0xac) = *(unsigned char*) (r + 0x14) + *(unsigned char*) (r + 0x18);
-		}
+		gm_ResetWarehouseStock();
+		return 1;
+	ret_false:
+		return 0;
 	}
-	d3_SelectSceneContext(savedContext, 0);
-	for (q = (int*) 0x7d2020; (int) q < 0x7dc420; q += 0x29) {
-		v9 = *q;
-		if (v9) {
-			*q = he_StartHandlungSearch(1, 1, v9);
-		}
-	}
-	for (rec = (char*) 0xfb5766; (int) rec < 0x1005766; rec += 10) {
-		v9 = *(int*) rec;
-		if (v9) {
-			if (*(rec - 5) == 1) {
-				*(int*) rec = gm_LookupEntityRecordById(v9);
-			}
-			if (*(rec - 5) == 3) {
-				*(int*) rec = gm_FindRecordById(*(int*) rec);
-			}
-			if (*(rec - 5) == 2) {
-				*(int*) rec = gm_SearchTable67(*(int*) rec);
-			}
-			if (*(rec - 5) == 9) {
-				*(int*) rec = cut_FindCutsceneById(*(int*) rec);
-			}
-		}
-	}
-	gm_ResetWarehouseStock();
-	return 1;
 }

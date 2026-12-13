@@ -39,7 +39,6 @@ int d2_LayoutEntityList(unsigned char* entity)
 	volatile int slot;
 	int k;
 	int j;
-	int remaining;
 	char* slot_ptr;
 	char* prev_ptr;
 	char* next_field;
@@ -71,10 +70,9 @@ int d2_LayoutEntityList(unsigned char* entity)
 		slot_ptr = (char*) entity + 0xc;
 		for (k = 1; k - 1 < slot; k++, slot_ptr += 0x1c) {
 			if (k < slot) {
-				remaining = slot - k;
 				prev_ptr = slot_ptr - 0xc;
 				next_field = slot_ptr + 0x1c;
-				j = remaining;
+				j = slot - k;
 				do {
 					cl = gm_ActiveTownIndex;
 					sort_key = *(unsigned short*) (ADDR_8680B4 + cl * 0x2f4);

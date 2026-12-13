@@ -1,8 +1,8 @@
-#include <math.h>
-
-#include "Develop/client_types.h"
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/he_message_envelope.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
+
+#include <math.h>
 extern float flt_0_0002;
 extern float flt_0_005;
 extern float flt_0_03;
@@ -62,14 +62,36 @@ typedef struct CANNON_VEC3 {
 } CANNON_VEC3;
 
 int d3_TransformPoint(char* src, char* pos, float* out);
-int d3_CreateSmokeEmitter(int a1, float* pos, int n, float a4, float a5,
-                         float a6, float a7, float a8, float a9, float* a10,
-                         int a11, int a12, int a13);
-int d3_SpawnRockDebrisEffect(int a1, float* pos, int n, float a4, float a5,
-                         float a6, float a7, float a8, float a9, float a10,
-                         float a11, int a12);
-int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5,
-                          float a6, float a7, int a8);
+int d3_CreateSmokeEmitter(
+	int a1,
+	float* pos,
+	int n,
+	float a4,
+	float a5,
+	float a6,
+	float a7,
+	float a8,
+	float a9,
+	float* a10,
+	int a11,
+	int a12,
+	int a13
+);
+int d3_SpawnRockDebrisEffect(
+	int a1,
+	float* pos,
+	int n,
+	float a4,
+	float a5,
+	float a6,
+	float a7,
+	float a8,
+	float a9,
+	float a10,
+	float a11,
+	int a12
+);
+int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
 int sb_PrepareVoice(int a1, char* name);
 void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
 int gm_ResolveEntityById(char** out, int a, int b, int c);

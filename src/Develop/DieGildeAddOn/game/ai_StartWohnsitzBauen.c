@@ -29,6 +29,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 /* ADDRESS: GOLDDE 0x00486940 */
 int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 {
+	char _pad_7[4];
 	int n;
 	int chain[4] = {7, 6, 5, 4};
 	Cmd cmd;
@@ -101,9 +102,10 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 								bid = *q;
 								j = 0;
 								if (bid != 7) {
-									do {
+									while (chain[j] != bid) {
 										j += 1;
-									} while (chain[j] != bid);
+										j += 1;
+									}
 								}
 								cmd.f1 = chain[j - 1];
 								cmd.f2 = 1;
@@ -154,7 +156,7 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 					cmd.kind = 5;
 					cmd.f1 = 4;
 					cmd.f2 = 1;
-					if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 1)) {
+					if (!ai_PrepareBuildSite(a0, entity, (int) a2, &cmd, &out, 1)) {
 						return 0;
 					}
 					need = gm_CalcBuildingCost(entity, cmd.f1);
@@ -210,26 +212,28 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 					*a4 = out;
 					return 0x11;
 				}
-				if (((BLD_PROT_TYPE_VIEW*) lpGebaeudePROT)[request->f1].type != 2) {
-					return 0;
-				}
-				if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 1)) {
-					return 0;
-				}
-				if (*((char*) entity + 2) != 5) {
-					return 0;
-				}
-				rem = gm_CalcBuildingCost(entity, cmd.f1);
-				if (p < rem) {
-					if ((float) (rem - p) / (float) rem < 0.25f) {
-						request->kind = 0x12;
-						request->f2 = rem - p;
-						return ((int (*)(int, short*, int, Cmd*, Cmd*)
-						) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+				else {
+					if (((BLD_PROT_TYPE_VIEW*) lpGebaeudePROT)[request->f1].type != 2) {
+						return 0;
 					}
-					return 0;
+					if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 1)) {
+						return 0;
+					}
+					if (*((char*) entity + 2) != 5) {
+						return 0;
+					}
+					rem = gm_CalcBuildingCost(entity, cmd.f1);
+					if (p < rem) {
+						if ((float) (rem - p) / (float) rem < 0.25f) {
+							request->kind = 0x12;
+							request->f2 = rem - p;
+							return ((int (*)(int, short*, int, Cmd*, Cmd*)
+							) ai_StartKreditNehmen)(0x11, entity, a2, request, a4);
+						}
+						return 0;
+					}
+					goto success_last;
 				}
-				goto success_last;
 			}
 		}
 		n += 1;

@@ -96,12 +96,12 @@ void he_RunTransport(char* e)
 	char* p45;
 	OBJECT_INSTANCE* pB0;
 	BUILDING_RECORD* pB4;
+	int v;
 	char* q;
 	float f;
 	char* r;
 	char c;
 	int n;
-	int v;
 	char buf[1128];
 	pos14_7f4c00 stamp;
 
@@ -207,7 +207,7 @@ void he_RunTransport(char* e)
 			}
 		}
 		n = gm_RandomMod(0x69);
-		if ((f * 0.01) * (double) *(unsigned char*) (q + 0x12) < (double) n) {
+		if ((double) n > (f * 0.01) * (double) *(unsigned char*) (q + 0x12)) {
 			if ((TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 6 ||
 				 TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 7) &&
 				(*(unsigned char*) (q + 0x20) & 1) == 0) {
@@ -255,7 +255,8 @@ void he_RunTransport(char* e)
 			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(4, e);
 			return;
 		}
-		goto ret_minus1;
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
+		return;
 	case 4:
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
 			break;
@@ -296,25 +297,21 @@ void he_RunTransport(char* e)
 	case -2:
 		he_SetActionSubject(e, *TRANSPORT_CITY_ENTITY);
 		if (((HE_ACTION_RECORD*) e)->f_c4.s32 != p44->entity_id.s32) {
-			goto transport_check_pB4;
+			if (((HE_ACTION_RECORD*) e)->f_c4.s32 != pB4->entity_id.s32) {
+				if (((HE_ACTION_RECORD*) e)->f_c4.s32 != *(int*) (q + 1)) {
+					break;
+				}
+				goto transport_success;
+			}
+			goto ret_minus1;
 		}
 		goto transport_success;
 	transport_success:
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(1, e);
 		return;
-	transport_check_pB4:
-		if (((HE_ACTION_RECORD*) e)->f_c4.s32 != pB4->entity_id.s32) {
-			goto transport_check_q;
-		}
-		goto ret_minus1;
 	ret_minus1:
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
-	transport_check_q:
-		if (((HE_ACTION_RECORD*) e)->f_c4.s32 != *(int*) (q + 1)) {
-			break;
-		}
-		goto transport_success;
 	case -1:
 		r = (char*) gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) != 0) {

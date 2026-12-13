@@ -1,7 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
-#include <windows.h>
+
 #include <string.h>
+#include <windows.h>
 
 /* ADDRESS: GOLD 0x0041e100 */
 int d3_ClearSoftwareViewport(void)
@@ -163,8 +164,8 @@ done:
 	return 0;
 }
 
-typedef int (__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
-typedef int (__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
+typedef int(__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
+typedef int(__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 
 /* Inferred name: presents software, windowed DirectDraw or flipping buffers. */
 /* ADDRESS: GOLD 0x0041e390 */
@@ -222,8 +223,9 @@ void dd_PresentDrawingBuffer(void)
 			OffsetRect(&destination, origin.x, origin.y);
 			do {
 				primary = *(void**) 0x631210;
-				result = ((DD_PRESENT_BLT) (*(void***) primary
-				)[5])(primary, &destination, *(void**) 0x631208, (void*) flags, 0x1000000, flags);
+				result = ((DD_PRESENT_BLT) (*(
+					void***
+				) primary)[5])(primary, &destination, *(void**) 0x631208, (void*) flags, 0x1000000, flags);
 				if (result == 0) {
 					return;
 				}
@@ -256,8 +258,8 @@ void dd_PresentDrawingBuffer(void)
 		source.bottom = *(int*) 0x1463594;
 		source.right = *(int*) 0x1463598;
 		primary = *(void**) 0x631210;
-		((DD_PRESENT_BLT) (*(void***) primary
-		)[5])(primary, &destination, *(void**) 0x631208, &source, 0x1000200, flags);
+		((DD_PRESENT_BLT) (*(void***)
+							   primary)[5])(primary, &destination, *(void**) 0x631208, &source, 0x1000200, flags);
 		return;
 	case 0:
 		dc = GetDC(*(HWND*) 0x1463574);

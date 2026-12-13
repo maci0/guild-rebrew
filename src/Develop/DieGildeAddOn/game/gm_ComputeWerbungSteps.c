@@ -39,9 +39,10 @@ int gm_ComputeWerbungSteps(void)
 	w = w > (f60 > f64 ? f60 : f64) ? w : (f60 > f64 ? f60 : f64);
 	tmp = ((int(__cdecl*)(unsigned short)) 0xfff43ed0)(*(unsigned short*) obj1);
 	f64 = (float) tmp > w ? 1.0f : ((w - (float) tmp) / w) * 5.0f + 1.0f;
-	f60 = (100.0f - ((float(__cdecl*)(int, int, int)) 0xfff45de0)(*(unsigned short*) obj1, *(unsigned short*) obj2, 1)
-		  ) * 0.05f +
-		  1.0f;
+	f60 =
+		(100.0f - ((float(__cdecl*)(int, int, int)) 0xfff45de0)(*(unsigned short*) obj1, *(unsigned short*) obj2, 1)) *
+			0.05f +
+		1.0f;
 	sel =
 		(30.0f < (((float(__cdecl*)(unsigned short)) 0xfff3f6c0)(*(unsigned short*) obj2) > 15.0f
 					  ? ((float(__cdecl*)(unsigned short)) 0xfff3f6c0)(*(unsigned short*) obj2)

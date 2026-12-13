@@ -41,7 +41,7 @@ int sprintf(char* buf, char* fmt, ...);
 int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
 	unsigned int i;
-	char buf[0x100];
+	char buf[0x104];
 	char text[0x200];
 	int r;
 	int h;

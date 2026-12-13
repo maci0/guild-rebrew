@@ -87,13 +87,13 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 		b.hour = h;
 		if (gm_CompareGameTime(&b, &a) < 0) {
 			eb = gm_GetElapsedMinutes(&z, &b);
-			v = (float) eb;
 			ea = gm_GetElapsedMinutes(&z, &a);
 			num = (float) ea;
+			v = (float) eb / num;
 			gm_AddTime(&a, ACTION_CLOCK.a * 24 + (unsigned short) h, 0, 0);
 			gm_AddTime(&a, -(unsigned short) h - d * 24, 0, 0);
 			*out = a;
-			return (v / num);
+			return v;
 		}
 	}
 	return 1.0f;

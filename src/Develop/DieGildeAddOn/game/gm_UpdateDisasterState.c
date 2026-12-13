@@ -1,6 +1,7 @@
-#include <string.h>
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern Rec24_99f5a0 gm_DisasterState;
 extern char* gm_CityEntity;
 

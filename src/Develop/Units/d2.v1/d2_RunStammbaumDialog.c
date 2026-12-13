@@ -15,14 +15,15 @@
  * tabC the records whose +2 byte is below 0xa. The last three passes print
  * the labels and the visibility bit comes from the a1 flag bits.
  */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include <string.h>
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 #ifndef REBREW_GOLD
 #endif
-extern int io_RightButtonReleased;			/* 0x014ce8e0 */
+extern int io_RightButtonReleased; /* 0x014ce8e0 */
 
 void d2_DispatchTutorialInput(int, int, int, int);
 int gm_LookupEntityRecordById(unsigned int);
@@ -41,35 +42,35 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 typedef struct TreeRec {
-	short id;			/* +0 */
-	short f2;			/* +2 */
-	int text;			/* +4 */
-	short x;			/* +8 */
-	short y;			/* +10 */
-	int f12;			/* +12 */
+	short id; /* +0 */
+	short f2; /* +2 */
+	int text; /* +4 */
+	short x;  /* +8 */
+	short y;  /* +10 */
+	int f12;  /* +12 */
 } TreeRec;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define TREE_CONTROL(id) ((char*)&d2_Controls[(id)])
+#define TREE_CONTROL(id) ((char*) &d2_Controls[(id)])
 #define TREE_FLAGS_OFFSET 0x1c0
 #define TREE_OBJECT_OFFSET 0x2e8
 #define TREE_ENABLED_OFFSET 0x4c
 #define TREE_WINDOW_ROWS (d2_Windows[d2_CurrentWindowId].width)
 #else
-#define TREE_CONTROL(id) ((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)])
+#define TREE_CONTROL(id) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)])
 #define TREE_FLAGS_OFFSET 0x1d0
 #define TREE_OBJECT_OFFSET 0x2f0
 #define TREE_ENABLED_OFFSET 0x5c
-#define TREE_WINDOW_ROWS (*(int*)((char*)d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc))
+#define TREE_WINDOW_ROWS (*(int*) ((char*) d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc))
 #endif
 
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
 #if defined(REBREW_GOLDDE)
-#define d2_Controls (*(char**)0xfbb300)
-#define io_RightButtonReleased (*(int*)0x14737e0)
-#define d2_CurrentElementId (*(int*)0x627b78)
-#define d2_WindowMetricsView ((s_1015f4c*)0xfbb3ac)
+#define d2_Controls (*(char**) 0xfbb300)
+#define io_RightButtonReleased (*(int*) 0x14737e0)
+#define d2_CurrentElementId (*(int*) 0x627b78)
+#define d2_WindowMetricsView ((s_1015f4c*) 0xfbb3ac)
 #define TREE_ADDRESS(tl, de, gold) (de)
 #elif defined(REBREW_GOLD)
 #define TREE_ADDRESS(tl, de, gold) (gold)
@@ -620,7 +621,8 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
 							(((unsigned char) a1 & 1) && !((unsigned char) a1 & 0xc)) ||
 									((unsigned char) a1 & 2) && ((unsigned char) a1 & 8) &&
-										*(unsigned short*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable
+										*(unsigned short*) (((char*) &(
+																(ENTITY_RECORD*) gm_EntitySlotTable
 															)[(*(short*) p & 0xffff)]) +
 															0xa) > 0xa
 								? 1

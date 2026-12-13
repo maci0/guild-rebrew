@@ -50,8 +50,8 @@ unsigned int d2_UpdateActiveItemSlots(void)
 		match = (OBJECT_INSTANCE*) *slot;
 		if (match != (OBJECT_INSTANCE*) zero) {
 			if (gm_QueryEntities(*(int*) (container + 0x178), 1, zero, (int) *(unsigned short*) match) == zero) {
-				d2_DestroyElement(slot[-1]);
 				*slot = zero;
+				d2_DestroyElement(slot[-1]);
 				slot[-1] = -1;
 			}
 			else {
@@ -64,8 +64,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 					*(unsigned int*) (*slot + 0xe),
 					g_14b52c4
 				);
-				type_id = (int) *(unsigned short*) *slot;
-				used = gm_LookupSpecialObject(type_id);
+				used = gm_LookupSpecialObject((int) *(unsigned short*) *slot);
 				if (used != 0) {
 					if (*(int*) (*slot + 0x21) != zero) {
 						d2_SetElementEnabled(slot[-1], zero);
@@ -98,16 +97,16 @@ unsigned int d2_UpdateActiveItemSlots(void)
 					i++;
 				}
 				if (i >= 6) {
-					for (i = 0; i < 6; i++) {
+					i = 0;
+					while (i < 6) {
 						if (*(int*) (i * 8 + ADDR_776C64) == zero) {
 							slot = (int*) (i * 8 + ADDR_776C64);
 							button = (int*) (i * 8 + ADDR_776C60);
 							*slot = (int) match;
-							type_id = (int) *(unsigned short*) match + 0xdf;
 							handle = d2_AddWindowField(
 								(i % 3) * 0x38 + 0x15,
 								(i / 3) * 0x36 + 0x4a,
-								type_id,
+								(int) *(unsigned short*) match + 0xdf,
 								10,
 								d2_InventoryPanelWindowId
 							);

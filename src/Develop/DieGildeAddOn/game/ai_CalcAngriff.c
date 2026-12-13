@@ -218,15 +218,16 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			}
 			i = 0;
 			if (n > 0) {
-				rec = gm_EntitySlotTable + 0x165;
+				rec = gm_EntitySlotTable;
 				do {
-					if ((int) rec >= ((int) g_entity_base + 0x165)) {
+					if ((int) (rec + 0x165) >= ((int) g_entity_base + 0x165)) {
 						break;
 					}
-					if (*(short*) (rec - 0x165) != -1 && *(int*) (rec + 7) == attackerRec->home_building.s32 &&
-						*(unsigned char*) rec != 0 && *(int*) (rec + 0x17) == 0 && *(int*) (rec + 0x1f) != 0 &&
-						*(int*) (*(int*) (rec + 0x1f) + 0x2c) == *(int*) (*(int*) (rec + 7) + 1)) {
-						*(int*) (msg + 0x38 + i * 4) = *(int*) (rec - 0x161);
+					if (*(short*) rec != -1 && *(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
+						*(unsigned char*) (rec + 0x165) != 0 && *(int*) (rec + 0x17c) == 0 &&
+						*(int*) (rec + 0x184) != 0 &&
+						*(int*) (*(int*) (rec + 0x184) + 0x2c) == *(int*) (*(int*) (rec + 0x16c) + 1)) {
+						*(int*) (msg + 0x38 + i * 4) = *(int*) (rec + 4);
 						i++;
 					}
 					rec += 0x21c;
@@ -283,15 +284,15 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 		}
 		i = 0;
 		if (n > 0) {
-			rec = gm_EntitySlotTable + 0x165;
+			rec = gm_EntitySlotTable;
 			do {
-				if ((int) rec >= ((int) g_entity_base + 0x165)) {
+				if ((int) (rec + 0x165) >= ((int) g_entity_base + 0x165)) {
 					break;
 				}
-				if (*(short*) (rec - 0x165) != -1 && *(int*) (rec + 7) == attackerRec->home_building.s32 &&
-					*(unsigned char*) rec != 0 && *(int*) (rec + 0x17) == 0 && *(int*) (rec + 0x1f) != 0 &&
-					*(int*) (*(int*) (rec + 0x1f) + 0x2c) == *(int*) (*(int*) (rec + 7) + 1)) {
-					*(int*) (msg + 0x38 + i * 4) = *(int*) (rec - 0x161);
+				if (*(short*) rec != -1 && *(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
+					*(unsigned char*) (rec + 0x165) != 0 && *(int*) (rec + 0x17c) == 0 && *(int*) (rec + 0x184) != 0 &&
+					*(int*) (*(int*) (rec + 0x184) + 0x2c) == *(int*) (*(int*) (rec + 0x16c) + 1)) {
+					*(int*) (msg + 0x38 + i * 4) = *(int*) (rec + 4);
 					i++;
 				}
 				rec += 0x21c;

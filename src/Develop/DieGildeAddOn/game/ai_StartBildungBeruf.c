@@ -20,7 +20,8 @@ int he_StartHandlungSearch(int a, ...);
 int gm_RandomMod(unsigned short a);
 int gm_GetCitySkillAverage(int a);
 int gm_CheckPrivilege(int a, char* obj, int* frame);
-extern float flt_0_0; extern float g_66413c;
+extern float flt_0_0;
+extern float g_66413c;
 int gm_QueryEntities(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00495fe0 */
@@ -49,7 +50,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 
 	int cands[5];
 	int marks[5];
-	int frame[0x88];
+	int frame[0x87];
 
 	(void) unused;
 	best1 = 0;
@@ -136,7 +137,12 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 			extra.values[loop] = 0xfc;
 		}
 		r = gm_CheckPrivilege(cands[loop], obj, frame);
-		bonus = (r & 2) ? -1.0f : 0.0f;
+		if ((r & 2) != 0) {
+			bonus = -1.0f;
+		}
+		else {
+			bonus = 0.0f;
+		}
 		if ((unsigned char) obj[loop + 0x80] < 0x2a) {
 			costs[loop] = 1;
 		}
@@ -186,7 +192,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		return r;
 	}
 	if (r != 0) {
-		if (r == 2 ? (unsigned short) gm_RandomMod(r) == 0 : marks[idx1] == 0) {
+		if ((r == 2 ? (unsigned short) gm_RandomMod(r) : marks[idx2]) == 0) {
 			idx1 = idx2;
 		}
 		if (obj[2] == 3) {

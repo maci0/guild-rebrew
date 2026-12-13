@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -48,7 +49,6 @@ void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int vfs_ListFilesByExtension(int, int, Rec*);
 int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 void d2_SetLabelText(int, char*);
 void d2_SetElementFont(int, int);
 int d2_GetControlValue(int);
@@ -67,7 +67,13 @@ void d2_DestroyForm(int);
 #define SELECT_VALUE (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_06c)
 #define SELECT_WIDTH (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].width)
 #define SELECT_FLAGS (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].flags_1d0)
-#define SELECT_WINDOW_WIDTH (((Win*)d2_CurrentWindow)->fc)
+#define SELECT_WINDOW_WIDTH (((Win*) d2_CurrentWindow)->fc)
+#endif
+
+#if defined(REBREW_GOLD)
+#define s_6acf90 ((char*) 0x62d7e0)
+#define g_14ac654 (*(char**) 0x14414f4)
+#define s_6acf98 ((char*) 0x62d7e8)
 #endif
 
 /* ADDRESS: GOLDDE 0x005c10d0 */
@@ -129,7 +135,8 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 						sprintf(out, s_6acf90, a4, recs[i].name, a5);
 						d2_DialogCloseRequested = 1;
 						result = 1;
-					} else {
+					}
+					else {
 						d2_SetElementValue(list, recs[i].name);
 					}
 					break;

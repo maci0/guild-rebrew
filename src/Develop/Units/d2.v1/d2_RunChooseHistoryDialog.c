@@ -113,18 +113,18 @@ int d2_RunChooseHistoryDialog(void)
 #endif
 	int retry;
 	int again;
+	int obj;
+	int dlg;
+	int r;
 	int firstOption;
 	int lastOption;
 	int v12;
 	int v13;
-	int mode;
 	int v2;
-	int r;
-	int obj;
 	int v4;
-	int dlg;
+	int mode;
 #if !defined(REBREW_GOLD)
-	unsigned int *p;
+	unsigned int* p;
 #endif
 
 	retry = 0;
@@ -132,7 +132,7 @@ int d2_RunChooseHistoryDialog(void)
 	v12 = -1;
 	v13 = 0xff;
 	v2 = 0;
-	obj = d2_LoadForm(0, 0, (const char *) ADDR_68116C);
+	obj = d2_LoadForm(0, 0, (const char*) ADDR_68116C);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	if (main_GetLanguage()) {
@@ -140,37 +140,26 @@ int d2_RunChooseHistoryDialog(void)
 		firstOption = d2_GetWindowListItem(obj, 0, v4);
 		lastOption = d2_GetWindowListItem(obj, 0, v4 + 1);
 		dlg = d2_CreateRadioGroup(3, firstOption, lastOption, d2_GetWindowListItem(obj, 0, v4 + 2));
-	} else {
-		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3,
-		    0x1ac4, 1);
+	}
+	else {
+		v4 = io_AppendText((char*) (0x1ac0), 0x1ac2, 0x1ac3, 0x1ac4, 0x1ac2, 0x1ac3, 0x1ac4, 1);
 		firstOption = d2_GetWindowListItem(obj, 0, v4);
 		v12 = d2_GetWindowListItem(obj, 0, v4 + 1);
 		lastOption = d2_GetWindowListItem(obj, 0, v4 + 2);
 		dlg = d2_CreateRadioGroup(4, firstOption, v12, lastOption, d2_GetWindowListItem(obj, 0, v4 + 3));
 	}
-	if (*(int *) HISTORY_MODE_ADDRESS == 0) {
-		mode = 2;
-	} else if (*(int *) HISTORY_MODE_ADDRESS == 1) {
-		mode = 0;
-	} else if (*(int *) HISTORY_MODE_ADDRESS == 2) {
-		mode = 1;
-	} else {
-		goto label_53dd68;
+	mode = *(int*) HISTORY_MODE_ADDRESS;
+	if (mode == 0) {
+		d2_SelectRadioGroup(dlg, 2);
 	}
-	d2_SelectRadioGroup(dlg, mode);
-label_53dd68:
+	else if (mode == 1) {
+		d2_SelectRadioGroup(dlg, 0);
+	}
+	else if (mode == 2) {
+		d2_SelectRadioGroup(dlg, 1);
+	}
 	r = main_RunFrameLoop(HISTORY_CALLBACK, 0xc6);
-	for (;;) {
-		if (!r) {
-			d2_ClearRadioGroup(dlg);
-			d2_DestroyForm(obj);
-			if (again) {
-				*(int *) HISTORY_FLAGS_ADDRESS |= 8;
-				return again;
-			}
-			*(int *) HISTORY_FLAGS_ADDRESS = 0;
-			return 0;
-		}
+	while (r) {
 		d2_UpdateRadioGroup(dlg);
 		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
@@ -179,64 +168,64 @@ label_53dd68:
 			if (v2) {
 				goto label_53de5c;
 			}
-			if (d2_CurrentElementId != firstOption) {
-				if (d2_CurrentElementId == v12) {
-					mode = 2;
-					goto label_53de0b;
+			if (!v2) {
+				if (d2_CurrentElementId == firstOption) {
+					hst_SetHistoryScrollModeFlag(1);
 				}
-				if (d2_CurrentElementId == lastOption || io_LastKeyScancode == 0x1c) {
-					mode = 0;
-					hst_SetHistoryScrollModeFlag(mode);
+				else if (d2_CurrentElementId == v12) {
+					hst_SetHistoryScrollModeFlag(2);
 				}
-			} else {
-				mode = 1;
-label_53de0b:
-				hst_SetHistoryScrollModeFlag(mode);
+				else if (d2_CurrentElementId == lastOption || io_LastKeyScancode == 0x1c) {
+					hst_SetHistoryScrollModeFlag(0);
+				}
+				mode = (unsigned char) HISTORY_SCROLL_MODE_VALUE;
+				*(int*) HISTORY_MODE_ADDRESS = mode;
+				if (mode == 0) {
+					d2_SelectRadioGroup(dlg, 2);
+				}
+				else if (mode == 1) {
+					d2_SelectRadioGroup(dlg, 0);
+				}
+				else if (mode == 2) {
+					d2_SelectRadioGroup(dlg, 1);
+				}
+				d2_SetFormVisibility(obj, 0);
+				v13 = d2_RunChooseMissionDialog();
+				d2_SetFormVisibility(obj, 1);
 			}
-			*(int *) HISTORY_MODE_ADDRESS = HISTORY_SCROLL_MODE_VALUE;
-			if (*(int *) HISTORY_MODE_ADDRESS == 0) {
-				mode = 2;
-label_53de37:
-				d2_SelectRadioGroup(dlg, mode);
-			} else if (*(int *) HISTORY_MODE_ADDRESS == 1) {
-				mode = 0;
-				goto label_53de37;
-			} else if (*(int *) HISTORY_MODE_ADDRESS == 2) {
-				mode = 1;
-				d2_SelectRadioGroup(dlg, mode);
-			}
-			d2_SetFormVisibility(obj, 0);
-			v13 = d2_RunChooseMissionDialog();
-			d2_SetFormVisibility(obj, 1);
-label_53de5c:
+		label_53de5c:
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
 			if (v13 != 0xff || v2) {
 				g_7e242c = v13;
 				if (!v2) {
 					main_LoopFlags = 0x12d6;
-					cut_WaitForScript(cut_PlayEventScript((const char *) HISTORY_ENTER_SCRIPT));
+					cut_WaitForScript(cut_PlayEventScript((const char*) HISTORY_ENTER_SCRIPT));
 				}
 				v2 = 0;
 				again = d2_RunChoosePlayerDialog(0xc6, 0);
 				if (again == 0) {
 					main_LoopFlags = 0x12d6;
-					cut_WaitForScript(cut_PlayEventScript((const char *) HISTORY_LEAVE_SCRIPT));
+					cut_WaitForScript(cut_PlayEventScript((const char*) HISTORY_LEAVE_SCRIPT));
 					retry = 1;
-				} else {
+				}
+				else {
 					v4 = d2_RunChooseCharacterIntroDialog(0);
 					if (v4 == 1) {
 						d2_SuppressOverlay = v4;
-						*(int *) HISTORY_PARENT_DIALOG_ADDRESS = d2_OpenMessageBox(*(int *) HISTORY_PARENT_TEXT_ADDRESS, 0);
+						*(int*) HISTORY_PARENT_DIALOG_ADDRESS =
+							d2_OpenMessageBox(*(int*) HISTORY_PARENT_TEXT_ADDRESS, 0);
 						if (d2_RunParentProfessionSelection(0)) {
-label_53df85:
+						label_53df85:
 							again = 1;
 							d2_DialogCloseRequested = 1;
-						} else {
+						}
+						else {
 							d3_SelectSceneContext(0, 0);
 							v2 = 1;
 						}
-					} else {
+					}
+					else {
 						if (v4 == 0) {
 							if (d2_ShowChooseProfessionDialog(0xc6)) {
 #if defined(REBREW_GOLD)
@@ -244,18 +233,20 @@ label_53df85:
 								*(int*) HISTORY_STATS_ADDRESS = *(int*) &statRecord;
 								*(char*) (HISTORY_STATS_ADDRESS + 4) = statRecord.w[2];
 #else
-								p = gm_GetStatRecord(buf, *(unsigned char *) HISTORY_PROFESSION_ADDRESS);
-								*(int *) HISTORY_STATS_ADDRESS = *p;
-								*(char *) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short *) &p[1];
+								r = *(unsigned char*) HISTORY_PROFESSION_ADDRESS;
+								p = gm_GetStatRecord(buf, r);
+								*(int*) HISTORY_STATS_ADDRESS = *p;
+								*(char*) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short*) &p[1];
 #endif
 								d2_PlayerHeadIcon =
-								    gm_FindHeadIconIndex((const char *) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
+									gm_FindHeadIconIndex((const char*) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
 								goto label_53df85;
 							}
 							d3_SelectSceneContext(0, 0);
 							again = 0;
 							retry = 1;
-						} else {
+						}
+						else {
 							if (v4 == -1) {
 								again = 0;
 								v2 = 1;
@@ -265,15 +256,19 @@ label_53df85:
 				}
 			}
 			d2_SetFormVisibility(obj, 1);
-		} else {
-			if (v2) {
-				goto label_53de5c;
-			}
-			retry = 0;
-			if (d2_DialogButtonAction == 1) {
-				d2_DialogCloseRequested = 1;
-			}
+		}
+		else if (!v2 && d2_DialogButtonAction == 1) {
+			d2_DialogCloseRequested = 1;
 		}
 		r = main_RunFrameLoop(HISTORY_CALLBACK, 0xc6);
 	}
+	d2_ClearRadioGroup(dlg);
+	d2_DestroyForm(obj);
+	r = again;
+	if (r) {
+		*(int*) HISTORY_FLAGS_ADDRESS |= 8;
+		return r;
+	}
+	*(int*) HISTORY_FLAGS_ADDRESS = 0;
+	return 0;
 }

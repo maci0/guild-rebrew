@@ -1,7 +1,8 @@
-#include <string.h>
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -9,8 +10,8 @@ struct house {
 	int owner;
 	char pad8[0x214];
 };
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -48,8 +49,6 @@ struct act {
 	int amt[3];
 };
 
-
-
 #include "Develop/DieGildeAddOn/game/client_data.h"
 int gm_CalcPersonWealth(unsigned short);
 int d2_LoadForm(int, int, char*);
@@ -71,8 +70,7 @@ int gm_CheckEntityStock(char*, int, char);
 int he_HasNoActiveAssassinAction(void*);
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float,
-                        int*);
+int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*);
 int cm_SendCopyEntityData(struct msg*);
 void d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -151,7 +149,8 @@ void d2_ShowCabinetSpyDialog(char* building)
 						*(char*) &gm_ActiveTownIndex
 					) &&
 					he_HasNoActiveAssassinAction(building)) {
-					p = gm_GetEntityTableEntry((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
+					p = gm_GetEntityTableEntry(
+						(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
 
 					);
 					if (p) {

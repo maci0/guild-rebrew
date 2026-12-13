@@ -1,18 +1,22 @@
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern double dbl_inv_90;
 extern char str_Kraeuter[8];
 
-#include <math.h>
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+
+#include <math.h>
+#include <string.h>
 extern unsigned char* lpGebaeudePROT;
-typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building560290;
+typedef struct {
+	unsigned char kind;
+	unsigned char unknown01[0x24c];
+} Building560290;
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 extern int gm_GameTime;

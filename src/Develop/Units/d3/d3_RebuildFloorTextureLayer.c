@@ -1,26 +1,29 @@
-#include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/vfs/vfs.h"
 void m_FreeTracked(void*);
-int d3_LoadFloorTextureMipmaps(char *p, int a, int b);
+int d3_LoadFloorTextureMipmaps(char* p, int a, int b);
 /* ADDRESS: GOLD 0x00442210 */
-int d3_RebuildFloorTextureLayer(char *p, int a, int b)
+int d3_RebuildFloorTextureLayer(char* p, int a, int b)
 {
-    void **slot;
-    int count, result;
-    p[0x1a64 + b * 64] = *(char *)0x631090;
-    slot = (void **)(p + 0x30 + b * 4);
-    count = 3;
-    do {
-        if (*slot) { m_FreeTracked(*slot); *slot = 0; }
-        slot += 8;
-    } while (--count);
-    result = d3_LoadFloorTextureMipmaps(p, a, b);
-    if (result >= 0) {
-        d3_ResetFloorTileCache();
-        d3_InvalidateFloorChunks(p);
-    }
-    return result;
+	void** slot;
+	int count, result;
+	p[0x1a64 + b * 64] = *(char*) 0x631090;
+	slot = (void**) (p + 0x30 + b * 4);
+	count = 3;
+	do {
+		if (*slot) {
+			m_FreeTracked(*slot);
+			*slot = 0;
+		}
+		slot += 8;
+	} while (--count);
+	result = d3_LoadFloorTextureMipmaps(p, a, b);
+	if (result >= 0) {
+		d3_ResetFloorTileCache();
+		d3_InvalidateFloorChunks(p);
+	}
+	return result;
 }
 #include <string.h>
 char* d3_ResolveTexturePath(char* name);
@@ -29,27 +32,32 @@ char* d3_ResolveTexturePath(char* name);
 /* ADDRESS: GOLD 0x00442280 */
 void d3_ReloadFloorTextureMipmaps(char* floor)
 {
-    char path[256];
-    char *resolved, *pixels;
-    int slot, level;
-    if (floor == 0) return;
-    d3_InvalidateFloorChunks(floor);
-    for (slot = 0; slot < 8; ++slot) {
-        for (level = 0; level < 3; ++level) {
-            strcpy(path, floor + 0x1a64 + slot*64);
-            strcat(path, (char*)(0x5ebaa8 + level*11));
-            resolved = d3_ResolveTexturePath(path);
-            if (resolved != 0) {
-                pixels = *(char**)(floor + 0x30 + slot*4 + level*32);
-                if (pixels != 0) vfs_LoadBmpBuffer(resolved, pixels, 0, 0x11);
-            }
-        }
-    }
+	char path[256];
+	char *resolved, *pixels;
+	int slot, level;
+	if (floor == 0) {
+		return;
+	}
+	d3_InvalidateFloorChunks(floor);
+	for (slot = 0; slot < 8; ++slot) {
+		for (level = 0; level < 3; ++level) {
+			strcpy(path, floor + 0x1a64 + slot * 64);
+			strcat(path, (char*) (0x5ebaa8 + level * 11));
+			resolved = d3_ResolveTexturePath(path);
+			if (resolved != 0) {
+				pixels = *(char**) (floor + 0x30 + slot * 4 + level * 32);
+				if (pixels != 0) {
+					vfs_LoadBmpBuffer(resolved, pixels, 0, 0x11);
+				}
+			}
+		}
+	}
 }
+
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
 #include <string.h>
-#include "Develop/Units/m_alloc/m_alloc.h"
 char* vfs_BuildDirPath(void* directory, void* root, char* path);
 void d3_InitializeFloorGrid(char* floor);
 
@@ -237,16 +245,16 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 }
 
 /* Inferred Gold layout: eight projected floor-chunk box corners. */
-#define GOLD_FLOOR_CORNER(address, xs, ys) \
-    qx = *(float*)0xfc0d50 * (xs) + *(float*)0xfbbd30; \
-    qy = *(float*)0xfc0d54 * (xs) + *(float*)0xfbbd34; \
-    qz = *(float*)0xfc0d58 * (xs) + *(float*)0xfbbd38; \
-    tx = *(float*)0xfbb8e0 * (ys) + qx; \
-    ty = *(float*)0xfbb8e4 * (ys) + qy; \
-    tz = *(float*)0xfbb8e8 * (ys) + qz; \
-    *(float*)(address) = *(float*)0xfbbd00 * z + tx; \
-    *(float*)((address) + 4) = *(float*)0xfbbd04 * z + ty; \
-    *(float*)((address) + 8) = *(float*)0xfbbd08 * z + tz
+#define GOLD_FLOOR_CORNER(address, xs, ys)                                                                             \
+	qx = *(float*) 0xfc0d50 * (xs) + *(float*) 0xfbbd30;                                                               \
+	qy = *(float*) 0xfc0d54 * (xs) + *(float*) 0xfbbd34;                                                               \
+	qz = *(float*) 0xfc0d58 * (xs) + *(float*) 0xfbbd38;                                                               \
+	tx = *(float*) 0xfbb8e0 * (ys) + qx;                                                                               \
+	ty = *(float*) 0xfbb8e4 * (ys) + qy;                                                                               \
+	tz = *(float*) 0xfbb8e8 * (ys) + qz;                                                                               \
+	*(float*) (address) = *(float*) 0xfbbd00 * z + tx;                                                                 \
+	*(float*) ((address) + 4) = *(float*) 0xfbbd04 * z + ty;                                                           \
+	*(float*) ((address) + 8) = *(float*) 0xfbbd08 * z + tz
 /* ADDRESS: GOLD 0x00442ac0 */
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 {
@@ -336,25 +344,35 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 }
 #undef GOLD_FLOOR_CORNER
 
-#include <math.h>
 #include <float.h>
+#include <math.h>
 
 /* Native water lighting converts a stored float with the current FISTP mode. */
 static int d3_RoundWaterChannel(float value)
 {
-    unsigned int mode;
-    double base, fraction;
-    int result;
-    if (!(value >= -2147483648.0 && value < 2147483648.0)) return (-2147483647 - 1);
-    mode = _controlfp(0, 0) & _MCW_RC;
-    if (mode == _RC_DOWN) return floor(value);
-    if (mode == _RC_UP) return ceil(value);
-    if (mode == _RC_CHOP) return value;
-    base = floor(value);
-    result = base;
-    fraction = (double)value - base;
-    if (fraction > 0.5 || (fraction == 0.5 && (result & 1))) ++result;
-    return result;
+	unsigned int mode;
+	double base, fraction;
+	int result;
+	if (!(value >= -2147483648.0 && value < 2147483648.0)) {
+		return (-2147483647 - 1);
+	}
+	mode = _controlfp(0, 0) & _MCW_RC;
+	if (mode == _RC_DOWN) {
+		return floor(value);
+	}
+	if (mode == _RC_UP) {
+		return ceil(value);
+	}
+	if (mode == _RC_CHOP) {
+		return value;
+	}
+	base = floor(value);
+	result = base;
+	fraction = (double) value - base;
+	if (fraction > 0.5 || (fraction == 0.5 && (result & 1))) {
+		++result;
+	}
+	return result;
 }
 
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */

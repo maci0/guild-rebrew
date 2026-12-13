@@ -129,7 +129,11 @@ void d2_SelectControl(int slot)
 		SELECT_CURRENT->x12c = 1;
 	}
 	if ((SELECT_CURRENT->flags & 1) != 0) {
+#ifdef REBREW_GOLD
 		SELECT_TEXT_X = SELECT_MEASURE(SELECT_CURRENT->text, SELECT_CURRENT->font) + SELECT_CURRENT->x;
+#else
+		SELECT_TEXT_X = SELECT_MEASURE(it->text, it->font) + SELECT_CURRENT->x;
+#endif
 		SELECT_TEXT_Y = SELECT_CURRENT->y;
 		y = SELECT_TEXT_Y - SELECT_CURSOR_OFFSET;
 		if (SELECT_CURSOR_SLOT == -1) {

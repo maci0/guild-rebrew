@@ -23,6 +23,9 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 	int t;
 	int better;
 	int full;
+	int need;
+	unsigned char needc;
+	OFFICE_PICK* p;
 	float score;
 
 	count = 0;
@@ -32,14 +35,10 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 	}
 	len = n * 4;
 	memset(picks, 0, len);
-	j = n - 1;
-	if (j >= 0) {
-		do {
-			picks[j].score = -100.0f;
-			picks[j].type = 0;
-			picks[j].rank = 0;
-			j--;
-		} while (j >= 0);
+	for (j = n; j > 0; j--) {
+		picks[j - 1].score = -100.0f;
+		picks[j - 1].type = 0;
+		picks[j - 1].rank = 0;
 	}
 	for (i = 0; i < 30; i++) {
 		score = 0.0f;
@@ -68,17 +67,22 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 			continue;
 		}
 		better = 0;
+		need = t;
+		needc = (unsigned char) g_office_role_templates[need].f8;
 		j = n - 1;
+		p = &picks[j];
 		while (j >= 0) {
-			if (picks[j].rank < (unsigned char) g_office_role_templates[t].f8) {
+			if (p->rank < needc) {
 				j--;
+				p--;
 				continue;
 			}
-			if (picks[j].rank != (unsigned char) g_office_role_templates[t].f8 || !(picks[j].score <= score)) {
+			if (p->rank != needc || !(p->score <= score)) {
 				better = 1;
 				break;
 			}
 			j--;
+			p--;
 		}
 		if (j == -1) {
 			j = 0;
@@ -102,8 +106,5 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 	if (full_out != 0) {
 		*full_out = full;
 	}
-	if (count < n) {
-		return count;
-	}
-	return n;
+	return count < n ? count : n;
 }

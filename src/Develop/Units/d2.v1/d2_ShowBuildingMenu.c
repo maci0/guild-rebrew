@@ -26,7 +26,7 @@ typedef struct {
 	float rot[3];
 	char name[0x3f];
 	char pad_db[0x1d];
-} Msg_599350;                        /* SIZE 0xf8 */
+} Msg_599350; /* SIZE 0xf8 */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char* lpGebaeudePROT;
@@ -100,18 +100,18 @@ void d2_FreeWindowSlot(int);
 #define GM_CAN_BUILD gm_IsBuildingTypeAllowed
 #define D2_SET_ELEM_FONT d2_AssignElementFont
 #define D2_DESTROY_FORM d2_FreeWindowSlot
-#define D2_CTL_V038(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].value_028)
-#define D2_CTL_V03C(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].value_02c)
-#define D2_CTL_DISABLED(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].hidden)
-#define D2_CTL_V058(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].value_048)
-#define D2_CTL_V05C(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].value_04c)
-#define D2_CTL_V060(id) (*(int*)&((D2_CONTROL_GOLD*)d2_Controls)[(id)].unk_050[0])
-#define D2_CTL_WIDTH(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].width)
-#define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].value_05c)
-#define D2_CTL_NAME(id) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(id)] + 0x0bc)
-#define D2_CTL_V1CC(id) (*(int*)((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(id)] + 0x1bc))
-#define D2_CTL_FLAGS1D0(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].flags_1c0)
-#define D2_CTL_V1E0(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].value_1d0)
+#define D2_CTL_V038(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_028)
+#define D2_CTL_V03C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_02c)
+#define D2_CTL_DISABLED(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].hidden)
+#define D2_CTL_V058(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_048)
+#define D2_CTL_V05C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_04c)
+#define D2_CTL_V060(id) (*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)].unk_050[0])
+#define D2_CTL_WIDTH(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].width)
+#define D2_CTL_V06C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)
+#define D2_CTL_NAME(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)] + 0x0bc)
+#define D2_CTL_V1CC(id) (*(int*) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(id)] + 0x1bc))
+#define D2_CTL_FLAGS1D0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].flags_1c0)
+#define D2_CTL_V1E0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_1d0)
 #else
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57eb00: addresses read from its body (D18) */
 #define ADDR_6AA298 0x654440
@@ -139,18 +139,18 @@ void d2_FreeWindowSlot(int);
 #define GM_CAN_BUILD gm_CanBuildBuildingType
 #define D2_SET_ELEM_FONT d2_SetElementFont
 #define D2_DESTROY_FORM d2_DestroyForm
-#define D2_CTL_V038(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_038)))
-#define D2_CTL_V03C(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_03c)))
-#define D2_CTL_DISABLED(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].disabled)))
-#define D2_CTL_V058(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_058)))
-#define D2_CTL_V05C(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_05c)))
-#define D2_CTL_V060(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_060)))
-#define D2_CTL_WIDTH(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].width)))
-#define D2_CTL_V06C(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_06c)))
-#define D2_CTL_NAME(id) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)] + 0x0cc))
-#define D2_CTL_V1CC(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_1cc)))
-#define D2_CTL_FLAGS1D0(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].flags_1d0)))
-#define D2_CTL_V1E0(id) (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)].value_1e0)))
+#define D2_CTL_V038(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_038)))
+#define D2_CTL_V03C(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_03c)))
+#define D2_CTL_DISABLED(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].disabled)))
+#define D2_CTL_V058(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_058)))
+#define D2_CTL_V05C(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_05c)))
+#define D2_CTL_V060(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_060)))
+#define D2_CTL_WIDTH(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].width)))
+#define D2_CTL_V06C(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_06c)))
+#define D2_CTL_NAME(id) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)] + 0x0cc))
+#define D2_CTL_V1CC(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_1cc)))
+#define D2_CTL_FLAGS1D0(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].flags_1d0)))
+#define D2_CTL_V1E0(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)].value_1e0)))
 #endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDE 0x0057eb00 */
@@ -180,6 +180,7 @@ void d2_ShowBuildingMenu(void)
 	char* obj;
 	unsigned char v;
 	unsigned int avail;
+	int one;
 
 	prevIdx = -1;
 	prev = -1;
@@ -244,7 +245,7 @@ void d2_ShowBuildingMenu(void)
 	i = 1;
 	D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = i;
 	while (1) {
-		if (d2_DialogButtonAction >= 0x6d4 && d2_DialogButtonAction < 0x6de) {
+		if (0x6d4 <= d2_DialogButtonAction && d2_DialogButtonAction < 0x6de) {
 			d2_BuildMenuSelectedCategory = d2_DialogButtonAction - 0x6d4;
 			D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = i;
 			if (prev != -1) {
@@ -327,7 +328,7 @@ void d2_ShowBuildingMenu(void)
 			flag = 0;
 			prev = d2_BuildMenuSelectedCategory;
 		}
-		if (d2_DialogButtonAction >= 0x427 && d2_DialogButtonAction <= 0x47f) {
+		if (0x427 <= d2_DialogButtonAction && d2_DialogButtonAction <= 0x47f) {
 			i = d2_DialogButtonAction - 0x427;
 			if (prevIdx != -1) {
 				D2_CTL_V038(prevIdx) = flag;

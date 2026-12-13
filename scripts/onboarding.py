@@ -107,6 +107,7 @@ def main() -> int:
             "cmake",
             "pkg-config",
             "llvm-ar",
+            "llvm-mc",
             "7z",
             "cabextract",
             "wine",

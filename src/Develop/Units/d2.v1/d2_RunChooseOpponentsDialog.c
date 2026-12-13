@@ -36,13 +36,23 @@ void d2_UpdateWindowSpriteBounds(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
-#define OPPONENTS_WINDOW_HEIGHT (*(short*)(d2_CurrentWindow + 0xa))
+#define OPPONENTS_WINDOW_HEIGHT (*(short*) (d2_CurrentWindow + 0xa))
 #define OPPONENTS_NAME_FORMAT "%s %c"
 #define OPPONENTS_ACCEPT_ACTION 0
 #else
-#define OPPONENTS_WINDOW_HEIGHT (*(int*)(d2_CurrentWindow + 0x10))
+#define OPPONENTS_WINDOW_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
 #define OPPONENTS_NAME_FORMAT "%s %c"
 #define OPPONENTS_ACCEPT_ACTION 2
+#endif
+
+#if defined(REBREW_GOLD)
+#define g_14b5e3c (*(int*) 0x144acdc)
+#define g_14b5e40 (*(int*) 0x144ace0)
+#define g_14b5e44 (*(int*) 0x144ace4)
+#define g_14b5e48 (*(int*) 0x144ace8)
+#define g_14b5e4c (*(int*) 0x144acec)
+#define g_14b5e38 (*(char**) 0x144acd8)
+#define str_menu_choose_opponents ((char*) 0x6251f8)
 #endif
 
 /* ADDRESS: GOLDDE 0x00525680 */
@@ -76,7 +86,8 @@ void d2_RunChooseOpponentsDialog(int n)
 	d2_SetForm(h, 2);
 	ok = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x7d)));
 	while (main_RunFrameLoop(d2_RunChooseOpponentsDialog, 0xc6) != 0) {
-		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || (d2_DialogButtonAction == OPPONENTS_ACCEPT_ACTION && d2_CurrentElementId == ok)) {
+		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 ||
+			(d2_DialogButtonAction == OPPONENTS_ACCEPT_ACTION && d2_CurrentElementId == ok)) {
 			d2_DialogCloseRequested = 1;
 		}
 	}

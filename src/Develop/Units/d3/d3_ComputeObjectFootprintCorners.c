@@ -25,8 +25,9 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 	int i;
 	int j;
 
-	if (*(int*) (obj + 0x218) != 4)
+	if (*(int*) (obj + 0x218) != 4) {
 		return 1;
+	}
 #if defined(REBREW_GOLD)
 	d3_UpdateObjectLodMesh(obj);
 	m = *(char**) (obj + 0x1cc);
@@ -54,8 +55,9 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 		}
 	}
 #else
-	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0)
+	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
 		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
+	}
 	m = *(char**) (*(char**) (obj + 0x1cc) + 0x318);
 	n = *(int*) (m + 0x44);
 	i = 0;
@@ -63,7 +65,9 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 		p = (float*) *(char**) (m + 0x27c);
 		e = *(char**) (obj + 0x1ec);
 		do {
-			if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) + *(float*) (e + 0x3c) <= a1) {
+			if (p[2] * *(float*) (e + 0x2c) + p[1] * *(float*) (e + 0x1c) + p[0] * *(float*) (e + 0xc) +
+					*(float*) (e + 0x3c) <=
+				a1) {
 				q = p;
 				lo[0] = q[0];
 				hi[0] = q[0];
@@ -77,12 +81,14 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 			p += 3;
 		} while (i < n);
 	}
-	if (i <= n - 1) {
+	if (i < n) {
 		p = (float*) *(char**) (m + 0x27c) + i * 3;
 		e = *(char**) (obj + 0x1ec);
 		n -= i;
 		do {
-			if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) + *(float*) (e + 0x3c) <= a1) {
+			if (p[2] * *(float*) (e + 0x2c) + p[1] * *(float*) (e + 0x1c) + p[0] * *(float*) (e + 0xc) +
+					*(float*) (e + 0x3c) <=
+				a1) {
 				for (j = 0, q = p; j < 3; j++, q++) {
 					lo[j] = MIN(lo[j], *q);
 					hi[j] = MAX(hi[j], *q);

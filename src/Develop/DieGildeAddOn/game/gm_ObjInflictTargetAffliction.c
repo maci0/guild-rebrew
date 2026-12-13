@@ -83,6 +83,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime;
 	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
 	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+	esi = esi;
 	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = ((BUILDING_RECORD*) esi)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;

@@ -33,8 +33,8 @@ int d2_GetResourceBankEntry(int bank, unsigned int index);
 #define SLIDER_DOWN(s) ((s)->direction_2e1)
 #define SLIDER_ENTRY(font, i) ((Glyph*) d2_GetResourceBankEntry((int) (font), (i)))
 #define SLIDER_SELECTED d2_CurrentElementId
-#define SLIDER_CAPTURE_X d2_SliderCaptureX
-#define SLIDER_CAPTURE_Y d2_SliderCaptureY
+#define SLIDER_CAPTURE_X (*(int*) 0xfa5f08)
+#define SLIDER_CAPTURE_Y (*(int*) 0xfa5f0c)
 #define SLIDER_MOUSE_X (*(short*) &io_ActiveCursorX)
 #define SLIDER_MOUSE_Y (*(short*) &io_ActiveCursorY)
 #define SLIDER_DRAG io_LeftButtonHeld
@@ -114,7 +114,8 @@ void d2_HandleSliderInput(void)
 #if defined(REBREW_GOLD)
 	if (SLIDER_DRAG && *(int*) 0x5febcc != -1) {
 		SLIDER_SELECTED = *(int*) 0x5febcc;
-	} else {
+	}
+	else {
 		*(int*) 0x5febcc = -1;
 	}
 #endif
@@ -128,7 +129,8 @@ void d2_HandleSliderInput(void)
 	if (SLIDER_OWNER(s) != 0 && SLIDER_OWNER(s)->captured != 0) {
 		mx = SLIDER_CAPTURE_X;
 		my = SLIDER_CAPTURE_Y;
-	} else {
+	}
+	else {
 		mx = SLIDER_MOUSE_X;
 		my = SLIDER_MOUSE_Y;
 	}
@@ -137,7 +139,7 @@ void d2_HandleSliderInput(void)
 	limit = SLIDER_VALUE(s, 0x90, value_0a0);
 #endif
 	if (SLIDER_DRAG != 0) {
-		font = (*(char**)&s->data);
+		font = (*(char**) &s->data);
 		g = SLIDER_ENTRY(font, 0);
 		SLIDER_ENTRY(font, 1);
 		SLIDER_ENTRY(font, 3);
@@ -156,23 +158,28 @@ void d2_HandleSliderInput(void)
 #if defined(REBREW_GOLD)
 			if ((flags & 2) && mx > s->x + bar->w && mx < s->x + s->width - bar->w) {
 				pos = ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
-			} else if ((flags & 1) && my > s->y + bar->h && my < s->y + s->height - bar->h) {
+			}
+			else if ((flags & 1) && my > s->y + bar->h && my < s->y + s->height - bar->h) {
 				pos = ((s->y + s->height - g->h - my) * ((double) range / page) + min + 0.5);
-			} else {
+			}
+			else {
 				goto keyboard;
 			}
 #else
 			if ((flags & 2) != 0) {
 				pos = ((mx - g->w - s->x) * ((float) range / page) + min + 0.5f);
-			} else if ((flags & 1) != 0) {
+			}
+			else if ((flags & 1) != 0) {
 				pos = ((s->height - g->h + s->y - my) * ((float) range / page) + min + 0.5f);
 			}
 #endif
 			if (pos < min) {
 				pos = min;
-			} else if ((flags & 0x10) != 0 && pos > limit) {
+			}
+			else if ((flags & 0x10) != 0 && pos > limit) {
 				pos = limit;
-			} else if (pos > max) {
+			}
+			else if (pos > max) {
 				pos = max;
 			}
 			SLIDER_DIRTY(s) = 1;
@@ -180,10 +187,10 @@ void d2_HandleSliderInput(void)
 		}
 	}
 #if defined(REBREW_GOLD)
-keyboard: ;
+keyboard:;
 #endif
-	if (SLIDER_STEP_ON != 0 || (SLIDER_STEP_LARGE != 0 &&
-	    SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x84, value_094) >= 100)) {
+	if (SLIDER_STEP_ON != 0 ||
+		(SLIDER_STEP_LARGE != 0 && SLIDER_VALUE(&SLIDER_CONTROL(SLIDER_SELECTED), 0x84, value_094) >= 100)) {
 		s = &SLIDER_CONTROL(SLIDER_SELECTED);
 		pos = SLIDER_VALUE(s, 0x7c, value_08c);
 		max = SLIDER_VALUE(s, 0x84, value_094);
@@ -194,7 +201,8 @@ keyboard: ;
 #else
 			pos--;
 #endif
-		} else if (SLIDER_DOWN(s) != 0) {
+		}
+		else if (SLIDER_DOWN(s) != 0) {
 #if defined(REBREW_GOLD)
 			pos += (flags & 2) ? 1 : -1;
 #else
@@ -203,9 +211,11 @@ keyboard: ;
 		}
 		if (pos < min) {
 			pos = min;
-		} else if ((flags & 0x10) != 0 && pos > limit) {
+		}
+		else if ((flags & 0x10) != 0 && pos > limit) {
 			pos = limit;
-		} else if (pos > max) {
+		}
+		else if (pos > max) {
 			pos = max;
 		}
 		SLIDER_DIRTY(s) = 1;

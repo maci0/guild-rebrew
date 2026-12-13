@@ -1,11 +1,11 @@
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/vfs/vfs.h"
+
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
 
 extern int sprintf(char* buf, const char* fmt, ...);
 

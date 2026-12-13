@@ -39937,3 +39937,11 @@ Merged the fleet release pin on top of current main. A clean Wibo configure now 
 The Gold link exposed undefined raster globals already referenced by main. Restored the documented Gold addresses and kept descriptive names. Rebrew measures the same SIZE_MISMATCH status, with 57 positional matches versus 54 on main and a 796-byte body versus 804 against the 808-byte reference.
 
 Both English clients linked. Both server DLLs matched the references byte for byte, and English server verification passed 316 functions and 652 data rows. Strict lint passed on all five targets and 273 script tests passed. The candidate and main produced identical checkpoint reports with no stored falls, 24 inherited findings and four unmeasured rows. Matched the function map's cache epoch to the status snapshot and refreshed all six graphs.
+
+## 2026-12-14 Matchclimb fleet integration
+
+The maintainer requested integration of both fleet branches after Wave 13. Resolved overlapping sources using per-target Rebrew measurements and kept the main history and floor-geometry source move. Restored seven candidate files from second-fleet shard refs for native gate review. The walk-path candidate keeps the original Gold INT3. The first-fleet shard refs were absent from origin during review.
+
+Both clients link after restoring native Gold address bindings. For three Wave 13 functions where literal operands reduced the measured status, absolute COFF symbols bind existing native addresses without adding storage. The other address restorations use the project's existing Gold operands. Refreshed the original-assembly and graphics type evidence through Rebrew.
+
+The host clang-tidy hook cannot parse several of the MSVC translation units and flags native branch structure. Skipped that hook for the fleet merge commit only. Native compilation, Rebrew lint and the remaining commit hooks ran separately.

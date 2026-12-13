@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <string.h>
 extern int io_MessageBoxClickPending;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -6,8 +7,8 @@ extern int io_MessageBoxClickPending;
  * /selection state into the shared UI state block. */
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/client_cursor.h"
-#define io_ActiveInputState (*(int (*)[19]) &io_ActiveInputCursorX)
-#define io_PolledCursorState (*(int (*)[19]) &io_PolledCursorX)
+#define io_ActiveInputState (*(int (*)[19]) & io_ActiveInputCursorX)
+#define io_PolledCursorState (*(int (*)[19]) & io_PolledCursorX)
 #define io_MouseY CursorY2
 #define io_MessageBoxClickPending (*(int*) 0x6310bc)
 #define IO_CLICK_ADDRESS(tl, gold, de) gold

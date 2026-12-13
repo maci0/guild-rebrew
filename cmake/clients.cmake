@@ -335,6 +335,18 @@ foreach(_client europa1400gold europa1400gold_tl)
     # Client compilation uses each target's measured profile and runtime.
     if(MSVC_FOR_DECOMP)
       if(_client STREQUAL "europa1400gold")
+        # Resolve references to native addresses without allocating duplicate storage.
+        find_program(_GOLD_LLVM_MC llvm-mc REQUIRED)
+        set(_gold_native_addresses "${PROJECT_SOURCE_DIR}/stubs/gold/native-addresses.s")
+        set(_gold_native_address_obj "${CMAKE_CURRENT_BINARY_DIR}/gold-native-addresses.obj")
+        add_custom_command(OUTPUT "${_gold_native_address_obj}"
+          COMMAND "${_GOLD_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
+            "${_gold_native_addresses}" -o "${_gold_native_address_obj}"
+          DEPENDS "${_gold_native_addresses}" "${_GOLD_LLVM_MC}"
+          COMMENT "Bind Gold native addresses"
+          VERBATIM)
+        set_source_files_properties("${_gold_native_address_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+        target_sources(europa1400gold PRIVATE "${_gold_native_address_obj}")
         set(_client_reference_target "Europa1400Gold.exe")
       else()
         set(_client_reference_target "Europa1400Gold_TL.exe")

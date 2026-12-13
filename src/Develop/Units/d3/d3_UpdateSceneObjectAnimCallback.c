@@ -10,10 +10,10 @@
  * position and rotation into the object.
  */
 
-#include <math.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <math.h>
 
 /* Native record strides: the walk frame is 0x58 bytes, the building frame
  * 0xc0. Indexing through these types is what turns the multiplies into the
@@ -34,40 +34,40 @@ typedef struct ClampBlk {
 } ClampBlk;
 
 typedef struct Frame {
-	unsigned char pad_00[3];	/* 0x00 */
-	signed char sb;			/* 0x03 */
-	float f14;			/* 0x04 */
-	float f18;			/* 0x08 */
-	int i0c;			/* 0x0c */
-	float neg[3];			/* 0x10 */
-	int i1c;			/* 0x1c */
-	int i20;			/* 0x20 */
-	int i24;			/* 0x24 */
-	int i28;			/* 0x28 */
-	int i2c;			/* 0x2c */
-	int i30;			/* 0x30 */
-	int i34;			/* 0x34 */
-	int i38;			/* 0x38 */
-	int i3c;			/* 0x3c */
-	int i40;			/* 0x40 */
-	float tan[3];			/* 0x44 */
-	int i50;			/* 0x50 */
-	int i54;			/* 0x54 */
-	int i58;			/* 0x58 */
-	int i5c;			/* 0x5c */
-	int i60;			/* 0x60 */
-	int i64;			/* 0x64 */
-	int i68;			/* 0x68 */
-	int i6c;			/* 0x6c */
-	float vec[3];			/* 0x70 */
-	int i7c;			/* 0x7c */
-	int i80;			/* 0x80 */
-	int i84;			/* 0x84 */
-	int i88;			/* 0x88 */
-	int i8c;			/* 0x8c */
-	float out[3];			/* 0x90 */
-	int i9c;			/* 0x9c */
-	float tA0;			/* 0xa0 */
+	unsigned char pad_00[3]; /* 0x00 */
+	signed char sb;          /* 0x03 */
+	float f14;               /* 0x04 */
+	float f18;               /* 0x08 */
+	int i0c;                 /* 0x0c */
+	float neg[3];            /* 0x10 */
+	int i1c;                 /* 0x1c */
+	int i20;                 /* 0x20 */
+	int i24;                 /* 0x24 */
+	int i28;                 /* 0x28 */
+	int i2c;                 /* 0x2c */
+	int i30;                 /* 0x30 */
+	int i34;                 /* 0x34 */
+	int i38;                 /* 0x38 */
+	int i3c;                 /* 0x3c */
+	int i40;                 /* 0x40 */
+	float tan[3];            /* 0x44 */
+	int i50;                 /* 0x50 */
+	int i54;                 /* 0x54 */
+	int i58;                 /* 0x58 */
+	int i5c;                 /* 0x5c */
+	int i60;                 /* 0x60 */
+	int i64;                 /* 0x64 */
+	int i68;                 /* 0x68 */
+	int i6c;                 /* 0x6c */
+	float vec[3];            /* 0x70 */
+	int i7c;                 /* 0x7c */
+	int i80;                 /* 0x80 */
+	int i84;                 /* 0x84 */
+	int i88;                 /* 0x88 */
+	int i8c;                 /* 0x8c */
+	float out[3];            /* 0x90 */
+	int i9c;                 /* 0x9c */
+	float tA0;               /* 0xa0 */
 } Frame;
 
 int d3_StepAnimFrame(ClampBlk flags, int v, int lo, int hi, int max);
@@ -79,7 +79,6 @@ void d3_TransformDirection(char*, float*, float*);
 void d3_ComputeSplineTangents(void*, void*, void*);
 void d3_UpdateObjectAnimPose(char*);
 void d3_FreeObjectAnimation(char*);
-
 
 /* Native frame slots, addressed through the aggregate. */
 #define now (*(unsigned int*) ((char*) fs + 0x58))
