@@ -147,14 +147,14 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 			else {
 				w = off + ((Panel*) d2_ProductionPanels)[i].x0 * sizeof(OBJECT_PROTOTYPE);
 				prot = (unsigned short*) ((unsigned char*) lpObjektePROT + (w + ((Panel*) d2_ProductionPanels)[i].x0));
-				if (*(int*) ((unsigned char*) stock + 0x68 + n * 4) < (int) *prot) {
+				if (*(int*) ((unsigned char*) stock + 0x68 + n * 4) >= (int) *prot) {
+					D2_CTL_V1E4(*dp) = 0x74d;
+				}
+				else {
 					D2_CTL_V1E4(*dp) = 0x74e;
 					if (status <= 1) {
 						status = 1;
 					}
-				}
-				else {
-					D2_CTL_V1E4(*dp) = 0x74d;
 				}
 			}
 		}

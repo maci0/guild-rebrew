@@ -106,12 +106,12 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 		for (i = 0; i < 4; i++) {
 			v = node[i];
 			if (v != 0) {
-				if (ok != 0) {
-					d3_FreeQuadtreeNode((char**) v);
-					node[i] = 0;
+				if (ok == 0) {
+					d3_SplitQuadtreeNode((unsigned int*) v, splitLimit, depth + 1, maxDepth);
 				}
 				else {
-					d3_SplitQuadtreeNode((unsigned int*) v, splitLimit, depth + 1, maxDepth);
+					d3_FreeQuadtreeNode((char**) v);
+					node[i] = 0;
 				}
 			}
 		}

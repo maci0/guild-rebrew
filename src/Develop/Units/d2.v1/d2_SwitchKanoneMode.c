@@ -77,8 +77,8 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			d3_SetNodePosition((char*) state->f_98, (int*) vec);
 			t0 = *(float*) ADDR_662D40;
 			t1 = *(float*) ADDR_662D44;
-			pos[2] = *(float*) ADDR_662D48;
 			factor = *(float*) ADDR_665F40;
+			pos[2] = *(float*) ADDR_662D48;
 			factor *= f;
 			pos[0] = *(float*) ADDR_665F28 + factor * t0;
 			pos[1] = *(float*) ADDR_665F2C + factor * t1;

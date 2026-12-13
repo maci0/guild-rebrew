@@ -183,125 +183,115 @@ typedef struct {
 	char v17D8[0x80];
 } frame_t;
 
+extern float flt_0_008;
+extern char str_RollenKurz_s_01[];
+extern int d2_InventoryPanelWindowId;
+extern char str_empty[];
+extern char* d2_FileObjTable;
+extern char* gm_MarketEntity;
+extern int d2_DialogCloseRequested;
+extern int d2_PendingTradeCartCostDelta;
+extern char* d2_VisitedBuilding;
+extern unsigned char* d2_InteriorBuilding;
+extern int d2_SelectedEntityUiFlags;
+extern unsigned char gm_ClientModeFlags;
+extern char* d2_InventoryPanelEntity;
+extern unsigned char cm_LastCartEscortCount;
+extern char d2_InventoryItemButtons[];
+extern int d2_ScrollbarDownButtonId;
+extern char* d2_SelectedBuilding;
+extern int gm_GameTime;
+extern unsigned short gm_GameTimeHour;
+extern int gm_GameTimeSliceDword;
+extern short gm_GameTimeTailWord;
+extern char gm_EntitySlotTable[];
+extern char gm_EntityIdField[];
+extern unsigned char* lpGebaeudePROT;
+extern char gm_TownTable[];
+extern char* lpObjektePROT;
+extern int d2_DialogButtonAction;
+extern int d2_HoveredWindow;
+extern char* txt_TradeInventoryBannerText;
+extern int d2_ObjektNameTable[];
+extern char* d2_TradeRouteDefaultName;
+extern int io_LeftButtonClicked;
+extern int io_LeftButtonPressed;
+extern int io_RightButtonReleased;
+#define ADDR_772514 ((int) &d2_CurrentWindowId)
+#define ADDR_772500 ((int) &d2_FileObjTable)
+#define ADDR_1015EA0 ((int) &d2_Controls)
+#define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)
+#define ADDR_67D370 ((int) &d2_CurrentElementId)
+#define ADDR_7746C4 ((int) &d2_VisitedBuilding)
+#define ADDR_868050 ((int) &lpGebaeudePROT)
+#define ADDR_774970 ((int) &gm_LocalPlayerSlot)
+#define ADDR_10161BC ((int) d2_WindowElementIdView)
+#define ADDR_665EE8 ((int) &flt_0_008)
+#define ADDR_68AED0 ((int) str_RollenKurz_s_01)
+#define ADDR_6ABB00 ((int) &d2_InventoryPanelWindowId)
+#define ADDR_6B5C60 ((int) str_empty)
+#define ADDR_773D78 ((int) &gm_MarketEntity)
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
+#define ADDR_774698 ((int) &d2_PendingTradeCartCostDelta)
+#define ADDR_7746C8 ((int) &d2_InteriorBuilding)
+#define ADDR_7746CC ((int) &sv_SelectedBuilding)
+#define ADDR_7746D8 ((int) &d2_SelectedEntityUiFlags)
+#define ADDR_7747B0 ((int) &gm_ClientModeFlags)
+#define ADDR_775318 ((int) &d2_InventoryPanelEntity)
+#define ADDR_77531C ((int) &cm_LastCartEscortCount)
+#define ADDR_776C60 ((int) d2_InventoryItemButtons)
+#define ADDR_776C90 ((int) &d2_ScrollbarDownButtonId)
+#define ADDR_7E2AA0 ((int) &d2_SelectedBuilding)
+#define ADDR_7F4C00 ((int) &gm_GameTime)
+#define ADDR_7F4C04 ((int) &gm_GameTimeHour)
+#define ADDR_7F4C08 ((int) &gm_GameTimeSliceDword)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_7F4CA4 ((int) gm_EntityIdField)
+#define ADDR_868060 ((int) gm_TownTable)
+#define ADDR_99EC10 ((int) &lpObjektePROT)
+#define ADDR_100F1DC ((int) &d2_DialogButtonAction)
+#define ADDR_100F894 ((int) &d2_HoveredWindow)
+#define ADDR_1040494 ((int) &d2_ViewportWidth)
+#define ADDR_14A56E0 ((int) &txt_TradeInventoryBannerText)
+#define ADDR_14A79C0 ((int) d2_ObjektNameTable)
+#define ADDR_14B5E84 ((int) &d2_TradeRouteDefaultName)
+#define ADDR_14CE8CC ((int) &io_LeftButtonClicked)
+#define ADDR_14CE8D8 ((int) &io_LeftButtonPressed)
+#define ADDR_14CE8E0 ((int) &io_RightButtonReleased)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59d110: addresses read from its body (D18) */
-#define ADDR_772514 0x71b834
-#define ADDR_772500 0x71b820
-#define ADDR_1015EA0 0xfbb300
-#define ADDR_7F4C0C 0x79ccac
-#define ADDR_67D370 0x627b78
 #define ADDR_779130 0x7214b0
-#define ADDR_7746C4 0x71d7e0
-#define ADDR_868050 0x8100f0
-#define ADDR_774970 0x71da90
-#define ADDR_10161BC 0xfbb61c
-#else
-#define ADDR_772514 0x772514
-#define ADDR_772500 0x772500
-#define ADDR_1015EA0 0x1015ea0
-#define ADDR_7F4C0C 0x7f4c0c
-#define ADDR_67D370 0x67d370
-#define ADDR_779130 0x779130
-#define ADDR_7746C4 0x7746c4
-#define ADDR_868050 0x868050
-#define ADDR_774970 0x774970
-#define ADDR_10161BC 0x10161bc
-#endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x59d110: paired native operands (D18) */
-#define ADDR_665EE8 0x618dc0
-#define ADDR_68AED0 0x635520
 #define ADDR_6AA1A8 0x654350
-#define ADDR_6ABB00 0x6556d0
-#define ADDR_6B5C60 0x65ef80
-#define ADDR_773D78 0x71d098
-#define ADDR_774654 0x71d770
-#define ADDR_774698 0x71d7b4
-#define ADDR_7746C8 0x71d7e4
-#define ADDR_7746CC 0x71d7e8
-#define ADDR_7746D8 0x71d7f4
-#define ADDR_7747B0 0x71d8d0
-#define ADDR_775318 0x71e438
-#define ADDR_77531C 0x71e43c
-#define ADDR_776C60 0x71fa00
-#define ADDR_776C90 0x71fa30
 #define ADDR_778DB0 0x721130
 #define ADDR_7796F0 0x721a70
 #define ADDR_7798B0 0x721c30
-#define ADDR_7E2AA0 0x78ae20
-#define ADDR_7F4C00 0x79cca0
-#define ADDR_7F4C04 0x79cca4
-#define ADDR_7F4C08 0x79cca8
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_868060 0x810100
-#define ADDR_99EC10 0x946cb0
-#define ADDR_100F1DC 0xfb66d4
-#define ADDR_100F894 0xfb6d50
 #define ADDR_1015F44 0xfbb3a4
 #define ADDR_1038148 0xfdd5a8
-#define ADDR_1040494 0xfe58f4
 #define ADDR_14A5664 0x144a5c4
 #define ADDR_14A5668 0x144a5c8
 #define ADDR_14A566C 0x144a5cc
 #define ADDR_14A5670 0x144a5d0
-#define ADDR_14A56E0 0x144a640
 #define ADDR_14A56E8 0x144a648
 #define ADDR_14A5704 0x144a664
-#define ADDR_14A79C0 0x144c920
 #define ADDR_14B52C0 0x145a220
-#define ADDR_14B5E84 0x145ade4
 #define ADDR_14B5EC8 0x145ae28
 #define ADDR_14B5ECC 0x145ae2c
-#define ADDR_14CE8CC 0x14737cc
-#define ADDR_14CE8D8 0x14737d8
-#define ADDR_14CE8E0 0x14737e0
 #else
-#define ADDR_665EE8 0x665ee8
-#define ADDR_68AED0 0x68aed0
+#define ADDR_779130 0x779130
 #define ADDR_6AA1A8 0x6aa1a8
-#define ADDR_6ABB00 0x6abb00
-#define ADDR_6B5C60 0x6b5c60
-#define ADDR_773D78 0x773d78
-#define ADDR_774654 0x774654
-#define ADDR_774698 0x774698
-#define ADDR_7746C8 0x7746c8
-#define ADDR_7746CC 0x7746cc
-#define ADDR_7746D8 0x7746d8
-#define ADDR_7747B0 0x7747b0
-#define ADDR_775318 0x775318
-#define ADDR_77531C 0x77531c
-#define ADDR_776C60 0x776c60
-#define ADDR_776C90 0x776c90
 #define ADDR_778DB0 0x778db0
 #define ADDR_7796F0 0x7796f0
 #define ADDR_7798B0 0x7798b0
-#define ADDR_7E2AA0 0x7e2aa0
-#define ADDR_7F4C00 0x7f4c00
-#define ADDR_7F4C04 0x7f4c04
-#define ADDR_7F4C08 0x7f4c08
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_868060 0x868060
-#define ADDR_99EC10 0x99ec10
-#define ADDR_100F1DC 0x100f1dc
-#define ADDR_100F894 0x100f894
 #define ADDR_1015F44 0x1015f44
 #define ADDR_1038148 0x1038148
-#define ADDR_1040494 0x1040494
 #define ADDR_14A5664 0x14a5664
 #define ADDR_14A5668 0x14a5668
 #define ADDR_14A566C 0x14a566c
 #define ADDR_14A5670 0x14a5670
-#define ADDR_14A56E0 0x14a56e0
 #define ADDR_14A56E8 0x14a56e8
 #define ADDR_14A5704 0x14a5704
-#define ADDR_14A79C0 0x14a79c0
 #define ADDR_14B52C0 0x14b52c0
-#define ADDR_14B5E84 0x14b5e84
 #define ADDR_14B5EC8 0x14b5ec8
 #define ADDR_14B5ECC 0x14b5ecc
-#define ADDR_14CE8CC 0x14ce8cc
-#define ADDR_14CE8D8 0x14ce8d8
-#define ADDR_14CE8E0 0x14ce8e0
 #endif
 /* ADDRESS: GOLDTL 0x005ba910 */
 /* ADDRESS: GOLDDE 0x0059d110 */

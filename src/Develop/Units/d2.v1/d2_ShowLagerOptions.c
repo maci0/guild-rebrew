@@ -87,28 +87,23 @@ int d2_RunRoomSlotDialog();
 /* Record blocks begin at 0x3c/0x134/0x22c; the 0x400-byte text buffer
    begins at 0x324. Keep the full 0x724-byte extent addressable. */
 
+extern int gm_GameTime;
+extern int gm_GameTimeSliceDword;
+extern short gm_GameTimeTailWord;
+extern char gm_EntitySlotTable[];
+extern char gm_EntityIdField[];
+#define ADDR_7F4C00 ((int) &gm_GameTime)
+#define ADDR_7F4C04 ((int) &gm_GameTimeHour)
+#define ADDR_7F4C08 ((int) &gm_GameTimeSliceDword)
+#define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_7F4CA4 ((int) gm_EntityIdField)
+#define ADDR_1015EA0 ((int) &d2_Controls)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a05a0: addresses read from its body (D18) */
 #define LAGER_ADDR(tl,de) (de)
-#define ADDR_7F4C08 0x79cca8
-#define ADDR_1015EA0 0xfbb300
-#else
-#define LAGER_ADDR(tl,de) (tl)
-#define ADDR_7F4C08 0x7f4c08
-#define ADDR_1015EA0 0x1015ea0
-#endif
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5a05a0: paired native operands (D18) */
-#define ADDR_7F4C00 0x79cca0
-#define ADDR_7F4C04 0x79cca4
-#define ADDR_7F4C0C 0x79ccac
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_7F4CA4 0x79cd44
 #define ADDR_7F4E18 0x79ceb8
 #else
-#define ADDR_7F4C00 0x7f4c00
-#define ADDR_7F4C04 0x7f4c04
-#define ADDR_7F4C0C 0x7f4c0c
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_7F4CA4 0x7f4ca4
+#define LAGER_ADDR(tl,de) (tl)
 #define ADDR_7F4E18 0x7f4e18
 #endif
 /* ADDRESS: GOLDTL 0x005be140 */
