@@ -195,7 +195,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 		sum += MARKUP_TOKEN_F108(n);
 	}
 	base = MARKUP_CHILD_BASE(MARKUP_FLAGS(w));
-	if (base < w->count) {
+	if (w->count > base) {
 		for (k = base; k < w->count; k++) {
 			tile = &MARKUP_TILES[w->children[k]];
 			if (MARKUP_SKIP(tile) == 0 && MARKUP_Y(tile) < y + MARKUP_FONT_HEIGHT

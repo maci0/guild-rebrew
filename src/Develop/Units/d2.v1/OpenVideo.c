@@ -136,7 +136,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 			goto fail;
 		}
 		res = (*(long(__stdcall**)(Com*, void*))(com->vt + 0x14 / 4))(com, *(void**) (v + 0x140));
-		if (res < 0) {
+		if (res <= -1) {
 			if (res == 0x80070057L) {
 				sprintf(msg, str_SetDDrawSurface_fehlgeschlagen_E_INVALIDARG);
 			}
@@ -236,8 +236,8 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 				goto fail;
 			}
 			rc.left = ((rc.right - rc.left) >> 1) - (vid_w >> 1);
-			rc.top = ((rc.bottom - rc.top) >> 1) - (vid_h >> 1);
 			rc.right = rc.left + vid_w;
+			rc.top = ((rc.bottom - rc.top) >> 1) - (vid_h >> 1);
 			rc.bottom = rc.top + vid_h;
 		}
 		com = *(Com**) (v + 0x130);

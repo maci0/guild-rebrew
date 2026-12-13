@@ -44,114 +44,71 @@ extern double dbl_1_1;
 extern int d3_ActiveSky; extern char cut_CameraUpdateEnabled[];
 typedef struct BuildingRow4d1ff0 { unsigned char kind; char fields[0x24c]; } BuildingRow4d1ff0;
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
+extern int d2_EntityStatusPopupWinIds[];
+extern char cut_BombThrowSlots[];
+extern int cut_BootMarkerModel;
+extern float cut_BattleArenaScale;
+extern float d3_CameraPanSpeedScale;
+extern unsigned short* cut_CombatAttackerEntity;
+extern float cut_CombatDamageScale;
+#define ADDR_9BA2E0 ((int) d2_EntityStatusPopupWinIds)
+#define ADDR_9B9EC0 ((int) cut_BombThrowSlots)
+#define ADDR_772EBC ((int) &cut_CombatSampleBank)
+#define ADDR_772EC0 ((int) &cut_CrossbowSampleBank)
+#define ADDR_772EC8 ((int) &cut_DaggerSampleBank)
+#define ADDR_772ECC ((int) &cut_PistolSampleBank)
+#define ADDR_772ED0 ((int) &cut_SwordSampleBank)
+#define ADDR_772ED4 ((int) &cut_AttackerClickSampleBank)
+#define ADDR_772ED8 ((int) &cut_DefenderClickSampleBank)
+#define ADDR_772EDC ((int) &cut_AttackerAttackSampleBank)
+#define ADDR_772EE0 ((int) &cut_DefenderAttackSampleBank)
+#define ADDR_772EE4 ((int) &cut_AttackerOrderSampleBank)
+#define ADDR_772EE8 ((int) &cut_DefenderOrderSampleBank)
+#define ADDR_772EEC ((int) &cut_AttackerTauntSampleBank)
+#define ADDR_772EF0 ((int) &cut_DefenderTauntSampleBank)
+#define ADDR_772EF4 ((int) &cut_AttackerPainSampleBank)
+#define ADDR_772EF8 ((int) &cut_DefenderPainSampleBank)
+#define ADDR_772F00 ((int) &cut_AttackerCombatType)
+#define ADDR_772F04 ((int) &cut_DefenderCombatType)
+#define ADDR_772F0C ((int) &cut_BootMarkerModel)
+#define ADDR_9BA2C0 ((int) &cut_BattleArenaScale)
+#define ADDR_6A2570 ((int) &d3_CameraPanSpeedScale)
+#define ADDR_772EB4 ((int) &cut_ActiveBattleContext)
+#define ADDR_772E98 ((int) &cut_CombatAttackerEntity)
+#define ADDR_68B798 ((int) &cut_CombatDamageScale)
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_STRIDE 0x3e0
 #define ADDR_1043378 0xfd7c58
-#define ADDR_9BA2E0 0x935d20
 #define ADDR_9B4904 0x9304c4
 #define ADDR_9B4A44 0x930604
 #define ADDR_9B8E40 0x934980
-#define ADDR_9B9EC0 0x935a00
 #define ADDR_9B4A40 0x930600
 #define ADDR_9B8DC0 0x934980
 #define ADDR_9B4848 0x930408
 #define ADDR_9B4908 0x9304c8
-#define ADDR_772EBC 0x6f0d0c
-#define ADDR_772EC0 0x6f0d10
-#define ADDR_772EC8 0x6f0d18
-#define ADDR_772ECC 0x6f0d1c
-#define ADDR_772ED0 0x6f0d20
-#define ADDR_772ED4 0x6f0d24
-#define ADDR_772ED8 0x6f0d28
-#define ADDR_772EDC 0x6f0d2c
-#define ADDR_772EE0 0x6f0d30
-#define ADDR_772EE4 0x6f0d34
-#define ADDR_772EE8 0x6f0d38
-#define ADDR_772EEC 0x6f0d3c
-#define ADDR_772EF0 0x6f0d40
-#define ADDR_772EF4 0x6f0d44
-#define ADDR_772EF8 0x6f0d48
-#define ADDR_772F00 0x6f0d50
-#define ADDR_772F04 0x6f0d54
-#define ADDR_772F0C 0x6f0d5c
-#define ADDR_9BA2C0 0x935d00
-#define ADDR_6A2570 0x623820
-#define ADDR_772EB4 0x6f0d04
-#define ADDR_772E98 0x6f0ce8
 #define ADDR_4D1FD0 0x4d0f80
-#define ADDR_68B798 0x60cb38
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4bf2e0: addresses read from its body (D18) */
 #define SCENE_CTX_STRIDE 0x3dc
 #define ADDR_1043378 0xfe8278
-#define ADDR_9BA2E0 0x961ee0
 #define ADDR_9B4904 0x95c684
 #define ADDR_9B4A44 0x95c7c4
 #define ADDR_9B8E40 0x960b40
-#define ADDR_9B9EC0 0x961bc0
 #define ADDR_9B4A40 0x95c7c0
 #define ADDR_9B8DC0 0x960b40
 #define ADDR_9B4848 0x95c5c8
 #define ADDR_9B4908 0x95c688
-#define ADDR_772EBC 0x71c1dc
-#define ADDR_772EC0 0x71c1e0
-#define ADDR_772EC8 0x71c1e8
-#define ADDR_772ECC 0x71c1ec
-#define ADDR_772ED0 0x71c1f0
-#define ADDR_772ED4 0x71c1f4
-#define ADDR_772ED8 0x71c1f8
-#define ADDR_772EDC 0x71c1fc
-#define ADDR_772EE0 0x71c200
-#define ADDR_772EE4 0x71c204
-#define ADDR_772EE8 0x71c208
-#define ADDR_772EEC 0x71c20c
-#define ADDR_772EF0 0x71c210
-#define ADDR_772EF4 0x71c214
-#define ADDR_772EF8 0x71c218
-#define ADDR_772F00 0x71c220
-#define ADDR_772F04 0x71c224
-#define ADDR_772F0C 0x71c22c
-#define ADDR_9BA2C0 0x961ec0
-#define ADDR_6A2570 0x64caa8
-#define ADDR_772EB4 0x71c1d4
-#define ADDR_772E98 0x71c1b8
 #define ADDR_4D1FD0 0x4bf2c0
-#define ADDR_68B798 0x635de8
 #else
 #define SCENE_CTX_STRIDE 0x3dc
 #define ADDR_1043378 0x1043378
-#define ADDR_9BA2E0 0x9ba2e0
 #define ADDR_9B4904 0x9b4904
 #define ADDR_9B4A44 0x9b4a44
 #define ADDR_9B8E40 0x9b8e40
-#define ADDR_9B9EC0 0x9b9ec0
 #define ADDR_9B4A40 0x9b4a40
 #define ADDR_9B8DC0 0x9b8dc0
 #define ADDR_9B4848 0x9b4848
 #define ADDR_9B4908 0x9b4908
-#define ADDR_772EBC 0x772ebc
-#define ADDR_772EC0 0x772ec0
-#define ADDR_772EC8 0x772ec8
-#define ADDR_772ECC 0x772ecc
-#define ADDR_772ED0 0x772ed0
-#define ADDR_772ED4 0x772ed4
-#define ADDR_772ED8 0x772ed8
-#define ADDR_772EDC 0x772edc
-#define ADDR_772EE0 0x772ee0
-#define ADDR_772EE4 0x772ee4
-#define ADDR_772EE8 0x772ee8
-#define ADDR_772EEC 0x772eec
-#define ADDR_772EF0 0x772ef0
-#define ADDR_772EF4 0x772ef4
-#define ADDR_772EF8 0x772ef8
-#define ADDR_772F00 0x772f00
-#define ADDR_772F04 0x772f04
-#define ADDR_772F0C 0x772f0c
-#define ADDR_9BA2C0 0x9ba2c0
-#define ADDR_6A2570 0x6a2570
-#define ADDR_772EB4 0x772eb4
-#define ADDR_772E98 0x772e98
 #define ADDR_4D1FD0 0x4d1fd0
-#define ADDR_68B798 0x68b798
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDE 0x004bf2e0 */
