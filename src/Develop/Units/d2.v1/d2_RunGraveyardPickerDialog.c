@@ -170,8 +170,8 @@ void d2_RunGraveyardPickerDialog(
 					st.type = i;
 					st.selected = 0;
 					cur = -1;
-					flags |= 7;
 					found = 1;
+					flags |= 7;
 				}
 			}
 			for (i = 0, ep = st.entries; !found && i < 16; i++, ep++) {

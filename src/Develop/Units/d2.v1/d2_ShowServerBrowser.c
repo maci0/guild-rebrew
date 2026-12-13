@@ -64,6 +64,12 @@ int d2_PromptNetworkHost(void);
 int d2_SelectRadioGroup(int, int);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(char*, char*, char*, char*);
 
+int d2_ShowServerBrowser(int a0);
+extern char lb_SavedPlayerFirstName[16];
+extern char lb_SavedPlayerLastName[16];
+#define BROWSER_CALLBACK ((int) d2_ShowServerBrowser)
+#define ADDR_9BADA0 ((int) lb_SavedPlayerFirstName)
+#define ADDR_9BADB0 ((int) lb_SavedPlayerLastName)
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 void d2_SetElementEnabledVisibility(int, int);
@@ -77,7 +83,6 @@ char* _strupr(char*);
 #define d2_InitScreenControls(stream, header) ls_LoadSavegameHeader((void*)(stream), (header))
 #define d2_SetElementFont d2_AssignElementFont
 #define __strupr _strupr
-#define BROWSER_CALLBACK 0x532e10
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c
 #define BROWSER_CONTROL_KIND 0x1c0
@@ -86,22 +91,13 @@ char* _strupr(char*);
 #define BROWSER_RADIO_SELECTION 0xfa5aa8
 #define BROWSER_SESSION_BUFFER 0x936460
 #define BROWSER_SAVE_BUFFER 0x75e70a
-#define ADDR_9BADA0 0x9367a0
-#define ADDR_9BADB0 0x9367b0
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521130: addresses read from its body (D18) */
-#define ADDR_9BADA0 0x962960
-#define ADDR_9BADB0 0x962970
 #else
-#define ADDR_9BADA0 0x9bada0
-#define ADDR_9BADB0 0x9badb0
-#endif
-#if !defined(REBREW_GOLD)
-#define BROWSER_CALLBACK 0x539930
+extern char d2_WindowElementIdView[];
 #define BROWSER_CONTROL_STRIDE 0x2f4
 #define BROWSER_CONTROL_FLAGS 0x5c
 #define BROWSER_CONTROL_KIND 0x1d0
 #define BROWSER_WINDOW_STRIDE 0x3cc
-#define BROWSER_WINDOW_FONT 0x10161bc
+#define BROWSER_WINDOW_FONT ((int) d2_WindowElementIdView)
 #define BROWSER_RADIO_SELECTION 0x102cbc8
 #define BROWSER_SESSION_BUFFER 0x9baa60
 #define BROWSER_SAVE_BUFFER 0x7e254a

@@ -80,7 +80,10 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	self->z = *(float*) (d3_ActiveCamera + 0x8c);
 	b1 = (out[5] + out[1]) * 0.0f + out[9] * 1.9f;
 	dv0 = self->px - *(float*) (d3_ActiveCamera + 0x4c);
-	dv1 = self->py - *(float*) (d3_ActiveCamera + 0x50);
+	{
+		float cam_y = *(float*) (d3_ActiveCamera + 0x50);
+		dv1 = self->py - cam_y;
+	}
 	dv2 = self->pz - *(float*) (d3_ActiveCamera + 0x54);
 	transformX = (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) * dv2 +
 				 (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * dv1 +

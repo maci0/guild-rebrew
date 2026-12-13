@@ -167,6 +167,12 @@ int d2_GetWindowChildByIndex(int, int);
 void d2_SetHudVisibility(int);
 void d2_ShowTownOverviewOverlay(void);
 int gm_CanEvaluateMaster(void*);
+void gm_BeginPlayerTurn(void);
+void gm_AdvanceGameClock(void);
+extern char str_renovieren[11];
+#define TURN_CALLBACK ((int) gm_BeginPlayerTurn)
+#define TURN_PAUSED_CALLBACK ((int) gm_AdvanceGameClock)
+#define TURN_TRACE_NAME ((int) str_renovieren)
 #define d2_StartScreenFade d2_CreateOverlaySprite
 #define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
 #define d2_ClearBackdropResource d2_NoOp541cb0
@@ -176,23 +182,17 @@ int gm_CanEvaluateMaster(void*);
 #define d2_RestoreHudPanels d2_ShowTownOverviewOverlay
 #define gm_IsNpcEntityState gm_CanEvaluateMaster
 #define TURN_ACCEPT_ACTION 0
-#define TURN_CALLBACK 0x538740
-#define TURN_PAUSED_CALLBACK 0x5315f0
-#define TURN_TRACE_NAME 0x5ff6c8
 #define TURN_WINDOW_STRIDE 0x3c4
 #define TURN_SUMMARY_BYTES 0x210
 #define ADDR_10161B4 0xf8f384
 #else
+void gm_BeginPlayerTurn(void);
+void gm_AdvanceGameClock(void);
+extern char str_renovieren[11];
+#define TURN_CALLBACK ((int) gm_BeginPlayerTurn)
+#define TURN_PAUSED_CALLBACK ((int) gm_AdvanceGameClock)
+#define TURN_TRACE_NAME ((int) str_renovieren)
 #define TURN_ACCEPT_ACTION 2
-#if defined(REBREW_GOLDDE)
-#define TURN_CALLBACK 0x526b30
-#define TURN_PAUSED_CALLBACK 0x51f960
-#define TURN_TRACE_NAME 0x628980
-#else
-#define TURN_CALLBACK 0x540020
-#define TURN_PAUSED_CALLBACK 0x538060
-#define TURN_TRACE_NAME 0x67e330
-#endif
 #define TURN_WINDOW_STRIDE 972
 #define TURN_SUMMARY_BYTES 0x220
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x526b30: addresses read from its body (D18) */

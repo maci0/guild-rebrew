@@ -72,27 +72,23 @@ int cm_SendSellObjekt(int, int, short, int, char, int);
 int gm_AddTime(void*, int, int, int);
 int gm_QueryEntitySum(int, int);
 
-#if defined(REBREW_GOLDDE)
-#define FERN_RESOURCE_BASE 0xfb2c00
-#define FERN_PRODUCTION_BASE 0xfb4c00
-#define FERN_DISPATCH_FLAG 0xfb2be4
-#define FERN_ENTITY_IDS 0x79cd44
-#define FERN_ENTITY_STOCK 0x79ceb8
-#define FERN_STOCK_FORMAT 0x628f68
-#define FERN_SELL_FORMAT 0x628f10
-#define FERN_TRADE_FORMAT 0x6289a8
-#define FERN_TRACE_TAG 0x628f00
-#else
-#define FERN_RESOURCE_BASE 0x100b0c0
-#define FERN_PRODUCTION_BASE 0x100d0c0
-#define FERN_DISPATCH_FLAG 0x100b0a4
-#define FERN_ENTITY_IDS 0x7f4ca4
-#define FERN_ENTITY_STOCK 0x7f4e18
-#define FERN_STOCK_FORMAT 0x67e918
-#define FERN_SELL_FORMAT 0x67e8c0
-#define FERN_TRADE_FORMAT 0x67e358
-#define FERN_TRACE_TAG 0x67e8b0
-#endif
+extern char ai_ResourceRequests[];
+extern char ai_ProductionGoodsPlans[];
+extern int ai_MeisterTradeAbortFlag;
+extern char gm_EntityIdField[];
+extern char str_ai_MeisterTradeFernEinkauf_Von_Auto_in_s_li_Einh[73];
+extern char str_ai_MeisterTradeFernEinkauf_Fake_Verkauf_aus_Auto[81];
+extern char str_cm_RequestSellObjekt_i_i_i_i_i_i[45];
+extern char str_Fernhaendler[12];
+#define FERN_RESOURCE_BASE ((int) ai_ResourceRequests)
+#define FERN_PRODUCTION_BASE ((int) ai_ProductionGoodsPlans)
+#define FERN_DISPATCH_FLAG ((int) &ai_MeisterTradeAbortFlag)
+#define FERN_ENTITY_IDS ((int) gm_EntityIdField)
+#define FERN_ENTITY_STOCK ((int) (gm_EntityIdField + 0x174))
+#define FERN_STOCK_FORMAT ((int) str_ai_MeisterTradeFernEinkauf_Von_Auto_in_s_li_Einh)
+#define FERN_SELL_FORMAT ((int) str_ai_MeisterTradeFernEinkauf_Fake_Verkauf_aus_Auto)
+#define FERN_TRADE_FORMAT ((int) str_cm_RequestSellObjekt_i_i_i_i_i_i)
+#define FERN_TRACE_TAG ((int) str_Fernhaendler)
 
 /* ADDRESS: GOLDTL 0x0048c5b0 */
 /* ADDRESS: GOLDDE 0x0047b480 */

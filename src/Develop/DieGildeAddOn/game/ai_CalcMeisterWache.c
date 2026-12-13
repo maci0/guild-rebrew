@@ -249,7 +249,7 @@ city:
 		j = 0;
 		if (i > 0) {
 			sel = 0xffff;
-			for (p = (char*) ENTITY_TABLE_BASE; j < i; p += 0x21c) {
+			for (p = (char*) ENTITY_TABLE_BASE; i > j; p += 0x21c) {
 				if ((int) (p + 0x165) >= (ENTITY_TABLE_END + 0x165)) {
 					break;
 				}

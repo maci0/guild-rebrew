@@ -60,15 +60,10 @@ typedef struct {
 } MSGCOLOR;
 #pragma pack(pop)
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x547550: addresses read from its body (D18) */
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_85A0A4 0x802144
-#else
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_85A0A4 0x85a0a4
-#endif
+extern char gm_EntitySlotTable[];
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_7F4CA4 ((int) (gm_EntitySlotTable + 4))
+#define ADDR_85A0A4 ((int) (gm_EntitySlotTable + 0x65404))
 /* ADDRESS: GOLDTL 0x00561380 */
 /* ADDRESS: GOLDDE 0x00547550 */
 void he_RunSabotage(void* action)

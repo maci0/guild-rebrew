@@ -4,15 +4,15 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_he_TransportStadtStadt_character_action_not_atta[90];
 extern int main_FrameHandlerStack[];
+#define TRANSPORT_ADDR_7746C4 ((int) &d2_VisitedBuilding)
+#define TRANSPORT_ADDR_7746CC ((int) &sv_SelectedBuilding)
 #if defined(REBREW_GOLD)
-#define TRANSPORT_ADDR_5BA910 0x5af320
-#define TRANSPORT_ADDR_7746C4 0x6f2308
-#define TRANSPORT_ADDR_7746CC 0x6f2310
+int d2_RunTradeTransportPanel(void);
+#define TRANSPORT_ADDR_5BA910 ((int) d2_RunTradeTransportPanel)
 #define TRANSPORT_ADDR_14A6558 0x143b3f8
 #else
-#define TRANSPORT_ADDR_5BA910 0x5ba910
-#define TRANSPORT_ADDR_7746C4 0x7746c4
-#define TRANSPORT_ADDR_7746CC 0x7746cc
+int d2_RunTradeInventoryPanel(int, int);
+#define TRANSPORT_ADDR_5BA910 ((int) d2_RunTradeInventoryPanel)
 #define TRANSPORT_ADDR_14A6558 0x14a6558
 #endif
 

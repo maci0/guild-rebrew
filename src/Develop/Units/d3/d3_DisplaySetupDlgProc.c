@@ -27,15 +27,12 @@ int sprintf(char* buf, char* fmt, ...);
 /* Dialog procedure for the spionage message box: WM_INITDIALOG fills the
  * entries of the 0x508-stride table, WM_COMMAND rebuilds the selected row,
  * WM_CLOSE saves the chosen columns. Native extent 0x41adc0..0x41b1b4. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x418b00: addresses read from its body (D18) */
-#define ADDR_6B5DD4 0x6a5000
-#define ADDR_6B5DE8 0x6a5100
-#define ADDR_677804 0x6a006a
-#else
-#define ADDR_6B5DD4 0x6b5dd4
-#define ADDR_6B5DE8 0x6b5de8
-#define ADDR_677804 0x677804
-#endif
+extern HWND d3_DisplaySetupModeCombo;
+extern unsigned int d3_DisplayAdapterCount;
+extern char str_d8_vesa[8];
+#define ADDR_6B5DD4 ((int) &d3_DisplaySetupModeCombo)
+#define ADDR_6B5DE8 ((int) &d3_DisplayAdapterCount)
+#define ADDR_677804 ((int) str_d8_vesa)
 /* ADDRESS: GOLDTL 0x0041adc0 */
 /* ADDRESS: GOLDDE 0x00418b00 */
 int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)

@@ -1,30 +1,23 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+void d2_ShowWirtshausDialog(int a0);
+extern char str_locations_wirtshaus_WSIntro[28];
+extern char str_locations_wirtshaus_WS[23];
+extern int d2_CurrentElementId;
+extern char str_dollar_C[];
 #if defined(REBREW_GOLD)
-#define WIRT_ENTITY_BASE 0x770b80
-#define WIRT_ENTITY_ACTIVE 0x770b88
-#define WIRT_INTRO_FORM 0x62b7c8
-#define WIRT_GAME_FORM 0x62b7b0
-#define WIRT_FRAME_CALLBACK 0x598250
-#define WIRT_CHOICE_ID 0x5fe710
-#define WIRT_EMPTY_TEXT 0x602548
-#elif defined(REBREW_GOLDDE)
-#define WIRT_ENTITY_BASE 0x79cd40
-#define WIRT_ENTITY_ACTIVE 0x79cd48
-#define WIRT_INTRO_FORM 0x654a80
-#define WIRT_GAME_FORM 0x654a68
-#define WIRT_FRAME_CALLBACK 0x5862b0
-#define WIRT_CHOICE_ID 0x627b78
-#define WIRT_EMPTY_TEXT 0x62b800
+extern unsigned char g_slot_table[];
+#define WIRT_ENTITY_BASE ((int) g_slot_table)
 #else
-#define WIRT_ENTITY_BASE 0x7f4ca0
-#define WIRT_ENTITY_ACTIVE 0x7f4ca8
-#define WIRT_INTRO_FORM 0x6aa908
-#define WIRT_GAME_FORM 0x6aa8f0
-#define WIRT_FRAME_CALLBACK 0x5a1430
-#define WIRT_CHOICE_ID 0x67d370
-#define WIRT_EMPTY_TEXT 0x6811b0
+extern char gm_EntitySlotTable[];
+#define WIRT_ENTITY_BASE ((int) gm_EntitySlotTable)
 #endif
+#define WIRT_ENTITY_ACTIVE (WIRT_ENTITY_BASE + 8)
+#define WIRT_INTRO_FORM ((int) str_locations_wirtshaus_WSIntro)
+#define WIRT_GAME_FORM ((int) str_locations_wirtshaus_WS)
+#define WIRT_FRAME_CALLBACK ((int) d2_ShowWirtshausDialog)
+#define WIRT_CHOICE_ID ((int) &d2_CurrentElementId)
+#define WIRT_EMPTY_TEXT ((int) str_dollar_C)
 
 /* Wirtshaus dialog routine (WIRT_FRAME_CALLBACK). Opens locations\wirtshaus\WSIntro and
  * builds the dialog from the player record at g_774970, then polls the modal

@@ -92,7 +92,7 @@ int ls_LoadActionsAndEvents(void* S)
 					return 0;
 				}
 				*(int*) (rec + 0xbc) = -1;
-				if (*(int*) (rec + 0x70) == 6) {
+				if ((*(int*) (rec + 0x70) - 6) == 0) {
 					rec[0xd0] = 0;
 				}
 			}

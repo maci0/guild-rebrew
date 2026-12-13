@@ -40,14 +40,7 @@ int gm_MapEntityToCategorySlot(int key);
 void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-#if defined(REBREW_GOLDDE)
-#define WORKER_SLOTS_BASE 0x78b440
-#define WORKER_ENTITY_BASE 0x79cd40
-#define WORKER_ENTITY_END 0x8022a5
-#define WORKER_ACTION_ADDRESS 0xfb66d4
-#define WORKER_SELECTION_ADDRESS 0x792480
-#define WORKER_PERCENT_SCALE 0x615b38
-#elif defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
 #define WORKER_SLOTS_BASE 0x75f280
 #define WORKER_ENTITY_BASE 0x770b80
 #define WORKER_ENTITY_END 0x7d60e5
@@ -55,12 +48,18 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 #define WORKER_SELECTION_ADDRESS 0x7662c0
 #define WORKER_PERCENT_SCALE 0x5eba38
 #else
-#define WORKER_SLOTS_BASE 0x7e30c0
-#define WORKER_ENTITY_BASE 0x7f4ca0
-#define WORKER_ENTITY_END 0x85a205
-#define WORKER_ACTION_ADDRESS 0x100f1dc
-#define WORKER_SELECTION_ADDRESS 0x7ea360
+extern char d2_PlayerBarWorkerSlots[];
+extern int d2_SelectedPerson;
+#define WORKER_SLOTS_BASE ((int) d2_PlayerBarWorkerSlots)
+#define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
+#define WORKER_ENTITY_END (WORKER_ENTITY_BASE + 0x65565)
+#define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
+#define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
+#if defined(REBREW_GOLDDE)
+#define WORKER_PERCENT_SCALE 0x615b38
+#else
 #define WORKER_PERCENT_SCALE 0x662c38
+#endif
 #endif
 #define ADDR_7E30D0 (WORKER_SLOTS_BASE + 0x10)
 /* ADDRESS: GOLDTL 0x00529890 */

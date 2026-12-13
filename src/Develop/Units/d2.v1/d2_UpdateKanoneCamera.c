@@ -38,7 +38,7 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 		*(float*) (o + 0x20) = *(float*) (o + 0x20) - dt * 1.6f;
 	}
 	*(float*) (o + 0x20) = (*(float*) (o + 0x20) > flt_1_0 || *(float*) (o + 0x20) > 0.0f)
-							   ? ((*(float*) (o + 0x20) > flt_1_0) ? flt_1_0 : *(float*) (o + 0x20))
+							   ? ((flt_1_0 < *(float*) (o + 0x20)) ? flt_1_0 : *(float*) (o + 0x20))
 							   : 0.0f;
 	if (io_LeftButtonHeld == 0) {
 		if (*(int*) (o + 0x88) == 1) {
