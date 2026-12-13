@@ -64,8 +64,8 @@ int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
 			i--;
 		} while (i != 0);
 		corners[0] = mn[0];
-		corners[1] = mn[1];
 		corners[2] = mn[2];
+		corners[1] = mn[1];
 		corners[4] = mx[0];
 		corners[5] = mn[1];
 		corners[6] = mn[2];

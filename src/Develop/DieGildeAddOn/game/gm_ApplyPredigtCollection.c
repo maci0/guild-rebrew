@@ -91,7 +91,7 @@ int gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 				v = r * mult * 0.6;
 			sign = -0.05f;
 		}
-		if (!(gm_RandomFloat01() * 2.0f <= v))
+		if (!(v >= gm_RandomFloat01() * 2.0))
 			continue;
 		st.fb = base;
 		amt = ((MAX(gm_CalcPersonWealth(ent->id) / st.fb * 160.0f, 0.0f) + 160.0f) * v);

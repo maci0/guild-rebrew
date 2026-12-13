@@ -108,8 +108,8 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 				vals[j] = out1;
 				sel[j].who = ((out2[0] & 0xffff) * 0x21c + gm_EntitySlotTable);
 			} else if (seen[j] != -1) {
-				changed = 1;
 				sel[j].who = 0;
+				changed = 1;
 				seen[j] = -1;
 				vals[j] = 0;
 			}

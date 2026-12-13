@@ -138,8 +138,8 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 						j--;
 					}
 					((SHP_SHAPE_HEADER*) b)->f_2e.s32 = ((SHP_SHAPE_HEADER*) b)->f_2e.s32 + count;
-					((SHP_SHAPE_HEADER*) b)->f_0.s32 = ((SHP_SHAPE_HEADER*) b)->f_0.s32 + *(int*) (q + 4) * 2 + 8;
 					runs++;
+					((SHP_SHAPE_HEADER*) b)->f_0.s32 = ((SHP_SHAPE_HEADER*) b)->f_0.s32 + *(int*) (q + 4) * 2 + 8;
 					total++;
 					j = j + count;
 				}

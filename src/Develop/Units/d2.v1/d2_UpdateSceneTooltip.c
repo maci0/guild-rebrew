@@ -138,10 +138,10 @@ void d2_UpdateSceneTooltip(void)
 	if (v4 != 0 || v6 != 0 || v7 != 0 || p != 0) {
 		if (tooltipWindow != -1) {
 			d2_DestroyForm(tooltipWindow);
-			v3 = d2_HoverLatchedFlag;
+			d2_SceneTooltipFormId = -1;
 			objekteProt = *(char**) &lpObjektePROT;
 			tooltipWindow = -1;
-			d2_SceneTooltipFormId = -1;
+			v3 = d2_HoverLatchedFlag;
 			*(int*) ADDR_6A99F0 = -1;
 		}
 		if (v4 != 0) {

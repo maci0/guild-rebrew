@@ -53,12 +53,12 @@ void* d3_AddSkyLayer(
 			node[0] = u0;
 			node[1] = u4;
 			node[2] = 0;
-			node[3] = 0x3f800000;
-			node[4] = 0;
-			node[5] = u14;
 			node[6] = u18;
+			node[5] = u14;
 			((unsigned char*) node)[0x24] = style;
 			((unsigned char*) node)[0x25] = style;
+			node[3] = 0x3f800000;
+			node[4] = 0;
 			node[8] = style;
 			tex = d3_LoadTexture(texName, style, 0, 0);
 			node[7] = (unsigned int) tex;

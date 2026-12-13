@@ -80,7 +80,7 @@ void evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
 		evt_LogScriptError(ip, ip->depth, (char*) ADDR_6794EC);
 		return;
 	}
-	if (pos > 0) {
+	if (pos >= 1) {
 		ip->depth++;
 		types = fn->types;
 		storage_ptr = storage[0];

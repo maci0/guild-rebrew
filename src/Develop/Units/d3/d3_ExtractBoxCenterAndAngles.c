@@ -99,8 +99,8 @@ void d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* angle
     v[1] = corners[9] - corners[0x19];
     v[2] = corners[0xa] - corners[0x1a];
     t[0] = v[0] + u[0];
-    t[1] = v[1] + u[1];
     t[2] = v[2] + u[2];
+    t[1] = v[1] + u[1];
     basis[8] = t[0];
     basis[9] = t[1];
     basis[10] = t[2];

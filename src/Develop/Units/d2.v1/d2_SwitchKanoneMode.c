@@ -106,8 +106,8 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			d3_NormalizeVector(vec);
 			factor = *(float*) ADDR_665F40;
 			factor *= f;
-			vec[0] *= factor;
 			vec[1] *= factor;
+			vec[0] *= factor;
 			vec[2] *= factor;
 			vec[0] = state->f_0 - vec[0];
 			vec[1] = state->f_4 - vec[1];

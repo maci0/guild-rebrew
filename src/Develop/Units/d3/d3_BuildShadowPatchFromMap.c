@@ -74,10 +74,10 @@ void* d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map, int st
 	float u;
 	float u2;
 
-	verts = 0;
+	h = (rect[3] - rect[2]) / step;
 	w = (rect[1] - rect[0]) / step;
 	idxs = 0;
-	h = (rect[3] - rect[2]) / step;
+	verts = 0;
 	ops = *(GOLDTL_BufferVtbl**) vb;
 	ops->Lock(vb, 0, (h + 1) * (w + 1) * 0x18, (void**) &verts, 0x2000);
 	ops = *(GOLDTL_BufferVtbl**) ib;

@@ -79,8 +79,8 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	tmp16 = (unsigned short) ((goal_y << ch_PathGridShift) + goal_x);
 	ch_PathTargetNode = tmp16;
 	ch_PathStartNode = node;
-	++ch_PathSearchMark;
 	np = grid->nodes + (node & 0xffff);
+	++ch_PathSearchMark;
 	np->mark = ch_PathSearchMark;
 	np->g = 0;
 	np->h = 0;

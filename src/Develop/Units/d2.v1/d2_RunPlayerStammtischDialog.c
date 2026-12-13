@@ -103,7 +103,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 						found = *(int*) ((char*) &gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 						p = (int*) (next + 0x1c);
 						do {
-							if (found == *p) {
+							if (*p == found) {
 								state = 4;
 								break;
 							}

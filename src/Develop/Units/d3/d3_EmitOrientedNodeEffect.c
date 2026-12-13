@@ -56,7 +56,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	d3_NormalizeVector(dir);
 	d3_NormalizeVector(level);
 	dot = dir[2] * level[2] + dir[1] * level[1] + dir[0] * level[0];
-	angles[0] = acos(dot < -1.0 || !(dot < 1.0) ? (dot < -1.0 ? -1.0 : 1.0) : dot);
+	angles[0] = acos(-1.0 > dot || !(dot < 1.0) ? (dot < -1.0 ? -1.0 : 1.0) : dot);
 	if (0.0f > dir[1])
 		angles[0] = -angles[0];
 	pos[1] = pos[1] + 700.0f;

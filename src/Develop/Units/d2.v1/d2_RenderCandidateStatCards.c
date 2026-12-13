@@ -98,9 +98,9 @@ void d2_RenderCandidateStatCards(int* ctx)
 		r = ctx + n * 3 + 0xc;
 		i = 8 - n;
 		do {
-			r[-1] = 0;
-			*r = -1;
 			r[-2] = -1;
+			*r = -1;
+			r[-1] = 0;
 			r += 3;
 		} while (--i);
 	}

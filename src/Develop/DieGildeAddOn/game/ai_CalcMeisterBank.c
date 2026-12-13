@@ -126,7 +126,7 @@ stock_done:
 		o = (BUILDING_RECORD*) e->home_building.p;
 		r = gm_QueryEntitySum(o->f_5d.s32, i);
 		total = e->f_1b8;
-		if (r < total * 3 / 0x14) {
+		if (r <= (total * 3 / 0x14) - 1) {
 			d = total * 5 / 0x14 - r;
 			sum += d;
 			cm_SendLogAction("Bankmeister");

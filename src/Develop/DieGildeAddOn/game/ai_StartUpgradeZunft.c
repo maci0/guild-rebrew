@@ -105,7 +105,7 @@ int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 			return r;
 		}
 		val = gm_CalcBuildingRepairCost((char*) w, need);
-		if (price < val) {
+		if (val > price) {
 			t = val;
 			flag = 1;
 		sell:

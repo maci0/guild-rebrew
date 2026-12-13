@@ -91,8 +91,8 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 					cur[2] = pos[2];
 					for (col = 0; col < floor->f_4; height++, col++) {
 						v[0] = cur[0];
-						v[2] = cur[2];
 						v[1] = (float) *height * floor->f_84.f32 + cur[1];
+						v[2] = cur[2];
 						D3DXVec3ProjectDispatch(
 							p,
 							v,

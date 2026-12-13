@@ -62,7 +62,7 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 		found[n] = (int) rec;
 		n++;
 	}
-	if (n > 0) {
+	if (n >= 1) {
 		idx = 1;
 		p = (unsigned char*) found;
 		while (idx - 1 < n) {

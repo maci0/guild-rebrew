@@ -416,7 +416,7 @@ void cut_MainDuell(char* a0)
 		}
 
 		cut_WaitTicks(5);
-		if (((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 135] == *(int*) (a0 + 0xc)) {
+		if (*(int*) (a0 + 0xc) == ((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 135]) {
 			cm_RequestCopyEntityData(sB.idx, sA.idx, 0xf, 1);
 			cm_RequestCopyEntityData(sA.idx, sB.idx, 0xf, 1);
 		}

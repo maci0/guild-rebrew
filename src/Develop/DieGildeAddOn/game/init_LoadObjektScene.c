@@ -110,7 +110,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				do {
 					obj = *p;
 					if (obj != 0
-					    && *(int*) (obj + 0x88) == (int) (d3_Universes + slot * 4)) {
+					    && (int) (d3_Universes + slot * 4) == *(int*) (obj + 0x88)) {
 						if (CompareVector3WithinTolerance((float*) (obj + 0x38), d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (obj + 0x124) != 0
 							     && (found = d3_FindSceneObject(0, 0x100, 0, s_68b0f4)) != 0)

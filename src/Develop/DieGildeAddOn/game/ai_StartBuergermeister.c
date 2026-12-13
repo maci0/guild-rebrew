@@ -46,9 +46,9 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2,
 	}
 	r = gm_QueryEntities(*(int*) (r + 0x5d), 2, 6, 0, 0x115);
 	a0 = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
-	gm_GetCityStatsSummary((char*) buf);
-	prot = lpGebaeudePROT;
 	e = lpGebaeudeINST;
+	prot = lpGebaeudePROT;
+	gm_GetCityStatsSummary((char*) buf);
 	a2 = 0x100;
 	do {
 		kind = *e;

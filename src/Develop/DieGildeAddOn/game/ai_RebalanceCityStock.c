@@ -280,8 +280,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 						sum = *(int*) e;
 						((int (*)(int, int, int, int, char, int)
 						) cm_SendSellObjekt)(q->entity_id.s32, req->entity_id.s32, sum, want, gm_ActiveTownIndex, 0);
-						m.ids[n] = *(unsigned short*) e;
 						st.x48[idx] = *(unsigned short*) e;
+						m.ids[n] = *(unsigned short*) e;
 						m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);
 						n++;
 					}

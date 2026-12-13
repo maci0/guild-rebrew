@@ -86,12 +86,12 @@ int d2_LayoutEntityList(unsigned char* entity)
 				if (slot_val == (int) sort_key) {
 					strcpy(name_a, "AAAAAAAAA");
 				}
-				else if (slot_val == 0) {
-					strcpy(name_a, "ZZZZZZZZZ");
-				}
-				else {
+				else if (slot_val != 0) {
 					str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
 					strcpy(name_a, str);
+				}
+				else {
+					strcpy(name_a, "ZZZZZZZZZ");
 				}
 				slot_val = *(int*) next_field;
 				if (slot_val == (int) sort_key) {

@@ -54,8 +54,8 @@ int cut_NotifyCombatCutscene(char* event)
 		return 0;
 	}
 	if (event[0x7c] & 1) {
-		targetIds = (int*) (event + 0x100);
 		i = 0;
+		targetIds = (int*) (event + 0x100);
 		do {
 			if (*targetIds != -1) {
 				entry = gm_FindRecordById(*targetIds);

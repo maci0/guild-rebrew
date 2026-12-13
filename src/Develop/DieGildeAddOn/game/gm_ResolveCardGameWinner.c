@@ -50,12 +50,12 @@ short gm_ResolveCardGameWinner(void)
 		} else {
 			switch (res[0]) {
 			case 1:
-				if (a[1] < a[0]) {
+				if (a[1] <= a[0] - 1) {
 					sel = 0;
 				} else if (a[1] > a[0]) {
 					sel = 1;
 				} else {
-					sel = b[0] <= b[1];
+					sel = b[1] >= b[0];
 				}
 				break;
 			case 2:

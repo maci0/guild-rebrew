@@ -86,8 +86,8 @@ void ai_ScheduleLevelTraining(void)
 			if (*(unsigned short*) (rec - 2) != 0xffff && rec[6]
 			 && rec[0] < 10 && rec[0] != 6 && rec[0] != 7) {
 				e0 = gm_LookupEntityRecordById(*(unsigned int*) (rec + 0x5a));
-				v29 = (e0->entity_state.u8 == 6 || e0->entity_state.u8 == 7);
 				candidateCount = 0;
+				v29 = (e0->entity_state.u8 == 6 || e0->entity_state.u8 == 7);
 				ap = (int*) (rec + 0x66);
 				for (i = 5; i != 0; i--, ap++) {
 					e1 = (unsigned char*) gm_LookupEntityRecordById(*ap);

@@ -119,9 +119,9 @@ found:
 	}
 	rec = (WinRec*) (d2_Windows + i * sizeof(WinRec));
 	rec->x8 = y;
-	rec->xc = width;
-	rec->x4 = x;
 	rec->x10 = height;
+	rec->x4 = x;
+	rec->xc = width;
 	rec->flags = flags;
 	rec->x18 = 4;
 	rec->x1c = 4;

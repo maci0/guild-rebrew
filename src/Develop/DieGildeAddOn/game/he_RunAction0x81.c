@@ -26,7 +26,7 @@ void he_RunAction0x81(char* rec)
 	int r;
 	int want;
 	char* slot;
-	int si;
+	unsigned int si;
 	int left;
 
 	cnt = 0;

@@ -42,6 +42,7 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 	int div;
 	int got;
 
+	div = 0;
 	found = 0;
 	written = 0;
 	total = 0;
