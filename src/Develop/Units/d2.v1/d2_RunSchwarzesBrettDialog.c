@@ -78,16 +78,18 @@ void d2_RunSchwarzesBrettDialog(void)
 	*&d2_DialogButtonAction = -1;
 	do {
 		if (t <= (unsigned int) gm_GameTicks) {
-			n = 1;
+			;
 			t = (unsigned int) gm_GameTicks + 0x1f4U;
 			a[0] = -1;
 			b[0] = -1;
 			a[1] = -1;
 			b[1] = -1;
 			a[2] = -1;
-			a[3] = -1;
 			b[2] = -1;
+			a[3] = -1;
+			t = (unsigned int) gm_GameTicks + 0x1f4U;
 			b[3] = -1;
+			n = 1;
 			ent = (D2_SCHWARZES_BRETT_ENTRY*) he_StartHandlungSearch(n, 0, 0x35);
 			if (ent != 0) {
 				i = 2;
@@ -101,60 +103,64 @@ void d2_RunSchwarzesBrettDialog(void)
 						if (p != 0) {
 							d2_SetForm(h, i - 1);
 							io_AppendText((char*) (ADDR_6811B0));
-							io_AppendText((char*) (0x1913), 0x1916 + (int) ent->fc1,
-							    (int) *p);
+							io_AppendText((char*) (0x1913), o = 0x1916 + (int) ent->fc1, r = (int) *p);
 							d2_SetForm(h, i);
 							io_AppendText((char*) (ADDR_6811B0));
-							*(int*) ((char*) a + k) = d2_GetWindowListItem(h, i,
-							    io_AppendText((char*) (0x1914), 2));
+							*(int*) ((char*) a + k) = d2_GetWindowListItem(h, i, io_AppendText((char*) (0x1914), 2));
 							*(int*) ((char*) b + k) = ent->f4;
-							d2_SetSlotVisibility(*(int*) ((char*) &d2_WindowElementIdView
-							    + 0x3cc * *(int*) ((char*) &d2_Forms
-							    + h * 0x2bc + n * 8)), 1);
+							d2_SetSlotVisibility(
+								*(int*) (0x3cc * *(int*) (h * 0x2bc + n * 8 + (char*) &d2_Forms) +
+										 (char*) &d2_WindowElementIdView),
+								1
+							);
 							n++;
-							i += 2; k += 4;
+							i += 2;
+							k += 4;
 						}
 					}
 					ent = (D2_SCHWARZES_BRETT_ENTRY*) he_fn_Handlung();
 				} while (ent != 0);
 			}
-			if (n < 5) {
-				q = (int*) ((char*) &d2_Forms + h * 0x2bc + n * 8);
-				j = n * 2 - 1;
-				do {
-					d2_SetForm(h, j);
-					io_AppendText((char*) (ADDR_6811B0));
-					d2_SetSlotVisibility(*(int*) ((char*) &d2_WindowElementIdView
-					    + 0x3cc * *q), 0);
-					j += 2; q += 2;
-				} while (j < 9);
+			if (n >= 5) {
+				goto done;
 			}
-done:;
-
+			q = (int*) (h * 0x2bc + n * 8 + (char*) &d2_Forms);
+			j = n * 2 - 1;
+			do {
+				d2_SetForm(h, j);
+				io_AppendText((char*) (ADDR_6811B0));
+				d2_SetSlotVisibility(*(int*) (0x3cc * *q + (char*) &d2_WindowElementIdView), 0);
+				j += 2;
+				q += 2;
+			} while (j < 9);
+		done:;
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (*&d2_DialogButtonAction != -1 && *(int*) 0x67d370 != -1) {
+		}
+		else if (*&d2_DialogButtonAction != -1 && (r = *(int*) 0x67d370) != -1) {
 			for (k = 0; k < 4; k++) {
-				if (a[k] == *(int*) 0x67d370) {
+				if (a[k] == r) {
 					break;
 				}
 			}
 			if (k < 4) {
 				o = he_StartHandlungSearch(1, 1, b[k]);
 				if (o != 0) {
-					if (d2_CheckActionBlocker((char*) &gm_EntitySlotTable + 0x21c
-					    * (unsigned int) *&gm_LocalPlayerSlot, 2) != 0) {
-						*(pos14_7f4c00*) ((char*) o + 0x52) =
-						    *&gm_GameTime;
+					if (d2_CheckActionBlocker(
+							0x21c * (unsigned int) *&gm_LocalPlayerSlot + (char*) &gm_EntitySlotTable,
+							2
+						) != 0) {
+						*(pos14_7f4c00*) ((char*) o + 0x52) = *&gm_GameTime;
 						r = cm_SendSetHE(-1, (char*) o);
 						while (r != -1 && cm_GetCommandStatus(r) == 0) {
 							main_RunFrameLoop(0, 0x677c7);
 						}
 						if (cm_GetCommandStatus(r) == 1) {
-							gm_ModifyHealth(*(int*) ((char*) &gm_EntitySlotTable
-							    + 4 + 0x21c
-							    * (unsigned int) *&gm_LocalPlayerSlot), -2);
+							gm_ModifyHealth(
+								*(int*) (4 + 0x21c * (unsigned int) *&gm_LocalPlayerSlot + (char*) &gm_EntitySlotTable),
+								-2
+							);
 						}
 						t = gm_GameTicks;
 					}

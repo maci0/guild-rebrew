@@ -3,56 +3,59 @@
 /* ADDRESS: GOLDTL 0x00478eb0 */
 void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep, int yStep, int transparent)
 {
-	short* dest;
-	char* srcBase;
-	char* src;
-	int byteStride;
-	int srcStep;
+	register int row;
+	register int col;
+	char* volatile src;
+	char* volatile srcBase;
+	volatile int byteStride;
+	char* volatile dest;
+	volatile unsigned int srcStep;
 	char sprW;
 	char sprH;
-	int row;
-	int col;
-	short px;
-	short* out;
+	register short px;
+	register short* out;
+	register char* p;
 
 	src = sprite + 0x32;
-	srcBase = sprite + 0x32;
-	byteStride = *(int*) (surface + 0x10) * 2;
-	dest = (short*) (*(int*) (surface + 0x1c) + (x + *(int*) (surface + 0x10) * y) * 2);
+	srcBase = src;
 	sprW = sprite[6];
 	sprH = sprite[0xa];
+	dest = (char*) (*(int*) (surface + 0x1c) + (x + *(int*) (surface + 0x10) * y) * 2);
 	srcStep = *(unsigned short*) (sprite + 6) * 2;
+	byteStride = *(int*) (surface + 0x10) * 2;
 	if (transparent == 0) {
 		row = 0;
 		do {
 			col = 0;
-			out = dest;
+			out = (short*) dest;
 			do {
-				px = *(short*) (src + ((col >> 8) & 0xff) * 2);
-				*out = px;
+				p = src + ((((unsigned short) col >> 8)) << 1);
+				*out = *(short*) p;
 				col += xStep;
 				out++;
-			} while ((char) (col >> 8) < sprW);
+			} while ((char) ((unsigned short) col >> 8) < sprW);
 			dest += byteStride;
 			row += yStep;
-			src = srcBase + ((row >> 8) & 0xff) * srcStep;
-		} while ((char) (row >> 8) < sprH);
-		return;
+			src = srcBase + ((unsigned short) row >> 8) * srcStep;
+		} while ((char) ((unsigned short) row >> 8) < sprH);
 	}
-	row = 0;
-	do {
-		col = 0;
-		out = dest;
+	else {
+		row = 0;
 		do {
-			px = *(short*) (src + ((col >> 8) & 0xff) * 2);
-			if (px != 0) {
-				*out = px;
-			}
-			col += xStep;
-			out++;
-		} while ((char) (col >> 8) < sprW);
-		dest += byteStride;
-		row += yStep;
-		src = srcBase + ((row >> 8) & 0xff) * srcStep;
-	} while ((char) (row >> 8) < sprH);
+			col = 0;
+			out = (short*) dest;
+			do {
+				p = src + ((((unsigned short) col >> 8)) << 1);
+				px = *(short*) p;
+				if (px != 0) {
+					*out = px;
+				}
+				col += xStep;
+				out++;
+			} while ((char) ((unsigned short) col >> 8) < sprW);
+			dest += byteStride;
+			row += yStep;
+			src = srcBase + ((unsigned short) row >> 8) * srcStep;
+		} while ((char) ((unsigned short) row >> 8) < sprH);
+	}
 }

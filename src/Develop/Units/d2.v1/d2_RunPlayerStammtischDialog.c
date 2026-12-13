@@ -42,15 +42,15 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 	int btn;
 	int next;
 	int i;
+	int changed;
 	int n;
 	int found;
 	int state;
-	int changed;
 	int x0;
 	int y0;
-	int *p;
-	int *q;
-	unsigned int *ip;
+	int* p;
+	int* q;
+	unsigned int* ip;
 	ENTITY_SLOT* ent;
 
 	for (i = 0; i < 4; i++) {
@@ -81,7 +81,7 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 				p[0] = (int) ent;
 				n++;
 				p += 0xe;
-				if (ent->entity_id.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
+				if (ent->entity_id.s32 == *(int*) ((char*) &gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
 					state = 1;
 				}
 			}
@@ -91,7 +91,8 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 			if (state == 0) {
 				state = 2;
 			}
-		} else if (n < 4) {
+		}
+		else if (n < 4) {
 			if (state == 0) {
 				state = 3;
 				next = (int) gm_StartFilteredEntitySearch(1, 0, 0x37);
@@ -99,14 +100,15 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 					next = (int) gm_QueryEntities(*(int*) (next + 0x5d), 2, 6, 0, 0x12d);
 					if (next != 0) {
 						i = 0;
+						found = *(int*) ((char*) &gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 						p = (int*) (next + 0x1c);
 						do {
-							if (*p == *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField)) {
+							if (found == *p) {
 								state = 4;
 								break;
 							}
-							p++;
 							i++;
+							p++;
 						} while (i < 4);
 					}
 					next = (int) gm_FindNextFilteredEntity();
@@ -122,16 +124,18 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 			io_AppendText((char*) 0x188c, building);
 			if (n == 0) {
 				io_AppendText((char*) 0x188e);
-			} else {
+			}
+			else {
 				x0 = *(int*) (d2_CurrentWindow + 0xc) + *(short*) (d2_FileObjTable + 0x1ebd8) * -2;
-				p = sel[0];
+				y0 = x0 % 3;
+				x0 = x0 / 3;
+				y0 = y0 / 2;
 				for (i = 0; i < n; i++) {
-					p[0xc] = 1;
-					p[4] = (i % 2 + 1) * (x0 / 3) + -10 + (x0 % 3) / 2 + (*(short*) (d2_FileObjTable + 0x1ebd8) + 10) * (i % 2);
-					p[5] = (i / 2) * 0x82 + 100;
-					d2_BuildPersonStatusDesc(p);
-					d2_DrawPersonCard(p[4], p[5], d2_CurrentWindowId, 0x54, p, 1);
-					p += 0xe;
+					sel[i][4] = (i % 2 + 1) * x0 + -10 + y0 + (*(short*) (d2_FileObjTable + 0x1ebd8) + 10) * (i % 2);
+					sel[i][0xc] = 1;
+					sel[i][5] = (i / 2) * 0x82 + 100;
+					d2_BuildPersonStatusDesc(sel[i]);
+					d2_DrawPersonCard(sel[i][4], sel[i][5], d2_CurrentWindowId, 0x54, sel[i], 1);
 				}
 			}
 			d2_SetForm(win, 2);
@@ -140,23 +144,27 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 			btn = -1;
 			if (state == 2) {
 				io_AppendText((char*) 0x1892);
-			} else if (state == 4) {
+			}
+			else if (state == 4) {
 				io_AppendText((char*) 0x1891);
-			} else if (state == 3) {
+			}
+			else if (state == 3) {
 				btn = d2_GetWindowListItem(win, 2, io_AppendText((char*) 0x188f));
-			} else if (state == 1) {
+			}
+			else if (state == 1) {
 				btn = d2_GetWindowListItem(win, 2, io_AppendText((char*) 0x1890));
 			}
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1 && d2_CurrentElementId == btn && state == 3) {
+		}
+		else if (d2_DialogButtonAction != -1 && d2_CurrentElementId == btn && state == 3) {
 			char buf[0x200] = "";
 
 			if (d2_DialogButtonAction == 2) {
 				join[0] = 0x6a6f696e;
+				join[1] = *(int*) ((char*) &gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				join[2] = *(int*) (building + 1);
-				join[1] = *(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
 				cm_SendLogAction("stammtisch join H-Plr");
 				next = cm_RequestJoinLeaveElection(join);
 				cm_SendTraceEnd("stammtisch join H-Plr");
@@ -167,7 +175,8 @@ void d2_RunPlayerStammtischDialog(int building, int table)
 				}
 				if (n == 1) {
 					io_FormatTextBuffer(buf, 0x189e, building);
-				} else {
+				}
+				else {
 					io_FormatTextBuffer(buf, 0x189f, building);
 				}
 			}

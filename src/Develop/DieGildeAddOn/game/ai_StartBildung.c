@@ -30,8 +30,14 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 	int used[5];
 	unsigned int weight[5];
 	int buf[0x88];
-	union { Out495a80 msg; float ratios[5]; } extra;
-	union { Out495a80 msg; unsigned int count[5]; } action;
+	union {
+		Out495a80 msg;
+		unsigned int count[5];
+	} action;
+	union {
+		Out495a80 msg;
+		float ratios[5];
+	} extra;
 
 	(void) unused;
 	left = 5;
@@ -61,11 +67,10 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 	if (he_StartHandlungSearch(2, 2, *(unsigned short*) actorEntity, 0, 0x60) != 0) {
 		return 0;
 	}
+	i = *(int*) (out1 + 4);
 	if (*out1 == 0x0e) {
 		int slot;
 		float f;
-
-		i = *(int*) (out1 + 4);
 		for (k = 0; k < 0x88; k++) {
 			buf[k] = 0;
 		}
@@ -74,15 +79,20 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + i + 0x80) < 0x2a) {
 			slot = 1;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x54) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x54) {
 			slot = 2;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x7e) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x7e) {
 			slot = 4;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xa8) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xa8) {
 			slot = 6;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xd2) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xd2) {
 			slot = 9;
-		} else {
+		}
+		else {
 			slot = 12;
 		}
 		/* native: fild; fadd; call _ftol (0x64d228) */
@@ -102,8 +112,9 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		for (k = 0; k < 0x88; k++) {
 			buf[k] = 0;
 		}
-		buf[0] = 1;
-		used[i] = 1;
+		r = 1;
+		buf[0] = r;
+		used[i] = r;
 		action.count[i] = gm_GetCitySkillAverage(i) & 0xff;
 		if (action.count[i] == 0) {
 			action.count[i] = 0xfc;
@@ -112,15 +123,20 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x2a) {
 			weight[i] = 1;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x54) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x54) {
 			weight[i] = 2;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x7e) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x7e) {
 			weight[i] = 4;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xa8) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xa8) {
 			weight[i] = 6;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xd2) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xd2) {
 			weight[i] = 9;
-		} else {
+		}
+		else {
 			weight[i] = 12;
 		}
 		/* native: fild qword; fadd; call _ftol (0x64d228) */
@@ -128,10 +144,12 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		if (weight[i] > *(unsigned int*) (actorEntity + 0x194)) {
 			used[i] = 0;
 			left--;
-		} else if ((float) *(unsigned char*) (actorEntity + 0x80 + i) == 252.0f) {
+		}
+		else if ((float) *(unsigned char*) (actorEntity + 0x80 + i) == 252.0f) {
 			used[i] = 0;
 			left--;
-		} else {
+		}
+		else {
 			extra.ratios[i] = (float) *(unsigned char*) (actorEntity + 0x80 + i) / (float) action.count[i];
 		}
 	}
@@ -147,11 +165,13 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 4) == 0) {
 				return 0;
 			}
-		} else if (i == 3) {
+		}
+		else if (i == 3) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 8) == 0) {
 				return 0;
 			}
-		} else if (i == 2) {
+		}
+		else if (i == 2) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 2) == 0) {
 				return 0;
 			}
@@ -163,7 +183,8 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 
 		if (i == 4) {
 			slot = 0x15;
-		} else {
+		}
+		else {
 			slot = (i == 3) ? 0x17 : 0x14;
 		}
 		if (gm_QueryEntities(*(int*) (*(char**) (actorEntity + 0x170) + 0x5d), 1, 0, slot) == 0) {

@@ -121,7 +121,6 @@ void d2_DestroyGuiElement(int);
 void d2_UpdateCityScrollMap(int* state)
 {
 	char* view;
-	char* t;
 	char* e;
 	char* p;
 	float pos[4];
@@ -133,11 +132,12 @@ void d2_UpdateCityScrollMap(int* state)
 	int n;
 	int ox;
 	int oy;
+	char* t;
 	int id;
 	int sx;
 	int sy;
 	int* slot;
-	int list;
+	int* list;
 	int obj;
 	unsigned short w;
 	unsigned char kind;
@@ -156,17 +156,16 @@ void d2_UpdateCityScrollMap(int* state)
 			state[0x9e8] = gm_GameTicks;
 		}
 	}
-	if (d2_HoverLatchedFlag != -1 && (unsigned int) gm_GameTicks > (unsigned int) (state[0x9e8] + 0x4b)
-	    && io_MiddleButtonHeld && d2_SceneTooltipFormId == -1 && state[0x9e9] > 0) {
+	if (d2_HoverLatchedFlag != -1 && (unsigned int) gm_GameTicks > (unsigned int) (state[0x9e8] + 0x4b) &&
+		io_MiddleButtonHeld && d2_SceneTooltipFormId == -1 && state[0x9e9] > 0) {
 		n = 0;
 		p = (char*) (state + 0x38);
 		i = d2_CurrentElementId;
 		do {
 			if (i != -1 && i == *(int*) (p - 4)) {
 				w = *(unsigned short*) (*(int*) p + 0x27);
-				if (w != 0xffff
-				    && *(unsigned char*) (w * 0x21c + ADDR_7F4CA2) < 10) {
-					MAP_PERSON((char*) (w * 0x21c + ADDR_7F4CA0));
+				if (w != 0xffff && *(unsigned char*) (w * 0x21c + ADDR_7F4CA2) < 10) {
+					MAP_PERSON((char*) (ADDR_7F4CA0 + w * 0x21c));
 					i = d2_CurrentElementId;
 				}
 			}
@@ -175,10 +174,10 @@ void d2_UpdateCityScrollMap(int* state)
 		} while (n < state[0x9e9]);
 	}
 	d2_CurrentWindowId = state[2];
-	list = ADDR_14D0020;
+	list = (int*) ADDR_14D0020;
 	slot = state + 0x637;
-	for (;;) {
-		obj = *(int*) list;
+	do {
+		obj = *list;
 		if (obj == 0) {
 			goto next;
 		}
@@ -187,26 +186,26 @@ void d2_UpdateCityScrollMap(int* state)
 		}
 		e = *(char**) (obj + 0x34);
 		d3_TransformPoint(e, e + 0x4c, pos);
-		x = (((double) pos[0] - *(float*) t) / *(float*) (t + 0x10)
-		    - *(int*) (view + 0x20) * 0.5);
+		x = (((double) pos[0] - *(float*) t) / *(float*) (t + 0x10) - *(int*) (view + 0x20) * 0.5);
 		x = x * flt_5_33;
-		y = (((double) pos[2] - *(float*) (t + 8)) / *(float*) (t + 0x18)
-		    - *(int*) (view + 0x20) * 0.5);
+		y = (((double) pos[2] - *(float*) (t + 8)) / *(float*) (t + 0x18) - *(int*) (view + 0x20) * 0.5);
 		y = y * flt_5_33;
 		q = (fabs(x) / (d2_CityMapWidth * 0.5f));
 		qy = (fabs(y) / (d2_CityMapHeight * 0.5f));
 		if (x < 0) {
 			x = x - q * 51.0f;
-		} else {
+		}
+		else {
 			x = q * 51.0f + x;
 		}
 		if (y < 0) {
 			y = y - qy * 51.0f;
-		} else {
+		}
+		else {
 			y = qy * 51.0f + y;
 		}
-		sy = ((float) (d2_CityMapHeight / 2) + (float) oy + y);
 		sx = ((float) (d2_CityMapWidth / 2) + (float) ox + x);
+		sy = ((float) (d2_CityMapHeight / 2) + (float) oy + y);
 		if (*slot == -1) {
 			e = *(char**) (obj + 0x34);
 			if (*(int*) (e + 0x218) == 1 && *(int*) (obj + 0x124) == 0) {
@@ -223,8 +222,8 @@ void d2_UpdateCityScrollMap(int* state)
 				}
 				kind = *(unsigned char*) (w * 0x21c + ADDR_7F4CA2);
 				if (kind == 6 || kind == 7 || kind == 5) {
-					n = MAP_CREATE(MAP_WIN_X + sx, MAP_WIN_Y + sy,
-					    *(int*) (w * 0x21c + ADDR_7F4CF4) - 0x53);
+					n = *(int*) (w * 0x21c + ADDR_7F4CF4) - 0x53;
+					n = MAP_CREATE(MAP_WIN_X + sx, MAP_WIN_Y + sy, n);
 					*slot = n;
 					if (n == -1) {
 						goto next;
@@ -238,6 +237,7 @@ void d2_UpdateCityScrollMap(int* state)
 				}
 				goto check;
 			}
+			id = *(int*) (e + MAP_RELATED_OFFSET);
 			if (id != 0 && *(int*) (obj + 0x124) != 0) {
 				p = (char*) gm_ResolveParentEntity((short*) id);
 				if (p == 0) {
@@ -247,8 +247,8 @@ void d2_UpdateCityScrollMap(int* state)
 				if (kind != 6 && kind != 7 && kind != 5) {
 					goto check;
 				}
-				n = MAP_CREATE(MAP_WIN_X + sx, MAP_WIN_Y + sy,
-				    *(int*) (p + 0x54) - 0x53);
+				n = *(int*) (p + 0x54) - 0x53;
+				n = MAP_CREATE(MAP_WIN_X + sx, MAP_WIN_Y + sy, n);
 				*slot = n;
 				if (n == -1) {
 					goto next;
@@ -259,34 +259,30 @@ void d2_UpdateCityScrollMap(int* state)
 				MAP_CLIP_BOTTOM = MAP_WIN_HEIGHT + MAP_WIN_Y;
 				MAP_FORM = (char*) (state[0] * MAP_FORM_STRIDE + ADDR_1038140);
 			}
-		} else {
+		}
+		else {
 			e = *(char**) (obj + 0x34);
 			if (*(int*) (e + 0x218) == 1 && *(int*) (obj + 0x124) == 0) {
 				goto check;
 			}
-			MAP_MOVE(MAP_WIN_X - MAP_SCROLL_X + sx,
-			    MAP_WIN_Y - MAP_SCROLL_Y + sy, *slot);
+			MAP_MOVE(MAP_WIN_X - MAP_SCROLL_X + sx, MAP_WIN_Y - MAP_SCROLL_Y + sy, *slot);
 			MAP_CLIP_LEFT = MAP_WIN_X;
 			MAP_CLIP_RIGHT = MAP_WIN_WIDTH + MAP_WIN_X;
 			MAP_CLIP_TOP = MAP_WIN_Y;
 			MAP_CLIP_BOTTOM = MAP_WIN_HEIGHT + MAP_WIN_Y;
 		}
 
-check:
-		if (*slot != -1
-		    && (*(int*) (*(int*) (obj + 0x34) + 0x218) == 1
-		        || *(int*) (obj + 0x88) != (int) d3_Universes)
-		    && *(int*) (obj + 0x124) == 0) {
+	check:
+		if (*slot != -1 &&
+			(*(int*) (*(int*) (obj + 0x34) + 0x218) == 1 || *(int*) (obj + 0x88) != (int) d3_Universes) &&
+			*(int*) (obj + 0x124) == 0) {
 			MAP_DESTROY(*slot);
 			*slot = -1;
 		}
-next:
+	next:
 		slot += 1;
-		list += 4;
-		if (list >= ADDR_14D0C20) {
-			break;
-		}
-	}
+		list += 1;
+	} while (list < (int*) ADDR_14D0C20);
 	if (io_UpKeyDown) {
 		d2_ScrollWindow(0, -4, d2_CurrentWindowId);
 		return;

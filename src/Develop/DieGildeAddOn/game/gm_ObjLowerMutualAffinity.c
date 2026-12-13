@@ -20,29 +20,30 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 	unsigned short* firstTarget;
 	unsigned short* secondTarget;
 	int effectDelta;
-	int firstId;
 	int secondId;
 	char kind;
+	int zero;
 
+	memset(&zero, 0, sizeof(zero));
 	if (*(char*) (actorRec + 2) == 6) {
 		memset(q, 0, 0x50);
 		memset(q + 7, 0xff, 0x20);
 		io_FormatTextBuffer(buf, 0x9c);
-		q[0] = 0;
+		q[0] = zero;
 		q[1] = 0x400;
 		q[4] = 6;
 		*(__int64*) (q + 2) = gm_TargetPersonTypeMask;
-		firstTarget = d2_OpenTargetPicker(q, buf, 0, 0);
-		if (firstTarget != 0) {
-			q[5] = 3;
-			*(unsigned short*) &q[7] = *firstTarget;
-			io_FormatTextBuffer(buf, 0x9e);
-			secondTarget = d2_OpenTargetPicker(q, buf, 0, 0);
-			if (secondTarget != 0) {
-				goto do_apply;
-			}
+		firstTarget = d2_OpenTargetPicker(q, buf, zero, zero);
+		if (firstTarget == 0) {
+			return zero;
 		}
-		return 0;
+		q[5] = 3;
+		*(unsigned short*) &q[7] = *firstTarget;
+		io_FormatTextBuffer(buf, 0x9e);
+		secondTarget = d2_OpenTargetPicker(q, buf, zero, zero);
+		if (secondTarget == 0) {
+			return zero;
+		}
 	}
 	else {
 		firstTarget = (unsigned short*) gm_LookupEntityRecordById(*(int*) (eventArgs + 4));
@@ -51,12 +52,17 @@ unsigned int gm_ObjLowerMutualAffinity(int actorRec, int eventArgs)
 			return 0;
 		}
 	}
-do_apply:
-	effectDelta = ((gm_HasActiveSpecialObject(actorRec, 0x2c5) != 0) + 1) * -0x28;
-	firstId = ((ENTITY_SLOT*) firstTarget)->entity_id.u32;
+	effectDelta = gm_HasActiveSpecialObject(actorRec, 0x2c5);
+	effectDelta = (effectDelta != 0) + 1;
 	secondId = ((ENTITY_SLOT*) secondTarget)->entity_id.u32;
-	cm_RequestCopyEntityData(firstId, secondId, effectDelta, 1);
-	cm_RequestCopyEntityData(secondId, firstId, effectDelta, 1);
+	effectDelta = -effectDelta * 0x28;
+	cm_RequestCopyEntityData(((ENTITY_SLOT*) firstTarget)->entity_id.u32, secondId, effectDelta, 1);
+	cm_RequestCopyEntityData(
+		((ENTITY_SLOT*) secondTarget)->entity_id.u32,
+		((ENTITY_SLOT*) firstTarget)->entity_id.u32,
+		effectDelta,
+		1
+	);
 	kind = *((char*) firstTarget + 2);
 	if (kind == 6 || kind == 7) {
 		io_FormatTextBuffer(name, 0xfea, *secondTarget);
