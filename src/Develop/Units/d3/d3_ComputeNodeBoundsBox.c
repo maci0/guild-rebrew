@@ -27,45 +27,49 @@ int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
 				rec = *(int*) (*slot + 0x15c);
 				base = slot[-0x1a] * 0xc0 + rec;
 				if (!(*(float*) (base + 0x3c) > mn[0])) {
-					mn[0] = *(float*) (base + 0x3c);
+					mn[0] = (float) *(float*) (base + 0x3c);
 				}
 				if (!(*(float*) (base + 0x40) > mn[1])) {
-					mn[1] = *(float*) (base + 0x40);
+					mn[1] = (float) *(float*) (base + 0x40);
 				}
 				if (!(*(float*) (base + 0x44) > mn[2])) {
-					mn[2] = *(float*) (base + 0x44);
+					mn[2] = (float) *(float*) (base + 0x44);
 				}
 				if (!(*(float*) (base + 0x48) < mx[0])) {
-					mx[0] = *(float*) (base + 0x48);
+					mx[0] = (float) *(float*) (base + 0x48);
 				}
 				if (!(*(float*) (base + 0x4c) < mx[1])) {
-					mx[1] = *(float*) (base + 0x4c);
+					mx[1] = (float) *(float*) (base + 0x4c);
 				}
-				mx[2] = (*(float*) (base + 0x50) < mx[2]) ? mx[2] : *(float*) (base + 0x50);
+				if (!(*(float*) (base + 0x50) < mx[2])) {
+					mx[2] = (float) *(float*) (base + 0x50);
+				}
 				base = slot[-0x19] * 0xc0 + rec;
 				if (!(*(float*) (base + 0x3c) > mn[0])) {
-					mn[0] = *(float*) (base + 0x3c);
+					mn[0] = (float) *(float*) (base + 0x3c);
 				}
 				if (!(*(float*) (base + 0x40) > mn[1])) {
-					mn[1] = *(float*) (base + 0x40);
+					mn[1] = (float) *(float*) (base + 0x40);
 				}
 				if (!(*(float*) (base + 0x44) > mn[2])) {
-					mn[2] = *(float*) (base + 0x44);
+					mn[2] = (float) *(float*) (base + 0x44);
 				}
 				if (!(*(float*) (base + 0x48) < mx[0])) {
-					mx[0] = *(float*) (base + 0x48);
+					mx[0] = (float) *(float*) (base + 0x48);
 				}
 				if (!(*(float*) (base + 0x4c) < mx[1])) {
-					mx[1] = *(float*) (base + 0x4c);
+					mx[1] = (float) *(float*) (base + 0x4c);
 				}
-				mx[2] = (*(float*) (base + 0x50) < mx[2]) ? mx[2] : *(float*) (base + 0x50);
+				if (!(*(float*) (base + 0x50) < mx[2])) {
+					mx[2] = (float) *(float*) (base + 0x50);
+				}
 			}
 			slot += 0x1f;
 			i--;
 		} while (i != 0);
 		corners[0] = mn[0];
-		corners[2] = mn[2];
 		corners[1] = mn[1];
+		corners[2] = mn[2];
 		corners[4] = mx[0];
 		corners[5] = mn[1];
 		corners[6] = mn[2];
@@ -94,9 +98,9 @@ int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
 			q = corners;
 			i = 8;
 			do {
-				p[0] = q[1] * matrix[4] + q[2] * matrix[8] + q[0] * matrix[0] + matrix[0xc];
-				p[1] = q[1] * matrix[5] + q[2] * matrix[9] + q[0] * matrix[1] + matrix[0xd];
-				p[2] = q[1] * matrix[6] + q[2] * matrix[10] + q[0] * matrix[2] + matrix[0xe];
+				p[0] = q[0] * matrix[0] + q[2] * matrix[8] + q[1] * matrix[4] + matrix[0xc];
+				p[1] = q[0] * matrix[1] + q[2] * matrix[9] + q[1] * matrix[5] + matrix[0xd];
+				p[2] = q[0] * matrix[2] + q[2] * matrix[10] + q[1] * matrix[6] + matrix[0xe];
 				q += 4;
 				p = (float*) ((char*) p + 0x50);
 				i--;
