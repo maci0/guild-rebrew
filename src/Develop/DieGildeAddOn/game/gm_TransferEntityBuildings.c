@@ -36,7 +36,7 @@ extern int gm_SlotTableKindView[768];
 void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 {
 	BUILDING_RECORD* ent;
-	int cnt;
+	volatile int cnt;
 	void* found;
 	int type;
 	int i;
@@ -49,7 +49,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	int val;
 	int j;
 	int newState;
-	int kind;
+	unsigned char kind;
 
 	ent = 0;
 	cnt = 0;
@@ -88,14 +88,17 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 						pkt[4] = 0x31;
 						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ent->entity_id.s32;
-						*(pos14_7f4c00*) (pkt + 0x28) = gm_GameTime;
+						*(int*) (pkt + 0x28) = *(int*) &gm_GameTime;
+						*(int*) (pkt + 0x2c) = *(int*) ((char*) &gm_GameTime + 4);
+						*(int*) (pkt + 0x30) = *(int*) ((char*) &gm_GameTime + 8);
+						*(short*) (pkt + 0x34) = *(short*) ((char*) &gm_GameTime + 12);
 						pkt[0x36] = 1;
 						*(int*) (pkt + 0x58) = recipient;
 						cm_SendCopyEntityData(pkt);
 					}
 				}
 				it = ((char*) it + 0x21c);
-			} while ((int) it < (int) gm_EntityIdField + 0x65400);
+			} while ((int) it < (int) ((char*) gm_EntityIdField + 0x65400));
 		}
 		list[cnt] = ent;
 		cnt++;
@@ -126,17 +129,17 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 					he_PostEntityMessage(*(int*) it, -1, (int) buf, 0, 0x5fe, "_NACHRICHTEN_HS_70");
 				}
 				it = ((char*) it + 0x21c);
-			} while ((int) it < (int) gm_EntityIdField + 0x65400);
+			} while ((int) it < (int) ((char*) gm_EntityIdField + 0x65400));
 			return;
 		}
 		for (i = 0; i < 0x300; i++) {
 			for (j = 0; j < 8; j++) {
-				kind = *(unsigned char*) (i * 0x21c + (char*) gm_SlotTableKindView);
-				if ((kind == 6 || kind == 7) &&
-					((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_05c[j] == *(int*) ((char*) fromEntity + 4)) {
+				kind = *(unsigned char*) ((char*) gm_SlotTableKindView + i * 0x21c);
+				if ((kind == 6 || kind == 7) && ((ENTITY_RECORD*) ((char*) gm_EntityIdField - 4))[i].unk_05c[j] ==
+													*(int*) ((char*) fromEntity + 4)) {
 					io_FormatTextBuffer(buf, 0x1c4e, *(unsigned short*) fromEntity);
 					he_PostEntityMessage(
-						*(int*) (i * 0x21c + gm_EntityIdField),
+						*(int*) ((char*) gm_EntityIdField + i * 0x21c),
 						-1,
 						(int) buf,
 						0,
