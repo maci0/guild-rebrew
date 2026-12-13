@@ -39935,3 +39935,5 @@ The maintainer requested the latest Rebrew release on main. Rebrew 6.155.0 adds 
 Merged the fleet release pin on top of current main. A clean Wibo configure now identifies the compiler with its clock unset. Refreshed four original-assembly records after reviewing the surrounding C changes and retaining their native evidence.
 
 The Gold link exposed undefined raster globals already referenced by main. Restored the documented Gold addresses and kept descriptive names. Rebrew measures the same SIZE_MISMATCH status, with 57 positional matches versus 54 on main and a 796-byte body versus 804 against the 808-byte reference.
+
+Both English clients linked. Both server DLLs matched the references byte for byte, and English server verification passed 316 functions and 652 data rows. Strict lint passed on all five targets and 273 script tests passed. The candidate and main produced identical checkpoint reports with no stored falls, 24 inherited findings and four unmeasured rows. Matched the function map's cache epoch to the status snapshot and refreshed all six graphs.
