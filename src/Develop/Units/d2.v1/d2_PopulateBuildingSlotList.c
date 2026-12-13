@@ -49,9 +49,11 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 	int id1;
 	int count;
 	int i;
-	int y;
+	register int y;
 	SlotItem* item;
 	DialogEntry* de;
+	register int slotTmp;
+	register int n;
 
 	saved = 0;
 	if (type == (unsigned int) st->type) {
@@ -72,11 +74,12 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 			de->item = item;
 			de->id = item->id;
 			de->kind = gm_GetEntitySlotIndex(*(int*) (*(char* volatile*) &building + 0x65), (int*) item);
+			slotTmp = st->slot;
 			de->btn = d2_AddElementToWindow(
 				1,
 				y,
 				(item->flag == -1) ? d2_GraveSlotIconIds[st->type] : d2_GraveyardActiveSlotIcons[st->type],
-				st->slot
+				slotTmp
 			);
 			if (he_HasActiveGrabpflege(*(char* volatile*) &building, item->id, de->kind)) {
 				d2_AddElementToWindow(0xf, y + 7, 0x7de, st->slot);
@@ -89,13 +92,14 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 			de++;
 		} while (item != 0);
 	}
-	if (st->selected >= count) {
+	n = count;
+	if (st->selected >= n) {
 		st->selected = 0;
 	}
 	*(int*) ((char*) d2_Controls + 0x3c + st->selected * 0x2f4) = 1;
 	*(int*) ((char*) d2_Controls + 0x38 + st->entries[st->selected].btn * 0x2f4) = 1;
-	if (count < 0x10) {
-		for (i = count; i < 0x10; i++) {
+	if (n < 0x10) {
+		for (i = n; i < 0x10; i++) {
 			de = &st->entries[i];
 			de->item = 0;
 			de->id = 0xff;
