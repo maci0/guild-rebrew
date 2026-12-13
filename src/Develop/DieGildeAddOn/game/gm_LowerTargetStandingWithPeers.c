@@ -68,8 +68,8 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 					break;
 				}
 			}
-			remaining -= 1;
 			slotIdx = (slotIdx + 1) % 0x300;
+			remaining -= 1;
 		} while (remaining);
 		slotIdx = gm_RandomMod(0x300) & 0xffff;
 		remainingSecond = 0x300;

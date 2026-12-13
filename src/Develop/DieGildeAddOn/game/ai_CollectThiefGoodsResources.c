@@ -239,7 +239,10 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 		if (gm_GetBuildingTypeCategory(t) != 2) {
 			continue;
 		}
-		cont = gm_QueryEntities(*(int*) (rec + 0x5d), 2, 0, 0x2a, 6);
+		{
+			int objList = *(int*) (rec + 0x5d);
+			cont = gm_QueryEntities(objList, 2, 0, 0x2a, 6);
+		}
 		if (!cont) {
 			continue;
 		}

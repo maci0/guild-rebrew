@@ -306,7 +306,10 @@ void gm_HandleHausbau(char* a0)
 		v21 = 0.0f;
 		for (v11 = 0; v11 < v18[32]; v11++) {
 			v8 = v18[v11];
-			v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
+			{
+				int sceneId = *(int*) (v13 + 0x61);
+				v14 = (unsigned char*) d3_FindSceneObject(sceneId, 0x100, 0, ADDR_68149C);
+			}
 			if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
 				v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
 				if (v24) {

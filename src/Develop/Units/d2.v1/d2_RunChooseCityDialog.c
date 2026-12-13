@@ -284,7 +284,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 			prev = sel;
 		}
 		if (d2_DialogButtonAction == CITY_ACCEPT_ACTION) {
-			if (d2_CurrentElementId == info_id) {
+			if (info_id == d2_CurrentElementId) {
 				d2_SetFormVisibility(win2, 0);
 				d2_SetFormVisibility(win1, 0);
 				d2_RunChooseOpponentsDialog(highlight);

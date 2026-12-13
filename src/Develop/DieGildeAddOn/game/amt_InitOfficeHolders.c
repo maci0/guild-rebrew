@@ -289,7 +289,10 @@ int amt_InitOfficeHolders(void)
 			cm_AppendPacketFieldDelta(1, 1, 0xd, &v38);
 			cm_RequestChangeAttribute();
 		}
-		cm_RequestCopyEntityData(*(int*) (m + 4), *(int*) (n + 4), (gm_RandomMod(0x20) & 0xffff) + 0x60, 0);
+		{
+			int srcId = *(int*) (m + 4);
+			cm_RequestCopyEntityData(srcId, *(int*) (n + 4), (gm_RandomMod(0x20) & 0xffff) + 0x60, 0);
+		}
 		k = cm_RequestCopyEntityData(*(int*) (n + 4), *(int*) (m + 4), (gm_RandomMod(0x20) & 0xffff) + 0x60, 0);
 		if (k != -1) {
 			while (1) {

@@ -187,7 +187,7 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 			scale = s1;
 		}
 		scale = scale * *(float*) (in + 0x58);
-		if (scale <= flt_100_0) {
+		if (flt_100_0 >= scale) {
 			continue;
 		}
 		count = count + 1;

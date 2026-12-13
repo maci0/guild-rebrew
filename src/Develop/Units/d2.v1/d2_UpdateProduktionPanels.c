@@ -101,17 +101,17 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 			t2 = *(volatile int*) stock;
 			D2_WIN_FONT(w) = t2;
 			d2_AddElementToWindow(0, 0, 0x749, w);
-			if (i == 0) {
-				((Panel*) d2_ProductionPanels)[i].c[2] =
-					d2_AddElementToWindow(0xd, 5, 0x74a, ((Panel*) d2_ProductionPanels)[i].c[1]);
-			}
-			else {
+			if (i != 0) {
 				((Panel*) d2_ProductionPanels)[i].c[2] = d2_AddElementToWindow(
 					0xd,
 					5,
 					((Panel*) d2_ProductionPanels)[i].x0 + 0xdf,
 					((Panel*) d2_ProductionPanels)[i].c[1]
 				);
+			}
+			else {
+				((Panel*) d2_ProductionPanels)[i].c[2] =
+					d2_AddElementToWindow(0xd, 5, 0x74a, ((Panel*) d2_ProductionPanels)[i].c[1]);
 			}
 			D2_CTL_V05C(((Panel*) d2_ProductionPanels)[i].c[2]) = 1;
 			D2_CTL_V1E8(((Panel*) d2_ProductionPanels)[i].c[2]) = -1;

@@ -70,8 +70,8 @@ int sbs_Compile(char* name)
 	}
 	strncpy(sb_BankListHead, sbs_BankManager, 0x32);
 	offset = root + step;
-	*(int*) (sb_BankListHead + 0x134) = n1 + n2;
 	*(char**) (sb_BankListHead + 0x138) = (char*) offset;
+	*(int*) (sb_BankListHead + 0x134) = n1 + n2;
 	offset = ((n1 + n2) << 6) + step;
 			if (n1 != 0) {
 				node = *(char**) (sbs_BankManager + 0x38);

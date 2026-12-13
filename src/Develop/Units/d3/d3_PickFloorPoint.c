@@ -108,8 +108,8 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 							p[1] <= (float) (((D3_PICK_VIEWPORT*) d3_D3DViewport)->y +
 											 ((D3_PICK_VIEWPORT*) d3_D3DViewport)->height) &&
 							p[2] >= 0.0f && p[2] < 1.0f) {
-							dx = (float) mx - p[0];
 							dy = (float) my - p[1];
+							dx = (float) mx - p[0];
 							if (dx * dx + dy * dy < r2) {
 								z = (float) sqrt(dx * dx + dy * dy) / radius * (p[2] / d3_FrameMaxDepth);
 								if (z < best && (floor->f_4 * b + row) < floor->f_0 &&

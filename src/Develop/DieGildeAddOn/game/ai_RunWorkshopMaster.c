@@ -239,7 +239,7 @@ next_phase:
 	slot = slot_at(*(unsigned short*) ((char*) e->root + 0x27));
 	if (slot[2] == 6 && (id = hp_PickWeightedProdItem(e->root)) != 0) {
 		scan = ai_ProductionGoodsPlans;
-		while ((char*) scan < (char*) WORKSHOP_GOODS_END) {
+		while ((char*) WORKSHOP_GOODS_END > (char*) scan) {
 			if (scan->goods_id == id) {
 				char* t2;
 				void* obj;

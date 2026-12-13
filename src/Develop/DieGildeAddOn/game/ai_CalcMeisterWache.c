@@ -125,7 +125,7 @@ void ai_CalcMeisterWache(Master47de* master)
 		if (*(int*) (p + 0x184) == 0) {
 			continue;
 		}
-		if (*(int*) (*(int*) (p + 0x184) + 0x2c) != *(int*) (*(int*) (p + 0x16c) + 1)) {
+		if (*(int*) (*(int*) (p + 0x16c) + 1) != *(int*) (*(int*) (p + 0x184) + 0x2c)) {
 			continue;
 		}
 		seen++;

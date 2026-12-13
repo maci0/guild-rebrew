@@ -130,8 +130,8 @@ int he_RunHauchDesVerfalls(char* event)
 		}
 		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
 		n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b0);
-		tbl = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house];
 		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
+		tbl = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house];
 		if (n == 0 || tbl == 0 || m == 0) {
 			((HE_ACTION_RECORD*) event)->f_70 = -1;
 			return;

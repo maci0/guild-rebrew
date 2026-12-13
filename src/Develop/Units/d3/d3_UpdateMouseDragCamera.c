@@ -28,10 +28,10 @@ int d3_UpdateMouseDragCamera(void)
 	int i;
 	int r;
 
-	my = io_PolledCursorY;
+	r = 0;
 	mx = *(short*) io_PolledCursorState;
 	i = io_MiddleButtonHeld;
-	r = 0;
+	my = io_PolledCursorY;
 	if (i != 0 && *(int*) 0x774740 == 0) {
 		*(int*) 0x774738 = mx;
 		*(int*) 0x774740 = 1;

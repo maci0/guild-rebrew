@@ -163,7 +163,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	}
 	else {
 		rate = (dy / fabs(dx));
-		step = ((ox2 - ox1) > 0.0f) ? 1.0f : -1.0f;
+		step = (0.0f < (ox2 - ox1)) ? 1.0f : -1.0f;
 		dy = oy1;
 		dx = ox1;
 		k = rd_SupermapPathLength;

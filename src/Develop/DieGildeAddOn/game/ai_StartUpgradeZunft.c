@@ -145,7 +145,7 @@ int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 		d.b = flag;
 		d.e = 0;
 		t = gm_GetSeasonPrice(a2, gm_ActiveTownIndex);
-		if (price <= t) {
+		if (t >= price) {
 			r = ai_SelectBestMethod(0x39, *(unsigned short*) e, flag, &c, &d);
 			if (r == 0) {
 				return 0;
@@ -166,7 +166,7 @@ int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 	}
 	flag = t + 1;
 	t = (gm_GetTypeProductValue(flag) * 0.4f);
-	if (price > t) {
+	if (t < price) {
 		o1->kind = 4;
 		o1->a = flag;
 		o1->b = 1;

@@ -161,11 +161,11 @@ void ch_CheckAniMorph(char* obj)
 		*(char**) (obj + 0x70) = anim;
 		obj[0x85] = -1;
 		if (anim != 0) {
-			if (d3_GetContextIndex(*(char**) (obj + 0x88)) == 0) {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
+			if (d3_GetContextIndex(*(char**) (obj + 0x88)) != 0) {
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
 			}
 			else {
-				*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
+				*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
 			}
 			frame = *(int*) ((char*) *(char**) (obj + 0x80) + 0x150);
 			if (frame != -1 && cleared != 0) {

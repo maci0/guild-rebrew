@@ -94,8 +94,8 @@ after_check:
 				io_ActiveInputState[3] = 0;
 				*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = -1;
 			label_411cca:
-				*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 				io_ActiveInputState[5] = 0;
+				*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 			}
 			else {
 				goto label_411cca;

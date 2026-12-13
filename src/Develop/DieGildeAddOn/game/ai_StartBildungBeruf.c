@@ -159,12 +159,11 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		if (costs[loop] > *(unsigned int*) (obj + 0x194)) {
 			marks[loop] = 0;
 		}
-		else if ((float) (unsigned char) obj[loop + 0x80] == 252.0f) {
-
-			marks[loop] = 0;
+		else if ((float) (unsigned char) obj[loop + 0x80] != 252.0f) {
+			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
 		}
 		else {
-			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
+			marks[loop] = 0;
 		}
 	}
 	r = marks[idx2] + marks[idx1];

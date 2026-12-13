@@ -119,7 +119,10 @@ void he_RunCourtship(char* e)
 		}
 		if (v == 0) {
 			if (a->entity_state.u8 == 6) {
-				pa = gm_LookupEntityRecordById(b->f_60);
+				{
+					int targetId = b->f_60;
+					pa = gm_LookupEntityRecordById(targetId);
+				}
 				if (pa != 0 && pa->health.u8 > 0 && b->entity_state.u8 != 5) {
 					io_FormatTextBuffer(line, 0x1ceb, pa->entity_index.u16, a->entity_index.u16);
 					io_FormatTextBuffer(line + strlen(line), 0x1cec);

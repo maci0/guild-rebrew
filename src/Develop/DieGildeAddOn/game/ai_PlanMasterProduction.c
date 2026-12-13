@@ -110,7 +110,7 @@ void ai_PlanMasterProduction(Master47de* master)
 			int n;
 
 			n = ai_ProductionGoodsCount;
-			if (n > 0) {
+			if (n >= 1) {
 				for (i = 0; i < n; i++) {
 					sp = (void *) (i * 0x58 + (int) ai_ProductionGoodsPlans);
 					if (*(int *) sp == (int) ((ENTITY_SLOT*) entityRecord)->f_1bc) {

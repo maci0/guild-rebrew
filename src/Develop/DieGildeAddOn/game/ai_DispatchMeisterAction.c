@@ -44,7 +44,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 	int v;
 	unsigned short id;
 
-	if (actionCtx[0] == 0x28) {
+	if (0x28 == actionCtx[0]) {
 		base = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x71);
 		if (actionCtx[5] > 1 && actionCtx[7] == 0) {
 			n = actionCtx[8] + actionCtx[6] % actionCtx[5] + actionCtx[6] / actionCtx[5];

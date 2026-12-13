@@ -158,7 +158,10 @@ void he_RunTaschendieb(int event)
 		return;
 	case 0:
 		if (v14 != 0 && *(int*) (*(int*) ((char*) v14 + 0x184) + 0x128) == 0) {
-			v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac + v17 * 4));
+			{
+				int targetId = *(int*) (event + 0xac + v17 * 4);
+				v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, targetId);
+			}
 			i = 0;
 			v13[0] = 10;
 			v13[1] = 5;

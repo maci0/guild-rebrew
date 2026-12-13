@@ -95,7 +95,7 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	for (v = 0; v < m->nverts; v++) {
 		cnt = list[0];
 		total += cnt;
-		if (cnt > 0) {
+		if (cnt >= 1) {
 			for (i = 1; i < cnt; i++) {
 				entry = list[i];
 				if (!(entry & 0x40000000)) {

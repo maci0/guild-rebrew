@@ -76,11 +76,11 @@ void d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int 
 				unsigned char* out;
 				i = 1;
 				ym = yy & mask;
-				out = base + (yy + 1) * w + xx;
+				f3 = (base[((ym + step) & mask) * w + xx] - base[((ym - step) & mask) * w + xx]);
 				y2 = (yy + step) & mask;
 				f1 = base[ym * w + xx];
 				f2 = base[y2 * w + xx];
-				f3 = (base[((ym + step) & mask) * w + xx] - base[((ym - step) & mask) * w + xx]);
+				out = base + (yy + 1) * w + xx;
 				f4 = (base[((y2 + step) & mask) * w + xx] - base[((y2 - step) & mask) * w + xx]);
 				t = inv;
 				j = yy + 1;

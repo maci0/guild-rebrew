@@ -133,8 +133,8 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 								}
 								cm_SendSellObjekt(-1, obj->entity_id.s32, sub->type.u16, amount, gm_ActiveTownIndex, 0);
 								remaining -= amount * div;
-								total += amount * div;
 								written += amount * div;
+								total += amount * div;
 								if (amount * div != 0) {
 									found = 0;
 								}
