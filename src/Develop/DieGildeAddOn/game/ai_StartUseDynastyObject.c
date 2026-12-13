@@ -94,8 +94,7 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 			if (*(int*) ((char*) o + 0xac) == *(int*) (e + 4)) {
 				rec = gm_LookupEntityRecordById(*(int*) ((char*) o + 0xb0));
 				if (rec == 0) {
-					result = 0;
-					goto done;
+					return 0;
 				}
 				slots[0].id = 0x167;
 				slots[1].id = 0;
@@ -138,13 +137,12 @@ build:
 			b.a = *(int*) (e + 4);
 			b.b = 1;
 			r = ai_SelectBestMethod(type, *(unsigned short*) e, 2, &a, &b);
+			result = r;
 			if (r == 0) {
-				result = 0;
 				goto done;
 			}
 			*out1 = a;
 			*out2 = b;
-			result = r;
 			goto done;
 		}
 	}
@@ -187,13 +185,12 @@ build:
 	b.d = 0x20;
 	if (slots[r].id == 0x170) {
 		r = ai_SelectBestMethod(type, *(unsigned short*) e, 3, &a, &b);
+		result = r;
 		if (r == 0) {
-			result = 0;
 			goto done;
 		}
 		*out1 = a;
 		*out2 = b;
-		result = r;
 		goto done;
 	}
 	*out1 = a;
