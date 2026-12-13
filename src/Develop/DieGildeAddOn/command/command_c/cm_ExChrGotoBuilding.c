@@ -67,8 +67,8 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	BUILDING_RECORD* C;
 	int row;
 	int col;
-	BUILDING_RECORD* B;
 	float height;
+	BUILDING_RECORD* B;
 	float pos[4];
 	int saved;
 	BUILDING_RECORD* A;
@@ -79,7 +79,6 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 	OBJECT_INSTANCE* q;
 	char* r;
 	char* m;
-	char* name;
 	int k;
 
 	C = 0;
@@ -113,8 +112,8 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 		if (((CH_CHARACTER_RECORD*) o)->f_30 != -1) {
 			q = (OBJECT_INSTANCE*) gm_QueryEntities(C->f_5d.s32, 1, 1, ((CH_CHARACTER_RECORD*) o)->f_30);
 			if (q != 0 && q->type.u16 != 0xfd) {
-				name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
-				sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(name + 1));
+				m = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
+				sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(m + 1));
 				q = (OBJECT_INSTANCE*) gm_QueryEntities(C->f_5d.s32, 1, 0, 0xfd);
 				k = init_AllocateGebaeudeSceneSlot((char*) C);
 				if (k >= 0 && q != 0) {
@@ -167,8 +166,8 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				}
 				*(float*) (r + 0x180) = pos[0];
 				*(float*) (r + 0x184) = pos[1];
-				*(float*) (r + 0x188) = pos[2];
 				r[0x17c] = 1;
+				*(float*) (r + 0x188) = pos[2];
 			}
 		}
 	}
@@ -199,7 +198,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				goto after;
 			}
 			strcpy(r + 0x70, e + 0x3d);
-			memcpy(r + 0xf0, &str_dummy_TUER, 11);
+			*(TLBLK11*) (r + 0xf0) = str_dummy_TUER;
 			if (C == 0) {
 				goto after;
 			}
@@ -223,8 +222,9 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 after:
 	if (gm_CheckEntityType((char*) B) == 0) {
 		d3_SelectSceneContext(0, 1);
-		if (e[0x1d] != 0) {
-			u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
+		m = e + 0x1d;
+		if (*m != 0) {
+			u = d3_FindSceneObject(0, 0x100, 0, m);
 		}
 		else if (B->f_61.s32 != 0) {
 			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
@@ -317,7 +317,11 @@ after:
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, -1);
 			if (r != 0) {
 				strcpy(r + 0x70, e + 0x3d);
-				memcpy(r + 0xf0, &str_dummy_TRANSPORTER, 18);
+				((TLBLK18*) (r + 0xf0))->a = str_dummy_TRANSPORTER.a;
+				((TLBLK18*) (r + 0xf0))->b = str_dummy_TRANSPORTER.b;
+				((TLBLK18*) (r + 0xf0))->c = str_dummy_TRANSPORTER.c;
+				((TLBLK18*) (r + 0xf0))->d = str_dummy_TRANSPORTER.d;
+				((TLBLK18*) (r + 0xf0))->e = str_dummy_TRANSPORTER.e;
 			}
 			ch_CreateAction(o, 0x38, 1);
 		}
@@ -357,8 +361,8 @@ after:
 		}
 		else {
 			k = init_EnsureObjektSceneContext((char*) q);
-			name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
-			sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(name + 1));
+			m = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
+			sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(m + 1));
 			if (C != 0) {
 				r = ch_UseGate(o, str_dummy_EINGANG, buf, k, C->entity_id.s32, q->entity_id.s32);
 				if (r != 0) {

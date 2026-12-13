@@ -20,32 +20,43 @@ int gm_HandleCourtshipCommand(int entity, int* command)
 	ENTITY_SLOT* p;
 	int r;
 
-	if (*command == 3 || *command == 1) {
-		if (*(int*) (entity + 0x5c) != -1) {
-			s = gm_LookupEntityRecordById(*(int*) (entity + 0x5c));
-			if (s == 0) {
-				return 1;
-			}
-			if (s->health.c != 0 && s->entity_state.c != 0x0f) {
-				return 1;
-			}
+	switch (*command) {
+	case 3:
+	case 1:
+		if (*(int*) (entity + 0x5c) == -1) {
+			goto courtship_mid;
 		}
+		s = gm_LookupEntityRecordById(*(int*) (entity + 0x5c));
+		if (s == 0) {
+			goto courtship_fail;
+		}
+		if (s->health.c == 0) {
+			goto courtship_mid;
+		}
+		if (s->entity_state.c == 0x0f) {
+		}
+		else {
+			goto courtship_fail;
+		}
+	courtship_mid:
 		r = 2;
 		if (*command == 3) {
 			r = d2_RunCourtshipDialog(entity, command) | 2;
 		}
 		else if (*command == 1 && *(char*) (entity + 2) == 6) {
 			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
-				if (e->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) &gm_EntityIdField)) {
+				if (e->f_ac.s32 == ((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 135]) {
 					p = gm_LookupEntityRecordById(e->f_b0);
 					io_FormatTextBuffer((char*) command + 0x14, 0x1ce2, p->entity_index.u16);
 					return r;
 				}
-				r = 2;
 			}
 			io_FormatTextBuffer((char*) command + 0x14, (int) str_fmt_s, 0x1ce1);
 		}
 		return r;
+	default:
+		break;
 	}
+courtship_fail:
 	return 1;
 }
