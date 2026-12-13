@@ -75,13 +75,11 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 			vec[1] = state->f_4 - vec[1];
 			vec[2] = state->f_8 - vec[2];
 			d3_SetNodePosition((char*) state->f_98, (int*) vec);
-			t0 = *(float*) ADDR_662D40;
-			t1 = *(float*) ADDR_662D44;
 			pos[2] = *(float*) ADDR_662D48;
 			factor = *(float*) ADDR_665F40;
 			factor *= f;
-			pos[0] = *(float*) ADDR_665F28 + factor * t0;
-			pos[1] = *(float*) ADDR_665F2C + factor * t1;
+			pos[0] = *(float*) ADDR_665F28 + factor * *(float*) ADDR_662D40;
+			pos[1] = *(float*) ADDR_665F2C + factor * *(float*) ADDR_662D44;
 			pos[2] = *(float*) ADDR_665F30 + factor * pos[2];
 			d3_SetNodePosition((char*) state->f_9c, (int*) pos);
 		}
@@ -99,27 +97,25 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 		}
 		else {
 			f = (float) (*(unsigned int*) ADDR_6B7FAC - start) / *(float*) ADDR_665F3C;
-			f = 1.0f - f;
 			vec[0] = state->f_24;
 			vec[2] = state->f_2c;
 			vec[1] = 0.0f;
+			f = 1.0f - f;
 			d3_NormalizeVector(vec);
 			factor = *(float*) ADDR_665F40;
 			factor *= f;
-			vec[1] *= factor;
 			vec[0] *= factor;
+			vec[1] *= factor;
 			vec[2] *= factor;
 			vec[0] = state->f_0 - vec[0];
 			vec[1] = state->f_4 - vec[1];
 			vec[2] = state->f_8 - vec[2];
 			d3_SetNodePosition((char*) state->f_98, (int*) vec);
-			t0 = *(float*) ADDR_662D40;
-			t1 = *(float*) ADDR_662D44;
 			pos[2] = *(float*) ADDR_662D48;
 			factor = *(float*) ADDR_665F40;
 			factor *= f;
-			pos[0] = *(float*) ADDR_665F28 + factor * t0;
-			pos[1] = *(float*) ADDR_665F2C + factor * t1;
+			pos[0] = *(float*) ADDR_665F28 + factor * *(float*) ADDR_662D40;
+			pos[1] = *(float*) ADDR_665F2C + factor * *(float*) ADDR_662D44;
 			pos[2] = *(float*) ADDR_665F30 + factor * pos[2];
 			d3_SetNodePosition((char*) state->f_9c, (int*) pos);
 		}
