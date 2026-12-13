@@ -31,7 +31,6 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 	int x;
 	int r;
 	int g;
-	int bl;
 	unsigned int key;
 	int index;
 	int dr;
@@ -113,10 +112,10 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 			for (x = width; x > 0; x--) {
 				r = clamp_mid[input[0] + ((up[0] + 8) >> 4)];
 				g = clamp_mid[input[1] + ((up[1] + 8) >> 4)];
-				bl = clamp_mid[input[2] + ((up[2] + 8) >> 4)];
-				key = (((r & 248) << 5) | (g & 248)) << 2 | (bl >> 3);
+				size = clamp_mid[input[2] + ((up[2] + 8) >> 4)];
+				key = (((r & 248) << 5) | (g & 248)) << 2 | (size >> 3);
 				if (cache[key] < 0) {
-					cache[key] = d3_FindNearestPaletteColor(r, g, bl);
+					cache[key] = d3_FindNearestPaletteColor(r, g, size);
 				}
 				down -= 3;
 				up += 3;
@@ -126,8 +125,8 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				dr = (error + 256)[r];
 				g -= d3_OctreePalette[1][index];
 				dg = (error + 256)[g];
-				bl -= d3_OctreePalette[2][index];
-				db = (error + 256)[bl];
+				size -= d3_OctreePalette[2][index];
+				db = (error + 256)[size];
 				entries = dr + dr;
 				down[0] = dr;
 				dr += entries;

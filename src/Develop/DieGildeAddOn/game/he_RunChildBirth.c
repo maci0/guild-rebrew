@@ -54,9 +54,9 @@ void he_RunChildBirth(char* action)
 				msg[8] = 7;
 				msg[0x26] = 0x20;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_14 = -1;
-				msg[0x30] = 2;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_20 = gm_GameTimeSliceDword;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_24.s16 = gm_GameTimeTailWord;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_20 = gm_GameTimeSliceDword;
+				msg[0x30] = 2;
 				gm_AddTime(msg + 0x18, 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(msg);
 			}

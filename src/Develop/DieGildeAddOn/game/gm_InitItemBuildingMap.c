@@ -26,7 +26,6 @@ void gm_InitItemBuildingMap(void)
 	int key;
 	int key2;
 	int base;
-	int count;
 	int idx;
 	unsigned short id;
 	unsigned short* ids;
@@ -72,14 +71,14 @@ void gm_InitItemBuildingMap(void)
 			idx = id & 0x7fff;
 			base = KIND_BUILDING[(unsigned char) g_item_def_table[idx * ITEM_STRIDE + 0x21]];
 			key2 = ((unsigned char*) g_entity_type_table + base * BUILDING_STRIDE)[0];
-			count = 0;
+			key = 0;
 			if (base < BUILDING_COUNT) {
 				for (j = base, q = (unsigned char*) g_entity_type_table + base * BUILDING_STRIDE;
 					 j < BUILDING_COUNT && q[0] == key2;
-					 count++, j++, q += BUILDING_STRIDE)
+					 key++, j++, q += BUILDING_STRIDE)
 					;
 			}
-			base += count * pos / run;
+			base += key * pos / run;
 			if (base < ITEM_BEST[idx]) {
 				ITEM_BEST[idx] = base;
 			}

@@ -39,6 +39,7 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 	int v28;
 	unsigned int* v7;
 	int v13;
+	int rowOfs;
 	unsigned int v8;
 	char v6;
 
@@ -98,7 +99,7 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 	((SHP_SHAPE_HEADER*) v7)->f_4.s16 = v16;
 	((SHP_SHAPE_HEADER*) v7)->f_a.s16 = (short) v10;
 	((SHP_SHAPE_HEADER*) v7)->f_14.s16 = (short) v10;
-	v13 = 0;
+	rowOfs = 0;
 	((SHP_SHAPE_HEADER*) v7)->f_6.s16 = (short) v8;
 	((SHP_SHAPE_HEADER*) v7)->f_8.s16 = (unsigned short) v26;
 	((SHP_SHAPE_HEADER*) v7)->f_e.s16 = v16;
@@ -109,29 +110,29 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 			v19 = width;
 			if ((int) width > 0) {
 				do {
-					v8 = (unsigned int) *(unsigned char*) (v13 + a4) * 4;
+					v8 = (unsigned int) *(unsigned char*) (rowOfs + a4) * 4;
 					if ((unsigned char) SHP_PALETTE[v8 + 0] == SHP_KEY_RGB.r &&
 						(unsigned char) SHP_PALETTE[v8 + 1] ==
 							(unsigned char) *(unsigned short*) ((char*) &SHP_KEY_RGB + 1) &&
 						(unsigned char) SHP_PALETTE[v8 + 2] ==
 							(unsigned char) (*(unsigned short*) ((char*) &SHP_KEY_RGB + 1) >> 8)) {
-						*(char*) (v13 + a4) = 0;
+						*(char*) (rowOfs + a4) = 0;
 					}
 					v19 -= 1;
 				} while (v19);
 			}
-			v13 += 1;
-		} while (v13 < (int) height);
+			rowOfs += 1;
+		} while (rowOfs < (int) height);
 	}
 	v19 = 0;
 	if ((int) height > 0) {
-		v13 = a1 * SHP_PITCH(stride) + a0;
-		v13 += a4;
+		rowOfs = a1 * SHP_PITCH(stride) + a0;
+		rowOfs += a4;
 		do {
 			v18 = 0;
 			if ((int) width > 0) {
 				do {
-					v6 = *(char*) (v13 + v18);
+					v6 = *(char*) (rowOfs + v18);
 					if ((unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 0] ==
 						*(unsigned char*) SHP_MARKER_B_ADDR) {
 						v12 = *(unsigned short*) (SHP_MARKER_B_ADDR + 1);
@@ -140,7 +141,7 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 								(unsigned char) *(unsigned char*) ((char*) &v12 + 1)) {
 							v16 = v18;
 							v26 = v19;
-							*(char*) (v13 + v18) = 0;
+							*(char*) (rowOfs + v18) = 0;
 						}
 					}
 					if ((unsigned char) SHP_PALETTE[(unsigned char) v6 * 4 + 0] ==
@@ -151,14 +152,14 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 								(unsigned char) *(unsigned char*) ((char*) &v12 + 1)) {
 							v25 = v18;
 							v24 = v19;
-							*(char*) (v13 + v18) = 0;
+							*(char*) (rowOfs + v18) = 0;
 						}
 					}
 					v18 += 1;
 				} while ((int) v18 < (int) width);
 			}
 			v19 += 1;
-			v13 += SHP_PITCH(stride);
+			rowOfs += SHP_PITCH(stride);
 		} while ((int) v19 < (int) height);
 	}
 	((SHP_SHAPE_HEADER*) v7)->f_16.s16 = v16;
@@ -170,7 +171,7 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 	if (((SHP_SHAPE_HEADER*) v7)->f_a.u16 > 0) {
 		v10 = a1 * SHP_PITCH(stride);
 		v9 = (char*) (v10 + a0 + a4);
-		v13 = v10;
+		rowOfs = v10;
 		do {
 			v16 = 0;
 			v1 = (int*) (*v7 + (int) v7);
@@ -188,10 +189,10 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 						*v14 = *v14 + 1;
 						v6 = *(char*) (v9 + v10);
 					}
-					while ((v6 = *(char*) (v14[1] + v13 + v10 + a0 + a4)) &&
+					while ((v6 = *(char*) (v14[1] + rowOfs + v10 + a0 + a4)) &&
 						   (unsigned int) (v14[1] + v10) < (unsigned int) ((SHP_SHAPE_HEADER*) v7)->f_6.u16) {
 						v14[1] += 1;
-						v6 = *(char*) (v14[1] + v13 + v10 + a0 + a4);
+						v6 = *(char*) (v14[1] + rowOfs + v10 + a0 + a4);
 					}
 					memcpy(&v14[2], (char*) (v9 + v10), v14[1]);
 					if ((unsigned int) v14[1] > 0) {
@@ -209,7 +210,7 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 					v10 += 1;
 				} while (v10 < (int) (((SHP_SHAPE_HEADER*) v7)->f_6.u16));
 			}
-			v13 += SHP_PITCH(stride);
+			rowOfs += SHP_PITCH(stride);
 			v9 += SHP_PITCH(stride);
 			*v1 = v16;
 			v26 += 1;

@@ -88,7 +88,14 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 				}
 				dice[i] = val;
 			}
-		} else if (mode == 1) {
+		} else if (mode != 1) {
+			int idx = gm_RandomMod(3);
+			val = dice[idx] + tier;
+			if (val > 6) {
+				val = 6;
+			}
+			dice[idx] = val;
+		} else {
 			int minIdx;
 			val = 6;
 			minIdx = -1;
@@ -106,13 +113,6 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 				val = 6;
 			}
 			dice[minIdx] = val;
-		} else {
-			int idx = gm_RandomMod(3);
-			val = dice[idx] + tier;
-			if (val > 6) {
-				val = 6;
-			}
-			dice[idx] = val;
 		}
 	} else {
 		float r2;
@@ -151,7 +151,7 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		}
 		tab = ((float (*)[6]) 0x6641e8)[skillTier];
 		for (i = 0; i < 6; i++) {
-			if (r2 <= tab[i]) {
+			if (tab[i] >= r2) {
 				val = off + i + 1;
 				if (val < 6) {
 					if (val <= 1) {

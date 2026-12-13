@@ -61,10 +61,10 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 			x = d2_ClipLeft;
 			w = ((float) image->f_2.u16 - ox);
 		}
-		if (y < d2_ClipTop) {
+		if (y <= d2_ClipTop - 1) {
 			oy = (d2_ClipTop - y);
-			y = d2_ClipTop;
 			h = ((float) image->f_6.u16 - oy);
+			y = d2_ClipTop;
 		}
 		if ((float) w * scale + (float) x > (float) d2_ClipRight)
 			w = d2_ClipRight - x;

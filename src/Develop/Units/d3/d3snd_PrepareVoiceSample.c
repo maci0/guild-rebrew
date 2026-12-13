@@ -77,7 +77,7 @@ int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation)
 		}
 		sprintf(buf, str_s_s_2, text, num);
 		res = sb_IsSampleType2(bank, buf);
-		if (variation >= 0 && res == 0) {
+		if (res == 0 && variation >= 0) {
 			sprintf(tmp, str_fmt_02i, variation);
 			strcat(num, tmp);
 		}

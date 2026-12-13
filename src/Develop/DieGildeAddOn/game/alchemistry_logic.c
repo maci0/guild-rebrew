@@ -510,7 +510,10 @@ ret_false:
 	/* The client re-registers the slot with the building it belongs to and then
 	 * releases the query record; the server reference has neither the query nor
 	 * the two calls, and its body is 80 bytes shorter. */
-	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
+	{
+		int building_ref = *(int*) ((char*) dynamic + 0x5d);
+		query_result = (int*) gm_ff_Objekt(building_ref, 1, 0, 0x24b);
+	}
 	init_SpawnBuildingCharacter(*(int*) (slot + 4), *(int*) ((char*) dynamic + 1),
 	             query_result != 0 ? *(int*) ((char*) query_result + 2) : -1, 0, 0);
 	ch_AssignHeadIcon((unsigned short*) slot);

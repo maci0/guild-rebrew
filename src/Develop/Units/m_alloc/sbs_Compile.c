@@ -139,8 +139,8 @@ int sbs_Compile(char* name)
 									do {
 										*(char*) (*(int*) (p + 4) + i) = sbs_GetAudioFormat(child);
 										if (*(char*) (*(int*) (p + 4) + i) != 0) {
-											*(int*) (*(int*) (p + 4) + i + 4) = *(int*) (child + 0x100);
 											*(int*) (*(int*) (p + 4) + i + 8) = root + *(int*) p * 12 + sum + offset;
+											*(int*) (*(int*) (p + 4) + i + 4) = *(int*) (child + 0x100);
 											sum += *(int*) (child + 0x100);
 											strcpy(buf, child);
 											if ((m = strstr(buf, str_pct_lang)) != 0) {

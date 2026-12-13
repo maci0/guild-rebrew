@@ -78,7 +78,10 @@ void ch_ExecuteTurn90(char* task)
 			stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
 			frame = *(char**) (stream + 0x15c) + *(int*) (stream + 0x148) * 0xc0;
 			dir.v[2] = *(float*) (frame - 0x8c);
-			dir.v[1] = *(float*) (frame - 0x90);
+			{
+				float dir_y = *(float*) (frame - 0x90);
+				dir.v[1] = dir_y;
+			}
 			dir.v[0] = *(float*) (frame - 0x94);
 			memset(&flags, 0, sizeof(flags));
 			type = *(int*) (frame - 0xc0) - 0x1e;

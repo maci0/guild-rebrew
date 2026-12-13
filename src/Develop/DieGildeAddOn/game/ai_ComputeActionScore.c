@@ -90,10 +90,10 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 			}
 		} else {
 			contribution = *(float*) (t + 0x44);
-			if (*(unsigned char*) (t + 0x40) == *(unsigned char*) (s + 0x130)) {
-				contribution = contribution / v10;
-			} else {
+			if (*(unsigned char*) (t + 0x40) != *(unsigned char*) (s + 0x130)) {
 				contribution = contribution / v8;
+			} else {
+				contribution = contribution / v10;
 			}
 			contribution = contribution * *(float*) (s + (*(unsigned char*) (t + 0x40) + 0xc) * 0xc);
 		}

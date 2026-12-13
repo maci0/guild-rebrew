@@ -74,9 +74,9 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						keys[0] = action->f_ec;
 						keys[1] = 0;
 						scale = (float) (unsigned int) gm_GameTicks - (float) keys[0];
-						level = tp_ch_PathGrid;
-						ret = 1;
 						keys[2] = gm_GetGameSpeedSetting();
+						ret = 1;
+						level = tp_ch_PathGrid;
 						action->f_ec = gm_GameTicks;
 						scale = ((float) (unsigned int) keys[2] * 0.25f + 0.5f) * scale;
 						d3_NormalizeVector(dir);

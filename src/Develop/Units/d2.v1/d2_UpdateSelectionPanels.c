@@ -237,9 +237,9 @@ snapshot:
 	*(char**) ADDR_774780 = selected;
 	if ((item != 0 || record != 0) && d2_InfoPanelFormId == -1) {
 		*(u8**) ADDR_77477C = (u8*) kind;
-		*(char**) ADDR_774648 = *(char* volatile*) &d3_FocusedEntityObject;
-		*(char**) ADDR_774778 = d2_VisitedBuilding;
 		*(char**) ADDR_774784 = record;
+		*(char**) ADDR_774778 = d2_VisitedBuilding;
+		*(char**) ADDR_774648 = *(char* volatile*) &d3_FocusedEntityObject;
 		if (item != 0) {
 			*(char**) ADDR_774648 = *(char* volatile*) &d3_FocusedEntityObject;
 			*(unsigned short**) ADDR_774788 = item;

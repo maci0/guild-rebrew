@@ -28,7 +28,6 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 	int best;
 	int i;
 	int r;
-	int lower;
 	int upper;
 	int chosen;
 	float value;
@@ -128,17 +127,17 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 		else {
 			value = 1600.0f;
 		}
-		lower = value;
-		if (lower > strength) {
+		count = value;
+		if (count > strength) {
 			return 0;
 		}
 		upper = strength;
-		if (strength >= lower + 320000) {
-			upper = lower + 320000;
+		if (strength >= count + 320000) {
+			upper = count + 320000;
 		}
 		out2->kind = 0x12;
 		out2->f1 = 0;
-		chosen = (gm_RandomFloat01() * (upper - lower) + lower);
+		chosen = (gm_RandomFloat01() * (upper - count) + count);
 		out2->f2 = chosen;
 		out2->f4 =
 			((float) (unsigned int) chosen * 500.0f /
@@ -156,11 +155,11 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 	if (!(value > 3200.0f)) {
 		value = 3200.0f;
 	}
-	lower = value;
+	count = value;
 	value = ((float) strength * 0.15f < 160000.0f) ? (float) strength * 0.15f : 160000.0f;
 	out2->kind = 0x12;
 	out2->f1 = 0;
-	chosen = (gm_RandomFloat01() * ((int) value - lower) + lower);
+	chosen = (gm_RandomFloat01() * ((int) value - count) + count);
 	out2->f2 = chosen;
 	out2->f4 =
 		((float) (unsigned int) chosen * 500.0f /

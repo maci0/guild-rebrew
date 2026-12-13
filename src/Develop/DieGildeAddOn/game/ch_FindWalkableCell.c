@@ -59,9 +59,9 @@ char ch_FindWalkableCell(char* map, float* from, float* to, int x, int y, int* o
 	} else {
 		d3_GridPointToWorld(map, x, y, pb);
 	}
-	pa[1] = from[1];
-	pa[0] = from[0];
 	pa[2] = from[2];
+	pa[0] = from[0];
+	pa[1] = from[1];
 	*outX = -1;
 	*outY = -1;
 

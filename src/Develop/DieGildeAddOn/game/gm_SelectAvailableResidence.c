@@ -43,8 +43,8 @@ char* gm_SelectAvailableResidence(int unused, int nearEntity)
 				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && e->f_61.s32 != 0) {
 					d3_TransformPoint(e->f_61.s32, e->f_61.s32 + 0x4c, p1);
 					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, p2);
-					p1[0] = p1[0] - p2[0];
 					p1[1] = p1[1] - p2[1];
+					p1[0] = p1[0] - p2[0];
 					p1[2] = p1[2] - p2[2];
 					d = sqrt(p1[0] * p1[0] + p1[1] * p1[1] + p1[2] * p1[2]);
 					if (d < bestd) {
