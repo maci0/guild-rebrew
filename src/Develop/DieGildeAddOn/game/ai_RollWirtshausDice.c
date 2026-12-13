@@ -9,26 +9,32 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 	unsigned char* dice;
 	unsigned char* diceCount;
 	unsigned char skillTier;
+	int off;
+	float* tab;
+	float* p;
 	int mode;
 	int i;
+	int tier;
 	int n0;
 	int n1;
 	int n2;
-	int tier;
 	int sum;
-	int off;
 	int val;
 	float skill;
+	float r1;
+	float r2;
 
 	if (playerEntity == *(char**) (gameContext + 0xc)) {
 		dice = (unsigned char*) (gameContext + 0x18);
 		diceCount = (unsigned char*) (gameContext + 0x10);
-	} else if (playerEntity == *(char**) (gameContext + 0x30)) {
+	}
+	else if (playerEntity == *(char**) (gameContext + 0x30)) {
 		dice = (unsigned char*) (gameContext + 0x3c);
 		diceCount = (unsigned char*) (gameContext + 0x34);
-	} else {
-		dice = (unsigned char*) playerEntity;
-		diceCount = (unsigned char*) playerEntity;
+	}
+	else {
+		dice = *(unsigned char* volatile*) &playerEntity;
+		diceCount = *(unsigned char* volatile*) &playerEntity;
 	}
 	skill = gm_GetEntitySkill(playerEntity, 2);
 	skillTier = ((int) (skill * 100.0f) / 20);
@@ -36,40 +42,53 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		skillTier = 4;
 	}
 	if (initialRoll != 0) {
-		float r1;
-		float* tab;
 		mode = gm_RandomMod(3);
 		*diceCount = 3;
 		if (skill > 0.8888f) {
 			tier = (gm_RandomMod(0x10) == 0) ? 3 : 2;
-		} else if (skill > 0.5555f) {
+		}
+		else if (skill > 0.5555f) {
 			tier = (gm_RandomMod(0x10) == 0) ? 2 : 1;
-		} else if (skill > 0.3333f) {
+		}
+		else if (skill > 0.3333f) {
 			tier = (gm_RandomMod(4) == 0) ? 1 : 0;
-		} else {
+		}
+		else {
 			tier = (gm_RandomMod(8) == 0) ? 1 : 0;
 		}
 		r1 = gm_RandomFloat01();
-		tab = ((float (*)[6]) 0x6641e8)[skillTier];
-		for (i = 0; i < 6; i++) {
-			if (r1 <= tab[i]) {
-				n0 = i + 1;
+		i = 0;
+		tab = (float*) 0x6641e8 + skillTier;
+		p = tab;
+		do {
+			i++;
+			if (r1 <= *p) {
+				n0 = i;
 				break;
 			}
-		}
+			p++;
+		} while (i < 6);
 		r1 = gm_RandomFloat01();
-		for (i = 0; i < 6; i++) {
-			if (r1 <= tab[i]) {
+		i = 0;
+		p = tab;
+		while (i < 6) {
+			if (r1 <= *p) {
 				n1 = i + 1;
 				break;
 			}
+			i++;
+			p++;
 		}
 		r1 = gm_RandomFloat01();
-		for (i = 0; i < 6; i++) {
-			if (r1 <= tab[i]) {
+		i = 0;
+		p = tab;
+		while (i < 6) {
+			if (r1 <= *p) {
 				n2 = i + 1;
 				break;
 			}
+			i++;
+			p++;
 		}
 		dice[0] = n0;
 		dice[1] = n1;
@@ -82,13 +101,10 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		}
 		if (mode == 0) {
 			for (i = 0; i < 3 && tier != 0; i++, tier--) {
-				val = dice[i] + 1;
-				if (val > 6) {
-					val = 6;
-				}
-				dice[i] = val;
+				dice[i] = (dice[i] + 1 > 6) ? 6 : dice[i] + 1;
 			}
-		} else if (mode == 1) {
+		}
+		else if (mode == 1) {
 			int minIdx;
 			val = 6;
 			minIdx = -1;
@@ -101,69 +117,70 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 			if (minIdx <= -1) {
 				return;
 			}
-			val = dice[minIdx] + tier;
-			if (val > 6) {
-				val = 6;
-			}
-			dice[minIdx] = val;
-		} else {
-			int idx = gm_RandomMod(3);
-			val = dice[idx] + tier;
-			if (val > 6) {
-				val = 6;
-			}
-			dice[idx] = val;
+			dice[minIdx] = (dice[minIdx] + tier > 6) ? 6 : dice[minIdx] + tier;
 		}
-	} else {
-		float r2;
-		float* tab;
+		else {
+			int idx = gm_RandomMod(3);
+			dice[idx] = (dice[idx] + tier > 6) ? 6 : dice[idx] + tier;
+		}
+	}
+	else {
 		unsigned char die;
 		skill = gm_GetEntitySkill(playerEntity, 0);
 		r2 = gm_RandomFloat01();
-		sum = 0;
-		for (i = 0; i < *diceCount; i++) {
+		for (i = 0, sum = 0; i < *diceCount; i++) {
 			sum += dice[i];
 		}
 		if (skill > 0.66) {
 			if (sum > 12) {
 				off = -1;
-			} else if (sum < 6) {
-				off = 1;
-			} else {
-				off = gm_RandomMod(3) - 1;
 			}
-		} else if (skill > 0.44) {
-			if (sum > 13) {
-				off = -1;
-			} else if (sum < 5) {
+			else if (sum < 6) {
 				off = 1;
-			} else {
-				off = gm_RandomMod(3) - 1;
 			}
-		} else {
-			if (sum > 14) {
-				off = -1;
-			} else if (sum < 4) {
-				off = 1;
-			} else {
+			else {
 				off = gm_RandomMod(3) - 1;
 			}
 		}
-		tab = ((float (*)[6]) 0x6641e8)[skillTier];
-		for (i = 0; i < 6; i++) {
-			if (r2 <= tab[i]) {
+		else if (skill > 0.44) {
+			if (sum > 13) {
+				off = -1;
+			}
+			else if (sum < 5) {
+				off = 1;
+			}
+			else {
+				off = gm_RandomMod(3) - 1;
+			}
+		}
+		else {
+			if (sum > 14) {
+				off = -1;
+			}
+			else if (sum < 4) {
+				off = 1;
+			}
+			else {
+				off = gm_RandomMod(3) - 1;
+			}
+		}
+		i = 0;
+		tab = (float*) 0x6641e8 + skillTier;
+		p = tab;
+		while (i < 6) {
+			if (r2 <= *p) {
 				val = off + i + 1;
-				if (val < 6) {
-					if (val <= 1) {
-						val = 1;
-					}
-				}
 				if (val >= 6) {
 					val = 6;
+				}
+				if (val <= 1) {
+					val = 1;
 				}
 				die = val;
 				break;
 			}
+			i++;
+			p++;
 		}
 		dice[*diceCount] = die;
 		*diceCount = *diceCount + 1;

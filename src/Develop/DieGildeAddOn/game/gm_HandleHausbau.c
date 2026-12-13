@@ -118,10 +118,10 @@ void gm_HandleHausbau(char* a0)
 	int v31;
 	int v27;
 	unsigned char* v14;
-	int savedContext;
-	float v29;
-	float v21;
 	unsigned char* v15;
+	float v21;
+	float v29;
+	int savedContext;
 	float v17[4];
 	char v20[14];
 	int v36;
@@ -278,7 +278,7 @@ void gm_HandleHausbau(char* a0)
 		v29 = 0.0f;
 		v11 = 0;
 		do {
-			v14 = (unsigned char*) (v11 + (int) lpGebaeudeINST);
+			v14 = (unsigned char*) ((int) lpGebaeudeINST + v11);
 			if (v14 != v15 && *v14 && (v24 = *(int*) (v14 + 0x61)) != 0) {
 				d3_TransformPoint((char*) v24, (char*) (v24 + 0x4c), v17);
 				v17[0] = v17[0] - *(float*) (v16 + 0x40);
@@ -286,8 +286,8 @@ void gm_HandleHausbau(char* a0)
 				v17[2] = v17[2] - *(float*) (v16 + 0x48);
 				v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 				if (v29 < v21 &&
-					d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)) {
-					v13 = v11 + (int) lpGebaeudeINST;
+					d3_FindSceneObject(*(int*) ((int) lpGebaeudeINST + v11 + 0x61), 0x100, 0, ADDR_68149C)) {
+					v13 = (int) lpGebaeudeINST + v11;
 					v21 = v29;
 				}
 			}
@@ -304,23 +304,19 @@ void gm_HandleHausbau(char* a0)
 		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, HAUSBAU_VISITOR, v18);
 		((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = 0;
 		v21 = 0.0f;
-		if (v18[32] > 0) {
-			v11 = 0;
-			do {
-				v8 = v18[v11];
-				v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
-				if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
-					v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
-					if (v24) {
-						evt_CallScriptFunction(v24, 4, v14, v8, HAUSBAU_CALLBACK, buildAction);
-						*(int*) (v24 + 0x104) = 0;
-						*(int*) (v24 + 0xc8c) = 1;
-						evt_RunGfxScript(v24);
-					}
-					((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = ((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] + 1;
+		for (v11 = 0; v11 < v18[32]; v11++) {
+			v8 = v18[v11];
+			v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
+			if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
+				v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
+				if (v24) {
+					evt_CallScriptFunction(v24, 4, v14, v8, HAUSBAU_CALLBACK, buildAction);
+					*(int*) (v24 + 0x104) = 0;
+					*(int*) (v24 + 0xc8c) = 1;
+					evt_RunGfxScript(v24);
 				}
-				v11 += 1;
-			} while (v11 < v18[32]);
+				((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = ((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] + 1;
+			}
 		}
 		*(pos14_7f4c00*) (buildAction + 0x52) = gm_GameTime;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
@@ -351,14 +347,8 @@ void gm_HandleHausbau(char* a0)
 			}
 			d3_DestroyObject(v18[v11]);
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_60 = gm_GameTime.a;
-		*(int*) (buildAction + 0x64) = gm_GameTime.b;
-		*(int*) (buildAction + 0x68) = gm_GameTime.c;
-		((HE_ACTION_RECORD*) buildAction)->f_6c = gm_GameTime.d;
-		((HE_ACTION_RECORD*) buildAction)->f_52 = gm_GameTime.a;
-		*(int*) (buildAction + 0x56) = gm_GameTime.b;
-		*(int*) (buildAction + 0x5a) = gm_GameTime.c;
-		((HE_ACTION_RECORD*) buildAction)->f_5e.u16 = gm_GameTime.d;
+		*(pos14_7f4c00*) (buildAction + 0x60) = gm_GameTime;
+		*(pos14_7f4c00*) (buildAction + 0x52) = gm_GameTime;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) buildAction)->f_70 = ((HE_ACTION_RECORD*) buildAction)->f_70 + 1;
 		((HE_ACTION_RECORD*) buildAction)->f_b4.s32 = 0;
@@ -367,15 +357,13 @@ void gm_HandleHausbau(char* a0)
 
 	case 9:
 		v8 = gm_CalcWorkMinutesBetween((void*) (buildAction + 0x60), (void*) &gm_GameTime);
-		v36 = v8 + ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
+		v36 = v8;
+		v36 += ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
 		if (v36 < ((HE_ACTION_RECORD*) buildAction)->f_c0) {
 			gm_AddTime((void*) (buildAction + 0x52), 0, 0x1e, 0);
 			return;
 		}
-		((HE_ACTION_RECORD*) buildAction)->f_60 = ((HE_ACTION_RECORD*) buildAction)->f_52;
-		*(int*) (buildAction + 0x64) = *(int*) (buildAction + 0x56);
-		*(int*) (buildAction + 0x68) = *(int*) (buildAction + 0x5a);
-		((HE_ACTION_RECORD*) buildAction)->f_6c = ((HE_ACTION_RECORD*) buildAction)->f_5e.u16;
+		*(pos14_7f4c00*) (buildAction + 0x60) = *(pos14_7f4c00*) (buildAction + 0x52);
 		if (!v15) {
 			gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		}
@@ -388,7 +376,7 @@ void gm_HandleHausbau(char* a0)
 			v13 = 0;
 			v11 = 0;
 			do {
-				v14 = (unsigned char*) (v11 + (int) lpGebaeudeINST);
+				v14 = (unsigned char*) ((int) lpGebaeudeINST + v11);
 				if (v14 != v15 && *v14 && (v24 = *(int*) (v14 + 0x61)) != 0) {
 					d3_TransformPoint((char*) v24, (char*) (v24 + 0x4c), v17);
 					v17[0] = v17[0] - *(float*) (v20 + 0);
@@ -396,10 +384,10 @@ void gm_HandleHausbau(char* a0)
 					v17[2] = v17[2] - *(float*) (v20 + 8);
 					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 					if (v29 < v21 &&
-						(v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)
+						(v24 = d3_FindSceneObject(*(int*) ((int) lpGebaeudeINST + v11 + 0x61), 0x100, 0, ADDR_68149C)
 						) != 0) {
-						v21 = v29;
 						v13 = v24;
+						v21 = v29;
 					}
 				}
 				v11 += 0xa9;
@@ -539,7 +527,7 @@ void gm_HandleHausbau(char* a0)
 				}
 				v9 = gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind;
 				if (v9 == 6 || v9 == 5) {
-					v27 = (int) (gm_EntitySlotTable + 4);
+					v27 = (int) &((ENTITY_RECORD*) gm_EntitySlotTable)->entity_id;
 					do {
 						if ((*(char*) (v27 - 2) == 6 || *(char*) (v27 - 2) == 7) &&
 							*(int*) v27 !=
@@ -564,7 +552,7 @@ void gm_HandleHausbau(char* a0)
 							);
 						}
 						v27 += sizeof(ENTITY_RECORD);
-					} while (v27 < (int) (gm_EntitySlotTable + 0x65404));
+					} while (v27 < (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[960].entity_id);
 				}
 				for (v11 = 0; v11 < 31; v11++) {
 					((int*) v19)[v11] = 0;
@@ -573,10 +561,10 @@ void gm_HandleHausbau(char* a0)
 			}
 			v9 = *v15;
 			if (v9 >= 4 && v9 <= 7) {
-				v27 = (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].unk_170;
-				v8 = *(int*) v27;
-				if (!v8 || *(unsigned char*) v8 > v9) {
-					*(int*) v27 = (int) v15;
+				if (!((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].unk_170 ||
+					*(unsigned char*) ((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]
+							.unk_170 <= v9) {
+					((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].unk_170 = (int) v15;
 				}
 			}
 			sim_PriorityUpdate(

@@ -116,24 +116,28 @@ void he_RunUmlandPatrol(char* obj)
 					goto not_found;
 				}
 			}
-			if (gm_RandomMod(2) != 0 && ((HE_ACTION_RECORD*) obj)->house != ((HE_ACTION_RECORD*) found)->house) {
-				i = ((HE_ACTION_RECORD*) found)->house;
-				idx = ((HE_ACTION_RECORD*) obj)->house;
+			if (gm_RandomMod(2) != 0 && ((HE_ACTION_RECORD*) found)->house != ((HE_ACTION_RECORD*) obj)->house) {
+				unsigned short foundHouse;
+				unsigned short objHouse;
+				foundHouse = ((HE_ACTION_RECORD*) found)->house;
+				objHouse = ((HE_ACTION_RECORD*) obj)->house;
 				memset(msg, 0, sizeof(msg));
+				idx = *(unsigned short*) 0x774970;
+				i = foundHouse;
 				msg[8] = 3;
 				msg[0x26] = 0xa2;
-				((CM_CUTSCENE_PACKET_03*) msg)->f_c =
-					*(int*) ((unsigned int) *(unsigned short*) 0x774970 * 0x21c + 0x7f4ca4);
 				((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
 				msg[0x30] = 2;
 				msg[0x7c] = 4;
+				((CM_CUTSCENE_PACKET_03*) msg)->f_c = *(int*) ((unsigned int) idx * 0x21c + 0x7f4ca4);
+				idx = objHouse;
 				((CM_CUTSCENE_PACKET_03*) msg)->f_34 = *(int*) ((unsigned int) idx * 0x21c + 0x7f4ca4);
 				((CM_CUTSCENE_PACKET_03*) msg)->f_38 = *(int*) ((unsigned int) i * 0x21c + 0x7f4ca4);
 				for (idx = 0; idx < 0x10; idx++) {
 					*(int*) (msg + 0xc0 + idx * 4) = -1;
 					*(int*) (msg + 0x80 + idx * 4) = -1;
 				}
-				for (i = 0, idx = 0; i < 8; i++) {
+				for (idx = 0, i = 0; i < 8; i++) {
 					if (idx >= 6) {
 						break;
 					}
@@ -142,7 +146,7 @@ void he_RunUmlandPatrol(char* obj)
 						idx++;
 					}
 				}
-				for (i = 0, idx = 0; i < 6; i++) {
+				for (idx = 0, i = 0; i < 6; i++) {
 					if (idx >= 6) {
 						break;
 					}
@@ -151,12 +155,12 @@ void he_RunUmlandPatrol(char* obj)
 						idx++;
 					}
 				}
-				*(pos14_7f4c00*) (msg + 0x18) = gm_GameTime;
+				((CM_CUTSCENE_PACKET_03*) msg)->f_10c = ((HE_ACTION_RECORD*) obj)->f_cc.s32;
 				((CM_CUTSCENE_PACKET_03*) msg)->f_100 = -1;
 				((CM_CUTSCENE_PACKET_03*) msg)->f_104 = -1;
 				((CM_CUTSCENE_PACKET_03*) msg)->f_108 = -1;
-				((CM_CUTSCENE_PACKET_03*) msg)->f_10c = ((HE_ACTION_RECORD*) obj)->f_cc.s32;
-				gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0x1e, 0, 0);
+				*(pos14_7f4c00*) (msg + 0x18) = gm_GameTime;
+				gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x1e, 0);
 				((HE_ACTION_RECORD*) obj)->f_d8 = cm_EnqueueStagedPacket(msg);
 				((HE_ACTION_RECORD*) obj)->f_70 = 3;
 				gm_AddTime(time, 0, 0xa, 0);
@@ -184,12 +188,12 @@ void he_RunUmlandPatrol(char* obj)
 			return;
 		}
 		rec = cm_GetCommandResult(((HE_ACTION_RECORD*) obj)->f_d8);
-		if (rec != 0) {
-			((HE_ACTION_RECORD*) obj)->f_d4 = *(int*) rec;
-			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(4, obj);
+		if (rec == 0) {
+			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, obj);
 			return;
 		}
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, obj);
+		((HE_ACTION_RECORD*) obj)->f_d4 = *(int*) rec;
+		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(4, obj);
 		return;
 	case 4:
 		gm_AddTime(time, 0, 5, 0);

@@ -59,52 +59,69 @@ extern unsigned char g_slot_table[];
 /* ADDRESS: GOLDDE 0x005aced0 */
 int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filterKind)
 {
+	int n;
+	int i;
+	int key;
+	unsigned short w50;
 	Ent* e;
 	Node* p;
 	Row* o;
-	int n;
-	int i;
 
 	n = 0;
 	if (capacity == 0) {
-		for (e = (Ent*) DYNASTY_TABLE; (int) e < (int) DYNASTY_TABLE_END;
-		     e = (Ent*) ((char*) e + 0x21c)) {
+		e = (Ent*) DYNASTY_TABLE;
+		while ((int) e < (int) DYNASTY_TABLE_END) {
 			if (e == subject) {
-				continue;
+				goto next1;
 			}
 			if (e->id == 0xffff) {
-				continue;
+				goto next1;
 			}
 			if (e->kind >= 0xa) {
-				continue;
+				goto next1;
 			}
+			key = e->key;
 			for (i = 0; i < 8; i++) {
-				if (subject->sel[i] == e->key) {
+				if (subject->sel[i] == key) {
 					goto matched1;
 				}
 			}
-			if (e->w50 != subject->w50) {
-				continue;
+			w50 = e->w50;
+			if (w50 != subject->w50) {
+				goto next1;
 			}
 			if (e->b58 != subject->b58) {
-				continue;
+				goto next1;
 			}
-matched1:
+		matched1:
 			n++;
+		next1:
+			e++;
 		}
 		p = he_StartHandlungSearch(1, 0, 0x41);
 		while (p != 0) {
 			if (p->keyac == subject->key) {
-				return n + 1;
+				break;
 			}
 			p = he_fn_Handlung();
+		}
+		if (p != 0) {
+			n++;
 		}
 		return n;
 	}
 	memset(rows, 0, capacity * 0x38);
+	n = 0;
 	o = rows;
 	e = (Ent*) DYNASTY_TABLE;
-	while ((int) e < (int) DYNASTY_TABLE_END && (unsigned int) n < (unsigned int) capacity) {
+	goto check2;
+next:
+	e++;
+	if ((int) e < (int) DYNASTY_TABLE_END) {
+	check2:
+		if ((unsigned int) n >= (unsigned int) capacity) {
+			goto done2;
+		}
 		if (e == subject) {
 			goto next;
 		}
@@ -114,12 +131,14 @@ matched1:
 		if (e->kind >= 0xa) {
 			goto next;
 		}
+		key = e->key;
 		for (i = 0; i < 8; i++) {
-			if (subject->sel[i] == e->key) {
+			if (subject->sel[i] == key) {
 				goto matched2;
 			}
 		}
-		if (e->w50 != subject->w50) {
+		w50 = e->w50;
+		if (w50 != subject->w50) {
 			goto next;
 		}
 		if (e->b58 != subject->b58) {
@@ -128,49 +147,56 @@ matched1:
 		o->ent = e;
 		o->cls = 2 + (e->b9 != 0);
 		goto accept2;
-matched2:
-		o->ent = e;
+	matched2:
 		switch (i) {
 		case 0:
+			o->ent = e;
 			o->cls = 4 + (e->b9 != 0);
 			break;
 		case 1:
+			o->ent = e;
 			o->cls = 0;
 			break;
 		case 2:
+			o->ent = e;
 			o->cls = 1;
 			break;
 		default:
+			o->ent = e;
 			o->cls = 6 + (e->b9 != 0);
 			break;
 		}
-accept2:
+	accept2:
 		n++;
-		o = (Row*) ((char*) o + 0x38);
-next:
-		e = (Ent*) ((char*) e + 0x21c);
+		o++;
+		goto next;
 	}
+done2:
 	if ((unsigned int) n < (unsigned int) capacity) {
 		p = he_StartHandlungSearch(1, 0, 0x41);
 		while (p != 0) {
 			if (p->keyac == subject->key) {
-				e = (Ent*) gm_LookupEntityRecordById(p->b0);
-				if (e != 0 && e->key != subject->sel[0]) {
-					o = &rows[n];
-					o->ent = e;
-					o->cls = 8 + (e->b9 != 0);
-					n++;
-				}
 				break;
 			}
 			p = he_fn_Handlung();
 		}
+		if (p != 0) {
+			e = (Ent*) gm_LookupEntityRecordById(p->b0);
+			if (e != 0 && e->key != subject->sel[0]) {
+				rows[n].ent = e;
+				rows[n].cls = 8 + (e->b9 != 0);
+				n++;
+			}
+		}
 	}
-	o = rows;
-	for (i = 0; i < n; i++) {
-		d2_BuildPersonStatusDesc(o);
-		o->val = gm_MatchesTargetFilter(subject->id, o->ent->id, filterKind, 0);
-		o = (Row*) ((char*) o + 0x38);
+	if (n > 0) {
+		i = n;
+		o = rows;
+		do {
+			d2_BuildPersonStatusDesc(o);
+			o->val = gm_MatchesTargetFilter(subject->id, o->ent->id, filterKind, 0);
+			o++;
+		} while (--i != 0);
 	}
 	return n;
 }

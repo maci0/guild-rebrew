@@ -29,25 +29,27 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 {
 	Blk24 b2;
 	Blk24 b1;
-	int v0;
-	int v1;
 	int found;
 	char* building;
-	int one;
-	int r;
+	int v1;
+	int v0;
+	register int one;
 	F8 f;
 
 	if (actionKind != 0 || actor[2] == 3) {
 		return 0;
 	}
-	if (out1->kind != 0) {
+	if (busy == 0 && out1->kind != 0) {
+		return 0;
+	}
+	if (busy != 0 && out1->kind != 0) {
 		return 0;
 	}
 	one = 1;
 	f.mask = 0xa07d7bb0;
 	f.b = one;
-	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))
-			 ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
+	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out)
+		) ai_FindEntityInFavorRange)(actor, 4, f, 0, 100.0f, &found) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) (&building), 0, 0, found);
@@ -61,18 +63,19 @@ int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, 
 	if (v1 != -1) {
 		b2.kind = one;
 		b2.a = v1;
+		b2.b = one;
 	}
 	else {
 		b2.kind = 4;
 		b2.a = ((BUILDING_RECORD*) building)->entity_id.s32;
+		b2.b = one;
 	}
-	b2.b = one;
 	b2.f = b1.f;
-	r = ai_SelectBestMethod(0x15, *(unsigned short*) actor, one, &b1, &b2);
-	if (r == 0) {
+	found = ai_SelectBestMethod(0x15, *(unsigned short*) actor, one, &b1, &b2);
+	if (found == 0) {
 		return 0;
 	}
 	*out1 = b1;
 	*out2 = b2;
-	return r;
+	return found;
 }
