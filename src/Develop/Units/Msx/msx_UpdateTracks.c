@@ -117,7 +117,7 @@ void msx_UpdateTracks(void)
 				}
 			}
 		}
-		if (msx_MasterFadeTarget >= 0.0f) {
+		if (0.0f <= msx_MasterFadeTarget) {
 			t = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
 			t -= msx_MasterFadeStartTime;
 			if (t < msx_MasterFadeDuration) {

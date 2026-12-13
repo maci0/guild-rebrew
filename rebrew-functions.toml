@@ -649061,12 +649061,12 @@ changed_at = "2026-12-10T17:49:40.331699+00:00"
 updated_by = "test"
 ["GOLDTL.0x004ee160"]
 size = 190
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcWorkshopOutputScore.c"
+file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 symbol = "_ahm_CalcWorkshopOutputScore"
 name = "ahm_CalcWorkshopOutputScore"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_at = "2026-12-13T08:40:18+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 91.034482
@@ -659217,12 +659217,12 @@ changed_at = "2026-11-20T14:02:29.745128+00:00"
 updated_by = "test"
 ["GOLDTL.0x004f6040"]
 size = 373
-file = "src/Develop/DieGildeAddOn/game/gm_CollectFrequentCrimeTargets.c"
+file = "src/Develop/DieGildeAddOn/game/FindStraftatIndexById.c"
 symbol = "_gm_CollectFrequentCrimeTargets"
 name = "gm_CollectFrequentCrimeTargets"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_at = "2026-12-13T08:44:14+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 66.063348
@@ -665681,12 +665681,12 @@ changed_at = "2026-12-11T23:47:51.617113+00:00"
 updated_by = "test"
 ["GOLDTL.0x00427280"]
 size = 511
-file = "src/Develop/DieGildeAddOn/game/evt_ParseIfHead.c"
+file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 symbol = "_evt_ParseIfHead"
 name = "evt_ParseIfHead"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_at = "2026-12-13T08:42:41+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 85.714285
@@ -669028,12 +669028,12 @@ changed_at = "2026-10-19T04:02:55.103314+00:00"
 updated_by = "test"
 ["GOLDTL.0x00473400"]
 size = 525
-file = "src/Develop/Units/d2.v1/d2_LoadResourceFile.c"
+file = "src/Develop/Units/d2.v1/d2_GetResourceKind.c"
 symbol = "_d2_LoadResourceFile"
 name = "d2_LoadResourceFile"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_at = "2026-12-13T08:48:47+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 83.974358
@@ -675034,12 +675034,12 @@ changed_at = "2026-11-13T12:22:05.002534+00:00"
 updated_by = "verify"
 ["GOLDTL.0x00451a40"]
 size = 816
-file = "src/Develop/Units/d3/d3_ExtractBoxCenterAndAngles.c"
+file = "src/Develop/Units/d3/d3_NormalizeVector.c"
 symbol = "_d3_ExtractBoxCenterAndAngles"
 name = "d3_ExtractBoxCenterAndAngles"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_at = "2026-12-13T08:48:47+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 40.756302
@@ -679436,12 +679436,12 @@ changed_at = "2026-11-23T19:39:58.018072+00:00"
 updated_by = "test"
 ["GOLDTL.0x00413870"]
 size = 974
-file = "src/Develop/Units/d3/d3_ComputeTriangleHeightRange.c"
+file = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 symbol = "_d3_ComputeTriangleHeightRange"
 name = "d3_ComputeTriangleHeightRange"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_at = "2026-12-13T08:48:47+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 60.96096
@@ -682083,12 +682083,12 @@ changed_at = "2026-11-14T03:35:35.905580+00:00"
 updated_by = "test"
 ["GOLDTL.0x00591ea0"]
 size = 1073
-file = "src/Develop/Units/d2.v1/d2_RunGebHotkeysDialog.c"
+file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 symbol = "_d2_RunGebHotkeysDialog"
 name = "d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_at = "2026-12-13T08:48:47+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 93.416927
@@ -746997,9 +746997,9 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x005da0a0".binding_history.replacement]
 ["GOLD.0x004ec3d0"]
 size = 190
-updated_by = "verify"
-updated_at = "2026-12-02T22:26:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcWorkshopOutputScore.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:40:18+00:00"
+file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 name = "ahm_CalcWorkshopOutputScore"
 symbol = "_ahm_CalcWorkshopOutputScore"
 kind = "FUNCTION"
@@ -797361,9 +797361,9 @@ changed_at = "2026-11-14T18:04:55.806924+00:00"
 updated_by = "test"
 ["GOLD.0x004289f0"]
 size = 511
-updated_by = "verify"
-updated_at = "2026-12-02T06:35:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/evt_ParseIfHead.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:42:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 name = "evt_ParseIfHead"
 symbol = "_evt_ParseIfHead"
 kind = "FUNCTION"
@@ -841927,9 +841927,9 @@ changed_at = "2026-12-13T04:22:26.615120+00:00"
 updated_by = "verify"
 ["GOLD.0x00412090"]
 size = 1004
-updated_by = "verify"
-updated_at = "2026-12-02T02:48:12+00:00"
-file = "src/Develop/Units/d3/d3_ComputeTriangleHeightRange.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:49:16+00:00"
+file = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 name = "d3_ComputeTriangleHeightRange"
 symbol = "_d3_ComputeTriangleHeightRange"
 kind = "FUNCTION"
@@ -844509,9 +844509,9 @@ symbol = "_d3_UpdateParticleSystem"
 kind = "FUNCTION"
 ["GOLD.0x00589940"]
 size = 1066
-updated_by = "verify"
-updated_at = "2026-12-03T08:49:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunGebHotkeysDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:49:16+00:00"
+file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 name = "d2_RunGebHotkeysDialog"
 symbol = "_d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
@@ -957176,15 +957176,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDE.0x004da5a0"]
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcWorkshopOutputScore.c"
+file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 name = "ahm_CalcWorkshopOutputScore"
 kind = "FUNCTION"
 symbol = "_ahm_CalcWorkshopOutputScore"
 size = 190
 status = "SIZE_MISMATCH"
 similarity = 91.034482
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:40:18+00:00"
 
 ["GOLDDE.0x004da5a0".verification]
 source_hash = "c2c495862285360d114c970beb366a801a940e39f6a4e34e8810067e3e8c618f"
@@ -985538,7 +985538,7 @@ new_status = "RELOC"
 changed_at = "2026-12-11T23:41:40.871153+00:00"
 updated_by = "test"
 ["GOLDDE.0x00421ce0"]
-file = "src/Develop/DieGildeAddOn/game/evt_ParseIfHead.c"
+file = "src/Develop/DieGildeAddOn/game/evt_ReadToken.c"
 name = "evt_ParseIfHead"
 kind = "FUNCTION"
 symbol = "_evt_ParseIfHead"
@@ -985546,8 +985546,8 @@ size = 511
 cflags = "/O2 /Gd /G6"
 status = "NEAR_MATCHING"
 similarity = 85.714285
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:42:41+00:00"
 
 ["GOLDDE.0x00421ce0".verification]
 source_hash = "7fa162bee651710364e01449c79fbfd67bab20e0fde50c8c3c25e84863bf8d87"
@@ -990901,15 +990901,15 @@ writer = "verify"
 status = "SIZE_MISMATCH"
 measured_at = "2026-12-13T04:22:30+00:00"
 ["GOLDDE.0x004e1e20"]
-file = "src/Develop/DieGildeAddOn/game/gm_CollectFrequentCrimeTargets.c"
+file = "src/Develop/DieGildeAddOn/game/FindStraftatIndexById.c"
 name = "gm_CollectFrequentCrimeTargets"
 kind = "FUNCTION"
 symbol = "_gm_CollectFrequentCrimeTargets"
 size = 373
 status = "SIZE_MISMATCH"
 similarity = 66.063348
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:44:14+00:00"
 
 ["GOLDDE.0x004e1e20".verification]
 source_hash = "7e8a32fa96957d7c2b9ae76a0ddaac56f034acf4ca2d2a5fd951f31219cab366"
@@ -1050353,15 +1050353,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
 ["GOLDDE.0x00577b50"]
-file = "src/Develop/Units/d2.v1/d2_RunGebHotkeysDialog.c"
+file = "src/Develop/Units/d2.v1/d2_camera_bookmarks.c"
 name = "d2_RunGebHotkeysDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunGebHotkeysDialog"
 size = 1073
 status = "SIZE_MISMATCH"
 similarity = 93.103448
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:49:51+00:00"
 
 ["GOLDDE.0x00577b50".verification]
 source_hash = "f7b2c75e2e6c0ade84174b7e97552dcde5d3ed1676f1db0bccdc3c48bc6f629d"
@@ -1064816,15 +1064816,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x00411e20"]
-file = "src/Develop/Units/d3/d3_ComputeTriangleHeightRange.c"
+file = "src/Develop/Units/d3/d3_ScanMapRowMinMax.c"
 name = "d3_ComputeTriangleHeightRange"
 kind = "FUNCTION"
 symbol = "_d3_ComputeTriangleHeightRange"
 size = 974
 status = "SIZE_MISMATCH"
 similarity = 60.96096
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T08:49:51+00:00"
 
 ["GOLDDE.0x00411e20".verification]
 source_hash = "75cb9b3f00376ffc17fa33278bf903c8c6d02f3aeb66f880e48b7c3b77f1dcca"
