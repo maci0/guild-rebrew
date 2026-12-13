@@ -26400,14 +26400,15 @@ measured_at = "2026-12-12T00:56:27+00:00"
 
 ["GOLD.0x0042ea90"]
 size = 293
-updated_by = "test"
-updated_at = "2026-11-29T08:45:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:35:12+00:00"
 file = "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c"
 name = "tr_AllocTraceBuffer"
 symbol = "_tr_AllocTraceBuffer"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 99.06542
+moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
 ["GOLD.0x0042ea90".verification]
 source_hash = "d6c2c1691f58d3f259ac6254b0d41af4619ddfa585c1cfab908f300221a79453"
@@ -171393,12 +171394,13 @@ size = 293
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-13T23:35:12+00:00"
 file = "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c"
 symbol = "_tr_AllocTraceBuffer"
 kind = "FUNCTION"
 name = "tr_AllocTraceBuffer"
 similarity = 99.06542
+moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
 ["GOLDTL.0x0042dfb0".verification]
 source_hash = "d6c2c1691f58d3f259ac6254b0d41af4619ddfa585c1cfab908f300221a79453"
@@ -200277,12 +200279,13 @@ name = "zError"
 size = 200
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:11:19+00:00"
-file = "src/Develop/Units/m_alloc/vfs_EvictOldestCacheEntry.c"
+updated_at = "2026-12-13T23:40:43+00:00"
+file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 symbol = "_vfs_EvictOldestCacheEntry"
 kind = "FUNCTION"
 name = "vfs_EvictOldestCacheEntry"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLDTL.0x00465850".verification]
 source_hash = "4a337a59b2c8873ebad1f50fc19838635e8f5c20473ddcca26ad85884a1fe35a"
@@ -639523,15 +639526,16 @@ measured_at = "2026-11-13T12:22:05+00:00"
 ["GOLDTL.0x0062145e".binding_history.replacement]
 ["GOLDTL.0x0042e0e0"]
 size = 59
-file = "src/Develop/Units/m_alloc/tr_FreeStartupBuffer.c"
+file = "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c"
 symbol = "_tr_FreeStartupBuffer"
 name = "tr_FreeStartupBuffer"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-13T23:35:12+00:00"
 status = "RELOC"
 blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
 ["GOLDTL.0x0042e0e0".verification]
 source_hash = "24828b96baf8928f98d60f12a82104b848c41d4872889227639b815ba9e8098d"
@@ -670138,9 +670142,10 @@ symbol = "_vfs_ShutdownResources"
 name = "vfs_ShutdownResources"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:11:25+00:00"
+updated_at = "2026-12-13T23:40:43+00:00"
 status = "RELOC"
 similarity = 98.68421
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLDTL.0x00465c60".verification]
 source_hash = "bd06e3c20b6ef911c0b0c54a60d9008b192654114e77e6a6aae65738580a18ac"
@@ -748075,14 +748080,15 @@ changed_at = "2026-12-02T17:14:49.385547+00:00"
 updated_by = "test"
 ["GOLD.0x00468790"]
 size = 184
-updated_by = "test"
-updated_at = "2026-12-06T16:36:42+00:00"
-file = "src/Develop/Units/m_alloc/vfs_EvictOldestCacheEntry.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:40:43+00:00"
+file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 name = "vfs_EvictOldestCacheEntry"
 symbol = "_vfs_EvictOldestCacheEntry"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLD.0x00468790".verification]
 source_hash = "4a337a59b2c8873ebad1f50fc19838635e8f5c20473ddcca26ad85884a1fe35a"
@@ -790525,14 +790531,15 @@ changed_at = "2026-12-03T01:21:21.537813+00:00"
 updated_by = "test"
 ["GOLD.0x00468a80"]
 size = 471
-updated_by = "test"
-updated_at = "2026-12-06T09:07:50+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:40:43+00:00"
 file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 name = "vfs_ShutdownResources"
 symbol = "_vfs_ShutdownResources"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 98.611111
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLD.0x00468a80".verification]
 source_hash = "bd06e3c20b6ef911c0b0c54a60d9008b192654114e77e6a6aae65738580a18ac"
@@ -883818,14 +883825,6 @@ evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389
 source_hash = "2fd886a544dc886f5069077e92c9f9b83b1bbd1316a63d6d27cfc5d0cf0e73a6"
 evidence = "native 0x424483..0x4244a5 and 0x424520..0x424542 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; count 0x108 and destination homes at 0x424479/0x424480 and 0x424516/0x42451d; same reviewed inline fill exception as fcn_00423e10 (r3-06). Batch 7 replaced raw 0x6b7d68/0x6b7d6c reads with g_6b7d68/g_6b7d6c; inline core unchanged. Reviewed 2026-12-01 after the common m_alloc(0x108, ...) call moved into each branch: no __asm line changed (git diff), and rebrew diff 0x00424420 shows the whole function equal (109 exact, 18 relocation-only instructions), including both fill cores 0x424483..0x4244a5 and 0x424520..0x424542 and their homes at 0x424479/0x424480 and 0x424516/0x42451d."
 
-[source.definitions."src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c".tr_AllocTraceBuffer.GOLD]
-source_hash = "03f99ffe2c10dbb6bedb487a59256b828b49e634dfc57c2a6bedc7d6aa832d00"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x42eb16, 0x42eb80. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/Units/m_alloc/tr_FreeStartupBuffer.c".tr_FreeStartupBuffer.GOLD]
-source_hash = "45fb0acb655763105981ab04748ec0de45a3d62e1912d8b05670ed99b959ac65"
-evidence = "The GOLD reference at 0x0042ebc0 matches the shared GOLDTL definition byte for byte (RELOC 59/59); the inline block-fill __asm is the reviewed align-up prelude family documented for the GOLDTL target, small block only, whole function is not assembly."
-
 [source.definitions."src/Develop/Units/m_alloc/d3_BuildTerrainTileMeshes.c".d3_BuildTerrainTileMeshes.GOLDTL]
 source_hash = "6b6ee687da7a380aab1bcc570e2dc720f850493f7e1c6053d034984322081a5b"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native five cores in 0x43c640 (lane09 review, re-recorded after the 2026-11-13 correctness fixes), matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
@@ -884177,6 +884176,14 @@ evidence = "native Gold 0x004afa89..0x004afaa1 holds the lea ecx,[edi+edi*2] / r
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c".gm_SimulateWirtshaus.GOLD]
 source_hash = "1399bbb2ca944e249551a3d2089836a25bc3f4dccfec86ce45b250ac2b11ac58"
 evidence = "The reviewed native Gold fill at 0x0054d4ed..0x0054d506 uses the fixed EBX count, LEA(3*EDI)&3 alignment, and three REP passes documented for the fill family in docs/msvc6-allocator.md. The recorded fill block is unchanged after the C loop bound was moved into count."
+
+[source.definitions."src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c".tr_AllocTraceBuffer.GOLD]
+source_hash = "03f99ffe2c10dbb6bedb487a59256b828b49e634dfc57c2a6bedc7d6aa832d00"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x42eb16, 0x42eb80. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c".tr_FreeStartupBuffer.GOLD]
+source_hash = "45fb0acb655763105981ab04748ec0de45a3d62e1912d8b05670ed99b959ac65"
+evidence = "The GOLD reference at 0x0042ebc0 matches the shared GOLDTL definition byte for byte (RELOC 59/59); the inline block-fill __asm is the reviewed align-up prelude family documented for the GOLDTL target, small block only, whole function is not assembly."
 
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
@@ -893285,14 +893292,15 @@ measured_at = "2026-12-12T00:56:26+00:00"
 
 ["GOLD.0x0042ebc0"]
 size = 59
-updated_by = "test"
-updated_at = "2026-11-30T22:43:33+00:00"
-file = "src/Develop/Units/m_alloc/tr_FreeStartupBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:35:12+00:00"
+file = "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c"
 name = "tr_FreeStartupBuffer"
 symbol = "_tr_FreeStartupBuffer"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
 ["GOLD.0x0042ebc0".verification]
 source_hash = "24828b96baf8928f98d60f12a82104b848c41d4872889227639b815ba9e8098d"
@@ -1085092,8 +1085100,9 @@ size = 293
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 status = "RELOC"
 similarity = 99.06542
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:35:12+00:00"
+moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
 ["GOLDDE.0x00427d80".verification]
 source_hash = "d6c2c1691f58d3f259ac6254b0d41af4619ddfa585c1cfab908f300221a79453"
@@ -1085117,7 +1085126,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x00427eb0"]
-file = "src/Develop/Units/m_alloc/tr_FreeStartupBuffer.c"
+file = "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c"
 name = "tr_FreeStartupBuffer"
 kind = "FUNCTION"
 symbol = "_tr_FreeStartupBuffer"
@@ -1085125,8 +1085134,9 @@ size = 59
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:35:12+00:00"
+moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
 ["GOLDDE.0x00427eb0".verification]
 source_hash = "24828b96baf8928f98d60f12a82104b848c41d4872889227639b815ba9e8098d"
@@ -1085150,15 +1085160,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x00459480"]
-file = "src/Develop/Units/m_alloc/vfs_EvictOldestCacheEntry.c"
+file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 name = "vfs_EvictOldestCacheEntry"
 kind = "FUNCTION"
 symbol = "_vfs_EvictOldestCacheEntry"
 size = 200
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:40:43+00:00"
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLDDE.0x00459480".verification]
 source_hash = "4a337a59b2c8873ebad1f50fc19838635e8f5c20473ddcca26ad85884a1fe35a"
@@ -1085222,8 +1085233,9 @@ symbol = "_vfs_ShutdownResources"
 size = 500
 status = "RELOC"
 similarity = 98.68421
-updated_by = "test"
-updated_at = "2026-11-28T20:43:51+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:40:43+00:00"
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLDDE.0x00459890".verification]
 source_hash = "bd06e3c20b6ef911c0b0c54a60d9008b192654114e77e6a6aae65738580a18ac"

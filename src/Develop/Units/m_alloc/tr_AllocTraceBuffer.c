@@ -1,15 +1,17 @@
-extern char* err_TraceStackBase;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+extern char* err_TraceStackBase;
 extern char* err_TraceStackEnd;
 extern char str_tr_startup[];
 extern char* err_TraceGuardHeadStr;
 extern char* err_TraceGuardTailStr;
-char* m_alloc(int size, char* tag);
-char* strncpy(char* dst, const char* src, unsigned int n);
 
+char* strncpy(char* dst, const char* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x0042dfb0 */
 /* ADDRESS: GOLDDE 0x00427d80 */
+/* ADDRESS: GOLD 0x0042ea90 */
 int tr_AllocTraceBuffer(unsigned short count)
 {
 	char tmpl[0x84];
@@ -74,4 +76,19 @@ int tr_AllocTraceBuffer(unsigned short count)
 		}
 	}
 	return 0;
+}
+
+/* ADDRESS: GOLD 0x0042ebc0 */
+/* ADDRESS: GOLDTL 0x0042e0e0 */
+/* ADDRESS: GOLDDE 0x00427eb0 */
+void tr_FreeStartupBuffer(void)
+{
+	if (err_TraceStackBase != 0 && err_TraceStackBase >= err_TraceStackTop) {
+		m_FreeTracked(err_TraceStackBase);
+		err_TraceStackTop = 0;
+		err_TraceStackEnd = 0;
+		err_TraceStackBase = 0;
+		return;
+	}
+	__asm { int 3 }
 }

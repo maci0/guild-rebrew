@@ -25268,11 +25268,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "d2_FileObjTable"
 section = ".bss"
-file = "src/Develop/Units/m_alloc/vfs_EvictOldestCacheEntry.c"
+file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (41 of 44 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:40:54+00:00"
 size = 4
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLDTL.0x00772500".verification]
 status = "DISPLACED"
@@ -25342,9 +25343,10 @@ name = "d2_WhiteSurface"
 section = ".bss"
 file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T23:40:54+00:00"
 size = 4
+moved_from = "src/Develop/Units/m_alloc/vfs_MergedTmp.c"
 
 ["GOLDTL.0x0077256c".verification]
 status = "DISPLACED"
