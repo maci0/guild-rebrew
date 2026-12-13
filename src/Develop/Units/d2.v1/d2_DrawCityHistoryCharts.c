@@ -37,14 +37,9 @@ void io_FormatTextBuffer(char *, char *, ...);
 #if defined(REBREW_GOLD)
 #define CHART_WIDTH (*(short*) ((char*) d2_Controls + id * 0x2ec + 0x14))
 #define CHART_VALUE (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x60))
-#define CHART_WINDOW_WIDTH (*(short*) (0xf8f128 + win * 0x3c4))
-#define CHART_WINDOW_HEIGHT (*(short*) (0xf8f12a + win * 0x3c4))
-#define flt_30_0 (*(float*) 0x5eb81c)
-#define g_662924 (*(float*) 0x5eb804)
-#define str_fmt_i (str_fmt_i[0])
-#define CHART_PERCENT ((char*) 0x62d43c)
-#define d2_EqualizeWindowButtonWidths ((int (*)(int, int, char*, int)) 0x473640)
-#define d2_MeasureTextWidth ((int (*)(char*, int)) 0x46ea00)
+#define CHART_WINDOW_WIDTH (*(short*) ((char*) &d2_WindowMetricsView + win * 0x3c4))
+#define CHART_WINDOW_HEIGHT (*(short*) ((char*) &d2_WindowVerticalMetricsView + win * 0x3c4))
+#define CHART_PERCENT "%i%"
 #else
 #define CHART_WIDTH (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].width)))
 #define CHART_VALUE (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_070)))

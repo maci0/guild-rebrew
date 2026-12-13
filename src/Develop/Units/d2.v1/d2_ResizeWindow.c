@@ -48,16 +48,19 @@ typedef struct
 } D2_WIN_VIEW;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
 typedef D2_CONTROL_GOLD ResizeControl;
 int gfx_CreateSurface(int* descriptor, int flags);
+void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, D2_SURF_VIEW* src, int a6, int a7, D2_SURF_VIEW* dst);
 void d2_DestroySurface(int surface);
+void d2_AddDirtyRect(int x, int y, int w, int h);
 
 /* The Gold dirty-rectangle entry takes four arguments. */
-#define RESIZE_DIRTY ((void (*)(int, int, int, int)) 0x468ea0)
-#define RESIZE_BLIT ((void (*)(int, int, int, int, D2_SURF_VIEW*, int, int, D2_SURF_VIEW*)) 0x479470)
+#define RESIZE_DIRTY d2_AddDirtyRect
+#define RESIZE_BLIT d2_BlitSurfaceToSurface
 #define RESIZE_CREATE(d) ((D2_SURF_VIEW*) gfx_CreateSurface((int*) (d), 0xb))
 #define RESIZE_RELEASE(surface) d2_DestroySurface((int) (surface))
-#define RESIZE_WINDOWS ((D2_WIN_VIEW*) 0xf8f120)
+#define RESIZE_WINDOWS ((D2_WIN_VIEW*) d2_Windows)
 #define RESIZE_CONTROLS ((ResizeControl*) d2_Controls)
 #define RESIZE_SIZE(v) ((short) (v))
 #define RESIZE_SCREEN_HEIGHT d2_ScreenHeight

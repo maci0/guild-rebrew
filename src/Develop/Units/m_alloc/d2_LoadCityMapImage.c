@@ -33,13 +33,13 @@ void d2_DestroySurface(Bmp24Surf*);
 void d2_LoadCityMapImage(void)
 {
 #ifdef REBREW_GOLD
-	int desc[16];
 	char path[0x104];
 	Bmp24Surf* img;
 
 	sprintf(path, "%sbmp\\maps\\%s.bmp", d2_ResourceBaseDir, gm_TownTable + gm_ActiveTownIndex * 756);
 	img = (Bmp24Surf*) d2_LoadBmp24Surface(path);
 	if (img != 0) {
+		int desc[16];
 		memset(desc, 0, sizeof(desc));
 		desc[1] = img->w;
 		desc[2] = img->h;

@@ -3,10 +3,13 @@
 
 #if defined(REBREW_GOLD)
 typedef D2_CONTROL_GOLD HitObj;
-#define HIT_STACK (*(HitObj***) 0x006ed964)
-#define HIT_RESULT (*(int*) 0x005fe72c)
+typedef short HIT_ARG_T;
+extern int d2_HitWindowResult;
+extern HitObj** d2_ZOrderStack;
+#define HIT_STACK d2_ZOrderStack
+#define HIT_RESULT d2_HitWindowResult
 #define HIT_CAPACITY 0x300
-#define HIT_COORD(v) ((short) (v))
+#define HIT_COORD(v) (v)
 #define HIT_OWNER(o) ((char*) (o)->value_040)
 #define HIT_X(o) ((o)->x)
 #define HIT_Y(o) ((o)->y)
@@ -36,6 +39,7 @@ typedef struct HitObj {
 	int f88;
 } HitObj;
 /* SIZE 0x8c */
+typedef int HIT_ARG_T;
 
 extern int d2_HitWindowResult;
 extern HitObj** d2_ZOrderStack;
@@ -57,7 +61,7 @@ extern HitObj** d2_ZOrderStack;
 
 /* ADDRESS: GOLDTL 0x0046ac40 */
 /* ADDRESS: GOLDDE 0x0045e430 */
-int d2_HitTestWindow(int x, int y)
+int d2_HitTestWindow(HIT_ARG_T x, HIT_ARG_T y)
 {
 	HitObj* o;
 	int n;

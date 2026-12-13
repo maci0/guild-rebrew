@@ -35,17 +35,9 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define CONFIRM_ACCEPT 0
-#define s_68d760 ((char*) 0x60eaa4)
-#define s_68d74c ((char*) 0x60ea90)
-#define s_68d730 ((char*) 0x60ea74)
-#define s_68d714 ((char*) 0x60ea58)
-#define s_68d704 ((char*) 0x60ea48)
-#define d2_ConfirmTextMsgBoxLock (*(char*) 0x6f2f95)
 #define CONFIRM_COUNT (*(short*) (d2_CurrentWindow + 0x1c))
 #define CONFIRM_IDS (*(int**) (d2_CurrentWindow + 0x18))
 #define CONFIRM_KIND (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x18))
-#define d2_CreateRadioGroup ((int (*)(int)) 0x46c480)
-#define d2_UpdateRadioGroup ((void (*)(int)) 0x46c6b0)
 #else
 #define CONFIRM_ACCEPT 2
 #define CONFIRM_COUNT (((IdList*)d2_CurrentWindow)->count)

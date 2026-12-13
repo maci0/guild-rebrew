@@ -90,7 +90,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
         d3_EndCameraAndUiMode();
         return;
     }
-    dlg = d2_LoadForm(0, 0, (char*)0x6ab180);
+    dlg = d2_LoadForm(0, 0, "locations\\kerker\\kerker_bestechen");
     d2_CenterDialogWindows(dlg);
     d2_SetForm(dlg, 1);
     id = io_AppendText(0x19b1, g_773d75, g_773d75, *(unsigned short*)obj);
@@ -112,14 +112,14 @@ void d2_RunKerkermeisterBribeDialog(char* building)
             pkt.x58 = ((int*)&g_7f4ca4)[g_774970 * 0x87];
             pkt.x5c = objid;
             pkt.x60 = gm_ConvertUnitsToAmount(d2_GetControlValue(ctl1), g_773d75);
-            cm_SendLogAction((char*)0x6ab168);
+            cm_SendLogAction("kerkermeister_bestechen");
             cm_RequestMoveCredits(*(int*)(obj + 4), ((int*)&g_7f4ca4)[g_774970 * 0x87],
                                   g_773d75, pkt.x60);
             cm_SendCopyEntityData(&pkt);
-            cm_SendTraceEnd((char*)0x6ab168);
+            cm_SendTraceEnd("kerkermeister_bestechen");
             g_774654 = 1;
         }
-    } while (main_RunFrameLoop((void*)0x5ad000, 0x677c7) != 0);
+    } while (main_RunFrameLoop((void*)d2_RunKerkermeisterBribeDialog, 0x677c7) != 0);
     d2_DestroyForm(dlg);
     d3_EndCameraAndUiMode();
 }

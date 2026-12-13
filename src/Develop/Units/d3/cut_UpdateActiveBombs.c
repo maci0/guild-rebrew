@@ -2,6 +2,8 @@
 extern volatile unsigned int gm_GameTicks;    /* 0x6b7fac */
 extern char* cut_BombSampleBank;           /* 0x772ec4 */
 extern unsigned short* cut_CombatDefenderEntity; /* 0x772e9c, entity pointer */
+extern char d3_ActiveBombs[];
+extern char* ch_ContextCharacters[32];
 
 WEAPON_SPEC* gm_LookupWeaponSpec(int a1);
 int* sb_PlayVoice(char* bank, const char* name, int loop, int pan,
@@ -42,7 +44,7 @@ int cut_UpdateActiveBombs(void)
 	e = 0;
 	count = 0;
 	r = gm_LookupWeaponSpec(0x174);
-	p = (int*) 0x9ba1c0;
+	p = (int*) d3_ActiveBombs;
 	do {
 		if (*p != e) {
 			count++;
@@ -81,7 +83,7 @@ int cut_UpdateActiveBombs(void)
 				);
 				d3_SpawnRockDebrisEffect(e, v, 0x1e, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) color);
 				d3_CreateExplosionEmitter(e, v, 0x1e, 120.0f, 80.0f, 20.0f, 60.0f, 0x3c);
-				for (q = (int*) 0x7e4260; (int) q < 0x7e42e0; q++) {
+				for (q = (int*) ch_ContextCharacters; (int) q < (int) &ch_ContextCharacters[32]; q++) {
 					if (*q != 0) {
 						m = *(int*) (*q + 0x184);
 						e = *q;
@@ -117,6 +119,6 @@ int cut_UpdateActiveBombs(void)
 			}
 		}
 		p += 2;
-	} while ((int) p < 0x9ba2c0);
+	} while ((int) p < (int) (d3_ActiveBombs + 0x100));
 	return count;
 }

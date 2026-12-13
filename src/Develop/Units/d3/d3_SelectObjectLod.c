@@ -14,42 +14,60 @@ extern float d3_InvViewportZFar;
 /* ADDRESS: GOLD 0x0043a000 */
 char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 {
-    char* model;
-    char* page;
     int count;
-    int index;
-    int selected;
-    VECTOR3 delta;
-    float level;
+    char* page;
+    char* model;
 
+    page = 0;
     model = object->f_1ec.p;
-    if (!model)
-        return 0;
-    if (*(unsigned char*) (model + 0x96c) <= 0)
-        return 0;
+    if (model != 0 && *(unsigned char*) (model + 0x96c) > 0) {
+        if ((object->f_213.u8 & 0x30) == 0 && d3_ActiveCamera != 0) {
+            struct {
+                float x;
+                float y;
+                float z;
+                float w;
+            } delta;
+            float fn;
+            float level;
+            float cam_x;
+            int index;
 
-    if ((object->f_213.u8 & 0x30) == 0 && d3_ActiveCamera) {
-        delta = *(VECTOR3*) (((char *) object) + 0x4c);
-        delta.x -= *(float*) (d3_ActiveCamera + 0x4c);
-        delta.y -= *(float*) (d3_ActiveCamera + 0x50);
-        delta.z -= *(float*) (d3_ActiveCamera + 0x54);
-        level = (float) sqrt(delta.z * delta.z + delta.y * delta.y + delta.x * delta.x)
-            * (float) *(unsigned char*) (model + 0x96c) * *(float*) 0xfc2dd4;
-        if ((int) level >= *(unsigned char*) (model + 0x96c))
-            level = (float) *(unsigned char*) (model + 0x96c) - 1.0f;
-        else if (level < 0.0f)
-            level = 0.0f;
-        index = level;
-        page = model + 0xf4 + index * 0x198;
-    } else {
-        selected = (object->f_213.u8 & 0x30) >> 4;
-        index = __max(0, __min(*(unsigned char*) (model + 0x96c) - 1, selected - 1));
-        page = model + 0xf4 + index * 0x198;
+            delta.x = *(float*) (((char*) object) + 0x4c);
+            delta.y = *(float*) (((char*) object) + 0x50);
+            delta.z = *(float*) (((char*) object) + 0x54);
+            cam_x = *(float*) (d3_ActiveCamera + 0x4c);
+            delta.x -= cam_x;
+            delta.y -= *(float*) (d3_ActiveCamera + 0x50);
+            delta.z -= *(float*) (d3_ActiveCamera + 0x54);
+            count = *(unsigned char*) (model + 0x96c);
+            fn = (float) count;
+            level = (float) sqrt(delta.z * delta.z + delta.y * delta.y + delta.x * delta.x);
+            level *= fn;
+            level *= d3_InvViewportZFar;
+            index = (int) level;
+            if (index >= count) {
+                level = fn - 1.0f;
+            } else if (level < flt_0_0) {
+                level = flt_0_0;
+            }
+            index = (int) level;
+            page = model + 0xf4 + index * 0x198;
+        } else {
+            int selected;
+            int index;
+
+            selected = ((object->f_213.u8 >> 4) & 3) - 1;
+            index = __max(0, __min(*(unsigned char*) (model + 0x96c) - 1, selected));
+            page = model + 0xf4 + index * 0x198;
+        }
+        if (*(int*) (page + 8) == 0 || *(int*) (page + 0xc) == 0) {
+            page = 0;
+        } else if (page != object->f_1cc.p || d3_LightingUpdatePending) {
+            object->f_210.c |= 0x40;
+            return page;
+        }
     }
-    if (*(int*) (page + 8) == 0 || *(int*) (page + 0xc) == 0)
-        return 0;
-    if (page != object->f_1cc.p || d3_LightingUpdatePending)
-        object->f_210.c |= 0x40;
     return page;
 }
 #else

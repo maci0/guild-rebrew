@@ -207,9 +207,8 @@ int evt_SeekSemicolon(void);
 #define LEX_427280 (*(int*) (evt_CurrentScript + 0x118))
 
 #if defined(REBREW_GOLD)
-/* Native Gold token text and expression entry. */
-#define evt_KeywordIf ((char *)0x1460280)
-#define evt_EvaluateExpression ((int (*)(int))0x429f30)
+int evt_EvaluateScriptExpression(int a);
+#define evt_EvaluateExpression evt_EvaluateScriptExpression
 #endif
 
 /* Parses an if head: evaluates the condition and pushes a block level. */

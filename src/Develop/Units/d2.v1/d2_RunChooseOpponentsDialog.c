@@ -36,23 +36,8 @@ void d2_UpdateWindowSpriteBounds(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
-#define d2_AddWindowValueGauge ((int (*)(int,int,int,int,int,int,int,int))0x46a950)
-#define d2_SetValueGaugeFlags ((void (*)(int,int))0x46bdc0)
-#define d2_SetValueGaugeLabel ((void (*)(int,char*))0x46bc60)
-#define d2_SetValueGaugeStepLabels ((void (*)(int,int,int,int,int,int,int))0x46bc90)
-#define str_menu_choose_opponents ((char*)0x6251f8)
-#define d2_CurrentWindow (*(char**)0x6ed980)
-#define g_14b5e38 (*(char**)0x144acd8)
-#define g_14b5e3c (*(int*)0x144acdc)
-#define g_14b5e40 (*(int*)0x144ace0)
-#define g_14b5e44 (*(int*)0x144ace4)
-#define g_14b5e48 (*(int*)0x144ace8)
-#define g_14b5e4c (*(int*)0x144acec)
-#define cm_StartingBonusChoices ((int*)0x75e160)
-#define flt_10_0 (*(float*)0x5ebb68)
-#define flt_24_0 (*(float*)0x5eb80c)
 #define OPPONENTS_WINDOW_HEIGHT (*(short*)(d2_CurrentWindow + 0xa))
-#define OPPONENTS_NAME_FORMAT ((char*)0x6251f0)
+#define OPPONENTS_NAME_FORMAT "%s %c"
 #define OPPONENTS_ACCEPT_ACTION 0
 #else
 #define OPPONENTS_WINDOW_HEIGHT (*(int*)(d2_CurrentWindow + 0x10))

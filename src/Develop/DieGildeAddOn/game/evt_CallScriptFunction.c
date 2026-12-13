@@ -66,8 +66,8 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		text += 0x60;
 	}
 	evt_EnterFunction((int) scriptCtx, obj);
-	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | evt_SCRIPT_RUNNING;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
+	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | evt_SCRIPT_RUNNING;
 	sprintf((char*) &evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21 + 1], str_Run_script_s, scriptCtx);
 	evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21] = 0;
 	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;

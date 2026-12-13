@@ -4,16 +4,18 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 typedef GOLD_GUI_WINDOW CenterWindow;
+extern char d2_ScreenHalfWidth[];
+extern char d2_UiCenterScale[];
 void d2_MoveElement(short x, short y, int slot);
 
-#define CENTER_WINDOW(idx) (&((CenterWindow*) 0xf8f120)[idx])
+#define CENTER_WINDOW(idx) (&((CenterWindow*) d2_Windows)[idx])
 #define CENTER_X(w) ((w)->x)
 #define CENTER_Y(w) ((w)->y)
 #define CENTER_W(w) ((w)->width)
 #define CENTER_H(w) ((w)->height)
 #define CENTER_ID(w) ((w)->id)
-#define CENTER_ORIGIN (*(int*) 0xf8f08c)
-#define CENTER_SCALE (*(float*) 0x5fe708)
+#define CENTER_ORIGIN (*(int*) &d2_ScreenHalfWidth)
+#define CENTER_SCALE (*(float*) &d2_UiCenterScale)
 #define CENTER_SCREEN_WIDTH d2_ViewportWidth
 #define CENTER_SCREEN_HEIGHT d2_ScreenHeight
 #define CENTER_MOVE d2_MoveElement

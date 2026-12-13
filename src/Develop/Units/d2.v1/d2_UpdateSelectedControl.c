@@ -1,4 +1,19 @@
+#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+/* ADDRESS: GOLDDE 0x004664e0 */
+int CountDisplayCounters(void)
+{
+    int i;
+    int n;
+    n = 0;
+    for (i = 0; i < 6; i++) {
+        if (d2_DisplayCounters[i].key != -1) {
+            n++;
+        }
+    }
+    return n;
+}
 
 #if defined(REBREW_GOLD)
 void d2_ResetSelectedControl(void);
@@ -154,8 +169,8 @@ int d2_UpdateSelectedControl(void)
 					ACTIVE_CONTROL_MARK(p[0x4d]) = 0;
 				}
 				ACTIVE_CONTROL_MARK(candidateControl[0x4d]) = 1;
-				v8 = *(int *)&ACTIVE_CONTROL(candidateControl[0x4d]).parent;
 				ACTIVE_VALUE = candidateControl[0x4b];
+				v8 = *(int *)&ACTIVE_CONTROL(candidateControl[0x4d]).parent;
 				ACTIVE_IDLE = 0;
 				ACTIVE_RELATIVE_Y = ACTIVE_BOTTOM - v7;
 				i = 0;

@@ -1,9 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
+extern int d2_DefaultFontId;
+extern char* d2_BlackTexture;
 int d2_SetCurrentFont(int font);
 int d2_LockSurface(char* s);
 int d3_UnlockSurfaceHandle(void* obj);
 int d2_RenderWrappedText();
+void d3_DrawRotatedTextureQuad(char* tex, int x, int y, int a4, float sx, float sy, float alpha);
 #else
 extern char* d2_BlackTexture;
 
@@ -50,11 +53,11 @@ void d2_DrawElementTooltip(char* e)
 		} else {
 			y -= 0x10;
 		}
-		d2_SetCurrentFont(*(int*) (e + 0x1bc) != 0 ? *(int*) (e + 0x1bc) : *(int*) 0x5fe73c + 1);
+		d2_SetCurrentFont(*(int*) (e + 0x1bc) != 0 ? *(int*) (e + 0x1bc) : d2_DefaultFontId + 1);
 		if (*(int*) (e + 0x1c0) & 0x20) {
 			d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
-			tex = *(char**) 0x6ed960;
-			((void (*)(char*, int, int, int, float, float, float)) 0x448270)(
+			tex = d2_BlackTexture;
+			d3_DrawRotatedTextureQuad(
 				tex,
 				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,
 				*(short*) (e + 0x12) + *(int*) (e + 0x1c8) / 2,

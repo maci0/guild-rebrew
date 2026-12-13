@@ -67,7 +67,7 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 
 	r = d2_LoadForm(x, y, formName);
 	if (r != 0) {
-		rec = (char*) 0xfb1020 + r * 0x2ac;
+		rec = (char*) d2_Forms + r * 0x2ac;
 		for (i = 0; i < *(int*) (rec + 0x184); i++) {
 			w = &((GOLD_GUI_WINDOW*) d2_Windows)[((int*) (rec + 4))[i]];
 			*(int*) ((char*) &d2_Controls[w->id] + 0x38) = 1;

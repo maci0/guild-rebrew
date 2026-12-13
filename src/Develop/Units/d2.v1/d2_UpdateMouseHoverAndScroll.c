@@ -1,13 +1,28 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
 typedef GOLD_GUI_WINDOW Win;
+extern int d2_HoveredControlId;
+extern int d2_HoverPreviousControlId;
+extern int d2_HoverAnchorX;
+extern int d2_HoverAnchorY;
+extern volatile int tb_AnimationTicks;
+extern int d2_HoverLatchedFlag;
+extern int d2_HoverStartTime;
+extern int d2_HoverPendingFlag;
+extern int d2_HoverPreviousX;
+extern int d2_HoverPreviousY;
+extern int tp_d2_SelectedControl;
+extern int d2_HoverWheelWindow;
+extern int io_MouseWheelUp;
+extern int io_MouseWheelDown;
 void io_ClearInputAxes(unsigned char mask);
 int d2_SetCurrentFont(int idx);
 
-#define HOVER_WINDOW(i) (((Win*) 0xf8f120)[i])
+#define HOVER_WINDOW(i) (((Win*) d2_Windows)[i])
 #define HOVER_CLEAR_BUTTON io_ClearInputAxes
 #define HOVER_SELECT_FONT d2_SetCurrentFont
 #define HOVER_WINDOW_STYLE(w) (*(int*) ((char*) (w) + 0xc))
@@ -18,27 +33,27 @@ int d2_SetCurrentFont(int idx);
 #define HOVER_SCROLL(w) (*(int*) ((char*) (w) + 0x250))
 #define HOVER_SCROLL_LIMIT(w) (*((unsigned char*) (w) + 0x260))
 #define HOVER_CONTROL_WINDOW(i) (((D2_CONTROL_GOLD*) d2_Controls)[i].value_1e0)
-#define HOVER_BUTTON (*(int*) 0x14673a8)
-#define HOVER_CURRENT (*(int*) 0xf8aacc)
-#define HOVER_PREVIOUS (*(int*) 0xf8ab64)
-#define HOVER_MOUSE_X (*(short*) 0xf8a674)
-#define HOVER_MOUSE_Y (*(short*) 0xf8a676)
-#define HOVER_ANCHOR_X (*(int*) 0x5febbc)
-#define HOVER_ANCHOR_Y (*(int*) 0x5febc0)
-#define HOVER_MODE (*(int*) 0x1467390)
-#define HOVER_LATCHED (*(int*) 0xf8aac8)
-#define HOVER_TIME (*(int*) 0xf8a654)
-#define HOVER_TICK (*(int*) 0x6333d0)
-#define HOVER_PENDING (*(int*) 0x6ed9e4)
-#define HOVER_PREVIOUS_X (*(short*) 0xf8a650)
-#define HOVER_PREVIOUS_Y (*(short*) 0xf8a652)
-#define HOVER_FONT (*(int*) 0x5fe718)
-#define HOVER_ACTIVE_WINDOW (*(int*) 0xf8aad0)
-#define HOVER_SELECTION (*(int*) 0x6ed9dc)
-#define HOVER_ELEMENT (*(int*) 0x5fe710)
-#define HOVER_WHEEL_WINDOW (*(int*) 0x5fe730)
-#define HOVER_WHEEL_DOWN (*(int*) 0x14673c4)
-#define HOVER_WHEEL_UP (*(int*) 0x14673c0)
+#define HOVER_BUTTON io_MiddleButtonHeld
+#define HOVER_CURRENT d2_HoveredControlId
+#define HOVER_PREVIOUS d2_HoverPreviousControlId
+#define HOVER_MOUSE_X (*(short*) &d2_MouseX)
+#define HOVER_MOUSE_Y (*(short*) &d2_MouseY)
+#define HOVER_ANCHOR_X d2_HoverAnchorX
+#define HOVER_ANCHOR_Y d2_HoverAnchorY
+#define HOVER_MODE io_LeftButtonHeld
+#define HOVER_LATCHED d2_HoverLatchedFlag
+#define HOVER_TIME d2_HoverStartTime
+#define HOVER_TICK (*(int*) &tb_AnimationTicks)
+#define HOVER_PENDING d2_HoverPendingFlag
+#define HOVER_PREVIOUS_X (*(short*) &d2_HoverPreviousX)
+#define HOVER_PREVIOUS_Y (*(short*) &d2_HoverPreviousY)
+#define HOVER_FONT d2_CurrentFont
+#define HOVER_ACTIVE_WINDOW d2_HoveredWindow
+#define HOVER_SELECTION tp_d2_SelectedControl
+#define HOVER_ELEMENT d2_CurrentElementId
+#define HOVER_WHEEL_WINDOW d2_HoverWheelWindow
+#define HOVER_WHEEL_DOWN io_MouseWheelDown
+#define HOVER_WHEEL_UP io_MouseWheelUp
 #define HOVER_WINDOW_ID(w) (*(int*) (w))
 #else
 

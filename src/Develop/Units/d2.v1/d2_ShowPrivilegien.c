@@ -60,11 +60,12 @@ int main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_dollar_A[3];
 #if defined(REBREW_GOLD)
-#define ADDR_1016198 0xf8f368
+#include "Develop/Units/d2.v1/gold_window.h"
+#define ADDR_1016198 ((int) ((char*) d2_Windows + 0x248))
 #define PRIV_WINDOW_STRIDE 0x3c4
-#define PRIV_WINDOW_FIRST 0xf8f364
+#define PRIV_WINDOW_FIRST ((int) ((char*) d2_Windows + 0x244))
 #define PRIV_MESSAGE (*(char**) 0x144153c)
-#define PRIV_FORM ((char*) 0x62d480)
+#define PRIV_FORM "panel\\privilegien"
 #define PRIV_DISABLED (*(int*) (d2_Controls + h * 0x2ec + 0x3c))
 #define PRIV_VALUE (*(int*) (d2_Controls + h * 0x2ec + 0x50))
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */

@@ -78,18 +78,11 @@ void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* Gold native window/control/string operands verified at 0x005d4a70. */
 #if defined(REBREW_GOLD)
-#define NETWORK_SAVE_WINDOW_STATE(id) (*(int*) (0xf8f370 + (id) * 0x3c4))
-#define NETWORK_SAVE_HOVER_PARENT (d2_Controls[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
-#define NETWORK_SAVE_WINDOW(id) (&((GuiWin*) 0xf8f120)[id])
+#define NETWORK_SAVE_WINDOW_STATE(id) (*(int*) ((char*) d2_Windows + 0x250 + (id) * 0x3c4))
+#define NETWORK_SAVE_HOVER_PARENT (d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent)
+#define NETWORK_SAVE_WINDOW(id) (&((GuiWin*) d2_Windows)[id])
 #define NETWORK_SAVE_CONTROL_X(id) (d2_Controls[id].x)
 #define NETWORK_SAVE_CONTROL_Y(id) (d2_Controls[id].y)
-#define d2_HoveredWindow (*(int*) 0xf8aad0)
-#define io_LeftButtonPressed (*(int*) 0x1467398)
-#define s_6acfdc ((char*) 0x62d82c)
-#define s_6acff0 ((char*) 0x62d840)
-#define s_6a3a54 ((char*) 0x624b7c)
-#define g_14ac64c (*(char**) 0x14414ec)
-#define g_14ac604 (*(char**) 0x14414a4)
 void d2_FreeWindowSlot(int);
 void d2_ApplyElementEnabled(int, int);
 int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);

@@ -17,7 +17,10 @@ typedef struct Owner {
 } Owner;
 
 #if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_SliderCaptureX;
+extern int d2_SliderCaptureY;
 
 typedef D2_CONTROL_GOLD SliderControl;
 int d2_GetResourceBankEntry(int bank, unsigned int index);
@@ -29,14 +32,14 @@ int d2_GetResourceBankEntry(int bank, unsigned int index);
 #define SLIDER_UP(s) ((s)->direction_2e0)
 #define SLIDER_DOWN(s) ((s)->direction_2e1)
 #define SLIDER_ENTRY(font, i) ((Glyph*) d2_GetResourceBankEntry((int) (font), (i)))
-#define SLIDER_SELECTED (*(int*) 0x5fe710)
-#define SLIDER_CAPTURE_X (*(int*) 0xfa5f08)
-#define SLIDER_CAPTURE_Y (*(int*) 0xfa5f0c)
-#define SLIDER_MOUSE_X (*(short*) 0x1467380)
-#define SLIDER_MOUSE_Y (*(short*) 0x1467382)
-#define SLIDER_DRAG (*(int*) 0x1467390)
-#define SLIDER_STEP_ON (*(int*) 0x1467398)
-#define SLIDER_STEP_LARGE (*(int*) 0x1467394)
+#define SLIDER_SELECTED d2_CurrentElementId
+#define SLIDER_CAPTURE_X d2_SliderCaptureX
+#define SLIDER_CAPTURE_Y d2_SliderCaptureY
+#define SLIDER_MOUSE_X (*(short*) &io_ActiveCursorX)
+#define SLIDER_MOUSE_Y (*(short*) &io_ActiveCursorY)
+#define SLIDER_DRAG io_LeftButtonHeld
+#define SLIDER_STEP_ON io_LeftButtonPressed
+#define SLIDER_STEP_LARGE io_LeftButtonDoubleClicked
 #define SLIDER_DRAG_ALLOWED ((flags & 0x48) == 0)
 #else
 typedef struct Slot {

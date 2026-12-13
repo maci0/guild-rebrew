@@ -56,20 +56,12 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define s_6acf98 ((char*) 0x62d7e8)
-#define s_6acf90 ((char*) 0x62d7e0)
-#define g_14ac654 (*(char**) 0x14414f4)
-#define io_LeftButtonPressed (*(int*) 0x1467398)
 #define SELECT_CONTROL (d2_Controls + recs[i].id * 0x2ec)
 #define SELECT_SHOWN (*(int*) (SELECT_CONTROL + 0x4c))
 #define SELECT_VALUE (*(int*) (SELECT_CONTROL + 0x5c))
 #define SELECT_WIDTH (*(short*) (SELECT_CONTROL + 0x14))
 #define SELECT_FLAGS (*(int*) (SELECT_CONTROL + 0x1c0))
 #define SELECT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
-#define d2_GetFormWindow ((int (*)(int, int)) 0x475fe0)
-#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) 0x52e890)
-#define d2_SetLabelText ((void (*)(int, char*)) 0x4734c0)
-#define d2_SetElementFont ((void (*)(int, int)) 0x4760a0)
 #else
 #define SELECT_SHOWN (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_05c)
 #define SELECT_VALUE (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_06c)

@@ -28,22 +28,20 @@ typedef struct Tag {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-#if defined(REBREW_GOLD)
-int gfx_CreateSurface(int* descriptor, int flags);
-
-#define OVERLAY_BANK (*(void**) 0x6ed9cc)
-#define OVERLAY_CURSOR_STATE d2_CursorStateId
-#define OVERLAY_CURSOR_SURFACE (*(void**) 0xf8aadc)
-#define OVERLAY_SLOTS ((TexSlot*) 0xf8aaa0)
-#define OVERLAY_LARGE_SLOT (*(TexSlot*) 0xf8aa90)
-#define OVERLAY_CREATE(desc, fmt) ((void*) gfx_CreateSurface((int*) (desc), (fmt)))
-#else
 extern char* d2_CursorShapeBank;
 extern void* d2_OverlayCursorSurface;
 extern TexSlot d2_OverlayTexSlots[3];
 extern TexSlot d2_OverlayLargeTexSlot;
+#if defined(REBREW_GOLD)
+int gfx_CreateSurface(int* descriptor, int flags);
+#define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)
+#define OVERLAY_CURSOR_STATE (*(short*) &d2_CursorStateId)
+#define OVERLAY_CURSOR_SURFACE d2_OverlayCursorSurface
+#define OVERLAY_SLOTS d2_OverlayTexSlots
+#define OVERLAY_LARGE_SLOT d2_OverlayLargeTexSlot
+#define OVERLAY_CREATE(desc, fmt) ((void*) gfx_CreateSurface((int*) (desc), (fmt)))
+#else
 void* d2_CreateSurface(TexDesc* d, int fmt);
-
 #define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)
 #define OVERLAY_CURSOR_STATE d2_CursorStateId
 #define OVERLAY_CURSOR_SURFACE d2_OverlayCursorSurface

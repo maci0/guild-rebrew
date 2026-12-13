@@ -44272,8 +44272,8 @@ updated_by = "verify"
 size = 25
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T12:57:18+00:00"
-file = "src/Develop/Units/d2.v1/CountDisplayCounters.c"
+updated_at = "2026-12-13T17:55:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c"
 symbol = "_CountDisplayCounters"
 kind = "FUNCTION"
 name = "CountDisplayCounters"
@@ -204531,8 +204531,8 @@ updated_by = "verify"
 size = 25
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T12:57:21+00:00"
-file = "src/Develop/Units/d2.v1/CountDisplayCounters.c"
+updated_at = "2026-12-13T17:55:55+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c"
 symbol = "_CountDisplayCounters"
 kind = "FUNCTION"
 name = "CountDisplayCounters"
@@ -671128,12 +671128,12 @@ changed_at = "2026-11-12T13:48:27.257070+00:00"
 updated_by = "test"
 ["GOLDTL.0x004a7d40"]
 size = 592
-file = "src/Develop/DieGildeAddOn/game/ai_EvaluateCardGameFold.c"
+file = "src/Develop/DieGildeAddOn/game/gm_FindCardRankGroup.c"
 symbol = "_ai_EvaluateCardGameFold"
 name = "ai_EvaluateCardGameFold"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T17:49:51+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
 similarity = 84.065934
@@ -676718,12 +676718,12 @@ changed_at = "2026-10-20T14:40:13.192145+00:00"
 updated_by = "test"
 ["GOLDTL.0x0043c2c0"]
 size = 889
-file = "src/Develop/Units/d3/d3_BuildFloorGeometry.c"
+file = "src/Develop/Units/d3/d3_IsFloorBlockUniform.c"
 symbol = "_d3_BuildFloorGeometry"
 name = "d3_BuildFloorGeometry"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_at = "2026-12-13T17:59:37+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 37.919463
@@ -681228,12 +681228,12 @@ changed_at = "2026-11-12T22:53:30.446704+00:00"
 updated_by = "test"
 ["GOLDTL.0x00499640"]
 size = 782
-file = "src/Develop/DieGildeAddOn/game/ai_StartBeatUp.c"
+file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 symbol = "_ai_StartBeatUp"
 name = "ai_StartBeatUp"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-13T17:52:52+00:00"
 status = "SIZE_MISMATCH"
 blocker = "kept body: 784 compiled vs 782 target (2 over), 192 matched, 166 structural; candidate emits an extra epilogue (add esp,0x284) and has comparison-direction swaps in the randomized arms"
 blocker_delta = 2
@@ -693117,12 +693117,12 @@ changed_at = "2026-10-19T17:55:47.756827+00:00"
 updated_by = "test"
 ["GOLDTL.0x0059c000"]
 size = 1886
-file = "src/Develop/Units/d2.v1/d2_RunMetalProduktionDialog.c"
+file = "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c"
 symbol = "_d2_RunMetalProduktionDialog"
 name = "d2_RunMetalProduktionDialog"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-12-02T08:20:44+00:00"
+updated_at = "2026-12-13T17:57:27+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 90.572687
@@ -808847,9 +808847,9 @@ symbol = "_fcn_004dab50"
 kind = "FUNCTION"
 ["GOLD.0x004a7c20"]
 size = 592
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_EvaluateCardGameFold.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T17:49:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_FindCardRankGroup.c"
 name = "ai_EvaluateCardGameFold"
 symbol = "_ai_EvaluateCardGameFold"
 kind = "FUNCTION"
@@ -833000,9 +833000,9 @@ symbol = "_d2_OpenFileSelector"
 kind = "FUNCTION"
 ["GOLD.0x00441300"]
 size = 852
-updated_by = "verify"
-updated_at = "2026-12-02T19:33:16+00:00"
-file = "src/Develop/Units/d3/d3_BuildFloorGeometry.c"
+updated_by = "rehome"
+updated_at = "2026-12-13T17:59:37+00:00"
+file = "src/Develop/Units/d3/d3_IsFloorBlockUniform.c"
 name = "d3_BuildFloorGeometry"
 symbol = "_d3_BuildFloorGeometry"
 kind = "FUNCTION"
@@ -960113,15 +960113,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDE.0x00496090"]
-file = "src/Develop/DieGildeAddOn/game/ai_EvaluateCardGameFold.c"
+file = "src/Develop/DieGildeAddOn/game/gm_FindCardRankGroup.c"
 name = "ai_EvaluateCardGameFold"
 kind = "FUNCTION"
 symbol = "_ai_EvaluateCardGameFold"
 size = 592
 status = "NEAR_MATCHING"
 similarity = 83.378746
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T17:49:51+00:00"
 
 ["GOLDDE.0x00496090".verification]
 source_hash = "80955b21b6389133c112852985cf25eafa28470fa6a1290f142e489fbc49fbd1"
@@ -966090,15 +966090,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDE.0x00488080"]
-file = "src/Develop/DieGildeAddOn/game/ai_StartBeatUp.c"
+file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 name = "ai_StartBeatUp"
 kind = "FUNCTION"
 symbol = "_ai_StartBeatUp"
 size = 782
 status = "SIZE_MISMATCH"
 similarity = 88.69936
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T17:52:52+00:00"
 
 ["GOLDDE.0x00488080".verification]
 source_hash = "7ac9962206127708f17e54a4df5338fc81a8ab2f0ced326070c98b32d8bd61b4"
@@ -979912,7 +979912,7 @@ new_status = "RELOC"
 changed_at = "2026-12-03T21:24:06.163963+00:00"
 updated_by = "test"
 ["GOLDDE.0x005812a0"]
-file = "src/Develop/Units/d2.v1/d2_RunMetalProduktionDialog.c"
+file = "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c"
 name = "d2_RunMetalProduktionDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunMetalProduktionDialog"
@@ -979920,7 +979920,7 @@ size = 1886
 status = "SIZE_MISMATCH"
 similarity = 90.572687
 updated_by = "rehome"
-updated_at = "2026-12-02T08:20:44+00:00"
+updated_at = "2026-12-13T17:57:27+00:00"
 
 ["GOLDDE.0x005812a0".verification]
 source_hash = "79f95bb45d7e45838c7b7fac6f69a3a4bca28ad1c325f6b7a3110a4135ca7b5b"
@@ -1036698,15 +1036698,15 @@ new_status = "RELOC"
 changed_at = "2026-11-29T14:28:12.102674+00:00"
 updated_by = "test"
 ["GOLDDE.0x004664e0"]
-file = "src/Develop/Units/d2.v1/CountDisplayCounters.c"
+file = "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c"
 name = "CountDisplayCounters"
 kind = "FUNCTION"
 symbol = "_CountDisplayCounters"
 size = 25
 status = "RELOC"
 similarity = 77.777777
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T17:55:55+00:00"
 
 ["GOLDDE.0x004664e0".verification]
 source_hash = "8dfb7506fe2f18fcc255f51e684058394b53351b8ffe67638dcfa71bc023b456"
@@ -1063469,15 +1063469,15 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x00434e90"]
-file = "src/Develop/Units/d3/d3_BuildFloorGeometry.c"
+file = "src/Develop/Units/d3/d3_IsFloorBlockUniform.c"
 name = "d3_BuildFloorGeometry"
 kind = "FUNCTION"
 symbol = "_d3_BuildFloorGeometry"
 size = 889
 status = "SIZE_MISMATCH"
 similarity = 37.919463
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-13T17:59:37+00:00"
 
 ["GOLDDE.0x00434e90".verification]
 source_hash = "c35562534b49c0d88b4759b8eb91e826cd1d1f9a83a488b57ba7b4647164b05c"
