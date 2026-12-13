@@ -284,10 +284,7 @@ void ai_SpawnRoundImmigrants(void)
 				zer |= 8;
 			}
 		}
-		if (zer != 0) {
-			msk = zer;
-		}
-		else {
+		if (zer == 0) {
 			if (gm_RandomFloat01() > thr) {
 				return;
 			}
@@ -301,6 +298,9 @@ void ai_SpawnRoundImmigrants(void)
 				j--;
 				r = ((r + 1) % 4);
 			} while (j != 0);
+		}
+		else {
+			msk = zer;
 		}
 		for (m = 0; m < 4; m++) {
 			if (msk == 0) {

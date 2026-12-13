@@ -26,9 +26,6 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), (float*)(pos), (int*)(x), (int*)(y), (float*)(height))
 #define m_alloc(size, tag) ((unsigned int)m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*)(ptr))
-#define ch_PathGridMap (*(void**)0x63108c)
-#define flt_50_0 (*(float*)0x5eb7f4)
-#define flt_0_5 (*(float*)0x5eb7ac)
 #define flt_1_0 flt_1
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
 #define CH_PATH_RESULT 0x14696e0

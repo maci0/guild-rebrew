@@ -181,8 +181,8 @@ void d2_UpdateSceneTooltip(void)
 			}
 		}
 		else {
-			*(int*) ADDR_6A99EC = -1;
 			*(int*) ADDR_774A24 = 0;
+			*(int*) ADDR_6A99EC = -1;
 		}
 	}
 	if (tooltipWindow != -1) {

@@ -175,7 +175,7 @@ void ch_WalkOnPath58(char* obj)
 	state = ch_AdjustHeightToGround(obj);
 	p = *(char**) (inst + 0x70);
 	if (p != 0 && d3snd_FootstepSampleBank != 0 && d3_ActiveScene == *(int*) (inst + 0x88) &&
-		ch_RenderSceneId == *(int*) (inst + 0x2c) && *(int*) p != *(unsigned char*) (obj + 0x100) &&
+		*(int*) (inst + 0x2c) == ch_RenderSceneId && *(int*) p != *(unsigned char*) (obj + 0x100) &&
 		(*(int*) p == 4 || *(int*) p == 0x0c || *(int*) p == 0x12 || *(int*) p == 0x18)) {
 		if ((*(unsigned char*) (inst + 4) & 1) && ch_FootstepVoicesThisFrame < 3 &&
 			d3_GetContextIndex(*(int*) (inst + 0x88)) != 0) {

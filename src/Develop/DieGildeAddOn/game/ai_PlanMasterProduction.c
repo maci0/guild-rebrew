@@ -389,7 +389,7 @@ tail:
 		fl = (unsigned int *) ((int) ai_ProductionGoodsPlans + 0x54);
 		n = ai_ProductionGoodsCount;
 		for (i = n; i > 0; i--) {
-			if ((*fl & 8) != 0) {
+			if (0 != (*fl & 8)) {
 				arg.k++;
 			}
 			if ((*fl & 0x10) != 0) {

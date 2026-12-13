@@ -287,7 +287,7 @@ L176c:
 				q = p;
 				for (b = 8; b != 0; b--) {
 					float f = (float) *(unsigned short*) (q - 2) * 0.125f + (float) *(unsigned short*) q;
-					if (!(maxfactor > f)) {
+					if (!(f < maxfactor)) {
 						maxfactor = f;
 					}
 					q = q + 0xc0;

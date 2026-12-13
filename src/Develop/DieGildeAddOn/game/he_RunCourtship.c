@@ -247,8 +247,8 @@ void he_RunCourtship(char* e)
 			msg_record = (CM_CUTSCENE_HEADER*) msg;
 			v = sizeof(msg);
 			memset(msg_record, 0, v);
-			((CM_CUTSCENE_PACKET_06*) msg)->f_34 = a->entity_id.s32;
 			((CM_CUTSCENE_PACKET_06*) msg)->f_38 = b->entity_id.s32;
+			((CM_CUTSCENE_PACKET_06*) msg)->f_34 = a->entity_id.s32;
 			msg_record->f_18 = gm_GameTime.a;
 			msg[8] = 6;
 			msg[0x26] = 0xb2;

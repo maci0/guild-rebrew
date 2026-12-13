@@ -21,11 +21,6 @@ void ReportClientMessage(const char*);
 #define MORPH_MODEL_STREAM 0x10
 #define MORPH_MODEL_FIELD1 0x84
 #define MORPH_MODEL_FIELD2 0x100
-#define str_character_s_s_baf ((char*)0x5f150c)
-#define str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr ((char*)0x5f14d0)
-#define str_ch_CheckAniMorph_huston_we_got_a_problem ((char*)0x5f1520)
-#define ch_AttachFrameValue (*(int*)0x5f12a0)
-#define flt_0_5 (*(float*)0x5eb7ac)
 int d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex d3_GetSceneContextIndex
 #else

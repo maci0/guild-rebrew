@@ -90,7 +90,7 @@ void gm_UpdateOwnerBuildings(unsigned int arg)
 			*(int*) (rec + 0x4d) = 0;
 			*(int*) (rec + 0x51) = 0;
 			*(int*) (rec + 0x55) = 0;
-			if ((*(unsigned short*) (rec + 0x5a) & 0x3800) != 0) {
+			if (0 != (*(unsigned short*) (rec + 0x5a) & 0x3800)) {
 				cm_RequestChangeBits(*(int*) (rec + 1), 0x5a, 2, 0, 0x3800);
 				count++;
 			}

@@ -30,17 +30,7 @@ typedef struct PathGrid {
 #define ADDR_678C10 0x678c10
 #endif
 #if defined(REBREW_GOLD)
-/* Native Gold path state and neighbor/cost tables. */
-#define ch_PathGridMask (*(int*) 0x005f7f60)
-#define ch_PathGridShift (*(int*) 0x005f7f64)
-#define ch_PathNeighborRowOffsets ((short*) 0x005f7f78)
-#define ch_PathForwardFlag (*(unsigned char*) 0x01460aa0)
-#define ch_PathCostTable (*(float**) 0x01460aa4)
-#define ch_PathReverseFlag (*(unsigned char*) 0x01460aa8)
-#define ch_PathSearchMark (*(short*) 0x01460ab2)
-#define ch_PathGoalNode (*(unsigned short*) 0x01460abc)
-#define ch_PathMeetNode (*(unsigned short*) 0x01460abe)
-#define ch_PathHeuristicScale (*(float*) 0x01460ac0)
+/* Native Gold path neighbor/step tables. */
 #define PATH_X_ADDRESS 0x005f7f68
 #define PATH_STEP_ADDRESS 0x005f7f88
 #else
