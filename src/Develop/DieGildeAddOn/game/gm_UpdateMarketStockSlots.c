@@ -132,8 +132,8 @@ void gm_UpdateMarketStockSlots(int player)
 				if (ent2 != 0) {
 					o = gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 5);
 					while (o != 0) {
-						count++;
 						o = gm_NextEntityQueryMatch();
+						count++;
 					}
 					o = gm_QueryEntities(ent->children, 1, 4, 0x11);
 					if (o != 0 && (int) ((OBJECT_INSTANCE*) o)->f_1c.u8[0] < count) {

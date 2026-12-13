@@ -36,14 +36,14 @@ int sprintf(char*, const char*, ...);
 /* ADDRESS: GOLDDE 0x004f4350 */
 void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 {
-	int tmp[6];
+	int max = 0;
 	char buf[0x100];
 	int n = 0;
 	int i;
 	int j;
 	int sum;
 	int cnt;
-	int max = 0;
+	int tmp[6];
 	int v;
 	float fsum;
 	float fpts;

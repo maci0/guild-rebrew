@@ -15,7 +15,6 @@ void d3snd_PlayNamedSceneSound(char* p)
 	char* s;
 	char* d;
 	char* l;
-	char* r;
 	int bn;
 	int br;
 	int v;
@@ -34,9 +33,9 @@ void d3snd_PlayNamedSceneSound(char* p)
 	} while (*s++ != 0);
 
 	l = strstr(buf, str_l);
-	r = strstr(buf, str_r);
+	s = strstr(buf, str_r);
 	bn = (l == 0);
-	br = (int) r;
+	br = (int) s;
 	if (br != 0) {
 		br = 0x7d0;
 		bn = 0;

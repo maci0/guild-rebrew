@@ -180,14 +180,14 @@ void d3sm_Destroy(void*);
 
 void d3_ShutdownShadowSystem(void)
 {
+	*(int*) 0xfb925c = 0;
 	*(int*) 0xfb91dc = 0;
 	*(int*) 0xfb9260 = 0;
 	*(int*) 0x633dc8 = 0;
 	*(int*) 0x633dc4 = 0;
-	*(int*) 0xfb925c = 0;
 	m_FreeTracked(*(void**) 0xfb9218);
-	*(int*) 0xfb9218 = 0;
 	*(int*) 0xfb9220 = 0;
+	*(int*) 0xfb9218 = 0;
 	m_FreeTracked(*(void**) 0xfb9258);
 	*(int*) 0xfb9258 = 0;
 	d3s_FreeCache();

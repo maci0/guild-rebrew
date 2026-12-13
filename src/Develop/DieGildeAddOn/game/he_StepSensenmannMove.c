@@ -67,8 +67,8 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						dir[1] = pos1[1] - pos2[1];
 						dir[2] = pos1[2] - pos2[2];
 						if (len < 45.0f) {
-							ret = 2;
 							action->f_c4.s32 = 0;
+							ret = 2;
 							goto done;
 						}
 						keys[0] = action->f_ec;

@@ -39,6 +39,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 /* ADDRESS: GOLDDE 0x004897f0 */
 int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
+	int result;
 	Counts cnt;
 	Msg b;
 	Msg a;
@@ -58,10 +59,12 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		type = 0x20;
 	}
 	if (busy != 0) {
-		return 0;
+		result = 0;
+		goto done;
 	}
 	if (kind != 0) {
-		return 0;
+		result = 0;
+		goto done;
 	}
 	p = (int*) (e + 0x5c);
 	q = p + 3;
@@ -91,7 +94,8 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 			if (*(int*) ((char*) o + 0xac) == *(int*) (e + 4)) {
 				rec = gm_LookupEntityRecordById(*(int*) ((char*) o + 0xb0));
 				if (rec == 0) {
-					return 0;
+					result = 0;
+					goto done;
 				}
 				slots[0].id = 0x167;
 				slots[1].id = 0;
@@ -107,15 +111,18 @@ int ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 		n = 1;
 	}
 	else {
-		return 0;
+		result = 0;
+		goto done;
 	}
 build:
 	gm_CheckEntityObjectSlots(e, n, slots, &cnt);
 	if (cnt.total == 6 && cnt.free == 0) {
-		return 0;
+		result = 0;
+		goto done;
 	}
 	if (cnt.blocked == n) {
-		return 0;
+		result = 0;
+		goto done;
 	}
 	if (cnt.total < 6) {
 		if (cnt.free == 0) {
@@ -132,16 +139,19 @@ build:
 			b.b = 1;
 			r = ai_SelectBestMethod(type, *(unsigned short*) e, 2, &a, &b);
 			if (r == 0) {
-				return 0;
+				result = 0;
+				goto done;
 			}
 			*out1 = a;
 			*out2 = b;
-			return r;
+			result = r;
+			goto done;
 		}
 	}
 	else {
 		if (cnt.free == 0) {
-			return 0;
+			result = 0;
+			goto done;
 		}
 	}
 	r = gm_RandomMod(n);
@@ -171,19 +181,24 @@ build:
 		b.b = -1;
 		break;
 	default:
-		return 0;
+		result = 0;
+		goto done;
 	}
 	b.d = 0x20;
 	if (slots[r].id == 0x170) {
 		r = ai_SelectBestMethod(type, *(unsigned short*) e, 3, &a, &b);
 		if (r == 0) {
-			return 0;
+			result = 0;
+			goto done;
 		}
 		*out1 = a;
 		*out2 = b;
-		return r;
+		result = r;
+		goto done;
 	}
 	*out1 = a;
 	*out2 = b;
-	return 0x20;
+	result = 0x20;
+done:
+	return result;
 }

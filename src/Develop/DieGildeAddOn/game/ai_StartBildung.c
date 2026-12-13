@@ -172,8 +172,8 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 			extra.msg.f2 = 1;
 			extra.msg.f5 = 0x3ee147ae;
 			action.msg.mode = 4;
-			action.msg.f1 = *(int*) (*(char**) (actorEntity + 0x170) + 1);
 			action.msg.f2 = 1;
+			action.msg.f1 = *(int*) (*(char**) (actorEntity + 0x170) + 1);
 			r = ai_SelectBestMethod(4, *(unsigned short*) actorEntity, 1, &extra.msg, &action.msg);
 			if (r != 0) {
 				*(Out495a80*) out1 = extra.msg;

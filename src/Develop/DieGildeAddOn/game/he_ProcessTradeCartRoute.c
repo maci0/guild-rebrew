@@ -86,9 +86,9 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		gm_AddTime(&job.timestamp, 0, 0, 10);
 		job.f58 = rec->entity_id.u32;
 		job.f64 = 5;
-		job.f84 = 0;
-		job.f5c = 100 - (unsigned char) rec->f_12.c;
 		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * flt_0_008;
+		job.f5c = 100 - (unsigned char) rec->f_12.c;
+		job.f84 = 0;
 		value = (price * (float) (100 - (unsigned char) rec->f_12.c));
 		cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.u32, gm_ActiveTownIndex, value);
 		cm_SendCopyEntityData((int) &job);

@@ -101,8 +101,8 @@ void d2_RunBlutracheDialog(char* entity)
 	memset(query + 7, -1, 8 * sizeof(int));
 	query[2] = gm_TargetPersonTypeMask;
 	query[3] = gm_TargetPersonFilter;
-	query[0] = 1;
 	query[1] = 0x400;
+	query[0] = 1;
 	query[4] = 6;
 	target = d2_OpenTargetPicker(query, *(int*) ADDR_14B5A2C, 0, 0);
 	if (target == 0) {

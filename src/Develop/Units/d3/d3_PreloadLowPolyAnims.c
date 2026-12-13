@@ -10,6 +10,7 @@
 /* ADDRESS: GOLDDE 0x00404090 */
 void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 {
+	int zero = 0;
 	D3_ANIMATION_OPTIONS opt;
 	int i;
 	va_list ap;
@@ -20,21 +21,21 @@ void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 	for (i = n; i > 0; i--) {
 		char* name; char* animation;
 		name = va_arg(ap, char*);
-		if (*name == 0) {
+		if (*name == zero) {
 			continue;
 		}
 		sprintf(path, "lowpolycharacter/%s/%s_%s_LOW.baf", obj + 0x230, name, obj + 0x230);
 		sprintf(low, "%s_%s_LOW.baf", name, obj + 0x230);
 		vfs_ToSlashes(low);
 		animation = d3_FindAnimByName(low);
-		if (animation == 0 && d3_LoadAnimStream(path, low, 1) == 0) { continue; }
-		memset(&opt, 0, sizeof(opt));
+		if (animation == zero && d3_LoadAnimStream(path, low, 1) == zero) { continue; }
+		memset(&opt, zero, sizeof(opt));
 		opt.queue = 1;
-		opt.reverse = 0;
-		opt.loop = 0;
-		*(int*) &opt = 0;
+		opt.reverse = zero;
+		opt.loop = zero;
+		*(int*) &opt = zero;
 		opt.layer = 8;
-		opt.mode = 0;
+		opt.mode = zero;
 		d3_AttachAnimationToContext(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low, opt);
 		d3_RemoveObjectAnimation(*(char**) (*(char**) (obj + 0x22c) + 0x1ec) + 0xf4, low);
 	}

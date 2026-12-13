@@ -41,7 +41,7 @@ int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* 
 	if (building->slot_index.u16 == 0xffff)
 		return 0;
 	amount = gm_GetSeasonTreasury(g_slot_table + building->slot_index.u16 * 0x21c, gm_ActiveTownIndex);
-	if (*(float*) (itemReq + 0x14) > 0.0f && *(float*) (itemReq + 0x14) < 1.0f)
+	if (0.0f < *(float*) (itemReq + 0x14) && *(float*) (itemReq + 0x14) < 1.0f)
 		amount = ((float) amount * *(float*) (itemReq + 0x14));
 	who = gm_ActiveTownIndex;
 	if (amount < (int) gm_GetSeasonPrice(*(int*) (itemReq + 4), who))

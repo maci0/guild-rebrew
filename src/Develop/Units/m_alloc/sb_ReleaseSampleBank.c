@@ -43,7 +43,7 @@ int sb_ReleaseSampleBank(char* a0)
 		goto done;
 	}
 	do {
-		if (bank == a0) {
+		if ((bank - a0) == 0) {
 			goto found;
 		}
 		prev = bank;

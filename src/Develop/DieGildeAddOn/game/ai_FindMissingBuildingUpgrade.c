@@ -10,6 +10,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 /* ADDRESS: GOLDDE 0x004939b0 */
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
 {
+	unsigned int result;
 	unsigned char* rec;
 	unsigned char* bld;
 	OBJECT_INSTANCE* parentItem;
@@ -27,7 +28,8 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 	parentItem = 0;
 	idx = 0;
 	if (((BUILDING_PROTOTYPE*)rec)->component_count <= 0) {
-		return 0;
+		result = 0;
+		goto done;
 	}
 	reqSlot = (unsigned short*) (rec + 0xa5);
 	compSlot = (unsigned short*) (rec + 0x23);
@@ -44,10 +46,12 @@ label:
 							*outItem = *(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff;
 							if (parentItem != 0) {
 								*outContainer = parentItem->entity_id.u32;
-								return 1;
+								result = 1;
+								goto done;
 							}
 							*outContainer = 0xffffffff;
-							return 1;
+							result = 1;
+							goto done;
 						}
 					}
 				}
@@ -93,7 +97,10 @@ label:
 		reqSlot += 2;
 		compSlot += 1;
 		if (idx >= (int) ((BUILDING_PROTOTYPE*)rec)->component_count) {
-			return 0;
+			result = 0;
+			goto done;
 		}
 	} while (1);
+done:
+	return result;
 }

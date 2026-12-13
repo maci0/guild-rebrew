@@ -58,8 +58,8 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x30e, (char*) 0x5fa450);
 		}
-		locked = 1;
 		back = ddsd_back;
+		locked = 1;
 	}
 	x8 = (char*) 0x7c;
 	xc = (char*) ddsd2;

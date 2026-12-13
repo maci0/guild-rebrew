@@ -82,6 +82,9 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 			acc = ((double) acc + d);
 		} while (--k != 0);
 	}
-	res1 = (int) CLAMPF((float) (end->min + end->hour * 60), f1 * 60.0f, f2 * 60.0f);
+	{
+		int endMin = end->min;
+		res1 = (int) CLAMPF((float) (endMin + end->hour * 60), f1 * 60.0f, f2 * 60.0f);
+	}
 	return acc - (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f) + res1;
 }

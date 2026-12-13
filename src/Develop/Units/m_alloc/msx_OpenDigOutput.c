@@ -27,7 +27,7 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 		goto fail;
 	}
 	index = msx_FindFreeWaveDriver();
-	if (index < 0) {
+	if (((unsigned int) index) >> 31) {
 		goto fail;
 	}
 	rec = m_alloc(0x1c, str_sfx_OpenDigOutput);

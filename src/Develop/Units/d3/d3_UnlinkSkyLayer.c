@@ -77,9 +77,10 @@ void* d3_AddSkyLayer(
 						} while (next != 0);
 					}
 					*(unsigned int**) (cur + 0x28) = node;
-					return node;
 				}
-				*(unsigned int**) (owner + 0xac0) = node;
+				else {
+					*(unsigned int**) (owner + 0xac0) = node;
+				}
 			}
 			else {
 				node[10] = *(unsigned int*) (owner + 0xac0);

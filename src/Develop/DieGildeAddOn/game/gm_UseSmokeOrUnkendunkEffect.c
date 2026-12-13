@@ -80,9 +80,9 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 		((HE_MESSAGE_HEADER*) buf)->f_2c.s32 = gm_GameTimeHour;
 		buf[4] = 0x76;
 		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
-		((HE_MESSAGE_HEADER*) buf)->f_34.u16 = gm_GameTimeTailWord;
-		buf[0x36] = 0x0a;
 		*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
+		buf[0x36] = 0x0a;
+		((HE_MESSAGE_HEADER*) buf)->f_34.u16 = gm_GameTimeTailWord;
 		*(unsigned short*) (buf + 0x6e) = 0x178;
 		cm_SendCopyEntityData(buf); fill0_5dc5e0(buf, 0xf8);
 	} else {

@@ -54,9 +54,9 @@ unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4
 		v9 = he_fn_Handlung();
 	}
 	gm_GetOppositeStatIndex(*(unsigned char*) (a1 + 0x164));
-	memset(&v12[1], 0, 0x3c);
-	i = 0;
 	p = (unsigned char*) (v7 + 0x75);
+	i = 0;
+	memset(&v12[1], 0, 0x3c);
 	do {
 		*(int*) ((char*) v13 + i + 4) = gm_GetOppositeStatIndex(*p);
 		i += 4;

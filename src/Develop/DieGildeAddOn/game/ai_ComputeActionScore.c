@@ -21,6 +21,7 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	int i;
 	int found;
 
+	v9 = 0.0f;
 	if (p4 == 0) {
 		base = 1.0f;
 	} else {
