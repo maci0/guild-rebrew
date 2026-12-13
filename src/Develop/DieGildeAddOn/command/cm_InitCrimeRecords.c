@@ -8,6 +8,8 @@ typedef Rec2d_9a3800 Rec2d;
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
+/* ADDRESS: GOLD 0x004f4350 */
+/* ADDRESS: GOLDTL 0x004f6740 */
 /* ADDRESS: GOLDDE 0x004e2520 */
 void cm_InitCrimeRecords(void)
 {

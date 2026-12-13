@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 char* ch_FindCharacterByName(char*);
 
+/* ADDRESS: GOLD 0x004cc110 */
+/* ADDRESS: GOLDTL 0x004ccc90 */
 /* ADDRESS: GOLDDE 0x004ba470 */
 int cm_ExUpdateCharacterSubRecord(char* x, char* out)
 {

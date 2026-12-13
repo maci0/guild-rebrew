@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c4a60 */
+/* ADDRESS: GOLDTL 0x004c5420 */
 /* ADDRESS: GOLDDE 0x004b2de0 */
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask)
 {

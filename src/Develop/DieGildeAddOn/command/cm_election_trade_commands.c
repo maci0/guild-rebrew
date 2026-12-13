@@ -30,6 +30,7 @@ extern char* gm_CityEntity;
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 void gm_HandleAllianceCommand(int a, int b, int c, int d);
 
+/* ADDRESS: GOLD 0x004cc390 */
 /* ADDRESS: GOLDTL 0x004ccf10 */
 /* ADDRESS: GOLDDE 0x004ba6f0 */
 int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)

@@ -12,6 +12,8 @@ typedef struct {
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
+/* ADDRESS: GOLD 0x004c4c60 */
+/* ADDRESS: GOLDTL 0x004c5620 */
 /* ADDRESS: GOLDDE 0x004b2fe0 */
 int cm_SendSetHE(char mode, unsigned char* e)
 {

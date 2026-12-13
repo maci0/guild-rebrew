@@ -22,6 +22,8 @@ Figure* cm_GetCommandResult(int);
 
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 
+/* ADDRESS: GOLD 0x0050e330 */
+/* ADDRESS: GOLDTL 0x00511900 */
 /* ADDRESS: GOLDDE 0x004fc4a0 */
 void cm_DistributeStartingWares(int count, int size, int* faces)
 {

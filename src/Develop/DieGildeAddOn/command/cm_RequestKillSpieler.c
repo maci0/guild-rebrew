@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c4e00 */
+/* ADDRESS: GOLDTL 0x004c57e0 */
 /* ADDRESS: GOLDDE 0x004b3180 */
 void cm_RequestKillSpieler(int entityId, int flag)
 {

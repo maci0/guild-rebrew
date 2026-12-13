@@ -17,6 +17,8 @@ typedef struct
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
+/* ADDRESS: GOLD 0x004f3910 */
+/* ADDRESS: GOLDTL 0x004f5d00 */
 /* ADDRESS: GOLDDE 0x004e1ae0 */
 int cm_UpdateStraftatState(int a, int b, unsigned int st, int flag)
 {
