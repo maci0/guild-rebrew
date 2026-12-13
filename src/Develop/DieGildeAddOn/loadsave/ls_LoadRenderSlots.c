@@ -90,8 +90,8 @@ int ls_LoadRenderSlots(void* file, int version)
                 return 0;
             }
         } else {
-            *(unsigned int*) (p + 0xc) = 0x3f800000;
             *(unsigned int*) (p + 0x10) = 0x3f800000;
+            *(unsigned int*) (p + 0xc) = 0x3f800000;
         }
         if (!ls_ReadVfsDataChecked((p + 0x14), 4, 1, file)) {
             return 0;

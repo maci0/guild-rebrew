@@ -7,6 +7,10 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #ifdef REBREW_GOLD
+extern char d2_FormsPath[];
+extern int d2_CurrentFormIndex;
+extern char d2_Forms[];
+extern char* txt_TextEntries[];
 #endif
 extern float flt_0_0;
 extern char str_empty[];
@@ -78,12 +82,12 @@ int d2_LoadForm(short x, short y, char* name)
     unsigned char aux0;
 
     strcpy(path, name);
-    if (!I32(0x6ed984)) {
-        strcpy(path, (char*)0x5fe608);
+    if (!d2_LoadFormDirectFlag) {
+        strcpy(path, d2_FormsPath);
         strcat(path, name);
         strcat(path, ".form");
     }
-    file = vfs_Tfopen(path, "rb", *(void**)0x6333fc);
+    file = vfs_Tfopen(path, "rb", (void*)vfs_RootDir);
     if (!file) {
         sprintf(message, "Konnte die Form\n %s\nnicht laden...", name);
         return -1;
@@ -117,7 +121,7 @@ int d2_LoadForm(short x, short y, char* name)
         }
     }
     dialogOff = slot * 0x2ac;
-    I32(dialogOff + 0xfb11b4) = I32(0x6ed94c) - 1;
+    I32(dialogOff + 0xfb11b4) = d2_MaxAllocatedElementId - 1;
     if (count > 0) {
         v1 = (char*)0x633f18;
         v2 = (char*)0x68dd68;
@@ -265,15 +269,15 @@ int d2_LoadForm(short x, short y, char* name)
     I32(dialogOff + 0xfb11bc) = 1;
     I32(dialogOff + 0xfb11c0) = 1;
     I32(dialogOff + 0xfb1020) = slot;
-    I32(0x6ed958) = slot;
-    I32(0x6ed984) = 0;
+    d2_CurrentFormIndex = slot;
+    d2_LoadFormDirectFlag = 0;
     strcpy((char*)(dialogOff + 0xfb124c), name);
     window = (char*)&d2_Windows[I32(dialogOff + 0xfb1024)];
     if (x != 0 && y != 0) {
         d2_MoveElement(x, y, I32(window + 0x26c));
     }
-    if ((int)S16(window + 4) + S16(window + 8) > (int)S16(0xfb9072)) {
-        d2_MoveElement((S16(0xfb9072) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
+    if ((int)S16(window + 4) + S16(window + 8) > (int)S16(&d2_ViewportWidth)) {
+        d2_MoveElement((S16(&d2_ViewportWidth) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
     }
     return slot;
 }

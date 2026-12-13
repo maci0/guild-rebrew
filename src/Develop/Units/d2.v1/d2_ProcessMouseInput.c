@@ -13,41 +13,55 @@ typedef struct {
 	int used;
 } MouseRect;
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_HoveredControlId;
+extern int d2_MouseChildIndex;
+extern int d2_HitWindowResult;
+extern int io_MessageBoxClickPending;
+extern char* d2_MouseSoundBank;
+extern int d2_MousePreviousButton;
+extern int d2_MousePressedChildId;
+extern int tp_d2_HoveredControl;
+extern int d2_MousePressedRectId;
+extern int d2_MouseHoveredRectId;
+extern int d2_ActiveFormId;
+extern int d2_FontHeight;
+void d2_NoOp541cb0(int);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);
 
 #define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
 #define MOUSE_RADIO ((D2_RADIO_GROUP*) 0xfa5aa4)
 #define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
-#define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) 0xf8f120)[i])
+#define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) d2_Windows)[i])
 #define MOUSE_CHILDREN(w) ((w).list)
 #define MOUSE_CONTROL_TOGGLE(s) ((s).value_028)
 #define MOUSE_CONTROL_STATE(s) ((s).value_02c)
 #define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (gold)))
 #define MOUSE_DIMENSION(v, gold, tl) (*(short*) ((v) + (gold)))
 #define MOUSE_SET_RADIO d2_SetElementValue
-#define MOUSE_SCROLL_CHANGED ((void (*)(int)) 0x541cb0)
-#define MOUSE_X (*(short*) 0xf8a674)
-#define MOUSE_Y (*(short*) 0xf8a676)
-#define MOUSE_ACTION (*(int*) 0xf8aacc)
-#define MOUSE_HIT_WINDOW (*(int*) 0x5fe72c)
-#define MOUSE_WINDOW_ID (*(int*) 0xf8aad0)
-#define MOUSE_CHILD_INDEX (*(int*) 0xf8aa80)
-#define MOUSE_CONTROL_ID (*(int*) 0x5fe710)
-#define MOUSE_CLICK (*(int*) 0x1467398)
-#define MOUSE_DOWN (*(int*) 0x1467390)
-#define MOUSE_BUTTON (*(int*) 0xf8a668)
-#define MOUSE_HANDLED (*(int*) 0x6310bc)
-#define MOUSE_FORM_ID (*(int*) 0xf8aac4)
-#define MOUSE_SOUND_BANK (*(char**) 0x6ed990)
+#define MOUSE_SCROLL_CHANGED d2_NoOp541cb0
+#define MOUSE_X (*(short*) &d2_MouseX)
+#define MOUSE_Y (*(short*) &d2_MouseY)
+#define MOUSE_ACTION d2_HoveredControlId
+#define MOUSE_HIT_WINDOW d2_HitWindowResult
+#define MOUSE_WINDOW_ID d2_HoveredWindow
+#define MOUSE_CHILD_INDEX d2_MouseChildIndex
+#define MOUSE_CONTROL_ID d2_CurrentElementId
+#define MOUSE_CLICK io_LeftButtonPressed
+#define MOUSE_DOWN io_LeftButtonHeld
+#define MOUSE_BUTTON d2_DialogButtonAction
+#define MOUSE_HANDLED io_MessageBoxClickPending
+#define MOUSE_FORM_ID d2_ActiveFormId
+#define MOUSE_SOUND_BANK d2_MouseSoundBank
 #define MOUSE_CLICK_SOUND ((const char*) 0x5febe8)
 #define MOUSE_ALTERNATE_SOUND ((const char*) 0x5febd0)
-#define MOUSE_PREVIOUS_BUTTON (*(int*) 0xf8aa9c)
-#define MOUSE_PRESSED_CHILD (*(int*) 0xf8a65c)
-#define MOUSE_HOVERED_CONTROL (*(int*) 0xf8a670)
-#define MOUSE_PRESSED_RECT (*(int*) 0x5febb0)
-#define MOUSE_HOVERED_RECT (*(int*) 0x5febb4)
-#define MOUSE_FONT_HEIGHT (*(int*) 0xf8f084)
+#define MOUSE_PREVIOUS_BUTTON d2_MousePreviousButton
+#define MOUSE_PRESSED_CHILD d2_MousePressedChildId
+#define MOUSE_HOVERED_CONTROL tp_d2_HoveredControl
+#define MOUSE_PRESSED_RECT d2_MousePressedRectId
+#define MOUSE_HOVERED_RECT d2_MouseHoveredRectId
+#define MOUSE_FONT_HEIGHT d2_FontHeight
 #else
 #include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"

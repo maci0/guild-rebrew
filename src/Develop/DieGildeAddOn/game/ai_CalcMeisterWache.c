@@ -363,7 +363,7 @@ check:
 				}
 				if ((*(short*) p != -1) && (*(int*) (p + 0x16c) == meister->home_building.s32) &&
 					(*(unsigned char*) (p + 0x165) != 0) && (*(int*) (p + 0x17c) == 0) && (*(int*) (p + 0x184) != 0) &&
-					(*(int*) (*(int*) (p + 0x184) + 0x2c) == *(int*) (*(int*) (p + 0x16c) + 1))) {
+					(*(int*) (*(int*) (p + 0x16c) + 1) == *(int*) (*(int*) (p + 0x184) + 0x2c))) {
 					j = *(int*) (p + 4);
 					*(int*) (msg + 0x58) = j;
 					n++;

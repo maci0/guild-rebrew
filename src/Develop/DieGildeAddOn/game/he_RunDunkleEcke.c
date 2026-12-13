@@ -107,9 +107,9 @@ void he_RunDunkleEcke(char* dlg)
 					break;
 				}
 			}
-			hit = 0;
-			tries--;
 			scan = (scan + ((HE_ACTION_RECORD*) dlg)->f_c8.s32) % 0x100;
+			tries--;
+			hit = 0;
 		} while (tries != 0);
 		scan = (scan + ((HE_ACTION_RECORD*) dlg)->f_c8.s32) % 0x100;
 		((HE_ACTION_RECORD*) dlg)->f_c4.s32 = scan;

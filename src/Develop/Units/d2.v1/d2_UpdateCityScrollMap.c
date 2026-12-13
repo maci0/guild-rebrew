@@ -38,22 +38,6 @@ void d2_DestroyGuiElement(int);
 #define ADDR_14D0020 0x1468ae0
 #define ADDR_1038140 0xfb1020
 #define ADDR_14D0C20 0x14696e0
-#define tp_ch_PathGrid ((char*) 0xfd7c50)
-#define d2_HoverLatchedFlag (*(int*) 0xf8aac8)
-#define io_MiddleButtonHeld (*(int*) 0x14673a8)
-#define io_UpKeyDown (*(char*) 0x1468288)
-#define io_LeftKeyDown (*(char*) 0x146828b)
-#define io_RightKeyDown (*(char*) 0x146828d)
-#define io_DownKeyDown (*(char*) 0x1468290)
-#define d2_CurrentElementId (*(int*) 0x5fe710)
-#define d2_SceneTooltipFormId (*(int*) 0x62a8cc)
-#define d2_CityScrollMapDragEnabled (*(int*) 0x62c26c)
-#define flt_5_33 (*(float*) 0x62c270)
-#define gm_GameTicks (*(volatile int*) 0x6333cc)
-#define d2_CurrentWindowId (*(int*) 0x6ed938)
-#define d2_CurrentWindow (*(char**) 0x6ed980)
-#define d2_CityMapHeight (*(int*) 0x6f4ee4)
-#define d2_CityMapWidth (*(int*) 0x6f4ee8)
 #define MAP_WINDOW_STRIDE 0x3c4
 #define MAP_FORM_STRIDE 684
 #define MAP_RELATED_OFFSET 0x200
