@@ -84,11 +84,11 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	fileCount = 0;
 	txt_EntryCount = 0;
 	v10 = 0x80;
-	p = (char*) txt_TextBanks + 0x68;
+	p = (char*) &BANK(0).text;
 	do {
 		*(int*) p = 0;
 		p += 0x74;
-	} while ((int) p < (int) txt_TextBanks + 0x3a68);
+	} while ((int) p < (int) ((char*) &BANK(0).text + 0x3a00));
 
 	p = m_alloc(0x4800000, "txt_txt_t:TextArray");
 	txt_TextBuffer = p;
@@ -102,7 +102,9 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	memset(txt_LabelNames, 0, 0x168000);
 	memset(txt_TextEntries, 0, 0x12000);
 	memset(txt_TextBanks, 0, 0x3a00);
-	for (p = (char*) txt_EntryVariantKinds; p < (char*) (txt_EntryVariantKinds + 0x4800); p += 4) *(int*) p = 0xff;
+	for (p = (char*) txt_EntryVariantKinds; p < (char*) (txt_EntryVariantKinds + 0x4800); p += 4) {
+		*(int*) p = 0xff;
+	}
 
 	txt_EntryCount = 0;
 	txt_TextBufferSize = 0;
@@ -123,9 +125,10 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (p != 0) {
 			*p = 0;
 		}
-		sprintf(path, "%s\\resources\\textbin_%s\\", "german");
+		sprintf(path, "german\\resources\\textbin_%s\\", main_IniLanguage);
 		strcpy(txt_ResourceOutputDir, path);
-	} else {
+	}
+	else {
 		strcpy(txt_TextSourceDir, "text\\");
 		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
@@ -133,9 +136,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	fp = (FILE*) _wfopen(definitionPath, "rt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not open Textfiledefinition!", "Error", 0x30);
-		m_FreeTracked(txt_TextBuffer);
-		txt_TextBuffer = 0;
-		return 0;
+		goto pass1_fail;
 	}
 
 	/* Pass 1: collect output path, header path and the include list. */
@@ -199,15 +200,18 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 			*q = 0;
 			strcpy(inc[fileCount++], p);
 			if (fileCount > 0x80) {
-				m_FreeTracked(txt_TextBuffer);
-				txt_TextBuffer = 0;
-				return 0;
+				goto pass1_fail;
 			}
 		}
-pass1_done:
-		;
+	pass1_done:;
 	} while ((STREAM_FLAG(fp) & 0x10) == 0);
 	fclose(fp);
+	goto pass2_start;
+pass1_fail:
+	m_FreeTracked(txt_TextBuffer);
+	txt_TextBuffer = 0;
+	return 0;
+pass2_start:;
 
 	/* Pass 2: compile every listed text file into its binary resource. */
 	for (fileIndex = 0; fileIndex < fileCount; fileIndex++) {
@@ -293,7 +297,8 @@ pass1_done:
 					}
 					txt_LabelEntryIndices[v18] = txt_EntryCount;
 					endPos = v10;
-					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 && line[endPos] != 9) {
+					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 &&
+						   line[endPos] != 9) {
 						endPos++;
 					}
 					memset(txt_LabelNames[v18], 0, 0x50);
@@ -312,7 +317,8 @@ pass1_done:
 									starts[k] = v14 + k * 0xa;
 								}
 								k = 0;
-							} else {
+							}
+							else {
 								strcpy(rec[k], rec[k - 1]);
 								strncat(rec[k], line + v10, endPos - v10);
 								strcpy(buf250, rec[k - 1]);
@@ -457,14 +463,14 @@ pass1_done:
 		memset(p, 0, txt_TextBufferSize);
 		offset = 0;
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			memcpy(BANK(fileIndex).text + offset, &txt_TextBuffer[v10 * 0x1000],
-				strlen(&txt_TextBuffer[v10 * 0x1000]) + 1);
+			len = (int) strlen(&txt_TextBuffer[v10 * 0x1000]);
+			memcpy(BANK(fileIndex).text + offset, &txt_TextBuffer[v10 * 0x1000], len + 1);
 			txt_TextEntries[v10] = BANK(fileIndex).text + offset;
-			offset += (int) strlen(&txt_TextBuffer[v10 * 0x1000]) + 1;
+			offset += len + 1;
 			if (offset > txt_TextBufferSize) {
 				ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
 			}
-			len = strlen(&txt_TextBuffer[v10 * 0x1000]);
+			len = (int) strlen(&txt_TextBuffer[v10 * 0x1000]);
 			for (k = 0; k < len; k++) {
 				if (txt_TextEntries[v10][k] == '|') {
 					txt_TextEntries[v10][k] = 0;

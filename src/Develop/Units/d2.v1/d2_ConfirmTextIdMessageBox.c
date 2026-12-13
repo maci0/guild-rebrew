@@ -15,9 +15,9 @@ typedef struct Obj2f4 {
 extern volatile int gm_GameTicks;
 extern char d2_ConfirmTextMsgBoxLock;
 extern char* d2_CurrentWindow;
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_68d760[];
 extern char s_68d74c[];
 extern char s_68d730[];
@@ -40,9 +40,9 @@ void d2_DestroyForm(int);
 #define CONFIRM_KIND (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x18))
 #else
 #define CONFIRM_ACCEPT 2
-#define CONFIRM_COUNT (((IdList*)d2_CurrentWindow)->count)
-#define CONFIRM_IDS (((IdList*)d2_CurrentWindow)->ids)
-#define CONFIRM_KIND (((D2_CONTROL_TL*)d2_Controls)[id].kind)
+#define CONFIRM_COUNT (((IdList*) d2_CurrentWindow)->count)
+#define CONFIRM_IDS (((IdList*) d2_CurrentWindow)->ids)
+#define CONFIRM_KIND (((D2_CONTROL_TL*) d2_Controls)[id].kind)
 #endif
 
 /* ADDRESS: GOLDDE 0x005c1410 */
@@ -55,6 +55,7 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	int ctx;
 	int i;
 	int id;
+	int* ids;
 
 	start = gm_GameTicks;
 	result = 0;
@@ -64,14 +65,18 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	wflags = main_LoopFlags & ~0x38;
 	if (flags & 2) {
 		h = d2_LoadForm(0, 0, s_68d760);
-	} else if (flags & 0x10) {
+	}
+	else if (flags & 0x10) {
 		h = d2_LoadForm(0, 0, s_68d74c);
-	} else if (flags & 0x20) {
+	}
+	else if (flags & 0x20) {
 		h = d2_LoadForm(0, 0, s_68d730);
-	} else if (flags & 0x100) {
+	}
+	else if (flags & 0x100) {
 		h = d2_LoadForm(0, 0, s_68d714);
 		d2_SetForm(h, 1);
-	} else {
+	}
+	else {
 		h = d2_LoadForm(0, 0, s_68d704);
 	}
 	if (flags & 8) {
@@ -82,9 +87,10 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	d2_ConfirmTextMsgBoxLock = 1;
 	ctx = d2_CreateRadioGroup(0);
 	for (i = 0; i < CONFIRM_COUNT; i++) {
-		id = CONFIRM_IDS[i];
+		ids = CONFIRM_IDS;
+		id = ids[i];
 		if (CONFIRM_KIND != d2_CONTROL_WINDOW) {
-			d2_AddToRadioGroup(ctx, id);
+			d2_AddToRadioGroup(ctx, ids[i]);
 		}
 	}
 	while (main_RunFrameLoop(d2_ConfirmTextIdMessageBox, wflags)) {
@@ -97,7 +103,8 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 				d2_DialogCloseRequested = 1;
 				result = 0;
 			}
-		} else {
+		}
+		else {
 			d2_DialogCloseRequested = 1;
 			result = 1;
 		}
@@ -113,4 +120,3 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	d2_DestroyForm(h);
 	return result;
 }
-

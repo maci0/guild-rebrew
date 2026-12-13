@@ -44,10 +44,14 @@ void ch_WalkOnPath58(char* obj)
 	int i;
 	int j;
 	int t;
+	int mask8;
 	float d;
 	float f;
 	float a;
-	char buf[0x100];
+	float dx;
+	float dy;
+	float dz;
+	char buf[0x120];
 	char name[0x80];
 
 	v = d3sm_GetObjectSuperMap(*(char**) (obj + 0x14));
@@ -74,7 +78,7 @@ void ch_WalkOnPath58(char* obj)
 		*(int*) (inst + 0x80) = 0;
 		*(int*) (inst + 0x7c) = 0;
 		*(int*) (inst + 0x70) = 0;
-		*(unsigned char*) (*(int*) (obj + 0x14) + 0x8c) &= 0xf7;
+		*(unsigned char*) (*(char**) (obj + 0x14) + 0x8c) &= 0xf7;
 		*(int*) (obj + 0xf4) = 0;
 		memset((inst + 0x90), 0, 0x80);
 		i = *(int*) (obj + 0x30);
@@ -86,8 +90,8 @@ void ch_WalkOnPath58(char* obj)
 		}
 		r = m_alloc(0x200, "ch_t:waypoints");
 		*(int*) (obj + 0xf4) = r;
-		if (!r) {
-			__asm { int 3 }
+		if (*(int*) (obj + 0xf4) == 0) {
+			*(int*) (obj + 0xf4) = *(int*) (*(int*) (obj + 0xf4));
 		}
 		*(int*) (obj + 0xf0) = 0x100;
 		*(int*) (obj + 0xf8) = 0;
@@ -95,17 +99,25 @@ void ch_WalkOnPath58(char* obj)
 		t = 0;
 		do {
 			t += 2;
-			*(unsigned char*) (t - 2 + *(int*) (obj + 0xf4)) = 0;
-			*(unsigned char*) (t - 1 + *(int*) (obj + 0xf4)) = 0;
+			*(unsigned char*) (*(int*) (obj + 0xf4) + t - 2) = 0;
+			*(unsigned char*) (*(int*) (obj + 0xf4) + t - 1) = 0;
 		} while (t < 0x200);
-		d3_GridPointToWorld((char*) v, *(unsigned char*) r, *(unsigned char*) (r + 1), (float*) (obj + 0x124));
+		d3_GridPointToWorld(
+			(char*) v,
+			*(unsigned char*) (*(int*) (obj + 0xf4)),
+			*(unsigned char*) (*(int*) (obj + 0xf4) + 1),
+			(float*) (obj + 0x124)
+		);
 		d3_GridPointToWorld((char*) v, i, j, (float*) (obj + 0x124));
 		*(int*) (obj + 0x104) = 0;
 		return;
 	}
+	mask8 = 8;
 	if (*(int*) (obj + 0x104) == 0) {
 		p = *(char**) (inst + 0x70);
-		if (p == 0 || (*(unsigned char*) (p + 0x6d) & 0x20) != 0) {
+		if (p != 0 && ((*(unsigned char*) (p + 0x6d) & 0x20) == 0)) {
+		}
+		else {
 			*(int*) (inst + 0x80) = 0;
 			if (*(int*) (inst + 0x7c) != 0) {
 				sprintf(buf, "morph_%i", (int) inst);
@@ -118,13 +130,23 @@ void ch_WalkOnPath58(char* obj)
 			if (*(int*) (*(int*) (inst + 0x34) + 0x1cc) == 0) {
 				ch_EnsureCharacterMeshes(inst);
 			}
-			p = ch_AttachAni(inst, *(int*) (inst + 0x124) != 0 ? "bewegung/karren_ziehen" : "bewegung/gehen", 1);
+			if (*(int*) (inst + 0x124) != 0) {
+				p = ch_AttachAni(inst, "bewegung/karren_ziehen", 1);
+			}
+			else {
+				p = ch_AttachAni(inst, "bewegung/gehen", 1);
+			}
 			*(char**) (inst + 0x70) = p;
 			if (p == 0) {
 				if (ch_SceneDebugSwitch) {
 					*(unsigned char*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
 				}
-				goto remove;
+				if (*(int*) (obj + 0xf4) != 0) {
+					m_FreeTracked(*(char**) (obj + 0xf4));
+					*(int*) (obj + 0xf4) = 0;
+				}
+				ch_RemoveQueueEntry(obj);
+				return;
 			}
 			*(unsigned char*) (p + 0x6d) &= 0xef;
 			*(int*) (*(char**) (inst + 0x70) + 0x70) = (*(int*) (*(char**) (inst + 0x70) + 0x70) & 0xfffffffd) | 1;
@@ -148,29 +170,23 @@ void ch_WalkOnPath58(char* obj)
 		}
 	}
 	if (*(unsigned char*) (obj + 0x190) != 0) {
-		sprintf(name, "%s_%s", "bewegung/gehen", inst + 0x130);
+		sprintf(name, "%s_%s", "bewegung/gehen", *(char**) (obj + 0x14) + 0x130);
 		vfs_ToSlashes(name);
 		if (*(int*) (inst + 0x70) != 0) {
 			d3_RemoveObjectAnimation(
-				*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4,
+				*(int*) (*(int*) (*(char**) (obj + 0x14) + 0x34) + 0x1ec) + 0xf4,
 				*(int*) (*(int*) (inst + 0x70) + 0x68)
 			);
 		}
 		*(int*) (inst + 0x70) = 0;
 		ch_AdjustHeightToGround(obj);
-		if (ch_SceneDebugSwitch) {
-			*(unsigned short*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
-		}
-		goto remove;
+		goto remove_debug;
 	}
-	if (*(int*) (obj + 0x104) == 0) {
-		if (*(int*) (inst + 0x70) != 0) {
-			return;
-		}
-		if (ch_SceneDebugSwitch) {
-			*(unsigned short*) (*(int*) (obj + 0x14) + 0x8c) |= 8;
-		}
-		goto remove;
+	if (*(int*) (obj + 0x104) == 0 && *(int*) (inst + 0x70) == 0) {
+		goto remove_debug;
+	}
+	if (*(int*) (obj + 0x104) == 0 && *(int*) (inst + 0x70) != 0) {
+		return;
 	}
 	state = ch_AdjustHeightToGround(obj);
 	p = *(char**) (inst + 0x70);
@@ -180,40 +196,34 @@ void ch_WalkOnPath58(char* obj)
 		if ((*(unsigned char*) (inst + 4) & 1) && ch_FootstepVoicesThisFrame < 3 &&
 			d3_GetContextIndex(*(int*) (inst + 0x88)) != 0) {
 			o = *(char**) (inst + 0x88);
-			if (*(int*) (o + 0xac) == 0) {
-				r = sb_PrepareVoice(d3snd_FootstepSampleBank, "normal_s");
-			}
-			else {
+			if (*(int*) (o + 0xac) != 0) {
 				strcpy(buf, "Normal_s");
-				switch (state) {
-				case 6:
-				case 0x0b:
-					strcpy(buf, "Stein_s");
-					break;
-				case 3:
-					strcpy(buf, "Erde_s");
-					break;
-				case 4:
-					strcpy(buf, "Wiese_s");
-					break;
-				case 8:
-					strcpy(buf, "Stein_s");
-					break;
-				case 0x0a:
-					strcpy(buf, "Pfuetze_s");
-					break;
-				}
 				if (state == 6 || state == 0x0b) {
 					strcpy(buf, "Stein_s");
 				}
+				else if (state == 3) {
+					strcpy(buf, "Erde_s");
+				}
+				else if (state == 4) {
+					strcpy(buf, "Wiese_s");
+				}
+				else if (state == 8) {
+					strcpy(buf, "Stein_s");
+				}
+				else if (state == 0x0a) {
+					strcpy(buf, "Pfuetze_s");
+				}
 				r = sb_PrepareVoice(d3snd_FootstepSampleBank, buf);
+			}
+			else {
+				r = sb_PrepareVoice(d3snd_FootstepSampleBank, "normal_s");
 			}
 			if (r != 0) {
 				d3snd_PlayObjectSound(r, *(char**) (inst + 0x34), 0x28, 500.0f);
 				ch_FootstepVoicesThisFrame++;
 			}
-			*(unsigned char*) (obj + 0x100) = *p;
 		}
+		*(unsigned char*) (obj + 0x100) = *(unsigned char*) (*(char**) (inst + 0x70));
 	}
 	if (*(float*) (inst + 0x1a4) < 1.0) {
 		*(float*) (inst + 0x1a4) += 0.01f;
@@ -226,31 +236,23 @@ void ch_WalkOnPath58(char* obj)
 			i < *(int*) (obj + 0xf0)) {
 			j = i;
 			q = table + i * 2;
-			for (;;) {
-				r = i + 0x20;
-				if (r > 0x100) {
-					r = 0x100;
-				}
-				if (j >= r) {
-					if (j != i) {
-						*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) =
-							(*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) & 0xfd) | 8;
-						*(unsigned char*) (*(int*) (inst + 0x70) + 0x6d) |= 0x20;
-						return;
-					}
-					goto next;
-				}
+			while (j < (i + 0x20 > 0x100 ? 0x100 : i + 0x20)) {
 				if (*(unsigned char*) q != 0 || *(unsigned char*) (q + 1) != 0) {
-					break;
+					*(int*) (obj + 0xf8) = j - 1;
+					goto next;
 				}
 				j++;
 				q += 2;
 			}
-			*(int*) (obj + 0xf8) = j - 1;
+			if (j != i) {
+				*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) &= 0xfd;
+				*(unsigned char*) (*(int*) (inst + 0x70) + 0x74) |= 8;
+				*(unsigned char*) (*(int*) (inst + 0x70) + 0x6d) |= 0x20;
+				return;
+			}
 		}
 	next:
-		i = *(int*) (obj + 0xf8) + 1;
-		*(int*) (obj + 0xf8) = i;
+		i = ++*(int*) (obj + 0xf8);
 		if (i >= *(int*) (obj + 0xf0)) {
 			ch_FinishAni(inst);
 			if (ch_SceneDebugSwitch) {
@@ -263,22 +265,16 @@ void ch_WalkOnPath58(char* obj)
 			ch_RemoveQueueEntry(obj);
 			return;
 		}
-		o = *(char**) (obj + 0x14);
-		q = (obj + 0x124);
-		d3_GridPointToWorld(
-			(char*) v,
-			*(unsigned char*) (table + i * 2),
-			*(unsigned char*) (table + i * 2 + 1),
-			(float*) q
-		);
-		d = d3_ComputeYawToTarget(*(char**) (o + 0x34), (float*) q);
+		j = *(unsigned char*) (table + i * 2 + 1);
+		t = *(unsigned char*) (table + i * 2);
+		d3_GridPointToWorld((char*) v, t, j, (float*) (obj + 0x124));
+		d = d3_ComputeYawToTarget(*(char**) (inst + 0x34), (float*) (obj + 0x124));
 		*(float*) (obj + 0x108) = d;
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
-		a = sqrt(
-			(*(float*) (o + 0x54) - *(float*) (obj + 0x12c)) * (*(float*) (o + 0x54) - *(float*) (obj + 0x12c)) +
-			(*(float*) (o + 0x50) - *(float*) (obj + 0x128)) * (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) +
-			(*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) * (*(float*) (o + 0x4c) - *(float*) (obj + 0x124))
-		);
+		dx = *(float*) (o + 0x4c) - *(float*) (obj + 0x124);
+		dy = *(float*) (o + 0x50) - *(float*) (obj + 0x128);
+		dz = *(float*) (o + 0x54) - *(float*) (obj + 0x12c);
+		a = sqrt(dx * dx + dy * dy + dz * dz);
 		*(float*) (obj + 0x10c) = a;
 		if (*(int*) (inst + 0x70) != 0) {
 			if (*(int*) (obj + 0xf8) < *(int*) (obj + 0xf0) - 1 || *(int*) (obj + 0xf0) <= 1) {
@@ -302,23 +298,27 @@ void ch_WalkOnPath58(char* obj)
 				f = 8.0f;
 			}
 			if (*(int*) (*(int*) (inst + 0x88) + 0xac) != 0) {
-				f *= 3.0f;
+				f *= 3.0;
 			}
-			p = *(char**) (inst + 0x70);
-			*(int*) (p + 0x4c) = *(int*) (obj + 0x124);
-			*(int*) (p + 0x50) = *(int*) (obj + 0x128);
-			*(int*) (p + 0x54) = *(int*) (obj + 0x12c);
-			*(float*) (p + 0x5c) = f;
-			*(unsigned char*) (p + 0x74) |= 2;
-			*(unsigned char*) (p + 0x74) &= 0xf7;
-			*(unsigned char*) (p + 0x6d) &= 0xdf;
+			*(int*) (*(char**) (inst + 0x70) + 0x4c) = *(int*) (obj + 0x124);
+			*(int*) (*(char**) (inst + 0x70) + 0x50) = *(int*) (obj + 0x128);
+			*(int*) (*(char**) (inst + 0x70) + 0x54) = *(int*) (obj + 0x12c);
+			*(float*) (*(char**) (inst + 0x70) + 0x5c) = f;
+			*(unsigned char*) (*(char**) (inst + 0x70) + 0x74) |= 2;
+			*(unsigned char*) (*(char**) (inst + 0x70) + 0x74) &= 0xf7;
+			*(unsigned char*) (*(char**) (inst + 0x70) + 0x6d) &= 0xdf;
 		}
 	}
+	o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 	if (*(float*) (obj + 0x108) < 0.0f) {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 		d = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
 		*(float*) (obj + 0x108) = d;
-		if (d > 0.04 || d < -0.04) {
+		if (d <= 0.04 && d >= -0.04) {
+			a = d + *(float*) (o + 0x88);
+			*(int*) (obj + 0x108) = 0;
+		}
+		else {
 			t = ch_UpdateTime - ch_LastUpdateTime;
 			f = t * 0.9090908765792847f;
 			if (*(int*) (inst + 4) & 8) {
@@ -327,22 +327,22 @@ void ch_WalkOnPath58(char* obj)
 			else if (*(int*) (inst + 4) & 0x10) {
 				f *= 1.4f;
 			}
+			a = *(float*) (o + 0x88);
 			if (fabs(d) > 2.094395160675049 && !(*(int*) (inst + 4) & 8)) {
-				f *= 0.32f;
+				a -= f * 0.32f;
 			}
 			else if (fabs(d) > 1.5707963705062866) {
-				f *= 0.19999998807907104f;
+				a -= f * 0.19999998807907104f;
 			}
 			else if (fabs(d) > 1.0471975803375244) {
-				f *= 0.14f;
+				a -= f * 0.14f;
 			}
 			else if (fabs(d) > 0.5235987901687622) {
-				f *= 0.08f;
+				a -= f * 0.08f;
 			}
 			else {
-				f *= 0.04f;
+				a -= f * 0.04f;
 			}
-			a = *(float*) (o + 0x88) - f;
 			a = fmod(a, 6.2831855f);
 			if (a < 0.0) {
 				a += 6.2831855f;
@@ -351,17 +351,17 @@ void ch_WalkOnPath58(char* obj)
 				a = d + *(float*) (o + 0x88);
 			}
 		}
-		else {
-			a = d + *(float*) (o + 0x88);
-			*(int*) (obj + 0x108) = 0;
-		}
 		d3_SetObjectEulerRotation(o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
 	}
 	else if (*(float*) (obj + 0x108) > 0.0f) {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
 		d = d3_ComputeYawToTarget(o, (float*) (obj + 0x124));
 		*(float*) (obj + 0x108) = d;
-		if (d > 0.04 || d < -0.04) {
+		if (d <= 0.04 && d >= -0.04) {
+			a = d + *(float*) (o + 0x88);
+			*(int*) (obj + 0x108) = 0;
+		}
+		else {
 			t = ch_UpdateTime - ch_LastUpdateTime;
 			f = t * 0.9090908765792847f;
 			if (*(int*) (inst + 4) & 8) {
@@ -370,20 +370,21 @@ void ch_WalkOnPath58(char* obj)
 			else if (*(int*) (inst + 4) & 0x10) {
 				f *= 1.4f;
 			}
+			a = *(float*) (o + 0x88);
 			if (fabs(d) > 2.094395160675049 && !(*(int*) (inst + 4) & 8)) {
-				a = *(float*) (o + 0x88) - f * 0.32f;
+				a -= f * 0.32f;
 			}
 			else if (fabs(d) > 1.5707963705062866) {
-				a = f * 0.19999998807907104f + *(float*) (o + 0x88);
+				a += f * 0.19999998807907104f;
 			}
 			else if (fabs(d) > 1.0471975803375244) {
-				a = f * 0.14f + *(float*) (o + 0x88);
+				a += f * 0.14f;
 			}
 			else if (fabs(d) > 0.5235987901687622) {
-				a = f * 0.08f + *(float*) (o + 0x88);
+				a += f * 0.08f;
 			}
 			else {
-				a = f * 0.04f + *(float*) (o + 0x88);
+				a += f * 0.04f;
 			}
 			a = fmod(a, 6.2831855f);
 			if (a < 0.0) {
@@ -393,19 +394,14 @@ void ch_WalkOnPath58(char* obj)
 				a = d + *(float*) (o + 0x88);
 			}
 		}
-		else {
-			a = d + *(float*) (o + 0x88);
-			*(int*) (obj + 0x108) = 0;
-		}
 		d3_SetObjectEulerRotation(o, *(int*) (o + 0x84), *(int*) &a, *(int*) (o + 0x8c));
 	}
 	else {
 		o = *(char**) (*(int*) (obj + 0x14) + 0x34);
-		a = sqrt(
-			(*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) * (*(float*) (o + 0x4c) - *(float*) (obj + 0x124)) +
-			(*(float*) (o + 0x50) - *(float*) (obj + 0x128)) * (*(float*) (o + 0x50) - *(float*) (obj + 0x128)) +
-			(*(float*) (o + 0x54) - *(float*) (obj + 0x12c)) * (*(float*) (o + 0x54) - *(float*) (obj + 0x12c))
-		);
+		dx = *(float*) (o + 0x4c) - *(float*) (obj + 0x124);
+		dy = *(float*) (o + 0x50) - *(float*) (obj + 0x128);
+		dz = *(float*) (o + 0x54) - *(float*) (obj + 0x12c);
+		a = sqrt(dx * dx + dy * dy + dz * dz);
 		if (a > *(float*) (obj + 0x10c) * 1.2) {
 			if (*(int*) (obj + 0xf8) >= *(int*) (obj + 0xf0) - 1) {
 				ch_SetPosition(*(char**) (obj + 0x14), (float*) (obj + 0x124), 0);
@@ -428,29 +424,44 @@ void ch_WalkOnPath58(char* obj)
 	p = *(char**) (inst + 0x70);
 	f = 0.7f;
 	if (*(int*) (inst + 0x2c) == -1 && *(int*) (*(int*) (inst + 0x34) + 0x204) != 0) {
-		f = 1.0f;
+		f = ch_GameWalkSpeedScale;
 		if (*(int*) (inst + 0x124) == 0) {
 			f += 0.2f;
 		}
 	}
 	if (*(unsigned char*) (inst + 4) & 8) {
 		if (state == 0x0b || state == 6) {
-			*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 1.9f;
+			f *= *(float*) (inst + 0x1a0);
+			f *= *(float*) (inst + 0x1a4);
+			*(float*) (p + 0x60) = f * 1.9f;
 			return;
 		}
-		*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 1.7f;
+		f *= *(float*) (inst + 0x1a0);
+		f *= *(float*) (inst + 0x1a4);
+		*(float*) (p + 0x60) = f * 1.7f;
+		return;
 	}
 	else {
 		if (state == 0x0b || state == 6) {
-			*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 2.5f;
+			f *= *(float*) (inst + 0x1a0);
+			f *= *(float*) (inst + 0x1a4);
+			*(float*) (p + 0x60) = f * 2.5f;
 			return;
 		}
-		*(float*) (p + 0x60) = f * *(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4) * 2.2f;
+		f *= *(float*) (inst + 0x1a0);
+		f *= *(float*) (inst + 0x1a4);
+		*(float*) (p + 0x60) = f * 2.2f;
+		return;
+	}
+remove_debug:
+	if (ch_SceneDebugSwitch) {
+		*(unsigned short*) (*(int*) (obj + 0x14) + 0x8c) |= (unsigned short) mask8;
 	}
 remove:
 	if (*(int*) (obj + 0xf4) != 0) {
 		m_FreeTracked(*(char**) (obj + 0xf4));
 		*(int*) (obj + 0xf4) = 0;
+	remove_after_free:;
 	}
 	ch_RemoveQueueEntry(obj);
 }

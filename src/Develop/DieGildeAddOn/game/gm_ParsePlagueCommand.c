@@ -12,7 +12,7 @@ int gm_ParsePlagueCommand(int a1, int a2, char* s)
 {
 	char buf[0xf8];
 	int v;
-	int w;
+	short tail;
 
 	if (*s != '-') {
 		return 0;
@@ -22,20 +22,21 @@ int gm_ParsePlagueCommand(int a1, int a2, char* s)
 		if (v <= 1) {
 			v = 1;
 		}
-	} else {
+	}
+	else {
 		v = 10;
 	}
 	memset(buf, 0, 0xf8);
-	w = *(int*) (gm_CityEntity + 4);
 	buf[4] = 0x59;
+	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 	*(int*) (buf + 0x58) = v;
-	((HE_MESSAGE_HEADER*) buf)->f_2c.s32 = gm_GameTimeHour;
-	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = w;
 	((HE_MESSAGE_HEADER*) buf)->f_28 = gm_GameTime.a;
+	((HE_MESSAGE_HEADER*) buf)->f_2c.s32 = *(int*) &gm_GameTimeHour;
+	tail = gm_GameTimeTailWord;
 	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
-	((HE_MESSAGE_HEADER*) buf)->f_34.u16 = gm_GameTimeTailWord;
-	((HE_MESSAGE_HEADER*) buf)->f_30 = gm_GameTimeSliceDword;
 	((HE_MESSAGE_HEADER*) buf)->f_36.u8 = 2;
+	((HE_MESSAGE_HEADER*) buf)->f_30 = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) buf)->f_34.u16 = tail;
 	((HE_MESSAGE_HEADER*) buf)->f_2c.u16 = 0xb;
 	cm_SendCopyEntityData(buf);
 	return 1;

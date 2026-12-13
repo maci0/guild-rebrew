@@ -32,6 +32,8 @@ void ch_UpdateContextCharacters(void)
 	char* e34;
 	char* g34;
 	char* g;
+	char** cp;
+	char** cp2;
 	char* s;
 	unsigned int num;
 	float v;
@@ -42,8 +44,8 @@ void ch_UpdateContextCharacters(void)
 
 	if (*(int*) ((*(char**) &cut_ActivePlayerEntity) + 4) == (*(int*) 0x60cb3c)) {
 		if ((unsigned int) gm_GameTicks % 350 == 0) {
-			for (i = 0; i < 32; i++) {
-				e = ch_ContextCharacters[i];
+			for (cp = ch_ContextCharacters; (int) cp < (int) &d3_DaylightCloudFactor; cp++) {
+				e = *cp;
 				if (e == 0) {
 					continue;
 				}
@@ -65,12 +67,12 @@ void ch_UpdateContextCharacters(void)
 			}
 		}
 	}
-	for (i = 0; i < 32; i++) {
-		e = ch_ContextCharacters[i];
-		found = 0;
+	for (cp = ch_ContextCharacters; (int) cp < (int) &d3_DaylightCloudFactor; cp++) {
+		e = *cp;
 		if (e == (char*) found) {
 			continue;
 		}
+		found = 0;
 		s = gm_GetEquippedCombatGear(e);
 		if (s != (char*) found && *(int*) s == 0x172) {
 			t = 0;
@@ -91,8 +93,8 @@ void ch_UpdateContextCharacters(void)
 			}
 			else {
 				best = 999999.0f;
-				for (j = 0; j < 32; j++) {
-					g = ch_ContextCharacters[j];
+				for (cp2 = ch_ContextCharacters; (int) cp2 < (int) &d3_DaylightCloudFactor; cp2++) {
+					g = *cp2;
 					if (g == 0) {
 						continue;
 					}
@@ -102,7 +104,8 @@ void ch_UpdateContextCharacters(void)
 					if (g[8] == 0) {
 						continue;
 					}
-					v = gm_GetCharacterDistFromTarget(e, *(char**) (*(char**) (g + 0x184) + 0x34));
+					i = *(int*) (g + 0x184);
+					v = gm_GetCharacterDistFromTarget(e, *(char**) (i + 0x34));
 					if (v < flt_100_0) {
 						found = 1;
 						if (v < best) {
@@ -110,11 +113,14 @@ void ch_UpdateContextCharacters(void)
 						}
 					}
 				}
-				d3_SetSubtreeVisible((int) *(char**) (*(char**) (e + 0x184) + 0x34), found);
+				o = *(char**) (e + 0x184);
+				e34 = *(char**) (o + 0x34);
+				d3_SetSubtreeVisible((int) e34, found);
 				if (found) {
-					t = (255.0f - best * flt_0_01 * 255.0f);
+					v = best * flt_0_01;
 					memset(&color, 0, sizeof(color));
 					color.c = 0;
+					t = (int) (255.0f - v * 255.0f);
 					color.a = t;
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 					*(unsigned char*) (e34 + 0x212) &= 0xfd;
@@ -131,16 +137,16 @@ void ch_UpdateContextCharacters(void)
 	other_effect:
 		s = gm_FindEntitySlot(e);
 		if (s != 0 && *(int*) (s + 4) == 2 && s[0x1d] != 0) {
-			g = gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
+			num = *(unsigned int*) (s + 0x10);
+			g = gm_LookupEntityRecordIn32SlotTable((int) num);
 			if (g != 0) {
-				o = *(char**) (e + 0x184);
 				if (CompareVector3WithinTolerance(
-						(float*) (*(char**) (o + 0x34) + 0x4c),
+						(float*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c),
 						(float*) (*(char**) (*(char**) (g + 0x184) + 0x34) + 0x4c),
 						10.0f
 					) == 0) {
 					v = d3_ComputeYawToTarget(
-						*(char**) (o + 0x34),
+						*(char**) (*(char**) (e + 0x184) + 0x34),
 						(float*) (*(char**) (*(char**) (g + 0x184) + 0x34) + 0x4c)
 					);
 					o = *(char**) (e + 0x184);

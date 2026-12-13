@@ -16,40 +16,45 @@ int d3_CreateConfiguredParticleEmitter(
 )
 {
 	char* system;
+	volatile char* dst;
 	int kind;
 	int callback;
+	volatile int result;
+	volatile int len;
+	system = 0;
 	kind = *(int*) configuration;
 	if (kind == 0) {
-		system = ((
-			char* (*)(unsigned int, char*, int, float, int, int)
-		) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x456340);
-		owner = (int) system;
+		system = ((char* (*) (unsigned int, char*, int, float, int, int
+		) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, 0x456340);
+		result = (int) system;
+		goto ready;
 	}
 	else if (kind == 1) {
 		callback = 0x456b50;
-		system = ((
-			char* (*)(unsigned int, char*, int, float, int, int)
-		) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback);
-		owner = (int) system;
+		result = (int) (system = ((char* (*) (unsigned int, char*, int, float, int, int
+						) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback));
 	}
 	else if (kind == 2) {
 		callback = 0x457450;
-		system = ((
-			char* (*)(unsigned int, char*, int, float, int, int)
-		) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback);
-		owner = (int) system;
+		result = (int) (system = ((char* (*) (unsigned int, char*, int, float, int, int
+						) ) 0x455820)(count, (char*) assetName, textureFlags, size, owner, callback));
 	}
 	else {
-		return 0;
+		goto finish;
 	}
-	if (owner != 0) {
-		d3_SetEffectPosition((char*) owner, position);
-		memcpy(system + 0x2c, configuration, 0xa4);
+ready:
+	if (system != 0) {
+		d3_SetEffectPosition(system, position);
+		len = 0xa4;
+		dst = (volatile char*) ((char*) result + 0x2c);
+		memcpy(dst, configuration, len);
+		system = (char*) result;
 		d3_SetEffectDirection(system, (int) (system + 0x6c), 0);
 		if (system[0xcd] & 1) {
 			*(int*) (system + 0x20) = 0;
 			system[0xcd] |= 2;
 		}
 	}
-	return owner;
+finish:
+	return (int) system;
 }

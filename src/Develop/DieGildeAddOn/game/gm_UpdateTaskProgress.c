@@ -120,9 +120,9 @@ static int ent34(char* e)
 void gm_UpdateTaskProgress(char* context)
 {
 	char b118[0x30];
-	char be8[0x30];
-	char bb8[0x30];
 	char b88[0x30];
+	char bb8[0x30];
+	char be8[0x30];
 	int v84;
 	int v80;
 	int v68;
@@ -248,6 +248,7 @@ void gm_UpdateTaskProgress(char* context)
 							v24 = 0;
 						}
 					}
+					goto after_dist;
 				}
 				else if (ent->f_0 != 0x174) {
 					if (tgt) {
@@ -260,6 +261,7 @@ void gm_UpdateTaskProgress(char* context)
 							v24 = 0;
 						}
 					}
+					goto after_dist;
 				}
 				else {
 					v24 = 0;
@@ -280,6 +282,7 @@ void gm_UpdateTaskProgress(char* context)
 							  ) != 0;
 					}
 				}
+			after_dist:
 				if (v24 != *((unsigned char*) p + 0x1d) || *(int*) (*(int*) (obj + 0x184) + 0x128) == 0) {
 					*((unsigned char*) p + 0x1d) = v24;
 					if (v24) {
@@ -291,22 +294,24 @@ void gm_UpdateTaskProgress(char* context)
 							v24 = gm_RandomMod(0xff) & 0xffff;
 							if (n == *(int*) ADDR_772E98) {
 								v80 =
-									((double) (unsigned int) *((unsigned char*) ent + 4) * dbl_0_01 *
-									 (double) (unsigned int) *((unsigned char*) obj + 0x83) * *(float*) ADDR_68B798);
+									((double) *((unsigned char*) ent + 4) * dbl_0_01 *
+									 (double) *((unsigned char*) obj + 0x83) * *(float*) ADDR_68B798);
 							}
 							else {
 								v80 =
-									((double) (unsigned int) *((unsigned char*) ent + 4) * dbl_0_01 *
-									 (double) (unsigned int) *((unsigned char*) obj + 0x83));
+									((double) *((unsigned char*) ent + 4) * dbl_0_01 *
+									 (double) *((unsigned char*) obj + 0x83));
 							}
-							if (v24 <= 0xff - v80) {
+							if (v24 > 0xff - v80) {
+								v24 = 1;
+							}
+							else {
 								v24 = 0;
 								p->f24 = 0;
 								goto after_prob;
 							}
-							v24 = 1;
 						}
-						if (v24) {
+						{
 							u = cut_RandMod(*((unsigned char*) ent + 6) - *((unsigned char*) ent + 5));
 							u += *((unsigned char*) ent + 5);
 							if (!tgt) {
@@ -315,9 +320,6 @@ void gm_UpdateTaskProgress(char* context)
 							else {
 								p->f24 = ((double) u * ((ENTITY_SLOT*) tgt)->scale.f32 * dbl_0_01);
 							}
-						}
-						else {
-							p->f24 = 0;
 						}
 					after_prob:
 						p->f20 = v24;
@@ -450,7 +452,7 @@ void gm_UpdateTaskProgress(char* context)
 					p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
 				}
 				p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
-				goto after2;
+				goto tail1_body;
 			tail2:
 				cm_RequestChangeBits(*(int*) (obj + 4), 0x1c8, 4, 0x20000000, 0);
 				p->timer = cm_SendCutCommand55(obj, 2, p);

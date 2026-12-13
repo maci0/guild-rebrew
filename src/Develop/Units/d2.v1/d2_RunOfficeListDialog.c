@@ -40,24 +40,22 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005cadc0 */
 /* ADDRESS: GOLDDE 0x005ac850 */
-char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallbackTitleId, int (* cb)(char*, int))
+char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallbackTitleId, int (*cb)(char*, int))
 {
 	D2_AMT_TARGET_ROW rec[8];
 	short* p;
 	char* res;
 	int dlg;
 	char* ent;
-	char* q;
+	register char* q;
 	int count;
 	int again;
-	int sel;
+	register int sel;
 	int i;
 	int j;
 	float f;
 
-	p = 0;
 	res = 0;
-	count = 0;
 	sel = 0;
 	dlg = d2_LoadForm(0, 0, "special\\amt2");
 	d2_CenterDialogWindows(dlg);
@@ -66,14 +64,17 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 		if (again) {
 			d2_SetForm(dlg, 2);
 			io_AppendText((char*) (0x6811b0));
-			if (sel)
+			if (sel) {
 				io_AppendText((char*) (0xa0), *(unsigned short*) p);
-			else
+			}
+			else {
 				io_AppendText((char*) (0x6a9ac4), officeKind + 0x12b2);
+			}
 			d2_SetForm(dlg, 3);
 			io_AppendText((char*) (0x6811b0));
-			if (titleId || fallbackTitleId)
+			if (titleId || fallbackTitleId) {
 				io_AppendText((char*) (titleId ? titleId : fallbackTitleId));
+			}
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			for (i = 0; i < 8; i++) {
@@ -88,86 +89,113 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 						count++;
 					}
 				}
-			} else if (officeKind > 0 && officeKind < 7) {
+			}
+			else if (officeKind > 0 && officeKind < 7) {
 				char buf[0x90];
 				count = amt_FindOfficeSlotsByKind(officeKind, 6, buf);
 				for (i = 0; i < count; i++) {
 					rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
 					rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
 				}
-			} else if (officeKind == 7) {
+			}
+			else if (officeKind == 7) {
 				char buf[0x90];
 				count = amt_CollectOfficeGroup7(0, 6, buf);
 				for (i = 0; i < count; i++) {
 					rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
 					rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
 				}
-			} else if (officeKind == 8) {
+			}
+			else if (officeKind == 8) {
 				char buf[0x78];
 				count = amt_FindOfficeSlotsByKind(officeKind, 5, buf);
 				for (i = 0; i < count; i++) {
 					rec[i].ent = (char*) gm_LookupEntityRecordById(*(int*) (buf + i * 0x18 + 4));
 					rec[i].text = *(unsigned char*) (buf + i * 0x18 + 8);
 				}
-			} else {
+			}
+			else {
 				goto fail;
 			}
-			if (count == 0)
+			if (count == 0) {
 				goto fail;
+			}
 			for (i = 0; i < count; i++) {
 				ent = rec[i].ent;
-				if (!ent)
+				q = (char*) (rec + i);
+				if (!ent) {
 					continue;
-				rec[i].text2 = 0;
-				rec[i].text1 = *(unsigned char*) (ent + 0xc) != 0 ? 0x6c9 : 0x6ca;
-				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9))
-				    && (*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
+				}
+				*(int*) (q + 0x20) = 0;
+				*(int*) (q + 0x1c) = *(unsigned char*) (ent + 0xc) != 0 ? 0x6c9 : 0x6ca;
+				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) &&
+					(*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = 0;
 					for (j = he_StartHandlungSearch(1, 0, 0x6f); j; j = he_fn_Handlung()) {
-						if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4))
-						    && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
-							rec[i].text2 = 0x6cc;
+						if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4)) &&
+							(*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
+							*(int*) (q + 0x20) = 0x6cc;
 							break;
 						}
 					}
 				}
-				rec[i].text3 = 0;
+				*(int*) (q + 0x24) = 0;
 				if (CountMatchingStraftatEntries(*(int*) (ent + 4), gm_LocalPlayerSlot) > 0) {
-					rec[i].text3 = 0x6cd;
-				} else {
+					*(int*) (q + 0x24) = 0x6cd;
+				}
+				else {
 					for (j = he_StartHandlungSearch(1, 0, 0x18); j; j = he_fn_Handlung()) {
-						if ((*(unsigned short*) (j + 8) == gm_LocalPlayerSlot) && (*(int*) (ent + 4) == *(int*) (j + 0xc4))) {
-							rec[i].text3 = 0x6ce;
+						if ((*(unsigned short*) (j + 8) == gm_LocalPlayerSlot) &&
+							(*(int*) (ent + 4) == *(int*) (j + 0xc4))) {
+							*(int*) (q + 0x24) = 0x6ce;
 							break;
 						}
 					}
 				}
-				rec[i].text4 = 0;
+				*(int*) (q + 0x28) = 0;
 				for (j = he_StartHandlungSearch(1, 0, 0x45); j; j = he_fn_Handlung()) {
-					if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4))
-					    && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
-						rec[i].text4 = 0x6cb;
+					if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4)) &&
+						(*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
+						*(int*) (q + 0x28) = 0x6cb;
 						break;
 					}
 				}
-				if (!rec[i].text4) {
+				if (!*(int*) (q + 0x28)) {
 					f = gm_GetEntityHealth(ent);
-					if (f < flt_100_0)
-						rec[i].text4 = 0x6d2;
-					else if (f < flt_350_0)
-						rec[i].text4 = 0x6d1;
-					else if (f < flt_650_0)
-						rec[i].text4 = 0x6d0;
-					else
-						rec[i].text4 = 0x6cf;
+					if (f < flt_100_0) {
+						*(int*) (q + 0x28) = 0x6d2;
+					}
+					else if (f < flt_350_0) {
+						*(int*) (q + 0x28) = 0x6d1;
+					}
+					else if (f < flt_650_0) {
+						*(int*) (q + 0x28) = 0x6d0;
+					}
+					else {
+						*(int*) (q + 0x28) = 0x6cf;
+					}
 				}
 			}
-			if (officeKind && (officeKind != 7))
-				d2_DrawOfficeCandidateGrid(d2_CurrentWindowId, officeKind, arg1, count, (int) rec,
-				    p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0));
-			else
-				d2_DrawPersonCardGrid(d2_CurrentWindowId, officeKind, arg1, count, (int) rec,
-				    (int) (p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0)));
+			if (officeKind && (officeKind != 7)) {
+				d2_DrawOfficeCandidateGrid(
+					d2_CurrentWindowId,
+					officeKind,
+					arg1,
+					count,
+					(int) rec,
+					p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0)
+				);
+			}
+			else {
+				d2_DrawPersonCardGrid(
+					d2_CurrentWindowId,
+					officeKind,
+					arg1,
+					count,
+					(int) rec,
+					(int) (p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0))
+				);
+			}
 			again = 0;
 		}
 		if (io_RightButtonReleased) {
@@ -175,21 +203,24 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 			goto loopend;
 		}
 		if (!(io_MiddleButtonHeld)) {
-			if (sel == 0)
+			if (sel == 0) {
 				goto select;
+			}
 			sel = 0;
 			p = 0;
 			again = 1;
 			goto loopend;
-		} else {
+		}
+		else {
 			if (sel == 0) {
 				res = 0;
 				p = 0;
 				j = 0;
 				if (count > 0) {
 					while (j < count) {
-						if (rec[j].h2 == d2_CurrentElementId)
+						if (rec[j].h2 == d2_CurrentElementId) {
 							break;
+						}
 						j++;
 					}
 					if ((j > -1) && (j < count)) {
@@ -207,14 +238,15 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				goto loopend;
 			}
 		}
-select:
+	select:
 		if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
 			res = 0;
 			if (count > 0) {
 				j = 0;
 				while (j < count) {
-					if (rec[j].h1 == d2_CurrentElementId)
+					if (rec[j].h1 == d2_CurrentElementId) {
 						break;
+					}
 					j++;
 				}
 				if ((j > -1) && (j < count)) {
@@ -222,11 +254,13 @@ select:
 					if (*(unsigned short*) ent == 0xffff) {
 						sel = 0;
 						p = 0;
-					} else if (cb) {
+					}
+					else if (cb) {
 						d2_SetFormVisibility(dlg, 0);
 						res = cb(ent, 0) ? ent : 0;
 						d2_SetFormVisibility(dlg, 1);
-					} else {
+					}
+					else {
 						d2_DialogCloseRequested = 1;
 						res = ent;
 					}
@@ -234,7 +268,7 @@ select:
 			}
 			again = 1;
 		}
-loopend:
+	loopend:
 		if (!main_RunFrameLoop((int) d2_RunOfficeListDialog, 0x657c7)) {
 			d2_DestroyForm(dlg);
 			return res;

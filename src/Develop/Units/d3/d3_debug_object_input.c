@@ -46,9 +46,9 @@ int d3_SelectDebugLightAxis(int a1)
 /* ADDRESS: GOLDTL 0x00449630 */
 int d3_HandleDebugObjectInput(void)
 {
+	int h;
 	unsigned int ht;
 	unsigned int w;
-	int h;
 	float p44[4];
 	float p34[3];
 	float p28[3];
@@ -149,9 +149,9 @@ int d3_HandleDebugObjectInput(void)
 			s = (float) ht;
 			a18[0] = (float) dy / s;
 			r = ((float) fabs((float) dx) + 1.0f) * 30.0f / (float) w;
-			s = ((float) fabs((float) dy) + 1.0f) * 30.0f / s;
 			r = (3.0f < r ? 3.0f : r) * f04 * 256.0f;
-			f04 = (3.0f < s ? 3.0f : s) * a18[0] * -256.0f;
+			f04 = ((float) fabs((float) dy) + 1.0f) * 30.0f / s;
+			f04 = (3.0f < f04 ? 3.0f : f04) * a18[0] * -256.0f;
 		}
 	}
 	if (dirty != 0) {
@@ -189,7 +189,7 @@ call:
 	}
 	goto out;
 nonmega:
-	if ((g_14cf71d, io_ShiftKeyDown != 0)) {
+	if ((d3_DebugMouseAxisXEnabled, io_ShiftKeyDown != 0)) {
 		p28[1] = f14;
 		p34[2] = f04;
 		goto call;

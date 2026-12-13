@@ -156,6 +156,8 @@ void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLDDE 0x0057eb00 */
 void d2_ShowBuildingMenu(void)
 {
+	int gm_CheckEntityStock(void*, int, unsigned char);
+	int d2_CheckFundsAndNotify(int, int, int, unsigned char);
 	char path[0x104];
 	char buf[0x80];
 	Msg_599350 msg;
@@ -179,12 +181,13 @@ void d2_ShowBuildingMenu(void)
 	unsigned char v;
 	unsigned int avail;
 
-	if (!d2_TutorialAllowsFlag(0x40)) {
-		return;
-	}
 	prevIdx = -1;
 	prev = -1;
 	mode = 0;
+	flag = 0;
+	if (!d2_TutorialAllowsFlag(0x40)) {
+		return;
+	}
 	d2_DispatchTutorialInput(0xe, 0, 0, 0);
 	hwnd = d2_LoadForm(0, 0, (char*) ADDR_6AA298);
 	D2_CENTER_DLG(hwnd);
@@ -198,9 +201,10 @@ void d2_ShowBuildingMenu(void)
 	d2_SetForm(hwnd, 1);
 	io_AppendText((char*) (0x17eb));
 	d2_SetForm(hwnd, 2);
+	i = 1;
 	count = 0;
 	flag = 0;
-	for (i = 1; i < 10; i++) {
+	for (; i < 10; i++) {
 		if (i == 2 || i == 5) {
 			continue;
 		}
@@ -212,7 +216,7 @@ void d2_ShowBuildingMenu(void)
 		}
 		else {
 			if (i == 7) {
-				v = *(gm_LocalPlayerSlot * 0x21c + g_entity_type_bytes);
+				v = g_entity_type_bytes[gm_LocalPlayerSlot * 0x21c];
 				if (v >= 0x34 && v <= 0x39) {
 				}
 				else {
@@ -236,32 +240,34 @@ void d2_ShowBuildingMenu(void)
 		count++;
 		flag = 0;
 	}
-	D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = 1;
+	flag = i - 10;
+	i = 1;
+	D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = i;
 	while (1) {
 		if (d2_DialogButtonAction >= 0x6d4 && d2_DialogButtonAction < 0x6de) {
 			d2_BuildMenuSelectedCategory = d2_DialogButtonAction - 0x6d4;
-			D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = 1;
+			D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = i;
 			if (prev != -1) {
-				D2_CTL_V038(ids[prev]) = 0;
+				D2_CTL_V038(ids[prev]) = flag;
 			}
 		}
 		if (d2_BuildMenuSelectedCategory != prev) {
 			char* rec;
 
 			d2_SetForm(hwnd, 3);
-			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-			mode = 0;
+			d2_ClearWindowChildren(d2_CurrentWindowId, i);
+			mode = flag;
 			if (d2_BuildMenuSelectedCategory == 3) {
-				d2_HudTreasuryCitySlot = 1;
-				mode = gm_FindPublicTreasury(1);
+				d2_HudTreasuryCitySlot = i;
+				mode = gm_FindPublicTreasury(i);
 			}
 			else {
-				d2_HudTreasuryCitySlot = 0;
+				d2_HudTreasuryCitySlot = flag;
 			}
 			count = 0;
 			off = 0;
-			idx = 0;
 			rec = (char*) BUILD_MENU_NAMES;
+			idx = 0;
 			do {
 				if (gm_GetBuildingTypeCategory(idx) == d2_BuildMenuSelectedCategory) {
 					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx];
@@ -280,7 +286,7 @@ void d2_ShowBuildingMenu(void)
 							D2_CTL_V1CC(id) = 0x54;
 							d2_FormatCurrencyString(
 								gm_CalcBuildingCost(
-									(unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),
+									(unsigned char*) &gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c],
 									idx
 								),
 								gm_ActiveTownIndex,
@@ -318,37 +324,47 @@ void d2_ShowBuildingMenu(void)
 				off += 0x24d;
 				idx++;
 			} while ((int) rec < (int) BUILD_MENU_NAMES_END);
+			flag = 0;
 			prev = d2_BuildMenuSelectedCategory;
 		}
 		if (d2_DialogButtonAction >= 0x427 && d2_DialogButtonAction <= 0x47f) {
 			i = d2_DialogButtonAction - 0x427;
 			if (prevIdx != -1) {
-				D2_CTL_V038(prevIdx) = 0;
-				D2_CTL_V03C(prevIdx) = 0;
+				D2_CTL_V038(prevIdx) = flag;
+				D2_CTL_V03C(prevIdx) = flag;
 			}
 			prevIdx = d2_CurrentElementId;
 			if (mode != 0) {
-				txt = gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), i);
-				if (!d2_CheckFundsAndNotify((int) mode, ((OBJECT_INSTANCE*) mode)->children, txt, gm_ActiveTownIndex)) {
-					goto skip_place;
+				if (d2_CheckFundsAndNotify(
+						(int) mode,
+						((OBJECT_INSTANCE*) mode)->children,
+						gm_CalcBuildingCost((unsigned char*) &gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c], i),
+						gm_ActiveTownIndex
+					)) {
+					goto do_place;
 				}
+				goto skip_place;
 			}
 			else {
-				txt = gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), i);
-				if (!gm_CheckEntityStock(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, txt, gm_ActiveTownIndex)) {
+				if (!gm_CheckEntityStock(
+						&gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c],
+						gm_CalcBuildingCost((unsigned char*) &gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c], i),
+						gm_ActiveTownIndex
+					)) {
 					goto skip_place;
 				}
 			}
-			d2_SetFormVisibility(hwnd, 0);
+		do_place:
+			d2_SetFormVisibility(hwnd, flag);
 			obj = (char*) lc_GebaeudeAusrichten(i, path);
 			if (obj != 0) {
 				msg.f28 = gm_GameTime;
+				id = *(int*) (&gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c] + 4);
 				msg.type = 0x0d;
 				msg.f2c = gm_GameTimeHour;
-				msg.f36 = 2;
 				msg.f30 = gm_GameTimeSliceDword;
+				msg.f36 = 2;
 				msg.f34 = gm_GameTimeTailWord;
-				id = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
 				msg.f08 = id;
 				msg.f0c = id;
 				if (d2_BuildMenuSelectedCategory == 3) {
@@ -358,7 +374,7 @@ void d2_ShowBuildingMenu(void)
 					msg.f58 = id;
 				}
 				msg.f5c = i;
-				msg.f60 = gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), i);
+				msg.f60 = gm_CalcBuildingCost((unsigned char*) &gm_EntitySlotTable[gm_LocalPlayerSlot * 0x21c], i);
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), msg.pos);
 				d3_ComputeObjectYawToTarget(msg.rot, (int) obj);
 				strncpy(msg.name, path, 0x3f);
@@ -368,10 +384,12 @@ void d2_ShowBuildingMenu(void)
 			else {
 				d2_SetFormVisibility(hwnd, 1);
 			}
+			flag = 0;
 		}
 	skip_place:
+		i = 1;
 		if (io_RightButtonReleased != 0) {
-			d2_DialogCloseRequested = 1;
+			d2_DialogCloseRequested = i;
 		}
 		if (main_RunFrameLoop(d2_ShowBuildingMenu, 0x657c7) == 0) {
 			break;
@@ -380,6 +398,6 @@ void d2_ShowBuildingMenu(void)
 	if (hwnd != -1) {
 		D2_DESTROY_FORM(hwnd);
 	}
-	d2_HudTreasuryCitySlot = 0;
-	d2_DispatchTutorialInput(0xe, 0, 1, 0);
+	d2_HudTreasuryCitySlot = flag;
+	d2_DispatchTutorialInput(0xe, flag, i, flag);
 }

@@ -24,18 +24,18 @@ int gm_BuyBuilding(int, int, int, char*, int);
 int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
 {
 	extern float flt_0_25;
+	int A;
 	int i;
 	unsigned char* e;
 	HE_ACTION_RECORD* t;
 	int bits_lo;
 	int bits_hi;
 	int q[4];
-	int A;
 	int B;
 	int r;
+	int v;
 	char buf[0x220];
 	BUILDING_PROTOTYPE* prot;
-	char townIdx;
 
 	if (entityRec[2] == 3) {
 		return 0;
@@ -63,14 +63,14 @@ int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisio
 		if (*e != 0) {
 			unsigned char b;
 			bits_lo = 0;
-			bits_hi = 0;
+			b = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category;
 			prot = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];
-			b = prot->category;
-			if (b > 0x1f) {
-				bits_hi = (1U << (b - 0x20));
+			bits_hi = 0;
+			if (prot->category > 0x1f) {
+				bits_hi = (1U << (prot->category - 0x20));
 			}
 			else {
-				bits_lo = (1U << b);
+				bits_lo = (1U << prot->category);
 			}
 			if (*(unsigned short*) (e + 0x27) == *(unsigned short*) entityRec) {
 				if ((gm_ResidenceBuildingMaskLo & bits_lo) != 0) {
@@ -84,8 +84,7 @@ int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisio
 	}
 	return 0;
 found:
-	townIdx = gm_ActiveTownIndex;
-	A = (gm_GetSeasonTreasury(entityRec, townIdx) * flt_0_66);
+	A = (gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex) * flt_0_66);
 	r = gm_CheckPrivilege(1, (int) entityRec, (int) buf);
 	q[0] = (r == 2 || r == 4);
 	r = gm_CheckPrivilege(5, (int) entityRec, (int) buf);
@@ -137,9 +136,9 @@ found:
 				found1:
 					B = t->f_b0;
 					if (A < B) {
-						i = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-						r = B - A;
-						if ((float) r / (float) B < (float) (B - i) / (float) i * flt_neg_0_5 + flt_0_25) {
+						v = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
+						if ((float) (B - A) / (float) B < (float) (B - v) / (float) v * flt_neg_0_5 + flt_0_25) {
+							r = B - A;
 							*(int*) (decisionMsg + 8) = r;
 							*decisionMsg = 0x12;
 							return ai_StartKreditNehmen(
@@ -162,12 +161,13 @@ found:
 			if (*decisionMsg == 0) {
 				goto loop1;
 			}
+			return 0x10;
 		}
 	end1:
-		if (*decisionMsg == 0) {
-			return 0;
+		if (*decisionMsg != 0) {
+			goto ret16;
 		}
-		goto ret16;
+		return 0;
 	}
 	else {
 		if (*(unsigned char*) decisionMsg != 5) {
@@ -181,10 +181,13 @@ found:
 		if (*(unsigned char*) decisionMsg != 5) {
 			goto ret16;
 		}
-		r = A;
+
 	loop2:
 		if (e == 0) {
-			goto end2;
+			if (*(unsigned char*) decisionMsg == 5) {
+				return 0;
+			}
+			goto ret16;
 		}
 		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == *(int*) (decisionMsg + 4)) {
 			t = he_StartHandlungSearch(1, 0, 0x1b);
@@ -198,10 +201,10 @@ found:
 				goto next_ent2;
 			found2:
 				B = t->f_b0;
-				if (r < B) {
+				if (A < B) {
 					i = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-					r = B - r;
-					if ((float) r / (float) B < (float) (B - i) / (float) i * flt_neg_0_5 + flt_0_25) {
+					if ((float) (B - A) / (float) B < (float) (B - i) / (float) i * flt_neg_0_5 + flt_0_25) {
+						r = B - A;
 						*(int*) (decisionMsg + 8) = r;
 						*decisionMsg = 0x12;
 						return ai_StartKreditNehmen(
@@ -224,7 +227,7 @@ found:
 		if (*(unsigned char*) decisionMsg == 5) {
 			goto loop2;
 		}
-		goto ret16;
+		return 0x10;
 	end2:
 		if (*(unsigned char*) decisionMsg == 5) {
 			return 0;

@@ -100,7 +100,7 @@ void he_RunTaschendieb(int event)
 		t[1] = *(int*) &gm_GameTimeHour;
 		t[2] = gm_GameTimeSliceDword;
 		*(unsigned short*) (t + 3) = gm_GameTimeTailWord;
-		gm_AddTime((void*) (event + 0x52), 0, 6, 0);
+		gm_AddTime((void*) t, 0, 6, 0);
 		((HE_ACTION_RECORD*) event)->f_d0.u8[2] = (((HE_ACTION_RECORD*) event)->f_d0.u8[2] % 6);
 	}
 	else {
@@ -170,9 +170,10 @@ void he_RunTaschendieb(int event)
 			v13[4] = 0xf;
 			v9 = v13[gm_RandomMod(5) & 0xffff];
 			if (v8 != 0) {
-				v6 = (v14->slot_name.u8[2] * 0.023809524f + 1.0f);
+				v7 = v14->slot_name.u8[2];
+				v6 = (v7 * 0.023809524f + 1.0f);
 				v9 = (gm_RandomMod(((v6 + 1) * v6)) & 0xffff) + v6 * 2;
-				v9 *= 2;
+				v9 = v9 + v9;
 				v5 = gm_ConvertUnitsToAmount(v9, gm_ActiveTownIndex);
 				if (*(char*) (event + 0xd8) != 0) {
 					v15 = 0;
@@ -184,7 +185,7 @@ void he_RunTaschendieb(int event)
 						if (*(unsigned short*) (v7 + ADDR_7F4CA0) != 0xffff &&
 							*(unsigned char*) (v7 + ADDR_7F4CA8) > 0 && *(unsigned char*) (v7 + ADDR_7F4CA2) < 10 &&
 							*(char*) (v7 + ADDR_7F4E05) != 2 && *(char*) (v7 + ADDR_7F4E05) != 1 &&
-							*(int*) (v7 + ADDR_7F4CA4) != *(int*) (v18 + 4) &&
+							*(int*) (v18 + 4) != *(int*) (v7 + ADDR_7F4CA4) &&
 							(v15 = v7 + ADDR_7F4CA0, gm_AccumulateTyped2(v15) < v5)) {
 							v15 = 0;
 						}
@@ -194,7 +195,8 @@ void he_RunTaschendieb(int event)
 					} while (v6);
 					*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
 					if (v15 != 0) {
-						v11 = *(unsigned char*) (v15 + 0x82) - v14->slot_name.u8[2];
+						v11 = *(unsigned char*) (v15 + 0x82);
+						v11 -= v14->slot_name.u8[2];
 						if (v11 > (gm_RandomMod(0x7e) & 0xffff)) {
 							if (*(char*) (v15 + 2) == 6 || *(char*) (v15 + 2) == 7) {
 								io_FormatTextBuffer(v12, 0x19f3);
@@ -218,7 +220,7 @@ void he_RunTaschendieb(int event)
 					}
 				}
 				v11 = *v8;
-				v8 = (unsigned char*) lpGebaeudePROT + v11 + v11 * 588;
+				v8 = (unsigned char*) lpGebaeudePROT + v11 * 588 + v11;
 				do {
 					v9 = v13[gm_RandomMod(5) & 0xffff];
 				} while (*v8 == v9);

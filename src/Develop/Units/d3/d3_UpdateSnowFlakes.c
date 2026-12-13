@@ -38,7 +38,15 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00414940 */
 void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 {
-	float in[4]; float dv[4];
+	float in[4];
+	float dv0;
+	float dv1;
+	float dv2;
+	float su;
+	float sv;
+	float x0;
+	int iw;
+	int ih;
 	float out[16];
 	float* r;
 	float transformX;
@@ -58,7 +66,8 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	float cx;
 	float cy;
 	float s;
-	float w; float s7;
+	float w;
+	float s7;
 	int i;
 
 	in[0] = self->x - *(float*) (d3_ActiveCamera + 0x84);
@@ -70,32 +79,51 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	self->y = *(float*) (d3_ActiveCamera + 0x88);
 	self->z = *(float*) (d3_ActiveCamera + 0x8c);
 	b1 = (out[5] + out[1]) * 0.0f + out[9] * 1.9f;
-	dv[0] = self->px - *(float*) (d3_ActiveCamera + 0x4c);
-	dv[1] = self->py - *(float*) (d3_ActiveCamera + 0x50);
-	dv[2] = self->pz - *(float*) (d3_ActiveCamera + 0x54);
-	transformX = dv[2] * (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) + dv[1] * (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) + dv[0] * (*(float*) (d3_ActiveCamera + 0x18c + 0 * 4));
-	transformY = dv[2] * (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4)) + dv[1] * (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) + dv[0] * (*(float*) (d3_ActiveCamera + 0x18c + 1 * 4));
-	transformZ = dv[2] * (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4)) + dv[1] * (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) + dv[0] * (*(float*) (d3_ActiveCamera + 0x18c + 2 * 4));
-	transformX *= 0.0025f; transformY *= 0.0025f; transformZ *= 0.0025f;
+	dv0 = self->px - *(float*) (d3_ActiveCamera + 0x4c);
+	dv1 = self->py - *(float*) (d3_ActiveCamera + 0x50);
+	dv2 = self->pz - *(float*) (d3_ActiveCamera + 0x54);
+	transformX = (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) * dv2 +
+				 (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * dv1 +
+				 (*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) * dv0;
+	transformY = (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4)) * dv2 +
+				 (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * dv1 +
+				 (*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) * dv0;
+	transformZ = (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4)) * dv2 +
+				 (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * dv1 +
+				 (*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) * dv0;
 	self->px = *(float*) (d3_ActiveCamera + 0x4c);
 	self->py = *(float*) (d3_ActiveCamera + 0x50);
 	self->pz = *(float*) (d3_ActiveCamera + 0x54);
-	t0 = self->u * (*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) + self->v * (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * 0.0f;
-	t1 = self->u * (*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) + self->v * (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * 0.0f;
-	t2 = self->u * (*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) + self->v * (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * 0.0f;
-	u0 = ((*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4))) * 0.0f - (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * flt_1_0;
-	u1 = ((*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4))) * 0.0f - (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * flt_1_0;
-	u2 = ((*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4))) * 0.0f - (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * flt_1_0;
-	hw = ((d3_ViewportRight - d3_ViewportLeft) >> 1);
-	hh = ((d3_ViewportBottom - d3_ViewportTop) >> 1);
+	transformX *= 0.0025f;
+	transformY *= 0.0025f;
+	transformZ *= 0.0025f;
+	su = self->u;
+	sv = self->v;
+	iw = ((d3_ViewportRight - d3_ViewportLeft) >> 1);
+	ih = ((d3_ViewportBottom - d3_ViewportTop) >> 1);
+	t0 = (*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) * su + (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) * sv +
+		 (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * 0.0f;
+	t1 = (*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) * su + (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4)) * sv +
+		 (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * 0.0f;
+	t2 = (*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) * su + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4)) * sv +
+		 (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * 0.0f;
+	u0 = ((*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4))) * 0.0f -
+		 (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * flt_1_0;
+	u1 = ((*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4))) * 0.0f -
+		 (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * flt_1_0;
+	u2 = ((*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4))) * 0.0f -
+		 (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * flt_1_0;
+	hw = (float) iw;
+	hh = (float) ih;
 	half = (hw > hh) ? hw : hh;
 	cx = (float) d3_ViewportLeft + hw;
 	cy = (float) d3_ViewportTop + hh;
 	i = 0;
 	r = self->list;
 	while (i < self->count) {
-		r[0] = (u0 * r[5] + t0 * r[4]) * dt + r[0] + transformX + b0;
-		if (r[0] < (-1.0)) {
+		x0 = (r[5] * u0 + r[4] * t0) * dt + r[0] + transformX + b0;
+		r[0] = x0;
+		if (x0 < (-1.0)) {
 			do {
 				r[0] += 2.0;
 			} while (r[0] < (-1.0));
@@ -105,7 +133,7 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 				r[0] -= 2.0;
 			} while (r[0] >= 1.0);
 		}
-		r[1] = (u1 * r[5] + t1 * r[4]) * dt + r[1] + transformY + b1;
+		r[1] = (r[5] * u1 + r[4] * t1) * dt + r[1] + transformY + b1;
 		if (r[1] < (-1.0)) {
 			do {
 				r[1] += 2.0;
@@ -116,7 +144,7 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 				r[1] -= 2.0;
 			} while (r[1] >= 1.0);
 		}
-		r[2] = (u2 * r[5] + t2 * r[4]) * dt + (transformZ + transformZ) + r[2];
+		r[2] = (r[5] * u2 + r[4] * t2) * dt + (transformZ + transformZ) + r[2];
 		if (r[2] < (-1.0f)) {
 			do {
 				r[2] += 2.0f;
@@ -129,7 +157,8 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 		}
 		s = (half * 3.0f) / (r[2] + r[2] + 3.0f);
 		r[6] = s * r[0] + cx;
-		s7 = cy - s * r[1]; r[7] = s7;
+		s7 = cy - s * r[1];
+		r[7] = s7;
 		w = (1.0f - r[2]) * 13.5f + 1.0f;
 		w *= r[3];
 		r[8] = r[6] + w;

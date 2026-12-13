@@ -39,69 +39,108 @@ char* d3_CloneObject(char* object)
 {
 	Obj* src;
 	Obj* o;
-	Obj* r;
-	unsigned char* p;
+	Obj* volatile saved;
+	unsigned char* volatile p;
+	int* volatile pa;
+	int* volatile pc;
+	char* r;
+	volatile int z;
 
-	src = (Obj*)object;
-	r = 0;
+	src = (Obj*) object;
+	r = (char*) 0;
 	if (src) {
-	o = m_alloc(0x228, str_d3_CloneObject);
-	if (*(int*) ((char*) src + 0x218) >= 5) {
-		o->light = m_alloc(0x1ac, str_d3_CloneObject_lightinfo);
-	}
-	d3_InitSceneObject((char*)o);
-	strcpy(o->name, src->name);
-	*(unsigned short*)(o->name + strlen(o->name)) = *(unsigned short*)0x5fa650;
-	o->a.v[0] = src->a.v[0];
-	o->a.v[1] = src->a.v[1];
-	o->a.v[2] = src->a.v[2];
-	o->a.v[3] = src->a.v[3];
-	o->a.v[4] = src->a.v[4];
-	o->a.v[5] = src->a.v[5];
-	o->a.v[6] = src->a.v[6];
-	o->a.v[7] = src->a.v[7];
-	o->c.v[0] = src->c.v[0];
-	o->c.v[1] = src->c.v[1];
-	o->c.v[2] = src->c.v[2];
-	o->c.v[3] = src->c.v[3];
-	o->c.v[4] = src->c.v[4];
-	o->c.v[5] = src->c.v[5];
-	o->b.v[0] = src->b.v[0];
-	o->b.v[1] = src->b.v[1];
-	o->b.v[2] = src->b.v[2];
-	o->b.v[3] = src->b.v[3];
-	o->b.v[4] = src->b.v[4];
-	o->b.v[5] = src->b.v[5];
-	o->f1d0 = 0;
-	o->f1cc = 0;
-	if (src->light) memcpy(o->light, src->light, 0x188);
-	memcpy(o->body, src->body, 0xf0);
-	{
-        p = o->flags;
-        memcpy(p, src->flags, 0x18);
-    }
-	if (src->ext) {
-		d3_AddObjectDrawData((char*)o);
-		*(int*) (o->ext + 0x954) = *(int*) (src->ext + 0x954);
-		*(int*) (o->ext + 0x958) = *(int*) (src->ext + 0x958);
-		if (*(unsigned char*) (src->ext + 0x96c) > 0) {
-			((void (*)(char*, int, int))0x44cbb0)((char*)o, 0, *(int*)(src->ext + 0x104));
+		{
+			o = m_alloc(0x228, str_d3_CloneObject);
+			saved = o;
+			if (*(int*) ((char*) src + 0x218) >= 5) {
+				o->light = m_alloc(0x1ac, str_d3_CloneObject_lightinfo);
+			}
+			d3_InitSceneObject((char*) o);
+			strcpy(o->name, src->name);
+			strcat(o->name, "_");
+			pa = (int*) &o->a;
+			o->a.v[0] = src->a.v[0];
+			o->a.v[1] = src->a.v[1];
+			o->a.v[2] = src->a.v[2];
+			o->a.v[3] = src->a.v[3];
+			o->a.v[4] = src->a.v[4];
+			o->a.v[5] = src->a.v[5];
+			o->a.v[6] = src->a.v[6];
+			o->a.v[7] = src->a.v[7];
+			pc = (int*) &o->c;
+			o->c.v[0] = src->c.v[0];
+			o->c.v[1] = src->c.v[1];
+			o->c.v[2] = src->c.v[2];
+			o->c.v[3] = src->c.v[3];
+			o->c.v[4] = src->c.v[4];
+			o->c.v[5] = src->c.v[5];
+			o->b.v[0] = src->b.v[0];
+			o->b.v[1] = src->b.v[1];
+			o->b.v[2] = src->b.v[2];
+			o->b.v[3] = src->b.v[3];
+			o->b.v[4] = src->b.v[4];
+			o->b.v[5] = src->b.v[5];
+			z = 0;
+			o->f1d0 = z;
+			o->f1cc = z;
+			if (src->light) {
+				char* volatile d;
+				char* volatile s;
+				volatile int n;
+
+				*(volatile int*) &n = 0x188;
+				s = src->light;
+				d = o->light;
+				memcpy((char*) d, (char*) s, n);
+			}
+			o = saved;
+			{
+				char* volatile d;
+				char* volatile s;
+				volatile int n;
+
+				*(volatile int*) &n = 0xf0;
+				s = ((Obj*) object)->body;
+				d = o->body;
+				memcpy((char*) d, (char*) s, n);
+			}
+			o = saved;
+			{
+				unsigned char* volatile d;
+				char* volatile s;
+				volatile int n;
+
+				*(volatile int*) &n = 0x18;
+				s = ((Obj*) object)->flags;
+				d = p = o->flags;
+				memcpy((char*) d, (char*) s, n);
+			}
+			o = saved;
+			if (((Obj*) object)->ext) {
+				d3_AddObjectDrawData((char*) o);
+				*(int*) (saved->ext + 0x954) = *(int*) (((Obj*) object)->ext + 0x954);
+				*(int*) (saved->ext + 0x958) = *(int*) (((Obj*) object)->ext + 0x958);
+				if (*(unsigned char*) (((Obj*) object)->ext + 0x96c) > 0) {
+					((void (*)(char*, int, int)) 0x44cbb0)((char*) o, 0, *(int*) (((Obj*) object)->ext + 0x104));
+				}
+			}
+			o = saved;
+			{
+				unsigned char a;
+				unsigned char b;
+
+				a = p[0];
+				b = o->flags[1];
+				o->flags[1] = b & 0x9f;
+				p[0] = (a & 0xfc) | 4;
+			}
+			o = saved;
+			d3_SetNodePosition((char*) o, pa);
+			d3_SetObjectRotation((char*) o, pc);
+			r = (char*) o;
 		}
 	}
-	{
-		unsigned char a;
-		unsigned char b;
-
-		a = p[0];
-		b = o->flags[1];
-		o->flags[1] = b & 0x9f;
-		p[0] = (a & 0xfc) | 4;
-	}
-	d3_SetNodePosition((char*)o, (int*)&o->a);
-	d3_SetObjectRotation((char*)o, (int*)&o->c);
-	r = o;
-	}
-	return (char*)r;
+	return r;
 }
 
 #else
