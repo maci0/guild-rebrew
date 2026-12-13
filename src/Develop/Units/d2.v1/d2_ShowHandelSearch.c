@@ -46,6 +46,7 @@ extern char gm_EntityIdField[];
 /* ADDRESS: GOLDDE 0x005835c0 */
 void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 {
+	int i;
 	int count;
 	int ids[7];
 	int y;
@@ -53,7 +54,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	int handles[3];
 	char pkt[0xf8];
 	char buf[0x100];
-	int i;
 	int j;
 	int k;
 	int h;
@@ -64,12 +64,13 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	int p;
 	HE_ACTION_RECORD* entity;
 
+	i = 2;
 	ids[0] = 0x1c4;
 	ids[1] = 0x1c5;
 	ids[2] = 0x1c6;
-	ids[6] = gm_QueryEntities(*(int*) (targetBuilding + 0x5d), 2, 6, 0, 0x2a);
+	ids[6] = gm_QueryEntities(*(int*) (targetBuilding + 0x5d), i, 6, 0, 0x2a);
 	type = *targetBuilding;
-	rec = (char*)&((BUILDING_PROTOTYPE*)g_entity_type_table)[type];
+	rec = (char*) &((BUILDING_PROTOTYPE*) g_entity_type_table)[type];
 	kind = *(unsigned char*) rec;
 	if (kind == 0x20) {
 		ids[0] = 0x2af;
@@ -78,26 +79,31 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 			ids[1] = 0x2b0;
 			count = 2;
 		}
-	} else if (kind == 0x1f) {
+	}
+	else if (kind == 0x1f) {
 		ids[0] = 0x293;
 		ids[1] = 0x294;
 		ids[2] = 0x295;
 		count = 3;
-	} else {
+	}
+	else if (kind == 8) {
+		count = i;
+	}
+	else {
 		count = 3;
-		if (kind == 8 || *(unsigned char*) (rec + 0x247) < 2) {
-			count = 2;
+		if (*(unsigned char*) (rec + 0x247) < 2) {
+			count = i;
 		}
 	}
 	if (d2_CheckOwnerBlocked(targetBuilding) != 0) {
 		return;
 	}
 	memset(ids + 3, 0, 3 * sizeof(int));
-	entity = he_StartHandlungSearch(2, 0, 0x14, 3, *(int*) (targetBuilding + 1));
+	entity = he_StartHandlungSearch(i, 0, 0x14, 3, *(int*) (targetBuilding + 1));
 	while (entity != 0) {
-		for (i = 0; i < 3; i++) {
-			if (*(unsigned short*) ((char*) entity + 0xae) == ids[i]) {
-				ids[i + 3] += entity->f_ac.u8[0];
+		for (j = 0; j < 3; j++) {
+			if (*(unsigned short*) ((char*) entity + 0xae) == ids[j]) {
+				ids[j + 3] += entity->f_ac.u8[0];
 				break;
 			}
 		}
@@ -112,22 +118,24 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	d2_InitPlayerBar(targetBuilding, 0);
 	d2_ResetBuildingUiSlots();
 	d2_CenterDialogWindows(dlg);
-	d2_SetForm(dlg, 2);
+	d2_SetForm(dlg, i);
+	i = 0;
+	y = *(int*) (d2_CurrentWindowId * 0x3cc + 0x1015f4c) / 2 - 0xa8;
 	if (count > 0) {
-		y = *(int*) (d2_CurrentWindowId * 0x3cc + 0x1015f4c) / 2 - 0x80;
 		x = 0x19;
-		for (i = 0; i < count; i++) {
-			h = d2_AddElementToWindow(y, x, ids[i] + 0xdf, d2_CurrentWindowId);
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h]) + 0x5c) = 1;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h]) + 0x1d0) = 3;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h]) + 0x1dc) = 100;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h]) + 0x1e0) = 0x10;
-			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[h]) + 0x84) = 0x54;
+		do {
+			h = d2_AddElementToWindow(y + 0x28, x, ids[i] + 0xdf, d2_CurrentWindowId);
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x5c) = 1;
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1d0) = 3;
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1dc) = 100;
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1e0) = 0x10;
+			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x84) = 0x54;
 			d2_SetControlText(h, (char*) *(int*) (ids[i] * 8 + 0x14a79c0));
 			handles[i] = h;
 			d2_SetElementEnabled(h, 1);
+			i++;
 			x += 0x50;
-		}
+		} while (i < count);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid(targetBuilding, ids[6]);
@@ -138,75 +146,80 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 		memset(ids + 3, 0, 3 * sizeof(int));
 		entity = he_StartHandlungSearch(2, 0, 0x14, 3, *(int*) (targetBuilding + 1));
 		while (entity != 0) {
-			for (i = 0; i < 3; i++) {
-				if (*(unsigned short*) ((char*) entity + 0xae) == ids[i]) {
-					ids[i + 3] += entity->f_ac.u8[0];
+			for (j = 0; j < 3; j++) {
+				if (*(unsigned short*) ((char*) entity + 0xae) == ids[j]) {
+					ids[j + 3] += entity->f_ac.u8[0];
 					break;
 				}
 			}
 			entity = he_fn_Handlung();
 		}
 		d2_SetForm(dlg, 2);
-		if (count > 0) {
-			for (i = 0; i < count; i++) {
-				d2_SetElementEnabled(handles[i], 1);
-				if (ids[i + 3] == 1) {
-					io_FormatTextBuffer(buf, 0x17ff, ids[i + 3], ids[i] * 2 + 0x9a8);
-				} else if (ids[i + 3] > 1) {
-					io_FormatTextBuffer(buf, 0x1800, ids[i + 3], ids[i] * 2 + 0x9a8);
-				} else {
-					io_FormatTextBuffer(buf, (int) ADDR_679060, ids[i] * 2 + 0x9a8);
-				}
-				d2_SetControlText(handles[i], buf);
+		for (i = 0; i < count; i++) {
+			d2_SetElementEnabled(handles[i], 1);
+			if (ids[i + 3] == 1) {
+				io_FormatTextBuffer(buf, 0x17ff, ids[i + 3], ids[i] * 2 + 0x9a8);
 			}
+			else if (ids[i + 3] > 1) {
+				io_FormatTextBuffer(buf, 0x1800, ids[i + 3], ids[i] * 2 + 0x9a8);
+			}
+			else {
+				io_FormatTextBuffer(buf, (int) ADDR_679060, ids[i] * 2 + 0x9a8);
+			}
+			d2_SetControlText(handles[i], buf);
 		}
-		if (d2_DialogButtonAction != -1 && count > 0) {
-			for (i = 0; i < count; i++) {
-				if (handles[i] == d2_CurrentElementId) {
-					memset(pkt, 0, sizeof(pkt));
-					pkt[4] = 0x14;
-					pkt[0x36] = 1;
-					((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *&((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
-					((HE_MESSAGE_HEADER*) pkt)->f_28 = gm_GameTime;
-					((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (targetBuilding + 1);
-					((HE_MESSAGE_HEADER*) pkt)->f_30 = gm_GameTimeSliceDword;
-					((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = gm_GameTimeHour;
-					*(unsigned short*) (pkt + 0x5a) = ids[i];
-					((HE_MESSAGE_HEADER*) pkt)->f_34.s16 = gm_GameTimeTailWord;
-					*(int*) (pkt + 0x5c) = *(int*) (a1 + 2);
-					j = 0;
-					p = (int) gm_EntityIdField;
-					do {
-						if (j >= 6) {
-							break;
+		if (d2_DialogButtonAction != -1) {
+			for (j = 0; j < count; j++) {
+				if (handles[j] == d2_CurrentElementId) {
+					if (j != -1) {
+						memset(pkt, 0, sizeof(pkt));
+						pkt[4] = 0x14;
+						pkt[0x36] = 1;
+						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 =
+							*&((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
+						((HE_MESSAGE_HEADER*) pkt)->f_28 = gm_GameTime;
+						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (targetBuilding + 1);
+						((HE_MESSAGE_HEADER*) pkt)->f_30 = gm_GameTimeSliceDword;
+						((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = gm_GameTimeHour;
+						*(unsigned short*) (pkt + 0x5a) = ids[j];
+						((HE_MESSAGE_HEADER*) pkt)->f_34.s16 = gm_GameTimeTailWord;
+						*(int*) (pkt + 0x5c) = *(int*) (a1 + 2);
+						j = 0;
+						p = (int) gm_EntityIdField;
+						do {
+							if (j >= 6) {
+								break;
+							}
+							if (*(char*) (p + 0x184) != 0) {
+								*(int*) (pkt + 0x38 + j * 4) = *(int*) p;
+								j++;
+							}
+							p += 0x21c;
+						} while (p < 0x85a0a4);
+						if (j < 6) {
+							for (k = j; k < 6; k++) {
+								*(int*) (pkt + 0x38 + k * 4) = -1;
+							}
 						}
-						if (*(char*) (p + 0x184) != 0) {
-							*(int*) (pkt + 0x38 + j * 4) = *(int*) p;
-							j++;
+						pkt[0x58] = j;
+						if (j != 0) {
+							d3snd_PlayWorkerOrderVoice();
+							sv_ClearObjectSelection();
+							h = cm_SendCopyEntityData(pkt);
+							while (cm_GetCommandStatus(h) == 0) {
+								main_RunFrameLoop(0, 0x20007);
+							}
+							cm_GetCommandResult(h);
 						}
-						p += 0x21c;
-					} while (p < 0x85a0a4);
-					if (j < 6) {
-						for (k = j; k < 6; k++) {
-							*(int*) (pkt + 0x38 + k * 4) = -1;
+						else {
+							d2_ShowModalMessageBox((char*) *(int*) 0x14ab324, 4);
 						}
-					}
-					pkt[0x58] = j;
-					if (j != 0) {
-						d3snd_PlayWorkerOrderVoice();
-						sv_ClearObjectSelection();
-						h = cm_SendCopyEntityData(pkt);
-						while (cm_GetCommandStatus(h) == 0) {
-							main_RunFrameLoop(0, 0x20007);
-						}
-						cm_GetCommandResult(h);
-					} else {
-						d2_ShowModalMessageBox((char*) *(int*) 0x14ab324, 4);
 					}
 					break;
 				}
 			}
-		} else if (io_RightButtonReleased != 0) {
+		}
+		else if (io_RightButtonReleased != 0) {
 			*(int*) 0x774654 = 1;
 		}
 	}

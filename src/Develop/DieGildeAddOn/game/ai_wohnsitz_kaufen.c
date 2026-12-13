@@ -23,18 +23,19 @@ int gm_BuyBuilding(int, int, int, char*, int);
 /* ADDRESS: GOLDDE 0x00486410 */
 int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
 {
+	extern float flt_0_25;
+	int i;
 	unsigned char* e;
 	HE_ACTION_RECORD* t;
-	int i;
-	int n;
 	int bits_lo;
 	int bits_hi;
 	int q[4];
 	int A;
 	int B;
 	int r;
-	int id;
 	char buf[0x220];
+	BUILDING_PROTOTYPE* prot;
+	char townIdx;
 
 	if (entityRec[2] == 3) {
 		return 0;
@@ -47,7 +48,8 @@ int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisio
 		if (*decisionMsg != 0) {
 			return 0;
 		}
-	} else if (phaseFlag == 1) {
+	}
+	else if (phaseFlag == 1) {
 		unsigned char b = *decisionMsg;
 		if (b != 5 && b != 4) {
 			return 0;
@@ -57,27 +59,33 @@ int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisio
 		return 0;
 	}
 	e = (unsigned char*) lpGebaeudeINST;
-	for (i = 0; i < 0x100; i++) {
+	for (i = 0; i < 0x100; i++, e += 0xa9) {
 		if (*e != 0) {
-			unsigned char b = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category;
+			unsigned char b;
 			bits_lo = 0;
 			bits_hi = 0;
+			prot = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e];
+			b = prot->category;
 			if (b > 0x1f) {
-				bits_hi = (1U << ((b - 0x20) & 31));
-			} else {
+				bits_hi = (1U << (b - 0x20));
+			}
+			else {
 				bits_lo = (1U << b);
 			}
-			if (*(unsigned short*) entityRec == *(unsigned short*) (e + 0x27)) {
-				if ((gm_ResidenceBuildingMaskLo & bits_lo) != 0 || (gm_ResidenceBuildingMaskHi & bits_hi) != 0) {
+			if (*(unsigned short*) (e + 0x27) == *(unsigned short*) entityRec) {
+				if ((gm_ResidenceBuildingMaskLo & bits_lo) != 0) {
+					goto found;
+				}
+				if ((gm_ResidenceBuildingMaskHi & bits_hi) != 0) {
 					goto found;
 				}
 			}
 		}
-		e += 0xa9;
 	}
 	return 0;
 found:
-	A = (gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex) * flt_0_66);
+	townIdx = gm_ActiveTownIndex;
+	A = (gm_GetSeasonTreasury(entityRec, townIdx) * flt_0_66);
 	r = gm_CheckPrivilege(1, (int) entityRec, (int) buf);
 	q[0] = (r == 2 || r == 4);
 	r = gm_CheckPrivilege(5, (int) entityRec, (int) buf);
@@ -88,12 +96,8 @@ found:
 	q[3] = (r == 2 || r == 4);
 	t = (HE_ACTION_RECORD*) *(int*) (entityRec + 0x170);
 	if (t != 0) {
-		n = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[t->kind.u8].level - 1;
-		if (n >= 0) {
-			/* uncertain: native clears b dwords from &q[0], past q[3] when b > 4 */
-			for (i = 0; i <= n; i++) {
-				q[i] = 0;
-			}
+		for (i = 0; i <= ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[t->kind.u8].level - 1; i++) {
+			q[i] = 0;
 		}
 	}
 	if (*decisionMsg == 0) {
@@ -101,97 +105,134 @@ found:
 		if (*decisionMsg != 0) {
 			goto ret16;
 		}
-		while (e != 0) {
-			unsigned char b = *e;
-			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[b].category == 2 && (e[0x5a] & 2) != 0) {
-				if ((b == 4 && q[0] != 0) || (b == 5 && q[1] != 0) || (b == 6 && q[2] != 0) || (b == 7 && q[3] != 0)) {
-					t = he_StartHandlungSearch(1, 0, 0x1b);
-					if (t != 0) {
-						while (t->f_ac.s32 != *(int*) (e + 1)) {
-							t = he_fn_Handlung();
-							if (t == 0) {
-								goto next_ent;
-							}
-						}
-						B = t->f_b0;
-						if (A < B) {
-							goto fraction;
-						}
-						*decisionMsg = 4;
-						*(int*) (decisionMsg + 4) = *(int*) (e + 1);
-						*(int*) (decisionMsg + 8) = 1;
-					}
+	loop1:
+		if (e == 0) {
+			goto end1;
+		}
+		{
+			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == 2 && (e[0x5a] & 2) != 0) {
+				if (*e == 4 && q[0] != 0) {
+					goto act1;
 				}
-			}
-		next_ent:
-			e = (unsigned char*) gm_FindNextFilteredEntity();
-			if (*decisionMsg != 0) {
-				return 0x10;
-			}
-		}
-		if (*decisionMsg == 0) {
-			return 0;
-		}
-	} else {
-		if (*(unsigned char*) decisionMsg != 5) {
-			return 0;
-		}
-		id = *(int*) (decisionMsg + 4);
-		if (id == 4 && q[0] == 0) {
-			return 0;
-		}
-		if (id == 5 && q[1] == 0) {
-			return 0;
-		}
-		if (id == 6 && q[2] == 0) {
-			return 0;
-		}
-		if (id == 7 && q[3] == 0) {
-			return 0;
-		}
-		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
-		if (*(unsigned char*) decisionMsg != 5) {
-			goto ret16;
-		}
-		while (e != 0) {
-			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category == *(int*) (decisionMsg + 4)) {
+				if (*e == 5 && q[1] != 0) {
+					goto act1;
+				}
+				if (*e == 6 && q[2] != 0) {
+					goto act1;
+				}
+				if (*e == 7 && q[3] != 0) {
+					goto act1;
+				}
+				goto next_ent;
+			act1:
 				t = he_StartHandlungSearch(1, 0, 0x1b);
 				if (t != 0) {
-					while (t->f_ac.s32 != *(int*) (e + 1)) {
-						t = he_fn_Handlung();
-						if (t == 0) {
-							goto next_ent2;
+					do {
+						if (t->f_ac.s32 == *(int*) (e + 1)) {
+							goto found1;
 						}
-					}
+						t = he_fn_Handlung();
+					} while (t != 0);
+					goto next_ent;
+				found1:
 					B = t->f_b0;
 					if (A < B) {
-						goto fraction;
+						i = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
+						r = B - A;
+						if ((float) r / (float) B < (float) (B - i) / (float) i * flt_neg_0_5 + flt_0_25) {
+							*(int*) (decisionMsg + 8) = r;
+							*decisionMsg = 0x12;
+							return ai_StartKreditNehmen(
+								0x10,
+								(short*) entityRec,
+								(char*) phaseFlag,
+								decisionMsg,
+								(char*) a5
+							);
+						}
+						return 0;
 					}
 					*decisionMsg = 4;
 					*(int*) (decisionMsg + 4) = *(int*) (e + 1);
 					*(int*) (decisionMsg + 8) = 1;
 				}
 			}
-		next_ent2:
+		next_ent:
 			e = (unsigned char*) gm_FindNextFilteredEntity();
-			if (*(unsigned char*) decisionMsg != 5) {
-				return 0x10;
+			if (*decisionMsg == 0) {
+				goto loop1;
 			}
 		}
+	end1:
+		if (*decisionMsg == 0) {
+			return 0;
+		}
+		goto ret16;
+	}
+	else {
+		if (*(unsigned char*) decisionMsg != 5) {
+			return 0;
+		}
+		if ((*(int*) (decisionMsg + 4) == 4 && q[0] == 0) || (*(int*) (decisionMsg + 4) == 5 && q[1] == 0) ||
+			(*(int*) (decisionMsg + 4) == 6 && q[2] == 0) || (*(int*) (decisionMsg + 4) == 7 && q[3] == 0)) {
+			return 0;
+		}
+		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
+		if (*(unsigned char*) decisionMsg != 5) {
+			goto ret16;
+		}
+		r = A;
+	loop2:
+		if (e == 0) {
+			goto end2;
+		}
+		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == *(int*) (decisionMsg + 4)) {
+			t = he_StartHandlungSearch(1, 0, 0x1b);
+			if (t != 0) {
+				do {
+					if (t->f_ac.s32 == *(int*) (e + 1)) {
+						goto found2;
+					}
+					t = he_fn_Handlung();
+				} while (t != 0);
+				goto next_ent2;
+			found2:
+				B = t->f_b0;
+				if (r < B) {
+					i = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
+					r = B - r;
+					if ((float) r / (float) B < (float) (B - i) / (float) i * flt_neg_0_5 + flt_0_25) {
+						*(int*) (decisionMsg + 8) = r;
+						*decisionMsg = 0x12;
+						return ai_StartKreditNehmen(
+							0x10,
+							(short*) entityRec,
+							(char*) phaseFlag,
+							decisionMsg,
+							(char*) a5
+						);
+					}
+					return 0;
+				}
+				*decisionMsg = 4;
+				*(int*) (decisionMsg + 4) = *(int*) (e + 1);
+				*(int*) (decisionMsg + 8) = 1;
+			}
+		}
+	next_ent2:
+		e = (unsigned char*) gm_FindNextFilteredEntity();
+		if (*(unsigned char*) decisionMsg == 5) {
+			goto loop2;
+		}
+		goto ret16;
+	end2:
 		if (*(unsigned char*) decisionMsg == 5) {
 			return 0;
 		}
+		goto ret16;
 	}
 ret16:
 	return 0x10;
-fraction:
-	r = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-	if ((double) (B - A) / (double) B < (double) (B - r) / (double) r * flt_neg_0_5 + 0.25f) {
-		*(int*) (decisionMsg + 8) = B - A;
-		*decisionMsg = 0x12;
-		return ((int (*)(int, char*, int, char*, int)) ai_StartKreditNehmen)(0x10, entityRec, phaseFlag, decisionMsg, a5);
-	}
-	return 0;
 }
 
 /* ADDRESS: GOLD 0x00498460 */

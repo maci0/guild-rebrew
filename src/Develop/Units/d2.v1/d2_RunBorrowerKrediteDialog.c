@@ -26,73 +26,70 @@ void d2_DestroyForm(int a);
 /* ADDRESS: GOLDDE 0x00589670 */
 void d2_RunBorrowerKrediteDialog(char* owner, int id)
 {
-    int slot[9][3];
-    char* entries[9];
-    int count;
-    int cx;
-    int cy;
-    char* dlg;
-    int idx;
-    int i;
-    int ebx = 0;
-    int esi = 1;
-    for (i = 0; i < 9; i++) {
-        slot[i][0] = -1;
-        slot[i][1] = -1;
-        slot[i][2] = 0;
-    }
-    dlg = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_kreditaufnehmen");
-    d2_CenterDialogWindows((int)dlg);
-    d2_SetForm((int)dlg, 0);
-    idx = 972 * d2_CurrentWindowId;
-    *(int*)(BORROWER_WINDOW_STYLE + 0x390 + idx) = 0xe;
-    *(int*)(BORROWER_WINDOW_STYLE + 0x394 + idx) = 0x18;
-    *(int*)(BORROWER_WINDOW_STYLE + 0x398 + idx) = 0x18;
-    *(int*)(BORROWER_WINDOW_STYLE + 0x39c + idx) = 0xe;
-    d2_SetForm((int)dlg, 1);
-    io_AppendText((void*)0x18d9);
-    d2_SetOverlayAnimation(0, 0);
-    while (main_RunFrameLoop(BORROWER_DIALOG_FRAME, 0x677c7)) {
-        if (esi != 0) {
-            for (i = 0; i < 9; i++) {
-                if (slot[i][0] != -1) {
-                    d2_CloseWindow(slot[i][0]);
-                    d2_DestroyElement(slot[i][1]);
-                    slot[i][0] = -1;
-                    slot[i][1] = -1;
-                    slot[i][2] = 0;
-                }
-            }
+	int slot[9][3];
+	char* entries[9];
+	int count;
+	int cx;
+	int cy;
+	char* dlg;
+	int idx;
+	int i;
+	int ebx;
+	int esi = 1;
+	for (i = 0; i < 9; i++) {
+		slot[i][0] = -1;
+		slot[i][1] = -1;
+		slot[i][2] = 0;
+	}
+	ebx = 0;
+	dlg = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_kreditaufnehmen");
+	d2_CenterDialogWindows((int) dlg);
+	d2_SetForm((int) dlg, 0);
+	idx = 972 * d2_CurrentWindowId;
+	*(int*) (BORROWER_WINDOW_STYLE + 0x390 + idx) = 0xe;
+	*(int*) (BORROWER_WINDOW_STYLE + 0x394 + idx) = 0x18;
+	*(int*) (BORROWER_WINDOW_STYLE + 0x398 + idx) = 0x18;
+	*(int*) (BORROWER_WINDOW_STYLE + 0x39c + idx) = 0xe;
+	d2_SetForm((int) dlg, 1);
+	io_AppendText((void*) 0x18d9);
+	d2_SetOverlayAnimation(0, 0);
+	while (main_RunFrameLoop(BORROWER_DIALOG_FRAME, 0x677c7)) {
+		if (esi != ebx) {
+			for (i = 0; i < 9; i++) {
+				if (slot[i][0] != -1) {
+					d2_CloseWindow(slot[i][0]);
+					d2_DestroyElement(slot[i][1]);
+					slot[i][0] = -1;
+					slot[i][1] = -1;
+					slot[i][2] = ebx;
+				}
+			}
 
-            count = he_GetActiveKrediteByBorrower(id, owner, entries);
-            cx = *(short*) (d2_FileObjTable + 0x269d8);
-            cy = *(short*) (d2_FileObjTable + 0x269da);
-            for (i = 0; i < count; i++) {
-                d2_SetForm((int)dlg, 2);
-                slot[i][1] = d2_AddElementToWindow(0, ebx, 0x75a,
-                                           d2_CurrentWindowId);
-                slot[i][0] = d2_CreateChildWindow(0, ebx, cx, cy,
-                                           0x110, d2_CurrentWindowId);
-                slot[i][2] = (int) entries[i];
-                idx = 972 * slot[i][0];
-                *(int*)(BORROWER_WINDOW_STYLE + 0x274 + idx) = 0x56;
-                *(int*)(BORROWER_WINDOW_STYLE + idx) = 0x10;
-                io_AppendText((void*)0x18e0,
-                             (void*)*(int*)(slot[i][2] + 0xb4));
-                io_AppendText((void*)0x18e1,
-                             (void*)(slot[i][2] + 0xc4));
-                io_AppendText((void*)0x18e2,
-                             (void*)*(int*)(slot[i][2] + 0xc0));
-                ebx += cy + 4;
-            }
-            ebx = 0;
-        }
-        esi = 0;
+			count = he_GetActiveKrediteByBorrower(id, owner, entries);
+			cx = *(short*) (d2_FileObjTable + 0x269d8);
+			cy = *(short*) (d2_FileObjTable + 0x269da);
+			for (i = 0; i < count; i++) {
+				d2_SetForm((int) dlg, 2);
+				slot[i][1] = d2_AddElementToWindow(0, ebx, 0x75a, d2_CurrentWindowId);
+				slot[i][0] = d2_CreateChildWindow(0, ebx, cx, cy, 0x110, d2_CurrentWindowId);
+				slot[i][2] = (int) entries[i];
+				idx = 972 * slot[i][0];
+				*(int*) (BORROWER_WINDOW_STYLE + 0x274 + idx) = 0x56;
+				*(int*) (BORROWER_WINDOW_STYLE + idx) = 0x10;
+				io_AppendText((void*) 0x18e0, (void*) *(int*) (entries[i] + 0xb4));
+				io_AppendText((void*) 0x18e1, (void*) (slot[i][2] + 0xc4));
+				io_AppendText((void*) 0x18e2, (void*) *(int*) (slot[i][2] + 0xc0));
+				ebx += cy + 4;
+			}
+			ebx = 0;
+			esi = 0;
+		}
 
-        if (io_RightButtonReleased != 0)
-            d2_DialogCloseRequested = 1;
-    }
+		if (io_RightButtonReleased != ebx) {
+			d2_DialogCloseRequested = 1;
+		}
+	}
 
-    d2_DestroyForm((int)dlg);
-    d3_EndCameraAndUiMode();
+	d2_DestroyForm((int) dlg);
+	d3_EndCameraAndUiMode();
 }

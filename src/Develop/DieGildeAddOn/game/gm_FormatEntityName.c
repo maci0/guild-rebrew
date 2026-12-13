@@ -20,7 +20,6 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 	unsigned char b2[0x100];
 	unsigned char loc[0x21c];
 	char* p;
-	int i;
 
 	b1[0] = str_empty[0];
 	memset(&b1[1], 0, 255);
@@ -62,7 +61,19 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		break;
 	case 2:
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
-			if (p[0x40]) {
+			if (!p[0x40]) {
+				sprintf(
+					outBuf,
+					"%s %s",
+					txt_GetPackedStringEntry(
+						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
+						1,
+						4
+					),
+					p + 0x30
+				);
+			}
+			else {
 				sprintf(
 					outBuf,
 					"%s %s %s",
@@ -73,18 +84,6 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 					),
 					p + 0x30,
 					p + 0x40
-				);
-			}
-			else {
-				sprintf(
-					outBuf,
-					"%s %s",
-					txt_GetPackedStringEntry(
-						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
-						1,
-						4
-					),
-					p + 0x30
 				);
 			}
 		}
@@ -250,7 +249,9 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 			sprintf(outBuf, "%s %s", (char*) b3, (char*) b1);
 		}
 		break;
-	case 9:
+	case 9: {
+		int i;
+
 		if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x3e00) {
 			if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x1000) {
 				i = 0x26;
@@ -298,8 +299,9 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		else {
 			strcpy((char*) b1, p + 0x30);
 		}
-		sprintf(outBuf, "%s %s", (char*) (i != 0 ? b2 : b3), (char*) b1);
+		sprintf(outBuf, "%s %s", (char*) (i ? b2 : b3), (char*) b1);
 		break;
+	}
 	}
 	return 1;
 }

@@ -70,42 +70,50 @@ void d3_ProjectObjectVertices(char* object)
 	if (*(unsigned char*) 0x633450) {
 		if (*(unsigned char*) 0x6334a4) {
 			vertex = *(char**) mesh;
-			for (i = count; i != 0; --i, vertex += 0x50) {
-				if (*(signed char*) (vertex + 0x4c) >= 0) {
-					continue;
-				}
-				inverse = flt_1 / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
-				*(float*) (vertex + 0x14) = *(float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
-				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
-				*(float*) (vertex + 0x1c) = inverse;
-				*(float*) 0xfc294c = *(float*) vertex * *(float*) vertex +
-									 *(float*) (vertex + 4) * *(float*) (vertex + 4) +
-									 *(float*) (vertex + 8) * *(float*) (vertex + 8);
-				if (*(float*) 0xfc294c > *(float*) 0xfc5330) {
-					fog = (sqrt(*(float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
-					if (*(double*) 0x5eb978 < fog) {
-						fog = *(double*) 0x5eb978;
+			if (count > 0) {
+				i = count;
+				do {
+					if (*(unsigned char*) (vertex + 0x4c) & 0x80) {
+						inverse = 1.0f / *(float*) (vertex + 8);
+						*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+						*(float*) (vertex + 0x14) =
+							*(volatile float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+						*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
+						*(float*) (vertex + 0x1c) = inverse;
+						*(volatile float*) 0xfc294c = *(float*) vertex * *(float*) vertex +
+													  *(float*) (vertex + 4) * *(float*) (vertex + 4) +
+													  *(float*) (vertex + 8) * *(float*) (vertex + 8);
+						if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
+							fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
+							if (*(double*) 0x5eb978 <= fog) {
+								fog = *(double*) 0x5eb978;
+							}
+							fog = *(double*) 0x5eb978 - fog;
+						}
+						else {
+							fog = *(double*) 0x5eb978;
+						}
+						*(unsigned char*) (vertex + 0x4f) = (int) fog;
 					}
-					fog = *(double*) 0x5eb978 - fog;
-				}
-				else {
-					fog = *(double*) 0x5eb978;
-				}
-				*(unsigned char*) (vertex + 0x4f) = (int) fog;
+					vertex += 0x50;
+				} while (--i);
 			}
 		}
 		else {
 			vertex = *(char**) mesh;
-			for (i = count; i != 0; --i, vertex += 0x50) {
-				if (*(signed char*) (vertex + 0x4c) >= 0) {
-					continue;
-				}
-				inverse = flt_1 / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
-				*(float*) (vertex + 0x14) = *(float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
-				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
-				*(float*) (vertex + 0x1c) = inverse;
+			if (count > 0) {
+				i = count;
+				do {
+					if (*(unsigned char*) (vertex + 0x4c) & 0x80) {
+						inverse = 1.0f / *(float*) (vertex + 8);
+						*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+						*(float*) (vertex + 0x14) =
+							*(volatile float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+						*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
+						*(float*) (vertex + 0x1c) = inverse;
+					}
+					vertex += 0x50;
+				} while (--i);
 			}
 		}
 		if (*(int*) (object + 0x218) >= 5) {
@@ -117,45 +125,60 @@ void d3_ProjectObjectVertices(char* object)
 						((unsigned int) (unsigned char) (int) *(float*) (object + 0x60) << 8) |
 						(unsigned char) (int) *(float*) (object + 0x64);
 			}
-			vertex = **(char***) (object + 0x1cc) + 0x40;
-			for (i = count; i != 0; --i, vertex += 0x50) {
-				*(unsigned int*) vertex = color;
+			mesh = *(char**) (object + 0x1cc);
+			vertex = *(char**) mesh;
+			if (count > 0) {
+				do {
+					*(unsigned int*) (vertex + 0x40) = color;
+					vertex += 0x50;
+				} while (--count);
 			}
 		}
 	}
 	else {
 		vertex = *(char**) mesh;
-		for (i = count; i != 0; --i, vertex += 0x50) {
-			if (*(signed char*) (vertex + 0x4c) >= 0) {
-				continue;
-			}
-			inverse = flt_1 / *(float*) (vertex + 8);
-			vertex[0x42] = (unsigned char) vertex[0x46] >> 2;
-			*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
-			*(float*) (vertex + 0x14) = *(float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
-			*(float*) (vertex + 0x1c) = inverse;
+		if (count > 0) {
+			do {
+				if (*(unsigned char*) (vertex + 0x4c) & 0x80) {
+					inverse = 1.0f / *(float*) (vertex + 8);
+					vertex[0x42] = (unsigned char) vertex[0x46] >> 2;
+					*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
+					*(float*) (vertex + 0x14) =
+						*(volatile float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+					*(float*) (vertex + 0x1c) = inverse;
+				}
+				vertex += 0x50;
+			} while (--count);
 		}
 	}
 	mesh = *(char**) (object + 0x1cc);
+	count = *(unsigned int*) (mesh + 0xc);
 	face = *(char**) (mesh + 4);
-	for (i = *(unsigned int*) (mesh + 0xc); i != 0; --i, face += 0x28) {
-		flags = face[0x24];
-		if ((signed char) flags < 0) {
-			a = *(char**) face;
-			b = *(char**) (face + 4);
-			c = *(char**) (face + 8);
-			if (flags & 0x10) {
-				flags |= 0x40;
-			}
-			else {
-				if (!((*(float*) (a + 0x10) - *(float*) (b + 0x10)) * (*(float*) (a + 0x14) - *(float*) (c + 0x14)) <
-					  (*(float*) (a + 0x10) - *(float*) (c + 0x10)) * (*(float*) (a + 0x14) - *(float*) (b + 0x14))) ||
-					(face[0x26] & 4)) {
-					continue;
+	if (count > 0) {
+		i = count;
+		do {
+			flags = face[0x24];
+			if (flags & 0x80) {
+				a = *(char**) face;
+				b = *(char**) (face + 4);
+				c = *(char**) (face + 8);
+				if (flags & 0x10) {
+					flags |= 0x40;
 				}
-				flags &= 0x7f;
+				else {
+					if (!((*(float*) (a + 0x10) - *(float*) (b + 0x10)) *
+							  (*(float*) (a + 0x14) - *(float*) (c + 0x14)) <
+						  (*(float*) (a + 0x10) - *(float*) (c + 0x10)) * (*(float*) (a + 0x14) - *(float*) (b + 0x14))
+						) ||
+						(face[0x26] & 4)) {
+						goto face_next;
+					}
+					flags &= 0x7f;
+				}
+				face[0x24] = flags;
 			}
-			face[0x24] = flags;
-		}
+		face_next:;
+			face += 0x28;
+		} while (--i);
 	}
 }
