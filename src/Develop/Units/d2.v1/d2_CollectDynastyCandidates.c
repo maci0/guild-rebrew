@@ -59,7 +59,7 @@ extern unsigned char g_slot_table[];
 /* ADDRESS: GOLDDE 0x005aced0 */
 int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filterKind)
 {
-	int n;
+	register int n;
 	int i;
 	int key;
 	unsigned short w50;
@@ -70,7 +70,10 @@ int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filte
 	n = 0;
 	if (capacity == 0) {
 		e = (Ent*) DYNASTY_TABLE;
-		while ((int) e < (int) DYNASTY_TABLE_END) {
+		do {
+			if (e == (Ent*) DYNASTY_TABLE_END) {
+				goto next1;
+			}
 			if (e == subject) {
 				goto next1;
 			}
@@ -97,16 +100,14 @@ int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filte
 			n++;
 		next1:
 			e++;
-		}
+		} while ((int) e < (int) DYNASTY_TABLE_END);
 		p = he_StartHandlungSearch(1, 0, 0x41);
 		while (p != 0) {
 			if (p->keyac == subject->key) {
-				break;
+				n++;
+				return n;
 			}
 			p = he_fn_Handlung();
-		}
-		if (p != 0) {
-			n++;
 		}
 		return n;
 	}
