@@ -64,22 +64,22 @@ void d3_UpdateObjectTrackPose(int obj)
 	}
 	count = 0;
 	if (*((char*) plan + 0x288) != 0) {
-		fd = (char*) rec;
 		fn = sizeof(rec);
+		fd = (char*) rec;
 		memset(fd, 0, fn);
 		for (i = 0; i < 0x174; i += 0x7c) {
-			sec = (unsigned char*) *(int*) (obj + 0x1ec) + i + 0x110;
-			nblock = *(int*) (sec + 0x68);
+			plan = (int*) *(int*) (obj + 0x1ec);
+			sec = (unsigned char*) plan + i + 0x110;
+			nblock = *(int*) ((char*) plan + i + 0x178);
 			if (nblock == 0) {
 				continue;
 			}
 			edge = (Edge*) sec;
-			node = (int*) *(int*) (nblock + 0x15c);
-			for (lane = 0; lane < 4; lane++) {
-				id = sec[0x78 + lane];
-				if ((unsigned char) id >= 0xff) {
+			for (fd = (char*) sec + 0x78; fd != (char*) sec + 0x7c; fd++) {
+				if ((unsigned char) *fd >= 0xff) {
 					continue;
 				}
+				id = (unsigned char) *fd;
 				cand = (unsigned char*) (nblock + (id + 1) * 0x40);
 				for (j = 0; j < count; j++) {
 					if (strcmp(rec[j].name, (char*) cand) == 0) {
@@ -100,10 +100,10 @@ void d3_UpdateObjectTrackPose(int obj)
 							break;
 						}
 					}
-					t = (float) edge->weight / *(int*) ((char*) node + edge->from * 0xc0 + 4);
+					t = (float) edge->weight / *(int*) ((char*) *(int*) (nblock + 0x15c) + edge->from * 0xc0 + 4);
 					d3_LerpVec3(
-						(float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x54),
-						(float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x54),
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x54),
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x54),
 						t,
 						out
 					);
@@ -116,19 +116,27 @@ void d3_UpdateObjectTrackPose(int obj)
 					rec[count].target[0] += rec[count].pos[0];
 					rec[count].target[1] += rec[count].pos[1];
 					rec[count].target[2] += rec[count].pos[2];
-					d3_BuildEulerRotationMatrix((float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x60), left);
-					d3_BuildEulerRotationMatrix((float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x60), right);
-					for (k = 0; k < 3; k++) {
-						d3_LerpVec3(left + k * 4, right + k * 4, t, rec[count].mat[k]);
+					d3_BuildEulerRotationMatrix(
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x60),
+						left
+					);
+					d3_BuildEulerRotationMatrix(
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x60),
+						right
+					);
+					cand = (unsigned char*) rec[count].mat[0];
+					for (k = 0; k < 0x30; k += 0x10) {
+						d3_LerpVec3((float*) ((char*) left + k), (float*) ((char*) right + k), t, (float*) cand);
+						cand += 0x10;
 					}
 					rec[count].flag = 1;
 					count++;
 				}
 				else {
-					t = (float) edge->weight / *(int*) ((char*) node + edge->from * 0xc0 + 4);
+					t = (float) edge->weight / *(int*) ((char*) *(int*) (nblock + 0x15c) + edge->from * 0xc0 + 4);
 					d3_LerpVec3(
-						(float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x54),
-						(float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x54),
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x54),
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x54),
 						t,
 						out
 					);
@@ -138,13 +146,21 @@ void d3_UpdateObjectTrackPose(int obj)
 					rec[j].target[0] = edge->k * out[0] + rec[j].target[0];
 					rec[j].target[1] = edge->k * out[1] + rec[j].target[1];
 					rec[j].target[2] = edge->k * out[2] + rec[j].target[2];
-					d3_BuildEulerRotationMatrix((float*) ((char*) node + (id + edge->from * 8) * 0x18 + 0x60), left);
-					d3_BuildEulerRotationMatrix((float*) ((char*) node + (id + edge->to * 8) * 0x18 + 0x60), right);
-					for (k = 0; k < 3; k++) {
-						d3_LerpVec3(left + k * 4, right + k * 4, t, out);
-						rec[j].mat[k][0] = out[0] + rec[j].mat[k][0];
-						rec[j].mat[k][1] = out[1] + rec[j].mat[k][1];
-						rec[j].mat[k][2] = out[2] + rec[j].mat[k][2];
+					d3_BuildEulerRotationMatrix(
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->from * 8) * 0x18 + 0x60),
+						left
+					);
+					d3_BuildEulerRotationMatrix(
+						(float*) ((char*) *(int*) (nblock + 0x15c) + (id + edge->to * 8) * 0x18 + 0x60),
+						right
+					);
+					names = (unsigned char*) rec[j].mat[0];
+					for (k = 0; k < 0x30; k += 0x10) {
+						d3_LerpVec3((float*) ((char*) left + k), (float*) ((char*) right + k), t, out);
+						*(float*) names = out[0] + *(float*) names;
+						*(float*) (names + 4) = out[1] + *(float*) (names + 4);
+						*(float*) (names + 8) = out[2] + *(float*) (names + 8);
+						names += 0x10;
 					}
 					rec[j].flag++;
 				}

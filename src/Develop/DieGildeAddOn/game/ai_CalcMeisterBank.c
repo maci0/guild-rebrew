@@ -52,51 +52,74 @@ void ai_CalcMeisterBank(Master47de* master)
 	if (!gm_GetLawEntry(0xe, &st)) {
 		return;
 	}
-	o = (BUILDING_RECORD*) e->home_building.p;
 	n = 0;
-	if (he_StartHandlungSearch(2, 0, 0x23, 3, o->entity_id.s32)) {
+	if (he_StartHandlungSearch(2, 0, 0x23, 3, ((BUILDING_RECORD*) e->home_building.p)->entity_id.s32)) {
 		do {
 			n++;
 		} while (he_fn_Handlung());
 	}
-	o = (BUILDING_RECORD*) e->home_building.p;
-	if (abs(o->f_65.s32 - st.v[6]) > 3) {
-		if (o->f_65.s32 > st.v[6]) {
-			t = o->f_65.s32 - 1;
-			cm_BeginPacketFieldDelta((char *) o, o->entity_id.s32);
-		} else {
-			t = o->f_65.s32 + 1;
-			cm_BeginPacketFieldDelta((char *) o, o->entity_id.s32);
+	if (abs(((BUILDING_RECORD*) e->home_building.p)->f_65.s32 - st.v[6]) > 3) {
+		if (((BUILDING_RECORD*) e->home_building.p)->f_65.s32 > st.v[6]) {
+			t = ((BUILDING_RECORD*) e->home_building.p)->f_65.s32 - 1;
 		}
-	} else if (n == 0) {
-		if (o->f_65.s32 <= st.v[6] - 2) {
+		else {
+			t = ((BUILDING_RECORD*) e->home_building.p)->f_65.s32 + 1;
+		}
+		cm_BeginPacketFieldDelta(
+			(char*) ((BUILDING_RECORD*) e->home_building.p),
+			((BUILDING_RECORD*) e->home_building.p)->entity_id.s32
+		);
+		cm_AppendPacketFieldDelta(
+			4,
+			1,
+			(unsigned short) (e->home_building.u16 - *(unsigned short*) &cm_PacketDeltaBase) + 0x65,
+			&t
+		);
+		cm_RequestChangeAttribute();
+	}
+	else if (n == 0) {
+		if (((BUILDING_RECORD*) e->home_building.p)->f_65.s32 <= st.v[6] - 2) {
 			goto stock_done;
 		}
-		o = (BUILDING_RECORD*) e->home_building.p;
-		t = o->f_65.s32 - (gm_RandomMod(3) & 0xffff) - 1;
-		if (t < st.v[6] - 2) {
+		t = ((BUILDING_RECORD*) e->home_building.p)->f_65.s32 - (gm_RandomMod(3) & 0xffff) - 1;
+		if (st.v[6] - 2 > t) {
 			t = st.v[6] - 2;
 		}
 		if (t < 4) {
 			t = 4;
 		}
-		cm_BeginPacketFieldDelta((char *) o, o->entity_id.s32);
-	} else {
-		if (n <= 3 || o->f_65.s32 >= st.v[6]) {
+		cm_BeginPacketFieldDelta(
+			(char*) ((BUILDING_RECORD*) e->home_building.p),
+			((BUILDING_RECORD*) e->home_building.p)->entity_id.s32
+		);
+		cm_AppendPacketFieldDelta(
+			4,
+			1,
+			(unsigned short) (e->home_building.u16 - *(unsigned short*) &cm_PacketDeltaBase) + 0x65,
+			&t
+		);
+		cm_RequestChangeAttribute();
+	}
+	else {
+		if (n <= 3 || ((BUILDING_RECORD*) e->home_building.p)->f_65.s32 >= st.v[6]) {
 			goto stock_done;
 		}
-		o = (BUILDING_RECORD*) e->home_building.p;
-		t = o->f_65.s32 + (gm_RandomMod(3) & 0xffff) + 1;
+		t = ((BUILDING_RECORD*) e->home_building.p)->f_65.s32 + (gm_RandomMod(3) & 0xffff) + 1;
 		if (t >= st.v[6] + 3) {
 			t = st.v[6] + 3;
 		}
-		cm_BeginPacketFieldDelta((char *) o, o->entity_id.s32);
+		cm_BeginPacketFieldDelta(
+			(char*) ((BUILDING_RECORD*) e->home_building.p),
+			((BUILDING_RECORD*) e->home_building.p)->entity_id.s32
+		);
+		cm_AppendPacketFieldDelta(
+			4,
+			1,
+			(unsigned short) (e->home_building.u16 - *(unsigned short*) &cm_PacketDeltaBase) + 0x65,
+			&t
+		);
+		cm_RequestChangeAttribute();
 	}
-	cm_AppendPacketFieldDelta(4, 1,
-	             (unsigned short) (e->home_building.u16 -
-	                               *(unsigned short*) &cm_PacketDeltaBase) + 0x65,
-	             &t);
-	cm_RequestChangeAttribute();
 stock_done:
 	sum = 0;
 	for (i = 1; i < 4; i++) {
@@ -109,48 +132,49 @@ stock_done:
 			cm_SendLogAction("Bankmeister");
 			o = (BUILDING_RECORD*) e->home_building.p;
 			cm_RequestMoveCredits(o->entity_id.s32, -1, i, d);
-			t = (d * 1.03);
 			o = (BUILDING_RECORD*) e->home_building.p;
 			cm_RequestMoveCredits(
 				-1,
-				*(int*) (gm_EntityIdField +
-				         o->slot_index.u16 * 0x21c),
-				gm_ActiveTownIndex, t);
+				*(int*) (gm_EntityIdField + o->slot_index.u16 * 0x21c),
+				gm_ActiveTownIndex,
+				(d * 1.03)
+			);
 			cm_SendTraceEnd("Bankmeister");
-		} else if (r > total * 6 / 0x14) {
+		}
+		else if (r > total * 6 / 0x14) {
 			d = r - total * 4 / 0x14;
 			sum -= d;
 			cm_SendLogAction("Bankmeister");
 			o = (BUILDING_RECORD*) e->home_building.p;
-			cm_RequestMoveCredits(
-				*(int*) (gm_EntityIdField +
-				         o->slot_index.u16 * 0x21c),
-				-1, gm_ActiveTownIndex, d);
-			t = (d * 1.03);
+			cm_RequestMoveCredits(*(int*) (gm_EntityIdField + o->slot_index.u16 * 0x21c), -1, gm_ActiveTownIndex, d);
 			o = (BUILDING_RECORD*) e->home_building.p;
-			cm_RequestMoveCredits(-1, o->entity_id.s32, i, t);
+			cm_RequestMoveCredits(-1, o->entity_id.s32, i, (d * 1.03));
 			cm_SendTraceEnd("Bankmeister");
 		}
 	}
-	o = (BUILDING_RECORD*) e->home_building.p;
-	t = gm_QueryEntitySum(o->f_5d.s32, (char) gm_ActiveTownIndex);
+	t = gm_QueryEntitySum(((BUILDING_RECORD*) e->home_building.p)->f_5d.s32, gm_ActiveTownIndex);
 	total = e->f_1b8;
 	if ((double) t < 1.5 * (double) total && total - sum > 0) {
 		o = (BUILDING_RECORD*) e->home_building.p;
+		d = o->entity_id.s32;
 		cm_RequestMoveCredits(
-			o->entity_id.s32,
+			d,
 			*(int*) (gm_EntityIdField + o->slot_index.u16 * 0x21c),
-			gm_ActiveTownIndex, ((total - sum) * 0.8));
-	} else {
+			gm_ActiveTownIndex,
+			((total - sum) * 0.8)
+		);
+	}
+	else {
 		o = (BUILDING_RECORD*) e->home_building.p;
-		if (gm_SlotTableKindView[o->slot_index.u16].kind != 6 &&
-		    gm_SlotTableKindView[o->slot_index.u16].kind != 7 &&
-		    t > total * 2) {
+		if (gm_SlotTableKindView[o->slot_index.u16].kind != 6 && gm_SlotTableKindView[o->slot_index.u16].kind != 7 &&
+			t > total * 2) {
+			d = o->entity_id.s32;
 			cm_RequestMoveCredits(
-				*(int*) (gm_EntityIdField +
-				         o->slot_index.u16 * 0x21c),
-				o->entity_id.s32, gm_ActiveTownIndex,
-				(t - total * 2.25));
+				*(int*) (gm_EntityIdField + o->slot_index.u16 * 0x21c),
+				d,
+				gm_ActiveTownIndex,
+				(t - total * 2.25)
+			);
 		}
 	}
 	e->f_1c8.s32 |= 8;

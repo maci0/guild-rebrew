@@ -9,19 +9,21 @@ int sbs_FreeSampleBank(char* name)
 	char* e;
 	int ret = 0;
 	char* prev = 0;
+	volatile int r;
+	int t;
 
 	if (name != 0) {
-		int r;
-
-		r = sbs_RemoveSetSamples(name, 0);
-		if (r != 0) {
-			return r;
+		t = sbs_RemoveSetSamples(name, 0);
+		r = t;
+		if (t != 0) {
+			return t;
 		}
 		for (e = *(char**) (sbs_BankManager + 0x3c); e != 0; e = *(char**) (e + 0x3c)) {
 			if (strcmp(e, name) == 0) {
 				if (prev != 0) {
 					*(char**) (prev + 0x3c) = *(char**) (e + 0x3c);
-				} else {
+				}
+				else {
 					*(char**) (sbs_BankManager + 0x3c) = *(char**) (e + 0x3c);
 				}
 				m_FreeTracked(e);
@@ -32,11 +34,10 @@ int sbs_FreeSampleBank(char* name)
 		}
 		return r;
 	}
-	for (e = *(char**) (sbs_BankManager + 0x3c); e != 0; e = *(char**) (sbs_BankManager + 0x3c)) {
+	for (e = *(char**) (sbs_BankManager + 0x3c); e != 0; e = *(char**) (sbs_BankManager + 0x3c), sbs_BankCount++) {
 		if (sbs_FreeSampleBank(e) != 0) {
 			return -1;
 		}
-		sbs_BankCount++;
 	}
 	return ret;
 }
