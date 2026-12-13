@@ -10,8 +10,10 @@ void d2_FitWindowHeightToContents(int win)
 	int v;
 	int n;
 	int y;
+	int a;
+	int b;
 
-	p = &((D2_WIN*)d2_Windows)[win];
+	p = &((D2_WIN*) d2_Windows)[win];
 	if (p->active == 0) {
 		return;
 	}
@@ -23,8 +25,10 @@ void d2_FitWindowHeightToContents(int win)
 		e = d2_Controls + 0x14;
 		y = p->top;
 		while (n > 0) {
-			if (*(int*) (e + 8) + *(int*) e > y + v) {
-				v = (*(int*) (e + 8) - y) + *(int*) e + 8;
+			b = *(int*) e;
+			a = *(int*) (e + 8);
+			if (a + b > y + v) {
+				v = (a - y) + b + 8;
 			}
 			e += 0x2f4;
 			n--;

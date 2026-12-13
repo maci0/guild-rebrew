@@ -28,7 +28,9 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 {
 	int obj;
 	int i;
-	int kind; int* kinds; char* text;
+	int kind;
+	int* kinds;
+	char* text;
 	int* argp;
 
 	if (scriptCtx == 0) {
@@ -47,29 +49,39 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		evt_RequestScriptExit((int) scriptCtx);
 		return 0;
 	}
-	argp = &argCount;
-	kinds = (int*) (obj + 0x28);
-	text = (char*) ADDR_14CB540;
-	for (i = 0; i < *(char*) (obj + 0x24); i++) {
-		kind = *kinds;
-		if (kind == 6) {
-			strcpy(text, (char*) *(argp + 1));
-			argp++;
-		} else if (kind == 1) {
-			((int*) evt_CommandLineArgs)[kinds - (int*) (obj + 0x28)] = *(argp + 1);
-			argp++;
-		} else if (kind == 2) {
-			((int*) evt_CommandLineArgs)[kinds - (int*) (obj + 0x28)] = *(char*) (argp + 1);
-			argp++;
-		}
-		kinds++;
-		text += 0x60;
+	i = 0;
+	if (i < *(char*) (obj + 0x24)) {
+		argp = &argCount;
+		kinds = (int*) (obj + 0x28);
+		text = (char*) ADDR_14CB540;
+		do {
+			kind = *kinds;
+			if (kind == 6) {
+				argp++;
+				strcpy(text, (char*) *argp);
+			}
+			else if (kind == 1) {
+				argp++;
+				*(int*) ((char*) evt_CommandLineArgs + ((char*) kinds - (char*) obj - 0x28)) = *argp;
+			}
+			else if (kind == 2) {
+				argp++;
+				*(int*) ((char*) evt_CommandLineArgs + ((char*) kinds - (char*) obj - 0x28)) = *(char*) argp;
+			}
+			i++;
+			text += 0x60;
+			kinds++;
+		} while (i < *(char*) (obj + 0x24));
 	}
 	evt_EnterFunction((int) scriptCtx, obj);
 	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | evt_SCRIPT_RUNNING;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
-	sprintf((char*) &evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21 + 1], str_Run_script_s, scriptCtx);
-	evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21] = 0;
+	sprintf(
+		(char*) &evt_ScriptErrorLog[(evt_ScriptErrorCount << 5) + evt_ScriptErrorCount + 1],
+		str_Run_script_s,
+		scriptCtx
+	);
+	evt_ScriptErrorLog[(evt_ScriptErrorCount << 5) + evt_ScriptErrorCount] = 0;
 	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;
 	if (evt_ScriptErrorCount > 0x1e) {
 		evt_ScriptErrorCount = 0;

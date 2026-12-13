@@ -65,10 +65,12 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 /* ADDRESS: GOLDDE 0x00512aa0 */
 void d2_UpdateBuildingWorkerSlots(char* building)
 {
-	unsigned char* v2;
-	char* v11;
-	char* v12;
+	int v17;
+	int v18;
 	int* v13;
+	char* v11;
+	unsigned char* v2;
+	char* v12;
 	unsigned int* v14;
 	char v1;
 	int v3;
@@ -80,52 +82,55 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 	int v15;
 	unsigned int v16;
 	char v8[256];
-	char v9[120];
+	char v9[128];
 
-	if (d2_PlayerBarFormId != -1) {
+	v17 = -1;
+	v18 = 0xffff;
+	if (d2_PlayerBarFormId != v17) {
 		v12 = (g_entity_type_table + (unsigned int) (unsigned char) *building * 0x24d);
 		d2_SetForm(d2_PlayerBarFormId, 1);
 		ResetDisplayCounters();
-		v13 = (int*) (WORKER_SLOTS_BASE + 0xc);
+		v13 = (int*) (WORKER_SLOTS_BASE + 0x8);
 		do {
-			if (v13[1] != 0xffff) {
-				v3 = v13[1] * 0x21c;
+			if (v13[2] != v18) {
+				v3 = v13[2] * 0x21c;
 				if (!*(int*) (v3 + (WORKER_ENTITY_BASE + 0x184)) || !*(char*) (v3 + (WORKER_ENTITY_BASE + 0x8))) {
-					if (v13[-1] != -1) {
-						d2_DestroyElement(v13[-1]);
-						v13[-1] = -1;
+					if (v13[0] != v17) {
+						d2_DestroyElement(v13[0]);
+						v13[0] = v17;
 					}
-					if (*v13 != -1) {
-						d2_DestroyElement(*v13);
-						*v13 = -1;
+					if (v13[1] != v17) {
+						d2_DestroyElement(v13[1]);
+						v13[1] = v17;
 					}
-					d2_DestroyElement(v13[-3]);
-					v13[-3] = -1;
-					d2_DestroyElement(v13[2]);
-					v13[2] = -1;
 					d2_DestroyElement(v13[-2]);
-					v13[-2] = -1;
-					if (v13[3] != -1) {
-						d2_CloseWindow(v13[3]);
+					v13[-2] = v17;
+					d2_DestroyElement(v13[3]);
+					v13[3] = v17;
+					d2_DestroyElement(v13[-1]);
+					v13[-1] = v17;
+					if (v13[4] != v17) {
+						d2_CloseWindow(v13[4]);
 					}
-					v13[3] = -1;
-					v13[1] = 0xffff;
+					v13[4] = v17;
+					v13[2] = v18;
 				}
 			}
 			v13 = &v13[10];
 		} while ((int) v13 < (WORKER_SLOTS_BASE + 0x50c));
 		v3 = 0;
-		v11 = (char*) (WORKER_ENTITY_BASE + 0x165);
+		v11 = (char*) WORKER_ENTITY_BASE;
 		do {
-			if (*(char**) (v11 + 7) == building && *(int*) (v11 + 0x1f) && v11[-0x15d]) {
+			if (*(char**) (v11 + 0x16c) == building && *(int*) (v11 + 0x184) && v11[8]) {
 				if (!(unsigned char) d2_PlayerBarEntityFilterMode) {
-					if ((*v11 != v12[0x22f] && *v11 != v12[0x230]) || v11[-1]) {
+					if ((v11[0x165] != v12[0x22f] && v11[0x165] != v12[0x230]) || v11[0x164]) {
 						goto label_529c64;
 					}
 				}
 				else if ((unsigned char) d2_PlayerBarEntityFilterMode == 1) {
-					v6 = gm_MapEntityToCategorySlot((unsigned char) *v11);
-					if (v11[-1] || (v6 != 10 && v6 != 0xb && v6 != 0xc)) {
+					v6 = (unsigned char) v11[0x165];
+					v6 = gm_MapEntityToCategorySlot(v6);
+					if (v11[0x164] || (v6 != 10 && v6 != 0xb && v6 != 0xc)) {
 						goto label_529c64;
 					}
 				}
@@ -158,19 +163,20 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				v5 = v6 * 0x4e;
 				v6 *= 0x28;
 				v4 = d2_AddElementToWindow(6, v5, 0x5dc, d2_CurrentWindowId);
-				v16 = *(unsigned int*) (v11 + 0x27);
+				v16 = *(unsigned int*) (v11 + 0x18c);
 				*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x4)) = v4;
 				v16 = d2_AddElementToWindow(8, v5 + 0x11, v16, d2_CurrentWindowId);
 				*(unsigned int*) (v6 + WORKER_SLOTS_BASE) = v16;
 				v15 = d2_ShowTxt(0, v5 + 4, str_empty, d2_CurrentWindowId);
 				*(int*) (v6 + (WORKER_SLOTS_BASE + 0x14)) = v15;
-				*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v15].value_06c)) = 1;
-				*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)
-					[*(int*) (v6 + (WORKER_SLOTS_BASE + 0x14))].width) = 0x5f;
-				*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)
-					[*(int*) (v6 + WORKER_SLOTS_BASE)].value_058) = 1;
-				*(char**) (&((D2_CONTROL_TL*)d2_Controls)
-					[*(int*) (v6 + WORKER_SLOTS_BASE)].associated_object) = &v11[-0x165];
+				*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v15].value_06c)) = 1;
+				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls
+				)[*(volatile unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x14))]
+									   .width) = 0x5f;
+				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile unsigned int*) (v6 + WORKER_SLOTS_BASE)]
+									   .value_058) = 1;
+				*(char**) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile unsigned int*) (v6 + WORKER_SLOTS_BASE)]
+								.associated_object) = v11;
 				if (*(int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) != -1) {
 					d2_CloseWindow(*(int*) (v6 + (WORKER_SLOTS_BASE + 0x18)));
 					*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) = 0xffffffff;
@@ -180,35 +186,47 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				v1 = *v12;
 				if (v1 == 0x10 || v1 == 0x13 || v1 == 0x04) {
 					d2_SetForm(d2_PlayerBarFormId, 1);
-					v16 = d2_CreateChildWindow(6, v5 + 0x3f, 0x50, 0xf, 0,
-						d2_CurrentWindowId);
+					v16 = d2_CreateChildWindow(6, v5 + 0x3f, 0x50, 0xf, 0, d2_CurrentWindowId);
 					*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) = v16;
 					d2_AddElementToWindow(4, 1, 0x5df, d2_CurrentWindowId);
-					d2_DrawSkillBar(0x10, 4,
-						(char*) (*(int*) (v6 + ADDR_7E30D0) * 0x21c
-							+ WORKER_ENTITY_BASE), 2, 0x4f1);
+					d2_DrawSkillBar(
+						0x10,
+						4,
+						(char*) (*(volatile int*) (v6 + ADDR_7E30D0) * 0x21c + WORKER_ENTITY_BASE),
+						2,
+						0x4f1
+					);
 					d2_AddElementToWindow(0x28, 1, 0x5e0, d2_CurrentWindowId);
-					d2_DrawSkillBar(0x34, 4,
-						(char*) (*(int*) (v6 + ADDR_7E30D0) * 0x21c
-							+ WORKER_ENTITY_BASE), 3, 0x4f1);
+					d2_DrawSkillBar(
+						0x34,
+						4,
+						(char*) (*(volatile int*) (v6 + ADDR_7E30D0) * 0x21c + WORKER_ENTITY_BASE),
+						3,
+						0x4f1
+					);
 				}
-				v16 = *(unsigned int*) (v6 + WORKER_SLOTS_BASE);
-				d2_SetElementValue(v16, v11[0x23] != '\0');
+				if (v11[0x188]) {
+					d2_SetElementValue(*(volatile unsigned int*) (v6 + WORKER_SLOTS_BASE), 1);
+				}
+				else {
+					d2_SetElementValue(*(volatile unsigned int*) (v6 + WORKER_SLOTS_BASE), 0);
+				}
 			}
-label_529c64:
-			v11 = &v11[0x21c];
+		label_529c64:
+			v11 += 0x21c;
 			v3 += 1;
-		} while ((int) v11 < WORKER_ENTITY_END);
+		} while ((int) v11 < (int) WORKER_ENTITY_END - 0x165);
+		v11 = (char*) -1;
 		v2 = (unsigned char*) building;
 		v13 = (int*) ADDR_7E30D0;
 		do {
-			if (*(int*) WORKER_ACTION_ADDRESS != -1) {
+			if (*(int*) WORKER_ACTION_ADDRESS != (int) v11) {
 				v3 = *v13;
 				if (v3 == 0xffff) {
 					goto label_529d30;
 				}
 				if (d2_CurrentElementId == v13[-4]) {
-					if (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v13[-4]].value_038))) {
+					if (((D2_CONTROL_TL*) d2_Controls)[v13[-4]].value_038) {
 						*(char*) (v3 * 0x21c + (WORKER_ENTITY_BASE + 0x188)) = 1;
 						d3snd_PlayObjectClickSound((char*) (v3 * 0x21c + WORKER_ENTITY_BASE));
 					}
@@ -221,11 +239,10 @@ label_529c64:
 				goto label_529d30;
 			}
 			v3 = *v13 * 0x21c;
-			if (*(int*) (*(int*) (v3 + (WORKER_ENTITY_BASE + 0x184)) + 0x2c)
-				!= *(int*) &v2[1]
-				|| (*(int*) (v3 + (WORKER_ENTITY_BASE + 0x1c8)) & 0x800)
-				|| *(char*) (v3 + (WORKER_ENTITY_BASE + 0x180)) == 0x14) {
-label_529d30:
+			if (*(int*) (*(int*) (v3 + (WORKER_ENTITY_BASE + 0x184)) + 0x2c) != *(int*) &building[1] ||
+				(*(unsigned char*) (v3 + (WORKER_ENTITY_BASE + 0x1c9)) & 8) ||
+				*(char*) (v3 + (WORKER_ENTITY_BASE + 0x180)) == 0x14) {
+			label_529d30:
 				d2_SetElementEnabled(v13[-4], 0);
 			}
 			else {
@@ -234,121 +251,98 @@ label_529d30:
 			v13 = &v13[10];
 		} while ((int) v13 < (WORKER_SLOTS_BASE + 0x510));
 		v3 = 0x28;
-		v13 = (int*) (WORKER_SLOTS_BASE + 0x8);
+		v13 = (int*) (WORKER_SLOTS_BASE + 0xc);
 		do {
-			if (v13[2] != 0xffff) {
-				if (!(*(char*) (v13[2] * 0x21c + (WORKER_ENTITY_BASE + 0x188)))) {
-					d2_SetElementValue(v13[-2], 0);
-				} else {
-					((void (*)(int key, int amount)) d2_AddDisplayCounter)(*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)
-						[v13[-2]].value_008), 1);
-					d2_SetElementValue(v13[-2], 1);
+			if (v13[1] != 0xffff) {
+				if (*(char*) (v13[1] * 0x21c + (WORKER_ENTITY_BASE + 0x188))) {
+					((void (*)(int key, int amount)
+					) d2_AddDisplayCounter)(*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[v13[-3]].value_008), 1);
+					d2_SetElementValue(v13[-3], 1);
 				}
-				if (*v13 != -1) {
-					d2_DestroyElement(*v13);
-					*v13 = -1;
+				else {
+					d2_SetElementValue(v13[-3], 0);
 				}
-				if (v13[1] != -1) {
-					d2_DestroyElement(v13[1]);
-					v13[1] = -1;
+				v15 = -1;
+				if (v13[-1] != -1) {
+					d2_DestroyElement(v13[-1]);
+					v13[-1] = -1;
+				}
+				if (v13[0] != -1) {
+					d2_DestroyElement(v13[0]);
+					v13[0] = -1;
 				}
 				d2_SetForm(d2_PlayerBarFormId, 1);
-				if (v13[3] != -1) {
-					v16 = (gm_GetEntityHealthRatio(
-						(char*) (v13[2] * 0x21c + WORKER_ENTITY_BASE))
-						* *(double*) WORKER_PERCENT_SCALE);
-					sprintf(v9, "%s %i%%",
-						(char*) (v13[2] * 0x21c + (WORKER_ENTITY_BASE + 0x30)), v16);
-					d2_SetLabelText(v13[3], v9);
-					*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)
-						[v13[3]].width) = 0x5f;
+				if (v13[2] != -1) {
+					v16 =
+						(gm_GetEntityHealthRatio((char*) (v13[1] * 0x21c + WORKER_ENTITY_BASE)) *
+						 *(double*) WORKER_PERCENT_SCALE);
+					sprintf(v9, "%s %i%%", (char*) (v13[1] * 0x21c + (WORKER_ENTITY_BASE + 0x30)), v16);
+					d2_SetLabelText(v13[2], v9);
+					*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[v13[2]].width) = 0x5f;
 				}
-				v5 = d2_GetEntityGearIcons((char*) (v13[2] * 0x21c + WORKER_ENTITY_BASE),
-					out);
+				v5 = d2_GetEntityGearIcons((char*) (v13[1] * 0x21c + WORKER_ENTITY_BASE), out);
 				if (v5) {
-					v15 = -1;
-					if (2 <= v5) {
+					if (1 < v5) {
 						v15 = out[1];
 					}
 					v6 = out[0];
 					if (v6 != -1) {
-						v5 = *v13;
-						if (v5 == -1) {
+						if (v13[-1] == -1) {
 							if (v6 >= 0xdf && v6 <= 0x3bb) {
-								v6 = d2_AddWindowImage(0x38, v3 - 0x18,
-									v6, d2_CurrentWindowId, -2);
+								v13[-1] = d2_AddWindowImage(0x38, v3 - 0x18, v6, d2_CurrentWindowId, -2);
 							}
 							else {
-								v6 = d2_AddElementToWindow(0x38, v3 - 0x18,
-									v6, d2_CurrentWindowId);
+								v13[-1] = d2_AddElementToWindow(0x38, v3 - 0x18, v6, d2_CurrentWindowId);
 							}
 						}
-						else {
-							if (v6 == *(&((D2_CONTROL_TL*)d2_Controls)
-								[v5].value_008)) {
-								goto label_529f4c;
-							}
-							d2_DestroyElement(v5);
-							*v13 = -1;
+						else if (v6 != ((D2_CONTROL_TL*) d2_Controls)[v13[-1]].value_008) {
+							d2_DestroyElement(v13[-1]);
+							v13[-1] = -1;
 							if (v6 >= 0xdf && v6 <= 0x3bb) {
-								v6 = d2_AddWindowImage(0x38, v3 - 0x18,
-									v6, d2_CurrentWindowId, -2);
+								v13[-1] = d2_AddWindowImage(0x38, v3 - 0x18, v6, d2_CurrentWindowId, -2);
 							}
 							else {
-								v6 = d2_AddElementToWindow(0x38, v3 - 0x18,
-									v6, d2_CurrentWindowId);
+								v13[-1] = d2_AddElementToWindow(0x38, v3 - 0x18, v6, d2_CurrentWindowId);
 							}
 						}
-						*v13 = v6;
 					}
-label_529f4c:
 					if (v15 != -1) {
-						v6 = v13[1];
-						if (v6 != -1) {
-							if (v15 == *(&((D2_CONTROL_TL*)d2_Controls)
-								[v6].value_008)) {
-								goto label_529fe5;
-							}
-							d2_DestroyElement(v6);
-							v13[1] = -1;
-							if (v15 != 0) {
-								v6 = d2_AddWindowImage(0x38, v3, v15,
-									d2_CurrentWindowId, -2);
-							}
-							else {
-								v6 = d2_AddElementToWindow(0x38, v3, 0,
-									d2_CurrentWindowId);
-							}
-						} else {
+						if (v13[0] == -1) {
 							if (v15 >= 0xdf && v15 <= 0x3bb) {
-								v6 = d2_AddWindowImage(0x38, v3, v15,
-									d2_CurrentWindowId, -2);
+								v13[0] = d2_AddWindowImage(0x38, v3, v15, d2_CurrentWindowId, -2);
 							}
 							else {
-								v6 = d2_AddElementToWindow(0x38, v3, v15,
-									d2_CurrentWindowId);
+								v13[0] = d2_AddElementToWindow(0x38, v3, v15, d2_CurrentWindowId);
 							}
 						}
-						v13[1] = v6;
+						else if (v15 != ((D2_CONTROL_TL*) d2_Controls)[v13[0]].value_008) {
+							d2_DestroyElement(v13[0]);
+							v13[0] = -1;
+							if (v15 != 0) {
+								v13[0] = d2_AddWindowImage(0x38, v3, v15, d2_CurrentWindowId, -2);
+							}
+							else {
+								v13[0] = d2_AddElementToWindow(0x38, v3, 0, d2_CurrentWindowId);
+							}
+						}
 					}
 				}
 			}
-label_529fe5:
-			v2 = (unsigned char*) building;
+		label_529fe5:
 			v3 += 0x4e;
 			v13 = &v13[10];
 		} while (v3 < 0x9e8);
-		v13 = (int*) ADDR_7E30D0;
+		v14 = (unsigned int*) ADDR_7E30D0;
 		do {
-			if (*v13 != 0xffff) {
-				v7 = (*(char*) (*v13 * 0x21c
-					+ (WORKER_ENTITY_BASE + 0x188)) != '\0');
-				v13[4] = v7;
-				*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v13[-4]].value_038)) = v7;
-				*(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v13[-4]].value_03c)) = v7;
+			if (*v14 != 0xffff) {
+				v1 = *(unsigned char*) (*v14 * 0x21c + (WORKER_ENTITY_BASE + 0x188));
+				v7 = v1 ? 1 : 0;
+				v14[4] = v7;
+				*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v14[-4]].value_038)) = v7;
+				*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v14[-4]].value_03c)) = v7;
 			}
-			v13 = &v13[10];
-		} while ((int) v13 < (WORKER_SLOTS_BASE + 0x510));
+			v14 = &v14[10];
+		} while ((int) v14 < (WORKER_SLOTS_BASE + 0x510));
 		if (*(int*) WORKER_ACTION_ADDRESS == 0x51d) {
 			v14 = (unsigned int*) ADDR_7E30D0;
 			do {
@@ -359,8 +353,7 @@ label_529fe5:
 			} while ((int) v14 < (WORKER_SLOTS_BASE + 0x510));
 			sv_ClearObjectSelection();
 		}
-		if (*(int*) WORKER_SELECTION_ADDRESS
-			&& !*(char*) (*(int*) WORKER_SELECTION_ADDRESS + 0x188)) {
+		if (*(int*) WORKER_SELECTION_ADDRESS && !*(char*) (*(int*) WORKER_SELECTION_ADDRESS + 0x188)) {
 			*(int*) WORKER_SELECTION_ADDRESS = 0;
 		}
 	}
