@@ -63,46 +63,53 @@ int evt_EvaluateExpression(char* pEnd)
 {
 	struct tok_428800 t;
 	char msg[0x200];
+	char* end;
+	char* g;
+	char* p;
+	int n;
 	int value;
 	int level;
 	int op;
-	int n;
-	char* g;
-	char* p;
 
 	g = evt_CurrentScript;
-	value = 0; n = 0;
 	level = 2;
 	op = 2;
-	if ((*(unsigned char*) (evt_CurrentScript + 0x124) & evt_SCRIPT_RUNNING) != 0) {
-		for (;;) {
-			if (pEnd != 0 && *(char**) (evt_CurrentScript + 0x118) >= pEnd - 1) {
+	n = 0;
+	value = 0;
+	while ((*(unsigned char*) (g + 0x124) & evt_SCRIPT_RUNNING) != 0) {
+		end = pEnd;
+		{
+			if (*(char**) (g + 0x118) >= end - 1 && end != 0) {
 				break;
 			}
-			if (level == 0xb) {
+			if (level == 0xb || level == 0xa) {
 				break;
 			}
-			if (level == 0xa) {
-				break;
-			}
-			if (pEnd != 0) {
-				p = evt_FindLogicalOp(*(char**) (evt_CurrentScript + 0x118), (int) str_and, pEnd);
-				if (p != 0 && p < pEnd) {
+			if (end != 0) {
+				p = evt_FindLogicalOp(*(char**) (g + 0x118), (int) str_and, end);
+				if (p != 0 && p < end) {
 					value = n = evt_EvaluateExpression(p);
+					g = evt_CurrentScript;
 				}
-			} else {
-				p = evt_FindLogicalOp(*(char**) (evt_CurrentScript + 0x118), (int) str_and,
-						*(char**) (evt_CurrentScript + 0x11c) + *(int*) (evt_CurrentScript + 0x120));
+			}
+			else {
+				p = evt_FindLogicalOp(
+					*(char**) (g + 0x118),
+					(int) str_and,
+					*(char**) (g + 0x11c) + *(int*) (g + 0x120)
+				);
 				if (p != 0) {
 					value = n = evt_EvaluateExpression(p);
+					g = evt_CurrentScript;
 				}
 			}
-			evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
+			evt_ReadToken(*(char**) (g + 0x118), &t);
 			level = 0;
 			if (t.type == evt_TOKEN_DELIMITER) {
 				*&evt_MemberScopeScript = 0;
 				level = t.u.num;
-			} else if (t.type == evt_TOKEN_COMMAND) {
+			}
+			else if (t.type == evt_TOKEN_COMMAND) {
 				n = evt_ExecuteCommand(t.u.sym);
 			}
 			if (t.type == evt_TOKEN_SYMBOL) {
@@ -113,7 +120,8 @@ int evt_EvaluateExpression(char* pEnd)
 				evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
 				if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0x1b) {
 					index = evt_EvaluateExpression(0);
-				} else {
+				}
+				else {
 					*(int*) (evt_CurrentScript + 0x118) = pos;
 					index = 0;
 				}
@@ -128,55 +136,86 @@ int evt_EvaluateExpression(char* pEnd)
 					n = ((int*) sym->data)[index];
 					break;
 				case 2:
-					n = (sym->data)[index];
+					n = (signed char) sym->data[index];
+					break;
+				case 3:
+					n = n;
+					break;
+				case 4:
+					n = n;
+					break;
+				case 5:
+					n = n;
 					break;
 				case 6:
 					n = (int) (sym->data + index * 0x60);
-					{ char* src = (char*) n; char* dst = evt_StringResult; char c; do { c = *src++; *dst++ = c; } while (c); }
+					{
+						char* src = sym->data + index * 0x60;
+						char* dst = evt_StringResult;
+						char c;
+						do {
+							c = *src++;
+							*dst++ = c;
+						} while (c);
+					}
 					break;
 				case 7:
+					n = n;
+					break;
+				default:
 					break;
 				}
-			} else if (t.type == evt_TOKEN_INTEGER) {
+			}
+			else if (t.type == evt_TOKEN_INTEGER) {
 				n = t.u.num;
-			} else if (t.type == evt_TOKEN_FLOAT) {
+			}
+			else if (t.type == evt_TOKEN_FLOAT) {
 				/* float literals are not evaluated here */
-			} else if (t.type == evt_TOKEN_STRING) {
-				{ int i = 0; do { evt_StringResult[i] = t.u.text[i]; } while (t.u.text[i++]); n = (int) evt_StringResult; }
-			} else if (t.type == evt_TOKEN_TEXT) {
+			}
+			else if (t.type == evt_TOKEN_STRING) {
+				{
+					int i = 0;
+					do {
+						evt_StringResult[i] = t.u.text[i];
+					} while (t.u.text[i++]);
+					n = (int) evt_StringResult;
+				}
+			}
+			else if (t.type == evt_TOKEN_TEXT) {
 				sprintf(msg, "Unknown symbol: '%s'", t.u.text);
 				evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), msg);
 				evt_RequestScriptExit(evt_CurrentScript);
 				return 0;
-			} else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
+			}
+			else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
 				*&evt_MemberScopeScript = (char*) t.u.num;
+				*(int*) (evt_CurrentScript + 0x118) = *(int*) (evt_CurrentScript + 0x118) + 1;
 				level = 2;
 				op = 2;
-				(*(char**) (evt_CurrentScript + 0x118))++;
 			}
 			switch (level) {
-			case 1:
-				return value == evt_EvaluateExpression(pEnd);
-			case 7:
-				return value != evt_EvaluateExpression(pEnd);
 			case 0xc:
-				n = evt_EvaluateExpression(pEnd);
+				n = evt_EvaluateExpression(end);
 				break;
 			case 0xd:
 			case 0x1c:
 				return value;
-			case 0x10:
-				return value <= evt_EvaluateExpression(pEnd);
 			case 0x11:
-				return value < evt_EvaluateExpression(pEnd);
-			case 0x12:
-				return value >= evt_EvaluateExpression(pEnd);
+				return value < evt_EvaluateExpression(end);
 			case 0x13:
-				return value > evt_EvaluateExpression(pEnd);
-			case 0x16:
-				return evt_EvaluateExpression(pEnd) | value;
+				return value > evt_EvaluateExpression(end);
+			case 1:
+				return value == evt_EvaluateExpression(end);
+			case 7:
+				return value != evt_EvaluateExpression(end);
+			case 0x10:
+				return value <= evt_EvaluateExpression(end);
+			case 0x12:
+				return value >= evt_EvaluateExpression(end);
 			case 0x17:
-				return evt_EvaluateExpression(pEnd) & value;
+				return evt_EvaluateExpression(end) & value;
+			case 0x16:
+				return evt_EvaluateExpression(end) | value;
 			}
 			switch (op) {
 			case 2:
@@ -203,15 +242,14 @@ int evt_EvaluateExpression(char* pEnd)
 			}
 			op = level;
 			if (t.type == evt_TOKEN_END) {
+				g = evt_CurrentScript;
 				break;
 			}
-			if ((*(unsigned char*) (evt_CurrentScript + 0x124) & evt_SCRIPT_RUNNING) == 0) {
-				break;
-			}
+			g = evt_CurrentScript;
 		}
 	}
 	if (level == 0xa) {
-		struct frame_428800* fr = *(struct frame_428800**) (evt_CurrentScript + 0xc28);
+		struct frame_428800* fr = *(struct frame_428800**) (g + 0xc28);
 		n = fr->count;
 		if (n > 1 && fr->loop[n - 1].pos != 0 && fr->loop[n - 1].skip != 0) {
 			fr->count = n - 1;

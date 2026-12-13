@@ -72,6 +72,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 	char* interior;
 	char* lastv;
 	Chan_14cc460* p;
+	BUILDING_PROTOTYPE* bp;
 
 	now = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
 	if (gm_InWorldHud == 0) {
@@ -129,9 +130,9 @@ void msx_StopOutdoorTrackOnSeason(void)
 			if (p->f108 - p->f10c < 0x4e20) {
 				*(char*) (ADDR_688128 + idx) = 0;
 			}
-			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, (char*) (ADDR_688128 + idx));
+			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, msx_LocationTrackGroups[slot].name);
+			p = tp_msx_CurrentTrack;
 		}
-		p = tp_msx_CurrentTrack;
 		strcpy(msx_LastOutdoorTrackName, (char*) p);
 		tp_msx_CurrentTrack = 0;
 		msx_PauseStartTime = now;
@@ -144,8 +145,8 @@ check:
 	interior = d2_InteriorBuilding;
 	cc = sv_SelectedBuilding;
 	lastv = msx_LastVisitedBuilding;
-	visited = d2_VisitedBuilding;
 	if ((unsigned int) (now - msx_LastLocationCheckTick) > 0x9c40 && tp_msx_CurrentTrack != tp_msx_MusicTrack) {
+		visited = d2_VisitedBuilding;
 		if (visited != 0 && lastv != visited) {
 			goto restart;
 		}
@@ -156,13 +157,15 @@ check:
 			goto restart;
 		}
 	}
+	visited = d2_VisitedBuilding;
 	if (msx_LastSelectedBuilding == cc) {
 		return;
 	}
 	if (lastv == 0) {
 		return;
 	}
-	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *lastv].category != 2) {
+	bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *lastv];
+	if (bp->category != 2) {
 		return;
 	}
 restart:
@@ -192,6 +195,7 @@ restart:
 				thr
 			);
 			msx_LastLocationCheckTick = now;
+			visited = msx_LastVisitedBuilding;
 			goto play;
 		}
 		return;
@@ -204,14 +208,15 @@ noptr:
 			return;
 		}
 	}
+	visited = d2_VisitedBuilding;
 	msx_PauseStartTime = 0;
-	msx_LastVisitedBuilding = d2_VisitedBuilding;
-	if (msx_LastVisitedBuilding == 0) {
-		msx_LastVisitedBuilding = d2_InteriorBuilding;
+	if (visited == 0) {
+		visited = d2_InteriorBuilding;
 	}
+	msx_LastVisitedBuilding = visited;
 	msx_LastLocationCheckTick = now;
 play:
-	if (msx_LastVisitedBuilding != 0) {
+	if (visited != 0) {
 		msx_StartLocationTrack();
 	}
 	else {

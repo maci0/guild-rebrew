@@ -105,21 +105,11 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 {
 	char num[0x14];
 	char fmt_scratch[0x38];
-	int tab78[8];
-	char slot98[0x40];
-	char slotd8[0x40];
-	char slot118[0x40];
-	char slot158[0x40];
-	char slot198[0x40];
-	char slot1d8[0x40];
-	char slot218[0x40];
-	char slot258[0x40];
-	char slot298[0x40];
-	__declspec(align(8)) struct {
-		/* native scratch 0x2a0..0x397; its users are not yet identified.
-		 * 0xfc makes the allocator save ebx/esi/edi and emit the native
-		 * 0x332c chkstk immediate; it puts buf/tmp at 0x394/0x1b64. */
-		char unrecovered[0xfc];
+	struct {
+		char tab[0x20];
+		char scratch[0x300];
+	} big;
+	struct {
 		char buf[0x17d0];
 		char tmp[0x17d0];
 	} text;
@@ -128,12 +118,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 	int k;
 	char* cursor;
 	int grammar_state;
-	int kind;
 	char* p;
+	int kind;
 	int flag;
-	int e;
+	register int e;
 	register int r;
-	int j;
+	register int j;
 	char c;
 
 	grammar_state = 0;
@@ -169,8 +159,8 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			if (c != '%' && c != '$' && c != '{') {
 				break;
 			}
-			r = text.buf[i + 1] - '0';
 			i++;
+			r = text.buf[i] - '0';
 			if (r >= 0 && r <= 9) {
 				i++;
 			}
@@ -184,14 +174,17 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				break;
 			case 'S':
 			case 's':
+				i++;
 				cursor += 4;
-				p = *(char**) (cursor - 4);
-				j = (int) p;
-				if (j <= 0x4800) {
+				j = *(int*) (cursor - 4);
+				k = 2 + (r != -1);
+				if (j > 0x4800) {
+					p = (char*) j;
+				}
+				else {
 					kind = txt_EntryVariantKinds[j];
 					p = txt_TextEntries[j];
 				}
-				k = (r != -1) ? 3 : 2;
 				if (kind != 0xff) {
 					if (r == -1) {
 						r = 1;
@@ -213,6 +206,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					e = i - k;
 					memmove(text.buf + e + strlen(p), text.buf + i, strlen(text.buf) + 2 - i);
 					memcpy(text.buf + e, p, strlen(p));
+					i = e;
 					break;
 				}
 				e = i - k - 1;
@@ -243,8 +237,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						sprintf(text.tmp, str_s_s, res, p);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, slot258);
-						sprintf(text.tmp, str_s_s_s, res, slot258, p);
+						k = io_CopyTrailingDigits(text.buf, e, big.scratch + 0x1c0);
+						sprintf(text.tmp, str_s_s_s, res, big.scratch + 0x1c0, p);
+						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammar_state == 2) {
 						text.tmp[0] = toupper(text.tmp[0]);
@@ -261,8 +256,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						sprintf(text.tmp, str_s_s, res, p);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, slot198);
-						sprintf(text.tmp, str_s_s_s, res, slot198, p);
+						k = io_CopyTrailingDigits(text.buf, e, big.scratch + 0x100);
+						sprintf(text.tmp, str_s_s_s, res, big.scratch + 0x100, p);
+						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammar_state == 4) {
 						text.tmp[0] = toupper(text.tmp[0]);
@@ -270,17 +266,18 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 				if (grammar_state == 5 || grammar_state == 6) {
 					if (text.buf[i - 1] == 's' && flag == 0) {
-						res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
+						r = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
 					}
 					else {
-						res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 8);
+						r = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 8);
 					}
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, p);
+						sprintf(text.tmp, str_s_s, r, p);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, slot218);
-						sprintf(text.tmp, str_s_s_s, res, slot218, p);
+						e = io_CopyTrailingDigits(text.buf, e, big.scratch + 0x180);
+						sprintf(text.tmp, str_s_s_s, r, big.scratch + 0x180, p);
+						k = i - e;
 					}
 					if (main_GetLanguage() == 0 && grammar_state == 6) {
 						text.tmp[0] = toupper(text.tmp[0]);
@@ -292,6 +289,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				e = i - k;
 				memmove(text.buf + e + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
 				memcpy(text.buf + e, text.tmp, strlen(text.tmp));
+				i = e;
 				grammar_state = 0;
 				flag = 0;
 				break;
@@ -309,7 +307,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 					sprintf(num, str_0_ii_2, r);
 					sprintf(text.tmp, num, j);
-					memmove(text.buf + i - 2 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 1 - i);
+					memmove(text.buf + (i - 2 + strlen(text.tmp)), text.buf + i, strlen(text.buf) + 1 - i);
 					memcpy(text.buf + i - 2, text.tmp, strlen(text.tmp));
 				}
 				else {
@@ -318,7 +316,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						flag = 1;
 					}
 					sprintf(text.tmp, "%i", j);
-					memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) + 1 - i);
+					memmove(text.buf + (i - 1 + strlen(text.tmp)), text.buf + i + 1, strlen(text.buf) + 1 - i);
 					memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
 				}
 				break;
@@ -349,7 +347,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						k--;
 					}
 					num[e] = 0;
-					memmove(text.buf + i - 2 + strlen(num), text.buf + i, strlen(text.buf) + 1 - i);
+					memmove(text.buf + (i - 2 + strlen(num)), text.buf + i, strlen(text.buf) + 1 - i);
 					memcpy(text.buf + i - 2, num, strlen(num));
 				}
 				else {
@@ -380,14 +378,18 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 					text.tmp[e] = 0;
 					if (j >= 0) {
-						strcpy(slot298, text.tmp);
+						strcpy(big.scratch + 0x200, text.tmp);
 					}
 					else {
-						slot298[0] = '-';
-						strcpy(slot298 + 1, text.tmp);
+						big.scratch[0x200] = '-';
+						strcpy(big.scratch + 0x201, text.tmp);
 					}
-					memmove(text.buf + i - 1 + strlen(slot298), text.buf + i + 1, strlen(text.buf) + 1 - i);
-					memcpy(text.buf + i - 1, slot298, strlen(slot298));
+					memmove(
+						text.buf + (i - 1 + strlen(big.scratch + 0x200)),
+						text.buf + i + 1,
+						strlen(text.buf) + 1 - i
+					);
+					memcpy(text.buf + i - 1, big.scratch + 0x200, strlen(big.scratch + 0x200));
 				}
 				break;
 			case 'T':
@@ -397,7 +399,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				cursor += 4;
 				res = *(int*) (cursor - 4);
 				d2_FormatCurrencyString(res, gm_ActiveTownIndex[0], text.tmp);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
+				memmove(text.buf + (i - 1 + strlen(text.tmp)), text.buf + i + 1, strlen(text.buf) - i + 1);
 				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
 				break;
 			case 'w':
@@ -409,22 +411,22 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					8
 				);
 				strcpy(text.tmp, (char*) res);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
+				memmove(text.buf + (i - 1 + strlen(text.tmp)), text.buf + i + 1, strlen(text.buf) - i + 1);
 				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
 				break;
 			case 'f':
-				j = text.buf[i + 1] - '0';
-				if (j > 0 && j < 9) {
+				res = text.buf[i + 1] - '0';
+				if (res > 0 && res < 9) {
 					i++;
 				}
 				else {
-					j = 0;
+					res = 0;
 				}
 				if (r != -1) {
 					itoa(r, fmt_scratch + 0x18, 10);
 					strcpy(num, "%0");
 					strcat(num, fmt_scratch + 0x18);
-					itoa(j, fmt_scratch + 0x18, 10);
+					itoa(res, fmt_scratch + 0x18, 10);
 					strcat(num, ".");
 					strcat(num, fmt_scratch + 0x18);
 					strcat(num, "f");
@@ -441,7 +443,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					memcpy(text.buf + i - 4, text.tmp, strlen(text.tmp));
 				}
 				else {
-					itoa(j, fmt_scratch + 0x18, 10);
+					itoa(res, fmt_scratch + 0x18, 10);
 					strcpy(num, "%.");
 					strcat(num, fmt_scratch + 0x18);
 					strcat(num, "f");
@@ -470,44 +472,44 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				i++;
 				break;
 			case 'u':
-				k = i - ((r != -1) ? 2 : 1);
+				j = (r != -1) + 1;
 				grammar_state = 1;
-				memmove(text.buf + k, text.buf + i + 1, strlen(text.buf) - i);
-				i = k - 1;
+				memmove(text.buf + i - j, text.buf + i + 1, strlen(text.buf) - i);
+				i = i - j - 1;
 				break;
 			case 'U':
-				k = i - ((r != -1) ? 2 : 1);
+				j = (r != -1) + 1;
 				grammar_state = 2;
-				memmove(text.buf + k, text.buf + i + 1, strlen(text.buf) - i);
-				i = k - 1;
+				memmove(text.buf + i - j, text.buf + i + 1, strlen(text.buf) - i);
+				i = i - j - 1;
 				break;
 			case 'b':
-				k = i - ((r != -1) ? 2 : 1);
+				j = (r != -1) + 1;
 				grammar_state = 3;
-				memmove(text.buf + k, text.buf + i + 1, strlen(text.buf) - i);
-				i = k - 1;
+				memmove(text.buf + i - j, text.buf + i + 1, strlen(text.buf) - i);
+				i = i - j - 1;
 				break;
 			case 'B':
-				k = i - ((r != -1) ? 2 : 1);
-				if (text.buf[k] == '%') {
+				j = (r != -1) + 1;
+				if (text.buf[i - j] == '%') {
 					grammar_state = 4;
-					memmove(text.buf + k, text.buf + i + 1, strlen(text.buf) - i);
-					i = k - 1;
+					memmove(text.buf + i - j, text.buf + i + 1, strlen(text.buf) - i);
+					i = i - j - 1;
 					break;
 				}
 				i++;
 				break;
 			case 'e':
-				k = i - ((r != -1) ? 2 : 1);
+				j = (r != -1) + 1;
 				grammar_state = 5;
-				memmove(text.buf + k, text.buf + i + 1, strlen(text.buf) - i);
-				i = k - 1;
+				memmove(text.buf + i - j, text.buf + i + 1, strlen(text.buf) - i);
+				i = i - j - 1;
 				break;
 			case 'E':
-				k = i - ((r != -1) ? 2 : 1);
+				j = (r != -1) + 1;
 				grammar_state = 6;
-				memmove(text.buf + k, text.buf + i + 1, strlen(text.buf) - i);
-				i = k - 1;
+				memmove(text.buf + i - j, text.buf + i + 1, strlen(text.buf) - i);
+				i = i - j - 1;
 				break;
 			case 'N':
 				i++;
@@ -519,7 +521,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 				cursor += 4;
 				gm_FormatEntityTitleAndName(*(int*) (cursor - 4), r, (text.buf[i] - '0'), text.tmp);
-				memmove(text.buf + i - 3 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
+				memmove(text.buf + (i - 3 + strlen(text.tmp)), text.buf + i, strlen(text.buf) + 2 - i);
 				memcpy(text.buf + i - 3, text.tmp, strlen(text.tmp));
 				break;
 			case 'a':
@@ -527,36 +529,34 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					cursor += 4;
 					res = *(int*) (cursor - 4);
 					sprintf(text.tmp, str_i_c, res, 0x14);
-					memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
+					memmove(text.buf + (i - 1 + strlen(text.tmp)), text.buf + i + 1, strlen(text.buf) - i + 1);
 					memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
 					break;
 				}
 				sprintf(text.tmp, str_c, 0x14);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
+				memmove(text.buf + (i - 1 + strlen(text.tmp)), text.buf + i + 1, strlen(text.buf) - i + 1);
 				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
 				break;
 			case 'D':
 				cursor += 4;
-				res = *(int*) (cursor - 4);
-				gm_PackGameTime(fmt_scratch + 0xc, (void*) res);
+				gm_PackGameTime((void*) *(int*) (cursor - 4), fmt_scratch + 0xc);
 				res = gm_GetSeasonFromDate(fmt_scratch + 0xc, *(short*) (fmt_scratch + 0xe));
 				sprintf(text.tmp, str_s_i, g_14a5450[res]);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
+				memmove(text.buf + (i - 1 + strlen(text.tmp)), text.buf + i, strlen(text.buf) + 2 - i);
 				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
 				break;
 			case 'G':
 				cursor += 4;
+				i++;
 				p = *(char**) (cursor - 4);
 				res = (int) p;
-				i++;
-				j = *(unsigned char*) p;
-				j = j * 14 + 0x48e;
-				if (j <= 0x4800) {
-					kind = txt_EntryVariantKinds[j];
-					p = txt_TextEntries[j];
+				j = *(unsigned char*) p * 14 + 0x48e;
+				if (j > 0x4800) {
+					p = (char*) j;
 				}
 				else {
-					p = (char*) j;
+					p = txt_TextEntries[j];
+					kind = txt_EntryVariantKinds[j];
 				}
 				if (r == -1) {
 					k = 2;
@@ -570,18 +570,19 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					p = txt_TextEntries[j];
 				}
 				if (((char*) res)[5] != 0) {
-					sprintf(slot98, str_s_s_3, p, (char*) res + 5);
+					sprintf(big.scratch, str_s_s_3, p, (char*) res + 5);
 				}
 				else {
-					strcpy(slot98, p);
+					strcpy(big.scratch, p);
 				}
 				if (grammar_state == 0) {
-					if (strlen(slot98) + i > 0x17cb) {
+					if (strlen(big.scratch) + i > 0x17cb) {
 						return;
 					}
 					e = i - k;
-					memmove(text.buf + e + strlen(slot98), text.buf + i, strlen(text.buf) + 2 - i);
-					memcpy(text.buf + e, slot98, strlen(slot98));
+					memmove(text.buf + e + strlen(big.scratch), text.buf + i, strlen(text.buf) + 2 - i);
+					memcpy(text.buf + e, big.scratch, strlen(big.scratch));
+					i = e;
 					break;
 				}
 				e = i - k - 1;
@@ -604,11 +605,12 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (grammar_state == 1 || grammar_state == 2) {
 					res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 4);
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, slot98);
+						sprintf(text.tmp, str_s_s, res, big.scratch);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, slot1d8);
-						sprintf(text.tmp, str_s_s_s, res, slot1d8, slot98);
+						k = io_CopyTrailingDigits(text.buf, e, big.scratch + 0x140);
+						sprintf(text.tmp, str_s_s_s, res, big.scratch + 0x140, big.scratch);
+						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammar_state == 2) {
 						text.tmp[0] = toupper(text.tmp[0]);
@@ -617,24 +619,26 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (grammar_state == 3 || grammar_state == 4) {
 					res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 4);
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, slot98);
+						sprintf(text.tmp, str_s_s, res, big.scratch);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, slot118);
-						sprintf(text.tmp, str_s_s_s, res, slot118, slot98);
+						k = io_CopyTrailingDigits(text.buf, e, big.scratch + 0x80);
+						sprintf(text.tmp, str_s_s_s, res, big.scratch + 0x80, big.scratch);
+						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammar_state == 4) {
 						text.tmp[0] = toupper(text.tmp[0]);
 					}
 				}
 				if (grammar_state == 5 || grammar_state == 6) {
-					res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
+					r = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, slot98);
+						sprintf(text.tmp, str_s_s, r, big.scratch);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, slot158);
-						sprintf(text.tmp, str_s_s_s, res, slot158, slot98);
+						e = io_CopyTrailingDigits(text.buf, e, big.scratch + 0xc0);
+						sprintf(text.tmp, str_s_s_s, r, big.scratch + 0xc0, big.scratch);
+						k = i - e;
 					}
 					if (main_GetLanguage() == 0 && grammar_state == 6) {
 						text.tmp[0] = toupper(text.tmp[0]);
@@ -646,16 +650,17 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				e = i - k;
 				memmove(text.buf + e + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
 				memcpy(text.buf + e, text.tmp, strlen(text.tmp));
+				i = e;
 				grammar_state = 0;
 				break;
 			case 'r':
-				memset(tab78, 0, 0x20);
+				memset(big.tab, 0, 0x20);
+				e = i + 3;
 				res = 0;
 				j = text.buf[i + 1] - '1';
 				if (j >= 0 && j <= 9) {
 					res = j + 9;
 				}
-				e = i + 3;
 				do {
 					if (crt_MbCurMax > 1) {
 						j = text.buf[e];
@@ -667,8 +672,8 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						e++;
 					}
 				} while (j != 0);
-				strncpy((char*) tab78, text.buf + i + 3, e - i - 4);
-				j = atoi((char*) tab78);
+				strncpy(big.tab, text.buf + i + 3, e - i - 4);
+				j = atoi(big.tab);
 				r = format_selector;
 				while (r < txt_EntryCount) {
 					if (txt_EntryVariantKinds[r] == res) {
@@ -685,7 +690,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					break;
 				}
 				p = txt_TextEntries[j + r];
-				memmove(text.buf + i - 1 + strlen(p), text.buf + i, strlen(text.buf) - (i - e) + 5);
+				memmove(text.buf + i - 1 + strlen(p), text.buf + i, strlen(text.buf) + e - i + 5);
 				memcpy(text.buf + i - 1, p, strlen(p));
 				break;
 			case '%':
