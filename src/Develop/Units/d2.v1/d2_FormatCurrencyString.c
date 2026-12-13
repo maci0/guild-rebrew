@@ -6,7 +6,6 @@
 
 int gm_AmountToUnits(int, unsigned char);
 char* itoa(int, char*, int);
-
 /* ADDRESS: GOLDTL 0x0050bc10 */
 /* ADDRESS: GOLD 0x00508ab0 */
 /* ADDRESS: GOLDDE 0x004f6c50 */
@@ -15,24 +14,20 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 	char digits[0x40];
 	char text[0x80];
 	int scaled;
-	int n;
 	int p;
 	int i;
 	int written;
+	char* c;
 
 	scaled = gm_AmountToUnits(abs(value), mode);
 	if (value < 0) {
 		if (scaled != 0) {
 			if (scaled >= 1000) {
-
 				itoa(scaled, digits, 10);
 				written = -1;
-				n = strlen(digits);
-				p = (strlen(digits) - 1) * flt_one_third + strlen(digits);
-
+				p = ((strlen(digits) - 1) * flt_one_third) + strlen(digits);
 				i = strlen(digits);
 				if (i >= 0) {
-					char* c;
 					c = text + p;
 					do {
 						*c = digits[i];
@@ -51,17 +46,12 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 			sprintf(dst, "-%i%c", scaled, 0x11);
 			return;
 		}
-	}
-	else if (scaled >= 1000) {
-
+	} else if (scaled >= 1000) {
 		itoa(scaled, digits, 10);
 		written = -1;
-		n = strlen(digits);
-		p = (strlen(digits) - 1) * flt_one_third + strlen(digits);
-
+		p = ((strlen(digits) - 1) * flt_one_third) + strlen(digits);
 		i = strlen(digits);
 		if (i >= 0) {
-			char* c;
 			c = text + p;
 			do {
 				*c = digits[i];
@@ -76,8 +66,7 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 		text[p] = 0;
 		sprintf(dst, "%s%c", text, 0x11);
 		return;
-	}
-	else if (scaled != 0) {
+	} else if (scaled != 0) {
 		sprintf(dst, "%i%c", scaled, 0x11);
 		return;
 	}

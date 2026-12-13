@@ -161,13 +161,15 @@ void d2_SetElementPipeStrings(int, int, ...);
 
 /* ADDRESS: GOLDTL 0x005e2b60 */
 /* ADDRESS: GOLDDE 0x005c40b0 */
+/* ADDRESS: GOLD 0x005d6120 */
 void d2_ShowGraphicsOptions(void)
 {
-  int v1, selection[GFX_OPTIONS_BUTTON_COUNT];
+  int v1, selection[4];
   unsigned char v2, v3;
   unsigned int v4, v5, v6, v7, v8, v9, v10, v11, v12, v14, v15;
-  v14 = *(unsigned int *)GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
+  int lim, ok, cancel, sel;
   v1 = 0;
+  v14 = *(unsigned int *)GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
   v4 = d2_LoadForm(0,0,str_menu_options_gfx);
   d2_UpdateViewportCenter(v14);
   d2_PositionFormWindows(v4,1);
@@ -188,7 +190,13 @@ void d2_ShowGraphicsOptions(void)
   v10 = d2_GetWindowListItem(v4,1,6);
   v11 = d2_GetWindowListItem(v4,1,7);
   v12 = d2_GetWindowListItem(v4,1,8);
-  d2_SetElementValue(v15,0,GFX_OPTIONS_RESOLUTION_LIMIT,*(unsigned int *)&main_ResolutionIndex & 0xff);
+#if defined(REBREW_GOLD)
+  if (*(unsigned char *)0x631226) lim = 1;
+  if (*(unsigned char *)0x631227) lim = 2;
+#else
+  lim = GFX_OPTIONS_RESOLUTION_LIMIT;
+#endif
+  d2_SetElementValue(v15,0,lim,*(unsigned int *)&main_ResolutionIndex & 0xff);
   d2_SetValueGaugeFlags(v15,0x82);
   d2_SetValueGaugeLabel(v15,*(unsigned int *)GFX_OPTIONS_LABEL0);
   d2_SetValueGaugeStepLabels(v15,3,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP0,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP1,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP2);
@@ -200,7 +208,7 @@ void d2_ShowGraphicsOptions(void)
   d2_SetValueGaugeFlags(v6,0x82);
   d2_SetValueGaugeLabel(v6,*(unsigned int *)GFX_OPTIONS_LABEL2);
   d2_SetValueGaugeStepLabels(v6,3,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP1,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
-  d2_SetElementValue(v7,0,2,*(unsigned int *)GFX_OPTIONS_CONTROL4_SETTING >> 0x10 & 0xff);
+  d2_SetElementValue(v7,0,2,*(unsigned char *)GFX_OPTIONS_CONTROL3_SETTING);
   d2_SetValueGaugeFlags(v7,0x82);
   d2_SetValueGaugeLabel(v7,*(unsigned int *)GFX_OPTIONS_LABEL3);
   d2_SetValueGaugeStepLabels(v7,3,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP1,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
@@ -208,7 +216,7 @@ void d2_ShowGraphicsOptions(void)
   d2_SetValueGaugeFlags(v8,0x82);
   d2_SetValueGaugeLabel(v8,*(unsigned int *)GFX_OPTIONS_LABEL4);
   d2_SetValueGaugeStepLabels(v8,2,*(unsigned int *)GFX_OPTIONS_TOGGLE_STEP0,*(unsigned int *)GFX_OPTIONS_TOGGLE_STEP1);
-  d2_SetElementValue(v9,0,1,*(unsigned int *)GFX_OPTIONS_CONTROL1_SETTING >> 0x10 & 0xff);
+  d2_SetElementValue(v9,0,1,*(unsigned char *)GFX_OPTIONS_CONTROL5_SETTING);
   d2_SetValueGaugeFlags(v9,0x82);
   d2_SetValueGaugeLabel(v9,*(unsigned int *)GFX_OPTIONS_LABEL5);
   d2_SetValueGaugeStepLabels(v9,2,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
@@ -235,47 +243,31 @@ void d2_ShowGraphicsOptions(void)
       3, *(unsigned int *)GFX_OPTIONS_ACCEPT_TEXT,
       *(unsigned int *)GFX_OPTIONS_CANCEL_TEXT, (char *)GFX_OPTIONS_ADVANCED_TEXT);
 #endif
+  ok = selection[0];
+  cancel = selection[1];
   if (main_RunFrameLoop((void *)d2_ShowGraphicsOptions,v14)) {
     do {
       if ((*(unsigned int *)GFX_OPTIONS_CLOSE_INPUT) || (*(unsigned char *)GFX_OPTIONS_CLOSE_KEY == 1))
         *(unsigned int *)GFX_OPTIONS_CLOSE_STATE = 1;
       if (d2_DialogButtonAction != -1) {
-        if (*(unsigned int *)GFX_OPTIONS_SELECTED_ACTION != selection[0]) {
-          if (*(unsigned int *)GFX_OPTIONS_SELECTED_ACTION != selection[1]) {
-            if (GFX_OPTIONS_HAS_ADVANCED && *(unsigned int *)GFX_OPTIONS_SELECTED_ACTION == selection[2]) {
-              d2_SetFormVisibility(v4,0);
-              d2_RunAdvancedGfxOptionsDialog();
-              d2_SetFormVisibility(v4,1);
-              d2_SetSlotVisibility(v7,0);
-              if (*(unsigned char *)GFX_OPTIONS_RESOLUTION_LOCK)
-                d2_SetSlotVisibility(v15,0);
-            }
-          }
-          else {
-            *(unsigned int *)GFX_OPTIONS_CLOSE_STATE = 1;
-          }
-        }
-        else {
+        sel = *(int *)GFX_OPTIONS_SELECTED_ACTION;
+        if (sel == ok) {
           v1 = 1;
+          *(unsigned int *)GFX_OPTIONS_CLOSE_STATE = 1;
+        }
+        else if (sel == cancel) {
           *(unsigned int *)GFX_OPTIONS_CLOSE_STATE = 1;
         }
       }
     } while (main_RunFrameLoop((void *)d2_ShowGraphicsOptions,v14));
     if (v1) {
-      v2 = d2_GetControlValue(v5);
-      *(unsigned char *)GFX_OPTIONS_CONTROL1_SETTING = v2;
-      v2 = d2_GetControlValue(v6);
-      *(unsigned char *)GFX_OPTIONS_CONTROL2_SETTING = v2;
-      v2 = d2_GetControlValue(v9);
-      *(unsigned char *)GFX_OPTIONS_CONTROL5_SETTING = v2;
-      v2 = d2_GetControlValue(v10);
-      *(unsigned char *)GFX_OPTIONS_CONTROL6_SETTING = v2;
-      v2 = d2_GetControlValue(v8);
-      *(unsigned char *)GFX_OPTIONS_CONTROL4_SETTING = v2;
-      v2 = d2_GetControlValue(v12);
-      *(unsigned char *)GFX_OPTIONS_CONTROL8_SETTING = v2;
-      v2 = d2_GetControlValue(v7);
-      *(unsigned char *)GFX_OPTIONS_CONTROL3_SETTING = v2;
+      *(unsigned char *)GFX_OPTIONS_CONTROL1_SETTING = d2_GetControlValue(v5);
+      *(unsigned char *)GFX_OPTIONS_CONTROL2_SETTING = d2_GetControlValue(v6);
+      *(unsigned char *)GFX_OPTIONS_CONTROL5_SETTING = d2_GetControlValue(v9);
+      *(unsigned char *)GFX_OPTIONS_CONTROL6_SETTING = d2_GetControlValue(v10);
+      *(unsigned char *)GFX_OPTIONS_CONTROL4_SETTING = d2_GetControlValue(v8);
+      *(unsigned char *)GFX_OPTIONS_CONTROL8_SETTING = d2_GetControlValue(v12);
+      *(unsigned char *)GFX_OPTIONS_CONTROL3_SETTING = d2_GetControlValue(v7);
       v3 = d2_GetControlValue(v11);
       *(unsigned char *)GFX_OPTIONS_CONTROL7_SETTING = 100 - v3;
       io_SaveIniSettings();

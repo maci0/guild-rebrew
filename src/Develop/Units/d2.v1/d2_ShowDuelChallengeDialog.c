@@ -1,3 +1,132 @@
+#if defined(REBREW_GOLD)
+#include <string.h>
+
+typedef struct {
+	int f0;
+	char b4;
+	char pad5[3];
+	int f8;
+	int fc;
+	char pad10[0x18];
+	int p28;
+	int p2c;
+	int p30;
+	unsigned short p34;
+	char b36;
+	char pad37[0x21];
+	int f58;
+	int f5c;
+	unsigned short w60;
+	unsigned short w62;
+	char pad64[0x94];
+} Msg;
+
+extern int g_f8a668;
+extern int g_6f22a0;
+extern int g_14673a0;
+extern unsigned short g_6f25b8;
+extern int g_770ae0;
+extern int g_770ae4;
+extern int g_770ae8;
+extern unsigned short g_770aec;
+extern int g_770b80[];
+extern int g_770b84[];
+
+void io_FormatTextBuffer(char* output, int format_selector, ...);
+void fcn_00521180(char* output, int unused);
+int d2_LoadForm(short x, short y, char* name);
+void d2_SetOverlayAnimation(int unused_arg, int resource_id);
+void d2_CenterTopLevelWindows(int k);
+int d2_SetForm(int k, int i);
+int io_AppendText(char* format_selector, ...);
+void d2_DrawLawCandidateStatus(int* o);
+int d2_CheckActionBlocker(void* obj, int value);
+unsigned short gm_RandomMod(unsigned short n);
+int cm_SendCopyEntityData(char* packet);
+int cm_GetCommandStatus(int i);
+void cm_StepCommandQueue(void);
+void cm_RequestModifyHealth(int entityId, int delta);
+int main_RunFrameLoop(void* a0, unsigned int flags);
+void d2_FreeWindowSlot(int index);
+/* ADDRESS: GOLD 0x005c9ae0 */
+int d2_ShowDuelChallengeDialog(unsigned char* e)
+{
+	int dlg;
+	char text[0x100];
+	int result;
+	int kind;
+	unsigned short a;
+	unsigned short b;
+	int h;
+
+	result = 0;
+	if (*(int*) (e + 0x1c8) & 0x400) {
+		io_FormatTextBuffer(text, 0x1d7f, *(unsigned short*) e);
+		fcn_00521180(text, 0);
+		return 0;
+	}
+	kind = (e[9] != 0) + 0x1d68;
+	dlg = d2_LoadForm(0, 0, "misc\\perga_rolle");
+	d2_SetOverlayAnimation(0, 0);
+	d2_CenterTopLevelWindows(dlg);
+	d2_SetForm(dlg, 1);
+	io_AppendText((char*) (0x1d67), *(unsigned short*) e, 2, *(unsigned short*) e, kind, *(unsigned short*) e);
+	{
+		int arr[6];
+
+		memset(arr, 0xff, sizeof(arr));
+		arr[0] = dlg;
+		arr[1] = 2;
+		arr[2] = 3;
+		arr[3] = 4;
+		arr[4] = 4;
+		arr[5] = 4;
+		d2_DrawLawCandidateStatus(arr);
+	}
+	g_f8a668 = -1;
+	do {
+		if (g_f8a668 != -1) {
+			if (g_f8a668 == 0) {
+				if (d2_CheckActionBlocker(&g_770b80[g_6f25b8 * 0x87], 2)) {
+					Msg m;
+
+					a = gm_RandomMod(9) + 0x1d76;
+					b = gm_RandomMod(9) + 0x1d6d;
+					memset(&m, 0, sizeof(m));
+					m.f8 = g_770b84[g_6f25b8 * 0x87];
+					m.p28 = g_770ae0;
+					m.p2c = g_770ae4;
+					m.p30 = g_770ae8;
+					m.p34 = g_770aec;
+					m.b4 = 0x47;
+					m.b36 = 2;
+					m.w60 = b;
+					m.w62 = a;
+					m.f5c = *(int*) (e + 4);
+					m.fc = g_770b84[g_6f25b8 * 0x87];
+					m.f58 = g_770b84[g_6f25b8 * 0x87];
+					h = cm_SendCopyEntityData((char*) &m);
+					while (cm_GetCommandStatus(h) == 0) {
+						cm_StepCommandQueue();
+					}
+					cm_RequestModifyHealth(g_770b84[g_6f25b8 * 0x87], -2);
+					io_FormatTextBuffer(text, 0x1d6a, b, *(unsigned short*) e, a);
+					fcn_00521180(text, 0);
+					g_6f22a0 = 3;
+					result = 1;
+				}
+			} else if (g_f8a668 == 1) {
+				g_6f22a0 = 2;
+			}
+		}
+		if (g_14673a0 != 0) {
+			g_6f22a0 = 1;
+		}
+	} while (main_RunFrameLoop((void*) d2_ShowDuelChallengeDialog, 0x657c7) != 0);
+	d2_FreeWindowSlot(dlg);
+	return result;
+}
+#else
 #include <string.h>
 
 /* SIZE 0xf8 */
@@ -130,3 +259,4 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 	d2_DestroyForm(dlg);
 	return result;
 }
+#endif

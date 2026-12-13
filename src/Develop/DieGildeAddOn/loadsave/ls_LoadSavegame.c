@@ -1,142 +1,130 @@
-/* File-based savegame loader: opens the file, validates the savegame
- * header and version range, then walks the loader chain of the in-memory
- * counterpart (ls_WaitAndLoadNetSave) with the per-version steps. */
-
 #include <string.h>
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
+extern void *g_6333fc;
+extern char g_5f1084[];
+extern int g_61a634;
+extern int g_6f2618;
+extern int g_770ae0;
+extern int g_770ae4;
+extern int g_770ae8;
+extern short g_770aec;
+extern unsigned char g_6f1bc5;
+extern int g_6f1bf8;
+extern int g_6f1bb8;
+extern int g_6f1bbc;
+extern int g_6f1bc0;
+extern int g_623658;
+extern int g_6f1bcc;
+extern int g_f89580;
+extern int g_75e130;
+extern int g_75e134;
+extern int g_75e138;
+extern short g_75e13c;
+extern unsigned char g_76f924;
+extern int g_76f9b8;
+extern int g_6f23fc;
+extern int g_61a638;
+extern int g_6f1b88;
+extern int g_6f1bfc;
+extern int g_6f1c00;
+extern char *g_f31140;
+extern int g_633738;
+extern int g_76f920;
+extern char g_76f9bc[];
+extern char g_75e640[];
 
-extern char* cm_LoadBuf;
-extern int cut_NextCutsceneId;
-extern int he_NextEventSerial;
-extern pos14_7f4c00 gm_GameTime;
-extern pos14_7f4c00 gm_SyncGameTime;
-extern char* gm_CityEntity;
-extern int g_773d68;
-extern int gm_CurrentHumanFamilyCount;
-extern int g_773d7c;
-extern int ai_NextTurnEntityIndex;
-extern char* gm_RichterKatholisch;
-extern char* gm_RichterEvangelisch;
-extern char ls_CurrentSaveTitle[];
-extern char g_7f3a5c[];
-extern char g_7f39c0[];
-
-#include "Develop/Units/vfs/vfs.h"
-extern struct VFS_DIR* vfs_RootDir;
-#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern char str_rb[3];
-
-void ch_ClearCharacters(void);
+void *vfs_Tfopen(char *path, char *mode, void *root);
+void gm_KillAllSpieler(void);
+void ch_DestroyAllCharacters(void);
 void d3_ClearAllSceneContexts(void);
-int d3_LoadSceneAndTerrain(void* stream);
-void m_FreeTracked(char* p);
-int ls_LoadStatsAndCrimeGrid(unsigned int stream);
-int ls_LoadActionsAndEvents(void* stream);
+int ls_LoadSavegameHeader(void *stream, char *dest);
+int CloseVfsStream(void *stream);
+int ls_ReadVfsDataChecked(void *outBuffer, int elementSize, int elementCount, void *streamCtx);
+int ls_LoadExistingEntities(void *arg1);
+int ls_LoadClientBuildingEntityState(void *stream);
+int ls_LoadDynamicEntities(void *file);
+int ls_LoadEntities(void *ctx);
+int ls_LoadTownData(void *stream);
+int amt_fio_LoadAemter(void *file, int version);
+int d3_LoadSceneAndTerrain(void *stream);
 unsigned int gm_RebuildLoadedReferences(void);
-int d3_SelectSceneContext(int a, int b);
+int ls_LoadCrimeRecords(void *f);
+int ls_LoadGameMatrices(void *x);
+unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream);
+int fcn_0051fbb0(void *arg1);
+int ls_LoadActionsAndEvents(void *S);
+int ls_LoadCutscenes(void *fp);
+int ls_LoadHistoryState(void *file);
+int ls_LoadCommandQueue(void *fp);
+int ls_LoadTabAndWeatherState(void *x);
+char d3_SelectSceneContext(int index, char force);
 void d3_RebuildWorldScene(void);
 void d3_RebuildSceneQuadtree(void);
-int ls_LoadCharacter(void* stream);
-char* gm_LookupEntityRecordById(int handle);
-int ls_LoadRoutePoints(int stream);
+int ls_LoadCharacter(void *stream);
+int gm_LookupEntityRecordById(int search_id);
+int ls_LoadMissionJobs(void *stream);
+int ls_LoadSlot779d00(void *fh);
+int ls_LoadList774a78(void *fh);
+int ls_LoadAlchemyDrawSlots(void *file);
+int ls_LoadHighOfficeTargets(void *stream, int version);
+int ls_LoadRoutePoints(int n);
+void d3_RefreshBuildingPennants(void);
 void d3_ResetWorldSceneState(void);
-void d3_UpdateSceneDetailLevel(int a, char b);
-
-#if defined(REBREW_GOLD)
-/* Gold operands reviewed against the complete native loader at 0x51c980. */
-void ch_DestroyAllCharacters(void);
-#define ch_ClearCharacters ch_DestroyAllCharacters
-#define d3_ClearAllSceneContexts ((void (*)(void))0x50d490)
-#define d3_LoadSceneAndTerrain ((int (*)(void*))0x51d300)
-#define gm_RebuildLoadedReferences ((unsigned int (*)(void))0x5206e0)
-#define ls_ReloadAvatarStatesWrapper ((int (*)(void*))0x51fbb0)
-#define ls_LoadActionsAndEvents ((int (*)(void*))0x51fbc0)
-#define d3_RebuildWorldScene ((void (*)(void))0x5117c0)
-#define ls_LoadCharacter ((int (*)(void*))0x51e930)
-#define ls_LoadRoutePoints ((int (*)(int))0x4c0040)
-#define d3_ResetWorldSceneState ((void (*)(void))0x513770)
-#define d3_UpdateSceneDetailLevel ((void (*)(int, char))0x5135c0)
-#define cm_LoadBuf (*(char**)0xf31140)
-#define ls_SaveVersion (*(int*)0x623658)
-#define gm_NextEntityId (*(int*)0x61a634)
-#define cut_NextCutsceneId (*(int*)0x61a638)
-#define he_NextEventSerial (*(int*)0x6f2618)
-#define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
-#define gm_SyncGameTime (*(pos14_7f4c00*)0x75e130)
-#define gm_ActiveTownIndex (*(unsigned char*)0x6f1bc5)
-#define gm_CityEntity (*(char**)0x6f1bf8)
-#define g_773d68 (*(int*)0x6f1bb8)
-#define gm_CurrentHumanFamilyCount (*(int*)0x6f1bbc)
-#define gm_EntityCount (*(int*)0x6f1bc0)
-#define g_773d7c (*(int*)0x6f1bcc)
-#define cm_LastCrimeId (*(int*)0x6f1b88)
-#define ai_NextTurnEntityIndex (*(int*)0xf89580)
-#define gm_RichterKatholisch (*(char**)0x6f1bfc)
-#define gm_RichterEvangelisch (*(char**)0x6f1c00)
-#define gm_DifficultyLevel (*(int*)0x6f23fc)
-#define d3_CurrentFloor (*(int*)0x633738)
-#define ls_CurrentSaveTitle ((char*)0x75e640)
-#define g_7f3a5c ((char*)0x76f9bc)
-#define g_7f39c0 ((char*)0x76f920)
-#define vfs_RootDir (*(struct VFS_DIR**)0x6333fc)
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x50abf0: addresses read from its body (D18) */
-#else
-#endif
+int fcn_005135c0(int arg1, int arg2);
+int m_FreeTracked(int param_1);
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
 /* ADDRESS: GOLDDE 0x0050abf0 */
-int ls_LoadSavegame(char* cpath)
+int ls_LoadSavegame(char *cpath)
 {
-	void* stream;
-	int version;
+	void *stream;
 
-	stream = vfs_Tfopen(cpath, str_rb, vfs_RootDir);
+	stream = vfs_Tfopen(cpath, g_5f1084, g_6333fc);
 	if (stream == 0) {
 		return 0;
 	}
 	gm_KillAllSpieler();
-	ch_ClearCharacters();
-	gm_CityEntity = 0;
-	gm_RichterKatholisch = 0;
-	gm_RichterEvangelisch = 0;
+	ch_DestroyAllCharacters();
+	g_6f1bf8 = 0;
+	g_6f1bfc = 0;
+	g_6f1c00 = 0;
 	d3_ClearAllSceneContexts();
-	if (ls_LoadSavegameHeader(stream, g_7f39c0) == 0) {
+	if (ls_LoadSavegameHeader(stream, (char *)&g_76f920) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
-	version = *(int*) g_7f39c0;
-	if (version > 0x1005a || version < 0x10026) {
+	if (g_76f920 > 0x1005a || g_76f920 < 0x10026) {
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&g_773d68, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, stream) == 0) {
+	if (ls_ReadVfsDataChecked(&g_61a634, 4, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&g_6f2618, 4, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&g_770ae0, 0xe, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&g_6f1bc5, 1, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&g_6f1bf8, 4, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&g_6f1bb8, 4, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&g_6f1bbc, 4, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&g_6f1bc0, 4, 1, stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10022) {
-		ls_ReadVfsDataChecked(&g_773d7c, 4, 1, stream);
+	if (g_623658 >= 0x10022) {
+		ls_ReadVfsDataChecked(&g_6f1bcc, 4, 1, stream);
 	}
-	ls_ReadVfsDataChecked(&ai_NextTurnEntityIndex, 0x18, 1, stream);
-	gm_SyncGameTime = gm_GameTime;
-	if (!(g_7f39c0[4] & 2)) {
-		gm_DifficultyLevel = ls_LoadedDifficultyLevel;
+	ls_ReadVfsDataChecked(&g_f89580, 0x18, 1, stream);
+	g_75e134 = g_770ae4;
+	g_75e130 = g_770ae0;
+	g_75e138 = g_770ae8;
+	g_75e13c = g_770aec;
+	if ((g_76f924 & 2) == 0) {
+		g_6f23fc = g_76f9b8;
 	}
-	if (ls_SaveVersion >= 0x10030) {
-		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, stream);
+	if (g_623658 >= 0x10030) {
+		ls_ReadVfsDataChecked(&g_61a638, 4, 1, stream);
 	}
-	if (ls_SaveVersion >= 0x1003d) {
-		ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, stream);
+	if (g_623658 >= 0x1003d) {
+		ls_ReadVfsDataChecked(&g_6f1b88, 4, 1, stream);
 	} else {
-		cm_LastCrimeId = 1000000;
+		g_6f1b88 = 1000000;
 	}
 	if (ls_LoadExistingEntities(stream) == 0) {
 		CloseVfsStream(stream);
@@ -158,7 +146,7 @@ int ls_LoadSavegame(char* cpath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10045 && amt_fio_LoadAemter(stream, ls_SaveVersion) == 0) {
+	if (g_623658 >= 0x10045 && amt_fio_LoadAemter(stream, g_623658) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -166,17 +154,17 @@ int ls_LoadSavegame(char* cpath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (g_7f39c0[4] & 2) {
+	if ((g_76f924 & 2) != 0) {
 		CloseVfsStream(stream);
-		gm_RichterKatholisch = 0;
-		gm_RichterEvangelisch = 0;
+		g_6f1bfc = 0;
+		g_6f1c00 = 0;
 		if (gm_RebuildLoadedReferences() == 0) {
 			CloseVfsStream(stream);
 			return 0;
 		}
 		return 1;
 	}
-	if (ls_SaveVersion < 0x10045 && amt_fio_LoadAemter(stream, ls_SaveVersion) == 0) {
+	if (g_623658 < 0x10045 && amt_fio_LoadAemter(stream, g_623658) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -184,15 +172,15 @@ int ls_LoadSavegame(char* cpath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10016 && ls_LoadGameMatrices(stream) == 0) {
+	if (g_623658 >= 0x10016 && ls_LoadGameMatrices(stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_LoadStatsAndCrimeGrid((unsigned int) stream) == 0) {
+	if (ls_LoadStatsAndCrimeGrid((unsigned int)stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x1002a && ls_ReloadAvatarStatesWrapper(stream) == 0) {
+	if (g_623658 >= 0x1002a && fcn_0051fbb0(stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -213,7 +201,7 @@ int ls_LoadSavegame(char* cpath)
 		gm_RebuildLoadedReferences();
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x1002e && ls_LoadTabAndWeatherState(stream) == 0) {
+	if (g_623658 >= 0x1002e && ls_LoadTabAndWeatherState(stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -226,53 +214,53 @@ int ls_LoadSavegame(char* cpath)
 	d3_RebuildSceneQuadtree();
 	if (ls_LoadCharacter(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		m_FreeTracked((int)g_f31140);
+		g_f31140 = 0;
 		return 0;
 	}
-	gm_RichterKatholisch = gm_LookupEntityRecordById((int) gm_RichterKatholisch);
-	gm_RichterEvangelisch = gm_LookupEntityRecordById((int) gm_RichterEvangelisch);
+	g_6f1bfc = gm_LookupEntityRecordById(g_6f1bfc);
+	g_6f1c00 = gm_LookupEntityRecordById(g_6f1c00);
 	if (ls_LoadMissionJobs(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		m_FreeTracked((int)g_f31140);
+		g_f31140 = 0;
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10029 && ls_LoadSlot779d00(stream) == 0) {
+	if (g_623658 >= 0x10029 && ls_LoadSlot779d00(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		m_FreeTracked((int)g_f31140);
+		g_f31140 = 0;
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10047 && ls_LoadList774a78(stream) == 0) {
+	if (g_623658 >= 0x10047 && ls_LoadList774a78(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		m_FreeTracked((int)g_f31140);
+		g_f31140 = 0;
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10049 && ls_LoadAlchemyDrawSlots(stream) == 0) {
+	if (g_623658 >= 0x10049 && ls_LoadAlchemyDrawSlots(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		m_FreeTracked((int)g_f31140);
+		g_f31140 = 0;
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10052 && ls_LoadHighOfficeTargets(stream, ls_SaveVersion) == 0) {
+	if (g_623658 >= 0x10052 && ls_LoadHighOfficeTargets(stream, g_623658) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		m_FreeTracked((int)g_f31140);
+		g_f31140 = 0;
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10053 && ls_LoadRoutePoints((int) stream) == 0) {
+	if (g_623658 >= 0x10053 && ls_LoadRoutePoints((int)stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked(cm_LoadBuf);
-		cm_LoadBuf = 0;
+		m_FreeTracked((int)g_f31140);
+		g_f31140 = 0;
 		return 0;
 	}
 	CloseVfsStream(stream);
 	d3_RefreshBuildingPennants();
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
-	d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
-	strcpy(ls_CurrentSaveTitle, g_7f3a5c);
+	fcn_005135c0(g_633738, 1);
+	strcpy(g_75e640, g_76f9bc);
 	return 1;
 }

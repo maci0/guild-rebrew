@@ -39887,3 +39887,4 @@ intact. No stored verdicts changed relative to the new main tip.
 ## 2026-12-13 Release 1.49.0
 
 The maintainer requested a minor release. Main already contained the onboarding branch and all linked worktree tips. Bumped the project version and lockfile and recorded the source checkpoint. The workspace-isolated script suite passed all 272 tests.
+- 2026-12-13: daily integration of the local pipeline's matches onto main f2cdeab60 (rebrew pinned by uv.lock). Each candidate was re-measured fresh on its base, bound with `rebrew source binding rebind` (preview, then `--expected-digest`), recorded one address at a time with `rebrew test --va`, and kept only where every row of its file measured the same or better. Europa1400Gold.exe: 0x00420450, 0x00442ed0, 0x004ba620, 0x00508ab0, 0x0051c980, 0x005301d0, 0x005502c0, 0x0057fb50, 0x005c9ae0, 0x005d6120; Europa1400Gold_TL.exe: 0x00406560, 0x004124b0, 0x0042d880, 0x00471e30, 0x004b3010, 0x004f4f60, 0x005b6130.

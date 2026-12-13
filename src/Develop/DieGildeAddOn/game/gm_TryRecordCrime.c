@@ -25,7 +25,6 @@ typedef struct {
 	int i;
 } CRIME_REPORT_MSG;
 #pragma pack()
-
 /* ADDRESS: GOLDTL 0x004f4f60 */
 /* ADDRESS: GOLDDE 0x004e1000 */
 int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
@@ -33,18 +32,17 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	GM_LAW_ENTRY rec;
 	CRIME_REPORT_MSG msg;
 	char* h1;
-	int origActorId;
-
 	float f;
 
-
-	origActorId = actorId;
 	if (!gm_GetLawEntry(idx, &rec)) {
 		goto fail;
 	}
-	h1 = gm_LookupEntityRecordById(origActorId);
+	h1 = gm_LookupEntityRecordById(actorId);
 	gm_LookupEntityRecordById(targetId);
-	gm_ResolveEntityById((char**)&actorId, 0, 0, locationId);
+	{
+		char* ent;
+		gm_ResolveEntityById(&ent, 0, 0, locationId);
+	}
 	switch (rec.comparison) {
 	case 1:
 		if (rec.value != id) {
@@ -97,7 +95,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	msg.f = id;
 	msg.e = rec.id;
 	msg.b = targetId;
-	msg.c = origActorId;
+	msg.c = actorId;
 	msg.d = (short) rec.initial_count;
 	msg.h = 1;
 	msg.g = locationId;

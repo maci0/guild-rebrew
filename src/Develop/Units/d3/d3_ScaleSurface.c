@@ -156,7 +156,6 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
 	unsigned int rb, gb, bb;
 	unsigned int row;
 	unsigned int column;
-	unsigned int width;
 	unsigned char* input;
 	unsigned short* output;
 	unsigned char* color;
@@ -165,49 +164,48 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
 	rs = 0;
 	mask = destination[0x16];
 	while (!(mask & 1)) {
-		rs++;
 		mask >>= 1;
+		rs++;
 	}
 	rb = 0;
 	while (mask) {
-		rb++;
 		mask >>= 1;
+		rb++;
 	}
 	gs = 0;
 	mask = destination[0x17];
 	while (!(mask & 1)) {
-		gs++;
 		mask >>= 1;
+		gs++;
 	}
 	gb = 0;
 	while (mask) {
-		gb++;
 		mask >>= 1;
+		gb++;
 	}
 	bs = 0;
 	mask = destination[0x18];
 	while (!(mask & 1)) {
-		bs++;
 		mask >>= 1;
+		bs++;
 	}
 	bb = 0;
 	while (mask) {
-		bb++;
 		mask >>= 1;
+		bb++;
 	}
 
-	width = source[3];
 	for (row = 0; row < source[2]; row++) {
 		input = (unsigned char*) (source[9] + source[4] * row);
 		output = (unsigned short*) (destination[9] + destination[4] * row);
-		for (column = 0; column < width; column++) {
-			color = input + 3 * column + 1;
+		for (column = 0; column < source[3]; column++) {
+			color = input + 3 * column;
 			shift_r = (unsigned char) (8 - rb);
 			shift_g = (unsigned char) (8 - gb);
 			shift_b = (unsigned char) (8 - bb);
-			output[column] = (unsigned short) (((unsigned int) color[1] >> shift_r << rs) |
+			output[column] = (unsigned short) (((unsigned int) color[1] >> shift_g << gs) |
 											   ((unsigned int) color[2] >> shift_b << bs) |
-											   ((unsigned int) color[0] >> shift_g << gs));
+											   ((unsigned int) color[0] >> shift_r << rs));
 		}
 	}
 }

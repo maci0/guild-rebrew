@@ -20,9 +20,28 @@ typedef struct
     float w;
 } VEC;
 
+#if defined(REBREW_GOLD)
+#define SENS_MODEL_OFS 0x10
+#define SENS_FLAG0_OFS 0x211
+#define SENS_FLAG0_AND 0xfd
+#define SENS_FLAG1_OFS 0x212
+#define SENS_FLAG1_OR 0xc
+#define SENS_FLAG2_OFS 0x213
+#define SENS_FLAG2_AND 0xfb
+#else
+#define SENS_MODEL_OFS 0x318
+#define SENS_FLAG0_OFS 0x214
+#define SENS_FLAG0_AND 0x7f
+#define SENS_FLAG1_OFS 0x216
+#define SENS_FLAG1_OR 3
+#define SENS_FLAG2_OFS 0x217
+#define SENS_FLAG2_AND 0xfe
+#endif
+
 
 /* ADDRESS: GOLDTL 0x00558370 */
 /* ADDRESS: GOLDDE 0x0053e6d0 */
+/* ADDRESS: GOLD 0x005502c0 */
 int he_SpawnSensenmann(char* action)
 {
     int savedContext;
@@ -45,7 +64,7 @@ int he_SpawnSensenmann(char* action)
     if (v5 == 0)
         goto fail;
     v1 = *(int *)(v5 + 0x61);
-    if (!v1 || !(v1 = *(int *)(v1 + 0x1cc)) || !*(int *)(v1 + 0x318))
+    if (!v1 || !(v1 = *(int *)(v1 + 0x1cc)) || !*(int *)(v1 + SENS_MODEL_OFS))
         goto fail;
 
     {
@@ -55,7 +74,7 @@ int he_SpawnSensenmann(char* action)
         if (v5 == 0)
             goto fail;
         v1 = *(int *)(v5 + 0x61);
-        if (!v1 || !(v1 = *(int *)(v1 + 0x1cc)) || !*(int *)(v1 + 0x318))
+        if (!v1 || !(v1 = *(int *)(v1 + 0x1cc)) || !*(int *)(v1 + SENS_MODEL_OFS))
             goto fail;
         v7 = v5;
 
@@ -64,11 +83,11 @@ int he_SpawnSensenmann(char* action)
             d3_TransformPoint(*(int *)(v6 + 0x61), *(int *)(v6 + 0x61) + 0x4c,
                 &cur.x);
             cur.y = cur.y + *(float *)(*(int *)(*(int *)(*(int *)(v6 + 0x61)
-                + 0x1cc) + 0x318) + 0x1d4) + 80.0f;
+                + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) + 80.0f;
             d3_TransformPoint(*(int *)(v7 + 0x61), *(int *)(v7 + 0x61) + 0x4c,
                 &pos.x);
             pos.y = pos.y + *(float *)(*(int *)(*(int *)(*(int *)(v7 + 0x61)
-                + 0x1cc) + 0x318) + 0x1d4) + 80.0f;
+                + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) + 80.0f;
             rot.x = 0;
             rot.y = 0;
             rot.z = 0;
@@ -88,7 +107,7 @@ int he_SpawnSensenmann(char* action)
             d3_TransformPoint(*(int *)(v7 + 0x61), *(int *)(v7 + 0x61) + 0x4c,
                 &pos.x);
             pos.y = pos.y + *(float *)(*(int *)(*(int *)(*(int *)(v7 + 0x61)
-                + 0x1cc) + 0x318) + 0x1d4) + 80.0f;
+                + 0x1cc) + SENS_MODEL_OFS) + 0x1d4) + 80.0f;
             dir.x = pos.x - cur.x;
             dir.y = pos.y - cur.y;
             dir.z = pos.z - cur.z;
@@ -108,9 +127,9 @@ int he_SpawnSensenmann(char* action)
         ((HE_ACTION_RECORD*) v3)->f_d0.s32 = *(int *)(v5 + 0x4c);
         *(int *)(v3 + 0xd4) = *(int *)(v5 + 0x50);
         *(int *)(v3 + 0xd8) = *(int *)(v5 + 0x54);
-        *(unsigned char *)(v5 + 0x214) = *(unsigned char *)(v5 + 0x214) & 0x7f;
-        *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x216) = *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x216) | 3;
-        *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x217) = *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + 0x217) & 0xfe;
+        *(unsigned char *)(v5 + SENS_FLAG0_OFS) = *(unsigned char *)(v5 + SENS_FLAG0_OFS) & SENS_FLAG0_AND;
+        *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG1_OFS) = *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG1_OFS) | SENS_FLAG1_OR;
+        *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG2_OFS) = *(unsigned char *)(((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG2_OFS) & SENS_FLAG2_AND;
         d3_ApplyObjectAnimation(((HE_ACTION_RECORD*) v3)->f_c8.s32, str_sensenmann_baf, 1);
         ((HE_ACTION_RECORD*) v3)->f_ec = gm_GameTicks;
         d3_SelectSceneContext(savedContext, 1);
