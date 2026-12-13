@@ -10,13 +10,11 @@ void d3_RebuildFloorLightMask(char* floor);
 void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 {
 	unsigned int n;
-	char* chunk;
-	int i, j;
-	int count;
-	char* end;
-	char* p;
-	unsigned int mask;
-	unsigned int geom;
+	char* chunk[1];
+	volatile int j;
+	volatile int i;
+	volatile int count;
+	char* p[1];
 
 	floor->f_1c6c.c = 255;
 	n = floor->f_0.u32;
@@ -32,25 +30,17 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 		floor->f_20.vp = m_alloc(n * n * 4, (char*) 0x5fbb24);
 	}
 	count = 0x64;
-	chunk = ((char*) floor) + 0xe0;
+	chunk[0] = ((char*) floor) + 0xe0;
 	i = 8;
-	while (i != 0) {
+	do {
 		j = 8;
 		do {
-			p = chunk;
-			end = p + count;
-			mask = (unsigned int) p & 3;
-			count = count - mask;
-			if (count > 0) {
-				memset(p, 0, count);
-			}
-			geom = floor->f_4.u32;
-			d3_InitFloorChunkGeometry(p, geom, (floor->f_1c71 & 15));
-			chunk = p + 0x64;
-			--j;
-		} while (j != 0);
-		--i;
-	}
+			p[0] = chunk[0];
+			memset(p[0], 0, count);
+			d3_InitFloorChunkGeometry(p[0], floor->f_4.u32, floor->f_1c71 & 15);
+			chunk[0] += 0x64;
+		} while (--j != 0);
+	} while (--i != 0);
 	d3_BuildFloorGeometry((int*) floor);
 	d3_RebuildFloorLightMask((char*) floor);
 	floor->f_1c70.c |= 1;
