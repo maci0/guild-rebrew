@@ -143,7 +143,7 @@ int d2_RunProductionTradeDialog(char* building)
 					any = 1;
 				p += 10;
 			} while (!any);
-			if (count > 0) {
+			if (count >= 1) {
 				for (k = 0; k < count; k++) {
 					if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + 0x34 + k * 0x58)) {
 						if (!any) {

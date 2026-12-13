@@ -30,7 +30,7 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 	int k;
 	int n;
 	int d;
-	unsigned short h;
+	short h;
 	float v;
 	float f;
 	float num;

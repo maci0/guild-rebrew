@@ -119,8 +119,7 @@ unsigned int gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrow
 				               g_7f4ca2);
 				if (v2 != 6 && v2 != 7 &&
 				    ((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
-					offer = v18;
-					v18 = (offer -
+					v18 = (v18 -
 					    (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - flt_50_0)
 					    * 0.01) * flt_5_0));
 				}

@@ -68,8 +68,8 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	case 17:
 		tp = (char*) *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].data;
 		*&((D2_CONTROL_TL*)d2_Controls)[idx].width = *(short*) (tp + 0xc);
-		*&((D2_CONTROL_TL*)d2_Controls)[idx].height = *(short*) (tp + 0xe);
 		*&((D2_CONTROL_TL*)d2_Controls)[idx].value_088 = 2;
+		*&((D2_CONTROL_TL*)d2_Controls)[idx].height = *(short*) (tp + 0xe);
 		return idx;
 	case 5:
 	case 8:

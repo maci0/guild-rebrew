@@ -42,6 +42,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 	BUILDING_RECORD* mode;
 	unsigned char lod;
 
+	lod = 0;
 	ent = 0;
 	if (orderRecord[1] == 0) {
 		return;

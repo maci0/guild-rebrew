@@ -42,7 +42,6 @@ void gm_SimulateWirtshaus(char* action)
 	int count;
 	char* dst;
 	int idx;
-	int end;
 	int mx;
 	int w;
 	int i;
@@ -94,8 +93,8 @@ void gm_SimulateWirtshaus(char* action)
 		return;
 	}
 	i = ((HE_ACTION_RECORD*) action)->f_ac.s32;
-	end = i + 0x180;
-	for (; i < end; i++) {
+	count = i + 0x180;
+	for (; i < count; i++) {
 		if (gm_FindMatchingSimEntry((short*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]), (int*) ent, &idx) != 0) {
 			x1 = (gm_GetSeasonPrice(0x179, gm_ActiveTownIndex) * dbl_1_5);
 			y1 = (gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex) * dbl_1_5);
@@ -166,8 +165,8 @@ void gm_SimulateWirtshaus(char* action)
 			}
 		}
 	}
-	((HE_ACTION_RECORD*) action)->f_ac.s32 = end;
-	if (end >= 0x300) {
+	((HE_ACTION_RECORD*) action)->f_ac.s32 = count;
+	if (count >= 0x300) {
 		((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		((HE_ACTION_RECORD*) action)->f_b0 = 0;
 		((HE_ACTION_RECORD*) action)->f_52 = ((HE_ACTION_RECORD*) action)->f_52 + 1;

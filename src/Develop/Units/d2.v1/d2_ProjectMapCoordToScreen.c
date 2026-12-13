@@ -20,16 +20,16 @@ void d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 	b = ((*(int*) (obj + 0xc) - t) * flt_5_33);
 	v = fabs(a) / ((float) d2_CityMapWidth * 0.5f);
 	w = (float) fabs(b) / ((float) d2_CityMapHeight * 0.5f);
-	if (a < 0.0f) {
-		v = a - v * 51.0f;
-	} else {
+	if (!(0.0f > a)) {
 		v = v * 51.0f + a;
-	}
-	if (b < 0.0f) {
-		w = b - w * 51.0f;
 	} else {
-		w = w * 51.0f + b;
+		v = a - v * 51.0f;
 	}
-	*(float*) (obj + 0x10) = (float) offsetX + (float) d2_CityMapWidth * 0.5f + v;
+	if (!(b < 0.0f)) {
+		w = w * 51.0f + b;
+	} else {
+		w = b - w * 51.0f;
+	}
+	*(float*) (obj + 0x10) = (float) offsetX + ((float) d2_CityMapWidth * 0.5f + v);
 	*(float*) (obj + 0x14) = (float) d2_CityMapHeight * 0.5f + (float) offsetY + w;
 }

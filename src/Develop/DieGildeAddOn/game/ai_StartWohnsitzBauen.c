@@ -116,8 +116,8 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 									}
 									return 0;
 								}
-								*a4 = out;
 								*request = cmd;
+								*a4 = out;
 								return 0x11;
 							}
 							if (t == 5)

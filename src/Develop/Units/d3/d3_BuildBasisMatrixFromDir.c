@@ -65,7 +65,7 @@ void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 	mat[7] = 0.0f;
 	mat[3] = 0.0f;
 	mat[0xf] = 1.0f;
-	mat[0] = mat[5] * mat[10] - mat[9] * mat[6];
+	mat[0] = (*(mat + 5)) * mat[10] - (*(mat + 9)) * mat[6];
 	mat[1] = mat[8] * mat[6] - (*(mat + 4)) * mat[10];
 	mat[2] = mat[4] * mat[9] - mat[8] * mat[5];
 }

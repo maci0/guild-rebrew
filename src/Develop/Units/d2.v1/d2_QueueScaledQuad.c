@@ -81,7 +81,7 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		q = image->f_28.ip;
 		q = (int*) *q;
 		tw = q[1];
-		inv = 1.0f / (float) tw;
+		inv = (0, (1.0f / (float) tw));
 		ox = ox * inv;
 		oy = inv * oy;
 		term = (float) d2_DrawDepthIndex * 0.001f;
