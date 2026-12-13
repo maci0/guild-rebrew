@@ -73,12 +73,15 @@ void d2_ClearRouteMarkerGroup(void);
 /* ADDRESS: GOLDDE 0x004acd30 */
 void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 {
-	int counts[3] = { 1, 2, 3 };
-	int ids[2];
-	int icons[12];
+	int counts[3] = {1, 2, 3};
+	int icons[3];
+	int iconTypes[3][3];
 	int labels[3];
 	int nodeA[3][3];
 	int nodeB[3][3];
+	int ids[8];
+	int currentId;
+	int enabled;
 	int* cur;
 	int* node;
 	char* rec;
@@ -103,7 +106,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 		return;
 	}
 	POINT_VISIBILITY(uiContext[0], 0);
-	types = (char*)&((BUILDING_PROTOTYPE*)POINT_BUILDING_TABLE)[*(unsigned char*)tbl];
+	types = (char*) &((BUILDING_PROTOTYPE*) POINT_BUILDING_TABLE)[*(unsigned char*) tbl];
 	h = d2_LoadForm(0, 0, "misc/routing_edit_point");
 	d2_CenterDialogWindows(h);
 	first = POINT_FORM_WINDOW(h, 2);
@@ -111,14 +114,21 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	d2_SetForm(h, 1);
 	io_AppendText("$Z%2N3$A%1G", *(unsigned short*) (tbl + 0x27), tbl);
 	d2_SetForm(h, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE], txt_TextEntries[d2_TEXT_ROUTE_POINT_REMOVE]);
+	d2_CreateButtonRow(
+		d2_CurrentWindowId,
+		0,
+		ids,
+		2,
+		txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE],
+		txt_TextEntries[d2_TEXT_ROUTE_POINT_REMOVE]
+	);
 	selA = ids[0];
 	selB = ids[1];
 
 	n = counts[*(unsigned short*) rec - 0x134];
 	item = gm_QueryEntities(*(int*) (rec + 0x14), 1, 0, 0x1dd);
-	value = gm_GetStorageSlotCapacity((int) item, 0);
 	icons[0] = -1;
+	value = gm_GetStorageSlotCapacity((int) item, 0);
 	icons[1] = -1;
 	icons[2] = -1;
 	labels[0] = -1;
@@ -137,17 +147,17 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	POINT_FIELD(i, value_06c, 0x5c) = 1;
 	POINT_WIDTH(i) = 0xcd;
 	if (n > 0) {
-		icons[3] = 0x51;
-		icons[4] = 0;
-		icons[5] = 0;
-		icons[6] = 0x30;
-		icons[7] = 0x71;
-		icons[8] = 0;
-		icons[9] = 0x11;
-		icons[10] = 0x52;
-		icons[11] = 0x93;
+		iconTypes[0][0] = 0x51;
+		iconTypes[0][1] = 0;
+		iconTypes[0][2] = 0;
+		iconTypes[1][0] = 0x30;
+		iconTypes[1][1] = 0x71;
+		iconTypes[1][2] = 0;
+		iconTypes[2][0] = 0x11;
+		iconTypes[2][1] = 0x52;
+		iconTypes[2][2] = 0x93;
 		for (i = 0; i < n; i++) {
-			k = icons[3 + i + (*(unsigned short*) rec - 0x134) * 3] + 0x6e;
+			k = iconTypes[*(unsigned short*) rec - 0x134][i] + 0x6e;
 			icons[i] = d2_AddElementToWindow(k, 0x22, 0x525, first);
 			POINT_FIELD(icons[i], value_05c, 0x4c) = 1;
 			POINT_FIELD(icons[i], flags_1d0, 0x1c0) = 3;
@@ -156,110 +166,124 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 			POINT_FIELD(labels[i], flags_1d0, 0x1c0) = 3;
 		}
 	}
-	while (main_RunFrameLoop(d2_EditRoutePointDialog, 0x657c7) != 0) {
-		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == selA)) {
-			d2_DialogCloseRequested = 1;
-		}
-		if (d2_ActiveRouteListHead != 0 && selB != -1
-			&& rt_CountRoutePoints((char*) d2_ActiveRouteListHead) <= 1) {
-			d2_SetElementEnabled(selB, 0);
-		}
-		else {
-			d2_SetElementEnabled(selB, 1);
-		}
-		for (i = 0; i < 3; i++) {
-			n = nodeA[i][1];
-			if (n == -1 && route_point[2 + i * 2] != 0) {
-				d2_CreateRouteWareSlot((unsigned short*) rec, (int) item, route_point[2 + i * 2], i, 0, 0, first, &nodeA[i][0]);
-				k = route_point[3 + i * 2];
-				if (k < 1) {
-					k = 1;
-				}
-				n = nodeA[i][1];
-				d2_SetElementValue(n, 1, value, k);
-			}
-			if (nodeA[i][2] != -1) {
-				d2_SetElementValue(nodeA[i][2], 0, value, d2_GetControlValue(n));
-			}
-		}
-		for (i = 0; i < 3; i++) {
-			n = nodeB[i][1];
-			if (n == -1 && route_point[8 + i * 2] != 0) {
-				d2_CreateRouteWareSlot((unsigned short*) rec, (int) item, route_point[8 + i * 2], i, 0, 0x6e, first, &nodeB[i][0]);
-				k = route_point[9 + i * 2];
-				if (k < 1) {
-					k = 1;
-				}
-				n = nodeB[i][1];
-				d2_SetElementValue(n, 1, value, k);
-			}
-			if (nodeB[i][2] != -1) {
-				d2_SetElementValue(nodeB[i][2], 0, value, d2_GetControlValue(n));
-			}
-		}
-		if (d2_DialogButtonAction != -1) {
-			for (i = 0; i < 3; i++) {
-				if (icons[i] != -1 && icons[i] == d2_CurrentElementId) {
-					cur = &route_point[2 + i * 2];
-					node = &nodeA[i][0];
-					kind = 1;
-				}
-			}
-			for (i = 0; i < 3; i++) {
-				if (labels[i] != -1 && labels[i] == d2_CurrentElementId) {
-					cur = &route_point[8 + i * 2];
-					node = &nodeB[i][0];
-					kind = 2;
-				}
-			}
-			if (cur != 0) {
-				POINT_VISIBILITY(h, 0);
-				if (kind == 1) {
-					n = *cur;
-					if (*types == 0x0a) {
-						k = d2_ChooseRoutingGood(tbl, 1, n);
-					}
-					else {
-						k = d2_ShowRoutingChooseGoodDialog(tbl, 1, n);
-					}
-					*cur = k;
-					if (n != k) {
-						d2_DestroyElementTriple(node);
-					}
-				}
-				else {
-					*cur = d2_RunChooseRoutingGoodDialog(rec, (int) d2_ActiveRouteListHead);
-				}
-				POINT_VISIBILITY(h, 1);
-				cur = 0;
-			}
-			if (d2_CurrentElementId == selB) {
-				k = d2_FindRadioSlotByValue(route_point);
-				if (k != -1) {
-					POINT_CLEAR_SLOT(k);
-				}
-				POINT_CLEAR_GROUP();
-				d2_BuildRadioGroupFromSlots();
-				if (route_point == (int*) d2_ActiveRouteListHead) {
-					d2_ActiveRouteListHead = (ROUTING_NODE*)route_point[0xf];
-				}
-				m_UnlinkAndFreeNode((char*) route_point);
-				for (i = 0; i < 8; i++) {
-					if (d2_RadioSlots[i].id != -1) {
-						POINT_CLEAR_SLOT(i);
-					}
-				}
-				d2_RouteRadioSlotCount = 0;
-				POINT_CLEAR_GROUP();
-				route_point = (int*) d2_ActiveRouteListHead;
-				while (route_point != 0) {
-					d2_AddRoutePointMarker(uiContext, rec, (int)d2_ActiveRouteListHead, (int) route_point);
-					route_point = (int*) route_point[0xf];
-				}
-				d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);
+	if (main_RunFrameLoop(d2_EditRoutePointDialog, 0x657c7) != 0) {
+		do {
+			if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == selA)) {
 				d2_DialogCloseRequested = 1;
 			}
-		}
+			enabled = 1;
+			if (d2_ActiveRouteListHead != 0 && selB != -1 && rt_CountRoutePoints((char*) d2_ActiveRouteListHead) <= 1) {
+				enabled = 0;
+			}
+			d2_SetElementEnabled(selB, enabled);
+			for (i = 0; i < 3; i++) {
+				n = nodeA[i][1];
+				if (n == -1 && route_point[2 + i * 2] != 0) {
+					d2_CreateRouteWareSlot(
+						(unsigned short*) rec,
+						(int) item,
+						route_point[2 + i * 2],
+						i,
+						0,
+						0,
+						first,
+						&nodeA[i][0]
+					);
+					k = route_point[3 + i * 2] < 1 ? 1 : route_point[3 + i * 2];
+					n = nodeA[i][1];
+					d2_SetElementValue(n, 1, value, k);
+				}
+				if (nodeA[i][2] != -1) {
+					d2_SetElementValue(nodeA[i][2], 0, value, d2_GetControlValue(n));
+				}
+			}
+			for (i = 0; i < 3; i++) {
+				n = nodeB[i][1];
+				if (n == -1 && route_point[8 + i * 2] != 0) {
+					d2_CreateRouteWareSlot(
+						(unsigned short*) rec,
+						(int) item,
+						route_point[8 + i * 2],
+						i,
+						0,
+						0x6e,
+						first,
+						&nodeB[i][0]
+					);
+					k = route_point[9 + i * 2] < 1 ? 1 : route_point[9 + i * 2];
+					n = nodeB[i][1];
+					d2_SetElementValue(n, 1, value, k);
+				}
+				if (nodeB[i][2] != -1) {
+					d2_SetElementValue(nodeB[i][2], 0, value, d2_GetControlValue(n));
+				}
+			}
+			if (d2_DialogButtonAction != -1) {
+				kind = 0;
+				currentId = d2_CurrentElementId;
+				for (i = 0; i < 3; i++) {
+					if (icons[i] != -1 && icons[i] == currentId) {
+						cur = &route_point[2 + i * 2];
+						node = &nodeA[i][0];
+						kind = 1;
+					}
+				}
+				for (i = 0; i < 3; i++) {
+					if (labels[i] != -1 && labels[i] == currentId) {
+						cur = &route_point[8 + i * 2];
+						node = &nodeB[i][0];
+						kind = 2;
+					}
+				}
+				if (cur != 0) {
+					POINT_VISIBILITY(h, 0);
+					if (kind == 1) {
+						n = *cur;
+						if (*types == 0x0a) {
+							k = d2_ChooseRoutingGood(tbl, 1, n);
+						}
+						else {
+							k = d2_ShowRoutingChooseGoodDialog(tbl, 1, n);
+						}
+						*cur = k;
+						if (n != k) {
+							d2_DestroyElementTriple(node);
+						}
+					}
+					else {
+						*cur = d2_RunChooseRoutingGoodDialog(rec, (int) d2_ActiveRouteListHead);
+					}
+					POINT_VISIBILITY(h, 1);
+					cur = 0;
+				}
+				if (d2_CurrentElementId == selB) {
+					k = d2_FindRadioSlotByValue(route_point);
+					if (k != -1) {
+						POINT_CLEAR_SLOT(k);
+					}
+					POINT_CLEAR_GROUP();
+					d2_BuildRadioGroupFromSlots();
+					if (route_point == (int*) d2_ActiveRouteListHead) {
+						d2_ActiveRouteListHead = (ROUTING_NODE*) route_point[0xf];
+					}
+					m_UnlinkAndFreeNode((char*) route_point);
+					for (i = 0; i < 8; i++) {
+						if (d2_RadioSlots[i].id != -1) {
+							POINT_CLEAR_SLOT(i);
+						}
+					}
+					d2_RouteRadioSlotCount = 0;
+					POINT_CLEAR_GROUP();
+					route_point = (int*) d2_ActiveRouteListHead;
+					while (route_point != 0) {
+						d2_AddRoutePointMarker(uiContext, rec, (int) d2_ActiveRouteListHead, (int) route_point);
+						route_point = (int*) route_point[0xf];
+					}
+					d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);
+					d2_DialogCloseRequested = 1;
+				}
+			}
+		} while (main_RunFrameLoop(d2_EditRoutePointDialog, 0x657c7) != 0);
 	}
 	if (route_point != 0) {
 		for (i = 0; i < 3; i++) {

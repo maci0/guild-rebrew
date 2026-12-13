@@ -110,8 +110,8 @@ void he_RunHausbrand(char* action)
 				goto inc_step;
 			}
 			{
-				char names[3][64] = {"dummy_FAHNE", "dummy_RAUCH_0", "dummy_BRAND"};
 				float pos[4] = {-243.0f, -90.0f, 190.0f, 0.0f};
+				char names[3][64] = {"dummy_FAHNE", "dummy_RAUCH_0", "dummy_BRAND"};
 				char text[0x400];
 				int v10 = d3_CurrentContextIndex;
 
@@ -133,7 +133,7 @@ void he_RunHausbrand(char* action)
 							if (action[0x104]) {
 								io_FormatTextBuffer(text, 0x42d6, e);
 								he_MessageBoxQuickjump(
-									*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c),
+									((int*) gm_EntityIdField)[gm_LocalPlayerSlot * 0x87],
 									-1,
 									text,
 									0,
@@ -214,7 +214,7 @@ void he_RunHausbrand(char* action)
 						q++;
 					}
 					h += 0x21c;
-				} while ((int) h < ((int) g_entity_base + 0x65584));
+				} while ((int) (h - 4) < ((int) g_entity_base + 0x65580));
 			}
 		}
 		if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3) {
@@ -244,7 +244,7 @@ void he_RunHausbrand(char* action)
 				((HE_ACTION_RECORD*) action)->f_b0 = ((float) ((HE_ACTION_RECORD*) action)->f_b0 - i * f);
 				gm_AdjustGebaeudeCondition((char*) e, -i);
 				if (e->slot_index.u16 == gm_LocalPlayerSlot &&
-					(unsigned int) tb_TimerTicks > ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d) {
+					((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d < (unsigned int) tb_TimerTicks) {
 					d = e->f_5c.c - i;
 					if (d <= 0) {
 						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 2, 100);
