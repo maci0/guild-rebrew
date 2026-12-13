@@ -5,23 +5,23 @@ Both editions build `server.dll`. Set up the shared environment, then follow you
 
 ## Prerequisites
 
-On Linux x86_64, install Git, CMake 3.21+, Make, a C compiler, Docker and
+On Linux x86_64, install Git, CMake 3.21+, Make, a C compiler and
 util-linux. On Debian/Ubuntu:
 
 ```sh
-sudo apt-get install git cmake make build-essential docker.io util-linux
+sudo apt-get install git cmake make build-essential util-linux pkg-config libjson-c-dev
 ```
 
-Install [uv](https://docs.astral.sh/uv/), allow your user to run Docker, then check:
+Install [uv](https://docs.astral.sh/uv/) and [Crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane), then check:
 
 ```sh
-docker info
+crane version
 unshare --user --map-root-user true
 ```
 
-The `unshare` compiler backend uses immutable toolchain filesystems prepared
-by Docker. The runner also needs rootless overlayfs, `openat2`, `pidfd_open`
-and `close_range`. The namespace check covers only part of these requirements. See the
+Crane imports immutable toolchain filesystems into the `unshare` cache. The
+runner also needs rootless overlayfs, `openat2`, `pidfd_open` and `close_range`.
+The namespace check covers only part of these requirements. See the
 [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
 
 The client builds and SDK extraction also need `llvm-ar`, `7z` and
@@ -55,9 +55,8 @@ wine link/export steps set the reference PE epoch explicitly.
 Clone the repository and create its pinned environment. Python-only work
 (`make test`/`make lint`) needs only the project-local sync — run
 `make setup-python` and skip the native probes below; the full
-`make setup` additionally requires Docker, `unshare`, CMake 3.21+, the
-and native tools. [Prepare compiler images](#prepare-compiler-images)
-before the first native build:
+`make setup` additionally requires Crane, `unshare`, CMake 3.21+, and native tools.
+[Authenticate to GHCR](#prepare-compiler-images) before native setup:
 
 ```sh
 git clone https://github.com/maci0/guild-rebrew.git
@@ -68,13 +67,15 @@ make setup          # native builds too
 
 `make setup` runs `uv sync --frozen --extra dev` (without `--extra dev`,
 `pytest`/`ruff` are missing and `make test`/`make lint` fail), checks
-`rebrew --version`, warms the `cmake-lint` tool cache once online (the
+`rebrew --version`, imports the pinned images, warms the `cmake-lint` cache
+once online (the
 hook runs `uvx --offline`, which fails cold), and installs both git hooks.
 It fails before syncing if `uv`, `pre-commit`, `git`, `clang-format`,
 `clang-tidy`, `shellcheck`, `cmake` (3.21+; an older `cmake` is named
-with its parsed version, not only a missing one), the Docker daemon, the
+with its parsed version, not only a missing one), Crane, the
 `unshare` backend, `llvm-ar`, `7z`, `cabextract`, `wine` or
-`i686-w64-mingw32-gcc` is missing, naming the install for each. `wine`/`gcc-mingw-w64-i686` are the server-gate loader tools
+`i686-w64-mingw32-gcc` is missing, naming the install for each.
+`wine` and `gcc-mingw-w64-i686` serve the server-gate loader
 (`apt-get install wine gcc-mingw-w64-i686`, see
 [Run the server gate](#run-the-server-gate)).
 
@@ -115,7 +116,7 @@ the staged-only `clang-tidy`/`no-library-code` hooks stay out of it:
 `make fmt-c-check` -- part of `make check` -- covers changed C files,
 the commit hooks the rest).
 Python-only loops can use `make setup-python` to skip the
-docker/unshare/cmake/toolchain probes in `make setup` (it also skips the
+crane/unshare/cmake/toolchain probes in `make setup` (it also skips the
 `clang-format`/`clang-tidy` probes: `make test`/`make lint` never invoke
 them; the commit hooks name them when a C file is staged).
 Native `rebrew test 0x<VA>` also needs the reference
@@ -182,29 +183,20 @@ download, extraction and hash steps.
 
 ## Prepare compiler images
 
-Contributors with read access can download the
-[private GHCR images](https://github.com/users/maci0/packages/container/package/guild-vc6-toolchains)
-built from `recompile-toolchains v1.21.0`. Authenticate with
-`docker login ghcr.io` using a token with package read access, then pull
-and tag the images for Rebrew 6.148.2:
+Native setup fetches the [private GHCR images](https://github.com/users/maci0/packages/container/package/guild-vc6-toolchains)
+by digest from [toolchain-images.lock](../toolchain-images.lock). Authenticate
+once with `crane auth login ghcr.io --username YOUR_GITHUB_LOGIN --password-stdin`,
+passing a token with package read access on stdin. If GitHub CLI already has
+that access:
 
 ```sh
-(
-set -e
-repo=ghcr.io/maci0/guild-vc6-toolchains
-while read -r variant digest; do
-  image="$repo@sha256:$digest"
-  docker pull --platform linux/amd64 "$image"
-  docker tag "$image" "rebrew/msvc:6.0-$variant-win32"
-done <<'IMAGES'
-sp5 f5d72906febbf9a1de78c7f1d5c2177214665ed5a74fc80262be251be5cc45e4
-sp5-pp d87e78e7c9cdc6c80f6df9a3b46a1d13d708c08087c3e26404054b4c5e2276a1
-sp5-crt 21da5a7e300f705181ea98d55de5ad2aa6163fcf19399775f0ef7a4d8e788578
-IMAGES
-)
+gh auth token | crane auth login ghcr.io --username "$(gh api user --jq .login)" --password-stdin
+make setup
 ```
 
-To build the images locally, clone the recipes next to this repo and check
+To refresh only the toolchain cache, run `make setup-toolchains`.
+
+To build the images locally with Docker, clone the recipes next to this repo and check
 out the release required by pinned Rebrew. Set `REBREW_TOOLCHAINS_DIR` if
 the checkout lives elsewhere.
 

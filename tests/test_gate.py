@@ -417,11 +417,12 @@ def test_gate_entry_point_propagates_failures(
 'binary pe') cat reports/pe.json ;;
 'verify --no-cache') cat reports/verify.json; test "$FAIL_STAGE" != verify-command ;;
 'toolchain detect') echo '{"codegen":"plain","aligned":true}' ;;
+'toolchain status') if test "$FAIL_STAGE" = toolchain; then
+    echo '{"image_pulled":false}'; else echo '{"image_pulled":true}'; fi ;;
 *) exit 99 ;;
 esac""",
         # Recreate equal bytes even on failure, so cmp cannot hide a lost build status.
         "cmake": 'cp original/Server/server.dll build/server.dll\ntest "$FAIL_STAGE" != build',
-        "docker": 'test "$FAIL_STAGE" != toolchain',
         "shellcheck": "exit 0",
         # gate.sh runs pinned cmake-lint via uvx; fake it so the fixture
         # tree needs no cmakelang cache. Fails only on the cmakelint stage.
@@ -534,7 +535,6 @@ def test_gate_fails_when_build_tree_unconfigured(tmp_path: Path) -> None:
         'test "$1 $2 $3 $4 $5" = "run --no-sync --frozen --extra dev" && exit 0\n'
         "exit 99",
         "cmake": "exit 0",
-        "docker": "exit 0",
         "python3": "exit 0",
     }.items():
         command = commands / name

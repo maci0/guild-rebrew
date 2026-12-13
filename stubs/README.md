@@ -45,9 +45,8 @@ client images there. The toolchain file selects the Processor Pack profile both
 client targets use.
 
 Gold uses `/ML` with LIBC; GoldTL uses `/MT` with LIBCMT. The configured backend runs
-CL/LINK/LIB in the pinned images ([toolchain filename](../docs/build.md#prepare-compiler-images)).
-GoldTL compiles its resources with a direct Docker invocation, so it needs Docker
-even when the compiler backend is `unshare`.
+CL, LINK, LIB, and the GoldTL resource compiler in the pinned images.
+[Toolchain setup](../docs/build.md#prepare-compiler-images)
 
 The scaffold's `/OPT:NOREF` retains selected contributions. Gold's `WinMain`
 in `src/Develop/DieGildeAddOn/game/WinMain.c` is a stub returning 0; GoldTL

@@ -106,38 +106,30 @@ if(EXISTS "${_rebrew_venv_bin}")
   endif()
 endif()
 file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "rebrew=${_rebrew_tool_version}\n")
-foreach(_cfg IN ITEMS rebrew-project.toml uv.lock .python-version)
+foreach(_cfg IN ITEMS rebrew-project.toml uv.lock .python-version toolchain-images.lock)
   if(EXISTS "${PROJECT_SOURCE_DIR}/${_cfg}")
     file(SHA256 "${PROJECT_SOURCE_DIR}/${_cfg}" _cfg_hash)
     file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" "${_cfg}=${_cfg_hash}\n")
   endif()
 endforeach()
-# Toolchain image ID: the tag names the recipe, not the built image, so
-# two builds from rebuilt images under one tag were indistinguishable in
-# buildinfo. Record profile + image ID when docker can answer; absence
-# (unshare-only host, image not built yet) records empty, never fatal --
-# configure must still reach the missing-reference diagnostic below.
-# Ceiling: the configured backend is unshare (rebrew-project.toml), which
-# resolves images without a docker daemon, and pinned rebrew 6.118
-# `toolchain status --json` carries no image ID, so unshare-only hosts
-# record empty here. Upgrade path: report the ID from rebrew upstream
-# (docs/IDEAS-GUILD.md) and prefer it over the docker probe.
+# A missing image must still allow the reference-input diagnostic to run.
 if(DEFINED _rebrew_cmake_profile AND NOT "${_rebrew_cmake_profile}" STREQUAL "")
   # Profile msvc-6.0-sp5 names image rebrew/msvc:6.0-sp5-win32 (drop prefix).
   string(REGEX REPLACE "^msvc-" "" _rebrew_toolchain_tag "${_rebrew_cmake_profile}")
   set(_rebrew_toolchain_image "rebrew/msvc:${_rebrew_toolchain_tag}-win32")
   set(_rebrew_toolchain_image_id "")
-  find_program(_rebrew_docker NAMES docker)
-  if(_rebrew_docker)
+  if(EXISTS "${_rebrew_venv_bin}")
     execute_process(
-      COMMAND "${_rebrew_docker}" image inspect --format "{{.Id}}"
-              "${_rebrew_toolchain_image}"
-      OUTPUT_VARIABLE _rebrew_toolchain_image_id
-      OUTPUT_STRIP_TRAILING_WHITESPACE
+      COMMAND "${_rebrew_venv_bin}" toolchain status "${_rebrew_cmake_profile}" --unshare --json
+      OUTPUT_VARIABLE _rebrew_toolchain_status
       RESULT_VARIABLE _rebrew_toolchain_image_rc
       ERROR_QUIET)
-    if(NOT _rebrew_toolchain_image_rc EQUAL 0)
-      set(_rebrew_toolchain_image_id "")
+    if(_rebrew_toolchain_image_rc EQUAL 0)
+      string(JSON _rebrew_toolchain_image_id ERROR_VARIABLE _rebrew_image_json_error
+        GET "${_rebrew_toolchain_status}" image_id)
+      if(_rebrew_image_json_error)
+        set(_rebrew_toolchain_image_id "")
+      endif()
     endif()
   endif()
   file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt"

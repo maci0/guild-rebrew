@@ -917,24 +917,20 @@ def test_setup_warms_cmake_lint_cache_before_offline_use() -> None:
     assert "cmakelang==0.6.13 cmake-lint --version" in makefile
     assert makefile.index("command -v $(UV)") < makefile.index("sync --frozen --extra dev")
     assert makefile.index("command -v pre-commit") < makefile.index("sync --frozen --extra dev")
-    # Fresh-clone setup must fail fast naming the native prerequisites
-    # (docker daemon, unshare backend) instead of syncing a Python env
-    # that then dies deep inside a toolchain build.
-    assert "docker info" in makefile
-    assert "unshare --user --map-root-user true" in makefile
-    assert makefile.index("docker info") < makefile.index("sync --frozen --extra dev")
-    # Native builds also die without cmake / the sibling toolchain checkout;
-    # setup must name both before syncing, not pass setup and fail at
-    # configure/toolchain-build time.
-    assert "command -v cmake" in makefile
-    assert "recompile-toolchains checkout not found" in makefile
-    assert makefile.index("REBREW_TOOLCHAINS_DIR") < makefile.index("sync --frozen --extra dev")
+    sync = makefile.index("sync --frozen --extra dev")
+    assert makefile.index("command -v crane") < sync
+    assert makefile.index("unshare --user --map-root-user true") < sync
+    assert makefile.index("command -v cmake") < sync
+    assert makefile.index("$(MAKE) setup-toolchains") > sync
+    assert '--registry-image "$$image"' in makefile
+    assert "docker info" not in makefile
+    assert "REBREW_TOOLCHAINS_DIR" not in makefile
 
 
 def test_test_and_lint_name_setup_when_dev_env_missing() -> None:
     # `--no-sync` runs against a possibly unsynced .venv; without a preflight
     # the failure is uv's cryptic `Failed to spawn: pytest`, not the remedy.
-    # The remedy is the lighter Python-only target: docker/unshare probes
+    # The remedy is the lighter Python-only target: crane/unshare probes
     # only block `make test`/`make lint` when the hint sends the reader there.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "run 'make setup-python' first" in makefile
@@ -999,7 +995,7 @@ def test_make_check_stops_on_lint_failure() -> None:
 
 
 def test_setup_python_skips_native_probes() -> None:
-    # Python-only loops must not fail on missing docker/unshare: setup-python
+    # Python-only loops must not fail on missing crane/unshare: setup-python
     # syncs+installs hooks like setup, setup keeps the native probes before
     # the sync, and both docs name the Python-only path. make check must not
     # claim the staged-only hooks it never runs.
@@ -1008,7 +1004,7 @@ def test_setup_python_skips_native_probes() -> None:
     assert "sync --frozen --extra dev" in python_target
     # Recipe lines only: the target's ## doc names what it skips.
     recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
-    assert "docker" not in recipe
+    assert "crane" not in recipe
     assert "unshare --user" not in recipe
     assert "command -v cmake" not in recipe
     assert "REBREW_TOOLCHAINS_DIR" not in recipe
@@ -1017,7 +1013,7 @@ def test_setup_python_skips_native_probes() -> None:
     # commit hook names them when a C file is staged).
     assert "clang-format" not in recipe
     assert "clang-tidy" not in recipe
-    assert makefile.index("docker info") < makefile.index("sync --frozen --extra dev")
+    assert makefile.index("command -v crane") < makefile.index("sync --frozen --extra dev")
     assert "NOT in make check" in makefile
     build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
     assert "make setup-python" in build
@@ -1172,16 +1168,15 @@ def test_custom_driver_commands_pin_runner_and_epoch() -> None:
     # they must pin REBREW_RUNNER themselves; an inherited runner or host
     # clock would stamp those objects nondeterministically. Pinned rebrew
     # rejects SOURCE_DATE_EPOCH with wibo, so the CTL lane unsets it; only
-    # the docker RC step (host wine rc.exe) pins a real epoch.
+    # the RC step uses Wine with a fixed epoch.
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
     assert "--unset=SOURCE_DATE_EPOCH" in clients
     assert "REBREW_RUNNER=wibo SOURCE_DATE_EPOCH=0" not in clients
     # Full hermetic env, not just runner: `cmake -E env` inherits the
     # rest of the build shell's environment.
     assert "LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wibo" in clients
-    # The RC step runs inside docker: the pins must be `-e` container env,
-    # because a host-side `cmake -E env` never reaches the container.
-    assert "-e SOURCE_DATE_EPOCH=0 -e LC_ALL=C -e TZ=UTC" in clients
+    assert "REBREW_RUNNER=wine SOURCE_DATE_EPOCH=0" in clients
+    assert '"${REBREW_BIN}" build driver rc --' in clients
     # REBREW_CMAKE_AR_COMMAND backs the export .lib stamps (server.cmake
     # re-pins the epoch there, but plain archives go through
     # rules-rebrew-msvc.cmake), so both ar paths must carry the hermetic
@@ -1201,13 +1196,11 @@ def test_custom_driver_commands_pin_runner_and_epoch() -> None:
 def test_custom_commands_depend_on_their_tools() -> None:
     # A custom command that omits its tool from DEPENDS keeps a stale
     # output after the tool changes: XP extraction (llvm-ar), the CTL
-    # compile and export stamps (pinned rebrew), and the rc compile
-    # (docker) must all name their executables.
+    # and Rebrew-driven CTL, RC, and export commands must name their tools.
     clients = (ROOT / "cmake/clients.cmake").read_text(encoding="utf-8")
     assert '"${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"' in clients
     assert '"${_GOLDTL_LLVM_AR}"' in clients
     assert '"${REBREW_BIN}"' in clients
-    assert '"${REBREW_DOCKER_BIN}"' in clients
     server = (ROOT / "cmake/server.cmake").read_text(encoding="utf-8")
     assert '"${REBREW_BIN}"' in server
 
@@ -1224,7 +1217,7 @@ def test_build_records_buildinfo_manifest() -> None:
     # tag otherwise left no trace, so no rebuild could be attempted
     # faithfully. Absence records empty (never fatal at configure).
     assert "toolchain_image_id=" in cmake
-    assert "image inspect" in cmake
+    assert "--unshare --json" in cmake
     assert "_rebrew_cmake_profile" in cmake
 
 
@@ -1249,9 +1242,10 @@ def test_server_export_stamp_and_final_target_pin_hermetic_env() -> None:
     needle = r'file(APPEND "${CMAKE_BINARY_DIR}/rebrew-buildinfo.txt" '
     needle += r'"rebrew=${_rebrew_tool_version}\n")'
     assert needle in cmake
-    # No `toolchain image-id` command exists in pinned rebrew 6.118; a
-    # probe naming one would always record empty while looking present.
-    assert '"${_rebrew_venv_bin}" toolchain image-id' not in cmake
+    assert (
+        '"${_rebrew_venv_bin}" toolchain status "${_rebrew_cmake_profile}" --unshare --json'
+        in cmake
+    )
 
 
 def test_gate_pins_runner_clock() -> None:
@@ -1285,28 +1279,35 @@ def test_cmakelang_python_is_patch_pinned() -> None:
         assert "--python 3.14 " not in text, rel
 
 
-def test_toolchain_recipe_clone_is_commit_pinned() -> None:
-    # An unpinned clone tracks upstream HEAD: same project commit could
-    # build a different compiler image after upstream moved.
+def test_optional_toolchain_recipe_clone_is_release_pinned() -> None:
     build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
-    assert (
-        "git -C ../recompile-toolchains checkout 76a3dced0a44424c271df63cefc78dd10a918e8e" in build
+    assert "git clone --branch v1.21.0 https://github.com/maci0/recompile-toolchains.git" in build
+
+
+def test_setup_toolchains_uses_all_digest_pins(tmp_path: Path) -> None:
+    import re
+
+    pins = (ROOT / "toolchain-images.lock").read_text(encoding="utf-8").splitlines()
+    profiles = set()
+    for line in pins:
+        profile, digest = line.split()
+        assert re.fullmatch(r"ghcr\.io/maci0/guild-vc6-toolchains@sha256:[a-f0-9]{64}", digest)
+        profiles.add(profile)
+    assert profiles == {"msvc-6.0-sp5", "msvc-6.0-sp5-pp", "msvc-6.0-sp5-crt"}
+    fake_uv = tmp_path / "uv"
+    fake_uv.write_text('#!/bin/sh\nprintf "%s\\n" "$*"\n', encoding="utf-8")
+    fake_uv.chmod(0o755)
+    result = subprocess.run(  # noqa: S603
+        ["make", "setup-toolchains", f"UV={fake_uv}"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
     )
-
-
-def test_setup_verifies_toolchains_pin_not_just_presence() -> None:
-    # Presence alone passed setup with any checkout HEAD, so the same
-    # project commit could build a different compiler image after
-    # upstream moved. `make setup` must compare HEAD to the pinned
-    # commit before syncing, naming the checkout remedy.
-    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
-    assert "rev-parse HEAD" in makefile
-    assert "not pinned 76a3dced0a44424c271df63cefc78dd10a918e8e" in makefile
-    assert makefile.index("rev-parse HEAD") < makefile.index("sync --frozen --extra dev")
-    # setup-python stays probe-free: it must not gain the toolchain check.
-    python_target = makefile.split("setup-python:")[1].split("\n\n")[0]
-    recipe = "\n".join(line for line in python_target.splitlines() if line.startswith("\t"))
-    assert "rev-parse HEAD" not in recipe
+    assert result.stdout.splitlines() == [
+        f"run --no-sync --frozen rebrew toolchain pull {profile} --registry-image {image}"
+        for profile, image in map(str.split, pins)
+    ]
 
 
 def test_custom_commands_use_explicit_only_deps() -> None:
@@ -1397,7 +1398,7 @@ def test_setup_rejects_cmake_below_3_21_before_sync(tmp_path: Path) -> None:
     # failed at configure time. Run the recipe with a fake old cmake first
     # on PATH; every earlier probe faked to pass, so the version line is
     # the only failure left, and it must fire before any `uv sync`.
-    for name in ("clang-format", "clang-tidy", "shellcheck", "docker", "unshare"):
+    for name in ("clang-format", "clang-tidy", "shellcheck", "crane", "unshare"):
         fake = tmp_path / name
         fake.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
         fake.chmod(0o755)
@@ -1440,12 +1441,7 @@ def test_setup_names_native_tools_when_absent() -> None:
 
 
 def test_documented_bootstrap_order_is_runnable() -> None:
-    # docs/build.md's first setup block sent a fresh clone to `make setup`,
-    # which fails pre-sync without the sibling recompile-toolchains checkout
-    # (introduced ~120 lines later under Prepare compiler images), so the
-    # documented first command could never succeed as written. The Python-only
-    # entry must come first and the pin must be named before it; CONTRIBUTING
-    # likewise names the link step for worktrees.
+    # A fresh clone can choose Python-only setup or authenticate for native setup.
     build = (ROOT / "docs/build.md").read_text(encoding="utf-8")
     section = build.split("## Project environment")[1].split("## Run the Python tests")[0]
     block = section.split("```")[1]
@@ -1453,4 +1449,4 @@ def test_documented_bootstrap_order_is_runnable() -> None:
     assert "prepare-compiler-images" in section
     contrib = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
     assert "scripts/link_worktree_original.py" in contrib
-    assert "76a3dce" in contrib
+    assert "Install Crane and authenticate to GHCR" in contrib

@@ -6,13 +6,13 @@ project rules: [AGENTS.md](AGENTS.md).
 ## Setup (once per clone)
 
 ```sh
-sudo apt-get install git cmake make build-essential docker.io util-linux llvm p7zip-full cabextract curl wine gcc-mingw-w64-i686 clang clang-format clang-tidy pre-commit shellcheck
+sudo apt-get install git cmake make build-essential util-linux pkg-config libjson-c-dev llvm p7zip-full cabextract curl wine gcc-mingw-w64-i686 clang clang-format clang-tidy pre-commit shellcheck
 make setup-python   # Python loop only: uv sync --frozen --extra dev + cmake-lint cache warm + both git hooks
 make setup          # native builds too
 ```
 
-[Fetch or build the compiler images](docs/build.md#prepare-compiler-images)
-before running a native build.
+[Install Crane and authenticate to GHCR](docs/build.md#prepare-compiler-images)
+before running `make setup`.
 In a linked worktree of an existing checkout, expose the primary
 checkout's gitignored reference binaries with
 `uv run --frozen python scripts/link_worktree_original.py` (no-op when
@@ -21,15 +21,15 @@ under `original/` (docs/build.md#reference-inputs).
 
 Install `uv` first (see docs/build.md#prerequisites); `make setup` names
 missing tools (`uv`, pre-commit, git, clang-format/clang-tidy, shellcheck,
-cmake 3.21+, docker, unshare, `llvm-ar`, `7z`, `cabextract`, `wine`,
+cmake 3.21+, crane, unshare, `llvm-ar`, `7z`, `cabextract`, `wine`,
 `i686-w64-mingw32-gcc`).
 `curl` serves the SDK downloads in docs/build.md.
 
 Python-only loops (`make test`/`make lint`, no native builds) can skip the
-docker/unshare/cmake/toolchain probes: `make setup-python` runs the same
+crane/unshare/cmake/toolchain probes: `make setup-python` runs the same
 sync, cmake-lint cache warm and hook install without them (and without the
 `clang-format`/`clang-tidy` probes, which only the staged C hooks need).
-Native `rebrew test`/CMake builds still need docker, `unshare`, `cmake`,
+Native `rebrew test`/CMake builds need `unshare`, `cmake`,
 prepared compiler images and `original/` (below).
 
 ```sh

@@ -406,7 +406,7 @@ Editable checkouts require explicit tooling-development opt-in.
 
 From the checkout root, run `uv run --frozen rebrew`. GoldTL is default.
 Select `server.dll` or `Europa1400Gold.exe` explicitly for those builds.
-The compiler uses `unshare`; GoldTL resources invoke Docker directly.
+Crane supplies the `unshare` cache. GoldTL resources use the same sandbox.
 Use `--image-headers` to review dead casts against the pinned MSVC SDK.
 [Build guide](docs/build.md)
 

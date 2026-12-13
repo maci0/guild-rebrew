@@ -310,9 +310,10 @@ step_done "build raw server.dll"
 
 echo "== toolchain images"
 # Check the pinned server image before interpreting compile failures.
-if ! docker image inspect rebrew/msvc:6.0-sp5-win32 >/dev/null 2>&1; then
+if ! rebrew toolchain status msvc-6.0-sp5 --unshare --json |
+    "$PYTHON3" -c 'import json, sys; sys.exit(not json.load(sys.stdin).get("image_pulled"))'; then
     echo "REGRESSION: toolchain image missing: rebrew/msvc:6.0-sp5-win32"
-    echo "  rebuild: rebrew toolchain build msvc-6.0-sp5"
+    echo "  import: make setup-toolchains"
     echo "  Every function will report COMPILE_ERROR until then; that is not a"
     echo "  source break.  Not running verify, because its result would be noise."
     step_skip "verify/wine/lib-match/toolchain alignment/pins/deliverable/objective" "toolchain image missing, gate aborted"

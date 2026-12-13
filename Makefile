@@ -18,28 +18,35 @@ $(error SOURCE_DATE_EPOCH must be a non-negative integer, got '$(SOURCE_DATE_EPO
 endif
 unexport SOURCE_DATE_EPOCH
 
-.PHONY: help setup setup-python test test-file coverage lint fmt-check fmt-c-check hooks check
+.PHONY: help setup setup-python setup-toolchains test test-file coverage lint fmt-check fmt-c-check hooks check
 help: ## List targets
 	@grep -E '^[a-zA-Z0-9_.-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## / -- /'
 
-setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires docker+unshare+cmake(3.21+)/llvm-ar/7z/cabextract/wine+mingw (native builds; for the Python loop only, `make setup-python` skips these)
+setup: ## Create the pinned dev environment (--extra dev + cmake-lint cache) and install git hooks; also requires crane+unshare+cmake(3.21+)/llvm-ar/7z/cabextract/wine+mingw (native builds; for the Python loop only, `make setup-python` skips these)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup'" >&2; exit 1; }
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }
 	@for tool in git clang-format clang-tidy shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git clang clang-format clang-tidy shellcheck, then re-run 'make setup'" >&2; exit 1; }; done
-	@command -v docker >/dev/null 2>&1 || { echo "docker not found: sudo apt-get install docker.io, then re-run 'make setup' (native builds need it; for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
-	@docker info >/dev/null 2>&1 || { echo "docker daemon not reachable: start docker or add your user to the docker group, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
+	@command -v crane >/dev/null 2>&1 || { echo "crane not found: see docs/build.md#prerequisites" >&2; exit 1; }
 	@command -v unshare >/dev/null 2>&1 || { echo "unshare not found: sudo apt-get install util-linux, then re-run 'make setup' (unshare compiler backend; for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
 	@unshare --user --map-root-user true >/dev/null 2>&1 || { echo "unshare backend unavailable: 'unshare --user --map-root-user true' failed; see docs/build.md#prerequisites, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
 	@command -v cmake >/dev/null 2>&1 || { echo "cmake not found: sudo apt-get install cmake (CMake 3.21+ required, see CMakeLists.txt), then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; }
 	@ver=$$(cmake --version 2>/dev/null | sed -n 's/^cmake version \([0-9][0-9]*\)\.\([0-9][0-9]*\).*/\1.\2/p' | head -n 1); maj=$${ver%%.*}; min=$${ver##*.}; case "$$ver" in '') echo "cmake version could not be parsed (3.21+ required, see CMakeLists.txt): run 'cmake --version', then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1;; esac; if [ "$${maj:-0}" -lt 3 ] || { [ "$${maj:-0}" -eq 3 ] && [ "$${min:-0}" -lt 21 ]; }; then echo "cmake $$ver too old (3.21+ required, see CMakeLists.txt): upgrade cmake, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this)" >&2; exit 1; fi
+	@pkg-config --exists json-c || { echo "json-c development files or pkg-config missing: sudo apt-get install pkg-config libjson-c-dev" >&2; exit 1; }
 	@for tool in llvm-ar 7z cabextract wine i686-w64-mingw32-gcc; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install llvm p7zip-full cabextract wine gcc-mingw-w64-i686, then re-run 'make setup' (for the Python loop only, 'make setup-python' skips this); see docs/build.md#prerequisites" >&2; exit 1; }; done
 	$(UV) sync --frozen --extra dev
 	$(UV) run --frozen rebrew --version
+	$(MAKE) setup-toolchains
 	@$(UV) tool run --python 3.14.10 --from cmakelang==0.6.13 cmake-lint --version >/dev/null 2>&1 || { echo "cmake-lint cache warm-up failed (needs network once): re-run 'make setup' online; the hook runs uvx --offline and fails cold" >&2; exit 1; }
 	@pre-commit install || { echo "pre-commit install failed (core.hooksPath set? git config --unset-all core.hooksPath, then re-run 'make setup')" >&2; exit 1; }
 	@install -m 755 .githooks/pre-push "$$(git rev-parse --git-path hooks/pre-push)" || { echo "pre-push hook install failed" >&2; exit 1; }
 
-setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache + hooks, no docker/unshare/cmake/toolchain probes (native builds still need them; clang-format/clang-tidy are staged-hook tools, named at commit time)
+setup-toolchains: ## Import the pinned GHCR compiler images with Crane
+	@while read -r profile image; do \
+	  $(UV) run --no-sync --frozen rebrew toolchain pull "$$profile" --registry-image "$$image" || { \
+	    echo "Toolchain import failed for $$profile. Check GHCR access and see docs/build.md#prepare-compiler-images." >&2; exit 1; }; \
+	done < toolchain-images.lock
+
+setup-python: ## Python-only loop (make test/lint): dev sync + cmake-lint cache + hooks, no crane/unshare/cmake/toolchain probes (native builds still need them; clang-format/clang-tidy are staged-hook tools, named at commit time)
 	@command -v $(UV) >/dev/null 2>&1 || { echo "uv not found: install uv (https://docs.astral.sh/uv/), then re-run 'make setup-python'" >&2; exit 1; }
 	@command -v pre-commit >/dev/null 2>&1 || { echo "pre-commit not found: sudo apt-get install pre-commit shellcheck, then re-run 'make setup-python'" >&2; exit 1; }
 	@for tool in git shellcheck; do command -v $$tool >/dev/null 2>&1 || { echo "$$tool not found: sudo apt-get install git shellcheck, then re-run 'make setup-python'" >&2; exit 1; }; done

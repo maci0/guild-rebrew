@@ -28,6 +28,13 @@ overrides = [
     { name = "python-flirt", marker = "python_full_version == '3.15.*' and implementation_name != 'cpython'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" },
 ]
 
+[[manifest.dependency-metadata]]
+name = "recoverage"
+version = "11.2.2"
+requires-dist = ["bottle>=0.13,<1", "brotli>=1.1,<2", "rcssmin>=1.1,<2", "rebrew==6.150.0", "rich>=15.0.0,<16", "typer>=0.27.2,<1", "zstandard>=0.22,<1", "ty==1.3.0 ; extra == 'dev'", "packaging>=26.3,<27 ; extra == 'dev'", "pytest>=9.1.1,<10 ; extra == 'dev'", "ruff>=0.16.7,<1 ; extra == 'dev'", "capstone>=5.0,<6 ; extra == 'capstone'", "playwright>=1.62,<2 ; extra == 'playwright'", "pytest-playwright>=0.9.0,<1 ; extra == 'playwright'", "pygments>=2.21.0,<3 ; extra == 'pygments'"]
+requires-python = ">=3.15"
+provides-extras = ["dev", "capstone", "playwright", "pygments"]
+
 [[package]]
 name = "angr"
 version = "10.0.8"
@@ -459,8 +466,8 @@ requires-dist = [
     { name = "black", marker = "extra == 'dev'", specifier = "==26.12.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.2.0" },
     { name = "pytest-xdist", marker = "extra == 'dev'", specifier = "==3.8.0" },
-    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.148.2.tar.gz" },
-    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.148.2.tar.gz" },
+    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.150.0.tar.gz" },
+    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.150.0.tar.gz" },
     { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/archive/refs/tags/v11.2.2.tar.gz" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.17.6" },
     { name = "slipcover", marker = "extra == 'dev'", specifier = "==1.1.0" },
@@ -1282,8 +1289,8 @@ wheels = [
 
 [[package]]
 name = "rebrew"
-version = "6.148.2"
-source = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.148.2.tar.gz" }
+version = "6.150.0"
+source = { url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.150.0.tar.gz" }
 dependencies = [
     { name = "brotli" },
     { name = "cachetools" },
@@ -1312,7 +1319,7 @@ dependencies = [
     { name = "tree-sitter-c" },
     { name = "typer" },
 ]
-sdist = { hash = "sha256:95f1940186cea29f84577de32cd9371248f07b77d88f8ed2bcc885624ae92604" }
+sdist = { hash = "sha256:7235baae2c25a40c91b79e51b371152a59afe189018aa6ca3824cca44d28a177" }
 
 [package.optional-dependencies]
 binsync = [
@@ -1384,7 +1391,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1.1,<10" },
     { name = "pytest-playwright", marker = "extra == 'playwright'", specifier = ">=0.9.0,<1" },
     { name = "rcssmin", specifier = ">=1.1,<2" },
-    { name = "rebrew", url = "https://github.com/maci0/rebrew/archive/refs/tags/v6.148.2.tar.gz" },
+    { name = "rebrew", specifier = "==6.150.0" },
     { name = "rich", specifier = ">=15.0.0,<16" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.16.7,<1" },
     { name = "ty", marker = "extra == 'dev'", specifier = "==1.3.0" },

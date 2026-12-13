@@ -272,7 +272,6 @@ if(REBREW_BUILD_GOLDTL)
     # Both images were extracted from original/Europa1400Gold_TL.exe; rc from
     # the msvc-6.0-sp5-pp image compiles them into a .res, and LINK builds the
     # .rsrc section from it.
-    find_program(REBREW_DOCKER_BIN NAMES docker REQUIRED)
     set(_GOLDTL_RES_DIR "${CMAKE_CURRENT_BINARY_DIR}/goldtl-res")
     set(_GOLDTL_RES "${_GOLDTL_RES_DIR}/goldtl_app.res")
     add_custom_command(
@@ -282,19 +281,14 @@ if(REBREW_BUILD_GOLDTL)
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
         "${_GOLDTL_RES_DIR}"
-      # -e flags, not a host-side env wrapper: docker does not forward the
-      # host environment into the container, so RC.EXE/wine would otherwise
-      # stamp .res from the container clock and locale.
-      COMMAND "${REBREW_DOCKER_BIN}" run --rm --network=none --pull=never
-        -e SOURCE_DATE_EPOCH=0 -e LC_ALL=C -e TZ=UTC -e PYTHONHASHSEED=0
-        -v "${_GOLDTL_RES_DIR}:/work" -w /work
-        --entrypoint wine "rebrew/msvc:6.0-sp5-pp-win32"
-        /opt/msvc6.0-sp5-pp/Common/MSDev98/Bin/RC.EXE
-        /fo goldtl_app.res goldtl_app.rc
+      COMMAND "${CMAKE_COMMAND}" -E chdir "${_GOLDTL_RES_DIR}"
+        "${CMAKE_COMMAND}" -E env LC_ALL=C TZ=UTC PYTHONHASHSEED=0 REBREW_RUNNER=wine SOURCE_DATE_EPOCH=0
+        "${REBREW_BIN}" build driver rc -- /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp
+        /fo "${_GOLDTL_RES}" "${_GOLDTL_RES_DIR}/goldtl_app.rc"
       DEPENDS
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
-        "${REBREW_DOCKER_BIN}"
+        "${REBREW_BIN}"
       DEPENDS_EXPLICIT_ONLY
       COMMENT "Compile Europa1400Gold_TL resources with rc (MSVC 6)"
       VERBATIM)

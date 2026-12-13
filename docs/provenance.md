@@ -39840,3 +39840,17 @@ Rebrew matched Gold `0x004076b0` at RELOC and GoldTL `0x0041FA00` at EXACT.
 The development resource driver reproduced the Docker-built GoldTL resource
 bytes (SHA-256 `9f0d1a8bfd530196c3fb81298e9412bc4bebf341defe343e125d60a68fbe02b2`).
 `make setup` passed. Full link gates remain pending.
+
+## 2026-12-13 – Docker-free contributor setup
+
+The maintainer approved releasing Rebrew 6.150.0 with Crane imports and the
+VC6 resource driver. Guild pins that release and all three GHCR manifests.
+The prior Recoverage release names an older Rebrew archive directly. Guild
+overrides that dependency metadata while preserving its other bounds.
+
+With Docker unavailable, a fresh cache imported all three images and reused
+them on retry. `make setup` passed with the pinned release. CMake built
+GoldTL's resource file byte-for-byte against the Docker baseline. A fresh
+English server raw link matched the reference DLL (SHA-256
+`3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1`).
+All 270 script tests passed.
