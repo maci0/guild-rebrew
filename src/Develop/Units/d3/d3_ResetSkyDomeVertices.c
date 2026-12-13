@@ -15,8 +15,8 @@ void d3_ResetSkyDomeVertices(char* sky, char flags)
 	int viewport_width, viewport_height;
 	int row, column;
 	int sample;
-	float (*dome_samples)[4];
-	float (*vertices)[8];
+	float(*dome_samples)[4];
+	float(*vertices)[8];
 
 	if (sky == 0) {
 		return;
@@ -30,8 +30,8 @@ void d3_ResetSkyDomeVertices(char* sky, char flags)
 	viewport_height = d3_SKY_VIEWPORT[3] - d3_SKY_VIEWPORT[1];
 	column_step = (float) viewport_width * 0.14285715f;
 	row_step = (float) viewport_height * 0.2f;
-	dome_samples = (float (*)[4]) (sky + 0x600);
-	vertices = (float (*)[8]) sky;
+	vertices = (float(*)[8]) sky;
+	dome_samples = (float(*)[4])(sky + 0x600);
 	screen_y = d3_SKY_VIEWPORT[1];
 	for (row = 0; row < 6; row++) {
 		row_fraction = (float) row * 0.2f;
@@ -44,8 +44,8 @@ void d3_ResetSkyDomeVertices(char* sky, char flags)
 			sample = row * 8 + column;
 			vertices[sample][0] = screen_x;
 			vertices[sample][1] = screen_y;
-			vertices[sample][3] = 1.0f;
 			vertices[sample][2] = 1.0f;
+			vertices[sample][3] = 1.0f;
 			dome_samples[sample][3] = atan2(direction[0], direction[2]);
 			screen_x += column_step;
 		}
