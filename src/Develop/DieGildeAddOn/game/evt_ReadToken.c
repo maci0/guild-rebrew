@@ -255,11 +255,12 @@ int evt_ParseIfHead(void)
 				return 0;
 			LEX_427280 = pos;
 			evt_SkipBlock(type);
-		} else {
-			if (evt_SeekSemicolon() == 0) {
-				evt_LogScriptError(evt_CurrentScript, LEX_427280, "Syntax error: ';' missing!");
-				return 0;
-			}
+			LEX_427280--;
+			return 0;
+		}
+		if (evt_SeekSemicolon() == 0) {
+			evt_LogScriptError(evt_CurrentScript, LEX_427280, "Syntax error: ';' missing!");
+			return 0;
 		}
 		LEX_427280--;
 	}

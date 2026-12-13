@@ -94,7 +94,7 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 		*outRow = y1;
 		return 1;
 	}
-	*outColumn = x2;
 	*outRow = y2;
+	*outColumn = x2;
 	return 1;
 }

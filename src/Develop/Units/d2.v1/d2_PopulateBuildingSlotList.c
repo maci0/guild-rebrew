@@ -98,8 +98,8 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 		for (i = count; i < 0x10; i++) {
 			de = &st->entries[i];
 			de->item = 0;
-			de->id = 0xff;
 			de->kind = 0xff;
+			de->id = 0xff;
 			de->btn = -1;
 		}
 	}

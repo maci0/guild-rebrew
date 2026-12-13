@@ -38,9 +38,9 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	*&slot->value_008 = n;
 	*&slot->kind = *(int*) (*(int*) &d2_FileObjTable + 0x3c + n * 0x54);
 	*&slot->x = x;
-	*&slot->y = y;
-	*&slot->clip_left = d2_ClipLeft;
 	*&slot->clip_right = d2_ClipRight;
+	*&slot->clip_left = d2_ClipLeft;
+	*&slot->y = y;
 	*&slot->clip_top = d2_ClipTop;
 	*&slot->clip_bottom = d2_ClipBottom;
 	*&slot->mode = 2;

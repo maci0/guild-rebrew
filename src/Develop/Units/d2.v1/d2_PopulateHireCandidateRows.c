@@ -99,8 +99,8 @@ void d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int a2, int
 		do {
 			if (*(int*) (v1[4] + i) != -1) {
 				v4[-2] = v1[4] + i;
-				rowCount++;
 				v4 += 3;
+				rowCount++;
 				v4[-2] = *(unsigned int*) (v1[4] + i);
 				v4[-3] = 0xffffffff;
 			}

@@ -83,8 +83,8 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 					return;
 				}
 			}
-			*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuildingObjekt;
 			old = sv_SelectedBuilding;
+			*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuildingObjekt;
 			saved = d2_SceneOverlayModalCount;
 			if (gm_CheckEntityType(buildingRecord) == 0 && gm_IsWarehouse(buildingRecord) == 0) {
 				sv_SelectedBuilding = d2_EnteredBuildingObjekt;

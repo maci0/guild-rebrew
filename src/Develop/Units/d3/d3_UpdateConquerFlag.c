@@ -60,8 +60,8 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			*(int*) (info + FLAG_OBJ_OFF) = 0;
 		}
 		if (ent != 0) {
-			rotation[0] = 0.0f;
 			rotation[1] = 0.0f;
+			rotation[0] = 0.0f;
 			rotation[2] = 0.0f;
 			d3_TransformPoint(info, (float*) (info + 0x4c), position);
 			obj = d3_CreateSceneModelObject(0, position, rotation, "ub_FLUCHTFLAGGE");
