@@ -39909,3 +39909,7 @@ The maintainer requested a minor release after merging PR #30. Both English clie
 ## 2026-12-13 Release 1.51.0
 
 The maintainer requested a minor release. All branch and linked worktree tips were already reachable from main. Updated the project and lockfile versions. All 272 script tests passed.
+
+## 2026-12-13 Rebrew 6.154.0
+
+The maintainer requested the latest Rebrew release. Updated the pins and lockfile, refreshed the generated instructions, and rechecked the GoldTL and German texture-fill evidence. All 272 tests passed and strict lint passed on all five targets. The Gold link returned LNK1104 with 6.154.0 and succeeded with 6.150.0 using the same link command. The checkpoint reported 24 findings and four unmeasured rows.

@@ -27,8 +27,8 @@ Editable checkouts require explicit tooling-development opt-in.
 
 Before implementing a function, check library attribution with `rebrew library scan-signatures`,
 `rebrew library crt-match` and whole-body `rebrew library match` against the linked archive
-when available. Signature misses are inconclusive. Library bytes count toward
-accounted `.text` only.
+when available. Signature misses are inconclusive. Unverified library bytes count toward
+accounted `.text` only; trusted library verdicts also credit `matched_bytes` (see [status accounting](https://github.com/maci0/rebrew/blob/main/docs/CLI.md#rebrew-status)).
 For masked wrappers, use `rebrew library match --va 0x<VA> --resolve-callees --json`
 with the same archive or build database. See the [wrapper verification rules](.agents/skills/rebrew-workflow/references/tool-selection.md#masked-library-wrappers).
 
@@ -240,7 +240,8 @@ inputs and measurement time independently of ordinary `updated_by` /
 These facts survive removal of derived coverage and compile caches.
 
 `CFLAGS` is optional. Resolution uses the per-function override, then the nearest
-`rebrew-libraries.toml`, then the target default from `rebrew-project.toml`.
+`rebrew-libraries.toml`, then the per-module `cflags_presets` entry (CFLAGS only),
+then the target default from `rebrew-project.toml`.
 
 Types have stable IDs rather than instance VAs. Put definitions in the owning
 subsystem header or private C file and bind them with `rebrew types bind`.
@@ -281,7 +282,7 @@ Local compiler execution is selected with `[compiler] execution_backend =
 "docker" | "podman" | "unshare" | "edera" | "sbx"` (per-target compiler
 overrides apply; `edera`/`sbx` are experimental containerd-shim backends).
 The default uses `REBREW_CONTAINER_RUNTIME`, normally Docker. `unshare` is an
-experimental opt-in for trusted 32-bit MSVC/Wine images on unprivileged Linux
+experimental opt-in for trusted 32-bit MSVC or Borland Wine images on unprivileged Linux
 x86_64; it still uses the immutable toolchain image filesystem, with no host Wine
 fallback. `rebrew verify --experimental-unshare` selects it for one run.
 See the [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#compile-backends)
@@ -311,9 +312,10 @@ reviewing the preview. Name binding preserves the destination identity and verdi
   displace it with a local definition of the symbols it provides, or change
   what references it. A hand-edited library cannot be reproduced from a clean
   checkout, and it hides the duplication that library-detection depends on.
-- **Resolve duplicate-symbol warnings.** `LNK4006` / `LNK4217` usually indicates duplicate
+- **Resolve duplicate-symbol warnings.** `LNK4006` usually indicates duplicate
   global definitions across translation units or a reimplemented library symbol.
-  Use `/FORCE:MULTIPLE` only for identified, documented cases.
+  Use `/FORCE:MULTIPLE` only for identified, documented cases. (`LNK4204` is a
+  debug-info mismatch, not a duplicate: recompile the stale module.)
 - **Compare the import table against the reference** after any link change.
   An extra import indicates an extra library object. A missing import indicates a missing object.
 
