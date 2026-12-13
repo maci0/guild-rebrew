@@ -59,15 +59,16 @@ typedef int (* Fn_5305d0)(char*, int, char*, int);
 void sv_HandleObjects(void)
 {
 	char buf[0x80];
+	char* v;
 	char* selected;
-	char* p;
 	char* list;
 	int created;
+	char* p;
 	int match;
-	char* v;
 	int r;
 	int i;
 
+	created = 0;
 	match = 0;
 	p = 0;
 	he_StreifeTargetGroup = 0;
@@ -75,19 +76,13 @@ void sv_HandleObjects(void)
 	sv_ClickedObjekt = 0;
 	sv_ActiveSceneCharacter = 0;
 	sv_SelectedInteriorItem = 0;
-	created = 0;
-	list = 0;
-	selected = d2_HoveredSceneObject;
 	if (d2_SelectedPerson != 0 && d2_SelectedPerson[0x188] == 0) {
 		d2_SelectedPerson = 0;
 	}
 	if (d2_InsideBuildingActive != 0) {
-		v = d2_VisitedBuilding;
-		if (v == 0) {
-			v = d2_InteriorBuilding;
-		}
+		v = d2_VisitedBuilding != 0 ? d2_VisitedBuilding : d2_InteriorBuilding;
 		if (v == d2_EnteredBuildingEntity) {
-			if (d2_EnteredBuildingObjekt == sv_SelectedBuilding ||
+			if (sv_SelectedBuilding == d2_EnteredBuildingObjekt ||
 				(d2_InteriorBuilding != 0 && sv_SelectedBuilding == 0 && d2_EnteredBuildingObjekt != 0 &&
 				 *(short*) d2_EnteredBuildingObjekt == 0xfd)) {
 				if (d2_EnteredBuildingObjektName[0] != 0) {
@@ -133,36 +128,37 @@ void sv_HandleObjects(void)
 		}
 	}
 L_174:
+	selected = d2_HoveredSceneObject;
 	if (io_LeftButtonClicked != 0 && d3_ActiveCameraAnimation == 0 && io_ActiveCursorX > d3_ViewportLeft_2 &&
 		io_ActiveCursorX < d3_ViewportRight_2 && io_ActiveCursorY > d3_ViewportTop_2 &&
-		io_ActiveCursorY < d3_ViewportBottom_2 && (d2_HoveredWindow == -1 || sv_ActiveSceneDialogId == -1)) {
+		io_ActiveCursorY < d3_ViewportBottom_2) {
+		if (d2_HoveredWindow == -1 && sv_ActiveSceneDialogId == -1) {
+		}
+		else if (created == 0) {
+			return;
+		}
 	}
-	else if (created != 0) {
-	}
-	else {
+	else if (created == 0) {
 		return;
 	}
 	if (selected != 0) {
 		list = sv_HoveredObjekt;
+		he_StreifeTargetGroup = (int) sv_HoveredBuilding;
+		sv_SelectedObjekt = (unsigned short*) list;
+		sv_ClickedObjekt = selected;
+		sv_ActiveSceneCharacter = sv_HoveredCharacter;
+		sv_SelectedInteriorItem = (int) sv_HoveredInteriorItem;
 		if (list != 0) {
 			p = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) *(unsigned short*) list]);
 		}
-		else {
-			p = 0;
-		}
-		if (memcmp(selected, s_6a3004, 8) != 0) {
-			if ((p != 0 && *p == 6) || sv_HoveredInteriorItem != 0) {
-				match = 1;
+		for (i = 0; i < 8; i++) {
+			if (selected[i] != s_6a3004[i]) {
+				break;
 			}
 		}
-		else {
+		if (i == 8 || (p != 0 && *p == 6) || sv_HoveredInteriorItem != 0) {
 			match = 1;
 		}
-		he_StreifeTargetGroup = (int) sv_HoveredBuilding;
-		sv_SelectedObjekt = (unsigned short*) sv_HoveredObjekt;
-		sv_ActiveSceneCharacter = sv_HoveredCharacter;
-		sv_SelectedInteriorItem = (int) sv_HoveredInteriorItem;
-		sv_ClickedObjekt = selected;
 		if ((*(unsigned char*) (selected + 0x214) & 0x40) != 0 && match == 0) {
 			d3_AnimateCameraToNode(selected, d3_CameraAnimDuration);
 			d2_ActiveCameraSceneObject = d2_HoveredSceneObject;
@@ -179,12 +175,12 @@ L_174:
 		}
 		sv_SelectedCharacter = selected;
 		if (sv_HoveredCharacter != 0 && sv_HoveredCharacter[8] != 0) {
-			r = ((int (*)(int, int, int, void*)) gm_GetEntityUiFlags)(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter);
+			r = gm_GetEntityUiFlags((unsigned short) gm_LocalPlayerSlot, 0, 0, (int) sv_HoveredCharacter);
 			sv_ClearObjectSelection();
 			p = sv_HoveredCharacter;
 			if ((r & 0x800) != 0 && (p[0x165] != 0x1c || (*(unsigned char*) (p + 0x1b4) & 1) == 0)) {
 				d2_SelectedPerson = p;
-				*(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[12] = 1;
+				((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[12] = 1;
 				sv_SelectedPersonCount = 1;
 				g_6b5c48 = *(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
 				d3snd_PlayObjectClickSound(p);
@@ -199,7 +195,7 @@ L_174:
 			d3_FocusedEntityObject = selected;
 		}
 		d2_SelectedBuilding = sv_HoveredBuilding;
-		d2_SelectedItem = sv_HoveredObjekt;
+		d2_SelectedItem = list;
 		if (sv_HoveredBuilding != 0) {
 			d3_FocusedEntityObject = selected;
 		}
