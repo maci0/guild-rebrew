@@ -53,34 +53,32 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 {
 	char buf[0x800];
 	Packet pkt;
-	unsigned char ui_pos, ui_b0a, ui_b0b, ui_b34;
-	int ui_f08, ui_f0c, ui_f14, ui_f30;
 	unsigned char* list[128];
 	unsigned char* stop;
 	unsigned char* p;
 	unsigned char* prev;
 	unsigned char* cur;
 	int count;
+	int idx;
 	int best;
-	int score;
 	int mask;
 	int bit;
 	int i;
-	int r;
-	float h;
 	char* sp;
 	char* q;
 	unsigned char tb;
-	unsigned char type;
 
 	stop = *(unsigned char**) (entity + 0xb8);
 	prev = 0;
+	cur = 0;
 	count = 0;
 	best = 0;
 	sp = (*(char**) (0x6f1bf8));
-	p = gm_StartFilteredEntitySearch(1, 3, *(int*) entity);
+	p = gm_StartFilteredEntitySearch(1, 3, *(unsigned short*) entity);
 	while (p != 0) {
-		tb = *(unsigned char*) (g_entity_type_table + *p * 0x24d);
+		cur = 0;
+		idx = *p;
+		tb = *(g_entity_type_table + idx + idx * 0x24c);
 		mask = 0;
 		bit = 0;
 		if (tb > 0x1f) {
@@ -89,64 +87,60 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		else {
 			mask = 1 << tb;
 		}
-		if (((*(unsigned int*) (0x5eed78)) & mask) != 0) {
-			goto L_match;
+		if (((*(unsigned int*) (0x5eed78)) & mask) == 0 && ((*(unsigned int*) (0x5eed7c)) & bit) == 0) {
+			goto ElseBlock;
 		}
-		if (((*(unsigned int*) (0x5eed7c)) & bit) == 0) {
-			goto L_skip;
+		idx = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
+		if (idx <= best) {
+			goto Append;
 		}
-	L_match:
-		score = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
-		if (score > best) {
-			if (prev != 0) {
-				list[count++] = prev;
-				cur = prev;
-			}
-			else {
-				cur = 0;
-			}
-			prev = p;
-			best = score;
-			goto L_store_cur;
+		if (prev != 0) {
+			list[count++] = prev;
+			cur = prev;
 		}
-	L_skip:
-		if (p != stop || mask != 4) {
-			goto L_next;
+		prev = p;
+		best = idx;
+		goto Proc;
+	ElseBlock:
+		if (p == stop) {
+			goto Next;
 		}
-		cur = p;
-	L_store_cur:
+		if (mask != 4) {
+			goto Next;
+		}
+	Append:
 		list[count++] = p;
-	L_next:
-		if (cur == 0) {
-			goto L_iter;
+		cur = p;
+	Proc:
+		if (cur != 0) {
+			cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
+			pkt.type = 0x1b;
+			pkt.xc = -1;
+			pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
+			pkt.x36 = 2;
+			pkt.x58 = *(int*) (cur + 1);
+			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
+			cm_SendCopyEntityData(&pkt);
+			q = (char*) (0x770b84);
+			do {
+				if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (entity + 2)) {
+					memset(&pkt, 0, sizeof(pkt));
+					pkt.type = 0x31;
+					pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
+					pkt.xc = *(int*) (cur + 1);
+					pkt.name = *(Name14*) (0x770ae0);
+					pkt.x36 = 1;
+					pkt.x58 = *(int*) q;
+					cm_SendCopyEntityData(&pkt);
+				}
+				q += 0x21c;
+			} while ((int) q < 0x7d5f84);
 		}
-		cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
-		pkt.type = 0x1b;
-		pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
-		pkt.xc = -1;
-		pkt.x36 = 2;
-		pkt.x58 = *(int*) (cur + 1);
-		pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
-		cm_SendCopyEntityData(&pkt);
-		q = (char*) (0x770b84);
-		do {
-			if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (entity + 2)) {
-				memset(&pkt, 0, sizeof(pkt));
-				pkt.type = 0x31;
-				pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
-				pkt.xc = *(int*) (cur + 1);
-				pkt.name = *(Name14*) (0x770ae0);
-				pkt.x36 = 1;
-				pkt.x58 = *(int*) q;
-				cm_SendCopyEntityData(&pkt);
-			}
-			q += 0x21c;
-		} while ((int) q < 0x7d5f84);
-	L_iter:
+	Next:
 		p = gm_FindNextFilteredEntity();
+		cur = 0;
 	}
-	r = gm_SumTreasury(entity);
-	cm_RequestMoveCredits(*(int*) (sp + 4), -1, (*(unsigned char*) (0x6f1bc5)), r);
+	cm_RequestMoveCredits(*(int*) (sp + 4), -1, (*(unsigned char*) (0x6f1bc5)), gm_SumTreasury(entity));
 	p = (unsigned char*) gm_QueryEntities(*(int*) (entity + 0xbc), 1, 5);
 	while (p != 0) {
 		cm_SendRemoveLinkedObject(*(int*) (entity + 2), -1, *(int*) (p + 2));
@@ -159,10 +153,18 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (0x6f1bc5)))
 	);
 	if (resetStats != 0) {
+		unsigned char ui_pos, ui_b0a, ui_b0b, ui_b34;
+		int ui_f08, ui_f0c, ui_f14, ui_f30, ui_z1, ui_z2, ui_z3, ui_z4, ui_z5, ui_z6;
 		ui_pos = 100;
 		ui_f08 = 0x10;
 		ui_f14 = 3;
 		ui_f30 = 0;
+		ui_z1 = 0;
+		ui_z2 = 0;
+		ui_z3 = 0;
+		ui_z4 = 0;
+		ui_z5 = 0;
+		ui_z6 = 0;
 		ui_b0b = 0;
 		ui_b0a = 0;
 		ui_f0c = -1;
@@ -171,39 +173,42 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		cm_AppendPacketFieldDelta(2, 1, ((int) entity - *(int*) (0xa68d2c)) + 10, (char*) &ui_f08);
 		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x194, (char*) &ui_f14);
 		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x198, (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x19c, (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a0, (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a4, (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a8, (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x19c, (char*) &ui_z1);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a0, (char*) &ui_z2);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a4, (char*) &ui_z3);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a8, (char*) &ui_z4);
 		cm_AppendPacketFieldDelta(1, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1b0, (char*) &ui_b0b);
 		cm_AppendPacketFieldDelta(1, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1b1, (char*) &ui_b0a);
 		cm_RequestChangeBits(*(int*) (entity + 2), 0x1c8, 4, 0x800000, 0);
 		cm_RequestChangeAttribute();
 		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
-		i = 0;
-		do {
+		for (i = 0; i < 8; i++) {
 			cm_AppendPacketFieldDelta(4, 1, (i * 4 + 0x5c - *(int*) (0xa68d2c)) + (int) entity, (char*) &ui_f0c);
-			i++;
-		} while (i < 8);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x24, (char*) &ui_f30);
+		}
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x24, (char*) &ui_z5);
 		ui_f0c = 0;
 		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x2c, (char*) &ui_f0c);
-		cm_AppendPacketFieldDelta(2, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x28, (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(2, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x28, (char*) &ui_z6);
 		cm_RequestChangeAttribute();
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x7c, -*(float*) (entity + 0x3e));
-		h = gm_RandomQuadratic();
-		cm_RequestChangeFloat(*(int*) (entity + 2), 0x14, h * 7.0f + 30.0f - *(float*) (entity + 10));
+		cm_RequestChangeFloat(
+			*(int*) (entity + 2),
+			0x14,
+			gm_RandomQuadratic() * 7.0f + 30.0f - *(float*) (entity + 10)
+		);
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x1c, 1000.0f - *(float*) (entity + 0xe));
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x18, 1000.0f - *(float*) (entity + 0xc));
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x20, 12.0f - *(float*) (entity + 0x10));
 		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
-		i = 0;
-		do {
-			ui_b34 = 0;
-			cm_AppendCommandSyncField(1, 1, (i - *(int*) (0xa68d2c)) + 0x80 + (int) entity, (char*) &ui_b34);
-			i++;
-		} while (i < 5);
-		r = cm_SendSetAttribute();
+		for (i = 0; i < 5; i++) {
+			cm_AppendCommandSyncField(
+				1,
+				1,
+				(ui_b34 = 0, (i - *(int*) (0xa68d2c)) + 0x80 + (int) entity),
+				(char*) &ui_b34
+			);
+		}
+		cm_SendSetAttribute();
 	}
 	io_FormatTextBuffer(outputText, 0x1c4f, *entity, gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (0x6f1bc5))));
 	if (prev != 0) {
@@ -214,28 +219,21 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		io_FormatTextBuffer(buf, 0x61ac78, stop);
 		strcat(outputText, buf);
 	}
-	if (count == 0) {
-		return;
+	if (count != 0) {
+		io_FormatTextBuffer(buf, 0x1c50);
+		strcat(outputText, buf);
+		i = 0;
+		while (i < count) {
+			if (i >= 6) {
+				break;
+			}
+			io_FormatTextBuffer(buf, 0x61ac78, list[i]);
+			strcat(outputText, buf);
+			i++;
+		}
+		if (i < count) {
+			io_FormatTextBuffer(buf, 0xb6, count - i);
+			strcat(outputText, buf);
+		}
 	}
-	io_FormatTextBuffer(buf, 0x1c50);
-	strcat(outputText, buf);
-	i = 0;
-	goto L_cnt;
-L_loop:
-	if (i >= 6) {
-		goto L_tail;
-	}
-	io_FormatTextBuffer(buf, 0x61ac78, list[i]);
-	strcat(outputText, buf);
-	i++;
-L_cnt:
-	if (i < count) {
-		goto L_loop;
-	}
-L_tail:
-	if (count <= i) {
-		return;
-	}
-	io_FormatTextBuffer(buf, 0xb6, count - i);
-	strcat(outputText, buf);
 }

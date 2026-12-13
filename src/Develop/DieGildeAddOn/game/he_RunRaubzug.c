@@ -78,11 +78,12 @@ void he_RunRaubzug(char* actionRecord)
 	int i;
 	int cnt;
 
-	count = 0;
+	;
 	memcpy(gestik[0], str_gestik_mit_faust_droh, 0x16);
 	memset(gestik[0] + 0x16, 0, 0x2a);
 	memcpy(gestik[1], str_gestikg_herranwinken, 0x15);
 	memset(gestik[1] + 0x15, 0, 0x2b);
+	i = 0;
 	memcpy(gestik[2], str_spezial_meckern, 0x10);
 	memset(gestik[2] + 0x10, 0, 0x30);
 
@@ -91,15 +92,15 @@ void he_RunRaubzug(char* actionRecord)
 		ENTITY_SLOT* e;
 
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		if (rec1 == 0) {
+		if (!rec1) {
 			goto tail;
 		}
 		for (cnt = 0; cnt < 8; cnt++) {
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
-				if (e != 0) {
-					((void (*)(int, int, int, int))
-						 he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
+				if (e) {
+					((void (*)(int, int, int, int)
+					) he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
 					cm_SendCancelCharacterActions(*(int*) (actionRecord + 0x8c + cnt * 4));
 					ch_StartMovement(*(int*) (actionRecord + 0x8c + cnt * 4), rec1->entity_id.s32, -1, 0, 1, s_6a6dc4);
 				}
@@ -133,7 +134,7 @@ void he_RunRaubzug(char* actionRecord)
 		ENTITY_SLOT* e;
 
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		if (rec1 != 0) {
+		if (rec1) {
 			row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec1->slot_index.u16]);
 			req[0] = (int) rec1;
 			req[1] = 0x451c4000;
@@ -160,8 +161,8 @@ void he_RunRaubzug(char* actionRecord)
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (e != 0) {
-					((void (*)(int, int, int, int))
-						 he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
+					((void (*)(int, int, int, int)
+					) he_AssignActionSlot)((int) rec1, 0, e->entity_index.u16, (int) actionRecord);
 					cm_SendCancelCharacterActions(*(int*) (actionRecord + 0x8c + cnt * 4));
 					ch_StartMovement(*(int*) (actionRecord + 0x8c + cnt * 4), rec1->entity_id.s32, -1, 0, 0, s_6a6dc4);
 					cm_RequestPlayAnimation(*(int*) (actionRecord + 0x8c + cnt * 4), gestik[gm_RandomMod(3)], 1);
@@ -182,7 +183,7 @@ void he_RunRaubzug(char* actionRecord)
 		}
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
 		q = (int) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
-		if (rec1 != 0 && q != 0 && *(int*) (q + 0xd4) == ((HE_ACTION_RECORD*) actionRecord)->serial &&
+		if (rec1 && q && *(int*) (q + 0xd4) == ((HE_ACTION_RECORD*) actionRecord)->serial &&
 			((HE_ACTION_RECORD*) actionRecord)->f_b4.s32 != -1) {
 			e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) actionRecord)->f_b8);
 			h = (int) cm_GetCommandResult(((HE_ACTION_RECORD*) actionRecord)->f_b4.s32);
@@ -200,7 +201,7 @@ void he_RunRaubzug(char* actionRecord)
 		ENTITY_SLOT* e;
 
 		q = (int) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
-		if (q == 0) {
+		if (!q) {
 			((HE_ACTION_RECORD*) actionRecord)->f_70 = -1;
 			return;
 		}
@@ -209,7 +210,7 @@ void he_RunRaubzug(char* actionRecord)
 			return;
 		}
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		if (rec1 != 0) {
+		if (rec1) {
 			ent = (int) gm_LookupEntityRecordById(
 				*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] + 4)
 			);
@@ -233,13 +234,13 @@ void he_RunRaubzug(char* actionRecord)
 			if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 				e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
 				if (e != 0) {
-					((float (*)(int, int))
-						 gm_ApplyEntityHealthDelta)(*(unsigned short*) e, 0xffffff9c - gm_RandomMod(100));
+					((float (*)(unsigned short, int)
+					) gm_ApplyEntityHealthDelta)(*(unsigned short*) e, 0xffffff9c - gm_RandomMod(100));
 				}
 			}
 		}
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b0);
-		if (rec1 == 0) {
+		if (!rec1) {
 			goto tail;
 		}
 		q = (int) gm_SetupEntityQuery((char*) rec1);
@@ -266,7 +267,7 @@ void he_RunRaubzug(char* actionRecord)
 		ent = (int) gm_LookupEntityRecordById(
 			*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] + 4)
 		);
-		if (rec1 == 0 || ent == 0) {
+		if (!rec1 || !ent) {
 			((HE_ACTION_RECORD*) actionRecord)->f_70 = 0xfffffffe;
 			return;
 		}
@@ -274,7 +275,9 @@ void he_RunRaubzug(char* actionRecord)
 		h = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b0);
 		if (h != 0) {
 			q = (int) gm_SetupEntityQuery((char*) h);
-			i = (int) gm_QueryEntities(*(int*) (h + 0x5d), 2, 6, 0, 0x116);
+			val = *(int*) (h + 0x5d);
+			i = (int) gm_QueryEntities(val, 2, 6, 0, 0x116);
+			count = 0;
 			for (cnt = 0; cnt < 8; cnt++) {
 				if (*(int*) (actionRecord + 0x8c + cnt * 4) != -1) {
 					e = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + cnt * 4));
@@ -294,7 +297,7 @@ void he_RunRaubzug(char* actionRecord)
 					}
 				}
 			}
-			val = 1;
+			cnt = 1;
 			gm_TryRecordCrime(
 				0x17,
 				1,
@@ -304,9 +307,9 @@ void he_RunRaubzug(char* actionRecord)
 			);
 		}
 		else {
-			val = 0;
+			cnt = 0;
 		}
-		if (he_HasNoActiveAction0x62((char*) row) == 0 || val == 0) {
+		if (he_HasNoActiveAction0x62((char*) row) == 0 || cnt == 0) {
 			goto label_fa92;
 		}
 		msg[0] = str_empty[0];
@@ -324,11 +327,11 @@ void he_RunRaubzug(char* actionRecord)
 		if (h != 0) {
 			if (i != 0) {
 				q = (int) gm_QueryEntities(*(int*) (h + 0x14), 1, 5);
-				while (q != 0) {
+				for (; q != 0; q = (int) gm_NextEntityQueryMatch()) {
 					if (gm_RandomMod(100) > 0x32) {
 						cnt = gm_GetMsgField(h, (int*) q);
 						cnt = ((double) cnt * ((double) count * 0.1));
-						if (cnt <= 0) {
+						if (cnt < 1) {
 							cnt = 1;
 						}
 						sprintf(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + (int) d2_ObjektNameTable));
@@ -342,8 +345,7 @@ void he_RunRaubzug(char* actionRecord)
 							0
 						);
 						val = ((double) gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * cnt + val);
-					}
-					q = (int) gm_NextEntityQueryMatch();
+					};
 				}
 			}
 			else {
@@ -388,7 +390,7 @@ void he_RunRaubzug(char* actionRecord)
 		goto tail;
 	label_fa92:
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		if (rec1 == 0) {
+		if (!rec1) {
 			goto tail;
 		}
 		if (*(char*) (ent + 2) == 6 || *(char*) (ent + 2) == 7) {
@@ -427,14 +429,18 @@ void he_RunRaubzug(char* actionRecord)
 				if (e != 0) {
 					cm_SendCancelCharacterActions(*(int*) (actionRecord + 0x8c + i * 4));
 					if (h != 0 && q != 0) {
-						row = *(int*) (q + 2);
-						val = *(int*) (h + 1);
+						ch_StartMovement(
+							*(int*) (actionRecord + 0x8c + i * 4),
+							*(int*) (h + 1),
+							*(int*) (q + 2),
+							0,
+							0,
+							s_6a6dc4
+						);
 					}
 					else {
-						row = -1;
-						val = -1;
-					}
-					ch_StartMovement(*(int*) (actionRecord + 0x8c + i * 4), val, row, 0, 0, s_6a6dc4);
+						ch_StartMovement(*(int*) (actionRecord + 0x8c + i * 4), -1, -1, 0, 0, s_6a6dc4);
+					};
 					((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) e, 0);
 				}
 			}

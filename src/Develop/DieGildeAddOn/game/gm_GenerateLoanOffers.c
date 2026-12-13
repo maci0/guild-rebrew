@@ -22,8 +22,12 @@ extern char g_7f4ca2[];
 
 /* ADDRESS: GOLDTL 0x0050d6d0 */
 /* ADDRESS: GOLDDE 0x004f8420 */
-unsigned int gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrower, unsigned int maxOffers,
-                                  int* outOffers)
+unsigned int gm_GenerateLoanOffers(
+	BUILDING_RECORD* bank,
+	unsigned short* borrower,
+	unsigned int maxOffers,
+	int* outOffers
+)
 {
 	char v15[36];
 	unsigned int v16[136];
@@ -42,7 +46,6 @@ unsigned int gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrow
 	double cap;
 	float offer;
 	float ratio;
-	float have;
 
 	flag = 0;
 	if (borrower && bank && bank->slot_index.u16 != 0xffff && maxOffers) {
@@ -50,36 +53,39 @@ unsigned int gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrow
 		if ((char) borrower[1] == 6) {
 			if (gm_GameTime.a < 6) {
 				v6 = bank->slot_index.u16;
-				v2 = *((unsigned int) v6 * 0x21c + g_7f4ca2);
+				v2 = g_7f4ca2[(unsigned int) v6 * 0x21c];
 				if (v2 != 6 && v2 != 7) {
 					offer = gm_CalcPersonWealth(*borrower) * 0.2;
-					have = v21;
-					if (have < offer) {
-						if (!(offer < 64000.0f))
+					ratio = v21;
+					if (ratio < offer) {
+						if (!(offer < 64000.0f)) {
 							offer = 64000.0f;
-						v21 = (have + offer);
+						}
+						v21 = (ratio + offer);
 						v8 = (int) offer;
-						cm_RequestMoveCredits(bank->entity_id.s32, 0xffffffff,
-						             gm_ActiveTownIndex, v8);
+						cm_RequestMoveCredits(bank->entity_id.s32, 0xffffffff, gm_ActiveTownIndex, v8);
 					}
 				}
 			}
 			v12 = (int*) (((int) bank) + 0x71);
 			v9 = outOffers;
-			for (v18 = 0; v18 < 3; v18++, v12 += 3, v9 += 3) {
+			for (v18 = 0; v18 < 3; v18++, v9 += 3, v12 += 3) {
 				v4 = *v12;
 				if (v4 > 0) {
 					if (v4 < v21) {
 						*(LOAN_OFFER*) v9 = *(LOAN_OFFER*) v12;
 						flag = -1;
-					} else {
+					}
+					else {
 						flag = -1;
 						*v9 = -1;
 					}
-				} else if (v4 == -1) {
+				}
+				else if (v4 == -1) {
 					flag = -1;
 					*v9 = -1;
-				} else {
+				}
+				else {
 					*v9 = -1;
 				}
 			}
@@ -95,34 +101,35 @@ unsigned int gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrow
 			v16[0] = 1;
 			if (gm_CheckPrivilege(0xf, borrower, v16) & 2) {
 				ratio = 0.6f;
-			} else if (gm_CheckPrivilege(0xb, borrower, v16) & 2) {
+			}
+			else if (gm_CheckPrivilege(0xb, borrower, v16) & 2) {
 				/* Preserve the native 0x3ee66667 coefficient. */
 				ratio = 0.45000002f;
 			}
 			ratio = (float) total * ratio;
 			cap = (double) v21 * dbl_0_5;
 			total = (ratio < cap ? ratio : cap);
+			*(float*) &v21 = (float) total;
 			for (loopIndex = 0; loopIndex < maxOffers; loopIndex++) {
 				price = -gm_RandomMod(0x1e);
-				price = (((double) price * 0.01 + dbl_1_0_alt) * (float) total);
+				price = (((double) price * 0.01 + dbl_1_0_alt) * *(float*) &v21);
 				if (loopIndex == 0) {
 					price = ((double) price * 0.25);
-				} else if (loopIndex == 1) {
+				}
+				else if (loopIndex == 1) {
 					price = ((double) price * dbl_0_5);
 				}
 				v6 = gm_RandomMod(6) + 2;
 				cap = bank->f_65.s32 * dbl_0_7;
-				v18 = (cap + (bank->f_65.s32 * dbl_1_5 - cap)
-				              * ((float) v6 * 0.16666667f));
-				v2 = *((unsigned int) bank->slot_index.u16 *
-				                   0x21c +
-				               g_7f4ca2);
-				if (v2 != 6 && v2 != 7 &&
-				    ((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
+				v18 = (cap + (bank->f_65.s32 * dbl_1_5 - cap) * ((float) v6 * 0.16666667f));
+				v2 = g_7f4ca2[(unsigned int) bank->slot_index.u16 * 0x21c];
+				if (v2 != 6 && v2 != 7 && ((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
 					offer = v18;
-					v18 = (offer -
-					    (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - flt_50_0)
-					    * 0.01) * flt_5_0));
+					v18 =
+						(offer -
+						 (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - flt_50_0) * 0.01
+								  ) *
+								  flt_5_0));
 				}
 				outOffers[loopIndex * 3 + 2] = v18;
 				outOffers[loopIndex * 3] = price;

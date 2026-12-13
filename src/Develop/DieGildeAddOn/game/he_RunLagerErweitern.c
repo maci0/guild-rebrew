@@ -51,8 +51,9 @@ void he_RunLagerErweitern(char* action)
 	default:
 		return;
 	}
-	if (gm_CompareGameTime(q, (char*) &gm_GameTime) >= 0)
+	if (gm_CompareGameTime(q, (char*) &gm_GameTime) >= 0) {
 		return;
+	}
 	v5[1] = 1;
 	gm_ResolveEntityById(0, (void**) v5, 0, *(unsigned int*) (action + 0xac));
 	if (v5[0]) {
@@ -60,33 +61,41 @@ void he_RunLagerErweitern(char* action)
 		cm_AppendPacketFieldValue(4, 1, (v5[0] - (int) cm_PacketDeltaBase) + 0xe, &v5[1]);
 		cm_RequestChangeAttribute();
 		if (--((HE_ACTION_RECORD*) action)->f_b0 <= 0) {
-		msg = 0x606;
-		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
-		if (ent) {
-			info = (char*) gm_FindBuildingOwner((int) ent);
-			if (info != 0 && (((ENTITY_SLOT*) info)->f_1b4.u8 & 1))
-				msg = 0x60b;
-			cat = gm_FindBuildingPrimarySlot(ent);
-			io_FormatTextBuffer(buf, 0x1bbb, ent);
+			msg = 0x606;
+			ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			if (ent) {
+				info = (char*) gm_FindBuildingOwner((int) ent);
+				if (info != 0 && (((ENTITY_SLOT*) info)->f_1b4.u8 & 1)) {
+					msg = 0x60b;
+				}
+				cat = gm_FindBuildingPrimarySlot(ent);
+				io_FormatTextBuffer(buf, 0x1bbb, ent);
 
-
-			if (cat) {
-				categoryId = ((OBJECT_INSTANCE*) cat)->entity_id.s32; entityId = ent->entity_id.s32;
-				px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
-				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, categoryId, 0, 0);
-			} else { entityId = ent->entity_id.s32;
-				px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
-				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, -1, 0, 0);
+				if (cat) {
+					categoryId = ((OBJECT_INSTANCE*) cat)->entity_id.s32;
+					entityId = ent->entity_id.s32;
+					px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
+					he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, categoryId, 0, 0);
+				}
+				else {
+					entityId = ent->entity_id.s32;
+					px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
+					he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, -1, 0, 0);
+				}
+				he_FreeAction(action);
+				return;
 			}
 		}
-		} else {
+		else {
 			*(pos14_7f4c00*) q = gm_GameTime;
 			gm_AddTime(q, 0, 0xf, 0);
 			return;
-				}
+		}
 	}
 	else {
 		ReportClientMessage("he_RunLagerErweitern():Wrong LagerID...");
+		he_FreeAction(action);
+		return;
 	}
 	he_FreeAction(action);
 }
