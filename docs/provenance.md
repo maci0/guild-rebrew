@@ -39968,3 +39968,5 @@ The host clang-tidy hook could not parse the MSVC header and type context. Skipp
 ## 2026-12-14 Daily integration PR 31
 
 Integrated seven stronger function bodies. Kept main's cart dialog because the versions tied on all three clients and recorded the retained body's Gold RELOC verdict. The floor-height and shutdown candidates improved the affected targets without a rank loss on their twins. Kept established hover globals where their native addresses agree. Added address bindings for the Gold and GoldTL link inputs and retained the existing comparison stubs. The Gold stub generator's dry run passes with the explicit d2_AddDirtyRect ABI.
+
+Recorded the superseded second-fleet 6.154.1 pin in the merge history. That branch ran 37 matcher tests and an eight-candidate compile-and-judge dry run. Main keeps the 6.155.0 dependency and lockfile.
