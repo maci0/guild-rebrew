@@ -80,7 +80,10 @@ char d3_UpdateParticleSystem(unsigned char *P, int pos)
                     vz = normal[2] * f + *(float *)(E + 8);
                     *(float *)(E + 8) = vz;
                     if (nlen > *(float *)(P + 0x14)) {
-                        *(float *)E = *(float *)(P + 0x18) * vx;
+                        {
+                            float damping = *(float *)(P + 0x18);
+                            *(float *)E = damping * vx;
+                        }
                         *(float *)(E + 4) = *(float *)(P + 0x18) * vy;
                         *(float *)(E + 8) = *(float *)(P + 0x18) * vz;
                     }

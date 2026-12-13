@@ -40,17 +40,12 @@ extern int init_AllocateGebaeudeSceneSlot(char*);
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */
+extern char ch_WalkPathState[];
+#define LS_CHARACTERS_END ((int) ch_WalkPathState)
+#define LS_ACTION_DESCRIPTORS ((int) ch_ActionDefinitions)
 #if defined(REBREW_GOLD)
-#define LS_CHARACTERS_END 0x14696e0
-#define LS_ACTION_DESCRIPTORS 0x1469700
 #define LS_SCENE_ENTITY_OFFSET 0x200
-#elif defined(REBREW_GOLDDE)
-#define LS_CHARACTERS_END 0x1475b20
-#define LS_ACTION_DESCRIPTORS 0x1475b40
-#define LS_SCENE_ENTITY_OFFSET 0x204
 #else
-#define LS_CHARACTERS_END 0x14d0c20
-#define LS_ACTION_DESCRIPTORS 0x14d0c40
 #define LS_SCENE_ENTITY_OFFSET 0x204
 #endif
 /* ADDRESS: GOLDTL 0x005238c0 */

@@ -10,24 +10,17 @@ void d2_PositionControl(int, int, int);
  * xor eax on any exit); the sole observed caller at 0x005a5744 ignores
  * EAX (overwrites at 0x005a574c). Return 0 documented as scoped
  * limitation, not native-evidenced void. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x589ed0: addresses read from its body (D18) */
-#define ADDR_6AAC68 0x654de0
-#else
-#define ADDR_6AAC68 0x6aac68
-#endif
+extern char str_ZZZZZZZZZ[10];
+extern char str_AAAAAAAAA[10];
+#define ADDR_6AAC58 ((int) str_ZZZZZZZZZ)
+#define ADDR_6AAC5C ((int) (str_ZZZZZZZZZ + 4))
+#define ADDR_6AAC60 ((int) (str_ZZZZZZZZZ + 8))
+#define ADDR_6AAC64 ((int) str_AAAAAAAAA)
+#define ADDR_6AAC68 ((int) (str_AAAAAAAAA + 4))
+#define ADDR_6AAC6C ((int) (str_AAAAAAAAA + 8))
 #if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x589ed0: paired native operands (D18) */
-#define ADDR_6AAC58 0x654dd0
-#define ADDR_6AAC5C 0x654dd4
-#define ADDR_6AAC60 0x654dd8
-#define ADDR_6AAC64 0x654ddc
-#define ADDR_6AAC6C 0x654de4
 #define ADDR_8680B4 0x810154
 #else
-#define ADDR_6AAC58 0x6aac58
-#define ADDR_6AAC5C 0x6aac5c
-#define ADDR_6AAC60 0x6aac60
-#define ADDR_6AAC64 0x6aac64
-#define ADDR_6AAC6C 0x6aac6c
 #define ADDR_8680B4 0x8680b4
 #endif
 /* ADDRESS: GOLDTL 0x005a51c0 */

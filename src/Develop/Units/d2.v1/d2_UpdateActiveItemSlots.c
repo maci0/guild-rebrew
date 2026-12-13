@@ -15,15 +15,10 @@ int d2_GetControlValue(int handle);
 void d2_SetElementEnabled(int handle, int value);
 int d2_AddWindowField(int x, int y, int id, int group, char* name);
 int sprintf(char* buf, char* fmt, ...);
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x5a80f0: paired native operands (D18) */
-#define ADDR_776C60 0x71fa00
-#define ADDR_776C64 0x71fa04
-#define ADDR_776C94 0x71fa34
-#else
-#define ADDR_776C60 0x776c60
-#define ADDR_776C64 0x776c64
-#define ADDR_776C94 0x776c94
-#endif
+extern char d2_InventoryItemButtons[];
+#define ADDR_776C60 ((int) d2_InventoryItemButtons)
+#define ADDR_776C64 ((int) (d2_InventoryItemButtons + 0x04))
+#define ADDR_776C94 ((int) (d2_InventoryItemButtons + 0x34))
 /* ADDRESS: GOLDTL 0x005c5e70 */
 /* ADDRESS: GOLDDE 0x005a80f0 */
 unsigned int d2_UpdateActiveItemSlots(void)

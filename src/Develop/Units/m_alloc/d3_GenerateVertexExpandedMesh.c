@@ -31,13 +31,10 @@ typedef struct {
 } MeshObj;
 
 
-#if defined(REBREW_GOLDDE) /* German twins GOLDDE 0x440fd0: paired native operands (D18) */
-#define ADDR_67AE44 0x6258b4
-#define ADDR_67AE64 0x6258d4
-#else
-#define ADDR_67AE44 0x67ae44
-#define ADDR_67AE64 0x67ae64
-#endif
+extern char str_d3io_StockObjectVertexRepeat[29];
+extern char str_d3io_StockObjectUV[19];
+#define ADDR_67AE44 ((int) str_d3io_StockObjectVertexRepeat)
+#define ADDR_67AE64 ((int) str_d3io_StockObjectUV)
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDE 0x00440fd0 */
 void d3_GenerateVertexExpandedMesh(MeshObj* m)

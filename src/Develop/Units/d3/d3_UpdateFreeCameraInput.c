@@ -105,8 +105,8 @@ int d3_UpdateFreeCameraInput(void)
 		}
 		d3_FreeCamLastMouseX = io_PolledCursorState;
 		d3_FreeCamLastMouseY = io_PolledCursorY;
-		v18 = (float) dx / (unsigned int) d3_ScreenWidth * flt_pi;
 		v20 = (float) dy / (unsigned int) d3_ScreenHeight * flt_pi;
+		v18 = (float) dx / (unsigned int) d3_ScreenWidth * flt_pi;
 	}
 	if (io_RightButtonPressed != 0) {
 		d3_FreeCamLastMouseX = io_PolledCursorState;

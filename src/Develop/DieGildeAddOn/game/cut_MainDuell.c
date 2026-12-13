@@ -86,41 +86,31 @@ void sb_ReleaseSampleBank(char* p);
 void ReportClientMessage(char* msg);
 int msx_RestoreMusicIfAllowed(void);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4cd040: addresses read from its body (D18) */
-#define ADDR_68BD14 0x63634c
-#define ADDR_68CC9C 0x6372cc
-#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4ded10: native pushes at 0x4def66 and 0x4df818/0x4df91a */
-#define ADDR_68BD14 0x60d09c
-#define ADDR_68CC9C 0x60e01c
-#else
-#define ADDR_68BD14 0x68bd14
-#define ADDR_68CC9C 0x68cc9c
-#endif
+extern char str_cd2_AmKuehlenGrabe_mp3[23];
+extern char str_DUELL_INTRO_D2[16];
+extern char str_dummy_DUELLANT_A_ENTRY[23];
+extern char str_dummy_DUELLANT_B_ENTRY[23];
+extern char str_kampf_schiessen_pistole[24];
+void cut_ResolveDuelShot(void);
+#define ADDR_68BD14 ((int) str_cd2_AmKuehlenGrabe_mp3)
+#define ADDR_68CC9C ((int) str_DUELL_INTRO_D2)
+#define DUEL_SPAWN_B ((int) str_dummy_DUELLANT_A_ENTRY)
+#define DUEL_SPAWN_A ((int) str_dummy_DUELLANT_B_ENTRY)
+#define DUEL_QUEUED ((int) cut_ResolveDuelShot)
+#define DUEL_SNAPSHOT ((int) str_kampf_schiessen_pistole)
 #if defined(REBREW_GOLDDE)
-#define DUEL_SPAWN_B 0x637400
-#define DUEL_SPAWN_A 0x6373e8
 #define DUEL_INTRO 0x637348
 #define DUEL_BETRUG 0x637314
-#define DUEL_QUEUED 0x4cc970
-#define DUEL_SNAPSHOT 0x637264
 #define DUEL_BOTH 0x6372dc
 #define DUEL_SCAN_END 0x802142
 #elif defined(REBREW_GOLD)
-#define DUEL_SPAWN_B 0x60e150
-#define DUEL_SPAWN_A 0x60e138
 #define DUEL_INTRO 0x60e098
 #define DUEL_BETRUG 0x60e064
-#define DUEL_QUEUED 0x4de640
-#define DUEL_SNAPSHOT 0x60dfb4
 #define DUEL_BOTH 0x60e02c
 #define DUEL_SCAN_END 0x7d5f82
 #else
-#define DUEL_SPAWN_B 0x68cdd0
-#define DUEL_SPAWN_A 0x68cdb8
 #define DUEL_INTRO 0x68cd18
 #define DUEL_BETRUG 0x68cce4
-#define DUEL_QUEUED 0x4dff50
-#define DUEL_SNAPSHOT 0x68cc34
 #define DUEL_BOTH 0x68ccac
 #define DUEL_SCAN_END 0x85a0a2
 #endif

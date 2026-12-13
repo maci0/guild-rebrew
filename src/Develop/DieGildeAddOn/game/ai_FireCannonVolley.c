@@ -44,12 +44,11 @@ typedef struct {
 	float f08;
 } FxRow_4a6550;
 
+#define ADDR_772870 ((int) &gm_CannonSpreadAxisX)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x494f50: addresses read from its body (D18) */
 #define ADDR_665288 0x618170
-#define ADDR_772870 0x71bb90
 #else
 #define ADDR_665288 0x665288
-#define ADDR_772870 0x772870
 #endif
 /* ADDRESS: GOLDTL 0x004a6550 */
 /* ADDRESS: GOLD 0x004a6ae0 */

@@ -18,7 +18,7 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 	char* p;
 	int* q;
 	int total;
-	int size;
+	int size = 0;
 	int sum = 0;
 	D2_SHAPE_BANK* n;
 

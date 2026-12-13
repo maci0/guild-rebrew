@@ -5,20 +5,19 @@
 #include "Develop/Units/m_alloc/shp_shape_header.h"
 extern RGB_COLOR shp_KeyColor;
 #define SHP_KEY_RGB shp_KeyColor
+extern char shp_ActivePalette[];
+extern unsigned int shp_KeyColorRedMask;
+extern unsigned char shp_KeyColorBlue[3];
+extern char str_d2_shp_GrabBit8_ShapeHeader[29];
+extern char str_shp_t_ShapeHeader[18];
+#define SHP_PALETTE shp_ActivePalette
+#define SHP_MARKER_A_ADDR ((int) &shp_KeyColorRedMask)
+#define SHP_MARKER_B_ADDR ((int) shp_KeyColorBlue)
+#define SHP_TAG_TMP_ADDR ((int) str_d2_shp_GrabBit8_ShapeHeader)
+#define SHP_TAG_OUT_ADDR ((int) str_shp_t_ShapeHeader)
 #if defined(REBREW_GOLD)
-#define SHP_PALETTE ((char*) 0xf8a120)
-#define SHP_MARKER_A_ADDR 0x5fed54
-#define SHP_MARKER_B_ADDR 0x5fed58
-#define SHP_TAG_TMP_ADDR 0x5fee1c
-#define SHP_TAG_OUT_ADDR 0x5fedb0
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
-extern char shp_ActivePalette[];
-#define SHP_PALETTE shp_ActivePalette
-#define SHP_MARKER_A_ADDR 0x67d95c
-#define SHP_MARKER_B_ADDR 0x67d960
-#define SHP_TAG_TMP_ADDR 0x67d9dc
-#define SHP_TAG_OUT_ADDR 0x67d970
 #define SHP_PITCH(p) (p)
 #endif
 

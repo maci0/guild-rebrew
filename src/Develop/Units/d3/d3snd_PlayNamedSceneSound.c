@@ -20,6 +20,7 @@ void d3snd_PlayNamedSceneSound(char* p)
 	int v;
 	int h;
 
+	br = 0;
 	if (strncmp(p, str_sfx, 4) != 0) {
 		return;
 	}

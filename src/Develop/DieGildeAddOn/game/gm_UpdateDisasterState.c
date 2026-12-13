@@ -28,18 +28,13 @@ extern short gm_GameTimeTailWord;
 
 #pragma optimize("y", off)
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e73f0: addresses read from its body (D18) */
-#define ADDR_99F5BC 0x94765c
-#define ADDR_99F5A0 0x947640
-#define ADDR_7F4C00 0x79cca0
-#elif defined(REBREW_GOLD)
-#define ADDR_99F5BC 0x91b49c
-#define ADDR_99F5A0 0x91b480
-#define ADDR_7F4C00 0x770ae0
+#define ADDR_99F5A0 ((int) &gm_DisasterState)
+#define ADDR_99F5BC ((int) ((char*) &gm_DisasterState + 0x1c))
+#if defined(REBREW_GOLD)
+extern int gm_CurrentYear;
+#define ADDR_7F4C00 ((int) &gm_CurrentYear)
 #else
-#define ADDR_99F5BC 0x99f5bc
-#define ADDR_99F5A0 0x99f5a0
-#define ADDR_7F4C00 0x7f4c00
+#define ADDR_7F4C00 ((int) &gm_GameTime)
 #endif
 /* ADDRESS: GOLD 0x004f9220 */
 /* ADDRESS: GOLDTL 0x004fb7a0 */

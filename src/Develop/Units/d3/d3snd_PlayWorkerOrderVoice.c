@@ -13,15 +13,12 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 /* Aggregates the city records by vote state, averages a weighted random score
  * over them and posts one of three localized messages for the winning side, or
  * -5 when that side has no identified representative. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b10a0: addresses read from its body (D18) */
-#define ADDR_68A958 0x634fa8 /* str_MITTLERE_GUNST */
-#define WORKER_VOICE_TABLE 0x78c560
-#define WORKER_VOICE_TABLE_END 0x78c5e0
-#else
-#define ADDR_68A958 0x68a958
-#define WORKER_VOICE_TABLE 0x7e4260
-#define WORKER_VOICE_TABLE_END 0x7e42e0
-#endif
+extern char str_MITTLERE_GUNST[15];
+extern char* ch_ContextCharacters[32];
+extern float d3_DaylightCloudFactor;
+#define ADDR_68A958 ((int) str_MITTLERE_GUNST)
+#define WORKER_VOICE_TABLE ((int) ch_ContextCharacters)
+#define WORKER_VOICE_TABLE_END ((int) &d3_DaylightCloudFactor)
 /* ADDRESS: GOLDTL 0x004c35f0 */
 /* ADDRESS: GOLDDE 0x004b10a0 */
 void d3snd_PlayWorkerOrderVoice(void)

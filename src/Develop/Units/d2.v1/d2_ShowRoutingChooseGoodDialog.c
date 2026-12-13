@@ -26,25 +26,20 @@ extern char* g_entity_type_table;
 /* Route one enhanced-building selection through the query engine: build the
  * window, walk the candidate query, spawn one icon record per hit, then keep
  * dispatching until the master loop closes the dialog. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4ac0e0: addresses read from its body (D18) */
-#define ADDR_6816E8 0x62bd38
-#else
-#define ADDR_6816E8 0x6816e8
-#endif
+extern char str_misc_routing_choose_good_enhanced[34];
+unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, unsigned int a2);
+#define ADDR_6816E8 ((int) str_misc_routing_choose_good_enhanced)
+#define ROUTE_CALLBACK ((int) d2_ShowRoutingChooseGoodDialog)
 #if defined(REBREW_GOLD)
-#undef ADDR_6816E8
-#define ADDR_6816E8 0x602a80
 #define lpGebaeudePROT (*(unsigned char**) &g_entity_type_table)
 #define gm_CollectedTradeItemCount (*(unsigned short*)0x76fdc4)
 #define gm_CollectedTradeItemIds ((int*)0x889400)
 #define d2_ObjektNameTable ((int*)0x143c860)
 #define ROUTE_VALUE(t, field, offset) (*(unsigned int*)(*(char**)0xf8f080 + (t)*0x2ec + (offset)))
 #define ROUTE_NAME(t) (*(char**)0xf8f080 + (t)*0x2ec + 0xbc)
-#define ROUTE_CALLBACK 0x4bdcd0
 #else
 #define ROUTE_VALUE(t, field, offset) (*(unsigned int*)&((D2_CONTROL_TL*)d2_Controls)[t].field)
 #define ROUTE_NAME(t) ((char*)&((D2_CONTROL_TL*)d2_Controls)[t] + 0xcc)
-#define ROUTE_CALLBACK 0x4be560
 #endif
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDE 0x004ac0e0 */

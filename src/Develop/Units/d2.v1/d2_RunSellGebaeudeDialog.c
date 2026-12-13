@@ -32,12 +32,14 @@ void cm_RequestChangeBits(int, int, int, int, int);
 #define SELL_FORM 0x62ce8c
 #define SELL_REJECT_SLOT 0x144013c
 #elif defined(REBREW_GOLDDE)
+extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 #define SELL_SET_VALUES d2_CreateGuiWindow
-#define SELL_FORM 0x656144
+#define SELL_FORM ((int) str_Panel_Gebaeude_Verkaufen_pergament)
 #define SELL_REJECT_SLOT 0x14501fc
 #else
+extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 #define SELL_SET_VALUES d2_CreateGuiWindow
-#define SELL_FORM 0x6ac5d8
+#define SELL_FORM ((int) str_Panel_Gebaeude_Verkaufen_pergament)
 #define SELL_REJECT_SLOT 0x14ab29c
 #endif
 
