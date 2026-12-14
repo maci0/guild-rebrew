@@ -394,3 +394,17 @@ impl = "const float flt_inv_74 = 0.01351351384f;"
 
 [specials.flt_neg_1_0]
 impl = "const float flt_neg_1_0 = -1.0f;"
+
+# Scoped native extents from data rows; comparison capacities only.
+# evt_DefaultEmitterConfig: EMITTER_CONFIG 0xa4 at GOLDTL 0x14cfb60.
+[specials.evt_DefaultEmitterConfig]
+impl = "unsigned char evt_DefaultEmitterConfig[0xa4] = {0};"
+# d3_ZeroVec4: float[4] 16 bytes at GOLDTL 0x662d70.
+[specials.d3_ZeroVec4]
+impl = "float d3_ZeroVec4[4] = {0};"
+# d2_TutorialSampleBanks: int[6] 24 bytes at GOLDTL 0x7749f8.
+[specials.d2_TutorialSampleBanks]
+impl = "int d2_TutorialSampleBanks[6] = {0};"
+# cm_CrimeRecords: 512 records x 0x2d = 23040 bytes at GOLDTL 0x9a3800.
+[specials.cm_CrimeRecords]
+impl = "unsigned char cm_CrimeRecords[512 * 0x2d] = {0};"
