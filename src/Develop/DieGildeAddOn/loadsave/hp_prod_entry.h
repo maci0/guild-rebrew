@@ -12,4 +12,6 @@ typedef struct HP_PROD_ENTRY {
 } HP_PROD_ENTRY;
 /* SIZE 0x4c */
 
+extern HP_PROD_ENTRY* hp_ProdEntryList;
+
 #endif

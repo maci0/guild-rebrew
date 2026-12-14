@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
-extern HP_PROD_ENTRY* hp_ProdEntryList;
 extern char s_6ab408[];
 
 void ls_FreeList774a78(void);
