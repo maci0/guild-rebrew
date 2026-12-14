@@ -3,6 +3,8 @@
 #include <string.h>
 #pragma intrinsic(strlen, strcpy, strcat)
 
+/* ADDRESS: GOLD 0x004c5690 */
+/* ADDRESS: GOLDTL 0x004c6150 */
 /* ADDRESS: GOLDDE 0x004b3a10 */
 void cm_SendSwapEntityModel(int entityId, char* modelName)
 {

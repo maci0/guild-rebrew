@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
+/* ADDRESS: GOLD 0x004c3eb0 */
+/* ADDRESS: GOLDTL 0x004c4820 */
 /* ADDRESS: GOLDDE 0x004b2230 */
 int cm_AppendDesireDelta(unsigned char kind, int value)
 {
