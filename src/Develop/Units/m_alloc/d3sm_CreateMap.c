@@ -8,6 +8,7 @@ extern char str_d3_sm_CreateEntries[20];
 
 void d3sm_Rebuild(char*, int);
 
+/* ADDRESS: GOLDTL 0x0045b700 */
 /* ADDRESS: GOLDDE 0x004507c0 */
 char* d3sm_CreateMap(int a1, int n, int a3)
 {

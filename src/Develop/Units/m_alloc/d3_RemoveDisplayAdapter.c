@@ -5,6 +5,7 @@
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 
+/* ADDRESS: GOLDTL 0x0041a2c0 */
 /* ADDRESS: GOLDDE 0x00418000 */
 void d3_RemoveDisplayAdapter(int idx)
 {

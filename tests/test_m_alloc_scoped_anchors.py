@@ -40,6 +40,45 @@ EXPECTED = {
             ("GOLDDE", "0x004171c0"),
         ]
     },
+    "d3_RemoveDisplayAdapter.c": {
+        "d3_RemoveDisplayAdapter": [
+            ("GOLDTL", "0x0041a2c0"),
+            ("GOLDDE", "0x00418000"),
+        ]
+    },
+    "d3_SetSnowEffectOptions.c": {
+        "d3_SetSnowEffectOptions": [
+            ("GOLDTL", "0x00416300"),
+            ("GOLDDE", "0x00414700"),
+        ]
+    },
+    "d3e_RegisterSceneEvent.c": {
+        "d3e_RegisterSceneEvent": [
+            ("GOLD", "0x0043e820"),
+            ("GOLDTL", "0x0043b660"),
+            ("GOLDDE", "0x00434410"),
+        ]
+    },
+    "d3sm_CreateMap.c": {
+        "d3sm_CreateMap": [
+            ("GOLDTL", "0x0045b700"),
+            ("GOLDDE", "0x004507c0"),
+        ]
+    },
+    "d3snd_StopTrackedVoices.c": {
+        "d3snd_StopTrackedVoices": [
+            ("GOLD", "0x004c01b0"),
+            ("GOLDTL", "0x004c09b0"),
+            ("GOLDDE", "0x004ae530"),
+        ]
+    },
+    "evt_AllocVariable.c": {
+        "evt_AllocVariable": [
+            ("GOLD", "0x00428eb0"),
+            ("GOLDTL", "0x00427740"),
+            ("GOLDDE", "0x004221a0"),
+        ]
+    },
     "evt_SetEmitterFlags.c": {
         "evt_SetEmitterFlags": [("GOLD", "0x0040f5d0")],
     },
@@ -53,6 +92,13 @@ EXPECTED = {
         "gm_AllocAmbientAnimals": [
             ("GOLDTL", "0x004bbd20"),
             ("GOLDDE", "0x004a9c70"),
+        ]
+    },
+    "hp_UpdateProdSetting.c": {
+        "hp_UpdateProdSetting": [
+            ("GOLD", "0x005a8500"),
+            ("GOLDTL", "0x005b1980"),
+            ("GOLDDE", "0x00596380"),
         ]
     },
     "hp_LookupProdEntry.c": {
@@ -78,6 +124,13 @@ EXPECTED = {
             ("GOLDTL", "0x005b1e40"),
             ("GOLDDE", "0x00596840"),
         ],
+    },
+    "main_InitRuntime.c": {
+        "main_InitRuntime": [
+            ("GOLD", "0x00531c00"),
+            ("GOLDTL", "0x00538710"),
+            ("GOLDDE", "0x0051ff10"),
+        ]
     },
     "ls_FreeListNodes.c": {
         "ls_FreeListNodes": [

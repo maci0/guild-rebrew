@@ -13,6 +13,8 @@ typedef struct {
 
 unsigned char* hp_LookupProdEntry(char*);
 
+/* ADDRESS: GOLD 0x005a8500 */
+/* ADDRESS: GOLDTL 0x005b1980 */
 /* ADDRESS: GOLDDE 0x00596380 */
 void hp_UpdateProdSetting(int building, Owner* setting)
 {

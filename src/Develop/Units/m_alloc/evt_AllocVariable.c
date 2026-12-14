@@ -5,8 +5,8 @@
 
 extern char str_evt_var[8];
 
-/* ADDRESS: GOLDTL 0x00427740 */
 /* ADDRESS: GOLD 0x00428eb0 */
+/* ADDRESS: GOLDTL 0x00427740 */
 /* ADDRESS: GOLDDE 0x004221a0 */
 int evt_AllocVariable(char* obj, int type, int count)
 {

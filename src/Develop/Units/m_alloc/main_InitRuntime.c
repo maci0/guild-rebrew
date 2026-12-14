@@ -14,6 +14,8 @@ int tr_AllocTraceBuffer(unsigned short count);
 void vfs_init(char*, int);
 void tb_StartTimer(int, int);
 
+/* ADDRESS: GOLD 0x00531c00 */
+/* ADDRESS: GOLDTL 0x00538710 */
 /* ADDRESS: GOLDDE 0x0051ff10 */
 int main_InitRuntime(void)
 {

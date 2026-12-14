@@ -13,6 +13,7 @@ struct TRACKED_VOICE_NODE {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
+/* ADDRESS: GOLD 0x004c01b0 */
 /* ADDRESS: GOLDTL 0x004c09b0 */
 /* ADDRESS: GOLDDE 0x004ae530 */
 void d3snd_StopTrackedVoices(void)
