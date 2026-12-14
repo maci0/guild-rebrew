@@ -147,7 +147,10 @@ int d2_AppendPlaceholderMarkup(int id)
 			memset(*(char**) ((char*) base + 0x1015f7c), 0, 0x80);
 			*(int*) ((char*) base + 0x10162d4) = 0;
 			memset((char*) base + 0x10161d4, 0, 0x100);
-			d2_ClearWindowChildren(*(int*) ((char*) base + 0x1015f40), 0);
+			{
+				extern char d2_Windows[];
+				d2_ClearWindowChildren(*(int*) ((char*) base + (int) d2_Windows), 0);
+			}
 			break;
 		case 'S':
 		case 's':

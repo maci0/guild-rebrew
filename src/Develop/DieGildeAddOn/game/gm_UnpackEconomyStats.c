@@ -50,8 +50,8 @@ int gm_UnpackEconomyStats(char* src)
 				if ((c = e[6]) > 0) {
 					count++;
 					v = e[0xb];
-					i = 0;
 					sum += v * 5;
+					i = 0;
 					for (; i < 5; i++) {
 						v = e[0x7e + i];
 						t = totals[i] + v;

@@ -238,7 +238,10 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 		if (t != 2) {
 			goto next_rec;
 		}
-		cont = gm_QueryEntities(*(int*) (rec + 0x5d), t, 0, 0x2a, 6);
+		{
+			int group_id = *(int*) (rec + 0x5d);
+			cont = gm_QueryEntities(group_id, t, 0, 0x2a, 6);
+		}
 		if (!cont) {
 			goto next_rec;
 		}

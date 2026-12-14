@@ -38,8 +38,8 @@ void d3_FillFlatTriangleRows(int rows)
 			width = ADD32(CEIL16(RIGHT_X), -left);
 			WIDTH = width;
 			if (0 < width) {
-				output = *(unsigned short**) 0xfc2940 + left;
 				color = *(unsigned short*) 0xfe75ac;
+				output = *(unsigned short**) 0xfc2940 + left;
 				i = 0;
 				if (i < width) {
 					do {

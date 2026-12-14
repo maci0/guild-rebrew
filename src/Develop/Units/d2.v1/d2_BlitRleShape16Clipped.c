@@ -315,11 +315,11 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	over = pitch << 1;
-	dst = (unsigned int*) (dstBase + x * 2 + over * curY);
+	mode = ((unsigned char*) shape)[0xd];
 	d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
 	d2_LastDrawnShapeHeight = sh;
 	src = (unsigned int*) ((char*) shape + *(int*) 0x5feee0);
-	mode = ((unsigned char*) shape)[0xd];
+	dst = (unsigned int*) (dstBase + x * 2 + over * curY);
 	if (mode != 0) {
 		if (mode == 1) {
 			goto mode1;

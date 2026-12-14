@@ -30,9 +30,9 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	pitch = d2_RenderSurfaceWidth;
 	adj = pitch - ((unsigned short*) src)[3];
 	*(unsigned int*) 0xf8a118 = ((unsigned short*) src)[5];
-	*(int*) 0x5feee0 = 0x32;
-	dst = (char*) dstBase + x;
 	clipTop = d2_ClipTop - curY;
+	dst = (char*) dstBase + x;
+	*(int*) 0x5feee0 = 0x32;
 	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) (src + ((unsigned short*) src)[0x15] + clipTop * 4);
 		*(unsigned int*) 0xf8a118 -= (unsigned int) clipTop;
