@@ -15,7 +15,6 @@ extern int ai_NextTurnEntityIndex;
 #include "Develop/Units/vfs/vfs.h"
 
 struct VFS_DIR;
-extern struct VFS_DIR* vfs_RootDir;
 
 unsigned int vfs_fwrite(const void* data, int size, int count, void* stream);
 int ls_SaveFiguresAndAnimQueue(unsigned int handle);

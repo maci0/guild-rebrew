@@ -26,8 +26,6 @@ extern unsigned char gm_PlayerCount;
 
 extern char ls_CurrentSaveTitle[];
 extern char ls_SaveSlotIndex;
-typedef struct VFS_DIR VFS_DIR;
-extern VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];
 

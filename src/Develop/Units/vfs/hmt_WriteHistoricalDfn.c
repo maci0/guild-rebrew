@@ -1,5 +1,3 @@
-typedef struct VFS_DIR VFS_DIR;
-extern VFS_DIR* vfs_RootDir;
 
 unsigned int vfs_fwrite(void*, int, int, void*);
 #include "Develop/Units/vfs/vfs.h"

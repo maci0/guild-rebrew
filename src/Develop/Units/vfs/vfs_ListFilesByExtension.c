@@ -25,7 +25,6 @@ typedef struct {
 } FileSlot;
 
 typedef struct VFS_DIR VFS_DIR;
-extern VFS_DIR* vfs_RootDir;
 struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 
 /* ADDRESS: GOLDDE 0x005c0fd0 */

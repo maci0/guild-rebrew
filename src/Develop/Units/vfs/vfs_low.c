@@ -20,7 +20,6 @@ typedef struct {
 } BmpInfoHeader;
 
 extern unsigned int vfs_Crc32Table[];
-extern VFS_DIR* vfs_RootDir;
 extern char vfs_ConfigLineBuffer[];
 
 char* strchr(const char*, int);

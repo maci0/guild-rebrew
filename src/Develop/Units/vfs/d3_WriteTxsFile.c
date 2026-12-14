@@ -6,7 +6,6 @@ typedef struct
 } TXS_TILE_NAME;
 /* SIZE 0x40 */
 
-extern struct VFS_DIR* vfs_RootDir;
 
 char* d3_AppendVfsAssetPath(char* s, char* sub);
 void vfs_WriteInt(void* s, int v);

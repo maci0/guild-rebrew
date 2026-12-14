@@ -14,7 +14,6 @@ typedef struct
 } D3_CAM;
 /* SIZE 0x60 */
 
-extern struct VFS_DIR* vfs_RootDir;
 extern char s_6790b0[];
 #include "Develop/client_types.h"
 extern VECTOR3 d3_SceneLightingVec;

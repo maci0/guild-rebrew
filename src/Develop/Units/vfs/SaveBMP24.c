@@ -1,10 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <windows.h>
 
-typedef struct VFS_DIR VFS_DIR;
-extern VFS_DIR* vfs_RootDir;
 #include "Develop/Units/vfs/vfs.h"
-unsigned int vfs_fwrite(void* data, int size, int count, char* stream);
 
 
 /* Inferred helper name; original operand-homed assembly is documented in

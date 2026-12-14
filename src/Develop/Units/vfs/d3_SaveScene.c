@@ -24,7 +24,6 @@ typedef struct {
 	int x3c8;
 } Cfg;
 
-extern struct VFS_DIR* vfs_RootDir;
 extern int d3_MegaCamera;
 extern VECTOR3 d3_SceneLightingVec;
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -16,7 +16,6 @@ typedef struct {
 	Pal pal[6];
 } Slot;
 
-extern struct VFS_DIR* vfs_RootDir;
 extern VECTOR3 d3_SceneLightingVec;
 extern char d3_CurrentLightingPreset[];
 

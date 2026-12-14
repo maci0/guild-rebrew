@@ -3,7 +3,6 @@
 #include <string.h>
 
 struct VFS_DIR;
-extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern int vfs_ReadData(char* buf, int size, int count, char* stream);

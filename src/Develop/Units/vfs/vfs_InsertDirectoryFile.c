@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <string.h>
 extern char vfs_ItemPool[4];
-extern void* vfs_RootDir;
 
 typedef struct VFS_FILE {
 	char* name;
