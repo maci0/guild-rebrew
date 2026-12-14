@@ -880087,11 +880087,12 @@ file = "src/Develop/DieGildeAddOn/auxillary/init_SetPflanzenMap.c"
 name = "init_SetPflanzenMap"
 symbol = "_init_SetPflanzenMap"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-14T14:53:48+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "final pos[2] block scheduling differs: call-arg pushes hoisted before fild/fadd/fstp; folded add edx,dword ptr [eax+0x10] vs native mov+add; 544 vs 546 bytes. Comma form was 564. Plain iv forms all shift pushes early. GOLDDE twin same delta."
 similarity = 92.957746
+blocker_delta = 2
 
 ["GOLDTL.0x004bcf20".verification]
 source_hash = "d4ace74a9d5bbf9c6df0d829a5ea6dd96d712ffce9ea45dce86027ae0016f336"
@@ -943617,8 +943618,10 @@ symbol = "_init_SetPflanzenMap"
 size = 546
 status = "SIZE_MISMATCH"
 similarity = 92.957746
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-14T14:54:34+00:00"
+blocker = "final pos[2] block scheduling differs: call-arg pushes hoisted before fild/fadd/fstp; 544 vs 546 bytes, same as GOLDTL twin. Comma form was 564."
+blocker_delta = 2
 
 ["GOLDDE.0x004aada0".verification]
 source_hash = "d4ace74a9d5bbf9c6df0d829a5ea6dd96d712ffce9ea45dce86027ae0016f336"
