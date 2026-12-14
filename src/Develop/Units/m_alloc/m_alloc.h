@@ -116,7 +116,7 @@ int shp_Convert24To16(char* raw);
 int shp_Convert8To16(char* raw);
 char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7);
 void snd_ReleaseAllSampleBanks(void);
-extern char str_ch_Create_Character[];
+extern char str_ch_Create_Character[20];
 int tr_AllocTraceBuffer(unsigned short count);
 void tr_FreeStartupBuffer(void);
 int vfs_EvictOldestCacheEntry(void);

@@ -5471,10 +5471,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/m_alloc/ch_AllocateCharacterSlot.c"
 name = "str_ch_Create_Character"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[20]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-14T18:14:20+00:00"
+size = 20
 
 ["GOLDTL.0x0067536c".verification]
 status = "DISPLACED"
