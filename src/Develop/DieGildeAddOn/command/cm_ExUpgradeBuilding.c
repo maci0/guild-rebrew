@@ -57,6 +57,7 @@ char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(int);
 void gm_ObjectsAvailble(int);
+char* __strupr(char*);
 
 /* Inferred command name; Gold additionally inflates and relights the replacement object. */
 /* Raw addresses per edition; GOLD values from the pushes in its native body. */
@@ -104,7 +105,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	}
 	*(int*)name = str_gb_prefix;
 	strcat(name, &((BUILDING_UPGRADE_PROTO*)lpGebaeudePROT)[upgradeBuilding->type.u8].name);
-	_strupr(name + 2);
+	__strupr(name + 2); /* LIBC __strupr (GOLD 0x5eaad6), not _strupr */
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {

@@ -204278,18 +204278,18 @@ name = "d2_StartScreenFade"
 similarity = 93.75
 
 ["GOLDTL.0x004730c0".verification]
-source_hash = "24e53b08f719754f85aaafcccc5df8aff978315635fb56a94ef82161998d8f8c"
+source_hash = "1e29825a7f6dbd260a5cbec7eb6910a514149006903bc2903fa7bc03f4cb5a31"
 reference_hash = "323220e9a9dc7ae1c283916be3e896f5ef809a405e9760739b6d5ca00d5e1069"
 reference_size = "137"
-headers_hash = "efa6cced35158e2100951b09e0dc51500631912c07b66323e605e938713140ac"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "96d848c5245ad5473a123e91acd79bb62fb38e1879bc8559fe9e25556922f3a0"
+compiler_hash = "a4222ec8e49a1f9b95fe2dcfc5a08770254af80d69712794cd2f9c1df8d2f4e6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4730c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b68c35c73360e32cf5f2301022bf4d48a4692f9daf16c34c3b8014523fb0e680"
+input_hash = "9d7f0feea47b036b856ad8c65edd42f80485f2c356cc2a2d4f88e065715886e9"
 aligned_pairs = 45
 target_instructions = 48
 candidate_instructions = 48
@@ -204297,7 +204297,7 @@ hunks = 3
 similarity = 93.75
 writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:24+00:00"
+measured_at = "2026-12-15T01:16:18+00:00"
 
 ["GOLDTL.0x00473150"]
 size = 62
