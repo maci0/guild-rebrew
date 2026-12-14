@@ -7,5 +7,5 @@ void cm_RequestSendGameHeader(int totalBytes)
 
 	buf[0] = 8;
 	*(int*) (buf + 0x10) = totalBytes;
-	cm_EnqueueClientPacket((struct pkt99*) buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

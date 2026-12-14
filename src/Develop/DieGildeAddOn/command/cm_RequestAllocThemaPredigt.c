@@ -16,5 +16,5 @@ int cm_RequestAllocThemaPredigt(int ownerId, int topic, THEMA_PREDIGT_EXTRA extr
 	buf[0] = cmdt_ALLOC_THEMA_PREDIGT;
 	buf[0x1e] = extra.c;
 	*(int*) (buf + 0x14) = ownerId;
-	return cm_EnqueueClientPacket((struct pkt99*) buf);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

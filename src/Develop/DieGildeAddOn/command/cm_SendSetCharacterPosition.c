@@ -25,5 +25,5 @@ void cm_SendSetCharacterPosition(
 	if (secondPosition != 0) {
 		*(CM_CHARACTER_POSITION_VEC3*) (buf + 0x24) = *secondPosition;
 	}
-	cm_EnqueueClientPacket((struct pkt99*) buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
