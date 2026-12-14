@@ -6,6 +6,8 @@
 #include "Develop/Units/d2.v1/d2_capacity.h"
 #include "Develop/Units/d2.v1/d2_surface.h"
 
+/* Shared 0x54 file-table record; other TUs reach the same fields through
+ * their local views, so the member offsets here must not drift. */
 typedef struct VfsEntry {
 	char name[0x30];
 	int offset;
@@ -15,8 +17,10 @@ typedef struct VfsEntry {
 	int refs;
 	int flags;
 	int stamp;
-	char pad[8];
+	int link;
+	int pad;
 } VfsEntry;
+/* SIZE 0x54 */
 
 extern int d2_ResourceCount;
 extern int d2_ResourceCacheBytes;
