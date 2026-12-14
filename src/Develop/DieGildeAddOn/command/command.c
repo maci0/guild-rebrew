@@ -44,9 +44,6 @@ short* gm_ResolveParentEntity(short*);
 void* gm_AddObjekt(int, unsigned int, int);
 
 
-extern int rand(void);
-
-
 char* strncpy(char*, const char*, unsigned int);
 
 #ifdef __clang__
@@ -75,8 +72,9 @@ int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
 
+/* gm_QueryEntitySum keeps its (int, unsigned char) form here by design;
+ * see command_internal.h. LogMessageInternal comes from error.h. */
 extern int gm_QueryEntitySum(int, unsigned char);
-extern void LogMessageInternal(char*, unsigned int, char*, int);
 
 
 extern int gm_eval_SlotVoll(char*, int, int);
@@ -4235,7 +4233,6 @@ typedef struct {
 	unsigned short hour;
 } Stamp;
 #pragma pack()
-extern int hst_DueHistoryScrollActive, gm_ActiveMissionEntityId, main_ExitGameLoopFlag;
 void gm_AdvanceGameClock(void);
 int tb_IsCallbackPaused(void* fn);
 int tb_SetCallbackPaused(void* fn, int flag);
@@ -4647,9 +4644,8 @@ int cm_ExAllocCutscene(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char cm_IncomingPacketData[];
-extern unsigned char gm_ClientModeFlags;
-extern int nt_ClientSocket;
 int cut_NextCutsceneId = 1;
 char* cut_AllocCutscene(void* src);
 
@@ -4658,7 +4654,6 @@ char* cut_AllocCutscene(void* src);
 /* ADDRESS: GOLD 0x004c9280 */
 int cm_ExAllocCutscene(int* obj, char* result)
 {
-    extern unsigned short gm_LocalPlayerSlot;
 #if defined(REBREW_GOLDDE)
 #define cm_IncomingPacketData ((unsigned char*) 0xa94f00)
 #define nt_ClientSocket (*(int*) 0x1470ba0)
@@ -4901,7 +4896,7 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 #endif
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char cm_LastObjectId[];
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDTL 0x004ca2e0 */
 /* ADDRESS: GOLD 0x004c9740 */
@@ -5140,9 +5135,8 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
  * contents, and removes it from the game world. */
 
 #ifndef REBREW_SERVER
-extern int d3_CurrentContextIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_SelectedBuilding;
-extern int d3_SceneCellTree;
 void sv_ResetSelectionState(void);
 unsigned short* gm_QueryEntities(int, int, ...);
 void gm_RemoveClientEntityLink(char*);
@@ -6222,7 +6216,6 @@ int cm_DispatchMoveSlot(void* cmd, char* result_buf)
 /* Execution handler: allocates a graveyard worker entity by
  * delegating to gv_ExAllocGraveyardWorker. */
 
-extern int gm_NextEntityId;
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000f140 */
 int cm_ExAllocGraveyardWorker(int cmd, char* result)
