@@ -40024,3 +40024,5 @@ Wave 42 arrived during review. Kept its symbol names and render-device error tex
 Gold needed 13 comparison bindings for Wave 42's input state and string names. Used the existing Gold data addresses so the link retains the new names.
 
 GoldTL likewise required four bindings for the newly named city-dialog strings. Kept the names and used the recorded native addresses.
+
+Recovered 39 source files with 74 improved function-target measurements and no measured declines in the selected files. Both English clients linked, the English server remained byte-identical, and Rebrew verified the English targets without compile errors. Strict lint and 273 tests passed. The checkpoint found no stored verdict falls or new findings. Inherited failures fell from 104 to 96, with four rows unmeasured. Refreshed the coverage graphics.
