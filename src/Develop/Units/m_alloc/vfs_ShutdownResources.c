@@ -21,9 +21,7 @@ typedef struct VfsEntry {
 extern int d2_ResourceCount;
 extern int d2_ResourceCacheBytes;
 extern volatile int gm_GameTicks;
-extern char d2_WindowActiveView[];
 extern char g_102ce50[];
-extern char* d2_FileObjTable;
 extern char* d2_CurrentFontBank;
 extern char* d2_BlackTexture;
 extern void** d2_ZOrderStack;
@@ -37,24 +35,10 @@ extern int d3_LastReleaseRefCount;
 
 void d2_FreeAnimTrackList(void* p);
 
-#ifndef REBREW_GOLD
-extern int d2_ScreenSurface;
-#endif
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
-
-void d2_FreeAllSprites(void);
 void d2_CloseWindow(int a1);
-void d2_FreeAnimTrackList(void* p);
 void d2_ReleaseSurface(void* o);
-void vfs_ResourceShutdownNoop(void);
-void d2_ReleaseRenderToSurface(void);
 #if defined(REBREW_GOLD)
-void d2_ClearOverlaySprites(void);
-void d2_DestroyGuiElement(int id);
 void d2_DestroySurface(void* o);
-void d2_FreeSpriteRemapLut(void);
 void d3_ReleaseSceneResource(void* a1);
 #endif
 
