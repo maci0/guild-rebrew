@@ -13,10 +13,8 @@ typedef struct {
 extern char txt_ResourceOutputDir[];
 extern char txt_TextSourceDir[];
 extern char txt_HeaderFileName[];
-extern char g_13350d0[];
 extern char txt_TextRecords[][0x50];
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern int g_14b731c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 extern int txt_LabelCount;
@@ -38,12 +36,12 @@ char* strncat(char* dst, char* src, int n);
 #define txt_ResourceOutputDir ((char*) 0xfe7c40)
 #define txt_TextSourceDir ((char*) 0xfe7d40)
 #define txt_HeaderFileName ((char*) 0x12c9e80)
-#define g_13350d0 ((char*) 0x12c9f50)
+#define txt_LabelNameTail ((char*) 0x12c9f50)
 #define txt_TextRecords ((char (*)[0x50]) 0xfe7e40)
 #define txt_LabelNames ((char (*)[0x50]) 0x1161e80)
 #define txt_FullLabelNames ((char (*)[0x50]) 0x12c9fa0)
 #define txt_LabelEntryIndices ((int*) 0x144c1e0)
-#define g_14b731c ((int*) 0x144c1dc)
+#define txt_FullLabelNameTail ((int*) 0x144c1dc)
 #define txt_LabelDepths ((unsigned char*) 0x14359c0)
 #define txt_LabelCount (*(int*) 0x6333bc)
 #define txt_TextBufferSize (*(int*) 0x6333c4)

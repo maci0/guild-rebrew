@@ -11,7 +11,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern char ls_SaveSlotIndex;
 extern char gm_DifficultyLevel[];
 extern char ls_CurrentSaveTitle[];
-extern char g_7f3ac4[];
+extern char ls_NetSavePeerChecksums[];
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
@@ -189,8 +189,8 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 		v22 = neg;
 	}
 	vfs_fwrite(&v22, 4, 1, outputStream);
-	p = g_7f3ac4;
-	while ((int) p < (int) (g_7f3ac4 + 0x40)) {
+	p = ls_NetSavePeerChecksums + 4;
+	while ((int) p < (int) (ls_NetSavePeerChecksums + 0x44)) {
 		vfs_fwrite(p, 4, 1, outputStream);
 		p += 8;
 	}

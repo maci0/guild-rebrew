@@ -3,7 +3,6 @@
 #include <stdio.h>
 extern char* txt_TextBuffer;
 #include "Develop/Units/vfs/vfs.h"
-extern int g_14b731c[];
 #include "Develop/Units/vfs/txt_text_entries.h"
 
 #include <string.h>
@@ -122,7 +121,7 @@ int txt_ParseTextVariants(char* text, int index)
 		txt_TextBufferSize = txt_TextBufferSize + strlen(v21[i]);
 	}
 	txt_EntryVariantKinds[txt_EntryCount] = kind;
-	sprintf(txt_TextRecords[txt_EntryCount], "%s+%i", txt_FullLabelNames[index - 1], txt_EntryCount - g_14b731c[index]);
+	sprintf(txt_TextRecords[txt_EntryCount], "%s+%i", txt_FullLabelNames[index - 1], txt_EntryCount - ((int*) ((char*) txt_FullLabelNames + 1142972))[index]);
 	txt_TextBufferSize = txt_TextBufferSize + 1;
 	txt_EntryCount = txt_EntryCount + 1;
 	return 1;

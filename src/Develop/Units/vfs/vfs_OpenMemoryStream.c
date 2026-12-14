@@ -1,4 +1,5 @@
 #include <stdio.h>
+extern char vfs_StreamPool[];
 
 int toupper(int);
 int inflateInit2_(void*, int, const char*, int);
@@ -7,8 +8,7 @@ unsigned int crc32(unsigned int, const unsigned char*, unsigned int);
 /* Native Gold memory-stream pool, counter and helper entries. */
 #define VFS_CLIENT_GZIP_MAGIC_1F 0x5f9004
 #define VFS_CLIENT_GZIP_MAGIC_8B 0x5f9008
-#define vfs_StreamPool ((void *)0x633404)
-#define vfs_OpenStreamCount (*(int *)0x63340c)
+extern int vfs_OpenStreamCount;
 void* m_PoolAlloc(void*, int, int);
 void m_pool_free(void*, void*);
 

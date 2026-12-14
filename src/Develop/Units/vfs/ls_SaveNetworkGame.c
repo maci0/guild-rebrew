@@ -21,7 +21,6 @@ typedef struct {
 } Hello;
 
 extern Peer ls_NetSavePeerChecksums[8];
-extern char* g_14ac60c;
 extern unsigned char gm_PlayerCount;
 
 extern char ls_CurrentSaveTitle[];
@@ -55,7 +54,7 @@ void ls_SaveNetworkGame(char* name, char* title)
 		ls_NetSavePeerChecksums[i].id = -1;
 	}
 	if (gm_ClientModeFlags & 4) {
-		cm_SaveGameAndWait(main_LoopFlags, g_14ac60c);
+		cm_SaveGameAndWait(main_LoopFlags, txt_TextEntries[7355]);
 		gm_PlayerCount = 0;
 		for (i = 0; i < 768; i++) {
 			if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7)) {
@@ -91,7 +90,7 @@ void ls_SaveNetworkGame(char* name, char* title)
 			}
 			cm_StepCommandQueue();
 		}
-		cm_SaveGameAndWait(main_LoopFlags, g_14ac60c);
+		cm_SaveGameAndWait(main_LoopFlags, txt_TextEntries[7355]);
 		sprintf(path, "Gamedata\\network\\%s.SRV", name);
 		ls_SaveGame(path, title, 6);
 		sprintf(path, "Gamedata\\network\\%s.SAV", name);

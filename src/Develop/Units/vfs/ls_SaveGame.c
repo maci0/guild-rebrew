@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern char g_773d70[];
+extern int g_citizen_count;
 extern char ls_CurrentSaveTitle[];
 extern int gm_NextEntityId;
 extern int he_NextEventSerial;
 extern char gm_GameTime[];
 extern char gm_ActiveTownIndex[];
 extern char gm_CityEntity[];
-extern int g_773d68;
+extern int gm_DynastySequenceCounter;
 extern int gm_CurrentHumanFamilyCount;
 extern int g_773d7c;
 extern int ai_NextTurnEntityIndex;
@@ -48,9 +48,9 @@ int ls_SaveGame(char* name, char* slot, int flags)
 	vfs_fwrite((void*) &gm_GameTime, 0xe, 1, stream);
 	vfs_fwrite((void*) &gm_ActiveTownIndex, 1, 1, stream);
 	vfs_fwrite(*(char**) &gm_CityEntity + 4, 4, 1, stream);
-	vfs_fwrite((void*) &g_773d68, 4, 1, stream);
+	vfs_fwrite((void*) &gm_DynastySequenceCounter, 4, 1, stream);
 	vfs_fwrite((void*) &gm_CurrentHumanFamilyCount, 4, 1, stream);
-	vfs_fwrite((void*) &g_773d70, 4, 1, stream);
+	vfs_fwrite((void*) &g_citizen_count, 4, 1, stream);
 	vfs_fwrite((void*) &g_773d7c, 4, 1, stream);
 	vfs_fwrite((void*) &ai_NextTurnEntityIndex, 0x18, 1, stream);
 	vfs_fwrite((void*) &cut_NextCutsceneId, 4, 1, stream);

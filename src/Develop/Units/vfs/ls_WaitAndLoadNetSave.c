@@ -16,7 +16,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern pos14_7f4c00 gm_SyncGameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
-extern int g_773d68;
+extern int gm_DynastySequenceCounter;
 extern int gm_CurrentHumanFamilyCount;
 extern int gm_EntityCount;
 extern int g_773d7c;
@@ -66,7 +66,7 @@ int ls_WaitAndLoadNetSave(void)
 	    || ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&g_773d68, 4, 1, f) == 0
+	    || ls_ReadVfsDataChecked(&gm_DynastySequenceCounter, 4, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, f) == 0) {
 		CloseVfsStream(f);
