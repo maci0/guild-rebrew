@@ -18,8 +18,6 @@ extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
 
 
-
-
 /* Loads the 0x99-byte node pool at 0x9bade0 and the parallel cell table at
  * 0xfb5760 from a save stream, turning the stored link indices back into
  * absolute addresses. */
