@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 typedef struct
 {
@@ -14,5 +15,5 @@ void cm_SendRandomEventState(SCHEDULER_STATE_CMD* body)
 
 	buf[0] = cmdt_COND_WRITE2;
 	*(SCHEDULER_STATE_CMD*) (buf + 0x10) = *body;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

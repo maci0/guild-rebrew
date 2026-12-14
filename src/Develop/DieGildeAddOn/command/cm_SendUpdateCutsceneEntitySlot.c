@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b3fc0 */
 void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload)
@@ -15,5 +16,5 @@ void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload)
 	*(int*) (buf + 0x10) = slotId;
 	*(int*) (buf + 0x40) = cut_ActiveCutscene != 0 ? *cut_ActiveCutscene : -1;
 	memcpy(buf + 0x14, payload, 0x2c);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

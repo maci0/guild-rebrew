@@ -1,4 +1,5 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLDDE 0x004b4080 */
 void cm_RequestReduceLifespan(int entityId, int amount, int flag)
@@ -9,5 +10,5 @@ void cm_RequestReduceLifespan(int entityId, int amount, int flag)
 	*(int*) (buf + 0x10) = entityId;
 	*(int*) (buf + 0x14) = amount;
 	*(int*) (buf + 0x18) = flag;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
