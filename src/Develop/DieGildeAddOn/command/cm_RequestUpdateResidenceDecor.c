@@ -1,6 +1,4 @@
 
-
-
 void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLD 0x004c5870 */
