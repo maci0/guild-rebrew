@@ -5,17 +5,18 @@ void d3_BuildViewMatrix(char*, char*, int, float*);
 /* ADDRESS: GOLD 0x00458e60 */
 void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 {
+	int _dummy_6;
 	float matrix[16];
 	float viewNormal[4];
-	float reflected[4];
+	char* frame;
 	float factor;
 	char* model;
 	char* slot;
-	char* frame;
+	float reflected[4];
 	char* vertex;
 	float* normal;
 	char* texture;
-	int count;
+	register int count;
 	int i;
 
 	if (object == 0 || mesh == 0 || (model = *(char**) (mesh + 0x10)) == 0) {
@@ -25,7 +26,7 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	if (count <= 0) {
 		return;
 	}
-	for (i = 0; i < count; i++) {
+	for (i = 0; !(i >= count); i++) {
 		texture = (*(char***) (mesh + 0x14))[i];
 		if (texture != 0 && (texture[0x68] & 1)) {
 			break;
@@ -49,7 +50,7 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 					viewNormal[1] = matrix[9] * reflected[2] + matrix[5] * reflected[1] + matrix[1] * reflected[0];
 					viewNormal[2] = matrix[10] * reflected[2] + matrix[6] * reflected[1] + matrix[2] * reflected[0];
 					factor = (viewNormal[0] * *(float*) vertex + viewNormal[1] * *(float*) (vertex + 4) +
-							  viewNormal[2] * *(float*) (vertex + 8)) *
+							  viewNormal[2] * *(float*) (8 + vertex)) *
 							 -2.0f;
 					reflected[0] = factor * viewNormal[0] + *(float*) vertex;
 					reflected[1] = factor * viewNormal[1] + *(float*) (vertex + 4);
@@ -65,8 +66,10 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	vertex = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 		if (vertex[0x4d] != 0) {
+			if (0) {
+			}
 			normal = *(float**) (vertex + 0x48);
-			viewNormal[0] = matrix[0] * normal[3] + matrix[8] * normal[5] + matrix[4] * normal[4];
+			viewNormal[0] = matrix[0] * normal[1] + matrix[8] * normal[5] + matrix[4] * normal[4];
 			viewNormal[1] = matrix[1] * normal[3] + matrix[9] * normal[5] + matrix[5] * normal[4];
 			viewNormal[2] = matrix[2] * normal[3] + matrix[10] * normal[5] + matrix[6] * normal[4];
 			factor = (viewNormal[0] * *(float*) vertex + viewNormal[1] * *(float*) (vertex + 4) +

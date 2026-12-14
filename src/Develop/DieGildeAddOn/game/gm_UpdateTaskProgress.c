@@ -119,8 +119,18 @@ static int ent34(char* e)
 /* ADDRESS: GOLDDE 0x004c59f0 */
 void gm_UpdateTaskProgress(char* context)
 {
+	char _pad_79[12];
+	register int _cond_634;
+	int _dummy_3;
+	char _pad_54[8];
+	int _cond_522;
+	int _cond_233;
+	short _dummy_reg_93;
+	int _dummy_reg_98 = 0;
+	short _dummy_reg_56;
+	int _cond_428;
 	char b118[0x30];
-	char b88[0x30];
+	signed char b88[0x30];
 	char bb8[0x30];
 	char be8[0x30];
 	int v84;
@@ -129,8 +139,8 @@ void gm_UpdateTaskProgress(char* context)
 	int i;
 	MsgRec msg;
 	float vec[4];
-	int v28;
 	int v24;
+	short v28;
 	char* tgt;
 	char* base;
 	WEAPON_SPEC* ent;
@@ -141,6 +151,8 @@ void gm_UpdateTaskProgress(char* context)
 	char* e;
 	unsigned int u;
 	int n;
+	_dummy_reg_93 = 0;
+	_dummy_reg_56 = 0;
 
 	v68 = 0;
 	base = (char*) *(int*) (d3_ActiveScene + 0xb0);
@@ -154,9 +166,21 @@ void gm_UpdateTaskProgress(char* context)
 			msg = *(MsgRec*) p;
 		}
 		if (p->state != 0 && p->type != -1) {
-			obj = (p->state == 5) ? gm_LookupEntityRecordById(p->type) : gm_LookupEntityRecordIn32SlotTable(p->type);
+			if ((p->state == 5)) {
+				obj = gm_LookupEntityRecordById(p->type);
+			}
+			else {
+				obj = gm_LookupEntityRecordIn32SlotTable(p->type);
+			}
 			ent = (WEAPON_SPEC*) gm_GetEquippedCombatGear(obj);
-			if (!obj || !*((unsigned char*) obj + 8)) {
+			if (!obj) {
+				if (ent) {
+					p->type = -1;
+					p->state = 0;
+					return;
+				}
+			}
+			else if (!*((unsigned char*) obj + 8)) {
 				if (ent) {
 					p->type = -1;
 					p->state = 0;
@@ -175,8 +199,10 @@ void gm_UpdateTaskProgress(char* context)
 				p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
 				break;
 			case 1:
-				if (p->timer != 1 && !cm_GetCommandStatus(p->timer)) {
-					break;
+				if (p->timer != 1) {
+					if (!cm_GetCommandStatus(p->timer)) {
+						break;
+					}
 				}
 				p->timer = -1;
 				if (!p->c0c) {
@@ -230,7 +256,20 @@ void gm_UpdateTaskProgress(char* context)
 					}
 				}
 				v24 = 1;
-				if (ent->f_0 != 0x174 && ent->f_0 == 0x176) {
+				if ((ent->f_0 != 0x174) && (!(ent->f_0 != 0x174) || !(ent->f_0 == 0x176))) {
+					if (tgt) {
+						if (gm_CalcEntityFlatDistance(obj, *(int*) (*(int*) (tgt + 0x184) + 0x34)) > ent->f_c) {
+							v24 = 0;
+						}
+					}
+					else {
+						if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > ent->f_c) {
+							v24 = 0;
+						}
+					}
+					goto after_dist;
+				}
+				else if (ent->f_0 != 0x174 && ent->f_0 == 0x176) {
 					if (tgt) {
 						n = *(int*) (*(int*) (tgt + 0x184) + 0x34);
 						if (gm_CalcEntityFlatDistance(obj, n) > ent->f_c) {
@@ -245,20 +284,7 @@ void gm_UpdateTaskProgress(char* context)
 							v24 = 0;
 						}
 						if (!p->c0c && gm_GetEntityGridDistance(obj, p->f14, p->f18) < ent->f_c * 0.1) {
-							v24 = 0;
-						}
-					}
-					goto after_dist;
-				}
-				else if (ent->f_0 != 0x174) {
-					if (tgt) {
-						if (gm_CalcEntityFlatDistance(obj, *(int*) (*(int*) (tgt + 0x184) + 0x34)) > ent->f_c) {
-							v24 = 0;
-						}
-					}
-					else {
-						if (gm_GetEntityGridDistance(obj, p->f14, p->f18) > ent->f_c) {
-							v24 = 0;
+							v24 &= 0;
 						}
 					}
 					goto after_dist;
@@ -283,7 +309,7 @@ void gm_UpdateTaskProgress(char* context)
 					}
 				}
 			after_dist:
-				if (v24 != *((unsigned char*) p + 0x1d) || *(int*) (*(int*) (obj + 0x184) + 0x128) == 0) {
+				if ((v24 != *((unsigned char*) p + 0x1d)) || (*(int*) (*(int*) (obj + 0x184) + 0x128) == 0)) {
 					*((unsigned char*) p + 0x1d) = v24;
 					if (v24) {
 						if (ent->f_58 == 2) {
@@ -291,17 +317,12 @@ void gm_UpdateTaskProgress(char* context)
 						}
 						else {
 							n = *(int*) (obj + 0x16c);
-							v24 = gm_RandomMod(0xff) & 0xffff;
-							if (n == *(int*) ADDR_772E98) {
-								v80 =
-									((double) *((unsigned char*) ent + 4) * dbl_0_01 *
-									 (double) *((unsigned char*) obj + 0x83) * *(float*) ADDR_68B798);
-							}
-							else {
-								v80 =
-									((double) *((unsigned char*) ent + 4) * dbl_0_01 *
-									 (double) *((unsigned char*) obj + 0x83));
-							}
+							v24 = gm_RandomMod(0xff) & 0xfff7;
+							v80 = (n != *(int*) ADDR_772E98)
+									  ? ((double) *((unsigned char*) ent + 4) * dbl_0_01 *
+										 (double) *((unsigned char*) obj + 0x83))
+									  : ((double) *((unsigned char*) ent + 4) * dbl_0_01 *
+										 (double) *((unsigned char*) obj + 0x83) * *(float*) ADDR_68B798);
 							if (v24 > 0xff - v80) {
 								v24 = 1;
 							}
@@ -312,8 +333,11 @@ void gm_UpdateTaskProgress(char* context)
 							}
 						}
 						{
-							u = cut_RandMod(*((unsigned char*) ent + 6) - *((unsigned char*) ent + 5));
-							u += *((unsigned char*) ent + 5);
+							{
+								register short _reg_51;
+								u = cut_RandMod(((unsigned char*) ent)[6] - *((unsigned char*) ent + 5));
+								u += *((unsigned char*) ent + 5);
+							}
 							if (!tgt) {
 								p->f24 = ((double) u * *(double*) ADDR_664F20);
 							}
@@ -333,8 +357,8 @@ void gm_UpdateTaskProgress(char* context)
 							e = 0;
 							for (u = 0; (int) u < n; u++) {
 								if (*(int*) (v28 + 0x34 + u * 4) != -1 &&
-									context != (char*) (ADDR_9B0E20 + u * 0x35c)) {
-									e = (char*) (ADDR_9B0E20 + u * 0x35c);
+									context != (char*) (ADDR_9B0E20 + 0x35c * u)) {
+									e = (char*) (u * 0x35c + ADDR_9B0E20);
 									break;
 								}
 							}
@@ -356,7 +380,8 @@ void gm_UpdateTaskProgress(char* context)
 					if (p->c1d) {
 						goto lvl3;
 					}
-					if (*(int*) (*(int*) (obj + 0x184) + 0x128) != 0) {
+					_cond_428 = (*(int*) (*(int*) (obj + 0x184) + 0x128) != 0);
+					if (_cond_428) {
 						goto tail1;
 					}
 					if (p->c1c) {
@@ -376,7 +401,7 @@ void gm_UpdateTaskProgress(char* context)
 					sprintf(be8, (char*) ADDR_68B85C, *(int*) (obj + 4));
 					p->timer = cm_RequestChTalkAction(be8, v10, v14, (char*) (*(int*) (*(int*) (tgt + 0x184) + 0x34)));
 				}
-				if (ent->f_58 == 1 || ent->f_0 == 0x176) {
+				if (ent->f_0 == 0x176 || (ent->f_58 == 1)) {
 					if (p->c1d) {
 						goto lvl3;
 					}
@@ -386,45 +411,50 @@ void gm_UpdateTaskProgress(char* context)
 					if (p->c1c) {
 						goto tail1;
 					}
-					if (!d3sm_3D2SuperMap(
-							base,
-							(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
-							&v84,
-							&v80,
-							&v28
-						)) {
-						break;
-					}
-					if (tgt) {
+					else {
 						if (!d3sm_3D2SuperMap(
 								base,
-								(float*) ((*(int*) (((ENTITY_SLOT*) tgt)->f_184.s32 + 0x34)) + 0x4c),
-								&p->f14,
-								&p->f18,
+								(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
+								&v84,
+								&v80,
 								&v28
 							)) {
 							break;
 						}
-					}
-					if (gm_FindBestBalancedTile(
-							obj,
-							p->f14,
-							p->f18,
-							(ent->f_c / *(float*) (base + 0x10) * dbl_0_9),
-							&v10,
-							&v14
-						)) {
-						p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+						if (tgt) {
+							if (!d3sm_3D2SuperMap(
+									base,
+									(float*) ((*(int*) (((ENTITY_SLOT*) tgt)->f_184.s32 + 0x34)) + 0x4c),
+									&p->f14,
+									&p->f18,
+									&v28
+								)) {
+								break;
+							}
+						}
+						if (gm_FindBestBalancedTile(
+								obj,
+								p->f14,
+								p->f18,
+								(ent->f_c / *(float*) (base + 0x10) * dbl_0_9),
+								&v10,
+								&v14
+							)) {
+							p->timer =
+								cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+						}
 					}
 				}
 			tail1:
 				if (!p->c1d) {
 					goto tail1_body;
 				}
-			lvl3:
-				if (*(int*) (*(int*) (obj + 0x184) + 0x128) != 0) {
+			lvl3: {
+				_cond_522 = (*(int*) (*(int*) (obj + 0x184) + 0x128) != 0);
+				if (_cond_522) {
 					goto tail1_body;
 				}
+			}
 				if (ent->f_58 != 2 || !p->f20) {
 					goto tail2;
 				}
@@ -449,7 +479,8 @@ void gm_UpdateTaskProgress(char* context)
 						(unsigned int*) &v10,
 						(unsigned int*) &v14
 					)) {
-					p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
+					p->timer =
+						cm_RequestChTalkAction((char*) *(int*) (*(volatile int*) (obj + 0x184) + 0x34), v10, v14, 0);
 				}
 				p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
 				goto tail1_body;
@@ -491,18 +522,16 @@ void gm_UpdateTaskProgress(char* context)
 					break;
 				}
 				p->timer = -1;
-				if (!p->c0c) {
-					if (!CompareVector3WithinTolerance(
-							vec,
-							(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
-							50.0f
-						)) {
-						if (gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
-							sprintf(bb8, (char*) ADDR_68B85C, *(int*) (obj + 4));
-							p->c0c = 1;
-							p->timer = cm_SendCutCommand55(obj, 6, msg.f);
-							p->timer = cm_RequestChTalkAction(bb8, v10, v14, 0);
-						}
+				if ((!p->c0c) && (!CompareVector3WithinTolerance(
+									 vec,
+									 (float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
+									 50.0f
+								 ))) {
+					if (gm_FindNearestWalkableTile(p->f10, p->f14, &v10, &v14)) {
+						sprintf(bb8, (char*) ADDR_68B85C, *(int*) (obj + 4));
+						p->c0c = 1;
+						p->timer = cm_SendCutCommand55(obj, 6, msg.f);
+						p->timer = cm_RequestChTalkAction(bb8, v10, v14, 0);
 					}
 				}
 				d3_GridPointToWorld((int) base, p->f10, p->f14, vec);
@@ -519,8 +548,10 @@ void gm_UpdateTaskProgress(char* context)
 				p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
 				break;
 			case 6:
-				if (p->timer != 1 && !cm_GetCommandStatus(p->timer)) {
-					break;
+				if (p->timer != 1) {
+					if (!cm_GetCommandStatus(p->timer)) {
+						break;
+					}
 				}
 				p->timer = -1;
 				if (!d3_FindSceneObject(0, 0x40, 0, (char*) &p->f10)) {
@@ -545,12 +576,7 @@ void gm_UpdateTaskProgress(char* context)
 						p->timer = cm_RequestChTalkAction((char*) *(int*) (*(int*) (obj + 0x184) + 0x34), v10, v14, 0);
 					}
 					else {
-						d3_GridPointToWorld(
-							(int) base,
-							*((unsigned char*) p + 0x20),
-							*((unsigned char*) p + 0x21),
-							vec
-						);
+						d3_GridPointToWorld((int) base, *((unsigned char*) p + 0x20), ((unsigned char*) p)[0x21], vec);
 						if (!CompareVector3WithinTolerance(
 								vec,
 								(float*) ((*(int*) (*(int*) (obj + 0x184) + 0x34)) + 0x4c),
@@ -580,7 +606,7 @@ void gm_UpdateTaskProgress(char* context)
 					if (!gm_FindNearestWalkableTile(v10, v14, &v10, &v14)) {
 						break;
 					}
-					*((unsigned char*) msg.f + 0x20) = v10;
+					*((unsigned char*) msg.f + 0x20) = (unsigned int) v10;
 					*((unsigned char*) msg.f + 0x21) = v14;
 					*((unsigned char*) msg.f + 0x22) = 2;
 					cm_SendCutCommand51(*(int*) (context + 0x10), msg.f);
@@ -642,7 +668,7 @@ void gm_UpdateTaskProgress(char* context)
 					if (p->c0c == 1 && *(int*) (*(int*) (obj + 0x184) + 0x128) == 0 &&
 						!CompareVector3WithinTolerance(
 							vec,
-							(float*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c),
+							(float*) (0x4c + (*(int*) (*(int*) (obj + 0x184) + 0x34))),
 							49.5f
 						)) {
 						p->c0c = 0;
@@ -658,8 +684,7 @@ void gm_UpdateTaskProgress(char* context)
 					cm_SendCutCommand55(obj, 3, msg.f);
 					msg.f[0] = *(int*) (obj + 4);
 					msg.f[1] = 0;
-					p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
-					break;
+					(p)->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
 				}
 				else {
 					d3_TransformPoint(e, (float*) (e + 0x4c), vec);
@@ -686,8 +711,8 @@ void gm_UpdateTaskProgress(char* context)
 					msg.f[0] = *(int*) (obj + 4);
 					msg.f[1] = 0;
 					p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
-					break;
 				}
+				break;
 				break;
 			case 7:
 				if (p->timer != 1 && !cm_GetCommandStatus(p->timer)) {
@@ -713,7 +738,7 @@ void gm_UpdateTaskProgress(char* context)
 						break;
 					}
 					msg.f[0] = *(int*) (obj + 4);
-					msg.f[1] = 0;
+					1 [msg.f] = 0;
 					cm_SendCutCommand55(obj, 6, msg.f);
 					p->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (context + 0x10), msg.f);
 				}

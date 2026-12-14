@@ -145,7 +145,6 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 {
 	unsigned char* volatile clear[1];
 	int saved;
-	unsigned int blend;
 	int usable;
 	int v;
 	int size;
@@ -153,12 +152,13 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	int one;
 	int two;
 
-	size = 0x2c;
-	clear[0] = device + 0x30c;
 	old = device[0x30d];
 	saved = (old >> 2) & 1;
+	size = 0x2c;
+	clear[0] = device + 0x30c;
 	memset(clear[0], 0, size);
 	device[0x30d] = (old & ~4) | (saved << 2);
+	one = 1;
 
 	if ((*(unsigned int*) (caps + 4) & 0x300) != 0 && (*(unsigned int*) (caps + 4) & 0x40) != 0 &&
 		(caps[0x8c] & 0x82) != 0) {
@@ -167,10 +167,8 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	else {
 		usable = 0;
 	}
-	one = 1;
-	device[0x30c] =
-		(device[0x30c] & ~8) | ((((*(unsigned int*) (caps + 4) & 1) != 0 && *(int*) (caps + 0x18) == one)) << 3);
-	two = 2;
+	device[0x30c] ^=
+		(device[0x30c] ^ ((((*(unsigned int*) (caps + 4) & 1) != 0 && *(int*) (caps + 0x18) == one)) << 3)) & 8;
 
 	if ((*(unsigned int*) (caps + 4) & 0x40) != 0) {
 		device[0x30c] = (device[0x30c] & ~0x20) | ((((*(unsigned int*) (caps + 0x6c) >> 15) & 1) ^ 1) << 5);
@@ -184,14 +182,19 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 		device[0x30c] = (device[0x30c] & ~0x80) | (((*(unsigned int*) (caps + 0x6c) & 1)) << 7);
 		device[0x30c] = (device[0x30c] & ~0x40) | ((((*(unsigned int*) (caps + 0x6c) >> 11) & 1)) << 6);
 		v = ((*(unsigned int*) (caps + 0x80) & 0x5000) != 0) ? one : 0;
-		device[0x30c] = (device[0x30c] & ~1) | v;
-		if ((device[0x30c] & 1) == 0) {
-			device[0x30c] =
-				(device[0x30c] & ~two) |
-				((((*(unsigned int*) (caps + 0x80) & 0x2000) != 0 || (*(unsigned int*) (caps + 0x6c) & 0x200) != 0))
-				 << 1);
+		device[0x30c] ^= (device[0x30c] ^ v) & 1;
+		two = 2;
+		if ((device[0x30c] & 1) != 0) {
+			two = 2;
 		}
-		device[0x30d] = (device[0x30d] & ~8) | ((((device[0x30c] & 1) == 0 && (device[0x30c] & two) != 0)) << 3);
+		else {
+			device[0x30c] ^=
+				(device[0x30c] ^
+				 ((((*(unsigned int*) (caps + 0x80) & 0x2000) != 0 || (*(unsigned int*) (caps + 0x6c) & 0x200) != 0))
+				  << 1)) &
+				two;
+		}
+		device[0x30d] ^= (device[0x30d] ^ ((((device[0x30c] & 1) == 0 && (device[0x30c] & two) != 0)) << 3)) & 8;
 		device[0x30d] = (device[0x30d] & ~0x20) | ((((*(unsigned int*) (caps + 0x6c) >> 7) & 1)) << 5);
 	}
 
@@ -224,8 +227,8 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	}
 
 	device[0x30d] = (device[0x30d] & ~1) | ((*(unsigned int*) (caps + 0x6c) >> 5) & 1);
-	v = (*(unsigned short*) (caps + 0xfa) >= two && (caps[0xf4] & 8) != 0 && (device[0x30d] & 4) == 0);
-	device[0x30d] = (device[0x30d] & ~2) | (v << 1);
+	v = (*(unsigned short*) (caps + 0xfa) >= (unsigned short) two && (caps[0xf4] & 8) != 0 && (device[0x30d] & 4) == 0);
+	device[0x30d] ^= (device[0x30d] ^ (v << 1)) & 2;
 
 	*(unsigned int*) (device + 0x310) = *(unsigned int*) (caps + 0xac);
 	*(unsigned int*) (device + 0x314) = *(unsigned int*) (caps + 0xb0);
@@ -240,23 +243,21 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 		*(unsigned int*) (device + 0x31c) = 0x400;
 	}
 
-	blend = *(unsigned int*) (caps + 0x78);
-	/* */
-	if ((blend & 0x20) != 0 && (caps[0x74] & 0x10) != 0) {
+	if ((*(unsigned int*) (caps + 0x78) & 0x20) != 0 && (caps[0x74] & 0x10) != 0) {
 		*(int*) (device + 0x324) = 6;
 		*(int*) (device + 0x328) = 5;
 	}
 	else {
-		if ((blend & 0x20) != 0) {
+		if ((*(unsigned int*) (caps + 0x78) & 0x20) != 0) {
 			*(int*) (device + 0x324) = 6;
 		}
-		else if ((blend & two) != 0 && (caps[0x74] & two) != 0) {
+		else if ((*(unsigned int*) (caps + 0x78) & two) != 0 && (caps[0x74] & two) != 0) {
 			*(int*) (device + 0x324) = two;
 		}
-		else if ((blend & 4) != 0) {
+		else if ((*(unsigned int*) (caps + 0x78) & 4) != 0) {
 			*(int*) (device + 0x324) = one;
 		}
-		else if ((blend & 0x100) != 0) {
+		else if ((*(unsigned int*) (caps + 0x78) & 0x100) != 0) {
 			*(int*) (device + 0x324) = 9;
 		}
 		else {

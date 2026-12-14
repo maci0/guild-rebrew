@@ -12,9 +12,9 @@ int* gm_FindNextQueryItem(void)
 	register char hit;
 	char* p;
 	unsigned short v;
-	int limit;
-	unsigned char flag2;
-	int count;
+	register int limit;
+	register unsigned char flag2;
+	register int count;
 
 	hit = 0;
 	if (!lpObjektePROT) {
@@ -26,10 +26,13 @@ int* gm_FindNextQueryItem(void)
 	}
 	limit = g_773d8c;
 	flag2 = g_773d99;
+	count = g_868058;
 	if (gm_QueryActive) {
 		gm_QueryActive = 0;
 		if (flag2 && *(int*) (p + 0x14)) {
-			*(int*) ((g_868058++) * 4 + 0x8f9500) = *(int*) (p + 0x14);
+			*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
+			count++;
+			g_868058 = count;
 		}
 		if (*(unsigned short*) p) {
 			g_773d94 = 1;
@@ -43,7 +46,10 @@ int* gm_FindNextQueryItem(void)
 			(g_773d94)++;
 		}
 		if (g_773d94 < limit) {
-			while (!*(unsigned short*) p) {
+			while (1) {
+				if (*(unsigned short*) p) {
+					break;
+				}
 				p += 0x43;
 				gm_QueryCursor = (unsigned short*) p;
 			}
@@ -62,20 +68,24 @@ int* gm_FindNextQueryItem(void)
 			if (!g_868058) {
 				return 0;
 			}
-			p = (char*) *(int*) ((g_868058--) * 4 + 0x8f94fc);
+			p = (char*) *(int*) ((count--) * 4 + 0x8f94fc);
+			g_868058 = count;
 			gm_QueryCursor = (unsigned short*) p;
 			if (*(int*) (p + 0x14)) {
-				*(int*) ((g_868058++) * 4 + 0x8f9500) = *(int*) (p + 0x14);
+				*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
+				count++;
+				g_868058 = count;
 			}
 			goto match;
 		}
 		if (flag2 && *(int*) (p + 0x14)) {
-			*(int*) ((g_868058++) * 4 + 0x8f9500) = *(int*) (p + 0x14);
+			*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
+			count++;
+			g_868058 = count;
 			goto match;
 		}
 	}
 match:
-	count = g_868058;
 	if (g_773d94 >= limit) {
 		return 0;
 	}
@@ -125,7 +135,10 @@ match:
 				(g_773d94)++;
 			}
 			if (g_773d94 < limit) {
-				while (!*(unsigned short*) p) {
+				while (1) {
+					if (*(unsigned short*) p) {
+						break;
+					}
 					p += 0x43;
 					gm_QueryCursor = (unsigned short*) p;
 				}

@@ -43,6 +43,7 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	unsigned char* dstH;
 	int* dstTypes;
 	unsigned int hist[15];
+	unsigned int histBytes;
 	unsigned int bestCnt, sum, sx, sy, s;
 	int bestType;
 
@@ -53,6 +54,7 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	srcH = (unsigned char*) srcMap[4];
 	dstH = (unsigned char*) dstMap[10];
 	dstTypes = (int*) dstMap[9];
+	histBytes = (dstW * 8 - dstW) * 4;
 	if (scale == 0) {
 		s = srcW / dstW;
 		if (dstW > 0) {
@@ -69,7 +71,7 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 						}
 					}
 					((unsigned char*) dstMap[10])[y * dstW + x] = (sum / (s * s));
-					memset(hist, 0, 15 * sizeof(unsigned int));
+					memset(hist, 0, histBytes);
 					for (sy = y * s; sy < (y + 1) * s; sy++) {
 						for (sx = x * s; sx < (x + 1) * s; sx++) {
 							unsigned int st = d3_GetTerrainSurfaceType(sx, sy, (int*) srcMap);

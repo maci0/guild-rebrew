@@ -59,12 +59,12 @@ int d3_ClipVertexList(unsigned int* a0)
 	D3_CLIP_VERTEX* tmp;
 	float* pl;
 	float dc;
-	float dn;
+	volatile float dn;
 	float t;
 	float dx, dy, dz, dw;
 	float db0, db1, db2, db3, db4;
-	int inside;
-	int next_inside;
+	volatile int inside;
+	volatile int next_inside;
 	unsigned int pi;
 	unsigned int k;
 
@@ -81,16 +81,19 @@ int d3_ClipVertexList(unsigned int* a0)
 			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + 0xfc4c60);
 			v = cur[0];
 			cur[*(int*) 0x633458] = v;
-			dc = v->x * pl[-1] + (v->y * pl[0] + v->z * pl[1]);
+			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
 			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + 0xfc4c60);
-			inside = dc >= pl[2];
+			inside = 1;
+			if (dc < pl[2]) {
+				inside = 0;
+			}
 			k = 0;
 			if (*(int*) 0x633458 != 0) {
 				do {
 					v = cur[0];
 					n = cur[1];
-					dn = n->y * pl[0] + (n->z * pl[1] + pl[-1] * n->x);
-					next_inside = !(dn < pl[2]);
+					dn = pl[-1] * n->x + n->z * pl[1] + n->y * pl[0];
+					next_inside = dn >= pl[2];
 					if (inside) {
 						*out++ = v;
 						*(int*) 0x633454 = *(int*) 0x633454 + 1;
@@ -111,11 +114,11 @@ int d3_ClipVertexList(unsigned int* a0)
 						db2 = (float) ((int) n->b42 - (int) v->b42);
 						db3 = (float) ((int) n->b43 - (int) v->b43);
 						db4 = (float) ((int) n->b4f - (int) v->b4f);
-						tmp->b40 = (int) (db0 * t + v->b40);
-						tmp->b41 = (int) (db1 * t + v->b41);
-						tmp->b42 = (int) (db2 * t + v->b42);
-						tmp->b43 = (int) (db3 * t + v->b43);
-						tmp->b4f = (int) (db4 * t + v->b4f);
+						tmp->b40 = (unsigned char) (db0 * t + v->b40);
+						tmp->b41 = (unsigned char) (db1 * t + v->b41);
+						tmp->b42 = (unsigned char) (db2 * t + v->b42);
+						tmp->b43 = (unsigned char) (db3 * t + v->b43);
+						tmp->b4f = (unsigned char) (db4 * t + v->b4f);
 						*out++ = tmp;
 						tmp++;
 						*(int*) 0x633454 = *(int*) 0x633454 + 1;

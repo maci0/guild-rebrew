@@ -16,7 +16,7 @@ int nt_ReceivePacketFragments(void)
 	int(__stdcall * receive)(unsigned int, char*, int, int);
 
 	if (nt_ClientSocket == -1) {
-		return 1;
+		goto done1;
 	}
 	p = (*(char**) 0x01460ae4);
 	if (p == 0) {
@@ -24,12 +24,7 @@ int nt_ReceivePacketFragments(void)
 	}
 	receive = (*(int(__stdcall**)(unsigned int, char*, int, int)) 0x005eb2d8);
 	if ((*(unsigned short*) 0x01460aec) < 3) {
-		n = receive(
-			nt_ClientSocket,
-			p + ((*(unsigned short*) 0x01460aec) & 0xffff),
-			3 - ((*(unsigned short*) 0x01460aec) & 0xffff),
-			0
-		);
+		n = receive(nt_ClientSocket, p + ((*(int*) 0x01460aec) & 0xffff), 3 - ((*(int*) 0x01460aec) & 0xffff), 0);
 		if (n == 0) {
 			goto fail;
 		}
@@ -37,16 +32,15 @@ int nt_ReceivePacketFragments(void)
 			goto got_error;
 		}
 		(*&nt_ReceivedBytes) += n;
-		(*(unsigned short*) 0x01460aec) = (*(unsigned short*) 0x01460aec) + n;
-		if ((*(unsigned short*) 0x01460aec) < 3) {
+		if (((*(unsigned short*) 0x01460aec) += n) < 3) {
 			return 0;
 		}
+		p = (*(char**) 0x01460ae4);
 	}
-	p = (*(char**) 0x01460ae4);
 	n = receive(
 		nt_ClientSocket,
-		p + ((*(unsigned short*) 0x01460aec) & 0xffff),
-		*(unsigned short*) (p + 1) - ((*(unsigned short*) 0x01460aec) & 0xffff),
+		p + ((*(int*) 0x01460aec) & 0xffff),
+		*(unsigned short*) (p + 1) - ((*(int*) 0x01460aec) & 0xffff),
 		0
 	);
 	if (n == 0) {
@@ -62,6 +56,7 @@ int nt_ReceivePacketFragments(void)
 		nt_ReportWinsockError(err);
 	fail:
 		nt_CloseClientConnection();
+	done1:
 		return 1;
 	}
 	(*&nt_ReceivedBytes) += n;
@@ -74,22 +69,26 @@ int nt_ReceivePacketFragments(void)
 		goto purge;
 	}
 	n = *(int*) (p + 8);
-	if (n != (*(int*) 0x01460ac4) + 1) {
-		if (n == *(int*) 0xa687e0) {
-			sprintf(buf, (char*) 0x5f7ef8, *(int*) (p + 8), *(int*) 0xa687e0);
-			p = (*(char**) 0x01460ae4);
-			goto purge;
-		}
-		if (*(unsigned char*) p == ' ' && *(unsigned char*) (p + 0x10) == 0x0e) {
-			sprintf(buf, (char*) 0x5f7eb8, *(int*) (p + 8), (*(int*) 0x01460ac4));
-			p = (*(char**) 0x01460ae4);
-			goto purge;
-		}
-		sprintf(buf, (char*) 0x5f7e70, *(int*) (p + 8), (*(int*) 0x01460ac4));
+	if ((*(int*) 0x01460ac4) + 1 == n) {
+		goto store_seq;
 	}
-	(*(int*) 0x01460ac4) = *(int*) (p + 8);
+	if (n == *(int*) 0xa687e0) {
+		sprintf(buf, (char*) 0x5f7ef8, *(int*) (p + 8), *(int*) 0xa687e0);
+		p = (*(char**) 0x01460ae4);
+		goto purge;
+	}
+	if (*(unsigned char*) p == ' ' && *(unsigned char*) (p + 0x10) == 0x0e) {
+		sprintf(buf, (char*) 0x5f7eb8, *(int*) (p + 8), (*(int*) 0x01460ac4));
+		p = (*(char**) 0x01460ae4);
+		goto purge;
+	}
+	sprintf(buf, (char*) 0x5f7e70, *(int*) (p + 8), (*(int*) 0x01460ac4));
+	p = (*(char**) 0x01460ae4);
+	n = *(int*) (p + 8);
+store_seq:
+	(*(int*) 0x01460ac4) = n;
 purge:
-	nt_RecordPacketStats((unsigned char*) p, (*(unsigned short*) 0x01460aec) & 0xffff, 1);
+	nt_RecordPacketStats((unsigned char*) p, (*(int*) 0x01460aec) & 0xffff, 1);
 	(*(char**) 0x01460ae4) = 0;
 	(*(unsigned short*) 0x01460aec) = 0;
 	return 0;

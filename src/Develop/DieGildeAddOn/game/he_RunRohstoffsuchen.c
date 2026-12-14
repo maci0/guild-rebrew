@@ -45,6 +45,12 @@ extern int gm_SlotTableKindView[768];
 /* ADDRESS: GOLDDE 0x0055f600 */
 void he_RunRohstoffsuchen(char* event)
 {
+	int _cond_654;
+	char _pad_79[12];
+	volatile int _dummy_61;
+	int _cond_568;
+	char _pad_61[16];
+	unsigned char _mk_26;
 	char text[1024];
 	char name[152];
 	char line[512];
@@ -52,8 +58,8 @@ void he_RunRohstoffsuchen(char* event)
 	ENTITY_SLOT* entity;
 	OBJECT_INSTANCE* param;
 	BUILDING_RECORD* search;
-	char* row;
 	int valid;
+	char* row;
 	int count;
 	int value;
 	int handle;
@@ -67,9 +73,11 @@ void he_RunRohstoffsuchen(char* event)
 
 	handle = gm_GetSeason(&gm_GameTime);
 	search = 0;
-	value = (gm_GameTimeHour & 0xffff);
+	value = (0xffff & gm_GameTimeHour);
 	param = 0;
-	mode = 0;
+	if (!(0)) {
+		mode = 0;
+	}
 	valid = 0;
 	row = 0;
 	if ((gm_BuildingCloseHours[handle] <= (float) value || (float) value < gm_BuildingOpenHours[handle]) &&
@@ -81,144 +89,163 @@ void he_RunRohstoffsuchen(char* event)
 		he_FreeAction(event);
 		return;
 	}
-	count = 0;
-	p8c = (unsigned int*) (event + 0x8c);
-	mode = 4;
-	do {
-		entity = gm_LookupEntityRecordById(*p8c);
-		if (entity != 0) {
-			count++;
-			valid++;
-			if ((entity->active.c == 0x1b || entity->active.c == 0x1c) && (entity->f_1b4.u8 & 1) != 0) {
-				valid--;
-			}
-		}
-		p8c++;
-	} while (--mode);
-	if (count == 0) {
-		*(unsigned int*) (event + 0x70) = 0xffffffff;
-	}
-	search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
-	if (search != 0) {
-		row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[search->type.u8];
-		param = gm_QueryEntities(search->f_5d.u32, 2, 6, 0, 0x2a);
-		if (param == 0) {
-			*(unsigned int*) (event + 0x70) = 0xffffffff;
-		}
-	}
 	else {
-		*(unsigned int*) (event + 0x70) = 0xffffffff;
-	}
-	if (((HE_ACTION_RECORD*) event)->f_70 == 0) {
-		p8c = (unsigned int*) (event + 0xb8);
-		value = gm_GetElapsedMinutes((char*) p8c, (int) &gm_GameTime);
-		if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1d) {
-			fvalue = (float) gm_GetBuildingTechEffect(search, 0x12, 1) * 0.01f;
-		}
-		else {
-			fvalue = (float) gm_GetBuildingTechEffect(search, 0x1e, 1) * 0.01f;
-			if (handle == 3 && (search->f_5a.u8[1] & 0x20) == 0) {
-				fvalue = fvalue - 0.5f;
+		count = 0;
+		p8c = (unsigned int*) (event + 0x8c);
+		mode = 4;
+		do {
+			entity = gm_LookupEntityRecordById(*p8c);
+			if (entity != 0) {
+				count++;
+				++valid;
+				if ((entity->active.c == 0x1b || entity->active.c == 0x1c) && (entity->f_1b4.u8 & 1) != 0) {
+					valid--;
+				}
 			}
-		}
-		increment = (fvalue + 1.0f) * (float) value * flt_0_01667;
-		if (valid > 0) {
-			v23 = *(float*) (event + 0xb0);
-			do {
-				v23 = v23 + increment;
-			} while (--valid);
-			*(float*) (event + 0xb0) = v23;
-		}
-		((HE_ACTION_RECORD*) event)->f_b4.s32 = ((HE_ACTION_RECORD*) event)->f_b4.s32 - value;
-		p8c[0] = gm_GameTime;
-		p8c[1] = gm_GameTimeHour;
-		p8c[2] = gm_GameTimeSliceDword;
-		*(short*) (p8c + 3) = gm_GameTimeTailWord;
-		p8c = (unsigned int*) (event + 0x52);
-		p8c[0] = gm_GameTime;
-		p8c[1] = gm_GameTimeHour;
-		p8c[2] = gm_GameTimeSliceDword;
-		*(short*) (p8c + 3) = gm_GameTimeTailWord;
-		gm_AddTime((char*) p8c, 0, 5, 0);
-		if (((HE_ACTION_RECORD*) event)->f_b4.s32 < 0) {
+			p8c++;
+		} while (--mode);
+		if (count == 0) {
 			*(unsigned int*) (event + 0x70) = 0xffffffff;
 		}
-	}
-	count = ((HE_ACTION_RECORD*) event)->f_70;
-	if (count != -2 && count != -1) {
-		return;
-	}
-	valid = (int) *(float*) (event + 0xb0) > 1 ? (int) *(float*) (event + 0xb0) : 1;
-	if (count == -1 && he_CountActionActors(event) <= 0) {
-		valid = -1;
-	}
-	if (search != 0 && param != 0 && valid > 0) {
-		value = gm_FindBuildingOwner(search);
-		valid = gm_eval_SlotVoll((int) param, ((HE_ACTION_RECORD*) event)->f_ac.u16, valid);
-		if (valid != 0) {
-			cm_SendSellObjekt(
-				param->entity_id.s32,
-				-1,
-				((HE_ACTION_RECORD*) event)->f_ac.u16,
-				valid,
-				gm_ActiveTownIndex,
-				0
-			);
-			if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1f) {
-				io_FormatTextBuffer(text, 0x4222, 0x421e, 0x22c, (void*) search);
-				strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
-				if (valid == 1) {
-					io_FormatTextBuffer(line, 0x4223, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
-				}
-				else {
-					io_FormatTextBuffer(line, 0x4224, valid, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
-				}
+		search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
+		if (search != 0) {
+			row = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[search->type.u8];
+			param = gm_QueryEntities(search->f_5d.u32, 2, 6, 0, 0x2a);
+			_cond_568 = (param == 0);
+			if (_cond_568) {
+				*(unsigned int*) (event + 0x70) = 0xffffffff;
 			}
-			else {
-				io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
-				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
-				if (valid == 1) {
-					io_FormatTextBuffer(line, 0x412d, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
-				}
-				else {
-					io_FormatTextBuffer(line, 0x412e, valid, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
-				}
-			}
-			strcat(text, line);
 		}
 		else {
-			if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1f) {
-				io_FormatTextBuffer(text, 0x4225, 0x421e, 0x22c, (void*) search);
-				strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
+			*(unsigned int*) (event + 0x70) = 0xffffffff;
+		}
+		if (((HE_ACTION_RECORD*) event)->f_70 == 0) {
+			p8c = (unsigned int*) (event + 0xb8);
+			value = gm_GetElapsedMinutes((char*) p8c, (int) &gm_GameTime);
+			if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1d) {
+				fvalue = (float) gm_GetBuildingTechEffect(search, 0x12, 1) * 0.01f;
 			}
 			else {
-				io_FormatTextBuffer(text, 0x412f, 0x4128, 0x228, (void*) search);
-				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
+				fvalue = (float) gm_GetBuildingTechEffect(search, 0x1e, 1) * 0.01f;
+				if (handle == 3 && (0x20 & search->f_5a.u8[1]) == 0) {
+					fvalue = fvalue - 0.5f;
+				}
+			}
+			increment = (float) value * (fvalue + 1.0f) * flt_0_01667;
+			_cond_654 = (valid > 0);
+			if (_cond_654) {
+				v23 = *(float*) (event + 0xb0);
+				do {
+					v23 = v23 + increment;
+				} while (--valid);
+				*(float*) (event + 0xb0) = v23;
+			}
+			((HE_ACTION_RECORD*) event)->f_b4.s32 = ((HE_ACTION_RECORD*) event)->f_b4.s32 - value;
+			p8c[0] = gm_GameTime;
+			p8c[1] = gm_GameTimeHour;
+			p8c[2] = gm_GameTimeSliceDword;
+			*(short*) (p8c + 3) = gm_GameTimeTailWord;
+			p8c = (unsigned int*) (event + 0x52);
+			p8c[0] = gm_GameTime;
+			*(short*) (p8c + 3) = gm_GameTimeTailWord;
+			p8c[2] = (gm_GameTimeSliceDword);
+			p8c[1] = gm_GameTimeHour;
+			gm_AddTime(event + 0x52, 0, 5, 0);
+			if (((HE_ACTION_RECORD*) event)->f_b4.s32 < 0) {
+				*(unsigned int*) (event + 0x70) = 0xffffffff;
 			}
 		}
-		i = ((HE_ACTION_RECORD*) event)->house * 0x21c;
-		if ((((unsigned char*) gm_SlotTableKindView)[i] == 6 || ((unsigned char*) gm_SlotTableKindView)[i] == 7) &&
-			(value == 0 || (*(unsigned char*) (value + 0x1b4) & 1) == 0)) {
-			he_MessageBoxQuickjump(
-				*(int*) &gm_EntityIdField[i],
-				-1,
-				text,
-				0,
-				0x5ec,
-				search->entity_id.s32,
-				-1,
-				0,
-				name
-			);
+		count = ((HE_ACTION_RECORD*) event)->f_70;
+		if (count != -2 && count != -1) {
+			return;
 		}
-	}
-	p8c = (unsigned int*) (event + 0x8c);
-	for (i = 0; i < 4; i++) {
-		entity = gm_LookupEntityRecordById(*p8c);
-		if (entity != 0) {
-			((void (*)(int a, int b, int c, int d)) he_AssignActionSlot)(0, 0, entity->entity_index.u16, 0);
+		if ((int) *(float*) (event + 0xb0) > 1) {
+			valid = (int) *(float*) (event + 0xb0);
 		}
-		p8c++;
+		else {
+			valid = 1;
+		}
+		if (count == -1) {
+			if (he_CountActionActors(event) <= 0) {
+				valid = count;
+			}
+		}
+		if (valid > 0 && (param != 0 && (search != 0))) {
+			value = gm_FindBuildingOwner(search);
+			valid = gm_eval_SlotVoll((int) param, ((HE_ACTION_RECORD*) event)->f_ac.u16, valid);
+			if (valid != 0) {
+				cm_SendSellObjekt(
+					param->entity_id.s32,
+					-1,
+					((HE_ACTION_RECORD*) event)->f_ac.u16,
+					valid,
+					gm_ActiveTownIndex,
+					0
+				);
+				if (((char) ((BUILDING_PROTOTYPE*) row)->category) == 0x1f) {
+					io_FormatTextBuffer(text, 0x4222, 0x421e, 0x22c, (void*) search);
+					strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
+					if (valid == 1) {
+						io_FormatTextBuffer(line, 0x4223, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+					}
+					else {
+						io_FormatTextBuffer(line, 0x4224, valid, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+					}
+				}
+				else {
+					io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
+					strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
+					if (valid == 1) {
+						io_FormatTextBuffer(line, 0x412d, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+					}
+					else {
+						io_FormatTextBuffer(line, 0x412e, valid, ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8);
+					}
+				}
+				strcat(text, line);
+			}
+			else {
+				if (*(char*) row == 0x1f) {
+					io_FormatTextBuffer(text, 0x4225, 0x421e, 0x22c, (void*) search);
+					strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
+				}
+				else {
+					io_FormatTextBuffer((unsigned int) text, 0x412f, 0x4128, 0x228, (void*) search);
+					strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
+				}
+			}
+			i = ((HE_ACTION_RECORD*) event)->house * 0x21c;
+			row = (char*) gm_SlotTableKindView + i;
+			if ((*row == 6 || *row == 7) && (value == 0 || (*(unsigned char*) (value + 0x1b4) & 1) == 0)) {
+				he_MessageBoxQuickjump(
+					*(int*) ((char*) gm_EntityIdField + i),
+					-1,
+					text,
+					0,
+					0x5ec,
+					search->entity_id.s32,
+					-1,
+					0,
+					name
+				);
+			}
+		}
+		p8c = (unsigned int*) (event + 0x8c);
+		i ^= i;
+		if (i < 4) {
+			do {
+				entity = gm_LookupEntityRecordById(*p8c);
+				if (entity != 0) {
+					mode = entity->entity_index.u16;
+					((void (*)(int a, int b, int c, int d)) he_AssignActionSlot)(0, 0, mode, 0);
+				}
+				if (0) {
+				}
+				p8c++;
+
+				i++;
+			} while (i < 4);
+		}
+		he_FreeAction(event);
 	}
-	he_FreeAction(event);
 }

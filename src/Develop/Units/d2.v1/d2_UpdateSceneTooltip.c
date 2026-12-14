@@ -45,7 +45,6 @@ int d2_ShowPersonTooltip(int*);
 /* ADDRESS: GOLDDE 0x00576320 */
 void d2_UpdateSceneTooltip(void)
 {
-	int vZero;
 	int v3;
 	int addr;
 	int v4;
@@ -57,16 +56,15 @@ void d2_UpdateSceneTooltip(void)
 	char* objekteProt;
 	unsigned char b;
 	v3 = d2_HoverLatchedFlag;
-	vZero = 0;
-	v4 = vZero;
 	tooltipWindow = d2_SceneTooltipFormId;
-	v6 = vZero;
+	v4 = 0;
+	v6 = 0;
 	p = 0;
-	v7 = vZero;
+	v7 = 0;
 	if (v3 == -1 && *(int*) ADDR_6A99EC != -1) {
 		goto destroy_first;
 	}
-	if (*(int*) ADDR_774A24 != vZero && io_MiddleButtonHeld == vZero && tooltipWindow != -1) {
+	if (*(int*) ADDR_774A24 != 0 && io_MiddleButtonHeld == 0 && tooltipWindow != -1) {
 	destroy_first:
 		d2_DestroyForm(d2_SceneTooltipFormId);
 		d2_SceneTooltipFormId = -1;
@@ -145,9 +143,7 @@ void d2_UpdateSceneTooltip(void)
 			*(int*) ADDR_6A99F0 = -1;
 		}
 		if (v4 != 0) {
-			objekteProt += v4 * 64;
-			addr = (int) objekteProt + v4;
-			b = *(unsigned char*) addr;
+			b = *(unsigned char*) ((int) objekteProt + v4 * 64 + v4);
 			if (b != 0x20 && b != 0x17 && b != 0x25 && b != 0x27) {
 				tooltipWindow = d2_OpenObjektUpgradeTooltip(v4);
 			}
@@ -174,15 +170,15 @@ void d2_UpdateSceneTooltip(void)
 		d2_SceneTooltipFormId = tooltipWindow;
 	after_store:
 		if (tooltipWindow != -1) {
-			*(int*) ADDR_6A99F0 = *(int*) (tooltipWindow * D2_FORM_STRIDE + (unsigned long) &d2_FormPageWindows);
 			*(int*) ADDR_6A99EC = v3;
-			if (io_MiddleButtonHeld != 0) {
+			*(int*) ADDR_6A99F0 = *(int*) (tooltipWindow * D2_FORM_STRIDE + (unsigned long) &d2_FormPageWindows);
+			if (io_MiddleButtonHeld) {
 				CursorOsBypass = 0;
 			}
 		}
 		else {
-			*(int*) ADDR_774A24 = 0;
 			*(int*) ADDR_6A99EC = -1;
+			*(int*) ADDR_774A24 = 0;
 		}
 	}
 	if (tooltipWindow != -1) {

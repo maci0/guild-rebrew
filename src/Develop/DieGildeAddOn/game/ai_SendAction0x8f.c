@@ -52,9 +52,11 @@ void ai_SendAction0x8f(char* e)
 	s[4] = 0x8f;
 	((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + gm_EntityIdField);
 	((HE_MESSAGE_HEADER*) s)->f_c.s32 = *(int*) (q + 1);
-	*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
-
-	s[0x36] = 1;
+	{
+		register int _reg_40;
+		*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
+		s[0x36] = 1;
+	}
 	*(int*) (s + 0x60) = r->entity_id.s32;
 #if defined(REBREW_GOLD)
 	p = (char*) 0x770b80;
@@ -77,7 +79,7 @@ void ai_SendAction0x8f(char* e)
 			goto next;
 		}
 		f = *(unsigned int*) (p + 0x1b4);
-		if ((f & 0x10) == 0) {
+		if ((0x10 & f) == 0) {
 			goto next;
 		}
 		o = *(char**) (p + 0x17c);
@@ -92,27 +94,24 @@ void ai_SendAction0x8f(char* e)
 		if (o == 0) {
 			goto next;
 		}
-		if (*(int*) (o + 0x2c) != *(int*) (*(char**) (p + 0x16c) + 1)) {
+		if (*(int*) (o + 0x2c) != *(int*) (*(char**) (0x16c + p) + 1)) {
 			goto next;
 		}
-		v = *(unsigned char*) (p + 0x82);
-		u = *(unsigned char*) (p + 0x81);
-		if (!(u < v)) {
-			*(int*) (s + 0x5c) = 2;
-			*(unsigned int*) (p + 0x1b4) = f & ~0x10;
-			*(int*) (s + 0x58) = *(int*) (p + 4);
-			if (v < *(unsigned char*) (p + 0x84)) {
-				cm_SendCopyEntityData((int) s);
-				cnt--;
-				*(int*) (p + 0x1c8) |= 4;
-				goto next;
-			}
-			*(int*) (s + 0x60) = 4;
-		}
-		else {
-			*(unsigned int*) (p + 0x1b4) = f & ~0x10;
+		v = *(signed char*) (p + 0x82);
+		u = *(volatile unsigned char*) (p + 0x81);
+		*(unsigned int*) (p + 0x1b4) = f & ~0x10;
+		if (u < v) {
 			*(int*) (s + 0x58) = *(int*) (p + 4);
 			*(int*) (s + 0x5c) = 1;
+			cm_SendCopyEntityData((int) s);
+			cnt--;
+			*(int*) (p + 0x1c8) |= 4;
+			goto next;
+		}
+		*(int*) (s + 0x5c) = 2;
+		if (v >= *(unsigned char*) (p + 0x84)) {
+			*(int*) (s + 0x58) = *(int*) (p + 4);
+			*(int*) (s + 0x60) = 4;
 		}
 		cm_SendCopyEntityData((int) s);
 		cnt--;

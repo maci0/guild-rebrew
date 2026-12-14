@@ -56,32 +56,36 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	old_font = *(int*) 0x5fe718;
 	d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
 	index = 0;
-	for (cur = d2_DisplayCounters; cur < d2_DisplayCounters + 0x48; cur += 12) {
+	cur = d2_DisplayCounters;
+	for (;;) {
 		entry = (int*) cur;
-		if (*entry == -1) {
-			continue;
-		}
-		px = x + *(short*) (*(int*) 0x6ed918 + *(int*) 0x5fe750 * 0x54 + 0x50) + index % 3 * 26;
-		py = y + (*(int*) 0xf8f084 + 26) * (index / 3);
-		if (d2_DrawOrMeasureSpriteFrame(
-				px,
-				py,
-				obj,
-				(char*) d2_GetResourceData(*entry),
-				*(unsigned char*) 0x6ed98c,
-				-2,
-				0
-			)) {
-			font = entry[1];
-			if (*entry >= 0xdf && *entry < 0x3bb && font == -1) {
-				strcpy(label, *(char**) 0x143a51c);
+		if (*entry != -1) {
+			px = x + *(short*) (*(int*) 0x6ed918 + *(int*) 0x5fe750 * 0x54 + 0x50) + index % 3 * 26;
+			py = y + (*(int*) 0xf8f084 + 26) * (index / 3);
+			if (d2_DrawOrMeasureSpriteFrame(
+					px,
+					py,
+					obj,
+					(char*) d2_GetResourceData(*entry),
+					*(unsigned char*) 0x6ed98c,
+					-2,
+					0
+				)) {
+				font = entry[1];
+				if (*entry >= 0xdf && *entry < 0x3bb && font == -1) {
+					strcpy(label, *(char**) 0x143a51c);
+				}
+				else {
+					sprintf(label, str_fmt_i, font);
+				}
+				d2_RenderWrappedText(px - 8, py + 24, 0x28, *(int*) 0xf8f084, obj, label, 8);
 			}
-			else {
-				sprintf(label, str_fmt_i, font);
-			}
-			d2_RenderWrappedText(px - 8, py + 24, 0x28, *(int*) 0xf8f084, obj, label, 8);
+			index++;
 		}
-		index++;
+		cur += 12;
+		if ((int) cur >= 0xf8abc8) {
+			break;
+		}
 	}
 	d2_AddSlotDirtyRect(x, y, 128, 128);
 	d2_SetCurrentFont(old_font);

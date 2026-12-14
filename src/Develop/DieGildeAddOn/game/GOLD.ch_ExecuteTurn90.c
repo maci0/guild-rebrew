@@ -16,7 +16,10 @@ int __cdecl ch_ExecuteTurn90(void)
 	int big[47];
 	int vec[3];
 	edi = *(char**) (esi + 0x14);
-	if (*(int*) (edi + 0x70) == 0 && *(int*) (edi + 0x7c) == 0) {
+	if (*(int*) (edi + 0x70) != 0) {
+		goto L_1f;
+	}
+	if (*(int*) (edi + 0x7c) == 0) {
 		goto L_38;
 	}
 L_1f:
@@ -52,7 +55,7 @@ L_be:
 		*(int*) (esi + 0x20) = *(int*) (*(int*) (edi + 0x34) + 0x8c);
 		angle = tmp;
 	}
-	if (!(angle > *(double*) 0x66d2e0)) {
+	if (angle <= *(double*) 0x66d2e0) {
 		if (angle < *(double*) 0x5eb7c8) {
 			*(int*) (edi + 0x70) =
 				(*(int(__cdecl**)(int, char*, int)) 0xffffd640)(*(int*) (esi + 0x14), (char*) 0x5f1a30, 1);
@@ -65,45 +68,60 @@ L_be:
 L_13a:
 	*(unsigned char*) (esi + 0xf0) = 1;
 	if (*(int*) (edi + 0x70) != 0) {
-		eax = *(int*) (*(int*) (edi + 0x70) + 0x68);
+		eax = *(int*) (edi + 0x70);
+		eax = *(int*) (eax + 0x68);
 		ecx = *(int*) (eax + 0x148);
 		eax = *(int*) (eax + 0x15c);
 		edx = ecx + ecx * 2;
 		edx <<= 6;
 		eax += edx;
-		i2 = *(int*) (eax - 0x90);
 		i1 = *(int*) (eax - 0x8c);
+		i2 = *(int*) (eax - 0x90);
 		f1 = *(float*) (eax - 0x94);
 		i3 = *(int*) (eax - 0xc0);
-		vec[0] = 0;
-		vec[1] = i2;
 		vec[2] = i1;
+		edx = 0;
+		vec[1] = i2;
+		vec[0] = edx;
+		i3 = i3 - 30;
 		f1 = -f1;
 		f2 = tmp - *(float*) &i2;
-		big[0] = i3 - 30;
-		big[1] = 0;
-		big[2] = 0;
+		ecx = edx;
+		big[0] = i3;
+		vec[2] = edx;
+		big[1] = ecx;
+		big[2] = ecx;
 		big[3] = vec[2];
 		*(float*) &big[4] = f2;
 		big[5] = i1;
 		big[6] = vec[1];
-		big[7] = 0;
+		big[7] = ecx;
 		*(float*) &big[8] = f1;
-		big[9] = 0;
-		big[10] = 0;
+		big[9] = ecx;
+		big[10] = ecx;
 		*(int*) (edi + 0x78) =
 			(*(int(__cdecl**)(int, int*, int, int*)) 0x2cf10)(*(int*) (*(int*) (esi + 0x14) + 0x34), big, 2, big);
 		return;
 	}
+	ecx = 0;
 	big[0] = 8;
-	big[1] = 0;
-	big[2] = 0;
-	big[3] = 0;
+	vec[0] = ecx;
+	eax = ecx;
+	vec[1] = ecx;
+	big[1] = eax;
+	big[2] = eax;
+	big[3] = eax;
 	vec[0] = *(int*) (edi + 0x34);
-	vec[1] = 0;
-	vec[2] = 0;
-	*(int*) (edi + 0x78) =
-		(*(int(__cdecl**)(int, int*, int, int*)) 0x2cf10)(*(int*) (*(int*) (esi + 0x14) + 0x34), big, 2, big);
+	vec[1] = eax;
+	vec[2] = eax;
+	big[4] = eax;
+	big[5] = eax;
+	big[6] = eax;
+	big[7] = eax;
+	big[8] = eax;
+	big[9] = eax;
+	big[10] = eax;
+	*(int*) (edi + 0x78) = (*(int(__cdecl**)(int, int*, int, int*)) 0x2cf10)(vec[0], big, 2, big);
 	return;
 L_2ea:
 	eax = *(int*) (edi + 0x78);

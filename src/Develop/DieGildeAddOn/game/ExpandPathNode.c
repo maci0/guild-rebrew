@@ -88,7 +88,7 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 			return node;
 		}
 		cost = &ch_PathCostTable[q->type];
-		ng = *(float*) ((char*) PATH_STEP_ADDRESS + i * 4) * *cost + p->g;
+		ng = ((float*) PATH_STEP_ADDRESS)[i] * *cost + p->g;
 		if (*cost >= dbl_0_0) {
 			if (q->mark == ch_PathSearchMark) {
 				if (ng < q->g) {
@@ -114,11 +114,10 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 			}
 			else {
 			calc:
-				j = ch_PathGridShift;
-				t = ch_PathGoalNode;
-				j &= 0xffff;
-				dist = abs((int) (((unsigned int) t >> j) - ((unsigned int) idx >> j)));
-				dist += abs((t & ch_PathGridMask) - (idx & ch_PathGridMask));
+				j = ch_PathGridShift & 0xffff;
+				goal = ch_PathGoalNode;
+				dist = abs((int) (((unsigned int) goal >> j) - ((unsigned int) idx >> j)));
+				dist += abs(((unsigned int) goal & ch_PathGridMask) - (idx & ch_PathGridMask));
 				x = (float) dist * ch_PathHeuristicScale;
 			}
 			q->parent = node;

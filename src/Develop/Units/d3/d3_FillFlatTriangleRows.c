@@ -13,6 +13,8 @@ void d3_FillFlatTriangleRows(int rows)
 	int left, width, i;
 	unsigned short* output;
 	unsigned short color;
+	unsigned char* output8;
+	unsigned char color8;
 
 	if (*(unsigned char*) 0xfb9268) {
 		while (rows > 0) {
@@ -20,37 +22,40 @@ void d3_FillFlatTriangleRows(int rows)
 			width = ADD32(CEIL16(RIGHT_X), -left);
 			WIDTH = width;
 			if (width > 0) {
-				output = *(unsigned short**) 0xfc2940 + left;
-				color = *(unsigned short*) 0xfe75ac;
-				for (i = 0; i < width; ++i) {
-					output[i] = color;
+				output8 = *(unsigned char**) 0xfc2940 + left;
+				color8 = *(int*) 0xfe75ac;
+				i = WIDTH;
+				while (i > 0) {
+					*output8++ = color8;
+					--i;
 				}
 			}
 			LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
 			RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-			*(unsigned short**) 0xfe73b0 += *(int*) 0x14661a0;
+			*(unsigned char**) 0xfc2940 += *(int*) 0x1463588;
 			--rows;
 		}
 	}
 	else {
-		while (rows >= 1) {
+		output = *(unsigned short**) 0xfe73b0;
+		while (rows > 0) {
 			left = CEIL16(LEFT_X);
 			width = ADD32(CEIL16(RIGHT_X), -left);
 			WIDTH = width;
-			if (0 < width) {
-				output = *(unsigned short**) 0xfc2940 + left;
-				color = *(unsigned short*) 0xfe75ac;
-				i = 0;
-				if (i < width) {
-					do {
-						output[i] = color;
-						++i;
-					} while (i < width);
+			if (width > 0) {
+				output += left;
+				color = *(int*) 0xfe75ac;
+				i = WIDTH;
+				while (i > 0) {
+					*output++ = color;
+					--i;
 				}
+				output = *(unsigned short**) 0xfe73b0;
 			}
 			LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
 			RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-			*(unsigned short**) 0xfe73b0 += *(int*) 0x14661a0;
+			output += *(int*) 0x14661a0;
+			*(unsigned short**) 0xfe73b0 = output;
 			--rows;
 		}
 	}

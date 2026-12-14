@@ -75,9 +75,9 @@ void he_RunHandelsrouteTrade(char* a)
 	char* tmp;
 	unsigned short* ps;
 	int* pi;
+	int i;
 	int n = 0;
 	int found;
-	int i;
 	int cnt;
 	int cnt1;
 	int t;
@@ -109,7 +109,10 @@ void he_RunHandelsrouteTrade(char* a)
 		goto freeact;
 	}
 	ent = he_StartHandlungSearch(2, 0, 0xf, 2, ((HE_ACTION_RECORD*) a)->house);
-	while (ent != 0) {
+	for (;;) {
+		if (ent == 0) {
+			break;
+		}
 		if (((HE_ACTION_RECORD*) ent)->f_ac.s32 == ((HE_ACTION_RECORD*) a)->f_ac.s32) {
 			goto check2;
 		}
@@ -187,8 +190,8 @@ freeact:
 	he_FreeAction(a);
 	return;
 scan2init:
-	found = 0;
 	i = 0;
+	found = 0;
 	ps = (unsigned short*) (a + 0xd0);
 scan2:
 	if (i < n) {
@@ -334,9 +337,10 @@ scan2:
 					(int) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[r2->type.u16]) + 1)
 				);
 			}
-			left -= amt * m;
+			t = amt * m;
+			left -= t;
 			if (itm != 0) {
-				itm->f_1b8 = itm->f_1b8 - amt * m;
+				itm->f_1b8 = itm->f_1b8 - t;
 			}
 		i2next:
 			if (m != 0 || a[0xf0] == 0) {
@@ -360,16 +364,16 @@ done:
 		}
 		goto hour5;
 	}
-	i = 0;
+	cnt = 0;
 	((HE_ACTION_RECORD*) a)->f_b0 = -1;
 	pi = (int*) (a + 0xb8);
 	ps = (unsigned short*) (a + 0xd0);
 finalloop1:
-	if (i < n) {
+	if (cnt < n) {
 		if (ps[0] != 0) {
 			((HE_ACTION_RECORD*) a)->f_b0 = pi[0];
 		}
-		i++;
+		cnt++;
 		ps++;
 		pi++;
 		if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
@@ -377,15 +381,15 @@ finalloop1:
 		}
 	}
 	if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
-		cnt = 0;
+		i = 0;
 		pi = (int*) (a + 0xc4);
 		ps = (unsigned short*) (a + 0xd6);
 	finalloop2:
-		if (cnt < n) {
+		if (i < n) {
 			if (ps[0] != 0) {
 				((HE_ACTION_RECORD*) a)->f_b0 = pi[0];
 			}
-			cnt++;
+			i++;
 			ps++;
 			pi++;
 			if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {

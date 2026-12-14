@@ -143,7 +143,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 		unsigned char* prow;
 		unsigned char cat;
 
-		prow = (unsigned char*) ((int) lpGebaeudePROT + *building + *building * 0x24c);
+		prow = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category;
 		cat = *prow;
 		if (cat == 0x13 || cat == 0x04 || cat == 0x10) {
 			id = 0x72f;
@@ -203,7 +203,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				row = 0;
 				rowsLeft = count;
 				do {
-					if (d2_CurrentElementId == *(int*) (row + PROD_ROW_CONTROL)) {
+					if (*(int*) (row + PROD_ROW_CONTROL) == d2_CurrentElementId) {
 						if (!(any)) {
 							int* r2;
 
@@ -283,13 +283,15 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 									ok = 0;
 									found = he_StartHandlungSearch(2, ok, 4, 3, *(int*) (building + 1));
 									row2 = row;
-									while (found != ok &&
-										   *(unsigned short*) (found + 0xac) != *(unsigned int*) (row + PROD_ROWS)) {
+									do {
+										if (found == ok) {
+											break;
+										}
 										if (*(unsigned short*) (found + 0xac) == *(unsigned int*) (row2 + PROD_ROWS)) {
 											goto found_row;
 										}
 										found = he_fn_Handlung();
-									}
+									} while (found != ok);
 									if (d2_DispatchTutorialEvent(
 											0x20,
 											building,
@@ -404,11 +406,12 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 			if (shop) {
 				cell = (int*) (count * 0x58 + PROD_ROWS);
 				do {
-					int dup;
 					int k;
 
-					dup = shop->f_e > 1;
-					if (dup) {
+					if (shop->f_e > 1) {
+						int dup;
+
+						dup = 1;
 						for (k = 0; dup && k < count; k++) {
 							if (*(int*) (PROD_ROWS + k * 0x58) == (int) shop->type.u16) {
 								dup = 0;

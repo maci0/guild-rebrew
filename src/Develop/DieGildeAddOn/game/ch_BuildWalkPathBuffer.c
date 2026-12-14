@@ -48,17 +48,17 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 #define WALK_PATH_CELLS 0x14cfc20
 #define WALK_PATH_ALLOC_TAG ADDR_675AD8
 #endif
-	int a0;
-	int v1;
-	char* v4;
-	int v6;
-	int v8;
+	char v9[4];
+	register int v1;
 	int v10;
+	int a0;
 	int v11;
 	unsigned int v12;
-	int v13;
 	int v14;
-	char v9[4];
+	int v13;
+	register char* v4;
+	int v6;
+	register int v8;
 	short pathResult;
 
 	v1 = *(int*) (self + 0x14);
@@ -66,8 +66,8 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	if (!d3sm_3D2SuperMap(
 			(float*) v4,
 			(float*) (*(int*) (*(int*) (self + 0x14) + 0x34) + 0x4c),
-			&a0,
 			&v10,
+			&a0,
 			(float*) v9
 		)) {
 		return 0;
@@ -75,24 +75,24 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	if (!d3sm_3D2SuperMap(
 			(float*) v4,
 			(float*) (*(int*) (*(int*) (self + 0x110) + 0x34) + 0x4c),
-			(int*) &v12,
 			&v11,
+			(int*) &v12,
 			(float*) v9
 		)) {
 		return 0;
 	}
 	v10 = 1 > v10 ? 1 : (v10 > *(int*) (v4 + 0x20) + -2 ? *(int*) (v4 + 0x20) + -2 : v10);
 	a0 = 1 > a0 ? 1 : (a0 > *(int*) (v4 + 0x20) + -2 ? *(int*) (v4 + 0x20) + -2 : a0);
-	d3sm_FindNearestValidCell((int) v4, a0, v10, &v14, &v13);
+	d3sm_FindNearestValidCell((int) v4, v10, a0, &v14, &v13);
 	v10 = v13;
 	a0 = v14;
-	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c), (float*) (self + 0x144), v12, v11, &v14, &v13, 4, 0);
-	v12 = v14;
+	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c), (float*) (self + 0x144), v11, v12, &v13, &v14, 4, 0);
 	v11 = v13;
+	v8 = *(unsigned char*) (v1 + 0x240);
+	v12 = v14;
 	*(int*) WALK_PATH_CELLS_PTR = WALK_PATH_CELLS;
 	*(int*) WALK_PATH_CAPACITY = 0x200;
-	pathResult =
-		FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v12, v11, (int) *(unsigned char*) (v1 + 0x240));
+	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v12, v11, v8);
 	if (pathResult == -1) {
 		return 0;
 	}
@@ -103,7 +103,7 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	v6 = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
 	*(int*) (self + 0xf4) = v6;
 	if (v6 == 0) {
-		__asm { int 3 }
+		*(char*) 0 = 0;
 	}
 	*(int*) (self + 0xf0) = ch_DownsamplePath((char*) v1, (void*) WALK_PATH_COUNT, (char*) *(int*) (self + 0xf4), v4);
 	v6 = *(int*) (self + 0x110);

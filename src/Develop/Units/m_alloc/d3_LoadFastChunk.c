@@ -41,7 +41,7 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 	unsigned char v21;
 	unsigned int v22;
 	unsigned char v23;
-	unsigned char v24[23];
+	unsigned char v24[31];
 	Col44f250 v27;
 	unsigned char v31;
 	unsigned char v32;
@@ -110,8 +110,9 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 				v11 += 1;
 			} while (v11 < chunk->f_4c);
 		}
-		v10 = 0;
-		if ((a2 != 0) && (a3 > 0) && (a4 == chunk->f_1e4)) {
+		v28 = 0;
+		v10 = v28;
+		if ((a2 != v28) && (a3 > v28) && (a4 == chunk->f_1e4)) {
 			chunk->f_1e8.s32 = a3;
 			chunk->f_200 = (void*) a2;
 			v3 = 1;
@@ -145,9 +146,8 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 				v32 = (v21 >> 1) & 1;
 				v33 = (v21 >> 2) & 0xf;
 				v31 = (v21 >> 6) & 1;
-				v31 = (unsigned char) ((v31 << 4) | v33);
-				v33 = (unsigned char) ((v31 << 1) | v32);
-				v31 = (unsigned char) (v33 << 1);
+				v31 = (unsigned char) (((v31 << 4) | v33) << 1 | v32);
+				v31 = (unsigned char) (v31 << 1);
 				v32 = (v23 << 4) | v24[0];
 				if (v17[0] != 0) {
 					if (!v3) {
@@ -194,7 +194,7 @@ int d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 					v34 = 0;
 					do {
 						s = (char*) (chunk->f_48 + v34);
-						if (*(int*) (s + 0x28) == v28) {
+						if (v28 == *(int*) (s + 0x28)) {
 							*(int*) (s + 0x24) = v25;
 						}
 						v11 += 1;

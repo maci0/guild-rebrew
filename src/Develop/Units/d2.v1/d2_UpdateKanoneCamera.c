@@ -37,40 +37,43 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	else {
 		*(float*) (o + 0x20) = *(float*) (o + 0x20) - dt * 1.6f;
 	}
-	*(float*) (o + 0x20) = (*(float*) (o + 0x20) > flt_1_0 || *(float*) (o + 0x20) > 0.0f)
-							   ? ((*(float*) (o + 0x20) > flt_1_0) ? flt_1_0 : *(float*) (o + 0x20))
-							   : 0.0f;
-	if (io_LeftButtonHeld == 0) {
-		if (*(int*) (o + 0x88) == 1) {
+	if (*(float*) (o + 0x20) <= flt_1_0 && *(float*) (o + 0x20) <= 0.0f) {
+		*(float*) (o + 0x20) = 0.0f;
+	}
+	else {
+		*(float*) (o + 0x20) = *(float*) (o + 0x20) > flt_1_0 ? flt_1_0 : *(float*) (o + 0x20);
+	}
+	if (io_LeftButtonHeld != 0) {
+		if (io_ActiveCursorY >= 0x50 && (int) io_ActiveCursorY <= d2_ScreenHeight - 0x50) {
+			if (*(int*) (o + 0x88) == 0) {
+				*(int*) (o + 0x80) = io_ActiveCursorX;
+				*(int*) (o + 0x84) = io_ActiveCursorY;
+				*(int*) (o + 0x88) = 1;
+				*(float*) (o + 0x60) = 0;
+				*(float*) (o + 0x5c) = 0;
+				*(float*) (o + 0x58) = 0;
+				*(float*) (o + 0x54) = 0;
+				goto tail;
+			}
+			if (*(int*) (o + 0x88) == 1) {
+				drow = (int) io_ActiveCursorX - *(int*) (o + 0x80);
+				*(int*) (o + 0x80) = io_ActiveCursorX;
+				dcol = (int) io_ActiveCursorY - *(int*) (o + 0x84);
+				*(int*) (o + 0x84) = io_ActiveCursorY;
+				*(float*) (o + 0x10) = *(float*) (o + 0x10) - (float) dcol * flt_inv_120_0;
+				*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * flt_inv_90_0;
+				goto tail;
+			}
+		}
+		else {
 			*(int*) (o + 0x88) = 0;
 			goto tail;
 		}
-		goto no_track;
 	}
-	if (io_ActiveCursorY >= 0x50 && (int) io_ActiveCursorY <= d2_ScreenHeight - 0x50) {
-		if (*(int*) (o + 0x88) == 0) {
-			*(int*) (o + 0x80) = io_ActiveCursorX;
-			*(int*) (o + 0x84) = io_ActiveCursorY;
-			*(int*) (o + 0x88) = 1;
-			*(float*) (o + 0x60) = 0;
-			*(float*) (o + 0x5c) = 0;
-			*(float*) (o + 0x58) = 0;
-			*(float*) (o + 0x54) = 0;
-			goto tail;
-		}
-		if (*(int*) (o + 0x88) != 1) {
-			goto no_track;
-		}
-		drow = (int) io_ActiveCursorX - *(int*) (o + 0x80);
-		*(int*) (o + 0x80) = io_ActiveCursorX;
-		dcol = (int) io_ActiveCursorY - *(int*) (o + 0x84);
-		*(float*) (o + 0x10) = *(float*) (o + 0x10) - (float) dcol * flt_inv_120_0;
-		*(int*) (o + 0x84) = io_ActiveCursorY;
-		*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * flt_inv_90_0;
+	else if (*(int*) (o + 0x88) == 1) {
+		*(int*) (o + 0x88) = 0;
 		goto tail;
 	}
-	*(int*) (o + 0x88) = 0;
-	goto tail;
 
 no_track:
 	if (io_UpKeyDown != 0 || io_ActiveCursorY <= 5) {
@@ -85,28 +88,32 @@ no_track:
 	if (io_RightKeyDown != 0 || (int) io_ActiveCursorX >= d2_ViewportWidth - 10) {
 		h--;
 	}
-	if (h != 0 || *(float*) (o + 0x54) != 0.0f) {
+	if (*(float*) (o + 0x54) != 0.0f) {
 		if (h == 0) {
 			if (*(float*) (o + 0x54) < 0.0f) {
 				*(float*) (o + 0x54) = dt * flt_0_8 + *(float*) (o + 0x54);
-				*(float*) (o + 0x54) = *(float*) (o + 0x54) >= 0.0f ? 0.0f : *(float*) (o + 0x54);
+				*(float*) (o + 0x54) = *(float*) (o + 0x54) < 0.0f ? *(float*) (o + 0x54) : 0.0f;
 			}
 			else {
 				*(float*) (o + 0x54) = *(float*) (o + 0x54) - dt * flt_0_8;
-				*(float*) (o + 0x54) = *(float*) (o + 0x54) <= 0.0f ? 0.0f : *(float*) (o + 0x54);
+				*(float*) (o + 0x54) = *(float*) (o + 0x54) > 0.0f ? *(float*) (o + 0x54) : 0.0f;
 			}
+			*(float*) (o + 0x5c) = dt * *(float*) (o + 0x54) * 1.5f;
+			goto no_track_v;
 		}
-		else if (h > 0) {
-			if (*(float*) (o + 0x54) < flt_0_0) {
-				*(float*) (o + 0x54) = dt * flt_0_8 + *(float*) (o + 0x54);
+	}
+	if (h != 0) {
+		if (h > 0) {
+			if (*(float*) (o + 0x54) > 0.0f) {
+				*(float*) (o + 0x54) = dt * flt_0_25 + *(float*) (o + 0x54);
 			}
 			else {
-				*(float*) (o + 0x54) = dt * flt_0_25 + *(float*) (o + 0x54);
+				*(float*) (o + 0x54) = dt * flt_0_8 + *(float*) (o + 0x54);
 			}
 			*(float*) (o + 0x54) = MIN(*(float*) (o + 0x54), flt_1_0);
 		}
 		else {
-			if (*(float*) (o + 0x54) > flt_0_0) {
+			if (*(float*) (o + 0x54) >= 0.0f) {
 				*(float*) (o + 0x54) = *(float*) (o + 0x54) - dt * flt_0_8;
 			}
 			else {
@@ -116,28 +123,34 @@ no_track:
 		}
 		*(float*) (o + 0x5c) = dt * *(float*) (o + 0x54) * 1.5f;
 	}
-	if (v != 0 || *(float*) (o + 0x58) != 0.0f) {
+
+no_track_v:
+	if (*(float*) (o + 0x58) != 0.0f) {
 		if (v == 0) {
 			if (*(float*) (o + 0x58) < 0.0f) {
 				*(float*) (o + 0x58) = dt * flt_0_8 + *(float*) (o + 0x58);
-				*(float*) (o + 0x58) = *(float*) (o + 0x58) >= 0.0f ? 0.0f : *(float*) (o + 0x58);
+				*(float*) (o + 0x58) = *(float*) (o + 0x58) < 0.0f ? *(float*) (o + 0x58) : 0.0f;
 			}
 			else {
 				*(float*) (o + 0x58) = *(float*) (o + 0x58) - dt * flt_0_8;
-				*(float*) (o + 0x58) = *(float*) (o + 0x58) <= 0.0f ? 0.0f : *(float*) (o + 0x58);
+				*(float*) (o + 0x58) = *(float*) (o + 0x58) > 0.0f ? *(float*) (o + 0x58) : 0.0f;
 			}
+			*(float*) (o + 0x60) = (dt * *(float*) (o + 0x58)) * flt_0_8;
+			goto done_track;
 		}
-		else if (v > 0) {
-			if (*(float*) (o + 0x58) < flt_0_0) {
-				*(float*) (o + 0x58) = dt * flt_0_8 + *(float*) (o + 0x58);
+	}
+	if (v != 0) {
+		if (v > 0) {
+			if (*(float*) (o + 0x58) > 0.0f) {
+				*(float*) (o + 0x58) = dt * flt_0_25 + *(float*) (o + 0x58);
 			}
 			else {
-				*(float*) (o + 0x58) = dt * flt_0_25 + *(float*) (o + 0x58);
+				*(float*) (o + 0x58) = dt * flt_0_8 + *(float*) (o + 0x58);
 			}
 			*(float*) (o + 0x58) = MIN(*(float*) (o + 0x58), flt_1_0);
 		}
 		else {
-			if (*(float*) (o + 0x58) > flt_0_0) {
+			if (*(float*) (o + 0x58) >= 0.0f) {
 				*(float*) (o + 0x58) = *(float*) (o + 0x58) - dt * flt_0_8;
 			}
 			else {
@@ -147,6 +160,8 @@ no_track:
 		}
 		*(float*) (o + 0x60) = (dt * *(float*) (o + 0x58)) * flt_0_8;
 	}
+
+done_track:
 	*(float*) (o + 0x10) = *(float*) (o + 0x60) + *(float*) (o + 0x10);
 	*(float*) (o + 0x14) = *(float*) (o + 0x5c) + *(float*) (o + 0x14);
 

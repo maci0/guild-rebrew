@@ -104,6 +104,7 @@ void d2_DestroyGuiElement(int);
 /* ADDRESS: GOLD 0x005a7e20 */
 void d2_UpdateCityScrollMap(int* state)
 {
+	BOOL tmp;
 	char* view;
 	char* e;
 	char* p;
@@ -142,7 +143,7 @@ void d2_UpdateCityScrollMap(int* state)
 	}
 	if (d2_HoverLatchedFlag != -1 && (unsigned int) gm_GameTicks > (unsigned int) (state[0x9e8] + 0x4b) &&
 		io_MiddleButtonHeld && d2_SceneTooltipFormId == -1 && state[0x9e9] > 0) {
-		n = 0;
+		n ^= n;
 		p = (char*) (state + 0x38);
 		i = d2_CurrentElementId;
 		do {
@@ -159,7 +160,8 @@ void d2_UpdateCityScrollMap(int* state)
 	}
 	d2_CurrentWindowId = state[2];
 	list = (int*) ADDR_14D0020;
-	slot = state + 0x637;
+	slot = slot + 795;
+	slot = slot + 796;
 	do {
 		obj = *list;
 		if (obj == 0) {
@@ -207,7 +209,8 @@ void d2_UpdateCityScrollMap(int* state)
 				kind = *(unsigned char*) (w * 0x21c + ADDR_7F4CA2);
 				if (kind == 6 || kind == 7 || kind == 5) {
 					n = *(int*) (w * 0x21c + ADDR_7F4CF4) - 0x53;
-					n = MAP_CREATE(MAP_WIN_X + sx, MAP_WIN_Y + sy, n);
+					tmp = MAP_CREATE(MAP_WIN_X + sx, MAP_WIN_Y + sy, n);
+					n = tmp;
 					*slot = n;
 					if (n == -1) {
 						goto next;

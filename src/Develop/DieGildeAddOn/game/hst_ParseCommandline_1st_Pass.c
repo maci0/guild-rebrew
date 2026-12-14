@@ -30,50 +30,74 @@ void hst_SetHistoryScrollMode(unsigned char value)
 /* ADDRESS: GOLD 0x004b1fa0 */
 int hst_ParseText_Fake_1st_Pass(char* output, int id)
 {
-    char buffer[0x17d0];
-    char message[0x100];
-    char *open, *hash, *p;
+	char buffer[0x17d0];
+	char message[0x100];
+	char *open, *p;
+	char* volatile hash;
+	volatile int fill_len;
+	volatile void* fill_dst;
 
-    open = 0;
-    hash = 0;
-    if (*(int*)0xfe7c20 == 0) return 0;
-    memset(buffer, 0, sizeof(buffer));
-    if (id < 0x4800) {
-        p = ((char**)0x143a1c0)[id];
-        if (p == 0) return 0;
-        if (strlen(p) > 0x17c0) {
-            sprintf(message, "hst_ParseText_Fake_1st_Pass() failed: Label %i is too long", id);
-            return 0;
-        }
-        strncpy(buffer, p, 0x17c0);
-    } else {
-        strcpy(buffer, (char*)id);
-    }
-    p = buffer;
-    while (*p) {
-        if (*p == '[') {
-            if (open != 0) goto syntax_error;
-            open = p;
-            ++p;
-        } else if (*p == '#') {
-            if (open == 0 || hash != 0) goto syntax_error;
-            hash = p;
-            ++p;
-        } else if (*p == ']') {
-            if (open == 0 || hash == 0) goto syntax_error;
-            memcpy(p, p+1, strlen(p+1)+1);
-            memcpy(open, hash+1, strlen(hash+1)+1);
-            p += (open-hash)-1;
-            hash = 0;
-            open = 0;
-        } else ++p;
-    }
-    if (open != 0 || hash != 0) goto syntax_error;
-    sprintf(output, "%s", buffer);
-    return 1;
-syntax_error:
-    sprintf(message, (char*)0x601c48, id-*(int*)0x601038);
-    return 0;
+	if (*(int*) 0xfe7c20 == 0) {
+		return 0;
+	}
+	open = 0;
+	hash = 0;
+	fill_len = sizeof(buffer);
+	fill_dst = buffer;
+	memset(fill_dst, 0, fill_len);
+	if (id < 0x4800) {
+		p = ((char**) 0x143a1c0)[id];
+		if (p == 0) {
+			return 0;
+		}
+		if (strlen(p) > 0x17c0) {
+			sprintf(message, "hst_ParseText_Fake_1st_Pass() failed: Label %i is too long", id);
+			return 0;
+		}
+		strncpy(buffer, p, 0x17c0);
+	}
+	else {
+		strcpy(buffer, (char*) id);
+	}
+	p = buffer;
+	while (*p != 0) {
+		if (*p == '[') {
+			if (open != 0) {
+				sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
+				return 0;
+			}
+			open = p;
+			p++;
+		}
+		else if (*p == '#') {
+			if (open == 0 || hash != 0) {
+				sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
+				return 0;
+			}
+			hash = p;
+			p++;
+		}
+		else if (*p == ']') {
+			if (open == 0 || hash == 0) {
+				sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
+				return 0;
+			}
+			memmove(p, p + 1, strlen(p + 1) + 1);
+			memmove(open, hash + 1, strlen(hash + 1) + 1);
+			p += (open - hash) - 1;
+			hash = 0;
+			open = 0;
+		}
+		else {
+			p++;
+		}
+	}
+	if (open != 0 || hash != 0) {
+		sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
+		return 0;
+	}
+	sprintf(output, "%s", buffer);
+	return 1;
 }
 #endif
 #if !defined(REBREW_GOLD)

@@ -13,6 +13,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 {
 	int* mesh;
 	unsigned int i;
+	unsigned int k;
 	unsigned int sunStart;
 	int j;
 	char* light;
@@ -36,7 +37,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 	volatile float accum[3];
 	float triNorm[3];
 	volatile float conv;
-	int* pIdx;
+	volatile int* pIdx;
 	char** listPtr;
 	D3_LIGHT_ACCUM_QUERY* volatile vq;
 
@@ -114,20 +115,17 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 		);
 		invScale = 20.0f / *(float*) (mesh[4] + 0x1d4);
 		minY = *(float*) (mesh[4] + 0x6c);
-		for (i = sunStart; i < q->count; i++) {
-			light = q->list[i];
+		for (k = sunStart; k < q->count; k++) {
+			light = q->list[k];
 			if (*(int*) (light + 0x218) != 7) {
 				continue;
 			}
 			intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958);
-			ltBase = *(char**) (light + 0x1e8);
-			lt[0] = *(float*) (ltBase + 0x188);
+			lt[0] = *(float*) (*(volatile char**) (light + 0x1e8) + 0x188);
 			intensity = intensity * *(float*) (light + 0x94);
-			ltBase = *(char**) (light + 0x1e8);
-			lt[1] = *(float*) (ltBase + 0x18c);
+			lt[1] = *(float*) (*(volatile char**) (light + 0x1e8) + 0x18c);
 			intensity = intensity * 0.01f;
-			ltBase = *(char**) (light + 0x1e8);
-			lt[2] = *(float*) (ltBase + 0x190);
+			lt[2] = *(float*) (*(volatile char**) (light + 0x1e8) + 0x190);
 			vert = (float*) mesh[0] + 12;
 			for (j = 0; j < mesh[2]; j++, vert += 20) {
 				normSrc = *(float**) (vert + 6);
@@ -162,8 +160,8 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			accum[0] = 0.0f;
 			accum[1] = 0.0f;
 			accum[2] = 0.0f;
-			for (i = sunStart; i < q->count; i++) {
-				light = q->list[i];
+			for (k = sunStart; k < q->count; k++) {
+				light = q->list[k];
 				if (*(int*) (light + 0x218) == 7) {
 					ltBase = *(char**) (light + 0x1e8);
 					intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.001f;

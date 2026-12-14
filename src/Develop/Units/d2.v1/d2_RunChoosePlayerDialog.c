@@ -217,10 +217,11 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 			}
 			else {
 				v9--;
-				redraw = 1;
+				goto L_redraw;
 			}
 		}
 		if (redraw != 0) {
+		L_redraw:
 			for (i = 0; i < 5; i++) {
 				id = d2_GetWindowListItem(dlg, 0, i);
 				if (i <= v9) {
@@ -306,10 +307,15 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 			d2_MenuPlayerSetup[0] = 0;
 			g_7e23e1 = 0;
 			g_7e23e2 = 0x12;
+			if (d2_MenuPlayerSetup[0] == -1) {
+				result = a1;
+			}
+			else {
+				result = 1;
+			}
 			d2_PlayerCoatOfArms = PLAYER_CONTROL_RESOURCE(
 				*(int*) (((list * 8 - list) * 5 + *(int*) (list * 0x8c + PLAYER_RADIO_SELECTED)) * 4 + PLAYER_RADIO_IDS)
 			);
-			result = d2_MenuPlayerSetup[0] == -1 ? a1 : 1;
 			d2_DialogCloseRequested = 1;
 		}
 		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {

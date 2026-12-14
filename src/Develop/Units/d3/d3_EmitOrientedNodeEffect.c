@@ -18,7 +18,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	float pos[4];
 	float dir[4];
 	float angles[4];
-	float dot;
+	double dot;
 	float s[3];
 
 	d3_TransformPoint(effectNode, effectNode + 0x4c, base);
@@ -45,13 +45,11 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	dir[0] = base[0] - pos[0];
 	dir[2] = base[2] - pos[2];
 	d3_NormalizeVector(dir);
-	dot = d3_UnitAxisVectors[2] * dir[2] + d3_UnitAxisVectors[1] * dir[1] + d3_UnitAxisVectors[0] * dir[0];
-	if (dot < -1.0 || !(dot < 1.0)) {
-		angles[1] = acos(dot < -1.0 ? -1.0 : 1.0);
-	}
-	else {
-		angles[1] = acos(dot);
-	}
+	angles[1] = acos(
+		(dot = (*((float*) 0x662d48) * dir[2] + *((float*) 0x662d44) * dir[1]) + d3_UnitAxisVectors[0] * dir[0]) < 1.0
+			? (dot < -1.0 ? -1.0 : dot)
+			: 1.0
+	);
 	if (dir[0] > 0.0) {
 		angles[1] = -angles[1];
 	}
@@ -63,13 +61,9 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	level[2] = base[2] - pos[2];
 	d3_NormalizeVector(dir);
 	d3_NormalizeVector(level);
-	dot = dir[2] * level[2] + dir[1] * level[1] + dir[0] * level[0];
-	if (dot < -1.0 || !(dot < 1.0)) {
-		angles[0] = acos(dot < -1.0 ? -1.0 : 1.0);
-	}
-	else {
-		angles[0] = acos(dot);
-	}
+	angles[0] = acos(
+		(dot = (dir[2] * level[2] + dir[1] * level[1]) + dir[0] * level[0]) < 1.0 ? (dot < -1.0 ? -1.0 : dot) : 1.0
+	);
 	if (dir[1] < 0.0) {
 		angles[0] = -angles[0];
 	}

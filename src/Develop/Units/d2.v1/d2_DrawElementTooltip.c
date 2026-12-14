@@ -23,10 +23,11 @@ void d2_DrawElementTooltip(char* e)
 {
 #if defined(REBREW_GOLD)
 	char* name;
-	int fl;
+	volatile int fl;
+	int m;
 	int x;
 	int y;
-	char* tex;
+	int fnt;
 
 	name = e + 0xbc;
 	if (*name != 0 && !(*(int*) (e + 0x1c0) & 0x40)) {
@@ -35,13 +36,14 @@ void d2_DrawElementTooltip(char* e)
 			fl = 9;
 		}
 		if (*(int*) (e + 0x60) != 0) {
-			fl |= 0x10;
+			*(int*) &fl |= 0x10;
 		}
 		if (*(int*) (e + 0x44) != 0) {
-			fl |= 4;
+			*(int*) &fl |= 4;
 		}
+		m = (*(int*) (e + 0x1c0) & 0x40) ? 0 : 0x20;
 		if (*(int*) (e + 0x1c0) & 8) {
-			fl |= 0x20;
+			*(int*) &fl |= m;
 		}
 		x = *(short*) (e + 0x10);
 		if (*(int*) (e + 0x1cc) != -1) {
@@ -50,27 +52,46 @@ void d2_DrawElementTooltip(char* e)
 		y = *(short*) (e + 0x12);
 		if (*(int*) (e + 0x1d0) != -1) {
 			y += *(int*) (e + 0x1d0);
-		} else {
+		}
+		else {
 			y -= 0x10;
 		}
-		d2_SetCurrentFont(*(int*) (e + 0x1bc) != 0 ? *(int*) (e + 0x1bc) : d2_DefaultFontId + 1);
-		if (*(int*) (e + 0x1c0) & 0x20) {
-			tex = d2_BlackTexture;
+		fnt = *(int*) (e + 0x1bc);
+		d2_SetCurrentFont(fnt != 0 ? fnt : d2_DefaultFontId + 1);
+		if (*(int*) (e + 0x1c0) & m) {
 			d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(
-				tex,
+				d2_BlackTexture,
 				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,
 				*(short*) (e + 0x12) + *(int*) (e + 0x1c8) / 2,
 				0,
-				(float) *(int*) (e + 0x1c4) / (float) *(unsigned int*) (tex + 0x74),
-				(float) *(int*) (e + 0x1c8) / (float) *(unsigned int*) (tex + 0x74),
-				0.5f);
+				(float) *(int*) (e + 0x1c4) / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
+				(float) *(int*) (e + 0x1c8) / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
+				0.5f
+			);
 			d2_LockSurface(*(char**) &d2_ScreenSurface);
 		}
 		if (*(int*) (e + 0x1c0) & 4) {
-			d2_RenderWrappedText(*(short*) (e + 0x10) - 0x30, *(short*) (e + 0x12) + *(short*) (e + 0x16), *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), d2_ScreenSurface, name, fl);
-		} else {
-			d2_RenderWrappedText(x - 0x30, y, *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), d2_ScreenSurface, name, fl);
+			d2_RenderWrappedText(
+				*(short*) (e + 0x10) - 0x30,
+				*(short*) (e + 0x12) + *(short*) (e + 0x16),
+				*(int*) (e + 0x1c4) + 0x60,
+				*(short*) (e + 0x16),
+				d2_ScreenSurface,
+				name,
+				fl
+			);
+		}
+		else {
+			d2_RenderWrappedText(
+				x - 0x30,
+				y,
+				*(int*) (e + 0x1c4) + 0x60,
+				*(short*) (e + 0x16),
+				d2_ScreenSurface,
+				name,
+				fl
+			);
 		}
 	}
 #else
@@ -101,18 +122,43 @@ void d2_DrawElementTooltip(char* e)
 		y = *(int*) (e + 0x14);
 		if (*(int*) (e + 0x1e0) != -1) {
 			y += *(int*) (e + 0x1e0);
-		} else {
+		}
+		else {
 			y -= 0x10;
 		}
 		d2_SelectFont(*(int*) (e + 0x1cc) != 0 ? *(int*) (e + 0x1cc) : d2_DefaultFont + 1);
 		if (*(int*) (e + 0x1d0) & 0x20) {
 			d2_FlushQueuedQuads(0, 0, 0);
-			d2_DrawTexturedQuad(*(int*) (e + 0x10), *(int*) (e + 0x14), *(int*) (e + 0x1d4), *(int*) (e + 0x1d8), *(int*) (d2_BlackTexture + 0x50), 0.5f);
+			d2_DrawTexturedQuad(
+				*(int*) (e + 0x10),
+				*(int*) (e + 0x14),
+				*(int*) (e + 0x1d4),
+				*(int*) (e + 0x1d8),
+				*(int*) (d2_BlackTexture + 0x50),
+				0.5f
+			);
 		}
 		if (*(int*) (e + 0x1d0) & 4) {
-			d2_DrawWordWrappedText(*(int*) (e + 0x10) - 0x30, *(int*) (e + 0x14) + *(int*) (e + 0x1c), *(int*) (e + 0x1d4) + 0x60, *(int*) (e + 0x1c), d2_ScreenSurface, name, fl);
-		} else {
-			d2_DrawWordWrappedText(x - 0x30, y, *(int*) (e + 0x1d4) + 0x60, *(int*) (e + 0x1c), d2_ScreenSurface, name, fl);
+			d2_DrawWordWrappedText(
+				*(int*) (e + 0x10) - 0x30,
+				*(int*) (e + 0x14) + *(int*) (e + 0x1c),
+				*(int*) (e + 0x1d4) + 0x60,
+				*(int*) (e + 0x1c),
+				d2_ScreenSurface,
+				name,
+				fl
+			);
+		}
+		else {
+			d2_DrawWordWrappedText(
+				x - 0x30,
+				y,
+				*(int*) (e + 0x1d4) + 0x60,
+				*(int*) (e + 0x1c),
+				d2_ScreenSurface,
+				name,
+				fl
+			);
 		}
 	}
 #endif

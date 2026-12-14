@@ -9,7 +9,7 @@ void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
 		unsigned char* pixel;
 		unsigned int row;
 		y = 0;
-		pixel = output + 2;
+		pixel = output;
 		row = size;
 		do {
 			int bottom;
@@ -30,16 +30,19 @@ void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
 			neg_top_step = -top_step;
 			bottom_step = (bottom >> 8) * step;
 			neg_bottom_step = -bottom_step;
-			for (p = pixel, column = size; column != 0; p += 4, --column) {
-				p[-2] = (top >> 8);
-				p[-1] = (right_top >> 8);
-				p[0] = (bottom >> 8);
-				p[1] = (right_bottom >> 8);
+			p = pixel;
+			column = size;
+			do {
+				p[0] = (top >> 8);
+				p[1] = (right_top >> 8);
+				p[2] = (bottom >> 8);
+				p[3] = (right_bottom >> 8);
 				top += neg_top_step;
 				right_top += top_step;
-				right_bottom += bottom_step;
+				p += 4;
 				bottom += neg_bottom_step;
-			}
+				right_bottom += bottom_step;
+			} while (--column != 0);
 			y += step;
 			pixel += size * 4;
 		} while (--row != 0);

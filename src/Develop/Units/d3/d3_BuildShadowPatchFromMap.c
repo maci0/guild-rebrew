@@ -47,8 +47,15 @@ typedef struct GOLDTL_TileUv {
 
 /* ADDRESS: GOLDTL 0x00457c10 */
 /* ADDRESS: GOLDDE 0x0044d3d0 */
-void* d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map, int step,
-	int* rect, GOLDTL_TileUv* uv, unsigned long diffuse)
+void* d3_BuildShadowPatchFromMap(
+	void* vb,
+	void* ib,
+	GOLDTL_TileMap* map,
+	int step,
+	int* rect,
+	GOLDTL_TileUv* uv,
+	unsigned long diffuse
+)
 {
 	GOLDTL_BufferVtbl* ops;
 	unsigned short* idx;
@@ -82,7 +89,10 @@ void* d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map, int st
 	ops->Lock(vb, 0, (h + 1) * (w + 1) * 0x18, (void**) &verts, 0x2000);
 	ops = *(GOLDTL_BufferVtbl**) ib;
 	ops->Lock(ib, 0, w * h * 0xc, &idxs, 0x2000);
-	if (verts == 0 || idxs == 0) {
+	if (verts == 0) {
+		goto cleanup;
+	}
+	if (idxs == 0) {
 		goto cleanup;
 	}
 
@@ -123,14 +133,13 @@ void* d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map, int st
 	ops->Unlock(vb);
 	verts = 0;
 
-	tile = map->rows[step / 2] + (rect[2] / step * map->stride) / step
-		+ rect[0] / step;
+	tile = (rect[2] / step * map->stride) / step + map->rows[step >> 1] + rect[0] / step;
 	row = 0;
+	row0 = 0;
+	row1 = w + 1;
 	while (row < h) {
 		x = 0;
 		if (w > 0) {
-			row0 = row * (w + 1);
-			row1 = (row + 1) * (w + 1);
 			do {
 				idx = idxs;
 				if (tile[x] & 0x80) {
@@ -140,7 +149,8 @@ void* d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map, int st
 					idx[3] = (x + row1);
 					idx[4] = (x + row0 + 1);
 					idx[5] = (x + row1 + 1);
-				} else {
+				}
+				else {
 					idx[0] = (x + row1);
 					idx[1] = (x + row0);
 					idx[2] = (x + row1 + 1);
@@ -153,6 +163,8 @@ void* d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map, int st
 			} while (x < w);
 		}
 		tile += map->stride / step;
+		row0 = row1;
+		row1 += w + 1;
 		row++;
 	}
 	ops = *(GOLDTL_BufferVtbl**) ib;

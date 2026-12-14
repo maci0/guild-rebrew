@@ -191,17 +191,25 @@ void d3_RenderScene(char a0, int a1)
 	int* drawNode;
 	float fogDistance;
 	int drawFlags;
+	int spare;
+	int lockTmp;
+	unsigned char matLo;
+	unsigned char matHi;
+	unsigned char matShift;
+	unsigned char nodeFlags;
+	unsigned char nodeByte;
 
 	v3 = d3_SceneRenderLock;
+	spare = a1;
 	if (d3_SceneRenderLock < 0) {
 		v3 = 0;
-		d3_SceneRenderLock = 0;
+		d3_SceneRenderLock = v3;
 	}
 	if (d3_Initialized && !v3 && *(int*) &d3_ActiveCamera) {
 		v10 = 3;
 		d3_SceneRenderLock = 1;
 		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) ADDR_6B805C, 1.0f, 0);
-		*(int*) &d3_FrameMaxDepth = 0;
+		*(int*) &d3_FrameMaxDepth = v3;
 		*(int*) &d3_FrameMinDepth = 0x501502f9;
 		if (*(int*) &d3_CurrentFloor) {
 			d3_UpdateFloorVisibility(*(int*) &d3_CurrentFloor);
@@ -216,10 +224,18 @@ void d3_RenderScene(char a0, int a1)
 		}
 		if (*(int*) &d3_CurrentFloor) {
 			if (d3_FogEnabled && d3_FloorFogClampEnabled) {
-				fogDistance = d3_CalcFloorFogDistance(*(int*) &d3_CurrentFloor, *(int*) &d3_ActiveCamera + 0x4c, *(int*) &d3_ActiveCamera + 0x18c);
+				fogDistance = d3_CalcFloorFogDistance(
+					*(int*) &d3_CurrentFloor,
+					*(int*) &d3_ActiveCamera + 0x4c,
+					*(int*) &d3_ActiveCamera + 0x18c
+				);
 				if (fogDistance < d3_SceneFogEnd) {
-					d3_SetFogRange((1.0f - (d3_SceneFogEnd - fogDistance) / d3_SceneFogEnd) * d3_SceneFogStart, fogDistance);
-				} else {
+					d3_SetFogRange(
+						(1.0f - (d3_SceneFogEnd - fogDistance) / d3_SceneFogEnd) * d3_SceneFogStart,
+						fogDistance
+					);
+				}
+				else {
 					d3_SetFogRange(d3_SceneFogStart, d3_SceneFogEnd);
 				}
 			}
@@ -227,7 +243,7 @@ void d3_RenderScene(char a0, int a1)
 			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x25, *(int*) &d3_FogEnd);
 		}
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x8b, -1);
-		d3_BeginScenePass(d3_FogEnabled, *(int*) ADDR_6B805C, 1);
+		d3_BeginScenePass((unsigned char) d3_FogEnabled, *(int*) ADDR_6B805C, 1);
 		if (d3_ActiveSky) {
 			d3_UpdateAndRenderSky(d3_ActiveSky);
 		}
@@ -245,20 +261,35 @@ void d3_RenderScene(char a0, int a1)
 		}
 		for (outer = d3_AlphaRenderListHead; outer; outer = (int*) outer[10]) {
 			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
-			if (outer[6] >= 0) {
+			if (outer[6] < 0) {
+				d3_SelectActiveObjectLights(
+					outer[4],
+					outer[5],
+					*(int*) (*outer + 0x1cc) + 0x280,
+					(int) d3_ReflectionMatrix,
+					(int) d3_ReflectionNormalMatrix
+				);
+			}
+			else {
 				d3_SelectActiveObjectLights(outer[4], outer[5], *(int*) (*outer + 0x1cc) + 0x280, 0, 0);
-			} else {
-				d3_SelectActiveObjectLights(outer[4], outer[5], *(int*) (*outer + 0x1cc) + 0x280, (int) d3_ReflectionMatrix, (int) d3_ReflectionNormalMatrix);
 			}
 			drawNode = outer;
 			do {
 				v3 = drawNode[3];
 				DEV_43ad20->vtbl->SetTexture(DEV_43ad20, 0, *(int*) (v3 + 0x50));
-				drawFlags = *(unsigned char*) ((int) drawNode + 0x1e);
-				d3_SetRenderMaterialState(*(unsigned char*) ((int) drawNode + 0x1c),
-					(*(unsigned char*) (v3 + 0x54) & 1) * 2 | (drawFlags & 1), drawNode[8],
-					(*(unsigned char*) (v3 + 0x54) >> 3) & 1, (drawFlags >> 1) & 1);
-				if (!(*(unsigned char*) (v3 + 0x54) & 8) && ((unsigned int) drawNode[6] >> 0x1b & 1) != (unsigned int) (v10 == 2)) {
+				nodeFlags = *(unsigned char*) ((int) drawNode + 0x1e);
+				nodeByte = *(unsigned char*) (v3 + 0x54);
+				matLo = nodeByte & 1;
+				matLo = (unsigned char) (matLo + matLo);
+				matLo = (unsigned char) (matLo | (nodeFlags & 1));
+				matShift = (unsigned char) (nodeByte >> 3);
+				matShift = (unsigned char) (matShift & 1);
+				matHi = (unsigned char) (nodeFlags >> 1);
+				matHi = (unsigned char) (matHi & 1);
+				drawFlags = *(int*) ((int) drawNode + 0x20);
+				d3_SetRenderMaterialState(*(unsigned char*) ((int) drawNode + 0x1c), matLo, drawFlags, matShift, matHi);
+				if (!(*(unsigned char*) (v3 + 0x54) & 8) &&
+					((unsigned int) drawNode[6] >> 0x1b & 1) != (unsigned int) (v10 == 2)) {
 					v10 = (~drawNode[6] & 0x8000000U | 0x10000000) >> 0x1b;
 					DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, v10);
 				}
@@ -272,7 +303,7 @@ void d3_RenderScene(char a0, int a1)
 			d3_RenderShadowPatches(*(int*) &d3_ActiveCamera);
 		}
 		if (*(int*) &d3_CurrentFloor) {
-			d3_RenderWaterFloorCells(*(int*) &d3_CurrentFloor, a1);
+			d3_RenderWaterFloorCells(*(int*) &d3_CurrentFloor, spare);
 		}
 		m_pool_clear((int) &d3_RenderNodePool);
 		d3_AlphaRenderListHead = 0;
@@ -281,14 +312,16 @@ void d3_RenderScene(char a0, int a1)
 		if (d3_FrameMinDepth == flt_1_0000ep10) {
 			*(int*) &d3_FrameMinDepth = 0;
 		}
+		lockTmp = d3_SceneRenderLock;
 		*(int*) &d3_LastRenderedVertexCount = *(int*) &d3_RenderedVertexCount;
 		*(int*) &d3_LastRenderedFaceCount = d3_RenderedFaceCount;
 		*(int*) &d3_LastSceneStat = *(int*) ADDR_1042A00;
 		*(int*) &d3_LastFrameFaceCount = d3_FrameFaceCount;
-		d3_SceneRenderLock -= 1;
+		lockTmp -= 1;
 		*(int*) &d3_LastFramePolyCount = d3_FrameVertexCount;
 		d3_AuxiliaryFrameStat = 0;
 		*(int*) &d3_LastSceneAuxStat = *(int*) ADDR_1052BB0;
+		d3_SceneRenderLock = lockTmp;
 	}
 }
 #endif

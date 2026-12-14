@@ -116,6 +116,7 @@ void d2_HandleSliderInput(void)
 		SLIDER_SELECTED = *(int*) 0x5febcc;
 	}
 	else {
+		SLIDER_SELECTED = SLIDER_SELECTED;
 		*(int*) 0x5febcc = -1;
 	}
 #endif
@@ -135,8 +136,6 @@ void d2_HandleSliderInput(void)
 		my = SLIDER_MOUSE_Y;
 	}
 #if defined(REBREW_GOLD)
-	flags = SLIDER_VALUE(s, 0x88, value_098);
-	limit = SLIDER_VALUE(s, 0x90, value_0a0);
 #endif
 	if (SLIDER_DRAG != 0) {
 		font = (*(char**) &s->data);
@@ -160,7 +159,7 @@ void d2_HandleSliderInput(void)
 				pos = ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
 			}
 			else if ((flags & 1) && my > s->y + bar->h && my < s->y + s->height - bar->h) {
-				pos = ((s->y + s->height - g->h - my) * ((double) range / page) + min + 0.5);
+				pos = ((s->y + s->height - bar->h - g->h - my) * ((double) range / page) + min + 0.5);
 			}
 			else {
 				goto keyboard;
@@ -197,14 +196,24 @@ keyboard:;
 		min = SLIDER_VALUE(s, 0x80, value_090);
 		if (SLIDER_UP(s) != 0) {
 #if defined(REBREW_GOLD)
-			pos += (flags & 2) ? -1 : 1;
+			if ((flags & 2) != 0) {
+				pos--;
+			}
+			else {
+				pos++;
+			}
 #else
 			pos--;
 #endif
 		}
 		else if (SLIDER_DOWN(s) != 0) {
 #if defined(REBREW_GOLD)
-			pos += (flags & 2) ? 1 : -1;
+			if ((flags & 2) != 0) {
+				pos++;
+			}
+			else {
+				pos--;
+			}
 #else
 			pos++;
 #endif
