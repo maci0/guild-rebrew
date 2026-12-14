@@ -1,10 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-#if defined(REBREW_SERVERDE)
-#define RAW_PACKET_ALLOC_TAG "tmp"
-#else
 extern char str_tmp[4];
 #define RAW_PACKET_ALLOC_TAG str_tmp
-#endif
 #include <string.h>
 
 int gm_LookupEntityRecordById(int value);

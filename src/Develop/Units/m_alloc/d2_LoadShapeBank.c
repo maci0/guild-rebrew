@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern char str_rb[];
-extern char str_d2_shp_GrabShape_Bank[];
+extern char str_rb[3];
 
 char* m_alloc(int size, const char* tag);
 
@@ -20,7 +19,7 @@ char* d2_LoadShapeBank(const char* name)
 	fseek(f, 0, SEEK_END);
 	len = ftell(f);
 	fseek(f, 0, SEEK_SET);
-	buf = m_alloc(len, str_d2_shp_GrabShape_Bank);
+	buf = m_alloc(len, "d2:shp:GrabShape:Bank");
 	memset(buf, 0, len);
 	fread(buf, len, 1, f);
 	fclose(f);
