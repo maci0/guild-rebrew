@@ -19,6 +19,7 @@ int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 int cm_ExAdvanceGameTick(char* x, char* out)
 {
 	int i;
+	ENTITY_RECORD_VIEW* slot;
 
 	if (gm_CompareGameTime(&(*(GAME_TIMESTAMP*) &gm_GameTime), (GAME_TIMESTAMP*) (x + 0x10)) < 0) {
 		(*(GAME_TIMESTAMP*) &gm_GameTime) = *(GAME_TIMESTAMP*) (x + 0x10);
@@ -38,8 +39,9 @@ int cm_ExAdvanceGameTick(char* x, char* out)
 		if (ai_TickEnabled != 0) {
 			ai_DispatchedTradeCount = 0;
 			for (i = 0; i < 0x300; i++) {
-				if (*(unsigned short*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i])) != 0xffff) {
-					ai_EvaluateMeister(((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]));
+				slot = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i];
+				if (slot->entity_index != 0xffff) {
+					ai_EvaluateMeister((char*) slot);
 				}
 			}
 			ai_StepEntityTurns();

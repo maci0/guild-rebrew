@@ -1,17 +1,17 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 int cm_EnqueueClientPacket(void*);
 
-typedef struct {
-	int v[9];
-} Body9;
+typedef struct CM_ALLOC_ALCHEMIST_BODY {
+	int payload[9];
+} CM_ALLOC_ALCHEMIST_BODY;
 /* SIZE 0x24 */
 
 /* ADDRESS: GOLDDE 0x004b44f0 */
-void cm_SendAllocAlchemist(Body9* source)
+void cm_SendAllocAlchemist(CM_ALLOC_ALCHEMIST_BODY* source)
 {
 	char buf[0x9c];
 
 	buf[0] = cmdt_ALLOC_ALCHEMIST;
-	*(Body9*) (buf + 0x10) = *source;
+	*(CM_ALLOC_ALCHEMIST_BODY*) (buf + 0x10) = *source;
 	cm_EnqueueClientPacket(buf);
 }
