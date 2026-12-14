@@ -1,12 +1,23 @@
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
+
 #include <string.h>
 
 /* ADDRESS: GOLD 0x004c46d0 */
 /* ADDRESS: GOLDTL 0x004c5040 */
 /* ADDRESS: GOLDDE 0x004b2a50 */
-int cm_SendAllocClientSpieler(int motherId, int fatherId, short look, char face, int seed, char hair, char body, char* name, char* familyName)
+int cm_SendAllocClientSpieler(
+	int motherId,
+	int fatherId,
+	short look,
+	char face,
+	int seed,
+	char hair,
+	char body,
+	char* name,
+	char* familyName
+)
 {
 	char buf[0x9c];
 

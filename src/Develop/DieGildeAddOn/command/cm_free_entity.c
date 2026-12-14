@@ -41,18 +41,22 @@ int cm_ExFreeEntity(void* e, char* flag)
 
 	id = cm_ResolveSpecialEntityId((int) e, ((CM_FREE_ENTITY_CMD*) e)->entity_id);
 	((CM_FREE_ENTITY_CMD*) e)->entity_id = id;
-	if (!gm_ResolveEntityById(&e, &existing, &stat, id))
+	if (!gm_ResolveEntityById(&e, &existing, &stat, id)) {
 		return 1;
+	}
 	if (e != 0) {
-		if (gm_FreeGebaeude(e))
+		if (gm_FreeGebaeude(e)) {
 			return 1;
+		}
 	}
 	else {
-		if (existing != 0)
+		if (existing != 0) {
 			return 1;
+		}
 		gm_KillSpieler(((ENTITY_SLOT*) stat)->entity_index.u16, 1);
 	}
-	if (flag != 0)
+	if (flag != 0) {
 		*flag = 1;
+	}
 	return 0;
 }
