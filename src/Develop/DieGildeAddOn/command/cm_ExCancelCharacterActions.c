@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int sprintf(char*, char*, ...);
+#include <stdio.h>
 char* ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 void ch_CreateAction(char*, int, int);
