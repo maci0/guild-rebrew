@@ -75,7 +75,6 @@ extern char str_d3fl_OverDrawSubMap[20];
 extern char str_d3fl_UniqueIndices[19];
 extern char str_d3fl_UniqueVertexIndices[25];
 extern char str_d3fl_VertexSubMap[18];
-#if defined(REBREW_GOLDDE)
 #define MESH_STR_67A694 str_d3fl_MaterialSubMap
 #define MESH_STR_67A680 str_d3fl_OverDrawSubMap
 #define MESH_STR_67A668 str_d3fl_BestOverDrawSubMap
@@ -85,17 +84,6 @@ extern char str_d3fl_VertexSubMap[18];
 #define MESH_STR_67A60C str_d3fl_BlendVertexIndices
 #define MESH_STR_67A5F8 str_d3fl_BlendIndices
 #define MESH_STR_67A5E0 str_d3fl_BlendAttributes
-#else
-#define MESH_STR_67A694 ((const char*) 0x67a694)
-#define MESH_STR_67A680 ((const char*) 0x67a680)
-#define MESH_STR_67A668 ((const char*) 0x67a668)
-#define MESH_STR_67A654 ((const char*) 0x67a654)
-#define MESH_STR_67A638 ((const char*) 0x67a638)
-#define MESH_STR_67A624 ((const char*) 0x67a624)
-#define MESH_STR_67A60C ((const char*) 0x67a60c)
-#define MESH_STR_67A5F8 ((const char*) 0x67a5f8)
-#define MESH_STR_67A5E0 ((const char*) 0x67a5e0)
-#endif
 
 /* ADDRESS: GOLDTL 0x0043c640 */
 /* ADDRESS: GOLDDE 0x00435210 */
