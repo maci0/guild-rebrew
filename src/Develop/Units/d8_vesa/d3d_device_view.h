@@ -18,7 +18,7 @@ struct D3D_DEVICE_VIEW {
 
 extern void* d3_Direct3DDevice8;
 extern int dd_LineVertexCount;
-extern char dd_LineVertexData[];
+extern void* dd_LineVertexData;
 
 #ifndef REBREW_SERVER
 void dd_EndLines(void);
