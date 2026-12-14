@@ -24,6 +24,8 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
+/* ADDRESS: GOLD 0x004c45c0 */
+/* ADDRESS: GOLDTL 0x004c4f30 */
 /* ADDRESS: GOLDDE 0x004b2940 */
 int cm_RequestAllocRaum(unsigned char id, int value, ALLOC_RAUM_BLK* block, unsigned short extra)
 {

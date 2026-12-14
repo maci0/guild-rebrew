@@ -8,6 +8,8 @@
 char* ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
+/* ADDRESS: GOLD 0x004c9c80 */
+/* ADDRESS: GOLDTL 0x004ca830 */
 /* ADDRESS: GOLDDE 0x004b8010 */
 int cm_SetCharacterPosition(char* x, char* out)
 {

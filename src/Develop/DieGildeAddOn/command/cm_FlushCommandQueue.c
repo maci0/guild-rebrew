@@ -7,6 +7,8 @@ extern unsigned char* nt_SendCmd;
 
 int cm_EnqueueCommand(char* node);
 
+/* ADDRESS: GOLD 0x004c3680 */
+/* ADDRESS: GOLDTL 0x004c3ff0 */
 /* ADDRESS: GOLDDE 0x004b1a00 */
 int cm_FlushCommandQueue(void)
 {

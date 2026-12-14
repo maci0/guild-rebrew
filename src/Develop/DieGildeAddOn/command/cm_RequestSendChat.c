@@ -7,6 +7,8 @@
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
+/* ADDRESS: GOLD 0x004c5aa0 */
+/* ADDRESS: GOLDTL 0x004c6560 */
 /* ADDRESS: GOLDDE 0x004b3e20 */
 void cm_RequestSendChat(char* src)
 {
