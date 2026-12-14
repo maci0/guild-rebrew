@@ -418,14 +418,17 @@ if [ -f references/dxsdk8/lib/d3dx8.lib ]; then
         lm=$(rebrew library match --lib references/dxsdk8/lib/d3dx8.lib --target "$d3dx_target" --json 2>&1)
         lmrc=$?
         cnt=$(echo "$lm" | "${PYTHON3:-python3}" -c 'import json,sys
-try: print(len(json.load(sys.stdin).get("findings", [])))
+try:
+    d = json.load(sys.stdin)
+    if "error" in d or "findings" not in d: print("ERR")
+    else: print(len(d["findings"]))
 except Exception: print("ERR")' 2>/dev/null)
-        echo "d3dx8 lib-match findings ($d3dx_module): $cnt"
+        if [ "$cnt" = "ERR" ]; then echo "d3dx8 lib-match findings ($d3dx_module): ERR (rc=$lmrc)"; else echo "d3dx8 lib-match findings ($d3dx_module): $cnt"; fi
         if [ "$cnt" != "0" ] && [ "$cnt" != "ERR" ]; then
             echo "REGRESSION: $cnt $d3dx_module function(s) are D3DX8 library code"
             echo "$lm" | head -40
             rc=1
-        elif [ "$cnt" = "ERR" ] || [ "$lmrc" -ge 2 ]; then
+        elif [ "$cnt" = "ERR" ] || [ "$lmrc" -ne 0 ]; then
             echo "REGRESSION: rebrew library match d3dx8 failed on $d3dx_module"
             echo "$lm" | head -40
             rc=1
