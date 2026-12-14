@@ -3,9 +3,9 @@
 #pragma pack(push, 1)
 
 typedef struct {
-	int a;
-	int b;
-	char c;
+	int id;
+	unsigned char k;
+	int v;
 } SET_LAW_BODY;
 /* SIZE 0x9 */
 
