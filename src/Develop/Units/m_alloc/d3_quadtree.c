@@ -7,8 +7,6 @@ typedef struct Link {
 	struct Link* next;
 } Link;
 
-extern char d3_QuadtreeNodePool[];
-
 void m_pool_free(void*, void*);
 
 /* ADDRESS: GOLDDE 0x00449ee0 */

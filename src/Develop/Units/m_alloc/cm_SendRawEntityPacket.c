@@ -8,7 +8,7 @@ extern char str_tmp[4];
 #include <string.h>
 
 int gm_LookupEntityRecordById(int value);
-int cm_StageRawPacketPayload(unsigned short size, void* p);
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDTL 0x004c5580 */
