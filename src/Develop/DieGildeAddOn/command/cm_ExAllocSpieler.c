@@ -6,8 +6,7 @@ int rand(void);
 void srv_SeedRandom(int a0);
 int cm_ResolveSpecialEntityId(void* a0, int a1);
 int gm_StartFilteredEntitySearch(int a0, int a1, int a2);
-int gm_AllocClientSpieler(int a0, int a1, int a2, unsigned short a3,
-                        int a4, int a5, int a6, int a7);
+int gm_AllocClientSpieler(int a0, int a1, int a2, unsigned short a3, int a4, int a5, int a6, int a7);
 
 /* ADDRESS: GOLDTL 0x004c7790 */
 /* ADDRESS: GOLDDE 0x004b4f70 */
@@ -19,19 +18,22 @@ int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 
 	if (nt_ClientSocket != -1) {
 		gm_NextEntityId = packet->f_10;
-	} else {
+	}
+	else {
 		packet->f_26 = rand();
 	}
 	srv_SeedRandom(packet->f_26);
 	v = packet->f_1f;
 	if (v == -1) {
 		arg = 0;
-	} else {
+	}
+	else {
 		v = cm_ResolveSpecialEntityId(packet, v);
 		packet->f_1f = v;
 		arg = gm_StartFilteredEntitySearch(1, 1, v);
-		if (arg == 0)
+		if (arg == 0) {
 			return 1;
+		}
 	}
 	r = (unsigned short) gm_AllocClientSpieler(
 		packet->f_14,
@@ -41,9 +43,11 @@ int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 		arg,
 		packet->f_23,
 		packet->f_24,
-		packet->f_25);
-	if (r == 0xffff)
+		packet->f_25
+	);
+	if (r == 0xffff) {
 		return 1;
+	}
 	r = r * 540;
 	cm_LastEntityId = *(int*) (gm_EntitySlotTable + r + 4);
 	if (reply != 0) {

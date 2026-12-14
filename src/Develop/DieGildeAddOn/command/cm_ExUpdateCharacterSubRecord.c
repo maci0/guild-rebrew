@@ -12,11 +12,13 @@ int cm_ExUpdateCharacterSubRecord(char* x, char* out)
 	int k;
 
 	a = ch_FindCharacterByName(x + 0x10);
-	if (a == 0)
+	if (a == 0) {
 		return 1;
+	}
 	c = ((CH_CHARACTER_RECORD*) a)->f_128.p;
-	if (c == 0 || c[9] != 0x3a)
+	if (c == 0 || c[9] != 0x3a) {
 		return 2;
+	}
 	i = 0;
 	if (*(char**) (c + 0xf4) != 0) {
 		*(int*) (c + 0xf0) = *(int*) (x + 0x2c);

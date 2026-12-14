@@ -1,4 +1,4 @@
-extern char *tp_ch_PathGrid;
+extern char* tp_ch_PathGrid;
 
 unsigned short gm_RandomMod(int);
 void d3_GridPointToWorld(char*, int, int, int);

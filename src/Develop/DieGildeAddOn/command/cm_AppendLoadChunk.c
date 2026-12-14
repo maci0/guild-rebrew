@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
-#include <string.h>
 
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x004b4e50 */
 int cm_AppendLoadChunk(char* src, char* out)

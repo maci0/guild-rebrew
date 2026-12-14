@@ -21,7 +21,11 @@ int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
 
 	e = *a;
 	if (!m_is_tracked(e)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterPhasespeed: invalid handle...");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterPhasespeed: invalid handle..."
+		);
 		return 0;
 	}
 	fx = *x * 0.01f;
