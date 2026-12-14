@@ -167,3 +167,6 @@
 
 .globl _d3_FloorLightFalloffTable
 .set _d3_FloorLightFalloffTable, 0xfb9940
+
+.globl _str_dummy_TUER
+.set _str_dummy_TUER, 0x602834
