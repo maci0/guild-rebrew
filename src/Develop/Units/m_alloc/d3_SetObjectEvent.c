@@ -1,5 +1,7 @@
 #include <string.h>
 
+#include "Develop/Units/m_alloc/m_alloc.h"
+
 /* SIZE 0x84 */
 typedef struct Event {
 	int id;
@@ -7,9 +9,6 @@ typedef struct Event {
 } Event;
 
 extern char str_d3e_RegisterEvent_eventtable[];
-
-void* m_alloc(int, void*);
-void m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x0043e740 */
 /* ADDRESS: GOLDTL 0x0043b580 */

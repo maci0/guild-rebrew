@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef int (* D3_EVENT_HANDLER_FN)(char*, int, char*);
 
@@ -9,7 +10,6 @@ int vfs_ReadDword(void* a, void* b);
 int vfs_ReadDwordTL(void* stream, void* dst);
 #endif
 char* vfs_ReadCString(void* stream, char* text);
-int d3_FindSceneEventId(char*);
 
 /* ADDRESS: GOLD 0x0043e970 */
 /* ADDRESS: GOLDTL 0x0043b7b0 */
