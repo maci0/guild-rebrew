@@ -884324,6 +884324,13 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "c595463228bcaa3bef1e20c4d23de40fd117d96c8a63c371fe0f20b4347a1fa7"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205, matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
+[source.definitions."src/Develop/Units/Error/ErrorContext.c".PushErrorContext.GOLDTL]
+source_hash = "ec110a13cca7b5346106ad6ef2cc8a5aae1896f3843d368e258d7ee923d9a048"
+evidence = "Native GOLDTL 0x42e120 PushErrorContext carries single int3 (0xCC) at 0x42e12f in overflow branch (verified via rebrew binary asm show 0x42e120: 0x0042e12f int3, then ret); C has no construct that emits it. Same reviewed int3 exception family as evt_AllocateLocalVariable GOLD evidence. Only this block is assembly; rest is C."
+
+[source.definitions."src/Develop/Units/Error/ErrorContext.c".PopErrorContext.GOLDTL]
+source_hash = "9cf42de6cac75609f81a0dd497801a78e72f21a898a33d50bc887dd60af4c8f9"
+evidence = "fill0_42e180 already documented for this file (GOLDTL source.definitions fill0_42e180): Reviewed fixed-EBX inline fill core at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205. PopErrorContext also carries single int3 (0xCC) in else branch mirroring PushErrorContext 0x42e12f family; C has no construct that emits it, and the fill cores are the documented original-assembly family. Only these blocks are assembly; rest is C."
 [source.definitions."src/Develop/Units/d3/d3snd_TrackQueuedVoice.c".d3snd_TrackQueuedVoice.GOLD]
 source_hash = "3f697ad88b34f58314ac8d45b7df4a5e9d18a1275b5dd2ea93ab3fb03a994961"
 evidence = "Gold 0x004c0230 compares RELOC 174/174 with this body; its fill core repeats the GOLDTL 0x004c0aba-0x004c0ae7 byte-fill sequence (mov ah,al; shl eax,16; dword/byte split by alignment), the hand-written memset shape MSVC6 C does not emit from a loop"
@@ -884364,6 +884371,13 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "45fb0acb655763105981ab04748ec0de45a3d62e1912d8b05670ed99b959ac65"
 evidence = "The GOLD reference at 0x0042ebc0 matches the shared GOLDTL definition byte for byte (RELOC 59/59); the inline block-fill __asm is the reviewed align-up prelude family documented for the GOLDTL target, small block only, whole function is not assembly."
 
+[source.definitions."src/Develop/Units/m_alloc/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDTL]
+source_hash = "96df6366e974060b4a106819959b8e98e8b2c573ad88e3c5e8cd9954d5189b45"
+evidence = "Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill): native 0x416269 lea ecx,[edi+edi*2], 0x41626c and ecx,3, 0x41626f sub ebx,ecx, 0x416273 rep stosb, 0x41627d rep stosd, 0x416281 rep stosb. Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C. Blocker previously noted same core."
+
+[source.definitions."src/Develop/Units/m_alloc/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDDE]
+source_hash = "96df6366e974060b4a106819959b8e98e8b2c573ad88e3c5e8cd9954d5189b45"
+evidence = "Shared definition with GOLDTL. GOLDDE row measures RELOC with same reviewed fixed-EBX inline fill core, native GOLDDE core at 0x414669 lea ecx,[edi+edi*2] (verified via rebrew binary asm show 0x414460). GOLDTL evidence: Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill). Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C."
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
 
