@@ -1,10 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
-typedef struct Kind {
-	unsigned char type;
-	char pad1[0x24c];
-} Kind;
-/* SIZE 0x24d */
 #define BUILDING_PROTOTYPE_ENTITY_CHAR
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 struct BUILDING_SLOT_LIMITS {

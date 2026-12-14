@@ -1,5 +1,3 @@
-
-
 /* SIZE 0x2 */
 typedef struct {
 	unsigned char kind : 5;

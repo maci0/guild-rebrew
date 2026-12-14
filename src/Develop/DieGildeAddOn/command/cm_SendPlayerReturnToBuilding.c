@@ -39,7 +39,7 @@ void cm_SendPlayerReturnToBuilding(int unused)
 	if (slot == 0) {
 		return;
 	}
-	if (he_GetEntityReturnTarget((char *) slot, &posX, &posY)) {
+	if (he_GetEntityReturnTarget((char*) slot, &posX, &posY)) {
 		cm_RequestChrMoveToUniverse(slot->entity_id.s32, posX, posY, str_dummy_EINGANG);
 		cm_RequestChrWalkToDummy(slot->entity_id.s32, posX, posY, str_empty);
 	}
