@@ -17,7 +17,6 @@ typedef struct ResetOwner {
 	ResetState* state;
 } ResetOwner;
 
-extern int d3_CurrentTick;
 extern void* g_633448;
 extern unsigned char g_633b14;
 extern unsigned int g_fb925c;
