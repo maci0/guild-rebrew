@@ -37,9 +37,12 @@ void d2_UpdateWindowSpriteBounds(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
-#define s_6a3bd4 ((char*)0x624cfc)
-#define s_6a3bcc ((char*)0x624cf4)
-#define s_6a3bc4 ((char*)0x624cec)
+extern char str_menu_choosecharacter_talent[];
+extern char str_C_A[];
+extern char str_s_N[];
+#define s_6a3bd4 str_menu_choosecharacter_talent
+#define s_6a3bcc str_C_A
+#define s_6a3bc4 str_s_N
 #define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
 #define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
 #define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].hidden)

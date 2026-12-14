@@ -145,7 +145,10 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 					att = intensity * ((float*) 0xfb9940)[idx];
 					delta[0] = att * *(float*) (light + 0x5c);
 					delta[1] = att * *(float*) (light + 0x60);
-					delta[2] = att * *(float*) (light + 0x64);
+					{
+						float light_b = *(float*) (light + 0x64);
+						delta[2] = att * light_b;
+					}
 					vert[0] += delta[0];
 					vert[1] += delta[1];
 					vert[2] += delta[2];

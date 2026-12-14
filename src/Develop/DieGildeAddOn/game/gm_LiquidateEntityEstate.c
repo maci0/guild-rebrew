@@ -141,7 +141,10 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		cur = 0;
 	}
 	cm_RequestMoveCredits(*(int*) (sp + 4), -1, (*(unsigned char*) (0x6f1bc5)), gm_SumTreasury(entity));
-	p = (unsigned char*) gm_QueryEntities(*(int*) (entity + 0xbc), 1, 5);
+	{
+		int group_id = *(int*) (entity + 0xbc);
+		p = (unsigned char*) gm_QueryEntities(group_id, 1, 5);
+	}
 	while (p != 0) {
 		cm_SendRemoveLinkedObject(*(int*) (entity + 2), -1, *(int*) (p + 2));
 		p = gm_NextEntityQueryMatch();

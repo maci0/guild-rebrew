@@ -51,7 +51,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		d3d_LastResult =
 			((int(__stdcall*)(void*, void*, void**, void*))(*(void***) object)[6])(object, desc, (void**) 0x633420, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x195, (char*) 0x5f97fc);
+			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x195, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &d3d_ZBuffer, NULL)");
 			if (d3d_LastResult != 0) {
 				return 0;
 			}

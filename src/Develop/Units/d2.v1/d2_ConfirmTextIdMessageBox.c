@@ -46,11 +46,16 @@ void d2_DestroyForm(int);
 #endif
 
 #if defined(REBREW_GOLD)
-#define s_68d704 ((char*) 0x60ea48)
-#define s_68d714 ((char*) 0x60ea58)
-#define s_68d730 ((char*) 0x60ea74)
-#define s_68d74c ((char*) 0x60ea90)
-#define s_68d760 ((char*) 0x60eaa4)
+extern char str_misc_Messagebox[];
+extern char str_misc_Messagebox_NONE_PERGA[];
+extern char str_misc_Messagebox_VERY_BIG[];
+extern char str_misc_Messagebox_BIG[];
+extern char str_misc_Messagebox_Autosize[];
+#define s_68d704 str_misc_Messagebox
+#define s_68d714 str_misc_Messagebox_NONE_PERGA
+#define s_68d730 str_misc_Messagebox_VERY_BIG
+#define s_68d74c str_misc_Messagebox_BIG
+#define s_68d760 str_misc_Messagebox_Autosize
 #endif
 
 /* ADDRESS: GOLDDE 0x005c1410 */

@@ -75,8 +75,8 @@ L_60:
 	difference = SUB32((int) ((unsigned int) left << 16), difference);
 	sum = (unsigned __int64) ((__int64) difference * HEIGHT_STEP);
 	difference = (int) ((__int64) sum >> 16);
-	height = (unsigned int) D3_RASTER_LEFT_Z + (unsigned int) difference;
 	step = (unsigned int) HEIGHT_STEP;
+	height = (unsigned int) D3_RASTER_LEFT_Z + (unsigned int) difference;
 	k = ROW_WIDTH;
 	destination = HEIGHTS + left;
 	height = (height >> 16) | (height << 16);
