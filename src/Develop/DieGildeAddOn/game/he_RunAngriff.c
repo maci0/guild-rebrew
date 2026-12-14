@@ -30,7 +30,7 @@ CUTSCENE_RECORD* cut_FindCutsceneById(int h);
 char* gm_SetupEntityQuery(char* p);
 void he_FreeAction(char* e);
 int cut_GetBuildingCombatType(char* e);
-int memset(void* dst, int c, unsigned int n);
+void* memset(void*, int, unsigned int);
 extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
 /* ADDRESS: GOLDDE 0x00551fd0 */

@@ -2,7 +2,7 @@
 extern char str_he_RunNone_invalid[];
 
 
-void sprintf(void*, void*, int, void*);
+int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLD 0x0053d6d0 */
 /* ADDRESS: GOLDDE 0x0052baa0 */

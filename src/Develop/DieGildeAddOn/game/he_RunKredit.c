@@ -16,7 +16,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 int cm_SendSetHE(int, int);
 int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void sprintf(char*, char*, int);
+int sprintf(char*, const char*, ...);
 void he_FreeAction(int);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 

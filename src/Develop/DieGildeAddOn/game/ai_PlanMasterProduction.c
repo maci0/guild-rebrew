@@ -24,7 +24,7 @@ int gm_RandomMod(unsigned short);
 int hp_PickWeightedProdItem(int);
 int gm_FindCityItemHolder(int);
 int gm_eval_SlotVoll(int, int, int);
-void sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 void ai_RequestProductionGoods(int);
 void ai_PlanResourceRestock(int, int);
 void ai_CancelBlockedActions(int, int);

@@ -3,7 +3,7 @@ extern char str_KATASTROPHE_PEST_HS_0_i[];
 
 
 unsigned short gm_RandomMod(int);
-int  sprintf(char*, char*, int);
+int sprintf(char*, const char*, ...);
 void io_FormatTextBuffer(void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 

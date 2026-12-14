@@ -6,7 +6,7 @@ extern char str_dummy_s_NAHK_02i[19];
 extern float d3_UnitAxisVectors[3];
 extern void *gm_LookupEntityRecordIn32SlotTable(int);
 extern void *gm_GetEquippedCombatGear(void *);
-extern int sprintf(char *, unsigned long, int, int);
+extern int sprintf(char*, const char*, ...);
 extern void *d3_FindSceneObject(int, int, int, char *);
 extern int d3_TransformPoint(void *, void *, float *);
 extern char d3sm_3D2SuperMap(void *, float *, int *, int *, float *);

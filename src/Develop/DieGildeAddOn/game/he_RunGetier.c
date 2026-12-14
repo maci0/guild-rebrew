@@ -24,8 +24,8 @@ int io_FormatTextBuffer(char*, int, int, int);
 int he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(int);
-int strcat(char*, char*);
-int strlen(char*);
+char* strcat(char*, const char*);
+unsigned int strlen(const char*);
 
 /* ADDRESS: GOLDTL 0x005609c0 */
 /* ADDRESS: GOLDDE 0x00546b90 */
