@@ -1,4 +1,3 @@
-
 /* d3s_CreateCache: [0x633db8]=a; [0x633dbc]=b; [0x633dd0]=m_alloc(a*20, 0x5fcde0). */
 
 void* m_alloc(int, int);
