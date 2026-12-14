@@ -3,17 +3,17 @@
 #include "Develop/Units/net/net.h"
 
 #pragma pack(push, 1)
-typedef struct node99 {
-	char f0;
+/* Queue node (0x99 stride): type byte at +0, links at +0x91/+0x95.
+ * Links sit 3 bytes before CLIENT_QUEUED_PACKET.prev/next (+0x94/+0x98);
+ * cm_InitCommandQueuePool writes the same +0x91/+0x95 offsets. */
+typedef struct CM_QUEUE_NODE_99 {
+	unsigned char type;
 	char pad[0x90];
-	struct node99* prev;
-	struct node99* next;
-} node99;
+	struct CM_QUEUE_NODE_99* prev;
+	struct CM_QUEUE_NODE_99* next;
+} CM_QUEUE_NODE_99;
 #pragma pack(pop)
 /* SIZE 0x99 */
-
-typedef COMMAND_STATUS_SLOT cell10;
-/* SIZE 0xa */
 
 extern int cm_SessionQuitEntityId;
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
@@ -35,18 +35,18 @@ void cm_ResetCommandQueue(void)
 
 	cm_SessionQuitEntityId = -1;
 	for (i = 0; i < 0x2000; i++) {
-		((node99*)cm_CommandQueuePool)[i].f0 = 0;
+		((CM_QUEUE_NODE_99*)cm_CommandQueuePool)[i].type = 0;
 		if (i == 0)
-			((node99*)cm_CommandQueuePool)[0].prev = 0;
+			((CM_QUEUE_NODE_99*)cm_CommandQueuePool)[0].prev = 0;
 		else
-			((node99*)cm_CommandQueuePool)[i].prev = &((node99*)cm_CommandQueuePool)[i - 1];
+			((CM_QUEUE_NODE_99*)cm_CommandQueuePool)[i].prev = &((CM_QUEUE_NODE_99*)cm_CommandQueuePool)[i - 1];
 		if (i < 0x1fff)
-			((node99*)cm_CommandQueuePool)[i].next = &((node99*)cm_CommandQueuePool)[i + 1];
+			((CM_QUEUE_NODE_99*)cm_CommandQueuePool)[i].next = &((CM_QUEUE_NODE_99*)cm_CommandQueuePool)[i + 1];
 		else
-			((node99*)cm_CommandQueuePool)[i].next = 0;
+			((CM_QUEUE_NODE_99*)cm_CommandQueuePool)[i].next = 0;
 	}
-	(*(node99**)&cm_CommandQueueFreeHead) = ((node99*)cm_CommandQueuePool);
-	(*(int*)&cm_CommandQueueHead) = 0;
+	cm_CommandQueueFreeHead = (char*)cm_CommandQueuePool;
+	cm_CommandQueueHead = 0;
 	cm_RecvCommandSlot.type = 0;
 	cm_CommandTick = 0;
 	cm_CommandQueueCount = 0;
@@ -58,5 +58,5 @@ void cm_ResetCommandQueue(void)
 	cm_SendCommandQueueInit();
 	if (cm_RecvSceneInitPacket() != 0)
 		nt_CloseClientConnection();
-	(*(int *)&cm_NextLocalTickDeadline) = gm_GameTicks;
+	cm_NextLocalTickDeadline = gm_GameTicks;
 }

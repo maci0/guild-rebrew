@@ -100,8 +100,8 @@ void d3_ReleaseTexture(Tex*);
 char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char refresh)
 {
 	char ok;
-	unsigned int v24;
-	unsigned int v28;
+	unsigned int control;
+	unsigned int flags;
 	SCENE_RESOURCE* r;
 	char buf1[0x100];
 	char buf2[0x100];
@@ -138,8 +138,8 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 			if (d->name[0] != 0) {
 				t = o->tex[i];
 				if (t != 0) {
-					d3_EncodeTextureFlags((unsigned char*) t, (unsigned char*) &v28, (unsigned char*) &v24);
-					r = d3_LoadTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), v28, v24);
+					d3_EncodeTextureFlags((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
+					r = d3_LoadTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), flags, control);
 					if (r != 0) {
 						found = 0;
 						if (refresh) {
@@ -175,8 +175,8 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 {
 	char ok;
-	int v14;
-	int v18;
+	int flags;
+	int control;
 	Tex* r;
 	char buf[0x100];
 	Mesh* m;
@@ -200,8 +200,8 @@ char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 			if (d->used != 0) {
 				t = o->tex[i];
 				if (t != 0) {
-					d3_PackTextureFlags(t, &v18, &v14);
-					r = d3_LoadOrReuseTexture(d, t->x58, v18, v14);
+					d3_PackTextureFlags(t, (unsigned char*) &flags, (unsigned char*) &control);
+					r = d3_LoadOrReuseTexture(d, t->x58, flags, control);
 					if (r != 0) {
 						if (refresh) {
 							d3_LoadTextureSurfaceTl(r);
