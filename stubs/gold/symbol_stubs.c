@@ -1463,7 +1463,6 @@ int g_63120c = 0;
 unsigned char g_631220 = 0;
 char g_631222 = 0;
 char g_631223 = 0;
-int g_6333b8 = 0;
 int g_6333cc = 0;
 void * g_6333fc = 0;
 void * g_633418 = 0;
@@ -1490,7 +1489,7 @@ int g_633498 = 0;
 unsigned int g_6334a0 = 0;
 int g_6334a4 = 0;
 int g_6334a5 = 0;
-int g_633738 = 0;
+char * g_633738 = 0;
 int g_63373c = 0;
 unsigned char g_63373d = 0;
 float g_633740 = 0;
@@ -1695,7 +1694,7 @@ int g_75df00 = 0;
 int g_75e130 = 0;
 int g_75e134 = 0;
 int g_75e138 = 0;
-short g_75e13c = 0;
+unsigned short g_75e13c = 0;
 char g_75e360[1] = {0};
 unsigned char g_75e5a3 = 0;
 char g_75e640[1] = {0};
@@ -1728,7 +1727,7 @@ float g_772884 = 0;
 float g_772888 = 0;
 int g_773d68 = 0;
 char g_773d70[1] = {0};
-unsigned char g_773d75 = 0;
+char g_773d75 = 0;
 int g_773d7c = 0;
 int g_773d8c = 0;
 int g_773d94 = 0;
@@ -2214,7 +2213,7 @@ int gm_DynastySequenceCounter = 0;
 char gm_EntityAgeField[1] = {0};
 char gm_EntityAgeLimitField[1] = {0};
 char gm_EntityBlockedField[1] = {0};
-int gm_EntityCandidateCount = 0;
+unsigned int gm_EntityCandidateCount = 0;
 int gm_EntityCount = 0;
 char gm_EntityIdField[1] = {0};
 char gm_EntityNameField[1] = {0};
@@ -3287,7 +3286,7 @@ volatile int tb_TimerPaused = 0;
 volatile int tb_TimerTicks = 0;
 void* tp_SoundSources = 0;
 char tp_VideoListHead[1] = {0};
-char * tp_ch_PathGrid = 0;
+char tp_ch_PathGrid[1] = {0};
 void* tp_cut_CombatAmbientTrack = 0;
 unsigned char ** tp_d2_ActiveHudSlot = 0;
 int tp_d2_GroundplanSurface = 0;
@@ -3730,10 +3729,7 @@ void __cdecl init_SetPflanzenMap(void* slot, int mode)
 
 void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }
 
-void __cdecl vfs_WriteInt32(int a, int b)
-{
-}
-
+char txt_TextSourceDir[256] = {0};
 
 /* Function stubs */
 int __stdcall DirectDrawEnumerateExA(int a, int b, int c)
@@ -6563,10 +6559,6 @@ void __cdecl tb_ShutdownTimer(void)
 }
 
 void __cdecl vfs_ReadDwordTL(void * p, void * field)
-{
-}
-
-void __cdecl vfs_WriteInt(int a, int b)
 {
 }
 

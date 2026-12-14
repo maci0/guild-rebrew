@@ -248,14 +248,6 @@ impl = ""
 [specials.fcn_00445600]
 impl = ""
 
-# Comparison-only definition for vfs_WriteInt32 (GOLDTL 0x00401260): the callers' most common prototype (3 of 7 declarations). It proves neither native ABI nor behaviour.
-[specials.vfs_WriteInt32]
-impl = """
-void __cdecl vfs_WriteInt32(int a, int b)
-{
-}
-"""
-
 # Real Gold translation units now define these symbols; no placeholder is emitted.
 [specials.evt_LastGfxScriptId]
 impl = ""
@@ -2443,3 +2435,7 @@ impl = "int d2_HudRectSlots[65][4] = {0};"
 
 [specials.d2_HoverAnchorY]
 impl = "int d2_HoverAnchorY = -1;"
+
+# Gold's text source path occupies 256 bytes at 0x00fe7d40.
+[specials.txt_TextSourceDir]
+impl = "char txt_TextSourceDir[256] = {0};"
