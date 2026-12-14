@@ -17,16 +17,6 @@ typedef struct {
 	int mem;
 } SB_LOAD_STATE;
 
-typedef struct
-{
-    unsigned int offset;
-    char name[0x32];
-    unsigned char type;
-    unsigned char pad37;
-    void *block;
-    int mem;
-} SB_LOAD;
-
 #if defined(REBREW_GOLD)
 /* DATA TODO: 0x633190 (sample mem limit), 0x633194 (MemUsed), 0x1460920 (log buffer) */
 /* ADDRESS: GOLD 0x00426660 */

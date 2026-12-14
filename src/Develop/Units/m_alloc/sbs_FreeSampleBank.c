@@ -7,10 +7,13 @@
 int sbs_FreeSampleBank(char* name)
 {
 	char* e;
-	int ret = 0;
-	char* prev = 0;
+	int ret;
+	char* prev;
 	volatile int r;
 	int t;
+
+	ret = 0;
+	prev = 0;
 
 	if (name != 0) {
 		t = sbs_RemoveSetSamples(name, 0);

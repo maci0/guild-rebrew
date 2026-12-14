@@ -14,6 +14,8 @@ unsigned int sbs_AddSample(unsigned int bankName)
 	char* v2;
 	char* v3;
 	unsigned int v4;
+	int fn;
+	char* fp;
 
 	if (sbs_BankManager == 0) {
 		return 0xffffffff;
@@ -28,8 +30,6 @@ unsigned int sbs_AddSample(unsigned int bankName)
 		v3 = m_alloc(0x108, str_sbs_AddSample);
 		*(char**) (v2 + 0x104) = v3;
 		if (v3 != 0) {
-			int fn;
-			char* fp;
 			fn = 0x108;
 			fp = v3;
 			__asm {
@@ -61,8 +61,6 @@ unsigned int sbs_AddSample(unsigned int bankName)
 		*(char**) (sbs_BankManager + 0x38) = v3;
 		v3 = *(char**) (sbs_BankManager + 0x38);
 		if (v3 != 0) {
-			int fn;
-			char* fp;
 			fn = 0x108;
 			fp = v3;
 			__asm {
