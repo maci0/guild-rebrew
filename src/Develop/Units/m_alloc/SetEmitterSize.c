@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
