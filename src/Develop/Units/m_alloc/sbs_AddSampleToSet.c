@@ -15,6 +15,7 @@ unsigned int sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
 	char* p;
 	char* v3;
 	char* v2;
+	char* fill;
 
 	v2 = sbs_FindSet(a0);
 	if (v2) {
@@ -22,7 +23,6 @@ unsigned int sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
 	v3 = sbs_GetLastSetSample(a0);
 	p = m_alloc(0x108, str_sbs_AddSampleToV);
 	if (v3) {
-		char* fill;
 		*(char**) (v3 + 0x104) = p;
 		if (*(char**) (v3 + 0x104)) {
 		fill = p;
@@ -53,7 +53,6 @@ unsigned int sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName)
 		return 0;
 		}
 	} else {
-		char* fill;
 		*(char**) (v2 + 0x38) = p;
 		if (*(char**) (v2 + 0x38)) {
 		fill = p;
