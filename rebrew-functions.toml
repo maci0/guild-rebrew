@@ -38270,14 +38270,12 @@ name = "inflate_codes_new"
 kind = "LIBRARY"
 ["GOLD.0x00465160"]
 size = 1064
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T14:59:10+00:00"
+updated_at = "2026-12-14T13:13:44+00:00"
 file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
 symbol = "_vfs_InflateClientStream"
-kind = "FUNCTION"
+kind = "LIBRARY"
 name = "vfs_InflateClientStream"
-similarity = 91.959798
 
 ["GOLD.0x00465160".verification]
 source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
@@ -38312,6 +38310,82 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-11-13T12:37:03.375500+00:00"
 updated_by = "test"
+
+[["GOLD.0x00465160".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 inflate body in renamed vfs copy; sibling InflateClientBlocks already LIBRARY"
+changed_at = "2026-12-14T13:12:12.961981+00:00"
+counterpart_va = 0
+
+["GOLD.0x00465160".binding_history.previous]
+size = 1064
+status = "RELOC"
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
+symbol = "_vfs_InflateClientStream"
+kind = "FUNCTION"
+name = "vfs_InflateClientStream"
+similarity = 91.959798
+
+["GOLD.0x00465160".binding_history.previous.verification]
+source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
+reference_hash = "1d1597c072dac6ed9a274498c3a79b39f96f917988cb17b592e8bc73c7a95b53"
+reference_size = "1064"
+headers_hash = "f0d842a0ed07b7c85495f6d58abf8be749e208c2e31ebdfde681f5f7e1d87732"
+compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x465160"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "9773527fe20c08dcc6e2c0dbbcbac9e5b099467037c99448d90e60d2caa24548"
+aligned_pairs = 366
+target_instructions = 396
+candidate_instructions = 400
+hunks = 7
+similarity = 91.959798
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:56:28+00:00"
+
+["GOLD.0x00465160".binding_history.replacement]
+
+[["GOLD.0x00465160".binding_history]]
+action = "rebind"
+reason = "Compiled library source src/Develop/Units/vfs/vfs_InflateClientStream.c provides _vfs_InflateClientStream."
+changed_at = "2026-12-14T13:13:44.947735+00:00"
+counterpart_va = 0
+
+["GOLD.0x00465160".binding_history.previous]
+size = 1064
+
+["GOLD.0x00465160".binding_history.previous.verification]
+source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
+reference_hash = "1d1597c072dac6ed9a274498c3a79b39f96f917988cb17b592e8bc73c7a95b53"
+reference_size = "1064"
+headers_hash = "f0d842a0ed07b7c85495f6d58abf8be749e208c2e31ebdfde681f5f7e1d87732"
+compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x465160"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "9773527fe20c08dcc6e2c0dbbcbac9e5b099467037c99448d90e60d2caa24548"
+aligned_pairs = 366
+target_instructions = 396
+candidate_instructions = 400
+hunks = 7
+similarity = 91.959798
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:56:28+00:00"
+
+["GOLD.0x00465160".binding_history.replacement]
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
+symbol = "_vfs_InflateClientStream"
+kind = "LIBRARY"
+name = "vfs_InflateClientStream"
 ["GOLD.0x00465640"]
 size = 1198
 updated_by = "test"
@@ -195810,14 +195884,12 @@ kind = "LIBRARY"
 name = "inflateInit_"
 ["GOLDTL.0x004616e0"]
 size = 1064
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T14:59:10+00:00"
+updated_at = "2026-12-14T13:10:52+00:00"
 file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
 symbol = "_vfs_InflateClientStream"
-kind = "FUNCTION"
+kind = "LIBRARY"
 name = "vfs_InflateClientStream"
-similarity = 92.541087
 
 ["GOLDTL.0x004616e0".verification]
 source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
@@ -195864,6 +195936,82 @@ old_status = "SIZE_MISMATCH"
 new_status = "RELOC"
 changed_at = "2026-11-02T22:03:07.550903+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x004616e0".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 inflate body in renamed vfs copy; sibling InflateClientBlocks already LIBRARY"
+changed_at = "2026-12-14T12:51:21.870791+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x004616e0".binding_history.previous]
+size = 1064
+status = "RELOC"
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
+symbol = "_vfs_InflateClientStream"
+kind = "FUNCTION"
+name = "vfs_InflateClientStream"
+similarity = 92.541087
+
+["GOLDTL.0x004616e0".binding_history.previous.verification]
+source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
+reference_hash = "621fd13c2e42d8d685ef8eb5f0404f2592c32a4fce1a41e9974b7431a4bef26e"
+reference_size = "1064"
+headers_hash = "f0d842a0ed07b7c85495f6d58abf8be749e208c2e31ebdfde681f5f7e1d87732"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x4616e0"
+context_hash = ""
+defines = "(none)"
+input_hash = "9815efcd9c6ae425d7a97c41447669658c00b156e9329a26e1093abbe7616143"
+aligned_pairs = 366
+target_instructions = 391
+candidate_instructions = 400
+hunks = 7
+similarity = 92.541087
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:55:24+00:00"
+
+["GOLDTL.0x004616e0".binding_history.replacement]
+
+[["GOLDTL.0x004616e0".binding_history]]
+action = "rebind"
+reason = "Compiled library source src/Develop/Units/vfs/vfs_InflateClientStream.c provides _vfs_InflateClientStream."
+changed_at = "2026-12-14T13:10:52.273794+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x004616e0".binding_history.previous]
+size = 1064
+
+["GOLDTL.0x004616e0".binding_history.previous.verification]
+source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
+reference_hash = "621fd13c2e42d8d685ef8eb5f0404f2592c32a4fce1a41e9974b7431a4bef26e"
+reference_size = "1064"
+headers_hash = "f0d842a0ed07b7c85495f6d58abf8be749e208c2e31ebdfde681f5f7e1d87732"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x4616e0"
+context_hash = ""
+defines = "(none)"
+input_hash = "9815efcd9c6ae425d7a97c41447669658c00b156e9329a26e1093abbe7616143"
+aligned_pairs = 366
+target_instructions = 391
+candidate_instructions = 400
+hunks = 7
+similarity = 92.541087
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:55:24+00:00"
+
+["GOLDTL.0x004616e0".binding_history.replacement]
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
+symbol = "_vfs_InflateClientStream"
+kind = "LIBRARY"
+name = "vfs_InflateClientStream"
 ["GOLDTL.0x00461b10"]
 size = 130
 updated_by = "verify"
@@ -1031483,15 +1031631,13 @@ name = "InflateClientBlocks"
 symbol = "_InflateClientBlocks"
 kind = "LIBRARY"
 ["GOLDDE.0x00455e50"]
-file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
-name = "vfs_InflateClientStream"
-kind = "FUNCTION"
-symbol = "_vfs_InflateClientStream"
 size = 1064
-status = "RELOC"
-similarity = 91.729323
 updated_by = "rehome"
-updated_at = "2026-12-06T14:59:10+00:00"
+updated_at = "2026-12-14T13:16:49+00:00"
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
+symbol = "_vfs_InflateClientStream"
+kind = "LIBRARY"
+name = "vfs_InflateClientStream"
 
 ["GOLDDE.0x00455e50".verification]
 source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
@@ -1031514,6 +1031660,82 @@ similarity = 91.729323
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
+
+[["GOLDDE.0x00455e50".binding_history]]
+action = "retire"
+reason = "stock zlib 1.1.3 inflate body in renamed vfs copy; sibling InflateClientBlocks already LIBRARY"
+changed_at = "2026-12-14T13:15:02.090459+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00455e50".binding_history.previous]
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
+name = "vfs_InflateClientStream"
+kind = "FUNCTION"
+symbol = "_vfs_InflateClientStream"
+size = 1064
+status = "RELOC"
+similarity = 91.729323
+
+["GOLDDE.0x00455e50".binding_history.previous.verification]
+source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
+reference_hash = "0d00f1573049ea5f79272ea10b82a938aac57b279fd013d51b416b297e38d651"
+reference_size = "1064"
+headers_hash = "f0d842a0ed07b7c85495f6d58abf8be749e208c2e31ebdfde681f5f7e1d87732"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x455e50"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "37e2db31aea4afe3cf240b45c5bf83c461c8634c116d30fbfc3b6820aa19811d"
+aligned_pairs = 366
+target_instructions = 398
+candidate_instructions = 400
+hunks = 7
+similarity = 91.729323
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:57:37+00:00"
+
+["GOLDDE.0x00455e50".binding_history.replacement]
+
+[["GOLDDE.0x00455e50".binding_history]]
+action = "rebind"
+reason = "Compiled library source src/Develop/Units/vfs/vfs_InflateClientStream.c provides _vfs_InflateClientStream."
+changed_at = "2026-12-14T13:16:49.672807+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00455e50".binding_history.previous]
+size = 1064
+
+["GOLDDE.0x00455e50".binding_history.previous.verification]
+source_hash = "b5ceeba84fbf226d60d7e89ae4a85c5fd6fc8f8d53fa1f7c3fc4f53ac0c781d0"
+reference_hash = "0d00f1573049ea5f79272ea10b82a938aac57b279fd013d51b416b297e38d651"
+reference_size = "1064"
+headers_hash = "f0d842a0ed07b7c85495f6d58abf8be749e208c2e31ebdfde681f5f7e1d87732"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x455e50"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "37e2db31aea4afe3cf240b45c5bf83c461c8634c116d30fbfc3b6820aa19811d"
+aligned_pairs = 366
+target_instructions = 398
+candidate_instructions = 400
+hunks = 7
+similarity = 91.729323
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:57:37+00:00"
+
+["GOLDDE.0x00455e50".binding_history.replacement]
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
+symbol = "_vfs_InflateClientStream"
+kind = "LIBRARY"
+name = "vfs_InflateClientStream"
 ["GOLDDE.0x0040d3b0"]
 file = "src/Develop/Units/d3/GetObjectHandle.c"
 name = "GetObjectHandle"
