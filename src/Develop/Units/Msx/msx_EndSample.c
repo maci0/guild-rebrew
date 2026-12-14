@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) void __stdcall AIL_end_sample(int);
 
-
 int msx_FindSampleHandleIndex(int);
-typedef void (__stdcall* AIL_END_SAMPLE_FN)(int);
+typedef void(__stdcall* AIL_END_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLDDE 0x00425080 */
 int msx_EndSample(int sampleHandle)
@@ -13,10 +12,12 @@ int msx_EndSample(int sampleHandle)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_end_sample(sampleHandle);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

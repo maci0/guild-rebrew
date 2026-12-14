@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/Units/Msx/sbs_set_record.h"
+
+#include <string.h>
 extern void* sbs_ActivePreviewSample;
 extern void* sbs_PreviewSampleData;
 extern int sb_WaveDriver;

@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 int strncpy(int, int, int);
 
 int* sbs_GetFirstSet(int nameBuf, int bufSize)

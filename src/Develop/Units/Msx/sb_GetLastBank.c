@@ -8,7 +8,7 @@ char* sb_GetLastBank(void)
 {
 	char* p;
 
-	p = ((char*)sb_BankListHead);
+	p = ((char*) sb_BankListHead);
 	if (sb_WaveDriver == 0) {
 		return sb_NullSampleBank;
 	}

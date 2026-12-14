@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-
 /* ADDRESS: GOLDDE 0x00424ce0 */
 int msx_CloseAllWaveDrivers(void)
 {
@@ -14,7 +13,8 @@ int msx_CloseAllWaveDrivers(void)
 				r = -1;
 			}
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

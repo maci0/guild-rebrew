@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 
-
 int msx_SetSamplePan(int, int);
 
 /* ADDRESS: GOLDDE 0x004205e0 */

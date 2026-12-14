@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
-#include <string.h>
 
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x0041f530 */
 void sb_SetSampleBasePath(char* path)

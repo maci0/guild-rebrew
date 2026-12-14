@@ -3,10 +3,10 @@
 #define g_688128 msx_LocationTrackGroups[0].name
 extern char gm_GameTime[];
 extern char msx_OutdoorTrackLogBuf[];
-#include <string.h>
-#include <stdio.h>
-
 #include "Develop/Units/Msx/client_sound.h"
+
+#include <stdio.h>
+#include <string.h>
 
 int gm_GetSeason(char*);
 int msx_FindActiveGroup(void);
@@ -51,12 +51,15 @@ void msx_SelectOutdoorTrack(void)
 		case 0:
 			if (gm_RandomMod(0xb) < 4) {
 				strcpy(dst, "CD2\\KraeuterUndPhiolen.mp3");
-			} else {
+			}
+			else {
 				if (roll == 0) {
 					strcpy(dst, "cd1\\Burgfraeulein.mp3");
-				} else if (roll == 1) {
+				}
+				else if (roll == 1) {
 					strcpy(dst, "cd1\\ImFruehling.mp3");
-				} else {
+				}
+				else {
 					memcpy(dst, "CD3\\Crescendo.mp3", 18);
 				}
 			}
@@ -65,12 +68,15 @@ void msx_SelectOutdoorTrack(void)
 		case 1:
 			if (gm_RandomMod(0xb) < 3) {
 				strcpy(dst, "CD3\\Heldenglanz.mp3");
-			} else {
+			}
+			else {
 				if (roll == 0) {
 					strcpy(dst, "cd1\\Burgfraeulein.mp3");
-				} else if (roll == 1) {
+				}
+				else if (roll == 1) {
 					strcpy(dst, "cd1\\ZurSommerzeit.mp3");
-				} else {
+				}
+				else {
 					strcpy(dst, "CD3\\MitFlinkemStich.mp3");
 				}
 			}
@@ -79,12 +85,15 @@ void msx_SelectOutdoorTrack(void)
 		case 2:
 			if (gm_RandomMod(0xb) < 3) {
 				strcpy(dst, "CD3\\DerStolzenTraum.mp3");
-			} else {
+			}
+			else {
 				if (roll == 0) {
 					strcpy(dst, "cd1\\AufDenStrassen.mp3");
-				} else if (roll == 1) {
+				}
+				else if (roll == 1) {
 					strcpy(dst, "cd1\\ImHerbst.mp3");
-				} else {
+				}
+				else {
 					strcpy(dst, "CD3\\BurgUndFeste.mp3");
 				}
 			}
@@ -93,12 +102,15 @@ void msx_SelectOutdoorTrack(void)
 		case 3:
 			if (gm_RandomMod(0xb) < 4) {
 				strcpy(dst, "CD3\\SchmerzlichErinnerung.mp3");
-			} else {
+			}
+			else {
 				if (roll == 0) {
 					strcpy(dst, "cd1\\AufDenStrassen.mp3");
-				} else if (roll == 1) {
+				}
+				else if (roll == 1) {
 					strcpy(dst, "cd1\\InkalterNovembernacht.mp3");
-				} else {
+				}
+				else {
 					strcpy(dst, "cd1\\ImmerKalt.mp3");
 				}
 			}

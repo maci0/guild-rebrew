@@ -6,16 +6,18 @@ int msx_FindSampleHandleIndex(int a);
 /* ADDRESS: GOLDDE 0x00425050 */
 int msx_ResumeSample(int a)
 {
-    int r = 0;
+	int r = 0;
 
-    if (msx_Initialized != 0) {
-        if (msx_FindSampleHandleIndex(a) >= 0) {
-            AIL_resume_sample(a);
-        } else {
-            r = -1;
-        }
-    } else {
-        r = -1;
-    }
-    return r;
+	if (msx_Initialized != 0) {
+		if (msx_FindSampleHandleIndex(a) >= 0) {
+			AIL_resume_sample(a);
+		}
+		else {
+			r = -1;
+		}
+	}
+	else {
+		r = -1;
+	}
+	return r;
 }

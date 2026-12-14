@@ -1,10 +1,9 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include <windows.h>
+#include "Develop/client_types.h"
 
 #include <string.h>
-
-#include "Develop/client_types.h"
+#include <windows.h>
 void msx_RunTrackThread(void* arg);
 
 /* ADDRESS: GOLD 0x00423770 */
@@ -17,7 +16,8 @@ void msx_RunTrackThread(void* arg)
 	while (msx_ThreadStopFlag == 0) {
 		if (!QueryPerformanceCounter(&now)) {
 			msx_ShutdownDrivers();
-		} else if (now.QuadPart - msx_LastThreadUpdateTick > msx_PerfCounterFreq / 20) {
+		}
+		else if (now.QuadPart - msx_LastThreadUpdateTick > msx_PerfCounterFreq / 20) {
 			msx_LastThreadUpdateTick = now.QuadPart;
 			EnterCriticalSection(&msx_TrackLock);
 			msx_UpdateTracks();
@@ -35,12 +35,12 @@ int msx_InitDrivers(int a, int b, int c)
 {
 	DWORD tid;
 
-	memset(((char*)&msx_NullTrack), 0, sizeof(char[0x128]));
+	memset(((char*) &msx_NullTrack), 0, sizeof(char[0x128]));
 	InitializeCriticalSection(&msx_TrackLock);
 	if (msx_OpenDigOutput(&msx_TrackDriver, a, b, c) != 0 || msx_OpenDigOutput(&msx_AmbientDriver, a, b, c) != 0) {
 		return -1;
 	}
-	if (!QueryPerformanceFrequency(&(*(LARGE_INTEGER*)&msx_PerfCounterFreq))) {
+	if (!QueryPerformanceFrequency(&(*(LARGE_INTEGER*) &msx_PerfCounterFreq))) {
 		msx_ReleaseWaveDriver((int*) msx_TrackDriver);
 		msx_TrackDriver = 0;
 		return -1;

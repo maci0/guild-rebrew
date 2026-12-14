@@ -1,7 +1,7 @@
-#include <stdio.h>
-#include <windows.h>
 #include "Develop/Units/Msx/msx.h"
 
+#include <stdio.h>
+#include <windows.h>
 
 /* ADDRESS: GOLDDE 0x0041cc90 */
 void SetMasterVolume(int vol)
@@ -11,7 +11,8 @@ void SetMasterVolume(int vol)
 	}
 	if (msx_MasterFadeScale < 0.0f) {
 		msx_MasterFadeScale = 0.0f;
-	} else if (msx_MasterFadeScale > 1.0f) {
+	}
+	else if (msx_MasterFadeScale > 1.0f) {
 		msx_MasterFadeScale = 1.0f;
 	}
 	EnterCriticalSection(&msx_TrackLock);

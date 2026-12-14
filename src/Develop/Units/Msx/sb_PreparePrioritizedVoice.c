@@ -1,6 +1,6 @@
 /* SIZE 0x30 */
-#include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/client_types.h"
 typedef SOUND_VOICE Voice;
 
 Voice* sb_AllocVoice(void);

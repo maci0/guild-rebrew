@@ -1,10 +1,8 @@
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* MSX_STREAM_STATUS_FN)(int);
+typedef int(__stdcall* MSX_STREAM_STATUS_FN)(int);
 extern MSX_STREAM_STATUS_FN imp_AIL_stream_status;
 
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 
 /* ADDRESS: GOLDDE 0x00425400 */
 int msx_GetStreamStatus(int streamIdArg)

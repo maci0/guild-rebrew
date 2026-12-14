@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 
-
 int msx_SetSampleVolume(int, int);
 
 /* ADDRESS: GOLDDE 0x00420620 */

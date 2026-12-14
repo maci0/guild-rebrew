@@ -1,8 +1,7 @@
-#include <stdio.h>
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include <stdio.h>
+#include <string.h>
 
 /* Writes the sample bank as text, blanks in names replaced by '~'. */
 /* ADDRESS: GOLDTL 0x00425310 */
@@ -43,7 +42,8 @@ int sbs_WriteSampleBank(const char* file)
 		fprintf(fp, "{EndOfSampleBank}");
 		fclose(fp);
 		sbs_BankCount = 0;
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

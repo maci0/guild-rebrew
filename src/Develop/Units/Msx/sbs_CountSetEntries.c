@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-
 #include "Develop/Units/Msx/sbs_set_record.h"
 SBS_SET_RECORD* sbs_FindSet(char*);
 
@@ -18,7 +16,8 @@ int sbs_CountSetEntries(char* name)
 				n++;
 			}
 		}
-	} else {
+	}
+	else {
 		for (q = *(char**) (sbs_BankManager + 0x3c); q != 0; q = *(char**) (q + 0x3c)) {
 			n += sbs_CountSetEntries(q);
 		}

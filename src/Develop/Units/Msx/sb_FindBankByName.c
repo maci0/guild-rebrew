@@ -1,6 +1,5 @@
 extern int* sb_BankListHead;
 
-
 int _strnicmp(int, int, int);
 
 /* ADDRESS: GOLDDE 0x0041f580 */

@@ -1,6 +1,6 @@
 /* SIZE 0x30 */
-#include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/client_types.h"
 typedef SOUND_VOICE Voice;
 
 Voice* sb_AllocVoice(void);
@@ -23,7 +23,8 @@ Voice* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, in
 			v->pan = pan;
 			v->vol = vol;
 			sb_StartVoice(v, a, b);
-		} else {
+		}
+		else {
 			v = 0;
 		}
 	}

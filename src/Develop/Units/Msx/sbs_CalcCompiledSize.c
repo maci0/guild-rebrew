@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 int sbs_CountRootSamples(void);
 int sbs_CountSets(void);
 int sbs_CountSetEntries(int);

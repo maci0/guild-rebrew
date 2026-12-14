@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 
-
 int sbs_IsSamplePlaying(void)
 {
 	int r;

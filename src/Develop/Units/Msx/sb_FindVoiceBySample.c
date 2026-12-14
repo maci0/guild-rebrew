@@ -11,7 +11,6 @@ typedef struct {
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 /* ADDRESS: GOLD 0x004262f0 */
 /* ADDRESS: GOLDTL 0x00422760 */
 /* ADDRESS: GOLDDE 0x0041f5e0 */
@@ -23,9 +22,9 @@ VOICE_ENTRY* sb_FindVoiceBySample(int key, int* idx)
 	int count;
 
 	if (sb_WaveDriver == 0) {
-		return &(*(VOICE_ENTRY*)&sb_DummyVoice);
+		return &(*(VOICE_ENTRY*) &sb_DummyVoice);
 	}
-	voices = ((VOICE_ENTRY*)sb_Voices);
+	voices = ((VOICE_ENTRY*) sb_Voices);
 	if (voices != 0) {
 		count = sb_VoiceCount;
 		for (i = *idx; i < count; i++) {
@@ -137,8 +136,10 @@ void sb_StopVoice(void*, int);
 #ifndef REBREW_GOLD
 #include <stdio.h>
 extern char sb_LogBuffer[256];
-extern char str_Unloading_Samplebank_s_MemUsed_before_unloading[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
-extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
+extern char str_Unloading_Samplebank_s_MemUsed_before_unloading
+	[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
+extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un
+	[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
 #define SB_LOG_BUF sb_LogBuffer
 #define STR_UNLOAD_BEFORE str_Unloading_Samplebank_s_MemUsed_before_unloading
@@ -260,7 +261,8 @@ void snd_ReleaseAllSampleBanks(void)
 					}
 					if (bank->samples[i].kind == 1) {
 						MemUsed += -12 - *(int*) ((char*) bank->samples[i].ptr + 4);
-					} else {
+					}
+					else {
 						MemUsed += -12 - *(int*) ((char*) bank->samples[i].ptr + 8);
 					}
 					m_FreeTracked((int) bank->samples[i].ptr);

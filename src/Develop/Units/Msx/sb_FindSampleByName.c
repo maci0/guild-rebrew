@@ -1,4 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
+
 #include <string.h>
 
 /* SIZE 0x40 */
@@ -31,7 +32,7 @@ Sample* sb_FindSampleByName(Bank* bank, const char* name)
 	r = 0;
 	i = 0;
 	if (sb_WaveDriver == 0) {
-		return &(*(Sample*)g_14cbc20);
+		return &(*(Sample*) g_14cbc20);
 	}
 	if (bank != 0) {
 		n = bank->count;
@@ -41,8 +42,9 @@ Sample* sb_FindSampleByName(Bank* bank, const char* name)
 				break;
 			}
 		}
-	} else {
-		for (b = ((Bank*)sb_BankListHead); b != 0; b = b->next) {
+	}
+	else {
+		for (b = ((Bank*) sb_BankListHead); b != 0; b = b->next) {
 			r = sb_FindSampleByName(b, name);
 			if (r != 0) {
 				break;

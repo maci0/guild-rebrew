@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <string.h>
 
 char* sbs_FindSet(char*);
 
@@ -12,7 +12,8 @@ int sbs_RenameCurrentSet(char* s)
 	if (sbs_BankManager != 0) {
 		strncpy(sbs_BankManager, s, 0x32);
 		sbs_BankCount++;
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -28,7 +29,8 @@ int sbs_RenameNamedSet(char* a1, char* s)
 	if (p != 0) {
 		strncpy(p, s, 0x32);
 		sbs_BankCount++;
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

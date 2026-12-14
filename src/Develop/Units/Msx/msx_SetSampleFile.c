@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* AIL_SET_SAMPLE_FILE_FN)(int, int, int);
-typedef void (__stdcall* AIL_LAST_ERROR_FN)(void);
+typedef int(__stdcall* AIL_SET_SAMPLE_FILE_FN)(int, int, int);
+typedef void(__stdcall* AIL_LAST_ERROR_FN)(void);
 
 int msx_SetSampleFile(int sampleHandle, int fileData)
 {
@@ -13,10 +13,12 @@ int msx_SetSampleFile(int sampleHandle, int fileData)
 				result = -1;
 			}
 			(*(AIL_LAST_ERROR_FN*) 0x6623b8)();
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

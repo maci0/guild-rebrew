@@ -1,17 +1,18 @@
+#include "Develop/Units/Msx/msx_handle_ops.h"
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-#include "Develop/Units/Msx/msx_handle_ops.h"
-typedef void (__stdcall *AIL_INIT_SAMPLE_FN)(int);
-typedef void (__stdcall *AIL_END_SAMPLE_FN)(int);
-typedef void (__stdcall *AIL_SET_SAMPLE_VOLUME_FN)(int, int);
-typedef void (__stdcall *AIL_SET_SAMPLE_PAN_FN)(int, int);
-typedef void (__stdcall *AIL_SET_SAMPLE_LOOP_COUNT_FN)(int, int);
-typedef void (__stdcall *AIL_START_STREAM_FN)(int);
-typedef void (__stdcall *AIL_PAUSE_STREAM_FN)(int, int);
-typedef void (__stdcall *AIL_SET_STREAM_VOLUME_FN)(int, int);
-typedef void (__stdcall *AIL_SET_STREAM_LOOP_COUNT_FN)(int, int);
-typedef void (__stdcall *AIL_SET_STREAM_POSITION_FN)(int, int);
-typedef void (__stdcall *AIL_GET_STREAM_POSITION_FN)(int, int, int);
+typedef void(__stdcall* AIL_INIT_SAMPLE_FN)(int);
+typedef void(__stdcall* AIL_END_SAMPLE_FN)(int);
+typedef void(__stdcall* AIL_SET_SAMPLE_VOLUME_FN)(int, int);
+typedef void(__stdcall* AIL_SET_SAMPLE_PAN_FN)(int, int);
+typedef void(__stdcall* AIL_SET_SAMPLE_LOOP_COUNT_FN)(int, int);
+typedef void(__stdcall* AIL_START_STREAM_FN)(int);
+typedef void(__stdcall* AIL_PAUSE_STREAM_FN)(int, int);
+typedef void(__stdcall* AIL_SET_STREAM_VOLUME_FN)(int, int);
+typedef void(__stdcall* AIL_SET_STREAM_LOOP_COUNT_FN)(int, int);
+typedef void(__stdcall* AIL_SET_STREAM_POSITION_FN)(int, int);
+typedef void(__stdcall* AIL_GET_STREAM_POSITION_FN)(int, int, int);
 
 /* ADDRESS: GOLD 0x0042bd00 */
 int msx_InitSampleChecked(int sampleHandle)
@@ -21,11 +22,13 @@ int msx_InitSampleChecked(int sampleHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_INIT_SAMPLE_FN *)0x5eb2fc)(sampleHandle);
-		} else {
+			(*(AIL_INIT_SAMPLE_FN*) 0x5eb2fc)(sampleHandle);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -39,11 +42,13 @@ int msx_EndSampleChecked(int sampleHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_END_SAMPLE_FN *)0x5eb2f0)(sampleHandle);
-		} else {
+			(*(AIL_END_SAMPLE_FN*) 0x5eb2f0)(sampleHandle);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -57,11 +62,13 @@ int msx_SetSampleVolumeChecked(int sampleHandle, int volume)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_SET_SAMPLE_VOLUME_FN *)0x5eb358)(sampleHandle, volume);
-		} else {
+			(*(AIL_SET_SAMPLE_VOLUME_FN*) 0x5eb358)(sampleHandle, volume);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -75,11 +82,13 @@ int msx_SetSamplePanChecked(int sampleHandle, int pan)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_SET_SAMPLE_PAN_FN *)0x5eb350)(sampleHandle, pan);
-		} else {
+			(*(AIL_SET_SAMPLE_PAN_FN*) 0x5eb350)(sampleHandle, pan);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -93,11 +102,13 @@ int msx_SetSampleLoopCountChecked(int sampleHandle, int loopCount)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_SET_SAMPLE_LOOP_COUNT_FN *)0x5eb354)(sampleHandle, loopCount);
-		} else {
+			(*(AIL_SET_SAMPLE_LOOP_COUNT_FN*) 0x5eb354)(sampleHandle, loopCount);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -111,11 +122,13 @@ int msx_StartStreamChecked(int streamHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_START_STREAM_FN *) 0x5eb344)(streamHandle);
-		} else {
+			(*(AIL_START_STREAM_FN*) 0x5eb344)(streamHandle);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -129,11 +142,13 @@ int msx_PauseStreamChecked(int streamHandle, int paused)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_PAUSE_STREAM_FN *)0x5eb338)(streamHandle, paused);
-		} else {
+			(*(AIL_PAUSE_STREAM_FN*) 0x5eb338)(streamHandle, paused);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -147,11 +162,13 @@ int msx_SetStreamVolumeChecked(int streamHandle, int volume)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_SET_STREAM_VOLUME_FN *)0x5eb33c)(streamHandle, volume);
-		} else {
+			(*(AIL_SET_STREAM_VOLUME_FN*) 0x5eb33c)(streamHandle, volume);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -165,11 +182,13 @@ int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_SET_STREAM_LOOP_COUNT_FN *)0x5eb334)(streamHandle, loopCount);
-		} else {
+			(*(AIL_SET_STREAM_LOOP_COUNT_FN*) 0x5eb334)(streamHandle, loopCount);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -183,11 +202,13 @@ int msx_SetStreamPosition(int a1, int a2)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(a1) >= 0) {
-			(*(AIL_SET_STREAM_POSITION_FN *)0x5eb330)(a1, a2);
-		} else {
+			(*(AIL_SET_STREAM_POSITION_FN*) 0x5eb330)(a1, a2);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -201,11 +222,13 @@ int msx_GetStreamPosition(int a1, int a2)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(a1) >= 0) {
-			(*(AIL_GET_STREAM_POSITION_FN *)0x5eb2e8)(a1, a2, r);
-		} else {
+			(*(AIL_GET_STREAM_POSITION_FN*) 0x5eb2e8)(a1, a2, r);
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

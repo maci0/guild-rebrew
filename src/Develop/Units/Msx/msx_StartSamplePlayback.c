@@ -2,8 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 __declspec(dllimport) void __stdcall AIL_start_sample(int);
 
-
-typedef void (__stdcall* MSX_START_SAMPLE_PROC)(int);
+typedef void(__stdcall* MSX_START_SAMPLE_PROC)(int);
 
 /* Inferred name: validates and starts an allocated sample handle. */
 int msx_StartSamplePlayback(int a1)
@@ -13,10 +12,12 @@ int msx_StartSamplePlayback(int a1)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleIndex(a1) >= 0) {
 			AIL_start_sample(a1);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

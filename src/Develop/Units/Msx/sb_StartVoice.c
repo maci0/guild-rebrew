@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/Units/Msx/msx.h"
 int sb_LoadEntry(int a0, int* a1);
 int rand(void);
@@ -30,7 +29,8 @@ int sb_StartVoice(int* voice, int fade_in, int limit)
 		v = sb_FindSampleBank((int*) ent);
 		if (v != 0) {
 			result = sb_LoadEntry(v, (int*) ent);
-		} else {
+		}
+		else {
 			result = -1;
 		}
 	}
@@ -39,36 +39,42 @@ int sb_StartVoice(int* voice, int fade_in, int limit)
 		type = *(unsigned char*) (ent + 0x36);
 		if (type == 1) {
 			entry = (char*) *(int*) (ent + 0x38);
-		} else if (type == 2) {
+		}
+		else if (type == 2) {
 			p2 = (int*) *(int*) (ent + 0x38);
 			if ((*(unsigned char*) ((char*) voice + 0x14) & 4) != 0) {
 				index = voice[8];
-			} else {
+			}
+			else {
 				index = rand() % p2[0];
 			}
 			entry = (char*) p2[1] + index * 0xc;
-		} else {
+		}
+		else {
 			result = -1;
 		}
 		if (result == 0) {
 			type = *(unsigned char*) entry;
 			if (type == 1) {
 				v = (int) ".wav";
-			} else if (type == 2) {
+			}
+			else if (type == 2) {
 				v = (int) ".mp3";
-			} else {
+			}
+			else {
 				result = -1;
 			}
 			if (result == 0) {
 				if (msx_SetSampleData(*voice, v, *(int*) (entry + 8), *(int*) (entry + 4)) == -1) {
 					result = -1;
-				} else {
+				}
+				else {
 					if (fade_in != 0) {
-						voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4
-							+ gm_GameTicks;
+						voice[4] = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 						voice[5] |= 1;
 						msx_SetSampleVolume(*voice, 0);
-					} else {
+					}
+					else {
 						msx_SetSampleVolume(*voice, voice[9]);
 					}
 					msx_SetSamplePan(*voice, voice[10]);
@@ -76,12 +82,12 @@ int sb_StartVoice(int* voice, int fade_in, int limit)
 						msx_SetSampleLoopCount(*voice, 1);
 						voice[7] = 0;
 						voice[6] = limit;
-					} else {
+					}
+					else {
 						msx_SetSampleLoopCount(*voice, voice[3]);
 						voice[6] = 0;
 					}
-					stamp = (gm_GameTicks * 2 + gm_GameTicks) * 4
-						+ gm_GameTicks;
+					stamp = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 					((int*) voice[1])[0xf] = voice[2] = stamp;
 					voice[5] &= ~8;
 					msx_StartSample(*voice);

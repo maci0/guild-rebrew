@@ -1,11 +1,10 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
+#include <string.h>
+
 char* sbs_GetFirstSet(char* dst, int n);
 int sbs_GetFileSize(char* name);
-
 
 /* Loads every sample of the bank, substituting the language for "%lang". */
 /* ADDRESS: GOLDTL 0x00425980 */

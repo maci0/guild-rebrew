@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
-
 /* ADDRESS: GOLDDE 0x00424d60 */
 int msx_ReleaseAllDrivers(void)
 {
@@ -14,7 +13,8 @@ int msx_ReleaseAllDrivers(void)
 				r = -1;
 			}
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

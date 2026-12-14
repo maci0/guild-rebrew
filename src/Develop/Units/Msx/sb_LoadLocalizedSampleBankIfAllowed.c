@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 int sb_LoadLocalizedSampleBank(void);
 
 /* ADDRESS: GOLDDE 0x004d1460 */

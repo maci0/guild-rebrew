@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+
 #include <stdio.h>
 extern char str_wb[3];
-extern int * sb_BankListHead;
-
+extern int* sb_BankListHead;
 
 int sbs_SaveBankFile(char* path)
 {

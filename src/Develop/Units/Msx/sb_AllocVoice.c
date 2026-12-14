@@ -1,6 +1,6 @@
 /* SIZE 0x30 */
-#include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/client_types.h"
 typedef SOUND_VOICE Voice;
 
 extern char* sb_Voices;
@@ -17,18 +17,18 @@ Voice* sb_AllocVoice(void)
 	if (sb_WaveDriver == 0) {
 		return &sb_DummyVoice;
 	}
-	if (((Voice*)sb_Voices) != 0) {
+	if (((Voice*) sb_Voices) != 0) {
 		for (i = 0; i < sb_VoiceCount; i++) {
-			if (msx_GetSampleStatus(((Voice*)sb_Voices)[i].h) != 4 && (((Voice*)sb_Voices)[i].flags & 0x10) == 0) {
-				best = &((Voice*)sb_Voices)[i++];
+			if (msx_GetSampleStatus(((Voice*) sb_Voices)[i].h) != 4 && (((Voice*) sb_Voices)[i].flags & 0x10) == 0) {
+				best = &((Voice*) sb_Voices)[i++];
 				break;
 			}
 		}
 		if (best != 0) {
 			for (; i < sb_VoiceCount; i++) {
-				if (((Voice*)sb_Voices)[i].prio < best->prio && msx_GetSampleStatus(((Voice*)sb_Voices)[i].h) != 4 &&
-				    (((Voice*)sb_Voices)[i].flags & 0x10) == 0) {
-					best = &((Voice*)sb_Voices)[i];
+				if (((Voice*) sb_Voices)[i].prio < best->prio && msx_GetSampleStatus(((Voice*) sb_Voices)[i].h) != 4 &&
+					(((Voice*) sb_Voices)[i].flags & 0x10) == 0) {
+					best = &((Voice*) sb_Voices)[i];
 				}
 			}
 			msx_InitSample(best->h);

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* f)(int);
+typedef int(__stdcall* f)(int);
 
 int msx_GetStreamPlaybackRate(int streamHandle, int* out)
 {
@@ -9,10 +9,12 @@ int msx_GetStreamPlaybackRate(int streamHandle, int* out)
 	if (msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			*out = (*(f*) 0x0066242c)(streamHandle);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

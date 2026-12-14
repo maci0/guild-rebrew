@@ -14,10 +14,10 @@ void msx_ApplyAudioSettings(void)
 {
 	float s;
 
-	s = RED((*(unsigned long*)msx_AudioVolumeSettings)) * (1.0f / 127.0f);
-	sb_SetMasterVolume((int) (GREEN((*(unsigned long*)msx_AudioVolumeSettings)) * s));
-	SetMasterVolume((BLUE((*(unsigned long*)msx_AudioVolumeSettings)) * s));
-	msx_SetAmbientVolume((GREEN((*(unsigned long*)msx_AudioVolumeSettings)) * s));
-	d3snd_VoiceVolumeScale = ALPHA((*(unsigned long*)msx_AudioVolumeSettings)) * (1.0f / 127.0f);
-	msx_MusicFrequency = RED((*(unsigned long*)msx_AudioExtraSettings)) * 0.25f;
+	s = RED((*(unsigned long*) msx_AudioVolumeSettings)) * (1.0f / 127.0f);
+	sb_SetMasterVolume((int) (GREEN((*(unsigned long*) msx_AudioVolumeSettings)) * s));
+	SetMasterVolume((BLUE((*(unsigned long*) msx_AudioVolumeSettings)) * s));
+	msx_SetAmbientVolume((GREEN((*(unsigned long*) msx_AudioVolumeSettings)) * s));
+	d3snd_VoiceVolumeScale = ALPHA((*(unsigned long*) msx_AudioVolumeSettings)) * (1.0f / 127.0f);
+	msx_MusicFrequency = RED((*(unsigned long*) msx_AudioExtraSettings)) * 0.25f;
 }

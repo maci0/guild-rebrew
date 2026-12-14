@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) void __stdcall AIL_start_stream(int);
 
-
 int msx_FindStreamIndex(int);
-typedef void (__stdcall* MSX_START_STREAM_FN)(int);
+typedef void(__stdcall* MSX_START_STREAM_FN)(int);
 
 /* ADDRESS: GOLDDE 0x004252d0 */
 int msx_StartStream(int a1)
@@ -13,10 +12,12 @@ int msx_StartStream(int a1)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(a1) >= 0) {
 			AIL_start_stream(a1);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

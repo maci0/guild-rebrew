@@ -1,10 +1,10 @@
-#include <string.h>
 #include "Develop/Units/Msx/msx.h"
+
+#include <string.h>
 
 #pragma intrinsic(strlen, strcpy, strcat)
 
 char* sbs_FindRootSample(int);
-
 
 /* ADDRESS: GOLDTL 0x00423f60 */
 int sbs_RenameRootSample(int a1, char* src)

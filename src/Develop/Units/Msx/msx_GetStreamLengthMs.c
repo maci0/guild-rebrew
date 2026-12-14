@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) int __stdcall AIL_stream_ms_position(int, int, int);
 
-
 int msx_FindStreamIndex(int);
-typedef int (__stdcall* f)(int, int, int);
+typedef int(__stdcall* f)(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00425470 */
 int msx_GetStreamLengthMs(int streamHandle, int outLengthMs)
@@ -13,10 +12,12 @@ int msx_GetStreamLengthMs(int streamHandle, int outLengthMs)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_stream_ms_position(streamHandle, outLengthMs, 0);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

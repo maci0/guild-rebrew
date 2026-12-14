@@ -15,7 +15,8 @@ int msx_ShutdownAIL(void)
 		msx_CloseAllWaveDrivers();
 		AIL_shutdown();
 		msx_Initialized = r;
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

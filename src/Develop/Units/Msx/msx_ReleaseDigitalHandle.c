@@ -1,10 +1,8 @@
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* MSX_DIGITAL_HANDLE_RELEASE_FN)(int);
+typedef int(__stdcall* MSX_DIGITAL_HANDLE_RELEASE_FN)(int);
 extern MSX_DIGITAL_HANDLE_RELEASE_FN imp_AIL_digital_handle_release;
 
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 
 /* ADDRESS: GOLDDE 0x00424d20 */
 int msx_ReleaseDigitalHandle(int* audio)
@@ -16,10 +14,12 @@ int msx_ReleaseDigitalHandle(int* audio)
 			if (imp_AIL_digital_handle_release(*audio) == 0) {
 				r = -1;
 			}
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

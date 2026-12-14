@@ -1,5 +1,5 @@
-#include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/client_types.h"
 
 typedef SOUND_VOICE Voice;
 
@@ -18,10 +18,12 @@ int msx_CountActiveVoices(void)
 			if (((Voice*) sb_Voices)[i].sample != 0) {
 				if (msx_GetSampleStatus(((Voice*) sb_Voices)[i].h) == 4) {
 					count++;
-				} else if (((Voice*) sb_Voices)[i].f18 != 0 && ((Voice*) sb_Voices)[i].loop != 1 &&
-				    (((Voice*) sb_Voices)[i].flags & 0xe) == 0) {
+				}
+				else if (((Voice*) sb_Voices)[i].f18 != 0 && ((Voice*) sb_Voices)[i].loop != 1 &&
+						 (((Voice*) sb_Voices)[i].flags & 0xe) == 0) {
 					count++;
-				} else if ((((Voice*) sb_Voices)[i].flags & 0x10) != 0) {
+				}
+				else if ((((Voice*) sb_Voices)[i].flags & 0x10) != 0) {
 					count++;
 				}
 			}

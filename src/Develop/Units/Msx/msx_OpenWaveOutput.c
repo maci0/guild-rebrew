@@ -12,17 +12,16 @@ int msx_SetSampleHandleLimit(int);
 __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int direct_sound, int device, void* format);
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
-
 /* Native Gold driver tables and helper entries. */
 #define ADDR_679874 0x5f8ab8
-#define msx_Initialized (*(int *)0x6333b0)
-#define msx_SampleHandleLimit (*(int *)0x6333b4)
-#define msx_WaveDrivers ((int **)0x6332f0)
-#define msx_SampleHandles ((int **)0x633330)
-#define msx_StreamHandles ((int **)0x633370)
-#define msx_FindFreeWaveDriver ((int (*)(void))0x42c1c0)
-#define msx_CountActiveWaveDrivers ((int (*)(void))0x42c380)
-#define msx_SetSampleHandleLimit ((int (*)(int))0x42bb40)
+#define msx_Initialized (*(int*) 0x6333b0)
+#define msx_SampleHandleLimit (*(int*) 0x6333b4)
+#define msx_WaveDrivers ((int**) 0x6332f0)
+#define msx_SampleHandles ((int**) 0x633330)
+#define msx_StreamHandles ((int**) 0x633370)
+#define msx_FindFreeWaveDriver ((int (*)(void)) 0x42c1c0)
+#define msx_CountActiveWaveDrivers ((int (*)(void)) 0x42c380)
+#define msx_SetSampleHandleLimit ((int (*)(int)) 0x42bb40)
 
 /* Inferred name: opens a wave driver and allocates its handle tables. */
 int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)

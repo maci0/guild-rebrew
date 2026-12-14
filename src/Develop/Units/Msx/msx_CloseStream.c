@@ -1,7 +1,6 @@
-typedef void (__stdcall* MSX_CLOSE_STREAM_FN)(int);
+typedef void(__stdcall* MSX_CLOSE_STREAM_FN)(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern MSX_CLOSE_STREAM_FN imp_AIL_close_stream;
-
 
 int msx_FindStreamDriverIndex(int);
 int msx_FindStreamIndex(int);
@@ -13,11 +12,13 @@ int msx_CloseStream(int streamId)
 	int i;
 	int j;
 
-	if (msx_Initialized != 0 && (i = msx_FindStreamDriverIndex(streamId)) >= 0 && (j = msx_FindStreamIndex(streamId)) >= 0) {
+	if (msx_Initialized != 0 && (i = msx_FindStreamDriverIndex(streamId)) >= 0 &&
+		(j = msx_FindStreamIndex(streamId)) >= 0) {
 		imp_AIL_close_stream(streamId);
 		msx_WaveDrivers[i][5]--;
 		msx_StreamHandles[i][j] = r;
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

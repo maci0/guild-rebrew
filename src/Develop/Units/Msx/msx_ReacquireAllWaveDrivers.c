@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
-
 /* ADDRESS: GOLDDE 0x00424df0 */
 void msx_ReacquireAllWaveDrivers(int window, int message)
 {

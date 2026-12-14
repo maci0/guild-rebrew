@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef void (__stdcall* f)(int, int, int);
+typedef void(__stdcall* f)(int, int, int);
 
 int msx_SetSampleType(int sampleHandle, int format, int flags)
 {
@@ -9,10 +9,12 @@ int msx_SetSampleType(int sampleHandle, int format, int flags)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			(*(f*) 0x6623a0)(sampleHandle, format, flags);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

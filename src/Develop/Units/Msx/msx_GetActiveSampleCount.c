@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* f)(int);
+typedef int(__stdcall* f)(int);
 
 int msx_GetActiveSampleCount(int* input, int* out)
 {
@@ -9,10 +9,12 @@ int msx_GetActiveSampleCount(int* input, int* out)
 	if (msx_Initialized != 0) {
 		if (msx_FindWaveDriverIndex((int) input) >= 0) {
 			*out = (*(f*) 0x6623ec)(*input);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

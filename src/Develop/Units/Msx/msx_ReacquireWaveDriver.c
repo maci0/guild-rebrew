@@ -6,7 +6,8 @@ __declspec(dllimport) int __stdcall PostMessageA(int, unsigned int, int*, int);
 /* ADDRESS: GOLDDE 0x00424da0 */
 void msx_ReacquireWaveDriver(int* audio, int window, unsigned int message)
 {
-	if (msx_Initialized != 0 && message >= 0x400 && msx_FindWaveDriverIndex((int) audio) >= 0 && AIL_digital_handle_reacquire(*audio) == 0) {
+	if (msx_Initialized != 0 && message >= 0x400 && msx_FindWaveDriverIndex((int) audio) >= 0 &&
+		AIL_digital_handle_reacquire(*audio) == 0) {
 		PostMessageA(window, message, audio, 0);
 	}
 }

@@ -8,7 +8,8 @@ int sbs_GetAudioFormat(const char* name)
 	if (name != 0) {
 		if (strstr(name, ".wav") || strstr(name, ".WAV")) {
 			r = 1;
-		} else if (strstr(name, ".mp3") || strstr(name, ".MP3")) {
+		}
+		else if (strstr(name, ".mp3") || strstr(name, ".MP3")) {
 			r = 2;
 		}
 	}

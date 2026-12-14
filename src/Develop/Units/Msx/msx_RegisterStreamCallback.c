@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* f)(int, int);
+typedef int(__stdcall* f)(int, int);
 
 int msx_RegisterStreamCallback(int streamHandle, int callback)
 {
@@ -9,10 +9,12 @@ int msx_RegisterStreamCallback(int streamHandle, int callback)
 	if (msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			(*(f*) 0x00662440)(streamHandle, callback);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

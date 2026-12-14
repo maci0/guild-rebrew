@@ -2,5 +2,5 @@
 
 void msx_SetAudioFadeDuration(int value)
 {
-    msx_TrackFadeDuration = value;
+	msx_TrackFadeDuration = value;
 }

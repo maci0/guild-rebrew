@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+#include "Develop/Units/Msx/sbs_set_record.h"
 
 #include <string.h>
-
-#include "Develop/Units/Msx/sbs_set_record.h"
 SBS_SET_RECORD* sbs_FindSet(char*);
 
 char* sbs_GetFirstSetSample(char* name, char* dst, int n)

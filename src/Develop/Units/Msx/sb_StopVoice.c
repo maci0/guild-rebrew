@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 
-
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x00420580 */

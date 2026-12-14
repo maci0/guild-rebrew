@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 #include <string.h>
 
 char* sbs_FindRootSample(char* s)

@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) int __stdcall AIL_pause_stream(int, int);
 
-
 int msx_FindStreamIndex(int);
-typedef int (__stdcall* f)(int, int);
+typedef int(__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425300 */
 int msx_PauseStream(int streamHandle, int paused)
@@ -13,10 +12,12 @@ int msx_PauseStream(int streamHandle, int paused)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_pause_stream(streamHandle, paused);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

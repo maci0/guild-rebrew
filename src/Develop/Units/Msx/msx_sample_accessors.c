@@ -3,11 +3,11 @@
 __declspec(dllimport) void __stdcall AIL_set_sample_volume(int, int);
 __declspec(dllimport) int __stdcall AIL_set_sample_pan(int, int);
 __declspec(dllimport) int __stdcall AIL_set_sample_loop_count(int, int);
-typedef int (__stdcall* fn_int_int)(int);
-typedef int (__stdcall* fn_int_int2)(int, int);
-typedef void (__stdcall* fn_void_int_int)(int, int);
-typedef void (__stdcall* fn_void_int_int_int)(int, int, int);
-typedef int (__stdcall* MSX_SAMPLE_STATUS_FN)(int);
+typedef int(__stdcall* fn_int_int)(int);
+typedef int(__stdcall* fn_int_int2)(int, int);
+typedef void(__stdcall* fn_void_int_int)(int, int);
+typedef void(__stdcall* fn_void_int_int_int)(int, int, int);
+typedef int(__stdcall* MSX_SAMPLE_STATUS_FN)(int);
 extern MSX_SAMPLE_STATUS_FN imp_AIL_sample_status;
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
@@ -20,7 +20,7 @@ int msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
 	if (msx_FindSampleHandleIndex(sampleHandle) < 0) {
 		return -1;
 	}
-	(*(void (__stdcall**) (int, int)) 0x6623d4)(sampleHandle, playbackRate);
+	(*(void(__stdcall**)(int, int)) 0x6623d4)(sampleHandle, playbackRate);
 	return -1;
 }
 #endif
@@ -34,10 +34,12 @@ int msx_GetSamplePlaybackRate(int sampleHandle, int* out)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			*out = (*(fn_int_int*) 0x6623d8)(sampleHandle);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;
@@ -54,10 +56,12 @@ int msx_SetSampleVolume(int sampleHandle, int volume)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_set_sample_volume(sampleHandle, volume);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;
@@ -73,10 +77,12 @@ int msx_GetSampleVolume(int key, int* out)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(key) >= 0) {
 			*out = (*(fn_int_int*) 0x6623e0)(key);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -93,10 +99,12 @@ int msx_SetSamplePan(int sampleHandle, int pan)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_set_sample_pan(sampleHandle, pan);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -112,10 +120,12 @@ int msx_GetSamplePan(int sampleHandle, int* out)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			*out = (*(fn_int_int*) 0x006623e8)(sampleHandle);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -132,10 +142,12 @@ int msx_SetSampleLoopCount(int a1, int a2)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(a1) >= 0) {
 			AIL_set_sample_loop_count(a1, a2);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -151,10 +163,12 @@ int msx_GetSampleLoopCount(int a1, int* output)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(a1) >= 0) {
 			*output = (*(fn_int_int*) 0x006623f0)(a1);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -195,10 +209,12 @@ int msx_GetSamplePositionMs(int a1, int a2)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(a1) >= 0) {
 			(*(fn_void_int_int_int*) 0x6623f4)(a1, a2, 0);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;
@@ -214,10 +230,12 @@ int msx_GetSamplePosition(int sampleHandle, int* out)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			*out = (*(fn_int_int*) 0x006623f8)(sampleHandle);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;
@@ -233,10 +251,12 @@ int msx_SetSampleMsPosition(int sampleHandle, int msPos)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			(*(fn_int_int2*) 0x006623fc)(sampleHandle, msPos);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -252,10 +272,12 @@ int msx_RegisterSampleEosCallback(int sampleHandle, int callback)
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			(*(fn_int_int2*) 0x00662400)(sampleHandle, callback);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

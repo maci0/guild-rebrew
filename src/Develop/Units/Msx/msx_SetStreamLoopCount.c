@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) int __stdcall AIL_set_stream_loop_count(int, int);
 
-
 int msx_FindStreamIndex(int);
-typedef int (__stdcall* f)(int, int);
+typedef int(__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425380 */
 int msx_SetStreamLoopCount(int streamHandle, int loopCount)
@@ -13,10 +12,12 @@ int msx_SetStreamLoopCount(int streamHandle, int loopCount)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_set_stream_loop_count(streamHandle, loopCount);
-		} else {
+		}
+		else {
 			result = -1;
 		}
-	} else {
+	}
+	else {
 		result = -1;
 	}
 	return result;

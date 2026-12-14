@@ -1,6 +1,6 @@
 /* SIZE 0x30 */
-#include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/client_types.h"
 typedef SOUND_VOICE Voice;
 
 Voice* sb_AllocVoice(void);
@@ -26,7 +26,8 @@ Voice* sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop,
 		}
 		if (s == 0 || bank == 0 || s[0x36] != 2) {
 			v = 0;
-		} else {
+		}
+		else {
 			if (*(int**) (s + 0x38) == 0) {
 				sb_LoadEntry(bank, s);
 			}
@@ -37,7 +38,8 @@ Voice* sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop,
 				v->flags |= 4;
 				v->f20 = prio;
 				sb_StartVoice(v, a, 0);
-			} else {
+			}
+			else {
 				v = 0;
 			}
 		}

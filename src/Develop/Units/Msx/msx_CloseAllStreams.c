@@ -18,7 +18,8 @@ int msx_CloseAllStreams(void)
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

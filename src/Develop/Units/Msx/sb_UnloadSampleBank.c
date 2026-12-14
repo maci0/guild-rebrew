@@ -1,11 +1,12 @@
-#include <stdio.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdio.h>
 extern char sb_LogBuffer[256];
 extern int sb_WaveDriver;
 extern int* sb_BankListHead;
 char* sb_FindVoiceBySample(int, int*);
 void sb_StopVoice(void*, int);
-#define I32(p) (*(int*)(p))
+#define I32(p) (*(int*) (p))
 /* ADDRESS: GOLD 0x00426ba0 */
 int sb_UnloadSampleBank(char* target)
 {

@@ -21,10 +21,12 @@ int msx_ReleaseWaveDriverSamples(int obj)
 					}
 				}
 			}
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

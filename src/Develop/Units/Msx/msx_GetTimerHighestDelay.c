@@ -10,5 +10,5 @@
 /* ADDRESS: GOLDDE 0x00425690 */
 void msx_GetTimerHighestDelay(void)
 {
-    (*(void (__stdcall **)(void)) TIMER_HIGHEST_DELAY_SLOT)();
+	(*(void(__stdcall**)(void)) TIMER_HIGHEST_DELAY_SLOT)();
 }

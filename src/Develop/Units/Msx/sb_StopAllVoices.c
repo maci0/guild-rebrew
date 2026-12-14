@@ -30,7 +30,7 @@ void sb_StopAllVoices(int fade)
 	}
 	if (fade == 0) {
 		for (i = 0; i < sb_VoiceCount; i++) {
-			v = &((Voice*)sb_Voices)[i];
+			v = &((Voice*) sb_Voices)[i];
 			if (v->sample != 0 && msx_GetSampleStatus(v->h) == 4) {
 				sb_StopVoice(v, 0);
 			}
@@ -41,7 +41,7 @@ void sb_StopAllVoices(int fade)
 	sb_StopAllFadeDuration = fade;
 	sb_VoicesFadingOut = 1;
 	for (i = 0; i < sb_VoiceCount; i++) {
-		v = &((Voice*)sb_Voices)[i];
+		v = &((Voice*) sb_Voices)[i];
 		if (v->sample != 0 && msx_GetSampleStatus(v->h) == 4) {
 			v->time = t;
 		}

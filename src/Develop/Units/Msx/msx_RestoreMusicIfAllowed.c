@@ -5,7 +5,7 @@ extern int cut_SkipMode; /* 0x006f0d8c */
 /* ADDRESS: GOLDDE 0x004d1830 */
 void msx_RestoreMusicIfAllowed(void)
 {
-    if (cut_SkipMode == 0) {
-        msx_RestoreMusicVolume();
-    }
+	if (cut_SkipMode == 0) {
+		msx_RestoreMusicVolume();
+	}
 }

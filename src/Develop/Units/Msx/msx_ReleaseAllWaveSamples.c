@@ -18,7 +18,8 @@ int msx_ReleaseAllWaveSamples(void)
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

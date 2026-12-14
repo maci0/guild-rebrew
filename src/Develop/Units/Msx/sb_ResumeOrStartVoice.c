@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 
-
 void sb_StartVoice(int*, int, int);
 
 /* ADDRESS: GOLDDE 0x00420300 */

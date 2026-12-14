@@ -7,7 +7,7 @@ char* sb_FindSampleBank(char* key)
 	char* p;
 	int i;
 
-	p = ((char*)sb_BankListHead);
+	p = ((char*) sb_BankListHead);
 	if (sb_WaveDriver == 0) {
 		return sb_NullSampleBank;
 	}

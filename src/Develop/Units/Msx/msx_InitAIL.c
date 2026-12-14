@@ -15,7 +15,8 @@ int msx_InitAIL(void)
 		AIL_startup();
 		AIL_last_error();
 		msx_Initialized = -1;
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

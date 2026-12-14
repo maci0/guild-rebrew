@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef int (__stdcall* f)(int);
+typedef int(__stdcall* f)(int);
 
 int msx_GetStreamLoopCount(int streamHandle, int* output)
 {
@@ -9,10 +9,12 @@ int msx_GetStreamLoopCount(int streamHandle, int* output)
 	if (msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			*output = (*(f*) 0x00662438)(streamHandle);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

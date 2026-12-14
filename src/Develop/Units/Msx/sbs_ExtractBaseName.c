@@ -13,13 +13,16 @@ int sbs_ExtractBaseName(char* path, char* out, int n)
 			s++;
 			if (e - s < n) {
 				strncpy(out, s, e - s);
-			} else {
+			}
+			else {
 				r = -1;
 			}
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

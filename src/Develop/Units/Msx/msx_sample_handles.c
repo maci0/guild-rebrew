@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int msx_SampleHandleLimit;
 int msx_CountActiveWaveDrivers(void);
-typedef void (__stdcall* MSX_SET_PREFERENCE_FN)(int, int);
+typedef void(__stdcall* MSX_SET_PREFERENCE_FN)(int, int);
 extern MSX_SET_PREFERENCE_FN imp_AIL_set_preference;
-
 
 int msx_FindWaveDriverIndex(int*);
 int msx_FindFreeSampleSlot(int*);
@@ -17,10 +16,12 @@ int msx_GetSampleHandleLimit(int* out)
 	if (msx_Initialized != 0) {
 		if (msx_CountActiveWaveDrivers() != 0 || msx_SampleHandleLimit != 0) {
 			*out = msx_SampleHandleLimit;
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -37,10 +38,12 @@ int msx_SetSampleHandleLimit(int value)
 		if (msx_CountActiveWaveDrivers() <= 1) {
 			msx_SampleHandleLimit = value;
 			imp_AIL_set_preference(1, value);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
@@ -55,11 +58,12 @@ int msx_AllocateSampleHandle(int* device, int* outHandle)
 	int i;
 	int j;
 
-	if (msx_Initialized != 0 && (i = msx_FindWaveDriverIndex(device)) >= 0 && (j = msx_FindFreeSampleSlot(device)) >= 0 &&
-	    (*outHandle = AIL_allocate_sample_handle(*device)) != 0) {
+	if (msx_Initialized != 0 && (i = msx_FindWaveDriverIndex(device)) >= 0 &&
+		(j = msx_FindFreeSampleSlot(device)) >= 0 && (*outHandle = AIL_allocate_sample_handle(*device)) != 0) {
 		device[5]++;
 		msx_SampleHandles[i][j] = *outHandle;
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;

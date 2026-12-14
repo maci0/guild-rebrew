@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 __declspec(dllimport) int __stdcall AIL_set_stream_volume(int, int);
 
-
 int msx_FindStreamIndex(int);
-typedef int (__stdcall* f)(int, int);
+typedef int(__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDE 0x00425340 */
 int msx_SetStreamVolume(int streamHandle, int volume)
@@ -13,10 +12,12 @@ int msx_SetStreamVolume(int streamHandle, int volume)
 	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_set_stream_volume(streamHandle, volume);
-		} else {
+		}
+		else {
 			r = -1;
 		}
-	} else {
+	}
+	else {
 		r = -1;
 	}
 	return r;
