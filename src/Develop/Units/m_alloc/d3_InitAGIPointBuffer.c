@@ -1,5 +1,4 @@
 char str_d3_io_a_AGIPointBuffer[] = "d3_io_a:AGIPointBuffer";
-extern char str_d3_io_a_AGIPointBuffer[];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

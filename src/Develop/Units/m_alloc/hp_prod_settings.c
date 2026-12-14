@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
 extern HP_PROD_ENTRY* hp_ProdEntryList;
-extern char s_6ab3f4[];
+extern char str_hp_AddProdSetting[];
 
 char* hp_LookupProdEntry(char*);
 char* m_alloc(int, char*);
@@ -41,7 +41,7 @@ char* hp_AddProdSetting(char* a)
 		if (hp_LookupProdEntry(a) == 0) {
 			return 0;
 		}
-		p = m_alloc(0x4c, s_6ab3f4);
+		p = m_alloc(0x4c, str_hp_AddProdSetting);
 		if (p != 0) {
 			int n;
 
@@ -79,7 +79,7 @@ char* hp_AddProdSetting(char* a)
 		if (hp_LookupProdEntry(a) == 0) {
 			return 0;
 		}
-		p = m_alloc(0x4c, s_6ab3f4);
+		p = m_alloc(0x4c, str_hp_AddProdSetting);
 		if (p == 0) {
 			return 0;
 		}
@@ -115,6 +115,7 @@ char* hp_AddProdSetting(char* a)
 	}
 	return 0;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_774a34[68];
-#endif
+/* ADDRESS: GOLDTL 0x00774a78 */
+/* ADDRESS: GOLD 0x006f26c0 */
+/* ADDRESS: GOLDDE 0x0071db98 */
+HP_PROD_ENTRY* hp_ProdEntryList;

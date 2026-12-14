@@ -1,10 +1,14 @@
-/* d3s_CreateCache: [0x633db8]=a; [0x633dbc]=b; [0x633dd0]=m_alloc(a*20, 0x5fcde0). */
+#include "Develop/Units/d3/d3_shadow_textures.h"
+extern unsigned int d3s_ShadowCacheCapacity;
+extern unsigned int d3s_ShadowCacheSlotSize;
+extern char str_d3s_Cache[];
 
-void* m_alloc(int, int);
+void* m_alloc(int size, char* tag);
 
+/* ADDRESS: GOLD 0x0045ab50 */
 void d3s_CreateCache(int a, int b)
 {
-	*(int*) 0x633db8 = a;
-	*(int*) 0x633dbc = b;
-	*(void**) 0x633dd0 = m_alloc(a * 20, 0x5fcde0);
+	*(int*) &d3s_ShadowCacheCapacity = a;
+	*(int*) &d3s_ShadowCacheSlotSize = b;
+	*(void**) &d3s_ShadowCacheEntries = m_alloc(a * 20, str_d3s_Cache);
 }
