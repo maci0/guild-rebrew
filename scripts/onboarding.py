@@ -16,7 +16,7 @@ EDITIONS = {
     "goldtl": (
         "Europa1400Gold_TL.exe",
         "0x0041FA00",
-        "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b4af45",
+        "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
     ),
     "gold": (
         "Europa1400Gold.exe",
@@ -50,12 +50,11 @@ def rebrew(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def smoke(target: str, address: str, profile: str) -> bool:
-    image = rebrew("toolchain", "status", profile, "--json")
+    image = rebrew("toolchain", "status", profile, "--unshare", "--json")
     if image.returncode:
         print(image.stderr, file=sys.stderr, end="")
         return False
-    payload = json.loads(image.stdout)
-    print(f"{profile} image: {payload.get('image_id') or payload['image']}", flush=True)
+    print(f"{profile} image: {json.loads(image.stdout)['image_id']}", flush=True)
     result = rebrew("test", address, "--target", target, "--no-promote", "--json")
     if result.stdout:
         print(result.stdout, end="")
@@ -127,15 +126,9 @@ def main() -> int:
         ):
             problems.append("Enable unprivileged user namespaces; see docs/build.md#prerequisites.")
         for profile, image in selected.items():
-            status = rebrew("toolchain", "status", profile, "--json")
-            payload = None if status.returncode else json.loads(status.stdout)
-            actual = None if payload is None else payload.get("image_id")
-            # Pinned rebrew no longer returns a digest; image_pulled + image
-            # name is the available signal. Digest equality stays for any
-            # future image_id field.
-            if actual == image.partition("@")[2] or (
-                actual is None and payload is not None and payload.get("image_pulled")
-            ):
+            status = rebrew("toolchain", "status", profile, "--unshare", "--json")
+            actual = None if status.returncode else json.loads(status.stdout)["image_id"]
+            if actual == image.partition("@")[2]:
                 continue
             if actual is not None:
                 problems.append(
