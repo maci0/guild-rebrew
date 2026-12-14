@@ -1,6 +1,3 @@
-
-
-
 extern unsigned short io_KeyTranslateTable[];
 
 /* ADDRESS: GOLDDE 0x00410270 */

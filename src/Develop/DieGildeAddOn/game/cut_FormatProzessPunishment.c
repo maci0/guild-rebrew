@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 void io_FormatTextBuffer(void*, int, ...);

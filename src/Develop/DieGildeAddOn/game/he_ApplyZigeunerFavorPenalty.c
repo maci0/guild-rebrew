@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x18 */
 typedef struct {
 	unsigned char c0;

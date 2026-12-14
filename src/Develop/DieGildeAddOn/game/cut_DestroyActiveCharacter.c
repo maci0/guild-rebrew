@@ -1,6 +1,3 @@
-
-
-
 extern int cut_SkipMode;
 int ch_DestroyCharacter(void);
 

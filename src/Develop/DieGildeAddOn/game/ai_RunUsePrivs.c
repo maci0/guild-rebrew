@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x0048bc40 */

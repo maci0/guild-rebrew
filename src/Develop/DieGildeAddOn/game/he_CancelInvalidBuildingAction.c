@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x14c */
 #include "Develop/client_types.h"
 struct unit {

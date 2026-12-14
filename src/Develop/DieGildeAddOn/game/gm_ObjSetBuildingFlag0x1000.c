@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

@@ -1,5 +1,3 @@
-
-
 #include <windows.h>
 
 typedef unsigned int (* CheckProc)(void);

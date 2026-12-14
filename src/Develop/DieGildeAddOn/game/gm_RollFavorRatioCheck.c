@@ -1,5 +1,3 @@
-
-
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 double gm_RandomFloat01(void);
 

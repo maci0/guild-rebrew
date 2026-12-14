@@ -1,6 +1,3 @@
-
-
-
 extern int he_MaxActiveEventIndex;
 extern unsigned char* he_ActiveActions[];
 extern void (* he_EventDispatchHandlers[])(unsigned char*);

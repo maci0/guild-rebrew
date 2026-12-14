@@ -1,6 +1,3 @@
-
-
-
 extern int cut_SkipMode;
 
 char* evt_LoadGfxScript(int);

@@ -1,6 +1,3 @@
-
-
-
 #pragma pack(push, 2)
 typedef struct
 {

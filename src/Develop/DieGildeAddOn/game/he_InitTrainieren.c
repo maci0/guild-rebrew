@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"

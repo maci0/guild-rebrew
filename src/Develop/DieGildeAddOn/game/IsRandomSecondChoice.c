@@ -1,5 +1,3 @@
-
-
 int gm_RandomMod(int);
 
 /* Inferred name; the native caller passes an unused event pointer. */

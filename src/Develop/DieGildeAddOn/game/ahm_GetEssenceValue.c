@@ -1,6 +1,3 @@
-
-
-
 extern float flt_inv_252;
 
 

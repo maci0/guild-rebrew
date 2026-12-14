@@ -1,5 +1,3 @@
-
-
 #include <stdio.h>
 
 int evt_LoadScript(char* path);

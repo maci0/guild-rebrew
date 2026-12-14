@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"

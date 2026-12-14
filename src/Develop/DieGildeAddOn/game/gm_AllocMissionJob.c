@@ -1,5 +1,3 @@
-
-
 typedef struct {
 	int f0;
 	int f4;

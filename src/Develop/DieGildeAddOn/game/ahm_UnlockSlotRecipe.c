@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 

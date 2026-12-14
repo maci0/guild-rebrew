@@ -1,6 +1,3 @@
-
-
-
 extern float flt_0_0125;
 
 char* gm_QueryEntities(int obj, int mode, ...);

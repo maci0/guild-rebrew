@@ -1,6 +1,3 @@
-
-
-
 extern char* evt_CurrentScript;
 
 #define POS (*(char**) (evt_CurrentScript + 0x118))

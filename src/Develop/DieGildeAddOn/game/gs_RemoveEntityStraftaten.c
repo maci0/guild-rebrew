@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 int gs_RemoveEntityStraftaten(int key)

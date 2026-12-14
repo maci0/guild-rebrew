@@ -1,4 +1,3 @@
-
 extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x00427580 */

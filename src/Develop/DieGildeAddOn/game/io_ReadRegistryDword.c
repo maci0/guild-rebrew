@@ -1,5 +1,3 @@
-
-
 typedef int (__stdcall* IO_REG_READ_FN)(int, int, int, int, int*, int*);
 
 int io_ReadRegistryDword(int a1, int a2)

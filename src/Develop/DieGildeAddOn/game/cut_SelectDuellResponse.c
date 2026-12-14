@@ -1,6 +1,3 @@
-
-
-
 extern int cut_DuelTurnCounter;
 
 unsigned int cut_RandMod(unsigned int);

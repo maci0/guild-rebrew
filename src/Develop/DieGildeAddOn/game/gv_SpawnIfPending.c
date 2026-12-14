@@ -1,5 +1,3 @@
-
-
 void gv_SpawnEntities(void*);
 
 /* ADDRESS: GOLDDE 0x004428e0 */

@@ -1,6 +1,3 @@
-
-
-
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005be300 */

@@ -1,4 +1,3 @@
-
 /* ecmd_ExitScript -- calls evt_RequestScriptExit(*arg). */
 
 int evt_RequestScriptExit(int);

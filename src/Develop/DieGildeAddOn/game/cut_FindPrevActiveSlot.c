@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x004e51a0 */
 /* ADDRESS: GOLDDE 0x004d19f0 */
 int cut_FindPrevActiveSlot(char* cutscene, int count)

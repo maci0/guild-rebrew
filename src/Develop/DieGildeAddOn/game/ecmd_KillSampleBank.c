@@ -1,4 +1,3 @@
-
 /* ecmd_KillSampleBank -- sb_UnloadSampleBank(*arg). */
 
 int sb_UnloadSampleBank(int);

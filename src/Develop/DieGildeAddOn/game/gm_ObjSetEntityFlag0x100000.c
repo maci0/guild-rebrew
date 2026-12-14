@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)

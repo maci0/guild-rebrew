@@ -1,4 +1,3 @@
-
 /* Path search setup: seeds the start and goal nodes of the grid and runs the */
 /* expansion step (0x425780) until it reaches the goal or runs out. */
 

@@ -1,4 +1,3 @@
-
 /* Calls gm_RandomMod(7), masks to 16 bits. */
 int gm_RandomMod(int n);
 

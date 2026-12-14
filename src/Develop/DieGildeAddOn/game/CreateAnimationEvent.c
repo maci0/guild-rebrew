@@ -1,4 +1,3 @@
-
 #include "../command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"

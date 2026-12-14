@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
 
 

@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"

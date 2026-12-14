@@ -1,4 +1,3 @@
-
 /* he_CountActionActors -- count != -1 in 8 ints at a+0x8c. */
 
 /* ADDRESS: GOLDTL 0x005290b0 */
@@ -15,4 +14,3 @@ int he_CountActionActors(char* action)
 	}
 	return count;
 }
-

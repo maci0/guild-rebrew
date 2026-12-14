@@ -1,6 +1,3 @@
-
-
-
 extern float g_output_share[];
 
 #ifndef REBREW_SERVERDE

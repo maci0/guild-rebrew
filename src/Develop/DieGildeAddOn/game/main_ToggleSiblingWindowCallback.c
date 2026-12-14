@@ -1,5 +1,3 @@
-
-
 typedef int (__stdcall* WND_IS_VISIBLE_FN)(int);
 typedef void (__stdcall* WND_ENABLE_FN)(int, int);
 

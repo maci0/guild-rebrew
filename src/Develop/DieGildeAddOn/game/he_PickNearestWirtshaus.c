@@ -1,6 +1,3 @@
-
-
-
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"

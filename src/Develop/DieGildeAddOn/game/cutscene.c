@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 extern char cut_Cutscenes[];

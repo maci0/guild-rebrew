@@ -1,6 +1,3 @@
-
-
-
 #include <stdlib.h>
 
 /* SIZE 0x8 */

@@ -1,4 +1,3 @@
-
 /* gm_NextCyclicShuffledIndex -- out = [0x9afe00 + ([0x772f60] % [0x68bfc8])*4] % a; [0x772f60]++; return out. */
 
 #if defined(REBREW_GOLD)

@@ -1,6 +1,3 @@
-
-
-
 char d3_GridPointToWorld(int, int, int, float*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 

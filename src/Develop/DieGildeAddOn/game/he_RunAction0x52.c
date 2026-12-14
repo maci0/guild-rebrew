@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 int he_FreeAction(int*);
 

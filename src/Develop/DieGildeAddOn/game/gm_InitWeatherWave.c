@@ -1,6 +1,3 @@
-
-
-
 typedef struct Vec24 {
 	float v[24];
 } Vec24;

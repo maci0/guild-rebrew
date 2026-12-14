@@ -1,5 +1,3 @@
-
-
 #include "Develop/client_types.h"
 
 /* SIZE 0xc4 */

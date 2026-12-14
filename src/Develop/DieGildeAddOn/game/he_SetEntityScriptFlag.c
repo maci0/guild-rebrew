@@ -1,6 +1,3 @@
-
-
-
 char* gm_FindBuildingOwner(int);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);

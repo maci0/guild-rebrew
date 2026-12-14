@@ -1,5 +1,3 @@
-
-
 void he_StartHandlungSearch(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00562800 */

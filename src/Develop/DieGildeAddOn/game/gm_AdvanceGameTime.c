@@ -1,5 +1,3 @@
-
-
 void gm_AddTime(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004ec4f0 */

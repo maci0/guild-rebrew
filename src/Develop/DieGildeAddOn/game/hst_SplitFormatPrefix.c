@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 /* ADDRESS: GOLDDE 0x0049c3a0 */

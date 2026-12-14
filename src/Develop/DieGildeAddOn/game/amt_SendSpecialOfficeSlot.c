@@ -1,6 +1,3 @@
-
-
-
 void cm_RequestSysMessage(char, char*);
 
 /* ADDRESS: GOLDDE 0x0049b810 */

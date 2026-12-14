@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0xf8 */
 typedef struct {
 	int h0;

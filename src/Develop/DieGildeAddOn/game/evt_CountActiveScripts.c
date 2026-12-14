@@ -1,4 +1,3 @@
-
 /* SIZE 0xc98 */
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 typedef struct {

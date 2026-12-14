@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 char* evt_FindDefinition(char* c, const char* name);
 void evt_EnterFunction(char* c, char* d);

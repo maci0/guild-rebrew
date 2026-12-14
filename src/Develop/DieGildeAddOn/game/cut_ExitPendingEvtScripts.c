@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	char pad[0x100];

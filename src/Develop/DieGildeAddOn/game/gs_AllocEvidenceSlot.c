@@ -1,5 +1,3 @@
-
-
 /* SIZE 0x8 */
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 

@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/command/command.h"

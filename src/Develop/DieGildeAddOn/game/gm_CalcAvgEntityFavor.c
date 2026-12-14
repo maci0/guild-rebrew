@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned short* gm_LookupEntityRecordById(int id);

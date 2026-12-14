@@ -1,6 +1,3 @@
-
-
-
 #include <windows.h>
 
 extern unsigned short io_KeyTranslateTable[];

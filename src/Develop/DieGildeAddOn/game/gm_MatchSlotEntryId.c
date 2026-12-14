@@ -1,5 +1,3 @@
-
-
 extern int gm_PowerOfTwoMasks[];
 
 /* ADDRESS: GOLDDE 0x004dd950 */

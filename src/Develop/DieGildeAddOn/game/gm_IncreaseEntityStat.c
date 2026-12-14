@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 void cm_RequestChangeFloat(int, int, float);
 

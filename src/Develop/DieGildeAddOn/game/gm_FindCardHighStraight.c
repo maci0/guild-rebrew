@@ -1,5 +1,3 @@
-
-
 typedef struct Card {
 	int v;
 	int a;

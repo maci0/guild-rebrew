@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00507380 */
 /* ADDRESS: GOLDDE 0x004f2520 */
 int gm_GetItemGuild(int k)

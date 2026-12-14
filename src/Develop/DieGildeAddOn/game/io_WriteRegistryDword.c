@@ -1,5 +1,3 @@
-
-
 extern int (__stdcall *imp_RegSetValueExA)(int, int, int, int, int*, int);
 
 int io_WriteRegistryDword(int a1, int a2, int a3)

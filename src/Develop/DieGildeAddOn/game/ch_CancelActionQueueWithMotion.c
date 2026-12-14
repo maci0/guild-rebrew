@@ -31,4 +31,3 @@ int ch_CancelActionQueueWithMotion(char* e)
 	}
 	return 1;
 }
-

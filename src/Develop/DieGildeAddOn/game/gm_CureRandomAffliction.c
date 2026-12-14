@@ -1,6 +1,3 @@
-
-
-
 unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);

@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x0057de40 */
 int io_TestMessageFilterMask(int v)
 {

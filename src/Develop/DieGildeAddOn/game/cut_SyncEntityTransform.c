@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 void d3_SetNodePosition(char*, float*);

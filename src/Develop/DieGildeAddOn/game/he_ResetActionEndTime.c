@@ -1,5 +1,3 @@
-
-
 #pragma pack(push, 1)
 typedef struct {
 	int f0;

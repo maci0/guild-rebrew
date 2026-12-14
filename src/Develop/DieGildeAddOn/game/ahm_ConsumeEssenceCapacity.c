@@ -1,6 +1,3 @@
-
-
-
 extern float flt_0_0;
 extern float flt_1_0;
 extern float flt_14400_0;

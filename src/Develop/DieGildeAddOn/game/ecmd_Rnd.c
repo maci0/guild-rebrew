@@ -1,5 +1,3 @@
-
-
 int rand(void);
 
 /* ADDRESS: GOLDDE 0x0040b2b0 */

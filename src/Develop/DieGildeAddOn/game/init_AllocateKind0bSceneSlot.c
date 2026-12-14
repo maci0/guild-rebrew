@@ -1,6 +1,3 @@
-
-
-
 /* init_AllocateKind0bSceneSlot -- gm_StartFilteredEntitySearch(1,5,0xb); if non-null init_AllocateGebaeudeSceneSlot(r). */
 
 int gm_StartFilteredEntitySearch(int, int, int);
@@ -15,4 +12,3 @@ void init_AllocateKind0bSceneSlot(void)
 		init_AllocateGebaeudeSceneSlot(r);
 	}
 }
-

@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x004f5bb0 */
 void gm_ClearPlayerEntityViewMask(int mask)
 {

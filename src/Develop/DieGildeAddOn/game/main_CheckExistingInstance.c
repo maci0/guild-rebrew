@@ -1,6 +1,3 @@
-
-
-
 __declspec(dllimport) void* __stdcall CreateMutexA(void*, int, const char*);
 __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 

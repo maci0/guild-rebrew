@@ -1,6 +1,3 @@
-
-
-
 int evt_FindScriptByName(int id);
 
 /* ADDRESS: GOLDDE 0x0040b4d0 */

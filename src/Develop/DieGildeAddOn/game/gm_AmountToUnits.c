@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6995bc[];
 

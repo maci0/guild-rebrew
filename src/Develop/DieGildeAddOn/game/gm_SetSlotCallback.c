@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	char data[0x5c];

@@ -1,4 +1,3 @@
-
 /* SIZE 0x30 */
 typedef struct {
 	char pad[0x24];

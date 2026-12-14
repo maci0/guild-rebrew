@@ -1,6 +1,3 @@
-
-
-
 extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

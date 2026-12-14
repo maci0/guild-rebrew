@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 

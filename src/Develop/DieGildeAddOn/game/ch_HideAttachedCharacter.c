@@ -1,5 +1,3 @@
-
-
 void ch_SetVisible(int, int);
 
 /* ADDRESS: GOLDDE 0x004c1e10 */

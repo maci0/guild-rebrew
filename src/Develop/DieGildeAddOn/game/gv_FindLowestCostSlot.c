@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #if defined(REBREW_SERVERDE)
 unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);

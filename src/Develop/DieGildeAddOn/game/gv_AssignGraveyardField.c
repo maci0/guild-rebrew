@@ -1,6 +1,3 @@
-
-
-
 int gv_CanHireGraveyardWorker(char* e, int* out);
 int* gv_LookupWorkerSlot(char* e, int* r);
 int gm_GetEntitySlotIndex(int d, int* s);

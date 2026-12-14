@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00500d60 */
 /* ADDRESS: GOLDDE 0x004ec4a0 */
 void gm_PackGameTime(int* src, char* dst)

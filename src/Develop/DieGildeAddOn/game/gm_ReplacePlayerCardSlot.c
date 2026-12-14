@@ -1,4 +1,3 @@
-
 /* gm_ReplacePlayerCardSlot -- gm_ReplaceCardSlot(*0xf83654 + 4, arg). */
 
 int gm_ReplaceCardSlot(int, int);

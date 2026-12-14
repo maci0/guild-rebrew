@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/aemter.h"
 int gm_LookupEntityRecordById(int);
 

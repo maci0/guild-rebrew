@@ -1,4 +1,3 @@
-
 /* Return the index of the matching 0x2d-byte table entry, or -1. */
 
 #if defined(REBREW_GOLD)

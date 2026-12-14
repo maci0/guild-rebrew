@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int ahm_CalcResearchDuration(int a, int b);

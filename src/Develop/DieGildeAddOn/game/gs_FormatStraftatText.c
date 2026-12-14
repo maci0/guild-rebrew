@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	char b[0x2d];

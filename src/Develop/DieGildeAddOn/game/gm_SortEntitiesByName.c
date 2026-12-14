@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);

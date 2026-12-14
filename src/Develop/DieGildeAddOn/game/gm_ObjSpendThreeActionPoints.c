@@ -1,6 +1,3 @@
-
-
-
 int d2_CheckActionBlocker(char*, int);
 void gm_ModifyHealth(int, int);
 

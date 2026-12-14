@@ -1,5 +1,3 @@
-
-
 extern char tp_ch_PathGrid[];
 char d3sm_3D2SuperMap(int rec, int key, int* a, int* b, int* c);
 int ch_MarkGridDiamond(int a, int b, unsigned char id, int x, int y);

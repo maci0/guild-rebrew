@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 

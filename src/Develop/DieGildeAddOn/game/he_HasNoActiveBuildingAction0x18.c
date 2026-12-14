@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);

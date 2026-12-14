@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 unsigned short* gm_QueryEntities(int, int, int);
 unsigned short* gm_NextEntityQueryMatch(void);

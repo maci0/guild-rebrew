@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0xc */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"

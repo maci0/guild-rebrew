@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_candidate.h"
 

@@ -1,4 +1,3 @@
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* ADDRESS: GOLDTL 0x0050dfd0 */
 /* 52 native calls supply an unused second dword; int is an inferred carrier. */

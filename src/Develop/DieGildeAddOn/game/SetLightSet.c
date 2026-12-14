@@ -1,5 +1,3 @@
-
-
 void d3_BlendSceneLightingPreset(int, float, float, int);
 
 /* ADDRESS: GOLDDE 0x0040e350 */

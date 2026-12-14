@@ -1,6 +1,3 @@
-
-
-
 extern char* gm_MarketEntity;
 
 char* gm_QueryEntities(int obj, int mode, ...);

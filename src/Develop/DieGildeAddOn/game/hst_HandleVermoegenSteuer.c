@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern char gm_EntityIdField[];

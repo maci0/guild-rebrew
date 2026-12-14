@@ -1,6 +1,3 @@
-
-
-
 unsigned short gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLDDE 0x004f3e70 */

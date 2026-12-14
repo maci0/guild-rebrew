@@ -1,4 +1,3 @@
-
 /* gm_SumContainerGold -- sum [n+0xe] over iteration. */
 
 int gm_QueryEntities(int, int, int, int);

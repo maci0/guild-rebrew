@@ -1,6 +1,3 @@
-
-
-
 typedef struct
 {
 	unsigned short id;

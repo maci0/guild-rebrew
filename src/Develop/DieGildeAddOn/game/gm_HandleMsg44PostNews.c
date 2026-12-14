@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int);

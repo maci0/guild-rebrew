@@ -130,4 +130,3 @@ void ai_EvaluateCardGameFold(void)
 		row++;
 	} while (off < 0x9c);
 }
-

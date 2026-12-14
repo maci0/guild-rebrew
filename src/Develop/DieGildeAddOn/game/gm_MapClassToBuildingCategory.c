@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00506f70 */
 int gm_MapClassToBuildingCategory(int k)
 {

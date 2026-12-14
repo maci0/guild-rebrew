@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x004f5a70 */
 void gm_ClearPersonActionFlags(int mask)
 {

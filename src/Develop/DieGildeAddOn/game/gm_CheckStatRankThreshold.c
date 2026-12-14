@@ -8,4 +8,3 @@ int gm_CheckStatRankThreshold(char* a, char* b, int u)
 	(void) u;
 	return gm_GetOppositeStatIndex((unsigned char) a[0x164]) >= *(int*) (b + 0x14);
 }
-

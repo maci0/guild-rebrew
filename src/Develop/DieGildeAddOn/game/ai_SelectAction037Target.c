@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 unsigned short gm_RandomMod(int n);

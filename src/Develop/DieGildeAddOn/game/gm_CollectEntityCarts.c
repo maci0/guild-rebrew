@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);

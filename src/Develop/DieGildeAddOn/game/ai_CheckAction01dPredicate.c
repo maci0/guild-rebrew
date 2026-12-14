@@ -1,6 +1,3 @@
-
-
-
 short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x00497060 */

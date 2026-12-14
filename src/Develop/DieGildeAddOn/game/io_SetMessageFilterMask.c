@@ -1,5 +1,3 @@
-
-
 extern int main_MessageFilterMask;
 
 void io_SetMessageFilterMask(int mask, int on)

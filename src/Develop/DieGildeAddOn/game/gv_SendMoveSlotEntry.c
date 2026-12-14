@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(push, 1)
 

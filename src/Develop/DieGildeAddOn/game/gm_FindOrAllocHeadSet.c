@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/head_set.h"
 
 

@@ -1,6 +1,3 @@
-
-
-
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 int amt_GetEffectiveRoleLevel(unsigned short, int);

@@ -1,6 +1,3 @@
-
-
-
 /* he_RunAction0x42EntityMsg -- if([a+0x70]!=-2) gm_DispatchEntityMessage(a+0xac); he_FreeAction(a). */
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -15,4 +12,3 @@ void he_RunAction0x42EntityMsg(char* action)
 	}
 	he_FreeAction((int) action);
 }
-

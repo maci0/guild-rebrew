@@ -1,6 +1,3 @@
-
-
-
 #pragma pack(2)
 /* SIZE 0xe */
 struct pos14 {

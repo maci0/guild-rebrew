@@ -1,6 +1,3 @@
-
-
-
 extern char tp_ch_PathGrid[];
 
 char d3sm_3D2SuperMap(char*, int, int*, int*, int*);

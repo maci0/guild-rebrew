@@ -1,6 +1,3 @@
-
-
-
 extern int main_MessageFilterMask;
 extern char g_77df20[];
 

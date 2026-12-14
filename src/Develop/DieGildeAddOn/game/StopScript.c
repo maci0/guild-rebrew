@@ -1,5 +1,3 @@
-
-
 int evt_RequestScriptExit(int);
 
 /* ADDRESS: GOLDDE 0x0040b420 */

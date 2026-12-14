@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/client_types.h"
 extern Slot170_7731b8 gm_CannonTowers[8];
 #include "Develop/DieGildeAddOn/game/game_data.h"

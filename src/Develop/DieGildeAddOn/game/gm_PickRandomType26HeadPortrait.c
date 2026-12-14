@@ -1,5 +1,3 @@
-
-
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x0049c380 */

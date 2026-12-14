@@ -1,5 +1,3 @@
-
-
 typedef int (__stdcall* INPUT_ACQUIRE_FN)(int*);
 
 extern int io_MouseDevice;

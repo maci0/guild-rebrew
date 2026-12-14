@@ -1,6 +1,3 @@
-
-
-
 extern char str_Abbau[];
 extern char str_Produktion[];
 extern char str_Suchen[];

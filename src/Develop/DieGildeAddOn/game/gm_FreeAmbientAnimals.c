@@ -1,4 +1,3 @@
-
 /* gm_FreeAmbientAnimals -- if([0x6f0738]) { m_FreeTracked(h); [0x6f0738]=0; }. */
 
 int m_FreeTracked(int);

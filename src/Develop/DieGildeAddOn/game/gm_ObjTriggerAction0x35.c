@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0xe */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {

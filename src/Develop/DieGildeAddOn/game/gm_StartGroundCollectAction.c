@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
 typedef struct {

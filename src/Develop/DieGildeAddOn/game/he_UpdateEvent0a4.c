@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 char* gm_LookupEntityRecordById(int);
 float gm_RandomFloat01(void);

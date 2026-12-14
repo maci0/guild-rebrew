@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_ClearEntityActions(unsigned short*);
 void he_CancelEntityActions0x23(unsigned short*);

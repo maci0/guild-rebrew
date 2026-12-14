@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 int gm_StartFilteredEntitySearch(int, int, int);
 

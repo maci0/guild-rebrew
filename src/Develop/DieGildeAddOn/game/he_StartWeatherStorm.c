@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 #include "Develop/client_types.h"

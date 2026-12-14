@@ -1,6 +1,3 @@
-
-
-
 int he_RegisterHandler(int, void*, void*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 

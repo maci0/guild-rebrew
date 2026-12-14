@@ -1,4 +1,3 @@
-
 /* gm_CheckStatInRange: r=gm_MapEntityStatRange(a); return 0 for 0xa <= r <= 0xe, otherwise 2. */
 
 #include "spiel.h"

@@ -1,6 +1,3 @@
-
-
-
 typedef struct Small3i {
 	int code;
 	int a;

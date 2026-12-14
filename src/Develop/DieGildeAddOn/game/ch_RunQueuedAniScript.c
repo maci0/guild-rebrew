@@ -1,5 +1,3 @@
-
-
 char* evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(char*, int, int);
 

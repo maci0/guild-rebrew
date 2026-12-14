@@ -1,4 +1,3 @@
-
 extern char hst_HistoryTextActive;
 /* ADDRESS: GOLDTL 0x004b20d0 */
 /* ADDRESS: GOLDDE 0x004a03f0 */

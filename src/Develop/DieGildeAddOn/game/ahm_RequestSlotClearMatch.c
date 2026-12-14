@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"

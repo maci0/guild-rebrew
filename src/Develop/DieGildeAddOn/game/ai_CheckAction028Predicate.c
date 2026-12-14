@@ -1,4 +1,3 @@
-
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

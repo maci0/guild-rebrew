@@ -1,6 +1,3 @@
-
-
-
 unsigned short* gm_QueryEntities(int, int, int);
 unsigned short* gm_NextEntityQueryMatch(void);
 char* gm_LookupWeaponSpec(int);

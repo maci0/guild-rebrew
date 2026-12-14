@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int g_664e0c[];

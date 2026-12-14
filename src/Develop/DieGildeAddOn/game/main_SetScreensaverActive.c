@@ -1,5 +1,3 @@
-
-
 extern int (__stdcall *imp_SystemParametersInfoA)(int, void*, int, int);
 
 /* ADDRESS: GOLDDE 0x0051fed0 */

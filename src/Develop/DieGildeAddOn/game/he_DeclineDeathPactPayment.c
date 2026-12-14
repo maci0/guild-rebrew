@@ -1,6 +1,3 @@
-
-
-
 void io_FormatTextBuffer(void*, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 

@@ -1,6 +1,3 @@
-
-
-
 extern char str_gm_ChangeObjektZustand_Could_not_find_Object[];
 
 unsigned char* gm_QueryEntities(int list, int a, int b, int c, int d);

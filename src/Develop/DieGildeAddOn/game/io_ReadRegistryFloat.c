@@ -1,5 +1,3 @@
-
-
 int io_ReadRegistryString(int, int, char*);
 double atof(char*);
 

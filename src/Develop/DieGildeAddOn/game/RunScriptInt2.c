@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char* evt_CurrentScript;
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int id);

@@ -1,6 +1,3 @@
-
-
-
 char* d3_FindSceneObject(char*, int, int, char*);
 void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"

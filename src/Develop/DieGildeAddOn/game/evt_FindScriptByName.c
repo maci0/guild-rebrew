@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0xc98 */
 typedef struct {
 	char name[0xc98];

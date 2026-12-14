@@ -316,4 +316,3 @@ int ch_CancelActionQueue(char* e)
 
 #undef ch_UNIVERSE_STRIDE
 #endif
-

@@ -1,5 +1,3 @@
-
-
 typedef struct {
 	short w[7];
 } Rec14;

@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00408270 */
 /* ADDRESS: GOLDDE 0x00407410 */
 int ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy)

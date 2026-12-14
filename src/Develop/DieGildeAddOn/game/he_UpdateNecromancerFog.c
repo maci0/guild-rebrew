@@ -1,6 +1,3 @@
-
-
-
 /* 'sPgf': tag the effect object with its owner id */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"

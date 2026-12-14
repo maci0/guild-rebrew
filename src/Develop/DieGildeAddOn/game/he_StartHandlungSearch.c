@@ -1,6 +1,3 @@
-
-
-
 #include <stdarg.h>
 
 #include "Develop/DieGildeAddOn/game/he_action.h"

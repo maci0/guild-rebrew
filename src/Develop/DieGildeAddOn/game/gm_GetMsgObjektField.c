@@ -1,6 +1,3 @@
-
-
-
 int gm_QueryEntities(int, int, int, int);
 int gm_GetMsgField(void*, int);
 

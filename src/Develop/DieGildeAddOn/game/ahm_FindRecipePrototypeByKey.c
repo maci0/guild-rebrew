@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
 extern int ahm_RecipePrototypeCount;

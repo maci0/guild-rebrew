@@ -1,5 +1,3 @@
-
-
 void gm_ModifyHealth(int, int);
 
 /* ADDRESS: GOLDDE 0x005bd770 */

@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x004f1840 */
 /* ADDRESS: GOLDDE 0x004dd930 */
 int gv_IsGraveSlotFree(int unused, char* slot)

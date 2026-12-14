@@ -1,4 +1,3 @@
-
 /* Walks the stride-0x44 record array a2[4] while the count the g_6652f8
  * table holds for *a2 has entries left, and reports whether a live (non -1)
  * slot was reached. */

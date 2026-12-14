@@ -1,6 +1,3 @@
-
-
-
 int he_RegisterHandler(int, void (*)(char*), void (*)(char*));
 int he_RegisterActionMeta(int, char*, int, int, int);
 void he_StartAction0x88(void);

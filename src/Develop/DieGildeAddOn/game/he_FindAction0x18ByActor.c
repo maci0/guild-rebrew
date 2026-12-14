@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 char* he_fn_Handlung(void);
 

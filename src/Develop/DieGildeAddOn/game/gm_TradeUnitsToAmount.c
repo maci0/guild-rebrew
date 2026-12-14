@@ -1,4 +1,3 @@
-
 /* gm_TradeUnitsToAmount: (param1) * table[param2]. */
 
 extern char gm_CharacterStatRecords[];

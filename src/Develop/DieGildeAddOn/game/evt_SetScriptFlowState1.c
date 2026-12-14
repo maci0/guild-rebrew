@@ -1,6 +1,3 @@
-
-
-
 extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDDE 0x00421fd0 */

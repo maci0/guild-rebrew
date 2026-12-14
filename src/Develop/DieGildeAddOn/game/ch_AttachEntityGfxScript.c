@@ -1,6 +1,3 @@
-
-
-
 int sprintf(char*, const char*, ...);
 char* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, char*);

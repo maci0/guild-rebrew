@@ -1,6 +1,3 @@
-
-
-
 extern int cut_SkipMode;
 
 int main_RunFrameLoop(int, int);

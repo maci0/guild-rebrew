@@ -1,6 +1,3 @@
-
-
-
 int gm_RemoveObjectByType(void*, int);
 
 /* ADDRESS: GOLDDE 0x004f1650 */

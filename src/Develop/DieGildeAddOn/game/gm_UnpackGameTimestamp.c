@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00500db0 */
 void gm_UnpackGameTimestamp(char* p, char* q)
 {

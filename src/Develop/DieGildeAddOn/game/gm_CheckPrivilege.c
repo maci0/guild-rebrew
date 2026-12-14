@@ -47,4 +47,3 @@ unsigned char _dpad_690f94[4] = {
 unsigned char _dpad_6918e4[4] = {
     0x00, 0x00, 0x00, 0x00,
 };
-

@@ -1,4 +1,3 @@
-
 /* gm_InitShuffledIndexPool -- gm_GenerateShuffledIndices(a, 0x92bcc0); [0x60d350]=a; [0x6f0db0]=0. */
 
 int gm_GenerateShuffledIndices(int, int);

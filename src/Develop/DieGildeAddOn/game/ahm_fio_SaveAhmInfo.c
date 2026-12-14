@@ -1,6 +1,3 @@
-
-
-
 /* Save counterpart of ahm_AllocAhmInfo (GOLDTL 0x4eee40). */
 
 #include <string.h>
