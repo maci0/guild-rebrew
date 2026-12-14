@@ -5,7 +5,6 @@ struct VFS_DIR;
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
-extern struct VFS_DIR* vfs_RootDir;
 
 /* ADDRESS: GOLDTL 0x004edae0 */
 /* ADDRESS: GOLDDE 0x004d9f30 */
@@ -14,7 +13,6 @@ int ahm_fio_SaveAlchemyData(void)
 	void* f;
 	unsigned int magic;
 	int i;
-
 
 	magic = 0x61486d52;
 	f = vfs_Tfopen("/gamedata/ai/alchemy.dfn", str_wb, vfs_RootDir);
@@ -28,7 +26,6 @@ int ahm_fio_SaveAlchemyData(void)
 		goto fail;
 	}
 	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
-
 
 		if (vfs_fwrite(&ahm_PlayerPrototypes[i].b, 1, 1, f) <= 0) {
 			goto fail;
@@ -53,7 +50,6 @@ int ahm_fio_SaveAlchemyData(void)
 		goto fail;
 	}
 	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
-
 
 		if (vfs_fwrite(&ahm_RecipePrototypes[i].key, 4, 1, f) <= 0) {
 			goto fail;

@@ -384,6 +384,9 @@ extern float ai_DifficultyFactor;
 #ifndef REBREW_SERVER
 extern volatile int gm_GameTicks;
 #endif
+#if !defined(REBREW_SERVER) && defined(REBREW_GOLD)
+extern float flt_0_01;
+#endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 extern char* d2_Controls;
 extern char d2_WindowElementIdView[];

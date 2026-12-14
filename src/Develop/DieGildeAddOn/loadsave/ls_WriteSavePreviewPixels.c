@@ -1,12 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern struct VFS_DIR* vfs_RootDir;
 extern char str_ls_tmp[];
 
 void d2_SetBackdropResource(int);
 void ls_CaptureSavePreview(void);
 unsigned char* m_alloc(int, char*);
 void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
-int vfs_fwrite(void*, int, int, void*);
 void m_FreeTracked(void*);
 #include "Develop/Units/vfs/vfs.h"
 

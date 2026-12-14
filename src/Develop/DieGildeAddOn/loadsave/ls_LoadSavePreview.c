@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct VFS_DIR VFS_DIR;
-extern VFS_DIR* vfs_RootDir;
 
 unsigned char* m_alloc(int, char*);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"

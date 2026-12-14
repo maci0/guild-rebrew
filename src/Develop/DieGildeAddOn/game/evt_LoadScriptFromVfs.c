@@ -8,15 +8,15 @@ typedef struct {
 	int f110;
 	int f114;
 	char pad118[4];
-	char *src;
+	char* src;
 	int srclen;
 	char pad124[4];
 	int vars[0x2c0];
 	int fc28;
 	int ndebug;
-	int *debug;
-	char *stack;
-	char *sp;
+	int* debug;
+	char* stack;
+	char* sp;
 	char padc3c[0x20];
 	int fc5c;
 	int fc60;
@@ -26,7 +26,6 @@ typedef struct {
 } Script;
 /* SIZE 0xc98 */
 
-extern struct VFS_DIR* vfs_RootDir;
 extern int evt_LoadedScriptLen;
 extern int evt_NormalizeDebugOffsets[0x800];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -35,26 +34,26 @@ extern char evt_ScriptPath[];
 
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
-char *m_alloc(int, char *);
+char* m_alloc(int, char*);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
-void m_FreeTracked(void *);
+void m_FreeTracked(void*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold script table, scratch debug lines and script ID counter. */
-#define evt_LoadedScriptLen (*(int *)0x14602f0)
-#define evt_NormalizeDebugOffsets ((int *)0x145e260)
-#define evt_NextScriptId (*(int *)0x5f8434)
-#define evt_ScriptPath ((char *)0x5f8330)
+#define evt_LoadedScriptLen (*(int*) 0x14602f0)
+#define evt_NormalizeDebugOffsets ((int*) 0x145e260)
+#define evt_NextScriptId (*(int*) 0x5f8434)
+#define evt_ScriptPath ((char*) 0x5f8330)
 #endif
 
 /* Inferred name: loads and normalizes a VFS script resource. */
-Script *evt_LoadScriptFromVfs(char *name)
+Script* evt_LoadScriptFromVfs(char* name)
 {
-	void *f;
-	char *out;
+	void* f;
+	char* out;
 	char msg[0x200];
-	Script *sc;
-	char *tmp;
+	Script* sc;
+	char* tmp;
 	int len;
 	int i;
 
@@ -64,14 +63,18 @@ Script *evt_LoadScriptFromVfs(char *name)
 		ReportClientMessage(msg);
 		return 0;
 	}
-	sc = (Script*)evt_ScriptSlots;
+	sc = (Script*) evt_ScriptSlots;
 	for (i = 0; i < 0x80; i++) {
 		if (sc[i].name[0] == 0) {
 			break;
 		}
 	}
 	if (i >= 0x80) {
-		sprintf(msg, "evt_LoadScript: Could not load script %s, because too many scripts are currently in memory!", name);
+		sprintf(
+			msg,
+			"evt_LoadScript: Could not load script %s, because too many scripts are currently in memory!",
+			name
+		);
 		CloseVfsStream(f);
 		return 0;
 	}
@@ -89,7 +92,7 @@ Script *evt_LoadScriptFromVfs(char *name)
 			break;
 		}
 	}
-	sc->debug = (int *) m_alloc(sc->ndebug * 4, "evt:debuginfo");
+	sc->debug = (int*) m_alloc(sc->ndebug * 4, "evt:debuginfo");
 	memcpy(sc->debug, evt_NormalizeDebugOffsets, sc->ndebug * 4);
 	sc->src = m_alloc(len + 1, "evt_LoadScript:sc->SourceCode");
 	sc->srclen = len + 1;

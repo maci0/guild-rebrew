@@ -7,10 +7,8 @@ typedef struct {
 
 struct VFS_DIR;
 
-extern struct VFS_DIR* vfs_RootDir;
 extern char s_6790b0[];
 
-void* vfs_Tfopen(void*, char*, struct VFS_DIR*);
 void vfs_WriteInt(int, int);
 void ReportClientMessage(const char*);
 void d3_AttachSceneNode(ITEM_448a00*, ITEM_448a00*);
@@ -25,8 +23,9 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 	char found;
 	void* kinder;
 
-	if (count <= 0)
+	if (count <= 0) {
 		return;
+	}
 	found = 0;
 	for (i = 0; i < count; i++) {
 		p = list[i];
@@ -35,7 +34,8 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 				ReportClientMessage(str_SaveGroup_is_not_possible_because_root_objects_h);
 				return;
 			}
-		} else {
+		}
+		else {
 			kinder = p->kinder;
 			found = 1;
 		}
@@ -44,8 +44,9 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		cont = vfs_Tfopen(name, s_6790b0, vfs_RootDir);
 		vfs_WriteInt((int) cont, 0x3a6c00bb);
 		vfs_WriteInt((int) cont, count);
-		for (i = 0; i < count; i++)
-			d3_WriteSceneNodeTree((int) cont, list[i]);
+		for (i = 0; i < count; i++) {
+			d3_WriteSceneNodeTree((int) cont, (struct Node*) list[i]);
+		}
 		CloseVfsStream(cont);
 		return;
 	}
@@ -56,6 +57,6 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 	cont = vfs_Tfopen(name, s_6790b0, vfs_RootDir);
 	vfs_WriteInt((int) cont, 0x3a6c00bb);
 	vfs_WriteInt((int) cont, 1);
-	d3_WriteSceneNodeTree((int) cont, list[0]);
+	d3_WriteSceneNodeTree((int) cont, (struct Node*) list[0]);
 	CloseVfsStream(cont);
 }

@@ -17,7 +17,6 @@ typedef struct Table {
 	Rec* second;
 } Table;
 
-extern struct VFS_DIR* vfs_RootDir;
 extern char str_hmt_CreateBinaryFile[];
 
 unsigned int vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -72,20 +71,18 @@ int ai_LoadHistoricalDfn(Table* t)
 	memset(t->second, 0, t->n_second * sizeof(Rec));
 	memset(t->first, 0, t->n_first * sizeof(Rec));
 	for (i = 0; i < t->n_first; i++) {
-		if (vfs_ReadData((char*) &t->first[i].id, 4, 1, f) <= 0
-			|| vfs_ReadData((char*) &t->first[i].x4, 4, 1, f) <= 0
-			|| vfs_ReadData((char*) &t->first[i].x8, 4, 1, f) <= 0
-			|| vfs_ReadData(t->first[i].name, 0x10, 1, f) <= 0
-			|| vfs_ReadData(t->first[i].text, 0x10, 1, f) <= 0) {
+		if (vfs_ReadData((char*) &t->first[i].id, 4, 1, f) <= 0 ||
+			vfs_ReadData((char*) &t->first[i].x4, 4, 1, f) <= 0 ||
+			vfs_ReadData((char*) &t->first[i].x8, 4, 1, f) <= 0 || vfs_ReadData(t->first[i].name, 0x10, 1, f) <= 0 ||
+			vfs_ReadData(t->first[i].text, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}
 	for (i = 0; i < t->n_second; i++) {
-		if (vfs_ReadData((char*) &t->second[i].id, 4, 1, f) <= 0
-			|| vfs_ReadData((char*) &t->second[i].x4, 4, 1, f) <= 0
-			|| vfs_ReadData((char*) &t->second[i].x8, 4, 1, f) <= 0
-			|| vfs_ReadData(t->second[i].name, 0x10, 1, f) <= 0
-			|| vfs_ReadData(t->second[i].text, 0x10, 1, f) <= 0) {
+		if (vfs_ReadData((char*) &t->second[i].id, 4, 1, f) <= 0 ||
+			vfs_ReadData((char*) &t->second[i].x4, 4, 1, f) <= 0 ||
+			vfs_ReadData((char*) &t->second[i].x8, 4, 1, f) <= 0 || vfs_ReadData(t->second[i].name, 0x10, 1, f) <= 0 ||
+			vfs_ReadData(t->second[i].text, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}

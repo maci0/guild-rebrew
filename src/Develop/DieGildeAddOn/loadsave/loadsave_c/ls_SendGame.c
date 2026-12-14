@@ -4,7 +4,6 @@
 
 extern char str_rbn[];
 typedef struct VFS_DIR VFS_DIR;
-extern VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void vfs_fseek(void*, int, int);

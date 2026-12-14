@@ -35,7 +35,6 @@ extern char str_gamedata_network_s_SAV[];
 extern char str_127_0_0_1[];
 extern char lb_SavedPlayerFirstName[];
 extern char lb_SavedPlayerLastName[];
-extern struct VFS_DIR* vfs_RootDir;
 extern int gm_ClientModeFlags;
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;

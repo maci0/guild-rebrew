@@ -40088,3 +40088,7 @@ The conditional declaration changed the Gold graphics configuration header finge
 ## 2026-12-15 Command translation unit hooks
 
 The maintainer approved exact-check suppressions for required includes and formatter protection for the German server include order. The isolated native compile passed in all four configurations. Both English targets retained status and similarity across 9,500 functions. The project gate passed, and the English server matched the original DLL.
+
+## 2026-12-15 Remaining client build declarations
+
+The maintainer requested the remaining declaration repairs with all hooks enabled. Use the existing VFS and save declarations, remove duplicate externs, and expose the Gold emitter constant. Both clients linked, all 9,500 measured client results held, and the server matched the original DLL.
