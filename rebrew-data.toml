@@ -128294,3 +128294,25 @@ size = 10
 updated_by = "data"
 updated_at = "2026-12-14T12:31:39+00:00"
 section = ".data"
+
+["GOLD.0x005f6efc"]
+storage_kind = "object"
+type = "char[12]"
+name = "g_log_default_name"
+size = 12
+section = ".data"
+file = "src/Develop/Units/Error/Error.c"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-14T12:22:30+00:00"
+
+["GOLDDE.0x006229bc"]
+storage_kind = "object"
+type = "char[12]"
+name = "g_log_default_name"
+size = 12
+section = ".data"
+file = "src/Develop/Units/Error/Error.c"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-14T12:23:49+00:00"

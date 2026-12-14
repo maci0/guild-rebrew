@@ -37,7 +37,7 @@ extern char s_Pointer_not_freed[24]; /* 0x10028AEC, "-> Pointer not freed:%s" li
 extern char s_Memory_Shutdown_Anomaly[92]; /* 0x10028B04, memory-shutdown literal */
 extern char s_m_pool_alloc_tp_m_pool[24]; /* 0x10028B60 */
 extern char s_m_pool_get_free_tp_m_pool[27]; /* 0x10028B78 */
-extern unsigned char g_data_restore_gap[0xb000]; /* 0x1002A000 */
+/* No g_data_restore_gap: 0x1002A000 is interior text, not storage. */
 extern char s_ahm_AllocAhmInfo[]; /* 0x1002A0F8 */
 /* ADDRESS: SERVER 0x1002c3f4 */
 extern int cm_GameSpeedIndex; /* 0x1002C3F4 */
@@ -95,7 +95,7 @@ extern int g_log_file_handle; /* 0x11766204 */
 /* .rdata */
 /* ADDRESS: SERVER 0x100241a0 */
 extern const unsigned long crc_table[256]; /* 0x100241A0; zlib crc32.c owns storage */
-extern const unsigned char g_rdata_restore[]; /* 0x100252E8 */
+/* No g_rdata_restore: 0x100252E8 is unz_copyright (zlib), not a restore span. */
 extern double g_const_2; /* 0x10025688 */
 /* ADDRESS: SERVER 0x100256a4 */
 extern const float g_color_scale; /* 0x100256A4 */
@@ -165,7 +165,7 @@ extern unsigned int g_max_pool_alloc_size; /* 0x11766448, max pool allocation si
 extern void * _crtheap; /* 0x1176644C, process heap handle */
 extern int __active_heap; /* 0x11766450, allocator mode: 3=pool, 2=block */
 extern void * __pioinfo[0x40]; /* 0x11766460, LIBCMT COMMON ___pioinfo, 64 ioinfo block pointers */
-extern int __nfile; /* 0x11766560, CRT file-handle count (init 0x20, bounds-checked) */
+/* No __nfile: 0x11766560 is _nhandle (LIBCMT _nhandle.obj). */
 extern void ** __piob; /* 0x11766564, LIBCMT COMMON ___piob, per-handle file table - __flsall/_fcloseall walk this */
 extern int __nstream; /* 0x11767580, tracked-block (stream) table count */
 extern void * _acmdln; /* 0x11767584, GetCommandLineA result */
@@ -187,7 +187,7 @@ extern unsigned int g_entity_slot_table[]; /* 0x100A8C94 */
  * without these four declarations in the translation unit (server.dll differs by 12 bytes), so keep
  * them in the server build wherever download_state.h's field macros are not in effect. */
 #if defined(REBREW_SERVER) && !defined(g_download_total_size)
-extern unsigned int g_download_total_size; /* 0x101DEAC0 */
+extern unsigned int g_download_total_size; /* 0x101DEAC0 view of srv_DownloadState.total_size; ordering load-bearing, see above */
 extern unsigned int srv_DownloadReceivedBytes; /* 0x101DEAC4 */
 extern unsigned int g_download_slots[8]; /* 0x101DEAC8 */
 extern unsigned int g_download_buffer; /* 0x101DEAE8 */
@@ -200,7 +200,7 @@ extern int g_alloc_root_size_total;
 extern int g_alloc_root_count_max;
 extern int g_alloc_root_size_max;
 extern int g_alloc_root_spare;
-extern int g_alloc_root_name;
+/* No g_alloc_root_name int: m_AllocRoot (40 B) owns the base; name fields are its members. */
 extern int g_alloc_root_name_4;
 
 #endif /* REBREW_GLOBALS_H */
