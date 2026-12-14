@@ -128,11 +128,12 @@ ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
 int cm_SendCutCommand55(void* entity, int kind, void* data)
 {
 	char buf[0x9c];
-	CM_CUT_COMMAND55* buf_record = (CM_CUT_COMMAND55*) buf;
+	CM_CUT_COMMAND55* buf_record;
 	char* sceneObj;
 	char* transform;
 	ENTITY_SLOT* target;
 
+	buf_record = (CM_CUT_COMMAND55*) buf;
 	buf_record->f_10 = *cut_ActiveCutscene;
 	buf[0] = 0x55;
 	buf[0x14] = kind;

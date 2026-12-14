@@ -25,6 +25,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	int i;
 	int j;
 	int k;
+	unsigned short* tri;
 
 	points = m_alloc(mesh->f_44 << 4, s_67a260);
 	normals = m_alloc(mesh->f_4c << 4, s_67a238);
@@ -92,8 +93,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 			sum[1] = 0.0f;
 			sum[2] = 0.0f;
 			for (k = 0; k < mesh->f_4c; k++) {
-				unsigned short* tri = (unsigned short*) (mesh->f_280 + k * 6);
-
+				tri = (unsigned short*) (mesh->f_280 + k * 6);
 				if (tri[0] == j || tri[1] == j || tri[2] == j) {
 					sum[0] = sum[0] + normals[k * 4 + 0];
 					sum[1] = sum[1] + normals[k * 4 + 1];

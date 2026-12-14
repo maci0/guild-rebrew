@@ -1,12 +1,10 @@
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 
-
 /* SIZE 0x8 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
-
 
 /* ADDRESS: GOLD 0x004c90d0 */
 /* ADDRESS: GOLDTL 0x004c9c70 */

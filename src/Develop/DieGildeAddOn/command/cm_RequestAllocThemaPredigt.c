@@ -7,7 +7,6 @@ typedef struct
 } THEMA_PREDIGT_EXTRA;
 /* SIZE 0x4 */
 
-
 /* ADDRESS: GOLDDE 0x004b3430 */
 int cm_RequestAllocThemaPredigt(int ownerId, int topic, THEMA_PREDIGT_EXTRA extra)
 {

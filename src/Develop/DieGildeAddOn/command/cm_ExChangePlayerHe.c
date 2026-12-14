@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
 extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
