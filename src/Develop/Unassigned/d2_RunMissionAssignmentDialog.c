@@ -1,7 +1,7 @@
 extern int io_RightButtonReleased;
 extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
-extern char str_N;
+extern char str_N[3];
 
 char * gm_LookupMissionSpec(int key);
 int d2_LoadForm(int, int, char *);

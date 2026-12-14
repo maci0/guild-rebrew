@@ -1,7 +1,7 @@
-extern int vfs_RootDir;
+extern void *vfs_RootDir;
 
 char * d3_AppendVfsAssetPath(char *path, char *ext);
-void * vfs_Tfopen(char *path, char *mode, int root);
+void * vfs_Tfopen(char *path, char *mode, void *root);
 int vfs_ReadDword(void *fp, void *dest);
 void vfs_ReadCString(void *fp, char *dest);
 void * m_alloc(int size, char *tag);

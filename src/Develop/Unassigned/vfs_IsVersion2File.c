@@ -1,4 +1,4 @@
-extern int vfs_RootDir;
+extern void *vfs_RootDir;
 
 #include "Develop/Units/vfs/vfs.h"
 int vfs_ReadData(void *buffer, int size, int count, int stream);
