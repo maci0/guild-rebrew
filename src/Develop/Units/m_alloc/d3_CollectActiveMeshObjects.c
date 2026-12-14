@@ -1,12 +1,11 @@
 /* SIZE 0x8 */
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_quadtree_record.h"
 typedef struct Link {
 	char* e;
 	struct Link* next;
 } Link;
-
-extern char d3_QuadtreeLinkPool[];
 
 /* ADDRESS: GOLDTL 0x004545c0 */
 /* ADDRESS: GOLDDE 0x00449e70 */
