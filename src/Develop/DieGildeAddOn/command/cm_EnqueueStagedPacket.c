@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_StageRawPacketPayload(int, void*);
+int cm_StageRawPacketPayload(unsigned short, void*);
 
 /* ADDRESS: GOLDDE 0x004b3320 */
 int cm_EnqueueStagedPacket(void* data)
