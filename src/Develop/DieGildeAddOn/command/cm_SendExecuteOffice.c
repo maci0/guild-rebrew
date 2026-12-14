@@ -8,7 +8,7 @@ typedef struct {
 	int c;
 	short d;
 	char e;
-} Packed15;
+} CM_EXECUTE_OFFICE_DATA;
 
 #pragma pack(pop)
 /* SIZE 0xf */
@@ -21,6 +21,6 @@ int cm_SendExecuteOffice(char* data)
 	char buf[0x9c];
 
 	buf[0] = cmdt_EXECUTE_OFFICE;
-	*(Packed15*) (buf + 0x10) = *(Packed15*) data;
+	*(CM_EXECUTE_OFFICE_DATA*) (buf + 0x10) = *(CM_EXECUTE_OFFICE_DATA*) data;
 	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }

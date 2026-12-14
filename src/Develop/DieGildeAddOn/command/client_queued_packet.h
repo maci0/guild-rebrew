@@ -11,7 +11,7 @@ typedef struct pkt99 {
     int cur;
     int nextseq;
     unsigned char data[0x80];
-    char unk_90;
+    char f_90;
     struct pkt99* prev;
     struct pkt99* next;
 } CLIENT_QUEUED_PACKET;
