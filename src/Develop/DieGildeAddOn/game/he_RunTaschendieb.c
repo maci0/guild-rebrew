@@ -34,7 +34,6 @@ int gm_AccumulateTyped2(int);
 int cm_SendCancelCharacterActions(int);
 int he_FreeAction(int);
 
-extern char gm_EntitySlotTable[];
 #define ADDR_7F4C00 ((int) &gm_GameTime)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_7F4CA2 ((int) (gm_EntitySlotTable + 2))

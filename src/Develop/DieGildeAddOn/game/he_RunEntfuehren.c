@@ -41,7 +41,6 @@ extern char str_NACHRICHTEN_HS_71[19];
 extern char str_NACHRICHTEN_HS_26[19];
 extern char str_NACHRICHTEN_HS_73[19];
 extern char str_NACHRICHTEN_HS_72[19];
-extern char gm_EntityIdField[];
 #define ENTFUEHREN_MOVE_TAG ((int) str_Entfuehren)
 #define ENTFUEHREN_CAPTURE_TAG ((int) str_dummy_EINGANG_ZELLE)
 #define ENTFUEHREN_SUCCESS_TAG ((int) str_NACHRICHTEN_HS_71)

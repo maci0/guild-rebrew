@@ -76,9 +76,7 @@ float gm_RandomFloat01(void);
 typedef struct Master47de Master47de;
 
 extern short gm_GameTimeTailWord;
-extern char gm_EntitySlotTable[];
 extern char gm_SlotTableKindView[];
-extern char gm_EntityIdField[];
 extern char gm_EntityNameField[];
 extern char g_entity_base[];
 #define ADDR_7F4C0C ((int) &gm_GameTimeTailWord)

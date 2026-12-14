@@ -60,7 +60,6 @@ typedef struct {
 } MSGCOLOR;
 #pragma pack(pop)
 
-extern char gm_EntitySlotTable[];
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_7F4CA4 ((int) (gm_EntitySlotTable + 4))
 #define ADDR_85A0A4 ((int) (gm_EntitySlotTable + 0x65404))
