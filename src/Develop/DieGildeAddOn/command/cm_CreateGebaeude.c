@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char cm_LastBuildingId[];
+extern int cm_LastBuildingId;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* SIZE 0x30 */
 typedef struct {
@@ -46,7 +46,7 @@ int cm_CreateGebaeude(int cmd, char* result)
 	if (building == (char*) 0) {
 		return 1;
 	}
-	(*(int*) cm_LastBuildingId) = ((BUILDING_RECORD*) building)->entity_id.s32;
+	cm_LastBuildingId = ((BUILDING_RECORD*) building)->entity_id.s32;
 	((BUILDING_RECORD*) building)->f_5a.u16 = *(unsigned short*) (cmd + 0x1a);
 	if (*(int*) (cmd + 0x1c) != 0) {
 		*(copy_12_dwords*) (building + 0x65) = *(copy_12_dwords*) (cmd + 0x20);

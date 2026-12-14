@@ -1679,9 +1679,10 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T07:13:26+00:00"
+updated_at = "2026-12-14T12:26:44+00:00"
 note = "Inferred command reference cell selected by -3; building allocator stores its ID. Native owner and original spelling unknown."
 size = 4
+storage_kind = "object"
 
 ["GOLD.0x0060bd6c".verification]
 status = "DISPLACED"
@@ -1696,9 +1697,10 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T07:13:26+00:00"
+updated_at = "2026-12-14T12:26:44+00:00"
 note = "Inferred command reference cell selected by -4; object commands store an object ID. Native owner and original spelling unknown."
 size = 4
+storage_kind = "object"
 
 ["GOLD.0x0060bd70".verification]
 status = "DISPLACED"
@@ -29308,7 +29310,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-14T07:12:29+00:00"
+updated_at = "2026-12-14T12:25:56+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x00774930"]
 kind = "GLOBAL"
@@ -31058,7 +31061,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-14T07:12:29+00:00"
+updated_at = "2026-12-14T12:25:56+00:00"
+storage_kind = "object"
 
 ["GOLD.0x005feee8"]
 kind = "GLOBAL"
@@ -34296,7 +34300,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-14T07:13:51+00:00"
+updated_at = "2026-12-14T12:27:09+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00635028"]
 kind = "GLOBAL"
@@ -34305,7 +34310,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-14T07:13:51+00:00"
+updated_at = "2026-12-14T12:27:09+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x006281a4"]
 kind = "GLOBAL"
@@ -39089,7 +39095,8 @@ name = "str_tmp"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-14T12:25:56+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006a314c"]
 type = "char[25]"
@@ -48754,9 +48761,9 @@ type = "char[4]"
 name = "str_tmp"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T12:26:44+00:00"
+storage_kind = "object"
 
 ["GOLD.0x0060c1cc".verification]
 status = "EXACT"
@@ -59700,7 +59707,8 @@ name = "str_tmp"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-14T12:27:09+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0064d684"]
 type = "char[25]"
