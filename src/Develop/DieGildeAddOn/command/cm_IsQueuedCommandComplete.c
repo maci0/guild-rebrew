@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-/* Queue link offsets in cm_ExecCommand below: prev +0x91, next +0x95. */
 /* ADDRESS: GOLD 0x004c3850 */
 /* ADDRESS: GOLDTL 0x004c41c0 */
 /* ADDRESS: GOLDDE 0x004b1bd0 */
@@ -12,23 +11,28 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 	int len;
 	int off;
 
-	if (n->type == 7 || n->nextseq == 0)
+	if (n->type == 7 || n->nextseq == 0) {
 		return 1;
-	for (p = ((CLIENT_QUEUED_PACKET*)cm_CommandQueueHead); p != 0; p = p->next) {
-		if (p->flag == n->flag && p->cur == n->nextseq)
-			break;
 	}
-	if (p == 0)
+	for (p = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); p != 0; p = p->next) {
+		if (p->flag == n->flag && p->cur == n->nextseq) {
+			break;
+		}
+	}
+	if (p == 0) {
 		return 0;
-	len = *(unsigned short*)p->data;
+	}
+	len = *(unsigned short*) p->data;
 	q = p;
 	for (off = 0x7e; off < len; off += 0x80) {
-		for (p = ((CLIENT_QUEUED_PACKET*)cm_CommandQueueHead); p != 0; p = p->next) {
-			if (p->flag == q->flag && p->cur == q->nextseq)
+		for (p = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); p != 0; p = p->next) {
+			if (p->flag == q->flag && p->cur == q->nextseq) {
 				break;
+			}
 		}
-		if (p == 0)
+		if (p == 0) {
 			return 0;
+		}
 		q = p;
 	}
 	return 1;
@@ -36,10 +40,10 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 
 /* Client-only; the German server compiles the functions above. */
 #if !defined(REBREW_SERVERDE)
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
+#include "Develop/client_types.h"
 extern int cm_LastRequCount;
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
@@ -61,9 +65,10 @@ void main_ExitToFrameHandler(int);
 /* ADDRESS: GOLDDE 0x004b2510 */
 int cm_ExecCommand(void)
 {
-	CLIENT_QUEUED_PACKET* node;
-	CLIENT_QUEUED_PACKET* prev;
-	CLIENT_QUEUED_PACKET* next;
+	char* node;
+	char* prev;
+	char* next;
+	char* slot;
 	COMMAND_STATUS_SLOT* cell;
 	char* p;
 	int pass;
@@ -73,17 +78,17 @@ int cm_ExecCommand(void)
 	char buf2[256];
 	char buf3[256];
 
-	node = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead;
+	node = cm_CommandQueueHead;
 	if (nt_ConnectionClosed) {
 		while (node) {
-			if (node->cur != -1) {
-				cell = &cm_CommandStatusQueue[node->cur & 0x7fff];
+			if (*(int*) (node + 4) != -1) {
+				cell = &cm_CommandStatusQueue[*(int*) (node + 4) & 0x7fff];
 				cell->f0 = 2;
 				cell->f1 = 0;
 				cell->f6 = 0;
 			}
-			cm_RecycleCommandQueueNode((char*) node);
-			node = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead;
+			cm_RecycleCommandQueueNode(node);
+			node = cm_CommandQueueHead;
 		}
 		p = (char*) cm_CommandStatusQueue;
 		do {
@@ -93,66 +98,91 @@ int cm_ExecCommand(void)
 		if (!main_ExitGameLoopFlag) {
 			main_ExitGameLoopFlag = 1;
 			main_ExitToFrameHandler(CM_EXEC_EXIT_HANDLER);
-			node = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead;
+			node = cm_CommandQueueHead;
 		}
 	}
 	prev = 0;
 	if (node) {
 		do {
-			next = ((CLIENT_QUEUED_PACKET*) node)->next;
+			slot = node + 0x95;
+			next = *(char**) slot;
 			pass = 1;
 			if (!prev) {
-				if (node->type == 5)
+				if (*node == 5) {
 					prev = node;
-			} else if (node->type == 6) {
-				if (!cm_CheckCommandGroup((char*) prev))
+				}
+			}
+			else if (*node == 6) {
+				if (!cm_CheckCommandGroup(prev)) {
 					pass = 0;
-				next = prev->next;
+				}
+				slot = prev + 0x95;
+				next = *(char**) slot;
 				node = prev;
 				prev = 0;
 			}
-			if (prev)
+			if (prev) {
 				pass = 0;
-			if (node->type != 7 && cm_IsQueuedCommandComplete(node) && pass) {
-				if ((char*) node == cm_CommandQueueHead) {
-					cm_CommandQueueHead = (char*) next;
-				} else {
-					node->prev->next = next;
-					if (next)
-						next->prev = node->prev;
+			}
+			if (*node != 7 && cm_IsQueuedCommandComplete((CLIENT_QUEUED_PACKET*) node) && pass) {
+				if (node == cm_CommandQueueHead) {
+					cm_CommandQueueHead = next;
 				}
-				node->prev = 0;
-				node->next = (CLIENT_QUEUED_PACKET*) cm_CommandQueueFreeHead;
-				cm_CommandQueueFreeHead = (char*) node;
-				cm_ReassembleQueuedCommand(node);
-				if (node->type < 0x6a) {
-					if (node->cur == -1) {
+				else {
+					*(char**) (*(char**) (node + 0x91) + 0x95) = *(char**) slot;
+					if (*(char**) slot) {
+						*(char**) (*(char**) slot + 0x91) = *(char**) (node + 0x91);
+					}
+				}
+				*(int*) (node + 0x91) = 0;
+				*(char**) slot = cm_CommandQueueFreeHead;
+				cm_CommandQueueFreeHead = node;
+				cm_ReassembleQueuedCommand((struct pkt99*) node);
+				if ((unsigned char) *node < 0x6a) {
+					if (*(int*) (node + 4) == -1) {
 						cell = 0;
-					} else {
+					}
+					else {
 						lastreq = cm_LastRequCount;
-						cell = &cm_CommandStatusQueue[node->cur & 0x7fff];
+						cell = &cm_CommandStatusQueue[*(int*) (node + 4) & 0x7fff];
 						cell->f0 = 2;
 						cell->f1 = 0;
 						cell->f6 = 0;
-						seq = node->nextseq;
+						seq = *(int*) (node + 8);
 						if (seq == lastreq + 1) {
 							cm_LastRequCount = seq;
-						} else if (seq == cm_LastSyncCount) {
-							sprintf(buf1,
-								"cm_ExecCommand(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li",
-								seq, lastreq);
-						} else if (node->type == 0x20 && node->data[0] == 0xe) {
-							sprintf(buf2,
+						}
+						else if (seq == cm_LastSyncCount) {
+							sprintf(
+								buf1,
+								"cm_ExecCommand(): Received a Command with Count == cm_LastSyncCount, cmd->Count is "
+								"%li, LastRequCnt is %li",
+								seq,
+								lastreq
+							);
+						}
+						else if (*node == 0x20 && node[0x10] == 0xe) {
+							sprintf(
+								buf2,
 								"cm_ExecCommand(): Received Sync, cmd->Count is %li, LastRequCnt is %li",
-								seq, lastreq);
-						} else {
-							sprintf(buf3,
+								seq,
+								lastreq
+							);
+						}
+						else {
+							sprintf(
+								buf3,
 								"cm_ExecCommand(): Lost a Command, cmd->Count is %li, cm_LastRequCount is %li",
-								seq, lastreq);
-							cm_LastRequCount = node->nextseq;
+								seq,
+								lastreq
+							);
+							cm_LastRequCount = *(int*) (node + 8);
 						}
 					}
-					(*(void (**) (char*, char*)) ((int) node->type * 4 + CM_EXEC_DISPATCH_TABLE))((char*) node, (char*) cell);
+					(*(void (**)(char*, char*))((int) (unsigned char) *node * 4 + CM_EXEC_DISPATCH_TABLE))(
+						node,
+						(char*) cell
+					);
 				}
 			}
 			node = next;

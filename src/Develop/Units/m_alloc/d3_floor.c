@@ -156,7 +156,6 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	char* name;
 	char* slot;
 	int* cell;
-	int j;
 
 	v6 = (int*) m_alloc(0x8038, str_d3_fl_Floor);
 	raw = (char*) v6;
@@ -181,7 +180,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		);
 		strcat(path, "boden/");
 		{
-			j = 0;
+			int j = 0;
 			do {
 				prefix[j] = path[j];
 			} while (path[j++]);
@@ -210,7 +209,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		}
 		else {
 			{
-				j = 0;
+				int j = 0;
 				do {
 					path[j] = prefix[j];
 				} while (prefix[j++]);
@@ -243,7 +242,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	}
 	else {
 		{
-			j = 0;
+			int j = 0;
 			do {
 				path[j] = prefix[j];
 			} while (prefix[j++]);

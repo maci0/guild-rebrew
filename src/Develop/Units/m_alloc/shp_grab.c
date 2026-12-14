@@ -1,8 +1,9 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
+
+#include <string.h>
 
 extern char str_shp_t_GrabBit24NoRS_ShapeHeader[32];
 extern char str_shp_t_ShapeHeader[18];
@@ -20,6 +21,7 @@ extern char str_d2_shp_NewShape[16];
 
 #if defined(REBREW_GOLD)
 unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
 #else
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
@@ -31,8 +33,7 @@ short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char
    header and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047a450 */
 /* ADDRESS: GOLDTL 0x00477ae0 */
-unsigned int* shp_GrabBit24NoRS(int x, int y, int width,
-                                   int height, char* pixels, char a5, int stride)
+unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixels, char a5, int stride)
 {
 	unsigned int* v6;
 	unsigned int* v8;
@@ -291,7 +292,7 @@ int shp_Convert24To16(char* raw)
 	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) != -1) {
 		size = *src - *(int*) ((char*) src + 0x2e);
-		res = ((int (*)(int, char)) m_alloc)(size, str_d2_shp_NewShape);
+		res = m_alloc(size, str_d2_shp_NewShape);
 		memcpy(res, src, 0x32);
 
 		*res = 0x32;
@@ -300,7 +301,7 @@ int shp_Convert24To16(char* raw)
 		((SHP_SHAPE_HEADER*) res)->f_2e.s32 = 0;
 		p = (char*) src + 0x36;
 		out = (char*) res + 0x36;
-		in = (char*) src + 0x32;
+		in = (int*) ((char*) src + 0x32);
 		s = (char*) res + 0x32;
 		for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
 			*(int*) s = *in;
@@ -331,14 +332,14 @@ int shp_Convert24To16(char* raw)
 				p += *(int*) (p + 4) * 3 + 8;
 				out += *(int*) (out + 4) * 2 + 8;
 			}
-			in = p;
+			in = (int*) p;
 			s = out;
 			p += 4;
 			out = out + 4;
 		}
 		((SHP_SHAPE_HEADER*) res)->f_2a.s32 = *res;
 		*res += ((SHP_SHAPE_HEADER*) res)->f_a.u16 * 4;
-		shp_WriteFrameOffsets(offs, res);
+		shp_WriteFrameOffsets(offs, (char*) res);
 		return (int) res;
 	}
 	size = *src - *(int*) ((char*) src + 0x2e);

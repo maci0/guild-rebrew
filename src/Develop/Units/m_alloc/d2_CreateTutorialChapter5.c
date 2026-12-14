@@ -52,7 +52,6 @@ int* d2_CreateTutorialChapter5(void)
 {
 	int* first;
 	int* p;
-	int flen;
 
 	first = 0;
 	p = m_alloc(0x74, str_FTInitChapter5Intro);
@@ -60,6 +59,8 @@ int* d2_CreateTutorialChapter5(void)
 		goto fail;
 	}
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
@@ -105,6 +106,8 @@ int* d2_CreateTutorialChapter5(void)
 	}
 	p = (int*) p[0x1c];
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
@@ -151,6 +154,8 @@ int* d2_CreateTutorialChapter5(void)
 	}
 	p = (int*) p[0x1c];
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
@@ -197,6 +202,8 @@ int* d2_CreateTutorialChapter5(void)
 	}
 	p = (int*) p[0x1c];
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
@@ -318,6 +325,8 @@ int* d2_CreateTutorialChapter5(void)
 	}
 	p = (int*) p[0x1c];
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
@@ -365,6 +374,8 @@ int* d2_CreateTutorialChapter5(void)
 	}
 	p = (int*) p[0x1c];
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
@@ -411,6 +422,8 @@ int* d2_CreateTutorialChapter5(void)
 	}
 	p = (int*) p[0x1c];
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
@@ -457,6 +470,8 @@ int* d2_CreateTutorialChapter5(void)
 	}
 	p = (int*) p[0x1c];
 	{
+		int flen;
+
 		flen = 0x74;
 		__asm {
 			mov edi, p
