@@ -8,7 +8,6 @@ typedef struct Link {
 
 extern char d3_QuadtreeLinkPool[];
 
-
 /* ADDRESS: GOLDTL 0x004545c0 */
 /* ADDRESS: GOLDDE 0x00449e70 */
 char d3_CollectActiveMeshObjects(char* e, char* ctx)

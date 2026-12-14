@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
 /* SIZE 0x84 */
@@ -8,8 +9,6 @@ typedef struct Event {
 
 extern char str_d3e_RegisterSceneEvent_eventtable[];
 
-void* m_alloc(int, void*);
-void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDDE 0x00434410 */
 char d3e_RegisterSceneEvent(char* o, int idx, int id, char* name)

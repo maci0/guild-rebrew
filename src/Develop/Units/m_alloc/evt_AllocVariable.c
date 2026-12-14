@@ -1,10 +1,9 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
 #pragma intrinsic(memset)
 
 extern char str_evt_var[];
-
-char* m_alloc(int size, char* tag);
 
 /* ADDRESS: GOLDTL 0x00427740 */
 /* ADDRESS: GOLD 0x00428eb0 */

@@ -1,11 +1,11 @@
 #include <stdlib.h>
 
 #include "Develop/Units/d3/d3sm_map_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_d3_sm_Create[];
 extern char str_d3_sm_CreateHeight[];
 extern char str_d3_sm_CreateEntries[];
 
-void* m_alloc(int, void*);
 void d3sm_Rebuild(char*, int);
 
 /* ADDRESS: GOLDDE 0x004507c0 */

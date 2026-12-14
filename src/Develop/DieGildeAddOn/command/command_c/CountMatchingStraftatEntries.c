@@ -11,10 +11,9 @@
 
 #include "../command_internal.h"
 #include "../../../Units/Error/error.h"
+#include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-extern char cm_CrimeEvidenceLinks[];
-extern char cm_CrimeRecords[];
 
 /* Client crime-record counter; the server readiness function is separate. */
 
@@ -36,11 +35,11 @@ int CountMatchingStraftatEntries(int arg0, int arg2)
 		return 0;
 	}
 	key = base[1];
-	row = (int*) (cm_CrimeEvidenceLinks + 4);
+	row = (int*) ((char*)cm_CrimeEvidenceLinks + 4);
 	do {
 		if (*(row - 1) == key) {
 			r = FindStraftatIndexById(*row);
-			if (r != -1 && *(int*) (cm_CrimeRecords + 0x16 + r * 0x2d) == arg0) {
+			if (r != -1 && *(int*) ((char*)cm_CrimeRecords + 0x16 + r * 0x2d) == arg0) {
 				count++;
 				if (count > 0x20) {
 					break;
@@ -48,6 +47,6 @@ int CountMatchingStraftatEntries(int arg0, int arg2)
 			}
 		}
 		row += 2;
-	} while ((int) row < (int) (cm_CrimeEvidenceLinks + 0x4004));
+	} while ((int) row < (int) ((char*)cm_CrimeEvidenceLinks + 0x4004));
 	return count;
 }

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdlib.h>
 #include <string.h>
 extern char str_d3t_SnowFlakeList[18];
@@ -48,14 +49,10 @@ typedef struct {
 	int f6c;
 } Snow;
 
-extern char str_d3t_SnowFlakeList[];
 extern float flt_inv_65534;
 extern float flt_0_01_over_32767;
 extern float flt_0_025;
 extern float flt_2500_0;
-
-void* m_alloc(int size, char* tag);
-void m_FreeTracked(void* p);
 /* ADDRESS: GOLDTL 0x00416300 */
 /* ADDRESS: GOLDDE 0x00414700 */
 void d3_SetSnowEffectOptions(Snow* r, int n, ...)

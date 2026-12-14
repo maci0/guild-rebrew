@@ -1,8 +1,7 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #pragma intrinsic(strlen, strcpy, strcat)
-
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3a10 */
 void cm_SendSwapEntityModel(int entityId, char* modelName)
@@ -12,5 +11,5 @@ void cm_SendSwapEntityModel(int entityId, char* modelName)
 	*(int*) (buf + 0x10) = entityId;
 	buf[0] = 0x3e;
 	strcpy(buf + 0x14, modelName);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*)buf);
 }

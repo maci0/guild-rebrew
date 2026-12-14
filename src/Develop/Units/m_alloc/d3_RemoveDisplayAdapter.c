@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include <string.h>
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 extern unsigned int d3_DisplayAdapterCount;
-void* memmove(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDDE 0x00418000 */
 void d3_RemoveDisplayAdapter(int idx)

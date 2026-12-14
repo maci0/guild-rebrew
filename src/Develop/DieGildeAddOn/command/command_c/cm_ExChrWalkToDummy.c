@@ -1,8 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-extern char ch_SceneBusyTable[];
+#include <stdio.h>
 
 char* ch_FindCharacterByName(char*);
 char* gm_FindRecordById(int);
@@ -16,8 +15,6 @@ char* ch_CreateAction(char*, int, int);
 
 
 #if defined(REBREW_GOLD)
-#include <stdio.h>
-#define sprintf sprintf
 #define CHR_DUMMY_SCENE_STRIDE 992
 #else
 #define CHR_DUMMY_SCENE_STRIDE 988

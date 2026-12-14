@@ -1,17 +1,10 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 
-extern float d3_FloorLightFalloffTable[0x400];
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_LightBufferResetSlot;
-extern void* d3_ActiveLights;
-extern int d3_MaxLightListCount;
-extern int d3_LightSortCount;
-extern void* d3_LightSortList;
 extern char str_d3l_ActiveLights[];
 extern char str_d3l_LightList[];
-
-void* m_alloc(int, void*);
 
 /* ADDRESS: GOLDDE 0x00446650 */
 void d3_InitLightBuffers(int nlist, int nactive)

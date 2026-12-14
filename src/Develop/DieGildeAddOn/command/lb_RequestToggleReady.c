@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
@@ -17,8 +18,6 @@ typedef struct {
 	char pad1c[0x80];
 } LB_TOGGLE_READY_PACKET;
 
-int cm_EnqueueClientPacket(LB_TOGGLE_READY_PACKET*);
-
 /* ADDRESS: GOLD 0x004cd650 */
 /* ADDRESS: GOLDTL 0x004ce210 */
 /* ADDRESS: GOLDDE 0x004bb9b0 */
@@ -33,5 +32,5 @@ int lb_RequestToggleReady(int ready)
 	packet.subcommand = 1;
 	info.ready = ready;
 	packet.info = info;
-	return cm_EnqueueClientPacket(&packet);
+	return cm_EnqueueClientPacket((struct pkt99*)&packet);
 }

@@ -51,7 +51,6 @@ extern char str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE[];
 extern char str_cm_ExChrGotoBuilding_start_D3Object_is_NULL[];
 TLBLK11 str_dummy_TUER = {0x6d6d7564, 0x55545f79, 0x5245, 0};
 extern TLBLK18 str_dummy_TRANSPORTER;
-extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* tp_ch_PathGrid[];
 
