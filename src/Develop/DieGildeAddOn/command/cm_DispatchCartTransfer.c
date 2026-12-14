@@ -8,18 +8,16 @@
 /* SIZE 0xe */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-extern pos14_7f4c00 gm_GameTime;
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char cm_LastCartEscortCount;
 
 char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
-int d2_DispatchTutorialEvent(int, char*, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void cm_SendCopyEntityData(char*);
 void gm_CalcEntityInventoryStats(char*, char*);
-void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 void d2_DispatchTutorialInput(int, int, int, int);
 
 /* ADDRESS: GOLD 0x005ae800 */
@@ -37,7 +35,7 @@ int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 		((HE_ACTION_RECORD*) e)->f_70 = -1;
 	}
-	if (d2_DispatchTutorialEvent(0x24, dest, 0, 0) == 1) {
+	if (d2_DispatchTutorialEvent(0x24, (int) dest, 0, 0) == 1) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0xf;
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id;

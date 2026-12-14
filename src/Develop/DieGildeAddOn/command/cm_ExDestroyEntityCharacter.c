@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d3/d3_object.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-void ch_DestroyCharacter(char*);
 
 
 /* ADDRESS: GOLD 0x004cc920 */

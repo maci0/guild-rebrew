@@ -1,5 +1,4 @@
 extern int d2_CityMapPreviewSurface;
-extern char gm_TownTable[];
 extern char d2_ResourceBaseDir[];
 extern char str_fmt_s_bmp_maps_s_bmp[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -23,7 +22,7 @@ typedef struct {
 int gfx_CreateSurface(int*, int);
 void d2_LockSurface(int);
 void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
-void d3_UnlockSurfaceHandle(int);
+int d3_UnlockSurfaceHandle(void* obj);
 void d2_DestroySurface(Bmp24Surf*);
 #endif
 /* ADDRESS: GOLD 0x005b21e0 */
@@ -50,7 +49,7 @@ void d2_LoadCityMapImage(void)
 			d2_CityMapHeight = img->h;
 		}
 		flt_5_33 = (d2_CityMapWidth >= 0x780) ? 7.5f : 5.33f;
-		d3_UnlockSurfaceHandle(d2_CityMapPreviewSurface);
+		d3_UnlockSurfaceHandle((void*) d2_CityMapPreviewSurface);
 		d2_DestroySurface(img);
 	}
 #else

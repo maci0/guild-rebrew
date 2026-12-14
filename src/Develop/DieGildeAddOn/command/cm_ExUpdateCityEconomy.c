@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 void gm_UpdateCityEconomyStats(void*);
 
 /* ADDRESS: GOLD 0x004cb7c0 */

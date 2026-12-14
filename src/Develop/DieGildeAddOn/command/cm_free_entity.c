@@ -27,8 +27,7 @@ typedef struct {
 	unsigned short entity_id;
 } CM_FREE_ENTITY_CMD;
 
-int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-int gm_FreeGebaeude(void* entity);
+int gm_FreeGebaeude(unsigned char* entity);
 void gm_KillSpieler(int entity_id, int flag);
 
 /* ADDRESS: GOLD 0x004c6ec0 */

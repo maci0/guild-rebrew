@@ -1,4 +1,4 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLD 0x004c5970 */
 /* ADDRESS: GOLDTL 0x004c6430 */
@@ -11,5 +11,5 @@ void cm_RequestChangePlayerHe(int entity_id, int kind, int unused)
 	*(int*) (buf + 0x10) = entity_id;
 	*(int*) (buf + 0x14) = kind;
 	*(int*) (buf + 0x18) = unused;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

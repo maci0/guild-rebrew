@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-
-extern char* cm_CommandQueueHead;
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDE 0x004b1bd0 */
 int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
@@ -37,7 +36,7 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern int cm_LastSyncCount;
+#include "Develop/Units/net/net.h"
 extern int cm_LastRequCount;
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
