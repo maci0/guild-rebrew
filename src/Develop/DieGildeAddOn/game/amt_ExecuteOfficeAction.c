@@ -12,7 +12,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void gm_ModifyHealth(int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-void fcn_00521180(char*, int);
+int d2_ShowModalMessageBox(char*, int);
 
 /* Inferred name; native Gold office-action and notification handler. */
 /* ADDRESS: GOLD 0x004e9ce0 */
@@ -67,7 +67,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
-				fcn_00521180(buf, 0);
+				d2_ShowModalMessageBox(buf, 0);
 			}
 		} else {
 			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
@@ -83,7 +83,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
-				fcn_00521180(buf, 0);
+				d2_ShowModalMessageBox(buf, 0);
 			}
 		}
 		return sign;
@@ -119,7 +119,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1678, target[1] + 0x1663);
-				fcn_00521180(buf, 0);
+				d2_ShowModalMessageBox(buf, 0);
 			}
 		} else {
 			io_FormatTextBuffer(buf, 0x167b, target[1] + 0x1663);
@@ -131,7 +131,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x1679, target[1] + 0x1663);
-				fcn_00521180(buf, 0);
+				d2_ShowModalMessageBox(buf, 0);
 			}
 		}
 	} else {
@@ -181,7 +181,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166e, target[1] + 0x1663);
-				fcn_00521180(buf, 0);
+				d2_ShowModalMessageBox(buf, 0);
 				return sign;
 			}
 		} else {
@@ -203,7 +203,7 @@ unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e->entity_state.c == 6) {
 				io_FormatTextBuffer(buf, 0x166f, target[1] + 0x1663);
-				fcn_00521180(buf, 0);
+				d2_ShowModalMessageBox(buf, 0);
 			}
 		}
 	}

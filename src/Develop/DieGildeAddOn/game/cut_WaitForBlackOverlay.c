@@ -15,10 +15,10 @@ void cut_WaitForBlackOverlay(void)
 	if (cut_SkipMode != 0)
 		return;
 	r = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x5a, 1);
-	*(int *)0x6f0da0 = r;
+	cut_BlackFadeOverlay = (unsigned char *) r;
 	if ((*(unsigned char *)r & 4) == 0) {
 		do {
 			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
-		} while ((*(unsigned char *)*(int *)0x6f0da0 & 4) == 0);
+		} while ((*(unsigned char *)cut_BlackFadeOverlay & 4) == 0);
 	}
 }

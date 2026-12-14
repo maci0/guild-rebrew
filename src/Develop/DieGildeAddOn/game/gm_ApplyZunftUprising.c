@@ -13,7 +13,7 @@ void gm_ModifyHealth(int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int he_MessageBoxQuickjump(int, int, char*, unsigned char, int, int, int, char*, char*);
-void fcn_00521180(char*, int);
+int d2_ShowModalMessageBox(char*, int);
 
 /* Inferred name; native Gold guild-uprising command handler. */
 /* ADDRESS: GOLD 0x004e9a00 */
@@ -69,7 +69,7 @@ int gm_ApplyZunftUprising(char* e, int* msg)
 	}
 	if (e[2] == 6) {
 		io_FormatTextBuffer(buf, 0x1661, h->slot_index.u16, h);
-		fcn_00521180(buf, 0);
+		d2_ShowModalMessageBox(buf, 0);
 	}
 	return 1;
 }

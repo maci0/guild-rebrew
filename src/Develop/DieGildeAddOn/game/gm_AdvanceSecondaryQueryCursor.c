@@ -1,3 +1,8 @@
+extern int hst_HistoricalRulerEntryCount;
+extern int *hst_HistoricalRulerEntries;
+extern int gm_CurrentHistoricalRulerId;
+extern int gm_NextHistoricalRulerId;
+
 /* ADDRESS: GOLD 0x004ade60 */
 void gm_AdvanceSecondaryQueryCursor(void)
 {
@@ -6,19 +11,19 @@ void gm_AdvanceSecondaryQueryCursor(void)
     int *base;
     int *p;
     int selected;
-    count = *(int *)0x600f44;
+    count = hst_HistoricalRulerEntryCount;
     i = 0;
     if (count > 0) {
-        base = *(int **)0x600f4c;
-        selected = *(int *)0x6f071c;
+        base = hst_HistoricalRulerEntries;
+        selected = gm_NextHistoricalRulerId;
         p = base;
         do {
             if (*p == selected) {
-                *(int *)0x6f0718 = selected;
+                gm_CurrentHistoricalRulerId = selected;
                 if (i < count - 1)
-                    *(int *)0x6f071c = base[(i + 1) * 11];
+                    gm_NextHistoricalRulerId = base[(i + 1) * 11];
                 else
-                    *(int *)0x6f071c = -1;
+                    gm_NextHistoricalRulerId = -1;
                 return;
             }
             i++;

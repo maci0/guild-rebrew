@@ -23,9 +23,9 @@ extern int g_770ae6;
 extern int g_6f0468;
 extern char g_f83f50[];
 
-int fcn_0047dd80(AI_TURN_ENTITY* entity);
+int ai_IsEntityTurnActive(AI_TURN_ENTITY* entity);
 int gm_GetBuildingTypeCategory(int arg1);
-void fcn_004c55d0(AI_TURN_BUILDING* building, int arg2, int arg3, int arg4);
+int cm_RequestAssignWorker(int building, int arg2, int arg3, int arg4);
 int sprintf(char*, const char*, ...);
 AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg);
 void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg);
@@ -48,7 +48,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 	int x223;
 	int x230;
 
-	if (!fcn_0047dd80(entity)) {
+	if (!ai_IsEntityTurnActive(entity)) {
 		return;
 	}
 	if (*(unsigned int*) ((char*) entity + 0x1cc) & 0x3000) {
@@ -87,7 +87,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 					proto = &((AI_TURN_PROTO*) g_7e3f30)[*(unsigned char*) building];
 					x223 = *((unsigned char*) proto + 0x223);
 					x230 = *((unsigned char*) proto + 0x230);
-					fcn_004c55d0(building, 1, x230, x223);
+					cm_RequestAssignWorker((int) building, 1, x230, x223);
 					sprintf(buf, "%li:%02li - %s stellt Meister f\374r '%s' ein",
 						g_770ae4 & 0xffff, g_770ae6,
 						(char*) entity + 0x30, (char*) building + 5);
