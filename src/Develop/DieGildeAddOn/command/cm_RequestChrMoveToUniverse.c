@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/Units/Error/error_message.h"
 
 #include <string.h>
-
-#include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLD 0x004c51b0 */
 /* ADDRESS: GOLDTL 0x004c5c00 */
