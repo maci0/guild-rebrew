@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma intrinsic(memcpy, memset)
 
-
 /* ADDRESS: GOLDDE 0x004b2d60 */
 void cm_SendSetAttribute(void)
 {

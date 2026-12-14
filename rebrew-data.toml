@@ -24368,14 +24368,14 @@ built_va = "0x9a2cb8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0100dc20"]
-type = "int"
+type = "LightState"
 name = "ai_MeisterDebugState"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (5 of 8 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
-size = 4
+updated_at = "2026-12-14T06:53:35+00:00"
+size = 2816
 
 ["GOLDTL.0x0100dc20".verification]
 status = "DISPLACED"
@@ -24391,8 +24391,10 @@ name = "ai_TrackedGoodPlanEntries"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
 note = "Type conflict canonicalized: majority .c declaration 'char[]' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:19:05+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T06:53:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100df20".verification]
 status = "DISPLACED"
@@ -25664,8 +25666,10 @@ name = "ai_TrackedGoodPlanCounts"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
 note = "Type conflict canonicalized: majority .c declaration 'char[]' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:19:09+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T06:53:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100dc40".verification]
 status = "DISPLACED"
@@ -41418,7 +41422,9 @@ name = "ai_MeisterDebugProdCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0066cc40"]
 type = "GUID"
@@ -44555,7 +44561,9 @@ name = "ai_MeisterDebugProdRecords"
 size = 352
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0066cc50"]
 type = "GUID"
@@ -97866,7 +97874,9 @@ name = "ai_MeisterAssignedEntityId"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100dc28"]
 type = "Master47de *"
@@ -97874,7 +97884,9 @@ name = "ai_EvaluatedMeister"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100dc2c"]
 type = "Ent47de *"
@@ -97882,7 +97894,9 @@ name = "ai_EvaluatedMeisterOwner"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100dc30"]
 type = "int"
@@ -97890,7 +97904,9 @@ name = "ai_EvaluatedMeisterBudget"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100dc34"]
 type = "int"
@@ -97898,7 +97914,9 @@ name = "ai_MeisterHelperCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100dc38"]
 type = "int"
@@ -97906,7 +97924,9 @@ name = "ai_TrackedGoodPlanCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100dc60"]
 type = "PRODUCTION_GOODS_RECORD[4]"
@@ -97914,7 +97934,9 @@ name = "ai_TrackedMeisterGoodsPlans"
 size = 352
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:58:35+00:00"
+storage_kind = "alias"
+backing = "ai_MeisterDebugState"
 
 ["GOLDTL.0x0100eb80"]
 type = "unsigned char[1024]"

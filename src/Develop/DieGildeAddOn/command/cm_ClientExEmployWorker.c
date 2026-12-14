@@ -23,7 +23,6 @@ void gm_SubObjekt(int, uint, int);
 int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
-
 /* ADDRESS: GOLDTL 0x004cbde0 */
 /* ADDRESS: GOLDDE 0x004b95c0 */
 int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)

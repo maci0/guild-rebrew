@@ -6,9 +6,9 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-/* Native zero-fill spans this int through ai_TrackedGoodPlanEntries
- * (0xb00 bytes); address only, no LightState field accessed here. */
-extern int ai_MeisterDebugState;
+/* Native zero-fill spans this LightState through
+ * ai_TrackedGoodPlanEntries (0xb00 bytes); no field accessed here. */
+extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
