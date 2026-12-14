@@ -1,6 +1,4 @@
 #include "Develop/Units/Msx/id_group.h"
-/* Interior view: GOLDTL msx_LocationTrackGroups+0x10 (name field). */
-#define g_688128 msx_LocationTrackGroups[0].name
 extern char gm_GameTime[];
 extern char msx_OutdoorTrackLogBuf[];
 #include "Develop/Units/Msx/client_sound.h"
@@ -22,26 +20,23 @@ void msx_SelectOutdoorTrack(void)
 	char* dst;
 	int season;
 	int slot;
-	int idx;
 	int roll;
 
 	season = gm_GetSeason((char*) &gm_GameTime);
 	slot = msx_FindActiveGroup();
 	if (slot >= 0) {
-		idx = slot * 0x114;
-		*(short*) (((int) &g_688128 + 0x100) + idx) = (*(short*) (((int) &g_688128 + 0x100) + idx) - 0x1e);
-		*(char*) (((int) &g_688128 + 0x102) + idx) = 0;
+		msx_LocationTrackGroups[slot].score -= 0x1e;
+		msx_LocationTrackGroups[slot].active = 0;
 	}
 	slot = msx_FindGroupByKey(0x2694);
 	if (slot < 0) {
 		return;
 	}
-	idx = slot * 0x114;
-	dst = (char*) ((int) &g_688128 + idx);
+	dst = msx_LocationTrackGroups[slot].name;
 	if (strlen(dst) != 0) {
 		sprintf((char*) &msx_OutdoorTrackLogBuf, "Resuming Outdoor-Track %s !", dst);
-		*(short*) (((int) &g_688128 + 0x100) + idx) = (*(short*) (((int) &g_688128 + 0x100) + idx) + 0x1e);
-		*(char*) (((int) &g_688128 + 0x102) + idx) = 1;
+		msx_LocationTrackGroups[slot].score += 0x1e;
+		msx_LocationTrackGroups[slot].active = 1;
 		tp_msx_CurrentTrack = tp_msx_BackgroundTrack = msx_StartTrack(dst, 0);
 		return;
 	}
@@ -123,9 +118,9 @@ void msx_SelectOutdoorTrack(void)
 			break;
 		}
 	} while (strcmp(msx_LastOutdoorTrackName, dst) == 0);
-	*(short*) (((int) &g_688128 + 0x100) + idx) = (*(short*) (((int) &g_688128 + 0x100) + idx) + 0x1e);
+	msx_LocationTrackGroups[slot].score += 0x1e;
 	msx_LastOutdoorTrackName[0] = 0;
-	*(char*) (((int) &g_688128 + 0x102) + idx) = 1;
+	msx_LocationTrackGroups[slot].active = 1;
 	tp_msx_CurrentTrack = tp_msx_BackgroundTrack = msx_StartTrack(dst, 0);
 	return;
 }

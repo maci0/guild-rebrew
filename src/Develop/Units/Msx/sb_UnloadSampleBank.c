@@ -1,4 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdio.h>
 extern char sb_LogBuffer[256];
@@ -24,7 +25,7 @@ int sb_UnloadSampleBank(char* target)
 	if (!sb_WaveDriver) {
 		return 1;
 	}
-	if (!I32(0x633194) || !target) {
+	if (!MemUsed || !target) {
 		rc = -1;
 	}
 	else {
@@ -43,7 +44,7 @@ int sb_UnloadSampleBank(char* target)
 						sb_LogBuffer,
 						"Unloading Samplebank %s ... MemUsed before unloading %d bytes.",
 						name,
-						I32(0x633194)
+						MemUsed
 					);
 					for (i = 0; i < I32(bank + 0x134); i++) {
 						sample = *(char**) (bank + 0x138) + i * 0x40;
@@ -57,22 +58,22 @@ int sb_UnloadSampleBank(char* target)
 								voice = sb_FindVoiceBySample((int) (*(char**) (bank + 0x138) + i * 0x40), &cursor);
 							}
 							if ((*(char**) (bank + 0x138) + i * 0x40)[0x36] == 1) {
-								I32(0x633194) += -12 - I32(*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 4);
+								MemUsed += -12 - I32(*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 4);
 							}
 							else {
-								I32(0x633194) += -12 - I32(*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 8);
+								MemUsed += -12 - I32(*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 8);
 							}
 							m_FreeTracked(*(void**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38));
 							I32(*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
 							I32(*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
 						}
 					}
-					I32(0x633194) += -0x144 - I32(bank + 0x134) * 0x40;
+					MemUsed += -0x144 - I32(bank + 0x134) * 0x40;
 					sprintf(
 						sb_LogBuffer,
 						"Finished unloading Samplebank %s ... MemUsed after unloading %d bytes.",
 						name,
-						I32(0x633194)
+						MemUsed
 					);
 					m_FreeTracked(bank);
 				}

@@ -1,4 +1,5 @@
 #include <string.h>
+extern char str_sfx_OpenDigOutput[18];
 extern int msx_Initialized, msx_SampleHandleLimit;
 extern int* msx_WaveDrivers[16];
 extern int* msx_SampleHandles[16];
@@ -13,7 +14,6 @@ __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int d
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 /* Native Gold driver tables and helper entries. */
-#define ADDR_679874 0x5f8ab8
 #define msx_Initialized (*(int*) 0x6333b0)
 #define msx_SampleHandleLimit (*(int*) 0x6333b4)
 #define msx_WaveDrivers ((int**) 0x6332f0)
@@ -44,7 +44,7 @@ int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 	if (index < 0) {
 		goto fail;
 	}
-	rec = m_alloc(0x1c, (char*) ADDR_679874);
+	rec = m_alloc(0x1c, str_sfx_OpenDigOutput);
 	wd = &msx_WaveDrivers[index];
 	wp = (int**) rec;
 	*wd = (int*) rec;
@@ -65,10 +65,10 @@ int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 		msx_SetSampleHandleLimit(AIL_get_preference(1));
 	}
 	shp = &msx_SampleHandles[index];
-	*shp = m_alloc(msx_SampleHandleLimit * 4, (char*) ADDR_679874);
+	*shp = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
 	sh = (char*) *shp;
 	stp = &msx_StreamHandles[index];
-	*stp = m_alloc(msx_SampleHandleLimit * 4, (char*) ADDR_679874);
+	*stp = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
 	st = (char*) *stp;
 	memset(sh, 0, msx_SampleHandleLimit * 4);
 	memset(st, 0, msx_SampleHandleLimit * 4);

@@ -40,26 +40,12 @@ typedef struct {
 /* Season/outdoor-track pump: retires the playing track when the season or the
  * running channel changed, otherwise decides at random whether to interrupt
  * the current track and pick a new one. */
-/* Format strings are verified data rows on all three client targets;
- * group fields stay address macros (no GOLD/GOLDDE data rows yet). */
+/* Format strings are verified data rows on all three client targets. */
 extern char str_Outdoortrack_s_stopped_because_of_seasonchange[];
 extern char str_Track_still_running_after_seasonchange_is_s[];
 extern char str_track_s_has_reached_its_end[];
 extern char str_Pause_starting_at_d_pauseLength_is_d[];
 extern char str_Random_decision_interrupt_running_track_s_propab[];
-#if defined(REBREW_GOLD)
-#define ADDR_68822A 0x6095c2
-#define ADDR_688128 0x6094c0
-#define ADDR_688228 0x6095c0
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b0380: addresses read from its body (D18) */
-#define ADDR_68822A 0x63287a
-#define ADDR_688128 0x632778
-#define ADDR_688228 0x632878
-#else
-#define ADDR_68822A 0x68822a
-#define ADDR_688128 0x688128
-#define ADDR_688228 0x688228
-#endif
 /* ADDRESS: GOLDTL 0x004c2860 */
 /* ADDRESS: GOLDDE 0x004b0380 */
 void msx_StopOutdoorTrackOnSeason(void)
@@ -67,7 +53,6 @@ void msx_StopOutdoorTrackOnSeason(void)
 	int now;
 	unsigned short roll;
 	int slot;
-	int idx;
 	int j;
 	int kind;
 	int thr;
@@ -92,16 +77,15 @@ void msx_StopOutdoorTrackOnSeason(void)
 			if (slot < 0) {
 				return;
 			}
-			idx = slot * 0x114;
-			if (*(char*) (ADDR_68822A + idx) != 0) {
+			if (msx_LocationTrackGroups[slot].active != 0) {
 				sprintf(
 					msx_SeasonTrackLogBuf,
 					str_Outdoortrack_s_stopped_because_of_seasonchange,
-					(char*) (ADDR_688128 + idx)
+					msx_LocationTrackGroups[slot].name
 				);
 				p = tp_msx_CurrentTrack;
-				*(short*) (ADDR_688228 + idx) = (*(short*) (ADDR_688228 + idx) - 0x1e);
-				*(char*) (ADDR_68822A + idx) = 0;
+				msx_LocationTrackGroups[slot].score -= 0x1e;
+				msx_LocationTrackGroups[slot].active = 0;
 				if (p != 0) {
 					msx_StopTrack((int) p, 1);
 					strcpy(msx_LastOutdoorTrackName, (char*) tp_msx_CurrentTrack);
@@ -113,7 +97,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 			else {
 				p = tp_msx_CurrentTrack;
 			}
-			*(char*) (ADDR_688128 + idx) = 0;
+			msx_LocationTrackGroups[slot].name[0] = 0;
 			if (p != 0) {
 				sprintf(msx_SeasonTrackLogBuf, str_Track_still_running_after_seasonchange_is_s, (char*) p);
 			}
@@ -129,10 +113,9 @@ void msx_StopOutdoorTrackOnSeason(void)
 		}
 		slot = msx_FindActiveGroup();
 		if (slot >= 0) {
-			idx = slot * 0x114;
-			*(char*) (ADDR_68822A + idx) = 0;
+			msx_LocationTrackGroups[slot].active = 0;
 			if (p->f108 - p->f10c < 0x4e20) {
-				*(char*) (ADDR_688128 + idx) = 0;
+				msx_LocationTrackGroups[slot].name[0] = 0;
 			}
 			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, msx_LocationTrackGroups[slot].name);
 			p = tp_msx_CurrentTrack;
