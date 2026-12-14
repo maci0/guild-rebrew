@@ -6,7 +6,7 @@ extern HWND main_GameWindow;
 extern char main_GfxPath[];
 
 
-int sprintf(char*, const char*, ...);
+/* sprintf declared by <stdio.h> above */
 __declspec(dllimport) int __stdcall CreateDirectoryA(const char*, void*);
 void InitializeLogAndErrorHandler(void*, void*, int, int);
 void m_init(int);

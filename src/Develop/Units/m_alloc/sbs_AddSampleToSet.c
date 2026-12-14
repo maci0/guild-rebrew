@@ -4,7 +4,7 @@
 #include <string.h>
 extern char str_sbs_AddSampleToV[17];
 
-char* m_alloc(int size, char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 char* sbs_FindSet(int id);
 int sbs_GetFileSize(unsigned int a0);
 

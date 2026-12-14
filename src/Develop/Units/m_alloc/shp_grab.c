@@ -8,7 +8,7 @@ extern char str_shp_t_GrabBit24NoRS_ShapeHeader[32];
 extern char str_shp_t_ShapeHeader[18];
 extern RGB_COLOR shp_KeyColor;
 extern char str_shp_t_GrabBit8_ShapeHeader[27];
-extern unsigned short shp_HalfPixelMask16;
+/* shp_HalfPixelMask16 declared in d2_gui.h */
 extern char str_d2_shp_NewShape[16];
 
 #define SHP_KEY_RGB shp_KeyColor
@@ -18,22 +18,13 @@ extern char str_d2_shp_NewShape[16];
 #define SHP_PITCH(p) (p)
 #endif
 
-char* m_alloc(unsigned int size, char* file);
-#define SHP_KEY_RGB shp_KeyColor
 #if defined(REBREW_GOLD)
 unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
-#define SHP_PITCH(p) ((unsigned short) (p))
 #else
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat
-#define SHP_PITCH(p) (p)
 #endif
-void m_FreeTracked(void* p);
-
-void* m_alloc(unsigned int, char*);
-int d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
-void shp_WriteFrameOffsets(int*, int*);
 
 /* Crop one 24-bit bitmap block: scan the cells against the hole colour for the
    used bounds, repaint both row markers, copy the bounding rows into the block

@@ -1,7 +1,6 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 __declspec(dllimport) unsigned int __stdcall timeKillEvent(unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
-extern unsigned int tb_TimeCaps[2];
-extern int tb_TimerId;
 
 /* ADDRESS: GOLDDE 0x00427c30 */
 void tb_ShutdownTimer(void)

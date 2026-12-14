@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include <string.h>
 
 /* SIZE 0x5c */
@@ -28,7 +29,6 @@ typedef struct {
 	void* surf;
 } Tex;
 
-extern int d3_RenderPixelFormat;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 Tex* d2_CreateSurface(TexDesc*, int);

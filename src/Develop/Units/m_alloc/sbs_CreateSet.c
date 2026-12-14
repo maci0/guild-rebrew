@@ -6,8 +6,7 @@
 extern char str_sbs_AddVar[11];
 
 SBS_SET_RECORD* sbs_FindSet(char* s);
-char* m_alloc(int size, char* tag);
-char* strncpy(char* dst, const char* src, unsigned int n);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00423e10 */
 int sbs_CreateSet(char* s)

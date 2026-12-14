@@ -3,17 +3,9 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* fopen(char*, char*);
-int fscanf(void*, char*, ...);
-int fclose(void*);
-char* strstr(char*, char*);
-char* strncpy(char*, char*, unsigned int);
-int strcmp(char*, char*);
-char* strcpy(char*, char*);
-char* strcat(char*, char*);
-unsigned int strlen(char*);
-void* memset(void*, int, unsigned int);
-void* m_alloc(unsigned int, char*);
+#include <stdio.h>
+#include <string.h>
+#include "Develop/Units/m_alloc/m_alloc.h"
 int sbs_GetFileSize(char*);
 
 /* ADDRESS: GOLDTL 0x00424de0 */

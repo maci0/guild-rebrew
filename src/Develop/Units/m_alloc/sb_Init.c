@@ -4,14 +4,10 @@
 #include "Develop/Units/Msx/msx.h"
 extern char* g_14cbbe4;
 extern char g_14cbc20[];
-extern int sb_MaxSampleMemory;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* sb_Voices;
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_sb_Init[];
 extern char str_sblib_successfully_initialzied[];
-extern char sb_LogBuffer[];
-int msx_OpenDigOutput(int* h, int a, int b, int c);
-char* m_alloc(int size, char* tag);
 int msx_AllocateSampleHandle(int h, char* slot);
 
 /* ADDRESS: GOLDDE 0x0041eeb0 */

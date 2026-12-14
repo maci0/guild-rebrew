@@ -33,8 +33,7 @@ typedef struct {
 extern Bank* sb_BankListHead;
 
 void sb_LoadEntry(Bank* bank, Sample* sample);
-void* m_alloc(int size, char* tag);
-void m_FreeTracked(void* p);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00422dc0 */
 /* ADDRESS: GOLDDE 0x0041fc40 */

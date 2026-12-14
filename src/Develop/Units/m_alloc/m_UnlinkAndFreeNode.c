@@ -3,7 +3,7 @@
 
 /* m_UnlinkAndFreeNode -- unlink a from 0x38/0x3c chain; free; return 1. */
 
-int m_FreeTracked(int);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x004abdd0 */
 int m_UnlinkAndFreeNode(char* a)
