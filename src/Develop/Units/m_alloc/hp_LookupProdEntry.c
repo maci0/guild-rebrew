@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x15 */
 typedef struct {
 	char key;

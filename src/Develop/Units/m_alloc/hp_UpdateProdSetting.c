@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
 	unsigned int id;
 	unsigned char pct;
