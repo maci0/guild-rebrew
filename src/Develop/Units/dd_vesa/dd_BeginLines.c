@@ -1,7 +1,7 @@
 typedef struct DD_LINE_VB DD_LINE_VB;
 /* SIZE 0x4 */
 struct DD_LINE_VB {
-	int (__stdcall** vt)(DD_LINE_VB*, int, int, void*, int);
+	int(__stdcall** vt)(DD_LINE_VB*, int, int, void*, int);
 };
 
 extern int dd_LineVertexCount;
@@ -17,5 +17,5 @@ void dd_BeginLines(void)
 		ReportClientMessage("Missing dd_EndLines!");
 	}
 	dd_LineVertexCount = 0;
-	((DD_LINE_VB*)d3_LineVertexBuffer)->vt[0x2c / 4]((d3_LineVertexBuffer), 0, 0, &dd_LineVertexData, 0x2000);
+	((DD_LINE_VB*) d3_LineVertexBuffer)->vt[0x2c / 4]((d3_LineVertexBuffer), 0, 0, &dd_LineVertexData, 0x2000);
 }

@@ -12,7 +12,7 @@ int cm_StageRawPacketPayload(unsigned short n, void* src)
 	if (n > 0x3fe) {
 		return 0;
 	}
-	*(unsigned short*)cm_RawPacketPayloadBuf = n;
+	*(unsigned short*) cm_RawPacketPayloadBuf = n;
 	memcpy(cm_RawPacketPayloadBuf + sizeof(n), src, n);
 	cm_StagedRawPacketLen = n + 2;
 	return 1;

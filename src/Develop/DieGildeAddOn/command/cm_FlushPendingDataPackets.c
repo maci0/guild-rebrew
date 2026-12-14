@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-
+#include "Develop/client_types.h"
 
 typedef struct PKT99_PAYLOAD {
 	unsigned char b[0x80];
@@ -10,10 +8,10 @@ typedef struct PKT99_PAYLOAD {
 /* SIZE 0x80 */
 
 extern int cm_StagedRawPacketLen;
-#include "Develop/DieGildeAddOn/command/command_status_queue.h"
-#include "Develop/Units/net/net.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/net.h"
 
 /* ADDRESS: GOLD 0x004c3720 */
 /* ADDRESS: GOLDTL 0x004c4090 */
@@ -29,10 +27,12 @@ int cm_FlushPendingDataPackets(void)
 	} state;
 	int seq;
 
-	if (cm_StagedRawPacketLen == 0)
+	if (cm_StagedRawPacketLen == 0) {
 		return 0;
-	if (nt_ConnectionClosed != 0)
+	}
+	if (nt_ConnectionClosed != 0) {
 		return 0;
+	}
 	state.voriges = 0;
 	state.erste_folge = cm_CommandTick + 1;
 	for (state.daten_offset = 0; state.daten_offset < cm_StagedRawPacketLen; state.daten_offset += 0x80) {
@@ -45,18 +45,21 @@ int cm_FlushPendingDataPackets(void)
 		p->seq = seq;
 		p->cur = cm_CommandTick;
 		p->nextseq = 0;
-		if (state.voriges != 0)
+		if (state.voriges != 0) {
 			state.voriges->nextseq = cm_CommandTick;
+		}
 		state.voriges = p;
 		cm_CommandStatusQueue[seq].f0 = 0;
 		cm_CommandStatusQueue[seq].f2 = seq;
 		last = cm_CommandQueueCount;
 		if (last != 0) {
-			while (last->next != 0)
+			while (last->next != 0) {
 				last = last->next;
+			}
 			p->prev = last;
 			last->next = p;
-		} else {
+		}
+		else {
 			cm_CommandQueueCount = p;
 			p->prev = 0;
 		}

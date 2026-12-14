@@ -11,58 +11,57 @@
  * step, +0x8030 vertex step.
  */
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <stdlib.h>
 #include <string.h>
 
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
-#define MATERIALS	8
-#define MASK_LIMIT	0x100
-#define SCORE_LIMIT	0x40000000
-#define REGION_STRIDE	500
+#define MATERIALS 8
+#define MASK_LIMIT 0x100
+#define SCORE_LIMIT 0x40000000
+#define REGION_STRIDE 500
 
 typedef struct RegionRecord RegionRecord;
 typedef struct Region Region;
 typedef struct Tile Tile;
 
 struct RegionRecord {
-	void* p00;		/* +0x00 */
-	int* p04;		/* +0x04 */
-	int* p08;		/* +0x08 */
-	unsigned short* p0c;	/* +0x0c */
-	unsigned short* p10;	/* +0x10 */
-	int unk14;		/* +0x14 */
-	int unk18;		/* +0x18 */
-	int material;		/* +0x1c */
-	int n20;		/* +0x20 */
-	int n24;		/* +0x24 */
-	int n28;		/* +0x28 */
-	int n2c;		/* +0x2c */
-	int n30;		/* +0x30 */
+	void* p00;           /* +0x00 */
+	int* p04;            /* +0x04 */
+	int* p08;            /* +0x08 */
+	unsigned short* p0c; /* +0x0c */
+	unsigned short* p10; /* +0x10 */
+	int unk14;           /* +0x14 */
+	int unk18;           /* +0x18 */
+	int material;        /* +0x1c */
+	int n20;             /* +0x20 */
+	int n24;             /* +0x24 */
+	int n28;             /* +0x28 */
+	int n2c;             /* +0x2c */
+	int n30;             /* +0x30 */
 };
 
 struct Region {
-	RegionRecord rec[MATERIALS];	/* +0x000 */
-	unsigned char tail[0x54];	/* +0x1a0 */
+	RegionRecord rec[MATERIALS]; /* +0x000 */
+	unsigned char tail[0x54];    /* +0x1a0 */
 };
 
 struct Tile {
-	int W;				/* +0x000 */
-	int H;				/* +0x004 */
+	int W; /* +0x000 */
+	int H; /* +0x004 */
 	unsigned char gap08[0x0c];
-	unsigned char* mat;		/* +0x014 */
+	unsigned char* mat; /* +0x014 */
 	unsigned char gap18[8];
-	float* verts;			/* +0x020 */
-	unsigned char* flags;		/* +0x024 */
+	float* verts;         /* +0x020 */
+	unsigned char* flags; /* +0x024 */
 	unsigned char gap28[8];
-	int slot[MATERIALS];		/* +0x030 */
+	int slot[MATERIALS]; /* +0x030 */
 	unsigned char gap50[0x50];
-	Region region[64];		/* +0x0a0 */
+	Region region[64]; /* +0x0a0 */
 	unsigned char gap7da0[0x28c];
-	float jitter;			/* +0x802c */
-	float vstep;			/* +0x8030 */
+	float jitter; /* +0x802c */
+	float vstep;  /* +0x8030 */
 };
 
 #pragma optimize("y", off)
@@ -124,7 +123,8 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 		for (x = 0; x < t->W - 1; x++) {
 			if (t->mat[y * t->W + x] != t->mat[y1 * t->W + x + 1]) {
 				t->flags[y * t->W + x] |= 0x80;
-			} else if (t->mat[y * t->W + x + 1] != t->mat[y1 * t->W + x]) {
+			}
+			else if (t->mat[y * t->W + x + 1] != t->mat[y1 * t->W + x]) {
 				t->flags[y * t->W + x] &= 0x7f;
 			}
 		}
@@ -197,14 +197,11 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					for (col = t->H * x; col < limitX; col++) {
 						m = count;
 						for (bit = 0; bit < 8; bit++) {
-							if (t->mat[row * t->W + col] == bit ||
-							    t->mat[row * t->W + col + 1] == bit ||
-							    t->mat[(row + 1) * t->W + col] == bit ||
-							    t->mat[(row + 1) * t->W + col + 1] == bit) {
-								if (t->mat[row * t->W + col] != bit ||
-								    t->mat[row * t->W + col + 1] != bit ||
-								    t->mat[(row + 1) * t->W + col] != bit ||
-								    t->mat[(row + 1) * t->W + col + 1] != bit) {
+							if (t->mat[row * t->W + col] == bit || t->mat[row * t->W + col + 1] == bit ||
+								t->mat[(row + 1) * t->W + col] == bit || t->mat[(row + 1) * t->W + col + 1] == bit) {
+								if (t->mat[row * t->W + col] != bit || t->mat[row * t->W + col + 1] != bit ||
+									t->mat[(row + 1) * t->W + col] != bit ||
+									t->mat[(row + 1) * t->W + col + 1] != bit) {
 									n = (row - t->H * y) * t->H + (col - t->H * x);
 									cand[n] |= 0x10;
 									if ((m & 1) == 1) {
@@ -265,7 +262,8 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 				mat = (int*) ((char*) mat + 0x34);
 			}
 			if (count2 < SCORE_LIMIT) {
-				m = v0; mat = (int*) ((char*) t + off + 0xbc);
+				m = v0;
+				mat = (int*) ((char*) t + off + 0xbc);
 				for (; m > 0; m >>= 1) {
 					*mat = (m & 1) == 1 ? 1 : 2;
 					mat = (int*) ((char*) mat + 0x34);
@@ -337,14 +335,13 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					}
 					for (col = t->H * x; col < limitX2; col++) {
 						p = &t->mat[row * t->W + col];
-						if (p[0] == i && p[1] == i &&
-						    t->mat[(row + 1) * t->W + col] == i &&
-						    t->mat[(row + 1) * t->W + col + 1] == i) {
+						if (p[0] == i && p[1] == i && t->mat[(row + 1) * t->W + col] == i &&
+							t->mat[(row + 1) * t->W + col + 1] == i) {
 							map[(row - t->H * y) * t->H + (col - t->H * x)] = 1;
 							count1++;
-						} else if (p[0] == i || p[1] == i ||
-							   t->mat[(row + 1) * t->W + col] == i ||
-							   t->mat[(row + 1) * t->W + col + 1] == i) {
+						}
+						else if (p[0] == i || p[1] == i || t->mat[(row + 1) * t->W + col] == i ||
+								 t->mat[(row + 1) * t->W + col + 1] == i) {
 							map[(row - t->H * y) * t->H + (col - t->H * x)] = 2;
 							count2++;
 						}
@@ -376,20 +373,21 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 						add ecx, ebx
 						rep stosb
 					}
-					for (row = 0; row < t->H; row++) {
+					for (row = 0; row < t->H; row++)
+					{
 						for (col = 0; col < t->H; col++) {
 							p = &map[row * t->H + col];
 							if (p[0] == 1) {
-								if (col < t->H - 1 && row < t->H - 1 &&
-								    p[1] == 1 && map[(row + 1) * t->H + col] == 1) {
+								if (col < t->H - 1 && row < t->H - 1 && p[1] == 1 && map[(row + 1) * t->H + col] == 1) {
 									n -= 3;
-								} else if (col < t->H - 1 && p[1] == 1) {
+								}
+								else if (col < t->H - 1 && p[1] == 1) {
 									n -= 2;
-								} else if (row < t->H - 1 &&
-									   map[(row + 1) * t->H + col] == 1) {
+								}
+								else if (row < t->H - 1 && map[(row + 1) * t->H + col] == 1) {
 									n -= 2;
-								} else if (col < t->H - 1 && row < t->H - 1 &&
-									   map[(row + 1) * t->H + col + 1] == 1) {
+								}
+								else if (col < t->H - 1 && row < t->H - 1 && map[(row + 1) * t->H + col + 1] == 1) {
 									n -= 1;
 								}
 							}
@@ -412,8 +410,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 							v0 = (t->H + 1) * row + col;
 							nextRowVertex = (row + 1) * (t->H + 1) + col;
 							if (idx[v0] == -1) {
-								r->p04[count] = t->H * x +
-									(row + t->H * y) * t->W + col - 0x1000000;
+								r->p04[count] = t->H * x + (row + t->H * y) * t->W + col - 0x1000000;
 								idx[v0] = count;
 								count++;
 								jx = col != 0 ? t->jitter : 0;
@@ -427,12 +424,10 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 								hx = hh * x;
 								hy = hh * y + row;
 								f = (float) rand() * flt_inv_32767 * jy;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] =
-									(hy * t->vstep + f + f) - jy;
+								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] = (hy * t->vstep + f + f) - jy;
 							}
 							if (idx[v0 + 1] == -1) {
-								r->p04[count] = t->H * x +
-									(row + t->H * y) * t->W + col + 1 - 0x1000000;
+								r->p04[count] = t->H * x + (row + t->H * y) * t->W + col + 1 - 0x1000000;
 								idx[v0 + 1] = count;
 								count++;
 								jx = col == t->H - 1 ? 0 : t->jitter;
@@ -446,12 +441,10 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 								hx = hh * x;
 								hy = hh * y + row;
 								f = (float) rand() * flt_inv_32767 * jy;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] =
-									(hy * t->vstep + f + f) - jy;
+								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] = (hy * t->vstep + f + f) - jy;
 							}
 							if (idx[nextRowVertex] == -1) {
-								r->p04[count] = t->H * x +
-									(row + 1 + t->H * y) * t->W + col - 0x1000000;
+								r->p04[count] = t->H * x + (row + 1 + t->H * y) * t->W + col - 0x1000000;
 								idx[nextRowVertex] = count;
 								count++;
 								jx = col != 0 ? t->jitter : 0;
@@ -469,8 +462,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 									(hy * t->vstep + f + f) - jy;
 							}
 							if (idx[nextRowVertex + 1] == -1) {
-								r->p04[count] = t->H * x +
-									(row + 1 + t->H * y) * t->W + col + 1 - 0x1000000;
+								r->p04[count] = t->H * x + (row + 1 + t->H * y) * t->W + col + 1 - 0x1000000;
 								idx[nextRowVertex + 1] = count;
 								count++;
 								jx = col == t->H - 1 ? 0 : t->jitter;
@@ -487,15 +479,15 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 3] =
 									(hy * t->vstep + f + f) - jy;
 							}
-							if ((signed char) t->flags[t->W * (row + t->H * y) +
-										   t->H * x + col] < 0) {
+							if ((signed char) t->flags[t->W * (row + t->H * y) + t->H * x + col] < 0) {
 								out[0] = idx[v0];
 								out[1] = idx[v0 + 1];
 								out[2] = idx[nextRowVertex];
 								out[3] = idx[nextRowVertex];
 								out[4] = idx[v0 + 1];
 								out[5] = idx[nextRowVertex + 1];
-							} else {
+							}
+							else {
 								out[0] = idx[nextRowVertex];
 								out[1] = idx[v0];
 								out[2] = idx[nextRowVertex + 1];
@@ -539,20 +531,21 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 						add ecx, ebx
 						rep stosb
 					}
-					for (row = 0; row < t->H; row++) {
+					for (row = 0; row < t->H; row++)
+					{
 						for (col = 0; col < t->H; col++) {
 							p = &map[row * t->H + col];
 							if (p[0] == 2) {
-								if (col < t->H - 1 && row < t->H - 1 &&
-								    p[1] == 2 && map[(row + 1) * t->H + col] == 2) {
+								if (col < t->H - 1 && row < t->H - 1 && p[1] == 2 && map[(row + 1) * t->H + col] == 2) {
 									nn -= 3;
-								} else if (col < t->H - 1 && p[1] == 2) {
+								}
+								else if (col < t->H - 1 && p[1] == 2) {
 									nn -= 2;
-								} else if (row < t->H - 1 &&
-									   map[(row + 1) * t->H + col] == 2) {
+								}
+								else if (row < t->H - 1 && map[(row + 1) * t->H + col] == 2) {
 									nn -= 2;
-								} else if (col < t->H - 1 && row < t->H - 1 &&
-									   map[(row + 1) * t->H + col + 1] == 2) {
+								}
+								else if (col < t->H - 1 && row < t->H - 1 && map[(row + 1) * t->H + col + 1] == 2) {
 									nn -= 1;
 								}
 							}
@@ -578,8 +571,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 							nextRowVertex = (row + 1) * (t->H + 1) + col;
 							if (idx[v0] == -1) {
 								r->p08[count] =
-									(t->mat[(row + t->H * y) * t->W + t->H * x + col] == i ?
-									 0xFF000000 : 0) +
+									(t->mat[(row + t->H * y) * t->W + t->H * x + col] == i ? 0xFF000000 : 0) +
 									(row + t->H * y) * t->W + t->H * x + col;
 								idx[v0] = count;
 								count++;
@@ -594,13 +586,11 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 								hx = hh * x;
 								hy = hh * y + row;
 								f = (float) rand() * flt_inv_32767 * jy2;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] =
-									(hy * t->vstep + f + f) - jy2;
+								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] = (hy * t->vstep + f + f) - jy2;
 							}
 							if (idx[v0 + 1] == -1) {
 								r->p08[count] =
-									(t->mat[(row + t->H * y) * t->W + t->H * x + col + 1] == i ?
-									 0xFF000000 : 0) +
+									(t->mat[(row + t->H * y) * t->W + t->H * x + col + 1] == i ? 0xFF000000 : 0) +
 									(row + t->H * y) * t->W + t->H * x + col + 1;
 								idx[v0 + 1] = count;
 								count++;
@@ -615,13 +605,11 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 								hx = hh * x;
 								hy = hh * y + row;
 								f = (float) rand() * flt_inv_32767 * jy2;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] =
-									(hy * t->vstep + f + f) - jy2;
+								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] = (hy * t->vstep + f + f) - jy2;
 							}
 							if (idx[nextRowVertex] == -1) {
 								r->p08[count] =
-									(t->mat[(row + 1 + t->H * y) * t->W + t->H * x + col] == i ?
-									 0xFF000000 : 0) +
+									(t->mat[(row + 1 + t->H * y) * t->W + t->H * x + col] == i ? 0xFF000000 : 0) +
 									(row + 1 + t->H * y) * t->W + t->H * x + col;
 								idx[nextRowVertex] = count;
 								count++;
@@ -641,8 +629,7 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 							}
 							if (idx[nextRowVertex + 1] == -1) {
 								r->p08[count] =
-									(t->mat[(row + 1 + t->H * y) * t->W + t->H * x + col + 1] == i ?
-									 0xFF000000 : 0) +
+									(t->mat[(row + 1 + t->H * y) * t->W + t->H * x + col + 1] == i ? 0xFF000000 : 0) +
 									(row + 1 + t->H * y) * t->W + t->H * x + col + 1;
 								idx[nextRowVertex + 1] = count;
 								count++;
@@ -670,15 +657,15 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 								}
 							}
 							p00 += 2;
-							if ((signed char) t->flags[t->W * (row + t->H * y) +
-										   t->H * x + col] < 0) {
+							if ((signed char) t->flags[t->W * (row + t->H * y) + t->H * x + col] < 0) {
 								out[0] = idx[v0];
 								out[1] = idx[v0 + 1];
 								out[2] = idx[nextRowVertex];
 								out[3] = idx[nextRowVertex];
 								out[4] = idx[v0 + 1];
 								out[5] = idx[nextRowVertex + 1];
-							} else {
+							}
+							else {
 								out[0] = idx[nextRowVertex];
 								out[1] = idx[v0];
 								out[2] = idx[nextRowVertex + 1];

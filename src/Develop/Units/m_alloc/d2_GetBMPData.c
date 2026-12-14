@@ -1,8 +1,9 @@
-#include <windows.h>
-#include <string.h>
-#include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdlib.h>
+#include <string.h>
+#include <windows.h>
 extern char str_gfx_tGetBMPData[16];
 
 /* ADDRESS: GOLDTL 0x004754b0 */

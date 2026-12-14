@@ -3,8 +3,8 @@
 
 #include "../../game_common.h"
 #include "../../game_structs.h"
-#include "client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "client_queued_packet.h"
 
 /* Common command module declarations */
 extern int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
@@ -43,8 +43,8 @@ extern int g_game_speed_value;
 int cm_AreQueuedCommandsDone(void);
 void cm_BeginCommandSync(void);
 void cm_BeginSecondaryPacketDelta(int* p);
-extern char * cm_CommandQueueFreeHead;
-extern char * cm_CommandQueueHead;
+extern char* cm_CommandQueueFreeHead;
+extern char* cm_CommandQueueHead;
 extern unsigned int cm_CommandSyncEnd;
 extern unsigned int cm_CommandSyncStart;
 int cm_CountOccupiedBuildingStats(char* building);
@@ -63,7 +63,7 @@ extern char cm_LastBuildingId[];
 extern int cm_LastCrimeId;
 extern int cm_LastEntityId;
 extern char cm_LastObjectId[];
-extern char * cm_LoadBuf;
+extern char* cm_LoadBuf;
 extern unsigned int cm_LoadBufOffset;
 extern unsigned char cm_RawPacketPayloadBuf[1024];
 int cm_RecvSceneInitPacket(void);
@@ -128,7 +128,7 @@ int cm_StageRawPacketPayload(unsigned short n, void* src);
 int cm_StartUseTrank(int a1, int a2, int a3, unsigned char* a4);
 void cm_SubtractCrimeGrid(int key, unsigned char kind);
 int cm_TestCommandResult(int cmd, int dummy, char* result);
-extern int * cut_ActiveCutscene;
+extern int* cut_ActiveCutscene;
 extern int cut_NextCutsceneId;
 void lb_AppendChatLog(int a, int b, char* s);
 int lb_RequestToggleReady(int a1);

@@ -1,11 +1,12 @@
-#include <stdio.h>
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
-#include "Develop/Units/net/net.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/net/net.h"
+
+#include <stdio.h>
+#include <string.h>
 extern char str_Effekte_geb_upgrade_esc[24];
 extern char str_sgebaeude_s_c_ogr[22];
 extern void* vfs_RootDir;
@@ -13,8 +14,11 @@ extern unsigned char d3_CurrentSeason;
 extern float d3_UnitAxisVectors[3];
 extern char str_sgebaeude_s_ogr[19];
 typedef struct {
- unsigned char kind; char name; char unknown002[0x245];
- unsigned char level, max_level; char unknown249[4];
+	unsigned char kind;
+	char name;
+	char unknown002[0x245];
+	unsigned char level, max_level;
+	char unknown249[4];
 } BUILDING_UPGRADE_PROTO;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
@@ -65,32 +69,36 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	if (upgradeBuilding == 0) {
 		return 1;
 	}
-	rec = &((BUILDING_UPGRADE_PROTO*)lpGebaeudePROT)[upgradeBuilding->type.u8];
+	rec = &((BUILDING_UPGRADE_PROTO*) lpGebaeudePROT)[upgradeBuilding->type.u8];
 	if (rec->level >= rec->max_level) {
 		ReportClientMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
 	}
 	upgradeBuilding->type.u8 = (upgradeBuilding->type.u8 + 1);
-	upgradeBuilding->f_5c.u8 = ((100 - (int) (signed char) upgradeBuilding->f_5c.u8) / 2 + (signed char) upgradeBuilding->f_5c.u8);
-	gm_SetBuildingWorkerLimits((unsigned char *) upgradeBuilding);
-	gm_InitBuildingStartingGoods((unsigned char *) upgradeBuilding);
+	upgradeBuilding->f_5c.u8 =
+		((100 - (int) (signed char) upgradeBuilding->f_5c.u8) / 2 + (signed char) upgradeBuilding->f_5c.u8);
+	gm_SetBuildingWorkerLimits((unsigned char*) upgradeBuilding);
+	gm_InitBuildingStartingGoods((unsigned char*) upgradeBuilding);
 	if (rec->kind == 0x1d) {
-		gv_UpgradeField((unsigned char *) upgradeBuilding);
+		gv_UpgradeField((unsigned char*) upgradeBuilding);
 	}
-	*(int*)name = str_gb_prefix;
-	strcat(name, &((BUILDING_UPGRADE_PROTO*)lpGebaeudePROT)[upgradeBuilding->type.u8].name);
+	*(int*) name = str_gb_prefix;
+	strcat(name, &((BUILDING_UPGRADE_PROTO*) lpGebaeudePROT)[upgradeBuilding->type.u8].name);
 	_strupr(name + 2);
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {
 			if (*(gm_EntitySlotTable + 9 + (upgradeBuilding->slot_index.u16) * 0x21c) == 1) {
 				sprintf(path, "%sgebaeude/*%s_A.ogr", d3_GroupsPath, name);
-			} else {
+			}
+			else {
 				sprintf(path, "%sgebaeude/*%s_B.ogr", d3_GroupsPath, name);
 			}
-		} else if (i != 0) {
-			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, name, (int)(char)(i + '@'));
-		} else {
+		}
+		else if (i != 0) {
+			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, name, (int) (char) (i + '@'));
+		}
+		else {
 			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, name);
 		}
 		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, tmp) != 0) {
@@ -110,7 +118,8 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
 		ReportClientMessage(name);
 		goto restore;
-	} else {
+	}
+	else {
 		float radius;
 
 		d3_TransformDirection((char*) upgradeBuilding->f_61.s32, d3_UnitAxisVectors, direction);
@@ -125,12 +134,12 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			d3_RemoveSubTreeFromCellTree(upgradeBuilding->f_61.s32, d3_SceneCellTree);
 		}
 		d3_DestroyObject(upgradeBuilding->f_61.s32);
-		if (*(int*) (obj + 0x1ec) != 0 && d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
+		if (*(int*) (obj + 0x1ec) != 0 &&
+			d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
 			h = (int) evt_LoadGfxScript((int) str_Effekte_geb_upgrade_esc);
 			if (h != 0) {
-				evt_CallScriptFunction((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
-				             (int)radius, res, obj);
+				evt_CallScriptFunction((char*) h, 6, (int) vec[0], (int) vec[1], (int) vec[2], (int) radius, res, obj);
 				*(int*) (h + 0x104) = 0;
 			}
 		}
@@ -141,14 +150,33 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			float f;
 
 			res = gm_GetSeason((char*) &gm_CurrentYear);
-			if (res == 1) d3_CurrentSeason = res;
-			else if (res == 0) d3_CurrentSeason = res;
-			else if (res == 2) d3_CurrentSeason = res;
-			else if (res == 3) d3_CurrentSeason = res;
+			if (res == 1) {
+				d3_CurrentSeason = res;
+			}
+			else if (res == 0) {
+				d3_CurrentSeason = res;
+			}
+			else if (res == 2) {
+				d3_CurrentSeason = res;
+			}
+			else if (res == 3) {
+				d3_CurrentSeason = res;
+			}
 			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
-			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (*) (char*)) d3_ReparentFackelLights);
+			d3_TraverseSceneObjects(
+				(char*) d3_ActiveScene,
+				(char*) upgradeBuilding->f_61.s32,
+				0x2c0,
+				(void (*)(char*)) d3_ReparentFackelLights
+			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
-			d3_VisitSceneObjects(d3_ActiveScene, upgradeBuilding->f_61.s32, 0x21e, (void*) d3_InterpolateObjectSlotCallback, &f);
+			d3_VisitSceneObjects(
+				d3_ActiveScene,
+				upgradeBuilding->f_61.s32,
+				0x21e,
+				(void*) d3_InterpolateObjectSlotCallback,
+				&f
+			);
 			if (upgradeBuilding->f_95 != -1) {
 				obj = (int) evt_FindScriptById(upgradeBuilding->f_95);
 				if (obj != 0) {
