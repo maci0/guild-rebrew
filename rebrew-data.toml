@@ -1627,9 +1627,9 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T14:19:40+00:00"
+updated_at = "2026-12-14T06:59:16+00:00"
 storage_kind = "object"
-backing = "cm_GameSpeedIndex"
+backing = ""
 size = 4
 
 ["GOLD.0x0060bd64".verification]
@@ -15210,9 +15210,9 @@ kind = "DATA"
 type = "unsigned char[7812]"
 size = 7812
 section = ".data"
-status = "EXACT"
 updated_by = "data"
-updated_at = "2026-10-06T08:54:56+00:00"
+updated_at = "2026-12-14T06:56:13+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1002a1cc".verification]
 status = "EXACT"
@@ -15230,9 +15230,9 @@ kind = "GLOBAL"
 type = "unsigned char[928]"
 size = 928
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-30T05:24:42+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:56:13+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1002c050".verification]
 status = "EXACT"
@@ -15250,9 +15250,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
 updated_by = "data"
-updated_at = "2026-10-06T08:54:56+00:00"
+updated_at = "2026-12-14T06:56:13+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1002c3f0".verification]
 status = "EXACT"
@@ -15270,9 +15270,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:56:13+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1002c3f4".verification]
 status = "EXACT"
@@ -15310,9 +15310,9 @@ kind = "GLOBAL"
 type = "dispatch_fn[]"
 size = 424
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-14T12:33:31+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T06:56:13+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1002c5a0".verification]
 status = "EXACT"
@@ -30986,9 +30986,9 @@ name = "cm_GameSpeedSetting"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T14:18:50+00:00"
+updated_at = "2026-12-14T06:58:12+00:00"
 storage_kind = "object"
-backing = "cm_GameSpeedIndex"
+backing = ""
 size = 4
 
 ["GOLDTL.0x0068a9d0"]
@@ -35500,9 +35500,9 @@ name = "cm_GameSpeedSetting"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-11T14:20:20+00:00"
+updated_at = "2026-12-14T06:58:51+00:00"
 storage_kind = "object"
-backing = "cm_GameSpeedIndex"
+backing = ""
 size = 4
 
 ["GOLDDE.0x0071d108"]
