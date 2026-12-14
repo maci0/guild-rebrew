@@ -4,6 +4,7 @@
 extern HP_PROD_ENTRY* hp_ProdEntryList;
 
 
+/* ADDRESS: GOLD 0x005a8600 */
 /* ADDRESS: GOLDTL 0x005b1a80 */
 /* ADDRESS: GOLDDE 0x00596480 */
 HP_PROD_ENTRY* hp_FindProdSettingNode(int key)

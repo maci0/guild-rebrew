@@ -5,6 +5,7 @@ extern unsigned int d3s_ShadowCacheSlotSize;
 
 void* m_alloc(int, void*);
 
+/* ADDRESS: GOLDTL 0x00456530 */
 /* ADDRESS: GOLDDE 0x0044bcf0 */
 void d3s_AllocCache(int count, int maxAge)
 {

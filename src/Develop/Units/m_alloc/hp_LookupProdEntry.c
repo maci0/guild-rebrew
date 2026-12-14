@@ -11,6 +11,8 @@ extern HP_PROD_LOOKUP_ENTRY hp_SpecialProdEntries[];
 #include "Develop/client_types.h"
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
+/* ADDRESS: GOLD 0x005a8620 */
+/* ADDRESS: GOLDTL 0x005b1aa0 */
 /* ADDRESS: GOLDDE 0x005964a0 */
 HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char* c)
 {

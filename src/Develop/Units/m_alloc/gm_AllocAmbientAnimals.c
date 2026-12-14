@@ -4,6 +4,7 @@ extern int gm_ActiveAmbientAnimalCount;
 
 void* m_alloc(int, void*);
 
+/* ADDRESS: GOLDTL 0x004bbd20 */
 /* ADDRESS: GOLDDE 0x004a9c70 */
 void gm_AllocAmbientAnimals(void)
 {

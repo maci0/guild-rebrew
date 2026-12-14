@@ -4,6 +4,7 @@ extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(void*, int, char*);
 
+/* ADDRESS: GOLDTL 0x004101d0 */
 /* ADDRESS: GOLDDE 0x0040efd0 */
 int evt_SetEmitterSize(char** a1, int* a2, int* a3, int* a4)
 {

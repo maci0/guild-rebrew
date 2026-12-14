@@ -5,6 +5,7 @@ extern char str_TriggerEmitter_invalid_handle[];
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(void*, int, char*);
 
+/* ADDRESS: GOLD 0x0040f8a0 */
 int d3_TriggerEmitter(char** objectRef)
 {
 	char* p;
