@@ -3,8 +3,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int cm_ResolveSpecialEntityId(void*, int);
 
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
-int gm_RemoveObjectByType(char*, int);
 
 /* ADDRESS: GOLD 0x004c7d80 */
 /* ADDRESS: GOLDTL 0x004c8920 */
@@ -28,7 +28,7 @@ int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
 	if (e->f_e != 1) {
 		return 1;
 	}
-	gm_RemoveObjectByType((char*) &f->children, request->f_14);
+	gm_RemoveObjectByType((void**) &f->children, request->f_14);
 	if (result != 0) {
 		*result = 1;
 	}

@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 
@@ -12,7 +12,7 @@ int cm_ExStopEntityScript(char* request, char* response)
 	char* q;
 	int v;
 
-	entity = gm_LookupEntityRecordById(*(int*) (request + 0x10));
+	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (request + 0x10));
 	if (entity == 0) {
 		return 1;
 	}

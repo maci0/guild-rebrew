@@ -6,7 +6,7 @@ typedef struct {
 	unsigned char f7 : 1;
 } H_4106b0;
 
-int m_is_tracked(int);
+#include "Develop/Units/m_alloc/m_alloc_checks.h"
 int evt_LogScriptError(void *, int, int);
 
 /* ADDRESS: GOLDTL 0x004106b0 */
@@ -17,7 +17,7 @@ int SetEmitterIsTrigger(int *o, unsigned char *p)
 	int *g;
 
 	h = (H_4106b0 *) o[0];
-	if (m_is_tracked((int) h) == 0) {
+	if (m_is_tracked(h) == 0) {
 		g = (int *) evt_CurrentScript;
 		evt_LogScriptError(g, *(int *) ((char *) g + 0x118), (int) &str_SetEmitterIsTrigger_invalid_handle);
 		return 0;

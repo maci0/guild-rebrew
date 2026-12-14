@@ -2,10 +2,7 @@
 
 #include <string.h>
 
-int gm_ResolveEntityById(void**, void**, void**, int);
-COMMAND_PACKET_DELTA cm_AttributePacketData;
-unsigned int cm_AttributePacketBytes;
-char* cm_PacketDeltaBase;
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 
 /* ADDRESS: GOLD 0x004c3ba0 */
 /* ADDRESS: GOLDTL 0x004c4510 */

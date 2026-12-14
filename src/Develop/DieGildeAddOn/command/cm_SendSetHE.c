@@ -27,5 +27,5 @@ int cm_SendSetHE(char mode, unsigned char* e)
 	buf[0x3e] = mode;
 	strcpy(buf + 0x3f, he_ActionNames[*e]);
 	cm_StageRawPacketPayload(0xa0, e + 0xac);
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

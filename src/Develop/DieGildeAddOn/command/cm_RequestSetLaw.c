@@ -1,4 +1,4 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 #pragma pack(push, 1)
 
@@ -20,5 +20,5 @@ void cm_RequestSetLaw(SET_LAW_BODY* body)
 
 	buf[0] = 0x46;
 	*(SET_LAW_BODY*) (buf + 0x10) = *body;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

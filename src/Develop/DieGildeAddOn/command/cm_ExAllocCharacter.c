@@ -17,13 +17,10 @@ extern int gm_NextEntityId;
 extern int cm_LastEntityId;
 extern unsigned int(__stdcall* imp_timeGetTime)(void);
 
-void srv_SeedRandom(int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 int cm_ResolveSpecialEntityId(unsigned char*, int);
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 unsigned short gm_AllocClientSpieler(int, int, int, int, int, int, int, int);
-OBJECT_INSTANCE* gm_FindRecordById(int);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
-char* gm_AllocObjekt(int, int, int);
 void ch_UpdateHeldObjectAttachment(struct ALLOC_CHAR_RECORD*);
 
 /* ADDRESS: GOLD 0x004cba10 */
@@ -52,7 +49,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 	}
 	else {
 		*(int*) (request + 0x17) = cm_ResolveSpecialEntityId(request, *(int*) (request + 0x17));
-		e = gm_StartFilteredEntitySearch(1, 1, *(int*) (request + 0x17));
+		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (request + 0x17));
 		if (e == 0) {
 			return 1;
 		}
@@ -61,7 +58,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 	if (id == 0xffff) {
 		return 1;
 	}
-	if (*(int*) (request + 0x1b) != -1 && (r = gm_FindRecordById(*(int*) (request + 0x1b))) != 0) {
+	if (*(int*) (request + 0x1b) != -1 && (r = (OBJECT_INSTANCE*) gm_FindRecordById(*(int*) (request + 0x1b))) != 0) {
 		init_SpawnBuildingCharacter(
 			(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
 			e->entity_id.s32,

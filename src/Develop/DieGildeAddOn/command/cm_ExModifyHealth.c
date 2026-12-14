@@ -3,7 +3,7 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
-ENTITY_SLOT* gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 
 /* ADDRESS: GOLD 0x004ccaa0 */
 /* ADDRESS: GOLDTL 0x004cd620 */
@@ -13,7 +13,7 @@ int cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 	ENTITY_SLOT* e;
 	int v;
 
-	e = gm_LookupEntityRecordById(cmd->f_10);
+	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(cmd->f_10);
 	if (result != 0) {
 		result[0] = 2;
 		result[1] = 0;

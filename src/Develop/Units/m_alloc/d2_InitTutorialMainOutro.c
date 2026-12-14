@@ -4,8 +4,8 @@
 extern char str_FTInitMainOutro[];
 extern char str_TUTORIAL_MAIN_OUTRO[];
 
-int* m_alloc(int size, char* tag);
-void d2_FreeTutorialNodes(int);
+#include "Develop/Units/m_alloc/m_alloc.h"
+void d2_FreeTutorialNodes(char* node);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x0057ba10 */
@@ -17,7 +17,7 @@ int* d2_InitTutorialMainOutro(void)
 	char* fdest;
 	int flen;
 
-	p = m_alloc(0x74, str_FTInitMainOutro);
+	p = (int*) m_alloc(0x74, str_FTInitMainOutro);
 	fdest = (char*) p;
 	if (p == 0) {
 		d2_FreeTutorialNodes(0);

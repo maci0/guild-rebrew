@@ -33,7 +33,7 @@ struct link_403ce0 {
 	int next;
 };
 
-struct link_403ce0* m_alloc(int size, const char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void d3_SetNodePosition(struct node_403ce0*, float*);
 void d3_SetObjectRotation(struct node_403ce0*, char*);
 
@@ -51,7 +51,7 @@ void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 	char* n;
 	float pos[4];
 
-	link = m_alloc(0x18, "ch:ch_AttachTransport");
+	link = (struct link_403ce0*) m_alloc(0x18, "ch:ch_AttachTransport");
 	n = *(char**) (obj + 0x34);
 	pos[0] = (*(float*) (n + 0x19c) + *(float*) (n + 0x18c)) * flt_0_0 - *(float*) (n + 0x1ac) * 70.0f + *(float*) (n + 0x1bc);
 	pos[1] = (*(float*) (n + 0x1a0) + *(float*) (n + 0x190)) * flt_0_0 - *(float*) (n + 0x1b0) * 70.0f + *(float*) (n + 0x1c0);
