@@ -14,11 +14,12 @@ int ch_AllocMap(int a)
 #else
 /* ADDRESS: GOLDTL 0x00408220 */
 /* ADDRESS: GOLDDE 0x004073c0 */
-void ch_AllocMap(int a1)
+int ch_AllocMap(int a1)
 {
 	void* p;
 
 	p = m_alloc(0x14, "ch_map");
 	*(int*) ((char*) p + 0x10) = a1;
+	return (int) p;
 }
 #endif

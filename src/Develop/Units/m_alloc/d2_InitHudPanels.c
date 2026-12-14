@@ -41,7 +41,7 @@ extern int d3_ScreenHeight;
 extern int d2_HudRightBarSurface;
 extern int d2_HudBottomRightSurface;
 extern int d2_HudTopBarSurface;
-extern int d2_HudTopBarXOffsets[];
+extern int d2_HudTopBarXOffsets[3];
 extern int d2_GroundplanElements[15];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_d2_GroundplanSurface;
@@ -75,7 +75,7 @@ void d2_InitHudPanels(char* name)
 	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = d2_CreateWindow(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
-	data = d2_LoadObj(name, 0);
+	data = d2_LoadObj((int) name, 0);
 	n = sizeof(desc);
 	p = &desc;
 	/*

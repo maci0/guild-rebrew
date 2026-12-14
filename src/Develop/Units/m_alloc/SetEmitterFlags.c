@@ -7,8 +7,8 @@ typedef struct {
 	unsigned char g0 : 1;
 } Bits;
 
-extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
+extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDTL 0x004104e0 */
