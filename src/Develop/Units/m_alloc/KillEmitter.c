@@ -5,6 +5,7 @@ extern char* evt_CurrentScript;
 int d3_FreeMeshObject(int);
 void evt_LogScriptError(void*, int, char*);
 
+/* ADDRESS: GOLDTL 0x0040ffd0 */
 /* ADDRESS: GOLDDE 0x0040edd0 */
 int KillEmitter(int* allocation)
 {

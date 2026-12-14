@@ -6,6 +6,8 @@
 #pragma intrinsic(memcpy, memset)
 
 
+/* ADDRESS: GOLD 0x004c4a20 */
+/* ADDRESS: GOLDTL 0x004c53e0 */
 /* ADDRESS: GOLDDE 0x004b2da0 */
 void cm_SendChangeDesire(void)
 {

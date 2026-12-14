@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
+/* ADDRESS: GOLD 0x004c3630 */
 /* ADDRESS: GOLDTL 0x004c3fa0 */
 /* ADDRESS: GOLDDE 0x004b19b0 */
 int cm_RecvSceneInitPacket(void)

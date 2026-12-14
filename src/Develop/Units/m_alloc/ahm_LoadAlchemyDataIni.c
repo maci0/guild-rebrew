@@ -35,6 +35,7 @@ extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 int ahm_FindObjektByObName(char* text);
 
+/* ADDRESS: GOLD 0x004eb4c0 */
 /* ADDRESS: GOLDTL 0x004ed240 */
 /* ADDRESS: GOLDDE 0x004d9690 */
 int ahm_LoadAlchemyDataIni(void)
