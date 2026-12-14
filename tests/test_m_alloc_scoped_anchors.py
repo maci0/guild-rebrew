@@ -244,3 +244,14 @@ def test_scoped_m_alloc_definitions_stack_edition_anchors() -> None:
         for func, editions in funcs.items():
             expected = [f"/* ADDRESS: {mod} {va} */" for mod, va in editions]
             assert _stack_lines(text, func) == expected, (name, func)
+
+
+def test_scoped_library_imports_use_sdk_declarations() -> None:
+    init = (M_ALLOC / "main_InitRuntime.c").read_text(encoding="latin-1")
+    assert "#include <windows.h>" in init
+    assert "__declspec(dllimport) int __stdcall CreateDirectoryA" not in init
+    assert "typedef void* HWND;" not in init
+
+    dig = (M_ALLOC / "msx_OpenDigOutput.c").read_text(encoding="latin-1")
+    assert "AIL_waveOutOpen" in dig
+    assert "AIL_get_preference" in dig

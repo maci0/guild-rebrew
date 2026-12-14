@@ -1,13 +1,10 @@
 #include <stdio.h>
+#include <windows.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef void* HWND;
 
 extern HWND main_GameWindow;
 extern char main_GfxPath[260];
 
-
-/* sprintf declared by <stdio.h> above */
-__declspec(dllimport) int __stdcall CreateDirectoryA(const char*, void*);
 void InitializeLogAndErrorHandler(void*, void*, int, int);
 void m_init(int);
 int tr_AllocTraceBuffer(unsigned short count);
