@@ -7,34 +7,34 @@ typedef struct {
 	unsigned char flag6 : 1;
 	unsigned char flag7 : 1;
 	unsigned char flag8 : 1;
-} EMITTER_FLAGS;
+} EVT_EMITTER_FLAGS;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLD 0x0040f5d0 */
 int evt_SetEmitterFlags(
-	char** a,
-	int* s,
-	unsigned char* k,
-	unsigned char* b5,
-	unsigned char* b6,
-	unsigned char* b7,
-	unsigned char* c0
+	char** objectRef,
+	int* scale,
+	unsigned char* kind,
+	unsigned char* flag5,
+	unsigned char* flag6,
+	unsigned char* flag7,
+	unsigned char* flag8
 )
 {
-	char* e;
+	char* allocation;
 
-	e = *a;
-	if (!m_is_tracked(e)) {
+	allocation = *objectRef;
+	if (!m_is_tracked(allocation)) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	*(float*) (e + 0xac) = *s * 0.01f;
-	((EMITTER_FLAGS*) (e + 0xcc))->kind = *k;
-	((EMITTER_FLAGS*) (e + 0xcc))->flag5 = *b5;
-	((EMITTER_FLAGS*) (e + 0xcc))->flag6 = *b6;
-	((EMITTER_FLAGS*) (e + 0xcc))->flag7 = *b7;
-	((EMITTER_FLAGS*) (e + 0xcc))->flag8 = *c0;
+	*(float*) (allocation + 0xac) = *scale * 0.01f;
+	((EVT_EMITTER_FLAGS*) (allocation + 0xcc))->kind = *kind;
+	((EVT_EMITTER_FLAGS*) (allocation + 0xcc))->flag5 = *flag5;
+	((EVT_EMITTER_FLAGS*) (allocation + 0xcc))->flag6 = *flag6;
+	((EVT_EMITTER_FLAGS*) (allocation + 0xcc))->flag7 = *flag7;
+	((EVT_EMITTER_FLAGS*) (allocation + 0xcc))->flag8 = *flag8;
 	return 0;
 }

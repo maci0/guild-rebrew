@@ -22,7 +22,7 @@ RT_POINT_NODE* rt_AllocRoutePoint(RT_POINT_NODE* head)
 	int n;
 	RT_POINT_NODE* last;
 	RT_POINT_NODE* p;
-	RT_POINT_NODE* q;
+	RT_POINT_NODE* point;
 
 	n = 0;
 	last = 0;
@@ -33,12 +33,12 @@ RT_POINT_NODE* rt_AllocRoutePoint(RT_POINT_NODE* head)
 	if (head != 0 && n >= 8) {
 		return 0;
 	}
-	q = m_alloc(0x40, str_rt_point);
-	memset(q, 0, sizeof(*q));
+	point = m_alloc(0x40, str_rt_point);
+	memset(point, 0, sizeof(*point));
 	if (last != 0) {
-		last->next = q;
+		last->next = point;
 	}
-	q->prev = last;
-	q->f4 = -1;
-	return q;
+	point->prev = last;
+	point->f4 = -1;
+	return point;
 }

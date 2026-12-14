@@ -1,12 +1,12 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef struct TRACKED_VOICE_NODE TRACKED_VOICE_NODE;
-struct TRACKED_VOICE_NODE {
-	char** f0;
-	int f4;
-	int f8;
-	TRACKED_VOICE_NODE* next;
+typedef struct D3SND_VOICE_NODE D3SND_VOICE_NODE;
+struct D3SND_VOICE_NODE {
+	char** voice;
+	unsigned int delay;
+	int started;
+	D3SND_VOICE_NODE* next;
 };
 /* SIZE 0x10 */
 
@@ -17,16 +17,16 @@ struct TRACKED_VOICE_NODE {
 /* ADDRESS: GOLDDE 0x004ae530 */
 void d3snd_StopTrackedVoices(void)
 {
-	TRACKED_VOICE_NODE* next;
+	D3SND_VOICE_NODE* next;
 
 	if (d3snd_FanfareActive != 0) {
 		d3snd_FanfareActive = 0;
 		msx_FadeMasterVolumeIfTrackActive(1.0f, 2000);
 	}
-	while ((*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead) != 0) {
-		next = (*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->next;
-		d3snd_SetVoiceFlag0x10((int*) (*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->f0, 0);
-		m_FreeTracked((*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead));
-		(*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = next;
+	while ((*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead) != 0) {
+		next = (*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->next;
+		d3snd_SetVoiceFlag0x10((int*) (*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->voice, 0);
+		m_FreeTracked((*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead));
+		(*(D3SND_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = next;
 	}
 }

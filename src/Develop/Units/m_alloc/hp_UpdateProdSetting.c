@@ -2,13 +2,13 @@ typedef struct {
 	unsigned int id;
 	unsigned char pct;
 	char pad[3];
-} Share;
+} HP_PROD_SHARE;
 /* SIZE 0x8 */
 
 typedef struct {
 	char pad0[0xc];
-	Share e[7];
-} Owner;
+	HP_PROD_SHARE e[7];
+} HP_PROD_SETTING;
 /* SIZE 0x44 */
 
 unsigned char* hp_LookupProdEntry(char*);
@@ -16,7 +16,7 @@ unsigned char* hp_LookupProdEntry(char*);
 /* ADDRESS: GOLD 0x005a8500 */
 /* ADDRESS: GOLDTL 0x005b1980 */
 /* ADDRESS: GOLDDE 0x00596380 */
-void hp_UpdateProdSetting(int building, Owner* setting)
+void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 {
 	unsigned char* prod_entry;
 	unsigned short* prod_ids;

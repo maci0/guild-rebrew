@@ -3,46 +3,46 @@
 #include <string.h>
 
 /* SIZE 0x84 */
-typedef struct Event {
+typedef struct D3E_SCENE_EVENT {
 	int id;
 	char name[0x80];
-} Event;
+} D3E_SCENE_EVENT;
 
 extern char str_d3e_RegisterSceneEvent_eventtable[35];
 
 /* ADDRESS: GOLD 0x0043e820 */
 /* ADDRESS: GOLDTL 0x0043b660 */
 /* ADDRESS: GOLDDE 0x00434410 */
-char d3e_RegisterSceneEvent(char* o, int idx, int id, char* name)
+char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name)
 {
-	Event* e;
+	D3E_SCENE_EVENT* e;
 	int i;
 
-	if (o == 0) {
+	if (scene == 0) {
 		return 0;
 	}
 	if (idx != 0) {
 		if (id != 0) {
-			if (*(Event**) (o + 0x3c8) == 0) {
-				*(Event**) (o + 0x3c8) = m_alloc(0x39c, str_d3e_RegisterSceneEvent_eventtable);
+			if (*(D3E_SCENE_EVENT**) (scene + 0x3c8) == 0) {
+				*(D3E_SCENE_EVENT**) (scene + 0x3c8) = m_alloc(0x39c, str_d3e_RegisterSceneEvent_eventtable);
 			}
-			(*(Event**) (o + 0x3c8))[idx].name[0x7f] = 0;
-			strncpy((*(Event**) (o + 0x3c8))[idx].name, name, 0x7f);
-			(*(Event**) (o + 0x3c8))[idx].id = id;
+			(*(D3E_SCENE_EVENT**) (scene + 0x3c8))[idx].name[0x7f] = 0;
+			strncpy((*(D3E_SCENE_EVENT**) (scene + 0x3c8))[idx].name, name, 0x7f);
+			(*(D3E_SCENE_EVENT**) (scene + 0x3c8))[idx].id = id;
 			return 1;
 		}
-		if (*(Event**) (o + 0x3c8) != 0) {
-			e = &(*(Event**) (o + 0x3c8))[idx];
+		if (*(D3E_SCENE_EVENT**) (scene + 0x3c8) != 0) {
+			e = &(*(D3E_SCENE_EVENT**) (scene + 0x3c8))[idx];
 			if (e->id != 0) {
 				e->id = 0;
 				for (i = 0; i < 7; i++) {
-					if ((*(Event**) (o + 0x3c8))[i].id != 0) {
+					if ((*(D3E_SCENE_EVENT**) (scene + 0x3c8))[i].id != 0) {
 						break;
 					}
 				}
 				if (i == 7) {
-					m_FreeTracked(*(Event**) (o + 0x3c8));
-					*(Event**) (o + 0x3c8) = 0;
+					m_FreeTracked(*(D3E_SCENE_EVENT**) (scene + 0x3c8));
+					*(D3E_SCENE_EVENT**) (scene + 0x3c8) = 0;
 				}
 			}
 		}

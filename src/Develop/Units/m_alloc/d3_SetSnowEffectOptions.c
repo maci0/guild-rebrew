@@ -16,7 +16,7 @@ typedef struct {
 	float drift_a;
 	float drift_b;
 	char pad18[0x28 - 0x18];
-} Flake;
+} D3_SNOW_FLAKE;
 
 /* SIZE 0x70 */
 typedef struct {
@@ -34,7 +34,7 @@ typedef struct {
 	int f2c;
 	int f30;
 	int f34;
-	Flake* flakes;
+	D3_SNOW_FLAKE* flakes;
 	int f3c;
 	int f40;
 	int f44;
@@ -48,7 +48,7 @@ typedef struct {
 	int f64;
 	int f68;
 	int f6c;
-} Snow;
+} D3_SNOW_EFFECT;
 
 extern float flt_inv_65534;
 extern float flt_0_01_over_32767;
@@ -56,10 +56,10 @@ extern float flt_0_025;
 extern float flt_2500_0;
 /* ADDRESS: GOLDTL 0x00416300 */
 /* ADDRESS: GOLDDE 0x00414700 */
-void d3_SetSnowEffectOptions(Snow* r, int n, ...)
+void d3_SetSnowEffectOptions(D3_SNOW_EFFECT* effect, int n, ...)
 {
-	Flake* d;
-	Flake* buf;
+	D3_SNOW_FLAKE* d;
+	D3_SNOW_FLAKE* buf;
 	int* p;
 	int i;
 	int k;
@@ -77,19 +77,19 @@ void d3_SetSnowEffectOptions(Snow* r, int n, ...)
 		switch (t) {
 		case 0:
 		case 1:
-			if (*++p >= r->cap) {
+			if (*++p >= effect->cap) {
 				k = *p + 100;
-				buf = m_alloc(k * sizeof(Flake), str_d3t_SnowFlakeList);
+				buf = m_alloc(k * sizeof(D3_SNOW_FLAKE), str_d3t_SnowFlakeList);
 				if (buf == 0) {
 					return;
 				}
-				memcpy(buf, r->flakes, r->cap * sizeof(Flake));
-				m_FreeTracked(r->flakes);
-				r->flakes = buf;
-				r->cap = k;
-				d = (Flake*) ((char*) buf + r->count * sizeof(Flake));
-				if (r->count < k) {
-					k -= r->count;
+				memcpy(buf, effect->flakes, effect->cap * sizeof(D3_SNOW_FLAKE));
+				m_FreeTracked(effect->flakes);
+				effect->flakes = buf;
+				effect->cap = k;
+				d = (D3_SNOW_FLAKE*) ((char*) buf + effect->count * sizeof(D3_SNOW_FLAKE));
+				if (effect->count < k) {
+					k -= effect->count;
 					remaining = k;
 					do {
 						d->x = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
@@ -103,26 +103,26 @@ void d3_SetSnowEffectOptions(Snow* r, int n, ...)
 				}
 			}
 			if (t == 0) {
-				r->count = *p;
+				effect->count = *p;
 			}
 			else {
-				r->f08 = r->count;
-				r->f0c = *p;
-				r->f60 = r->f5c;
-				r->f64 = *++p + r->f5c;
+				effect->f08 = effect->count;
+				effect->f0c = *p;
+				effect->f60 = effect->f5c;
+				effect->f64 = *++p + effect->f5c;
 			}
 			break;
 		case 2:
-			r->size4c = (float) *++p * 0.001f;
-			r->f3c = r->f44;
-			r->f40 = r->f48;
-			r->size50 = (float) *++p * 0.001f;
-			r->f68 = r->f5c;
-			r->f6c = *++p + r->f5c;
+			effect->size4c = (float) *++p * 0.001f;
+			effect->f3c = effect->f44;
+			effect->f40 = effect->f48;
+			effect->size50 = (float) *++p * 0.001f;
+			effect->f68 = effect->f5c;
+			effect->f6c = *++p + effect->f5c;
 			break;
 		case 3:
 			t = *++p;
-			r->limit54 = MAX(r->limit54, (float) t * flt_2500_0);
+			effect->limit54 = MAX(effect->limit54, (float) t * flt_2500_0);
 			break;
 		}
 		i++;
