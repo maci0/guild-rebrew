@@ -2,6 +2,7 @@
 extern char str_empty[];
 
 #include <string.h>
+#pragma intrinsic(memset, strcpy)
 
 int cm_RequestSysMessage(int, char*);
 void d2_ShowStatusBanner(char*);
