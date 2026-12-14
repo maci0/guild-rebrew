@@ -168,9 +168,10 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 				}
 			}
 			cut_ActivePlayerEntity = (int) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
-			for (i = 0; i < (int) cutscene[0x30]; i++) {
-				ent = *(int*) (cut_ActivePlayerEntity + 4);
-				if (*(int*) (cutscene + 0x34 + i * 4) == ent) {
+			ent = *(int*) (cut_ActivePlayerEntity + 4);
+			ids = (int*) (cutscene + 0x34);
+			for (i = 0; i < (int) cutscene[0x30]; i++, ids++) {
+				if (*ids == ent) {
 					c1 = ((rec35c*) cut_ParticipantSlots)[i];
 					cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
 					cut_ClockExpired = 0;
@@ -234,8 +235,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 					for (i = 0; i < (int) cutscene[0x30]; i++, ids++, rec++, p8++) {
 						ent = gm_LookupEntityRecordById(*ids);
 						if (ent != 0 && *(unsigned char*) (ent + 2) != 6 && *(unsigned char*) (ent + 2) != 7 &&
-							(p8 == (int*) ((char*) cut_ParticipantSlots + 8) ||
-							 ((rec35c*) cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)].f8 == 1) &&
+							(i == 0 || ((rec35c*) cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)].f8 == 1) &&
 							*p8 == 0) {
 							c2 = ((rec35c*) cut_ParticipantSlots)[i];
 							cut_DuelTurnPhase = i;
@@ -246,7 +246,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 							c2.f8 = 1;
 							c2.fc = 0;
 							cm_StageRawPacketPayload(0x35c, &c2);
-							h = cm_RequestSendCutInfo(*(int*) (ent + 4), *(int*) cutscene);
+							h = cm_RequestSendCutInfo(*(int*) (cut_ActivePlayerEntity + 4), *(int*) cutscene);
 							while (cm_GetCommandStatus(h) == 0) {
 								cm_StepCommandQueue();
 							}

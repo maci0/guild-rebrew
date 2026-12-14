@@ -16,10 +16,10 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 	unsigned char* nextBytes;
 	char* vertex;
 	float* base;
-	float scale0[3];
-	float scale1[3];
-	float bias0[3];
-	float bias1[3];
+	float scale0[4];
+	float scale1[4];
+	float bias0[4];
+	float bias1[4];
 	float currentWeight;
 	float nextWeight;
 	float stageWeight;
@@ -84,9 +84,9 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 						y = (currentBytes[2] * scale0[2] + bias0[2]) * currentWeight;
 						nextBytes += 3;
 						currentBytes += 3;
-						*(float*) vertex = sumX + currentZ + *(float*) vertex;
-						*(float*) (vertex + 4) = nextY + x + *(float*) (vertex + 4);
-						*(float*) (vertex + 8) = nextZ + y + *(float*) (vertex + 8);
+						*(float*) vertex += sumX + currentZ;
+						*(float*) (vertex + 4) += nextY + x;
+						*(float*) (vertex + 8) += nextZ + y;
 					}
 				}
 				first = 0;
@@ -106,21 +106,23 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				if (!(D3_FRAME_MIN_DEPTH < depth)) {
 					D3_FRAME_MIN_DEPTH = depth;
 				}
-				if (!(*(float*) (vertex + 8) < *(float*) 0xfc5338)) {
-					*(float*) 0xfc5338 = *(float*) (vertex + 8);
+				x = *(float*) (vertex + 8);
+				if (!(x < *(float*) 0xfc5338)) {
+					*(float*) 0xfc5338 = x;
 				}
 			}
 		}
 		else {
-			for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
+			for (i = 0; i < *(int*) (mesh + 8); i++) {
 				base = *(float**) (vertex + 0x48);
-				x = *(float*) vertex + base[0];
-				y = *(float*) (vertex + 4) + base[1];
-				z = *(float*) (vertex + 8) + base[2];
-				*(float*) vertex = x * matrix[0] + z * matrix[8] + y * matrix[4] + matrix[12];
-				*(float*) (vertex + 4) = z * matrix[9] + y * matrix[5] + x * matrix[1] + matrix[13];
+				vertex += 0x50;
+				x = *(float*) (vertex - 0x50) + base[0];
+				y = *(float*) (vertex - 0x4c) + base[1];
+				z = *(float*) (vertex - 0x48) + base[2];
+				*(float*) (vertex - 0x50) = x * matrix[0] + z * matrix[8] + y * matrix[4] + matrix[12];
+				*(float*) (vertex - 0x4c) = z * matrix[9] + y * matrix[5] + x * matrix[1] + matrix[13];
 				depth = z * matrix[10] + y * matrix[6] + x * matrix[2] + matrix[14];
-				*(float*) (vertex + 8) = depth;
+				*(float*) (vertex - 0x48) = depth;
 			}
 		}
 	}
@@ -136,18 +138,22 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				if (!(D3_FRAME_MIN_DEPTH < depth)) {
 					D3_FRAME_MIN_DEPTH = depth;
 				}
-				if (!(*(float*) (vertex + 8) < *(float*) 0xfc5338)) {
-					*(float*) 0xfc5338 = *(float*) (vertex + 8);
+				x = *(float*) (vertex + 8);
+				if (!(x < *(float*) 0xfc5338)) {
+					*(float*) 0xfc5338 = x;
 				}
 			}
 		}
 		else {
-			for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
+			for (i = 0; i < *(int*) (mesh + 8); i++) {
 				base = *(float**) (vertex + 0x48);
-				*(float*) vertex = base[2] * matrix[8] + base[1] * matrix[4] + base[0] * matrix[0] + matrix[12];
-				*(float*) (vertex + 4) = base[0] * matrix[1] + matrix[5] * base[1] + base[2] * matrix[9] + matrix[13];
+				vertex += 0x50;
+				*(float*) (vertex - 0x50) =
+					base[2] * matrix[8] + base[1] * matrix[4] + base[0] * matrix[0] + matrix[12];
+				*(float*) (vertex - 0x4c) =
+					base[0] * matrix[1] + matrix[5] * base[1] + base[2] * matrix[9] + matrix[13];
 				depth = matrix[10] * base[2] + matrix[6] * base[1] + base[0] * matrix[2] + matrix[14];
-				*(float*) (vertex + 8) = depth;
+				*(float*) (vertex - 0x48) = depth;
 			}
 		}
 	}

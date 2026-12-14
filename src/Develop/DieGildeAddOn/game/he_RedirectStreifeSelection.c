@@ -64,11 +64,15 @@ void he_RedirectStreifeSelection(void)
 	msg.kind = 0;
 	cursor = msg.ids;
 	row = (char*) STREIFE_SELECTION_BEGIN;
-	do {
+	for (;;) {
 		if (done != 0) {
 			break;
 		}
 		if (row[0x1c] == 0) {
+			row += 0x21c;
+			if ((int) row >= (int) STREIFE_SELECTION_END) {
+				break;
+			}
 			continue;
 		}
 		if (state == 0) {
@@ -79,9 +83,10 @@ void he_RedirectStreifeSelection(void)
 			if (rowField == 0) {
 				goto next;
 			}
+			i = *(char*) *(char**) (row + 0x10);
 			state = 0x43;
 			hit = *(char**) (row + 0x10);
-			if (*hit != 'C') {
+			if ((char) i != 'C') {
 				goto next;
 			}
 			if (rowField != g) {
@@ -159,9 +164,12 @@ void he_RedirectStreifeSelection(void)
 	next:
 		row[0x1c] = 0;
 		row += 0x21c;
-	} while ((int) row < (int) STREIFE_SELECTION_END);
+		if ((int) row >= (int) STREIFE_SELECTION_END) {
+			break;
+		}
+	}
 	if (hit != 0) {
-		cm_SendSetHE(((HE_ACTION_RECORD*) hit)->f_70, hit);
+		cm_SendSetHE(*(int*) (hit + 0x70), hit);
 	}
 	if (msg.kind != 0) {
 		cm_SendCopyEntityData(&msg);

@@ -21,7 +21,7 @@ int gfx_CreateSurface(void)
 	int pfsize;
 	*(int*) (buf + 12) = 0;
 	*(int*) (buf + 16) = 0;
-	surf = (int*) ((FnAlloc) 0xfffa9710)(64, (char*) 0x5fec90);
+	surf = (int*) (*(FnAlloc) 0xfffa9710)(64, (char*) 0x5fec90);
 	if (surf == 0) {
 		return 0;
 	}
@@ -40,18 +40,15 @@ int gfx_CreateSurface(void)
 			tmp = (*(unsigned char*) (surf + 5) >> 3) * surf[1];
 			surf[3] = tmp;
 			i = surf[2] * tmp;
-			surf[7] = (int) ((FnAlloc) 0xfffa9710)(i, (char*) 0x5fec70);
+			surf[7] = (int) (*(FnAlloc) 0xfffa9710)(i, (char*) 0x5fec70);
 		}
-		if (surf[14] != 0 && surf[8] != 0) {
+		else if (surf[14] != 0 && surf[8] != 0) {
 			*(int*) (buf + 136) = 124;
-			tmp = surf[8];
-			((FnGetDesc) (*(int***) tmp)[22])(tmp, (int*) (buf + 136));
-			tmp = *(int*) (buf + 144);
-			surf[2] = tmp;
+			((FnGetDesc) (*(int***) surf[8])[22])(surf[8], (int*) (buf + 136));
+			surf[2] = *(int*) (buf + 144);
 			surf[1] = *(int*) (buf + 148);
 			*(unsigned char*) (surf + 5) = *(unsigned char*) (buf + 220);
-			tmp = *(int*) (buf + 152);
-			surf[3] = tmp;
+			surf[3] = *(int*) (buf + 152);
 			surf[7] = 0;
 		}
 		if ((flags & 2) != 0 && surf[14] == 0) {
@@ -63,14 +60,14 @@ int gfx_CreateSurface(void)
 			if (flag1 != 0) {
 				tmp = *(int*) 0x631208;
 				((FnGetDesc) (*(int***) tmp)[22])(tmp, (int*) (buf + 12));
-				tmp = (char) flags & 8;
+				tmp = (*(char*) (buf + 268)) & 8;
 				*(int*) (buf + 16) = 4103;
 				*(int*) (buf + 116) = ((tmp << 8) | 64);
 				*(int*) (buf + 20) = surf[2];
 				*(int*) (buf + 24) = surf[1];
 			}
 			else {
-				tmp = (char) flags & 8;
+				tmp = (*(char*) (buf + 268)) & 8;
 				*(int*) (buf + 16) = 4103;
 				*(int*) (buf + 116) = ((tmp << 8) | pfsize);
 				*(int*) (buf + 20) = surf[2];
@@ -102,15 +99,15 @@ int gfx_CreateSurface(void)
 			tmp = ((FnCreate) (*(int***) tmp)[6])(tmp, (int*) (buf + 12), (int*) buf, 0);
 			*(int*) 0x63120c = tmp;
 			if (tmp != 0) {
-				((FnLog) 0xfffa01e0)((char*) 0x5fec10, 1087, (char*) 0x5fec30);
+				(*(FnLog) 0xfffa01e0)((char*) 0x5fec10, 1087, (char*) 0x5fec30);
 			}
 			tmp = *(int*) buf;
-			((FnRelease) 0xfffa5e50)(tmp, (char*) 0x5febfc, 0);
+			(*(FnRelease) 0xfffa5e50)(tmp, (char*) 0x5febfc, 0);
 			surf[8] = *(int*) buf;
 			tmp = surf[8];
 			((FnQuery) (*(int***) tmp)[29])(tmp, 8, (int*) (buf + 4));
 			if (*(int*) buf == 0) {
-				((FnFree) 0xfffa9970)((int) surf);
+				(*(FnFree) 0xfffa9970)((int) surf);
 				return 0;
 			}
 			*(int*) (buf + 136) = 124;

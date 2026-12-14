@@ -190,8 +190,8 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 			msg0.b = 1;
 			msg0.value = 0.22f;
 			msg1.type = 4;
-			msg1.a = *(int*) (*(char**) (e + 0x170) + 1);
 			msg1.b = 1;
+			msg1.a = *(int*) (*(char**) (e + 0x170) + 1);
 		}
 		else {
 			goto main_lbl;
@@ -200,7 +200,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 send:
 	r = ai_SelectBestMethod(0x18, *(unsigned short*) e, 1, &msg0, &msg1);
 	if (r == 0) {
-		goto fail;
+		goto ret_r;
 	}
 	*out1 = msg0;
 	*out2 = msg1;
@@ -217,12 +217,12 @@ main_lbl:
 	if (*(char*) out1 != 0) {
 		goto fail;
 	}
-	v = (float) (gm_RandomMod(0x20) & 0xffff) + 32.0f;
 	mask = ADDR_F00500;
+	v = (float) (gm_RandomMod(0x20) & 0xffff) + 32.0f;
 	if (ai_SelectRankedCandidates(e, 1, &mask, 0, v, (unsigned short*) &idx) == 0) {
 		goto fail;
 	}
-	entry = (char*) gm_EntitySlotTable + ((idx & 0xffff) * sizeof(ENTITY_SLOT));
+	entry = (char*) gm_EntitySlotTable + (idx & 0xffff) * sizeof(ENTITY_SLOT);
 	if (*(int*) (entry + 0x194) < 2) {
 		goto fail;
 	}
@@ -240,7 +240,7 @@ main_lbl:
 		msg1.b = 0;
 		r = ai_SelectBestMethod(0x18, *(unsigned short*) e, 0, &msg0, &msg1);
 		if (r == 0) {
-			goto fail;
+			goto ret_r;
 		}
 		goto copy_out;
 	}
@@ -248,9 +248,11 @@ he_checks:
 	if (he_HasNoActiveEvent04b(entry, e) == 0) {
 		goto fail;
 	}
-	if (he_HasNoActiveAction0x2e(entry, e) == 0) {
-		goto fail;
+	if (he_HasNoActiveAction0x2e(entry, e) != 0) {
+		goto he_success;
 	}
+	goto fail;
+he_success:
 	out1->type = 7;
 	out1->a = *(int*) (entry + 4);
 	out1->value = (rec.value * 2 + 1);
@@ -260,6 +262,8 @@ he_checks:
 copy_out:
 	*out1 = msg0;
 	*out2 = msg1;
+	return r;
+ret_r:
 	return r;
 }
 #endif

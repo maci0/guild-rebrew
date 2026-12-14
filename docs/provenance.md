@@ -39990,3 +39990,7 @@ The maintainer requested the client fixes before landing Rebrew 6.156.0. Restore
 GoldTL also had 77 unresolved externals. Regenerated its comparison placeholders from the linker output with the stub object omitted. Preserved the generated formatting.
 
 Both English clients linked with the refreshed placeholders. GoldTL's PE import names matched the reference. Gold's comparison link had three extra and 33 missing import names, with the same DLL set as the reference. The English server passed raw byte comparison and verification. Strict lint passed all five targets and all 273 script tests passed. Refreshed the tracked coverage graphics for the rebuilt clients.
+
+## 2026-12-14 Fleet 100d integration
+
+The maintainer requested the 69-shard fleet integration. Compared fleet and main function builds with Rebrew 6.156.0. Integrated fleet code in eight conflicts while keeping main's camera and packet names and the documented Gold breakpoint. Kept main's rain, path expansion, character creation, task progress and player dialog variants where the fleet lowered a byte match or similarity. Recovered the client message handler, alchemist string copies, entity writer and both terrain routines from the omissions branch. The server entity writer keeps its original code, and the Gold light table uses its verified native address. Left the frame loop on the omissions branch after Gold reported unresolved data and call providers.

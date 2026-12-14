@@ -622,16 +622,17 @@ done_loop:
 			if (child) {
 				do {
 					e2 = ((char*) &((D2_CONTROL_TL*) d2_Controls)[*(int*) (child + 0x27c)]);
-					if ((*(D2_CONTROL_TL*) e2).clip_left > left) {
+					child = e2;
+					if (left < (*(D2_CONTROL_TL*) e2).clip_left) {
 						left = (*(D2_CONTROL_TL*) e2).clip_left;
 					}
-					if ((*(D2_CONTROL_TL*) e2).clip_right < right) {
+					if (right > (*(D2_CONTROL_TL*) e2).clip_right) {
 						right = (*(D2_CONTROL_TL*) e2).clip_right;
 					}
-					if ((*(D2_CONTROL_TL*) e2).clip_top > top) {
+					if (top < (*(D2_CONTROL_TL*) e2).clip_top) {
 						top = (*(D2_CONTROL_TL*) e2).clip_top;
 					}
-					if ((*(D2_CONTROL_TL*) e2).clip_bottom < bottom) {
+					if (bottom > (*(D2_CONTROL_TL*) e2).clip_bottom) {
 						bottom = (*(D2_CONTROL_TL*) e2).clip_bottom;
 					}
 					child = *(char**) (&(*(D2_CONTROL_TL*) e2).parent);
@@ -650,8 +651,8 @@ done_loop:
 				if (((D2_CONTROL_TL*) ent)->value_1e4 != -1) {
 					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
 					d2_DrawSpriteFromSet(
-						((D2_CONTROL_TL*) ent)->value_1e8 + dx,
-						((D2_CONTROL_TL*) ent)->value_1ec + dy,
+						((D2_CONTROL_TL*) ent)->value_1e8 + (*(int*) (ent + 0x10)),
+						((D2_CONTROL_TL*) ent)->value_1ec + (*(int*) (ent + 0x14)),
 						d2_ScreenSurface,
 						font,
 						d2_ResourceOffset
@@ -706,8 +707,8 @@ done_loop:
 				if (((D2_CONTROL_TL*) ent)->value_1e4 != -1) {
 					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
 					d2_DrawSpriteFromSet(
-						((D2_CONTROL_TL*) ent)->value_1e8 + dx,
-						((D2_CONTROL_TL*) ent)->value_1ec + dy,
+						((D2_CONTROL_TL*) ent)->value_1e8 + (*(int*) (ent + 0x10)),
+						((D2_CONTROL_TL*) ent)->value_1ec + (*(int*) (ent + 0x14)),
 						d2_ScreenSurface,
 						font,
 						d2_ResourceOffset
@@ -757,10 +758,11 @@ done_loop:
 						*(char**) &((D2_CONTROL_TL*) ent)->data,
 						((D2_CONTROL_TL*) ent)->value_088
 					);
+					goto label_46a7ab;
 				}
 				else if (((D2_CONTROL_TL*) ent)->value_060) {
-					if (((D2_CONTROL_TL*) ent)->value_1f4.real == flt_0_0) {
-						d2_DrawDimmedSpriteFrame(
+					if (((D2_CONTROL_TL*) ent)->value_1f4.real != flt_0_0) {
+						d2_DrawSpriteFromSet(
 							dx,
 							dy,
 							d2_ScreenSurface,
@@ -769,13 +771,14 @@ done_loop:
 						);
 					}
 					else {
-						d2_DrawSpriteFromSet(
+						d2_DrawDimmedSpriteFrame(
 							dx,
 							dy,
 							d2_ScreenSurface,
 							*(char**) &((D2_CONTROL_TL*) ent)->data,
 							((D2_CONTROL_TL*) ent)->value_088
 						);
+						goto label_46a7ab;
 					}
 				}
 				else {

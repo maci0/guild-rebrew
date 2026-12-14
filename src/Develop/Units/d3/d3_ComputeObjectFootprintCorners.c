@@ -65,7 +65,7 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 		p = (float*) *(char**) (m + 0x27c);
 		e = *(char**) (obj + 0x1ec);
 		do {
-			if (p[2] * *(float*) (e + 0x2c) + p[1] * *(float*) (e + 0x1c) + p[0] * *(float*) (e + 0xc) +
+			if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) +
 					*(float*) (e + 0x3c) <=
 				a1) {
 				q = p;
@@ -86,12 +86,12 @@ int d3_ComputeObjectFootprintCorners(char* obj, float a1, float* a2, float* a3, 
 		e = *(char**) (obj + 0x1ec);
 		n -= i;
 		do {
-			if (p[2] * *(float*) (e + 0x2c) + p[1] * *(float*) (e + 0x1c) + p[0] * *(float*) (e + 0xc) +
+			if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) +
 					*(float*) (e + 0x3c) <=
 				a1) {
 				for (j = 0, q = p; j < 3; j++, q++) {
-					lo[j] = MIN(lo[j], *q);
-					hi[j] = MAX(hi[j], *q);
+					lo[j] = *q > lo[j] ? lo[j] : *q;
+					hi[j] = *q < hi[j] ? hi[j] : *q;
 				}
 			}
 			p += 3;

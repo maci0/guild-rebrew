@@ -94,8 +94,9 @@ void he_RunUeberfall(char* obj)
 	unsigned char mode;
 
 	code = ((HE_ACTION_RECORD*) obj)->f_84;
-	if (code != -1 && !cm_GetCommandStatus(code))
+	if (code != -1 && !cm_GetCommandStatus(code)) {
 		return;
+	}
 	((HE_ACTION_RECORD*) obj)->f_84 = -1;
 	switch (((HE_ACTION_RECORD*) obj)->f_70) {
 	case 0:
@@ -117,7 +118,8 @@ void he_RunUeberfall(char* obj)
 			}
 			if (count != 0) {
 				*(unsigned int*) (obj + 0xe4) /= count;
-			} else {
+			}
+			else {
 				((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
 				((HE_ACTION_RECORD*) obj)->f_e4 = 0;
 				return;
@@ -130,27 +132,28 @@ void he_RunUeberfall(char* obj)
 	case 1:
 		goto label_56b858;
 	case 2:
-		if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) obj)->f_dc.s32))
-			return;
-		cur = cm_GetCommandResult(((HE_ACTION_RECORD*) obj)->f_dc.s32);
-		if (cur != 0) {
-			((HE_ACTION_RECORD*) obj)->f_e0 = *(int*) cur;
-			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 1, 0);
-			((HE_ACTION_RECORD*) obj)->f_70 = 3;
+		if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) obj)->f_dc.s32)) {
 			return;
 		}
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(1, obj);
+		cur = cm_GetCommandResult(((HE_ACTION_RECORD*) obj)->f_dc.s32);
+		if (cur == 0) {
+			((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(1, obj);
+			return;
+		}
+		((HE_ACTION_RECORD*) obj)->f_e0 = *(int*) cur;
+		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
+		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 1, 0);
+		((HE_ACTION_RECORD*) obj)->f_70 = 3;
 		return;
 	case 3:
-		if (!cut_FindCutsceneById(((HE_ACTION_RECORD*) obj)->f_e0)) {
+		if (cut_FindCutsceneById(((HE_ACTION_RECORD*) obj)->f_e0)) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 0, 1);
-			((HE_ACTION_RECORD*) obj)->f_70 = -1;
+			gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 5, 0);
 			return;
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 5, 0);
+		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 0, 1);
+		((HE_ACTION_RECORD*) obj)->f_70 = -1;
 		return;
 	case -2:
 	case -1:
@@ -161,8 +164,9 @@ void he_RunUeberfall(char* obj)
 				if (*(int*) iter != -1) {
 					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
-						if (ent != 0)
+						if (ent != 0) {
 							ch_StartMovement(rec->entity_id.s32, *(int*) (ent + 1), -1, 0, 0, str_Ueberfall);
+						}
 						((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, rec->entity_index.u16, 0);
 					}
 				}
@@ -186,18 +190,19 @@ label_56b858:
 		list[2] = 0;
 		d3_SelectSceneContext(0, 1);
 		door = d3_FindSceneObject(0, 0x100, 0, obj + 0xac);
-		if (door != 0)
+		if (door != 0) {
 			d3_TransformPoint(door, door + 0x4c, (float*) &pos);
+		}
 		for (i = 0, iter = obj + 0x8c; i < 8; i++, iter += 4) {
-			if (*(int*) iter == -1)
-				continue;
-			cur = gm_LookupEntityRecordById(*(int*) iter);
-			if (cur == 0)
-				continue;
-			cur = *(char**) (*(int*) (cur + 0x184) + 0x34);
-			if (!CompareVector3WithinTolerance((float*) (cur + 0x4c), (float*) &pos, 25000.0f)) {
-				nearby = 0;
-				break;
+			if (*(int*) iter != -1) {
+				cur = gm_LookupEntityRecordById(*(int*) iter);
+				if (cur != 0) {
+					cur = *(char**) (*(int*) (cur + 0x184) + 0x34);
+					if (!CompareVector3WithinTolerance((float*) (cur + 0x4c), (float*) &pos, 25000.0f)) {
+						nearby = 0;
+						break;
+					}
+				}
 			}
 		}
 		he_CharacterBehavior(obj, (int) &pos);
@@ -205,60 +210,74 @@ label_56b858:
 		ent = he_StartHandlungSearch(1, 0, 0xf);
 		if (nearby) {
 			while (door != 0 && ent != 0 && count < 3) {
-				if (ent[0xf0] == 0 &&
-				    *(unsigned short*) (ent + 8) != ((HE_ACTION_RECORD*) obj)->house &&
-				    (prev == -1 ||
-				     prev == *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c + (unsigned long)&gm_EntityIdField))) {
+				if (ent[0xf0] == 0 && *(unsigned short*) (ent + 8) != ((HE_ACTION_RECORD*) obj)->house &&
+					(prev == -1 || prev == *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c +
+													(unsigned long) &gm_EntityIdField))) {
 					cur = gm_FindRecordById(*(int*) (ent + 0xac));
-					if (cur == 0)
+					if (cur == 0) {
 						goto next;
-					r = CompareVector3WithinTolerance((float*) (*(int*) (*(int*) (cur + 0x3b) + 0x34) + 0x4c), (float*) &pos, 1500.0f);
+					}
+					r = 0;
+					if (CompareVector3WithinTolerance(
+							(float*) (*(int*) (*(int*) (cur + 0x3b) + 0x34) + 0x4c),
+							(float*) &pos,
+							1500.0f
+						)) {
+						r = 1;
+					}
 					gm_CalcEntityInventoryStats(cur, &buf.stats);
 					code = buf.stats.xb0;
-					if (code <= 0)
+					if (code <= 0) {
 						goto next;
+					}
 					v11 = ((double) *(unsigned int*) (obj + 0xe4) * flt_inv_42);
 					if (v11 == 0) {
-						if (code <= 100 || code >= 500) {
-							if (!r)
-								goto next;
+						if (code > 100 && code < 500) {
 							goto accept;
 						}
-					} else if (v11 == 1) {
+					}
+					else if (v11 == 1) {
 						if (code <= 200 || code >= 750) {
-							if (!r)
-								goto next;
-							goto accept;
+							goto check_r;
 						}
-					} else if (v11 == 2) {
+						goto accept;
+					}
+					else if (v11 == 2) {
 						if (code <= 300 || code >= 1000) {
-							if (!r)
-								goto next;
-							goto accept;
+							goto check_r;
 						}
-					} else if (v11 == 3) {
+						goto accept;
+					}
+					else if (v11 == 3) {
 						if (code <= 500 || code >= 1500) {
-							if (!r)
-								goto next;
-							goto accept;
+							goto check_r;
 						}
-					} else if (v11 == 4) {
+						goto accept;
+					}
+					else if (v11 == 4) {
 						if (code <= 600 || code >= 1750) {
-							if (!r)
-								goto next;
+							goto check_r;
+						}
+						goto accept;
+					}
+					else if (v11 == 5) {
+						if (code > 700) {
 							goto accept;
 						}
-					} else if (v11 == 5) {
-						if (code <= 700) {
-							if (!r)
-								goto next;
-							goto accept;
-						}
-					} else if (!r)
+						goto check_r;
+					}
+					else {
+						goto check_r;
+					}
+					goto check_r;
+				check_r:
+					if (!r) {
 						goto next;
+					}
 				accept:
 					sel[count] = ent;
-					prev = *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c + (unsigned long)&gm_EntityIdField);
+					prev = *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c +
+									(unsigned long) &gm_EntityIdField);
 					ent[0xf0] = 1;
 					list[count] = gm_QueryEntities(0, 2, 7, 1, *(int*) (ent + 0xac));
 					count++;
@@ -267,44 +286,47 @@ label_56b858:
 				ent = he_fn_Handlung();
 			}
 		}
-		limit = 0x50;
-		if (list[3] != 0)
-			limit -= 0x32;
-		if (*&gm_AllEntitiesControllable)
+		limit = list[3] != 0 ? 0x1e : 0x50;
+		if (*&gm_AllEntitiesControllable) {
 			limit = 0;
+		}
 		d3_SelectSceneContext(saved, 1);
-		if (door != 0 && cut_FindCutscene(3, -1) == 0 &&
-		    limit < (gm_RandomMod(100) & 0xffff)) {
+		if (door != 0 && cut_FindCutscene(3, -1) == 0 && (gm_RandomMod(100) & 0xffff) > limit) {
 			slot = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_10);
 			if (slot != 0) {
 				memset(buf.msg, 0, sizeof(buf.msg));
 				buf.msg[8] = 3;
 				buf.msg[0x26] = 0xa2;
-				*(int*) (buf.msg + 0xc) = *(int*) ((unsigned int) *&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
+				*(int*) (buf.msg + 0xc) =
+					*(int*) ((unsigned int) *&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField);
 				*(int*) (buf.msg + 0x14) = -1;
 				buf.msg[0x30] = 2;
 				buf.msg[0x7c] = 1;
 				*(int*) (buf.msg + 0x38) = prev;
-				*(int*) (buf.msg + 0x34) = *(int*) ((unsigned int) slot->slot_index.u16 * 0x21c + (unsigned long)&gm_EntityIdField);
-				if (door != 0 && strstr(door, (char*) UEBERFALL_DOOR_TAG) != 0)
+				*(int*) (buf.msg + 0x34) =
+					*(int*) ((unsigned int) slot->slot_index.u16 * 0x21c + (unsigned long) &gm_EntityIdField);
+				if (door != 0 && strstr(door, (char*) UEBERFALL_DOOR_TAG) != 0) {
 					buf.msg[0x7c] |= 8;
+				}
 				for (i = 0; i < 0x10; i++) {
 					*(int*) (buf.msg + 0xc0 + i * 4) = -1;
 					*(int*) (buf.msg + 0x80 + i * 4) = -1;
 				}
 				for (i = 0; i < 3; i++) {
-					if (list[i] != 0)
+					if (list[i] != 0) {
 						*(int*) (buf.msg + 0x100 + i * 4) = *(int*) (list[i] + 2);
-					else
+					}
+					else {
 						*(int*) (buf.msg + 0x100 + i * 4) = -1;
+					}
 				}
 				for (i = 0; i < count; i++) {
-					mode = *(unsigned char*) (list[i] + 0x28);
-					if (mode == 2 && count == 1) {
-						gm_EquipDuelist((char*) buf.msg, mode);
+					if (*(unsigned char*) (list[i] + 0x28) == 2 && count == 1) {
+						gm_EquipDuelist((char*) buf.msg, *(unsigned char*) (list[i] + 0x28));
 						gm_EquipDuelist((char*) buf.msg, 1);
-					} else {
-						gm_EquipDuelist((char*) buf.msg, mode);
+					}
+					else {
+						gm_EquipDuelist((char*) buf.msg, *(unsigned char*) (list[i] + 0x28));
 					}
 				}
 				*(int*) (buf.msg + 0x10c) = slot->entity_id.s32;
@@ -320,13 +342,14 @@ label_56b858:
 			return;
 		}
 	}
-	if (gm_CompareGameTime((pos14_7f4c00*) &gm_GameTime, (pos14_7f4c00*) (obj + 0xcc)) >= 0) {
-		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+	if (gm_CompareGameTime((pos14_7f4c00*) &gm_GameTime, (pos14_7f4c00*) (obj + 0xcc)) < 0) {
+		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
+		limit = (gm_RandomMod(5) & 0xffff) + 10;
+		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, limit, 0);
 		return;
 	}
-	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-	limit = (gm_RandomMod(5) & 0xffff) + 10;
-	gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, limit, 0);
+	((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+	return;
 #if defined(REBREW_GOLD)
 #undef gm_GameTime
 #undef d3_CurrentContextIndex

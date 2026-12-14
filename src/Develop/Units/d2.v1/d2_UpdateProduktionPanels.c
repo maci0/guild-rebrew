@@ -88,7 +88,6 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 
 	for (i = 0; i < panelCountArg; i++) {
 		if (((Panel*) d2_ProductionPanels)[i].c[1] < 0) {
-			stock[0] = 0x54;
 			w = d2_CreateChildWindow(
 				((Panel*) d2_ProductionPanels)[i].x24,
 				((Panel*) d2_ProductionPanels)[i].x28,
@@ -98,20 +97,20 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 				d2_CurrentWindowId
 			);
 			((Panel*) d2_ProductionPanels)[i].c[1] = w;
-			t2 = *(volatile int*) stock;
+			t2 = 0x54;
 			D2_WIN_FONT(w) = t2;
 			d2_AddElementToWindow(0, 0, 0x749, w);
-			if (i != 0) {
+			if (i == 0) {
+				((Panel*) d2_ProductionPanels)[i].c[2] =
+					d2_AddElementToWindow(0xd, 5, 0x74a, ((Panel*) d2_ProductionPanels)[i].c[1]);
+			}
+			else {
 				((Panel*) d2_ProductionPanels)[i].c[2] = d2_AddElementToWindow(
 					0xd,
 					5,
 					((Panel*) d2_ProductionPanels)[i].x0 + 0xdf,
 					((Panel*) d2_ProductionPanels)[i].c[1]
 				);
-			}
-			else {
-				((Panel*) d2_ProductionPanels)[i].c[2] =
-					d2_AddElementToWindow(0xd, 5, 0x74a, ((Panel*) d2_ProductionPanels)[i].c[1]);
 			}
 			D2_CTL_V05C(((Panel*) d2_ProductionPanels)[i].c[2]) = 1;
 			D2_CTL_V1E8(((Panel*) d2_ProductionPanels)[i].c[2]) = -1;
@@ -145,16 +144,16 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 				D2_CTL_V1E4(*dp) = 0x74f;
 			}
 			else {
-				w = off + ((Panel*) d2_ProductionPanels)[i].x0 * sizeof(OBJECT_PROTOTYPE);
-				prot = (unsigned short*) ((unsigned char*) lpObjektePROT + (w + ((Panel*) d2_ProductionPanels)[i].x0));
-				if (*(int*) ((unsigned char*) stock + 0x68 + n * 4) >= (int) *prot) {
-					D2_CTL_V1E4(*dp) = 0x74d;
-				}
-				else {
+				w = off + (((Panel*) d2_ProductionPanels)[i].x0 << 6);
+				prot = (unsigned short*) ((unsigned char*) lpObjektePROT + w + ((Panel*) d2_ProductionPanels)[i].x0);
+				if (*(int*) ((unsigned char*) stock + 0x68 + n * 4) < (int) *prot) {
 					D2_CTL_V1E4(*dp) = 0x74e;
 					if (status <= 1) {
 						status = 1;
 					}
+				}
+				else {
+					D2_CTL_V1E4(*dp) = 0x74d;
 				}
 			}
 		}
@@ -206,19 +205,20 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 	 * field address reaches 0x779710, which is 16 entries of 0x58 from
 	 * 0x779160, so the index bound is 16. */
 	if (i < 0x10) {
-		for (k = i; k < 0x10; k++) {
-			if (((Panel*) d2_ProductionPanels)[k].c[1] >= 0) {
-				((Panel*) d2_ProductionPanels)[k].c[0] = -1;
-				D2_DESTROY_ELEM(((Panel*) d2_ProductionPanels)[k].c[1]);
-				dp = ((Panel*) d2_ProductionPanels)[k].d;
-				((Panel*) d2_ProductionPanels)[k].c[1] = -1;
-				((Panel*) d2_ProductionPanels)[k].c[2] = -1;
-				((Panel*) d2_ProductionPanels)[k].c[3] = -1;
+		dp = &((Panel*) d2_ProductionPanels)[i].c[1];
+		k = i;
+		while (dp < &((Panel*) d2_ProductionPanels)[0x10].c[1]) {
+			if (*dp >= 0) {
+				dp[-1] = -1;
+				D2_DESTROY_ELEM(*dp);
 				dp[0] = -1;
 				dp[1] = -1;
 				dp[2] = -1;
 				dp[3] = -1;
-				((Panel*) d2_ProductionPanels)[k].x4c = -1;
+				dp[4] = -1;
+				dp[5] = -1;
+				dp[6] = -1;
+				dp[7] = -1;
 			}
 		}
 	}

@@ -8,7 +8,7 @@ extern float flt_1;
 /* ADDRESS: GOLD 0x0043f300 */
 void d3_BuildFloorTileAtlasCoordinates(float* output)
 {
-	float inset, extent, full_extent;
+	float inset, extent;
 	float x1, y1, scale1;
 	float x2, y2, scale2;
 	float x3, y3, scale3;
@@ -25,41 +25,37 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	inset = flt_1 / (float) *(unsigned int*) 0x633748;
 	extent = flt_1 - inset;
 	extent = extent - inset;
-	prod1 = extent;
-	prod2 = extent;
-	sum1 = extent;
-	sum2 = prod1;
 
 	out = output;
 	out[2] = inset;
 	out[3] = inset;
 	out[0] = inset;
-
-	out[1] = prod1 + inset;
-	out[4] = prod2 + inset;
-	out[5] = inset;
-	out[6] = sum1 + inset;
-	out[7] = inset;
-	out[8] = sum2 + inset;
-	out[9] = prod1 + inset;
-	out[10] = inset;
-	out[11] = prod2 + inset;
-	out[12] = inset;
-	out[13] = inset;
-	out[14] = sum1 + inset;
-	out[15] = sum2 + inset;
-	out[16] = inset;
-	out[17] = prod1 + inset;
-	out[18] = inset;
-	out[19] = inset;
-	out[20] = prod2 + inset;
-	out[21] = inset;
-	out[22] = sum1 + inset;
-	out[23] = sum2 + inset;
+	out[1] = extent + inset;
+	out[4] = extent + inset;
+	out[5] = extent;
+	out[6] = extent;
+	out[7] = extent;
+	out[8] = extent + inset;
+	out[9] = extent + inset;
+	out[10] = extent + inset;
+	out[11] = extent + inset;
+	out[12] = extent;
+	out[13] = extent;
+	out[14] = extent;
+	out[15] = extent;
+	out[16] = extent;
+	out[17] = extent;
+	out[18] = extent;
+	out[19] = extent;
+	out[20] = extent + inset;
+	out[21] = extent;
+	out[22] = extent + inset;
+	out[23] = extent + inset;
 
 	out = output + 32;
+	record = 63;
 
-	for (record = 0; record < 63; ++record) {
+	do {
 		x1 = (float) rand() * *(float*) 0x5eb8f8;
 		y1 = (float) rand() * *(float*) 0x5eb8f8;
 		scale1 = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
@@ -181,5 +177,5 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		out[15] = sum2 * scale4 + y4;
 
 		out += 24;
-	}
+	} while (--record != 0);
 }

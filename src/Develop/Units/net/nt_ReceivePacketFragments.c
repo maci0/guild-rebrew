@@ -4,7 +4,6 @@
 #include "net.h"
 #include <stdio.h>
 
-
 extern char* nt_RecvBuffer;
 extern unsigned short nt_RecvOffset;
 extern int nt_LastRecvSequence;
@@ -23,7 +22,7 @@ int nt_ReceivePacketFragments(void)
 	int(__stdcall * receive)(unsigned int, char*, int, int);
 
 	if (nt_ClientSocket == -1) {
-		return 1;
+		goto done1;
 	}
 	p = nt_RecvBuffer;
 	if (p == 0) {
@@ -31,12 +30,7 @@ int nt_ReceivePacketFragments(void)
 	}
 	receive = imp_recv;
 	if (nt_RecvOffset < 3) {
-		n = receive(
-			nt_ClientSocket,
-			p + (nt_RecvOffset & 0xffff),
-			3 - (nt_RecvOffset & 0xffff),
-			0
-		);
+		n = receive(nt_ClientSocket, p + (nt_RecvOffset & 0xffff), 3 - (nt_RecvOffset & 0xffff), 0);
 		if (n == 0) {
 			goto fail;
 		}
@@ -44,12 +38,11 @@ int nt_ReceivePacketFragments(void)
 			goto got_error;
 		}
 		(*&nt_ReceivedBytes) += n;
-		nt_RecvOffset = nt_RecvOffset + n;
-		if (nt_RecvOffset < 3) {
+		if ((nt_RecvOffset += n) < 3) {
 			return 0;
 		}
+		p = nt_RecvBuffer;
 	}
-	p = nt_RecvBuffer;
 	n = receive(
 		nt_ClientSocket,
 		p + (nt_RecvOffset & 0xffff),
@@ -69,6 +62,7 @@ int nt_ReceivePacketFragments(void)
 		nt_ReportWinsockError(err);
 	fail:
 		nt_CloseClientConnection();
+	done1:
 		return 1;
 	}
 	(*&nt_ReceivedBytes) += n;
@@ -81,20 +75,24 @@ int nt_ReceivePacketFragments(void)
 		goto purge;
 	}
 	n = *(int*) (p + 8);
-	if (n != nt_LastRecvSequence + 1) {
-		if (n == cm_LastSyncCount) {
-			sprintf(buf, (char*) 0x5f7ef8, *(int*) (p + 8), cm_LastSyncCount);
-			p = nt_RecvBuffer;
-			goto purge;
-		}
-		if (*(unsigned char*) p == ' ' && *(unsigned char*) (p + 0x10) == 0x0e) {
-			sprintf(buf, (char*) 0x5f7eb8, *(int*) (p + 8), nt_LastRecvSequence);
-			p = nt_RecvBuffer;
-			goto purge;
-		}
-		sprintf(buf, (char*) 0x5f7e70, *(int*) (p + 8), nt_LastRecvSequence);
+	if (nt_LastRecvSequence + 1 == n) {
+		goto store_seq;
 	}
-	nt_LastRecvSequence = *(int*) (p + 8);
+	if (n == cm_LastSyncCount) {
+		sprintf(buf, (char*) 0x5f7ef8, *(int*) (p + 8), cm_LastSyncCount);
+		p = nt_RecvBuffer;
+		goto purge;
+	}
+	if (*(unsigned char*) p == ' ' && *(unsigned char*) (p + 0x10) == 0x0e) {
+		sprintf(buf, (char*) 0x5f7eb8, *(int*) (p + 8), nt_LastRecvSequence);
+		p = nt_RecvBuffer;
+		goto purge;
+	}
+	sprintf(buf, (char*) 0x5f7e70, *(int*) (p + 8), nt_LastRecvSequence);
+	p = nt_RecvBuffer;
+	n = *(int*) (p + 8);
+store_seq:
+	nt_LastRecvSequence = n;
 purge:
 	nt_RecordPacketStats((unsigned char*) p, nt_RecvOffset & 0xffff, 1);
 	nt_RecvBuffer = 0;

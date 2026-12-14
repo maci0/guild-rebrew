@@ -743,8 +743,13 @@ int ls_SaveDynamicEntities(void* f)
 /* ADDRESS: GOLDDE 0x00508750 */
 int ls_SaveEntities(void* file)
 {
+#if defined(REBREW_SERVER)
 	char* s;
 	char* slot;
+#else
+	register char* s;
+	register char* slot;
+#endif
 	int i;
 	int none;
 	int id;
@@ -763,7 +768,11 @@ int ls_SaveEntities(void* file)
 	}
 #endif
 	count = 0;
+#if defined(REBREW_SERVER)
 	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
+#else
+	for (slot = (char*) g_slot_table; (int) slot < (int) g_entity_base; slot += 0x21c) {
+#endif
 		if (*(unsigned short*) slot != 0xffff) {
 			count++;
 		}
@@ -771,6 +780,7 @@ int ls_SaveEntities(void* file)
 	if (vfs_fwrite(&count, 4, 1, s) <= 0) {
 		return 0;
 	}
+#if defined(REBREW_SERVER)
 	if (vfs_fwrite(g_save_header_aux ? (char*) g_save_header_aux + 4 : (char*) &none, 4, 1, s) <= 0) {
 		return 0;
 	}
@@ -784,6 +794,36 @@ int ls_SaveEntities(void* file)
 		}
 	}
 	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
+#else
+	if (g_save_header_aux) {
+		if (vfs_fwrite((char*) g_save_header_aux + 4, 4, 1, s) <= 0) {
+			return 0;
+		}
+	}
+	else {
+		if (vfs_fwrite((char*) &none, 4, 1, s) <= 0) {
+			return 0;
+		}
+	}
+	if (g_save_header_aux_b) {
+		if (vfs_fwrite((char*) g_save_header_aux_b + 4, 4, 1, s) <= 0) {
+			return 0;
+		}
+	}
+	else {
+		if (vfs_fwrite((char*) &none, 4, 1, s) <= 0) {
+			return 0;
+		}
+	}
+	slot = (char*) &g_save_extra_field;
+	while ((int) slot < (int) &g_save_extra_field + 0x20) {
+		if (vfs_fwrite(*(int*) slot ? (char*) *(int*) slot + 4 : (char*) &none, 4, 1, s) <= 0) {
+			return 0;
+		}
+		slot += 4;
+	}
+	for (slot = (char*) g_slot_table; (int) slot < (int) g_entity_base; slot += 0x21c) {
+#endif
 		if (*(unsigned short*) slot == 0xffff) {
 			continue;
 		}
@@ -890,18 +930,24 @@ int ls_SaveEntities(void* file)
 		if (vfs_fwrite(slot + 0x169, 1, 1, s) <= 0) {
 			return 0;
 		}
+#if defined(REBREW_SERVER)
 		none = -1;
+#endif
 		if (vfs_fwrite(*(char**) (slot + 0x16c) ? *(char**) (slot + 0x16c) + 1 : (char*) &none, 4, 1, s) <= 0) {
 			return 0;
 		}
+#if defined(REBREW_SERVER)
 		none = -1;
+#endif
 		if (vfs_fwrite(*(char**) (slot + 0x170) ? *(char**) (slot + 0x170) + 1 : (char*) &none, 4, 1, s) <= 0) {
 			return 0;
 		}
 		if (vfs_fwrite(slot + 0x174, 4, 1, s) <= 0) {
 			return 0;
 		}
+#if defined(REBREW_SERVER)
 		none = -1;
+#endif
 		if (vfs_fwrite(*(char**) (slot + 0x17c) ? *(char**) (slot + 0x17c) + 4 : (char*) &none, 4, 1, s) <= 0) {
 			return 0;
 		}

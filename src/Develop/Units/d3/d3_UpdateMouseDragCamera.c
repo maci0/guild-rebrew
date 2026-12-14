@@ -1,3 +1,6 @@
+extern int d3_CameraDragLastX;
+extern int d3_CameraDragLastY;
+extern int d3_CameraDragActive;
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -12,10 +15,6 @@ extern float flt_0_0025;
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 void d3_SetObjectRotation(char*, float*);
 void d3_SetNodePosition(char*, float*);
-
-extern int d3_CameraDragLastX;
-extern int d3_CameraDragLastY;
-extern int d3_CameraDragActive;
 
 /* ADDRESS: GOLDTL 0x0052b230 */
 int d3_UpdateMouseDragCamera(void)
@@ -35,14 +34,15 @@ int d3_UpdateMouseDragCamera(void)
 	r = 0;
 	my = io_PolledCursorY;
 	mx = *(short*) io_PolledCursorState;
-	if (io_MiddleButtonHeld != 0 && d3_CameraDragActive == 0) {
+	i = io_MiddleButtonHeld;
+	if (i != 0 && d3_CameraDragActive == 0) {
 		d3_CameraDragLastX = mx;
 		d3_CameraDragActive = 1;
 		d3_CameraDragLastY = my;
 	}
 	if (io_LeftButtonHeld != 0) {
 		p = d3_ActiveCamera;
-		if (p != 0 && io_MiddleButtonHeld != 0) {
+		if (p != 0 && i != 0) {
 			if (g_14cf70f != 0) {
 				d[0] = (float) ((int) my - d3_CameraDragLastY) * flt_0_0025 + *(float*) (p + 0x84);
 				*(float*) 0x7e26f0 = d[0];
@@ -79,11 +79,11 @@ int d3_UpdateMouseDragCamera(void)
 	else {
 		p = d3_ActiveCamera;
 	}
-	if (io_MiddleButtonHeld == 0 && d3_CameraDragActive != 0) {
+	if (i == 0 && d3_CameraDragActive != 0) {
 		d3_CameraDragActive = 0;
 		return 0;
 	}
-	if (p != 0 && io_MiddleButtonHeld != 0 && io_LeftButtonHeld == 0) {
+	if (p != 0 && i != 0 && io_LeftButtonHeld == 0) {
 		p += 0x18c;
 		D3DXMatrixTranspose(m, (float*) p);
 		d[0] = (float) ((int) *(short*) io_PolledCursorState - d3_CameraDragLastX);
@@ -116,9 +116,9 @@ int d3_UpdateMouseDragCamera(void)
 			v[0] = b[0] + v[0];
 			v[2] = b[2] + v[2];
 			sc /= sqrt((v[2] * v[2] + v[0] * v[0]));
-			v[0] *= sc;
+			v[0] *= (float) sc;
 			v[1] = 0.0f * (float) sc;
-			v[2] *= sc;
+			v[2] *= (float) sc;
 			v[0] = v[0] + *(float*) (d3_ActiveCamera + 0x4c);
 			v[1] = v[1] + *(float*) (d3_ActiveCamera + 0x50);
 			v[2] = v[2] + *(float*) (d3_ActiveCamera + 0x54);
@@ -138,8 +138,10 @@ int d3_UpdateMouseDragCamera(void)
 				*(int*) &d3_SavedCameraPosZ = *(int*) (p + 0x54);
 			}
 		}
-		*(int*) 0x773e08 = *(int*) &v[1];
-		*(int*) 0x773e0c = *(int*) &v[2];
+		i = *(int*) &v[1];
+		r = *(int*) &v[2];
+		*(int*) 0x773e08 = i;
+		*(int*) 0x773e0c = r;
 		*(int*) 0x773e04 = *(int*) v;
 		d3_CameraDragLastX = *(short*) io_PolledCursorState;
 		*(int*) 0x773e10 = *(int*) &v[3];

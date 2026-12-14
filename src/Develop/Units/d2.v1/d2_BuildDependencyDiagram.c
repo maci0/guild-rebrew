@@ -57,8 +57,8 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 	}
 	d2_DependencyNodeCount = 0;
 
-	flag = -1;
 	i++;
+	flag = -1;
 	if (i >= *(unsigned char*) (rec + 0x22)) {
 		goto countcheck;
 	}
@@ -141,23 +141,23 @@ countcheck:
 	for (k = 1; k < d2_DepDiagramMaxDepth; k++) {
 		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
 			sum = 0;
-			num = 0;
+			v = 0;
 			for (h = 0; h < d2_DepDiagramDepthOffsets[k]; h++) {
 				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].item_id ==
 						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a ||
 					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].item_id ==
 						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b) {
 					sum += ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x;
-					num++;
+					v++;
 				}
 			}
-			if (num != 0) {
-				sum /= num;
+			if (v != 0) {
+				sum /= v;
 			}
 			((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x = sum;
 		}
 		do {
-			flag = 0;
+			v = 0;
 			for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
 				for (h = i + 1; h < d2_DepDiagramDepthOffsets[k + 1]; h++) {
 					if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x <
@@ -165,12 +165,12 @@ countcheck:
 						tmp = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i];
 						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i] =
 							((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h];
+						v = 1;
 						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h] = tmp;
-						flag = 1;
 					}
 				}
 			}
-		} while (flag);
+		} while (v);
 		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
 			h = i;
 			while (h < d2_DepDiagramDepthOffsets[k + 1] &&
@@ -206,10 +206,10 @@ countcheck:
 	min = width + 1;
 	for (k = 0; k < d2_DepDiagramMaxDepth; k++) {
 		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
-			if (min >= ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+			if (min > ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
 				min = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x;
 			}
-			if (max <= ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+			if (max < ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
 				max = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x;
 			}
 		}

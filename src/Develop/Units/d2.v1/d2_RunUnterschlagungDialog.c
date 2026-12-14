@@ -36,74 +36,79 @@ int d2_CheckActionBlocker(int a, int b);
 /* ADDRESS: GOLDDE 0x005b84b0 */
 int d2_RunUnterschlagungDialog(char* entity, int* request)
 {
-    int actor = (int) entity;
-    int a1 = (int) request;
-    char frame[0x114];
-    u16* p;
-    int dlg;
-    int v;
-    int h;
-    int h2;
-    u16* q;
+	int actor = (int) entity;
+	int a1 = (int) request;
+	char frame[0x114];
+	u16* p;
+	int dlg;
+	int v;
+	int h;
+	int h2;
+	u16* q;
 
-    memset(frame + 5, 0, 15);
+	memset(frame + 5, 0, 15);
 
+	*(int*) (frame + 0) = 0;
+	h = *(int*) a1;
+	frame[4] = 0;
 
-    *(int*) (frame + 0) = 0;
-    h = *(int*) a1;
-    frame[4] = 0;
-
-    if (h == 3) {
-        p = (u16*) actor;
-    } else if (h == 4) {
-        q = *(u16**) (a1 + 0x21c);
-        if (q == 0)
-            return 0x60;
-        p = q;
-    } else {
-        return 0x60;
-    }
-    amt_ProcessPrivilegeIncome(*p, 0, frame + 4);
-    v = gm_RandomMod(0xb0) & 0xffff;
-    h2 = ((double) (v + 0x19) * flt_0_005 * *(int*) (frame + 0x8));
-    if (((u8*) actor)[2] != 6) {
-        if (*(int*) (actor + 0x194) < 4)
-            return 0x20;
-        cm_RequestTransferCurrencyNoKill(*(int*) (actor + 4), -1, 0, h2);
-        cm_RequestModifyHealth(*(int*) (actor + 4), -4);
-        cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000, 0);
-        return *(int*) (frame + 0);
-    }
-    dlg = (int) d2_LoadForm(0, 0, UNTERSCHLAGUNG_FORM);
-    d2_SetOverlayAnimation(0, 0);
-    d2_CenterDialogWindows(dlg);
-    d2_SetForm(dlg, 1);
-    io_AppendText((char*) (0x1dc2), *(u16*) actor);
-    d2_DialogButtonAction = -1;
-    for (;;) {
-        if (d2_DialogButtonAction != -1) {
-            if (d2_DialogButtonAction == UNTERSCHLAGUNG_ACCEPT) {
-                if (d2_CheckActionBlocker(actor, 4) != 0) {
-                    cm_RequestTransferCurrencyNoKill(*(int*) (actor + 4), -1, 0, h2);
-                    cm_RequestModifyHealth(*(int*) (actor + 4), -4);
-                    h = cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000,
-                                     0);
-                    while (cm_GetCommandStatus(h) == 0)
-                        cm_StepCommandQueue();
-                    io_FormatTextBuffer(frame + 0x14, 0x1dc3, h2);
-                    d2_ShowModalMessageBox(frame + 0x14, 0);
-                    *(int*) (frame + 0) = 0x90;
-                    d2_DialogCloseRequested = 1;
-                }
-            } else if (d2_DialogButtonAction == 1) {
-                d2_DialogCloseRequested = 1;
-            }
-        }
-        if (io_RightButtonReleased != 0)
-            d2_DialogCloseRequested = 1;
-        if (main_RunFrameLoop((void*) d2_RunUnterschlagungDialog, 0x657c7) == 0) {
-            d2_DestroyForm(dlg);
-            return *(int*) (frame + 0);
-        }
-    }
+	if (h == 3) {
+		p = (u16*) actor;
+	}
+	else if (h == 4) {
+		q = *(u16**) (a1 + 0x21c);
+		if (q == 2) {
+			return 0x60;
+		}
+		p = q;
+	}
+	else {
+		return 0x60;
+	}
+	amt_ProcessPrivilegeIncome(*p, 0, frame + 4);
+	v = gm_RandomMod(0xb0) & 0xffff;
+	h2 = ((double) (v + 0x19) * flt_0_005 * *(int*) (frame + 0x8));
+	if (((u8*) actor)[2] != 6) {
+		if (*(int*) (actor + 0x194) < 4) {
+			return 0x20;
+		}
+		cm_RequestTransferCurrencyNoKill(*(int*) (4 + actor), -1, 0, h2);
+		cm_RequestModifyHealth(*(int*) (actor + 4), -4);
+		cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000, 0);
+		return *(int*) (frame + 0);
+	}
+	dlg = (int) d2_LoadForm(0, 0, UNTERSCHLAGUNG_FORM);
+	d2_SetOverlayAnimation(0, 0);
+	d2_CenterDialogWindows(dlg);
+	d2_SetForm(dlg, 1);
+	io_AppendText((char*) (0x1dc2), *(u16*) actor);
+	d2_DialogButtonAction = -1;
+	for (;;) {
+		if (d2_DialogButtonAction != -1) {
+			if (d2_DialogButtonAction == UNTERSCHLAGUNG_ACCEPT) {
+				if (d2_CheckActionBlocker(actor, 4) != 0) {
+					cm_RequestTransferCurrencyNoKill(*(int*) (actor + 4), -1, 0, h2);
+					cm_RequestModifyHealth(*(int*) (actor + 4), -4);
+					h = cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000, 0);
+					while (cm_GetCommandStatus(h) == 0) {
+						cm_StepCommandQueue();
+					}
+					io_FormatTextBuffer(frame + 0x14, 0x1dc3, h2);
+					d2_ShowModalMessageBox(frame + 0x14, 0);
+					*(volatile int*) (frame + 0) = 0x90;
+					d2_DialogCloseRequested = 1;
+				}
+			}
+			else if (d2_DialogButtonAction == 1) {
+				d2_DialogCloseRequested = 1;
+			}
+		}
+		if (io_RightButtonReleased != 0) {
+			d2_DialogCloseRequested = 1;
+		}
+		if (main_RunFrameLoop((void*) d2_RunUnterschlagungDialog, 0x657c7) == 0) {
+			d2_DestroyForm(dlg);
+			return *(int*) (frame + 0);
+		}
+	}
 }

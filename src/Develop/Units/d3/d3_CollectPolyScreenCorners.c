@@ -212,10 +212,10 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 		return 0;
 	}
 
-	corners.tl_y = *(int*) 0x1463594 - 1;
 	corners.target_tex = texture;
 	corners.tl_x = *(int*) 0x1463598 - 1;
 	corners.bl_x = corners.tl_x;
+	corners.tl_y = *(int*) 0x1463594 - 1;
 	corners.tr_y = corners.tl_y;
 	corners.tr_x = 0;
 	corners.bl_y = 0;
@@ -239,7 +239,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	minimum[1] = minimum[0];
 
 	for (i = 0; i < 4; ++i) {
-		if (((float*) corners.uv44)[i * 2] < minimum[0]) {
+		if (minimum[0] > ((float*) corners.uv44)[i * 2]) {
 			minimum[0] = ((float*) corners.uv44)[i * 2];
 		}
 		if (((float*) corners.uv44)[i * 2 + 1] < minimum[1]) {
@@ -292,29 +292,38 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	p[0] = ((float*) corners.v04)[side * 4];
 	p[1] = ((float*) corners.v04)[side * 4 + 1];
 	p[2] = ((float*) corners.v04)[side * 4 + 2];
-	a[0] = p[0] - ((float*) corners.v04)[high * 4];
-	a[1] = p[1] - ((float*) corners.v04)[high * 4 + 1];
-	a[2] = p[2] - ((float*) corners.v04)[high * 4 + 2];
-	b[0] = p[0] - ((float*) corners.v04)[low * 4];
-	b[1] = p[1] - ((float*) corners.v04)[low * 4 + 1];
-	b[2] = p[2] - ((float*) corners.v04)[low * 4 + 2];
+	ax = p[0] - ((float*) corners.v04)[high * 4];
+	ay = p[1] - ((float*) corners.v04)[high * 4 + 1];
+	az = p[2] - ((float*) corners.v04)[high * 4 + 2];
+	bx = p[0] - ((float*) corners.v04)[low * 4];
+	by = p[1] - ((float*) corners.v04)[low * 4 + 1];
+	bz = p[2] - ((float*) corners.v04)[low * 4 + 2];
+	a[0] = ax;
+	a[1] = ay;
+	a[2] = az;
+	b[0] = bx;
+	b[1] = by;
+	b[2] = bz;
 
-	n[0] = a[1] * b[2] - b[1] * a[2];
-	n[1] = b[0] * a[2] - b[2] * a[0];
-	crossXY1 = a[0] * b[1];
-	crossXY2 = b[0] * a[1];
-	n[2] = crossXY1 - crossXY2;
+	nx = ay * bz - by * az;
+	ny = bx * az - bz * ax;
+	crossXY1 = ax * by;
+	crossXY2 = bx * ay;
+	nz = crossXY1 - crossXY2;
+	n[0] = nx;
+	n[1] = ny;
+	n[2] = nz;
 
 	d[0] = screenX - *(float*) 0xfe75fc;
 	d[1] = -(screenY - *(float*) 0xfe7604);
 	d[2] = *(float*) 0xfc5348;
 
-	if (!(fabs((n[2] * d[2] + n[1] * d[1]) + n[0] * d[0]) > *(double*) 0x5ebb38)) {
+	if (!(*(double*) 0x5ebb38 < fabs((nz * d[2] + ny * d[1]) + nx * d[0]))) {
 		return 0;
 	}
 
-	distance = (((n[2] * p[2] + n[1] * p[1]) + n[0] * p[0]) + ((n[2] + n[1]) + n[0]) * *(float*) 0x5eb788) /
-			   ((n[2] * d[2] + n[1] * d[1]) + n[0] * d[0]);
+	distance = (((nz * p[2] + ny * p[1]) + nx * p[0]) + ((nz + ny) + nx) * *(float*) 0x5eb788) /
+			   ((nz * d[2] + ny * d[1]) + nx * d[0]);
 
 	inter[0] = distance * d[0];
 	inter[1] = distance * d[1];
@@ -323,13 +332,13 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	c[1] = p[1] - inter[1];
 	c[2] = p[2] - inter[2];
 
-	coefficientB = (c[0] * a[1] - c[1] * a[0]) / (crossXY2 - crossXY1);
+	coefficientB = (c[0] * ay - c[1] * ax) / (crossXY2 - crossXY1);
 	ex = -coefficientB;
-	c[0] = c[0] + b[0] * ex;
-	c[1] = c[1] + b[1] * ex;
-	c[2] = c[2] + b[2] * ex;
+	c[0] = c[0] + bx * ex;
+	c[1] = c[1] + by * ex;
+	c[2] = c[2] + bz * ex;
 
-	coefficientA = ((c[2] / a[2] + c[1] / a[1]) + c[0] / a[0]) * *(float*) 0x5eb948;
+	coefficientA = ((c[2] / az + c[1] / ay) + c[0] / ax) * *(float*) 0x5eb948;
 
 	if (coefficientA + coefficientB > 1.0) {
 		p[0] = ((float*) corners.v04)[remaining * 4];

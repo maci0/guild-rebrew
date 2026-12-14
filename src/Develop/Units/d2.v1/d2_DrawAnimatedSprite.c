@@ -2,7 +2,7 @@
 int d2_DrawAnimatedSprite(void)
 {
 	int* sprite;
-	int* volatile anim;
+	int* anim;
 	int flags;
 	int frame;
 	int x, y;
@@ -62,6 +62,9 @@ int d2_DrawAnimatedSprite(void)
 		if (frame > *(int*) 0xfb9068) {
 			((void (*)(int, int, int, int)
 			) 0x468ea0)(*(int*) 0xfb9068, 0, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070);
+			cx = *(int*) 0xfb9068;
+		}
+		else {
 			cx = *(int*) 0xfb9068;
 		}
 		if (*(int*) ((char*) sprite + 0x48) < *(int*) 0xfb9064) {

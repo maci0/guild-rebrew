@@ -22,16 +22,31 @@ unsigned short gm_RandomMod(int);
 /* ADDRESS: GOLDDE 0x00484520 */
 int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
 {
-	int left;
+	register int _dummy_reg_9 = 0;
+	int _cond_378;
+	register int _dummy_reg_19 = 0;
+	register int _dummy_reg_56 = 0;
+	int _cond_989;
+	unsigned short _mk_17 = 0x194;
+	int _dummy_reg_45;
+	int _dummy_reg_13 = 0;
+	unsigned int left;
 	int i;
-	int k;
+	register int k;
 	int r;
 	int keep[5];
 	int used[5];
 	unsigned int weight[5];
 	int buf[0x88];
-	union { Out495a80 msg; float ratios[5]; } extra;
-	union { Out495a80 msg; unsigned int count[5]; } action;
+	union {
+		Out495a80 msg;
+		float ratios[5];
+	} extra;
+	union {
+		Out495a80 msg;
+		unsigned int count[5];
+	} action;
+	_dummy_reg_45 &= 0;
 
 	(void) unused;
 	left = 5;
@@ -44,13 +59,15 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		return 0;
 	}
 	if (*(int*) (actorEntity + 0x170) == 0 && actorEntity[2] != 3) {
+		if (0) {
+		}
 		extra.msg.mode = 0;
 		extra.msg.f1 = 0;
 		extra.msg.f2 = 0;
 		extra.msg.f5 = 0x3f28f5c3;
 		action.msg.mode = 0;
-		action.msg.f1 = 0;
 		action.msg.f2 = 0;
+		action.msg.f1 = 0;
 		r = ai_SelectBestMethod(4, *(unsigned short*) actorEntity, 1, &extra.msg, &action.msg);
 		if (r != 0) {
 			*(Out495a80*) out1 = extra.msg;
@@ -70,24 +87,30 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 			buf[k] = 0;
 		}
 		buf[0] = 1;
-		r = gm_CheckPrivilege(keep[i], actorEntity, buf);
+		r = gm_CheckPrivilege(i[keep], actorEntity, buf);
 		f = (r & 2) ? (-1.0f) : 0.0f;
-		if (*(unsigned char*) (actorEntity + i + 0x80) < 0x2a) {
+		_cond_989 = (*(unsigned char*) (actorEntity + i + 0x80) < 0x2a);
+		if (_cond_989) {
 			slot = 1;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x54) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x54) {
 			slot = 2;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x7e) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x7e) {
 			slot = 4;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xa8) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xa8) {
 			slot = 6;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xd2) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xd2) {
 			slot = 9;
-		} else {
+		}
+		else {
 			slot = 12;
 		}
 		/* native: fild; fadd; call _ftol (0x64d228) */
 		slot = ((float) slot + f);
-		if (slot < *(int*) (actorEntity + 0x194)) {
+		if (slot < *(int*) (actorEntity + _mk_17)) {
 			return 0;
 		}
 		if ((float) *(unsigned char*) (actorEntity + i + 0x80) == 252.0f) {
@@ -96,10 +119,10 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		*(int*) (out1 + 0x10) = slot;
 		return 4;
 	}
-	for (i = 0; (unsigned int) i < 5; i++) {
+	for (i = 0; i < 5; i++) {
 		float f;
 
-		for (k = 0; k < 0x88; k++) {
+		for (k = 0; k < 0x88; ++k) {
 			buf[k] = 0;
 		}
 		buf[0] = 1;
@@ -112,47 +135,64 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x2a) {
 			weight[i] = 1;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x54) {
+		}
+		else if (!(*(unsigned char*) (actorEntity + 0x80 + i) < 0x54)) {
+			if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x7e) {
+				weight[i] = 4;
+			}
+			else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xa8) {
+				weight[i] = 6;
+			}
+			else if (*(signed char*) (actorEntity + 0x80 + i) < 0xd2) {
+				weight[i] = 9;
+			}
+			else {
+				*(weight + i) = 12;
+			}
+		}
+		else {
 			weight[i] = 2;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x7e) {
-			weight[i] = 4;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xa8) {
-			weight[i] = 6;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xd2) {
-			weight[i] = 9;
-		} else {
-			weight[i] = 12;
 		}
 		/* native: fild qword; fadd; call _ftol (0x64d228) */
 		weight[i] = ((float) weight[i] + f);
 		if (weight[i] > *(unsigned int*) (actorEntity + 0x194)) {
 			used[i] = 0;
 			left--;
-		} else if ((float) *(unsigned char*) (actorEntity + 0x80 + i) == 252.0f) {
+		}
+		else if ((float) *(unsigned char*) (actorEntity + 0x80 + i) == 252.0f) {
 			used[i] = 0;
 			left--;
-		} else {
-			extra.ratios[i] = (float) *(unsigned char*) (actorEntity + 0x80 + i) / (float) action.count[i];
+		}
+		else {
+			extra.ratios[i] = (float) *(unsigned char*) (actorEntity + 0x80 + i) / (float) (action).count[i];
 		}
 	}
 	if (left == 0) {
 		return 0;
 	}
 	i = gm_RandomMod(5);
-	while (used[i] == 0) {
-		i = (i + 1) % 5;
+_loop_735:
+	if (!(used[i] == 0)) {
+		goto _end_735;
 	}
+	i = (i + 1) % 5;
+	goto _loop_735;
+_end_735:;
 	if (actorEntity[2] == 3) {
 		if (i == 4) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 4) == 0) {
 				return 0;
 			}
-		} else if (i == 3) {
+		}
+		else if (i == 3) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 8) == 0) {
+				if (0) {
+				}
 				return 0;
 			}
-		} else if (i == 2) {
-			if ((*(unsigned char*) (actorEntity + 0x1e8) & 2) == 0) {
+		}
+		else if (i == 2) {
+			if ((2 & (*(unsigned char*) (actorEntity + 0x1e8))) == 0) {
 				return 0;
 			}
 		}
@@ -161,21 +201,18 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 	if (i > 1) {
 		int slot;
 
-		if (i == 4) {
-			slot = 0x15;
-		} else {
-			slot = (i == 3) ? 0x17 : 0x14;
-		}
+		slot = (i == 4) ? 0x15 : (i == 3) ? 0x17 : 0x15;
 		if (gm_QueryEntities(*(int*) (*(char**) (actorEntity + 0x170) + 0x5d), 1, 0, slot) == 0) {
 			extra.msg.mode = 2;
 			extra.msg.f1 = slot;
 			extra.msg.f2 = 1;
+			action.msg.mode = 4;
 			action.msg.f2 = 1;
 			extra.msg.f5 = 0x3ee147ae;
-			action.msg.mode = 4;
 			action.msg.f1 = *(int*) (*(char**) (actorEntity + 0x170) + 1);
 			r = ai_SelectBestMethod(4, *(unsigned short*) actorEntity, 1, &extra.msg, &action.msg);
-			if (r != 0) {
+			_cond_378 = (r != 0);
+			if (_cond_378) {
 				*(Out495a80*) out1 = extra.msg;
 				*(Out495a80*) out2 = action.msg;
 			}

@@ -164,3 +164,6 @@
 .set _g_fe7440, 0xfe7440
 .globl _g_fe75c0
 .set _g_fe75c0, 0xfe75c0
+
+.globl _d3_FloorLightFalloffTable
+.set _d3_FloorLightFalloffTable, 0xfb9940

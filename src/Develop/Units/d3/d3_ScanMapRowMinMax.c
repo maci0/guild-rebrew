@@ -177,8 +177,8 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	else {
 		/* general triangle: the top row collapses to the apex */
 		slope_a = ((double) (cx - ax) / (double) (cy - ay));
-		left = ax;
-		right = left;
+		left = (float) ax;
+		right = ax;
 		slope_b = ((double) (bx - ax) / (double) (by - ay));
 		hit = 1;
 		for (y = ay; y <= by; y++) {

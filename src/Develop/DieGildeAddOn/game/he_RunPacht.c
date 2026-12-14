@@ -41,21 +41,28 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDDE 0x0053af40 */
 void he_RunPacht(char* e)
 {
+	char _pad_40[12];
+	int _dummy_reg_57;
+	int _dummy_reg_72 = 0;
+	int _cond_204;
 	struct {
 		int n;
 		int ids[8];
 	} L;
+	unsigned char msg[0x114];
 	int vals[8];
-	char msg[0x114];
 	char buf[0x200];
 	House_554b90* h;
-	int i;
-	int k;
+	register int i;
 	int m;
+	int k;
 	int v;
 	int r;
+	_dummy_reg_57 = 0;
+	_dummy_reg_72 = 0;
 
-	if (((HE_ACTION_RECORD*) e)->f_70 == -1) {
+	_cond_204 = (((HE_ACTION_RECORD*) e)->f_70 == -1);
+	if (_cond_204) {
 		he_FreeAction(e);
 		return;
 	}
@@ -65,7 +72,7 @@ void he_RunPacht(char* e)
 	switch (((HE_ACTION_RECORD*) e)->f_70) {
 	case 0:
 		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
-		if (r == 0) {
+		if (!r) {
 			cm_SendSetHE(-1, e);
 			return;
 		}
@@ -90,13 +97,15 @@ void he_RunPacht(char* e)
 		for (i = 0; i < 768; i++) {
 			h = &gm_EntitySlotTable[i];
 
-			if (L.n >= 8) {
-				break;
+			if (!(L.n >= 8)) {
+				if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 &&
+					gm_AccumulateTyped2(h) >= ((HE_ACTION_RECORD*) e)->f_b0) {
+					((int*) (msg + 0x34))[L.n] = h->handle;
+					L.n++;
+				}
 			}
-			if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 &&
-				gm_AccumulateTyped2(h) >= ((HE_ACTION_RECORD*) e)->f_b0) {
-				((int*) (msg + 0x34))[L.n] = h->handle;
-				L.n++;
+			else {
+				break;
 			}
 		}
 		for (h = gm_EntitySlotTable; h < gm_EntitySlotTable + 768; h++) {
@@ -115,6 +124,7 @@ void he_RunPacht(char* e)
 				shift:
 					if (k < 7) {
 						for (m = 7; m > k; m--) {
+							int _reg_8;
 							L.ids[m] = L.ids[m - 1];
 							vals[m] = vals[m - 1];
 						}
@@ -131,25 +141,27 @@ void he_RunPacht(char* e)
 				break;
 			}
 			if (L.ids[k] != -1) {
-				((int*) (msg + 0x34))[L.n] = L.ids[k];
+				((int*) (0x34 + msg))[L.n] = L.ids[k];
 				L.n++;
 			}
 		}
 		if (L.n != 0) {
 			msg[8] = 0xa;
+			*(volatile int*) (msg + 0x14) = -1;
 			msg[0x26] = 0x22;
-			*(int*) (msg + 0x14) = -1;
-			msg[0x30] = L.n;
-			*(int*) (msg + 0xc) = gm_EntitySlotTable[gm_LocalPlayerSlot].handle;
+			{
+				register int _reg_68;
+				*(int*) (msg + 0xc) = gm_EntitySlotTable[gm_LocalPlayerSlot].handle;
+			}
 			*(int*) (msg + 0x80) = ((HE_ACTION_RECORD*) e)->f_b0;
 			*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) e)->f_ac.s32;
-			*(int*) (msg + 0x84) = 0;
+			*(int*) (0x84 + msg) = 0;
 			*(Pos_554b90*) (msg + 0x18) = gm_GameTime;
 			gm_AddTime(msg + 0x18, 0, 0x1e, 0);
 			cm_EnqueueStagedPacket(msg);
 		}
 		*(Pos_554b90*) (e + 0x52) = gm_GameTime;
-		gm_AddTime(e + 0x52, 0x18, 0, 0);
+		gm_AddTime(0x52 + e, 0x18, 0, 0);
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	}

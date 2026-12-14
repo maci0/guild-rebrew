@@ -10,6 +10,7 @@ void d3_GridPointToWorld(char*, int, int, float*);
 /* ADDRESS: GOLDTL 0x004cecf0 */
 unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int* outRow, int selectFarthest)
 {
+	int found;
 	char* m;
 	float start[4];
 	float hit[4];
@@ -23,7 +24,6 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 	int y1;
 	int x2;
 	int y2;
-	int found;
 	int i;
 	int x;
 	int y;
@@ -52,7 +52,9 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 			maxy = row + i;
 		}
 		miny = row - i;
-		if (miny < 0) miny = 0;
+		if (miny < 0) {
+			miny = 0;
+		}
 		for (y = miny; y <= maxy; y++) {
 			span = i - abs(row - y);
 			maxx = *(int*) (m + 0x20) - 1;
@@ -60,7 +62,9 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 				maxx = span + col;
 			}
 			minx = col - span;
-			if (minx < 0) minx = 0;
+			if (minx < 0) {
+				minx = 0;
+			}
 			for (x = minx; x <= maxx; x++) {
 				if (!gm_IsMapTileWalkable(x, y)) {
 					continue;
@@ -94,7 +98,7 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 		*outRow = y1;
 		return 1;
 	}
-	*outRow = y2;
 	*outColumn = x2;
+	*outRow = y2;
 	return 1;
 }

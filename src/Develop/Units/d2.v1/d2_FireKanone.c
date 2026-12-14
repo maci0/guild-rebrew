@@ -139,11 +139,12 @@ int d2_FireKanone(Emitter* emitter, char* building)
 	speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
 	b = row->f08;
 #else
-	speed = (k * ((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f04 -
-			 ((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f00) *
-				((float) slot1 * 0.01f) +
-			((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f00;
-	b = ((CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE)[slot0].f08;
+	{
+		CANNON_ROW_588AA0* row;
+		row = (CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE + slot0;
+		speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
+		b = row->f08;
+	}
 #endif
 	d2_ResetKanoneHitTable();
 	dir1 = emitter->dir1;
@@ -160,7 +161,7 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		h = gm_SendCannonVolleys(
 			building,
-			(char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
+			(char*) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			(unsigned int*) &p0,
 			0,
 			0,

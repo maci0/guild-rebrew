@@ -228,7 +228,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 			break;
 		}
 	}
-	e->flags &= ~0x100;
+	*(unsigned short*) ((char*) &e->flags + 1) &= 0xfe;
 	if (found) {
 		goto after_start;
 	}
@@ -245,8 +245,8 @@ next_phase:
 				int amt;
 
 				prod = &ai_ProductionGoodsPlans[i];
-				if (prod->min_1 <= ((OBJECT_INSTANCE*) stk)->f_1c.u8[0] &&
-					prod->min_2 <= ((OBJECT_INSTANCE*) stk)->f_1c.u8[1] &&
+				if (((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= prod->min_1 &&
+					((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= prod->min_2 &&
 					prod->capacity >= ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036) {
 					obj = gm_FindCityItemHolder(prod->goods_id);
 					if (obj != 0) {
@@ -288,7 +288,12 @@ next_phase:
 		if ((prod->flags & 0x400) != 0) {
 			continue;
 		}
-		if ((*type_entry(prod->goods_id) == 0x17 || *type_entry(prod->goods_id) == 0x25) && prod->stock >= 5) {
+		if (*type_entry(prod->goods_id) == 0x17) {
+			if (prod->stock >= 5) {
+				continue;
+			}
+		}
+		if (*type_entry(prod->goods_id) == 0x25 && prod->stock >= 5) {
 			continue;
 		}
 		if (((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < prod->min_1) {
@@ -314,15 +319,34 @@ next_phase:
 	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		prod = &ai_ProductionGoodsPlans[order[6 + i]];
-		if ((prod->flags & 0x400) == 0 &&
-			!((*type_entry(prod->goods_id) == 0x17 || *type_entry(prod->goods_id) == 0x25) && prod->stock >= 5) &&
-			((OBJECT_INSTANCE*) stk)->f_1c.u8[0] >= prod->min_1 &&
-			((OBJECT_INSTANCE*) stk)->f_1c.u8[1] >= prod->min_2 &&
-			prod->capacity >= ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 &&
-			(rec = gm_FindCityItemHolder(prod->goods_id)) != 0 &&
-			(t = gm_eval_SlotVoll(rec, prod->goods_id, 1000000)) >=
-				((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 + prod->stock &&
-			ai_CanProduceGood(e, prod, 0) != 0) {
+		if ((prod->flags & 0x400) != 0) {
+			continue;
+		}
+		if (*type_entry(prod->goods_id) == 0x17) {
+			if (prod->stock >= 5) {
+				continue;
+			}
+		}
+		if (*type_entry(prod->goods_id) == 0x25 && prod->stock >= 5) {
+			continue;
+		}
+		if (((OBJECT_INSTANCE*) stk)->f_1c.u8[0] < prod->min_1) {
+			continue;
+		}
+		if (((OBJECT_INSTANCE*) stk)->f_1c.u8[1] < prod->min_2) {
+			continue;
+		}
+		if (prod->capacity < ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036) {
+			continue;
+		}
+		if ((rec = gm_FindCityItemHolder(prod->goods_id)) == 0) {
+			continue;
+		}
+		if (gm_eval_SlotVoll(rec, prod->goods_id, 1000000) <
+			((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->value_036 + prod->stock) {
+			continue;
+		}
+		if (ai_CanProduceGood(e, prod, 0) != 0) {
 			ai_PlanGoodIngredients(e, &ai_ProductionGoodsPlans[order[6 + i]]);
 			e->item = ai_ProductionGoodsPlans[order[6 + i]].goods_id;
 			wsprintfA(

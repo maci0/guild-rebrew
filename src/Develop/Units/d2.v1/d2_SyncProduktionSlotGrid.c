@@ -170,11 +170,11 @@ _end_4:;
 		v13 = &v13[0xe];
 	} while ((int) v13 < ADDR_779150);
 
-	if (!CountDisplayCounters() && ((*(unsigned int*) &d2_SelectedEntityUiFlags & 0x200) && *(int*) ADDR_14CE8D8)) {
+	if ((*(unsigned int*) &d2_SelectedEntityUiFlags & 0x200) && *(int*) ADDR_14CE8D8 && !CountDisplayCounters()) {
 		v7 = (int*) ADDR_778DC0;
 		do {
 			if (*v7 != -1) {
-				if (!(*v7 == d2_CurrentElementId)) {
+				if ((*v7 == d2_CurrentElementId)) {
 					if (0) {
 					}
 					v8 = v7[-8];

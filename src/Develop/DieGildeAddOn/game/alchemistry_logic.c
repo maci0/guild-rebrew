@@ -434,6 +434,7 @@ ret_false:
 	{
 		char* src;
 		char* dst;
+		char c;
 
 #if defined(REBREW_GOLDDE)
 		src = *(char**) (0x145a868 + *(int*) (cmd_payload + 0x18) * 4);
@@ -441,16 +442,20 @@ ret_false:
 		src = *(char**) (0x14b5908 + *(int*) (cmd_payload + 0x18) * 4);
 #endif
 		dst = slot + 0x30;
-		while ((*dst++ = *src++) != 0) {
-		}
+		do {
+			c = *src++;
+			*dst++ = c;
+		} while (c != 0);
 #if defined(REBREW_GOLDDE)
 		src = *(char**) (0x145a8cc + *(int*) (cmd_payload + 0x1c) * 4);
 #else
 		src = *(char**) (0x14b596c + *(int*) (cmd_payload + 0x1c) * 4);
 #endif
 		dst = slot + 0x40;
-		while ((*dst++ = *src++) != 0) {
-		}
+		do {
+			c = *src++;
+			*dst++ = c;
+		} while (c != 0);
 	}
 #endif
 

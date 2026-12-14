@@ -19,10 +19,11 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 {
 	char* context[2];
 	char* light;
-	unsigned char *heights, *mask, *output, *previous, *next, *corners;
+	unsigned char *heights, *mask, *output, *previous, *next, *corners, *out_ptr;
 	float direction[3];
 	float strength, gradient, vertical, horizontal, vertical_squared;
-	float slope_x, slope_y, inverse_length, normal_x, normal_y, dot, channel;
+	float slope_x, slope_y, inverse_length, dot, channel;
+	volatile float normal_x, normal_y;
 	int value, channel_int, diff_x, diff_y;
 	int width, row, x, y, level, step, size;
 	int steps[3];
@@ -75,7 +76,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 					dot += direction[0] * normal_x;
 					if (dot < flt_0_0) {
 						channel_int = (int) (dot * *(double*) 0x5ebad8);
-						channel = strength * ((float*) 0xfb9940)[-channel_int];
+						channel = strength * d3_FloorLightFalloffTable[-channel_int];
 						value = (int) channel;
 						if ((unsigned int) value > 127) {
 							value = 127;
@@ -106,6 +107,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 		size = self->f_0.s32 / step;
 		output = *(unsigned char**) (((char*) self) + 0x24 + level * 4);
 		for (y = 0; y < size - 1; ++y) {
+			out_ptr = output + y * size;
 			for (x = 0; x < size - 1; ++x) {
 				corners = mask + (self->f_0.s32 * y + x) * step;
 				a = corners[0] >> 7;

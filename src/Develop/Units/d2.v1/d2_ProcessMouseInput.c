@@ -156,9 +156,10 @@ void d2_ProcessMouseInput(void)
 		MOUSE_WINDOW_ID = MOUSE_HIT_WINDOW;
 		MOUSE_CHILD_INDEX = -1;
 		v4 = 0;
-		v7 = MOUSE_WINDOW(MOUSE_HIT_WINDOW).count;
+		v5 = (int*) &MOUSE_WINDOW(MOUSE_HIT_WINDOW);
+		v7 = MOUSE_FIELD((int) v5, 0x2c, 0x2c);
 		if (v7 > 0) {
-			v5 = MOUSE_CHILDREN(MOUSE_WINDOW(MOUSE_HIT_WINDOW));
+			v5 = (int*) MOUSE_FIELD((int) v5, 0x28, 0x28);
 			do {
 				if (*v5 == MOUSE_CONTROL_ID) {
 					MOUSE_CHILD_INDEX = v4;
@@ -168,7 +169,8 @@ void d2_ProcessMouseInput(void)
 				v5 = v5 + 1;
 			} while (v4 < v7);
 		}
-	} else {
+	}
+	else {
 		MOUSE_WINDOW_ID = -1;
 	}
 	d2_UpdateMouseHoverAndScroll();
@@ -177,7 +179,7 @@ void d2_ProcessMouseInput(void)
 		if (MOUSE_ACTION != -1) {
 			v4 = (int) &MOUSE_CONTROL(MOUSE_CONTROL_ID);
 			if ((MOUSE_FIELD(v4, 0x48, 0x58) != 0 || MOUSE_FIELD(v4, 0x4c, 0x5c) != 0) &&
-			    MOUSE_FIELD(v4, 0x18, 0x20) != 0x45) {
+				MOUSE_FIELD(v4, 0x18, 0x20) != 0x45) {
 				MOUSE_BUTTON = MOUSE_ACTION;
 				MOUSE_HANDLED = 1;
 				v1 = (unsigned int*) MOUSE_FIELD(v4, 0x40, 0x50);
@@ -185,7 +187,8 @@ void d2_ProcessMouseInput(void)
 					if (v1[0x67] != 0 && v1[0x66] == 0) {
 						MOUSE_FORM_ID = *v1;
 					}
-				} else {
+				}
+				else {
 					MOUSE_FORM_ID = -1;
 				}
 				if (MOUSE_FIELD(v4, 0x48, 0x58) != 0) {
@@ -193,21 +196,28 @@ void d2_ProcessMouseInput(void)
 					MOUSE_CONTROL_STATE(MOUSE_CONTROL(MOUSE_CONTROL_ID)) =
 						MOUSE_CONTROL_TOGGLE(MOUSE_CONTROL(MOUSE_CONTROL_ID));
 					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
-				} else if (MOUSE_ACTION != 1) {
-					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
-				} else {
+				}
+				else if (MOUSE_ACTION == 1) {
 					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_ALTERNATE_SOUND, 1, 0x3f, 0x7f, 0, 0);
+				}
+				else {
+					sb_PlayVoice(MOUSE_SOUND_BANK, MOUSE_CLICK_SOUND, 1, 0x3f, 0x7f, 0, 0);
 				}
 				v7 = MOUSE_CONTROL_ID;
 				found = 0;
-				for (v4 = 0; found == 0 && v4 < 8; v4++) {
+				v4 = 0;
+				do {
+					if (found != 0) {
+						break;
+					}
 					for (v6 = 0; v6 < MOUSE_RADIO[v4].count; v6++) {
 						if (MOUSE_RADIO[v4].ids[v6] == v7) {
 							for (v8 = 0; v8 < MOUSE_RADIO[v4].count; v8++) {
 								v2 = MOUSE_RADIO[v4].ids[v8];
 								if (v2 != v7) {
 									MOUSE_SET_RADIO(v2, 0);
-								} else {
+								}
+								else {
 									MOUSE_SET_RADIO(v2, 1);
 									MOUSE_RADIO[v4].sel = v8;
 								}
@@ -216,7 +226,8 @@ void d2_ProcessMouseInput(void)
 							found = 1;
 						}
 					}
-				}
+					v4 += 1;
+				} while (v4 < 8);
 				if (MOUSE_BUTTON != MOUSE_PREVIOUS_BUTTON) {
 					MOUSE_PREVIOUS_BUTTON = MOUSE_BUTTON;
 				}
@@ -226,42 +237,37 @@ void d2_ProcessMouseInput(void)
 		if (v7 != -1) {
 			MOUSE_HOVERED_CONTROL = (int) &MOUSE_CONTROL(v7);
 		}
-	} else {
+	}
+	else {
 		MOUSE_BUTTON = -1;
 		MOUSE_HOVERED_CONTROL = 0;
 		MOUSE_PRESSED_CHILD = -1;
 	}
 	MOUSE_PRESSED_RECT = -1;
 	MOUSE_HOVERED_RECT = -1;
-	v7 = 0;
-	rect = MOUSE_RECT_TABLE;
-	do {
-		if (MOUSE_X >= rect->a &&
-		    MOUSE_X <= rect->a + rect->c &&
-		    MOUSE_Y >= rect->b &&
-		    MOUSE_Y <= rect->b + rect->d &&
-		    rect->used != 0) {
+	for (v7 = 0; v7 < 32; v7++) {
+		rect = &MOUSE_RECT_TABLE[v7];
+		if (MOUSE_X >= rect->a && MOUSE_X <= rect->a + rect->c && MOUSE_Y >= rect->b && MOUSE_Y <= rect->b + rect->d &&
+			rect->used != 0) {
 			MOUSE_HOVERED_RECT = v7;
 			if (MOUSE_CLICK != 0) {
 				MOUSE_PRESSED_RECT = v7;
 			}
 			break;
 		}
-		rect++;
-		v7 += 1;
-	} while (rect < MOUSE_RECT_TABLE + 32);
+	}
 	v8 = MOUSE_WINDOW_ID;
 	if (v8 != -1) {
 		v4 = (int) &MOUSE_WINDOW(v8);
-		if (MOUSE_DOWN != 0 &&
-		    (((unsigned char) MOUSE_FIELD(v4, 0xc, 0x14)) & 0x20) != 0 &&
-		    MOUSE_X > MOUSE_DIMENSION(v4, 8, 0xc) + MOUSE_DIMENSION(v4, 4, 4) - 0xc) {
+		if (MOUSE_DOWN != 0 && (((unsigned char) MOUSE_FIELD(v4, 0xc, 0x14)) & 0x20) != 0 &&
+			MOUSE_X > MOUSE_DIMENSION(v4, 8, 0xc) + MOUSE_DIMENSION(v4, 4, 4) - 0xc) {
 			v2 = MOUSE_DIMENSION(v4, 6, 8);
 			if (MOUSE_Y > v2 + 0xa) {
 				v6 = MOUSE_DIMENSION(v4, 0xa, 0x10);
-				if (MOUSE_Y < v6 + v2 - 0xa) {
+				if (MOUSE_Y < v2 + v6 - 0xa) {
 					v6 -= 0x18;
-					MOUSE_FIELD(v4, 0x248, 0x258) = v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6 + 4;
+					v7 = ((MOUSE_Y - v2 - 0xc) * MOUSE_FIELD(v4, 0x244, 0x254)) / v6 + 4;
+					MOUSE_FIELD(v4, 0x248, 0x258) = v7;
 					v2 = v7 / MOUSE_FONT_HEIGHT;
 					MOUSE_FIELD(v4, 0x238, 0x248) = v2;
 					MOUSE_FIELD(v4, 0x34, 0x44) = MOUSE_FIELD(v4, 0x38 + v2 * 4, 0x48 + v2 * 4);

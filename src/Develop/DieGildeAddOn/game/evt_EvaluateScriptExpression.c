@@ -143,9 +143,9 @@ int evt_EvaluateScriptExpression(char* pEnd)
 					n = n;
 					break;
 				case 6:
-					n = (int) sym->data + index * 0x60;
+					n = index * 0x60 + (int) sym->data;
 					{
-						char* src = (char*) n;
+						char* src = (char*) ((int) sym->data + index * 0x60);
 						char* dst = evt_StringResult;
 						char c;
 						do {
@@ -153,6 +153,9 @@ int evt_EvaluateScriptExpression(char* pEnd)
 							*dst++ = c;
 						} while (c);
 					}
+					break;
+				case 7:
+					n = n;
 					break;
 				}
 			}
@@ -181,10 +184,12 @@ int evt_EvaluateScriptExpression(char* pEnd)
 				return 0;
 			}
 			else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
+				char* q;
 				*(char**) 0x6332d8 = (char*) t.u.num;
 				level = 2;
 				op = 2;
-				*(char**) (evt_CurrentScript + 0x118) = *(char**) (evt_CurrentScript + 0x118) + 1;
+				q = *(char**) (evt_CurrentScript + 0x118);
+				*(char**) (evt_CurrentScript + 0x118) = q + 1;
 			}
 			switch (level) {
 			case 0xc:

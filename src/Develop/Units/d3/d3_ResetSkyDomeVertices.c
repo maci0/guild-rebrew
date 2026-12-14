@@ -5,8 +5,10 @@
 #define d3_SKY_VIEWPORT ((int*) 0xfc2930)
 #define d3_SKY_CORNER_RAYS ((float (*)[4]) 0xfc2960)
 
-void d3_ResetSkyDomeVertices(char* sky, char flags)
+void d3_ResetSkyDomeVertices(register char* sky, char flags)
 {
+	unsigned char _mk_9 = 3;
+	register int _dummy_96;
 	float direction[4];
 	float edges[2][4];
 	float row_fraction;
@@ -38,16 +40,18 @@ void d3_ResetSkyDomeVertices(char* sky, char flags)
 		d3_LerpVec3(d3_SKY_CORNER_RAYS[3], d3_SKY_CORNER_RAYS[1], row_fraction, edges[0]);
 		d3_LerpVec3(d3_SKY_CORNER_RAYS[2], d3_SKY_CORNER_RAYS[0], row_fraction, edges[1]);
 		screen_x = d3_SKY_VIEWPORT[0];
-		for (column = 0; column < 8; column++) {
+		column = 0;
+		for (; column < 8;) {
 			d3_LerpVec3(edges[0], edges[1], (float) column * 0.14285715f, direction);
 			d3_NormalizeVector(direction);
-			sample = row * 8 + column;
+			sample = column + (row * 8);
 			vertices[sample][0] = screen_x;
 			vertices[sample][1] = screen_y;
 			vertices[sample][2] = 1.0f;
 			vertices[sample][3] = 1.0f;
-			dome_samples[sample][3] = atan2(direction[0], direction[2]);
+			dome_samples[sample][_mk_9] = atan2(direction[0], direction[2]);
 			screen_x += column_step;
+			column++;
 		}
 		screen_y += row_step;
 	}

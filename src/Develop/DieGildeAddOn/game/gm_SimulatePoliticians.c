@@ -106,7 +106,8 @@ void gm_SimulatePoliticians(struct job* job)
 				cm_RequestChangeBits(entity->entity_id.u32, 0x1c8, 4, 0, 0x1000);
 				return;
 			}
-			if ((POLITICIAN_GAME_HOUR & 0xffff) <= (signed char) job->pada[2] + 1) {
+			value = POLITICIAN_GAME_HOUR;
+			if ((value & 0xffff) <= (signed char) job->pada[2] + 1) {
 				return;
 			}
 			job->flags &= 0xbf;
@@ -135,7 +136,7 @@ void gm_SimulatePoliticians(struct job* job)
 		candidate = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		count = 0;
 		if (candidate != 0) {
-			while (candidate != 0) {
+			do {
 				if (count >= 0x20) {
 					break;
 				}
@@ -144,7 +145,7 @@ void gm_SimulatePoliticians(struct job* job)
 					count++;
 				}
 				candidate = gm_FindNextFilteredEntity();
-			}
+			} while (candidate != 0);
 			if (count != 0 && he_PickNearestWirtshaus((char*) entity, count, (void**) list, &divisor, &found) != 0) {
 				gm_SearchTable67(divisor);
 			}
@@ -156,25 +157,17 @@ void gm_SimulatePoliticians(struct job* job)
 		divisor = (unsigned char) job->pada[0];
 		value = (value + divisor) % 0x100;
 		do {
-			entity = (ENTITY_SLOT*) (POLITICIAN_BUILDING_INST + value * 0xa9);
-			record = (char*) entity;
-			if (*(char*) entity != 0) {
-				type = *(POLITICIAN_BUILDING_PROT + (unsigned char) *(char*) entity * 0x24d);
-				bit_lo = 0;
-				bit_hi = 0;
-				if (type > 0x1f) {
-					bit_hi = 1 << (type - 0x20);
-				}
-				else {
-					bit_lo = 1 << type;
-				}
-				if (*(int*) ((char*) entity + 0x61) != 0) {
+			record = (char*) (POLITICIAN_BUILDING_INST + value * 0xa9);
+			if (*(char*) record != 0) {
+				type = *(POLITICIAN_BUILDING_PROT + (unsigned char) *(char*) record * 0x24d);
+				bit_hi = type > 0x1f ? 1 << (type - 0x20) : 0;
+				bit_lo = type <= 0x1f ? 1 << type : 0;
+				if (*(int*) (record + 0x61) != 0) {
 					if ((bit_lo & 0xa7f4c3a0) != 0 || (bit_hi & 1) != 0) {
 						break;
 					}
 				}
-				entity = 0;
-				record = (char*) entity;
+				record = 0;
 			}
 			found--;
 			value = (divisor + value) % 0x100;

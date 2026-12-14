@@ -201,10 +201,8 @@ haveSelection:
 				if (p != zero) {
 					ACTIVE_CONTROL_MARK(p[0x4d]) = zero;
 				}
+				ACTIVE_SELECTION = candidateControl;
 				ACTIVE_CONTROL_MARK(candidateControl[0x4d]) = 1;
-				ACTIVE_VALUE = candidateControl[0x4b];
-				v8 = *(int*) &ACTIVE_CONTROL(candidateControl[0x4d]).parent;
-				ACTIVE_IDLE = 0;
 				ACTIVE_RELATIVE_Y = ACTIVE_BOTTOM - v7;
 				ACTIVE_VALUE = candidateControl[0x4b];
 				ACTIVE_IDLE = zero;

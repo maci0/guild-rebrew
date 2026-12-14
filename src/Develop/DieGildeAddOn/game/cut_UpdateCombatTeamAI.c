@@ -100,16 +100,6 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 		val = gm_GetEntityHealthRatio(s) * 100.0;
 		status = val;
 		if (status >= 0x14 || gm_RandomMod(0x64) <= 0x1e) {
-			status = cut_FindCombatTarget(s);
-			if (status == 0) {
-				continue;
-			}
-			tmp[5] = *(int*) (status + 4);
-			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
-			tmp[1] = 2;
-			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
-		}
-		else {
 			int scene;
 			int map_x;
 			float height;
@@ -124,6 +114,16 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			tmp[4] = map_x;
 			tmp[1] = 3;
 			tmp[5] = map_y;
+			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
+		}
+		else {
+			status = cut_FindCombatTarget(s);
+			if (status == 0) {
+				continue;
+			}
+			tmp[1] = 2;
+			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
+			tmp[5] = *(int*) (status + 4);
 			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
 		}
 	}

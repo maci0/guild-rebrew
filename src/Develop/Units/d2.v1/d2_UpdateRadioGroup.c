@@ -138,8 +138,8 @@ void d2_UpdateRadioGroup(int groupIndex)
 		}
 	}
 #else
-	int sel;
 	int count;
+	int sel;
 	int i;
 	int alt;
 	int id;
@@ -159,7 +159,8 @@ void d2_UpdateRadioGroup(int groupIndex)
 	scan:
 		if (!tp_d2_SelectedControl) {
 			for (i = 0; i < count; i++) {
-				if (g_102cbc4[groupIndex].ids[i] == d2_CurrentElementId &&
+				id = g_102cbc4[groupIndex].ids[i];
+				if (id == d2_CurrentElementId &&
 					(!(*(unsigned char*) (groupIndex * 0x8c + (unsigned long) &d2_RadioGroups) & 1) ||
 					 io_LeftButtonClicked)) {
 					sel = i;
@@ -171,20 +172,21 @@ void d2_UpdateRadioGroup(int groupIndex)
 		}
 	}
 	key = io_LastKeyScancode;
-	id = d2_HoverWheelWindow;
-	if (key == (char) 0xc8 || (io_MouseWheelDown && id == -1)) {
+	if (key == (char) 0xc8 || (io_MouseWheelDown && d2_HoverWheelWindow == -1)) {
 		sel--;
 		alt = io_MouseWheelDown;
 	}
-	else if (key == (char) 0xd0 || (io_MouseWheelUp && id == -1)) {
+	else if (key == (char) 0xd0 || (io_MouseWheelUp && d2_HoverWheelWindow == -1)) {
 		sel++;
 		alt = io_MouseWheelUp;
 	}
 	else {
 		goto skip;
 	}
+	id = io_ActiveCursorX;
+	alt = alt;
+	*(int*) RADIO_LAST_CURSOR_X = id;
 	*(int*) RADIO_MOUSE_STATE = 0;
-	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
 	*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
 	if (sel < 0) {
 		sel = count - 1;
