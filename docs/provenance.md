@@ -40008,3 +40008,5 @@ The maintainer requested a verified main for the next fleet. Moved Gold's existi
 The VFS rehome added real integer writers to the Gold link and the text rehome added a named path buffer. Refreshed the Gold comparison scaffolds from the current linker inputs. Removed both obsolete writer placeholders and sized the new path placeholder to the recorded 256-byte extent.
 
 GoldTL's emitter error message also lost its comparison provider. Bound the existing name to its registered GoldTL address and kept the caller intact.
+
+Both English clients link, and the English server remains byte-identical. Rebrew verified the English targets without compile errors. Strict lint passed all five targets and all 273 tests passed. The checkpoint shows zero stored verdict falls and no findings in the repaired functions, with four rows unmeasured. Refreshed the coverage graphics. Skipped host clang-tidy on the source move and host clang-format and clang-tidy on the generated scaffold.
