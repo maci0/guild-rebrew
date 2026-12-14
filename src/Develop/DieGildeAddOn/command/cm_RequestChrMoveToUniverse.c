@@ -1,7 +1,5 @@
 char str_cm_RequestChrMoveToUniverse_dummyname[] = "cm_RequestChrMoveToUniverse(): dummyname is too long...";
 
-
-
 #include <string.h>
 
 void cm_EnqueueClientPacket(void*);

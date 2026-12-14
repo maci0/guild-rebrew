@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-
 #include <string.h>
 
 /* Lobby packet 0x5f subcommand 3 (leave lobby). */
