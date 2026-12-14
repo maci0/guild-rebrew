@@ -1,5 +1,3 @@
-
-
 extern char str_CHAPTER_2_OUTRO[];
 extern char str_CHAPTER_2_F_REMIND[];
 extern char str_CHAPTER_2_F_MAIN[];

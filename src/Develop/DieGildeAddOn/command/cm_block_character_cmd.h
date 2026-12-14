@@ -5,11 +5,11 @@
 #pragma pack(push, 1)
 /* SIZE 0x9c */
 typedef struct CM_BLOCK_CHARACTER_CMD {
-    unsigned char pad_0[0x10]; /* +0x000 */
-    int f_10; /* +0x010 */
-    int f_14; /* +0x014 */
-    int f_18; /* +0x018 */
-    unsigned char pad_1c[0x80]; /* +0x01c */
+	unsigned char pad_0[0x10];  /* +0x000 */
+	int f_10;                   /* +0x010 */
+	int f_14;                   /* +0x014 */
+	int f_18;                   /* +0x018 */
+	unsigned char pad_1c[0x80]; /* +0x01c */
 } CM_BLOCK_CHARACTER_CMD;
 #pragma pack(pop)
 
