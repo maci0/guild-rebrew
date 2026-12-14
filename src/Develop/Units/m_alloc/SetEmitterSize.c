@@ -1,7 +1,7 @@
 
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-extern char * evt_CurrentScript;
+extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLD 0x0040f2c0 */

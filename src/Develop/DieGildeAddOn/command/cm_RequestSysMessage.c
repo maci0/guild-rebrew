@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+
+#include <string.h>
 #pragma intrinsic(memcpy, memset)
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
@@ -17,5 +17,5 @@ void cm_RequestSysMessage(char kind, char* data)
 	if (data != 0) {
 		memcpy(buf + 0x11, data, 0x7c);
 	}
-	cm_EnqueueClientPacket((struct pkt99*)buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

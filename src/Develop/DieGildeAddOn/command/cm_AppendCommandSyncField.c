@@ -8,13 +8,15 @@ int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id,
 	unsigned int i;
 	char* p;
 
-	if (type != 1 && type != 2 && type != 4)
+	if (type != 1 && type != 2 && type != 4) {
 		return 1;
+	}
 	size = type * count;
 	n = size + cm_AttributePacketBytes + 4;
-	if (n >= 0x77)
+	if (n >= 0x77) {
 		return 1;
-	p = (char*)cm_AttributePacketData.data + cm_AttributePacketBytes;
+	}
+	p = (char*) cm_AttributePacketData.data + cm_AttributePacketBytes;
 	cm_AttributePacketData.count++;
 	cm_AttributePacketBytes = n;
 	*p++ = type;

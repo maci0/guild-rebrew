@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <stdio.h>
 
 typedef struct VfsEntry {
@@ -28,20 +29,21 @@ char* d2_LoadObj(int idx, const char* path)
 {
 	char* buf;
 
-	if (((VfsEntry*)d2_FileObjTable)[idx].flags & 2) {
+	if (((VfsEntry*) d2_FileObjTable)[idx].flags & 2) {
 		idx += d2_ResourceResolutionTier;
 	}
-	buf = m_alloc(((VfsEntry*)d2_FileObjTable)[idx].size, "d2:d2_LoadObj");
+	buf = m_alloc(((VfsEntry*) d2_FileObjTable)[idx].size, "d2:d2_LoadObj");
 	if (path) {
 		d2_ResourceFile = fopen(path, "rb");
-	} else {
+	}
+	else {
 		d2_ResourceFile = fopen(d2_ResourceFilePath, "rb");
 	}
 	if (d2_ResourceFile == 0) {
 		return 0;
 	}
-	fseek(d2_ResourceFile, ((VfsEntry*)d2_FileObjTable)[idx].offset, SEEK_SET);
-	fread(buf, ((VfsEntry*)d2_FileObjTable)[idx].size, 1, d2_ResourceFile);
+	fseek(d2_ResourceFile, ((VfsEntry*) d2_FileObjTable)[idx].offset, SEEK_SET);
+	fread(buf, ((VfsEntry*) d2_FileObjTable)[idx].size, 1, d2_ResourceFile);
 	fclose(d2_ResourceFile);
 	return buf;
 }

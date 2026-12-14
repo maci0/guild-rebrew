@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 
 /* ADDRESS: GOLD 0x004c4fa0 */
 int cm_SendAllocCutscene(void* source)

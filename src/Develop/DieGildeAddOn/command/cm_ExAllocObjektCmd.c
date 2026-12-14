@@ -1,6 +1,7 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/command/command.h"
+
 #include <string.h>
 
 int cm_ResolveSpecialEntityId(char*, int);

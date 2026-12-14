@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+
 #include <string.h>
 
 #pragma intrinsic(memset)
