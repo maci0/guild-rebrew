@@ -40070,3 +40070,7 @@ Use GNU C89 for the Clang analysis of C files so the pinned SDK's line comments 
 ## 2026-12-15 Client comparison repairs
 
 The maintainer requested no per-function regressions from `42a0bcc3d`. Restored queue and war-event expressions changed by `59a894c42`, initializer scopes changed by `e3015784a`, and PlantMap arithmetic changed by `3ffee0ac4`. Restored the sprite converter declaration lost during `493463842` and the address operands changed by `915d1b82d`. Targeted Rebrew comparisons recovered each English reference verdict and similarity.
+
+## 2026-12-15 Packet delta storage
+
+The maintainer requested the reference client link. Restore the three packet-delta definitions removed by `a496e6fac` in their original translation unit. Both English clients linked with these definitions and retained the reference function results.
