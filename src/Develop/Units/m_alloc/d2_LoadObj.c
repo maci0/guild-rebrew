@@ -18,10 +18,9 @@ typedef struct VfsEntry {
 /* SIZE 0x54 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern FILE* d2_ResourceFile;
 extern char d2_ResourceFilePath[];
-
-char* m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLDTL 0x00465ba0 */
 /* ADDRESS: GOLDDE 0x004597d0 */
