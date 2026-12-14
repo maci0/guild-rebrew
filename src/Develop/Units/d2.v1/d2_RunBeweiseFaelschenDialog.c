@@ -88,9 +88,10 @@ typedef struct FORGE_BUILDING {
 
 /* ADDRESS: GOLDTL 0x00589d00 */
 /* ADDRESS: GOLDDE 0x0056f9c0 */
+/* ADDRESS: GOLD 0x005816c0 */
 void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 {
-	FORGE_ENTITY* selectedEntity;
+	FORGE_ENTITY* selectedEntity; /* picked target */
 	ENTITY_QUERY_PARAMS q;
 	int amt[3];
 	int dlg;
@@ -129,7 +130,11 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
+#if defined(REBREW_GOLD)
+	elem = d2_ShowTxt(0, 3, txt_TextEntries[0x4010], d2_CurrentWindowId);
+#else
 	elem = d2_EqualizeWindowButtonWidths(0, 3, (int) txt_TextEntries[0x4010], d2_CurrentWindowId);
+#endif
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[elem].value_06c)) = 1;
 #if defined(REBREW_GOLD)
 	((D2_CONTROL_TL*)d2_Controls)[elem].width =
@@ -140,7 +145,11 @@ void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 #endif
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
+#if defined(REBREW_GOLD)
+	d2_SetElementValue(elem, 0, 2, 0, 1);
+#else
 	d2_CreateGuiWindow(elem, 0, 2, 0, 1);
+#endif
 	d2_SetValueGaugeStepLabels(elem, 3, (int) txt_TextEntries[0x4011], (int) txt_TextEntries[0x4012],
 	             (int) txt_TextEntries[0x4013]);
 	d2_SetForm(dlg, 3);

@@ -12749,8 +12749,17 @@
   },
   {
     "va": 4360192,
-    "size": 1360,
-    "name": "fcn.00428800"
+    "size": 1352,
+    "name": "fcn.00428800",
+    "extent_history": [
+      {
+        "old_size": 1360,
+        "new_size": 1352,
+        "reason": "The local pipeline measured this function at 1352 bytes; the stored 1360-byte extent adds trailing padding (9090909090909090).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-14T21:43:27.990094+00:00"
+      }
+    ]
   },
   {
     "va": 4361552,
@@ -37291,7 +37300,7 @@
   },
   {
     "va": 4828592,
-    "size": 880,
+    "size": 867,
     "name": "fcn.0049adb0",
     "extent_history": [
       {
@@ -37307,6 +37316,13 @@
         "reason": "Reviewed native boundary repair: the inventory entry ends mid-body and the following gap continues the same function with no new prologue (capstone decodes the gap continuously as code and the next inventory entry is a split part). Extending the preceding entry restores one owner for the split span.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T06:15:08.723890+00:00"
+      },
+      {
+        "old_size": 880,
+        "new_size": 867,
+        "reason": "The local pipeline measured this function at 867 bytes; the stored 880-byte extent adds trailing padding (90909090909090909090909090).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-14T21:44:22.199207+00:00"
       }
     ]
   },
