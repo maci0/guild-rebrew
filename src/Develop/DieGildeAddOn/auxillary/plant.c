@@ -30,6 +30,9 @@ PLANT_INFO plt_PlantInfo[4] = {
  * the zone type matches the requested plant type. */
 
 
+/* ADDRESS: SERVER 0x10014ee0 */
+/* ADDRESS: GOLD 0x004bc5a0 */
+/* ADDRESS: GOLDTL 0x004bcb80 */
 /* ADDRESS: GOLDDE 0x004aaa00 */
 /* ADDRESS: SERVERDE 0x100139a0 */
 char* plt_FindPlantInfo(int key)
@@ -45,6 +48,9 @@ char* plt_FindPlantInfo(int key)
 	return 0;
 }
 
+/* ADDRESS: SERVER 0x10014f30 */
+/* ADDRESS: GOLD 0x004bc5f0 */
+/* ADDRESS: GOLDTL 0x004bcbd0 */
 /* ADDRESS: GOLDDE 0x004aaa50 */
 /* ADDRESS: SERVERDE 0x100139f0 */
 char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
@@ -68,8 +74,8 @@ char* plt_FindRecord(char* base, unsigned int type1, unsigned int type2)
 /* Client-only plant-record lookups (the Gold T&L client's plant order).  No
  * server function calls them, so /OPT:REF discards them. */
 
-/* ADDRESS: GOLDTL 0x004bcc20 */
 /* ADDRESS: GOLD 0x004bc640 */
+/* ADDRESS: GOLDTL 0x004bcc20 */
 /* ADDRESS: GOLDDE 0x004aaaa0 */
 char* plt_FindRecordByOwner(char* base, int owner)
 {
@@ -84,8 +90,8 @@ char* plt_FindRecordByOwner(char* base, int owner)
 	return 0;
 }
 
-/* ADDRESS: GOLDTL 0x004bcc50 */
 /* ADDRESS: GOLD 0x004bc670 */
+/* ADDRESS: GOLDTL 0x004bcc50 */
 /* ADDRESS: GOLDDE 0x004aaad0 */
 char* plt_FindRecordById(char* base, int id)
 {
@@ -100,6 +106,9 @@ char* plt_FindRecordById(char* base, int id)
 	return 0;
 }
 
+/* ADDRESS: SERVER 0x10014f80 */
+/* ADDRESS: GOLD 0x004bc6a0 */
+/* ADDRESS: GOLDTL 0x004bcc80 */
 /* ADDRESS: GOLDDE 0x004aab00 */
 /* ADDRESS: SERVERDE 0x10013a40 */
 int plt_FindCoveringPlant(char* base, int x, int y)
@@ -137,6 +146,9 @@ int plt_FindCoveringPlant(char* base, int x, int y)
  * records for a matching grid position. Returns record index
  * or -1 if not found. */
 
+/* ADDRESS: SERVER 0x10014ff0 */
+/* ADDRESS: GOLD 0x004bc710 */
+/* ADDRESS: GOLDTL 0x004bccf0 */
 /* ADDRESS: GOLDDE 0x004aab70 */
 /* ADDRESS: SERVERDE 0x10013ab0 */
 int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, int zone_type)
@@ -173,6 +185,7 @@ int plt_CheckZoneAvailability(int zone_table, unsigned int x, unsigned int y, in
  * zone record with the specified plant type and coordinates.
  * Returns the record pointer on success. */
 
+/* ADDRESS: SERVER 0x100150a0 */
 /* ADDRESS: SERVERDE 0x10013b60 */
 int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_type, int extra)
 {

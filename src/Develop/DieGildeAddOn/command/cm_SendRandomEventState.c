@@ -8,6 +8,8 @@ typedef struct
 } SCHEDULER_STATE_CMD;
 /* SIZE 0x28 */
 
+/* ADDRESS: GOLD 0x004c5e80 */
+/* ADDRESS: GOLDTL 0x004c6a00 */
 /* ADDRESS: GOLDDE 0x004b4200 */
 void cm_SendRandomEventState(SCHEDULER_STATE_CMD* body)
 {

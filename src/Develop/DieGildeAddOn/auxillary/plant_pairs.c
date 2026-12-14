@@ -105,6 +105,7 @@ int plt_PlantPairsEnabled = 1;
 /* Simple lookup into a global table by index. Returns value
  * through out-pointer. Returns 0 if index out of range. */
 
+/* ADDRESS: SERVER 0x100151b0 */
 /* ADDRESS: SERVERDE 0x10013c30 */
 int plt_TableLookup(int index, int* out)
 {

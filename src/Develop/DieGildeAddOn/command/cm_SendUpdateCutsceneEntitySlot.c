@@ -7,6 +7,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
+/* ADDRESS: GOLD 0x004c5c40 */
+/* ADDRESS: GOLDTL 0x004c67c0 */
 /* ADDRESS: GOLDDE 0x004b3fc0 */
 void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload)
 {
