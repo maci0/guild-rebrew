@@ -13,6 +13,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 
 extern unsigned char g_773d75;
+/* ADDRESS: GOLD 0x004ba620 */
 /* ADDRESS: GOLDTL 0x004ba9f0 */
 /* ADDRESS: GOLDDE 0x004a8a90 */
 int gm_DamageRandomBuilding(int* noticeRequest)
