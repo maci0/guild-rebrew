@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef void* HWND;
 

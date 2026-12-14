@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "Develop/Units/Msx/msx.h"
 extern char* g_14cbbe4;
 extern char g_14cbc20[];
@@ -10,9 +13,6 @@ extern char sb_LogBuffer[];
 int msx_OpenDigOutput(int* h, int a, int b, int c);
 char* m_alloc(int size, char* tag);
 int msx_AllocateSampleHandle(int h, char* slot);
-long time(long* t);
-void srand(unsigned int seed);
-int sprintf(char* buf, char* fmt, ...);
 
 /* ADDRESS: GOLDDE 0x0041eeb0 */
 int sb_Init(int id, int count, int a, int b, int c)
