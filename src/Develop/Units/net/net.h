@@ -5,11 +5,11 @@
  * Header name and placement are reconstructed from network users. */
 #ifndef CLIENT_NET_STATS_H
 #define CLIENT_NET_STATS_H
-extern int nt_PacketStats[0x6a][4];
+extern unsigned int nt_PacketStats[0x6a][4];
 extern unsigned int nt_ReceivedPacketCount;
-extern int nt_ReceivedBytes;
-extern int nt_SentPacketCount;
-extern int nt_SentBytes;
+extern unsigned int nt_ReceivedBytes;
+extern unsigned int nt_SentPacketCount;
+extern unsigned int nt_SentBytes;
 void nt_SendBroadcast(int buf, int len);
 #ifndef REBREW_SERVER
 int nt_FlushSend(void);
