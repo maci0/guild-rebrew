@@ -1,5 +1,8 @@
 #include <string.h>
 extern int d2_RenderSurfaceWidth;
+extern int d2_ClipTop;
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
 
 void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 {
@@ -21,7 +24,7 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	src = (char*) shape;
 	curY = y;
 	bottom = curY + ((unsigned short*) src)[5];
-	if (bottom <= *(int*) 0x6f045c || curY >= *(int*) 0x5fed60) {
+	if (bottom <= d2_ClipTop || curY >= *(int*) 0x5fed60) {
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
@@ -29,11 +32,11 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	*(unsigned int*) 0xf8a118 = ((unsigned short*) src)[5];
 	*(int*) 0x5feee0 = 0x32;
 	dst = (char*) dstBase + x;
-	clipTop = *(int*) 0x6f045c - curY;
+	clipTop = d2_ClipTop - curY;
 	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) (src + ((unsigned short*) src)[0x15] + clipTop * 4);
 		*(unsigned int*) 0xf8a118 -= (unsigned int) clipTop;
-		curY = *(int*) 0x6f045c;
+		curY = d2_ClipTop;
 	}
 	bottom = curY + ((unsigned short*) src)[5];
 	over = bottom - *(int*) 0x5fed60;
@@ -45,8 +48,8 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	if (rows == 0) {
 		return;
 	}
-	*(unsigned short*) 0x6f044c = ((unsigned short*) src)[3];
-	*(unsigned short*) 0x6f044e = ((unsigned short*) src)[5];
+	d2_LastDrawnShapeWidth = ((unsigned short*) src)[3];
+	d2_LastDrawnShapeHeight = ((unsigned short*) src)[5];
 	src += *(int*) 0x5feee0;
 	do {
 		spans = *(int*) src;

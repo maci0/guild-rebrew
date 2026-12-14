@@ -241,23 +241,23 @@ void he_RunInvitation(char* action)
 		}
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		v6 = v7->entity_index.u16;
-		if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
+		if (((HE_ACTION_RECORD*) action)->f_bc != 0) {
 			io_AppendText(
-				(char*) (0x1770),
+				(char*) (0x1771),
 				((BUILDING_RECORD*) v10)->slot_index.u16,
 				v3->entity_index.u16,
 				action + 0xac,
-				v10,
 				v6,
 				v3->entity_index.u16
 			);
 		}
 		else {
 			io_AppendText(
-				(char*) (0x1771),
+				(char*) (0x1770),
 				((BUILDING_RECORD*) v10)->slot_index.u16,
 				v3->entity_index.u16,
 				action + 0xac,
+				v10,
 				v6,
 				v3->entity_index.u16
 			);

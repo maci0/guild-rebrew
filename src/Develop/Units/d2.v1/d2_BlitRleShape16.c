@@ -1,6 +1,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <string.h>
+extern int d2_ClipTop;
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
 
 void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 {
@@ -21,7 +24,7 @@ void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 	unsigned short tmpS;
 	tmp = ((unsigned short*) shape)[5];
 	sh = (unsigned short) tmp;
-	if (y + tmp <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	if (y + tmp <= d2_ClipTop || y >= *(int*) 0x5fed60) {
 		return;
 	}
 	dst = (unsigned int*) dstBase;
@@ -33,7 +36,7 @@ void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 	tmp = x;
 	tmp <<= 1;
 	dst = (unsigned int*) ((char*) dst + tmp);
-	clipTop = *(int*) 0x6f045c;
+	clipTop = d2_ClipTop;
 	clipTop -= y;
 	curY = y;
 	if (clipTop > 0) {
@@ -43,7 +46,7 @@ void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 		off += tmp;
 		*(int*) 0x5feee0 = *(int*) ((char*) shape + off);
 		*(unsigned int*) 0xf8a118 -= clipTop;
-		curY = *(int*) 0x6f045c;
+		curY = d2_ClipTop;
 	}
 	over = y;
 	over += ((unsigned short*) shape)[5];
@@ -62,8 +65,8 @@ void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 	if (rows == 0) {
 		return;
 	}
-	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
-	*(unsigned short*) 0x6f044e = sh;
+	d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
+	d2_LastDrawnShapeHeight = sh;
 	mode = ((char*) shape)[0xd];
 	src = (unsigned short*) ((char*) shape + *(int*) 0x5feee0);
 	if (mode == 1) {

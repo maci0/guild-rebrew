@@ -53,8 +53,8 @@ void d3_RasterizeHeightTriangle(
 				ymin = d3_RasterVertexY[i];
 				top = i;
 			}
-			i++;
 			p5 -= 2;
+			i++;
 			p4 -= 2;
 			cp--;
 		} while (i < 3);

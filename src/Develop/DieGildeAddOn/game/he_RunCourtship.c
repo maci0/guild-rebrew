@@ -267,9 +267,9 @@ void he_RunCourtship(char* e)
 			else if (msg_record->f_1c.u16 < 7) {
 				msg_record->f_1c.u16 = 0xb;
 			}
-			e[0xbb] = 1;
-			*(pos14_7f4c00*) (e + 0x52) = *(pos14_7f4c00*) (msg + 0x18);
 			((HE_ACTION_RECORD*) e)->f_84 = -1;
+			*(pos14_7f4c00*) (e + 0x52) = *(pos14_7f4c00*) (msg + 0x18);
+			e[0xbb] = 1;
 			cm_SendSetHE(4, e);
 			cm_EnqueueStagedPacket(msg);
 			return;

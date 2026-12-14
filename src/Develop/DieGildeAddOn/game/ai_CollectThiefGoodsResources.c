@@ -127,7 +127,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
 						f0 = f0 - f1;
 						idx = 0;
-						while (idx < ai_ResourceCount) {
+						while (idx <= ai_ResourceCount - 1) {
 							if (pa[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
 								if (idx < ai_ResourceCount && f0 < pa[idx].f20) {
 									goto label_485b77;

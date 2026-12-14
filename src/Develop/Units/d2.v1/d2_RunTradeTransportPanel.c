@@ -271,7 +271,10 @@ int d2_RunTradeTransportPanel(int entity, int flags)
 	}
 
 	/* 0x5bab17: table-row pointer for the first selected entity */
-	*(char*) 0x6f2f64 = 0;
+	{
+		extern char cm_LastCartEscortCount;
+		cm_LastCartEscortCount = 0;
+	}
 	idx = *(unsigned char*) entity;
 	f.v74 = (int) g_entity_type_table + idx + idx * 0x24c;
 

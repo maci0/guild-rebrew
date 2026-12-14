@@ -1,5 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_ClipTop;
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
 void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
@@ -284,7 +287,7 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	sh16 = (unsigned short*) shape;
 	sh = sh16[5];
 	clipTop = sh16[5];
-	if (y + clipTop <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	if (y + clipTop <= d2_ClipTop || y >= *(int*) 0x5fed60) {
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
@@ -292,12 +295,12 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	*(int*) 0xf8a114 = rowStep;
 	*(unsigned int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
-	clipTop = *(int*) 0x6f045c - y;
+	clipTop = d2_ClipTop - y;
 	curY = y;
 	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
 		*(unsigned int*) 0xf8a118 = (unsigned int) sh - (unsigned int) clipTop;
-		curY = *(int*) 0x6f045c;
+		curY = d2_ClipTop;
 	}
 	over = y + sh16[5];
 	over -= *(int*) 0x5fed60;
@@ -313,8 +316,8 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	}
 	over = pitch << 1;
 	dst = (unsigned int*) (dstBase + x * 2 + over * curY);
-	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
-	*(unsigned short*) 0x6f044e = sh;
+	d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
+	d2_LastDrawnShapeHeight = sh;
 	src = (unsigned int*) ((char*) shape + *(int*) 0x5feee0);
 	mode = ((unsigned char*) shape)[0xd];
 	if (mode != 0) {

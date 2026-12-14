@@ -1,4 +1,7 @@
 extern int d2_RenderSurfaceWidth;
+extern int d2_ClipTop;
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
 void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
@@ -13,7 +16,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	unsigned short* pal;
 
 	sh = ((unsigned short*) shape)[5];
-	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	if (y + (int) sh <= d2_ClipTop || y >= *(int*) 0x5fed60) {
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
@@ -21,11 +24,11 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	*(unsigned int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
 	dst = (unsigned int*) (dstBase + (x << 1));
-	clipTop = *(int*) 0x6f045c - y;
+	clipTop = d2_ClipTop - y;
 	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
 		*(unsigned int*) 0xf8a118 -= clipTop;
-		y = *(int*) 0x6f045c;
+		y = d2_ClipTop;
 	}
 	over = y + sh - *(int*) 0x5fed60;
 	if (over > 0) {
@@ -36,8 +39,8 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	dst = (unsigned int*) ((char*) dst + d2_RenderSurfaceWidth * 2 * y);
-	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
-	*(unsigned short*) 0x6f044e = sh;
+	d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
+	d2_LastDrawnShapeHeight = sh;
 	src = (unsigned char*) shape + *(int*) 0x5feee0;
 	switch (((char*) shape)[0xd]) {
 	case 1:

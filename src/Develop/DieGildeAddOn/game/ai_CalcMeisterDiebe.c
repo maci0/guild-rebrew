@@ -383,7 +383,7 @@ L176c:
 		if (found == 0) {
 			break;
 		}
-		if (*(int*) (found + 0xac) == *(int*) (best + 1)) {
+		if (*(int*) (best + 1) == *(int*) (found + 0xac)) {
 			goto Lc7e;
 		}
 		found = he_fn_Handlung();

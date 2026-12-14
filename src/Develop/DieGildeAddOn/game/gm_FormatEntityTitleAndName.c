@@ -32,12 +32,12 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 		strcpy(nameOut, txt_NoEntityName);
 		return 0;
 	}
-	if (entityIndex != 0xfffe) {
-		p = gm_EntitySlotTable + entityIndex * 0x21c;
-	} else {
+	if (entityIndex == 0xfffe) {
 		memset(loc, 0, 0x21c);
 		p = (char*) loc;
 		strcpy(p + 0x30, txt_TextEntries_view_at_1104[2]);
+	} else {
+		p = gm_EntitySlotTable + entityIndex * 0x21c;
 	}
 	if (p == gm_CityEntity) {
 		strcpy(nameOut, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
