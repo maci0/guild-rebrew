@@ -29,8 +29,7 @@ typedef struct {
 
 extern char str_empty[];
 
-void* m_alloc(int size, const char* tag);
-void m_FreeTracked(void* p);
+#include "Develop/Units/m_alloc/m_alloc.h"
 #if defined(REBREW_GOLD)
 void vfs_WriteByte(int, unsigned char);
 #else
@@ -44,6 +43,7 @@ void vfs_WriteInt(void* s, int v);
 
 #if defined(REBREW_GOLD)
 void vfs_WriteCString(int, char*);
+void vfs_WriteVec4(int, int*);
 int vfs_WriteArray(int, int, int, int);
 void vfs_WriteVec3(int, int*);
 
@@ -139,6 +139,7 @@ void d3_SaveFloor(int stream, char* model)
 #else
 void vfs_WriteCString(void* s, void* str);
 void vfs_WriteVec3(void* s, void* v);
+void vfs_WriteVec4(void*, int*);
 
 /* ADDRESS: GOLDTL 0x004469e0 */
 /* ADDRESS: GOLDDE 0x0043e440 */

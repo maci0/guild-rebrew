@@ -24,8 +24,7 @@ extern int d2_UseDxt5Textures;
 extern char s_67d410[];
 extern char s_67d3d4[];
 
-int vfs_EvictOldestCacheEntry(void);
-char* d2_BuildShapeBank(char* p);
+/* vfs_EvictOldestCacheEntry and d2_BuildShapeBank: declared in m_alloc.h. */
 
 /* ADDRESS: GOLDTL 0x004659c0 */
 /* ADDRESS: GOLDDE 0x004595f0 */

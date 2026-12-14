@@ -36,7 +36,7 @@ extern char str_FTInitChapter5Intro[];
 extern char str_TUTORIAL_CHAPTER_5_sbf[];
 extern int d2_TutorialSampleBanks[6];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-int* m_alloc(int size, char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void d2_FreeTutorialNodes(int*);
 void d2_GrantTutorialLumber(void);
 void d2_FocusTutorialBuilding0x02(void);

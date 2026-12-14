@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
+/* command.h declares cm_SendRemoveStraftat void and cm_GetCommandStatus
+ * int, but this caller uses the send handle; keep int prototypes here.
+ * cm_StepCommandQueue has no header declaration. */
 int cm_SendRemoveStraftat(int crime_id, int entity_id);
 char* he_StartHandlungSearch(int a1, int a2, int a3);
 int cm_GetCommandStatus(int i);
