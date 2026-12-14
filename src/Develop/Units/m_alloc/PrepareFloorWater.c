@@ -80,7 +80,7 @@ void PrepareFloorWater(char* e)
 	if (((D3_FLOOR_TL*) e)->f_8034 == 0xff) {
 		for (v14 = 0; v14 < 8; v14++) {
 			strcpy(buf, e + 0x7e24 + v14 * 0x40);
-			strupr(buf);
+			_strupr(buf);
 			if (strstr(buf, str_WASSER) != 0) {
 				((D3_FLOOR_TL*) e)->f_8034 = v14;
 				break;
