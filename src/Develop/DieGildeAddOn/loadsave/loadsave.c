@@ -33,8 +33,6 @@ extern int g_query_limit;
 extern int g_entity_id_counter;
 extern int g_sequence_counter;
 
-
-
 int ls_FileVersion = 0x1005a;
 
 char g_save_header_tail[] = "Savegame";
@@ -217,7 +215,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
  *   where the target emits `mov ecx,[edx*4+g]; cmp eax,ecx`, 2 bytes short
  *   and a one-instruction shift through the rest of the function.
  * - Preheader statement order is entry, then n, then counter (archived docs
- *   msvc6-c-shapes.md §33); the other five permutations score 696-699.
+ *   msvc6-c-shapes.md sec. 33); the other five permutations score 696-699.
  *
  * The ebx<->ebp role swap for `slot` (15 of the old 20 bytes) is closed by
  * loop 2, not loop 1.  Establishing `i = 0` BEFORE `worker` and spelling the
@@ -1284,8 +1282,6 @@ int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, vo
 
 #include <stdlib.h>
 
-
-
 #include "save_header_tail.h"
 #if !defined(REBREW_SERVER)
 extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
@@ -1476,8 +1472,6 @@ int ls_LoadExistingEntities(void* arg1)
 /* Loads building entity state from a save file. Reads
  * building type, owner, upgrade level, and production
  * state for each building entity. */
-
-
 
 /* Loads town-level data from a save file. Reads town name,
  * treasury, population, building counts, and political

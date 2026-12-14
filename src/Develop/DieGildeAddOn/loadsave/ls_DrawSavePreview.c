@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int d2_LockSurface(char*);

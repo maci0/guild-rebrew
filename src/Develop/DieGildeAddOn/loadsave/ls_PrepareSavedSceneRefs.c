@@ -13,8 +13,6 @@ struct LS_SAVED_SCENE_REF {
 
 extern struct LS_SAVED_SCENE_REF ls_SavedSceneRefs[0x8000];
 
-
-
 void d3_SelectSceneContext(int, int);
 
 #if defined(REBREW_GOLD)

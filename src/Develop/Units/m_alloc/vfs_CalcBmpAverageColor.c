@@ -1,5 +1,3 @@
-
-
 extern char str_bmp_GetColor_data[];
 char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp);
 char vfs_LoadBmpBuffer(const char* name, unsigned char* pixels, unsigned char* pal, int flags);

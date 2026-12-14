@@ -1,6 +1,3 @@
-
-
-
 extern int gm_WeatherWave;
 extern int g_7763a4;
 extern int g_7763a8;

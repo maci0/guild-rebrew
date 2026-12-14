@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern struct VFS_DIR* vfs_RootDir;
 extern char str_ls_tmp[];
