@@ -234,9 +234,9 @@ snapshot:
 		return;
 	}
 	*(char**) ADDR_774778 = d2_VisitedBuilding;
-	*(u8**) ADDR_77477C = (u8*) kind;
-	*(char**) ADDR_774784 = record;
 	*(int*) ADDR_77478C = focus;
+	*(char**) ADDR_774784 = record;
+	*(u8**) ADDR_77477C = (u8*) kind;
 	*(unsigned short**) ADDR_774788 = item;
 	*(char**) ADDR_774780 = selected;
 	if ((item != 0 || record != 0) && d2_InfoPanelFormId == -1) {

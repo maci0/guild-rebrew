@@ -219,7 +219,13 @@ int d2_RunChooseHistoryDialog(void)
 						}
 					}
 					else {
-						if (v4 == 0) {
+						if (v4 != 0) {
+							if (v4 == -1) {
+								again = 0;
+								v2 = 1;
+							}
+						}
+						else {
 							if (d2_ShowChooseProfessionDialog(0xc6)) {
 #if defined(REBREW_GOLD)
 								statRecord = gm_GetStatRecord(*(unsigned char*) HISTORY_PROFESSION_ADDRESS);
@@ -238,12 +244,6 @@ int d2_RunChooseHistoryDialog(void)
 							d3_SelectSceneContext(0, 0);
 							again = 0;
 							retry = 1;
-						}
-						else {
-							if (v4 == -1) {
-								again = 0;
-								v2 = 1;
-							}
 						}
 					}
 				}

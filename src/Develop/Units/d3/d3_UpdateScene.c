@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/d3/d3_object.h"
+extern char d3_AnimListSentinel[];
+#define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
 #if defined(REBREW_GOLDDE)
 #define SCENE_CONTEXT_START 0xfe8240
-#define SCENE_CONTEXT_END 0xff7940
 #define SCENE_LAST_FRAME_TICK 0x66138c
 #define SCENE_FRAME_COUNT 0x661390
 #define SCENE_FRAME_RATE 0x661368
@@ -11,7 +12,6 @@
 #define SCENE_SHORT_RATE 0x66136c
 #else
 #define SCENE_CONTEXT_START 0x1043340
-#define SCENE_CONTEXT_END 0x1052a40
 #define SCENE_LAST_FRAME_TICK 0x6b806c
 #define SCENE_FRAME_COUNT 0x6b8070
 #define SCENE_FRAME_RATE 0x6b8048

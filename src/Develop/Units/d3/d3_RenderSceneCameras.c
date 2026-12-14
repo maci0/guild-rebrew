@@ -11,6 +11,15 @@ void d3_RenderScene(int, int);
 int d3_UpdateScene(int, int, int, int);
 int sprintf(char*, char*, ...);
 
+extern unsigned char d3_Initialized;
+extern int d3_TopViewCamera;
+extern int d3_FrontViewCamera;
+extern int d3_SideViewCamera;
+extern int d3_MegaCamera;
+extern char d3_RenderSubViewFlag;
+extern char d3_QuadViewEnabled;
+extern char d3_RenderSceneCamerasBusy;
+
 /* ADDRESS: GOLDTL 0x004441c0 */
 void d3_RenderSceneCameras(void)
 {
@@ -19,10 +28,10 @@ void d3_RenderSceneCameras(void)
 	int* p;
 	char formatBuffer[256];
 
-	if (!*(char*) 0x6b85a1 && *(char*) 0x6b8018 && d3_SceneRenderLock <= 0) {
-		v4 = *(char*) 0x6b85a0;
+	if (!d3_RenderSceneCamerasBusy && d3_Initialized && d3_SceneRenderLock <= 0) {
+		v4 = d3_QuadViewEnabled;
 		displayValue = *(int*) 0x1052a34;
-		*(char*) 0x6b85a1 = 1;
+		d3_RenderSceneCamerasBusy = 1;
 		if (v4) {
 			d3_SetViewport(
 				((*(unsigned int*) 0x10529e0 >> 1) - 1),
@@ -35,7 +44,7 @@ void d3_RenderSceneCameras(void)
 				*(int*) 0x10529e0,
 				*(int*) 0x10529e4
 			);
-			d3_SetActiveCamera(*(int*) 0x6b8478);
+			d3_SetActiveCamera(d3_TopViewCamera);
 			d3_RenderScene(0x17e, 0);
 			d3_SetViewport(
 				(*(unsigned int*) 0x10529e0 >> 1),
@@ -48,7 +57,7 @@ void d3_RenderSceneCameras(void)
 				*(int*) 0x10529e0,
 				*(int*) 0x10529e4
 			);
-			d3_SetActiveCamera(*(int*) 0x6b847c);
+			d3_SetActiveCamera(d3_FrontViewCamera);
 			d3_RenderScene(0x17e, 0);
 			displayValue = *(unsigned int*) 0x10529e4 >> 1;
 			d3_SetViewport(
@@ -62,7 +71,7 @@ void d3_RenderSceneCameras(void)
 				*(int*) 0x10529e0,
 				*(int*) 0x10529e4
 			);
-			d3_SetActiveCamera(*(int*) 0x6b8480);
+			d3_SetActiveCamera(d3_SideViewCamera);
 			d3_RenderScene(0x17e, 0);
 			d3_SetViewport(
 				(*(unsigned int*) 0x10529e0 >> 1),
@@ -75,9 +84,9 @@ void d3_RenderSceneCameras(void)
 				*(int*) 0x10529e0,
 				*(int*) 0x10529e4
 			);
-			d3_SetActiveCamera(*(int*) 0x6b8484);
-			((void (*)(int, char)) d3_RenderScene)(0x17e, *(char*) 0x6b8488);
-			((int (*)(int, char, int, int)) d3_UpdateScene)(0x17e, *(char*) 0x6b8488, 1, 1);
+			d3_SetActiveCamera(d3_MegaCamera);
+			((void (*)(int, char)) d3_RenderScene)(0x17e, d3_RenderSubViewFlag);
+			((int (*)(int, char, int, int)) d3_UpdateScene)(0x17e, d3_RenderSubViewFlag, 1, 1);
 		}
 		else {
 			d3_SetViewport(

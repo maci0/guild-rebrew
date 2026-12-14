@@ -75,16 +75,9 @@ int gm_AddTime(void*, int, int, int);
 int gm_QueryEntitySum(int, int);
 
 
-#if defined(REBREW_GOLD)
-#define ADDR_100D0F4 0xf88a74
-#define ADDR_100D10C 0xf88a8c
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47bc80: addresses read from its body (D18) */
-#define ADDR_100D0F4 0xfb4c34
-#define ADDR_100D10C 0xfb4c4c
-#else
-#define ADDR_100D0F4 0x100d0f4
-#define ADDR_100D10C 0x100d10c
-#endif
+extern char ai_ProductionGoodsPlans[];
+#define ADDR_100D0F4 ((int) (ai_ProductionGoodsPlans + 0x34))
+#define ADDR_100D10C ((int) (ai_ProductionGoodsPlans + 0x4c))
 #if defined(REBREW_GOLD)
 #define REBALANCE_ADDR(tl, gold, de) (gold)
 #elif defined(REBREW_GOLDDE)

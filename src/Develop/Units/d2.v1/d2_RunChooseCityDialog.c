@@ -62,13 +62,10 @@ void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 #define ADDR_6A41B8 0x62526c
 #define ADDR_6A41B0 0x625264
 #else
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x525880: addresses read from its body (D18) */
-#define ADDR_6A41B8 0x64e50c
-#define ADDR_6A41B0 0x64e504
-#else
-#define ADDR_6A41B8 0x6a41b8
-#define ADDR_6A41B0 0x6a41b0
-#endif
+extern char str_CTY[5];
+extern char str_NET[5];
+#define ADDR_6A41B8 ((int) str_CTY)
+#define ADDR_6A41B0 ((int) str_NET)
 #endif
 #if defined(REBREW_GOLD)
 #define d2_ClearStatusTextSlots ((void (*)(void)) 0x52e1c0)

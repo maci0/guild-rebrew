@@ -136,8 +136,8 @@ void he_RunUmlandPatrol(char* obj)
 					((CM_CUTSCENE_PACKET_03*) msg)->f_c =
 						*(int*) ((unsigned int) *(unsigned short*) 0x774970 * 0x21c + 0x7f4ca4);
 					0x30 [msg] = 2;
-					msg[0x7c] = 4;
 					((CM_CUTSCENE_PACKET_03*) msg)->f_34 = *(volatile int*) ((unsigned int) idx * 0x21c + 0x7f4ca4);
+					msg[0x7c] = 4;
 					((CM_CUTSCENE_PACKET_03*) msg)->f_38 = *(int*) ((unsigned int) i * 0x21c + 0x7f4ca4);
 					for (idx = 0; idx < 0x10; idx++) {
 						{

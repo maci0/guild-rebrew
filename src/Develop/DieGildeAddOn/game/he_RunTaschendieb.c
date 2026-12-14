@@ -124,8 +124,8 @@ void he_RunTaschendieb(int event)
 					v6 = 0x20;
 					do {
 						v7 = gm_RandomMod(0x300) & 0xffff;
-						v6 -= 1;
 						v7 *= 0x21c;
+						v6 -= 1;
 						if (*(unsigned short*) (v7 + ADDR_7F4CA0) != 0xffff &&
 							*(unsigned char*) (v7 + ADDR_7F4CA8) > 0 && *(unsigned char*) (v7 + ADDR_7F4CA2) < 10 &&
 							*(char*) (v7 + ADDR_7F4E05) != 2 && *(char*) (v7 + ADDR_7F4E05) != 1 &&

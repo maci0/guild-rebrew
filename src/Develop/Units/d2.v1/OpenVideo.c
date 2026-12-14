@@ -35,6 +35,19 @@ __declspec(dllimport) int __stdcall MultiByteToWideChar(
 extern long __stdcall DirectDrawCreateEx(void*, void**, void*, void*);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
 
+extern char IID_IDirectDrawSurface[];
+extern char IID_IDirectDraw7[];
+extern char IID_IDirectDraw[];
+extern char IID_IDDrawExclModeVideo[];
+extern char IID_IGraphBuilder[];
+extern char IID_IBasicVideo[];
+extern char IID_IVideoWindow[];
+extern char IID_IBasicAudio[];
+extern char IID_IMediaEventEx[];
+extern char IID_IMediaControl[];
+extern char CLSID_OverlayMixer[];
+extern char CLSID_FilterGraph[];
+
 char* AllocVideoListNode(void);
 void FreeVideoListNode(char*);
 
@@ -103,12 +116,12 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 				v[0x10 + i] = 0;
 				*(void**) (v + _mk_78) = hwnd;
 				*(int*) (v + 0xc) = flags;
-				res = DirectDrawCreateEx(0, (void**) (v + 0x13c), (void*) 0x66dad0, 0);
+				res = DirectDrawCreateEx(0, (void**) (v + 0x13c), (void*) IID_IDirectDraw7, 0);
 				if (res < 0) {
 					goto fail;
 				}
 				com = *(Com**) (v + 0x13c);
-				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) 0x66db00, (void**) (v + 0x138)) <
+				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) IID_IDirectDraw, (void**) (v + 0x138)) <
 					0) {
 					goto fail;
 				}
@@ -151,11 +164,11 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					goto fail;
 				}
 				com = *(Com**) (v + 0x144);
-				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) 0x66dac0, (void**) (v + 0x140)) <
+				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) IID_IDirectDrawSurface, (void**) (v + 0x140)) <
 					0) {
 					goto fail;
 				}
-				res = CoCreateInstance((void*) 0x670470, 0, 1, (void*) 0x66ed70, (void**) (v + 0x134));
+				res = CoCreateInstance((void*) CLSID_OverlayMixer, 0, 1, (void*) IID_IDDrawExclModeVideo, (void**) (v + 0x134));
 				if (res < 0) {
 					goto fail;
 				}
@@ -173,27 +186,27 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					}
 					goto fail;
 				}
-				res = CoCreateInstance((void*) 0x6707a0, 0, 1, (void*) 0x66f230, (void**) (v + 0x11c));
+				res = CoCreateInstance((void*) CLSID_FilterGraph, 0, 1, (void*) IID_IGraphBuilder, (void**) (v + 0x11c));
 				if (res < 0) {
 					goto fail;
 				}
 				com = *(Com**) (v + 0x11c);
-				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) 0x66f900, (void**) (v + 0x118)) <
+				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) IID_IBasicVideo, (void**) (v + 0x118)) <
 					0) {
 					goto fail;
 				}
 				com = *(Com**) (v + 0x11c);
-				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) 0x66f920, (void**) (v + 0x12c)) <
+				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) IID_IBasicAudio, (void**) (v + 0x12c)) <
 					0) {
 					goto fail;
 				}
 				com = *(Com**) (v + 0x11c);
-				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) 0x66f960, (void**) (v + 0x120)) <
+				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) IID_IMediaControl, (void**) (v + 0x120)) <
 					0) {
 					goto fail;
 				}
 				com = *(Com**) (v + 0x11c);
-				if ((*(long(__stdcall**)(Com*, void*, void**))(*com).vt)(com, (void*) 0x66f940, (void**) (v + 0x124)) <
+				if ((*(long(__stdcall**)(Com*, void*, void**))(*com).vt)(com, (void*) IID_IMediaEventEx, (void**) (v + 0x124)) <
 					0) {
 					goto fail;
 				}
@@ -203,7 +216,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					goto fail;
 				}
 				com = *(Com**) (v + 0x11c);
-				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) 0x66f910, (void**) (v + 0x130)) <
+				if ((*(long(__stdcall**)(Com*, void*, void**)) com->vt)(com, (void*) IID_IVideoWindow, (void**) (v + 0x130)) <
 					0) {
 					goto fail;
 				}
