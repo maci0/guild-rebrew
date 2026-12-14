@@ -3,6 +3,7 @@
 
 #include "../../game_common.h"
 #include "../../game_structs.h"
+
 #include <stdlib.h>
 
 /*

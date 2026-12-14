@@ -5,16 +5,16 @@
 #pragma pack(push, 1)
 /* SIZE 0x114 */
 typedef struct CM_CUTSCENE_PACKET_06 {
-    unsigned char pad_0[0xc]; /* +0x000 */
-    int f_c; /* +0x00c */
-    unsigned char pad_10[0x4]; /* +0x010 */
-    int f_14; /* +0x014 */
-    unsigned char pad_18[0x6]; /* +0x018 */
-    int f_1e; /* +0x01e */
-    unsigned char pad_22[0x12]; /* +0x022 */
-    int f_34; /* +0x034 */
-    int f_38; /* +0x038 */
-    unsigned char pad_3c[0xd8]; /* +0x03c */
+	unsigned char pad_0[0xc];   /* +0x000 */
+	int f_c;                    /* +0x00c */
+	unsigned char pad_10[0x4];  /* +0x010 */
+	int f_14;                   /* +0x014 */
+	unsigned char pad_18[0x6];  /* +0x018 */
+	int f_1e;                   /* +0x01e */
+	unsigned char pad_22[0x12]; /* +0x022 */
+	int f_34;                   /* +0x034 */
+	int f_38;                   /* +0x038 */
+	unsigned char pad_3c[0xd8]; /* +0x03c */
 } CM_CUTSCENE_PACKET_06;
 #pragma pack(pop)
 

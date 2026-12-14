@@ -117,18 +117,18 @@ void d2_InitHudPanels(char* name)
 	}
 	m_FreeTracked(data);
 	memset(d2_GroundplanElements, 0xff, sizeof(d2_GroundplanElements));
-	(*(char**)&d2_HudThemeResourceId) = name;
-	((Rect*)&d2_DirtyMaxX)->right = ((Rect*)&d3_ViewportLeft_2)->right;
-	((Rect*)&d2_DirtyMaxX)->left = ((Rect*)&d3_ViewportLeft_2)->left;
-	((Rect*)&d2_DirtyMaxX)->top = ((Rect*)&d3_ViewportLeft_2)->top;
-	((Rect*)&d2_DirtyMaxX)->bottom = ((Rect*)&d3_ViewportLeft_2)->bottom;
+	(*(char**) &d2_HudThemeResourceId) = name;
+	((Rect*) &d2_DirtyMaxX)->right = ((Rect*) &d3_ViewportLeft_2)->right;
+	((Rect*) &d2_DirtyMaxX)->left = ((Rect*) &d3_ViewportLeft_2)->left;
+	((Rect*) &d2_DirtyMaxX)->top = ((Rect*) &d3_ViewportLeft_2)->top;
+	((Rect*) &d2_DirtyMaxX)->bottom = ((Rect*) &d3_ViewportLeft_2)->bottom;
 	memset(&desc2, 0, sizeof(desc2));
 	desc2.width = 0x68;
 	desc2.height = 0x6e;
 	desc2.format = 0x15;
-	(*(Surface**)&tp_d2_GroundplanSurface) = d2_CreateSurface(&desc2, 3);
-	d2_ClearSurface((*(Surface**)&tp_d2_GroundplanSurface));
+	(*(Surface**) &tp_d2_GroundplanSurface) = d2_CreateSurface(&desc2, 3);
+	d2_ClearSurface((*(Surface**) &tp_d2_GroundplanSurface));
 	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
-	((D2_CONTROL_TL*)d2_Controls)[d2_EventBarToggleButtonId].value_05c = 1;
+	((D2_CONTROL_TL*) d2_Controls)[d2_EventBarToggleButtonId].value_05c = 1;
 	d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
 }

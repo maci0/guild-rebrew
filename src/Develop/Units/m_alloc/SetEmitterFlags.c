@@ -12,7 +12,15 @@ extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040f2e0 */
-int SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned char* b5, unsigned char* b6, unsigned char* b7, unsigned char* c0)
+int SetEmitterFlags(
+	char** a,
+	int* s,
+	unsigned char* k,
+	unsigned char* b5,
+	unsigned char* b6,
+	unsigned char* b7,
+	unsigned char* c0
+)
 {
 	char* e;
 

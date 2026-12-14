@@ -1,11 +1,12 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/client_types.h"
 
 /* ADDRESS: GOLDTL 0x004c4450 */
 /* ADDRESS: GOLDDE 0x004b1e60 */
 int cm_GetCommandStatus(int i)
 {
-	if (i >= 0 && i < 0x8000)
-		return (unsigned char)cm_CommandStatusQueue[i].f0;
+	if (i >= 0 && i < 0x8000) {
+		return (unsigned char) cm_CommandStatusQueue[i].f0;
+	}
 	return -1;
 }

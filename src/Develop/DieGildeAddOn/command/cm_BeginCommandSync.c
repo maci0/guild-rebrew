@@ -6,5 +6,5 @@ unsigned int cm_CommandSyncStart;
 /* ADDRESS: GOLDDE 0x004b1eb0 */
 void cm_BeginCommandSync(void)
 {
-    cm_CommandSyncStart = cm_CommandTick + 1;
+	cm_CommandSyncStart = cm_CommandTick + 1;
 }
