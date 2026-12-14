@@ -4,6 +4,8 @@ extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
+/* ADDRESS: GOLD 0x004c3b50 */
+/* ADDRESS: GOLDTL 0x004c44c0 */
 /* ADDRESS: GOLDDE 0x004b1ed0 */
 int cm_AreQueuedCommandsDone(void)
 {

@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c47b0 */
+/* ADDRESS: GOLDTL 0x004c5120 */
 /* ADDRESS: GOLDDE 0x004b2b30 */
 void cm_RequestFreeEntity(unsigned short entityId)
 {

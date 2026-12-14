@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
 
+/* ADDRESS: GOLD 0x004c9110 */
+/* ADDRESS: GOLDTL 0x004c9cb0 */
 /* ADDRESS: GOLDDE 0x004b7490 */
 int cm_ExClearEvidenceLink(CM_CLEAR_EVIDENCE_LINK_CMD* command, char* response)
 {

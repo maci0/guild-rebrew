@@ -6,6 +6,8 @@
 
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c6060 */
+/* ADDRESS: GOLDTL 0x004c6be0 */
 /* ADDRESS: GOLDDE 0x004b43e0 */
 void cm_RequestAllocWarEvent(BUILDING_RECORD* entity, char* src)
 {

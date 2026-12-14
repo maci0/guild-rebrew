@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c61f0 */
+/* ADDRESS: GOLDTL 0x004c6d70 */
 /* ADDRESS: GOLDDE 0x004b4570 */
 void cm_RequestSetCutsceneMaster(char* event, ENTITY_SLOT* entity)
 {

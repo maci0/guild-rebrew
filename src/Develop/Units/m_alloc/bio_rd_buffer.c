@@ -2,6 +2,7 @@ int vfs_ReadDwordTL(void* stream, void* dst);
 void* m_alloc(int, void*);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 
+/* ADDRESS: GOLDTL 0x004013b0 */
 int bio_rd_buffer(void* a1, int* outBuffer, void* a3)
 {
 	void* p;
