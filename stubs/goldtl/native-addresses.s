@@ -36,3 +36,6 @@
 
 .globl _str_dummy_TUER
 .set _str_dummy_TUER, 0x68149c
+
+.globl _str_SetEmitterMaxTrigger_invalid_handle
+.set _str_SetEmitterMaxTrigger_invalid_handle, 0x676cd0

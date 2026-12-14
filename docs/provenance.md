@@ -40006,3 +40006,5 @@ Both English clients link. GoldTL import names match the reference, and Gold ret
 The maintainer requested a verified main for the next fleet. Moved Gold's existing building-damage definition into the translation unit already registered for it, retaining each edition's body. Gold still measures RELOC at 99.44%. Refreshed the pixel unpack and server announcement assembly receipts after checking that formatting left the reviewed instructions unchanged.
 
 The VFS rehome added real integer writers to the Gold link and the text rehome added a named path buffer. Refreshed the Gold comparison scaffolds from the current linker inputs. Removed both obsolete writer placeholders and sized the new path placeholder to the recorded 256-byte extent.
+
+GoldTL's emitter error message also lost its comparison provider. Bound the existing name to its registered GoldTL address and kept the caller intact.
