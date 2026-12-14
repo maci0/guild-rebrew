@@ -200,11 +200,11 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 6:
 	case 7:
 		*(pos14_7f4c00*) (((char*) geb) + 0x69) = (*(pos14_7f4c00*) 0x770ae0);
-		if (owner != 0xffff) {
-			geb->f_65.s32 = ((ENTITY_RECORD*) g_slot_table)[owner].entity_id;
+		if (owner == 0xffff) {
+			geb->f_65.s32 = -1;
 		}
 		else {
-			geb->f_65.s32 = -1;
+			geb->f_65.s32 = ((ENTITY_RECORD*) g_slot_table)[owner].entity_id;
 		}
 		break;
 	case 0x14:

@@ -116,9 +116,9 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 			cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
 			pkt.type = 0x1b;
 			pkt.xc = -1;
-			pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
-			pkt.x36 = 2;
 			pkt.x58 = *(int*) (cur + 1);
+			pkt.x36 = 2;
+			pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
 			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
 			cm_SendCopyEntityData(&pkt);
 			q = (char*) (0x770b84);

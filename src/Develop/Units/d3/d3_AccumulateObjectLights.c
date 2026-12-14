@@ -85,7 +85,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				vec[1] = vert[1] - *(float*) (light + 0x1dc);
 				vec[2] = vert[2] - *(float*) (light + 0x1e0);
 				distSq = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
-				if (distSq < radiusSq) {
+				if (radiusSq > distSq) {
 					att = (1.0f / (distSq * falloff)) * intensity;
 					delta[0] = att * *(float*) (light + 0x5c);
 					delta[1] = att * *(float*) (light + 0x60);

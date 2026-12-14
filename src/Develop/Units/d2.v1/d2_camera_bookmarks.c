@@ -81,13 +81,10 @@ void d2_FocusBookmarkSlot(void);
 int main_RunFrameLoop(int, int); void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x577b50: addresses read from its body (D18) */
-#define ADDR_779D04 0x722084
-#elif defined(REBREW_GOLD)
-#define ADDR_779D04 0x6f5ec4
-#else
-#define ADDR_779D04 0x779d04
-#endif
+#define ADDR_779D04 ((int) ((char*) main_CameraBookmarks + 4))
+#define ADDR_779D08 ((int) ((char*) main_CameraBookmarks + 8))
+#define ADDR_779D8C ((int) ((char*) main_CameraBookmarks + 0x8c))
+#define ADDR_67D370 ((int) &d2_CurrentElementId)
 #if defined(REBREW_GOLD)
 extern char io_LastKeyScancode;
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
@@ -97,9 +94,6 @@ extern char io_LastKeyScancode;
 #define ADDR_14AD4CC 0x144236c
 #define ADDR_14AD4C8 0x1442368
 #define ADDR_14AD494 0x1442334
-#define ADDR_779D08 0x6f5ec8
-#define ADDR_779D8C 0x6f5f4c
-#define ADDR_67D370 0x5fe710
 #elif defined(REBREW_GOLDDE) /* German twins GOLDDE 0x577b50, paired with GOLDTL operands (D18) */
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define ADDR_6A9B54 0x653cf8
@@ -108,9 +102,6 @@ extern char io_LastKeyScancode;
 #define ADDR_14AD4CC 0x145242c
 #define ADDR_14AD4C8 0x1452428
 #define ADDR_14AD494 0x14523f4
-#define ADDR_779D08 0x722088
-#define ADDR_779D8C 0x72210c
-#define ADDR_67D370 0x627b78
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define ADDR_6A9B54 0x6a9b54
@@ -119,9 +110,6 @@ extern char io_LastKeyScancode;
 #define ADDR_14AD4CC 0x14ad4cc
 #define ADDR_14AD4C8 0x14ad4c8
 #define ADDR_14AD494 0x14ad494
-#define ADDR_779D08 0x779d08
-#define ADDR_779D8C 0x779d8c
-#define ADDR_67D370 0x67d370
 #endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDE 0x00577b50 */
