@@ -400,10 +400,12 @@ measured_at = "2026-12-09T04:50:32+00:00"
 file = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 name = "d3_TwoPi"
 kind = "GLOBAL"
-type = "char[]"
+type = "float"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:15+00:00"
+updated_at = "2026-12-14T07:10:46+00:00"
+storage_kind = "literal"
+size = 4
 
 ["GOLD.0x005eb7a8".verification]
 status = "DISPLACED"
@@ -433,10 +435,12 @@ measured_at = "2026-12-09T04:50:32+00:00"
 file = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 name = "d3_NegPi"
 kind = "GLOBAL"
-type = "char[]"
+type = "float"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:15+00:00"
+updated_at = "2026-12-14T07:11:02+00:00"
+storage_kind = "literal"
+size = 4
 
 ["GOLD.0x005eb7d8".verification]
 status = "DISPLACED"
@@ -587,10 +591,12 @@ measured_at = "2026-12-09T04:50:32+00:00"
 file = "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c"
 name = "str_space"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[2]"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:34+00:00"
+updated_at = "2026-12-14T07:12:56+00:00"
+storage_kind = "literal"
+size = 2
 
 ["GOLD.0x005ebb58".verification]
 status = "DISPLACED"
@@ -978,10 +984,12 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/Units/d3/GetObjectHandle.c"
 name = "str_GetObjectHandle_not_found"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[44]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-07T13:43:01+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T07:13:10+00:00"
+storage_kind = "literal"
+size = 44
 
 ["GOLD.0x005f2614".verification]
 status = "DISPLACED"
@@ -1327,10 +1335,12 @@ measured_at = "2026-12-09T04:50:32+00:00"
 file = "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c"
 name = "str_d3_io_a_AGIMaterialBuffer"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[26]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T07:13:30+00:00"
+storage_kind = "literal"
+size = 26
 
 ["GOLD.0x005fc698".verification]
 status = "DISPLACED"
@@ -5099,10 +5109,12 @@ measured_at = "2026-11-03T19:50:03+00:00"
 file = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 name = "d3_TwoPi"
 kind = "GLOBAL"
-type = "char[]"
+type = "float"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-14T07:09:27+00:00"
+storage_kind = "literal"
+size = 4
 
 ["GOLDTL.0x006628c8".verification]
 status = "DISPLACED"
@@ -5116,10 +5128,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d3/d3_WrapYawDelta.c"
 name = "d3_NegPi"
 kind = "GLOBAL"
-type = "char[]"
+type = "float"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-14T07:10:19+00:00"
+storage_kind = "literal"
+size = 4
 
 ["GOLDTL.0x006628f8".verification]
 status = "DISPLACED"
@@ -5227,10 +5241,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c"
 name = "str_space"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[2]"
 section = ".rdata"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T07:12:46+00:00"
+storage_kind = "literal"
+size = 2
 
 ["GOLDTL.0x00662d18".verification]
 status = "DISPLACED"
@@ -5492,10 +5508,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d3/ecmd_KillObject.c"
 name = "str_ecmd_KillObject_not_found"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[50]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-14T07:11:52+00:00"
+storage_kind = "literal"
+size = 50
 
 ["GOLDTL.0x006766f0".verification]
 status = "DISPLACED"
@@ -5753,10 +5771,12 @@ measured_at = "2026-11-03T19:50:03+00:00"
 file = "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c"
 name = "str_d3_io_a_AGIMaterialBuffer"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[26]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T07:12:16+00:00"
+storage_kind = "literal"
+size = 26
 
 ["GOLDTL.0x0067b608".verification]
 status = "DISPLACED"
@@ -6052,10 +6072,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d3/d3_FormatObjectLodDebugInfo.c"
 name = "d3_ObjectLodDebugFmt"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[60]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-14T07:12:32+00:00"
+storage_kind = "literal"
+size = 60
 
 ["GOLDTL.0x0068d538".verification]
 status = "DISPLACED"
@@ -8391,10 +8413,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d3/InitColorTable.c"
 name = "d3_SceneLightingColors"
 kind = "GLOBAL"
-type = "int[]"
+type = "int[6]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-11-28T12:58:46+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T07:15:17+00:00"
+size = 24
 
 ["GOLDTL.0x010405e0".verification]
 status = "DISPLACED"
@@ -23891,9 +23914,10 @@ name = "d3_SceneLightingColors"
 section = ".data"
 kind = "GLOBAL"
 note = "Goal105 identity for six native color-initializer stores at offsets0/4/8/12/16/20 from this base in Gold0x45dad0. Existing TL C spelling g_10405e0 is reused for a separate Gold identity; no constant section-delta alias is inferred. This is an access view; complete allocation extent and native owner are unknown. No size, type, file, storage kind or backing is claimed. Evidence .scratch/goal105-color-init/proof.json. Reviewed name ledger GOLD.0x00fb91c0: scene lighting color preset table initialized in InitColorTable and blended in d3_BlendSceneLightingPreset."
-updated_by = "verify"
-updated_at = "2026-12-08T03:42:05+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-14T07:15:53+00:00"
+type = "int[6]"
+size = 24
 
 ["GOLD.0x00fb91c0".verification]
 status = "DISPLACED"
@@ -25112,8 +25136,9 @@ name = "d3_SceneLightingVec"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_ClearSceneState.c"
 note = "Type conflict canonicalized: majority .c declaration 'VECTOR3' (5 of 6 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:23:53+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T07:14:13+00:00"
+size = 12
 
 ["GOLDTL.0x006b86c4".verification]
 status = "DISPLACED"
@@ -27500,8 +27525,9 @@ name = "d3_RenderQualityFlags"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_ConfigureSceneRenderQuality.c"
 note = "Type conflict resolved from source usage evidence: field access g_1052bd0.on; memcpy(g_1052bd0, flags, 8) buffer."
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:20+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T07:14:45+00:00"
+size = 1
 
 ["GOLDTL.0x01052bd0".verification]
 status = "DISPLACED"
@@ -32192,8 +32218,12 @@ updated_at = "2026-12-08T01:15:58+00:00"
 ["GOLDDE.0x006157e8"]
 kind = "GLOBAL"
 name = "d3_TwoPi"
-type = "char[]"
+type = "float"
 section = ".rdata"
+storage_kind = "literal"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-14T07:11:16+00:00"
 
 ["GOLDDE.0x006204b4"]
 kind = "GLOBAL"
@@ -33179,6 +33209,9 @@ kind = "GLOBAL"
 name = "d3_RenderQualityFlags"
 type = "Flags"
 section = ".data"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-14T07:15:02+00:00"
 
 ["GOLDDE.0x00624f10"]
 kind = "GLOBAL"
@@ -33312,6 +33345,9 @@ kind = "GLOBAL"
 name = "d3_SceneLightingVec"
 type = "VECTOR3"
 section = ".data"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-14T07:14:30+00:00"
 
 ["GOLDDE.0x00fe58f8"]
 kind = "GLOBAL"
@@ -33438,14 +33474,21 @@ section = ".rdata"
 ["GOLDDE.0x00615818"]
 kind = "GLOBAL"
 name = "d3_NegPi"
-type = "char[]"
+type = "float"
 section = ".rdata"
+storage_kind = "literal"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-14T07:11:31+00:00"
 
 ["GOLDDE.0x00fe5a20"]
 kind = "GLOBAL"
 name = "d3_SceneLightingColors"
-type = "int[]"
+type = "int[6]"
 section = ".data"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-14T07:15:33+00:00"
 
 ["GOLDDE.0x0071b820"]
 kind = "GLOBAL"
