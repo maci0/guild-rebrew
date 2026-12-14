@@ -7,8 +7,6 @@ extern pos14_7f4c00 gm_GameTime;
 #define CM_GAME_CLOCK ((char*)&gm_GameTime)
 #endif
 
-
-
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 typedef struct

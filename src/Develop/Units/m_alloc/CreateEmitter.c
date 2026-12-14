@@ -1,5 +1,3 @@
-
-
 typedef struct EMITTER_CONFIG EMITTER_CONFIG;
 
 /* 0xa4 bytes at g_14cfb60. */

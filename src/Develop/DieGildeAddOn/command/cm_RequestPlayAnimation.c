@@ -1,6 +1,3 @@
-
-
-
 void cm_EnqueueClientPacket(void*);
 
 #include <string.h>

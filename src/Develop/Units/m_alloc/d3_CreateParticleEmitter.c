@@ -15,8 +15,6 @@ void d3_SetEffectDirection(void*, void*, int);
 int d3_CreateParticleEmitter(int a0, int a1, int a2, int a3, int* a4, int a5, int* a6)
 {
 	D3_PARTICLE_SYSTEM* s;
-
-
 	int v;
 
 	s = 0;
