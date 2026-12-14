@@ -1,4 +1,4 @@
-extern char* tp_ch_PathGrid;
+extern char tp_ch_PathGrid[];
 
 unsigned short gm_RandomMod(int);
 void d3_GridPointToWorld(char*, int, int, int);
@@ -11,7 +11,7 @@ void cm_CrimeGridCellToWorld(int x, int y, int c)
 	int a;
 	int b;
 
-	g = tp_ch_PathGrid;
+	g = *(char**) tp_ch_PathGrid;
 	d = *(int*) (g + 0x20) / 8;
 	a = gm_RandomMod(d) + d * x;
 	b = gm_RandomMod(d) + d * y;
