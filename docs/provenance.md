@@ -40074,3 +40074,7 @@ The maintainer requested no per-function regressions from `42a0bcc3d`. Restored 
 ## 2026-12-15 Packet delta storage
 
 The maintainer requested the reference client link. Restore the three packet-delta definitions removed by `a496e6fac` in their original translation unit. Both English clients linked with these definitions and retained the reference function results.
+
+## 2026-12-15 Client lint evidence
+
+The maintainer required strict lint across all targets. Checked the existing inline instruction blocks against `42a0bcc3d` and retained their native evidence. Rebrew rechecked type sizes and offsets against the same reference images. Strict lint passed for all five targets.
