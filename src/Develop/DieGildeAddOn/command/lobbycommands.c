@@ -104,6 +104,7 @@ int lb_ExPlayerHasJoined(char* player, char* msg)
 	int arr[8];
 	char buf[0x100];
 	char* m14;
+	int n;
 
 	flags = *(unsigned int*) player;
 	if ((flags & 0x4000) != 0) {
@@ -148,7 +149,7 @@ join:
 			flags = slot->flags;
 			if ((flags & 1) && (flags & 0x200) && (char*) slot != player &&
 			    *(int*) ((char*) slot + 0x264218) == *(int*) (m14 + 0xc)) {
-				int n = 8;
+				n = 8;
 				arr[0] = 0; arr[1] = 0; arr[2] = 0; arr[3] = 0;
 				arr[4] = 0; arr[5] = 0; arr[6] = 0; arr[7] = 0;
 				slot_cursor = arr;
