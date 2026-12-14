@@ -2231,6 +2231,41 @@ int cm_ExChangePlayerIdentity(int cmd, char* result)
 }
 #endif
 
+#if !defined(REBREW_SERVER)
+int gm_LookupEntityRecordById(int h);
+int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
+unsigned char gm_GetEntitySlotIndex(int a, int* b);
+void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
+
+/* ADDRESS: GOLD 0x004c6e10 */
+/* ADDRESS: GOLDTL 0x004c79b0 */
+/* ADDRESS: GOLDDE 0x004b5190 */
+int cm_ExChangePlayerIdentity(char* cmd, char* result)
+{
+	int idx;
+	int h;
+	char* obj;
+	int* val;
+
+	idx = gm_TransferDynastyEstate(*(int*) (cmd + 0x10), *(int*) (cmd + 0x14));
+	if (result != 0) {
+		result[0] = 1;
+		if (idx >= 0) {
+			h = gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
+			if (gv_FindEntityGraveyardSlot(h, &obj, &val) != 0) {
+				gv_RequestAddCandidateToOfficePool(h, obj, *val, gm_GetEntitySlotIndex(*(int*) (obj + 0x65), val));
+			}
+			result[1] = 1;
+			*(ENTITY_RECORD_VIEW**) (result + 6) = ((ENTITY_RECORD_VIEW *)gm_EntitySlotTable) + idx;
+		} else {
+			result[1] = 0;
+			*(int*) (result + 6) = 0;
+		}
+	}
+	return 0;
+}
+#endif
+
 /* Execution handler: frees/deallocates a game entity. Resolves
  * entity by ID and removes it from the game world. Logs error
  * on invalid entity ID. */
@@ -3878,11 +3913,38 @@ int cm_ExChangeBits(int cmd, char* result)
 	return 0;
 }
 
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c81d0 */
+/* ADDRESS: GOLDTL 0x004c8d70 */
+/* ADDRESS: GOLDDE 0x004b6550 */
+int cm_ClientExChangeFloat(char* m, char* out)
+{
+	void* dyn;
+	void* ex;
+	void* st;
+	char* p;
+
+	*(int*) (m + 0x10) = cm_ResolveSpecialEntityId((int) m, *(int*) (m + 0x10));
+	if (gm_ResolveEntityById(&dyn, &ex, &st, *(int*) (m + 0x10)) == 0)
+		return 1;
+	p = st;
+	if (p == 0)
+		p = ex;
+	if (p == 0)
+		p = dyn;
+	p += *(int*) (m + 0x14);
+	*(float*) p += *(float*) (m + 0x18);
+	if (out != 0)
+		*out = 1;
+	return 0;
+}
+#endif
+
 /* Execution handler: modifies a floating-point attribute on an
  * entity. Resolves the entity, then adds the command's float delta
  * to the field at the given offset. */
 
-
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dad0 */
 int cm_ExChangeFloat(int cmd, char* result)
 {
@@ -3916,6 +3978,7 @@ int cm_ExChangeFloat(int cmd, char* result)
 	}
 	return 0;
 }
+#endif
 
 /* Execution handler: applies a relationship update from the command payload
  * to the 0x300 x 0x300 relationship matrices.  Type 4 decays the whole
@@ -4190,6 +4253,51 @@ int cm_ExSetHE(int cmd, char* result)
 
 	*(int*) (cmd + 0x10) = g_chain_id_start;
 	g_chain_id_start = g_chain_id_start + 1;
+	return 0;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+#pragma pack(push, 1)
+typedef struct HE_HDR14 {
+	int x0;
+	int x4;
+	int x8;
+	short xc;
+} HE_HDR14;
+#pragma pack(pop)
+
+char* he_StartHandlungSearch(int, int, int);
+
+/* ADDRESS: GOLD 0x004c87a0 */
+/* ADDRESS: GOLDTL 0x004c9340 */
+/* ADDRESS: GOLDDE 0x004b6b20 */
+int cm_ExSetHE(char* cmd, char* result)
+{
+	char buf[0x100];
+	char* p;
+
+	if (result != 0) {
+		result[0] = 2;
+		result[1] = 4;
+		*(int*) (result + 6) = 0;
+	}
+	p = he_StartHandlungSearch(1, 1, *(int*) (cmd + 0x10));
+	if (p == 0) {
+		sprintf(buf, "cm_ExSetHE(): He not found. id:%i name:%s",
+		        *(int*) (cmd + 0x10), cmd + 0x3f);
+		return 1;
+	}
+	*(HE_HDR14*) (p + 0x44) = *(HE_HDR14*) (cmd + 0x14);
+	*(HE_HDR14*) (p + 0x52) = *(HE_HDR14*) (cmd + 0x22);
+	*(HE_HDR14*) (p + 0x60) = *(HE_HDR14*) (cmd + 0x30);
+	((HE_ACTION_RECORD*) p)->f_70 = *(signed char*) (cmd + 0x3e);
+	memcpy(p + 0xac, (void*) &cm_IncomingPacketData, 0xa0);
+	if (result != 0) {
+		result[0] = 1;
+		result[1] = 4;
+		*(char**) (result + 6) = p;
+	}
 	return 0;
 }
 #endif

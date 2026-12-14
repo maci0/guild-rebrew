@@ -7,6 +7,8 @@ typedef struct
 } ELECTION_TRADE_BODY;
 /* SIZE 0x14 */
 
+/* ADDRESS: GOLD 0x004c5d40 */
+/* ADDRESS: GOLDTL 0x004c68c0 */
 /* ADDRESS: GOLDDE 0x004b40c0 */
 void cm_RequestElectionOrTrade(ELECTION_TRADE_BODY* body)
 {

@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+/* ADDRESS: GOLD 0x004c4880 */
 /* ADDRESS: GOLDTL 0x004c51f0 */
 /* ADDRESS: GOLDDE 0x004b2c00 */
 int cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, char marketId, int flags)

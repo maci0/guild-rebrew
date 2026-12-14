@@ -1,5 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
+/* ADDRESS: GOLD 0x00578700 */
+/* ADDRESS: GOLDTL 0x00580cf0 */
 /* ADDRESS: GOLDDE 0x00566a60 */
 void d2_FreeTutorialNodes(char* node)
 {

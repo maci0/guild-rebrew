@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
+/* ADDRESS: GOLD 0x004c4650 */
+/* ADDRESS: GOLDTL 0x004c4fc0 */
 /* ADDRESS: GOLDDE 0x004b29d0 */
 int cm_RequestAllocSpieler(char type, int motherId, int fatherId, short parentId, int locationId, char statA, char statB, char flags)
 {

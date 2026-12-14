@@ -15,6 +15,7 @@ extern int cm_StagedRawPacketLen;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
+/* ADDRESS: GOLD 0x004c3720 */
 /* ADDRESS: GOLDTL 0x004c4090 */
 /* ADDRESS: GOLDDE 0x004b1aa0 */
 int cm_FlushPendingDataPackets(void)

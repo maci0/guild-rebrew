@@ -12,6 +12,8 @@ void m_pool_free(void*, void*);
 void d3_VisitSceneObjects(int, int, int, void*, void*);
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 
+/* ADDRESS: GOLD 0x004582c0 */
+/* ADDRESS: GOLDTL 0x00454c00 */
 /* ADDRESS: GOLDDE 0x0044a4b0 */
 char* d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max_depth)
 {
