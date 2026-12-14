@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
 extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 
-ENTITY_SLOT* gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 

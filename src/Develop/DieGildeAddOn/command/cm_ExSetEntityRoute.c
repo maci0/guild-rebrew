@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* gm_FindRecordById(int);
-void rt_FreeRoutePoints(void*);
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 void* rt_CloneRoutePoints(void*);
 
 /* ADDRESS: GOLDTL 0x004cdda0 */

@@ -26,7 +26,6 @@ void d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_TransformDirection(char*, float*, float*);
-float d3_SignedPlanarAngle(float*, float*);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 void d3_RemoveSubTreeFromCellTree(int, int);
