@@ -277,8 +277,8 @@ typedef BK_VERTEX* (* BK_GET_VERTICES)(char* name, char* obj, float* matrix);
 /* Adds the box of a building-site object (name "bk_..." or "!bk_...") to the cache once. */
 char rd_AddBKBox(char* name)
 {
-	extern int strnicmp(const char* a, const char* b, unsigned int n);
-	extern int strcmpi(const char* a, const char* b);
+	extern int _strnicmp(const char* a, const char* b, unsigned int n);
+	extern int _strcmpi(const char* a, const char* b);
 	extern void* realloc(void* p, unsigned int size);
 	float m[16];
 	BK_VERTEX* v;
@@ -288,11 +288,11 @@ char rd_AddBKBox(char* name)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", __LINE__, "rd_AddBKBox(): enter", 1);
-	if (strnicmp(name, "bk_", 3) != 0 && strnicmp(name, "!bk_", 4) != 0) {
+	if (_strnicmp(name, "bk_", 3) != 0 && _strnicmp(name, "!bk_", 4) != 0) {
 		return 1;
 	}
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (_strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
 			return 1;
 		}
 	}
@@ -343,13 +343,13 @@ char rd_AddBKBox(char* name)
 /* Returns the cached box of a building site, or 0 (TL 0x4bdf40). */
 BK_BOX* plt_LookupBauplatzBox(char* name)
 {
-	extern int strcmpi(const char* a, const char* b);
+	extern int _strcmpi(const char* a, const char* b);
 	extern int sprintf(char* buf, const char* fmt, ...);
 	char buf[0x40];
 	int i;
 
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
+		if (_strcmpi(name, ((BK_BOX*) g_aux_entity_buffer)[i].name) == 0) {
 			return &((BK_BOX*) g_aux_entity_buffer)[i];
 		}
 	}
