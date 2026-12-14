@@ -1,8 +1,9 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
+
+#include <string.h>
 extern RGB_COLOR shp_KeyColor;
 #define SHP_KEY_RGB shp_KeyColor
 extern char shp_ActivePalette[];

@@ -1,10 +1,10 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 
 #include "Develop/DieGildeAddOn/command/command_internal.h"
-#include "Develop/Units/Error/error_message.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLD 0x004cb940 */
 /* ADDRESS: GOLDTL 0x004cc4c0 */
@@ -14,10 +14,12 @@ int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 	ENTITY_SLOT* e;
 
 	e = gm_LookupEntityRecordById(x->f_10);
-	if (e == 0)
+	if (e == 0) {
 		ReportClientMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
-	if (e->entity_index.u16 != 0xffff)
+	}
+	if (e->entity_index.u16 != 0xffff) {
 		((void (*)(int, int, int, int)) he_AssignActionSlot)(e->home_building.s32, x->f_14, e->entity_index.u16, 0);
+	}
 	if (out != 0) {
 		out[0] = 1;
 		out[1] = 0;

@@ -1,7 +1,8 @@
-#include <stdlib.h>
-#include <string.h>
 #include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdlib.h>
+#include <string.h>
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 extern void* d3_Direct3D8;
 extern unsigned int d3_DisplayAdapterCount;
@@ -14,24 +15,29 @@ typedef struct {
 	unsigned int format;
 } MODE8;
 
-typedef int (__stdcall* ADAPTERCOUNTFN)(void*);
-typedef int (__stdcall* ADAPTERIDENTFN)(void*, unsigned int, unsigned int, void*);
-typedef int (__stdcall* MODECOUNTFN)(void*, unsigned int);
-typedef int (__stdcall* ENUMMODEFN)(void*, unsigned int, unsigned int, void*);
-typedef int (__stdcall* DISPLAYMODEFN)(void*, unsigned int, void*);
-typedef int (__stdcall* CHECKTYPEFN)(void*, unsigned int, unsigned int,
-	unsigned int, unsigned int, int);
-typedef int (__stdcall* CHECKFORMATFN)(void*, unsigned int, unsigned int,
-	unsigned int, unsigned int, unsigned int, unsigned int);
-typedef int (__stdcall* CHECKDSMATCHFN)(void*, unsigned int, unsigned int,
-	unsigned int, unsigned int, unsigned int);
-typedef int (__stdcall* GETCAPSFN)(void*, unsigned int, unsigned int, void*);
+typedef int(__stdcall* ADAPTERCOUNTFN)(void*);
+typedef int(__stdcall* ADAPTERIDENTFN)(void*, unsigned int, unsigned int, void*);
+typedef int(__stdcall* MODECOUNTFN)(void*, unsigned int);
+typedef int(__stdcall* ENUMMODEFN)(void*, unsigned int, unsigned int, void*);
+typedef int(__stdcall* DISPLAYMODEFN)(void*, unsigned int, void*);
+typedef int(__stdcall* CHECKTYPEFN)(void*, unsigned int, unsigned int, unsigned int, unsigned int, int);
+typedef int(__stdcall* CHECKFORMATFN)(
+	void*,
+	unsigned int,
+	unsigned int,
+	unsigned int,
+	unsigned int,
+	unsigned int,
+	unsigned int
+);
+typedef int(__stdcall* CHECKDSMATCHFN)(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+typedef int(__stdcall* GETCAPSFN)(void*, unsigned int, unsigned int, void*);
 
 extern void* __stdcall Direct3DCreate8(unsigned int version);
 extern int d3_CompareDisplayModes(const void* a, const void* b);
 
 #define D3D d3_Direct3D8
-#define ADAPTERS ((char*)d3_DisplayAdapterTable)
+#define ADAPTERS ((char*) d3_DisplayAdapterTable)
 #define ADAPTERCOUNT d3_DisplayAdapterCount
 #define VTBL(off) (*(int*) (*(int*) D3D + (off)))
 #define MODES ((int*) (*(int*) (ADAPTERS + offset + 0x504)))

@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/command/command_internal.h"
+
+#include <string.h>
 
 /* ADDRESS: GOLD 0x004cb6e0 */
 /* ADDRESS: GOLDTL 0x004cc260 */
@@ -9,8 +9,7 @@ int cm_ExSetMarktSlot(void* input, char* response)
 {
 	char* slot;
 
-	slot = gm_FindSlotById(*(unsigned char*) ((char*) input + 0x10),
-		*(unsigned short*) ((char*) input + 0x11));
+	slot = gm_FindSlotById(*(unsigned char*) ((char*) input + 0x10), *(unsigned short*) ((char*) input + 0x11));
 	if (slot == 0) {
 		return 1;
 	}
