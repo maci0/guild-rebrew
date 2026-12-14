@@ -23,7 +23,8 @@ char d3_CollectQuadtreeNode(char* e, char* ctx)
 		n->e = e;
 		if (*(Link**) (ctx + 0x40) != 0) {
 			(*(Link**) (ctx + 0x40))->next = n;
-		} else {
+		}
+		else {
 			*(Link**) (ctx + 0x3c) = n;
 		}
 		*(Link**) (ctx + 0x40) = n;

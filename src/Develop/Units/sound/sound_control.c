@@ -1,5 +1,5 @@
-#include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/sound/sound.h"
+#include "Develop/Units/vfs/vfs.h"
 
 int sb_PrepareVoice(int, char*);
 int d3snd_AttachSoundSource(int, int, int, float);

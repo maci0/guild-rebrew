@@ -5,21 +5,21 @@
 #pragma pack(push, 1)
 /* SIZE 0x114 */
 typedef struct CM_CUTSCENE_PACKET_07 {
-    unsigned char pad_0[0xc]; /* +0x000 */
-    int f_c; /* +0x00c */
-    unsigned char pad_10[0x4]; /* +0x010 */
-    int f_14; /* +0x014 */
-    int f_18; /* +0x018 */
-    int f_1c; /* +0x01c */
-    int f_20; /* +0x020 */
-    union { /* +0x024 */
-        short s16;
-        unsigned short u16;
-    } f_24;
-    unsigned char pad_26[0xe]; /* +0x026 */
-    int f_34; /* +0x034 */
-    int f_38; /* +0x038 */
-    unsigned char pad_3c[0xd8]; /* +0x03c */
+	unsigned char pad_0[0xc];  /* +0x000 */
+	int f_c;                   /* +0x00c */
+	unsigned char pad_10[0x4]; /* +0x010 */
+	int f_14;                  /* +0x014 */
+	int f_18;                  /* +0x018 */
+	int f_1c;                  /* +0x01c */
+	int f_20;                  /* +0x020 */
+	union {                    /* +0x024 */
+		short s16;
+		unsigned short u16;
+	} f_24;
+	unsigned char pad_26[0xe];  /* +0x026 */
+	int f_34;                   /* +0x034 */
+	int f_38;                   /* +0x038 */
+	unsigned char pad_3c[0xd8]; /* +0x03c */
 } CM_CUTSCENE_PACKET_07;
 #pragma pack(pop)
 

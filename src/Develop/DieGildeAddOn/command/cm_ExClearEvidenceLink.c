@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
+#include "Develop/DieGildeAddOn/game/evidence_link.h"
 
 /* ADDRESS: GOLD 0x004c9110 */
 /* ADDRESS: GOLDTL 0x004c9cb0 */

@@ -5,11 +5,12 @@ typedef struct CM_WORKPLACE_COORDS {
 	int data[4];
 } CM_WORKPLACE_COORDS;
 
-#include "Develop/game_common.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include <stdlib.h>
 #include "Develop/DieGildeAddOn/command/command_internal.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/game_common.h"
+
+#include <stdlib.h>
 char* sim_StartEntityQueryByType(uchar*);
 char* gm_FindBuildingPrimarySlot(ushort*);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
@@ -29,19 +30,23 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	char worker_type;
 
 	workplace_entity = (ushort*) 0;
-	if (nt_ClientSocket != -1)
+	if (nt_ClientSocket != -1) {
 		gm_NextEntityId = cmd->f_1f;
-	else
+	}
+	else {
 		cmd->f_23 = rand();
+	}
 	srv_SeedRandom(cmd->f_23);
 	building_entity = gm_StartFilteredEntitySearch(1, 1, cmd->f_10);
-	if (building_entity == (ushort*) 0)
+	if (building_entity == (ushort*) 0) {
 		return 1;
+	}
 	citizen_entity = gm_LookupEntityRecordById(cmd->f_19);
 	if (cmd->f_14 != -1) {
 		workplace_entity = gm_StartFilteredEntitySearch(1, 1, cmd->f_14);
-		if (workplace_entity == (ushort*) 0)
+		if (workplace_entity == (ushort*) 0) {
 			return 1;
+		}
 	}
 	else {
 		if (citizen_entity != 0) {
@@ -81,18 +86,32 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	if (citizen_entity->f_184.p == 0) {
 		if (workplace_entity != (ushort*) 0) {
 			q = sim_StartEntityQueryByType((uchar*) workplace_entity);
-			if (q != 0 && *(int*) (q + 2) != -1)
-				init_SpawnBuildingCharacter(citizen_entity->entity_id.s32, *(int*) ((char*) workplace_entity + 1), *(int*) (q + 2), 0, 0);
+			if (q != 0 && *(int*) (q + 2) != -1) {
+				init_SpawnBuildingCharacter(
+					citizen_entity->entity_id.s32,
+					*(int*) ((char*) workplace_entity + 1),
+					*(int*) (q + 2),
+					0,
+					0
+				);
+			}
 		}
 		else {
 			q = gm_FindBuildingPrimarySlot(building_entity);
-			if (q != 0 && *(int*) (q + 2) != -1)
-				init_SpawnBuildingCharacter(citizen_entity->entity_id.s32, *(int*) ((char*) building_entity + 1), *(int*) (q + 2), 0, 0);
+			if (q != 0 && *(int*) (q + 2) != -1) {
+				init_SpawnBuildingCharacter(
+					citizen_entity->entity_id.s32,
+					*(int*) ((char*) building_entity + 1),
+					*(int*) (q + 2),
+					0,
+					0
+				);
+			}
 		}
 	}
 	worker_type = cmd->f_1d;
-	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' ||
-		worker_type == '\x0f' || worker_type == '\x14' || worker_type == '\x13') {
+	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' || worker_type == '\x0f' ||
+		worker_type == '\x14' || worker_type == '\x13') {
 		building_type_ptr = ahm_QueryEntityBuildingType((char*) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(citizen_entity->entity_id.s32, 0x154, 1);

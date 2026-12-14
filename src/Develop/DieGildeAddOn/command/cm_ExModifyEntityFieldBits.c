@@ -16,8 +16,9 @@ int cm_ExModifyEntityFieldBits(char* x, char* out)
 	char* p;
 
 	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId(x, *(int*) (x + 0x10));
-	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x10)) == 0)
+	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x10)) == 0) {
 		return 1;
+	}
 	p = e1 != 0 ? e1 : (e2 != 0 ? e2 : e3);
 	p += *(int*) (x + 0x14);
 	switch (*(int*) (x + 0x18)) {
@@ -34,7 +35,8 @@ int cm_ExModifyEntityFieldBits(char* x, char* out)
 		*(int*) p |= *(int*) (x + 0x1c);
 		break;
 	}
-	if (out != 0)
+	if (out != 0) {
 		*out = 1;
+	}
 	return 0;
 }
