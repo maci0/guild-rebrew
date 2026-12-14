@@ -1,7 +1,6 @@
+#include <windows.h>
 #include "Develop/Units/d2.v1/video_list_node.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-__declspec(dllimport) long __stdcall DefWindowProcA(void* hwnd, unsigned int msg, unsigned int wp, long lp);
-__declspec(dllimport) int __stdcall DestroyWindow(void* hwnd);
 
 typedef struct VIDEO_CONTROL VIDEO_CONTROL;
 
@@ -19,7 +18,7 @@ VIDEO_LIST_NODE* FindVideoByWindow(void* hwnd);
 /* ADDRESS: GOLDTL 0x0041e530 */
 /* ADDRESS: GOLD 0x00422c90 */
 /* ADDRESS: GOLDDE 0x0041bf80 */
-long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, long lp)
+LRESULT CALLBACK VideoWindowProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
 	VIDEO_LIST_NODE* video;
 	int id;
@@ -28,14 +27,14 @@ long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, lo
 	long p2;
 
 	switch (msg) {
-	case 2:
+	case WM_DESTROY:
 		video = FindVideoByWindow(hwnd);
 		if (video != 0) {
 			CloseVideo(video->f_8);
 		}
 		break;
-	case 0x100:
-		if (wp == 0x20 || wp == 0x1b) {
+	case WM_KEYDOWN:
+		if (wp == VK_SPACE || wp == VK_ESCAPE) {
 			video = FindVideoByWindow(hwnd);
 			if (video != 0) {
 				ctrl = *(VIDEO_CONTROL**) (((char *) video) + 0x120);

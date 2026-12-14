@@ -7,7 +7,7 @@ extern int g_6b5c74;
 extern int g_6b5c80;
 extern int g_6b5c84;
 /* ADDRESS: GOLDTL 0x004127a0 */
-void __cdecl d2_ToggleMouseClipBounds(int save)
+void d2_ToggleMouseClipBounds(int save)
 {
 	if (save == 0) {
 		g_6b5c64 = g_6772bc;

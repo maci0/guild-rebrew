@@ -41,18 +41,18 @@ extern Control **g_6ed964;
 extern int g_6ed94c;
 extern Resource *g_6ed9dc;
 extern Resource g_fa6020[];
-void __cdecl d2_FreeAnimationSlot(int);
-void __cdecl d2_DestroyElementWindow(int);
-void __cdecl d2_DecrementRefcount(int);
-int __cdecl d2_DestroySurface(char *);
-void __cdecl d2_QueueDirtyRect(int, int, int, int, Window *);
-void __cdecl d2_AddDirtyRect(int, int, int, int);
-void __cdecl m_FreeTracked(void *);
-void *__cdecl fcn_005df860(void *, const void *, unsigned int);
-void *__cdecl memset(void *, int, unsigned int);
+void d2_FreeAnimationSlot(int);
+void d2_DestroyElementWindow(int);
+void d2_DecrementRefcount(int);
+int d2_DestroySurface(char *);
+void d2_QueueDirtyRect(int, int, int, int, Window *);
+void d2_AddDirtyRect(int, int, int, int);
+void m_FreeTracked(void *);
+void *fcn_005df860(void *, const void *, unsigned int);
+void *memset(void *, int, unsigned int);
 
 /* ADDRESS: GOLD 0x0046e700 */
-void __cdecl d2_DestroyGuiElement(int slot)
+void d2_DestroyGuiElement(int slot)
 {
     Control *element;
     Parent *parent;

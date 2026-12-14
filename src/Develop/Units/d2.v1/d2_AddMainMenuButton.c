@@ -2,7 +2,6 @@
 
 
 int d2_AddWindowTextButton(int, int, int, int, int);
-void d2_SetElementWidth(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDDE 0x00521ba0 */
 int d2_AddMainMenuButton(int a1, int a2, int a3)
