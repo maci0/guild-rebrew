@@ -13,6 +13,8 @@ typedef struct {
 
 void cm_EnqueueClientPacket(LB_LEAVE_LOBBY_PACKET*);
 
+/* ADDRESS: GOLD 0x004cd6a0 */
+/* ADDRESS: GOLDTL 0x004ce260 */
 /* ADDRESS: GOLDDE 0x004bba00 */
 void lb_RequestLeaveLobby(int unused)
 {

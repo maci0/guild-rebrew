@@ -17,8 +17,6 @@ typedef struct VfsEntry {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern FILE* d2_ResourceFile;
 extern char d2_ResourceFilePath[];
-extern char s_67d410[];
-extern char s_6750e8[];
 
 char* m_alloc(int size, const char* tag);
 
@@ -31,11 +29,11 @@ char* d2_LoadObj(int idx, const char* path)
 	if (((VfsEntry*)d2_FileObjTable)[idx].flags & 2) {
 		idx += d2_ResourceResolutionTier;
 	}
-	buf = m_alloc(((VfsEntry*)d2_FileObjTable)[idx].size, s_67d410);
+	buf = m_alloc(((VfsEntry*)d2_FileObjTable)[idx].size, "d2:d2_LoadObj");
 	if (path) {
-		d2_ResourceFile = fopen(path, s_6750e8);
+		d2_ResourceFile = fopen(path, "rb");
 	} else {
-		d2_ResourceFile = fopen(d2_ResourceFilePath, s_6750e8);
+		d2_ResourceFile = fopen(d2_ResourceFilePath, "rb");
 	}
 	if (d2_ResourceFile == 0) {
 		return 0;

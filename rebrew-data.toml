@@ -38614,7 +38614,8 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-14T12:37:09+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x006a42c8"]
 type = "char[5]"

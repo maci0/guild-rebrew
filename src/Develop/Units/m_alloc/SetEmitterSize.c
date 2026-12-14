@@ -4,6 +4,7 @@
 extern char * evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
+/* ADDRESS: GOLD 0x0040f2c0 */
 int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue)
 {
 	char* p;

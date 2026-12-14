@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
+/* ADDRESS: GOLD 0x004c3850 */
+/* ADDRESS: GOLDTL 0x004c41c0 */
 /* ADDRESS: GOLDDE 0x004b1bd0 */
 int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 {
