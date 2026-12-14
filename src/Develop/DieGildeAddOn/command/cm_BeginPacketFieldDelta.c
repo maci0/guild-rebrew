@@ -7,6 +7,8 @@ COMMAND_PACKET_DELTA cm_AttributePacketData;
 unsigned int cm_AttributePacketBytes;
 char* cm_PacketDeltaBase;
 
+/* ADDRESS: GOLD 0x004c3ba0 */
+/* ADDRESS: GOLDTL 0x004c4510 */
 /* ADDRESS: GOLDDE 0x004b1f20 */
 void cm_BeginPacketFieldDelta(char* src, int id)
 {

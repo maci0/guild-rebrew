@@ -5,6 +5,8 @@
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
+/* ADDRESS: GOLD 0x004ccaa0 */
+/* ADDRESS: GOLDTL 0x004cd620 */
 /* ADDRESS: GOLDDE 0x004bae00 */
 int cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 {

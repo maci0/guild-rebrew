@@ -6,6 +6,7 @@ void d2_FreeTutorialNodes(int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x00578760 */
+/* ADDRESS: GOLDTL 0x00580d50 */
 /* ADDRESS: GOLDDE 0x00566ac0 */
 int* d2_InitTutorialMainIntro(void)
 {

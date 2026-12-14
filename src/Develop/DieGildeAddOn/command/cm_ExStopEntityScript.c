@@ -3,6 +3,8 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 
+/* ADDRESS: GOLD 0x004cbff0 */
+/* ADDRESS: GOLDTL 0x004ccb70 */
 /* ADDRESS: GOLDDE 0x004ba350 */
 int cm_ExStopEntityScript(char* request, char* response)
 {

@@ -5,6 +5,8 @@ extern char str_ch_Create_Character[];
 
 int m_alloc(int, char*);
 
+/* ADDRESS: GOLD 0x00402a30 */
+/* ADDRESS: GOLDTL 0x00403270 */
 /* ADDRESS: GOLDDE 0x004027a0 */
 void* ch_AllocateCharacterSlot(int index)
 {
