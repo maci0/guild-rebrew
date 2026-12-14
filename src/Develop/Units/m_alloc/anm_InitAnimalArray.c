@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
-
-extern int gm_ActiveAmbientAnimalCount;
-
-void* m_alloc(int size, char* tag);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLD 0x004bb810 */
 void anm_InitAnimalArray(void)

@@ -4,18 +4,12 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include "Develop/Units/d2.v1/control_kinds.h"
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern void** d2_ZOrderStack;
 extern int d2_MaxAllocatedElementId;
 extern int tp_d2_SelectedControl;
 extern UI_FIELD d2_UiFields[];
 
 void d2_ReleaseSurface(void* surf);
-void d2_ClearAnimationSlot(int h);
-int d2_DestroyWindow(int win);
-void d2_SubRefcount(int i);
 void d2_AddDirtyRect(int x, int y, int w, int h, void* owner);
 
 #include "Develop/Units/d2.v1/d2_gui.h"

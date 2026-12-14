@@ -1,11 +1,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int vfs_RootDir;
+#include "Develop/Units/vfs/vfs.h"
 
 char* d3_AppendVfsAssetPath(char*, char*);
-void* vfs_Tfopen(const char*, const char*, void*);
 int vfs_ReadDwordTL(void*, void*);
-char* vfs_ReadCString(void*, char*);
-void CloseVfsStream(void*);
 
 /* ADDRESS: GOLDTL 0x0044b340 */
 /* ADDRESS: GOLDDE 0x004417e0 */
@@ -18,7 +15,7 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 	if (name != 0) {
 		f = d3_AppendVfsAssetPath(name, ".TXS");
 		if (f != 0) {
-			f = vfs_Tfopen(f, "rb", vfs_RootDir);
+			f = vfs_Tfopen((char*) f, "rb", (struct VFS_DIR*) vfs_RootDir);
 			if (f != 0) {
 				vfs_ReadDwordTL(f, &w);
 				if (w == 0x23f209ae) {

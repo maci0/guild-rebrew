@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -31,9 +32,6 @@ extern char str_PrepareFloorWater_removed_region[69];
  * with the name-slot counter in ebx, while this build gives the tile
  * pointer ebx and spills the counter.
  */
-
-void* m_alloc(int size, char* reason);
-void m_FreeTracked(void* p);
 char* d3_FindTextureByName(const char* name);
 int d3_LoadOrReuseTexture(char* name, unsigned int flags, unsigned int a3, unsigned int a4);
 void d3_LoadTextureSurfaceTl(void* obj);

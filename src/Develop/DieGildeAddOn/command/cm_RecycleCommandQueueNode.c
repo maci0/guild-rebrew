@@ -1,7 +1,4 @@
-#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-
-extern char* cm_CommandQueueFreeHead;
-extern char* cm_CommandQueueHead;
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLD 0x004c4130 */
 /* ADDRESS: GOLDTL 0x004c4aa0 */

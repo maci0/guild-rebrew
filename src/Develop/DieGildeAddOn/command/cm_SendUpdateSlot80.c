@@ -14,5 +14,5 @@ void cm_SendUpdateSlot80(char* data, char slot_kind)
 	buf[0] = 0x3f;
 	buf[0x10] = slot_kind;
 	memcpy(buf + 0x11, data, 0x80);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

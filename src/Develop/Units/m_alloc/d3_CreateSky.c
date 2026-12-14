@@ -23,7 +23,7 @@ int *d3_CreateSky(float a, float b, float c)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/Units/d3/d3_sky_record.h"
-void* m_alloc(int size, char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void d3_CreateSkyDomeBuffers(char* p);
 void d3_ResetSkyDomeNormals(char* p, int a);
 

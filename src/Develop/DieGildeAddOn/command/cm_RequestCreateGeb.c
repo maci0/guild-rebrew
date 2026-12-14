@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
 #include <stdio.h>
@@ -14,8 +15,6 @@ typedef struct {
 
 extern char str_cm_RequestCreateGeb_pos[40];
 
-int cm_EnqueueClientPacket(char*);
-
 /* ADDRESS: GOLDDE 0x004b3e60 */
 int cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
 {
@@ -30,5 +29,5 @@ int cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
 	*(quad16*) (buf + 0x19) = *(quad16*) v;
 	*(tri12*) (buf + 0x29) = *w;
 	sprintf(buf + 0x9c, str_cm_RequestCreateGeb_pos, v[0], v[1], v[2]);
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

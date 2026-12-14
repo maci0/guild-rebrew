@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLD 0x004c4770 */
 /* ADDRESS: GOLDTL 0x004c50e0 */
@@ -11,5 +11,5 @@ void cm_SendChangePlayerIdentity(int player_id, int identity_id)
 	buf[0] = cmdt_CHANGE_PLAYER_IDENTITY;
 	*(int*) (buf + 0x10) = player_id;
 	*(int*) (buf + 0x14) = identity_id;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
