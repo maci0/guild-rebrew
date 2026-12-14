@@ -3,7 +3,7 @@ extern char d3_Direct3DDevice8[];
 extern int d3_RenderPixelFormat;
 
 
-void __stdcall D3DXCreateRenderToSurface(int, int, int, int, int, int, int);
+long __stdcall D3DXCreateRenderToSurface(int, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00469210 */
 int d2_CreateRenderToSurface(void)

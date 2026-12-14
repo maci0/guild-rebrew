@@ -9,7 +9,7 @@ extern char* g_14b5f14;
 
 void d2_ShowStatusBanner(char*);
 int main_RunFrameLoop(void*, int);
-void __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
+long __stdcall D3DXSaveSurfaceToFileA(char*, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #include <stdio.h>
