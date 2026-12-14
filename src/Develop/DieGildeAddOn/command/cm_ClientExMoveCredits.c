@@ -3,7 +3,6 @@
 int cm_ResolveSpecialEntityId(char*, int);
 int gm_AddObjekt(int, int, int);
 
-
 /* ADDRESS: GOLD 0x004c6f60 */
 /* ADDRESS: GOLDTL 0x004c7b00 */
 /* ADDRESS: GOLDDE 0x004b52e0 */

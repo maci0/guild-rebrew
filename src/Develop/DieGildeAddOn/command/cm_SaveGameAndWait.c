@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char str_empty[];
 
-
 #include <string.h>
 
 int cm_RequestSysMessage(int, char*);

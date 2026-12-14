@@ -2,9 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
-
 /* SIZE 0xe */
-
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/command/command.h"
 void cm_PollCommandQueue(void);
 int cm_ExecCommand(void);
