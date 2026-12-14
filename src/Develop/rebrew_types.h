@@ -1,6 +1,8 @@
-/* Types the generated rebrew_globals.h names.  Each was defined inside the TU
- * that first needed it, which works until the globals header is included
- * somewhere else and cannot see them.  Field layouts are unchanged. */
+/* Types rebrew_globals.h names. Each was defined inside the TU that first
+ * needed it, which works until the globals header is included elsewhere
+ * and cannot see them. Field layouts are unchanged. No rebrew-types.toml
+ * binding names this file; add one with `rebrew types bind` before relying
+ * on size/native_size here. */
 
 #ifndef REBREW_TYPES_H
 #define REBREW_TYPES_H
