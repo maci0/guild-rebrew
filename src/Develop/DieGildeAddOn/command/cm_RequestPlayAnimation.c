@@ -1,5 +1,4 @@
-void cm_EnqueueClientPacket(void*);
-
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include <string.h>
 
 /* ADDRESS: GOLDDE 0x004b3790 */
@@ -11,5 +10,5 @@ void cm_RequestPlayAnimation(int entity_id, char* anim_name, char count)
 	buf[0] = 0x37;
 	buf[0x44] = count;
 	strncpy(buf + 0x14, anim_name, 0x2f);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

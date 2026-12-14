@@ -1,5 +1,4 @@
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLD 0x004c5870 */
 /* ADDRESS: GOLDTL 0x004c6330 */
@@ -10,5 +9,5 @@ void cm_RequestUpdateResidenceDecor(int entityId)
 
 	buf[0] = 0x43;
 	*(int*) (buf + 0x10) = entityId;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

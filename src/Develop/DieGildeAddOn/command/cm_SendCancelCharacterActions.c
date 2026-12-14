@@ -1,5 +1,4 @@
-
-int cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLD 0x004c5230 */
 /* ADDRESS: GOLDTL 0x004c5c80 */
@@ -10,5 +9,5 @@ void cm_SendCancelCharacterActions(int characterId)
 
 	buf[0] = 0x31;
 	*(int*) (buf + 0x10) = characterId;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

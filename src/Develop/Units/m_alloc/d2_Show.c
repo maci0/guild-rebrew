@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
+#include <string.h>
 
 typedef struct
 {
@@ -23,9 +25,7 @@ extern char s_67d410[];
 extern char s_67d3d4[];
 
 int vfs_EvictOldestCacheEntry(void);
-char* m_alloc(int size, char* tag);
 char* d2_BuildShapeBank(char* p);
-void m_FreeTracked(char* p);
 
 /* ADDRESS: GOLDTL 0x004659c0 */
 /* ADDRESS: GOLDDE 0x004595f0 */
@@ -42,7 +42,7 @@ int d2_Show(int idx, char* path)
 				break;
 			}
 		}
-		((D2_FILE_DEF*)d2_FileObjTable)[idx].data = m_alloc(((D2_FILE_DEF*)d2_FileObjTable)[idx].size, s_67d410);
+		((D2_FILE_DEF*)d2_FileObjTable)[idx].data = (char*) m_alloc(((D2_FILE_DEF*)d2_FileObjTable)[idx].size, s_67d410);
 		if (((D2_FILE_DEF*)d2_FileObjTable)[idx].data == 0) {
 			sprintf(buf, s_67d3d4, idx, &((D2_FILE_DEF*)d2_FileObjTable)[idx]);
 			return 0;
@@ -67,7 +67,7 @@ int d2_Show(int idx, char* path)
 			}
 			old = ((D2_FILE_DEF*)d2_FileObjTable)[idx].data;
 			((D2_FILE_DEF*)d2_FileObjTable)[idx].data = d2_BuildShapeBank(old);
-			m_FreeTracked(old);
+			m_FreeTracked((void*) old);
 			d2_UseDxt5Textures = save;
 		}
 		d2_ResourceCacheBytes += ((D2_FILE_DEF*)d2_FileObjTable)[idx].size;

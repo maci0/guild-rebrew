@@ -1,6 +1,5 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include <string.h>
-
-int cm_EnqueueClientPacket(char*);
 
 /* ADDRESS: GOLDTL 0x004c6700 */
 int cm_SendUpdateCharacterSubRecord(char* e)
@@ -29,5 +28,5 @@ int cm_SendUpdateCharacterSubRecord(char* e)
 	*(int*) (buf + 0x2c) = end;
 	*(short*) (buf + 0x30) = *(short*) tmp[0];
 	*(short*) (buf + 0x32) = *(short*) tmp[1];
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
