@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 typedef struct

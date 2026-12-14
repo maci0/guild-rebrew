@@ -1,9 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
-
 int cm_ResolveSpecialEntityId(char*, int);
-
 
 /* ADDRESS: GOLDDE 0x004b6490 */
 int cm_ExModifyEntityFieldBits(char* x, char* out)

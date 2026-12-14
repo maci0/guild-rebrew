@@ -21,7 +21,6 @@ extern char str_shp_t_ShapeHeader[18];
 #define SHP_PITCH(p) (p)
 #endif
 
-
 /* Lay out one text block: scan the 8-bit glyph rows for the used bounds,
    replace the two row markers with blanks, pack the glyph runs into the
    block and return a right-sized copy. */

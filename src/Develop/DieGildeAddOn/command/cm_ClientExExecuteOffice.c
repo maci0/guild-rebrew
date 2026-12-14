@@ -1,5 +1,3 @@
-
-
 int amt_ApplyOfficeAssignment(void*);
 
 /* ADDRESS: GOLD 0x004cb8d0 */
