@@ -40038,3 +40038,7 @@ The final batch improved 159 function-target measurements with no measured decli
 ## 2026-12-15 Server initialization declaration
 
 The maintainer requested byte parity with `42a0bcc3d`. Native preprocessing and object disassembly isolated the eight changed bytes in `gm_AllocSpieler` to the initialization prototype introduced by `7e96cf257`. Keep the corrected prototype in the server's private header. The rebuilt server matched both the `42a0bcc3d` rebuild and the original DLL.
+
+## 2026-12-15 Clang-tidy SDK
+
+The maintainer requested the native SDK for command translation units. Resolve VC98 headers from the Rebrew toolchain cache and preserve Windows case-insensitive include lookup. Shellcheck and the header and sample translation unit passed. The known branch-clone finding still failed at `ai_CalcMeisterDiebe.c:277`.
