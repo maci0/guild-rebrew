@@ -3,7 +3,7 @@
 #include <string.h>
 
 extern char lb_QuickChatBuffer[];
-extern char str_dollar_A[];
+extern char str_dollar_A[3];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* game_data.h declares this for the other clients only. */
 #if defined(REBREW_GOLD)

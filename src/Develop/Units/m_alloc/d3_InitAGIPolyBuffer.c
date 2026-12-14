@@ -1,5 +1,4 @@
 char d3_AgiPolyBufferTag[] = "d3_io_a:AGIPolyBuffer";
-extern char d3_AgiPolyBufferTag[];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
