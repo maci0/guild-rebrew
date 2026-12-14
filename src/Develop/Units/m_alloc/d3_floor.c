@@ -28,6 +28,7 @@ extern char str_d3_fl_Floor[12];
 extern char str_d3_fl_Height[13];
 extern char str_d3_fl_Texture[14];
 extern char str_d3_fl_Water_height[20];
+extern char str_d3_fl_Water_regions[21];
 
 void d3_InitializeGridCell(char* cell, int a, unsigned char b);
 void d3_BuildFloorGeometry(void* g);
@@ -175,7 +176,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	else {
 		vfs_BuildDirPath(
 			FLOOR_PATCH_VALUE(d3_ObjectBasePathDir, *(int*) ((char*) cm_CommandStatusQueue + 0x319e8)),
-			FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) 0x6612fc),
+			FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) &vfs_RootDir),
 			path
 		);
 		strcat(path, "boden/");
@@ -228,7 +229,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		*(unsigned char*) (raw + 0x8035) = floorSpec->f_98.u8;
 		dst = m_alloc(
 			(unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158,
-			(char*) FLOOR_PATCH_VALUE(0x67a88c, 0x62546c)
+			(char*) FLOOR_PATCH_VALUE(str_d3_fl_Water_regions, str_d3_fl_Water_regions)
 		);
 		v6[0x1f68] = (int) dst;
 		copy_43fa10(dst, floorSpec->f_a0, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
@@ -264,9 +265,9 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	}
 	slot = raw + 0x7e24;
 	count = 8;
-	*(float*) (raw + 0x50) = (float) (-*v6) * floorSpec->f_90 * FLOOR_PATCH_VALUE(flt_0_5, *(float*) 0x6157ec);
+	*(float*) (raw + 0x50) = (float) (-*v6) * floorSpec->f_90 * FLOOR_PATCH_VALUE(flt_0_5, *(float*) &flt_0_5);
 	*(float*) (raw + 0x54) = floorSpec->f_94 * -64.0f;
-	*(float*) (raw + 0x58) = (float) *v6 * floorSpec->f_90 * FLOOR_PATCH_VALUE(flt_0_5, *(float*) 0x6157ec);
+	*(float*) (raw + 0x58) = (float) *v6 * floorSpec->f_90 * FLOOR_PATCH_VALUE(flt_0_5, *(float*) &flt_0_5);
 	*(float*) (raw + 0x60) = floorSpec->f_90;
 	*(int*) (raw + 0x64) = i;
 	*(int*) (raw + 0x68) = i;
@@ -283,7 +284,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	*(unsigned char*) (raw + 0x8036) = value;
 	name = ((char*) floorSpec) + 0xa4;
 	do {
-		*slot = FLOOR_PATCH_VALUE(str_empty[0], *(char*) 0x65ef80);
+		*slot = FLOOR_PATCH_VALUE(str_empty[0], *(char*) str_empty);
 		if (name && *name) {
 			d3_LoadFloorTexture(v6, name, -1);
 		}

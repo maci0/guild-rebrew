@@ -14,6 +14,7 @@ int ecmd_KillParticle(int *p)
 		return 0;
 	}
 	g = *(int *)&evt_CurrentScript;
+	/* GOLD string at 0x5f2908: "ecmd_KillParticle: invalid handle..."; no named data row yet. */
 	evt_LogScriptError(g, *(int *)(g + 0x118), 0x5f2908);
 	return 0;
 }

@@ -10,11 +10,11 @@ void d3s_FreeCache(void)
 {
 	void* p;
 
-	p = *(void**) 0x633dd0;
-	*(int*) 0x633dbc = 0;
-	*(int*) 0x633db8 = 0;
+	p = *(void**) &d3s_ShadowCacheEntries;
+	*(int*) &d3s_ShadowCacheSlotSize = 0;
+	*(int*) &d3s_ShadowCacheCapacity = 0;
 	m_FreeTracked(p);
-	*(int*) 0x633dd0 = 0;
+	*(int*) &d3s_ShadowCacheEntries = 0;
 }
 
 #else
