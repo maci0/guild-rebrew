@@ -40096,3 +40096,5 @@ The maintainer requested the remaining declaration repairs with all hooks enable
 ## 2026-12-15 Staged Clang diagnostics
 
 The maintainer requested a changed-line gate. Use the staged hunk ranges for clang-tidy and compare unfilterable compiler errors with the same lines on HEAD. An edited branch clone and a new compiler error failed. Unrelated changes in the command and city map sources passed after their existing errors were reproduced on HEAD.
+
+Rebrew rechecked the affected native type layouts after rebasing onto `39b13185b`. Strict lint passed on all five targets.
