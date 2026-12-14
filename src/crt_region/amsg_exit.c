@@ -79,6 +79,7 @@ void _NMSG_WRITE(int rterrnum)
     int i;
     int off;
     char* name;
+    char** slot;
     char buf[0x104];
     char buf2[0xa0];
 
@@ -90,8 +91,7 @@ void _NMSG_WRITE(int rterrnum)
         return;
     if (__error_mode == 1 || (__error_mode == 0 && __app_type == 1))
     {
-        char** slot = &g_rterrlist[i].text;
-
+        slot = &g_rterrlist[i].text;
         WriteFile(GetStdHandle((DWORD)-12), *slot, crt_local_strlen(*slot),
                   (unsigned long*)&rterrnum, NULL);
         return;
@@ -147,6 +147,10 @@ char* strncpy(char* dst, const char* src, unsigned int n)
     const char* s = src;
     unsigned int m = n;
     unsigned int keep = n;
+    unsigned int x;
+    unsigned int t;
+    unsigned int word;
+    unsigned int q;
     char byte;
     if (m != 0)
     {
@@ -166,9 +170,8 @@ dw:
         goto tail;
     for (;;)
     {
-        unsigned int x = *(const unsigned int*)s;
-        unsigned int t = 0x7efefeff;
-        unsigned int word;
+        x = *(const unsigned int*)s;
+        t = 0x7efefeff;
         t += x;
         x = ~x;
         t ^= x;
@@ -243,7 +246,7 @@ dstalign:
     }
 zfdwords:
     {
-        unsigned int q = m >> 2;
+        q = m >> 2;
         m &= 3;
         while (q-- != 0)
         {
@@ -271,12 +274,12 @@ end:
 
 int __crtMessageBoxA(const char* text, const char* caption, unsigned int type)
 {
-    void* hwnd = NULL;
+    void* hwnd;
+    HMODULE h;
 
+    hwnd = NULL;
     if (pfnMessageBoxA == hwnd)
     {
-        HMODULE h;
-
         h = LoadLibraryA("user32.dll");
         if ((void*)h == hwnd ||
             (pfnMessageBoxA = (void*)GetProcAddress(h, "MessageBoxA")) == hwnd)

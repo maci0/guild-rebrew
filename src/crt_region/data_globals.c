@@ -5,8 +5,6 @@
  * Current identities live in rebrew-data.toml; comments do not bind storage.
  * See docs/data-ownership.md and docs/tooling-upstream.md for current practice.
  *
- *
- *
  * Types follow the byte-verified extern declarations of the former
  * crt_region CRT-startup and allocator TUs (removed; only this
  * historical file remains): _osver/b8/bc/c0 are unsigned -- __CRT_INIT shifts them

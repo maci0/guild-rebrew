@@ -7,18 +7,14 @@
 /* .data */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 /* .rdata */
 /* Import slots. Names with a stdcall decoration are not C
  * identifiers; the marker's metadata name is the symbol. */
 
-
 /* Historical import descriptors, name table, and exports. Retired postlink copied
  * this span from the reference; the raw link does not emit it. */
 
-
 /* .bss */
-
 
 unsigned char _dpad_10027110[488];
 unsigned char _dpad_10030eec[1668];

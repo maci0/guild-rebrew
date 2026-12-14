@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
