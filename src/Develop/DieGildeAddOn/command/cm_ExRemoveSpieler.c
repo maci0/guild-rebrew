@@ -3,7 +3,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
-void gm_KillSpieler(int, int);
+void gm_KillSpieler(int slotIndex, int removeMode);
 
 /* ADDRESS: GOLDDE 0x004b7160 */
 int cm_ExRemoveSpieler(char* x, char* out)
