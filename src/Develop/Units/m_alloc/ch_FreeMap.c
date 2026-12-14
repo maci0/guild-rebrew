@@ -1,5 +1,3 @@
-
-
 void m_FreeTracked(int);
 
 /* ADDRESS: GOLDDE 0x004073e0 */

@@ -37,9 +37,11 @@ void gm_KillSpieler(int entity_id, int flag);
 int cm_ExFreeEntity(void* e, char* flag)
 {
 	void* existing;
-	void* stat; unsigned short id;
+	void* stat;
+	unsigned short id;
 
-	id = cm_ResolveSpecialEntityId((int) e, ((CM_FREE_ENTITY_CMD*) e)->entity_id); ((CM_FREE_ENTITY_CMD*) e)->entity_id = id;
+	id = cm_ResolveSpecialEntityId((int) e, ((CM_FREE_ENTITY_CMD*) e)->entity_id);
+	((CM_FREE_ENTITY_CMD*) e)->entity_id = id;
 	if (!gm_ResolveEntityById(&e, &existing, &stat, id))
 		return 1;
 	if (e != 0) {

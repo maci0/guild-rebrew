@@ -1,5 +1,3 @@
-
-
 int amt_ValidateOfficeCandidate(char*);
 
 /* ADDRESS: GOLDDE 0x004b4b00 */

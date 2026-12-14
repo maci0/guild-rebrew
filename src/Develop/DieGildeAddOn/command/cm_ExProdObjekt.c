@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/command/command_internal.h"
-
-
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 double eval_ObjektPreis2Credits(uint, int);
@@ -10,7 +8,6 @@ int gm_EntityAccumulate(void*);
 
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, ...);
 int gm_eval_SlotVoll(char*, int, int);
-
 
 /* ADDRESS: GOLD 0x004c78c0 */
 /* ADDRESS: GOLDTL 0x004c8460 */
