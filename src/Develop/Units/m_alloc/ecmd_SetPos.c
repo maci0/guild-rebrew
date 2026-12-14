@@ -1,8 +1,6 @@
 extern char* evt_CurrentScript;
 extern char str_ecmd_SetPos_Could_not_find[];
 
-
-
 void d3_SetNodePosition(char*, char*);
 void evt_LogScriptError(void*, int, char*);
 
@@ -16,6 +14,6 @@ int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ)
 		d3_SetNodePosition(*objectRef, *objectRef + 0x4c);
 		return 0;
 	}
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_ecmd_SetPos_Could_not_find);
+	evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_ecmd_SetPos_Could_not_find);
 	return 0;
 }

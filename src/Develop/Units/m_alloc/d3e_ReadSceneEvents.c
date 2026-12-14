@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef int (* SCENE_EVENT_HANDLER)(char*, int, char*);
+typedef int (*SCENE_EVENT_HANDLER)(char*, int, char*);
 
 extern int d3e_EventHandlerResolver;
 #ifdef REBREW_GOLD
@@ -31,6 +31,11 @@ void d3e_ReadSceneEvents(void* r)
 		vfs_ReadCString(r, name);
 		id = d3_FindSceneEventId(name);
 		vfs_ReadCString(r, val);
-		d3e_RegisterSceneEvent(((char*)d3_ActiveScene), id, (*(SCENE_EVENT_HANDLER*)&d3e_EventHandlerResolver)(((char*)d3_ActiveScene), id, val), val);
+		d3e_RegisterSceneEvent(
+			((char*) d3_ActiveScene),
+			id,
+			(*(SCENE_EVENT_HANDLER*) &d3e_EventHandlerResolver)(((char*) d3_ActiveScene), id, val),
+			val
+		);
 	}
 }

@@ -1081890,26 +1081890,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDE.0x00438260".verification]
-source_hash = "6776d7548d7106d77a6c54c56605696472ef58cab5c4ce641f945e3fd3ad866f"
+source_hash = "f5877178ae660c3fd52a4f860d517b6b62fb22c76fdd6db0da3027305ef73538"
 reference_hash = "9774b1732f32f967db1a2dd2a062d7ae473d2f10fcab2b21bd62bbbe600cad36"
 reference_size = "297"
-headers_hash = "2c0faeb1b900da0b563a1f29fc70f41c53cfba59febb501361c9ad92647e2d34"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "f127dfbd6004b9afa61a073c2888c3a1d5a8fb2de0a344d47ea194973dd46fc6"
+compiler_hash = "28eaad52193ff196b9c8783f7246a6eb15a74a1792d9b947f8114de96dffe8a1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x438260"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "143399a0cc3c0a5558317c718ed2bc73e8b45048ff9c2de9ef16dd007c6b18c4"
+input_hash = "67a1b98293d3b9ef3515cb1e927c7f77f17be34218fcd33434c1e6939585a260"
 aligned_pairs = 98
 target_instructions = 103
 candidate_instructions = 103
 hunks = 5
 similarity = 95.145631
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:36+00:00"
+writer = "test"
+measured_at = "2026-12-14T07:14:57+00:00"
 ["GOLDDE.0x00446650"]
 file = "src/Develop/Units/m_alloc/d3_InitLightBuffers.c"
 name = "d3_InitLightBuffers"
@@ -1103817,29 +1103817,29 @@ size = 1695
 updated_by = "fix-sizes"
 updated_at = "2026-12-02T23:05:26+00:00"
 status = "SIZE_MISMATCH"
-similarity = 80.562884
+similarity = 86.443661
 
 ["GOLDDE.0x00438580".verification]
-source_hash = "89e919dc690b0b058dcd3d61fe706783beaea05a152b382134c4d5fccec39ccd"
+source_hash = "f5877178ae660c3fd52a4f860d517b6b62fb22c76fdd6db0da3027305ef73538"
 reference_hash = "086f2ad24b3534eeb0bbdb3c018f9b8faed22a93b19043912f88ca065855e204"
 reference_size = "1695"
-headers_hash = "3f723e3f43abc70fe073c80882863fe35885d8be17b5cd8f49682463b430c766"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "f127dfbd6004b9afa61a073c2888c3a1d5a8fb2de0a344d47ea194973dd46fc6"
+compiler_hash = "28eaad52193ff196b9c8783f7246a6eb15a74a1792d9b947f8114de96dffe8a1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x438580"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "820e48e5ff445fb5321d2f26df0216ef70d33f981e0355759f9eb6e56fc23582"
-aligned_pairs = 458
+input_hash = "cd1b13452647e2333adb267c471da9d3bd7935d51e59e71b818be32bc9cc832c"
+aligned_pairs = 491
 target_instructions = 569
-candidate_instructions = 568
-hunks = 57
-similarity = 80.562884
-writer = "verify"
+candidate_instructions = 567
+hunks = 49
+similarity = 86.443661
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:36+00:00"
+writer = "test"
+measured_at = "2026-12-14T07:14:57+00:00"
 
 ["GOLDDE.0x0040e7a0"]
 file = "src/Develop/Units/d3/CreateRain.c"

@@ -1,6 +1,5 @@
 extern char* evt_CurrentScript;
 
-
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 

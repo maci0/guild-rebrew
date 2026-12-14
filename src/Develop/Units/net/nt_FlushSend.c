@@ -1,6 +1,5 @@
 
 
-
 __declspec(dllimport) int __stdcall send(int s, const char* buf, int len, int flags);
 __declspec(dllimport) int __stdcall WSAGetLastError(void);
 
@@ -24,7 +23,12 @@ int nt_FlushSend(void)
 	if (nt_SendBuffer == 0) {
 		return 0;
 	}
-	n = send(nt_ClientSocket, (char*) nt_SendBuffer + nt_SendOffset, *(unsigned short*) (nt_SendBuffer + 1) - nt_SendOffset, 0);
+	n = send(
+		nt_ClientSocket,
+		(char*) nt_SendBuffer + nt_SendOffset,
+		*(unsigned short*) (nt_SendBuffer + 1) - nt_SendOffset,
+		0
+	);
 	if (n == -1) {
 		err = WSAGetLastError();
 		if (err == 10035) {
@@ -35,7 +39,7 @@ int nt_FlushSend(void)
 		return 1;
 	}
 	nt_SendOffset += n;
-	(*(int *)&nt_SentBytes) += n;
+	(*(int*) &nt_SentBytes) += n;
 	if (nt_SendOffset == *(unsigned short*) (nt_SendBuffer + 1)) {
 		nt_RecordPacketStats(nt_SendBuffer, nt_SendOffset, 0);
 		nt_SendBuffer = 0;

@@ -2,14 +2,15 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "net.h"
+
 #include <stdio.h>
 
 extern char* nt_RecvBuffer;
 extern unsigned short nt_RecvOffset;
 extern int nt_LastRecvSequence;
 extern int cm_LastSyncCount;
-extern int(__stdcall * imp_recv)(unsigned int, char*, int, int);
-extern int(__stdcall * imp_WSAGetLastError)(void);
+extern int(__stdcall* imp_recv)(unsigned int, char*, int, int);
+extern int(__stdcall* imp_WSAGetLastError)(void);
 
 /* Inferred Gold name; native twin is GoldTL 4210a0. */
 /* ADDRESS: GOLD 0x00424c80 */

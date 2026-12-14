@@ -3,9 +3,9 @@ struct D3_MESH_COM_IFACE;
 
 /* SIZE 0xc */
 struct D3_MESH_COM_VTBL {
-	long (__stdcall* QueryInterface)(struct D3_MESH_COM_IFACE*, void*, void**);
-	unsigned long (__stdcall* AddRef)(struct D3_MESH_COM_IFACE*);
-	unsigned long (__stdcall* Release)(struct D3_MESH_COM_IFACE*);
+	long(__stdcall* QueryInterface)(struct D3_MESH_COM_IFACE*, void*, void**);
+	unsigned long(__stdcall* AddRef)(struct D3_MESH_COM_IFACE*);
+	unsigned long(__stdcall* Release)(struct D3_MESH_COM_IFACE*);
 };
 
 /* SIZE 0x4 */

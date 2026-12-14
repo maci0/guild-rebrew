@@ -15,7 +15,6 @@ void nt_SendBroadcast(int buf, int len);
 int nt_FlushSend(void);
 #endif
 
-
 extern int nt_ClientSocket;
 void nt_LogWinsockError(int err_code);
 extern char s_Cant_set_SO_RCVBUF[];
@@ -53,7 +52,6 @@ void nt_ResetPacketStats(void);
 extern int nt_WsaInitialized;
 #endif
 
-
 extern int cm_LastSyncCount;
 void nt_Disconnect(void);
 int nt_Send(void);
@@ -66,9 +64,9 @@ extern int nt_ConnectionClosed;
 extern int nt_LastRecvSequence;
 extern char nt_LocalIpString[];
 extern struct netslot nt_PublishedSessionSlot;
-extern char * nt_RecvBuffer;
+extern char* nt_RecvBuffer;
 extern unsigned short nt_RecvOffset;
-extern unsigned char * nt_SendBuffer;
+extern unsigned char* nt_SendBuffer;
 extern unsigned short nt_SendOffset;
 extern int nt_ServerDllHandle;
 extern char nt_ServerDllPath[];

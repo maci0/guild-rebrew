@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -14,7 +15,7 @@ extern void d3_SetObjectVisible(int a0, int a1);
 extern int d3_CreateSceneModelObject(int a0, int a1, int a2, int a3);
 extern int d2_CreateRenderableForm(int a0, int a1, int a2);
 extern void d3_SetFogEnabled(int a0);
-extern void sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a5, int a6);
+extern void sb_PlayVoice(int a0, char* a1, int a2, int a3, int a4, int a5, int a6);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51d530: addresses read from its body (D18) */
 #define D2_BOOK_FORM_TABLE_BASE 0xfdd744

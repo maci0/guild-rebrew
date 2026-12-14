@@ -130,8 +130,7 @@ int nt_ListenForServerAnnouncements(unsigned short port, unsigned long timeout, 
 		}
 		count++;
 		h++;
-	next:
-		;
+	next:;
 	}
 	closesocket(s);
 	WSACleanup();
