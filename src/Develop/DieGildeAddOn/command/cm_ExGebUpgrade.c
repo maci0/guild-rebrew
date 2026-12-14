@@ -3,33 +3,21 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/Units/net/net.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/Error/error_message.h"
 extern char str_Effekte_geb_upgrade_esc[24];
 extern char str_sgebaeude_s_c_ogr[22];
-extern int gm_CurrentYear;
-
-extern int gm_NextEntityId;
-extern char* lpGebaeudePROT;
-extern char gm_EntitySlotTable[];
-extern int str_gb_prefix;
 extern void* vfs_RootDir;
-extern int d3_CurrentContextIndex;
-extern char* d3_ActiveCamera;
-extern void* d3_SceneCellTree;
 extern unsigned char d3_CurrentSeason;
-extern unsigned char gm_ActiveTownIndex;
-extern unsigned int d3_ActiveScene;
-extern int d3_DaylightPhaseIndex;
-extern float d3_DaylightPhaseFraction;
 extern float d3_UnitAxisVectors[3];
 extern char str_sgebaeude_s_ogr[19];
-extern char d3_GroupsPath[];
 typedef struct {
  unsigned char kind; char name; char unknown002[0x245];
  unsigned char level, max_level; char unknown249[4];
 } BUILDING_UPGRADE_PROTO;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
-void ReportClientMessage(const char*);
 void gm_SetBuildingWorkerLimits(unsigned char*);
 void gm_InitBuildingStartingGoods(unsigned char*);
 void gv_UpgradeField(unsigned char*);
@@ -41,13 +29,9 @@ void d3_TransformDirection(char*, float*, float*);
 float d3_SignedPlanarAngle(float*, float*);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
-void d3_SetObjectGroundPosition(int, void*);
 void d3_RemoveSubTreeFromCellTree(int, int);
-void d3_DestroyObject(int);
-char d3_ComputeObjectBoundingSphere(char*, char*, float*, float*);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, ...);
-void d3_BindEntitySceneObject(int, void*, int);
 void d3_CreateEntityFlagPennant(void*);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
@@ -56,10 +40,6 @@ void d3_VisitSceneObjects(int, int, int, int, void*);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(int);
 void gm_UpdateBuildingSmokeEffect(char*);
-void gm_RefreshLocalMarketStock(int);
-
-void d3_ReparentFackelLights(int x);
-char d3_InterpolateObjectSlotCallback(int obj, float* slotPos);
 
 /* ADDRESS: GOLDTL 0x004cb7f0 */
 /* ADDRESS: GOLDDE 0x004b8fd0 */

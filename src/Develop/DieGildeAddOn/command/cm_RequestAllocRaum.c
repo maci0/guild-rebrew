@@ -22,7 +22,7 @@ typedef struct {
 } ALLOC_RAUM_MSG;
 #pragma pack(pop)
 
-int cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b2940 */
 int cm_RequestAllocRaum(unsigned char id, int value, ALLOC_RAUM_BLK* block, unsigned short extra)

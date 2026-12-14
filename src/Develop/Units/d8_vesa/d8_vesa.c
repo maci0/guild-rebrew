@@ -1,5 +1,4 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-extern int dd_LineVertexCount;
 
 /* SIZE 0x14 */
 typedef struct DD_LINE_VERTEX {
@@ -9,8 +8,6 @@ typedef struct DD_LINE_VERTEX {
 	float rhw;
 	int color;
 } DD_LINE_VERTEX;
-
-extern char dd_LineVertexData[];
 
 #include "Develop/Units/Error/error_message.h"
 typedef struct Vb Vb;

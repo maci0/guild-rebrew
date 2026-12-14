@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include <stdlib.h>
-int srv_SeedRandom(int);
 int ahm_ExAllocAlchemist(int *);
 
 /* ADDRESS: GOLDTL 0x004cdb10 */
