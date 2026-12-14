@@ -40062,3 +40062,7 @@ The maintainer requested the reference link setup. Restore the existing address 
 ## 2026-12-15 Gold command queue pool binding
 
 The maintainer requested no client regressions against `42a0bcc3d`. The compiled addends in `cm_ResetCommandQueue`, `cm_InitCommandQueue`, and `ls_SaveNodePools` put the pool at `0x9367e0`, eight bytes after the row added by `565ff1174`. Rebrew moved the row and all three functions recovered their reference relocation verdict.
+
+## 2026-12-15 VC98 SDK comments
+
+Use GNU C89 for the Clang analysis of C files so the pinned SDK's line comments parse. The project C89 hygiene hook continues to check project source. The affected tutorial and command files passed clang-tidy.

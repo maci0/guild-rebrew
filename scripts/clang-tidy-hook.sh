@@ -77,7 +77,7 @@ for name in sys.argv[1:]:
         failed = True
         continue
     language = ["-x", "c-header"] if suffix == ".h" else []
-    standard = [] if suffix in {".cpp", ".cc", ".cxx"} else ["-std=c89"]
+    standard = [] if suffix in {".cpp", ".cc", ".cxx"} else ["-std=gnu89"]
     for profile, flags in sorted(contexts):
         overlay_flags, include_flags = sdk_flags(profile) if profile else ([], [])
         result = subprocess.run([
