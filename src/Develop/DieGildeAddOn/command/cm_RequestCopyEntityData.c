@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #if defined(REBREW_SERVERDE)
-extern float g_alchemy_one, g_alchemy_half;
+/* g_alchemy_one/g_alchemy_half declared in game_data.h. */
 #define ai_DifficultyRate g_alchemy_half
 #define ai_DifficultyFactor g_alchemy_one
 #else

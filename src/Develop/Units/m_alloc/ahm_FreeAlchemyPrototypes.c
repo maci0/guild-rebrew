@@ -1,8 +1,10 @@
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
+/* game_data.h declares ahm_PlayerPrototypeCount/ahm_RecipePrototypeCount
+ * only under !REBREW_SERVER; keep the local extern for other targets. */
 extern int ahm_RecipePrototypeCount;
+extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 void m_FreeTracked(int);
