@@ -1,5 +1,3 @@
-
-
 typedef struct DD_LINE_VB DD_LINE_VB;
 /* SIZE 0x4 */
 struct DD_LINE_VB {
