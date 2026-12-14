@@ -50,4 +50,4 @@ int cm_ExSendCutInfo(char* cmd, char* out)
 	}
 	return 0;
 }
-unsigned char _dpad_9b0820[1536];
+
