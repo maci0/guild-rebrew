@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <time.h>
 #include "Develop/Units/Msx/msx.h"
-extern char* g_14cbbe4;
-extern char g_14cbc20[];
+extern char* sb_DummyVoice_sample;
+extern char sb_VoicePoolBase[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_sb_Init[];
@@ -21,7 +21,7 @@ int sb_Init(int id, int count, int a, int b, int c)
 	if (sb_WaveDriver != 0) {
 		goto fail;
 	}
-	g_14cbbe4 = g_14cbc20;
+	sb_DummyVoice_sample = sb_VoicePoolBase;
 	if (msx_OpenDigOutput(&sb_WaveDriver, a, b, c) != 0) {
 		goto fail;
 	}

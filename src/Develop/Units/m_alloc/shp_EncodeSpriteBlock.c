@@ -16,7 +16,6 @@ unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b
 #else
 unsigned int d2_PackColorForPixelFormat(int r, int g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat
-#define SHP_KEY_RGB_ADDR 0x100f1a0
 #define SHP_PITCH(p) (p)
 #endif
 
@@ -30,7 +29,6 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	unsigned short minx;
 	unsigned short maxy;
 	unsigned short maxx;
-	int keyw;
 	unsigned int color;
 
 	int offs[864];
@@ -104,12 +102,7 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	((SHP_SHAPE_HEADER*) b)->f_1a.u16 = maxx;
 	((SHP_SHAPE_HEADER*) b)->f_1c.u16 = maxy;
 	((SHP_SHAPE_HEADER*) b)->f_0.s32 = 0x32;
-#if defined(REBREW_GOLD)
 	color = SHP_PACK_RGB(shp_KeyColor.r, shp_KeyColor.g, shp_KeyColor.b);
-#else
-	keyw = *(unsigned short*) (SHP_KEY_RGB_ADDR + 1);
-	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR, keyw, (unsigned char) (keyw >> 8));
-#endif
 	g = (char*) a5;
 	{
 		for (i = 0, rowstride = a2 * SHP_PITCH(a7); i < ((SHP_SHAPE_HEADER*) b)->f_a.u16;) {
