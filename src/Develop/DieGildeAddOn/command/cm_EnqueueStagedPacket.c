@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-int cm_EnqueueClientPacket(char*);
 void cm_StageRawPacketPayload(int, void*);
 
 /* ADDRESS: GOLDDE 0x004b3320 */
@@ -9,5 +9,5 @@ int cm_EnqueueStagedPacket(void* data)
 
 	buf[0] = cmdt_ALLOC_CUTSCENE;
 	cm_StageRawPacketPayload(0x114, data);
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }

@@ -1,4 +1,4 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b2850 */
 void cm_RequestSendGameHeader(int totalBytes)
@@ -7,5 +7,5 @@ void cm_RequestSendGameHeader(int totalBytes)
 
 	buf[0] = 8;
 	*(int*) (buf + 0x10) = totalBytes;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

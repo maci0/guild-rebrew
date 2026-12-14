@@ -1,4 +1,4 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDTL 0x004c5770 */
 void cm_RequestExitToFrameLoop(void)
@@ -6,5 +6,5 @@ void cm_RequestExitToFrameLoop(void)
 	char buf[0x9c];
 
 	buf[0] = 0x1f;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

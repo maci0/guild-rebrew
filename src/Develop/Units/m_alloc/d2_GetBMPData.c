@@ -3,7 +3,7 @@
 #include <stdlib.h>
 extern char str_rb[3];
 extern char str_gfx_tGetBMPData[];
-int _wfopen(void*, int);
+void* _wfopen(const char*, const char*);
 void* m_alloc(int, int);
 void m_FreeTracked(void*);
 
@@ -16,7 +16,7 @@ unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 	int v9;
 	int v12;
 
-	f = (void*) _wfopen(path, (int) str_rb);
+	f = _wfopen(path, str_rb);
 	if (f) {
 		fseek(f, 0xe, 0);
 		fread(&hdr, 1, 0x28, f);
