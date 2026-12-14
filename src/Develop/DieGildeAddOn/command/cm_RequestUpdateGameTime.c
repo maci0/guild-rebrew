@@ -1,9 +1,8 @@
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_SERVERDE)
-extern int gm_CurrentYear;
 #define CM_GAME_CLOCK ((char*) &gm_CurrentYear)
 #else
-extern pos14_7f4c00 gm_GameTime;
 #define CM_GAME_CLOCK ((char*) &gm_GameTime)
 #endif
 

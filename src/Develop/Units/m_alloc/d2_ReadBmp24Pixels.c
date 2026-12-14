@@ -1,6 +1,6 @@
 #include <stdlib.h>
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/d2_bmp_info_header.h"
-extern char str_rb[3];
 
 #if defined(REBREW_GOLD)
 #include <stdio.h>

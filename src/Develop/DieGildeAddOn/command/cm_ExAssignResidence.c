@@ -8,10 +8,6 @@ struct BUILDING_SLOT_LIMITS {
 	int pad4;
 };
 /* SIZE 0x8 */
-#if !defined(REBREW_GOLD)
-extern unsigned char* lpGebaeudePROT;
-#endif
-
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_LookupEntityRecordById(int);
 void gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
