@@ -34,7 +34,7 @@ int d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 {
 	unsigned char _mk_26 = -1;
 	int _dummy_61;
-	int _t684;
+
 	ENTITY_SLOT* arg3 = target;
 	int v14 = _mk_26;
 	float selected;
@@ -44,6 +44,7 @@ int d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 	int gm_ConvertUnitsToAmount(int, unsigned char);
 	int gm_CheckEntityStock(void*, int, signed char);
 	int flag;
+	void cm_RequestMoveCredits(int, int, unsigned char, int);
 	int dlg;
 	int confirm = -1;
 	int vc = -1;
@@ -113,8 +114,7 @@ int d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 			continue;
 		}
 		if (d2_CurrentElementId == confirm) {
-			_t684 = d2_GetControlValue(slider);
-			uv = gm_ConvertUnitsToAmount(_t684, *&gm_ActiveTownIndex);
+			uv = gm_ConvertUnitsToAmount(d2_GetControlValue(slider), *&gm_ActiveTownIndex);
 			if (gm_CheckEntityStock(
 					(void*) ((unsigned long) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*&gm_LocalPlayerSlot])),
 					uv,

@@ -25,9 +25,12 @@ extern unsigned char g_entity_base[];
 /* ADDRESS: GOLDDE 0x004eb300 */
 void gm_MaintainNpcPopulation(void)
 {
+	unsigned short _mk_97 = 0xffff;
+	ENTITY_SLOT* q;
+	BOOL tmp;
 	unsigned char* s;
 	ENTITY_SLOT* p;
-	ENTITY_SLOT* q;
+	unsigned char _mk_4;
 	unsigned char* e;
 	unsigned char fifteen;
 	int active;
@@ -35,22 +38,25 @@ void gm_MaintainNpcPopulation(void)
 	int top;
 	int passes;
 	int rnd2;
-	int handle;
+	DWORD handle;
 	int val;
-	int initFlag;
 	int syncVal;
+	int initFlag;
+	_mk_4 = -1;
 
-	count = 0;
-	top = 0;
+	count ^= count;
+	top = 8;
 	active = 0;
 	s = g_slot_table;
-	do {
+	while ((int) s < ADDR_85A0A0) {
 		if (*(short*) s != -1 && s[8]) {
 			active++;
 		}
 		s += 0x21c;
-	} while ((int) s < ADDR_85A0A0);
-	s = g_slot_table + 2;
+	}
+	while ((int) s < ADDR_85A0A0)
+		;
+	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
 		if (*(short*) e == -1 || !e[8] || e[2] != 3) {
@@ -59,40 +65,37 @@ void gm_MaintainNpcPopulation(void)
 		if (*(unsigned short*) (e + 10) < ((gm_RandomMod(4) & 0xffff) + 0x2c) && (float) active < 652.8f) {
 			goto cont2;
 		}
-		if (!e[0x166] && !e[0x168] && !e[0x169] && gm_IsEntityOrphaned(e)) {
-			val = (-(*(float*) (e + 0x1c) + 1.0f));
-			gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
-			active--;
+		else {
+			if (!e[0x166] && !e[0x168] && !e[0x169] && gm_IsEntityOrphaned(e)) {
+				val = (-(*(float*) (e + 0x1c) + 1.0f));
+				gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
+				active--;
+			}
+		cont2:
+			s += 0x21c;
 		}
-	cont2:
-		s += 0x21c;
 	} while ((int) s < ADDR_85A0A2);
 	fifteen = 0x0f;
-	s = g_slot_table + 2;
+	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
-		if (*(short*) e == -1 || e[8] <= 1) {
+		if (*(short*) e == _mk_4 || e[8] <= 1) {
 			goto cont3;
 		}
-		if ((float) active > 652.8f) {
-			if (e[2] == 8) {
-				p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
-				q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
-				if ((!p || p->entity_state.u8 == fifteen) && (!q || q->entity_state.u8 == fifteen)) {
-					if (gm_IsEntityOrphaned(e)) {
-						val = (-(*(float*) (e + 0x1c) + 1.0f));
-						gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
-						active--;
-					}
-					goto cont3;
+		if ((float) active > 652.8f && e[2] == 8) {
+			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
+			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
+			if ((!p || p->entity_state.u8 == fifteen) && (!q || (*q).entity_state.u8 == fifteen)) {
+				if (gm_IsEntityOrphaned(e)) {
+					val = (-(*(float*) (0x1c + e) + 1.0f));
+					gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
+					--active;
 				}
+				goto cont3;
 			}
 		}
 		if (e[2] == 8 && !((int (*)(short)) gm_CheckEntityAgeLimit)(*(short*) e)) {
-			{
-				int owner_id = *(int*) (e + 0x60);
-				p = gm_LookupEntityRecordById(owner_id);
-			}
+			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
 			if ((p && p->entity_state.u8 != fifteen) || (q && q->entity_state.u8 != fifteen)) {
 				goto cont3;
@@ -127,16 +130,22 @@ void gm_MaintainNpcPopulation(void)
 	if (top < 6 && !(unsigned short) gm_RandomMod(4)) {
 		handle = cm_RequestAllocSpieler(0x10, -1, -1, gm_RandomMod(4) + 0x10, -1, 0, 0, 0);
 		while (handle != -1 && !cm_GetCommandStatus(handle)) {
-			cm_StepCommandQueue();
+			{
+				register int _reg_61;
+				cm_StepCommandQueue();
+				cm_StepCommandQueue();
+			}
 		}
 		if (cm_GetCommandStatus(handle) == 1) {
 			count++;
 			handle = cm_GetCommandResult(handle);
-			val = ((gm_RandomMod(0x2000) & 0xffff) + 10000) * 0x40;
+			val = ((((int (*)(unsigned char)) gm_RandomMod)(0x2000) & 0xffff) + 10000) * 0x40;
 			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, gm_ActiveTownIndex, val);
+			goto spawned;
 		}
 	}
-	if (!((float) active > 652.8f)) {
+spawned:
+	if ((float) active <= 652.8f) {
 		if (count < 0x1e) {
 			val = (0x28 - count) / 2;
 		}
@@ -145,9 +154,7 @@ void gm_MaintainNpcPopulation(void)
 		}
 		else {
 			val = 0;
-			goto valtest;
 		}
-	valtest:
 		while (val > 0) {
 			handle = cm_RequestAllocSpieler(
 				3,
@@ -163,8 +170,11 @@ void gm_MaintainNpcPopulation(void)
 				cm_StepCommandQueue();
 			}
 			if (cm_GetCommandStatus(handle) == 1) {
-				syncVal = (gm_RandomMod(0xc) & 0xffff) + 10;
-				handle = cm_GetCommandResult(handle);
+				{
+					register int _reg_73;
+					syncVal = (gm_RandomMod(0xc) & 0xffff) + 10;
+					handle = cm_GetCommandResult(handle);
+				}
 				passes = gm_RandomMod(0x400);
 				cm_RequestTransferCurrencyNoKill(
 					*(int*) (handle + 4),

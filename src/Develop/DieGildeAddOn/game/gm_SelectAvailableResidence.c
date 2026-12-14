@@ -15,7 +15,6 @@ char* gm_SelectAvailableResidence(int unused, int nearEntity)
 {
 	BUILDING_RECORD* e;
 	char* best;
-	char* list[0x10];
 	float p1[3];
 	float p2[4];
 	float bestd;
@@ -24,6 +23,7 @@ char* gm_SelectAvailableResidence(int unused, int nearEntity)
 	QUERY_LIMIT selected;
 	int currentExtra;
 	int best_n;
+	char* list[0x10];
 
 	best = 0;
 	bestd = 1e8f;
@@ -47,10 +47,10 @@ char* gm_SelectAvailableResidence(int unused, int nearEntity)
 					p1[1] = p1[1] - p2[1];
 					d = sqrt(p1[0] * p1[0] + p1[1] * p1[1] + p1[2] * p1[2]);
 					if (d < bestd) {
-						best_n = n;
 						best = e;
-						selected.word[1] = currentExtra;
 						bestd = d;
+						best_n = n;
+						selected.word[1] = currentExtra;
 					}
 				}
 				else if (best == 0) {

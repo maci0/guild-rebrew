@@ -28,16 +28,15 @@ extern char str_NACHRICHTEN_HS_28[19];
 void he_RunInvitation(char* action)
 {
 	char text[512];
-	char* v10;
-	ENTITY_SLOT* v3;
-	char* v13;
 	char* v15;
+	char* v10;
+	char* v13;
 	int v11;
 	int v16;
 	int idx;
 	int v6;
 	ENTITY_SLOT* v7;
-	char v4;
+	ENTITY_SLOT* v3;
 
 	v10 = 0;
 	v13 = 0;
@@ -105,67 +104,66 @@ void he_RunInvitation(char* action)
 		he_FreeAction(action);
 		return;
 	}
-	v4 = *(char*) ((char*) &gm_SlotTableKindView + (unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c);
-	v3 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) ((HE_ACTION_RECORD*) action)->house * 0x21c);
-	if (v4 != 6 && v4 != 7) {
+	idx = ((HE_ACTION_RECORD*) action)->house;
+	v3 = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) idx * 0x21c);
+	v6 = *(char*) ((char*) &gm_SlotTableKindView + (unsigned int) idx * 0x21c);
+	if (v6 != 6 && v6 != 7) {
 		((HE_ACTION_RECORD*) action)->f_70 = 2;
 	}
 	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 2:
 		if (ai_CheckFavorRankAcceptance((unsigned short*) v7, (unsigned short*) v3) == 1) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
-				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v13 + 0x1c + idx * 4) == v3->entity_id.s32) {
-						break;
-					}
+				idx = 0;
+				while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+					idx++;
 				}
 			}
 			else {
-				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v3->entity_id.s32) {
-						break;
-					}
+				idx = 0;
+				while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+					idx++;
 				}
 			}
-			if (idx >= 4) {
-				he_FreeAction(action);
-				return;
+			if (idx < 4) {
+				v11 = v3->entity_index.u16;
+				io_FormatTextBuffer(text, 0x1785, v11);
+				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
-			io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
-			he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			he_FreeAction(action);
 			return;
 		}
 		v11 = -1;
 		if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
-			for (idx = 0; idx < 4; idx++) {
-				if (*(int*) (v13 + 0x1c + idx * 4) == v3->entity_id.s32) {
-					break;
-				}
+			idx = 0;
+			while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+				idx++;
 			}
-			if (idx < 4) {
-				cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
-				cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &v11);
-				cm_RequestChangeAttribute();
+			if (idx >= 4) {
+				he_FreeAction(action);
+				return;
 			}
+			cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
+			cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &v11);
+			cm_RequestChangeAttribute();
 		}
 		else {
-			for (idx = 0; idx < 4; idx++) {
-				if (*(int*) (v15 + 0xac + idx * 4) == v3->entity_id.s32) {
-					break;
-				}
+			idx = 0;
+			while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+				idx++;
 			}
-			if (idx < 4) {
-				*(int*) (v15 + 0xac + idx * 4) = -1;
-				cm_SendSetHE(0, action);
+			if (idx >= 4) {
+				he_FreeAction(action);
+				return;
 			}
+			*(int*) (v15 + 0xac + idx * 4) = -1;
+			cm_SendSetHE(0, action);
 		}
-		if (idx >= 4) {
-			he_FreeAction(action);
-			return;
+		if (idx < 4) {
+			v11 = v3->entity_index.u16;
+			io_FormatTextBuffer(text, 0x1786, v11);
+			he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 		}
-		io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
-		he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 		he_FreeAction(action);
 		return;
 	case 1:
@@ -183,41 +181,28 @@ void he_RunInvitation(char* action)
 		}
 		if (*&d2_DialogButtonAction == 2) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
-				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v13 + 0x1c + idx * 4) == v3->entity_id.s32) {
-						break;
-					}
+				idx = 0;
+				while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+					idx++;
 				}
 			}
 			else {
-				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v3->entity_id.s32) {
-						break;
-					}
+				idx = 0;
+				while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+					idx++;
 				}
 			}
-			if (idx <= 3) {
-				io_FormatTextBuffer(text, 0x1785, v3->entity_index.u16);
+			if (idx < 4) {
+				v11 = v3->entity_index.u16;
+				io_FormatTextBuffer(text, 0x1785, v11);
 				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
 		}
 		else if (*&d2_DialogButtonAction == 1) {
-			if (((HE_ACTION_RECORD*) action)->f_bc != 0) {
-				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v3->entity_id.s32) {
-						break;
-					}
-				}
-				if (idx < 4) {
-					*(int*) (v15 + 0xac + idx * 4) = -1;
-					cm_SendSetHE(0, action);
-				}
-			}
-			else {
-				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v13 + 0x1c + idx * 4) == v3->entity_id.s32) {
-						break;
-					}
+			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
+				idx = 0;
+				while (idx < 4 && *(int*) (v13 + 0x1c + idx * 4) != v3->entity_id.s32) {
+					idx++;
 				}
 				if (idx < 4) {
 					cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
@@ -225,8 +210,19 @@ void he_RunInvitation(char* action)
 					cm_RequestChangeAttribute();
 				}
 			}
-			if (idx <= 3) {
-				io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
+			else {
+				idx = 0;
+				while (idx < 4 && *(int*) (v15 + 0xac + idx * 4) != v3->entity_id.s32) {
+					idx++;
+				}
+				if (idx < 4) {
+					*(int*) (v15 + 0xac + idx * 4) = -1;
+					cm_SendSetHE(0, action);
+				}
+			}
+			if (idx < 4) {
+				v11 = v3->entity_index.u16;
+				io_FormatTextBuffer(text, 0x1786, v11);
 				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}
 		}
@@ -241,23 +237,23 @@ void he_RunInvitation(char* action)
 		}
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		v6 = v7->entity_index.u16;
-		if (((HE_ACTION_RECORD*) action)->f_bc != 0) {
-			io_AppendText(
-				(char*) (0x1771),
-				((BUILDING_RECORD*) v10)->slot_index.u16,
-				v3->entity_index.u16,
-				action + 0xac,
-				v6,
-				v3->entity_index.u16
-			);
-		}
-		else {
+		if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 			io_AppendText(
 				(char*) (0x1770),
 				((BUILDING_RECORD*) v10)->slot_index.u16,
 				v3->entity_index.u16,
 				action + 0xac,
 				v10,
+				v6,
+				v3->entity_index.u16
+			);
+		}
+		else {
+			io_AppendText(
+				(char*) (0x1771),
+				((BUILDING_RECORD*) v10)->slot_index.u16,
+				v3->entity_index.u16,
+				action + 0xac,
 				v6,
 				v3->entity_index.u16
 			);

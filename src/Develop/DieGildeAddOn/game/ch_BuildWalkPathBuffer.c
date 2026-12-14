@@ -52,13 +52,13 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	register int v1;
 	int v10;
 	int a0;
-	int v11;
 	unsigned int v12;
+	int v11;
 	int v14;
 	int v13;
 	register char* v4;
 	int v6;
-	register int v8;
+	int v8;
 	short pathResult;
 
 	v1 = *(int*) (self + 0x14);
@@ -103,7 +103,7 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	v6 = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
 	*(int*) (self + 0xf4) = v6;
 	if (v6 == 0) {
-		__asm { int 3 }
+		*(volatile int*) 0;
 	}
 	*(int*) (self + 0xf0) = ch_DownsamplePath((char*) v1, (void*) WALK_PATH_COUNT, (char*) *(int*) (self + 0xf4), v4);
 	v6 = *(int*) (self + 0x110);

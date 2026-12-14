@@ -51,7 +51,8 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		best = -1;
 		bestscore = 128.0f;
 		i = 0;
-		for (h = gm_EntitySlotTable + 2; (int) h < ((int) g_entity_base + 0x2); h += (int) sizeof(ENTITY_RECORD), i++) {
+		for (h = gm_EntitySlotTable + 2; h < gm_EntitySlotTable + 2 + 256 * sizeof(ENTITY_RECORD);
+			 h += (int) sizeof(ENTITY_RECORD), i++) {
 			if (!((i != (int) entity->entity_index.u16 && h[0] == 6) || h[0] == 7)) {
 				if (gm_IsNpcEntityState(h - 2) == 0 || (h[0x164] == 0 && h[0x167] == 0)) {
 					continue;
@@ -59,6 +60,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 			}
 			d = amt_GetEffectiveRoleLevel(entity->entity_index.u16, 0);
 			d = abs(amt_GetEffectiveRoleLevel(i, 0) - d);
+			best = best;
 			f = (10.0f - (float) d * 0.5f) * 0.1f;
 			if ((float) (signed char) gm_RelationDeltaMatrix[i][entity->entity_index.u16] * f < bestscore) {
 				if (gm_CalcEntityFavor(i, (int) entity->entity_index.u16, 1) < 34.0f) {
@@ -86,11 +88,16 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
 		d = abs(bestscore);
 		b = (d / 3 + 1);
-		b = (unsigned char) ((int) b < gm_DifficultyLevel + gm_DifficultyLevel + 0x23
-								 ? ((int) b <= gm_DifficultyLevel + gm_DifficultyLevel + 0xf
-										? gm_DifficultyLevel + gm_DifficultyLevel + 0xf
-										: (int) b)
-								 : gm_DifficultyLevel + gm_DifficultyLevel + 0x23);
+		d = gm_DifficultyLevel + gm_DifficultyLevel + 0xf;
+		if ((int) b <= d) {
+			b = (unsigned char) d;
+		}
+		else {
+			i = gm_DifficultyLevel + gm_DifficultyLevel + 0x23;
+			if ((int) b >= i) {
+				b = (unsigned char) i;
+			}
+		}
 		cm_AppendPacketFieldDelta(1, 1, 0x216, &b);
 		h = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[best];
 		cm_AppendPacketFieldDelta(4, 1, 0x210, h + 4);
@@ -116,20 +123,18 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		other->entity_state.c != 5) {
 		goto reset;
 	}
-	b2 = entity->f_215.c;
-	b = entity->f_216.c;
-	if ((unsigned char) b2 > (unsigned char) b + 5) {
+	if ((unsigned char) entity->f_215.c > (unsigned char) entity->f_216.c + 5) {
 		goto reset;
 	}
-	if (b2 >= b) {
+	if ((unsigned char) entity->f_216.c <= (unsigned char) entity->f_215.c) {
 		goto pulse;
 	}
-	if ((signed char) gm_RelationDeltaMatrix[other->entity_index.u16][entity->entity_index.u16] +
-			(signed char) entity->f_214 >
-		0) {
+	d = (signed char) gm_RelationDeltaMatrix[other->entity_index.u16][entity->entity_index.u16];
+	i = (signed char) entity->f_214;
+	if (d + i > 0) {
 		goto pulse2;
 	}
-	if (b2 > 3) {
+	if ((unsigned char) entity->f_215.c > 3) {
 		ret = ((AI_TURN_ENTITY*) other);
 		goto done;
 	}
@@ -190,7 +195,6 @@ pulse:
 pulse2:
 	b = entity->f_216.c + 1;
 	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
-	b = entity->f_216.c + 1;
 	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
 	b = 1;
 	cm_AppendPacketFieldDelta(1, 1, 0x218, &b);

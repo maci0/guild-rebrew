@@ -55,82 +55,83 @@ int cm_GetCommandStatus(int);
 /* ADDRESS: GOLDDE 0x00536200 */
 void he_RunDuellCutscene(Order_54fd60* o)
 {
-    char msg[0x114];
-    Entity_54fd60* a;
-    Entity_54fd60* b;
+	char msg[0x114];
+	Entity_54fd60* a;
+	Entity_54fd60* b;
 
-    if (o->event != -1 && cm_GetCommandStatus(o->event) == 0) {
-        return;
-    }
-    o->event = -1;
-    switch (o->state) {
-    case 2:
-        if ((o->flags & 2) == 0) {
-            return;
-        }
-        a = gm_LookupEntityRecordById(o->actor);
-        b = gm_LookupEntityRecordById(o->target);
-        if (a != 0) {
-            if (b != 0) {
-                memset(msg, 0, sizeof(msg));
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_34 = a->id;
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_c = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_1c = gm_GameTimeHour;
-                msg[8] = 4;
-                msg[0x26] = 0xa2;
-                msg[0x30] = 2;
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_18 = (*(int*) &gm_GameTime);
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_38 = b->id;
-                msg[0x7c] = 0;
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_24 = gm_GameTimeTailWord;
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_20 = gm_GameTimeSliceDword;
-                gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
-                cm_EnqueueStagedPacket(msg);
-            }
-            cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
-        }
-        if (b != 0) {
-            cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
-        }
-        o->stamp = (*(Stamp_54fd60*) &gm_GameTime);
-        gm_AddTime(&o->stamp, 0, 2, 0);
-        o->event = cm_SendSetHE(-1, o);
-        return;
-    case 1:
-        if ((o->flags & 2) == 0) {
-            return;
-        }
-        a = gm_LookupEntityRecordById(o->actor);
-        b = gm_LookupEntityRecordById(o->target);
-        if (a != 0) {
-            cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
-        }
-        if (b != 0) {
-            cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
-        }
-        o->stamp = (*(Stamp_54fd60*) &gm_GameTime);
-        gm_AddTime(&o->stamp, 0, 2, 0);
-        o->event = cm_SendSetHE(-1, o);
-        return;
-    case -1:
-    case -2:
-        if ((o->flags & 2) != 0) {
-            a = gm_LookupEntityRecordById(o->actor);
-            b = gm_LookupEntityRecordById(o->target);
-            if (a != 0) {
-                cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
-            }
-            if (b != 0) {
-                cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
-            }
-            o->stamp = (*(Stamp_54fd60*) &gm_GameTime);
-            gm_AddTime(&o->stamp, 0, 2, 0);
-            o->event = cm_SendSetHE(-1, o);
-        }
-        he_FreeAction(o);
-        return;
-    }
+	if (o->event != -1 && cm_GetCommandStatus(o->event) == 0) {
+		return;
+	}
+	o->event = -1;
+	switch (o->state) {
+	case 2:
+		if ((o->flags & 2) == 0) {
+			return;
+		}
+		a = gm_LookupEntityRecordById(o->actor);
+		b = gm_LookupEntityRecordById(o->target);
+		if (a != 0) {
+			if (b != 0) {
+				memset(msg, 0, sizeof(msg));
+				((CM_CUTSCENE_PACKET_04*) msg)->f_34 = a->id;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_c =
+					*(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
+				((CM_CUTSCENE_PACKET_04*) msg)->f_1c = gm_GameTimeHour;
+				msg[8] = 4;
+				msg[0x26] = 0xa2;
+				msg[0x30] = 2;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_18 = (*(int*) &gm_GameTime);
+				((CM_CUTSCENE_PACKET_04*) msg)->f_38 = b->id;
+				msg[0x7c] = 0;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_20 = gm_GameTimeSliceDword;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_24 = gm_GameTimeTailWord;
+				gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
+				cm_EnqueueStagedPacket(msg);
+			}
+			cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
+		}
+		if (b != 0) {
+			cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
+		}
+		o->stamp = (*(Stamp_54fd60*) &gm_GameTime);
+		gm_AddTime(&o->stamp, 0, 2, 0);
+		o->event = cm_SendSetHE(-1, o);
+		return;
+	case 1:
+		if ((o->flags & 2) == 0) {
+			return;
+		}
+		a = gm_LookupEntityRecordById(o->actor);
+		b = gm_LookupEntityRecordById(o->target);
+		if (a != 0) {
+			cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
+		}
+		if (b != 0) {
+			cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
+		}
+		o->stamp = (*(Stamp_54fd60*) &gm_GameTime);
+		gm_AddTime(&o->stamp, 0, 2, 0);
+		o->event = cm_SendSetHE(-1, o);
+		return;
+	case -1:
+	case -2:
+		if ((o->flags & 2) != 0) {
+			a = gm_LookupEntityRecordById(o->actor);
+			b = gm_LookupEntityRecordById(o->target);
+			if (a != 0) {
+				cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);
+			}
+			if (b != 0) {
+				cm_RequestChangeBits(b->id, 0x1c8, 4, 0, 0x400);
+			}
+			o->stamp = (*(Stamp_54fd60*) &gm_GameTime);
+			gm_AddTime(&o->stamp, 0, 2, 0);
+			o->event = cm_SendSetHE(-1, o);
+		}
+		he_FreeAction(o);
+		return;
+	}
 #if defined(REBREW_GOLDDE)
 #undef gm_LocalPlayerSlot
 #undef gm_EntityIdField

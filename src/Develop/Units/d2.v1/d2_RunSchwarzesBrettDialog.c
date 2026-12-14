@@ -78,7 +78,6 @@ void d2_RunSchwarzesBrettDialog(void)
 	*&d2_DialogButtonAction = -1;
 	do {
 		if (t <= (unsigned int) gm_GameTicks) {
-			t = (unsigned int) gm_GameTicks + 0x1f4U;
 			a[0] = -1;
 			b[0] = -1;
 			a[1] = -1;
@@ -87,6 +86,7 @@ void d2_RunSchwarzesBrettDialog(void)
 			b[2] = -1;
 			a[3] = -1;
 			b[3] = -1;
+			t = (unsigned int) gm_GameTicks + 0x1f4U;
 			ent = (D2_SCHWARZES_BRETT_ENTRY*) he_StartHandlungSearch(n = 1, 0, 0x35);
 			if (ent != 0) {
 				i = 2;
@@ -106,7 +106,7 @@ void d2_RunSchwarzesBrettDialog(void)
 							*(int*) ((char*) a + k) = d2_GetWindowListItem(h, i, io_AppendText((char*) (0x1914), 2));
 							*(int*) ((char*) b + k) = ent->f4;
 							d2_SetSlotVisibility(
-								d2_WindowElementIdView[0xf3 * *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc)],
+								(int*) d2_WindowElementIdView[0xf3 * *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc)],
 								1
 							);
 							n++;
@@ -117,7 +117,7 @@ void d2_RunSchwarzesBrettDialog(void)
 					ent = (D2_SCHWARZES_BRETT_ENTRY*) he_fn_Handlung();
 				} while (ent != 0);
 			}
-			if (ent != 0 && n >= 5) {
+			if (n >= 5) {
 				goto done;
 			}
 			{
@@ -126,7 +126,7 @@ void d2_RunSchwarzesBrettDialog(void)
 				do {
 					d2_SetForm(h, j);
 					io_AppendText((char*) (ADDR_6811B0));
-					d2_SetSlotVisibility(d2_WindowElementIdView[0xf3 * *q], 0);
+					d2_SetSlotVisibility((int*) d2_WindowElementIdView[0xf3 * *q], 0);
 					j += 2;
 					q += 2;
 				} while (j < 9);
@@ -142,7 +142,7 @@ void d2_RunSchwarzesBrettDialog(void)
 					break;
 				}
 			}
-			if (k <= 3) {
+			if (k < 4) {
 				o = he_StartHandlungSearch(1, 1, b[k]);
 				if (o != 0) {
 					if (d2_CheckActionBlocker(

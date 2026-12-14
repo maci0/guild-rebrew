@@ -49,7 +49,7 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 				return 0;
 			}
 		}
-		rec = (char*) (&d2_QueuedQuads + d2_QueuedQuadCount * 43);
+		rec = (char*) ((char*) &d2_QueuedQuads + d2_QueuedQuadCount * 172);
 		if ((float) w * scale + (float) x < (float) d2_ClipLeft || x > d2_ClipRight ||
 			(float) h * scale + (float) y < (float) d2_ClipTop || y > d2_ClipBottom) {
 			return 0;
@@ -73,7 +73,7 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		if (w <= 0 || h <= 0) {
 			return 0;
 		}
-		if (!d2_BuildQuadVertices(x, y, ((float) w * scale + 0.5f), ((float) h * scale + 0.5f), (Vtx47ba20*) rec)) {
+		if (d2_BuildQuadVertices(x, y, ((float) w * scale + 0.5f), ((float) h * scale + 0.5f), (Vtx47ba20*) rec) == 0) {
 			return 0;
 		}
 		q = image->f_28.ip;
@@ -96,9 +96,9 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		tex = (float*) image->f_30.ip;
 		v[0].v = oy + tex[1];
 		v[1].z = zt;
-		tex = (float*) image->f_30.ip;
 		v[1].rhw = rho;
 		fw = (float) w / (float) tw;
+		tex = (float*) image->f_30.ip;
 		v[1].u = fw + tex[0] + ox;
 		tex = (float*) image->f_30.ip;
 		v[1].v = oy + tex[1];
@@ -106,8 +106,8 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		v[2].rhw = rho;
 		tex = (float*) image->f_30.ip;
 		v[2].u = ox + tex[0];
-		tex = (float*) image->f_30.ip;
 		fh = (float) h / (float) tw;
+		tex = (float*) image->f_30.ip;
 		v[2].v = fh + tex[1] + oy;
 		v[3].z = zt;
 		v[3].rhw = rho;

@@ -35,9 +35,10 @@ int gm_FindRichestEntity(short* out, int* value)
 	int i;
 	int v;
 	unsigned char* p;
+	short id;
 
-	now = gm_GameTime.a;
 	rec = *(int**) RICHEST_CACHE;
+	now = gm_GameTime.a;
 	best = -100000;
 	limit = 0xffff;
 	if (rec == 0 || *(int*) RICHEST_CACHE_YEAR < now || *(unsigned short*) rec == 0xffff ||
@@ -68,12 +69,12 @@ int gm_FindRichestEntity(short* out, int* value)
 		}
 	}
 	if (rec != 0) {
-		*out = *(short*) rec;
-		*value = *(int*) RICHEST_CACHE_VALUE;
+		id = *(short*) rec;
+		*out = id;
 		return 1;
 	}
 no_record:
-	*value = *(int*) RICHEST_CACHE_VALUE;
 	*out = -1;
+	*value = *(int*) RICHEST_CACHE_VALUE;
 	return 0;
 }

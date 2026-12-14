@@ -40,7 +40,7 @@ int d2_RenderWrappedText(void)
 	}
 	*(int*) 0x6ed978 = (*(unsigned short*) ((char*) *(int*) 0x6ed8f0 + 0x2e));
 	for (idx = 0; idx < 384; idx++) {
-		lines[idx] = 0;
+		((int*) lines)[idx] = 0;
 	}
 	if (flags & 0xa0) {
 		if (flags & 0x100) {
@@ -104,9 +104,11 @@ int d2_RenderWrappedText(void)
 		char* dst;
 		src = (char*) args[2] + pos;
 		dst = lines + idx * 96;
-		for (p = 0; src[p]; p++) {
+		p = 0;
+		do {
 			dst[p] = src[p];
-		}
+			p++;
+		} while (src[p]);
 		dst[p] = 0;
 		cur = 0;
 		for (q = 0; dst[q]; q++) {
@@ -162,18 +164,17 @@ int d2_RenderWrappedText(void)
 					dx += adv;
 					continue;
 				}
+				tmp = 0;
+				*(char*) &tmp = cp[q];
 				if (flags & 4) {
-					(*(void(__cdecl*)(int, int, int, int, int)
-					) 0x45a100)(*(int*) 0x6ed8f0, dx + 6, dy + 6, (unsigned char) cp[q], 0);
+					(*(void(__cdecl*)(int, int, int, int, int)) 0x45a100)(*(int*) 0x6ed8f0, dx + 6, dy + 6, tmp, 0);
 				}
-				(*(void(__cdecl*)(int, int, int, int, int)) drawfn)(*(int*) 0x6ed8f0, dx, dy, (unsigned char) cp[q], 0);
+				(*(void(__cdecl*)(int, int, int, int, int)) drawfn)(*(int*) 0x6ed8f0, dx, dy, tmp, 0);
 				if (flags & 2) {
-					(*(void(__cdecl*)(int, int, int, int, int)
-					) 0x45a100)(*(int*) 0x6ed8f0, dx, dy, (unsigned char) cp[q], 0);
+					(*(void(__cdecl*)(int, int, int, int, int)) 0x45a100)(*(int*) 0x6ed8f0, dx, dy, tmp, 0);
 				}
 				else if (flags & 1) {
-					(*(void(__cdecl*)(int, int, int, int, int)
-					) 0x45a000)(*(int*) 0x6ed8f0, dx, dy, (unsigned char) cp[q], 0);
+					(*(void(__cdecl*)(int, int, int, int, int)) 0x45a000)(*(int*) 0x6ed8f0, dx, dy, tmp, 0);
 				}
 				dx += adv;
 				if (dx > x + w + *(int*) 0x6ed91c) {

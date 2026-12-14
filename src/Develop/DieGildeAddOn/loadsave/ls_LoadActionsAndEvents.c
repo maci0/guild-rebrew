@@ -27,8 +27,7 @@ int ls_LoadActionsAndEvents(void* S)
 	he_ActiveActionCount = i;
 	if (cnt > 0) {
 		do {
-			rec = (unsigned char*) &he_ActionSlots;
-			rec += i * 0x14c;
+			rec = (unsigned char*) (&he_ActionSlots + i * 0x53);
 			if (!ls_ReadVfsDataChecked(rec + 0x00, 1, 1, S)) {
 				return 0;
 			}
@@ -92,7 +91,7 @@ int ls_LoadActionsAndEvents(void* S)
 					return 0;
 				}
 				*(int*) (rec + 0xbc) = -1;
-				if ((*(int*) (rec + 0x70) - 6) == 0) {
+				if (*(int*) (rec + 0x70) == 6) {
 					rec[0xd0] = 0;
 				}
 			}
@@ -106,18 +105,15 @@ int ls_LoadActionsAndEvents(void* S)
 				*(unsigned char**) (0x7d1980 + 4 * i) = rec;
 				he_MaxActiveEventIndex = i + 1;
 			}
-			i = he_ActiveActionCount;
-			i += 1;
-			he_ActiveActionCount = i;
+			i = ++he_ActiveActionCount;
 		} while (i < cnt);
 	}
 	he_LastEventSlot = i;
 	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
 		return 0;
 	}
-	if (cnt > 0) {
-		rec = (unsigned char*) &he_EventDeals;
-		for (i = 0; i < cnt; i++, rec += 0xa4) {
+	{
+		for (rec = (unsigned char*) &he_EventDeals, i = 0; i < cnt; i++, rec += 0xa4) {
 			*(int*) rec = 0;
 			if (!ls_ReadVfsDataChecked(rec + 0x00, 4, 1, S)) {
 				return 0;
@@ -147,7 +143,8 @@ int ls_LoadActionsAndEvents(void* S)
 	}
 	if (0 < cnt) {
 		rec = (unsigned char*) 0x7dcae4;
-		for (i = 0; i < cnt; i++, rec += 0x50) {
+		j = 0;
+		do {
 			if (!ls_ReadVfsDataChecked(rec - 4, 1, 1, S)) {
 				return 0;
 			}
@@ -163,7 +160,8 @@ int ls_LoadActionsAndEvents(void* S)
 			if (!ls_ReadVfsDataChecked(rec + 0x0c, 0x40, 1, S)) {
 				return 0;
 			}
-		}
+			rec += 0x50;
+		} while (++j < cnt);
 	}
 	return 1;
 }

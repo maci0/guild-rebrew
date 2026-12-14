@@ -158,7 +158,7 @@ void ai_CalcMeisterDiebe(Master47de* master)
 			{
 				unsigned char* src = e;
 				e = e + 0x40;
-				memcpy((ai_TrackedGoodPlanEntries + ai_TrackedGoodPlanCount * 0x40), src, 0x40);
+				memcpy(&ai_TrackedGoodPlanEntries[ai_TrackedGoodPlanCount * 0x40], src, 0x40);
 			}
 			ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
 			j = j + 1;
@@ -185,14 +185,20 @@ common:
 	rec->f_1b4.u32 = rec->f_1b4.u32 | 0x20;
 	total = 0;
 	match = 0;
-	for (e = (unsigned char*) gm_EntitySlotTable; (int) e < ADDR_85A0A0; e = e + sizeof(ENTITY_RECORD)) {
-		if (e[8] > 0 && *(unsigned short*) e != 0xffff && e[2] != 0x0a &&
-			*(int*) (e + 0x16c) == rec->home_building.s32 && e[0x165] != 0 &&
-			(ent = *(unsigned char**) (e + 0x184)) != 0 && *(int*) (ent + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-			total = total + 1;
-			if (*(int*) (e + 0x17c) == 0) {
-				match = match + 1;
+	{
+		int ea = ADDR_7F4CA0;
+		while (ea < ADDR_85A0A0) {
+			e = (unsigned char*) ea;
+			if (e[8] > 0 && *(unsigned short*) e != 0xffff && e[2] != 0x0a &&
+				*(int*) (e + 0x16c) == rec->home_building.s32 && e[0x165] != 0 &&
+				(ent = *(unsigned char**) (e + 0x184)) != 0 &&
+				*(int*) (ent + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
+				total = total + 1;
+				if (*(int*) (e + 0x17c) == 0) {
+					match = match + 1;
+				}
 			}
+			ea = ea + sizeof(ENTITY_RECORD);
 		}
 	}
 	if (rec->home_building.s32 == ai_MeisterDebugState.owner) {
@@ -212,8 +218,7 @@ common:
 	}
 	{
 		unsigned char type =
-			*(unsigned char*) ((unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c + ADDR_7F4CA2
-			);
+			((unsigned char*) ADDR_7F4CA2)[(unsigned int) (*(unsigned short*) (rec->home_building.s32 + 0x27)) * 0x21c];
 		if (type == 6 || type == 7) {
 			sel = gm_RandomMod(2) & 0xffff;
 			if (sel != 0 && rec->f_1c0 != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
@@ -237,17 +242,17 @@ common:
 		cy = 8;
 		cx = 8;
 		{
-			unsigned char* p;
-			unsigned char* q;
+			int pa;
+			int qa;
 			int b;
-			for (p = gm_CrimeGrid + 2; (int) p < (int) (gm_CrimeGrid + 0xc2); p = p + 0x18) {
-				q = p;
+			for (pa = (int) gm_CrimeGrid + 2; pa < (int) gm_CrimeGrid + 0xc2; pa = pa + 0x18) {
+				qa = pa;
 				for (b = 8; b != 0; b--) {
-					float f = (float) *(unsigned short*) (q - 2) * 0.125f + (float) *(unsigned short*) q;
+					float f = (float) *(unsigned short*) (qa - 2) * 0.125f + (float) *(unsigned short*) qa;
 					if (!(maxfactor > f)) {
 						maxfactor = f;
 					}
-					q = q + 0xc0;
+					qa = qa + 0xc0;
 				}
 			}
 		}
@@ -281,17 +286,17 @@ L176c:
 		cx = 8;
 		cy = 8;
 		{
-			unsigned char* p;
-			unsigned char* q;
+			int pa;
+			int qa;
 			int b;
-			for (p = gm_CrimeGrid + 2; (int) p < (int) (gm_CrimeGrid + 0xc2); p = p + 0x18) {
-				q = p;
+			for (pa = (int) gm_CrimeGrid + 2; pa < (int) gm_CrimeGrid + 0xc2; pa = pa + 0x18) {
+				qa = pa;
 				for (b = 8; b != 0; b--) {
-					float f = (float) *(unsigned short*) (q - 2) * 0.125f + (float) *(unsigned short*) q;
+					float f = (float) *(unsigned short*) (qa - 2) * 0.125f + (float) *(unsigned short*) qa;
 					if (!(f < maxfactor)) {
 						maxfactor = f;
 					}
-					q = q + 0xc0;
+					qa = qa + 0xc0;
 				}
 			}
 		}
@@ -538,9 +543,11 @@ L1e81:
 			unsigned short hid = *(unsigned short*) (e + 0x27);
 			unsigned short hsel = *(unsigned short*) (rec->home_building.s32 + 0x27);
 			if (hid != hsel && hid != 0xffff && (e[0x5a] & 1) == 0 && cat != 3 && cat != 5 && cat != 0) {
-				unsigned char* candidate = (unsigned char*) ((unsigned int) hid * 0x21c + ADDR_7F4CA0);
-				BUILDING_RECORD* q = (BUILDING_RECORD*) *(int*) (candidate + 0x16c);
-				if ((q == 0 || q->slot_index.u16 != hsel) && *(unsigned char*) (candidate + 2) <= 7) {
+				unsigned char* candidate = (unsigned char*) ADDR_7F4CA0 + (unsigned int) hid * 0x21c;
+				BUILDING_RECORD* q =
+					(BUILDING_RECORD*) *(int*) ((unsigned char*) ADDR_7F4CA0 + (unsigned int) hid * 0x21c + 0x16c);
+				if ((q == 0 || q->slot_index.u16 != hsel) &&
+					((unsigned char*) ADDR_7F4CA0)[(unsigned int) hid * 0x21c + 2] <= 7) {
 					int node = *(int*) (e + 0x61);
 					if (node == 0 || gm_PosToStatsGrid(node + 0x4c, &cx, &cy) == 0) {
 						factor = 0;
@@ -554,11 +561,11 @@ L1e81:
 					factor = (float) (gm_RandomMod(100) & 0xffff) * factor * 0.01;
 					if (best != 0) {
 						int a2 = gm_AccumulateTyped2(
-							(unsigned char*) ((unsigned int) *(unsigned short*) (e + 0x27) * 0x21c + ADDR_7F4CA0)
+							(unsigned char*) ADDR_7F4CA0 + (unsigned int) *(unsigned short*) (e + 0x27) * 0x21c
 						);
 						float fa = (float) a2 * factor;
 						int b2 = gm_AccumulateTyped2(
-							(unsigned char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ADDR_7F4CA0)
+							(unsigned char*) ADDR_7F4CA0 + (unsigned int) *(unsigned short*) (best + 0x27) * 0x21c
 						);
 						if (!(fa > (float) b2 * best_score)) {
 							goto L1a0c;

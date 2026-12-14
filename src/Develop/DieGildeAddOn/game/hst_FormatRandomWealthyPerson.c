@@ -13,13 +13,15 @@ int gm_CalcPersonWealth(unsigned short slot);
 int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, void* output)
 {
 	char buffer[0x200];
+	int old;
 	int score[5];
-	unsigned short ids[5];
 	volatile int found;
-	int position, remaining, selector, i, k, value, old;
+	int position;
+	unsigned short ids[5];
+	int remaining, selector, i, k, value;
 	unsigned short old_id;
 	char* record;
-	volatile int (*eligible)(int);
+	int (*eligible)(int);
 
 	score[0] = -10000000;
 	score[1] = -10000000;
@@ -39,17 +41,19 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 	record = buffer + found;
 	memset(record, 0, old);
 	hst_SplitFormatPrefix(text, buffer, &position, &remaining);
-	if (remaining != 1 || (selector = atoi(text + position)) < 0 || selector > 2) {
-		selector = 1;
-	}
-	if (selector == 0) {
-		eligible = (int (*)(int)) gm_IsSlotActivePerson;
-	}
-	else if (selector == 1) {
-		eligible = gm_IsSlotNpcPerson;
+	if (remaining == 1 && (selector = atoi(text + position)) >= 0 && selector <= 2) {
+		if (selector == 0) {
+			eligible = (int (*)(int)) gm_IsSlotActivePerson;
+		}
+		else if (selector != 1) {
+			eligible = gm_IsSlotPlayerPerson;
+		}
+		else {
+			eligible = gm_IsSlotNpcPerson;
+		}
 	}
 	else {
-		eligible = gm_IsSlotPlayerPerson;
+		eligible = gm_IsSlotNpcPerson;
 	}
 	if (mode == 1) {
 		record = gm_LookupEntityRecordById(pairs[index * 2 + 1]);
@@ -61,7 +65,7 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 	}
 	else {
 		record = (char*) g_slot_table;
-		for (i = 0; (int) record < (int) ((char*) g_slot_table + 768 * 0x21c); record += 0x21c, ++i) {
+		for (i = 0; (int) record < (int) (g_slot_table + 768 * 0x21c); record += 0x21c, ++i) {
 			if (eligible(i)) {
 				value = gm_CalcPersonWealth(i);
 				if (value > score[4] && hst_IsCandidateUnlisted(*(int*) (record + 4))) {
@@ -73,8 +77,8 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 							old_id = ids[k];
 							old = score[k];
 							score[k] = score[k + 1];
-							score[k + 1] = old;
 							ids[k] = ids[k + 1];
+							score[k + 1] = old;
 							ids[k + 1] = old_id;
 						}
 					}
@@ -85,7 +89,7 @@ int hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char* text, v
 			return 0;
 		}
 		old_id = gm_RandomMod(5);
-		record = (char*) g_slot_table + ids[old_id] * 0x21c;
+		record = (char*) &g_slot_table[ids[old_id] * 0x21c];
 		if (mode == 0) {
 			pairs[index * 2 + 1] = *(int*) (record + 4);
 		}

@@ -221,8 +221,9 @@ void gm_BeginPlayerTurn(void)
 	void* obj;
 	int n;
 	int w;
+	unsigned short roll;
 
-	v5 = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
+	v5 = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(*(unsigned int*) &gm_LocalPlayerSlot & 0xffff));
 	hp = 0;
 	gm_GetSeason((int*) &gm_GameTime);
 	pos.clock.a = gm_GameTime.a;
@@ -263,10 +264,12 @@ void gm_BeginPlayerTurn(void)
 	gm_FindRichestEntity(&pos.out, &i);
 	i = 0;
 	tm.stamp = pos.clock.a;
-	tm.now = (*(unsigned int (__stdcall **) (void)) &imp_timeGetTime) ();
+	tm.now = (*(unsigned int(__stdcall**)(void)) & imp_timeGetTime)();
 	wait = cm_RequestSysMessage(0, &tm);
-	while (cm_GetCommandStatus(wait) == 0) {
-		cm_StepCommandQueue();
+	if (cm_GetCommandStatus(wait) == 0) {
+		do {
+			cm_StepCommandQueue();
+		} while (cm_GetCommandStatus(wait) == 0);
 	}
 	tb_SetCallbackPaused(TURN_PAUSED_CALLBACK, 1);
 
@@ -370,37 +373,29 @@ void gm_BeginPlayerTurn(void)
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(w, 1), 0x767);
 		*(int*) (ADDR_10161B4 + d2_GetFormWindow(w, 1) * TURN_WINDOW_STRIDE) = 0x18;
 		d2_SetForm(w, 1);
-		io_AppendText(0x2051, &pos, (int) gm_BuildingOpenHours[season],
-			     (int) gm_BuildingCloseHours[season] % 12);
+		io_AppendText(0x2051, &pos, (int) gm_BuildingOpenHours[season], (int) gm_BuildingCloseHours[season] % 12);
 		io_AppendText(0x1ef9);
 		io_AppendText(0x1eff, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x190));
 		i = 0;
 		while (i < 0x100) {
-			if ((he_ApEvents[i].value_08 != 0
-			     || he_ApEvents[i].value_0c != 0
-			     || he_ApEvents[i].name[0] != 0)
-			    && he_ApEvents[i].subject_id == (gm_LocalPlayerSlot & 0xffff)) {
+			if ((he_ApEvents[i].value_08 != 0 || he_ApEvents[i].value_0c != 0 || he_ApEvents[i].name[0] != 0) &&
+				he_ApEvents[i].subject_id == (*(unsigned int*) &gm_LocalPlayerSlot & 0xffff)) {
 				if (he_ApEvents[i].value_08 != 0) {
 					if (he_ApEvents[i].value_08 >= 0) {
-						io_AppendText(0x1efc,
-							     he_ApEvents[i].name,
-							     he_ApEvents[i].value_08);
-					} else {
-						io_AppendText(0x1efb,
-							     he_ApEvents[i].name,
-							     he_ApEvents[i].value_08);
+						io_AppendText(0x1efc, he_ApEvents[i].name, he_ApEvents[i].value_08);
 					}
-				} else if (he_ApEvents[i].value_0c > 0) {
-					io_AppendText(0x1efe,
-						     he_ApEvents[i].name,
-						     he_ApEvents[i].value_0c);
-				} else if (he_ApEvents[i].value_0c < 0) {
-					io_AppendText(0x1efd,
-						     he_ApEvents[i].name,
-						     he_ApEvents[i].value_0c);
-				} else {
-					io_AppendText(0x1efb,
-						     he_ApEvents[i].name);
+					else {
+						io_AppendText(0x1efb, he_ApEvents[i].name, he_ApEvents[i].value_08);
+					}
+				}
+				else if (he_ApEvents[i].value_0c > 0) {
+					io_AppendText(0x1efe, he_ApEvents[i].name, he_ApEvents[i].value_0c);
+				}
+				else if (he_ApEvents[i].value_0c < 0) {
+					io_AppendText(0x1efd, he_ApEvents[i].name, he_ApEvents[i].value_0c);
+				}
+				else {
+					io_AppendText(0x1efb, he_ApEvents[i].name);
 				}
 			}
 			i++;
@@ -424,8 +419,12 @@ void gm_BeginPlayerTurn(void)
 		d2_DestroyScrollPerga();
 		d2_ClearBackdropResource();
 	}
-	cm_RequestTransferCurrencyNoKill(-1, SLOT4(gm_LocalPlayerSlot & 0xffff), gm_ActiveTownIndex,
-		     -he_SumEventCostsForSubject(gm_LocalPlayerSlot & 0xffff));
+	cm_RequestTransferCurrencyNoKill(
+		-1,
+		SLOT4(gm_LocalPlayerSlot & 0xffff),
+		gm_ActiveTownIndex,
+		-he_SumEventCostsForSubject(*(unsigned int*) &gm_LocalPlayerSlot & 0xffff)
+	);
 	gm_SendRandomTurnEvents(3, SLOT4(gm_LocalPlayerSlot & 0xffff));
 	cm_RequestSysMessage(1, 0);
 	if (gm_ClientModeFlags & 4) {
@@ -476,12 +475,12 @@ void gm_BeginPlayerTurn(void)
 			do {
 				ent = *(int*) ((char*) obj + 0x3b);
 				p = gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) obj + 0x1c));
-				if (p != 0
-				    && (s = SLOTPTR(*(unsigned short*) (p + 0x27))) != 0
-				    && gm_IsLocalSimEntity(s) != 0)
+				if (p != 0 && (s = SLOTPTR(*(unsigned short*) (p + 0x27))) != 0 && gm_IsLocalSimEntity(s) != 0) {
 					ch_SetVisible(ent, 1);
-				else
+				}
+				else {
 					ch_SetVisible(ent, 0);
+				}
 			} while ((obj = gm_NextEntityQueryMatch()) != 0);
 		}
 	}
@@ -501,24 +500,25 @@ void gm_BeginPlayerTurn(void)
 		obj = gm_StartFilteredEntitySearch(1, 4, i);
 		if (obj != 0) {
 			do {
-				if (gm_GetBuildingTypeCategory(OBJBYTE) == 1 || gm_GetBuildingTypeCategory(OBJBYTE) == 4
-				    || gm_GetBuildingTypeCategory(OBJBYTE) == 2 || ENTTYPE(OBJBYTE) == 0x13
-				    || ENTTYPE(OBJBYTE) == 4 || ENTTYPE(OBJBYTE) == 0x10
-				    || ENTTYPE(OBJBYTE) == 5 || ENTTYPE(OBJBYTE) == 9) {
+				if (gm_GetBuildingTypeCategory(OBJBYTE) == 1 || gm_GetBuildingTypeCategory(OBJBYTE) == 4 ||
+					gm_GetBuildingTypeCategory(OBJBYTE) == 2 || ENTTYPE(OBJBYTE) == 0x13 || ENTTYPE(OBJBYTE) == 4 ||
+					ENTTYPE(OBJBYTE) == 0x10 || ENTTYPE(OBJBYTE) == 5 || ENTTYPE(OBJBYTE) == 9) {
 					unsigned char c = ENTCLASS(OBJBYTE);
 
 					if (c == 1) {
 						n += 2;
-					} else if (c == 2) {
+					}
+					else if (c == 2) {
 						n += 4;
-					} else if (c == 3) {
+					}
+					else if (c == 3) {
 						n += 8;
 					}
 				}
 				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
-					unsigned short roll = gm_RandomMod(0x5a);
+					roll = gm_RandomMod(0x5a);
 
-					if (gm_GetEntityMood(obj) < roll) {
+					if (roll > gm_GetEntityMood(obj)) {
 						ENTITY_TABLE_ENTRY* ent;
 
 						cand = gm_CalculateGebaeudeValue(obj, 0x64);
@@ -526,7 +526,7 @@ void gm_BeginPlayerTurn(void)
 						if (32.0f > *(float*) &agebits) {
 							*(float*) &agebits = 32.0f;
 						}
-						if ((*(float*) &cand = left) * flt_0_75 > *(float*) &agebits) {
+						if ((*(float*) & cand = left) * flt_0_75 > *(float*) &agebits) {
 							memset(evs, 0, sizeof(evs));
 							evs[0].id = 0x1c;
 							evs[0].kind = -1;
@@ -535,15 +535,12 @@ void gm_BeginPlayerTurn(void)
 							evs[0].ent = SLOT4(i);
 							evs[0].f58 = *(int*) ((char*) obj + 1);
 							cm_SendLogAction(TURN_TRACE_NAME);
-							cm_RequestMoveCredits(-1, SLOT4(i), gm_ActiveTownIndex,
-								     (*(float*) &agebits));
+							cm_RequestMoveCredits(-1, SLOT4(i), gm_ActiveTownIndex, (*(float*) &agebits));
 							cm_SendCopyEntityData(&evs[0]);
 							cm_SendTraceEnd(TURN_TRACE_NAME);
 							ent = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (ent != 0) {
-								ent->f_44 =
-									((float) ent->f_44
-									       + *(float*) &agebits);
+								ent->f_44 = ((float) ent->f_44 + *(float*) &agebits);
 							}
 							leftw = (*(float*) &cand - *(float*) &agebits);
 							left = leftw;
@@ -559,10 +556,9 @@ void gm_BeginPlayerTurn(void)
 				unsigned char c;
 				int v;
 
-				if (gm_GetBuildingTypeCategory(OBJBYTE) != 1 && gm_GetBuildingTypeCategory(OBJBYTE) != 4
-				    && gm_GetBuildingTypeCategory(OBJBYTE) != 2 && ENTTYPE(OBJBYTE) != 0x13
-				    && ENTTYPE(OBJBYTE) != 4 && ENTTYPE(OBJBYTE) != 0x10
-				    && ENTTYPE(OBJBYTE) != 5 && ENTTYPE(OBJBYTE) != 9) {
+				if (gm_GetBuildingTypeCategory(OBJBYTE) != 1 && gm_GetBuildingTypeCategory(OBJBYTE) != 4 &&
+					gm_GetBuildingTypeCategory(OBJBYTE) != 2 && ENTTYPE(OBJBYTE) != 0x13 && ENTTYPE(OBJBYTE) != 4 &&
+					ENTTYPE(OBJBYTE) != 0x10 && ENTTYPE(OBJBYTE) != 5 && ENTTYPE(OBJBYTE) != 9) {
 					goto next2;
 				}
 				c = ENTCLASS(OBJBYTE);
@@ -574,11 +570,13 @@ void gm_BeginPlayerTurn(void)
 						if (v >= 0x2ee00) {
 							v = 0x2ee00;
 						}
-					} else if (v >= 0xfa00) {
+					}
+					else if (v >= 0xfa00) {
 						v = 0xfa00;
 					}
 					*(int*) ((char*) obj + 0x39) = v;
-				} else if (c == 2) {
+				}
+				else if (c == 2) {
 					*(int*) ((char*) obj + 0x39) = leftw * 4 / n;
 					v = (*(int*) ((char*) obj + 0x39) < 0) ? 0 : *(int*) ((char*) obj + 0x39);
 					*(int*) ((char*) obj + 0x39) = v;
@@ -586,11 +584,13 @@ void gm_BeginPlayerTurn(void)
 						if (v >= 0x4e200) {
 							v = 0x4e200;
 						}
-					} else if (v >= 0x1f400) {
+					}
+					else if (v >= 0x1f400) {
 						v = 0x1f400;
 					}
 					*(int*) ((char*) obj + 0x39) = v;
-				} else if (c == 3) {
+				}
+				else if (c == 3) {
 					*(int*) ((char*) obj + 0x39) = leftw * 8 / n;
 					v = (*(int*) ((char*) obj + 0x39) < 0) ? 0 : *(int*) ((char*) obj + 0x39);
 					*(int*) ((char*) obj + 0x39) = v;
@@ -598,13 +598,13 @@ void gm_BeginPlayerTurn(void)
 						if (v >= 0x9c400) {
 							v = 0x9c400;
 						}
-					} else if (v >= 0x3e800) {
+					}
+					else if (v >= 0x3e800) {
 						v = 0x3e800;
 					}
 					*(int*) ((char*) obj + 0x39) = v;
 				}
-next2:
-				;
+			next2:;
 			} while ((obj = gm_FindNextFilteredEntity()) != 0);
 		}
 	}
@@ -623,14 +623,15 @@ next2:
 	cand = -1;
 	agebits = -1;
 	for (i = 0; i < 0x300; i++) {
+		cand = -1;
+		agebits = -1;
 #if defined(REBREW_GOLD)
 		cand = -1;
 		agebits = -1;
 #endif
-		if (*(char**) (SLOTPTR(i) + 0x184) != 0
-		    && he_GetEntityHomeTarget(SLOTPTR(i), &cand, &agebits, &left) != 0
-		    && (cand != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x2c)
-			|| agebits != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x30))) {
+		if (*(char**) (SLOTPTR(i) + 0x184) != 0 && he_GetEntityHomeTarget(SLOTPTR(i), &cand, &agebits, &left) != 0 &&
+			(cand != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x2c) ||
+			 agebits != *(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x30))) {
 			if (*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28) != -1) {
 				evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (SLOTPTR(i) + 0x184) + 0x28)));
 			}
@@ -646,8 +647,8 @@ next2:
 				}
 			}
 		}
-		if ((gm_ClientModeFlags & 8) && *(char**) (SLOTPTR(i) + 0x184) != 0
-		    && *(unsigned char*) (SLOTPTR(i) + 2) == 0x0d && *(int*) (SLOTPTR(i) + 0x17c) == 0) {
+		if ((gm_ClientModeFlags & 8) && *(char**) (SLOTPTR(i) + 0x184) != 0 &&
+			*(unsigned char*) (SLOTPTR(i) + 2) == 0x0d && *(int*) (SLOTPTR(i) + 0x17c) == 0) {
 			cm_RequestKillSpieler(*(int*) (SLOTPTR(i) + 4), 1);
 		}
 	}

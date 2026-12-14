@@ -447,18 +447,17 @@ char d3_BuildShadowGridMesh(
 				do {
 					hb = 0;
 					hb = rowPtr[x];
-					pos[1] = (float) hb + bias;
-					pos[1] = pos[1] * step[1] + biasY;
+					vertCur += 0x50;
 					pos[0] = curX;
 					pos[2] = curZ;
-					*(unsigned int*) (vertCur + 0x44) = color;
-					*(float**) (vertCur + 0x48) = pos;
+					pos[1] = ((float) hb + bias) * step[1] + biasY;
+					*(unsigned int*) (vertCur - 0xc) = color;
+					*(float**) (vertCur - 8) = pos;
 					pos += 6;
 					(*(int*) 0xfb9220)++;
 					outMesh[2]++;
 					curX += step[0];
 					x++;
-					vertCur += 0x50;
 				} while (x <= bounds[1]);
 			}
 			rowPtr += stride;

@@ -51,9 +51,9 @@ void he_TransportStadtStadt(char* transportEvent)
 	int l_saved;
 	int l_a;
 	int l_b;
-	float l_pos[3];
 	float l_c;
 	float l_v13[3];
+	float l_pos[3];
 	char l_text[1024];
 	char l_msg[1032];
 	unsigned short v1;
@@ -66,9 +66,7 @@ void he_TransportStadtStadt(char* transportEvent)
 		l_saved = d3_CurrentContextIndex;
 		d3_SelectSceneContext(0, 1);
 		v6 = he_PickRandomTransporterDummy(v5->f_61.p);
-		if (!v6) {
-			v6 = v5->f_61.p;
-		}
+		v6 = v6 ? v6 : v5->f_61.p;
 		d3_TransformPoint(v6, v6 + 0x4c, l_pos);
 		if (gm_IsWarehouse((unsigned char*) v4)) {
 			v6 = gm_QueryEntities(v3->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
@@ -80,9 +78,9 @@ void he_TransportStadtStadt(char* transportEvent)
 			v6 = gm_FindRecordById(((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
 		if (!v6) {
-			gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
+			goto L_query_fallback;
 		}
-		else {
+		{
 			v19 = *(int*) (v6 + 0x3b);
 			he_ApplyTransportSpeedModifiers(transportEvent, v6);
 			v7 = (int) d3sm_GetObjectSuperMap((char*) v19);
@@ -114,6 +112,10 @@ void he_TransportStadtStadt(char* transportEvent)
 					((HE_ACTION_RECORD*) transportEvent)->f_ac.s32
 				);
 			}
+		}
+	L_query_fallback:
+		if (!v6) {
+			gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
 		d3_SelectSceneContext(l_saved, 1);
 		((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 = v3->entity_id.s32;

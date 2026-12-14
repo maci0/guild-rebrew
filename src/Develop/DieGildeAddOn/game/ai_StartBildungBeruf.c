@@ -137,11 +137,11 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 			extra.values[loop] = 0xfc;
 		}
 		r = gm_CheckPrivilege(cands[loop], obj, frame);
-		if ((r & 2) != 0) {
-			bonus = -1.0f;
+		if ((r & 2) == 0) {
+			bonus = 0.0f;
 		}
 		else {
-			bonus = 0.0f;
+			bonus = -1.0f;
 		}
 		if ((unsigned char) obj[loop + 0x80] < 0x2a) {
 			costs[loop] = 1;
@@ -174,12 +174,12 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 	}
 	r = marks[idx2] + marks[idx1];
 	if (r == 0) {
-		action.msg.f2 = 0;
-		action.msg.f1 = 0;
 		action.msg.mode = 0xf;
-		extra.msg.f2 = 0;
-		extra.msg.f1 = 0;
+		action.msg.f1 = 0;
+		action.msg.f2 = 0;
 		extra.msg.mode = 0;
+		extra.msg.f1 = 0;
+		extra.msg.f2 = 0;
 		r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &action.msg, &extra.msg);
 		if (r != 0) {
 			for (loop = 0; loop < 6; loop++) {
@@ -192,7 +192,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		return r;
 	}
 	if (r != 0) {
-		if ((r == 2 ? (unsigned short) gm_RandomMod(r) : marks[idx2]) == 0) {
+		if ((r == 2 ? (short) gm_RandomMod(r) : marks[idx2]) == 0) {
 			idx1 = idx2;
 		}
 		if (obj[2] == 3) {

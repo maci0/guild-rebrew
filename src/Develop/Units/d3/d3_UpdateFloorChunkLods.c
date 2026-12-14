@@ -32,7 +32,8 @@ int d3_UpdateFloorChunkLods(void)
 	sum = 0.0f;
 	p = base + 0x130;
 	for (i = 0; i < 8; i++) {
-		for (j = 0; j < 8; j++) {
+		j = 0;
+		do {
 			q = ((F1) 0x00442b00)(base, p - 0x50, j, i);
 			al = ((F2) 0x0043a3a0)(q, p, p + 4);
 			p[0x12] = (char) al;
@@ -67,12 +68,14 @@ int d3_UpdateFloorChunkLods(void)
 				sum += *(float*) (p - 4);
 			}
 			p += 0x64;
-		}
+			j++;
+		} while (j < 8);
 	}
 	flag = 0;
 	p = base + 0x13e;
 	for (i = 0; i < 8; i++) {
-		for (j = 0; j < 8; j++) {
+		j = 0;
+		do {
 			if ((unsigned char) p[0] > 0) {
 				al = ((F3) 0x0043d030)(base, p - 0x5e, *(int*) &sum, count);
 				p[0] = (char) al;
@@ -99,8 +102,9 @@ int d3_UpdateFloorChunkLods(void)
 			if ((unsigned char) p[0] != (unsigned char) p[1]) {
 				flag = 1;
 			}
+			j++;
 			p += 0x64;
-		}
+		} while (j < 8);
 	}
 	return flag;
 }

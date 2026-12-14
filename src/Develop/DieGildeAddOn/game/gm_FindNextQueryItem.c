@@ -11,28 +11,34 @@ int* gm_FindNextQueryItem(void)
 {
 	register char hit;
 	char* p;
-	unsigned short v;
 	register int limit;
 	register unsigned char flag2;
 	register int count;
 
 	hit = 0;
-	if (!lpObjektePROT) {
-		return 0;
+	if (lpObjektePROT) {
+		goto haveprot;
 	}
+	return 0;
+haveprot:
 	p = (char*) gm_QueryCursor;
-	if (!p) {
-		return 0;
+	if (p) {
+		goto havecursor;
 	}
+	return 0;
+havecursor:
 	limit = g_773d8c;
 	flag2 = g_773d99;
-	count = g_868058;
 	if (gm_QueryActive) {
 		gm_QueryActive = 0;
 		if (flag2 && *(int*) (p + 0x14)) {
+			count = g_868058;
 			*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
 			count++;
 			g_868058 = count;
+		}
+		else {
+			count = g_868058;
 		}
 		if (*(unsigned short*) p) {
 			g_773d94 = 1;
@@ -55,9 +61,11 @@ int* gm_FindNextQueryItem(void)
 			}
 		}
 	}
-	if (g_773d94 >= limit) {
-		return 0;
+	if (g_773d94 < limit) {
+		goto havlimit;
 	}
+	return 0;
+havlimit:
 	if (!g_773d98) {
 		p = (char*) *(int*) (p + 0x3f);
 		gm_QueryCursor = (unsigned short*) p;
@@ -65,7 +73,8 @@ int* gm_FindNextQueryItem(void)
 			if (!flag2) {
 				return 0;
 			}
-			if (!g_868058) {
+			count = g_868058;
+			if (!count) {
 				return 0;
 			}
 			p = (char*) *(int*) ((count--) * 4 + 0x8f94fc);
@@ -79,16 +88,20 @@ int* gm_FindNextQueryItem(void)
 			goto match;
 		}
 		if (flag2 && *(int*) (p + 0x14)) {
+			count = g_868058;
 			*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
 			count++;
 			g_868058 = count;
 			goto match;
 		}
 	}
+	count = g_868058;
 match:
-	if (g_773d94 >= limit) {
-		return 0;
+	if (g_773d94 < limit) {
+		goto domatch;
 	}
+	return 0;
+domatch:
 	while (1) {
 	matchloop:
 		if (g_773d9a) {
@@ -107,11 +120,14 @@ match:
 			hit = 1;
 		}
 		if (g_699394 != 0xffff) {
-			v = gm_GetEntityType((short*) p);
-			p = (char*) gm_QueryCursor;
-			if (v != g_699394) {
+			if (gm_GetEntityType((short*) p) != g_699394) {
+				p = (char*) gm_QueryCursor;
 				goto fail;
 			}
+			limit = g_773d8c;
+			count = g_868058;
+			flag2 = g_773d99;
+			p = (char*) gm_QueryCursor;
 			hit = 1;
 		}
 		if (*(char*) &gm_QueryFilterState != -1) {
@@ -174,20 +190,17 @@ match:
 		}
 	checkhit:
 		if (hit) {
-			goto retp;
+			return (int*) p;
 		}
 		if (g_773d94 > limit) {
-			p = 0;
-			gm_QueryCursor = (unsigned short*) p;
-			goto retp;
+			gm_QueryCursor = 0;
+			return 0;
 		}
 		if ((unsigned int) p < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
 			goto matchloop;
 		}
-		p = 0;
-		gm_QueryCursor = (unsigned short*) p;
-	retp:
-		return (int*) p;
+		gm_QueryCursor = 0;
+		return 0;
 	}
 	return 0;
 }

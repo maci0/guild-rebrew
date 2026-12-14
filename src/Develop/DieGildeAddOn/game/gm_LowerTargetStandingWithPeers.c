@@ -27,8 +27,8 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 	int zeroFlag;
 	int remainingSecond;
 	int targetIndexSecond;
-	int remainingThird;
 	int targetIndexThird;
+	int remainingThird;
 	ENTITY_RECORD_VIEW* target;
 	int slotIdx;
 	int idxOrDelta;
@@ -68,9 +68,9 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 					break;
 				}
 			}
-			slotIdx = (slotIdx + 1) % 0x300;
 			remaining -= 1;
-		} while (remaining);
+			slotIdx = (slotIdx + 1) % 0x300;
+		} while (remaining != 0);
 		slotIdx = gm_RandomMod(0x300) & 0xffff;
 		remainingSecond = 0x300;
 		targetIndexSecond = target->entity_index;
@@ -99,8 +99,8 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 					break;
 				}
 			}
-			slotIdx = (slotIdx + 0xd) % 0x300;
 			remainingThird -= 1;
+			slotIdx = (slotIdx + 0xd) % 0x300;
 		} while (remainingThird != 0);
 		idxOrDelta *= -0x14;
 		cm_RequestCopyEntityData(target->entity_id, peers[0]->entity_id, idxOrDelta, 1);

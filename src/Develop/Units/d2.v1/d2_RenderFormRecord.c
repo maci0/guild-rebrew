@@ -34,13 +34,13 @@ int d2_RenderFormRecord(void)
 	if ((flags & 0x400) == 0 && (flags & 1) == 0 && *(unsigned char*) 0x5fe71c != 1 && *(int*) (rec + 0x270) < 2 &&
 		(flags & 0x1000) != 0) {
 		((void(__cdecl*)(int, int, int, int, int, int, int, int)) 0x4080c0)(
-			*(short*) (rec + 4),
-			*(short*) (rec + 6),
+			0,
+			0,
 			*(short*) (rec + 8),
 			*(short*) (rec + 0xa),
 			*(int*) (rec + 0x20),
-			0,
-			0,
+			*(short*) (rec + 4),
+			*(short*) (rec + 6),
 			surf
 		);
 	}
@@ -50,26 +50,27 @@ int d2_RenderFormRecord(void)
 			*(short*) (rec + 6),
 			*(short*) (rec + 8),
 			*(short*) (rec + 0xa),
+			surf,
 			0,
-			*(int*) (rec + 0x20),
 			0,
-			surf
+			*(int*) (rec + 0x20)
 		);
 	}
 	a = *(int*) (rec + 0x398) + *(short*) (rec + 4);
 	b = *(int*) (rec + 0x39c) + *(short*) (rec + 6);
-	c = *(short*) (rec + 8) - *(int*) (rec + 0x3a0) - *(int*) (rec + 0x398);
-	d = *(short*) (rec + 0xa) - *(int*) (rec + 0x3a4) - *(int*) (rec + 0x39c);
+	c = *(short*) (rec + 8) - *(int*) (rec + 0x398) - *(int*) (rec + 0x3a0);
+	d = *(short*) (rec + 0xa) - *(int*) (rec + 0x39c) - *(int*) (rec + 0x3a4);
 	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(int*) (rec + 0x270) == 2 && *(unsigned char*) 0x5fe71c != 1) {
 		if (*(int*) 0x9fe71c != 0 && surf == *(int*) 0x9fe720) {
 			((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
-			((void(__cdecl*)(int, int, int, int, float, float)) 0x44e410)(
+			((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
 				*(int*) 0x9fe71c,
 				a + c / 2,
 				b + d / 2,
 				0,
 				(float) c / (float) *(int*) (rec + 0x394),
-				(float) d / (float) *(int*) (rec + 0x394)
+				(float) d / (float) *(int*) (rec + 0x394),
+				*(int*) (*(int*) 0x9fe71c + 0x74)
 			);
 			((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
 		}
@@ -83,23 +84,24 @@ int d2_RenderFormRecord(void)
 				*(short*) (rec + 6),
 				*(short*) (rec + 8),
 				*(short*) (rec + 0xa),
+				surf,
 				0,
-				*(int*) (rec + 0x24),
 				0,
-				surf
+				*(int*) (rec + 0x24)
 			);
 		}
 	}
 	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(unsigned char*) 0x5fe71c == 1) {
 		if (*(int*) 0x9fe71c != 0 && surf == *(int*) 0x9fe720) {
 			((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
-			((void(__cdecl*)(int, int, int, int, float, float)) 0x44e410)(
+			((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
 				*(int*) 0x9fe71c,
 				a + c / 2,
 				b + d / 2,
 				0,
 				(float) c / (float) *(int*) (rec + 0x394),
-				(float) d / (float) *(int*) (rec + 0x394)
+				(float) d / (float) *(int*) (rec + 0x394),
+				*(int*) (*(int*) 0x9fe71c + 0x74)
 			);
 			((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
 		}
@@ -108,29 +110,30 @@ int d2_RenderFormRecord(void)
 			) 0x40baa0)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
 		}
 	}
-	tex = *(void**) (rec + 0x390);
-	if (tex != 0 && surf == *(int*) 0x9fe720) {
+	t = surf;
+	if (*(int*) (rec + 0x390) != 0 && t == *(int*) 0x9fe720) {
 		((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
-		((void(__cdecl*)(int, int, int, int, float, float)) 0x44e410)(
-			(int) tex,
+		((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
+			*(int*) (rec + 0x390),
 			a + c / 2,
 			b + d / 2,
 			0,
 			(float) c / (float) *(int*) (rec + 0x394),
-			(float) d / (float) *(int*) (rec + 0x394)
+			(float) d / (float) *(int*) (rec + 0x394),
+			*(int*) (*(int*) (rec + 0x390) + 0x74)
 		);
 		((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
 	}
 	if ((*(unsigned char*) (rec + 0xc) & 2) != 0) {
 		((void(__cdecl*)(int, int, int, int, int, int, int, int)) 0x408830)(
 			*(short*) (rec + 4),
-			*(short*) (rec + 6) - 1,
+			*(short*) (rec + 6),
 			*(short*) (rec + 8) - 1,
-			*(short*) (rec + 0xa),
+			*(short*) (rec + 0xa) - 1,
 			-1,
 			-1,
 			-1,
-			surf
+			t
 		);
 	}
 	if (*(int*) (rec + 0x388) != -1) {
@@ -140,8 +143,8 @@ int d2_RenderFormRecord(void)
 			h = 0;
 			if ((*(unsigned char*) (rec + 0xc) & 4) != 0) {
 				obj = (void*) ((int(__cdecl*)(int)) 0x46ef30)(*(int*) (rec + 0x278));
-				w = *(unsigned short*) ((char*) ((int(__cdecl*)(int, int)) 0x40b7b0)(obj, 4) + 0xa);
-				h = *(unsigned short*) ((char*) ((int(__cdecl*)(int, int)) 0x40b7b0)(obj, 6) + 6);
+				h = *(unsigned short*) ((char*) ((int(__cdecl*)(int, int)) 0x40b7b0)(obj, 4) + 0xa);
+				w = *(unsigned short*) ((char*) ((int(__cdecl*)(int, int)) 0x40b7b0)(obj, 6) + 6);
 			}
 			c = *(int*) 0x9fed60;
 			b = *(int*) 0x9fed64;
@@ -150,25 +153,25 @@ int d2_RenderFormRecord(void)
 			((void(__cdecl*)(int, int, int, int)) 0x40b780)(
 				*(short*) (rec + 4) + w,
 				*(short*) (rec + 6) + h,
-				*(short*) (rec + 8) - w,
-				*(short*) (rec + 0xa) - h
+				*(short*) (rec + 8) - w + *(short*) (rec + 4),
+				*(short*) (rec + 0xa) - h + *(short*) (rec + 6)
 			);
 			p = (int*) ((unsigned char*) 0xa03fb0 + *(int*) (rec + 0x388) * 84);
-			if (*(int*) (rec + 0x248) < 0) {
-				a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % *(short*) ((char*) p + 0x52) -
-					*(short*) ((char*) p + 0x52);
+			if (*(int*) (rec + 0x248) >= 0) {
+				a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % *(short*) ((char*) p + 0x52);
 			}
 			else {
-				a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % *(short*) ((char*) p + 0x52);
+				a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % *(short*) ((char*) p + 0x52) -
+					*(short*) ((char*) p + 0x52);
 			}
 			for (i = 0; (float) i < (float) (*(short*) (rec + 0xa) / *(short*) ((char*) p + 0x52)) + 1.5f; i++) {
 				for (j = 0; (float) j < (float) (*(short*) (rec + 8) / *(short*) ((char*) p + 0x50)) + 1.5f; j++) {
 					((void(__cdecl*)(int, int, int, int, int)) 0x40b330)(
 						*(short*) (rec + 4) + w + j * *(short*) ((char*) p + 0x50),
 						*(short*) (rec + 6) + h + i * *(short*) ((char*) p + 0x52),
-						0,
+						surf,
 						(int) tex,
-						surf
+						0
 					);
 				}
 			}
@@ -181,39 +184,44 @@ int d2_RenderFormRecord(void)
 		h = p[1];
 		((void(__cdecl*)(int, int, int, int, int)
 		) 0x408910)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
-		if (*(int*) (rec + 0x248) < 0) {
-			a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % w - w;
-		}
-		else {
+		if (*(int*) (rec + 0x248) >= 0) {
 			a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % w;
 		}
-		if (*(int*) (rec + 0x258) < 0) {
-			b = *(short*) (rec + 4) - *(int*) (rec + 0x258) % h - h;
-		}
 		else {
+			a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % w - w;
+		}
+		if (*(int*) (rec + 0x258) >= 0) {
 			b = *(short*) (rec + 4) - *(int*) (rec + 0x258) % h;
 		}
-		for (i = *(short*) (rec + 0xa) / w + 2; i > 0; i--) {
-			for (j = *(short*) (rec + 8) / h + 2; j > 0; j--) {
+		else {
+			b = *(short*) (rec + 4) - *(int*) (rec + 0x258) % h - h;
+		}
+		i = *(short*) (rec + 0xa) / w + 2;
+		j = *(short*) (rec + 8) / h + 2;
+		while (i > 0) {
+			t = j;
+			while (t > 0) {
 				((void(__cdecl*)(int, int, int, int, int, int, int, int)
-				) 0x4080c0)(b, a, b + h, a + w, 0, 0, p[2], surf);
+				) 0x4080c0)(b, a, b + h, a + w, 0, 0, *(int*) (*(int*) 0x6ed930 + 8), surf);
 				b += h;
+				t--;
 			}
 			a += w;
+			i--;
 		}
 		((void(__cdecl*)(int, int, int, int, int)) 0x408910)(0, 0, *(short*) 0xa03fb0, *(short*) 0xa03fb2, surf);
 	}
 	if (*(int*) (rec + 0x28) != 0) {
 		p = (int*) (*(int*) (rec + 0x28));
 		((void(__cdecl*)(int, int, int, int, int, int, int, int, int)) 0x407d90)(
+			0,
+			0,
+			*(int*) ((char*) p + 4),
+			*(int*) ((char*) p + 8),
+			(int) p,
 			*(short*) (rec + 4),
 			*(short*) (rec + 6),
-			*(short*) ((char*) p + 4),
-			*(short*) ((char*) p + 8),
-			0,
-			0,
-			p[1],
-			p[2],
+			surf,
 			1
 		);
 	}

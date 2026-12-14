@@ -143,7 +143,7 @@ int d2_ShowObjectTooltip(int itemId)
 		}
 		v = *(int*) (def + 0x22);
 		v2 = (unsigned char) *(char*) (p + 0x81);
-		io_AppendText((char*) (0x22), (int) ((double) v / ((double) v2 * 0.000992063492063492 + quality)));
+		io_AppendText((char*) (0x22), (int) ((double) (__int64) v / ((double) v2 * 0.000992063492063492 + quality)));
 	}
 	d2_SetForm(0, 4);
 	io_AppendText((char*) (0x25));
@@ -162,10 +162,10 @@ int d2_ShowObjectTooltip(int itemId)
 	d2_SetForm(0, 3);
 	io_AppendText((char*) (0x26));
 	slot = 0;
+	p = (char*) ADDR_699059;
 	for (i = 0; i < 0x309; i += 0x15) {
 		val = slot * 0x16 + 0x28;
 		for (n = 10; n != 0; n--) {
-			p = (char*) (ADDR_699059 + i + 0xa - n << 1);
 			if (*(unsigned short*) p == itemId && itemId != 0x1cd) {
 				v2 = (unsigned char) *(char*) (ADDR_699058 + i);
 				d2_AddWindowImage(6, val, v2 + 0x427, d2_CurrentWindowId, -2);
@@ -174,6 +174,7 @@ int d2_ShowObjectTooltip(int itemId)
 				slot++;
 				val += 0x16;
 			}
+			p += 2;
 		}
 	}
 	i = 0;
@@ -214,16 +215,13 @@ int d2_ShowObjectTooltip(int itemId)
 			}
 		}
 	}
-	n = slot;
-	if (i > 0) {
-		n = slot + i;
-		val = slot * 0x16 + 0x28;
-		for (count = 0; count < i; count++) {
-			item = arr[count];
-			d2_AddWindowImage(6, val, item + 0x427, d2_CurrentWindowId, -2);
-			io_AppendText((char*) ((int) s_6a9a28), item * 0xe + 0x48e);
-			val += 0x16;
-		}
+	n = slot + i;
+	val = slot * 0x16 + 0x28;
+	for (count = 0; count < i; count++) {
+		item = arr[count];
+		d2_AddWindowImage(6, val, item + 0x427, d2_CurrentWindowId, -2);
+		io_AppendText((char*) ((int) s_6a9a28), item * 0xe + 0x48e);
+		val += 0x16;
 	}
 	if (itemId != 0x1c1 && itemId != 0x1c2 && itemId != 0x1c3 && itemId != 0x1c7 && itemId != 0x1c4 &&
 		itemId != 0x1c5 && itemId != 0x1c6 && itemId != 0x2af && itemId != 0x2b0) {

@@ -100,26 +100,7 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	if (vfs_fwrite(gm_GameTime, 0xe, 1, outputStream) <= 0) {
 		goto fail;
 	}
-	if (gm_LocalPlayerSlot == 0xffff) {
-		/* Native prologue initializes all four default bytes. */
-		if (vfs_fwrite(hdr, 0x10, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(&b1, 1, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(&b3, 1, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(&b0, 1, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(zq, 4, 1, outputStream) <= 0) {
-			return 0;
-		}
-		s = &b2;
-	}
-	else {
+	if (gm_LocalPlayerSlot != 0xffff) {
 		n = gm_LocalPlayerSlot;
 		p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[n];
 		if (vfs_fwrite(
@@ -166,6 +147,24 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 		}
 		s = &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].gender;
 	}
+	else {
+		if (vfs_fwrite(hdr, 0x10, 1, outputStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&b1, 1, 1, outputStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&b3, 1, 1, outputStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&b0, 1, 1, outputStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(zq, 4, 1, outputStream) <= 0) {
+			return 0;
+		}
+		s = &b2;
+	}
 	if (vfs_fwrite(s, 1, 1, outputStream) <= 0) {
 	fail:
 		return 0;
@@ -191,7 +190,7 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	}
 	vfs_fwrite(&v22, 4, 1, outputStream);
 	p = g_7f3ac4;
-	while (p < g_7f3ac4 + 0x40) {
+	while ((int) p < (int) (g_7f3ac4 + 0x40)) {
 		vfs_fwrite(p, 4, 1, outputStream);
 		p += 8;
 	}

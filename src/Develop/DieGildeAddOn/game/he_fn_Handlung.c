@@ -32,8 +32,8 @@ HE_ACTION* he_fn_Handlung(void)
 	if (0) {
 	}
 	e = he_HandlungSearchCursor;
-	if (((!((he_LastEventSlot) >= 0x400)) && (!(he_LastEventSlot < 0)))) {
-		base = &he_ActionSlots[he_LastEventSlot];
+	if (((he_LastEventSlot) >= 0) && ((he_LastEventSlot) < 0x400)) {
+		base = (HE_ACTION*) ((char*) he_ActionSlots + (he_LastEventSlot) * sizeof(HE_ACTION));
 	}
 	else {
 		ReportClientMessage((const char*) str_he_fn_Handlung_invalid_Handlungen_LAST);

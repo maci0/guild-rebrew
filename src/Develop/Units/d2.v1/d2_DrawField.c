@@ -353,7 +353,7 @@ void d2_DrawField(int idx, int surf)
 			f->w = g0->w + f->digits * 14 + g2->w;
 			((D2_CONTROL_TL*) e)->width = f->w;
 			((D2_CONTROL_TL*) e)->x = f->x;
-			v = ((D2_CONTROL_TL*) e)->width - g0->w - g1->w;
+			v = ((D2_CONTROL_TL*) e)->width - g0->w - g2->w;
 			d2_DrawSpriteFromSet(f->x, ((D2_CONTROL_TL*) e)->y, surf, font, 0);
 			d2_DrawSpriteFromSet(
 				((D2_CONTROL_TL*) e)->width - g1->w + ((D2_CONTROL_TL*) e)->x,
@@ -362,7 +362,7 @@ void d2_DrawField(int idx, int surf)
 				font,
 				1
 			);
-			w0 = ((D2_CONTROL_TL*) e)->x + g0->w;
+			w0 = g0->w + ((D2_CONTROL_TL*) e)->x;
 			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, d2_ClipBottom);
 			i = 0;
 			if (0.0 < (double) (v / g2->w) + 0.5) {
@@ -401,17 +401,17 @@ void d2_DrawField(int idx, int surf)
 			}
 			if (((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real != flt_0_0) {
 				e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
+				v = d2_ClipBottom;
 				y =
-					((*(double*) ADDR_6629C8 - ((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real) *
-						 ((D2_CONTROL_TL*) d2_Controls)[f->ent].height +
+					((*(double*) ADDR_6629C8 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height +
 					 f->y);
-				if (y > d2_ClipBottom) {
-					y = d2_ClipBottom;
+				if (y > v) {
+					y = v;
 				}
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
 				d2_DrawDimmedSpriteFrame(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
-				if (d2_CurrentElementId != ((D2_CONTROL_TL*) d2_Controls)[f->ent].value_000) {
+				if (d2_CurrentElementId != ((D2_CONTROL_TL*) e)->value_000) {
 					width =
 						(((((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real > *(double*) ADDR_6629C8)
 							  ? *(double*) ADDR_6629C8

@@ -15,6 +15,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	float* vertex;
 	unsigned char flag;
 	int i;
+	int size;
 
 	flag = *(unsigned char*) 0xfe798c;
 	*(unsigned char*) 0x63342d = 0;
@@ -40,18 +41,20 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x18d, (char*) 0x5f9840);
 		}
-		memset(desc, 0, 124);
+		size = 124;
+		memset(desc, 0, size);
+		size = 32;
+		desc[26] = *(unsigned int*) 0xfe7608 | 0x20000;
 		desc[0] = 124;
 		desc[1] = 0x1007;
-		desc[2] = *(unsigned int*) 0x1463594;
-		desc[3] = *(unsigned int*) 0x1463598;
-		desc[26] = *(unsigned int*) 0xfe7608 | 0x20000;
-		memcpy(desc + 18, (void*) 0xfe7628, 32);
+		desc[2] = d3_ScreenHeight;
+		desc[3] = d3_ScreenWidth;
+		memcpy(desc + 18, (void*) 0xfe7628, size);
 		object = *(void**) 0x631204;
 		d3d_LastResult =
 			((int(__stdcall*)(void*, void*, void**, void*))(*(void***) object)[6])(object, desc, (void**) 0x633420, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x195, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &d3d_ZBuffer, NULL)");
+			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x195, (char*) 0x5f97fc);
 			if (d3d_LastResult != 0) {
 				return 0;
 			}
@@ -100,7 +103,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		}
 	}
 	vertex = (float*) 0xfe7a24;
-	for (i = 0; vertex < (float*) 0xfe7a84; ++i) {
+	for (i = 0; (int) vertex < (int) (float*) 0xfe7a84; ++i) {
 		vertex[-1] = (float) i;
 		vertex[0] = (float) i;
 		vertex[1] = 0.0f;

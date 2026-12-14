@@ -99,18 +99,19 @@ void he_RunTitleGrantEvent(char* obj)
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
 				io_AppendText((char*) (0x429f), name);
 			}
-			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
+			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] != 2) {
 				io_AppendText(
-					(char*) (0x1618),
+					(char*) (0x1617),
 					&gm_CityDisplayNames[gm_ActiveTownIndex * 0x2f4],
 					name,
 					p->entity_index,
-					(p->gender == 0) ? 0x116 : 0x120
+					(p->gender == 0) ? (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x114)
+									 : (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x11e)
 				);
 			}
 			else {
 				io_AppendText(
-					(char*) (0x1617),
+					(char*) (0x1618),
 					&gm_CityDisplayNames[gm_ActiveTownIndex * 0x2f4],
 					name,
 					p->entity_index,

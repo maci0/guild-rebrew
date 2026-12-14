@@ -71,14 +71,19 @@ int d3_PanCameraFromInput(void)
 	if (d3_ActiveCameraAnimation != 0 || d3_CameraAnimating != 0) {
 		return 0;
 	}
-	f = *(int*) ADDR_774750 == 0 ? 1.0f : (double) (unsigned int) (gm_GameTicks - *(int*) ADDR_774750) * 0.4;
+	if (*(int*) ADDR_774750 == 0) {
+		f = 1.0f;
+	}
+	else {
+		f = (double) (unsigned int) (gm_GameTicks - *(int*) ADDR_774750) * 0.4;
+	}
 	if (!(f < 4.0)) {
 		f = 4.0;
 	}
-	step = (f * 5.0);
 	pos = io_ActiveCursorX;
 	*(int*) ADDR_774750 = gm_GameTicks;
 	typ = io_ActiveCursorY;
+	step = (f * 5.0);
 	if ((typ == d2_MouseTopBoundary && pos < io_MouseLeftBound + 0x40) ||
 		(typ < d2_MouseTopBoundary + 0x40 && pos == io_MouseLeftBound)) {
 		if (*(float*) ADDR_77474C == 0.0f) {
@@ -187,7 +192,8 @@ int d3_PanCameraFromInput(void)
 		skipx = 1;
 		d2_CursorStateId = 2;
 	}
-	if (0.0f < *(float*) ADDR_774744) {
+xdamp:
+	if (*(float*) ADDR_774744 > 0.0f) {
 		*(float*) ADDR_774744 = *(float*) ADDR_774744 - step;
 		if (*(float*) ADDR_774744 < 0.0f) {
 			*(float*) ADDR_774744 = 0.0f;
@@ -202,7 +208,6 @@ int d3_PanCameraFromInput(void)
 	if (skipx) {
 		goto done;
 	}
-xdamp:
 	if (*(float*) ADDR_77474C > 0.0f) {
 		*(float*) ADDR_77474C = *(float*) ADDR_77474C - step;
 		if (*(float*) ADDR_77474C < 0.0f) {
@@ -228,9 +233,10 @@ done:
 	else if (d2_VisitedBuilding != 0) {
 		f = f * 0.25;
 	}
-	step = (d3_CameraHeightFraction * 1.5 + 0.6) * (*(float*) PAN_6A2570 * f);
+	step = (d3_CameraHeightFraction * 1.5 + 0.6) * *(float*) PAN_6A2570 * f;
 	D3DXMatrixTranspose(mat, (float*) ((char*) d3_ActiveCamera + 0x18c));
 	d[0] = *(float*) ADDR_774744 * step * 1.1;
+	q[1] = 0.0f;
 	d[1] = *(float*) ADDR_77474C * step * 1.1;
 	q[0] = d3_UnitAxisVectors[0] * mat[0] + d3_UnitAxisVectors[1] * mat[4] + d3_UnitAxisVectors[2] * mat[8];
 	q[2] = d3_UnitAxisVectors[0] * mat[2] + d3_UnitAxisVectors[1] * mat[6] + d3_UnitAxisVectors[2] * mat[10];

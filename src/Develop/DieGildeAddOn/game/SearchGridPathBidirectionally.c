@@ -54,15 +54,15 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	int i;
 	int node;
 	int goal;
-	unsigned short mark;
+	int mark;
 	double d;
 	float* ct;
 	unsigned short idx;
 	unsigned short result;
 
 	shift = 0;
-	ch_PathGridMask = grid->width - 1;
 	ch_PathGridShift = shift;
+	ch_PathGridMask = grid->width - 1;
 	t = grid->width >> 1;
 	if (t != 0) {
 		do {
@@ -80,9 +80,10 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	ch_PathNeighborRowOffsets[6] = grid->width;
 	ch_PathNeighborRowOffsets[7] = grid->width;
 	ch_PathSearchSteps = 0;
+	t = goal_y << shift;
 	node = (y << shift) + x;
 	fail = 0xffff;
-	ch_PathTargetNode = (unsigned short) ((goal_y << shift) + goal_x);
+	ch_PathTargetNode = (unsigned short) (t + goal_x);
 	ch_PathStartNode = (unsigned short) node;
 	++ch_PathSearchMark;
 	mark = ch_PathSearchMark;
@@ -91,9 +92,9 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	grid->nodes[node & fail].h = 0;
 	grid->nodes[node & fail].f = grid->nodes[node & fail].h + grid->nodes[node & fail].g;
 	grid->nodes[node & fail].flags = 5;
-	grid->nodes[node & fail].f16 = fail;
-	grid->nodes[node & fail].f18 = fail;
-	grid->nodes[node & fail].parent = fail;
+	grid->nodes[node & fail].f16 = (unsigned short) fail;
+	grid->nodes[node & fail].f18 = (unsigned short) fail;
+	grid->nodes[node & fail].parent = (unsigned short) fail;
 	result = ch_PathStartNode;
 	if (ch_PathStartNode == ch_PathTargetNode) {
 		goto done;
@@ -104,23 +105,23 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	grid->nodes[goal & fail].h = 0;
 	grid->nodes[goal & fail].f = grid->nodes[goal & fail].h + grid->nodes[goal & fail].g;
 	grid->nodes[goal & fail].flags = 9;
-	grid->nodes[goal & fail].f16 = fail;
-	grid->nodes[goal & fail].f18 = fail;
-	grid->nodes[goal & fail].parent = fail;
+	grid->nodes[goal & fail].f16 = (unsigned short) fail;
+	grid->nodes[goal & fail].f18 = (unsigned short) fail;
+	grid->nodes[goal & fail].parent = (unsigned short) fail;
 	d = g_678db8[kind];
 	t = kind + kind * 2;
 	g_14cbc6c = (float) d;
 	d = g_678dd0[kind];
 	t = t + t * 4;
 	g_14cbc78 = (float) d;
-	ct = (float*) ((char*) ch_PathTerrainCostMatrix + t * 4);
+	ct = ch_PathTerrainCostMatrix[t];
 	ch_PathCostTable = ct;
 	idx = grid->nodes[goal & fail].type;
-	if (ct[idx] < 0.0) {
+	if (ct[idx] < 0.0f) {
 		return fail;
 	}
 	idx = grid->nodes[node & fail].type;
-	if (ct[idx] < 0.0) {
+	if (ct[idx] < 0.0f) {
 		return fail;
 	}
 	ch_PathHeuristicScale = 0;
@@ -133,12 +134,13 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	ch_PathGoalNode = ch_PathTargetNode;
 	ch_PathForwardFlag = 4;
 	ch_PathReverseFlag = 8;
-	node = ExpandPathNode(grid, node);
-	if (node == fail) {
+	idx = ExpandPathNode(grid, (unsigned short) node);
+	node = idx;
+	if ((unsigned short) node == (unsigned short) fail) {
 		return fail;
 	}
 	while (1) {
-		if (node == ch_PathTargetNode) {
+		if ((unsigned short) node == ch_PathTargetNode) {
 			ReversePathLinks(grid, node);
 			return ch_PathStartNode;
 		}
@@ -150,25 +152,27 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 		ch_PathGoalNode = ch_PathStartNode;
 		ch_PathForwardFlag = 8;
 		ch_PathReverseFlag = 4;
-		goal = ExpandPathNode(grid, goal);
-		if (goal == fail) {
+		idx = ExpandPathNode(grid, (unsigned short) goal);
+		goal = idx;
+		if ((unsigned short) goal == (unsigned short) fail) {
 			return fail;
 		}
-		if (goal == ch_PathStartNode) {
+		if ((unsigned short) goal == ch_PathStartNode) {
 			return goal;
 		}
 		if ((grid->nodes[goal & fail].flags & 0xc) == 0xc) {
 			ReversePathLinks(grid, ch_PathMeetNode);
-			grid->nodes[ch_PathMeetNode].parent = (unsigned short) goal;
+			grid->nodes[ch_PathMeetNode].parent = idx;
 			return ch_PathStartNode;
 		}
 		result = ch_PathTargetNode;
 		++ch_PathSearchSteps;
-		ch_PathGoalNode = (unsigned short) result;
+		ch_PathGoalNode = result;
 		ch_PathForwardFlag = 4;
 		ch_PathReverseFlag = 8;
-		node = ExpandPathNode(grid, node);
-		if (node == fail) {
+		idx = ExpandPathNode(grid, (unsigned short) node);
+		node = idx;
+		if ((unsigned short) node == (unsigned short) fail) {
 			return fail;
 		}
 	}

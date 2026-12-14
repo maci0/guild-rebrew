@@ -25,8 +25,8 @@ unsigned int d2_UpdateActiveItemSlots(void)
 {
 	int container;
 	volatile unsigned int result;
-	volatile int* slot;
-	volatile int* button;
+	int* slot;
+	int* button;
 	int handle;
 	int used;
 	OBJECT_INSTANCE* match;
@@ -40,13 +40,14 @@ unsigned int d2_UpdateActiveItemSlots(void)
 	if (container == zero) {
 		return zero;
 	}
-	slot = (volatile int*) ADDR_776C64;
-	while ((int) ADDR_776C94 > (int) slot) {
+	slot = (int*) ADDR_776C64;
+	while ((int) slot < (int) ADDR_776C94) {
 		match = (OBJECT_INSTANCE*) *slot;
 		if (match != (OBJECT_INSTANCE*) zero) {
 			if (gm_QueryEntities(*(int*) (container + 0x178), 1, zero, (int) *(unsigned short*) match) == zero) {
+				handle = slot[-1];
 				*slot = zero;
-				d2_DestroyElement(slot[-1]);
+				d2_DestroyElement(handle);
 				slot[-1] = -1;
 			}
 			else {
@@ -84,19 +85,16 @@ unsigned int d2_UpdateActiveItemSlots(void)
 	if (match != (OBJECT_INSTANCE*) zero) {
 		do {
 			if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[match->type.u16].kind) != 9) {
-				i = 0;
-				while (i <= 5) {
+				for (i = 0; i < 6; i++) {
 					if (*(int*) (i * 8 + ADDR_776C64) == (int) match) {
 						break;
 					}
-					i++;
 				}
 				if (i >= 6) {
-					i = 0;
-					while (i < 6) {
+					for (i = 0; i < 6; i++) {
 						if (*(int*) (i * 8 + ADDR_776C64) == zero) {
-							slot = (int*) (i * 8 + ADDR_776C64);
-							button = (int*) (i * 8 + ADDR_776C60);
+							slot = (int*) (ADDR_776C64 + i * 8);
+							button = (int*) (ADDR_776C60 + i * 8);
 							*slot = (int) match;
 							handle = d2_AddWindowField(
 								(i % 3) * 0x38 + 0x15,
@@ -116,8 +114,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 								(unsigned int) d2_ObjektNameTable[*(unsigned short*) *slot * 2],
 								*(unsigned int*) (*slot + 0xe)
 							);
-							type_id = (int) *(unsigned short*) *slot;
-							used = gm_LookupSpecialObject(type_id);
+							used = gm_LookupSpecialObject((int) *(unsigned short*) *slot);
 							if (used != 0) {
 								if (((OBJECT_INSTANCE*) *slot)->f_21.s32 != zero) {
 									d2_SetElementEnabled(*button, zero);

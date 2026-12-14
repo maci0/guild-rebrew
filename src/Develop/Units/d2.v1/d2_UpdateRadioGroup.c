@@ -173,31 +173,40 @@ void d2_UpdateRadioGroup(int groupIndex)
 	key = io_LastKeyScancode;
 	if (key == (char) 0xc8 || (io_MouseWheelDown && d2_HoverWheelWindow == -1)) {
 		sel--;
-		alt = io_MouseWheelDown;
+		*(int*) RADIO_MOUSE_STATE = 0;
+		*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
+		*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
+		if (sel < 0) {
+			sel = count - 1;
+		}
+		sel %= count;
+		if (io_MouseWheelDown) {
+			id = g_102cbc4[groupIndex].ids[sel];
+			alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
+			io_SetMouseCursorPos(
+				(((D2_CONTROL_TL*) alt)->width * 0.5 + ((D2_CONTROL_TL*) alt)->x),
+				(((D2_CONTROL_TL*) alt)->height * 0.5 + ((D2_CONTROL_TL*) alt)->y)
+			);
+		}
 	}
 	else if (key == (char) 0xd0 || (io_MouseWheelUp && d2_HoverWheelWindow == -1)) {
 		sel++;
-		alt = io_MouseWheelUp;
+		*(int*) RADIO_MOUSE_STATE = 0;
+		*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
+		*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
+		if (sel < 0) {
+			sel = count - 1;
+		}
+		sel %= count;
+		if (io_MouseWheelUp) {
+			id = g_102cbc4[groupIndex].ids[sel];
+			alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
+			io_SetMouseCursorPos(
+				(((D2_CONTROL_TL*) alt)->width * 0.5 + ((D2_CONTROL_TL*) alt)->x),
+				(((D2_CONTROL_TL*) alt)->height * 0.5 + ((D2_CONTROL_TL*) alt)->y)
+			);
+		}
 	}
-	else {
-		goto skip;
-	}
-	*(int*) RADIO_MOUSE_STATE = 0;
-	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
-	*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
-	if (sel < 0) {
-		sel = count - 1;
-	}
-	sel %= count;
-	if (alt) {
-		id = g_102cbc4[groupIndex].ids[sel];
-		alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
-		io_SetMouseCursorPos(
-			(((D2_CONTROL_TL*) alt)->width * 0.5 + ((D2_CONTROL_TL*) alt)->x),
-			(((D2_CONTROL_TL*) alt)->height * 0.5 + ((D2_CONTROL_TL*) alt)->y)
-		);
-	}
-skip:
 	if (sel != -1) {
 		if (sel < 0) {
 			sel = g_102cbc4[groupIndex].count - 1;

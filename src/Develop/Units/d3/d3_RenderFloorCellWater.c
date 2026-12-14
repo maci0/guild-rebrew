@@ -115,10 +115,9 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	v[1] = *(float*) ADDR_1042164;
 	v[2] = *(float*) ADDR_1042168;
 	d3_NormalizeVector(v);
-	d = 0.5f - (float) fabs(v[2] * *(float*) ADDR_662D48 + v[1] * *(float*) ADDR_662D44 + v[0] * *(float*) ADDR_662D40);
-	mask = *(int*) (m + 0xc);
-	bmp = *(char**) (m + 0x18);
 	stride = *(int*) m;
+	bmp = *(char**) (m + 0x18);
+	mask = *(int*) (m + 0xc);
 	d = 0.5f - (float) fabs(*(float*) ADDR_662D48 * v[2] + *(float*) ADDR_662D44 * v[1] + *(float*) ADDR_662D40 * v[0]);
 	((IDev*) c->f_1a4)->v->Lock(c->f_1a4, 0, 0, (void**) &o, 0x2000);
 	map = c->f_1b8;
@@ -220,10 +219,14 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 			;
 	}
 	((IDev*) c->f_1a4)->v->Unlock(c->f_1a4);
-	*(int*) ADDR_10432A8 = *(int*) ADDR_10432A8 + c->f_1b0;
-	*(int*) ADDR_1042A08 = *(int*) ADDR_1042A08 + c->f_1b0;
-	*(int*) ADDR_1042A04 = *(int*) ADDR_1042A04 + c->f_1ac;
-	*(int*) ADDR_1052BAC = *(int*) ADDR_1052BAC + c->f_1ac;
+	row = *(int*) ADDR_10432A8 + c->f_1b0;
+	idx = *(int*) ADDR_1042A08 + c->f_1b0;
+	a = *(int*) ADDR_1042A04 + c->f_1ac;
+	rowbase = *(int*) ADDR_1052BAC + c->f_1ac;
+	*(int*) ADDR_10432A8 = row;
+	*(int*) ADDR_1042A08 = idx;
+	*(int*) ADDR_1042A04 = a;
+	*(int*) ADDR_1052BAC = rowbase;
 	((IDev*) *(void**) ADDR_6B5DE0)->v->f_130(*(void**) ADDR_6B5DE0, 0x142);
 	((IDev*) *(void**) ADDR_6B5DE0)->v->f_14c(*(void**) ADDR_6B5DE0, 0, c->f_1a4, 0x18);
 	((IDev*) *(void**) ADDR_6B5DE0)->v->f_154(*(void**) ADDR_6B5DE0, c->f_1a0, 0);
