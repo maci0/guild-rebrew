@@ -12,5 +12,5 @@ void cm_SendSetGebBesitzer(int gebId, int eigentuemerId, int besitzerId)
 	*(int*) (buf + 0x10) = gebId;
 	*(int*) (buf + 0x14) = eigentuemerId;
 	*(int*) (buf + 0x18) = besitzerId;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

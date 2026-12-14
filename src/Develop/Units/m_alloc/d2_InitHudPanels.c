@@ -36,13 +36,11 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_HudClockRectSlot;
-extern int d2_HudTopBarWindowId;
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
 extern int d2_HudRightBarSurface;
 extern int d2_HudBottomRightSurface;
 extern int d2_HudTopBarSurface;
-extern unsigned char main_ResolutionIndex;
 extern int d2_HudTopBarXOffsets[];
 extern int d2_GroundplanElements[15];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -58,7 +56,6 @@ void d2_DrawShapeToArgbSurface(int, int, char*, Surface*);
 void d2_UnlockSurface(Surface*);
 int d2_CreateTiledSurface(int, int, int, int, Surface*, int);
 void d2_ReleaseSurface(Surface*);
-void m_FreeTracked(char*);
 void d2_ClearSurface(Surface*);
 int d2_CreateElement(int, int, int);
 void d2_SetSlotVisibility(int, int);

@@ -1,6 +1,6 @@
 /* ch_AllocMap: e=m_alloc(0x14, 0x5f1a48); *(int*)(e+0x10)=a; return e. */
 
-void* m_alloc(int, void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00407690 */

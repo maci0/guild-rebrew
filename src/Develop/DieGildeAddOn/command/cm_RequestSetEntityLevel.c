@@ -1,4 +1,4 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLD 0x004c59b0 */
 /* ADDRESS: GOLDTL 0x004c6470 */
@@ -10,5 +10,5 @@ void cm_RequestSetEntityLevel(int entityId, char level)
 	buf[0] = 0x48;
 	*(int*) (buf + 0x10) = entityId;
 	buf[0x14] = level;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

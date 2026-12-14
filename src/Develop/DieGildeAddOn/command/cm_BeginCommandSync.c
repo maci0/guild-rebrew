@@ -1,4 +1,5 @@
-extern unsigned int cm_CommandTick;
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+
 unsigned int cm_CommandSyncStart;
 
 /* ADDRESS: GOLD 0x004c3b30 */

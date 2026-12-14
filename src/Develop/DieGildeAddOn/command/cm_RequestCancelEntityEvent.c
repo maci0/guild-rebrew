@@ -1,4 +1,4 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLD 0x004c5b90 */
 /* ADDRESS: GOLDTL 0x004c6650 */
@@ -9,5 +9,5 @@ void cm_RequestCancelEntityEvent(int entity_id)
 
 	buf[0] = 0x4d;
 	*(int*) (buf + 0x10) = entity_id;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }
