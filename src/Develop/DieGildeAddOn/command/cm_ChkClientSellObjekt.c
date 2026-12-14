@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 int cm_ResolveSpecialEntityId(char*, int);
 int gm_ResolveEntityById(int*, char**, int*, int);
@@ -23,16 +23,18 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	char* record;
 
 	if (request->f_14 != -1) {
-		id = cm_ResolveSpecialEntityId((char *) request, request->f_14);
+		id = cm_ResolveSpecialEntityId((char*) request, request->f_14);
 		request->f_14 = id;
 		if (gm_ResolveEntityById(&v13, &record, &v12, id) == 0) {
 			return 1;
 		}
 		if (v13 != 0) {
 			p = (char*) v13 + 0x5d;
-		} else if (record != 0) {
+		}
+		else if (record != 0) {
 			p = record + 0x14;
-		} else {
+		}
+		else {
 			p = (char*) v12 + 0x178;
 		}
 		obj = gm_QueryEntities(*(int*) p, 1, 0, request->f_18);
@@ -44,7 +46,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 		}
 	}
 	if (request->f_10 != -1) {
-		id = cm_ResolveSpecialEntityId((char *) request, request->f_10);
+		id = cm_ResolveSpecialEntityId((char*) request, request->f_10);
 		request->f_10 = id;
 		if (gm_ResolveEntityById(&v14, &record, &v12, id) == 0) {
 			return 1;
@@ -52,27 +54,27 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 		if (v14 != 0) {
 			if (((BUILDING_RECORD*) v14)->slot_index.u16 != 0xffff) {
 				obj = ((BUILDING_RECORD*) v14)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable;
-			} else {
+			}
+			else {
 				obj = 0;
 			}
-		} else if (record != 0) {
+		}
+		else if (record != 0) {
 			type = ((OBJECT_INSTANCE*) record)->type.u16;
 			if ((type == 0x2a || type == 0x116 || type == 0x1dd) &&
-			    gm_eval_SlotVoll(record, request->f_18, request->f_1f) <
-				    request->f_1f) {
+				gm_eval_SlotVoll(record, request->f_18, request->f_1f) < request->f_1f) {
 				return 1;
 			}
-			obj = (int) gm_ResolveParentEntity((short*)record);
-		} else {
-			if (gm_CheckInventoryCapacity(v12, request->f_18, request->f_1f) <
-			    request->f_1f) {
+			obj = (int) gm_ResolveParentEntity((short*) record);
+		}
+		else {
+			if (gm_CheckInventoryCapacity(v12, request->f_18, request->f_1f) < request->f_1f) {
 				return 1;
 			}
 			obj = v12;
 		}
 		if (request->f_23 != 0 && obj != 0) {
-			if (gm_QueryEntitySum(*(int*) (obj + 0x178), request->f_1e.c) <
-			    request->f_1f * request->f_23) {
+			if (gm_QueryEntitySum(*(int*) (obj + 0x178), request->f_1e.c) < request->f_1f * request->f_23) {
 				return 1;
 			}
 		}

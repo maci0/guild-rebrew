@@ -1,10 +1,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma pack(push, 1)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int b;
 	int c;
