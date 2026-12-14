@@ -2,15 +2,15 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/DieGildeAddOn/auxillary/plant.h"
+#include "Develop/Units/Error/error_message.h"
 extern char s_681608[];
 extern char s_68162c[];
 extern char s_6815c0[];
 extern char s_6815c8[];
 extern char s_7e1ae0[];
 
-extern void* plt_FindPlantInfo(int);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
-extern void ReportClientMessage(char*);
 extern void d3_SetNodePosition(void*, float*);
 
 

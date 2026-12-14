@@ -8,5 +8,6 @@ typedef struct BK_BOX {
 } BK_BOX;
 
 extern BK_BOX* g_aux_entity_buffer;
+extern int g_aux_entity_count;
 
 #endif

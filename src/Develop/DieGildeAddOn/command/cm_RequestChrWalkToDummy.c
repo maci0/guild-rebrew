@@ -1,6 +1,5 @@
 #include <string.h>
-
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b34d0 */
 void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text)
@@ -12,5 +11,5 @@ void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text)
 	*(int*) (buf + 0x14) = gebId;
 	*(int*) (buf + 0x18) = objId;
 	strcpy(buf + 0x1c, text);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

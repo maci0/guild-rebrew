@@ -1,8 +1,6 @@
 #include "../../Units/Error/error.h"
-int plt_FindCoveringPlant(char* base, int x, int y);
 #include "plant.h"
 #include "bk_box.h"
-extern int g_aux_entity_count;
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
  * plt_FindPlantInfo.  A struct object 8-aligns this TU's .data, which the
  * reference shows (four zero bytes at 0x1002d874). */
@@ -22,8 +20,6 @@ PLANT_INFO plt_PlantInfo[4] = {
 	{ 0, "", 0, 1, 0 },
 };
 
-
-extern int g_dynamic_count;
 
 /* Finds a record in a linked table by matching type fields.
  * Iterates from base pointer, comparing type1/type2 bytes.

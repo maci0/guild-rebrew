@@ -1,7 +1,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-int cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLD 0x004c4920 */
 /* ADDRESS: GOLDTL 0x004c5290 */
@@ -14,5 +14,5 @@ void cm_RequestMoveObjekt(int srcObjId, int dstObjId, int count)
 	*(int*) (buf + 0x10) = srcObjId;
 	*(int*) (buf + 0x14) = dstObjId;
 	*(int*) (buf + 0x18) = count;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

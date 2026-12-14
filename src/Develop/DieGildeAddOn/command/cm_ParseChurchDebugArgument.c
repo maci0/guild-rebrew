@@ -1,19 +1,10 @@
 #include <string.h>
-
-
-/* SIZE 0xe */
-
-/* SIZE 0x21c */
+#include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern pos14_7f4c00 gm_GameTime;
-extern char* gm_CityEntity;
-
-
-int atoi(char*);
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 void cm_SendCopyEntityData(void*);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

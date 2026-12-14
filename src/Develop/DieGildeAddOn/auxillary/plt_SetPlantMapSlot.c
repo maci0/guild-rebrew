@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include "Develop/DieGildeAddOn/game/plant_info.h"
-extern int plt_NextPlantSlotId;
 
 typedef struct PLANT_SLOT {
 	int counter;
@@ -16,8 +15,6 @@ typedef struct PLANT_SLOT {
 	int owner;
 	void* object;
 } PLANT_SLOT;
-
-void init_SetPflanzenMap(PLANT_SLOT* slot, int mode);
 
 /* ADDRESS: GOLDDE 0x004aac20 */
 /* ADDRESS: GOLDTL 0x004bcda0 */
