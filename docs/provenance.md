@@ -39972,3 +39972,7 @@ Integrated seven stronger function bodies. Kept main's cart dialog because the v
 Recorded the superseded second-fleet 6.154.1 pin in the merge history. That branch ran 37 matcher tests and an eight-candidate compile-and-judge dry run. Main keeps the 6.155.0 dependency and lockfile.
 
 Both English clients linked and both server DLLs matched the references byte for byte. English server verification passed 316 functions and 652 data rows. Strict lint passed on all five targets and all 273 script tests passed. The checkpoint kept the same three approved inherited findings and four unmeasured rows, with zero stored falls.
+
+## 2026-12-14 Rebrew 6.156.0
+
+The maintainer requested the latest Rebrew release on main. Rebrew 6.156.0 is a performance release whose dependency floors move to cachetools 8.0.5, idna 3.22 and rapidfuzz 3.14.7. Updated the package pins, the Recoverage metadata mirror and the lockfile from 6.155.0. The tag archive sha256 16c0153659f6e13c7cbf0250c15ec72010cb0ee2000130405744cb3a6ee4b887 matches the lockfile. `rebrew --version` reports 6.156.0, `make lint` passed and all 273 script tests passed.
