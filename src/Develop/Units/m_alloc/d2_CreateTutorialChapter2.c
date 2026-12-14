@@ -53,6 +53,7 @@ void d2_FocusTutorialBuilding0x0a(void);
 void d2_UpdateTutCh2Node74Step(void);
 
 /* ADDRESS: GOLD 0x00579100 */
+/* ADDRESS: GOLDTL 0x005816f0 */
 /* ADDRESS: GOLDDE 0x00567460 */
 int* d2_CreateTutorialChapter2(void)
 {

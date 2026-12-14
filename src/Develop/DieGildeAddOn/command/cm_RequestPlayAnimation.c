@@ -2,6 +2,8 @@
 
 #include <string.h>
 
+/* ADDRESS: GOLD 0x004c5410 */
+/* ADDRESS: GOLDTL 0x004c5ed0 */
 /* ADDRESS: GOLDDE 0x004b3790 */
 void cm_RequestPlayAnimation(int entity_id, char* anim_name, char count)
 {
