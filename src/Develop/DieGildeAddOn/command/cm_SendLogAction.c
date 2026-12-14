@@ -1,6 +1,3 @@
-
-
-
 int cm_EnqueueClientPacket(void*);
 
 void strncpy(void*, const char*, int);

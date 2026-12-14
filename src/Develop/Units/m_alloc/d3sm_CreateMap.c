@@ -1,5 +1,3 @@
-
-
 #include <stdlib.h>
 
 #include "Develop/Units/d3/d3sm_map_record.h"
