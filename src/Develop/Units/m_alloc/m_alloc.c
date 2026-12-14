@@ -49,24 +49,24 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * stubs were displacing the very text they stood in for). */
 
 
-/* m_init â allocates and zeroes the packet pool (0x100068E0).
+/* m_init -- allocates and zeroes the packet pool (0x100068E0).
  * Target 162 bytes; compiled 146. Of the 16-byte size delta, 12 bytes are the
  * target's dest-alignment memset prelude and 4 are the length's register
  * assignment around it (measured per region by .scratch/ipp-l3/accounting.py).
  * The prelude is (lea ecx,[edi+edi*2]; and ecx,3; sub
- * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb) â an
+ * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb) -- an
  * unreproducible msvc6 expansion on this toolchain: msvc6 SP6 always
  * materializes runtime counts fresh into ecx and emits the plain
  * dword+tail form (archived docs/msvc6-allocator.md, "m_PoolAlloc /
  * srv_InitBuildingTypeTable" section). Probed 2026-08-27 for this exact
  * body: 15 C formulations (locals, unsigned/volatile/memory-resident
  * counts, dest-copy, reordered statements) x /O2 /Gd /Oy- plus an
- * /O1 /Ox /O2 /G5 /G6 /GB /Oi /Og- flag sweep â zero prelude hits.
+ * /O1 /Ox /O2 /G5 /G6 /GB /Oi /Og- flag sweep -- zero prelude hits.
  * Re-tested 2026-09-04, and the "unknown dest alignment" theory is
  * disproved: srv_InitBuildingTypeTable 0x1000b046 emits the prelude for a
  * link-time-constant dest (0x101de5a0, dword-aligned) with a constant
  * 0x3f0 length, where alignment is fully known. The prelude is also
- * not a whole-TU property â m_AllocTracked contains both forms, and
+ * not a whole-TU property -- m_AllocTracked contains both forms, and
  * gv_AllocGraveyardField 0x10010a94 (same m_AllocTracked dest, runtime
  * count) emits the plain form. What every one of the 6 prelude sites
  * shares is that both memset operands are reloaded from stack slots
@@ -86,7 +86,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * constant lengths up to 0x7ffffff0, non-zero fill, both operands homed
  * via volatile or address-taken locals, operands round-tripped through
  * globals, __inline and static wrappers, hand-written align-up splits)
- * â zero prelude hits. The template is also absent from LIBC.LIB, so it
+ * -- zero prelude hits. The template is also absent from LIBC.LIB, so it
  * is not an out-of-line CRT memset the linker inlined.
  * What DOES reproduce it byte-for-byte is an __asm block naming the two
  * operands as C variables (.scratch/memset_probe/a3.c): that alone
@@ -113,22 +113,22 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * The /Oy- conflict is resolved: `#pragma optimize("y", off)` around this
  * one function emits `push ebp; mov ebp,esp` with no CFLAGS header and no
  * effect on the file-mate m_FreeTracked (0x10006820, still RELOC 188/188).
- * That fixed instructions 0-2 and the epilogue; see msvc6-c-shapes.md Â§13.
+ * That fixed instructions 0-2 and the epilogue; see msvc6-c-shapes.md section 13.
  * Note this entry's toml also carries cflags "/O2 /Gd /Oy-" from an earlier
  * attempt, so removing the pragma today scores the same 105; the pragma is
  * kept because it is the mechanism that does not depend on that flag.
  * The residual delta is the prelude itself, and it is not a scheduling or
- * residency problem â it is a different template. Two independent proofs:
+ * residency problem -- it is a different template. Two independent proofs:
  *   (a) `sub r,r` + `jle` with no intervening `test` does not exist in
  *       msvc6 output. Every C spelling of "difference <= 0" emits
  *       `sub; test; jle` (.scratch/ipp/p29.c, p30.c: 13 spellings), and
- *       `sub`+`jle` occurs at exactly 6 addresses in the whole binary â
+ *       `sub`+`jle` occurs at exactly 6 addresses in the whole binary --
  *       the 6 prelude sites, nowhere else (.scratch/ipp/subjle_scan.txt,
  *       576 catalog functions disassembled).
  *   (b) the inlined memset always orders its two reps
  *       `shr ecx,2; rep stosd; and ecx,3; rep stosb`. The prelude runs
  *       `rep stosb` FIRST, then `shr; rep stosd`, then a third `rep stosb`
- *       â three reps against the template's two, in a different order.
+ *       -- three reps against the template's two, in a different order.
  * So the asm conclusion stands for a byte match.
  * Everything else matches: prologue, malloc call, the six zero stores,
  * and the tail (g_alloc_root_name/_4 assignments hoisted above the
@@ -201,11 +201,11 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* whole-.text masked        53.37% -> 63.66%   game 92.08% -> 92.16% */
 /* */
 /* 2026-09-13 (round 118): node zero-stores in REVERSE order (next/count/ */
-/* size_max/count_max/size_total/count_total) â object +1/+1 both rulers, */
+/* size_max/count_max/size_total/count_total) -- object +1/+1 both rulers, */
 /* linked 93 -> 92 (-1, confirmed after full rebuild).  The reversed order */
 /* contradicts the target's 0x14-first emission, so the gain is a downstream */
 /* scheduling accident, not a region fix; kept for the byte.  Aligned 230 */
-/* -> 225 falls â position beat alignment again. */
+/* -> 225 falls -- position beat alignment again. */
 /* */
 /* The span fix is the point: 656 vs 672 broke position alignment for every */
 /* symbol after this object (archived docs/TODO.md round 104).  The file was never */
