@@ -54,7 +54,8 @@ SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int v
 #define MOUSE_HANDLED io_MessageBoxClickPending
 #define MOUSE_FORM_ID d2_ActiveFormId
 #define MOUSE_SOUND_BANK d2_MouseSoundBank
-#define MOUSE_CLICK_SOUND ((const char*) 0x5febe8)
+extern const char str_MausclickLinks_s_01[];
+#define MOUSE_CLICK_SOUND str_MausclickLinks_s_01
 #define MOUSE_ALTERNATE_SOUND ((const char*) 0x5febd0)
 #define MOUSE_PREVIOUS_BUTTON d2_MousePreviousButton
 #define MOUSE_PRESSED_CHILD d2_MousePressedChildId

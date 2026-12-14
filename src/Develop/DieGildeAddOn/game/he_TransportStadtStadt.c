@@ -79,7 +79,10 @@ void he_TransportStadtStadt(char* transportEvent)
 		if (!v6) {
 			v6 = gm_FindRecordById(((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
-		if (v6) {
+		if (!v6) {
+			gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
+		}
+		else {
 			v19 = *(int*) (v6 + 0x3b);
 			he_ApplyTransportSpeedModifiers(transportEvent, v6);
 			v7 = (int) d3sm_GetObjectSuperMap((char*) v19);
@@ -111,9 +114,6 @@ void he_TransportStadtStadt(char* transportEvent)
 					((HE_ACTION_RECORD*) transportEvent)->f_ac.s32
 				);
 			}
-		}
-		else {
-			gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
 		d3_SelectSceneContext(l_saved, 1);
 		((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 = v3->entity_id.s32;

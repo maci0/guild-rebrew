@@ -140,15 +140,9 @@ extern char sb_LogBuffer[];
 extern char str_Unloading_Samplebank_s_MemUsed_before_unloading[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
 extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
-#if defined(REBREW_GOLDDE)
-#define SB_LOG_BUF ((char*)0x014709e0)
-#define STR_UNLOAD_BEFORE ((char*)0x00623d88)
-#define STR_UNLOAD_AFTER ((char*)0x00623d40)
-#else
 #define SB_LOG_BUF sb_LogBuffer
 #define STR_UNLOAD_BEFORE str_Unloading_Samplebank_s_MemUsed_before_unloading
 #define STR_UNLOAD_AFTER str_Finished_unloading_Samplebank_s_MemUsed_after_un
-#endif
 
 /* ADDRESS: GOLDTL 0x004230e0 */
 /* ADDRESS: GOLDDE 0x0041fe90 */

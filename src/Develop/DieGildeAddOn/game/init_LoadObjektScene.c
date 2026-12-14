@@ -34,11 +34,8 @@ void ReportClientMessage(const char*);
 void gm_AdvanceGameClock(void);
 char* d2_StartScreenFade(int, int, int, int, int, int, int);
 
-#if defined(REBREW_GOLDDE)
-#define OBJ_SCENE_CHARACTER_END 0x1475b20
-#else
-#define OBJ_SCENE_CHARACTER_END 0x14d0c20
-#endif
+extern char ch_WalkPathState[];
+#define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
 
 /* ADDRESS: GOLDTL 0x00510c90 */
 /* ADDRESS: GOLDDE 0x004fb960 */

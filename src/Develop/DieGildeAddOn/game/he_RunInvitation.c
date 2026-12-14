@@ -174,7 +174,7 @@ void he_RunInvitation(char* action)
 			((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 			return;
 		}
-		if (he_ActivePromptActorId != *(int*) (*(int*) (action + 0x74) + 8)) {
+		if (*(int*) (*(int*) (action + 0x74) + 8) != he_ActivePromptActorId) {
 			return;
 		}
 		v11 = -1;
@@ -225,7 +225,7 @@ void he_RunInvitation(char* action)
 					cm_SendSetHE(0, action);
 				}
 			}
-			if (idx < 4) {
+			if (idx <= 3) {
 				io_FormatTextBuffer(text, 0x1786, v3->entity_index.u16);
 				he_PostEntityMessage(v7->entity_id.s32, -1, text, 0, 0x5ec, 0);
 			}

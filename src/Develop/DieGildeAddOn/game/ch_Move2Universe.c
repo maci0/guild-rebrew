@@ -19,11 +19,8 @@ void ch_SetPosition(char* obj, float* position, int flag);
 void d3_SelectSceneContext(int a, int b);
 void ch_SetVisible(char* obj, int shown);
 
-#if defined(REBREW_GOLDDE)
-#define MOVE_DEFAULT_NAME ((void*) 0x620880)
-#else
-#define MOVE_DEFAULT_NAME ((void*) 0x675908)
-#endif
+extern char str_dummy_EINGANG[];
+#define MOVE_DEFAULT_NAME ((void*) str_dummy_EINGANG)
 
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDE 0x00406530 */

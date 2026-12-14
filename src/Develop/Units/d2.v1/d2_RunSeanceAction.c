@@ -45,13 +45,8 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void gm_ModifyHealth(int, int);
 void d2_ShowModalMessageBox(int, int);
 
-#if defined(REBREW_GOLD)
-#define SEANCE_SLOT_PREDICATE 0x4ef740
-#elif defined(REBREW_GOLDDE)
-#define SEANCE_SLOT_PREDICATE 0x4dd910
-#else
-#define SEANCE_SLOT_PREDICATE 0x4f1820
-#endif
+int gm_SameEntityId(void);
+#define SEANCE_SLOT_PREDICATE ((int) gm_SameEntityId)
 
 /* ADDRESS: GOLDTL 0x0058ee70 */
 /* ADDRESS: GOLDDE 0x00574b30 */

@@ -41,7 +41,8 @@ typedef struct VFS_DIR {
 /* Native Gold directory-tree, pool and helper entry views. */
 #define g_vfs_root (*(VFS_DIR **) &vfs_RootDir)
 #define g_vfs_item_pool vfs_ItemPool
-#define g_file_extension_names ((const char *)0x5eba40)
+extern const char str_dot_BIN5[];
+#define g_file_extension_names str_dot_BIN5
 VFS_FILE* vfs_FindFile(const char*, VFS_DIR*, VFS_DIR**, char);
 char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
 void* m_PoolAlloc(void*, int, int);

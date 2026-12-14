@@ -117,11 +117,8 @@ char d3_GridPointToWorld(char*, int, int, float*);
 void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 int main_RunFrameLoop(int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57e060: addresses read from its body (D18) */
-#define ADDR_67F0C0 0x629710
-#else
-#define ADDR_67F0C0 0x67f0c0
-#endif
+extern char str_sgebaeude_s_c_ogr[];
+#define ADDR_67F0C0 ((int) str_sgebaeude_s_c_ogr)
 /* ADDRESS: GOLDTL 0x005988b0 */
 /* ADDRESS: GOLDDE 0x0057e060 */
 int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
