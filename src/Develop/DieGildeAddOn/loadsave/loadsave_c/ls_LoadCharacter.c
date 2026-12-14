@@ -40,8 +40,9 @@ extern int init_AllocateGebaeudeSceneSlot(char*);
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */
-extern char ch_WalkPathState[];
-#define LS_CHARACTERS_END ((int) ch_WalkPathState)
+struct path_421350;
+extern struct path_421350 ch_WalkPathState;
+#define LS_CHARACTERS_END ((int) &ch_WalkPathState)
 #define LS_ACTION_DESCRIPTORS ((int) ch_ActionDefinitions)
 #if defined(REBREW_GOLD)
 #define LS_SCENE_ENTITY_OFFSET 0x200

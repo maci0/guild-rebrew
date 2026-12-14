@@ -5,7 +5,10 @@ extern volatile int gm_GameTicks;
    versions (before 0x10055) carry no rotation block, so the two rotation
    floats are forced to 1.0f. */
 extern int d2_ActiveCannonUiState[8];
-extern char gm_CannonTowerSlotStates[];
+typedef struct {
+	char b[0x38];
+} Set;
+extern Set gm_CannonTowerSlotStates[8];
 extern char gm_CannonTowers[];
 void gm_NotifyDomizilCallback(void);
 #define ADDR_9A9200 ((int) &d2_ActiveCannonUiState[0])
