@@ -7,7 +7,7 @@ extern float flt_15_0_alt;
 extern double dbl_3_0;
 extern float flt_50_0;
 extern float g_662918;
-extern char ch_SceneDebugSwitch[];
+extern char ch_SceneDebugSwitch;
 extern float ch_WalkPathWorldOffset[3];
 extern float flt_24_0;
 extern float g_662924;
@@ -96,7 +96,7 @@ unsigned int ch_UpdateWalkOnPath(int a0, int a1)
         return 0;
     } else if (v8 == -2) {
         ch_FinishAni(character);
-        if (*(char *) &ch_SceneDebugSwitch)
+        if (ch_SceneDebugSwitch)
             *(unsigned char *)(*(int *)(eventEntry + 0x14) + 0x8c) |= 8;
         if (*(int *)(eventEntry + 0xf4)) {
             m_FreeTracked(*(void **)(eventEntry + 0xf4));
@@ -163,7 +163,7 @@ Lafter:
             ch_PlaceOnGround(character, 1);
         }
         ch_FinishAni(character);
-        if (*(char *) &ch_SceneDebugSwitch)
+        if (ch_SceneDebugSwitch)
             *(unsigned char *)(*(int *)(eventEntry + 0x14) + 0x8c) |= 8;
         ch_RemoveQueueEntry(eventEntry);
         return 0;
