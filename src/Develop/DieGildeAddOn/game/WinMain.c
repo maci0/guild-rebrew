@@ -98,13 +98,9 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int sh
 }
 #else
 extern char str_BERUF[8];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x52b320: addresses read from its body (D18) */
-#define ADDR_7E23E3 0x64e85c
-#define ADDR_7E2434 0x78a76e
-#else
-#define ADDR_7E23E3 0x7e23e3
-#define ADDR_7E2434 0x7e2434
-#endif
+extern char d2_MenuPlayerSetup[];
+#define ADDR_7E23E3 ((int) (d2_MenuPlayerSetup + 3))
+#define ADDR_7E2434 ((int) (d2_MenuPlayerSetup + 0x54))
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDE 0x0052b320 */
 int WINAPI WinMain(void* instance, void* previous, char* command, int show)

@@ -96,8 +96,8 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		tex = (float*) image->f_30.ip;
 		v[0].v = oy + tex[1];
 		v[1].z = zt;
-		v[1].rhw = rho;
 		tex = (float*) image->f_30.ip;
+		v[1].rhw = rho;
 		fw = (float) w / (float) tw;
 		v[1].u = fw + tex[0] + ox;
 		tex = (float*) image->f_30.ip;

@@ -145,7 +145,7 @@ int ls_LoadActionsAndEvents(void* S)
 	if (!ls_ReadVfsDataChecked(&cnt, 4, 1, S)) {
 		return 0;
 	}
-	if (cnt > 0) {
+	if (0 < cnt) {
 		rec = (unsigned char*) 0x7dcae4;
 		for (i = 0; i < cnt; i++, rec += 0x50) {
 			if (!ls_ReadVfsDataChecked(rec - 4, 1, 1, S)) {

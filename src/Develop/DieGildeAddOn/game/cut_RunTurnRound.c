@@ -192,9 +192,9 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			}
 		}
 		else if (kind == 0) {
-			msg.head = -1;
-			found = -1;
 			ids = (int*) (cutscene + 0x34);
+			found = -1;
+			msg.head = -1;
 			for (i = 0; i < (int) cutscene[0x30]; i++, ids++) {
 				if (*ids == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 					msg.head = i;

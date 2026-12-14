@@ -62,9 +62,9 @@ int ls_WriteSaveHeader(void* outputStream, int a1)
 	hdr[0xf] = 0;
 	b0 = b1 = b2 = b3 = 0;
 	v22 = neg;
-	buf = m_alloc(0xe100, str_ls_tmp);
-	v11 = 0x1005a;
 	ls_SaveVersion = 0x1005a;
+	v11 = 0x1005a;
+	buf = m_alloc(0xe100, str_ls_tmp);
 	r = vfs_fwrite(&v11, 4, 1, outputStream);
 	if (r <= 0) {
 		goto fail;

@@ -31,9 +31,6 @@ extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
 #if defined(REBREW_GOLDDE)
-#define ai_SmallCellSearchSteps ((int*) 0x6172c8)
-#define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
-#define lpGebaeudeINST (*(unsigned char**) 0x8b6134)
 #define AI_CREDIT_THRESHOLD_1 0x617268
 #define AI_CREDIT_THRESHOLD_2 0x617264
 #define AI_CREDIT_THRESHOLD_3 0x617260
