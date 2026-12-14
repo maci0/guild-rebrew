@@ -149,13 +149,13 @@ extern int d2_ActiveDragState;
 int d2_UpdateSelectedControl(void)
 {
 	int zero;
-	unsigned int* p;
 	unsigned int* candidateControl;
-	int v8;
 	int v7;
+	int v8;
 	int i;
 	int minusOne;
 	int one;
+	unsigned int* p;
 	zero = 0;
 	if (ACTIVE_DRAG && !ACTIVE_DRAG_LOCK) {
 		if (!ACTIVE_BUTTON) {
@@ -180,6 +180,7 @@ haveSelection:
 	if (!ACTIVE_BUTTON) {
 		ACTIVE_BUTTON_LATCH = zero;
 	}
+	minusOne = -1;
 	if (p == zero && ACTIVE_CURSOR_ID != minusOne) {
 		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
 		ACTIVE_CURSOR_ID = minusOne;
@@ -209,18 +210,16 @@ haveSelection:
 				v8 = *(int*) &ACTIVE_CONTROL(p[0x4d]).parent;
 				i = zero;
 				if (v8 != zero) {
-					for (;;) {
+					while (1) {
 						if (i >= ACTIVE_CHILD_COUNT(v8)) {
 							break;
 						}
-						if (ACTIVE_CHILDREN(v8)[i] == (int) candidateControl[0x4d]) {
+						if ((int) (one = ACTIVE_CHILDREN(v8)[i]) == (int) candidateControl[0x4d]) {
 							ACTIVE_CHILD_INDEX = i;
 						}
 						i++;
 						one = 1;
 					}
-					one = ACTIVE_CHILDREN(v8)[i - 1];
-					one = 1;
 				}
 				if ((*(unsigned char*) ((char*) p + 0x28) & 0x40) && !p[6] && !p[7] && !CountDisplayCounters() &&
 					!p[0x4b]) {
@@ -235,7 +234,11 @@ haveSelection:
 					ACTIVE_TEXT_Y = p[2];
 					v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 					if (ACTIVE_CURSOR_ID == minusOne) {
-						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) v8, (short) v7, ACTIVE_TOOLTIP_IMAGE);
+						short sx;
+						short sy;
+						sx = (short) v8;
+						sy = (short) v7;
+						ACTIVE_CURSOR_ID = ACTIVE_CREATE(sx, sy, ACTIVE_TOOLTIP_IMAGE);
 					}
 					else {
 						ACTIVE_MOVE(v8, v7, ACTIVE_CURSOR_ID);
@@ -260,9 +263,9 @@ label_474afe:
 label_474b14:
 	if (p != zero && ACTIVE_ID == (int) p[0x4d] && (*(unsigned char*) ((char*) p + 0x28) & 2) && ACTIVE_REPEAT) {
 		if ((int) p[6] > (int) p[0x4b] && p[0x4b] != minusOne && p[0x4f] != minusOne) {
-			v8 = (int) p;
-			v7 = d2_GetValueStep((char*) p);
-			*(int*) (v8 + 0x12c) += v7;
+			v8 = (int) &p[0x4b];
+			v7 = d2_GetValueStep((char*) (v8 - 0x12c));
+			*(int*) v8 += v7;
 			p = ACTIVE_SELECTION;
 		}
 		if (!p[6] && !p[7] && !CountDisplayCounters() && !p[0x4b] && (*(unsigned char*) ((char*) p + 0x28) & 0x40)) {

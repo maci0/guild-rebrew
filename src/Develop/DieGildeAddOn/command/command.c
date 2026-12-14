@@ -4276,16 +4276,18 @@ int cm_ExSysMessage(char* pkt, char* out)
 	int status;
 	char buf[0x99];
 	unsigned int cmd;
+	unsigned int cmd_masked;
 	int v;
 	int i;
 	int saved;
 	unsigned short* r;
 	unsigned char* e;
 
-	memcpy(buf, pkt, sizeof buf);
 	status = 1;
-	cmd = *(unsigned int*) (buf + 0x10) & 0xff;
-	switch (cmd) {
+	memcpy(buf, pkt, sizeof buf);
+	cmd = *(unsigned int*) (buf + 0x10);
+	cmd_masked = cmd & 0xff;
+	switch (cmd_masked) {
 	case 0: {
 		Stamp t;
 
@@ -4313,7 +4315,14 @@ int cm_ExSysMessage(char* pkt, char* out)
 		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4, 0x770ae4) = *(unsigned short*) (buf + 0x15);
 		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6, 0x770ae6) = *(int*) (buf + 0x17);
 		*(int*) SYSMSG_ADDRESS(0x7f4c0a, ADDR_79CCAA, 0x770aea) = *(int*) (buf + 0x1b);
-		*(Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130) = *(Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0);
+		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->day =
+			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->day;
+		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->minute =
+			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->minute;
+		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->second =
+			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->second;
+		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->hour =
+			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->hour;
 		if (v == 0) {
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		}
@@ -4338,7 +4347,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
 		break;
 	case 6:
-		*(unsigned char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c, 0x6248a4) = ((unsigned char*) &cmd)[1];
+		*(unsigned char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c, 0x6248a4) = (unsigned char) (cmd >> 8);
 		break;
 	case 8:
 		if (gm_ActiveMissionEntityId != -1) {
@@ -4351,7 +4360,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		gm_ActiveMissionEntityId = v;
 		break;
 	case 9:
-		*(unsigned char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) = ((unsigned char*) &cmd)[1];
+		*(unsigned char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) = (unsigned char) (cmd >> 8);
 		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
@@ -4389,23 +4398,26 @@ int cm_ExSysMessage(char* pkt, char* out)
 	case 15:
 		*(int*) SYSMSG_ADDRESS(0x774980, 0x71daa0, 0x6f25c8) = *(int*) (buf + 0x11);
 		{
-			char* d;
-			char* s;
 			int n;
+			char c;
 
-			d = (char*) SYSMSG_ADDRESS(0x774988, 0x71daa8, 0x6f25d0);
-			s = buf + 0x15;
-			for (n = 0; (d[n] = s[n]) != 0; n++)
-				;
+			n = 0;
+			do {
+				c = buf[0x15 + n];
+				((char*) SYSMSG_ADDRESS(0x774988, 0x71daa8, 0x6f25d0))[n] = c;
+				n++;
+			} while (c != 0);
 		}
 		break;
 	case 16: {
 		int n;
+		int* arr;
 
+		arr = (int*) SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20);
 		for (n = 0; n < 8; n++) {
-			if (*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20) + n * 8) == -1) {
-				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20) + n * 8) = *(int*) (buf + 0x11);
-				*(int*) (SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20) + n * 8 + 4) = *(int*) (buf + 0x15);
+			if (arr[n * 2] == -1) {
+				arr[n * 2] = *(int*) (buf + 0x11);
+				arr[n * 2 + 1] = *(int*) (buf + 0x15);
 				break;
 			}
 		}
@@ -4429,7 +4441,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		*(int*) SYSMSG_ADDRESS(0x68a9cc, 0x63501c, 0x60bd64) = v;
 		v = *(int*) (SYSMSG_ADDRESS(0x14ac528, 0x1451488, 0x14413c8) + v * 4);
 		*(int*) SYSMSG_ADDRESS(0x68a9c8, 0x635018, 0x60bd60) = saved;
-		d2_ShowStatusBanner(*(void**) v);
+		d2_ShowStatusBanner((char*) v);
 		gm_ApplyGameSettings();
 		break;
 	case 19:
@@ -4443,7 +4455,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 bad:
 	status = 2;
 done:
-	sprintf(buf, "cm_ExSysMessage() type: %i", cmd);
+	sprintf(buf, "cm_ExSysMessage() type: %i", cmd_masked);
 	if (out != 0) {
 		out[1] = 0;
 		out[0] = (char) status;
