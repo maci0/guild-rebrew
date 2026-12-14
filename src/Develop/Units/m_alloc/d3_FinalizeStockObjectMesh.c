@@ -70,8 +70,8 @@ void d3_RecalculateMeshNormals(StockObjectData* m);
 int d3_BuildStockObjectMesh(StockObjectData* m);
 void d3_GenerateVertexExpandedMesh(StockObjectData* m);
 #include "Develop/Units/m_alloc/m_alloc.h"
-StockPlane* __stdcall D3DXPlaneFromPointsDispatch(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
-StockPlane* __stdcall D3DXPlaneNormalizeDispatch(StockPlane* out, StockPlane* in);
+StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
+StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 
 /* ADDRESS: GOLDTL 0x0044a770 */
 /* ADDRESS: GOLDDE 0x00440d50 */
@@ -98,14 +98,14 @@ void d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
 	}
 	m->flags &= ~4;
 	for (i = 0; i < m->nfaces; i++) {
-		if (m->faces[i].mat >= 0 && (((StockMaterial*)d3_TextureBank)[m->faces[i].mat].flags & 0x10)) {
+		if (m->faces[i].mat >= 0 && (((StockMaterial*) d3_TextureBank)[m->faces[i].mat].flags & 0x10)) {
 			for (k = 0; k < 3; k++) {
 				pts[k].x = m->verts[m->faces[i].idx[k]].pos.x;
 				pts[k].y = m->verts[m->faces[i].idx[k]].pos.y;
 				pts[k].z = m->verts[m->faces[i].idx[k]].pos.z;
 			}
-			D3DXPlaneFromPointsDispatch(&m->plane, &pts[0], &pts[1], &pts[2]);
-			D3DXPlaneNormalizeDispatch(&m->plane, &m->plane);
+			D3DXPlaneFromPoints(&m->plane, &pts[0], &pts[1], &pts[2]);
+			D3DXPlaneNormalize(&m->plane, &m->plane);
 			m->flags |= 4;
 			break;
 		}
@@ -114,7 +114,7 @@ void d3_FinalizeStockObjectMesh(StockObjectData* m, char normals)
 	for (i = 0; i < m->ntex; i++) {
 		for (j = 0; j < m->nfaces; j++) {
 			if (m->faces[j].tex == i && m->faces[j].mat >= 0) {
-				m->texmat[i] = &((StockMaterial*)d3_TextureBank)[m->faces[j].mat];
+				m->texmat[i] = &((StockMaterial*) d3_TextureBank)[m->faces[j].mat];
 				break;
 			}
 		}

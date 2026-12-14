@@ -40050,3 +40050,7 @@ The maintainer requested restoration of the working client link from `42a0bcc3d`
 ## 2026-12-15 Gold floor loader link
 
 The maintainer requested the reference link setup. Restore the Gold comparison stub removed by `e67c1f9d8`, which called a floor provider only built for GoldTL and GoldDE. Both English clients linked with the provider repairs applied.
+
+## 2026-12-15 Stock mesh link
+
+The maintainer requested the reference link setup. Restore the library entry points used before `70d692472`, which named dispatch thunks without link providers. Both English clients linked with the provider repairs applied.
