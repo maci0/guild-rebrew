@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include <string.h>
 extern char str_sfx_OpenDigOutput[18];
 
 #include "Develop/Units/m_alloc/m_alloc.h"

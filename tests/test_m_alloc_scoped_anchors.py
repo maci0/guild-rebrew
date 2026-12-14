@@ -253,5 +253,6 @@ def test_scoped_library_imports_use_sdk_declarations() -> None:
     assert "typedef void* HWND;" not in init
 
     dig = (M_ALLOC / "msx_OpenDigOutput.c").read_text(encoding="latin-1")
-    assert "AIL_waveOutOpen" in dig
-    assert "AIL_get_preference" in dig
+    assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen" in dig
+    assert "__declspec(dllimport) int __stdcall AIL_get_preference" in dig
+    assert "#include <string.h>" not in dig
