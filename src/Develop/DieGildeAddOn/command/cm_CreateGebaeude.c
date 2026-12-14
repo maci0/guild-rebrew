@@ -5,7 +5,7 @@ extern int cm_LastBuildingId;
 /* SIZE 0x30 */
 typedef struct {
 	int d[12];
-} copy_12_dwords;
+} CM_GEB_BUILDING_INIT;
 
 int cm_ResolveSpecialEntityId(char*, int);
 char* gm_AllocGebaeude(unsigned char, int);
@@ -49,7 +49,7 @@ int cm_CreateGebaeude(int cmd, char* result)
 	cm_LastBuildingId = ((BUILDING_RECORD*) building)->entity_id.s32;
 	((BUILDING_RECORD*) building)->f_5a.u16 = *(unsigned short*) (cmd + 0x1a);
 	if (*(int*) (cmd + 0x1c) != 0) {
-		*(copy_12_dwords*) (building + 0x65) = *(copy_12_dwords*) (cmd + 0x20);
+		*(CM_GEB_BUILDING_INIT*) (building + 0x65) = *(CM_GEB_BUILDING_INIT*) (cmd + 0x20);
 	}
 	if (result != (char*) 0) {
 		*result = '\x01';

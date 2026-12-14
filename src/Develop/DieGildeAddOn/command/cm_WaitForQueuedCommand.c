@@ -10,15 +10,15 @@ int cm_PollCommandQueue(void);
 char* cm_WaitForQueuedCommand(char kind, int timeout)
 {
 	unsigned int end;
-	char* p;
+	CLIENT_QUEUED_PACKET* p;
 
 	end = (unsigned int)gm_GameTicks + timeout;
 	while ((unsigned int)gm_GameTicks < end) {
 		cm_FlushCommandQueue();
 		cm_PollCommandQueue();
-		for (p = cm_CommandQueueHead; p != 0; p = *(char**) (p + 0x95)) {
-			if (*p == kind) {
-				return p;
+		for (p = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead; p != 0; p = p->next) {
+			if (p->type == kind) {
+				return (char*) p;
 			}
 		}
 	}

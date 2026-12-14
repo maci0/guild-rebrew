@@ -1,9 +1,10 @@
 #include "Develop/Units/Error/error.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-typedef struct VAL_SUB {
+typedef struct CH_ACTOR_VALIDATE_SUB {
 	char pad_000[0x68];
 	void* f068;
-} VAL_SUB;
+} CH_ACTOR_VALIDATE_SUB;
+/* SIZE 0x6c */
 
 typedef struct VAL_OBJ {
 	char pad_000[0x34];
@@ -14,10 +15,11 @@ typedef struct VAL_OBJ {
 	void* f078;
 	void* f07c;
 	void* f080;
-} VAL_OBJ;
+} CH_ACTOR_VALIDATE_OBJ;
+/* SIZE 0x84 */
 
 /* ADDRESS: GOLDTL 0x0042e260 */
-void ch_ValidateActorPtrs(VAL_OBJ* o)
+void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 {
 	void* p;
 
@@ -33,11 +35,11 @@ void ch_ValidateActorPtrs(VAL_OBJ* o)
 		DumpErrorContext();
 		__asm { int 3 }
 	}
-	if (o->f070 != 0 && (p = ((VAL_SUB*) o->f070)->f068) != 0 && !m_is_tracked(p)) {
+	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
 		__asm { int 3 }
 	}
-	if (o->f074 != 0 && (p = ((VAL_SUB*) o->f074)->f068) != 0 && !m_is_tracked(p)) {
+	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
 		__asm { int 3 }
 	}
@@ -46,7 +48,7 @@ void ch_ValidateActorPtrs(VAL_OBJ* o)
 		DumpErrorContext();
 		__asm { int 3 }
 	}
-	if (o->f07c != 0 && (p = ((VAL_SUB*) o->f07c)->f068) != 0 && !m_is_tracked(p)) {
+	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
 		__asm { int 3 }
 	}

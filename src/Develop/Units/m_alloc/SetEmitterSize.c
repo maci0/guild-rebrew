@@ -8,10 +8,12 @@ void evt_LogScriptError(void*, int, char*);
 int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue)
 {
 	char* p;
+	char* script;
 
 	p = *objectRef;
 	if (m_is_tracked(p) == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
+		script = evt_CurrentScript;
+		evt_LogScriptError(script, *(int*) (script + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
 	}
 	*(float*) (p + 0x60) = *firstValue;

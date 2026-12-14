@@ -8,9 +8,12 @@ typedef struct VfsEntry {
 	int size;
 	int kind;
 	int refs;
-	int flags;
+	unsigned char flags;
+	char pad45[3];
 	int stamp;
-	char pad[8];
+	int parent;
+	short w50;
+	short w52;
 } VfsEntry;
 /* SIZE 0x54 */
 

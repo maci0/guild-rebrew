@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-typedef Msg_aed340 Msg;
+typedef Msg_aed340 CM_EVENT_REQUEST;
 /* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
@@ -11,19 +11,19 @@ typedef Msg_aed340 Msg;
 extern char cm_MessageBoxText[];
 
 int d2_IsPrivilegeMessageEnabled(int);
-char* he_CreateEventFromRequest(Msg*);
+char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);
 
 /* ADDRESS: GOLDTL 0x004c9160 */
 /* ADDRESS: GOLD 0x004c85c0 */
 /* ADDRESS: GOLDDE 0x004b6940 */
 int cm_ExCreateEvent(char* packet, char* reply)
 {
-	Msg m;
+	CM_EVENT_REQUEST m;
 	char* o;
 	char* w;
 	char* s2;
 
-	m = *(Msg*) cm_IncomingPacketData;
+	m = *(CM_EVENT_REQUEST*) cm_IncomingPacketData;
 	o = (char*) gm_LookupEntityRecordById(m.who);
 	if (nt_ClientSocket != -1) {
 		if (m.flags & 1) {

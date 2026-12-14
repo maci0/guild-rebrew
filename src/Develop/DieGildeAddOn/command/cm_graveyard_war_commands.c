@@ -7,6 +7,7 @@
 typedef struct {
 	short v[7];
 } CM_WAR_EVENT_STAMP;
+/* SIZE 0xe */
 
 BUILDING_RECORD* gm_SearchTable67(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
@@ -40,17 +41,17 @@ int cm_ExUpdateWarEvent(char* input, char* response)
 	if (e2 == 0)
 		return 1;
 	for (q = gm_QueryEntities(e2->f_5d.s32, 1, 0, 0xca); q != 0; q = gm_NextEntityQueryMatch()) {
-		if (*(int*) (((char *) q) + 0x2a) == e1->entity_id.s32)
+		if (q->f_29.s32 == e1->entity_id.s32)
 			goto found;
 	}
 	q = gm_AllocObjekt(e2->entity_id.s32, 0xca, 1);
 	if (q == 0)
 		return 1;
-	(*(int*)cm_LastObjectId) = q->entity_id.s32;
+	*(int*)cm_LastObjectId = q->entity_id.s32;
 found:
-	*(CM_WAR_EVENT_STAMP*) (((char *) q) + 0x1c) = *(CM_WAR_EVENT_STAMP*) (input + 0x18);
-	*(int*) (((char *) q) + 0x2a) = *(int*) (input + 0x26);
-	*(int*) (((char *) q) + 0x32) = *(int*) (input + 0x2e);
+	*(CM_WAR_EVENT_STAMP*) &q->f_1c = *(CM_WAR_EVENT_STAMP*) (input + 0x18);
+	q->f_29.s32 = *(int*) (input + 0x26);
+	*(int*) ((char*) q + 0x32) = *(int*) (input + 0x2e);
 	q->f_36.c = input[0x32];
 	q->f_37 += input[0x33];
 	q->f_37 = q->f_37 > 100 ? 100 : q->f_37;
