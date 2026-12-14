@@ -1,8 +1,13 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#if defined(REBREW_GOLD)
+void d3_TransposeMatrix4x4(int* src, int* dst);
+#else
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
+#endif
 
+/* ADDRESS: GOLDTL 0x004132a0 */
 void d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* out)
 {
 	float v[4];
@@ -11,7 +16,11 @@ void d3_ScreenRayToHeight(float x, float y, float y0, float y1, float* out)
 	float dy;
 	float t;
 
+#if defined(REBREW_GOLD)
+	d3_TransposeMatrix4x4((int*) ((d3_ActiveCamera) + 0x18c), (int*) m);
+#else
 	D3DXMatrixTranspose(m, (float*) ((d3_ActiveCamera) + 0x18c));
+#endif
 	v[0] = x - d3_ViewportCenterX;
 	v[1] = -(y - d3_ViewportCenterY);
 	v[2] = d3_ProjectionDist;
