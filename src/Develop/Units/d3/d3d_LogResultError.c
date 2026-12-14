@@ -1,7 +1,8 @@
 /* ADDRESS: GOLD 0x00418e90 */
 int d3d_LogResultError(void)
 {
-	static unsigned long result;
+	static volatile long result;
+	unsigned char text[1024];
 	unsigned char* buffer;
 	unsigned char* source;
 	unsigned char* destination;

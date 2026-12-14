@@ -162,7 +162,7 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 
 	GetPrivateProfileStringA("General", "Bildmodus", "FULLSCREEN", text, 0x100, (char*) 0x7e22c0);
 	_strupr(text);
-	windowed = (memcmp((void*) 0x6a46cc, text, 0xd) == 0);
+	windowed = (memcmp(text, (void*) 0x6a46cc, 0xd) == 0);
 	if (strstr(command, (char*) 0x6a46cc) != 0) {
 		windowed = 1;
 	}
@@ -181,8 +181,8 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 	i <<= 3;
 	val = *(int*) (0x6acf68 + i);
 	mode = *(int*) (0x6acf6c + i);
-	*(int*) 0x6acf80 = val;
 	*(int*) 0x6acf84 = mode;
+	*(int*) 0x6acf80 = val;
 	if (strstr(command, (char*) 0x6a4648) != 0) {
 		*(int*) 0x7747fc = 1;
 	}
@@ -191,7 +191,8 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 	GetPrivateProfileStringA("Network", "Host", "128.0.0.1", nt_IniHostName, 0x80, (char*) 0x7e22c0);
 	*(int*) &nt_ServerPort = GetPrivateProfileIntA("Network", "Port", 0x1d6b, (char*) 0x7e22c0);
 
-	if ((p = strstr(command, (char*) 0x6a4618)) != 0) {
+	p = strstr(command, (char*) 0x6a4618);
+	if (p != 0) {
 		p += 7;
 		q = (char*) 0x7e1d00;
 		e = strchr(p, 0x22);
@@ -203,7 +204,8 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 		*q = 0;
 	}
 
-	if ((p = strstr(command, str_BERUF)) != 0) {
+	p = strstr(command, str_BERUF);
+	if (p != 0) {
 		p += 7;
 		q = (char*) 0x774828;
 		e = strchr(p, 0x22);
@@ -215,7 +217,8 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 		*q = 0;
 	}
 
-	if ((p = strstr(command, (char*) 0x6a4608)) != 0) {
+	p = strstr(command, (char*) 0x6a4608);
+	if (p != 0) {
 		p += 4;
 		q = nt_IniHostName;
 		e = strchr(p, 0x22);
@@ -228,7 +231,8 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 		server = 1;
 	}
 
-	if ((p = strstr(command, (char*) 0x6a4600)) != 0) {
+	p = strstr(command, (char*) 0x6a4600);
+	if (p != 0) {
 		p += 6;
 		q = pbuf;
 		e = strchr(p, 0x22);
@@ -265,8 +269,8 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 		return 0;
 	}
 
-	mode = 9;
 	val = 0x59a;
+	mode = 9;
 	do {
 		if (*(int*) 0x7747ec == 0) {
 			if (server == 0) {
@@ -289,13 +293,11 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 		else {
 			n = 0x38;
 			if (*(char*) 0x774828 != 0) {
-				i = 0;
-				while (i < 0x5f) {
+				for (i = 0; i < 0x5f; i++) {
 					if (strcmpi((char*) 0x774828, *(char**) (0x14a57e0 + i * 4)) == 0) {
 						n = i;
 						break;
 					}
-					i++;
 				}
 			}
 			*(int*) &gm_ClientModeFlags = mode;
@@ -320,8 +322,8 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 			*(char*) 0x7e2431 = 0;
 			hst_SetHistoryScrollModeFlag(1);
 		}
-		main_QuitAppFlag = 1;
 		if (*(int*) &gm_ClientModeFlags != 0 && *(int*) 0x77496c == 0) {
+			main_QuitAppFlag = 1;
 			do {
 				main_RunGameLoop(0);
 			} while (main_QuitAppFlag != 0);

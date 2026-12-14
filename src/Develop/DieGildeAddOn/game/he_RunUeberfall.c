@@ -193,18 +193,25 @@ label_56b858:
 		if (door != 0) {
 			d3_TransformPoint(door, door + 0x4c, (float*) &pos);
 		}
-		for (i = 0, iter = obj + 0x8c; i < 8; i++, iter += 4) {
-			if (*(int*) iter != -1) {
-				cur = gm_LookupEntityRecordById(*(int*) iter);
-				if (cur != 0) {
-					cur = *(char**) (*(int*) (cur + 0x184) + 0x34);
-					if (!CompareVector3WithinTolerance((float*) (cur + 0x4c), (float*) &pos, 25000.0f)) {
-						nearby = 0;
-						break;
-					}
+		i = 0;
+		iter = obj + 0x8c;
+	loop_nearby:
+		if (*(int*) iter != -1) {
+			cur = gm_LookupEntityRecordById(*(int*) iter);
+			if (cur != 0) {
+				cur = *(char**) (*(int*) (cur + 0x184) + 0x34);
+				if (!CompareVector3WithinTolerance((float*) (cur + 0x4c), (float*) &pos, 25000.0f)) {
+					nearby = 0;
+					goto nearby_done;
 				}
 			}
 		}
+		i++;
+		iter += 4;
+		if (i < 8) {
+			goto loop_nearby;
+		}
+	nearby_done:
 		he_CharacterBehavior(obj, (int) &pos);
 		list[3] = he_StartHandlungSearch(1, 0, 0x51);
 		ent = he_StartHandlungSearch(1, 0, 0xf);
@@ -230,56 +237,66 @@ label_56b858:
 					if (code <= 0) {
 						goto next;
 					}
-					v11 = ((double) *(unsigned int*) (obj + 0xe4) * flt_inv_42);
+					v11 = (int) ((double) *(unsigned int*) (obj + 0xe4) * flt_inv_42);
 					if (v11 == 0) {
-						if (code > 100 && code < 500) {
-							goto accept;
-						}
-					}
-					else if (v11 == 1) {
-						if (code <= 200 || code >= 750) {
+						if (code <= 100) {
 							goto check_r;
 						}
-						goto accept;
-					}
-					else if (v11 == 2) {
-						if (code <= 300 || code >= 1000) {
-							goto check_r;
-						}
-						goto accept;
-					}
-					else if (v11 == 3) {
-						if (code <= 500 || code >= 1500) {
-							goto check_r;
-						}
-						goto accept;
-					}
-					else if (v11 == 4) {
-						if (code <= 600 || code >= 1750) {
-							goto check_r;
-						}
-						goto accept;
-					}
-					else if (v11 == 5) {
-						if (code > 700) {
+						if (code < 500) {
 							goto accept;
 						}
 						goto check_r;
 					}
-					else {
-						goto check_r;
+					if (v11 == 1) {
+						if (code <= 200) {
+							goto check_r;
+						}
+						if (code >= 750) {
+							goto check_r;
+						}
+						goto accept;
 					}
-					goto check_r;
+					if (v11 == 2) {
+						if (code <= 300) {
+							goto check_r;
+						}
+						if (code >= 1000) {
+							goto check_r;
+						}
+						goto accept;
+					}
+					if (v11 == 3) {
+						if (code <= 500) {
+							goto check_r;
+						}
+						if (code >= 1500) {
+							goto check_r;
+						}
+						goto accept;
+					}
+					if (v11 == 4) {
+						if (code <= 600) {
+							goto check_r;
+						}
+						if (code >= 1750) {
+							goto check_r;
+						}
+						goto accept;
+					}
+					if (v11 == 5 && code > 700) {
+						goto accept;
+					}
 				check_r:
 					if (!r) {
 						goto next;
 					}
 				accept:
+					code = *(int*) (ent + 0xac);
 					sel[count] = ent;
 					prev = *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c +
 									(unsigned long) &gm_EntityIdField);
 					ent[0xf0] = 1;
-					list[count] = gm_QueryEntities(0, 2, 7, 1, *(int*) (ent + 0xac));
+					list[count] = gm_QueryEntities(0, 2, 7, 1, code);
 					count++;
 				}
 			next:

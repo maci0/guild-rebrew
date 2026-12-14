@@ -26,10 +26,10 @@ unsigned int d2_PackColorForPixelFormat(int r, int g, unsigned char b);
 /* ADDRESS: GOLDTL 0x00477e70 */
 char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7)
 {
-	unsigned short minx;
-	unsigned short maxx;
 	unsigned short miny;
+	unsigned short minx;
 	unsigned short maxy;
+	unsigned short maxx;
 	int keyw;
 	unsigned int color;
 
@@ -49,13 +49,12 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	int j;
 	int runs;
 
-	minx = width;
 	miny = height;
-	maxx = 0;
+	minx = width;
 	maxy = 0;
+	maxx = 0;
 	runs = 0;
 	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, str_shp_t_GrabBit8_ShapeHeader);
-	g = (char*) a5;
 	i = 0;
 	if (height > 0) {
 		p = (char*) (a5 + (a1 + a2 * SHP_PITCH(a7)) * 2);
@@ -87,10 +86,10 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 		} while (i < height);
 	}
 	if (maxx < minx || maxy < miny) {
-		miny = 0;
 		maxx = 0;
 		minx = 0;
 		maxy = 0;
+		miny = 0;
 	}
 	((SHP_SHAPE_HEADER*) b)->f_4.u16 = minx;
 	((SHP_SHAPE_HEADER*) b)->f_6.u16 = maxx + 1;
@@ -109,7 +108,7 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	color = SHP_PACK_RGB(shp_KeyColor.r, shp_KeyColor.g, shp_KeyColor.b);
 #else
 	keyw = *(unsigned short*) (SHP_KEY_RGB_ADDR + 1);
-	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR, keyw, keyw >> 8);
+	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR, keyw, (unsigned char) (keyw >> 8));
 #endif
 	g = (char*) a5;
 	{

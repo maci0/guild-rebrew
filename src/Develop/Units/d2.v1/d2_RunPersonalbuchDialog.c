@@ -170,8 +170,8 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	int hA;
 	int sel;
 	int tv;
-	int tv3;
 	int tv2;
+	int tv3;
 	int thirds;
 	int hB;
 	int hC;
@@ -229,10 +229,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	d2_SetForm(*(int*) (win + 0x228), 3);
 	io_AppendText((char*) ADDR_68BEAC);
 	io_AppendText((char*) ADDR_6AC33C);
-	{
-		int list_id = *(int*) (win + 0x228);
-		hE = d2_GetWindowListItem(list_id, 3, io_AppendText((char*) 0x413e));
-	}
+	hE = d2_GetWindowListItem(*(int*) (win + 0x228), 3, io_AppendText((char*) 0x413e));
 	d2_SetForm(*(int*) (win + 0x228), 3);
 	for (i = 0; i < 4;) {
 		d2_SetForm(*(int*) (win + 0x228 + i * 4), 1);
@@ -250,7 +247,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	cnt = *(int*) ADDR_772514;
 	pIt = (int*) (ADDR_1015F4C + cnt * 0x3cc);
 	tv3 = *pIt / 2;
-	tv2 = pIt[1] / 2;
+	tv2 = pIt[4] / 2;
 
 	for (i = 0; i < 12; i++) {
 		rows[i].obj = 0;
@@ -278,22 +275,22 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		d2_SetForm(*pIt, 3);
 		rows[i].win = *pIt;
 		rows[i].x = cnt % 2 * tv3 + 0x10;
-		sel = tv * tv2 + 0x11;
-		rows[i].y = sel;
-		tv = rows[i].x + 0x18;
-		rows[i].icon = d2_AddElementToWindow(tv, sel, 0x5db, *(int*) ADDR_772514);
+		tv = tv * tv2 + 0x11;
+		rows[i].y = tv;
+		sel = rows[i].x + 0x18;
+		rows[i].icon = d2_AddElementToWindow(sel, tv, 0x5db, *(int*) ADDR_772514);
 		if (i == 0) {
 			hB = d2_CreateRadioGroup(1, rows[i].icon);
 		}
 		else {
 			d2_AddToRadioGroup(hB, rows[i].icon);
 		}
-		tv -= 0x36;
-		rows[i].label = d2_ShowTxt(tv, sel - 0x11, *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
+		sel -= 0x36;
+		rows[i].label = d2_ShowTxt(sel, tv - 0x11, *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
 		GUI(rows[i].icon).f5c = 1;
 		GUI(rows[i].label).w = 0xa0;
 		GUI(rows[i].label).f6c = 1;
-		rows[i].value = d2_ShowTxt(tv, sel + 0x44, (char*) ADDR_6B5C60, *(int*) ADDR_772514);
+		rows[i].value = d2_ShowTxt(sel, tv + 0x44, (char*) ADDR_6B5C60, *(int*) ADDR_772514);
 		rows[i].obj = 0;
 		GUI(rows[i].value).w = 0xa0;
 		GUI(rows[i].value).f6c = 1;
@@ -396,11 +393,11 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 			hA = -1;
 			sel = cnt;
 			if (gage.obj == 0 && gage.state != 2) {
-				pg = *(unsigned char*) building;
+				pg = (int) *(unsigned char*) building;
 				tv = (int) gm_GetHireWage(
 					(unsigned char*) (ADDR_7F4CA0 + *(unsigned short*) (building + 0x27) * 0x21c),
 					pg,
-					0,
+					gage.obj,
 					-1
 				);
 				d2_SetForm(gage.win, 2);

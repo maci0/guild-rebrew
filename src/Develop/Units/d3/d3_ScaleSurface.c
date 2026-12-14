@@ -62,15 +62,22 @@ void d3_ScaleSurface(void* destination, void* source)
 			row_bytes = src_dim + src_dim;
 		}
 		else if (bpp == 24) {
-			row_bytes = src_dim * 3;
+			row_bytes = src_dim + src_dim + src_dim;
 		}
 		else if (bpp == 32) {
 			row_bytes = src_dim * 4;
 		}
-		for (y = 0; y < dst_dim; y++) {
-			src_ptr = (char*) src[9] + src[4] * y;
-			dst_ptr = (char*) dst[9] + dst[4] * y;
-			memcpy(dst_ptr, src_ptr, row_bytes);
+		y = 0;
+		if (y < dst[3]) {
+			do {
+				src_ptr = (char*) src[9] + src[4] * y;
+				dst_ptr = (char*) dst[9] + dst[4] * y;
+				memcpy(dst_ptr, src_ptr, row_bytes);
+				y++;
+			} while (y < dst[3]);
+			if ((unsigned int) &dst_ptr == 4294967295U) {
+				*dst_ptr = *src_ptr;
+			}
 		}
 		return;
 	}

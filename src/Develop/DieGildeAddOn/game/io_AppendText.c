@@ -56,8 +56,8 @@ int io_AppendText(char* format_selector, ...)
 	char dbuf[0xc];
 	char nbuf[0x14];
 	char sbuf[0x20];
-	int text_index;
 	int v14;
+	int text_index;
 	int digit;
 	int v30;
 	int v32;
@@ -830,6 +830,9 @@ int io_AppendText(char* format_selector, ...)
 
 	plain:
 		text_index++;
+		if (text_index > 0x17d0) {
+			goto carry;
+		}
 		if (text_index < (int) strlen(S.text)) {
 			continue;
 		}

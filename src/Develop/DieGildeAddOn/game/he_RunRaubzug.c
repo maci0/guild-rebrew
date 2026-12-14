@@ -84,6 +84,7 @@ void he_RunRaubzug(char* actionRecord)
 	memcpy(gestik[1], str_gestikg_herranwinken, 0x15);
 	memset(gestik[1] + 0x15, 0, 0x2b);
 	i = 0;
+	cnt = 0;
 	memcpy(gestik[2], str_spezial_meckern, 0x10);
 	memset(gestik[2] + 0x10, 0, 0x30);
 
@@ -135,7 +136,8 @@ void he_RunRaubzug(char* actionRecord)
 
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
 		if (rec1) {
-			row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec1->slot_index.u16]);
+			row = rec1->slot_index.u16;
+			row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[row]);
 			req[0] = (int) rec1;
 			req[1] = 0x451c4000;
 			req[2] = (int) actionRecord;
@@ -150,7 +152,7 @@ void he_RunRaubzug(char* actionRecord)
 					*(int*) (row + 4),
 					rec1->entity_id.s32
 				);
-				((HE_ACTION_RECORD*) actionRecord)->f_b8 = *(int*) (req[3] + 4);
+				((HE_ACTION_RECORD*) actionRecord)->f_b8 = *(int*) (h + 4);
 				((HE_ACTION_RECORD*) actionRecord)->f_bc = *(int*) (h + 0xb0);
 				((HE_ACTION_RECORD*) actionRecord)->f_70 = 3;
 				*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
@@ -214,7 +216,8 @@ void he_RunRaubzug(char* actionRecord)
 			ent = (int) gm_LookupEntityRecordById(
 				*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] + 4)
 			);
-			row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (q + 8)]);
+			row = *(unsigned short*) (q + 8);
+			row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[row]);
 			if (row != 0 && ent != 0) {
 				val = gm_ConvertUnitsToAmount(gm_RandomMod(200) + 0x226, gm_ActiveTownIndex);
 				io_FormatTextBuffer(buf, 0x19ea, rec1, val, *(unsigned short*) row);
@@ -271,7 +274,8 @@ void he_RunRaubzug(char* actionRecord)
 			((HE_ACTION_RECORD*) actionRecord)->f_70 = 0xfffffffe;
 			return;
 		}
-		row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec1->slot_index.u16]);
+		row = rec1->slot_index.u16;
+		row = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[row]);
 		h = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b0);
 		if (h != 0) {
 			q = (int) gm_SetupEntityQuery((char*) h);
@@ -327,7 +331,7 @@ void he_RunRaubzug(char* actionRecord)
 		if (h != 0) {
 			if (i != 0) {
 				q = (int) gm_QueryEntities(*(int*) (h + 0x14), 1, 5);
-				for (; q != 0; q = (int) gm_NextEntityQueryMatch()) {
+				while (q != 0) {
 					if (gm_RandomMod(100) > 0x32) {
 						cnt = gm_GetMsgField(h, (int*) q);
 						cnt = ((double) cnt * ((double) count * 0.1));
@@ -345,7 +349,8 @@ void he_RunRaubzug(char* actionRecord)
 							0
 						);
 						val = ((double) gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * cnt + val);
-					};
+					}
+					q = (int) gm_NextEntityQueryMatch();
 				}
 			}
 			else {

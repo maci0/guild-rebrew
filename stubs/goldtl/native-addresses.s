@@ -51,3 +51,6 @@
 .set _str_stadt, 0x6a418c
 .globl _str_wimpel_STADTTURM
 .set _str_wimpel_STADTTURM, 0x6a415c
+
+.globl _str_bio_bio_rd_block_quick
+.set _str_bio_bio_rd_block_quick, 0x675040

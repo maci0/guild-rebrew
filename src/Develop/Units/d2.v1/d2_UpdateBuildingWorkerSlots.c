@@ -117,20 +117,20 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 			v13 = &v13[10];
 		} while ((int) v13 < (WORKER_SLOTS_BASE + 0x510));
 		v3 = 0;
-		v11 = (char*) (WORKER_ENTITY_BASE + 0x165);
+		v11 = (char*) (WORKER_ENTITY_BASE + 0x184);
 		do {
-			if (*(char**) (v11 + 7) == building && *(int*) (v11 + 0x1f) && v11[-0x15d]) {
+			if (*(char**) (v11 - 0x18) == building && *(int*) v11 && v11[-0x17c]) {
 				if (!(unsigned char) d2_PlayerBarEntityFilterMode) {
 					v2 = (unsigned char*) v12;
-					v1 = v11[0];
-					if ((v1 != v2[0x22f] && v1 != v2[0x230]) || v11[-1]) {
+					v1 = v11[-0x1f];
+					if ((v1 != v2[0x22f] && v1 != v2[0x230]) || v11[-0x20]) {
 						goto label_529c64;
 					}
 				}
 				else if ((unsigned char) d2_PlayerBarEntityFilterMode == 1) {
-					v6 = (unsigned char) v11[0];
+					v6 = (unsigned char) v11[-0x1f];
 					v6 = gm_MapEntityToCategorySlot(v6);
-					if (v11[-1] || (v6 != 10 && v6 != 0xb && v6 != 0xc)) {
+					if (v11[-0x20] || (v6 != 10 && v6 != 0xb && v6 != 0xc)) {
 						goto label_529c64;
 					}
 				}
@@ -163,7 +163,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				v5 = v6 * 0x4e;
 				v6 *= 0x28;
 				v4 = d2_AddElementToWindow(6, v5, 0x5dc, d2_CurrentWindowId);
-				v16 = *(unsigned int*) (v11 + 0x27);
+				v16 = *(unsigned int*) (v11 + 8);
 				*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x4)) = v4;
 				v16 = d2_AddElementToWindow(8, v5 + 0x11, v16, d2_CurrentWindowId);
 				*(unsigned int*) (v6 + WORKER_SLOTS_BASE) = v16;
@@ -172,10 +172,10 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[v15].value_06c)) = 1;
 				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + (WORKER_SLOTS_BASE + 0x14))]
 									   .width) = 0x5f;
-				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)]
-									   .value_058) = 1;
-				*(char**) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)]
-								.associated_object) = v11 - 0x165;
+				*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)].value_058
+				) = 1;
+				*(char**) (&((D2_CONTROL_TL*) d2_Controls)[*(volatile int*) (v6 + WORKER_SLOTS_BASE)].associated_object
+				) = v11 - 0x184;
 				if (*(int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) != -1) {
 					d2_CloseWindow(*(int*) (v6 + (WORKER_SLOTS_BASE + 0x18)));
 					*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) = 0xffffffff;
@@ -204,7 +204,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 						0x4f1
 					);
 				}
-				if (v11[0x23] != '\0') {
+				if (v11[4] != '\0') {
 					d2_SetElementValue(*(volatile unsigned int*) (v6 + WORKER_SLOTS_BASE), 1);
 				}
 				else {
@@ -214,7 +214,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 		label_529c64:
 			v11 += 0x21c;
 			v3 += 1;
-		} while ((int) v11 < WORKER_ENTITY_END);
+		} while ((int) v11 < WORKER_ENTITY_END + 0x1f);
 		v13 = (int*) ADDR_7E30D0;
 		v2 = (unsigned char*) building;
 		v17 = -1;
@@ -239,7 +239,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 			}
 			v3 = *v13 * 0x21c;
 			if (*(int*) (*(int*) (v3 + (WORKER_ENTITY_BASE + 0x184)) + 0x2c) != *(int*) (v2 + 1) ||
-				((*(unsigned int*) (v3 + (WORKER_ENTITY_BASE + 0x1c8)) & 0x800) != 0) ||
+				(*(unsigned char*) (v3 + (WORKER_ENTITY_BASE + 0x1ca)) & 8) ||
 				*(char*) (v3 + (WORKER_ENTITY_BASE + 0x180)) == 0x14) {
 			label_529d30:
 				d2_SetElementEnabled(v13[-4], 0);

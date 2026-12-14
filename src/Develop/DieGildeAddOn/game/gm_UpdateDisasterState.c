@@ -58,7 +58,7 @@ int gm_UpdateDisasterState()
 	}
 	memcpy(st, (void*) ADDR_99F5A0, sizeof(st));
 	phase = *(int*) ADDR_99F5BC;
-	if (phase >= 1) {
+	if (phase > 0) {
 		if (phase == 1) {
 			if (he_StartHandlungSearch(1, 0, 0x59)) {
 				return;
@@ -88,8 +88,8 @@ int gm_UpdateDisasterState()
 	st[2] = gm_GameTime;
 	copySize = 2;
 	if (st[8] >= 4) {
-		st[7] = 3;
 		*(volatile int*) &st[8] = 0;
+		st[7] = 3;
 		goto state3;
 	}
 	else if (st[8] == 0) {
@@ -143,13 +143,13 @@ int gm_UpdateDisasterState()
 	st[7] = nextPhase;
 	if (nextPhase == 1) {
 		ev[4] = 'Y';
-		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
-		ev[0x36] = copySize;
-		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
+		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
+		ev[0x36] = copySize;
 		*(int*) (ev + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
@@ -196,8 +196,8 @@ int gm_UpdateDisasterState()
 	}
 	else if (nextPhase == 3) {
 	state3:
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		ev[4] = 'P';
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
@@ -222,8 +222,8 @@ int gm_UpdateDisasterState()
 	st[8] = st[7];
 send_state:
 	copyInfo[2] = sizeof(st);
-	copyInfo[1] = (int) msg;
 	copyInfo[0] = (int) st;
+	copyInfo[1] = (int) msg;
 	copyDst = (void*) copyInfo[1];
 	copySrc = (void*) copyInfo[0];
 	copySize = copyInfo[2];

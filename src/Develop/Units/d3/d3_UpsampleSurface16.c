@@ -120,7 +120,11 @@ L_65:
 			lg = 0;
 			lr = 0;
 			dlr = cr - ar;
-			for (; y < height; y++) {
+		L_330:
+			if (y >= height) {
+				goto L_503;
+			}
+			{
 				left_r = ar + lr / height;
 				left_g = ag + lg / height;
 				left_b = ab + lb / height;
@@ -131,20 +135,22 @@ L_65:
 				dxr = right_r - left_r;
 				dxg = right_g - left_g;
 				dxb = right_b - left_b;
+				x = width;
 				if (width > 0) {
 					xb = 0;
 					xg = 0;
 					xr = 0;
-					x = width;
 					output += first_x;
-					do {
-						*output++ = (unsigned short) (((left_b + xb / width) << bs) | ((left_g + xg / width) << gs) |
-													  ((left_r + xr / width) << rs));
-						xb += dxb;
-						xg += dxg;
-						xr += dxr;
-						x--;
-					} while (x != 0);
+				L_400:
+					*output++ = (unsigned short) (((left_b + xb / width) << bs) | ((left_g + xg / width) << gs) |
+												  ((left_r + xr / width) << rs));
+					xb += dxb;
+					xg += dxg;
+					xr += dxr;
+					x--;
+					if (x != 0) {
+						goto L_400;
+					}
 				}
 				lr += dlr;
 				lg += dlg;
@@ -152,6 +158,10 @@ L_65:
 				rr += drr;
 				rg += drg;
 				rb += drb;
+				y++;
+				if (y < height) {
+					goto L_330;
+				}
 			}
 		L_503:
 			first_x = end_x;

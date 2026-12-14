@@ -189,13 +189,14 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				p = *(char**) (cursor - 4);
 				j = (int) p;
 				if (j > 0x4800) {
-					p = (char*) j;
+					j = j;
 				}
 				else {
 					kind = txt_EntryVariantKinds[j];
-					p = txt_TextEntries[j];
+					j = (int) txt_TextEntries[j];
 				}
 				k = (r != -1) + 2;
+				p = (char*) j;
 				if (kind != 0xff) {
 					if (r == -1) {
 						r = 1;
@@ -480,25 +481,25 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				i++;
 				break;
 			case 'u':
-				e = i - ((r != -1) + 1);
+				e = i - (r != -1) - 1;
 				grammar_state = 1;
 				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
 				i = e - 1;
 				break;
 			case 'U':
-				e = i - ((r != -1) + 1);
+				e = i - (r != -1) - 1;
 				grammar_state = 2;
 				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
 				i = e - 1;
 				break;
 			case 'b':
-				e = i - ((r != -1) + 1);
+				e = i - (r != -1) - 1;
 				grammar_state = 3;
 				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
 				i = e - 1;
 				break;
 			case 'B':
-				e = i - ((r != -1) + 1);
+				e = i - (r != -1) - 1;
 				if (text.buf[e] == '%') {
 					grammar_state = 4;
 					memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
@@ -508,13 +509,13 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				i++;
 				break;
 			case 'e':
-				e = i - ((r != -1) + 1);
+				e = i - (r != -1) - 1;
 				grammar_state = 5;
 				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
 				i = e - 1;
 				break;
 			case 'E':
-				e = i - ((r != -1) + 1);
+				e = i - (r != -1) - 1;
 				grammar_state = 6;
 				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
 				i = e - 1;
@@ -565,8 +566,8 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					p = (char*) j;
 				}
 				else {
-					kind = txt_EntryVariantKinds[j];
 					p = txt_TextEntries[j];
+					kind = txt_EntryVariantKinds[j];
 				}
 				if (r == -1) {
 					k = 2;

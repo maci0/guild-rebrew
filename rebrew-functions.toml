@@ -883824,8 +883824,8 @@ source_hash = "71ce247208ff24bf9dc207e2cac7781810670bf57e5936d5a446f5d8be329003"
 evidence = "0x60 PUSHAD/PUSHAW at 0x41bb96 and 0x41bbb5 with full register save/restore around 16-bit and/shr mask operations; MSVC 6 does not emit PUSHAD, so the original source used an asm statement. Reconstructed as a normal C function with one inline __asm block (PUSHA/POPA opcodes via _emit 0x66/0x60/0x61, callee-saved saves via _emit because naming registers changes the compiler prologue). EXACT 317/317, reloc 0. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSampleToSet.c".sbs_AddSampleToSet.GOLDTL]
-source_hash = "61821098da4e7627f879b67708ba5ffcd88ac9cd43096e3d11b258734153459b"
-evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json."
+source_hash = "3412a2ca00fa9f1e45ef79acf4f4eb11b6a299dfd2d4bce6080170809fe9cd16"
+evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json. The reviewed instruction block is unchanged."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSample.c".sbs_AddSample.GOLDTL]
 source_hash = "a7d5c51f66cfa4073237fdb357dd85cf9119be7b924e1cec3f2979b62c010490"
@@ -883900,8 +883900,8 @@ source_hash = "f3b329cebdee0c5c33ced848a3756c268286fbd1ba83a912b4c6e6d43e7f07be"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x417f2f, 0x417f81. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/sb_Init.c".sb_Init.GOLD]
-source_hash = "267fc93a91995665cf0a64ce59c026a22b5b35c38e87d1a8dbc883a94debaea2"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x425c58. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+source_hash = "f8a8549929730dff6af3654e6dec50378cea03760e4205e71d7a838e61789cca"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x425c58. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The reviewed instruction block is unchanged."
 
 [source.definitions."src/Develop/Units/vfs/SaveBMP8.c".fill0.GOLDTL]
 source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
@@ -884172,8 +884172,8 @@ source_hash = "244280b39552937101cc2f38d43b41a35f104eb7690fc64f940f10bf545d39db"
 evidence = "Gold 0x004b2ce0 compares RELOC 490/490 with this body; its native fill core at 0x004b2d24-0x004b2d32 is the rep stosb / rep stosd / rep stosb alignment-split memset that this __asm block reproduces"
 
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_SaveFiguresAndAnimQueue.c".ls_SaveFiguresAndAnimQueue.GOLD]
-source_hash = "0fc6147d4ea18000082330f967ed93ec72b84d1ad40fc46ac8fd20417a7c0d68"
-evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd after the m_is_tracked check; C has no construct that emits it"
+source_hash = "c061c7d310f63d6a0e2d9a1a733eb81886f3ccf78d32e08e786700191a845a64"
+evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd after the m_is_tracked check; C has no construct that emits it The reviewed instruction block is unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c".hst_HandleRndHandelsherr.GOLD]
 source_hash = "4cd95b01933199d8dc080979ce4a7035c9a19c2b348889468cc06ecb467f5d0c"

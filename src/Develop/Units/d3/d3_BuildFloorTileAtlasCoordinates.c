@@ -26,35 +26,35 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	extent = extent - inset;
 	prod1 = extent;
 	prod2 = extent;
-	sum1 = extent;
-	sum2 = prod1;
+	sum1 = prod1 + inset;
+	sum2 = prod2 + inset;
 
 	out = output;
 	out[2] = inset;
 	out[3] = inset;
 	out[0] = inset;
 
-	out[1] = prod1 + inset;
-	out[4] = prod2 + inset;
+	out[1] = sum1;
+	out[4] = sum2;
 	out[5] = inset;
-	out[6] = sum1 + inset;
+	out[6] = sum1;
 	out[7] = inset;
-	out[8] = sum2 + inset;
-	out[9] = prod1 + inset;
+	out[8] = sum2;
+	out[9] = sum1;
 	out[10] = inset;
-	out[11] = prod2 + inset;
+	out[11] = sum2;
 	out[12] = inset;
 	out[13] = inset;
-	out[14] = sum1 + inset;
-	out[15] = sum2 + inset;
+	out[14] = sum1;
+	out[15] = sum2;
 	out[16] = inset;
-	out[17] = prod1 + inset;
+	out[17] = sum1;
 	out[18] = inset;
 	out[19] = inset;
-	out[20] = prod2 + inset;
+	out[20] = sum2;
 	out[21] = inset;
-	out[22] = sum1 + inset;
-	out[23] = sum2 + inset;
+	out[22] = sum1;
+	out[23] = sum2;
 
 	out = output + 32;
 

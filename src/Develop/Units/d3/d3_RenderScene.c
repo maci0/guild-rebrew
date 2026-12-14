@@ -209,7 +209,7 @@ void d3_RenderScene(char a0, int a1)
 		v10 = 3;
 		d3_SceneRenderLock = 1;
 		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) ADDR_6B805C, 1.0f, 0);
-		*(int*) &d3_FrameMaxDepth = v3;
+		*(int*) &d3_FrameMaxDepth = 0;
 		*(int*) &d3_FrameMinDepth = 0x501502f9;
 		if (*(int*) &d3_CurrentFloor) {
 			d3_UpdateFloorVisibility(*(int*) &d3_CurrentFloor);
@@ -243,7 +243,7 @@ void d3_RenderScene(char a0, int a1)
 			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x25, *(int*) &d3_FogEnd);
 		}
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x8b, -1);
-		d3_BeginScenePass((unsigned char) d3_FogEnabled, *(int*) ADDR_6B805C, 1);
+		d3_BeginScenePass(d3_FogEnabled, *(int*) ADDR_6B805C, 1);
 		if (d3_ActiveSky) {
 			d3_UpdateAndRenderSky(d3_ActiveSky);
 		}
@@ -253,15 +253,17 @@ void d3_RenderScene(char a0, int a1)
 		*(int*) &d3_RenderedRootObjectCount = 0;
 		d3_FrameUpdatedObjectCount = 0;
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 1);
-		for (v3 = (int) d3_VisibleObjectListHead; v3; v3 = *(int*) (v3 + 0x1f0)) {
+		v3 = (int) d3_VisibleObjectListHead;
+		while (v3) {
 			d3_RenderRootSceneObjects(v3, 0);
+			v3 = *(int*) (v3 + 0x1f0);
 		}
 		if (*(int*) &d3_PlanarReflectionTarget) {
 			d3_RenderPlanarReflections(*(int*) &d3_PlanarReflectionTarget);
 		}
 		for (outer = d3_AlphaRenderListHead; outer; outer = (int*) outer[10]) {
 			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
-			if (outer[6] < 0) {
+			if ((outer[6] & 0x80000000) != 0) {
 				d3_SelectActiveObjectLights(
 					outer[4],
 					outer[5],
@@ -277,15 +279,13 @@ void d3_RenderScene(char a0, int a1)
 			do {
 				v3 = drawNode[3];
 				DEV_43ad20->vtbl->SetTexture(DEV_43ad20, 0, *(int*) (v3 + 0x50));
-				nodeFlags = *(unsigned char*) ((int) drawNode + 0x1e);
 				nodeByte = *(unsigned char*) (v3 + 0x54);
-				matLo = nodeByte & 1;
+				matLo = (unsigned char) (nodeByte & 1);
+				matShift = (unsigned char) ((nodeByte >> 3) & 1);
 				matLo = (unsigned char) (matLo + matLo);
-				matLo = (unsigned char) (matLo | (nodeFlags & 1));
-				matShift = (unsigned char) (nodeByte >> 3);
-				matShift = (unsigned char) (matShift & 1);
-				matHi = (unsigned char) (nodeFlags >> 1);
+				matHi = (unsigned char) (((unsigned char*) drawNode)[0x1e] >> 1);
 				matHi = (unsigned char) (matHi & 1);
+				matLo = (unsigned char) (matLo | (((unsigned char*) drawNode)[0x1e] & 1));
 				drawFlags = *(int*) ((int) drawNode + 0x20);
 				d3_SetRenderMaterialState(*(unsigned char*) ((int) drawNode + 0x1c), matLo, drawFlags, matShift, matHi);
 				if (!(*(unsigned char*) (v3 + 0x54) & 8) &&

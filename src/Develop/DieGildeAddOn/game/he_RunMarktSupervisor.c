@@ -173,7 +173,7 @@ void he_RunMarktSupervisor(char* action)
 			}
 			else if (ub.n > rec.f34 * dbl_0_75) {
 				rec.f24 = rec.f24 - (uf = (rec.f34 * 0.0714285746f * d)) * flt_0_6;
-				rec.f24 = rec.f20 * 0.25 > rec.f24 ? rec.f20 * 0.25 : rec.f24;
+				rec.f24 = rec.f24 < rec.f20 * 0.25 ? rec.f20 * 0.25 : rec.f24;
 				if (flt_1_0 > rec.f24) {
 					rec.f24 = 1.0f;
 				}
@@ -236,11 +236,11 @@ void he_RunMarktSupervisor(char* action)
 			else {
 				t = 0;
 			}
-			if (ub.n != t) {
+			if ((float) ub.n != (float) t) {
 				t = ub.n;
 			}
-			if (ub.n < t) {
-				t = ub.n;
+			if ((float) ub.n < (float) t) {
+				t = (int) (float) ub.n;
 			}
 			if (t != 0) {
 				rec.f14 = rec.f14 + t;
@@ -295,8 +295,8 @@ void he_RunMarktSupervisor(char* action)
 			if (q == 0) {
 				goto next_lager;
 			}
-			hall = q;
-			ent = (char*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1db, 6);
+			hall = q + 0x5d;
+			ent = (char*) gm_QueryEntities(*(int*) hall, 2, 0, 0x1db, 6);
 			if (ent == 0) {
 				goto next_lager;
 			}
@@ -340,7 +340,7 @@ void he_RunMarktSupervisor(char* action)
 				}
 				if (ub.n < g) {
 					rec.f24 = rec.f24 + (g - ub.n) * 0.4;
-					rec.f24 = rec.f20 * dbl_3_0 < rec.f24 ? rec.f20 * dbl_3_0 : rec.f24;
+					rec.f24 = rec.f24 > rec.f20 * dbl_3_0 ? rec.f20 * dbl_3_0 : rec.f24;
 				}
 				else {
 					rec.f24 = rec.f24 - g * dbl_0_5;
@@ -364,7 +364,7 @@ void he_RunMarktSupervisor(char* action)
 				}
 				cm_SendMarktSlotDelta(&rec, i);
 			}
-			ent = (char*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1dc, 6);
+			ent = (char*) gm_QueryEntities(*(int*) hall, 2, 0, 0x1dc, 6);
 			if (ent == 0) {
 				goto next_lager;
 			}
@@ -402,7 +402,7 @@ void he_RunMarktSupervisor(char* action)
 				}
 				else {
 					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 - g * 0.1;
-					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f20 * 0.25 > ((MarktSlot*) scratch)->f24
+					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 < ((MarktSlot*) scratch)->f20 * 0.25
 													  ? ((MarktSlot*) scratch)->f20 * 0.25
 													  : ((MarktSlot*) scratch)->f24;
 					if (flt_1_0 > ((MarktSlot*) scratch)->f24) {

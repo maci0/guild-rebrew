@@ -127,7 +127,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
 						f0 = f0 - f1;
 						idx = 0;
-						while (idx <= ai_ResourceCount - 1) {
+						while (idx < ai_ResourceCount) {
 							if (pa[idx].id == ((OBJECT_INSTANCE*) slot)->type.u16) {
 								if (idx < ai_ResourceCount && f0 < pa[idx].f20) {
 									goto label_485b77;
@@ -188,6 +188,12 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 									}
 									break;
 								}
+								idx++;
+							}
+							if (idx < ai_ProductionGoodsCount) {
+								goto label_485d61;
+							}
+							while (idx < ai_ProductionGoodsCount) {
 								idx++;
 							}
 							if (ai_ProductionGoodsCount < 0x20) {
@@ -307,8 +313,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	}
 	idx = 0;
 	q = (char*) pa;
-	k = ai_ProductionGoodsCount;
 	while (idx < ai_ResourceCount) {
+		k = ai_ProductionGoodsCount;
 		for (j = 0; j < k; j++) {
 			if (((AI_THIEF_BUY_ENTRY*) q)->id == pb[j].id) {
 				break;
@@ -338,7 +344,6 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					pb[k].f4c = 0;
 					pb[k].f50 = gm_eval_SlotVoll((int) obj, ((AI_THIEF_BUY_ENTRY*) q)->id, 1000000);
 					ai_ProductionGoodsCount++;
-					k++;
 				}
 			}
 			else {
@@ -362,13 +367,16 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				found = 0;
 				q = rec + 0xd0;
 				j = 0;
-				do {
+				while (j < 3) {
 					if (*(unsigned short*) q == sid) {
 						found = 1;
 					}
 					j++;
 					q += 2;
-				} while (j < 3 && !found);
+					if (found) {
+						break;
+					}
+				}
 				if (found) {
 					continue;
 				}
@@ -434,7 +442,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	q = (char*) pa;
 	for (i = 0; i < cnt; i++) {
 		obj = q;
-		for (j = i; j < cnt; j++) {
+		for (j = i; j < ai_ResourceCount; j++) {
 			if ((float) ((AI_THIEF_BUY_ENTRY*) q)->f34 * ((AI_THIEF_BUY_ENTRY*) q)->f20 <
 				(float) ((AI_THIEF_BUY_ENTRY*) obj)->f34 * ((AI_THIEF_BUY_ENTRY*) obj)->f20) {
 				ta = *(AI_THIEF_BUY_ENTRY*) q;

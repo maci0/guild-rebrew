@@ -61,9 +61,9 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[6] = 0.0f;
 	*(int*) &v[7] = i;
 
-	c = d3_GetDefaultParticleColor();
-	D3DXMatrixTranspose(m, ((struct node98*) o->f_98)->m);
-	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - flt_half_pi;
+	p = (void**) d3_GetDefaultParticleColor();
+	D3DXMatrixTranspose(v, ((struct node98*) o->f_98)->m);
+	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) p) - flt_half_pi;
 	*(int*) &v[2] = i;
 	*(int*) &v[4] = i;
 	v[3] = f - o->f_14.f32;
@@ -85,27 +85,27 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	d3_NormalizeVector(v);
 
 	f = v[0] * 30.0f;
-	z = v[2] * 30.0f;
 	d1 = v[1] * 30.0f;
+	z = v[2] * 30.0f;
 	v[0] = o->f_10.f32;
 	v[1] = o->f_14.f32;
 	v[2] = o->f_18.f32;
 	v[4] = o->f_0 - f;
+	v[5] = o->f_4 - d1;
 	v[6] = o->f_8 - z;
-	v[5] = o->f_4 - d1 + 20.0f;
+	v[5] = v[5] + 20.0f;
 
-	d1 = (v[0] - *(float*) 0x665f1c) / (*(float*) 0x665f20 - *(float*) 0x665f1c);
-	f = (v[0] - *(float*) 0x665f18) / (*(float*) 0x665f20 - *(float*) 0x665f18);
-	iv = d2_GetControlValue(o->f_b4);
-	iv_scale = (float) iv * 0.01f;
-	v[5] = ((0.5f - 0.25f * iv_scale) * f * o->f_20 + d1) * 30.0f + v[5];
+	f = (v[0] - *(float*) 0x665f1c) / (*(float*) 0x665f20 - *(float*) 0x665f1c);
+	d1 = (v[0] - *(float*) 0x665f18) / (*(float*) 0x665f20 - *(float*) 0x665f18);
+	iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
+	v[5] = ((0.5f - 0.25f * iv_scale) * d1 * o->f_20 + f) * 30.0f + v[5];
 	u = 1.0f - o->f_20;
 	u = (float) sqrt(u) * 0.3f + u * 0.7f;
 	u = u + iv_scale * o->f_20 * 0.5f;
-	v[0] = (*(float*) 0x665f24 - *(float*) 0x665f1c) * u * f + *(float*) 0x665f1c;
+	v[0] = (*(float*) 0x665f24 - *(float*) 0x665f1c) * u * d1 + *(float*) 0x665f1c;
 	z = o->f_2c;
-	u = iv_scale * f * 0.5f + 1.0f;
-	u = (u * *(float*) 0x665f54 * f + 50.0f) * o->f_20;
+	u = iv_scale * d1 * 0.5f + 1.0f;
+	u = (u * *(float*) 0x665f54 * d1 + 50.0f) * o->f_20;
 
 	v[5] = u * o->f_28 + v[5];
 	v[4] = v[4] + u * o->f_24;
@@ -148,15 +148,13 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		v[1] = o->f_4 - v[1];
 		v[2] = o->f_8 - v[2];
 		d3_SetNodePosition(o->f_98, v);
-		v[4] = u * d3_UnitAxisVectors[0];
-		v[5] = u * *(float*) 0x662d44;
-		v[6] = u * *(float*) 0x662d48;
-		v[4] = v[4] + *(float*) ADDR_665F28;
-		v[5] = v[5] + *(float*) (ADDR_665F28 + 4);
-		v[6] = v[6] + *(float*) (ADDR_665F28 + 8);
+		v[4] = u * d3_UnitAxisVectors[0] + *(float*) ADDR_665F28;
+		v[5] = u * *(float*) 0x662d44 + *(float*) (ADDR_665F28 + 4);
+		v[6] = u * *(float*) 0x662d48 + *(float*) (ADDR_665F28 + 8);
 		d3_SetNodePosition(o->f_9c, v + 4);
 		return;
 	}
 tail:
-	d3_SetNodePosition(o->f_98, (float*) o);
+	p = o->f_98;
+	d3_SetNodePosition(p, (float*) o);
 }

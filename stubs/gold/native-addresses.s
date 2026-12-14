@@ -206,3 +206,26 @@
 .set _str_s_N, 0x00624cec
 .globl _str_sp_STADTTURM
 .set _str_sp_STADTTURM, 0x00625174
+
+.globl _fcn_005c1f60
+.set _fcn_005c1f60, 0x5c1f60
+.globl _str_EF_WASS_06A_2T_W_AN0
+.set _str_EF_WASS_06A_2T_W_AN0, 0x5fba24
+.globl _str_PrepareFloorWater_removed_region
+.set _str_PrepareFloorWater_removed_region, 0x5fb9a0
+.globl _str_WASSER
+.set _str_WASSER, 0x5fba9c
+.globl _str_d3_fl_Water_CalcRegions
+.set _str_d3_fl_Water_CalcRegions, 0x5fba54
+.globl _str_d3_fl_Water_Regions
+.set _str_d3_fl_Water_Regions, 0x5fba3c
+.globl _str_d3_fl_Water_height
+.set _str_d3_fl_Water_height, 0x5fba70
+.globl _str_d3_fl_Water_points
+.set _str_d3_fl_Water_points, 0x5fb9fc
+.globl _str_d3_fl_Water_polys
+.set _str_d3_fl_Water_polys, 0x5fb9e8
+.globl _str_d3_fl_Water_strips
+.set _str_d3_fl_Water_strips, 0x5fba10
+.globl _str_d3_fl_Water_water_mask
+.set _str_d3_fl_Water_water_mask, 0x5fba84
