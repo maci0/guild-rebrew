@@ -46,32 +46,32 @@ int sbs_Compile(char* name)
 		text = sbs_CalcCompiledSize();
 		root = (int) m_alloc(text, str_sbs_Compile);
 		if (root != 0) {
-	sb_BankListHead = (char*) root;
-	MemUsed += (int) text;
-	step = 0x144;
-	/* Reviewed original operand-homed fill (inline fill/copy block). */
-	__asm {
-		mov edi, sb_BankListHead
-		mov ebx, step
-		xor eax, eax
-		lea ecx, [edi+edi*2]
-		and ecx, 3
-		sub ebx, ecx
-		jle short L1
-		rep stosb
-		mov ecx, ebx
-		and ebx, 3
-		shr ecx, 2
-		rep stosd
-	L1:
-		add ecx, ebx
-		rep stosb
-	}
-	strncpy(sb_BankListHead, sbs_BankManager, 0x32);
-	offset = root + step;
-	*(char**) (sb_BankListHead + 0x138) = (char*) offset;
-	*(int*) (sb_BankListHead + 0x134) = n1 + n2;
-	offset = ((n1 + n2) << 6) + step;
+			sb_BankListHead = (char*) root;
+			MemUsed += (int) text;
+			step = 0x144;
+			/* Reviewed original operand-homed fill (inline fill/copy block). */
+			__asm {
+				mov edi, sb_BankListHead
+				mov ebx, step
+				xor eax, eax
+				lea ecx, [edi+edi*2]
+				and ecx, 3
+				sub ebx, ecx
+				jle short L1
+				rep stosb
+				mov ecx, ebx
+				and ebx, 3
+				shr ecx, 2
+				rep stosd
+			L1:
+				add ecx, ebx
+				rep stosb
+			}
+			strncpy(sb_BankListHead, sbs_BankManager, 0x32);
+			offset = root + step;
+			*(char**) (sb_BankListHead + 0x138) = (char*) offset;
+			*(int*) (sb_BankListHead + 0x134) = n1 + n2;
+			offset = ((n1 + n2) << 6) + step;
 			if (n1 != 0) {
 				node = *(char**) (sbs_BankManager + 0x38);
 				if (node != 0) {
