@@ -40078,3 +40078,7 @@ The maintainer requested the reference client link. Restore the three packet-del
 ## 2026-12-15 Client lint evidence
 
 The maintainer required strict lint across all targets. Checked the existing inline instruction blocks against `42a0bcc3d` and retained their native evidence. Rebrew rechecked type sizes and offsets against the same reference images. Strict lint passed for all five targets.
+
+## 2026-12-15 German server initialization context
+
+The maintainer required no new checkpoint findings. The comparison with `d43480c52` isolated `gm_Open` as the only new finding. Restore the initialization declaration removed by `0c56f060a` for the German server. Rebrew measures RELOC at 92.670157% after the repair. Pass the native forced include to Clang so it sees the German server preprocessor context.

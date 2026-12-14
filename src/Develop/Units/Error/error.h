@@ -10,6 +10,10 @@ extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* me
 extern void ReportMessage(char* msg);
 
 /* Initialization */
+#ifdef REBREW_SERVERDE
+/* MSVC 6 uses this declaration when allocating registers in gm_Open. */
+void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d);
+#endif
 extern void ShutdownLogAndErrorHandler(void);
 
 #ifndef REBREW_SERVER

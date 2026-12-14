@@ -28,6 +28,9 @@ for build in ("build/consolidation-baseline-pp", "build", "build-serverde"):
         for arg in args:
             if arg.startswith("/REBREW_TOOLCHAIN:"):
                 profile = arg.split(":", 1)[1]
+            if arg.startswith("/FI"):
+                flags.extend(("-include", arg[3:] or next(args)))
+                continue
             prefix = arg[:2]
             if prefix in ("-D", "/D", "-U", "/U", "-I", "/I"):
                 value = arg[2:] or next(args)
