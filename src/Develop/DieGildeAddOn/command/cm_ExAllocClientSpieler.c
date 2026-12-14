@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
-int rand(void);
-void srv_SeedRandom(int);
-unsigned short gm_AllocClientSpieler(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int);
-char* strncpy(char*, const char*, unsigned int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char* gm_LookupEntityRecordById(int);
+
+#include <stdlib.h>
+#include <string.h>
+
+unsigned short gm_AllocClientSpieler(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int);
 
 
 /* ADDRESS: GOLD 0x004c6cd0 */

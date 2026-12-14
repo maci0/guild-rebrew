@@ -1,17 +1,20 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <stdio.h>
+#include <string.h>
+
 extern int d2_CityMapPreviewSurface;
 extern char d2_ResourceBaseDir[];
 extern char str_fmt_s_bmp_maps_s_bmp[];
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 extern float flt_5_33;
 
-int sprintf(char*, const char*, ...);
 int* d2_LoadBmp24Surface(char*);
 int d2_CreateTiledSurface(int, int, int, int, int*, int);
 void d2_ReleaseSurface(int*);
 
 #ifdef REBREW_GOLD
-#include <string.h>
 typedef struct {
 	int f0;
 	int w;
@@ -22,7 +25,6 @@ typedef struct {
 int gfx_CreateSurface(int*, int);
 void d2_LockSurface(int);
 void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
-int d3_UnlockSurfaceHandle(void* obj);
 void d2_DestroySurface(Bmp24Surf*);
 #endif
 /* ADDRESS: GOLD 0x005b21e0 */
