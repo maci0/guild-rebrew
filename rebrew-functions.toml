@@ -635418,13 +635418,13 @@ updated_by = "test"
 size = 1319
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "d3_int_io_LoadFloor"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-14T14:33:31+00:00"
 file = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
 symbol = "_d3_int_io_LoadFloor"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GOLD twin unified with GOLDTL body (FLOOR_OBJ pad 0x90, d3_LoadTextureSurfaceTl 2 args); remaining delta same class as GOLDTL SIZE_MISMATCH: frame 0x400 vs native 0x408, desc offsets shifted by 8, flag char homed at [ebp+0xb] in native vs stack local in C"
 similarity = 74.7198
 
 ["GOLDTL.0x00447e30".verification]
