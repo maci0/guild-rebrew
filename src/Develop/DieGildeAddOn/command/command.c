@@ -1,7 +1,10 @@
-#include "command_internal.h"
 #include "../../Units/Error/error.h"
+#include "command_internal.h"
 #if !defined(REBREW_SERVER)
 #include "../game/entity_record.h"
+#include "../game/he_action.h"
+#include "../game/he_action_record.h"
+#include "client_packet_queue.h"
 extern char* gm_CityEntity;
 #endif
 extern const float g_const_0_0;
@@ -9,8 +12,8 @@ extern int gm_NextObjectId;
 extern int g_entity_id_counter;
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
-#include "rebrew_types.h"
 #include "rebrew_globals.h"
+#include "rebrew_types.h"
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -18,7 +21,6 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #pragma clang diagnostic pop
 #endif
-
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -32,17 +34,15 @@ typedef struct copy_12_dwords {
 	uint data[12];
 } copy_12_dwords;
 
-
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-#include "../game/entity.h"
+#include "../game/entity.h" /* NOLINT(readability-duplicate-include): This translation unit needs the entity declarations. */
 
 ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
 char* gm_AllocGebaeude(uchar, unsigned short);
 short* gm_ResolveParentEntity(short*);
 void* gm_AddObjekt(int, unsigned int, int);
-
 
 char* strncpy(char*, const char*, unsigned int);
 
@@ -54,7 +54,6 @@ extern unsigned char g_current_season;
 
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
-
 
 void gm_SubObjectNoKill(unsigned int, unsigned int, unsigned int);
 
@@ -71,11 +70,9 @@ int* ahm_QueryEntityBuildingType(int);
 int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
-
 /* gm_QueryEntitySum keeps its (int, unsigned char) form here by design;
  * see command_internal.h. LogMessageInternal comes from error.h. */
-extern int gm_QueryEntitySum(int, unsigned char);
-
+#define CM_QUERY_ENTITY_SUM ((int (*)(int, unsigned char)) gm_QueryEntitySum)
 
 extern int gm_eval_SlotVoll(char*, int, int);
 #ifdef __clang__
@@ -85,9 +82,7 @@ extern int gm_eval_SlotVoll(char*, int, int);
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
 
-
 int amt_ValidateCommand(char*);
-
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -106,11 +101,9 @@ int amt_ValidateCommand(char*);
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
 
-
 int printf(const char*, ...);
 
 int gm_ChangePlayerIdentityImpl(int, int);
-
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -123,12 +116,10 @@ int gm_ChangePlayerIdentityImpl(int, int);
 #pragma clang diagnostic pop
 #endif
 
-
 int compute_size(char*, int);
 int gm_RemoveObjectWrapper(int, uint);
 char* gm_AllocRaum(char*, int);
 int sprintf(char*, const char*, ...);
-
 
 void* memcpy(void*, const void*, unsigned int);
 #ifdef __clang__
@@ -141,11 +132,9 @@ void* memcpy(void*, const void*, unsigned int);
 #pragma clang diagnostic pop
 #endif
 
-
 #define STAT(off) (*(float*) ((char*) resolved + (off)))
 
-
-typedef int(* dispatch_fn)(unsigned char*);
+typedef int (*dispatch_fn)(unsigned char*);
 
 #define AVATAR_ZERO_2 "\0\0"
 #define AVATAR_ZERO_4 AVATAR_ZERO_2 AVATAR_ZERO_2
@@ -161,397 +150,843 @@ typedef int(* dispatch_fn)(unsigned char*);
 /* The German server's table starts with the first profile (German .data 0x10028308). */
 unsigned char g_alchemy_random_table[0x1e80] =
 #else
-unsigned char g_alchemy_random_table[0x1e84] =
-	AVATAR_ZERO_4
+unsigned char g_alchemy_random_table[0x1e84] = AVATAR_ZERO_4
 #endif
 
 	/* mVen */
 	"neVm"
 	"Maven" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
-	"of Reading" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\x40\x20\x60\x60\x40" "\0" AVATAR_ZERO_2
-	"\x66\x66\x26\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x06\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x9a\x99\x29\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x2c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x29\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x16\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x23\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"of Reading" AVATAR_ZERO_4 AVATAR_ZERO_2 "\x40\x20\x60\x60\x40"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x26\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x06\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x9a\x99\x29\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x29\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x16\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x23\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x03\x00\x01"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* nRAG */
 	"GARn"
 	"Rangaroek" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
 	"Lhutien" AVATAR_ZERO_8 "\0"
-	"\x54\x0a\x60\x40\x54" "\0" AVATAR_ZERO_2
-	"\xcd\xcc\x2c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x06\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x9a\x99\x29\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x2c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x16\x40" "\x75\x02\x1a\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x9a\x99\x19\x40" "\x52\x49\x1d\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x26\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x61\x44"
-	"\x66\x66\x26\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x54\x0a\x60\x40\x54"
+	"\0" AVATAR_ZERO_2 "\xcd\xcc\x2c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x06\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x9a\x99\x29\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x16\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x9a\x99\x19\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x26\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x61\x44"
+	"\x66\x66\x26\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x29\x00\x01"
-	"zigeuner_MANN" AVATAR_ZERO_8 AVATAR_ZERO_4
-	"\xff\xff" AVATAR_ZERO_2
+	"zigeuner_MANN" AVATAR_ZERO_8 AVATAR_ZERO_4 "\xff\xff" AVATAR_ZERO_2
 
 	/* sWNe */
 	"eNWs"
 	"Swine" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
-	"von Severing" AVATAR_ZERO_4
-	"\x40\x80\x40\x20\x40" "\0" AVATAR_ZERO_2
-	"\x66\x66\x26\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x06\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x61\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x2c\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x16\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x23\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"von Severing" AVATAR_ZERO_4 "\x40\x80\x40\x20\x40"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x26\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x06\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x61\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x16\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x23\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x3a\x00\x01"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* DEX_ */
 	"_XED"
 	"Dex" AVATAR_ZERO_8 AVATAR_ZERO_4 "\0"
-	"Loomer" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\x80\x19\x40\x30\x28" "\0" AVATAR_ZERO_2
-	"\x66\x66\x26\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x06\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x61\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x2c\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x16\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x23\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Loomer" AVATAR_ZERO_8 AVATAR_ZERO_2 "\x80\x19\x40\x30\x28"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x26\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x06\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x61\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x16\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x23\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x07\x00\x01"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* _MAT */
 	"TAM_"
 	"Matti" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
 	"der Heilige" AVATAR_ZERO_4 "\0"
-	"\x20\x00\x40\x20\x80" "\0" AVATAR_ZERO_2
-	"\x66\x66\x26\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x06\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x61\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x2c\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x16\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x23\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x20\x00\x40\x20\x80"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x26\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x06\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x61\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x16\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x23\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x0e\x00\x01"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* *VIC */
 	"CIV*"
 	"Vic" AVATAR_ZERO_8 AVATAR_ZERO_4 "\0"
-	"Frag" AVATAR_ZERO_8 AVATAR_ZERO_4
-	"\x40\x40\x80\x20\x40" "\0" AVATAR_ZERO_2
-	"\x66\x66\x26\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x06\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x61\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x2c\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x29\x40" "\xc3\x64\x2a\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\xc3\x64\x2a\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x16\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x23\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x30\x40" "\xc3\x64\x2a\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Frag" AVATAR_ZERO_8 AVATAR_ZERO_4 "\x40\x40\x80\x20\x40"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x26\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x06\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x61\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x29\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x16\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x23\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x30\x40"
+	"\xc3\x64\x2a\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x16\x00\x01"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* sTgM */
 	"MgTs"
 	"Francois de" AVATAR_ZERO_4 "\0"
 	"Saint-Germain" AVATAR_ZERO_2 "\0"
-	"\x15\x00\x54\x15\x7e" "\0" AVATAR_ZERO_2
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x06\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x13\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x66\x66\x06\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x00\x00\x20\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x40\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x40\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\xcd\xcc\x0c\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x66\x66\x26\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x33\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x66\x66\x06\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xac\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x15\x00\x54\x15\x7e"
+	"\0" AVATAR_ZERO_2 "\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x06\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x13\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x66\x66\x06\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x00\x00\x20\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x40\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x40\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x66\x66\x26\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x33\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x66\x66\x06\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xac\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x03\x00\x00"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* mLMq */
 	"qMLm"
 	"Don Alfonso" AVATAR_ZERO_4 "\0"
 	"de Melmaque" AVATAR_ZERO_4 "\0"
-	"\x2a\x00\x3f\x54\x2a" "\0" AVATAR_ZERO_2
-	"\x66\x66\x16\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x13\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x40\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x13\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x9a\x99\x19\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x26\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x40\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x00\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x9a\x99\x19\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x2a\x00\x3f\x54\x2a"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x16\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x13\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x40\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x13\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x9a\x99\x19\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x26\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x40\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x00\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x9a\x99\x19\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x03\x00\x00"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* vFRB */
 	"BRFv"
 	"Walther" AVATAR_ZERO_8 "\0"
-	"von F\374rstenberg" "\0"
-	"\x2a\x00\x15\x54\x69" "\0" AVATAR_ZERO_2
-	"\x66\x66\x26\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x06\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x66\x66\x06\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x9a\x99\x29\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x33\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x9a\x99\x39\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\xcd\xcc\x0c\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x26\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x66\x66\x26\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\xae\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"von F\374rstenberg"
+	"\0"
+	"\x2a\x00\x15\x54\x69"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x26\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x06\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x66\x66\x06\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x9a\x99\x29\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x33\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x9a\x99\x39\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x26\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x66\x66\x26\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\xae\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x03\x00\x00"
-	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* reRC */
 	"CRer"
 	"Rowenna" AVATAR_ZERO_8 "\0"
-	"Eriksson" AVATAR_ZERO_8
-	"\x3f\x54\x15\x2a\x2a" "\0" AVATAR_ZERO_2
-	"\x33\x33\x33\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x2c\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\xcd\xcc\x2c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x66\x66\x36\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x2c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x9a\x99\x19\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x66\x66\x26\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x33\x33\x13\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x00\x00\x20\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\xa1\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Eriksson" AVATAR_ZERO_8 "\x3f\x54\x15\x2a\x2a"
+	"\0" AVATAR_ZERO_2 "\x33\x33\x33\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x66\x66\x36\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x9a\x99\x19\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x66\x66\x26\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x33\x33\x13\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x00\x00\x20\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\xa1\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x24\x01\x00"
-	"Zigeunerin_FRAU" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Zigeunerin_FRAU" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* gldB */
 	"Bdlg"
-	"Stefan" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"Goldberg" AVATAR_ZERO_8
-	"\x54\x54\x00\x2a\x2a" "\0" AVATAR_ZERO_2
-	"\xcd\xcc\x1c\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x20\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x00\x00\x20\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x1c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x23\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x26\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x33\x33\x23\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x66\x66\x16\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x9a\x99\x19\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x9a\x99\x09\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa0\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Stefan" AVATAR_ZERO_8 AVATAR_ZERO_2 "Goldberg" AVATAR_ZERO_8 "\x54\x54\x00\x2a\x2a"
+	"\0" AVATAR_ZERO_2 "\xcd\xcc\x1c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x20\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x00\x00\x20\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x23\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x26\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x33\x33\x23\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x66\x66\x16\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x9a\x99\x19\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x9a\x99\x09\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa0\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x3d\x00\x00"
 	"Handwerker2_MANN" AVATAR_ZERO_8 "\0"
 	"\xff\xff" AVATAR_ZERO_2
 
 	/* AgpC */
 	"CpgA"
-	"Boktorus" AVATAR_ZERO_8
-	"Apagack" AVATAR_ZERO_8 "\0"
-	"\x00\x00\x7e\x00\x7e" "\0" AVATAR_ZERO_2
-	"\x66\x66\x36\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x13\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x40\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x13\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x3c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x40\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x40\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x66\x66\x06\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x00\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x39\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x9a\x99\x19\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xb0\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Boktorus" AVATAR_ZERO_8 "Apagack" AVATAR_ZERO_8 "\0"
+	"\x00\x00\x7e\x00\x7e"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x36\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x13\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x40\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x13\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x3c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x40\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x40\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x66\x66\x06\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x00\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x39\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x9a\x99\x19\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xb0\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x2a\x00\x00"
-	"raeubermeister_SOLDAT" AVATAR_ZERO_4
-	"\xff\xff" AVATAR_ZERO_2
+	"raeubermeister_SOLDAT" AVATAR_ZERO_4 "\xff\xff" AVATAR_ZERO_2
 
 	/* wdLf */
 	"fLdw"
-	"Cathringin" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"Widolf" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\x69\x3f\x00\x2a\x2a" "\0" AVATAR_ZERO_2
-	"\x66\x66\x16\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x33\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x33\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x66\x66\x16\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x26\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x06\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x33\x33\x13\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x9a\x99\x19\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\xac\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Cathringin" AVATAR_ZERO_4 AVATAR_ZERO_2 "Widolf" AVATAR_ZERO_8 AVATAR_ZERO_2 "\x69\x3f\x00\x2a\x2a"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x16\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x33\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x33\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x66\x66\x16\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x26\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x06\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x33\x33\x13\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x9a\x99\x19\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\xac\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x43\x01\x00"
 	"Handwerkerin3_FRAU" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
 	"\xff\xff" AVATAR_ZERO_2
 
 	/* sNHB */
 	"BHNs"
-	"Eginhard" AVATAR_ZERO_8
-	"Eisenheber" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\x54\x3f\x00\x15\x54" "\0" AVATAR_ZERO_2
-	"\x33\x33\x23\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x10\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x66\x66\x26\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x00\x00\x10\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x00\x00\x30\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x2c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x9a\x99\x29\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\xcd\xcc\x1c\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x30\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x10\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x23\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Eginhard" AVATAR_ZERO_8 "Eisenheber" AVATAR_ZERO_4 AVATAR_ZERO_2 "\x54\x3f\x00\x15\x54"
+	"\0" AVATAR_ZERO_2 "\x33\x33\x23\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x10\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x66\x66\x26\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x00\x00\x10\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x00\x00\x30\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x9a\x99\x29\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x30\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x10\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x23\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x43\x00\x01"
 	"wirt3_MANN" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
 	"\xff\xff" AVATAR_ZERO_2
 
 	/* glDg */
 	"gDlg"
-	"Getrud" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"Goldgier" AVATAR_ZERO_8
-	"\x54\x54\x3f\x00\x15" "\0" AVATAR_ZERO_2
-	"\x00\x00\x10\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x2c\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\xcd\xcc\x2c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x9a\x99\x09\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x23\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x13\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x10\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x10\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x29\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x26\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x9e\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Getrud" AVATAR_ZERO_8 AVATAR_ZERO_2 "Goldgier" AVATAR_ZERO_8 "\x54\x54\x3f\x00\x15"
+	"\0" AVATAR_ZERO_2 "\x00\x00\x10\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x9a\x99\x09\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x23\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x13\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x10\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x10\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x29\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x26\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x9e\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x48\x01\x00"
-	"Buergerin3_FRAU" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Buergerin3_FRAU" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* hlVT */
 	"TVlh"
-	"Marcus" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"Helveticus" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\x54\x54\x15\x2a\x15" "\0" AVATAR_ZERO_2
-	"\x66\x66\x36\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x2c\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\xcd\xcc\x2c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x9a\x99\x29\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x1c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\xcd\xcc\x0c\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x9a\x99\x29\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x9a\x99\x09\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x66\x66\x36\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x13\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x66\x66\x26\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x9e\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Marcus" AVATAR_ZERO_8 AVATAR_ZERO_2 "Helveticus" AVATAR_ZERO_4 AVATAR_ZERO_2 "\x54\x54\x15\x2a\x15"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x36\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x9a\x99\x29\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x1c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x9a\x99\x29\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x9a\x99\x09\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x66\x66\x36\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x13\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x66\x66\x26\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x9e\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x14\x00\x00"
-	"buerger2_MANN" AVATAR_ZERO_8 AVATAR_ZERO_4
-	"\xff\xff" AVATAR_ZERO_2
+	"buerger2_MANN" AVATAR_ZERO_8 AVATAR_ZERO_4 "\xff\xff" AVATAR_ZERO_2
 
 	/* Sfls */
 	"slfS"
-	"Darion" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"Sturmfels" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
-	"\x00\x15\x2a\x54\x69" "\0" AVATAR_ZERO_2
-	"\x00\x00\x10\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x0c\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\xcd\xcc\x0c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x1c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x39\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x40\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x9a\x99\x29\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\xcd\xcc\x2c\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x13\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\xcd\xcc\x0c\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xa2\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Darion" AVATAR_ZERO_8 AVATAR_ZERO_2 "Sturmfels" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
+	"\x00\x15\x2a\x54\x69"
+	"\0" AVATAR_ZERO_2 "\x00\x00\x10\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\xcd\xcc\x0c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x39\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x40\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x9a\x99\x29\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x13\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xa2\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x30\x00\x00"
 	"buerger_MANN" AVATAR_ZERO_8 AVATAR_ZERO_4 "\0"
 	"\xff\xff" AVATAR_ZERO_2
@@ -559,45 +994,98 @@ unsigned char g_alchemy_random_table[0x1e84] =
 	/* rchL */
 	"Lhcr"
 	"Armand Jean" AVATAR_ZERO_4 "\0"
-	"de Richelieu" AVATAR_ZERO_4
-	"\x2a\x00\x54\x15\x69" "\0" AVATAR_ZERO_2
-	"\x33\x33\x23\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x33\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x33\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x1c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x2c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\xcd\xcc\x3c\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\xcd\xcc\x3c\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x10\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x00\x00\x10\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x66\x66\x06\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\xab\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"de Richelieu" AVATAR_ZERO_4 "\x2a\x00\x54\x15\x69"
+	"\0" AVATAR_ZERO_2 "\x33\x33\x23\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x33\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x33\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\xcd\xcc\x3c\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\xcd\xcc\x3c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x10\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x00\x00\x10\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x66\x66\x06\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\xab\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x0d\x00\x00"
-	"abt_KUTTE" AVATAR_ZERO_16
-	"\xff\xff" AVATAR_ZERO_2
+	"abt_KUTTE" AVATAR_ZERO_16 "\xff\xff" AVATAR_ZERO_2
 
 	/* SPGl */
 	"lGPS"
-	"Sascha" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"Spiegel" AVATAR_ZERO_8 "\0"
-	"\x54\x00\x2a\x2a\x54" "\0" AVATAR_ZERO_2
-	"\x00\x00\x10\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x0c\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\xcd\xcc\x0c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x66\x66\x26\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x26\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x26\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x9a\x99\x19\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\xae\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Sascha" AVATAR_ZERO_8 AVATAR_ZERO_2 "Spiegel" AVATAR_ZERO_8 "\0"
+	"\x54\x00\x2a\x2a\x54"
+	"\0" AVATAR_ZERO_2 "\x00\x00\x10\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\xcd\xcc\x0c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x66\x66\x26\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x26\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x26\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x9a\x99\x19\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\xae\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x1b\x00\x00"
 	"dieb_MANN2" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
 	"\xff\xff" AVATAR_ZERO_2
@@ -606,44 +1094,97 @@ unsigned char g_alchemy_random_table[0x1e84] =
 	"Stlw"
 	"Sarif" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
 	"Weltenstein" AVATAR_ZERO_4 "\0"
-	"\x2a\x69\x2a\x00\x3f" "\0" AVATAR_ZERO_2
-	"\x33\x33\x23\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x3c\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\xcd\xcc\x3c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x0c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x39\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x66\x66\x26\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\xcd\xcc\x1c\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\xcd\xcc\x0c\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x29\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x06\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x10\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\xaa\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x2a\x69\x2a\x00\x3f"
+	"\0" AVATAR_ZERO_2 "\x33\x33\x23\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x3c\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\xcd\xcc\x3c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x39\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x66\x66\x26\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x29\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x06\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x10\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\xaa\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x23\x00\x01"
-	"Patrizier_MANN2" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Patrizier_MANN2" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* LbLs */
 	"sLbL"
-	"Tirzah" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"Liebenfels" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\x54\x69\x2a\x00\x15" "\0" AVATAR_ZERO_2
-	"\x66\x66\x36\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x33\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x23\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x33\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x33\x33\x33\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x23\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x10\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x9a\x99\x29\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x10\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x23\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x9a\x99\x29\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\xaf\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Tirzah" AVATAR_ZERO_8 AVATAR_ZERO_2 "Liebenfels" AVATAR_ZERO_4 AVATAR_ZERO_2 "\x54\x69\x2a\x00\x15"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x36\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x33\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x23\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x33\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x33\x33\x33\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x23\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x10\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x9a\x99\x29\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x10\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x23\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x9a\x99\x29\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\xaf\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x47\x01\x01"
 	"Patrizierin_FRAU" AVATAR_ZERO_8 "\0"
 	"\xff\xff" AVATAR_ZERO_2
@@ -652,159 +1193,345 @@ unsigned char g_alchemy_random_table[0x1e84] =
 	"EuQl"
 	"Kagaine G. J." AVATAR_ZERO_2 "\0"
 	"Laque" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
-	"\x54\x00\x2a\x54\x3f" "\0" AVATAR_ZERO_2
-	"\x9a\x99\x29\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x66\x66\x26\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x9a\x99\x19\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x9a\x99\x39\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x26\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x9a\x99\x19\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x66\x66\x36\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x33\x33\x13\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x26\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xaa\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x54\x00\x2a\x54\x3f"
+	"\0" AVATAR_ZERO_2 "\x9a\x99\x29\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x66\x66\x26\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x9a\x99\x19\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x9a\x99\x39\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x26\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x9a\x99\x19\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x66\x66\x36\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x33\x33\x13\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x26\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xaa\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x1a\x01\x01"
 	"Buergerin_FRAU" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
 	"\xff\xff" AVATAR_ZERO_2
 
 	/* MvLS */
 	"SLvM"
-	"Dorahn" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"Mavelius" AVATAR_ZERO_8
-	"\x54\x69\x00\x15\x2a" "\0" AVATAR_ZERO_2
-	"\x9a\x99\x09\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x26\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x66\x66\x26\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x33\x33\x13\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\xcd\xcc\x1c\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x66\x66\x16\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x33\x33\x13\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x13\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xaa\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Dorahn" AVATAR_ZERO_8 AVATAR_ZERO_2 "Mavelius" AVATAR_ZERO_8 "\x54\x69\x00\x15\x2a"
+	"\0" AVATAR_ZERO_2 "\x9a\x99\x09\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x26\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x66\x66\x26\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x33\x33\x13\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x66\x66\x16\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x33\x33\x13\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x13\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xaa\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x40\x00\x01"
-	"Handwerker_MANN" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Handwerker_MANN" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* eStB */
 	"BtSe"
-	"Ferrando" AVATAR_ZERO_8
-	"Esteban" AVATAR_ZERO_8 "\0"
-	"\x2a\x15\x69\x00\x54" "\0" AVATAR_ZERO_2
-	"\x33\x33\x23\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x0c\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x30\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\xcd\xcc\x0c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x9a\x99\x39\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x10\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\xcd\xcc\x3c\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x20\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x36\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x66\x66\x06\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\xa6\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Ferrando" AVATAR_ZERO_8 "Esteban" AVATAR_ZERO_8 "\0"
+	"\x2a\x15\x69\x00\x54"
+	"\0" AVATAR_ZERO_2 "\x33\x33\x23\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x30\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\xcd\xcc\x0c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x9a\x99\x39\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x10\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\xcd\xcc\x3c\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x20\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x36\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x66\x66\x06\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\xa6\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x01\x00\x01"
-	"dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"dieb4_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* bRNl */
 	"lNRb"
 	"Friedrich" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
 	"Bernoulli" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
-	"\x69\x15\x15\x00\x7e" "\0" AVATAR_ZERO_2
-	"\x66\x66\x36\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x06\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x66\x66\x06\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x33\x33\x13\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x33\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x40\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x9a\x99\x39\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x00\x00\x20\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x13\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x26\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\xcd\xcc\x0c\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\xad\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x69\x15\x15\x00\x7e"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x36\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x06\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x66\x66\x06\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x33\x33\x13\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x33\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x40\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x9a\x99\x39\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x00\x00\x20\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x13\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x26\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\xad\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x3a\x00\x01"
 	"Priester_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
 	"\xff\xff" AVATAR_ZERO_2
 
 	/* BrbR */
 	"RbrB"
-	"Bernhart" AVATAR_ZERO_8
-	"Bierbrauer" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\x3f\x2a\x2a\x15\x54" "\0" AVATAR_ZERO_2
-	"\x66\x66\x16\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x13\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x13\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x9a\x99\x19\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x2c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x06\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\xcd\xcc\x0c\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\xaa\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Bernhart" AVATAR_ZERO_8 "Bierbrauer" AVATAR_ZERO_4 AVATAR_ZERO_2 "\x3f\x2a\x2a\x15\x54"
+	"\0" AVATAR_ZERO_2 "\x66\x66\x16\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x13\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x13\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x9a\x99\x19\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x2c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x06\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\xcd\xcc\x0c\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\xaa\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x08\x00\x00"
-	"Ratsherr2_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"Ratsherr2_KUTTE" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* GMLi */
 	"iLMG"
 	"Gimli" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
-	"Zwergenh\366h" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\x2a\x15\xa9\x54\x15" "\0" AVATAR_ZERO_2
-	"\xcd\xcc\x1c\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x13\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x13\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xcd\xcc\x2c\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x0c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x66\x66\x06\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\xcd\xcc\x0c\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x33\x33\x33\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\xa4\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Zwergenh\366h" AVATAR_ZERO_4 AVATAR_ZERO_2 "\x2a\x15\xa9\x54\x15"
+	"\0" AVATAR_ZERO_2 "\xcd\xcc\x1c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x13\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x13\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x0c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x66\x66\x06\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x33\x33\x33\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\xa4\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x31\x00\x00"
 	"Handwerker2_MANN" AVATAR_ZERO_8 "\0"
 	"\xff\xff" AVATAR_ZERO_2
 
 	/* grMN */
 	"NMrg"
-	"Germanicus" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"von Mailand" AVATAR_ZERO_4 "\0"
-	"\x15\x54\x15\x54\x2a" "\0" AVATAR_ZERO_2
-	"\x33\x33\x23\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x10\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x1c\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x00\x00\x10\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x33\x33\x13\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\x19\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x33\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\xcd\xcc\x2c\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x26\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xb0\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Germanicus" AVATAR_ZERO_4 AVATAR_ZERO_2 "von Mailand" AVATAR_ZERO_4 "\0"
+	"\x15\x54\x15\x54\x2a"
+	"\0" AVATAR_ZERO_2 "\x33\x33\x23\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x10\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x00\x00\x10\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x33\x33\x13\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\x19\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x33\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x26\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xb0\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x13\x00\x00"
 	"buerger_MANN" AVATAR_ZERO_8 AVATAR_ZERO_4 "\0"
 	"\xff\xff" AVATAR_ZERO_2
@@ -813,93 +1540,201 @@ unsigned char g_alchemy_random_table[0x1e84] =
 	"tHns"
 	"Alchatron" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
 	"Eisenhart" AVATAR_ZERO_4 AVATAR_ZERO_2 "\0"
-	"\x2a\x54\x00\x7e\x00" "\0" AVATAR_ZERO_2
-	"\xcd\xcc\x0c\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x20\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x00\x00\x20\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x00\x00\x20\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x0c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x33\x33\x13\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\xcd\xcc\x0c\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x33\x33\x33\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x9a\x99\x19\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x00\x00\x40\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\xcd\xcc\x0c\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\xac\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x2a\x54\x00\x7e\x00"
+	"\0" AVATAR_ZERO_2 "\xcd\xcc\x0c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x20\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x00\x00\x20\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x00\x00\x20\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x0c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x33\x33\x13\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x33\x33\x33\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x9a\x99\x19\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x00\x00\x40\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\xcd\xcc\x0c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\xac\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x35\x00\x00"
-	"ratsherr_SOLDAT" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"ratsherr_SOLDAT" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* RmsR */
 	"RsmR"
 	"Gerhard" AVATAR_ZERO_8 "\0"
-	"Riemeister" AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\x69\x54\x00\x15\x2a" "\0" AVATAR_ZERO_2
-	"\xb8\x1e\x15\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x23\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x33\x33\x23\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\xae\x47\x31\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x20\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\xcd\xcc\x1c\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\xf6\x28\x1c\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x9a\x99\x29\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\xb8\x1e\x15\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x16\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x66\x66\x16\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\xae\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"Riemeister" AVATAR_ZERO_4 AVATAR_ZERO_2 "\x69\x54\x00\x15\x2a"
+	"\0" AVATAR_ZERO_2 "\xb8\x1e\x15\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x23\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x33\x33\x23\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\xae\x47\x31\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x20\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\xcd\xcc\x1c\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\xf6\x28\x1c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x9a\x99\x29\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\xb8\x1e\x15\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x16\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x66\x66\x16\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\xae\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x19\x00\x01"
-	"buerger3_DICKER" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"buerger3_DICKER" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* rDhM */
 	"MhDr"
 	"Johannes I." AVATAR_ZERO_4 "\0"
 	"von R\374desheim" AVATAR_ZERO_2 "\0"
-	"\x54\x54\x15\x15\x2a" "\0" AVATAR_ZERO_2
-	"\xae\x47\x31\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x66\x66\x26\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x33\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x66\x66\x26\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x00\x00\x00\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\x1c\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\x9a\x99\x29\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\xb8\x1e\x15\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x16\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\x66\x66\x26\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x66\x66\x16\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x20\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\xcd\xcc\xac\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"\x54\x54\x15\x15\x2a"
+	"\0" AVATAR_ZERO_2 "\xae\x47\x31\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x66\x66\x26\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x33\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x66\x66\x26\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x00\x00\x00\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\x1c\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x9a\x99\x29\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\xb8\x1e\x15\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x16\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\x66\x66\x26\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x66\x66\x16\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x20\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\xcd\xcc\xac\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x23\x00\x01"
-	"bauer_MANN2" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2
+	"bauer_MANN2" AVATAR_ZERO_8 AVATAR_ZERO_4 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2
 
 	/* mTAn */
 	"nATm"
 	"Wotan" AVATAR_ZERO_8 AVATAR_ZERO_2 "\0"
-	"von Meucheltann" "\0"
-	"\x3f\x15\x3f\x15\x54" "\0" AVATAR_ZERO_2
-	"\xcd\xcc\x1c\x40" "\x2e\x90\x20\x3b" "\x00\x00\x66\x44"
-	"\x33\x33\x23\x40" "\x52\x49\x1d\x3b" "\x00\x80\x5e\x44"
-	"\x00\x00\x00\x40" "\x27\xa0\x09\x3b" "\x00\x00\x5c\x44"
-	"\x33\x33\x23\x40" "\x0a\xd7\x23\x3b" "\x00\xc0\x61\x44"
-	"\x00\x00\x30\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x63\x44"
-	"\x66\x66\x26\x40" "\x7c\xf2\x30\x3b" "\x00\x00\x66\x44"
-	"\x00\x00\x20\x40" "\xa0\xab\x2d\x3b" "\x00\x80\x5e\x44"
-	"\xcd\xcc\x2c\x40" "\x34\x80\x37\x3b" "\x00\xc0\x64\x44"
-	"\xc3\xf5\x28\x40" "\x58\x39\x34\x3b" "\x00\x40\x62\x44"
-	"\x66\x66\x06\x40" "\x75\x02\x1a\x3b" "\x00\x00\x5c\x44"
-	"\xcd\xcc\x2c\x40" "\x58\x39\x34\x3b" "\x00\x00\x64\x44"
-	"\x9a\x99\x09\x40" "\xe6\x1d\x27\x3b" "\x00\x00\x61\x44"
-	"\x00\x00\x30\x40" "\x58\x39\x34\x3b" "\x00\x00\x66\x44"
-	"\x9a\x99\xa9\x41" "\x9e\xef\xa7\x3c" "\x00\x80\x63\x44"
+	"von Meucheltann"
+	"\0"
+	"\x3f\x15\x3f\x15\x54"
+	"\0" AVATAR_ZERO_2 "\xcd\xcc\x1c\x40"
+	"\x2e\x90\x20\x3b"
+	"\x00\x00\x66\x44"
+	"\x33\x33\x23\x40"
+	"\x52\x49\x1d\x3b"
+	"\x00\x80\x5e\x44"
+	"\x00\x00\x00\x40"
+	"\x27\xa0\x09\x3b"
+	"\x00\x00\x5c\x44"
+	"\x33\x33\x23\x40"
+	"\x0a\xd7\x23\x3b"
+	"\x00\xc0\x61\x44"
+	"\x00\x00\x30\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x63\x44"
+	"\x66\x66\x26\x40"
+	"\x7c\xf2\x30\x3b"
+	"\x00\x00\x66\x44"
+	"\x00\x00\x20\x40"
+	"\xa0\xab\x2d\x3b"
+	"\x00\x80\x5e\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x34\x80\x37\x3b"
+	"\x00\xc0\x64\x44"
+	"\xc3\xf5\x28\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x40\x62\x44"
+	"\x66\x66\x06\x40"
+	"\x75\x02\x1a\x3b"
+	"\x00\x00\x5c\x44"
+	"\xcd\xcc\x2c\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x64\x44"
+	"\x9a\x99\x09\x40"
+	"\xe6\x1d\x27\x3b"
+	"\x00\x00\x61\x44"
+	"\x00\x00\x30\x40"
+	"\x58\x39\x34\x3b"
+	"\x00\x00\x66\x44"
+	"\x9a\x99\xa9\x41"
+	"\x9e\xef\xa7\x3c"
+	"\x00\x80\x63\x44"
 	"\x33\x00\x00"
-	"buerger3_DICKER" AVATAR_ZERO_8 AVATAR_ZERO_2
-	"\xff\xff" AVATAR_ZERO_2;
+	"buerger3_DICKER" AVATAR_ZERO_8 AVATAR_ZERO_2 "\xff\xff" AVATAR_ZERO_2;
 
 #undef AVATAR_ZERO_16
 #undef AVATAR_ZERO_8
@@ -910,61 +1745,71 @@ unsigned char g_alchemy_entity_table[928] =
 	/* Entity 340 */
 	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
 	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x63\x11\x00\x00\x00\x00\x00\x00"
 
 	/* Entity 342 */
 	"\x56\x01\x00\x00\x5f\x0a\x0f\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x05"
 	"kampf/streich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x64\x11\x00\x00\x00\x00\x00\x00"
 
 	/* Entity 344 */
 	"\x58\x01\x00\x00\x50\x14\x28\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x0a"
 	"kampf/hieb\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x65\x11\x00\x00\x00\x00\x00\x00"
 
 	/* Entity 370 */
 	"\x72\x01\x00\x00\x6e\x05\x0a\x00\x01\x05\x00\x00\x00\x00\xa0\x42\x0a"
 	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x66\x11\x00\x00\x00\x00\x00\x00"
 
 	/* Entity 366 */
 	"\x6e\x01\x00\x00\x64\x05\x0a\x00\x01\x05\x00\x00\x00\x00\xa0\x42\x0a"
 	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x67\x11\x00\x00\x00\x00\x00\x00"
 
 	/* Entity 372 */
 	"\x74\x01\x00\x00\x64\x00\x1e\x01\x02\x06\x00\x00\x00\x00\x48\x43\x02"
 	"kampf/werfen\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x68\x11\x00\x00\x02\x00\x00\x00"
 
 	/* Entity 374 */
 	"\x76\x01\x00\x00\x5a\x00\x1e\x01\x01\x06\x00\x00\x00\x00\x48\x43\x02"
 	"kampf/werfen\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x69\x11\x00\x00\x02\x00\x00\x00"
 
 	/* Entity 350 */
 	"\x5e\x01\x00\x00\x3c\x05\x14\x01\x01\x03\x00\x00\x00\x00\xc8\x43\x05"
 	"kampf/schiessen_pistole\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x6a\x11\x00\x00\x01\x00\x00\x00"
 
 	/* Entity 352 */
 	"\x60\x01\x00\x00\x46\x0a\x1e\x01\x01\x03\x00\x00\x00\x00\x16\x44\x05"
 	"kampf/schiessen_armbrust\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x6b\x11\x00\x00\x01\x00\x00\x00"
 
 	/* Entity 0 */
 	"\x00\x00\x00\x00\x96\x02\x08\x00\x01\x05\x01\x00\x00\x00\xa0\x42\x02"
 	"kampf/schlagen1\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+	"\x00\x00\x00\x00\x00\x00\x00"
 	"\x63\x11\x00\x00\x00\x00\x00\x00"
 
 	/* Two words following the last lookup record. */
@@ -984,7 +1829,7 @@ int cm_ExChangePlayerIdentity();
 int cm_ExFree();
 int cm_ExMoveCredits();
 int cm_ExTransferCurrencyNoKill();
-int cm_ExSellObjekt();
+uint cm_ExSellObjekt(char*, uchar*);
 int cm_ExProdObjekt();
 int cm_ExMoveObjekt();
 int cm_ExClearLagerslot();
@@ -1037,7 +1882,7 @@ extern dispatch_fn g_chain_handler_table[];
 #pragma pack(push, 1)
 /* SIZE 0x99 */
 typedef struct ChainNode {
-	unsigned char cmd;      /* +0x00 */
+	unsigned char cmd; /* +0x00 */
 	char pad[0x94];
 	struct ChainNode* next; /* +0x95 (unaligned) */
 } ChainNode;
@@ -1051,27 +1896,29 @@ typedef struct ChainNode {
 #define nt_SendBuffer nt_SendCmd
 #define nt_CloseClientConnection nt_Disconnect
 #define nt_FlushSend nt_Send
-extern SOCKET nt_Socket;
+extern int nt_Socket;
 int nt_Send(void);
 void nt_Disconnect(void);
+/* The German server queue implementations share declarations in this order. */
+/* clang-format off */
 #include "cm_InitCommandQueue.c"
 #include "cm_SendCommandQueueInit.c"
 #include "cm_FlushCommandQueue.c"
 #include "cm_FlushPendingDataPackets.c"
-#include "cm_IsQueuedCommandComplete.c"
-#include "cm_ReassembleQueuedCommand.c"
+#include "cm_IsQueuedCommandComplete.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
+#include "cm_ReassembleQueuedCommand.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_EnqueueClientPacket.c"
 #include "cm_GetCommandStatus.c"
-#include "cm_GetCommandResult.c"
-#include "cm_BeginCommandSync.c"
+#include "cm_GetCommandResult.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
+#include "cm_BeginCommandSync.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_EndCommandSync.c"
 #include "cm_AreQueuedCommandsDone.c"
-#include "cm_BeginPacketFieldDelta.c"
+#include "cm_BeginPacketFieldDelta.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_AppendPacketFieldDelta.c"
-#include "cm_AppendPacketFieldValue.c"
-#include "cm_AppendCommandSyncField.c"
+#include "cm_AppendPacketFieldValue.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
+#include "cm_AppendCommandSyncField.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_BeginSecondaryPacketDelta.c"
-#include "cm_AppendDesireDelta.c"
+#include "cm_AppendDesireDelta.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #define cm_GameSpeedSetting ((char*)&cm_GameSpeedIndex)
 #include "cm_SetGameSpeedSetting.c"
@@ -1080,6 +1927,7 @@ void nt_Disconnect(void);
 #undef cm_GameSpeedSetting
 #include "cm_EnqueueCommand.c"
 #include "cm_RecycleCommandQueueNode.c"
+/* clang-format on */
 #undef nt_FlushSend
 #undef nt_CloseClientConnection
 #undef nt_ConnectionClosed
@@ -1101,7 +1949,7 @@ int cm_CheckCommandGroup(char* cmd_payload)
 		if (node->cmd == 6) {
 			goto check_result;
 		}
-		if (g_chain_handler_table[node->cmd](node) != 0) {
+		if (g_chain_handler_table[node->cmd]((unsigned char*) node) != 0) {
 			ok = 0;
 		}
 		node = node->next;
@@ -1185,110 +2033,243 @@ int cm_ChkJoinLeaveElection();
 int cm_ChkCutsceneReady();
 
 #if defined(REBREW_SERVERDE)
+/* Keep the German server packet implementations in their native translation-unit order. */
+/* clang-format off */
 #include "cm_StageRawPacketPayload.c"
 #include "cm_RequestChangeAttribute.c"
 #include "cm_SendSetAttribute.c"
-#include "cm_SendChangeDesire.c"
+#include "cm_SendChangeDesire.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_RequestChangeFloat.c"
 #include "cm_RequestCopyEntityData.c"
-#include "cm_SendCopyEntityData.c"
+#include "cm_SendCopyEntityData.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "../../Units/m_alloc/cm_SendRawEntityPacket.c"
-#include "cm_RequestUpdateGameTime.c"
+#include "cm_RequestUpdateGameTime.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_RequestSysMessage.c"
 #include "cm_SendAddStraftat.c"
+/* clang-format on */
 #endif
 
-int(* g_dispatch_table[106])(unsigned char* pkt, int param) = {
-    (int(*)(unsigned char*, int)) cm_ChkCommandType, (int(*)(unsigned char*, int)) cm_MarkAndReturn,
-    (int(*)(unsigned char*, int)) cm_RejectCommand, (int(*)(unsigned char*, int)) cm_ChkCommandType,
-    (int(*)(unsigned char*, int)) cm_MarkAndReturn, (int(*)(unsigned char*, int)) cm_ChkCommandType,
-    (int(*)(unsigned char*, int)) cm_ChkCommandType, (int(*)(unsigned char*, int)) cm_ChkCommandType,
-    (int(*)(unsigned char*, int)) cm_MarkAndReturn, (int(*)(unsigned char*, int)) cm_MarkAndReturn,
-    (int(*)(unsigned char*, int)) cm_ExAllocRaum, (int(*)(unsigned char*, int)) cm_ExAllocSpieler,
-    (int(*)(unsigned char*, int)) cm_ExAllocClientSpieler, (int(*)(unsigned char*, int)) cm_ExChangePlayerIdentity,
-    (int(*)(unsigned char*, int)) cm_ExFree, (int(*)(unsigned char*, int)) cm_ExMoveCredits,
-    (int(*)(unsigned char*, int)) cm_ExTransferCurrencyNoKill, (int(*)(unsigned char*, int)) cm_ExSellObjekt,
-    (int(*)(unsigned char*, int)) cm_ExProdObjekt, (int(*)(unsigned char*, int)) cm_ExMoveObjekt,
-    (int(*)(unsigned char*, int)) cm_ExClearLagerslot, (int(*)(unsigned char*, int)) cm_ExAllocObjekt,
-    (int(*)(unsigned char*, int)) cm_ExChangeAttribute, (int(*)(unsigned char*, int)) cm_ExSetAttribute,
-    (int(*)(unsigned char*, int)) cm_ExChangeDesire, (int(*)(unsigned char*, int)) cm_ExChangeBits,
-    (int(*)(unsigned char*, int)) cm_ExChangeFloat, (int(*)(unsigned char*, int)) cm_ExCopyEntityData,
-    (int(*)(unsigned char*, int)) cm_ExSetHE, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ExSysMessage,
+int (*g_dispatch_table[106])(unsigned char* pkt, int param) = {
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
+	(int (*)(unsigned char*, int)) cm_RejectCommand,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
+	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
+	(int (*)(unsigned char*, int)) cm_ExAllocRaum,
+	(int (*)(unsigned char*, int)) cm_ExAllocSpieler,
+	(int (*)(unsigned char*, int)) cm_ExAllocClientSpieler,
+	(int (*)(unsigned char*, int)) cm_ExChangePlayerIdentity,
+	(int (*)(unsigned char*, int)) cm_ExFree,
+	(int (*)(unsigned char*, int)) cm_ExMoveCredits,
+	(int (*)(unsigned char*, int)) cm_ExTransferCurrencyNoKill,
+	(int (*)(unsigned char*, int)) cm_ExSellObjekt,
+	(int (*)(unsigned char*, int)) cm_ExProdObjekt,
+	(int (*)(unsigned char*, int)) cm_ExMoveObjekt,
+	(int (*)(unsigned char*, int)) cm_ExClearLagerslot,
+	(int (*)(unsigned char*, int)) cm_ExAllocObjekt,
+	(int (*)(unsigned char*, int)) cm_ExChangeAttribute,
+	(int (*)(unsigned char*, int)) cm_ExSetAttribute,
+	(int (*)(unsigned char*, int)) cm_ExChangeDesire,
+	(int (*)(unsigned char*, int)) cm_ExChangeBits,
+	(int (*)(unsigned char*, int)) cm_ExChangeFloat,
+	(int (*)(unsigned char*, int)) cm_ExCopyEntityData,
+	(int (*)(unsigned char*, int)) cm_ExSetHE,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExSysMessage,
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-    (int(*)(unsigned char*, int)) cm_ExKillSpieler,
+	(int (*)(unsigned char*, int)) cm_ExKillSpieler,
 #else
-    (int(*)(unsigned char*, int)) cm_ExRemoveSpieler,
+	(int (*)(unsigned char*, int)) cm_ExRemoveSpieler,
 #endif
-    (int(*)(unsigned char*, int)) cm_ExAddStraftat, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExAllocCutscene,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
-    (int(*)(unsigned char*, int)) cm_ChainRecordLookup, (int(*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ExSetGebBesitzer, (int(*)(unsigned char*, int)) cm_ExSetWohnsitz,
-    (int(*)(unsigned char*, int)) cm_ExSetGebUpgrade, (int(*)(unsigned char*, int)) cm_ExDestroyBuilding,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExEmployWorker,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ExAssignOffice, (int(*)(unsigned char*, int)) cm_ExExecuteOffice,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExAllocCharacter,
-    (int(*)(unsigned char*, int)) cm_ExKillTransporter, (int(*)(unsigned char*, int)) cm_ExCondWrite,
-    (int(*)(unsigned char*, int)) cm_ExCreateGeb, (int(*)(unsigned char*, int)) cm_ExCondWrite,
-    (int(*)(unsigned char*, int)) cm_ExCondWrite, (int(*)(unsigned char*, int)) cm_ExCondWrite,
-    (int(*)(unsigned char*, int)) cm_InitDefaultResponse, (int(*)(unsigned char*, int)) cm_InitDefaultResponse,
-    (int(*)(unsigned char*, int)) cm_InitDefaultResponse, (int(*)(unsigned char*, int)) cm_ExElectionOrTrade,
-    (int(*)(unsigned char*, int)) cm_ExJoinLeaveElection, (int(*)(unsigned char*, int)) cm_InitDefaultResponse,
-    (int(*)(unsigned char*, int)) cm_ExCondWrite2, (int(*)(unsigned char*, int)) cm_ChkEntityLookup,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExCutsceneReady,
-    (int(*)(unsigned char*, int)) cm_ExModifyHealth, (int(*)(unsigned char*, int)) cm_ExModifyStamina,
-    (int(*)(unsigned char*, int)) cm_ExSimCommand, (int(*)(unsigned char*, int)) cm_ExModifyStat,
-    (int(*)(unsigned char*, int)) cm_ExAllocWarEvent, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_DispatchProduction, (int(*)(unsigned char*, int)) cm_DispatchMoveSlot,
-    (int(*)(unsigned char*, int)) cm_ExAllocGraveyardWorker, (int(*)(unsigned char*, int)) cm_ExAllocAlchemist,
-    (int(*)(unsigned char*, int)) cm_ExSimSpecialAction, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExAddStraftat,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExAllocCutscene,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
+	(int (*)(unsigned char*, int)) cm_ChainRecordLookup,
+	(int (*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExSetGebBesitzer,
+	(int (*)(unsigned char*, int)) cm_ExSetWohnsitz,
+	(int (*)(unsigned char*, int)) cm_ExSetGebUpgrade,
+	(int (*)(unsigned char*, int)) cm_ExDestroyBuilding,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExEmployWorker,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExAssignOffice,
+	(int (*)(unsigned char*, int)) cm_ExExecuteOffice,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExAllocCharacter,
+	(int (*)(unsigned char*, int)) cm_ExKillTransporter,
+	(int (*)(unsigned char*, int)) cm_ExCondWrite,
+	(int (*)(unsigned char*, int)) cm_ExCreateGeb,
+	(int (*)(unsigned char*, int)) cm_ExCondWrite,
+	(int (*)(unsigned char*, int)) cm_ExCondWrite,
+	(int (*)(unsigned char*, int)) cm_ExCondWrite,
+	(int (*)(unsigned char*, int)) cm_InitDefaultResponse,
+	(int (*)(unsigned char*, int)) cm_InitDefaultResponse,
+	(int (*)(unsigned char*, int)) cm_InitDefaultResponse,
+	(int (*)(unsigned char*, int)) cm_ExElectionOrTrade,
+	(int (*)(unsigned char*, int)) cm_ExJoinLeaveElection,
+	(int (*)(unsigned char*, int)) cm_InitDefaultResponse,
+	(int (*)(unsigned char*, int)) cm_ExCondWrite2,
+	(int (*)(unsigned char*, int)) cm_ChkEntityLookup,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ExCutsceneReady,
+	(int (*)(unsigned char*, int)) cm_ExModifyHealth,
+	(int (*)(unsigned char*, int)) cm_ExModifyStamina,
+	(int (*)(unsigned char*, int)) cm_ExSimCommand,
+	(int (*)(unsigned char*, int)) cm_ExModifyStat,
+	(int (*)(unsigned char*, int)) cm_ExAllocWarEvent,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_DispatchProduction,
+	(int (*)(unsigned char*, int)) cm_DispatchMoveSlot,
+	(int (*)(unsigned char*, int)) cm_ExAllocGraveyardWorker,
+	(int (*)(unsigned char*, int)) cm_ExAllocAlchemist,
+	(int (*)(unsigned char*, int)) cm_ExSimSpecialAction,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
+	(int (*)(unsigned char*, int)) cm_ChainNoop,
 };
 
 dispatch_fn g_chain_handler_table[106] = {
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChkMoveCredits,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChkSellObjekt, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChkChangeAttribute, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChkChangeBits, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChkSetGebBesitzer, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChkOfficeCandidate, (dispatch_fn) cm_ValidateGeneric, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChkElectionOrTrade,
-    (dispatch_fn) cm_ChkJoinLeaveElection, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChkCutsceneReady, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
-    (dispatch_fn) cm_ChainNoop, (dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkMoveCredits,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkSellObjekt,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkChangeAttribute,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkChangeBits,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkSetGebBesitzer,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkOfficeCandidate,
+	(dispatch_fn) cm_ValidateGeneric,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkElectionOrTrade,
+	(dispatch_fn) cm_ChkJoinLeaveElection,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkCutsceneReady,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
 };
-
 
 typedef unsigned long DWORD;
 
@@ -1301,9 +2282,6 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 #include "../auxillary/plant.h"
-int plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);
-char* plt_FindRecord(void*, unsigned int, unsigned int);
-char* plt_SetPlantMap(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 
 extern int g_dynamic_count;
 
@@ -1314,13 +2292,11 @@ extern int g_dynamic_count;
 
 void gm_AssignBuildingOwner(char*, uint, uint);
 
-
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
 
 void plt_TableLookup(uint, ushort*);
-
 
 void gm_SetBuildingWorkerLimits(uchar*);
 void gm_AllocBuildingDefaults(uchar*);
@@ -1328,7 +2304,6 @@ void gv_UpgradeField(uchar*);
 void gm_ObjectsAvailble(int);
 
 int amt_ExecuteOfficeAssignment(char*);
-
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -1398,9 +2373,7 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src);
  * building, and publishes the new entity id into the player
  * slot at offset 0x264200. Writes result status into result[0]. */
 
-
 /* cm_ExSetHE - proper C */
-
 
 /* cm_ExAddStraftat - proper C */
 
@@ -1440,19 +2413,30 @@ int cm_ChkMoveCredits(int cmd, char* result)
 		field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = field;
 		if (gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x22f9,
-			                   "cm_ChkMoveCredits(): Invalid 'quell_besitzer_id'", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x22f9,
+				"cm_ChkMoveCredits(): Invalid 'quell_besitzer_id'",
+				1
+			);
 			return 1;
 		}
-		if (resolved != 0)
+		if (resolved != 0) {
 			sum_src = (int*) (resolved + 0x5d);
-		else if (entity_or_node != 0)
+		}
+		else if (entity_or_node != 0) {
 			sum_src = (int*) ((char*) entity_or_node + 0x14);
-		else
+		}
+		else {
 			sum_src = (int*) ((char*) ent_c + 0x178);
-		if (gm_QueryEntitySum(*sum_src, *(unsigned char*) (cmd + 0x1c)) - *(int*) (cmd + 0x1d) < 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x231b,
-			                   "cm_ChkMoveCredits(): Not enough money at source", 1);
+		}
+		if (CM_QUERY_ENTITY_SUM(*sum_src, *(unsigned char*) (cmd + 0x1c)) - *(int*) (cmd + 0x1d) < 0) {
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x231b,
+				"cm_ChkMoveCredits(): Not enough money at source",
+				1
+			);
 			return 1;
 		}
 	}
@@ -1460,7 +2444,7 @@ int cm_ChkMoveCredits(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-int cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(int, int);
 /* ADDRESS: GOLDTL 0x004c6ee0 */
 /* ADDRESS: GOLD 0x004c6350 */
 /* ADDRESS: GOLDDE 0x004b46d0 */
@@ -1472,17 +2456,22 @@ int cm_ChkMoveCredits(char* x)
 	int* p;
 
 	if (*(int*) (x + 0x14) != -1) {
-		*(int*) (x + 0x14) = cm_ResolveSpecialEntityId(x, *(int*) (x + 0x14));
-		if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x14)) == 0)
+		*(int*) (x + 0x14) = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x14));
+		if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x14)) == 0) {
 			return 1;
-		if (e1 != 0)
+		}
+		if (e1 != 0) {
 			p = (int*) (e1 + 0x5d);
-		else if (e2 != 0)
+		}
+		else if (e2 != 0) {
 			p = (int*) (e2 + 0x14);
-		else
+		}
+		else {
 			p = (int*) (e3 + 0x178);
-		if (gm_QueryEntitySum(*p, x[0x1c]) - *(int*) (x + 0x1d) < 0)
+		}
+		if (CM_QUERY_ENTITY_SUM(*p, x[0x1c]) - *(int*) (x + 0x1d) < 0) {
 			return 1;
+		}
 	}
 	return 0;
 }
@@ -1499,55 +2488,98 @@ int cm_ChkSellObjekt(char* cmd)
 	int field;
 	unsigned short slot_index;
 
-	if (*(int *) (cmd + 0x14) != -1) {
-		*(int *) (cmd + 0x14) = gm_GetFieldByType(cmd, *(int *) (cmd + 0x14));
-		if (!gm_ResolveEntityById((void **) &t_b, (void **) &t_d, (void **) &t_a, *(int *) (cmd + 0x14))) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x236b, "cm_ChkSellObjekt() Invalid 'quell_besitzer_id'", 8);
+	if (*(int*) (cmd + 0x14) != -1) {
+		*(int*) (cmd + 0x14) = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
+		if (!gm_ResolveEntityById((void**) &t_b, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x14))) {
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x236b,
+				"cm_ChkSellObjekt() Invalid 'quell_besitzer_id'",
+				8
+			);
 			return 1;
 		}
 		list_head = t_b ? t_b + 0x5d : (t_d ? t_d + 0x14 : t_a + 0x178);
-		query_result = (char *) gm_ff_Objekt(*(int *) list_head, 1, 0, *(unsigned short *) (cmd + 0x18));
+		query_result = (char*) gm_ff_Objekt(*(int*) list_head, 1, 0, *(unsigned short*) (cmd + 0x18));
 		if (query_result == 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2383, "cm_ChkSellObjekt() No Objekts at source", 8);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x2383,
+				"cm_ChkSellObjekt() No Objekts at source",
+				8
+			);
 			return 1;
 		}
-		if (*(int *) (query_result + 0xe) < *(int *) (cmd + 0x1f)) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x238f, "cm_ChkSellObjekt() Not enough Objekts at source", 8);
+		if (*(int*) (query_result + 0xe) < *(int*) (cmd + 0x1f)) {
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x238f,
+				"cm_ChkSellObjekt() Not enough Objekts at source",
+				8
+			);
 			return 1;
 		}
 	}
-	if (*(int *) (cmd + 0x10) != -1) {
-		*(int *) (cmd + 0x10) = gm_GetFieldByType(cmd, *(int *) (cmd + 0x10));
-		if (!gm_ResolveEntityById((void **) &t_c, (void **) &t_d, (void **) &t_a, *(int *) (cmd + 0x10))) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23ab, "cm_ChkSellObjekt() Invalid 'ziel_besitzer_id'", 8);
+	if (*(int*) (cmd + 0x10) != -1) {
+		*(int*) (cmd + 0x10) = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+		if (!gm_ResolveEntityById((void**) &t_c, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x10))) {
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x23ab,
+				"cm_ChkSellObjekt() Invalid 'ziel_besitzer_id'",
+				8
+			);
 			return 1;
 		}
 		if (t_c) {
-			slot_index = *(unsigned short *) (t_c + 0x27);
+			slot_index = *(unsigned short*) (t_c + 0x27);
 			if (slot_index != 0xffff) {
-				list_head = (char *) ((int) g_slot_table + slot_index * 0x21c);
-			} else {
+				list_head = (char*) ((int) g_slot_table + slot_index * 0x21c);
+			}
+			else {
 				list_head = 0;
 			}
-		} else if (t_d) {
-			slot_index = *(unsigned short *) t_d;
+		}
+		else if (t_d) {
+			slot_index = *(unsigned short*) t_d;
 			if (slot_index == 0x2a || slot_index == 0x116 || slot_index == 0x1dd) {
-				if (gm_eval_SlotVoll(t_d, *(unsigned short *) (cmd + 0x18), *(int *) (cmd + 0x1f)) < *(int *) (cmd + 0x1f)) {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23cd, "cm_ChkSellObjekt() Lager voll", 8);
+				if (gm_eval_SlotVoll(t_d, *(unsigned short*) (cmd + 0x18), *(int*) (cmd + 0x1f)) <
+					*(int*) (cmd + 0x1f)) {
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x23cd,
+						"cm_ChkSellObjekt() Lager voll",
+						8
+					);
 					return 1;
 				}
 			}
-			list_head = gm_ResolveParentEntity(t_d);
-		} else {
-			if (gm_CheckInventoryCapacity(t_a, *(unsigned short *) (cmd + 0x18), *(int *) (cmd + 0x1f)) < *(int *) (cmd + 0x1f)) {
-				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23e3, "cm_ChkSellObjekt() Inventory voll", 8);
+			list_head = (char*) gm_ResolveParentEntity((short*) t_d);
+		}
+		else {
+			if (gm_CheckInventoryCapacity(t_a, *(unsigned short*) (cmd + 0x18), *(int*) (cmd + 0x1f)) <
+				*(int*) (cmd + 0x1f)) {
+				LogMessageInternal(
+					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+					0x23e3,
+					"cm_ChkSellObjekt() Inventory voll",
+					8
+				);
 				return 1;
 			}
 			list_head = t_a;
 		}
-		if (*(int *) (cmd + 0x23) != 0 && list_head != 0) {
-			if (((int (*) (int, unsigned char)) gm_QueryEntitySum)(*(int *) (list_head + 0x178), *(unsigned char *) (cmd + 0x1e)) < *(int *) (cmd + 0x1f) * *(int *) (cmd + 0x23)) {
-				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23ff, "cm_ChkSellObjekt() Not enough Credits at destination", 8);
+		if (*(int*) (cmd + 0x23) != 0 && list_head != 0) {
+			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(
+					*(int*) (list_head + 0x178),
+					*(unsigned char*) (cmd + 0x1e)
+				) < *(int*) (cmd + 0x1f) * *(int*) (cmd + 0x23)) {
+				LogMessageInternal(
+					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+					0x23ff,
+					"cm_ChkSellObjekt() Not enough Credits at destination",
+					8
+				);
 				return 1;
 			}
 		}
@@ -1560,7 +2592,6 @@ int cm_ChkSellObjekt(char* cmd)
 /* Validation handler: resolves entity by ID and validates each
  * attribute field descriptor (kind/value/offset) in the command
  * payload. Returns 1 on invalid entity ID. */
-
 
 int cm_ChkChangeAttribute(int cmd, char* result)
 {
@@ -1576,52 +2607,81 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	char* rec;
 	int entity_id;
 
-	*(int *) (cmd + 0x10) = gm_GetFieldByType((char *) cmd, *(int *) (cmd + 0x10));
-	if (!gm_ResolveEntityById((void **) &t_b, (void **) &t_a, (void **) &t_d, *(int *) (cmd + 0x10))) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x243d, "cm_ChkChangeAttribute() Invalid Id", 1);
+	*(int*) (cmd + 0x10) = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	if (!gm_ResolveEntityById((void**) &t_b, (void**) &t_a, (void**) &t_d, *(int*) (cmd + 0x10))) {
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x243d,
+			"cm_ChkChangeAttribute() Invalid Id",
+			1
+		);
 		return 1;
 	}
-	if (t_b)
+	if (t_b) {
 		base = t_b;
-	else if (t_a)
+	}
+	else if (t_a) {
 		base = t_a;
-	else
+	}
+	else {
 		base = t_d;
-	field_cursor = (char *) cmd + 0x15;
-	for (i = 0; i < *(unsigned char *) (cmd + 0x14); i++) {
-		kind = *(signed char *) field_cursor;
+	}
+	field_cursor = (char*) cmd + 0x15;
+	for (i = 0; i < *(unsigned char*) (cmd + 0x14); i++) {
+		kind = *(signed char*) field_cursor;
 		field_cursor++;
-		n = *(signed char *) field_cursor;
+		n = *(signed char*) field_cursor;
 		field_cursor++;
-		addr = *(unsigned short *) field_cursor + (int) base;
+		addr = *(unsigned short*) field_cursor + (int) base;
 		field_cursor += 2;
 		if (t_d != 0) {
 			if (addr == (int) t_d + 4) {
-				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2479, "cm_ChkChangeAttribute() Invalid action on player <<Change ID>>", 1);
+				LogMessageInternal(
+					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+					0x2479,
+					"cm_ChkChangeAttribute() Invalid action on player <<Change ID>>",
+					1
+				);
 				return 1;
 			}
 			if (addr == (int) t_d + 0x5c) {
-				entity_id = *(int *) field_cursor + *(int *) (t_d + 0x5c);
-				rec = (char *) gm_LookupEntityRecordById(entity_id);
+				entity_id = *(int*) field_cursor + *(int*) (t_d + 0x5c);
+				rec = (char*) gm_LookupEntityRecordById(entity_id);
 				if (rec == 0) {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x249b, "cm_ChkChangeAttribute() Invalid action on player <<ID does not exist>>", 1);
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x249b,
+						"cm_ChkChangeAttribute() Invalid action on player <<ID does not exist>>",
+						1
+					);
 					return 1;
 				}
-				if (*(int *) (rec + 0x5c) != -1 && *(int *) (rec + 0x5c) != *(int *) (t_d + 4)) {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x24a5, "cm_ChkChangeAttribute() Invalid action on player <<PartnerID already set>>", 1);
+				if (*(int*) (rec + 0x5c) != -1 && *(int*) (rec + 0x5c) != *(int*) (t_d + 4)) {
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x24a5,
+						"cm_ChkChangeAttribute() Invalid action on player <<PartnerID already set>>",
+						1
+					);
 					return 1;
 				}
 			}
 		}
 		switch (kind) {
 		case 1:
-			if ((unsigned) n > 0) field_cursor += n;
+			if ((unsigned) n > 0) {
+				field_cursor += n;
+			}
 			break;
 		case 2:
-			if ((unsigned) n > 0) field_cursor += 2 * n;
+			if ((unsigned) n > 0) {
+				field_cursor += 2 * n;
+			}
 			break;
 		case 4:
-			if ((unsigned) n > 0) field_cursor += 4 * n;
+			if ((unsigned) n > 0) {
+				field_cursor += 4 * n;
+			}
 			break;
 		}
 	}
@@ -1639,16 +2699,26 @@ int cm_ChkChangeBits(int cmd, char* result)
 	int field;
 
 	(void) result;
-	field = gm_GetFieldByType((char*) cmd, *(int *) (cmd + 0x10));
-	*(int *) (cmd + 0x10) = field;
+	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	*(int*) (cmd + 0x10) = field;
 	if (gm_ResolveEntityById(&ent_a, &entity_or_node, &ent_c, field) == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x250d, "cm_ChkChangeBits() Invalid Id", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x250d,
+			"cm_ChkChangeBits() Invalid Id",
+			1
+		);
 		return 1;
 	}
 	sel = ent_a ? ent_a : (entity_or_node ? entity_or_node : ent_c);
-	if (ent_c != 0 && *(int *) (cmd + 0x14) + (int) sel == (int) ent_c + 0x1c8 &&
-	    (*(int *) (cmd + 0x1c) & 0x800000) && (*(int *) ((char*) ent_c + 0x1c8) & 0x800000)) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2533, "cm_ChkChangeBits() Invalid action on player flags <<pef_GELIEBTE already set>>", 1);
+	if (ent_c != 0 && *(int*) (cmd + 0x14) + (int) sel == (int) ent_c + 0x1c8 && (*(int*) (cmd + 0x1c) & 0x800000) &&
+		(*(int*) ((char*) ent_c + 0x1c8) & 0x800000)) {
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x2533,
+			"cm_ChkChangeBits() Invalid action on player flags <<pef_GELIEBTE already set>>",
+			1
+		);
 		return 1;
 	}
 	return 0;
@@ -1666,13 +2736,15 @@ int cm_ChkChangeBits(char* cmd)
 	char* e3;
 	char* target;
 
-	*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x10));
-	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (cmd + 0x10)) == 0)
+	*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId((int) cmd, *(int*) (cmd + 0x10));
+	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (cmd + 0x10)) == 0) {
 		return 1;
+	}
 	target = e1 != 0 ? e1 : (e2 != 0 ? e2 : e3);
 	if (e3 != 0 && target + *(int*) (cmd + 0x14) == e3 + 0x1c8 && (*(int*) (cmd + 0x1c) & 0x800000) != 0 &&
-	    (*(int*) (e3 + 0x1c8) & 0x800000) != 0)
+		(*(int*) (e3 + 0x1c8) & 0x800000) != 0) {
 		return 1;
+	}
 	return 0;
 }
 #endif
@@ -1718,7 +2790,6 @@ int cm_ChkSetGebBesitzer(int* args)
 /* Validation handler: checks if the entity described by the command
  * payload at offset 0x10 is eligible for an office position. Returns
  * 1 when the candidate is valid, 0 otherwise. */
-
 
 int cm_ChkOfficeCandidate(void* obj)
 {
@@ -1785,7 +2856,6 @@ int cm_ChkElectionOrTrade(int cmd)
  * in the election slots and an empty slot exists. For 'leav',
  * verifies the player is actually in a slot. */
 
-
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000c300 */
 int cm_ChkJoinLeaveElection(int* cmd)
@@ -1797,51 +2867,77 @@ int cm_ChkJoinLeaveElection(int* cmd)
 	unsigned short slot_index;
 	char* rec;
 
-	action = *(int *) ((char *) cmd + 0x10);
+	action = *(int*) ((char*) cmd + 0x10);
 	if (action == 0x6a6f696e) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) ((char *) cmd + 0x18));
-		if (query_result == 0) return 1;
-		query_result = (char *) gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d);
-		if (query_result == 0) return 1;
-		player = *(int *) ((char *) cmd + 0x14);
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
+		}
+		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		if (query_result == 0) {
+			return 1;
+		}
+		player = *(int*) ((char*) cmd + 0x14);
 		for (i = 0; i < 4; i++) {
-			if (*(int *) (query_result + 0x1c + i * 4) == player) return 1;
+			if (*(int*) (query_result + 0x1c + i * 4) == player) {
+				return 1;
+			}
 		}
 		i = 0;
-		while (i < 4 && *(int *) (query_result + 0x1c + i * 4) != -1) {
+		while (i < 4 && *(int*) (query_result + 0x1c + i * 4) != -1) {
 			i++;
 		}
-		if (i >= 4) return 1;
+		if (i >= 4) {
+			return 1;
+		}
 		return 0;
 	}
 	if (action == 0x6c656176) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) ((char *) cmd + 0x18));
-		if (query_result == 0) return 1;
-		query_result = (char *) gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d);
-		if (query_result == 0) return 1;
-		player = *(int *) ((char *) cmd + 0x14);
-		for (i = 0; i < 4; i++) {
-			if (*(int *) (query_result + 0x1c + i * 4) == player) break;
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
 		}
-		if (i >= 4) return 1;
+		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		if (query_result == 0) {
+			return 1;
+		}
+		player = *(int*) ((char*) cmd + 0x14);
+		for (i = 0; i < 4; i++) {
+			if (*(int*) (query_result + 0x1c + i * 4) == player) {
+				break;
+			}
+		}
+		if (i >= 4) {
+			return 1;
+		}
 		return 0;
 	}
 	if (action == 0x636c6572) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) ((char *) cmd + 0x18));
-		if (query_result == 0) return 1;
-		slot_index = *(unsigned short *) (query_result + 0x27);
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
+		}
+		slot_index = *(unsigned short*) (query_result + 0x27);
 		if (slot_index != 0xffff) {
-			rec = (char *) ((int) g_slot_table + slot_index * 0x21c);
-			if (rec == 0) goto cler_query;
-			if (rec == (char *) g_entity_table_end) goto cler_query;
-			if (*(unsigned char *) (rec + 8) == 0) goto cler_query;
-			if (*(unsigned char *) (rec + 2) != 0xf) return 1;
+			rec = (char*) ((int) g_slot_table + slot_index * 0x21c);
+			if (rec == 0) {
+				goto cler_query;
+			}
+			if (rec == (char*) g_entity_table_end) {
+				goto cler_query;
+			}
+			if (*(unsigned char*) (rec + 8) == 0) {
+				goto cler_query;
+			}
+			if (*(unsigned char*) (rec + 2) != 0xf) {
+				return 1;
+			}
 		}
 		goto cler_query;
 	}
 	return 1;
 cler_query:
-	return gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
+	return gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
 }
 #endif
 #if !defined(REBREW_SERVER)
@@ -1857,51 +2953,77 @@ int cm_ChkJoinLeaveElection(int* cmd)
 	unsigned short slot_index;
 	char* rec;
 
-	action = *(int *) ((char *) cmd + 0x10);
+	action = *(int*) ((char*) cmd + 0x10);
 	if (action == 0x6a6f696e) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) ((char *) cmd + 0x18));
-		if (query_result == 0) return 1;
-		query_result = (char *) gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d);
-		if (query_result == 0) return 1;
-		player = *(int *) ((char *) cmd + 0x14);
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
+		}
+		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		if (query_result == 0) {
+			return 1;
+		}
+		player = *(int*) ((char*) cmd + 0x14);
 		for (i = 0; i < 4; i++) {
-			if (*(int *) (query_result + 0x1c + i * 4) == player) return 1;
+			if (*(int*) (query_result + 0x1c + i * 4) == player) {
+				return 1;
+			}
 		}
 		i = 0;
-		while (i < 4 && *(int *) (query_result + 0x1c + i * 4) != -1) {
+		while (i < 4 && *(int*) (query_result + 0x1c + i * 4) != -1) {
 			i++;
 		}
-		if (i >= 4) return 1;
+		if (i >= 4) {
+			return 1;
+		}
 		return 0;
 	}
 	if (action == 0x6c656176) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) ((char *) cmd + 0x18));
-		if (query_result == 0) return 1;
-		query_result = (char *) gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d);
-		if (query_result == 0) return 1;
-		player = *(int *) ((char *) cmd + 0x14);
-		for (i = 0; i < 4; i++) {
-			if (*(int *) (query_result + 0x1c + i * 4) == player) break;
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
 		}
-		if (i >= 4) return 1;
+		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		if (query_result == 0) {
+			return 1;
+		}
+		player = *(int*) ((char*) cmd + 0x14);
+		for (i = 0; i < 4; i++) {
+			if (*(int*) (query_result + 0x1c + i * 4) == player) {
+				break;
+			}
+		}
+		if (i >= 4) {
+			return 1;
+		}
 		return 0;
 	}
 	if (action == 0x636c6572) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) ((char *) cmd + 0x18));
-		if (query_result == 0) return 1;
-		slot_index = *(unsigned short *) (query_result + 0x27);
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
+		}
+		slot_index = *(unsigned short*) (query_result + 0x27);
 		if (slot_index != 0xffff) {
-			rec = (char *) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[slot_index]));
-			if (rec == 0) goto cler_query;
-			if (rec == (char *) ((unsigned short*) (*(unsigned int*)&gm_CityEntity))) goto cler_query;
-			if (*(unsigned char *) (rec + 8) == 0) goto cler_query;
-			if (*(unsigned char *) (rec + 2) != 0xf) return 1;
+			rec = (char*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slot_index]));
+			if (rec == 0) {
+				goto cler_query;
+			}
+			if (rec == (char*) ((unsigned short*) (*(unsigned int*) &gm_CityEntity))) {
+				goto cler_query;
+			}
+			if (*(unsigned char*) (rec + 8) == 0) {
+				goto cler_query;
+			}
+			if (*(unsigned char*) (rec + 2) != 0xf) {
+				return 1;
+			}
 		}
 		goto cler_query;
 	}
 	return 1;
 cler_query:
-	return gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
+	return gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
 }
 #endif
 
@@ -1918,16 +3040,19 @@ int cm_ChkCutsceneReady(char* obj)
 	int* id_ptr;
 	int i;
 
-	if (*(int *)(obj + 0x10) == -1) {
+	if (*(int*) (obj + 0x10) == -1) {
 		return 1;
 	}
-	for (i = 0, id_ptr = (int *)(obj + 0x14); i < 0x10; i++, id_ptr++) {
+	for (i = 0, id_ptr = (int*) (obj + 0x14); i < 0x10; i++, id_ptr++) {
 		entity_ptr = gm_LookupEntityRecordById(*id_ptr);
-		if (entity_ptr != 0 &&
-		    (*(char *)(entity_ptr + 2) == '\x06' || *(char *)(entity_ptr + 2) == '\a') &&
-		    *(int *)(entity_ptr + 0x20c) != -1 &&
-		    *(int *)(entity_ptr + 0x20c) != *(int *)(obj + 0x10)) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x26db, "cm_ChkCutsceneReady(): failed...", 1);
+		if (entity_ptr != 0 && (*(char*) (entity_ptr + 2) == '\x06' || *(char*) (entity_ptr + 2) == '\a') &&
+			*(int*) (entity_ptr + 0x20c) != -1 && *(int*) (entity_ptr + 0x20c) != *(int*) (obj + 0x10)) {
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x26db,
+				"cm_ChkCutsceneReady(): failed...",
+				1
+			);
 			return 1;
 		}
 	}
@@ -2025,8 +3150,11 @@ int cm_RejectCommand(void)
 #endif
 
 #if defined(REBREW_SERVERDE)
-#include "cm_AllocateLoadBuffer.c"
-#include "cm_AppendLoadChunk.c"
+/* The German server load handlers share declarations in this order. */
+/* clang-format off */
+#include "cm_AllocateLoadBuffer.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
+#include "cm_AppendLoadChunk.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
+/* clang-format on */
 #endif
 
 int cm_ExAllocRaum(int cmd, char* result)
@@ -2044,8 +3172,8 @@ int cm_ExAllocRaum(int cmd, char* result)
 		*(int*) (cmd + 0x16) = field_id;
 		i = 0;
 		while ((ushort) i < 0x300) {
-			if (*(ushort*) (g_slot_table + (uint)(ushort) i * 0x21c) != (ushort) 0xffff &&
-				*(int*) (g_slot_table + (uint)(ushort) i * 0x21c + 4) == field_id) {
+			if (*(ushort*) (g_slot_table + (uint) (ushort) i * 0x21c) != (ushort) 0xffff &&
+				*(int*) (g_slot_table + (uint) (ushort) i * 0x21c + 4) == field_id) {
 				break;
 			}
 			i = i + 1;
@@ -2062,15 +3190,10 @@ int cm_ExAllocRaum(int cmd, char* result)
 	}
 	building = gm_AllocGebaeude(*(uchar*) (cmd + 0x14), i);
 	if (building == (char*) 0) {
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
-			0x2817,
-			"gm_AllocGebaeude() failed",
-			1
-		);
+		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2817, "gm_AllocGebaeude() failed", 1);
 		return 1;
 	}
-	((player_slot*) g_connections)[(uint) *(uchar*) (cmd + 3)].data = *(int*) (building + 1);
+	((player_slot*) g_connections)[(uint) * (uchar*) (cmd + 3)].data = *(int*) (building + 1);
 	*(ushort*) (building + 0x5a) = *(ushort*) (cmd + 0x1a);
 	if (*(int*) (cmd + 0x1c) != 0) {
 		*(copy_12_dwords*) (building + 0x65) = *(copy_12_dwords*) (cmd + 0x20);
@@ -2137,7 +3260,7 @@ int cm_ExAllocSpieler(int cmd, char* result)
 		);
 		return 1;
 	}
-	*(int*) (g_connections + (uint) *(uchar*) (cmd + 3) * 0x264264 + 0x264200) =
+	*(int*) (g_connections + (uint) * (uchar*) (cmd + 3) * 0x264264 + 0x264200) =
 		*(int*) (g_slot_table + entity_index * 0x21c + 4);
 	if (result != (char*) 0) {
 		entity_ptr = g_slot_table + entity_index * 0x21c;
@@ -2161,18 +3284,25 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	{
 		char* c = (char*) cmd;
 		unsigned int kind;
-		*(int*)(c + 0x10) = gm_NextObjectId;
-		*(int*)(c + 0x45) = rand();
-		srv_SeedRandom(*(int*)(c + 0x22));
-		if (result)
+		*(int*) (c + 0x10) = gm_NextObjectId;
+		*(int*) (c + 0x45) = rand();
+		srv_SeedRandom(*(int*) (c + 0x22));
+		if (result) {
 			kind = 6;
-		else
+		}
+		else {
 			kind = 7;
-		entity = gm_AllocSpieler(kind,
-			*(int*)(c + 0x14), *(int*)(c + 0x18),
-			*(unsigned short*)(c + 0x1c), 0,
-			(unsigned char)*(char*)(c + 0x1e), 0,
-			(unsigned char)*(char*)(c + 0x23));
+		}
+		entity = gm_AllocSpieler(
+			kind,
+			*(int*) (c + 0x14),
+			*(int*) (c + 0x18),
+			*(unsigned short*) (c + 0x1c),
+			0,
+			(unsigned char) *(char*) (c + 0x1e),
+			0,
+			(unsigned char) *(char*) (c + 0x23)
+		);
 	}
 	entity = entity & 0xffff;
 	if (entity == 0xffff) {
@@ -2181,24 +3311,25 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	}
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2917, "ClientSpieler erzeugt", 1);
 	off = entity * 0x21c;
-	hash_index = 0x99099 * (unsigned char)*(char*)(cmd + 3);
-	*(int*)((int) g_connections + 0x264200 + hash_index * 4) = *(int*)(g_slot_table + off + 4);
-	strncpy(g_slot_table + off + 0x30, (char*)cmd + 0x25, 0x10);
+	hash_index = 0x99099 * (unsigned char) *(char*) (cmd + 3);
+	*(int*) ((int) g_connections + 0x264200 + hash_index * 4) = *(int*) (g_slot_table + off + 4);
+	strncpy(g_slot_table + off + 0x30, (char*) cmd + 0x25, 0x10);
 	entry = gm_GetEntityTableEntry(g_slot_table + off);
 	if (entry != 0) {
-		*(unsigned short*)entry = *(unsigned short*)(g_slot_table + off + 0x50);
-		strncpy((char*)entry + 2, (char*)cmd + 0x35, 0x10);
-		strncpy(g_slot_table + off + 0x40, (char*)cmd + 0x35, 0x10);
-		r2 = (char*)gm_LookupEntityRecordById(*(int*)(g_slot_table + off + 0x60));
-		if (r2 != 0)
-			strncpy(r2 + 0x40, (char*)cmd + 0x35, 0x10);
+		*(unsigned short*) entry = *(unsigned short*) (g_slot_table + off + 0x50);
+		strncpy((char*) entry + 2, (char*) cmd + 0x35, 0x10);
+		strncpy(g_slot_table + off + 0x40, (char*) cmd + 0x35, 0x10);
+		r2 = (char*) gm_LookupEntityRecordById(*(int*) (g_slot_table + off + 0x60));
+		if (r2 != 0) {
+			strncpy(r2 + 0x40, (char*) cmd + 0x35, 0x10);
+		}
 	}
-	*(int*)(g_slot_table + off + 0x54) = *(int*)(cmd + 0x1f);
-	*(unsigned char*)(g_slot_table + off + 0xc) = *(unsigned char*)(cmd + 0x24);
-	if (result != (char*)0) {
+	*(int*) (g_slot_table + off + 0x54) = *(int*) (cmd + 0x1f);
+	*(unsigned char*) (g_slot_table + off + 0xc) = *(unsigned char*) (cmd + 0x24);
+	if (result != (char*) 0) {
 		result[0] = 1;
 		result[1] = 1;
-		*(char**)(result + 6) = g_slot_table + off;
+		*(char**) (result + 6) = g_slot_table + off;
 	}
 	return 0;
 }
@@ -2256,8 +3387,9 @@ int cm_ExChangePlayerIdentity(char* cmd, char* result)
 				gv_RequestAddCandidateToOfficePool(h, obj, *val, gm_GetEntitySlotIndex(*(int*) (obj + 0x65), val));
 			}
 			result[1] = 1;
-			*(ENTITY_RECORD_VIEW**) (result + 6) = ((ENTITY_RECORD_VIEW *)gm_EntitySlotTable) + idx;
-		} else {
+			*(ENTITY_RECORD_VIEW**) (result + 6) = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable) + idx;
+		}
+		else {
 			result[1] = 0;
 			*(int*) (result + 6) = 0;
 		}
@@ -2269,7 +3401,6 @@ int cm_ExChangePlayerIdentity(char* cmd, char* result)
 /* Execution handler: frees/deallocates a game entity. Resolves
  * entity by ID and removes it from the game world. Logs error
  * on invalid entity ID. */
-
 
 int cm_ExFree(int cmd, char* result)
 {
@@ -2284,7 +3415,12 @@ int cm_ExFree(int cmd, char* result)
 	field &= 0xffff;
 	rc = gm_ResolveEntityById(&dyn, &exist, &static_rec, field);
 	if (rc == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2a09, "Invalid Id for cmdt_FREE in cm_ExecCommand()", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x2a09,
+			"Invalid Id for cmdt_FREE in cm_ExecCommand()",
+			1
+		);
 		return 1;
 	}
 	if (dyn != 0) {
@@ -2292,9 +3428,15 @@ int cm_ExFree(int cmd, char* result)
 		if (rc != 0) {
 			return 1;
 		}
-	} else {
+	}
+	else {
 		if (exist != 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2a21, "cm_ExFree(): Can't free Objects", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x2a21,
+				"cm_ExFree(): Can't free Objects",
+				1
+			);
 			return 1;
 		}
 		gm_KillSpieler((unsigned short) *(unsigned short*) static_rec, 1);
@@ -2467,302 +3609,364 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	short entity_type;
 	char obj_category;
 
-	source_owner_entity = (short*)0;
-	*(int*)(cmd + 0x1a) = gm_NextObjectId;
-	dest_owner_entity = (short*)0;
-	resolved_dynamic = (short*)0;
-	dest_game_object = (ushort*)0;
-	source_dynamic_entity = (short*)0;
-	source_object = (ushort*)0;
-	dest_dynamic_entity = (short*)0;
-	source_container_ptr = (char**)0;
-	source_existing_entity = (void*)0;
-	dest_existing_entity = (char*)0;
-	source_static_entity = (short*)0;
-	if (*(int*)(cmd + 0x14) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x14));
-		*(int*)(cmd + 0x14) = resolve_result;
+	source_owner_entity = (short*) 0;
+	*(int*) (cmd + 0x1a) = gm_NextObjectId;
+	dest_owner_entity = (short*) 0;
+	resolved_dynamic = (short*) 0;
+	dest_game_object = (ushort*) 0;
+	source_dynamic_entity = (short*) 0;
+	source_object = (ushort*) 0;
+	dest_dynamic_entity = (short*) 0;
+	source_container_ptr = (char**) 0;
+	source_existing_entity = (void*) 0;
+	dest_existing_entity = (char*) 0;
+	source_static_entity = (short*) 0;
+	if (*(int*) (cmd + 0x14) != -1) {
+		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
+		*(int*) (cmd + 0x14) = resolve_result;
 		resolve_result = gm_ResolveEntityById(
 			&source_existing_entity,
-			(void**)&resolved_dynamic,
-			(void**)&source_static_entity,
+			(void**) &resolved_dynamic,
+			(void**) &source_static_entity,
 			resolve_result
 		);
 		if (resolve_result == 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c05, "cm_ExSellObjekt() Invalid 'quell_besitzer_id'", 8);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x2c05,
+				"cm_ExSellObjekt() Invalid 'quell_besitzer_id'",
+				8
+			);
 			return 1;
 		}
-		if (source_existing_entity != (void*)0) {
-			source_container_ptr = (char**)((int)source_existing_entity + 0x5d);
-			if (*(ushort*)((int)source_existing_entity + 0x27) != 0xffff) {
-				source_owner_entity = (short*)(g_slot_table +
-					(uint)*(ushort*)((int)source_existing_entity + 0x27) * 0x21c);
-			} else {
-				source_owner_entity = (short*)0;
+		if (source_existing_entity != (void*) 0) {
+			source_container_ptr = (char**) ((int) source_existing_entity + 0x5d);
+			if (*(ushort*) ((int) source_existing_entity + 0x27) != 0xffff) {
+				source_owner_entity =
+					(short*) (g_slot_table + (uint) * (ushort*) ((int) source_existing_entity + 0x27) * 0x21c);
 			}
-		} else if (resolved_dynamic != (short*)0) {
+			else {
+				source_owner_entity = (short*) 0;
+			}
+		}
+		else if (resolved_dynamic != (short*) 0) {
 			entity_type = *resolved_dynamic;
-			if (entity_type == 0x2a || entity_type == 0x1db ||
-				entity_type == 0x1dc || entity_type == 0x116 ||
+			if (entity_type == 0x2a || entity_type == 0x1db || entity_type == 0x1dc || entity_type == 0x116 ||
 				entity_type == 0x1dd) {
 				source_dynamic_entity = resolved_dynamic;
 			}
-			source_container_ptr = (char**)(resolved_dynamic + 10);
+			source_container_ptr = (char**) (resolved_dynamic + 10);
 			source_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
-			if (source_owner_entity == (short*)0) {
-				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c2f, "cm_ExSellObjekt() Invalid 'gm_eval_ObjektBesitzer'", 8);
+			if (source_owner_entity == (short*) 0) {
+				LogMessageInternal(
+					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+					0x2c2f,
+					"cm_ExSellObjekt() Invalid 'gm_eval_ObjektBesitzer'",
+					8
+				);
 				return 1;
 			}
-		} else {
-			source_owner_entity = source_static_entity;
-			source_container_ptr = (char**)(source_static_entity + 0xbc);
 		}
-		source_object = (ushort*)gm_ff_Objekt((int)*source_container_ptr, 1, 0, (uint)*(ushort*)(cmd + 0x18));
-		if (source_object == (ushort*)0) {
+		else {
+			source_owner_entity = source_static_entity;
+			source_container_ptr = (char**) (source_static_entity + 0xbc);
+		}
+		source_object = (ushort*) gm_ff_Objekt((int) *source_container_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+		if (source_object == (ushort*) 0) {
 			sprintf(
 				log_buffer,
 				"cm_ExSellObjekt(): Object not found: ObjProt:%i Menge:%i CmdCnt:",
-				(uint)*(ushort*)(cmd + 0x18),
-				*(int*)(cmd + 0x1f),
-				*(int*)(cmd + 8)
+				(uint) * (ushort*) (cmd + 0x18),
+				*(int*) (cmd + 0x1f),
+				*(int*) (cmd + 8)
 			);
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c53, log_buffer, 8);
 			return 1;
 		}
-		if (source_dynamic_entity != (short*)0) {
-			resolve_result = *(int*)(cmd + 0x1f);
-			amount = gm_GetMsgField((int)source_dynamic_entity, (int)source_object);
+		if (source_dynamic_entity != (short*) 0) {
+			resolve_result = *(int*) (cmd + 0x1f);
+			amount = gm_GetMsgField((int) source_dynamic_entity, (int) source_object);
 			if (amount < resolve_result) {
 				sprintf(
 					log_buffer,
 					"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-					(uint)*(ushort*)(cmd + 0x18),
+					(uint) * (ushort*) (cmd + 0x18),
 					resolve_result,
-					*(int*)(cmd + 8)
+					*(int*) (cmd + 8)
 				);
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c75, log_buffer, 8);
 				return 1;
 			}
 		}
-		if (*(int*)(source_object + 7) < *(int*)(cmd + 0x1f)) {
+		if (*(int*) (source_object + 7) < *(int*) (cmd + 0x1f)) {
 			sprintf(
 				log_buffer,
 				"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-				(uint)*(ushort*)(cmd + 0x18),
-				*(int*)(cmd + 0x1f),
-				*(int*)(cmd + 8)
+				(uint) * (ushort*) (cmd + 0x18),
+				*(int*) (cmd + 0x1f),
+				*(int*) (cmd + 8)
 			);
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c97, log_buffer, 8);
 			return 1;
 		}
-		if (*(int*)(cmd + 0x23) != 0 && source_owner_entity != (short*)0) {
-			((int (*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(source_owner_entity + 0xbc), cmd[0x1e]);
+		if (*(int*) (cmd + 0x23) != 0 && source_owner_entity != (short*) 0) {
+			((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (source_owner_entity + 0xbc), cmd[0x1e]);
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x10));
-		*(int*)(cmd + 0x10) = resolve_result;
+	if (*(int*) (cmd + 0x10) != -1) {
+		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+		*(int*) (cmd + 0x10) = resolve_result;
 		resolve_result = gm_ResolveEntityById(
-			(void**)&dest_existing_entity,
-			(void**)&resolved_dynamic,
-			(void**)&source_static_entity,
+			(void**) &dest_existing_entity,
+			(void**) &resolved_dynamic,
+			(void**) &source_static_entity,
 			resolve_result
 		);
 		if (resolve_result == 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2cdd, "cm_ExSellObjekt() Invalid 'ziel_besitzer_id'", 8);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x2cdd,
+				"cm_ExSellObjekt() Invalid 'ziel_besitzer_id'",
+				8
+			);
 			return 1;
 		}
-		if (dest_existing_entity != (char*)0) {
-			linked_list_ptr = (int*)(dest_existing_entity + 0x5d);
-			if (*(ushort*)(dest_existing_entity + 0x27) != 0xffff) {
-				dest_owner_entity = (short*)(g_slot_table +
-					(uint)*(ushort*)(dest_existing_entity + 0x27) * 0x21c);
-			} else {
-				dest_owner_entity = (short*)0;
+		if (dest_existing_entity != (char*) 0) {
+			linked_list_ptr = (int*) (dest_existing_entity + 0x5d);
+			if (*(ushort*) (dest_existing_entity + 0x27) != 0xffff) {
+				dest_owner_entity = (short*) (g_slot_table + (uint) * (ushort*) (dest_existing_entity + 0x27) * 0x21c);
 			}
-		} else if (resolved_dynamic != (short*)0) {
+			else {
+				dest_owner_entity = (short*) 0;
+			}
+		}
+		else if (resolved_dynamic != (short*) 0) {
 			entity_type = *resolved_dynamic;
-			if (entity_type == 0x2a || entity_type == 0x1db ||
-				entity_type == 0x1dc || entity_type == 0x116) {
+			if (entity_type == 0x2a || entity_type == 0x1db || entity_type == 0x1dc || entity_type == 0x116) {
 				dest_dynamic_entity = resolved_dynamic;
 			}
-			if (dest_dynamic_entity != (short*)0 || entity_type == 0x1dd) {
-				resolve_result = gm_eval_SlotVoll(
-					(char*)resolved_dynamic,
-					(uint)*(ushort*)(cmd + 0x18),
-					*(int*)(cmd + 0x1f)
-				);
-				if (resolve_result < *(int*)(cmd + 0x1f)) {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2d1b, "cm_ExSellObjekt() Lager voll", 8);
+			if (dest_dynamic_entity != (short*) 0 || entity_type == 0x1dd) {
+				resolve_result =
+					gm_eval_SlotVoll((char*) resolved_dynamic, (uint) * (ushort*) (cmd + 0x18), *(int*) (cmd + 0x1f));
+				if (resolve_result < *(int*) (cmd + 0x1f)) {
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x2d1b,
+						"cm_ExSellObjekt() Lager voll",
+						8
+					);
 					return 1;
 				}
 			}
-			linked_list_ptr = (int*)(resolved_dynamic + 10);
+			linked_list_ptr = (int*) (resolved_dynamic + 10);
 			dest_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
-		} else {
-			linked_list_ptr = (int*)(source_static_entity + 0xbc);
+		}
+		else {
+			linked_list_ptr = (int*) (source_static_entity + 0xbc);
 			dest_owner_entity = source_static_entity;
 		}
-		if (*(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41) == '\x1d') {
-			dest_game_object = (ushort*)0;
-		} else {
-			dest_game_object = (ushort*)gm_ff_Objekt(*linked_list_ptr, 1, 0, (uint)*(ushort*)(cmd + 0x18));
+		if (*(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41) == '\x1d') {
+			dest_game_object = (ushort*) 0;
 		}
-		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
-			resolve_result = ((int (*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(dest_owner_entity + 0xbc), cmd[0x1e]);
-			if (resolve_result < *(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)) {
-				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2d4f, "cm_ExSellObjekt() Not enough Credits at destination", 8);
+		else {
+			dest_game_object = (ushort*) gm_ff_Objekt(*linked_list_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+		}
+		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
+			resolve_result =
+				((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (dest_owner_entity + 0xbc), cmd[0x1e]);
+			if (resolve_result < *(int*) (cmd + 0x1f) * *(int*) (cmd + 0x23)) {
+				LogMessageInternal(
+					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+					0x2d4f,
+					"cm_ExSellObjekt() Not enough Credits at destination",
+					8
+				);
 				return 1;
 			}
 		}
 	}
-	if (source_dynamic_entity != (short*)0) {
-		if (dest_owner_entity != (short*)0) {
-			parent_check = gm_ResolveParentEntity((short*)source_object);
-			if (parent_check != dest_owner_entity && *(int*)(source_object + 0xe) != 0) {
-				if ((uint)gm_GetMsgField((int)source_dynamic_entity, (int)source_object) -
-					((uint)(compute_size((char*)source_dynamic_entity, (int)*(ushort*)source_object) * *(int*)(source_object + 0xe)) >> 2) <
-					(uint)*(int*)(cmd + 0x1f)) {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2d79, "cm_ExSellObjekt() Verkaufslimit \374berschritten", 8);
+	if (source_dynamic_entity != (short*) 0) {
+		if (dest_owner_entity != (short*) 0) {
+			parent_check = gm_ResolveParentEntity((short*) source_object);
+			if (parent_check != dest_owner_entity && *(int*) (source_object + 0xe) != 0) {
+				if ((uint) gm_GetMsgField((int) source_dynamic_entity, (int) source_object) -
+						((uint) (compute_size((char*) source_dynamic_entity, (int) *(ushort*) source_object) *
+								 *(int*) (source_object + 0xe)) >>
+						 2) <
+					(uint) * (int*) (cmd + 0x1f)) {
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x2d79,
+						"cm_ExSellObjekt() Verkaufslimit \374berschritten",
+						8
+					);
 					return 1;
 				}
 			}
 			goto finalize_transfer;
 		}
-	} else {
+	}
+	else {
 	finalize_transfer:
-		if (dest_owner_entity != (short*)0 &&
-			dest_existing_entity == (char*)0 &&
-			dest_dynamic_entity == (short*)0 &&
-			resolved_dynamic == (short*)0) {
+		if (dest_owner_entity != (short*) 0 && dest_existing_entity == (char*) 0 && dest_dynamic_entity == (short*) 0 &&
+			resolved_dynamic == (short*) 0) {
 			resolve_result = gm_CheckInventoryCapacity(
-				(char*)dest_owner_entity,
-				(uint)*(ushort*)(cmd + 0x18),
-				*(int*)(cmd + 0x1f)
+				(char*) dest_owner_entity,
+				(uint) * (ushort*) (cmd + 0x18),
+				*(int*) (cmd + 0x1f)
 			);
-			*(int*)(cmd + 0x1f) = resolve_result;
+			*(int*) (cmd + 0x1f) = resolve_result;
 			if (resolve_result == 0) {
 				return 1;
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x23) != 0) {
-		if (dest_dynamic_entity == (short*)0 && resolved_dynamic != (short*)0 &&
-			*resolved_dynamic == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)g_current_season, (uint)*(ushort*)(cmd + 0x18));
-			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + *(int*)(cmd + 0x1f);
+	if (*(int*) (cmd + 0x23) != 0) {
+		if (dest_dynamic_entity == (short*) 0 && resolved_dynamic != (short*) 0 && *resolved_dynamic == 0x1dd) {
+			capacity_check = gm_FindSlotById((uint) g_current_season, (uint) * (ushort*) (cmd + 0x18));
+			if (capacity_check != (char*) 0) {
+				*(int*) (capacity_check + 0x18) = *(int*) (capacity_check + 0x18) + *(int*) (cmd + 0x1f);
 			}
 		}
-		if (source_dynamic_entity != (short*)0 && *source_dynamic_entity == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)g_current_season, (uint)*(ushort*)(cmd + 0x18));
-			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + *(int*)(cmd + 0x1f);
+		if (source_dynamic_entity != (short*) 0 && *source_dynamic_entity == 0x1dd) {
+			capacity_check = gm_FindSlotById((uint) g_current_season, (uint) * (ushort*) (cmd + 0x18));
+			if (capacity_check != (char*) 0) {
+				*(int*) (capacity_check + 0x1c) = *(int*) (capacity_check + 0x1c) + *(int*) (cmd + 0x1f);
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x14) != -1) {
-		*(int*)(source_object + 7) = *(int*)(source_object + 7) - *(int*)(cmd + 0x1f);
-		amount = *(int*)(source_object + 7);
+	if (*(int*) (cmd + 0x14) != -1) {
+		*(int*) (source_object + 7) = *(int*) (source_object + 7) - *(int*) (cmd + 0x1f);
+		amount = *(int*) (source_object + 7);
 		if (amount <= 0) {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
-				if (source_existing_entity != (void*)0) {
-					gm_RemoveObjectWrapper((int)source_existing_entity, (uint)*(ushort*)(cmd + 0x18));
-				} else {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2def, "cm_ExSellObjekt(): Quell-Besitzer ist kein Geb\344ude", 8);
+				if (source_existing_entity != (void*) 0) {
+					gm_RemoveObjectWrapper((int) source_existing_entity, (uint) * (ushort*) (cmd + 0x18));
+				}
+				else {
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x2def,
+						"cm_ExSellObjekt(): Quell-Besitzer ist kein Geb\344ude",
+						8
+					);
 					return 1;
 				}
-			} else {
-				gm_RemoveObjectByType(source_container_ptr, (uint)*(ushort*)(cmd + 0x18));
+			}
+			else {
+				gm_RemoveObjectByType((void**) source_container_ptr, (uint) * (ushort*) (cmd + 0x18));
 			}
 		}
-		if (*(int*)(cmd + 0x23) != 0) {
+		if (*(int*) (cmd + 0x23) != 0) {
 			gm_AddObjekt(
-				*(int*)(source_owner_entity + 2),
+				*(int*) (source_owner_entity + 2),
 				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
-				*(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f)
+				*(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f)
 			);
-			if (source_dynamic_entity != (short*)0) {
+			if (source_dynamic_entity != (short*) 0) {
 				if (*source_dynamic_entity == 0x1db) {
-					*(int*)(source_owner_entity + 0xd2) =
-						*(int*)(source_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
-				} else if (*source_dynamic_entity == 0x1dc) {
-					*(int*)(source_owner_entity + 0xd0) =
-						*(int*)(source_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
-				} else {
+					*(int*) (source_owner_entity + 0xd2) =
+						*(int*) (source_owner_entity + 0xd2) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
+				}
+				else if (*source_dynamic_entity == 0x1dc) {
+					*(int*) (source_owner_entity + 0xd0) =
+						*(int*) (source_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
+				}
+				else {
 					goto LAB_1000def2;
 				}
-			} else {
+			}
+			else {
 			LAB_1000def2:
-				*(int*)(source_owner_entity + 0xce) =
-					*(int*)(source_owner_entity + 0xce) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+				*(int*) (source_owner_entity + 0xce) =
+					*(int*) (source_owner_entity + 0xce) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
-		if (dest_game_object != (ushort*)0) {
-			*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + *(int*)(cmd + 0x1f);
-		} else {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+	if (*(int*) (cmd + 0x10) != -1) {
+		if (dest_game_object != (ushort*) 0) {
+			*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + *(int*) (cmd + 0x1f);
+		}
+		else {
+			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
-				if (dest_existing_entity != (char*)0) {
-					dest_game_object = (ushort*)gm_AllocRaum(dest_existing_entity, (uint)*(ushort*)(cmd + 0x18));
-					if (dest_game_object == (ushort*)0) {
-						LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2e39, "cm_ExSellObjekt(): gm_AllocRaum failed", 8);
+				if (dest_existing_entity != (char*) 0) {
+					dest_game_object = (ushort*) gm_AllocRaum(dest_existing_entity, (uint) * (ushort*) (cmd + 0x18));
+					if (dest_game_object == (ushort*) 0) {
+						LogMessageInternal(
+							"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+							0x2e39,
+							"cm_ExSellObjekt(): gm_AllocRaum failed",
+							8
+						);
 						return 1;
 					}
-				} else {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2e45, "cm_ExSellObjekt(): Ziel-Besitzer ist kein Geb\xe4ude", 8);
+				}
+				else {
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x2e45,
+						"cm_ExSellObjekt(): Ziel-Besitzer ist kein Geb\xe4ude",
+						8
+					);
 					return 1;
 				}
-			} else {
-				dest_game_object = (ushort*)gm_AllocObjekt(*(int*)(cmd + 0x10), (uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f));
-				if (dest_game_object == (ushort*)0) {
-					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2e5d, "cm_ExSellObjekt(): gm_AllocObjekt failed", 8);
+			}
+			else {
+				dest_game_object = (ushort*)
+					gm_AllocObjekt(*(int*) (cmd + 0x10), (uint) * (ushort*) (cmd + 0x18), *(int*) (cmd + 0x1f));
+				if (dest_game_object == (ushort*) 0) {
+					LogMessageInternal(
+						"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+						0x2e5d,
+						"cm_ExSellObjekt(): gm_AllocObjekt failed",
+						8
+					);
 					return 1;
 				}
-				if (dest_dynamic_entity != (short*)0) {
-					capacity_check = g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41;
-					*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + 1;
+				if (dest_dynamic_entity != (short*) 0) {
+					capacity_check = g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41;
+					*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + 1;
 					if ((*capacity_check == '\x17' || *capacity_check == '%') &&
 						(*dest_dynamic_entity == 0x2a || *dest_dynamic_entity == 0x116) &&
-						dest_owner_entity != (short*)0 &&
-						((char)dest_owner_entity[1] == '\x06' || (char)dest_owner_entity[1] == '\a')) {
-						*(int*)(dest_game_object + 0xe) = 4;
+						dest_owner_entity != (short*) 0 &&
+						((char) dest_owner_entity[1] == '\x06' || (char) dest_owner_entity[1] == '\a')) {
+						*(int*) (dest_game_object + 0xe) = 4;
 					}
 				}
 			}
 		}
-		*(int*)(((PlayerSlot*)g_connections)[(unsigned char)cmd[3]].data + 0x264200) = *(int*)(dest_game_object + 1);
-		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
+		*(int*) (((PlayerSlot*) g_connections)[(unsigned char) cmd[3]].data + 0x264200) =
+			*(int*) (dest_game_object + 1);
+		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			gm_SubObjekt(
-				*(void**)(dest_owner_entity + 2),
+				*(void**) (dest_owner_entity + 2),
 				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
-				*(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f)
+				*(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f)
 			);
-			if (dest_dynamic_entity != (short*)0) {
+			if (dest_dynamic_entity != (short*) 0) {
 				if (*dest_dynamic_entity == 0x1db) {
-					*(int*)(dest_owner_entity + 0xd0) =
-						*(int*)(dest_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+					*(int*) (dest_owner_entity + 0xd0) =
+						*(int*) (dest_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 					goto LAB_1000e0e7;
 				}
 				if (*dest_dynamic_entity == 0x1dc) {
-					*(int*)(dest_owner_entity + 0xd2) =
-						*(int*)(dest_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+					*(int*) (dest_owner_entity + 0xd2) =
+						*(int*) (dest_owner_entity + 0xd2) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 					goto LAB_1000e0e7;
 				}
 			}
-			*(int*)(dest_owner_entity + 0xcc) =
-				*(int*)(dest_owner_entity + 0xcc) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+			*(int*) (dest_owner_entity + 0xcc) =
+				*(int*) (dest_owner_entity + 0xcc) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 		}
 	}
 LAB_1000e0e7:
-	if (result != (uchar*)0) {
+	if (result != (uchar*) 0) {
 		*result = 1;
-		if (*(int*)(cmd + 0x10) != -1) {
+		if (*(int*) (cmd + 0x10) != -1) {
 			result[1] = 3;
-			*(ushort**)(result + 6) = dest_game_object;
+			*(ushort**) (result + 6) = dest_game_object;
 		}
 	}
 	return 0;
@@ -2770,7 +3974,7 @@ LAB_1000e0e7:
 	extern unsigned char gm_ActiveTownIndex;
 	extern int nt_ClientSocket;
 	extern int gm_NextEntityId;
-	extern short gm_LocalPlayerSlot;
+	extern unsigned short gm_LocalPlayerSlot;
 	extern char cm_LastObjectId[];
 	extern void io_FormatTextBuffer(char*, int, ...);
 	extern void d2_ShowStatusBanner(char*);
@@ -2795,289 +3999,318 @@ LAB_1000e0e7:
 	char obj_category;
 	char log_buffer[512];
 	resolve_result = nt_ClientSocket;
-	source_object = (ushort*)0;
-	dest_owner_entity = (short*)0;
-	source_owner_entity = (short*)0;
-	resolved_dynamic = (short*)0;
-	dest_game_object = (ushort*)0;
-	source_dynamic_entity = (short*)0;
-	dest_dynamic_entity = (short*)0;
-	source_container_ptr = (char**)0;
-	source_existing_entity = (void*)0;
-	dest_existing_entity = (char*)0;
-	source_static_entity = (short*)0;
+	source_object = (ushort*) 0;
+	dest_owner_entity = (short*) 0;
+	source_owner_entity = (short*) 0;
+	resolved_dynamic = (short*) 0;
+	dest_game_object = (ushort*) 0;
+	source_dynamic_entity = (short*) 0;
+	dest_dynamic_entity = (short*) 0;
+	source_container_ptr = (char**) 0;
+	source_existing_entity = (void*) 0;
+	dest_existing_entity = (char*) 0;
+	source_static_entity = (short*) 0;
 	if (resolve_result != -1) {
 		gm_NextEntityId = *(int*) (cmd + 0x1a);
 	}
-	if (*(int*)(cmd + 0x14) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x14));
-		*(int*)(cmd + 0x14) = resolve_result;
-		if (gm_ResolveEntityById((void**)&source_existing_entity, (void**)&resolved_dynamic,
-				(void**)&source_static_entity, resolve_result) == 0) {
+	if (*(int*) (cmd + 0x14) != -1) {
+		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
+		*(int*) (cmd + 0x14) = resolve_result;
+		if (gm_ResolveEntityById(
+				(void**) &source_existing_entity,
+				(void**) &resolved_dynamic,
+				(void**) &source_static_entity,
+				resolve_result
+			) == 0) {
 			return 1;
 		}
-		if (source_existing_entity != (void*)0) {
-			source_container_ptr = (char**)((int)source_existing_entity + 0x5d);
-			if (*(ushort*)((int)source_existing_entity + 0x27) != 0xffff) {
-				source_owner_entity = (short*)(g_slot_table +
-					(uint)*(ushort*)((int)source_existing_entity + 0x27) * 0x21c);
-			} else {
-				source_owner_entity = (short*)0;
+		if (source_existing_entity != (void*) 0) {
+			source_container_ptr = (char**) ((int) source_existing_entity + 0x5d);
+			if (*(ushort*) ((int) source_existing_entity + 0x27) != 0xffff) {
+				source_owner_entity =
+					(short*) (g_slot_table + (uint) * (ushort*) ((int) source_existing_entity + 0x27) * 0x21c);
 			}
-		} else if (resolved_dynamic != (short*)0) {
+			else {
+				source_owner_entity = (short*) 0;
+			}
+		}
+		else if (resolved_dynamic != (short*) 0) {
 			entity_type = *resolved_dynamic;
-			if (entity_type == 0x2a || entity_type == 0x1db ||
-				entity_type == 0x1dc || entity_type == 0x116 ||
+			if (entity_type == 0x2a || entity_type == 0x1db || entity_type == 0x1dc || entity_type == 0x116 ||
 				entity_type == 0x1dd) {
 				source_dynamic_entity = resolved_dynamic;
 			}
-			source_container_ptr = (char**)(resolved_dynamic + 10);
+			source_container_ptr = (char**) (resolved_dynamic + 10);
 			source_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
-			if (source_owner_entity == (short*)0) {
+			if (source_owner_entity == (short*) 0) {
 				return 1;
 			}
-		} else {
+		}
+		else {
 			source_owner_entity = source_static_entity;
-			source_container_ptr = (char**)(source_static_entity + 0xbc);
+			source_container_ptr = (char**) (source_static_entity + 0xbc);
 		}
-		source_object = (ushort*)gm_ff_Objekt((int)*source_container_ptr, 1, 0,
-			(uint)*(ushort*)(cmd + 0x18));
-		if (source_object == (ushort*)0) {
-			((int (*)(char*, char*, unsigned short, int, int))sprintf)(log_buffer,
+		source_object = (ushort*) gm_ff_Objekt((int) *source_container_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+		if (source_object == (ushort*) 0) {
+			((int (*)(char*, char*, unsigned short, int, int)) sprintf)(
+				log_buffer,
 				"cm_ExSellObjekt(): Object not found: ObjProt:%i Menge:%i CmdCnt:",
-				*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f), *(int*)(cmd + 8));
+				*(ushort*) (cmd + 0x18),
+				*(int*) (cmd + 0x1f),
+				*(int*) (cmd + 8)
+			);
 			return 1;
 		}
-		if (source_dynamic_entity != (short*)0) {
-			if (gm_GetMsgField((int)source_dynamic_entity, (int)source_object) <
-				*(int*)(cmd + 0x1f)) {
-				sprintf(log_buffer,
+		if (source_dynamic_entity != (short*) 0) {
+			if (gm_GetMsgField((int) source_dynamic_entity, (int) source_object) < *(int*) (cmd + 0x1f)) {
+				sprintf(
+					log_buffer,
 					"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-					(uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f), *(int*)(cmd + 8));
+					(uint) * (ushort*) (cmd + 0x18),
+					*(int*) (cmd + 0x1f),
+					*(int*) (cmd + 8)
+				);
 				return 1;
 			}
 		}
-		if (*(int*)(source_object + 7) < *(int*)(cmd + 0x1f)) {
-			sprintf(log_buffer,
+		if (*(int*) (source_object + 7) < *(int*) (cmd + 0x1f)) {
+			sprintf(
+				log_buffer,
 				"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-				(uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f), *(int*)(cmd + 8));
+				(uint) * (ushort*) (cmd + 0x18),
+				*(int*) (cmd + 0x1f),
+				*(int*) (cmd + 8)
+			);
 			return 1;
 		}
-		if (*(int*)(cmd + 0x23) != 0 && source_owner_entity != (short*)0) {
-			((int (*)(int, unsigned char))gm_QueryEntitySum)(
-				*(int*)(source_owner_entity + 0xbc), cmd[0x1e]);
+		if (*(int*) (cmd + 0x23) != 0 && source_owner_entity != (short*) 0) {
+			((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (source_owner_entity + 0xbc), cmd[0x1e]);
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x10));
-		*(int*)(cmd + 0x10) = resolve_result;
-		if (gm_ResolveEntityById((void**)&dest_existing_entity, (void**)&resolved_dynamic,
-				(void**)&source_static_entity, resolve_result) == 0) {
+	if (*(int*) (cmd + 0x10) != -1) {
+		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+		*(int*) (cmd + 0x10) = resolve_result;
+		if (gm_ResolveEntityById(
+				(void**) &dest_existing_entity,
+				(void**) &resolved_dynamic,
+				(void**) &source_static_entity,
+				resolve_result
+			) == 0) {
 			return 1;
 		}
-		if (dest_existing_entity != (char*)0) {
-			dest_container = (char*)(dest_existing_entity + 0x5d);
-			if (*(ushort*)(dest_existing_entity + 0x27) != 0xffff) {
-				dest_owner_entity = (short*)(g_slot_table +
-					(uint)*(ushort*)(dest_existing_entity + 0x27) * 0x21c);
-			} else {
-				dest_owner_entity = (short*)0;
+		if (dest_existing_entity != (char*) 0) {
+			dest_container = (char*) (dest_existing_entity + 0x5d);
+			if (*(ushort*) (dest_existing_entity + 0x27) != 0xffff) {
+				dest_owner_entity = (short*) (g_slot_table + (uint) * (ushort*) (dest_existing_entity + 0x27) * 0x21c);
 			}
-		} else if (resolved_dynamic != (short*)0) {
+			else {
+				dest_owner_entity = (short*) 0;
+			}
+		}
+		else if (resolved_dynamic != (short*) 0) {
 			entity_type = *resolved_dynamic;
-			if (entity_type == 0x2a || entity_type == 0x1db ||
-				entity_type == 0x1dc || entity_type == 0x116) {
+			if (entity_type == 0x2a || entity_type == 0x1db || entity_type == 0x1dc || entity_type == 0x116) {
 				dest_dynamic_entity = resolved_dynamic;
 			}
-			if (dest_dynamic_entity != (short*)0 || entity_type == 0x1dd) {
-				if ((int)gm_eval_SlotVoll((char*)resolved_dynamic,
-						(uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f)) <
-					*(int*)(cmd + 0x1f)) {
+			if (dest_dynamic_entity != (short*) 0 || entity_type == 0x1dd) {
+				if ((int) gm_eval_SlotVoll(
+						(char*) resolved_dynamic,
+						(uint) * (ushort*) (cmd + 0x18),
+						*(int*) (cmd + 0x1f)
+					) < *(int*) (cmd + 0x1f)) {
 					return 1;
 				}
 			}
-			dest_container = (char*)(resolved_dynamic + 10);
+			dest_container = (char*) (resolved_dynamic + 10);
 			dest_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
-		} else {
-			dest_container = (char*)(source_static_entity + 0xbc);
+		}
+		else {
+			dest_container = (char*) (source_static_entity + 0xbc);
 			dest_owner_entity = source_static_entity;
 		}
-		if (*(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41) == '\x1d') {
-			dest_game_object = (ushort*)0;
-		} else {
-			dest_game_object = (ushort*)gm_ff_Objekt(*(int*)dest_container, 1, 0,
-				(uint)*(ushort*)(cmd + 0x18));
+		if (*(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41) == '\x1d') {
+			dest_game_object = (ushort*) 0;
 		}
-		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
-			if (((int (*)(int, unsigned char))gm_QueryEntitySum)(
-					*(int*)(dest_owner_entity + 0xbc), cmd[0x1e]) <
-				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)) {
+		else {
+			dest_game_object = (ushort*) gm_ff_Objekt(*(int*) dest_container, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+		}
+		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
+			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (dest_owner_entity + 0xbc), cmd[0x1e]) <
+				*(int*) (cmd + 0x1f) * *(int*) (cmd + 0x23)) {
 				return 1;
 			}
 		}
 	}
-	if (source_dynamic_entity != (short*)0) {
-		if (dest_owner_entity != (short*)0) {
-			if (gm_ResolveParentEntity((short*)source_object) != dest_owner_entity &&
-				*(int*)(source_object + 0xe) != 0) {
-				if ((uint)gm_GetMsgField((int)source_dynamic_entity, (int)source_object) -
-					((uint)(compute_size((char*)source_dynamic_entity, (int)*(ushort*)source_object) * *(int*)(source_object + 0xe)) >> 2) <
-					(uint)*(int*)(cmd + 0x1f)) {
+	if (source_dynamic_entity != (short*) 0) {
+		if (dest_owner_entity != (short*) 0) {
+			if (gm_ResolveParentEntity((short*) source_object) != dest_owner_entity &&
+				*(int*) (source_object + 0xe) != 0) {
+				if ((uint) gm_GetMsgField((int) source_dynamic_entity, (int) source_object) -
+						((uint) (compute_size((char*) source_dynamic_entity, (int) *(ushort*) source_object) *
+								 *(int*) (source_object + 0xe)) >>
+						 2) <
+					(uint) * (int*) (cmd + 0x1f)) {
 					return 1;
 				}
 			}
 			goto finalize_transfer;
 		}
-	} else {
+	}
+	else {
 	finalize_transfer:
-		if (dest_owner_entity != (short*)0 &&
-			dest_existing_entity == (char*)0 &&
-			dest_dynamic_entity == (short*)0 &&
-			resolved_dynamic == (short*)0) {
+		if (dest_owner_entity != (short*) 0 && dest_existing_entity == (char*) 0 && dest_dynamic_entity == (short*) 0 &&
+			resolved_dynamic == (short*) 0) {
 			resolve_result = gm_CheckInventoryCapacity(
-				(char*)dest_owner_entity,
-				(uint)*(ushort*)(cmd + 0x18),
-				*(int*)(cmd + 0x1f)
+				(char*) dest_owner_entity,
+				(uint) * (ushort*) (cmd + 0x18),
+				*(int*) (cmd + 0x1f)
 			);
-			*(int*)(cmd + 0x1f) = resolve_result;
+			*(int*) (cmd + 0x1f) = resolve_result;
 			if (resolve_result == 0) {
 				return 1;
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x23) != 0) {
-		if (dest_dynamic_entity == (short*)0 && resolved_dynamic != (short*)0 &&
-			*resolved_dynamic == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)gm_ActiveTownIndex, (uint)*(ushort*)(cmd + 0x18));
-			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + *(int*)(cmd + 0x1f);
+	if (*(int*) (cmd + 0x23) != 0) {
+		if (dest_dynamic_entity == (short*) 0 && resolved_dynamic != (short*) 0 && *resolved_dynamic == 0x1dd) {
+			capacity_check = gm_FindSlotById((uint) gm_ActiveTownIndex, (uint) * (ushort*) (cmd + 0x18));
+			if (capacity_check != (char*) 0) {
+				*(int*) (capacity_check + 0x18) = *(int*) (capacity_check + 0x18) + *(int*) (cmd + 0x1f);
 			}
 		}
-		if (source_dynamic_entity != (short*)0 && *source_dynamic_entity == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)gm_ActiveTownIndex, (uint)*(ushort*)(cmd + 0x18));
-			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + *(int*)(cmd + 0x1f);
+		if (source_dynamic_entity != (short*) 0 && *source_dynamic_entity == 0x1dd) {
+			capacity_check = gm_FindSlotById((uint) gm_ActiveTownIndex, (uint) * (ushort*) (cmd + 0x18));
+			if (capacity_check != (char*) 0) {
+				*(int*) (capacity_check + 0x1c) = *(int*) (capacity_check + 0x1c) + *(int*) (cmd + 0x1f);
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x14) != -1) {
-		*(int*)(source_object + 7) = *(int*)(source_object + 7) - *(int*)(cmd + 0x1f);
-		amount = *(int*)(source_object + 7);
+	if (*(int*) (cmd + 0x14) != -1) {
+		*(int*) (source_object + 7) = *(int*) (source_object + 7) - *(int*) (cmd + 0x1f);
+		amount = *(int*) (source_object + 7);
 		if (amount <= 0) {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
-				if (source_existing_entity != (void*)0) {
-					gm_RemoveObjectWrapper((int)source_existing_entity, (uint)*(ushort*)(cmd + 0x18));
-				} else {
+				if (source_existing_entity != (void*) 0) {
+					gm_RemoveObjectWrapper((int) source_existing_entity, (uint) * (ushort*) (cmd + 0x18));
+				}
+				else {
 					return 1;
 				}
-			} else {
-				gm_RemoveObjectByType(source_container_ptr, (uint)*(ushort*)(cmd + 0x18));
+			}
+			else {
+				gm_RemoveObjectByType((void**) source_container_ptr, (uint) * (ushort*) (cmd + 0x18));
 			}
 		}
-		if (*(int*)(cmd + 0x23) != 0) {
+		if (*(int*) (cmd + 0x23) != 0) {
 			gm_AddObjekt(
-				*(int*)(source_owner_entity + 2),
+				*(int*) (source_owner_entity + 2),
 				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
-				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)
+				*(int*) (cmd + 0x1f) * *(int*) (cmd + 0x23)
 			);
-			if (source_dynamic_entity != (short*)0) {
+			if (source_dynamic_entity != (short*) 0) {
 				if (*source_dynamic_entity == 0x1db) {
-					*(int*)(source_owner_entity + 0xd2) =
-						*(int*)(source_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
-				} else if (*source_dynamic_entity == 0x1dc) {
-					*(int*)(source_owner_entity + 0xd0) =
-						*(int*)(source_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
-				} else {
+					*(int*) (source_owner_entity + 0xd2) =
+						*(int*) (source_owner_entity + 0xd2) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
+				}
+				else if (*source_dynamic_entity == 0x1dc) {
+					*(int*) (source_owner_entity + 0xd0) =
+						*(int*) (source_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
+				}
+				else {
 					goto LAB_1000def2;
 				}
-			} else {
+			}
+			else {
 			LAB_1000def2:
-				*(int*)(source_owner_entity + 0xce) =
-					*(int*)(source_owner_entity + 0xce) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+				*(int*) (source_owner_entity + 0xce) =
+					*(int*) (source_owner_entity + 0xce) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
-		if (dest_game_object != (ushort*)0) {
-			*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + *(int*)(cmd + 0x1f);
-		} else {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+	if (*(int*) (cmd + 0x10) != -1) {
+		if (dest_game_object != (ushort*) 0) {
+			*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + *(int*) (cmd + 0x1f);
+		}
+		else {
+			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
-				if (dest_existing_entity == (char*)0) {
+				if (dest_existing_entity == (char*) 0) {
 					goto alloc_failed;
 				}
-				dest_game_object = (ushort*)gm_AllocRaum(dest_existing_entity, (uint)*(ushort*)(cmd + 0x18));
-				if (dest_game_object == (ushort*)0) {
+				dest_game_object = (ushort*) gm_AllocRaum(dest_existing_entity, (uint) * (ushort*) (cmd + 0x18));
+				if (dest_game_object == (ushort*) 0) {
 					return 1;
 				}
-			} else {
-				dest_game_object = (ushort*)gm_AllocObjekt(*(int*)(cmd + 0x10), (uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f));
-				if (dest_game_object == (ushort*)0) {
+			}
+			else {
+				dest_game_object = (ushort*)
+					gm_AllocObjekt(*(int*) (cmd + 0x10), (uint) * (ushort*) (cmd + 0x18), *(int*) (cmd + 0x1f));
+				if (dest_game_object == (ushort*) 0) {
 				alloc_failed:
 					return 1;
 				}
-				if (dest_dynamic_entity != (short*)0) {
-					capacity_check = g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41;
-					*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + 1;
+				if (dest_dynamic_entity != (short*) 0) {
+					capacity_check = g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41;
+					*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + 1;
 					if ((*capacity_check == '\x17' || *capacity_check == '%') &&
 						(*dest_dynamic_entity == 0x2a || *dest_dynamic_entity == 0x116) &&
-						dest_owner_entity != (short*)0 &&
-						((char)dest_owner_entity[1] == '\x06' || (char)dest_owner_entity[1] == '\a')) {
-						*(int*)(dest_game_object + 0xe) = 4;
+						dest_owner_entity != (short*) 0 &&
+						((char) dest_owner_entity[1] == '\x06' || (char) dest_owner_entity[1] == '\a')) {
+						*(int*) (dest_game_object + 0xe) = 4;
 					}
 				}
 			}
 		}
-		*(int*)cm_LastObjectId = *(int*)(dest_game_object + 1);
-		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
+		*(int*) cm_LastObjectId = *(int*) (dest_game_object + 1);
+		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			gm_SubObjekt(
-				*(void**)(dest_owner_entity + 2),
+				*(void**) (dest_owner_entity + 2),
 				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
-				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)
+				*(int*) (cmd + 0x1f) * *(int*) (cmd + 0x23)
 			);
-			if (dest_dynamic_entity != (short*)0) {
+			if (dest_dynamic_entity != (short*) 0) {
 				if (*dest_dynamic_entity == 0x1db) {
-					*(int*)(dest_owner_entity + 0xd0) =
-						*(int*)(dest_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+					*(int*) (dest_owner_entity + 0xd0) =
+						*(int*) (dest_owner_entity + 0xd0) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 					goto LAB_1000e0e7;
 				}
 				if (*dest_dynamic_entity == 0x1dc) {
-					*(int*)(dest_owner_entity + 0xd2) =
-						*(int*)(dest_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+					*(int*) (dest_owner_entity + 0xd2) =
+						*(int*) (dest_owner_entity + 0xd2) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 					goto LAB_1000e0e7;
 				}
 			}
-			*(int*)(dest_owner_entity + 0xcc) =
-				*(int*)(dest_owner_entity + 0xcc) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+			*(int*) (dest_owner_entity + 0xcc) =
+				*(int*) (dest_owner_entity + 0xcc) + *(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f);
 		}
 	}
 LAB_1000e0e7:
-	if (source_dynamic_entity != (short*)0 &&
-		(*source_dynamic_entity == 0x2a || *source_dynamic_entity == 0x116) &&
-		source_owner_entity != (short*)0 &&
-		*(int*)(cmd + 0x23) != 0 &&
-		*source_owner_entity == gm_LocalPlayerSlot) {
-		source_existing_entity = gm_SearchTable67(*(int*)(source_dynamic_entity + 3));
-		if (source_existing_entity != (void*)0) {
-			io_FormatTextBuffer(log_buffer, 0x7c,
-				14 * (int)*(unsigned char*)source_existing_entity + 0x48e,
-				*(int*)(cmd + 0x23));
+	if (source_dynamic_entity != (short*) 0 && (*source_dynamic_entity == 0x2a || *source_dynamic_entity == 0x116) &&
+		source_owner_entity != (short*) 0 && *(int*) (cmd + 0x23) != 0 &&
+		*source_owner_entity == (short) gm_LocalPlayerSlot) {
+		source_existing_entity = gm_SearchTable67(*(int*) (source_dynamic_entity + 3));
+		if (source_existing_entity != (void*) 0) {
+			io_FormatTextBuffer(
+				log_buffer,
+				0x7c,
+				14 * (int) *(unsigned char*) source_existing_entity + 0x48e,
+				*(int*) (cmd + 0x23)
+			);
 			d2_ShowStatusBanner(log_buffer);
 			sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
-	if (result != (uchar*)0) {
+	if (result != (uchar*) 0) {
 		*result = 1;
-		if (*(int*)(cmd + 0x10) != -1) {
+		if (*(int*) (cmd + 0x10) != -1) {
 			result[1] = 3;
-			*(ushort**)(result + 6) = dest_game_object;
+			*(ushort**) (result + 6) = dest_game_object;
 		}
 	}
 	return 0;
 #endif
 }
-
 
 /*
  * Ghidra decompilation reference:
@@ -3154,10 +4387,10 @@ int cm_ExProdObjekt(int msg, char* result)
 	char* recipe_shift;
 	uint recipe_idx;
 
-	*(int*)(msg + 0x1a) = gm_NextObjectId;
-	quantity = gm_GetFieldByType((char*)msg, *(int*)(msg + 0x10));
-	*(int*)(msg + 0x10) = quantity;
-	quantity = gm_ResolveEntityById((void**)0, (void**)&lager, (void**)0, quantity);
+	*(int*) (msg + 0x1a) = gm_NextObjectId;
+	quantity = gm_GetFieldByType((char*) msg, *(int*) (msg + 0x10));
+	*(int*) (msg + 0x10) = quantity;
+	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
 	if (quantity == 0) {
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -3177,7 +4410,7 @@ int cm_ExProdObjekt(int msg, char* result)
 		return 1;
 	}
 	owner = gm_ResolveParentEntity(lager);
-	if (owner == (short*)0) {
+	if (owner == (short*) 0) {
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 			0x2f6d,
@@ -3186,19 +4419,19 @@ int cm_ExProdObjekt(int msg, char* result)
 		);
 		return 1;
 	}
-	recipe_idx = (uint)*(ushort*)(msg + 0x14);
-	quantity = *(int*)(msg + 0x16);
+	recipe_idx = (uint) * (ushort*) (msg + 0x14);
+	quantity = *(int*) (msg + 0x16);
 	recipe_shift = g_item_def_table + (recipe_idx << 6);
 	recipe_def = recipe_shift + recipe_idx;
-	material_iter = (ushort*)(recipe_def + 0x26);
+	material_iter = (ushort*) (recipe_def + 0x26);
 	for (loop_count = 0; loop_count < 4; loop_count++) {
 		if (material_iter[4] != 0) {
-			obj_entry = (ushort*)gm_ff_Objekt(*(int*)(lager + 10), 1, 0, (uint)material_iter[4]);
-			if (obj_entry != (ushort*)0) {
-				recipe = (char*)gm_GetMsgField((int)lager, (int)obj_entry);
-				if (quantity >= (int)recipe / (int)(uint)*material_iter) {
-					recipe = (char*)gm_GetMsgField((int)lager, (int)obj_entry);
-					quantity = (int)recipe / (int)(uint)*material_iter;
+			obj_entry = (ushort*) gm_ff_Objekt(*(int*) (lager + 10), 1, 0, (uint) material_iter[4]);
+			if (obj_entry != (ushort*) 0) {
+				recipe = (char*) gm_GetMsgField((int) lager, (int) obj_entry);
+				if (quantity >= (int) recipe / (int) (uint) *material_iter) {
+					recipe = (char*) gm_GetMsgField((int) lager, (int) obj_entry);
+					quantity = (int) recipe / (int) (uint) *material_iter;
 				}
 			}
 			else {
@@ -3209,11 +4442,11 @@ int cm_ExProdObjekt(int msg, char* result)
 	}
 	recipe = recipe_def;
 	production_cap = gm_eval_SlotVoll(
-		(char*)lager,
-		(uint)*(ushort*)(msg + 0x14),
-		(uint)*(ushort*)(recipe_def + 0x36) * quantity
+		(char*) lager,
+		(uint) * (ushort*) (msg + 0x14),
+		(uint) * (ushort*) (recipe_def + 0x36) * quantity
 	);
-	production_cap = production_cap / (int)(uint)*(ushort*)(recipe + 0x36);
+	production_cap = production_cap / (int) (uint) * (ushort*) (recipe + 0x36);
 	if (quantity >= production_cap) {
 		quantity = production_cap;
 	}
@@ -3224,80 +4457,79 @@ int cm_ExProdObjekt(int msg, char* result)
 			"cm_ExProdObjekt(): Nicht gen\374gend Rohstoffe",
 			1
 		);
-		if (result != (char*)0) {
+		if (result != (char*) 0) {
 			result[1] = '\b';
 		}
 		return 1;
 	}
 	production_cap = 0;
-	material_iter = (ushort*)(recipe_def + 0x2e);
+	material_iter = (ushort*) (recipe_def + 0x2e);
 	for (; production_cap < 4; production_cap++, material_iter++) {
 		if (*material_iter != 0) {
-			obj_entry = (ushort*)gm_ff_Objekt(*(int*)(lager + 10), 1, 0, (uint)*material_iter);
-			if (obj_entry == (ushort*)0) {
+			obj_entry = (ushort*) gm_ff_Objekt(*(int*) (lager + 10), 1, 0, (uint) *material_iter);
+			if (obj_entry == (ushort*) 0) {
 				LogMessageInternal(
 					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
 					0x2fdd,
 					"cm_ExProdObjekt() Rohstoff verschwunden",
 					1
 				);
-				if (result != (char*)0) {
+				if (result != (char*) 0) {
 					result[1] = '\b';
 				}
 				return 1;
 			}
-			*(uint*)(obj_entry + 7) = *(int*)(obj_entry + 7) - (uint)material_iter[-4] * quantity;
-			recipe = gm_FindSlotById((uint)g_current_season, (uint)*material_iter);
-			if (recipe != (char*)0) {
-				*(uint*)(recipe + 0x14) = *(int*)(recipe + 0x14) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
+			*(uint*) (obj_entry + 7) = *(int*) (obj_entry + 7) - (uint) material_iter[-4] * quantity;
+			recipe = gm_FindSlotById((uint) g_current_season, (uint) *material_iter);
+			if (recipe != (char*) 0) {
+				*(uint*) (recipe + 0x14) = *(int*) (recipe + 0x14) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
 			}
-			if (*(int*)(obj_entry + 7) == 0) {
-				gm_RemoveObjectByType((char**)(lager + 10), (uint)*material_iter);
+			if (*(int*) (obj_entry + 7) == 0) {
+				gm_RemoveObjectByType((void**) (lager + 10), (uint) *material_iter);
 			}
 		}
 	}
-	material_iter = (ushort*)gm_ff_Objekt(*(int*)(lager + 10), 1, 0, (uint)*(ushort*)(msg + 0x14));
+	material_iter = (ushort*) gm_ff_Objekt(*(int*) (lager + 10), 1, 0, (uint) * (ushort*) (msg + 0x14));
 	recipe = recipe_def;
-	if (material_iter != (ushort*)0) {
-		*(uint*)(material_iter + 7) = *(int*)(material_iter + 7) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
+	if (material_iter != (ushort*) 0) {
+		*(uint*) (material_iter + 7) = *(int*) (material_iter + 7) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
 	}
 	else {
-		material_iter = (ushort*)gm_AllocObjekt(
-			*(int*)(lager + 1),
-			(uint)*(ushort*)(msg + 0x14),
-			(uint)*(ushort*)(recipe_def + 0x36) * quantity
+		material_iter = (ushort*) gm_AllocObjekt(
+			*(int*) (lager + 1),
+			(uint) * (ushort*) (msg + 0x14),
+			(uint) * (ushort*) (recipe_def + 0x36) * quantity
 		);
-		if (material_iter == (ushort*)0) {
-			if (result != (char*)0) {
+		if (material_iter == (ushort*) 0) {
+			if (result != (char*) 0) {
 				result[1] = '\x06';
 			}
 			return 1;
 		}
 		if (*lager == 0x2a) {
-			*(int*)(material_iter + 7) = *(int*)(material_iter + 7) + 1;
+			*(int*) (material_iter + 7) = *(int*) (material_iter + 7) + 1;
 		}
-		if (((*recipe == '\x17') || (*recipe == '%')) &&
-			((*lager == 0x2a || (*lager == 0x116))) &&
-			(((char)owner[1] == '\x06' || ((char)owner[1] == '\a')))) {
-			*(int*)(material_iter + 0xe) = 4;
+		if (((*recipe == '\x17') || (*recipe == '%')) && ((*lager == 0x2a || (*lager == 0x116))) &&
+			(((char) owner[1] == '\x06' || ((char) owner[1] == '\a')))) {
+			*(int*) (material_iter + 0xe) = 4;
 		}
 	}
-	production_value = (long)(eval_ObjektPreis2Credits((uint)*(ushort*)(msg + 0x14), 100) * quantity);
+	production_value = (long) (eval_ObjektPreis2Credits((uint) * (ushort*) (msg + 0x14), 100) * quantity);
 	production_cap = gm_EntityAccumulate(lager);
 	if (production_cap != 0) {
-		*(int*)(production_cap + 0x4d) = *(int*)(production_cap + 0x4d) + (int)production_value;
+		*(int*) (production_cap + 0x4d) = *(int*) (production_cap + 0x4d) + (int) production_value;
 	}
-	recipe = gm_FindSlotById((uint)g_current_season, (uint)*(ushort*)(msg + 0x14));
-	if (recipe != (char*)0) {
-		*(uint*)(recipe + 0x10) = *(int*)(recipe + 0x10) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
+	recipe = gm_FindSlotById((uint) g_current_season, (uint) * (ushort*) (msg + 0x14));
+	if (recipe != (char*) 0) {
+		*(uint*) (recipe + 0x10) = *(int*) (recipe + 0x10) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
 	}
-	player_entry = gm_GetEntityTableEntry((char*)owner);
-	if (player_entry != (short*)0) {
-		*(int*)(player_entry + 0x12) = *(int*)(player_entry + 0x12) + (int)production_value;
+	player_entry = gm_GetEntityTableEntry((char*) owner);
+	if (player_entry != (short*) 0) {
+		*(int*) (player_entry + 0x12) = *(int*) (player_entry + 0x12) + (int) production_value;
 	}
-	if ((result != (char*)0) && ((*result = '\x01', *(int*)(msg + 0x10) != -1))) {
+	if ((result != (char*) 0) && ((*result = '\x01', *(int*) (msg + 0x10) != -1))) {
 		result[1] = '\x03';
-		*(ushort**)(result + 6) = material_iter;
+		*(ushort**) (result + 6) = material_iter;
 	}
 	return 0;
 }
@@ -3413,7 +4645,6 @@ int cm_ExMoveObjekt(int cmd, char* result)
  * remove call, result-byte store) matches structurally with cascaded
  * register-role swaps (dx/cx, eax/edx). */
 
-
 int cm_ExClearLagerslot(short* cmd, uchar* result)
 {
 	int field;
@@ -3424,13 +4655,16 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 	*(int*) (cmd + 8) = field;
 	field = gm_ResolveEntityById(0, (void**) &resolved, 0, field);
 	if (field == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x314b,
-		                   "cm_ExClearLagerslot() Invalid 'LagerId'", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x314b,
+			"cm_ExClearLagerslot() Invalid 'LagerId'",
+			1
+		);
 		return 1;
 	}
 	if ((*resolved == 0x2a) || (*resolved == 0x116)) {
-		query_result = gm_ff_Objekt(*(int*) ((char*) resolved + 0x14), 1, 0,
-		                        (uint) (ushort) cmd[0x14 / 2]);
+		query_result = gm_ff_Objekt(*(int*) ((char*) resolved + 0x14), 1, 0, (uint) (ushort) cmd[0x14 / 2]);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -3443,8 +4677,12 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 		}
 		return 0;
 	}
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x3155,
-	                   "cm_ExClearLagerslot() Lager has no reserved Slots", 1);
+	LogMessageInternal(
+		"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+		0x3155,
+		"cm_ExClearLagerslot() Lager has no reserved Slots",
+		1
+	);
 	return 1;
 }
 
@@ -3495,7 +4733,6 @@ int cm_ExAllocObjekt(int cmd, char* result)
  * destination in ecx as the original does.  Folding the offset load
  * directly into `dst2 = entity + *(unsigned short*) src` swaps them. */
 
-
 int cm_ExChangeAttribute(int cmd, char* result)
 {
 	void* entity_or_node;
@@ -3516,17 +4753,24 @@ int cm_ExChangeAttribute(int cmd, char* result)
 	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
 	ok = gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field);
 	if (ok == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x31f7,
-		                   "cm_ExChangeAttribute() Invalid Id", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x31f7,
+			"cm_ExChangeAttribute() Invalid Id",
+			1
+		);
 		return 1;
 	}
 	*(int*) (base + 0x10) = field;
-	if (resolved != 0)
+	if (resolved != 0) {
 		entity = (char*) resolved;
-	else if (entity_or_node != 0)
+	}
+	else if (entity_or_node != 0) {
 		entity = (char*) entity_or_node;
-	else
+	}
+	else {
 		entity = (char*) ent_c;
+	}
 	src = (char*) (base + 0x15);
 	i = 0;
 	if (*(unsigned char*) (base + 0x14) > 0) {
@@ -3605,16 +4849,23 @@ int cm_ExSetAttribute(int cmd, char* result)
 	*(int*) (base + 0x10) = field;
 	ok = gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field);
 	if (ok == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x32ed,
-		                   "cm_ExSetAttribute() Invalid Id", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x32ed,
+			"cm_ExSetAttribute() Invalid Id",
+			1
+		);
 		return 1;
 	}
-	if (resolved != 0)
+	if (resolved != 0) {
 		entity = (char*) resolved;
-	else if (entity_or_node != 0)
+	}
+	else if (entity_or_node != 0) {
 		entity = (char*) entity_or_node;
-	else
+	}
+	else {
 		entity = (char*) ent_c;
+	}
 	src = (char*) (base + 0x15);
 	i = 0;
 	if (*(unsigned char*) (base + 0x14) > 0) {
@@ -3678,10 +4929,11 @@ int cm_ExSetAttribute(char* x, char* out)
 	int type;
 	int n;
 
-	v = cm_ResolveSpecialEntityId(x, *(int*) (x + 0x10));
+	v = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x10));
 	*(int*) (x + 0x10) = v;
-	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), v) == 0)
+	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), v) == 0) {
 		return 1;
+	}
 	p = e1 != 0 ? e1 : (e2 != 0 ? e2 : e3);
 	q = x + 0x15;
 	for (i = 0; i < (unsigned char) x[0x14]; i++) {
@@ -3691,21 +4943,21 @@ int cm_ExSetAttribute(char* x, char* out)
 		q += 2;
 		switch (type) {
 		case 1:
-			for (j = 0; j < (unsigned int)n; j++) {
+			for (j = 0; j < (unsigned int) n; j++) {
 				*d = *q;
 				d++;
 				q++;
 			}
 			break;
 		case 2:
-			for (j = 0; j < (unsigned int)n; j++) {
+			for (j = 0; j < (unsigned int) n; j++) {
 				*(short*) d = *(short*) q;
 				d += 2;
 				q += 2;
 			}
 			break;
 		case 4:
-			for (j = 0; j < (unsigned int)n; j++) {
+			for (j = 0; j < (unsigned int) n; j++) {
 				*(int*) d = *(int*) q;
 				d += 4;
 				q += 4;
@@ -3713,8 +4965,9 @@ int cm_ExSetAttribute(char* x, char* out)
 			break;
 		}
 	}
-	if (out != 0)
+	if (out != 0) {
 		*out = 1;
+	}
 	return 0;
 }
 #endif
@@ -3752,7 +5005,6 @@ int cm_ExSetAttribute(char* x, char* out)
  * constant at 0x10025698 (0.0) is 0.0 and 0x10025690
  * (1000.0) is 1000.0. */
 
-
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int cm_ExChangeDesire(uchar* cmd, uchar* result)
 {
@@ -3770,8 +5022,12 @@ int cm_ExChangeDesire(uchar* cmd, uchar* result)
 	*(int*) (cmd + 0x10) = field;
 	ok = gm_ResolveEntityById(0, 0, (void**) &resolved, field);
 	if (ok == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x33af,
-		                   "cm_ExChangeDesire() Invalid Id", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x33af,
+			"cm_ExChangeDesire() Invalid Id",
+			1
+		);
 		return 1;
 	}
 	src = (uchar*) (cmd + 0x15);
@@ -3784,8 +5040,12 @@ int cm_ExChangeDesire(uchar* cmd, uchar* result)
 			off = (idx * 3 + 0x24) * 4;
 			src += 4;
 			STAT(off) += delta;
-			if (STAT(off) < 0.0) goto pick;
-			if (STAT(off) < 1000.0) goto pick;
+			if (STAT(off) < 0.0) {
+				goto pick;
+			}
+			if (STAT(off) < 1000.0) {
+				goto pick;
+			}
 			clamped = 1000.0;
 			goto store;
 		pick:
@@ -3825,19 +5085,21 @@ int cm_ExChangeDesire(char* x, char* out)
 	int k;
 	unsigned int i;
 
-	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId(x, *(int*) (x + 0x10));
-	if (gm_ResolveEntityById(0, 0, (void**) (&e), *(int*) (x + 0x10)) == 0)
+	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x10));
+	if (gm_ResolveEntityById(0, 0, (void**) (&e), *(int*) (x + 0x10)) == 0) {
 		return 1;
+	}
 	q = (unsigned char*) x + 0x15;
 	for (i = 0; i < (unsigned char) x[0x14]; i++) {
 		k = *q;
 		q++;
 		((tri12*) (e + 0x90))[k].a += *(float*) q;
 		q += 4;
-		((tri12*) (e + 0x90))[k].a = (float)(MIN(MAX(((tri12*) (e + 0x90))[k].a, 0.0), 1000.0));
+		((tri12*) (e + 0x90))[k].a = (float) (MIN(MAX(((tri12*) (e + 0x90))[k].a, 0.0), 1000.0));
 	}
-	if (out != 0)
+	if (out != 0) {
 		*out = 1;
+	}
 	return 0;
 }
 #undef MIN
@@ -3858,7 +5120,6 @@ int cm_ExChangeDesire(char* x, char* out)
  * than caching the masked value in a local; the cached form costs
  * one instruction each and scored 126/208. */
 
-
 /* ADDRESS: SERVERDE 0x1000da10 */
 int cm_ExChangeBits(int cmd, char* result)
 {
@@ -3875,32 +5136,30 @@ int cm_ExChangeBits(int cmd, char* result)
 	*(int*) (cmd + 0x10) = field;
 	field = gm_ResolveEntityById((void**) &resolved, &ent_a, &ent_c, field);
 	if (field == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x340d,
-		                   "cm_ExChangeBits() Invalid Id", 1);
+		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x340d, "cm_ExChangeBits() Invalid Id", 1);
 		return 1;
 	}
 	/* The offset add is hoisted out of the select: the target picks the
 	 * base pointer in eax, then adds [esi+0x14] once at the merge point. */
-	if (resolved != 0)
+	if (resolved != 0) {
 		node_ptr = (unsigned int*) resolved;
-	else if (ent_a != 0)
+	}
+	else if (ent_a != 0) {
 		node_ptr = (unsigned int*) ent_a;
-	else
+	}
+	else {
 		node_ptr = (unsigned int*) ent_c;
+	}
 	node_ptr = (unsigned int*) ((char*) node_ptr + *(int*) (base + 0x14));
 	size = *(int*) (base + 0x18);
 	switch (size) {
 	case 1:
-		*(unsigned char*) node_ptr = *(unsigned char*) node_ptr &
-			(unsigned char) ~*(unsigned char*) (base + 0x20);
-		*(unsigned char*) node_ptr = (unsigned char) (*(unsigned char*) (base + 0x1c) |
-			*(unsigned char*) node_ptr);
+		*(unsigned char*) node_ptr = *(unsigned char*) node_ptr & (unsigned char) ~*(unsigned char*) (base + 0x20);
+		*(unsigned char*) node_ptr = (unsigned char) (*(unsigned char*) (base + 0x1c) | *(unsigned char*) node_ptr);
 		break;
 	case 2:
-		*(unsigned short*) node_ptr = *(unsigned short*) node_ptr &
-			(unsigned short) ~*(unsigned short*) (base + 0x20);
-		*(unsigned short*) node_ptr = (unsigned short) (*(unsigned short*) (base + 0x1c) |
-			*(unsigned short*) node_ptr);
+		*(unsigned short*) node_ptr = *(unsigned short*) node_ptr & (unsigned short) ~*(unsigned short*) (base + 0x20);
+		*(unsigned short*) node_ptr = (unsigned short) (*(unsigned short*) (base + 0x1c) | *(unsigned short*) node_ptr);
 		break;
 	case 4:
 		*node_ptr = *node_ptr & ~*(unsigned int*) (base + 0x20);
@@ -3925,17 +5184,21 @@ int cm_ClientExChangeFloat(char* m, char* out)
 	char* p;
 
 	*(int*) (m + 0x10) = cm_ResolveSpecialEntityId((int) m, *(int*) (m + 0x10));
-	if (gm_ResolveEntityById(&dyn, &ex, &st, *(int*) (m + 0x10)) == 0)
+	if (gm_ResolveEntityById(&dyn, &ex, &st, *(int*) (m + 0x10)) == 0) {
 		return 1;
+	}
 	p = st;
-	if (p == 0)
+	if (p == 0) {
 		p = ex;
-	if (p == 0)
+	}
+	if (p == 0) {
 		p = dyn;
+	}
 	p += *(int*) (m + 0x14);
 	*(float*) p += *(float*) (m + 0x18);
-	if (out != 0)
+	if (out != 0) {
 		*out = 1;
+	}
 	return 0;
 }
 #endif
@@ -3944,7 +5207,6 @@ int cm_ClientExChangeFloat(char* m, char* out)
  * entity. Resolves the entity, then adds the command's float delta
  * to the field at the given offset. */
 
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dad0 */
 int cm_ExChangeFloat(int cmd, char* result)
 {
@@ -3956,19 +5218,25 @@ int cm_ExChangeFloat(int cmd, char* result)
 	int entity;
 
 	cmd_base = cmd;
-	object_id = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+	object_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = object_id;
 	object_id = gm_ResolveEntityById(&ent_c, &ent_a, (void**) &resolved, object_id);
 	if (object_id == 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x347f,
-		                   "cm_ExChangeFloat() Invalid Id", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x347f,
+			"cm_ExChangeFloat() Invalid Id",
+			1
+		);
 		return 1;
 	}
 	entity = resolved;
-	if (entity == 0)
+	if (entity == 0) {
 		entity = (int) ent_a;
-	if (entity == 0)
+	}
+	if (entity == 0) {
 		entity = (int) ent_c;
+	}
 	/* Folding the offset into entity before the load puts the offset temp in
 	 * edx; re-reading it inside the store expression keeps it in ecx. */
 	entity = entity + *(int*) (cmd_base + 0x14);
@@ -3978,7 +5246,6 @@ int cm_ExChangeFloat(int cmd, char* result)
 	}
 	return 0;
 }
-#endif
 
 /* Execution handler: applies a relationship update from the command payload
  * to the 0x300 x 0x300 relationship matrices.  Type 4 decays the whole
@@ -4031,7 +5298,7 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 #else
 		char* cmd = (char*) cmd_ptr;
 #endif
-		rel_value = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+		rel_value = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = rel_value;
 		target_field = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = target_field;
@@ -4076,13 +5343,13 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 			goto level_default;
 		}
 		goto level_3;
-set28:
+	set28:
 		threshold_high = 0x28;
 		threshold_low = -115;
 		decay_high = -20;
 		decay_low = 3;
 		goto level_done;
-level_3:
+	level_3:
 		if (level == 3) {
 			threshold_high = 0x37;
 			threshold_low = -105;
@@ -4102,19 +5369,18 @@ level_3:
 			decay_low = 9;
 		}
 		else {
-level_default:
+		level_default:
 			threshold_high = 0x64;
 			threshold_low = -75;
 			decay_high = -5;
 			decay_low = 11;
 		}
-level_done:
+	level_done:
 
 		for (outer_idx = 0; outer_idx < 0x300; outer_idx++) {
 			for (inner_idx = 0; inner_idx < 0x300; inner_idx++) {
 				val = (int) g_relationship_matrix_primary[outer_idx * 0x300 + inner_idx];
-				if (outer_idx != inner_idx &&
-					*(ushort*) (g_slot_table + outer_idx * 0x21c) != (ushort) 0xffff &&
+				if (outer_idx != inner_idx && *(ushort*) (g_slot_table + outer_idx * 0x21c) != (ushort) 0xffff &&
 					*(ushort*) (g_slot_table + inner_idx * 0x21c) != (ushort) 0xffff) {
 					if (val > threshold_high) {
 						val = val + decay_high;
@@ -4151,7 +5417,7 @@ level_done:
 		if (dst_slot >= 0x300) {
 			return 1;
 		}
-		if (((ushort*)g_slot_table)[dst_slot * 0x10e] == (ushort) 0xffff) {
+		if (((ushort*) g_slot_table)[dst_slot * 0x10e] == (ushort) 0xffff) {
 			return 1;
 		}
 		if (ebx_type == 3) {
@@ -4159,7 +5425,8 @@ level_done:
 			for (idx = 0; idx < 0x300; idx++) {
 				if (*(int*) (g_slot_table + idx * 0x21c + 4) != owner_id) {
 					temp = (int) g_relationship_matrix_secondary[idx * 0x300 + dst_slot];
-					g_relationship_matrix_secondary[idx * 0x300 + dst_slot] = (char) (int) ((float) temp * *(float*) (cmd_ptr + 0x20));
+					g_relationship_matrix_secondary[idx * 0x300 + dst_slot] =
+						(char) (int) ((float) temp * *(float*) (cmd_ptr + 0x20));
 				}
 			}
 		}
@@ -4170,7 +5437,7 @@ level_done:
 					break;
 				}
 			}
-			if (src_slot >= 0x300 || ((ushort*)g_slot_table)[src_slot * 0x10e] == (ushort) 0xffff) {
+			if (src_slot >= 0x300 || ((ushort*) g_slot_table)[src_slot * 0x10e] == (ushort) 0xffff) {
 				return 1;
 			}
 			if (ebx_type == 2) {
@@ -4244,7 +5511,6 @@ level_done:
 /* Chain handler: assigns the next sequential chain ID to the command
  * packet at offset 0x10, then increments the global counter. */
 
-
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dec0 */
 int cm_ExSetHE(int cmd, char* result)
@@ -4267,7 +5533,7 @@ typedef struct HE_HDR14 {
 } HE_HDR14;
 #pragma pack(pop)
 
-char* he_StartHandlungSearch(int, int, int);
+HE_ACTION* he_StartHandlungSearch(int, ...);
 
 /* ADDRESS: GOLD 0x004c87a0 */
 /* ADDRESS: GOLDTL 0x004c9340 */
@@ -4282,10 +5548,9 @@ int cm_ExSetHE(char* cmd, char* result)
 		result[1] = 4;
 		*(int*) (result + 6) = 0;
 	}
-	p = he_StartHandlungSearch(1, 1, *(int*) (cmd + 0x10));
+	p = (char*) he_StartHandlungSearch(1, 1, *(int*) (cmd + 0x10));
 	if (p == 0) {
-		sprintf(buf, "cm_ExSetHE(): He not found. id:%i name:%s",
-		        *(int*) (cmd + 0x10), cmd + 0x3f);
+		sprintf(buf, "cm_ExSetHE(): He not found. id:%i name:%s", *(int*) (cmd + 0x10), cmd + 0x3f);
 		return 1;
 	}
 	*(HE_HDR14*) (p + 0x44) = *(HE_HDR14*) (cmd + 0x14);
@@ -4572,7 +5837,6 @@ done:
 
 #endif
 
-
 /* Execution handler: removes/kills a player entity (Spieler).
  * Deallocates the player and cleans up associated resources. */
 
@@ -4599,7 +5863,6 @@ int cm_ExKillSpieler(int cmd)
 /* Assigns the next sequential ID counter value to the command packet
  * at offset 0x10, then increments the global counter. */
 
-
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000df90 */
 int cm_ExAddStraftat(int cmd, char* result)
@@ -4612,9 +5875,9 @@ int cm_ExAddStraftat(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* SIZE 0x2d */
 typedef struct Straftat {
@@ -4637,8 +5900,7 @@ int gs_AddBeweis(int, int);
 int cm_FindFreeCrimeSlot(void);
 void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
 void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
-int he_StartHandlungSearch(int, int, int);
-int he_fn_Handlung(void);
+HE_ACTION* he_fn_Handlung(void);
 void he_NotifyCrimeRecorded(char*, char*);
 
 /* Copies the crime description of a source record into the crime table,
@@ -4662,7 +5924,8 @@ int cm_ExAddStraftat(char* src, char* out)
 
 	if (nt_ClientSocket != -1) {
 		cm_LastCrimeId = *(int*) (src + 0x10);
-	} else {
+	}
+	else {
 		cm_LastCrimeId = cm_LastCrimeId + 1;
 	}
 	idx = cm_FindFreeCrimeSlot();
@@ -4674,20 +5937,28 @@ int cm_ExAddStraftat(char* src, char* out)
 		rec = &cm_CrimeRecords[idx];
 		memcpy(rec, src + 0x10, 0x2d);
 		rec->id = cm_LastCrimeId;
-		sprintf(msg, "cm_ExAddStraftat(): Executed---- st_id = %i, taeter = %i, opfer = %i",
-			cm_LastCrimeId, *(int*) (src + 0x26), *(int*) (src + 0x22));
+		sprintf(
+			msg,
+			"cm_ExAddStraftat(): Executed---- st_id = %i, taeter = %i, opfer = %i",
+			cm_LastCrimeId,
+			*(int*) (src + 0x26),
+			*(int*) (src + 0x22)
+		);
 		taeter = *(int*) (src + 0x31);
 		if (taeter == -1) {
 			ent = (Straftat*) gm_LookupEntityRecordById(*(int*) (src + 0x22));
 			if (ent != 0) {
 				if (*(int*) ((char*) ent + 0x170) != 0) {
 					taeter = *(int*) (*(char**) ((char*) ent + 0x170) + 1);
-				} else if (*(int*) ((char*) ent + 0x16c) != 0) {
+				}
+				else if (*(int*) ((char*) ent + 0x16c) != 0) {
 					taeter = *(int*) (*(char**) ((char*) ent + 0x16c) + 1);
-				} else {
+				}
+				else {
 					srv_SeedRandom(*(int*) (src + 0x39));
 				}
-			} else {
+			}
+			else {
 				srv_SeedRandom(*(int*) (src + 0x39));
 			}
 		}
@@ -4695,20 +5966,20 @@ int cm_ExAddStraftat(char* src, char* out)
 		gm_ResolveEntityById((void**) &p, 0, 0, taeter);
 		if (p == 0) {
 			cm_CrimeGridCellToWorld(v13, v14, &area);
-		} else {
+		}
+		else {
 			if (*(int*) (p + 0x61) != 0) {
 				area.a = *(unsigned int*) (*(char**) (p + 0x61) + 0x4c);
 				area.b = *(unsigned int*) (*(char**) (p + 0x61) + 0x50);
 				area.c = *(unsigned int*) (*(char**) (p + 0x61) + 0x54);
 			}
 		}
-		for (ent = (Straftat*) he_StartHandlungSearch(1, 0, 0x18); ent != 0;
-			ent = (Straftat*) he_fn_Handlung()) {
+		for (ent = (Straftat*) he_StartHandlungSearch(1, 0, 0x18); ent != 0; ent = (Straftat*) he_fn_Handlung()) {
 			if (*(int*) ((char*) ent + 0xc4) != cm_CrimeRecords[idx].target_id) {
 				continue;
 			}
 			slot = *(unsigned short*) ((char*) ent + 8);
-			if (gs_AddBeweis(rec->id, *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slot].entity_id) == 0) {
+			if (gs_AddBeweis(rec->id, *(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slot].entity_id) == 0) {
 				break;
 			}
 			if (out != 0) {
@@ -4717,7 +5988,7 @@ int cm_ExAddStraftat(char* src, char* out)
 				px = (char*) gm_LookupEntityRecordById(*(int*) ((char*) ent + 0xc4));
 				if (px != 0) {
 					slot = *(unsigned short*) ((char*) ent + 8);
-					he_NotifyCrimeRecorded(px, ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slot]));
+					he_NotifyCrimeRecorded(px, ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slot]));
 				}
 			}
 		}
@@ -4752,8 +6023,7 @@ int cm_ExAllocCutscene(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char cm_IncomingPacketData[];
+
 int cut_NextCutsceneId = 1;
 char* cut_AllocCutscene(void* src);
 
@@ -4769,39 +6039,43 @@ int cm_ExAllocCutscene(int* obj, char* result)
 #define gm_LocalPlayerSlot (*(unsigned short*) 0x71da90)
 #define gm_EntityIdField ((char*) 0x79cd44)
 #endif
-    unsigned int payload[69];
-    char* entry;
-    int ret;
-    int idx;
-    int socket;
+	unsigned int payload[69];
+	char* entry;
+	int ret;
+	int idx;
+	int socket;
 
-    socket = nt_ClientSocket;
-    ret = 0;
-    memcpy(payload, cm_IncomingPacketData, sizeof(payload));
-    if (socket != -1)
-        cut_NextCutsceneId = *(int*) ((char*) obj + 0x10);
-    entry = cut_AllocCutscene(payload);
-    if (entry != 0) {
-        if (gm_ClientModeFlags & 4)
-            *(unsigned char*) (entry + 0x26) |= 0x80;
-        *(int*) (entry + 0x78) = *(int*) ((char*) obj + 0x14);
-        if (result != 0) {
-            result[0] = 1;
-            result[1] = 9;
-            *(char**) (result + 6) = entry;
-        }
-    } else {
-        ret = 1;
-    }
-    if (*(unsigned char*) (entry + 8) == 5) {
-        idx = (unsigned short) gm_LocalPlayerSlot;
-        if (*(int*) (gm_EntityIdField + idx * 0x21c) != *(int*) (entry + 0x34)) {
-            if (!(gm_ClientModeFlags & 4))
-                *(unsigned char*) (entry + 0x26) &= 0x7f;
-        }
-    }
-    cut_NextCutsceneId++;
-    return ret;
+	socket = nt_ClientSocket;
+	ret = 0;
+	memcpy(payload, cm_IncomingPacketData, sizeof(payload));
+	if (socket != -1) {
+		cut_NextCutsceneId = *(int*) ((char*) obj + 0x10);
+	}
+	entry = cut_AllocCutscene(payload);
+	if (entry != 0) {
+		if (gm_ClientModeFlags & 4) {
+			*(unsigned char*) (entry + 0x26) |= 0x80;
+		}
+		*(int*) (entry + 0x78) = *(int*) ((char*) obj + 0x14);
+		if (result != 0) {
+			result[0] = 1;
+			result[1] = 9;
+			*(char**) (result + 6) = entry;
+		}
+	}
+	else {
+		ret = 1;
+	}
+	if (*(unsigned char*) (entry + 8) == 5) {
+		idx = (unsigned short) gm_LocalPlayerSlot;
+		if (*(int*) (gm_EntityIdField + idx * 0x21c) != *(int*) (entry + 0x34)) {
+			if (!(gm_ClientModeFlags & 4)) {
+				*(unsigned char*) (entry + 0x26) &= 0x7f;
+			}
+		}
+	}
+	cut_NextCutsceneId++;
+	return ret;
 #if defined(REBREW_GOLDDE)
 #undef cm_IncomingPacketData
 #undef nt_ClientSocket
@@ -4814,59 +6088,64 @@ int cm_ExAllocCutscene(int* obj, char* result)
 
 /* ADDRESS: GOLDDE 0x004b77d0 */
 /* ADDRESS: SERVERDE 0x1000dfe0 */
-int cm_ExRemoveLinkedObject(int cmd, char *status_ptr)
+int cm_ExRemoveLinkedObject(int cmd, char* status_ptr)
 {
-	char *statusOut;
+	char* statusOut;
 	int result;
-	void *dynEntity;
+	void* dynEntity;
 
 	/* The volatile read loads param_2 straight into edi at the top instead
 	 * of staging it through eax, which is what makes the prologue push
 	 * ecx/esi/edi before any load. */
-	statusOut = *(char* volatile*)&status_ptr;
-	if (statusOut != (char *)0x0) {
+	statusOut = *(char* volatile*) &status_ptr;
+	if (statusOut != (char*) 0x0) {
 		*statusOut = '\x02';
 	}
 	result = cmd;
-	gm_ResolveEntityById((void **)&cmd, (void **)&status_ptr, &dynEntity, *(int *)(result + 0x10));
+	gm_ResolveEntityById((void**) &cmd, (void**) &status_ptr, &dynEntity, *(int*) (result + 0x10));
 	/* Each arm spells out its own gm_RemoveLinkedNodeById call; the compiler
 	 * tail-merges them onto the shared push/call, which is what emits the
 	 * target's per-branch `push <nodeId>` followed by `jmp` into the merge
 	 * point.  A hand-written goto merge with a shared nodeId local instead
 	 * parks the id in esi and sinks the push past the jmp. */
 	if (cmd != 0) {
-		if (*(int *)(result + 0x14) == -1) {
-			result = gm_RemoveLinkedNodeById((int *)(cmd + 0x5d), *(int *)(result + 0x18));
-		} else {
-			status_ptr = (char *)gm_ff_Objekt(*(int *)(cmd + 0x5d), 2, 6, 1, *(int *)(result + 0x14));
+		if (*(int*) (result + 0x14) == -1) {
+			result = gm_RemoveLinkedNodeById((int*) (cmd + 0x5d), *(int*) (result + 0x18));
+		}
+		else {
+			status_ptr = (char*) gm_ff_Objekt(*(int*) (cmd + 0x5d), 2, 6, 1, *(int*) (result + 0x14));
 			/* Positive guard: the target falls through on success and keeps
 			 * the -2 return out of line after it (`je` to the error block). */
-			if (status_ptr != (char *)0x0) {
-				result = gm_RemoveLinkedNodeById((int *)((int)status_ptr + 0x14), *(int *)(result + 0x18));
-			} else {
+			if (status_ptr != (char*) 0x0) {
+				result = gm_RemoveLinkedNodeById((int*) ((int) status_ptr + 0x14), *(int*) (result + 0x18));
+			}
+			else {
 				return -2;
 			}
 		}
-	} else if (dynEntity != (void *)0x0) {
-		result = gm_RemoveLinkedNodeById((int *)((int)dynEntity + 0x178), *(int *)(result + 0x18));
-	} else if (status_ptr != (char *)0x0) {
+	}
+	else if (dynEntity != (void*) 0x0) {
+		result = gm_RemoveLinkedNodeById((int*) ((int) dynEntity + 0x178), *(int*) (result + 0x18));
+	}
+	else if (status_ptr != (char*) 0x0) {
 		/* This arm keeps its own push/call in the target rather than joining
 		 * the merge point the other three share; checking result here instead
 		 * of at the common tail is what stops it being merged in.  The guard
 		 * is positive so the -1 return sits out of line past the tail. */
-		result = gm_RemoveLinkedNodeById((int *)((int)status_ptr + 0x14), *(int *)(result + 0x18));
+		result = gm_RemoveLinkedNodeById((int*) ((int) status_ptr + 0x14), *(int*) (result + 0x18));
 		if (result != 0) {
 			return result;
 		}
 		goto ok;
-	} else {
+	}
+	else {
 		return -1;
 	}
 	if (result != 0) {
 		return result;
 	}
 ok:
-	if (statusOut != (char *)0x0) {
+	if (statusOut != (char*) 0x0) {
 		*statusOut = '\x01';
 	}
 	return 0;
@@ -4897,7 +6176,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 
 		if ((rec == (char*) 0x0) || (*(unsigned char*) (cmd + 0x1c) != 0) ||
 			(plt_CheckZoneAvailability(
-				 *(void**) ((char*) entity + 0x71),
+				 *(int*) ((char*) entity + 0x71),
 				 *(unsigned char*) (cmd + 0x18),
 				 *(unsigned char*) (cmd + 0x19),
 				 (unsigned char) rec[0x42]
@@ -4931,8 +6210,8 @@ int cm_ChainRecordLookup(int cmd, char* result)
 		}
 
 		if (needs_create != 0) {
-			found = plt_SetPlantMap(
-				*(void**) ((char*) entity + 0x71),
+			found = (char*) plt_SetPlantMap(
+				*(int*) ((char*) entity + 0x71),
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19),
 				*(unsigned short*) (cmd + 0x1a),
@@ -4982,18 +6261,22 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 	f = 0x99099 * (unsigned char) *(char*) (cmd + 3);
 	*(int*) ((int) g_connections + 0x264208 + f * 4) = *(int*) (obj + 2);
 	obj[0x12] = 0x40;
-	memcpy(dst, cmd + 0x18, 7);
+	memcpy(dst, (const void*) (cmd + 0x18), 7);
 #else
 	f = 0x99099 * (unsigned char) *(char*) (cmd + 3);
 	cmd += 0x18;
 	dst = obj + 0x1c;
 	*(int*) ((int) g_connections + 0x264208 + f * 4) = *(int*) (obj + 2);
 	obj[0x12] = 0x40;
-	memcpy(dst, cmd, 7);
+	memcpy(dst, (const void*) cmd, 7);
 #endif
 	obj[0x22] = 0;
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x40db,
-	                   "cm_ExAllocThemaPredigt(): Executed", 1);
+	LogMessageInternal(
+		"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+		0x40db,
+		"cm_ExAllocThemaPredigt(): Executed",
+		1
+	);
 	if (result != 0) {
 		*result = 1;
 		result[1] = 3;
@@ -5003,7 +6286,7 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDTL 0x004ca2e0 */
@@ -5014,13 +6297,15 @@ int cm_ExAllocThemaPredigt(char* x, char* out)
 	char* obj;
 	char* dst;
 
-	if (nt_ClientSocket != -1)
+	if (nt_ClientSocket != -1) {
 		gm_NextEntityId = *(int*) (x + 0x10);
-	*(int*) (x + 0x14) = cm_ResolveSpecialEntityId(x, *(int*) (x + 0x14));
+	}
+	*(int*) (x + 0x14) = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x14));
 	obj = gm_AllocObjekt(*(int*) (x + 0x14), 0x1b5, 1);
-	if (obj == 0)
+	if (obj == 0) {
 		return 1;
-	(*(int*)cm_LastObjectId) = *(int*) (obj + 2);
+	}
+	(*(int*) cm_LastObjectId) = *(int*) (obj + 2);
 	obj[0x12] = 0x40;
 	x += 0x18;
 	dst = obj + 0x1c;
@@ -5243,7 +6528,7 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
  * contents, and removes it from the game world. */
 
 #ifndef REBREW_SERVER
-#include "Develop/DieGildeAddOn/game/game_data.h"
+
 extern char* d2_SelectedBuilding;
 void sv_ResetSelectionState(void);
 unsigned short* gm_QueryEntities(int, int, ...);
@@ -5361,16 +6646,24 @@ int cm_ExEmployWorker(int cmd, char* result)
 	srv_SeedRandom(random_seed);
 	building_entity = (ushort*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x10));
 	if (building_entity == (ushort*) 0) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x4d3a,
-			"cm_ExEmployWorker(): Illegal geb_id!", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x4d3a,
+			"cm_ExEmployWorker(): Illegal geb_id!",
+			1
+		);
 		return 1;
 	}
 	citizen_entity = (char*) gm_LookupEntityRecordById(*(int*) (cmd + 0x19));
 	if (*(int*) (cmd + 0x14) != -1) {
 		workplace_entity = (ushort*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
 		if (workplace_entity == (ushort*) 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x4d50,
-				"cm_ExEmployWorker(): Illegal gw_id!", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x4d50,
+				"cm_ExEmployWorker(): Illegal gw_id!",
+				1
+			);
 			return 1;
 		}
 	}
@@ -5383,7 +6676,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	if (citizen_entity == (char*) 0 || *(int*) (citizen_entity + 0x16c) != 0) {
 		citizen_entity = sim_CreateCitizen(
 			'\x06',
-			(uint) *(unsigned char*) (cmd + 0x18),
+			(uint) * (unsigned char*) (cmd + 0x18),
 			0x12,
 			*(uchar*) (cmd + 0x1e),
 			*(uchar*) (cmd + 0x1d),
@@ -5413,8 +6706,8 @@ int cm_ExEmployWorker(int cmd, char* result)
 		sim_StartEntityQueryByType((uchar*) workplace_entity);
 	}
 	worker_type = *(char*) (cmd + 0x1d);
-	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' ||
-		worker_type == '\x0f' || worker_type == '\x14' || worker_type == '\x13') {
+	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' || worker_type == '\x0f' ||
+		worker_type == '\x14' || worker_type == '\x13') {
 		building_type_ptr = ahm_QueryEntityBuildingType((int) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(*(int*) (citizen_entity + 4), 0x154, 1);
@@ -5448,7 +6741,6 @@ int cm_ExEmployWorker(int cmd, char* result)
 /* Execution handler: assigns the office described by the command
  * payload at offset 0x10 to the requesting player. Returns 1 on
  * success, 0 on failure. */
-
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000e7a0 */
@@ -5492,48 +6784,62 @@ int cm_ExAllocCharacter(int cmd, char* result)
 	unsigned int entity;
 	unsigned int idx;
 
-	*(int *) (cmd + 0x10) = gm_NextObjectId;
-	*(int *) (cmd + 0x22) = rand();
+	*(int*) (cmd + 0x10) = gm_NextObjectId;
+	*(int*) (cmd + 0x22) = rand();
 	if (result) {
 		result[0] = 2;
 		result[1] = 1;
-		*(int *) (result + 6) = 0;
+		*(int*) (result + 6) = 0;
 	}
-	srv_SeedRandom(*(int *) (cmd + 0x22));
-	if (*(int *) (cmd + 0x17) != -1) {
-		field = gm_GetFieldByType((char *) cmd, *(int *) (cmd + 0x17));
-		*(int *) (cmd + 0x17) = field;
+	srv_SeedRandom(*(int*) (cmd + 0x22));
+	if (*(int*) (cmd + 0x17) != -1) {
+		field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x17));
+		*(int*) (cmd + 0x17) = field;
 		if (gm_StartFilteredEntitySearch(1, 1, field) == 0) {
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x5246,
-			                   "Invalid 'GI_Id' for cmdt_ALLOC_CHARACTER in cm_ExecCommand()", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+				0x5246,
+				"Invalid 'GI_Id' for cmdt_ALLOC_CHARACTER in cm_ExecCommand()",
+				1
+			);
 			return 1;
 		}
 	}
 	entity = gm_AllocSpieler(
-	    *(unsigned char *) (cmd + 0x14), -1, -1, 0x14, 0,
-	    *(unsigned char *) (cmd + 0x1f), *(unsigned char *) (cmd + 0x20), 0);
+		*(unsigned char*) (cmd + 0x14),
+		-1,
+		-1,
+		0x14,
+		0,
+		*(unsigned char*) (cmd + 0x1f),
+		*(unsigned char*) (cmd + 0x20),
+		0
+	);
 	entity = entity & 0xffff;
 	if (entity == 0xffff) {
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x525a,
-		                   "cm_ExAllocCharacter():gm_AllocSpieler() failed", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\command\\command.c",
+			0x525a,
+			"cm_ExAllocCharacter():gm_AllocSpieler() failed",
+			1
+		);
 		return 1;
 	}
-	if (*(int *) (cmd + 0x1b) != -1) {
-		gm_FindRecordById(*(int *) (cmd + 0x1b));
+	if (*(int*) (cmd + 0x1b) != -1) {
+		gm_FindRecordById(*(int*) (cmd + 0x1b));
 	}
 	idx = entity * 0x21c;
 	g_entity_records[entity * 0x87] = 0;
 	g_entity_state_base[idx] = 0xd;
-	if (*(unsigned char *) (cmd + 0x21) != 0) {
-		gm_AllocObjekt(*(unsigned int *) ((char*) &g_entity_id_field + idx),
-		               *(unsigned char *) (cmd + 0x21), 1);
+	if (*(unsigned char*) (cmd + 0x21) != 0) {
+		gm_AllocObjekt(*(unsigned int*) ((char*) &g_entity_id_field + idx), *(unsigned char*) (cmd + 0x21), 1);
 	}
-	*((unsigned int *) ((int) g_connections + 0x264200 + (unsigned char) *(char *) (cmd + 3) * 0x264264)) =
-	    *(unsigned int *) ((char*) &g_entity_id_field + idx);
+	*((unsigned int*) ((int) g_connections + 0x264200 + (unsigned char) *(char*) (cmd + 3) * 0x264264)) =
+		*(unsigned int*) ((char*) &g_entity_id_field + idx);
 	if (result) {
 		result[0] = 1;
 		result[1] = 1;
-		*(int *) (result + 6) = (int) (g_slot_table + idx);
+		*(int*) (result + 6) = (int) (g_slot_table + idx);
 	}
 	return 0;
 }
@@ -5644,8 +6950,8 @@ int vfs_ResolvePath(char* path, int a, int b, char* out);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(int h, void* p);
 void d3_SetObjectRotation(int h, void* p);
-void d3_SetObjectGroundPosition(int h, void* p);
-void d3_BindEntitySceneObject(int h, void* p, int n);
+void d3_SetObjectGroundPosition(char* obj, float* pos);
+void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 void lc_GetBauplatzPrefix(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
 void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
@@ -5689,28 +6995,32 @@ int cm_ExCreateGeb(char* request, char* out)
 	unsigned int kind;
 
 	model = (unsigned char*) gm_LookupEntityRecordById(*(int*) (request + 0x10));
-	if (model == 0)
+	if (model == 0) {
 		return 1;
-	if (nt_ClientSocket != -1)
+	}
+	if (nt_ClientSocket != -1) {
 		gm_NextEntityId = *(int*) (request + 0x14);
-	geb = (unsigned char*) gm_AllocGebaeude(*(char*) (request + 0x18),
-	                                        *(unsigned short*) model);
-	if (geb == 0)
+	}
+	geb = (unsigned char*) gm_AllocGebaeude(*(char*) (request + 0x18), *(unsigned short*) model);
+	if (geb == 0) {
 		return 1;
+	}
 	*(int*) CREATE_GEB_ID_SLOT = *(int*) (geb + 1);
 	kind = *geb;
 	/* Prefix literal at native 0x6798d4. */
 	strcpy(name, "gb_");
-	strcat(name, ((char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[kind] + 1));
+	strcat(name, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[kind] + 1));
 	strupr(name + 2);
 	for (i = 0; i < 4; i++) {
-		if (i != 0)
-			sprintf(path, "%sgebaeude/*%s_%c.ogr", (char*) CREATE_GEB_DATA_ROOT, name,
-			        (char) (i + '@'));
-		else
+		if (i != 0) {
+			sprintf(path, "%sgebaeude/*%s_%c.ogr", (char*) CREATE_GEB_DATA_ROOT, name, (char) (i + '@'));
+		}
+		else {
 			sprintf(path, "%sgebaeude/*%s.ogr", (char*) CREATE_GEB_DATA_ROOT, name);
-		if (vfs_ResolvePath(path, (int) vfs_RootDir, (int) vfs_RootDir, found) != 0)
+		}
+		if (vfs_ResolvePath(path, (int) vfs_RootDir, (int) vfs_RootDir, found) != 0) {
 			goto load;
+		}
 	}
 	goto done;
 load:
@@ -5721,32 +7031,36 @@ load:
 	pos[2] = *(int*) (request + 0x21);
 	handle = ((int (*)(char* path, int a, int b)) d3_LoadObjectFile)(path, 0, 0);
 	if (handle == 0) {
-		sprintf(name,
-		        "cm_ExCreateGeb(): Could not load 3D-Object-Group '%s'...",
-		        path);
+		sprintf(name, "cm_ExCreateGeb(): Could not load 3D-Object-Group '%s'...", path);
 		goto destroy;
 	}
 	memset(shortname, 0, sizeof shortname);
 	d3_SetNodePosition(handle, &pos[0]);
 	d3_SetObjectRotation(handle, request + 0x29);
-	d3_SetObjectGroundPosition(handle, pos);
-	d3_BindEntitySceneObject(handle, geb, 2);
+	d3_SetObjectGroundPosition((char*) handle, (float*) pos);
+	d3_BindEntitySceneObject((char*) handle, (unsigned char*) geb, 2);
 	lc_GetBauplatzPrefix(*geb, tmp);
 	strcpy(shortname, tmp);
 	sprintf(name, "cm_ExCreateGeb(): bauplatze name:%s", tmp);
 	if (lc_GetGebaeudeBauplatz(shortname, geb) != 0) {
 		memset(&list, 0, sizeof list);
-		d3_VisitSceneObjects(d3_ActiveScene, *(int*)(shortname + 0x50), 0x2c0, (int) lc_CollectVegetationObjects, &list);
+		d3_VisitSceneObjects(
+			d3_ActiveScene,
+			*(int*) (shortname + 0x50),
+			0x2c0,
+			(int) lc_CollectVegetationObjects,
+			&list
+		);
 		for (i = 0; i < list.count; i++) {
-			if (d3_SceneCellTree != 0)
+			if (d3_SceneCellTree != 0) {
 				d3_RemoveSubTreeFromCellTree(list.items[i], (int*) d3_SceneCellTree);
-			sprintf(msg, "cm_ExCreateGeb(): killing objectname: %s",
-			        list.items[i]);
-			sprintf(msg, "cm_ExCreateGeb(): killing objectptr: %s",
-			        list.items[i]);
-			d3_DestroyObject((D3_OBJECT*)list.items[i]);
+			}
+			sprintf(msg, "cm_ExCreateGeb(): killing objectname: %s", list.items[i]);
+			sprintf(msg, "cm_ExCreateGeb(): killing objectptr: %s", list.items[i]);
+			d3_DestroyObject((D3_OBJECT*) list.items[i]);
 		}
-	} else {
+	}
+	else {
 		ReportClientMessage("cm_ExCreateGeb(): could not lc_GetGebaeudeBauplatz()...");
 	}
 	d3_CreateEntityFlagPennant(geb);
@@ -5908,7 +7222,6 @@ int cm_ExElectionOrTrade(int cmd, char* result)
  * For 'join', finds an empty election slot and assigns the player.
  * For 'leav', finds the player's slot and clears it. */
 
-
 /* ADDRESS: SERVERDE 0x1000eb70 */
 int cm_ExJoinLeaveElection(int cmd, char* result)
 {
@@ -5922,61 +7235,97 @@ int cm_ExJoinLeaveElection(int cmd, char* result)
 	if (result) {
 		result[0] = 2;
 		result[1] = 0;
-		*(int *) (result + 6) = 0;
+		*(int*) (result + 6) = 0;
 	}
-	action = *(int *) (cmd + 0x10);
+	action = *(int*) (cmd + 0x10);
 	if (action == 0x6a6f696e) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) (cmd + 0x18));
-		if (query_result == 0) return 1;
-		query_result = (char *) gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d);
-		if (query_result == 0) return 1;
-		player = *(int *) (cmd + 0x14);
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
+		}
+		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		if (query_result == 0) {
+			return 1;
+		}
+		player = *(int*) (cmd + 0x14);
 		for (i = 0; i < 4; i++) {
-			if (*(int *) (query_result + 0x1c + i * 4) == player) return 1;
+			if (*(int*) (query_result + 0x1c + i * 4) == player) {
+				return 1;
+			}
 		}
 		for (i = 0; i < 4; i++) {
-			if (*(int *) (query_result + 0x1c + i * 4) == -1) break;
+			if (*(int*) (query_result + 0x1c + i * 4) == -1) {
+				break;
+			}
 		}
-		if (i >= 4) return 1;
-		if (result) result[0] = 1;
-		*(int *) (query_result + 0x1c + i * 4) = *(int *) (cmd + 0x14);
+		if (i >= 4) {
+			return 1;
+		}
+		if (result) {
+			result[0] = 1;
+		}
+		*(int*) (query_result + 0x1c + i * 4) = *(int*) (cmd + 0x14);
 		return 0;
 	}
 	if (action == 0x6c656176) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) (cmd + 0x18));
-		if (query_result == 0) return 1;
-		query_result = (char *) gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d);
-		if (query_result == 0) return 1;
-		player = *(int *) (cmd + 0x14);
-		for (i = 0; i < 4; i++) {
-			if (*(int *) (query_result + 0x1c + i * 4) == player) break;
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
 		}
-		if (i >= 4) return 1;
-		if (result) result[0] = 1;
-		*(int *) (query_result + 0x1c + i * 4) = -1;
+		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		if (query_result == 0) {
+			return 1;
+		}
+		player = *(int*) (cmd + 0x14);
+		for (i = 0; i < 4; i++) {
+			if (*(int*) (query_result + 0x1c + i * 4) == player) {
+				break;
+			}
+		}
+		if (i >= 4) {
+			return 1;
+		}
+		if (result) {
+			result[0] = 1;
+		}
+		*(int*) (query_result + 0x1c + i * 4) = -1;
 		return 0;
 	}
 	if (action == 0x636c6572) {
-		query_result = (char *) gm_StartFilteredEntitySearch(1, 1, *(int *) (cmd + 0x18));
-		if (query_result == 0) return 1;
-		slot_index = *(unsigned short *) (query_result + 0x27);
+		query_result = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
+		if (query_result == 0) {
+			return 1;
+		}
+		slot_index = *(unsigned short*) (query_result + 0x27);
 		if (slot_index != 0xffff) {
-			rec = (char *) ((int) g_slot_table + slot_index * 0x21c);
-			if (rec == 0) goto cler_query;
-			if (rec == (char *) g_entity_table_end) goto cler_query;
-			if (*(unsigned char *) (rec + 8) == 0) goto cler_query;
-			if (*(unsigned char *) (rec + 2) != 0xf) return 1;
+			rec = (char*) ((int) g_slot_table + slot_index * 0x21c);
+			if (rec == 0) {
+				goto cler_query;
+			}
+			if (rec == (char*) g_entity_table_end) {
+				goto cler_query;
+			}
+			if (*(unsigned char*) (rec + 8) == 0) {
+				goto cler_query;
+			}
+			if (*(unsigned char*) (rec + 2) != 0xf) {
+				return 1;
+			}
 		}
 		goto cler_query;
 	}
 	return 1;
 cler_query:
-	query_result = (char *) gm_ff_Objekt(*(int *) (query_result + 0x5d), 2, 6, 0, 0x12d);
-	if (query_result == 0) return 1;
-	if (result) result[0] = 1;
+	query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+	if (query_result == 0) {
+		return 1;
+	}
+	if (result) {
+		result[0] = 1;
+	}
 	for (i = 0; i < 4; i++) {
-		if (*(int *) (query_result + 0x1c + i * 4) == *(int *) (cmd + 0x14)) {
-			*(int *) (query_result + 0x1c + i * 4) = -1;
+		if (*(int*) (query_result + 0x1c + i * 4) == *(int*) (cmd + 0x14)) {
+			*(int*) (query_result + 0x1c + i * 4) = -1;
 		}
 	}
 	return 0;
@@ -6176,17 +7525,25 @@ int cm_ExModifyStat(int* cmd)
 	current_stat = *(unsigned char*) (stat_index + 0x80 + entity_record);
 	current_stat += (unsigned int) delta;
 #endif
-	if (!((float) (int) CM_STAT_SUM < g_color_scale)) goto retest;
+	if (!((float) (int) CM_STAT_SUM < g_color_scale)) {
+		goto retest;
+	}
 #if defined(REBREW_SERVERDE)
 	/* `>` rather than `!(<=)`: the German compare is `and eax,0x4100` (NaN reaches use_min). */
-	if ((float) (int) CM_STAT_SUM > g_const_0_0) goto retest;
+	if ((float) (int) CM_STAT_SUM > g_const_0_0) {
+		goto retest;
+	}
 #else
-	if (!((float) (int) CM_STAT_SUM <= g_const_0_0)) goto retest;
+	if (!((float) (int) CM_STAT_SUM <= g_const_0_0)) {
+		goto retest;
+	}
 #endif
 	goto use_min;
 retest:
 	new_stat_value = (float) (int) CM_STAT_SUM;
-	if (new_stat_value < g_color_scale) goto store;
+	if (new_stat_value < g_color_scale) {
+		goto store;
+	}
 	*(char*) (stat_index + 0x80 + entity_record) = (char) (long) g_color_scale;
 	return 0;
 use_min:
@@ -6206,7 +7563,6 @@ store:
  * the reference's `mov ecx,0x64` / `xor ecx,ecx; mov cl,[eax+0x37]`
  * register-width materialization; storing the constant or the reloaded
  * byte directly at each return folds to an immediate store instead. */
-
 
 int cm_ExAllocWarEvent(int cmd, char* result)
 {
@@ -6242,7 +7598,8 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 		}
 		slot_idx = (unsigned int) *(unsigned char*) (cmd + 3);
 		*(int*) (g_connections + slot_idx * 0x264264 + 0x264208) = *(int*) (obj + 2);
-	} else {
+	}
+	else {
 		obj = (char*) query_result;
 	}
 	{
@@ -6251,11 +7608,11 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 	*(int*) (obj + 0x2a) = *(int*) (cmd + 0x26);
 	*(int*) (obj + 0x32) = *(int*) (cmd + 0x2e);
 	*(unsigned char*) (obj + 0x36) = *(unsigned char*) (cmd + 0x32);
-	*(unsigned char*) (obj + 0x37) = (unsigned char) (*(unsigned char*) (obj + 0x37) +
-	                                                  *(unsigned char*) (cmd + 0x33));
+	*(unsigned char*) (obj + 0x37) = (unsigned char) (*(unsigned char*) (obj + 0x37) + *(unsigned char*) (cmd + 0x33));
 	if (*(unsigned char*) (obj + 0x37) > 100) {
 		clamped = 100;
-	} else {
+	}
+	else {
 		clamped = *(unsigned char*) (obj + 0x37);
 	}
 	*(unsigned char*) (obj + 0x37) = (unsigned char) clamped;
@@ -6311,7 +7668,6 @@ int cm_DispatchProduction(int cmd, char* result)
 
 /* Dispatch handler: forwards the command payload at offset 0x10 to
  * gv_MoveSlotEntry, which relocates an entity between inventory slots. */
-
 
 /* ADDRESS: SERVERDE 0x1000f120 */
 int cm_DispatchMoveSlot(void* cmd, char* result_buf)
@@ -6461,7 +7817,7 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 		ahm_ApplyColorComponent(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
 		return 0;
 	case 0x61616452:
-		ahm_AllocateEntitySlot(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_AllocateEntitySlot((int) src, *(int*) (*(int*) (record + 0x16c) + 0x65), *(int*) (record + 0x16c));
 		return 0;
 	case 0x61736452:
 		ahm_SlotClearMatch(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
@@ -6511,7 +7867,7 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 		ahm_ApplyColorComponent(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
 		return 0;
 	case 0x61616452:
-		ahm_AllocateEntitySlot(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_AllocateEntitySlot((int) src, *(int*) (*(int*) (record + 0x16c) + 0x65), *(int*) (record + 0x16c));
 		return 0;
 	case 0x61736452:
 		ahm_SlotClearMatch(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/command/command_status_queue.h" /* NOLINT(readability-duplicate-include): This source also compiles as a standalone translation unit. */
 #include "Develop/client_types.h"
 CLIENT_QUEUED_PACKET cm_CommandQueuePool[0x2000];
 CLIENT_QUEUED_PACKET cm_RecvCommandSlot;

@@ -39,12 +39,16 @@ int cm_ExKillSpieler(int cmd);
 extern unsigned char g_alchemy_entity_table[928];
 extern int g_game_speed_value;
 
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+extern char* cm_CommandQueueFreeHead;
+extern char* cm_CommandQueueHead;
+extern unsigned char cm_RawPacketPayloadBuf[1024];
+#endif
+
 #ifndef REBREW_SERVER
 int cm_AreQueuedCommandsDone(void);
 void cm_BeginCommandSync(void);
 void cm_BeginSecondaryPacketDelta(int* p);
-extern char* cm_CommandQueueFreeHead;
-extern char* cm_CommandQueueHead;
 extern unsigned int cm_CommandSyncEnd;
 extern unsigned int cm_CommandSyncStart;
 int cm_CountOccupiedBuildingStats(char* building);
@@ -65,7 +69,6 @@ extern int cm_LastEntityId;
 extern char cm_LastObjectId[];
 extern char* cm_LoadBuf;
 extern unsigned int cm_LoadBufOffset;
-extern unsigned char cm_RawPacketPayloadBuf[1024];
 int cm_RecvSceneInitPacket(void);
 void cm_RecycleCommandQueueNode(char* node);
 void cm_RequestCancelEntityEvent(int entity_id);

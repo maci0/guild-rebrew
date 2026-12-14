@@ -56,6 +56,11 @@ extern int cm_LastSyncCount;
 void nt_Disconnect(void);
 int nt_Send(void);
 
+#ifdef REBREW_SERVERDE
+extern int nt_Closed;
+extern unsigned char* nt_SendCmd;
+#endif
+
 #ifndef REBREW_SERVER
 struct NT_SOCKADDR_IN;
 struct netslot;

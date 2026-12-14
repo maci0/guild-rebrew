@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdlib.h>
-#include <string.h>
+#include <string.h> /* NOLINT(readability-duplicate-include): This source also compiles as a standalone translation unit. */
 #if defined(REBREW_SERVERDE)
 extern int g_sequence_counter;
 #define cm_LastCrimeId g_sequence_counter

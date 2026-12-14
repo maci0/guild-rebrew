@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h" /* NOLINT(readability-duplicate-include): This source also compiles as a standalone translation unit. */
+#include "Develop/DieGildeAddOn/command/command_status_queue.h" /* NOLINT(readability-duplicate-include): Standalone compilation needs the command status queue declaration. */
 
 #ifndef REBREW_SERVERDE
 #include "Develop/Units/net/net.h"
