@@ -9,9 +9,9 @@ void cm_RequestClearEvidenceLink(int key, int owner, int unused)
 {
 	CM_CLEAR_EVIDENCE_LINK_CMD buf;
 
-	buf.f_14 = owner;
+	buf.f_14 = key;
 	buf.pad_0[0] = 0x25;
-	buf.f_10 = key;
+	buf.f_10 = owner;
 	*(int*) buf.pad_18 = unused;
 	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) &buf);
 }

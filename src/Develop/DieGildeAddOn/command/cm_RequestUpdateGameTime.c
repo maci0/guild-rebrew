@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_SERVERDE)
-#define CM_GAME_CLOCK ((char*) &gm_CurrentYear)
+#define CM_GAME_CLOCK ((pos14_7f4c00*) &gm_CurrentYear)
 #else
-#define CM_GAME_CLOCK ((char*) &gm_GameTime)
+#define CM_GAME_CLOCK (&gm_GameTime)
 #endif
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
@@ -17,7 +17,7 @@ int cm_RequestUpdateGameTime(pos14_7f4c00* stamp)
 {
 	char buf[0x9c];
 
-	if (gm_CompareGameTime(stamp, (pos14_7f4c00*) CM_GAME_CLOCK) == 0) {
+	if (gm_CompareGameTime(stamp, CM_GAME_CLOCK) == 0) {
 		return -1;
 	}
 	buf[0] = 0x1e;
