@@ -40022,3 +40022,5 @@ The maintainer requested review before deleting the remaining fleet refs and tri
 Wave 42 arrived during review. Kept its symbol names and render-device error text. For Gold's height raster, the fleet's assignment order measured 39.24% similarity, compared with 37.93% for Wave 42 and 33.14% for the combined order. Kept the stronger order with the established raster names.
 
 Gold needed 13 comparison bindings for Wave 42's input state and string names. Used the existing Gold data addresses so the link retains the new names.
+
+GoldTL likewise required four bindings for the newly named city-dialog strings. Kept the names and used the recorded native addresses.

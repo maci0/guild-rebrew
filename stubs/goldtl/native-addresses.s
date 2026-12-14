@@ -42,3 +42,12 @@
 
 .globl _flt_0_4
 .set _flt_0_4, 0x6628d8
+
+.globl _str_Menu_CHOOSECITY
+.set _str_Menu_CHOOSECITY, 0x6a4194
+.globl _str_STADTAUSWAHL_s_BESCHR_0
+.set _str_STADTAUSWAHL_s_BESCHR_0, 0x6a4170
+.globl _str_stadt
+.set _str_stadt, 0x6a418c
+.globl _str_wimpel_STADTTURM
+.set _str_wimpel_STADTTURM, 0x6a415c
