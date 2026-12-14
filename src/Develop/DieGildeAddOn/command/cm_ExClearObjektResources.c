@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* gm_FindRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 
 /* ADDRESS: GOLD 0x004cd2f0 */
 /* ADDRESS: GOLDTL 0x004cde70 */
@@ -8,13 +8,15 @@ OBJECT_INSTANCE* gm_FindRecordById(int);
 int cm_ExClearObjektResources(char* packet, char* reply)
 {
 	OBJECT_INSTANCE* node;
+	void* record;
 
 	if (reply != 0) {
 		reply[0] = 2;
 		reply[1] = 0;
 		*(int*) (reply + 6) = 0;
 	}
-	node = gm_FindRecordById(*(int*) (packet + 0x10));
+	record = gm_FindRecordById(*(int*) (packet + 0x10));
+	node = (OBJECT_INSTANCE*) record;
 	if (node == 0) {
 		return -1;
 	}

@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))
-
-unsigned char* gm_LookupEntityRecordById(int h);
 
 /* ADDRESS: GOLD 0x004ccc20 */
 /* ADDRESS: GOLDTL 0x004cd7a0 */
@@ -12,13 +11,15 @@ int cm_ExModifyEntityLevel(CM_MODIFY_ENTITY_LEVEL_CMD* o, char* out)
 	unsigned char* p;
 	int i;
 	int f;
+	char* entity;
 
 	if (out != 0) {
 		out[0] = 2;
 		out[1] = 0;
 		*(int*) (out + 6) = 0;
 	}
-	p = gm_LookupEntityRecordById(o->f_10);
+	entity = (char*) gm_LookupEntityRecordById(o->f_10);
+	p = (unsigned char*) entity;
 	if (p == 0) {
 		return 1;
 	}

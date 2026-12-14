@@ -1,6 +1,8 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/game/evidence_link.h"
 #pragma pack(push, 1)
 typedef Rec2d_9a3800 Rec2d;
 /* SIZE 0x2d */
@@ -11,9 +13,6 @@ typedef struct {
 	int b;
 } Pair;
 /* SIZE 0x8 */
-
-extern Rec2d_9a3800 cm_CrimeRecords[512];
-extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
 /* ADDRESS: GOLD 0x004f3910 */
 /* ADDRESS: GOLDTL 0x004f5d00 */
@@ -32,8 +31,8 @@ int cm_UpdateStraftatState(int a, int b, unsigned int st, int flag)
 				id = ((Pair*) cm_CrimeEvidenceLinks)[i].b;
 				for (j = 0; j < 512; j++) {
 					if (cm_CrimeRecords[j].id == id) {
-						if (cm_CrimeRecords[j].x25 == 1 && cm_CrimeRecords[j].x16 == b) {
-							cm_CrimeRecords[j].x25 = st;
+						if (cm_CrimeRecords[j].state == 1 && cm_CrimeRecords[j].target_id == b) {
+							cm_CrimeRecords[j].state = st;
 							cnt++;
 						}
 						break;
@@ -44,8 +43,8 @@ int cm_UpdateStraftatState(int a, int b, unsigned int st, int flag)
 		return cnt;
 	}
 	for (j = 0; j < 512; j++) {
-		if (cm_CrimeRecords[j].x25 == st) {
-			cm_CrimeRecords[j].x25 = 1;
+		if (cm_CrimeRecords[j].state == st) {
+			cm_CrimeRecords[j].state = 1;
 			cnt++;
 		}
 	}
