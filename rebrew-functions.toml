@@ -661810,29 +661810,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 88.571428
+similarity = 95.0
 
 ["GOLDTL.0x0042a120".verification]
-source_hash = "9674a949fe959f901cec899bced2dd6b70ae3510f439407b3a6b88c614588c2b"
+source_hash = "3283af24e5cee063a2c3cf5864ea89f0a924d06f6da151d2d95ee15ed259642a"
 reference_hash = "1ec3530bfb701934da30802336643afb7c05dc9ae420c0885acbe59790e3b4ac"
 reference_size = "423"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "5f52ea89938ee593d83db3ebcae9ced96d29da0143cc64d40b514bc8f4ff6f71"
+compiler_hash = "5df723980b7a5914f662d1956a0cd483f27a3067cf27c9e16b394de4cec1eede"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a120"
 context_hash = ""
 defines = "(none)"
-input_hash = "7d02f6f5acc979006634ef4d5932d25724d7320cd018fc4de31917bb2efed940"
-aligned_pairs = 124
+input_hash = "d1c259894851dd9aacb670651ca1031fae41c271895a36dc3ab3298d3a108180"
+aligned_pairs = 133
 target_instructions = 140
 candidate_instructions = 140
-hunks = 10
-similarity = 88.571428
-writer = "verify"
+hunks = 4
+similarity = 95.0
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-14T11:24:47+00:00"
 
 [["GOLDTL.0x0042a120".status_history]]
 old_status = "STUB"
@@ -667063,7 +667063,7 @@ changed_at = "2026-12-03T17:16:53.869974+00:00"
 updated_by = "test"
 ["GOLDTL.0x004781e0"]
 size = 536
-file = "src/Develop/Units/m_alloc/shp_GrabBit16.c"
+file = "src/Develop/Units/m_alloc/shp_grab.c"
 symbol = "_shp_GrabBit16"
 name = "shp_GrabBit16"
 kind = "FUNCTION"
@@ -674349,7 +674349,7 @@ changed_at = "2026-10-19T23:25:00.911548+00:00"
 updated_by = "test"
 ["GOLDTL.0x00479330"]
 size = 746
-file = "src/Develop/Units/m_alloc/shp_Convert24To16.c"
+file = "src/Develop/Units/m_alloc/shp_grab.c"
 symbol = "_shp_Convert24To16"
 name = "shp_Convert24To16"
 kind = "FUNCTION"
@@ -677164,7 +677164,7 @@ changed_at = "2026-12-13T04:22:21.327032+00:00"
 updated_by = "verify"
 ["GOLDTL.0x00477ae0"]
 size = 911
-file = "src/Develop/Units/m_alloc/shp_GrabBit24NoRS.c"
+file = "src/Develop/Units/m_alloc/shp_grab.c"
 symbol = "_shp_GrabBit24NoRS"
 name = "shp_GrabBit24NoRS"
 kind = "FUNCTION"
@@ -798852,7 +798852,7 @@ kind = "FUNCTION"
 size = 527
 updated_by = "test"
 updated_at = "2026-12-09T23:46:25+00:00"
-file = "src/Develop/Units/m_alloc/shp_GrabBit16.c"
+file = "src/Develop/Units/m_alloc/shp_grab.c"
 name = "shp_GrabBit16"
 symbol = "_shp_GrabBit16"
 kind = "FUNCTION"
@@ -824555,7 +824555,7 @@ updated_by = "test"
 size = 746
 updated_by = "verify"
 updated_at = "2026-12-02T19:23:35+00:00"
-file = "src/Develop/Units/m_alloc/shp_Convert24To16.c"
+file = "src/Develop/Units/m_alloc/shp_grab.c"
 name = "shp_Convert24To16"
 symbol = "_shp_Convert24To16"
 kind = "FUNCTION"
@@ -834310,7 +834310,7 @@ kind = "FUNCTION"
 size = 872
 updated_by = "test"
 updated_at = "2026-12-03T00:05:47+00:00"
-file = "src/Develop/Units/m_alloc/shp_GrabBit24NoRS.c"
+file = "src/Develop/Units/m_alloc/shp_grab.c"
 name = "shp_GrabBit24NoRS"
 symbol = "_shp_GrabBit24NoRS"
 kind = "FUNCTION"
@@ -883828,8 +883828,8 @@ source_hash = "71ce247208ff24bf9dc207e2cac7781810670bf57e5936d5a446f5d8be329003"
 evidence = "0x60 PUSHAD/PUSHAW at 0x41bb96 and 0x41bbb5 with full register save/restore around 16-bit and/shr mask operations; MSVC 6 does not emit PUSHAD, so the original source used an asm statement. Reconstructed as a normal C function with one inline __asm block (PUSHA/POPA opcodes via _emit 0x66/0x60/0x61, callee-saved saves via _emit because naming registers changes the compiler prologue). EXACT 317/317, reloc 0. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSampleToSet.c".sbs_AddSampleToSet.GOLDTL]
-source_hash = "3412a2ca00fa9f1e45ef79acf4f4eb11b6a299dfd2d4bce6080170809fe9cd16"
-evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json. The reviewed instruction block is unchanged."
+source_hash = "61821098da4e7627f879b67708ba5ffcd88ac9cd43096e3d11b258734153459b"
+evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSample.c".sbs_AddSample.GOLDTL]
 source_hash = "a7d5c51f66cfa4073237fdb357dd85cf9119be7b924e1cec3f2979b62c010490"
@@ -883904,8 +883904,8 @@ source_hash = "f3b329cebdee0c5c33ced848a3756c268286fbd1ba83a912b4c6e6d43e7f07be"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x417f2f, 0x417f81. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/m_alloc/sb_Init.c".sb_Init.GOLD]
-source_hash = "f8a8549929730dff6af3654e6dec50378cea03760e4205e71d7a838e61789cca"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x425c58. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The reviewed instruction block is unchanged."
+source_hash = "267fc93a91995665cf0a64ce59c026a22b5b35c38e87d1a8dbc883a94debaea2"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x425c58. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/vfs/SaveBMP8.c".fill0.GOLDTL]
 source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
@@ -884176,8 +884176,8 @@ source_hash = "244280b39552937101cc2f38d43b41a35f104eb7690fc64f940f10bf545d39db"
 evidence = "Gold 0x004b2ce0 compares RELOC 490/490 with this body; its native fill core at 0x004b2d24-0x004b2d32 is the rep stosb / rep stosd / rep stosb alignment-split memset that this __asm block reproduces"
 
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_SaveFiguresAndAnimQueue.c".ls_SaveFiguresAndAnimQueue.GOLD]
-source_hash = "c061c7d310f63d6a0e2d9a1a733eb81886f3ccf78d32e08e786700191a845a64"
-evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd after the m_is_tracked check; C has no construct that emits it The reviewed instruction block is unchanged."
+source_hash = "0fc6147d4ea18000082330f967ed93ec72b84d1ad40fc46ac8fd20417a7c0d68"
+evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd after the m_is_tracked check; C has no construct that emits it"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c".hst_HandleRndHandelsherr.GOLD]
 source_hash = "4cd95b01933199d8dc080979ce4a7035c9a19c2b348889468cc06ecb467f5d0c"
@@ -1084841,31 +1084841,31 @@ symbol = "_msx_OpenDigOutput"
 size = 423
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
 status = "NEAR_MATCHING"
-similarity = 88.571428
+similarity = 95.0
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDE.0x00424ab0".verification]
-source_hash = "9674a949fe959f901cec899bced2dd6b70ae3510f439407b3a6b88c614588c2b"
+source_hash = "3283af24e5cee063a2c3cf5864ea89f0a924d06f6da151d2d95ee15ed259642a"
 reference_hash = "fca9cdc5459bc29341ee5da34c878559b273e279b1422481ad3d13ead74cb3b8"
 reference_size = "423"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "5f52ea89938ee593d83db3ebcae9ced96d29da0143cc64d40b514bc8f4ff6f71"
+compiler_hash = "5df723980b7a5914f662d1956a0cd483f27a3067cf27c9e16b394de4cec1eede"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x424ab0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "3b3d733f0775c3dfac33fc6a0358c1d1679f24514b42dc4b56f8eb174cff5d60"
-aligned_pairs = 124
+input_hash = "e8c771efb44146be9cb0dd1e57629272987f61aca846abd0b607ab5dbffda040"
+aligned_pairs = 133
 target_instructions = 140
 candidate_instructions = 140
-hunks = 10
-similarity = 88.571428
-writer = "verify"
+hunks = 4
+similarity = 95.0
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:36+00:00"
+writer = "test"
+measured_at = "2026-12-14T11:25:21+00:00"
 ["GOLDDE.0x00424c60"]
 file = "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c"
 name = "msx_ReleaseWaveDriver"

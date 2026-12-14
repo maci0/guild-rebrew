@@ -1,13 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 extern char str_sfx_OpenDigOutput[18];
-extern int msx_SampleHandleLimit;
 
-void* m_alloc(unsigned int size, const char* tag);
-void m_FreeTracked(void* ptr);
-int msx_FindFreeWaveDriver(void);
-int msx_CountActiveWaveDrivers(void);
-int msx_SetSampleHandleLimit(int);
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/Msx/msx.h"
 __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int direct_sound, int device, void* format);
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 

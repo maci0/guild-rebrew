@@ -1,9 +1,5 @@
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-extern int main_LoopFlags;
-extern int d2_DirtyMaxX;
-extern int d2_DirtyMaxY;
-extern int d2_DirtyMinX;
-extern int d2_DirtyMinY;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void *d2_CreateOverlaySprite();
 void d2_MarkDialogFormControls();
