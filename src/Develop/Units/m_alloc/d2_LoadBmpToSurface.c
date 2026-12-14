@@ -1,5 +1,5 @@
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 extern char str_rb[3];
 extern char str_tmp[4];
 
