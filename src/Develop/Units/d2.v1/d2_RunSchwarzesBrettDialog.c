@@ -140,7 +140,7 @@ done:;
 					break;
 				}
 			}
-			if (k < 4) {
+			if (k <= 3) {
 				o = he_StartHandlungSearch(1, 1, b[k]);
 				if (o != 0) {
 					if (d2_CheckActionBlocker((char*) &gm_EntitySlotTable + 0x21c

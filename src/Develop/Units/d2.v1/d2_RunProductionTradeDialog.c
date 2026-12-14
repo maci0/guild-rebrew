@@ -155,7 +155,7 @@ int d2_RunProductionTradeDialog(char* building)
 			} while (!any);
 			if (count > 0) {
 				for (k = 0; k < count; k++) {
-					if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + k * 0x58 + 0x34)) {
+					if (*(int*) (d2_ProductionPanels + k * 0x58 + 0x34) == d2_CurrentElementId) {
 						if (!any) {
 							p = (int*) 0x7e30d0;
 							do {

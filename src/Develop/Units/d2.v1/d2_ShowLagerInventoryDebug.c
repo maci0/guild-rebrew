@@ -29,6 +29,10 @@ typedef struct
 } Rec80;
 /* SIZE 0x80 */
 
+extern char str_N_s_A[];
+extern char str_sep_equals_dollar_A[];
+extern char str_s_3T_i_5T_2f_7T_T_9T_T_i_i_i_i_A[];
+
 /* ADDRESS: GOLDTL 0x005b39c0 */
 void d2_ShowLagerInventoryDebug(void)
 {
@@ -45,7 +49,7 @@ void d2_ShowLagerInventoryDebug(void)
 
 	idx = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
 	d2_SetElementFont(((D2_WIN*) d2_Windows)[idx].slot, 0x54);
-	if (main_RunFrameLoop((void*) 0x5b39c0, 0x657c7) != 0) {
+	if (main_RunFrameLoop((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0) {
 		win = &((D2_WIN*) d2_Windows)[idx];
 		do {
 			if (io_RightButtonReleased != 0) {
@@ -59,8 +63,8 @@ void d2_ShowLagerInventoryDebug(void)
 				if (*base == 0) {
 					break;
 				}
-				io_AppendText((char*) (0x6ab848), base);
-				io_AppendText((char*) (0x6ab834));
+				io_AppendText(str_N_s_A, base);
+				io_AppendText(str_sep_equals_dollar_A);
 				n = 0x55;
 				p = save;
 				do {
@@ -70,7 +74,7 @@ void d2_ShowLagerInventoryDebug(void)
 						slot = (int) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id]);
 						v1c = rec->f1c;
 						io_AppendText(
-							(char*) (0x6ab804),
+							str_s_3T_i_5T_2f_7T_T_9T_T_i_i_i_i_A,
 							slot + 1,
 							(int) rec->f20,
 							rec->f24,

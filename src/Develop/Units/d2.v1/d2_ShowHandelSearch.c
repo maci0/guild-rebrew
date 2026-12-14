@@ -37,11 +37,8 @@ void d2_ShowModalMessageBox(char* buf, int flag);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_HANDEL_HANDEL_SUCHEN[21];
 extern char gm_EntityIdField[];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5835c0: addresses read from its body (D18) */
-#define ADDR_679060 0x13c248c
-#else
-#define ADDR_679060 0x679060
-#endif
+extern char str_fmt_s[];
+#define ADDR_679060 ((int) str_fmt_s)
 /* ADDRESS: GOLDTL 0x0059e740 */
 /* ADDRESS: GOLDDE 0x005835c0 */
 void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)

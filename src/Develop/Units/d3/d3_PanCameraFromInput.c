@@ -187,7 +187,7 @@ int d3_PanCameraFromInput(void)
 		skipx = 1;
 		d2_CursorStateId = 2;
 	}
-	if (*(float*) ADDR_774744 > 0.0f) {
+	if (0.0f < *(float*) ADDR_774744) {
 		*(float*) ADDR_774744 = *(float*) ADDR_774744 - step;
 		if (*(float*) ADDR_774744 < 0.0f) {
 			*(float*) ADDR_774744 = 0.0f;

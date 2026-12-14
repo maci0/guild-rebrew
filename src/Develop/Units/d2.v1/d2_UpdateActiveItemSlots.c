@@ -85,7 +85,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 		do {
 			if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[match->type.u16].kind) != 9) {
 				i = 0;
-				while (i < 6) {
+				while (i <= 5) {
 					if (*(int*) (i * 8 + ADDR_776C64) == (int) match) {
 						break;
 					}

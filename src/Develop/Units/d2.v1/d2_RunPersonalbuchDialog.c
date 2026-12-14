@@ -229,7 +229,10 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	d2_SetForm(*(int*) (win + 0x228), 3);
 	io_AppendText((char*) ADDR_68BEAC);
 	io_AppendText((char*) ADDR_6AC33C);
-	hE = d2_GetWindowListItem(*(int*) (win + 0x228), 3, io_AppendText((char*) 0x413e));
+	{
+		int list_id = *(int*) (win + 0x228);
+		hE = d2_GetWindowListItem(list_id, 3, io_AppendText((char*) 0x413e));
+	}
 	d2_SetForm(*(int*) (win + 0x228), 3);
 	for (i = 0; i < 4;) {
 		d2_SetForm(*(int*) (win + 0x228 + i * 4), 1);

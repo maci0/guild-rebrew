@@ -38,6 +38,10 @@ void d2_SetFormVisibility(int, int);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 
+extern char str_dollar_C[];
+extern char str_Z_s[];
+extern char gm_SlotTableKindView[];
+
 /* ADDRESS: GOLDTL 0x005cadc0 */
 /* ADDRESS: GOLDDE 0x005ac850 */
 char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallbackTitleId, int (*cb)(char*, int))
@@ -63,15 +67,15 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 	for (;;) {
 		if (again) {
 			d2_SetForm(dlg, 2);
-			io_AppendText((char*) (0x6811b0));
+			io_AppendText(str_dollar_C);
 			if (sel) {
 				io_AppendText((char*) (0xa0), *(unsigned short*) p);
 			}
 			else {
-				io_AppendText((char*) (0x6a9ac4), officeKind + 0x12b2);
+				io_AppendText(str_Z_s, officeKind + 0x12b2);
 			}
 			d2_SetForm(dlg, 3);
-			io_AppendText((char*) (0x6811b0));
+			io_AppendText(str_dollar_C);
 			if (titleId || fallbackTitleId) {
 				io_AppendText((char*) (titleId ? titleId : fallbackTitleId));
 			}
@@ -83,7 +87,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				rec[i].text = 0;
 			}
 			if (officeKind == 0) {
-				for (count = 0, q = (char*) 0x7f4ca2; (int) q < 0x85a0a2 && count < 8; q += 0x21c) {
+				for (count = 0, q = gm_SlotTableKindView; (int) q < (int) (gm_SlotTableKindView + 0x65400) && count < 8; q += 0x21c) {
 					if (*q == 6 || *q == 7 || *q == 5) {
 						rec[count].ent = q - 2;
 						count++;

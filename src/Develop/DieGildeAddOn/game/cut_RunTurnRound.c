@@ -237,8 +237,8 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 							(p8 == (int*) ((char*) cut_ParticipantSlots + 8) ||
 							 ((rec35c*) cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)].f8 == 1) &&
 							*p8 == 0) {
-							cut_DuelTurnPhase = i;
 							c2 = ((rec35c*) cut_ParticipantSlots)[i];
+							cut_DuelTurnPhase = i;
 							cut_ActivePlayerEntity = ent;
 							if ((cut_CmdEntryTable)[cutscene[8]].f4 != 0) {
 								(cut_CmdEntryTable)[cutscene[8]].f4(&c2, id);
