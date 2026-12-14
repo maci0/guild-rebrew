@@ -9,11 +9,13 @@ extern const float flt_0_01;
 /* ADDRESS: GOLD 0x0040f320 */
 int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
 {
-	char* p = *handle;
+	char* p;
+	char* script;
 	float fy, fz;
 
+	p = *handle;
 	if (!m_is_tracked(p)) {
-		char* script = evt_CurrentScript;
+		script = evt_CurrentScript;
 		evt_LogScriptError(script, *(unsigned int*) (script + 0x118), "SetEmitterVelocity: invalid handle...");
 		return 0;
 	}

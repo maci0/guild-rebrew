@@ -13,6 +13,7 @@ extern char str_empty[];
 void cm_SendPlayerReturnToBuilding(int unused)
 {
 	char* cursor;
+	char* rec;
 	int idx;
 	ENTITY_SLOT* slot;
 	int posX;
@@ -24,7 +25,7 @@ void cm_SendPlayerReturnToBuilding(int unused)
 	idx = 0;
 	cursor = gm_EntitySlotTable + 0x16c;
 	for (;;) {
-		char* rec = *(char**) cursor;
+		rec = *(char**) cursor;
 		if (rec != 0 && *(unsigned short*) (rec + 0x27) == gm_LocalPlayerSlot) {
 			break;
 		}
