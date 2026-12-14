@@ -1,9 +1,6 @@
-extern char* evt_CurrentScript;
-
-
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-int d3_FreeMeshObject(int);
-void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDTL 0x0040ffd0 */
 /* ADDRESS: GOLDDE 0x0040edd0 */

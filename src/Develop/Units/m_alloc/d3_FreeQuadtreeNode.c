@@ -1,5 +1,4 @@
-extern char d3_QuadtreeLinkPool[];
-extern char d3_QuadtreeNodePool[];
+#include "Develop/Units/d3/d3_object.h"
 
 void m_pool_free(int* pool, void* p);
 

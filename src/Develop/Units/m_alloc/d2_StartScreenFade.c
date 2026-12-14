@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct Sprite {
 	int a7;
 	char pad4[0x44 - 4];
@@ -13,7 +14,6 @@ typedef struct Sprite {
 } Sprite;
 /* SIZE 0x64 */
 
-void* m_alloc(int size, const char* tag);
 void* d3_LoadTextureWithDefaultTint(int name, int a2);
 
 /* ADDRESS: GOLDTL 0x004730c0 */

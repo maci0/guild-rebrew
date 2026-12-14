@@ -30,7 +30,6 @@ extern char s_6b5c60[];
 
 
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 int ahm_FindObjektByObName(char* text);

@@ -1,11 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdlib.h>
-
-extern volatile int gm_GameTicks;
-
-void* m_alloc(int size, const char* tag);
-void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLD 0x00413b30 */
 /* ADDRESS: GOLDTL 0x00415310 */

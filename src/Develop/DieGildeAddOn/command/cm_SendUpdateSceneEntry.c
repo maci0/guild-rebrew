@@ -2,9 +2,9 @@
 
 
 
-#include <string.h>
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
-void cm_EnqueueClientPacket(void*);
+#include <string.h>
 
 /* ADDRESS: GOLD 0x004cd7c0 */
 /* ADDRESS: GOLDTL 0x004ce380 */
