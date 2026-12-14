@@ -12,6 +12,9 @@ extern char str_d3_fl_Water_height[20];
 extern char str_d3_fl_Water_strips[20];
 extern char str_d3_fl_Water_water_mask[24];
 extern char str_d3fl_TileRegions[17];
+extern char str_d3_fl_Water_points[20];
+extern char str_d3_fl_Water_polys[19];
+extern char str_PrepareFloorWater_removed_region[69];
 
 /*
  * Floor-water layer build for one tile.
@@ -704,7 +707,7 @@ void PrepareFloorWater(char* e)
 		for (v14 = 0; v14 < 8; v14++) {
 			strcpy(buf, e + 0x1a64 + v14 * 0x40);
 			_strupr(buf);
-			if (strstr(buf, (char*) 0x5fba9c) != 0) {
+			if (strstr(buf, str_WASSER) != 0) {
 				((D3_FLOOR_GOLD*) e)->f_1c6c.u8 = v14;
 				break;
 			}
@@ -719,7 +722,7 @@ void PrepareFloorWater(char* e)
 		goto teardown;
 	}
 
-	waterMask = m_alloc(((D3_FLOOR_GOLD*) e)->f_0.s32 * ((D3_FLOOR_GOLD*) e)->f_0.s32, (char*) 0x5fba84);
+	waterMask = m_alloc(((D3_FLOOR_GOLD*) e)->f_0.s32 * ((D3_FLOOR_GOLD*) e)->f_0.s32, str_d3_fl_Water_water_mask);
 	v9 = 0;
 	flag = 0;
 	if (((D3_FLOOR_GOLD*) e)->f_0.s32 - 4 > 0) {
@@ -784,7 +787,7 @@ void PrepareFloorWater(char* e)
 	}
 	else {
 		((D3_FLOOR_GOLD*) e)->f_18.s32 =
-			(int) m_alloc(((D3_FLOOR_GOLD*) e)->f_0.s32 * ((D3_FLOOR_GOLD*) e)->f_0.s32, (char*) 0x5fba70);
+			(int) m_alloc(((D3_FLOOR_GOLD*) e)->f_0.s32 * ((D3_FLOOR_GOLD*) e)->f_0.s32, str_d3_fl_Water_height);
 		memcpy(
 			(void*) ((D3_FLOOR_GOLD*) e)->f_18.s32,
 			waterMask,
@@ -888,7 +891,7 @@ void PrepareFloorWater(char* e)
 		} while (v13 < ((D3_FLOOR_GOLD*) e)->f_0.s32);
 	}
 
-	v7 = m_alloc(((D3_FLOOR_GOLD*) e)->f_0.s32 * ((D3_FLOOR_GOLD*) e)->f_0.s32, (char*) 0x5fba54);
+	v7 = m_alloc(((D3_FLOOR_GOLD*) e)->f_0.s32 * ((D3_FLOOR_GOLD*) e)->f_0.s32, str_d3_fl_Water_CalcRegions);
 	memset(v7, 0xff, ((D3_FLOOR_GOLD*) e)->f_0.s32 * ((D3_FLOOR_GOLD*) e)->f_0.s32);
 	for (v13 = 0; v13 < ((D3_FLOOR_GOLD*) e)->f_0.s32 - 1; v13++) {
 		for (v14 = 0; v14 < ((D3_FLOOR_GOLD*) e)->f_0.s32 - 1; v14++) {
@@ -910,7 +913,7 @@ void PrepareFloorWater(char* e)
 	}
 
 	if (((D3_FLOOR_GOLD*) e)->f_1c6d != v4) {
-		pool = m_alloc(((D3_FLOOR_GOLD*) e)->f_1c6d * 0x158, (char*) 0x5fba3c);
+		pool = m_alloc(((D3_FLOOR_GOLD*) e)->f_1c6d * 0x158, str_d3_fl_Water_Regions);
 		if (v4 > ((D3_FLOOR_GOLD*) e)->f_1c6d) {
 			memcpy(pool, ((D3_FLOOR_GOLD*) e)->f_19e0.vp, ((D3_FLOOR_GOLD*) e)->f_1c6d * 0x158);
 		}
@@ -918,9 +921,9 @@ void PrepareFloorWater(char* e)
 			if (v4 > 0) {
 				memcpy(pool, ((D3_FLOOR_GOLD*) e)->f_19e0.vp, v4 * 0x158);
 			}
-			texture = (SCENE_RESOURCE*) d3_FindTextureByName((char*) 0x5fba24);
+			texture = (SCENE_RESOURCE*) d3_FindTextureByName(str_EF_WASS_06A_2T_W_AN0);
 			if (texture == 0) {
-				texture = d3_LoadTexture((char*) 0x5fba24, 0xac, 0, 0);
+				texture = d3_LoadTexture(str_EF_WASS_06A_2T_W_AN0, 0xac, 0, 0);
 				if (texture != 0) {
 					d3_LoadTextureSurface(texture, 0);
 				}
@@ -974,7 +977,7 @@ void PrepareFloorWater(char* e)
 				v6 = (v5 + 0x34);
 				if (*(int*) v6 == 0) {
 					*(int*) v6 = (int
-					) m_alloc(((D3_FLOOR_GOLD*) e)->f_4.s32 * ((D3_FLOOR_GOLD*) e)->f_4.s32 / 2 * 20, (char*) 0x5fba10);
+					) m_alloc(((D3_FLOOR_GOLD*) e)->f_4.s32 * ((D3_FLOOR_GOLD*) e)->f_4.s32 / 2 * 20, str_d3_fl_Water_strips);
 				}
 				v8 = 0;
 				v11 = 0;
@@ -1039,7 +1042,7 @@ void PrepareFloorWater(char* e)
 				}
 				*(int*) (v5 + 0x14) = v8;
 				if (*(void**) (v5 + 0x1c) == 0) {
-					*(void**) (v5 + 0x1c) = m_alloc(v8 * 0x50, (char*) 0x5fb9fc);
+					*(void**) (v5 + 0x1c) = m_alloc(v8 * 0x50, str_d3_fl_Water_points);
 				}
 				else {
 					memset(*(void**) (v5 + 0x1c), 0, v8 * 0x50);
@@ -1057,7 +1060,7 @@ void PrepareFloorWater(char* e)
 				}
 				*(int*) (v5 + 0x24) = v11;
 				if (*(void**) (v5 + 0x2c) == 0) {
-					*(void**) (v5 + 0x2c) = m_alloc(v11 * 0x28, (char*) 0x5fb9e8);
+					*(void**) (v5 + 0x2c) = m_alloc(v11 * 0x28, str_d3_fl_Water_polys);
 				}
 				else {
 					memset(*(void**) (v5 + 0x2c), 0, v11 * 0x28);
@@ -1101,7 +1104,7 @@ void PrepareFloorWater(char* e)
 					if (*(unsigned char*) (rec + 0x10) == 255) {
 						sprintf(
 							fmt,
-							(char*) 0x5fb9a0,
+							str_PrepareFloorWater_removed_region,
 							*(int*) (rec + 4),
 							*(int*) (rec + 8),
 							*(int*) (rec + 0xc),
