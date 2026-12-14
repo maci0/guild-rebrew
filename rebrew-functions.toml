@@ -884339,7 +884339,7 @@ source_hash = "4ad64b5ca0f9ef78982891367bf9dc723e22a6b3ed9109076841e5f644eebee7"
 evidence = "Gold 0x004276a0 compares RELOC 277/277 with this body, so the native invalid-mode branch carries the single int 3 (0xCC) breakpoint byte; C has no construct that emits it"
 
 [source.definitions."src/Develop/Units/m_alloc/evt_AllocVariable.c".evt_AllocVariable.GOLD]
-source_hash = "60be19af364691239c7d7da3951264c77dfdbe3d13e3c43df4e99b9eed5421cd"
+source_hash = "db80d21a55bb6fdfbd9cfbd5e3eafdeb6d14b325e179417a24bde70c1da24fa1"
 evidence = "Native Gold 0x00428eb0 carries a single int3 (0xCC) at 0x00428ee9 in the invalid-kind branch; C has no construct that emits it"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLD]
