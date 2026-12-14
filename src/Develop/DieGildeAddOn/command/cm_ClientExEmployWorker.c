@@ -1,20 +1,17 @@
 #include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
-typedef unsigned short ushort;
-typedef unsigned char uchar;
-typedef unsigned int uint;
 
 /* SIZE 0x10 */
 typedef struct CM_WORKPLACE_COORDS {
 	int data[4];
 } CM_WORKPLACE_COORDS;
 
+#include "Develop/game_common.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include <stdlib.h>
 void srv_SeedRandom(int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-char* sim_CreateCitizen(char, unsigned int, int, unsigned char, unsigned char, unsigned short*);
 char* sim_StartEntityQueryByType(uchar*);
 char* gm_FindBuildingPrimarySlot(ushort*);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);

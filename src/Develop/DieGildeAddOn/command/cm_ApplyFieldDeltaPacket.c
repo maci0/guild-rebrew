@@ -1,6 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
-int cm_ResolveSpecialEntityId(unsigned char* msg, int serial);
 
 /* ADDRESS: GOLDDE 0x004b6210 */
 /* ADDRESS: GOLD 0x004c7e90 */

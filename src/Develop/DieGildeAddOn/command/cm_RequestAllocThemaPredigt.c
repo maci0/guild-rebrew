@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 typedef struct
 {
@@ -6,7 +7,6 @@ typedef struct
 } THEMA_PREDIGT_EXTRA;
 /* SIZE 0x4 */
 
-int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3430 */
 int cm_RequestAllocThemaPredigt(int ownerId, int topic, THEMA_PREDIGT_EXTRA extra)
@@ -18,5 +18,5 @@ int cm_RequestAllocThemaPredigt(int ownerId, int topic, THEMA_PREDIGT_EXTRA extr
 	buf[0] = cmdt_ALLOC_THEMA_PREDIGT;
 	buf[0x1e] = extra.c;
 	*(int*) (buf + 0x14) = ownerId;
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }

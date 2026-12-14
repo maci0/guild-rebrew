@@ -1,6 +1,6 @@
 #include <string.h>
 
-char* gm_FindSlotById(int arg1, int arg2);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 
 /* ADDRESS: GOLD 0x004cb6e0 */
 /* ADDRESS: GOLDTL 0x004cc260 */

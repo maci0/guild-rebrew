@@ -1,6 +1,6 @@
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040f270 */
 int SetEmitterColor(char** a, char* r, char* g, char* b, char* al)

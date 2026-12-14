@@ -16,7 +16,7 @@ typedef struct {
 } slot80;
 /* SIZE 0x80 */
 
-char* gm_FindSlotById(int, int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 
 /* ADDRESS: GOLDDE 0x004b9a90 */
 int cm_ExMarktSlotDelta(char* x, char* out)

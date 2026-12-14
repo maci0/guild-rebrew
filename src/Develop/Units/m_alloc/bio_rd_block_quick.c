@@ -1,5 +1,5 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
 int vfs_ReadDwordTL(void* stream, void* dst);
-void* m_alloc(int, void*);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 extern char str_bio_bio_rd_block_quick[23];
 

@@ -1,11 +1,9 @@
 #include <windows.h>
 #include <string.h>
 #include <stdlib.h>
-extern char str_rb[3];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_gfx_tGetBMPData[16];
-void* _wfopen(const char*, const char*);
-void* m_alloc(int, char*);
-void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x004754b0 */
 unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
