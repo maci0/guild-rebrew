@@ -3,6 +3,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
+/* ADDRESS: GOLD 0x004c5010 */
+/* ADDRESS: GOLDTL 0x004c5a60 */
 /* ADDRESS: GOLDDE 0x004b3390 */
 void cm_SendRemoveLinkedObject(int entityId, int slotKind, int nodeId)
 {

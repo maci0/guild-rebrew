@@ -6,6 +6,8 @@ char* ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 void ch_CreateAction(char*, int, int);
 
+/* ADDRESS: GOLD 0x004c9c10 */
+/* ADDRESS: GOLDTL 0x004ca7c0 */
 /* ADDRESS: GOLDDE 0x004b7fa0 */
 int cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* x, char* out)
 {

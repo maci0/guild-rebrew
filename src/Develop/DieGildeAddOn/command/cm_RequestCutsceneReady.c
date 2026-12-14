@@ -8,6 +8,8 @@ typedef struct {
 } CUTSCENE_READY_BODY;
 /* SIZE 0x48 */
 
+/* ADDRESS: GOLD 0x004c5f20 */
+/* ADDRESS: GOLDTL 0x004c6aa0 */
 /* ADDRESS: GOLDDE 0x004b42a0 */
 void cm_RequestCutsceneReady(CUTSCENE_READY_BODY* body)
 {

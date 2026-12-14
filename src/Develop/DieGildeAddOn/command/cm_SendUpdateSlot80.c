@@ -6,6 +6,8 @@
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
+/* ADDRESS: GOLD 0x004c56d0 */
+/* ADDRESS: GOLDTL 0x004c6190 */
 /* ADDRESS: GOLDDE 0x004b3a50 */
 void cm_SendUpdateSlot80(char* data, char slot_kind)
 {

@@ -3,6 +3,8 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 int cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c4770 */
+/* ADDRESS: GOLDTL 0x004c50e0 */
 /* ADDRESS: GOLDDE 0x004b2af0 */
 void cm_SendChangePlayerIdentity(int player_id, int identity_id)
 {

@@ -3,6 +3,8 @@
 unsigned short* gm_LookupEntityRecordById(int);
 void ch_AssignHeadIcon(unsigned short*);
 
+/* ADDRESS: GOLD 0x004cb9b0 */
+/* ADDRESS: GOLDTL 0x004cc530 */
 /* ADDRESS: GOLDDE 0x004b9d10 */
 int cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
 {

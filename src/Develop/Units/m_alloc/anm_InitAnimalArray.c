@@ -4,6 +4,7 @@ extern int gm_ActiveAmbientAnimalCount;
 
 void* m_alloc(int size, char* tag);
 
+/* ADDRESS: GOLD 0x004bb810 */
 void anm_InitAnimalArray(void)
 {
 	void* p;

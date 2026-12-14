@@ -8,6 +8,8 @@ typedef struct {
 } CM_AHM_COMMAND_BODY;
 /* SIZE 0x18 */
 
+/* ADDRESS: GOLD 0x004c61b0 */
+/* ADDRESS: GOLDTL 0x004c6d30 */
 /* ADDRESS: GOLDDE 0x004b4530 */
 void cm_RequestAhmCommand(CM_AHM_COMMAND_BODY* source)
 {
