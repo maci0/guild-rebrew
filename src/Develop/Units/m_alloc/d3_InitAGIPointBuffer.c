@@ -1,9 +1,9 @@
 char str_d3_io_a_AGIPointBuffer[] = "d3_io_a:AGIPointBuffer";
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include <stdlib.h>
+#include <string.h>
 
-char* strtok(char* s, const char* delim);
-int atoi(const char* s);
 void* m_alloc(int size, char* tag);
 
 /* ADDRESS: GOLD 0x0044ece0 */
