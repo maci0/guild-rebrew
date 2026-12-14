@@ -15,4 +15,7 @@ struct ALLOC_GROUP_NODE {
 	struct ALLOC_GROUP_NODE* next; /* 0x24 */
 };
 
+/* Existing linker view of the first four bytes of the allocation root name. */
+extern int g_alloc_root_name;
+
 #endif /* GROUP_NODE_H */
