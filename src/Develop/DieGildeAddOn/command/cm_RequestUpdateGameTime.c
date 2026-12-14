@@ -9,23 +9,14 @@ extern pos14_7f4c00 gm_GameTime;
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
-typedef struct
-{
-	int a;
-	int b;
-	int c;
-	short d;
-} Quad4;
-/* SIZE 0x10 */
-
-int gm_CompareGameTime(char*, char*);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 
 /* ADDRESS: GOLDDE 0x004b30c0 */
-int cm_RequestUpdateGameTime(Quad4* stamp)
+int cm_RequestUpdateGameTime(pos14_7f4c00* stamp)
 {
 	char buf[0x9c];
 
-	if (gm_CompareGameTime((char*)stamp, CM_GAME_CLOCK) == 0) {
+	if (gm_CompareGameTime(stamp, (pos14_7f4c00*) CM_GAME_CLOCK) == 0) {
 		return -1;
 	}
 	buf[0] = 0x1e;

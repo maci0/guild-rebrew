@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
-int cm_SendRemoveStraftat(int id, int v);
+int cm_SendRemoveStraftat(int crime_id, int entity_id);
 char* he_StartHandlungSearch(int a1, int a2, int a3);
 int cm_GetCommandStatus(int i);
 void cm_StepCommandQueue(void);
