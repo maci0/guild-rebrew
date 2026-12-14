@@ -28,7 +28,6 @@ void cm_RequestCopyEntityData(int a, int b, int c, int d);
 #define BECIRCEN_ACCEPT 0
 #define BECIRCEN_FORM ((char*) 0x62d554)
 extern char g_slot_table[];
-void fcn_00521180(char* buf, int a);   /* GOLD 0x00521180: modal message box (unnamed) */
 #else
 #define BECIRCEN_ACCEPT 2
 #define BECIRCEN_FORM "privillegien\\becircen"
@@ -55,7 +54,7 @@ int d2_ShowBecircenDialog(unsigned short* target)
             io_FormatTextBuffer(buf, 0x1db1, 0x1db2);
         else
             io_FormatTextBuffer(buf, 0x1db1, 0x1db3);
-        fcn_00521180(buf, 0);
+        d2_ShowModalMessageBox(buf, 0);
         return 0;
     }
     dlg = (int) d2_LoadForm(0, 0, BECIRCEN_FORM);
@@ -76,7 +75,7 @@ int d2_ShowBecircenDialog(unsigned short* target)
                     cm_RequestCopyEntityData(*(int*) (g_slot_table + 540 * *(u16*) gm_LocalPlayerSlot + 4),
                                              *(int*) ((char*) target + 4), t, 1);
                     io_FormatTextBuffer(buf, 0x1db5, *target, *target);
-                    fcn_00521180(buf, 0);
+                    d2_ShowModalMessageBox(buf, 0);
                     d2_DialogCloseRequested = 4;
                     result = 1;
                 }

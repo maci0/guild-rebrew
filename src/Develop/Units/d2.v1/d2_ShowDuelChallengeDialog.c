@@ -33,7 +33,7 @@ extern int g_770b80[];
 extern int g_770b84[];
 
 void io_FormatTextBuffer(char* output, int format_selector, ...);
-void fcn_00521180(char* output, int unused);
+void d2_ShowModalMessageBox(char* output, int unused);
 int d2_LoadForm(short x, short y, char* name);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_CenterTopLevelWindows(int k);
@@ -62,7 +62,7 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 	result = 0;
 	if (*(int*) (e + 0x1c8) & 0x400) {
 		io_FormatTextBuffer(text, 0x1d7f, *(unsigned short*) e);
-		fcn_00521180(text, 0);
+		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
 	kind = (e[9] != 0) + 0x1d68;
@@ -111,7 +111,7 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 					}
 					cm_RequestModifyHealth(g_770b84[g_6f25b8 * 0x87], -2);
 					io_FormatTextBuffer(text, 0x1d6a, b, *(unsigned short*) e, a);
-					fcn_00521180(text, 0);
+					d2_ShowModalMessageBox(text, 0);
 					g_6f22a0 = 3;
 					result = 1;
 				}

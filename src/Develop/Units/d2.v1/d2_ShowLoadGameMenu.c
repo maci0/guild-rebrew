@@ -64,9 +64,7 @@ typedef struct {
 	char pad1[0x2b8];
 } D2_LOADMENU_CTL_GOLD;
 
-void fcn_00475840(int, int);                                   /* GOLD 0x00475840 (unnamed) */
 void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
-void fcn_005d3c00(int, int, void*, void*, char*, int);         /* GOLD 0x005d3c00: fills the save list (unnamed) */
 /* ls_NetworkSavePath at GOLD 0x0075e360, declared as an array so strcpy compiles to Gold's indexed copy loop */
 extern char g_75e360[];
 #endif
@@ -91,7 +89,7 @@ int d2_ShowLoadGameMenu(void)
 	style = main_LoopFlags;
 	h = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(h, 1);
-	fcn_00475840(h, 2);
+	d2_CenterForm(h, 2);
 	d2_SetForm(h, 0);
 	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
@@ -99,7 +97,7 @@ int d2_ShowLoadGameMenu(void)
 	io_AppendText((char*) (0x1c57));
 	d2_SetForm(0, 0);
 	d2_AddSpinControl(0x214, 0x168, d2_CurrentWindowId, d2_GetWindowChildByIndex(h, 1), 0x82, &b, &c, &a);
-	fcn_005d3c00(h, 1, items, buf, "gamedata/saves", 0);
+	d2_PopulateSaveSlotList(h, 1, items, buf, "gamedata/saves", 0);
 	while (main_RunFrameLoop((void*) d2_ShowLoadGameMenu, style) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
