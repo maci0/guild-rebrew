@@ -10,7 +10,7 @@ int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thi
 
 	p = *objectRef;
 	if (m_is_tracked(p) == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), (char*) 0x5f2a40);
+		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
 	}
 	*(float*) (p + 0x60) = *firstValue;
