@@ -27,38 +27,33 @@ int sbs_CreateSet(char* s)
 		if (buf == 0) {
 			return -1;
 		}
-		{
-			int n;
-			char* p;
-
-			n = 0x40;
-			p = buf;
-			__asm {
-				mov edi, p
-				mov ebx, n
-				xor eax, eax
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short L34
-				rep stosb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep stosd
-			L34:
-				add ecx, ebx
-				rep stosb
-			}
+		fn = 0x40;
+		fp = buf;
+		__asm {
+			mov edi, fp
+			mov ebx, fn
+			xor eax, eax
+			lea ecx, [edi+edi*2]
+			and ecx, 3
+			sub ebx, ecx
+			jle short L34
+			rep stosb
+			mov ecx, ebx
+			and ebx, 3
+			shr ecx, 2
+			rep stosd
+		L34:
+			add ecx, ebx
+			rep stosb
 		}
-		strncpy(buf, s, 0x32);
+		strncpy(list->f_3c.p, s, 0x32);
 		sbs_BankCount++;
 		return 0;
 	}
-	fp = buf;
 	if (buf == 0) {
 		return -1;
 	}
+	fp = buf;
 	fn = 0x40;
 	__asm {
 		mov edi, fp
