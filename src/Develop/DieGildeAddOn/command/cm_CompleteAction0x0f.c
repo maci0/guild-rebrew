@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);

@@ -382,11 +382,11 @@ name = "flt_0_0"
 kind = "GLOBAL"
 type = "float"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T13:40:26+00:00"
 link_symbol = "__real@00000000"
 size = 4
-status = "EXACT"
+storage_kind = "literal"
 
 ["GOLD.0x005eb788".verification]
 status = "EXACT"
@@ -5103,9 +5103,10 @@ kind = "GLOBAL"
 type = "float"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-14T13:39:21+00:00"
 link_symbol = "__real@00000000"
 size = 4
+storage_kind = "literal"
 
 ["GOLDTL.0x006628a8".verification]
 status = "DISPLACED"
@@ -6035,8 +6036,9 @@ name = "str_cm_LoadBuf"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:46:53+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T13:33:39+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0068aec4".verification]
 status = "DISPLACED"
@@ -8207,9 +8209,10 @@ kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-14T13:33:39+00:00"
 note = "Inferred: receives the load command length right after cm_LoadBuf is allocated."
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x00aed328".verification]
 status = "VERIFIED"
@@ -8224,8 +8227,9 @@ kind = "GLOBAL"
 type = "char *"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-14T13:33:39+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x00fb5740".verification]
 status = "DISPLACED"
@@ -8242,8 +8246,9 @@ kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-14T13:33:39+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x01005820".verification]
 status = "DISPLACED"
@@ -31130,9 +31135,9 @@ name = "cm_LoadBuf"
 type = "char *"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T13:37:16+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f31140".verification]
 status = "EXACT"
@@ -31148,9 +31153,9 @@ name = "cm_LoadBufOffset"
 type = "unsigned int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T13:37:16+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f81220".verification]
 status = "EXACT"
@@ -31165,6 +31170,9 @@ kind = "GLOBAL"
 name = "str_cm_LoadBuf"
 type = "char[]"
 section = ".data"
+storage_kind = "literal"
+updated_by = "data"
+updated_at = "2026-12-14T13:37:16+00:00"
 
 ["GOLD.0x00a68d28"]
 kind = "GLOBAL"
@@ -31172,9 +31180,9 @@ name = "cm_LoadBufSize"
 type = "unsigned int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T13:37:16+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00a68d28".verification]
 status = "EXACT"
@@ -32201,7 +32209,8 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T13:41:10+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00615c40"]
 kind = "GLOBAL"
@@ -34362,7 +34371,8 @@ type = "char *"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T13:38:01+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fad3e0"]
 kind = "GLOBAL"
@@ -34371,13 +34381,17 @@ type = "unsigned int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T13:38:01+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00635514"]
 kind = "GLOBAL"
 name = "str_cm_LoadBuf"
 type = "char[]"
 section = ".data"
+storage_kind = "literal"
+updated_by = "data"
+updated_at = "2026-12-14T13:38:01+00:00"
 
 ["GOLDDE.0x00a94ee8"]
 kind = "GLOBAL"
@@ -34386,7 +34400,8 @@ type = "unsigned int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T13:38:01+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x006438e4"]
 kind = "GLOBAL"

@@ -1,15 +1,10 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#if defined(REBREW_SERVERDE)
-#define CM_LOAD_TAG "cm_LoadBuf"
+char str_cm_LoadBuf[] = "cm_LoadBuf";
+#define CM_LOAD_TAG str_cm_LoadBuf
 char* cm_LoadBuf;
 unsigned int cm_LoadBufSize;
 unsigned int cm_LoadBufOffset;
-#else
-char str_cm_LoadBuf[] = "cm_LoadBuf";
-#define CM_LOAD_TAG str_cm_LoadBuf
-extern unsigned int cm_LoadBufSize;
-#endif
 
 /* ADDRESS: GOLD 0x004c6a90 */
 /* ADDRESS: GOLDTL 0x004c7630 */
