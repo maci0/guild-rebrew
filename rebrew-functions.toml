@@ -932657,15 +932657,9 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-12T00:55:30+00:00"
 ["GOLDTL.0x005eaae0"]
-file = "src/Develop/Units/Msx/msx_ShutdownMilesAtexit.c"
-name = "msx_ShutdownMilesAtexit"
-kind = "FUNCTION"
-symbol = "_msx_ShutdownMilesAtexit"
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_at = "2026-12-15T01:20:29+00:00"
 size = 5
-similarity = 100.0
 
 [["GOLDTL.0x005eaae0".status_history]]
 old_status = "MISSING_SIZE"
@@ -932694,6 +932688,45 @@ similarity = 100.0
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:55:30+00:00"
+
+[["GOLDTL.0x005eaae0".binding_history]]
+action = "retire"
+reason = "5-byte jmp thunk to AIL_shutdown import thunk at 0x5eaaf0, tail of mss32 cleanup.obj _MSS_auto_cleanup registrar; not game body"
+changed_at = "2026-12-15T01:20:29.571263+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaae0".binding_history.previous]
+file = "src/Develop/Units/Msx/msx_ShutdownMilesAtexit.c"
+name = "msx_ShutdownMilesAtexit"
+kind = "FUNCTION"
+symbol = "_msx_ShutdownMilesAtexit"
+status = "RELOC"
+size = 5
+similarity = 100.0
+
+["GOLDTL.0x005eaae0".binding_history.previous.verification]
+source_hash = "f4b2cad08e1858d498b3deddda6969ecd7d1b7026c07237631266f916a51ebf4"
+reference_hash = "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859"
+reference_size = "5"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eaae0"
+context_hash = ""
+defines = "(none)"
+input_hash = "c7673ade23bed5e6a0d482d21c7ef8d41f144324a02ae670cda0a56fb986b9da"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:55:30+00:00"
+
+["GOLDTL.0x005eaae0".binding_history.replacement]
 ["GOLD.0x004cca10"]
 file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExCutsceneReady.c"
 name = "cm_ExCutsceneReady"
@@ -1036068,15 +1036101,9 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDE.0x005cb2e0"]
-file = "src/Develop/Units/Msx/msx_ShutdownMilesAtexit.c"
-name = "msx_ShutdownMilesAtexit"
-kind = "FUNCTION"
-symbol = "_msx_ShutdownMilesAtexit"
 size = 5
-status = "RELOC"
-similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-15T01:21:52+00:00"
 
 ["GOLDDE.0x005cb2e0".verification]
 source_hash = "f4b2cad08e1858d498b3deddda6969ecd7d1b7026c07237631266f916a51ebf4"
@@ -1036099,6 +1036126,45 @@ similarity = 100.0
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:41+00:00"
+
+[["GOLDDE.0x005cb2e0".binding_history]]
+action = "retire"
+reason = "5-byte jmp thunk to AIL_shutdown import thunk at 0x5cb2f0, tail of mss32 cleanup.obj _MSS_auto_cleanup registrar; not game body"
+changed_at = "2026-12-15T01:21:52.582362+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x005cb2e0".binding_history.previous]
+file = "src/Develop/Units/Msx/msx_ShutdownMilesAtexit.c"
+name = "msx_ShutdownMilesAtexit"
+kind = "FUNCTION"
+symbol = "_msx_ShutdownMilesAtexit"
+size = 5
+status = "RELOC"
+similarity = 100.0
+
+["GOLDDE.0x005cb2e0".binding_history.previous.verification]
+source_hash = "f4b2cad08e1858d498b3deddda6969ecd7d1b7026c07237631266f916a51ebf4"
+reference_hash = "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859"
+reference_size = "5"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x5cb2e0"
+context_hash = ""
+defines = "REBREW_GOLDDE"
+input_hash = "cb05dd08666ab46339b31b260d84246ff344c65de4e5f8a3d55bee9b3c9ad301"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:57:41+00:00"
+
+["GOLDDE.0x005cb2e0".binding_history.replacement]
 ["GOLDDE.0x004afc20"]
 file = "src/Develop/Units/Msx/msx_StartLocationTrack.c"
 name = "msx_StartLocationTrack"

@@ -76,7 +76,6 @@ int msx_SetMasterVolume(int* audio, int value);
 char* sbs_GetFirstSetSample(char* name, char* dst, int n);
 #endif
 int msx_CloseAllWaveDrivers(void);
-int msx_RegisterAILShutdown(void);
 int msx_ShutdownAIL(void);
 int sb_IsSampleType2(int bank, int name);
 void msx_ReacquireWaveDriver(int* audio, int window, unsigned int message);
@@ -127,7 +126,6 @@ int msx_SetStreamLoopCount(int streamHandle, int loopCount);
 int msx_SetStreamMsPosition(int streamHandle, int msPos);
 int msx_SetStreamVolume(int streamHandle, int volume);
 void msx_ShutdownDrivers(void);
-void msx_ShutdownMilesAtexit(void);
 void msx_StartLocationTrack(void);
 int msx_StartStream(int a1);
 void msx_UpdateTracks(void);
