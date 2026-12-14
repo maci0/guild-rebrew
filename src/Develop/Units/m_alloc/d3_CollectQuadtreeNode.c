@@ -2,13 +2,12 @@
  * and the flag is bit 4 of byte 0x213 (GOLDTL: bit 1 of 0x217). */
 
 /* SIZE 0x8 */
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct Link {
 	char* e;
 	struct Link* next;
 } Link;
-
-extern char d3_QuadtreeLinkPool[];
 
 /* ADDRESS: GOLD 0x00457c80 */
 char d3_CollectQuadtreeNode(char* e, char* ctx)

@@ -1,5 +1,3 @@
-extern char* evt_CurrentScript;
-
 /* SIZE 0xd5 */
 typedef struct {
 	char pad[0xd4];
@@ -7,8 +5,8 @@ typedef struct {
 	unsigned char b5 : 1;
 } EMITTER_INIT_FILL;
 
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDTL 0x004105a0 */
 /* ADDRESS: GOLDDE 0x0040f3a0 */

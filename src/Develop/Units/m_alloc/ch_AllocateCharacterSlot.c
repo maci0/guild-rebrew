@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_ch_Create_Character[];
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-
-int m_alloc(int, char*);
 
 /* ADDRESS: GOLD 0x00402a30 */
 /* ADDRESS: GOLDTL 0x00403270 */

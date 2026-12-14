@@ -1,7 +1,7 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_TutorialSampleBanks[6];
 
-int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int);
 
 #pragma optimize("y", off)
