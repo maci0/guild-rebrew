@@ -133,18 +133,7 @@ void d2_ShowNewCartDialog(int sourceObj)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(
-				 (void*)
-#if defined(REBREW_GOLD)
-					 0x5ae390
-#elif defined(REBREW_GOLDDE)
-					 0x59c180
-#else
-					 0x5b9980
-#endif
-				 ,
-				 0x677c7
-			 ) != 0);
+	} while (main_RunFrameLoop((void*) d2_ShowNewCartDialog, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	d2_ClearRadioGroup(groupId);
 }

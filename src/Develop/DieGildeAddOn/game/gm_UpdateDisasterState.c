@@ -196,8 +196,8 @@ int gm_UpdateDisasterState()
 	}
 	else if (nextPhase == 3) {
 	state3:
-		ev[4] = 'P';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		ev[4] = 'P';
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;

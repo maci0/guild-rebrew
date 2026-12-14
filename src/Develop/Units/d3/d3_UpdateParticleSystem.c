@@ -84,7 +84,10 @@ char d3_UpdateParticleSystem(unsigned char *P, int pos)
                             float damping = *(float *)(P + 0x18);
                             *(float *)E = damping * vx;
                         }
-                        *(float *)(E + 4) = *(float *)(P + 0x18) * vy;
+                        {
+                            float damping = *(float *)(P + 0x18);
+                            *(float *)(E + 4) = damping * vy;
+                        }
                         *(float *)(E + 8) = *(float *)(P + 0x18) * vz;
                     }
                 }

@@ -107,12 +107,12 @@ void d3_RasterizeHeightTriangle(
 	dy1 = v[5] - v[3];
 	dy2 = v[1] - v[3];
 	det = (v[0] - v[2]) * dy1 - (v[4] - v[2]) * dy2;
-	if (det == 0.0f) {
-		d3_RasterSpanZStep = 0;
-	}
-	else {
+	if (det != 0.0f) {
 		ztmp = (((colors[0] - colors[1]) * dy1 - (colors[2] - colors[1]) * dy2) * (65536.0f / det));
 		d3_RasterSpanZStep = ztmp;
+	}
+	else {
+		d3_RasterSpanZStep = 0;
 	}
 	if (d3_RasterVertexY[lower1] - d3_RasterVertexY[upper1] <= 0) {
 		return;

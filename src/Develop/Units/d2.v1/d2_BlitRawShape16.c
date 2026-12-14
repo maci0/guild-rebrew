@@ -165,6 +165,10 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 			}
 		}
 	}
-	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
-	*(unsigned short*) 0x6f044e = ((unsigned short*) shape)[5];
+	{
+		extern short d2_LastDrawnShapeWidth;
+		extern short d2_LastDrawnShapeHeight;
+		d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
+		d2_LastDrawnShapeHeight = ((unsigned short*) shape)[5];
+	}
 }

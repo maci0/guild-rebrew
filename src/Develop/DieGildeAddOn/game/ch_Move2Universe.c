@@ -68,7 +68,7 @@ void ch_Move2Universe(char* a0)
 		renderSceneId = ch_RenderSceneId;
 		characterSceneId = *(int*) (character + 0x2c);
 		if (*(int*) (action + 0x30) == 0) {
-			if (characterSceneId == renderSceneId) {
+			if (renderSceneId == characterSceneId) {
 				SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
@@ -78,7 +78,7 @@ void ch_Move2Universe(char* a0)
 			}
 		}
 		else {
-			if (characterSceneId == renderSceneId) {
+			if (renderSceneId == characterSceneId) {
 				SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,

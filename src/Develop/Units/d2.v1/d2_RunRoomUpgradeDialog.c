@@ -144,7 +144,8 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 	io_AppendText((char*) (0x17ce));
 	d2_SetForm(han, 0);
 	if (nslots > 4) {
-		ep = *(int**) 0x77255c;
+		extern char* d2_CurrentWindow;
+		ep = (int*) d2_CurrentWindow;
 		d2_CreateWindowScrollbar(
 			ep[3] - 0x20,
 			ep[4] - 0x4c,

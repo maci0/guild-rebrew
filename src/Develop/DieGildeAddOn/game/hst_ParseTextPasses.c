@@ -81,8 +81,11 @@ void d2_ShowHistoryScrollDialog(int arg)
 					*q = 0x18;
 					d2_SetForm(h, 1);
 					io_AppendText((char*) 0x601f5c, text);
-					*(int*) (*(int*) 0x6ed980 + 0x248) = 0;
-					*(unsigned char*) (*(int*) 0x6ed980 + 0x260) = 2;
+					{
+						extern char* d2_CurrentWindow;
+						*(int*) (d2_CurrentWindow + 0x248) = 0;
+						*(unsigned char*) (d2_CurrentWindow + 0x260) = 2;
+					}
 					d2_SetForm(h, 3);
 					io_AppendText((char*) 0x601f50, name);
 				}

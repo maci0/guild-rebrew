@@ -71,7 +71,8 @@ void cm_SendCopyEntityData(struct msg*);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define PROFESSION_FORM ((char*) 0x62d660)
+extern char str_privillegien_CHOOSEPROFESSION2[];
+#define PROFESSION_FORM str_privillegien_CHOOSEPROFESSION2
 #define PROFESSION_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
 #define PROFESSION_HEIGHT (*(short*) (0xf8f12a + d2_CurrentWindowId * 0x3c4))
 #define PROFESSION_CONTROL ((char*) d2_Controls + id * 0x2ec)

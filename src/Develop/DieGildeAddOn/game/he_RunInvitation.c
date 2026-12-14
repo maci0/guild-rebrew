@@ -202,7 +202,18 @@ void he_RunInvitation(char* action)
 			}
 		}
 		else if (*&d2_DialogButtonAction == 1) {
-			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
+			if (((HE_ACTION_RECORD*) action)->f_bc != 0) {
+				for (idx = 0; idx < 4; idx++) {
+					if (*(int*) (v15 + 0xac + idx * 4) == v3->entity_id.s32) {
+						break;
+					}
+				}
+				if (idx < 4) {
+					*(int*) (v15 + 0xac + idx * 4) = -1;
+					cm_SendSetHE(0, action);
+				}
+			}
+			else {
 				for (idx = 0; idx < 4; idx++) {
 					if (*(int*) (v13 + 0x1c + idx * 4) == v3->entity_id.s32) {
 						break;
@@ -212,17 +223,6 @@ void he_RunInvitation(char* action)
 					cm_BeginPacketFieldDelta(v13, ((OBJECT_INSTANCE*) v13)->entity_id.u32);
 					cm_AppendPacketFieldDelta(4, 1, idx * 4 + 0x1c, (char*) &v11);
 					cm_RequestChangeAttribute();
-				}
-			}
-			else {
-				for (idx = 0; idx < 4; idx++) {
-					if (*(int*) (v15 + 0xac + idx * 4) == v3->entity_id.s32) {
-						break;
-					}
-				}
-				if (idx < 4) {
-					*(int*) (v15 + 0xac + idx * 4) = -1;
-					cm_SendSetHE(0, action);
 				}
 			}
 			if (idx <= 3) {
