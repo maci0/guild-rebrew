@@ -40046,3 +40046,7 @@ The maintainer requested the native SDK for command translation units. Resolve V
 ## 2026-12-15 Client scaffold storage
 
 The maintainer requested restoration of the working client link from `42a0bcc3d`. Restore the declarations replaced by `baf1aa139` so the comparison scaffolds provide each symbol once. Both clients linked with the provider repairs applied.
+
+## 2026-12-15 Gold floor loader link
+
+The maintainer requested the reference link setup. Restore the Gold comparison stub removed by `e67c1f9d8`, which called a floor provider only built for GoldTL and GoldDE. Both English clients linked with the provider repairs applied.

@@ -58,11 +58,7 @@ typedef struct FLOOR_VEC3 {
 } FLOOR_VEC3;
 
 typedef struct FLOOR_OBJ {
-#if defined(REBREW_GOLD)
-	char pad[0x90];
-#else
 	char pad[0x50];
-#endif
 	int x;
 	int y;
 	int z;
@@ -80,14 +76,17 @@ int bio_rd_array_quick(char*, int, int*);
 void* m_alloc(int, char*);
 void m_FreeTracked(void*);
 int d3_LoadOrReuseTexture(char*, FLOOR_COLOR_BITS, unsigned char, unsigned int);
-#if defined(REBREW_GOLD)
-int d3_LoadTextureSurfaceTl(int, int);
-#else
 int d3_LoadTextureSurfaceTl(int);
-#endif
 char* d3_LoadFloorPatch(char*);
 
+#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044b920 */
+int d3_int_io_LoadFloor(void)
+{
+	/* Stub: provider restored; native behavior and full C contract unrecovered. */
+	return 0;
+}
+#else
 /* ADDRESS: GOLDTL 0x00447e30 */
 /* ADDRESS: GOLDDE 0x0043f5b0 */
 int d3_int_io_LoadFloor(char* stream, unsigned int version)
@@ -166,11 +165,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 							bits.a = 0x7f;
 							last = d3_LoadOrReuseTexture(recName, bits, (((b1 & 0x0f) << 2) | (b2 & 1)), 0);
 							if (last != 0) {
-#if defined(REBREW_GOLD)
-								d3_LoadTextureSurfaceTl(last, 0);
-#else
 								d3_LoadTextureSurfaceTl(last);
-#endif
 							}
 						}
 						memset(&bits, 0, sizeof(bits));
@@ -187,7 +182,8 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 						desc.recs[saved].bits = bits;
 						if (version >= 0x3a6c00b6) {
 							vfs_ReadDword(stream, &desc.recs[saved].f14);
-						} else {
+						}
+						else {
 							desc.recs[saved].f14 = 63.0f;
 						}
 						vfs_ReadDword(stream, &desc.recs[saved].f0c);
@@ -201,12 +197,13 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 						}
 						ReadVfsFourDwords(stream, desc.recs[saved].extra);
 						if (version >= 0x3a6c00b9) {
-							vfs_ReadDwordTL(stream, &handle); desc.recs[saved].tail = handle;
-						} else {
+							vfs_ReadDwordTL(stream, &handle);
+							desc.recs[saved].tail = handle;
+						}
+						else {
 							desc.recs[saved].tail = 0;
 						}
 						saved++;
-
 					}
 				}
 			}
@@ -224,7 +221,8 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 			for (i = 0; i < 8; i++) {
 				vfs_ReadCString(stream, desc.strings[i]);
 			}
-		} else {
+		}
+		else {
 			for (i = 0; i < 6; i++) {
 				vfs_ReadCString(stream, desc.strings[i]);
 			}
@@ -266,8 +264,10 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 			desc.listC = 0;
 			return (int) obj;
 		}
-	} else {
+	}
+	else {
 		ReportClientMessage("Incompatible Floor-Versions... Sorry!");
 	}
 	return (int) obj;
 }
+#endif
