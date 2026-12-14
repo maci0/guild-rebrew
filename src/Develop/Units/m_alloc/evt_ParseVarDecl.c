@@ -3,7 +3,7 @@ extern char str_Missing_rbracket[];
 extern char str_Expecting_semicolon[];
 #include <string.h>
 
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 extern void evt_ReadToken(int stream, void *out);
 extern int evt_FindSymbol(int a0, char *text);
 extern int evt_AllocVariable(int a0, unsigned int a1, int a2);

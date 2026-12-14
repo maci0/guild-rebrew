@@ -1,4 +1,4 @@
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 
 
 /* SIZE 0x2 */

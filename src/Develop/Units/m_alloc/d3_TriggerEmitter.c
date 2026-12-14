@@ -1,4 +1,4 @@
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 extern char str_TriggerEmitter_invalid_handle[];
 
 

@@ -1,4 +1,4 @@
-extern int gm_ActiveAmbientAnimalCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
 
