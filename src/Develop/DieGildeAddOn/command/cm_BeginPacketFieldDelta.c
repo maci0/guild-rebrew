@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+
 #include <string.h>
 
 int gm_ResolveEntityById(void**, void**, void**, int);

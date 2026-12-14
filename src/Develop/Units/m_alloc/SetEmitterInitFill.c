@@ -17,7 +17,11 @@ int SetEmitterInitFill(S4105a0** a1, char* fill)
 
 	emitter = *a1;
 	if (m_is_tracked(emitter) == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetEmitterInitFill: invalid handle...");
+		evt_LogScriptError(
+			*(void**) &evt_CurrentScript,
+			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
+			"SetEmitterInitFill: invalid handle..."
+		);
 		return 0;
 	}
 	emitter->b5 = *fill;

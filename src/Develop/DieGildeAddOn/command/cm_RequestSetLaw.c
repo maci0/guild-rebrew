@@ -2,8 +2,7 @@ void cm_EnqueueClientPacket(void*);
 
 #pragma pack(push, 1)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int b;
 	char c;

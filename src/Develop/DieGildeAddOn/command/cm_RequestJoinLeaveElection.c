@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 void cm_EnqueueClientPacket(void*);
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int b;
 	int c;

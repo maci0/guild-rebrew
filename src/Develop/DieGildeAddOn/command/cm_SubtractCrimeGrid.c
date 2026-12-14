@@ -42,7 +42,8 @@ void cm_SubtractCrimeGrid(int key, unsigned char kind)
 		gm_CrimeGrid[x][y].supply -= offer.amount;
 		if (x + 1 > 8) {
 			xmax = 8;
-		} else {
+		}
+		else {
 			xmax = x + 1;
 		}
 		ymax = y + 1;

@@ -1,12 +1,11 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
-#include <string.h>
-#include <stdlib.h>
-
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <stdlib.h>
+#include <string.h>
 #if defined(REBREW_SERVERDE)
 extern int g_sequence_counter;
 #define cm_LastCrimeId g_sequence_counter

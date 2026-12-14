@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+
 #include <string.h>
 
 /* ADDRESS: GOLDDE 0x004b3f40 */
@@ -11,9 +12,11 @@ int cm_RequestChTalkAction(char* actorName, int destX, int destY, char* targetNa
 	strcpy(buf + 0x10, actorName);
 	*(int*) (buf + 0x28) = destX;
 	*(int*) (buf + 0x2c) = destY;
-	if (targetName != 0)
+	if (targetName != 0) {
 		strcpy(buf + 0x30, targetName);
-	else
+	}
+	else {
 		buf[0x30] = 0;
+	}
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
