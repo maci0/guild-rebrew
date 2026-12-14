@@ -5,7 +5,7 @@ unsigned int cm_CommandSyncEnd;
 /* ADDRESS: GOLD 0x004c3b40 */
 void cm_EndCommandSync(void)
 {
-    cm_CommandSyncEnd = cm_CommandTick + 1;
+	cm_CommandSyncEnd = cm_CommandTick + 1;
 }
 #else
 #if defined(REBREW_GOLDDE)

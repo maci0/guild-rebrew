@@ -44,7 +44,7 @@ char g_entity_base_layout_at_96[2656] = {0};
 char g_entity_end[4] = {0};
 unsigned int g_player_record_dst = 0;
 char g_town_records_layout_at_8[8] = {0};
-char * g_slot_array = 0;
+char* g_slot_array = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_10098358[54456] = {0};
 #else
@@ -108,7 +108,7 @@ int srv_MaxPlayers = 0;
 int srv_ListenPort = 0;
 int g_chain_id_start = 0;
 int g_players_synced = 0;
-void * srv_ThreadHandle = 0;
+void* srv_ThreadHandle = 0;
 char g_gap_11764098[8] = {0};
 int g_alloc_root_name = 0;
 int g_alloc_root_name_4 = 0;

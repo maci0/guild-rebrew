@@ -1,11 +1,9 @@
 
 
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 void cm_EnqueueClientPacket(void*);
 
-typedef struct
-{
+typedef struct {
 	int v[6];
 } Body6;
 /* SIZE 0x18 */

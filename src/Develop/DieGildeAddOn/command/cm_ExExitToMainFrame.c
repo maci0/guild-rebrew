@@ -1,6 +1,5 @@
 void main_RunGameLoop();
 
-
 void main_ExitToFrameHandler(int);
 
 /* ADDRESS: GOLDTL 0x004c9530 */

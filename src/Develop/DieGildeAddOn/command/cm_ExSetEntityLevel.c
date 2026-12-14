@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short* gm_LookupEntityRecordById(int);
 void ch_AssignHeadIcon(unsigned short*);
 

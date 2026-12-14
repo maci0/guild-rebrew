@@ -1,13 +1,11 @@
 
 
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/client_types.h"
 #pragma pack(push, 1)
 
 /* SIZE 0x2d */
 #pragma pack(pop)
-
 
 /* ADDRESS: GOLDDE 0x004e1880 */
 int cm_FindFreeCrimeSlot(void)

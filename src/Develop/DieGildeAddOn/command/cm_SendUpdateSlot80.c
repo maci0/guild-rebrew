@@ -1,6 +1,5 @@
 
 
-
 #include <string.h>
 
 #pragma intrinsic(memcpy, memset)

@@ -1,11 +1,9 @@
 
 
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 void cm_EnqueueClientPacket(void*);
 
-typedef struct
-{
+typedef struct {
 	int v[0x12];
 } CUTSCENE_READY_BODY;
 /* SIZE 0x48 */

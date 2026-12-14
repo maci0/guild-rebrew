@@ -1,10 +1,6 @@
-#include "Develop/DieGildeAddOn/game/ch_motion.h"
-
-
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 int sprintf(char*, char*, ...);
 char* ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -18,8 +14,9 @@ int cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* x, char* out)
 
 	sprintf(buf, str_sp_fmt_i, x->f_10);
 	o = ch_FindCharacterByName(buf);
-	if (o == 0)
+	if (o == 0) {
 		return 2;
+	}
 	ch_CancelActionQueue(o);
 	if (out != 0) {
 		out[0] = 2;
