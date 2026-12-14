@@ -12,8 +12,8 @@ extern int cm_StartingBonusChoices[];
 #include "Develop/DieGildeAddOn/command/command.h"
 
 unsigned short gm_RandomMod(int);
-void cm_PollCommandQueue(void);
-void ls_ID2Ptr(void);
+int cm_PollCommandQueue(void);
+unsigned int ls_ID2Ptr(void);
 int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void cm_RequestMoveCredits(int, int, char, int);

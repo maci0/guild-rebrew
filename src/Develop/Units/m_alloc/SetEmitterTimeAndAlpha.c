@@ -2,9 +2,7 @@ extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 
-/* ADDRESS: GOLDTL 0x00410400 */
-/* ADDRESS: GOLDDE 0x0040f200 */
-/* Emitter tail written below: time alpha at +0xc0, xyz at +0xc4. */
+/* Emitter tail: time alpha at +0xc0, xyz at +0xc4. */
 #pragma pack(push, 1)
 typedef struct {
 	char pad_0[0xc0];
@@ -15,6 +13,8 @@ typedef struct {
 } EMITTER_TIME_ALPHA;
 #pragma pack(pop)
 
+/* ADDRESS: GOLDTL 0x00410400 */
+/* ADDRESS: GOLDDE 0x0040f200 */
 int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 {
 	char* e;

@@ -31,7 +31,6 @@ extern char str_FTInitChapter2Step1[];
 extern char str_FTInitChapter2Intro[];
 
 extern char str_TUTORIAL_CHAPTER_2_sbf[];
-extern int d2_TutorialSampleBanks[6];
 int sb_LoadLocalizedSampleBank(char*, int);
 int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int*);

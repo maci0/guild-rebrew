@@ -1,10 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
-/* command.h declares cm_SendRemoveStraftat void and cm_GetCommandStatus
- * int, but this caller uses the send handle; keep int prototypes here.
- * cm_StepCommandQueue has no header declaration. */
-int cm_SendRemoveStraftat(int crime_id, int entity_id);
+#include "Develop/DieGildeAddOn/command/command.h"
+/* he_StartHandlungSearch and cm_StepCommandQueue have no header declaration. */
 char* he_StartHandlungSearch(int a1, int a2, int a3);
-int cm_GetCommandStatus(int i);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLD 0x004f3700 */
@@ -20,12 +17,12 @@ void cm_PruneCompletedStraftaten(void)
 	count = 0;
 	for (i = 0; i < 512; i++) {
 		if (cm_CrimeRecords[i].state == 1) {
-			handle = cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 0);
+			handle = (int) cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 0);
 			count++;
 		}
 		else if (cm_CrimeRecords[i].state > 1) {
 			if (he_StartHandlungSearch(1, 1, cm_CrimeRecords[i].state) == 0) {
-				handle = cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 1);
+				handle = (int) cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 1);
 				count++;
 			}
 		}
