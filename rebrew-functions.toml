@@ -684970,33 +684970,32 @@ file = "src/Develop/Units/m_alloc/d2_GrabBit8.c"
 symbol = "_d2_GrabBit8"
 name = "d2_GrabBit8"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-14T18:40:02+00:00"
-status = "NEAR_MATCHING"
-blocker = "76B diffs remain: all relocation operands plus one 3-store rotation at packing-loop tail (+0x424): native stores ecx->[esp+0x18], edi->[esp+0x14], ebx->[esp+0x10]; candidate rotates edi,ebx,ecx. Statement permutations and decl swaps do not move MSVC6 scheduler."
-similarity = 95.252225
+updated_by = "test"
+updated_at = "2026-12-14T20:24:05+00:00"
+status = "RELOC"
+similarity = 95.548961
 
 ["GOLDTL.0x00478400".verification]
-source_hash = "664c1a60a2328c8cdd47e8e5f40d426d64943e74c43e0cf4bc62118f304dea10"
+source_hash = "03fbad725e573766dfddc185b8e3ab0248ccb1d533a48b1aa13673a16caa937e"
 reference_hash = "be4c42a38f72c45fa8ffbe60d233876f263d6f7873ae0891ce3aa75bb9e62ecf"
 reference_size = "1185"
-headers_hash = "64da9b1c5df5885b792a48e53bd8d6df3e1ec4f476eeb80574485aa29c0db2ca"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "c8edba0d165abaa28223a21b8185d9fa9d875f4fbb826c9669c3ebee08a79e8f"
+compiler_hash = "35a0c85872cacc4b807761ee871b24a92a7abc1a1838ec01b8b892f9fad085e2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x478400"
 context_hash = ""
 defines = "(none)"
-input_hash = "cb593aa552e2f759f8dd2538cb3e135b784da36b7c6ec51dc302f9a2295ec176"
-aligned_pairs = 321
+input_hash = "85a619d8cf23bae4bd2ae6f1d62e60dc7d0f40e23f28cc7c25e07af4259379d5"
+aligned_pairs = 322
 target_instructions = 337
 candidate_instructions = 337
-hunks = 19
-similarity = 95.252225
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:21+00:00"
+hunks = 13
+similarity = 95.548961
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-14T20:24:05+00:00"
 
 [["GOLDTL.0x00478400".status_history]]
 old_status = "STUB"
@@ -685009,6 +685008,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:21.442930+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00478400".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-14T20:24:05.672912+00:00"
+updated_by = "test"
 ["GOLDTL.0x00527540"]
 size = 1187
 file = "src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c"
@@ -851878,29 +851883,29 @@ name = "d2_GrabBit8"
 symbol = "_d2_GrabBit8"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 61.604584
+similarity = 60.085836
 
 ["GOLD.0x0047ad30".verification]
-source_hash = "664c1a60a2328c8cdd47e8e5f40d426d64943e74c43e0cf4bc62118f304dea10"
+source_hash = "03fbad725e573766dfddc185b8e3ab0248ccb1d533a48b1aa13673a16caa937e"
 reference_hash = "66b5c2724f5b699fb5c0db2b0f947b6681dac2a1c9a5c5547ac17c29f32642ab"
 reference_size = "1233"
-headers_hash = "64da9b1c5df5885b792a48e53bd8d6df3e1ec4f476eeb80574485aa29c0db2ca"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "c8edba0d165abaa28223a21b8185d9fa9d875f4fbb826c9669c3ebee08a79e8f"
+compiler_hash = "0b333a5deff4c66b203c5ace434d2b69bfe4bf034b7f67ef3bd18a4c758c7c6f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47ad30"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e93ba2b23635bf1f0951e557d52f0efc013f55a0cf0c7016779814b7d1003a63"
-aligned_pairs = 215
+input_hash = "830c3a56f8859e73bdc16165aa70a51e08359429b36d3ef10572b60e3cf127eb"
+aligned_pairs = 210
 target_instructions = 353
-candidate_instructions = 345
-hunks = 76
-similarity = 61.604584
-writer = "verify"
+candidate_instructions = 346
+hunks = 77
+similarity = 60.085836
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:26+00:00"
+writer = "test"
+measured_at = "2026-12-14T20:25:21+00:00"
 
 [["GOLD.0x0047ad30".binding_history]]
 action = "retire"

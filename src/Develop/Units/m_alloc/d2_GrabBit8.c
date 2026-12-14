@@ -208,10 +208,10 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 					v10 += 1;
 				} while (v10 < (int) (((SHP_SHAPE_HEADER*) v7)->f_6.u16));
 			}
+			v26 += 1;
 			rowOfs += SHP_PITCH(stride);
 			v9 += SHP_PITCH(stride);
 			*v1 = v16;
-			v26 += 1;
 		} while ((int) v26 < (int) (((SHP_SHAPE_HEADER*) v7)->f_a.u16));
 	}
 	((SHP_SHAPE_HEADER*) v7)->f_2a.u32 = *v7;
