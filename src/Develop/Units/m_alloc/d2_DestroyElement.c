@@ -9,7 +9,7 @@ extern char* d2_Controls;
 #endif
 extern void** d2_ZOrderStack;
 extern int d2_MaxAllocatedElementId;
-extern UI_FIELD* tp_d2_SelectedControl;
+extern int tp_d2_SelectedControl;
 extern UI_FIELD d2_UiFields[];
 
 void d2_ReleaseSurface(void* surf);
@@ -51,7 +51,7 @@ void d2_DestroyElement(int id)
 		break;
 	case 0x41:
 		n = (*(D2_CONTROL_TL*) e).value_088;
-		if (tp_d2_SelectedControl == &d2_UiFields[n]) {
+		if ((UI_FIELD*) tp_d2_SelectedControl == &d2_UiFields[n]) {
 			tp_d2_SelectedControl = 0;
 		}
 		f = &d2_UiFields[n];
