@@ -14,7 +14,6 @@ extern void main_SetScreensaverActive(int);
 #include "Develop/Units/d3/client_scene_loader.h"
 extern int d2_Open(HWND, int, int, char*, char*);
 extern void d2_InitOverlayState(void);
-extern int sprintf(char*, const char*, ...);
 extern int d2_MainHwnd;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
@@ -26,11 +25,7 @@ extern char str_gilde_add_on_s_gfx[20];
 extern char str_objects[9];
 extern char str_textures[10];
 extern char str_project_game[15];
-extern int main_ScreenWidth;
-extern int main_ScreenHeight;
 extern HWND main_GameWindow;
-extern char d3_AnimationBaseDir[];
-extern char evt_ScriptPath[];
 
 typedef struct D3_WINDOW_GFX_CONFIG {
 	int w2;

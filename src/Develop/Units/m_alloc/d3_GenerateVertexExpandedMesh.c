@@ -33,8 +33,6 @@ typedef struct {
 
 extern char str_d3io_StockObjectVertexRepeat[29];
 extern char str_d3io_StockObjectUV[19];
-#define ADDR_67AE44 ((int) str_d3io_StockObjectVertexRepeat)
-#define ADDR_67AE64 ((int) str_d3io_StockObjectUV)
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDE 0x00440fd0 */
 void d3_GenerateVertexExpandedMesh(MeshObj* m)
@@ -126,8 +124,8 @@ void d3_GenerateVertexExpandedMesh(MeshObj* m)
 	if (total <= m->nverts) {
 		total = m->nverts;
 	}
-	m->uvs = m_alloc(total * 8, (char*) ADDR_67AE64);
-	m->vrepeat = m_alloc(m->nverts * 4, (char*) ADDR_67AE44);
+	m->uvs = m_alloc(total * 8, str_d3io_StockObjectUV);
+	m->vrepeat = m_alloc(m->nverts * 4, str_d3io_StockObjectVertexRepeat);
 	uv_index = 0;
 	list = repeat;
 	stride = max * 4;
