@@ -110,6 +110,7 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 	return 0;
 }
 
+/* ADDRESS: GOLD 0x004cc510 */
 /* ADDRESS: GOLDTL 0x004cd090 */
 /* ADDRESS: GOLDDE 0x004ba870 */
 int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)

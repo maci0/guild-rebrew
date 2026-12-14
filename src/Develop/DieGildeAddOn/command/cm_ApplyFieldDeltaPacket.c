@@ -3,6 +3,7 @@
 
 /* ADDRESS: GOLDDE 0x004b6210 */
 /* ADDRESS: GOLD 0x004c7e90 */
+/* ADDRESS: GOLDTL 0x004c8a30 */
 int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
 {
 	char* a;
