@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 char* ch_FindCharacterByName(char*);
 

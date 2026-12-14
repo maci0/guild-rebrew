@@ -1,5 +1,3 @@
-
-
 int amt_ValidateOfficeRequest(char*);
 
 /* ADDRESS: GOLD 0x004c67a0 */
