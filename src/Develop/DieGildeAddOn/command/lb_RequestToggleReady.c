@@ -31,5 +31,5 @@ int lb_RequestToggleReady(int ready)
 	packet.subcommand = 1;
 	info.ready = ready;
 	packet.info = info;
-	return cm_EnqueueClientPacket((struct pkt99*)&packet);
+	return cm_EnqueueClientPacket((struct pkt99*) &packet);
 }

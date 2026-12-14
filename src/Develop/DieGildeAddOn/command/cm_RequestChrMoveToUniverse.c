@@ -19,7 +19,8 @@ void cm_RequestChrMoveToUniverse(int a1, int a2, int a3, char* dummyName)
 	*(int*) (buf + 0x18) = a3;
 	if (strlen(dummyName) < 0x20) {
 		strcpy(buf + 0x1c, dummyName);
-	} else {
+	}
+	else {
 		ReportClientMessage(str_cm_RequestChrMoveToUniverse_dummyname);
 	}
 	cm_EnqueueClientPacket(buf);

@@ -1,6 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
 

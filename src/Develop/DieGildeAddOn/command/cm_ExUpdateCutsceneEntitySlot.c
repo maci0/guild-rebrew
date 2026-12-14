@@ -1,7 +1,7 @@
-#include <string.h>
-
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
+
+#include <string.h>
 
 char* gm_LookupEntityRecordIn32SlotTable(int);
 char* gm_LookupEntityRecordById(int);
@@ -16,8 +16,9 @@ int cm_ExUpdateCutsceneEntitySlot(char* x, char* out)
 	char* rec;
 	int* src;
 
-	if (*(int*) (x + 0x40) != *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c + 0x208))
+	if (*(int*) (x + 0x40) != *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c + 0x208)) {
 		return 1;
+	}
 	for (i = 0; i < 16; i++) {
 		if (*(int*) (cut_ParticipantSlots + i * 0x35c + 0x10) == *(int*) (x + 0x10)) {
 			rec = cut_ParticipantSlots + i * 0x35c;
@@ -25,13 +26,15 @@ int cm_ExUpdateCutsceneEntitySlot(char* x, char* out)
 			e = gm_LookupEntityRecordIn32SlotTable(*src);
 			if (e == 0) {
 				e = gm_LookupEntityRecordById(*src);
-				if (e == 0)
+				if (e == 0) {
 					break;
+				}
 			}
 			d = gm_FindOrCreateEntitySlot(rec, e);
 			memcpy(d, src, 0x2c);
-			if (d[1] == 0)
+			if (d[1] == 0) {
 				d[0] = -1;
+			}
 			break;
 		}
 	}
