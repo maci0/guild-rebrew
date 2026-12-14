@@ -42,12 +42,17 @@ void d2_MoveElement(short, short, int);
 #define SELECT_ITEM(s) ((Item0474cf0*) (s).data)
 #define SELECT_ACTIVE(s) ((s).value_02c)
 #define SELECT_LIST(s) ((List0474cf0*) (s).parent)
-#define SELECT_CHILD_INDEX (*(int*) 0xf8a658)
-#define SELECT_TEXT_X (*(int*) 0xf8aad4)
-#define SELECT_TEXT_Y (*(int*) 0xf8aad8)
-#define SELECT_CURSOR_SLOT (*(int*) 0x5febc8)
+extern int d2_ComboCycleIndex;
+extern int d2_EditCursorPosX;
+extern int d2_EditCursorPosY;
+extern int d2_TextCaretElementId;
+extern int d2_HeadlineGoldBigResourceId;
+#define SELECT_CHILD_INDEX d2_ComboCycleIndex
+#define SELECT_TEXT_X d2_EditCursorPosX
+#define SELECT_TEXT_Y d2_EditCursorPosY
+#define SELECT_CURSOR_SLOT d2_TextCaretElementId
 #define SELECT_CURSOR_OFFSET (*(int*) 0x5febac)
-#define SELECT_CURSOR_IMAGE (*(int*) 0x5fe758)
+#define SELECT_CURSOR_IMAGE d2_HeadlineGoldBigResourceId
 #define SELECT_MEASURE d2_CalcTextWidth
 #define SELECT_DESTROY d2_DestroyGuiElement
 #define SELECT_CREATE d2_CreateElementAt

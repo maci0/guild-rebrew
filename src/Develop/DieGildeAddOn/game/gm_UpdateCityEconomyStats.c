@@ -31,8 +31,8 @@ void gm_UpdateCityEconomyStats(char* a)
 	*(int*) ((char*) ECO_STATS_BASE + 0x04) = *(int*) (a - 0x28);
 	*(int*) ((char*) ECO_STATS_BASE + 0x08) = *(int*) (a - 0x24);
 	*(int*) ((char*) ECO_STATS_BASE + 0x0c) = *(int*) (a - 0x20);
-	*(int*) ((char*) ECO_STATS_BASE + 0x10) = *(int*) (a - 0x1c);
 	f14 = *(float*) (a - 0x18);
+	*(int*) ((char*) ECO_STATS_BASE + 0x10) = *(int*) (a - 0x1c);
 	*(float*) ((char*) ECO_STATS_BASE + 0x14) = f14;
 	f18 = *(float*) (a - 0x14);
 	*(float*) ((char*) ECO_STATS_BASE + 0x18) = f18;

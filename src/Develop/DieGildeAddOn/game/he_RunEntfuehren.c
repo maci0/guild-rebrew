@@ -35,37 +35,26 @@ void he_FreeAction(int);
 int gm_HasActiveSpecialObject(char*, int);
 
 /* Gold operands verified in the native kidnapping handler at 0x00560bf0. */
+extern char str_Entfuehren[10];
+extern char str_dummy_EINGANG_ZELLE[20];
+extern char str_NACHRICHTEN_HS_71[19];
+extern char str_NACHRICHTEN_HS_26[19];
+extern char str_NACHRICHTEN_HS_73[19];
+extern char str_NACHRICHTEN_HS_72[19];
+extern char gm_EntityIdField[];
+#define ENTFUEHREN_MOVE_TAG ((int) str_Entfuehren)
+#define ENTFUEHREN_CAPTURE_TAG ((int) str_dummy_EINGANG_ZELLE)
+#define ENTFUEHREN_SUCCESS_TAG ((int) str_NACHRICHTEN_HS_71)
+#define ENTFUEHREN_VICTIM_TAG ((int) str_NACHRICHTEN_HS_26)
+#define ENTFUEHREN_WITNESS_TAG ((int) str_NACHRICHTEN_HS_73)
+#define ENTFUEHREN_FAILURE_TAG ((int) str_NACHRICHTEN_HS_72)
+#define ENTFUEHREN_PLAYER_ID_BASE ((int) gm_EntityIdField)
+#define ENTFUEHREN_PLAYER_ID_END ((int) (gm_EntityIdField + 0x65400))
 #if defined(REBREW_GOLD)
-#define ENTFUEHREN_MOVE_TAG (0x62796c)
-#define ENTFUEHREN_CAPTURE_TAG (0x627958)
-#define ENTFUEHREN_SUCCESS_TAG (0x627944)
-#define ENTFUEHREN_VICTIM_TAG (0x627930)
-#define ENTFUEHREN_WITNESS_TAG (0x62791c)
-#define ENTFUEHREN_FAILURE_TAG (0x627908)
-#define ENTFUEHREN_PLAYER_ID_BASE (0x770b84)
-#define ENTFUEHREN_PLAYER_ID_END (0x7d5f84)
 #define dbl_1_0_alt (*(double*) 0x5eb8a8)
 #define dbl_0_7 (*(double*) 0x5ee150)
 #define flt_0_5 (*(float*) 0x5eb7ac)
 #define flt_1_0 (*(float*) 0x5eb780)
-#elif defined(REBREW_GOLDDE)
-#define ENTFUEHREN_MOVE_TAG (0x650c2c)
-#define ENTFUEHREN_CAPTURE_TAG (0x650c18)
-#define ENTFUEHREN_SUCCESS_TAG (0x650c04)
-#define ENTFUEHREN_VICTIM_TAG (0x650bf0)
-#define ENTFUEHREN_WITNESS_TAG (0x650bdc)
-#define ENTFUEHREN_FAILURE_TAG (0x650bc8)
-#define ENTFUEHREN_PLAYER_ID_BASE (0x79cd44)
-#define ENTFUEHREN_PLAYER_ID_END (0x802144)
-#else
-#define ENTFUEHREN_MOVE_TAG (0x6a69bc)
-#define ENTFUEHREN_CAPTURE_TAG (0x6a69a8)
-#define ENTFUEHREN_SUCCESS_TAG (0x6a6994)
-#define ENTFUEHREN_VICTIM_TAG (0x6a6980)
-#define ENTFUEHREN_WITNESS_TAG (0x6a696c)
-#define ENTFUEHREN_FAILURE_TAG (0x6a6958)
-#define ENTFUEHREN_PLAYER_ID_BASE (0x7f4ca4)
-#define ENTFUEHREN_PLAYER_ID_END (0x85a0a4)
 #endif
 
 /* queued scene action handed to the packet builder */

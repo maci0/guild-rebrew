@@ -157,8 +157,8 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		pos.z = tz + gm_CannonOriginZ;
 		delta.x = gm_CannonShotDirection[0] * flt_5_0;
 		delta.y = g_772884 * flt_5_0;
-		delta.z = g_772888 * flt_5_0;
 		pos.x += delta.x;
+		delta.z = g_772888 * flt_5_0;
 		pos.y += delta.y;
 		pos.z += delta.z;
 		delta.x = gm_CannonShotDirection[0] * flt_neg_3_0;

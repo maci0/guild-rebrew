@@ -14,13 +14,10 @@ int d2_DestroyElement(int id);
 int d2_AddElementToWindow(int a, int b, int c, int d);
 int d2_CreateChildWindow(int a, int b, int c, int d, int e, int f);
 void d2_DestroyForm(int a);
-#if defined(REBREW_GOLDDE)
-#define BORROWER_WINDOW_STYLE 0xfbb3b8
-#define BORROWER_DIALOG_FRAME ((void*)0x589670)
-#else
-#define BORROWER_WINDOW_STYLE 0x1015f58
-#define BORROWER_DIALOG_FRAME ((void*)0x5a4960)
-#endif
+extern char d2_Windows[];
+void d2_RunBorrowerKrediteDialog(char* owner, int id);
+#define BORROWER_WINDOW_STYLE ((int) (d2_Windows + 0x18))
+#define BORROWER_DIALOG_FRAME ((void*) d2_RunBorrowerKrediteDialog)
 
 /* ADDRESS: GOLDTL 0x005a4960 */
 /* ADDRESS: GOLDDE 0x00589670 */

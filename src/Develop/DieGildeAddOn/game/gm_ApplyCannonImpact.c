@@ -19,20 +19,17 @@ extern short gm_GameTimeTailWord;
 extern unsigned char* g_entity_ptr;
 extern char* gm_CityEntity;
 extern char gm_EntityIdField[];
-#if defined(REBREW_GOLD)
-#define CANNON_SND_NAME ((char*) 0x5f36e0)
-#define CANNON_FLT_662D34 0x5ee020
-#define CANNON_FLT_66414C 0x5ebb30
-#else
 extern char str_Explosion[];
 #define CANNON_SND_NAME str_Explosion
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define CANNON_FLT_662D34 0x5ee020
+#define CANNON_FLT_66414C 0x5ebb30
+#elif defined(REBREW_GOLDDE)
 #define CANNON_FLT_662D34 0x615c34
 #define CANNON_FLT_66414C 0x61703c
 #else
 #define CANNON_FLT_662D34 0x662d34
 #define CANNON_FLT_66414C 0x66414c
-#endif
 #endif
 
 typedef struct CANNON_HIT_SLOT {

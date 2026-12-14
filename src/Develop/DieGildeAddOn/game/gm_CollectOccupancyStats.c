@@ -25,7 +25,6 @@ extern unsigned char g_entity_base[];
 #define flt_1_0 1.0f
 #define flt_0_25 (*(float*) 0x5eb79c)
 #define flt_one_third (*(float*) 0x5eb948)
-#define ADDR_99F590 0x91b470
 #else
 extern int g_7f4e0c[];                         /* record array base + 0x16c, stride 0x21c */
 extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words each */
@@ -35,12 +34,9 @@ extern float g_99ef94[];
 extern float flt_0_7;
 extern double dbl_1_0_alt;
 extern double dbl_0_3;
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e6cb0: addresses read from its body (D18) */
-#define ADDR_99F590 0x947630
-#else
-#define ADDR_99F590 0x99f590
 #endif
-#endif
+extern char gm_LastCityPopTime[];
+#define ADDR_99F590 ((int) gm_LastCityPopTime)
 
 int gm_PosToStatsGrid(char*, int*, int*);
 double gm_CalcLaw00And01Factor(int*);

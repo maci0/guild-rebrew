@@ -32,24 +32,17 @@ int gm_GetEntityRelation(unsigned short, unsigned short);
 char *gm_SetupEntityQuery(char *);
 BUILDING_RECORD*gm_SearchTable67(int);
 
-#if defined(REBREW_GOLDDE)
-#define ENTITY_TABLE_BASE 0x79cd40
-#define ENTITY_TABLE_END 0x802140
-#elif defined(REBREW_GOLD)
-#define ENTITY_TABLE_BASE 0x770b80
-#define ENTITY_TABLE_END 0x7d5f80
+#if defined(REBREW_GOLD)
+extern unsigned char g_slot_table[];
+#define ENTITY_TABLE_BASE ((int) g_slot_table)
 #else
-#define ENTITY_TABLE_BASE 0x7f4ca0
-#define ENTITY_TABLE_END 0x85a0a0
+extern char gm_EntitySlotTable[];
+#define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
 #endif
-
-#if defined(REBREW_GOLDDE)
-#define WACHE_PATROL_GRID 0x947020
-#elif defined(REBREW_GOLD)
-#define WACHE_PATROL_GRID 0x91ae60
-#else
-#define WACHE_PATROL_GRID 0x99ef80
-#endif
+extern unsigned char g_entity_base[];
+extern char gm_CrimeGrid[];
+#define ENTITY_TABLE_END ((int) g_entity_base)
+#define WACHE_PATROL_GRID ((int) gm_CrimeGrid)
 
 typedef struct Master47de Master47de;
 

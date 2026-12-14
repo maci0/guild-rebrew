@@ -58,7 +58,7 @@ int gm_UpdateDisasterState()
 	}
 	memcpy(st, (void*) ADDR_99F5A0, sizeof(st));
 	phase = *(int*) ADDR_99F5BC;
-	if (phase > 0) {
+	if (phase >= 1) {
 		if (phase == 1) {
 			if (he_StartHandlungSearch(1, 0, 0x59)) {
 				return;

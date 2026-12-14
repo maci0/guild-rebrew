@@ -13,18 +13,14 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+extern unsigned char g_entity_base[];
+#define KERKERPLAN_END ((int) g_entity_base)
 #if defined(REBREW_GOLD)
 #define KERKERPLAN_FORM ((char*)0x62bffc)
 #define KERKERPLAN_TABLE ((char*) g_slot_table)
-#define KERKERPLAN_END 0x7d5f80
 #else
 #define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
 #define KERKERPLAN_TABLE gm_EntitySlotTable
-#if defined(REBREW_GOLDDE)
-#define KERKERPLAN_END 0x802140
-#else
-#define KERKERPLAN_END 0x85a0a0
-#endif
 #endif
 /* ADDRESS: GOLD 0x005a3b90 */
 /* ADDRESS: GOLDTL 0x005aceb0 */

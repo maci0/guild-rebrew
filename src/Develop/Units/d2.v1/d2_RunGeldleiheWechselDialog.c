@@ -65,7 +65,7 @@ void d2_SetElementEnabledVisibility(int, int);
 #define gm_SumContainerCredits gm_SumContainerGold
 #define d2_PopulateGeldleiheRows d2_BuildItemList
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
-#define WECHSEL_FORM ((char*)0x62bb44)
+#define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
 #define WECHSEL_BUTTON1 (*(int*)0x14405d8)
 #define WECHSEL_BUTTON2 (*(int*)0x144a118)
@@ -82,7 +82,6 @@ void d2_SetElementEnabledVisibility(int, int);
 #define WECHSEL_WINDOW_X (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->x)
 #define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->y)
 #define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*)0xf8f120)[i].margin[n])
-#define WECHSEL_SELF ((void*)0x59d730)
 #else
 #define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
@@ -102,12 +101,12 @@ void d2_SetElementEnabledVisibility(int, int);
 #define WECHSEL_WINDOW_Y (*(int*)(d2_CurrentWindow + 8))
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58b590: margins at 0xfbb748, pushes itself (D18) */
 #define WECHSEL_MARGIN(n) (*(int*)(0xfbb748 + i * 0x3cc + (n) * 4))
-#define WECHSEL_SELF ((void*)0x58b590)
 #else
 #define WECHSEL_MARGIN(n) (*(int*)(0x10162e8 + i * 0x3cc + (n) * 4))
-#define WECHSEL_SELF ((void*)0x5a6880)
 #endif
 #endif
+void d2_RunGeldleiheWechselDialog(char* obj);
+#define WECHSEL_SELF ((void*) d2_RunGeldleiheWechselDialog)
 /* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */
 /* ADDRESS: GOLDDE 0x0058b590 */

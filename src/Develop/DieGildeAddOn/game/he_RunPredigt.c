@@ -87,8 +87,8 @@ void he_RunPredigt(int action)
 			v8 = 0;
 			v9 = 0xff;
 			v10 = 0xffffffff;
-			pair.who = 0;
 			v4 = gm_LookupEntityRecordById(*(int*) (v3 + 0x1e));
+			pair.who = 0;
 			if (v4) {
 				pair.who = (char*) v4;
 				he_NotifyThemaPredigt(&gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16], v4, entity);

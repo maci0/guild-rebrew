@@ -115,8 +115,8 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 			}
 			else if (seen[j] != -1) {
 				changed = 1;
-				sel[j].who = 0;
 				seen[j] = -1;
+				sel[j].who = 0;
 				vals[j] = 0;
 			}
 		}

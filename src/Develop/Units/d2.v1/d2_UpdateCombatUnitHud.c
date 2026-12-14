@@ -29,8 +29,9 @@ char* gm_FindEntityActiveItem(char*);
 void d2_SetSlotVisibility(int, int);
 
 #if defined(REBREW_GOLD)
+extern int cut_CombatSelectedUnitCount;
 #define HUD_CARD_END 0x9304c0
-#define HUD_COUNTER (*(int*)0x6f0d08)
+#define HUD_COUNTER cut_CombatSelectedUnitCount
 #define HUD_WINDOW_STRIDE 0x3c4
 #elif defined(REBREW_GOLDDE)
 #define HUD_CARD_END 0x95c680

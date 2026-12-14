@@ -129,7 +129,7 @@ int gm_CollectItemSuppliers(int itemId)
 		} while (v6 < *(int*) ADDR_86805C);
 		count = *(int*) ADDR_86805C;
 	}
-	if (count > 0) {
+	if (0 < count) {
 		v4 = 1;
 		v5 = 0;
 		while (v4 - 1 < count) {
