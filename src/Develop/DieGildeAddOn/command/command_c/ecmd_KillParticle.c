@@ -18,7 +18,7 @@ int ecmd_KillParticle(int *p)
 	return 0;
 }
 #else
-extern char evt_CurrentScript[];
+extern char* evt_CurrentScript;
 
 #include "../command_internal.h"
 #include "../../../Units/Error/error.h"
@@ -36,7 +36,7 @@ int ecmd_KillParticle(int cmd)
 	if (e != 0) {
 		d3_FreeMeshObject(*(int*) cmd);
 	} else {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "ecmd_KillParticle: invalid handle...");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_KillParticle: invalid handle...");
 	}
 	return 0;
 }
