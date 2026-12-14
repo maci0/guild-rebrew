@@ -105,7 +105,7 @@ void d2_DispatchDebugHotkey(void)
 		int i;
 
 		i = g_774664;
-		*(int*) (i * 0x21c + 0x7f4cc4) += gm_RandomMod(0x80) & 0xffff;
+		*(int*) (i * 0x21c + (int) gm_EntitySlotTable + 36) += gm_RandomMod(0x80) & 0xffff;
 		return;
 	}
 	case 0x30: {
@@ -137,18 +137,21 @@ void d2_DispatchDebugHotkey(void)
 		int n;
 
 		slot_off = gm_LocalPlayerSlot * 0x21c;
-		if (*(int*) (slot_off + 0x7f4cfc) != -1) {
+		if (*(int*) (slot_off + (int) gm_EntitySlotTable + 92) != -1) {
 			return;
 		}
 		for (n = gm_LocalPlayerSlot + 1; n < 0xff; n++) {
-			if (*(unsigned char*) (n * 0x21c + 0x7f4ca9) == 1 &&
+			if (*(unsigned char*) (n * 0x21c + (int) gm_EntitySlotTable + 9) == 1 &&
 				*(unsigned char*) (n * 0x21c + (int) gm_SlotTableKindView) != 0x0a &&
-				*(int*) (n * 0x21c + 0x7f4cfc) == -1) {
+				*(int*) (n * 0x21c + (int) gm_EntitySlotTable + 92) == -1) {
 				*(char*) (n * 0x21c + (int) gm_SlotTableKindView) = 8;
-				*(int*) (n * 0x21c + 0x7f4cfc) = *(int*) (slot_off + (int) gm_EntityIdField);
-				*(unsigned short*) (n * 0x21c + 0x7f4cf0) = *(unsigned short*) (slot_off + 0x7f4cf0);
-				*(int*) (slot_off + 0x7f4cfc) = *(int*) (n * 0x21c + (int) gm_EntityIdField);
-				*(unsigned char*) (slot_off + 0x7f4ca8) = 0;
+				*(int*) (n * 0x21c + (int) gm_EntitySlotTable + 92) =
+					*(int*) (slot_off + (int) gm_EntityIdField);
+				*(unsigned short*) (n * 0x21c + (int) gm_EntitySlotTable + 80) =
+					*(unsigned short*) (slot_off + (int) gm_EntitySlotTable + 80);
+				*(int*) (slot_off + (int) gm_EntitySlotTable + 92) =
+					*(int*) (slot_off + (int) gm_EntityIdField);
+				*(unsigned char*) (slot_off + (int) gm_EntitySlotTable + 8) = 0;
 				return;
 			}
 		}
@@ -230,9 +233,9 @@ void d2_DispatchDebugHotkey(void)
 			((int*) slot_buf)[i] = 0;
 		}
 		slot_off = gm_LocalPlayerSlot * 0x21c;
-		seat_id = *(unsigned char*) (slot_off + 0x7f4ca9);
+		seat_id = *(unsigned char*) (slot_off + (int) gm_EntitySlotTable + 9);
 		for (n = 1; n < 768; n++) {
-			if (*(unsigned char*) (n * 0x21c + 0x7f4ca9) != seat_id) {
+			if (*(unsigned char*) (n * 0x21c + (int) gm_EntitySlotTable + 9) != seat_id) {
 				break;
 			}
 		}
@@ -255,8 +258,8 @@ void d2_DispatchDebugHotkey(void)
 	case 0x1e: {
 		char* m;
 
-		*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4e06) =
-			*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4e06) == 0 ? 0x0f : 0;
+		*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable + 358) =
+			*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable + 358) == 0 ? 0x0f : 0;
 		if (d2_SelectedPerson == 0) {
 			return;
 		}
