@@ -4,11 +4,11 @@ void main_ExitToFrameHandler(int);
 
 /* ADDRESS: GOLDTL 0x004c9530 */
 /* ADDRESS: GOLDDE 0x004b6d10 */
-int cm_ExExitToMainFrame(int a1, char* p)
+int cm_ExExitToMainFrame(int unused, char* out)
 {
 	main_ExitToFrameHandler((int) main_RunGameLoop);
-	if (p != 0) {
-		*p = 1;
+	if (out != 0) {
+		*out = 1;
 	}
 	return 0;
 }
