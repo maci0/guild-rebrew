@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLD 0x004c4a60 */
 /* ADDRESS: GOLDTL 0x004c5420 */
@@ -14,5 +14,5 @@ void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int c
 	*(int*) (buf + 0x18) = size;
 	*(int*) (buf + 0x1c) = setMask;
 	*(int*) (buf + 0x20) = clearMask;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
