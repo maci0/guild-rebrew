@@ -40054,3 +40054,7 @@ The maintainer requested the reference link setup. Restore the Gold comparison s
 ## 2026-12-15 Stock mesh link
 
 The maintainer requested the reference link setup. Restore the library entry points used before `70d692472`, which named dispatch thunks without link providers. Both English clients linked with the provider repairs applied.
+
+## 2026-12-15 Water-region label link
+
+The maintainer requested the reference link setup. Restore the existing address operands for the water-region label named by `6590b164f`. Retain the other names from that commit. Correct the local declarations for Clang. Both English clients linked before these declaration corrections, and the affected-file hooks passed with them.

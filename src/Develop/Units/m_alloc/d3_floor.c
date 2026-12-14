@@ -29,7 +29,6 @@ extern char str_d3_fl_Floor[12];
 extern char str_d3_fl_Height[13];
 extern char str_d3_fl_Texture[14];
 extern char str_d3_fl_Water_height[20];
-extern char str_d3_fl_Water_regions[21];
 
 void d3_InitializeGridCell(char* cell, int a, unsigned char b);
 void d3_BuildFloorGeometry(void* g);
@@ -38,7 +37,7 @@ void vfs_BuildDirPath(int, int, char*);
 unsigned char vfs_ReadBmpInfo(char*, int*, int*, int);
 char vfs_LoadBmpBuffer(char*, unsigned char*, unsigned char*, int);
 void d3_LoadFloorTexture(int*, char*, int);
-void d3_InitFloorGrid(int*);
+void d3_InitFloorGrid(Grid*);
 void d3_ReleaseRenderDeviceContext(int*);
 int sprintf(char*, const char*, ...);
 
@@ -230,7 +229,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		*(unsigned char*) (raw + 0x8035) = floorSpec->f_98.u8;
 		dst = m_alloc(
 			(unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158,
-			(char*) FLOOR_PATCH_VALUE(str_d3_fl_Water_regions, str_d3_fl_Water_regions)
+			(char*) FLOOR_PATCH_VALUE(0x67a88c, 0x62546c)
 		);
 		v6[0x1f68] = (int) dst;
 		copy_43fa10(dst, floorSpec->f_a0, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
@@ -254,7 +253,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		if (vfs_ReadBmpInfo(path, &width, &height, i) && width == height && width == *v6) {
 			dst = m_alloc(*v6 * *v6, str_d3_fl_Texture);
 			v6[5] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, i, 5);
+			vfs_LoadBmpBuffer(path, dst, (unsigned char*) i, 5);
 		}
 		else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
@@ -316,7 +315,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 			n++;
 		} while (n < *v6 * *v6);
 	}
-	d3_InitFloorGrid(v6);
+	d3_InitFloorGrid((Grid*) v6);
 	return v6;
 #undef FLOOR_PATCH_VALUE
 }
