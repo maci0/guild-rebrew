@@ -21,7 +21,6 @@ typedef struct {
 	short e;
 } TLBLK18;
 
-extern char* lpObjektePROT;
 char* ch_FindCharacterByName(char*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, ...);
 int gm_CheckEntityType(char*);
@@ -30,14 +29,12 @@ void d3_SelectSceneContext(int, int);
 char* gm_QueryEntities(int, int, ...);
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
-int ch_QueueStandUpAnimation(char*, char*);
 char* ch_UseGate(char*, char*, char*, int, int, int);
 char* d3_FindSceneObject(int, int, int, char*);
 char* d3_FindSceneObjectByPtrOrName(char*, int, int, char*);
 void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 char* ch_CreateAction(char*, int, ...);
-char* he_PickRandomTransporterDummy(char*);
 char* strupr(char*);
 void ReportClientMessage(char*);
 
@@ -52,6 +49,9 @@ extern char str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE[];
 extern char str_cm_ExChrGotoBuilding_start_D3Object_is_NULL[];
 extern TLBLK11 str_dummy_TUER;
 extern TLBLK18 str_dummy_TRANSPORTER;
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* tp_ch_PathGrid is a byte array of 0x3dc-byte (GOLD 0x3e0) scene-context slots; slot k is at byte offset k*stride*4, not a char* array. */
 extern char tp_ch_PathGrid[];

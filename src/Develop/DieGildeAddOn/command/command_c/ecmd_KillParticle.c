@@ -1,5 +1,5 @@
 #if defined(REBREW_GOLD)
-int m_is_tracked(void*);
+#include "Develop/Units/m_alloc/m_alloc_checks.h"
 void d3_DestroyEffect(int);
 void evt_LogScriptError(int, int, int);
 
