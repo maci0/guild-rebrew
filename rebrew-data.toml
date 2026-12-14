@@ -1031,10 +1031,12 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
 name = "str_SetEmitterInitFill_invalid"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[38]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:20:53+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:23:39+00:00"
+storage_kind = "literal"
+size = 38
 
 ["GOLD.0x005f2b7c".verification]
 status = "DISPLACED"
@@ -1352,10 +1354,12 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/Units/m_alloc/d3_InitAGIPointBuffer.c"
 name = "str_d3_io_a_AGIPointBuffer"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[23]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:10:06+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:20:29+00:00"
+storage_kind = "literal"
+size = 23
 
 ["GOLD.0x005fc6b4".verification]
 status = "DISPLACED"
@@ -5794,10 +5798,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/m_alloc/d3_InitAGIPointBuffer.c"
 name = "str_d3_io_a_AGIPointBuffer"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[23]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:10:06+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:19:37+00:00"
+storage_kind = "literal"
+size = 23
 
 ["GOLDTL.0x0067b624".verification]
 status = "DISPLACED"
@@ -23622,7 +23628,11 @@ section = ".data"
 kind = "GLOBAL"
 note = "Existing reconstructed g_774a78 spelling, original identifier unknown. List-head DIR32 proven by shared lookup and other HP_PROD_ENTRY-pointer users. Identity only in virtual .data tail; complete allocation, backing, type and storage owner withheld. No new C storage or library provider. Evidence: .scratch/goal89-tu-wrapper/shared-proof.json."
 updated_by = "data"
-updated_at = "2026-12-04T15:20:34+00:00"
+updated_at = "2026-12-14T12:24:13+00:00"
+storage_kind = "object"
+type = "HP_PROD_ENTRY *"
+size = 4
+file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLD.0x006f26c0".verification]
 status = "DISPLACED"
@@ -23953,8 +23963,11 @@ name = "d3snd_ProbeSinTable"
 section = ".data"
 kind = "GLOBAL"
 note = "Declaration-only pointer slot: independent Gold initializer stores, cleanup operands and sine-table consumer agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json."
-updated_by = "rename"
-updated_at = "2026-11-28T12:08:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:21:38+00:00"
+storage_kind = "object"
+type = "float *"
+size = 4
 
 ["GOLD.0x00631134".verification]
 status = "DISPLACED"
@@ -23967,10 +23980,11 @@ name = "d3sndw_SlotWaterIds"
 section = ".data"
 kind = "GLOBAL"
 note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json. Reviewed name ledger GOLDTL.0x006b5d10: Allocated int[] array storing per-ray-slot water ambient sound IDs in d3sndw_Init.c and d3snd_UpdateAmbientSources.c."
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:22:25+00:00"
 size = 4
-status = "EXACT"
+storage_kind = "object"
+type = "char *"
 
 ["GOLD.0x00631138".verification]
 status = "EXACT"
@@ -23985,10 +23999,11 @@ name = "d3sndw_SlotStates"
 section = ".data"
 kind = "GLOBAL"
 note = "Declaration-only pointer slot: independent Gold initializer and cleanup operands agree. Existing client spelling, not an attested original name. Zero-filled virtual tail; no file-byte verdict, complete backing extent or storage owner. Evidence: .scratch/gold-cleanup-c/proof.json. Reviewed name ledger GOLDTL.0x006b5d14: Allocated int[] array storing per-ray-slot scan states 0..3 in d3sndw_Init.c and d3snd_UpdateAmbientSources.c."
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:22:54+00:00"
 size = 4
-status = "EXACT"
+storage_kind = "object"
+type = "char *"
 
 ["GOLD.0x0063113c".verification]
 status = "EXACT"
@@ -26978,6 +26993,7 @@ note = "Type conflict canonicalized: majority .c declaration 'HP_PROD_ENTRY *' (
 updated_by = "data"
 updated_at = "2026-12-08T01:17:39+00:00"
 size = 4
+kind = "DATA"
 
 ["GOLDTL.0x00774a78".verification]
 status = "DISPLACED"
@@ -33389,8 +33405,12 @@ section = ".data"
 ["GOLDDE.0x00625edc"]
 kind = "GLOBAL"
 name = "str_d3_io_a_AGIPointBuffer"
-type = "char[]"
+type = "char[23]"
 section = ".data"
+storage_kind = "literal"
+size = 23
+updated_by = "data"
+updated_at = "2026-12-14T12:21:00+00:00"
 
 ["GOLDDE.0x00625ef4"]
 kind = "GLOBAL"
@@ -35456,6 +35476,7 @@ section = ".data"
 size = 4
 updated_by = "data"
 updated_at = "2026-12-08T01:17:43+00:00"
+file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 
 ["GOLDDE.0x0071dba0"]
 kind = "GLOBAL"
@@ -128227,4 +128248,49 @@ name = "cm_CommandQueuePool"
 size = 1253376
 file = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
 updated_by = "data"
-updated_at = "2026-12-14T12:16:25+00:00"
+updated_at = "2026-12-14T12:37:51+00:00"
+section = ".data"
+
+["GOLD.0x0062c284"]
+file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+name = "str_hp_AddProdSetting"
+kind = "DATA"
+type = "char[18]"
+storage_kind = "literal"
+size = 18
+updated_by = "data"
+updated_at = "2026-12-14T12:31:39+00:00"
+section = ".data"
+
+["GOLDTL.0x006ab3f4"]
+file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+name = "str_hp_AddProdSetting"
+kind = "DATA"
+type = "char[18]"
+storage_kind = "literal"
+size = 18
+updated_by = "data"
+updated_at = "2026-12-14T12:30:45+00:00"
+section = ".data"
+
+["GOLDDE.0x0065553c"]
+file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+name = "str_hp_AddProdSetting"
+kind = "DATA"
+type = "char[18]"
+storage_kind = "literal"
+size = 18
+updated_by = "data"
+updated_at = "2026-12-14T12:31:12+00:00"
+section = ".data"
+
+["GOLD.0x005fcde0"]
+file = "src/Develop/Units/m_alloc/d3s_CreateCache.c"
+name = "str_d3s_Cache"
+kind = "DATA"
+type = "char[10]"
+storage_kind = "literal"
+size = 10
+updated_by = "data"
+updated_at = "2026-12-14T12:31:39+00:00"
+section = ".data"

@@ -1,7 +1,8 @@
 #include "Develop/Units/d3/d3_shadow_textures.h"
 extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;
-extern char str_d3s_Cache[];
+/* ADDRESS: GOLD 0x005fcde0 */
+char str_d3s_Cache[] = "d3s:Cache";
 
 void* m_alloc(int size, char* tag);
 

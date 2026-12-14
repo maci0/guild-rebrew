@@ -1,7 +1,11 @@
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
 extern HP_PROD_ENTRY* hp_ProdEntryList;
-extern char str_hp_AddProdSetting[];
+
+/* ADDRESS: GOLD 0x0062c284 */
+/* ADDRESS: GOLDTL 0x006ab3f4 */
+/* ADDRESS: GOLDDE 0x0065553c */
+char str_hp_AddProdSetting[] = "hp_AddProdSetting";
 
 char* hp_LookupProdEntry(char*);
 char* m_alloc(int, char*);
