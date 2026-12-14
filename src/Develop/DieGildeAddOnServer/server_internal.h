@@ -15,12 +15,14 @@ extern int srv_Init(void);
 extern SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* param);
 
 /* Global Initialization */
+/* The prototype changes MSVC 6 register allocation in spiel.c. */
+void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d);
 extern int Init(void* param);
 extern void Exit(void);
 
 /* Handler type for two adjacent 106-entry tables at 0x1002c3f8 and 0x1002c5a0.
  * Used by server.c; the tables have separate storage identities. */
-typedef int(* handler_func)(unsigned char* pkt, int param);
+typedef int (*handler_func)(unsigned char* pkt, int param);
 
 /* DllMain and ServerMainThread are __stdcall, so cross-TU references
  * carry the @N decoration: the CRT entry calls _DllMain@12 and Init
@@ -30,9 +32,7 @@ typedef int(* handler_func)(unsigned char* pkt, int param);
 
 /* _DllMain@12 */
 
-
 /* _ServerMainThread@4 */
-
 
 #ifndef REBREW_SERVER
 extern char* txt_TextEntries_view_at_1104[];

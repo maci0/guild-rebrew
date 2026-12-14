@@ -10,15 +10,12 @@ extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* me
 extern void ReportMessage(char* msg);
 
 /* Initialization */
-extern void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d);
 extern void ShutdownLogAndErrorHandler(void);
-
 
 #ifndef REBREW_SERVER
 void ShutdownClientLogAndErrorHandler(void);
 void DumpErrorContext(void);
 #endif
-
 
 extern char str_Error[6];
 
