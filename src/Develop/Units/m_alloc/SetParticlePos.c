@@ -1,7 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLD 0x0040f8f0 */
 /* ADDRESS: GOLDTL 0x00410800 */

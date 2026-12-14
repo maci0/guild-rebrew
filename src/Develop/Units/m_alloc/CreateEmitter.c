@@ -26,11 +26,10 @@ struct EMITTER_CONFIG {
 	unsigned char pada1[3];
 };
 
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
 extern EMITTER_CONFIG evt_DefaultEmitterConfig;
-extern float d3_BasisUpX;
-extern float d3_BasisUpY;
-extern float d3_BasisUpZ;
-extern float d3_ZeroVec4[4];
 
 void d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, float e, EMITTER_CONFIG* buf);
 
