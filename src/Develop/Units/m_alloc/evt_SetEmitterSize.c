@@ -1,4 +1,4 @@
-extern char evt_CurrentScript[];
+extern char* evt_CurrentScript;
 
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
@@ -11,7 +11,7 @@ int evt_SetEmitterSize(char** a1, int* a2, int* a3, int* a4)
 
 	allocation = *a1;
 	if (m_is_tracked(allocation) == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterSize: invalid handle...");
 		return 0;
 	}
 	*(float*) (allocation + 0x68) = *a2;
