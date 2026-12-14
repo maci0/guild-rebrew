@@ -128310,16 +128310,6 @@ updated_by = "data"
 updated_at = "2026-12-14T07:19:56+00:00"
 size = 16
 
-["GOLD.0x009367d8"]
-storage_kind = "object"
-type = "struct CMD_FREE_NODE[8192]"
-name = "cm_CommandQueuePool"
-size = 1253376
-file = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
-updated_by = "data"
-updated_at = "2026-12-14T12:37:51+00:00"
-section = ".data"
-
 ["GOLD.0x0062c284"]
 file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
 name = "str_hp_AddProdSetting"
@@ -128385,3 +128375,14 @@ file = "src/Develop/Units/Error/Error.c"
 kind = "DATA"
 updated_by = "data"
 updated_at = "2026-12-14T12:23:49+00:00"
+
+["GOLD.0x009367e0"]
+file = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+name = "cm_CommandQueuePool"
+type = "struct CMD_FREE_NODE[8192]"
+size = 1253376
+section = ".data"
+storage_kind = "object"
+moved_from = "0x9367d8"
+updated_by = "data"
+updated_at = "2026-12-14T19:07:50+00:00"
