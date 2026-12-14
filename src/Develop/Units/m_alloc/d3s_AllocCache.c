@@ -1,9 +1,7 @@
 extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;
 #include "Develop/Units/d3/d3_shadow_textures.h"
-
-
-void* m_alloc(int, void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00456530 */
 /* ADDRESS: GOLDDE 0x0044bcf0 */

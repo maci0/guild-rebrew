@@ -63,7 +63,7 @@ typedef struct {
 	char pad2a2[2];
 } StockObjectData;
 
-extern char* d3_TextureBank;
+#include "Develop/Units/d3/client_scene_resources.h"
 
 void d3_RecalculateObjectBounds(StockObjectData* m);
 void d3_RecalculateMeshNormals(StockObjectData* m);

@@ -1,9 +1,6 @@
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-
-extern HP_PROD_ENTRY* hp_ProdEntryList;
-
 /* ADDRESS: GOLD 0x005a8810 */
 /* ADDRESS: GOLDTL 0x005b1c90 */
 /* ADDRESS: GOLDDE 0x00596690 */

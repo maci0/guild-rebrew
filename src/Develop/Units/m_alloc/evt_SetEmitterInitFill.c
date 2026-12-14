@@ -1,4 +1,4 @@
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 extern char str_SetEmitterInitFill_invalid[];
 
 
@@ -10,7 +10,6 @@ typedef struct {
 } S4105a0;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLD 0x0040f690 */
 int evt_SetEmitterInitFill(S4105a0** object, char* flag)

@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern HP_PROD_ENTRY* hp_ProdEntryList;
-
 
 /* ADDRESS: GOLD 0x005a8600 */
 /* ADDRESS: GOLDTL 0x005b1a80 */

@@ -7,9 +7,8 @@ typedef struct {
 	unsigned char g0 : 1;
 } Bits;
 
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLD 0x0040f800 */
 int evt_SetEmitterTriggerOnce(char** a, unsigned char* v)
