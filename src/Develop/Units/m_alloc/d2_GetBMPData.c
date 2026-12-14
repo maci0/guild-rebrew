@@ -2,9 +2,9 @@
 #include <string.h>
 #include <stdlib.h>
 extern char str_rb[3];
-extern char str_gfx_tGetBMPData[];
+extern char str_gfx_tGetBMPData[16];
 void* _wfopen(const char*, const char*);
-void* m_alloc(int, int);
+void* m_alloc(int, char*);
 void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x004754b0 */
@@ -70,7 +70,7 @@ unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 			int n;
 			int last;
 
-			q = m_alloc(hdr.biWidth, (int) str_gfx_tGetBMPData);
+			q = m_alloc(hdr.biWidth, str_gfx_tGetBMPData);
 			v9 = 0;
 			n = hdr.biHeight / 2;
 			if (v9 < n) {

@@ -672426,26 +672426,26 @@ status = "RELOC"
 similarity = 99.137931
 
 ["GOLDTL.0x004754b0".verification]
-source_hash = "ba2ff87d37e6cea4bee14c7a4e36340020039898fc5ce0caf85b9b999c71bcb8"
+source_hash = "3b2e4fd75fae3813d117cf3eee02f89981e8ea11cf9ffb1ba1f76b4fc26927e9"
 reference_hash = "7691ed732b6c8823a1fceff1957bae73193b75caaefe1044b0e661ad1794e171"
 reference_size = "647"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "d58f1e910b28ba78e8dc6f8e9d89564db80d060d6e57f391aa4022cffec445d3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4754b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7cb5fd516322176ded2cf8685f801b226b4825c0d5264b3c58fa3ef5f4570954"
+input_hash = "2084dbf3fb3698ad97ca80ff526e5d9755e7328cc12944409c31b7ff3fadf28d"
 aligned_pairs = 230
 target_instructions = 232
 candidate_instructions = 232
 hunks = 2
 similarity = 99.137931
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-14T07:23:07+00:00"
 
 [["GOLDTL.0x004754b0".status_history]]
 old_status = "STUB"

@@ -1672,11 +1672,12 @@ measured_at = "2026-12-09T04:50:32+00:00"
 file = ""
 name = "cm_LastBuildingId"
 kind = "GLOBAL"
-type = "char[]"
+type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-10-31T09:09:56+00:00"
+updated_at = "2026-12-14T07:13:26+00:00"
 note = "Inferred command reference cell selected by -3; building allocator stores its ID. Native owner and original spelling unknown."
+size = 4
 
 ["GOLD.0x0060bd6c".verification]
 status = "DISPLACED"
@@ -1688,11 +1689,12 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = ""
 name = "cm_LastObjectId"
 kind = "GLOBAL"
-type = "char[]"
+type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-10-31T09:09:56+00:00"
+updated_at = "2026-12-14T07:13:26+00:00"
 note = "Inferred command reference cell selected by -4; object commands store an object ID. Native owner and original spelling unknown."
+size = 4
 
 ["GOLD.0x0060bd70".verification]
 status = "DISPLACED"
@@ -29282,8 +29284,11 @@ storage_kind = "object"
 ["GOLDTL.0x0068a9d8"]
 kind = "GLOBAL"
 name = "cm_LastObjectId"
-type = "char[]"
+type = "int"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-14T07:12:29+00:00"
 
 ["GOLDTL.0x00774930"]
 kind = "GLOBAL"
@@ -31029,8 +31034,11 @@ updated_at = "2026-12-08T01:17:39+00:00"
 ["GOLDTL.0x0068a9d4"]
 kind = "GLOBAL"
 name = "cm_LastBuildingId"
-type = "char[]"
+type = "int"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-14T07:12:29+00:00"
 
 ["GOLD.0x005feee8"]
 kind = "GLOBAL"
@@ -34256,14 +34264,20 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDE.0x00635024"]
 kind = "GLOBAL"
 name = "cm_LastBuildingId"
-type = "char[]"
+type = "int"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-14T07:13:51+00:00"
 
 ["GOLDDE.0x00635028"]
 kind = "GLOBAL"
 name = "cm_LastObjectId"
-type = "char[]"
+type = "int"
 section = ".data"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-14T07:13:51+00:00"
 
 ["GOLDDE.0x006281a4"]
 kind = "GLOBAL"
@@ -128183,7 +128197,8 @@ updated_by = "data"
 updated_at = "2026-12-08T11:20:30+00:00"
 
 ["GOLDTL.0x0067d924"]
-type = "char[]"
+type = "char[16]"
 name = "str_gfx_tGetBMPData"
 updated_by = "data"
-updated_at = "2026-12-11T12:27:40+00:00"
+updated_at = "2026-12-14T07:19:56+00:00"
+size = 16
