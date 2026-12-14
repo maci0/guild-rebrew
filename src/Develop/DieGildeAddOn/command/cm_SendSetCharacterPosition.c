@@ -8,6 +8,7 @@ typedef struct CM_CHARACTER_POSITION_VEC3 {
 } CM_CHARACTER_POSITION_VEC3;
 /* SIZE 0xc */
 
+/* ADDRESS: GOLDTL 0x004c5cb0 */
 void cm_SendSetCharacterPosition(
 	int entityId,
 	CM_CHARACTER_POSITION_VEC3* firstPosition,

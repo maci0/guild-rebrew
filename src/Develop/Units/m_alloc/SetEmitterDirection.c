@@ -20,8 +20,14 @@ int SetEmitterDirection(char** a, int* x, int* y, int* z)
 	fx = *x * 0.01f;
 	fy = *y * 0.01f;
 	fz = *z * 0.01f;
+#if defined(REBREW_GOLD)
+	*(float*) (e + 0x6c) = fx;
+	*(float*) (e + 0x70) = fy;
+	*(float*) (e + 0x74) = fz;
+#else
 	*(float*) (e + 0x74) = fx;
 	*(float*) (e + 0x78) = fy;
 	*(float*) (e + 0x7c) = fz;
+#endif
 	return 0;
 }
