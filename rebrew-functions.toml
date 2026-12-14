@@ -674606,33 +674606,32 @@ file = "src/Develop/Units/m_alloc/d2_OpenJournalBook.c"
 symbol = "_d2_OpenJournalBook"
 name = "d2_OpenJournalBook"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:22+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 97.737556
+updated_by = "test"
+updated_at = "2026-12-14T14:17:41+00:00"
+status = "RELOC"
+similarity = 98.190045
 
 ["GOLDTL.0x00534c40".verification]
-source_hash = "7d7b8e09ecd90993b0657dc134b2b11e95b7b49f0c0234a8b4cfe08c534fa66b"
+source_hash = "0491aac965a8aba69552366a3a110d46f0530e18481214a2500c6898cefe1bf5"
 reference_hash = "d666a4783446cf483733331eefacaa03f72d140318d4ebd51eb197c7c704465c"
 reference_size = "741"
 headers_hash = "304f2cb1fd301bbed6f2ed89d0c4a8b99bb4168dec933816b4baf2617df3f953"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+compiler_hash = "6ae1f0b5d072887027498be6a0f515604849cfed3b13ff4a217ee81e491d7bab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x534c40"
 context_hash = ""
 defines = "(none)"
-input_hash = "b24bfa7e90081a9a2323cbbbd03942b51b9cdb8d9053198967079a7fe111e8b6"
-aligned_pairs = 216
+input_hash = "0f30f88efab6b1a8fe8c95d18b1efcaf39a9e08ee174004ea7222d18bab83f75"
+aligned_pairs = 217
 target_instructions = 221
 candidate_instructions = 221
-hunks = 6
-similarity = 97.737556
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:22+00:00"
+hunks = 4
+similarity = 98.190045
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-14T14:17:41+00:00"
 
 [["GOLDTL.0x00534c40".status_history]]
 old_status = "STUB"
@@ -674645,6 +674644,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:22.516791+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00534c40".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-14T14:17:41.101690+00:00"
+updated_by = "test"
 ["GOLDTL.0x00531320"]
 size = 757
 file = "src/Develop/DieGildeAddOn/game/he_RedirectStreifeSelection.c"
@@ -928297,12 +928302,12 @@ kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 name = "cm_ExUpdateRelationMatrix"
 symbol = "_cm_ExUpdateRelationMatrix"
-updated_by = "blocker"
-updated_at = "2026-12-11T15:56:56+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-14T14:21:55+00:00"
+status = "NEAR_MATCHING"
 size = 889
 blocker = "881/889B. Clamp ternaries in kind1/kind0 rewritten to if/else (jl shape, matches native). Remaining: kind4 clamp store block order, kind1 second clamp duplicated-store blocks, kind0 trailing cold block after ret. Prologue/dispatch/search/kind3 already match modulo relocs."
-similarity = 86.938775
+similarity = 84.677419
 
 [["GOLDTL.0x004c8de0".status_history]]
 old_status = "MISSING_SIZE"
@@ -928315,27 +928320,33 @@ old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-26T20:04:17.994965+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x004c8de0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-14T14:21:55.491695+00:00"
+updated_by = "test"
 ["GOLDTL.0x004c8de0".verification]
-source_hash = "37f654df5d969913b7eb2d4f48112eacf0ecb3d615f4c2b6352481bec90b479d"
+source_hash = "ee89e0996c8b2f3855bb668eaae6838d18f01a91c12844f752de4368f7b3994e"
 reference_hash = "28aa740df0103cbe151815be078690ce9071d8c40c3ea09cc16cfdf80516c7d4"
 reference_size = "889"
-headers_hash = "63409cb184a447126edfaf8e0b71c27fe6bd220927395ed84a84b2f01391f65b"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "1c3bb5d1b8490fcd7d3727dc3fe294dd362ebef51db4e1c48a07527f3f41c273"
+compiler_hash = "6ae1f0b5d072887027498be6a0f515604849cfed3b13ff4a217ee81e491d7bab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c8de0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d9ca3080fd2663fd911b0a08edc88c66f665ade4c816ea0d920148f87ed26096"
-aligned_pairs = 213
+input_hash = "fef95c7ed4d59e94830c11e42398522167d6b15a98d4467fe8886985f7178078"
+aligned_pairs = 210
 target_instructions = 246
-candidate_instructions = 244
-hunks = 25
-similarity = 86.938775
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:26+00:00"
+candidate_instructions = 250
+hunks = 27
+similarity = 84.677419
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-14T14:21:55+00:00"
 ["GOLDTL.0x004c9340"]
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
@@ -1080806,39 +1080817,44 @@ name = "d2_OpenJournalBook"
 kind = "FUNCTION"
 symbol = "_d2_OpenJournalBook"
 size = 741
-status = "NEAR_MATCHING"
-similarity = 97.737556
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:30+00:00"
+status = "RELOC"
+similarity = 98.190045
+updated_by = "test"
+updated_at = "2026-12-14T14:24:01+00:00"
 
 ["GOLDDE.0x0051d530".verification]
-source_hash = "7d7b8e09ecd90993b0657dc134b2b11e95b7b49f0c0234a8b4cfe08c534fa66b"
+source_hash = "0491aac965a8aba69552366a3a110d46f0530e18481214a2500c6898cefe1bf5"
 reference_hash = "5083a71e8b162aab02ea3c398e8c0effb86c6e3bd4148ac2157976c1cebbee32"
 reference_size = "741"
 headers_hash = "304f2cb1fd301bbed6f2ed89d0c4a8b99bb4168dec933816b4baf2617df3f953"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+compiler_hash = "6ae1f0b5d072887027498be6a0f515604849cfed3b13ff4a217ee81e491d7bab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x51d530"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "c74776e75f086de6610f092976e9f2ec8635d08505ea5edb176e61d116a3e8d4"
-aligned_pairs = 216
+input_hash = "c71f9512637b56f4dd016cabefed230e4582a2f4147dc0ed27611efb8c206759"
+aligned_pairs = 217
 target_instructions = 221
 candidate_instructions = 221
-hunks = 6
-similarity = 97.737556
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:30+00:00"
-
+hunks = 4
+similarity = 98.190045
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-14T14:24:01+00:00"
 
 [["GOLDDE.0x0051d530".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:30.978501+00:00"
 updated_by = "verify"
+
+[["GOLDDE.0x0051d530".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-14T14:24:01.375504+00:00"
+updated_by = "test"
 ["GOLDDE.0x00511170"]
 file = "src/Develop/Units/m_alloc/d2_RefreshTownView.c"
 name = "d2_RefreshTownView"
