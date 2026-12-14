@@ -28,12 +28,9 @@ typedef struct {
 	int total164;
 } BankHeader;
 
-extern int sb_WaveDriver;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 extern Bank* sb_BankListHead;
-extern char sb_SampleBasePath[];
-extern char sb_LogBuffer[];
 
 void sb_LoadEntry(Bank* bank, Sample* sample);
 void* m_alloc(int size, char* tag);

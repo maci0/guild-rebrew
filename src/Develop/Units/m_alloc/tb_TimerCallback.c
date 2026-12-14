@@ -2,19 +2,13 @@
 extern volatile int tb_TimerInCallback;
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
-
-#ifdef REBREW_GOLD
-#define VA_42DCD0 0x42e7b0
-#else
-#define VA_42DCD0 0x42dcd0
-#endif
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 extern volatile int gm_GameTicks;
 extern volatile int tb_AnimationTicks;
 extern volatile int tb_HalfRateTicks;
 extern volatile char tb_SlowMotionEnabled;
 extern volatile int tb_SlowMotionSubTicks;
-extern unsigned int tb_TimeCaps[2];
 
 typedef void(__stdcall* MM_TIMER_CALLBACK)(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
 

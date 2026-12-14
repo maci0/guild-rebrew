@@ -1,8 +1,7 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/vfs/vfs.h"
+
 extern char str_bmp_GetColor_data[];
-char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp);
-char vfs_LoadBmpBuffer(const char* name, unsigned char* pixels, unsigned char* pal, int flags);
-unsigned char* m_alloc(int size, char* tag);
-void m_FreeTracked(void* p);
 
 /* Averages the palette colour of an 8-bit image, weighted by pixel count. */
 char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
