@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
+#include <stdio.h>
 #include <string.h>
 /* 12-byte block copied to record at +0xf0. */
 #include "Develop/DieGildeAddOn/game/building_record.h"

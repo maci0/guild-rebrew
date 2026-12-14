@@ -3,6 +3,7 @@
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
+#include <stdio.h>
 #include <string.h>
 
 typedef struct {
@@ -39,7 +40,6 @@ char vfs_LoadBmpBuffer(char*, unsigned char*, unsigned char*, int);
 void d3_LoadFloorTexture(int*, char*, int);
 void d3_InitFloorGrid(Grid*);
 void d3_ReleaseRenderDeviceContext(int*);
-int sprintf(char*, const char*, ...);
 
 #pragma optimize("y", off)
 

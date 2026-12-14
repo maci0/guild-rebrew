@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+#include <stdio.h>
+
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -20,7 +22,6 @@ unsigned short gm_RandomMod(int);
 char* gm_QueryEntities();
 char* gm_NextEntityQueryMatch(void);
 int gm_GetMsgField(char*, char*);
-int sprintf(char*, char*, ...);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 float gm_GetSeasonPrice(int, unsigned char);
 void io_FormatTextBuffer(char*, int, ...);
