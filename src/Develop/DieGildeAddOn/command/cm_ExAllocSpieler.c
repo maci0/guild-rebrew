@@ -1,10 +1,9 @@
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdlib.h>
-extern int cm_LastEntityId;
-int cm_ResolveSpecialEntityId(void*, int);
 int gm_AllocClientSpieler(int, int, int, unsigned short, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c7790 */

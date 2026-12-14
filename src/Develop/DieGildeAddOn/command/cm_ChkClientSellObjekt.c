@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
-int cm_ResolveSpecialEntityId(char*, int);
 int gm_QueryEntities(int, int, int, int);
 int gm_eval_SlotVoll(char*, int, int);
 
