@@ -92,7 +92,7 @@ int cm_ExProdObjekt(int msg, char* result)
 				return 1;
 			}
 			*(uint*)(obj_entry + 7) = *(int*)(obj_entry + 7) - (uint)material_iter[-4] * quantity;
-			recipe = gm_FindSlotById(g_current_season, *material_iter);
+			recipe = gm_FindSlotById(gm_ActiveTownIndex, *material_iter);
 			if (recipe != (char*)0) {
 				*(uint*)(recipe + 0x14) = *(int*)(recipe + 0x14) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 			}
@@ -132,7 +132,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	if (production_cap != 0) {
 		*(int*)(production_cap + 0x4d) = *(int*)(production_cap + 0x4d) + (int)production_value;
 	}
-	recipe = gm_FindSlotById(g_current_season, *(ushort*)(msg + 0x14));
+	recipe = gm_FindSlotById(gm_ActiveTownIndex, *(ushort*)(msg + 0x14));
 	if (recipe != (char*)0) {
 		*(uint*)(recipe + 0x10) = *(int*)(recipe + 0x10) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 	}
