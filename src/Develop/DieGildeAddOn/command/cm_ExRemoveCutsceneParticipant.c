@@ -1,5 +1,5 @@
-char* cut_FindCutsceneById(int);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
+char* cut_FindCutsceneById(int);
 
 /* ADDRESS: GOLD 0x004c9400 */
 /* ADDRESS: GOLDTL 0x004c9fa0 */

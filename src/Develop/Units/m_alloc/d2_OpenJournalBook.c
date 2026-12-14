@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern unsigned char d3_WBufferEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Aufklappen_s[13];
 extern char str_Buch_Seite_i_oben_ns_nm[24];
