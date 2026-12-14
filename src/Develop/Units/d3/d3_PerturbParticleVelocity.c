@@ -1,6 +1,3 @@
-
-
-
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDE 0x005ca290 */

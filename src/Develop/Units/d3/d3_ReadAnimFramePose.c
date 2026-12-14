@@ -1,5 +1,3 @@
-
-
 /* SIZE 0xc0 */
 typedef struct Rec {
 	int pad[8];

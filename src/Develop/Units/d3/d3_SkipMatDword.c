@@ -1,5 +1,3 @@
-
-
 int vfs_ReadDwordTL(void* stream, void* dst);
 
 /* ADDRESS: GOLDDE 0x00443620 */

@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"

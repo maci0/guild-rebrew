@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/Units/d3/client_scene_transform.h"
 
 struct Node;

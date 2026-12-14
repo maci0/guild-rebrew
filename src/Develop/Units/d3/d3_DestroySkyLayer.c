@@ -1,6 +1,3 @@
-
-
-
 extern int cut_SkipMode;
 extern int d3_CutsceneSkyLayer;
 extern int d3_CutsceneSkyDome;

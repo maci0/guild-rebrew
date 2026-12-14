@@ -1,4 +1,3 @@
-
 /* Mark eligible scene objects for the edition's quadtree update. */
 
 /* ADDRESS: GOLDTL 0x00514f90 */

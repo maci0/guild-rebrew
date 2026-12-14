@@ -1,6 +1,3 @@
-
-
-
 extern double dbl_1_47;
 
 typedef struct {

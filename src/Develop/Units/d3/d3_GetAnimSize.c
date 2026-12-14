@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x004346f0 */
 /* ADDRESS: GOLDDE 0x0042dcb0 */
 int d3_GetAnimSize(char* o)

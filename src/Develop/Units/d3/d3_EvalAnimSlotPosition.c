@@ -1,4 +1,3 @@
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 typedef struct Cam {

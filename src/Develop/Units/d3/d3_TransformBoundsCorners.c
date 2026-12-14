@@ -1,5 +1,3 @@
-
-
 typedef struct Box {
 	char pad0[0x10];
 	float min[3];

@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
 	int p;
 	int t;

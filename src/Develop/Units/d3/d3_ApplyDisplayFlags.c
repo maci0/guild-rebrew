@@ -1,5 +1,3 @@
-
-
 void d3_DeinitUniverse(void*);
 
 void d3_ApplyDisplayFlags(void)

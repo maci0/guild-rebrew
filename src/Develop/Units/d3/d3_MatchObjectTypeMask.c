@@ -1,4 +1,3 @@
-
 #include "Develop/Units/d3/object_kinds.h"
 /* ADDRESS: GOLDTL 0x004378c0 */
 /* ADDRESS: GOLDDE 0x00430b10 */

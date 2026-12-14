@@ -1,5 +1,3 @@
-
-
 void d3_TransformPoint(char* src, char* pos, float* out);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(char* h, float* pos);

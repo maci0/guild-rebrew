@@ -1,5 +1,3 @@
-
-
 #include "octree.h"
 
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];

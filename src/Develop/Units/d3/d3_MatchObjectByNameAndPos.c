@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 int _strnicmp(char*, char*, int);

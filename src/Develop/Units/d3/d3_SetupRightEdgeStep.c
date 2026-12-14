@@ -1,5 +1,3 @@
-
-
 extern int d3_RasterVertexX[];
 extern int d3_RasterVertexY[];
 extern int d3_RasterRightXStep;

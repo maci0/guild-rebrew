@@ -1,5 +1,3 @@
-
-
 typedef struct IUnk IUnk;
 /* SIZE 0xc */
 typedef struct IUnkVtbl {

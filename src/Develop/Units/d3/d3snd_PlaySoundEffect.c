@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3snd_VoiceVolumeScale;
 extern float flt_127_0;

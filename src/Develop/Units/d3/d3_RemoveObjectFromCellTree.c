@@ -1,5 +1,3 @@
-
-
 /* SIZE 0x8 */
 typedef struct Link {
 	char* e;

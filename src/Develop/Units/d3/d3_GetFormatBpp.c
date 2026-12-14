@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x0041a950 */
 /* ADDRESS: GOLDDE 0x00418690 */
 int d3_GetFormatBpp(int format)

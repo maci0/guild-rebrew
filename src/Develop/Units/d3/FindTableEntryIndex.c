@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDDE 0x00443500 */
 int FindTableEntryIndex(int value, int* p)
 {

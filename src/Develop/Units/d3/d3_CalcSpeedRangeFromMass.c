@@ -1,6 +1,3 @@
-
-
-
 extern float flt_0_1_2;
 
 /* ADDRESS: GOLDDE 0x005ca100 */

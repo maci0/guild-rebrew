@@ -1,5 +1,3 @@
-
-
 void d3_RemoveObjectAnimation(char*, int);
 void d3_InvalidateSubTreeFlags(char*, int);
 

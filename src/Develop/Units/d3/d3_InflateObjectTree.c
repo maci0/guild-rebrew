@@ -1,4 +1,3 @@
-
 /* d3_InflateObjectTree -- d3_InflateObject(a); for(p=a[0x1fc]; p; p=p[0x1f0]) d3_InflateObjectTree(p). */
 
 int d3_InflateObject(void*);

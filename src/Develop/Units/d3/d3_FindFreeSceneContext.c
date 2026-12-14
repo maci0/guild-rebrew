@@ -1,4 +1,3 @@
-
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_START 0xfd7f75
 #define SCENE_CTX_END 0xfe7775

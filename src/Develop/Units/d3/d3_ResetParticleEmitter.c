@@ -1,5 +1,3 @@
-
-
 typedef struct {
 	char pad0[0x51];
 	unsigned char flags;

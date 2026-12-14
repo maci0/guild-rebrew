@@ -1,5 +1,3 @@
-
-
 #include "Develop/Units/d3/d3_object.h"
 
 #if defined(REBREW_GOLD)

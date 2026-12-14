@@ -1,6 +1,3 @@
-
-
-
 #include <stdio.h>
 
 extern char* evt_CurrentScript;

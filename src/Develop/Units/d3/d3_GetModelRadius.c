@@ -1,4 +1,3 @@
-
 extern float flt_0_0;
 /* ADDRESS: GOLDTL 0x0044c0c0 */
 /* ADDRESS: GOLDDE 0x00442560 */

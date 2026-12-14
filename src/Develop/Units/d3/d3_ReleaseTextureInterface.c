@@ -1,5 +1,3 @@
-
-
 typedef int (__stdcall* D3_TEX_RELEASE_FN)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;

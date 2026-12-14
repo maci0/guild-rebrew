@@ -1,6 +1,3 @@
-
-
-
 #include "../../DieGildeAddOn/game/he_tables.h"
 
 extern Rec7dc6e0 he_EntityMarkerSlots[64];

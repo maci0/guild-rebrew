@@ -1,6 +1,3 @@
-
-
-
 int d3_CollectUnusedSceneObjects(int, int*);
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 

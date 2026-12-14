@@ -1,6 +1,3 @@
-
-
-
 void d3_SetNodePosition(char*, float*);
 #include "Develop/Units/d3/d3_object.h"
 void d3_TransformPoint(char*, char*, float*);

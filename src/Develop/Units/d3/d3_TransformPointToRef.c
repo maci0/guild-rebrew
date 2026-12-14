@@ -1,5 +1,3 @@
-
-
 /* SIZE 0xc */
 typedef struct Vec3 {
 	float x;

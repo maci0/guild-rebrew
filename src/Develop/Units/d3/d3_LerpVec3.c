@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00451340 */
 /* ADDRESS: GOLDDE 0x00446f20 */
 void d3_LerpVec3(float* start, float* end, float t, float* out)

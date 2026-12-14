@@ -1,5 +1,3 @@
-
-
 void d3_SetObjectRotation(char*, void*);
 
 /* ADDRESS: GOLDDE 0x00431eb0 */

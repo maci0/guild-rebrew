@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 #include "Develop/Units/d3/client_scene_loader.h"
 

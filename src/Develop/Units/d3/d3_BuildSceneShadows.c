@@ -1,5 +1,3 @@
-
-
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef long (__stdcall* D3_SET_TRANSFORM_FN)(D3D_DEVICE_VIEW*, int, void*);
 typedef long (__stdcall* D3_SET_TEXTURE_FN)(D3D_DEVICE_VIEW*, int, void*);

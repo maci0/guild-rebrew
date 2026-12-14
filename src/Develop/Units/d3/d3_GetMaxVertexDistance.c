@@ -1,6 +1,3 @@
-
-
-
 #include <math.h>
 #include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_mesh.h"

@@ -1,5 +1,3 @@
-
-
 /* GOLD twin of GOLDTL d3_RemoveSkyLayer: the list head is owner+0xac0 (GOLDTL 0x24)
  * and the next link n+0x28 (GOLDTL 0x20). */
 

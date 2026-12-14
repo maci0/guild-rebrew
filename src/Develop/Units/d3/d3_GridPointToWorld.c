@@ -1,6 +1,3 @@
-
-
-
 typedef struct S0045b920 {
 	float ox;
 	float oy;

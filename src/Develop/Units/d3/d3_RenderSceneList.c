@@ -1,5 +1,3 @@
-
-
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef long (__stdcall* SetVertexShaderFn)(D3D_DEVICE_VIEW*, unsigned int);
 typedef long (__stdcall* SetStreamSourceFn)(D3D_DEVICE_VIEW*, unsigned int, void*, unsigned int);

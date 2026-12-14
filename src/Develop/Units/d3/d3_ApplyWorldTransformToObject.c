@@ -1,6 +1,3 @@
-
-
-
 void d3_TransformWorldToParent(int, int, int, void*, void*);
 void d3_SetNodePosition(char*, void*);
 void d3_SetObjectRotation(char*, void*);

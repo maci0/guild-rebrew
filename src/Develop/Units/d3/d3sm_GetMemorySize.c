@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00459d50 */
 int d3sm_GetMemorySize(char* p)
 {

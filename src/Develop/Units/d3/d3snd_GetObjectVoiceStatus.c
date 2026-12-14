@@ -1,6 +1,3 @@
-
-
-
 void* sb_CheckVoicePlaying(void*);
 
 /* ADDRESS: GOLDDE 0x00417110 */

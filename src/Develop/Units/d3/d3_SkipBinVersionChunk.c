@@ -1,5 +1,3 @@
-
-
 int vfs_ReadDwordTL(void* stream, void* dst);
 
 void d3_SkipBinVersionChunk(void* stream)

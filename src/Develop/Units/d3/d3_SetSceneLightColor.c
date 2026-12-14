@@ -1,5 +1,3 @@
-
-
 #include "Develop/client_types.h"
 
 #include "Develop/Units/d3/client_lighting.h"

@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00414be0 */
 /* ADDRESS: GOLDDE 0x00413190 */
 void d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned char b)

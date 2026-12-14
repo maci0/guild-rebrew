@@ -1,5 +1,3 @@
-
-
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/d3/d3_shadow_patch.h"
 typedef long (__stdcall* D3_SHADOW_TEXTURE_FN)(D3D_DEVICE_VIEW*, int, void*);

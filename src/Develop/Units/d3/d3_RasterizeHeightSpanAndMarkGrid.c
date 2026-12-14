@@ -1,5 +1,3 @@
-
-
 #include <stdlib.h>
 
 typedef struct Cell0455e60 {

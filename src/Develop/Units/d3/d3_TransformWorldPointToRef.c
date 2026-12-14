@@ -1,5 +1,3 @@
-
-
 #include "Develop/Units/d3/client_scene_transform.h"
 
 #include "Develop/Units/d3/d3_object_view_tl.h"

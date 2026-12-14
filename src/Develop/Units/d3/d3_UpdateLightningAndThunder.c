@@ -1,6 +1,3 @@
-
-
-
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern unsigned short gm_GameTimeHour;

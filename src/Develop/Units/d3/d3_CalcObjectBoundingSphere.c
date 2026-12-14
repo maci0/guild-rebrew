@@ -1,5 +1,3 @@
-
-
 #include <math.h>
 
 /* SIZE 0x50 */

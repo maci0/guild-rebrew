@@ -1,6 +1,3 @@
-
-
-
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

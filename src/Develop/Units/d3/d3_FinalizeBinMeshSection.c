@@ -1,5 +1,3 @@
-
-
 typedef struct D3_BIN_MESH_BUILD_CTX {
 	int pad0[5];
 	int f14;

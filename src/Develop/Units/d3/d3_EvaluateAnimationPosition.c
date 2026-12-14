@@ -1,6 +1,3 @@
-
-
-
 typedef struct Cam {
     char pad_00[0x4c];
     float pos[3];

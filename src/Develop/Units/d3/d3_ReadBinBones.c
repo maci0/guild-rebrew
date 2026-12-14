@@ -1,5 +1,3 @@
-
-
 /* SIZE 0x58 */
 typedef struct Bone {
 	char name[0x40];

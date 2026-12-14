@@ -1,6 +1,3 @@
-
-
-
 void sb_StopVoice(void*);
 
 /* ADDRESS: GOLDDE 0x004170b0 */

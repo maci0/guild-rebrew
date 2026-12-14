@@ -1,6 +1,3 @@
-
-
-
 extern int d3snd_ObjectClickSampleBank;
 extern int d3snd_WorkerClickNoiseBank;
 extern char str_ARBEITER_KOMMENTARE_KLICK[];

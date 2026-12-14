@@ -1,5 +1,3 @@
-
-
 void __stdcall D3DXFilterTexture(void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004304d0 */

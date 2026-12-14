@@ -1,6 +1,3 @@
-
-
-
 char* vfs_ReadCString(void* stream, char* text);
 char* strrchr(char*, int);
 

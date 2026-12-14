@@ -1,6 +1,3 @@
-
-
-
 extern char str_dquote[];
 
 char* strtok(char*, char*);

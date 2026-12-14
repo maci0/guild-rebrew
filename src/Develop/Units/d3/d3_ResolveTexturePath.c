@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 extern int d3_TextureRootDir;

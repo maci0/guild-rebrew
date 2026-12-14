@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00438a80 */
 /* ADDRESS: GOLDDE 0x00431c60 */
 char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit)

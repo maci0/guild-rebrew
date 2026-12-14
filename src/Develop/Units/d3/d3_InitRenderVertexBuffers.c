@@ -1,5 +1,3 @@
-
-
 void d3_CreateRenderVertexBuffers(int);
 
 /* ADDRESS: GOLDDE 0x004164c0 */

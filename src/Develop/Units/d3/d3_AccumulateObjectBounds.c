@@ -1,5 +1,3 @@
-
-
 typedef float* (* D3_ACCUM_BOUNDS_FN)(char*, char*, char*);
 
 #include "Develop/Units/d3/d3_camera.h"

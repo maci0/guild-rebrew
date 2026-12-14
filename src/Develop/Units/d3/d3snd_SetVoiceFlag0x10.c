@@ -1,4 +1,3 @@
-
 /* d3snd_SetVoiceFlag0x10 -- if(b) a[5] |= 0x10; else a[5] &= ~0x10. */
 
 /* ADDRESS: GOLDTL 0x004225e0 */

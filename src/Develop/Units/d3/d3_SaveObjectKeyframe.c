@@ -1,5 +1,3 @@
-
-
 /* SIZE 0x38 */
 #include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct Rec {

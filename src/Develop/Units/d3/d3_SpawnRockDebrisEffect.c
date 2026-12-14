@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 

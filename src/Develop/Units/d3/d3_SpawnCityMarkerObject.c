@@ -1,5 +1,3 @@
-
-
 typedef struct
 {
 #if defined(REBREW_GOLD)

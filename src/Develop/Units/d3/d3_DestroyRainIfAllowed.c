@@ -1,4 +1,3 @@
-
 /* d3_DestroyRainIfAllowed -- if(![0x6f0d8c]){ d3_DestroyRain([0x6f0dbc]); [0x6f0dbc]=0; }. */
 
 int d3_DestroyRain(int);

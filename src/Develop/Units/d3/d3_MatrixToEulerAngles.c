@@ -1,6 +1,3 @@
-
-
-
 #include <math.h>
 
 /* ADDRESS: GOLDDE 0x004475b0 */

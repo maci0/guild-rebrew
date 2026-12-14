@@ -1,6 +1,3 @@
-
-
-
 double sqrt(double);
 #pragma intrinsic(sqrt)
 void d3_TransformPoint(int, int, float*);

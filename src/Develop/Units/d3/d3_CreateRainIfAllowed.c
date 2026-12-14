@@ -1,4 +1,3 @@
-
 /* d3_CreateRainIfAllowed -- if(![0x6f0d8c]) *(0x6f0dbc)=d3_CreateRain(arg). */
 
 int d3_CreateRain(int);

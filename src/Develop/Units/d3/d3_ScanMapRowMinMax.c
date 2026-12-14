@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x14 */
 typedef struct {
 	int w;

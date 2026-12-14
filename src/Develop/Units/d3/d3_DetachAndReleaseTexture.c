@@ -1,5 +1,3 @@
-
-
 #if defined(REBREW_GOLD)
 /* SIZE 0x80 */
 typedef struct Tex {

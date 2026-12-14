@@ -1,5 +1,3 @@
-
-
 char d3_CalculateObjectMemorySize(int, int, int*);
 
 char d3_AccumulateObjectMemorySize(int object, int* state)

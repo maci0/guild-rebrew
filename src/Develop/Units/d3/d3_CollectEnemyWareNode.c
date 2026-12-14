@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d3_CollectedNodes[];
 extern char str_WARE_[];

@@ -1,5 +1,3 @@
-
-
 void d3_TransformPoint(char*, char*, char*);
 int d3_CreateSceneModelObject(int, char*, char*, int);
 #if defined(REBREW_GOLD)

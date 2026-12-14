@@ -1,5 +1,3 @@
-
-
 extern char d3_Universes[];
 
 /* ADDRESS: GOLDDE 0x00411900 */

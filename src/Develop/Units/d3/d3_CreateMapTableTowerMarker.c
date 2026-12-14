@@ -1,5 +1,3 @@
-
-
 /* SIZE 0x10 */
 #include "Develop/Units/d3/d3_object_view_tl.h"
 struct vec4 {
