@@ -3062,7 +3062,10 @@ section = ".data"
 name = "cm_LastCrimeId"
 note = "Gold command handler 0x4c8e70 increments this dword and uses the new ID. ls_LoadSavegame names the same Gold operand cm_LastCrimeId."
 updated_by = "data"
-updated_at = "2026-12-08T03:39:52+00:00"
+updated_at = "2026-12-14T16:43:46+00:00"
+storage_kind = "object"
+type = "int"
+size = 4
 
 ["GOLD.0x006f1b9c"]
 file = "src/Develop/DieGildeAddOn/game/gm_GetCityStatsSummary.c"
@@ -7370,10 +7373,11 @@ name = "cut_ActiveCutscene"
 kind = "GLOBAL"
 type = "int *"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-13T23:47:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T16:45:09+00:00"
 size = 4
 moved_from = "src/Develop/DieGildeAddOn/command/cm_scoped_tu_merged.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00772f40".verification]
 status = "DISPLACED"
@@ -7428,8 +7432,9 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-14T16:45:09+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x00773d38".verification]
 status = "DISPLACED"
@@ -24408,8 +24413,9 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_ResetCityStats.c"
 note = "Type conflict canonicalized: majority .c declaration 'Cell_99ef80[9][8]' (3 of 4 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T16:00:34+00:00"
+updated_at = "2026-12-14T16:45:09+00:00"
 size = 1536
+storage_kind = "object"
 
 ["GOLDTL.0x0099ef80".verification]
 status = "DISPLACED"
@@ -24499,8 +24505,9 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (16 of 18 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-14T16:45:09+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x00773d78".verification]
 status = "DISPLACED"
@@ -27977,15 +27984,14 @@ built_va = "0x633444"
 placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:32+00:00"
 ["GOLD.0x006f2640"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "int[6]"
 name = "d2_TutorialSampleBanks"
 size = 24
 section = ".data"
 note = "GOLD twin of TL g_7749f8: int[6] array 24 bytes, GOLD loop 0x6f2640 to 0x6f2658 in GOLD twin of TL 0x580c20, no source definition, owner unknown"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T16:43:46+00:00"
 
 ["GOLD.0x006f2640".verification]
 status = "EXACT"
@@ -29111,10 +29117,10 @@ type = "char *"
 name = "gm_MarketEntity"
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T16:43:46+00:00"
 size = 4
-status = "EXACT"
+storage_kind = "object"
 
 ["GOLD.0x006f1bc8".verification]
 status = "EXACT"
@@ -31117,9 +31123,9 @@ name = "cut_ActiveCutscene"
 type = "int *"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:32+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T16:43:46+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006f0d90".verification]
 status = "EXACT"
@@ -31916,6 +31922,9 @@ name = "d2_TutorialSampleBanks"
 size = 24
 type = "int[6]"
 section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-12-14T16:45:09+00:00"
 
 ["GOLDTL.0x006a8428"]
 kind = "GLOBAL"
@@ -33836,7 +33845,8 @@ type = "char *"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T16:46:00+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fb2bec"]
 kind = "GLOBAL"
@@ -34347,7 +34357,8 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T16:46:00+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x006354b4"]
 kind = "GLOBAL"
@@ -34362,7 +34373,8 @@ type = "int *"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T16:46:00+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00f5d300"]
 kind = "GLOBAL"
@@ -34851,7 +34863,8 @@ type = "CRIME_GRID_CELL[9][8]"
 section = ".data"
 size = 1536
 updated_by = "data"
-updated_at = "2026-12-08T16:00:25+00:00"
+updated_at = "2026-12-14T16:46:00+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00947680"]
 kind = "GLOBAL"
@@ -35412,6 +35425,9 @@ name = "d2_TutorialSampleBanks"
 size = 24
 type = "int[6]"
 section = ".data"
+storage_kind = "object"
+updated_by = "data"
+updated_at = "2026-12-14T16:46:00+00:00"
 
 ["GOLDDE.0x0145a25c"]
 kind = "GLOBAL"
@@ -44567,7 +44583,8 @@ name = "snd_MarketAmbientVoice"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-14T16:45:09+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x014a56e0"]
 type = "char *"
@@ -56074,9 +56091,9 @@ type = "void *"
 name = "snd_MarketAmbientVoice"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T16:43:46+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006f0b80".verification]
 status = "EXACT"
@@ -64687,7 +64704,8 @@ name = "snd_MarketAmbientVoice"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-14T16:46:00+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0144a640"]
 type = "char *"
@@ -78896,9 +78914,9 @@ type = "char[4]"
 name = "d3_QuadtreeLinkPool"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T16:43:46+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00633db4".verification]
 status = "EXACT"
@@ -83950,9 +83968,9 @@ type = "CRIME_GRID_CELL[9][8]"
 name = "gm_CrimeGrid"
 size = 1536
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T16:43:46+00:00"
+storage_kind = "object"
 
 ["GOLD.0x0091ae60".verification]
 status = "EXACT"
@@ -94868,7 +94886,8 @@ name = "d3_QuadtreeLinkPool"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T16:45:09+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b89b0"]
 type = "int"
@@ -107081,7 +107100,8 @@ name = "d3_QuadtreeLinkPool"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T16:46:00+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00661cd0"]
 type = "int"
