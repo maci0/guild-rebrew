@@ -1,19 +1,19 @@
-extern char evt_CurrentScript[];
+extern char* evt_CurrentScript;
 
 /* SIZE 0xd5 */
 typedef struct {
 	char pad[0xd4];
 	unsigned char b0 : 5;
 	unsigned char b5 : 1;
-} S4105a0;
+} EMITTER_INIT_FILL;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040f3a0 */
-int SetEmitterInitFill(S4105a0** a1, char* fill)
+int SetEmitterInitFill(EMITTER_INIT_FILL** a1, char* fill)
 {
-	S4105a0* emitter;
+	EMITTER_INIT_FILL* emitter;
 
 	emitter = *a1;
 	if (m_is_tracked(emitter) == 0) {

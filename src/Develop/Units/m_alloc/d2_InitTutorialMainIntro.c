@@ -1,5 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
-extern int d2_TutorialSampleBanks[];
+extern int d2_TutorialSampleBanks[6];
 
 int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int);
