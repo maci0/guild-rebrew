@@ -1,6 +1,7 @@
 #include <string.h>
 #pragma intrinsic(memset)
 #pragma optimize("y", off)
+#include "Develop/Units/dd_vesa/dd_vesa.h"
 
 /* ADDRESS: GOLD 0x00418ce0 */
 void dd_BuildGlyphIndexTable(unsigned char* table)

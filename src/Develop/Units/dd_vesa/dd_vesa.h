@@ -3,6 +3,7 @@
 
 #ifndef REBREW_SERVER
 void dd_BeginLines(void);
+void dd_BuildGlyphIndexTable(unsigned char* table);
 void* dd_LockPrimarySurface(void* surface);
 void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
 int __stdcall dd_CollectSupportedDisplayModes(int obj, int key);

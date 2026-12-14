@@ -4,7 +4,6 @@
 #include <stdio.h>
 char* ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-void ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLD 0x004c9c10 */
 /* ADDRESS: GOLDTL 0x004ca7c0 */
