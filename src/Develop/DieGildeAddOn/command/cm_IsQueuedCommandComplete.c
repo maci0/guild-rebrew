@@ -47,7 +47,7 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 extern int cm_LastRequCount;
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
-int sprintf(char*, const char*, ...);
+#include <stdio.h>
 void main_ExitToFrameHandler(int);
 
 #if defined(REBREW_GOLD)

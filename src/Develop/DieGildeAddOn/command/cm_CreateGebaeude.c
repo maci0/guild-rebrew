@@ -7,7 +7,6 @@ typedef struct {
 	int d[12];
 } CM_GEB_BUILDING_INIT;
 
-int cm_ResolveSpecialEntityId(char*, int);
 char* gm_AllocGebaeude(unsigned char, int);
 
 /* ADDRESS: GOLD 0x004c6b20 */
