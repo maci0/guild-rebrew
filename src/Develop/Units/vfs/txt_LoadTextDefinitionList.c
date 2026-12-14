@@ -8,6 +8,9 @@ extern char str_line_comment[3];
 extern char str_hash_include[9];
 extern char str_empty[];
 extern char * txt_TextBuffer;
+extern int txt_EntryCount;
+extern char txt_TextSourceDir[];
+extern int hst_CommandlineErrorFlag;
 
 int txt_LoadTextPointerTable(const char*);
 
@@ -24,13 +27,13 @@ int txt_LoadTextDefinitionList(const char* path)
     int i;
 
     count = 0;
-    *(int*) 0x6333b8 = 0;
+    txt_EntryCount = 0;
     slash = strrchr(path, '\\');
     if (slash != 0) {
-        memcpy((void*) 0xfe7d40, path, slash - path + 1);
-        ((char*) 0xfe7d40)[slash - path + 1] = 0;
+        memcpy((void*) txt_TextSourceDir, path, slash - path + 1);
+        txt_TextSourceDir[slash - path + 1] = 0;
     } else {
-        *(char*) 0xfe7d40 = str_empty[0];
+        txt_TextSourceDir[0] = str_empty[0];
     }
     stream = fopen(path, str_rt);
     if (stream == 0) {
@@ -74,6 +77,6 @@ int txt_LoadTextDefinitionList(const char* path)
         if (!txt_LoadTextPointerTable(files[i]))
             return 0;
     }
-    *(int*) 0xfe7c20 = 1;
+    hst_CommandlineErrorFlag = 1;
     return 1;
 }

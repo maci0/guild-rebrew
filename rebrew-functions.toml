@@ -8407,12 +8407,13 @@ measured_at = "2026-12-12T00:56:26+00:00"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T00:45:46+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteByte.c"
+updated_at = "2026-12-14T06:29:55+00:00"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteByte"
 kind = "FUNCTION"
 name = "vfs_WriteByte"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_WriteByte.c"
 
 ["GOLD.0x004011f0".verification]
 source_hash = "aff43029019fa6524068148cf33a6d2ff3aaf5c3920ecd5a3b8052b7dd4c9051"
@@ -8627,12 +8628,13 @@ measured_at = "2026-12-12T00:56:26+00:00"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteDword.c"
+updated_at = "2026-12-14T06:35:40+00:00"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteDword"
 kind = "FUNCTION"
 name = "vfs_WriteDword"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_WriteDword.c"
 
 ["GOLD.0x00401320".verification]
 source_hash = "13b026e9980dadd932fe2be06562c029e1dfc40709abe7fd008c65a045b486eb"
@@ -144951,12 +144953,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteByte.c"
+updated_at = "2026-12-14T06:29:55+00:00"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteByte"
 kind = "FUNCTION"
 name = "vfs_WriteByte"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_WriteByte.c"
 
 ["GOLDTL.0x00401210".verification]
 source_hash = "aff43029019fa6524068148cf33a6d2ff3aaf5c3920ecd5a3b8052b7dd4c9051"
@@ -145017,12 +145020,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteInt32.c"
+updated_at = "2026-12-14T06:34:00+00:00"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteInt32"
 kind = "FUNCTION"
 name = "vfs_WriteInt32"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_WriteInt32.c"
 
 ["GOLDTL.0x00401260".verification]
 source_hash = "d4233840e82e8d0d2cf9f77b6beea21e0f66deaba830a3f7020aebadb1645feb"
@@ -146427,12 +146431,13 @@ updated_by = "verify"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteInt.c"
+updated_at = "2026-12-14T06:31:36+00:00"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteInt"
 kind = "FUNCTION"
 name = "vfs_WriteInt"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_WriteInt.c"
 
 ["GOLDTL.0x00401360".verification]
 source_hash = "d30557336d26196e8010f9862f3071208b86cc65536b2b057c5367ee41e6af5e"
@@ -799549,14 +799554,15 @@ symbol = "_d3_InitializeSceneLevel"
 kind = "FUNCTION"
 ["GOLD.0x004ba620"]
 size = 524
-updated_by = "test"
-updated_at = "2026-12-13T12:32:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.gm_DamageRandomBuilding.c"
+updated_by = "rehome"
+updated_at = "2026-12-14T07:04:22+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_DamageRandomBuilding.c"
 name = "gm_DamageRandomBuilding"
 symbol = "_gm_DamageRandomBuilding"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 99.444444
+moved_from = "src/Develop/DieGildeAddOn/game/GOLD.gm_DamageRandomBuilding.c"
 
 ["GOLD.0x004ba620".verification]
 source_hash = "4cf3c399ae58044b7dfa1baed5b88882c7c9ff4020b91ff2acf85ec37260afbf"
@@ -1089028,15 +1089034,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:35+00:00"
 ["GOLDDE.0x004011f0"]
-file = "src/Develop/Units/vfs/vfs_WriteByte.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_WriteByte"
 kind = "FUNCTION"
 symbol = "_vfs_WriteByte"
 size = 23
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-14T06:29:55+00:00"
+moved_from = "src/Develop/Units/vfs/vfs_WriteByte.c"
 
 ["GOLDDE.0x004011f0".verification]
 source_hash = "aff43029019fa6524068148cf33a6d2ff3aaf5c3920ecd5a3b8052b7dd4c9051"
@@ -1089124,15 +1089131,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDE.0x00401320"]
-file = "src/Develop/Units/vfs/vfs_WriteInt.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_WriteInt"
 kind = "FUNCTION"
 symbol = "_vfs_WriteInt"
 size = 23
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-14T06:31:36+00:00"
+moved_from = "src/Develop/Units/vfs/vfs_WriteInt.c"
 
 ["GOLDDE.0x00401320".verification]
 source_hash = "d30557336d26196e8010f9862f3071208b86cc65536b2b057c5367ee41e6af5e"

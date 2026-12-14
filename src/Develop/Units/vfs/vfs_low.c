@@ -36,6 +36,7 @@ void vfs_WriteDword(int, int);
 #else
 #define stream_write vfs_WriteInt32
 #endif
+void vfs_WriteByte(int, int);
 void vfs_WriteInt(int, int);
 void vfs_fseek(void* f, int off, int whence);
 void* m_alloc(int size, const char* tag);
@@ -156,7 +157,6 @@ int vfs_ReadDword(void* a, void* b)
 	return vfs_ReadData(b, 4, 1, a);
 }
 
-/* GOLD writes one byte (vfs_WriteByte.c); GOLDTL reads a dword. */
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004011f0 */
 int vfs_ReadDwordTL(void* a, void* x)
@@ -165,12 +165,26 @@ int vfs_ReadDwordTL(void* a, void* x)
 }
 #endif
 
+/* ADDRESS: GOLD 0x004011f0 */
+/* ADDRESS: GOLDTL 0x00401210 */
+/* ADDRESS: GOLDDE 0x004011f0 */
+void vfs_WriteByte(int a, int b)
+{
+	vfs_fwrite(&b, 1, 1, a);
+}
+
 /* ADDRESS: GOLDDE 0x00401210 */
 /* ADDRESS: GOLD 0x00401210 */
 /* ADDRESS: GOLDTL 0x00401230 */
 void vfs_WriteCString(int stream, char* text)
 {
 	vfs_fwrite(text, strlen(text) + 1, 1, stream);
+}
+
+/* ADDRESS: GOLDTL 0x00401260 */
+void vfs_WriteInt32(int a, int b)
+{
+	vfs_fwrite(&b, 4, 1, a);
 }
 
 /* ADDRESS: GOLDDE 0x00401240 */
@@ -213,6 +227,19 @@ void vfs_WriteVec4(int stream, int* values)
 	stream_write(stream, values[1]);
 	stream_write(stream, values[2]);
 	stream_write(stream, values[3]);
+}
+
+/* ADDRESS: GOLD 0x00401320 */
+void vfs_WriteDword(int a, int b)
+{
+	vfs_fwrite(&b, 4, 1, a);
+}
+
+/* ADDRESS: GOLDDE 0x00401320 */
+/* ADDRESS: GOLDTL 0x00401360 */
+void vfs_WriteInt(int a, int b)
+{
+	vfs_fwrite(&b, 4, 1, a);
 }
 
 /* ADDRESS: GOLDDE 0x00401340 */

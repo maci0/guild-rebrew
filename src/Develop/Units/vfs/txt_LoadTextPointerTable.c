@@ -11,7 +11,6 @@ int vfs_fseek(char* stream, int offset, int origin);
 int CloseVfsStream(void* stream);
 extern struct VFS_DIR* vfs_RootDir;
 extern char txt_TextRecords[][0x50];
-extern int g_6333b8;
 extern char* txt_TextEntries[];
 
 typedef struct TEXT_BANK_ENTRY {
@@ -24,7 +23,7 @@ typedef struct TEXT_BANK_ENTRY {
 
 /* Gold txt_loadTextFile (GOLDTL 0x42d880): loads one text table set into the
  * next free 0x74-byte name slot at 0x1431fc0. The VFS root 0x6333fc and the
- * highest id 0x6333b8 have no Gold data rows yet (DATA TODO). */
+ * highest id (txt_EntryCount, 0x6333b8) has no Gold data row yet (DATA TODO). */
 /* ADDRESS: GOLD 0x0042e530 */
 unsigned int txt_LoadTextPointerTable(char* name)
 {
@@ -74,8 +73,8 @@ unsigned int txt_LoadTextPointerTable(char* name)
 	for (i = 0; i < n; i++) {
 		txt_TextEntries[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i] = ((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text + ofs[i];
 	}
-	if (((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count > g_6333b8 + 1)
-		g_6333b8 = ((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count + 1;
+	if (((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count > txt_EntryCount + 1)
+		txt_EntryCount = ((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].count + 1;
 	CloseVfsStream(f);
 	m_FreeTracked(ofs);
 	return 1;
