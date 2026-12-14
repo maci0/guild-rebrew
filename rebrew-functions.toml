@@ -15792,12 +15792,13 @@ updated_by = "test"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:10:29+00:00"
-file = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
+updated_at = "2026-12-15T00:01:13+00:00"
+file = "src/Develop/Units/m_alloc/d3_TriggerEmitter.c"
 symbol = "_evt_SetEmitterInitFill"
 kind = "FUNCTION"
 name = "evt_SetEmitterInitFill"
 similarity = 96.551724
+moved_from = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
 
 ["GOLD.0x0040f690".verification]
 source_hash = "19f775cff827fe6be7358fe1d650cc6fc23e4d1f1a1e845f86e651fe1dec18dd"
@@ -15891,12 +15892,13 @@ measured_at = "2026-12-12T00:56:26+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/Units/m_alloc/evt_SetEmitterTriggerOnce.c"
+updated_at = "2026-12-15T00:01:13+00:00"
+file = "src/Develop/Units/m_alloc/d3_TriggerEmitter.c"
 symbol = "_evt_SetEmitterTriggerOnce"
 kind = "FUNCTION"
 name = "evt_SetEmitterTriggerOnce"
 similarity = 96.428571
+moved_from = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
 
 ["GOLD.0x0040f800".verification]
 source_hash = "b7d4a04182aa9a9c20b78bddc072acc575512a731edd2f5f9b14a1161b7ee6b1"
@@ -15924,12 +15926,13 @@ measured_at = "2026-12-12T00:56:26+00:00"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:10:36+00:00"
+updated_at = "2026-12-15T00:01:13+00:00"
 file = "src/Develop/Units/m_alloc/d3_TriggerEmitter.c"
 symbol = "_d3_TriggerEmitter"
 kind = "FUNCTION"
 name = "d3_TriggerEmitter"
 similarity = 95.833333
+moved_from = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
 
 ["GOLD.0x0040f8a0".verification]
 source_hash = "3fca18e2575166807f0f6c91dd90588ef78e031e466282cf58841aa1842d8256"
@@ -135047,12 +135050,13 @@ kind = "FUNCTION"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/m_alloc/hp_RemoveProdEntry.c"
+updated_at = "2026-12-14T23:58:20+00:00"
+file = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
 symbol = "_hp_RemoveProdEntry"
 kind = "FUNCTION"
 name = "hp_RemoveProdEntry"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/hp_RemoveProdEntry.c"
 
 ["GOLD.0x005a8810".verification]
 source_hash = "99dab99f38539903f64c0222a10b65cf40353839ee5809bfc9788fa045fdf728"
@@ -287216,12 +287220,13 @@ measured_at = "2026-12-12T00:55:29+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/m_alloc/hp_RemoveProdEntry.c"
+updated_at = "2026-12-14T23:58:20+00:00"
+file = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
 symbol = "_hp_RemoveProdEntry"
 kind = "FUNCTION"
 name = "hp_RemoveProdEntry"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/hp_RemoveProdEntry.c"
 
 ["GOLDTL.0x005b1c90".verification]
 source_hash = "99dab99f38539903f64c0222a10b65cf40353839ee5809bfc9788fa045fdf728"
@@ -287315,12 +287320,13 @@ measured_at = "2026-12-12T00:55:29+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/m_alloc/hp_GetProdSellPriceFactor.c"
+updated_at = "2026-12-14T23:58:59+00:00"
+file = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
 symbol = "_hp_GetProdSellPriceFactor"
 kind = "FUNCTION"
 name = "hp_GetProdSellPriceFactor"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/hp_GetProdSellPriceFactor.c"
 
 ["GOLDTL.0x005b1eb0".verification]
 source_hash = "9dc4106f218a4e7267a8ab042764de9ea45d83edc685aa5c928fb00287416964"
@@ -1084431,15 +1084437,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDE.0x005968b0"]
-file = "src/Develop/Units/m_alloc/hp_GetProdSellPriceFactor.c"
+file = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
 name = "hp_GetProdSellPriceFactor"
 kind = "FUNCTION"
 symbol = "_hp_GetProdSellPriceFactor"
 size = 31
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-14T23:58:59+00:00"
+moved_from = "src/Develop/Units/m_alloc/hp_GetProdSellPriceFactor.c"
 
 ["GOLDDE.0x005968b0".verification]
 source_hash = "9dc4106f218a4e7267a8ab042764de9ea45d83edc685aa5c928fb00287416964"
@@ -1084495,15 +1084502,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
 ["GOLDDE.0x00596690"]
-file = "src/Develop/Units/m_alloc/hp_RemoveProdEntry.c"
+file = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
 name = "hp_RemoveProdEntry"
 kind = "FUNCTION"
 symbol = "_hp_RemoveProdEntry"
 size = 75
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-14T23:58:20+00:00"
+moved_from = "src/Develop/Units/m_alloc/hp_RemoveProdEntry.c"
 
 ["GOLDDE.0x00596690".verification]
 source_hash = "99dab99f38539903f64c0222a10b65cf40353839ee5809bfc9788fa045fdf728"

@@ -1028,15 +1028,16 @@ input_hash = "fa97ed34ff7795a2e896e021468a3c75fa896933393b3a8d7146fdae93be405a"
 definition_hash = "43e6486b90e68b5ea2e0eea456a0668b3c090507b8c836885559261e615a4bd6"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x005f2b7c"]
-file = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
+file = "src/Develop/Units/m_alloc/d3_TriggerEmitter.c"
 name = "str_SetEmitterInitFill_invalid"
 kind = "GLOBAL"
 type = "char[38]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T12:23:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-15T00:01:17+00:00"
 storage_kind = "literal"
 size = 38
+moved_from = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
 
 ["GOLD.0x005f2b7c".verification]
 status = "DISPLACED"
@@ -1065,8 +1066,9 @@ name = "str_TriggerEmitter_invalid_handle"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:31:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-15T00:01:17+00:00"
+moved_from = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
 
 ["GOLD.0x005f2c78".verification]
 status = "DISPLACED"

@@ -1,5 +1,10 @@
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+extern float flt_1_0;
+int hp_FindProdSetting(int);
 
 
 /* ADDRESS: GOLD 0x005a8600 */
@@ -18,6 +23,34 @@ HP_PROD_ENTRY* hp_FindProdSettingNode(int key)
 	}
 	return 0;
 }
+
+/* ADDRESS: GOLD 0x005a8810 */
+/* ADDRESS: GOLDTL 0x005b1c90 */
+/* ADDRESS: GOLDDE 0x00596690 */
+int hp_RemoveProdEntry(int id)
+{
+	HP_PROD_ENTRY* prev;
+	HP_PROD_ENTRY* node;
+
+	prev = 0;
+	for (node = hp_ProdEntryList; node != 0; node = node->next) {
+		if (node->id == id) {
+			break;
+		}
+		prev = node;
+	}
+	if (node == 0) {
+		return -1;
+	}
+	if (prev != 0) {
+		prev->next = node->next;
+	} else {
+		hp_ProdEntryList = node->next;
+	}
+	m_FreeTracked(node);
+	return 0;
+}
+
 
 void hp_UpdateProdSetting(int a, char* o);
 
@@ -70,3 +103,17 @@ int hp_PickWeightedProdItem(char* p)
 	}
 	return res;
 }
+
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x005b1eb0 */
+/* ADDRESS: GOLDDE 0x005968b0 */
+float hp_GetProdSellPriceFactor(BUILDING_RECORD* a)
+{
+	int p;
+	p = hp_FindProdSetting(a->entity_id.s32);
+	if (p != 0) {
+		return *(float*) (p + 0x38);
+	}
+	return flt_1_0;
+}
+#endif
