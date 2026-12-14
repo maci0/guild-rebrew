@@ -50,7 +50,6 @@ extern char* g_6ed92c;
 extern void* g_6ed930;
 extern void* g_6ed994;
 extern void* g_6ed998;
-int fclose(void* file);
 #endif
 
 /* ADDRESS: GOLDTL 0x00465850 */
