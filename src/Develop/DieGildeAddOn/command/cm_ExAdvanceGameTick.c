@@ -13,6 +13,8 @@ extern LightState ai_MeisterDebugState;
 
 int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
+/* ADDRESS: GOLD 0x004c88a0 */
+/* ADDRESS: GOLDTL 0x004c9440 */
 /* ADDRESS: GOLDDE 0x004b6c20 */
 int cm_ExAdvanceGameTick(char* x, char* out)
 {

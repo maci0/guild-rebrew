@@ -1,5 +1,7 @@
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
 
+/* ADDRESS: GOLD 0x004c9d80 */
+/* ADDRESS: GOLDTL 0x004ca930 */
 /* ADDRESS: GOLDDE 0x004b8110 */
 int cm_ExSpawnBuildingCharacter(char* params, char* out)
 {

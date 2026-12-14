@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
+/* ADDRESS: GOLD 0x004c54a0 */
+/* ADDRESS: GOLDTL 0x004c5f60 */
 /* ADDRESS: GOLDDE 0x004b3820 */
 void cm_SendSetGebBesitzer(int gebId, int eigentuemerId, int besitzerId)
 {

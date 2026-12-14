@@ -2,6 +2,8 @@
 OBJECT_INSTANCE* gm_FindRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+/* ADDRESS: GOLD 0x004cd2f0 */
+/* ADDRESS: GOLDTL 0x004cde70 */
 /* ADDRESS: GOLDDE 0x004bb650 */
 int cm_ExClearObjektResources(char* packet, char* reply)
 {

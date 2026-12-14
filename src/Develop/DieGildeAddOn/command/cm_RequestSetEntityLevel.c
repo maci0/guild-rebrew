@@ -1,5 +1,7 @@
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c59b0 */
+/* ADDRESS: GOLDTL 0x004c6470 */
 /* ADDRESS: GOLDDE 0x004b3d30 */
 void cm_RequestSetEntityLevel(int entityId, char level)
 {

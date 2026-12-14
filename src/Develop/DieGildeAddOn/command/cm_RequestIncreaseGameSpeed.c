@@ -2,6 +2,8 @@
 
 void cm_RequestSysMessage(char kind, char* data);
 
+/* ADDRESS: GOLD 0x004c3f20 */
+/* ADDRESS: GOLDTL 0x004c4890 */
 /* ADDRESS: GOLDDE 0x004b22a0 */
 void cm_RequestIncreaseGameSpeed(void)
 {

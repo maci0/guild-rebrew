@@ -2,6 +2,8 @@
 void cm_PollCommandQueue(void);
 int cm_ExecCommand(void);
 
+/* ADDRESS: GOLD 0x0052fe30 */
+/* ADDRESS: GOLDTL 0x00535960 */
 /* ADDRESS: GOLDDE 0x0051e1c0 */
 void cm_StepCommandQueue(void)
 {

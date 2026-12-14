@@ -7,6 +7,8 @@ int cm_RequestSysMessage(int, char*);
 void d2_ShowStatusBanner(char*);
 void main_RunFrameLoop(int, int);
 
+/* ADDRESS: GOLD 0x0052fd20 */
+/* ADDRESS: GOLDTL 0x00535850 */
 /* ADDRESS: GOLDDE 0x0051e0b0 */
 void cm_SaveGameAndWait(int flags, char* name)
 {

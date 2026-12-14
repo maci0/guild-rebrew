@@ -4,6 +4,8 @@
 
 unsigned char* gm_LookupEntityRecordById(int h);
 
+/* ADDRESS: GOLD 0x004ccc20 */
+/* ADDRESS: GOLDTL 0x004cd7a0 */
 /* ADDRESS: GOLDDE 0x004baf80 */
 int cm_ExModifyEntityLevel(CM_MODIFY_ENTITY_LEVEL_CMD* o, char* out)
 {

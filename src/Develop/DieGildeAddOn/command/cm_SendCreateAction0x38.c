@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+/* ADDRESS: GOLD 0x004c5260 */
+/* ADDRESS: GOLDTL 0x004c5d20 */
 /* ADDRESS: GOLDDE 0x004b35e0 */
 void cm_SendCreateAction0x38(int actor_id, int target_id)
 {
