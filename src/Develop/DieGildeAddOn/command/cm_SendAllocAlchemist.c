@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-int cm_EnqueueClientPacket(void*);
 
 typedef struct CM_ALLOC_ALCHEMIST_BODY {
 	int payload[9];

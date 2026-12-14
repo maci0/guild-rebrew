@@ -3,8 +3,6 @@
 
 #include <string.h>
 
-int cm_EnqueueClientPacket(void* buf);
-
 /* ADDRESS: GOLDTL 0x004c6e20 */
 /* ADDRESS: GOLDDE 0x004b4620 */
 void cm_SendSetObjektRoute(char* record, char* head)
