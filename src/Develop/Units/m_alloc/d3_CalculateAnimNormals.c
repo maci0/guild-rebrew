@@ -101,9 +101,9 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 				}
 			}
 			d3_NormalizeVector(sum);
-			sum[0] = sum[0] + flt_1_0;
-			sum[1] = sum[1] + flt_1_0;
-			sum[2] = sum[2] + flt_1_0;
+			sum[0] = sum[0] + 1.0f;
+			sum[1] = sum[1] + 1.0f;
+			sum[2] = sum[2] + 1.0f;
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (sum[0] * dbl_127_5);
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (sum[1] * dbl_127_5);
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (sum[2] * dbl_127_5);

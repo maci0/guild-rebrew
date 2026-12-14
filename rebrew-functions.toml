@@ -649216,7 +649216,6 @@ kind = "FUNCTION"
 updated_by = "rehome"
 updated_at = "2026-12-13T08:25:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "Scheduling: native loads worker+0x170 to ecx and worker+4 to edx before test ecx; candidate stores worker+4 first. 188B, 4-insn swap. Duplicating store breaks tail regs (residence load eax vs edx)."
 similarity = 96.428571
 
 ["GOLDTL.0x004c6090".verification]
@@ -684971,10 +684970,10 @@ file = "src/Develop/Units/m_alloc/d2_GrabBit8.c"
 symbol = "_d2_GrabBit8"
 name = "d2_GrabBit8"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-14T18:40:02+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "76B diffs remain: all relocation operands plus one 3-store rotation at packing-loop tail (+0x424): native stores ecx->[esp+0x18], edi->[esp+0x14], ebx->[esp+0x10]; candidate rotates edi,ebx,ecx. Statement permutations and decl swaps do not move MSVC6 scheduler."
 similarity = 95.252225
 
 ["GOLDTL.0x00478400".verification]
@@ -690046,10 +690045,10 @@ file = "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c"
 symbol = "_d3_EnumerateDisplayAdapters"
 name = "d3_EnumerateDisplayAdapters"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-14T18:40:31+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Full body reconstructed from the native disassembly (adapter enumeration, mode table build, duplicate and format filtering, depth-stencil selection, qsort, adapter pruning). Candidate compiles to 1438 bytes against 1359 (+79) and remains SIZE_MISMATCH: residual delta is MSVC 6 codegen class. Adapter index lands in EBX instead of EBP, the mode-table base is reloaded twice per duplicate comparison where the reference CSEs one load into ECX, vtable call arguments get extra materialization temporaries, and callee-saved pushes are deferred to first use instead of the prologue. Evidence: .scratch/gold-p/ (asm.json, diff_final.json, v1.c)."
+blocker = "1364B vs native 1359B (+5): 0x50 depth branch restructured to native CHECKFORMAT>=0 && CHECKDSMATCH>=0 form (jge); residual is MSVC6 codegen inserting extra jmp (+0x419) after memmove blocks and register swap in removal block (+0x421). Full body reconstructed; see docs/provenance.md."
 blocker_delta = 79
 similarity = 91.136079
 
@@ -694422,10 +694421,10 @@ file = "src/Develop/Units/m_alloc/d3_CalculateAnimNormals.c"
 symbol = "_d3_CalculateAnimNormals"
 name = "d3_CalculateAnimNormals"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T07:39:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-14T18:39:20+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "102B diffs remain: pmin/pmax updates use integer mov in candidate vs native fld/fstp (6 sites, +0x2cb..+0x337); bbox copy loads encode [esi+eax] natively vs [eax+esi] (6 sites, +0x506..+0x54c). Literal 1.0f form fixed (+0x3c7 fadd [0x6628a0]). No C89 form found that fld/fstps the min/max assign without breaking compares."
 similarity = 95.096322
 
 ["GOLDTL.0x00434ba0".verification]
