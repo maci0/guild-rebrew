@@ -1,12 +1,9 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 
 #include <string.h>
-
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma intrinsic(memcpy, memset)
-
 
 /* ADDRESS: GOLD 0x004c49a0 */
 /* ADDRESS: GOLDTL 0x004c5360 */
@@ -17,5 +14,5 @@ void cm_RequestChangeAttribute(void)
 
 	buf[0] = cmdt_CHANGE_ATTRIBUTE;
 	memcpy(buf + 0x10, &cm_AttributePacketData, sizeof(cm_AttributePacketData));
-	cm_EnqueueClientPacket((struct pkt99*)buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

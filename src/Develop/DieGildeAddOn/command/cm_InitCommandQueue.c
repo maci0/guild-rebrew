@@ -13,16 +13,20 @@ void cm_InitCommandQueue(void)
 
 	for (i = 0; i < 0x2000; i++) {
 		cm_CommandQueuePool[i].type = 0;
-		if (i == 0)
+		if (i == 0) {
 			cm_CommandQueuePool[0].prev = 0;
-		else
+		}
+		else {
 			cm_CommandQueuePool[i].prev = &cm_CommandQueuePool[i - 1];
-		if (i < 0x1fff)
+		}
+		if (i < 0x1fff) {
 			cm_CommandQueuePool[i].next = &cm_CommandQueuePool[i + 1];
-		else
+		}
+		else {
 			cm_CommandQueuePool[i].next = 0;
+		}
 	}
-	cm_CommandQueueFreeHead = (char*)cm_CommandQueuePool;
+	cm_CommandQueueFreeHead = (char*) cm_CommandQueuePool;
 	cm_CommandQueueHead = 0;
 	cm_RecvCommandSlot.type = 0;
 	cm_CommandTick = 0;

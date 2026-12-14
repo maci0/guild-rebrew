@@ -1,6 +1,6 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/client_types.h"
 
 /* ADDRESS: GOLD 0x004c3b50 */
 /* ADDRESS: GOLDTL 0x004c44c0 */

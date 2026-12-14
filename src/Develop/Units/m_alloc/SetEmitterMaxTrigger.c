@@ -10,7 +10,11 @@ int SetEmitterMaxTrigger(char** a, int* c)
 
 	e = *a;
 	if (!m_is_tracked(e)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_SetEmitterMaxTrigger_invalid_handle);
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			str_SetEmitterMaxTrigger_invalid_handle
+		);
 		return 0;
 	}
 	*(float*) (e + 0xb4) = *c;
