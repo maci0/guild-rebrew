@@ -18,4 +18,3 @@ void cm_ChkGraveyardTransfer(char* a, char* b)
 		b[0] = 1;
 	}
 }
-
