@@ -1,8 +1,9 @@
-extern volatile int gm_GameTicks;
-extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
+#include <stdio.h>
 
-int sprintf(char*, const char*, ...);
-int cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
+extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
 
 /* ADDRESS: GOLDDE 0x004b32d0 */
 int cm_RequestSendCutInfo(int a1, int a2)
@@ -13,5 +14,5 @@ int cm_RequestSendCutInfo(int a1, int a2)
 	*(int*) (buf + 0x10) = a1;
 	*(int*) (buf + 0x14) = a2;
 	sprintf(buf + 0x9c, str_cm_RequestSendCutInfo_PlayerId_Time, a1, gm_GameTicks);
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }

@@ -1,6 +1,5 @@
-int cm_ResolveSpecialEntityId(char*, int);
-int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
-
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity.h"
 
 /* ADDRESS: GOLD 0x004c81d0 */
 /* ADDRESS: GOLDTL 0x004c8d70 */
@@ -12,7 +11,7 @@ int cm_ClientExChangeFloat(char* m, char* out)
 	void* st;
 	char* p;
 
-	*(int*) (m + 0x10) = cm_ResolveSpecialEntityId(m, *(int*) (m + 0x10));
+	*(int*) (m + 0x10) = cm_ResolveSpecialEntityId((int) m, *(int*) (m + 0x10));
 	if (gm_ResolveEntityById(&dyn, &ex, &st, *(int*) (m + 0x10)) == 0)
 		return 1;
 	p = st;

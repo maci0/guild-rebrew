@@ -1,7 +1,5 @@
 #include "Develop/Units/vfs/vfs.h"
-extern int snd_MarketAmbientVoice;
-extern char* gm_MarketEntity;
-extern char str_Athmo_Marktplatz_Mono_4Bit[];
+#include "Develop/Units/sound/sound.h"
 
 int sb_PrepareVoice(int, char*);
 int d3snd_AttachSoundSource(int, int, int, float);

@@ -1,7 +1,7 @@
 /* Gold and GoldTL bodies differ; each edition compiles its own. */
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/vfs/vfs.h"
 #if defined(REBREW_GOLD)
-int vfs_ReadDword(void* stream, void* dst);
 int vfs_fseek(char* f, int off, int whence);
 #include "Develop/Units/Error/error_message.h"
 int vfs_ReadData(void* buf, int size, int count, void* stream);

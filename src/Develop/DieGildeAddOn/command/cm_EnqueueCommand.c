@@ -1,13 +1,13 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #ifndef REBREW_SERVERDE
 #include "Develop/Units/net/net.h"
 #endif
 
 char* cm_CommandQueueFreeHead;
 char* cm_CommandQueueHead;
-int ahm_GetCommandPayloadSize(unsigned char* packet);
 
 /* ADDRESS: GOLD 0x004c4080 */
 /* ADDRESS: GOLDTL 0x004c49f0 */

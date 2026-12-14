@@ -6,7 +6,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
-extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
 
 /* ADDRESS: GOLDDE 0x004b7450 */

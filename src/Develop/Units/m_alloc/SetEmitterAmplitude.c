@@ -1,6 +1,5 @@
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(char* g, int h, const char* msg);
 
 #if defined(REBREW_GOLD)
 #define EMITTER_AMPLITUDE_OFFSET 0x40

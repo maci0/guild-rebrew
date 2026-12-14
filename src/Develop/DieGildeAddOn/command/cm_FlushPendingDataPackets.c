@@ -9,12 +9,11 @@ typedef struct PKT99_PAYLOAD {
 } PKT99_PAYLOAD;
 /* SIZE 0x80 */
 
-extern int nt_ConnectionClosed;
 extern int cm_StagedRawPacketLen;
-extern unsigned char cm_RawPacketPayloadBuf[0x400];
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
-
-int ahm_GetCommandPayloadSize(unsigned char*);
+#include "Develop/Units/net/net.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDTL 0x004c4090 */
 /* ADDRESS: GOLDDE 0x004b1aa0 */

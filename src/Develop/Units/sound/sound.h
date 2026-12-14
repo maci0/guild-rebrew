@@ -2,6 +2,9 @@
 #define SOUND_H
 
 #ifndef REBREW_SERVER
+extern int snd_MarketAmbientVoice;
+extern char* gm_MarketEntity;
+extern char str_Athmo_Marktplatz_Mono_4Bit[];
 void snd_PlayMarketAmbient(void);
 void snd_StopMarketAmbient(void);
 #endif

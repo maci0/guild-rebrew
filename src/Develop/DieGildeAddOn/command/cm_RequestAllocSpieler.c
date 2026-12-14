@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-int cm_EnqueueClientPacket(char*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b29d0 */
 int cm_RequestAllocSpieler(char type, int motherId, int fatherId, short parentId, int locationId, char statA, char statB, char flags)
@@ -15,5 +15,5 @@ int cm_RequestAllocSpieler(char type, int motherId, int fatherId, short parentId
 	buf[0x23] = statA;
 	buf[0x24] = statB;
 	buf[0x25] = flags;
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }
