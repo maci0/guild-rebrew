@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct TRACKED_VOICE_NODE TRACKED_VOICE_NODE;
 struct TRACKED_VOICE_NODE {
-	int* f0;
+	char** f0;
 	int f4;
 	int f8;
 	TRACKED_VOICE_NODE* next;
@@ -25,7 +25,7 @@ void d3snd_StopTrackedVoices(void)
 	}
 	while ((*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead) != 0) {
 		next = (*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead)->next;
-		d3snd_SetVoiceFlag0x10((*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead)->f0, 0);
+		d3snd_SetVoiceFlag0x10((int*) (*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead)->f0, 0);
 		m_FreeTracked((*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead));
 		(*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead) = next;
 	}

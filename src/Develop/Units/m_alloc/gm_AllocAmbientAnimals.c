@@ -12,6 +12,6 @@ void gm_AllocAmbientAnimals(void)
 
 	p = m_alloc(0x2480, "anm:animals");
 	gm_AmbientAnimals = p;
-	*&gm_ActiveAmbientAnimalCount = 0;
+	gm_ActiveAmbientAnimalCount = 0;
 	((AMBIENT_ANIMAL_SLOT*) p)->objekt = 0;
 }

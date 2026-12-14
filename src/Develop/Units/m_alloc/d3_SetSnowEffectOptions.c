@@ -91,9 +91,9 @@ void d3_SetSnowEffectOptions(Snow* r, int n, ...)
 					k -= r->count;
 					remaining = k;
 					do {
-						d->x = ((float) rand() * 3.0518509447574615e-05f - flt_0_5) * 2.0f;
-						d->y = ((float) rand() * 3.0518509447574615e-05f - flt_0_5) * 2.0f;
-						d->z = ((float) rand() * 3.0518509447574615e-05f - flt_0_5) * 2.0f;
+						d->x = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
+						d->y = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
+						d->z = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
 						d->speed = (float) rand() * flt_inv_65534 + flt_0_75;
 						d->drift_a = (float) rand() * flt_0_01_over_32767 + flt_0_025;
 						d->drift_b = (float) rand() * flt_0_01_over_32767 + flt_0_025;

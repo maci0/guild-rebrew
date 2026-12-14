@@ -10,7 +10,7 @@ struct RT_POINT_NODE {
 };
 /* SIZE 0x40 */
 
-extern char str_rt_point[];
+extern char str_rt_point[9];
 
 RT_POINT_NODE* m_alloc(int, char*);
 

@@ -2,9 +2,9 @@
 
 #include "Develop/Units/d3/d3sm_map_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char str_d3_sm_Create[];
-extern char str_d3_sm_CreateHeight[];
-extern char str_d3_sm_CreateEntries[];
+extern char str_d3_sm_Create[13];
+extern char str_d3_sm_CreateHeight[19];
+extern char str_d3_sm_CreateEntries[20];
 
 void d3sm_Rebuild(char*, int);
 

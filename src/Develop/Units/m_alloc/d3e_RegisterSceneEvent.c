@@ -7,7 +7,7 @@ typedef struct Event {
 	char name[0x80];
 } Event;
 
-extern char str_d3e_RegisterSceneEvent_eventtable[];
+extern char str_d3e_RegisterSceneEvent_eventtable[35];
 
 
 /* ADDRESS: GOLDDE 0x00434410 */

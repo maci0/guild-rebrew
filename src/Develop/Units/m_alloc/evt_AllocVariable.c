@@ -3,7 +3,7 @@
 
 #pragma intrinsic(memset)
 
-extern char str_evt_var[];
+extern char str_evt_var[8];
 
 /* ADDRESS: GOLDTL 0x00427740 */
 /* ADDRESS: GOLD 0x00428eb0 */

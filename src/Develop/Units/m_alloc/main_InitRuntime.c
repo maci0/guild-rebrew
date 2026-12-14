@@ -3,7 +3,7 @@
 typedef void* HWND;
 
 extern HWND main_GameWindow;
-extern char main_GfxPath[];
+extern char main_GfxPath[260];
 
 
 /* sprintf declared by <stdio.h> above */

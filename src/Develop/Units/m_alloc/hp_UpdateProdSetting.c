@@ -11,7 +11,7 @@ typedef struct {
 } Owner;
 /* SIZE 0x44 */
 
-unsigned char* hp_LookupProdEntry(int);
+unsigned char* hp_LookupProdEntry(char*);
 
 /* ADDRESS: GOLDDE 0x00596380 */
 void hp_UpdateProdSetting(int building, Owner* setting)
@@ -28,7 +28,7 @@ void hp_UpdateProdSetting(int building, Owner* setting)
 	int step;
 	int j;
 
-	prod_entry = hp_LookupProdEntry(building);
+	prod_entry = hp_LookupProdEntry((char*) building);
 	if (prod_entry == 0) {
 		return;
 	}
