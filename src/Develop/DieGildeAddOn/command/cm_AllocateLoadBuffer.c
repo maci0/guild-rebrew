@@ -1,7 +1,11 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#if defined(REBREW_SERVERDE)
+#define CM_LOAD_TAG "cm_LoadBuf"
+#else
 char str_cm_LoadBuf[] = "cm_LoadBuf";
 #define CM_LOAD_TAG str_cm_LoadBuf
+#endif
 char* cm_LoadBuf;
 unsigned int cm_LoadBufSize;
 unsigned int cm_LoadBufOffset;
