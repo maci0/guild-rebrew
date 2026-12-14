@@ -194,7 +194,7 @@ common:
 			}
 		}
 	}
-	if (ai_MeisterDebugState == rec->home_building.s32) {
+	if (rec->home_building.s32 == ai_MeisterDebugState) {
 		ai_MeisterHelperCount = match;
 		if (rec->f_1c0 != -1) {
 			ai_MeisterAssignedEntityId = gm_SearchTable67(rec->f_1c0);

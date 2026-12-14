@@ -45,6 +45,9 @@ int d2_ShowMissionForEntity(int a0);
 int cm_RequestMoveCredits(int a0, int a1, char a2, int a3);
 void cm_SetGameSpeedSetting(int a0);
 
+extern int d2_LoadingScreenFormId;
+extern char d2_MenuPlayerSetup[];
+
 /* ADDRESS: GOLDTL 0x005145a0 */
 /* ADDRESS: GOLDDE 0x004ff040 */
 int ls_StartNetworkGame(char* path)
@@ -82,7 +85,7 @@ int ls_StartNetworkGame(char* path)
 	if (ls_WaitAndLoadNetSave() == 0) {
 		return 2;
 	}
-	GetModuleFileNameA(*(void**) 0x7e1f80, file, 0x104);
+	GetModuleFileNameA(*(void**) main_AppInstance, file, 0x104);
 	p = strrchr(file, '\\');
 	*(int*) p = *(int*) "\\game.INI";
 	*(int*) (p + 4) = *(int*) ((char*) "\\game.INI" + 4);
@@ -92,13 +95,13 @@ int ls_StartNetworkGame(char* path)
 	session = d3_FindFreeSceneContext();
 	d3_SelectSceneContext(session, 0);
 	d3_LoadScene("scenes/*network.ed3", 0, 0);
-	d2_SetFormVisibility(*(int*) 0x7e1d40, 0);
+	d2_SetFormVisibility(d2_LoadingScreenFormId, 0);
 	d2_SuppressOverlay = 1;
 	d3_ClearSceneState();
 	d3_SelectSceneContext(engine, 0);
-	d2_SetFormVisibility(*(int*) 0x7e1d40, 1);
-	WritePrivateProfileStringA("Network", "Name", (char*) 0x7e23ea, file);
-	WritePrivateProfileStringA("Network", "Familienname", (char*) 0x7e240a, file);
+	d2_SetFormVisibility(d2_LoadingScreenFormId, 1);
+	WritePrivateProfileStringA("Network", "Name", d2_MenuPlayerSetup + 0x0a, file);
+	WritePrivateProfileStringA("Network", "Familienname", d2_MenuPlayerSetup + 0x2a, file);
 	d2_ClearSurface(*&d2_ScreenSurface);
 	d2_SetBackdropResource(((unsigned short) gm_RandomMod(2) != 1) ? 0x791 : 0x78e);
 	d2_RenderAndPresentFrame();
@@ -109,13 +112,13 @@ int ls_StartNetworkGame(char* path)
 	session = cm_SendAllocClientSpieler(
 		0xffff,
 		0xffff,
-		*(unsigned char*) 0x7e23e2,
-		*(unsigned char*) 0x7e23e3,
-		*(int*) 0x7e23e4 + 0x59a,
-		*(unsigned char*) 0x7e23e8,
-		*(unsigned char*) 0x7e23e9,
-		(char*) 0x7e23ea,
-		(char*) 0x7e240a
+		*(unsigned char*) (d2_MenuPlayerSetup + 2),
+		*(unsigned char*) (d2_MenuPlayerSetup + 3),
+		*(int*) (d2_MenuPlayerSetup + 4) + 0x59a,
+		*(unsigned char*) (d2_MenuPlayerSetup + 8),
+		*(unsigned char*) (d2_MenuPlayerSetup + 9),
+		d2_MenuPlayerSetup + 0x0a,
+		d2_MenuPlayerSetup + 0x2a
 	);
 	while (session == -1) {
 		main_PumpWindowMessages();
@@ -123,13 +126,13 @@ int ls_StartNetworkGame(char* path)
 		session = cm_SendAllocClientSpieler(
 			0xffff,
 			0xffff,
-			*(unsigned char*) 0x7e23e2,
-			*(unsigned char*) 0x7e23e3,
-			*(int*) 0x7e23e4 + 0x59a,
-			*(unsigned char*) 0x7e23e8,
-			*(unsigned char*) 0x7e23e9,
-			(char*) 0x7e23ea,
-			(char*) 0x7e240a
+			*(unsigned char*) (d2_MenuPlayerSetup + 2),
+			*(unsigned char*) (d2_MenuPlayerSetup + 3),
+			*(int*) (d2_MenuPlayerSetup + 4) + 0x59a,
+			*(unsigned char*) (d2_MenuPlayerSetup + 8),
+			*(unsigned char*) (d2_MenuPlayerSetup + 9),
+			d2_MenuPlayerSetup + 0x0a,
+			d2_MenuPlayerSetup + 0x2a
 		);
 	}
 	while (cm_GetCommandStatus(session) == 0) {
@@ -141,7 +144,7 @@ int ls_StartNetworkGame(char* path)
 		*(unsigned char*) &gm_SelectedMissionIndex = 0xff;
 		msg[0] = -1;
 		stamp = timeGetTime();
-		*(int*) 0x7e1f60 = stamp;
+		gm_RandomSeed = stamp;
 		msg[1] = stamp;
 		cm_RequestSysMessage(9, (char*) msg);
 	}
@@ -151,11 +154,11 @@ int ls_StartNetworkGame(char* path)
 	}
 	if (*(unsigned char*) &gm_SelectedMissionIndex != 0xff) {
 		if (*(unsigned char*) &gm_SelectedMissionIndex != 5) {
-			*(int*) 0x7e1f60 = timeGetTime();
+			gm_RandomSeed = timeGetTime();
 		}
 		gm_AllocRandomMissionJob(*(int*) (handle + 4), *&gm_SelectedMissionIndex, 1);
 	}
-	if (*(int*) 0x7747fc != 0) {
+	if (main_PostInitMenuFlag != 0) {
 		cm_RequestMoveCredits(
 			*(int*) (handle + 4),
 			-1,

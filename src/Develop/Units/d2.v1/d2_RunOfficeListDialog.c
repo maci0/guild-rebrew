@@ -172,11 +172,11 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 					else if (f < flt_350_0) {
 						*(int*) (q + 0x28) = 0x6d1;
 					}
-					else if (f < flt_650_0) {
-						*(int*) (q + 0x28) = 0x6d0;
+					else if (f >= flt_650_0) {
+						*(int*) (q + 0x28) = 0x6cf;
 					}
 					else {
-						*(int*) (q + 0x28) = 0x6cf;
+						*(int*) (q + 0x28) = 0x6d0;
 					}
 				}
 			}

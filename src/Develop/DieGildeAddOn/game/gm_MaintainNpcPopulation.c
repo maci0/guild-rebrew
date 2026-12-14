@@ -89,7 +89,10 @@ void gm_MaintainNpcPopulation(void)
 			}
 		}
 		if (e[2] == 8 && !((int (*)(short)) gm_CheckEntityAgeLimit)(*(short*) e)) {
-			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
+			{
+				int owner_id = *(int*) (e + 0x60);
+				p = gm_LookupEntityRecordById(owner_id);
+			}
 			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
 			if ((p && p->entity_state.u8 != fifteen) || (q && q->entity_state.u8 != fifteen)) {
 				goto cont3;

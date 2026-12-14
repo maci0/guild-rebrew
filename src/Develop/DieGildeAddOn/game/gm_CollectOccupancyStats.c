@@ -131,10 +131,10 @@ void gm_CollectOccupancyStats(float* out)
 		}
 		rec += 0x21c;
 	} while ((int) rec < 0x85a20c);
-	sum_d = 0;
+	sum_b = 0;
 	sum_a = 0;
 	slot0_e = 0;
-	sum_b = 0;
+	sum_d = 0;
 	slot1_e = 0;
 	rec = (char*) lpGebaeudeINST;
 	for (n = 0x100; n != 0; n--) {

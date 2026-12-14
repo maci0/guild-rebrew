@@ -48,8 +48,13 @@ void cut_DestroyActiveCharacter(int a);
 void cut_CleanupCutscene(void);
 void cut_UnloadSampleBank(int a);
 
+extern char str_dummy_RP_02i[14];
+extern char str_VERSTEIGERUNG_INTRO_s_00[27];
+extern char str_VERSTEIGERUNG_INTRO_s[24];
 #if defined(REBREW_GOLD)
 #define AUCTION_ADDR(tl, gold, de) (gold)
+#elif defined(REBREW_GOLDDE)
+#define AUCTION_ADDR(tl, gold, de) (de)
 #else
 #define AUCTION_ADDR(tl, gold, de) (tl)
 #endif
@@ -176,7 +181,7 @@ void cut_RunAuction(int* arg)
 		strcpy(*(char**) ((char*) auctioneer + 0x34), "Auktionator");
 	}
 	for (i = 0; i < *(unsigned char*) (((char*) arg) + 0x30); i++) {
-		sprintf(temp, (char*) AUCTION_ADDR(0x68d428, 0x60e7a8, 0x637a58), i);
+		sprintf(temp, str_dummy_RP_02i, i);
 		npc2 = d3_FindSceneObject(0, 0x100, 0, temp);
 		if (npc2 != 0) {
 			d3_TransformPoint((int) npc2, (int) npc2 + 0x4c, bid);
@@ -212,9 +217,9 @@ void cut_RunAuction(int* arg)
 	}
 	escBehavior = (int) evt_StartGfxScript("cutscenes\\auktion\\behavior_auktionator.esc", (int) str_empty);
 	cand = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc", (int) str_empty);
-	sprintf(temp, (char*) AUCTION_ADDR(0x68d3b8, 0x60e738, 0x6379e8), label);
+	sprintf(temp, str_VERSTEIGERUNG_INTRO_s_00, label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
-	sprintf(temp, (char*) AUCTION_ADDR(0x68d3a0, 0x60e720, 0x6379d0), name);
+	sprintf(temp, str_VERSTEIGERUNG_INTRO_s, name);
 	d3snd_QueueSoundIfAllowed(result, bank_intro, temp, cut_RandMod(3), 500);
 	dlg = (int) d2_LoadForm(0, 0, "cutscenes\\pacht_main");
 	if (cut_SkipMode != 0) {

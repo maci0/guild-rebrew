@@ -85,8 +85,8 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	d3_NormalizeVector(v);
 
 	f = v[0] * 30.0f;
-	d1 = v[1] * 30.0f;
 	z = v[2] * 30.0f;
+	d1 = v[1] * 30.0f;
 	v[0] = o->f_10.f32;
 	v[1] = o->f_14.f32;
 	v[2] = o->f_18.f32;

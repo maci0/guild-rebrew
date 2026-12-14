@@ -143,8 +143,8 @@ int gm_UpdateDisasterState()
 	st[7] = nextPhase;
 	if (nextPhase == 1) {
 		ev[4] = 'Y';
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
