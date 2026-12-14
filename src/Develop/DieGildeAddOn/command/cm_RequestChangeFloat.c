@@ -12,5 +12,5 @@ void cm_RequestChangeFloat(int entity_id, int offset, int delta)
 	*(int*) (buf + 0x10) = entity_id;
 	*(int*) (buf + 0x14) = offset;
 	*(int*) (buf + 0x18) = delta;
-	cm_EnqueueClientPacket((struct pkt99*) buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
