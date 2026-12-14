@@ -1,8 +1,3 @@
-extern void* d3_LightSortList;
-extern int d3_LightSortCount;
-extern int d3_MaxLightListCount;
-extern void* d3_ActiveLights;
-extern int d3_LightBufferResetSlot;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
