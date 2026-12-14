@@ -379,8 +379,8 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 	char* best;
 	char* list[0x10];
 	QUERY_LIMIT selected;
-	float p1[4];
-	float p2[3];
+	float p2[4];
+	float p1[3];
 	float bestd;
 	float d;
 	int n;

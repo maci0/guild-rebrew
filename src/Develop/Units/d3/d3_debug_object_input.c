@@ -46,9 +46,9 @@ int d3_SelectDebugLightAxis(int a1)
 /* ADDRESS: GOLDTL 0x00449630 */
 int d3_HandleDebugObjectInput(void)
 {
-	int h;
-	unsigned int ht;
 	unsigned int w;
+	unsigned int ht;
+	int h;
 	float p44[4];
 	float p34[3];
 	float p28[3];
@@ -146,11 +146,10 @@ int d3_HandleDebugObjectInput(void)
 			f04 = (float) dx / (float) w;
 			d3_DebugObjLastMouseY = my;
 			d3_DebugObjLastMouseX = mx;
-			s = (float) ht;
-			a18[0] = (float) dy / s;
-			r = ((float) fabs((float) dx) + 1.0f) * 30.0f / (float) w;
+			a18[0] = (float) dy / (float) ht;
+			r = ((float) fabs(dx) + 1.0f) * 30.0f / (float) w;
 			r = (3.0f < r ? 3.0f : r) * f04 * 256.0f;
-			f04 = ((float) fabs((float) dy) + 1.0f) * 30.0f / s;
+			f04 = ((float) fabs(dy) + 1.0f) * 30.0f / (float) ht;
 			f04 = (3.0f < f04 ? 3.0f : f04) * a18[0] * -256.0f;
 		}
 	}
@@ -162,20 +161,20 @@ check:
 		goto out;
 	}
 transform:
-	if (h == d3_MegaCamera) {
-		if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
-			p28[1] = f14;
-			p28[0] = f10;
-			goto both;
-		}
-		p28[2] = f14;
-		if (io_ShiftKeyDown != 0 || g_14cf71d != 0) {
-			p34[2] = f04;
-			goto call;
-		}
+	if (h != d3_MegaCamera) {
+		goto nonmega;
+	}
+	if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
+		p28[1] = f14;
+		p28[0] = f10;
 		goto both;
 	}
-	goto nonmega;
+	p28[2] = f14;
+	if (io_ShiftKeyDown != 0 || g_14cf71d != 0) {
+		p34[2] = f04;
+		goto call;
+	}
+	goto both;
 call:
 	ok = d3_StepObjectBasisTransform(h, p34, p28, handle, p44, a18);
 	dirty = (ok & 1);
