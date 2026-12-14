@@ -1,10 +1,9 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma intrinsic(memcpy, memset)
-
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLD 0x004c6060 */
 /* ADDRESS: GOLDTL 0x004c6be0 */
@@ -16,5 +15,5 @@ void cm_RequestAllocWarEvent(BUILDING_RECORD* entity, char* src)
 	buf[0] = cmdt_ALLOC_WAR_EVENT;
 	*(int*) (buf + 0x14) = entity->entity_id.s32;
 	memcpy(buf + 0x18, src, 0x1c);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

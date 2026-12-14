@@ -6,8 +6,6 @@
 extern RGB_COLOR shp_KeyColor;
 #define SHP_KEY_RGB shp_KeyColor
 extern char shp_ActivePalette[];
-extern unsigned int shp_KeyColorRedMask;
-extern unsigned char shp_KeyColorBlue[3];
 extern char str_d2_shp_GrabBit8_ShapeHeader[29];
 extern char str_shp_t_ShapeHeader[18];
 #define SHP_PALETTE shp_ActivePalette

@@ -1,5 +1,5 @@
-extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
+extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLD 0x0040f250 */

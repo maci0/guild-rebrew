@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLD 0x004c47b0 */
 /* ADDRESS: GOLDTL 0x004c5120 */
@@ -10,5 +10,5 @@ void cm_RequestFreeEntity(unsigned short entityId)
 
 	buf[0] = cmdt_FREE;
 	*(unsigned short*) (buf + 0x10) = entityId;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

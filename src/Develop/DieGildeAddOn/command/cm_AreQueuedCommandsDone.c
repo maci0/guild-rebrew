@@ -1,7 +1,5 @@
 #include "Develop/client_types.h"
-
-extern unsigned int cm_CommandSyncStart;
-extern unsigned int cm_CommandSyncEnd;
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 /* ADDRESS: GOLD 0x004c3b50 */

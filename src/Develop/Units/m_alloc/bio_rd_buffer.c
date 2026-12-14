@@ -1,5 +1,5 @@
 int vfs_ReadDwordTL(void* stream, void* dst);
-void* m_alloc(int, void*);
+extern void* m_alloc(unsigned int size, const char* tag);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x004013b0 */
