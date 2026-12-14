@@ -12,9 +12,16 @@ int cm_ExWalkToDummyAction(void* params, char* out)
 
 	sprintf(buf, str_sp_fmt_i, *(int*) ((char*) params + 0x10));
 	handle = ch_FindCharacterByName(buf);
-	if (handle == 0)
+	if (handle == 0) {
 		return 0;
-	ch_CreateAction(handle, 0x2d, *(int*) ((char*) params + 0x14), *(int*) ((char*) params + 0x18), *(int*) ((char*) params + 0x1c));
+	}
+	ch_CreateAction(
+		handle,
+		0x2d,
+		*(int*) ((char*) params + 0x14),
+		*(int*) ((char*) params + 0x18),
+		*(int*) ((char*) params + 0x1c)
+	);
 	if (out != 0) {
 		out[0] = 2;
 		out[1] = 0;

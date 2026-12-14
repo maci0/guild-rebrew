@@ -12,18 +12,19 @@ void cm_RecycleCommandQueueNode(char* node)
 	CLIENT_QUEUED_PACKET* prev;
 	CLIENT_QUEUED_PACKET* next;
 
-	pkt = (CLIENT_QUEUED_PACKET*)node;
+	pkt = (CLIENT_QUEUED_PACKET*) node;
 	prev = pkt->prev;
 	if (prev != 0) {
 		prev->next = pkt->next;
-	} else {
-		cm_CommandQueueHead = (char*)pkt->next;
+	}
+	else {
+		cm_CommandQueueHead = (char*) pkt->next;
 	}
 	next = pkt->next;
 	if (next != 0) {
 		next->prev = pkt->prev;
 	}
 	pkt->prev = 0;
-	pkt->next = (CLIENT_QUEUED_PACKET*)cm_CommandQueueFreeHead;
+	pkt->next = (CLIENT_QUEUED_PACKET*) cm_CommandQueueFreeHead;
 	cm_CommandQueueFreeHead = node;
 }

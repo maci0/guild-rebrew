@@ -976,8 +976,10 @@ void PrepareFloorWater(char* e)
 			if (*(unsigned char*) (v5 + 0x60) != 0) {
 				v6 = (v5 + 0x34);
 				if (*(int*) v6 == 0) {
-					*(int*) v6 = (int
-					) m_alloc(((D3_FLOOR_GOLD*) e)->f_4.s32 * ((D3_FLOOR_GOLD*) e)->f_4.s32 / 2 * 20, str_d3_fl_Water_strips);
+					*(int*) v6 = (int) m_alloc(
+						((D3_FLOOR_GOLD*) e)->f_4.s32 * ((D3_FLOOR_GOLD*) e)->f_4.s32 / 2 * 20,
+						str_d3_fl_Water_strips
+					);
 				}
 				v8 = 0;
 				v11 = 0;

@@ -1,5 +1,5 @@
-#include <stdlib.h>
 #include <stdarg.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* SIZE 0x28 */
@@ -70,7 +70,7 @@ void d3_SetRainEffectOptions(Rain* r, int n, ...)
 			}
 			else {
 				if (va_arg(args, int) >= r->cap) {
-					k = *((int*)args - 1) + 100;
+					k = *((int*) args - 1) + 100;
 					buf = m_alloc(k * sizeof(Drop), str_d3t_RainDropList);
 					if (buf == 0) {
 						va_end(args);
@@ -95,11 +95,11 @@ void d3_SetRainEffectOptions(Rain* r, int n, ...)
 					}
 				}
 				if (t == 0) {
-					r->count = *((int*)args - 1);
+					r->count = *((int*) args - 1);
 				}
 				else {
 					r->f08 = r->count;
-					r->f0c = *((int*)args - 1);
+					r->f0c = *((int*) args - 1);
 					r->f30 = r->f2c;
 					r->f34 = va_arg(args, int) + r->f2c;
 				}

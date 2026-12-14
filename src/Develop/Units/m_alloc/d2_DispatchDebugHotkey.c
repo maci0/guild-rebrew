@@ -141,11 +141,13 @@ void d2_DispatchDebugHotkey(void)
 			return;
 		}
 		for (n = gm_LocalPlayerSlot + 1; n < 0xff; n++) {
-			if (*(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 9) == 1 && *(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 2) != 0x0a &&
+			if (*(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 9) == 1 &&
+				*(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 2) != 0x0a &&
 				*(int*) (gm_EntitySlotTable + n * 0x21c + 0x5c) == -1) {
 				*(char*) (gm_EntitySlotTable + n * 0x21c + 2) = 8;
 				*(int*) (gm_EntitySlotTable + n * 0x21c + 0x5c) = *(int*) (gm_EntitySlotTable + slot_off + 4);
-				*(unsigned short*) (gm_EntitySlotTable + n * 0x21c + 0x50) = *(unsigned short*) (gm_EntitySlotTable + slot_off + 0x50);
+				*(unsigned short*) (gm_EntitySlotTable + n * 0x21c + 0x50) =
+					*(unsigned short*) (gm_EntitySlotTable + slot_off + 0x50);
 				*(int*) (gm_EntitySlotTable + slot_off + 0x5c) = *(int*) (gm_EntitySlotTable + n * 0x21c + 4);
 				*(unsigned char*) (gm_EntitySlotTable + slot_off + 8) = 0;
 				return;

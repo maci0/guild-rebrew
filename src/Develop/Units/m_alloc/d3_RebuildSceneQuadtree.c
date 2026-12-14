@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 void d3_TraverseSceneObjects(int, int, int, void (*)(void));
 void d3_MarkSceneObjectForQuadtree(void);
 void d3_FreeQuadtreeNode(int);
