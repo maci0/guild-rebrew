@@ -17786,9 +17786,9 @@ kind = "GLOBAL"
 type = "void(*)(void)"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034610".verification]
 status = "EXACT"
@@ -17806,9 +17806,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034614".verification]
 status = "EXACT"
@@ -17826,9 +17826,9 @@ kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034618".verification]
 status = "EXACT"
@@ -17846,9 +17846,9 @@ kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003461c".verification]
 status = "EXACT"
@@ -17977,9 +17977,9 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034624".verification]
 status = "EXACT"
@@ -17997,9 +17997,9 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034628".verification]
 status = "EXACT"
@@ -18017,9 +18017,9 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003462c".verification]
 status = "EXACT"
@@ -18037,9 +18037,9 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034630".verification]
 status = "EXACT"
@@ -18057,9 +18057,9 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034634".verification]
 status = "EXACT"
@@ -18077,9 +18077,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034638".verification]
 status = "EXACT"
@@ -18097,9 +18097,9 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003463c".verification]
 status = "EXACT"
@@ -18117,9 +18117,9 @@ kind = "DATA"
 type = "void*"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034640".verification]
 status = "EXACT"
@@ -18204,9 +18204,9 @@ kind = "GLOBAL"
 type = "void*"
 size = 4
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034670".verification]
 status = "EXACT"
@@ -18315,9 +18315,9 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034678".verification]
 status = "EXACT"
@@ -18335,10 +18335,10 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-status = "EXACT"
 note = "connection counter"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003467c".verification]
 status = "EXACT"
@@ -18356,9 +18356,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10034680".verification]
 status = "EXACT"
@@ -18399,9 +18399,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035408".verification]
 status = "EXACT"
@@ -18419,9 +18419,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003540c".verification]
 status = "EXACT"
@@ -18462,9 +18462,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003542c".verification]
 status = "EXACT"
@@ -18482,9 +18482,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035430".verification]
 status = "EXACT"
@@ -18502,9 +18502,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035434".verification]
 status = "EXACT"
@@ -18545,9 +18545,9 @@ kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035439".verification]
 status = "EXACT"
@@ -18611,9 +18611,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003543c".verification]
 status = "EXACT"
@@ -18631,9 +18631,9 @@ kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035440".verification]
 status = "EXACT"
@@ -18651,9 +18651,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035444".verification]
 status = "EXACT"
@@ -18671,10 +18671,10 @@ kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
 note = "byte, not int: reference reads/writes it with mov dl,[0x10035448] and mov [0x10035448],dl (0x1001700f/0x10017130)"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035448".verification]
 status = "EXACT"
@@ -18692,9 +18692,9 @@ kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035449".verification]
 status = "EXACT"
@@ -18758,9 +18758,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003544c".verification]
 status = "EXACT"
@@ -18778,9 +18778,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035450".verification]
 status = "EXACT"
@@ -18798,9 +18798,9 @@ kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035454".verification]
 status = "EXACT"
@@ -18887,9 +18887,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035458".verification]
 status = "EXACT"
@@ -18907,9 +18907,9 @@ kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003545c".verification]
 status = "EXACT"
@@ -18927,9 +18927,9 @@ kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003545d".verification]
 status = "EXACT"
@@ -18947,9 +18947,9 @@ kind = "GLOBAL"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003545e".verification]
 status = "EXACT"
@@ -19013,9 +19013,9 @@ kind = "GLOBAL"
 type = "unsigned char*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035464".verification]
 status = "EXACT"
@@ -19033,9 +19033,9 @@ kind = "GLOBAL"
 type = "unsigned short*"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035468".verification]
 status = "EXACT"
@@ -19053,9 +19053,9 @@ kind = "GLOBAL"
 type = "unsigned short*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003546c".verification]
 status = "EXACT"
@@ -19073,9 +19073,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035470".verification]
 status = "EXACT"
@@ -19093,9 +19093,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035474".verification]
 status = "EXACT"
@@ -19113,9 +19113,9 @@ kind = "GLOBAL"
 type = "int[8]"
 size = 32
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035478".verification]
 status = "EXACT"
@@ -19894,9 +19894,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-04T01:53:13+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035880".verification]
 status = "EXACT"
@@ -19914,9 +19914,9 @@ kind = "GLOBAL"
 type = "unsigned short"
 size = 2
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035884".verification]
 status = "EXACT"
@@ -19980,9 +19980,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10035888".verification]
 status = "EXACT"
@@ -20000,9 +20000,9 @@ kind = "GLOBAL"
 type = "short"
 size = 2
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1003588c".verification]
 status = "EXACT"
@@ -20648,9 +20648,9 @@ kind = "DATA"
 type = "char*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x100a8c30".verification]
 status = "EXACT"
@@ -20668,9 +20668,9 @@ kind = "DATA"
 type = "unsigned short*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x100a8c34".verification]
 status = "EXACT"
@@ -20688,9 +20688,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x100a8c38".verification]
 status = "EXACT"
@@ -20869,9 +20869,9 @@ kind = "GLOBAL"
 type = "char[589824]"
 size = 589824
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x100a9820".verification]
 status = "EXACT"
@@ -20889,9 +20889,9 @@ kind = "GLOBAL"
 type = "int[25]"
 size = 100
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x10139820".verification]
 status = "EXACT"
@@ -20954,9 +20954,9 @@ kind = "GLOBAL"
 type = "int[20488]"
 size = 81952
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101398a0".verification]
 status = "EXACT"
@@ -20974,9 +20974,9 @@ kind = "DATA"
 type = "unsigned char*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1014d8c0".verification]
 status = "EXACT"
@@ -21017,9 +21017,9 @@ kind = "GLOBAL"
 type = "char[589824]"
 size = 589824
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1014d8e0".verification]
 status = "EXACT"
@@ -21037,9 +21037,9 @@ kind = "GLOBAL"
 type = "int[732]"
 size = 2928
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101dd8e0".verification]
 status = "EXACT"
@@ -21057,9 +21057,9 @@ kind = "DATA"
 type = "char*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de450".verification]
 status = "EXACT"
@@ -21077,10 +21077,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "auxiliary entity count (loadsave)"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de454".verification]
 status = "EXACT"
@@ -21262,9 +21262,9 @@ type = "BK_BOX *"
 size = 4
 section = ".bss"
 note = "auxiliary entity buffer (realloc'd)"
-updated_by = "verify"
-updated_at = "2026-12-05T15:36:52+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de55c".verification]
 status = "EXACT"
@@ -21282,9 +21282,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de560".verification]
 status = "EXACT"
@@ -21325,9 +21325,9 @@ kind = "GLOBAL"
 type = "unsigned char[24]"
 size = 24
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de580".verification]
 status = "EXACT"
@@ -21368,9 +21368,9 @@ kind = "GLOBAL"
 type = "char[1008]"
 size = 1008
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de5a0".verification]
 status = "EXACT"
@@ -21411,9 +21411,9 @@ kind = "GLOBAL"
 type = "char[260]"
 size = 260
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101de9a0".verification]
 status = "EXACT"
@@ -21545,10 +21545,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "listen socket"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101deaec".verification]
 status = "EXACT"
@@ -21566,9 +21566,9 @@ kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x101deaf0".verification]
 status = "EXACT"
@@ -21725,9 +21725,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x11764084".verification]
 status = "EXACT"
@@ -21745,9 +21745,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x11764088".verification]
 status = "EXACT"
@@ -21765,9 +21765,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x1176408c".verification]
 status = "EXACT"
@@ -21785,9 +21785,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x11764090".verification]
 status = "EXACT"
@@ -21805,9 +21805,9 @@ kind = "GLOBAL"
 type = "void *"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-19T00:48:01+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x11764094".verification]
 status = "EXACT"
@@ -22078,9 +22078,9 @@ kind = "GLOBAL"
 type = "char[8192]"
 size = 8192
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x117640e0".verification]
 status = "EXACT"
@@ -22098,9 +22098,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x117660e0".verification]
 status = "EXACT"
@@ -22141,9 +22141,9 @@ kind = "GLOBAL"
 type = "char[260]"
 size = 260
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x11766100".verification]
 status = "EXACT"
@@ -22161,9 +22161,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T19:04:26+00:00"
+storage_kind = "object"
 
 ["SERVER.0x11766204".verification]
 status = "EXACT"
@@ -36181,7 +36181,8 @@ name = "d3_DisplayAdapterCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-14T19:09:38+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0068b798"]
 type = "float"
@@ -42324,7 +42325,8 @@ name = "d3_Direct3D8"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-14T19:09:38+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b5dd4"]
 type = "HWND"
@@ -44376,7 +44378,8 @@ name = "d3_DisplayAdapterTable"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:31+00:00"
+updated_at = "2026-12-14T19:09:38+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b8019"]
 type = "unsigned char"
@@ -57105,7 +57108,8 @@ name = "d3_DisplayAdapterCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-14T19:10:35+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00635de8"]
 type = "float"
@@ -62687,7 +62691,8 @@ name = "d3_Direct3D8"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-14T19:10:35+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0065f0f4"]
 type = "HWND"
@@ -65992,9 +65997,9 @@ type = "double"
 name = "dbl_127_5"
 size = 8
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:05:56+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005eba78".verification]
 status = "EXACT"
@@ -84381,9 +84386,9 @@ type = "CLIENT_QUEUED_PACKET[32768]"
 name = "cm_ClientPacketPool"
 size = 5013504
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T19:05:56+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00a69140".verification]
 status = "EXACT"
@@ -87259,7 +87264,8 @@ name = "dbl_127_5"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T19:05:17+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00662c7c"]
 type = "D3_TRIANGLE_NEIGHBORS[3]"
@@ -97799,7 +97805,8 @@ name = "cm_ClientPacketPool"
 size = 5013504
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T19:05:17+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x01005780"]
 type = "char[153]"
@@ -99776,7 +99783,8 @@ name = "dbl_127_5"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T19:06:33+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00615b7c"]
 type = "D3_TRIANGLE_NEIGHBORS[3]"
@@ -106501,7 +106509,8 @@ name = "d3_DisplayAdapterTable"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:18+00:00"
+updated_at = "2026-12-14T19:10:35+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0065f104"]
 type = "void *"
@@ -109988,7 +109997,8 @@ name = "cm_ClientPacketPool"
 size = 5013504
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T19:06:33+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fad340"]
 type = "char[153]"
