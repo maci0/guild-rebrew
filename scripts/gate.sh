@@ -308,7 +308,7 @@ step_done "build raw server.dll"
 
 echo "== toolchain images"
 # Check the pinned server image before interpreting compile failures.
-if ! rebrew toolchain status msvc-6.0-sp5 --unshare --json |
+if ! rebrew toolchain status msvc-6.0-sp5 --json |
     "$PYTHON3" -c 'import json, sys; sys.exit(not json.load(sys.stdin).get("image_pulled"))'; then
     echo "REGRESSION: toolchain image missing: rebrew/msvc:6.0-sp5-win32"
     echo "  import: make setup-toolchains"

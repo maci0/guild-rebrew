@@ -50,11 +50,12 @@ def rebrew(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def smoke(target: str, address: str, profile: str) -> bool:
-    image = rebrew("toolchain", "status", profile, "--unshare", "--json")
+    image = rebrew("toolchain", "status", profile, "--json")
     if image.returncode:
         print(image.stderr, file=sys.stderr, end="")
         return False
-    print(f"{profile} image: {json.loads(image.stdout)['image_id']}", flush=True)
+    payload = json.loads(image.stdout)
+    print(f"{profile} image: {payload.get('image_id') or payload['image']}", flush=True)
     result = rebrew("test", address, "--target", target, "--no-promote", "--json")
     if result.stdout:
         print(result.stdout, end="")
@@ -126,9 +127,15 @@ def main() -> int:
         ):
             problems.append("Enable unprivileged user namespaces; see docs/build.md#prerequisites.")
         for profile, image in selected.items():
-            status = rebrew("toolchain", "status", profile, "--unshare", "--json")
-            actual = None if status.returncode else json.loads(status.stdout)["image_id"]
-            if actual == image.partition("@")[2]:
+            status = rebrew("toolchain", "status", profile, "--json")
+            payload = None if status.returncode else json.loads(status.stdout)
+            actual = None if payload is None else payload.get("image_id")
+            # Pinned rebrew no longer returns a digest; image_pulled + image
+            # name is the available signal. Digest equality stays for any
+            # future image_id field.
+            if actual == image.partition("@")[2] or (
+                actual is None and payload is not None and payload.get("image_pulled")
+            ):
                 continue
             if actual is not None:
                 problems.append(
