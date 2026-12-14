@@ -40042,3 +40042,7 @@ The maintainer requested byte parity with `42a0bcc3d`. Native preprocessing and 
 ## 2026-12-15 Clang-tidy SDK
 
 The maintainer requested the native SDK for command translation units. Resolve VC98 headers from the Rebrew toolchain cache and preserve Windows case-insensitive include lookup. Shellcheck and the header and sample translation unit passed. The known branch-clone finding still failed at `ai_CalcMeisterDiebe.c:277`.
+
+## 2026-12-15 Client scaffold storage
+
+The maintainer requested restoration of the working client link from `42a0bcc3d`. Restore the declarations replaced by `baf1aa139` so the comparison scaffolds provide each symbol once. Both clients linked with the provider repairs applied.
