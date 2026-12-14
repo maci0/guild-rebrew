@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/special_object_offer.h"
 extern int d2_InventoryPanelEntity;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char* d2_InventoryPanelWindowId;
+extern int d2_InventoryPanelWindowId;
 extern char* g_14b52c4;
 extern int d2_ObjektNameTable[];
 OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);

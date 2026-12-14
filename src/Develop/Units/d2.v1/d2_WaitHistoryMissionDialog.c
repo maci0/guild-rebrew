@@ -5,7 +5,7 @@ extern int gm_MissionJobs;
 extern char gm_EntitySlotTable[];
 extern int gm_ActiveMissionEntityId;
 extern int main_ExitGameLoopFlag;
-extern char gm_SelectedMissionIndex;
+extern signed char gm_SelectedMissionIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

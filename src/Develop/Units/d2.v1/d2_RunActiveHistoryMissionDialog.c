@@ -3,7 +3,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_MissionJobs[9];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_SelectedMissionIndex;
+extern signed char gm_SelectedMissionIndex;
 extern int d2_HistoryMissionVoiceBank;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
