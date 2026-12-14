@@ -12,14 +12,13 @@ int cm_ExChangePlayerIdentity(char* cmd, char* result)
 {
 	int idx;
 	int h;
+	char* obj;
+	int* val;
 
 	idx = gm_TransferDynastyEstate(*(int*) (cmd + 0x10), *(int*) (cmd + 0x14));
 	if (result != 0) {
 		result[0] = 1;
 		if (idx >= 0) {
-			char* obj;
-			int* val;
-
 			h = gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
 			if (gv_FindEntityGraveyardSlot(h, &obj, &val) != 0) {
 				gv_RequestAddCandidateToOfficePool(h, obj, *val, gm_GetEntitySlotIndex(*(int*) (obj + 0x65), val));
