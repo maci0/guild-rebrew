@@ -2,6 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 
+/* ADDRESS: GOLDTL 0x004bbd50 */
 /* ADDRESS: GOLDDE 0x004a9ca0 */
 void gm_FreeAmbientAnimalSlots(void)
 {

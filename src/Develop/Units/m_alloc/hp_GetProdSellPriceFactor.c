@@ -6,6 +6,7 @@ extern float flt_1_0;
 
 int hp_FindProdSetting(int);
 
+/* ADDRESS: GOLDTL 0x005b1eb0 */
 /* ADDRESS: GOLDDE 0x005968b0 */
 float hp_GetProdSellPriceFactor(BUILDING_RECORD* a)
 {

@@ -12,6 +12,7 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(void*, int, char*);
 
+/* ADDRESS: GOLD 0x0040f690 */
 int evt_SetEmitterInitFill(S4105a0** object, char* flag)
 {
 	S4105a0* p;
