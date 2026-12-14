@@ -12,7 +12,7 @@ struct RT_POINT_NODE {
 
 extern char str_rt_point[9];
 
-RT_POINT_NODE* m_alloc(int, char*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 
 /* ADDRESS: GOLD 0x004bd950 */

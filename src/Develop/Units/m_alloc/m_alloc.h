@@ -13,10 +13,8 @@ extern void m_PoolFree(void* pool, void* item);
 
 #ifndef REBREW_SERVER
 void ch_AssertValidCharacterSlot(char* p);
-#endif
 
 /* Client-only callers; declared in server sources these move server code. */
-#ifndef REBREW_SERVER
 int GetRndSubObjectHandle(int* a, char** name);
 int KillEmitter(int* allocation);
 int SetEmitterDirection(char** a, int* x, int* y, int* z);
@@ -25,45 +23,26 @@ void ch_FreeMap(int allocation);
 int SetEmitterVelocity(char** obj, int* x, int* y, int* z);
 int SetParticlePos(char** a, int* x, int* y, int* z);
 unsigned int ch_BuildWalkPathBuffer(int self);
-#endif
 
-#ifndef REBREW_SERVER
 char* d2_LoadObj(int idx, const char* path);
-#endif
 
-#ifndef REBREW_SERVER
 char* d3_LoadCachedModel(char* path, char* name);
-#endif
 
-#ifndef REBREW_SERVER
 void d3_ReleaseAGFMesh(char* e);
-#endif
 
-#ifndef REBREW_SERVER
 void d3_SetSkyLayerTexture(void* a1, int assetName);
-#endif
 
-#ifndef REBREW_SERVER
 int evt_FreeScript(char* script);
-#endif
 
-#ifndef REBREW_SERVER
 struct VAL_OBJ;
 void ch_ValidateActorPtrs(struct VAL_OBJ* o);
-#endif
 
-#ifndef REBREW_SERVER
 struct Group;
 void d2_ReleaseSurfaceGroup(struct Group* g);
-#endif
 
-#ifndef REBREW_SERVER
 struct D3DTexture8Com;
 void d3_LoadTextureFromFile(char* name, int format, struct D3DTexture8Com** tex, unsigned char mips, unsigned int width, unsigned int height);
-#endif
 
-
-#ifndef REBREW_SERVER
 int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v);
 int SetEmitterColor(char** a, char* r, char* g, char* b, char* al);
 int SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned char* b5, unsigned char* b6, unsigned char* b7, unsigned char* c0);
@@ -143,7 +122,6 @@ void tr_FreeStartupBuffer(void);
 int vfs_EvictOldestCacheEntry(void);
 void vfs_ShutdownResources(void);
 #endif
-
 
 struct M_POOL_BLOCK;
 void m_pool_free_all(struct M_POOL_BLOCK** head);

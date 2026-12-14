@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
-
-
-void* m_alloc(int, void*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x004bbd20 */
 /* ADDRESS: GOLDDE 0x004a9c70 */
