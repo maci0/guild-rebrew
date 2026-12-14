@@ -16,7 +16,6 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned short* a5)
 {
 	char v1;
-	int v2;
 	unsigned short* v3;
 	int v4;
 	int v5;
@@ -28,38 +27,7 @@ int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned 
 	int v17;
 	char caption[256];
 
-	v4 = 1;
-	if (a1 != 1 && a1 != 2 && a1 != 3) {
-		if (a1 != 4 && a1 != 5 && a1 != 6) {
-			if (a1 != 8) {
-				v4 = 0;
-				goto label_5ca044;
-			}
-			*(int*) (a4 + 0x10) = 0x12f;
-			*(int*) (a4 + 0xb8) = 0x12f;
-			*(int*) (a4 + 0x48) = 0x65;
-			*(int*) (a4 + 0x14) = 0;
-			*(int*) (a4 + 0x4c) = 0;
-			*(int*) (a4 + 0x80) = 0xca;
-			*(int*) (a4 + 0xf0) = 0x65;
-			*(int*) (a4 + 0x84) = 0x80;
-			*(int*) (a4 + 0xf4) = 0x100;
-		}
-		else {
-			*(int*) (a4 + 0x10) = 0xca;
-			*(int*) (a4 + 0xf0) = 0xca;
-			*(int*) (a4 + 0x48) = 0x65;
-			*(int*) (a4 + 0x4c) = 0x80;
-			*(int*) (a4 + 0x84) = 0x80;
-			*(int*) (a4 + 0x80) = 0x12f;
-			*(int*) (a4 + 0xb8) = 0;
-			*(int*) (a4 + 0x128) = 0x194;
-			*(int*) (a4 + 0x14) = 0;
-			*(int*) (a4 + 0xf4) = 0x100;
-			*(int*) (a4 + 300) = 0x100;
-		}
-	}
-	else {
+	if (a1 == 1 || a1 == 2 || a1 == 3) {
 		*(int*) (a4 + 0x80) = 0x65;
 		*(int*) (a4 + 0x10) = 0xca;
 		*(int*) (a4 + 0x48) = 0xca;
@@ -68,7 +36,40 @@ int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned 
 		*(int*) (a4 + 0x4c) = 0x80;
 		*(int*) (a4 + 0x84) = 0x100;
 	}
+	else if (a1 == 4 || a1 == 5 || a1 == 6) {
+		v5 = 0xca;
+		*(int*) (a4 + 0x10) = v5;
+		*(int*) (a4 + 0xf0) = v5;
+		*(int*) (a4 + 0x48) = 0x65;
+		v5 = 0x80;
+		*(int*) (a4 + 0x4c) = v5;
+		*(int*) (a4 + 0x84) = v5;
+		*(int*) (a4 + 0x80) = 0x12f;
+		v5 = 0;
+		*(int*) (a4 + 0xb8) = v5;
+		*(int*) (a4 + 0x128) = 0x194;
+		*(int*) (a4 + 0x14) = v5;
+		v5 = 0x100;
+		*(int*) (a4 + 0xf4) = v5;
+		*(int*) (a4 + 300) = v5;
+	}
+	else if (a1 == 8) {
+		*(int*) (a4 + 0x10) = 0x12f;
+		*(int*) (a4 + 0xb8) = 0x12f;
+		*(int*) (a4 + 0x48) = 0x65;
+		*(int*) (a4 + 0x14) = 0;
+		*(int*) (a4 + 0x4c) = 0;
+		*(int*) (a4 + 0x80) = 0xca;
+		*(int*) (a4 + 0xf0) = 0x65;
+		*(int*) (a4 + 0x84) = 0x80;
+		*(int*) (a4 + 0xf4) = 0x100;
+	}
+	else {
+		v4 = 0;
+		goto label_5ca044;
+	}
 	*(int*) (a4 + 0xbc) = 0x100;
+	v4 = 1;
 label_5ca044:
 	v17 = 0;
 	if (a3 <= 0) {
@@ -84,12 +85,11 @@ label_5ca044:
 		v11 = v6 - (int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) / 2;
 		v5 = d2_AddElementToWindow(v11, v10, 0x5da, d2_CurrentWindowId);
 		v15[-5] = v5;
-		v2 = v15[-6];
 		v15[-4] = -1;
-		if (v2) {
-			v1 = *(char*) (v2 + 2);
+		if (v15[-6]) {
+			v1 = *(char*) (v15[-6] + 2);
 			if (v1 == 6 || v1 == 7 || v1 == 5) {
-				d2_AddElementToWindow(v11 - 0x20, v10, *(unsigned int*) (v2 + 0x54), d2_CurrentWindowId);
+				d2_AddElementToWindow(v11 - 0x20, v10, *(unsigned int*) (v15[-6] + 0x54), d2_CurrentWindowId);
 			}
 			v5 = d2_AddElementToWindow(
 				((v6 - (int) *(short*) ((int) d2_FileObjTable + 0x50 + *(int*) (v15[-6] + 0x18c) * 0x54) / 2) - 3),
@@ -124,12 +124,10 @@ label_5ca044:
 			if (a1 != 8) {
 				v3 = (unsigned short*) v15[-6];
 				v1 = *(char*) ((int) v3 + 9);
-				io_FormatTextBuffer(
-					caption,
-					(int) str_s_1N7,
-					(-(unsigned int) v1 & 10) + 0x114 + (unsigned int) *(unsigned char*) ((int) v3 + 0xd),
-					*v3
-				);
+				v12 = -(unsigned int) v1 & 10;
+				v12 += 0x114;
+				v12 += (unsigned int) *(unsigned char*) ((int) v3 + 0xd);
+				io_FormatTextBuffer(caption, (int) str_s_1N7, v12, *v3);
 				d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
 				io_FormatTextBuffer(caption, (int) str_1N5, *(unsigned short*) v15[-6]);
 				d2_ShowCenteredText(caption, v6, v15[-1] + 0xf, 0xca, 0x56);
@@ -149,14 +147,16 @@ label_5ca044:
 					v12 = 0x24;
 				}
 				else {
-					v12 &= 0x200;
-					v12 = -(v12 != 0);
+					v12 = (v12 & 0x200) ? -1 : 0;
 					v12 &= 0x23;
 				}
-				io_FormatTextBuffer(caption, (int) str_1N7, *(unsigned short*) v2);
+				io_FormatTextBuffer(caption, (int) str_1N7, *(unsigned short*) v15[-6]);
 				d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
-				v1 = *(char*) (v2 + 9);
-				io_FormatTextBuffer(caption, "%s", (-(unsigned int) v1 & 0x28) + 0x253 + v12);
+				v1 = *(char*) (v15[-6] + 9);
+				v10 = -(unsigned int) v1 & 0x28;
+				v10 += 0x253;
+				v10 += v12;
+				io_FormatTextBuffer(caption, "%s", v10);
 				d2_ShowCenteredText(caption, v6, v15[-1] + 0xf, 0xca, 0x56);
 			}
 			v3 = a5;

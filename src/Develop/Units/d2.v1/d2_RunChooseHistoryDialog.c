@@ -97,18 +97,19 @@ int d2_RunChooseHistoryDialog(void)
 #else
 	char buf[8];
 #endif
-	int retry;
-	int again;
 	int obj;
 	int dlg;
-	int r;
 	int firstOption;
 	int lastOption;
 	int v12;
 	int v13;
-	int v2;
 	int v4;
 	int mode;
+	int r;
+	int intro;
+	int retry;
+	int again;
+	int v2;
 #if !defined(REBREW_GOLD)
 	unsigned int* p;
 #endif
@@ -196,9 +197,9 @@ int d2_RunChooseHistoryDialog(void)
 					retry = 1;
 				}
 				else {
-					v4 = d2_RunChooseCharacterIntroDialog(0);
-					if (v4 == 1) {
-						d2_SuppressOverlay = v4;
+					intro = d2_RunChooseCharacterIntroDialog(0);
+					if (intro == 1) {
+						d2_SuppressOverlay = 1;
 						*(int*) HISTORY_PARENT_DIALOG_ADDRESS =
 							d2_OpenMessageBox(*(int*) HISTORY_PARENT_TEXT_ADDRESS, 0);
 						if (d2_RunParentProfessionSelection(0)) {
@@ -211,33 +212,28 @@ int d2_RunChooseHistoryDialog(void)
 							v2 = 1;
 						}
 					}
-					else {
-						if (v4 != 0) {
-							if (v4 == -1) {
-								again = 0;
-								v2 = 1;
-							}
-						}
-						else {
-							if (d2_ShowChooseProfessionDialog(0xc6)) {
+					else if (intro == 0) {
+						if (d2_ShowChooseProfessionDialog(0xc6)) {
 #if defined(REBREW_GOLD)
-								statRecord = gm_GetStatRecord(*(unsigned char*) HISTORY_PROFESSION_ADDRESS);
-								*(int*) HISTORY_STATS_ADDRESS = *(int*) &statRecord;
-								*(char*) (HISTORY_STATS_ADDRESS + 4) = statRecord.w[2];
+							statRecord = gm_GetStatRecord(*(unsigned char*) HISTORY_PROFESSION_ADDRESS);
+							*(int*) HISTORY_STATS_ADDRESS = *(int*) &statRecord;
+							*(char*) (HISTORY_STATS_ADDRESS + 4) = statRecord.w[2];
 #else
-								r = *(unsigned char*) HISTORY_PROFESSION_ADDRESS;
-								p = gm_GetStatRecord(buf, r);
-								*(int*) HISTORY_STATS_ADDRESS = *p;
-								*(char*) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short*) &p[1];
+							r = *(unsigned char*) HISTORY_PROFESSION_ADDRESS;
+							p = gm_GetStatRecord(buf, r);
+							*(int*) HISTORY_STATS_ADDRESS = *p;
+							*(char*) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short*) &p[1];
 #endif
-								d2_PlayerHeadIcon =
-									gm_FindHeadIconIndex((const char*) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
-								goto label_53df85;
-							}
-							d3_SelectSceneContext(0, 0);
-							again = 0;
-							retry = 1;
+							d2_PlayerHeadIcon = gm_FindHeadIconIndex((const char*) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
+							goto label_53df85;
 						}
+						d3_SelectSceneContext(0, 0);
+						again = 0;
+						retry = 1;
+					}
+					else if (intro == -1) {
+						again = 0;
+						v2 = 1;
 					}
 				}
 			}

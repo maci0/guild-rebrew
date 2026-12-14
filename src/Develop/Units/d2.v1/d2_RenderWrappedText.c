@@ -38,7 +38,8 @@ int d2_RenderWrappedText(void)
 	if (!*(int*) 0x6ed8f0) {
 		*(int*) 0x6ed8f0 = (*(int(__cdecl*)(char*)) 0x46f1a5)("FONT");
 	}
-	*(int*) 0x6ed978 = (*(unsigned short*) ((char*) *(int*) 0x6ed8f0 + 0x2e));
+	tmp = *(unsigned short*) ((char*) *(int*) 0x6ed8f0 + 0x2e);
+	*(int*) 0x6ed978 = tmp;
 	for (idx = 0; idx < 384; idx++) {
 		((int*) lines)[idx] = 0;
 	}
@@ -61,10 +62,10 @@ int d2_RenderWrappedText(void)
 			}
 		}
 		mode = 1;
-		if (drawy + h < *(int*) 0x6ed908) {
+		if (!(drawy + h >= *(int*) 0x6ed908)) {
 			mode = 0;
 		}
-		if (drawy > *(int*) 0x5fed60) {
+		if (!(drawy <= *(int*) 0x5fed60)) {
 			mode = 0;
 		}
 		if (drawy < *(int*) 0x6ed908) {
@@ -91,8 +92,7 @@ int d2_RenderWrappedText(void)
 	}
 	len = 0;
 	if (args[2]) {
-		while (((char*) args[2])[len]) {
-			len++;
+		for (len = 0; ((char*) args[2])[len]; len++) {
 		}
 	}
 	*(int*) &lines[1536 - 4] = len;
@@ -114,7 +114,7 @@ int d2_RenderWrappedText(void)
 		for (q = 0; dst[q]; q++) {
 			cur += (*(int(__cdecl*)(int, char*)) 0x45b870)(*(int*) 0x6ed918, dst + q);
 		}
-		if (idx * 96 + cur > avail) {
+		if (!(idx * 96 + cur <= avail)) {
 			cur = avail;
 		}
 		pos += p;
@@ -142,7 +142,12 @@ int d2_RenderWrappedText(void)
 				for (q = 0; cp[q]; q++) {
 					cur += (*(int(__cdecl*)(int, char*)) 0x45b870)(*(int*) 0x6ed918, cp + q);
 				}
-				dx = x + ((w - cur) >> 1);
+				if (!(cur > w)) {
+					dx = x + (w - cur) / 2;
+				}
+				else {
+					dx = x + (w - cur) / 2;
+				}
 			}
 			else if (flags & 0x10) {
 				cur = 0;

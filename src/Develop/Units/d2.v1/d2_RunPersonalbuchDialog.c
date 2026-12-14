@@ -247,7 +247,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	cnt = *(int*) ADDR_772514;
 	pIt = (int*) (ADDR_1015F4C + cnt * 0x3cc);
 	tv3 = *pIt / 2;
-	tv2 = pIt[4] / 2;
+	tv2 = *(int*) ((char*) pIt + 0x10) / 2;
 
 	for (i = 0; i < 12; i++) {
 		rows[i].obj = 0;
@@ -285,12 +285,11 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		else {
 			d2_AddToRadioGroup(hB, rows[i].icon);
 		}
-		sel -= 0x36;
-		rows[i].label = d2_ShowTxt(sel, tv - 0x11, *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
+		rows[i].label = d2_ShowTxt(sel - 0x36, tv - 0x11, *(char**) ADDR_14ABC28, *(int*) ADDR_772514);
 		GUI(rows[i].icon).f5c = 1;
 		GUI(rows[i].label).w = 0xa0;
 		GUI(rows[i].label).f6c = 1;
-		rows[i].value = d2_ShowTxt(sel, tv + 0x44, (char*) ADDR_6B5C60, *(int*) ADDR_772514);
+		rows[i].value = d2_ShowTxt(sel - 0x36, tv + 0x44, (char*) ADDR_6B5C60, *(int*) ADDR_772514);
 		rows[i].obj = 0;
 		GUI(rows[i].value).w = 0xa0;
 		GUI(rows[i].value).f6c = 1;
@@ -299,11 +298,12 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		for (tv = 0; tv < 6; tv++) {
 			rows[i].a[tv] = -1;
 		}
-		i++;
 		cnt++;
-		if (i >= 12) {
-			break;
+		i++;
+		if (i < 12) {
+			continue;
 		}
+		break;
 	}
 
 	tv2 = i;
@@ -375,14 +375,16 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 				gage.obj = (unsigned char*) p;
 				d2_UpdateGauge((int) p, (int) &gage, 0);
 			}
+			goto owner_done;
 		}
-		else if (p == 0 || p[8] == 0) {
+		if (p == 0 || p[8] == 0) {
 			if (gage.x1c != -1) {
 				gage.obj = 0;
 				d2_ClearGauge(&gage);
 				hA = -1;
 			}
 		}
+	owner_done:
 		if (*(int*) ADDR_100F1DC != -1 && *(int*) ADDR_67D370 == gage.icon && gage.icon != -1) {
 			pIt = (int*) (win + 0x228);
 			for (i = 3; i; i--) {
@@ -393,10 +395,9 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 			hA = -1;
 			sel = cnt;
 			if (gage.obj == 0 && gage.state != 2) {
-				pg = (int) *(unsigned char*) building;
 				tv = (int) gm_GetHireWage(
 					(unsigned char*) (ADDR_7F4CA0 + *(unsigned short*) (building + 0x27) * 0x21c),
-					pg,
+					*(unsigned char*) building,
 					gage.obj,
 					-1
 				);
@@ -450,7 +451,10 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		d2_ShowModalMessageBox(textA, 0);
 
 	packet2:
-		if (*(int*) ADDR_100F1DC == -1 || *(int*) ADDR_67D370 != hE) {
+		if (*(int*) ADDR_100F1DC == -1) {
+			goto after2;
+		}
+		if (*(int*) ADDR_67D370 != hE) {
 			goto after2;
 		}
 		if (gage.obj == 0) {

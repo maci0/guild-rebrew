@@ -148,24 +148,22 @@ extern int d2_ActiveDragState;
 /* ADDRESS: GOLDDE 0x004675b0 */
 int d2_UpdateSelectedControl(void)
 {
-	int zero;
-	unsigned int* candidateControl;
 	int v7;
-	int v8;
 	int i;
-	int minusOne;
 	int one;
-	unsigned int* p;
+	int minusOne;
+	int zero;
+	int v8;
+	unsigned int* candidateControl;
 	zero = 0;
 	if (ACTIVE_DRAG && !ACTIVE_DRAG_LOCK) {
 		if (!ACTIVE_BUTTON) {
 			goto resetDrag;
 		}
-		p = ACTIVE_SELECTION;
-		if (p == zero) {
+		if (ACTIVE_SELECTION == zero) {
 			goto resetDrag;
 		}
-		if ((*(unsigned char*) ((char*) p + 0x28) & 2)) {
+		if ((*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 2)) {
 			goto haveSelection;
 		}
 	resetDrag:
@@ -174,17 +172,15 @@ int d2_UpdateSelectedControl(void)
 		ACTIVE_TOP = ACTIVE_SAVED_TOP;
 		ACTIVE_RESET();
 	}
-	p = ACTIVE_SELECTION;
 haveSelection:
 	v7 = ACTIVE_MOUSE_Y;
 	if (!ACTIVE_BUTTON) {
 		ACTIVE_BUTTON_LATCH = zero;
 	}
 	minusOne = -1;
-	if (p == zero && ACTIVE_CURSOR_ID != minusOne) {
+	if (ACTIVE_SELECTION == zero && ACTIVE_CURSOR_ID != minusOne) {
 		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
 		ACTIVE_CURSOR_ID = minusOne;
-		p = ACTIVE_SELECTION;
 	}
 	one = 1;
 	if (ACTIVE_ID != minusOne) {
@@ -195,19 +191,18 @@ haveSelection:
 				if (!ACTIVE_BUTTON) {
 					goto label_474b14;
 				}
-				if (p == candidateControl || ACTIVE_BUTTON_LATCH) {
+				if (ACTIVE_SELECTION == candidateControl || ACTIVE_BUTTON_LATCH) {
 					goto label_474afe;
 				}
-				if (p != zero) {
-					ACTIVE_CONTROL_MARK(p[0x4d]) = zero;
+				if (ACTIVE_SELECTION != zero) {
+					ACTIVE_CONTROL_MARK(ACTIVE_SELECTION[0x4d]) = zero;
 				}
 				ACTIVE_SELECTION = candidateControl;
-				ACTIVE_CONTROL_MARK(candidateControl[0x4d]) = 1;
+				ACTIVE_CONTROL_MARK(candidateControl[0x4d]) = one;
 				ACTIVE_RELATIVE_Y = ACTIVE_BOTTOM - v7;
 				ACTIVE_VALUE = candidateControl[0x4b];
 				ACTIVE_IDLE = zero;
-				p = ACTIVE_SELECTION;
-				v8 = *(int*) &ACTIVE_CONTROL(p[0x4d]).parent;
+				v8 = *(int*) &ACTIVE_CONTROL(ACTIVE_SELECTION[0x4d]).parent;
 				i = zero;
 				if (v8 != zero) {
 					while (1) {
@@ -221,24 +216,18 @@ haveSelection:
 						one = 1;
 					}
 				}
-				if ((*(unsigned char*) ((char*) p + 0x28) & 0x40) && !p[6] && !p[7] && !CountDisplayCounters() &&
-					!p[0x4b]) {
-					p[0x4b] = minusOne;
-					p = ACTIVE_SELECTION;
+				if ((*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 0x40) && !ACTIVE_SELECTION[6] &&
+					!ACTIVE_SELECTION[7] && !CountDisplayCounters() && !ACTIVE_SELECTION[0x4b]) {
+					ACTIVE_SELECTION[0x4b] = minusOne;
 				}
-				if (*(unsigned char*) ((char*) p + 0x28) & one) {
-					v8 = ACTIVE_MEASURE((char*) p + 0x2c, p[0x4e]);
-					p = ACTIVE_SELECTION;
-					v8 += p[1];
+				if (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & one) {
+					v8 = ACTIVE_MEASURE((char*) ACTIVE_SELECTION + 0x2c, ACTIVE_SELECTION[0x4e]);
+					v8 += ACTIVE_SELECTION[1];
 					ACTIVE_TEXT_X = v8;
-					ACTIVE_TEXT_Y = p[2];
+					ACTIVE_TEXT_Y = ACTIVE_SELECTION[2];
 					v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 					if (ACTIVE_CURSOR_ID == minusOne) {
-						short sx;
-						short sy;
-						sx = (short) v8;
-						sy = (short) v7;
-						ACTIVE_CURSOR_ID = ACTIVE_CREATE(sx, sy, ACTIVE_TOOLTIP_IMAGE);
+						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) v8, (short) v7, ACTIVE_TOOLTIP_IMAGE);
 					}
 					else {
 						ACTIVE_MOVE(v8, v7, ACTIVE_CURSOR_ID);
@@ -248,7 +237,6 @@ haveSelection:
 					ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
 					ACTIVE_CURSOR_ID = minusOne;
 				}
-				p = ACTIVE_SELECTION;
 			}
 		}
 	}
@@ -256,33 +244,31 @@ label_474afe:
 	if (!ACTIVE_BUTTON) {
 		goto label_474b14;
 	}
-	if (p == zero) {
+	if (ACTIVE_SELECTION == zero) {
 		goto label_474b96;
 	}
 	ACTIVE_BUTTON_LATCH = one;
 label_474b14:
-	if (p != zero && ACTIVE_ID == (int) p[0x4d] && (*(unsigned char*) ((char*) p + 0x28) & 2) && ACTIVE_REPEAT) {
-		if ((int) p[6] > (int) p[0x4b] && p[0x4b] != minusOne && p[0x4f] != minusOne) {
-			v8 = (int) &p[0x4b];
-			v7 = d2_GetValueStep((char*) (v8 - 0x12c));
-			*(int*) v8 += v7;
-			p = ACTIVE_SELECTION;
+	if (ACTIVE_SELECTION != zero && ACTIVE_ID == (int) ACTIVE_SELECTION[0x4d] &&
+		(*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 2) && ACTIVE_REPEAT) {
+		if ((int) ACTIVE_SELECTION[6] > (int) ACTIVE_SELECTION[0x4b] && ACTIVE_SELECTION[0x4b] != minusOne &&
+			ACTIVE_SELECTION[0x4f] != minusOne) {
+			ACTIVE_SELECTION[0x4b] += d2_GetValueStep((char*) ACTIVE_SELECTION);
 		}
-		if (!p[6] && !p[7] && !CountDisplayCounters() && !p[0x4b] && (*(unsigned char*) ((char*) p + 0x28) & 0x40)) {
-			p[0x4b] = minusOne;
-			p = ACTIVE_SELECTION;
+		if (!ACTIVE_SELECTION[6] && !ACTIVE_SELECTION[7] && !CountDisplayCounters() && !ACTIVE_SELECTION[0x4b] &&
+			(*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 0x40)) {
+			ACTIVE_SELECTION[0x4b] = minusOne;
 		}
 	}
 label_474b96:
 	if (ACTIVE_RELEASE) {
-		if (p == zero) {
+		if (ACTIVE_SELECTION == zero) {
 			goto label_474ca4;
 		}
-		if (*(unsigned char*) ((char*) p + 0x28) & one) {
+		if (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & one) {
 			ACTIVE_CLEAR_BUTTON(0x10);
-			p = ACTIVE_SELECTION;
 		}
-		ACTIVE_CONTROL_MARK(p[0x4d]) = zero;
+		ACTIVE_CONTROL_MARK(ACTIVE_SELECTION[0x4d]) = zero;
 		ACTIVE_SELECTION = zero;
 		ACTIVE_BUTTON_LATCH = zero;
 		if (ACTIVE_CURSOR_ID == minusOne) {
@@ -290,9 +276,8 @@ label_474b96:
 		}
 		ACTIVE_DESTROY(ACTIVE_CURSOR_ID);
 		ACTIVE_CURSOR_ID = minusOne;
-		p = ACTIVE_SELECTION;
 	}
-	if (p != zero) {
+	if (ACTIVE_SELECTION != zero) {
 		if (!ACTIVE_BUTTON) {
 			ACTIVE_IDLE = one;
 			ACTIVE_REPEAT = zero;
@@ -305,16 +290,14 @@ label_474b96:
 			return one;
 		}
 #endif
-		p = ACTIVE_SELECTION;
-		if (p != zero && (*(unsigned char*) ((char*) p + 0x28) & 0x10) && ACTIVE_ID == (int) p[0x4d] && ACTIVE_REPEAT) {
-			v7 = p[0x53] + 1;
-			p[0x53] = v7;
-			p = ACTIVE_SELECTION;
-			if ((int) p[0x53] > (int) (p[0x54] + p[0x52] + 0xffffffff)) {
-				p[0x53] = p[0x52];
-				p = ACTIVE_SELECTION;
+		if (ACTIVE_SELECTION != zero && (*(unsigned char*) ((char*) ACTIVE_SELECTION + 0x28) & 0x10) &&
+			ACTIVE_ID == (int) ACTIVE_SELECTION[0x4d] && ACTIVE_REPEAT) {
+			v7 = ACTIVE_SELECTION[0x53] + 1;
+			ACTIVE_SELECTION[0x53] = v7;
+			if ((int) ACTIVE_SELECTION[0x53] > (int) (ACTIVE_SELECTION[0x54] + ACTIVE_SELECTION[0x52] - 1)) {
+				ACTIVE_SELECTION[0x53] = ACTIVE_SELECTION[0x52];
 			}
-			ACTIVE_SET_FIELD(p[0], p[0x53]);
+			ACTIVE_SET_FIELD(ACTIVE_SELECTION[0], ACTIVE_SELECTION[0x53]);
 		}
 	}
 label_474ca4:

@@ -206,6 +206,7 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	int bx, by, byNext;
 	int yStart, yEnd, xStart, xEnd;
 	unsigned int ustep;
+	unsigned char stepByte;
 	char built;
 	float curV, curU, curZ, curX, nextV, fStep;
 	double dstep;
@@ -251,8 +252,9 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 		curU = uv[0];
 		for (bx = bx0; bx <= bx1; bx++) {
 			if (by >= 0 && by < 8 && bx >= 0 && bx < 8) {
-				ustep = ((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e];
-				if (ustep > 0) {
+				stepByte = ((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e];
+				ustep = stepByte;
+				if (stepByte != 0) {
 					built = 1;
 					col = (int) (mapWidth / ustep);
 					flagsBase = map[(ustep >> 1) + 9];
@@ -559,6 +561,7 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 	int bounds[4];
 	float uv[4];
 	unsigned int cells, maxVerts, needVerts, curFaces;
+	int dy2;
 	int* face;
 	int vertBase;
 	int vertCur;
@@ -579,46 +582,44 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 	if (*(unsigned char*) 0xfb91f0 != 0 && decal[3] != 0 && decal[4] != 0 && *(char*) &decal[0x1f] == 0) {
 		gridW = decal[4];
 		x0 = decal[0x17];
-		x1 = decal[0x18];
-		y0 = decal[0x19];
-		y1 = decal[0x1a];
 		if (x0 >= gridW) {
 			goto fail_zero;
 		}
+		x1 = decal[0x18];
 		if (x1 < 0) {
 			goto fail_zero;
 		}
+		y0 = decal[0x19];
 		if (y0 >= gridW) {
 			goto fail_zero;
 		}
+		y1 = decal[0x1a];
 		if (y1 < 0) {
 			goto fail_zero;
 		}
-		dx = x1 - x0;
-		if (dx <= 0) {
+		if (x1 - x0 <= 0) {
 			goto fail_zero;
 		}
-		dy = y1 - y0;
-		if (dy <= 0) {
+		if (y1 - y0 <= 0) {
 			goto fail_zero;
 		}
-		pad0 = x0;
-		bounds[1] = x1;
-		pad1 = (unsigned int) y0;
-		bounds[3] = y1;
 		uv[0] = 0.0f;
-		uv[1] = (1.0f / (float) dx);
+		uv[1] = (1.0f / (float) (x1 - x0));
 		uv[2] = 0.0f;
-		uv[3] = (1.0f / (float) dy);
+		uv[3] = (1.0f / (float) (y1 - y0));
+		bounds[0] = x0;
+		bounds[1] = x1;
+		bounds[2] = y0;
+		bounds[3] = y1;
 		if (x0 < 0) {
-			uv[0] = ((float) (-x0) / (float) dx);
+			uv[0] = ((float) (-x0) / (float) (x1 - x0));
 			x0 = 0;
 		}
 		if (x1 >= gridW) {
 			x1 = gridW - 1;
 		}
 		if (y0 < 0) {
-			uv[2] = ((float) (-y0) / (float) dy);
+			uv[2] = ((float) (-y0) / (float) (y1 - y0));
 			y0 = 0;
 		}
 		if (y1 >= gridW) {
@@ -627,7 +628,8 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 		dy = y1 - y0;
 		dx = x1 - x0;
 		cells = *(unsigned int*) 0x633dc4;
-		if ((unsigned int) (dy * 2 * dx + *(int*) (drawData + 0xc)) >= cells + cells) {
+		dy2 = dy + dy;
+		if ((unsigned int) (dy2 * dx + *(int*) (drawData + 0xc)) >= cells + cells) {
 			goto fail_ok;
 		}
 		needVerts = ((dy + 1) * (dx + 1));
@@ -635,16 +637,20 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 		if ((unsigned int) (*(int*) (drawData + 8)) + needVerts >= maxVerts) {
 			goto fail_ok;
 		}
-		bounds[0] = pad0;
-		bounds[1] = pad2;
-		bounds[2] = (int) pad1;
-		bounds[3] = x1;
+		bounds[0] = x0;
+		bounds[1] = x1;
+		bounds[2] = y0;
+		bounds[3] = y1;
+		uv[0] = uv[0];
+		uv[1] = uv[1];
+		uv[2] = uv[2];
+		uv[3] = uv[3];
 		if (lodMap != 0) {
 			unsigned int lodVerts;
 			lodVerts = (dx / ((int*) lodMap)[1] + 1) * dy;
 			lodVerts += (dy / ((int*) lodMap)[1] + 1) * dx;
-			lodVerts += *(int*) (drawData + 8);
 			lodVerts += needVerts;
+			lodVerts += *(int*) (drawData + 8);
 			if (lodVerts < maxVerts) {
 				return d3_BuildShadowLodMesh(lodMap, bounds, uv, (int*) drawData, tex, color);
 			}
@@ -664,7 +670,7 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 	}
 	else {
 		curFaces = *(unsigned int*) (drawData + 0xc);
-		if (!(curFaces >= *(unsigned int*) 0x633dc4 + *(unsigned int*) 0x633dc4 - 2)) {
+		if (curFaces < *(unsigned int*) 0x633dc4 + *(unsigned int*) 0x633dc4 - 2) {
 			tex = decal[0];
 			face = (int*) (*(int*) (drawData + 4) + curFaces * 0x28);
 			vertUsed = *(int*) (drawData + 8);

@@ -118,8 +118,8 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 	gm_TryAutoUpgradeBuildingSlots(craft, bld, 0x4b);
 	ai_RequestAusbauUpgrade(craft, bld, 0x19);
 	ai_BuyStallGoods(bld);
+	n = 0;
 	if (gm_GameTimeHour != 8 && gm_GameTimeHour != 0xd) {
-		n = 0;
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			if ((ai_ProductionGoodsPlans)[i].goods_id != (int) bld->id) {
 				continue;
@@ -334,8 +334,8 @@ done:
 	ai_CancelBlockedActions(bld, 4);
 	r = 0;
 	put.count = r;
-	for (goods = (char*) gm_EntitySlotTable - 2; (int) goods < (int) (char*) ENTITY_SCAN_END;
-		 goods += sizeof(ENTITY_RECORD)) {
+	goods = (char*) gm_EntitySlotTable - 2;
+	do {
 		if (*(unsigned char*) (goods + 6) <= 0) {
 			continue;
 		}
@@ -359,21 +359,24 @@ done:
 		}
 		((void (*)(int, int, int, int)) he_AssignActionSlot)(bld->x16c, 0, *(unsigned short*) (goods - 2), 0);
 		put.count = ++r;
-	}
+	} while ((goods += sizeof(ENTITY_RECORD)) < (char*) ENTITY_SCAN_END);
 	if (ai_MeisterDebugState.owner == bld->x16c) {
 		ai_MeisterHelperCount = r;
 	}
 	put.flags = 0;
 	if (ai_ProductionGoodsCount > 0) {
-		for (i = 0; i < ai_ProductionGoodsCount; i++) {
-			rec = &(ai_ProductionGoodsPlans)[i];
+		i = ai_ProductionGoodsCount;
+		rec = &(ai_ProductionGoodsPlans)[0];
+		do {
 			if (rec->flags & 8) {
 				put.flags = put.flags + 1;
 			}
 			if (rec->flags & 0x10) {
 				put.flags = put.flags + 1;
 			}
-		}
+			rec++;
+			i--;
+		} while (i != 0);
 	}
 	if (put.flags >= r) {
 		put.flags = r;

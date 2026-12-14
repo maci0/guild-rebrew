@@ -77,12 +77,12 @@ void he_RunDuellCutscene(Order_54fd60* o)
 				((CM_CUTSCENE_PACKET_04*) msg)->f_c =
 					*(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
 				((CM_CUTSCENE_PACKET_04*) msg)->f_1c = gm_GameTimeHour;
-				msg[8] = 4;
-				msg[0x26] = 0xa2;
-				msg[0x30] = 2;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_18 = (*(int*) &gm_GameTime);
 				((CM_CUTSCENE_PACKET_04*) msg)->f_38 = b->id;
+				msg[8] = 4;
+				msg[0x26] = 0xa2;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
+				msg[0x30] = 2;
 				msg[0x7c] = 0;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_20 = gm_GameTimeSliceDword;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_24 = gm_GameTimeTailWord;

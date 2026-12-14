@@ -54,10 +54,10 @@ void d2_DispatchDebugHotkey(void)
 		int n;
 		int i;
 
-		local_slot = gm_LocalPlayerSlot;
 		for (i = 0; i < 0x45; i++) {
 			((int*) slot_buf)[i] = 0;
 		}
+		local_slot = gm_LocalPlayerSlot;
 		slot_buf[8] = 4;
 		slot_buf[0x26] = 0x22;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_14 = -1;
@@ -108,7 +108,7 @@ void d2_DispatchDebugHotkey(void)
 	}
 	case 0x30: {
 		int slot_val;
-		unsigned short building_id;
+		int building_id;
 
 		if (d2_SelectedBuilding == 0) {
 			return;
@@ -125,8 +125,6 @@ void d2_DispatchDebugHotkey(void)
 		building_id = *(unsigned short*) (d2_SelectedBuilding + 0x27);
 		*(int*) (act_buf + 0x5c) = slot_val;
 		*(unsigned short*) (act_buf + 0x62) = 0x1d76;
-		slot_val = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
-		*(int*) (act_buf + 0x5c) = slot_val;
 		*(unsigned short*) (act_buf + 0x60) = 0x1d6d;
 		*(int*) (act_buf + 0x58) = *(int*) (gm_EntitySlotTable + building_id * 0x21c + 4);
 		cm_SendCopyEntityData(act_buf);
@@ -141,11 +139,13 @@ void d2_DispatchDebugHotkey(void)
 			return;
 		}
 		for (n = gm_LocalPlayerSlot + 1; n < 0xff; n++) {
-			if (*(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 9) == 1 && *(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 2) != 0x0a &&
+			if (*(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 9) == 1 &&
+				*(unsigned char*) (gm_EntitySlotTable + n * 0x21c + 2) != 0x0a &&
 				*(int*) (gm_EntitySlotTable + n * 0x21c + 0x5c) == -1) {
 				*(char*) (gm_EntitySlotTable + n * 0x21c + 2) = 8;
 				*(int*) (gm_EntitySlotTable + n * 0x21c + 0x5c) = *(int*) (gm_EntitySlotTable + slot_off + 4);
-				*(unsigned short*) (gm_EntitySlotTable + n * 0x21c + 0x50) = *(unsigned short*) (gm_EntitySlotTable + slot_off + 0x50);
+				*(unsigned short*) (gm_EntitySlotTable + n * 0x21c + 0x50) =
+					*(unsigned short*) (gm_EntitySlotTable + slot_off + 0x50);
 				*(int*) (gm_EntitySlotTable + slot_off + 0x5c) = *(int*) (gm_EntitySlotTable + n * 0x21c + 4);
 				*(unsigned char*) (gm_EntitySlotTable + slot_off + 8) = 0;
 				return;
@@ -158,7 +158,6 @@ void d2_DispatchDebugHotkey(void)
 		return;
 	case 0x11: {
 		char* p;
-		char* m;
 		int n;
 		int e;
 
@@ -180,8 +179,7 @@ void d2_DispatchDebugHotkey(void)
 		}
 		p = cm_GetCommandResult(n);
 		if (*(char**) (p + 0x184) != 0) {
-			m = *(char**) (p + 0x184);
-			*(unsigned char*) (m + 0x8d) |= 0x10;
+			*(unsigned char*) (*(char**) (p + 0x184) + 0x8d) |= 0x10;
 			ch_SetBodyAttachment(*(char**) (p + 0x184), 2, "ub_BIERKRUG");
 			CreateAnimationEvent(*(char**) (p + 0x184), "sitzend/hinsetzen");
 			ch_QueuePlayAnimation(*(char**) (p + 0x184), "sitzend/sitz_schreiben", 4);

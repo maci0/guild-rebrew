@@ -610,33 +610,32 @@ done_loop:
 			goto label_46aadd;
 		}
 		ent = *(char**) ((char*) d2_ZOrderStack + i * 4);
+		dx = ((D2_CONTROL_TL*) ent)->x;
+		dy = ((D2_CONTROL_TL*) ent)->y;
 		if ((!((D2_CONTROL_TL*) ent)->value_050 || !*(int*) (((D2_CONTROL_TL*) ent)->value_050 + 0x198)) &&
 			((D2_CONTROL_TL*) ent)->value_004 && !((D2_CONTROL_TL*) ent)->value_048) {
-			dx = ((D2_CONTROL_TL*) ent)->x;
-			dy = ((D2_CONTROL_TL*) ent)->y;
-			left = ((D2_CONTROL_TL*) ent)->clip_left;
-			top = ((D2_CONTROL_TL*) ent)->clip_top;
 			right = ((D2_CONTROL_TL*) ent)->clip_right;
+			top = ((D2_CONTROL_TL*) ent)->clip_top;
 			bottom = ((D2_CONTROL_TL*) ent)->clip_bottom;
+			left = ((D2_CONTROL_TL*) ent)->clip_left;
 			child = *(char**) &((D2_CONTROL_TL*) ent)->parent;
 			if (child) {
 				do {
 					e2 = ((char*) &((D2_CONTROL_TL*) d2_Controls)[*(int*) (child + 0x27c)]);
 					child = e2;
-					if (left < (*(D2_CONTROL_TL*) e2).clip_left) {
+					if ((*(D2_CONTROL_TL*) e2).clip_left > left) {
 						left = (*(D2_CONTROL_TL*) e2).clip_left;
 					}
-					if (right > (*(D2_CONTROL_TL*) e2).clip_right) {
-						right = (*(D2_CONTROL_TL*) e2).clip_right;
-					}
-					if (top < (*(D2_CONTROL_TL*) e2).clip_top) {
+					if ((*(D2_CONTROL_TL*) e2).clip_top < top) {
 						top = (*(D2_CONTROL_TL*) e2).clip_top;
 					}
-					if (bottom > (*(D2_CONTROL_TL*) e2).clip_bottom) {
+					if ((*(D2_CONTROL_TL*) e2).clip_right > right) {
+						right = (*(D2_CONTROL_TL*) e2).clip_right;
+					}
+					if ((*(D2_CONTROL_TL*) e2).clip_bottom < bottom) {
 						bottom = (*(D2_CONTROL_TL*) e2).clip_bottom;
 					}
-					child = *(char**) (&(*(D2_CONTROL_TL*) e2).parent);
-				} while (child);
+				} while (child = *(char**) (&(*(D2_CONTROL_TL*) e2).parent));
 			}
 			if (d2_TooltipTargetElement && (*(int*) &((D2_CONTROL_TL*) ent)->parent != d2_TooltipTargetElemId ||
 											!*(int*) (d2_TooltipTargetElement + 0x40))) {
@@ -761,16 +760,7 @@ done_loop:
 					goto label_46a7ab;
 				}
 				else if (((D2_CONTROL_TL*) ent)->value_060) {
-					if (((D2_CONTROL_TL*) ent)->value_1f4.real != flt_0_0) {
-						d2_DrawSpriteFromSet(
-							dx,
-							dy,
-							d2_ScreenSurface,
-							*(char**) &((D2_CONTROL_TL*) ent)->data,
-							((D2_CONTROL_TL*) ent)->value_088
-						);
-					}
-					else {
+					if (((D2_CONTROL_TL*) ent)->value_1f4.real == flt_0_0) {
 						d2_DrawDimmedSpriteFrame(
 							dx,
 							dy,
@@ -779,6 +769,15 @@ done_loop:
 							((D2_CONTROL_TL*) ent)->value_088
 						);
 						goto label_46a7ab;
+					}
+					else {
+						d2_DrawSpriteFromSet(
+							dx,
+							dy,
+							d2_ScreenSurface,
+							*(char**) &((D2_CONTROL_TL*) ent)->data,
+							((D2_CONTROL_TL*) ent)->value_088
+						);
 					}
 				}
 				else {
@@ -829,7 +828,7 @@ done_loop:
 					if (((D2_CONTROL_TL*) ent)->font) {
 						d2_SelectFont(((D2_CONTROL_TL*) ent)->font);
 					}
-					if (*(int*) &((D2_CONTROL_TL*) ent)->parent) {
+					if (e2) {
 						d2_SetClipRect(left, top, right, bottom);
 					}
 					else {

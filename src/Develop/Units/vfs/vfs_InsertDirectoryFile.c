@@ -48,7 +48,15 @@ char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
 void* m_PoolAlloc(void*, int, int);
 
 /* Inferred name: inserts or updates sorted/pending directory file records. */
-void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
+void vfs_InsertDirectoryFile(
+	char* name,
+	VFS_DIR* dir,
+	VFS_DIR* source,
+	int stamp,
+	int packed,
+	unsigned int archive,
+	unsigned int offset
+)
 {
 	VFS_FILE* f;
 	VFS_FILE* mem;
@@ -67,7 +75,6 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 	int cnt;
 	char msg[0x400];
 	char dir_path[0x400];
-	prev = 0;
 	if (dir->loaded != 0) {
 		f = vfs_FindFile(name, dir, &found, 0);
 		if (f == 0) {
@@ -78,13 +85,15 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 					mid = (lo + hi) >> 1;
 					if (vfs_CompareNames(name, dir->files[mid].name) > 0) {
 						lo = mid + 1;
-					} else {
+					}
+					else {
 						hi = mid - 1;
 					}
 				}
 				if (mid >= dir->count) {
 					mid = dir->count;
-				} else if (vfs_CompareNames(name, dir->files[mid].name) > 0) {
+				}
+				else if (vfs_CompareNames(name, dir->files[mid].name) > 0) {
 					mid++;
 				}
 				len = strlen(name) + 1;
@@ -100,16 +109,15 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 					names += strlen(dir->files[i].name) + 1;
 				}
 				off = mid * sizeof(VFS_FILE);
-				src = (char*) dir->files;
-				memcpy(dst, src, off);
-				dst = (char*) (mem + mid + 1);
-				src = (char*) dir->files + off;
-				cnt = dir->count * sizeof(VFS_FILE) - off;
-				memcpy(dst, src, cnt);
+				memcpy(mem, dir->files, off);
+				cnt = (dir->count - mid - 1) * sizeof(VFS_FILE);
+				memcpy(mem + mid + 1, dir->files + mid + 1, cnt);
+				dst = (char*) mem;
 				m_FreeTracked(dir->files);
 				dir->files = mem;
 				f = (VFS_FILE*) ((char*) mem + off);
-			} else {
+			}
+			else {
 				dir->count = 0;
 				dir->files = m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
 				names = (char*) (dir->files + 1);
@@ -131,7 +139,8 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 			f->source = source;
 			f->stamp = stamp;
 			f->packed = packed;
-		} else if (offset == f->offset && source == 0) {
+		}
+		else if (offset == f->offset && source == 0) {
 			f->source = 0;
 			f->stamp = 0;
 			f->packed = 0;
@@ -139,8 +148,15 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 		}
 		return;
 	}
-	for (it = dir->items; it != 0; it = it->next) {
-		if (vfs_CompareNames(name, it->name) == 0) {
+	prev = 0;
+	it = dir->items;
+	while (it != 0) {
+		if (vfs_CompareNames(name, it->name) != 0) {
+			prev = it;
+			it = it->next;
+			continue;
+		}
+		{
 			char old_path[0x400] = "";
 			char new_path[0x400] = "";
 
@@ -163,7 +179,8 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 				it->stamp = stamp;
 				it->packed = packed;
 				it->archive = archive;
-			} else if (offset == it->offset && source == 0) {
+			}
+			else if (offset == it->offset && source == 0) {
 				it->source = 0;
 				it->stamp = 0;
 				it->packed = 0;
@@ -171,12 +188,12 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 			}
 			return;
 		}
-		prev = it;
 	}
 	if (dir->items == 0) {
 		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
 		dir->items = it;
-	} else {
+	}
+	else {
 		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
 		prev->next = it;
 	}
@@ -188,4 +205,3 @@ void vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stam
 	it->offset = offset;
 	it->next = 0;
 }
-

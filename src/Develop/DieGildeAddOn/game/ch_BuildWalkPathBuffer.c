@@ -48,17 +48,17 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 #define WALK_PATH_CELLS 0x14cfc20
 #define WALK_PATH_ALLOC_TAG ADDR_675AD8
 #endif
-	char v9[4];
 	register int v1;
+	char v9[4];
 	int v10;
 	int a0;
 	int v11;
 	unsigned int v12;
-	int v14;
 	int v13;
-	register char* v4;
+	int v14;
+	char* v4;
 	int v6;
-	register int v8;
+	int v8;
 	short pathResult;
 
 	v1 = *(int*) (self + 0x14);
@@ -88,11 +88,10 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 	a0 = v14;
 	ch_FindWalkableCell(v4, (float*) (*(int*) (v1 + 0x34) + 0x4c), (float*) (self + 0x144), v11, v12, &v13, &v14, 4, 0);
 	v11 = v13;
-	v8 = *(unsigned char*) (v1 + 0x240);
 	v12 = v14;
 	*(int*) WALK_PATH_CELLS_PTR = WALK_PATH_CELLS;
 	*(int*) WALK_PATH_CAPACITY = 0x200;
-	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v12, v11, v8);
+	pathResult = FindPath((struct path_421350*) WALK_PATH_COUNT, v4, a0, v10, v12, v11, *(unsigned char*) (v1 + 0x240));
 	if (pathResult == -1) {
 		return 0;
 	}
@@ -100,10 +99,9 @@ unsigned int ch_BuildWalkPathBuffer(int self)
 		m_FreeTracked(*(int*) (self + 0xf4));
 		*(int*) (self + 0xf4) = 0;
 	}
-	v6 = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
-	*(int*) (self + 0xf4) = v6;
-	if (v6 == 0) {
-		__asm { int 3 }
+	*(int*) (self + 0xf4) = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
+	if (*(int*) (self + 0xf4) == 0) {
+		*(volatile unsigned char*) 0 = 0;
 	}
 	*(int*) (self + 0xf0) = ch_DownsamplePath((char*) v1, (void*) WALK_PATH_COUNT, (char*) *(int*) (self + 0xf4), v4);
 	v6 = *(int*) (self + 0x110);

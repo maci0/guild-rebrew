@@ -186,6 +186,9 @@ int main_InitGraphicsAndUi(int mode)
 		main_DrainWindowMessages();
 		config.width = main_ScreenWidth;
 		config.height = main_ScreenHeight;
+		config.viewport_width = main_ScreenWidth;
+		config.viewport_height = main_ScreenHeight;
+		*(unsigned char*) 0x5fb5b5 = (*(unsigned char*) 0x5fb5b5 & 0xf9) | 1;
 		config.depth = 16;
 		config.mode = mode;
 		config.buffer_count = 1;
@@ -201,16 +204,14 @@ int main_InitGraphicsAndUi(int mode)
 		config.unknown38 = 0;
 		config.device_option = main_IniTextureDivider;
 		config.unknown40 = 32;
-		config.viewport_width = main_ScreenWidth;
-		config.viewport_height = main_ScreenHeight;
 		config.offset_x = 0.0f;
 		config.offset_y = 0.0f;
 		config.near_z = 4.0f;
 		config.far_z = 12000.0f;
-		config.scaled_width = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
-		*(unsigned char*) 0x5fb5b5 = (*(unsigned char*) 0x5fb5b5 & 0xf9) | 1;
 		d3_ModelDetailMode = 2;
-		if (!((char (*)(MAIN_GRAPHICS_CONFIG*, HWND, int)) 0x43bc20)(&config, main_GameWindow, *(int*) main_AppInstance)) {
+		config.scaled_width = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
+		if (!((char (*)(MAIN_GRAPHICS_CONFIG*, HWND, int)
+			) 0x43bc20)(&config, main_GameWindow, *(int*) main_AppInstance)) {
 			goto fail;
 		}
 		d3_CreateSceneCameras();

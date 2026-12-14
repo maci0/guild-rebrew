@@ -291,7 +291,7 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
-	rowStep = ((short) pitch - ((short*) shape)[3]) << 1;
+	rowStep = ((short) (pitch - ((short*) shape)[3])) << 1;
 	*(int*) 0xf8a114 = rowStep;
 	*(unsigned int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
@@ -310,12 +310,13 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 			return;
 		}
 	}
+	over = pitch << 1;
+	dst = (unsigned int*) (dstBase + x * 2);
+	dst = (unsigned int*) ((char*) dst + over * (unsigned int) curY);
 	rows = *(int*) 0xf8a118;
 	if (rows == 0) {
 		return;
 	}
-	over = pitch << 1;
-	dst = (unsigned int*) (dstBase + x * 2 + over * curY);
 	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
 	*(unsigned short*) 0x6f044e = sh;
 	src = (unsigned int*) ((char*) shape + *(int*) 0x5feee0);
@@ -375,7 +376,7 @@ mode1: {
 				(*(int*) 0xf8a108)++;
 				dst = (unsigned int*) ((char*) dst + 2);
 			}
-			src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) &src[1]) * 2);
+			src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) ((char*) src - 4)) * 2);
 		} while (--spans != 0);
 		dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
 		*(int*) 0xf8a108 = *(int*) 0xf8a110;

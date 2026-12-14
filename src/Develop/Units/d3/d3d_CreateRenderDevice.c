@@ -12,10 +12,9 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 {
 	unsigned int desc[31];
 	void* object;
+	void* ptr;
 	float* vertex;
 	unsigned char flag;
-	int i;
-	int size;
 
 	flag = *(unsigned char*) 0xfe798c;
 	*(unsigned char*) 0x63342d = 0;
@@ -27,12 +26,12 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	*(unsigned char*) 0x633431 = 0;
 	*(unsigned char*) 0x633432 = 0;
 	*(unsigned char*) 0x5f9448 = 1;
-	*(unsigned int*) 0x5f943c = 0xbf800000;
-	*(unsigned int*) 0x5f9438 = 0xbf800000;
-	*(unsigned int*) 0x5f9434 = 0xbf800000;
-	*(unsigned int*) 0x5f9430 = 0xbf800000;
-	*(unsigned int*) 0x5f9444 = 0xbf800000;
-	*(unsigned int*) 0x5f9440 = 0xbf800000;
+	*(float*) 0x5f943c = -1.0f;
+	*(float*) 0x5f9438 = -1.0f;
+	*(float*) 0x5f9434 = -1.0f;
+	*(float*) 0x5f9430 = -1.0f;
+	*(float*) 0x5f9444 = -1.0f;
+	*(float*) 0x5f9440 = -1.0f;
 	if ((flag & 0x20) != 0) {
 		*(int*) 0xfe7620 = depthBits;
 		object = *(void**) 0x633414;
@@ -41,15 +40,17 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x18d, (char*) 0x5f9840);
 		}
-		size = 124;
-		memset(desc, 0, size);
-		size = 32;
-		desc[26] = *(unsigned int*) 0xfe7608 | 0x20000;
+		ptr = desc;
+		depthBits = 124;
+		memset(ptr, 0, depthBits);
 		desc[0] = 124;
 		desc[1] = 0x1007;
 		desc[2] = d3_ScreenHeight;
 		desc[3] = d3_ScreenWidth;
-		memcpy(desc + 18, (void*) 0xfe7628, size);
+		desc[26] = *(unsigned int*) 0xfe7608 | 0x20000;
+		ptr = desc + 18;
+		depthBits = 32;
+		memcpy(ptr, (void*) 0xfe7628, depthBits);
 		object = *(void**) 0x631204;
 		d3d_LastResult =
 			((int(__stdcall*)(void*, void*, void**, void*))(*(void***) object)[6])(object, desc, (void**) 0x633420, 0);
@@ -102,15 +103,15 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 			return 0;
 		}
 	}
-	vertex = (float*) 0xfe7a24;
-	for (i = 0; (int) vertex < (int) (float*) 0xfe7a84; ++i) {
-		vertex[-1] = (float) i;
-		vertex[0] = (float) i;
-		vertex[1] = 0.0f;
-		vertex[2] = 1.0f;
-		((unsigned int*) vertex)[3] = 0xffffffff;
-		vertex[5] = (float) i;
-		vertex[6] = (float) i;
+	vertex = (float*) 0xfe7a20;
+	for (depthBits = 0; vertex < (float*) 0xfe7a80; ++depthBits) {
+		vertex[1] = (float) depthBits;
+		vertex[2] = (float) depthBits;
+		vertex[3] = 0.0f;
+		vertex[4] = 1.0f;
+		((unsigned int*) vertex)[5] = 0xffffffff;
+		vertex[7] = (float) depthBits;
+		vertex[8] = (float) depthBits;
 		vertex += 8;
 	}
 	d3d_VertexBuffer = m_alloc(0x10000, (char*) 0x5f9674);

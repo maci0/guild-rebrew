@@ -282,7 +282,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			nt_InitBroadcastSocket(0x3039);
 			gm_GameSessionRunning = 1;
 		}
-		nt_ConnectTcp((int) nt_IniHostName, nt_ServerPort);
+		nt_ConnectTcp((int) nt_IniHostName, *(int*) &nt_ServerPort);
 		d2_DestroyForm(h);
 	}
 	else {
@@ -339,7 +339,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	main_PumpWindowMessages();
 	d2_SetProgressPercent(g_14a54d0, 5);
 	gm_InitGameSession();
-	if ((main_NetworkModeGateFlag != 0) && (gm_ClientModeFlags & 1)) {
+	if ((gm_ClientModeFlags & 1) && (main_NetworkModeGateFlag != 0)) {
 		gm_CreateSetupFamily();
 	}
 	d2_SetProgressPercent(0, 10);
@@ -391,9 +391,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 	}
 	else if (gm_ClientModeFlags & 2) {
-		register int _alias_io_OptDifficultyLevel;
-		_alias_io_OptDifficultyLevel = io_OptDifficultyLevel;
-		gm_DifficultyLevel = _alias_io_OptDifficultyLevel;
+		gm_DifficultyLevel = io_OptDifficultyLevel;
 		if (ls_LoadSavegame(ls_NetworkSavePath, 1) == 0) {
 			main_LoopFlags = 0x46086;
 			d2_ShowModalMessageBox(g_14ac630, 0);
@@ -424,7 +422,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			}
 			p = ADDR_7F4CA2;
 			do {
-				if (((*(char*) p == 6) || (*(char*) p == 7)) && (*(char*) (p + 6) != 0)) {
+				if ((*(char*) (p + 6) != 0) && ((*(char*) p == 6) || (*(char*) p == 7))) {
 					c = ((int (*)(int, unsigned char)) & gm_ConvertUnitsToAmount)(n, gm_ActiveTownIndex);
 					((void (*)(int, int, unsigned char, int)) &
 					 cm_RequestMoveCredits)(*(int*) (p + 2), -1, gm_ActiveTownIndex, c);
@@ -471,7 +469,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				d2_EnterBuildingObjekt(base, *(int*) (x + 2), str_empty);
 			}
 			else {
-				init_LoadGebaeudeScene(*(char*) base);
+				init_LoadGebaeudeScene(*((unsigned char*) base));
 				d2_EnterBuildingObjekt(base, -1, str_empty);
 			}
 		}
@@ -693,18 +691,18 @@ void main_RunGameLoop(int skipBuildingInit)
 				p = ADDR_7F4CA4;
 				if (!(p >= ADDR_85A0A4)) {
 					do {
-						if ((*(char*) (p - 2) == 7) && !(*(char*) (p - 2) == 6)) {
-							*(int*) ((buf + 0x16c) + 0x34 + c * 4) = *(int*) p;
-							c++;
-						}
-						else if (*(char*) (p - 2) == 6) {
+						if (*(char*) (p - 2) == 6) {
 							n = *(int*) p;
 							*(int*) ((buf + 0x16c) + 0xc) = n;
 							*(volatile int*) ((buf + 0x16c) + 0x34 + 4 * c) = n;
 							c++;
 						}
+						else if (*(char*) (p - 2) == 7) {
+							*(int*) ((buf + 0x16c) + 0x34 + c * 4) = *(int*) p;
+							c++;
+						}
 						p += 0x21c;
-					} while (!(p >= ADDR_85A0A4));
+					} while (p < ADDR_85A0A4);
 				}
 				(buf + _mk_99)[0x30] = c;
 				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ADDR_7F4C04;
@@ -732,10 +730,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		gm_RunRoundUpdate();
 	l_step:
 		gm_TurnTickCounter += 1;
-		if (main_ExitGameLoopFlag == 0) {
-			continue;
-		}
-		else {
+		if (main_ExitGameLoopFlag != 0) {
 			break;
 		}
 	}

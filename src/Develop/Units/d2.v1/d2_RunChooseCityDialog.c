@@ -148,38 +148,42 @@ int d2_RunChooseCityDialog(int unused, int network)
 	int highlight;
 	int prev;
 	int one;
+	int zero;
+	CITY_MAP_FILE_SLOT* slot;
 
 	result = 0;
 	obj = 0;
 	prev = 0;
 	highlight = -1;
+	slot = data.names;
 	one = 0;
+	zero = 0;
 	d3_ClearSceneObjectCache();
 	d2_ClearStatusTextSlots();
-	d3_SelectSceneContext(0, 0);
+	d3_SelectSceneContext(zero, zero);
 	d3_SetNodePosition(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x5c));
 	d3_SetObjectRotation(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x90));
-	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
-	if (network == 0) {
+	d3_BlendSceneLightingPreset(zero, zero, 1.0f, zero);
+	if (network == zero) {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B8, data.names);
 	}
 	else {
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B0, data.names);
 	}
-	for (i = 0; i < count; i++) {
-		h = vfs_Tfopen(data.names[i].path, str_rb, vfs_RootDir);
-		if (h == 0) {
-			return 0;
+	for (i = zero; i < count; i++) {
+		h = vfs_Tfopen(slot->path, str_rb, vfs_RootDir);
+		if (h == zero) {
+			return zero;
 		}
-		if (d2_InitScreenControls(h, data.hdr) == 0) {
+		if (d2_InitScreenControls(h, data.hdr) == zero) {
 			CloseVfsStream(h);
-			return 0;
+			return zero;
 		}
 		CloseVfsStream(h);
 		data.values[i] = (signed char) data.hdr[0x30] - (*(int*) &gm_PlayerCount & 0xff);
 		city = d3_SpawnCityMapMarker(data.hdr + 5);
 		data.cities[i] = city;
-		if (city != 0) {
+		if (city != zero) {
 			sprintf(data.keybuf, str_STADTAUSWAHL_s_INFO_0, data.hdr + 5);
 			_strupr(data.keybuf);
 			idx = txt_FindEntryIndex(data.keybuf);
@@ -187,20 +191,24 @@ int d2_RunChooseCityDialog(int unused, int network)
 				strcpy(data.langName, txt_TextEntries[idx]);
 			}
 			else {
-				idx = 0;
-				do {
-					data.langName[idx] = data.hdr[5 + idx];
+				idx = zero;
+				for (;;) {
+					data.langName[idx] = data.hdr[idx + 5];
 					idx++;
-				} while (data.langName[idx - 1] != 0);
+					if (data.langName[idx - 1] == zero) {
+						break;
+					}
+				}
 			}
 			sprintf(data.namebuf, str_stadt_s, data.hdr + 5);
 			strcpy(city, data.namebuf);
-			RegisterStatusText(data.namebuf, data.langName, 0);
+			RegisterStatusText(data.namebuf, data.langName, zero);
 		}
+		slot++;
 	}
 	city = data.cities[4];
 	sel = city;
-	if (city != 0) {
+	if (city != zero) {
 		pos[0] = *(float*) (city + 0x4c);
 		pos[1] = *(float*) (city + 0x50);
 		pos[2] = *(float*) (city + 0x54);
@@ -208,14 +216,14 @@ int d2_RunChooseCityDialog(int unused, int network)
 		dir[0] = 0.0f;
 		dir[1] = 0.0f;
 		dir[2] = 0.0f;
-		one = 1;
-		obj = d3_CreateSceneModelObject(0, pos, dir, (char*) CITY_HIGHLIGHT_MODEL);
+		obj = d3_CreateSceneModelObject(zero, pos, dir, (char*) CITY_HIGHLIGHT_MODEL);
 #if defined(REBREW_GOLD)
 		obj[0x211] |= 4;
 		obj[0x212] = (obj[0x212] & 0xf7) | 4;
 		((void (*)(char*)) 0x453270)(obj);
 #else
 		obj[0x215] = obj[0x215] | 1;
+		one = 1;
 		obj[0x216] = (obj[0x216] & 0xfd) | 1;
 #endif
 		d3_ApplyObjectAnimation(obj, (char*) CITY_HIGHLIGHT_ANIMATION, one);
@@ -223,7 +231,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	else {
 		one = 1;
 	}
-	d3_SetObjectVisible(city, 0);
+	d3_SetObjectVisible(city, zero);
 	main_LoopFlags = 0x12d6;
 	cut_EventLoopFlags = 0x12d6;
 	cut_WaitForScript(cut_PlayEventScript((char*) CITY_LEAVE_SCRIPT));
@@ -277,9 +285,10 @@ int d2_RunChooseCityDialog(int unused, int network)
 			pos[1] = pos[1] + *(float*) (sel + 0x50);
 			pos[2] = pos[2] + *(float*) (sel + 0x54);
 			d3_AnimateObjectTransform(obj, pos, dir, 0x28, 0x20);
-			for (i = 0; i < count; i++) {
+			for (h = zero; h < count; h++) {
+				i = h;
 				if (sel == data.cities[i]) {
-					if (data.cities[i] != 0) {
+					if (data.cities[i] != zero) {
 						strcpy(d2_SelectedPlayerName, sel + 6);
 						sprintf(data.keybuf, (char*) CITY_INFO_KEY_FORMAT, d2_SelectedPlayerName);
 						_strupr(data.keybuf);
@@ -290,12 +299,12 @@ int d2_RunChooseCityDialog(int unused, int network)
 							io_AppendText(str_dollar_A);
 							io_AppendText((char*) (idx + 1));
 						}
-						d3_SetObjectVisible(sel, 0);
+						d3_SetObjectVisible(sel, zero);
 						highlight = data.values[i];
 					}
 				}
-				else if (data.cities[i] != 0) {
-					d3_SetObjectVisible(data.cities[i], one);
+				else if (data.cities[i] != zero) {
+					d3_SetObjectVisible(data.cities[i], 1);
 				}
 			}
 			prev = sel;

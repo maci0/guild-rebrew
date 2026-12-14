@@ -33,8 +33,8 @@ void d3_UpdateCameraAtScreenEdges(void)
 	int cur[4];
 
 	miny = d2_MouseTopBoundary + 1;
-	maxx = d2_MouseRightBoundary - 1;
 	minx = io_MouseLeftBound + 1;
+	maxx = d2_MouseRightBoundary - 1;
 	maxy = d2_MouseBottomBoundary - 1;
 	ref[0] = 0.0f;
 	ref[1] = 0.0f;
@@ -108,8 +108,8 @@ void d3_UpdateCameraAtScreenEdges(void)
 		}
 	}
 	else {
-		idx = d3_CameraVerticalStep;
 		if (io_ActiveCursorY < miny) {
+			idx = d3_CameraVerticalStep;
 			if (idx <= -1) {
 				return;
 			}
@@ -117,19 +117,23 @@ void d3_UpdateCameraAtScreenEdges(void)
 			d3_CameraVerticalStep = idx;
 		}
 		else if (io_ActiveCursorY > maxy) {
+			idx = d3_CameraVerticalStep;
 			if (idx >= 1) {
 				return;
 			}
 			idx++;
 			d3_CameraVerticalStep = idx;
 		}
+		else {
+			idx = d3_CameraVerticalStep;
+		}
 		d3_CameraHorizontalIndex = 0;
 		if (idx == 0) {
-			next[1] = *(int*) (d3_ActiveCamera + 0x94);
-			cur[1] = *(int*) (d3_ActiveCamera + 0x60);
 			cur[0] = *(int*) (d3_ActiveCamera + 0x5c);
-			next[0] = *(int*) (d3_ActiveCamera + 0x90);
+			cur[1] = *(int*) (d3_ActiveCamera + 0x60);
 			cur[2] = *(int*) (d3_ActiveCamera + 0x64);
+			next[0] = *(int*) (d3_ActiveCamera + 0x90);
+			next[1] = *(int*) (d3_ActiveCamera + 0x94);
 			next[2] = *(int*) (d3_ActiveCamera + 0x98);
 		}
 		else if (idx == -1) {
