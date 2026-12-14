@@ -7,6 +7,8 @@ char* gm_LookupEntityRecordIn32SlotTable(int);
 int* gm_FindOrCreateEntitySlot(char*, char*);
 
 /* ADDRESS: GOLDDE 0x004ba5d0 */
+/* ADDRESS: GOLD 0x004cc270 */
+/* ADDRESS: GOLDTL 0x004ccdf0 */
 int cm_ExSendCutCommand51(char* x, char* out)
 {
 	int i;
