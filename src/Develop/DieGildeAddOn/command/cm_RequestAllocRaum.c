@@ -1,6 +1,3 @@
-
-
-
 #include <string.h>
 
 /* SIZE 0x30 */
