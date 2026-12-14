@@ -139,6 +139,26 @@ EXPECTED = {
             ("GOLDDE", "0x00596360"),
         ]
     },
+    "hmt_CreateBinaryFile.c": {
+        "hmt_CreateBinaryFile": [
+            ("GOLD", "0x004ac440"),
+            ("GOLDTL", "0x004ac560"),
+            ("GOLDDE", "0x0049a8a0"),
+        ]
+    },
+    "msx_OpenDigOutput.c": {
+        "msx_OpenDigOutput": [
+            ("GOLDTL", "0x0042a120"),
+            ("GOLDDE", "0x00424ab0"),
+        ]
+    },
+    "rt_AllocRoutePoint.c": {
+        "rt_AllocRoutePoint": [
+            ("GOLD", "0x004bd950"),
+            ("GOLDTL", "0x004be1f0"),
+            ("GOLDDE", "0x004abd70"),
+        ]
+    },
     "m_alloc.c": {
         "m_alloc": [
             ("GOLD", "0x004223c0"),
