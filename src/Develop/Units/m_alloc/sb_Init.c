@@ -54,7 +54,8 @@ int sb_Init(int id, int count, int a, int b, int c)
 			add ecx, ebx
 			rep stosb
 		}
-		for (i = 0; i < sb_VoiceCount; i++) {
+		for (i = 0; i < sb_VoiceCount; i++)
+		{
 			if (msx_AllocateSampleHandle(sb_WaveDriver, sb_Voices + i * 0x30) == -1) {
 				r = -1;
 			}

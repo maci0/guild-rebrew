@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#include <string.h>
 extern char str_rt_load[8];
 typedef struct Rec24 {
 	int v[6];
@@ -43,18 +43,23 @@ int ls_LoadRoutePoints(int n)
 	int i;
 
 	handle = n;
-	if (ls_ReadVfsDataChecked(&n, 4, 1, handle) == 0)
+	if (ls_ReadVfsDataChecked(&n, 4, 1, handle) == 0) {
 		return 0;
+	}
 	buf = m_alloc(n * sizeof(Rec64), LS_ROUTE_ALLOC_TAG);
 	for (i = 0; i < n; i++) {
-		if (ls_ReadVfsDataChecked(&buf[i].id, 4, 1, handle) == 0)
+		if (ls_ReadVfsDataChecked(&buf[i].id, 4, 1, handle) == 0) {
 			return 0;
-		if (ls_ReadVfsDataChecked(&buf[i].kind, 4, 1, handle) == 0)
+		}
+		if (ls_ReadVfsDataChecked(&buf[i].kind, 4, 1, handle) == 0) {
 			return 0;
-		if (ls_ReadVfsDataChecked(&buf[i].a, 0x18, 1, handle) == 0)
+		}
+		if (ls_ReadVfsDataChecked(&buf[i].a, 0x18, 1, handle) == 0) {
 			return 0;
-		if (ls_ReadVfsDataChecked(&buf[i].b, 0x18, 1, handle) == 0)
+		}
+		if (ls_ReadVfsDataChecked(&buf[i].b, 0x18, 1, handle) == 0) {
 			return 0;
+		}
 	}
 	i = 0;
 	while (i < n) {
@@ -63,17 +68,20 @@ int ls_LoadRoutePoints(int n)
 		x->f_29.s32 = 0;
 		do {
 			dst = rt_AllocRoutePoint(x->f_29.s32);
-			if (x->f_29.s32 == 0)
+			if (x->f_29.s32 == 0) {
 				x->f_29.s32 = (int) dst;
+			}
 			*(int*) (dst + 4) = rec->kind;
 			*(int*) dst = rec->id;
 			*(Rec24*) (dst + 8) = rec->a;
 			*(Rec24*) (dst + 0x20) = rec->b;
 			i++;
-			if (i < n)
+			if (i < n) {
 				rec = &buf[i];
-			else
+			}
+			else {
 				rec = 0;
+			}
 		} while (rec != 0 && x->entity_id.s32 == rec->id);
 	}
 	m_FreeTracked(buf);

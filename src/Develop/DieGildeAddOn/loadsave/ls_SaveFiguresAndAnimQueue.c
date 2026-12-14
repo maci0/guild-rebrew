@@ -1,9 +1,10 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <string.h>
 #if defined(REBREW_GOLD)
-extern unsigned short * lpObjekteINST;
+extern unsigned short* lpObjekteINST;
 #endif
 
 extern char* lpObjektePROT;
@@ -51,8 +52,8 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	}
 	count = 0;
 	for (i = 0; i < 0x5008; i++) {
-		idx = *(unsigned short*) ((char*)lpObjekteINST + i * 0x43);
-		if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
+		idx = *(unsigned short*) ((char*) lpObjekteINST + i * 0x43);
+		if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[idx])) == 0x1d) {
 			count += 1;
 		}
 	}
@@ -61,10 +62,10 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	}
 	i = 0;
 	do {
-		idx = *(unsigned short*) (i + (char*)lpObjekteINST);
-		if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
-			n = *(int*) (i + (char*)lpObjekteINST + 0x3b);
-			if (vfs_WriteFigure(n, *(int*) (i + (char*)lpObjekteINST + 2), handle) == 0) {
+		idx = *(unsigned short*) (i + (char*) lpObjekteINST);
+		if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[idx])) == 0x1d) {
+			n = *(int*) (i + (char*) lpObjekteINST + 0x3b);
+			if (vfs_WriteFigure(n, *(int*) (i + (char*) lpObjekteINST + 2), handle) == 0) {
 				return 0;
 			}
 		}
@@ -77,7 +78,8 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 			*(int*) (src + 0x14) = *(int*) *(int*) (src + 0x14);
 			*(int*) (src + 0x24) = ch_GetQueueEntryIndex(*(int*) (src + 0x24));
 			*(int*) (src + 0x28) = ch_GetQueueEntryIndex(*(int*) (src + 0x28));
-		} else {
+		}
+		else {
 			memset(src, 0, 0x194);
 		}
 		i += 0x194;
@@ -99,7 +101,8 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 				if (vfs_fwrite(&flag, 1, 1, handle) <= 0) {
 					return 0;
 				}
-			} else if (vfs_fwrite(&flag, 1, 1, handle) <= 0) {
+			}
+			else if (vfs_fwrite(&flag, 1, 1, handle) <= 0) {
 				return 0;
 			}
 			if (vfs_fwrite((char*) &rec + 0xc, 4, 1, handle) <= 0) {

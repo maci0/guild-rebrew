@@ -1,10 +1,10 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
-extern char str_shp_t_ShapeHeader[18];
 
+#include <string.h>
+extern char str_shp_t_ShapeHeader[18];
 
 extern RGB_COLOR shp_KeyColor;
 #define SHP_KEY_RGB shp_KeyColor

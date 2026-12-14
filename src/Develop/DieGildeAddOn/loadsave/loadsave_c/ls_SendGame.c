@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+
 #include <windows.h>
 
 extern char str_rbn[];

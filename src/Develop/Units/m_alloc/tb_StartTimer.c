@@ -2,9 +2,9 @@
 extern unsigned int tb_TimeCaps[2];
 __declspec(dllimport) unsigned int __stdcall timeGetDevCaps(void*, unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeBeginPeriod(unsigned int);
-__declspec(dllimport) unsigned int __stdcall timeSetEvent(unsigned int, unsigned int, void*, unsigned long, unsigned int);
+__declspec(dllimport
+) unsigned int __stdcall timeSetEvent(unsigned int, unsigned int, void*, unsigned long, unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-
 
 void srand(unsigned int);
 
@@ -20,7 +20,8 @@ int tb_StartTimer(unsigned int delay, int oneshot)
 	tb_TimerOneshot = oneshot;
 	if (oneshot) {
 		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 0);
-	} else {
+	}
+	else {
 		tb_TimerId = timeSetEvent(delay, tb_TimeCaps[0] + 5, tb_TimerCallback, 0, 1);
 	}
 	if (tb_TimerId == 0) {

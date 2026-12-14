@@ -72,7 +72,8 @@ Bank* sb_LoadSampleBank(char* name, int init)
 						tail = (Bank*) sb_GetLastBank();
 						if (tail != 0) {
 							tail->next = bank;
-						} else {
+						}
+						else {
 							sb_BankListHead = bank;
 						}
 						MemUsed = MemUsed + hdr.count * 0x40 + 0x144;
@@ -83,17 +84,20 @@ Bank* sb_LoadSampleBank(char* name, int init)
 								sb_LoadEntry(bank, &bank->samples[i]);
 							}
 						}
-					} else {
+					}
+					else {
 						m_FreeTracked(bank);
 						bank = 0;
 					}
 				}
 			}
 			fclose(fp);
-		} else {
+		}
+		else {
 			sprintf(msg, "sb_LoadSampleBank: Samplebank %s konnte nicht geladen werden!", path);
 		}
-	} else {
+	}
+	else {
 		bank->loaded++;
 	}
 	return bank;

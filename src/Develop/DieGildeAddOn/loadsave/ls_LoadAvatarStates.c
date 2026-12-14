@@ -1,6 +1,6 @@
-#include <stdio.h>
-
 #include "Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
+
+#include <stdio.h>
 
 extern char str_Inconsistent_Avatar_count_fmt[];
 extern char str_Avatar_not_found_in_savegame[];
@@ -50,7 +50,7 @@ int ls_LoadAvatarStates(void* file)
 		fc[1] = ((unsigned int) key >> 16);
 		fc[0] = ((unsigned int) key >> 24);
 		sprintf(buf, str_Avatar_not_found_in_savegame, fc);
-next:;
+	next:;
 	}
 	for (k = 0; k < 32; k++) {
 		if (gm_PresetCharacterSlots[k].state == 0xff) {

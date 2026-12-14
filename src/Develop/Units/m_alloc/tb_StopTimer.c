@@ -1,6 +1,7 @@
 __declspec(dllimport) unsigned int __stdcall timeKillEvent(unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
-extern unsigned int tb_TimeCaps[2]; extern int tb_TimerId;
+extern unsigned int tb_TimeCaps[2];
+extern int tb_TimerId;
 
 void tb_StopTimer(void)
 {

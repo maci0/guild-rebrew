@@ -1,8 +1,8 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/client_types.h"
 
 #pragma pack(push, 1)
 typedef struct CMD_QUEUE_NODE_99 {
@@ -17,7 +17,6 @@ typedef struct CMD_QUEUE_NODE_99 {
 extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
 
-
 /* Loads the 0x99-byte node pool at 0x9bade0 and the parallel cell table at
  * 0xfb5760 from a save stream, turning the stored link indices back into
  * absolute addresses. */
@@ -29,27 +28,31 @@ int ls_LoadCommandQueue(void* fp)
 	int n;
 	int i;
 
-	for (r = (char*)cm_CommandQueuePool + 0x91; (int) r < (int) cm_CommandQueuePool + 0x132091; r += 0x99) {
+	for (r = (char*) cm_CommandQueuePool + 0x91; (int) r < (int) cm_CommandQueuePool + 0x132091; r += 0x99) {
 		if (!ls_ReadVfsDataChecked(r - 0x91, 0x99, 1, fp)) {
 			goto read_failed;
 		}
 		if (*(int*) r == -1) {
 			*(int*) r = 0;
-		} else {
+		}
+		else {
 			*(int*) r = (int) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[*(int*) r];
 		}
 		if (*(int*) (r + 4) == -1) {
 			*(int*) (r + 4) = 0;
-		} else {
+		}
+		else {
 			*(int*) (r + 4) = (int) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[*(int*) (r + 4)];
 		}
 	}
 	if (!ls_ReadVfsDataChecked(&n, 4, 1, fp)) {
-read_failed: return 0;
+	read_failed:
+		return 0;
 	}
 	if (n == -1) {
 		cm_CommandQueueHead = 0;
-	} else {
+	}
+	else {
 		cm_CommandQueueHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[n];
 	}
 	i = 0;
@@ -58,7 +61,8 @@ read_failed: return 0;
 	}
 	if (n == -1) {
 		cm_CommandQueueFreeHead = 0;
-	} else {
+	}
+	else {
 		cm_CommandQueueFreeHead = (char*) &((CMD_QUEUE_NODE_99*) cm_CommandQueuePool)[n];
 	}
 	n = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
@@ -74,12 +78,14 @@ read_failed: return 0;
 			}
 			if ((int) cm_ClientPacketPool[i].prev == -1) {
 				cm_ClientPacketPool[i].prev = 0;
-			} else {
+			}
+			else {
 				cm_ClientPacketPool[i].prev = &cm_ClientPacketPool[(int) cm_ClientPacketPool[i].prev];
 			}
 			if ((int) cm_ClientPacketPool[i].next == -1) {
 				cm_ClientPacketPool[i].next = 0;
-			} else {
+			}
+			else {
 				cm_ClientPacketPool[i].next = &cm_ClientPacketPool[(int) cm_ClientPacketPool[i].next];
 			}
 		}
@@ -90,7 +96,8 @@ read_failed: return 0;
 	}
 	if (n == -1) {
 		cm_CommandQueueCount = 0;
-	} else {
+	}
+	else {
 		cm_CommandQueueCount = &cm_ClientPacketPool[n];
 	}
 	if (!ls_ReadVfsDataChecked(&cm_CommandTick, 4, 1, fp)) {

@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
-
-
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x0050d8e0 */
@@ -13,7 +11,8 @@ int ls_LoadGameMatrices(void* x)
 
 	if (ls_SaveVersion < 0x1003a) {
 		n = 0x100;
-	} else {
+	}
+	else {
 		n = ls_SaveVersion < 0x10042 ? 0x200 : 0x300;
 	}
 	for (j = 0; j < n; j++) {

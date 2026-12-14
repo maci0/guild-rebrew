@@ -5,15 +5,15 @@ int fclose(void*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 /* ADDRESS: GOLDTL 0x00479ff0 */
 int shp_SaveShapeFile(const char* name, char* data)
 {
 	void* f;
 
 	f = _wfopen(name, str_wb);
-	if (f == 0)
+	if (f == 0) {
 		return 0;
+	}
 	fseek(f, 0, 0);
 	fwrite(data, *(int*) (data + 0x30), 1, f);
 	fclose(f);

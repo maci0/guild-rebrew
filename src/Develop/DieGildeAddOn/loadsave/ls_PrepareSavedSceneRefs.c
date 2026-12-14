@@ -30,9 +30,9 @@ void ls_PrepareSavedSceneRefs(void)
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	for (i = 0; i < 0x100; i++) {
-		if (((char*)lpGebaeudeINST)[i * 0xa9] != 0 && *(char**) (((char*)lpGebaeudeINST) + i * 0xa9 + 0x61) != 0) {
-			*(int*) (*(char**) (((char*)lpGebaeudeINST) + i * 0xa9 + 0x61) + SCENE_NODE_ID_OFFSET) =
-			    *(int*) (((char*)lpGebaeudeINST) + i * 0xa9 + 1);
+		if (((char*) lpGebaeudeINST)[i * 0xa9] != 0 && *(char**) (((char*) lpGebaeudeINST) + i * 0xa9 + 0x61) != 0) {
+			*(int*) (*(char**) (((char*) lpGebaeudeINST) + i * 0xa9 + 0x61) + SCENE_NODE_ID_OFFSET) =
+				*(int*) (((char*) lpGebaeudeINST) + i * 0xa9 + 1);
 		}
 	}
 	d3_SelectSceneContext(save, 1);

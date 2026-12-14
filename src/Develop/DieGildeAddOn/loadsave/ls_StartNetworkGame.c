@@ -9,13 +9,13 @@ extern signed char gm_SelectedMissionIndex;
 extern unsigned char gm_PlayerCount;
 #pragma intrinsic(strcpy)
 
-int sprintf(char *buf, const char *fmt, ...);
-char *strrchr(const char *s, int c);
-char *strcpy(char *dst, const char *src);
+int sprintf(char* buf, const char* fmt, ...);
+char* strrchr(const char* s, int c);
+char* strcpy(char* dst, const char* src);
 
-__declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *module, char *name, unsigned long size);
-__declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char *sec, const char *key,
-                                                              const char *value, const char *file);
+__declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* module, char* name, unsigned long size);
+__declspec(dllimport
+) int __stdcall WritePrivateProfileStringA(const char* sec, const char* key, const char* value, const char* file);
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 void d2_ShowNetworkLoadStatus(unsigned int a0);
@@ -30,15 +30,14 @@ int gm_ConvertUnitsToAmount(int timeout, char who);
 int d3_FindFreeSceneContext(void);
 int d3_SelectSceneContext(int a0, int a1);
 int d3_ClearSceneState(void);
-int d3_LoadScene(char *name, int a1, int a2);
+int d3_LoadScene(char* name, int a1, int a2);
 int d2_SetFormVisibility(int a0, int a1);
 int d2_ClearSurface(int a0);
 int gm_RandomMod(unsigned short a0);
 int d2_SetBackdropResource(int a0);
 int d2_RenderAndPresentFrame(void);
-void cm_RequestSysMessage(char id, char *args);
-int cm_SendAllocClientSpieler(int a0, int a1, short a2, char a3, int a4,
-                         char a5, char a6, char *a7, char *a8);
+void cm_RequestSysMessage(char id, char* args);
+int cm_SendAllocClientSpieler(int a0, int a1, short a2, char a3, int a4, char a5, char a6, char* a7, char* a8);
 int cm_GetCommandStatus(int i);
 int cm_GetCommandResult(int i);
 int d2_ShowMissionForEntity(int a0);

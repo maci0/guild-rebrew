@@ -1,7 +1,7 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
+
+#include <string.h>
 extern char* txt_TextEntries[];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
@@ -25,12 +25,12 @@ int ls_LoadTownData(void* stream)
 		}
 	}
 
-	for (ptr = (int)gm_SeasonTable + 8; ptr < (int)gm_SeasonTable + 0xd4d8; ptr += 0x2a90) {
+	for (ptr = (int) gm_SeasonTable + 8; ptr < (int) gm_SeasonTable + 0xd4d8; ptr += 0x2a90) {
 		char* inner;
 		int i;
 		char* hdr;
 
-		hdr = (char*)(ptr - 8);
+		hdr = (char*) (ptr - 8);
 		if (!ls_ReadVfsDataChecked(hdr, 4, 1, stream)) {
 			return 0;
 		}
@@ -46,7 +46,7 @@ int ls_LoadTownData(void* stream)
 
 		i = 0;
 		if (count > 0) {
-			inner = (char*)(ptr + 0x10);
+			inner = (char*) (ptr + 0x10);
 			do {
 				char* r;
 
@@ -90,15 +90,15 @@ int ls_LoadTownData(void* stream)
 		}
 	}
 
-	ptr2 = (int)(gm_TownTable + 0x48);
-	while (ptr2 < (int)(gm_TownTable + 0xc18)) {
+	ptr2 = (int) (gm_TownTable + 0x48);
+	while (ptr2 < (int) (gm_TownTable + 0xc18)) {
 		char* q;
 		char* b;
 		char* inner;
 		int i;
 
-		q = (char*)(ptr2 - 8);
-		b = (char*)(ptr2 - 0x48);
+		q = (char*) (ptr2 - 8);
+		b = (char*) (ptr2 - 0x48);
 		if (!ls_ReadVfsDataChecked(q - 0x40, 0x20, 1, stream)) {
 			return 0;
 		}
@@ -128,7 +128,7 @@ int ls_LoadTownData(void* stream)
 		}
 
 		i = 0;
-		inner = (char*)(ptr2 + 0x1c);
+		inner = (char*) (ptr2 + 0x1c);
 		do {
 			if (!ls_ReadVfsDataChecked(inner, 8, 1, stream)) {
 				return 0;
@@ -242,12 +242,12 @@ int ls_LoadTownData(void* stream)
 		char* s;
 		char c;
 
-		delta = (int)(gm_TownTable + 0x20);
+		delta = (int) (gm_TownTable + 0x20);
 		s = txt_TextEntries[ptr];
-		delta = delta - (int)s;
+		delta = delta - (int) s;
 		do {
 			c = *s;
-			*(char*)((int)s + delta) = c;
+			*(char*) ((int) s + delta) = c;
 			s++;
 		} while (c != 0);
 		return 1;

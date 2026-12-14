@@ -20,7 +20,6 @@ typedef struct {
 } Figure;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 Figure* ch_AllocateCharacterSlot(int);
 

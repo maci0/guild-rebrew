@@ -1,9 +1,8 @@
-#include <string.h>
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
+#include <string.h>
 extern int vfs_RootDir;
 extern char s_675504[];
 extern char s_6a24a8[];
@@ -36,7 +35,6 @@ extern int d3_SelectSceneContext(int, int);
 extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern int init_EnsureObjektSceneContext(char*);
 extern int init_AllocateGebaeudeSceneSlot(char*);
-
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */

@@ -3,25 +3,24 @@ extern char g_saved_dynasty_field[];
 extern int gm_NextObjectId;
 extern char s_gzip_mode_rb[];
 extern char g_dynasty_initial_trait_offset[];
-#include "../game/entity.h"
+#include "loadsave.h"
+
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
 #include "../../Units/vfs/vfs.h"
+#include "../../download_state.h"
 #include "../game/entity.h"
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
-#include <stdlib.h>
-#include "rebrew_types.h"
 #include "rebrew_globals.h"
-#include "../../download_state.h"
-#include "loadsave.h"
+#include "rebrew_types.h"
 
+#include <stdlib.h>
 
 extern unsigned int ls_ID2Ptr(void);
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
-
 
 extern int g_citizen_count;
 
@@ -64,7 +63,6 @@ extern int g_aux_entity_count; /* 0x101de454 */
 
 extern int g_save_info[2];
 
-
 int amt_fio_LoadAemter(void* stream, int version);
 
 /* Loads graveyard-specific data from a save file. Reads
@@ -75,7 +73,6 @@ int amt_fio_LoadAemter(void* stream, int version);
 
 extern int g_recv_game_buffer;
 
-
 #include <string.h>
 
 int gv_AllocGraveyardField(unsigned char* field);
@@ -85,14 +82,14 @@ extern int g_field_entry_count[4];
 
 /* SIZE 0x24 */
 typedef struct {
-	int id;           /* 0x00 */
-	int type;         /* 0x04 */
-	char data[0x10];  /* 0x08 */
-	char b18;         /* 0x18 */
-	char b19;         /* 0x19 */
-	char b1a;         /* 0x1a */
-	char b1b;         /* 0x1b */
-	void* worker;     /* 0x1c */
+	int id;            /* 0x00 */
+	int type;          /* 0x04 */
+	char data[0x10];   /* 0x08 */
+	char b18;          /* 0x18 */
+	char b19;          /* 0x19 */
+	char b1a;          /* 0x1a */
+	char b1b;          /* 0x1b */
+	void* worker;      /* 0x1c */
 	void* entry_table; /* 0x20 */
 } GraveyardSlot;
 
@@ -358,7 +355,6 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 	return 1;
 }
 
-
 extern int gm_RandomMod(int n);
 extern int amt_FindEntity26(int entity_id);
 extern int amt_FindEntity27(int entity_id);
@@ -382,7 +378,8 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 		flags |= 0x1000;
 		*(int*) ((char*) entity + 0x1cc) = flags;
 		amt_FindEntity26(*(int*) ((char*) entity + 4));
-	} else {
+	}
+	else {
 		flags = *(int*) ((char*) entity + 0x1cc);
 		flags |= 0x2000;
 		*(int*) ((char*) entity + 0x1cc) = flags;
@@ -390,7 +387,8 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 	}
 	*(unsigned short*) ((char*) entity + 0xa) = word_arg;
 	*(char*) ((char*) entity + 0xc) = 0;
-	for (cursor = (int) g_relationship_matrix_primary; cursor < (int) g_relationship_matrix_primary + 0x90000; cursor += 0x300) {
+	for (cursor = (int) g_relationship_matrix_primary; cursor < (int) g_relationship_matrix_primary + 0x90000;
+		 cursor += 0x300) {
 		i = 0;
 		off = cursor - (int) g_relationship_matrix_primary;
 		for (; i < 0x300; i++) {
@@ -416,13 +414,14 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 			(char) (long) ((float) (gm_RandomMod(0x2a) & 0xffff) + *(float*) &g_dynasty_initial_trait_offset);
 	}
 	*(char*) ((char*) entity + 0xd) = 9;
-	gm_AddObjekt(*(int*) ((char*) entity + 4),
-	             (unsigned short) g_entity_slot_table[(unsigned int) g_current_season * 189],
-	             0xf42400);
+	gm_AddObjekt(
+		*(int*) ((char*) entity + 4),
+		(unsigned short) g_entity_slot_table[(unsigned int) g_current_season * 189],
+		0xf42400
+	);
 	gm_RandomMod(2);
 	*(char*) ((char*) entity + 2) = 3;
 }
-
 
 /* Client-only savegame writers (TL 0x51ebc0, 0x51f170, 0x520860; discarded). Each writes what the
  * matching loader reads back: the object table, the 16 dynamic entities and the two relationship
@@ -1325,10 +1324,9 @@ int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, vo
 #include "../../Units/m_alloc/m_alloc.h"
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
+#include "save_header_tail.h"
 
 #include <stdlib.h>
-
-#include "save_header_tail.h"
 #if !defined(REBREW_SERVER)
 extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
 int d2_PackColorForPixelFormat(char a, char b, char c);
@@ -1436,7 +1434,8 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 #if !defined(REBREW_SERVER)
 		for (y = 0; y < 120; y++) {
 			for (x = 0; x < 160; x++) {
-				ls_SavePreviewPixels[n] = (unsigned short) d2_PackColorForPixelFormat(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
+				ls_SavePreviewPixels[n] =
+					(unsigned short) d2_PackColorForPixelFormat(buf[n * 3], buf[n * 3 + 1], buf[n * 3 + 2]);
 				n++;
 			}
 		}
@@ -1527,15 +1526,14 @@ int ls_LoadExistingEntities(void* arg1)
 #include "../../Units/m_alloc/m_alloc.h"
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
 
 #include <stdlib.h>
 #include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
 
 int ahm_AllocAhmInfo(void* stream, int slot);
 /* The box-buffer pointer is declared by bk_box.h. */
-
 
 /* Loads graveyard-specific data from a save file. Reads
  * production slots, worker assignments, and field states
@@ -1560,7 +1558,6 @@ int ahm_AllocAhmInfo(void* stream, int slot);
  * - Byte-exact at the link under the default `/O2 /Gd` (measured, whole-image
  *   .text 4740 -> 4735).  Under `/O2 /Gd /Ow` the 0x4b-0x4d arm emits
  *   `add esp,8` before `mov [ebx],eax` (the stores stop aliasing), 5 bytes. */
-
 
 unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 {
@@ -1795,10 +1792,20 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40), 0x10, 1, stream_ctx)) {
+		if (!ls_ReadVfsDataChecked(
+				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40),
+				0x10,
+				1,
+				stream_ctx
+			)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50), 0x10, 1, stream_ctx)) {
+		if (!ls_ReadVfsDataChecked(
+				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50),
+				0x10,
+				1,
+				stream_ctx
+			)) {
 			return 0;
 		}
 	}
@@ -1806,20 +1813,17 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 	return 1;
 }
 
-
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
 
 #include <stdlib.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
-
 
 /* 0x1009aca2: two bytes into the 0xac-byte entity records at g_entity_base. */
 #define g_dynamic_entities ((char*) g_entity_base + 2)
-
 
 /* Loads graveyard-specific data from a save file. Reads
  * production slots, worker assignments, and field states
@@ -1828,121 +1832,120 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 /* ADDRESS: GOLDDE 0x0050bd90 */
 int ls_LoadDynamicEntities(void* file)
 {
-    int i;
-    int count;
-    int i2;
-    char* record_cursor;
+	int i;
+	int count;
+	int i2;
+	char* record_cursor;
 
-    for (i = 0; i < 16; i++) {
+	for (i = 0; i < 16; i++) {
 
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac - 2], 2, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac], 0x10, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x12], 4, 1, file)) {
-            return 0;
-        }
-        if (ls_FileVersion >= 0x1002c) {
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x26], 4, 1, file)) {
-                return 0;
-            }
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x1a], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x1e], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x2a], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x2e], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x32], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x36], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x3e], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x42], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x46], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x4a], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x4e], 4, 1, file)) {
-            return 0;
-        }
-        if (ls_FileVersion >= 0x10014) {
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x52], 4, 1, file)) {
-                return 0;
-            }
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x56], 4, 1, file)) {
-                return 0;
-            }
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x5a], 4, 1, file)) {
-                return 0;
-            }
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x3a], 4, 1, file)) {
-                return 0;
-            }
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x62], 4, 1, file)) {
-                return 0;
-            }
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x66], 4, 1, file)) {
-                return 0;
-            }
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x6a], 4, 1, file)) {
-                return 0;
-            }
-        }
-        if (ls_FileVersion >= 0x10056) {
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x5e], 4, 1, file)) {
-                return 0;
-            }
-        }
-        else {
-            *(int*) (&g_dynamic_entities[i * 0xac + 0x5e]) = 0x3f800000;
-        }
-        if (ls_FileVersion >= 0x10015) {
-            count = (ls_FileVersion < 0x10046) ? 0x0e : 0x11;
-            for (i2 = 0; i2 < count; i2++) {
-                if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x72 + i2], 1, 1, file)) {
-                    return 0;
-                }
-            }
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x86], 4, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x8a], 0x10, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x9a], 0x0c, 1, file)) {
-            return 0;
-        }
-        if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0xa6], 4, 1, file)) {
-            return 0;
-        }
-        if (ls_FileVersion >= 0x10018) {
-            if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x6e], 4, 1, file)) {
-                return 0;
-            }
-        }
-    }
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac - 2], 2, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac], 0x10, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x12], 4, 1, file)) {
+			return 0;
+		}
+		if (ls_FileVersion >= 0x1002c) {
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x26], 4, 1, file)) {
+				return 0;
+			}
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x1a], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x1e], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x2a], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x2e], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x32], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x36], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x3e], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x42], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x46], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x4a], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x4e], 4, 1, file)) {
+			return 0;
+		}
+		if (ls_FileVersion >= 0x10014) {
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x52], 4, 1, file)) {
+				return 0;
+			}
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x56], 4, 1, file)) {
+				return 0;
+			}
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x5a], 4, 1, file)) {
+				return 0;
+			}
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x3a], 4, 1, file)) {
+				return 0;
+			}
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x62], 4, 1, file)) {
+				return 0;
+			}
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x66], 4, 1, file)) {
+				return 0;
+			}
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x6a], 4, 1, file)) {
+				return 0;
+			}
+		}
+		if (ls_FileVersion >= 0x10056) {
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x5e], 4, 1, file)) {
+				return 0;
+			}
+		}
+		else {
+			*(int*) (&g_dynamic_entities[i * 0xac + 0x5e]) = 0x3f800000;
+		}
+		if (ls_FileVersion >= 0x10015) {
+			count = (ls_FileVersion < 0x10046) ? 0x0e : 0x11;
+			for (i2 = 0; i2 < count; i2++) {
+				if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x72 + i2], 1, 1, file)) {
+					return 0;
+				}
+			}
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x86], 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x8a], 0x10, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x9a], 0x0c, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0xa6], 4, 1, file)) {
+			return 0;
+		}
+		if (ls_FileVersion >= 0x10018) {
+			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x6e], 4, 1, file)) {
+				return 0;
+			}
+		}
+	}
 
-    return 1;
+	return 1;
 }
-
 
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -2266,11 +2269,10 @@ int ls_LoadEntities(void* ctx)
 #include "../../Units/m_alloc/m_alloc.h"
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
 
 #include <stdlib.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
-
 
 /* ls_LoadTownData -- two-phase save load.  Phase 1 walks the per-player
  * building-slot table (0x1009b768, stride 0x2a90): 4 header dwords, then
@@ -2327,7 +2329,8 @@ int ls_LoadEntities(void* ctx)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int ls_LoadTownData(void* file)
 {
-	int count; extern unsigned char g_city_records[];
+	int count;
+	extern unsigned char g_city_records[];
 	int ptr;
 	int ptr2;
 	void* ctx;
@@ -2405,7 +2408,6 @@ int ls_LoadTownData(void* file)
 				inner += 0x80;
 			} while (i < count);
 		}
-
 	}
 
 	ptr2 = (int) g_city_records + 0x48;
@@ -2613,7 +2615,6 @@ int ls_LoadRelationships(void* stream_ctx)
 	return 1;
 }
 
-
 /* RELOC, 491/491. The entity loop indexes from the record base (rec = entity_cursor - */
 /* 0x170, positive offsets) so msvc6 keeps the address CSE out of the */
 /* null-check; with entity_cursor-relative negative offsets it hoists `lea [esi-4]` above */
@@ -2644,30 +2645,38 @@ unsigned int ls_ID2Ptr(void)
 	g_entity_table_end = gm_LookupEntityRecordById(g_entity_table_end);
 	if (g_entity_table_end == 0) {
 #if !defined(REBREW_SERVERDE)
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x1016,
-		    "ls_ID2Ptr(): Stadtspieler Id not found", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
+			0x1016,
+			"ls_ID2Ptr(): Stadtspieler Id not found",
+			1
+		);
 #endif
 		return 0;
 	}
 	g_active_player_count = (int) gm_StartFilteredEntitySearch(1, 5, 0xa);
 	if (ls_FileVersion >= 0x10017) {
-		for (id_cursor = (int*) &g_save_extra_field; (int) id_cursor < (int) ((char*) &g_save_extra_field + 0x20); id_cursor++) {
+		for (id_cursor = (int*) &g_save_extra_field; (int) id_cursor < (int) ((char*) &g_save_extra_field + 0x20);
+			 id_cursor++) {
 			*id_cursor = gm_LookupEntityRecordById(*id_cursor);
 		}
 	}
-	for (entity_cursor = (unsigned char*) g_slot_table + 0x170; (int) entity_cursor < (int) g_slot_table + 0x65570; entity_cursor += 0x21c) {
+	for (entity_cursor = (unsigned char*) g_slot_table + 0x170; (int) entity_cursor < (int) g_slot_table + 0x65570;
+		 entity_cursor += 0x21c) {
 		rec = entity_cursor - 0x170;
 		if (*(unsigned short*) rec == 0xffff) {
 			continue;
 		}
 		if (*(int*) (rec + 0x16c) == -1) {
 			*(int*) (rec + 0x16c) = 0;
-		} else {
+		}
+		else {
 			gm_ResolveEntityById((void**) (rec + 0x16c), 0, 0, *(int*) (rec + 0x16c));
 		}
 		if (*(int*) (rec + 0x170) == -1) {
 			*(int*) (rec + 0x170) = 0;
-		} else {
+		}
+		else {
 			gm_ResolveEntityById((void**) (rec + 0x170), 0, 0, *(int*) (rec + 0x170));
 		}
 	}
@@ -2680,14 +2689,20 @@ unsigned int ls_ID2Ptr(void)
 		if (*(int*) (record_cursor + 6) != -1) {
 			if (!gm_ResolveEntityById(&v1, &v2, &v3, *(int*) (record_cursor + 6))) {
 #if !defined(REBREW_SERVERDE)
-				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c", 0x1050,
-				    "ls_ID2Ptr(): Houston, wir haben ein Problem...", 1);
+				LogMessageInternal(
+					"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
+					0x1050,
+					"ls_ID2Ptr(): Houston, wir haben ein Problem...",
+					1
+				);
 #endif
-			} else if (v1 != 0) {
+			}
+			else if (v1 != 0) {
 				node = *(void**) (v1 + 0x5d);
 				if (node == 0) {
 					*(void**) (v1 + 0x5d) = record_cursor;
-				} else {
+				}
+				else {
 					if (*(void**) ((char*) node + 0x3f) != 0) {
 						nxt = node;
 						do {
@@ -2697,11 +2712,13 @@ unsigned int ls_ID2Ptr(void)
 					}
 					*(void**) ((char*) node + 0x3f) = record_cursor;
 				}
-			} else if (v2 != 0) {
+			}
+			else if (v2 != 0) {
 				node = *(void**) (v2 + 0x14);
 				if (node == 0) {
 					*(void**) (v2 + 0x14) = record_cursor;
-				} else {
+				}
+				else {
 					if (*(void**) ((char*) node + 0x3f) != 0) {
 						nxt = node;
 						do {
@@ -2711,11 +2728,13 @@ unsigned int ls_ID2Ptr(void)
 					}
 					*(void**) ((char*) node + 0x3f) = record_cursor;
 				}
-			} else {
+			}
+			else {
 				node = *(void**) (v3 + 0x178);
 				if (node == 0) {
 					*(void**) (v3 + 0x178) = record_cursor;
-				} else {
+				}
+				else {
 					if (*(void**) ((char*) node + 0x3f) != 0) {
 						nxt = node;
 						do {
@@ -2735,7 +2754,6 @@ unsigned int ls_ID2Ptr(void)
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
 /* Canonical definition lives in game/spiel_c/gm_NextEntityQueryMatch.c. */
 
-
 /* ADDRESS: SERVERDE 0x10012f20 */
 int srv_RecvGame(void)
 {
@@ -2743,7 +2761,11 @@ int srv_RecvGame(void)
 	int load_status;
 	char* entity_state_ptr;
 
-	file_handle = vfs_OpenStream((unsigned char*) g_download_buffer, g_download_total_size, s_gzip_mode_rb); /* shortcut: integer buffer view; type after download-state ownership review. */
+	file_handle = vfs_OpenStream(
+		(unsigned char*) g_download_buffer,
+		g_download_total_size,
+		s_gzip_mode_rb
+	); /* shortcut: integer buffer view; type after download-state ownership review. */
 	if (file_handle == 0) {
 #if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
@@ -2773,14 +2795,14 @@ int srv_RecvGame(void)
 		return 0;
 	}
 	*(int*) &g_entity_table_end = 0;
-	if (ls_ReadVfsDataChecked((void*) &gm_NextObjectId, 4, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &g_chain_id_start, 4, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &gm_CurrentYear, 0xe, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &g_current_season, 1, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &g_entity_table_end, 4, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &g_next_family_index, 4, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0
-		|| ls_ReadVfsDataChecked((void*) &g_citizen_count, 4, 1, file_handle) == 0) {
+	if (ls_ReadVfsDataChecked((void*) &gm_NextObjectId, 4, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &g_chain_id_start, 4, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &gm_CurrentYear, 0xe, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &g_current_season, 1, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &g_entity_table_end, 4, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &g_next_family_index, 4, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &g_citizen_count, 4, 1, file_handle) == 0) {
 #if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
@@ -2801,7 +2823,8 @@ int srv_RecvGame(void)
 	}
 	if (ls_FileVersion >= 0x1003d) {
 		ls_ReadVfsDataChecked((void*) &g_sequence_counter, 4, 1, file_handle);
-	} else {
+	}
+	else {
 		g_sequence_counter = 1000000;
 	}
 	load_status = ls_LoadExistingEntities(file_handle);
@@ -2866,8 +2889,7 @@ int srv_RecvGame(void)
 	}
 	entity_state_ptr = (char*) &g_entity_state_base;
 	do {
-		if (*(unsigned short*) (entity_state_ptr - 2) != 0xffff &&
-			*entity_state_ptr == '\x06') {
+		if (*(unsigned short*) (entity_state_ptr - 2) != 0xffff && *entity_state_ptr == '\x06') {
 			*entity_state_ptr = '\x05';
 		}
 		entity_state_ptr = entity_state_ptr + 0x21c;

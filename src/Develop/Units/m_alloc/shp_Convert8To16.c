@@ -1,9 +1,9 @@
-#include <string.h>
 #include "Develop/Units/m_alloc/shp_shape_header.h"
+
+#include <string.h>
 extern unsigned short shp_HalfPixelMask16;
 extern char str_d2_shp_NewShape[16];
 extern char str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha[70];
-
 
 void ReportClientMessage(char*);
 void* m_alloc(unsigned int, char*);
@@ -51,7 +51,11 @@ int shp_Convert8To16(char* raw)
 	hdr = (unsigned int*) ((char*) res + 0x32);
 	color = pal;
 	for (i = 0; i < 0x100; i++) {
-		*color++ = d2_PackColorForPixelFormat(((unsigned char*) shp_ActivePalette)[i * 4], ((unsigned char*) shp_ActivePalette)[i * 4 + 1], ((unsigned char*) shp_ActivePalette)[i * 4 + 2]);
+		*color++ = d2_PackColorForPixelFormat(
+			((unsigned char*) shp_ActivePalette)[i * 4],
+			((unsigned char*) shp_ActivePalette)[i * 4 + 1],
+			((unsigned char*) shp_ActivePalette)[i * 4 + 2]
+		);
 	}
 	for (i = 0; i < ((SHP_SHAPE_HEADER*) raw)->f_a.u16; i++) {
 		*hdr = *q;

@@ -1,6 +1,7 @@
-#include <string.h>
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -63,7 +64,8 @@ int ls_LoadCutscenes(void* fp)
 			if (!ls_ReadVfsDataChecked(&p->field34[0], 4, 0x10, fp)) {
 				return 0;
 			}
-		} else {
+		}
+		else {
 			if (!ls_ReadVfsDataChecked(buf, 0x40, 0x10, fp)) {
 				return 0;
 			}
@@ -81,7 +83,8 @@ int ls_LoadCutscenes(void* fp)
 			if (!ls_ReadVfsDataChecked(&p->pad18[0], 0xe, 1, fp)) {
 				return 0;
 			}
-		} else {
+		}
+		else {
 			*(pos14_7f4c00*) (&p->pad18[0]) = gm_GameTime;
 			gm_AddTime(&p->pad18[0], i + 1, 0, 0);
 		}
@@ -89,7 +92,8 @@ int ls_LoadCutscenes(void* fp)
 			if (!ls_ReadVfsDataChecked(&p->pad0[0xc], 4, 1, fp)) {
 				return 0;
 			}
-		} else {
+		}
+		else {
 			*(int*) (&p->pad0[0xc]) = -1;
 		}
 	}

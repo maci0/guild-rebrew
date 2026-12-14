@@ -64,7 +64,8 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		add ecx, ebx
 		rep stosb
 	}
-	if (fscanf(fp, "%s", sbs_BankManager) == -1) {
+	if (fscanf(fp, "%s", sbs_BankManager) == -1)
+	{
 		result = -1;
 		goto after_banks;
 	}
@@ -88,7 +89,8 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		node = m_alloc(0x108, "sbs_Load");
 		if (tail != 0) {
 			*(void**) ((char*) tail + 0x104) = node;
-		} else {
+		}
+		else {
 			*(void**) (sbs_BankManager + 0x38) = node;
 		}
 		tail = node;
@@ -114,7 +116,8 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 			add ecx, ebx
 			rep stosb
 		}
-		for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~")) {
+		for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~"))
+		{
 			*p = 0x20;
 		}
 		strncpy(node, buf, 0x100);
@@ -143,7 +146,8 @@ after_banks:
 		node = m_alloc(0x40, "sbs_Load");
 		if (prev != 0) {
 			prev->f_3c.vp = node;
-		} else {
+		}
+		else {
 			*(void**) (sbs_BankManager + 0x3c) = node;
 		}
 		hdr = node;
@@ -169,7 +173,8 @@ after_banks:
 			add ecx, ebx
 			rep stosb
 		}
-		for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~")) {
+		for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~"))
+		{
 			*p = 0x20;
 		}
 		strncpy(hdr, buf, 0x32);
@@ -184,7 +189,8 @@ after_banks:
 			node = m_alloc(0x108, "sbs_Load");
 			if (tail == 0) {
 				*(void**) ((char*) hdr + 0x38) = node;
-			} else {
+			}
+			else {
 				*(void**) ((char*) tail + 0x104) = node;
 			}
 			tail = node;
@@ -210,7 +216,8 @@ after_banks:
 				add ecx, ebx
 				rep stosb
 			}
-			for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~")) {
+			for (p = strstr(buf, "~"); p != 0; p = strstr(p + 1, "~"))
+			{
 				*p = 0x20;
 			}
 			strncpy(node, buf, 0x100);

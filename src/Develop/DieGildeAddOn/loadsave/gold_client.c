@@ -10,9 +10,9 @@ struct SAVED_SCENE_REF {
 };
 #pragma pack()
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
-#define ls_SavedSceneRefs ((struct SAVED_SCENE_REF *)((char *)cm_CommandStatusQueue + 1))
+#include "Develop/client_types.h"
+#define ls_SavedSceneRefs ((struct SAVED_SCENE_REF*) ((char*) cm_CommandStatusQueue + 1))
 
 void d3_SelectSceneContext(int, int);
 int gm_LookupEntityRecordById(int);
@@ -67,8 +67,7 @@ int ls_SaveSceneWithBuildingIds(int a)
 	d3_SelectSceneContext(0, 1);
 	for (i = 0; i < 0x100; i++) {
 		if (lpGebaeudeINST[i * 0xa9] != 0 && *(char**) (lpGebaeudeINST + i * 0xa9 + 0x61) != 0) {
-			*(int*) (*(char**) (lpGebaeudeINST + i * 0xa9 + 0x61) + 0x200) =
-			    *(int*) (lpGebaeudeINST + i * 0xa9 + 1);
+			*(int*) (*(char**) (lpGebaeudeINST + i * 0xa9 + 0x61) + 0x200) = *(int*) (lpGebaeudeINST + i * 0xa9 + 1);
 		}
 	}
 	d3_WriteSceneFile(0, a);

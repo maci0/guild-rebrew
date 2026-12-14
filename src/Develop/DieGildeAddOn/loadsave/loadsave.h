@@ -22,7 +22,6 @@ int ls_LoadSavegame(char* cpath);
 char d3_BindBuildingSceneObjects(char* e);
 #endif
 
-
 void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* entity);
 extern int ls_FileVersion;
 int ls_SaveDynamicEntities(void* f);
@@ -32,7 +31,7 @@ int srv_RecvGame(void);
 #ifndef REBREW_SERVER
 int ls_CanSaveGame(void);
 void ls_FreeList774a78(void);
-int ls_LoadActionsAndEvents(void *S);
+int ls_LoadActionsAndEvents(void* S);
 int ls_LoadAlchemyDrawSlots(void* file);
 int ls_LoadCharacter(void* stream);
 int ls_LoadClientBuildingEntityState(void* stream);
@@ -58,7 +57,6 @@ int ls_SaveRenderSlots(int f);
 extern int ls_SaveVersion;
 int ls_SendGame(char* path);
 #endif
-
 
 extern char str_ls_tmp[];
 

@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 /* Client building-table reader. Stream is an opaque VFS pointer, not a VFS_FILE. */
 
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 void gm_ResetAllEntities(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
@@ -14,7 +14,6 @@ void* memset(void* dst, int value, unsigned int count);
 extern unsigned char* g_entity_ptr;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_aux_entity_count;
-
 
 /* ADDRESS: GOLD 0x0051d580 */
 /* ADDRESS: GOLDTL 0x00522510 */
@@ -124,28 +123,68 @@ int ls_LoadClientBuildingEntityState(void* stream)
 			if (building_entity[0] == 0x1e) {
 				((BUILDING_RECORD*) building_entity)->f_71.s32 = (int) m_alloc(0x600, "f3g:PlantMap");
 				for (load_result = 0; load_result < 0x40; load_result++) {
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18), 4, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18),
+							4,
+							1,
+							stream
+						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 4), 4, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 4),
+							4,
+							1,
+							stream
+						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 8), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 8),
+							1,
+							1,
+							stream
+						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 9), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 9),
+							1,
+							1,
+							stream
+						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xa), 2, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xa),
+							2,
+							1,
+							stream
+						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0x10), 4, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0x10),
+							4,
+							1,
+							stream
+						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xc), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xc),
+							1,
+							1,
+							stream
+						)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xd), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked(
+							(void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xd),
+							1,
+							1,
+							stream
+						)) {
 						return 0;
 					}
 					*(int*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0x14) = 0;
@@ -159,7 +198,8 @@ int ls_LoadClientBuildingEntityState(void* stream)
 					if (!ls_ReadVfsDataChecked(building_entity + 0x65, 0x30, 1, stream)) {
 						return 0;
 					}
-					((BUILDING_RECORD*) building_entity)->f_65.s32 = gv_AllocGraveyardField((unsigned char*) building_entity);
+					((BUILDING_RECORD*) building_entity)->f_65.s32 =
+						gv_AllocGraveyardField((unsigned char*) building_entity);
 					goto label_tail;
 				}
 				if (load_result == 0) {
@@ -217,10 +257,20 @@ int ls_LoadClientBuildingEntityState(void* stream)
 		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40), 0x10, 1, stream)) {
+		if (!ls_ReadVfsDataChecked(
+				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40),
+				0x10,
+				1,
+				stream
+			)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50), 0x10, 1, stream)) {
+		if (!ls_ReadVfsDataChecked(
+				(void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50),
+				0x10,
+				1,
+				stream
+			)) {
 			return 0;
 		}
 	}

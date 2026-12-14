@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-#include <string.h>
 #include "Develop/Units/Msx/sbs_set_record.h"
-extern char str_sbs_AddVar[11];
 
+#include <string.h>
+extern char str_sbs_AddVar[11];
 
 SBS_SET_RECORD* sbs_FindSet(char* s);
 char* m_alloc(int size, char* tag);

@@ -20,23 +20,31 @@ int ls_LoadMissionJobs(void* stream)
 {
 	int i;
 
-	if (stream == 0)
+	if (stream == 0) {
 		return 0;
-	if (!ls_ReadVfsDataChecked(&(*(char*)&gm_SelectedMissionIndex), 1, 1, stream))
+	}
+	if (!ls_ReadVfsDataChecked(&(*(char*) &gm_SelectedMissionIndex), 1, 1, stream)) {
 		return 0;
+	}
 	for (i = 0; i < 128; i++) {
-		if (!ls_ReadVfsDataChecked(&((rec24*)gm_MissionJobs)[i].f0, 4, 1, stream))
+		if (!ls_ReadVfsDataChecked(&((rec24*) gm_MissionJobs)[i].f0, 4, 1, stream)) {
 			return 0;
-		if (!ls_ReadVfsDataChecked(&((rec24*)gm_MissionJobs)[i].f4, 4, 1, stream))
+		}
+		if (!ls_ReadVfsDataChecked(&((rec24*) gm_MissionJobs)[i].f4, 4, 1, stream)) {
 			return 0;
-		if (!ls_ReadVfsDataChecked(((rec24*)gm_MissionJobs)[i].st, 0xe, 1, stream))
+		}
+		if (!ls_ReadVfsDataChecked(((rec24*) gm_MissionJobs)[i].st, 0xe, 1, stream)) {
 			return 0;
-		if (!ls_ReadVfsDataChecked(&((rec24*)gm_MissionJobs)[i].f18, 4, 1, stream))
+		}
+		if (!ls_ReadVfsDataChecked(&((rec24*) gm_MissionJobs)[i].f18, 4, 1, stream)) {
 			return 0;
-		if (!ls_ReadVfsDataChecked(&((rec24*)gm_MissionJobs)[i].f1c, 4, 1, stream))
+		}
+		if (!ls_ReadVfsDataChecked(&((rec24*) gm_MissionJobs)[i].f1c, 4, 1, stream)) {
 			return 0;
-		if (!ls_ReadVfsDataChecked(&((rec24*)gm_MissionJobs)[i].f20, 1, 1, stream))
+		}
+		if (!ls_ReadVfsDataChecked(&((rec24*) gm_MissionJobs)[i].f20, 1, 1, stream)) {
 			return 0;
+		}
 	}
 	return 1;
 }
