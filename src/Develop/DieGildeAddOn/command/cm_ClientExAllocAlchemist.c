@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int rand(void);
+#include <stdlib.h>
 int srv_SeedRandom(int);
 int ahm_ExAllocAlchemist(int *);
 
