@@ -39976,3 +39976,7 @@ Both English clients linked and both server DLLs matched the references byte for
 ## 2026-12-14 Rebrew 6.156.0
 
 The maintainer requested the latest Rebrew release on main. Rebrew 6.156.0 upgrades its dependencies to their latest releases (cachetools 8) and adopts the rule names of ruff 0.17.7 and ty 1.4.0. Updated the package pins and lockfile from 6.155.0; the lock also moved cachetools 7.3.6 to 8.0.5 and idna 3.21 to 3.22. `rebrew --version` reports 6.156.0 and 272 script tests passed (the live cross-import test skipped without the original binaries). `rebrew lint --all-targets` reports one error, E001 on `gm_DamageRandomBuilding.c` (address anchor conflicts with the stored binding `GOLD.gm_DamageRandomBuilding.c`), which Rebrew 6.155.0 reports on the same tree; the bump does not add it.
+
+## 2026-12-14 Restore the Gold building damage binding
+
+Reversed the source consolidation in e4937cfec after it left the Gold row bound to a deleted file. The maintainer requested the fix as part of the Rebrew bump. Restored the existing Gold definition and its anchor without changing the stored claim. Rebrew 6.156.0 measured Gold RELOC at 99.44%.
