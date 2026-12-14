@@ -7,10 +7,11 @@
 
 typedef struct
 {
-	int a;
-	int b;
-	short c;
-} Small10;
+	int entity_id;
+	unsigned char first_office_kind;
+	unsigned char second_office_kind;
+	int cost;
+} OFFICE_SWAP_BODY;
 /* SIZE 0xa */
 
 #pragma pack(pop)
@@ -18,11 +19,11 @@ typedef struct
 /* ADDRESS: GOLD 0x004c5fe0 */
 /* ADDRESS: GOLDTL 0x004c6b60 */
 /* ADDRESS: GOLDDE 0x004b4360 */
-void cm_SendSwapOfficeOccupants(Small10* body)
+void cm_SendSwapOfficeOccupants(OFFICE_SWAP_BODY* body)
 {
 	char buf[0x9c];
 
 	buf[0] = cmdt_SIM_COMMAND;
-	*(Small10*) (buf + 0x10) = *body;
+	*(OFFICE_SWAP_BODY*) (buf + 0x10) = *body;
 	cm_EnqueueClientPacket(buf);
 }

@@ -13,7 +13,7 @@ typedef struct {
 	int f34;
 	float f38;
 	char pad3c[0x44];
-} slot80;
+} MARKT_SLOT;
 /* SIZE 0x80 */
 
 #pragma pack(1)
@@ -30,7 +30,7 @@ typedef struct {
 	float f27;
 	float f2b;
 	char pad2f[0x6d];
-} msg9c;
+} MARKT_SLOT_DELTA_MSG;
 /* SIZE 0x9c */
 #pragma pack()
 
@@ -40,13 +40,13 @@ typedef struct {
 /* ADDRESS: GOLD 0x004c5710 */
 /* ADDRESS: GOLDTL 0x004c61d0 */
 /* ADDRESS: GOLDDE 0x004b3a90 */
-int cm_SendMarktSlotDelta(slot80* e, unsigned char kind)
+int cm_SendMarktSlotDelta(MARKT_SLOT* e, unsigned char kind)
 {
-	slot80 l;
-	msg9c m;
-	slot80* s;
+	MARKT_SLOT l;
+	MARKT_SLOT_DELTA_MSG m;
+	MARKT_SLOT* s;
 
-	s = (slot80*) gm_FindSlotById(kind, e->id);
+	s = (MARKT_SLOT*) gm_FindSlotById(kind, e->id);
 	l = *e;
 	m.kind = 0x40;
 	l.f10 -= s->f10;
