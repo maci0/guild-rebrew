@@ -1,4 +1,4 @@
-int cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDTL 0x004c5d60 */
 /* ADDRESS: GOLD 0x004c52a0 */
@@ -11,5 +11,5 @@ void cm_RequestSpawnBuildingCharacter(int id, int type, int sub)
 	*(int*) (buf + 0x10) = id;
 	*(int*) (buf + 0x14) = type;
 	*(int*) (buf + 0x18) = sub;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

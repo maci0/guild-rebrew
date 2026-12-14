@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/evidence_link.h"
 #pragma pack(push, 1)
 typedef Rec2d_9a3800 Rec2d;
 /* SIZE 0x2d */
 #pragma pack(pop)
 
 extern Rec2d_9a3800 cm_CrimeRecords[512];
-extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
 /* ADDRESS: GOLD 0x004f4350 */
 /* ADDRESS: GOLDTL 0x004f6740 */

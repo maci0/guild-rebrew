@@ -2,12 +2,10 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 int cm_ResolveSpecialEntityId(char*, int);
-int gm_ResolveEntityById(int*, char**, int*, int);
 int gm_QueryEntities(int, int, int, int);
 int gm_eval_SlotVoll(char*, int, int);
-int gm_CheckInventoryCapacity(int, int, int);
-int gm_QueryEntitySum(int, char);
 
 /* ADDRESS: GOLDTL 0x004c6f70 */
 /* ADDRESS: GOLD 0x004c63e0 */
@@ -26,7 +24,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	if (request->f_14 != -1) {
 		id = cm_ResolveSpecialEntityId((char*) request, request->f_14);
 		request->f_14 = id;
-		if (gm_ResolveEntityById(&v13, &record, &v12, id) == 0) {
+		if (gm_ResolveEntityById((void**) &v13, (void**) &record, (void**) &v12, id) == 0) {
 			return 1;
 		}
 		if (v13 != 0) {
@@ -49,7 +47,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	if (request->f_10 != -1) {
 		id = cm_ResolveSpecialEntityId((char*) request, request->f_10);
 		request->f_10 = id;
-		if (gm_ResolveEntityById(&v14, &record, &v12, id) == 0) {
+		if (gm_ResolveEntityById((void**) &v14, (void**) &record, (void**) &v12, id) == 0) {
 			return 1;
 		}
 		if (v14 != 0) {
@@ -69,13 +67,13 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 			obj = (int) gm_ResolveParentEntity((short*) record);
 		}
 		else {
-			if (gm_CheckInventoryCapacity(v12, request->f_18, request->f_1f) < request->f_1f) {
+			if (gm_CheckInventoryCapacity((char*) v12, request->f_18, request->f_1f) < request->f_1f) {
 				return 1;
 			}
 			obj = v12;
 		}
 		if (request->f_23 != 0 && obj != 0) {
-			if (gm_QueryEntitySum(*(int*) (obj + 0x178), request->f_1e.c) < request->f_1f * request->f_23) {
+			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (obj + 0x178), request->f_1e.c) < request->f_1f * request->f_23) {
 				return 1;
 			}
 		}

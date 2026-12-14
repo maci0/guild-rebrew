@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-extern char str_rb[3];
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_tmp[4];
 
 typedef struct BmpInfo {
@@ -27,9 +28,6 @@ typedef struct Surface {
 	int fmt;
 } Surface;
 
-void* m_alloc(int, int);
-void m_FreeTracked(void*);
-
 /* ADDRESS: GOLDTL 0x00475a00 */
 /* ADDRESS: GOLDDE 0x00468080 */
 int d2_LoadBmpToSurface(char* name, Surface* s)
@@ -51,7 +49,7 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 	unsigned char t;
 	void* f;
 
-	f = _wfopen(name, str_rb);
+	f = _wfopen(name, (char*) str_rb);
 	if (f != 0) {
 		fseek(f, 0xe, 0);
 		fread(&bi, 1, 0x28, f);
@@ -60,7 +58,7 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 			h = bi.height;
 			rev = h >= 0;
 			bi.height = abs(h);
-			buf = m_alloc(abs(bi.height) * bi.width * 3, str_tmp);
+			buf = (unsigned char*) m_alloc(abs(bi.height) * bi.width * 3, str_tmp);
 			i = 0;
 			row = bi.width * 3;
 			if (bi.height > 0) {

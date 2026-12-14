@@ -1,12 +1,11 @@
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdlib.h>
 extern int cm_LastEntityId;
-void srv_SeedRandom(int a0);
-int cm_ResolveSpecialEntityId(void* a0, int a1);
-int gm_StartFilteredEntitySearch(int a0, int a1, int a2);
-int gm_AllocClientSpieler(int a0, int a1, int a2, unsigned short a3, int a4, int a5, int a6, int a7);
+int cm_ResolveSpecialEntityId(void*, int);
+int gm_AllocClientSpieler(int, int, int, unsigned short, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c7790 */
 /* ADDRESS: GOLDDE 0x004b4f70 */
@@ -30,7 +29,7 @@ int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 	else {
 		v = cm_ResolveSpecialEntityId(packet, v);
 		packet->f_1f = v;
-		arg = gm_StartFilteredEntitySearch(1, 1, v);
+		arg = (int) gm_StartFilteredEntitySearch(1, 1, v);
 		if (arg == 0) {
 			return 1;
 		}

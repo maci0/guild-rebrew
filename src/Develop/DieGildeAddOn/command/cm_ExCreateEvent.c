@@ -5,14 +5,13 @@ typedef Msg_aed340 Msg;
 /* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char cm_MessageBoxText[];
-extern int he_NextEventSerial;
 
-char* gm_LookupEntityRecordById(int);
 int d2_IsPrivilegeMessageEnabled(int);
 char* he_CreateEventFromRequest(Msg*);
-char* m_alloc(int, char*);
 
 /* ADDRESS: GOLDTL 0x004c9160 */
 /* ADDRESS: GOLD 0x004c85c0 */
@@ -25,7 +24,7 @@ int cm_ExCreateEvent(char* packet, char* reply)
 	char* s2;
 
 	m = *(Msg*) cm_IncomingPacketData;
-	o = gm_LookupEntityRecordById(m.who);
+	o = (char*) gm_LookupEntityRecordById(m.who);
 	if (nt_ClientSocket != -1) {
 		if (m.flags & 1) {
 			if (o == 0) {
@@ -51,13 +50,13 @@ int cm_ExCreateEvent(char* packet, char* reply)
 	if (*w == 0x11) {
 		if (w[0xf0] & 0x10) {
 			s2 = cm_MessageBoxText + strlen(cm_MessageBoxText) + 1;
-			*(char**) (w + 0x7c) = m_alloc(strlen(s2) + strlen(cm_MessageBoxText) + 2, "messagebox");
+			*(char**) (w + 0x7c) = (char*) m_alloc(strlen(s2) + strlen(cm_MessageBoxText) + 2, "messagebox");
 			strcpy(*(char**) (w + 0x7c), cm_MessageBoxText);
 			strcpy(*(char**) (w + 0x7c) + strlen(cm_MessageBoxText) + 1, s2);
 			*(int*) (w + 0x80) = strlen(s2) + strlen(cm_MessageBoxText) + 2;
 		}
 		else {
-			*(char**) (w + 0x7c) = m_alloc(strlen(cm_MessageBoxText) + 1, "messagebox");
+			*(char**) (w + 0x7c) = (char*) m_alloc(strlen(cm_MessageBoxText) + 1, "messagebox");
 			strcpy(*(char**) (w + 0x7c), cm_MessageBoxText);
 			*(int*) (w + 0x80) = strlen(*(char**) (w + 0x7c)) + 1;
 		}

@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
 #include <string.h>
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004c64b0 */
 /* ADDRESS: GOLD 0x004c59f0 */
@@ -26,5 +26,5 @@ void cm_SendAllocCharacter(
 	buf[0x20] = variant;
 	buf[0x21] = itemId;
 	strcpy(buf + 0x26, name);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }
