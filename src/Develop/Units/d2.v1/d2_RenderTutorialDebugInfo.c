@@ -1,5 +1,3 @@
-
-
 extern int* d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_TutorialExecStateNames[];

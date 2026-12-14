@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/client_types.h"
 extern Slot_779d00 main_CameraBookmarks[];
 

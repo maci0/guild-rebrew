@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x10 */
 struct fsm {
 	int state;

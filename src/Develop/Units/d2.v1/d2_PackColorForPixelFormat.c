@@ -1,5 +1,3 @@
-
-
 extern int d3_RenderPixelFormat;
 
 /* ADDRESS: GOLDDE 0x00419760 */

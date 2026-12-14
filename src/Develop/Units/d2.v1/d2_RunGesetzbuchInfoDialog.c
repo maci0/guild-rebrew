@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_Gesetze_Gesetzbuch_Info[];

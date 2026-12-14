@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0xc */
 #include "Develop/client_types.h"
 typedef Slot_779d00 Slot;

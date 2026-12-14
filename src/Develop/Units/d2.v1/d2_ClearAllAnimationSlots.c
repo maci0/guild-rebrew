@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 void d2_ClearAllAnimationSlots(void)

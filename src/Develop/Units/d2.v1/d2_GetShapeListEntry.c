@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x0047a070 */
 /* ADDRESS: GOLDDE 0x00469320 */
 char* d2_GetShapeListEntry(char* p, int i)

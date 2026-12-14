@@ -1,6 +1,3 @@
-
-
-
 typedef struct Node Node;
 
 /* SIZE 0x8 */

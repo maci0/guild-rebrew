@@ -1,5 +1,3 @@
-
-
 typedef struct Glyph {
 #if defined(REBREW_GOLD)
 	short pad0[3];

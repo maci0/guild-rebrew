@@ -1,5 +1,3 @@
-
-
 int d2_CreateGuiElement(short, short, int);
 
 int d2_CreateElementAt(short x, short y, int type)

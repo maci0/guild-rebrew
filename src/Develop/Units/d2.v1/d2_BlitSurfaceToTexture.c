@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 #if defined(REBREW_GOLD)

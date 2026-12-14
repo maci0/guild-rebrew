@@ -1,4 +1,3 @@
-
 /* d2_CountActiveListRows -- count non-(-1) of 16 entries (stride 0x1c). */
 
 /* ADDRESS: GOLDTL 0x005a59b0 */
@@ -15,4 +14,3 @@ int d2_CountActiveListRows(char* a)
 	}
 	return c;
 }
-

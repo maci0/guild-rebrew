@@ -1,5 +1,3 @@
-
-
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_10161cc[];
 

@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x004774f0 */
 void d2_ClearDrawnSpriteSize(void)
 {

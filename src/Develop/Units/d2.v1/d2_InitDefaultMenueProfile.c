@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x6 */
 typedef struct {
 	char c[6];

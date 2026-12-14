@@ -1,4 +1,3 @@
-
 /* y = s->y assigned after x in each arm schedules the load between the two */
 /* divisions. */
 

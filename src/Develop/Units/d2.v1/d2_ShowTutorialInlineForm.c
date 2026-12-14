@@ -1,6 +1,3 @@
-
-
-
 extern int* d2_TutorialState;
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"

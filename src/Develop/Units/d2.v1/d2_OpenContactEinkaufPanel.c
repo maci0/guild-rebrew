@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int g_14ad0e0;
 extern int g_14ad210;

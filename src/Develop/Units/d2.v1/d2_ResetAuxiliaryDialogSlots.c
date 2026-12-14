@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x005bebc0 */
 void d2_ResetAuxiliaryDialogSlots(void)
 {

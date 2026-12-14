@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_window_view.h"

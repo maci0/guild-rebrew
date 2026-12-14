@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x0047a280 */
 void d2_OffsetAnimationSlot(unsigned short firstDelta, unsigned short secondDelta, int index)
 {

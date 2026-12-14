@@ -1,5 +1,3 @@
-
-
 int d2_DrawTintedSprite(void*, int, void*, float, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0046bb30 */

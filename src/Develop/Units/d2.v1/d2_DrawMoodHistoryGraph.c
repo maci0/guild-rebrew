@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
 	float v;
 	float pad[4];

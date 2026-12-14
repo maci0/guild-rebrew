@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x14 */
 #include "Develop/client_types.h"
 typedef GRAPH_SAMPLE Sample;

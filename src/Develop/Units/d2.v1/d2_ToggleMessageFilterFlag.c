@@ -1,6 +1,3 @@
-
-
-
 extern int main_MessageFilterMask;
 
 /* ADDRESS: GOLDDE 0x00563d40 */

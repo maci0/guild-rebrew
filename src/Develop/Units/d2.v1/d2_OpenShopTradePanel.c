@@ -1,5 +1,3 @@
-
-
 void d2_RunTradeInventoryPanel(void*, int);
 
 /* ADDRESS: GOLDDE 0x0059d100 */

@@ -1,6 +1,3 @@
-
-
-
 int gm_QueryEntitySum(int, int);
 void io_FormatTextBuffer(char*, int, int);
 void d2_ShowModalMessageBox(char*, int);

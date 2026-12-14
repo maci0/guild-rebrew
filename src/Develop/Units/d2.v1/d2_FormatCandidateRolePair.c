@@ -1,6 +1,3 @@
-
-
-
 void io_FormatTextBuffer(char*, const char*, ...);
 
 /* ADDRESS: GOLDDE 0x005716e0 */

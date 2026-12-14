@@ -1,5 +1,3 @@
-
-
 /* SIZE 0x38 */
 typedef struct Row {
 	char* who;

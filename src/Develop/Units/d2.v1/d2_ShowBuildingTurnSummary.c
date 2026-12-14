@@ -1,5 +1,3 @@
-
-
 typedef struct
 {
 	unsigned char x0;

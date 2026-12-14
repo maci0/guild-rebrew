@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x005b3460 */
 char d2_CollectDebugObject(int value)
 {

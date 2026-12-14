@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00478fa0 */
 void d2_StoreShapeSize(int x, int y, int surf, short* shape)
 {

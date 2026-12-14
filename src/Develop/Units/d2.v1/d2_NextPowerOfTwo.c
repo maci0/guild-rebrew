@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00477420 */
 /* ADDRESS: GOLDDE 0x004691e0 */
 int d2_NextPowerOfTwo(int n)

@@ -1,6 +1,3 @@
-
-
-
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDE 0x00565a80 */

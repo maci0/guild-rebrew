@@ -1,6 +1,3 @@
-
-
-
 void d2_SetElementEnabled(int, int);
 
 /* ADDRESS: GOLDDE 0x005add80 */

@@ -114,4 +114,3 @@ void d2_LayoutCardGameRow(int row, int count, int* list)
 		}
 	}
 }
-

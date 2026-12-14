@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/Units/d2.v1/text_log_record.h"
 
 extern int d2_ChatLogReadCursor;

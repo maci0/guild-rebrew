@@ -1,4 +1,3 @@
-
 extern int d2_AddElementToWindow(int x, int y, int id, int ctx);
 extern int io_FormatTextBuffer(char* dst, const char* fmt, ...);
 extern int d2_ShowCenteredText(char* text, int x, int y, int color, int flags);

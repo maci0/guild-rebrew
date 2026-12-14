@@ -1,6 +1,3 @@
-
-
-
 /* SIZE 0x10 */
 struct step {
 	int f0;

@@ -1,6 +1,3 @@
-
-
-
 extern int* d2_TutorialState;
 
 void d2_TurnBookPagesForward(int);

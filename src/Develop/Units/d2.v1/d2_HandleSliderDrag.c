@@ -1,5 +1,3 @@
-
-
 typedef struct D2_SLIDER_STATE {
 	char pad0[0x18];
 	int max;

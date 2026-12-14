@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
 	int kind;
 	char pad4[0x10];

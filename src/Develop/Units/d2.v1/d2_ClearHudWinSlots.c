@@ -1,4 +1,3 @@
-
 /* d2_ClearHudWinSlots -- for slots: if(*p!=-1){ d2_CloseWindow(*p); *p=-1; }. */
 
 int d2_CloseWindow(int);

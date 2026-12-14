@@ -1,6 +1,3 @@
-
-
-
 #ifdef REBREW_GOLD
 #define d2_DestroyElement d2_DestroyGuiElement
 #endif

@@ -1,6 +1,3 @@
-
-
-
 void io_FormatTextBuffer(void*, int, ...);
 int  d2_ShowModalMessageBox(void*, int);
 

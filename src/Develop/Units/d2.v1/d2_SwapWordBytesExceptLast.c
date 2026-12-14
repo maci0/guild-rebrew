@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x00475320 */
 int d2_SwapWordBytesExceptLast(unsigned char* buf, int n)
 {

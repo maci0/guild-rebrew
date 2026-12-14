@@ -1,5 +1,3 @@
-
-
 #ifdef REBREW_GOLD
 extern int d2_Windows[96];
 #endif

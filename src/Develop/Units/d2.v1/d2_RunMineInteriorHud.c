@@ -1,6 +1,3 @@
-
-
-
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int g_14ad230;

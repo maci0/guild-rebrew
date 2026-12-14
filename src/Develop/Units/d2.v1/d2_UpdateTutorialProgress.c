@@ -1,6 +1,3 @@
-
-
-
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 extern float flt_400_0;

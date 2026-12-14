@@ -1,4 +1,3 @@
-
 /* d2_GetRadioGroupSelection: table entry at VA_102CBC8 + arg*140. */
 
 extern int d2_RadioGroupItems[1];

@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x0047c4c0 */
 int d2_CompareRenderQuadTex(const void* a, const void* b)
 {

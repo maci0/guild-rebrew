@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLDTL 0x0047b620 */
 /* ADDRESS: GOLDDE 0x0046a610 */
 int d2_GetBankEntry(char* p, int i)

@@ -1,5 +1,3 @@
-
-
 extern char* d2_Controls;
 extern short g_f8f39c[];
 

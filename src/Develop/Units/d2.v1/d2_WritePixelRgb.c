@@ -1,4 +1,3 @@
-
 /* ADDRESS: GOLD 0x00478950 */
 /* ADDRESS: GOLDTL 0x004757b0 */
 void d2_WritePixelRgb(char* pixel, char r, char g, char b)
