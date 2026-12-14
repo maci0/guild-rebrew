@@ -10,7 +10,6 @@ int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(int, int, int, char*);
-/* ch_QueueStandUpAnimation declared in game_data.h. */
 char* ch_CreateAction(char*, int, int);
 
 

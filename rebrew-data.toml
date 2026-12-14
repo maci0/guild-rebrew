@@ -24208,8 +24208,9 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/CreateCharacterAtDummy.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (76 of 78 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-14T06:49:18+00:00"
 size = 4
+storage_kind = "alias"
 
 ["GOLDTL.0x006b7e98".verification]
 status = "DISPLACED"
@@ -26005,8 +26006,9 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/command/cm_ExLinkEvidence.c"
 note = "Type conflict canonicalized: majority .c declaration 'Pair_99f800[0x800]' (13 of 14 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_at = "2026-12-14T06:45:41+00:00"
 size = 16384
+storage_kind = "object"
 
 ["GOLDTL.0x0099f800".verification]
 status = "DISPLACED"
@@ -32307,7 +32309,8 @@ type = "char *"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-14T06:50:19+00:00"
+storage_kind = "alias"
 
 ["GOLDDE.0x00620b2c"]
 kind = "GLOBAL"
@@ -38061,7 +38064,8 @@ name = "shp_KeyColorRedMask"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-14T06:49:18+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b8008"]
 type = "unsigned int"
@@ -38297,7 +38301,8 @@ name = "cm_CommandSyncEnd"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-14T06:49:18+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100b0a4"]
 type = "int"
@@ -41115,7 +41120,8 @@ name = "shp_KeyColorBlue"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:26+00:00"
+updated_at = "2026-12-14T06:49:18+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x006b8018"]
 type = "unsigned char"
@@ -44540,7 +44546,8 @@ name = "cm_CommandSyncStart"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-14T06:49:18+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100ddc0"]
 type = "unsigned char[352]"
@@ -47649,9 +47656,9 @@ type = "unsigned int"
 name = "shp_KeyColorRedMask"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:49:53+00:00"
+storage_kind = "object"
 
 ["GOLD.0x005fed54".verification]
 status = "EXACT"
@@ -48023,9 +48030,9 @@ type = "unsigned int"
 name = "cm_CommandSyncEnd"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:49:53+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00a68c04".verification]
 status = "EXACT"
@@ -51544,9 +51551,9 @@ type = "unsigned char[3]"
 name = "shp_KeyColorBlue"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:49:53+00:00"
+storage_kind = "object"
 
 ["GOLD.0x005fed58".verification]
 status = "EXACT"
@@ -56140,9 +56147,9 @@ type = "unsigned int"
 name = "cm_CommandSyncStart"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:49:53+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f8121c".verification]
 status = "EXACT"
@@ -58932,7 +58939,8 @@ name = "cm_CommandSyncEnd"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-14T06:50:19+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fb2be4"]
 type = "int"
@@ -64654,7 +64662,8 @@ name = "cm_CommandSyncStart"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-14T06:50:19+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fb5900"]
 type = "unsigned char[352]"
@@ -79094,9 +79103,9 @@ type = "RGB_COLOR"
 name = "shp_KeyColor"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:49:53+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006f0454".verification]
 status = "EXACT"
@@ -83859,9 +83868,9 @@ type = "Pair_99f800[2048]"
 name = "cm_CrimeEvidenceLinks"
 size = 16384
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:47:34+00:00"
+storage_kind = "object"
 
 ["GOLD.0x0091b6e0".verification]
 status = "EXACT"
@@ -84697,9 +84706,9 @@ type = "unsigned char[1024]"
 name = "shp_ActivePalette"
 size = 1024
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T06:49:53+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00f8a120".verification]
 status = "EXACT"
@@ -97913,7 +97922,8 @@ name = "shp_ActivePalette"
 size = 1024
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:49:18+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100f1a0"]
 type = "RGB_COLOR"
@@ -97921,7 +97931,8 @@ name = "shp_KeyColor"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:49:18+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x0100f1a8"]
 type = "int"
@@ -109635,7 +109646,8 @@ name = "cm_CrimeEvidenceLinks"
 size = 16384
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:24+00:00"
+updated_at = "2026-12-14T06:48:23+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x009512c0"]
 type = "int[8]"
@@ -110081,7 +110093,8 @@ name = "shp_KeyColor"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T06:50:19+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00fb66ac"]
 type = "int"

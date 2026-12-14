@@ -1,12 +1,6 @@
 /*
- * GOLDTL 0x4f6520 -- table-scan counter (real body; NOT the server
- * cm_ChkCutsceneReady body the import originally carried).
- *
- * Decoded from disasm: validates arg0 via gm_LookupEntityRecordById, indexes 0x7f4ca0 by
- * (arg2 & 0xffff) x540, scans rows [0x99f804, 0x9a3804) step 8, counts rows
- * whose key ([row-1] == [base+1]) and [0x9a3816 + FindStraftatIndexById([row])*0x2d]
- * == arg0, capped when count > 0x20.  Guard-first order (validation precedes
- * the 0x7f4ca0 lea chain) matches the target's sequential layout.
+ * Counts evidence rows matching arg0 in the slot for arg2.
+ * Validates arg0 first, then scans [0x99f804, 0x9a3804) step 8.
  */
 
 #include "../command_internal.h"
@@ -14,8 +8,6 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/evidence_link.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-/* Client crime-record counter; the server readiness function is separate. */
 
 /* ADDRESS: GOLDDE 0x004e2300 */
 int CountMatchingStraftatEntries(int arg0, int arg2)
