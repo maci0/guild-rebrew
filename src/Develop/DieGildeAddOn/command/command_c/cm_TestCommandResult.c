@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 
-/* Inferred name: the independent TL method-start callback at 0x4959f0.
- * command.c owns the separate cm_MarkAndReturn dispatch handler. */
+/* Inferred name. */
 
 /* ADDRESS: GOLDDE 0x004844a0 */
 int cm_TestCommandResult(int cmd, int dummy, char* result)

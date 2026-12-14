@@ -3,8 +3,7 @@
 
 #include <string.h>
 
-/* Lobby packet 0x5f subcommand 1 (toggle ready); layout matches
- * cm_SendChatMessage's trailing info view. */
+/* Packet 0x5f subcommand 1 (toggle ready). */
 typedef struct {
 	int client_id;
 	int ready;

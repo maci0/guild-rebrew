@@ -4,9 +4,7 @@ void* cm_ChkCutsceneReady(void* p);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
-/* Attach counterpart of 0x004cd500: rejects an already attached command, marks
- * the result as failure, then links the fresh record into up to 16 entities and
- * reports success into the result packet. */
+/* Rejects an already attached command; else links the record to up to 16 entities. */
 /* ADDRESS: GOLD 0x004cca10 */
 /* ADDRESS: GOLDTL 0x004cd590 */
 /* ADDRESS: GOLDDE 0x004bad70 */

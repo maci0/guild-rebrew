@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <string.h>
-/* 12-byte block copied to a task record at +0xf0 (fields 4+4+2+1 = 11 bytes). */
+/* 12-byte block copied to record at +0xf0. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -12,7 +12,7 @@ typedef struct {
 	char d;
 } TLBLK11;
 
-/* 18-byte block copied to a task record at +0xf0 (4 dwords + word). */
+/* 18-byte block copied to record at +0xf0. */
 typedef struct {
 	int a;
 	int b;
@@ -424,13 +424,11 @@ unsigned char _dpad_6811b0[748] = {
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_1043370[63064];
 #else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
 unsigned char _dpad_1043440[592];
 unsigned char _dpad_1043691[4];
 unsigned char _dpad_104369c[62248];
 #endif
 #else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
 unsigned char _dpad_1043440[592];
 unsigned char _dpad_1043691[4];
 unsigned char _dpad_104369c[62248];

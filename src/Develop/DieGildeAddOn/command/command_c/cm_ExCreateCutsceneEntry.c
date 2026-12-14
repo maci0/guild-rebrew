@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
 
-/* Inferred distinct client handler name; native diagnostic text is retained. */
+/* Inferred name. */
 /* ADDRESS: GOLDTL 0x004c9ee0 */
 /* ADDRESS: GOLDDE 0x004b76c0 */
 int cm_ExCreateCutsceneEntry(char* command, char* result)
