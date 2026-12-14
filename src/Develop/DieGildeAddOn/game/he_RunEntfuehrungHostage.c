@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int g_14b5280;
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 extern float flt_665ecc;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -75,7 +75,7 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 					}
 				}
 				cm_BeginPacketFieldDelta((char *) rec, rec->entity_id.s32);
-				cm_AppendPacketFieldDelta(4, 1, ((int) rec - cm_PacketDeltaBase + 0x65),
+				cm_AppendPacketFieldDelta(4, 1, ((int) rec - (int) cm_PacketDeltaBase + 0x65),
 				             (char*) &idx);
 				cm_RequestChangeAttribute();
 			}

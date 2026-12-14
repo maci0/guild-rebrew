@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntityIdField[];
 extern char str_Entlassen[];
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int a0);
 void cm_BeginPacketFieldDelta(char* a0, int a1);
@@ -37,7 +37,7 @@ void he_HandleEntlassen(int event)
 		v6 = 0;
 		if (ent->home_building.s32 != 0) {
 			cm_BeginPacketFieldDelta((char *) ent, ent->entity_id.s32);
-			cm_AppendCommandSyncField(4, 1, (int) ent - cm_PacketDeltaBase + 0x16c, &v6);
+			cm_AppendCommandSyncField(4, 1, (int) ent - (int) cm_PacketDeltaBase + 0x16c, &v6);
 			cm_SendSetAttribute();
 			if (gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16) > -0x1e) {
 				v6 = -0x1e - gm_GetEntityRelation(*(unsigned short*) (ent->home_building.s32 + 0x27), ent->entity_index.u16);

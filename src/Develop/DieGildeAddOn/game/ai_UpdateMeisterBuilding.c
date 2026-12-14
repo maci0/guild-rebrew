@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/client_types.h"
 /*
  * Production start for one building: probes the two crafting slots, resolves
  * the production goods record, then walks the building table in a random
@@ -39,7 +40,7 @@ typedef struct {
 extern char* lpObjektePROT;  /* +0x41 stride goods records: type byte, name */
 
 extern int ai_ProductionGoodsCount;       /* building count */
-extern int ai_MeisterDebugState;
+extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
@@ -304,7 +305,7 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 done:
 	ai_RequestProductionGoods(craft);
 	ai_PlanResourceRestock(bld, craft);
-	if (ai_MeisterDebugState == bld->x16c) {
+	if (ai_MeisterDebugState.owner == bld->x16c) {
 		rec = &(ai_ProductionGoodsPlans)[0];
 		i = 0;
 		while (*(volatile int*) &ai_TrackedGoodPlanCount < 4) {
@@ -359,7 +360,7 @@ done:
 		((void (*)(int, int, int, int)) he_AssignActionSlot)(bld->x16c, 0, *(unsigned short*) (goods - 2), 0);
 		put.count = ++r;
 	}
-	if (ai_MeisterDebugState == bld->x16c) {
+	if (ai_MeisterDebugState.owner == bld->x16c) {
 		ai_MeisterHelperCount = r;
 	}
 	put.flags = 0;
@@ -392,7 +393,7 @@ done:
 			put.kind = 4;
 			put.rec = (int) &(ai_ProductionGoodsPlans)[i];
 			ai_DispatchMeisterAction(&put);
-			if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
+			if (ai_MeisterDebugState.owner == bld->x16c && ai_MeisterDebugProdCount < 4) {
 				((PRODUCTION_GOODS_RECORD*) ai_MeisterDebugProdRecords)[ai_MeisterDebugProdCount] =
 					*(PRODUCTION_GOODS_RECORD*) put.rec;
 				ai_MeisterDebugProdCount++;

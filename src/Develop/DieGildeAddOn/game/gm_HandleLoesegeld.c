@@ -3,7 +3,7 @@
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_CompareGameTime(void*, void*);
@@ -78,7 +78,7 @@ void gm_HandleLoesegeld(char* action)
 				if (pkt != 0) {
 					cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
 					cm_AppendPacketFieldDelta(4, 1,
-					    (pkt - cm_PacketDeltaBase) + 0x65, &v[2]);
+					    (pkt - (int) cm_PacketDeltaBase) + 0x65, &v[2]);
 					cm_RequestChangeAttribute();
 				}
 				cm_SendBlockCharacter(v3->entity_id.s32,
@@ -124,7 +124,7 @@ done_case1:
 				he_PostEntityMessage(v4->entity_id.s32, ((HE_ACTION_RECORD*) action)->f_10,
 				    buf, 0, 0x5fa, 0);
 				cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
-				cm_AppendPacketFieldDelta(4, 1, (pkt - cm_PacketDeltaBase) + 0x65, &v[1]);
+				cm_AppendPacketFieldDelta(4, 1, (pkt - (int) cm_PacketDeltaBase) + 0x65, &v[1]);
 				cm_RequestChangeAttribute();
 				cm_SendBlockCharacter(v3->entity_id.s32,
 				    -(int) v3->f_1b1.u8, 0);

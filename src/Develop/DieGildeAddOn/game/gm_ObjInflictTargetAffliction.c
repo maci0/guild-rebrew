@@ -2,10 +2,10 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int gm_GameTime;
-extern int gm_GameTimeHour;
+extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern short cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 
 int d2_RunCityScrollMapDialog(int a, int* dlg, char* txt, int c, int d);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
@@ -63,7 +63,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		cm_SendCopyEntityData(msg);
 		cm_BeginPacketFieldDelta(*(int*) action, *(int*) (*(int*) action + 2));
 		h = *(short*) action;
-		cm_AppendPacketFieldDelta(4, 1, h - cm_PacketDeltaBase + 0x25, esi + 1);
+		cm_AppendPacketFieldDelta(4, 1, h - (int) cm_PacketDeltaBase + 0x25, esi + 1);
 		cm_RequestChangeAttribute();
 		slot = (gm_EntitySlotTable + ((BUILDING_RECORD*) esi)->slot_index.u16 * 0x21c);
 		gm_ApplyRandomDisease(slot, 0, 0);
@@ -93,7 +93,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	cm_SendCopyEntityData(msg);
 	cm_BeginPacketFieldDelta(*(int*) action, *(int*) (*(int*) action + 2));
 	h = *(short*) action;
-	cm_AppendPacketFieldDelta(4, 1, h - cm_PacketDeltaBase + 0x25, esi + 1);
+	cm_AppendPacketFieldDelta(4, 1, h - (int) cm_PacketDeltaBase + 0x25, esi + 1);
 	cm_RequestChangeAttribute();
 	if (gm_HasActiveSpecialObject(gm_EntitySlotTable + ((BUILDING_RECORD*) esi)->slot_index.u16 * 0x21c, 0x2c4) == 0 ||
 		0.75f < (float) gm_RandomFloat01()) {

@@ -5,7 +5,7 @@ extern char dbl_0_0[];
 #include <stdlib.h>
 #include <string.h>
 
-extern int ai_FeudTargetEntity;
+extern char* ai_FeudTargetEntity;
 
 unsigned short gm_RandomMod(unsigned short);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);

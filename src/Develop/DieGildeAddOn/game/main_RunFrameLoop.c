@@ -17,7 +17,7 @@ extern int d3_SelectionBoxActive;
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern int gm_GameTimeHour;
+extern unsigned short gm_GameTimeHour;
 extern char gm_EntitySlotTable[];
 extern int g_14a5544;
 extern unsigned int cm_NextLocalTickDeadline;
@@ -59,7 +59,7 @@ extern int d3_Direct3DDevice8;
 extern char d3_D3DViewport[];
 extern char gm_ClientModeFlags;
 extern unsigned char io_LastKeyScancode;
-extern short io_PolledCursorState;
+extern short io_PolledCursorState[];
 extern short io_PolledCursorY;
 extern int d2_MouseX;
 extern int d2_MouseY;
@@ -460,7 +460,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 	}
 	io_PollMouseInput();
 	if (CursorOsBypass != 0) {
-		d2_MouseX = io_PolledCursorState;
+		d2_MouseX = io_PolledCursorState[0];
 		d2_MouseY = io_PolledCursorY;
 	}
 	d2_UpdateViewportCenter(flags);

@@ -15,7 +15,7 @@ typedef struct
 
 extern int ai_SmallPrimeSteps[];
 extern int g_664440[];
-extern int gm_EntityCandidateCount;
+extern unsigned int gm_EntityCandidateCount;
 
 int amt_GetRoleTemplate(int idx, Rec18* out);
 int amt_CollectOfficeSlotsByGroup(int group, int max, Rec18* out);

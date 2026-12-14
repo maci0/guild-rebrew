@@ -4,6 +4,7 @@
  * order looking for a producer that can start.
  */
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
+#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <stdio.h>
@@ -41,7 +42,7 @@ extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 
 extern int ai_ResourceCount;        /* ware count */
 extern int ai_ProductionGoodsCount; /* building count */
-extern int ai_MeisterDebugState;
+extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
@@ -348,7 +349,7 @@ done:
 			}
 		}
 	}
-	if (ai_MeisterDebugState == bld->x16c && ai_TrackedGoodPlanCount < 4) {
+	if (ai_MeisterDebugState.owner == bld->x16c && ai_TrackedGoodPlanCount < 4) {
 		wp = (char*) ai_ProductionGoodsPlans + 4;
 		for (i = 0; i < ai_ProductionGoodsCount; i++, wp += 0x58) {
 			rec = (PRODUCTION_GOODS_RECORD*) (wp - 4);
@@ -405,7 +406,7 @@ done:
 		((void (*)(int, int, int, int)) he_AssignActionSlot)(bld->x16c, 0, *(unsigned short*) (wp - 2), 0);
 		put.count = put.count + 1;
 	}
-	if (ai_MeisterDebugState == bld->x16c) {
+	if (ai_MeisterDebugState.owner == bld->x16c) {
 		ai_MeisterHelperCount = put.count;
 	}
 	put.flags = 0;
@@ -462,7 +463,7 @@ done:
 			else {
 				continue;
 			}
-			if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
+			if (ai_MeisterDebugState.owner == bld->x16c && ai_MeisterDebugProdCount < 4) {
 				memcpy(ai_MeisterDebugProdRecords + ai_MeisterDebugProdCount * 0x58, (void*) put.rec, 0x58);
 				++ai_MeisterDebugProdCount;
 			}

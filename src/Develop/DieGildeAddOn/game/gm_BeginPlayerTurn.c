@@ -58,7 +58,7 @@ typedef struct {
 	char pad60[0x1c];
 } Ev;					/* 0x7c */
 
-extern int gm_LocalPlayerSlot;			/* 0x00774970 */
+extern unsigned short gm_LocalPlayerSlot;			/* 0x00774970 */
 extern unsigned char gm_ClientModeFlags;		/* 0x007747b0 */
 extern int gm_TurnTickCounter;			/* 0x00774950 */
 extern int gm_RoundSummaryShown;			/* 0x00774978 */

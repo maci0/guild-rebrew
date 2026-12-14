@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_slot_table[];
 extern unsigned char gm_ActiveTownIndex;
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 
 int gm_RandomMod(int);
 int gm_IsEntityOrphaned(unsigned char*);
@@ -101,9 +101,9 @@ void gm_MaintainNpcPopulation(void)
 			initFlag = 2;
 			cm_BeginPacketFieldDelta(e, *(int*) (e + 4));
 			p = (ENTITY_SLOT*) (s - 2);
-			cm_AppendCommandSyncField(1, 1, ((int) p - cm_PacketDeltaBase + 2), &syncVal);
+			cm_AppendCommandSyncField(1, 1, ((int) p - (int) cm_PacketDeltaBase + 2), &syncVal);
 			if (e[0xd] < 2) {
-				cm_AppendCommandSyncField(1, 1, ((int) p - cm_PacketDeltaBase + 0xd), &initFlag);
+				cm_AppendCommandSyncField(1, 1, ((int) p - (int) cm_PacketDeltaBase + 0xd), &initFlag);
 			}
 			cm_SendSetAttribute();
 			cm_RequestTransferCurrencyNoKill(
@@ -173,7 +173,7 @@ void gm_MaintainNpcPopulation(void)
 					((passes & 0xffff) + 0x400) * 0x40
 				);
 				cm_BeginPacketFieldDelta(handle, *(int*) (handle + 4));
-				cm_AppendCommandSyncField(1, 1, (handle - cm_PacketDeltaBase + 0x167), &syncVal);
+				cm_AppendCommandSyncField(1, 1, (handle - (int) cm_PacketDeltaBase + 0x167), &syncVal);
 				cm_SendSetAttribute();
 			}
 			val--;

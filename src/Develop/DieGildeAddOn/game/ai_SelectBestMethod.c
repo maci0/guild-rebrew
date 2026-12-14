@@ -105,7 +105,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 #ifndef REBREW_GOLD
 extern float flt_0_0085;
 extern float flt_0_22;
-extern int ai_FeudTargetEntity;
+extern char* ai_FeudTargetEntity;
 
 int gm_GetSeasonTreasury(char*, char);
 int gm_CalcPersonWealth(unsigned short);

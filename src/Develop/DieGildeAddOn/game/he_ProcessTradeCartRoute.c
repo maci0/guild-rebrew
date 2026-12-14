@@ -6,7 +6,7 @@
 
 #include <string.h>
 extern int gm_GameTime;
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 extern float flt_0_008;
 extern void* he_TradeCartSearchList;
 
@@ -124,7 +124,7 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 				next_idx = 0;
 			}
 			cm_BeginPacketFieldDelta(rec, rec->entity_id.u32);
-			cm_AppendCommandSyncField(4, 1, (int) (((char*) rec) + 0x2d) - cm_PacketDeltaBase, &next_idx);
+			cm_AppendCommandSyncField(4, 1, (int) (((char*) rec) + 0x2d) - (int) cm_PacketDeltaBase, &next_idx);
 			*(unsigned int*) (action + 0x84) = cm_SendSetAttribute();
 			return;
 		}

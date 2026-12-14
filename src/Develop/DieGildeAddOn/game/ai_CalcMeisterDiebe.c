@@ -1,5 +1,6 @@
 /* AI: a master decides to recruit thieves (Gesetze/slavery economy screen logic). */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/client_types.h"
 #include <string.h>
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
@@ -35,7 +36,7 @@ extern int gm_GameTimeSliceDword;
 extern unsigned char* lpObjektePROT;
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char gm_CrimeGrid[];
-extern int ai_MeisterDebugState;
+extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_MeisterAssignedEntityId;
 extern char* ai_TrackedGoodPlanEntries;
@@ -146,7 +147,7 @@ void ai_CalcMeisterDiebe(Master47de* master)
 	ai_CollectGoodsResources((int) rec, (int) handle);
 	ai_PlanMeisterSupplies((int) rec, (int) handle, *(int*) (rec->home_building.s32 + 0x39));
 	ai_ArmMeisterWorkers((int) rec, (int) handle);
-	if (ai_MeisterDebugState == rec->home_building.s32 && ai_TrackedGoodPlanCount < 4) {
+	if (ai_MeisterDebugState.owner == rec->home_building.s32 && ai_TrackedGoodPlanCount < 4) {
 		j = 0;
 		n = ai_ResourceCount;
 		e = (unsigned char*) ai_ResourceRequests;
@@ -194,7 +195,7 @@ common:
 			}
 		}
 	}
-	if (rec->home_building.s32 == ai_MeisterDebugState) {
+	if (rec->home_building.s32 == ai_MeisterDebugState.owner) {
 		ai_MeisterHelperCount = match;
 		if (rec->f_1c0 != -1) {
 			ai_MeisterAssignedEntityId = gm_SearchTable67(rec->f_1c0);

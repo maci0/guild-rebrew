@@ -23,7 +23,7 @@ void cm_SendTraceEnd(char*);
 void cm_RequestChangeAttribute(void);
 
 extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 
 typedef struct Master47de Master47de;
 

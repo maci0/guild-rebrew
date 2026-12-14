@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma intrinsic(memcpy)
@@ -38,7 +39,7 @@ extern int ai_ProductionGoodsCount;			/* production entry count */
 extern char g_100b0c4[];		/* resource entry table, stride 0x40 */
 extern int ai_ResourceCount;			/* resource entry count */
 extern char g_100b0e8[];
-extern int ai_MeisterDebugState;			/* owner production building */
+extern LightState ai_MeisterDebugState;			/* owner production building */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
@@ -388,7 +389,7 @@ after_start:
 		}
 	}
 
-	if (ai_MeisterDebugState == e->root) {
+	if (ai_MeisterDebugState.owner == e->root) {
 		for (i = 0; ai_TrackedGoodPlanCount < 4 && i < ai_ProductionGoodsCount; i++) {
 			prod = &ai_ProductionGoodsPlans[i];
 			memcpy((char*) WORKSHOP_GOODS_SNAPSHOT + ai_TrackedGoodPlanCount * 0x58, prod, 0x58);
@@ -441,7 +442,7 @@ after_start:
 		((void (*)(int, int, unsigned short, int)) he_AssignActionSlot)(e->root, 0, *(unsigned short*) slot, 0);
 		found++;
 	}
-	if (ai_MeisterDebugState == e->root) {
+	if (ai_MeisterDebugState.owner == e->root) {
 		ai_MeisterHelperCount = found;
 	}
 
@@ -474,7 +475,7 @@ after_start:
 			plan.kind = 0x8c;
 			plan.entry = (int) prod;
 			ai_DispatchMeisterAction(&plan);
-			if (ai_MeisterDebugState == e->root && ai_MeisterDebugProdCount < 4) {
+			if (ai_MeisterDebugState.owner == e->root && ai_MeisterDebugProdCount < 4) {
 				memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58, (void*) plan.entry, 0x58);
 				ai_MeisterDebugProdCount++;
 			}
@@ -483,7 +484,7 @@ after_start:
 			plan.kind = 4;
 			plan.entry = (int) prod;
 			ai_DispatchMeisterAction(&plan);
-			if (e->root == ai_MeisterDebugState && ai_MeisterDebugProdCount < 4) {
+			if (e->root == ai_MeisterDebugState.owner && ai_MeisterDebugProdCount < 4) {
 				memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58, (void*) plan.entry, 0x58);
 				ai_MeisterDebugProdCount++;
 			}

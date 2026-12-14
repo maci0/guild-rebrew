@@ -27,7 +27,7 @@ extern int main_NetworkModeGateFlag;        /* 0x007747e0 */
 extern unsigned char io_OptDifficultyLevel; /* 0x0077670a */
 extern int gm_DifficultyLevel;              /* 0x007747b4 */
 extern int gm_CachedSeasonIndex;            /* 0x007e4314 */
-extern int nt_ServerPort;                   /* 0x007e2510 */
+extern short nt_ServerPort;                   /* 0x007e2510 */
 extern int d2_SuppressOverlay;              /* 0x007725c8 */
 extern int main_QuitAppFlag;                /* 0x00774958 */
 extern int main_ExitGameLoopFlag;           /* 0x00774954 */

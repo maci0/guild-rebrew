@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 
 WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
 void d3_SpawnBombObject(char*);
@@ -35,7 +35,7 @@ void cut_FinishBombThrow(char* a0)
 				int v = -1;
 
 				cm_BeginPacketFieldDelta(e, ((OBJECT_INSTANCE*) e)->entity_id.s32);
-				cm_AppendPacketFieldValue(4, 1, (int) e - cm_PacketDeltaBase + 0x20, &v);
+				cm_AppendPacketFieldValue(4, 1, (int) e - (int) cm_PacketDeltaBase + 0x20, &v);
 				cm_RequestChangeAttribute();
 			}
 		}

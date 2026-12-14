@@ -27,7 +27,7 @@ void he_PostEntityMessage(int, int, int, int, int, char*);
 
 extern char* gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005099e0 */
@@ -109,10 +109,10 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		cm_RequestMoveCredits(*(int*) ((char*) toEntity + 4), -1, gm_ActiveTownIndex, val);
 		type = gm_CalcPersonWealth(*(unsigned short*) fromEntity);
 		cm_BeginPacketFieldDelta(toEntity, *(int*) ((char*) toEntity + 4));
-		cm_AppendPacketFieldValue(4, 1, (int) toEntity - cm_PacketDeltaBase + 0x1a8, &type);
+		cm_AppendPacketFieldValue(4, 1, (int) toEntity - (int) cm_PacketDeltaBase + 0x1a8, &type);
 		if (flag != 0 && (*((unsigned char*) toEntity + 2) == 3 || *((unsigned char*) toEntity + 2) == 8 ||
 						  *((unsigned char*) toEntity + 2) == 9)) {
-			cm_AppendPacketFieldDelta(1, 1, (int) toEntity - cm_PacketDeltaBase + 2, &newState);
+			cm_AppendPacketFieldDelta(1, 1, (int) toEntity - (int) cm_PacketDeltaBase + 2, &newState);
 		}
 		cm_RequestChangeAttribute();
 	}

@@ -81,7 +81,7 @@ void gm_RefreshEntityChainStats(void)
 
 extern int gm_QueuedCommandCount;
 extern unsigned char g_slot_table[];
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -143,10 +143,10 @@ void gm_RefreshEntityChainStats(void)
 			v = *p;
 			total += v;
 			count += (v != 0);
-			cm_AppendPacketFieldDelta(4, 1, i * 4 + 0x1d4 - cm_PacketDeltaBase + (int) e, (char*) &v);
+			cm_AppendPacketFieldDelta(4, 1, i * 4 + 0x1d4 - (int) cm_PacketDeltaBase + (int) e, (char*) &v);
 		}
 		count = (r + total) / (count + 1);
-		cm_AppendPacketFieldDelta(4, 1, (int) e - cm_PacketDeltaBase + 0x1e0, (char*) &r);
+		cm_AppendPacketFieldDelta(4, 1, (int) e - (int) cm_PacketDeltaBase + 0x1e0, (char*) &r);
 		x = (float) count / (float) r;
 		*(double*) dmem = x < 1.0 ? x : 1.0;
 		inv = 1.0f - (float) r / (float) n;

@@ -32,7 +32,7 @@ typedef struct
 extern char* gm_CityEntity;
 extern int gm_ResidenceBuildingMaskLo;
 extern int gm_ResidenceBuildingMaskHi;
-extern int cm_PacketDeltaBase;
+extern char* cm_PacketDeltaBase;
 extern char s_6999a8[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -190,16 +190,16 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 		ui_z2 = 0;
 		ui_pos = i;
 		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
-		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (8 - cm_PacketDeltaBase)), (char*) &ui_pos);
-		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (10 - cm_PacketDeltaBase)), (char*) &ui_f08);
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x194 - cm_PacketDeltaBase)), (char*) &ui_f14);
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x198 - cm_PacketDeltaBase)), (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x19c - cm_PacketDeltaBase)), (char*) &ui_z1);
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a0 - cm_PacketDeltaBase)), (char*) &ui_z2);
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a4 - cm_PacketDeltaBase)), (char*) &ui_z3);
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a8 - cm_PacketDeltaBase)), (char*) &ui_z4);
-		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b0 - cm_PacketDeltaBase)), (char*) &ui_b0b);
-		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b1 - cm_PacketDeltaBase)), (char*) &ui_b0a);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (8 - (int) cm_PacketDeltaBase)), (char*) &ui_pos);
+		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (10 - (int) cm_PacketDeltaBase)), (char*) &ui_f08);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x194 - (int) cm_PacketDeltaBase)), (char*) &ui_f14);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x198 - (int) cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x19c - (int) cm_PacketDeltaBase)), (char*) &ui_z1);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a0 - (int) cm_PacketDeltaBase)), (char*) &ui_z2);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a4 - (int) cm_PacketDeltaBase)), (char*) &ui_z3);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a8 - (int) cm_PacketDeltaBase)), (char*) &ui_z4);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b0 - (int) cm_PacketDeltaBase)), (char*) &ui_b0b);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b1 - (int) cm_PacketDeltaBase)), (char*) &ui_b0a);
 		cm_RequestChangeBits(subjectRecord->entity_id.s32, 0x1c8, 4, 0x800000, 0);
 		cm_RequestChangeAttribute();
 		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
@@ -207,14 +207,14 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 			cm_AppendPacketFieldDelta(
 				4,
 				1,
-				((i * 4 + 0x5c - cm_PacketDeltaBase) + (int) subjectRecord),
+				((i * 4 + 0x5c - (int) cm_PacketDeltaBase) + (int) subjectRecord),
 				(char*) &ui_f0c
 			);
 		}
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x24 - cm_PacketDeltaBase)), (char*) &ui_z1);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x24 - (int) cm_PacketDeltaBase)), (char*) &ui_z1);
 		ui_f0c = 0;
-		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x2c - cm_PacketDeltaBase)), (char*) &ui_f0c);
-		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (0x28 - cm_PacketDeltaBase)), (char*) &ui_z2);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x2c - (int) cm_PacketDeltaBase)), (char*) &ui_f0c);
+		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (0x28 - (int) cm_PacketDeltaBase)), (char*) &ui_z2);
 		cm_RequestChangeAttribute();
 		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x7c, -subjectRecord->f_7c.f32);
 		h = gm_RandomQuadratic();
@@ -225,7 +225,7 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
 		for (i = 0; i < 5; i++) {
 			ui_b34 = 0;
-			cm_AppendCommandSyncField(1, 1, (i - cm_PacketDeltaBase) + 0x80 + (int) subjectRecord, (char*) &ui_b34);
+			cm_AppendCommandSyncField(1, 1, (i - (int) cm_PacketDeltaBase) + 0x80 + (int) subjectRecord, (char*) &ui_b34);
 		}
 		r = cm_SendSetAttribute();
 	}

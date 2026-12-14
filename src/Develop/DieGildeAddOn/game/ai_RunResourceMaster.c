@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -70,12 +71,12 @@ extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 extern char gm_EntityIdField[];
 extern char gm_GameTime[];
-extern int gm_GameTimeHour;
+extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int ai_ProductionGoodsCount;
 extern int ai_ResourceCount;
-extern int ai_MeisterDebugState;
+extern LightState ai_MeisterDebugState;
 extern int ai_MeisterHelperCount;
 
 char* gm_QueryEntities(int, int, int, ...);
@@ -420,7 +421,7 @@ after:
 		}
 	}
 	st.avail = n;
-	if (ai_MeisterDebugState == meister->home_building.s32) {
+	if (ai_MeisterDebugState.owner == meister->home_building.s32) {
 		ai_MeisterHelperCount = st.avail;
 	}
 	st.want = 0;
@@ -535,7 +536,7 @@ ltail: {
 					0xb) {
 					st.kind = 0x28;
 					ai_DispatchMeisterAction((int*) &st);
-					if (meister->home_building.s32 == ai_MeisterDebugState && *(int*) RESOURCE_COPY_COUNT < 4) {
+					if (meister->home_building.s32 == ai_MeisterDebugState.owner && *(int*) RESOURCE_COPY_COUNT < 4) {
 						*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
 							*(PRODUCTION_GOODS_RECORD*) st.rec;
 						*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
@@ -551,7 +552,7 @@ ltail: {
 			}
 			ai_DispatchMeisterAction((int*) &st);
 		copy_ok:
-			if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
+			if (ai_MeisterDebugState.owner == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
 				*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
 					*(PRODUCTION_GOODS_RECORD*) st.rec;
 				*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;

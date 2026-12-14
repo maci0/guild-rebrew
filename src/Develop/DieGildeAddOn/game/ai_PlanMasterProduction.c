@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 #include "production_goods.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
@@ -7,7 +8,7 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int ai_MeisterDebugState;
+extern LightState ai_MeisterDebugState;
 extern int ai_MeisterDebugProdCount;
 int gm_QueryEntities(int, int, int, int, int);
 void ai_CollectBuildingGoodsPlan(int, int, int);
@@ -350,7 +351,7 @@ tail:
 			pp += 0x10;
 		}
 	}
-	if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
+	if (ai_MeisterDebugState.owner == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
 		int* pp;
 
 		pp = (int*) ((char*) ai_ProductionGoodsPlans + 4);
@@ -403,7 +404,7 @@ tail:
 		}
 		sp = ((char*) sp + 0x21c);
 	}
-	if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
+	if (ai_MeisterDebugState.owner == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
 		ai_MeisterHelperCount = arg.cur;
 	}
 	ai_StartGrabpflege(entityRecord);
@@ -448,7 +449,7 @@ tail:
 				arg.entry = ((char*) fl - 0x54);
 				arg.kind = 4;
 				ai_DispatchMeisterAction(&arg);
-				if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
+				if (ai_MeisterDebugState.owner == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
 					ai_MeisterDebugProdCount < 4) {
 					int dst;
 
@@ -462,7 +463,7 @@ tail:
 			arg.entry = ((char*) fl - 0x54);
 			arg.kind = 0x8c;
 			ai_DispatchMeisterAction(&arg);
-			if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
+			if (ai_MeisterDebugState.owner == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
 				ai_MeisterDebugProdCount < 4) {
 				int dst;
 

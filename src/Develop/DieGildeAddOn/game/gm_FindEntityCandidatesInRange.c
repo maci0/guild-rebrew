@@ -1,6 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int ai_FeudTargetEntity;
+extern char* ai_FeudTargetEntity;
 
 unsigned short gm_RandomMod(int);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
