@@ -5,7 +5,7 @@
 typedef struct {
 	int id;
 	char name[14];
-	int unk_12;
+	int owner_id;
 	int target_id;
 	short count;
 	unsigned char kind;

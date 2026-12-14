@@ -12,7 +12,7 @@ void cm_InitCrimeRecords(void)
 	cm_LastCrimeId = 0;
 	for (i = 0; i < 512; i++) {
 		cm_CrimeRecords[i].target_id = -1;
-		cm_CrimeRecords[i].unk_12 = -1;
+		cm_CrimeRecords[i].owner_id = -1;
 		cm_CrimeRecords[i].id = -1;
 		cm_CrimeRecords[i].state = 0;
 	}
