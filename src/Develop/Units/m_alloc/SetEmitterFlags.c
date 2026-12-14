@@ -8,8 +8,7 @@ typedef struct {
 } Bits;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-extern char* evt_CurrentScript;
-void evt_LogScriptError(char* g, int h, const char* msg);
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
 /* ADDRESS: GOLDTL 0x004104e0 */
 /* ADDRESS: GOLDDE 0x0040f2e0 */

@@ -1,5 +1,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
+/* command.h declares cm_ResolveSpecialEntityId(int, int) under
+ * #ifndef REBREW_SERVER; this TU's (char*, int) view matches its call
+ * site and stays valid for server compilation. */
 int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLD 0x004c8110 */

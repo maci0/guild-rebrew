@@ -35,9 +35,8 @@ typedef struct {
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
+#include "Develop/Units/d3/d3_object.h"
 extern int d2_HudClockRectSlot;
-extern int d3_ScreenWidth;
-extern int d3_ScreenHeight;
 extern int d2_HudRightBarSurface;
 extern int d2_HudBottomRightSurface;
 extern int d2_HudTopBarSurface;
