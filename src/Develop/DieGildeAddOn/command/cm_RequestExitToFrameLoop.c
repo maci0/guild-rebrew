@@ -1,5 +1,3 @@
-
-
 void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004c5770 */

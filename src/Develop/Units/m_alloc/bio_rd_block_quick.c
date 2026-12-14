@@ -1,5 +1,3 @@
-
-
 int vfs_ReadDwordTL(void* stream, void* dst);
 void* m_alloc(int, void*);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
