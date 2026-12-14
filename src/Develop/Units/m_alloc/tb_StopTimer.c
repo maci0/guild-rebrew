@@ -3,6 +3,7 @@ __declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
 extern unsigned int tb_TimeCaps[2];
 extern int tb_TimerId;
 
+/* ADDRESS: GOLD 0x0042e940 */
 void tb_StopTimer(void)
 {
 	int r;

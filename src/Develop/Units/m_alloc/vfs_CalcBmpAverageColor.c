@@ -4,6 +4,7 @@
 extern char str_bmp_GetColor_data[];
 
 /* Averages the palette colour of an 8-bit image, weighted by pixel count. */
+/* ADDRESS: GOLDTL 0x00402090 */
 char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 {
 	char r;
