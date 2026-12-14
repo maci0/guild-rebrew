@@ -1,9 +1,11 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_d3_fl_Floor[12];
 extern char str_d3_fl_Height[13];
 extern char str_d3_fl_Texture[14];
 
 extern char str_empty[];
+extern float flt_neg_64_0;
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 void d3_LoadFloorTexture(int* obj, char* name, int flag);
@@ -53,9 +55,9 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	obj[5] = (int) m_alloc(gridSize * gridSize, (const char*) str_d3_fl_Texture);
 	*(float*) (obj + 0x21) = a5;
 	*(float*) (obj + 0x18) = a4;
-	*(float*) (obj + 0x14) = (float) (-gridSize) * a4 * *(float*) 0x6628cc;
+	*(float*) (obj + 0x14) = (float) (-gridSize) * a4 * flt_0_5;
 	obj[1] = gridSize / 8;
-	*(float*) (obj + 0x15) = a5 * *(float*) 0x662cac;
+	*(float*) (obj + 0x15) = a5 * flt_neg_64_0;
 	obj[0x1a] = 0;
 	obj[0x19] = 0;
 	obj[0x1c] = 0;
@@ -65,7 +67,7 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	obj[0x2009] = 0x41a00000;
 	obj[0x200a] = 0x42200000;
 	((unsigned char*) obj)[0x8036] &= 0xe1;
-	*(float*) (obj + 0x16) = (float) gridSize * a4 * *(float*) 0x6628cc;
+	*(float*) (obj + 0x16) = (float) gridSize * a4 * flt_0_5;
 	*(float*) (obj + 0x1e) = -a4;
 	p = (char*) obj + 0x7e24;
 	for (i = 0; i < 8; i++) {
