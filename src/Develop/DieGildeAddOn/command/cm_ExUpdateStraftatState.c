@@ -9,8 +9,7 @@ int cm_ExUpdateStraftatState(CM_EX_UPDATE_STRAFTAT_STATE_CMD* input, char* respo
 	char b;
 
 	b = 2;
-	if (cm_UpdateStraftatState(input->actor_id, input->target_id,
-	                 input->action_id, input->mode) > 0) {
+	if (cm_UpdateStraftatState(input->actor_id, input->target_id, input->action_id, input->mode) > 0) {
 		b = 1;
 	}
 	if (response != 0) {

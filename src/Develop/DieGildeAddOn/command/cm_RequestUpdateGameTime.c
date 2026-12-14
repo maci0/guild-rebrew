@@ -1,10 +1,10 @@
 #include "Develop/client_types.h"
 #if defined(REBREW_SERVERDE)
 extern int gm_CurrentYear;
-#define CM_GAME_CLOCK ((char*)&gm_CurrentYear)
+#define CM_GAME_CLOCK ((char*) &gm_CurrentYear)
 #else
 extern pos14_7f4c00 gm_GameTime;
-#define CM_GAME_CLOCK ((char*)&gm_GameTime)
+#define CM_GAME_CLOCK ((char*) &gm_GameTime)
 #endif
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
@@ -24,5 +24,5 @@ int cm_RequestUpdateGameTime(pos14_7f4c00* stamp)
 	*(int*) (buf + 0x14) = stamp->b;
 	*(int*) (buf + 0x18) = stamp->c;
 	*(short*) (buf + 0x1c) = stamp->d;
-	return cm_EnqueueClientPacket((struct pkt99*)buf);
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }
