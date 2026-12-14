@@ -140,8 +140,8 @@ void d3_RasterizeHeightTriangle(
 		count = ((d3_RasterVertexY[lower2] + 0xffff) >> 16) - ((d3_RasterVertexY[lower1] + 0xffff) >> 16);
 	}
 	else {
-		d3_SetupRightEdgeStep(lower2, lower1);
 		count = ((y1 + 0xffff) >> 16) - ((y2 + 0xffff) >> 16);
+		d3_SetupRightEdgeStep(lower2, lower1);
 	}
 	d3_RasterizeTriangleSpans(count, size, flags, 0, ymid);
 }

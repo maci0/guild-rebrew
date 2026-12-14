@@ -98,10 +98,13 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #endif
 
 #if defined(REBREW_GOLD)
+extern char str_menu_loadgame_new[];
+extern char str_gamedata_network[];
+extern char str_Gamedata_network_s_SAV[];
 #define g_14ac64c (*(char**) 0x14414ec)
-#define s_6a3a54 ((char*) 0x624b7c)
-#define s_6acff0 ((char*) 0x62d840)
-#define s_6acfdc ((char*) 0x62d82c)
+#define s_6a3a54 str_menu_loadgame_new
+#define s_6acff0 str_gamedata_network
+#define s_6acfdc str_Gamedata_network_s_SAV
 #endif
 
 /* ADDRESS: GOLDDE 0x005c24f0 */

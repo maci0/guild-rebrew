@@ -58,11 +58,8 @@ typedef struct {
 	int value2;                     /* 0x10 */
 } PickResult;                           /* SIZE 0x14 */
 
-#if defined(REBREW_GOLDDE)
-#define GRAVEYARD_PICKER_CALLBACK 0x5717d0
-#else
-#define GRAVEYARD_PICKER_CALLBACK 0x58bb10
-#endif
+void d2_RunGraveyardPickerDialog(PickResult*, char*, int, int, void (*)(char*, PickResult*));
+#define GRAVEYARD_PICKER_CALLBACK ((int) d2_RunGraveyardPickerDialog)
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

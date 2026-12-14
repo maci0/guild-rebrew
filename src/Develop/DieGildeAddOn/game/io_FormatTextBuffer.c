@@ -244,13 +244,13 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					else {
 						res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 8);
 					}
-					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, p);
-					}
-					else {
+					if (e > -1) {
 						k = io_CopyTrailingDigits(text.buf, e, scratch.slot258);
 						sprintf(text.tmp, str_s_s_s, res, scratch.slot258, p);
 						k = i - k;
+					}
+					else {
+						sprintf(text.tmp, str_s_s, res, p);
 					}
 					if (main_GetLanguage() == 0 && grammar_state == 2) {
 						text.tmp[0] = toupper(text.tmp[0]);

@@ -42,26 +42,45 @@ int d2_CalcTextWidth(const char* text, int font);
 #define ACTIVE_SET_FIELD d2_SetFieldEntryText
 #define ACTIVE_CLEAR_BUTTON io_ClearInputAxes
 #define ACTIVE_MEASURE d2_CalcTextWidth
-#define ACTIVE_SELECTION (*(unsigned int**) 0x6ed9dc)
-#define ACTIVE_ID (*(int*) 0x5fe710)
-#define ACTIVE_DRAG (*(int*) 0x6ed9f4)
-#define ACTIVE_DRAG_LOCK (*(int*) 0x146739c)
-#define ACTIVE_BUTTON (*(int*) 0x1467390)
-#define ACTIVE_BOTTOM (*(int*) 0x5f323c)
-#define ACTIVE_TOP (*(int*) 0x6310b4)
-#define ACTIVE_SAVED_BOTTOM (*(int*) 0xf8a664)
-#define ACTIVE_SAVED_TOP (*(int*) 0xf8a66c)
-#define ACTIVE_MOUSE_Y (*(short*) 0x1467382)
-#define ACTIVE_BUTTON_LATCH (*(int*) 0x6ed9f0)
-#define ACTIVE_CURSOR_ID (*(int*) 0x5febc8)
-#define ACTIVE_VALUE (*(int*) 0xf8ab60)
-#define ACTIVE_IDLE (*(int*) 0xf8ab68)
-#define ACTIVE_RELATIVE_Y (*(int*) 0xf8a660)
-#define ACTIVE_CHILD_INDEX (*(int*) 0xf8a658)
-#define ACTIVE_TEXT_X (*(int*) 0xf8aad4)
-#define ACTIVE_TEXT_Y (*(int*) 0xf8aad8)
-#define ACTIVE_REPEAT (*(int*) 0x1467398)
-#define ACTIVE_RELEASE (*(int*) 0x14673a0)
+extern int tp_d2_SelectedControl;
+extern int d2_ActiveDragState;
+extern int io_LeftButtonDragLock;
+extern int io_LeftButtonHeld;
+extern int d2_MouseBottomBoundary;
+extern int d2_MouseTopBoundary;
+extern int d2_SavedMouseBottomBound;
+extern int d2_SavedMouseTopBound;
+extern short io_ActiveCursorY;
+extern int d2_ActiveButtonLatch;
+extern int d2_TextCaretElementId;
+extern int d2_ActiveControlMaxLen;
+extern int d2_ActiveControlIdleState;
+extern int d2_ActiveSliderOffsetY;
+extern int d2_ComboCycleIndex;
+extern int d2_EditCursorPosX;
+extern int d2_EditCursorPosY;
+extern int io_LeftButtonPressed;
+extern int io_RightButtonReleased;
+#define ACTIVE_SELECTION (*(unsigned int**) &tp_d2_SelectedControl)
+#define ACTIVE_ID (d2_CurrentElementId)
+#define ACTIVE_DRAG (d2_ActiveDragState)
+#define ACTIVE_DRAG_LOCK (io_LeftButtonDragLock)
+#define ACTIVE_BUTTON (io_LeftButtonHeld)
+#define ACTIVE_BOTTOM (d2_MouseBottomBoundary)
+#define ACTIVE_TOP (d2_MouseTopBoundary)
+#define ACTIVE_SAVED_BOTTOM (d2_SavedMouseBottomBound)
+#define ACTIVE_SAVED_TOP (d2_SavedMouseTopBound)
+#define ACTIVE_MOUSE_Y ((short) *(short*) &io_ActiveCursorY)
+#define ACTIVE_BUTTON_LATCH (d2_ActiveButtonLatch)
+#define ACTIVE_CURSOR_ID (d2_TextCaretElementId)
+#define ACTIVE_VALUE (d2_ActiveControlMaxLen)
+#define ACTIVE_IDLE (d2_ActiveControlIdleState)
+#define ACTIVE_RELATIVE_Y (d2_ActiveSliderOffsetY)
+#define ACTIVE_CHILD_INDEX (d2_ComboCycleIndex)
+#define ACTIVE_TEXT_X (d2_EditCursorPosX)
+#define ACTIVE_TEXT_Y (d2_EditCursorPosY)
+#define ACTIVE_REPEAT (io_LeftButtonPressed)
+#define ACTIVE_RELEASE (io_RightButtonReleased)
 #else
 extern void d2_ClearSelectedControl(void);
 extern void d2_DestroyElement(int a);

@@ -47,13 +47,8 @@ Node* he_StartHandlungSearch(int, int, int);
 extern unsigned char g_slot_table[];
 
 
-#if defined(REBREW_GOLD)
-#define DYNASTY_TABLE 0x770b80
-#define DYNASTY_TABLE_END 0x7d5f80
-#else
 #define DYNASTY_TABLE g_slot_table
 #define DYNASTY_TABLE_END g_entity_base
-#endif
 
 /* ADDRESS: GOLDTL 0x005cb440 */
 /* ADDRESS: GOLDDE 0x005aced0 */

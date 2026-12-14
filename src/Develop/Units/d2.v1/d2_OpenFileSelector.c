@@ -71,9 +71,11 @@ void d2_DestroyForm(int);
 #endif
 
 #if defined(REBREW_GOLD)
-#define s_6acf90 ((char*) 0x62d7e0)
+extern char str_s_s_s_2[];
+extern char str_menu_fileselector[];
+#define s_6acf90 str_s_s_s_2
 #define g_14ac654 (*(char**) 0x14414f4)
-#define s_6acf98 ((char*) 0x62d7e8)
+#define s_6acf98 str_menu_fileselector
 #endif
 
 /* ADDRESS: GOLDDE 0x005c10d0 */

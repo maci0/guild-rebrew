@@ -24,11 +24,8 @@ int init_EnsureObjektSceneContext(void* p);
 void init_LoadObjektScene(int id);
 void main_ExitToFrameHandler(void* p);
 
-#if defined(REBREW_GOLDDE)
-#define ENTER_BUILDING_HUD ((void*)0x57f660)
-#else
-#define ENTER_BUILDING_HUD ((void*)0x59a340)
-#endif
+void d2_RunWorldHudLoop(void);
+#define ENTER_BUILDING_HUD ((void*) d2_RunWorldHudLoop)
 
 /* ADDRESS: GOLDTL 0x00526920 */
 /* ADDRESS: GOLDDE 0x0050fbe0 */

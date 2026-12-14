@@ -145,9 +145,9 @@ int gm_UpdateDisasterState()
 		ev[4] = 'Y';
 		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
-		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = copySize;
 		*(int*) (ev + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;

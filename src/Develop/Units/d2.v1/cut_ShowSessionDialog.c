@@ -23,11 +23,8 @@ int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE)
-#define SESSION_FRAME_CALLBACK ((void*)0x4c8d00)
-#else
-#define SESSION_FRAME_CALLBACK ((void*)0x4dc230)
-#endif
+void d2_RunCouncilVoteDialog(void);
+#define SESSION_FRAME_CALLBACK ((void*) d2_RunCouncilVoteDialog)
 
 /* ADDRESS: GOLDTL 0x004dc3a0 */
 /* ADDRESS: GOLDDE 0x004c8e70 */

@@ -18,17 +18,10 @@ void nt_LogWinsockError(int err);
 void sprintf(char* buf, char* fmt, int a, int b);
 void nt_RecordPacketStats(char* buf, int len, int flag);
 
-#if defined(REBREW_GOLDDE)
-#define NT_RECV_SYNC_COUNT (*(int*)0xa949a0)
-#define NT_RECV_FORMAT_SYNC str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn
-#define NT_RECV_FORMAT_TYPE_0E str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn
-#define NT_RECV_FORMAT_SEQUENCE str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe
-#else
 #define NT_RECV_SYNC_COUNT cm_LastSyncCount
 #define NT_RECV_FORMAT_SYNC str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn
 #define NT_RECV_FORMAT_TYPE_0E str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn
 #define NT_RECV_FORMAT_SEQUENCE str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe
-#endif
 
 /* ADDRESS: GOLDTL 0x004210a0 */
 /* ADDRESS: GOLDDE 0x0041df70 */

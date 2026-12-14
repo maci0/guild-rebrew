@@ -31,8 +31,8 @@ int d2_GetResourceBankEntry(int bank, unsigned int index);
 #define SLIDER_DOWN(s) ((s)->direction_2e1)
 #define SLIDER_ENTRY(font, i) ((Glyph*) d2_GetResourceBankEntry((int) (font), (i)))
 #define SLIDER_SELECTED d2_CurrentElementId
-#define SLIDER_CAPTURE_X (*(int*) 0xfa5f08)
-#define SLIDER_CAPTURE_Y (*(int*) 0xfa5f0c)
+#define SLIDER_CAPTURE_X d2_SliderCaptureX
+#define SLIDER_CAPTURE_Y d2_SliderCaptureY
 #define SLIDER_MOUSE_X (*(short*) &io_ActiveCursorX)
 #define SLIDER_MOUSE_Y (*(short*) &io_ActiveCursorY)
 #define SLIDER_DRAG io_LeftButtonHeld
