@@ -2,10 +2,10 @@
 #include "Develop/Units/d3/d3_quadtree_record.h"
 #include "Develop/Units/d3/d3_object.h"
 
-typedef struct Link {
+typedef struct D3_QUADTREE_LINK {
 	char* e;
-	struct Link* next;
-} Link;
+	struct D3_QUADTREE_LINK* next;
+} D3_QUADTREE_LINK;
 
 void m_pool_free(void*, void*);
 
@@ -15,11 +15,11 @@ void m_pool_free(void*, void*);
 char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
 {
 	char* ctx;
-	Link* l;
+	D3_QUADTREE_LINK* l;
 	char* d;
 
 	ctx = m_PoolAlloc(d3_QuadtreeNodePool, 0x48, 0x40);
-	for (l = *(Link**) (src + 0x3c); l != 0; l = l->next) {
+	for (l = *(D3_QUADTREE_LINK**) (src + 0x3c); l != 0; l = l->next) {
 		d = *(char**) (l->e + 0x1ec);
 		if (*(float*) (d + 0x90) <= hi[0] && *(float*) (d + 0xa0) >= lo[0] && *(float*) (d + 0x98) <= hi[2] && *(float*) (d + 0xa8) >= lo[2]) {
 			d3_CollectActiveMeshObjects(l->e, ctx);
