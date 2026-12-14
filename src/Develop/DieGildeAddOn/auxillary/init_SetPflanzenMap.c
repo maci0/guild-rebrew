@@ -66,24 +66,18 @@ void init_SetPflanzenMap(char* a0, int a1)
 	pos[1] = *(float*) (mat + 0x54);
 	pos[2] = *(float*) (mat + 0x58);
 	iv = (unsigned char) a0[8];
-	pos[0] += (float) iv * *(float*) (mat + 0x60);
-	pos[1] += (float) iv * *(float*) (mat + 0x64);
-	pos[2] += (float) iv * *(float*) (mat + 0x68);
+	pos[0] += iv * *(float*) (mat + 0x60);
+	pos[1] += iv * *(float*) (mat + 0x64);
+	pos[2] += iv * *(float*) (mat + 0x68);
 	iv = (unsigned char) a0[9];
-	pos[0] += (float) iv * *(float*) (mat + 0x70);
-	pos[1] += (float) iv * *(float*) (mat + 0x74);
-	pos[2] += (float) iv * *(float*) (mat + 0x78);
-	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]),
-	pos[0] += (float) iv *
-			  *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
-			  *(float*) (mat + 0x80);
-	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]),
-	pos[1] += (float) iv *
-			  *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
-			  *(float*) (mat + 0x84);
-	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]),
-	pos[2] += (float) iv *
-			  *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]) *
-			  *(float*) (mat + 0x88);
+	pos[0] += iv * *(float*) (mat + 0x70);
+	pos[1] += iv * *(float*) (mat + 0x74);
+	pos[2] += iv * *(float*) (mat + 0x78);
+	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]);
+	pos[0] += iv * *(float*) (mat + 0x80);
+	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]);
+	pos[1] += iv * *(float*) (mat + 0x84);
+	iv = *(unsigned char*) (*(int*) mat * (unsigned char) a0[9] + *(int*) (mat + 0x10) + (unsigned char) a0[8]);
+	pos[2] += iv * *(float*) (mat + 0x88);
 	d3_SetNodePosition(obj, pos);
 }
