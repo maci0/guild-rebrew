@@ -1,5 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
+/* ADDRESS: GOLDTL 0x00403df0 */
+/* ADDRESS: GOLD 0x004035f0 */
 /* ADDRESS: GOLDDE 0x00403320 */
 void ch_FreeAuxData(char* p)
 {

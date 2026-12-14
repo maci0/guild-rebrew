@@ -3,6 +3,8 @@ extern char tp_ch_PathGrid[];
 unsigned short gm_RandomMod(int);
 void d3_GridPointToWorld(char*, int, int, int);
 
+/* ADDRESS: GOLDTL 0x004faa90 */
+/* ADDRESS: GOLD 0x004f86a0 */
 /* ADDRESS: GOLDDE 0x004e6870 */
 void cm_CrimeGridCellToWorld(int x, int y, int c)
 {

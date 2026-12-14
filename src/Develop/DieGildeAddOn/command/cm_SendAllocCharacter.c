@@ -3,6 +3,8 @@
 #include <string.h>
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLDTL 0x004c64b0 */
+/* ADDRESS: GOLD 0x004c59f0 */
 /* ADDRESS: GOLDDE 0x004b3d70 */
 void cm_SendAllocCharacter(
 	char entityType,

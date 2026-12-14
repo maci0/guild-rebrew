@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
+/* ADDRESS: GOLDTL 0x004c5480 */
+/* ADDRESS: GOLD 0x004c4ac0 */
 /* ADDRESS: GOLDDE 0x004b2e40 */
 void cm_RequestChangeFloat(int entity_id, int offset, int delta)
 {

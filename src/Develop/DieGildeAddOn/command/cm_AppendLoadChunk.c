@@ -2,6 +2,8 @@
 
 #include <string.h>
 
+/* ADDRESS: GOLDTL 0x004c7670 */
+/* ADDRESS: GOLD 0x004c6ad0 */
 /* ADDRESS: GOLDDE 0x004b4e50 */
 int cm_AppendLoadChunk(char* src, char* out)
 {

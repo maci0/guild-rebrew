@@ -10,6 +10,7 @@ int gm_CheckInventoryCapacity(int, int, int);
 int gm_QueryEntitySum(int, char);
 
 /* ADDRESS: GOLDTL 0x004c6f70 */
+/* ADDRESS: GOLD 0x004c63e0 */
 /* ADDRESS: GOLDDE 0x004b4760 */
 int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 {

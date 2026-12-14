@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
+/* ADDRESS: GOLDTL 0x004c6ba0 */
+/* ADDRESS: GOLD 0x004c6020 */
 /* ADDRESS: GOLDDE 0x004b43a0 */
 void cm_RequestModifyEntityLevel(int entityId, int index, int delta)
 {
