@@ -27,7 +27,7 @@ extern unsigned short gm_LocalPlayerSlot;
 extern int d2_HudRightBarSurface;
 extern int d2_HudBottomRightSurface;
 extern int d2_HudTopBarSurface;
-extern int d2_ScreenSurface;
+/* d2_ScreenSurface: declared in d2_gui.h, included below before use. */
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
 extern unsigned char main_ResolutionIndex;
