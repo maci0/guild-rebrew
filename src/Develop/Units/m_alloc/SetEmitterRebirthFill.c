@@ -1,4 +1,4 @@
-extern char evt_CurrentScript[];
+extern char* evt_CurrentScript;
 
 
 /* SIZE 0xd5 */
@@ -18,7 +18,7 @@ int SetEmitterRebirthFill(S410600** emitter, char* value)
 
 	p = *emitter;
 	if (m_is_tracked(p) == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetEmitterRebirthFill: invalid handle...");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetEmitterRebirthFill: invalid handle...");
 		return 0;
 	}
 	p->b6 = *value;

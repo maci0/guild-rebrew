@@ -14,7 +14,7 @@
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char cm_LastCartEscortCount;
+extern unsigned char cm_LastCartEscortCount;
 
 char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
