@@ -30,9 +30,6 @@ int sprintf(char* buf, char* fmt, ...);
 extern HWND d3_DisplaySetupModeCombo;
 extern unsigned int d3_DisplayAdapterCount;
 extern char str_d8_vesa[8];
-#define ADDR_6B5DD4 ((int) &d3_DisplaySetupModeCombo)
-#define ADDR_6B5DE8 ((int) &d3_DisplayAdapterCount)
-#define ADDR_677804 ((int) str_d8_vesa)
 /* ADDRESS: GOLDTL 0x0041adc0 */
 /* ADDRESS: GOLDDE 0x00418b00 */
 int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
@@ -55,7 +52,7 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 				return 1;
 			}
 			d3_DisplaySetupLastAdapter = h;
-			SendMessageA(*(HWND*) ADDR_6B5DD4, 0x14b, 0, 0);
+			SendMessageA(d3_DisplaySetupModeCombo, 0x14b, 0, 0);
 			h = h * 0x508;
 			for (i = 0; i < *(unsigned int*) (*(char**) 0x6b5dd0 + h + 0x500); i++) {
 				v = d3_GetFormatBpp(
@@ -69,10 +66,10 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 4),
 					v
 				);
-				v = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x143, 0, (LPARAM) text);
-				SendMessageA(*(HWND*) ADDR_6B5DD4, 0x151, v, *(int*) (*(char**) 0x6b5dd0 + h + 0x504) + i * 0x10);
+				v = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x143, 0, (LPARAM) text);
+				SendMessageA(d3_DisplaySetupModeCombo, 0x151, v, *(int*) (*(char**) 0x6b5dd0 + h + 0x504) + i * 0x10);
 			}
-			SendMessageA(*(HWND*) ADDR_6B5DD4, 0x14e, 0, 0);
+			SendMessageA(d3_DisplaySetupModeCombo, 0x14e, 0, 0);
 			return 1;
 		case 1:
 			PostMessageA(hwnd, 0x10, 0, 0);
@@ -84,14 +81,14 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 		return 0;
 	case 0x110:
 		*(HWND*) d3_DisplaySetupAdapterCombo = GetDlgItem(hwnd, 0x66);
-		*(HWND*) ADDR_6B5DD4 = GetDlgItem(hwnd, 0x67);
+		d3_DisplaySetupModeCombo = GetDlgItem(hwnd, 0x67);
 		SetWindowTextA(hwnd, *(char**) 0x14b351c);
 		SetDlgItemTextA(hwnd, 0x68, *(char**) 0x14b3520);
 		SetDlgItemTextA(hwnd, 0x69, *(char**) 0x14b3528);
 		while (ShowCursor(1) < 1) {
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14b, 0, 0);
-		for (i = 0; i < *(unsigned int*) ADDR_6B5DE8; i++) {
+		for (i = 0; i < d3_DisplayAdapterCount; i++) {
 			row = (*(char**) 0x6b5dd0 + i * 0x508);
 			v = *(unsigned short*) (row + 0x400);
 			sprintf(
@@ -110,23 +107,23 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14e, 0, 0);
 		if (d3_WindowedModeFlag != 0) {
-			EnableWindow(*(HWND*) ADDR_6B5DD4, 0);
-			if (*(unsigned int*) ADDR_6B5DE8 <= 1) {
+			EnableWindow(d3_DisplaySetupModeCombo, 0);
+			if (d3_DisplayAdapterCount <= 1) {
 				PostMessageA(hwnd, 0x10, 0, 0);
 			}
 		}
 		BringWindowToTop(hwnd);
 		return 1;
 	case 0x10:
-		h = io_OpenRegistryKey((char*) ADDR_677804, 2);
+		h = io_OpenRegistryKey(str_d8_vesa, 2);
 		if (h != 0) {
 			if ((r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0)) >= 0 &&
 				(r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x150, r, 0)) != 0 &&
 				(r = (int) d3_FormatGuid((Guid*) r, buf)) != 0) {
 				io_WriteRegistryString(h, 0x6777fc, (char*) r);
 			}
-			if ((r = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x147, 0, 0)) >= 0 &&
-				(r = (int) SendMessageA(*(HWND*) ADDR_6B5DD4, 0x150, r, 0)) != 0 &&
+			if ((r = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x147, 0, 0)) >= 0 &&
+				(r = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x150, r, 0)) != 0 &&
 				(r = (int) d3_FormatDisplayMode((int*) r, buf)) != 0) {
 				io_WriteRegistryString(h, 0x6777f4, (char*) r);
 			}

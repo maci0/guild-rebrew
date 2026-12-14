@@ -21,9 +21,6 @@ void d3_SetNodePosition(char* p, int* v);
 extern int d3_CameraPanLastTick;
 extern float d3_CameraPanVelY;
 extern float d3_CameraPanVelX;
-#define ADDR_774750 ((int) &d3_CameraPanLastTick)
-#define ADDR_77474C ((int) &d3_CameraPanVelY)
-#define ADDR_774744 ((int) &d3_CameraPanVelX)
 #if defined(REBREW_GOLD)
 #define PAN_6A2570 0x623820
 #define PAN_773E24 0x6f1c74
@@ -71,160 +68,160 @@ int d3_PanCameraFromInput(void)
 	if (d3_ActiveCameraAnimation != 0 || d3_CameraAnimating != 0) {
 		return 0;
 	}
-	if (*(int*) ADDR_774750 == 0) {
+	if (d3_CameraPanLastTick == 0) {
 		f = 1.0f;
 	}
 	else {
-		f = (double) (unsigned int) (gm_GameTicks - *(int*) ADDR_774750) * 0.4;
+		f = (double) (unsigned int) (gm_GameTicks - d3_CameraPanLastTick) * 0.4;
 	}
 	if (!(f < 4.0)) {
 		f = 4.0;
 	}
 	pos = io_ActiveCursorX;
-	*(int*) ADDR_774750 = gm_GameTicks;
+	d3_CameraPanLastTick = gm_GameTicks;
 	typ = io_ActiveCursorY;
 	step = (f * 5.0);
 	if ((typ == d2_MouseTopBoundary && pos < io_MouseLeftBound + 0x40) ||
 		(typ < d2_MouseTopBoundary + 0x40 && pos == io_MouseLeftBound)) {
-		if (*(float*) ADDR_77474C == 0.0f) {
-			*(float*) ADDR_77474C = 10.0f;
+		if (d3_CameraPanVelY == 0.0f) {
+			d3_CameraPanVelY = 10.0f;
 		}
-		if (*(float*) ADDR_77474C < 50.0) {
-			*(float*) ADDR_77474C = *(float*) ADDR_77474C + step;
+		if (d3_CameraPanVelY < 50.0) {
+			d3_CameraPanVelY = d3_CameraPanVelY + step;
 		}
-		if (*(float*) ADDR_774744 == 0.0f) {
-			*(float*) ADDR_774744 = -10.0f;
+		if (d3_CameraPanVelX == 0.0f) {
+			d3_CameraPanVelX = -10.0f;
 		}
-		if (*(float*) ADDR_774744 > -50.0) {
-			*(float*) ADDR_774744 = *(float*) ADDR_774744 - step;
+		if (d3_CameraPanVelX > -50.0) {
+			d3_CameraPanVelX = d3_CameraPanVelX - step;
 		}
 		d2_CursorStateId = 5;
 		goto done;
 	}
 	if ((typ == d2_MouseTopBoundary && pos > d2_MouseRightBoundary - 0x40) ||
 		(typ < d2_MouseTopBoundary + 0x40 && pos == d2_MouseRightBoundary)) {
-		if (*(float*) ADDR_77474C == 0.0f) {
-			*(float*) ADDR_77474C = 10.0f;
+		if (d3_CameraPanVelY == 0.0f) {
+			d3_CameraPanVelY = 10.0f;
 		}
-		if (*(float*) ADDR_77474C < 50.0) {
-			*(float*) ADDR_77474C = *(float*) ADDR_77474C + step;
+		if (d3_CameraPanVelY < 50.0) {
+			d3_CameraPanVelY = d3_CameraPanVelY + step;
 		}
-		if (*(float*) ADDR_774744 == 0.0f) {
-			*(float*) ADDR_774744 = 10.0f;
+		if (d3_CameraPanVelX == 0.0f) {
+			d3_CameraPanVelX = 10.0f;
 		}
-		if (*(float*) ADDR_774744 < 50.0) {
-			*(float*) ADDR_774744 = *(float*) ADDR_774744 + step;
+		if (d3_CameraPanVelX < 50.0) {
+			d3_CameraPanVelX = d3_CameraPanVelX + step;
 		}
 		d2_CursorStateId = 6;
 		goto done;
 	}
 	if ((typ == d2_MouseBottomBoundary && pos > d2_MouseRightBoundary - 0x40) ||
 		(typ > d2_MouseBottomBoundary - 0x40 && pos == d2_MouseRightBoundary)) {
-		if (*(float*) ADDR_77474C == 0.0f) {
-			*(float*) ADDR_77474C = -10.0f;
+		if (d3_CameraPanVelY == 0.0f) {
+			d3_CameraPanVelY = -10.0f;
 		}
-		if (*(float*) ADDR_77474C > -50.0) {
-			*(float*) ADDR_77474C = *(float*) ADDR_77474C - step;
+		if (d3_CameraPanVelY > -50.0) {
+			d3_CameraPanVelY = d3_CameraPanVelY - step;
 		}
-		if (*(float*) ADDR_774744 == 0.0f) {
-			*(float*) ADDR_774744 = 10.0f;
+		if (d3_CameraPanVelX == 0.0f) {
+			d3_CameraPanVelX = 10.0f;
 		}
-		if (*(float*) ADDR_774744 < 50.0) {
-			*(float*) ADDR_774744 = *(float*) ADDR_774744 + step;
+		if (d3_CameraPanVelX < 50.0) {
+			d3_CameraPanVelX = d3_CameraPanVelX + step;
 		}
 		d2_CursorStateId = 8;
 		goto done;
 	}
 	if ((typ == d2_MouseBottomBoundary && pos < io_MouseLeftBound + 0x40) ||
 		(typ > d2_MouseBottomBoundary - 0x40 && pos == io_MouseLeftBound)) {
-		if (*(float*) ADDR_77474C == 0.0f) {
-			*(float*) ADDR_77474C = -10.0f;
+		if (d3_CameraPanVelY == 0.0f) {
+			d3_CameraPanVelY = -10.0f;
 		}
-		if (*(float*) ADDR_77474C > -50.0) {
-			*(float*) ADDR_77474C = *(float*) ADDR_77474C - step;
+		if (d3_CameraPanVelY > -50.0) {
+			d3_CameraPanVelY = d3_CameraPanVelY - step;
 		}
-		if (*(float*) ADDR_774744 == 0.0f) {
-			*(float*) ADDR_774744 = -10.0f;
+		if (d3_CameraPanVelX == 0.0f) {
+			d3_CameraPanVelX = -10.0f;
 		}
-		if (*(float*) ADDR_774744 > -50.0) {
-			*(float*) ADDR_774744 = *(float*) ADDR_774744 - step;
+		if (d3_CameraPanVelX > -50.0) {
+			d3_CameraPanVelX = d3_CameraPanVelX - step;
 		}
 		d2_CursorStateId = 7;
 		goto done;
 	}
 	if (pos == io_MouseLeftBound || io_LeftKeyDown) {
-		if (*(float*) ADDR_774744 == 0.0f) {
-			*(float*) ADDR_774744 = -10.0f;
+		if (d3_CameraPanVelX == 0.0f) {
+			d3_CameraPanVelX = -10.0f;
 		}
-		if (*(float*) ADDR_774744 > -50.0) {
-			*(float*) ADDR_774744 = *(float*) ADDR_774744 - step;
+		if (d3_CameraPanVelX > -50.0) {
+			d3_CameraPanVelX = d3_CameraPanVelX - step;
 		}
 		d2_CursorStateId = 4;
 		goto xdamp;
 	}
 	if (pos == d2_MouseRightBoundary || io_RightKeyDown) {
-		if (*(float*) ADDR_774744 == 0.0f) {
-			*(float*) ADDR_774744 = 10.0f;
+		if (d3_CameraPanVelX == 0.0f) {
+			d3_CameraPanVelX = 10.0f;
 		}
-		if (*(float*) ADDR_774744 < 50.0) {
-			*(float*) ADDR_774744 = *(float*) ADDR_774744 + step;
+		if (d3_CameraPanVelX < 50.0) {
+			d3_CameraPanVelX = d3_CameraPanVelX + step;
 		}
 		d2_CursorStateId = 3;
 		goto xdamp;
 	}
 	if (typ == d2_MouseBottomBoundary || io_DownKeyDown) {
-		if (*(float*) ADDR_77474C == 0.0f) {
-			*(float*) ADDR_77474C = -10.0f;
+		if (d3_CameraPanVelY == 0.0f) {
+			d3_CameraPanVelY = -10.0f;
 		}
-		if (*(float*) ADDR_77474C > -50.0) {
-			*(float*) ADDR_77474C = *(float*) ADDR_77474C - step;
+		if (d3_CameraPanVelY > -50.0) {
+			d3_CameraPanVelY = d3_CameraPanVelY - step;
 		}
 		skipx = 1;
 		d2_CursorStateId = 1;
 	}
 	else if (typ == d2_MouseTopBoundary || io_UpKeyDown) {
-		if (*(float*) ADDR_77474C == 0.0f) {
-			*(float*) ADDR_77474C = 10.0f;
+		if (d3_CameraPanVelY == 0.0f) {
+			d3_CameraPanVelY = 10.0f;
 		}
-		if (*(float*) ADDR_77474C < 50.0) {
-			*(float*) ADDR_77474C = *(float*) ADDR_77474C + step;
+		if (d3_CameraPanVelY < 50.0) {
+			d3_CameraPanVelY = d3_CameraPanVelY + step;
 		}
 		skipx = 1;
 		d2_CursorStateId = 2;
 	}
 xdamp:
-	if (*(float*) ADDR_774744 > 0.0f) {
-		*(float*) ADDR_774744 = *(float*) ADDR_774744 - step;
-		if (*(float*) ADDR_774744 < 0.0f) {
-			*(float*) ADDR_774744 = 0.0f;
+	if (d3_CameraPanVelX > 0.0f) {
+		d3_CameraPanVelX = d3_CameraPanVelX - step;
+		if (d3_CameraPanVelX < 0.0f) {
+			d3_CameraPanVelX = 0.0f;
 		}
 	}
-	else if (*(float*) ADDR_774744 < 0.0f) {
-		*(float*) ADDR_774744 = *(float*) ADDR_774744 + step;
-		if (*(float*) ADDR_774744 > 0.0f) {
-			*(float*) ADDR_774744 = 0.0f;
+	else if (d3_CameraPanVelX < 0.0f) {
+		d3_CameraPanVelX = d3_CameraPanVelX + step;
+		if (d3_CameraPanVelX > 0.0f) {
+			d3_CameraPanVelX = 0.0f;
 		}
 	}
 	if (skipx) {
 		goto done;
 	}
-	if (*(float*) ADDR_77474C > 0.0f) {
-		*(float*) ADDR_77474C = *(float*) ADDR_77474C - step;
-		if (*(float*) ADDR_77474C < 0.0f) {
-			*(float*) ADDR_77474C = 0.0f;
+	if (d3_CameraPanVelY > 0.0f) {
+		d3_CameraPanVelY = d3_CameraPanVelY - step;
+		if (d3_CameraPanVelY < 0.0f) {
+			d3_CameraPanVelY = 0.0f;
 		}
 	}
-	else if (*(float*) ADDR_77474C < 0.0f) {
-		*(float*) ADDR_77474C = *(float*) ADDR_77474C + step;
-		if (*(float*) ADDR_77474C > 0.0f) {
-			*(float*) ADDR_77474C = 0.0f;
+	else if (d3_CameraPanVelY < 0.0f) {
+		d3_CameraPanVelY = d3_CameraPanVelY + step;
+		if (d3_CameraPanVelY > 0.0f) {
+			d3_CameraPanVelY = 0.0f;
 		}
 	}
 done:
 	if (d3_ActiveCamera == 0) {
 		goto end;
 	}
-	if (*(float*) ADDR_774744 == 0.0f && *(float*) ADDR_77474C == 0.0f) {
+	if (d3_CameraPanVelX == 0.0f && d3_CameraPanVelY == 0.0f) {
 		goto end;
 	}
 	if (d2_InteriorBuilding != 0) {
@@ -235,9 +232,9 @@ done:
 	}
 	step = (d3_CameraHeightFraction * 1.5 + 0.6) * *(float*) PAN_6A2570 * f;
 	D3DXMatrixTranspose(mat, (float*) ((char*) d3_ActiveCamera + 0x18c));
-	d[0] = *(float*) ADDR_774744 * step * 1.1;
+	d[0] = d3_CameraPanVelX * step * 1.1;
 	q[1] = 0.0f;
-	d[1] = *(float*) ADDR_77474C * step * 1.1;
+	d[1] = d3_CameraPanVelY * step * 1.1;
 	q[0] = d3_UnitAxisVectors[0] * mat[0] + d3_UnitAxisVectors[1] * mat[4] + d3_UnitAxisVectors[2] * mat[8];
 	q[2] = d3_UnitAxisVectors[0] * mat[2] + d3_UnitAxisVectors[1] * mat[6] + d3_UnitAxisVectors[2] * mat[10];
 	v[0] = d[0];
@@ -295,7 +292,7 @@ done:
 	*(float*) PAN_773E28 = q[1];
 	*(float*) PAN_773E2C = q[2];
 end:
-	*(float*) PAN_774748 = *(float*) ADDR_774744;
-	*(float*) PAN_773DF4 = *(float*) ADDR_77474C;
+	*(float*) PAN_774748 = d3_CameraPanVelX;
+	*(float*) PAN_773DF4 = d3_CameraPanVelY;
 	return ret;
 }

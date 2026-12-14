@@ -19,19 +19,11 @@ extern char d3_ShadowFormatSupported;
 	    d3_RenderPixelFormat, 1, 3, (f))
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44bf10: addresses read from its body (D18) */
-extern char g_fe5a38;
-#define ADDR_10405F8 g_fe5a38
-extern char g_fe5a41;
-#define SHADOW_FORMAT_FLAG g_fe5a41
 extern int g_1473644;
 #define SHADOW_MODE_WIDTH g_1473644
 extern int g_147362c;
 #define SHADOW_MODE_HEIGHT g_147362c
 #else
-extern char g_10405f8;
-#define ADDR_10405F8 g_10405f8
-extern char g_1040601;
-#define SHADOW_FORMAT_FLAG g_1040601
 extern int g_14ce744;
 #define SHADOW_MODE_WIDTH g_14ce744
 extern int g_14ce72c;
@@ -56,8 +48,8 @@ void d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int maxSize, in
 	}
 	d3_ShadowSupermapDepth = shadowDepth;
 	d3_ShadowRenderEnabled = 1;
-	SHADOW_FORMAT_FLAG = formatFlag;
-	ADDR_10405F8 = 1;
+	d3_ShadowFormatFlag[0] = formatFlag;
+	d3_ShadowMapEnabled[0] = 1;
 	d3s_AllocCache(unused2, unused3);
 	r = 0;
 	d3_ShadowTextureFormat = r;
