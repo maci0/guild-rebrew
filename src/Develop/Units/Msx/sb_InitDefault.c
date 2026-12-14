@@ -1,5 +1,3 @@
-
-
 void sb_Init(int, int, int, int, int);
 
 void sb_InitDefault(void)

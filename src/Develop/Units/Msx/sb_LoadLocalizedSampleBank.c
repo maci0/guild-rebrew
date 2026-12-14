@@ -1,6 +1,3 @@
-
-
-
 extern char main_IniLanguage[];
 extern char str_sprache_fmt_s_fmt_s[];
 extern char str_sprache_fmt_s[];

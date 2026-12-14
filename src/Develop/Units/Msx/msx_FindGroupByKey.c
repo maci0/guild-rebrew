@@ -1,7 +1,6 @@
 #include "Develop/Units/Msx/id_group.h"
 
 
-
 /* ADDRESS: GOLD 0x004c1fc0 */
 /* ADDRESS: GOLDTL 0x004c2820 */
 /* ADDRESS: GOLDDE 0x004b0340 */

@@ -1,5 +1,3 @@
-
-
 int sb_StopVoice(int, int);
 
 /* ADDRESS: GOLDDE 0x0040fe40 */

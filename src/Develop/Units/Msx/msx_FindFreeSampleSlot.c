@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int msx_FindWaveDriverIndex(char*);
 

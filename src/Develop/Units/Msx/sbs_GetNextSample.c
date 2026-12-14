@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 char* sbs_GetNextSample(char* p, char* dst, int n)

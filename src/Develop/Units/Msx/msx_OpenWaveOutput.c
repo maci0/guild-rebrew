@@ -13,7 +13,6 @@ __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int d
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 
-
 /* Native Gold driver tables and helper entries. */
 #define ADDR_679874 0x5f8ab8
 #define msx_Initialized (*(int *)0x6333b0)

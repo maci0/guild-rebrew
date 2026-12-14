@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 __declspec(dllimport) int __stdcall AIL_startup(void);

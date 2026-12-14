@@ -1,5 +1,3 @@
-
-
 char* sbs_FindSet(int);
 
 char* sbs_GetLastSetSample(int set_id)

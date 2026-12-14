@@ -1,5 +1,3 @@
-
-
 #include <stdio.h>
 extern char str_rb[3];
 

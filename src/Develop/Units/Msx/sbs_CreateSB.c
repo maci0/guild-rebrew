@@ -1,5 +1,3 @@
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_sbs_CreateSB[];
 void sbs_DestroySB(void);

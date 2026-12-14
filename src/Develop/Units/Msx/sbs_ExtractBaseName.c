@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 int sbs_ExtractBaseName(char* path, char* out, int n)

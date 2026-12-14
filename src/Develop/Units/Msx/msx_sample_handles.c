@@ -5,7 +5,6 @@ typedef void (__stdcall* MSX_SET_PREFERENCE_FN)(int, int);
 extern MSX_SET_PREFERENCE_FN imp_AIL_set_preference;
 
 
-
 int msx_FindWaveDriverIndex(int*);
 int msx_FindFreeSampleSlot(int*);
 __declspec(dllimport) int __stdcall AIL_allocate_sample_handle(int);

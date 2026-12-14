@@ -1,5 +1,3 @@
-
-
 int sb_ReleaseSampleBank(int);
 
 /* ADDRESS: GOLDDE 0x0040fcf0 */

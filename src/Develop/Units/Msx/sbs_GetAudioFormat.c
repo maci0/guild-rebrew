@@ -1,5 +1,3 @@
-
-
 #include <string.h>
 
 int sbs_GetAudioFormat(const char* name)

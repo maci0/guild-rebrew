@@ -1,5 +1,3 @@
-
-
 void* sbs_FindSet(int);
 int sbs_CountSetEntries(int);
 

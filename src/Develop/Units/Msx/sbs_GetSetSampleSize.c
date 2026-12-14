@@ -1,5 +1,3 @@
-
-
 #include "Develop/Units/Msx/msx.h"
 
 int sbs_GetSetSampleSize(int set_id, int name)

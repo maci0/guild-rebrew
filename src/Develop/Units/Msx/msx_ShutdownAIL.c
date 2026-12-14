@@ -1,6 +1,3 @@
-
-
-
 void msx_CloseAllStreams(void);
 void msx_ReleaseAllWaveSamples(void);
 #include "Develop/Units/Msx/msx.h"
