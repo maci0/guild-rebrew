@@ -141,7 +141,8 @@ void d2_DispatchDebugHotkey(void)
 			return;
 		}
 		for (n = gm_LocalPlayerSlot + 1; n < 0xff; n++) {
-			if (*(unsigned char*) (n * 0x21c + 0x7f4ca9) == 1 && *(unsigned char*) (n * 0x21c + (int) gm_SlotTableKindView) != 0x0a &&
+			if (*(unsigned char*) (n * 0x21c + 0x7f4ca9) == 1 &&
+				*(unsigned char*) (n * 0x21c + (int) gm_SlotTableKindView) != 0x0a &&
 				*(int*) (n * 0x21c + 0x7f4cfc) == -1) {
 				*(char*) (n * 0x21c + (int) gm_SlotTableKindView) = 8;
 				*(int*) (n * 0x21c + 0x7f4cfc) = *(int*) (slot_off + (int) gm_EntityIdField);
