@@ -19,14 +19,22 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 {
 	char* context[2];
 	char* light;
-	unsigned char *heights, *mask, *output, *previous, *next, *corners, *out_ptr;
+	unsigned char *heights, *mask, *output, *previous, *next, *corners;
 	float direction[3];
 	float strength, gradient, vertical, horizontal, vertical_squared;
 	float slope_x, slope_y, inverse_length, dot, channel;
 	volatile float normal_x, normal_y;
-	int value, channel_int, diff_x, diff_y;
-	int width, row, x, y, level, step, size;
-	int steps[3];
+	int slope_x_int, slope_y_int, x_next;
+	volatile int channel_int;
+	volatile int* volatile channel_ptr;
+	unsigned int channel_u;
+	int channel_index;
+	unsigned char corner0, corner2, corner3;
+	volatile unsigned char corner1;
+	unsigned char* out_cell;
+	int width, row, x, y, level, size;
+	volatile int step;
+	volatile int steps[3];
 
 	if ((self->f_1c70.c & 2) != 0 || self->f_1c.vp == 0) {
 		return;
@@ -48,46 +56,43 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 		gradient = self->f_b8;
 		gradient *= self->f_c4.f32;
 		gradient += gradient;
+		mask = self->f_1c.up;
 		heights = self->f_10.up;
 		vertical = self->f_b8;
 		vertical *= self->f_a0.f32;
 		vertical *= *(float*) 0x5ebae0;
-		horizontal = self->f_a0.f32 * self->f_c4.f32;
+		horizontal = self->f_c4.f32;
+		horizontal *= self->f_a0.f32;
 		horizontal += horizontal;
 		vertical_squared = vertical * vertical;
 		row = 0;
-		y = 1;
-		if (width > 0) {
-			do {
-				previous = heights + ((y - 2) & (width - 1)) * width;
-				next = heights + (y & (width - 1)) * width;
-				x = 0;
-				do {
-					step = x + 1;
-					diff_x = heights[row + (step & (width - 1))] - heights[row + ((x - 1) & (width - 1))];
-					diff_y = next[x] - previous[x];
-					slope_x = (float) diff_x * gradient;
-					slope_y = (float) diff_y * horizontal;
-					inverse_length = 1.0f / sqrt(slope_y * slope_y + slope_x * slope_x + vertical_squared);
-					normal_x = slope_x * inverse_length;
-					normal_y = inverse_length * vertical;
-					dot = direction[2] * (slope_y * inverse_length);
-					dot += direction[1] * normal_y;
-					dot += direction[0] * normal_x;
-					if (dot < flt_0_0) {
-						channel_int = (int) (dot * *(double*) 0x5ebad8);
-						channel = strength * d3_FloorLightFalloffTable[-channel_int];
-						value = (int) channel;
-						if ((unsigned int) value > 127) {
-							value = 127;
-						}
-						*(unsigned char*) (mask + row + x) |= (unsigned char) value;
+		for (y = 1; y <= width; ++y) {
+			previous = heights + ((y - 2) & (width - 1)) * width;
+			next = heights + (y & (width - 1)) * width;
+			for (x = 1; x <= width; ++x) {
+				slope_x_int = heights[row + (x & (width - 1))];
+				slope_x_int -= heights[row + ((x - 2) & (width - 1))];
+				slope_x = (float) slope_x_int * gradient;
+				slope_y_int = next[x - 1];
+				slope_y_int -= previous[x - 1];
+				slope_y = (float) slope_y_int * horizontal;
+				inverse_length = 1.0f / (float) sqrt(slope_y * slope_y + slope_x * slope_x + vertical_squared);
+				normal_x = inverse_length * slope_x;
+				normal_y = vertical * inverse_length;
+				dot = (direction[2] * (inverse_length * slope_y) + direction[1] * normal_y) + direction[0] * normal_x;
+				if (dot < 0.0f) {
+					channel_ptr = &channel_int;
+					channel_index = (int) (dot * *(double*) 0x5ebad8);
+					channel = strength * d3_FloorLightFalloffTable[-channel_index];
+					*channel_ptr = (int) channel;
+					channel_u = *channel_ptr;
+					if (channel_u > 127) {
+						channel_u = 127;
 					}
-					x = step;
-				} while (x < width);
-				row += width;
-				++y;
-			} while (y - 1 < width);
+					mask[row + x - 1] |= (unsigned char) channel_u;
+				}
+			}
+			row += width;
 		}
 	}
 	else {
@@ -99,85 +104,30 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	steps[1] = 2;
 	steps[2] = 4;
 	for (level = 0; level < 3; ++level) {
-		unsigned char a;
-		unsigned char b;
-		unsigned char c;
-		unsigned char d;
 		step = steps[level];
 		size = self->f_0.s32 / step;
-		output = *(unsigned char**) (((char*) self) + 0x24 + level * 4);
+		output = ((unsigned char**) ((char*) self + 0x24))[level];
 		for (y = 0; y < size - 1; ++y) {
-			out_ptr = output + y * size;
+			out_cell = output;
 			for (x = 0; x < size - 1; ++x) {
-				corners = mask + (self->f_0.s32 * y + x) * step;
-				a = corners[0] >> 7;
-				b = corners[step] >> 7;
-				c = (corners[self->f_0.s32 * step] >> 7) & 1;
-				d = (corners[(self->f_0.s32 + 1) * step] >> 7) & 1;
-				if (a) {
-					if (b) {
-						if (c) {
-							if (!d) {
-								output[y * size + x] &= 0x7f;
-							}
-						}
-						else {
-							if (!d) {
-								if (a) {
-									output[y * size + x] &= 0x7f;
-								}
-							}
-							else {
-								output[y * size + x] &= 0x7f;
-							}
-						}
-					}
-					else {
-						if (c) {
-							if (!d) {
-								output[y * size + x] &= 0x7f;
-							}
-							else {
-								output[y * size + x] |= 0x80;
-							}
-						}
-						else {
-							if (d) {
-								output[y * size + x] |= 0x80;
-							}
-						}
-					}
+				corners = self->f_1c.up + (self->f_0.s32 * y + x) * step;
+				corner0 = corners[0] >> 7;
+				corner1 = corners[step] >> 7;
+				corner2 = corners[self->f_0.s32 * step] >> 7;
+				corner3 = corners[(self->f_0.s32 + 1) * step] >> 7;
+				if ((corner0 && corner1 && corner2 && !corner3) || (corner0 && !corner1 && !corner2 && !corner3) ||
+					(!corner0 && !corner1 && !corner2 && corner3)) {
+					*out_cell |= 0x80;
 				}
-				else {
-					if (b) {
-						if (c) {
-							if (!d) {
-								output[y * size + x] &= 0x7f;
-							}
-						}
-						else {
-							if (d) {
-								output[y * size + x] &= 0x7f;
-							}
-						}
-					}
-					else {
-						if (c) {
-							if (d) {
-								output[y * size + x] |= 0x80;
-							}
-							else {
-								output[y * size + x] |= 0x80;
-							}
-						}
-						else {
-							if (d) {
-								output[y * size + x] |= 0x80;
-							}
-						}
-					}
+				else if ((corner0 && corner1 && !corner2 && corner3) || (corner0 && !corner1 && corner2 && corner3) ||
+						 (!corner0 && corner1 && corner2 && !corner3) ||
+						 (!corner0 && corner1 && !corner2 && !corner3) ||
+						 (!corner0 && !corner1 && corner2 && !corner3)) {
+					*out_cell &= 0x7f;
 				}
+				++out_cell;
 			}
+			output += size;
 		}
 	}
 }

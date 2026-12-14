@@ -287,7 +287,7 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	sh16 = (unsigned short*) shape;
 	sh = sh16[5];
 	clipTop = sh16[5];
-	if (y + clipTop <= d2_ClipTop || y >= *(int*) 0x5fed60) {
+	if (y + clipTop <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
@@ -315,11 +315,11 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	over = pitch << 1;
-	mode = ((unsigned char*) shape)[0xd];
-	d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
-	d2_LastDrawnShapeHeight = sh;
-	src = (unsigned int*) ((char*) shape + *(int*) 0x5feee0);
 	dst = (unsigned int*) (dstBase + x * 2 + over * curY);
+	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
+	*(unsigned short*) 0x6f044e = sh;
+	src = (unsigned int*) ((char*) shape + *(int*) 0x5feee0);
+	mode = ((unsigned char*) shape)[0xd];
 	if (mode != 0) {
 		if (mode == 1) {
 			goto mode1;

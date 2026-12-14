@@ -14,7 +14,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	void* object;
 	float* vertex;
 	unsigned char flag;
-	unsigned int i;
+	int i;
 
 	flag = *(unsigned char*) 0xfe798c;
 	*(unsigned char*) 0x63342d = 0;

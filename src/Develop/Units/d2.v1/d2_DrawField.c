@@ -166,21 +166,21 @@ void d2_DrawField(int idx, int surf)
 		if (flags & 4) {
 			v = f->f140 * f->f12c;
 			if (v < 1000) {
-				sprintf(buf, str_li_g, v);
+				sprintf(buf, (char*) 0x5fe7f0, v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, str_1f_kg, (double) v * *(double*) 0x5eb900);
+				sprintf(buf, (char*) 0x5fe7e8, (double) v * *(double*) 0x5eb900);
 			}
 			else {
-				sprintf(buf, str_1f_t, (double) v * *(double*) 0x5ece18);
+				sprintf(buf, (char*) 0x5fe7e0, (double) v * *(double*) 0x5ece18);
 			}
 		}
 		else if (flags & 8) {
-			sprintf(buf2, str_0_ii_Stk, f->digits);
+			sprintf(buf2, (char*) 0x5fe7d4, f->digits);
 			sprintf(buf, buf2, f->f140 * f->f12c);
 		}
 		else {
-			sprintf(buf, str_fmt_i, f->f12c);
+			sprintf(buf, (char*) 0x5fe7d0, f->f12c);
 		}
 		e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
 		if (f->def == -1) {
@@ -222,18 +222,18 @@ void d2_DrawField(int idx, int surf)
 				if (y > *(int*) 0x5fed60) {
 					y = *(int*) 0x5fed60;
 				}
-				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
+				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, y);
 				((void (*)(int, int, int, char*, int)
 				) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
-				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, *(int*) 0x5fed60);
-				if (d2_CurrentElementId != e->id) {
+				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, *(int*) 0x5fed60);
+				if (*(int*) 0x5fe710 != e->id) {
 					width =
 						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > *(double*) 0x5eb8a8)
 							  ? *(double*) 0x5eb8a8
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
 						 *(double*) 0x5eba38);
-					sprintf(buf3, str_fmt_i_pct, width);
-					d2_SetCurrentFont(d2_DefaultFontId + 1);
+					sprintf(buf3, (char*) 0x5fe7c8, width);
+					d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
 					d2_RenderWrappedText(
 						f->x,
 						e->y + e->h - 0xf,

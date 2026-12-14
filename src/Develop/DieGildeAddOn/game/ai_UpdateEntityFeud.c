@@ -188,6 +188,7 @@ pulse:
 	}
 
 pulse2:
+	b = entity->f_216.c + 1;
 	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
 	b = entity->f_216.c + 1;
 	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);

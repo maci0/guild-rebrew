@@ -61,47 +61,63 @@ char d3_DrawRotatedTextureQuad(
 	float sine, cosine;
 	unsigned int color;
 	unsigned char opacity;
+	unsigned char blendLow;
+	unsigned char blendHigh;
 	int i;
+	int zero;
+	int vertexBytes;
+	D3_TEXTURE_QUAD_VERTEX* vertexPointer;
 
 	opacity = (int) (alpha * *(double*) 0x5eb978);
-	if (!texture || texture->level <= 0 || !d3d_Device || !*(unsigned char*) 0x633450 || *(int*) 0x633b04 > 0) {
+	if (!texture || texture->level <= 0 || !d3d_Device || !*(unsigned char*) 0x633450 || d3_SceneRenderLock > 0) {
 		return 0;
 	}
 
-	oldWidth = *(float*) 0x5f9430;
 	oldHeight = *(float*) 0x5f9434;
 	oldX = *(float*) 0x5f9438;
+	++d3_SceneRenderLock;
+	oldWidth = *(float*) 0x5f9430;
 	oldY = *(float*) 0x5f943c;
-	++*(int*) 0x633b04;
 
-	d3d_SetViewportProjection(*(int*) 0x1463598, *(int*) 0x1463594, 0, 0, *(float*) 0x5f9440, *(float*) 0x5f9444);
+	d3d_SetViewportProjection(
+		(float) d3_ScreenWidth,
+		(float) d3_ScreenHeight,
+		0,
+		0,
+		*(float*) 0x5f9440,
+		*(float*) 0x5f9444
+	);
 	d3d_BeginScene(0, 0, 0);
 
-	memset(vertices, 0, sizeof vertices);
+	vertexPointer = vertices;
+	vertexBytes = sizeof vertices;
+	*(int*) &alpha = vertexBytes;
+	vertexBytes = *(int*) &alpha;
+	memset(vertexPointer, 0, vertexBytes);
+	zero = *(int*) vertexPointer;
 
-	d3d_LastResult = ((D3_QUAD_TEXTURE_METHOD) (*(void***) d3d_Device)[38])(d3d_Device, 0, texture->com64);
-	if (d3d_LastResult != 0) {
+	d3d_LastResult = ((D3_QUAD_TEXTURE_METHOD) (*(void***) d3d_Device)[38])(d3d_Device, zero, texture->com64);
+	if (d3d_LastResult != zero) {
 		d3d_LogResultError((char*) 0x5fbd94, 0x3cd, (char*) 0x5fbe34);
 	}
 
-	d3d_SetBlendAndAlphaState(
-		((unsigned char*) texture)[0x6c] != 0xff,
-		((unsigned char*) texture)[0x6e] & 1,
-		(((unsigned char*) texture)[0x6e] >> 1) & 1
-	);
+	blendLow = ((unsigned char*) texture)[0x6e];
+	blendHigh = blendLow;
+	blendLow &= 1;
+	blendHigh >>= 1;
+	blendHigh &= 1;
+	d3d_SetBlendAndAlphaState(((unsigned char*) texture)[0x6c] < 0xff, blendLow, blendHigh);
 
-	width *= *(float*) 0x5eb7ac;
-	height *= *(float*) 0x5eb7ac;
 	textureSize = texture->shifted;
-	halfWidth = width * textureSize;
-	halfHeight = height * textureSize;
+	halfWidth = width * *(float*) 0x5eb7ac * textureSize;
+	halfHeight = height * *(float*) 0x5eb7ac * textureSize;
 
 	corners[0][0] = halfWidth;
 	corners[0][1] = halfHeight;
 	corners[0][2] = 1;
-	corners[1][1] = halfHeight;
-	corners[1][0] = -halfWidth;
 	corners[0][3] = 1;
+	corners[1][0] = -halfWidth;
+	corners[1][1] = halfHeight;
 	corners[1][2] = 0;
 	corners[1][3] = 1;
 	corners[2][0] = -halfWidth;
@@ -120,7 +136,7 @@ char d3_DrawRotatedTextureQuad(
 	for (i = 0; i < 4; ++i) {
 		vertices[i].x = cosine * corners[i][0] - sine * corners[i][1] + centerX;
 		vertices[i].y = sine * corners[i][0] + cosine * corners[i][1] + centerY;
-		vertices[i].z = 0;
+		*(int*) &vertices[i].z = zero;
 		vertices[i].rhw = 1;
 		vertices[i].diffuse = color;
 		vertices[i].u = corners[i][2];
@@ -128,12 +144,12 @@ char d3_DrawRotatedTextureQuad(
 	}
 
 	d3d_LastResult = ((D3_QUAD_DRAW_METHOD) (*(void***) d3d_Device)[28])(d3d_Device, 6, 0x1c4, vertices, 4, 1);
-	if (d3d_LastResult != 0) {
+	if (d3d_LastResult != zero) {
 		d3d_LogResultError((char*) 0x5fbd94, 0x3f0, (char*) 0x5fbdb8);
 	}
 
 	d3d_EndScene();
 	d3d_SetViewportProjection(oldWidth, oldHeight, oldX, oldY, *(float*) 0x5f9440, *(float*) 0x5f9444);
-	--*(int*) 0x633b04;
+	--d3_SceneRenderLock;
 	return 1;
 }

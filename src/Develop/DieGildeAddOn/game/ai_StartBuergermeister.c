@@ -17,23 +17,22 @@ int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 /* ADDRESS: GOLDDE 0x0048bd40 */
 int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3, unsigned int* a4)
 {
-	unsigned char* best;
-	unsigned char* e;
 	int vals[6];
 	int ptrs[6];
+	unsigned char* e;
+	unsigned char* best;
+	char* prot;
 	int r;
-	int i;
-	char kind;
 	int n;
 	unsigned short flags;
+	char val;
 	float buf[10];
-	char* prot;
+	float fp;
 
-	best = 0;
-	vals[0] = 0;
-	vals[1] = 0;
 	ptrs[0] = 0;
 	ptrs[1] = 0;
+	vals[0] = 0;
+	vals[1] = 0;
 	if (a0 != 0 || a2 != 0 || *(unsigned char*) &a1[0xb3] != 0x0f) {
 		return 0;
 	}
@@ -44,54 +43,55 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 	r = gm_QueryEntities(*(int*) (r + 0x5d), 2, 6, 0, 0x115);
 	a0 = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 	gm_GetCityStatsSummary((char*) buf);
-	e = lpGebaeudeINST;
 	prot = lpGebaeudePROT;
-	a2 = 0x100;
-	do {
-		kind = *e;
-		if (kind != 0 && prot[kind * 0x24d] == 1) {
-			flags = *(unsigned short*) (e + 0x5a);
-			if ((flags & 0x45) == 0) {
-				if (*(char*) (e + 0x5c) < 0x50 && (best == 0 || *(char*) (best + 0x5c) > *(char*) (e + 0x5c))) {
-					best = e;
+	e = lpGebaeudeINST;
+	best = 0;
+	for (a2 = 0x100; a2 != 0; e += 0xa9, a2 -= 1) {
+		if (*e == 0) {
+			continue;
+		}
+		if (prot[*e * 0x24d] != 1) {
+			continue;
+		}
+		flags = *(unsigned short*) (e + 0x5a);
+		if ((flags & 0x45) == 0) {
+			if (*(char*) (e + 0x5c) < 0x50 && (best == 0 || *(char*) (best + 0x5c) > *(char*) (e + 0x5c))) {
+				best = e;
+			}
+			if (*e == 3) {
+			}
+			else if (*e == 2) {
+				vals[1] += 1;
+				if ((flags & 0x45) == 0) {
+					ptrs[1] = (int) e;
 				}
-				if (kind == 3) {
-				}
-				else if (kind == 2) {
-					vals[1] += 1;
-					if ((flags & 0x45) == 0) {
-						ptrs[1] = (int) e;
-					}
-				}
-				else {
-					vals[0] += 1;
-					if ((flags & 0x45) == 0) {
-						ptrs[0] = (int) e;
-					}
+			}
+			else {
+				vals[0] += 1;
+				if ((flags & 0x45) == 0) {
+					ptrs[0] = (int) e;
 				}
 			}
 		}
-		e += 0xa9;
-		a2 -= 1;
-	} while (a2 != 0);
-	if ((*(float*) ((char*) a1 + 0x100) - dbl_2_0) * dbl_0_4_f32 >= buf[3]) {
+	}
+	if (buf[3] <= (*(float*) ((char*) a1 + 0x100) - dbl_2_0) * dbl_0_4_f32) {
 		if (vals[0] != 0 && ptrs[0] != 0) {
+			e = (unsigned char*) ptrs[0];
 			*(unsigned char*) a3 = 4;
 			a3[1] = 2;
-			n = gm_GetTypeProductValue(2);
-			e = (unsigned char*) ptrs[0];
+			fp = gm_GetTypeProductValue(2);
 		}
 		else if (vals[1] != 0 && ptrs[1] != 0) {
+			e = (unsigned char*) ptrs[1];
 			*(unsigned char*) a3 = 4;
 			a3[1] = 3;
-			e = (unsigned char*) ptrs[1];
-			n = gm_GetTypeProductValue(3);
+			fp = gm_GetTypeProductValue(3);
 		}
 		else {
 			*(unsigned char*) ptrs = 5;
 			ptrs[1] = 1;
 			n = gm_GetTypeProductValue(1);
-			if (n * flt_1_2_2 > (float) a0) {
+			if (n * flt_1_2_2 > a0) {
 				return 0;
 			}
 			ptrs[2] = 1;
@@ -105,7 +105,7 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 			memcpy(a4, vals, 0x18);
 			return 0x2e;
 		}
-		if (n * 0.4f > (float) a0) {
+		if (fp * flt_0_4 > a0) {
 			return 0;
 		}
 		a3[2] = 1;
@@ -115,21 +115,21 @@ int ai_StartBuergermeister(int a0, unsigned short* a1, int a2, unsigned int* a3,
 		return 0x2e;
 	}
 	else if (best != 0) {
-		kind = *(char*) (best + 0x5c);
-		if (kind - (gm_RandomMod(0x20) & 0xffff) < 0x42) {
-			*(unsigned char*) ptrs = 4;
+		val = *(char*) (best + 0x5c);
+		if (val - (gm_RandomMod(0x20) & 0xffff) < 0x42) {
 			ptrs[1] = *(int*) (best + 1);
+			*(unsigned char*) ptrs = 4;
 			ptrs[2] = 1;
-			if (kind < 0x21) {
+			if (val < 0x21) {
 				ptrs[4] = 50;
 			}
 			else {
-				ptrs[4] = kind < 0x42 ? 30 : 10;
+				ptrs[4] = val < 0x42 ? 30 : 10;
 			}
-			*(unsigned char*) vals = 1;
 			vals[1] = *(int*) (r + 2);
 			vals[2] = a0;
 			vals[4] = 1;
+			*(unsigned char*) vals = 1;
 			n = ai_SelectBestMethod(0xf, *a1, 0, ptrs, vals);
 			if (n != 0) {
 				memcpy(a3, ptrs, 0x18);

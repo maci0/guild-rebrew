@@ -1,12 +1,11 @@
-#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_04.h"
-extern char gm_EntityIdField[];
-extern char gm_SlotTableKindView[];
-#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/client_types.h"
+
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_04.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
 extern unsigned char io_LastKeyScancode;
 extern char str_empty[];
 extern char* d2_SelectedBuilding;
@@ -19,8 +18,8 @@ extern unsigned char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern int gm_ClientModeFlags;
 extern int g_774804;
-#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 
 void ch_QueuePlayAnimation(char*, char*, int);
 char* CreateAnimationEvent(char*, char*);
@@ -64,7 +63,7 @@ void d2_DispatchDebugHotkey(void)
 		slot_buf[0x26] = 0x22;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_14 = -1;
 		slot_buf[0x30] = 2;
-		slot_val = *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField);
+		slot_val = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_c = slot_val;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_34 = slot_val;
 		l2 = (int*) (slot_buf + 0x34);
@@ -86,7 +85,7 @@ void d2_DispatchDebugHotkey(void)
 		return;
 	}
 	case 0x19:
-		cm_RequestSetEntityLevel(*(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField), 1);
+		cm_RequestSetEntityLevel(*(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), 1);
 		return;
 	case 0x22: {
 		char* m;
@@ -105,7 +104,7 @@ void d2_DispatchDebugHotkey(void)
 		int i;
 
 		i = g_774664;
-		*(int*) (i * 0x21c + (int) gm_EntitySlotTable + 36) += gm_RandomMod(0x80) & 0xffff;
+		*(int*) (i * 0x21c + 0x7f4cc4) += gm_RandomMod(0x80) & 0xffff;
 		return;
 	}
 	case 0x30: {
@@ -118,7 +117,7 @@ void d2_DispatchDebugHotkey(void)
 		act_buf[4] = 0x47;
 		((HE_MESSAGE_HEADER*) act_buf)->f_c.s32 = -1;
 		act_buf[0x36] = 2;
-		slot_val = *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField);
+		slot_val = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 		*(int*) (act_buf + 0x28) = *(int*) &gm_GameTime;
 		*(int*) (act_buf + 0x2c) = *(int*) ((char*) &gm_GameTime + 4);
 		((HE_MESSAGE_HEADER*) act_buf)->f_8.s32 = slot_val;
@@ -127,8 +126,10 @@ void d2_DispatchDebugHotkey(void)
 		building_id = *(unsigned short*) (d2_SelectedBuilding + 0x27);
 		*(int*) (act_buf + 0x5c) = slot_val;
 		*(unsigned short*) (act_buf + 0x62) = 0x1d76;
+		slot_val = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
+		*(int*) (act_buf + 0x5c) = slot_val;
 		*(unsigned short*) (act_buf + 0x60) = 0x1d6d;
-		*(int*) (act_buf + 0x58) = *(int*) (building_id * 0x21c + (int) gm_EntityIdField);
+		*(int*) (act_buf + 0x58) = *(int*) (building_id * 0x21c + 0x7f4ca4);
 		cm_SendCopyEntityData(act_buf);
 		return;
 	}
@@ -137,21 +138,17 @@ void d2_DispatchDebugHotkey(void)
 		int n;
 
 		slot_off = gm_LocalPlayerSlot * 0x21c;
-		if (*(int*) (slot_off + (int) gm_EntitySlotTable + 92) != -1) {
+		if (*(int*) (slot_off + 0x7f4cfc) != -1) {
 			return;
 		}
 		for (n = gm_LocalPlayerSlot + 1; n < 0xff; n++) {
-			if (*(unsigned char*) (n * 0x21c + (int) gm_EntitySlotTable + 9) == 1 &&
-				*(unsigned char*) (n * 0x21c + (int) gm_SlotTableKindView) != 0x0a &&
-				*(int*) (n * 0x21c + (int) gm_EntitySlotTable + 92) == -1) {
-				*(char*) (n * 0x21c + (int) gm_SlotTableKindView) = 8;
-				*(int*) (n * 0x21c + (int) gm_EntitySlotTable + 92) =
-					*(int*) (slot_off + (int) gm_EntityIdField);
-				*(unsigned short*) (n * 0x21c + (int) gm_EntitySlotTable + 80) =
-					*(unsigned short*) (slot_off + (int) gm_EntitySlotTable + 80);
-				*(int*) (slot_off + (int) gm_EntitySlotTable + 92) =
-					*(int*) (slot_off + (int) gm_EntityIdField);
-				*(unsigned char*) (slot_off + (int) gm_EntitySlotTable + 8) = 0;
+			if (*(unsigned char*) (n * 0x21c + 0x7f4ca9) == 1 && *(unsigned char*) (n * 0x21c + 0x7f4ca2) != 0x0a &&
+				*(int*) (n * 0x21c + 0x7f4cfc) == -1) {
+				*(char*) (n * 0x21c + 0x7f4ca2) = 8;
+				*(int*) (n * 0x21c + 0x7f4cfc) = *(int*) (slot_off + 0x7f4ca4);
+				*(unsigned short*) (n * 0x21c + 0x7f4cf0) = *(unsigned short*) (slot_off + 0x7f4cf0);
+				*(int*) (slot_off + 0x7f4cfc) = *(int*) (n * 0x21c + 0x7f4ca4);
+				*(unsigned char*) (slot_off + 0x7f4ca8) = 0;
 				return;
 			}
 		}
@@ -204,7 +201,7 @@ void d2_DispatchDebugHotkey(void)
 		seat_buf[4] = 0x72;
 		((HE_MESSAGE_HEADER*) seat_buf)->f_c.s32 = -1;
 		seat_buf[0x36] = 2;
-		((HE_MESSAGE_HEADER*) seat_buf)->f_8.s32 = *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField);
+		((HE_MESSAGE_HEADER*) seat_buf)->f_8.s32 = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 		*(int*) (seat_buf + 0x28) = *(int*) &gm_GameTime;
 		*(int*) (seat_buf + 0x2c) = *(int*) ((char*) &gm_GameTime + 4);
 		*(int*) (seat_buf + 0x30) = *(int*) ((char*) &gm_GameTime + 8);
@@ -233,13 +230,13 @@ void d2_DispatchDebugHotkey(void)
 			((int*) slot_buf)[i] = 0;
 		}
 		slot_off = gm_LocalPlayerSlot * 0x21c;
-		seat_id = *(unsigned char*) (slot_off + (int) gm_EntitySlotTable + 9);
+		seat_id = *(unsigned char*) (slot_off + 0x7f4ca9);
 		for (n = 1; n < 768; n++) {
-			if (*(unsigned char*) (n * 0x21c + (int) gm_EntitySlotTable + 9) != seat_id) {
+			if (*(unsigned char*) (n * 0x21c + 0x7f4ca9) != seat_id) {
 				break;
 			}
 		}
-		slot_val = *(int*) (slot_off + (int) gm_EntityIdField);
+		slot_val = *(int*) (slot_off + 0x7f4ca4);
 		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_c = slot_val;
 		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_34 = slot_val;
 		slot_buf[8] = 6;
@@ -247,7 +244,7 @@ void d2_DispatchDebugHotkey(void)
 		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_14 = -1;
 		slot_buf[0x30] = 2;
 		*(int*) (slot_buf + 0x18) = *(int*) &gm_GameTime;
-		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_38 = *(int*) (n * 0x21c + (int) gm_EntityIdField);
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_38 = *(int*) (n * 0x21c + 0x7f4ca4);
 		*(int*) (slot_buf + 0x1c) = *(int*) ((char*) &gm_GameTime + 4);
 		*(int*) (slot_buf + 0x20) = *(int*) ((char*) &gm_GameTime + 8);
 		*(unsigned short*) (slot_buf + 0x24) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
@@ -258,8 +255,8 @@ void d2_DispatchDebugHotkey(void)
 	case 0x1e: {
 		char* m;
 
-		*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable + 358) =
-			*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable + 358) == 0 ? 0x0f : 0;
+		*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4e06) =
+			*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4e06) == 0 ? 0x0f : 0;
 		if (d2_SelectedPerson == 0) {
 			return;
 		}

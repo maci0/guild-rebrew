@@ -114,8 +114,7 @@ void he_RunTitleGrantEvent(char* obj)
 					&gm_CityDisplayNames[gm_ActiveTownIndex * 0x2f4],
 					name,
 					p->entity_index,
-					(p->gender == 0) ? (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x114)
-									 : (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] + 0x11e)
+					(p->gender == 0) ? 0x116 : 0x120
 				);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {

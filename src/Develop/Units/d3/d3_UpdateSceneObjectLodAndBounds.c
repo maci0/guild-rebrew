@@ -1,5 +1,5 @@
-#include "Develop/Units/d3/d3_draw_part_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_draw_part_tl.h"
 extern int d3_FrameUpdatedObjectCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -20,27 +20,19 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 	float* dst;
 	float* src;
 	int i;
-	int faceTmp;
-	int vertexTmp;
-	unsigned char byteA;
-	unsigned char byteB;
 
+	result = o[0] | 0x40;
 	d3_FrameUpdatedObjectCount = d3_FrameUpdatedObjectCount + 1;
 	transformObject = d3_SelectObjectLod((unsigned int) o);
-	result = o[0] | 0x40;
 	if (transformObject != 0) {
-		faceTmp = ((D3_DRAW_PART_TL*) transformObject)->f_314;
-		vertexTmp = d3_FrameVertexCount;
 		p = *(int*) (o + 0x1ec);
-		d3_FrameFaceCount = d3_FrameFaceCount + faceTmp;
-		d3_FrameVertexCount = vertexTmp + ((D3_DRAW_PART_TL*) transformObject)->f_310;
-		byteA = *(unsigned char*) (o + 0x214);
-		byteB = *(unsigned char*) (o + 0x214);
+		d3_FrameFaceCount = d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
+		d3_FrameVertexCount = d3_FrameVertexCount + ((D3_DRAW_PART_TL*) transformObject)->f_310;
+		sel = (*(unsigned char*) (o + 0x214) >> 2) & 1;
 		*(int*) (o + 0x1cc) = transformObject;
-		sel = (byteA >> 2) & 1;
-		flags = (((sel & 1) << 3) ^ (byteB & 0xf3));
+		flags = (((sel & 1) << 3) ^ (*(unsigned char*) (o + 0x214) & 0xf3));
 		*(unsigned char*) (o + 0x214) = flags;
-		if (d3_CurrentTick == *(int*) (p + 0xb0)) {
+		if (*(int*) (p + 0xb0) == d3_CurrentTick) {
 			tickFlags = *(unsigned char*) (p + 0x163d) | 0x40;
 			*(unsigned char*) (p + 0x163d) = tickFlags;
 			return tickFlags;
@@ -58,14 +50,14 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 				dst[0] = src[-1];
 				dst[-1] = src[-2];
 				dst[1] = src[0];
-				((D3_DRAW_PART_TL*) transformObject)->f_300.f32 =
-					src[-2] + ((D3_DRAW_PART_TL*) transformObject)->f_300.f32;
-				((D3_DRAW_PART_TL*) transformObject)->f_304.f32 =
-					dst[0] + ((D3_DRAW_PART_TL*) transformObject)->f_304.f32;
-				((D3_DRAW_PART_TL*) transformObject)->f_308.f32 =
-					((D3_DRAW_PART_TL*) transformObject)->f_308.f32 + dst[1];
 				src += 20;
 				dst += 4;
+				((D3_DRAW_PART_TL*) transformObject)->f_300.f32 =
+					src[-20] + ((D3_DRAW_PART_TL*) transformObject)->f_300.f32;
+				((D3_DRAW_PART_TL*) transformObject)->f_304.f32 =
+					dst[-4] + ((D3_DRAW_PART_TL*) transformObject)->f_304.f32;
+				((D3_DRAW_PART_TL*) transformObject)->f_308.f32 =
+					((D3_DRAW_PART_TL*) transformObject)->f_308.f32 + dst[-3];
 			}
 			((D3_DRAW_PART_TL*) transformObject)->f_300.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_300.f32 * 0.125f;
 			((D3_DRAW_PART_TL*) transformObject)->f_304.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_304.f32 * 0.125f;

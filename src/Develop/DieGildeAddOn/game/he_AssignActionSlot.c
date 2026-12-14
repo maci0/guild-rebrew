@@ -128,8 +128,8 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 				}
 			}
 			if (*(int*) (old + 0x70) < 3) {
-				*(int*) (old + 0x70) = -1;
 				*(pos14_7f4c00*) (old + 0x52) = gm_GameTime;
+				*(int*) (old + 0x70) = -1;
 			}
 			break;
 		case 22:

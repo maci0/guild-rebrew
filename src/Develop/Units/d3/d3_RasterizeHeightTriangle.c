@@ -8,6 +8,7 @@ extern int d3_RasterHeightGrid;
 
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 
+
 /* ADDRESS: GOLDTL 0x00456080 */
 /* ADDRESS: GOLDDE 0x0044b840 */
 void d3_RasterizeHeightTriangle(
@@ -53,8 +54,8 @@ void d3_RasterizeHeightTriangle(
 				ymin = d3_RasterVertexY[i];
 				top = i;
 			}
-			p5 -= 2;
 			i++;
+			p5 -= 2;
 			p4 -= 2;
 			cp--;
 		} while (i < 3);
@@ -107,12 +108,12 @@ void d3_RasterizeHeightTriangle(
 	dy1 = v[5] - v[3];
 	dy2 = v[1] - v[3];
 	det = (v[0] - v[2]) * dy1 - (v[4] - v[2]) * dy2;
-	if (det != 0.0f) {
-		ztmp = (((colors[0] - colors[1]) * dy1 - (colors[2] - colors[1]) * dy2) * (65536.0f / det));
-		d3_RasterSpanZStep = ztmp;
+	if (det == 0.0f) {
+		d3_RasterSpanZStep = 0;
 	}
 	else {
-		d3_RasterSpanZStep = 0;
+		ztmp = (((colors[0] - colors[1]) * dy1 - (colors[2] - colors[1]) * dy2) * (65536.0f / det));
+		d3_RasterSpanZStep = ztmp;
 	}
 	if (d3_RasterVertexY[lower1] - d3_RasterVertexY[upper1] <= 0) {
 		return;
@@ -135,13 +136,13 @@ void d3_RasterizeHeightTriangle(
 		return;
 	}
 	ymid = ymin + count;
-	if (!flip) {
-		count = ((y1 + 0xffff) >> 16) - ((y2 + 0xffff) >> 16);
-		d3_SetupRightEdgeStep(lower2, lower1);
-	}
-	else {
+	if (flip) {
 		d3_SetupLeftEdgeStep(lower1, lower2);
 		count = ((d3_RasterVertexY[lower2] + 0xffff) >> 16) - ((d3_RasterVertexY[lower1] + 0xffff) >> 16);
+	}
+	else {
+		d3_SetupRightEdgeStep(lower2, lower1);
+		count = ((y1 + 0xffff) >> 16) - ((y2 + 0xffff) >> 16);
 	}
 	d3_RasterizeTriangleSpans(count, size, flags, 0, ymid);
 }

@@ -170,3 +170,12 @@
 
 .globl _str_dummy_TUER
 .set _str_dummy_TUER, 0x602834
+
+.globl _flt_neg_1_0
+.set _flt_neg_1_0, 0x5eb974
+.globl _d3_FrameMinDepth
+.set _d3_FrameMinDepth, 0xfc5344
+.globl _d3_ScreenWidth
+.set _d3_ScreenWidth, 0x1463598
+.globl _d3_ScreenHeight
+.set _d3_ScreenHeight, 0x1463594

@@ -39,3 +39,6 @@
 
 .globl _str_SetEmitterMaxTrigger_invalid_handle
 .set _str_SetEmitterMaxTrigger_invalid_handle, 0x676cd0
+
+.globl _flt_0_4
+.set _flt_0_4, 0x6628d8

@@ -2,6 +2,21 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #define TRANSPORT_GAME_TIME (gm_GameTime)
+#if defined(REBREW_GOLDDE)
+#define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
+#define TRANSPORT_VOICE_HANDLE ((*(int*) 0x71d8ec))
+#define TRANSPORT_VISITED_BUILDING ((*(char**) 0x71d7e0))
+#define TRANSPORT_INTERIOR_BUILDING ((*(char**) 0x71d7e4))
+#define TRANSPORT_ACTIVE_TOWN ((*(unsigned char*) 0x71d095))
+#define TRANSPORT_CITY_ENTITY ((*(unsigned short**) 0x71d0c8))
+#define TRANSPORT_SNOW_EFFECT ((*(int**) 0x78c7dc))
+#define TRANSPORT_RAIN_EFFECT ((*(int**) 0x78c7d8))
+#define TRANSPORT_BASE_CHANCE ((*(float*) 0x615bf8))
+#define TRANSPORT_SNOW_PENALTY ((*(float*) 0x615858))
+#define TRANSPORT_RAIN_PENALTY ((*(float*) 0x616fbc))
+#define TRANSPORT_ERROR_TEXT (((char*) 0x65065c))
+#define TRANSPORT_VOICE_TAG (((char*) 0x65064c))
+#else
 #define TRANSPORT_ENTITY_SLOTS (gm_EntitySlotTable)
 #define TRANSPORT_VOICE_HANDLE (d3snd_CartSampleBank)
 #define TRANSPORT_VISITED_BUILDING (d2_VisitedBuilding)
@@ -10,16 +25,11 @@
 #define TRANSPORT_CITY_ENTITY (gm_CityEntity)
 #define TRANSPORT_SNOW_EFFECT (d3_SnowEffect)
 #define TRANSPORT_RAIN_EFFECT (d3_RainEffect)
-#define TRANSPORT_ERROR_TEXT (str_he_RunTransport_invalid_type)
-#define TRANSPORT_VOICE_TAG (str_Karrenrumpeln_r)
-#if defined(REBREW_GOLDDE)
-#define TRANSPORT_BASE_CHANCE ((*(float*) 0x615bf8))
-#define TRANSPORT_SNOW_PENALTY ((*(float*) 0x615858))
-#define TRANSPORT_RAIN_PENALTY ((*(float*) 0x616fbc))
-#else
 #define TRANSPORT_BASE_CHANCE (flt_100_0)
 #define TRANSPORT_SNOW_PENALTY (flt_15_0_alt)
 #define TRANSPORT_RAIN_PENALTY (flt_10_0)
+#define TRANSPORT_ERROR_TEXT (str_he_RunTransport_invalid_type)
+#define TRANSPORT_VOICE_TAG (str_Karrenrumpeln_r)
 #endif
 
 #include "Develop/client_types.h"
@@ -197,7 +207,7 @@ void he_RunTransport(char* e)
 			}
 		}
 		n = gm_RandomMod(0x69);
-		if ((f * 0.01) * (double) *(unsigned char*) (q + 0x12) < (double) n) {
+		if ((double) n > (f * 0.01) * (double) *(unsigned char*) (q + 0x12)) {
 			if ((TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 6 ||
 				 TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 7) &&
 				(*(unsigned char*) (q + 0x20) & 1) == 0) {

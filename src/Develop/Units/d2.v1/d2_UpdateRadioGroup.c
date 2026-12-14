@@ -138,8 +138,8 @@ void d2_UpdateRadioGroup(int groupIndex)
 		}
 	}
 #else
-	int count;
 	int sel;
+	int count;
 	int i;
 	int alt;
 	int id;
@@ -159,8 +159,7 @@ void d2_UpdateRadioGroup(int groupIndex)
 	scan:
 		if (!tp_d2_SelectedControl) {
 			for (i = 0; i < count; i++) {
-				id = g_102cbc4[groupIndex].ids[i];
-				if (id == d2_CurrentElementId &&
+				if (g_102cbc4[groupIndex].ids[i] == d2_CurrentElementId &&
 					(!(*(unsigned char*) (groupIndex * 0x8c + (unsigned long) &d2_RadioGroups) & 1) ||
 					 io_LeftButtonClicked)) {
 					sel = i;
@@ -183,10 +182,8 @@ void d2_UpdateRadioGroup(int groupIndex)
 	else {
 		goto skip;
 	}
-	id = io_ActiveCursorX;
-	alt = alt;
-	*(int*) RADIO_LAST_CURSOR_X = id;
 	*(int*) RADIO_MOUSE_STATE = 0;
+	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
 	*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
 	if (sel < 0) {
 		sel = count - 1;

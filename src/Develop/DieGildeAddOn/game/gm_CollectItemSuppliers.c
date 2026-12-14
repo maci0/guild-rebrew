@@ -8,16 +8,30 @@ int gm_GetStorageSlotCapacity(int, int);
 int gm_GetMsgField(int, int);
 float gm_GetSeasonPrice(int id, unsigned char a);
 
-extern int gm_ItemSupplierCount;
-extern char ai_SupplyCandidates[];
-#define ADDR_86805C ((int) &gm_ItemSupplierCount)
-#define ADDR_868C40 ((int) ai_SupplyCandidates)
-#define ADDR_868C44 ((int) (ai_SupplyCandidates + 0x04))
-#define ADDR_868C48 ((int) (ai_SupplyCandidates + 0x08))
-#define ADDR_868C4C ((int) (ai_SupplyCandidates + 0x0c))
-#define ADDR_868C50 ((int) (ai_SupplyCandidates + 0x10))
-#define ADDR_868C54 ((int) (ai_SupplyCandidates + 0x14))
-#define ADDR_868C58 ((int) (ai_SupplyCandidates + 0x18))
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4eedf0: addresses read from its body (D18) */
+#define ADDR_86805C 0x8100fc
+#elif defined(REBREW_GOLD)
+#define ADDR_86805C 0x7e3f3c
+#else
+#define ADDR_86805C 0x86805c
+#endif
+#if defined(REBREW_GOLD)
+#define ADDR_868C40 0x7e4b20
+#define ADDR_868C44 0x7e4b24
+#define ADDR_868C48 0x7e4b28
+#define ADDR_868C4C 0x7e4b2c
+#define ADDR_868C50 0x7e4b30
+#define ADDR_868C54 0x7e4b34
+#define ADDR_868C58 0x7e4b38
+#else
+#define ADDR_868C40 0x868c40
+#define ADDR_868C44 0x868c44
+#define ADDR_868C48 0x868c48
+#define ADDR_868C4C 0x868c4c
+#define ADDR_868C50 0x868c50
+#define ADDR_868C54 0x868c54
+#define ADDR_868C58 0x868c58
+#endif
 /* ADDRESS: GOLDTL 0x00503a70 */
 /* ADDRESS: GOLDDE 0x004eedf0 */
 int gm_CollectItemSuppliers(int itemId)
@@ -41,9 +55,9 @@ int gm_CollectItemSuppliers(int itemId)
 		return 1;
 	}
 	count = 0;
-	p = (char*) g_entity_ptr;
-	n = 0x58;
 	*(int*) ADDR_86805C = count;
+	n = 0x58;
+	p = (char*) g_entity_ptr;
 	do {
 		if (*p) {
 			v10 = count * 0x18;
@@ -129,7 +143,7 @@ int gm_CollectItemSuppliers(int itemId)
 		} while (v6 < *(int*) ADDR_86805C);
 		count = *(int*) ADDR_86805C;
 	}
-	if (0 < count) {
+	if (count > 0) {
 		v4 = 1;
 		v5 = 0;
 		while (v4 - 1 < count) {

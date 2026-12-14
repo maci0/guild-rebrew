@@ -58,10 +58,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			d3_DestroyObject(*(int*) (info + FLAG_OBJ_OFF));
 			*(int*) (info + FLAG_OBJ_OFF) = 0;
 		}
-		if (ent == 0) {
-			*(int*) (info + FLAG_OBJ_OFF) = 0;
-		}
-		else {
+		if (ent != 0) {
 			rotation[0] = 0.0f;
 			rotation[1] = 0.0f;
 			rotation[2] = 0.0f;
@@ -85,6 +82,9 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			*(unsigned char*) (obj + FLAG_BITS_OFF) =
 				(*(unsigned char*) (obj + FLAG_BITS_OFF) & FLAG_BITS_MASK) | FLAG_BITS_OR;
 			*(int*) (info + FLAG_OBJ_OFF) = (int) obj;
+		}
+		else {
+			*(int*) (info + FLAG_OBJ_OFF) = 0;
 		}
 	}
 	*(int*) (info + FLAG_OWNER_OFF) = (int) ent;

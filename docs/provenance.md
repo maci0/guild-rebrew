@@ -40010,3 +40010,11 @@ The VFS rehome added real integer writers to the Gold link and the text rehome a
 GoldTL's emitter error message also lost its comparison provider. Bound the existing name to its registered GoldTL address and kept the caller intact.
 
 Both English clients link, and the English server remains byte-identical. Rebrew verified the English targets without compile errors. Strict lint passed all five targets and all 273 tests passed. The checkpoint shows zero stored verdict falls and no findings in the repaired functions, with four rows unmeasured. Refreshed the coverage graphics. Skipped host clang-tidy on the source move and host clang-format and clang-tidy on the generated scaffold.
+
+## 2026-12-14 Rebrew 6.154.3 verification history
+
+Recovered the superseded pin branch's benchmark record. On isolated copies of fleet 100c pin `225e773b9`, warm English server verification reused all 316 verdicts. The all-target checkpoint completed in 19 seconds. Rebrew 6.154.1 and 6.154.3 reported the same 24 findings and four unmeasured entries against the parent with the same exceptions. Main stays on 6.156.0.
+
+## 2026-12-14 Final fleet recovery
+
+The maintainer requested review before deleting the remaining fleet refs and trial worktrees. Compared the remaining patches and local edits against main. The [review ledger](fleet-cleanup-2026-12-14.md) records the decision for each path. Retained measured improvements and used registered native addresses for five comparison symbols that lacked a linked provider. The Gold frame loop remains excluded because it requires 42 missing call and data providers. Skipped host clang-format and clang-tidy hooks for the reconstructed source batch.

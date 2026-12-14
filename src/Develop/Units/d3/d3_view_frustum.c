@@ -360,7 +360,7 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 			if (q[0] <= lo) {
 				lo = q[0];
 			}
-			if (q[0] >= hi) {
+			if (!(q[0] < hi)) {
 				hi = q[0];
 			}
 			q += 0x14;

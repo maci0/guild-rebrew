@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
-
-#include <ctype.h>
 #include <string.h>
+#include <ctype.h>
+
 
 /*
  * io_Text: localized markup formatter. Native frame 0x3294, locals
@@ -93,9 +93,9 @@ int d2_AppendPlaceholderMarkup(int id)
 	memset(st.dt, 0, 0xc);
 	st.w54 = 0;
 	state = 0;
+	*(int*) (num + 0xc) = 0;
 	flag = 0;
 	i = 0;
-	*(int*) (num + 0xc) = 0;
 	st.dt[0] = 4;
 	memset(rec, 0, 0xa9);
 	rec[0] = 0x0b;
@@ -429,11 +429,11 @@ int d2_AppendPlaceholderMarkup(int id)
 			memmove(buf, buf + i + 2, strlen(buf) - i);
 			buf[strlen(buf) - i] = 0;
 			d2_SetForm(r, e);
-			if (e == -1) {
-				i++;
+			if (e != -1) {
+				i += 2;
 			}
 			else {
-				i += 2;
+				i++;
 			}
 			break;
 		case 'u':
