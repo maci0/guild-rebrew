@@ -33,14 +33,12 @@ struct link_403ce0 {
 	int next;
 };
 
-extern float flt_0_0;
-
 struct link_403ce0* m_alloc(int size, const char* tag);
 void d3_SetNodePosition(struct node_403ce0*, float*);
 void d3_SetObjectRotation(struct node_403ce0*, char*);
 
-
 typedef struct D3_OBJECT D3_OBJECT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* Attaches a transport node to an object at the object's anchor point. */
 /* ADDRESS: GOLD 0x004034e0 */

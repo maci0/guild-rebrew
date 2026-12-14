@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include "Develop/client_types.h"
-
-extern char* cm_CommandQueueFreeHead;
-extern char* cm_CommandQueueHead;
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/client_types.h"
 CLIENT_QUEUED_PACKET cm_CommandQueuePool[0x2000];
 CLIENT_QUEUED_PACKET cm_RecvCommandSlot;
 

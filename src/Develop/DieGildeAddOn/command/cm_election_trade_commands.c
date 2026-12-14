@@ -1,9 +1,10 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern pos14_7f4c00 gm_GameTime;
-#include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/client_types.h"
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
@@ -24,8 +25,6 @@ typedef struct {
 	int good_id;
 	int amount;
 } CM_ELECTION_TRADE_CMD;
-
-extern char* gm_CityEntity;
 
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 void gm_HandleAllianceCommand(int a, int b, int c, int d);
