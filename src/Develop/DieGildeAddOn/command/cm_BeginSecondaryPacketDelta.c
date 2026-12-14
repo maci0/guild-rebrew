@@ -8,6 +8,8 @@ COMMAND_PACKET_DELTA cm_SecondaryPacketDelta;
 unsigned int cm_SecondaryPacketBytes;
 int* cm_SecondaryPacketSource;
 
+/* ADDRESS: GOLD 0x004c3e70 */
+/* ADDRESS: GOLDTL 0x004c47e0 */
 /* ADDRESS: GOLDDE 0x004b21f0 */
 void cm_BeginSecondaryPacketDelta(int* p)
 {
