@@ -19,6 +19,7 @@ typedef struct {
 
 /* Updates one slot's relation matrix for the given update kind and mode.
  * Native body: 889 bytes at 0x004c8de0. */
+/* ADDRESS: GOLD 0x004c8240 */
 /* ADDRESS: GOLDTL 0x004c8de0 */
 /* ADDRESS: GOLDDE 0x004b65c0 */
 int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)

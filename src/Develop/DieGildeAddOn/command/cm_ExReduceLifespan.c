@@ -13,6 +13,8 @@ typedef struct {
 } CM_COMMAND_REPLY;
 #pragma pack(pop)
 
+/* ADDRESS: GOLD 0x004cc330 */
+/* ADDRESS: GOLDTL 0x004cceb0 */
 /* ADDRESS: GOLDDE 0x004ba690 */
 int cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
 {

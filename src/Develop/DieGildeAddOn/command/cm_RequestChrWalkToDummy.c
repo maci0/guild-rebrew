@@ -2,6 +2,8 @@
 
 #include <string.h>
 
+/* ADDRESS: GOLD 0x004c5150 */
+/* ADDRESS: GOLDTL 0x004c5ba0 */
 /* ADDRESS: GOLDDE 0x004b34d0 */
 void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text)
 {
