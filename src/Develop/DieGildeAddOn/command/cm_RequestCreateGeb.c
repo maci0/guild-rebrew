@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+
+#include <stdio.h>
+
 typedef struct {
 	int v[4];
 } quad16;
@@ -12,7 +15,6 @@ typedef struct {
 extern char str_cm_RequestCreateGeb_pos[40];
 
 int cm_EnqueueClientPacket(char*);
-int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDDE 0x004b3e60 */
 int cm_RequestCreateGeb(int a, int b, float* v, tri12* w)

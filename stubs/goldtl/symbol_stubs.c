@@ -4366,11 +4366,6 @@ int __stdcall D3DXMatrixOrthoOffCenterRHDispatch(int a, int b, int c, int d, int
 	return 0;
 }
 
-int __stdcall D3DXMatrixReflectDispatch(int a, int b, int c)
-{
-	return 0;
-}
-
 void __cdecl AIL_shutdown(void)
 {
 }
