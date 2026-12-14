@@ -3,7 +3,7 @@
 int vfs_ReadDwordTL(void* f, void* x);
 int vfs_fseek(char* f, int off, int whence);
 #include "Develop/Units/Error/error_message.h"
-void* m_alloc(int size, const char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 int vfs_ReadData(char* buf, int size, int count, char* f);
 
 int bio_rd_array_debug(void* f, int count, void** out, const char* tag)

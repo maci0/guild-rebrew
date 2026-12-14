@@ -8,10 +8,10 @@
 #include "Develop/Units/net/net.h"
 #else
 extern int cm_LastSyncCount;
-#endif
-
 extern int nt_ConnectionClosed;
 extern unsigned char* nt_SendBuffer;
+#endif
+
 extern int cm_StagedRawPacketLen;
 int cm_FlushPendingDataPackets(void);
 int ahm_GetCommandPayloadSize(unsigned char*);

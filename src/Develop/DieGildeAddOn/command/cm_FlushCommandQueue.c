@@ -1,9 +1,13 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #ifndef REBREW_SERVERDE
 #include "Develop/Units/net/net.h"
+#else
+extern unsigned char* nt_SendCmd;
+#ifndef nt_SendBuffer
+#define nt_SendBuffer nt_SendCmd
+#endif
 #endif
 
-extern unsigned char* nt_SendBuffer;
 int cm_EnqueueCommand(char* node);
 
 /* ADDRESS: GOLDDE 0x004b1a00 */

@@ -1,6 +1,8 @@
 #include <stdio.h>
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 typedef struct {
 	char pad[0x28];
@@ -44,8 +46,6 @@ typedef struct {
 	unsigned char flags;
 } SelectTexEnt;
 
-void m_FreeTracked(void* p);
-void d3_EncodeTextureFlags(unsigned char* s, unsigned char* p, unsigned char* q);
 
 #else
 #include "Develop/Units/d3/client_scene_loader.h"

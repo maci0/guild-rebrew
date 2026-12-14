@@ -4,10 +4,9 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int sprintf(char*, char*, ...);
+#include <stdio.h>
 char* ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-void ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x004b8010 */
 int cm_SetCharacterPosition(char* x, char* out)
