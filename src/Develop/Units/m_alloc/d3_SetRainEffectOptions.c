@@ -1,3 +1,5 @@
+#include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,9 +36,6 @@ typedef struct {
 } Rain;
 
 extern char str_d3t_RainDropList[17];
-
-void* m_alloc(int size, char* tag);
-void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00415510 */
 /* ADDRESS: GOLDDE 0x00413910 */

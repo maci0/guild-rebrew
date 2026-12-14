@@ -1,9 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* sb_Voices;
-
-void snd_ReleaseAllSampleBanks(void);
-void m_FreeTracked(int);
-int msx_ReleaseWaveDriver(int*);
 
 /* ADDRESS: GOLDDE 0x0041efd0 */
 void d3snd_Shutdown(void)

@@ -1,7 +1,7 @@
 
 /* hp_GetProdSettingFloat38 -- p=hp_FindProdSetting([a+1]); return p ? *(float*)(p+0x38) : *(float*)0x5eb780. */
 
-int hp_FindProdSetting(int);
+char* hp_FindProdSetting(int);
 
 extern float flt_1_0;
 float hp_GetProdSettingFloat38(char* entity)
