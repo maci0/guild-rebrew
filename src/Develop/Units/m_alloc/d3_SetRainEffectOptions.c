@@ -33,7 +33,7 @@ typedef struct {
 	int f3c;
 } Rain;
 
-extern char str_d3t_RainDropList[];
+extern char str_d3t_RainDropList[17];
 
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);

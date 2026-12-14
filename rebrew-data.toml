@@ -36131,7 +36131,8 @@ name = "str_d3io_StockObjectIndices"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067ac08"]
 type = "char[28]"
@@ -36686,7 +36687,8 @@ name = "str_EF_WASS_06A_2T_W_AN0"
 size = 21
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067b9a8"]
 type = "char[68]"
@@ -37198,7 +37200,8 @@ name = "str_d3fl_TileRegions"
 size = 17
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067a778"]
 type = "char[24]"
@@ -37206,7 +37209,8 @@ name = "str_d3_fl_Water_water_mask"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067a9ac"]
 type = "char[8]"
@@ -37334,7 +37338,8 @@ name = "str_d3_sky_CreateLayer"
 size = 19
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:22+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067d540"]
 type = "char[12]"
@@ -38750,7 +38755,8 @@ name = "str_d3io_GenerateVertexExpandedMesh_PointRef"
 size = 42
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067fb04"]
 type = "char[21]"
@@ -39681,7 +39687,8 @@ name = "str_d3_fl_Water_height"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067d420"]
 type = "char[28]"
@@ -40242,7 +40249,8 @@ name = "str_d3_fl_Water_strips"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067a790"]
 type = "char[7]"
@@ -40250,7 +40258,8 @@ name = "str_WASSER"
 size = 7
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067a9cc"]
 type = "char[44]"
@@ -40274,7 +40283,8 @@ name = "str_d3io_StockObjectVertexRepeat"
 size = 29
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067af38"]
 type = "char[22]"
@@ -42192,7 +42202,8 @@ name = "str_d3_fl_Water_CalcRegions"
 size = 25
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x006a8e7c"]
 type = "char[20]"
@@ -43377,7 +43388,8 @@ name = "str_d3_fl_Water_Regions"
 size = 21
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:29+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067a88c"]
 type = "char[21]"
@@ -43409,7 +43421,8 @@ name = "str_d3io_StockObjectUV"
 size = 19
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:29+00:00"
+updated_at = "2026-12-14T15:57:47+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067af50"]
 type = "char[23]"
@@ -67969,9 +67982,9 @@ type = "char[17]"
 name = "str_d3t_RainDropList"
 size = 17
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T15:54:35+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005f346c".verification]
 status = "EXACT"
@@ -88348,7 +88361,8 @@ name = "str_d3t_RainDropList"
 size = 17
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T15:54:03+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x006775f4"]
 type = "char[13]"

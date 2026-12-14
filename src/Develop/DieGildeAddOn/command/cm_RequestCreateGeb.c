@@ -9,7 +9,7 @@ typedef struct {
 } tri12;
 /* SIZE 0xc */
 
-extern char str_cm_RequestCreateGeb_pos[];
+extern char str_cm_RequestCreateGeb_pos[40];
 
 int cm_EnqueueClientPacket(char*);
 int sprintf(char*, const char*, ...);

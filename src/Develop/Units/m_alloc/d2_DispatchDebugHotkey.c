@@ -15,7 +15,7 @@ extern int g_774664;
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
-extern int gm_ClientModeFlags;
+extern unsigned char gm_ClientModeFlags;
 extern int g_774804;
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
