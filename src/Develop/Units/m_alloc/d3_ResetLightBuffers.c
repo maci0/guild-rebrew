@@ -5,9 +5,7 @@ extern void* d3_ActiveLights;
 extern int d3_LightBufferResetSlot;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
-
-
-void m_FreeTracked(int);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x004466f0 */
 void d3_ResetLightBuffers(void)

@@ -71,8 +71,7 @@ void d3_RecalculateObjectBounds(StockObjectData* m);
 void d3_RecalculateMeshNormals(StockObjectData* m);
 int d3_BuildStockObjectMesh(StockObjectData* m);
 void d3_GenerateVertexExpandedMesh(StockObjectData* m);
-void* m_alloc(int size, char* tag);
-void m_FreeTracked(void* p);
+#include "Develop/Units/m_alloc/m_alloc.h"
 StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
 StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 

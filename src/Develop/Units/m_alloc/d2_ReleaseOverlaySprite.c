@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-void d3_SafeReleaseSceneResource(void* p);
+void d3_SafeReleaseSceneResource(int resource);
 
 /* ADDRESS: GOLDTL 0x00473150 */
 /* ADDRESS: GOLDDE 0x00466160 */
@@ -13,7 +13,7 @@ void d2_ReleaseOverlaySprite(char* p)
 		if (d2_OverlaySprites[i] == p) {
 			d2_OverlaySprites[i] = 0;
 			if (*(void**) (p + 0x60) != 0) {
-				d3_SafeReleaseSceneResource(*(void**) (p + 0x60));
+				d3_SafeReleaseSceneResource((int) *(void**) (p + 0x60));
 			}
 			m_FreeTracked(p);
 			return;

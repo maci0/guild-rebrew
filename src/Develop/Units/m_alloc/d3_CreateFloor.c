@@ -5,7 +5,7 @@ extern char str_d3_fl_Texture[14];
 
 extern char str_empty[];
 
-void* m_alloc(int size, char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void d3_LoadFloorTexture(int* obj, char* name, int flag);
 void d3_InitFloorGrid(int* obj);
 
@@ -20,11 +20,11 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	int n;
 	int v;
 
-	obj = m_alloc(0x8038, str_d3_fl_Floor);
+	obj = m_alloc(0x8038, (const char*) str_d3_fl_Floor);
 	obj[0] = gridSize;
 	obj[2] = (gridSize * gridSize - 1) | (gridSize - 1);
 	obj[3] = gridSize - 1;
-	p = m_alloc(gridSize * gridSize, str_d3_fl_Height);
+	p = m_alloc(gridSize * gridSize, (const char*) str_d3_fl_Height);
 	obj[4] = (int) p;
 	n = obj[0] * obj[0];
 	v = 0x20;
@@ -50,7 +50,7 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 		add ecx, ebx
 		rep stosb
 	}
-	obj[5] = (int) m_alloc(gridSize * gridSize, str_d3_fl_Texture);
+	obj[5] = (int) m_alloc(gridSize * gridSize, (const char*) str_d3_fl_Texture);
 	*(float*) (obj + 0x21) = a5;
 	*(float*) (obj + 0x18) = a4;
 	*(float*) (obj + 0x14) = (float) (-gridSize) * a4 * *(float*) 0x6628cc;

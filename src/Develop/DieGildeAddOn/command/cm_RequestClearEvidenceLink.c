@@ -1,4 +1,5 @@
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 typedef struct
 {
@@ -19,5 +20,5 @@ void cm_RequestClearEvidenceLink(int key, int owner, int unused)
 	*(int*) (buf + 0x14) = owner;
 	*(int*) (buf + 0x10) = key;
 	*(int*) (buf + 0x18) = unused;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

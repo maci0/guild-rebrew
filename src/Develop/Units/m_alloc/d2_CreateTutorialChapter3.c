@@ -16,7 +16,7 @@ typedef struct TaskNode {
 } TaskNode;
 
 
-void* m_alloc(int, char*);
+#include "Develop/Units/m_alloc/m_alloc.h"
 void d2_FreeTutorialNodes(int*);
 
 #pragma optimize("y", off)
@@ -165,7 +165,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	int* p;
 
 	first = 0;
-	p = m_alloc(0x74, (char*) ADDR_6A89DC);
+	p = m_alloc(0x74, (const char*) ADDR_6A89DC);
 	if (p == 0) {
 		goto fail;
 	}
@@ -214,7 +214,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x1c] = 0x0;
 	first = p;
 
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8E7C);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8E7C);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -268,7 +268,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x13] = 0x0;
 	p[0x14] = 0x3;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x30, (char*) ADDR_6A8E50);
+	p[0x16] = (int) m_alloc(0x30, (const char*) ADDR_6A8E50);
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -286,7 +286,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0xa] = 0x3f78;
 	((int*) p[0x16])[0xb] = ADDR_6A8DB8;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8E00);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8E00);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -340,7 +340,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	p[0x13] = 0x20;
 	p[0x14] = 0x2;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x20, (char*) ADDR_6A8D9C);
+	p[0x16] = (int) m_alloc(0x20, (const char*) ADDR_6A8D9C);
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -354,7 +354,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x16])[0x6] = 0x3f7e;
 	((int*) p[0x16])[0x7] = ADDR_6A8D00;
 	p[0x17] = 0x1;
-	p[0x19] = (int) m_alloc(0x2c, (char*) ADDR_6A8D30);
+	p[0x19] = (int) m_alloc(0x2c, (const char*) ADDR_6A8D30);
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -392,7 +392,7 @@ if (d2_ViewportWidth == 0x320) {
 	((int*) p[0x19])[0x8] = 0x420c0000;
 	((int*) p[0x19])[0xa] = 0x428e0000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8CEC);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8CEC);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -446,7 +446,7 @@ if (d2_ViewportWidth == 0x320) {
 	p[0x13] = 0x22;
 	p[0x14] = 0x3;
 	p[0x15] = ADDR_57FD20;
-	p[0x16] = (int) m_alloc(0x30, (char*) ADDR_6A8CD0);
+	p[0x16] = (int) m_alloc(0x30, (const char*) ADDR_6A8CD0);
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -464,7 +464,7 @@ if (d2_ViewportWidth == 0x320) {
 	((int*) p[0x16])[0xa] = 0x3f86;
 	((int*) p[0x16])[0xb] = ADDR_6A8C24;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8C70);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8C70);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -518,7 +518,7 @@ if (d2_ViewportWidth == 0x320) {
 	p[0x13] = 0x24;
 	p[0x14] = 0x3;
 	p[0x15] = 0x0;
-	p[0x16] = (int) m_alloc(0x30, (char*) ADDR_6A8C08);
+	p[0x16] = (int) m_alloc(0x30, (const char*) ADDR_6A8C08);
 	if (p[0x16] == 0) {
 		goto fail;
 	}
@@ -537,7 +537,7 @@ if (d2_ViewportWidth == 0x320) {
 	((int*) p[0x16])[0xb] = ADDR_6A8B54;
 	p[0x17] = 0x2;
 	p[0x18] = ADDR_57FBB0;
-	p[0x19] = (int) m_alloc(0x58, (char*) ADDR_6A8B9C);
+	p[0x19] = (int) m_alloc(0x58, (const char*) ADDR_6A8B9C);
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -607,7 +607,7 @@ if (d2_ViewportWidth == 0x320) {
 	((int*) p[0x19])[0x13] = 0x420c0000;
 	((int*) p[0x19])[0x14] = 0x430e0000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8B40);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8B40);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -657,7 +657,7 @@ if (d2_ViewportWidth == 0x320) {
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8B2C);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8B2C);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -713,7 +713,7 @@ if (d2_ViewportWidth == 0x320) {
 	p[0x15] = 0x0;
 	p[0x17] = 0x5;
 	p[0x18] = ADDR_57FC80;
-	p[0x19] = (int) m_alloc(0xdc, (char*) ADDR_6A8B00);
+	p[0x19] = (int) m_alloc(0xdc, (const char*) ADDR_6A8B00);
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -879,7 +879,7 @@ if (d2_ViewportWidth == 0x320) {
 	((int*) p[0x19])[0x35] = 0x40e00000;
 	((int*) p[0x19])[0x36] = 0x41a80000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8A98);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8A98);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -929,7 +929,7 @@ if (d2_ViewportWidth == 0x320) {
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8A80);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8A80);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -984,7 +984,7 @@ if (d2_ViewportWidth == 0x320) {
 	p[0x14] = 0x0;
 	p[0x15] = 0x0;
 	p[0x17] = 0x1;
-	p[0x19] = (int) m_alloc(0x2c, (char*) ADDR_6A8B00);
+	p[0x19] = (int) m_alloc(0x2c, (const char*) ADDR_6A8B00);
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -1022,7 +1022,7 @@ if (d2_ViewportWidth == 0x320) {
 	((int*) p[0x19])[0x9] = 0x432a0000;
 	((int*) p[0x19])[0xa] = 0x42d40000;
 	p[0x1c] = 0x0;
-	p[0x1c] = (int) m_alloc(0x74, (char*) ADDR_6A8A18);
+	p[0x1c] = (int) m_alloc(0x74, (const char*) ADDR_6A8A18);
 	if (p[0x1c] == 0) {
 fail:
 		d2_FreeTutorialNodes(first);

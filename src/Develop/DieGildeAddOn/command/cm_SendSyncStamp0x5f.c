@@ -4,7 +4,8 @@
 
 #include <string.h>
 
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 /* ADDRESS: GOLD 0x004cd760 */
 /* ADDRESS: GOLDTL 0x004ce320 */
@@ -18,5 +19,5 @@ void cm_SendSyncStamp0x5f(void* payload)
 	*(int*) payload = lb_LocalClientId;
 	*(int*) (buf + 0x10) = 2;
 	memcpy(buf + 0x14, payload, 0x57);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }

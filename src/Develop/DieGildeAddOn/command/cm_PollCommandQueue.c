@@ -1,10 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern char* nt_RecvBuffer;
-extern int cm_PolledCommandCount;
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-
-void nt_Recv(void);
+#include "Develop/Units/net/net.h"
+extern int cm_PolledCommandCount;
 
 /* ADDRESS: GOLDDE 0x004b2350 */
 int cm_PollCommandQueue(void)
