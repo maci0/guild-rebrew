@@ -1,4 +1,5 @@
 #include "Develop/Units/Error/error.h"
+#include "Develop/Units/m_alloc/m_alloc_checks.h"
 typedef struct VAL_SUB {
 	char pad_000[0x68];
 	void* f068;
@@ -14,8 +15,6 @@ typedef struct VAL_OBJ {
 	void* f07c;
 	void* f080;
 } VAL_OBJ;
-
-extern int m_is_tracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0042e260 */
 void ch_ValidateActorPtrs(VAL_OBJ* o)

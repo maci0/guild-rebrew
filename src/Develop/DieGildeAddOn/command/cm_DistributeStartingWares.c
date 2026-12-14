@@ -8,7 +8,6 @@ typedef struct {
 } Figure;
 
 extern int cm_StartingBonusChoices[];
-extern int gm_BonusStartEnabled;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 

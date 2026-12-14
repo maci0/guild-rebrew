@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/net/net.h"
@@ -7,21 +8,13 @@ typedef struct {
 	short v[7];
 } CM_WAR_EVENT_STAMP;
 
-extern int gm_NextEntityId;
-
 BUILDING_RECORD* gm_SearchTable67(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
-OBJECT_INSTANCE* gm_AllocObjekt(int, int, int);
 
 #if !defined(REBREW_GOLD)
-int gv_BuryInGrave(char*);
-int gv_RentGravePlot(char*);
 int gv_ExtendProductionTime(char*);
-int gv_SetGraveHolder(char*);
 int gv_ActivateSection(char*);
-int gv_UpdateGraveCondition(char*);
-int gv_ValidateEntityAction(char*);
 #endif
 
 /* ADDRESS: GOLD 0x004ccce0 */
