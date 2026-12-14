@@ -22,6 +22,7 @@ repos:
     -   id: clang-tidy
         name: clang-tidy
         entry: scripts/clang-tidy-hook.sh
+        args: [--staged]
         language: system
         # types_or: same rationale as clang-format above -- the one .cpp
         # TU was invisible to types: [c], so its enabled checks never ran.

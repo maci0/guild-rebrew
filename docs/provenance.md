@@ -40092,3 +40092,7 @@ The maintainer approved exact-check suppressions for required includes and forma
 ## 2026-12-15 Remaining client build declarations
 
 The maintainer requested the remaining declaration repairs with all hooks enabled. Use the existing VFS and save declarations, remove duplicate externs, and expose the Gold emitter constant. Both clients linked, all 9,500 measured client results held, and the server matched the original DLL.
+
+## 2026-12-15 Staged Clang diagnostics
+
+The maintainer requested a changed-line gate. Use the staged hunk ranges for clang-tidy and compare unfilterable compiler errors with the same lines on HEAD. An edited branch clone and a new compiler error failed. Unrelated changes in the command and city map sources passed after their existing errors were reproduced on HEAD.
