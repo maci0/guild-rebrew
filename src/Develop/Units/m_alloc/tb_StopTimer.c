@@ -1,18 +1,16 @@
-/* tb_StopTimer: if (e=[0x6333c8]) and [0x5eb288](e)==0, clear [0x6333c8]; call [0x5eb274]([0xfe7a80]+5). */
+__declspec(dllimport) unsigned int __stdcall timeKillEvent(unsigned int);
+__declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
+extern unsigned int tb_TimeCaps[2]; extern int tb_TimerId;
 
-#include "Develop/DieGildeAddOn/game/client_timer.h"
-int (__stdcall* f1_5eb288)(int);
-int (__stdcall* f2_5eb274)(int);
-
-extern unsigned int tb_TimeCaps[2];
 void tb_StopTimer(void)
 {
-	int e;
-	e = tb_TimerId;
-	if (e != 0) {
-		if (((int (__stdcall*)(int)) *(void**) 0x5eb288)(e) == 0) {
-			tb_TimerId = e * 0;
+	int r;
+
+	if (*(int*) &tb_TimerId != 0) {
+		r = timeKillEvent(*(int*) &tb_TimerId);
+		if (r == 0) {
+			*(int*) &tb_TimerId = r;
 		}
 	}
-	((int (__stdcall*)(int)) *(void**) 0x5eb274)(*(int*) tb_TimeCaps + 5);
+	timeEndPeriod(*(int*) &tb_TimeCaps + 5);
 }
