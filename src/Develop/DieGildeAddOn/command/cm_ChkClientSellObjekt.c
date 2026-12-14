@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 int gm_QueryEntities(int, int, int, int);
@@ -17,7 +18,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	int v14;
 	int id;
 	int obj;
-	char* p;
+	int field;
 	unsigned short type;
 	char* record;
 
@@ -28,19 +29,19 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 			return 1;
 		}
 		if (v13 != 0) {
-			p = (char*) v13 + 0x5d;
+			field = ((BUILDING_RECORD*) v13)->f_5d.s32;
 		}
 		else if (record != 0) {
-			p = record + 0x14;
+			field = (int) ((OBJECT_INSTANCE*) record)->children;
 		}
 		else {
-			p = (char*) v12 + 0x178;
+			field = ((ENTITY_SLOT*) v12)->linked_list_head;
 		}
-		obj = gm_QueryEntities(*(int*) p, 1, 0, request->f_18);
+		obj = gm_QueryEntities(field, 1, 0, request->f_18);
 		if (obj == 0) {
 			return 1;
 		}
-		if (*(int*) (obj + 0xe) < request->f_1f) {
+		if (((OBJECT_INSTANCE*) obj)->f_e < request->f_1f) {
 			return 1;
 		}
 	}
@@ -73,7 +74,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 			obj = v12;
 		}
 		if (request->f_23 != 0 && obj != 0) {
-			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (obj + 0x178), request->f_1e.c) <
+			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(((ENTITY_SLOT*) obj)->linked_list_head, request->f_1e.c) <
 				request->f_1f * request->f_23) {
 				return 1;
 			}

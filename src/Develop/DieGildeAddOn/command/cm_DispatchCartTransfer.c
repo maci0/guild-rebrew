@@ -13,6 +13,18 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 extern unsigned char cm_LastCartEscortCount;
 
+/* HE_MESSAGE_HEADER (0x58) plus the cart-transfer tail written below. */
+#pragma pack(push, 1)
+typedef struct {
+	HE_MESSAGE_HEADER header;
+	int cart_id;
+	int origin_id;
+	int dest_id;
+	char pad_64[0x14];
+	int escort_count;
+} CART_TRANSFER_MSG;
+#pragma pack(pop)
+
 char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -44,11 +56,11 @@ int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 		((HE_MESSAGE_HEADER*) msg)->f_36.c = 2;
 		*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (msg + 0x28), 0, 0, 1);
-		*(int*) (msg + 0x58) = *(int*) (cart + 2);
-		*(int*) (msg + 0x5c) = *(int*) (origin + 1);
-		*(int*) (msg + 0x60) = *(int*) (dest + 1);
-		*(int*) (msg + 0x78) = cart[0x28];
-		cm_LastCartEscortCount = *(int*) (msg + 0x78);
+		((CART_TRANSFER_MSG*) msg)->cart_id = *(int*) (cart + 2);
+		((CART_TRANSFER_MSG*) msg)->origin_id = *(int*) (origin + 1);
+		((CART_TRANSFER_MSG*) msg)->dest_id = *(int*) (dest + 1);
+		((CART_TRANSFER_MSG*) msg)->escort_count = cart[0x28];
+		cm_LastCartEscortCount = ((CART_TRANSFER_MSG*) msg)->escort_count;
 		cm_SendCopyEntityData(msg);
 		if (cart[0x28] != 0) {
 			gm_CalcEntityInventoryStats(cart, info);

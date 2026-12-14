@@ -6,11 +6,13 @@
 void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text)
 {
 	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
 
-	buf[0] = 0x2f;
-	*(int*) (buf + 0x10) = charId;
-	*(int*) (buf + 0x14) = gebId;
-	*(int*) (buf + 0x18) = objId;
-	strcpy(buf + 0x1c, text);
-	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	pkt->type = 0x2f;
+	*(int*) pkt->data = charId;
+	*(int*) (pkt->data + 4) = gebId;
+	*(int*) (pkt->data + 8) = objId;
+	strcpy((char*) pkt->data + 0xc, text);
+	cm_EnqueueClientPacket(pkt);
 }

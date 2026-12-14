@@ -7,10 +7,12 @@
 void cm_RequestMoveObjekt(int srcObjId, int dstObjId, int count)
 {
 	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
 
-	buf[0] = cmdt_MOVE_OBJEKT;
-	*(int*) (buf + 0x10) = srcObjId;
-	*(int*) (buf + 0x14) = dstObjId;
-	*(int*) (buf + 0x18) = count;
-	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	pkt->type = cmdt_MOVE_OBJEKT;
+	*(int*) pkt->data = srcObjId;
+	*(int*) (pkt->data + 4) = dstObjId;
+	*(int*) (pkt->data + 8) = count;
+	cm_EnqueueClientPacket(pkt);
 }

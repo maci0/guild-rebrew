@@ -19,8 +19,10 @@ typedef struct {
 void cm_SendSwapOfficeOccupants(OFFICE_SWAP_BODY* body)
 {
 	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
 
-	buf[0] = cmdt_SIM_COMMAND;
-	*(OFFICE_SWAP_BODY*) (buf + 0x10) = *body;
-	cm_EnqueueClientPacket(buf);
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	pkt->type = cmdt_SIM_COMMAND;
+	*(OFFICE_SWAP_BODY*) pkt->data = *body;
+	cm_EnqueueClientPacket(pkt);
 }

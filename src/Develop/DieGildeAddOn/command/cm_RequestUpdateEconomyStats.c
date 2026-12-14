@@ -9,8 +9,10 @@
 void cm_RequestUpdateEconomyStats(void* src)
 {
 	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
 
-	buf[0] = 0x41;
-	memcpy(buf + 0x10, src, 0x3a);
-	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	pkt->type = 0x41;
+	memcpy(pkt->data, src, 0x3a);
+	cm_EnqueueClientPacket(pkt);
 }

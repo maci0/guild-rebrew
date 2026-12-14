@@ -8,6 +8,16 @@
 #include <string.h>
 void cm_SendCopyEntityData(void*);
 
+/* HE_MESSAGE_HEADER (0x58) plus the church-debug tail written below. */
+#pragma pack(push, 1)
+typedef struct {
+	HE_MESSAGE_HEADER header;
+	int count;
+	int batch;
+	int faith;
+} CHURCH_DEBUG_MSG;
+#pragma pack(pop)
+
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -98,12 +108,12 @@ int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 	num = MAX(MIN(num, k / 3), 1);
 	memset(m, 0, sizeof(m));
 	m[4] = 0x81;
-	((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-	*(int*) (m + 0x60) = faith;
+	((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD*) gm_CityEntity)->entity_id;
+	((CHURCH_DEBUG_MSG*) m)->faith = faith;
 	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
 	m[0x36] = 2;
-	*(int*) (m + 0x58) = k;
-	*(int*) (m + 0x5c) = num;
+	((CHURCH_DEBUG_MSG*) m)->count = k;
+	((CHURCH_DEBUG_MSG*) m)->batch = num;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 	((HE_MESSAGE_HEADER*) m)->f_2c.s16 = 8;
 	*(int*) (m + 0x2e) = 0;

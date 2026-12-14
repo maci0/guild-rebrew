@@ -3,6 +3,16 @@
 #include "Develop/Units/d3/d3_object.h"
 char* gm_LookupEntityRecordIn32SlotTable(int);
 
+/* Command reply: status bytes at +0/+1, result word at +6 (zeroed here). */
+#pragma pack(push, 1)
+typedef struct {
+	char code;
+	char subcode;
+	char pad_2[4];
+	int result;
+} CM_COMMAND_REPLY;
+#pragma pack(pop)
+
 /* ADDRESS: GOLDDE 0x004ba690 */
 int cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
 {
@@ -15,9 +25,9 @@ int cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
 		target[8] = request->f_18;
 	}
 	if (output != 0) {
-		output[0] = 1;
-		output[1] = 8;
-		*(int*) (output + 6) = 0;
+		((CM_COMMAND_REPLY*) output)->code = 1;
+		((CM_COMMAND_REPLY*) output)->subcode = 8;
+		((CM_COMMAND_REPLY*) output)->result = 0;
 	}
 	return 0;
 }
