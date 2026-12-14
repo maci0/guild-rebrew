@@ -883818,8 +883818,8 @@ source_hash = "ba2ac486a18518ab85db3ed532908e9fb03e5b293c5681f37137f03d67d0e877"
 evidence = "0x60 PUSHAD/PUSHAW at 0x41bb96 and 0x41bbb5 with full register save/restore around 16-bit and/shr mask operations; MSVC 6 does not emit PUSHAD, so the original source used an asm statement. Reconstructed as a normal C function with one inline __asm block (PUSHA/POPA opcodes via _emit 0x66/0x60/0x61, callee-saved saves via _emit because naming registers changes the compiler prologue). EXACT 317/317, reloc 0."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSampleToSet.c".sbs_AddSampleToSet.GOLDTL]
-source_hash = "03975015652861dbf8814277726c433b7c56ba922a237cea01cca63d2e9a0a22"
-evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. Batch 5 changes surrounding C success/failure layout only; inline cores unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json."
+source_hash = "61821098da4e7627f879b67708ba5ffcd88ac9cd43096e3d11b258734153459b"
+evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSample.c".sbs_AddSample.GOLDTL]
 source_hash = "a7d5c51f66cfa4073237fdb357dd85cf9119be7b924e1cec3f2979b62c010490"

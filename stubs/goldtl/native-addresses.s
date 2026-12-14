@@ -33,3 +33,6 @@
 .set _d3_CameraPanVelX, 0x774744
 .globl _d3_CameraPanVelY
 .set _d3_CameraPanVelY, 0x77474c
+
+.globl _str_dummy_TUER
+.set _str_dummy_TUER, 0x68149c

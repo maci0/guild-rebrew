@@ -39996,3 +39996,5 @@ Both English clients linked with the refreshed placeholders. GoldTL's PE import 
 The maintainer requested the 69-shard fleet integration. Compared fleet and main function builds with Rebrew 6.156.0. Integrated fleet code in eight conflicts while keeping main's camera and packet names and the documented Gold breakpoint. Kept main's rain, path expansion, character creation, task progress and player dialog variants where the fleet lowered a byte match or similarity. Recovered the client message handler, alchemist string copies, entity writer and both terrain routines from the omissions branch. The server entity writer keeps its original code, and the Gold light table uses its verified native address. Left the frame loop on the omissions branch after Gold reported unresolved data and call providers.
 
 The updated main removed Gold's comparison definition for the door label. Bound its existing name to the registered Gold address, preserving all callers.
+
+GoldTL needed its own door label address. Refreshed the sound sample assembly receipt after checking that the declaration move left both reviewed instruction blocks unchanged.
