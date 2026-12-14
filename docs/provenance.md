@@ -39982,3 +39982,7 @@ The maintainer requested the latest Rebrew release on main. Rebrew 6.156.0 upgra
 Reversed the source consolidation in e4937cfec after it left the Gold row bound to a deleted file. The maintainer requested the fix as part of the Rebrew bump. Restored the existing Gold definition and its anchor without changing the stored claim. Rebrew 6.156.0 measured Gold RELOC at 99.44%.
 
 The Gold compiler also needed declarations for the existing game tick and object prototype globals. Refreshed four assembly receipts after confirming the original blocks were unchanged. Rebound the graphics configuration after checking its unchanged 96-byte size and three field offsets. The host clang-tidy hook lacks the MSVC header context and was skipped on the affected native source commits.
+
+## 2026-12-14 Restore the English client links
+
+The maintainer requested the client fixes before landing Rebrew 6.156.0. Restored the Gold emitter's existing constant declaration and removed the GoldTL floor loader's conflicting allocator declaration. The Gold emitter measured RELOC across all 104 bytes. Regenerated Gold comparison stubs from a link with the stub object omitted. The rebuilt Gold client resolved all 68 previously missing externals. Kept the generator's output intact and skipped host formatting and clang-tidy hooks for this commit.

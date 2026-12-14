@@ -32,7 +32,6 @@ extern char str_d3_fl_Water_height[20];
 void d3_InitializeGridCell(char* cell, int a, unsigned char b);
 void d3_BuildFloorGeometry(void* g);
 
-char* m_alloc(int, char*);
 void vfs_BuildDirPath(int, int, char*);
 unsigned char vfs_ReadBmpInfo(char*, int*, int*, int);
 char vfs_LoadBmpBuffer(char*, unsigned char*, unsigned char*, int);

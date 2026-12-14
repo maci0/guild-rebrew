@@ -3,6 +3,8 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
+extern const float flt_0_01;
+
 /* SetEmitterVelocity: sets a particle emitter's velocity in hundredths. */
 /* ADDRESS: GOLD 0x0040f320 */
 int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
