@@ -14,7 +14,6 @@ extern char str_rt_point[9];
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-
 /* ADDRESS: GOLD 0x004bd950 */
 /* ADDRESS: GOLDTL 0x004be1f0 */
 /* ADDRESS: GOLDDE 0x004abd70 */
@@ -31,12 +30,14 @@ RT_POINT_NODE* rt_AllocRoutePoint(RT_POINT_NODE* head)
 		last = p;
 		n++;
 	}
-	if (head != 0 && n >= 8)
+	if (head != 0 && n >= 8) {
 		return 0;
+	}
 	q = m_alloc(0x40, str_rt_point);
 	memset(q, 0, sizeof(*q));
-	if (last != 0)
+	if (last != 0) {
 		last->next = q;
+	}
 	q->prev = last;
 	q->f4 = -1;
 	return q;

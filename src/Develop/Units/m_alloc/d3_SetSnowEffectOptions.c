@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <stdlib.h>
 #include <string.h>
 extern char str_d3t_SnowFlakeList[18];
@@ -103,7 +104,8 @@ void d3_SetSnowEffectOptions(Snow* r, int n, ...)
 			}
 			if (t == 0) {
 				r->count = *p;
-			} else {
+			}
+			else {
 				r->f08 = r->count;
 				r->f0c = *p;
 				r->f60 = r->f5c;

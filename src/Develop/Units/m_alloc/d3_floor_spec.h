@@ -5,20 +5,20 @@
 #pragma pack(push, 1)
 /* SIZE 0xa4 */
 typedef struct D3_FLOOR_SPEC {
-    unsigned char pad_0[0x40]; /* +0x000 */
-    void *f_40; /* +0x040 */
-    void *f_44; /* +0x044 */
-    unsigned char pad_48[0x40]; /* +0x048 */
-    void *f_88; /* +0x088 */
-    void *f_8c; /* +0x08c */
-    float f_90; /* +0x090 */
-    float f_94; /* +0x094 */
-    union { /* +0x098 */
-        int s32;
-        unsigned char u8;
-    } f_98;
-    int f_9c; /* +0x09c */
-    void *f_a0; /* +0x0a0 */
+	unsigned char pad_0[0x40];  /* +0x000 */
+	void* f_40;                 /* +0x040 */
+	void* f_44;                 /* +0x044 */
+	unsigned char pad_48[0x40]; /* +0x048 */
+	void* f_88;                 /* +0x088 */
+	void* f_8c;                 /* +0x08c */
+	float f_90;                 /* +0x090 */
+	float f_94;                 /* +0x094 */
+	union {                     /* +0x098 */
+		int s32;
+		unsigned char u8;
+	} f_98;
+	int f_9c;   /* +0x09c */
+	void* f_a0; /* +0x0a0 */
 } D3_FLOOR_SPEC;
 #pragma pack(pop)
 

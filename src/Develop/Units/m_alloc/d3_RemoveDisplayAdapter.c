@@ -1,6 +1,7 @@
-#include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+
 #include <string.h>
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
@@ -14,7 +15,11 @@ void d3_RemoveDisplayAdapter(int idx)
 	if (--d3_DisplayAdapterCount != 0) {
 		m_FreeTracked(d3_DisplayAdapterTable[idx].data);
 		d3_DisplayAdapterTable[idx].data = 0;
-		memmove(&d3_DisplayAdapterTable[idx], &d3_DisplayAdapterTable[idx + 1], d3_DisplayAdapterCount * sizeof(DISPLAY_ADAPTER_INFO) - idx * sizeof(DISPLAY_ADAPTER_INFO));
+		memmove(
+			&d3_DisplayAdapterTable[idx],
+			&d3_DisplayAdapterTable[idx + 1],
+			d3_DisplayAdapterCount * sizeof(DISPLAY_ADAPTER_INFO) - idx * sizeof(DISPLAY_ADAPTER_INFO)
+		);
 		return;
 	}
 	m_FreeTracked(d3_DisplayAdapterTable);

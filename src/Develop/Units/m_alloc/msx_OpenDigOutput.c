@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_sfx_OpenDigOutput[18];
 
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int direct_sound, int device, void* format);
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
@@ -38,7 +38,7 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	if (AIL_waveOutOpen(msx_WaveDrivers[index], 0, 0, (char*) msx_WaveDrivers[index] + 4) != 0) {
 		m_FreeTracked(msx_WaveDrivers[index]);
 		msx_WaveDrivers[index] = 0;
-fail:
+	fail:
 		return -1;
 	}
 	if (msx_CountActiveWaveDrivers() == 1 && msx_SampleHandleLimit == 0) {
@@ -48,7 +48,6 @@ fail:
 	msx_StreamHandles[index] = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
 	/* Reviewed native fill cores at 0x0042a24a-0x0042a26a and 0x0042a284-0x0042a2a4. */
 	{
-
 
 		bits = msx_SampleHandleLimit * 4;
 		channels = (int) msx_SampleHandles[index];

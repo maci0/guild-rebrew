@@ -41,12 +41,27 @@ struct Group;
 void d2_ReleaseSurfaceGroup(struct Group* g);
 
 struct D3DTexture8Com;
-void d3_LoadTextureFromFile(char* name, int format, struct D3DTexture8Com** tex, unsigned char mips, unsigned int width, unsigned int height);
+void d3_LoadTextureFromFile(
+	char* name,
+	int format,
+	struct D3DTexture8Com** tex,
+	unsigned char mips,
+	unsigned int width,
+	unsigned int height
+);
 
 int SetEmitterAmplitude(char** a, int* x, int* y, int* z, int* w, int* v);
 int SetEmitterColor(char** a, char* r, char* g, char* b, char* al);
-int SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned char* b5, unsigned char* b6, unsigned char* b7, unsigned char* c0);
-int SetEmitterIsTrigger(int *o, unsigned char *p);
+int SetEmitterFlags(
+	char** a,
+	int* s,
+	unsigned char* k,
+	unsigned char* b5,
+	unsigned char* b6,
+	unsigned char* b7,
+	unsigned char* c0
+);
+int SetEmitterIsTrigger(int* o, unsigned char* p);
 int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v);
 int SetEmitterTextureMode(char** a, unsigned char* k);
 int SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w);
@@ -68,7 +83,7 @@ void d2_RefreshTownView(unsigned char a0, int a1);
 void d2_ReleaseOverlaySprite(char* p);
 int d2_Show(int idx, char* path);
 void d2_UpdateFloatingStatTexts(void);
-extern void * d3_ActiveLights;
+extern void* d3_ActiveLights;
 char d3_CollectActiveMeshObjects(char* e, char* ctx);
 char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi);
 int* d3_CreateRain(int count);
@@ -78,7 +93,7 @@ void d3_FreeMeshObject(char* o);
 void d3_FreeQuadtreeNode(char** n);
 void d3_InitLightBuffers(int nlist, int nactive);
 extern int d3_LightSortCount;
-extern void * d3_LightSortList;
+extern void* d3_LightSortList;
 extern int d3_MaxLightListCount;
 void d3_ReadObjectEvents(void* r, char* o);
 void d3_RebuildSceneQuadtree(void);
@@ -128,7 +143,7 @@ void m_pool_free_all(struct M_POOL_BLOCK** head);
 extern char str_main[5];
 
 #ifndef REBREW_SERVER
-extern char * sb_Voices;
+extern char* sb_Voices;
 extern unsigned int tb_TimeCaps[2];
 extern int tb_TimerId;
 #endif

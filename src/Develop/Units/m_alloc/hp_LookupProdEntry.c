@@ -23,8 +23,8 @@ HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char* c)
 		}
 	}
 	for (i = 0; i < 37; i++) {
-		if (((HP_PROD_LOOKUP_ENTRY*)gm_RecipeTable)[i].key == *c) {
-			return &((HP_PROD_LOOKUP_ENTRY*)gm_RecipeTable)[i];
+		if (((HP_PROD_LOOKUP_ENTRY*) gm_RecipeTable)[i].key == *c) {
+			return &((HP_PROD_LOOKUP_ENTRY*) gm_RecipeTable)[i];
 		}
 	}
 	return 0;

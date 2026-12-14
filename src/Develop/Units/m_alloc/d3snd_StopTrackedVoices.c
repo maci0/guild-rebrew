@@ -12,7 +12,6 @@ struct TRACKED_VOICE_NODE {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
 /* ADDRESS: GOLD 0x004c01b0 */
 /* ADDRESS: GOLDTL 0x004c09b0 */
 /* ADDRESS: GOLDDE 0x004ae530 */
@@ -24,10 +23,10 @@ void d3snd_StopTrackedVoices(void)
 		d3snd_FanfareActive = 0;
 		msx_FadeMasterVolumeIfTrackActive(1.0f, 2000);
 	}
-	while ((*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead) != 0) {
-		next = (*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead)->next;
-		d3snd_SetVoiceFlag0x10((int*) (*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead)->f0, 0);
-		m_FreeTracked((*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead));
-		(*(TRACKED_VOICE_NODE**)&d3snd_TrackedVoiceListHead) = next;
+	while ((*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead) != 0) {
+		next = (*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->next;
+		d3snd_SetVoiceFlag0x10((int*) (*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead)->f0, 0);
+		m_FreeTracked((*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead));
+		(*(TRACKED_VOICE_NODE**) &d3snd_TrackedVoiceListHead) = next;
 	}
 }

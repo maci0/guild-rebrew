@@ -1,8 +1,8 @@
-#include <string.h>
-#include <stdlib.h>
-#include <windows.h>
-
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <stdlib.h>
+#include <string.h>
+#include <windows.h>
 
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"

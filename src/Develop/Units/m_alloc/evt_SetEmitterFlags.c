@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 
-
 /* SIZE 0x2 */
 typedef struct {
 	unsigned char kind : 5;
@@ -14,7 +13,15 @@ typedef struct {
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLD 0x0040f5d0 */
-int evt_SetEmitterFlags(char** a, int* s, unsigned char* k, unsigned char* b5, unsigned char* b6, unsigned char* b7, unsigned char* c0)
+int evt_SetEmitterFlags(
+	char** a,
+	int* s,
+	unsigned char* k,
+	unsigned char* b5,
+	unsigned char* b6,
+	unsigned char* b7,
+	unsigned char* c0
+)
 {
 	char* e;
 
