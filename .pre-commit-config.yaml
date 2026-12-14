@@ -21,12 +21,13 @@ repos:
 
     -   id: clang-tidy
         name: clang-tidy
-        entry: clang-tidy
+        entry: scripts/clang-tidy-hook.sh
         language: system
         # types_or: same rationale as clang-format above -- the one .cpp
         # TU was invisible to types: [c], so its enabled checks never ran.
         types_or: [c, c++]
-        args: ['--config-file=.clang-tidy']
+        # Headers need their translation unit's declarations and flags.
+        exclude: '\.h$'
 
     # Shell scripts: gate.sh (bash) and the pre-push hook (POSIX sh) only;
     # each file carries its dialect so hook, `make lint` and gate agree
@@ -42,7 +43,7 @@ repos:
         name: shellcheck (pre-push, sh)
         entry: shellcheck --shell=sh --enable=check-extra-masked-returns
         language: system
-        files: '^\.githooks/pre-push$'
+        files: '^(\.githooks/pre-push|scripts/clang-tidy-hook\.sh)$'
 
     # Catches reversing work that duplicates a linked library. Byte-level, so
     # it does not depend on function names matching. The stock archive is
