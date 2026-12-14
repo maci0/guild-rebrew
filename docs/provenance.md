@@ -40110,3 +40110,7 @@ Apply the source changes from `140ff9f77` as an ordinary commit. The staged Clan
 ## 2026-12-14 Dependency upgrades
 
 The maintainer requested every dependency at its latest release. Raised the dev pins to ty 1.4.0, ruff 0.17.7 and pytest-xdist 3.9.0, and the dashboard extra to Recoverage 11.3.0, whose metadata mirror keeps the same bounds as its pyproject except for the Rebrew pin. ty 1.4.0 renamed `unused-awaitable` to `unused-coroutine`, so the rule setting follows the new name. The lockfile also moved filelock 4.3.3 to 4.5.3, platformdirs 4.14.9 to 4.14.10, protobuf 7.36.2 to 7.37.0 and pycryptodome 4.7.0 to 4.8.0. arpy, bitstring, tibs, pycparser and z3-solver stay behind their latest releases because the latest angr 10.0.8 and its matching cle and pyvex pin or cap them (tibs through bitstring 4.4.0). The Recoverage 11.3.0 archive sha256 8d4e20bab26181f7567e02d0bd1a4572fe0e42e4903afdae7c771575c5cdd21b matches the lockfile. `make check` passed with all 273 script tests.
+
+## 2026-12-15 Rebrew 6.157.0
+
+The maintainer requested Rebrew 6.157.0, which restores `rebrew toolchain pull --registry-image` for `scripts/onboarding.py`. Updated the package pins, the Recoverage metadata mirror and the lockfile from 6.156.0. The tag archive sha256 42743e8b6e3a2920ba07700452f9c3cc2899944678f62ebb8bf2c1db4619bec9 matches the lockfile, and tag `v6.157.0` points at `8d59faae0`. `rebrew --version` reports 6.157.0 and `make check` passed with all 275 script tests.
