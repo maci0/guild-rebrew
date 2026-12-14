@@ -381,6 +381,9 @@ extern float flt_75_0;
 extern char str_Hm_das_ist_doch_nicht_verboten[];
 extern float ai_DifficultyFactor;
 #endif
+#ifndef REBREW_SERVER
+extern volatile int gm_GameTicks;
+#endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 extern char* d2_Controls;
 extern char d2_WindowElementIdView[];
@@ -393,7 +396,6 @@ extern float flt_1_0;
 extern float flt_0_01;
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char gm_PlayerCount;
-extern volatile int gm_GameTicks;
 extern char* d2_FileObjTable;
 extern int tp_d2_SelectedControl;
 extern unsigned short* cut_CombatDefenderEntity;
