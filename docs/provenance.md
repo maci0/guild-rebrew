@@ -39972,3 +39972,7 @@ Integrated seven stronger function bodies. Kept main's cart dialog because the v
 Recorded the superseded second-fleet 6.154.1 pin in the merge history. That branch ran 37 matcher tests and an eight-candidate compile-and-judge dry run. Main keeps the 6.155.0 dependency and lockfile.
 
 Both English clients linked and both server DLLs matched the references byte for byte. English server verification passed 316 functions and 652 data rows. Strict lint passed on all five targets and all 273 script tests passed. The checkpoint kept the same three approved inherited findings and four unmeasured rows, with zero stored falls.
+
+## 2026-12-14 Rebrew 6.156.0
+
+The maintainer requested the latest Rebrew release on main. Rebrew 6.156.0 upgrades its dependencies to their latest releases (cachetools 8) and adopts the rule names of ruff 0.17.7 and ty 1.4.0. Updated the package pins and lockfile from 6.155.0; the lock also moved cachetools 7.3.6 to 8.0.5 and idna 3.21 to 3.22. `rebrew --version` reports 6.156.0 and 272 script tests passed (the live cross-import test skipped without the original binaries). `rebrew lint --all-targets` reports one error, E001 on `gm_DamageRandomBuilding.c` (address anchor conflicts with the stored binding `GOLD.gm_DamageRandomBuilding.c`), which Rebrew 6.155.0 reports on the same tree; the bump does not add it.
