@@ -1480,7 +1480,9 @@ extern int gm_CannonTrajectoryPtr;
 extern float gm_CityPopulationSlope;
 extern unsigned short gm_CollectedTradeItemCount;
 extern int gm_CollectedTradeItemIds[];
+#ifndef __clang__
 extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
+#endif
 extern int gm_DaylightScheduleTable[][6];
 extern int gm_DebugSetupLogFlag;
 extern int gm_DomizilActionCounter;
@@ -1529,7 +1531,9 @@ extern int he_ActionsTickEnabled;
 extern int he_ActiveActionCount;
 extern unsigned char* he_ActiveActions[];
 void he_ArrangeEntityMarkers(char* entity);
+#ifndef __clang__
 extern struct modelent he_BuildingSceneModels[];
+#endif
 extern int he_Event0x85Enabled;
 extern unsigned short he_HandlungFilterHouse;
 extern int he_HandlungFilterId;
