@@ -1,38 +1,38 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_04.h"
+
+#include <string.h>
 #pragma pack(push, 2)
 /* SIZE 0xe */
 typedef struct {
-    int a;
-    int b;
-    int c;
-    short d;
+	int a;
+	int b;
+	int c;
+	short d;
 } Stamp_54fd60;
 #pragma pack(pop)
 
 /* SIZE 0x8 */
 typedef struct {
-    unsigned short slot;
-    unsigned char type;
-    char pad3;
-    int id;
+	unsigned short slot;
+	unsigned char type;
+	char pad3;
+	int id;
 } Entity_54fd60;
 
 /* SIZE 0xb8 */
 typedef struct {
-    char pad0[0x52];
-    Stamp_54fd60 stamp;
-    char pad60[0x10];
-    int state;
-    char pad74[4];
-    unsigned char flags;
-    char pad79[0xb];
-    int event;
-    char pad88[0x24];
-    int actor;
-    int target;
-    int mode;
+	char pad0[0x52];
+	Stamp_54fd60 stamp;
+	char pad60[0x10];
+	int state;
+	char pad74[4];
+	unsigned char flags;
+	char pad79[0xb];
+	int event;
+	char pad88[0x24];
+	int actor;
+	int target;
+	int mode;
 } Order_54fd60;
 
 #include "Develop/client_types.h"
@@ -77,12 +77,12 @@ void he_RunDuellCutscene(Order_54fd60* o)
 				((CM_CUTSCENE_PACKET_04*) msg)->f_c =
 					*(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
 				((CM_CUTSCENE_PACKET_04*) msg)->f_1c = gm_GameTimeHour;
-				msg[8] = 4;
-				msg[0x26] = 0xa2;
-				msg[0x30] = 2;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_18 = (*(int*) &gm_GameTime);
 				((CM_CUTSCENE_PACKET_04*) msg)->f_38 = b->id;
+				msg[8] = 4;
+				msg[0x26] = 0xa2;
+				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
+				msg[0x30] = 2;
 				msg[0x7c] = 0;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_20 = gm_GameTimeSliceDword;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_24 = gm_GameTimeTailWord;

@@ -81,20 +81,28 @@ void PrepareFloorWater(char* e)
 	v4 = ((D3_FLOOR_TL*) e)->f_8035;
 	((D3_FLOOR_TL*) e)->f_8035 = 0;
 	if (((D3_FLOOR_TL*) e)->f_8034 == 0xff) {
-		for (v14 = 0; v14 < 8; v14++) {
-			strcpy(buf, e + 0x7e24 + v14 * 0x40);
+		flag = 0;
+		do {
+			strcpy(buf, e + 0x7e24 + flag * 0x40);
 			_strupr(buf);
 			if (strstr(buf, str_WASSER) != 0) {
-				((D3_FLOOR_TL*) e)->f_8034 = v14;
+				((D3_FLOOR_TL*) e)->f_8034 = flag;
 				break;
 			}
-		}
+			flag++;
+		} while (flag < 8);
 	}
-	for (v13 = 0; v13 < 8; v13++) {
-		for (v14 = 0; v14 < 8; v14++) {
-			*(unsigned char*) (e + 0x25c + (v13 * 8 + v14) * 0x1f4) = 0;
-		}
-	}
+	rec = e + 0x25c;
+	v13 = 8;
+	do {
+		v14 = 8;
+		do {
+			*(unsigned char*) rec = 0;
+			rec += 0x1f4;
+			v14--;
+		} while (v14 != 0);
+		v13--;
+	} while (v13 != 0);
 	if (((D3_FLOOR_TL*) e)->f_8034 >= 0xff) {
 		goto teardown;
 	}
@@ -383,8 +391,8 @@ void PrepareFloorWater(char* e)
 			if (*(unsigned char*) (v5 + 0x1bc) != 0) {
 				v6 = (v5 + 0x1b8);
 				if (*(int*) v6 == 0) {
-					*(int*) v6 = (int
-					) m_alloc(((D3_FLOOR_TL*) e)->f_4 * ((D3_FLOOR_TL*) e)->f_4 / 2 * 20, str_d3_fl_Water_strips);
+					*(int*) v6 = (int)
+						m_alloc(((D3_FLOOR_TL*) e)->f_4 * ((D3_FLOOR_TL*) e)->f_4 / 2 * 20, str_d3_fl_Water_strips);
 				}
 				v8 = 0;
 				v11 = 0;
@@ -630,31 +638,36 @@ free_v3:
 	m_FreeTracked(waterMask);
 
 teardown:
-	for (v13 = 0; v13 < 8; v13++) {
-		for (v14 = 0; v14 < 8; v14++) {
-			v6 = (int) (e + 0x258 + (v13 * 8 + v14) * 0x1f4);
-			if (*(unsigned char*) (v6 + 4) == 0) {
-				if (*(int*) v6 != 0) {
-					m_FreeTracked((void*) *(int*) v6);
-					*(int*) v6 = 0;
+	rec = e + 0x258;
+	v13 = 8;
+	do {
+		v14 = 8;
+		do {
+			if (*(unsigned char*) (rec + 4) == 0) {
+				if (*(int*) rec != 0) {
+					m_FreeTracked((void*) *(int*) rec);
+					*(int*) rec = 0;
 				}
-				if (*(int*) (v6 - 4) != 0) {
-					m_FreeTracked((void*) *(int*) (v6 - 4));
-					*(int*) (v6 - 4) = 0;
+				if (*(int*) (rec - 4) != 0) {
+					m_FreeTracked((void*) *(int*) (rec - 4));
+					*(int*) (rec - 4) = 0;
 				}
-				if (*(int*) (v6 - 0x18) != 0) {
+				if (*(int*) (rec - 0x18) != 0) {
 					d3_LastReleaseRefCount =
-						(*(int(__stdcall**)(int))(*(int*) *(int*) (v6 - 0x18) + 8))(*(int*) (v6 - 0x18));
-					*(int*) (v6 - 0x18) = 0;
+						(*(int(__stdcall**)(int))(*(int*) *(int*) (rec - 0x18) + 8))(*(int*) (rec - 0x18));
+					*(int*) (rec - 0x18) = 0;
 				}
-				if (*(int*) (v6 - 0x14) != 0) {
+				if (*(int*) (rec - 0x14) != 0) {
 					d3_LastReleaseRefCount =
-						(*(int(__stdcall**)(int))(*(int*) *(int*) (v6 - 0x14) + 8))(*(int*) (v6 - 0x14));
-					*(int*) (v6 - 0x14) = 0;
+						(*(int(__stdcall**)(int))(*(int*) *(int*) (rec - 0x14) + 8))(*(int*) (rec - 0x14));
+					*(int*) (rec - 0x14) = 0;
 				}
 			}
-		}
-	}
+			rec += 0x1f4;
+			v14--;
+		} while (v14 != 0);
+		v13--;
+	} while (v13 != 0);
 
 tiles:
 	if (((D3_FLOOR_TL*) e)->f_8034 == 0xff) {

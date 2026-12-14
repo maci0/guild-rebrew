@@ -24,8 +24,9 @@ void d3_TransformDirection(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 void d3_FreeObjectAnimation(char*);
 void d3_SetObjectRotation(char*, float*);
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+
+#include <string.h>
 
 /* ADDRESS: GOLDTL 0x004079f0 */
 /* ADDRESS: GOLDDE 0x00406b90 */
@@ -41,8 +42,7 @@ void ch_ExecuteTurn90(char* task)
 	char* frame;
 
 	owner = *(char**) (task + 0x14);
-	if ((*(char**) (owner + 0x70) != 0 || *(int*) (owner + 0x7c) != 0)
-	    && *(unsigned char*) (task + 0xf0) == 0) {
+	if ((*(char**) (owner + 0x70) != 0 || *(int*) (owner + 0x7c) != 0) && *(unsigned char*) (task + 0xf0) == 0) {
 		*(int*) (task + 0xc) = -1;
 		return;
 	}
@@ -53,10 +53,12 @@ void ch_ExecuteTurn90(char* task)
 			angle = -d3_SignedPlanarAngle(d3_UnitAxisVectors, dir.v) - angle;
 			if (angle > 3.1415927f) {
 				angle -= 6.2831855f;
-			} else if (angle < -3.1415927f) {
+			}
+			else if (angle < -3.1415927f) {
 				angle += 6.2831855f;
 			}
-		} else {
+		}
+		else {
 			*(float*) (task + 0x18) = 0.0f;
 			*(float*) (task + 0x1c) = angle;
 			*(float*) (task + 0x20) = 0.0f;
@@ -66,24 +68,26 @@ void ch_ExecuteTurn90(char* task)
 		}
 		if (!(angle >= 0.2)) {
 			if (angle < -0.2) {
-				*(char**) (owner + 0x70) = ch_AttachAni(*(char**) (task + 0x14),
-									 "bewegung/dreh_90_rechts", 1);
+				*(char**) (owner + 0x70) = ch_AttachAni(*(char**) (task + 0x14), "bewegung/dreh_90_rechts", 1);
 			}
-		} else {
-			*(char**) (owner + 0x70) = ch_AttachAni(*(char**) (task + 0x14),
-								 "bewegung/dreh_90_links", 1);
+		}
+		else {
+			*(char**) (owner + 0x70) = ch_AttachAni(*(char**) (task + 0x14), "bewegung/dreh_90_links", 1);
 		}
 		*(unsigned char*) (task + 0xf0) = 1;
 		if (*(char**) (owner + 0x70) != 0) {
-			stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
-			frame = *(char**) (stream + 0x15c) + *(int*) (stream + 0x148) * 0xc0;
-			dir.v[2] = *(float*) (frame - 0x8c);
 			{
-				float dir_y = *(float*) (frame - 0x90);
-				dir.v[1] = dir_y;
+				char* base;
+				int idx;
+				stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
+				base = *(char**) (stream + 0x15c);
+				idx = *(int*) (stream + 0x148);
+				frame = base + idx * 0xc0;
 			}
-			dir.v[0] = *(float*) (frame - 0x94);
+			*(int*) &dir.v[2] = *(int*) (frame - 0x8c);
 			memset(&flags, 0, sizeof(flags));
+			*(int*) &dir.v[1] = *(int*) (frame - 0x90);
+			dir.v[0] = *(float*) (frame - 0x94);
 			type = *(int*) (frame - 0xc0) - 0x1e;
 			frames[0].unbekannt_000 = type;
 			flags.bit_1_2 = 1;
@@ -103,8 +107,8 @@ void ch_ExecuteTurn90(char* task)
 			frames[1].position[0] = 0.0f;
 			frames[1].position[1] = 0.0f;
 			frames[1].position[2] = 0.0f;
-			*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34),
-							      flags, 2, frames);
+			*(int*) (owner + 0x78) =
+				d3_CreateObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34), flags, 2, frames);
 			return;
 		}
 		frames[0].unbekannt_000 = 8;
@@ -125,12 +129,10 @@ void ch_ExecuteTurn90(char* task)
 		frames[1].position[0] = 0.0f;
 		frames[1].position[1] = 0.0f;
 		frames[1].position[2] = 0.0f;
-		*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34),
-						      flags, 2, frames);
+		*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34), flags, 2, frames);
 		return;
 	}
-	if (*(int*) (owner + 0x78) != 0
-	    && (*(unsigned char*) (*(char**) (owner + 0x78) + 0x2d) & 0x20) != 0) {
+	if (*(int*) (owner + 0x78) != 0 && (*(unsigned char*) (*(char**) (owner + 0x78) + 0x2d) & 0x20) != 0) {
 		d3_FreeObjectAnimation(*(char**) (owner + 0x34));
 		*(int*) (owner + 0x78) = 0;
 		if (*(char**) (owner + 0x70) == 0) {
@@ -138,12 +140,12 @@ void ch_ExecuteTurn90(char* task)
 			task = 0;
 		}
 	}
-	if (*(char**) (owner + 0x70) != 0
-	    && (*(unsigned char*) (*(char**) (owner + 0x70) + 0x6d) & 0x20) != 0) {
-		d3_RemoveObjectAnimation(*(char**) (*(char**) (*(char**) (task + 0x14) + 0x34) + 0x1ec) + 0xf4,
-			     *(char**) (*(char**) (owner + 0x70) + 0x68));
-		d3_SetObjectRotation(*(char**) (*(char**) (task + 0x14) + 0x34),
-			     (float*) (task + 0x18));
+	if (*(char**) (owner + 0x70) != 0 && (*(unsigned char*) (*(char**) (owner + 0x70) + 0x6d) & 0x20) != 0) {
+		d3_RemoveObjectAnimation(
+			*(char**) (*(char**) (*(char**) (task + 0x14) + 0x34) + 0x1ec) + 0xf4,
+			*(char**) (*(char**) (owner + 0x70) + 0x68)
+		);
+		d3_SetObjectRotation(*(char**) (*(char**) (task + 0x14) + 0x34), (float*) (task + 0x18));
 		d3_FreeObjectAnimation(*(char**) (*(char**) (task + 0x14) + 0x34));
 		*(int*) (owner + 0x78) = 0;
 		ch_RemoveQueueEntry(task);

@@ -17,15 +17,16 @@ int he_RunCaptiveReleaseOffer(void)
 	if (ebx == 0) {
 		goto L_278;
 	}
-	if (*(unsigned char*) (ebx + 2) != 6) {
-		if (*(unsigned char*) (ebx + 2) == 7) {
-			goto L_6a;
-		}
-		if (((int(__cdecl*)(void*, int)) 0x00f9f7f0)((void*) (edi + 82), *(int*) 0x005ecaa8) > 0) {
-			return 0;
-		}
-		*(int*) (edi + 112) = 2;
+	if (*(unsigned char*) (ebx + 2) == 6) {
+		goto L_6a;
 	}
+	if (*(unsigned char*) (ebx + 2) == 7) {
+		goto L_6a;
+	}
+	if (((int(__cdecl*)(void*, int)) 0x00f9f7f0)((void*) (edi + 82), *(int*) 0x005ecaa8) > 0) {
+		goto L_281;
+	}
+	*(int*) (edi + 112) = 2;
 L_6a:
 	eax = *(int*) (edi + 112);
 	switch (eax + 2) {
@@ -50,7 +51,7 @@ L_6a:
 		}
 		edx = *(unsigned short*) ebx;
 		if (eax == 0) {
-			((int(__cdecl*)(int, int, int)) 0x00fb8ce0)(buf + 12, 6579, edx);
+			((int(__cdecl*)(int, int, int)) 0x00fb8ce0)((int) (buf + 12), 6579, edx);
 			eax = *(int*) (esi + 4);
 			((int(__cdecl*)(int, int, int, char*, int, int)) 0x00fdf5e0)(eax, eax, 0, buf + 32, 1530, 0);
 			eax = *(int*) (esi + 4);
@@ -63,11 +64,10 @@ L_6a:
 		}
 	L_152:
 		if (eax == 1) {
-			edx = *(unsigned short*) ebx;
 			ecx = *(int*) (edi + 180);
-			((int(__cdecl*)(int, int, int, int)) 0x00fb8ce0)(buf + 20, 6580, edx, ecx);
-			eax = *(int*) (esi + 4);
-			esi = eax;
+			edx = *(unsigned short*) ebx;
+			((int(__cdecl*)(int, int, int, int)) 0x00fb8ce0)((int) (buf + 20), 6580, edx, ecx);
+			esi = *(int*) (esi + 4);
 			((int(__cdecl*)(int, int, int, char*, int, int)) 0x00fdf5e0)(esi, esi, 0, buf + 36, 1530, 0);
 		}
 		((int(__cdecl*)(int)) 0x00fdf040)(edi);
@@ -75,15 +75,15 @@ L_6a:
 		return 0;
 	case 4:
 		eax = *(unsigned char*) (esi + 433);
-		ecx = *(unsigned short*) ebx;
 		eax = eax + eax * 4;
 		eax = eax + eax * 4;
 		edx = eax + eax * 4;
 		eax = *(int*) (edi + 180);
 		edx = edx << 7;
-		ecx = ecx + 0;
+		ecx = *(unsigned short*) ebx;
 		if (((int(__cdecl*)(int, int, int, int)) 0x00fac870)(*(unsigned short*) esi, ecx, eax, edx) != 0) {
-			((int(__cdecl*)(int, int, int)) 0x00fb8ce0)(buf + 12, 6579, *(unsigned short*) ebx);
+			eax = *(unsigned short*) ebx;
+			((int(__cdecl*)(int, int, int)) 0x00fb8ce0)((int) (buf + 12), 6579, eax);
 			eax = *(int*) (esi + 4);
 			((int(__cdecl*)(int, int, int, char*, int, int)) 0x00fdf5e0)(eax, eax, 0, buf + 32, 1530, 0);
 			ecx = *(int*) (esi + 4);
@@ -96,7 +96,7 @@ L_6a:
 	L_234:
 		edx = *(int*) (edi + 180);
 		eax = *(unsigned short*) ebx;
-		((int(__cdecl*)(int, int, int)) 0x00fb8ce0)(buf + 12, 6580, eax);
+		((int(__cdecl*)(int, int, int)) 0x00fb8ce0)((int) (buf + 12), 6580, eax);
 		eax = *(int*) (esi + 4);
 		((int(__cdecl*)(int, int, int, char*, int, int)) 0x00fdf5e0)(eax, eax, 0, buf + 36, 1530, 0);
 		eax = *(int*) (ebx + 4);

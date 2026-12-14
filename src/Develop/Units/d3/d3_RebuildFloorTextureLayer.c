@@ -259,7 +259,8 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 {
 	int n, x0, x1, y0, y1, index, zi;
-	float fx0, fx1, fy0, fy1, z, qx, qy, qz, tx, ty, tz, zx, zy, zz;
+	float fx0, fx1, fy0, fy1, z;
+	float q[3], t[3], zv[3];
 	n = *(int*) (floor + 4);
 	x0 = n * gridX;
 	fx0 = (float) x0;
@@ -271,75 +272,75 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	fy1 = (float) y1;
 	zi = *(unsigned char*) (chunk + 0x5c);
 	z = (float) zi;
-	qx = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
-	qy = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
-	qz = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
-	tx = *(float*) 0xfbb8e0 * fy0 + qx;
-	ty = *(float*) 0xfbb8e4 * fy0 + qy;
-	tz = *(float*) 0xfbb8e8 * fy0 + qz;
-	zx = *(float*) 0xfbbd00 * z;
-	zy = *(float*) 0xfbbd04 * z;
-	zz = *(float*) 0xfbbd08 * z;
-	*(float*) 0x6334b8 = zx + tx;
-	*(float*) 0x6334bc = zy + ty;
-	*(float*) 0x6334c0 = zz + tz;
-	qx = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
-	qy = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
-	qz = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
-	tx = *(float*) 0xfbb8e0 * fy0 + qx;
-	ty = *(float*) 0xfbb8e4 * fy0 + qy;
-	tz = *(float*) 0xfbb8e8 * fy0 + qz;
-	*(float*) 0x633508 = zx + tx;
-	*(float*) 0x63350c = zy + ty;
-	*(float*) 0x633510 = zz + tz;
-	tx = *(float*) 0xfbb8e0 * fy1 + qx;
-	ty = *(float*) 0xfbb8e4 * fy1 + qy;
-	tz = *(float*) 0xfbb8e8 * fy1 + qz;
-	*(float*) 0x633558 = zx + tx;
-	*(float*) 0x63355c = zy + ty;
-	*(float*) 0x633560 = zz + tz;
-	tx = *(float*) 0xfbb8e0 * fy1 + qx;
-	ty = *(float*) 0xfbb8e4 * fy1 + qy;
-	tz = *(float*) 0xfbb8e8 * fy1 + qz;
-	*(float*) 0x6335a8 = zx + tx;
-	*(float*) 0x6335ac = zy + ty;
-	*(float*) 0x6335b0 = zz + tz;
+	q[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
+	q[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
+	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
+	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
+	zv[0] = *(float*) 0xfbbd00 * z;
+	zv[1] = *(float*) 0xfbbd04 * z;
+	zv[2] = *(float*) 0xfbbd08 * z;
+	*(float*) 0x6334b8 = zv[0] + t[0];
+	*(float*) 0x6334bc = zv[1] + t[1];
+	*(float*) 0x6334c0 = zv[2] + t[2];
+	q[0] = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
+	q[1] = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
+	q[2] = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
+	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
+	*(float*) 0x633508 = zv[0] + t[0];
+	*(float*) 0x63350c = zv[1] + t[1];
+	*(float*) 0x633510 = zv[2] + t[2];
+	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
+	*(float*) 0x633558 = zv[0] + t[0];
+	*(float*) 0x63355c = zv[1] + t[1];
+	*(float*) 0x633560 = zv[2] + t[2];
+	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
+	*(float*) 0x6335a8 = zv[0] + t[0];
+	*(float*) 0x6335ac = zv[1] + t[1];
+	*(float*) 0x6335b0 = zv[2] + t[2];
 	index = (gridX + gridY * 8) * 25;
 	zi = *(unsigned char*) (floor + 0x13d + index * 4);
 	z = (float) zi;
-	qx = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
-	qy = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
-	qz = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
-	tx = *(float*) 0xfbb8e0 * fy0 + qx;
-	ty = *(float*) 0xfbb8e4 * fy0 + qy;
-	tz = *(float*) 0xfbb8e8 * fy0 + qz;
-	zx = *(float*) 0xfbbd00 * z;
-	zy = *(float*) 0xfbbd04 * z;
-	zz = *(float*) 0xfbbd08 * z;
-	*(float*) 0x6335f8 = zx + tx;
-	*(float*) 0x6335fc = zy + ty;
-	qx = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
-	*(float*) 0x633600 = zz + tz;
-	qy = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
-	qz = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
-	tx = *(float*) 0xfbb8e0 * fy0 + qx;
-	ty = *(float*) 0xfbb8e4 * fy0 + qy;
-	tz = *(float*) 0xfbb8e8 * fy0 + qz;
-	*(float*) 0x633648 = zx + tx;
-	*(float*) 0x63364c = zy + ty;
-	*(float*) 0x633650 = zz + tz;
-	tx = *(float*) 0xfbb8e0 * fy1 + qx;
-	ty = *(float*) 0xfbb8e4 * fy1 + qy;
-	tz = *(float*) 0xfbb8e8 * fy1 + qz;
-	*(float*) 0x633698 = zx + tx;
-	*(float*) 0x63369c = zy + ty;
-	*(float*) 0x6336a0 = zz + tz;
-	tx = *(float*) 0xfbb8e0 * fy1 + qx;
-	ty = *(float*) 0xfbb8e4 * fy1 + qy;
-	tz = *(float*) 0xfbb8e8 * fy1 + qz;
-	*(float*) 0x6336e8 = zx + tx;
-	*(float*) 0x6336ec = zy + ty;
-	*(float*) 0x6336f0 = zz + tz;
+	q[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
+	q[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
+	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
+	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
+	zv[0] = *(float*) 0xfbbd00 * z;
+	zv[1] = *(float*) 0xfbbd04 * z;
+	zv[2] = *(float*) 0xfbbd08 * z;
+	*(float*) 0x6335f8 = zv[0] + t[0];
+	*(float*) 0x6335fc = zv[1] + t[1];
+	q[0] = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
+	*(float*) 0x633600 = zv[2] + t[2];
+	q[1] = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
+	q[2] = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
+	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
+	*(float*) 0x633648 = zv[0] + t[0];
+	*(float*) 0x63364c = zv[1] + t[1];
+	*(float*) 0x633650 = zv[2] + t[2];
+	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
+	*(float*) 0x633698 = zv[0] + t[0];
+	*(float*) 0x63369c = zv[1] + t[1];
+	*(float*) 0x6336a0 = zv[2] + t[2];
+	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
+	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
+	*(float*) 0x6336e8 = zv[0] + t[0];
+	*(float*) 0x6336ec = zv[1] + t[1];
+	*(float*) 0x6336f0 = zv[2] + t[2];
 	return (float*) 0x6334b8;
 }
 #undef GOLD_FLOOR_CORNER
@@ -380,19 +381,22 @@ static int d3_RoundWaterChannel(float value)
 void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 {
 	float base[3];
-	float level, direction, alphaValue, shade, channel, inverse;
+	float level, direction, alphaValue, channel, inverse;
+	volatile float shade;
 	double fog;
 	unsigned int packed;
 	char *vertex, *material, *face, *texture, *state, *heightBase, *lightBase;
 	int* span;
 	int* volatile cursor;
+	volatile int* vcursor;
 	int count, faces, n, mask, row, x, i, offset, sample, limit, rowOffset;
 	volatile int conv;
 	unsigned int temp;
 	unsigned char light, alpha;
 	unsigned int masked;
 	int* convp;
-	float point[3], height;
+	volatile float point[3];
+	float height;
 
 	if (!floor || !chunk || chunk[0x5e] == 0 || chunk[0x60] == 0) {
 		return;
@@ -455,7 +459,12 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 					alphaValue = level + *(float*) (material + 0x44 + ((x & 3) + (row & 3) * 4) * 0x10);
 
-					alphaValue = 0.0f > alphaValue ? 0.0f : (255.0f < alphaValue ? 255.0f : alphaValue);
+					if (alphaValue < 0.0f) {
+						alphaValue = 0.0f;
+					}
+					else if (alphaValue > 255.0f) {
+						alphaValue = 255.0f;
+					}
 
 					alpha = (unsigned char) (int) alphaValue;
 
@@ -555,11 +564,11 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 				if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
 					fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
-					if (fog > *(double*) 0x5eb978) {
-						fog = 0.0;
+					if (fog <= *(double*) 0x5eb978) {
+						fog = *(double*) 0x5eb978 - fog;
 					}
 					else {
-						fog = *(double*) 0x5eb978 - fog;
+						fog = 0.0;
 					}
 				}
 				else {

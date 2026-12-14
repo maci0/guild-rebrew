@@ -64,11 +64,13 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	unsigned char count;
 	int found;
 
+	w = actorArg;
+	v9 = targetEnt;
 	v7 = *(unsigned int*) (d3_ActiveScene + 0xb0);
 	memset(&ev, 0, sizeof(ev));
-	ev.ent = *(unsigned int*) (actorArg + 4);
+	ev.ent = *(unsigned int*) (w + 4);
 	ev.kind = 2;
-	ev.target = *(unsigned int*) (targetEnt + 4);
+	ev.target = *(unsigned int*) (v9 + 4);
 	v2 = *(char*) (actorArg + 0x1c4);
 	if (v2 == 1) {
 		ev.busy = 1;
@@ -111,8 +113,8 @@ melee:
 		goto fail;
 	}
 	roll = gm_RandomMod(0xff);
-	v9 = *(int*) (actorArg + 0x16c);
-	v8 = (*((unsigned char*) p + 4) * (*(unsigned char*) (actorArg + 0x83) * 0.01));
+	v9 = *(int*) (w + 0x16c);
+	v8 = (*((unsigned char*) p + 4) * (*(unsigned char*) (w + 0x83) * 0.01));
 	if (roll > 0xff - v8) {
 		hit = 1;
 		ev.amount =
@@ -132,18 +134,13 @@ melee:
 	if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && p->f_58 == 0) {
 		found = 0;
 		i = 0;
-		if (i < *(unsigned char*) (cut_ActiveBattleContext + 0x30)) {
-			list = (int*) (cut_ActiveBattleContext + 0x34);
-			slot = cut_ParticipantSlots;
-			do {
-				if (*list != -1 && ctx != (int) slot) {
-					found = (int) cut_ParticipantSlots + i * 0x35c;
-					break;
-				}
-				i++;
-				list++;
-				slot += 0x35c;
-			} while (i < *(unsigned char*) (cut_ActiveBattleContext + 0x30));
+		while (i < *(unsigned char*) (cut_ActiveBattleContext + 0x30)) {
+			if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) != -1 &&
+				ctx != (int) (cut_ParticipantSlots + i * 0x35c)) {
+				found = (int) (cut_ParticipantSlots + i * 0x35c);
+				break;
+			}
+			i++;
 		}
 		v8 = gm_FindOrCreateEntitySlot(found, targetEnt);
 		if (*(int*) (v8 + 8) == -1 || cm_GetCommandStatus(*(int*) (v8 + 8))) {

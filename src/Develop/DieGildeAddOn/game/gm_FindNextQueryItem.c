@@ -16,17 +16,13 @@ int* gm_FindNextQueryItem(void)
 	register int count;
 
 	hit = 0;
-	if (lpObjektePROT) {
-		goto haveprot;
+	if (!lpObjektePROT) {
+		return 0;
 	}
-	return 0;
-haveprot:
 	p = (char*) gm_QueryCursor;
-	if (p) {
-		goto havecursor;
+	if (!p) {
+		return 0;
 	}
-	return 0;
-havecursor:
 	limit = g_773d8c;
 	flag2 = g_773d99;
 	if (gm_QueryActive) {
@@ -61,15 +57,22 @@ havecursor:
 			}
 		}
 	}
-	if (g_773d94 < limit) {
-		goto havlimit;
+	if (g_773d94 >= limit) {
+		return 0;
 	}
-	return 0;
-havlimit:
 	if (!g_773d98) {
 		p = (char*) *(int*) (p + 0x3f);
 		gm_QueryCursor = (unsigned short*) p;
-		if (!p) {
+		if (p) {
+			if (flag2 && *(int*) (p + 0x14)) {
+				count = g_868058;
+				*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
+				count++;
+				g_868058 = count;
+				goto match;
+			}
+		}
+		else {
 			if (!flag2) {
 				return 0;
 			}
@@ -87,21 +90,12 @@ havlimit:
 			}
 			goto match;
 		}
-		if (flag2 && *(int*) (p + 0x14)) {
-			count = g_868058;
-			*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
-			count++;
-			g_868058 = count;
-			goto match;
-		}
 	}
 	count = g_868058;
 match:
-	if (g_773d94 < limit) {
-		goto domatch;
+	if (g_773d94 >= limit) {
+		return 0;
 	}
-	return 0;
-domatch:
 	while (1) {
 	matchloop:
 		if (g_773d9a) {
@@ -193,12 +187,12 @@ domatch:
 			return (int*) p;
 		}
 		if (g_773d94 > limit) {
-			gm_QueryCursor = 0;
-			return 0;
+			goto out;
 		}
 		if ((unsigned int) p < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
 			goto matchloop;
 		}
+	out:
 		gm_QueryCursor = 0;
 		return 0;
 	}

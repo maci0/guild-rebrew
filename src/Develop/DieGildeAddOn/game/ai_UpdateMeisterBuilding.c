@@ -5,19 +5,19 @@
  * the production goods record, then walks the building table in a random
  * order looking for a producer that can start.
  */
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <string.h>
 typedef struct {
 	char pad0[0x16c];
-	int x16c;          /* +0x16c: shared building state */
+	int x16c; /* +0x16c: shared building state */
 	char pad170[0x1b4 - 0x170];
-	int f1b4;          /* +0x1b4: selection flags */
+	int f1b4; /* +0x1b4: selection flags */
 	int pad1b8;
 	unsigned short id; /* +0x1bc: current goods record id */
 } Bld;
 #include "Develop/DieGildeAddOn/game/production_goods.h"
-
 
 typedef struct {
 	char pad0[0x1c];
@@ -26,20 +26,20 @@ typedef struct {
 } Craft;
 
 typedef struct {
-	int kind;          /* +0x00: request kind */
-	int bld;           /* +0x04: owning building */
-	int rec;           /* +0x08: building record */
-	int craft;         /* +0x0c: crafting slot */
-	int x10;           /* +0x10 */
-	int flags;         /* +0x14: flagged record count */
-	int count;         /* +0x18: scanned record count */
-	int x1c;           /* +0x1c */
-	int x20;           /* +0x20 */
-} Req; /* 0x24 */
+	int kind;  /* +0x00: request kind */
+	int bld;   /* +0x04: owning building */
+	int rec;   /* +0x08: building record */
+	int craft; /* +0x0c: crafting slot */
+	int x10;   /* +0x10 */
+	int flags; /* +0x14: flagged record count */
+	int count; /* +0x18: scanned record count */
+	int x1c;   /* +0x1c */
+	int x20;   /* +0x20 */
+} Req;         /* 0x24 */
 
-extern char* lpObjektePROT;  /* +0x41 stride goods records: type byte, name */
+extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 
-extern int ai_ProductionGoodsCount;       /* building count */
+extern int ai_ProductionGoodsCount; /* building count */
 extern LightState ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
@@ -70,7 +70,6 @@ void ai_CancelBlockedActions(Bld*, int);
 void ai_DispatchMeisterAction(Req*);
 void ai_MeisterCollectTrans(Bld*);
 void ai_MeisterTrade(Bld*, int);
-
 
 #if defined(REBREW_GOLD)
 #define ENTITY_SCAN_BEGIN 0x770b82
@@ -118,8 +117,8 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 	gm_TryAutoUpgradeBuildingSlots(craft, bld, 0x4b);
 	ai_RequestAusbauUpgrade(craft, bld, 0x19);
 	ai_BuyStallGoods(bld);
+	n = 0;
 	if (gm_GameTimeHour != 8 && gm_GameTimeHour != 0xd) {
-		n = 0;
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			if ((ai_ProductionGoodsPlans)[i].goods_id != (int) bld->id) {
 				continue;
@@ -161,8 +160,8 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 			break;
 		}
 	}
-	if (*(unsigned char*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (bld->x16c + 0x27)]
-						   ) +
+	if (*(unsigned char*) (((char*) &((ENTITY_RECORD_VIEW*)
+										  gm_EntitySlotTable)[*(unsigned short*) (bld->x16c + 0x27)]) +
 						   2) == 6) {
 		n = hp_PickWeightedProdItem(bld->x16c);
 		if (n) {
@@ -334,8 +333,8 @@ done:
 	ai_CancelBlockedActions(bld, 4);
 	r = 0;
 	put.count = r;
-	for (goods = (char*) gm_EntitySlotTable - 2; (int) goods < (int) (char*) ENTITY_SCAN_END;
-		 goods += sizeof(ENTITY_RECORD)) {
+	goods = (char*) gm_EntitySlotTable - 2;
+	do {
 		if (*(unsigned char*) (goods + 6) <= 0) {
 			continue;
 		}
@@ -359,21 +358,24 @@ done:
 		}
 		((void (*)(int, int, int, int)) he_AssignActionSlot)(bld->x16c, 0, *(unsigned short*) (goods - 2), 0);
 		put.count = ++r;
-	}
+	} while ((goods += sizeof(ENTITY_RECORD)) < (char*) ENTITY_SCAN_END);
 	if (ai_MeisterDebugState.owner == bld->x16c) {
 		ai_MeisterHelperCount = r;
 	}
 	put.flags = 0;
 	if (ai_ProductionGoodsCount > 0) {
-		for (i = 0; i < ai_ProductionGoodsCount; i++) {
-			rec = &(ai_ProductionGoodsPlans)[i];
+		i = ai_ProductionGoodsCount;
+		rec = &(ai_ProductionGoodsPlans)[0];
+		do {
 			if (rec->flags & 8) {
 				put.flags = put.flags + 1;
 			}
 			if (rec->flags & 0x10) {
 				put.flags = put.flags + 1;
 			}
-		}
+			rec++;
+			i--;
+		} while (i != 0);
 	}
 	if (put.flags >= r) {
 		put.flags = r;

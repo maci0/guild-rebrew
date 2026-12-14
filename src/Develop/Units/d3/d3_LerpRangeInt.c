@@ -23,31 +23,25 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	unsigned char* rgb;
 	unsigned int level;
 	unsigned short* lut;
-	int lr;
-	int lg;
-	int lb;
 	float fb;
 	float fg;
 	float fr;
 
-	used = 0x100 - (unsigned int) entry[0xc1];
 	idx = 0;
+	used = 0x100 - (unsigned int) entry[0xc1];
 	if (used != 0) {
 		rgb = (unsigned char*) entry + 5;
-		while (1) {
+		while (idx < used) {
 			if (rgb[-1] == r && rgb[0] == g && rgb[1] == b) {
 				break;
 			}
 			idx++;
 			rgb += 3;
-			if (idx >= used) {
-				break;
-			}
 		}
 	}
 	if (idx == used) {
-		lut = (unsigned short*) entry[0];
-		lut[0x3f00 + idx] = d3_PackSurfaceRgb(r, g, b);
+		((unsigned short*) entry[0])[0x3f00 + idx] = d3_PackSurfaceRgb(r, g, b);
+		lut = (unsigned short*) entry[0] + idx;
 		((unsigned char*) entry)[idx * 3 + 4] = r;
 		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 6] = b;
@@ -55,10 +49,11 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		fg = g;
 		fr = r;
 		for (level = 0; level < 0x3f; level++) {
-			lb = d3_LerpRangeInt(0.0f, fb, 62.0f, level);
-			lg = d3_LerpRangeInt(0.0f, fg, 62.0f, level);
-			lr = d3_LerpRangeInt(0.0f, fr, 62.0f, level);
-			lut[level * 0x100 + idx] = d3_PackSurfaceRgb(lr, lg, lb);
+			lut[level * 0x100] = d3_PackSurfaceRgb(
+				d3_LerpRangeInt(0.0f, fr, 62.0f, level),
+				d3_LerpRangeInt(0.0f, fg, 62.0f, level),
+				d3_LerpRangeInt(0.0f, fb, 62.0f, level)
+			);
 		}
 		entry[0xc1]--;
 	}

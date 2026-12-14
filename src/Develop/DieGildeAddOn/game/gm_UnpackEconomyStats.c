@@ -13,8 +13,11 @@ int gm_UnpackEconomyStats(char* src)
 	unsigned char* e;
 	unsigned int v;
 	int t;
-	totals[0] = 0;
-	count = totals[0];
+	unsigned short w;
+	unsigned char ch;
+	count = 0;
+	sum = 0;
+	totals[0] = count;
 	totals[1] = sum;
 	*(int*) gm_CityStatsBuffer = *(int*) src;
 	src += 0x2c;
@@ -35,22 +38,24 @@ int gm_UnpackEconomyStats(char* src)
 	totals[2] = 0;
 	totals[3] = 0;
 	*(int*) 0x91b478 = *(int*) (src + 0x8);
-	gm_CityPopulation = b;
-	*(unsigned short*) 0x91b47c = *(unsigned short*) (src + 0xc);
 	totals[4] = 0;
+	w = *(unsigned short*) (src + 0xc);
+	gm_CityPopulation = b;
+	*(unsigned short*) 0x91b47c = w;
 	gm_TargetCityPopulation = a;
 	e = *(unsigned char**) 0x7f4ca2;
 L_c6:
-	if (*(unsigned short*) (e - 2) != 0xffff && e[0] < 10 && e[6] > 0) {
+	ch = e[6];
+	if (*(unsigned short*) (e - 2) != 0xffff && e[0] < 10 && ch > 0) {
 		count++;
 		v = e[0xb];
 		i = 0;
 		sum += v;
 		sum += v * 4;
 		for (; i < 5; i++) {
+			t = totals[i];
 			v = e[0x7e + i];
-			t = totals[i] + v;
-			totals[i] = t;
+			totals[i] = t + v;
 		}
 	}
 	e += 0x21c;

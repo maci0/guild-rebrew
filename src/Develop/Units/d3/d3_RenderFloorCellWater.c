@@ -121,10 +121,10 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 	d = 0.5f - (float) fabs(*(float*) ADDR_662D48 * v[2] + *(float*) ADDR_662D44 * v[1] + *(float*) ADDR_662D40 * v[0]);
 	((IDev*) c->f_1a4)->v->Lock(c->f_1a4, 0, 0, (void**) &o, 0x2000);
 	map = c->f_1b8;
-	e = (int*) map + 1;
-	t = e + 2;
+	e = (int*) (map + 4);
+	t = (int*) (map + 12);
 	if (*e >= 0) {
-		while (*e >= 0) {
+		do {
 			a = t[-2];
 			row = *((unsigned char*) t + 4);
 			rowbase = (a & mask) * stride;
@@ -148,7 +148,12 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 						hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + a3 * 4) * 0x10) + p[1];
 					*(float*) (o + 8) = p[2] + *(float*) (r + 0x40 + ((j & 3) + a3 * 4) * 0x10);
 					f = h2 + *(float*) (r + 0x44 + ((j & 3) + a3 * 4) * 0x10);
-					f = 0.0f > f ? 0.0f : *(float*) ADDR_6628A4 < f ? *(float*) ADDR_6628A4 : f;
+					if (f < 0.0f) {
+						f = 0.0f;
+					}
+					else if (*(float*) ADDR_6628A4 < f) {
+						f = *(float*) ADDR_6628A4;
+					}
 					col = (int) f;
 					*(unsigned int*) (o + 0xc) = ((col | 0xffffff00) << 8 | (col & 0xff)) << 8 | (col & 0xff);
 					*(float*) (o + 0x10) = (float) j + *(float*) (r + 0x148);
@@ -167,7 +172,12 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 						hh * *(float*) (m + 0x84) + *(float*) (r + 0x3c + ((j & 3) + a3 * 4) * 0x10) + p[1];
 					*(float*) (o + 8) = p[2] + *(float*) (r + 0x40 + ((j & 3) + a3 * 4) * 0x10);
 					f = h2 + *(float*) (r + 0x44 + ((j & 3) + a3 * 4) * 0x10);
-					f = 0.0f > f ? 0.0f : *(float*) ADDR_6628A4 < f ? *(float*) ADDR_6628A4 : f;
+					if (f < 0.0f) {
+						f = 0.0f;
+					}
+					else if (*(float*) ADDR_6628A4 < f) {
+						f = *(float*) ADDR_6628A4;
+					}
 					col = (int) f;
 					sb = *((unsigned char*) *(char**) (m + 0x1c) + idx);
 					base = (float) (unsigned char) (sb & 0x7f) * 2.0f;
@@ -212,27 +222,24 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 					o += 0x18;
 				}
 			}
-			t += 5;
-			e = t - 2;
-		}
-		while (*e >= 0)
-			;
+			t = (int*) ((char*) t + 20);
+			e = (int*) ((char*) t - 8);
+		} while (*e >= 0);
 	}
 	((IDev*) c->f_1a4)->v->Unlock(c->f_1a4);
-	row = *(int*) ADDR_10432A8 + c->f_1b0;
-	idx = *(int*) ADDR_1042A08 + c->f_1b0;
-	a = *(int*) ADDR_1042A04 + c->f_1ac;
-	rowbase = *(int*) ADDR_1052BAC + c->f_1ac;
-	*(int*) ADDR_10432A8 = row;
-	*(int*) ADDR_1042A08 = idx;
-	*(int*) ADDR_1042A04 = a;
-	*(int*) ADDR_1052BAC = rowbase;
+	row = *(volatile int*) ADDR_10432A8 + c->f_1b0;
+	*(volatile int*) ADDR_10432A8 = row;
+	idx = *(volatile int*) ADDR_1042A08 + c->f_1b0;
+	*(volatile int*) ADDR_1042A08 = idx;
+	a = *(volatile int*) ADDR_1042A04 + c->f_1ac;
+	*(volatile int*) ADDR_1042A04 = a;
+	rowbase = *(volatile int*) ADDR_1052BAC + c->f_1ac;
+	*(volatile int*) ADDR_1052BAC = rowbase;
 	((IDev*) *(void**) ADDR_6B5DE0)->v->f_130(*(void**) ADDR_6B5DE0, 0x142);
 	((IDev*) *(void**) ADDR_6B5DE0)->v->f_14c(*(void**) ADDR_6B5DE0, 0, c->f_1a4, 0x18);
 	((IDev*) *(void**) ADDR_6B5DE0)->v->f_154(*(void**) ADDR_6B5DE0, c->f_1a0, 0);
 	for (i = 0; i < c->f_1a8; i++) {
-		fp = c->f_1b4 + i * 0x14;
-		ent = *(char**) (fp + 0x10);
+		ent = *(char**) (c->f_1b4 + i * 0x14 + 0x10);
 		obj = *(char**) (ent + 4);
 		d3_SetRenderMaterialState(
 			*((unsigned char*) ent + 8),
@@ -244,6 +251,13 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 		((IDev*) *(void**) ADDR_6B5DE0)->v->f_c8(*(void**) ADDR_6B5DE0, 0x2f, 0);
 		((IDev*) *(void**) ADDR_6B5DE0)->v->f_f4(*(void**) ADDR_6B5DE0, 0, *(int*) (obj + 0x50));
 		((IDev*) *(void**) ADDR_6B5DE0)
-			->v->f_11c(*(void**) ADDR_6B5DE0, 4, *(int*) fp, *(int*) (fp + 4), *(int*) (fp + 8), *(int*) (fp + 0xc));
+			->v->f_11c(
+				*(void**) ADDR_6B5DE0,
+				4,
+				*(int*) (c->f_1b4 + i * 0x14),
+				*(int*) (c->f_1b4 + i * 0x14 + 4),
+				*(int*) (c->f_1b4 + i * 0x14 + 8),
+				*(int*) (c->f_1b4 + i * 0x14 + 0xc)
+			);
 	}
 }

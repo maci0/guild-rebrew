@@ -1,70 +1,69 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <string.h>
 /* g_100d0c0: 0x58-byte object records.  The four dwords at +4 select the
  * building instances; +0x54 carries the state flags. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/plant_info.h"
+#include "Develop/client_types.h"
 #pragma pack(push, 1)
-#include "production_goods.h"
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
+#include "production_goods.h"
 extern char str_PFLANZBAR[10];
-
 
 /* g_7f4ca0: 0x21c-byte map records. */
 typedef struct Ent {
-	unsigned short id;    /* 0x000 */
-	unsigned char f2;     /* 0x002 */
+	unsigned short id; /* 0x000 */
+	unsigned char f2;  /* 0x002 */
 	char pad3[5];
-	unsigned char f8;     /* 0x008 */
+	unsigned char f8; /* 0x008 */
 	char pad9[0x15c];
-	unsigned char f165;   /* 0x165 */
+	unsigned char f165; /* 0x165 */
 	char pad166[6];
-	int f16c;             /* 0x16c */
+	int f16c; /* 0x16c */
 	char pad170[0xc];
-	char* host;           /* 0x17c */
+	char* host; /* 0x17c */
 	char pad180[4];
-	int f184;             /* 0x184 */
+	int f184; /* 0x184 */
 	char pad188[0x94];
 } Ent;
 
 /* g_868050: 0x24d-byte level records. */
 typedef struct Lvl {
-	unsigned char kind;   /* 0x000 */
+	unsigned char kind; /* 0x000 */
 	char pad1[0x246];
-	unsigned char level;  /* 0x247 */
+	unsigned char level; /* 0x247 */
 	char pad248[5];
 } Lvl;
 
 /* lpObjektePROT: 0x41-byte item definitions. */
 typedef struct ItemDef {
-	unsigned char kind;   /* 0x00 */
+	unsigned char kind; /* 0x00 */
 	char pad1[0x25];
-	unsigned short f26;   /* 0x26 */
+	unsigned short f26; /* 0x26 */
 	char pad28[0xe];
-	unsigned short f36;   /* 0x36 */
+	unsigned short f36; /* 0x36 */
 	char pad38[9];
 } ItemDef;
 
 /* Scheduler state handed to ai_DispatchMeisterAction. */
 typedef struct Msg {
-	int kind;             /* 0x00 */
-	char* self;           /* 0x04 */
-	char* rec;            /* 0x08 */
-	char* p0c;            /* 0x0c */
-	char* p10;            /* 0x10 */
-	int want;             /* 0x14 */
-	int avail;            /* 0x18 */
-	int sent;             /* 0x1c */
-	int total;            /* 0x20 */
+	int kind;   /* 0x00 */
+	char* self; /* 0x04 */
+	char* rec;  /* 0x08 */
+	char* p0c;  /* 0x0c */
+	char* p10;  /* 0x10 */
+	int want;   /* 0x14 */
+	int avail;  /* 0x18 */
+	int sent;   /* 0x1c */
+	int total;  /* 0x20 */
 } Msg;
 #pragma pack(pop)
-
 
 extern Ent gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
@@ -126,10 +125,10 @@ typedef struct Master47de Master47de;
 /* ADDRESS: GOLDDE 0x0046e660 */
 void ai_RunResourceMaster(Master47de* master)
 {
-	ENTITY_SLOT* meister;
-	Msg st;
 	register char* prod_slot;
 	register char* craft_slot;
+	register ENTITY_SLOT* meister;
+	Msg st;
 	int* p2;
 	int i;
 	OBJECT_INSTANCE* store_slot;
@@ -227,8 +226,8 @@ void ai_RunResourceMaster(Master47de* master)
 		s = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (meister->home_building.p + 1));
 		if (s != 0) {
 			if (meister->f_17c.s32 != (int) s) {
-				((void (*)(char*, int, int, int)
-				) he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) s);
+				((void (*)(char*, int, int, int))
+					 he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) s);
 			}
 			flag = 1;
 		}
@@ -237,10 +236,12 @@ void ai_RunResourceMaster(Master47de* master)
 	if (gm_EntitySlotTable[h->slot_index.u16].f2 == 6) {
 		v = hp_PickWeightedProdItem((int) h);
 		if (q != 0) {
-			for (i = 0; (char*) &ai_ProductionGoodsPlans[i] < (char*) &ai_ProductionGoodsPlans[0x20]; i++) {
-				if (ai_ProductionGoodsPlans[i].goods_id == v) {
+			q = (char*) &ai_ProductionGoodsPlans[0];
+			for (i = 0; q < (char*) &ai_ProductionGoodsPlans[0x20]; i++) {
+				if (*(int*) q == v) {
 					goto found;
 				}
+				q += 0x58;
 			}
 		}
 	}
@@ -276,10 +277,14 @@ found:
 			(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
 			goto scan;
 		}
-		ai_ProductionGoodsPlans[i].flags |= 8;
+		v = ai_ProductionGoodsPlans[i].flags;
+		v |= 8;
+		ai_ProductionGoodsPlans[i].flags = v;
 	}
 	else if (ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 1)) {
-		ai_ProductionGoodsPlans[i].flags |= 8;
+		v = ai_ProductionGoodsPlans[i].flags;
+		v |= 8;
+		ai_ProductionGoodsPlans[i].flags = v;
 	}
 	else if (!ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 0)) {
 		goto scan;
@@ -411,7 +416,7 @@ after:
 		v = meister->home_building.s32;
 		n = 0;
 		e = gm_EntitySlotTable;
-		for (; e <= &gm_EntitySlotTable[0x2ff]; e++) {
+		for (; e < &gm_EntitySlotTable[0x300]; e++) {
 			if (e->f8 > 0 && e->id != 0xffff && e->f2 != 0xa && e->f16c == v && e->f165 != 0 && e->f184 != 0 &&
 				*(int*) (e->f184 + 0x2c) == *(int*) ((char*) v + 1) &&
 				(e->host == 0 || *(unsigned char*) e->host != 0x28) && !(flag != 0 && (char*) meister == (char*) e)) {
@@ -430,7 +435,7 @@ after:
 
 		h = (BUILDING_RECORD*) lpGebaeudePROT;
 		f = &ai_ProductionGoodsPlans[0].flags;
-		for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		for (n = ai_ProductionGoodsCount; n != 0; n--) {
 			if (*f & 8) {
 				st.want++;
 			}
@@ -459,11 +464,13 @@ after:
 	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
 		goto ltail;
 	}
-	if ((unsigned short) gm_GameTimeHour % 2 == 0) {
-		meister->f_1b4.s32 &= ~0x20;
-		goto ltail;
+	if ((unsigned short) gm_GameTimeHour % 2 != 0) {
+		if ((meister->f_1b4.s32 & 0x20) != 0) {
+			goto ltail;
+		}
 	}
-	if ((meister->f_1b4.s32 & 0x20) != 0) {
+	else {
+		meister->f_1b4.s32 &= ~0x20;
 		goto ltail;
 	}
 	v = init_AllocateGebaeudeSceneSlot(meister->home_building.p);
@@ -517,51 +524,54 @@ after:
 lflag:
 	meister->f_1b4.s32 |= 0x20;
 
-ltail: {
-	char* rec;
+ltail:
+	{
+		char* rec;
 
-	rec = (char*) &ai_ProductionGoodsPlans[0];
-	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 0x10) {
-			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
-				st.kind = 8;
-				st.rec = rec;
-				ai_DispatchMeisterAction((int*) &st);
-			}
-		}
-		if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 8) {
-			st.rec = rec;
-			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) rec)->goods_id].kind == 0x17) {
-				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category ==
+		rec = (char*) &ai_ProductionGoodsPlans[0];
+		for (i = 0; i < ai_ProductionGoodsCount; i++) {
+			if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 0x10) {
+				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category !=
 					0xb) {
-					st.kind = 0x28;
+					st.kind = 8;
+					st.rec = rec;
 					ai_DispatchMeisterAction((int*) &st);
-					if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
-						*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
-							*(PRODUCTION_GOODS_RECORD*) st.rec;
-						*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
+				}
+			}
+			if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 8) {
+				st.rec = rec;
+				if (((OBJECT_PROTOTYPE*) lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) rec)->goods_id].kind == 0x17) {
+					if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category ==
+						0xb) {
+						st.kind = 0x28;
+						ai_DispatchMeisterAction((int*) &st);
+						if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 &&
+							*(int*) RESOURCE_COPY_COUNT < 4) {
+							*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
+								*(PRODUCTION_GOODS_RECORD*) st.rec;
+							*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
+						}
+						goto next_rec;
 					}
-					goto next_rec;
+					else {
+						st.kind = 3;
+					}
 				}
 				else {
-					st.kind = 3;
+					st.kind = 4;
+				}
+				ai_DispatchMeisterAction((int*) &st);
+				if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 &&
+					*(int*) RESOURCE_COPY_COUNT < 4) {
+					*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
+						*(PRODUCTION_GOODS_RECORD*) st.rec;
+					*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
 				}
 			}
-			else {
-				st.kind = 4;
-			}
-			ai_DispatchMeisterAction((int*) &st);
-		copy_ok:
-			if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
-				*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
-					*(PRODUCTION_GOODS_RECORD*) st.rec;
-				*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
-			}
+		next_rec:
+			rec += 0x58;
 		}
-	next_rec:
-		rec += 0x58;
 	}
-}
 
 	ai_RequestProductionGoods(craft_slot);
 	ai_MeisterCollectTrans((char*) meister);

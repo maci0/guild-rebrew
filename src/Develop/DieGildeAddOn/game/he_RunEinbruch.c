@@ -119,10 +119,8 @@ void he_RunEinbruch(char* e)
 			return;
 		}
 		{
-			int c;
-
 			p = (int*) (e + 0x8c);
-			c = 8;
+			c0 = 8;
 			do {
 				if (*p != -1) {
 					o = gm_LookupEntityRecordById(*p);
@@ -133,7 +131,7 @@ void he_RunEinbruch(char* e)
 					}
 				}
 				p++;
-			} while (--c);
+			} while (--c0);
 		}
 		MSG_COPY(e + 0x52);
 		gm_AddTime(e + 0x52, 0, 4, 0);
@@ -350,7 +348,7 @@ void he_RunEinbruch(char* e)
 			px = (char*) ((char*) &gm_EntitySlotTable + pa->slot_index.u16 * 0x21c);
 			num = gm_GetBuildingTechEffect((char*) pa, 7, 1);
 			*(float*) &num = (float) num * flt_0_01;
-			flag = (fv - *(float*) &num * dbl_0_35) > gm_RandomFloat01();
+			flag = gm_RandomFloat01() < (fv - *(float*) &num * dbl_0_35);
 		}
 		else {
 			flag = 0;
@@ -373,8 +371,8 @@ void he_RunEinbruch(char* e)
 				goto loot;
 			}
 			num = gm_QueryEntities(pa->f_5d.s32, 2, 6, 0, 0x2a);
-			gm_EvalEntityInventoryValue((char*) pa, (int*) &cnt2);
-			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) (int) cnt2);
+			gm_EvalEntityInventoryValue((char*) pa, &c0);
+			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) c0);
 			num = (((float) gm_GetBuildingTechEffect((char*) pa, 7, 1) * 0.0025f + 1.0f) * (float) hits);
 			num = num < 0 ? 0 : num;
 			io_FormatTextBuffer(b400, EINBRUCH_AMOUNT_FORMAT, num);
@@ -423,7 +421,7 @@ void he_RunEinbruch(char* e)
 							((OBJECT_INSTANCE*) o)->type.u16 != 0x1c6 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x2af &&
 							((OBJECT_INSTANCE*) o)->type.u16 != 0x2b0 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x1c1 &&
 							((OBJECT_INSTANCE*) o)->type.u16 != 0x1c2 && ((OBJECT_INSTANCE*) o)->type.u16 != 0x1c3) {
-							num = ((float) gm_GetMsgField((char*) pa, (char*) o) * ((float) hits * 0.1));
+							num = (int) ((float) hits * 0.1 * (float) gm_GetMsgField((char*) pa, (char*) o));
 							if (num < 1) {
 								num = 1;
 							}

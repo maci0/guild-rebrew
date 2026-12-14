@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_LoadForm(int a, int b, const char *name);
+extern int d2_LoadForm(int a, int b, const char* name);
 extern void d2_CenterDialogWindows(int obj);
 extern void d2_SetForm(int obj, int a);
 int io_AppendText(char*, ...);
@@ -10,16 +10,16 @@ extern void d2_DestroyForm(int obj);
 extern void d2_UpdateRadioGroup(int obj);
 extern void hst_SetHistoryScrollModeFlag(int a);
 extern void d2_SetFormVisibility(int obj, int a);
-extern int cut_PlayEventScript(const char *name);
+extern int cut_PlayEventScript(const char* name);
 extern void cut_WaitForScript(int a);
-extern int gm_FindHeadIconIndex(const char *name);
+extern int gm_FindHeadIconIndex(const char* name);
 extern int d2_RunChooseCharacterIntroDialog();
 extern int d2_ShowChooseProfessionDialog(int a);
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/character_stat_record.h"
 CharacterStatRecord gm_GetStatRecord(int);
 #else
-extern unsigned int *gm_GetStatRecord(char *buf, unsigned char a);
+extern unsigned int* gm_GetStatRecord(char* buf, unsigned char a);
 #endif
 #if defined(REBREW_GOLD)
 char d3_SelectSceneContext(int, char);
@@ -39,16 +39,16 @@ void d2_FreeWindowSlot(int);
 void hst_SetHistoryScrollMode(unsigned char);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (*)(int, ...))0x46c480)
-#define main_GetLanguage ((int (*)(void))0x5190d0)
+#define d2_CreateRadioGroup ((int (*)(int, ...)) 0x46c480)
+#define main_GetLanguage ((int (*)(void)) 0x5190d0)
 #define hst_SetHistoryScrollModeFlag hst_SetHistoryScrollMode
-#define d2_RunChooseMissionDialog ((int (*)(void))0x4b4040)
-#define cut_PlayEventScript ((int (*)(const char*))0x4e2bf0)
-#define d2_RunChooseCharacterIntroDialog ((int (*)(int))0x536fe0)
-#define d2_RunParentProfessionSelection ((int (*)(int))0x535a60)
-#define g_7e242c (*(int*)0x75e5ec)
-#define d2_PlayerHeadIcon (*(int*)0x75e628)
-#define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*)0x6f0724)
+#define d2_RunChooseMissionDialog ((int (*)(void)) 0x4b4040)
+#define cut_PlayEventScript ((int (*)(const char*)) 0x4e2bf0)
+#define d2_RunChooseCharacterIntroDialog ((int (*)(int)) 0x536fe0)
+#define d2_RunParentProfessionSelection ((int (*)(int)) 0x535a60)
+#define g_7e242c (*(int*) 0x75e5ec)
+#define d2_PlayerHeadIcon (*(int*) 0x75e628)
+#define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*) 0x6f0724)
 #define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1440da4
 #define HISTORY_ENTER_SCRIPT 0x62512c
@@ -58,7 +58,7 @@ void hst_SetHistoryScrollMode(unsigned char);
 extern int d2_HistoryMessageBoxForm;
 extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
-#define HISTORY_SCROLL_MODE_VALUE (*(int*)0x71bbf4)
+#define HISTORY_SCROLL_MODE_VALUE (*(int*) 0x71bbf4)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1450e64
 #define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
@@ -68,7 +68,7 @@ extern char str_Startmenu_A_Stadtwahl_esc[26];
 extern int d2_HistoryMessageBoxForm;
 extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
-#define HISTORY_SCROLL_MODE_VALUE (*(int*)0x7728d4)
+#define HISTORY_SCROLL_MODE_VALUE (*(int*) 0x7728d4)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS 0x14abf04
 #define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
@@ -96,18 +96,19 @@ int d2_RunChooseHistoryDialog(void)
 #else
 	char buf[8];
 #endif
-	int retry;
-	int again;
 	int obj;
 	int dlg;
-	int r;
 	int firstOption;
 	int lastOption;
 	int v12;
 	int v13;
-	int v2;
 	int v4;
 	int mode;
+	int r;
+	int intro;
+	int retry;
+	int again;
+	int v2;
 #if !defined(REBREW_GOLD)
 	unsigned int* p;
 #endif
@@ -195,9 +196,9 @@ int d2_RunChooseHistoryDialog(void)
 					retry = 1;
 				}
 				else {
-					v4 = d2_RunChooseCharacterIntroDialog(0);
-					if (v4 == 1) {
-						d2_SuppressOverlay = v4;
+					intro = d2_RunChooseCharacterIntroDialog(0);
+					if (intro == 1) {
+						d2_SuppressOverlay = 1;
 						*(int*) HISTORY_PARENT_DIALOG_ADDRESS =
 							d2_OpenMessageBox(*(int*) HISTORY_PARENT_TEXT_ADDRESS, 0);
 						if (d2_RunParentProfessionSelection(0)) {
@@ -210,33 +211,28 @@ int d2_RunChooseHistoryDialog(void)
 							v2 = 1;
 						}
 					}
-					else {
-						if (v4 != 0) {
-							if (v4 == -1) {
-								again = 0;
-								v2 = 1;
-							}
-						}
-						else {
-							if (d2_ShowChooseProfessionDialog(0xc6)) {
+					else if (intro == 0) {
+						if (d2_ShowChooseProfessionDialog(0xc6)) {
 #if defined(REBREW_GOLD)
-								statRecord = gm_GetStatRecord(*(unsigned char*) HISTORY_PROFESSION_ADDRESS);
-								*(int*) HISTORY_STATS_ADDRESS = *(int*) &statRecord;
-								*(char*) (HISTORY_STATS_ADDRESS + 4) = statRecord.w[2];
+							statRecord = gm_GetStatRecord(*(unsigned char*) HISTORY_PROFESSION_ADDRESS);
+							*(int*) HISTORY_STATS_ADDRESS = *(int*) &statRecord;
+							*(char*) (HISTORY_STATS_ADDRESS + 4) = statRecord.w[2];
 #else
-								r = *(unsigned char*) HISTORY_PROFESSION_ADDRESS;
-								p = gm_GetStatRecord(buf, r);
-								*(int*) HISTORY_STATS_ADDRESS = *p;
-								*(char*) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short*) &p[1];
+							r = *(unsigned char*) HISTORY_PROFESSION_ADDRESS;
+							p = gm_GetStatRecord(buf, r);
+							*(int*) HISTORY_STATS_ADDRESS = *p;
+							*(char*) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short*) &p[1];
 #endif
-								d2_PlayerHeadIcon =
-									gm_FindHeadIconIndex((const char*) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
-								goto label_53df85;
-							}
-							d3_SelectSceneContext(0, 0);
-							again = 0;
-							retry = 1;
+							d2_PlayerHeadIcon = gm_FindHeadIconIndex((const char*) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
+							goto label_53df85;
 						}
+						d3_SelectSceneContext(0, 0);
+						again = 0;
+						retry = 1;
+					}
+					else if (intro == -1) {
+						again = 0;
+						v2 = 1;
 					}
 				}
 			}

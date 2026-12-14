@@ -22,8 +22,7 @@ extern int d3_MegaCamera;
 extern float flt_0_0;
 
 int d3_SelectDebugLightAxis(int a);
-int d3_StepObjectBasisTransform(int self, float* dir, float* view, int pos,
-	float* outA, float* outB);
+int d3_StepObjectBasisTransform(int self, float* dir, float* view, int pos, float* outA, float* outB);
 void d3_SetNodePosition(int h, float* p);
 void d3_SetObjectRotation(int h, float* p);
 void UpdateSceneLighting(int a);
@@ -76,8 +75,8 @@ int d3_HandleDebugObjectInput(void)
 	handle = d3_SelectDebugLightAxis(d3_DebugLightAxisMode);
 	my = io_ActiveCursorY;
 	mx = io_ActiveCursorX;
-	ht = d3_ScreenHeight;
 	w = d3_ScreenWidth;
+	ht = d3_ScreenHeight;
 	p28[0] = 0.0f;
 	p28[1] = 0.0f;
 	p28[2] = 0.0f;
@@ -94,8 +93,9 @@ int d3_HandleDebugObjectInput(void)
 			d3_DebugObjLeftDragActive = 1;
 			d3_DebugObjLastMouseY = my;
 		}
-		else if (*(int*) (h + 0x218) != 0 && h != d3_TopViewCamera && h != d3_FrontViewCamera &&
-				 h != d3_SideViewCamera) {
+		else if (
+			*(int*) (h + 0x218) != 0 && h != d3_TopViewCamera && h != d3_FrontViewCamera && h != d3_SideViewCamera
+		) {
 			if (d3_DebugMouseAxisXEnabled != 0) {
 				h = d3_DebugObjLastMouseX;
 				changed = 1;
@@ -161,33 +161,19 @@ check:
 		goto out;
 	}
 transform:
-	if (h != d3_MegaCamera) {
-		goto nonmega;
-	}
-	if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
-		p28[1] = f14;
-		p28[0] = f10;
+	if (h == d3_MegaCamera) {
+		if (io_ShiftKeyDown == 0 && g_14cf71d == 0) {
+			p28[1] = f14;
+			p28[0] = f10;
+			goto both;
+		}
+		p28[2] = f14;
+		if (io_ShiftKeyDown != 0 || g_14cf71d != 0) {
+			p34[2] = f04;
+			goto call;
+		}
 		goto both;
 	}
-	p28[2] = f14;
-	if (io_ShiftKeyDown != 0 || g_14cf71d != 0) {
-		p34[2] = f04;
-		goto call;
-	}
-	goto both;
-call:
-	ok = d3_StepObjectBasisTransform(h, p34, p28, handle, p44, a18);
-	dirty = (ok & 1);
-	changed = (ok >> 1);
-	if (dirty != 0) {
-		d3_SetNodePosition(d3_DebugSelectedNode, p44);
-	}
-	if (changed != 0 && d3_DebugSelectedNode != d3_TopViewCamera && d3_DebugSelectedNode != d3_FrontViewCamera &&
-		d3_DebugSelectedNode != d3_SideViewCamera) {
-		d3_SetObjectRotation(d3_DebugSelectedNode, a18);
-	}
-	goto out;
-nonmega:
 	if ((d3_DebugMouseAxisXEnabled, io_ShiftKeyDown != 0)) {
 		p28[1] = f14;
 		p34[2] = f04;
@@ -203,6 +189,18 @@ both:
 	p34[0] = r;
 	p34[1] = f04;
 	goto call;
+call:
+	ok = d3_StepObjectBasisTransform(h, p34, p28, handle, p44, a18);
+	dirty = (ok & 1);
+	changed = (ok >> 1);
+	if (dirty != 0) {
+		d3_SetNodePosition(d3_DebugSelectedNode, p44);
+	}
+	if (changed != 0 && d3_DebugSelectedNode != d3_TopViewCamera && d3_DebugSelectedNode != d3_FrontViewCamera &&
+		d3_DebugSelectedNode != d3_SideViewCamera) {
+		d3_SetObjectRotation(d3_DebugSelectedNode, a18);
+	}
+	goto out;
 out:
 	if (d3_DebugObjLeftDragActive != 0 && io_LeftButtonClicked != 0) {
 		d3_DebugObjLeftDragActive = 0;

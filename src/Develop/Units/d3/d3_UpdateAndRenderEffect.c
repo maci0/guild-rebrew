@@ -6,7 +6,7 @@ extern int d3_RenderVertexBufferCursor;
 extern unsigned int d3_RenderVertexFvf;
 extern unsigned int d3_RenderVertexStride;
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-extern volatile unsigned int gm_GameTicks; void d3_FreeMeshObject(void*);
+void d3_FreeMeshObject(void*);
 int d3_FindTextureVariant(int, char);
 void d3_ComposeObserverMatrix(char*, char*, int, float*);
 
@@ -35,17 +35,19 @@ void d3_UpdateAndRenderEffect(void* arg)
 	float matrix[16];
 
 	int emitted;
+	int rem;
+	int cur;
 
 	obj = arg;
+	n = 0;
 	if (*(void**) (obj + 0x310) == 0 ||
-		((char (*)(void*, unsigned int)) * (void**) (obj + 0x310))(obj, gm_GameTicks) == 0) {
+		((char (*)(void*, unsigned int)) * (void**) (obj + 0x310))(obj, (unsigned int) gm_GameTicks) == 0) {
 		d3_FreeMeshObject(obj);
 		return;
 	}
 	d3_FrameFaceCount += *(int*) (obj + 0xd8) * 2;
 	d3_FrameVertexCount += *(int*) (obj + 0xd8) * 4;
 	cnt = 0;
-	n = 0;
 	i = 0;
 	if (*(int*) (obj + 0xd8) > 0) {
 		p = *(int*) (obj + 0x28);
@@ -89,18 +91,21 @@ void d3_UpdateAndRenderEffect(void* arg)
 					color,
 					1
 				);
-				if (cnt - k > d3_RenderVertexBufferCapacity - d3_RenderVertexBufferCursor) {
+				rem = cnt - k;
+				cur = d3_RenderVertexBufferCursor;
+				if (rem > d3_RenderVertexBufferCapacity - cur) {
+					cur = 0;
 					d3_RenderVertexBufferCursor = 0;
 				}
 
 				emitted = 0;
 				if (((unsigned char) d3_RenderVertexFvf & 0x20) != 0) {
 					int vert;
-					v = (-(d3_RenderVertexBufferCursor != 0) & 0xfffff000) + 0x2000;
+					v = (-(cur != 0) & 0xfffff000) + 0x2000;
 					(*(int(__stdcall**)(int, int, int, int*, int))(*(int*) tp_d3_RenderVertexBuffer + 0x2c))(
 						(int) tp_d3_RenderVertexBuffer,
-						d3_RenderVertexStride* d3_RenderVertexBufferCursor,
-						(cnt - k) * d3_RenderVertexStride,
+						d3_RenderVertexStride* cur,
+						rem* d3_RenderVertexStride,
 						&vert,
 						v
 					);
@@ -136,11 +141,11 @@ void d3_UpdateAndRenderEffect(void* arg)
 					int vert;
 					float sum;
 					sum = 0.0f;
-					v = (-(d3_RenderVertexBufferCursor != 0) & 0xfffff000) + 0x2000;
+					v = (-(cur != 0) & 0xfffff000) + 0x2000;
 					(*(int(__stdcall**)(int, int, int, int*, int))(*(int*) tp_d3_RenderVertexBuffer + 0x2c))(
 						(int) tp_d3_RenderVertexBuffer,
-						d3_RenderVertexStride* d3_RenderVertexBufferCursor,
-						(cnt - k) * d3_RenderVertexStride,
+						d3_RenderVertexStride* cur,
+						rem* d3_RenderVertexStride,
 						&vert,
 						v
 					);

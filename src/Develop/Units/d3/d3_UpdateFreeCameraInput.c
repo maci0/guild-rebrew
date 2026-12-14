@@ -55,7 +55,7 @@ int d3_UpdateFreeCameraInput(void)
 	double scale0;
 	double scale1;
 	float motion[3];
-	char v7[12];
+	char v7[16];
 	float rotate[3];
 	char v8[16];
 
@@ -136,13 +136,9 @@ int d3_UpdateFreeCameraInput(void)
 		v21 = (float) ((double) dx / (double) (unsigned int) d3_ScreenWidth);
 		v19 = (float) dy / (float) d3_ScreenHeight;
 		scale0 = (double) (unsigned int) d3_ScreenWidth / ((fabs((double) dx) + dbl_1_0_alt) * flt_30_0);
-		if (flt_3_0 < scale0) {
-			scale0 = flt_3_0;
-		}
+		scale0 = flt_3_0 < scale0 ? flt_3_0 : scale0;
 		scale1 = ((fabs((double) dy) + dbl_1_0_alt) * flt_30_0 / (float) d3_ScreenHeight);
-		if (flt_3_0 < scale1) {
-			scale1 = flt_3_0;
-		}
+		scale1 = flt_3_0 < scale1 ? flt_3_0 : scale1;
 		v21 = v21 * (float) scale0 * 256.0f;
 		v19 = v19 * (float) scale1 * -256.0f;
 	}
@@ -152,11 +148,11 @@ int d3_UpdateFreeCameraInput(void)
 		io_SetMouseCursorPos(io_ActiveCursorX, io_ActiveCursorY);
 	}
 	if (io_MouseWheelDown != 0) {
-		rotate[2] += flt_100_0;
+		rotate[2] = flt_100_0 + rotate[2];
 		v14 = 1;
 	}
 	else if (io_MouseWheelUp != 0) {
-		rotate[2] -= flt_100_0;
+		rotate[2] = rotate[2] - flt_100_0;
 		v14 = 1;
 	}
 	if (g_14cf70f != 0) {

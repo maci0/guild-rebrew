@@ -75,23 +75,23 @@ short gm_CreateCharacterEntity(
 	char* p;
 	float weight;
 
-	p = (char*) CHARACTER_ENTITIES;
+	p = (char*) 0x770b80;
 	idx = 0;
-	for (; (int) p < (int) ((char*) CHARACTER_ENTITIES + 0x65400); p += 0x21c, idx++) {
+	for (; (int) p < (int) 0x7d5f80; p += 0x21c, idx++) {
 		if (W(p, 0) == 0xffff) {
 			break;
 		}
 	}
 	if (idx == 0x300) {
-		p = (char*) CHARACTER_TYPE_BYTES;
+		p = (char*) 0x770b82;
 		idx = 0;
-		for (; (int) p < (int) ((char*) CHARACTER_TYPE_BYTES + 0x65400); p += 0x21c, idx++) {
+		for (; (int) p < (int) 0x7d5f82; p += 0x21c, idx++) {
 			if (B(p, 0) == 0xf) {
 				break;
 			}
 		}
 	}
-	if (B((char*) CHARACTER_ENTITIES + idx * 0x21c, 2) == 0xf) {
+	if (B((char*) 0x770b82 + idx * 0x21c, 0) == 0xf) {
 		(CHARACTER_ACTIVE_COUNT)--;
 	}
 	if (idx == 0x300) {
@@ -139,8 +139,8 @@ short gm_CreateCharacterEntity(
 		ent = gm_PickUnusedPresetCharacter();
 		B(slot, 2) = 3;
 		if (ent != 0) {
-			D(slot, 0x54) = 0x59a;
 			rnd = gm_RandomMod(8) & 0xffff;
+			D(slot, 0x54) = 0x59a;
 			D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->f_0;
 			B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->f_d4;
 			B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->f_d5;
@@ -172,12 +172,14 @@ short gm_CreateCharacterEntity(
 			if ((float) W(slot, 0xa) > F(slot, 0x20)) {
 				float acc;
 				float decay;
+				float term;
 
 				decay = F(slot, 0x1c);
 				acc = F(slot, 0x14);
 				n = (int) ((float) W(slot, 0xa) - F(slot, 0x20));
 				for (; n > 0; n--) {
-					decay = decay - acc + acc / decay;
+					term = acc / decay;
+					decay = decay - acc + term;
 				}
 				if (!(decay > 1.0f)) {
 					decay = 1.0f;
@@ -339,14 +341,14 @@ short gm_CreateCharacterEntity(
 				for (id = 0x59a; id < 0x5a2; id++) {
 					char* q;
 
-					q = (char*) CHARACTER_ICON_FIELDS;
-					while (q < (char*) CHARACTER_ICON_FIELDS_END) {
+					q = (char*) 0x770bd4;
+					while (q < (char*) 0x7d5fd4) {
 						if (D(q, 0) == id) {
 							break;
 						}
 						q += 0x21c;
 					}
-					if (q >= (char*) CHARACTER_ICON_FIELDS_END) {
+					if (q >= (char*) 0x7d5fd4) {
 						D(slot, 0x54) = id;
 						break;
 					}
@@ -396,9 +398,11 @@ short gm_CreateCharacterEntity(
 		}
 		for (n = 0; n < 0xe; n++) {
 			double r;
+			double inv;
 
 			r = gm_RandomFloat01();
-			F(slot, 0x88 + n * 0xc) = ((1.0 - r) * F(father, 0x88 + n * 0xc) + r * F(mother, 0x88 + n * 0xc));
+			inv = 1.0 - r;
+			F(slot, 0x88 + n * 0xc) = (inv * F(father, 0x88 + n * 0xc) + r * F(mother, 0x88 + n * 0xc));
 			F(slot, 0x88 + n * 0xc + 8) = ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
 			F(slot, 0x88 + n * 0xc + 4) = ((double) F(slot, 0x88 + n * 0xc) * 0.001);
 		}

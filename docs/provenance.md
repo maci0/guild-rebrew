@@ -40100,3 +40100,9 @@ The maintainer requested a changed-line gate. Use the staged hunk ranges for cla
 Rebrew rechecked the affected native type layouts after rebasing onto `39b13185b`. Strict lint passed on all five targets.
 
 Compared the terrain mesh inline assembly before and after upstream formatting. The instruction tokens are unchanged, so Rebrew refreshed the existing native evidence. Strict lint passed across all targets.
+
+## 2026-12-15 Fleet 100f
+
+Apply the source changes from `140ff9f77` as an ordinary commit. The staged Clang gate identified a duplicate include, two declaration and argument type problems, and an identical branch. Keep the required allocation declaration, use the native argument types, and collapse the identical branch. The four focused comparisons preserved or improved the fleet results.
+
+- 2026-12-15. Recover the Fleet 100f resource master and debug object input candidates from `4d9e8af2e`. The fleet integration request authorizes taking measured gains with working links. Gold and GoldTL show 59 gains across 9,500 measured functions with zero regressions against the repaired main. Keep the existing animation normals implementation because the candidate with canonical types reduced similarity. Keep the existing walk-path function in all three editions. The candidate replaced the native breakpoint with a null write, and restoring the breakpoint measured lower than main. Leave the Gold frame loop on the review branch because its object introduces 40 unresolved externals in the Gold link.

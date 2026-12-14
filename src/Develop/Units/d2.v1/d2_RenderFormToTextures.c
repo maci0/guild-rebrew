@@ -1,5 +1,5 @@
-#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/client_types.h"
 
 extern D2_FORM_RECORD d2_Forms[];
 extern Win_1015f40 d2_Windows[0x60];
@@ -44,14 +44,14 @@ void d2_RenderFormToTextures(int k)
 {
 	char* base;
 	register char** pp;
-	register int ybase;
+	int ybase;
 	register char* surf;
 	int surfInt;
 	int saved;
 	int v;
 	int flags;
 	int col;
-	D2_WIN* win;
+	register D2_WIN* win;
 	int row;
 	int w;
 	int right;
@@ -60,8 +60,14 @@ void d2_RenderFormToTextures(int k)
 	int sx;
 	int sy;
 	int top, left;
+	int ctop;
+	int cright;
+	int cleft;
+	int cw;
+	char* txt;
 	int oh1;
 	int oh2;
+	volatile int tflags;
 
 	saved = d2_QueuedQuadCount;
 	base = (char*) &d2_Forms[k];
@@ -94,17 +100,12 @@ void d2_RenderFormToTextures(int k)
 				sx = (*obj).x - *(int*) (base + 0x188);
 				sy = ybase - *(int*) (base + 0x18c) + (*obj).y;
 				if ((*obj).value_004 != 0) {
-					top = (*obj).clip_top + ybase;
-					left = (*obj).clip_left;
-					v = (*obj).clip_bottom + ybase;
-					if (v >= 0x100) {
-						v = 0x100;
-					}
-					right = (*obj).clip_right;
-					if (right >= 0x100) {
-						right = 0x100;
-					}
-					d2_SetClipRect(left & ((left < 0) - 1), top & ((top <= 0) - 1), right, v);
+					ctop = (*obj).clip_bottom + ybase < 0x100 ? (*obj).clip_bottom + ybase : 0x100;
+					cright = (*obj).clip_right < 0x100 ? (*obj).clip_right : 0x100;
+					cleft = (*obj).clip_top + ybase;
+					cleft = cleft <= 0 ? 0 : cleft;
+					cw = (*obj).clip_left < 0 ? 0 : (*obj).clip_left;
+					d2_SetClipRect(cw, cleft, cright, ctop);
 					switch ((*obj).kind) {
 					case 1:
 						if ((*obj).value_03c) {
@@ -144,12 +145,18 @@ void d2_RenderFormToTextures(int k)
 						if ((*obj).font != 0) {
 							d2_SelectFont((*obj).font);
 						}
-						flags = (*obj).value_03c ? 2 : ((*obj).value_060 ? 1 : 0);
+						tflags = 0;
+						if ((*obj).value_03c) {
+							tflags = 2;
+						}
+						else if ((*obj).value_060) {
+							tflags = 1;
+						}
 						if ((*obj).value_06c) {
-							flags |= 8;
+							tflags = tflags | 8;
 						}
 						if ((*obj).value_070) {
-							flags |= 0x10;
+							tflags = tflags | 0x10;
 						}
 						d2_GetElementResourceSize(obj->value_000, &w, &h);
 						if ((*obj).value_1dc != -1) {
@@ -157,16 +164,20 @@ void d2_RenderFormToTextures(int k)
 							top = (*obj).width;
 						}
 						else {
-							top = w * 3 + (*obj).width;
-							sx = w - *(int*) (base + 0x188) + (*obj).x + 6;
+							sx = w - *(int*) (base + 0x188);
+							sx = sx + (*obj).x + 6;
+							top = w + w * 2 + (*obj).width;
 						}
 						if ((*obj).value_1e0 != -1) {
-							sy = ybase - *(int*) (base + 0x18c) + (*obj).value_1e0;
+							sy = ybase - *(int*) (base + 0x18c);
+							sy = sy + (*obj).value_1e0;
 						}
 						else {
-							sy = ybase - *(int*) (base + 0x18c) + (*obj).y - 1;
+							sy = ybase - *(int*) (base + 0x18c);
+							sy = sy + (*obj).y - 1;
 						}
-						d2_DrawWordWrappedText(sx, sy, top, (*obj).height, surf, ((char*) obj) + 0x8c, flags);
+						txt = ((char*) obj) + 0x8c;
+						d2_DrawWordWrappedText(sx, sy, top, (*obj).height, surf, txt, tflags);
 						break;
 					case 0x41:
 						d2_DrawField((*obj).value_088, (int) surf);
@@ -202,7 +213,9 @@ void d2_RenderFormToTextures(int k)
 						oh1 = (*obj).x;
 						oh2 = (*obj).y;
 						(*obj).x = oh1 - *(int*) (base + 0x188);
-						(*obj).y = ybase - *(int*) (base + 0x18c) + oh2;
+						v = ybase - *(int*) (base + 0x18c);
+						v = v + oh2;
+						(*obj).y = v;
 						d2_DrawValueGauge(obj->value_000, (int) surf);
 						(*obj).x = oh1;
 						(*obj).y = oh2;

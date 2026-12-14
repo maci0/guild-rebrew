@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <string.h>
 
 #if defined(REBREW_GOLD)
@@ -44,7 +45,6 @@ typedef struct {
 
 /* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
-
 
 #pragma pack(push, 1)
 typedef struct {
@@ -182,14 +182,14 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	lastc = 0;
 #endif
 	sum = 0;
+	step = MARKUP_GAP;
+	lastc = 0;
 	rem = 0;
 	hflag = 0;
 #if !defined(REBREW_GOLD)
 	back = -1;
 #endif
 	special = -1;
-	step = MARKUP_GAP;
-	lastc = 0;
 	if (newflags != 0) {
 		MARKUP_FLAGS(w) = newflags;
 	}
@@ -199,9 +199,11 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	}
 	cnt = MARKUP_COUNT;
 	kp = (int*) ((char*) MARKUP_TOKEN(0) + 0x108);
-	for (n = 0; n < cnt; n++) {
-		sum += *kp;
-		kp = (int*) ((char*) kp + 0x10c);
+	if (cnt > 0) {
+		do {
+			sum += *kp;
+			kp = (int*) ((char*) kp + 0x10c);
+		} while (--cnt != 0);
 	}
 	base = MARKUP_CHILD_BASE(MARKUP_FLAGS(w));
 	if (base < w->count) {
@@ -242,6 +244,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	}
 	for (i = 0, off = 0; i < MARKUP_COUNT; i++, off += 0x10c) {
 		rec = (D2_MARKUP_TOKEN*) ((char*) MARKUP_TOKEN(0) + off);
+		tval = off;
 		tval = MARKUP_FLAGS(w);
 		base = (((char) tval & 8) >> 3);
 		if ((char) tval & 0x20) {
@@ -297,7 +300,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 		else {
 			draw = MARKUP_DRAW_PLAIN;
 		}
-		if (flag == 0) {
+		if ((char) flag == 0) {
 			if (base < w->count) {
 				nrem = w->count - base;
 				kp = w->children + base;
@@ -388,7 +391,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 				hflag = 0;
 			}
 		}
-		if (lastc != '~' && flag == 0) {
+		if (lastc != '~' && (char) flag == 0) {
 			x += step;
 			if (rem != 0) {
 				x++;

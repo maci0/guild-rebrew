@@ -1,4 +1,5 @@
 #include "d3_object.h"
+
 #include "../m_alloc/m_alloc.h"
 #include "d3_camera.h"
 
@@ -17,7 +18,7 @@ typedef struct D3_RELEASE_SLOT {
 	int rest[30];
 } D3_RELEASE_SLOT;
 
-typedef void (* D3_MODEL_RELEASE_FN)(char*);
+typedef void (*D3_MODEL_RELEASE_FN)(char*);
 
 void d3_ChangeObjectTransparency(int, char*, D3_RELEASE_COL);
 void d3_ReleaseObjectResources(char*);
@@ -52,21 +53,22 @@ typedef struct D3_CLIP_VERTEX {
 /* ADDRESS: GOLD 0x00439c90 */
 int d3_ClipVertexList(unsigned int* a0)
 {
+	unsigned int pi;
+	unsigned int k;
+	float* pl;
+	D3_CLIP_VERTEX* tmp;
 	D3_CLIP_VERTEX** cur;
 	D3_CLIP_VERTEX** out;
 	D3_CLIP_VERTEX* v;
 	D3_CLIP_VERTEX* n;
-	D3_CLIP_VERTEX* tmp;
-	float* pl;
 	float dc;
 	volatile float dn;
 	volatile float t;
-	volatile float dx, dy, dz, dw;
+	float dx, dy, dz, dw;
 	volatile float db0, db1, db2, db3, db4;
 	volatile int inside;
 	volatile int next_inside;
-	unsigned int pi;
-	unsigned int k;
+	volatile unsigned char bc;
 
 	*(int*) 0x633454 = 0;
 	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
@@ -81,52 +83,53 @@ int d3_ClipVertexList(unsigned int* a0)
 			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + 0xfc4c60);
 			v = cur[0];
 			cur[*(int*) 0x633458] = v;
-			dc = v->z * pl[1] + v->y * pl[0];
-			dc += v->x * pl[-1];
+			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
 			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + 0xfc4c60);
 			inside = dc >= pl[2];
 			k = 0;
-			while (k < *(unsigned int*) 0x633458) {
-				{
-					v = cur[0];
-					n = cur[1];
-					dn = pl[-1] * n->x + n->z * pl[1];
-					dn += n->y * pl[0];
-					next_inside = dn >= pl[2];
-					if (inside) {
-						*out++ = v;
-						*(int*) 0x633454 = *(int*) 0x633454 + 1;
+			if (k < *(unsigned int*) 0x633458) {
+				do {
+					{
+						v = cur[0];
+						n = cur[1];
+						dn = pl[-1] * n->x + n->z * pl[1] + n->y * pl[0];
+						next_inside = dn >= pl[2];
+						if (inside) {
+							*out++ = v;
+							*(int*) 0x633454 = *(int*) 0x633454 + 1;
+						}
+						if (inside != next_inside) {
+							t = (pl[2] - dc) / (dn - dc);
+							tmp->x = (n->x - v->x) * t + v->x;
+							tmp->y = (n->y - v->y) * t + v->y;
+							tmp->z = (n->z - v->z) * t + v->z;
+							tmp->w = (n->w - v->w) * t + v->w;
+							tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
+							db0 = (float) ((int) n->b40 - (int) v->b40);
+							db1 = (float) ((int) n->b41 - (int) v->b41);
+							db2 = (float) ((int) n->b42 - (int) v->b42);
+							db3 = (float) ((int) n->b43 - (int) v->b43);
+							db4 = (float) ((int) n->b4f - (int) v->b4f);
+							bc = db0 * t + v->b40;
+							tmp->b40 = bc;
+							bc = db1 * t + v->b41;
+							tmp->b41 = bc;
+							bc = db2 * t + v->b42;
+							tmp->b42 = bc;
+							bc = db3 * t + v->b43;
+							tmp->b43 = bc;
+							bc = db4 * t + v->b4f;
+							tmp->b4f = bc;
+							*out++ = tmp;
+							tmp++;
+							*(int*) 0x633454 = *(int*) 0x633454 + 1;
+						}
+						dc = dn;
+						k++;
+						cur++;
+						inside = next_inside;
 					}
-					if (inside != next_inside) {
-						t = (pl[2] - dc) / (dn - dc);
-						dx = n->x - v->x;
-						dy = n->y - v->y;
-						dz = n->z - v->z;
-						dw = n->w - v->w;
-						tmp->x = dx * t + v->x;
-						tmp->y = dy * t + v->y;
-						tmp->z = dz * t + v->z;
-						tmp->w = dw * t + v->w;
-						tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
-						db0 = (float) ((int) n->b40 - (int) v->b40);
-						db1 = (float) ((int) n->b41 - (int) v->b41);
-						db2 = (float) ((int) n->b42 - (int) v->b42);
-						db3 = (float) ((int) n->b43 - (int) v->b43);
-						db4 = (float) ((int) n->b4f - (int) v->b4f);
-						tmp->b40 = (unsigned char) (db0 * t + v->b40);
-						tmp->b41 = (unsigned char) (db1 * t + v->b41);
-						tmp->b42 = (unsigned char) (db2 * t + v->b42);
-						tmp->b43 = (unsigned char) (db3 * t + v->b43);
-						tmp->b4f = (unsigned char) (db4 * t + v->b4f);
-						*out++ = tmp;
-						tmp++;
-						*(int*) 0x633454 = *(int*) 0x633454 + 1;
-					}
-					dc = dn;
-					k++;
-					cur++;
-					inside = next_inside;
-				}
+				} while (k < *(unsigned int*) 0x633458);
 			}
 			*(int*) 0x633458 = *(int*) 0x633454;
 			pi++;
@@ -141,23 +144,23 @@ int d3_ClipVertexList(unsigned int* a0)
 /* ADDRESS: GOLDDE 0x00432a40 */
 void d3_RemoveObjectFromList(D3_OBJECT* object)
 {
-    switch (object->art) {
-    case 3:
-        if (d3_ActiveCamera == (char*) object) {
-            d3_ActiveCamera = 0;
-        }
-    case 1:
-    case 2:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-        object->naechstes->voriges = object->voriges;
-        object->voriges->naechstes = object->naechstes;
-        break;
-    }
-    object->flags0 &= ~2;
+	switch (object->art) {
+	case 3:
+		if (d3_ActiveCamera == (char*) object) {
+			d3_ActiveCamera = 0;
+		}
+	case 1:
+	case 2:
+	case 4:
+	case 5:
+	case 6:
+	case 7:
+	case 8:
+		object->naechstes->voriges = object->voriges;
+		object->voriges->naechstes = object->naechstes;
+		break;
+	}
+	object->flags0 &= ~2;
 }
 
 #ifndef REBREW_GOLD
@@ -235,13 +238,16 @@ void d3_UnlinkObject(D3_OBJECT* object)
 		object->naechstes->voriges = object->voriges;
 		if (object->voriges != 0) {
 			object->voriges->naechstes = object->naechstes;
-		} else if (object->eltern->kinder == object) {
+		}
+		else if (object->eltern->kinder == object) {
 			object->eltern->kinder = object->naechstes;
 		}
-	} else {
+	}
+	else {
 		if (object->voriges != 0) {
 			object->voriges->naechstes = 0;
-		} else if (object->eltern->kinder == object) {
+		}
+		else if (object->eltern->kinder == object) {
 			object->eltern->kinder = 0;
 		}
 	}
@@ -275,20 +281,20 @@ void d3_ReleaseMeshSlotTextures(char*);
 /* ADDRESS: GOLDDE 0x0044c340 */
 void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 {
-    int i;
-    if (object->zusatz_flag && object->zeichendaten != 0) {
-        for (i = 0; i < 4; i++) {
-            if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
+	int i;
+	if (object->zusatz_flag && object->zeichendaten != 0) {
+		for (i = 0; i < 4; i++) {
+			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
 #ifdef REBREW_GOLD
-                d3_ReleaseResourceSlot((char*) &object->zeichendaten->zusatz[i]);
+				d3_ReleaseResourceSlot((char*) &object->zeichendaten->zusatz[i]);
 #else
-                d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
+				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
 #endif
-                object->zeichendaten->zusatz[i].objekt = 0;
-                object->zeichendaten->zusatz[i].unbekannt_a = 0;
-                object->zeichendaten->zusatz[i].unbekannt_b = 0;
-                object->zeichendaten->zusatz[i].unbekannt_c = 0;
-            }
-        }
-    }
+				object->zeichendaten->zusatz[i].objekt = 0;
+				object->zeichendaten->zusatz[i].unbekannt_a = 0;
+				object->zeichendaten->zusatz[i].unbekannt_b = 0;
+				object->zeichendaten->zusatz[i].unbekannt_c = 0;
+			}
+		}
+	}
 }

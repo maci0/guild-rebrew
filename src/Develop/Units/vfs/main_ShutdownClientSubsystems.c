@@ -1,7 +1,7 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/client_timer.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 void m_ShutdownAllocator(void);
@@ -21,17 +21,17 @@ void main_ShutdownClientSubsystems(void)
 }
 
 #if defined(REBREW_GOLD)
-#include <windows.h>
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <windows.h>
 
 /* Inferred layout from the 96-byte configuration passed at Gold531fc7..532042. */
 typedef struct MAIN_GRAPHICS_CONFIG {
-    int width, height, depth, mode, buffer_count, unknown14;
-    int swap_bytes, depth_bytes, unknown20, flags, pixel_bits, texture_format;
-    int unknown30, unknown34, unknown38, device_option, unknown40;
-    float viewport_width, viewport_height, offset_x, offset_y;
-    float near_z, far_z, scaled_width;
+	int width, height, depth, mode, buffer_count, unknown14;
+	int swap_bytes, depth_bytes, unknown20, flags, pixel_bits, texture_format;
+	int unknown30, unknown34, unknown38, device_option, unknown40;
+	float viewport_width, viewport_height, offset_x, offset_y;
+	float near_z, far_z, scaled_width;
 } MAIN_GRAPHICS_CONFIG;
 
 char dd_EnumerateDisplayModes(int, int, HWND, int);
@@ -186,6 +186,9 @@ int main_InitGraphicsAndUi(int mode)
 		main_DrainWindowMessages();
 		config.width = main_ScreenWidth;
 		config.height = main_ScreenHeight;
+		config.viewport_width = main_ScreenWidth;
+		config.viewport_height = main_ScreenHeight;
+		*(unsigned char*) 0x5fb5b5 = (*(unsigned char*) 0x5fb5b5 & 0xf9) | 1;
 		config.depth = 16;
 		config.mode = mode;
 		config.buffer_count = 1;
@@ -201,16 +204,15 @@ int main_InitGraphicsAndUi(int mode)
 		config.unknown38 = 0;
 		config.device_option = main_IniTextureDivider;
 		config.unknown40 = 32;
-		config.viewport_width = main_ScreenWidth;
-		config.viewport_height = main_ScreenHeight;
 		config.offset_x = 0.0f;
 		config.offset_y = 0.0f;
 		config.near_z = 4.0f;
 		config.far_z = 12000.0f;
-		config.scaled_width = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
-		*(unsigned char*) 0x5fb5b5 = (*(unsigned char*) 0x5fb5b5 & 0xf9) | 1;
 		d3_ModelDetailMode = 2;
-		if (!((char (*)(MAIN_GRAPHICS_CONFIG*, HWND, int)) 0x43bc20)(&config, main_GameWindow, *(int*) main_AppInstance)) {
+		config.scaled_width = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
+		if (!((
+				char (*)(MAIN_GRAPHICS_CONFIG*, HWND, int)
+			) 0x43bc20)(&config, main_GameWindow, *(int*) main_AppInstance)) {
 			goto fail;
 		}
 		d3_CreateSceneCameras();

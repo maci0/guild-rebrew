@@ -40,18 +40,28 @@ void io_UpdateMouseClickState(void)
 	other = *(int*) IO_CLICK_ADDRESS(0x6b5ca4, 0x6310d4, 0x65efc4);
 	if (pressed != 0) {
 		flag = *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8);
-		if (t - pressed > 0xf || (int) *(short*) &io_ActiveInputState < other - 3 ||
-			(int) *(short*) &io_ActiveInputState > other + 3 || (int) *(short*) &io_MouseY > flag + 3 ||
-			(int) *(short*) &io_MouseY < flag + -3) {
+		if (t - pressed > 0xf) {
+			goto click_fail;
+		}
+		if ((int) *(short*) &io_ActiveInputState < other - 3) {
+			goto click_fail;
+		}
+		if ((int) *(short*) &io_ActiveInputState > other + 3) {
+			goto click_fail;
+		}
+		if ((int) *(short*) &io_MouseY > flag + 3) {
+			goto click_fail;
+		}
+		if ((int) *(short*) &io_MouseY < flag + -3) {
+		click_fail:
 			pressed = 0;
 			armed = -1;
 			io_ActiveInputState[5] = 1;
 			*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = pressed;
 			*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = armed;
+			goto after_check;
 		}
-		else {
-			armed = *(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc);
-		}
+		armed = *(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc);
 	}
 after_check:
 	state = io_ActiveInputState[3];
@@ -67,7 +77,7 @@ after_check:
 		*(int*) IO_CLICK_ADDRESS(0x6b5ca4, 0x6310d4, 0x65efc4) = other;
 		*(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8) = (int) *(short*) &io_MouseY;
 	}
-	if ((t - armed > 0x28) && (armed != -1)) {
+	if ((armed != -1) && (t - armed > 0x28)) {
 		armed = -1;
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 		*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = -1;
@@ -77,12 +87,15 @@ after_check:
 			timedout = io_ActiveInputState[5];
 			*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 			*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = t;
-			if (timedout) {
-			msg_clear:
-				io_ActiveInputState[3] = 0;
-				*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = -1;
+			if (!timedout) {
+				goto after_state;
 			}
+		msg_clear:
+			io_ActiveInputState[3] = 0;
+			*(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc) = -1;
+		after_state:
 			io_ActiveInputState[5] = 0;
+			goto after_state2;
 		}
 		else {
 			io_ActiveInputState[7] = 1;
@@ -91,6 +104,7 @@ after_check:
 			*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 		}
 	}
+after_state2:
 	*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
 	armed = *(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc);
 	timedout = io_ActiveInputState[9];
@@ -110,8 +124,17 @@ after_check:
 				io_ActiveInputState[10] = pressed;
 			}
 			state = *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8);
-			if ((int) *(short*) &io_ActiveInputState < other - 3 || (int) *(short*) &io_ActiveInputState > other + 3 ||
-				(int) *(short*) &io_MouseY > state + 3 || (int) *(short*) &io_MouseY < state + -3) {
+			if ((int) *(short*) &io_ActiveInputState < other - 3) {
+				goto right_out;
+			}
+			if ((int) *(short*) &io_ActiveInputState > other + 3) {
+				goto right_out;
+			}
+			if ((int) *(short*) &io_MouseY > state + 3) {
+				goto right_out;
+			}
+			if ((int) *(short*) &io_MouseY < state + -3) {
+			right_out:
 				pressed = 1;
 				*(int*) IO_CLICK_ADDRESS(0x6b5c9c, 0x6310cc, 0x65efbc) = 0;
 				io_ActiveInputState[10] = pressed;
@@ -151,8 +174,17 @@ after_check:
 				io_ActiveInputState[14] = timedout;
 			}
 			armed = *(int*) IO_CLICK_ADDRESS(0x6b5ca8, 0x6310d8, 0x65efc8);
-			if ((int) *(short*) &io_ActiveInputState < other - 3 || (int) *(short*) &io_ActiveInputState > other + 3 ||
-				(int) *(short*) &io_MouseY > armed + 3 || (int) *(short*) &io_MouseY < armed + -3) {
+			if ((int) *(short*) &io_ActiveInputState < other - 3) {
+				goto middle_out;
+			}
+			if ((int) *(short*) &io_ActiveInputState > other + 3) {
+				goto middle_out;
+			}
+			if ((int) *(short*) &io_MouseY > armed + 3) {
+				goto middle_out;
+			}
+			if ((int) *(short*) &io_MouseY < armed + -3) {
+			middle_out:
 				timedout = 1;
 				*(int*) IO_CLICK_ADDRESS(0x6b5ca0, 0x6310d0, 0x65efc0) = 0;
 				io_ActiveInputState[14] = timedout;
