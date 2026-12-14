@@ -17,4 +17,4 @@ extern struct DOWNLOAD_STATE srv_DownloadState;
 #define g_download_slots srv_DownloadState.slots
 #define g_download_buffer srv_DownloadState.buffer
 
-#endif
+#endif /* DOWNLOAD_STATE_H */

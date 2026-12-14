@@ -5,4 +5,4 @@
 struct Node;
 extern struct Node* tp_VideoListHead;
 
-#endif
+#endif /* CLIENT_VIDEO_LIST_H */
