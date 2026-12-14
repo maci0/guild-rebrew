@@ -27,6 +27,7 @@ void d3_UnlockSurfaceHandle(int);
 void d2_DestroySurface(Bmp24Surf*);
 #endif
 /* ADDRESS: GOLD 0x005b21e0 */
+/* ADDRESS: GOLDTL 0x005bd820 */
 /* ADDRESS: GOLDDE 0x0059ffc0 */
 void d2_LoadCityMapImage(void)
 {
