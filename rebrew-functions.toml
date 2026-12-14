@@ -666741,26 +666741,26 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 63.565891
 
 ["GOLDTL.0x00475a00".verification]
-source_hash = "64ba85dd41bfb0edd7b811571db9686f84eaf599858406830495f1e2f462c3c9"
+source_hash = "b95673cdecac5521c895e752e1fd5d8713ec469350f38f1bd6ef83d48a55d2ec"
 reference_hash = "fc16d42dd7bddeeb042631373da26caf516687f3f87644c6fae970b86278f102"
 reference_size = "521"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+compiler_hash = "6ae1f0b5d072887027498be6a0f515604849cfed3b13ff4a217ee81e491d7bab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x475a00"
 context_hash = ""
 defines = "(none)"
-input_hash = "b71b7d4707975d9bae822a95f0556db630827a1d1b4e0dc3ef508f8f90821326"
+input_hash = "0bbe9689ec6512f5e8629e44ff9196a6241730fcaa7319fde0fa7ceadc21533d"
 aligned_pairs = 123
 target_instructions = 195
 candidate_instructions = 192
 hunks = 42
 similarity = 63.565891
-writer = "verify"
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:21+00:00"
+writer = "test"
+measured_at = "2026-12-14T09:04:49+00:00"
 
 [["GOLDTL.0x00475a00".status_history]]
 old_status = "STUB"
@@ -885325,26 +885325,26 @@ status = "RELOC"
 similarity = 97.297297
 
 ["GOLDTL.0x004cb5d0".verification]
-source_hash = "a2d99c4a79eb6f3c33d42603d36b15d2ddb03b598463ab27a717b8eb5c91bf0d"
+source_hash = "3dd52fa6fea502fe652c805ff6b89ebca83c2f218a4311748294cd36ba299589"
 reference_hash = "275ba462b0dcf12f6a871cfc6bb07bf38a1725ffa6debc20afdb7f700006df8f"
 reference_size = "117"
 headers_hash = "3296d0387db679b5b506873c4d1ffaef4ea0465d7054546120d796baf6e57a75"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "6ae1f0b5d072887027498be6a0f515604849cfed3b13ff4a217ee81e491d7bab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4cb5d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "18a32292faf5e7817fc0ad5158ec9f62c86a767dedb63280f00d4893564b8f57"
+input_hash = "d78f72b4b8625504604f010b0142a8d38c384b6f94662213b9f4bc142c81b857"
 aligned_pairs = 36
 target_instructions = 37
 candidate_instructions = 37
 hunks = 1
 similarity = 97.297297
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:26+00:00"
+writer = "test"
+measured_at = "2026-12-14T09:02:43+00:00"
 ["GOLDTL.0x004f89b0"]
 size = 231
 file = "src/Develop/DieGildeAddOn/game/gm_HandleOfficeAppealPrivilege.c"
@@ -915772,26 +915772,26 @@ status = "RELOC"
 similarity = 97.368421
 
 ["GOLDTL.0x004c7790".verification]
-source_hash = "a5bf860ca4ea89104be604d1535a5be8a14ab661ff508db726fd328b3cd718c8"
+source_hash = "80912bd7db942dda166ca7ec24983964f200fbd677689667d6f7e29d5edf9216"
 reference_hash = "55feade20fe0edeb8eb77533a1fd01076df506eb4a11e801e0af128a7d99a6bc"
 reference_size = "210"
 headers_hash = "ab431fc28b10c28432af20001c15c61ca27067f7c72c2889f25157d7daede0c7"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "6ae1f0b5d072887027498be6a0f515604849cfed3b13ff4a217ee81e491d7bab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c7790"
 context_hash = ""
 defines = "(none)"
-input_hash = "4a35f2ad49a62e3a0d2d4308b023d2d62ed3615aedccdefd3016cbc7c598abce"
+input_hash = "49d98ff153c97d751fbefee09a2903c7f004cc0f494b427f4ea446463565f217"
 aligned_pairs = 74
 target_instructions = 76
 candidate_instructions = 76
 hunks = 2
 similarity = 97.368421
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:26+00:00"
+writer = "test"
+measured_at = "2026-12-14T09:01:26+00:00"
 
 [["GOLDTL.0x004c7790".status_history]]
 old_status = "STUB"

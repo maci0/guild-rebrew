@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include <stdlib.h>
 extern int cm_LastEntityId;
-
-int rand(void);
 void srv_SeedRandom(int a0);
 int cm_ResolveSpecialEntityId(void* a0, int a1);
 int gm_StartFilteredEntitySearch(int a0, int a1, int a2);

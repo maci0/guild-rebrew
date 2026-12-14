@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int sprintf(char*, const char*, int);
+
+#include <stdio.h>
 int ch_FindCharacterByName(char*);
 int ch_QueuePlayAnimation(int, char*, int);
 

@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdio.h>
 extern char str_rb[3];
 extern char str_tmp[4];
 
@@ -26,7 +27,6 @@ typedef struct Surface {
 	int fmt;
 } Surface;
 
-void* _wfopen(const char*, const char*);
 void* m_alloc(int, int);
 void m_FreeTracked(void*);
 
