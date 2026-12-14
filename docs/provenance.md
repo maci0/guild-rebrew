@@ -39998,3 +39998,5 @@ The maintainer requested the 69-shard fleet integration. Compared fleet and main
 The updated main removed Gold's comparison definition for the door label. Bound its existing name to the registered Gold address, preserving all callers.
 
 GoldTL needed its own door label address. Refreshed the sound sample assembly receipt after checking that the declaration move left both reviewed instruction blocks unchanged.
+
+Both English clients link. GoldTL import names match the reference, and Gold retains its prior import differences. The English server remains byte-identical. Rebrew verification reported no compile errors for the English targets. Strict lint passed all five targets and 273 script tests passed. The checkpoint recorded no stored verdict falls or new findings, with seven fewer inherited failures and four unmeasured rows. Refreshed the coverage graphics. The fleet merge skipped host clang-format and clang-tidy hooks.
