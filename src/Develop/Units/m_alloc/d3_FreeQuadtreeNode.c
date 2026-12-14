@@ -1,9 +1,3 @@
-#ifdef REBREW_GOLD
-#define VA_454560 0x457c20
-#else
-#define VA_454560 0x454560
-#endif
-
 extern char d3_QuadtreeLinkPool[];
 extern char d3_QuadtreeNodePool[];
 
