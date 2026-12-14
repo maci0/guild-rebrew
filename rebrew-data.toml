@@ -4815,10 +4815,12 @@ measured_at = "2026-12-09T04:50:32+00:00"
 file = "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
-type = "void *[]"
+type = "void *[768]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-06T09:17:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:18:10+00:00"
+storage_kind = "object"
+size = 3072
 
 ["GOLD.0x01468ae0".verification]
 status = "DISPLACED"
@@ -8691,10 +8693,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
-type = "void *[]"
+type = "void *[768]"
 section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-06T09:17:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-14T12:19:23+00:00"
+storage_kind = "object"
+size = 3072
 
 ["GOLDTL.0x014d0020".verification]
 status = "DISPLACED"
@@ -32191,8 +32195,12 @@ updated_at = "2026-12-08T01:15:58+00:00"
 ["GOLDDE.0x01474f20"]
 kind = "GLOBAL"
 name = "ch_CharacterSlots"
-type = "void *[]"
+type = "void *[768]"
 section = ".data"
+storage_kind = "object"
+size = 3072
+updated_by = "data"
+updated_at = "2026-12-14T12:20:05+00:00"
 
 ["GOLDDE.0x00661334"]
 kind = "GLOBAL"
@@ -39901,7 +39909,8 @@ name = "str_SetEmitterMaxTrigger_invalid_handle"
 size = 40
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-14T12:22:58+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x00676d68"]
 type = "char[15]"
@@ -60478,7 +60487,8 @@ name = "str_SetEmitterMaxTrigger_invalid_handle"
 size = 40
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-14T12:26:24+00:00"
+storage_kind = "literal"
 
 ["GOLDDE.0x00621cd8"]
 type = "char[15]"
@@ -80038,9 +80048,9 @@ type = "int"
 name = "lb_ChatLogCount"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T12:20:56+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006f0cd8".verification]
 status = "EXACT"
@@ -84069,9 +84079,9 @@ type = "TEXT_LOG_RECORD[15]"
 name = "lb_ChatLogRecords"
 size = 1620
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T12:21:40+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00935da0".verification]
 status = "EXACT"
@@ -84086,9 +84096,9 @@ type = "int"
 name = "lb_ChatLogWriteIndex"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T12:22:17+00:00"
+storage_kind = "object"
 
 ["GOLD.0x009363f4".verification]
 status = "EXACT"
@@ -89213,7 +89223,8 @@ name = "str_gfx_bitmap"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-14T12:23:33+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067dab8"]
 type = "int"
@@ -95506,7 +95517,8 @@ name = "lb_ChatLogCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-14T12:24:29+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x00772e8c"]
 type = "int"
@@ -97597,7 +97609,8 @@ name = "lb_ChatLogRecords"
 size = 1620
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-14T12:25:01+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x009ba9f4"]
 type = "int"
@@ -97605,7 +97618,8 @@ name = "lb_ChatLogWriteIndex"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-14T12:25:40+00:00"
+storage_kind = "object"
 
 ["GOLDTL.0x009baa00"]
 type = "int"
@@ -107707,7 +107721,8 @@ name = "lb_ChatLogCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-14T12:26:54+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x0071c1ac"]
 type = "int"
@@ -109774,7 +109789,8 @@ name = "lb_ChatLogRecords"
 size = 1620
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-14T12:27:25+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x009625b4"]
 type = "int"
@@ -109782,7 +109798,8 @@ name = "lb_ChatLogWriteIndex"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-14T12:28:21+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x009625c0"]
 type = "int"
@@ -128202,3 +128219,12 @@ name = "str_gfx_tGetBMPData"
 updated_by = "data"
 updated_at = "2026-12-14T07:19:56+00:00"
 size = 16
+
+["GOLD.0x009367d8"]
+storage_kind = "object"
+type = "struct CMD_FREE_NODE[8192]"
+name = "cm_CommandQueuePool"
+size = 1253376
+file = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+updated_by = "data"
+updated_at = "2026-12-14T12:16:25+00:00"
