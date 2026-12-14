@@ -17,6 +17,7 @@ struct D3D_DEVICE_VIEW {
 };
 
 extern void* d3_Direct3DDevice8;
+extern void* d3_LineVertexBuffer;
 extern int dd_LineVertexCount;
 extern void* dd_LineVertexData;
 

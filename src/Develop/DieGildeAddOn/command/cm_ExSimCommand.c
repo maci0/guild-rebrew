@@ -1,4 +1,4 @@
-int amt_SwapOfficeOccupants(char*);
+int amt_SwapOfficeOccupants(unsigned char*);
 
 /* ADDRESS: GOLD 0x004ccbd0 */
 /* ADDRESS: GOLDTL 0x004cd750 */

@@ -11,7 +11,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 int init_EnsureObjektSceneContext(char*);
 int init_AllocateGebaeudeSceneSlot(char*);
 int gm_CheckEntityType(char*);
-char* gm_LookupEntityRecordById(int);
+int gm_LookupEntityRecordById(int);
 void d3_UpdateEntityTextureVariant(char*);
 char* ch_CreateAction(char*, int, ...);
 void d3_SelectSceneContext(int, int);
@@ -67,7 +67,7 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 		if (s != 0)
 			id = s->entity_id.s32;
 		if (k != 0) {
-			t = gm_LookupEntityRecordById(*(int*) (x + 0x10));
+			t = (char*) gm_LookupEntityRecordById(*(int*) (x + 0x10));
 			if (t != 0)
 				d3_UpdateEntityTextureVariant(t);
 		}

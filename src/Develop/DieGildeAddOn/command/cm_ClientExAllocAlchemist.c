@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include <stdlib.h>
-int ahm_ExAllocAlchemist(int *);
+unsigned int ahm_ExAllocAlchemist(int);
 
 /* ADDRESS: GOLDTL 0x004cdb10 */
 /* ADDRESS: GOLDDE 0x004bb2f0 */

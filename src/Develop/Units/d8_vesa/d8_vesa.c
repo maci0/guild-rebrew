@@ -41,8 +41,6 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern void* d3_LineVertexBuffer;
-
 /* dd_Line: queues a screen-space line as two vertices. */
 /* ADDRESS: GOLDTL 0x0041b5f0 */
 /* ADDRESS: GOLDDE 0x00419290 */
