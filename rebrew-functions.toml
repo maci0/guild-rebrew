@@ -884004,7 +884004,7 @@ source_hash = "a7d5c51f66cfa4073237fdb357dd85cf9119be7b924e1cec3f2979b62c010490"
 evidence = "native 0x424483..0x4244a5 and 0x424520..0x424542 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; count 0x108 and destination homes at 0x424479/0x424480 and 0x424516/0x42451d; same reviewed inline fill exception as fcn_00423e10 (r3-06). Batch 7 replaced raw 0x6b7d68/0x6b7d6c reads with g_6b7d68/g_6b7d6c; inline core unchanged. Reviewed 2026-12-01 after the common m_alloc(0x108, ...) call moved into each branch: no __asm line changed (git diff), and rebrew diff 0x00424420 shows the whole function equal (109 exact, 18 relocation-only instructions), including both fill cores 0x424483..0x4244a5 and 0x424520..0x424542 and their homes at 0x424479/0x424480 and 0x424516/0x42451d. The surrounding C changed. The reviewed assembly block is unchanged."
 
 [source.definitions."src/Develop/Units/m_alloc/d3_BuildTerrainTileMeshes.c".d3_BuildTerrainTileMeshes.GOLDTL]
-source_hash = "6b6ee687da7a380aab1bcc570e2dc720f850493f7e1c6053d034984322081a5b"
+source_hash = "ecd95950c04d042cf53db5d36a278e191fcb7f6b7b9cc5035e5805bf7ef551e0"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native five cores in 0x43c640 (lane09 review, re-recorded after the 2026-11-13 correctness fixes), matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
 [source.definitions."src/Develop/Units/m_alloc/d3_floor.c".fill0.GOLDTL]

@@ -40098,3 +40098,5 @@ The maintainer requested the remaining declaration repairs with all hooks enable
 The maintainer requested a changed-line gate. Use the staged hunk ranges for clang-tidy and compare unfilterable compiler errors with the same lines on HEAD. An edited branch clone and a new compiler error failed. Unrelated changes in the command and city map sources passed after their existing errors were reproduced on HEAD.
 
 Rebrew rechecked the affected native type layouts after rebasing onto `39b13185b`. Strict lint passed on all five targets.
+
+Compared the terrain mesh inline assembly before and after upstream formatting. The instruction tokens are unchanged, so Rebrew refreshed the existing native evidence. Strict lint passed across all targets.
