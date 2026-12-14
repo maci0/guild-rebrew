@@ -4,6 +4,8 @@
 #include "Develop/Units/net/net.h"
 extern int cm_PolledCommandCount;
 
+/* ADDRESS: GOLD 0x004c3fd0 */
+/* ADDRESS: GOLDTL 0x004c4940 */
 /* ADDRESS: GOLDDE 0x004b2350 */
 int cm_PollCommandQueue(void)
 {

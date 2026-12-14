@@ -11,6 +11,7 @@ extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 
+/* ADDRESS: GOLDTL 0x00410710 */
 /* ADDRESS: GOLDDE 0x0040f510 */
 int SetEmitterTriggerOnce(char** a, unsigned char* v)
 {

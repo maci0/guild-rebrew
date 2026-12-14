@@ -6,7 +6,7 @@
 /* SIZE 0x9c */
 typedef struct CM_ASSIGN_RESIDENCE_CMD {
     unsigned char pad_0[0x10]; /* +0x000 */
-    int f_10; /* +0x010 */
+    int building_id; /* +0x010 */
     int f_14; /* +0x014 */
     unsigned char pad_18[0x84]; /* +0x018 */
 } CM_ASSIGN_RESIDENCE_CMD;

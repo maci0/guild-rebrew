@@ -3,6 +3,8 @@
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_UpdateResidenceOwnerDecor(int);
 
+/* ADDRESS: GOLD 0x004cb850 */
+/* ADDRESS: GOLDTL 0x004cc3d0 */
 /* ADDRESS: GOLDDE 0x004b9bb0 */
 int cm_ExUpdateResidenceDecor(CM_UPDATE_RESIDENCE_DECOR_CMD* x, char* out)
 {

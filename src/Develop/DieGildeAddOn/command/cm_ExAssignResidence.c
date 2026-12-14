@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
 #define BUILDING_PROTOTYPE_ENTITY_CHAR
+#define BUILDING_PROTOTYPE_LP_UNSIGNED_CHAR
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 struct BUILDING_SLOT_LIMITS {
 	unsigned short cap;
@@ -27,7 +28,7 @@ int cm_ExAssignResidence(CM_ASSIGN_RESIDENCE_CMD* a1, char* out)
 	unsigned char* old;
 	ENTITY_SLOT* p;
 
-	e = gm_StartFilteredEntitySearch(1, 1, a1->f_10);
+	e = gm_StartFilteredEntitySearch(1, 1, a1->building_id);
 	if (e == 0)
 		return 1;
 	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(a1->f_14);
