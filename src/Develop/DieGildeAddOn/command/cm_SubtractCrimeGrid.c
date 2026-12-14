@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
-
 /* SIZE 0x24 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {

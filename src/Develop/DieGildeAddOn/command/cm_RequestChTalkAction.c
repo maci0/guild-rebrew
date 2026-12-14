@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include <string.h>
 
-
 /* ADDRESS: GOLDDE 0x004b3f40 */
 int cm_RequestChTalkAction(char* actorName, int destX, int destY, char* targetName)
 {

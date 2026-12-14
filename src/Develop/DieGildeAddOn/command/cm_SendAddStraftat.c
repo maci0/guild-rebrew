@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-
 #include <string.h>
 #include <stdlib.h>
 
@@ -13,7 +11,6 @@
 extern int g_sequence_counter;
 #define cm_LastCrimeId g_sequence_counter
 #endif
-
 
 /* ADDRESS: GOLD 0x004c4e40 */
 /* ADDRESS: GOLDTL 0x004c5820 */

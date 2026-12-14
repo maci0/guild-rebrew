@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 
 #include "Develop/client_types.h"

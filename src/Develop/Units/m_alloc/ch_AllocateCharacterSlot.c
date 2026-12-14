@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_ch_Create_Character[];
 
-
-
 #include <string.h>
 
 int m_alloc(int, char*);

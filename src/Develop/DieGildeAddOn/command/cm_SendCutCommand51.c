@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
-
 #include <string.h>
 
 int cm_EnqueueClientPacket(void*);

@@ -26,7 +26,6 @@ void init_SpawnBuildingCharacter(int, int, int, int, int);
 char* gm_AllocObjekt(int, int, int);
 void ch_UpdateHeldObjectAttachment(struct ALLOC_CHAR_RECORD*);
 
-
 /* ADDRESS: GOLD 0x004cba10 */
 /* ADDRESS: GOLDTL 0x004cc590 */
 /* ADDRESS: GOLDDE 0x004b9d70 */
