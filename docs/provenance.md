@@ -40018,3 +40018,5 @@ Recovered the superseded pin branch's benchmark record. On isolated copies of fl
 ## 2026-12-14 Final fleet recovery
 
 The maintainer requested review before deleting the remaining fleet refs and trial worktrees. Compared the remaining patches and local edits against main. The [review ledger](fleet-cleanup-2026-12-14.md) records the decision for each path. Retained measured improvements and used registered native addresses for five comparison symbols that lacked a linked provider. The Gold frame loop remains excluded because it requires 42 missing call and data providers. Skipped host clang-format and clang-tidy hooks for the reconstructed source batch.
+
+Wave 42 arrived during review. Kept its symbol names and render-device error text. For Gold's height raster, the fleet's assignment order measured 39.24% similarity, compared with 37.93% for Wave 42 and 33.14% for the combined order. Kept the stronger order with the established raster names.

@@ -83,27 +83,38 @@ void d2_FreeWindowSlot(int);
 #define d2_ViewportWidth (*(short*) 0xfb9072)
 #define g_14b5e50 (*(int*) 0x144acf0)
 #define g_14b5e54 (*(int*) 0x144acf4)
+extern char str_sp_STADTTURM[];
+extern char str_dollar_C[];
+#define CITY_HIGHLIGHT_MODEL ((int) str_sp_STADTTURM)
+#define CITY_CLEAR_TEXT ((int) str_dollar_C)
 #define CITY_ACCEPT_ACTION 0
-#define CITY_HIGHLIGHT_MODEL 0x625174
 #define CITY_HIGHLIGHT_ANIMATION 0x625154
 #define CITY_LEAVE_SCRIPT 0x625110
 #define CITY_MAIN_FORM 0x624efc
 #define CITY_INFO_FORM 0x625248
 #define CITY_OBJECT_PREFIX 0x625240
-#define CITY_CLEAR_TEXT 0x602548
 #define CITY_INFO_KEY_FORMAT 0x625224
 #define CITY_ANIMATION_SLOT 0x625210
 #else
+extern char str_sp_STADTTURM[];
+extern char str_dollar_C[];
+extern char str_sonstiges_wimpel_STADTTURM_baf[];
+extern char str_Startmenu_A_Stadtwahl_esc[];
+extern char str_Menu_CHOOSECITY_HEADER[];
+extern char str_Menu_CHOOSECITY[];
+extern char str_stadt[];
+extern char str_STADTAUSWAHL_s_BESCHR_0[];
+extern char str_wimpel_STADTTURM[];
 #define CITY_ACCEPT_ACTION 2
-#define CITY_HIGHLIGHT_MODEL 0x6a40a0
-#define CITY_HIGHLIGHT_ANIMATION 0x6a4080
-#define CITY_LEAVE_SCRIPT 0x6a4024
-#define CITY_MAIN_FORM 0x6a3dd4
-#define CITY_INFO_FORM 0x6a4194
-#define CITY_OBJECT_PREFIX 0x6a418c
-#define CITY_CLEAR_TEXT 0x6811b0
-#define CITY_INFO_KEY_FORMAT 0x6a4170
-#define CITY_ANIMATION_SLOT 0x6a415c
+#define CITY_HIGHLIGHT_MODEL ((int) str_sp_STADTTURM)
+#define CITY_HIGHLIGHT_ANIMATION ((int) str_sonstiges_wimpel_STADTTURM_baf)
+#define CITY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
+#define CITY_MAIN_FORM ((int) str_Menu_CHOOSECITY_HEADER)
+#define CITY_INFO_FORM ((int) str_Menu_CHOOSECITY)
+#define CITY_OBJECT_PREFIX ((int) str_stadt)
+#define CITY_CLEAR_TEXT ((int) str_dollar_C)
+#define CITY_INFO_KEY_FORMAT ((int) str_STADTAUSWAHL_s_BESCHR_0)
+#define CITY_ANIMATION_SLOT ((int) str_wimpel_STADTTURM)
 #endif
 /* ADDRESS: GOLDTL 0x0053ed60 */
 /* ADDRESS: GOLDDE 0x00525880 */

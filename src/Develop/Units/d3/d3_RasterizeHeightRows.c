@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 
-#define LEFT_X (*(int*)0xfc5334)
+#define D3_RASTER_LEFT_X (*(int*)0xfc5334)
 #define RIGHT_X (*(int*)0xfc533c)
-#define LEFT_HEIGHT (*(int*)0xfc2de8)
+#define D3_RASTER_LEFT_Z (*(int*)0xfc2de8)
 #define HEIGHT_STEP (*(int*)0xfe73b8)
 #define ROW_WIDTH (*(int*)0xfe73a0)
 #define GRID (*(char**)0xfb9270)
@@ -58,7 +58,7 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	goto L_60;
 L_5d:
 L_60:
-	difference = LEFT_X;
+	difference = D3_RASTER_LEFT_X;
 	left = ADD32(difference, 0xffff) >> 16;
 	width = ADD32(RIGHT_X, 0xffff) >> 16;
 	width -= left;
@@ -78,7 +78,7 @@ L_60:
 	destination = HEIGHTS + left;
 	step = (unsigned int) HEIGHT_STEP;
 	k = ROW_WIDTH;
-	height = (unsigned int) LEFT_HEIGHT + (unsigned int) difference;
+	height = (unsigned int) D3_RASTER_LEFT_Z + (unsigned int) difference;
 	height = (height >> 16) | (height << 16);
 	step = (step >> 16) | (step << 16);
 	do {
@@ -127,8 +127,8 @@ L_1f9:
 	d3_FillVertexRecordValues(value, ROW_WIDTH, (int*) (GRID + left * 0x1c));
 L_21c:
 	RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-	LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
-	LEFT_HEIGHT = ADD32(LEFT_HEIGHT, *(int*) 0xfc2dd0);
+	D3_RASTER_LEFT_X = ADD32(D3_RASTER_LEFT_X, *(int*) 0xfc2de4);
+	D3_RASTER_LEFT_Z = ADD32(D3_RASTER_LEFT_Z, *(int*) 0xfc2dd0);
 	HEIGHTS += stride;
 	GRID += *(&gridStep);
 	row++;

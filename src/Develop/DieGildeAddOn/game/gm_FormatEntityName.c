@@ -207,11 +207,11 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 				sprintf(outBuf, "%ss", p + 0x30);
 			}
 		}
-		else if (p[0x40]) {
-			sprintf(outBuf, "%s %s", p + 0x30, p + 0x40);
+		else if (!p[0x40]) {
+			sprintf(outBuf, "%s", p + 0x30);
 		}
 		else {
-			sprintf(outBuf, "%s", p + 0x30);
+			sprintf(outBuf, "%s %s", p + 0x30, p + 0x40);
 		}
 		break;
 	case 8:

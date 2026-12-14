@@ -47,9 +47,9 @@ char* gm_SelectAvailableResidence(int unused, int nearEntity)
 					p1[1] = p1[1] - p2[1];
 					d = sqrt(p1[0] * p1[0] + p1[1] * p1[1] + p1[2] * p1[2]);
 					if (d < bestd) {
-						selected.word[1] = currentExtra;
-						best = e;
 						best_n = n;
+						best = e;
+						selected.word[1] = currentExtra;
 						bestd = d;
 					}
 				}
