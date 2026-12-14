@@ -2,6 +2,10 @@
 #define DD_VESA_H
 
 #ifndef REBREW_SERVER
+extern void* dd_DD;
+extern unsigned char dd_HasMode800x600;
+extern unsigned char dd_HasMode1024x768;
+extern unsigned char dd_HasMode1152x864;
 void dd_BeginLines(void);
 void dd_BuildGlyphIndexTable(unsigned char* table);
 void* dd_LockPrimarySurface(void* surface);

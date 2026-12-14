@@ -1,6 +1,5 @@
-#include "Develop/DieGildeAddOn/game/ch_motion.h"
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDTL 0x00410160 */
 /* ADDRESS: GOLDDE 0x0040ef60 */

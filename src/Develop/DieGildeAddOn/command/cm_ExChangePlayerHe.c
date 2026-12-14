@@ -18,7 +18,7 @@ int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 		ReportClientMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
 	}
 	if (e->entity_index.u16 != 0xffff) {
-		((void (*)(int, int, int, int)) he_AssignActionSlot)(e->home_building.s32, x->f_14, e->entity_index.u16, 0);
+		he_AssignActionSlot((struct BUILDING_RECORD*) e->home_building.s32, (char*) x->f_14, e->entity_index.u16, 0);
 	}
 	if (out != 0) {
 		out[0] = 1;

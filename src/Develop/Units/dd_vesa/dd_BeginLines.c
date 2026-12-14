@@ -4,9 +4,7 @@ struct DD_LINE_VB {
 	int(__stdcall** vt)(DD_LINE_VB*, int, int, void*, int);
 };
 
-extern int dd_LineVertexCount;
-extern void* d3_LineVertexBuffer;
-extern void* dd_LineVertexData;
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDTL 0x0041b5b0 */

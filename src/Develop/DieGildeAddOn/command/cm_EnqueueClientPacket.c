@@ -6,6 +6,7 @@
 #include "Develop/Units/net/net.h"
 #else
 extern int cm_LastSyncCount;
+extern int nt_ClientSocket;
 extern int nt_ConnectionClosed;
 extern unsigned char* nt_SendBuffer;
 #endif

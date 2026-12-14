@@ -9,10 +9,6 @@
 
 char dd_SelectDirectDrawDriver(int, int, HWND, int);
 
-extern void* dd_DD;
-extern unsigned char dd_HasMode800x600;
-extern unsigned char dd_HasMode1024x768;
-extern unsigned char dd_HasMode1152x864;
 extern char str_D_develop_Units_dd_vesa_Dd_vesa_c[];
 extern char str_dd_DD_EnumDisplayModes_bpp[];
 extern unsigned int g_1463568;
