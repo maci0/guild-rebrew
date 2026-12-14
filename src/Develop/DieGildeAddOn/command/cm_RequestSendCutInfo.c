@@ -1,6 +1,3 @@
-
-
-
 extern volatile int gm_GameTicks;
 extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
 

@@ -20,7 +20,6 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 #endif
 
 
-
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -46,7 +45,6 @@ void* gm_AddObjekt(int, unsigned int, int);
 
 
 extern int rand(void);
-
 
 
 char* strncpy(char*, const char*, unsigned int);
@@ -77,10 +75,8 @@ int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
 
-
 extern int gm_QueryEntitySum(int, unsigned char);
 extern void LogMessageInternal(char*, unsigned int, char*, int);
-
 
 
 extern int gm_eval_SlotVoll(char*, int, int);
@@ -90,7 +86,6 @@ extern int gm_eval_SlotVoll(char*, int, int);
 #pragma clang diagnostic ignored "-Wpointer-to-int-cast"
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
-
 
 
 int amt_ValidateCommand(char*);
@@ -114,11 +109,9 @@ int amt_ValidateCommand(char*);
 #endif
 
 
-
 int printf(const char*, ...);
 
 int gm_ChangePlayerIdentityImpl(int, int);
-
 
 
 #ifdef __clang__
@@ -1329,7 +1322,6 @@ void gm_AssignBuildingOwner(char*, uint, uint);
 #endif
 
 void plt_TableLookup(uint, ushort*);
-
 
 
 void gm_SetBuildingWorkerLimits(uchar*);
