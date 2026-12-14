@@ -1,4 +1,4 @@
-extern int main_LanguageId;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x005190d0 */
 int main_GetLanguageId(void)
 {

@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
-extern HP_PROD_ENTRY* hp_ProdEntryList;
 extern char str_hp_AddProdSetting[];
 
 char* hp_LookupProdEntry(char*);

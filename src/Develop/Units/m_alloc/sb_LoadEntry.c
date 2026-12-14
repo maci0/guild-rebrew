@@ -1,12 +1,7 @@
 #include <stdio.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char sb_LogBuffer[256];
-
-extern int sb_WaveDriver;
-extern volatile int gm_GameTicks;
-extern int sb_MaxSampleMemory;
-extern int sb_EnsureSampleMemory(int need);
+#include "Develop/Units/Msx/msx.h"
 
 typedef struct {
 	unsigned int offset;

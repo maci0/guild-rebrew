@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_timer.h"
-extern unsigned int tb_TimeCaps[2];
+#include "Develop/Units/m_alloc/m_alloc.h"
 __declspec(dllimport) unsigned int __stdcall timeGetDevCaps(void*, unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeBeginPeriod(unsigned int);
 __declspec(dllimport
