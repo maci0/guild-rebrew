@@ -9,14 +9,11 @@ typedef struct CM_WORKPLACE_COORDS {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include <stdlib.h>
-void srv_SeedRandom(int);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
-ENTITY_SLOT* gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 char* sim_StartEntityQueryByType(uchar*);
 char* gm_FindBuildingPrimarySlot(ushort*);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
 int* ahm_QueryEntityBuildingType(char*);
-void gm_SubObjekt(int, uint, int);
 int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
