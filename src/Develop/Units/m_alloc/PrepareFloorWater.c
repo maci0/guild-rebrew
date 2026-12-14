@@ -391,8 +391,10 @@ void PrepareFloorWater(char* e)
 			if (*(unsigned char*) (v5 + 0x1bc) != 0) {
 				v6 = (v5 + 0x1b8);
 				if (*(int*) v6 == 0) {
+					/* clang-format off */
 					*(int*) v6 = (int)
 						m_alloc(((D3_FLOOR_TL*) e)->f_4 * ((D3_FLOOR_TL*) e)->f_4 / 2 * 20, str_d3_fl_Water_strips);
+					/* clang-format on */
 				}
 				v8 = 0;
 				v11 = 0;
