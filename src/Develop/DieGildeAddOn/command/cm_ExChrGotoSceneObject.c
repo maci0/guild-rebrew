@@ -1,4 +1,5 @@
 #include <string.h>
+#include <stdio.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

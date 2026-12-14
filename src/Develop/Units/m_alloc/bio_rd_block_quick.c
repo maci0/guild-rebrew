@@ -3,6 +3,7 @@ void* m_alloc(int, void*);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 extern char str_bio_bio_rd_block_quick[23];
 
+/* ADDRESS: GOLDTL 0x004013f0 */
 int bio_rd_block_quick(void* a1, int* out)
 {
 	void* buf;
