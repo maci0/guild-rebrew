@@ -1,9 +1,10 @@
-#include <stdio.h>
-
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include <stdio.h>
+
 extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
+extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x004b32d0 */
 int cm_RequestSendCutInfo(int a1, int a2)

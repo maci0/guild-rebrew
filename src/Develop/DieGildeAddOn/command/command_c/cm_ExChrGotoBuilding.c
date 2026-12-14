@@ -21,6 +21,7 @@ typedef struct {
 	short e;
 } TLBLK18;
 
+extern char* lpObjektePROT;
 char* ch_FindCharacterByName(char*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, ...);
 int gm_CheckEntityType(char*);
