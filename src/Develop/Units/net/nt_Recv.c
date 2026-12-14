@@ -1,14 +1,10 @@
 /* Reads one network packet fragment into the receive buffer. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* nt_RecvBuffer;
-extern unsigned short nt_RecvOffset;
-extern unsigned int nt_ReceivedBytes;
-extern int nt_LastRecvSequence;
+#include "Develop/Units/net/net.h"
 
 extern int(__stdcall* imp_recv)(unsigned int s, char* buf, int len, int flags);
 extern int(__stdcall* imp_WSAGetLastError)(void);
-extern int cm_LastSyncCount;
 extern char str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe[70];
 extern char str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn[64];
 extern char str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn[100];

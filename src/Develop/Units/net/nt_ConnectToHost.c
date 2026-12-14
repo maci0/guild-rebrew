@@ -3,15 +3,6 @@
 #include <winsock.h>
 #include <stdio.h>
 
-extern int nt_WsaInitialized;
-extern int nt_ClientSocket;
-extern char* nt_RecvBuffer;
-extern unsigned char* nt_SendBuffer;
-extern unsigned short nt_RecvOffset;
-extern unsigned short nt_SendOffset;
-extern int nt_ConnectionClosed;
-
-
 /*
  * This aggregate pins the stack layout observed in the disassembly.
  * Base is at [esp+0x10] (above the four saved registers).

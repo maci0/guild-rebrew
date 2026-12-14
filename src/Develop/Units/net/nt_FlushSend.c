@@ -4,12 +4,7 @@ __declspec(dllimport) int __stdcall send(int s, const char* buf, int len, int fl
 __declspec(dllimport) int __stdcall WSAGetLastError(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char* nt_SendBuffer;
-extern unsigned short nt_SendOffset;
-extern unsigned int nt_SentBytes;
-void nt_LogWinsockError(int err);
-void nt_CloseClientConnection(void);
-void nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag);
+#include "Develop/Units/net/net.h"
 
 /* ADDRESS: GOLDDE 0x0041e160 */
 int nt_FlushSend(void)

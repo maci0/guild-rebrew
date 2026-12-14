@@ -23,7 +23,6 @@ extern char str_FTInitChapter4Step2[];
 extern char str_CHAPTER_4_INTRO[];
 extern char str_FTInitChapter4Step4[];
 extern char str_FTInitChapter4Intro[];
-extern int d2_TutorialSampleBanks[6];
 
 int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int*);
