@@ -17,7 +17,6 @@ typedef struct {
 extern int d2_HoveredControlId;
 extern int d2_MouseChildIndex;
 extern int d2_HitWindowResult;
-extern int io_MessageBoxClickPending;
 extern char* d2_MouseSoundBank;
 extern int d2_MousePreviousButton;
 extern int d2_MousePressedChildId;
@@ -25,7 +24,6 @@ extern int tp_d2_HoveredControl;
 extern int d2_MousePressedRectId;
 extern int d2_MouseHoveredRectId;
 extern int d2_ActiveFormId;
-extern int d2_FontHeight;
 void d2_NoOp541cb0(int);
 int d2_UpdateSelectedControl(void);
 SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int vol, int a, int b);

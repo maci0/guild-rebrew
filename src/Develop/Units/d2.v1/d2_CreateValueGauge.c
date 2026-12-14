@@ -8,7 +8,6 @@
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-int d2_AllocGuiElement(void);
 void* gfx_CreateSurface(int* desc, int mode);
 void d2_ClearSurface(void* surf);
 void d2_LockSurface(void* surf);

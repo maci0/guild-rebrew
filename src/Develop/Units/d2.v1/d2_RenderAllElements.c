@@ -23,20 +23,14 @@ extern int tp_d2_SelectedControl;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
-int d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index);
-int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
 int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int idx);
-int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
 int d2_GetResourceBankEntry(int obj, unsigned int idx);
 int d2_FindResourceByName(const char* name);
 int d2_SetCurrentFont(int font);
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
 int d2_RenderWrappedText();
 void d2_AddDirtyRect();
-void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e);
 void d2_DrawWindow(int a0, int a1);
-void d2_DrawAnimSlotFrame(int slot, int dst);
-int d2_QueryElementResourceSize(int id, int* out, int* out2);
 void d2_StepFadeOverlay(void* s);
 #else
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"

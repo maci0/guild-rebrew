@@ -76,7 +76,6 @@ extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_ACCEPT_ACTION 2
 #endif
 extern int d2_HistorySpeedMode;
-extern unsigned char gm_ClientModeFlags;
 extern char d2_MenuPlayerSetup[];
 extern char str_patrizier_MANN2[16];
 extern char str_Menu_CHOOSEHISTORY[19];

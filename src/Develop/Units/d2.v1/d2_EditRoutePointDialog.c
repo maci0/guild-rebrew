@@ -52,7 +52,6 @@ void d2_ClearRoutePointSlot(int);
 int d2_GetWindowChildByIndex(int, int);
 void d2_SetFormVisible(int, int);
 void d2_ClearRouteMarkerSlot(int);
-void d2_ClearRouteMarkerGroup(void);
 #define POINT_FORM_WINDOW d2_GetWindowChildByIndex
 #define POINT_VISIBILITY d2_SetFormVisible
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot

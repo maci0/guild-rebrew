@@ -45,7 +45,6 @@ extern char str_Misc_PlayerBar_1[];
 extern char str_Misc_PlayerBar[];
 extern int d2_CurrentWindowId;
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
 #endif
 extern Row d2_PlayerBarWorkerSlots[32];
 extern Obj gm_EntitySlotTable[];

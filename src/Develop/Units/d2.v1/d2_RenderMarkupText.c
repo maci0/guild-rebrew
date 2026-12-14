@@ -16,7 +16,6 @@ void d2_EqualizeWindowButtonWidths(int a1);
 void d2_SetFieldEntryText(int a, int b);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetControlText(int img, char* text);
-int d2_AppendWindowText(int x, int y, char* text, int win);
 void d2_SetEditControlText(int img, char* text);
 int d2_AddWindowTextButton(int x, int y, int image, int table, int win);
 int d2_DrawShapeFrame(int x, int y, int surf, void* bank, int index);

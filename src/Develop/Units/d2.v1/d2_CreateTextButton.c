@@ -23,9 +23,6 @@ typedef struct
 /* SIZE 0x54 */
 
 #ifdef REBREW_GOLD
-extern GuiEnt* d2_Controls; /* 0x00f8f080 */
-#endif
-#ifdef REBREW_GOLD
 extern D2_RES_DEF* d2_FileObjTable; /* 0x006ed918 */
 #endif
 #ifdef REBREW_GOLD

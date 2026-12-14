@@ -16,12 +16,7 @@ int CountDisplayCounters(void)
 }
 
 #if defined(REBREW_GOLD)
-void d2_ResetSelectedControl(void);
-void d2_DestroyGuiElement(int index);
 void d2_MoveElement(short x, short y, int id);
-int d2_CreateElementAt(short x, short y, int type);
-void d2_HandleSliderDrag(void);
-void d2_SetFieldEntryText(int index, int text_index);
 void d2_SetMouseTooltip(char* text);
 void io_ClearInputAxes(unsigned char mask);
 int d2_CalcTextWidth(const char* text, int font);
@@ -46,8 +41,6 @@ extern int tp_d2_SelectedControl;
 extern int d2_ActiveDragState;
 extern int io_LeftButtonDragLock;
 extern int io_LeftButtonHeld;
-extern int d2_MouseBottomBoundary;
-extern int d2_MouseTopBoundary;
 extern int d2_SavedMouseBottomBound;
 extern int d2_SavedMouseTopBound;
 extern short io_ActiveCursorY;

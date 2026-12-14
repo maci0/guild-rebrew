@@ -27,11 +27,9 @@ typedef struct D2_PROGRESS_SURF {
 void d2_DestroyGuiElement(int h);
 void d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* src, int sx, int sy, void* dst);
 int d2_ClearSurface(char* surface);
-int d2_DrawResource(int x, int y, int idx, int surface);
 int d2_LockSurface(char* s);
 void d3_UnlockSurfaceHandle(void* s);
 void d2_DrawValueGauge(int slotIndex, int surface);
-void d2_UpdateMouseCursorOffset(void);
 void dd_PresentDrawingBuffer(void);
 #else
 void d2_DestroyElement(int h);

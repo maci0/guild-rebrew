@@ -48,7 +48,6 @@ extern char s_67d46c[];
 int d2_FindResourceByName(char* name);
 int d2_MeasureTextWidth(char* s, int font);
 #if defined(REBREW_GOLD)
-int d2_AllocGuiElement(void);
 int d2_CalcTextWidth(char* s, int font);
 #endif
 

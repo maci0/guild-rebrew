@@ -84,7 +84,6 @@ void d2_FreeWindowSlot(int);
 #define g_14b5e50 (*(int*) 0x144acf0)
 #define g_14b5e54 (*(int*) 0x144acf4)
 extern char str_sp_STADTTURM[];
-extern char str_dollar_C[];
 #define CITY_HIGHLIGHT_MODEL ((int) str_sp_STADTTURM)
 #define CITY_CLEAR_TEXT ((int) str_dollar_C)
 #define CITY_ACCEPT_ACTION 0

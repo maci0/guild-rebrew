@@ -57,7 +57,6 @@ void d2_ShowMoneyExchangeDialog(char*);
 void d2_DrawWindowFrame(int, int, int);
 int d2_ShowTxt(short, short, char*, int);
 void d2_ApplyElementEnabled(int, int);
-void d2_ResetSelectedControl(void);
 void d2_SetElementValue(int, ...);
 int gm_SumContainerGold(int);
 void d2_BuildItemList(void*, int, int, int);

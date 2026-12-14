@@ -39,7 +39,6 @@ extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
    list, draws the goods rows and processes input until the player closes it. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_GameTime;
-extern char* sv_SelectedBuilding;
 #define PROD_ENTITY_INSTANCE ((int) (gm_EntitySlotTable + 0x17c))
 #define PROD_ENTITY_FLAGS ((int) (gm_EntitySlotTable + 0x1c8))
 #define PROD_ENTITY_UPDATE ((int) (gm_EntitySlotTable + 0x188))

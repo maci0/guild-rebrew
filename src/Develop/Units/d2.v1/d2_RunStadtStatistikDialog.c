@@ -47,7 +47,6 @@ extern int gm_GameTime;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 extern double dbl_2_5;
-extern double dbl_100_0;
 #define STATS_FORM "panel\\statistik_stadt"
 #define STATS_VALUE_05C (*(int*) (d2_Controls + n * 0x2ec + 0x4c))
 #define STATS_VALUE_058 (*(int*) (d2_Controls + n * 0x2ec + 0x48))

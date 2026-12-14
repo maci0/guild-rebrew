@@ -70,7 +70,6 @@ void d2_SelectControl(int);
 #define d2_CreateGuiWindow d2_SetElementValue
 extern char io_GameIniPath[];
 extern char d2_MenuPlayerSetup[];
-extern char d2_SelectedPlayerName[];
 extern char str_Network[8];
 extern char str_Name[5];
 extern char str_Familienname[13];

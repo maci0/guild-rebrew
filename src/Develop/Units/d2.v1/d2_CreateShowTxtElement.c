@@ -9,7 +9,6 @@ typedef struct
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc.h"
-int d2_AllocGuiElement(void);
 int d2_CalcTextWidth(const char*, int);
 
 #define SHOWTXT_ENTRY(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])

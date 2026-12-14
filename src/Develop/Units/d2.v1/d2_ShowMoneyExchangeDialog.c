@@ -68,7 +68,6 @@ char* itoa(int, char*, int);
 #if defined(REBREW_GOLD)
 void d2_DrawWindowFrame(int, int, int);
 void d2_ApplyElementEnabled(int, int);
-void d2_ResetSelectedControl(void);
 #define EXCH_FRAME d2_DrawWindowFrame
 #define EXCH_VISIBLE d2_ApplyElementEnabled
 #define EXCH_CLEAR d2_ResetSelectedControl

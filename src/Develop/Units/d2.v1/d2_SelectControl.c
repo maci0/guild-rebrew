@@ -71,8 +71,8 @@ typedef struct Slot0474cf0 {
 	char pad44[0x2b0];
 } Slot0474cf0;
 
-extern char* d2_Controls;
 extern int tp_d2_SelectedControl;
+extern char* d2_Controls;
 extern int d2_ComboCycleIndex;
 extern int d2_EditCursorPosX;
 extern int d2_EditCursorPosY;

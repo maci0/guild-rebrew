@@ -36,7 +36,6 @@ int d2_FindResourceByName(char* name);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-int d2_AllocGuiElement(void);
 extern D2_CREATED_FIELD g_fa6020[];
 extern short g_5fe73c;
 #endif

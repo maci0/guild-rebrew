@@ -153,7 +153,6 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char gm_EntitySlotTable[];
 extern int sv_SelectedBuilding;
 extern int d2_DialogCloseRequested;
 extern int d2_DialogButtonAction;

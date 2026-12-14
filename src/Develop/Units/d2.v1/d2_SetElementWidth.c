@@ -14,9 +14,9 @@ void d2_SetElementWidth(int element, int breite)
 	d2_CenterElement(element);
 }
 #else
+#include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x01015ea0 */
 extern char* d2_Controls;
-#include "Develop/Units/d2.v1/d2_gui.h"
 
 
 /* ADDRESS: GOLDTL 0x00469110 */

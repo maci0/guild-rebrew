@@ -2,7 +2,6 @@
 int d2_ReturnEmptyLawTargetSelection(char* s);
 int d2_RunLawTargetSelectDialog(char* s, int a2, int a3, int a4);
 #if defined(REBREW_GOLD)
-int am_RunBuergermeisterUpgrade(void);
 #endif
 
 /* ADDRESS: GOLDTL 0x005d0460 */

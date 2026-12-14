@@ -51,7 +51,6 @@ extern char str_Panel_player_stats[19];
 extern char d2_GeldInfoSlots[];
 #define ADDR_776AA0 ((int) d2_GeldInfoSlots)
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5aaaa0: addresses read from its body (D18) */
-extern char gm_EntitySlotTable[];
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #define PLAYER_STATS_BUTTON_TEXT 0x145a1f4
 #define ADDR_778900 0x720ea0
@@ -65,7 +64,6 @@ extern unsigned char g_slot_table[];
 #define ADDR_777D14 0x6f40f4
 #define ADDR_778914 0x6f4cf4
 #else
-extern char gm_EntitySlotTable[];
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #define PLAYER_STATS_BUTTON_TEXT 0x14b5294
 #define ADDR_778900 0x778900

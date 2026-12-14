@@ -2,15 +2,15 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-void d2_CenterWindowAxes(int index, unsigned char flags);
 
 #define FORM_WINDOWS(i) ((char*) &((GuiObj*) 0xfb1020)[i])
 #define FORM_WINDOW_CONTROL(i) (((GOLD_GUI_WINDOW*) 0xf8f120)[i].id)
 #define FORM_CONTROL_HAS_PARENT(i) (d2_Controls[i].parent != 0)
 #define FORM_POSITION_WINDOW d2_CenterWindowAxes
 #else
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern char d2_Forms[];
-extern char *d2_Controls;
+extern char* d2_Controls;
 void d2_PositionWindow(int, int);
 
 #define FORM_WINDOWS(i) ((char*) ((int) &d2_Forms + (i) * 0x2bc))

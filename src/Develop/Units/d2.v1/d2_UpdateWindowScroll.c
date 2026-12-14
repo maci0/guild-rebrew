@@ -9,7 +9,6 @@ typedef GOLD_GUI_WINDOW D2_SCROLL_STEP_WIN;
 typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;
 
 int d2_GetControlValue(int slot);
-void d2_ApplyElementEnabled(int id, int flag);
 void d2_MoveElement(short x, short y, int id);
 
 #define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) 0xf8f120)[win])

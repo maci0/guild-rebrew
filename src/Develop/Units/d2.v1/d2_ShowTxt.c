@@ -21,7 +21,6 @@ typedef short D2_TEXT_COORD;
 #include "gold_window.h"
 extern char s_5fe7ac[];
 
-int d2_AllocGuiElement(void);
 int d2_CalcTextWidth(char* text, int font);
 void d2_ReorderControlInWindow(int id, GuiWin* parent);
 

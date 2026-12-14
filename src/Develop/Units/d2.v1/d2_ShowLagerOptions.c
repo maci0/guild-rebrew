@@ -91,7 +91,6 @@ extern int gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a05a0: addresses read from its body (D18) */
 #define LAGER_ADDR(tl, de) (de)
 #else

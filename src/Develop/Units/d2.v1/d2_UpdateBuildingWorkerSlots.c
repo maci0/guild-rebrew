@@ -30,7 +30,6 @@ void d2_CloseWindow(int id);
 int d2_AddElementToWindow(int x, int y, int id, int win);
 void d2_SetLabelText(int id, char* text);
 #ifndef REBREW_GOLD
-int d2_ShowTxt(int x, int y, char* text, int win);
 #endif
 void d2_SetElementEnabled(int id, int flag);
 void d2_SetForm(int screen, int flag);
@@ -49,7 +48,6 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 #define WORKER_PERCENT_SCALE 0x5eba38
 #else
 extern char d2_PlayerBarWorkerSlots[];
-extern int d2_SelectedPerson;
 #define WORKER_SLOTS_BASE ((int) d2_PlayerBarWorkerSlots)
 #define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define WORKER_ENTITY_END (WORKER_ENTITY_BASE + 0x65565)
