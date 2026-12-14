@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00556850 */
-int __cdecl he_RunTransport(void)
+int he_RunTransport(void)
 {
 	typedef int(__cdecl * F3)(int, int, int);
 	typedef int(__cdecl * F1)(int);

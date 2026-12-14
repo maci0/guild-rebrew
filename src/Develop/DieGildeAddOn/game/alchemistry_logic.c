@@ -8,7 +8,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-
+extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 int gm_RandomMod(int range);
 void gm_AddObjekt(int p1, int p2, int p3);
 int gm_LookupEntityRecordById(int);
@@ -814,7 +814,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
  * sets up, or an empty record with id -1. */
 int ahm_fio_SaveAhmInfo(void* file, char* obj)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
+
 	char buf[0x3c];
 	char* data;
 	int i;
@@ -972,7 +972,7 @@ unsigned char* ahm_FindAvatar(int key)
  * records ahm_fio_LoadAvatars reads back. */
 int ahm_fio_SaveAvatars(void* file)
 {
-	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
+
 	unsigned int count;
 	unsigned int i;
 

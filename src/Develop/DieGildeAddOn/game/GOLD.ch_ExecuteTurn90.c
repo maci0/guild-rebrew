@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00406e60 */
-int __cdecl ch_ExecuteTurn90(void)
+int ch_ExecuteTurn90(void)
 {
 	char* esi;
 	char* edi;

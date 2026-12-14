@@ -5843,7 +5843,7 @@ draw_tail:
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x2888, work, 8);
 	return idx;
 }
-
+extern int g_spiel_space_fill[16];
 /* Client-only unit conversions (TL 0x50b710, 0x50b750, 0x50b780, 0x50b7a0; discarded). An item's
  * amount per trade unit is g_spiel_space_fill[id - 61], 16 entries of 32 for item ids 61..76; the
  * client addresses the table as 0x6995bc, 61 dwords below it, and nothing else reads it. */
@@ -5851,7 +5851,7 @@ draw_tail:
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_AmountToUnits(int amount, unsigned char type)
 {
-	extern int g_spiel_space_fill[16];
+
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_AmountToUnits(): enter", 1);
@@ -5861,7 +5861,7 @@ int gm_AmountToUnits(int amount, unsigned char type)
 
 int gm_UnitsToAmount(int units, unsigned char type)
 {
-	extern int g_spiel_space_fill[16];
+
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_UnitsToAmount(): enter", 1);
@@ -5870,7 +5870,7 @@ int gm_UnitsToAmount(int units, unsigned char type)
 
 int gm_UnitsToAmountById(int units, int id)
 {
-	extern int g_spiel_space_fill[16];
+
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_UnitsToAmountById(): enter", 1);
@@ -5879,7 +5879,7 @@ int gm_UnitsToAmountById(int units, int id)
 
 int gm_AmountToUnitsById(int amount, int id)
 {
-	extern int g_spiel_space_fill[16];
+
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_AmountToUnitsById(): enter", 1);

@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0055ea20 */
-int __cdecl he_RunCaptiveReleaseOffer(void)
+int he_RunCaptiveReleaseOffer(void)
 {
 	char buf[256];
 	int edi;
