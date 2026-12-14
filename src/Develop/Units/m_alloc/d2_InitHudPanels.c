@@ -25,13 +25,6 @@ typedef struct {
 	int bottom;
 } Rect;
 
-/* SIZE 0x2f4 */
-typedef struct {
-	char pad0[0x5c];
-	int visible;
-	char pad60[0x2f4 - 0x60];
-} Control;
-
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
