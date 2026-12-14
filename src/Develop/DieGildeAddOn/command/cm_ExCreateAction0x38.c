@@ -1,7 +1,4 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int sprintf(char*, char*, ...);
@@ -17,8 +14,9 @@ int cm_ExCreateAction0x38(char* x, char* out)
 
 	sprintf(buf, str_sp_fmt_i, *(int*) (x + 0x10));
 	o = ch_FindCharacterByName(buf);
-	if (o == 0)
+	if (o == 0) {
 		return 1;
+	}
 	ch_CreateAction(o, 0x38, *(int*) (x + 0x14));
 	if (out != 0) {
 		out[0] = 2;
