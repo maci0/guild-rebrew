@@ -136,7 +136,7 @@ void sb_StopVoice(void*, int);
 
 #ifndef REBREW_GOLD
 #include <stdio.h>
-extern char sb_LogBuffer[];
+extern char sb_LogBuffer[256];
 extern char str_Unloading_Samplebank_s_MemUsed_before_unloading[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
 extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
