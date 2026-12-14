@@ -4,13 +4,13 @@
 #include "../../game_common.h"
 
 /* Error and Logging Functions */
-extern void DispatchLogOutput(int output_mask, char* msg);
+extern void DispatchLogOutput(const char* msg, int output_mask, int level);
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
-extern void ReportFatalError(char* msg, ...);
-extern void ReportMessage(char* msg, ...);
+extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
+extern void ReportMessage(char* msg);
 
 /* Initialization */
-extern int InitializeLogAndErrorHandler(void);
+extern void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d);
 extern void ShutdownLogAndErrorHandler(void);
 
 
