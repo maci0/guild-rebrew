@@ -153,7 +153,6 @@ int sb_ReleaseSampleBank(char* a0)
 	char* prev;
 	char* name;
 	char* s;
-
 	int r;
 	int left;
 	int v;
