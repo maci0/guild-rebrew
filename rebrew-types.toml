@@ -1206,7 +1206,7 @@ extent = "allocation"
 evidence = "The Gold native allocation remains 96 bytes. The type definition and modeled offsets are unchanged after symbolizing its callers."
 cflags = "/O2 /Gd"
 source_hash = "e3b8794d02368a75814660084c0543e6fd69f4c7059edc3a144119e192390be4"
-headers_hash = "1dfd1684b5067671e34b7c8ee012ee937db65a261d089d7f8847ddc3b235ed2f"
+headers_hash = "ab864e87aa07897aee24ad72e39e1a4a6bbab3be45291dfeee7eb70078a8b4a5"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
