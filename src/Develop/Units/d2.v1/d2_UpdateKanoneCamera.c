@@ -49,8 +49,8 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	}
 	if (io_ActiveCursorY >= 0x50 && (int) io_ActiveCursorY <= d2_ScreenHeight - 0x50) {
 		if (*(int*) (o + 0x88) == 0) {
-			*(int*) (o + 0x80) = io_ActiveCursorX;
 			*(float*) (o + 0x60) = 0;
+			*(int*) (o + 0x80) = io_ActiveCursorX;
 			*(int*) (o + 0x88) = 1;
 			*(int*) (o + 0x84) = io_ActiveCursorY;
 			*(float*) (o + 0x5c) = 0;

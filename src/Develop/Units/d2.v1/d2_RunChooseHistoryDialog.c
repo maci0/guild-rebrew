@@ -46,15 +46,8 @@ void hst_SetHistoryScrollMode(unsigned char);
 #define cut_PlayEventScript ((int (*)(const char*))0x4e2bf0)
 #define d2_RunChooseCharacterIntroDialog ((int (*)(int))0x536fe0)
 #define d2_RunParentProfessionSelection ((int (*)(int))0x535a60)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_CurrentElementId (*(int*)0x5fe710)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define d2_SuppressOverlay (*(int*)0x6ed9d4)
 #define g_7e242c (*(int*)0x75e5ec)
 #define d2_PlayerHeadIcon (*(int*)0x75e628)
-#define main_LoopFlags (*(int*)0x760638)
 #define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*)0x6f0724)
 #define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1440da4

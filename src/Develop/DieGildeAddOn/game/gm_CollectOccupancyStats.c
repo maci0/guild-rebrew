@@ -175,7 +175,7 @@ void gm_CollectOccupancyStats(float* out)
 			if (*(float*) (rec - 4) > cell) {
 				cell = *(float*) (rec - 4);
 			}
-			f = *(float*) rec > flt_1_0 ? *(float*) rec : flt_1_0;
+			f = flt_1_0 < *(float*) rec ? *(float*) rec : flt_1_0;
 			*(float*) rec = f;
 			*(float*) (rec + 4) = scale * *(float*) (rec + 4);
 			accum = (*(float*) (rec - 4) / f) * *(float*) (rec + 4) + accum;

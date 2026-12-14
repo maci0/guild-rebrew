@@ -40,7 +40,6 @@ void d2_SetElementWidth(int, int);
 #define HIRE_WIDTH(n) (d2_Windows[(n)].width)
 #define HIRE_HEIGHT(n) (d2_Windows[(n)].height)
 #define HIRE_SCROLL(n) (d2_Windows[(n)].scroll)
-#define gm_PowerOfTwoMasks ((int*)0x5ee054)
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
 	short width;

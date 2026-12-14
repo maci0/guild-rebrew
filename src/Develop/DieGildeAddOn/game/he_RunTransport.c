@@ -197,7 +197,7 @@ void he_RunTransport(char* e)
 			}
 		}
 		n = gm_RandomMod(0x69);
-		if ((double) n > (f * 0.01) * (double) *(unsigned char*) (q + 0x12)) {
+		if ((f * 0.01) * (double) *(unsigned char*) (q + 0x12) < (double) n) {
 			if ((TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 6 ||
 				 TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].kind == 7) &&
 				(*(unsigned char*) (q + 0x20) & 1) == 0) {

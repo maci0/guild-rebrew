@@ -80,7 +80,6 @@ void d2_DestroyForm(int);
 #define PROFESSION_TEXT (PROFESSION_CONTROL + 0xbc)
 #define PROFESSION_COLOR (*(int*) (PROFESSION_CONTROL + 0x1bc))
 #define g_14a5adc ((char**) 0x143a97c)
-#define io_LeftButtonPressed (*(int*) 0x1467398)
 #else
 #define PROFESSION_FORM "privillegien\\CHOOSEPROFESSION2"
 #define PROFESSION_WIDTH (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width)

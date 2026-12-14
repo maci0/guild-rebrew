@@ -55,10 +55,6 @@ int cm_GetCommandStatus(int);
 /* ADDRESS: GOLDDE 0x00536200 */
 void he_RunDuellCutscene(Order_54fd60* o)
 {
-#if defined(REBREW_GOLDDE)
-#define gm_LocalPlayerSlot (*(unsigned short*) 0x71da90)
-#define gm_EntityIdField ((char*) 0x79cd44)
-#endif
     char msg[0x114];
     Entity_54fd60* a;
     Entity_54fd60* b;

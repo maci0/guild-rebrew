@@ -18,11 +18,7 @@ extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
 
 
-#if defined(REBREW_GOLDDE)
-#define cm_CommandQueuePool ((CLIENT_QUEUED_PACKET*) 0x9629a0)
-#define cm_ClientPacketPool ((CLIENT_QUEUED_PACKET*) 0xa95300)
-#define cm_CommandTick (*(int*) &cm_CommandTick)
-#endif
+
 
 /* Loads the 0x99-byte node pool at 0x9bade0 and the parallel cell table at
  * 0xfb5760 from a save stream, turning the stored link indices back into

@@ -66,7 +66,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 			n++;
 		} while (he_fn_Handlung() != 0);
 	}
-	if (gm_RandomMod(10) < n + 1)
+	if (gm_RandomMod(10) <= n)
 		return 0;
 	if (code == 0x33) {
 		t = (gm_GameTimeHour & 0xffff) - 8;

@@ -88,8 +88,8 @@ int gm_UpdateDisasterState()
 	st[2] = gm_GameTime;
 	copySize = 2;
 	if (st[8] >= 4) {
-		*(volatile int*) &st[8] = 0;
 		st[7] = 3;
+		*(volatile int*) &st[8] = 0;
 		goto state3;
 	}
 	else if (st[8] == 0) {

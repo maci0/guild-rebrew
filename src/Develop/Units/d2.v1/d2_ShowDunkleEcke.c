@@ -45,7 +45,6 @@ void d2_DestroyForm(int handle);
 #include "Develop/Units/d2.v1/gold_window.h"
 void d2_UpdateWindowSpriteBounds(int);
 #define gm_EntitySlotTable ((char*) g_slot_table)
-#define d2_CurrentWindow (*(char**) 0x6ed980)
 #define EVIDENCE_FORM ((char*) 0x62b81c)
 #define EVIDENCE_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
 #define EVIDENCE_LOG ((char*) 0x600f00)

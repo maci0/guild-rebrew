@@ -37,14 +37,6 @@ void d2_UpdateWindowSpriteBounds(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
-#define d2_CurrentWindowId (*(int*)0x6ed938)
-#define d2_CurrentWindow (*(char**)0x6ed980)
-#define d2_Controls (*(char**)0xf8f080)
-#define d2_DialogButtonAction (*(int*)0xf8a668)
-#define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define io_LastKeyScancode (*(char*)0x1468410)
-#define io_RightButtonReleased (*(int*)0x14673a0)
-#define d2_CurrentElementId (*(int*)0x5fe710)
 #define s_6a3bd4 ((char*)0x624cfc)
 #define s_6a3bcc ((char*)0x624cf4)
 #define s_6a3bc4 ((char*)0x624cec)

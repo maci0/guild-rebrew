@@ -174,9 +174,9 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 	}
 	r = marks[idx2] + marks[idx1];
 	if (r == 0) {
-		action.msg.mode = 0xf;
-		action.msg.f1 = 0;
 		action.msg.f2 = 0;
+		action.msg.f1 = 0;
+		action.msg.mode = 0xf;
 		extra.msg.f2 = 0;
 		extra.msg.f1 = 0;
 		extra.msg.mode = 0;

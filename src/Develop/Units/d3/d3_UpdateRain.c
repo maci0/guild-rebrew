@@ -6,7 +6,6 @@
 
 #if defined(REBREW_GOLD)
 /* Native Gold camera and viewport views; particle and matrix layouts agree. */
-#define d3_ActiveCamera (*(char**)0xfc2dec)
 #define d3_ViewportLeft (*(int*)0xfc2930)
 #define d3_ViewportTop (*(int*)0xfc2934)
 #define d3_ViewportRight (*(int*)0xfc2938)

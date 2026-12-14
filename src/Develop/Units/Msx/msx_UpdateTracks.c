@@ -10,7 +10,6 @@ int msx_SetStreamVolume(int h, int v);
 #include "msx_handle_ops.h"
 #define msx_PauseStream msx_PauseStreamChecked
 #define msx_SetStreamVolume msx_SetStreamVolumeChecked
-#define msx_TrackFadeDuration (*(int*) 0x005f74c0)
 #endif
 
 /* ADDRESS: GOLDDE 0x0041d170 */
