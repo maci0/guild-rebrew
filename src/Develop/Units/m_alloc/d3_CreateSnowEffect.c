@@ -50,12 +50,10 @@ typedef struct {
 } LoadFlags;
 
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_d3t_SnowInfo[];
 extern char str_d3t_SnowFlakeList[];
 extern char str_Schneeflocke[];
-
-void* m_alloc(int size, char* tag);
-void m_FreeTracked(void* p);
 int d3_LoadOrReuseTexture(char* name, LoadFlags flags, int a3, int a4);
 void d3_LoadTextureSurfaceTl(int h);
 

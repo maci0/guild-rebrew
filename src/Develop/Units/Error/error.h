@@ -23,4 +23,10 @@ void DumpErrorContext(void);
 
 extern char str_Error[6];
 
+/* Error-context trace stack (storage in tr_AllocTraceBuffer.c). */
+extern char* err_TraceStackBase;
+extern char* err_TraceStackEnd;
+void PushErrorContext(char* msg, char* module, int line);
+void PopErrorContext(void);
+
 #endif /* ERROR_H */

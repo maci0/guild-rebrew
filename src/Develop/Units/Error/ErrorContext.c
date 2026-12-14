@@ -1,10 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-extern char *err_TraceStackEnd;
-extern char* err_TraceStackBase;
-
-void LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
+#include "Develop/Units/Error/error.h"
 
 /* ADDRESS: GOLDTL 0x0042e120 */
 void PushErrorContext(char *msg, char *module, int line)

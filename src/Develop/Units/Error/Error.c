@@ -1,4 +1,3 @@
-extern char err_LogFileHandle[];
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -8,6 +7,7 @@ extern char err_LogFileHandle[];
 #include "rebrew_globals.h"
 #include "Units/Error/error_message.h"
 
+extern char err_LogFileHandle[];
 extern void (*g_panic_callback)(void);
 extern void* g_crash_callback;
 extern char g_crash_dump_all_frames; /* 0x117660e0 - byte access in this TU */
