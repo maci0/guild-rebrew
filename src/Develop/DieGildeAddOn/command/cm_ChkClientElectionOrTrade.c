@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 char* gm_QueryEntities(int, int, int, int, int);

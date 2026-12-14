@@ -1,13 +1,10 @@
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_ch_Create_Character[];
 extern char str_ch_Create_Too_many_characters[];
-void* m_alloc(int, char*);
-void m_FreeTracked(void*);
-void ReportClientMessage(char*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004029c0 */
