@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 

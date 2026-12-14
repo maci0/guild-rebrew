@@ -1,14 +1,12 @@
 
 
-
 #include "Develop/client_types.h"
 #pragma pack(push, 1)
 typedef Rec2d_9a3800 Rec2d;
 /* SIZE 0x2d */
 #pragma pack(pop)
 
-typedef struct
-{
+typedef struct {
 	int a;
 	int b;
 } Pair;
@@ -30,8 +28,8 @@ int cm_UpdateStraftatState(int a, int b, unsigned int st, int flag)
 	cnt = 0;
 	if (flag) {
 		for (i = 0; i < 0x800; i++) {
-			if (((Pair*)cm_CrimeEvidenceLinks)[i].a == a) {
-				id = ((Pair*)cm_CrimeEvidenceLinks)[i].b;
+			if (((Pair*) cm_CrimeEvidenceLinks)[i].a == a) {
+				id = ((Pair*) cm_CrimeEvidenceLinks)[i].b;
 				for (j = 0; j < 512; j++) {
 					if (cm_CrimeRecords[j].id == id) {
 						if (cm_CrimeRecords[j].x25 == 1 && cm_CrimeRecords[j].x16 == b) {

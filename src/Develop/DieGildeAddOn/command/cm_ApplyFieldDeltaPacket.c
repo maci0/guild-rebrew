@@ -27,9 +27,11 @@ int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
 		*(int*) (msg + 0x10) = v;
 		if (x != 0) {
 			base = x;
-		} else if (a != 0) {
+		}
+		else if (a != 0) {
 			base = a;
-		} else {
+		}
+		else {
 			base = b;
 		}
 	}

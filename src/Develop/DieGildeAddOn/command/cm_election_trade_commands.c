@@ -26,7 +26,12 @@ typedef struct {
 } CM_ELECTION_TRADE_CMD;
 
 void* gm_QueryEntities(int a, int b, int c, int d, ...);
-void gm_HandleAllianceCommand(int a, int b, int c, int d); /* definition takes unused 5th param; native caller pushes 4 */
+void gm_HandleAllianceCommand(
+	int a,
+	int b,
+	int c,
+	int d
+); /* definition takes unused 5th param; native caller pushes 4 */
 
 /* ADDRESS: GOLD 0x004cc390 */
 /* ADDRESS: GOLDTL 0x004ccf10 */
@@ -54,11 +59,11 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
-		if ((*(int*)&gm_GameTime) - *(int*) ((char*) entity + 0x28) > 1) {
+		if ((*(int*) &gm_GameTime) - *(int*) ((char*) entity + 0x28) > 1) {
 			*(int*) ((char*) entity + 0x1c) = -1;
 			*(int*) ((char*) entity + 0x20) = -1;
 			*(int*) ((char*) entity + 0x24) = -1;
-			*(int*) ((char*) entity + 0x28) = (*(int*)&gm_GameTime) - 1;
+			*(int*) ((char*) entity + 0x28) = (*(int*) &gm_GameTime) - 1;
 		}
 		else {
 			return 1;
@@ -89,8 +94,14 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 			return 1;
 		}
 		*(int*) ((char*) entity + 0x1c + i * 4) = -1;
-		if (gm_LocalPlayerSlot == site->slot_index.u16)
-			he_NotifyPlotSlotPurchase((ENTITY_SLOT*) rec, (ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot], (int) site, cmd->amount);
+		if (gm_LocalPlayerSlot == site->slot_index.u16) {
+			he_NotifyPlotSlotPurchase(
+				(ENTITY_SLOT*) rec,
+				(ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+				(int) site,
+				cmd->amount
+			);
+		}
 	}
 
 	if (result != (char*) 0x0) {
@@ -174,10 +185,8 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 			return 1;
 		}
 		if (((BUILDING_RECORD*) h)->slot_index.u16 != 0xffff) {
-			e = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((BUILDING_RECORD*) h)->slot_index.u16]);
-			if (e != 0 && e != gm_CityEntity &&
-			    e[8] != 0 &&
-			    ((ENTITY_SLOT*) e)->entity_state.u8 != 0xf) {
+			e = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((BUILDING_RECORD*) h)->slot_index.u16]);
+			if (e != 0 && e != gm_CityEntity && e[8] != 0 && ((ENTITY_SLOT*) e)->entity_state.u8 != 0xf) {
 				return 1;
 			}
 		}

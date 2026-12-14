@@ -7,19 +7,19 @@ typedef struct {
 } H_4106b0;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-int evt_LogScriptError(void *, int, int);
+int evt_LogScriptError(void*, int, int);
 
 /* ADDRESS: GOLDTL 0x004106b0 */
 /* ADDRESS: GOLDDE 0x0040f4b0 */
-int SetEmitterIsTrigger(int *o, unsigned char *p)
+int SetEmitterIsTrigger(int* o, unsigned char* p)
 {
-	H_4106b0 *h;
-	int *g;
+	H_4106b0* h;
+	int* g;
 
-	h = (H_4106b0 *) o[0];
+	h = (H_4106b0*) o[0];
 	if (m_is_tracked(h) == 0) {
-		g = (int *) evt_CurrentScript;
-		evt_LogScriptError(g, *(int *) ((char *) g + 0x118), (int) &str_SetEmitterIsTrigger_invalid_handle);
+		g = (int*) evt_CurrentScript;
+		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), (int) &str_SetEmitterIsTrigger_invalid_handle);
 		return 0;
 	}
 	h->f7 = p[0];

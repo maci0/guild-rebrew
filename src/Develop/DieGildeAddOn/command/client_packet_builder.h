@@ -2,9 +2,9 @@
 #define CLIENT_PACKET_BUILDER_H
 
 typedef struct {
-    int id;
-    unsigned char count;
-    unsigned char data[0x77];
+	int id;
+	unsigned char count;
+	unsigned char data[0x77];
 } COMMAND_PACKET_DELTA;
 
 extern COMMAND_PACKET_DELTA cm_AttributePacketData;

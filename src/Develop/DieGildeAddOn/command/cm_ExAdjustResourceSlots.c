@@ -13,9 +13,11 @@ int cm_ExAdjustResourceSlots(char* a1, char* output)
 		*(int*) (output + 6) = 0;
 	}
 	status = gm_ExecCannonFire(a1 + 0x10, output);
-	if (output != 0 && status != 0)
+	if (output != 0 && status != 0) {
 		output[0] = 1;
-	if (status != 0)
+	}
+	if (status != 0) {
 		return 0;
+	}
 	return -1;
 }

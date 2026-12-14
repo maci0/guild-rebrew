@@ -1,6 +1,5 @@
 
 
-
 #include <string.h>
 
 typedef struct {
@@ -8,9 +7,9 @@ typedef struct {
 } stamp14;
 /* SIZE 0xe */
 
-#include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/client_table_names.h"
 
 /* ADDRESS: GOLD 0x004c4c60 */
 /* ADDRESS: GOLDTL 0x004c5620 */
