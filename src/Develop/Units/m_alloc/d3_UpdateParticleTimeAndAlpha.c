@@ -1,6 +1,5 @@
-extern char* evt_CurrentScript;
+#include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void evt_LogScriptError(char* g, int h, const char* msg);
 
 int d3_UpdateParticleTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 {

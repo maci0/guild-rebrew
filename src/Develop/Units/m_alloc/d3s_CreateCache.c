@@ -3,7 +3,7 @@ extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;
 extern char str_d3s_Cache[];
 
-void* m_alloc(int size, char* tag);
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLD 0x0045ab50 */
 void d3s_CreateCache(int a, int b)
