@@ -1,12 +1,11 @@
 
 
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 
 #pragma pack(push, 1)
 
-typedef struct
-{
+typedef struct {
 	int entity_id;
 	unsigned char first_office_kind;
 	unsigned char second_office_kind;

@@ -1,7 +1,7 @@
 
 
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 
 /* ADDRESS: GOLD 0x004c4920 */
 /* ADDRESS: GOLDTL 0x004c5290 */

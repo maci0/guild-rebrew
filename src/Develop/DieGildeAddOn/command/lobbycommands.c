@@ -1,11 +1,15 @@
 extern unsigned char g_connections[22566276]; /* 9 slots of stride 0x264264; owner bss_late.c, ends at srv_MaxPlayers */
+#include "../../Units/Error/error.h"
+#include "command.h"
+
 #include <stdio.h>
 #include <string.h>
-#include "command.h"
-#include "../../Units/Error/error.h"
 
 /* SIZE 0x24 */
-typedef struct { int count; int ids[8]; } LB_PLAYER_ID_LIST;
+typedef struct {
+	int count;
+	int ids[8];
+} LB_PLAYER_ID_LIST;
 
 /* ADDRESS: SERVERDE 0x10013220 */
 int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
@@ -22,19 +26,25 @@ int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 	}
 	memset(&list, 0, sizeof(list));
 	list.count = 0;
-	for (conn = (unsigned int*) g_connections; (int) conn < (int) g_connections + 0x1321320; conn = (unsigned int*) ((char*) conn + 0x264264)) {
-		if ((*conn & 1) == 0) continue;
-		if ((*conn & 0x200) == 0) continue;
+	for (conn = (unsigned int*) g_connections; (int) conn < (int) g_connections + 0x1321320;
+		 conn = (unsigned int*) ((char*) conn + 0x264264)) {
+		if ((*conn & 1) == 0) {
+			continue;
+		}
+		if ((*conn & 0x200) == 0) {
+			continue;
+		}
 		list.ids[list.count] = conn[1];
 		list.count++;
 	}
 	memcpy((char*) msg + 0x14, &list, sizeof(list));
 	result = srv_PutConnSCommand(player, msg);
-	if (result == -1) return -1;
+	if (result == -1) {
+		return -1;
+	}
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x258, "Got lb_ExPlayerlist", 1);
 	return 0;
 }
-
 
 /* Lobby handler: sends the lobby configuration (map, rules,
  * game settings) to a requesting client. */
@@ -53,38 +63,46 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
 	}
-	if (*(int *) ((char *) player + 4) != *(int *) (msg + 0x14)) {
+	if (*(int*) ((char*) player + 4) != *(int*) (msg + 0x14)) {
 		*msg = 2;
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
 	}
-	if ((unsigned int) *(int *) (msg + 0x18) > 1) {
+	if ((unsigned int) *(int*) (msg + 0x18) > 1) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x279, "invalid client data", 1);
 		*msg = 2;
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
 	}
-	value = *(int *) (msg + 0x18);
-	*(int *) ((char *) player + 0x264210) = value;
+	value = *(int*) (msg + 0x18);
+	*(int*) ((char*) player + 0x264210) = value;
 	if (value != 0) {
 		*player |= 0x800;
-	} else {
+	}
+	else {
 		*player &= ~0x800;
 	}
 	for (conn = (unsigned char*) g_connections; (int) conn < (int) g_connections + 0x1321320; conn += 0x264264) {
-		if ((*(unsigned int *) conn & 1) == 0) continue;
-		if ((*(unsigned int *) conn & 0x200) == 0) continue;
+		if ((*(unsigned int*) conn & 1) == 0) {
+			continue;
+		}
+		if ((*(unsigned int*) conn & 0x200) == 0) {
+			continue;
+		}
 		result = srv_PutConnSCommand((unsigned int*) conn, msg);
-		if (result == -1) return -1;
+		if (result == -1) {
+			return -1;
+		}
 	}
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x28c, "Got lb_ExPlayerReadyStatus", 1);
 	return 0;
 }
 
+#include "../../Units/Error/error.h"
+#include "command.h"
+
 #include <stdio.h>
 #include <string.h>
-#include "command.h"
-#include "../../Units/Error/error.h"
 
 extern int srv_MaxPlayers;
 
@@ -111,19 +129,20 @@ int lb_ExPlayerHasJoined(char* player, char* msg)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x29a, "invalid client state", 1);
 		msg[0] = 2;
 		return srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1 ? -1 : 0;
-	} else if ((flags & 0x2000) == 0) {
+	}
+	else if ((flags & 0x2000) == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2a4, "invalid client state", 1);
 		msg[0] = 2;
 		return srv_PutConnSCommand((unsigned int*) player, (unsigned char*) msg) == -1 ? -1 : 0;
-	} else {
+	}
+	else {
 		goto join;
 	}
 
 join:
 	count = 0;
-	for (slot = (PlayerSlot*) g_connections;
-	     (int) slot < (int) g_connections + 0x1321320;
-	     slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
+	for (slot = (PlayerSlot*) g_connections; (int) slot < (int) g_connections + 0x1321320;
+		 slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
 		flags = slot->flags;
 		if ((flags & 1) && (flags & 0x200) && !(flags & 0x2000)) {
 			count++;
@@ -144,21 +163,25 @@ join:
 #if defined(REBREW_SERVERDE)
 	*(unsigned int*) (m14 + 4) = 0;
 	{
-		for (; (int) slot - (int) g_connections < 0x1321320;
-		     slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
+		for (; (int) slot - (int) g_connections < 0x1321320; slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
 			flags = slot->flags;
 			if ((flags & 1) && (flags & 0x200) && (char*) slot != player &&
-			    *(int*) ((char*) slot + 0x264218) == *(int*) (m14 + 0xc)) {
+				*(int*) ((char*) slot + 0x264218) == *(int*) (m14 + 0xc)) {
 				n = 8;
-				arr[0] = 0; arr[1] = 0; arr[2] = 0; arr[3] = 0;
-				arr[4] = 0; arr[5] = 0; arr[6] = 0; arr[7] = 0;
+				arr[0] = 0;
+				arr[1] = 0;
+				arr[2] = 0;
+				arr[3] = 0;
+				arr[4] = 0;
+				arr[5] = 0;
+				arr[6] = 0;
+				arr[7] = 0;
 				slot_cursor = arr;
 				slot2 = (PlayerSlot*) g_connections;
 				do {
 					flags = slot2->flags;
 					if ((flags & 1) && (flags & 0x200) && (char*) slot2 != player) {
-						if (*(int*) ((char*) slot2 + 0x264218) >= 0 &&
-						    *(int*) ((char*) slot2 + 0x264218) < 8) {
+						if (*(int*) ((char*) slot2 + 0x264218) >= 0 && *(int*) ((char*) slot2 + 0x264218) < 8) {
 							*slot_cursor = 1;
 						}
 					}
@@ -180,20 +203,23 @@ join:
 	}
 #else
 	*(unsigned int*) (m14 + 4) = 0;
-	for (; (int) slot < (int) g_connections + 0x1321320;
-	     slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
+	for (; (int) slot < (int) g_connections + 0x1321320; slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
 		flags = slot->flags;
 		if ((flags & 1) && (flags & 0x200) && (char*) slot != player &&
-		    *(int*) ((char*) slot + 0x264218) == *(int*) (m14 + 0xc)) {
-			arr[0] = 0; arr[1] = 0; arr[2] = 0; arr[3] = 0;
-			arr[4] = 0; arr[5] = 0; arr[6] = 0; arr[7] = 0;
-			for (slot_cursor = arr, slot2 = (PlayerSlot*) g_connections;
-			     (int) slot2 < (int) g_connections + 0x1321320;
-			     slot2 = (PlayerSlot*) ((char*) slot2 + 0x264264), slot_cursor++) {
+			*(int*) ((char*) slot + 0x264218) == *(int*) (m14 + 0xc)) {
+			arr[0] = 0;
+			arr[1] = 0;
+			arr[2] = 0;
+			arr[3] = 0;
+			arr[4] = 0;
+			arr[5] = 0;
+			arr[6] = 0;
+			arr[7] = 0;
+			for (slot_cursor = arr, slot2 = (PlayerSlot*) g_connections; (int) slot2 < (int) g_connections + 0x1321320;
+				 slot2 = (PlayerSlot*) ((char*) slot2 + 0x264264), slot_cursor++) {
 				flags = slot2->flags;
 				if ((flags & 1) && (flags & 0x200) && (char*) slot2 != player) {
-					if (*(int*) ((char*) slot2 + 0x264218) >= 0 &&
-					    *(int*) ((char*) slot2 + 0x264218) < 8) {
+					if (*(int*) ((char*) slot2 + 0x264218) >= 0 && *(int*) ((char*) slot2 + 0x264218) < 8) {
 						*slot_cursor = 1;
 					}
 				}
@@ -220,9 +246,8 @@ join:
 	sprintf(buf, "lb_ExPlayerHasJoined: before <<srv_PutConnSCommand>>: %i", *(unsigned int*) player);
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2e7, buf, 1);
 
-	for (slot = (PlayerSlot*) g_connections;
-	     (int) slot < (int) g_connections + 0x1321320;
-	     slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
+	for (slot = (PlayerSlot*) g_connections; (int) slot < (int) g_connections + 0x1321320;
+		 slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
 		flags = slot->flags;
 		if ((flags & 1) && (flags & 0x200)) {
 			if (srv_PutConnSCommand((unsigned int*) slot, (unsigned char*) msg) == -1) {
@@ -236,9 +261,7 @@ join:
 	return 0;
 }
 
-
 #include "../../Units/Error/error.h"
-
 
 /* Broadcasts a connection-state change to all active lobby
  * connections. Returns 0 on success, -1 on failure. */
@@ -260,13 +283,13 @@ int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 	*(unsigned int*) ((char*) b + 0x14) = a[1];
 	if (*a & 0x400) {
 		*(unsigned int*) ((char*) b + 0x18) = 1;
-	} else {
+	}
+	else {
 		*(unsigned int*) ((char*) b + 0x18) = 0;
 	}
 
-	for (conn = (unsigned int*) g_connections;
-	     (int) conn < (int) g_connections + 0x1321320;
-	     conn = (unsigned int*) ((char*) conn + 0x264264)) {
+	for (conn = (unsigned int*) g_connections; (int) conn < (int) g_connections + 0x1321320;
+		 conn = (unsigned int*) ((char*) conn + 0x264264)) {
 		status = *conn;
 		if ((status & 1) && (status & 0x200)) {
 			if (srv_PutConnSCommand(conn, (unsigned char*) b) == -1) {
@@ -276,7 +299,6 @@ int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 	}
 	return 0;
 }
-
 
 extern char str_fmt_s[];
 void io_FormatTextBuffer(void*, int, int);
@@ -308,7 +330,8 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	}
 #if defined(REBREW_SERVERDE)
 	for (conn = (unsigned char*) g_connections; (int) conn - (int) g_connections < 0x1321320; conn += 0x264264) {
-		if ((*(unsigned int*) conn & 1) != 0 && (*(unsigned int*) conn & 0x200) != 0 && conn != (unsigned char*) player) {
+		if ((*(unsigned int*) conn & 1) != 0 && (*(unsigned int*) conn & 0x200) != 0 &&
+			conn != (unsigned char*) player) {
 			if (*(int*) (conn + 0x264218) == *(int*) (rec + 0xc)) {
 				*(int*) (rec + 0xc) = *(int*) ((char*) player + 0x264218);
 				break;
@@ -316,12 +339,16 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 		}
 	}
 #else
-	for (conn = (unsigned char*) g_connections;
-	     (int) conn < (int) g_connections + 0x1321320;
-	     conn += 0x264264) {
-		if ((*(unsigned int*) conn & 1) == 0) continue;
-		if ((*(unsigned int*) conn & 0x200) == 0) continue;
-		if (conn == (unsigned char*) player) continue;
+	for (conn = (unsigned char*) g_connections; (int) conn < (int) g_connections + 0x1321320; conn += 0x264264) {
+		if ((*(unsigned int*) conn & 1) == 0) {
+			continue;
+		}
+		if ((*(unsigned int*) conn & 0x200) == 0) {
+			continue;
+		}
+		if (conn == (unsigned char*) player) {
+			continue;
+		}
 		if (*(int*) (conn + 0x264218) == *(int*) (rec + 0xc)) {
 			*(int*) (rec + 0xc) = *(int*) ((char*) player + 0x264218);
 			break;
@@ -332,15 +359,21 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	memcpy((char*) player + 0x26420c, rec, 0x57);
 	for (conn = (unsigned char*) g_connections;
 #if defined(REBREW_SERVERDE)
-	     (int) conn < (int) (g_connections + 0x1321320);
+		 (int) conn < (int) (g_connections + 0x1321320);
 #else
-	     (int) conn < (int) g_connections + 0x1321320;
+		 (int) conn < (int) g_connections + 0x1321320;
 #endif
-	     conn += 0x264264) {
-		if ((*(unsigned int*) conn & 1) == 0) continue;
-		if ((*(unsigned int*) conn & 0x200) == 0) continue;
+		 conn += 0x264264) {
+		if ((*(unsigned int*) conn & 1) == 0) {
+			continue;
+		}
+		if ((*(unsigned int*) conn & 0x200) == 0) {
+			continue;
+		}
 		result = srv_PutConnSCommand((unsigned int*) conn, msg);
-		if (result == -1) return -1;
+		if (result == -1) {
+			return -1;
+		}
 	}
 	return 0;
 }
@@ -393,7 +426,6 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 #endif
 
 #include <string.h>
-
 
 /* Handles a sync command from a player. If the player's command
  * flags indicate an invalid state, logs it and replies with a
@@ -455,16 +487,16 @@ int cm_RouteCommand(unsigned int* player, unsigned char* msg)
 	}
 	if (*(unsigned int*) (msg + 0x18) != 0) {
 		for (i = 0, conn = (unsigned int*) (g_connections + 4); (int) conn < (int) g_connections + 0x1321324;
-		     conn = (unsigned int*) ((char*) conn + 0x264264), i++) {
+			 conn = (unsigned int*) ((char*) conn + 0x264264), i++) {
 			if (*conn == *(unsigned int*) (msg + 0x18)) {
-				if (srv_PutConnSCommand(
-				        (unsigned int*) ((char*) g_connections + i * 0x264264), msg)
-				    == -1)
+				if (srv_PutConnSCommand((unsigned int*) ((char*) g_connections + i * 0x264264), msg) == -1) {
 					return -1;
-				if (*(unsigned int*) ((char*) g_connections + 4 + i * 0x264264)
-				        != *(unsigned int*) ((char*) player + 4)
-				    && srv_PutConnSCommand(player, msg) == -1)
+				}
+				if (*(unsigned int*) ((char*) g_connections + 4 + i * 0x264264) !=
+						*(unsigned int*) ((char*) player + 4) &&
+					srv_PutConnSCommand(player, msg) == -1) {
 					return -1;
+				}
 				return 0;
 			}
 		}
@@ -472,13 +504,16 @@ int cm_RouteCommand(unsigned int* player, unsigned char* msg)
 		return (srv_PutConnSCommand(player, msg) + 1 == 0) ? -1 : 0;
 	}
 	for (conn = (unsigned int*) g_connections; (int) conn < (int) g_connections + 0x1321320;
-	     conn = (unsigned int*) ((char*) conn + 0x264264)) {
-		if ((*conn & 1) == 0)
+		 conn = (unsigned int*) ((char*) conn + 0x264264)) {
+		if ((*conn & 1) == 0) {
 			continue;
-		if ((*conn & 0x200) == 0)
+		}
+		if ((*conn & 0x200) == 0) {
 			continue;
-		if (srv_PutConnSCommand(conn, msg) == -1)
+		}
+		if (srv_PutConnSCommand(conn, msg) == -1) {
 			return -1;
+		}
 	}
 	return 0;
 }

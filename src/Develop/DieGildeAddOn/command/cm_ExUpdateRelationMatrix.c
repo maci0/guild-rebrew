@@ -1,9 +1,9 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/DieGildeAddOn/command/command.h"
-#define SLOT_DWORD(off) (*(int*)&((ENTITY_RECORD*)(gm_EntitySlotTable + (off)))->entity_id)
-#define SLOT_WORD(off) (*(unsigned short*)&((ENTITY_RECORD*)(gm_EntitySlotTable + (off)))->entity_index)
+#define SLOT_DWORD(off) (*(int*) &((ENTITY_RECORD*) (gm_EntitySlotTable + (off)))->entity_id)
+#define SLOT_WORD(off) (*(unsigned short*) &((ENTITY_RECORD*) (gm_EntitySlotTable + (off)))->entity_index)
 
 /* Updates one slot's relation matrix for the given update kind and mode.
  * Native body: 889 bytes at 0x004c8de0. */

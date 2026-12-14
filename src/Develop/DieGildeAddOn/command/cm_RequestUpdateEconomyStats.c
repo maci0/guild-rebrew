@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include <string.h>
 
+#include <string.h>
 
 /* ADDRESS: GOLD 0x004c5800 */
 /* ADDRESS: GOLDTL 0x004c62c0 */

@@ -1,6 +1,6 @@
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d3/d3_object.h"
 char* gm_LookupEntityRecordIn32SlotTable(int);
 
 /* ADDRESS: GOLDDE 0x004ba690 */

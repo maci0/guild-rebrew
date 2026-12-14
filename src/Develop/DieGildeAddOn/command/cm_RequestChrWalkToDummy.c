@@ -1,5 +1,6 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x004b34d0 */
 void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text)

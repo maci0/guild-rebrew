@@ -1,6 +1,7 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+
+#include <string.h>
 #pragma intrinsic(memset)
 
 #include "Develop/client_types.h"
@@ -8,8 +9,8 @@
 /* SIZE 0xe */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 extern unsigned char cm_LastCartEscortCount;
 
 char* he_StartHandlungSearch(int, int, int, int, int);
@@ -38,7 +39,7 @@ int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 	if (d2_DispatchTutorialEvent(0x24, (int) dest, 0, 0) == 1) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0xf;
-		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id;
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIdx].entity_id;
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 		((HE_MESSAGE_HEADER*) msg)->f_36.c = 2;
 		*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
@@ -52,7 +53,12 @@ int cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, char* dest)
 		if (cart[0x28] != 0) {
 			gm_CalcEntityInventoryStats(cart, info);
 			res = gm_CalcEscortCost(*(int*) (info + 0xb0), cart[0x28]);
-			cm_RequestTransferCurrencyNoKill(-1, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id, gm_ActiveTownIndex, res);
+			cm_RequestTransferCurrencyNoKill(
+				-1,
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIdx].entity_id,
+				gm_ActiveTownIndex,
+				res
+			);
 		}
 		if (playerIdx == gm_LocalPlayerSlot) {
 			d2_DispatchTutorialInput(0x24, (int) dest, 0, 0);

@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/command/command_internal.h"
 int gm_QueryEntities(int, int, int, int);
 int gm_eval_SlotVoll(char*, int, int);
 
@@ -73,7 +73,8 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 			obj = v12;
 		}
 		if (request->f_23 != 0 && obj != 0) {
-			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (obj + 0x178), request->f_1e.c) < request->f_1f * request->f_23) {
+			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (obj + 0x178), request->f_1e.c) <
+				request->f_1f * request->f_23) {
 				return 1;
 			}
 		}

@@ -1,8 +1,8 @@
 
 
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+
+#include <string.h>
 #pragma intrinsic(memcpy, memset)
 
 void cm_EnqueueClientPacket(void*);

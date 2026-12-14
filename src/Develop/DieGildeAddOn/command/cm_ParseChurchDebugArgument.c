@@ -1,15 +1,15 @@
-#include <string.h>
-#include <stdlib.h>
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+
+#include <stdlib.h>
+#include <string.h>
 void cm_SendCopyEntityData(void*);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-
 
 /* ADDRESS: GOLD 0x004b0d40 */
 /* ADDRESS: GOLDTL 0x004b0e80 */
@@ -17,7 +17,7 @@ void cm_SendCopyEntityData(void*);
 int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 {
 	char m[0xf8];
-	char names[2][16] = { "KATHOLISCH", "EVANGELISCH" };
+	char names[2][16] = {"KATHOLISCH", "EVANGELISCH"};
 	int per;
 	char lo[4];
 	char hi[4];
@@ -39,9 +39,11 @@ int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 	}
 	if (i == 0) {
 		faith = 1;
-	} else if (i == 1) {
+	}
+	else if (i == 1) {
 		faith = 0;
-	} else {
+	}
+	else {
 		return 0;
 	}
 	argumentText += strlen(names[i]);
@@ -83,8 +85,9 @@ int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 	}
 	cnt = 0;
 	for (i = 0; i < 0x300; i++) {
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type <= 4 &&
-			((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].side == faith) {
+		if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index != 0xffff &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type <= 4 &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].side == faith) {
 			cnt++;
 		}
 	}
