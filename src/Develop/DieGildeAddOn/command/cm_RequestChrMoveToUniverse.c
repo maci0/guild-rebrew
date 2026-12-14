@@ -1,6 +1,6 @@
-#include <string.h>
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
-void cm_EnqueueClientPacket(void*);
+#include <string.h>
 
 #include "Develop/Units/Error/error_message.h"
 
@@ -21,5 +21,5 @@ void cm_RequestChrMoveToUniverse(int a1, int a2, int a3, char* dummyName)
 	else {
 		ReportClientMessage("cm_RequestChrMoveToUniverse(): dummyname is too long...");
 	}
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

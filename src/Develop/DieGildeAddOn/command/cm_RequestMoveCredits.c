@@ -1,5 +1,5 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b2b60 */
 /* ADDRESS: GOLD 0x004c47e0 */
@@ -13,7 +13,7 @@ void cm_RequestMoveCredits(int dst_id, int src_id, char kind, int amount)
 	*(int*) (buf + 0x14) = src_id;
 	buf[0x1c] = kind;
 	*(int*) (buf + 0x1d) = amount;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }
 
 /* ADDRESS: GOLDDE 0x004b2bb0 */
@@ -28,5 +28,5 @@ void cm_RequestTransferCurrencyNoKill(int destId, int srcId, char slotKind, int 
 	*(int*) (buf + 0x14) = srcId;
 	buf[0x1c] = slotKind;
 	*(int*) (buf + 0x1d) = amount;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
 }
