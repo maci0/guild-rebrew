@@ -259,14 +259,14 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 						sel = 0;
 						p = 0;
 					}
-					else if (cb) {
+					else if (!cb) {
+						d2_DialogCloseRequested = 1;
+						res = ent;
+					}
+					else {
 						d2_SetFormVisibility(dlg, 0);
 						res = cb(ent, 0) ? ent : 0;
 						d2_SetFormVisibility(dlg, 1);
-					}
-					else {
-						d2_DialogCloseRequested = 1;
-						res = ent;
 					}
 				}
 			}

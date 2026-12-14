@@ -167,9 +167,9 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 	out1[0] = 4;
 	*(int*) (out1 + 4) = e2->entity_id.s32;
 	*(int*) (out1 + 8) = -1;
-	*(int*) (out2 + 4) = rec[best * 3];
-	*(int*) (out2 + 8) = rec[best * 3 + 1];
 	out2[0] = 0x14;
+	*(int*) (out2 + 8) = rec[best * 3 + 1];
+	*(int*) (out2 + 4) = rec[best * 3];
 	*(int*) (out2 + 0x10) = rec[best * 3 + 2];
 	return 0x33;
 #undef AI_CREDIT_THRESHOLD_1

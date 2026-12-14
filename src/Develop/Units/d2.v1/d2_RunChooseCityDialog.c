@@ -81,14 +81,8 @@ void d2_FreeWindowSlot(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_ScreenHeight (*(short*) 0xfb9070)
 #define d2_ViewportWidth (*(short*) 0xfb9072)
-#define main_LoopFlags (*(int*) 0x760638)
-#define cut_EventLoopFlags (*(int*) 0x60d340)
-#define gm_PlayerCount (*(unsigned char*) 0x6248a4)
-#define vfs_RootDir (*(int*) 0x6333fc)
 #define g_14b5e50 (*(int*) 0x144acf0)
 #define g_14b5e54 (*(int*) 0x144acf4)
-#define d2_CurrentWindowId (*(int*) 0x6ed938)
-#define d2_SelectedPlayerName ((char*) 0x75dec0)
 #define CITY_ACCEPT_ACTION 0
 #define CITY_HIGHLIGHT_MODEL 0x625174
 #define CITY_HIGHLIGHT_ANIMATION 0x625154

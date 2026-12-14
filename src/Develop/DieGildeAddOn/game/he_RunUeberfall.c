@@ -70,7 +70,6 @@ void he_RunUeberfall(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
-#define d3_CurrentContextIndex (*(int*) 0x633444)
 #define flt_inv_42 (*(float*) 0x5ecedc)
 #endif
 	int count;

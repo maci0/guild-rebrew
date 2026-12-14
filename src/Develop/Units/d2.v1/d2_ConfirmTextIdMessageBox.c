@@ -51,7 +51,6 @@ void d2_DestroyForm(int);
 #define s_68d730 ((char*) 0x60ea74)
 #define s_68d74c ((char*) 0x60ea90)
 #define s_68d760 ((char*) 0x60eaa4)
-#define d2_ConfirmTextMsgBoxLock (*(char*) 0x6f2f95)
 #endif
 
 /* ADDRESS: GOLDDE 0x005c1410 */

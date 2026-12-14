@@ -410,8 +410,6 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 {
 #if defined(REBREW_GOLDDE)
 /* German operands paired with the native TL body; raw ones have no GOLDDE owner yet. */
-#define d2_Controls (*(char**) 0xfbb300)
-#define d2_CurrentElementId (*(int*) 0x627b78)
 #define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont d2_DefaultFontId
 #define d2_MouseX (*(int*) 0xfb66e0)

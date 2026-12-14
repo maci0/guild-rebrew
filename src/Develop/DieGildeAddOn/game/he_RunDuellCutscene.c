@@ -73,8 +73,8 @@ void he_RunDuellCutscene(Order_54fd60* o)
         if (a != 0) {
             if (b != 0) {
                 memset(msg, 0, sizeof(msg));
-                ((CM_CUTSCENE_PACKET_04*) msg)->f_c = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
                 ((CM_CUTSCENE_PACKET_04*) msg)->f_34 = a->id;
+                ((CM_CUTSCENE_PACKET_04*) msg)->f_c = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
                 ((CM_CUTSCENE_PACKET_04*) msg)->f_1c = gm_GameTimeHour;
                 msg[8] = 4;
                 msg[0x26] = 0xa2;

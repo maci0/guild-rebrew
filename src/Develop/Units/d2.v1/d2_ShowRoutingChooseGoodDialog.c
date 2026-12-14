@@ -32,7 +32,6 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 #define ROUTE_CALLBACK ((int) d2_ShowRoutingChooseGoodDialog)
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT (*(unsigned char**) &g_entity_type_table)
-#define gm_CollectedTradeItemCount (*(unsigned short*)0x76fdc4)
 #define gm_CollectedTradeItemIds ((int*)0x889400)
 #define d2_ObjektNameTable ((int*)0x143c860)
 #define ROUTE_VALUE(t, field, offset) (*(unsigned int*)(*(char**)0xf8f080 + (t)*0x2ec + (offset)))

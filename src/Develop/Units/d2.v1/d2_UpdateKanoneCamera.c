@@ -52,9 +52,9 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 			*(float*) (o + 0x60) = 0;
 			*(int*) (o + 0x80) = io_ActiveCursorX;
 			*(int*) (o + 0x88) = 1;
-			*(int*) (o + 0x84) = io_ActiveCursorY;
-			*(float*) (o + 0x5c) = 0;
 			*(float*) (o + 0x58) = 0;
+			*(float*) (o + 0x5c) = 0;
+			*(int*) (o + 0x84) = io_ActiveCursorY;
 			*(float*) (o + 0x54) = 0;
 			goto tail;
 		}

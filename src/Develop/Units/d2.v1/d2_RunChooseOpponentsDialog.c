@@ -52,7 +52,6 @@ void d2_UpdateWindowSpriteBounds(int);
 #define g_14b5e48 (*(int*) 0x144ace8)
 #define g_14b5e4c (*(int*) 0x144acec)
 #define g_14b5e38 (*(char**) 0x144acd8)
-#define str_menu_choose_opponents ((char*) 0x6251f8)
 #endif
 
 /* ADDRESS: GOLDDE 0x00525680 */

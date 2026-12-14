@@ -178,8 +178,8 @@ int gm_UpdateDisasterState()
 		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
 		ev[0x36] = 1;
-		*(int*) (ev + 0x9c) = 1000;
 		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
+		*(int*) (ev + 0x9c) = 1000;
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
 			gm_AddTime(

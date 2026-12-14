@@ -34,7 +34,6 @@ int gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
 
 #if defined(REBREW_GOLD)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
-#define str_privillegien_Beweise_Details ((char*) 0x62cd7c)
 #endif
 
 /* ADDRESS: GOLDTL 0x005d9f70 */

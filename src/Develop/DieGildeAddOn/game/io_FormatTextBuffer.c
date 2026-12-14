@@ -87,7 +87,6 @@ int sprintf(char*, const char*, ...);
 
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
 #if defined(REBREW_GOLDDE)
-#define txt_EntryVariantKinds ((int*)0x115ff20)
 #define io_DirectivePrefixB ((char **)0x144a360)
 #define io_DirectivePrefixU ((char **)0x144a36c)
 #define io_DirectivePrefixE ((char **)0x144a378)
