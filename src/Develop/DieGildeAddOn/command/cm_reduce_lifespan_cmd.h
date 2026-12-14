@@ -5,11 +5,11 @@
 #pragma pack(push, 1)
 /* SIZE 0x9c */
 typedef struct CM_REDUCE_LIFESPAN_CMD {
-    unsigned char pad_0[0x10]; /* +0x000 */
-    int f_10; /* +0x010 */
-    int f_14; /* +0x014 */
-    char f_18; /* +0x018 */
-    unsigned char pad_19[0x83]; /* +0x019 */
+	unsigned char pad_0[0x10];  /* +0x000 */
+	int f_10;                   /* +0x010 */
+	int f_14;                   /* +0x014 */
+	char f_18;                  /* +0x018 */
+	unsigned char pad_19[0x83]; /* +0x019 */
 } CM_REDUCE_LIFESPAN_CMD;
 #pragma pack(pop)
 

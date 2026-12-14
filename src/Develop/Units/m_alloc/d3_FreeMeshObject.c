@@ -2,14 +2,13 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-
 /* ADDRESS: GOLDDE 0x00447cd0 */
 void d3_FreeMeshObject(char* o)
 {
 	char* owner;
 
 	owner = *(char**) (o + 0x2f4);
-	if (owner == ((char*)d3_ActiveScene)) {
+	if (owner == ((char*) d3_ActiveScene)) {
 		*(char**) (*(char**) (o + 0x314) + 0x318) = *(char**) (o + 0x318);
 		*(char**) (*(char**) (o + 0x318) + 0x314) = *(char**) (o + 0x314);
 		if (o == *(char**) (owner + 0xa4)) {
@@ -18,7 +17,8 @@ void d3_FreeMeshObject(char* o)
 		if (o == *(char**) (owner + 0xa8)) {
 			*(char**) (owner + 0xa8) = *(char**) (o + 0x314);
 		}
-	} else {
+	}
+	else {
 		d3_UnlinkFromRenderList(o);
 	}
 	if (*(int*) (o + 0xdc) != 0) {

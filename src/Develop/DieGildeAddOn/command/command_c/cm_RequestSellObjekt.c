@@ -1,12 +1,9 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+#include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(1)
@@ -16,7 +13,6 @@ struct good {
 	char pad1[0x24c];
 };
 #pragma pack()
-
 
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
@@ -45,7 +41,7 @@ void cm_RequestSellObjekt(char* e)
 	char* r;
 	char* q;
 	int n;
-	struct BUILDING_PROTOTYPE * p;
+	struct BUILDING_PROTOTYPE* p;
 
 	n = 0;
 	amt = 0;
@@ -59,7 +55,7 @@ void cm_RequestSellObjekt(char* e)
 				if (n >= 16) {
 					break;
 				}
-				p = &((struct BUILDING_PROTOTYPE *)lpGebaeudePROT)[*c];
+				p = &((struct BUILDING_PROTOTYPE*) lpGebaeudePROT)[*c];
 				if (gm_GetBuildingTypeCategory(*c) == 1 || p->category == 9) {
 					list[n++] = c;
 				}
@@ -72,23 +68,49 @@ void cm_RequestSellObjekt(char* e)
 						r = gm_QueryEntities(*(int*) (sel + 0x5d), 2, 6, r, 0x116);
 					}
 					if (r != 0) {
-						for (q = gm_QueryEntities(((OBJECT_INSTANCE*) r)->children, 1, 5); q != 0; q = gm_NextEntityQueryMatch()) {
+						for (q = gm_QueryEntities(((OBJECT_INSTANCE*) r)->children, 1, 5); q != 0;
+							 q = gm_NextEntityQueryMatch()) {
 							v = gm_GetMsgField(r, q);
 							v = (v * 0.25f);
 							if (v < 1) {
 								v = 1;
 							}
-							sprintf(dbg, "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)", -1, ((OBJECT_INSTANCE*) r)->entity_id.s32,
-							    ((OBJECT_INSTANCE*) q)->type.u16, v, gm_ActiveTownIndex, 0);
-							cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) r)->entity_id.s32, ((OBJECT_INSTANCE*) q)->type.u16, v, gm_ActiveTownIndex, 0);
+							sprintf(
+								dbg,
+								"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
+								-1,
+								((OBJECT_INSTANCE*) r)->entity_id.s32,
+								((OBJECT_INSTANCE*) q)->type.u16,
+								v,
+								gm_ActiveTownIndex,
+								0
+							);
+							cm_SendSellObjekt(
+								-1,
+								((OBJECT_INSTANCE*) r)->entity_id.s32,
+								((OBJECT_INSTANCE*) q)->type.u16,
+								v,
+								gm_ActiveTownIndex,
+								0
+							);
 							amt = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) q)->type.u16, gm_ActiveTownIndex) * v + amt);
 						}
 					}
 				}
-				if (((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 6 && amt != 0) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 6 &&
+					amt != 0) {
 					io_FormatTextBuffer(msg, 0x10b7, sel, amt);
-					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
-					    msg, 0, 0x5ec, *(int*) (sel + 1), -1, 0, 0);
+					he_MessageBoxQuickjump(
+						((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
+						((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
+						msg,
+						0,
+						0x5ec,
+						*(int*) (sel + 1),
+						-1,
+						0,
+						0
+					);
 				}
 			}
 		}

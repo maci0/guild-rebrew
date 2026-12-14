@@ -5,9 +5,9 @@
 #pragma pack(push, 1)
 /* SIZE 0x9c */
 typedef struct CM_CANCEL_CHARACTER_ACTIONS_CMD {
-    unsigned char pad_0[0x10]; /* +0x000 */
-    int f_10; /* +0x010 */
-    unsigned char pad_14[0x88]; /* +0x014 */
+	unsigned char pad_0[0x10];  /* +0x000 */
+	int f_10;                   /* +0x010 */
+	unsigned char pad_14[0x88]; /* +0x014 */
 } CM_CANCEL_CHARACTER_ACTIONS_CMD;
 #pragma pack(pop)
 

@@ -1,7 +1,6 @@
-#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Msx/msx.h"
-
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 extern char str_CHAPTER_5_G_MAIN[];
 extern char str_CHAPTER_5_F_DONE[];
@@ -255,7 +254,8 @@ int* d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[5] = 290.0f;
 		((float*) p[0x19])[6] = 600.0f;
 		((float*) p[0x19])[7] = 305.0f;
-	} else if (TUTORIAL_SCREEN_WIDTH == 1024) {
+	}
+	else if (TUTORIAL_SCREEN_WIDTH == 1024) {
 		((float*) p[0x19])[0] = 250.0f;
 		((float*) p[0x19])[1] = 255.0f;
 		((float*) p[0x19])[2] = 400.0f;
@@ -264,7 +264,8 @@ int* d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[5] = 450.0f;
 		((float*) p[0x19])[6] = 710.0f;
 		((float*) p[0x19])[7] = 390.0f;
-	} else {
+	}
+	else {
 		((float*) p[0x19])[0] = 626.0f;
 		((float*) p[0x19])[1] = 350.0f;
 		((float*) p[0x19])[2] = 636.0f;
@@ -286,7 +287,8 @@ int* d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[16] = 310.0f;
 		((float*) p[0x19])[17] = 700.0f;
 		((float*) p[0x19])[18] = 310.0f;
-	} else if (TUTORIAL_SCREEN_WIDTH == 1024) {
+	}
+	else if (TUTORIAL_SCREEN_WIDTH == 1024) {
 		((float*) p[0x19])[11] = 924.0f;
 		((float*) p[0x19])[12] = 310.0f;
 		((float*) p[0x19])[13] = 924.0f;
@@ -295,7 +297,8 @@ int* d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[16] = 310.0f;
 		((float*) p[0x19])[17] = 924.0f;
 		((float*) p[0x19])[18] = 310.0f;
-	} else {
+	}
+	else {
 		((float*) p[0x19])[11] = 560.0f;
 		((float*) p[0x19])[12] = 420.0f;
 		((float*) p[0x19])[13] = 710.0f;

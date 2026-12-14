@@ -1,7 +1,8 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
+
+#include <string.h>
 
 /* Inferred name. */
 /* ADDRESS: GOLDTL 0x004c9ee0 */
@@ -18,8 +19,9 @@ int cm_ExCreateCutsceneEntry(char* command, char* result)
 		ReportClientMessage("cm_ExAllocCutscene(): Cutscene-Queue is full!");
 		return 1;
 	}
-	if (gm_ClientModeFlags & 4)
+	if (gm_ClientModeFlags & 4) {
 		entry[0x26] |= 0x80;
+	}
 	if (result != 0) {
 		result[0] = 1;
 		result[1] = 9;

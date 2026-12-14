@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x004c6700 */

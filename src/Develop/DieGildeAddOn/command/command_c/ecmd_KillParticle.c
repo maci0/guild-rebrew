@@ -1,29 +1,28 @@
 #if defined(REBREW_GOLD)
-int m_is_tracked(void *);
+int m_is_tracked(void*);
 void d3_DestroyEffect(int);
 void evt_LogScriptError(int, int, int);
 
-extern char *evt_CurrentScript;
+extern char* evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040edc0 */
-int ecmd_KillParticle(int *p)
+int ecmd_KillParticle(int* p)
 {
 	int g;
 
-	if (m_is_tracked((void *)*p) != 0) {
+	if (m_is_tracked((void*) *p) != 0) {
 		d3_DestroyEffect(*p);
 		return 0;
 	}
-	g = *(int *)&evt_CurrentScript;
+	g = *(int*) &evt_CurrentScript;
 	/* GOLD string at 0x5f2908: "ecmd_KillParticle: invalid handle..."; no named data row yet. */
-	evt_LogScriptError(g, *(int *)(g + 0x118), 0x5f2908);
+	evt_LogScriptError(g, *(int*) (g + 0x118), 0x5f2908);
 	return 0;
 }
 #else
 extern char* evt_CurrentScript;
 
-#include "../command_internal.h"
 #include "../../../Units/Error/error.h"
-
+#include "../command_internal.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 int d3_FreeMeshObject(int);
 int evt_LogScriptError(void*, int, char*);
@@ -36,8 +35,13 @@ int ecmd_KillParticle(int cmd)
 	e = m_is_tracked(*(int*) cmd);
 	if (e != 0) {
 		d3_FreeMeshObject(*(int*) cmd);
-	} else {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "ecmd_KillParticle: invalid handle...");
+	}
+	else {
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"ecmd_KillParticle: invalid handle..."
+		);
 	}
 	return 0;
 }

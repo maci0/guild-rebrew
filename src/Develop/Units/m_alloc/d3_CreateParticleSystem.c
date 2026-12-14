@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_particle_system.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern char* d3_TextureBank;
 int d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
 void d3_LoadTextureSurfaceTl(int h);
@@ -22,7 +22,7 @@ char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, 
 			d3_LoadTextureSurfaceTl(assetHandle);
 			s = m_alloc(0x31c, "d3_par:ParticleSystem");
 			s->f_dc = assetHandle;
-			i = (assetHandle - (int)d3_TextureBank) / 0x70;
+			i = (assetHandle - (int) d3_TextureBank) / 0x70;
 			s->f_d8.s32 = entryCount;
 			s->f_e4.f32 = a3;
 			s->f_e0 = i;
@@ -56,14 +56,14 @@ char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, 
 				*(int*) (s->f_28.p + i * 0x54 + 0x4c) = -1;
 			}
 			s->f_2ff |= 2;
-			d3_InitSceneObject(((char *) s) + 0xe8);
+			d3_InitSceneObject(((char*) s) + 0xe8);
 			s->f_2e4 = a4;
 			s->f_2f4 = d3_ActiveScene;
 			s->f_318 = d3_SceneRenderListTail;
 			s->f_314 = d3_SceneRenderListTailSentinel;
-			*(char**) (d3_SceneRenderListTail + 0x314) = (char *) s;
-			d3_SceneRenderListTail = (char *) s;
+			*(char**) (d3_SceneRenderListTail + 0x314) = (char*) s;
+			d3_SceneRenderListTail = (char*) s;
 		}
 	}
-	return (char *) s;
+	return (char*) s;
 }

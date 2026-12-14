@@ -8,7 +8,11 @@ int TriggerEmitter(char** emitterRef)
 
 	p = *emitterRef;
 	if (m_is_tracked(p) == 0) {
-		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "TriggerEmitter: invalid handle...");
+		evt_LogScriptError(
+			*(void**) &evt_CurrentScript,
+			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
+			"TriggerEmitter: invalid handle..."
+		);
 		return 0;
 	}
 	p[0xd5] |= 2;

@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* cm_ChkCutsceneReady(void* p);
 CUTSCENE_RECORD* cut_FindCutsceneById(int id);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);

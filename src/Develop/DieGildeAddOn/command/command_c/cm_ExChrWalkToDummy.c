@@ -1,7 +1,8 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdio.h>
+#include <string.h>
 
 char* ch_FindCharacterByName(char*);
 char* gm_FindRecordById(int);
@@ -11,7 +12,6 @@ int init_AllocateGebaeudeSceneSlot(char*);
 void d3_SelectSceneContext(int, int);
 char* d3_FindSceneObject(int, int, int, char*);
 char* ch_CreateAction(char*, int, int);
-
 
 #if defined(REBREW_GOLD)
 #define CHR_DUMMY_SCENE_STRIDE 992
@@ -37,34 +37,45 @@ int cm_ExChrWalkToDummy(char* a1, char* a2)
 	r = 0;
 	sprintf(buf, "sp_%i", *(int*) (a1 + 0x10));
 	character = ch_FindCharacterByName(buf);
-	if (character == 0)
+	if (character == 0) {
 		return 1;
-	if (*(int*) (a1 + 0x18) != -1)
+	}
+	if (*(int*) (a1 + 0x18) != -1) {
 		s = gm_FindRecordById(*(int*) (a1 + 0x18));
-	else
+	}
+	else {
 		r = gm_SearchTable67(*(int*) (a1 + 0x14));
+	}
 	saved = d3_CurrentContextIndex;
-	if (*(int*) (a1 + 0x18) != -1)
+	if (*(int*) (a1 + 0x18) != -1) {
 		k = init_EnsureObjektSceneContext(s);
-	else if (*(int*) (a1 + 0x14) != -1)
+	}
+	else if (*(int*) (a1 + 0x14) != -1) {
 		k = init_AllocateGebaeudeSceneSlot(r);
-	else
+	}
+	else {
 		k = 0;
-	if (k == -1)
+	}
+	if (k == -1) {
 		return 2;
-	if (ch_SceneBusyTable[k * CHR_DUMMY_SCENE_STRIDE] != 0)
+	}
+	if (ch_SceneBusyTable[k * CHR_DUMMY_SCENE_STRIDE] != 0) {
 		return 3;
+	}
 	if (a1[0x1c] != 0) {
 		d3_SelectSceneContext(k, 1);
 		dummy = d3_FindSceneObject(0, 0x160, 0, a1 + 0x1c);
 		d3_SelectSceneContext(saved, 1);
-		if (dummy == 0)
+		if (dummy == 0) {
 			return 4;
+		}
 		ch_QueueStandUpAnimation(character, "sitzend/aufstehen");
 		queuedWalk = ch_QueueWalkToDummy(character, dummy);
-		if (queuedWalk != 0)
+		if (queuedWalk != 0) {
 			strcpy(queuedWalk + 0x70, "cm_ExChrWalkToDummy");
-	} else {
+		}
+	}
+	else {
 		ch_QueueStandUpAnimation(character, "sitzend/aufstehen");
 		ch_CreateAction(character, 0x39, k);
 	}

@@ -1,8 +1,9 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include <string.h>
-#include "Develop/Units/m_alloc/d3_floor_spec.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/d3_floor_spec.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <string.h>
 
 typedef struct {
 	unsigned int n;
@@ -43,7 +44,7 @@ int sprintf(char*, const char*, ...);
 
 #pragma optimize("y", off)
 
-static __inline void fill0(char* dst, int size)
+__inline static void fill0(char* dst, int size)
 {
 	char* d;
 	int n;
@@ -102,7 +103,7 @@ void d3_InitFloorGrid(Grid* g)
 /* Load one terrain patch: derive the two file names under boden/, read the
  * height and texture maps, clone or load the water maps and build the patch
  * object the renderer indexes. */
-static __inline void copy_43fa10(void* dst, const void* src, int size)
+__inline static void copy_43fa10(void* dst, const void* src, int size)
 {
 	void* d;
 	const void* s;
