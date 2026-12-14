@@ -37244,7 +37244,8 @@ name = "str_d2_shp_GrabBit8_ShapeHeader"
 size = 29
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:22+00:00"
+updated_at = "2026-12-14T02:06:16+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067dc6c"]
 type = "char[26]"
@@ -39536,7 +39537,8 @@ name = "str_shp_t_ShapeHeader"
 size = 18
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-14T02:06:16+00:00"
+storage_kind = "literal"
 
 ["GOLDTL.0x0067f0ac"]
 type = "char[19]"
@@ -46814,9 +46816,9 @@ type = "char[29]"
 name = "str_d2_shp_GrabBit8_ShapeHeader"
 size = 29
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T02:04:43+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005fee1c".verification]
 status = "EXACT"
@@ -49433,9 +49435,9 @@ type = "char[18]"
 name = "str_shp_t_ShapeHeader"
 size = 18
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-14T02:04:43+00:00"
+storage_kind = "literal"
 
 ["GOLD.0x005fedb0".verification]
 status = "EXACT"
