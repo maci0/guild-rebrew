@@ -3,7 +3,6 @@
 
 #include <stdio.h>
 extern char str_wb[3];
-extern int* sb_BankListHead;
 
 int sbs_SaveBankFile(char* path)
 {

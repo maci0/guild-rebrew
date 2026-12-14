@@ -3,8 +3,8 @@
 
 typedef SOUND_VOICE Voice;
 
-extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x004258d0 */
 int msx_CountActiveVoices(void)

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 extern char* sb_Voices;
-extern volatile int gm_GameTicks;
 
 extern void msx_SetSampleVolume(int a0, int a1);
 extern void sb_StopVoice(void* a0, int a1);

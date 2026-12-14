@@ -38,8 +38,6 @@ VOICE_ENTRY* sb_FindVoiceBySample(int key, int* idx)
 	return result;
 }
 
-extern char* sb_BankListHead;
-
 #if defined(REBREW_GOLD)
 #define SB_UNUSED_FALLBACK ((char*) 0x01460a60)
 #elif defined(REBREW_GOLDDE)

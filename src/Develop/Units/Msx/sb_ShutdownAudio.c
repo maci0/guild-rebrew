@@ -1,6 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void* sbs_ActivePreviewSample;
-extern void* sbs_PreviewSampleData;
+#include "Develop/Units/Msx/msx.h"
 void sbs_DestroySB(void);
 void msx_ReleaseSampleHandle(void* p);
 

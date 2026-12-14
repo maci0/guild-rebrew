@@ -1,17 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int sb_WaveDriver;
-extern int* sb_BankListHead;
-extern char sb_NullSampleBank[];
+#include "Develop/Units/Msx/msx.h"
 #include <stdio.h>
 #include <string.h>
-extern char sb_LogBuffer[256];
 char* sb_FindBankByPath(char*);
 char* sb_GetLastBank(void);
 void* m_alloc(unsigned int, char*);
 void m_FreeTracked(void*);
 void sb_LoadEntry(char*, char*);
 /* DATA TODO: 0x633194, 0x6331a8, bank state in .data; 0x1460920 log buffer, .data virtual tail. */
-extern char sb_SampleBasePath[];
 
 typedef struct Bank Bank;
 

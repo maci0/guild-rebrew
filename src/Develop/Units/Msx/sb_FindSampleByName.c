@@ -18,7 +18,6 @@ struct Bank {
 	Bank* next;
 };
 
-extern int* sb_BankListHead;
 extern char g_14cbc20[];
 
 /* ADDRESS: GOLDDE 0x0041f3b0 */

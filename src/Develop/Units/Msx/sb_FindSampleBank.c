@@ -1,5 +1,4 @@
 #include "Develop/Units/Msx/msx.h"
-extern int* sb_BankListHead;
 
 /* ADDRESS: GOLDDE 0x0041f740 */
 char* sb_FindSampleBank(char* key)

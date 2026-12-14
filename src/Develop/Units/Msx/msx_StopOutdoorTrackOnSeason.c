@@ -6,24 +6,13 @@
 
 #include <string.h>
 
-extern volatile int gm_GameTicks;
-extern float msx_MusicFrequency;
-extern float flt_0_0;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+extern float flt_240000_0;
 #ifdef REBREW_GOLD
 extern float flt_1_0;
 #endif
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_240000_0;
-extern int msx_LastMusicSeason;
-extern int msx_LastLocationCheckTick;
-extern int msx_PauseLengthMs;
-extern char* msx_LastSelectedBuilding;
-extern char* msx_LastVisitedBuilding;
-extern int msx_PauseStartTime;
-extern char msx_SeasonTrackLogBuf[];
-extern char msx_LastOutdoorTrackName[];
-extern char* d2_InteriorBuilding;
-extern pos14_7f4c00 gm_GameTime;
 
 int msx_FindActiveGroup(void);
 int msx_FindGroupByKey(int);

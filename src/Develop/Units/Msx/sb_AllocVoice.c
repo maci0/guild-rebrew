@@ -3,8 +3,8 @@
 #include "Develop/client_types.h"
 typedef SOUND_VOICE Voice;
 
-extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 void msx_InitSample(int h);
 
 /* ADDRESS: GOLDDE 0x0041f830 */

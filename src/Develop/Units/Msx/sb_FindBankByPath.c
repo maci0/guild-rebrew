@@ -1,5 +1,5 @@
 #include <string.h>
-extern int* sb_BankListHead;
+#include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDDE 0x0041f5b0 */
 int* sb_FindBankByPath(int needle)

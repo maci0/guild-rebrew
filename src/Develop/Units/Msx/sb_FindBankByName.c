@@ -1,4 +1,4 @@
-extern int* sb_BankListHead;
+#include "Develop/Units/Msx/msx.h"
 
 int _strnicmp(int, int, int);
 

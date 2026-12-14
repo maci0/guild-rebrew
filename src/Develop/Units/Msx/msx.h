@@ -132,6 +132,7 @@ void msx_StartLocationTrack(void);
 int msx_StartStream(int a1);
 void msx_UpdateTracks(void);
 extern SOUND_VOICE sb_DummyVoice;
+extern char* sb_BankListHead;
 int sb_EnsureSampleMemory(int need);
 char* sb_FindOldestUnusedSample(void);
 char* sb_GetLastBank(void);
@@ -192,9 +193,5 @@ extern void * sbs_ActivePreviewSample;
 extern void * sbs_PreviewSampleData;
 #endif
 
-
-#ifndef REBREW_SERVER
-extern int d3snd_SourceCount;
-#endif
 
 #endif

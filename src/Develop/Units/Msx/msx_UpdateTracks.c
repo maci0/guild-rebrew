@@ -1,6 +1,5 @@
 #include "msx.h"
 
-extern int msx_TrackFadeDuration;
 extern volatile int gm_GameTicks;
 
 int msx_SetStreamVolume(int h, int v);

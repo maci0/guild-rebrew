@@ -1,7 +1,6 @@
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/Msx/msx.h"
-
-extern unsigned char d3snd_AmbientEnabled;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004c2d50 */
 /* ADDRESS: GOLDDE 0x004b0800 */

@@ -1,4 +1,4 @@
-extern int msx_TrackFadeDuration;
+#include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDTL 0x00420200 */
 /* ADDRESS: GOLDDE 0x0041d160 */

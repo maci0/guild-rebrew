@@ -1,9 +1,7 @@
 #include "Develop/Units/Msx/sbs_set_record.h"
 
 #include <string.h>
-extern void* sbs_ActivePreviewSample;
-extern void* sbs_PreviewSampleData;
-extern int sb_WaveDriver;
+#include "Develop/Units/Msx/msx.h"
 extern char str_pct_lang[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

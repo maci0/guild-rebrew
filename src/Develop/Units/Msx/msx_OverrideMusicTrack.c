@@ -1,8 +1,6 @@
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/Msx/msx.h"
-
-extern float flt_0_0;
-extern unsigned char d3snd_AmbientEnabled;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004b0770 */
 void msx_OverrideMusicTrack(char* snd)

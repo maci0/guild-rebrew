@@ -15,8 +15,8 @@ typedef struct {
 	int f2c;
 } Voice;
 
-extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 void sb_StopVoice(Voice* v, int a);
 
 void sb_StopAllVoices(int fade)
