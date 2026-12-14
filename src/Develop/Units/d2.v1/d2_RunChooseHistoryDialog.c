@@ -55,53 +55,46 @@ void hst_SetHistoryScrollMode(unsigned char);
 #define g_7e242c (*(int*)0x75e5ec)
 #define d2_PlayerHeadIcon (*(int*)0x75e628)
 #define main_LoopFlags (*(int*)0x760638)
-#define HISTORY_MODE_ADDRESS 0x6f365c
 #define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*)0x6f0724)
-#define HISTORY_FLAGS_ADDRESS 0x6f23f8
 #define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1440da4
-#define HISTORY_PROFESSION_ADDRESS 0x75e5a3
-#define HISTORY_STATS_ADDRESS 0x75e5f0
-#define HISTORY_HEAD_NAME_ADDRESS 0x624edc
 #define HISTORY_ENTER_SCRIPT 0x62512c
 #define HISTORY_LEAVE_SCRIPT 0x625110
-#define HISTORY_CALLBACK 0x536be0
 #define HISTORY_ACCEPT_ACTION 0
 #elif defined(REBREW_GOLDDE) /* German twins GOLDDE 0x524ec0: paired native operands (D18) */
-#define HISTORY_MODE_ADDRESS 0x71f81c
+extern int d2_HistoryMessageBoxForm;
+extern char str_Startmenu_B_Persoenliches_esc[30];
+extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*)0x71bbf4)
-#define HISTORY_FLAGS_ADDRESS 0x71d8d0
-#define HISTORY_PARENT_DIALOG_ADDRESS 0x64dbc8
+#define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1450e64
-#define HISTORY_PROFESSION_ADDRESS 0x78a763
-#define HISTORY_STATS_ADDRESS 0x78a7b0
-#define HISTORY_HEAD_NAME_ADDRESS 0x64e17c
-#define HISTORY_ENTER_SCRIPT 0x64e3cc
-#define HISTORY_LEAVE_SCRIPT 0x64e3b0
-#define HISTORY_CALLBACK 0x524ec0
+#define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
+#define HISTORY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
 #define HISTORY_ACCEPT_ACTION 2
 #else
-#define HISTORY_MODE_ADDRESS 0x7766fc
+extern int d2_HistoryMessageBoxForm;
+extern char str_Startmenu_B_Persoenliches_esc[30];
+extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*)0x7728d4)
-#define HISTORY_FLAGS_ADDRESS 0x7747b0
-#define HISTORY_PARENT_DIALOG_ADDRESS 0x6a37f8
+#define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS 0x14abf04
-#define HISTORY_PROFESSION_ADDRESS 0x7e23e3
-#define HISTORY_STATS_ADDRESS 0x7e2430
-#define HISTORY_HEAD_NAME_ADDRESS 0x6a3db4
-#define HISTORY_ENTER_SCRIPT 0x6a4040
-#define HISTORY_LEAVE_SCRIPT 0x6a4024
-#define HISTORY_CALLBACK 0x53dc20
+#define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
+#define HISTORY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
 #define HISTORY_ACCEPT_ACTION 2
 #endif
-
-#if defined(REBREW_GOLD)
-#define ADDR_68116C 0x602504
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x524ec0: addresses read from its body (D18) */
-#define ADDR_68116C 0x62b7bc
-#else
-#define ADDR_68116C 0x68116c
-#endif
+extern int d2_HistorySpeedMode;
+extern unsigned char gm_ClientModeFlags;
+extern char d2_MenuPlayerSetup[];
+extern char str_patrizier_MANN2[16];
+extern char str_Menu_CHOOSEHISTORY[19];
+int d2_RunChooseHistoryDialog(void);
+#define HISTORY_MODE_ADDRESS ((int) &d2_HistorySpeedMode)
+#define HISTORY_FLAGS_ADDRESS ((int) &gm_ClientModeFlags)
+#define HISTORY_PROFESSION_ADDRESS ((int) (d2_MenuPlayerSetup + 3))
+#define HISTORY_STATS_ADDRESS ((int) (d2_MenuPlayerSetup + 0x50))
+#define HISTORY_HEAD_NAME_ADDRESS ((int) str_patrizier_MANN2)
+#define HISTORY_CALLBACK ((int) d2_RunChooseHistoryDialog)
+#define ADDR_68116C ((int) str_Menu_CHOOSEHISTORY)
 /* ADDRESS: GOLDTL 0x0053dc20 */
 /* ADDRESS: GOLDDE 0x00524ec0 */
 int d2_RunChooseHistoryDialog(void)

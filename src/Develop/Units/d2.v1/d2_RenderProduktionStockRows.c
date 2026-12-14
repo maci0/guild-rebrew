@@ -70,9 +70,12 @@ void d2_DestroyGuiElement(int);
 #define D2_CTL_V1EC(i) (*&((D2_CONTROL_TL*)d2_Controls)[(i)].value_1ec)
 #define D2_CTL_V1F4(i) (*&((D2_CONTROL_TL*)d2_Controls)[(i)].value_1f4.real)
 #define D2_DESTROY_ELEM d2_DestroyElement
-#define ADDR_6AA164 STOCK_ADDR(0x6aa164, 0x65430c)
-#define ADDR_6AA17C STOCK_ADDR(0x6aa17c, 0x654324)
-#define ADDR_6AA194 STOCK_ADDR(0x6aa194, 0x65433c)
+extern char str_C_i_ii_s_zu_A_1S[22];
+extern char str_C_i_ii_1s_A_1S_ab[23];
+extern char str_C_i_ii_1s_A_1S[20];
+#define ADDR_6AA164 ((int) str_C_i_ii_s_zu_A_1S)
+#define ADDR_6AA17C ((int) str_C_i_ii_1s_A_1S_ab)
+#define ADDR_6AA194 ((int) str_C_i_ii_1s_A_1S)
 #endif
 #define g_row_type(r) (*(int*) ((r) + 0x00))
 #define g_row_cat(r, k) (*(int*) ((r) + 0x04 + (k) * 4))

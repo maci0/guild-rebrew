@@ -185,8 +185,8 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	msg.fc = buildingEntry->entity_id.s32;
 	msg.f36 = 1;
 	msg.f28 = gm_GameTime.a;
-	msg.f2c = gm_GameTime.b;
 	msg.f30 = gm_GameTime.c;
+	msg.f2c = gm_GameTime.b;
 	msg.f34 = gm_GameTime.d;
 	msg.f58 = msg.fc;
 	cm_SendLogAction(str_building_upgrade);

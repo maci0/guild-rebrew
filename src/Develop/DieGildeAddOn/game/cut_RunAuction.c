@@ -350,7 +350,7 @@ void cut_RunAuction(int* arg)
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 7, 200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa5, (void*) building);
-		if (arg[3] == ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id) {
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == arg[3]) {
 			cm_SendSetGebBesitzer(
 				*(int*) ((char*) building + 1),
 				*(int*) (gm_CityEntity + 4),

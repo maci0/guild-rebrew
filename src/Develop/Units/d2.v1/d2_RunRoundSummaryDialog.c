@@ -81,48 +81,37 @@ void d2_CenterTopLevelWindows(int);
 #define io_LastKeyScancode (*(char*)0x1468410)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define gm_GameTime ((char*)0x770ae0)
-#define gm_EntitySlotTable ((char*)0x770b80)
-#define gm_EntityIdField ((char*)0x770b84)
-#define SUMMARY_BLACK ((char*)0x5fea18)
-#define SUMMARY_VOICE ((char*)0x60c26c)
+extern char str_BLACK[6];
+extern char str_RollenKurz_s_01[16];
+extern unsigned char g_slot_table[];
+#define gm_EntitySlotTable ((char*) g_slot_table)
+#define gm_EntityIdField ((char*) (g_slot_table + 4))
+#define SUMMARY_BLACK str_BLACK
+#define SUMMARY_VOICE str_RollenKurz_s_01
 #define SUMMARY_WINDOW_STRIDE 0x3c4
 #define SUMMARY_SCROLL_FIELD 0xf8f384
 #define SUMMARY_ACCEPT_ACTION 0
-#define ADDR_7F4E09 0x770ce9
-#define SUMMARY_INCOME_A 0x770d24
-#define SUMMARY_INCOME_B 0x770d20
-#define SUMMARY_RECEIVED 0x770d1c
-#define SUMMARY_PAID 0x770d18
-#define SUMMARY_TITLE_A 0x770ce6
-#define SUMMARY_GENDER 0x770b89
 #define SUMMARY_TAX_FORMAT 0x6253b8
 #else
+extern char str_L_s_i_R_T_A[18];
 #define SUMMARY_BLACK "BLACK"
 #define SUMMARY_VOICE "RollenKurz_s_01"
 #define SUMMARY_WINDOW_STRIDE 0x3cc
 #define SUMMARY_ACCEPT_ACTION 2
+#define SUMMARY_TAX_FORMAT ((int) str_L_s_i_R_T_A)
 #if defined(REBREW_GOLDDE)
 #define SUMMARY_SCROLL_FIELD 0xfbb614
-#define SUMMARY_INCOME_A 0x79cee4
-#define SUMMARY_INCOME_B 0x79cee0
-#define SUMMARY_RECEIVED 0x79cedc
-#define SUMMARY_PAID 0x79ced8
-#define SUMMARY_TITLE_A 0x79cea6
-#define SUMMARY_GENDER 0x79cd49
-#define SUMMARY_TAX_FORMAT 0x64e658
-#define ADDR_7F4E09 0x79cea9
 #else
-#define SUMMARY_INCOME_A 0x7f4e44
-#define SUMMARY_INCOME_B 0x7f4e40
-#define SUMMARY_RECEIVED 0x7f4e3c
-#define SUMMARY_PAID 0x7f4e38
-#define SUMMARY_TITLE_A 0x7f4e06
-#define SUMMARY_GENDER 0x7f4ca9
-#define SUMMARY_TAX_FORMAT 0x6a4340
 #define SUMMARY_SCROLL_FIELD 0x10161b4
-#define ADDR_7F4E09 0x7f4e09
 #endif
 #endif
+#define SUMMARY_INCOME_A ((int) (gm_EntitySlotTable + 0x1a4))
+#define SUMMARY_INCOME_B ((int) (gm_EntitySlotTable + 0x1a0))
+#define SUMMARY_RECEIVED ((int) (gm_EntitySlotTable + 0x19c))
+#define SUMMARY_PAID ((int) (gm_EntitySlotTable + 0x198))
+#define SUMMARY_TITLE_A ((int) (gm_EntitySlotTable + 0x166))
+#define SUMMARY_GENDER ((int) (gm_EntitySlotTable + 0x09))
+#define ADDR_7F4E09 ((int) (gm_EntitySlotTable + 0x169))
 /* Keep this include here to preserve compiler declaration order. */
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
 /* ADDRESS: GOLD 0x00539ad0 */

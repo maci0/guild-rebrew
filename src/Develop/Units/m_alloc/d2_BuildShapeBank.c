@@ -127,7 +127,7 @@ char* d2_BuildShapeBank(char* list)
 			if (sz >= d2_MaxTextureSize) {
 				sz = d2_MaxTextureSize;
 			}
-			if (sz < 0x40) {
+			if (sz <= 0x3f) {
 				sz = 0x40;
 			}
 			cols = ((float) *(unsigned short*) (shape + 6) / (float) sz + 0.5f);

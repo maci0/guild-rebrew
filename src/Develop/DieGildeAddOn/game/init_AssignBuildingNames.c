@@ -11,15 +11,13 @@ unsigned char* gm_FindNextFilteredEntity(void);
 int gm_RandomMod(int);
 void ReportClientMessage(char*);
 
+#define BUILDING_NAME_FORMAT str_Building_name_too_long_s
 #if defined(REBREW_GOLD)
 #define BUILDING_NAME_TABLE 0x143b400
-#define BUILDING_NAME_FORMAT ((char*)0x61ab0c)
 #elif defined(REBREW_GOLDDE)
 #define BUILDING_NAME_TABLE 0x144b4c0
-#define BUILDING_NAME_FORMAT str_Building_name_too_long_s
 #else
 #define BUILDING_NAME_TABLE 0x14a6560
-#define BUILDING_NAME_FORMAT ((char*)0x69983c)
 #endif
 
 /* ADDRESS: GOLDTL 0x00515010 */

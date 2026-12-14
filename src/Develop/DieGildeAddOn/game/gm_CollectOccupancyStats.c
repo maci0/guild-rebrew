@@ -139,10 +139,10 @@ void gm_CollectOccupancyStats(float* out)
 	rec = (char*) lpGebaeudeINST;
 	for (n = 0x100; n != 0; n--) {
 		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(short*) (rec + 0x27) != -1) {
-			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) rec];
+			sum_c = sum_c + *((unsigned short*) 0x69617a + *(unsigned char*) rec * 4);
 			weight_a = weight_a + gm_BuildingSlotLimits[*(unsigned char*) rec * 4];
 			weight_b = weight_b + *((unsigned short*) 0x69617c + *(unsigned char*) rec * 4);
-			sum_c = sum_c + *((unsigned short*) 0x69617a + *(unsigned char*) rec * 4);
+			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) rec];
 			if (*((unsigned short*) 0x69617a + *(unsigned char*) rec * 4) > 0) {
 				sum_a = sum_a + proto->level;
 				sum_b = sum_b + proto->level_limit;

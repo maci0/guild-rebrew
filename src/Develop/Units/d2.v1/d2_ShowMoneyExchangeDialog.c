@@ -61,11 +61,10 @@ char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x58a6e0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x810154
-#define ADDR_7F4E18 0x79ceb8
 #else
 #define ADDR_8680B4 0x8680b4
-#define ADDR_7F4E18 0x7f4e18
 #endif
+#define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #if defined(REBREW_GOLD)
 void d2_DrawWindowFrame(int, int, int);
 void d2_ApplyElementEnabled(int, int);

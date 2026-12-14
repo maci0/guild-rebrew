@@ -1,33 +1,20 @@
 #include "Develop/Units/d3/d3_object.h"
-#ifdef REBREW_GOLD
-#define ARR_X ((int*) 0xfc50d0)
-#define ARR_Y ((int*) 0xfc50e0)
-#define ARR_Z ((int*) 0xfc29b0)
-#define STEP_X (*(int*) 0xfc2de4)
-#define STEP_Z (*(int*) 0xfc2dd0)
-#define CUR_X (*(int*) 0xfc5334)
-#define CUR_Z (*(int*) 0xfc2de8)
-#elif defined(REBREW_GOLDDE)
-#define ARR_X ((int*) 0xfe7f30)
-#define ARR_Y ((int*) 0xfe7f40)
-#define ARR_Z ((int*) 0xfe78f0)
-#define STEP_X (*(int*) 0xfe791c)
-#define STEP_Z (*(int*) 0xfe790c)
-#define CUR_X d3_RasterLeftX
-#define CUR_Z d3_RasterLeftZ
-#else
 extern int d3_RasterVertexX[];
 extern int d3_RasterVertexY[];
 extern int d3_RasterVertexZ[];
-extern int d3_RasterLeftZStep;
-extern int d3_RasterLeftXStep;
 #define ARR_X d3_RasterVertexX
 #define ARR_Y d3_RasterVertexY
 #define ARR_Z d3_RasterVertexZ
-#define STEP_X d3_RasterLeftXStep
-#define STEP_Z d3_RasterLeftZStep
 #define CUR_X d3_RasterLeftX
 #define CUR_Z d3_RasterLeftZ
+#ifdef REBREW_GOLD
+#define STEP_X (*(int*) 0xfc2de4)
+#define STEP_Z (*(int*) 0xfc2dd0)
+#else
+extern int d3_RasterLeftZStep;
+extern int d3_RasterLeftXStep;
+#define STEP_X d3_RasterLeftXStep
+#define STEP_Z d3_RasterLeftZStep
 #endif
 
 /* ADDRESS: GOLD 0x00459e40 */

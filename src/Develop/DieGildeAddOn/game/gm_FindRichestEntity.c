@@ -1,24 +1,24 @@
+extern char gm_SlotTableKindView[];
+#define RICHEST_SCAN_START ((int) gm_SlotTableKindView)
+#define RICHEST_SCAN_END ((int) (gm_SlotTableKindView + 0x65400))
 #if defined(REBREW_GOLDDE)
+extern char gm_EntitySlotTable[];
+#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define RICHEST_CACHE 0x71d07c
 #define RICHEST_CACHE_YEAR 0x6409bc
 #define RICHEST_CACHE_VALUE 0x6409c0
-#define RICHEST_SCAN_START 0x79cd42
-#define RICHEST_SCAN_END 0x802142
-#define RICHEST_ENTITY_BASE 0x79cd40
 #elif defined(REBREW_GOLD)
+extern unsigned char g_slot_table[];
+#define RICHEST_ENTITY_BASE ((int) g_slot_table)
 #define RICHEST_CACHE 0x6f1bac
 #define RICHEST_CACHE_YEAR 0x61770c
 #define RICHEST_CACHE_VALUE 0x617710
-#define RICHEST_SCAN_START 0x770b82
-#define RICHEST_SCAN_END 0x7d5f82
-#define RICHEST_ENTITY_BASE 0x770b80
 #else
+extern char gm_EntitySlotTable[];
+#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define RICHEST_CACHE 0x773d5c
 #define RICHEST_CACHE_YEAR 0x69643c
 #define RICHEST_CACHE_VALUE 0x696440
-#define RICHEST_SCAN_START 0x7f4ca2
-#define RICHEST_SCAN_END 0x85a0a2
-#define RICHEST_ENTITY_BASE 0x7f4ca0
 #endif
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;

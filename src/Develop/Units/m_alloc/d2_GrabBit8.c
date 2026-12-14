@@ -50,6 +50,7 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width, unsigned int heigh
 	unsigned int* v11;
 	int v17[864];
 
+	v8 = 0;
 	v25 = 0;
 	v16 = width;
 	v24 = 0;
