@@ -7,24 +7,24 @@
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-typedef struct HistRec {
+typedef struct HMT_HIST_REC {
 	int id;
 	int begin;
 	int end;
 	char nname[16];
 	char vname[16];
-} HistRec;
+} HMT_HIST_REC;
 /* SIZE 0x2c */
 
-typedef struct HistPair {
+typedef struct HMT_HIST_PAIR {
 	int n0;
 	int n1;
-	HistRec* r0;
-	HistRec* r1;
-} HistPair;
+	HMT_HIST_REC* r0;
+	HMT_HIST_REC* r1;
+} HMT_HIST_PAIR;
 /* SIZE 0x10 */
 
-int hmt_WriteHistoricalDfn(HistPair* p);
+int hmt_WriteHistoricalDfn(HMT_HIST_PAIR* p);
 
 /* ADDRESS: GOLD 0x004ac440 */
 /* ADDRESS: GOLDTL 0x004ac560 */
@@ -38,7 +38,7 @@ unsigned int hmt_CreateBinaryFile(void)
 	int i;
 	int id;
 	char* p;
-	HistPair hist;
+	HMT_HIST_PAIR hist;
 
 	memset(&hist, 0, sizeof(hist));
 
@@ -56,16 +56,16 @@ unsigned int hmt_CreateBinaryFile(void)
 	if (hist.n0 <= 0) {
 		return 0xffffffff;
 	}
-	hist.r1 = m_alloc((unsigned int) hist.n1 * sizeof(HistRec), "hmt_CreateBinaryFile");
+	hist.r1 = m_alloc((unsigned int) hist.n1 * sizeof(HMT_HIST_REC), "hmt_CreateBinaryFile");
 	if (hist.r1 == 0) {
 		goto err;
 	}
-	hist.r0 = m_alloc((unsigned int) hist.n0 * sizeof(HistRec), "hmt_CreateBinaryFile");
+	hist.r0 = m_alloc((unsigned int) hist.n0 * sizeof(HMT_HIST_REC), "hmt_CreateBinaryFile");
 	if (hist.r0 == 0) {
 		goto err;
 	}
-	memset(hist.r1, 0, (unsigned int) hist.n1 * sizeof(HistRec));
-	memset(hist.r0, 0, (unsigned int) hist.n0 * sizeof(HistRec));
+	memset(hist.r1, 0, (unsigned int) hist.n1 * sizeof(HMT_HIST_REC));
+	memset(hist.r0, 0, (unsigned int) hist.n0 * sizeof(HMT_HIST_REC));
 	id = 0;
 	for (i = 0; i < hist.n1; i++) {
 		hist.r1[i].id = id;

@@ -1,13 +1,14 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
 /* ADDRESS: GOLDDE 0x00596360 */
-void ls_FreeListNodes(void* p)
+void ls_FreeListNodes(HP_PROD_ENTRY* node)
 {
-	void* q;
+	HP_PROD_ENTRY* next;
 
-	q = *(void**) ((char*) p + 0x48);
-	if (q != 0) {
-		ls_FreeListNodes(q);
+	next = node->next;
+	if (next != 0) {
+		ls_FreeListNodes(next);
 	}
-	m_FreeTracked(p);
+	m_FreeTracked(node);
 }

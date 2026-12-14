@@ -6,36 +6,36 @@ extern char str_d3io_StockObjectIndices[24];
 typedef struct {
 	float u;
 	float v;
-} UvPair;
+} D3_UV_PAIR;
 
 /* SIZE 0x38 */
 typedef struct {
-	UvPair uv[3];
+	D3_UV_PAIR uv[3];
 	int idx[3];
 	int mat;
 	int tex;
 	int n[3];
-} MeshFace;
+} D3_MESH_FACE;
 
 typedef struct {
 	char pad0[0x40];
 	void* verts;
 	int nverts;
-	MeshFace* faces;
+	D3_MESH_FACE* faces;
 	int nfaces;
 	char pad50[0x240];
 	int total;
-	UvPair* uvs;
+	D3_UV_PAIR* uvs;
 	unsigned short* indices;
 	int* vrepeat;
-} MeshObj;
+} D3_MESH_OBJ;
 
 
 extern char str_d3io_StockObjectVertexRepeat[29];
 extern char str_d3io_StockObjectUV[19];
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDE 0x00440fd0 */
-void d3_GenerateVertexExpandedMesh(MeshObj* m)
+void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* m)
 {
 	int* counts;
 	int* repeat;

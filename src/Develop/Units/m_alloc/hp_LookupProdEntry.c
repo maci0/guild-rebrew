@@ -5,14 +5,14 @@
 typedef struct {
 	char key;
 	char rest[0x14];
-} Entry;
+} HP_PROD_LOOKUP_ENTRY;
 
-extern Entry hp_SpecialProdEntries[];
+extern HP_PROD_LOOKUP_ENTRY hp_SpecialProdEntries[];
 #include "Develop/client_types.h"
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
 /* ADDRESS: GOLDDE 0x005964a0 */
-Entry* hp_LookupProdEntry(char* c)
+HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char* c)
 {
 	int i;
 
@@ -24,8 +24,8 @@ Entry* hp_LookupProdEntry(char* c)
 		}
 	}
 	for (i = 0; i < 37; i++) {
-		if (((Entry*)gm_RecipeTable)[i].key == *c) {
-			return &((Entry*)gm_RecipeTable)[i];
+		if (((HP_PROD_LOOKUP_ENTRY*)gm_RecipeTable)[i].key == *c) {
+			return &((HP_PROD_LOOKUP_ENTRY*)gm_RecipeTable)[i];
 		}
 	}
 	return 0;
