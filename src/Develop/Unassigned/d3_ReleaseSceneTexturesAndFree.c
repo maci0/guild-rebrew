@@ -14,7 +14,7 @@ extern unsigned char d3_ReloadTextureSurfaces(void *p);
 extern void d3_ResetFloorTileCache(void);
 extern void d3_ReloadFloorTextureMipmaps(void *floor);
 /* ADDRESS: GOLD 0x00414b50 */
-void d3_ReleaseSceneTexturesAndFree(int param_1)
+void d3_ReleaseSceneTexturesAndFree(int scene)
 {
     unsigned char *p;
     unsigned char *fp;
@@ -22,12 +22,12 @@ void d3_ReleaseSceneTexturesAndFree(int param_1)
     int ck;
 
     i = 0;
-    if (param_1 == 0)
+    if (scene == 0)
         return;
-    d3_ReleaseSceneResourceRef(*(int *)(param_1 + 0x90));
-    if (*(int *)(param_1 + 0x38) != 0) {
-        m_FreeTracked((void *)*(int *)(param_1 + 0x38));
-        *(int *)(param_1 + 0x38) = 0;
+    d3_ReleaseSceneResourceRef(*(int *)(scene + 0x90));
+    if (*(int *)(scene + 0x38) != 0) {
+        m_FreeTracked((void *)*(int *)(scene + 0x38));
+        *(int *)(scene + 0x38) = 0;
     }
     p = (unsigned char*) d3_TextureBank;
     for (; i < d3_TextureBankCount; i++) {
@@ -55,5 +55,5 @@ void d3_ReleaseSceneTexturesAndFree(int param_1)
     } while ((int)fp < 0xfe744c);
     if (d3_CurrentFloor != 0)
         d3_ReloadFloorTextureMipmaps((void*) d3_CurrentFloor);
-    m_FreeTracked((void *)param_1);
+    m_FreeTracked((void *)scene);
 }

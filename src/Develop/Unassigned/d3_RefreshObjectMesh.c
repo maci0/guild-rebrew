@@ -5,34 +5,34 @@ int d3_LoadModel(int baseName, int altName);
 void d3_AssignObjectMesh(char *o, int a, char *b);
 void d3_InvalidateSubTreeFlags(char *o, int flag);
 /* ADDRESS: GOLD 0x0043df60 */
-char d3_RefreshObjectMesh(char *param_1, int *param_2)
+char d3_RefreshObjectMesh(char *object, int *state)
 {
     char acStack_100[256];
     char *pcVar5;
     int len;
     int index;
 
-    if (*(int *)(param_1 + 0x1ec) == 0)
+    if (*(int *)(object + 0x1ec) == 0)
         return 1;
 
-    if (*(int *)(*(int *)(param_1 + 0x1ec) + 0x104) == 0)
+    if (*(int *)(*(int *)(object + 0x1ec) + 0x104) == 0)
         return 1;
 
-    if (*(int *)(param_1 + 0x220) != param_2[1])
+    if (*(int *)(object + 0x220) != state[1])
         return 1;
 
-    if (*(char *)((char *)param_2 + 0x10) != 0) {
-        param_2[2] = param_2[2] + 1;
+    if (*(char *)((char *)state + 0x10) != 0) {
+        state[2] = state[2] + 1;
         return 1;
     }
 
-    if (param_2[0] != 0) {
-        index = param_2[3];
-        param_2[3] = index + 1;
-        ((void (*)(int, int, int))param_2[0])(0, index, param_2[2]);
+    if (state[0] != 0) {
+        index = state[3];
+        state[3] = index + 1;
+        ((void (*)(int, int, int))state[0])(0, index, state[2]);
     }
 
-    strcpy(acStack_100, *(char **)(*(int *)(param_1 + 0x1ec) + 0x104));
+    strcpy(acStack_100, *(char **)(*(int *)(object + 0x1ec) + 0x104));
 
     len = (int)strlen(acStack_100);
     if (len > 2) {
@@ -43,12 +43,12 @@ char d3_RefreshObjectMesh(char *param_1, int *param_2)
             *pcVar5 = '\0';
     }
 
-    d3_CleanupObjectResources(param_1);
+    d3_CleanupObjectResources(object);
 
     if (d3_LoadModel((int)acStack_100, (int)acStack_100) != 0)
-        d3_AssignObjectMesh(param_1, 0, acStack_100);
+        d3_AssignObjectMesh(object, 0, acStack_100);
 
-    d3_InvalidateSubTreeFlags(param_1, 1);
+    d3_InvalidateSubTreeFlags(object, 1);
 
     return 1;
 }

@@ -11,7 +11,7 @@ extern char str_sblib_successfully_initialzied[];
 int msx_AllocateSampleHandle(int h, char* slot);
 
 /* ADDRESS: GOLDDE 0x0041eeb0 */
-int sb_Init(int id, int count, int a, int b, int c)
+int sb_Init(int id, int count, int channels, int bits, int rate)
 {
 	int r;
 	int i;
@@ -22,7 +22,7 @@ int sb_Init(int id, int count, int a, int b, int c)
 		goto fail;
 	}
 	sb_DummyVoice_sample = sb_VoicePoolBase;
-	if (msx_OpenDigOutput(&sb_WaveDriver, a, b, c) != 0) {
+	if (msx_OpenDigOutput(&sb_WaveDriver, channels, bits, rate) != 0) {
 		goto fail;
 	}
 	sb_MaxSampleMemory = id;

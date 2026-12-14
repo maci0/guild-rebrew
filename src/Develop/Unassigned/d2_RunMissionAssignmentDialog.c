@@ -16,7 +16,7 @@ int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
 
 /* ADDRESS: GOLD 0x004b3d50 */
-int d2_RunMissionAssignmentDialog(int param_1, int param_2)
+int d2_RunMissionAssignmentDialog(int key, int context)
 {
     int result;
     char *spec;
@@ -26,7 +26,7 @@ int d2_RunMissionAssignmentDialog(int param_1, int param_2)
     char buffer[256];
 
     result = 0;
-    spec = gm_LookupMissionSpec(param_1);
+    spec = gm_LookupMissionSpec(key);
     form = d2_LoadForm(0, 0, "special\\mission");
     d2_CenterTopLevelWindows(form);
     d2_SetForm(form, 1);
@@ -37,7 +37,7 @@ int d2_RunMissionAssignmentDialog(int param_1, int param_2)
     io_AppendText(0x7e);
     sprintf(buffer, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int *)(spec + 0xc));
     sound = d3snd_PlaySoundEffect(-7, 0, buffer, -1);
-    loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, param_2);
+    loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, context);
     while (loop != 0)
     {
         if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1)
@@ -49,7 +49,7 @@ int d2_RunMissionAssignmentDialog(int param_1, int param_2)
             result = 1;
             d2_DialogCloseRequested = 1;
         }
-        loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, param_2);
+        loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, context);
     }
     if (form != -1)
     {
