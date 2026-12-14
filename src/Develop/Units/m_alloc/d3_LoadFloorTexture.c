@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/d3_object.h"
+
 #include <stdio.h>
 #include <string.h>
 
-typedef struct
-{
+typedef struct {
 	unsigned char level;
 	unsigned char pad1;
 	unsigned char pad2;
@@ -11,8 +11,7 @@ typedef struct
 } D3_FLOOR_TINT;
 /* SIZE 0x4 */
 
-typedef struct
-{
+typedef struct {
 	char pad0000[0x30];
 	int anims[8];
 	char pad0050[0x7e24 - 0x50];
@@ -56,7 +55,8 @@ int d3_LoadFloorTexture(D3_FLOOR_TL_VIEW* o, char* name, int slot)
 					d3_LoadTextureSurfaceTl(o->anims[slot]);
 					return slot;
 				}
-			} else {
+			}
+			else {
 				strcat(msg, " not found (FloorTexture)!");
 			}
 			return slot;

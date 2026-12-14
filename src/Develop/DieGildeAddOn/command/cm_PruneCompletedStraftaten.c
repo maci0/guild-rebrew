@@ -19,7 +19,8 @@ void cm_PruneCompletedStraftaten(void)
 		if (cm_CrimeRecords[i].state == 1) {
 			handle = cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 0);
 			count++;
-		} else if (cm_CrimeRecords[i].state > 1) {
+		}
+		else if (cm_CrimeRecords[i].state > 1) {
 			if (he_StartHandlungSearch(1, 1, cm_CrimeRecords[i].state) == 0) {
 				handle = cm_SendRemoveStraftat(cm_CrimeRecords[i].id, 1);
 				count++;

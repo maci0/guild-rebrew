@@ -2,6 +2,7 @@
 void d3_UpdateDirectedEmitter();
 void d3_UpdateDriftEmitter();
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 
 #pragma optimize("y", off)
@@ -21,9 +22,11 @@ int d3_CreateParticleEmitter(int a0, int a1, int a2, int a3, int* a4, int a5, in
 	v = *a6;
 	if (v == 0) {
 		s = d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_UpdateDirectedEmitter);
-	} else if (v == 1) {
+	}
+	else if (v == 1) {
 		s = d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_UpdateDriftEmitter);
-	} else if (v == 2) {
+	}
+	else if (v == 2) {
 		s = d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_StepParticleEmitter);
 	}
 	if (s != 0) {
