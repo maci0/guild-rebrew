@@ -28,11 +28,13 @@ typedef struct __old_sbh_page
     OldPara             alloc_blocks[240];
 } OLD_SBH_PAGE;
 
-/* SIZE 0x2020 */
-typedef struct __old_sbh_region
+/* SIZE 0x2020. Native tag is __old_sbh_region_struct (SERVERDE
+ * storage row crt_old_small_block_heap); keep it so declaration
+ * contracts name the evidenced struct tag. */
+typedef struct __old_sbh_region_struct
 {
-    struct __old_sbh_region * p_next_region;
-    struct __old_sbh_region * p_prev_region;
+    struct __old_sbh_region_struct * p_next_region;
+    struct __old_sbh_region_struct * p_prev_region;
     OLD_SBH_REGION_MAP *           p_starting_region_map;
     OLD_SBH_REGION_MAP *           p_first_uncommitted;
     OLD_SBH_PAGE *             p_pages_begin;
