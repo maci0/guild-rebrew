@@ -16,9 +16,11 @@ int cm_ExDispatchSlotNCt(char* request, char* response)
 	code = *(int*) (request + 0x10);
 	if (code == 0x6154436e) {
 		result = d3_AcquireSlot170(*(int*) (request + 0x14));
-	} else if (code == 0x6454436e) {
+	}
+	else if (code == 0x6454436e) {
 		result = d3_ReleaseSlot170(*(int*) (request + 0x14));
-	} else {
+	}
+	else {
 		return -1;
 	}
 	if (response != 0 && result != 0) {

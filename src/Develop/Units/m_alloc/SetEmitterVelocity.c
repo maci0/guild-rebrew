@@ -1,6 +1,6 @@
 #if defined(REBREW_GOLD)
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* SetEmitterVelocity: sets a particle emitter's velocity in hundredths. */
@@ -25,9 +25,8 @@ int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
 	return 0;
 }
 #else
-#include "Develop/Units/m_alloc/m_alloc_checks.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
-
+#include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* SetEmitterVelocity: sets a particle emitter's velocity in hundredths. */
 /* ADDRESS: GOLDTL 0x00410230 */
@@ -41,7 +40,11 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 
 	o = *obj;
 	if (!m_is_tracked(o)) {
-		evt_LogScriptError(evt_CurrentScript, *(unsigned int*) (evt_CurrentScript + 0x118), "SetEmitterVelocity: invalid handle...");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(unsigned int*) (evt_CurrentScript + 0x118),
+			"SetEmitterVelocity: invalid handle..."
+		);
 		return 0;
 	}
 	vy = *y * 0.01f;

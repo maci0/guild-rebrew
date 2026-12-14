@@ -3,8 +3,8 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* game_data.h declares this for the other clients only. */
 #if defined(REBREW_GOLD)
@@ -29,15 +29,18 @@ int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* x, char* out)
 		out[1] = 0;
 		*(int*) (out + 6) = 0;
 	}
-	if (e == 0)
+	if (e == 0) {
 		return 1;
+	}
 	v = e->f_1b1.u8 + x->f_14;
 	e->f_1b1.u8 = MIN(MAX(v, 0), 0xff);
 	e->f_1b1.u8 = MAX(0, e->f_1b1.u8);
-	if (e->entity_index.u16 == gm_LocalPlayerSlot && gm_InWorldHud != 0 && e->f_1b1.u8 > 0)
+	if (e->entity_index.u16 == gm_LocalPlayerSlot && gm_InWorldHud != 0 && e->f_1b1.u8 > 0) {
 		main_ExitToFrameHandler(d2_RunWorldHudLoop);
+	}
 	amt_ReleaseEntityOffices((char*) e, x->f_18);
-	if (out != 0)
+	if (out != 0) {
 		out[0] = 1;
+	}
 	return 0;
 }

@@ -1,6 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include <string.h>
+
 #include <math.h>
+#include <string.h>
 extern char str_s_A_D_i[10];
 extern char str_02i_02i[10];
 extern char str_fmt_i[3];
@@ -20,9 +21,6 @@ extern char str_STADTWAPPEN_s[16];
 extern unsigned char g_slot_table[];
 
 extern unsigned short gm_LocalPlayerSlot;
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
@@ -105,13 +103,13 @@ int d2_SetForm(int, int);
  * buffers stay at 0x20/0x120/0x220.
  */
 struct town_frame {
-	int tmp;	/* 0x10 */
-	int pos;	/* 0x14, two shorts */
-	int pad0;	/* 0x18 */
-	int pad1;	/* 0x1c */
-	char text[0x100];	/* 0x20 */
-	char name[0x100];	/* 0x120 */
-	char buf[0x100];	/* 0x220 */
+	int tmp;          /* 0x10 */
+	int pos;          /* 0x14, two shorts */
+	int pad0;         /* 0x18 */
+	int pad1;         /* 0x1c */
+	char text[0x100]; /* 0x20 */
+	char name[0x100]; /* 0x120 */
+	char buf[0x100];  /* 0x220 */
 };
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_GameTime;
@@ -187,12 +185,10 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 		d2_DrawSprite(d3_ScreenWidth - 0x80, 0, d2_ScreenSurface, d2_HudRightBarSurface);
 	}
 	if (d2_HudBottomRightSurface) {
-		d2_DrawSprite(d3_ScreenWidth - 0x100, d3_ScreenHeight - 0x80, d2_ScreenSurface,
-			     d2_HudBottomRightSurface);
+		d2_DrawSprite(d3_ScreenWidth - 0x100, d3_ScreenHeight - 0x80, d2_ScreenSurface, d2_HudBottomRightSurface);
 	}
 	if (d2_HudTopBarSurface) {
-		d2_DrawSprite(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, d2_ScreenSurface,
-			     d2_HudTopBarSurface);
+		d2_DrawSprite(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, d2_ScreenSurface, d2_HudTopBarSurface);
 	}
 
 	if (a0 & 1) {
@@ -238,8 +234,11 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 		}
 
 		d2_HudFamilyTreeButtonId = d2_AddElementToWindow(
-			0x10, 8, *(int*) (g_slot_table + 0x54
-					  + gm_LocalPlayerSlot * 0x21c), d2_HudTopBarWindowId);
+			0x10,
+			8,
+			*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c),
+			d2_HudTopBarWindowId
+		);
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].flags_1d0 = 0x43;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].value_05c = 1;
 
@@ -252,40 +251,38 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudPlayerTitleButtonId].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudPlayerTitleButtonId].font = 0x55;
 
-		d2_HudPlayerStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x8d),
-					(short) (d2_ScreenHeight - 0x73), 0x583);
+		d2_HudPlayerStatsButtonId =
+			d2_CreateElement((short) (d2_ViewportWidth - 0x8d), (short) (d2_ScreenHeight - 0x73), 0x583);
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudPlayerStatsButtonId].flags_1d0 = 0x43;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudPlayerStatsButtonId].value_05c = 1;
 
-		d2_HudMsgFilterBtnId = d2_CreateElement((short) (d2_ViewportWidth - 0x57),
-					(short) (d2_ScreenHeight - 0x4f), 0x7d9);
+		d2_HudMsgFilterBtnId =
+			d2_CreateElement((short) (d2_ViewportWidth - 0x57), (short) (d2_ScreenHeight - 0x4f), 0x7d9);
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudMsgFilterBtnId].flags_1d0 = three;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudMsgFilterBtnId].value_05c = 1;
 
-		d2_HudInventoryButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x2a),
-					(short) (d2_ScreenHeight - 0x66), 0x584);
+		d2_HudInventoryButtonId =
+			d2_CreateElement((short) (d2_ViewportWidth - 0x2a), (short) (d2_ScreenHeight - 0x66), 0x584);
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudInventoryButtonId].flags_1d0 = 0x43;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudInventoryButtonId].value_05c = 1;
 
-		d2_HudCityMapButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x4a), 0xd6,
-					0x585);
+		d2_HudCityMapButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x4a), 0xd6, 0x585);
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudCityMapButtonId].flags_1d0 = 0x43;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudCityMapButtonId].value_05c = 1;
 
-		d2_HudCompassButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x48), 0xd7,
-					0x551);
+		d2_HudCompassButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x48), 0xd7, 0x551);
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudCompassButtonId].flags_1d0 = 0x43;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudCompassButtonId].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudCompassButtonId].kind = 8;
 
-		d2_HudTreasuryLabelId = d2_CreateShowTxtElement((short) (d2_ViewportWidth - 0x6a),
-					(short) (d2_ScreenHeight - 0x7e),
-					str_empty);
+		d2_HudTreasuryLabelId =
+			d2_CreateShowTxtElement((short) (d2_ViewportWidth - 0x6a), (short) (d2_ScreenHeight - 0x7e), str_empty);
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudTreasuryLabelId].value_06c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudTreasuryLabelId].font = 0x54;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudTreasuryLabelId].width = 0x6b;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudTreasuryLabelId].height = 0x20;
-	} else if (io_OptPanelHelp) {
+	}
+	else if (io_OptPanelHelp) {
 		if (d2_HudFamilyTreeButtonId != -1) {
 			strcpy(ELEM(d2_HudFamilyTreeButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD034);
 		}
@@ -304,7 +301,8 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 		if (d2_HudCompassButtonId != -1) {
 			strcpy(ELEM(d2_HudCompassButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD038);
 		}
-	} else {
+	}
+	else {
 		if (d2_HudFamilyTreeButtonId != -1) {
 			*(ELEM(d2_HudFamilyTreeButtonId) + 0xcc) = *str_empty;
 		}
@@ -329,36 +327,58 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 	d2_SelectFont(0x55);
 	gm_PackGameTime(&gm_GameTime, (char*) &fr.pos);
 	if (main_GetLanguage() == 2) {
-		sprintf(fr.text, str_s_A_D_i,
+		sprintf(
+			fr.text,
+			str_s_A_D_i,
 			*(int*) (REFRESH_ADDR_14A5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
-			*(short*) ((char*) &fr.pos + 2));
-		d2_DrawDefaultFontText(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x181,
-			     0x17, d2_ScreenSurface, fr.text, 0);
-	} else {
-		sprintf(fr.text, str_s_A_D_i,
+			*(short*) ((char*) &fr.pos + 2)
+		);
+		d2_DrawDefaultFontText(
+			*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x181,
+			0x17,
+			d2_ScreenSurface,
+			fr.text,
+			0
+		);
+	}
+	else {
+		sprintf(
+			fr.text,
+			str_s_A_D_i,
 			*(int*) (REFRESH_ADDR_14A5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
-			*(short*) ((char*) &fr.pos + 2));
-		d2_DrawDefaultFontText(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x195,
-			     0x17, d2_ScreenSurface, fr.text, 0);
+			*(short*) ((char*) &fr.pos + 2)
+		);
+		d2_DrawDefaultFontText(
+			*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x195,
+			0x17,
+			d2_ScreenSurface,
+			fr.text,
+			0
+		);
 	}
 
 	fr.tmp = *(int*) REFRESH_ADDR_7F4C06 % 0x3c;
-	d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface,
-		     d2_GetResourceData(0x581),
-		     (fr.tmp * *(double*) REFRESH_ADDR_664108));
+	d2_DrawSpriteFromSet(
+		d2_ViewportWidth - 0x50,
+		0x11,
+		d2_ScreenSurface,
+		d2_GetResourceData(0x581),
+		(fr.tmp * *(double*) REFRESH_ADDR_664108)
+	);
 
 	fr.tmp = (*(int*) REFRESH_ADDR_7F4C04 & 0xffff) * 0x3c + *(int*) REFRESH_ADDR_7F4C06;
-	d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface,
-		     d2_GetResourceData(0x582),
-		     (int) (fr.tmp * *(double*) REFRESH_ADDR_662AD0
-			    * *(double*) REFRESH_ADDR_665DD0) % 0x30);
+	d2_DrawSpriteFromSet(
+		d2_ViewportWidth - 0x50,
+		0x11,
+		d2_ScreenSurface,
+		d2_GetResourceData(0x582),
+		(int) (fr.tmp * *(double*) REFRESH_ADDR_662AD0 * *(double*) REFRESH_ADDR_665DD0) % 0x30
+	);
 
 	if (sv_ActiveSceneDialogId == d2_HudClockRectSlot) {
-		sprintf(fr.text, str_02i_02i, *(int*) REFRESH_ADDR_7F4C04 & 0xffff,
-			*(int*) REFRESH_ADDR_7F4C06);
+		sprintf(fr.text, str_02i_02i, *(int*) REFRESH_ADDR_7F4C04 & 0xffff, *(int*) REFRESH_ADDR_7F4C06);
 		d2_SelectFont(0x54);
-		d2_DrawWordWrappedText(d2_ViewportWidth - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface,
-			     fr.text, 0x28);
+		d2_DrawWordWrappedText(d2_ViewportWidth - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface, fr.text, 0x28);
 		d2_SelectFont(0x55);
 	}
 
@@ -367,14 +387,14 @@ void d2_RefreshTownView(unsigned char a0, int a1)
 			d2_SetSlotVisibility(d2_HudCityMapButtonId, 0);
 			d2_SetSlotVisibility(d2_HudCompassButtonId, 1);
 			((D2_CONTROL_TL*) d2_Controls)[d2_HudCompassButtonId].value_088 =
-				(int) (fmod(*(float*) (d3_ActiveCamera + 0x88),
-					    *(double*) REFRESH_ADDR_662958)
-				       * *(float*) REFRESH_ADDR_665DC8
-				       * *(double*) REFRESH_ADDR_665DC0
-				       + *(double*) REFRESH_ADDR_665DB8) % 0x30;
+				(int) (fmod(*(float*) (d3_ActiveCamera + 0x88), *(double*) REFRESH_ADDR_662958) *
+						   *(float*) REFRESH_ADDR_665DC8 * *(double*) REFRESH_ADDR_665DC0 +
+					   *(double*) REFRESH_ADDR_665DB8) %
+				0x30;
 			goto hidden;
 		}
-	} else if (d2_HudCityMapButtonId != -1) {
+	}
+	else if (d2_HudCityMapButtonId != -1) {
 		d2_SetSlotVisibility(d2_HudCityMapButtonId, 1);
 	}
 	if (d2_HudCompassButtonId != -1) {
@@ -388,13 +408,20 @@ hidden:
 		strcpy(fr.text, fr.name);
 		d2_SetLabelText(d2_HudPlayerTitleButtonId, fr.text);
 	}
-	sprintf(fr.text, str_fmt_i,
-		*(int*) (REFRESH_ADDR_7F4E34 + gm_LocalPlayerSlot * 0x21c));
-	d2_DrawDefaultFontText(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x23a, 0x17,
-		     d2_ScreenSurface, fr.text, 0);
+	sprintf(fr.text, str_fmt_i, *(int*) (REFRESH_ADDR_7F4E34 + gm_LocalPlayerSlot * 0x21c));
+	d2_DrawDefaultFontText(
+		*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x23a,
+		0x17,
+		d2_ScreenSurface,
+		fr.text,
+		0
+	);
 	if (d2_HudRankingButtonId != -1) {
-		d2_PositionControl(*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc)
-			     + d2_LastTextWidth + 0x23d, 0x18, d2_HudRankingButtonId);
+		d2_PositionControl(
+			*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + d2_LastTextWidth + 0x23d,
+			0x18,
+			d2_HudRankingButtonId
+		);
 	}
 
 	if (d2_VisitedBuilding != 0 || d2_InteriorBuilding != 0) {
@@ -402,73 +429,73 @@ hidden:
 			d2_DestroyElement(d2_HudCityStatsButtonId);
 			d2_HudCityStatsButtonId = -1;
 		}
-	} else {
+	}
+	else {
 		if (d2_HudCityStatsButtonId == -1) {
 			strcpy(fr.name, (char*) (REFRESH_ADDR_868060 + gm_ActiveTownIndex * 0x2f4));
 			strupr(fr.name);
 			sprintf(fr.buf, str_STADTWAPPEN_s, fr.name);
 			id = d2_FindResourceByName(fr.buf);
 			if (id != -1) {
-				d2_HudCityStatsButtonId = d2_CreateElement(
-					(short) (d2_ViewportWidth - 0x6e), 0x5b, id);
-			} else {
-				d2_HudCityStatsButtonId = d2_CreateElement(
-					(short) (d2_ViewportWidth - 0x6e), 0x5b, 0x5b1);
+				d2_HudCityStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x6e), 0x5b, id);
+			}
+			else {
+				d2_HudCityStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x6e), 0x5b, 0x5b1);
 			}
 			((D2_CONTROL_TL*) d2_Controls)[d2_HudCityStatsButtonId].flags_1d0 = 0x43;
 			((D2_CONTROL_TL*) d2_Controls)[d2_HudCityStatsButtonId].value_05c = 1;
 		}
 		if (io_OptPanelHelp) {
 			if (d2_HudCityStatsButtonId != -1) {
-				strcpy(ELEM(d2_HudCityStatsButtonId) + 0xcc,
-				       *(char**) REFRESH_ADDR_14AD03C);
+				strcpy(ELEM(d2_HudCityStatsButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD03C);
 			}
-		} else if (d2_HudCityStatsButtonId != -1) {
+		}
+		else if (d2_HudCityStatsButtonId != -1) {
 			*(ELEM(d2_HudCityStatsButtonId) + 0xcc) = *str_empty;
 		}
 		d2_SelectFont(0x56);
 		strcpy(fr.name, (char*) (REFRESH_ADDR_868080 + gm_ActiveTownIndex * 0x2f4));
-		d2_DrawWordWrappedText(d2_ViewportWidth - 0x70, 0x5d, 0x68, 0x14, d2_ScreenSurface,
-			     fr.name, 8);
+		d2_DrawWordWrappedText(d2_ViewportWidth - 0x70, 0x5d, 0x68, 0x14, d2_ScreenSurface, fr.name, 8);
 	}
 	d2_SelectFont(0x54);
 
 	if (d2_HudTreasuryCitySlot == 0) {
 		if (d2_InteriorBuilding != 0 && *d2_InteriorBuilding == 'G') {
 			si = *(int*) (d2_InteriorBuilding + 0x65);
-		} else {
+		}
+		else {
 			si = gm_ActiveTownIndex;
 		}
-		val = gm_QueryEntitySum(
-			      *(int*) (REFRESH_ADDR_7F4E18 + gm_LocalPlayerSlot * 0x21c), si)
-			+ d2_PendingTradeCartCostDelta;
-	} else {
-		val = gm_SumContainerCredits(*(int*) (gm_FindPublicTreasury(d2_HudTreasuryCitySlot) + 0x14))
-			+ d2_PendingTradeCartCostDelta;
+		val = gm_QueryEntitySum(*(int*) (REFRESH_ADDR_7F4E18 + gm_LocalPlayerSlot * 0x21c), si) +
+			  d2_PendingTradeCartCostDelta;
+	}
+	else {
+		val = gm_SumContainerCredits(*(int*) (gm_FindPublicTreasury(d2_HudTreasuryCitySlot) + 0x14)) +
+			  d2_PendingTradeCartCostDelta;
 		si = gm_ActiveTownIndex;
 	}
 	if (d2_HudTreasuryLabelId != -1) {
 		if (val != 0) {
 			fr.tmp = gm_AmountToUnits(val, si);
-			io_FormatTextBuffer(fr.text, REFRESH_ADDR_6A2E48,
-				     (int) (float) fr.tmp, si);
+			io_FormatTextBuffer(fr.text, REFRESH_ADDR_6A2E48, (int) (float) fr.tmp, si);
 			d2_SetLabelText(d2_HudTreasuryLabelId, fr.text);
-		} else {
-			d2_SetLabelText(d2_HudTreasuryLabelId,
-				     (char*) *(int*) REFRESH_ADDR_14ACF20);
+		}
+		else {
+			d2_SetLabelText(d2_HudTreasuryLabelId, (char*) *(int*) REFRESH_ADDR_14ACF20);
 		}
 	}
 
 	if (d2_HudFamilyTreeButtonId != -1) {
-		if (((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].value_008
-		    != *(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
+		if (((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].value_008 !=
+			*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c)) {
 			d2_DestroyElement(d2_HudFamilyTreeButtonId);
 			d2_HudFamilyTreeButtonId = -1;
 			d2_HudFamilyTreeButtonId = d2_AddElementToWindow(
-				0x10, 8,
-				*(int*) (g_slot_table + 0x54
-					 + gm_LocalPlayerSlot * 0x21c),
-				d2_HudTopBarWindowId);
+				0x10,
+				8,
+				*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c),
+				d2_HudTopBarWindowId
+			);
 			((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].flags_1d0 = three;
 			((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].value_05c = 1;
 		}
@@ -479,7 +506,8 @@ hidden:
 	if (d2_ActionPopupCount > three) {
 		d2_SetSlotVisibility(d2_EventBarToggleButtonId, 1);
 		val = d2_EventBarExpanded;
-	} else {
+	}
+	else {
 		d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
 		val = 0;
 		d2_EventBarExpanded = val;
@@ -488,31 +516,43 @@ hidden:
 		val = (val == 0);
 		d2_EventBarExpanded = val;
 	}
-	if (d2_EventBarLastCount == d2_ActionPopupCount
-	    && (d2_DialogButtonAction == -1 || d2_CurrentElementId != d2_EventBarToggleButtonId)) {
+	if (d2_EventBarLastCount == d2_ActionPopupCount &&
+		(d2_DialogButtonAction == -1 || d2_CurrentElementId != d2_EventBarToggleButtonId)) {
 		goto stored;
 	}
 	if (val) {
 		d2_SetForm(d2_ActionPopupFormId, 0);
-		d2_PositionControl(d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x1d,
-			     *(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
-			     *(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc));
-		d2_PositionControl(d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x4d,
-			     d2_ScreenHeight - 0x21, d2_EventBarToggleButtonId);
-	} else {
+		d2_PositionControl(
+			d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x1d,
+			*(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
+			*(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc)
+		);
+		d2_PositionControl(
+			d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x4d,
+			d2_ScreenHeight - 0x21,
+			d2_EventBarToggleButtonId
+		);
+	}
+	else {
 		d2_SetForm(d2_ActionPopupFormId, 0);
-		d2_PositionControl(d2_ViewportWidth - 0x7d,
-			     *(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
-			     *(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc));
+		d2_PositionControl(
+			d2_ViewportWidth - 0x7d,
+			*(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
+			*(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc)
+		);
 		d2_PositionControl(d2_ViewportWidth - 0xad, d2_ScreenHeight - 0x21, d2_EventBarToggleButtonId);
 	}
 stored:
 	d2_EventBarLastCount = d2_ActionPopupCount;
 	if (d2_EventBarExpanded) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth - 0x8c, d2_ScreenHeight);
-		d2_DrawSpriteFromSet(d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x37,
-			     d2_ScreenHeight - 0x37, d2_ScreenSurface,
-			     d2_GetResourceData(d2_HudThemeResourceId + 3), 0);
+		d2_DrawSpriteFromSet(
+			d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x37,
+			d2_ScreenHeight - 0x37,
+			d2_ScreenSurface,
+			d2_GetResourceData(d2_HudThemeResourceId + 3),
+			0
+		);
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 	}
 }

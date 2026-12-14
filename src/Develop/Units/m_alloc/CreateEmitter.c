@@ -26,8 +26,8 @@ struct EMITTER_CONFIG {
 	unsigned char pada1[3];
 };
 
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 
 extern EMITTER_CONFIG evt_DefaultEmitterConfig;
 
@@ -46,7 +46,15 @@ union word4 {
 /* ADDRESS: GOLD 0x0040ef90 */
 /* ADDRESS: GOLDTL 0x0040fea0 */
 /* ADDRESS: GOLDDE 0x0040eca0 */
-void CreateEmitter(union word4 u, int* emitterKind, int* count, int* scale, int* parentNode, unsigned char* tagLow, unsigned char* tagFlag)
+void CreateEmitter(
+	union word4 u,
+	int* emitterKind,
+	int* count,
+	int* scale,
+	int* parentNode,
+	unsigned char* tagLow,
+	unsigned char* tagFlag
+)
 {
 	int len;
 
