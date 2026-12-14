@@ -1,6 +1,3 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 char* gm_StartFilteredEntitySearch(int, int, int);
 int gm_CheckEntityType(char*);

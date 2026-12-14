@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
-#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 /* ADDRESS: GOLDTL 0x004c3ed0 */
 void cm_InitCommandQueuePool(void)
 {
@@ -17,11 +17,13 @@ void cm_InitCommandQueuePool(void)
 		if (i == 0) {
 			*(int*) ((char*) cm_CommandQueuePool + 0x91) = z;
 			*(int*) (rec + 0x95) = (int) (rec + 0x99);
-		} else {
+		}
+		else {
 			*(int*) (rec + 0x91) = (int) (rec - 0x99);
 			if (i < 0x1fff) {
 				*(int*) (rec + 0x95) = (int) (rec + 0x99);
-			} else {
+			}
+			else {
 				*(int*) (rec + 0x95) = z;
 			}
 		}

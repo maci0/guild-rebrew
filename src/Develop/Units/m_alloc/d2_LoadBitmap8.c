@@ -4,7 +4,6 @@ extern char str_gfx_bitmap[];
 void* m_alloc(unsigned int, char*);
 unsigned char d2_GetBMPData(void* a0, void* a1, int a3);
 
-
 /* ADDRESS: GOLDTL 0x00475740 */
 void* d2_LoadBitmap8(void* src)
 {
@@ -12,8 +11,9 @@ void* d2_LoadBitmap8(void* src)
 	void* p;
 
 	dim = d2_ReadBmpDimensions(src);
-	if (dim == 0)
+	if (dim == 0) {
 		return 0;
+	}
 	p = m_alloc((dim >> 16) * (dim & 0xffff), str_gfx_bitmap);
 	d2_GetBMPData(src, p, 1);
 	return p;
