@@ -1,7 +1,5 @@
 /* cm_ChkOfficeCandidateGold -- amt_ValidateOfficeCandidate(arg+0x10) == 0. */
-
-/* Canonical signature: game_data.h declares amt_ValidateOfficeCandidate(int*). */
-int amt_ValidateOfficeCandidate(int*);
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x004c6780 */
 int cm_ChkOfficeCandidateGold(void* a)

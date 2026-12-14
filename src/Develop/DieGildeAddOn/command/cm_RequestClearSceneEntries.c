@@ -1,8 +1,8 @@
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+
 #include <string.h>
 
 #pragma intrinsic(memcpy, memset)
-
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLD 0x004cd610 */
 /* ADDRESS: GOLDTL 0x004ce1d0 */
@@ -14,5 +14,5 @@ void cm_RequestClearSceneEntries(void)
 	memset(buf + 0x10, 0, 0x80);
 	*(int*) (buf + 0x10) = 0;
 	buf[0] = 0x5f;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
