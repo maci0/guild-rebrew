@@ -179,3 +179,30 @@
 .set _d3_ScreenWidth, 0x1463598
 .globl _d3_ScreenHeight
 .set _d3_ScreenHeight, 0x1463594
+
+.globl _io_PolledLeftButtonClicked
+.set _io_PolledLeftButtonClicked, 0x014683cc
+.globl _io_PolledLeftButtonHeld
+.set _io_PolledLeftButtonHeld, 0x014683d0
+.globl _io_PolledLeftButtonPressed
+.set _io_PolledLeftButtonPressed, 0x014683d8
+.globl _io_PolledRightButtonHeld
+.set _io_PolledRightButtonHeld, 0x014683e4
+.globl _io_PolledRightButtonPressed
+.set _io_PolledRightButtonPressed, 0x014683ec
+.globl _str_C_A
+.set _str_C_A, 0x00624cf4
+.globl _str_menu_choosecharacter_talent
+.set _str_menu_choosecharacter_talent, 0x00624cfc
+.globl _str_misc_Messagebox_Autosize
+.set _str_misc_Messagebox_Autosize, 0x0060eaa4
+.globl _str_misc_Messagebox_BIG
+.set _str_misc_Messagebox_BIG, 0x0060ea90
+.globl _str_misc_Messagebox_NONE_PERGA
+.set _str_misc_Messagebox_NONE_PERGA, 0x0060ea58
+.globl _str_misc_Messagebox_VERY_BIG
+.set _str_misc_Messagebox_VERY_BIG, 0x0060ea74
+.globl _str_s_N
+.set _str_s_N, 0x00624cec
+.globl _str_sp_STADTTURM
+.set _str_sp_STADTTURM, 0x00625174
