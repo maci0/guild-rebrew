@@ -48,7 +48,7 @@ void init_SetPflanzenMap(char* a0, int a1)
 		}
 		sprintf(b1, s_681608, s_7e1ae0, info + 2, n);
 	}
-	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(b1, 0, 0);
+	obj = ((void* (*) (char*, int, int) ) d3_LoadObjectFile)(b1, 0, 0);
 	if (obj == NULL) {
 		sprintf(b2, s_6815c8, b1);
 		ReportClientMessage(b2);

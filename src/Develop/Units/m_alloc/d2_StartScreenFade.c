@@ -13,7 +13,6 @@ typedef struct Sprite {
 } Sprite;
 /* SIZE 0x64 */
 
-
 void* m_alloc(int size, const char* tag);
 void* d3_LoadTextureWithDefaultTint(int name, int a2);
 
@@ -25,7 +24,7 @@ Sprite* d2_StartScreenFade(int a1, int a2, int a3, int a4, int textureName, int 
 	Sprite* sprite;
 
 	for (i = 0; i < 0x20; i++) {
-		if (((Sprite**)d2_OverlaySprites)[i] == 0) {
+		if (((Sprite**) d2_OverlaySprites)[i] == 0) {
 			break;
 		}
 	}
@@ -42,7 +41,7 @@ Sprite* d2_StartScreenFade(int a1, int a2, int a3, int a4, int textureName, int 
 	sprite->tex = d3_LoadTextureWithDefaultTint(textureName, 0);
 	sprite->t0 = tb_TimerTicks;
 	sprite->t1 = tb_TimerTicks;
-	((Sprite**)d2_OverlaySprites)[i] = sprite;
+	((Sprite**) d2_OverlaySprites)[i] = sprite;
 	return sprite;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

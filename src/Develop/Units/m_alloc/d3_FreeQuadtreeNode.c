@@ -16,7 +16,7 @@ void d3_FreeQuadtreeNode(char** n)
 		p = n[0xf];
 		while (p != 0) {
 			nx = *(char**) (p + 4);
-			m_pool_free(&(*(int*)d3_QuadtreeLinkPool), p);
+			m_pool_free(&(*(int*) d3_QuadtreeLinkPool), p);
 			p = nx;
 		}
 		for (i = 0; i < 4; i++) {
@@ -24,6 +24,6 @@ void d3_FreeQuadtreeNode(char** n)
 				d3_FreeQuadtreeNode((char**) n[i]);
 			}
 		}
-		m_pool_free(&(*(int*)d3_QuadtreeNodePool), n);
+		m_pool_free(&(*(int*) d3_QuadtreeNodePool), n);
 	}
 }

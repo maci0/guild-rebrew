@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -10,7 +11,7 @@ typedef struct {
 } Query;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void d3_VisitSceneObjects(int a, int b, int c, void (* cb)(void), Query* q);
+void d3_VisitSceneObjects(int a, int b, int c, void (*cb)(void), Query* q);
 void d3_CollectMatchingSubObjects(void);
 
 /* ADDRESS: GOLD 0x0040d7b0 */

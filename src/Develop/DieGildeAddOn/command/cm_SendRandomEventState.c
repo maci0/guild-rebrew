@@ -1,9 +1,8 @@
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 
-typedef struct
-{
+typedef struct {
 	int v[0xa];
 } SCHEDULER_STATE_CMD;
 /* SIZE 0x28 */

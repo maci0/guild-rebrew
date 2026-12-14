@@ -15,7 +15,6 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 	int w;
 	int h;
 
-
 	if (name != 0) {
 		f = d3_AppendVfsAssetPath(name, ".TXS");
 		if (f != 0) {
