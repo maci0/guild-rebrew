@@ -26,23 +26,28 @@ extern char str_ZZum_Fest_einladen[20];
 
 /* Reconstructed from native disassembly; frame slots follow the decompiler map. */
 
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+
 #include <math.h>
 #include <string.h>
-#include "Develop/client_types.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef struct {
-  unsigned int ent;
-  struct { unsigned int ent; int value; } members[4];
-  unsigned int a;
-  unsigned int b;
-  int text;
-  unsigned char count;
+	unsigned int ent;
+	struct {
+		unsigned int ent;
+		int value;
+	} members[4];
+	unsigned int a;
+	unsigned int b;
+	int text;
+	unsigned char count;
 } Party5c18e0;
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
-extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId; extern int gm_TargetPersonTypeMask, gm_TargetPersonFilter, d2_CurrentWindowId,
-	d2_DialogCloseRequested; extern unsigned short gm_LocalPlayerSlot;
+extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
+extern int gm_TargetPersonTypeMask, gm_TargetPersonFilter, d2_CurrentWindowId, d2_DialogCloseRequested;
+extern unsigned short gm_LocalPlayerSlot;
 int d3_FreeObjectAnimation();
 int d3_SetNodePosition();
 int d3_SetObjectRotation();
@@ -82,32 +87,32 @@ void d2_ShowFestInvitation(int a0, int a1)
 {
 	unsigned int* v1;
 	int v10;
-	unsigned int v11;
+	unsigned int localized_label_id;
 	int v12;
 	unsigned int v13;
 	unsigned int* v14;
-	unsigned int v15[20];
+	unsigned int target_picker_query[20];
 	pos14_7f4c00 timer;
 	Party5c18e0 party;
 	int buttons[2];
-	int v17[6];
-	int v18;
-	unsigned short* v2;
-	int v20[4];
+	int dialog_item_ids[6];
+	int rebuild_guest_dialog;
+	unsigned short* guest_entity_record;
+	int selected_guest_records[4];
 	int commit;
 	char buttonLabelA[256];
 	char buttonLabelB[256];
 	char message[0xf0];
 	int v27;
-	unsigned int v28;
-	unsigned int v29;
+	unsigned int current_form_id;
+	unsigned int first_choice_value;
 
-	unsigned int v30;
-	int v36;
-	unsigned int v37;
-	int v38;
+	unsigned int second_choice_value;
+	int party_summary_item_id;
+	unsigned int entity_query_has_result;
+	int cancel_button_id;
 
-	unsigned int v5;
+	unsigned int candidate_guest_record;
 	unsigned int v56;
 	int v57;
 	int v58;
@@ -121,18 +126,18 @@ void d2_ShowFestInvitation(int a0, int a1)
 	unsigned int v9;
 
 	timer = gm_GameTime;
-	memset(v15, 0, sizeof(v15));
-	v29 = 6;
-	v15[4] = 6;
+	memset(target_picker_query, 0, sizeof(target_picker_query));
+	first_choice_value = 6;
+	target_picker_query[4] = 6;
 	v27 = 0;
-	v20[0] = 0;
-	v20[1] = 0;
-	v20[2] = 0;
-	v20[3] = 0;
-	v30 = 5;
-	v15[1] = 0x400;
-	v15[2] = gm_TargetPersonTypeMask;
-	v15[3] = gm_TargetPersonFilter;
+	selected_guest_records[0] = 0;
+	selected_guest_records[1] = 0;
+	selected_guest_records[2] = 0;
+	selected_guest_records[3] = 0;
+	second_choice_value = 5;
+	target_picker_query[1] = 0x400;
+	target_picker_query[2] = gm_TargetPersonTypeMask;
+	target_picker_query[3] = gm_TargetPersonFilter;
 	gm_AddTime(&timer, 0x18, 0, 0);
 	timer.b = 0x14;
 	*(unsigned int*) &timer.c = 0;
@@ -143,10 +148,10 @@ void d2_ShowFestInvitation(int a0, int a1)
 	}
 	v8 = gm_QueryEntities(*(unsigned int*) (v10 + 0x5d), 1, 0, 0x18);
 	v10 = a1;
-	v37 = -(v8 ? -1 : 0);
+	entity_query_has_result = -(v8 ? -1 : 0);
 	if (v12 == 0) {
 		v9 = d2_LoadForm(0, 0, (char*) FEST_FORM);
-		v28 = v9;
+		current_form_id = v9;
 		d2_SetForm(v9, 0);
 		d2_InitWindowBounds(d2_CurrentWindowId);
 		d2_CenterDialogWindows(v9);
@@ -158,13 +163,13 @@ void d2_ShowFestInvitation(int a0, int a1)
 		v6 = 0;
 		do {
 			v12 = d2_GetWindowListItem(v9, 1, io_AppendText((char*) FEST_LIST_LABEL, v6 + 0x1773));
-			v17[v6] = v12;
+			dialog_item_ids[v6] = v12;
 			v6 = v6 + 1;
 		} while (v6 < 5);
 		v10 = d2_GetWindowListItem(v9, 1, io_AppendText((char*) FEST_LAST_LABEL, v6 + 0x1773));
 		v12 = a1;
 		d2_DialogButtonAction = -1;
-		v17[v6 & 0xff] = v10;
+		dialog_item_ids[v6 & 0xff] = v10;
 		v10 = v27;
 		do {
 			if (io_RightButtonReleased) {
@@ -174,12 +179,12 @@ void d2_ShowFestInvitation(int a0, int a1)
 			if (d2_DialogButtonAction != -1) {
 				v6 = 0;
 				do {
-					if (d2_CurrentElementId == v17[v6]) {
+					if (d2_CurrentElementId == dialog_item_ids[v6]) {
 						cm_BeginPacketFieldDelta(v12, *(unsigned int*) (v12 + 2));
 						cm_AppendPacketFieldDelta(1, 1, 0x2c, &v6);
 						cm_RequestChangeAttribute();
 						d2_DialogCloseRequested = 1;
-						v29 = v6;
+						first_choice_value = v6;
 						v10 = 1;
 						break;
 					}
@@ -187,24 +192,24 @@ void d2_ShowFestInvitation(int a0, int a1)
 				} while (v6 < 6);
 			}
 			v8 = main_RunFrameLoop((int) d2_ShowFestInvitation, 0x677c7);
-			v9 = v28;
+			v9 = current_form_id;
 		} while (v8);
 		v27 = v10;
 		if (v10) {
-			if (v37) {
-				d2_SetForm(v28, 1);
+			if (entity_query_has_result) {
+				d2_SetForm(current_form_id, 1);
 				io_AppendText(str_dollar_C);
 				io_AppendText((char*) (0x1779));
 				v6 = 0;
 				do {
 					v12 = d2_GetWindowListItem(v9, 1, io_AppendText((char*) FEST_LIST_LABEL, v6 + 0x177a));
-					v17[v6] = v12;
+					dialog_item_ids[v6] = v12;
 					v6 = v6 + 1;
 				} while (v6 < 5);
 				v12 = d2_GetWindowListItem(v9, 1, io_AppendText((char*) FEST_LAST_LABEL, v6 + 0x177a));
 				v10 = a1;
 				d2_DialogButtonAction = -1;
-				v17[v6 & 0xff] = v12;
+				dialog_item_ids[v6 & 0xff] = v12;
 				v12 = v27;
 				do {
 					if (io_RightButtonReleased) {
@@ -214,12 +219,12 @@ void d2_ShowFestInvitation(int a0, int a1)
 					if (d2_DialogButtonAction != -1) {
 						v6 = 0;
 						do {
-							if (d2_CurrentElementId == v17[v6]) {
+							if (d2_CurrentElementId == dialog_item_ids[v6]) {
 								cm_BeginPacketFieldDelta(v10, *(unsigned int*) (v10 + 2));
 								cm_AppendPacketFieldDelta(1, 1, 0x2d, &v6);
 								cm_RequestChangeAttribute();
 								d2_DialogCloseRequested = 1;
-								v30 = v6;
+								second_choice_value = v6;
 								v12 = 1;
 								break;
 							}
@@ -237,13 +242,13 @@ void d2_ShowFestInvitation(int a0, int a1)
 				v12 = v27;
 			}
 			if (v12) {
-				d2_DestroyForm(v28);
-				v36 = -1;
-				v18 = 1;
+				d2_DestroyForm(current_form_id);
+				party_summary_item_id = -1;
+				rebuild_guest_dialog = 1;
 				commit = -1;
-				v38 = -1;
+				cancel_button_id = -1;
 				v9 = d2_LoadForm(0, 0, (char*) FEST_GUEST_FORM);
-				v28 = v9;
+				current_form_id = v9;
 				d2_SetForm(v9, 0);
 				d2_InitWindowBounds(d2_CurrentWindowId);
 				d2_CenterDialogWindows(v9);
@@ -251,36 +256,37 @@ void d2_ShowFestInvitation(int a0, int a1)
 				d2_DialogButtonAction = -1;
 				v12 = -1;
 				do {
-					if (v18) {
+					if (rebuild_guest_dialog) {
 						v12 = 0;
-						v18 = 0;
+						rebuild_guest_dialog = 0;
 						d2_SetForm(v9, 1);
 						io_AppendText(str_dollar_C);
 						io_AppendText((char*) (0x1769), &timer);
 						party.text = 0;
 						v10 = 0;
 						party.count = 0;
-						party.b = v30;
+						party.b = second_choice_value;
 						party.ent = (unsigned int) gm_LocalPlayerSlot * 0x21c + FEST_PLAYER_TABLE;
-						party.a = v29;
+						party.a = first_choice_value;
 						do {
-							v2 = *(unsigned short**) ((int) v20 + v12);
-							if (v2 != 0) {
-								v11 = io_AppendText((char*) (0x176a), *v2);
-								*(unsigned int*) ((int) v17 + v12) = d2_GetWindowListItem(v9, 1, v11);
-								party.members[party.count++].ent = (unsigned int) v2;
+							guest_entity_record = *(unsigned short**) ((int) selected_guest_records + v12);
+							if (guest_entity_record != 0) {
+								localized_label_id = io_AppendText((char*) (0x176a), *guest_entity_record);
+								*(unsigned int*) ((int) dialog_item_ids + v12) =
+									d2_GetWindowListItem(v9, 1, localized_label_id);
+								party.members[party.count++].ent = (unsigned int) guest_entity_record;
 								v10 += 1;
 							}
 							else {
-								*(unsigned int*) ((int) v17 + v12) = 0xffffffff;
+								*(unsigned int*) ((int) dialog_item_ids + v12) = 0xffffffff;
 							}
 							v12 += 4;
 						} while (v12 < 0x10);
 						gm_ResolveDinnerParty(&party, 0);
 						d2_SetForm(v9, 2);
 						io_AppendText(str_dollar_C);
-						v11 = io_AppendText((char*) (0x176b), party.text);
-						v36 = d2_GetWindowListItem(v9, 2, v11);
+						localized_label_id = io_AppendText((char*) (0x176b), party.text);
+						party_summary_item_id = d2_GetWindowListItem(v9, 2, localized_label_id);
 						if (v10 == 4) {
 							d2_SetElementEnabled(v12, 0);
 						}
@@ -290,7 +296,7 @@ void d2_ShowFestInvitation(int a0, int a1)
 						io_FormatTextBuffer(buttonLabelB, 0x176d);
 						d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, buttonLabelA, buttonLabelB);
 						commit = buttons[0];
-						v38 = buttons[1];
+						cancel_button_id = buttons[1];
 						if (!v10) {
 							d2_SetElementEnabled(buttons[0], 0);
 						}
@@ -300,25 +306,25 @@ void d2_ShowFestInvitation(int a0, int a1)
 							v27 = 0;
 							d2_DialogCloseRequested = 1;
 						}
-						if (d2_CurrentElementId == v36) {
-							memset(v15 + 7, 0xff, 8 * sizeof(int));
-							v14 = v15 + 7;
-							v15[5] |= 2;
+						if (d2_CurrentElementId == party_summary_item_id) {
+							memset(target_picker_query + 7, 0xff, 8 * sizeof(int));
+							v14 = target_picker_query + 7;
+							target_picker_query[5] |= 2;
 							v10 = 0;
 							do {
-								if ((unsigned short*) v20[v10]) {
-									*(unsigned short*) v14 = *(unsigned short*) v20[v10];
+								if ((unsigned short*) selected_guest_records[v10]) {
+									*(unsigned short*) v14 = *(unsigned short*) selected_guest_records[v10];
 									v14 = (unsigned int*) ((int) v14 + 2);
 								}
 								v10 += 1;
 							} while (v10 < 4);
-							v10 = d2_OpenTargetPicker(v15, (char*) FEST_PICKER_LABEL, 0, 0);
+							v10 = d2_OpenTargetPicker(target_picker_query, (char*) FEST_PICKER_LABEL, 0, 0);
 							if (v10) {
 								v8 = 0;
 								do {
-									if ((v5 = v20[v8]) == 0) {
-										v20[v8] = v10;
-										v18 = 1;
+									if ((candidate_guest_record = selected_guest_records[v8]) == 0) {
+										selected_guest_records[v8] = v10;
+										rebuild_guest_dialog = 1;
 										break;
 									}
 									v8 += 1;
@@ -337,7 +343,7 @@ void d2_ShowFestInvitation(int a0, int a1)
 							cm_SendCopyEntityData(message);
 							v10 = 0;
 							do {
-								v12 = v20[v8];
+								v12 = selected_guest_records[v8];
 								if (v12) {
 									cm_BeginPacketFieldDelta(a1, *(unsigned int*) (a1 + 2));
 									cm_AppendPacketFieldDelta(4, 1, v10 * 4 + 0x1c, (unsigned int*) (v12 + 4));
@@ -365,8 +371,8 @@ void d2_ShowFestInvitation(int a0, int a1)
 								}
 
 								v8 += 1;
-								v9 = v28;
-								v12 = v36;
+								v9 = current_form_id;
+								v12 = party_summary_item_id;
 							} while (v8 < 4);
 							for (v8 = v10; v8 < 4; v8++) {
 								cm_BeginPacketFieldDelta(a1, *(unsigned int*) (a1 + 2));
@@ -376,16 +382,16 @@ void d2_ShowFestInvitation(int a0, int a1)
 							v27 = 1;
 							d2_DialogCloseRequested = 1;
 						}
-						else if (d2_CurrentElementId == v38) {
+						else if (d2_CurrentElementId == cancel_button_id) {
 							v27 = 0;
 							d2_DialogCloseRequested = 1;
 						}
 						else {
 							v10 = 0;
 							do {
-								if (d2_CurrentElementId == *(int*) ((int) v17 + v10)) {
-									*(unsigned int*) ((int) v20 + v10) = 0;
-									v18 = 1;
+								if (d2_CurrentElementId == *(int*) ((int) dialog_item_ids + v10)) {
+									*(unsigned int*) ((int) selected_guest_records + v10) = 0;
+									rebuild_guest_dialog = 1;
 								}
 								v10 += 4;
 							} while (v10 < 0x10);
@@ -405,20 +411,20 @@ void d2_ShowFestInvitation(int a0, int a1)
 		v12 = 0;
 		do {
 			v9 = *v14;
-			v20[v12] = gm_LookupEntityRecordById(v9);
+			selected_guest_records[v12] = gm_LookupEntityRecordById(v9);
 			v12 += 1;
 			v14 = &v14[1];
 		} while (v12 < 4);
-		v29 = *(unsigned char*) (v10 + 0x2c);
-		v30 = *(unsigned char*) (v10 + 0x2d);
+		first_choice_value = *(unsigned char*) (v10 + 0x2c);
+		second_choice_value = *(unsigned char*) (v10 + 0x2d);
 	label_5c221e:
 
-		party.b = v30;
-		party.a = v29;
+		party.b = second_choice_value;
+		party.a = first_choice_value;
 		party.text = 0;
 		party.ent = (unsigned int) gm_LocalPlayerSlot * 0x21c + FEST_PLAYER_TABLE;
 		v9 = d2_LoadForm(0, 0, (char*) FEST_FORM);
-		v28 = v9;
+		current_form_id = v9;
 		d2_SetForm(v9, 0);
 		d2_InitWindowBounds(d2_CurrentWindowId);
 		d2_CenterDialogWindows(v9);
@@ -429,17 +435,17 @@ void d2_ShowFestInvitation(int a0, int a1)
 		party.count = 0;
 		v12 = 0;
 		do {
-			v2 = (unsigned short*) v20[v12];
-			if (v2 != 0) {
-				party.members[party.count].ent = (unsigned int) v2;
+			guest_entity_record = (unsigned short*) selected_guest_records[v12];
+			if (guest_entity_record != 0) {
+				party.members[party.count].ent = (unsigned int) guest_entity_record;
 				party.count++;
-				io_AppendText((char*) (0x1781), *v2);
+				io_AppendText((char*) (0x1781), *guest_entity_record);
 			}
 			v12 += 1;
 		} while (v12 < 4);
-		io_AppendText((char*) (0x1782), v29 + 0x1773);
-		if (v37 != 0) {
-			io_AppendText((char*) (0x1783), v30 + 0x177a);
+		io_AppendText((char*) (0x1782), first_choice_value + 0x1773);
+		if (entity_query_has_result != 0) {
+			io_AppendText((char*) (0x1783), second_choice_value + 0x177a);
 		}
 		gm_ResolveDinnerParty(&party, 0);
 		io_AppendText((char*) (0x1784), party.text);
@@ -450,6 +456,6 @@ void d2_ShowFestInvitation(int a0, int a1)
 			}
 		} while (main_RunFrameLoop((int) d2_ShowFestInvitation, 0x677c7));
 	}
-	d2_DestroyForm(v28);
+	d2_DestroyForm(current_form_id);
 	d3_EndCameraAndUiMode();
 }
