@@ -10,27 +10,27 @@ int amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
 /* ADDRESS: GOLD 0x004e5e50 */
 float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
 {
-	float v;
+	float favor_score;
 	OFFICE_ROLE_TEMPLATE office_role_template;
 	int law_entry[9];
 	float bonus;
 	int i;
 	int j;
 	int code;
-	volatile int v7;
+	volatile int actor_title_code;
 	int* tbl;
 
 	i = amt_GetOfficeGroup(*(unsigned char*) (target + 0x166));
-	v = 0.0f;
+	favor_score = 0.0f;
 	if (i > 0 && i < 7) {
 		j = 0;
 		tbl = (int*) 0x5edc90;
 		do {
 			if (gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164)) == *tbl) {
 				code = i + j * 10;
-				v = *(float*) (code * 4 + 0x5edc94);
+				favor_score = *(float*) (code * 4 + 0x5edc94);
 				if (buildingQual >= 2) {
-					v = v + (float) abs(*(float*) (code * 4 + 0x5edc94));
+					favor_score = favor_score + (float) abs(*(float*) (code * 4 + 0x5edc94));
 				}
 				break;
 			}
@@ -47,13 +47,14 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 							 : 0;
 	if (code != 0) {
 		if ((*(int*) (actor + 0x1cc) & 0x3c00) == 0) {
-			v7 = (*(int*) (actor + 0x1cc) & 0x200) ? 0x23 : 0;
-			if (v7 == 0) {
+			actor_title_code = (*(int*) (actor + 0x1cc) & 0x200) ? 0x23 : 0;
+			if (actor_title_code == 0) {
 				j = 0;
 				tbl = (int*) 0x5edef0;
 				do {
 					if (*tbl == code) {
-						v = v +
+						favor_score =
+							favor_score +
 							*(float*) ((amt_GetOfficeGroup(*(unsigned char*) (actor + 0x166)) + j * 10) * 4 + 0x5edef4);
 						break;
 					}
@@ -63,7 +64,7 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 			}
 		}
 		if (buildingQual >= 3) {
-			v = v + 10.0f;
+			favor_score = favor_score + 10.0f;
 		}
 	}
 	if (includeRoleBonus != 0) {
@@ -74,11 +75,11 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 			bonus = bonus * 0.75f;
 		}
 		if (*(char*) (actor + 0xc) == *(char*) (target + 0xc)) {
-			return bonus + v;
+			return bonus + favor_score;
 		}
 		if (buildingQual == 0) {
-			return v - bonus;
+			return favor_score - bonus;
 		}
 	}
-	return v;
+	return favor_score;
 }
