@@ -37,16 +37,16 @@ struct msg {
 	int f60;
 	int f64;
 	int f68;
-	int f6c;
+	int selected_offer_index;
 	char pad70[0x88];
 };
 
-struct act {
+struct CABINET_SPY_DIALOG_CONTROLS {
 	int count;
-	int item;
-	int yes;
-	int no;
-	int amt[3];
+	int offer_list_control_id;
+	int dismiss_button_id;
+	int offer_button_id;
+	int offer_amounts[3];
 };
 
 #include "Develop/DieGildeAddOn/game/client_data.h"
@@ -87,7 +87,7 @@ void d2_ShowCabinetSpyDialog(char*, char*);
 /* ADDRESS: GOLDDE 0x0056f5f0 */
 void d2_ShowCabinetSpyDialog(char* building)
 {
-	struct act act;
+	struct CABINET_SPY_DIALOG_CONTROLS act;
 	struct msg m;
 	ENTITY_TABLE_ENTRY* p;
 	int dlg;
@@ -101,9 +101,9 @@ void d2_ShowCabinetSpyDialog(char* building)
 
 	act.count = gm_CalcPersonWealth(*&gm_LocalPlayerSlot);
 	f = act.count;
-	act.amt[0] = (f * 0.01f);
-	act.amt[1] = (f * 0.015f);
-	act.amt[2] = (f * 0.0199999996f);
+	act.offer_amounts[0] = (f * 0.01f);
+	act.offer_amounts[1] = (f * 0.015f);
+	act.offer_amounts[2] = (f * 0.0199999996f);
 	dlg = d2_LoadForm(0, 0, str_Locations_Domizil_kabinett_spy);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
@@ -115,7 +115,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 	((D2_CONTROL_TL*) d2_Controls)[i].width = ((int*) &d2_WindowMetricsView)[*&d2_CurrentWindowId * 0xf3];
 	d2_SetElementFont(i, 0x54);
 	lst = d2_AddWindowValueGauge(0x57, 0x14, 200, 0, 100, 0x7b, 2, *&d2_CurrentWindowId);
-	act.item = lst;
+	act.offer_list_control_id = lst;
 	d2_CreateGuiWindow(lst, 0, 2, 0, 1);
 	d2_SetValueGaugeStepLabels(
 		lst,
@@ -126,21 +126,21 @@ void d2_ShowCabinetSpyDialog(char* building)
 	);
 	d2_SetForm(dlg, 3);
 	btn = io_AppendText((char*) (0x4024));
-	act.no = d2_GetWindowListItem(dlg, 3, btn);
-	act.yes = d2_GetWindowListItem(dlg, 3, btn + 1);
+	act.offer_button_id = d2_GetWindowListItem(dlg, 3, btn);
+	act.dismiss_button_id = d2_GetWindowListItem(dlg, 3, btn + 1);
 	*&d2_DialogButtonAction = -1;
 	do {
 		j = d2_GetControlValue(lst);
 		d2_SetForm(dlg, 1);
 		io_AppendText(str_dollar_C);
 		io_AppendText((char*) (0x401e), 0x401c);
-		amt = act.amt[j];
+		amt = act.offer_amounts[j];
 		io_AppendText((char*) (0x401f), amt);
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}
 		else if (*&d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == act.no) {
+			if (d2_CurrentElementId == act.offer_button_id) {
 				if (gm_CheckEntityStock(
 						(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*&gm_LocalPlayerSlot]
 
@@ -170,7 +170,7 @@ void d2_ShowCabinetSpyDialog(char* building)
 					m.f60 = -1;
 					m.f64 = -1;
 					m.f68 = 3;
-					m.f6c = j;
+					m.selected_offer_index = j;
 					act.count = -1;
 					m.owner = ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)].entity_id;
 					*(int*) ((char*) &m.when + 4) = *(int*) ((char*) &gm_GameTime + 4);
@@ -197,11 +197,11 @@ void d2_ShowCabinetSpyDialog(char* building)
 						main_RunFrameLoop(0, 0x20007);
 					}
 					d3snd_PlaySoundEffect(-7, 0, str_KOMMENTARE, 0);
-					lst = act.item;
+					lst = act.offer_list_control_id;
 					d2_DialogCloseRequested = 1;
 				}
 			}
-			else if (d2_CurrentElementId == act.yes) {
+			else if (d2_CurrentElementId == act.dismiss_button_id) {
 				d2_DialogCloseRequested = 1;
 			}
 		}
