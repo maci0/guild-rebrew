@@ -20500,26 +20500,26 @@ measured_at = "2026-12-08T03:22:56+00:00"
 
 ["SERVER.0x1009acfc"]
 file = "src/bss_layout/bss_late.c"
-name = "g_some_limit"
+name = "gm_EntityReferenceScanEnd"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-note = "Legacy extern retained for VC6 symbol order; field view of g_entity_base + 0x5c, no separate allocation."
+note = "Exclusive bound of the entity-reference sweep in gm_KillSpieler. The native compare at 0x10018053 uses byte 0x5c of g_entity_base."
 updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_at = "2026-12-15T09:21:47+00:00"
 storage_kind = "alias"
 backing = "g_entity_base"
+link_symbol = "_gm_EntityReferenceScanEnd"
+status = "EXACT"
 
 ["SERVER.0x1009acfc".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "d3868785ff0d5870d00f2236d004ce5ed637b1f5386b5d139dfa95dd0da4883f"
-definition_hash = "5b43f77c1716d28b29e246488390ad6d4685c2ca5bbc3422e7ef7a8019e2f5a2"
+definition_hash = "cf8961c499a094445d59c652f6db0dea72f28534b6c1819dd35c97fe58f62927"
+input_hash = "bc8f50c5852174662492668a6d47c111057bd61c1cf2ca2e78f1fa755c664d30"
 built_va = "0x1009acfc"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1009ad00"]
 file = "src/bss_layout/bss_late.c"

@@ -35,10 +35,11 @@ unsigned char g_entity_base[2] = {0};
 unsigned char g_dynamic_entities = 0;
 char g_entity_base_layout_at_3 = 0;
 char g_entity_base_layout_at_4[88] = {0};
-int g_some_limit = 0;
 #if defined(REBREW_SERVERDE)
+int g_entity_base_layout_dword_at_96 = 0;
 char g_gap_100978e8[2648] = {0};
 #else
+int gm_EntityReferenceScanEnd = 0;
 char g_entity_base_layout_at_96[2656] = {0};
 #endif
 char gm_SeasonalMarketTables[4] = {0};
