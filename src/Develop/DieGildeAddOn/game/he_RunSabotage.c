@@ -210,15 +210,15 @@ void he_RunSabotage(void* action)
 		return;
 	}
 	case 4: {
-		unsigned char* q;
+		unsigned char* actionTime;
 		float duel_score;
 		ENTITY_SLOT* action_house_entity;
 		ENTITY_SLOT* target_entity;
 		unsigned char* r;
-		unsigned char* v22;
+		unsigned char* recipientEntityIdField;
 
-		q = (p + 0x52);
-		if (gm_CompareGameTime(q, &gm_GameTime) >= 0) {
+		actionTime = (p + 0x52);
+		if (gm_CompareGameTime(actionTime, &gm_GameTime) >= 0) {
 			return;
 		}
 		p[0xc2] = 0;
@@ -266,18 +266,29 @@ void he_RunSabotage(void* action)
 					*(int*) (r + 1)
 				);
 			}
-			v22 = (unsigned char*) ADDR_7F4CA4;
+			recipientEntityIdField = (unsigned char*) ADDR_7F4CA4;
 			do {
-				if ((*(v22 - 2) == 6 || *(v22 - 2) == 7) && *(int*) v22 != target_entity->entity_id.s32 &&
-					*(int*) v22 != action_house_entity->entity_id.s32) {
+				if ((*(recipientEntityIdField - 2) == 6 || *(recipientEntityIdField - 2) == 7) &&
+					*(int*) recipientEntityIdField != target_entity->entity_id.s32 &&
+					*(int*) recipientEntityIdField != action_house_entity->entity_id.s32) {
 					io_FormatTextBuffer(text, 0x1737, target_entity->entity_index.u16, r);
-					he_MessageBoxQuickjump(*(int*) v22, -1, text, 0, 0x5f0, *(int*) (r + 1), -1, 0, 0);
+					he_MessageBoxQuickjump(
+						*(int*) recipientEntityIdField,
+						-1,
+						text,
+						0,
+						0x5f0,
+						*(int*) (r + 1),
+						-1,
+						0,
+						0
+					);
 				}
-				v22 = v22 + 0x87 * 4;
-			} while ((int) v22 < (int) ADDR_85A0A4);
+				recipientEntityIdField = recipientEntityIdField + 0x87 * 4;
+			} while ((int) recipientEntityIdField < (int) ADDR_85A0A4);
 			((HE_ACTION_RECORD*) p)->action_state = ((HE_ACTION_RECORD*) p)->action_state + 1;
-			*(MSGCOLOR*) q = *(MSGCOLOR*) &gm_GameTime;
-			gm_AddTime(q, 0, 10, 0);
+			*(MSGCOLOR*) actionTime = *(MSGCOLOR*) &gm_GameTime;
+			gm_AddTime(actionTime, 0, 10, 0);
 			return;
 		}
 	label_561a7a:
@@ -318,8 +329,8 @@ void he_RunSabotage(void* action)
 		return;
 	}
 	case 5: {
-		int v10;
-		float v24;
+		int savedSceneContext;
+		float explosionScale;
 
 		if (p[0xc2] >= 1) {
 			goto label_56211d;
@@ -333,7 +344,7 @@ void he_RunSabotage(void* action)
 			unsigned char color[4];
 			int n;
 
-			v10 = d3_CurrentContextIndex;
+			savedSceneContext = d3_CurrentContextIndex;
 			pos[0] = -243.0f;
 			pos[1] = -90.0f;
 			pos[2] = 190.0f;
@@ -342,7 +353,7 @@ void he_RunSabotage(void* action)
 			*(int*) (pos + 5) = 0;
 			pos[6] = 38.0f;
 			*(int*) (pos + 7) = 0;
-			v24 = 1.0f;
+			explosionScale = 1.0f;
 			r = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			if (r == 0) {
 				((HE_ACTION_RECORD*) p)->action_state = -1;
@@ -353,7 +364,7 @@ void he_RunSabotage(void* action)
 				if (n != 0) {
 					d3snd_PlayObjectSound(n, *(int*) (r + 0x61), 0x6b, 0x463ea000);
 				}
-				v24 = 3.0f;
+				explosionScale = 3.0f;
 			}
 			d3_SelectSceneContext(0, 1);
 			model = (unsigned char*) *(int*) (r + 0x61);
@@ -386,7 +397,7 @@ void he_RunSabotage(void* action)
 					model = d3_FindSceneObject((void*) *(int*) (r + 0x61), 0x100, 0, "dummy_TUER");
 				}
 			}
-			if (model == 0 || v10 != 0) {
+			if (model == 0 || savedSceneContext != 0) {
 				goto label_562049;
 			}
 			d3_TransformPoint((char*) model, (char*) model + 0x4c, pos);
@@ -398,7 +409,7 @@ void he_RunSabotage(void* action)
 			color[1] = 0xc0;
 			color[0] = 0xc0;
 			d3_CreateSmokeEmitter(
-				v10,
+				savedSceneContext,
 				pos,
 				0x1e,
 				15.0f,
@@ -412,13 +423,35 @@ void he_RunSabotage(void* action)
 				6,
 				*(int*) color
 			);
-			d3_SpawnRockDebrisEffect(v10, pos, 0x1e, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) color);
-			d3_CreateExplosionEmitter(v10, pos, (v24 * 40.0f), v24 * 140.0f, v24 * 100.0f, 20.0f, 60.0f, 0x50);
+			d3_SpawnRockDebrisEffect(
+				savedSceneContext,
+				pos,
+				0x1e,
+				5.0f,
+				2.5f,
+				1.0f,
+				3.0f,
+				-3.0f,
+				4.0f,
+				7.0f,
+				8.0f,
+				*(int*) color
+			);
+			d3_CreateExplosionEmitter(
+				savedSceneContext,
+				pos,
+				(explosionScale * 40.0f),
+				explosionScale * 140.0f,
+				explosionScale * 100.0f,
+				20.0f,
+				60.0f,
+				0x50
+			);
 		label_562049:
 			*(MSGCOLOR*) (p + 0x52) = *(MSGCOLOR*) &gm_GameTime;
 			gm_AddTime((p + 0x52), 0, gm_RandomMod(2) & 0xffff, 0);
 			p[0xc2] = p[0xc2] + 1;
-			d3_SelectSceneContext(v10, 1);
+			d3_SelectSceneContext(savedSceneContext, 1);
 			return;
 		}
 	}
