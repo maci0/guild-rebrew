@@ -884646,7 +884646,7 @@ source_hash = "24b9fb4e4278f30b2d0832f3184552b8f7abd1ec256ddc7c55cec92c34b05e63"
 evidence = "The native Gold body has int3 after failed waypoint allocation. Kept the reviewed original instruction while integrating the surrounding C changes."
 
 [source.definitions."src/Develop/Units/d3/d3_AnimateObjectToTransform.c".d3_AnimateObjectToTransform.GOLD]
-source_hash = "dda786b422911effdb2f6c78c694309377b48de4d75aee103d2c4f4a8146cf5d"
+source_hash = "45a66238e9d7cc45ffb441f3afe71f379296a999be1b41e952afeb89e5aa0288"
 evidence = "Gold native 0x4116b6..0x4116d6 is the fixed-EBX zero-fill core (mov edi,[ebp-0x1c]; mov ebx,[ebp+8]; xor eax,eax; lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; jle; rep stosb; mov ecx,ebx; and ebx,3; shr ecx,2; rep stosd), byte for byte the TL core at 0x412b46..0x412b66. The LEA/AND 3 head is not MSVC 6 memset output; checked with rebrew binary asm show on both targets."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_RunSabotageActionsHud.c".d2_RunSabotageActionsHud.GOLD]

@@ -1,19 +1,19 @@
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 extern float d3_UnitAxisVectors[3];
-
 
 void d3_TransformDirection(char* node, float* in, float* out);
 
 /* ADDRESS: GOLDTL 0x005bd970 */
 int d3_CollectMapLandmarkNodes(char* node, char* entries)
 {
-	float v4[4];
+	float transformed_unit_axis[4];
 	double angle;
 
 	if (strstr(node, "ob_BRUECKE_FLUSS") != 0) {
-		d3_TransformDirection(node, d3_UnitAxisVectors, v4);
-		angle = -d3_SignedPlanarAngle(d3_UnitAxisVectors, v4);
+		d3_TransformDirection(node, d3_UnitAxisVectors, transformed_unit_axis);
+		angle = -d3_SignedPlanarAngle(d3_UnitAxisVectors, transformed_unit_axis);
 		*(unsigned int*) (entries + *(int*) (entries + 0x400) * 4) = (unsigned int) node;
 		if (angle >= 0.0 && angle < 0.39269909262657166) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1a;
@@ -43,11 +43,13 @@ int d3_CollectMapLandmarkNodes(char* node, char* entries)
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1a;
 		}
 		*(int*) (entries + 0x400) += 1;
-	} else if (strstr(node, "dummy_GEBIRGE") != 0) {
+	}
+	else if (strstr(node, "dummy_GEBIRGE") != 0) {
 		*(unsigned int*) (entries + *(int*) (entries + 0x400) * 4) = (unsigned int) node;
 		*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1e;
 		*(int*) (entries + 0x400) += 1;
-	} else if (strstr(node, "gb_MAUER_GR") != 0) {
+	}
+	else if (strstr(node, "gb_MAUER_GR") != 0) {
 		*(unsigned int*) (entries + *(int*) (entries + 0x400) * 4) = (unsigned int) node;
 		*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1f;
 		*(int*) (entries + 0x400) += 1;

@@ -1,6 +1,7 @@
-#include <string.h>
-#include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_animation.h"
+
+#include <string.h>
 typedef struct D3_ANIM_KEYFRAME {
 	unsigned int parameter;
 	float position[3];
@@ -42,16 +43,23 @@ typedef struct D3_ANIM_OPTS_BITS {
 /* ADDRESS: GOLDDE 0x004113a0 */
 /* ADDRESS: GOLD 0x00411680 */
 unsigned int d3_AnimateObjectToTransform(
-	char* object, float targetX, float targetY, float targetZ,
-	float targetRotX, float targetRotY, float targetRotZ,
-	unsigned int duration, unsigned char flags)
+	char* object,
+	float targetX,
+	float targetY,
+	float targetZ,
+	float targetRotX,
+	float targetRotY,
+	float targetRotZ,
+	unsigned int duration,
+	unsigned char flags
+)
 {
 	D3_ANIM_OPTS_BITS z;
 	float rotation[3];
-	char v6[12];
+	char wrapped_rotation[12];
 	float delta[4];
 	D3_ANIM_KEYFRAME frames[2];
-	int* v3;
+	int* animation_record;
 	void* fill_dst;
 	int fill_size;
 
@@ -91,8 +99,8 @@ unsigned int d3_AnimateObjectToTransform(
 	rotation[1] = targetRotY;
 	rotation[2] = targetRotZ;
 	if ((flags & 8) != 0) {
-		d3_WrapEulerAnglesPi(object + 0x84, rotation, v6, rotation);
-		d3_SetObjectRotation(object, v6);
+		d3_WrapEulerAnglesPi(object + 0x84, rotation, wrapped_rotation, rotation);
+		d3_SetObjectRotation(object, wrapped_rotation);
 	}
 	if (object == (char*) d3_ActiveCamera) {
 		g_14ce890[0] = rotation[0];
@@ -115,12 +123,12 @@ unsigned int d3_AnimateObjectToTransform(
 	frames[1].position[1] = delta[1];
 	frames[1].position[2] = delta[2];
 	frames[0].parameter = duration;
-	v3 = d3_CreateObjectAnimation(object, *(D3_ANIMATION_OPTIONS*) &z, 2, frames);
+	animation_record = d3_CreateObjectAnimation(object, *(D3_ANIMATION_OPTIONS*) &z, 2, frames);
 	if (object != (char*) d3_ActiveCamera) {
 		return 1;
 	}
 	d3_CameraAnimating = 1;
-	*(int**) &d3_ActiveCameraAnimation = v3;
-	*(unsigned char*) ((char*) v3 + 0x2d) |= 8;
+	*(int**) &d3_ActiveCameraAnimation = animation_record;
+	*(unsigned char*) ((char*) animation_record + 0x2d) |= 8;
 	return 1;
 }

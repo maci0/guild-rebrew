@@ -49,8 +49,7 @@ extern float g_6b8308;
 #endif
 
 void d3_TransformPoint(char* object, float* in, float* out);
-int d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int* a3,
-                         unsigned int* a4, float* a5);
+int d3_GetFloorHeight(int* a0, float* a1, unsigned int a2, unsigned int* a3, unsigned int* a4, float* a5);
 /* ADDRESS: GOLDTL 0x0043ed30 */
 /* ADDRESS: GOLDDE 0x00437900 */
 /* ADDRESS: GOLD 0x00441660 */
@@ -58,7 +57,7 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 {
 	float pt[4];
 	float val;
-	float f90;
+	float light_radius;
 	float t;
 	float scale;
 	int centerX;
@@ -77,8 +76,7 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 
 	if (*(int*) (node + 0x218) == 7) {
 		/* Gold native 441676 tests byte +0x211, bit 0x10. */
-		if ((*(unsigned char*) (node + D3_FLOOR_LIGHT_FLAG_OFFSET)
-		    & D3_FLOOR_LIGHT_FLAG_MASK) != 0 && it->item == 0) {
+		if ((*(unsigned char*) (node + D3_FLOOR_LIGHT_FLAG_OFFSET) & D3_FLOOR_LIGHT_FLAG_MASK) != 0 && it->item == 0) {
 			it->item = node;
 		}
 		return 1;
@@ -90,12 +88,13 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 		return 1;
 	}
 	sc = (Scene*) it->obj;
-	f90 = *(float*) (node + 0x90);
+	light_radius = *(float*) (node + 0x90);
 	d3_TransformPoint(node, (float*) (node + 0x4c), pt);
-	if (!(unsigned char) d3_GetFloorHeight(&sc->width, pt, 0, (unsigned int*) &centerX, (unsigned int*) &centerY, &val)) {
+	if (!(unsigned char)
+			d3_GetFloorHeight(&sc->width, pt, 0, (unsigned int*) &centerX, (unsigned int*) &centerY, &val)) {
 		return 1;
 	}
-	t = f90 * f90 - (pt[1] - val) * (pt[1] - val);
+	t = light_radius * light_radius - (pt[1] - val) * (pt[1] - val);
 	if (!(t > 0.0)) {
 		return 1;
 	}
@@ -120,7 +119,8 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 			} while (y <= y1);
 			return 1;
 		}
-	} else {
+	}
+	else {
 		sc->data[offset] |= 0x80;
 	}
 	return 1;
