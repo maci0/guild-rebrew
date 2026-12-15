@@ -1,17 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x00507e70 */
 /* ADDRESS: GOLDDE 0x004f2ff0 */
-float gm_CalcSkillDuelScore(char* attacker, char* defender, int skillId)
+float gm_CalcSkillDuelScore(char* attacker, char* defender, int skill_index)
 {
-	float atkSkill;
-	float defSkill;
-	float diff;
+	float attacker_skill;
+	float defender_skill;
+	float duel_score_component;
 
-	atkSkill = gm_GetEntitySkill(attacker, skillId);
-	defSkill = gm_GetEntitySkill(defender, skillId);
-	diff = (atkSkill - defSkill * defSkill) * flt_0_6 + 0.4f;
-	return (diff + ((atkSkill * atkSkill - defSkill) * 0.4f + flt_0_6)) * flt_0_5;
+	attacker_skill = gm_GetEntitySkill(attacker, skill_index);
+	defender_skill = gm_GetEntitySkill(defender, skill_index);
+	duel_score_component = (attacker_skill - defender_skill * defender_skill) * flt_0_6 + 0.4f;
+	return (duel_score_component + ((attacker_skill * attacker_skill - defender_skill) * 0.4f + flt_0_6)) * flt_0_5;
 }

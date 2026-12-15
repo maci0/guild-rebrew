@@ -10,45 +10,45 @@ int gm_HasActiveSpecialObject(char* a1, int a2);
 
 /* ADDRESS: GOLDTL 0x00493a30 */
 /* ADDRESS: GOLDDE 0x00482880 */
-int ai_ShouldAcquitTrial(unsigned short* assessor, char* trial)
+int ai_ShouldAcquitTrial(unsigned short* assessor_entity, char* trial_record)
 {
-	TRIAL_EVENT_VIEW* event;
-	char* accused;
-	char* accuser;
-	float favorAccuser;
-	float favorAccused;
-	float skillAccused;
-	float skillAccuser;
-	float severity;
-	float accuserScore;
+	TRIAL_EVENT_VIEW* trial_event;
+	char* accused_entity;
+	char* accuser_entity;
+	float accuser_favor;
+	float accused_favor;
+	float accused_duel_score;
+	float accuser_duel_score;
+	float trial_severity;
+	float accuser_total_score;
 
-	event = (TRIAL_EVENT_VIEW*) trial;
-	if (event->unknown_48 == 1) {
+	trial_event = (TRIAL_EVENT_VIEW*) trial_record;
+	if (trial_event->unknown_48 == 1) {
 		return 0;
 	}
-	if (event->unknown_08 == 1) {
+	if (trial_event->unknown_08 == 1) {
 		return 0;
 	}
-	accused = gm_LookupEntityRecordById(event->accused_id);
-	accuser = gm_LookupEntityRecordById(event->accuser_id);
-	favorAccused = gm_CalcEntityFavor(((ENTITY_SLOT*) accused)->entity_index.u16, *assessor, 1) * 0.01f;
-	favorAccuser = gm_CalcEntityFavor(((ENTITY_SLOT*) accuser)->entity_index.u16, *assessor, 1) * 0.01f;
-	if (gm_HasActiveSpecialObject(accused, 0x22e) != 0) {
-		favorAccused = favorAccused + 0.1f;
-		favorAccuser = favorAccuser - 0.1f;
+	accused_entity = gm_LookupEntityRecordById(trial_event->accused_id);
+	accuser_entity = gm_LookupEntityRecordById(trial_event->accuser_id);
+	accused_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accused_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
+	accuser_favor = gm_CalcEntityFavor(((ENTITY_SLOT*) accuser_entity)->entity_index.u16, *assessor_entity, 1) * 0.01f;
+	if (gm_HasActiveSpecialObject(accused_entity, 0x22e) != 0) {
+		accused_favor = accused_favor + 0.1f;
+		accuser_favor = accuser_favor - 0.1f;
 	}
-	favorAccused = MIN(MAX(0.0f, favorAccused), 1.0f);
-	favorAccuser = MIN(MAX(0.0f, favorAccuser), 1.0f);
+	accused_favor = MIN(MAX(0.0f, accused_favor), 1.0f);
+	accuser_favor = MIN(MAX(0.0f, accuser_favor), 1.0f);
 
-	skillAccused = gm_CalcSkillDuelScore(accused, (char*) assessor, 4);
-	skillAccuser = gm_CalcSkillDuelScore(accuser, (char*) assessor, 4);
-	severity = event->severity;
-	accuserScore = skillAccuser + severity * severity * 0.0025f;
-	if (event->unknown_44 != 0) {
-		favorAccused = favorAccused * 1.1f;
-		favorAccuser = favorAccuser * 0.9f;
+	accused_duel_score = gm_CalcSkillDuelScore(accused_entity, (char*) assessor_entity, 4);
+	accuser_duel_score = gm_CalcSkillDuelScore(accuser_entity, (char*) assessor_entity, 4);
+	trial_severity = trial_event->severity;
+	accuser_total_score = accuser_duel_score + trial_severity * trial_severity * 0.0025f;
+	if (trial_event->unknown_44 != 0) {
+		accused_favor = accused_favor * 1.1f;
+		accuser_favor = accuser_favor * 0.9f;
 	}
-	if (favorAccused + skillAccused > favorAccuser + accuserScore) {
+	if (accused_favor + accused_duel_score > accuser_favor + accuser_total_score) {
 		return 1;
 	}
 	return 0;
