@@ -13,9 +13,9 @@ void msx_SetTrackVolume(Chan_14cc460* track, int volume)
 {
 	if (msx_TrackDriver != 0 && track != 0) {
 		EnterCriticalSection(&msx_TrackLock);
-		track->f118 = volume;
-		if (track->f114 == 0 && track->active != 0) {
-			track->f11c = volume;
+		track->target_volume = volume;
+		if (track->fade_mode == 0 && track->active != 0) {
+			track->current_volume = volume;
 			if (track->handle != 0) {
 				msx_SetStreamVolume(track->handle, volume);
 			}
@@ -46,7 +46,7 @@ Chan_14cc460* msx_StartTrack(const char* name, int restart)
 		}
 		LeaveCriticalSection(&msx_TrackLock);
 	}
-	track->bAmbient = 0;
+	track->is_ambient = 0;
 	if (msx_StartTrackInternal(track, restart) == -1) {
 		track = 0;
 	}
@@ -76,7 +76,7 @@ int msx_StartTrackInternal(Chan_14cc460* track, int restart)
 		strcpy(path, msx_TrackPath);
 		strcat(path, track->name);
 		if (track->handle == 0) {
-			if (track->bAmbient != 0) {
+			if (track->is_ambient != 0) {
 				open_result = msx_OpenStream(((int*) msx_AmbientDriver), (int) path, &track->handle);
 			}
 			else {
@@ -87,30 +87,30 @@ int msx_StartTrackInternal(Chan_14cc460* track, int restart)
 				return -1;
 			}
 		}
-		if (track->f108 == 0) {
-			msx_GetStreamLengthMs(track->handle, (int) &track->f108);
-			track->f118 = 0x7f;
+		if (track->length_ms == 0) {
+			msx_GetStreamLengthMs(track->handle, (int) &track->length_ms);
+			track->target_volume = 0x7f;
 		}
-		if ((track->bAmbient == 0 && track->f108 - track->f10c < 10000) || track->f10c == 0) {
-			track->f10c = 0;
-			track->f11c = track->f118;
-			track->f114 = 0;
+		if ((track->is_ambient == 0 && track->length_ms - track->position_ms < 10000) || track->position_ms == 0) {
+			track->position_ms = 0;
+			track->current_volume = track->target_volume;
+			track->fade_mode = 0;
 			msx_SetStreamVolume(track->handle, 0);
 			msx_StartStream(track->handle);
 			msx_PauseStream(track->handle, 1);
 			msx_SetStreamMsPosition(track->handle, 0);
-			msx_SetStreamVolume(track->handle, track->f118);
-			track->f110 = 0;
+			msx_SetStreamVolume(track->handle, track->target_volume);
+			track->fade_start_ms = 0;
 		}
 		else {
 			msx_PauseStream(track->handle, 1);
 			msx_SetStreamVolume(track->handle, 0);
-			msx_SetStreamMsPosition(track->handle, track->f10c);
-			if (track->bAmbient == 0) {
-				track->f11c = 0;
-				track->f120 = 0;
-				track->f114 = 1;
-				track->f110 = track->f10c;
+			msx_SetStreamMsPosition(track->handle, track->position_ms);
+			if (track->is_ambient == 0) {
+				track->current_volume = 0;
+				track->fade_start_volume = 0;
+				track->fade_mode = 1;
+				track->fade_start_ms = track->position_ms;
 			}
 		}
 		if (restart != 0) {
@@ -120,20 +120,20 @@ int msx_StartTrackInternal(Chan_14cc460* track, int restart)
 			msx_SetStreamLoopCount(track->handle, 1);
 		}
 		active_track = msx_FindActiveTrack();
-		if (track->bAmbient == 0 && active_track != 0) {
+		if (track->is_ambient == 0 && active_track != 0) {
 			sprintf(msx_TrackLogBuffer, "Queuing Track %s after Track %s !", track->name, active_track->name);
 			active_track->next = track;
-			track->b105 = 1;
+			track->queued = 1;
 			msx_StartTrackFade(active_track, 2);
 		}
 		else {
 			sprintf(msx_TrackLogBuffer, "Starting Track %s !", track->name);
-			track->b105 = 0;
+			track->queued = 0;
 			msx_PauseStream(track->handle, 0);
 			track->active = 1;
 		}
 	}
-	else if (track->f114 == 2) {
+	else if (track->fade_mode == 2) {
 		msx_StartTrackFade(track, 1);
 	}
 	LeaveCriticalSection(&msx_TrackLock);
@@ -185,7 +185,7 @@ Chan_14cc460* msx_FindActiveTrack(void)
 	int track_index;
 
 	for (track_index = 0; track_index < 10; track_index++) {
-		if (msx_Tracks[track_index].bAmbient == 0 && msx_Tracks[track_index].active != 0) {
+		if (msx_Tracks[track_index].is_ambient == 0 && msx_Tracks[track_index].active != 0) {
 			return &msx_Tracks[track_index];
 		}
 	}
@@ -201,7 +201,7 @@ Chan_14cc460* FindFreeTrack(void)
 
 	for (track_index = 0; track_index < 10; track_index++) {
 		if (msx_Tracks[track_index].active == 0 && msx_Tracks[track_index].handle == 0 &&
-			msx_Tracks[track_index].f10c == 0) {
+			msx_Tracks[track_index].position_ms == 0) {
 			return &msx_Tracks[track_index];
 		}
 	}
@@ -227,10 +227,10 @@ void msx_StartTrackFade(Chan_14cc460* track, int mode)
 	if (mode == 0) {
 		return;
 	}
-	msx_GetStreamMsPosition(track->handle, &track->f10c);
-	track->f110 = track->f10c;
-	track->f120 = track->f11c;
-	track->f114 = mode;
+	msx_GetStreamMsPosition(track->handle, &track->position_ms);
+	track->fade_start_ms = track->position_ms;
+	track->fade_start_volume = track->current_volume;
+	track->fade_mode = mode;
 }
 
 /* ADDRESS: GOLDDE 0x0041d6c0 */
@@ -261,7 +261,7 @@ Chan_14cc460* msx_StartAmbientTrack(const char* name, int volume)
 		}
 	}
 	if (track != 0) {
-		track->bAmbient = 1;
+		track->is_ambient = 1;
 		if (track->handle != 0) {
 			msx_CloseStream(track->handle);
 			track->handle = 0;
@@ -282,7 +282,7 @@ Chan_14cc460* msx_StartAmbientTrack(const char* name, int volume)
 void msx_StopAmbientTrack(Chan_14cc460* track)
 {
 	if (msx_AmbientDriver != 0) {
-		if (track->bAmbient == 0) {
+		if (track->is_ambient == 0) {
 			_assert("hTrack->bAmbient", "D:\\develop\\units\\Msx\\msx.c", 0x2e5);
 		}
 		EnterCriticalSection(&msx_TrackLock);

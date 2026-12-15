@@ -96,13 +96,13 @@ void msx_StopOutdoorTrackOnSeason(void)
 	}
 	current_track = tp_msx_CurrentTrack;
 	if (current_track != 0) {
-		if (current_track->active != 0 || current_track->b105 != 0) {
+		if (current_track->active != 0 || current_track->queued != 0) {
 			goto check;
 		}
 		slot = msx_FindActiveGroup();
 		if (slot >= 0) {
 			msx_LocationTrackGroups[slot].active = 0;
-			if (current_track->f108 - current_track->f10c < 0x4e20) {
+			if (current_track->length_ms - current_track->position_ms < 0x4e20) {
 				msx_LocationTrackGroups[slot].name[0] = 0;
 			}
 			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, msx_LocationTrackGroups[slot].name);

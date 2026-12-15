@@ -9,12 +9,12 @@
 typedef char MSX_TRACK_SIZE_CHECK[(sizeof(Chan_14cc460) == 0x128) ? 1 : -1];
 typedef char MSX_LOCK_SIZE_CHECK[(sizeof(CRITICAL_SECTION) == 24) ? 1 : -1];
 
-typedef char MSX_OFFSET_BAMBIENT[(offsetof(Chan_14cc460, bAmbient) == 0x106) ? 1 : -1];
-typedef char MSX_OFFSET_F110[(offsetof(Chan_14cc460, f110) == 0x110) ? 1 : -1];
-typedef char MSX_OFFSET_F114[(offsetof(Chan_14cc460, f114) == 0x114) ? 1 : -1];
-typedef char MSX_OFFSET_F118[(offsetof(Chan_14cc460, f118) == 0x118) ? 1 : -1];
-typedef char MSX_OFFSET_F11C[(offsetof(Chan_14cc460, f11c) == 0x11c) ? 1 : -1];
-typedef char MSX_OFFSET_F120[(offsetof(Chan_14cc460, f120) == 0x120) ? 1 : -1];
+typedef char MSX_OFFSET_IS_AMBIENT[(offsetof(Chan_14cc460, is_ambient) == 0x106) ? 1 : -1];
+typedef char MSX_OFFSET_FADE_START_MS[(offsetof(Chan_14cc460, fade_start_ms) == 0x110) ? 1 : -1];
+typedef char MSX_OFFSET_FADE_MODE[(offsetof(Chan_14cc460, fade_mode) == 0x114) ? 1 : -1];
+typedef char MSX_OFFSET_TARGET_VOLUME[(offsetof(Chan_14cc460, target_volume) == 0x118) ? 1 : -1];
+typedef char MSX_OFFSET_CURRENT_VOLUME[(offsetof(Chan_14cc460, current_volume) == 0x11c) ? 1 : -1];
+typedef char MSX_OFFSET_FADE_START_VOLUME[(offsetof(Chan_14cc460, fade_start_volume) == 0x120) ? 1 : -1];
 typedef char MSX_OFFSET_NEXT[(offsetof(Chan_14cc460, next) == 0x124) ? 1 : -1];
 
 extern Chan_14cc460 msx_Tracks[10];

@@ -174,16 +174,16 @@ typedef struct Chan_14cc460 {
 	char name[0x100];
 	int handle;
 	unsigned char active;
-	unsigned char b105;
-	unsigned char bAmbient;
+	unsigned char queued;
+	unsigned char is_ambient;
 	unsigned char b107;
-	int f108;
-	int f10c;
-	int f110;
-	int f114;
-	unsigned int f118;
-	int f11c;
-	int f120;
+	int length_ms;
+	int position_ms;
+	int fade_start_ms;
+	int fade_mode;
+	unsigned int target_volume;
+	int current_volume;
+	int fade_start_volume;
 	struct Chan_14cc460* next;
 } Chan_14cc460;
 

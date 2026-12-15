@@ -35,65 +35,67 @@ void msx_UpdateTracks(void)
 						msx_PauseStream(track->next->handle, 0);
 						track->next->active = 1;
 					}
-					track->next->b105 = 0;
+					track->next->queued = 0;
 					track->next = 0;
 				}
 				continue;
 			}
-			msx_GetStreamMsPosition(track->handle, &track->f10c);
-			if (track->bAmbient != 0) {
+			msx_GetStreamMsPosition(track->handle, &track->position_ms);
+			if (track->is_ambient != 0) {
 				continue;
 			}
 			if (msx_GetStreamStatus(track->handle) != 4 && msx_GetStreamStatus(track->handle) != 0x10) {
 				track->active = 0;
-				track->f114 = 0;
+				track->fade_mode = 0;
 				msx_CloseStream(track->handle);
 				track->handle = 0;
 				if (track->next != 0 && track->next->handle != 0) {
 					msx_PauseStream(track->next->handle, 0);
 					track->next->active = 1;
-					track->next->b105 = 0;
+					track->next->queued = 0;
 					track->next = 0;
 				}
 			}
-			if (track->f114 == 1) {
-				if (track->f10c < track->f110) {
-					track->f10c = track->f110;
+			if (track->fade_mode == 1) {
+				if (track->position_ms < track->fade_start_ms) {
+					track->position_ms = track->fade_start_ms;
 				}
-				if (track->f120 != 0) {
-					fade_duration = track->f120 * msx_TrackFadeDuration / track->f118;
+				if (track->fade_start_volume != 0) {
+					fade_duration = track->fade_start_volume * msx_TrackFadeDuration / track->target_volume;
 				}
 				else {
 					fade_duration = msx_TrackFadeDuration;
 				}
-				if (fade_duration != 0 && fade_duration > track->f10c - track->f110) {
-					track->f11c = (track->f10c - track->f110) * track->f118 / fade_duration;
-					if (abs(track->f118 - track->f11c) < 2) {
-						track->f114 = 0;
-						track->f11c = track->f118;
+				if (fade_duration != 0 && fade_duration > track->position_ms - track->fade_start_ms) {
+					track->current_volume =
+						(track->position_ms - track->fade_start_ms) * track->target_volume / fade_duration;
+					if (abs(track->target_volume - track->current_volume) < 2) {
+						track->fade_mode = 0;
+						track->current_volume = track->target_volume;
 					}
 				}
 				else {
-					track->f114 = 0;
-					track->f11c = track->f118;
+					track->fade_mode = 0;
+					track->current_volume = track->target_volume;
 				}
-				msx_SetStreamVolume(track->handle, track->f11c);
+				msx_SetStreamVolume(track->handle, track->current_volume);
 			}
-			else if (track->f114 == 2) {
-				if (track->f10c < track->f110) {
-					track->f10c = track->f110;
+			else if (track->fade_mode == 2) {
+				if (track->position_ms < track->fade_start_ms) {
+					track->position_ms = track->fade_start_ms;
 				}
-				fade_duration = track->f120 * msx_TrackFadeDuration / track->f118;
+				fade_duration = track->fade_start_volume * msx_TrackFadeDuration / track->target_volume;
 				fade_volume = 0;
-				if (fade_duration != 0 && fade_duration > track->f10c - track->f110) {
-					fade_volume = (track->f110 - track->f10c + fade_duration) * track->f118 / fade_duration;
-					track->f11c = fade_volume;
+				if (fade_duration != 0 && fade_duration > track->position_ms - track->fade_start_ms) {
+					fade_volume = (track->fade_start_ms - track->position_ms + fade_duration) * track->target_volume /
+								  fade_duration;
+					track->current_volume = fade_volume;
 					if (fade_volume > 2) {
 						msx_SetStreamVolume(track->handle, fade_volume);
 					}
 					else {
-						track->f114 = 0;
-						track->f11c = 0;
+						track->fade_mode = 0;
+						track->current_volume = 0;
 						msx_SetStreamVolume(track->handle, 0);
 						msx_CloseStream(track->handle);
 						track->handle = 0;
@@ -101,14 +103,14 @@ void msx_UpdateTracks(void)
 						if (track->next != 0) {
 							msx_PauseStream(track->next->handle, 0);
 							track->next->active = 1;
-							track->next->b105 = 0;
+							track->next->queued = 0;
 							track->next = 0;
 						}
 					}
 				}
 				else {
-					track->f114 = fade_volume;
-					track->f11c = fade_volume;
+					track->fade_mode = fade_volume;
+					track->current_volume = fade_volume;
 					msx_SetStreamVolume(track->handle, fade_volume);
 					msx_CloseStream(track->handle);
 					track->handle = 0;
@@ -116,7 +118,7 @@ void msx_UpdateTracks(void)
 					if (track->next != 0) {
 						msx_PauseStream(track->next->handle, 0);
 						track->next->active = 1;
-						track->next->b105 = 0;
+						track->next->queued = 0;
 						track->next = 0;
 					}
 				}
