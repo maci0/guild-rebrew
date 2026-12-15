@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
 
@@ -6,9 +7,6 @@
 extern float d3_FloorCellAxisYX;
 extern float d3_FloorCellAxisYY;
 extern float d3_FloorCellAxisYZ;
-extern float g_1042160;
-extern float g_1042164;
-extern float g_1042168;
 extern float d3_FloorCellOriginX;
 extern float d3_FloorCellOriginY;
 extern float d3_FloorCellOriginZ;
@@ -61,9 +59,9 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	d3_FloorCellAxisYX = floor->cellYAxisY * m[0x67] + floor->cellYAxisZ.f32 * m[0x6b] + m[0x63] * floor->cellYAxisX;
 	d3_FloorCellAxisYY = m[0x64] * floor->cellYAxisX + m[0x68] * floor->cellYAxisY + m[0x6c] * floor->cellYAxisZ.f32;
 	d3_FloorCellAxisYZ = floor->cellYAxisY * m[0x69] + floor->cellYAxisZ.f32 * m[0x6d] + m[0x65] * floor->cellYAxisX;
-	g_1042160 = floor->cellZAxisY.f32 * m[0x67] + floor->cellZAxisZ * m[0x6b] + m[0x63] * floor->cellZAxisX;
-	g_1042164 = m[0x64] * floor->cellZAxisX + m[0x68] * floor->cellZAxisY.f32 + m[0x6c] * floor->cellZAxisZ;
-	g_1042168 = floor->cellZAxisY.f32 * m[0x69] + floor->cellZAxisZ * m[0x6d] + m[0x65] * floor->cellZAxisX;
+	d3_FloorCellAxisZ[0] = floor->cellZAxisY.f32 * m[0x67] + floor->cellZAxisZ * m[0x6b] + m[0x63] * floor->cellZAxisX;
+	d3_FloorCellAxisZ[1] = m[0x64] * floor->cellZAxisX + m[0x68] * floor->cellZAxisY.f32 + m[0x6c] * floor->cellZAxisZ;
+	d3_FloorCellAxisZ[2] = floor->cellZAxisY.f32 * m[0x69] + floor->cellZAxisZ * m[0x6d] + m[0x65] * floor->cellZAxisX;
 	for (i = 0, w = ((char*) floor) + 0x280; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
 			p = (float*) d3_ProjectFloorCellBounds((int) floor, (int) (w - 0x1e0), j, i);

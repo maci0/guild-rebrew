@@ -1,10 +1,8 @@
+#include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 extern float d3_FloorCellAxisYX;
 extern float d3_FloorCellAxisYY;
 extern float d3_FloorCellAxisYZ;
-extern float g_1042160;
-extern float g_1042164;
-extern float g_1042168;
 extern float d3_FloorCellOriginX;
 extern float d3_FloorCellOriginY;
 extern float d3_FloorCellOriginZ;
@@ -33,9 +31,9 @@ typedef struct {
 	t.x = d3_FloorCellAxisYX * (ys) + q.x;                                                                             \
 	t.y = d3_FloorCellAxisYY * (ys) + q.y;                                                                             \
 	t.z = d3_FloorCellAxisYZ * (ys) + q.z;                                                                             \
-	(out)[0] = g_1042160 * z + t.x;                                                                                    \
-	(out)[1] = g_1042164 * z + t.y;                                                                                    \
-	(out)[2] = g_1042168 * z + t.z
+	(out)[0] = d3_FloorCellAxisZ[0] * z + t.x;                                                                         \
+	(out)[1] = d3_FloorCellAxisZ[1] * z + t.y;                                                                         \
+	(out)[2] = d3_FloorCellAxisZ[2] * z + t.z
 
 /* ADDRESS: GOLDTL 0x00440260 */
 /* ADDRESS: GOLDDE 0x00438c20 */

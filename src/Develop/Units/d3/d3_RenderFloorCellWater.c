@@ -29,11 +29,11 @@ void d3_NormalizeVector(float* v);
 void d3_SetRenderMaterialState(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x439230: addresses read from its body (D18) */
-#define ADDR_1042160 0xfe7470
+#define FLOOR_CELL_AXIS_Z_X_VA 0xfe7470
 #define ADDR_6B86C8 0x6619e8
 #define ADDR_67BBE4 0x62649c
 #else
-#define ADDR_1042160 0x1042160
+#define FLOOR_CELL_AXIS_Z_X_VA 0x1042160
 #define ADDR_6B86C8 0x6b86c8
 #define ADDR_67BBE4 0x67bbe4
 #endif
@@ -47,8 +47,8 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 #define ADDR_6B5DE0 0x65f100
 #define ADDR_6B86C4 0x6619e4
 #define ADDR_6B86CC 0x6619ec
-#define ADDR_1042164 0xfe7474
-#define ADDR_1042168 0xfe7478
+#define FLOOR_CELL_AXIS_Z_Y_VA 0xfe7474
+#define FLOOR_CELL_AXIS_Z_Z_VA 0xfe7478
 #define ADDR_1042A04 0xfe7904
 #define ADDR_1042A08 0xfe7908
 #define ADDR_10432A8 0xfe81a8
@@ -63,8 +63,8 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 #define ADDR_6B5DE0 0x6b5de0
 #define ADDR_6B86C4 0x6b86c4
 #define ADDR_6B86CC 0x6b86cc
-#define ADDR_1042164 0x1042164
-#define ADDR_1042168 0x1042168
+#define FLOOR_CELL_AXIS_Z_Y_VA 0x1042164
+#define FLOOR_CELL_AXIS_Z_Z_VA 0x1042168
 #define ADDR_1042A04 0x1042a04
 #define ADDR_1042A08 0x1042a08
 #define ADDR_10432A8 0x10432a8
@@ -112,9 +112,9 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 		c->vertexBuffer == 0) {
 		return;
 	}
-	v[0] = *(float*) ADDR_1042160;
-	v[1] = *(float*) ADDR_1042164;
-	v[2] = *(float*) ADDR_1042168;
+	v[0] = *(float*) FLOOR_CELL_AXIS_Z_X_VA;
+	v[1] = *(float*) FLOOR_CELL_AXIS_Z_Y_VA;
+	v[2] = *(float*) FLOOR_CELL_AXIS_Z_Z_VA;
 	d3_NormalizeVector(v);
 	stride = *(int*) m;
 	bmp = *(char**) (m + 0x18);
