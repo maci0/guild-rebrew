@@ -1,8 +1,7 @@
-#include "Develop/DieGildeAddOn/game/head_set.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/head_set.h"
 extern int gm_SlotTableKindView[768];
 extern unsigned char g_entity_type_bytes[1];
-
 
 int gm_RandomMod(unsigned short n);
 void gm_ResolveHeadSetIcons(HEAD_SET* hs);

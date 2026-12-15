@@ -1,16 +1,17 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "../../Units/Error/error.h"
-#include "rebrew_types.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "rebrew_globals.h"
+#include "rebrew_types.h"
 #if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/rgb.h"
+
 #include <io.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
-#include "Develop/Units/d2.v1/rgb.h"
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #endif
 
 extern unsigned char g_entity_type_bytes[1];
@@ -40,7 +41,9 @@ extern float g_99f644;
 extern float g_99f648[8];
 extern float g_99f668[8];
 
-typedef struct { int word[2]; } QUERY_LIMIT;
+typedef struct {
+	int word[2];
+} QUERY_LIMIT;
 
 /* SIZE 0x21c */
 typedef struct {
@@ -195,7 +198,7 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 		}
 		f1 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
 		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f1, *(float*) &g_slot_table[off + 0x20]) &&
-		    g_slot_table[off + 0x8] != 0) {
+			g_slot_table[off + 0x8] != 0) {
 			count = 0;
 			for (k = 0; k < 5; k++) {
 				if (((int*) &g_slot_table[off + 0x68])[k] != -1) {
@@ -205,7 +208,8 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done1;
 			}
-		} else {
+		}
+		else {
 			parentA = 0xffff;
 		}
 	}
@@ -223,7 +227,7 @@ done1:
 		}
 		f2 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
 		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f2, *(float*) &g_slot_table[off + 0x20]) &&
-		    g_slot_table[off + 0x8] != 0) {
+			g_slot_table[off + 0x8] != 0) {
 			count = 0;
 			for (k = 0; k < 5; k++) {
 				if (((int*) &g_slot_table[off + 0x68])[k] != -1) {
@@ -233,7 +237,8 @@ done1:
 			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done2;
 			}
-		} else {
+		}
+		else {
 			parentB = 0xffff;
 		}
 	}
@@ -246,7 +251,11 @@ done2:
 		*(int*) &g_slot_table[SIM_ENT_OFF(parentA) + 0x4],
 		*(int*) &g_slot_table[SIM_ENT_OFF(parentB) + 0x4],
 		(int) param,
-		0, 0, 0, 2);
+		0,
+		0,
+		0,
+		2
+	);
 }
 #endif
 #if !defined(REBREW_SERVER)
@@ -281,23 +290,25 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 		rnd = gm_RandomMod(i);
 		parentA = rnd;
 		off = SIM_ENT_OFF(rnd);
-		if (*(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off] == 0xffff) {
+		if (*(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off] == 0xffff) {
 			i = i * 3 / 4;
 			continue;
 		}
-		f1 = (float) *(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off + 0xa];
-		if (((unsigned char*)gm_EntitySlotTable)[off + 0x2] < 6 && !(f1 < *(float*) &((unsigned char*)gm_EntitySlotTable)[off + 0x20]) &&
-		    ((unsigned char*)gm_EntitySlotTable)[off + 0x8] != 0) {
+		f1 = (float) *(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off + 0xa];
+		if (((unsigned char*) gm_EntitySlotTable)[off + 0x2] < 6 &&
+			!(f1 < *(float*) &((unsigned char*) gm_EntitySlotTable)[off + 0x20]) &&
+			((unsigned char*) gm_EntitySlotTable)[off + 0x8] != 0) {
 			count = 0;
 			for (k = 0; k < 5; k++) {
-				if (((int*) &((unsigned char*)gm_EntitySlotTable)[off + 0x68])[k] != -1) {
+				if (((int*) &((unsigned char*) gm_EntitySlotTable)[off + 0x68])[k] != -1) {
 					count++;
 				}
 			}
 			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done1;
 			}
-		} else {
+		}
+		else {
 			parentA = 0xffff;
 		}
 	}
@@ -310,23 +321,25 @@ done1:
 		rnd = gm_RandomMod(i);
 		parentB = rnd;
 		off = SIM_ENT_OFF(rnd);
-		if (*(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off] == 0xffff) {
+		if (*(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off] == 0xffff) {
 			i = i * 3 / 4;
 			continue;
 		}
-		f2 = (float) *(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off + 0xa];
-		if (((unsigned char*)gm_EntitySlotTable)[off + 0x2] < 6 && !(f2 < *(float*) &((unsigned char*)gm_EntitySlotTable)[off + 0x20]) &&
-		    ((unsigned char*)gm_EntitySlotTable)[off + 0x8] != 0) {
+		f2 = (float) *(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off + 0xa];
+		if (((unsigned char*) gm_EntitySlotTable)[off + 0x2] < 6 &&
+			!(f2 < *(float*) &((unsigned char*) gm_EntitySlotTable)[off + 0x20]) &&
+			((unsigned char*) gm_EntitySlotTable)[off + 0x8] != 0) {
 			count = 0;
 			for (k = 0; k < 5; k++) {
-				if (((int*) &((unsigned char*)gm_EntitySlotTable)[off + 0x68])[k] != -1) {
+				if (((int*) &((unsigned char*) gm_EntitySlotTable)[off + 0x68])[k] != -1) {
 					count++;
 				}
 			}
 			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done2;
 			}
-		} else {
+		}
+		else {
 			parentB = 0xffff;
 		}
 	}
@@ -337,10 +350,14 @@ done2:
 
 	return (unsigned short) gm_AllocClientSpieler(
 		0,
-		*(int*) &((unsigned char*)gm_EntitySlotTable)[SIM_ENT_OFF(parentA) + 0x4],
-		*(int*) &((unsigned char*)gm_EntitySlotTable)[SIM_ENT_OFF(parentB) + 0x4],
+		*(int*) &((unsigned char*) gm_EntitySlotTable)[SIM_ENT_OFF(parentA) + 0x4],
+		*(int*) &((unsigned char*) gm_EntitySlotTable)[SIM_ENT_OFF(parentB) + 0x4],
 		(int) param,
-		0, 0, 0, 2);
+		0,
+		0,
+		0,
+		2
+	);
 }
 #endif
 
@@ -449,7 +466,6 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 /* Updates entity priority/scheduling. Called during simulation
  * tick to adjust entity processing order based on game state. */
 
-
 /* ADDRESS: GOLDDE 0x004ebbf0 */
 /* ADDRESS: SERVERDE 0x10013e80 */
 void sim_PriorityUpdate(char* ctx, char* entity)
@@ -461,8 +477,9 @@ void sim_PriorityUpdate(char* ctx, char* entity)
 	if ((unsigned short) (unsigned char) entity[0x65] < tmp[0]) {
 		old = *(char**) (ctx + 0x170);
 		if (old != 0) {
-			if ((unsigned char) old[0x65] > 0)
+			if ((unsigned char) old[0x65] > 0) {
 				old[0x65]--;
+			}
 		}
 		*(char**) (ctx + 0x170) = entity;
 		entity[0x65]++;
@@ -484,12 +501,11 @@ unsigned char* sim_ClaimResident(char* who, int kind, int group)
 		for (i = 0; i < 0x300; i++) {
 			e = g_slot_table + i * 0x21c;
 			if (*(unsigned short*) e != 0xffff && !(*(int*) (e + 0x1c8) & 0x2000) && e[2] <= 1 &&
-			    (e[0x165] == kind || e[0x165] == 0) && *(int*) (e + 0x16c) == 0 &&
-			    (float) *(unsigned short*) (e + 0xa) >= *(float*) (e + 0x20) && e[0x164] == group) {
+				(e[0x165] == kind || e[0x165] == 0) && *(int*) (e + 0x16c) == 0 &&
+				(float) *(unsigned short*) (e + 0xa) >= *(float*) (e + 0x20) && e[0x164] == group) {
 				c = gm_EntityClassCheck(kind);
-				if ((c == 2 || e[9] == c) &&
-				    (*(unsigned short*) (who + 0x27) == 0xffff ||
-				     gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
+				if ((c == 2 || e[9] == c) && (*(unsigned short*) (who + 0x27) == 0xffff ||
+											  gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
 					goto found;
 				}
 			}
@@ -503,8 +519,9 @@ unsigned char* sim_ClaimResident(char* who, int kind, int group)
 	for (i = 0; i < 0x300; i++) {
 		e = g_slot_table + i * 0x21c;
 		if (*(unsigned short*) e != 0xffff && !(*(int*) (e + 0x1c8) & 0x2000) && e[2] <= 1 && e[0x164] == group &&
-		    *(int*) (e + 0x16c) == 0 && (c == 2 || e[9] == c) &&
-		    (*(unsigned short*) (who + 0x27) == 0xffff || gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
+			*(int*) (e + 0x16c) == 0 && (c == 2 || e[9] == c) &&
+			(*(unsigned short*) (who + 0x27) == 0xffff ||
+			 gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
 			goto found;
 		}
 	}
@@ -526,13 +543,16 @@ Obj* gm_FindAndReserveEntity(char* who, int kind, int group)
 
 	if (kind != 0) {
 		for (i = 0; i < 768; i++) {
-			if (((Obj*)gm_EntitySlotTable)[i].id != 0xffff && !(((Obj*)gm_EntitySlotTable)[i].flags & 0x2000) && ((Obj*)gm_EntitySlotTable)[i].type <= 1 &&
-			    (((Obj*)gm_EntitySlotTable)[i].kind == kind || ((Obj*)gm_EntitySlotTable)[i].kind == 0) && ((Obj*)gm_EntitySlotTable)[i].home == 0 &&
-			    (float) ((Obj*)gm_EntitySlotTable)[i].age >= ((Obj*)gm_EntitySlotTable)[i].years && ((Obj*)gm_EntitySlotTable)[i].group == group) {
+			if (((Obj*) gm_EntitySlotTable)[i].id != 0xffff && !(((Obj*) gm_EntitySlotTable)[i].flags & 0x2000) &&
+				((Obj*) gm_EntitySlotTable)[i].type <= 1 &&
+				(((Obj*) gm_EntitySlotTable)[i].kind == kind || ((Obj*) gm_EntitySlotTable)[i].kind == 0) &&
+				((Obj*) gm_EntitySlotTable)[i].home == 0 &&
+				(float) ((Obj*) gm_EntitySlotTable)[i].age >= ((Obj*) gm_EntitySlotTable)[i].years &&
+				((Obj*) gm_EntitySlotTable)[i].group == group) {
 				c = gm_EntityClassCheck(kind);
-				if ((c == 2 || ((Obj*)gm_EntitySlotTable)[i].cls == c) &&
-				    (*(unsigned short*) (who + 0x27) == 0xffff ||
-				     gm_GetEntityRelation(*(unsigned short*) (who + 0x27), i) > -30)) {
+				if ((c == 2 || ((Obj*) gm_EntitySlotTable)[i].cls == c) &&
+					(*(unsigned short*) (who + 0x27) == 0xffff ||
+					 gm_GetEntityRelation(*(unsigned short*) (who + 0x27), i) > -30)) {
 					goto found;
 				}
 			}
@@ -544,23 +564,24 @@ Obj* gm_FindAndReserveEntity(char* who, int kind, int group)
 	}
 	c = gm_IsInRange((unsigned char) group);
 	for (i = 0; i < 768; i++) {
-		if (((Obj*)gm_EntitySlotTable)[i].id != 0xffff && !(((Obj*)gm_EntitySlotTable)[i].flags & 0x2000) && ((Obj*)gm_EntitySlotTable)[i].type <= 1 &&
-		    ((Obj*)gm_EntitySlotTable)[i].group == group && ((Obj*)gm_EntitySlotTable)[i].home == 0 && (c == 2 || ((Obj*)gm_EntitySlotTable)[i].cls == c) &&
-		    (*(unsigned short*) (who + 0x27) == 0xffff || gm_GetEntityRelation(*(unsigned short*) (who + 0x27), i) > -30)) {
+		if (((Obj*) gm_EntitySlotTable)[i].id != 0xffff && !(((Obj*) gm_EntitySlotTable)[i].flags & 0x2000) &&
+			((Obj*) gm_EntitySlotTable)[i].type <= 1 && ((Obj*) gm_EntitySlotTable)[i].group == group &&
+			((Obj*) gm_EntitySlotTable)[i].home == 0 && (c == 2 || ((Obj*) gm_EntitySlotTable)[i].cls == c) &&
+			(*(unsigned short*) (who + 0x27) == 0xffff ||
+			 gm_GetEntityRelation(*(unsigned short*) (who + 0x27), i) > -30)) {
 			goto found;
 		}
 	}
 	return 0;
 found:
-	((Obj*)gm_EntitySlotTable)[i].flags |= 0x2000;
-	return &((Obj*)gm_EntitySlotTable)[i];
+	((Obj*) gm_EntitySlotTable)[i].flags |= 0x2000;
+	return &((Obj*) gm_EntitySlotTable)[i];
 }
 #endif
 
 /* Starts an entity query filtered by type byte from arg1.
  * Dispatches entity iteration across buildings, citizens, or
  * other entity categories based on the type selector. */
-
 
 /* ADDRESS: GOLDDE 0x004ebdf0 */
 /* ADDRESS: SERVERDE 0x10013ee0 */
@@ -597,11 +618,14 @@ unsigned short* sim_StartEntityQueryByType(unsigned char* arg1)
 	cls = *(volatile unsigned char*) slot;
 	if (cls == 1) {
 		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0x12);
-	} else if (cls == 2) {
+	}
+	else if (cls == 2) {
 		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0x13);
-	} else if (cls == 0x1d) {
+	}
+	else if (cls == 0x1d) {
 		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0xfd);
-	} else if (cls == 0x16) {
+	}
+	else if (cls == 0x16) {
 		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0x120);
 	}
 	return result;
@@ -657,7 +681,8 @@ char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
 		found_ent = (char*) sim_StartEntityQueryByType(*(unsigned char**) (entity + 0x170));
 		if (found_ent != 0) {
 			*sub = *(int*) (found_ent + 2);
-		} else {
+		}
+		else {
 			*sub = -1;
 		}
 		*id = *(int*) (*(char**) (entity + 0x170) + 1);
@@ -665,13 +690,14 @@ char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
 	}
 	idx = gm_HeadIconAllocCursor;
 	do {
-		if (((char*)lpGebaeudeINST)[idx * 169] != 0) {
-			proto = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char)((char*)lpGebaeudeINST)[idx * 169]];
+		if (((char*) lpGebaeudeINST)[idx * 169] != 0) {
+			proto =
+				(char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) ((char*) lpGebaeudeINST)[idx * 169]];
 			if (*proto == 3 || *proto == 0x16 || *proto == 0xf) {
 				gm_HeadIconAllocCursor = idx + 1;
 				*sub = -1;
-				*id = *(int*) (((char*)lpGebaeudeINST) + idx * 169 + 1);
-				return ((char*)lpGebaeudeINST) + idx * 169;
+				*id = *(int*) (((char*) lpGebaeudeINST) + idx * 169 + 1);
+				return ((char*) lpGebaeudeINST) + idx * 169;
 			}
 		}
 		idx = (idx + 1) % 256;
@@ -685,7 +711,14 @@ char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
  * stats via gm_AllocSpieler, and links to home. */
 
 /* ADDRESS: SERVERDE 0x10013f80 */
-char* sim_CreateCitizen(char flags, unsigned int citizen_type, int parent_id, unsigned char stat_a, unsigned char stat_b, unsigned short* workplace)
+char* sim_CreateCitizen(
+	char flags,
+	unsigned int citizen_type,
+	int parent_id,
+	unsigned char stat_a,
+	unsigned char stat_b,
+	unsigned short* workplace
+)
 {
 	unsigned int new_entity_slot;
 
@@ -723,8 +756,7 @@ error:
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500580 */
 /* ADDRESS: GOLDDE 0x004ebf90 */
-char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a5,
-	char* queryEntity)
+char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a5, char* queryEntity)
 {
 	int i;
 	char* rec;
@@ -733,17 +765,17 @@ char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a
 	if (flags & 1) {
 		i = sim_FindAndMatchParents(a3) & 0xffff;
 		if (i != 0xffff && (flags & 2)) {
-			*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].active = (char) a5;
-			*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].stat_category = (char) a4;
+			*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].active = (char) a5;
+			*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].stat_category = (char) a4;
 		}
-	} else {
-		i = gm_AllocClientSpieler(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2)
-			& 0xffff;
+	}
+	else {
+		i = gm_AllocClientSpieler(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2) & 0xffff;
 	}
 	if (i == 0xffff) {
 		return 0;
 	}
-	rec = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
+	rec = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
 	if (!(flags & 4)) {
 		return rec;
 	}
@@ -751,8 +783,7 @@ char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a
 		if (queryEntity != 0) {
 			s = (char*) sim_StartEntityQueryByType((unsigned char*) queryEntity);
 			if (s != 0) {
-				init_SpawnBuildingCharacter(*(int*) (rec + 4), *(int*) (queryEntity + 1),
-					*(int*) (s + 2), 0, 0);
+				init_SpawnBuildingCharacter(*(int*) (rec + 4), *(int*) (queryEntity + 1), *(int*) (s + 2), 0, 0);
 			}
 		}
 	}
@@ -760,10 +791,9 @@ char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a
 }
 #endif
 
-
 #if defined(REBREW_SERVER)
 /* Client-only: calls `visit` for every file below `dir` (discarded). */
-void sim_WalkDirectory(char* dir, int arg, void (* visit)(char* path))
+void sim_WalkDirectory(char* dir, int arg, void (*visit)(char* path))
 {
 	struct SIM_FINDDATA {
 		unsigned attrib;
@@ -788,7 +818,12 @@ void sim_WalkDirectory(char* dir, int arg, void (* visit)(char* path))
 	h = _findfirst(path, &fd);
 	if (h == -1) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\sim.c", __LINE__, "sim_WalkDirectory(): Can't open directory", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\sim.c",
+			__LINE__,
+			"sim_WalkDirectory(): Can't open directory",
+			1
+		);
 		return;
 	}
 	do {
@@ -814,7 +849,7 @@ void sim_WalkDirectory(char* dir, int arg, void (* visit)(char* path))
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500660 */
-void sim_WalkDirectoryClient(char* dir, int arg, void (* visit)(char*))
+void sim_WalkDirectoryClient(char* dir, int arg, void (*visit)(char*))
 {
 	char path[0x100];
 	struct _finddata_t fd;
@@ -833,7 +868,8 @@ void sim_WalkDirectoryClient(char* dir, int arg, void (* visit)(char*))
 				strcat(path, fd.name);
 				strcat(path, "\\");
 				sim_WalkDirectoryClient(path, arg, visit);
-			} else {
+			}
+			else {
 				strcpy(path, dir);
 				strcat(path, fd.name);
 				if (visit != 0) {
@@ -991,14 +1027,13 @@ void gm_CollectPopulationStats(void)
  * counters, triggers periodic events (taxes, production cycles),
  * and notifies connected clients of time changes. */
 
-
 #pragma pack(push, 1)
 /* SIZE 0xe */
 typedef struct {
-	int x00;             /* +0x00 */
-	unsigned short x04;  /* +0x04 */
-	int x06;             /* +0x06 */
-	int x0a;             /* +0x0a */
+	int x00;            /* +0x00 */
+	unsigned short x04; /* +0x04 */
+	int x06;            /* +0x06 */
+	int x0a;            /* +0x0a */
 } SIM_CLOCK;
 #pragma pack(pop)
 
