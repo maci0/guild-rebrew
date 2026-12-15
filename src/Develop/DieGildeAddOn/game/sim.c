@@ -714,7 +714,7 @@ char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
 char* sim_CreateCitizen(
 	char flags,
 	unsigned int citizen_type,
-	int parent_id,
+	int initial_age,
 	unsigned char occupation_code,
 	unsigned char worker_role_id,
 	unsigned short* workplace
@@ -725,7 +725,7 @@ char* sim_CreateCitizen(
 	(void) workplace;
 
 	if ((flags & 1) != 0) {
-		new_entity_slot = sim_FindAndMatchParents(parent_id) & 0xffff;
+		new_entity_slot = sim_FindAndMatchParents(initial_age) & 0xffff;
 		if (new_entity_slot == 0xffff) {
 			goto error;
 		}
@@ -739,7 +739,7 @@ char* sim_CreateCitizen(
 							  citizen_type,
 							  -1,
 							  -1,
-							  parent_id,
+							  initial_age,
 							  0,
 							  (unsigned int) occupation_code,
 							  (unsigned int) worker_role_id,
@@ -764,38 +764,62 @@ error:
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00500580 */
 /* ADDRESS: GOLDDE 0x004ebf90 */
-char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a5, char* queryEntity)
+char* sim_CreateCitizenClient(
+	unsigned char flags,
+	int citizen_type,
+	int initial_age,
+	int occupation_code,
+	int worker_role_id,
+	char* query_entity
+)
 {
-	int i;
-	char* rec;
-	char* s;
+	int new_entity_slot;
+	char* citizen_record;
+	char* query_result;
 
 	if (flags & 1) {
-		i = sim_FindAndMatchParents(a3) & 0xffff;
-		if (i != 0xffff && (flags & 2)) {
-			*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].active = (char) a5;
-			*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].stat_category = (char) a4;
+		new_entity_slot = sim_FindAndMatchParents(initial_age) & 0xffff;
+		if (new_entity_slot != 0xffff && (flags & 2)) {
+			*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[new_entity_slot].active = (char) worker_role_id;
+			*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[new_entity_slot].stat_category =
+				(char) occupation_code;
 		}
 	}
 	else {
-		i = gm_AllocClientSpieler(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2) & 0xffff;
+		new_entity_slot = gm_AllocClientSpieler(
+							  citizen_type,
+							  -1,
+							  -1,
+							  initial_age,
+							  0,
+							  occupation_code & 0xff,
+							  worker_role_id & 0xff,
+							  2
+						  ) &
+						  0xffff;
 	}
-	if (i == 0xffff) {
+	if (new_entity_slot == 0xffff) {
 		return 0;
 	}
-	rec = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
+	citizen_record = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[new_entity_slot]);
 	if (!(flags & 4)) {
-		return rec;
+		return citizen_record;
 	}
 	{
-		if (queryEntity != 0) {
-			s = (char*) sim_StartEntityQueryByType((unsigned char*) queryEntity);
-			if (s != 0) {
-				init_SpawnBuildingCharacter(*(int*) (rec + 4), *(int*) (queryEntity + 1), *(int*) (s + 2), 0, 0);
+		if (query_entity != 0) {
+			query_result = (char*) sim_StartEntityQueryByType((unsigned char*) query_entity);
+			if (query_result != 0) {
+				init_SpawnBuildingCharacter(
+					*(int*) (citizen_record + 4),
+					*(int*) (query_entity + 1),
+					*(int*) (query_result + 2),
+					0,
+					0
+				);
 			}
 		}
 	}
-	return rec;
+	return citizen_record;
 }
 #endif
 

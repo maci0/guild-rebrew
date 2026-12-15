@@ -13,69 +13,80 @@ int gm_eval_SlotVoll(char*, int, int);
 /* ADDRESS: GOLDDE 0x004b4760 */
 int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 {
-	int v12;
-	int v13;
-	int v14;
-	int id;
-	int obj;
-	int field;
-	unsigned short type;
-	char* record;
+	int owner_slot;
+	int source_building;
+	int target_building;
+	int resolved_owner_id;
+	int item_or_target_slot;
+	int source_inventory_head;
+	unsigned short target_object_type;
+	char* owner_object;
 
 	if (request->source_owner_id != -1) {
-		id = cm_ResolveSpecialEntityId((int) request, request->source_owner_id);
-		request->source_owner_id = id;
-		if (gm_ResolveEntityById((void**) &v13, (void**) &record, (void**) &v12, id) == 0) {
+		resolved_owner_id = cm_ResolveSpecialEntityId((int) request, request->source_owner_id);
+		request->source_owner_id = resolved_owner_id;
+		if (gm_ResolveEntityById(
+				(void**) &source_building,
+				(void**) &owner_object,
+				(void**) &owner_slot,
+				resolved_owner_id
+			) == 0) {
 			return 1;
 		}
-		if (v13 != 0) {
-			field = ((BUILDING_RECORD*) v13)->object_list_head.s32;
+		if (source_building != 0) {
+			source_inventory_head = ((BUILDING_RECORD*) source_building)->object_list_head.s32;
 		}
-		else if (record != 0) {
-			field = (int) ((OBJECT_INSTANCE*) record)->children;
+		else if (owner_object != 0) {
+			source_inventory_head = (int) ((OBJECT_INSTANCE*) owner_object)->children;
 		}
 		else {
-			field = ((ENTITY_SLOT*) v12)->linked_list_head;
+			source_inventory_head = ((ENTITY_SLOT*) owner_slot)->linked_list_head;
 		}
-		obj = gm_QueryEntities(field, 1, 0, request->item_id);
-		if (obj == 0) {
+		item_or_target_slot = gm_QueryEntities(source_inventory_head, 1, 0, request->item_id);
+		if (item_or_target_slot == 0) {
 			return 1;
 		}
-		if (((OBJECT_INSTANCE*) obj)->quantity < request->amount) {
+		if (((OBJECT_INSTANCE*) item_or_target_slot)->quantity < request->amount) {
 			return 1;
 		}
 	}
 	if (request->target_owner_id != -1) {
-		id = cm_ResolveSpecialEntityId((int) request, request->target_owner_id);
-		request->target_owner_id = id;
-		if (gm_ResolveEntityById((void**) &v14, (void**) &record, (void**) &v12, id) == 0) {
+		resolved_owner_id = cm_ResolveSpecialEntityId((int) request, request->target_owner_id);
+		request->target_owner_id = resolved_owner_id;
+		if (gm_ResolveEntityById(
+				(void**) &target_building,
+				(void**) &owner_object,
+				(void**) &owner_slot,
+				resolved_owner_id
+			) == 0) {
 			return 1;
 		}
-		if (v14 != 0) {
-			if (((BUILDING_RECORD*) v14)->slot_index.u16 != 0xffff) {
-				obj = ((BUILDING_RECORD*) v14)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable;
+		if (target_building != 0) {
+			if (((BUILDING_RECORD*) target_building)->slot_index.u16 != 0xffff) {
+				item_or_target_slot =
+					((BUILDING_RECORD*) target_building)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable;
 			}
 			else {
-				obj = 0;
+				item_or_target_slot = 0;
 			}
 		}
-		else if (record != 0) {
-			type = ((OBJECT_INSTANCE*) record)->type.u16;
-			if ((type == 0x2a || type == 0x116 || type == 0x1dd) &&
-				gm_eval_SlotVoll(record, request->item_id, request->amount) < request->amount) {
+		else if (owner_object != 0) {
+			target_object_type = ((OBJECT_INSTANCE*) owner_object)->type.u16;
+			if ((target_object_type == 0x2a || target_object_type == 0x116 || target_object_type == 0x1dd) &&
+				gm_eval_SlotVoll(owner_object, request->item_id, request->amount) < request->amount) {
 				return 1;
 			}
-			obj = (int) gm_ResolveParentEntity((short*) record);
+			item_or_target_slot = (int) gm_ResolveParentEntity((short*) owner_object);
 		}
 		else {
-			if (gm_CheckInventoryCapacity((char*) v12, request->item_id, request->amount) < request->amount) {
+			if (gm_CheckInventoryCapacity((char*) owner_slot, request->item_id, request->amount) < request->amount) {
 				return 1;
 			}
-			obj = v12;
+			item_or_target_slot = owner_slot;
 		}
-		if (request->flags != 0 && obj != 0) {
+		if (request->flags != 0 && item_or_target_slot != 0) {
 			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(
-					((ENTITY_SLOT*) obj)->linked_list_head,
+					((ENTITY_SLOT*) item_or_target_slot)->linked_list_head,
 					request->market_id.c
 				) < request->amount * request->flags) {
 				return 1;

@@ -22,43 +22,50 @@ char* strupr(char*);
 /* ADDRESS: GOLDDE 0x004b8c30 */
 int cm_ExUseGate(char* command, char* result)
 {
-	char gate2[0x80];
-	char search[0x80];
-	char gate[0x80];
-	char* o;
-	BUILDING_RECORD* s;
-	OBJECT_INSTANCE* d;
-	OBJECT_INSTANCE* v4;
-	char* name;
-	int id;
-	int k;
-	sprintf(search, str_sp_fmt_i, *(int*) (command + 0x10));
-	o = ch_FindCharacterByName(search);
-	if (!o) {
+	char source_gate_name[0x80];
+	char character_lookup_name[0x80];
+	char destination_gate_name[0x80];
+	char* character;
+	BUILDING_RECORD* building;
+	OBJECT_INSTANCE* destination_gate_object;
+	OBJECT_INSTANCE* source_gate_object;
+	char* prototype_record;
+	int source_gate_entity_id;
+	int destination_scene_index;
+	sprintf(character_lookup_name, str_sp_fmt_i, *(int*) (command + 0x10));
+	character = ch_FindCharacterByName(character_lookup_name);
+	if (!character) {
 		return 1;
 	}
-	s = gm_StartFilteredEntitySearch(1, 1, *(int*) (command + 0x14));
-	d = gm_QueryEntities(s->object_list_head.s32, 1, 1, *(int*) (command + 0x18));
-	id = ((CH_CHARACTER_RECORD*) o)->f_30;
-	if (id != -1) {
-		v4 = gm_QueryEntities(s->object_list_head.s32, 1, 1, id);
+	building = gm_StartFilteredEntitySearch(1, 1, *(int*) (command + 0x14));
+	destination_gate_object = gm_QueryEntities(building->object_list_head.s32, 1, 1, *(int*) (command + 0x18));
+	source_gate_entity_id = ((CH_CHARACTER_RECORD*) character)->f_30;
+	if (source_gate_entity_id != -1) {
+		source_gate_object = gm_QueryEntities(building->object_list_head.s32, 1, 1, source_gate_entity_id);
 	}
 	else {
-		v4 = gm_QueryEntities(s->object_list_head.s32, 1, 0, 0xfd);
+		source_gate_object = gm_QueryEntities(building->object_list_head.s32, 1, 0, 0xfd);
 	}
-	if (d->type.u16 == 0xfd) {
-		k = init_AllocateGebaeudeSceneSlot((char*) s);
-		sprintf(gate, str_dummy_gate_ob_AUSSEN_RAUM);
+	if (destination_gate_object->type.u16 == 0xfd) {
+		destination_scene_index = init_AllocateGebaeudeSceneSlot((char*) building);
+		sprintf(destination_gate_name, str_dummy_gate_ob_AUSSEN_RAUM);
 	}
 	else {
-		name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[d->type.u16];
-		k = init_EnsureObjektSceneContext((char*) d);
-		sprintf(gate, str_dummy_gate_ob_fmt_s, strupr(name + 1));
+		prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[destination_gate_object->type.u16];
+		destination_scene_index = init_EnsureObjektSceneContext((char*) destination_gate_object);
+		sprintf(destination_gate_name, str_dummy_gate_ob_fmt_s, strupr(prototype_record + 1));
 	}
-	name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[v4->type.u16];
-	sprintf(gate2, str_dummy_gate_ob_fmt_s, strupr(name + 1));
-	if (k >= 0) {
-		ch_UseGate(o, gate2, gate, k, s->entity_id.s32, d->entity_id.s32);
+	prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[source_gate_object->type.u16];
+	sprintf(source_gate_name, str_dummy_gate_ob_fmt_s, strupr(prototype_record + 1));
+	if (destination_scene_index >= 0) {
+		ch_UseGate(
+			character,
+			source_gate_name,
+			destination_gate_name,
+			destination_scene_index,
+			building->entity_id.s32,
+			destination_gate_object->entity_id.s32
+		);
 	}
 	if (result) {
 		result[0] = 2;
