@@ -10,15 +10,6 @@ void m_FreeTracked(void*);
 void sb_LoadEntry(char*, char*);
 /* DATA TODO: 0x633194, 0x6331a8, bank state in .data; 0x1460920 log buffer, .data virtual tail. */
 
-typedef struct {
-	char bank_name[0x32];
-	char file_path[0x100];
-	short pad132;
-	int sample_count;
-	char pad138[8];
-	int total164;
-} SB_BANK_FILE_HEADER;
-
 /* ADDRESS: GOLD 0x00426950 */
 char* sb_LoadSampleBankFromFile(char* name, int preload_samples)
 {

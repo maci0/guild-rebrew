@@ -352,9 +352,9 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     assert "sprintf(sb_LogBuffer" in init_sb
     bank = (M_ALLOC / "sb_LoadSampleBank.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in bank
-    assert "strcpy(bankPath" in bank
-    assert "strncpy(bank->title" in bank
-    assert "fread(&bankHeader" in bank
+    assert "strcpy(bank_path" in bank
+    assert "strncpy(bank->bank_name" in bank
+    assert "fread(&file_header" in bank
     add = (M_ALLOC / "sbs_AddSampleToSet.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in add
     assert "strncpy(" in add

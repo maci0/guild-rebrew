@@ -10,14 +10,14 @@ int sb_LoadSampleBank(char*, int);
 /* ADDRESS: GOLDTL 0x004c3100 */
 int sb_LoadLocalizedSampleBank(char* name, int flags)
 {
-	char buf[0x104];
-	int r;
+	char localized_path[0x104];
+	int bank_handle;
 
-	sprintf(buf, str_sprache_fmt_s_fmt_s, main_IniLanguage, name);
-	r = sb_LoadSampleBank(buf, flags);
-	if (r == 0) {
-		sprintf(buf, str_sprache_fmt_s, name);
-		r = sb_LoadSampleBank(buf, flags);
+	sprintf(localized_path, str_sprache_fmt_s_fmt_s, main_IniLanguage, name);
+	bank_handle = sb_LoadSampleBank(localized_path, flags);
+	if (bank_handle == 0) {
+		sprintf(localized_path, str_sprache_fmt_s, name);
+		bank_handle = sb_LoadSampleBank(localized_path, flags);
 	}
-	return r;
+	return bank_handle;
 }

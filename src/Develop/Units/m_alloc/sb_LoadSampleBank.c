@@ -1,86 +1,61 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_sample_bank.h"
+
 #include <stdio.h>
 #include <string.h>
 
-typedef struct Bank Bank;
-
-typedef struct {
-	unsigned int bank_file_offset;
-	char sample_name[0x32];
-	unsigned char sample_type;
-	char pad_37;
-	void* loaded_payload;
-	int last_play_tick;
-} Sample;
-
-/* SIZE 0x144 */
-struct Bank {
-	char title[0x32];
-	char file_path[0x100];
-	int count;
-	Sample* samples;
-	Bank* next;
-	int reference_count;
-};
-
-/* on-disk header of a sample bank file, SIZE 0x144 */
-typedef struct {
-	char title[0x32];
-	char file_path[0x100];
-	short pad132;
-	int count;
-	char pad138[8];
-	int total164;
-} BankHeader;
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/Msx/msx.h"
-
-void sb_LoadEntry(Bank* bank, Sample* sample);
+void sb_LoadEntry(SB_SAMPLE_BANK* bank, SB_BANK_SAMPLE_SLOT* sample);
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00422dc0 */
 /* ADDRESS: GOLDDE 0x0041fc40 */
-Bank* sb_LoadSampleBank(char* bankName, int loadEntries)
+SB_SAMPLE_BANK* sb_LoadSampleBank(char* bank_name, int preload_samples)
 {
-	Bank* bank;
-	Bank* lastBank;
-	FILE* bankFile;
-	BankHeader bankHeader;
-	char bankPath[0x100];
-	char msg[0x200];
-	int sampleIndex;
+	SB_SAMPLE_BANK* bank;
+	SB_SAMPLE_BANK* last_bank;
+	FILE* bank_file;
+	SB_BANK_FILE_HEADER file_header;
+	char bank_path[0x100];
+	char error_message[0x200];
+	int sample_index;
 
 	if (sb_WaveDriver == 0) {
-		return (Bank*) sb_NullSampleBank;
+		return (SB_SAMPLE_BANK*) sb_NullSampleBank;
 	}
-	bank = (Bank*) sb_FindBankByPath((int) bankName);
+	bank = (SB_SAMPLE_BANK*) sb_FindBankByPath((int) bank_name);
 	if (bank == 0) {
-		strcpy(bankPath, sb_SampleBasePath);
-		strcat(bankPath, bankName);
-		bankFile = fopen(bankPath, "rb");
-		if (bankFile != 0) {
-			if (fread(&bankHeader, 0x144, 1, bankFile) == 1) {
-				bank = m_alloc(bankHeader.count * 0x40 + 0x144, "sb_LoadSampleBank");
+		strcpy(bank_path, sb_SampleBasePath);
+		strcat(bank_path, bank_name);
+		bank_file = fopen(bank_path, "rb");
+		if (bank_file != 0) {
+			if (fread(&file_header, sizeof(file_header), 1, bank_file) == 1) {
+				bank = m_alloc(
+					file_header.sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT) + (int) sizeof(SB_SAMPLE_BANK),
+					"sb_LoadSampleBank"
+				);
 				if (bank != 0) {
-					strncpy(bank->title, bankHeader.title, 0x32);
-					strncpy(bank->file_path, bankPath, 0x100);
-					bank->count = bankHeader.count;
-					bank->next = 0;
-					bank->samples = (Sample*) (bank + 1);
-					if (fread(bank->samples, 0x40, bank->count, bankFile) == bank->count) {
-						lastBank = (Bank*) sb_GetLastBank();
-						if (lastBank != 0) {
-							lastBank->next = bank;
+					strncpy(bank->bank_name, file_header.bank_name, sizeof(bank->bank_name));
+					strncpy(bank->file_path, bank_path, sizeof(bank->file_path));
+					bank->sample_count = file_header.sample_count;
+					bank->next_bank = 0;
+					bank->sample_slots = (SB_BANK_SAMPLE_SLOT*) (bank + 1);
+					if (fread(bank->sample_slots, sizeof(*bank->sample_slots), bank->sample_count, bank_file) ==
+						bank->sample_count) {
+						last_bank = (SB_SAMPLE_BANK*) sb_GetLastBank();
+						if (last_bank != 0) {
+							last_bank->next_bank = bank;
 						}
 						else {
 							sb_BankListHead = (char*) bank;
 						}
-						MemUsed = MemUsed + bankHeader.count * 0x40 + 0x144;
-						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", bankName, MemUsed);
+						MemUsed = MemUsed + file_header.sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT) +
+								  (int) sizeof(SB_SAMPLE_BANK);
+						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", bank_name, MemUsed);
 						bank->reference_count = 1;
-						if (loadEntries != 0) {
-							for (sampleIndex = 0; sampleIndex < bankHeader.count; sampleIndex++) {
-								sb_LoadEntry(bank, &bank->samples[sampleIndex]);
+						if (preload_samples != 0) {
+							for (sample_index = 0; sample_index < file_header.sample_count; sample_index++) {
+								sb_LoadEntry(bank, &bank->sample_slots[sample_index]);
 							}
 						}
 					}
@@ -90,10 +65,10 @@ Bank* sb_LoadSampleBank(char* bankName, int loadEntries)
 					}
 				}
 			}
-			fclose(bankFile);
+			fclose(bank_file);
 		}
 		else {
-			sprintf(msg, "sb_LoadSampleBank: Samplebank %s konnte nicht geladen werden!", bankPath);
+			sprintf(error_message, "sb_LoadSampleBank: Samplebank %s konnte nicht geladen werden!", bank_path);
 		}
 	}
 	else {
