@@ -5980,3 +5980,20 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-07	GOLD.0x004e3060	fcn_004e3060	cut_WaitForBlackOverlay	inferred	high	-	Creates BLACK overlay sprite, stores handle at 0x6f0da0, loops main_RunFrameLoop while flag bit 2 clear; callers cut_* scene flows in GOLD.
 2026-12-08	GOLD.0x004011f0	fcn_004011f0	vfs_WriteByte	inferred	high	GOLDDE.0x004011f0 vfs_WriteByte; GOLDTL.0x004011f0 vfs_ReadDwordTL (distinct body)	GOLD body vfs_fwrite(&x,1,1,a) one-byte writer; GOLDDE twin already named vfs_WriteByte in vfs_WriteByte.c, GOLD row rehomed there.
 2026-12-08	GOLDTL.0x004011f0	fcn_004011f0	vfs_ReadDwordTL	inferred	high	GOLD.0x004011f0 vfs_WriteByte (distinct body); GOLD.0x004011d0 vfs_ReadDword (distinct VA)	GOLDTL body vfs_ReadData(x,4,1,a) dword reader at 0x4011f0; distinct from vfs_ReadDword at 0x4011d0, hence TL-suffixed name. Callers in vfs_OpenFastChunk/d3_LoadSceneHeaderAndObjects read size/id/color dwords.
+2026-12-15	GOLD.0x00fb9918	g_fb9918	d3_ReflectionPlaneNormalX	inferred	high	-	GOLD 0x00454eb0 uses this coefficient in the plane dot product and scales the X correction by it. Comparison scaffold only.
+2026-12-15	GOLD.0x00fb991c	g_fb991c	d3_ReflectionPlaneNormalY	inferred	high	-	GOLD 0x00454eb0 uses this coefficient in the plane dot product and scales the Y correction by it. Comparison scaffold only.
+2026-12-15	GOLD.0x00fb9920	g_fb9920	d3_ReflectionPlaneNormalZ	inferred	high	-	GOLD 0x00454eb0 uses this coefficient in the plane dot product and scales the Z correction by it. Comparison scaffold only.
+2026-12-15	GOLD.0x00fb9924	g_fb9924	d3_ReflectionPlaneOffset	inferred	high	-	GOLD 0x00454ee2 subtracts this value from the dot product before reflecting the point. Comparison scaffold only.
+2026-12-15	GOLD.0x005eb998	g_5eb998	d3_ReflectionDistanceScale	inferred	high	-	GOLD 0x00454ee8 multiplies the signed plane expression by this native float, -2.0. Comparison scaffold only.
+2026-12-15	GOLD.0x00454eb0	fVar1	reflectionDistance / inverseDepth	inferred	high	-	The first value scales the reflection correction. The second is the reciprocal of Z used by screen projection. Rebrew retained RELOC at 100%.
+2026-12-15	GOLD.0x0143fc50	g_143fc50	d2_PersonSubformTitleText	inferred	high	-	Passed as text to the centered heading call in d2_PopulateSubformListB. Comparison scaffold only.
+2026-12-15	GOLD.0x0143fc54	g_143fc54	d2_PersonSubformRightText	inferred	high	-	Indexed by each item and passed to the right-aligned label call. Comparison scaffold only.
+2026-12-15	GOLD.0x005c06a0	SubformRow	D2_SUBFORM_WINDOW_VIEW	inferred	high	-	Partial 0x3c4-byte window record used by d2_PopulateSubformListB and corroborated by the list A twin.
+2026-12-15	GOLD.0x005c06a0	field_00	breite	inferred	high	-	Halved for the horizontal midpoint and doubled again for the centered label width. The same offset is width in d2_OpenPersonInfoPanel.
+2026-12-15	GOLD.0x005c06a0	field_240	scroll_limit	inferred	high	-	Receives the prior scroll limit returned by d2_ClearAndScrollSubform. List A writes the same offset.
+2026-12-15	GOLD.0x005c06a0	field_25c	zeilenabstand	inferred	high	-	Stores 0x70, which is also the vertical increment between person cards.
+2026-12-15	GOLD.0x005c06a0	param_1	dialog	inferred	high	-	First argument to d2_ClearAndScrollSubform, forwarded to d2_SetForm.
+2026-12-15	GOLD.0x005c06a0	param_2	selectedForm	inferred	high	-	Second argument selects the initial form stage.
+2026-12-15	GOLD.0x005c06a0	param_3	textForm	inferred	high	-	Third argument selects the optional text stage for the scroll controls.
+2026-12-15	GOLD.0x005c06a0	param_4	itemCount	inferred	high	-	Bounds the person-card loop and is passed to d2_EnableDialogItems.
+2026-12-15	GOLD.0x005c06a0	param_5	items	inferred	high	-	Base of the records passed to d2_EnableDialogItems and traversed with a 56-byte stride.
