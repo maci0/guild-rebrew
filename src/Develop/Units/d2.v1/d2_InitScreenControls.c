@@ -3,7 +3,7 @@ extern short d2_GoldViewportWidth;
 extern int d2_GoldHudClockRectSlot;
 extern int d2_GoldHudTopBarWindowId;
 extern void* d2_GoldHudRightBarShape;
-extern char* g_6ed92c;
+extern char* d2_GoldUiDrawingSurface;
 extern int d3_GoldViewportLeft;
 extern int d3_GoldViewportTop;
 extern int d3_GoldViewportRight;
@@ -53,9 +53,9 @@ void d2_InitScreenControls(int resource_id)
 	}
 
 	shape = d2_GetResourceData(resource_id);
-	if (d2_LockSurface(g_6ed92c)) {
-		d2_ClearSurface(g_6ed92c);
-		d2_DrawShapeFrame(0, 0, g_6ed92c, shape, 0);
+	if (d2_LockSurface(d2_GoldUiDrawingSurface)) {
+		d2_ClearSurface(d2_GoldUiDrawingSurface);
+		d2_DrawShapeFrame(0, 0, d2_GoldUiDrawingSurface, shape, 0);
 		shp_GoldKeyColorRed = 0;
 		shp_GoldKeyColorGreen = 0;
 		shp_GoldKeyColorBlue = 0;
@@ -64,12 +64,12 @@ void d2_InitScreenControls(int resource_id)
 			d3_GoldViewportTop,
 			d3_GoldViewportRight - d3_GoldViewportLeft + 1,
 			d3_GoldViewportBottom - d3_GoldViewportTop,
-			g_6ed92c,
+			d2_GoldUiDrawingSurface,
 			0,
 			1
 		);
-		d2_ClearSurface(g_6ed92c);
-		d3_UnlockSurfaceHandle(g_6ed92c);
+		d2_ClearSurface(d2_GoldUiDrawingSurface);
+		d3_UnlockSurfaceHandle(d2_GoldUiDrawingSurface);
 	}
 
 	for (i = 0; i < 15; i++) {

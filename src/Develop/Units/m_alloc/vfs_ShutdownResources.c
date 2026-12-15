@@ -53,7 +53,7 @@ void d3_ReleaseSceneResource(void* a1);
 extern int g_f8f3a0[];
 extern int g_fa5d20[];
 extern void* g_6ed928;
-extern char* g_6ed92c;
+extern char* d2_GoldUiDrawingSurface;
 extern void* g_6ed930;
 extern void* g_6ed994;
 extern void* g_6ed998;
@@ -168,9 +168,9 @@ void vfs_ShutdownResources(void)
 		}
 	}
 
-	if (g_6ed92c != 0) {
-		d2_DestroySurface(g_6ed92c);
-		g_6ed92c = 0;
+	if (d2_GoldUiDrawingSurface != 0) {
+		d2_DestroySurface(d2_GoldUiDrawingSurface);
+		d2_GoldUiDrawingSurface = 0;
 	}
 	if (d2_ScreenSurface != 0) {
 		d2_DestroySurface((void*) d2_ScreenSurface);

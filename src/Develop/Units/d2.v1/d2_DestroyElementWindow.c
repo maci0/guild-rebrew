@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-extern char* g_6ed92c;
+extern char* d2_GoldUiDrawingSurface;
 extern int d2_OpenWindowCount;
 
 void m_FreeTracked(void* p);
@@ -31,7 +31,7 @@ int d2_DestroyElementWindow(int win)
 		w->list = 0;
 	}
 	if (w->window_flags & 0x1000) {
-		d2_BlitSurfaceToSurface(0, 0, w->width, w->height, *(int*) &w->unk_01e[2], 0, 0, (int) g_6ed92c);
+		d2_BlitSurfaceToSurface(0, 0, w->width, w->height, *(int*) &w->unk_01e[2], 0, 0, (int) d2_GoldUiDrawingSurface);
 	}
 	if (*(int*) &w->unk_01e[2] != 0) {
 		d2_DestroySurface(*(int*) &w->unk_01e[2]);

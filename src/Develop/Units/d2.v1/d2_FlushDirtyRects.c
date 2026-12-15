@@ -13,7 +13,7 @@ extern int d2_ScreenSurface;
 extern int g_63120c;
 extern int g_6ed9a4[];
 extern D2_DIRTY_RECT* g_6ed994[];
-extern void* g_6ed92c;
+extern void* d2_GoldUiDrawingSurface;
 void d2_BlitSurfaceToSurface(int sx, int sy, int sw, int sh, void* src, int dx, int dy, void* dst);
 
 /* ADDRESS: GOLD 0x00468e20 */
@@ -26,7 +26,7 @@ void d2_FlushDirtyRects(void)
 	count = g_6ed9a4[g_63120c];
 	for (i = 0; i < count; i++) {
 		r = &g_6ed994[g_63120c][i];
-		d2_BlitSurfaceToSurface(r->x, r->y, r->w, r->h, g_6ed92c, r->x, r->y, (void*) d2_ScreenSurface);
+		d2_BlitSurfaceToSurface(r->x, r->y, r->w, r->h, d2_GoldUiDrawingSurface, r->x, r->y, (void*) d2_ScreenSurface);
 	}
 	g_6ed9a4[g_63120c] = 0;
 }

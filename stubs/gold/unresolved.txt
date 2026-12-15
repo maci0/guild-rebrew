@@ -11052,11 +11052,11 @@ d2_DestroyDependencyDiagram.c.obj : error LNK2001: unresolved external symbol _d
 d2_OpenDependencyDiagram.c.obj : error LNK2001: unresolved external symbol _d2_DependencyDiagramFormId
 d2_UpdateDependencyDiagram.c.obj : error LNK2001: unresolved external symbol _d2_DependencyDiagramFormId
 d2_DestroyElementWindow.c.obj : error LNK2001: unresolved external symbol _d2_OpenWindowCount
-vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _g_6ed92c
-d2_DestroyElementWindow.c.obj : error LNK2001: unresolved external symbol _g_6ed92c
-d2_InitScreenControls.c.obj : error LNK2001: unresolved external symbol _g_6ed92c
-d2_FlushDirtyRects.c.obj : error LNK2001: unresolved external symbol _g_6ed92c
-d2_ResetDisplaySurface.c.obj : error LNK2001: unresolved external symbol _g_6ed92c
+vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
+d2_DestroyElementWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
+d2_InitScreenControls.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
+d2_FlushDirtyRects.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
+d2_ResetDisplaySurface.c.obj : error LNK2001: unresolved external symbol _d2_GoldUiDrawingSurface
 d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _g_6ed94c
 d2_DestroyGuiElement.c.obj : error LNK2001: unresolved external symbol _g_6ed964
 d2_RenderAllElements.c.obj : error LNK2001: unresolved external symbol _d2_AddDirtyRect
