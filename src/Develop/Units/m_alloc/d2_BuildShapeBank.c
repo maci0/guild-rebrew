@@ -108,6 +108,8 @@ char* d2_BuildShapeBank(char* list)
 	int sourceCols;
 	int firstShape;
 	SHAPE_PACK_RECT srcRect, dstRect;
+	D2_SHAPE_ENTRY* sn;
+	int* p;
 
 	flag = 0;
 	bank = m_alloc(0x20, "plyshpbank");
@@ -372,9 +374,6 @@ char* d2_BuildShapeBank(char* list)
 					);
 					k = firstShape;
 					while (k < x) {
-						D2_SHAPE_ENTRY* sn;
-						int* p;
-
 						sn = d2_GetBankEntry(bank, k);
 						p = sn->f_28.s32;
 						*p = (int) base;
