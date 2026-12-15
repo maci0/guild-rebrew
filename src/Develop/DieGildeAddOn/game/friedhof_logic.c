@@ -201,28 +201,28 @@ int gv_eval_SameOwner(int* wanted, int* entry)
  * gm_ResolveEntityById and storing it into `slot + 4`. */
 
 /* ADDRESS: SERVERDE 0x1000f510 */
-int gv_eval_SlotFrei(void* unused, int* p)
+int gv_eval_SlotFrei(void* unused, int* entry)
 {
 	(void) unused;
-	return *(int*) ((char*) p + 4) == -1;
+	return *(int*) ((char*) entry + 4) == -1;
 }
 
-int gv_eval_SlotBelegt(void* unused, int* p)
+int gv_eval_SlotBelegt(void* unused, int* entry)
 {
 	(void) unused;
-	return p[1] != -1;
+	return entry[1] != -1;
 }
 
 int gv_eval_HasWorker(void* unused, int* slot)
 {
-	int i;
-	int n;
+	int worker_index;
+	int worker_count;
 	int* worker;
 
 	(void) unused;
-	n = gv_GraveWorkerEntryCapacityByType[slot[0]];
+	worker_count = gv_GraveWorkerEntryCapacityByType[slot[0]];
 	worker = (int*) slot[4];
-	for (i = 0; i < n; i++, worker += 0x11) {
+	for (worker_index = 0; worker_index < worker_count; worker_index++, worker += 0x11) {
 		if (*worker != -1) {
 			return 1;
 		}
@@ -230,15 +230,15 @@ int gv_eval_HasWorker(void* unused, int* slot)
 	return 0;
 }
 
-int gv_eval_HasWorkerId(int* wanted, int* slot)
+int gv_eval_HasWorkerId(int* worker_id, int* slot)
 {
-	int n;
-	int i;
+	int worker_count;
+	int worker_index;
 
-	i = 0;
-	n = gv_GraveWorkerEntryCapacityByType[*slot];
-	for (; i < n; i++) {
-		if (*(int*) ((char*) slot[4] + i * 0x44) == *wanted) {
+	worker_index = 0;
+	worker_count = gv_GraveWorkerEntryCapacityByType[*slot];
+	for (; worker_index < worker_count; worker_index++) {
+		if (*(int*) ((char*) slot[4] + worker_index * 0x44) == *worker_id) {
 			return 1;
 		}
 	}
@@ -353,14 +353,21 @@ void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* 
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLD 0x004ef7c0 */
-void* gv_FindSlotEntryFiltered(void* a0, void* a1, void* a2, int (*predicate)(void*, void*), int kind)
+void* gv_FindSlotEntryFiltered(
+	void* predicate_context,
+	void* building_record,
+	void* slot_cursor,
+	int (*predicate)(void*, void*),
+	int kind
+)
 {
 	unsigned char* type;
 	char* group;
 	unsigned char* end;
 
-	type = (unsigned char*) ((g_entity_type_table + *(unsigned char*) a1) + *(unsigned char*) a1 * 588);
-	group = *(char**) ((char*) a1 + 0x65);
+	type = (unsigned char*) ((g_entity_type_table + *(unsigned char*) building_record) +
+							 *(unsigned char*) building_record * 588);
+	group = *(char**) ((char*) building_record + 0x65);
 	if (kind != 0xff && !gv_CheckSlotActive(group, kind)) {
 		return 0;
 	}
@@ -377,39 +384,39 @@ void* gv_FindSlotEntryFiltered(void* a0, void* a1, void* a2, int (*predicate)(vo
 		end = (unsigned char*) *(int*) (group + 0x14) + ((int*) 0x5ee0b4)[type[0x247]] * 20;
 	}
 	else if (kind == 0xff) {
-		end = (unsigned char*) *(int*) (group + 0x1c) + cm_GetBuildingSlotCount(a1) * 20;
+		end = (unsigned char*) *(int*) (group + 0x1c) + cm_GetBuildingSlotCount(building_record) * 20;
 	}
 	else {
 		return 0;
 	}
-	if (!a2) {
+	if (!slot_cursor) {
 		if (kind == 0) {
-			a2 = *(void**) (group + 8);
+			slot_cursor = *(void**) (group + 8);
 		}
 		else if (kind == 1) {
-			a2 = *(void**) (group + 0xc);
+			slot_cursor = *(void**) (group + 0xc);
 		}
 		else if (kind == 2) {
-			a2 = *(void**) (group + 0x10);
+			slot_cursor = *(void**) (group + 0x10);
 		}
 		else if (kind == 3) {
-			a2 = *(void**) (group + 0x14);
+			slot_cursor = *(void**) (group + 0x14);
 		}
 		else {
-			a2 = *(void**) (group + 0x1c);
+			slot_cursor = *(void**) (group + 0x1c);
 		}
 	}
 	else {
-		a2 = (char*) a2 + 0x14;
+		slot_cursor = (char*) slot_cursor + 0x14;
 	}
-	while ((unsigned char*) a2 < end) {
+	while ((unsigned char*) slot_cursor < end) {
 		if (!predicate) {
-			return a2;
+			return slot_cursor;
 		}
-		if (predicate(a0, a2)) {
-			return a2;
+		if (predicate(predicate_context, slot_cursor)) {
+			return slot_cursor;
 		}
-		a2 = (char*) a2 + 0x14;
+		slot_cursor = (char*) slot_cursor + 0x14;
 	}
 	return 0;
 }
@@ -426,7 +433,7 @@ void* gv_FindWorkerSlot(void* building, int* entity)
 }
 
 int gm_RandomMod(unsigned short range);
-int gv_eval_SlotFrei(void* unused, int* p);
+int gv_eval_SlotFrei(void* unused, int* entry);
 
 #if defined(REBREW_SERVERDE)
 #define lpGebaeudePROT g_entity_type_table
@@ -454,7 +461,7 @@ int gv_SpawnEntities(void* entity, int count)
 	unsigned char type;
 	unsigned char* taddr;
 	void* slot;
-	int i;
+	int attribute_index;
 	int random_value;
 	int spawned;
 
@@ -473,9 +480,9 @@ int gv_SpawnEntities(void* entity, int count)
 			*(unsigned short*) ((char*) slot + 8) = 0x7fff;
 			*(unsigned short*) ((char*) slot + 0xa) = (unsigned short) (gm_CurrentYear + 5);
 			*(unsigned char*) ((char*) slot + 0xc) = 0xff;
-			for (i = 0; i < 5; i++) {
+			for (attribute_index = 0; attribute_index < 5; attribute_index++) {
 				random_value = gm_RandomMod(8) & 0xffff;
-				*(unsigned char*) (i + *(int*) ((char*) slot + 0x10) + 0x24) =
+				*(unsigned char*) (attribute_index + *(int*) ((char*) slot + 0x10) + 0x24) =
 					(unsigned char) ((float) random_value * g_const_21_0 + g_const_42_0);
 			}
 			*(int*) (*(int*) ((char*) slot + 0x10) + 0x2c) = (gm_RandomMod(9) & 0xffff) + 1;
@@ -509,7 +516,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 	void* slot;
 	char* entity_cursor;
 	char* record_cursor;
-	int i;
+	int entry_index;
 
 	entry = (unsigned char*) (g_entity_type_table + field[0] + field[0] * 588);
 	if (entry[0] != 0x1d) {
@@ -547,8 +554,8 @@ int gv_AllocGraveyardField(unsigned char* field)
 		return 0;
 	}
 	memset(*(void**) ((char*) slot + 0x20), 0, gv_FieldEntryCapacity[entry[0x247]] * 68);
-	for (i = 0; i < gv_FieldEntryCapacity[entry[0x247]]; i++) {
-		*(unsigned*) ((char*) *(void**) ((char*) slot + 0x20) + i * 0x44) = 0xFFFFFFFFu;
+	for (entry_index = 0; entry_index < gv_FieldEntryCapacity[entry[0x247]]; entry_index++) {
+		*(unsigned*) ((char*) *(void**) ((char*) slot + 0x20) + entry_index * 0x44) = 0xFFFFFFFFu;
 	}
 	*(void**) ((char*) slot + 8) = *(void**) ((char*) slot + 0x1c);
 	*(char*) ((char*) slot + 0x18) = 1;
@@ -561,7 +568,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 		*(void**) ((char*) slot + 0x10) = 0;
 		*(void**) ((char*) slot + 0xc) = entity_cursor + 0xa0;
 		*(void**) ((char*) slot + 0x14) = 0;
-		for (i = 0; i < 8; i++) {
+		for (entry_index = 0; entry_index < 8; entry_index++) {
 			*(int*) entity_cursor = 0;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -569,7 +576,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 			record_cursor += 0x44;
 			entity_cursor += 0x14;
 		}
-		for (i = 0; i < 4; i++) {
+		for (entry_index = 0; entry_index < 4; entry_index++) {
 			*(int*) entity_cursor = 1;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -582,7 +589,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 		*(void**) ((char*) slot + 0x14) = 0;
 		*(void**) ((char*) slot + 0xc) = entity_cursor + 0xf0;
 		*(void**) ((char*) slot + 0x10) = entity_cursor + 0x168;
-		for (i = 0; i < 0xc; i++) {
+		for (entry_index = 0; entry_index < 0xc; entry_index++) {
 			*(int*) entity_cursor = 0;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -590,7 +597,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 			record_cursor += 0x44;
 			entity_cursor += 0x14;
 		}
-		for (i = 0; i < 6; i++) {
+		for (entry_index = 0; entry_index < 6; entry_index++) {
 			*(int*) entity_cursor = 1;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -598,7 +605,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 			record_cursor += 0x88;
 			entity_cursor += 0x14;
 		}
-		for (i = 0; i < 2; i++) {
+		for (entry_index = 0; entry_index < 2; entry_index++) {
 			*(int*) entity_cursor = 2;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -611,7 +618,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 		*(void**) ((char*) slot + 0xc) = entity_cursor + 0x140;
 		*(void**) ((char*) slot + 0x10) = entity_cursor + 0x1e0;
 		*(void**) ((char*) slot + 0x14) = entity_cursor + 0x230;
-		for (i = 0; i < 0x10; i++) {
+		for (entry_index = 0; entry_index < 0x10; entry_index++) {
 			*(int*) entity_cursor = 0;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -619,7 +626,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 			record_cursor += 0x44;
 			entity_cursor += 0x14;
 		}
-		for (i = 0; i < 8; i++) {
+		for (entry_index = 0; entry_index < 8; entry_index++) {
 			*(int*) entity_cursor = 1;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -627,7 +634,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 			record_cursor += 0x88;
 			entity_cursor += 0x14;
 		}
-		for (i = 0; i < 4; i++) {
+		for (entry_index = 0; entry_index < 4; entry_index++) {
 			*(int*) entity_cursor = 2;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -635,7 +642,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 			record_cursor += 0x110;
 			entity_cursor += 0x14;
 		}
-		for (i = 0; i < 2; i++) {
+		for (entry_index = 0; entry_index < 2; entry_index++) {
 			*(int*) entity_cursor = 3;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
 			*(unsigned*) (entity_cursor + 4) = 0xFFFFFFFFu;
@@ -1983,7 +1990,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 	int grave_cursor;
 	char* grave;
 	int chosen;
-	int j;
+	int worker_entry_index;
 	int count;
 	int job_id;
 	unsigned char field_id;
@@ -2013,15 +2020,15 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		return 0xffff;
 	}
 	slot_ptr = *(void**) ((char*) slot + 0x10);
-	j = 0;
+	worker_entry_index = 0;
 	count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) req + 0xc)];
-	if (j >= count) {
+	if (worker_entry_index >= count) {
 		goto fail_ffff;
 	}
 	job_id = *(int*) ((char*) req + 0x11);
 	{
 		char* q = (char*) slot_ptr;
-		for (; j < count; j++, q = q + 0x44) {
+		for (; worker_entry_index < count; worker_entry_index++, q = q + 0x44) {
 			entry = q;
 			if (*(int*) q == job_id) {
 				break;
@@ -2094,12 +2101,12 @@ uint gv_ExAllocGraveyardWorker(void* req)
 	 * through the raw address it is `add edx,0x100358fc`. */
 #if defined(REBREW_SERVERDE)
 	*(volatile unsigned short*) grave = 0xffff;
-	for (j = 0; j < 8; j++) {
-		*(int*) (g_slot_table + 0x5c + off + j * 4) = -1;
+	for (worker_entry_index = 0; worker_entry_index < 8; worker_entry_index++) {
+		*(int*) (g_slot_table + 0x5c + off + worker_entry_index * 4) = -1;
 	}
 #else
-	for (j = 0; j < 8; j++) {
-		*(int*) (g_slot_table + 0x5c + off + j * 4) = -1;
+	for (worker_entry_index = 0; worker_entry_index < 8; worker_entry_index++) {
+		*(int*) (g_slot_table + 0x5c + off + worker_entry_index * 4) = -1;
 	}
 #if GV_ADDON_CLIENT
 	*(unsigned short*) grave = 0xffff;

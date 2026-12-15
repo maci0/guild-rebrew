@@ -123,30 +123,31 @@ float gm_GetEntityMaxHealth(void*);
 int sim_IsUnrelated(unsigned char* entity)
 {
 	int id;
-	int i;
-	int j;
+	int slot_index;
+	int child_index;
 	int found;
 	int count;
-	unsigned char* e;
+	unsigned char* candidate;
 
 	if (entity[2] == 6 || entity[2] == 7) {
 		return 0;
 	}
 	id = *(int*) (entity + 4);
-	for (i = 0; i < 0x300; i++) {
-		e = g_slot_table + i * 0x21c;
+	for (slot_index = 0; slot_index < 0x300; slot_index++) {
+		candidate = g_slot_table + slot_index * 0x21c;
 		found = 0;
 		count = 0;
-		if (*(int*) (e + 4) != id && (e[2] == 6 || e[2] == 7)) {
-			if (*(int*) (e + 0x5c) == id || *(int*) (e + 0x60) == id || *(int*) (e + 0x64) == id) {
+		if (*(int*) (candidate + 4) != id && (candidate[2] == 6 || candidate[2] == 7)) {
+			if (*(int*) (candidate + 0x5c) == id || *(int*) (candidate + 0x60) == id ||
+				*(int*) (candidate + 0x64) == id) {
 				return 0;
 			}
-			for (j = 0; j < 5; j++) {
-				if (*(int*) (e + 0x68 + j * 4) == id) {
+			for (child_index = 0; child_index < 5; child_index++) {
+				if (*(int*) (candidate + 0x68 + child_index * 4) == id) {
 					found |= 1;
 					count++;
 				}
-				else if (*(int*) (e + 0x68 + j * 4) != -1) {
+				else if (*(int*) (candidate + 0x68 + child_index * 4) != -1) {
 					count++;
 				}
 			}
@@ -176,32 +177,32 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 	unsigned int count;
 	unsigned short parentA;
 	unsigned short parentB;
-	int i;
-	int j = 0;
-	int k;
-	float f1;
-	float f2;
+	int slot_limit;
+	int attempt = 0;
+	int child_index;
+	float candidate_age_a;
+	float candidate_age_b;
 	weights[0] = 0x60;
 	weights[1] = 0x4b;
 	weights[2] = 0x28;
 	weights[3] = 0x17;
 	weights[4] = 9;
 	weights[5] = 0;
-	i = 0x300;
-	for (; j < 0x10; j++) {
-		rnd = gm_RandomMod(i);
+	slot_limit = 0x300;
+	for (; attempt < 0x10; attempt++) {
+		rnd = gm_RandomMod(slot_limit);
 		parentA = rnd;
 		off = SIM_ENT_OFF(rnd);
 		if (*(unsigned short*) &g_slot_table[off] == 0xffff) {
-			i = i * 3 / 4;
+			slot_limit = slot_limit * 3 / 4;
 			continue;
 		}
-		f1 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
-		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f1, *(float*) &g_slot_table[off + 0x20]) &&
+		candidate_age_a = (float) *(unsigned short*) &g_slot_table[off + 0xa];
+		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(candidate_age_a, *(float*) &g_slot_table[off + 0x20]) &&
 			g_slot_table[off + 0x8] != 0) {
 			count = 0;
-			for (k = 0; k < 5; k++) {
-				if (((int*) &g_slot_table[off + 0x68])[k] != -1) {
+			for (child_index = 0; child_index < 5; child_index++) {
+				if (((int*) &g_slot_table[off + 0x68])[child_index] != -1) {
 					count++;
 				}
 			}
@@ -217,20 +218,20 @@ done1:
 	if (parentA == 0xffff) {
 		return 0;
 	}
-	for (j = 0; j < 0x10; j++) {
-		rnd = gm_RandomMod(i);
+	for (attempt = 0; attempt < 0x10; attempt++) {
+		rnd = gm_RandomMod(slot_limit);
 		parentB = rnd;
 		off = SIM_ENT_OFF(rnd);
 		if (*(unsigned short*) &g_slot_table[off] == 0xffff) {
-			i = i * 3 / 4;
+			slot_limit = slot_limit * 3 / 4;
 			continue;
 		}
-		f2 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
-		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f2, *(float*) &g_slot_table[off + 0x20]) &&
+		candidate_age_b = (float) *(unsigned short*) &g_slot_table[off + 0xa];
+		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(candidate_age_b, *(float*) &g_slot_table[off + 0x20]) &&
 			g_slot_table[off + 0x8] != 0) {
 			count = 0;
-			for (k = 0; k < 5; k++) {
-				if (((int*) &g_slot_table[off + 0x68])[k] != -1) {
+			for (child_index = 0; child_index < 5; child_index++) {
+				if (((int*) &g_slot_table[off + 0x68])[child_index] != -1) {
 					count++;
 				}
 			}
@@ -273,11 +274,11 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 	unsigned int count;
 	unsigned short parentA;
 	unsigned short parentB;
-	int i;
-	int j = 0;
-	int k;
-	float f1;
-	float f2;
+	int slot_limit;
+	int attempt = 0;
+	int child_index;
+	float candidate_age_a;
+	float candidate_age_b;
 
 	weights[0] = 0x60;
 	weights[1] = 0x4b;
@@ -285,22 +286,22 @@ unsigned short sim_FindAndMatchParents(unsigned int param)
 	weights[3] = 0x17;
 	weights[4] = 9;
 	weights[5] = 0;
-	i = 0x300;
-	for (; j < 0x10; j++) {
-		rnd = gm_RandomMod(i);
+	slot_limit = 0x300;
+	for (; attempt < 0x10; attempt++) {
+		rnd = gm_RandomMod(slot_limit);
 		parentA = rnd;
 		off = SIM_ENT_OFF(rnd);
 		if (*(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off] == 0xffff) {
-			i = i * 3 / 4;
+			slot_limit = slot_limit * 3 / 4;
 			continue;
 		}
-		f1 = (float) *(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off + 0xa];
+		candidate_age_a = (float) *(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off + 0xa];
 		if (((unsigned char*) gm_EntitySlotTable)[off + 0x2] < 6 &&
-			!(f1 < *(float*) &((unsigned char*) gm_EntitySlotTable)[off + 0x20]) &&
+			!(candidate_age_a < *(float*) &((unsigned char*) gm_EntitySlotTable)[off + 0x20]) &&
 			((unsigned char*) gm_EntitySlotTable)[off + 0x8] != 0) {
 			count = 0;
-			for (k = 0; k < 5; k++) {
-				if (((int*) &((unsigned char*) gm_EntitySlotTable)[off + 0x68])[k] != -1) {
+			for (child_index = 0; child_index < 5; child_index++) {
+				if (((int*) &((unsigned char*) gm_EntitySlotTable)[off + 0x68])[child_index] != -1) {
 					count++;
 				}
 			}
@@ -317,21 +318,21 @@ done1:
 		return 0;
 	}
 
-	for (j = 0; j < 0x10; j++) {
-		rnd = gm_RandomMod(i);
+	for (attempt = 0; attempt < 0x10; attempt++) {
+		rnd = gm_RandomMod(slot_limit);
 		parentB = rnd;
 		off = SIM_ENT_OFF(rnd);
 		if (*(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off] == 0xffff) {
-			i = i * 3 / 4;
+			slot_limit = slot_limit * 3 / 4;
 			continue;
 		}
-		f2 = (float) *(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off + 0xa];
+		candidate_age_b = (float) *(unsigned short*) &((unsigned char*) gm_EntitySlotTable)[off + 0xa];
 		if (((unsigned char*) gm_EntitySlotTable)[off + 0x2] < 6 &&
-			!(f2 < *(float*) &((unsigned char*) gm_EntitySlotTable)[off + 0x20]) &&
+			!(candidate_age_b < *(float*) &((unsigned char*) gm_EntitySlotTable)[off + 0x20]) &&
 			((unsigned char*) gm_EntitySlotTable)[off + 0x8] != 0) {
 			count = 0;
-			for (k = 0; k < 5; k++) {
-				if (((int*) &((unsigned char*) gm_EntitySlotTable)[off + 0x68])[k] != -1) {
+			for (child_index = 0; child_index < 5; child_index++) {
+				if (((int*) &((unsigned char*) gm_EntitySlotTable)[off + 0x68])[child_index] != -1) {
 					count++;
 				}
 			}
@@ -392,72 +393,79 @@ int gm_CheckEntityAgeLimit(int index)
 /* ADDRESS: GOLDDE 0x004eba00 */
 char* gm_FindAvailableResidence(int unused, int nearEntity)
 {
-	char* e;
+	char* candidate_building;
 	char* best;
 	char* list[0x10];
 	QUERY_LIMIT selected;
-	float p2[4];
-	float p1[3];
+	float near_position[4];
+	float building_position[3];
 	float bestd;
-	float d;
-	int n;
+	float distance;
+	int capacity;
 	int currentExtra;
-	int best_n;
+	int best_capacity;
 
 	best = 0;
 	bestd = 1e8f;
 	gm_GetBuildingSlotLimits(1, selected.word);
-	e = gm_StartFilteredEntitySearch(1, 5, 1);
-	if (e != 0) {
-		best_n = selected.word[0];
+	candidate_building = gm_StartFilteredEntitySearch(1, 5, 1);
+	if (candidate_building != 0) {
+		best_capacity = selected.word[0];
 		do {
 			{
 				QUERY_LIMIT current;
-				gm_GetBuildingSlotLimits(*(unsigned char*) e, current.word);
-				n = current.word[0];
+				gm_GetBuildingSlotLimits(*(unsigned char*) candidate_building, current.word);
+				capacity = current.word[0];
 				currentExtra = current.word[1];
 			}
-			if ((unsigned short) *(unsigned char*) (e + 0x65) < (unsigned short) n &&
-				(*(unsigned char*) (e + 0x5a) & 1) == 0) {
-				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && *(int*) (e + 0x61) != 0) {
-					d3_TransformPoint(*(int*) (e + 0x61), *(int*) (e + 0x61) + 0x4c, p1);
-					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, p2);
-					p1[0] = p1[0] - p2[0];
-					p1[1] = p1[1] - p2[1];
-					p1[2] = p1[2] - p2[2];
-					d = sqrt(p1[0] * p1[0] + p1[1] * p1[1] + p1[2] * p1[2]);
-					if (d < bestd) {
-						best = e;
-						best_n = n;
+			if ((unsigned short) *(unsigned char*) (candidate_building + 0x65) < (unsigned short) capacity &&
+				(*(unsigned char*) (candidate_building + 0x5a) & 1) == 0) {
+				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && *(int*) (candidate_building + 0x61) != 0) {
+					d3_TransformPoint(
+						*(int*) (candidate_building + 0x61),
+						*(int*) (candidate_building + 0x61) + 0x4c,
+						building_position
+					);
+					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, near_position);
+					building_position[0] = building_position[0] - near_position[0];
+					building_position[1] = building_position[1] - near_position[1];
+					building_position[2] = building_position[2] - near_position[2];
+					distance = sqrt(
+						building_position[0] * building_position[0] + building_position[1] * building_position[1] +
+						building_position[2] * building_position[2]
+					);
+					if (distance < bestd) {
+						best = candidate_building;
+						best_capacity = capacity;
 						selected.word[1] = currentExtra;
-						bestd = d;
+						bestd = distance;
 					}
 				}
 				else if (best == 0) {
-					best = e;
-					best_n = n;
+					best = candidate_building;
+					best_capacity = capacity;
 					selected.word[1] = currentExtra;
 				}
 				else {
-					if ((float) *(unsigned char*) (e + 0x65) / (float) (n & 0xffff) <
-						(float) *(unsigned char*) (best + 0x65) / (float) (best_n & 0xffff)) {
-						best = e;
+					if ((float) *(unsigned char*) (candidate_building + 0x65) / (float) (capacity & 0xffff) <
+						(float) *(unsigned char*) (best + 0x65) / (float) (best_capacity & 0xffff)) {
+						best = candidate_building;
 					}
 				}
 			}
-			e = gm_FindNextFilteredEntity();
-		} while (e != 0);
+			candidate_building = gm_FindNextFilteredEntity();
+		} while (candidate_building != 0);
 	}
 	if (best == 0) {
-		e = gm_StartFilteredEntitySearch(1, 5, 0x16);
+		candidate_building = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		memset(list, 0, sizeof(list));
-		n = 0;
-		while (e != 0 && (*(unsigned char*) (e + 0x5a) & 1) == 0 && n < 0x10) {
-			list[n] = e;
-			e = gm_FindNextFilteredEntity();
-			n++;
+		capacity = 0;
+		while (candidate_building != 0 && (*(unsigned char*) (candidate_building + 0x5a) & 1) == 0 && capacity < 0x10) {
+			list[capacity] = candidate_building;
+			candidate_building = gm_FindNextFilteredEntity();
+			capacity++;
 		}
-		return list[gm_RandomMod((unsigned short) n) & 0xffff];
+		return list[gm_RandomMod((unsigned short) capacity) & 0xffff];
 	}
 	return best;
 }
@@ -493,19 +501,22 @@ unsigned char* sim_ClaimResident(char* who, int kind, int group)
 	int gm_EntityClassCheck(int kind);
 	int gm_IsInRange(int group);
 	int gm_GetRelationship(int a, int b);
-	unsigned char* e;
-	int i;
-	int c;
+	unsigned char* candidate;
+	int slot_index;
+	int class_code;
 
 	if (kind != 0) {
-		for (i = 0; i < 0x300; i++) {
-			e = g_slot_table + i * 0x21c;
-			if (*(unsigned short*) e != 0xffff && !(*(int*) (e + 0x1c8) & 0x2000) && e[2] <= 1 &&
-				(e[0x165] == kind || e[0x165] == 0) && *(int*) (e + 0x16c) == 0 &&
-				(float) *(unsigned short*) (e + 0xa) >= *(float*) (e + 0x20) && e[0x164] == group) {
-				c = gm_EntityClassCheck(kind);
-				if ((c == 2 || e[9] == c) && (*(unsigned short*) (who + 0x27) == 0xffff ||
-											  gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
+		for (slot_index = 0; slot_index < 0x300; slot_index++) {
+			candidate = g_slot_table + slot_index * 0x21c;
+			if (*(unsigned short*) candidate != 0xffff && !(*(int*) (candidate + 0x1c8) & 0x2000) &&
+				candidate[2] <= 1 && (candidate[0x165] == kind || candidate[0x165] == 0) &&
+				*(int*) (candidate + 0x16c) == 0 &&
+				(float) *(unsigned short*) (candidate + 0xa) >= *(float*) (candidate + 0x20) &&
+				candidate[0x164] == group) {
+				class_code = gm_EntityClassCheck(kind);
+				if ((class_code == 2 || candidate[9] == class_code) &&
+					(*(unsigned short*) (who + 0x27) == 0xffff ||
+					 gm_GetRelationship(*(unsigned short*) (who + 0x27), slot_index) > -30)) {
 					goto found;
 				}
 			}
@@ -515,21 +526,22 @@ unsigned char* sim_ClaimResident(char* who, int kind, int group)
 	if (group == 0) {
 		return 0;
 	}
-	c = gm_IsInRange((unsigned char) group);
-	for (i = 0; i < 0x300; i++) {
-		e = g_slot_table + i * 0x21c;
-		if (*(unsigned short*) e != 0xffff && !(*(int*) (e + 0x1c8) & 0x2000) && e[2] <= 1 && e[0x164] == group &&
-			*(int*) (e + 0x16c) == 0 && (c == 2 || e[9] == c) &&
+	class_code = gm_IsInRange((unsigned char) group);
+	for (slot_index = 0; slot_index < 0x300; slot_index++) {
+		candidate = g_slot_table + slot_index * 0x21c;
+		if (*(unsigned short*) candidate != 0xffff && !(*(int*) (candidate + 0x1c8) & 0x2000) && candidate[2] <= 1 &&
+			candidate[0x164] == group && *(int*) (candidate + 0x16c) == 0 &&
+			(class_code == 2 || candidate[9] == class_code) &&
 			(*(unsigned short*) (who + 0x27) == 0xffff ||
-			 gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
+			 gm_GetRelationship(*(unsigned short*) (who + 0x27), slot_index) > -30)) {
 			goto found;
 		}
 	}
 	return 0;
 found:
-	e = g_slot_table + i * 0x21c;
-	*(int*) (e + 0x1c8) |= 0x2000;
-	return e;
+	candidate = g_slot_table + slot_index * 0x21c;
+	*(int*) (candidate + 0x1c8) |= 0x2000;
+	return candidate;
 }
 
 #if !defined(REBREW_SERVER)
@@ -538,21 +550,23 @@ found:
 /* ADDRESS: GOLDDE 0x004ebc50 */
 Obj* gm_FindAndReserveEntity(char* who, int kind, int group)
 {
-	int i;
-	int c;
+	int slot_index;
+	int class_code;
 
 	if (kind != 0) {
-		for (i = 0; i < 768; i++) {
-			if (((Obj*) gm_EntitySlotTable)[i].id != 0xffff && !(((Obj*) gm_EntitySlotTable)[i].flags & 0x2000) &&
-				((Obj*) gm_EntitySlotTable)[i].type <= 1 &&
-				(((Obj*) gm_EntitySlotTable)[i].kind == kind || ((Obj*) gm_EntitySlotTable)[i].kind == 0) &&
-				((Obj*) gm_EntitySlotTable)[i].home == 0 &&
-				(float) ((Obj*) gm_EntitySlotTable)[i].age >= ((Obj*) gm_EntitySlotTable)[i].years &&
-				((Obj*) gm_EntitySlotTable)[i].group == group) {
-				c = gm_EntityClassCheck(kind);
-				if ((c == 2 || ((Obj*) gm_EntitySlotTable)[i].cls == c) &&
+		for (slot_index = 0; slot_index < 768; slot_index++) {
+			if (((Obj*) gm_EntitySlotTable)[slot_index].id != 0xffff &&
+				!(((Obj*) gm_EntitySlotTable)[slot_index].flags & 0x2000) &&
+				((Obj*) gm_EntitySlotTable)[slot_index].type <= 1 &&
+				(((Obj*) gm_EntitySlotTable)[slot_index].kind == kind ||
+				 ((Obj*) gm_EntitySlotTable)[slot_index].kind == 0) &&
+				((Obj*) gm_EntitySlotTable)[slot_index].home == 0 &&
+				(float) ((Obj*) gm_EntitySlotTable)[slot_index].age >= ((Obj*) gm_EntitySlotTable)[slot_index].years &&
+				((Obj*) gm_EntitySlotTable)[slot_index].group == group) {
+				class_code = gm_EntityClassCheck(kind);
+				if ((class_code == 2 || ((Obj*) gm_EntitySlotTable)[slot_index].cls == class_code) &&
 					(*(unsigned short*) (who + 0x27) == 0xffff ||
-					 gm_GetEntityRelation(*(unsigned short*) (who + 0x27), i) > -30)) {
+					 gm_GetEntityRelation(*(unsigned short*) (who + 0x27), slot_index) > -30)) {
 					goto found;
 				}
 			}
@@ -562,20 +576,23 @@ Obj* gm_FindAndReserveEntity(char* who, int kind, int group)
 	if (group == 0) {
 		return 0;
 	}
-	c = gm_IsInRange((unsigned char) group);
-	for (i = 0; i < 768; i++) {
-		if (((Obj*) gm_EntitySlotTable)[i].id != 0xffff && !(((Obj*) gm_EntitySlotTable)[i].flags & 0x2000) &&
-			((Obj*) gm_EntitySlotTable)[i].type <= 1 && ((Obj*) gm_EntitySlotTable)[i].group == group &&
-			((Obj*) gm_EntitySlotTable)[i].home == 0 && (c == 2 || ((Obj*) gm_EntitySlotTable)[i].cls == c) &&
+	class_code = gm_IsInRange((unsigned char) group);
+	for (slot_index = 0; slot_index < 768; slot_index++) {
+		if (((Obj*) gm_EntitySlotTable)[slot_index].id != 0xffff &&
+			!(((Obj*) gm_EntitySlotTable)[slot_index].flags & 0x2000) &&
+			((Obj*) gm_EntitySlotTable)[slot_index].type <= 1 &&
+			((Obj*) gm_EntitySlotTable)[slot_index].group == group &&
+			((Obj*) gm_EntitySlotTable)[slot_index].home == 0 &&
+			(class_code == 2 || ((Obj*) gm_EntitySlotTable)[slot_index].cls == class_code) &&
 			(*(unsigned short*) (who + 0x27) == 0xffff ||
-			 gm_GetEntityRelation(*(unsigned short*) (who + 0x27), i) > -30)) {
+			 gm_GetEntityRelation(*(unsigned short*) (who + 0x27), slot_index) > -30)) {
 			goto found;
 		}
 	}
 	return 0;
 found:
-	((Obj*) gm_EntitySlotTable)[i].flags |= 0x2000;
-	return &((Obj*) gm_EntitySlotTable)[i];
+	((Obj*) gm_EntitySlotTable)[slot_index].flags |= 0x2000;
+	return &((Obj*) gm_EntitySlotTable)[slot_index];
 }
 #endif
 
@@ -585,7 +602,7 @@ found:
 
 /* ADDRESS: GOLDDE 0x004ebdf0 */
 /* ADDRESS: SERVERDE 0x10013ee0 */
-unsigned short* sim_StartEntityQueryByType(unsigned char* arg1)
+unsigned short* sim_StartEntityQueryByType(unsigned char* entity)
 {
 	unsigned short* result = 0;
 	unsigned char cls;
@@ -611,22 +628,22 @@ unsigned short* sim_StartEntityQueryByType(unsigned char* arg1)
 	 * a plain read folds into a scaled `mov cl,[edi+ecx*4]`, and the table must
 	 * be read as a plain pointer, not through a volatile alias, or
 	 * `mov ecx,[esp+4]` sinks below `push edi`. */
-	idx = arg1[0];
+	idx = entity[0];
 	base = (unsigned char*) g_entity_type_table + idx;
 	off = idx * 588;
 	slot = base + off;
 	cls = *(volatile unsigned char*) slot;
 	if (cls == 1) {
-		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0x12);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x12);
 	}
 	else if (cls == 2) {
-		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0x13);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x13);
 	}
 	else if (cls == 0x1d) {
-		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0xfd);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0xfd);
 	}
 	else if (cls == 0x16) {
-		result = gm_ff_Objekt(*(int*) (arg1 + 0x5d), 1, 0, 0x120);
+		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x120);
 	}
 	return result;
 }
@@ -639,29 +656,29 @@ char* sim_NextServiceBuilding(char* entity, int* id, int* sub)
 	extern char g_gap_10035410[28];
 	unsigned short* query;
 	unsigned char* type;
-	int k;
-	int n;
+	int cursor;
+	int attempts_remaining;
 
-	n = 0xff;
+	attempts_remaining = 0xff;
 	if (*(char**) (entity + 0x170) != 0) {
 		query = sim_StartEntityQueryByType(*(unsigned char**) (entity + 0x170));
 		*sub = query != 0 ? *(int*) ((char*) query + 2) : -1;
 		*id = *(int*) (*(char**) (entity + 0x170) + 1);
 		return *(char**) (entity + 0x170);
 	}
-	k = *(int*) (g_gap_10035410 + 0x18);
+	cursor = *(int*) (g_gap_10035410 + 0x18);
 	do {
-		if (g_entity_ptr[k * 0xa9] != 0) {
-			type = (unsigned char*) g_entity_type_table + g_entity_ptr[k * 0xa9] * 0x24d;
+		if (g_entity_ptr[cursor * 0xa9] != 0) {
+			type = (unsigned char*) g_entity_type_table + g_entity_ptr[cursor * 0xa9] * 0x24d;
 			if (*type == 3 || *type == 0x16 || *type == 0xf) {
-				*(int*) (g_gap_10035410 + 0x18) = k + 1;
+				*(int*) (g_gap_10035410 + 0x18) = cursor + 1;
 				*sub = -1;
-				*id = *(int*) (g_entity_ptr + k * 0xa9 + 1);
-				return (char*) g_entity_ptr + k * 0xa9;
+				*id = *(int*) (g_entity_ptr + cursor * 0xa9 + 1);
+				return (char*) g_entity_ptr + cursor * 0xa9;
 			}
 		}
-		k = (k + 1) % 0x100;
-	} while (--n != 0);
+		cursor = (cursor + 1) % 0x100;
+	} while (--attempts_remaining != 0);
 	return 0;
 }
 
@@ -924,31 +941,31 @@ void sim_CountBmpFiles(char* path)
 /* ADDRESS: GOLDTL 0x00500830 */
 void sim_LoadBmpShape(char* path)
 {
-	int k;
-	int h;
-	int o;
-	char* d;
+	int packed_dimensions;
+	int surface;
+	int sprite;
+	char* extension;
 
-	k = d2_ReadBmp24Dimensions(path);
-	if (k == -1) {
+	packed_dimensions = d2_ReadBmp24Dimensions(path);
+	if (packed_dimensions == -1) {
 		return;
 	}
-	h = d2_LoadBmp24Surface(path);
-	if (h == 0) {
+	surface = d2_LoadBmp24Surface(path);
+	if (surface == 0) {
 		return;
 	}
-	o = shp_CreateSpriteFromSurface(0, 0, k & 0xffff, k >> 16, h, 0, 1);
-	if (o != 0) {
-		d2_AppendShapeToBank(o, gm_ShapeBankIndex);
-		m_FreeTracked((void*) o);
+	sprite = shp_CreateSpriteFromSurface(0, 0, packed_dimensions & 0xffff, packed_dimensions >> 16, surface, 0, 1);
+	if (sprite != 0) {
+		d2_AppendShapeToBank(sprite, gm_ShapeBankIndex);
+		m_FreeTracked((void*) sprite);
 		strcpy(gm_HeadIconEntries + gm_HeadIconCount * 0x30, strrchr(path, '\\') + 1);
-		d = strrchr(gm_HeadIconEntries + gm_HeadIconCount * 0x30, '.');
-		if (d != 0) {
-			*d = 0;
+		extension = strrchr(gm_HeadIconEntries + gm_HeadIconCount * 0x30, '.');
+		if (extension != 0) {
+			*extension = 0;
 		}
 		gm_HeadIconCount++;
 	}
-	d2_ReleaseSurface(h);
+	d2_ReleaseSurface(surface);
 }
 #endif
 
@@ -960,30 +977,30 @@ void init_LoadCharacterNames(void)
 {
 	char path[260];
 	char line[260];
-	FILE* f;
+	FILE* file;
 
 	shp_KeyColor.g = 0xff;
 	shp_KeyColor.r = 0;
 	shp_KeyColor.b = 0;
 	gm_HeadIconCount = 0;
 	sprintf(path, str_sCharacter_Names_dat, d2_ResourceBaseDir);
-	f = fopen(path, str_rb);
-	if (f != 0) {
+	file = fopen(path, str_rb);
+	if (file != 0) {
 		do {
-			fread(line, 0x80, 1, f);
+			fread(line, 0x80, 1, file);
 			gm_HeadIconCount++;
-		} while (!feof(f));
-		fclose(f);
+		} while (!feof(file));
+		fclose(file);
 	}
 	gm_HeadIconEntries = m_alloc(gm_HeadIconCount * 48, str_tmp);
 	gm_HeadIconCount = 0;
-	f = fopen(path, str_rb);
-	if (f != 0) {
+	file = fopen(path, str_rb);
+	if (file != 0) {
 		do {
-			fread(line, 0x80, 1, f);
+			fread(line, 0x80, 1, file);
 			strcpy(gm_HeadIconEntries + gm_HeadIconCount++ * 48, line);
-		} while (!feof(f));
-		fclose(f);
+		} while (!feof(file));
+		fclose(file);
 	}
 }
 #endif
@@ -1018,39 +1035,40 @@ void gm_FreeBuffer773d44(void)
 /* ADDRESS: GOLDDE 0x004ec1b0 */
 void gm_CollectPopulationStats(void)
 {
-	char* p;
-	int i;
+	char* entity_record;
+	int slot_index;
 	int idx;
-	float* q;
+	float* max_health_cursor;
 #if defined(REBREW_GOLDDE)
 	const int entityTableEnd = 0x802140;
 #else
 	const int entityTableEnd = 0x85a0a0;
 #endif
 
-	p = gm_EntitySlotTable;
+	entity_record = gm_EntitySlotTable;
 	memset(gm_SimCityStatsRecord, 0, 0x68);
-	i = 0;
+	slot_index = 0;
 	do {
-		if (*(unsigned short*) p != 0xffff && *(unsigned char*) (p + 8) > 0 && *(unsigned char*) (p + 2) < 0xa) {
+		if (*(unsigned short*) entity_record != 0xffff && *(unsigned char*) (entity_record + 8) > 0 &&
+			*(unsigned char*) (entity_record + 2) < 0xa) {
 			*(int*) &gm_SimCityStatsRecord[0] += 1;
-			idx = (int) MAX(MIN(gm_GetEntityAge(i) * 0.1f, 7.0f), 0.0f);
+			idx = (int) MAX(MIN(gm_GetEntityAge(slot_index) * 0.1f, 7.0f), 0.0f);
 			((int*) 0x99f624)[idx] += 1;
-			if (gm_CheckEntityAgeLimit(i) != 0) {
+			if (gm_CheckEntityAgeLimit(slot_index) != 0) {
 				*(float*) 0x99f644 += 1.0f;
 			}
-			((float*) 0x99f648)[idx] += gm_GetEntityHealth(p);
-			((float*) 0x99f668)[idx] += gm_GetEntityMaxHealth(p);
+			((float*) 0x99f648)[idx] += gm_GetEntityHealth(entity_record);
+			((float*) 0x99f668)[idx] += gm_GetEntityMaxHealth(entity_record);
 		}
-		p += 0x21c;
-		i++;
-	} while ((int) p < entityTableEnd);
-	q = (float*) 0x99f668;
+		entity_record += 0x21c;
+		slot_index++;
+	} while ((int) entity_record < entityTableEnd);
+	max_health_cursor = (float*) 0x99f668;
 	do {
-		*(q - 8) = (*(q - 8) / *q) * flt_100_0;
-		*q = *q / (float) *(int*) ((char*) q - 0x44);
-		q++;
-	} while ((int) q < 0x99f688);
+		*(max_health_cursor - 8) = (*(max_health_cursor - 8) / *max_health_cursor) * flt_100_0;
+		*max_health_cursor = *max_health_cursor / (float) *(int*) ((char*) max_health_cursor - 0x44);
+		max_health_cursor++;
+	} while ((int) max_health_cursor < 0x99f688);
 	*(float*) 0x99f644 = (*(float*) 0x99f644 / (float) *(int*) &gm_SimCityStatsRecord[0]) * flt_100_0;
 }
 #endif
@@ -1149,28 +1167,28 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add
 /* ADDRESS: GOLD 0x004fe140 */
 /* ADDRESS: GOLDTL 0x00500bb0 */
 /* ADDRESS: GOLDDE 0x004ec320 */
-void gm_AddTime(Time* clock, int arg2, int arg3, int arg4)
+void gm_AddTime(Time* clock, int hours_to_add, int minutes_to_add, int seconds_to_add)
 {
-	unsigned short* p4 = &clock->hour;
-	int minutes;
+	unsigned short* hour_field = &clock->hour;
+	int hour_total;
 
-	clock->min += (arg4 + clock->sec) / 60;
-	clock->sec = (arg4 + clock->sec) % 60;
-	clock->hour += (unsigned short) ((arg3 + clock->min) / 60);
-	minutes = *p4;
-	clock->min = (arg3 + clock->min) % 60;
-	minutes += arg2;
+	clock->min += (seconds_to_add + clock->sec) / 60;
+	clock->sec = (seconds_to_add + clock->sec) % 60;
+	clock->hour += (unsigned short) ((minutes_to_add + clock->min) / 60);
+	hour_total = *hour_field;
+	clock->min = (minutes_to_add + clock->min) % 60;
+	hour_total += hours_to_add;
 
-	while (minutes >= 24) {
+	while (hour_total >= 24) {
 		clock->day++;
-		minutes -= 24;
+		hour_total -= 24;
 	}
-	while (minutes < 0) {
+	while (hour_total < 0) {
 		clock->day--;
-		minutes += 24;
+		hour_total += 24;
 	}
 
-	clock->hour = (unsigned short) minutes;
+	clock->hour = (unsigned short) hour_total;
 }
 #pragma optimize("", on)
 #endif
