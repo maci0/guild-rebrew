@@ -8,16 +8,18 @@ int sbs_CountSetEntries(int);
 /* ADDRESS: GOLDTL 0x00423960 */
 int sbs_CalcCompiledSize(void)
 {
-	int r = 0;
-	int a;
-	int b;
-	int c;
+	int compiled_size = 0;
+	int root_sample_count;
+	int set_count;
+	int set_sample_entry_count;
 
 	if ((int) sbs_BankManager != 0) {
-		a = sbs_CountRootSamples();
-		b = sbs_CountSets();
-		c = sbs_CountSetEntries(0);
-		r = (a + b) * 64 + (c + b + a + 0x1b) * 12 + ((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes;
+		root_sample_count = sbs_CountRootSamples();
+		set_count = sbs_CountSets();
+		set_sample_entry_count = sbs_CountSetEntries(0);
+		compiled_size = (root_sample_count + set_count) * 64 +
+						(set_sample_entry_count + set_count + root_sample_count + 0x1b) * 12 +
+						((SBS_SET_RECORD*) sbs_BankManager)->total_sample_file_bytes;
 	}
-	return r;
+	return compiled_size;
 }

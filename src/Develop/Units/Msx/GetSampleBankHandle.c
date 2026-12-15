@@ -3,7 +3,7 @@
 /* ADDRESS: GOLDDE 0x0040fe60 */
 /* ADDRESS: GOLD 0x00410150 */
 /* ADDRESS: GOLDTL 0x00411060 */
-int GetSampleBankHandle(int* a)
+int GetSampleBankHandle(int* bank_name_address)
 {
-	return sb_FindBankByName(*a);
+	return (int) sb_FindBankByName(*bank_name_address);
 }
