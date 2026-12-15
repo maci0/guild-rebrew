@@ -1080,95 +1080,95 @@ int ls_SaveTownData(void* file)
 {
 	extern unsigned char g_city_records[];
 	typedef struct {
-		short id; /* 0x00 */
+		short objekt_id; /* 0x00 */
 		short pad02;
-		int a04; /* 0x04 */
-		int a08; /* 0x08 */
-		int a0c; /* 0x0c */
+		int active; /* 0x04 */
+		int a08;    /* 0x08 */
+		int a0c;    /* 0x0c */
 		char pad10[0x10];
-		int a20; /* 0x20 */
-		int a24; /* 0x24 */
+		int basis;        /* 0x20 */
+		int price_factor; /* 0x24 */
 		char pad28[4];
-		int a2c;   /* 0x2c */
-		int a30;   /* 0x30 */
-		int a34;   /* 0x34 */
-		int a38;   /* 0x38 */
-		short a3c; /* 0x3c */
+		int remainder;         /* 0x2c */
+		int supply_stock;      /* 0x30 */
+		int production_supply; /* 0x34 */
+		int price;             /* 0x38 */
+		short target_id;       /* 0x3c */
 		char pad3e[0x42];
 	} TOWN_REC; /* 0x80 */
 
 	typedef struct {
-		int h[4];           /* 0x00 */
-		TOWN_REC rec[0x55]; /* 0x10 */
-	} TOWN;                 /* 0x2a90 */
+		int header_words[4]; /* 0x00 */
+		TOWN_REC rec[0x55];  /* 0x10 */
+	} TOWN;                  /* 0x2a90 */
 
 	typedef struct {
 		char name[0x20]; /* 0x000 */
 		char pad20[0x20];
-		char a40[8]; /* 0x040 */
-		char a48;    /* 0x048 */
+		char map_coordinates[8]; /* 0x040 */
+		char max_players;        /* 0x048 */
 		char pad49[3];
-		int a4c;   /* 0x04c */
-		int a50;   /* 0x050 */
-		short a54; /* 0x054 */
+		int history_start_year;     /* 0x04c */
+		int history_end_year;       /* 0x050 */
+		short currency_object_type; /* 0x054 */
 		short pad56;
-		char a58[8]; /* 0x058 */
-		char a60;    /* 0x060 */
-		char a61;    /* 0x061 */
+		char a58[8];      /* 0x058 */
+		char country_id;  /* 0x060 */
+		char language_id; /* 0x061 */
 		char pad62[2];
-		char a64[10][8]; /* 0x064 */
-		char ab4[10][8]; /* 0x0b4 */
-		char a104;       /* 0x104 */
-		char a105;       /* 0x105 */
+		char population_by_year[10][8]; /* 0x064 */
+		char splendor_by_year[10][8];   /* 0x0b4 */
+		char a104;                      /* 0x104 */
+		char a105;                      /* 0x105 */
 		char pad106[2];
-		int a108[4];    /* 0x108 */
-		int a118[4];    /* 0x118 */
-		int a128;       /* 0x128 */
-		char a12c[0xb]; /* 0x12c */
-		char a137;      /* 0x137 */
-		char a138[7];   /* 0x138 */
-		char a13f;      /* 0x13f */
-		char a140;      /* 0x140 */
-		char a141;      /* 0x141 */
-		char a142;      /* 0x142 */
+		int seasonal_rain_chance[4]; /* 0x108 */
+		int seasonal_snow_chance[4]; /* 0x118 */
+		int freeze_chance;           /* 0x128 */
+		char privileges[0xb];        /* 0x12c */
+		char a137;                   /* 0x137 */
+		char a138[7];                /* 0x138 */
+		char a13f;                   /* 0x13f */
+		char a140;                   /* 0x140 */
+		char a141;                   /* 0x141 */
+		char a142;                   /* 0x142 */
 		char pad143;
-		char a144[8][0x12]; /* 0x144 */
-		int a1d4;           /* 0x1d4 */
-		int a1d8;           /* 0x1d8 */
-		char a1dc[0xd0];    /* 0x1dc */
+		char outlying_area_records[8][0x12]; /* 0x144 */
+		int a1d4;                            /* 0x1d4 */
+		int a1d8;                            /* 0x1d8 */
+		char law_settings[0xd0];             /* 0x1dc */
 		char pad2ac[0x40];
-		char a2ec[8]; /* 0x2ec */
-	} City;           /* 0x2f4 */
-	int count;
-	int j;
+		char map_offset[8]; /* 0x2ec */
+	} City;                 /* 0x2f4 */
+	int record_count_or_table_index;
+	int entry_index;
 	TOWN* town;
 	TOWN_REC* rec;
 	City* city;
 
-	count = 0x55;
-	if (vfs_fwrite(&count, 4, 1, file) <= 0) {
+	record_count_or_table_index = 0x55;
+	if (vfs_fwrite(&record_count_or_table_index, 4, 1, file) <= 0) {
 		return 0;
 	}
-	for (count = 0; count < 5; count++) {
-		town = &((TOWN*) gm_SeasonalMarketTables)[count];
-		if (vfs_fwrite(&town->h[0], 4, 1, file) <= 0) {
+	for (record_count_or_table_index = 0; record_count_or_table_index < 5; record_count_or_table_index++) {
+		town = &((TOWN*) gm_SeasonalMarketTables)[record_count_or_table_index];
+		if (vfs_fwrite(&town->header_words[0], 4, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&town->h[1], 4, 1, file) <= 0) {
+		if (vfs_fwrite(&town->header_words[1], 4, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&town->h[2], 4, 1, file) <= 0) {
+		if (vfs_fwrite(&town->header_words[2], 4, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&town->h[3], 4, 1, file) <= 0) {
+		if (vfs_fwrite(&town->header_words[3], 4, 1, file) <= 0) {
 			return 0;
 		}
-		for (j = 0; j < 0x55; j++) {
-			rec = &town->rec[j];
-			if (vfs_fwrite(&rec->id, 2, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 0x55; entry_index++) {
+			rec = &town->rec[entry_index];
+			if (vfs_fwrite(&rec->objekt_id, 2, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a04, 4, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->active, 4, 1, file) <= 0) {
 				return 0;
 			}
 			if (vfs_fwrite(&rec->a08, 4, 1, file) <= 0) {
@@ -1177,65 +1177,65 @@ int ls_SaveTownData(void* file)
 			if (vfs_fwrite(&rec->a0c, 4, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a20, 4, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->basis, 4, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a24, 4, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->price_factor, 4, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a30, 4, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->supply_stock, 4, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a34, 4, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->production_supply, 4, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a38, 4, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->price, 4, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a3c, 2, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->target_id, 2, 1, file) <= 0) {
 				return 0;
 			}
-			if (vfs_fwrite(&rec->a2c, 4, 1, file) <= 0) {
+			if (vfs_fwrite(&rec->remainder, 4, 1, file) <= 0) {
 				return 0;
 			}
 		}
 	}
-	for (count = 0; count < 4; count++) {
-		city = &((City*) g_city_records)[count];
+	for (record_count_or_table_index = 0; record_count_or_table_index < 4; record_count_or_table_index++) {
+		city = &((City*) g_city_records)[record_count_or_table_index];
 		if (vfs_fwrite(city->name, 0x20, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(city->a40, 8, 1, file) <= 0) {
+		if (vfs_fwrite(city->map_coordinates, 8, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&city->a48, 1, 1, file) <= 0) {
+		if (vfs_fwrite(&city->max_players, 1, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&city->a4c, 4, 1, file) <= 0) {
+		if (vfs_fwrite(&city->history_start_year, 4, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&city->a50, 4, 1, file) <= 0) {
+		if (vfs_fwrite(&city->history_end_year, 4, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&city->a54, 2, 1, file) <= 0) {
+		if (vfs_fwrite(&city->currency_object_type, 2, 1, file) <= 0) {
 			return 0;
 		}
 		if (vfs_fwrite(city->a58, 8, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&city->a60, 1, 1, file) <= 0) {
+		if (vfs_fwrite(&city->country_id, 1, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&city->a61, 1, 1, file) <= 0) {
+		if (vfs_fwrite(&city->language_id, 1, 1, file) <= 0) {
 			return 0;
 		}
-		for (j = 0; j < 10; j++) {
-			if (vfs_fwrite(city->a64[j], 8, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 10; entry_index++) {
+			if (vfs_fwrite(city->population_by_year[entry_index], 8, 1, file) <= 0) {
 				return 0;
 			}
 		}
-		for (j = 0; j < 10; j++) {
-			if (vfs_fwrite(city->ab4[j], 8, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 10; entry_index++) {
+			if (vfs_fwrite(city->splendor_by_year[entry_index], 8, 1, file) <= 0) {
 				return 0;
 			}
 		}
@@ -1245,29 +1245,29 @@ int ls_SaveTownData(void* file)
 		if (vfs_fwrite(&city->a105, 1, 1, file) <= 0) {
 			return 0;
 		}
-		for (j = 0; j < 4; j++) {
-			if (vfs_fwrite(&city->a108[j], 4, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 4; entry_index++) {
+			if (vfs_fwrite(&city->seasonal_rain_chance[entry_index], 4, 1, file) <= 0) {
 				return 0;
 			}
 		}
-		for (j = 0; j < 4; j++) {
-			if (vfs_fwrite(&city->a118[j], 4, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 4; entry_index++) {
+			if (vfs_fwrite(&city->seasonal_snow_chance[entry_index], 4, 1, file) <= 0) {
 				return 0;
 			}
 		}
-		if (vfs_fwrite(&city->a128, 4, 1, file) <= 0) {
+		if (vfs_fwrite(&city->freeze_chance, 4, 1, file) <= 0) {
 			return 0;
 		}
-		for (j = 0; j < 0xb; j++) {
-			if (vfs_fwrite(&city->a12c[j], 1, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 0xb; entry_index++) {
+			if (vfs_fwrite(&city->privileges[entry_index], 1, 1, file) <= 0) {
 				return 0;
 			}
 		}
 		if (vfs_fwrite(&city->a137, 1, 1, file) <= 0) {
 			return 0;
 		}
-		for (j = 0; j < 7; j++) {
-			if (vfs_fwrite(&city->a138[j], 1, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 7; entry_index++) {
+			if (vfs_fwrite(&city->a138[entry_index], 1, 1, file) <= 0) {
 				return 0;
 			}
 		}
@@ -1283,8 +1283,8 @@ int ls_SaveTownData(void* file)
 		if (vfs_fwrite(&city->a142, 1, 1, file) <= 0) {
 			return 0;
 		}
-		for (j = 0; j < 8; j++) {
-			if (vfs_fwrite(city->a144[j], 0x12, 1, file) <= 0) {
+		for (entry_index = 0; entry_index < 8; entry_index++) {
+			if (vfs_fwrite(city->outlying_area_records[entry_index], 0x12, 1, file) <= 0) {
 				return 0;
 			}
 		}
@@ -1294,10 +1294,10 @@ int ls_SaveTownData(void* file)
 		if (vfs_fwrite(&city->a1d8, 4, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(city->a1dc, 0xd0, 1, file) <= 0) {
+		if (vfs_fwrite(city->law_settings, 0xd0, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(city->a2ec, 8, 1, file) <= 0) {
+		if (vfs_fwrite(city->map_offset, 8, 1, file) <= 0) {
 			return 0;
 		}
 	}

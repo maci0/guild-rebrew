@@ -4,36 +4,40 @@
 /* ADDRESS: GOLD 0x004c3850 */
 /* ADDRESS: GOLDTL 0x004c41c0 */
 /* ADDRESS: GOLDDE 0x004b1bd0 */
-int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
+int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* command)
 {
-	CLIENT_QUEUED_PACKET* p;
-	CLIENT_QUEUED_PACKET* q;
-	int len;
-	int off;
+	CLIENT_QUEUED_PACKET* candidate_fragment;
+	CLIENT_QUEUED_PACKET* previous_fragment;
+	int payload_length;
+	int payload_offset;
 
-	if (n->type == 7 || n->next_fragment_tick == 0) {
+	if (command->type == 7 || command->next_fragment_tick == 0) {
 		return 1;
 	}
-	for (p = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); p != 0; p = p->next) {
-		if (p->sender_connection_slot == n->sender_connection_slot && p->command_tick == n->next_fragment_tick) {
+	for (candidate_fragment = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); candidate_fragment != 0;
+		 candidate_fragment = candidate_fragment->next) {
+		if (candidate_fragment->sender_connection_slot == command->sender_connection_slot &&
+			candidate_fragment->command_tick == command->next_fragment_tick) {
 			break;
 		}
 	}
-	if (p == 0) {
+	if (candidate_fragment == 0) {
 		return 0;
 	}
-	len = *(unsigned short*) p->data;
-	q = p;
-	for (off = 0x7e; off < len; off += 0x80) {
-		for (p = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); p != 0; p = p->next) {
-			if (p->sender_connection_slot == q->sender_connection_slot && p->command_tick == q->next_fragment_tick) {
+	payload_length = *(unsigned short*) candidate_fragment->data;
+	previous_fragment = candidate_fragment;
+	for (payload_offset = 0x7e; payload_offset < payload_length; payload_offset += 0x80) {
+		for (candidate_fragment = ((CLIENT_QUEUED_PACKET*) cm_CommandQueueHead); candidate_fragment != 0;
+			 candidate_fragment = candidate_fragment->next) {
+			if (candidate_fragment->sender_connection_slot == previous_fragment->sender_connection_slot &&
+				candidate_fragment->command_tick == previous_fragment->next_fragment_tick) {
 				break;
 			}
 		}
-		if (p == 0) {
+		if (candidate_fragment == 0) {
 			return 0;
 		}
-		q = p;
+		previous_fragment = candidate_fragment;
 	}
 	return 1;
 }
