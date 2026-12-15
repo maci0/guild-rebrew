@@ -44,8 +44,6 @@ char* gm_AllocGebaeude(uchar, unsigned short);
 short* gm_ResolveParentEntity(short*);
 void* gm_AddObjekt(int, unsigned int, int);
 
-char* strncpy(char*, const char*, unsigned int);
-
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
@@ -101,8 +99,6 @@ int amt_ValidateCommand(char*);
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
 
-int printf(const char*, ...);
-
 int gm_ChangePlayerIdentityImpl(int, int);
 
 #ifdef __clang__
@@ -119,9 +115,7 @@ int gm_ChangePlayerIdentityImpl(int, int);
 int compute_size(char*, int);
 int gm_RemoveObjectWrapper(int, uint);
 char* gm_AllocRaum(char*, int);
-int sprintf(char*, const char*, ...);
 
-void* memcpy(void*, const void*, unsigned int);
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
