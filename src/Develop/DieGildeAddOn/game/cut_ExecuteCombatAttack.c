@@ -50,35 +50,35 @@ int gm_HasActiveSpecialObject(int, int);
 unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetEnt)
 {
 	Ev_4d89c0 ev;
-	unsigned int v7;
+	unsigned int scene_supermap;
 	unsigned short roll;
 	WEAPON_SPEC* p;
-	int v8;
-	int v9;
+	int weapon_id_hit_chance_or_slot;
+	int target_or_actor_building;
 	int w;
 	int hit;
 	int i;
-	char v2;
+	char actor_order_kind;
 	int* list;
 	char* slot;
 	unsigned char count;
 	int found;
 
 	w = actorArg;
-	v9 = targetEnt;
-	v7 = *(unsigned int*) (d3_ActiveScene + 0xb0);
+	target_or_actor_building = targetEnt;
+	scene_supermap = *(unsigned int*) (d3_ActiveScene + 0xb0);
 	memset(&ev, 0, sizeof(ev));
 	ev.ent = *(unsigned int*) (w + 4);
 	ev.kind = 2;
-	ev.target = *(unsigned int*) (v9 + 4);
-	v2 = *(char*) (actorArg + 0x1c4);
-	if (v2 == 1) {
+	ev.target = *(unsigned int*) (target_or_actor_building + 4);
+	actor_order_kind = *(char*) (actorArg + 0x1c4);
+	if (actor_order_kind == 1) { /* NOLINT(bugprone-branch-clone): preserve the native order-kind tests. */
 		ev.busy = 1;
 	}
-	else if (v2 == 2) {
+	else if (actor_order_kind == 2) {
 		ev.busy = 1;
 	}
-	else if (v2 == 3) {
+	else if (actor_order_kind == 3) {
 		ev.busy = 1;
 	}
 	p = gm_GetEquippedCombatGear(actorArg);
@@ -87,12 +87,15 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 			goto fail;
 		}
 	}
-	v8 = p->f_0;
-	if (v8 != 0x154 && v8 != 0x156 && v8 != 0x158 && v8 != 0x16e && v8 != 0x172 && v8 != 0 && v8 != 0x176) {
+	weapon_id_hit_chance_or_slot = p->f_0;
+	if (weapon_id_hit_chance_or_slot != 0x154 && weapon_id_hit_chance_or_slot != 0x156 &&
+		weapon_id_hit_chance_or_slot != 0x158 && weapon_id_hit_chance_or_slot != 0x16e &&
+		weapon_id_hit_chance_or_slot != 0x172 && weapon_id_hit_chance_or_slot != 0 &&
+		weapon_id_hit_chance_or_slot != 0x176) {
 		goto melee;
 	}
-	v9 = *(int*) (targetEnt + 0x184);
-	if (!(p->f_c < gm_CalcEntityFlatDistance(actorArg, *(unsigned int*) (v9 + 0x34)))) {
+	target_or_actor_building = *(int*) (targetEnt + 0x184);
+	if (!(p->f_c < gm_CalcEntityFlatDistance(actorArg, *(unsigned int*) (target_or_actor_building + 0x34)))) {
 		goto melee;
 	}
 	if (*(int*) (*(int*) (actorArg + 0x184) + 0x128) != 0) {
@@ -101,7 +104,13 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	if (ev.busy) {
 		goto fail;
 	}
-	if (d3sm_3D2SuperMap(v7, *(int*) (v9 + 0x34) + 0x4c, (int*) &actorArg, (int*) &targetEnt, &ctx) == 0) {
+	if (d3sm_3D2SuperMap(
+			scene_supermap,
+			*(int*) (target_or_actor_building + 0x34) + 0x4c,
+			(int*) &actorArg,
+			(int*) &targetEnt,
+			&ctx
+		) == 0) {
 		goto fail;
 	}
 	if (gm_FindNearestWalkableTile(actorArg, targetEnt, (int*) &actorArg, (int*) &targetEnt) != 0) {
@@ -113,9 +122,9 @@ melee:
 		goto fail;
 	}
 	roll = gm_RandomMod(0xff);
-	v9 = *(int*) (w + 0x16c);
-	v8 = (*((unsigned char*) p + 4) * (*(unsigned char*) (w + 0x83) * 0.01));
-	if (roll > 0xff - v8) {
+	target_or_actor_building = *(int*) (w + 0x16c);
+	weapon_id_hit_chance_or_slot = (*((unsigned char*) p + 4) * (*(unsigned char*) (w + 0x83) * 0.01));
+	if (roll > 0xff - weapon_id_hit_chance_or_slot) {
 		hit = 1;
 		ev.amount =
 			((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5)) +
@@ -126,7 +135,7 @@ melee:
 		hit = 0;
 		ev.amount = 0;
 	}
-	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9)) {
+	if (target_or_actor_building != 0 && gm_HasActiveSpecialObject(target_or_actor_building, 0x2b9)) {
 		ev.amount = (ev.amount * flt_1_25);
 	}
 	ev.done = 1;
@@ -142,13 +151,15 @@ melee:
 			}
 			i++;
 		}
-		v8 = gm_FindOrCreateEntitySlot(found, targetEnt);
-		if (*(int*) (v8 + 8) == -1 || cm_GetCommandStatus(*(int*) (v8 + 8))) {
-			*(unsigned int*) (v8 + 8) = 0xffffffff;
-			if (*(int*) (v8 + 4) == 0) {
+		weapon_id_hit_chance_or_slot = gm_FindOrCreateEntitySlot(found, targetEnt);
+		if (*(int*) (weapon_id_hit_chance_or_slot + 8) == -1 ||
+			cm_GetCommandStatus(*(int*) (weapon_id_hit_chance_or_slot + 8))) {
+			*(unsigned int*) (weapon_id_hit_chance_or_slot + 8) = 0xffffffff;
+			if (*(int*) (weapon_id_hit_chance_or_slot + 4) == 0) {
 				w = gm_FindEntityActiveItem(targetEnt);
 				if (w != 0 && *(int*) (w + 0x20) > 0) {
-					*(unsigned int*) (v8 + 8) = cut_AssignTargetOrder(found, targetEnt, actorArg, 0, 0);
+					*(unsigned int*) (weapon_id_hit_chance_or_slot + 8) =
+						cut_AssignTargetOrder(found, targetEnt, actorArg, 0, 0);
 				}
 			}
 		}

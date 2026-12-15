@@ -1,23 +1,24 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
+
+#include <string.h>
 
 /* Message object handed to cm_SendCopyEntityData. Field offsets and the 0xf8 extent
  * come from the reference stores and its `rep stosd` clear. */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct ACCIDENT_DEATH_MSG {
-	int f0;                     /* 0x00 */
-	unsigned char f4;           /* 0x04, 0x71 */
+	int f0;           /* 0x00 */
+	unsigned char f4; /* 0x04, 0x71 */
 	char pad5[3];
-	int f8;                     /* 0x08 */
-	int fc;                     /* 0x0c, -1 */
+	int f8; /* 0x08 */
+	int fc; /* 0x0c, -1 */
 	char pad10[0x18];
-	int f28;                    /* 0x28 */
-	int f2c;                    /* 0x2c */
-	int f30;                    /* 0x30 */
-	unsigned short f34;         /* 0x34 */
-	unsigned char f36;          /* 0x36, 2 */
+	int f28;            /* 0x28 */
+	int f2c;            /* 0x2c */
+	int f30;            /* 0x30 */
+	unsigned short f34; /* 0x34 */
+	unsigned char f36;  /* 0x36, 2 */
 	char pad37[0x21];
-	int f58;                    /* 0x58 */
+	int f58; /* 0x58 */
 	char pad5c[0x9c];
 } ACCIDENT_DEATH_MSG;
 
@@ -40,17 +41,15 @@ void cm_RequestChangeBits(int a, int b, int c, int d, int e);
 int ch_StartMovement(int a, int b, int c, int d, int e, char* text);
 float gm_GetEntityMaxHealth(unsigned short* e);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
-int he_MessageBoxQuickjump(int a, int b, char* text, int c, int d,
-                                   int e, int f, int g, void* h);
+int he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g, void* h);
 
 /* ADDRESS: GOLDTL 0x00549580 */
 /* ADDRESS: GOLDDE 0x0052fac0 */
-void he_HandleAccidentOutcome(int action, char* subject, char* owner,
-                                      char* home, float health, int silent)
+void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home, float health, int silent)
 {
 	char* p;
-	int v9;
-	int v8;
+	int home_building_id;
+	int home_object_id;
 	ACCIDENT_DEATH_MSG msg;
 	char buf[0x800];
 	int t;
@@ -70,7 +69,8 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner,
 		msg.f4 = 0x71;
 		if (action) {
 			msg.f8 = gm_EntityIdField[((HE_ACTION_RECORD*) action)->house * 0x87];
-		} else {
+		}
+		else {
 			msg.f8 = *(int*) (owner + 4);
 		}
 		msg.f28 = gm_GameTime;
@@ -89,17 +89,37 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner,
 		}
 		if (p[2] == 0x14) {
 			io_FormatTextBuffer(buf, 0x414a, *(unsigned short*) p, home);
-			he_MessageBoxQuickjump(*(int*) (owner + 4), *(int*) (home + 1), buf, 0, 0x60a,
-				*(int*) (home + 1), -1, 0, s_6a597c);
-		} else {
+			he_MessageBoxQuickjump(
+				*(int*) (owner + 4),
+				*(int*) (home + 1),
+				buf,
+				0,
+				0x60a,
+				*(int*) (home + 1),
+				-1,
+				0,
+				s_6a597c
+			);
+		}
+		else {
 			io_FormatTextBuffer(buf, 0x1bb0, *(unsigned short*) p, home);
-			he_MessageBoxQuickjump(*(int*) (owner + 4), *(int*) (home + 1), buf, 0, 0x60a,
-				*(int*) (home + 1), -1, 0, s_6a5968);
+			he_MessageBoxQuickjump(
+				*(int*) (owner + 4),
+				*(int*) (home + 1),
+				buf,
+				0,
+				0x60a,
+				*(int*) (home + 1),
+				-1,
+				0,
+				s_6a5968
+			);
 		}
 		return;
 	}
 	f = gm_GetEntityMaxHealth((unsigned short*) p) * 0.5f;
-	if (health < f && he_GetEntityHomeTarget((unsigned short*) p, &v9, &v8, 0) != 0 && *(int*) (p + 0x184) != 0) {
+	if (health < f && he_GetEntityHomeTarget(p, &home_building_id, &home_object_id, 0) != 0 &&
+		*(int*) (p + 0x184) != 0) {
 		{
 			{
 				he_AssignActionSlot(0, 0, *(unsigned short*) p, 0);
@@ -108,19 +128,27 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner,
 					evt_RequestScriptExit(evt_FindScriptById(t));
 				}
 				cm_RequestChangeBits(*(int*) (p + 4), 0x1c8, 4, 0x800, 0);
-				if (v8 == -1) {
-					ch_StartMovement(*(int*) (p + 4), v9, v8, 0, 1,
-									  s_6a5960);
-				} else {
-					ch_StartMovement(*(int*) (p + 4), v9, v8, 0, 0,
-									  s_6a5960);
+				if (home_object_id == -1) {
+					ch_StartMovement(*(int*) (p + 4), home_building_id, home_object_id, 0, 1, s_6a5960);
+				}
+				else {
+					ch_StartMovement(*(int*) (p + 4), home_building_id, home_object_id, 0, 0, s_6a5960);
 				}
 				if (owner[2] != 6 && owner[2] != 7) {
 					return;
 				}
 				io_FormatTextBuffer(buf, 0x1baf, *(unsigned short*) p, home);
-				he_MessageBoxQuickjump(*(int*) (owner + 4), *(int*) (home + 1), buf, 0, 0x60a,
-					*(int*) (home + 1), -1, 0, s_6a594c);
+				he_MessageBoxQuickjump(
+					*(int*) (owner + 4),
+					*(int*) (home + 1),
+					buf,
+					0,
+					0x60a,
+					*(int*) (home + 1),
+					-1,
+					0,
+					s_6a594c
+				);
 				return;
 			}
 		}
@@ -130,11 +158,30 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner,
 	}
 	if (p[2] == 0x14) {
 		io_FormatTextBuffer(buf, 0x4149, *(unsigned short*) p, home);
-		he_MessageBoxQuickjump(*(int*) (owner + 4), *(int*) (home + 1), buf, 0, 0x60a,
-			*(int*) (home + 1), -1, 0, s_6a5930);
-	} else {
+		he_MessageBoxQuickjump(
+			*(int*) (owner + 4),
+			*(int*) (home + 1),
+			buf,
+			0,
+			0x60a,
+			*(int*) (home + 1),
+			-1,
+			0,
+			s_6a5930
+		);
+	}
+	else {
 		io_FormatTextBuffer(buf, 0x1bae, *(unsigned short*) p, home);
-		he_MessageBoxQuickjump(*(int*) (owner + 4), *(int*) (home + 1), buf, 0, 0x60a,
-			*(int*) (home + 1), -1, 0, s_6a594c);
+		he_MessageBoxQuickjump(
+			*(int*) (owner + 4),
+			*(int*) (home + 1),
+			buf,
+			0,
+			0x60a,
+			*(int*) (home + 1),
+			-1,
+			0,
+			s_6a594c
+		);
 	}
 }
