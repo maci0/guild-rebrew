@@ -40964,3 +40964,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name texture animation fields in the Gold resource record and TL initializer from frame loading and release. Rebind the Gold layout at the same offsets. Three Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name texture style values, control nibbles and the shared alias index and coordinate mask from reuse and initialization. Rebrew measurements match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Name texture alias and mip-skip flags from alias lookup and the full-resolution load path. Both Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.

@@ -20,7 +20,7 @@ typedef struct D3_TEXTURE_REUSE_RECORD {
 	unsigned char dxt : 1;
 	unsigned char b3 : 1;
 	unsigned char b4 : 1;
-	unsigned char b5 : 1;
+	unsigned char disable_mip_skip : 1;
 	unsigned char b67 : 2;
 	unsigned char field55 : 5; /* 0x55 */
 	unsigned char x55 : 3;
@@ -43,7 +43,7 @@ typedef struct D3_TEXTURE_STYLE {
 	unsigned char alpha;
 	unsigned char color_byte;
 	unsigned char c0 : 1;
-	unsigned char c1 : 1;
+	unsigned char force_full_resolution : 1;
 	unsigned char c2 : 6;
 	unsigned char d;
 } D3_TEXTURE_STYLE;
@@ -152,7 +152,7 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		t->b3 = flag_bit_1;
 		t->is_alias = 1;
 		t->dxt = existing_texture->dxt;
-		t->b5 = existing_texture->b5;
+		t->disable_mip_skip = existing_texture->disable_mip_skip;
 		t->format = existing_texture->format;
 		*(unsigned int*) &t->animation_frame_count = 0;
 		t->field5e = flag_bits_2_to_5;
@@ -209,11 +209,11 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		t->is_alias = 0;
 		t->dxt = (strstr(upper_name, "_NM") != 0);
 		t->format = (t->dxt * 0x02000000) | 0x31545844;
-		if (((D3_TEXTURE_STYLE*) &t->style_key)->c1) {
-			t->b5 = 1;
+		if (((D3_TEXTURE_STYLE*) &t->style_key)->force_full_resolution) {
+			t->disable_mip_skip = 1;
 		}
 		else {
-			t->b5 = (strstr(upper_name, "_NS") != 0);
+			t->disable_mip_skip = (strstr(upper_name, "_NS") != 0);
 		}
 		*(unsigned int*) &t->animation_frame_count = 0;
 		t->field5e = flag_bits_2_to_5;

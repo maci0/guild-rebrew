@@ -1,5 +1,10 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+enum {
+	D3_TEXTURE_IS_ALIAS = 2,
+	D3_TEXTURE_DISABLE_MIP_SKIP = 0x20
+};
+
 /* SIZE 0x70 */
 typedef struct D3_TEXTURE_LOAD_RECORD {
 	char name[0x40];
@@ -36,7 +41,7 @@ void d3_LoadTextureSurfaceTl(D3_TEXTURE_LOAD_RECORD* texture)
 	unsigned char saved_mip_skip;
 
 	if (texture != 0 && texture->reference_count > 0) {
-		if (texture->texture_flags & 2) {
+		if (texture->texture_flags & D3_TEXTURE_IS_ALIAS) {
 			texture = (D3_TEXTURE_LOAD_RECORD*) d3_TextureBank + texture->alias_texture_index;
 		}
 		saved_mip_skip = d3_TextureMipSkip;
@@ -44,7 +49,7 @@ void d3_LoadTextureSurfaceTl(D3_TEXTURE_LOAD_RECORD* texture)
 			resolved_path = d3_ResolveTexturePath(texture->name);
 			if (resolved_path != 0) {
 				int mip_levels = d3_DefaultMipLevels;
-				d3_TextureMipSkip = (texture->texture_flags & 0x20) ? 0 : saved_mip_skip;
+				d3_TextureMipSkip = (texture->texture_flags & D3_TEXTURE_DISABLE_MIP_SKIP) ? 0 : saved_mip_skip;
 				d3_LoadTextureFromFile(
 					(char*) resolved_path,
 					texture->format,
