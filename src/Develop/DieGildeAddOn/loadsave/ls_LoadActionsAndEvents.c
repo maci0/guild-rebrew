@@ -7,6 +7,7 @@ extern char str_f3_alwin_t_d[13];
 extern int he_ActionSlots;
 extern int he_EventDeals;
 
+/* ADDRESS: GOLD 0x0051fbc0 */
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLDDE 0x0050de20 */
 int ls_LoadActionsAndEvents(void* S)

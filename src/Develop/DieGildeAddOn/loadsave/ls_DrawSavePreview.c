@@ -3,6 +3,7 @@
 int d2_LockSurface(char*);
 void d2_UnlockSurface(char*);
 
+/* ADDRESS: GOLDTL 0x005e3e60 */
 void ls_DrawSavePreview(int x0, int y0, char* surf)
 {
 	int n;

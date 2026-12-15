@@ -2,6 +2,7 @@
 __declspec(dllimport) unsigned int __stdcall timeKillEvent(unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeEndPeriod(unsigned int);
 
+/* ADDRESS: GOLDTL 0x0042de60 */
 /* ADDRESS: GOLDDE 0x00427c30 */
 void tb_ShutdownTimer(void)
 {

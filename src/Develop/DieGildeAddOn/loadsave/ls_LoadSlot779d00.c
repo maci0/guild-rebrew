@@ -11,6 +11,8 @@ extern Slot_779d00 main_CameraBookmarks[];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
+/* ADDRESS: GOLD 0x00589e00 */
+/* ADDRESS: GOLDTL 0x00592370 */
 /* ADDRESS: GOLDDE 0x00578020 */
 int ls_LoadSlot779d00(void* saveStream)
 {

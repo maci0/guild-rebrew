@@ -8,6 +8,7 @@ void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
 void m_FreeTracked(void*);
 #include "Develop/Units/vfs/vfs.h"
 
+/* ADDRESS: GOLDTL 0x005e3ed0 */
 void ls_WriteSavePreviewPixels(int previewMode, char* name)
 {
 	void* previewStream;

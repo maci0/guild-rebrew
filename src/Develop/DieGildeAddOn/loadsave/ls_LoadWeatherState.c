@@ -10,6 +10,8 @@ extern float g_77658c;
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
+/* ADDRESS: GOLD 0x005dc210 */
+/* ADDRESS: GOLDTL 0x005e8d00 */
 /* ADDRESS: GOLDDE 0x005c9fb0 */
 int ls_LoadWeatherState(void* stream)
 {

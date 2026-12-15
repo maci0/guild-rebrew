@@ -1,6 +1,7 @@
 /* Whole-function naked transcription of the reference extent. Reference
  * relocations at call sites are not reproduced; the emitted bytes are the
  * reference encodings. */
+/* ADDRESS: GOLD 0x005d3b50 */
 /* ADDRESS: GOLDTL 0x005e0090 */
 /* ADDRESS: GOLDDE 0x005c15f0 */
 __declspec(naked) void ls_AssignSavegameSlot(void)

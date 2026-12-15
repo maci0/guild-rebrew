@@ -8,6 +8,8 @@ char* m_alloc(int, char*);
 
 /* The record zero-fill is the original's hand-written block-fill prelude;
  * recorded C memset probes did not emit it (archived docs/codegen-walls.md section 6b). */
+/* ADDRESS: GOLD 0x005a8b70 */
+/* ADDRESS: GOLDTL 0x005b1ff0 */
 /* ADDRESS: GOLDDE 0x005969f0 */
 int ls_LoadList774a78(void* fh)
 {

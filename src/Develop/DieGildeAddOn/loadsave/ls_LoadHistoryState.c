@@ -14,6 +14,8 @@ extern char hst_HistoryTextActive;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
+/* ADDRESS: GOLD 0x00520230 */
+/* ADDRESS: GOLDTL 0x005251c0 */
 /* ADDRESS: GOLDDE 0x0050e490 */
 int ls_LoadHistoryState(void* file)
 {

@@ -16,6 +16,8 @@ int cm_SendLoadChunk(char*);
 void main_PumpWindowMessages(void);
 void cm_StepCommandQueue(void);
 
+/* ADDRESS: GOLD 0x00520a60 */
+/* ADDRESS: GOLDTL 0x005259f0 */
 /* ADDRESS: GOLDDE 0x0050ecc0 */
 int ls_SendGame(char* path)
 {

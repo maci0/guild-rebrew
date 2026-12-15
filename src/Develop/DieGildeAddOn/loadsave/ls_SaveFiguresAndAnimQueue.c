@@ -20,8 +20,8 @@ unsigned int vfs_fwrite(void* buf, int size, int count, unsigned int handle);
 #else
 #define ADDR_7F4E24 0x7f4e24
 #endif
-/* ADDRESS: GOLDTL 0x0051ffc0 */
 /* ADDRESS: GOLD 0x0051b020 */
+/* ADDRESS: GOLDTL 0x0051ffc0 */
 /* ADDRESS: GOLDDE 0x00509290 */
 int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 {

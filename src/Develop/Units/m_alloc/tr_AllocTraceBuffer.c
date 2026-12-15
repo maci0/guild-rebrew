@@ -9,9 +9,9 @@ extern char* err_TraceGuardTailStr;
 
 char* strncpy(char* dst, const char* src, unsigned int n);
 
+/* ADDRESS: GOLD 0x0042ea90 */
 /* ADDRESS: GOLDTL 0x0042dfb0 */
 /* ADDRESS: GOLDDE 0x00427d80 */
-/* ADDRESS: GOLD 0x0042ea90 */
 int tr_AllocTraceBuffer(unsigned short count)
 {
 	char tmpl[0x84];

@@ -43,9 +43,9 @@ extern int lb_NetSessionDifficulty;
 extern int lb_NetSessionMapOrSpeed;
 extern int lb_NetSessionStartYear;
 
+/* ADDRESS: GOLD 0x00532ae0 */
 /* ADDRESS: GOLDTL 0x00539600 */
 /* ADDRESS: GOLDDE 0x00520e00 */
-/* ADDRESS: GOLD 0x00532ae0 */
 int ls_LoadNetworkSaveHeader(void)
 {
 	char saveHeader[0xfc];

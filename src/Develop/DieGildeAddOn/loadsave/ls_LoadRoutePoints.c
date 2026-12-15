@@ -31,6 +31,7 @@ char* rt_AllocRoutePoint(int head);
 #endif
 
 /* Reads a table of 0x40-byte records and appends each record to its owner list. */
+/* ADDRESS: GOLD 0x004c0040 */
 /* ADDRESS: GOLDTL 0x004c0840 */
 /* ADDRESS: GOLDDE 0x004ae3c0 */
 int ls_LoadRoutePoints(int streamHandle)

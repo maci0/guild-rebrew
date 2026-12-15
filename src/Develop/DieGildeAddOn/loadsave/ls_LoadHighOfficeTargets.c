@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
+/* ADDRESS: GOLD 0x004ada80 */
+/* ADDRESS: GOLDTL 0x004adba0 */
 /* ADDRESS: GOLDDE 0x0049bee0 */
 int ls_LoadHighOfficeTargets(void* saveStream)
 {

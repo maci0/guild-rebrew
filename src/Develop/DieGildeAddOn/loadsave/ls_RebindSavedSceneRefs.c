@@ -18,6 +18,7 @@ int gm_FindRecordById(int);
 int gm_SearchTable67(int);
 int cut_FindCutsceneById(int);
 
+/* ADDRESS: GOLDTL 0x0051ea70 */
 /* ADDRESS: GOLDDE 0x00507d40 */
 void ls_RebindSavedSceneRefs(void)
 {

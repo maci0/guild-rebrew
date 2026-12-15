@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
+/* ADDRESS: GOLD 0x0051f680 */
+/* ADDRESS: GOLDTL 0x00524610 */
 /* ADDRESS: GOLDDE 0x0050d8e0 */
 int ls_LoadGameMatrices(void* stream)
 {

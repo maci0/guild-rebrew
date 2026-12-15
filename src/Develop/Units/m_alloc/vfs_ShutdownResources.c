@@ -56,9 +56,9 @@ extern void* g_6ed994;
 extern void* g_6ed998;
 #endif
 
+/* ADDRESS: GOLD 0x00468790 */
 /* ADDRESS: GOLDTL 0x00465850 */
 /* ADDRESS: GOLDDE 0x00459480 */
-/* ADDRESS: GOLD 0x00468790 */
 int vfs_EvictOldestCacheEntry(void)
 {
 	int i;
@@ -124,9 +124,9 @@ int vfs_EvictOldestCacheEntry(void)
 
 /* Shuts the resource system down: drops the animation tracks, every entry of
  * the file table, the open archive handles and the tracked allocations. */
+/* ADDRESS: GOLD 0x00468a80 */
 /* ADDRESS: GOLDTL 0x00465c60 */
 /* ADDRESS: GOLDDE 0x00459890 */
-/* ADDRESS: GOLD 0x00468a80 */
 void vfs_ShutdownResources(void)
 {
 #if defined(REBREW_GOLD)

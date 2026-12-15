@@ -47,6 +47,7 @@ void cm_SetGameSpeedSetting(int a0);
 extern int d2_LoadingScreenFormId;
 extern char d2_MenuPlayerSetup[];
 
+/* ADDRESS: GOLD 0x00510e80 */
 /* ADDRESS: GOLDTL 0x005145a0 */
 /* ADDRESS: GOLDDE 0x004ff040 */
 int ls_StartNetworkGame(char* path)

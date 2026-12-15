@@ -251,7 +251,11 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
  * g_field_entry_count (x2) and g_field_worker_count (x2), all confirmed against
  * db/server.dll_functions.csv and the target disassembly. */
 
+/* ADDRESS: GOLD 0x004f1aa0 */
+/* ADDRESS: GOLDTL 0x004f3bb0 */
 /* ADDRESS: GOLDDE 0x004dfc70 */
+/* ADDRESS: SERVER 0x10012000 */
+/* ADDRESS: SERVERDE 0x10010d70 */
 int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 {
 	GraveyardSlot* slot;
@@ -362,6 +366,8 @@ extern int gm_AddObjekt(int a, int b, int c);
 extern unsigned char g_current_season;
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
 
+/* ADDRESS: SERVER 0x100122e0 */
+/* ADDRESS: SERVERDE 0x10011020 */
 void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* entity)
 {
 	int i;
@@ -739,6 +745,8 @@ int ls_SaveDynamicEntities(void* f)
 #else
 #define ADDR_774970 0x774970
 #endif
+/* ADDRESS: GOLD 0x0051a4e0 */
+/* ADDRESS: GOLDTL 0x0051f480 */
 /* ADDRESS: GOLDDE 0x00508750 */
 int ls_SaveEntities(void* file)
 {
@@ -1309,10 +1317,10 @@ int ls_SaveRelationships(void* file)
 }
 
 int vfs_ReadData(char* buf, int size, int count, char* stream);
-/* ADDRESS: SERVER 0x10012440 */
-/* ADDRESS: GOLDTL 0x005218f0 */
 /* ADDRESS: GOLD 0x0051c950 */
+/* ADDRESS: GOLDTL 0x005218f0 */
 /* ADDRESS: GOLDDE 0x0050abc0 */
+/* ADDRESS: SERVER 0x10012440 */
 /* ADDRESS: SERVERDE 0x10011170 */
 int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx)
 {
@@ -1332,9 +1340,11 @@ extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
 int d2_PackColorForPixelFormat(char a, char b, char c);
 #endif
 
-/* ADDRESS: SERVERDE 0x100111a0 */
+/* ADDRESS: GOLD 0x0051cf10 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
 /* ADDRESS: GOLDDE 0x0050b180 */
+/* ADDRESS: SERVER 0x10012470 */
+/* ADDRESS: SERVERDE 0x100111a0 */
 int ls_LoadSavegameHeader(void* stream, char* dest)
 {
 #if defined(REBREW_SERVER)
@@ -1468,10 +1478,10 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 }
 
 void gm_CleanupObjectEntities(void);
-/* ADDRESS: SERVER 0x100127d0 */
-/* ADDRESS: GOLDTL 0x00522390 */
 /* ADDRESS: GOLD 0x0051d400 */
+/* ADDRESS: GOLDTL 0x00522390 */
 /* ADDRESS: GOLDDE 0x0050b660 */
+/* ADDRESS: SERVER 0x100127d0 */
 /* ADDRESS: SERVERDE 0x10011500 */
 int ls_LoadExistingEntities(void* stream_ctx)
 {
@@ -1559,6 +1569,8 @@ int ahm_AllocAhmInfo(void* stream, int slot);
  *   .text 4740 -> 4735).  Under `/O2 /Gd /Ow` the 0x4b-0x4d arm emits
  *   `add esp,8` before `mov [ebx],eax` (the stores stop aliasing), 5 bytes. */
 
+/* ADDRESS: SERVER 0x100128f0 */
+/* ADDRESS: SERVERDE 0x10011620 */
 unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 {
 	int entity_count;
@@ -1829,7 +1841,11 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
  * production slots, worker assignments, and field states
  * for graveyard buildings. */
 
+/* ADDRESS: GOLD 0x0051db30 */
+/* ADDRESS: GOLDTL 0x00522ac0 */
 /* ADDRESS: GOLDDE 0x0050bd90 */
+/* ADDRESS: SERVER 0x10012eb0 */
+/* ADDRESS: SERVERDE 0x10011bd0 */
 int ls_LoadDynamicEntities(void* file)
 {
 	int i;
@@ -1951,7 +1967,11 @@ int ls_LoadDynamicEntities(void* file)
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #endif
 
+/* ADDRESS: GOLD 0x0051dea0 */
+/* ADDRESS: GOLDTL 0x00522e30 */
 /* ADDRESS: GOLDDE 0x0050c100 */
+/* ADDRESS: SERVER 0x10013230 */
+/* ADDRESS: SERVERDE 0x10011f40 */
 int ls_LoadEntities(void* stream_ctx)
 {
 	int entity_id;
@@ -2327,6 +2347,8 @@ int ls_LoadEntities(void* stream_ctx)
  * is 0x1002d4ec (g_file_version, rebrew_globals.h:18). */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: SERVER 0x10013b10 */
+/* ADDRESS: SERVERDE 0x10012810 */
 int ls_LoadTownData(void* file)
 {
 	int count;
@@ -2628,6 +2650,7 @@ int ls_LoadRelationships(void* stream_ctx)
 /* original do/while over nxt copy-propagates into `mov eax,[eax+0x3f]` */
 /* (488/491). Probed in .scratch/pv3/w3-w6.c. */
 
+/* ADDRESS: SERVER 0x10014070 */
 /* ADDRESS: SERVERDE 0x10012d60 */
 unsigned int ls_ID2Ptr(void)
 {
@@ -2760,6 +2783,7 @@ unsigned int ls_ID2Ptr(void)
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
 /* Canonical definition lives in game/spiel_c/gm_NextEntityQueryMatch.c. */
 
+/* ADDRESS: SERVER 0x10014260 */
 /* ADDRESS: SERVERDE 0x10012f20 */
 int srv_RecvGame(void)
 {

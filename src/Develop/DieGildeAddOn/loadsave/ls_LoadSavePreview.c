@@ -7,6 +7,8 @@ unsigned short d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned
 void m_FreeTracked(void*);
 #include "Develop/Units/vfs/vfs.h"
 
+/* ADDRESS: GOLD 0x005d7470 */
+/* ADDRESS: GOLDTL 0x005e3fa0 */
 /* ADDRESS: GOLDDE 0x005c53b0 */
 void ls_LoadSavePreview(char* name)
 {

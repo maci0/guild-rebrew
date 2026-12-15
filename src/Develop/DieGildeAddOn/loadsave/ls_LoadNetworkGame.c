@@ -22,6 +22,8 @@ void cm_StepCommandQueue(void);
 void cm_RequestSysMessage(int kind, Msg* m);
 void sv_WaitForNetworkSync(int v);
 
+/* ADDRESS: GOLD 0x00511300 */
+/* ADDRESS: GOLDTL 0x00514a20 */
 /* ADDRESS: GOLDDE 0x004ff4c0 */
 int ls_LoadNetworkGame(char* name)
 {
