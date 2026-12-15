@@ -40140,3 +40140,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Keep the new trace declarations client-only after `bcae1db8b` changed the English server's MSVC register reload order in `gm_AllocSpieler`. The server compiles without the client declarations and again matches the reference byte for byte.
 
 - 2026-12-15. The maintainer requested a naming index and an evidence-based cleanup. Reviewed native Gold reflection operands and the paired subform layout functions. Recorded the inferred identities in the naming ledger. Preserved ambiguous offsets and padding.
+
+- 2026-12-15. Name the person subform's card coordinates, row spacing, and label geometry. Retain the native address and record offsets in hex. The Gold function remains RELOC at 95.402298% similarity after replacing the UI literals with C89 enum constants.

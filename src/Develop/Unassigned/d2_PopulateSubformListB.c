@@ -7,6 +7,15 @@ typedef struct {
 	char pad_260[0x164];
 } D2_SUBFORM_WINDOW_VIEW;
 
+enum {
+	d2_PERSON_SUBFORM_FIRST_CARD_Y = 40,
+	d2_PERSON_SUBFORM_CARD_X = 75,
+	d2_PERSON_SUBFORM_ROW_SPACING = 112,
+	d2_PERSON_SUBFORM_LABEL_X = 330,
+	d2_PERSON_SUBFORM_LABEL_Y_OFFSET = 30,
+	d2_PERSON_SUBFORM_LABEL_WIDTH = 200
+};
+
 extern short g_f8f128[];
 extern int d2_CurrentWindowId;
 extern int d2_PersonSubformTitleText;
@@ -40,16 +49,22 @@ int d2_PopulateSubformListB(int dialog, int selectedForm, int textForm, unsigned
 	);
 
 	if (itemCount > 0) {
-		y = 0x28;
+		y = d2_PERSON_SUBFORM_FIRST_CARD_Y;
 		itemPosition = (int*) (items + 0x14);
 		remaining = itemCount;
 
 		do {
-			itemPosition[-1] = 0x4b;
+			itemPosition[-1] = d2_PERSON_SUBFORM_CARD_X;
 			*itemPosition = y;
-			d2_DrawPersonCard(0x4b, y, d2_CurrentWindowId, 0x56, itemPosition - 5, 1);
-			d2_ShowRightAlignedTxt(d2_PersonSubformRightText[itemPosition[6]], 0x14a, y + 0x1e, 0xc8, 0x55);
-			y += 0x70;
+			d2_DrawPersonCard(d2_PERSON_SUBFORM_CARD_X, y, d2_CurrentWindowId, 0x56, itemPosition - 5, 1);
+			d2_ShowRightAlignedTxt(
+				d2_PersonSubformRightText[itemPosition[6]],
+				d2_PERSON_SUBFORM_LABEL_X,
+				y + d2_PERSON_SUBFORM_LABEL_Y_OFFSET,
+				d2_PERSON_SUBFORM_LABEL_WIDTH,
+				0x55
+			);
+			y += d2_PERSON_SUBFORM_ROW_SPACING;
 			itemPosition += 0xe;
 		} while (--remaining);
 	}
@@ -57,7 +72,7 @@ int d2_PopulateSubformListB(int dialog, int selectedForm, int textForm, unsigned
 	d2_EnableDialogItems(itemCount, items);
 
 	((D2_SUBFORM_WINDOW_VIEW*) g_f8f128)[d2_CurrentWindowId].scroll_limit = savedScrollLimit;
-	((D2_SUBFORM_WINDOW_VIEW*) g_f8f128)[d2_CurrentWindowId].zeilenabstand = 0x70;
+	((D2_SUBFORM_WINDOW_VIEW*) g_f8f128)[d2_CurrentWindowId].zeilenabstand = d2_PERSON_SUBFORM_ROW_SPACING;
 
 	return 1;
 }
