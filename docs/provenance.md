@@ -40132,3 +40132,7 @@ The maintainer requested `make onboarding-check` to pass with `--registry-image`
 - 2026-12-15. Restore seven emitter and production function bindings to the consolidated sources after upstream metadata reverted their paths. Refresh the existing sound assembly and Gold graphics type evidence after upstream naming and header changes. The compiled definitions stay in their current files.
 
 - 2026-12-15. Merge the gated Fleet 100f branch for release cleanup. Keep the versions measured in the previous integration, including the native walk-path breakpoint and current formatting. Leave the two review refs because their remaining Gold frame-loop rewrite does not link.
+
+## 2026-12-15 Release 1.52.0
+
+The maintainer requested a minor release and branch cleanup. Merged the reviewed Fleet 100f work and archived the superseded Rebrew pin history. Restored source bindings for the consolidated emitter and production files. Both English clients linked, strict lint passed on all five targets, and 275 tests passed.
