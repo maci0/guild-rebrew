@@ -115,7 +115,7 @@ int cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 	((CHURCH_DEBUG_MSG*) m)->count = k;
 	((CHURCH_DEBUG_MSG*) m)->batch = num;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
-	((HE_MESSAGE_HEADER*) m)->f_2c.s16 = 8;
+	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	cm_SendCopyEntityData(m);
 	return 1;

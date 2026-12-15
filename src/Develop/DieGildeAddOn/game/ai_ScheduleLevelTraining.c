@@ -6,23 +6,23 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct AI_LEVEL_TRAINING_MSG {
 	int f0;                     /* 0x00 */
-	unsigned char f4;           /* 0x04 */
+	unsigned char message_type; /* 0x04 */
 	char pad5[3];
-	int f8;                     /* 0x08 */
-	int fc;                     /* 0x0c */
+	int candidate_entity_id; /* 0x08 */
+	int fc;                  /* 0x0c */
 	char pad10[0x18];
-	int f28;                    /* 0x28 */
-	int f2c;                    /* 0x2c */
-	int f30;                    /* 0x30 */
-	unsigned short f34;         /* 0x34 */
-	unsigned char f36;          /* 0x36 */
+	int f28;            /* 0x28 */
+	int f2c;            /* 0x2c */
+	int f30;            /* 0x30 */
+	unsigned short f34; /* 0x34 */
+	unsigned char f36;  /* 0x36 */
 	char pad37[0x21];
-	int f58;                    /* 0x58 */
-	unsigned char f5c;          /* 0x5c */
+	int selected_entity_id;      /* 0x58 */
+	unsigned char range_stat_id; /* 0x5c */
 	char pad5d[3];
-	int f60;                    /* 0x60 */
+	int wealth_score; /* 0x60 */
 	char pad64[0x94];
-} AI_LEVEL_TRAINING_MSG;                /* SIZE 0xf8 */
+} AI_LEVEL_TRAINING_MSG; /* SIZE 0xf8 */
 
 extern float flt_0_015;
 extern char gm_SlotTableKindView[1];
@@ -83,8 +83,7 @@ void ai_ScheduleLevelTraining(void)
 	slot = flags;
 	do {
 		if (!*slot) {
-			if (*(unsigned short*) (rec - 2) != 0xffff && rec[6]
-			 && rec[0] < 10 && rec[0] != 6 && rec[0] != 7) {
+			if (*(unsigned short*) (rec - 2) != 0xffff && rec[6] && rec[0] < 10 && rec[0] != 6 && rec[0] != 7) {
 				candidateCount = 0;
 				e0 = gm_LookupEntityRecordById(*(unsigned int*) (rec + 0x5a));
 				v29 = (e0->entity_state.u8 == 6 || e0->entity_state.u8 == 7);
@@ -97,13 +96,15 @@ void ai_ScheduleLevelTraining(void)
 					}
 					if (v29) {
 						flags[*(unsigned short*) e1] = 1;
-					} else if (e1[8] > 0
-					 && (float) (*(unsigned short*) (e1 + 0xa) + 3) >= *(float*) (e1 + 0x20)
-					 && !e1[0x164]
-					 && !he_StartHandlungSearch(2, 2, *(unsigned short*) e1, 0, 0x5e)) {
+					}
+					else if (
+						e1[8] > 0 && (float) (*(unsigned short*) (e1 + 0xa) + 3) >= *(float*) (e1 + 0x20) &&
+						!e1[0x164] && !he_StartHandlungSearch(2, 2, *(unsigned short*) e1, 0, 0x5e)
+					) {
 						cand[candidateCount] = e1;
 						candidateCount++;
-					} else {
+					}
+					else {
 						v29 = 1;
 						flags[*(unsigned short*) e1] = 1;
 					}
@@ -116,24 +117,28 @@ void ai_ScheduleLevelTraining(void)
 					v8 = gm_MapEntityStatRange(e0->age.u8);
 					v28 = gm_CalcPersonWealth(e0->entity_index.u16);
 					v7 = ((float) v28 * flt_0_015);
-					if (v6 && !v8) {
+					if (v6 && !v8) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
 						chosen = rec;
 						stat = v29;
 						arg = v6;
-					} else if (!v6 && v8) {
-						chosen = (unsigned char *) e0;
+					}
+					else if (!v6 && v8) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
+						chosen = (unsigned char*) e0;
 						stat = v7;
 						arg = v8;
-					} else if (rec[2] == 5) {
+					}
+					else if (rec[2] == 5) {
 						chosen = rec;
 						stat = v29;
 						arg = v6;
-					} else if (e0->entity_state.u8 != 5 && !rec[9]) {
+					}
+					else if (e0->entity_state.u8 != 5 && !rec[9]) {
 						chosen = rec;
 						stat = v29;
 						arg = v6;
-					} else {
-						chosen = (unsigned char *) e0;
+					}
+					else {
+						chosen = (unsigned char*) e0;
 						stat = v7;
 						arg = v8;
 					}
@@ -154,18 +159,19 @@ void ai_ScheduleLevelTraining(void)
 						} while (i < candidateCount);
 					}
 					msg.f36 = 0x11;
-					msg.f4 = 0x5e;
-					msg.f8 = *(int*) (best + 4);
+					msg.message_type = 0x5e;
+					msg.candidate_entity_id = *(int*) (best + 4);
 					msg.fc = -1;
-					msg.f58 = *(int*) (chosen + 4);
-					msg.f5c = gm_GetRangeStatId(arg, 1);
-					msg.f60 = stat;
+					msg.selected_entity_id = *(int*) (chosen + 4);
+					msg.range_stat_id = gm_GetRangeStatId(arg, 1);
+					msg.wealth_score = stat;
 					cm_SendCopyEntityData(&msg);
 					rec += 2;
 				}
 				flags[e0->entity_index.u16] = 1;
 				flags[*(unsigned short*) (rec - 2)] = 1;
-			} else {
+			}
+			else {
 				*slot = 1;
 			}
 		}

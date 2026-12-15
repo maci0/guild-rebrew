@@ -1,6 +1,7 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
+
+#include <string.h>
 
 /* One 0x21c-byte record of the 0x7f4ca0 table. Only the fields this body
  * reads are named; the rest stays padding. */
@@ -80,8 +81,8 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	meister->f_1b4.u32 |= 0x40;
 	if ((*(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) ==
 			 6 ||
-		 *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 7
-		) &&
+		 *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) ==
+			 7) &&
 		!(meister->f_1b4.u32 & 2)) {
 		return;
 	}
@@ -108,11 +109,11 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 			*(int*) (gm_EntityIdField + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (meister->home_building.p + 1);
-		((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		msg[0x36] = 2;
-		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (rec + 4);
 		cm_SendCopyEntityData(msg);
 	}
@@ -165,11 +166,11 @@ void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 		*(int*) (gm_EntityIdField + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (meister->home_building.p + 1);
-	((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
+	((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
 	msg[0x36] = 1;
-	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 	*(int*) (msg + 0x5c) = 1;
 	gm_CheckEntityType((unsigned char*) meister->home_building.p);
 	*(int*) (msg + 0x8c) = -1;

@@ -1,10 +1,9 @@
 #include <string.h>
 
-
 /* SIZE 0xe */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
@@ -20,7 +19,6 @@ struct slot_4b11a0 {
 };
 /* SIZE 0x18 */
 
-
 /* ADDRESS: GOLD 0x004b1060 */
 /* ADDRESS: GOLDTL 0x004b11a0 */
 /* ADDRESS: GOLDDE 0x0049f4c0 */
@@ -29,16 +27,21 @@ int hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
 	struct slot_4b11a0 s;
 	char m[0xf8];
 
-	if (*arg != '-')
+	if (*arg != '-') {
 		return 0;
-	if (amt_FindOfficeSlotByType(0x1e, &s) != 0 && s.id != -1)
+	}
+	if (amt_FindOfficeSlotByType(0x1e, &s) != 0 && s.id != -1) {
 		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
-	if (amt_FindOfficeSlotByType(0x1f, &s) != 0 && s.id != -1)
+	}
+	if (amt_FindOfficeSlotByType(0x1f, &s) != 0 && s.id != -1) {
 		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
-	if (amt_FindOfficeSlotByType(0x20, &s) != 0 && s.id != -1)
+	}
+	if (amt_FindOfficeSlotByType(0x20, &s) != 0 && s.id != -1) {
 		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
-	if (amt_FindOfficeSlotByType(0x21, &s) != 0 && s.id != -1)
+	}
+	if (amt_FindOfficeSlotByType(0x21, &s) != 0 && s.id != -1) {
 		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
+	}
 	atoi(arg + 1);
 	memset(m, 0, sizeof(m));
 	m[4] = 0x80;
@@ -47,7 +50,7 @@ int hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
 	m[0x36] = 2;
 	*(int*) (m + 0x58) = 4;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
-	((HE_MESSAGE_HEADER*) m)->f_2c.s16 = 8;
+	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	cm_SendCopyEntityData(m);
 	return 1;

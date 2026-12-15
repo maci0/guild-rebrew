@@ -766,6 +766,10 @@ struct = "D2_CONTROL_TL"
 
 [records.d2_control.field_records]
 
+[records.d2_control.field_names]
+"0x0" = "id"
+"0x1d0" = "flags"
+
 [records.d2_win]
 struct_name = "D2_WIN_VIEW_TL"
 header = "src/Develop/Units/d2.v1/d2_win_view_tl.h"
@@ -1649,6 +1653,12 @@ seed_locals = [
     "he_UpdateErnten:pkt",
 ]
 
+[records.he_message_header.field_names]
+"0x28" = "game_time"
+"0x2c" = "game_time_hour"
+"0x30" = "game_time_slice"
+"0x34" = "game_time_tail"
+
 [records.bard_event]
 struct_name = "BARD_EVENT"
 header = "src/Develop/DieGildeAddOn/game/bard_event.h"
@@ -1857,6 +1867,12 @@ producer_functions = []
 seed_locals = ["ai_CalcAngriff:msg", "ai_DispatchMeisterAction:m", "gm_ApplyCannonImpact:msg"]
 access_views = true
 field_limit = 0x58
+
+[records.he_message_envelope.field_names]
+"0x28" = "game_time"
+"0x2c" = "game_time_hour"
+"0x30" = "game_time_slice"
+"0x34" = "game_time_tail"
 
 [records.sbs_set_record]
 struct_name = "SBS_SET_RECORD"

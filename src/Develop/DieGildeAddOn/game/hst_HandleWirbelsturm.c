@@ -1,10 +1,9 @@
 #include <string.h>
 
-
 /* SIZE 0xe */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
@@ -23,7 +22,7 @@ int hst_HandleWirbelsturm(void)
 	m[0x36] = 2;
 	*(int*) (m + 0x9c) = 1000;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
-	((HE_MESSAGE_HEADER*) m)->f_2c.s16 = 0x10;
+	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 0x10;
 	cm_SendCopyEntityData(m);
 	return 1;
 }

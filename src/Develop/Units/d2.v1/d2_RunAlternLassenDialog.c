@@ -1,9 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_89.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
-#include "Develop/DieGildeAddOn/game/he_message_89.h"
 extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 
@@ -33,11 +34,19 @@ extern int d2_GetWindowListItem(int, int, int);
 extern int d2_CheckActionBlocker(int, int);
 extern int d2_ShowModalMessageBox(char*, int);
 struct f8_s {
-    int mask;
-    int b;
+	int mask;
+	int b;
 };
 
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 extern int cm_SendCopyEntityData(char*);
 extern int sub_4c4450(int);
 extern int main_RunFrameLoop(int, int);
@@ -45,13 +54,13 @@ extern int io_FormatTextBuffer(char*, int, ...);
 extern void d2_DestroyForm(int);
 
 struct entry_s {
-    unsigned char data[0x21c];
+	unsigned char data[0x21c];
 };
 
 struct hand_s {
-    unsigned char pad[0x16c];
-    void* a16c;
-    void* a170;
+	unsigned char pad[0x16c];
+	void* a16c;
+	void* a170;
 };
 
 /* ADDRESS: GOLDTL 0x0058f6a0 */
@@ -130,13 +139,13 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 						((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 							*(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
 						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity + 1);
-						((HE_MESSAGE_HEADER*) msg)->f_28 = dword_7f4c00;
-						((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = dword_7f4c08;
-						((HE_MESSAGE_HEADER*) msg)->f_30 = dword_7f4c04;
+						((HE_MESSAGE_HEADER*) msg)->game_time = dword_7f4c00;
+						((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = dword_7f4c08;
+						((HE_MESSAGE_HEADER*) msg)->game_time_slice = dword_7f4c04;
 						((HE_MESSAGE_89*) msg)->f_60 = *(int*) (found->data + 4);
 						((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (found->data + 4);
 						pe = (unsigned char*) hdl->a170;
-						((HE_MESSAGE_HEADER*) msg)->f_34.u16 = word_7f4c0c;
+						((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = word_7f4c0c;
 						((HE_MESSAGE_89*) msg)->f_5c = *(int*) (hdl->pad + 4);
 						if (pe != 0) {
 							((HE_MESSAGE_89*) msg)->f_58 = *(int*) (pe + 1);

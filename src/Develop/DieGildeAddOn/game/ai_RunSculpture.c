@@ -1,7 +1,7 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -25,13 +25,18 @@ int ai_RunSculpture(char* a1, char* a2, char* a3)
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a3 + 4);
 		msg[0x36] = 1;
-		((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a3 + 4);
 		cm_SendLogAction(str_building_upgrade);
-		cm_RequestMoveCredits(-1, *(int*) (a1 + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
+		cm_RequestMoveCredits(
+			-1,
+			*(int*) (a1 + 4),
+			(*(char*) &gm_ActiveTownIndex),
+			(gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f)
+		);
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(str_building_upgrade);
 		return 0x43;

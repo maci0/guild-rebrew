@@ -5,9 +5,9 @@
 extern char str_Brand_Beginn[13];
 extern char str_Brand_Ende[11];
 
-#include <math.h>
-
 #include "Develop/client_types.h"
+
+#include <math.h>
 
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
@@ -104,8 +104,8 @@ void he_RunFireEvent(char* a0)
 					}
 					if (*(int*) e == *(int*) (rec + 1)) {
 						hi = ((HE_ACTION_RECORD*) a0)->house;
-						((HE_MESSAGE_HEADER*) m)->f_28 = *(int*) &gm_GameTime;
-						((HE_MESSAGE_HEADER*) m)->f_30 = gm_GameTimeSliceDword;
+						((HE_MESSAGE_HEADER*) m)->game_time = *(int*) &gm_GameTime;
+						((HE_MESSAGE_HEADER*) m)->game_time_slice = gm_GameTimeSliceDword;
 						*(int*) e = -1;
 						m[4] = 0x4f;
 						m[0x36] = 2;
@@ -114,9 +114,9 @@ void he_RunFireEvent(char* a0)
 						((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_EntityIdField + hi * 0x21c);
 						hi = *(int*) (rec + 1);
 						((HE_MESSAGE_HEADER*) m)->f_c.s32 = hi;
-						((HE_MESSAGE_HEADER*) m)->f_2c.s32 = gm_GameTimeHour;
+						((HE_MESSAGE_HEADER*) m)->game_time_hour.s32 = gm_GameTimeHour;
 						*(int*) (m + 0x58) = hi;
-						((HE_MESSAGE_HEADER*) m)->f_34.s16 = gm_GameTimeTailWord;
+						((HE_MESSAGE_HEADER*) m)->game_time_tail.s16 = gm_GameTimeTailWord;
 						*(int*) (m + 0xa4) = ((HE_ACTION_RECORD*) a0)->serial;
 						cm_SendCopyEntityData(m);
 					}

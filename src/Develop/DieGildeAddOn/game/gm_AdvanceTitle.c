@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_85a0a2[];
 extern char gm_TitleWealthThresholds[];
 extern char gm_SlotTableKindView[];
-#include <string.h>
-
 #include "Develop/client_types.h"
+
+#include <string.h>
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -27,7 +27,6 @@ extern void gm_AddTime(void*, int, int, int);
 extern char s_6903e8[];
 
 #pragma optimize("y", off)
-
 
 /* Erhoeht den Diebstahls-Zaehler eines Objekts und schickt je nach
  * Objektart ein Aendern-Paket 0x69 oder die Quickjump-Meldung. */
@@ -76,25 +75,34 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 		cm_RequestChangeBits(slot->entity_id.s32, 0x1c8, 4, 0x4000, 0);
 		if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
 			io_FormatTextBuffer(text, (char*) 0x161d, slot->entity_index.u16);
-			he_MessageBoxQuickjump(slot->entity_id.s32, -1, text, 0, 0x5fd,
-					       found->entity_id.s32,
-					       alloc->entity_id.s32, 0, s_6903e8);
+			he_MessageBoxQuickjump(
+				slot->entity_id.s32,
+				-1,
+				text,
+				0,
+				0x5fd,
+				found->entity_id.s32,
+				alloc->entity_id.s32,
+				0,
+				s_6903e8
+			);
 		}
 		return;
 	}
 	if (v > *(int*) ((char*) &gm_TitleWealthThresholds + limit * 4) && count < 9) {
-		*((unsigned char*)&entityIndex + 3) = count + 1;
+		*((unsigned char*) &entityIndex + 3) = count + 1;
 		if (slot->entity_state.c != 6 && slot->entity_state.c != 7) {
-			cm_BeginPacketFieldDelta((char *) slot, slot->entity_id.s32);
-			cm_AppendPacketFieldDelta(1, 1, 0xd, ((unsigned char*)&entityIndex + 3));
+			cm_BeginPacketFieldDelta((char*) slot, slot->entity_id.s32);
+			cm_AppendPacketFieldDelta(1, 1, 0xd, ((unsigned char*) &entityIndex + 3));
 			cm_RequestChangeAttribute();
-		} else {
+		}
+		else {
 			{
-			char* fill_dst;
-			int fill_count;
-			fill_dst = msg;
-			fill_count = 0xf8;
-			__asm {
+				char* fill_dst;
+				int fill_count;
+				fill_dst = msg;
+				fill_count = 0xf8;
+				__asm {
                 mov edi, fill_dst
                 mov ebx, fill_count
                 xor eax, eax
@@ -110,24 +118,23 @@ void gm_AdvanceTitle(unsigned int entityIndex)
             L_fill_tail0:
                 add ecx, ebx
                 rep stosb
-            }
+				}
 			}
 			((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x69;
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = slot->entity_id.s32;
-			((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-			((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
-			((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
-			((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTime.d;
+			((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
+			((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
+			((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTime.d;
 			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 			((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 9;
-			((HE_MESSAGE_HEADER*) msg)->f_2c.s16 = 7;
+			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 7;
 			*(int*) (msg + 0x2e) = 0;
-			msg[0x58] = *((unsigned char*)&entityIndex + 3);
+			msg[0x58] = *((unsigned char*) &entityIndex + 3);
 			*(int*) (msg + 0x5c) = slot->entity_id.s32;
 			cm_SendCopyEntityData(msg);
 		}
-		if (slot->entity_state.c != 5 && slot->entity_state.c != 6
-		    && slot->entity_state.c != 7) {
+		if (slot->entity_state.c != 5 && slot->entity_state.c != 6 && slot->entity_state.c != 7) {
 			return;
 		}
 		other = (char*) &gm_SlotTableKindView;
@@ -136,13 +143,13 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 			if (v >= gm_PlayerCount) {
 				return;
 			}
-			if ((*other == 6 || *other == 7) && other - 2 != ((char *) slot)) {
+			if ((*other == 6 || *other == 7) && other - 2 != ((char*) slot)) {
 				{
-				char* fill_dst;
-				int fill_count;
-				fill_dst = msg;
-				fill_count = 0xf8;
-				__asm {
+					char* fill_dst;
+					int fill_count;
+					fill_dst = msg;
+					fill_count = 0xf8;
+					__asm {
                 mov edi, fill_dst
                 mov ebx, fill_count
                 xor eax, eax
@@ -158,23 +165,22 @@ void gm_AdvanceTitle(unsigned int entityIndex)
             L_fill_tail1:
                 add ecx, ebx
                 rep stosb
-            }
+					}
 				}
 				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (other + 2);
-				((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-				((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
-				((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
+				((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+				((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
+				((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
 				((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x69;
 				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 				((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 9;
-				((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTime.d;
-				((HE_MESSAGE_HEADER*) msg)->f_2c.s16 = 7;
+				((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTime.d;
+				((HE_MESSAGE_HEADER*) msg)->game_time_hour.s16 = 7;
 				*(int*) (msg + 0x2e) = 0;
 				if (slot->entity_state.c == 5) {
-					gm_AddTime(msg + 0x28, gm_RandomMod(4),
-						     gm_RandomMod(8) * 7, 0);
+					gm_AddTime(msg + 0x28, gm_RandomMod(4), gm_RandomMod(8) * 7, 0);
 				}
-				msg[0x58] = *((unsigned char*)&entityIndex + 3);
+				msg[0x58] = *((unsigned char*) &entityIndex + 3);
 				*(int*) (msg + 0x5c) = slot->entity_id.s32;
 				cm_SendCopyEntityData(msg);
 				v++;

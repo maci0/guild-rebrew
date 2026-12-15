@@ -5,9 +5,10 @@ extern char gm_EntityIdField[];
 #define GRABPFLEGE_OWNER_FIELD ((int) gm_EntityIdField)
 #define GRABPFLEGE_TABLE_END ((int) (gm_EntityIdField + 0x65578))
 
-#include <string.h>
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 
 struct unit;
@@ -78,10 +79,10 @@ void ai_StartGrabpflege(char* obj)
 			s[4] = 0x8d;
 			((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (c->slot_index.u16 * 0x21c + GRABPFLEGE_OWNER_FIELD);
 			((HE_MESSAGE_HEADER*) s)->f_c.s32 = c->entity_id.s32;
-			((HE_MESSAGE_HEADER*) s)->f_28 = gm_GameTime.a;
-			((HE_MESSAGE_HEADER*) s)->f_2c.s32 = gm_GameTime.b;
-			((HE_MESSAGE_HEADER*) s)->f_30 = gm_GameTime.c;
-			((HE_MESSAGE_HEADER*) s)->f_34.u16 = gm_GameTime.d;
+			((HE_MESSAGE_HEADER*) s)->game_time = gm_GameTime.a;
+			((HE_MESSAGE_HEADER*) s)->game_time_hour.s32 = gm_GameTime.b;
+			((HE_MESSAGE_HEADER*) s)->game_time_slice = gm_GameTime.c;
+			((HE_MESSAGE_HEADER*) s)->game_time_tail.u16 = gm_GameTime.d;
 			s[0x36] = 1;
 			*(int*) (s + 0x5c) = *(int*) e;
 			s[0x60] = gm_GetEntitySlotIndex(c->f_65.p, e);

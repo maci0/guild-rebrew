@@ -1,8 +1,9 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+
+#include <string.h>
 extern char str_upgrade_meister_ai[19];
 extern char* lpObjektePROT;
 extern float flt_0_005, flt_128_0, flt_0_75;
@@ -75,7 +76,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 	}
 	p = (char*) actor->home_building.s32;
 	actor->f_1b4.s32 |= 0x400;
-	kind = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_state;
+	kind = ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_state;
 	if (kind != 6 && kind != 7) {
 		return;
 	}
@@ -94,19 +95,21 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 			slot = *(unsigned short*) (p + 0x27);
 			((HE_MESSAGE_HEADER*) pkt1)->f_c.s32 = -1;
 			pkt1[0x36] = 1;
-			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[slot].entity_id;
+			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*) ENTITY_TABLE_BASE)[slot].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
 			cm_SendLogAction(str_renovieren);
 			p = actor->home_building.p;
-			cm_RequestMoveCredits(-1,
-						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
-						 gm_ActiveTownIndex,
-						 amountf);
+			cm_RequestMoveCredits(
+				-1,
+				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
+				gm_ActiveTownIndex,
+				amountf
+			);
 			cm_SendCopyEntityData(pkt1);
 			cm_SendTraceEnd(str_renovieren);
 			slot = *(unsigned short*) (actor->home_building.p + 0x27);
-			other = gm_GetEntityTableEntry((char*)(gm_EntitySlotTable + 0x21c * slot));
+			other = gm_GetEntityTableEntry((char*) (gm_EntitySlotTable + 0x21c * slot));
 			if (other != 0) {
 				other->f_44 = ((float) other->f_44 + amountf);
 			}
@@ -114,7 +117,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 		}
 	}
 	id = *(unsigned char*) actor->home_building.p;
-	row = (BUILDING_PROTOTYPE*)(lpGebaeudePROT + id + (id * 0x24c));
+	row = (BUILDING_PROTOTYPE*) (lpGebaeudePROT + id + (id * 0x24c));
 	if (row->component_count > 0) {
 		i = 0;
 		entry = row->components;
@@ -131,7 +134,8 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 					if (cand != 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 						found = *entry & 0x7fff;
 					}
-				} else {
+				}
+				else {
 					cand = id;
 				}
 			}
@@ -161,7 +165,8 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 				if (cand == 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 					found = *entry & 0x7fff;
 				}
-			} else {
+			}
+			else {
 				cand = id;
 			}
 		}
@@ -180,27 +185,30 @@ have:
 			memset(pkt2, 0, 0xf8);
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
-			((HE_MESSAGE_HEADER*) pkt2)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id;
+			((HE_MESSAGE_HEADER*) pkt2)->f_8.s32 =
+				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id;
 			((HE_MESSAGE_HEADER*) pkt2)->f_c.s32 = building->entity_id.s32;
-			((HE_MESSAGE_HEADER*) pkt2)->f_28 = gm_GameTime;
-			((HE_MESSAGE_HEADER*) pkt2)->f_2c.s32 = gm_GameTimeHour;
-			((HE_MESSAGE_HEADER*) pkt2)->f_30 = gm_GameTimeSliceDword;
-			((HE_MESSAGE_HEADER*) pkt2)->f_34.u16 = gm_GameTimeTailWord;
+			((HE_MESSAGE_HEADER*) pkt2)->game_time = gm_GameTime;
+			((HE_MESSAGE_HEADER*) pkt2)->game_time_hour.s32 = gm_GameTimeHour;
+			((HE_MESSAGE_HEADER*) pkt2)->game_time_slice = gm_GameTimeSliceDword;
+			((HE_MESSAGE_HEADER*) pkt2)->game_time_tail.u16 = gm_GameTimeTailWord;
 			pkt2[0x36] = 1;
 			*(int*) (pkt2 + 0x5c) = *(int*) (p + 2);
 			*(unsigned short*) (pkt2 + 0x58) = found;
 			*(int*) (pkt2 + 0x64) = 1;
 			slot = building->filter_25.u16;
-			other = gm_GetEntityTableEntry((char*)(gm_EntitySlotTable + 0x21c * slot));
+			other = gm_GetEntityTableEntry((char*) (gm_EntitySlotTable + 0x21c * slot));
 			if (other != 0) {
 				other->f_40 = other->f_40 + amount;
 			}
 			cm_SendLogAction(str_upgrade_meister_ai);
 			building = (BUILDING_RECORD*) actor->home_building.p;
-			cm_RequestMoveCredits(-1,
-						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id,
-						 gm_ActiveTownIndex,
-						 amount);
+			cm_RequestMoveCredits(
+				-1,
+				((ENTITY_RECORD*) ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id,
+				gm_ActiveTownIndex,
+				amount
+			);
 			cm_SendCopyEntityData(pkt2);
 			cm_SendTraceEnd(str_upgrade_meister_ai);
 			actor->f_1b8 = actor->f_1b8 - amount;

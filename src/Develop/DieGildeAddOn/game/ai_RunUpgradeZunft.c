@@ -1,19 +1,16 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-
+#include "Develop/client_types.h"
 
 #include <string.h>
-
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char str_upgr_ai_zunfthaus[];
-
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
@@ -32,7 +29,12 @@ int ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 		if (resolved == 0) {
 			return 0;
 		}
-		cm_RequestMoveCredits(resolved->entity_id.s32, *(int*) (a1 + 4), (*(char*)&gm_ActiveTownIndex), *(int*) (a3 + 8));
+		cm_RequestMoveCredits(
+			resolved->entity_id.s32,
+			*(int*) (a1 + 4),
+			(*(char*) &gm_ActiveTownIndex),
+			*(int*) (a3 + 8)
+		);
 		return 0x39;
 	}
 	if (*a2 == 4 && *a3 == 1) {
@@ -48,14 +50,19 @@ int ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 		msg[4] = 0x1e;
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a2 + 0xc);
-		((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
 		msg[0x36] = 1;
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a2 + 0xc);
 		cm_SendLogAction(str_upgr_ai_zunfthaus);
-		cm_RequestMoveCredits(-1, resolved->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
+		cm_RequestMoveCredits(
+			-1,
+			resolved->entity_id.s32,
+			(*(char*) &gm_ActiveTownIndex),
+			(gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f)
+		);
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(str_upgr_ai_zunfthaus);
 		return 0x39;

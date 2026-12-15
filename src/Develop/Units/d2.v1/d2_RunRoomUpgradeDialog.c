@@ -1,8 +1,7 @@
-#include <string.h>
-
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/client_types.h"
 
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -66,7 +65,10 @@ typedef struct D2_CONTROL_TL {
 	int value_1e8;
 	int value_1ec;
 	char pad1e0[0x1e4 - 0x1e0];
-	union { float real; int bits; } value_1f4;
+	union {
+		float real;
+		int bits;
+	} value_1f4;
 	char pad1e8[0x2ec - 0x1e8];
 } D2_CONTROL_TL;
 #endif
@@ -130,7 +132,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		i++;
 		p++;
 	}
-	p = ((unsigned short* (*) (int, int, int) ) gm_QueryEntities)(*(int*) (productionBuilding + 0x5d), 1, 5);
+	p = ((unsigned short* (*)(int, int, int) ) gm_QueryEntities)(*(int*) (productionBuilding + 0x5d), 1, 5);
 	while (p != 0) {
 		r = g_item_def_table + (int) (*p) * 0x41;
 		if ((*r == 2 || *r == 6) && *p != 0xfd) {
@@ -202,20 +204,22 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 						if (total + others >= (int) (unsigned char) *(base + 0x21)) {
 							d2_ShowModalMessageBox(*(int*) 0x14ab260, 0);
 						}
-						else if (gm_CheckEntityStock(
-									 &gm_EntitySlotTable[(int) gm_LocalPlayerSlot * 0x21c],
-									 val,
-									 gm_ActiveTownIndex
-								 ) != 0) {
+						else if (
+							gm_CheckEntityStock(
+								&gm_EntitySlotTable[(int) gm_LocalPlayerSlot * 0x21c],
+								val,
+								gm_ActiveTownIndex
+							) != 0
+						) {
 							memset(msg, 0, 0xf8);
 							msg[4] = 0x1f;
 							((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 								*(int*) &gm_EntityIdField[(int) gm_LocalPlayerSlot * 0x21c];
 							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (productionBuilding + 1);
-							((HE_MESSAGE_HEADER*) msg)->f_28 = *(int*) &gm_GameTime;
-							((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
-							((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-							((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+							((HE_MESSAGE_HEADER*) msg)->game_time = *(int*) &gm_GameTime;
+							((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+							((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+							((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 							msg[0x36] = 1;
 							*(int*) (msg + 0x58) = *(int*) (productionBuilding + 1);
 							*(short*) (msg + 0x5c) = slots[sel * 3];

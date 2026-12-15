@@ -1,10 +1,10 @@
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_88.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char str_Locations_Friedhof_Friedhof[];
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/client_types.h"
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int d2_DialogButtonAction;
@@ -46,7 +46,15 @@ typedef struct F8 {
 	int b;
 } F8;
 /* SIZE 0x8 */
-int ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId);
+int ai_FindEntityInFavorRange(
+	unsigned short* entity,
+	int kind,
+	int filterLo,
+	int filterHi,
+	float minimum,
+	float maximum,
+	int* resultId
+);
 int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -92,7 +100,12 @@ int d2_ShowHauntingDialog(char* subject)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	n = io_AppendText((char*) (0x4098), 0x4097, ((ENTITY_SLOT*) v)->entity_index.u16, ((ENTITY_SLOT*) v)->entity_index.u16);
+	n = io_AppendText(
+		(char*) (0x4098),
+		0x4097,
+		((ENTITY_SLOT*) v)->entity_index.u16,
+		((ENTITY_SLOT*) v)->entity_index.u16
+	);
 	b1 = d2_GetWindowListItem(h, 1, n);
 	d2_SetForm(h, 2);
 	n = io_AppendText((char*) (0x4099));
@@ -103,50 +116,62 @@ int d2_ShowHauntingDialog(char* subject)
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b2) {
 				flag = 0;
 				n = d2_GetControlValue(b1);
 
-				if (d2_CheckActionBlocker(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n) == 0) {
+				if (d2_CheckActionBlocker(((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), n) ==
+					0) {
 					flag = 1;
 				}
 				hh = 0;
 				for (i = 0; i < 768; i++) {
-					if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_17c[0xc]) != 0) {
-						hh = ((ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[i]);
+					if (*(unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i].unk_17c[0xc]) != 0) {
+						hh = ((ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]);
 						break;
 					}
 				}
 				if (hh == 0) {
 					d2_ShowModalMessageBox(g_14b556c, 0);
-				} else if (flag == 0) {
+				}
+				else if (flag == 0) {
 					for (i = 0; i < 0x3e; i++) {
 						*(int*) (req + i * 4) = 0;
 					}
 					req[4] = 0x88;
 					req[0x36] = 2;
 					((HE_MESSAGE_88*) req)->f_64 = n;
-					((HE_MESSAGE_HEADER*) req)->f_8.s32 = *&((ENTITY_RECORD*)(gm_EntityIdField - 4))[*(unsigned short*) (subject + 0x27)].entity_id;
+					((HE_MESSAGE_HEADER*) req)->f_8.s32 =
+						*&((ENTITY_RECORD*) (gm_EntityIdField - 4))[*(unsigned short*) (subject + 0x27)].entity_id;
 					((HE_MESSAGE_HEADER*) req)->f_c.s32 = *(int*) (subject + 1);
-					((HE_MESSAGE_HEADER*) req)->f_28 = gm_GameTime;
-					((HE_MESSAGE_HEADER*) req)->f_2c.s32 = gm_GameTimeHour;
-					((HE_MESSAGE_HEADER*) req)->f_30 = gm_GameTimeSliceDword;
-					((HE_MESSAGE_HEADER*) req)->f_34.s16 = gm_GameTimeTailWord;
+					((HE_MESSAGE_HEADER*) req)->game_time = gm_GameTime;
+					((HE_MESSAGE_HEADER*) req)->game_time_hour.s32 = gm_GameTimeHour;
+					((HE_MESSAGE_HEADER*) req)->game_time_slice = gm_GameTimeSliceDword;
+					((HE_MESSAGE_HEADER*) req)->game_time_tail.s16 = gm_GameTimeTailWord;
 					((HE_MESSAGE_88*) req)->f_5c = ((ENTITY_SLOT*) v)->entity_id.s32;
 					((HE_MESSAGE_88*) req)->f_60 = hh->entity_id.s32;
 					((HE_MESSAGE_HEADER*) req)->f_38 = hh->entity_id.s32;
 					if (((ENTITY_SLOT*) v)->current_building.s32 != 0) {
 						((HE_MESSAGE_88*) req)->f_58 = *(int*) (((ENTITY_SLOT*) v)->current_building.s32 + 1);
-					} else if (((ENTITY_SLOT*) v)->home_building.s32 != 0) {
+					}
+					else if (((ENTITY_SLOT*) v)->home_building.s32 != 0) {
 						((HE_MESSAGE_88*) req)->f_58 = *(int*) (((ENTITY_SLOT*) v)->home_building.s32 + 1);
-					} else {
+					}
+					else {
 						F8 f;
 						flag = -1;
 						f.mask = 0x7b4c4a0;
 						f.b = 0;
-						((int (*)(char*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0, f, 0,
-						    100.0f, &flag);
+						((int (*)(char*, int, F8, int, float, int*)) ai_FindEntityInFavorRange)(
+							((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+							0,
+							f,
+							0,
+							100.0f,
+							&flag
+						);
 						((HE_MESSAGE_88*) req)->f_58 = flag;
 					}
 					id = cm_SendCopyEntityData(req);
@@ -157,7 +182,8 @@ int d2_ShowHauntingDialog(char* subject)
 					d2_DialogCloseRequested = 1;
 					d2_ShowModalMessageBox(g_14b5588, 0);
 				}
-			} else if (d2_CurrentElementId == b3) {
+			}
+			else if (d2_CurrentElementId == b3) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

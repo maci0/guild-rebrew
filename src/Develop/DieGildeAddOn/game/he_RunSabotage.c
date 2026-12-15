@@ -10,45 +10,44 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-
 extern int lpGebaeudePROT;
 extern char str_Sabotage[];
 extern char str_NACHRICHTEN_HS_18[];
 extern char str_NACHRICHTEN_HS_17[];
 extern char ch_PickupAnimName[];
 extern char str_Explosion[];
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 int cm_GetCommandResult(int);
-ENTITY_TABLE_ENTRY*gm_GetEntityTableEntry(void *);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(void*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
-BUILDING_RECORD*gm_StartFilteredEntitySearch(int, int, int);
-int ch_StartMovement(int, int, int, int, int, char *);
-ENTITY_SLOT*gm_LookupEntityRecordById(int);
-void gm_AddTime(void *, int, int, int);
-int he_DetectNearbyPatrolAction(void *);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+int ch_StartMovement(int, int, int, int, int, char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void gm_AddTime(void*, int, int, int);
+int he_DetectNearbyPatrolAction(void*);
 int gm_TryRecordCrime(int, int, int, int, int);
-int gm_CompareGameTime(void *, int *);
-float gm_CalcSkillDuelScore(void *, void *, int);
+int gm_CompareGameTime(void*, int*);
+float gm_CalcSkillDuelScore(void*, void*, int);
 float gm_RandomFloat01(void);
-int gm_HasActiveSpecialObject(void *, int);
-void io_FormatTextBuffer(char *, int, ...);
-void he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, char *);
+int gm_HasActiveSpecialObject(void*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void cm_RequestCopyEntityData(int, int, int, int);
 void gm_ModifyHealth(int, int);
-void he_PostEntityMessage(int, int, char *, int, int, char *);
-HE_ACTION_RECORD*he_StartHandlungSearch(int, int, int);
-void he_FreeAction(void *);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+void he_FreeAction(void*);
 void d3_SelectSceneContext(int, int);
-int sb_PrepareVoice(int, char *);
+int sb_PrepareVoice(int, char*);
 void d3snd_PlayObjectSound(int, int, int, int);
-void *d3_FindSceneObject(void *, int, int, char *);
-void d3_TransformPoint(char *, char *, float *);
-void cm_SendCopyEntityData(void *);
-void d3_CreateSmokeEmitter(int, float *, int, float, float, float, float, float, float, float *, int, int, int);
-void d3_SpawnRockDebrisEffect(int, float *, int, float, float, float, float, float, float, float, float, int);
-void d3_CreateExplosionEmitter(int, float *, int, float, float, float, float, int);
+void* d3_FindSceneObject(void*, int, int, char*);
+void d3_TransformPoint(char*, char*, float*);
+void cm_SendCopyEntityData(void*);
+void d3_CreateSmokeEmitter(int, float*, int, float, float, float, float, float, float, float*, int, int, int);
+void d3_SpawnRockDebrisEffect(int, float*, int, float, float, float, float, float, float, float, float, int);
+void d3_CreateExplosionEmitter(int, float*, int, float, float, float, float, int);
 unsigned short gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #pragma pack(push, 1)
@@ -86,8 +85,9 @@ void he_RunSabotage(void* action)
 		}
 		hand = (unsigned char*) cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_c8.s32);
 		if (hand != 0) {
-			e = (unsigned char*) gm_GetEntityTableEntry((unsigned char*) &((ENTITY_RECORD*) ADDR_7F4CA0
-			)[((HE_ACTION_RECORD*) p)->house]);
+			e = (unsigned char*) gm_GetEntityTableEntry(
+				(unsigned char*) &((ENTITY_RECORD*) ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house]
+			);
 			if (e != 0) {
 				*(int*) (e + 0x28) = *(int*) (e + 0x28) + ((HE_ACTION_RECORD*) p)->f_d0.s32;
 			}
@@ -363,10 +363,10 @@ void he_RunSabotage(void* action)
 				query = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*r];
 				((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 					*(int*) ((unsigned char*) &((ENTITY_RECORD*) ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4);
-				((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime;
-				((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
-				((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-				((HE_MESSAGE_HEADER*) msg)->f_34.u16 = gm_GameTimeTailWord;
+				((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime;
+				((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+				((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+				((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTimeTailWord;
 				*(int*) (msg + 0x58) = *(int*) (r + 1);
 				*(int*) (msg + 0x5c) = (gm_RandomMod(0x10) & 0xffff) - query[0x247] * 3 + 0x14;
 				cm_SendCopyEntityData(msg);

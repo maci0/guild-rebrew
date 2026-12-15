@@ -1,10 +1,11 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h" /* NOLINT(readability-duplicate-include): declares OBJECT_PROTOTYPE for the native build. */
+
+#include <string.h>
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int g_7f4c06;
@@ -21,7 +22,12 @@ extern char str_ai_MeisterCollectTrans_Check_um_li_li_Uhr[47];
 extern char str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf[53];
 extern char str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche[81];
 extern char str_ai_MeisterCollectTrans_Verlorener_Transporter_wi[79];
-typedef struct BuildingRow489250 { unsigned char kind; char fields[0x246]; unsigned char capacity; char tail[5]; } BuildingRow489250;
+typedef struct BuildingRow489250 {
+	unsigned char kind;
+	char fields[0x246];
+	unsigned char capacity;
+	char tail[5];
+} BuildingRow489250;
 
 int gm_RandomMod(unsigned short);
 int gm_ResolveEntityById(void**, void**, int, int);
@@ -48,7 +54,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 	OBJECT_INSTANCE* out2;
 	unsigned char pkt[0xf8];
 	char buf[0x400];
-	BUILDING_PROTOTYPE *row;
+	BUILDING_PROTOTYPE* row;
 	HE_ACTION_RECORD* u;
 	int type;
 	int id;
@@ -64,16 +70,15 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 			return;
 		}
 		e->f_1b4.s32 = flags | 0x80;
-		sprintf(buf, str_ai_MeisterCollectTrans_Check_um_li_li_Uhr, *(unsigned short*) &gm_GameTimeHour,
-		        g_7f4c06);
+		sprintf(buf, str_ai_MeisterCollectTrans_Check_um_li_li_Uhr, *(unsigned short*) &gm_GameTimeHour, g_7f4c06);
 		count = 0;
 		n136 = 0;
 		slot = (char*) lpObjekteINST;
 		iter = 0x5008;
 		do {
 			v3 = *(unsigned short*) slot;
-			if (v3 != 0 && *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) v3])) == 0x1d
-			    && *(int*) (slot + 0x1c) == *(int*) (e->home_building.p + 1)) {
+			if (v3 != 0 && *(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) v3])) == 0x1d &&
+				*(int*) (slot + 0x1c) == *(int*) (e->home_building.p + 1)) {
 				count++;
 				if (v3 == 0x136) {
 					n136++;
@@ -85,8 +90,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 					}
 					u = he_fn_Handlung();
 				}
-				u = he_StartHandlungSearch(2, 0, 0xf, 2,
-				                 *(unsigned short*) (e->home_building.p + 0x27));
+				u = he_StartHandlungSearch(2, 0, 0xf, 2, *(unsigned short*) (e->home_building.p + 0x27));
 				while (u != 0) {
 					if (u->f_ac.s32 == *(int*) (slot + 2)) {
 						goto next;
@@ -98,7 +102,8 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 				while (found == 0 && id != -1) {
 					if (!gm_ResolveEntityById((void**) &found, (void**) &out2, 0, id)) {
 						id = -1;
-					} else if (out2 != 0) {
+					}
+					else if (out2 != 0) {
 						id = out2->f_6.s32;
 					}
 				}
@@ -106,15 +111,14 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 					if (found != e->home_building.p) {
 						memset(pkt, 0, 0xf8);
 						pkt[4] = 0xf;
-						type = *(int*) (gm_EntityIdField +
-						                *(unsigned short*) (e->home_building.p + 0x27) * 0x21c);
+						type = *(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c);
 						pkt[0x36] = 2;
-						((HE_MESSAGE_HEADER*) pkt)->f_28 = gm_GameTime;
-						((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = gm_GameTimeHour;
-						((HE_MESSAGE_HEADER*) pkt)->f_30 = gm_GameTimeSliceDword;
+						((HE_MESSAGE_HEADER*) pkt)->game_time = gm_GameTime;
+						((HE_MESSAGE_HEADER*) pkt)->game_time_hour.s32 = gm_GameTimeHour;
+						((HE_MESSAGE_HEADER*) pkt)->game_time_slice = gm_GameTimeSliceDword;
 						memcpy(&tailWord, &gm_GameTimeTailWord, sizeof(tailWord));
 						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = type;
-						((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = tailWord;
+						((HE_MESSAGE_HEADER*) pkt)->game_time_tail.u16 = tailWord;
 						memset(&missing, -1, sizeof(missing));
 						id = *(int*) (slot + 2);
 						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = missing;
@@ -123,22 +127,30 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 						*(int*) (pkt + 0x60) = *(int*) (e->home_building.p + 1);
 						*(int*) (pkt + 0xa0) = missing;
 						cm_SendCopyEntityData(pkt);
-						sprintf(buf, str_ai_MeisterCollectTrans_Verlorener_Transporter_wi, (char*) found + 5, e->home_building.p + 5);
+						sprintf(
+							buf,
+							str_ai_MeisterCollectTrans_Verlorener_Transporter_wi,
+							(char*) found + 5,
+							e->home_building.p + 5
+						);
 					}
 				}
 			}
-next:
+		next:
 			slot += 0x43;
 			iter--;
 		} while (iter != 0);
 		type = *e->home_building.up;
-		row = &((BUILDING_PROTOTYPE *) lpGebaeudePROT)[type];
+		row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[type];
 		if (row->category == 9) {
 			if (count - n136 == 0) {
 				t = eval_ObjektPreis2Credits(0x134, 100);
-				cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
-				                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
-				             gm_ActiveTownIndex, t);
+				cm_RequestMoveCredits(
+					-1,
+					*(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
+					gm_ActiveTownIndex,
+					t
+				);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf, e->home_building.p + 5);
 				return;
@@ -158,15 +170,24 @@ next:
 					return;
 				}
 				t = eval_ObjektPreis2Credits(0x136, 100);
-				cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
-				                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
-				             gm_ActiveTownIndex, t);
+				cm_RequestMoveCredits(
+					-1,
+					*(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
+					gm_ActiveTownIndex,
+					t
+				);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x136, 1, gm_ActiveTownIndex, 0);
-				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-				        g_7f4c06, e->home_building.p + 5);
+				sprintf(
+					buf,
+					str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche,
+					*(unsigned short*) &gm_GameTimeHour,
+					g_7f4c06,
+					e->home_building.p + 5
+				);
 				e->f_1c8.s32 |= 8;
 				return;
-			} else {
+			}
+			else {
 				if (e->f_1c8.s32 & 8) {
 					return;
 				}
@@ -182,33 +203,44 @@ next:
 					return;
 				}
 				t = eval_ObjektPreis2Credits(id, 100);
-				cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
-				                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
-				             gm_ActiveTownIndex, t);
+				cm_RequestMoveCredits(
+					-1,
+					*(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
+					gm_ActiveTownIndex,
+					t
+				);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, id, 1, gm_ActiveTownIndex, 0);
-				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-				        g_7f4c06, e->home_building.p + 5);
+				sprintf(
+					buf,
+					str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche,
+					*(unsigned short*) &gm_GameTimeHour,
+					g_7f4c06,
+					e->home_building.p + 5
+				);
 				e->f_1c8.s32 |= 8;
 				return;
 			}
 		}
 		if (count == 0) {
-			if (*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 6
-			    || *(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 7) {
+			if (*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 6 ||
+				*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 7) {
 				if (!(e->f_1b4.s32 & 4)) {
 					return;
 				}
 			}
 			t = eval_ObjektPreis2Credits(0x134, 100);
-			cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
-			                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
-			             gm_ActiveTownIndex, t);
+			cm_RequestMoveCredits(
+				-1,
+				*(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
+				gm_ActiveTownIndex,
+				t
+			);
 			cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
 			sprintf(buf, str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf, e->home_building.p + 5);
 			return;
 		}
-		if (*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 6
-		    || *(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 7) {
+		if (*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 6 ||
+			*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 7) {
 			if (!(e->f_1b4.s32 & 4)) {
 				return;
 			}
@@ -227,13 +259,23 @@ next:
 			return;
 		}
 		t = eval_ObjektPreis2Credits(0x135, 100);
-		cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
-		             gm_ActiveTownIndex, t);
+		cm_RequestMoveCredits(
+			-1,
+			*(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
+			gm_ActiveTownIndex,
+			t
+		);
 		cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
-		sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-		        g_7f4c06, e->home_building.p + 5);
+		sprintf(
+			buf,
+			str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche,
+			*(unsigned short*) &gm_GameTimeHour,
+			g_7f4c06,
+			e->home_building.p + 5
+		);
 		e->f_1c8.s32 |= 8;
-	} else {
+	}
+	else {
 		e->f_1b4.s32 &= ~0x80;
 	}
 }

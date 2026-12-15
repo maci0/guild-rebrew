@@ -1,8 +1,8 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
-
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+
+#include <string.h>
 int atoi(const char*);
 void cm_SendCopyEntityData(void*);
 
@@ -30,14 +30,14 @@ int gm_ParsePlagueCommand(int a1, int a2, char* s)
 	buf[4] = 0x59;
 	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 	*(int*) (buf + 0x58) = v;
-	((HE_MESSAGE_HEADER*) buf)->f_28 = gm_GameTime.a;
-	((HE_MESSAGE_HEADER*) buf)->f_2c.s32 = *(int*) &gm_GameTimeHour;
+	((HE_MESSAGE_HEADER*) buf)->game_time = gm_GameTime.a;
+	((HE_MESSAGE_HEADER*) buf)->game_time_hour.s32 = *(int*) &gm_GameTimeHour;
 	tail = gm_GameTimeTailWord;
 	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
 	((HE_MESSAGE_HEADER*) buf)->f_36.u8 = 2;
-	((HE_MESSAGE_HEADER*) buf)->f_30 = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) buf)->f_34.u16 = tail;
-	((HE_MESSAGE_HEADER*) buf)->f_2c.u16 = 0xb;
+	((HE_MESSAGE_HEADER*) buf)->game_time_slice = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) buf)->game_time_tail.u16 = tail;
+	((HE_MESSAGE_HEADER*) buf)->game_time_hour.u16 = 0xb;
 	cm_SendCopyEntityData(buf);
 	return 1;
 }

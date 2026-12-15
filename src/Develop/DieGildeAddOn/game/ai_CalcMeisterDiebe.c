@@ -1,34 +1,35 @@
 /* AI: a master decides to recruit thieves (Gesetze/slavery economy screen logic). */
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/client_types.h"
-#include <string.h>
-#include <stdio.h>
-#include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/client_types.h"
+
+#include <stdio.h>
+#include <string.h>
 typedef struct GOLDTL_Msg481 {
-	int f0;                         /* 0x00 */
-	unsigned char f4;               /* 0x04 */
+	int f0;                     /* 0x00 */
+	unsigned char message_type; /* 0x04 */
 	char pad5[3];
-	int f8;                         /* 0x08 */
-	int fc;                         /* 0x0c */
+	int owner_entity_id;         /* 0x08 */
+	int home_building_entity_id; /* 0x0c */
 	char pad10[0x18];
-	int f28;                        /* 0x28 */
-	int f2c;                        /* 0x2c */
-	int f30;                        /* 0x30 */
-	unsigned short f34;             /* 0x34 */
-	unsigned char f36;              /* 0x36 */
+	int game_time;                      /* 0x28 */
+	int game_time_hour;                 /* 0x2c */
+	int game_time_slice;                /* 0x30 */
+	unsigned short game_time_tail_word; /* 0x34 */
+	unsigned char f36;                  /* 0x36 */
 	char pad37[1];
-	int f38[8];                     /* 0x38 */
-	int f58;                        /* 0x58 */
-	int f5c;                        /* 0x5c */
-	int f60;                        /* 0x60 */
+	int candidate_entity_ids[8]; /* 0x38 */
+	int f58;                     /* 0x58 */
+	int f5c;                     /* 0x5c */
+	int f60;                     /* 0x60 */
 	char pad64[0x1c];
-	int f80;                        /* 0x80 */
+	int f80; /* 0x80 */
 	char pad84[0x74];
-} GOLDTL_Msg481;                    /* SIZE 0xf8 */
+} GOLDTL_Msg481; /* SIZE 0xf8 */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTime;
@@ -69,7 +70,6 @@ int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
 unsigned short gm_RandomMod(int);
 float gm_RandomFloat01(void);
-
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -397,13 +397,13 @@ L176c:
 	memset(&msg, 0, sizeof msg);
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
-		msg.f4 = 0x3f;
-		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
-		msg.fc = h->entity_id.s32;
-		msg.f28 = gm_GameTime;
-		msg.f2c = *(int*) &gm_GameTimeHour;
-		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
+		msg.message_type = 0x3f;
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.home_building_entity_id = h->entity_id.s32;
+		msg.game_time = gm_GameTime;
+		msg.game_time_hour = *(int*) &gm_GameTimeHour;
+		msg.game_time_slice = gm_GameTimeSliceDword;
+		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
 		msg.f5c = h->entity_id.s32;
@@ -419,7 +419,7 @@ L176c:
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == rec->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				msg.f38[i] = *(int*) (p - 0x161);
+				msg.candidate_entity_ids[i] = *(int*) (p - 0x161);
 				i = i + 1;
 			}
 			p = p + 0x21c;
@@ -430,10 +430,10 @@ L176c:
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
-			msg.f38[i] = -1;
+			msg.candidate_entity_ids[i] = -1;
 		}
 	}
-	if (msg.f38[0] != -1) {
+	if (msg.candidate_entity_ids[0] != -1) {
 		cm_SendCopyEntityData(&msg);
 	}
 	rec->f_1c0 = -1;
@@ -475,13 +475,13 @@ Lcae:
 	memset(&msg, 0, sizeof msg);
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
-		msg.f4 = 0x40;
-		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
-		msg.fc = h->entity_id.s32;
-		msg.f28 = gm_GameTime;
-		msg.f2c = *(int*) &gm_GameTimeHour;
-		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
+		msg.message_type = 0x40;
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.home_building_entity_id = h->entity_id.s32;
+		msg.game_time = gm_GameTime;
+		msg.game_time_hour = *(int*) &gm_GameTimeHour;
+		msg.game_time_slice = gm_GameTimeSliceDword;
+		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
 		msg.f58 = *(int*) (best + 1);
 		msg.f5c = h->entity_id.s32;
@@ -497,7 +497,7 @@ Lcae:
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == rec->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				msg.f38[i] = *(int*) (p - 0x161);
+				msg.candidate_entity_ids[i] = *(int*) (p - 0x161);
 				i = i + 1;
 			}
 			p = p + 0x21c;
@@ -508,7 +508,7 @@ Lcae:
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
-			msg.f38[i] = -1;
+			msg.candidate_entity_ids[i] = -1;
 		}
 	}
 	cm_SendCopyEntityData(&msg);
@@ -601,13 +601,13 @@ L1e81:
 	memset(&msg, 0, sizeof msg);
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
-		msg.f4 = 0x3c;
-		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
-		msg.fc = h->entity_id.s32;
-		msg.f28 = gm_GameTime;
-		msg.f2c = *(int*) &gm_GameTimeHour;
-		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
+		msg.message_type = 0x3c;
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.home_building_entity_id = h->entity_id.s32;
+		msg.game_time = gm_GameTime;
+		msg.game_time_hour = *(int*) &gm_GameTimeHour;
+		msg.game_time_slice = gm_GameTimeSliceDword;
+		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
 		msg.f58 = *(int*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + ADDR_7F4CA4);
 		msg.f5c = *(int*) (best + 1);
@@ -621,7 +621,7 @@ L1e81:
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == rec->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				msg.f38[i] = *(int*) (p - 0x161);
+				msg.candidate_entity_ids[i] = *(int*) (p - 0x161);
 				i = i + 1;
 			}
 			p = p + 0x21c;
@@ -632,10 +632,10 @@ L1e81:
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
-			msg.f38[i] = -1;
+			msg.candidate_entity_ids[i] = -1;
 		}
 	}
-	if (msg.f38[0] != -1) {
+	if (msg.candidate_entity_ids[0] != -1) {
 		cm_SendCopyEntityData(&msg);
 	}
 	rec->f_1c0 = -1;
@@ -648,13 +648,13 @@ L2267:
 	{
 		BUILDING_RECORD* h = (BUILDING_RECORD*) rec->home_building.s32;
 		unsigned int id = h->slot_index.u16;
-		msg.f4 = 0x61;
-		msg.f8 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
-		msg.fc = h->entity_id.s32;
-		msg.f28 = gm_GameTime;
-		msg.f2c = *(int*) &gm_GameTimeHour;
-		msg.f30 = gm_GameTimeSliceDword;
-		msg.f34 = *(unsigned short*) ADDR_7F4C0C;
+		msg.message_type = 0x61;
+		msg.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
+		msg.home_building_entity_id = h->entity_id.s32;
+		msg.game_time = gm_GameTime;
+		msg.game_time_hour = *(int*) &gm_GameTimeHour;
+		msg.game_time_slice = gm_GameTimeSliceDword;
+		msg.game_time_tail_word = *(unsigned short*) ADDR_7F4C0C;
 		msg.f36 = 1;
 		msg.f80 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ADDR_7F4CA4);
 	}
@@ -669,7 +669,7 @@ L2267:
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == rec->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				msg.f38[i] = *(int*) (p - 0x161);
+				msg.candidate_entity_ids[i] = *(int*) (p - 0x161);
 				i = i + 1;
 			}
 			p = p + 0x21c;
@@ -680,10 +680,10 @@ L2267:
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
-			msg.f38[i] = -1;
+			msg.candidate_entity_ids[i] = -1;
 		}
 	}
-	if (msg.f38[0] != -1) {
+	if (msg.candidate_entity_ids[0] != -1) {
 		cm_SendCopyEntityData(&msg);
 	}
 	return;

@@ -434,12 +434,12 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (building + 1);
 		((HE_MESSAGE_HEADER*) pkt)->f_4.u8 = 7;
 		((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 1;
-		((HE_MESSAGE_HEADER*) pkt)->f_30 = *(int*) ADDR_7F4C08;
+		((HE_MESSAGE_HEADER*) pkt)->game_time_slice = *(int*) ADDR_7F4C08;
 		*(int*) (pkt + 0x5c) = 1;
 		((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
-		((HE_MESSAGE_HEADER*) pkt)->f_28 = *(int*) ADDR_7F4C00;
-		((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = *(int*) ADDR_7F4C04;
-		((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = *(unsigned short*) ADDR_7F4C0C;
+		((HE_MESSAGE_HEADER*) pkt)->game_time = *(int*) ADDR_7F4C00;
+		((HE_MESSAGE_HEADER*) pkt)->game_time_hour.s32 = *(int*) ADDR_7F4C04;
+		((HE_MESSAGE_HEADER*) pkt)->game_time_tail.u16 = *(unsigned short*) ADDR_7F4C0C;
 		if (gm_CheckEntityType((int) building)) {
 			*(int*) (pkt + 0x5c) = -1;
 		}
@@ -473,10 +473,10 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 		((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 1;
 		((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (building + 1);
 		((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (ADDR_7F4CA4 + *(unsigned short*) ADDR_774970 * 0x21c);
-		((HE_MESSAGE_HEADER*) pkt)->f_28 = *(int*) ADDR_7F4C00;
-		((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = *(int*) ADDR_7F4C04;
-		((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = *(unsigned short*) ADDR_7F4C0C;
-		((HE_MESSAGE_HEADER*) pkt)->f_30 = *(int*) ADDR_7F4C08;
+		((HE_MESSAGE_HEADER*) pkt)->game_time = *(int*) ADDR_7F4C00;
+		((HE_MESSAGE_HEADER*) pkt)->game_time_hour.s32 = *(int*) ADDR_7F4C04;
+		((HE_MESSAGE_HEADER*) pkt)->game_time_tail.u16 = *(unsigned short*) ADDR_7F4C0C;
+		((HE_MESSAGE_HEADER*) pkt)->game_time_slice = *(int*) ADDR_7F4C08;
 		*(int*) (pkt + 0x5c) = *(int*) (gage.entity_record + 4);
 		cm_SendCopyEntityData(pkt);
 		for (i = 0; i < 3; i++) {

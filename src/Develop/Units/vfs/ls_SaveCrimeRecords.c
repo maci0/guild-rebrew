@@ -15,9 +15,12 @@ typedef struct {
 #pragma pack()
 
 /* SIZE 0x8 */
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-typedef Pair_99f800 Pair;
+#include "Develop/client_types.h"
+typedef struct {
+	int owner_entity_id;
+	int crime_record_id;
+} CRIME_EVIDENCE_LINK_RECORD;
 
 /* SIZE 0x24 */
 typedef Slot_68ff80 Slot;
@@ -26,7 +29,7 @@ extern Slot_68ff80 g_68ff80[29];
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
-int vfs_fwrite(void *, int, int, int);
+int vfs_fwrite(void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004e0aa0 */
 /* ADDRESS: GOLD 0x004f28d0 */
@@ -55,12 +58,13 @@ int ls_SaveCrimeRecords(int fp)
 		return 0;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((Order*)cm_CrimeRecords)[i].id != -1) {
+		if (((Order*) cm_CrimeRecords)[i].id != -1) {
 			n1++;
 		}
 	}
 	for (i = 0; i < 0x800; i++) {
-		if (cm_CrimeEvidenceLinks[i].owner != -1 && cm_CrimeEvidenceLinks[i].key != -1) {
+		if (((CRIME_EVIDENCE_LINK_RECORD*) cm_CrimeEvidenceLinks)[i].owner_entity_id != -1 &&
+			((CRIME_EVIDENCE_LINK_RECORD*) cm_CrimeEvidenceLinks)[i].crime_record_id != -1) {
 			n2++;
 		}
 	}
@@ -71,42 +75,43 @@ int ls_SaveCrimeRecords(int fp)
 		return 0;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((Order*)cm_CrimeRecords)[i].id != -1) {
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].id, 4, 1, fp) == -1) {
+		if (((Order*) cm_CrimeRecords)[i].id != -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].id, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(((Order*)cm_CrimeRecords)[i].name, 0xe, 1, fp) == -1) {
+			if (vfs_fwrite(((Order*) cm_CrimeRecords)[i].name, 0xe, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].f12, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].f12, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].target, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].target, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].count, 2, 1, fp) == -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].count, 2, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].kind, 1, 1, fp) == -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].kind, 1, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].f1d, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].f1d, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].arg, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].arg, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*)cm_CrimeRecords)[i].state, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].state, 4, 1, fp) == -1) {
 				return 0;
 			}
 		}
 	}
 	for (i = 0; i < 0x800; i++) {
-		if (cm_CrimeEvidenceLinks[i].owner != -1 && cm_CrimeEvidenceLinks[i].key != -1) {
-			if (vfs_fwrite(&cm_CrimeEvidenceLinks[i].owner, 4, 1, fp) == -1) {
+		if (((CRIME_EVIDENCE_LINK_RECORD*) cm_CrimeEvidenceLinks)[i].owner_entity_id != -1 &&
+			((CRIME_EVIDENCE_LINK_RECORD*) cm_CrimeEvidenceLinks)[i].crime_record_id != -1) {
+			if (vfs_fwrite(&((CRIME_EVIDENCE_LINK_RECORD*) cm_CrimeEvidenceLinks)[i].owner_entity_id, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&cm_CrimeEvidenceLinks[i].key, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((CRIME_EVIDENCE_LINK_RECORD*) cm_CrimeEvidenceLinks)[i].crime_record_id, 4, 1, fp) == -1) {
 				return 0;
 			}
 		}

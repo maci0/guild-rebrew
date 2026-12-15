@@ -202,10 +202,10 @@ void ai_RunResourceMaster(Master47de* master)
 				((HE_MESSAGE_HEADER*) m)->f_c.s32 = h->entity_id.s32;
 				((HE_MESSAGE_HEADER*) m)->f_10 = 0;
 				((HE_MESSAGE_HEADER*) m)->f_14 = 0;
-				((HE_MESSAGE_HEADER*) m)->f_28 = *(int*) &gm_GameTime;
-				((HE_MESSAGE_HEADER*) m)->f_2c.s32 = gm_GameTimeHour;
-				((HE_MESSAGE_HEADER*) m)->f_30 = gm_GameTimeSliceDword;
-				((HE_MESSAGE_HEADER*) m)->f_34.s16 = gm_GameTimeTailWord;
+				((HE_MESSAGE_HEADER*) m)->game_time = *(int*) &gm_GameTime;
+				((HE_MESSAGE_HEADER*) m)->game_time_hour.s32 = gm_GameTimeHour;
+				((HE_MESSAGE_HEADER*) m)->game_time_slice = gm_GameTimeSliceDword;
+				((HE_MESSAGE_HEADER*) m)->game_time_tail.s16 = gm_GameTimeTailWord;
 				m[0x36] = 1;
 				*(int*) (m + 0x58) = h->entity_id.s32;
 				*(int*) (m + 0x5c) = ((OBJECT_INSTANCE*) prod_slot)->entity_id.s32;

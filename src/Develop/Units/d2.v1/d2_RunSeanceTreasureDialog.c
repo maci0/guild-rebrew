@@ -2,9 +2,10 @@
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 #pragma intrinsic(memset)
 
 /* SIZE 0x21c */
@@ -67,19 +68,24 @@ void d2_RunSeanceTreasureDialog(char* e, char* res)
 		char ev[0xf8];
 
 		amt = MIN(MAX((int) (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.25f), 0x27100), 0xc3500);
-		cm_RequestMoveCredits(((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle, -1, gm_ActiveTownIndex, amt);
+		cm_RequestMoveCredits(
+			((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot].handle,
+			-1,
+			gm_ActiveTownIndex,
+			amt
+		);
 		memset(ev, 0, sizeof(ev));
 		ev[4] = 0x8e;
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = ((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle;
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = ((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot].handle;
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = *(int*) (e + 1);
-		((HE_MESSAGE_HEADER*) ev)->f_28 = (*(int*)&gm_GameTime);
-		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
-		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) ev)->f_34.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) ev)->game_time = (*(int*) &gm_GameTime);
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.s16 = gm_GameTimeTailWord;
 		ev[0x36] = 1;
 		*(int*) (ev + 0x58) = amt;
 		cm_SendCopyEntityData(ev);
-		gm_IncreaseEntityStat(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 3);
+		gm_IncreaseEntityStat(&((struct house*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 3);
 	}
 	h = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
 	d2_SetOverlayAnimation(0, 0);

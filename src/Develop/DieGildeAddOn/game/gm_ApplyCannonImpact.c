@@ -315,10 +315,10 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 						((int*) gm_EntityIdField)[(*(unsigned short*) (p + 0x27) & 0xffff) * 0x87];
 				}
 				((HE_MESSAGE_ENVELOPE*) msg)->f_c = *(int*) (p + 1);
-				((HE_MESSAGE_ENVELOPE*) msg)->f_28 = *(int*) &gm_GameTime;
-				((HE_MESSAGE_ENVELOPE*) msg)->f_2c = gm_GameTimeHour;
-				((HE_MESSAGE_ENVELOPE*) msg)->f_30 = gm_GameTimeSliceDword;
-				((HE_MESSAGE_ENVELOPE*) msg)->f_34 = gm_GameTimeTailWord;
+				((HE_MESSAGE_ENVELOPE*) msg)->game_time = *(int*) &gm_GameTime;
+				((HE_MESSAGE_ENVELOPE*) msg)->game_time_hour = gm_GameTimeHour;
+				((HE_MESSAGE_ENVELOPE*) msg)->game_time_slice = gm_GameTimeSliceDword;
+				((HE_MESSAGE_ENVELOPE*) msg)->game_time_tail = gm_GameTimeTailWord;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = *(int*) (p + 1);
 				*(int*) (msg + 0x5c) = out.slot[i].strength;

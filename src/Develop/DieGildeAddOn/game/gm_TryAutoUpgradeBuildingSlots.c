@@ -5,8 +5,8 @@
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -48,7 +48,7 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 	char buf[0x400];
 	BUILDING_RECORD* h;
 	HE_ACTION_RECORD* it;
-	BUILDING_PROTOTYPE * r;
+	BUILDING_PROTOTYPE* r;
 	int x;
 	int y;
 	int dx;
@@ -66,12 +66,13 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 	}
 	x = *(unsigned char*) (building + 0x1c);
 	y = *(unsigned char*) (building + 0x1d);
-	for (it = he_StartHandlungSearch(2, 0, 0x12, 3, *(int*) (owner->home_building.p + 1)); it != 0; it = he_fn_Handlung()) {
+	for (it = he_StartHandlungSearch(2, 0, 0x12, 3, *(int*) (owner->home_building.p + 1)); it != 0;
+		 it = he_fn_Handlung()) {
 		x += it->f_b0;
 		y += it->f_b4.s32;
 	}
 	h = (BUILDING_RECORD*) owner->home_building.p;
-	r = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[h->type.u8];
+	r = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[h->type.u8];
 	dy = r->dimension_241 - y;
 	dx = r->dimension_240 - x;
 	if (dx <= 0 && dy <= 0) {
@@ -82,12 +83,12 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x12;
-	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((Ent*)gm_EntitySlotTable)[h->slot_index.u16].handle;
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((Ent*) gm_EntitySlotTable)[h->slot_index.u16].handle;
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = h->entity_id.s32;
-	((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x64) = 1;
 	*(int*) (msg + 0x58) = *(int*) (building + 2);
@@ -96,7 +97,12 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 	n = *(int*) (msg + 0x5c) + *(int*) (msg + 0x60);
 	cm_SendLogAction(str_AI_Slots);
 	cm_SendCopyEntityData(msg);
-	cm_RequestMoveCredits(-1, ((Ent*)gm_EntitySlotTable)[*(unsigned short*) (owner->home_building.p + 0x27)].handle, (*(char*)&gm_ActiveTownIndex), 0x1f40);
+	cm_RequestMoveCredits(
+		-1,
+		((Ent*) gm_EntitySlotTable)[*(unsigned short*) (owner->home_building.p + 0x27)].handle,
+		(*(char*) &gm_ActiveTownIndex),
+		0x1f40
+	);
 	switch (main_GetLanguage()) {
 	case 0:
 		if (n == 1) {
@@ -116,7 +122,17 @@ void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chan
 		break;
 	}
 	h = (BUILDING_RECORD*) owner->home_building.p;
-	he_MessageBoxQuickjump(((Ent*)gm_EntitySlotTable)[h->slot_index.u16].handle, ((Ent*)gm_EntitySlotTable)[h->slot_index.u16].handle, buf, 0, 0x60b, h->entity_id.s32, -1, 0, 0);
+	he_MessageBoxQuickjump(
+		((Ent*) gm_EntitySlotTable)[h->slot_index.u16].handle,
+		((Ent*) gm_EntitySlotTable)[h->slot_index.u16].handle,
+		buf,
+		0,
+		0x60b,
+		h->entity_id.s32,
+		-1,
+		0,
+		0
+	);
 	owner->f_1b8 -= n * 8000;
 	cm_SendTraceEnd(str_AI_Slots);
 	owner->f_1c8.s32 |= 8;

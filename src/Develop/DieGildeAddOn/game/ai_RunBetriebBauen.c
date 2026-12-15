@@ -1,7 +1,7 @@
-#include <string.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+
+#include <string.h>
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -29,7 +29,13 @@ int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg)
 		if (owner_building == 0) {
 			return 0;
 		}
-		gm_BuyBuilding(*(int*) (building_spec + 4), *(int*) (actor + 4), ((HE_ACTION_RECORD*) owner_building)->f_b0, owner_building, 1);
+		gm_BuyBuilding(
+			*(int*) (building_spec + 4),
+			*(int*) (actor + 4),
+			((HE_ACTION_RECORD*) owner_building)->f_b0,
+			owner_building,
+			1
+		);
 		return 0x13;
 	}
 	if (*target_arg == 4) {
@@ -38,18 +44,24 @@ int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg)
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (target_arg + 4);
 		msg[0x36] = 1;
-		((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (target_arg + 4);
 		cm_SendLogAction(str_building_upgrade);
-		cm_RequestMoveCredits(-1, *(int*) (actor + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (building_spec + 4)) * 0.3f));
+		cm_RequestMoveCredits(
+			-1,
+			*(int*) (actor + 4),
+			(*(char*) &gm_ActiveTownIndex),
+			(gm_GetTypeProductValue(*(int*) (building_spec + 4)) * 0.3f)
+		);
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(str_building_upgrade);
 		return 0x13;
 	}
-	if (((int (*)(char* actor, char* building_spec, char* target_arg)) amt_ExecGebaeudeBauen)(actor, building_spec, target_arg) != 0) {
+	if (((int (*)(char* actor, char* building_spec, char* target_arg))
+			 amt_ExecGebaeudeBauen)(actor, building_spec, target_arg) != 0) {
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x1000000, 0);
 		return 0x13;
 	}

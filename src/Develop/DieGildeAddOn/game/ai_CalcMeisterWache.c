@@ -1,36 +1,36 @@
-#include "client_table_names.h"
-#include <string.h>
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/client_types.h"
+#include "client_table_names.h"
+
+#include <string.h>
 extern LightState ai_MeisterDebugState;
 extern int ai_MeisterAssignedEntityId;
 extern pos14_7f4c00 gm_GameTime;
-void *gm_QueryEntities(int, int, int, int, int);
-void ai_CollectGoodsResources(char *, char *);
-void ai_PlanMeisterSupplies(char *, char *, int);
-void ai_ArmMeisterWorkers(char *, char *);
-void ai_MeisterCollectTrans(char *);
-void ai_MeisterTrade(char *, char *);
-void ai_ManageMeisterWorkers(char *);
-void gm_TryAutoUpgradeBuildingSlots(char *, char *, int);
-void ai_RequestAusbauUpgrade(char *, char *, int);
-void ai_BuyStallGoods(char *);
-void ai_FlagIdleWorkersForRecovery(char *);
-void ai_DispatchWorkerRecovery(char *);
-char *ai_CalcAngriff(char *, int);
+void* gm_QueryEntities(int, int, int, int, int);
+void ai_CollectGoodsResources(char*, char*);
+void ai_PlanMeisterSupplies(char*, char*, int);
+void ai_ArmMeisterWorkers(char*, char*);
+void ai_MeisterCollectTrans(char*);
+void ai_MeisterTrade(char*, char*);
+void ai_ManageMeisterWorkers(char*);
+void gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
+void ai_RequestAusbauUpgrade(char*, char*, int);
+void ai_BuyStallGoods(char*);
+void ai_FlagIdleWorkersForRecovery(char*);
+void ai_DispatchWorkerRecovery(char*);
+char* ai_CalcAngriff(char*, int);
 unsigned short gm_RandomMod(int);
 double gm_RandomFloat01(void);
-void *cm_SendCopyEntityData(char *);
-void *gm_StartFilteredEntitySearch(int, int);
-void *gm_FindNextFilteredEntity(void);
-int gm_PosToStatsGrid(int, int *, int *);
+void* cm_SendCopyEntityData(char*);
+void* gm_StartFilteredEntitySearch(int, int);
+void* gm_FindNextFilteredEntity(void);
+int gm_PosToStatsGrid(int, int*, int*);
 int gm_GetEntityRelation(unsigned short, unsigned short);
-char *gm_SetupEntityQuery(char *);
-BUILDING_RECORD*gm_SearchTable67(int);
+char* gm_SetupEntityQuery(char*);
+BUILDING_RECORD* gm_SearchTable67(int);
 
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[];
@@ -227,10 +227,10 @@ city:
 		n = i * 0x21c;
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (n + (ENTITY_TABLE_BASE + 4));
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
-		((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
-		((HE_MESSAGE_HEADER*) msg)->f_34.u16 = gm_GameTime.d;
+		((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTime.d;
 		msg[0x36] = 2;
 		*(int*) (msg + 0x58) = *(int*) (res + 1);
 		*(int*) (msg + 0x5c) = bld->entity_id.s32;
@@ -331,10 +331,10 @@ check:
 			n = i * 0x21c;
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (n + (ENTITY_TABLE_BASE + 4));
 			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
-			((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-			((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
-			((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
-			((HE_MESSAGE_HEADER*) msg)->f_34.u16 = gm_GameTime.d;
+			((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
+			((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
+			((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTime.d;
 			msg[0x36] = 1;
 			*(int*) (msg + 0x5c) = *(int*) (res + 1);
 			*(int*) (msg + 0x60) = bld->entity_id.s32;
@@ -384,10 +384,10 @@ umland:
 	n = i * 0x21c;
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (n + (ENTITY_TABLE_BASE + 4));
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
-	((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime.a;
-	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
-	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
-	((HE_MESSAGE_HEADER*) msg)->f_34.u16 = gm_GameTime.d;
+	((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTime.d;
 	msg[0x36] = 2;
 	action = gm_RandomMod(8);
 	strcpy(msg + 0x58, g_AmbushLocationNames[action & 0xffff]);

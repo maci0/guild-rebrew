@@ -128729,3 +128729,850 @@ kind = "GLOBAL"
 note = "mss32.dll _AIL_sample_loop_count@4; PE IAT slot, linker/loader owns four bytes"
 updated_by = "data"
 updated_at = "2026-12-15T03:57:29+00:00"
+
+["GOLD.0x005eb2e8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stream_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stream_ms_position@12; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb2f0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_end_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_end_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb2f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_resume_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_resume_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb2f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_start_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_start_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb2fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_init_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_init_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb300"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_get_timer_highest_delay"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_get_timer_highest_delay@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb304"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_allocate_sample_handle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_allocate_sample_handle@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb30c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_digital_handle_reacquire"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_digital_handle_reacquire@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb318"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_waveOutOpen"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_waveOutOpen@16; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb31c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_get_preference"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_get_preference@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb324"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_shutdown"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_shutdown@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb328"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_startup"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_startup@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb330"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_ms_position@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb334"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_loop_count@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb338"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_pause_stream"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_pause_stream@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb33c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_volume@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb344"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_start_stream"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_start_stream@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb350"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_pan"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_pan@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb354"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_loop_count@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLD.0x005eb358"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_volume@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:04:50+00:00"
+
+["GOLDTL.0x0066239c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_file"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_file@12; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_type"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_type@12; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_loop_count@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623ac"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_get_preference"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_get_preference@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623b4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_startup"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_startup@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623c0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_init_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_init_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623c4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_start_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_start_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623c8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stop_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stop_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623cc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_resume_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_resume_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623d0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_end_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_end_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623dc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_volume@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623e4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_pan"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_pan@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623ec"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_active_sample_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_active_sample_count@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623f4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_sample_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_sample_ms_position@12; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623f8"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_sample_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_sample_position@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x006623fc"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_ms_position@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662400"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_register_EOS_callback"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_register_EOS_callback@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x0066240c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_start_stream"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_start_stream@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662410"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_pause_stream"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_pause_stream@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662414"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_playback_rate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_playback_rate@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662418"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_volume@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x0066241c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_pan"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_pan@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662420"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_loop_count@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662424"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_ms_position@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x0066242c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stream_playback_rate"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stream_playback_rate@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662430"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stream_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stream_volume@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662434"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stream_pan"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stream_pan@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662438"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stream_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stream_loop_count@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x0066243c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stream_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stream_ms_position@12; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662440"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_register_stream_callback"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_register_stream_callback@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662444"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_get_timer_highest_delay"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_get_timer_highest_delay@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662448"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_allocate_sample_handle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_allocate_sample_handle@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662458"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_digital_handle_reacquire"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_digital_handle_reacquire@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x0066245c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_shutdown"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_shutdown@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDTL.0x00662460"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_waveOutOpen"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_waveOutOpen@16; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:09+00:00"
+
+["GOLDDE.0x00615330"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_loop_count@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615338"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_get_preference"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_get_preference@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615340"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_startup"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_startup@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615348"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_release_sample_handle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_release_sample_handle@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x0061534c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_init_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_init_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615350"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_start_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_start_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615354"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_resume_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_resume_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615358"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_end_sample"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_end_sample@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x0061535c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_volume@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615360"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_sample_pan"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_sample_pan@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615368"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_close_stream"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_close_stream@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x0061536c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_start_stream"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_start_stream@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615370"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_pause_stream"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_pause_stream@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615374"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_volume"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_volume@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615378"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_loop_count"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_loop_count@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x0061537c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_set_stream_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_set_stream_ms_position@8; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615384"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_stream_ms_position"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_stream_ms_position@12; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x00615388"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_get_timer_highest_delay"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_get_timer_highest_delay@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x0061538c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_allocate_sample_handle"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_allocate_sample_handle@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x0061539c"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_digital_handle_reacquire"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_digital_handle_reacquire@4; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x006153a0"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_shutdown"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_shutdown@0; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"
+
+["GOLDDE.0x006153a4"]
+storage_kind = "import"
+type = "void *"
+name = "imp_AIL_waveOutOpen"
+size = 4
+section = ".rdata"
+kind = "GLOBAL"
+note = "mss32.dll _AIL_waveOutOpen@16; exact PE IAT slot, linker/loader owns four-byte pointer; generic pointer type only"
+updated_by = "data"
+updated_at = "2026-12-15T04:05:20+00:00"

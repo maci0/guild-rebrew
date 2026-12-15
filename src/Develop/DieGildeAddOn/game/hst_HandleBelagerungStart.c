@@ -1,11 +1,10 @@
 #include <string.h>
 
-
 /* SIZE 0xe */
 
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void cm_SendCopyEntityData(void*);
@@ -20,7 +19,7 @@ int hst_HandleBelagerungStart(void)
 	m[4] = 0x7f;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 	((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
-	((HE_MESSAGE_HEADER*) m)->f_2c.s16 = 8;
+	((HE_MESSAGE_HEADER*) m)->game_time_hour.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	m[0x36] = 1;
 	for (p = gm_EntityIdField; (int) p < (int) (gm_EntityIdField + 0x65400); p += 0x21c) {

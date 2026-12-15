@@ -1,9 +1,10 @@
-#include <string.h>
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
 extern char* g_entity_type_table;
 extern int io_RightButtonReleased;
 extern int gm_GameTime;
@@ -186,12 +187,12 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 							pkt[0x36] = 1;
 							((HE_MESSAGE_HEADER*) pkt)->f_8.s32 =
 								*&((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
-							((HE_MESSAGE_HEADER*) pkt)->f_28 = gm_GameTime;
-							((HE_MESSAGE_HEADER*) pkt)->f_30 = gm_GameTimeSliceDword;
+							((HE_MESSAGE_HEADER*) pkt)->game_time = gm_GameTime;
+							((HE_MESSAGE_HEADER*) pkt)->game_time_slice = gm_GameTimeSliceDword;
 							((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = *(int*) (1 + targetBuilding);
 							*(unsigned short*) (pkt + 0x5a) = ids[j];
-							((HE_MESSAGE_HEADER*) pkt)->f_34.s16 = gm_GameTimeTailWord;
-							(*((HE_MESSAGE_HEADER*) pkt)).f_2c.s32 = gm_GameTimeHour;
+							((HE_MESSAGE_HEADER*) pkt)->game_time_tail.s16 = gm_GameTimeTailWord;
+							(*((HE_MESSAGE_HEADER*) pkt)).game_time_hour.s32 = gm_GameTimeHour;
 							*(int*) (pkt + 0x5c) = *(volatile int*) (a1 + 2);
 							j = 0;
 							p = (int) gm_EntityIdField;

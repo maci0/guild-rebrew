@@ -1,18 +1,17 @@
-#include "client_table_names.h"
-#include <stdio.h>
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/client_types.h"
+#include "client_table_names.h"
+
+#include <stdio.h>
+#include <string.h>
 typedef struct {
 	unsigned short demand;
 	unsigned short supply;
 	char pad4[0x14];
 } Cell99ef80;
-
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_SlotTableKindView[];
@@ -270,10 +269,10 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 			idx = bld->slot_index.u16;
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) ((char*) gm_EntityIdField + idx * sizeof(ENTITY_RECORD));
 			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
-			((HE_MESSAGE_HEADER*) msg)->f_28 = *(int*) &gm_GameTime;
-			((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
-			((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
-			((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTime.d;
+			((HE_MESSAGE_HEADER*) msg)->game_time = *(int*) &gm_GameTime;
+			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
+			((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
+			((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTime.d;
 			msg[0x36] = 2;
 			*(int*) (msg + 0x58) = -1;
 			*(int*) (msg + 0x5c) = *(int*) (cand + 1);
@@ -315,10 +314,10 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 		idx = bld->slot_index.u16;
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) ((char*) gm_EntityIdField + idx * sizeof(ENTITY_RECORD));
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
-		((HE_MESSAGE_HEADER*) msg)->f_28 = *(int*) &gm_GameTime;
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
-		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTime.d;
+		((HE_MESSAGE_HEADER*) msg)->game_time = *(int*) &gm_GameTime;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTime.d;
 		msg[0x36] = 2;
 		r = gm_RandomMod(8);
 		strcpy(msg + 0x58, g_AmbushLocationNames[r]);

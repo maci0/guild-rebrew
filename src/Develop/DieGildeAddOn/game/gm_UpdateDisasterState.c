@@ -144,17 +144,17 @@ int gm_UpdateDisasterState()
 	if (nextPhase == 1) {
 		ev[4] = 'Y';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->game_time = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
-		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
-		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
 		ev[0x36] = copySize;
 		*(int*) (ev + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
-		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
-		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
-		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) ev)->game_time = gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour < 0x17 && (unsigned short) gm_GameTimeHour >= 7) {
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(copySize) & 0xffff) * 30, 0);
@@ -174,11 +174,11 @@ int gm_UpdateDisasterState()
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		*(int*) (ev + 0x58) = -1;
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
-		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
-		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time = gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
 		ev[0x36] = 1;
-		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
 		*(int*) (ev + 0x9c) = 1000;
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour >= 0x17) {
@@ -198,11 +198,11 @@ int gm_UpdateDisasterState()
 	state3:
 		ev[4] = 'P';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
-		((HE_MESSAGE_HEADER*) ev)->f_28 = gm_GameTime;
+		((HE_MESSAGE_HEADER*) ev)->game_time = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
-		((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = gm_GameTimeHour;
-		((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) ev)->f_34.u16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) ev)->game_time_tail.u16 = gm_GameTimeTailWord;
 		ev[0x36] = copySize;
 		*(int*) (ev + 0x58) = -1;
 		*(int*) (ev + 0x9c) = 1000;

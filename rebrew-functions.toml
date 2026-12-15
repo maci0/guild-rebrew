@@ -884208,15 +884208,15 @@ source_hash = "bc36bd7c214bb04787c1a89c95fb9dadc6f5419a413a8cb85a3197d5a2274f07"
 evidence = "The GOLD reference at 0x004aef10 matches the GOLDTL body byte for byte under the shared definition, including the inline block-fill __asm; the GOLDTL target records the reviewed original-assembly evidence for the same definition (see its documented assembly). Whole function is NOT assembly: only the small fill block, per the wave2 decision on the align-up fill/copy prelude."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c".fill0_5dc5e0.GOLDTL]
-source_hash = "77a8445c8cfe988435f6202a2eef9fb5ab0800c7b5d5bb950240b1046fbaa71d"
+source_hash = "0b0285254724b49b700821663af2bec9b441285055cd2919278b1442c93fc72b"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x5dc69a, 0x5dc740, 0x5dc797, 0x5dc83d, matching the documented original-assembly family (725 native sites; see existing receipts). Only this block is assembly; the rest of the definition is C."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c".fill0_5dc5e0.GOLD]
-source_hash = "77a8445c8cfe988435f6202a2eef9fb5ab0800c7b5d5bb950240b1046fbaa71d"
+source_hash = "0b0285254724b49b700821663af2bec9b441285055cd2919278b1442c93fc72b"
 evidence = "Reviewed native operand homing and fixed EBX count, LEA ECX,[EDI+EDI*2], AND ECX,3 and three REP STOS passes. This is the same fixed-register original inline-assembly family documented for the GoldTL definition. Native cores start at 0x5d017a, 0x5d0220, 0x5d0277 and 0x5d031d."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c".fill0_5dc5e0.GOLDDE]
-source_hash = "77a8445c8cfe988435f6202a2eef9fb5ab0800c7b5d5bb950240b1046fbaa71d"
+source_hash = "0b0285254724b49b700821663af2bec9b441285055cd2919278b1442c93fc72b"
 evidence = "Reviewed native operand homing and fixed EBX count, LEA ECX,[EDI+EDI*2], AND ECX,3 and three REP STOS passes. This is the same fixed-register original inline-assembly family documented for the GoldTL definition. Native cores start at 0x5bdc3a, 0x5bdce0, 0x5bdd37 and 0x5bdddd."
 
 [source.definitions."src/Develop/Units/m_alloc/CreateEmitter.c".CreateEmitter.GOLD]

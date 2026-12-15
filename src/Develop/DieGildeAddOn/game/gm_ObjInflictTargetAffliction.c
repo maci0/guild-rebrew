@@ -51,10 +51,10 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 			return 0;
 		}
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (cmd + 4);
-		((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime;
-		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
-		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime;
+		((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = ((BUILDING_RECORD*) esi)->entity_id.s32;
 		*(short*) (msg + 0x6e) = 0x177;
 		msg[4] = 0x76;
@@ -80,11 +80,11 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		return 0;
 	}
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (cmd + 4);
-	((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime;
-	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
-	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime;
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTimeHour;
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 	esi = esi;
-	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = ((BUILDING_RECORD*) esi)->entity_id.s32;
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	msg[4] = 0x76;

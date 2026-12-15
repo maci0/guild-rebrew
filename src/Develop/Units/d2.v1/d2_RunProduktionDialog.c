@@ -30,8 +30,8 @@
 #define PROD_WINDOW_SCROLL 0x10161a0
 #define PROD_WINDOW_LIMIT 0x10161b4
 #endif
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -48,7 +48,10 @@ extern int gm_GameTime;
 #define PROD_CLOCK_8 ((int) &gm_GameTimeSliceDword)
 #define PROD_CLOCK_12 ((int) &gm_GameTimeTailWord)
 #define PROD_PLAYER_SELECTION ((int) &sv_SelectedBuilding)
-typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } BUILDING_ROW;
+typedef struct {
+	unsigned char kind;
+	unsigned char unknown01[0x24c];
+} BUILDING_ROW;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern char str_Handel_Handel_PRODUKTION[25];
 
@@ -304,10 +307,11 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 												*(unsigned int*) (gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID);
 										}
 										v34 = *(unsigned int*) (building + 1);
-										((HE_MESSAGE_HEADER*) tmpl)->f_28 = *(int*) PROD_CLOCK_0;
-										((HE_MESSAGE_HEADER*) tmpl)->f_2c.s32 = *(int*) PROD_CLOCK_4;
-										((HE_MESSAGE_HEADER*) tmpl)->f_30 = *(int*) PROD_CLOCK_8;
-										((HE_MESSAGE_HEADER*) tmpl)->f_34.u16 = *(unsigned short*) PROD_CLOCK_12;
+										((HE_MESSAGE_HEADER*) tmpl)->game_time = *(int*) PROD_CLOCK_0;
+										((HE_MESSAGE_HEADER*) tmpl)->game_time_hour.s32 = *(int*) PROD_CLOCK_4;
+										((HE_MESSAGE_HEADER*) tmpl)->game_time_slice = *(int*) PROD_CLOCK_8;
+										((HE_MESSAGE_HEADER*) tmpl)->game_time_tail.u16 =
+											*(unsigned short*) PROD_CLOCK_12;
 										*(unsigned short*) (tmpl + 0x58) = *(unsigned short*) (row2 + PROD_ROWS);
 										((HE_MESSAGE_HEADER*) tmpl)->f_c.s32 = v34;
 										((HE_MESSAGE_HEADER*) tmpl)->f_10 = ok;

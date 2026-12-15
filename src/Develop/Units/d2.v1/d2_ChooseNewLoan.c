@@ -1,11 +1,11 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+
+#include <string.h>
 #pragma intrinsic(memset)
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
 
 /* SIZE 0xc */
 struct want {
@@ -23,12 +23,11 @@ struct line {
 	int slot;
 };
 
-
-#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ab670;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -59,7 +58,7 @@ void d2_ChooseNewLoan(char* p)
 	int j;
 
 	memset(list, 0, sizeof(list));
-	gm_GenerateLoanOffers(p, &((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 3, src);
+	gm_GenerateLoanOffers(p, &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 3, src);
 	j = 0;
 	for (i = 0; i < 3; i++) {
 		if (src[i].n > 0) {
@@ -78,7 +77,8 @@ void d2_ChooseNewLoan(char* p)
 	io_AppendText((char*) (0x18d1), *(unsigned short*) (p + 0x25), p);
 	for (i = 0; i < 3; i++) {
 		if (list[i].n > 0) {
-			list[i].handle = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x18d2), list[i].n, list[i].y, list[i].x, 0x5d));
+			list[i].handle =
+				d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x18d2), list[i].n, list[i].y, list[i].x, 0x5d));
 		}
 	}
 	io_AppendText((char*) (0x18d3));
@@ -94,22 +94,28 @@ void d2_ChooseNewLoan(char* p)
 				}
 			}
 			continue;
-found:
+		found:
 			memset(ev, 0, sizeof(ev));
 			ev[4] = 0x23;
-			((HE_MESSAGE_HEADER*) ev)->f_8.s32 = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_id;
+			((HE_MESSAGE_HEADER*) ev)->f_8.s32 =
+				((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_id;
 			((HE_MESSAGE_HEADER*) ev)->f_c.s32 = *(int*) (p + 1);
-			((HE_MESSAGE_HEADER*) ev)->f_28 = (*(int*)&gm_GameTime);
-			((HE_MESSAGE_HEADER*) ev)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
-			((HE_MESSAGE_HEADER*) ev)->f_30 = gm_GameTimeSliceDword;
-			((HE_MESSAGE_HEADER*) ev)->f_34.s16 = gm_GameTimeTailWord;
+			((HE_MESSAGE_HEADER*) ev)->game_time = (*(int*) &gm_GameTime);
+			((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
+			((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;
+			((HE_MESSAGE_HEADER*) ev)->game_time_tail.s16 = gm_GameTimeTailWord;
 			ev[0x36] = 0x12;
 			((HE_MESSAGE_23*) ev)->f_58 = *(int*) (p + 1);
-			((HE_MESSAGE_23*) ev)->f_5c = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+			((HE_MESSAGE_23*) ev)->f_5c = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 			((HE_MESSAGE_23*) ev)->f_60 = list[i].n;
 			((HE_MESSAGE_23*) ev)->f_64 = list[i].x;
 			((HE_MESSAGE_23*) ev)->f_6c = list[i].y;
-			cm_RequestTransferCurrencyNoKill(((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*) (p + 1), gm_ActiveTownIndex, list[i].n);
+			cm_RequestTransferCurrencyNoKill(
+				((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+				*(int*) (p + 1),
+				gm_ActiveTownIndex,
+				list[i].n
+			);
 			r = cm_SendCopyEntityData(ev);
 			while (cm_GetCommandStatus(r) == 0) {
 				main_RunFrameLoop(0, 0x677c7);

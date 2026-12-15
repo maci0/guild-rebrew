@@ -1,6 +1,6 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -44,7 +44,7 @@ int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 		memset(&req, 0, sizeof(req));
 		memset(&req.pad[2], -1, 0x20);
 		io_FormatTextBuffer(text, 0x9c);
-		req.c = (*(int*)&gm_TargetPersonTypeMask);
+		req.c = (*(int*) &gm_TargetPersonTypeMask);
 		req.a = 1;
 		req.size = 0x400;
 		req.kind = 6;
@@ -60,10 +60,10 @@ int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_SLOT*) r)->entity_id.s32;
 	msg[4] = 0xa3;
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
-	((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
-	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
-	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
-	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->game_time = (*(int*) &gm_GameTime);
+	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
+	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 	msg[0x36] = 1;
 	cm_SendCopyEntityData(msg);
 	if (e[2] == 6) {
