@@ -1,15 +1,24 @@
-typedef struct
-{
-	float a;
-	float b;
-	float c;
+typedef struct {
+	float x;
+	float y;
+	float z;
 } Vec3;
 /* SIZE 0xc */
 
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x00411580 */
-void d3_AnimateObjectTransform(char* a1, Vec3* a2, Vec3* a3, int a4, int a5)
+void d3_AnimateObjectTransform(char* object, Vec3* target_position, Vec3* target_rotation, int duration, int flags)
 {
-	d3_AnimateObjectToTransform(a1, a2->a, a2->b, a2->c, a3->a, a3->b, a3->c, a4, a5);
+	d3_AnimateObjectToTransform(
+		object,
+		target_position->x,
+		target_position->y,
+		target_position->z,
+		target_rotation->x,
+		target_rotation->y,
+		target_rotation->z,
+		duration,
+		flags
+	);
 }

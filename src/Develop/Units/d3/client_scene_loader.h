@@ -2,7 +2,7 @@
 #define CLIENT_SCENE_LOADER_H
 
 /* Inferred callback name; native calls pass three full-width integers. */
-typedef void (* SCENE_PROGRESS)(int stage, int done, int total);
+typedef void (*SCENE_PROGRESS)(int stage, int done, int total);
 
 #ifdef REBREW_GOLD
 void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress);
@@ -10,16 +10,21 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 #else
 /* Inferred context names; native callback reads match these five slots. */
 typedef struct SCENE_PROGRESS_CONTEXT {
-    SCENE_PROGRESS fn;
-    int id;
-    int total;
-    int count;
-    char skip;
+	SCENE_PROGRESS fn;
+	int id;
+	int total;
+	int count;
+	char skip;
 } SCENE_PROGRESS_CONTEXT;
 
 void d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS progress);
-void d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned char a3,
-    unsigned int a4, SCENE_PROGRESS progress);
+void d3_ConfigureSceneRenderQuality(
+	unsigned char floor_mipmapping,
+	int a2,
+	unsigned char texture_mip_skip,
+	unsigned int requested_shadow_texture_size,
+	SCENE_PROGRESS progress
+);
 void d3_ReloadSceneResources(int mask, int id, SCENE_PROGRESS progress);
 char d3_ReloadObjectResourcesCallback(char* object, SCENE_PROGRESS_CONTEXT* context);
 char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
@@ -67,7 +72,7 @@ void d3_PackTextureFlags(unsigned char* a, unsigned char* o1, unsigned char* o2)
 #endif
 
 #ifndef REBREW_SERVER
-char d3_SelectMatchingTextureSet(void *self, void *other);
+char d3_SelectMatchingTextureSet(void* self, void* other);
 #endif
 
 #ifndef REBREW_SERVER
@@ -86,7 +91,7 @@ int d3_SpawnBlutlacheEffect(char* e);
 #endif
 
 #ifndef REBREW_SERVER
-char d3_UpdateParticleSystem(unsigned char *P, int pos);
+char d3_UpdateParticleSystem(unsigned char* P, int pos);
 #endif
 
 #ifndef REBREW_SERVER

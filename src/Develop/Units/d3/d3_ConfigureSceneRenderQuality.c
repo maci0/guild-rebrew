@@ -23,29 +23,37 @@ void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x004325a0 */
-void d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned char a3, unsigned int a4, SCENE_PROGRESS progress)
+void d3_ConfigureSceneRenderQuality(
+	unsigned char floor_mipmapping,
+	int a2,
+	unsigned char texture_mip_skip,
+	unsigned int requested_shadow_texture_size,
+	SCENE_PROGRESS progress
+)
 {
-	int save;
-	unsigned int i;
-	unsigned int t;
+	int previous_context;
+	unsigned int context_index;
+	unsigned int max_shadow_texture_size;
 
-	save = d3_CurrentContextIndex;
+	previous_context = d3_CurrentContextIndex;
 	d3_ResetSceneAuxSlots();
-	for (i = 0; i < 64; i++) {
-		if (i != (unsigned int)save && ((Player*)d3_SceneContextSlots)[i].active != 0) {
-			d3_SelectSceneContext(i, 1);
+	for (context_index = 0; context_index < 64; context_index++) {
+		if (context_index != (unsigned int) previous_context &&
+			((Player*) d3_SceneContextSlots)[context_index].active != 0) {
+			d3_SelectSceneContext(context_index, 1);
 			d3_ResetSceneAuxSlots();
 		}
 	}
-	d3_SelectSceneContext(save, 1);
-	t = d3_ShadowMaxTextureSize;
+	d3_SelectSceneContext(previous_context, 1);
+	max_shadow_texture_size = d3_ShadowMaxTextureSize;
 	d3_ReleaseAllShadowTextures();
-	d3_RenderQualityFlags.on = a4 > 0;
-	d3_ShadowTextureSize = t < a4 ? t : a4;
+	d3_RenderQualityFlags.on = requested_shadow_texture_size > 0;
+	d3_ShadowTextureSize = max_shadow_texture_size < requested_shadow_texture_size ? max_shadow_texture_size
+																				   : requested_shadow_texture_size;
 	d3_AllocShadowTextures();
-	d3_SetFloorMipmapping(a1);
-	if (d3_TextureMipSkip != a3) {
-		d3_TextureMipSkip = a3;
+	d3_SetFloorMipmapping(floor_mipmapping);
+	if (d3_TextureMipSkip != texture_mip_skip) {
+		d3_TextureMipSkip = texture_mip_skip;
 		d3_ReloadSceneTextureSurfaces(progress);
 	}
 }
