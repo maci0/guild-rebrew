@@ -1,144 +1,153 @@
-/*
- * Resample a square byte image region with Hermite interpolation.
- *
- * base  image bytes, indexed as row * w + column
- * w     row stride, a power of two (it also masks the rolled coordinate)
- * x0    first column of the region
- * y0    first row of the region
- * size  region extent in x and y
- * step  sample spacing; samples are placed every step bytes and the rows and
- *       columns between two samples are blended
- */
+/* Resample a square byte image with Hermite interpolation.
+ * The power-of-two image size is both the row stride and wrap modulus. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define CLAMP(v) MIN(255.0f, MAX(v, 0.0f))
+#define CLAMP(interpolated_height) MIN(255.0f, MAX(interpolated_height, 0.0f))
 
 /* ADDRESS: GOLDTL 0x00441f90 */
-void d3_ResampleHeightMapRegion(unsigned char* base, int w, int x0, int y0, int size, int step)
+void d3_ResampleHeightMapRegion(
+	unsigned char* pixels,
+	int image_size,
+	int first_column,
+	int first_row,
+	int region_size,
+	int sample_spacing
+)
 {
-	float inv;
-	float t;
-	float f1;
-	float f2;
-	float f3;
-	float f4;
-	float v;
-	int mask;
-	int x1;
-	int y1;
-	int x;
-	int y;
-	int xx;
-	int yy;
-	int j;
-	int i;
-	int y2;
-	int rowbase;
-	int rows;
-	int idx;
-	int ym;
-	unsigned char* out;
-	unsigned char* img;
+	float parameter_step;
+	float parameter;
+	float start_height;
+	float end_height;
+	float start_tangent;
+	float end_tangent;
+	float interpolated_height;
+	int wrap_mask;
+	int column_limit;
+	int row_limit;
+	int first_sample_column;
+	int first_sample_row;
+	int sample_column;
+	int sample_row;
+	int output_row;
+	int sample_offset;
+	int next_wrapped_row;
+	int row_offset;
+	int rows_remaining;
+	int segment_column;
+	int image_row;
+	unsigned char* output_pixel;
+	unsigned char* image;
 
-	if (step == 1) {
+	if (sample_spacing == 1) {
 		return;
 	}
-	x = x0;
-	x1 = MIN(w, MAX(x + size, 0));
-	y1 = MIN(w, MAX(y0 + size, 0));
-	inv = flt_1_0 / (float) step;
-	mask = w - 1;
-	while (x + step <= 0) {
-		x += step;
+	first_sample_column = first_column;
+	column_limit = MIN(image_size, MAX(first_sample_column + region_size, 0));
+	row_limit = MIN(image_size, MAX(first_row + region_size, 0));
+	parameter_step = flt_1_0 / (float) sample_spacing;
+	wrap_mask = image_size - 1;
+	while (first_sample_column + sample_spacing <= 0) {
+		first_sample_column += sample_spacing;
 	}
-	y = y0;
-	while (y + step <= 0) {
-		y += step;
+	first_sample_row = first_row;
+	while (first_sample_row + sample_spacing <= 0) {
+		first_sample_row += sample_spacing;
 	}
-	for (xx = x; xx < x1; xx += step) {
-		if (xx >= 0) {
-			for (yy = y; yy < y1; yy += step) {
-				float t;
-				float f1;
-				float f2;
-				float f3;
-				float f4;
-				float v;
-				int y2;
-				int ym;
-				int i;
-				int j;
-				unsigned char* out;
-				ym = yy & mask;
-				i = 1;
-				out = base + (yy + 1) * w + xx;
-				y2 = (yy + 1 + step - 1) & mask;
-				f1 = base[ym * w + xx];
-				f2 = base[y2 * w + xx];
-				f3 = (base[((ym + step) & mask) * w + xx] - base[((ym - step) & mask) * w + xx]);
-				f4 = (base[((y2 + step) & mask) * w + xx] - base[((y2 - step) & mask) * w + xx]);
-				t = inv;
-				j = yy + 1;
-				for (; i < step; i++) {
-					if (j >= w) {
+	for (sample_column = first_sample_column; sample_column < column_limit; sample_column += sample_spacing) {
+		if (sample_column >= 0) {
+			for (sample_row = first_sample_row; sample_row < row_limit; sample_row += sample_spacing) {
+				float parameter;
+				float start_height;
+				float end_height;
+				float start_tangent;
+				float end_tangent;
+				float interpolated_height;
+				int next_wrapped_row;
+				int image_row;
+				int sample_offset;
+				int output_row;
+				unsigned char* output_pixel;
+				image_row = sample_row & wrap_mask;
+				sample_offset = 1;
+				output_pixel = pixels + (sample_row + 1) * image_size + sample_column;
+				next_wrapped_row = (sample_row + 1 + sample_spacing - 1) & wrap_mask;
+				start_height = pixels[image_row * image_size + sample_column];
+				end_height = pixels[next_wrapped_row * image_size + sample_column];
+				start_tangent =
+					(pixels[((image_row + sample_spacing) & wrap_mask) * image_size + sample_column] -
+					 pixels[((image_row - sample_spacing) & wrap_mask) * image_size + sample_column]);
+				end_tangent =
+					(pixels[((next_wrapped_row + sample_spacing) & wrap_mask) * image_size + sample_column] -
+					 pixels[((next_wrapped_row - sample_spacing) & wrap_mask) * image_size + sample_column]);
+				parameter = parameter_step;
+				output_row = sample_row + 1;
+				for (; sample_offset < sample_spacing; sample_offset++) {
+					if (output_row >= image_size) {
 						break;
 					}
-					if (j >= 0) {
-						v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
-						*out = (int) v;
+					if (output_row >= 0) {
+						interpolated_height = CLAMP(
+							d3_EvalHermiteSpline(start_height, end_height, start_tangent, end_tangent, parameter)
+						);
+						*output_pixel = (int) interpolated_height;
 					}
-					t += inv;
-					out += w;
-					j++;
+					parameter += parameter_step;
+					output_pixel += image_size;
+					output_row++;
 				}
 			}
 		}
 	}
-	ym = MAX(y, 0);
-	if (ym >= y1) {
+	image_row = MAX(first_sample_row, 0);
+	if (image_row >= row_limit) {
 		return;
 	}
-	rowbase = ym * w;
-	rows = y1 - ym;
+	row_offset = image_row * image_size;
+	rows_remaining = row_limit - image_row;
 	do {
-		float t;
-		float f1;
-		float f2;
-		float f3;
-		float f4;
-		float v;
-		int i;
-		int xm;
-		int x2;
-		xx = x;
-		while (xx < x1) {
-			idx = xx;
-			xx += step;
-			xm = idx & mask;
-			x2 = xx & mask;
-			f1 = base[rowbase + xm];
-			f2 = base[rowbase + x2];
-			f3 = (base[rowbase + ((xm + step) & mask)] - base[rowbase + ((xm - step) & mask)]);
-			f4 = (base[rowbase + ((x2 + step) & mask)] - base[rowbase + ((x2 - step) & mask)]);
-			t = inv;
-			for (i = 1; i < step; i++) {
-				if (idx + i >= w) {
+		float parameter;
+		float start_height;
+		float end_height;
+		float start_tangent;
+		float end_tangent;
+		float interpolated_height;
+		int sample_offset;
+		int wrapped_column;
+		int next_wrapped_column;
+		sample_column = first_sample_column;
+		while (sample_column < column_limit) {
+			segment_column = sample_column;
+			sample_column += sample_spacing;
+			wrapped_column = segment_column & wrap_mask;
+			next_wrapped_column = sample_column & wrap_mask;
+			start_height = pixels[row_offset + wrapped_column];
+			end_height = pixels[row_offset + next_wrapped_column];
+			start_tangent =
+				(pixels[row_offset + ((wrapped_column + sample_spacing) & wrap_mask)] -
+				 pixels[row_offset + ((wrapped_column - sample_spacing) & wrap_mask)]);
+			end_tangent =
+				(pixels[row_offset + ((next_wrapped_column + sample_spacing) & wrap_mask)] -
+				 pixels[row_offset + ((next_wrapped_column - sample_spacing) & wrap_mask)]);
+			parameter = parameter_step;
+			for (sample_offset = 1; sample_offset < sample_spacing; sample_offset++) {
+				if (segment_column + sample_offset >= image_size) {
 					break;
 				}
-				if (idx + i >= 0) {
-					v = CLAMP(d3_EvalHermiteSpline(f1, f2, f3, f4, t));
-					base[rowbase + i + idx] = (int) v;
+				if (segment_column + sample_offset >= 0) {
+					interpolated_height =
+						CLAMP(d3_EvalHermiteSpline(start_height, end_height, start_tangent, end_tangent, parameter));
+					pixels[row_offset + sample_offset + segment_column] = (int) interpolated_height;
 				}
-				t += inv;
+				parameter += parameter_step;
 			}
 		}
-		rowbase += w;
-		rows--;
-	} while (rows != 0);
+		row_offset += image_size;
+		rows_remaining--;
+	} while (rows_remaining != 0);
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Generated by the text lead pass. */
