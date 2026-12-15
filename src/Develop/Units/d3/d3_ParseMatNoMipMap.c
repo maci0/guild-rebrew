@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-int strtok(int, void*);
-int atoi(int);
+char* strtok(char* s, const char* delim);
+int atoi(const char* s);
 
 /* ADDRESS: GOLDDE 0x00442f80 */
 /* ADDRESS: GOLD 0x0044e960 */
@@ -10,6 +10,6 @@ void d3_ParseMatNoMipMap(int unused, char* ctx)
 {
 	char v;
 
-	v = atoi(strtok(0, (void*) &str_space));
+	v = atoi(strtok(0, str_space));
 	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc4) = v;
 }

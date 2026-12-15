@@ -3,7 +3,7 @@ extern char str_GetObjectHandle_not_found[];
 
 
 int d3_FindSceneObject(int, int, int, int);
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 

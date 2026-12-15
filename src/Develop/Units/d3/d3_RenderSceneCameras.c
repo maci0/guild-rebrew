@@ -9,7 +9,7 @@ void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, uns
 int d3_SetActiveCamera(int);
 void d3_RenderScene(int, int);
 int d3_UpdateScene(int, int, int, int);
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 
 extern unsigned char d3_Initialized;
 extern int d3_TopViewCamera;

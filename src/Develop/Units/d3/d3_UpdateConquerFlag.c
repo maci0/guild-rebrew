@@ -13,7 +13,7 @@ void d3_TransformPoint(char*, float*, float*);
 char* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_ApplyObjectAnimation(char*, char*, int);
 char SelectTextureSet(void*, void*, unsigned char, char);
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLD)
 #define FLAG_OWNER_OFF 0x200

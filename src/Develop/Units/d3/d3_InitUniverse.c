@@ -2,7 +2,7 @@
 extern int* d3_InteriorSupermap;
 extern char str_iu_universe_fmt[];
 
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 void d3_RebuildFloorMeshes(int);
 void d3_UniverseFloorInitNoop(int);
 void d3sm_Rebuild(int, int);

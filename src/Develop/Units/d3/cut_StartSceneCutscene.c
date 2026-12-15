@@ -12,7 +12,7 @@ typedef void(* CutsceneUiCallback)(char*, int, char*, int);
 
 int d3_FindFreeSceneContext(void);
 void d3_SelectSceneContext(int, int);
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 #include "Develop/Units/d3/client_scene_loader.h"
 void d3_SetFloorDetailLevel(char*, int, int);
 void d2_ClearSurface(int);

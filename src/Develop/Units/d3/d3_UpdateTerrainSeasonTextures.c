@@ -14,7 +14,7 @@ typedef struct FloorTex {
 
 int gm_GetSeason(char*);
 char* strstr(char*, char*);
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 int d3_ResolveTexturePath(char*);
 #include "Develop/Units/d3/client_scene_loader.h"
 

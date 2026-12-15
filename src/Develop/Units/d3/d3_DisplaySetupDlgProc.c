@@ -22,7 +22,7 @@ T41b1c0* d3_GetFormatName(int a1);
 int d3_GetFormatBpp(int a1, int a2);
 char* d3_FormatGuid(Guid* g, char* out);
 char* d3_FormatDisplayMode(int* v, char* buf);
-int sprintf(char* buf, char* fmt, ...);
+int sprintf(char* buf, const char* fmt, ...);
 
 /* Dialog procedure for the spionage message box: WM_INITDIALOG fills the
  * entries of the 0x508-stride table, WM_COMMAND rebuilds the selected row,

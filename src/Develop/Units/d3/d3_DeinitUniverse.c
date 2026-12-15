@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_du_universe_fmt[];
 
-int sprintf(char*, char*, ...);
+int sprintf(char*, const char*, ...);
 #ifdef REBREW_GOLD
 void d3_ReleaseFloorGeometryBuffers(int p);
 char d3_VisitSceneNodes(char*, char*, unsigned int, void*);
