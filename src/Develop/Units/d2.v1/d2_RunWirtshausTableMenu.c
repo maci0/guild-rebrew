@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 extern char str_contact_TRANSPORT[], str_contact_LAGER[], str_ob_MEISTERBRIEF[];
 
@@ -35,12 +36,17 @@ void d2_RunWirtshausTableMenu(char* app)
 	char* third;
 	char* fourth;
 
-
 #if defined(REBREW_GOLDDE)
 	/* DE initializes ESI first, then EBX, EDI and EBP. */
-	second = 0; first = 0; third = 0; fourth = 0;
+	second = 0;
+	first = 0;
+	third = 0;
+	fourth = 0;
 #else
-	fourth = 0; second = 0; first = 0; third = 0;
+	fourth = 0;
+	second = 0;
+	first = 0;
+	third = 0;
 #endif
 	obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH_germ");
 	if (obj != 0) {
@@ -63,11 +69,11 @@ void d2_RunWirtshausTableMenu(char* app)
 			}
 		}
 		d3_SetSubtreeVisible(obj, 1);
-	} else {
+	}
+	else {
 #if !defined(REBREW_GOLDDE)
 		strcpy(name, "ob_KARTENTISCH");
 #endif
-
 
 		obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH");
 		if (obj != 0) {
@@ -80,7 +86,6 @@ ready:
 	if (main_RunFrameLoop((int) d2_RunWirtshausTableMenu, 0x67fff) == 0) {
 		return;
 	}
-
 
 	for (;;) {
 		d2_OpenContactEinkaufPanel(app);
@@ -103,12 +108,14 @@ ready:
 			}
 			if (active == second) {
 				d2_ShowLagerOptions(app, *(int*) (app + 0x5d));
-			} else if (active == third) {
+			}
+			else if (active == third) {
 				d2_OpenMeisterbriefDialog(app);
-			} else if (active == fourth) {
-				*(int*) (fourth + 0x224) = 0;
+			}
+			else if (active == fourth) {
+				((D3_OBJECT*) fourth)->pick_mask = 0;
 				d3_SelectTavernCardTableCity();
-				*(int*) (fourth + 0x224) = 1;
+				((D3_OBJECT*) fourth)->pick_mask = 1;
 			}
 		}
 		if (main_RunFrameLoop((int) d2_RunWirtshausTableMenu, 0x67fff) == 0) {
