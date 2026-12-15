@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char *d3_SceneRenderListHead;
-extern int g_fc52f0, g_fb9598;
+extern char* d3_SceneRenderListHead;
+extern char* d3_ObjectListHead;
+extern int g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
 extern float flt_1;
@@ -8,41 +9,47 @@ extern float d3_ViewportCenterY;
 char d3_MatchObjectTypeMask(int, unsigned int);
 
 /* ADDRESS: GOLD 0x00438e60 */
-char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (* callback)(char*))
+char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (*callback)(char*))
 {
-    char* p;
-    unsigned int single;
+	char* p;
+	unsigned int single;
 
-    if (flags == 0)
-        return 0;
-    if (node != 0) {
-        single = flags & 0x200;
-        p = node;
-        do {
-            if (d3_MatchObjectTypeMask(*(int*) (p + 0x218), flags))
-                callback(p);
-            if (*(char**) (p + 0x1fc) != 0)
-                d3_VisitSceneNodes(scene, *(char**) (p + 0x1fc), flags & ~0x200U, callback);
-            if (single != 0)
-                break;
-            p = *(char**) (p + 0x1f0);
-            if (p != 0 && (p[0x210] & 1))
-                goto fail_1;
-        } while (p != 0);
-    } else {
-        if (scene == (char*) d3_ActiveScene) {
-            *(int*) (scene + 0x80) = g_fc52f0;
-            *(int*) (scene + 0x84) = (int) d3_SceneRootSentinelTail;
-            *(int*) (scene + 0xa4) = (int) d3_SceneRenderListHead;
-            *(int*) (scene + 0xa8) = g_fb9598;
-        }
-        p = *(char**) (scene + 0x80);
-        while (p != 0 && p != d3_SceneRootSentinel) {
-            d3_VisitSceneNodes(scene, p, flags, callback);
-            p = *(char**) (p + 0x1f0);
-        }
-    }
-    goto fail_1;
+	if (flags == 0) {
+		return 0;
+	}
+	if (node != 0) {
+		single = flags & 0x200;
+		p = node;
+		do {
+			if (d3_MatchObjectTypeMask(*(int*) (p + 0x218), flags)) {
+				callback(p);
+			}
+			if (*(char**) (p + 0x1fc) != 0) {
+				d3_VisitSceneNodes(scene, *(char**) (p + 0x1fc), flags & ~0x200U, callback);
+			}
+			if (single != 0) {
+				break;
+			}
+			p = *(char**) (p + 0x1f0);
+			if (p != 0 && (p[0x210] & 1)) {
+				goto fail_1;
+			}
+		} while (p != 0);
+	}
+	else {
+		if (scene == (char*) d3_ActiveScene) {
+			*(int*) (scene + 0x80) = (int) d3_ObjectListHead;
+			*(int*) (scene + 0x84) = (int) d3_SceneRootSentinelTail;
+			*(int*) (scene + 0xa4) = (int) d3_SceneRenderListHead;
+			*(int*) (scene + 0xa8) = g_fb9598;
+		}
+		p = *(char**) (scene + 0x80);
+		while (p != 0 && p != d3_SceneRootSentinel) {
+			d3_VisitSceneNodes(scene, p, flags, callback);
+			p = *(char**) (p + 0x1f0);
+		}
+	}
+	goto fail_1;
 fail_1:
 	return 1;
 }

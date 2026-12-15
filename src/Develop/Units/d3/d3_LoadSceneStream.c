@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/client_scene_loader.h"
-#include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
+
 #include <string.h>
 extern void* vfs_RootDir;
 extern unsigned char g_6339e4;
@@ -8,7 +9,7 @@ extern int d3_ActiveScene;
 extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
 extern int d3_CurrentFloor;
-extern char* g_fc52f0;
+extern char* d3_ObjectListHead;
 extern float g_5fcc74;
 extern float g_633b1c;
 extern float g_633b20;
@@ -63,7 +64,8 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 	g_6339e4 = 0;
 	if (stream != 0) {
 		s = stream;
-	} else {
+	}
+	else {
 		s = vfs_Tfopen(filename, "rb", vfs_RootDir);
 	}
 	if (s == 0) {
@@ -166,7 +168,7 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 		if (present != 0) {
 			d3_CurrentFloor = (int) d3_int_io_LoadFloor(s, version);
 		}
-		obj = g_fc52f0;
+		obj = d3_ObjectListHead;
 		while (obj != d3_SceneRootSentinel) {
 			if (*(int*) (obj + 0x218) == 3 && _strcmpi(name, obj) == 0) {
 				d3_MegaCamera = obj;
@@ -182,14 +184,15 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 		if (version >= 0x3a6c00a7) {
 			d3e_ReadSceneEvents(s);
 		}
-	} else {
+	}
+	else {
 		ReportClientMessage("Scene too old... Sorry!");
 	}
 	if (stream == 0) {
 		CloseVfsStream(s);
 	}
 	if (version < 0x3a6c00b1 && d3_CurrentFloor != 0) {
-		obj = g_fc52f0;
+		obj = d3_ObjectListHead;
 		while (obj != d3_SceneRootSentinel) {
 			if (*(int*) (obj + 0x218) == 7) {
 				clone = d3_DuplicateObject(obj);
@@ -205,10 +208,12 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 		clone = *(char**) 0x633df8;
 		if (clone != 0) {
 			d3sm_Build(clone, 0);
-		} else {
+		}
+		else {
 			(*(char**) 0x633df8) = d3sm_Create(0, -(*(int*) 0x633dcc), 1);
 		}
-	} else {
+	}
+	else {
 		clone = *(char**) 0x633df8;
 		if (clone != 0) {
 			d3sm_Destroy(clone);

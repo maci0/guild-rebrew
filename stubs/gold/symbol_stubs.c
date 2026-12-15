@@ -2060,7 +2060,6 @@ int g_fc2de0 = 0;
 char* g_fc2dec = 0;
 int g_fc4a40 = 0;
 int g_fc4c40 = 0;
-char* g_fc52f0 = 0;
 int g_fc5338 = 0;
 int g_fc5340 = 0;
 int g_fc5344 = 0;

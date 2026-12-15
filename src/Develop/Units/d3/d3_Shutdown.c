@@ -6,7 +6,7 @@ extern char* g_633448;
 extern int g_633444;
 extern char g_fd7c20;
 extern char g_fe7420;
-extern char* g_fc52f0;
+extern char* d3_ObjectListHead;
 extern char g_fc2700;
 extern char* g_fb98f4;
 extern char g_fb9280;
@@ -61,7 +61,7 @@ void d3_Shutdown(void)
 	do {
 		if (i != saved && *(int*) context != 0) {
 			d3_SelectSceneContext(i, 1);
-			while ((temp = g_fc52f0) != &g_fc2700) {
+			while ((temp = d3_ObjectListHead) != &g_fc2700) {
 				d3_DisposeObject(temp);
 			}
 			g_6338c4 = 0;
@@ -90,7 +90,7 @@ void d3_Shutdown(void)
 	if (saved != g_633444) {
 		d3_SelectSceneContext(saved, 1);
 	}
-	while ((temp = g_fc52f0) != &g_fc2700) {
+	while ((temp = d3_ObjectListHead) != &g_fc2700) {
 		d3_DisposeObject(temp);
 	}
 	temp = g_633738;

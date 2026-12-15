@@ -1,15 +1,20 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-extern int g_fc52f0;
+extern char* d3_ObjectListHead;
 extern int d3_SceneRootSentinelTail;
-extern char *d3_SceneRenderListHead;
+extern char* d3_SceneRenderListHead;
 extern int g_fb9598;
 extern int d3_SceneRootSentinel;
 
 char d3_MatchObjectTypeMask(int type, unsigned int flags);
 
 /* ADDRESS: GOLD 0x00438d40 */
-char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
-	char (* callback)(char*, void*), void* context)
+char d3_VisitSceneObjectsUntilStopped(
+	char* scene,
+	char* node,
+	unsigned int flags,
+	char (*callback)(char*, void*),
+	void* context
+)
 {
 	char* n;
 	char result;
@@ -26,8 +31,13 @@ char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flag
 				}
 			}
 			if (*(char**) (node + 0x1fc) != 0 && (result & 0x80) == 0) {
-				result = d3_VisitSceneObjectsUntilStopped(scene, *(char**) (node + 0x1fc),
-					flags & ~0x200, callback, context);
+				result = d3_VisitSceneObjectsUntilStopped(
+					scene,
+					*(char**) (node + 0x1fc),
+					flags & ~0x200,
+					callback,
+					context
+				);
 			}
 			if (!result) {
 				return 0;
@@ -40,15 +50,15 @@ char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flag
 				break;
 			}
 		} while (!(node[0x210] & 1));
-	} else {
+	}
+	else {
 		if (scene == (char*) d3_ActiveScene) {
-			*(int*) (scene + 0x80) = g_fc52f0;
+			*(int*) (scene + 0x80) = (int) d3_ObjectListHead;
 			*(int*) (scene + 0x84) = d3_SceneRootSentinelTail;
 			*(int*) (scene + 0xa4) = (int) d3_SceneRenderListHead;
 			*(int*) (scene + 0xa8) = g_fb9598;
 		}
-		for (n = *(char**) (scene + 0x80); n != 0 && n != (char*) &d3_SceneRootSentinel;
-			n = *(char**) (n + 0x1f0)) {
+		for (n = *(char**) (scene + 0x80); n != 0 && n != (char*) &d3_SceneRootSentinel; n = *(char**) (n + 0x1f0)) {
 			if (!d3_VisitSceneObjectsUntilStopped(scene, n, flags, callback, context)) {
 				return 0;
 			}
