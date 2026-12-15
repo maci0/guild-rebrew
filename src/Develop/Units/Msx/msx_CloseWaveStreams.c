@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx_dig_driver.h"
 
 int msx_FindWaveDriverIndex(int*);
 int msx_CloseStream(int);
@@ -12,7 +13,7 @@ int msx_CloseWaveStreams(int* wave_driver)
 	int stream_handle;
 
 	if (msx_Initialized != 0 && (driver_index = msx_FindWaveDriverIndex(wave_driver)) >= 0) {
-		for (stream_index = 0; stream_index < wave_driver[6]; stream_index++) {
+		for (stream_index = 0; stream_index < ((MSX_DIG_DRIVER*) wave_driver)->sample_handle_limit; stream_index++) {
 			stream_handle = (msx_StreamHandles[driver_index])[stream_index];
 			if (stream_handle != 0 && msx_CloseStream(stream_handle) != 0) {
 				close_result = -1;
