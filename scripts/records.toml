@@ -2071,6 +2071,11 @@ stride = 0xc
 producer_functions = []
 seed_locals = ["sb_LoadEntry:loaded_block"]
 
+[records.sb_sample_block_header.field_names]
+"0x0" = "type_or_variation_count"
+"0x4" = "sample_size_or_entries"
+"0x8" = "sample_data_or_group_size"
+
 # Allocation extent/header evidenced at the listed constructor sites.
 [records.d3_sky_record]
 struct_name = "D3_SKY_RECORD"

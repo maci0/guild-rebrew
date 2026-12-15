@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/sb_sample_bank_path.h"
+#include "Develop/Units/Msx/sb_sample_block_header.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
@@ -22,7 +23,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 	FILE* bank_file;
 	unsigned char single_sample_header[12];
 	unsigned char variation_group_header[12];
-	void* loaded_block;
+	SB_SAMPLE_BLOCK_HEADER* loaded_block;
 	int result;
 	int variation_index;
 	int payload_offset;
@@ -44,12 +45,12 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 						}
 						loaded_block = m_alloc(*(int*) (single_sample_header + 4) + 0xc, "sb_LoadEntry");
 						if (loaded_block != 0) {
-							*(unsigned char*) loaded_block = single_sample_header[0];
-							*(int*) ((char*) loaded_block + 4) = *(int*) (single_sample_header + 4);
-							*(void**) ((char*) loaded_block + 8) = (char*) loaded_block + 0xc;
+							loaded_block->type_or_variation_count.u8 = single_sample_header[0];
+							loaded_block->sample_size_or_entries.s32 = *(int*) (single_sample_header + 4);
+							loaded_block->sample_data_or_group_size.vp = (char*) loaded_block + 0xc;
 							if (fread(
-									*(void**) ((char*) loaded_block + 8),
-									*(int*) ((char*) loaded_block + 4),
+									loaded_block->sample_data_or_group_size.vp,
+									loaded_block->sample_size_or_entries.s32,
 									1,
 									bank_file
 								) == 1) {
@@ -81,20 +82,22 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 					}
 					loaded_block = m_alloc(*(int*) (variation_group_header + 8) + 0xc, "sb_LoadEntry");
 					if (loaded_block != 0) {
-						*(int*) loaded_block = *(int*) variation_group_header;
-						*(int*) ((char*) loaded_block + 8) = *(int*) (variation_group_header + 8);
-						*(void**) ((char*) loaded_block + 4) = (char*) loaded_block + 0xc;
+						loaded_block->type_or_variation_count.s32 = *(int*) variation_group_header;
+						loaded_block->sample_data_or_group_size.s32 = *(int*) (variation_group_header + 8);
+						loaded_block->sample_size_or_entries.vp = (char*) loaded_block + 0xc;
 						if (fread(
-								*(void**) ((char*) loaded_block + 4),
-								*(int*) ((char*) loaded_block + 8),
+								loaded_block->sample_size_or_entries.vp,
+								loaded_block->sample_data_or_group_size.s32,
 								1,
 								bank_file
 							) == 1) {
-							for (variation_index = 0; variation_index < *(int*) loaded_block; variation_index++) {
-								*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 8) =
-									*(int*) ((char*) loaded_block + 4) + *(int*) loaded_block * 0xc + payload_offset;
+							for (variation_index = 0; variation_index < loaded_block->type_or_variation_count.s32;
+								 variation_index++) {
+								*(int*) (loaded_block->sample_size_or_entries.p + variation_index * 0xc + 8) =
+									loaded_block->sample_size_or_entries.s32 +
+									loaded_block->type_or_variation_count.s32 * 0xc + payload_offset;
 								payload_offset +=
-									*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 4);
+									*(int*) (loaded_block->sample_size_or_entries.p + variation_index * 0xc + 4);
 							}
 							MemUsed += *(int*) (variation_group_header + 8) + 0xc;
 							sample_slot->last_play_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
@@ -142,7 +145,7 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 	FILE* bank_file;
 	unsigned char single_sample_header[12];
 	unsigned char variation_group_header[12];
-	void* loaded_block;
+	SB_SAMPLE_BLOCK_HEADER* loaded_block;
 	int result;
 	int variation_index;
 	int payload_offset;
@@ -164,12 +167,12 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 						}
 						loaded_block = m_alloc(*(int*) (single_sample_header + 4) + 0xc, "sb_LoadEntry");
 						if (loaded_block != 0) {
-							*(unsigned char*) loaded_block = single_sample_header[0];
-							*(int*) ((char*) loaded_block + 4) = *(int*) (single_sample_header + 4);
-							*(void**) ((char*) loaded_block + 8) = (char*) loaded_block + 0xc;
+							loaded_block->type_or_variation_count.u8 = single_sample_header[0];
+							loaded_block->sample_size_or_entries.s32 = *(int*) (single_sample_header + 4);
+							loaded_block->sample_data_or_group_size.vp = (char*) loaded_block + 0xc;
 							if (fread(
-									*(void**) ((char*) loaded_block + 8),
-									*(int*) ((char*) loaded_block + 4),
+									loaded_block->sample_data_or_group_size.vp,
+									loaded_block->sample_size_or_entries.s32,
 									1,
 									bank_file
 								) == 1) {
@@ -201,20 +204,22 @@ int sb_LoadEntry(char* sample_bank, SB_LOAD_STATE* sample_slot)
 					}
 					loaded_block = m_alloc(*(int*) (variation_group_header + 8) + 0xc, "sb_LoadEntry");
 					if (loaded_block != 0) {
-						*(int*) loaded_block = *(int*) variation_group_header;
-						*(int*) ((char*) loaded_block + 8) = *(int*) (variation_group_header + 8);
-						*(void**) ((char*) loaded_block + 4) = (char*) loaded_block + 0xc;
+						loaded_block->type_or_variation_count.s32 = *(int*) variation_group_header;
+						loaded_block->sample_data_or_group_size.s32 = *(int*) (variation_group_header + 8);
+						loaded_block->sample_size_or_entries.vp = (char*) loaded_block + 0xc;
 						if (fread(
-								*(void**) ((char*) loaded_block + 4),
-								*(int*) ((char*) loaded_block + 8),
+								loaded_block->sample_size_or_entries.vp,
+								loaded_block->sample_data_or_group_size.s32,
 								1,
 								bank_file
 							) == 1) {
-							for (variation_index = 0; variation_index < *(int*) loaded_block; variation_index++) {
-								*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 8) =
-									*(int*) ((char*) loaded_block + 4) + *(int*) loaded_block * 0xc + payload_offset;
+							for (variation_index = 0; variation_index < loaded_block->type_or_variation_count.s32;
+								 variation_index++) {
+								*(int*) (loaded_block->sample_size_or_entries.p + variation_index * 0xc + 8) =
+									loaded_block->sample_size_or_entries.s32 +
+									loaded_block->type_or_variation_count.s32 * 0xc + payload_offset;
 								payload_offset +=
-									*(int*) (*(char**) ((char*) loaded_block + 4) + variation_index * 0xc + 4);
+									*(int*) (loaded_block->sample_size_or_entries.p + variation_index * 0xc + 4);
 							}
 							MemUsed += *(int*) (variation_group_header + 8) + 0xc;
 							sample_slot->last_play_tick = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;

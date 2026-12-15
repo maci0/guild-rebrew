@@ -5,19 +5,19 @@
 #pragma pack(push, 1)
 /* SIZE 0xc */
 typedef struct SB_SAMPLE_BLOCK_HEADER {
-    union { /* +0x000 */
-        int s32;
-        unsigned char u8;
-    } f_0;
-    union { /* +0x004 */
-        char *p;
-        int s32;
-        void *vp;
-    } f_4;
-    union { /* +0x008 */
-        int s32;
-        void *vp;
-    } f_8;
+	union { /* +0x000 */
+		int s32;
+		unsigned char u8;
+	} type_or_variation_count;
+	union { /* +0x004 */
+		char* p;
+		int s32;
+		void* vp;
+	} sample_size_or_entries;
+	union { /* +0x008 */
+		int s32;
+		void* vp;
+	} sample_data_or_group_size;
 } SB_SAMPLE_BLOCK_HEADER;
 #pragma pack(pop)
 
