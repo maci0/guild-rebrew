@@ -30,9 +30,13 @@ char d3_CreatePennantAtFlagDummy(char* e, char* o)
 	d3_BuildEulerRotationMatrix(rot, m);
 	d3_ApplyWorldTransformToObject(obj, name, m);
 	if (*(unsigned short*) (o + 0x27) != 0xffff) {
-		SelectTextureSet(obj, *(int*) ((char*) obj + 0x1cc),
-		    (*(char*) (*(unsigned short*) (o + 0x27) * 0x21c + (int) &g_7f4cf4) + 0x66), 1);
-		*(int*) ((char*) obj + 0x220) = 4;
+		SelectTextureSet(
+			obj,
+			*(int*) ((char*) obj + 0x1cc),
+			(*(char*) (*(unsigned short*) (o + 0x27) * 0x21c + (int) &g_7f4cf4) + 0x66),
+			1
+		);
+		((D3_OBJECT*) obj)->scene_kind = 4;
 	}
 	d3_ApplyObjectAnimation(obj, "sonstiges\\sp_WIMPEL.baf", 1);
 	*((unsigned char*) obj + 0x216) = ((*((unsigned char*) obj + 0x216) & 0xfd) | 0x11);

@@ -91,7 +91,7 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 			detail = *(char**) (o + 0x318);
 			f += *(float*) (detail + 0x1dc);
 			g = *(float*) (*(char**) (e + 0x1ec) + 0x15f8);
-			if (*(int*) (e + 0x220) == 1) {
+			if (((D3_OBJECT*) e)->scene_kind == 1) {
 				g = -g;
 			}
 			for (i = 0; i < *(int*) (detail + 0x1e4); detail = *(char**) (o + 0x318), i++) {

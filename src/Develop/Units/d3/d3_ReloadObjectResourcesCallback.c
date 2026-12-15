@@ -1,6 +1,7 @@
-#include <string.h>
-
 #include "Develop/Units/d3/client_scene_loader.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
 
 extern char s_67a464[];
 
@@ -18,7 +19,8 @@ char d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* cb)
 	int n;
 	char buf[0x100];
 
-	if (*(char**) (o + 0x1ec) == 0 || *(char**) (*(char**) (o + 0x1ec) + 0x40c) == 0 || *(int*) (o + 0x220) != cb->id) {
+	if (*(char**) (o + 0x1ec) == 0 || *(char**) (*(char**) (o + 0x1ec) + 0x40c) == 0 ||
+		((D3_OBJECT*) o)->scene_kind != cb->id) {
 		return 1;
 	}
 	if (cb->skip) {

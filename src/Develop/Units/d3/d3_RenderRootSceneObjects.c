@@ -84,7 +84,7 @@ unsigned char d3_RenderRootSceneObjects(int a0)
 	m = render_object->mesh;
 	light_radius = light_radius + m->f1dc;
 	light_scale = *(float*) (*(int*) (a0 + 0x1ec) + 0x15f8);
-	if (*(int*) (a0 + 0x220) == 1) {
+	if (((D3_OBJECT*) a0)->scene_kind == 1) {
 		light_scale = -light_scale;
 	}
 	for (; slotIndex < m->count; slotIndex++, m = render_object->mesh) {

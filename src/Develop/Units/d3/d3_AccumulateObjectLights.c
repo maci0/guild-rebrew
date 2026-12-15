@@ -106,7 +106,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 	if (sunStart >= q->count) {
 		return 1;
 	}
-	if (*(int*) (o + 0x220) == 1) {
+	if (((D3_OBJECT*) o)->scene_kind == 1) {
 		d3_BuildViewMatrix(
 			o,
 			(char*) ((unsigned int) *(char**) 0xfc2dec & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
