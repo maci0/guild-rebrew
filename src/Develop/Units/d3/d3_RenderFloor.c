@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_chunk_gold.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 /* ADDRESS: GOLD 0x004439e0 */
 int d3_RenderFloor(void)
@@ -126,7 +127,7 @@ int d3_RenderFloor(void)
 		for (i = 0; i < 8; i++) {
 			for (j = 0; j < 8; j++) {
 				p = (unsigned char*) (edi + 0xe0 + (j + i * 8) * 100);
-				tmp = (unsigned char) p[0x5e];
+				tmp = (unsigned char) ((D3_FLOOR_CHUNK_GOLD*) p)->currentLodStep;
 				if (tmp == 0) {
 					*(int*) (p + 0x20) = 0;
 					*(int*) (p + 0x10) = 0;
@@ -187,7 +188,7 @@ int d3_RenderFloor(void)
 	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
 			p = (unsigned char*) (edi + 0xe0 + (j + i * 8) * 100);
-			*(char*) (p + 0x5f) = *(char*) (p + 0x5e);
+			((D3_FLOOR_CHUNK_GOLD*) p)->previousLodStep = ((D3_FLOOR_CHUNK_GOLD*) p)->currentLodStep;
 		}
 	}
 	for (i = 0; i < 8; i++) {

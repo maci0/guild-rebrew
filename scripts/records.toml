@@ -1263,6 +1263,7 @@ seed_params = [
 
 [records.d3_floor_chunk_gold]
 access_views = true
+existing_header = true
 struct_name = "D3_FLOOR_CHUNK_GOLD"
 header = "src/Develop/Units/d3/d3_floor_chunk_gold.h"
 include = "Develop/Units/d3/d3_floor_chunk_gold.h"
@@ -1283,6 +1284,10 @@ seed_params = [
 "0x28" = "polygonBuffer"
 "0x30" = "splitUpdateBuffer"
 "0x3c" = "bpBuffer"
+"0x58" = "lodChangeFrames"
+"0x5e" = "currentLodStep"
+"0x5f" = "previousLodStep"
+"0x61" = "pendingLodStep"
 
 [records.d3_floor_cell]
 access_views = true

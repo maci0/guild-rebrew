@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_chunk_gold.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 
@@ -36,14 +37,14 @@ char d3_SelectFloorChunkLod(char* a, char* b, int unused, int n)
 	else {
 		r = 1;
 	}
-	prev = b[0x5f];
+	prev = ((D3_FLOOR_CHUNK_GOLD*) b)->previousLodStep;
 	if (prev != 0 && prev != -1 && r != prev) {
-		b[0x61] = r;
-		if (++*(int*) (b + 0x58) <= 8) {
+		((D3_FLOOR_CHUNK_GOLD*) b)->pendingLodStep = r;
+		if (++((D3_FLOOR_CHUNK_GOLD*) b)->lodChangeFrames <= 8) {
 			return prev;
 		}
 	}
-	*(int*) (b + 0x58) = 0;
+	((D3_FLOOR_CHUNK_GOLD*) b)->lodChangeFrames = 0;
 	return r;
 }
 #else

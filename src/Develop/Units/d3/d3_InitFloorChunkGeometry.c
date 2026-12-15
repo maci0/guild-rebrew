@@ -13,9 +13,9 @@ void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, u
 	value = 0xffffff;
 	side = width >> lod;
 	count = (unsigned int) chunk->pointBuffer;
-	chunk->f_5e = 255;
-	chunk->f_58 = 0;
-	chunk->f_61 = 0;
+	chunk->currentLodStep = 255;
+	chunk->lodChangeFrames = 0;
+	chunk->pendingLodStep = 0;
 	chunk->f_20 = 0;
 	chunk->f_10 = 0;
 	if (count != 0) {
