@@ -44,7 +44,7 @@ int compute_size(char*, int);
 int gm_CheckEntityType(unsigned char* entity_ptr);
 int gm_FreeObjectListRecursive(LinkedNode** head);
 /* Keep the original declaration position in the shared implementation. */
-int gm_GetBuildingTypeCategory(int arg1);
+int gm_GetBuildingTypeCategory(int building_type);
 short* gm_GetEntityTableEntry(char* param);
 
 #if defined(REBREW_SERVERDE)
@@ -2132,7 +2132,7 @@ char* d3_SpawnModelObject(char*, float*, float*, char*);
 /* ADDRESS: GOLDTL 0x00502fe0 */
 /* ADDRESS: GOLDDE 0x004ee360 */
 /* ADDRESS: SERVERDE 0x10014fe0 */
-char* gm_AllocObjekt(int parent_id, int type, int param3)
+char* gm_AllocObjekt(int parent_id, int type, int amount)
 {
 	void* dynamic;
 	void* existing;
@@ -2262,7 +2262,7 @@ char* gm_AllocObjekt(int parent_id, int type, int param3)
 		*(int*) (slot + 0xa) = *(int*) ((char*) static_ptr + 4);
 	}
 	*(int*) (slot + 6) = parent_id;
-	*(int*) (slot + 0xe) = param3;
+	*(int*) (slot + 0xe) = amount;
 	slot[0x12] = 0x64;
 	slot[0x13] = 0;
 	*(int*) (slot + 0x14) = 0;
@@ -3342,9 +3342,9 @@ unsigned short* gm_SetupEntityQuery(unsigned char* entity)
 
 /* ADDRESS: GOLDDE 0x004eff50 */
 /* ADDRESS: SERVERDE 0x100160e0 */
-int gm_GetBuildingTypeCategory(int arg1)
+int gm_GetBuildingTypeCategory(int building_type)
 {
-	switch (*(unsigned char*) (g_entity_type_table + arg1 * 0x24d)) {
+	switch (*(unsigned char*) (g_entity_type_table + building_type * 0x24d)) {
 	case 0xb:
 	case 0xc:
 	case 0xd:
@@ -6823,7 +6823,7 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 /* `query_result == comp_ptr` style dead compares flip them at the cost of a */
 /* `sub esp,8` frame and a `have_query` spill. */
 /* ADDRESS: SERVERDE 0x10017f10 */
-int gm_SumBuildingProductionValues(char* obj, int param2)
+int gm_SumBuildingProductionValues(char* obj, int production_scale)
 {
 	char* record;
 	unsigned short* query_result;
@@ -6882,7 +6882,7 @@ int gm_SumBuildingProductionValues(char* obj, int param2)
 		i++;
 		comp_ptr++;
 	}
-	return (int) ((param2 * gm_ItemPricePercentToRatio) * total);
+	return (int) ((production_scale * gm_ItemPricePercentToRatio) * total);
 }
 
 #if defined(REBREW_SERVER)
