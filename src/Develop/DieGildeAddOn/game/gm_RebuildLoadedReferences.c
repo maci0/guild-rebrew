@@ -50,11 +50,17 @@ unsigned int gm_RebuildLoadedReferences(void)
 	char* rec;
 	int existing_instance;
 	int savedContext;
-	int v5;
-	int v6;
+	int parent_entity_id;
+	int child_cursor;
+	int cleared_link;
+	int resolved_entity_or_type_flag;
 	int* q;
 	int dynamic_entity;
-	int v9;
+	int saved_action_id;
+	int object_index;
+	int saved_scene_link;
+	int resolved_record;
+	int saved_reference_id;
 	int zero;
 
 	gm_CityEntity = (char*) gm_LookupEntityRecordById((int) gm_CityEntity);
@@ -84,132 +90,137 @@ unsigned int gm_RebuildLoadedReferences(void)
 				else {
 					gm_ResolveEntityById(&e->f170, 0, 0, e->f170);
 				}
-				v9 = e->f17c;
-				if (v9 == -1) {
+				saved_action_id = e->f17c;
+				if (saved_action_id == -1) {
 					e->f17c = 0;
 				}
 				else {
-					e->f17c = he_StartHandlungSearch(1, 1, v9);
+					e->f17c = he_StartHandlungSearch(1, 1, saved_action_id);
 				}
 				e->f184 = 0;
 			}
 		} while ((int) (p += 0x21c) < 0x85a210);
-		v9 = 0;
+		object_index = 0;
 	_loop_441:
-		if (!(v9 < g_773d8c)) {
+		if (!(object_index < g_773d8c)) {
 			goto _end_441;
 		}
-		object_instance = (char*) (int) lpObjekteINST + v9 * 0x43;
+		object_instance = (char*) (int) lpObjekteINST + object_index * 0x43;
 		if (*(char*) ((int) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((OBJECT_INSTANCE*) object_instance)->type.u16]) ==
 			0x1d) {
 			*(unsigned int*) (object_instance + 0x24) = 0;
 		}
-		v5 = ((OBJECT_INSTANCE*) object_instance)->parent_entity_id.s32;
-		if (v5 != -1) {
-			if (gm_ResolveEntityById(&dynamic_entity, &existing_instance, &v6, v5)) {
+		parent_entity_id = ((OBJECT_INSTANCE*) object_instance)->parent_entity_id.s32;
+		if (parent_entity_id != -1) {
+			if (gm_ResolveEntityById(
+					&dynamic_entity,
+					&existing_instance,
+					&resolved_entity_or_type_flag,
+					parent_entity_id
+				)) {
 				if (dynamic_entity) {
-					v5 = ((BUILDING_RECORD*) dynamic_entity)->object_list_head.s32;
-					if (!v5) {
+					child_cursor = ((BUILDING_RECORD*) dynamic_entity)->object_list_head.s32;
+					if (!child_cursor) {
 						((BUILDING_RECORD*) dynamic_entity)->object_list_head.s32 = (int) object_instance;
 					}
 					else {
-						rec = (char*) v5;
-						v5 = *(int*) (v5 + 0x3f);
-						if (v5) {
+						rec = (char*) child_cursor;
+						child_cursor = *(int*) (child_cursor + 0x3f);
+						if (child_cursor) {
 							do {
-								rec = (char*) v5;
-								v5 = *(int*) ((int) rec + 0x3f);
-							} while (v5);
+								rec = (char*) child_cursor;
+								child_cursor = *(int*) ((int) rec + 0x3f);
+							} while (child_cursor);
 						}
 						*(int*) ((int) rec + 0x3f) = (int) object_instance;
 					}
 				}
 				else if (existing_instance) {
-					v5 = ((OBJECT_INSTANCE*) existing_instance)->children;
-					if (!v5) {
+					child_cursor = ((OBJECT_INSTANCE*) existing_instance)->children;
+					if (!child_cursor) {
 						((OBJECT_INSTANCE*) existing_instance)->children = (int) object_instance;
 					}
 					else {
-						rec = (char*) v5;
-						v5 = *(int*) (v5 + 0x3f);
-						if (v5) {
+						rec = (char*) child_cursor;
+						child_cursor = *(int*) (child_cursor + 0x3f);
+						if (child_cursor) {
 							do {
-								rec = (char*) (v5);
-								v5 = *(int*) ((int) rec + 0x3f);
-							} while (v5);
+								rec = (char*) (child_cursor);
+								child_cursor = *(int*) ((int) rec + 0x3f);
+							} while (child_cursor);
 						}
 						*(int*) ((int) rec + 0x3f) = (int) object_instance;
 					}
 				}
 				else {
-					v5 = *(int*) (v6 + 0x178);
-					if (!v5) {
-						*(int*) (v6 + 0x178) = (int) object_instance;
+					child_cursor = *(int*) (resolved_entity_or_type_flag + 0x178);
+					if (!child_cursor) {
+						*(int*) (resolved_entity_or_type_flag + 0x178) = (int) object_instance;
 					}
 					else {
-						rec = (char*) v5;
-						v5 = *(int*) (v5 + 0x3f);
-						if (v5) {
+						rec = (char*) child_cursor;
+						child_cursor = *(int*) (child_cursor + 0x3f);
+						if (child_cursor) {
 							do {
-								rec = (char*) v5;
-								v5 = *(int*) ((int) rec + 0x3f);
-							} while (v5);
+								rec = (char*) child_cursor;
+								child_cursor = *(int*) ((int) rec + 0x3f);
+							} while (child_cursor);
 						}
 						*(int*) ((int) rec + 0x3f) = (int) object_instance;
 					}
 				}
 			}
 		}
-		v9++;
+		object_index++;
 		goto _loop_441;
 	_end_441:;
 		savedContext = d3_CurrentContextIndex;
 		d3_SelectSceneContext(0, 0);
 		for (r = (char*) 0x77e980; (int) r < 0x7d1980; r += 0x14c) {
-			v5 = 0;
+			cleared_link = 0;
 			if (!*(unsigned char*) r) {
 				continue;
 			}
 			if (*(unsigned char*) r == 0x29 || *(unsigned char*) r == 0x2d || *(unsigned char*) r == 0x2f ||
 				*(unsigned char*) r == 0x11 || *(unsigned char*) r == 0x25 || *(unsigned char*) r == 5 ||
 				*(unsigned char*) r == 10 || *(unsigned char*) r == 0x26 || (8 & (*(unsigned char*) (r + 0x78)))) {
-				v9 = *(int*) (r + 0x70);
-				v6 = *(unsigned char*) r == 0x11;
-				if (v9) {
-					*(int*) (r + 0x70) = v5;
+				saved_scene_link = *(int*) (r + 0x70);
+				resolved_entity_or_type_flag = *(unsigned char*) r == 0x11;
+				if (saved_scene_link) {
+					*(int*) (r + 0x70) = cleared_link;
 					gm_InWorldHud = 2;
-					if (v6) {
+					if (resolved_entity_or_type_flag) {
 						*(unsigned char*) (r + 0xf0) &= 0xef;
 					}
 					(*(volatile void (**)(char*))(*(unsigned char*) r * 4 + 0x7dc440))(r);
 					gm_InWorldHud = 0;
-					*(int*) (r + 0x70) = v9;
+					*(int*) (r + 0x70) = saved_scene_link;
 				}
 			}
 			if (*(unsigned char*) r == 0xc) {
 				continue;
 			}
 			if (*(volatile unsigned char*) r == 0xd) {
-				gm_ResolveEntityById(&v6, 0, 0, *(int*) (r + 0xb8));
-				if (v6) {
+				gm_ResolveEntityById(&resolved_entity_or_type_flag, 0, 0, *(int*) (r + 0xb8));
+				if (resolved_entity_or_type_flag) {
 					d3_UpdateBuildStageMeshes(r);
 				}
 				continue;
 			}
 			if (*(volatile unsigned char*) r == 0xf) {
-				v9 = gm_FindRecordById(*(int*) (r + 0x10));
-				if (v9) {
-					*(char**) (v9 + 0x24) = r;
+				resolved_record = gm_FindRecordById(*(int*) (r + 0x10));
+				if (resolved_record) {
+					*(char**) (resolved_record + 0x24) = r;
 				}
 				continue;
 			}
 			if (*(unsigned char*) r == 0x78) {
-				*(int*) (r + 0xc8) = v5;
-				*(int*) (r + 0xcc) = v5;
+				*(int*) (r + 0xc8) = cleared_link;
+				*(int*) (r + 0xcc) = cleared_link;
 				continue;
 			}
 			if (*(unsigned char*) r == 0x76) {
-				*(int*) (r + 0xb0) = v5;
+				*(int*) (r + 0xb0) = cleared_link;
 				continue;
 			}
 			if (*(unsigned char*) r == 0x14) {
@@ -219,18 +230,18 @@ unsigned int gm_RebuildLoadedReferences(void)
 		}
 		d3_SelectSceneContext(savedContext, 0);
 		for (q = (int*) 0x7d2020; (int) q < 0x7dc420; q += 0x29) {
-			v9 = *q;
-			if (v9) {
-				*q = he_StartHandlungSearch(1, 1, v9);
+			saved_action_id = *q;
+			if (saved_action_id) {
+				*q = he_StartHandlungSearch(1, 1, saved_action_id);
 			}
 
 			break;
 		}
 		for (rec = (char*) 0xfb5766; (int) rec < 0x1005766; rec += 10) {
-			v9 = *(int*) rec;
-			if (v9) {
+			saved_reference_id = *(int*) rec;
+			if (saved_reference_id) {
 				if (*(rec - 5) == 1) {
-					*(int*) rec = gm_LookupEntityRecordById(v9);
+					*(int*) rec = gm_LookupEntityRecordById(saved_reference_id);
 				}
 				if (*(rec - 5) == 3) {
 					*(int*) rec = gm_FindRecordById(*(int*) rec);
