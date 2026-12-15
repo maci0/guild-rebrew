@@ -85,7 +85,7 @@ void he_RunSuchen(char* e)
 			"_NACHRICHTEN_HS_08"
 		);
 		for (i = 0; i < 768; i++) {
-			if ((*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].ptr_17c) == e) {
+			if ((*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].assigned_action) == e) {
 				((
 					void (*)(char*, int, int, int)
 				) he_AssignActionSlot)((char*) r, 0, (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index), 0);
@@ -96,7 +96,7 @@ void he_RunSuchen(char* e)
 	case -2:
 	case -1:
 		for (i = 0; i < 768; i++) {
-			if ((*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].ptr_17c) == e) {
+			if ((*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].assigned_action) == e) {
 				((void (*)(char*, int, int, int))
 					 he_AssignActionSlot)(0, 0, (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index), 0);
 			}

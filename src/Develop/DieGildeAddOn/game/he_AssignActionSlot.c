@@ -1,10 +1,9 @@
-#include <string.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 
-#include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
+#include <string.h>
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -30,26 +29,25 @@ extern void evt_RequestScriptExit(char*);
 
 /* SIZE 0x188 */
 typedef struct {
-	unsigned short id;	/* +0x00 */
+	unsigned short id; /* +0x00 */
 	char pad02[2];
-	int handle;		/* +0x04 */
+	int handle; /* +0x04 */
 	char pad08[0x164];
-	char* active;		/* +0x16c */
+	char* active; /* +0x16c */
 	char pad170[0xc];
-	char* shown;		/* +0x17c */
+	char* shown; /* +0x17c */
 	char pad180[4];
-	char* owner;		/* +0x184 */
+	char* owner; /* +0x184 */
 } ACTION_SLOT_VIEW;
 
 /* SIZE 0x24d */
 typedef struct {
-	unsigned char type;	/* +0x00 */
+	unsigned char type; /* +0x00 */
 	char pad1[0x27];
-	int object;		/* +0x28 */
+	int object; /* +0x28 */
 	char pad2c[0x5c];
-	int field88;		/* +0x88 */
+	int field88; /* +0x88 */
 } ACTION_CONTEXT_REC;
-
 
 /* Shows one entity of the scene slot and queues the matching action; the
  * object type selects one of two scene-hook paths, then the shown object is
@@ -73,7 +71,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		return;
 	}
 	slot = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[index];
-	old = slot->ptr_17c;
+	old = slot->assigned_action;
 	if (old == newShown) {
 		return;
 	}
@@ -105,7 +103,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 				if (old != 0) {
 					evt_RequestScriptExit(old);
 				}
-				old = slot->ptr_17c;
+				old = slot->assigned_action;
 			}
 		}
 	}
@@ -181,7 +179,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 	else {
 		type = 0;
 	}
-	if (slot->ptr_17c == 0 || newShown != 0) {
+	if (slot->assigned_action == 0 || newShown != 0) {
 		if (type == 0) {
 			return;
 		}
@@ -189,5 +187,5 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 	cm_BeginPacketFieldDelta((char*) slot, slot->entity_id);
 	cm_AppendCommandSyncField(1, 1, 0x180, &type);
 	cm_SendSetAttribute();
-	slot->ptr_17c = newShown;
+	slot->assigned_action = newShown;
 }

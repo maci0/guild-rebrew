@@ -146,7 +146,7 @@ typedef struct ENTITY_RECORD_VIEW {
 	void* ptr_170;                         /* 0x170, 4 bytes: associated object pointer, also accessed as int */
 	int value_174;                         /* 0x174, 4 bytes: day or counter; role needs review */
 	void* object_list;                     /* 0x178, 4 bytes: retained client pointer view; server type unresolved */
-	void* ptr_17c;                         /* 0x17c, 4 bytes: pointer or int view; job role unproven */
+	void* assigned_action;                 /* 0x17c, 4 bytes: action assigned to this entity */
 	unsigned char task_state;              /* 0x180, 1 byte: task exclusion state */
 	unsigned char unk_181[0x3];            /* 0x181..0x183 */
 	void* ptr_184;                         /* 0x184, 4 bytes: pointer or int view; scene object in some uses */

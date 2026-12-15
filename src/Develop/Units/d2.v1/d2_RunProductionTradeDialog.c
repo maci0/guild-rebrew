@@ -162,7 +162,7 @@ int d2_RunProductionTradeDialog(char* building)
 								if (*p == 0xffff) {
 									break;
 								}
-								row = *(char**) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].ptr_17c;
+								row = *(char**) &((ENTITY_RECORD_VIEW*) 0x7f4ca0)[*p].assigned_action;
 								if (row && (*row == 3) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
 									(*(unsigned short*) (row + 0xac) ==
 									 *(unsigned int*) (d2_ProductionPanels + k * 0x58))) {
