@@ -1,25 +1,26 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_sample_bank.h"
 
 /* ADDRESS: GOLDDE 0x0041f740 */
 /* ADDRESS: GOLD 0x00426450 */
 /* ADDRESS: GOLDTL 0x004228c0 */
-char* sb_FindSampleBank(char* key)
+char* sb_FindSampleBank(char* sample_slot)
 {
-	char* p;
-	int i;
+	SB_SAMPLE_BANK* bank;
+	int sample_index;
 
-	p = ((char*) sb_BankListHead);
+	bank = (SB_SAMPLE_BANK*) sb_BankListHead;
 	if (sb_WaveDriver == 0) {
 		return sb_NullSampleBank;
 	}
-	for (; p != 0; p = *(char**) (p + 0x13c)) {
-		for (i = 0; i < *(int*) (p + 0x134); i++) {
-			if (*(char**) (p + 0x138) + i * 0x40 == key) {
-				return p;
+	for (; bank != 0; bank = bank->next_bank) {
+		for (sample_index = 0; sample_index < bank->sample_count; sample_index++) {
+			if ((char*) &bank->sample_slots[sample_index] == sample_slot) {
+				return (char*) bank;
 			}
 		}
 	}
-	return p;
+	return (char*) bank;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_14483c4[99324];

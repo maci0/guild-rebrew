@@ -1,20 +1,21 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_sample_bank.h"
 
-int _strnicmp(int, int, int);
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x0041f580 */
 /* ADDRESS: GOLD 0x00426290 */
 /* ADDRESS: GOLDTL 0x00422700 */
-int* sb_FindBankByName(int key)
+int* sb_FindBankByName(int bank_name)
 {
-	int* node;
+	SB_SAMPLE_BANK* bank;
 
-	node = sb_BankListHead;
-	while (node != 0) {
-		if (_strnicmp((int) node, key, 0x32) == 0) {
+	bank = (SB_SAMPLE_BANK*) sb_BankListHead;
+	while (bank != 0) {
+		if (_strnicmp(bank->bank_name, (const char*) bank_name, sizeof(bank->bank_name)) == 0) {
 			break;
 		}
-		node = (int*) node[0x13c / 4];
+		bank = bank->next_bank;
 	}
-	return node;
+	return (int*) bank;
 }
