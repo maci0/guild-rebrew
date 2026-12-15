@@ -2,8 +2,7 @@
 double atan2(double, double);
 #pragma intrinsic(atan2)
 
-typedef struct
-{
+typedef struct {
 	unsigned int w;
 	unsigned int h;
 	char pad8[0x18 - 8];
@@ -39,7 +38,7 @@ extern unsigned int d3d_CapsMaxActiveLights;
 #include "Develop/Units/d3/d3_camera.h"
 extern int g_1042ef8;
 extern int g_1042c3c;
-extern char* g_1042efc;
+extern char* d3_ModelListTail;
 extern char g_1042a40[];
 extern int g_1052ba0;
 extern int g_1042324;
@@ -88,10 +87,12 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 			rep movsb
 		}
 	}
-	if (d3_InitConfig.x + d3_InitConfig.cw > d3_InitConfig.w)
+	if (d3_InitConfig.x + d3_InitConfig.cw > d3_InitConfig.w) {
 		d3_InitConfig.x = d3_InitConfig.w - d3_InitConfig.cw;
-	if (d3_InitConfig.y + d3_InitConfig.ch > d3_InitConfig.h)
+	}
+	if (d3_InitConfig.y + d3_InitConfig.ch > d3_InitConfig.h) {
 		d3_InitConfig.y = d3_InitConfig.h - d3_InitConfig.ch;
+	}
 	g_1042fc4 = 0;
 	g_1042fc5 = 0;
 	d3_RenderedFaceCount = 0;
@@ -107,14 +108,15 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	d3_ModelListHead = d3_ModelListSentinel;
 	g_1042ef8 = 0;
 	g_1042c3c = 0;
-	g_1042efc = g_1042a40;
+	d3_ModelListTail = g_1042a40;
 	g_1052ba0 = 0;
 	g_1042324 = 0;
 	d3_AnimListHead = d3_AnimListSentinel;
 	d3_AnimListTail = g_10421c0;
 	d3_ObjectBasePathDir = 0;
-	if (n > 8)
+	if (n > 8) {
 		n = 8;
+	}
 	d3_InitLightBuffers(0x200, n);
 	d3_CurrentTick = 0;
 	d3_InitTextures(d3_InitConfig.a18, d3_InitConfig.a1c);
@@ -126,7 +128,17 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	d3_SelectShadowTextureFormat(d3_InitConfig.bpp, 0x80, 0x100, 0x20, 0, 1, 0x20);
 	InitColorTable();
 	d3_Initialized = 1;
-	d3_SetViewport(d3_InitConfig.x, d3_InitConfig.y, d3_InitConfig.cw, d3_InitConfig.ch, d3_InitConfig.f4c, d3_InitConfig.f50, d3_InitConfig.f54, d3_InitConfig.w, d3_InitConfig.h);
+	d3_SetViewport(
+		d3_InitConfig.x,
+		d3_InitConfig.y,
+		d3_InitConfig.cw,
+		d3_InitConfig.ch,
+		d3_InitConfig.f4c,
+		d3_InitConfig.f50,
+		d3_InitConfig.f54,
+		d3_InitConfig.w,
+		d3_InitConfig.h
+	);
 	d3_CurrentContextIndex = 0;
 	d3_ViewportHalfFovX = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
 	d3_ViewportHalfFovY = atan2(d3_ViewportHalfHeight, d3_ProjectionScaleY);

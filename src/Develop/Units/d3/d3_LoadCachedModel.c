@@ -1,8 +1,9 @@
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 
 extern char s_67ade8[];
-extern char* g_1042efc;
+extern char* d3_ModelListTail;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
@@ -44,12 +45,13 @@ char* d3_LoadCachedModel(char* path, char* name)
 			*(void**) (r + 0x1ec) = (void*) d3_ReleaseAGFMesh;
 			*(void**) (r + 0x1f0) = (void*) d3_ComputeNodeBoundsBox;
 			*(void**) (r + 0x1f4) = (void*) d3_GetModelRadius;
-		} else if (x != 0) {
+		}
+		else if (x != 0) {
 			m_FreeTracked(x);
 		}
 		if (r != 0) {
-			*(char**) (r + 0x1fc) = g_1042efc;
-			g_1042efc = r;
+			*(char**) (r + 0x1fc) = d3_ModelListTail;
+			d3_ModelListTail = r;
 			*(char**) (r + 0x1f8) = d3_ModelListSentinel;
 			*(char**) (*(char**) (r + 0x1fc) + 0x1f8) = r;
 		}
