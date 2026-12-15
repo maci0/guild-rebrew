@@ -793855,11 +793855,11 @@ changed_at = "2026-12-03T16:17:47.140564+00:00"
 updated_by = "test"
 ["GOLD.0x00455820"]
 size = 488
-updated_by = "test"
-updated_at = "2026-12-12T16:02:10+00:00"
-file = "src/Develop/Units/m_alloc/GOLD.fcn_00455820.c"
-name = "fcn_00455820"
-symbol = "_fcn_00455820"
+updated_by = "rename"
+updated_at = "2026-12-15T11:47:18+00:00"
+file = "src/Develop/Units/m_alloc/GOLD.d3_CreateGoldParticleSystem.c"
+name = "d3_CreateGoldParticleSystem"
+symbol = "_d3_CreateGoldParticleSystem"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 96.240601

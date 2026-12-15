@@ -206,7 +206,7 @@ char g_gap_10034684[3456] = {0};
 #else
 char g_gap_10034684[3460] = {0};
 #endif
-int g_sequence_counter = 0;
+int cm_NextCrimeId = 0;
 int plt_NextDynamicMapEntryId = 0;
 char g_gap_10035410[28] = {0};
 int g_next_family_index = 0;

@@ -30,7 +30,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 
 extern int gm_ActiveObjectCount;
 extern int g_entity_id_counter;
-extern int g_sequence_counter;
+extern int cm_NextCrimeId;
 
 int ls_FileVersion = 0x1005a;
 
@@ -2862,10 +2862,10 @@ int srv_RecvGame(void)
 		ls_ReadVfsDataChecked((void*) &g_entity_id_counter, 4, 1, file_handle);
 	}
 	if (ls_FileVersion >= 0x1003d) {
-		ls_ReadVfsDataChecked((void*) &g_sequence_counter, 4, 1, file_handle);
+		ls_ReadVfsDataChecked((void*) &cm_NextCrimeId, 4, 1, file_handle);
 	}
 	else {
-		g_sequence_counter = 1000000;
+		cm_NextCrimeId = 1000000;
 	}
 	load_status = ls_LoadExistingEntities(file_handle);
 	if (load_status == 0) {

@@ -7,8 +7,8 @@
 #include <stdlib.h>
 #include <string.h> /* NOLINT(readability-duplicate-include): standalone TU. */
 #if defined(REBREW_SERVERDE)
-extern int g_sequence_counter;
-#define cm_LastCrimeId g_sequence_counter
+extern int cm_NextCrimeId;
+#define cm_LastCrimeId cm_NextCrimeId
 #endif
 
 /* ADDRESS: GOLD 0x004c4e40 */

@@ -2374,7 +2374,7 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src);
 
 /* cm_ExAddStraftat - proper C */
 
-extern int g_sequence_counter;
+extern int cm_NextCrimeId;
 
 /* Validation handler: resolves the credit source entity and checks
  * that it has enough funds for the requested transfer.  Returns 1 on
@@ -5872,8 +5872,8 @@ int cm_ExAddStraftat(int cmd, char* result)
 {
 	(void) result;
 
-	*(int*) (cmd + 0x10) = g_sequence_counter;
-	g_sequence_counter = g_sequence_counter + 1;
+	*(int*) (cmd + 0x10) = cm_NextCrimeId;
+	cm_NextCrimeId = cm_NextCrimeId + 1;
 	return 0;
 }
 #endif
