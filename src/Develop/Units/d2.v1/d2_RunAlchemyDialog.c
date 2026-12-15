@@ -1,32 +1,35 @@
+/* Preserve the source order of the translation unit includes. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int d2_DialogCloseRequested;
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* clang-format on */
 extern int d2_RadioGroupItems[1];
 extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
 #endif
 
 int gm_FindOrAllocHeadSet(int, int);
-void * d2_LoadForm(int, int, void *);
+void* d2_LoadForm(int, int, void*);
 void d2_SetOverlayAnimation(int, int);
-void d2_CenterDialogWindows(void *);
-void d2_SetForm(void *, int);
+void d2_CenterDialogWindows(void*);
+void d2_SetForm(void*, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_CreateRadioGroup(int);
 int d2_AddElementToWindow(int, int, int, int);
-int d2_EqualizeWindowButtonWidths(int, int, char *, int);
-int io_FormatTextBuffer(char *, int, ...);
+int d2_EqualizeWindowButtonWidths(int, int, char*, int);
+int io_FormatTextBuffer(char*, int, ...);
 void d2_SetElementFont(int, int);
-void d2_CreateButtonRow(int, int, void *, int, int, int);
-void d2_SetElementEnabled(void *, int);
+void d2_CreateButtonRow(int, int, void*, int, int, int);
+void d2_SetElementEnabled(void*, int);
 int main_RunFrameLoop(int, int);
-void d2_DestroyForm(void *);
+void d2_DestroyForm(void*);
 int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
-void d2_ShowGreenMessageBox(void *, char *, int);
+void d2_ShowGreenMessageBox(void*, char*, int);
 
 extern int d2_CurrentElementId;
 extern char str_fmt_s[];
@@ -95,7 +98,7 @@ void d2_RunAlchemyDialog(char* a0)
 	pt[0] = gm_FindOrAllocHeadSet(0, 0x52);
 	for (i = 0; i < 3; i++) {
 		r = ahm_GetDrawSlot(i);
-		if (((ALCHEMY_DRAW_SLOT*) r)->active != 0) {
+		if (((ALCHEMY_DRAW_SLOT*) r)->is_active != 0) {
 			rec[count] = r;
 			val[count] = ahm_CalcRecipeScore(r);
 			count++;
@@ -134,8 +137,8 @@ void d2_RunAlchemyDialog(char* a0)
 		io_FormatTextBuffer(
 			buf,
 			ADDR_68B3F8,
-			*(unsigned int*) (ADDR_14B5908 + rp->y * 4),
-			*(unsigned int*) (ADDR_14B596C + rp->x * 4)
+			*(unsigned int*) (ADDR_14B5908 + rp->screen_y * 4),
+			*(unsigned int*) (ADDR_14B596C + rp->screen_x * 4)
 		);
 		id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
 		midx = keep * 0xF3;
@@ -146,29 +149,29 @@ void d2_RunAlchemyDialog(char* a0)
 		id = d2_EqualizeWindowButtonWidths(0x50, y - 0x1a, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
-		d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->v.b, 0x4df);
+		d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->player_prototype.essence_0, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58EC);
 		id = d2_EqualizeWindowButtonWidths(0x50, y - 0xd, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
-		d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->v.c, 0x4df);
+		d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->player_prototype.essence_1, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F0);
 		id = d2_EqualizeWindowButtonWidths(0x50, y, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
-		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->v.d, 0x4df);
+		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_2, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F4);
 		id = d2_EqualizeWindowButtonWidths(0x50, y + 0xd, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
-		d2_DrawSegmentedBar(0x8c, y + 0xd, (unsigned char) rp->v.e, 0x4df);
-		io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->v.k);
+		d2_DrawSegmentedBar(0x8c, y + 0xd, (unsigned char) rp->player_prototype.essence_3, 0x4df);
+		io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->player_prototype.alchemist_kind);
 		id = d2_EqualizeWindowButtonWidths(0xfa, y - 0x1b, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
 		io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(rp));
 		id = d2_EqualizeWindowButtonWidths(0xfa, y - 0xe, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
-		io_FormatTextBuffer(buf, 0x4041, rp->v.f * 2 + 0x9a8);
+		io_FormatTextBuffer(buf, 0x4041, rp->player_prototype.recipe_object_id * 2 + 0x9a8);
 		id = d2_EqualizeWindowButtonWidths(0xfa, y - 1, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
 		y += 0x64;

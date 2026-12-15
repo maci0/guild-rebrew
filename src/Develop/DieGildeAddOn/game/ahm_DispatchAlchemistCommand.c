@@ -1,13 +1,11 @@
-typedef struct
-{
+typedef struct {
 	int a;
 	int b;
 	int c;
 } V12;
 /* SIZE 0xc */
 
-typedef struct
-{
+typedef struct {
 	int h0;
 	int h4;
 	int x8;
@@ -27,14 +25,14 @@ int ahm_DispatchAlchemistCommand(char* building, ALCHEMY_DRAW_SLOT* order)
 	Msg24 m;
 	ALCHEMY_RECIPE_PROTOTYPE* recipe;
 
-	recipe = ahm_FindRecipePrototypeByKey(order->v.f);
+	recipe = ahm_FindRecipePrototypeByKey(order->player_prototype.recipe_object_id);
 	if (recipe == 0) {
 		return -1;
 	}
 	m.x8 = *(int*) (building + 1);
-	m.v = *(V12*) &order->v;
-	m.x18 = order->y;
-	m.x1c = order->x;
-	m.x20 = recipe->b;
+	m.v = *(V12*) &order->player_prototype;
+	m.x18 = order->screen_y;
+	m.x1c = order->screen_x;
+	m.x20 = recipe->score_bonus_attr1_bits;
 	return cm_SendAllocAlchemist(&m);
 }

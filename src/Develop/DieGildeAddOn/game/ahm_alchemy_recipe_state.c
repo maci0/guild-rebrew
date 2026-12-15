@@ -12,10 +12,8 @@ void srand(unsigned int seed);
 unsigned short gm_RandomMod(unsigned short n);
 void ahm_ShufflePlayerPrototypes(void);
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-
 
 extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
@@ -82,7 +80,7 @@ ALCHEMY_RECIPE_PROTOTYPE* ahm_PickRandomUnknownRecipe(int player)
 		idx = gm_RandomMod(ahm_RecipePrototypeCount);
 		n = ahm_RecipePrototypeCount;
 		while (n != 0) {
-			if (!ahm_FindRecipeSlot(player, ahm_RecipePrototypes[idx].key)) {
+			if (!ahm_FindRecipeSlot(player, ahm_RecipePrototypes[idx].recipe_object_id)) {
 				return &ahm_RecipePrototypes[idx];
 			}
 			n--;

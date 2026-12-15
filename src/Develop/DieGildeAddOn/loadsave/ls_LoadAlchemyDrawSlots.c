@@ -34,31 +34,31 @@ int ls_LoadAlchemyDrawSlots(void* file)
 		return 0;
 	}
 	for (drawSlotIndex = 0; drawSlotIndex < 3; drawSlotIndex++) {
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].active, 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].is_active, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].y, 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_y, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].x, 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_x, 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].v.b, 1, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_0, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].v.c, 1, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_1, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].v.d, 1, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_2, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].v.e, 1, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_3, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].v.k, 1, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.alchemist_kind, 1, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].v.f, 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.recipe_object_id, 4, 1, file)) {
 			return 0;
 		}
 	}

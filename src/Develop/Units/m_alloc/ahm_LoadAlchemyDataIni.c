@@ -71,26 +71,26 @@ int ahm_LoadAlchemyDataIni(void)
 		GetPrivateProfileStringA(app, str_ATTR0, str_42, out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
-		ahm_PlayerPrototypes[i].b = (v >= 0xfc ? 0xfc : v);
+		ahm_PlayerPrototypes[i].essence_0 = (v >= 0xfc ? 0xfc : v);
 		GetPrivateProfileStringA(app, str_ATTR1, str_42, out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
-		ahm_PlayerPrototypes[i].c = (v >= 0xfc ? 0xfc : v);
+		ahm_PlayerPrototypes[i].essence_1 = (v >= 0xfc ? 0xfc : v);
 		GetPrivateProfileStringA(app, str_ATTR2, str_42, out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
-		ahm_PlayerPrototypes[i].d = (v >= 0xfc ? 0xfc : v);
+		ahm_PlayerPrototypes[i].essence_2 = (v >= 0xfc ? 0xfc : v);
 		GetPrivateProfileStringA(app, str_ATTR3, str_42, out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
-		ahm_PlayerPrototypes[i].e = (v >= 0xfc ? 0xfc : v);
+		ahm_PlayerPrototypes[i].essence_3 = (v >= 0xfc ? 0xfc : v);
 		GetPrivateProfileStringA(app, str_ATTR4, str_20, out, 0x100, path);
 		v = atoi(out);
 		v = min(max(v, 0x12), 0x1e);
 
-		ahm_PlayerPrototypes[i].k = v;
+		ahm_PlayerPrototypes[i].alchemist_kind = v;
 		GetPrivateProfileStringA(app, str_ATTR5, str_ob_NULL, out, 0x100, path);
-		ahm_PlayerPrototypes[i].f = ahm_FindObjektByObName(out);
+		ahm_PlayerPrototypes[i].recipe_object_id = ahm_FindObjektByObName(out);
 	}
 
 	GetPrivateProfileStringA(str_MAIN_RECIPES_SPECS, str_NUM_OF_RECIPES_PROTOTYPES, s_6b5c60, out, 0x100, path);
@@ -113,12 +113,12 @@ int ahm_LoadAlchemyDataIni(void)
 			sprintf(app, str_RCP_li, i);
 			GetPrivateProfileStringA(app, str_ATTR0, str_50, out, 0x100, path);
 			f = min(max(atof(out) * 0.01, 0.0), 1.0);
-			*(float*) &ahm_RecipePrototypes[i].a = f;
+			*(float*) &ahm_RecipePrototypes[i].score_bonus_attr0_bits = f;
 			GetPrivateProfileStringA(app, str_ATTR1, str_25, out, 0x100, path);
 			f = min(max(atof(out) * 0.01, 0.0), 1.0);
-			*(float*) &ahm_RecipePrototypes[i].b = f;
+			*(float*) &ahm_RecipePrototypes[i].score_bonus_attr1_bits = f;
 			GetPrivateProfileStringA(app, str_RCPID, str_ob_NULL, out, 0x100, path);
-			ahm_RecipePrototypes[i].key = ahm_FindObjektByObName(out);
+			ahm_RecipePrototypes[i].recipe_object_id = ahm_FindObjektByObName(out);
 
 		} while (++i < ahm_RecipePrototypeCount);
 	}

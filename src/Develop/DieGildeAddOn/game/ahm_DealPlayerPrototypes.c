@@ -8,7 +8,6 @@ extern int ahm_PlayerPrototypeDrawIdx;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 
-
 /* ADDRESS: GOLDDE 0x004d8e30 */
 void ahm_DealPlayerPrototypes(void)
 {
@@ -18,11 +17,11 @@ void ahm_DealPlayerPrototypes(void)
 		return;
 	}
 	for (i = 0; i < 3; i++) {
-		ahm_DrawSlots[i].v = ahm_PlayerPrototypes[ahm_PlayerPrototypeDrawIdx % ahm_PlayerPrototypeCount];
+		ahm_DrawSlots[i].player_prototype = ahm_PlayerPrototypes[ahm_PlayerPrototypeDrawIdx % ahm_PlayerPrototypeCount];
 		ahm_PlayerPrototypeDrawIdx++;
-		ahm_DrawSlots[i].active = 1;
-		ahm_DrawSlots[i].x = ahm_DrawSlotXCursor;
-		ahm_DrawSlots[i].y = ahm_DrawSlotYCursor;
+		ahm_DrawSlots[i].is_active = 1;
+		ahm_DrawSlots[i].screen_x = ahm_DrawSlotXCursor;
+		ahm_DrawSlots[i].screen_y = ahm_DrawSlotYCursor;
 		ahm_DrawSlotXCursor = (ahm_DrawSlotXStep + ahm_DrawSlotXCursor) % 25;
 		ahm_DrawSlotYCursor = (ahm_DrawSlotYStep + ahm_DrawSlotYCursor) % 25;
 	}

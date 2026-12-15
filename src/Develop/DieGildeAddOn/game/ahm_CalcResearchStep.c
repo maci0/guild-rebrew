@@ -1,6 +1,8 @@
+/* Preserve the source order of the translation unit includes. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
-
+/* clang-format on */
 
 int* ahm_FindRecipeSlot(char*, unsigned int);
 int ahm_CalcResearchDuration(char*, char*);
@@ -16,7 +18,7 @@ float ahm_CalcResearchStep(char* actor, ALCHEMY_RECIPE_PROTOTYPE* recipe, int* m
 	int amount;
 
 	x = ahm_GetEssenceValue(actor, 2);
-	obj = ahm_FindRecipeSlot(actor, recipe->key);
+	obj = ahm_FindRecipeSlot(actor, recipe->recipe_object_id);
 	if (obj == 0) {
 		return 0.0f;
 	}
@@ -27,13 +29,15 @@ float ahm_CalcResearchStep(char* actor, ALCHEMY_RECIPE_PROTOTYPE* recipe, int* m
 	if (requested <= 0) {
 		return 0.0f;
 	}
-	adjusted = ((float) ahm_CalcResearchDuration(actor, (char*) recipe) * (1.0f - x * 0.5f) * (1.0f - *((float*) obj + 1)));
+	adjusted =
+		((float) ahm_CalcResearchDuration(actor, (char*) recipe) * (1.0f - x * 0.5f) * (1.0f - *((float*) obj + 1)));
 	if (adjusted <= 0) {
 		return 0.0f;
 	}
 	if (requested < adjusted) {
 		amount = requested;
-	} else {
+	}
+	else {
 		amount = adjusted;
 	}
 	*maxDuration = amount;

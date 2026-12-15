@@ -9,7 +9,7 @@ ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int key)
 	int i;
 
 	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
-		if (ahm_RecipePrototypes[i].key == key) {
+		if (ahm_RecipePrototypes[i].recipe_object_id == key) {
 			return &ahm_RecipePrototypes[i];
 		}
 	}

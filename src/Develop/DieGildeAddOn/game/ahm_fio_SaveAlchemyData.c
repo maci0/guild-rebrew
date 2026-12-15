@@ -27,22 +27,22 @@ int ahm_fio_SaveAlchemyData(void)
 	}
 	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
 
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].b, 1, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_0, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].c, 1, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_1, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].d, 1, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_2, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].e, 1, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_3, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].k, 1, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].alchemist_kind, 1, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_PlayerPrototypes[i].f, 4, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].recipe_object_id, 4, 1, f) <= 0) {
 			goto fail;
 		}
 	}
@@ -51,13 +51,13 @@ int ahm_fio_SaveAlchemyData(void)
 	}
 	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
 
-		if (vfs_fwrite(&ahm_RecipePrototypes[i].key, 4, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].recipe_object_id, 4, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_RecipePrototypes[i].a, 4, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].score_bonus_attr0_bits, 4, 1, f) <= 0) {
 			goto fail;
 		}
-		if (vfs_fwrite(&ahm_RecipePrototypes[i].b, 4, 1, f) <= 0) {
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].score_bonus_attr1_bits, 4, 1, f) <= 0) {
 			goto fail;
 		}
 	}

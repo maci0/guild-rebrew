@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
-
 /* ADDRESS: GOLDDE 0x004da4c0 */
 void ahm_ClearDrawSlot(ALCHEMY_DRAW_SLOT* slot)
 {
@@ -8,7 +7,7 @@ void ahm_ClearDrawSlot(ALCHEMY_DRAW_SLOT* slot)
 
 	for (i = 0; i < 3; i++) {
 		if (&ahm_DrawSlots[i] == slot) {
-			ahm_DrawSlots[i].active = 0;
+			ahm_DrawSlots[i].is_active = 0;
 			return;
 		}
 	}

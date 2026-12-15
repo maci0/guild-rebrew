@@ -4,30 +4,30 @@
 /* GOLDTL 0x772fdc points to a shuffled deck of these; a g_772f90 slot holds
  * one drawn entry. */
 typedef struct {
-	char b;
-	char c;
-	char d;
-	char e;
-	char k;
+	char essence_0;
+	char essence_1;
+	char essence_2;
+	char essence_3;
+	char alchemist_kind;
 	char pad5[3];
-	int f;
+	int recipe_object_id;
 } ALCHEMY_PLAYER_PROTOTYPE;
 /* SIZE 0xc */
 
 /* GOLDTL 0x772f90: 3 slots, saved and loaded field by field. */
 typedef struct {
-	int active;
-	ALCHEMY_PLAYER_PROTOTYPE v;
-	int y;
-	int x;
+	int is_active;
+	ALCHEMY_PLAYER_PROTOTYPE player_prototype;
+	int screen_y;
+	int screen_x;
 } ALCHEMY_DRAW_SLOT;
 /* SIZE 0x18 */
 
 /* GOLDTL 0x772fe4 points to g_772fe0 of these. */
 typedef struct {
-	int key;
-	int a;
-	int b;
+	int recipe_object_id;
+	int score_bonus_attr0_bits;
+	int score_bonus_attr1_bits;
 } ALCHEMY_RECIPE_PROTOTYPE;
 /* SIZE 0xc */
 extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
