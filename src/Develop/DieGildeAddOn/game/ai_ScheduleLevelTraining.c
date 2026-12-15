@@ -40,31 +40,31 @@ void ai_ScheduleLevelTraining(void)
 {
 	int flags[0x300];
 	AI_LEVEL_TRAINING_MSG msg;
-	unsigned char* cand[5];
+	unsigned char* candidates[5];
 	int candidateCount;
-	ENTITY_SLOT* e0;
+	ENTITY_SLOT* related_entity;
 	int i;
 	int raw_wealth;
-	int v29;
-	unsigned char* rec;
-	unsigned char* e1;
-	unsigned char* chosen;
-	unsigned char* best;
-	int* slot;
-	int* ap;
+	int training_blocked_or_wealth_score;
+	unsigned char* entity_cursor;
+	unsigned char* candidate;
+	unsigned char* selected_entity;
+	unsigned char* best_candidate;
+	int* flag_cursor;
+	int* candidate_id_cursor;
 	int record_range_stat_id;
 	int related_entity_wealth_score;
 	int related_entity_range_stat_id;
 	int selected_wealth_score;
 	int selected_range_stat_id;
-	int fn;
-	char* fp;
+	int flag_bytes;
+	char* flag_buffer;
 
-	fn = sizeof flags;
-	fp = (char*) flags;
+	flag_bytes = sizeof flags;
+	flag_buffer = (char*) flags;
 	__asm {
-		mov edi, fp
-		mov ebx, fn
+		mov edi, flag_buffer
+		mov ebx, flag_bytes
 		xor eax, eax
 		lea ecx, [edi+edi*2]
 		and ecx, 3
@@ -79,106 +79,109 @@ void ai_ScheduleLevelTraining(void)
 		add ecx, ebx
 		rep stosb
 	}
-	rec = (unsigned char*) gm_SlotTableKindView;
-	slot = flags;
+	entity_cursor = (unsigned char*) gm_SlotTableKindView;
+	flag_cursor = flags;
 	do {
-		if (!*slot) {
-			if (*(unsigned short*) (rec - 2) != 0xffff && rec[6] && rec[0] < 10 && rec[0] != 6 && rec[0] != 7) {
+		if (!*flag_cursor) {
+			if (*(unsigned short*) (entity_cursor - 2) != 0xffff && entity_cursor[6] && entity_cursor[0] < 10 &&
+				entity_cursor[0] != 6 && entity_cursor[0] != 7) {
 				candidateCount = 0;
-				e0 = gm_LookupEntityRecordById(*(unsigned int*) (rec + 0x5a));
-				v29 = (e0->entity_state.u8 == 6 || e0->entity_state.u8 == 7);
-				ap = (int*) (rec + 0x66);
-				for (i = 5; i != 0; i--, ap++) {
-					e1 = (unsigned char*) gm_LookupEntityRecordById(*ap);
+				related_entity = gm_LookupEntityRecordById(*(unsigned int*) (entity_cursor + 0x5a));
+				training_blocked_or_wealth_score =
+					(related_entity->entity_state.u8 == 6 || related_entity->entity_state.u8 == 7);
+				candidate_id_cursor = (int*) (entity_cursor + 0x66);
+				for (i = 5; i != 0; i--, candidate_id_cursor++) {
+					candidate = (unsigned char*) gm_LookupEntityRecordById(*candidate_id_cursor);
 
-					if (!e1) {
+					if (!candidate) {
 						continue;
 					}
-					if (v29) {
-						flags[*(unsigned short*) e1] = 1;
+					if (training_blocked_or_wealth_score) {
+						flags[*(unsigned short*) candidate] = 1;
 					}
 					else if (
-						e1[8] > 0 && (float) (*(unsigned short*) (e1 + 0xa) + 3) >= *(float*) (e1 + 0x20) &&
-						!e1[0x164] && !he_StartHandlungSearch(2, 2, *(unsigned short*) e1, 0, 0x5e)
+						candidate[8] > 0 &&
+						(float) (*(unsigned short*) (candidate + 0xa) + 3) >= *(float*) (candidate + 0x20) &&
+						!candidate[0x164] && !he_StartHandlungSearch(2, 2, *(unsigned short*) candidate, 0, 0x5e)
 					) {
-						cand[candidateCount] = e1;
+						candidates[candidateCount] = candidate;
 						candidateCount++;
 					}
 					else {
-						v29 = 1;
-						flags[*(unsigned short*) e1] = 1;
+						training_blocked_or_wealth_score = 1;
+						flags[*(unsigned short*) candidate] = 1;
 					}
 				}
-				if (!v29 && candidateCount) {
-					rec -= 2;
-					record_range_stat_id = gm_MapEntityStatRange(rec[0x164]);
-					raw_wealth = gm_CalcPersonWealth(*(unsigned short*) rec);
-					v29 = ((float) raw_wealth * flt_0_015);
-					related_entity_range_stat_id = gm_MapEntityStatRange(e0->occupation_code.u8);
-					raw_wealth = gm_CalcPersonWealth(e0->entity_index.u16);
+				if (!training_blocked_or_wealth_score && candidateCount) {
+					entity_cursor -= 2;
+					record_range_stat_id = gm_MapEntityStatRange(entity_cursor[0x164]);
+					raw_wealth = gm_CalcPersonWealth(*(unsigned short*) entity_cursor);
+					training_blocked_or_wealth_score = ((float) raw_wealth * flt_0_015);
+					related_entity_range_stat_id = gm_MapEntityStatRange(related_entity->occupation_code.u8);
+					raw_wealth = gm_CalcPersonWealth(related_entity->entity_index.u16);
 					related_entity_wealth_score = ((float) raw_wealth * flt_0_015);
 					if (record_range_stat_id &&
 						!related_entity_range_stat_id) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
-						chosen = rec;
-						selected_wealth_score = v29;
+						selected_entity = entity_cursor;
+						selected_wealth_score = training_blocked_or_wealth_score;
 						selected_range_stat_id = record_range_stat_id;
 					}
 					else if (
 						!record_range_stat_id && related_entity_range_stat_id
 					) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
-						chosen = (unsigned char*) e0;
+						selected_entity = (unsigned char*) related_entity;
 						selected_wealth_score = related_entity_wealth_score;
 						selected_range_stat_id = related_entity_range_stat_id;
 					}
-					else if (rec[2] == 5) {
-						chosen = rec;
-						selected_wealth_score = v29;
+					else if (entity_cursor[2] == 5) {
+						selected_entity = entity_cursor;
+						selected_wealth_score = training_blocked_or_wealth_score;
 						selected_range_stat_id = record_range_stat_id;
 					}
-					else if (e0->entity_state.u8 != 5 && !rec[9]) {
-						chosen = rec;
-						selected_wealth_score = v29;
+					else if (related_entity->entity_state.u8 != 5 && !entity_cursor[9]) {
+						selected_entity = entity_cursor;
+						selected_wealth_score = training_blocked_or_wealth_score;
 						selected_range_stat_id = record_range_stat_id;
 					}
 					else {
-						chosen = (unsigned char*) e0;
+						selected_entity = (unsigned char*) related_entity;
 						selected_wealth_score = related_entity_wealth_score;
 						selected_range_stat_id = related_entity_range_stat_id;
 					}
 					if (selected_wealth_score <= 0x320) {
 						selected_wealth_score = 0x320;
 					}
-					best = cand[0];
-					flags[*(unsigned short*) best] = 1;
+					best_candidate = candidates[0];
+					flags[*(unsigned short*) best_candidate] = 1;
 					i = 1;
 					if (candidateCount > 1) {
 						do {
-							e1 = cand[i];
-							flags[*(unsigned short*) e1] = 1;
-							if (*(unsigned short*) (e1 + 0xa) > *(unsigned short*) (best + 0xa)) {
-								best = e1;
+							candidate = candidates[i];
+							flags[*(unsigned short*) candidate] = 1;
+							if (*(unsigned short*) (candidate + 0xa) > *(unsigned short*) (best_candidate + 0xa)) {
+								best_candidate = candidate;
 							}
 							i++;
 						} while (i < candidateCount);
 					}
 					msg.f36 = 0x11;
 					msg.message_type = 0x5e;
-					msg.candidate_entity_id = *(int*) (best + 4);
+					msg.candidate_entity_id = *(int*) (best_candidate + 4);
 					msg.fc = -1;
-					msg.selected_entity_id = *(int*) (chosen + 4);
+					msg.selected_entity_id = *(int*) (selected_entity + 4);
 					msg.range_stat_id = gm_GetRangeStatId(selected_range_stat_id, 1);
 					msg.wealth_score = selected_wealth_score;
 					cm_SendCopyEntityData(&msg);
-					rec += 2;
+					entity_cursor += 2;
 				}
-				flags[e0->entity_index.u16] = 1;
-				flags[*(unsigned short*) (rec - 2)] = 1;
+				flags[related_entity->entity_index.u16] = 1;
+				flags[*(unsigned short*) (entity_cursor - 2)] = 1;
 			}
 			else {
-				*slot = 1;
+				*flag_cursor = 1;
 			}
 		}
-		rec += 0x21c;
-		slot++;
-	} while ((int) rec < 0x85a0a2);
+		entity_cursor += 0x21c;
+		flag_cursor++;
+	} while ((int) entity_cursor < 0x85a0a2);
 }
