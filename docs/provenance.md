@@ -40374,3 +40374,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Format the base and matching drive scoring units for their shared entity view. Both English clients link and all six scoped client function measurements are unchanged. Strict lint and hooks pass. Naming scope approved by the repository owner.
 
 - 2026-12-15. Use the shared drive records in base action scoring, matching method effects, and bribery scoring. Native operands place the score at 0x90 and the current drive ID at 0x130. Remove the three private rate layouts and name the base and matching score parameters and divisors. Both server DLLs match their references, both English clients link, and all 14,083 client function measurements are unchanged. Strict lint, hooks and 280 tests pass. The checkpoint adds no findings. Naming scope approved by the repository owner.
+
+- 2026-12-15. Format the two AI method selectors for the entity eligibility mask. Both English clients link and every measured function in the formatted units retains its result. Strict lint and hooks pass. Naming scope approved by the repository owner.
