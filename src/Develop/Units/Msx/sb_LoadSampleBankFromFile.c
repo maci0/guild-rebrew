@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_sample_bank.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -9,77 +10,62 @@ void m_FreeTracked(void*);
 void sb_LoadEntry(char*, char*);
 /* DATA TODO: 0x633194, 0x6331a8, bank state in .data; 0x1460920 log buffer, .data virtual tail. */
 
-typedef struct Bank Bank;
-
 typedef struct {
-	unsigned int bank_file_offset;
-	char sample_name[0x32];
-	unsigned char sample_type;
-	char pad_37;
-	void* loaded_payload;
-	int last_play_tick;
-} Sample;
-
-struct Bank {
-	char title[0x32];
-	char file_path[0x100];
-	int count;
-	Sample* samples;
-	Bank* next;
-	int reference_count;
-};
-
-typedef struct {
-	char title[0x32];
+	char bank_name[0x32];
 	char file_path[0x100];
 	short pad132;
-	int count;
+	int sample_count;
 	char pad138[8];
 	int total164;
-} BankHeader;
+} SB_BANK_FILE_HEADER;
 
 /* ADDRESS: GOLD 0x00426950 */
-char* sb_LoadSampleBankFromFile(char* name, int load)
+char* sb_LoadSampleBankFromFile(char* name, int preload_samples)
 {
-	Bank* bank;
-	Bank* tail;
-	FILE* fp;
-	BankHeader hdr;
-	char path[0x100];
-	char msg[0x200];
-	int i;
+	SB_SAMPLE_BANK* bank;
+	SB_SAMPLE_BANK* tail;
+	FILE* bank_file;
+	SB_BANK_FILE_HEADER file_header;
+	char bank_path[0x100];
+	char error_message[0x200];
+	int sample_index;
 
 	if (sb_WaveDriver == 0) {
 		return sb_NullSampleBank;
 	}
-	bank = (Bank*) sb_FindBankByPath((int) name);
+	bank = (SB_SAMPLE_BANK*) sb_FindBankByPath((int) name);
 	if (bank == 0) {
-		strcpy(path, sb_SampleBasePath);
-		strcat(path, name);
-		fp = fopen(path, "rb");
-		if (fp != 0) {
-			if (fread(&hdr, 0x144, 1, fp) == 1) {
-				bank = m_alloc(hdr.count * 0x40 + 0x144, "sb_LoadSampleBank");
+		strcpy(bank_path, sb_SampleBasePath);
+		strcat(bank_path, name);
+		bank_file = fopen(bank_path, "rb");
+		if (bank_file != 0) {
+			if (fread(&file_header, sizeof(file_header), 1, bank_file) == 1) {
+				bank = m_alloc(
+					file_header.sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT) + (int) sizeof(SB_SAMPLE_BANK),
+					"sb_LoadSampleBank"
+				);
 				if (bank != 0) {
-					strncpy(bank->title, hdr.title, 0x32);
-					strncpy(bank->file_path, path, 0x100);
-					bank->count = hdr.count;
-					bank->next = 0;
-					bank->samples = (Sample*) (bank + 1);
-					if (fread(bank->samples, 0x40, bank->count, fp) == bank->count) {
-						tail = (Bank*) sb_GetLastBank();
+					strncpy(bank->bank_name, file_header.bank_name, sizeof(bank->bank_name));
+					strncpy(bank->file_path, bank_path, sizeof(bank->file_path));
+					bank->sample_count = file_header.sample_count;
+					bank->next_bank = 0;
+					bank->sample_slots = (SB_BANK_SAMPLE_SLOT*) (bank + 1);
+					if (fread(bank->sample_slots, sizeof(*bank->sample_slots), bank->sample_count, bank_file) ==
+						bank->sample_count) {
+						tail = (SB_SAMPLE_BANK*) sb_GetLastBank();
 						if (tail != 0) {
-							tail->next = bank;
+							tail->next_bank = bank;
 						}
 						else {
-							sb_BankListHead = (int*) bank;
+							sb_BankListHead = (char*) bank;
 						}
-						MemUsed = MemUsed + hdr.count * 0x40 + 0x144;
+						MemUsed = MemUsed + file_header.sample_count * (int) sizeof(SB_BANK_SAMPLE_SLOT) +
+								  (int) sizeof(SB_SAMPLE_BANK);
 						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", name, MemUsed);
 						bank->reference_count = 1;
-						if (load != 0) {
-							for (i = 0; i < hdr.count; i++) {
-								sb_LoadEntry((char*) bank, (char*) &bank->samples[i]);
+						if (preload_samples != 0) {
+							for (sample_index = 0; sample_index < file_header.sample_count; sample_index++) {
+								sb_LoadEntry((char*) bank, (char*) &bank->sample_slots[sample_index]);
 							}
 						}
 					}
@@ -89,10 +75,10 @@ char* sb_LoadSampleBankFromFile(char* name, int load)
 					}
 				}
 			}
-			fclose(fp);
+			fclose(bank_file);
 		}
 		else {
-			sprintf(msg, "sb_LoadSampleBank: Samplebank %s konnte nicht geladen werden!", path);
+			sprintf(error_message, "sb_LoadSampleBank: Samplebank %s konnte nicht geladen werden!", bank_path);
 		}
 	}
 	else {
