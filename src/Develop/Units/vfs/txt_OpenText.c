@@ -14,12 +14,12 @@ extern char txt_ResourceOutputDir[];
 extern char txt_TextSourceDir[];
 extern char txt_HeaderFileName[];
 extern char txt_TextRecords[][0x50];
-#include "Develop/Units/vfs/txt_text_entries.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern char str_empty[];
 extern int txt_LabelCount;
-#include "txt_text_buffer.h"
 #include "Develop/Units/vfs/vfs.h"
+#include "txt_text_buffer.h"
 
 char* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
@@ -39,9 +39,9 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 {
 	int v10;
 	int v14;
-	int v18;
+	int label_count;
 	int lineNo;
-	int v20;
+	int block_comment_depth;
 	char* p;
 	char* q;
 	char* r;
@@ -55,32 +55,32 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	int fileCount;
 	int startEntry;
 	int defineCount;
-	int v44;
-	int starts[10];
+	int entry_needs_semicolon;
+	int indentation_limits[10];
 	char line[0xc8];
 	char msg[0x100];
 	char path[0x104];
 	char buf250[0x80];
-	char rec[10][0xc4];
-	char u140[0x14];
-	char def[0x60][0x100];
-	char inc[0x80][0x100];
+	char label_paths_by_depth[10][0xc4];
+	char decimal_index_text[0x14];
+	char header_define_lines[0x60][0x100];
+	char included_source_paths[0x80][0x100];
 
-	starts[0] = 0;
-	starts[1] = 0x14;
-	starts[2] = 0x28;
-	starts[3] = 0x3c;
-	starts[4] = 0x50;
-	starts[5] = 0x64;
-	starts[6] = 0x78;
-	starts[7] = 0x8c;
-	starts[8] = 0xa0;
-	starts[9] = 0xb4;
-	v18 = 0;
+	indentation_limits[0] = 0;
+	indentation_limits[1] = 0x14;
+	indentation_limits[2] = 0x28;
+	indentation_limits[3] = 0x3c;
+	indentation_limits[4] = 0x50;
+	indentation_limits[5] = 0x64;
+	indentation_limits[6] = 0x78;
+	indentation_limits[7] = 0x8c;
+	indentation_limits[8] = 0xa0;
+	indentation_limits[9] = 0xb4;
+	label_count = 0;
 	startEntry = 0;
-	v20 = 0;
+	block_comment_depth = 0;
 	defineCount = 0;
-	v44 = 0;
+	entry_needs_semicolon = 0;
 	fileCount = 0;
 	txt_EntryCount = 0;
 	v10 = 0x80;
@@ -198,7 +198,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*q = 0;
-			strcpy(inc[fileCount++], p);
+			strcpy(included_source_paths[fileCount++], p);
 			if (fileCount > 0x80) {
 				goto pass1_fail;
 			}
@@ -216,7 +216,7 @@ pass2_start:;
 	/* Pass 2: compile every listed text file into its binary resource. */
 	for (fileIndex = 0; fileIndex < fileCount; fileIndex++) {
 		strcpy(line, txt_TextSourceDir);
-		fileName = inc[fileIndex];
+		fileName = included_source_paths[fileIndex];
 		strcat(line, fileName);
 		fp = (FILE*) _wfopen(line, "rt");
 		if (fp == 0) {
@@ -237,15 +237,15 @@ pass2_start:;
 			v10 = 0;
 			if (strstr(line, "#define") != 0) {
 				line[strlen(line) - 1] = 0;
-				sprintf(def[defineCount++], "%s\n", line);
+				sprintf(header_define_lines[defineCount++], "%s\n", line);
 				if (defineCount > 0x60) {
 					MessageBoxA((HWND) 0, "To many defines!", "Error", 0x30);
 				}
 				v10 = strlen(line);
 			}
-			if (v20 != 0) {
+			if (block_comment_depth != 0) {
 				if (strchr(line, '"') == 0 && strstr(line, "*/") != 0) {
-					v20 = 0;
+					block_comment_depth = 0;
 				}
 				v10 = strlen(line);
 			}
@@ -259,7 +259,7 @@ pass2_start:;
 					v14 += 4;
 					continue;
 				case '(':
-					if (txt_ParseTextVariants(p, v18) == 0) {
+					if (txt_ParseTextVariants(p, label_count) == 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 					}
@@ -271,62 +271,67 @@ pass2_start:;
 					continue;
 				case '/':
 					if (line[v10 + 1] == '*') {
-						v20++;
+						block_comment_depth++;
 						if (strstr(line + v10 + 1, "*/") != 0) {
-							v20--;
+							block_comment_depth--;
 						}
 					}
 					v10 = strlen(line);
 					break;
 				case '*':
 					if (line[v10 + 1] == '/') {
-						v20--;
+						block_comment_depth--;
 					}
-					if (v20 < 0) {
+					if (block_comment_depth < 0) {
 						sprintf(msg, "txt_TextOpen(): nested comments found. in file %s in line %i", fileName, lineNo);
 					}
 					break;
 				case '_':
-					if (v44 != 0) {
-						sprintf(msg, "Syntax error in file %s in line %i: missing ';'", inc[fileIndex], lineNo);
+					if (entry_needs_semicolon != 0) {
+						sprintf(
+							msg,
+							"Syntax error in file %s in line %i: missing ';'",
+							included_source_paths[fileIndex],
+							lineNo
+						);
 						MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
 						m_FreeTracked(txt_TextBuffer);
 						txt_TextBuffer = 0;
 						fclose(fp);
 						return 0;
 					}
-					txt_LabelEntryIndices[v18] = txt_EntryCount;
+					txt_LabelEntryIndices[label_count] = txt_EntryCount;
 					endPos = v10;
 					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 &&
 						   line[endPos] != 9) {
 						endPos++;
 					}
-					memset(txt_LabelNames[v18], 0, 0x50);
-					strncpy(txt_LabelNames[v18], line + v10, endPos - v10);
+					memset(txt_LabelNames[label_count], 0, 0x50);
+					strncpy(txt_LabelNames[label_count], line + v10, endPos - v10);
 					for (k = 0; k < 8; k++) {
-						if (v14 <= starts[k]) {
-							txt_LabelDepths[v18] = k;
-							memset(rec[k], 0, 0x80);
-							starts[k] = v14;
-							starts[k + 1] = v14 + 0xa;
-							memset(txt_FullLabelNames[v18], 0, 0x50);
+						if (v14 <= indentation_limits[k]) {
+							txt_LabelDepths[label_count] = k;
+							memset(label_paths_by_depth[k], 0, 0x80);
+							indentation_limits[k] = v14;
+							indentation_limits[k + 1] = v14 + 0xa;
+							memset(txt_FullLabelNames[label_count], 0, 0x50);
 							if (k == 0) {
-								strncpy(rec[0], line + v10, endPos - v10);
-								strcpy(buf250, rec[0]);
+								strncpy(label_paths_by_depth[0], line + v10, endPos - v10);
+								strcpy(buf250, label_paths_by_depth[0]);
 								for (k = 1; k < 8; k++) {
-									starts[k] = v14 + k * 0xa;
+									indentation_limits[k] = v14 + k * 0xa;
 								}
 								k = 0;
 							}
 							else {
-								strcpy(rec[k], rec[k - 1]);
-								strncat(rec[k], line + v10, endPos - v10);
-								strcpy(buf250, rec[k - 1]);
-								strcat(buf250, rec[k]);
+								strcpy(label_paths_by_depth[k], label_paths_by_depth[k - 1]);
+								strncat(label_paths_by_depth[k], line + v10, endPos - v10);
+								strcpy(buf250, label_paths_by_depth[k - 1]);
+								strcat(buf250, label_paths_by_depth[k]);
 							}
-							strcpy(txt_FullLabelNames[v18], rec[k]);
-							v18++;
-							if (v18 > 0x4800) {
+							strcpy(txt_FullLabelNames[label_count], label_paths_by_depth[k]);
+							label_count++;
+							if (label_count > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", lineNo);
 								MessageBoxA((HWND) 0, msg, "txt_OpenText", 0x30);
 								m_FreeTracked(txt_TextBuffer);
@@ -379,7 +384,12 @@ pass2_start:;
 						}
 						k = strlen(msg);
 						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
-							sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
+							sprintf(
+								msg,
+								"String too long in file %s in line %i",
+								included_source_paths[fileIndex],
+								lineNo
+							);
 							m_FreeTracked(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
@@ -388,7 +398,12 @@ pass2_start:;
 					}
 					else {
 						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
-							sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
+							sprintf(
+								msg,
+								"String too long in file %s in line %i",
+								included_source_paths[fileIndex],
+								lineNo
+							);
 							m_FreeTracked(txt_TextBuffer);
 							txt_TextBuffer = 0;
 							return 0;
@@ -398,7 +413,7 @@ pass2_start:;
 						v14 += k + 1;
 					}
 					txt_TextBufferSize += k;
-					v44 = 1;
+					entry_needs_semicolon = 1;
 					if (line[v10] == ',') {
 						do {
 							v10 += 2;
@@ -413,7 +428,12 @@ pass2_start:;
 							msg[0] = '|';
 							strcpy(msg + 1, line + v10);
 							if (strlen(&txt_TextBuffer[txt_EntryCount * 0x4800000]) + strlen(msg) > 0xfff) {
-								sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
+								sprintf(
+									msg,
+									"String too long in file %s in line %i",
+									included_source_paths[fileIndex],
+									lineNo
+								);
 								m_FreeTracked(txt_TextBuffer);
 								txt_TextBuffer = 0;
 								return 0;
@@ -428,10 +448,10 @@ pass2_start:;
 					v14--;
 					break;
 				case ';':
-					strcpy(txt_TextRecords[txt_EntryCount], txt_FullLabelNames[v18 - 1]);
+					strcpy(txt_TextRecords[txt_EntryCount], txt_FullLabelNames[label_count - 1]);
 					strcat(txt_TextRecords[txt_EntryCount], "+");
-					itoa(txt_EntryCount - txt_LabelEntryIndices[v18 - 1], u140, 10);
-					strcat(txt_TextRecords[txt_EntryCount], u140);
+					itoa(txt_EntryCount - txt_LabelEntryIndices[label_count - 1], decimal_index_text, 10);
+					strcat(txt_TextRecords[txt_EntryCount], decimal_index_text);
 					txt_TextBufferSize = txt_TextBufferSize + 1;
 					txt_EntryCount = txt_EntryCount + 1;
 					if (txt_EntryCount > 0x4800) {
@@ -441,7 +461,7 @@ pass2_start:;
 						fclose(fp);
 						return 0;
 					}
-					v44 = 0;
+					entry_needs_semicolon = 0;
 					v14++;
 					continue;
 				default:
@@ -535,20 +555,20 @@ pass2_start:;
 		return 0;
 	}
 	fseek(fp, 0, 0);
-	if (v18 > 0) {
-		for (v10 = 0; v10 < v18; v10++) {
+	if (label_count > 0) {
+		for (v10 = 0; v10 < label_count; v10++) {
 			memset(line, 0, 0xc8);
 			strcpy(line, "#define ");
 			strcat(line, txt_FullLabelNames[v10]);
 			strcat(line, "  ");
-			itoa(txt_LabelEntryIndices[v10], u140, 10);
-			strcat(line, u140);
+			itoa(txt_LabelEntryIndices[v10], decimal_index_text, 10);
+			strcat(line, decimal_index_text);
 			strcat(line, "\n");
 			fputs(line, fp);
 		}
 	}
 	for (v10 = 0; v10 < defineCount; v10++) {
-		fputs(def[v10], fp);
+		fputs(header_define_lines[v10], fp);
 	}
 	fclose(fp);
 
@@ -557,7 +577,7 @@ success:
 		m_FreeTracked(txt_TextBuffer);
 		txt_TextBuffer = 0;
 	}
-	txt_LabelCount = v18;
+	txt_LabelCount = label_count;
 	hst_CommandlineErrorFlag = 1;
 	return 1;
 }
