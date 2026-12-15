@@ -82,20 +82,18 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 							topPageTextureName
 						) == 0) {
 						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x110)) =
-							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
-											  0x50);
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50
+							);
 						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
 							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + D2_BOOK_FORM_TABLE_BASE) + 0x20);
 					}
-					else if (
-						strcmpi(
-							*(char**) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4),
-							bottomPageTextureName
-						) == 0
-					) {
+					else if (strcmpi(
+								 *(char**) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4),
+								 bottomPageTextureName
+							 ) == 0) {
 						*(unsigned int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 0x114)) =
-							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) +
-											  0x50);
+							*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50
+							);
 						*(unsigned int*) (*(int*) (*(int*) (*(int*) (*journalBook + 0x1cc) + 0x31c) + i * 4) + 0x50) =
 							*(unsigned int*) (*(int*) (*formHandleSlot * 700 + (D2_BOOK_FORM_TABLE_BASE + 4)) + 0x20);
 					}

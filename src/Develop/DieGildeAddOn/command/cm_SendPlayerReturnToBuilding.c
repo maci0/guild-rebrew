@@ -1,12 +1,10 @@
-#include "Develop/DieGildeAddOn/game/game_player.h"
-
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_dummy_EINGANG[];
 extern char str_empty[];
-
 
 /* ADDRESS: GOLDTL 0x0057f9a0 */
 /* ADDRESS: GOLDDE 0x00565740 */
@@ -31,11 +29,11 @@ void cm_SendPlayerReturnToBuilding(int unused)
 		}
 		cursor += sizeof(ENTITY_RECORD);
 		idx++;
-		if ((int) cursor >= (int)(gm_EntitySlotTable + 0x6556c)) {
+		if ((int) cursor >= (int) (gm_EntitySlotTable + 0x6556c)) {
 			return;
 		}
 	}
-	slot = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[idx];
+	slot = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[idx];
 	if (slot == 0) {
 		return;
 	}
