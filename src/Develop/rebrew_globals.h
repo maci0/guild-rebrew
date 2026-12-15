@@ -179,7 +179,7 @@ extern int g_entity_id_field;              /* 0x100358A4 */
 extern int g_entity_ref_table;             /* 0x100358FC */
 extern char g_dynamic_entities[];          /* 0x1009ACA2 */
 extern int g_some_limit;                   /* 0x1009ACFC */
-extern char* g_slot_array;                 /* 0x1009B770 */
+extern char* gm_MarketSlots;               /* 0x1009B770 */
 extern unsigned int g_entity_slot_table[]; /* 0x100A8C94 */
 /* Download fields are views of srv_DownloadState (download_state.h);
  * declare the backing object there, not these alias names here. */

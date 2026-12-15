@@ -44,7 +44,7 @@ char g_entity_base_layout_at_96[2656] = {0};
 char g_entity_end[4] = {0};
 unsigned int g_player_record_dst = 0;
 char g_town_records_layout_at_8[8] = {0};
-char* g_slot_array = 0;
+char* gm_MarketSlots = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_10098358[54456] = {0};
 #else

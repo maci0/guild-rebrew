@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 
 #if defined(REBREW_SERVERDE)
-#define gm_MarketStockTable ((char*) &g_slot_array)
+#define gm_MarketStockTable ((char*) &gm_MarketSlots)
 #define gm_ActiveTownIndex g_current_season
 #else
 unsigned short gm_RandomMod(int n);

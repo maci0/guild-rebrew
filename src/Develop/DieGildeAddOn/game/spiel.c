@@ -1213,7 +1213,7 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
  * def+0x2e), allocates missing objects and refreshes the per-item counts
  * for the ids list.
  *
- * Byte-exact.  `g_slot_array` is the array symbol (`(char*) &g_slot_array`,
+ * Byte-exact.  `gm_MarketSlots` is the array symbol (`(char*) &gm_MarketSlots`,
  * not a pointer load), 0x55 slots of 0x80 bytes per season.  Every walk is
  * a counted index loop; msvc6 strength-reduces them into the reference's
  * down-counters and pointer walks, and the ids walk folds its first
@@ -1256,7 +1256,7 @@ void gm_ObjectsAvailble(int season)
 		return;
 	}
 
-	slots = (char*) &g_slot_array + season * 0x2a90;
+	slots = (char*) &gm_MarketSlots + season * 0x2a90;
 	if (season != g_current_season) {
 		return;
 	}
@@ -1378,7 +1378,7 @@ int gm_IsRawItem(int item)
 
 /* Client-only season-table helpers (TL 0x5016f0, 0x502450; discarded). The 5 x 0x2a90 season tables are
  * the server's market tables (0x1009b760, 54480 bytes). The client's at 0x85ab80 sit at the offset
- * g_slot_array (0x85ab90) and g_entity_type_table (0x868050) have, and gm_GetSeasonPrice reads them.
+ * gm_MarketSlots (0x85ab90) and g_entity_type_table (0x868050) have, and gm_GetSeasonPrice reads them.
  * 0x5016f0 sits before gm_ObjectsAvailble in the client; placed there, its g_item_def_table reference
  * would become the TU's first and change gm_ObjectsAvailble's registers (as for TL 0x5013c0). */
 
@@ -1393,17 +1393,17 @@ int gm_GetSlotBase(int season, int slot)
 	char* def;
 	unsigned short id;
 
-	cell = (char*) &g_slot_array + season * 0x2a90 + slot * 0x80;
+	cell = (char*) &gm_MarketSlots + season * 0x2a90 + slot * 0x80;
 	id = *(unsigned short*) cell;
 	def = g_item_def_table + id * 0x40 + id;
 	if (*def == 0x17 || *def == 0x25) {
 		return 0;
 	}
 	if (season == 0) {
-		return (int) (*(float*) g_gap_10035410 * *(float*) ((char*) &g_slot_array + 8 + slot * 0x80) * 0.0025 +
+		return (int) (*(float*) g_gap_10035410 * *(float*) ((char*) &gm_MarketSlots + 8 + slot * 0x80) * 0.0025 +
 					  g_const_half);
 	}
-	return (int) (*(int*) ((char*) &g_slot_array - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
+	return (int) (*(int*) ((char*) &gm_MarketSlots - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
 }
 
 /* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from g_producer_id_table (fields
@@ -1418,7 +1418,7 @@ void gm_RefreshSeasonSlots(int season)
 	int v;
 
 	for (slot = 0; slot < 0x55; slot++) {
-		cell = (char*) &g_slot_array + season * 0x2a90 + slot * 0x80;
+		cell = (char*) &gm_MarketSlots + season * 0x2a90 + slot * 0x80;
 		def = g_item_def_table + *(unsigned short*) cell * 0x40 + *(unsigned short*) cell;
 		*(int*) (cell + 0xc) = *(int*) ((char*) &g_producer_id_table + 0xc + slot * 0x80);
 		*(int*) (cell + 0x30) = *(int*) ((char*) &g_producer_id_table + 0x30 + slot * 0x80);
@@ -1444,7 +1444,7 @@ int gm_GetSlotProduction(int player, int slot)
 	int j;
 
 	sum = 0;
-	cell = (char*) &g_slot_array + player * 0x2a90 + slot * 0x80;
+	cell = (char*) &gm_MarketSlots + player * 0x2a90 + slot * 0x80;
 	if (cell[0x40] == 0) {
 		return 0;
 	}
@@ -1468,8 +1468,8 @@ int gm_GetSlotProduction(int player, int slot)
  * the slot's +0x24/+0x20 ratio, scaled by +0x20 over the stock in the item's tavern (or the season's
  * kind-47 building's 0x1db store) when that exceeds +0x20, clamped to 0.25..5, moved 0.4 of the way
  * from the slot's last price (+0x38); with no last price, at least 512. */
-/* The five season tables, 0x10 bytes before g_slot_array (server catalog gm_SeasonMarketTables at 0x1009b760). */
-#define gm_SEASON_TABLES ((unsigned char (*)[0x2a90])((char*) &g_slot_array - 0x10))
+/* The five season tables, 0x10 bytes before gm_MarketSlots (server catalog gm_SeasonMarketTables at 0x1009b760). */
+#define gm_SEASON_TABLES ((unsigned char (*)[0x2a90])((char*) &gm_MarketSlots - 0x10))
 
 float gm_GetSlotPrice(int season, int slot)
 {
@@ -1532,7 +1532,7 @@ float gm_GetObjektPrice(int season, int id)
 	int i;
 
 	for (i = 0; i < 0x55; i++) {
-		if (*(unsigned short*) ((char*) &g_slot_array + season * 0x2a90 + i * 0x80) == id) {
+		if (*(unsigned short*) ((char*) &gm_MarketSlots + season * 0x2a90 + i * 0x80) == id) {
 			return gm_GetSlotPrice(season, i);
 		}
 	}
@@ -3851,7 +3851,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 	}
 
 	if ((*(unsigned short*) obj >= 0x92 && *(unsigned short*) obj <= 0x97) || *(unsigned short*) obj == 0x2db) {
-		slot = (char*) &g_slot_array + (unsigned int) g_current_season * 0x2a90;
+		slot = (char*) &gm_MarketSlots + (unsigned int) g_current_season * 0x2a90;
 		query_result = (char*) gm_ff_Objekt(*(int*) (obj + 0x14), 1, 0, 0x116);
 		if (query_result != NULL) {
 			query_result[0x1c] = 0xc;
@@ -6275,9 +6275,9 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 #endif
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50bb50, discarded): the season's price of item id from the season's 0x55-entry
- * table in g_slot_array (gm_FindSlotById's records), else its production value. */
+ * table in gm_MarketSlots (gm_FindSlotById's records), else its production value. */
 #include "season_slots.h"
-#define gm_MarketStockTable ((char*) &g_slot_array)
+#define gm_MarketStockTable ((char*) &gm_MarketSlots)
 #include "gm_GetSeasonPrice.c"
 #undef gm_MarketStockTable
 #endif
