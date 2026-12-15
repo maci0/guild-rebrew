@@ -88,7 +88,7 @@ void m_ShutdownAllocator();
 int srv_CreateListenSocket(int port);
 void m_init(int);
 
-extern unsigned int g_next_tick_time; /* 0x101deaf0 */
+extern unsigned int srv_NextSimulationTickTime; /* 0x101deaf0 */
 
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 extern void srand(unsigned int); /* CRT srand */
@@ -244,10 +244,10 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 	unsigned int now_tick;
 	unsigned int current_tick;
 	unsigned int last_announce_tick;
-	unsigned int sync_timer;
-	unsigned int sync_p0;
-	unsigned int sync_p1;
-	unsigned short sync_p2;
+	unsigned int sync_hour_dword;
+	unsigned int sync_year_dword;
+	unsigned int sync_clock_middle_dword;
+	unsigned short sync_clock_tail_word;
 	int i;
 	int phase_complete;
 	unsigned int sent_bytes;
@@ -723,9 +723,9 @@ send_start_commands:
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (g_connections + 0x1321320));
-			*(unsigned int*) &g_next_tick_time = current_tick;
+			*(unsigned int*) &srv_NextSimulationTickTime = current_tick;
 		}
-		else if (phase_complete || (*(unsigned int*) &g_next_tick_time > current_tick)) {
+		else if (phase_complete || (*(unsigned int*) &srv_NextSimulationTickTime > current_tick)) {
 			goto game_loop_network_io;
 		}
 
@@ -737,18 +737,18 @@ send_start_commands:
 				 * at cmd+0x10, so the 0x10035888 word lands at cmd+0x18.
 				 * Target writes it as [esp+0x30]; the buffer base is
 				 * esp+0x18 after the two argument pushes. */
-				sync_timer = *(unsigned int*) &g_current_hour;
-				sync_p0 = *(unsigned int*) &gm_CurrentYear;
-				sync_p2 = *(unsigned short*) &g_clock_copy_tail;
-				sync_p1 = *(unsigned int*) &g_clock_copy_mid;
-				*(unsigned int*) (cmd_buffer_primary + 0x10) = sync_p0;
-				*(unsigned int*) (cmd_buffer_primary + 0x14) = sync_timer;
+				sync_hour_dword = *(unsigned int*) &g_current_hour;
+				sync_year_dword = *(unsigned int*) &gm_CurrentYear;
+				sync_clock_tail_word = *(unsigned short*) &g_clock_copy_tail;
+				sync_clock_middle_dword = *(unsigned int*) &g_clock_copy_mid;
+				*(unsigned int*) (cmd_buffer_primary + 0x10) = sync_year_dword;
+				*(unsigned int*) (cmd_buffer_primary + 0x14) = sync_hour_dword;
 				cmd_buffer_primary[0] = 0x1e;
 				cmd_buffer_primary[3] = 0xff;
 				*(unsigned int*) (cmd_buffer_primary + 4) = 0xffffffff;
 				*(unsigned int*) (cmd_buffer_primary + 0xc) = 0;
-				*(unsigned int*) (cmd_buffer_primary + 0x18) = sync_p1;
-				*(unsigned short*) (cmd_buffer_primary + 0x1c) = sync_p2;
+				*(unsigned int*) (cmd_buffer_primary + 0x18) = sync_clock_middle_dword;
+				*(unsigned short*) (cmd_buffer_primary + 0x1c) = sync_clock_tail_word;
 				if (srv_PutConnSCommand(player_slot, cmd_buffer_primary) == -1) {
 					goto cleanup_and_exit;
 				}
@@ -786,7 +786,7 @@ send_start_commands:
 			sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0);
 		}
 
-		*(unsigned int*) &g_next_tick_time += *(unsigned int*) &g_game_speed_value;
+		*(unsigned int*) &srv_NextSimulationTickTime += *(unsigned int*) &g_game_speed_value;
 
 	game_loop_network_io:
 		if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
