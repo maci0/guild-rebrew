@@ -32,31 +32,31 @@ void d2_DestroyGuiElement(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005c20a0 */
-int d2_EditSlotTextInput(int a, int b, char* text)
+int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 {
 	int result;
-	int h;
+	int input_control;
 
 	result = 0;
-	h = d2_OpenInputIcon(a, b, 0, d2_FontHeight, 1);
-	d2_SetElementFont(h, 0x53);
-	d2_SetElementValue(h, text);
-	d2_SelectControl(h);
+	input_control = d2_OpenInputIcon(input_x, input_y, 0, d2_FontHeight, 1);
+	d2_SetElementFont(input_control, 0x53);
+	d2_SetElementValue(input_control, text);
+	d2_SelectControl(input_control);
 #if defined(REBREW_GOLD)
 	{
 		int* index;
-		index = &d2_Controls[h].bild_offset;
+		index = &d2_Controls[input_control].bild_offset;
 		*(int*) (SLOT_INPUT_ARG1 + *index * 0x160) = 0x80;
 		*(int*) (SLOT_INPUT_ARG2 + *index * 0x160) = 0x110;
 	}
 #else
-	*(int*) (SLOT_INPUT_ARG1 + SLOT_INPUT_BILD_INDEX(h) * 0x160) = 0x80;
-	*(int*) (SLOT_INPUT_ARG2 + SLOT_INPUT_BILD_INDEX(h) * 0x160) = 0x110;
+	*(int*) (SLOT_INPUT_ARG1 + SLOT_INPUT_BILD_INDEX(input_control) * 0x160) = 0x80;
+	*(int*) (SLOT_INPUT_ARG2 + SLOT_INPUT_BILD_INDEX(input_control) * 0x160) = 0x110;
 #endif
-	d2_SetBildArgument(h, 0x1f);
+	d2_SetBildArgument(input_control, 0x1f);
 	while (main_RunFrameLoop(d2_EditSlotTextInput, main_LoopFlags) != 0) {
-		if ((*(unsigned char*)&io_LastKeyScancode) == 0x1c) {
-			strcpy(text, d2_GetControlValue(h));
+		if ((*(unsigned char*) &io_LastKeyScancode) == 0x1c) {
+			strcpy(text, d2_GetControlValue(input_control));
 			d2_DialogCloseRequested = 1;
 			result = 1;
 		}
@@ -64,6 +64,6 @@ int d2_EditSlotTextInput(int a, int b, char* text)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	d2_DestroyElement(h);
+	d2_DestroyElement(input_control);
 	return result;
 }
