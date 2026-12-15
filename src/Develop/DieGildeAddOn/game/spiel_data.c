@@ -12,7 +12,7 @@
  */
 
 /* Two four-season hour arrays followed by ten kind records. */
-unsigned int g_spiel_const_table[38] = {
+unsigned int gm_SeasonHoursAndAfflictionKinds[38] = {
 	0x41000000,
 	0x40e00000,
 	0x41000000,
@@ -293,13 +293,13 @@ unsigned short g_query_filter_type = 0xffff;
 unsigned char gm_QueryFilterState = 0xff;
 
 /* 6-byte stat records for gm_AllocSpieler: 95 by slot+0x164, then 35 by
- * slot+0x165 from 0x10030dda (g_stat_table_30dda). */
+ * slot+0x165 from 0x10030dda (gm_AlternateStatProfiles). */
 #define STAT_ROW(a, b, c, d, e, f) a, b, c, d, e, f
 /* The German server's table has 132 records: one more zero record before the second block and one at the end. */
 #if defined(REBREW_SERVERDE)
-unsigned char g_stat_table[792] = {
+unsigned char gm_InitialStatProfiles[792] = {
 #else
-unsigned char g_stat_table[780] = {
+unsigned char gm_InitialStatProfiles[780] = {
 #endif
 	STAT_ROW(0x00, 0x00, 0x00, 0x00, 0x00, 0x00), STAT_ROW(0x69, 0x69, 0xe7, 0xe7, 0x69, 0x04),
 	STAT_ROW(0x3f, 0x3f, 0xbd, 0xbd, 0x3f, 0x03), STAT_ROW(0x3f, 0x3f, 0x7e, 0x7e, 0x2a, 0x02),

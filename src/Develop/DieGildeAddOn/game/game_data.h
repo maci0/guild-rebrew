@@ -444,7 +444,7 @@ extern int gv_FieldWorkerCapacity[4];
 extern int g_query_filter_max_id;
 extern int g_query_filter_owner;
 extern unsigned short g_query_filter_type;
-extern unsigned char g_stat_table[780];
+extern unsigned char gm_InitialStatProfiles[780];
 char* gm_AllocObjekt(int parent_id, int type, int param3);
 char* gm_AllocRaum(char* geb, int obj_id);
 float gm_BlendWeights(float a, float b);

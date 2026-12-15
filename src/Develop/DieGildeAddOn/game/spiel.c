@@ -138,9 +138,9 @@ struct traits5 {
 
 /* German server: one more zero record precedes the second block (spiel_data.c). */
 #if defined(REBREW_SERVERDE)
-#define g_stat_table_30dda (g_stat_table + 96 * 6)
+#define gm_AlternateStatProfiles (gm_InitialStatProfiles + 96 * 6)
 #else
-#define g_stat_table_30dda (g_stat_table + 95 * 6)
+#define gm_AlternateStatProfiles (gm_InitialStatProfiles + 95 * 6)
 #endif
 
 #if defined(__clang__) && defined(REBREW_SERVER)
@@ -4163,7 +4163,7 @@ void gm_KillAllSpieler(void)
 /* Checks if a value is within a range [min, max]. Returns
  * non-zero if within bounds. */
 
-/* Client-only (TL 0x506d50, discarded): the 6-byte g_stat_table record of stat, record 0 for stat 0x5f
+/* Client-only (TL 0x506d50, discarded): the 6-byte gm_InitialStatProfiles record of stat, record 0 for stat 0x5f
  * and above (the client's table at 0x699398, spiel .data at the round-18 offset). */
 typedef struct {
 	short w[3];
@@ -4173,9 +4173,9 @@ typedef struct {
 STAT_REC gm_GetStatRecord(int stat)
 {
 	if (stat >= 0x5f) {
-		return ((STAT_REC*) g_stat_table)[0];
+		return ((STAT_REC*) gm_InitialStatProfiles)[0];
 	}
-	return ((STAT_REC*) g_stat_table)[stat];
+	return ((STAT_REC*) gm_InitialStatProfiles)[stat];
 }
 #endif
 #if defined(REBREW_SERVER)
@@ -4878,7 +4878,7 @@ float gm_BlendWeights(float a, float b)
 #endif
 
 /* Client-only (TL 0x508220, discarded): copies the 12-byte record of kind (0..9) from the table at
- * g_spiel_const_table + 8, record 0 and result 0 for kind 10 and above. The client's copy of the table
+ * gm_SeasonHoursAndAfflictionKinds + 8, record 0 and result 0 for kind 10 and above. The client's copy of the table
  * (0x696540..0x6965d8) holds the same 152 bytes; the server keeps it unreferenced in spiel_data.c. */
 typedef struct {
 	unsigned int v[3];
@@ -4887,13 +4887,13 @@ typedef struct {
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetKindRecord(int kind, KIND_REC* out)
 {
-	extern unsigned int g_spiel_const_table[38];
+	extern unsigned int gm_SeasonHoursAndAfflictionKinds[38];
 
 	if (kind >= 10) {
-		*out = ((KIND_REC*) (g_spiel_const_table + 8))[0];
+		*out = ((KIND_REC*) (gm_SeasonHoursAndAfflictionKinds + 8))[0];
 		return 0;
 	}
-	*out = ((KIND_REC*) (g_spiel_const_table + 8))[kind];
+	*out = ((KIND_REC*) (gm_SeasonHoursAndAfflictionKinds + 8))[kind];
 	return 1;
 }
 #endif
@@ -5753,17 +5753,18 @@ unsigned short gm_AllocSpieler(
 		if (arg7 != 0 && arg6 == 0) {
 			for (i = 0; i < 5; i++) {
 				slot[0x80 + i] =
-					(char) gm_RandomStatModifier(g_stat_table_30dda[*(unsigned char*) (slot + 0x165) * 6 + i]);
+					(char) gm_RandomStatModifier(gm_AlternateStatProfiles[*(unsigned char*) (slot + 0x165) * 6 + i]);
 			}
 		}
 		else {
 			for (i = 0; i < 5; i++) {
-				slot[0x80 + i] = (char) gm_RandomStatModifier(g_stat_table[*(unsigned char*) (slot + 0x164) * 6 + i]);
+				slot[0x80 + i] =
+					(char) gm_RandomStatModifier(gm_InitialStatProfiles[*(unsigned char*) (slot + 0x164) * 6 + i]);
 			}
 		}
 
 		if (type != 6 && type != 7) {
-			slot[0xd] = g_stat_table[*(unsigned char*) (slot + 0x164) * 6 + 5];
+			slot[0xd] = gm_InitialStatProfiles[*(unsigned char*) (slot + 0x164) * 6 + 5];
 		}
 		for (i = 0; i < 8; i++) {
 			*(int*) (slot + 0x5c + i * 4) = -1;

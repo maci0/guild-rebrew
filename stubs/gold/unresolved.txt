@@ -9685,7 +9685,7 @@ spiel.c.obj : error LNK2001: unresolved external symbol _g_next_family_index
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_next_family_index
 spiel.c.obj : error LNK2001: unresolved external symbol _g_entity_end
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_end
-spiel.c.obj : error LNK2001: unresolved external symbol _g_stat_table
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialStatProfiles
 spiel.c.obj : error LNK2001: unresolved external symbol _g_player_trait_ranges
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_6
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitScale

@@ -16699,14 +16699,14 @@ measured_at = "2026-12-08T17:46:46+00:00"
 
 ["SERVER.0x1002dd48"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_spiel_const_table"
+name = "gm_SeasonHoursAndAfflictionKinds"
 kind = "DATA"
 type = "unsigned int[38]"
 size = 152
 section = ".data"
+updated_by = "verify"
+updated_at = "2026-12-15T17:07:13+00:00"
 status = "EXACT"
-updated_by = "data"
-updated_at = "2026-10-06T02:01:42+00:00"
 
 ["SERVER.0x1002dd48".verification]
 status = "EXACT"
@@ -17082,13 +17082,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10030ba0"]
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
-name = "g_stat_table"
+name = "gm_InitialStatProfiles"
 kind = "GLOBAL"
 type = "unsigned char[780]"
 size = 780
 section = ".data"
 updated_by = "verify"
-updated_at = "2026-11-30T05:24:42+00:00"
+updated_at = "2026-12-15T17:07:13+00:00"
 status = "EXACT"
 
 ["SERVER.0x10030ba0".verification]
@@ -113149,26 +113149,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-15T03:16:44+00:00"
 ["SERVERDE.0x1002dcf8"]
 storage_kind = "object"
-link_symbol = "_g_stat_table"
+link_symbol = "_gm_InitialStatProfiles"
 type = "unsigned char[792]"
-name = "g_stat_table"
+name = "gm_InitialStatProfiles"
 size = 792
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_stat_table, 792 B). Referenced by 3 German reloc(s) (first 0x10017a99)."
-updated_by = "data"
-updated_at = "2026-12-05T06:26:52+00:00"
+note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _gm_InitialStatProfiles, 792 B). Referenced by 3 German reloc(s) (first 0x10017a99)."
+updated_by = "verify"
+updated_at = "2026-12-15T17:07:13+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dcf8".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "e6c7257e8908eef18037fbf9d5dad2657b923bdb348b5370f69c09ec3c80175d"
-definition_hash = "ddc25c402b9f0eb763d851ff2abebea9beaa02a46e61ff3661374f01ea8cbc20"
+input_hash = "9548e2fb6b3e2364dae7a6cc5ac203951d0e37a2899f4d1988ba70ecb7761713"
+definition_hash = "73af929eababa6a309eaddd8e63f7950595b9d4dd5f6d5c942dd570f837a07d8"
 built_va = "0x1002dcf8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T05:50:34+00:00"
+writer = "verify"
+measured_at = "2026-12-15T17:07:13+00:00"
 
 ["SERVERDE.0x1002af38"]
 storage_kind = "object"
@@ -124985,9 +124985,9 @@ name = "pad_data_1002ae9c"
 size = 4
 section = ".data"
 kind = "DATA"
-note = "Evidenced 4-byte zero alignment pad between g_plant_flag and g_spiel_const_table (0x1002aea0)."
+note = "Evidenced 4-byte zero alignment pad between g_plant_flag and gm_SeasonHoursAndAfflictionKinds (0x1002aea0)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T17:07:13+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002ae9c".verification]
@@ -125000,26 +125000,26 @@ placement_method = "section-relative-span"
 measured_at = "2026-12-05T06:28:35+00:00"
 ["SERVERDE.0x1002aea0"]
 storage_kind = "object"
-link_symbol = "_g_spiel_const_table"
+link_symbol = "_gm_SeasonHoursAndAfflictionKinds"
 type = "unsigned int[38]"
-name = "g_spiel_const_table"
+name = "gm_SeasonHoursAndAfflictionKinds"
 size = 152
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _g_spiel_const_table, 152 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/spiel_data.c (obj:spiel_data.c.obj .data, _gm_SeasonHoursAndAfflictionKinds, 152 B)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T17:07:13+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002aea0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "a12d8a07c830c695e20191ef4b84520de201727b28fb62de45b9abef608ff2fc"
-definition_hash = "8f897a71da76c39117a5800748254a7f1c036b53194be185e5131153fd2817bd"
+input_hash = "af218ad74474acce59464ee3160f1383b441a753a85941a69f862d2d763bc558"
+definition_hash = "b39820be8d85bf998bce76fb8a1ba44b6851035a403910649c1be9619b6007a5"
 built_va = "0x1002aea0"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+writer = "verify"
+measured_at = "2026-12-15T17:07:13+00:00"
 ["SERVERDE.0x1002dcc1"]
 storage_kind = "span"
 type = "unsigned char[3]"
@@ -125241,9 +125241,9 @@ name = "pad_data_1002dcf7"
 size = 1
 section = ".data"
 kind = "DATA"
-note = "Evidenced 1-byte zero alignment pad between gm_QueryFilterState and g_stat_table (0x1002dcf8)."
+note = "Evidenced 1-byte zero alignment pad between gm_QueryFilterState and gm_InitialStatProfiles (0x1002dcf8)."
 updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
+updated_at = "2026-12-15T17:07:13+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002dcf7".verification]
