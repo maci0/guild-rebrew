@@ -41,14 +41,13 @@
  * [esp+0x30] with two arguments already pushed), not the to_id parameter.
  */
 
-
+#include "rebrew_globals.h"
+#include "rebrew_types.h"
 
 #include <stdlib.h>
 #include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
 
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
+extern unsigned short* gm_CityEntity; /* 0x1003546c */
 
 int gm_LookupEntityRecordIn32SlotTable(int);
 int gm_CalcPersonWealth(unsigned short);
@@ -96,7 +95,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 		if (*ent != 0) {
 			if (gm_GetBuildingTypeCategory(*ent & 0xff) == 2) {
 				if (*(unsigned short*) (ent + 0x27) == *(unsigned short*) from_ent) {
-					owner = *g_entity_table_end;
+					owner = *gm_CityEntity;
 					gm_AssignBuildingOwner(ent, owner, owner);
 				}
 			}
@@ -130,15 +129,16 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 		if (stat_ent != NULL) {
 			level = gm_CheckStatLevel(*(unsigned short*) from_ent, range);
 			if (level != 0) {
-				if (gm_GetOppositeStatIndex(level) <
-					gm_GetOppositeStatIndex(to_ent[0x164] & 0xff)) {
+				if (gm_GetOppositeStatIndex(level) < gm_GetOppositeStatIndex(to_ent[0x164] & 0xff)) {
 					stat_ent[range + 0x74] = to_ent[0x164];
-				} else {
+				}
+				else {
 					rec_a[0x164] = from_ent[0x164];
 				}
 			}
 		}
-	} else {
+	}
+	else {
 		rec_a[0x164] = from_ent[0x164];
 	}
 
@@ -169,7 +169,8 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 		do {
 			if (*(int*) ent == from_id) {
 				*(int*) ent = to_id;
-			} else if (*(int*) ent == to_id) {
+			}
+			else if (*(int*) ent == to_id) {
 				*(int*) ent = from_id;
 			}
 			ent += 4;
@@ -184,8 +185,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 		obj_type = *(unsigned short*) obj;
 		if (obj_type != 0) {
 			if (g_item_def_table[(obj_type << 6) + obj_type] == 9) {
-				gm_AddObjekt(*(int*) (rec_a + 4), obj_type,
-					*(int*) (obj + 0xe));
+				gm_AddObjekt(*(int*) (rec_a + 4), obj_type, *(int*) (obj + 0xe));
 			}
 		}
 		obj = *(char**) (obj + 0x3f);

@@ -5,7 +5,11 @@
 #include "../../game_structs.h"
 
 /* Shared entity/slot globals -- majority types across TUs (Round-558). */
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
+#if defined(REBREW_SERVER)
+extern unsigned short* gm_CityEntity;
+#else
+extern char* gm_CityEntity;
+#endif
 extern unsigned char g_slot_table[];
 extern int vfs_OpenStreamCount;
 extern char g_relationship_matrix_primary[];

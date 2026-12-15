@@ -5289,7 +5289,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 		if (*ent != 0) {
 			if (gm_GetBuildingTypeCategory(*ent & 0xff) == 2) {
 				if (*(unsigned short*) (ent + 0x27) == *(unsigned short*) from_ent) {
-					owner = *g_entity_table_end;
+					owner = *gm_CityEntity;
 					gm_AssignBuildingOwner((void*) ent, owner, owner);
 				}
 			}

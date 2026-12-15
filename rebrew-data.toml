@@ -19060,23 +19060,25 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1003546c"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_entity_table_end"
+name = "gm_CityEntity"
 kind = "GLOBAL"
-type = "unsigned short*"
+type = "unsigned short *"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-14T19:04:26+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T09:08:49+00:00"
 storage_kind = "object"
+link_symbol = "_gm_CityEntity"
+note = "City entity reference. ls_ID2Ptr resolves its saved ID in place; gv_UpdateGraveCondition compares it with the graveyard entity slot."
+status = "EXACT"
 
 ["SERVER.0x1003546c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "0c0815ad2dec00dc978db6e0701485d5e91ecb66bbe74117adfe000929acf887"
-definition_hash = "5e499997897d5f1b8a519c1983cd7aea577d4df57abd7192e6b09213d70579c4"
+definition_hash = "06452523306236a9452e06adfd76782a9ec6cd5af2409a9a9e405287b44844d8"
+input_hash = "643addd528a09f5c83db20c8e6b62d25177ffce4a29afa9f8ef9db9a98730ef3"
 built_va = "0x1003546c"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10035470"]
 file = "src/bss_layout/bss_head2.c"
@@ -136264,3 +136266,25 @@ storage_kind = "object"
 note = "Native ls_LoadEntities operand at 0x0051def0 consumes the Catholic judge reference."
 updated_by = "data"
 updated_at = "2026-12-15T08:55:15+00:00"
+
+["SERVERDE.0x1003205c"]
+file = "src/bss_layout/bss_head2.c"
+name = "gm_CityEntity"
+kind = "GLOBAL"
+type = "unsigned short *"
+size = 4
+section = ".bss"
+storage_kind = "object"
+link_symbol = "_gm_CityEntity"
+note = "City entity reference. ls_ID2Ptr resolves its saved ID in place; gv_UpdateGraveCondition compares it with the graveyard entity slot."
+updated_by = "verify"
+updated_at = "2026-12-15T09:08:49+00:00"
+status = "EXACT"
+
+["SERVERDE.0x1003205c".verification]
+status = "EXACT"
+definition_hash = "6f0e63b6204f9b0d13a3d4aad160f70c84ea5458a972779357d7df871ed98ed5"
+input_hash = "997e3b486ef01ee3443c7ff57a30b47cc05d291567a70fcc74f15e7b776fcc47"
+built_va = "0x1003205c"
+placement_method = "link-symbol"
+writer = "verify"

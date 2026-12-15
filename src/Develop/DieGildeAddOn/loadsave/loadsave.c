@@ -2676,8 +2676,8 @@ unsigned int ls_ID2Ptr(void)
 	void* nxt;
 	unsigned char* rec;
 
-	g_entity_table_end = (unsigned short*) gm_LookupEntityRecordById((unsigned int) g_entity_table_end);
-	if (g_entity_table_end == 0) {
+	gm_CityEntity = (void*) gm_LookupEntityRecordById((unsigned int) gm_CityEntity);
+	if (gm_CityEntity == 0) {
 #if !defined(REBREW_SERVERDE)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\loadsave\\loadsave.c",
@@ -2835,12 +2835,12 @@ int srv_RecvGame(void)
 		g_recv_game_buffer = 0;
 		return 0;
 	}
-	*(int*) &g_entity_table_end = 0;
+	*(int*) &gm_CityEntity = 0;
 	if (ls_ReadVfsDataChecked((void*) &gm_NextObjectId, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &g_chain_id_start, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CurrentYear, 0xe, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &g_current_season, 1, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &g_entity_table_end, 4, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &gm_CityEntity, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &g_next_family_index, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &g_citizen_count, 4, 1, file_handle) == 0) {

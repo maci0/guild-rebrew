@@ -255,9 +255,8 @@ extern int cm_GetBuildingSlotCount(unsigned char* entity);
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define gv_SlotWorkerCount(worktype, index) (g_field_worker_count_wt##worktype[(index)])
 #define gv_SlotTable (g_slot_table)
-#define gv_SlotTableEnd ((char*) g_entity_table_end)
+#define gv_SlotTableEnd ((char*) gm_CityEntity)
 #else
-extern char* gm_CityEntity;
 #define gv_SlotWorkerCount(worktype, index) (((int*) (gv_SlotWorkerCountTable + (worktype) * 0x10))[(index)])
 #define gv_SlotTable (gm_EntitySlotTable)
 #define gv_SlotTableEnd (gm_CityEntity)
@@ -1034,7 +1033,7 @@ int AssignProductionSlot(void* req)
 
 	gm_ResolveEntityById(&building, 0, 0, *(int*) ((char*) req + 8));
 	if (!building || *(unsigned short*) ((char*) building + 0x27) == 0xffff ||
-		(char*) &g_slot_table + *(unsigned short*) ((char*) building + 0x27) * 0x21c == (char*) g_entity_table_end) {
+		(char*) &g_slot_table + *(unsigned short*) ((char*) building + 0x27) * 0x21c == (char*) gm_CityEntity) {
 		return -1;
 	}
 	if (g_entity_type_table[*(unsigned char*) building + *(unsigned char*) building * 588] != 0x1d) {
@@ -1108,7 +1107,7 @@ int gv_HireProductionWorker(void* req)
 
 	gm_ResolveEntityById(&entity1, 0, 0, *(int*) ((char*) req + 8));
 	if (!entity1 || *(unsigned short*) ((char*) entity1 + 0x27) == 0xffff ||
-		(char*) &g_slot_table + *(unsigned short*) ((char*) entity1 + 0x27) * 0x21c == (char*) g_entity_table_end) {
+		(char*) &g_slot_table + *(unsigned short*) ((char*) entity1 + 0x27) * 0x21c == (char*) gm_CityEntity) {
 		return -1;
 	}
 	field_id = *(unsigned char*) entity1;
@@ -1161,7 +1160,7 @@ int gv_HireProductionWorker(void* req)
  * entity, verifies the grave slot, then adds the building's production
  * time to the slot and accumulates the produced goods. */
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#define gv_ExtendValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) g_entity_table_end)
+#define gv_ExtendValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) gm_CityEntity)
 #define gv_ExtendType(field_id) (g_entity_type_table[(field_id) + (field_id) * 588])
 #else
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -1273,7 +1272,7 @@ int gv_SetGraveHolder(void* a)
 	gm_ResolveEntityById(&rec, 0, 0, *(int*) ((char*) a + 8));
 	if (rec == 0 || *(unsigned short*) ((char*) rec + 0x27) == limit ||
 		(unsigned int) g_slot_table + (unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 ==
-			g_entity_table_end) {
+			gm_CityEntity) {
 		return -1;
 	}
 	type = *(unsigned char*) rec;
@@ -1325,8 +1324,7 @@ int gv_SetGraveHolder(void* a)
 	slot_off = limit;
 	gm_ResolveEntityById(&rec, 0, 0, *(int*) ((char*) a + 8));
 	if (rec == 0 || *(unsigned short*) ((char*) rec + 0x27) == limit ||
-		gm_EntitySlotTable + (unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 ==
-			g_entity_table_end) {
+		gm_EntitySlotTable + (unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 == gm_CityEntity) {
 		return -1;
 	}
 	type = *(unsigned char*) rec;
@@ -1376,7 +1374,7 @@ int gv_ActivateSection(void* cmd)
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
-			if ((char*) &g_slot_table + grave_id * 0x21c != (char*) g_entity_table_end) {
+			if ((char*) &g_slot_table + grave_id * 0x21c != (char*) gm_CityEntity) {
 				field_id = *(unsigned char*) entity;
 				if (g_entity_type_table[field_id + field_id * 588] != 0x1d) {
 					return -2;
@@ -1442,7 +1440,7 @@ int gv_ActivateSection(void* cmd)
 	if (entity) {
 		grave_id = *(unsigned short*) ((char*) entity + 0x27);
 		if (grave_id != 0xffff) {
-			if (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[grave_id]) != (char*) g_entity_table_end) {
+			if (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[grave_id]) != (char*) gm_CityEntity) {
 				field_id = *(unsigned char*) entity;
 				if (((unsigned char*) g_entity_type_table)[field_id + field_id * 588] != 0x1d) {
 					return -2;
@@ -1545,12 +1543,12 @@ int gv_UpdateGraveCondition(void* building)
 
 #if defined(REBREW_SERVER)
 extern int gv_SpawnEntities(void* building, int count);
-#define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) g_entity_table_end)
+#define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) gm_CityEntity)
 #define gv_ValidateType(field_id) (g_entity_type_table[(field_id) + (field_id) * 588])
 #define gv_ValidateDispatch(entity, cmd) gv_SpawnEntities((entity), *(int*) ((char*) (cmd) + 0x13))
 #elif defined(REBREW_GOLD)
 extern int gm_AssignBuildingResidents(void* entity, int cmd_arg);
-#define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) g_entity_table_end)
+#define gv_ValidateValidGrave(grave_id) ((char*) &g_slot_table + (grave_id) * 0x21c != (char*) gm_CityEntity)
 #define gv_ValidateType(field_id) (g_entity_type_table[(field_id) + (field_id) * 588])
 #define gv_ValidateDispatch(entity, cmd) gm_AssignBuildingResidents((entity), *(int*) ((char*) (cmd) + 0x13))
 #else
@@ -1598,7 +1596,6 @@ int gv_ValidateEntityAction(void* cmd)
 #undef gv_ValidateType
 #undef gv_ValidateDispatch
 
-extern char* gm_CityEntity;
 #if !defined(REBREW_SERVER)
 int gm_SubObjectNoKill(int a, int b, int c);
 int gm_AddObjekt(int a, int b, int c);
@@ -1638,7 +1635,8 @@ int gv_MoveSlotEntry(void* a)
 	/* The three -1 exits share one epilogue in the target (0x10011bd8),
 	 * reached by a far jump from each guard. */
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
-		(unsigned int) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 == g_entity_table_end) {
+		(unsigned int) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
+			(char*) gm_CityEntity) {
 		return -1;
 	}
 	if (*(unsigned char*) (g_entity_type_table + *(unsigned char*) rec2 + *(unsigned char*) rec2 * 588) != 0x1d) {
@@ -1761,7 +1759,8 @@ fail1:
 	}
 	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) a + 4));
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
-		(unsigned int) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 == g_entity_table_end) {
+		(unsigned int) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
+			(char*) gm_CityEntity) {
 		goto fail1;
 	}
 	if (*(unsigned char*) (g_entity_type_table + *(unsigned char*) rec2 + *(unsigned char*) rec2 * 588) != 0x1d) {
@@ -1869,7 +1868,7 @@ fail1:
 	}
 	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) cmd + 4));
 	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
-		(char*) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27)) * 540 == gm_CityEntity) {
+		(char*) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27)) * 540 == (char*) gm_CityEntity) {
 		return -1;
 	}
 	if (*(unsigned char*) (g_entity_type_table + *(unsigned char*) rec2 + *(unsigned char*) rec2 * 588) != 0x1d) {
@@ -1993,7 +1992,7 @@ uint gv_ExAllocGraveyardWorker(void* req)
 	}
 	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) req + 8));
 	if (!entity || *(unsigned short*) ((char*) entity + 0x27) == 0xffff ||
-		(char*) g_slot_table + *(unsigned short*) ((char*) entity + 0x27) * 0x21c == (char*) g_entity_table_end) {
+		(char*) g_slot_table + *(unsigned short*) ((char*) entity + 0x27) * 0x21c == (char*) gm_CityEntity) {
 		return -1;
 	}
 	field_id = *(unsigned char*) entity;
@@ -2321,7 +2320,6 @@ float gv_GetUpgradeBonus(char* graveyard)
 #define gv_MatchEntityGraveyardSlot gv_eval_SameField
 #define gm_SameEntityId gv_eval_SameOwner
 #define gm_QueryEntities gm_ff_Objekt
-#define gm_CityEntity gv_SlotTableEnd
 #define gm_IsSlotEntryValid gv_eval_SlotBelegt
 
 #include "gv_CalcGravePrice.c"

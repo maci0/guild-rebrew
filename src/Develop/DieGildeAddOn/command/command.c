@@ -2926,7 +2926,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 			if (rec == 0) {
 				goto cler_query;
 			}
-			if (rec == (char*) g_entity_table_end) {
+			if (rec == (char*) gm_CityEntity) {
 				goto cler_query;
 			}
 			if (*(unsigned char*) (rec + 8) == 0) {
@@ -7305,7 +7305,7 @@ int cm_ExJoinLeaveElection(int cmd, char* result)
 			if (rec == 0) {
 				goto cler_query;
 			}
-			if (rec == (char*) g_entity_table_end) {
+			if (rec == (char*) gm_CityEntity) {
 				goto cler_query;
 			}
 			if (*(unsigned char*) (rec + 8) == 0) {
