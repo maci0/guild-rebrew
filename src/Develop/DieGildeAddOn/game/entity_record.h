@@ -152,7 +152,7 @@ typedef struct ENTITY_RECORD_VIEW {
 	void* ptr_184;                         /* 0x184, 4 bytes: pointer or int view; scene object in some uses */
 	unsigned char selected;                /* 0x188, 1 byte: selection flag */
 	unsigned char unk_189[0x3];            /* 0x189..0x18b */
-	int value_18c;                         /* 0x18c, 4 bytes: dialog graphic or selection identifier */
+	int head_icon_id;                      /* 0x18c, 4 bytes: head icon resource ID */
 	int value_190;                         /* 0x190, 4 bytes: formatted field */
 	int value_194;                         /* 0x194, 4 bytes: threshold field */
 	int value_198;                         /* 0x198, 4 bytes: amount deducted and displayed */
@@ -160,7 +160,7 @@ typedef struct ENTITY_RECORD_VIEW {
 	int value_1a0;                         /* 0x1a0, 4 bytes: component of balance */
 	int value_1a4;                         /* 0x1a4, 4 bytes: component of balance */
 	int value_1a8;                         /* 0x1a8, 4 bytes: count or quantity */
-	int value_1ac;                         /* 0x1ac, 4 bytes: ranked or formatted value */
+	int wealth;                            /* 0x1ac, 4 bytes: value used to rank entity wealth */
 	unsigned char rank_1b0;                /* 0x1b0, 1 byte: rank byte */
 	unsigned char state_1b1;               /* 0x1b1, 1 byte: busy/jail indicator */
 	unsigned char unk_1b2[0x2];            /* 0x1b2..0x1b3 */
