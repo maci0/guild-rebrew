@@ -1,43 +1,45 @@
 #include "Develop/Units/d3/d3_object.h"
 
-#define X ((int*)0xfc50d0)
-#define Y ((int*)0xfc50e0)
-#define NEXT(i) (((int*)0x5eba80)[(i)*2])
-#define PREV(i) (((int*)0x5eba80)[(i)*2+1])
-#define LEFT(a,b) ((void (*)(int,int))0x45a660)(a,b)
-#define RIGHT(a,b) ((void (*)(int,int))0x459d70)(a,b)
-#define CEIL16(v) ((int)((unsigned int)(v)+65535U)>>16)
+#define X ((int*) 0xfc50d0)
+#define Y ((int*) 0xfc50e0)
+#define NEXT_VERTEX_INDEX(i) (((int*) 0x5eba80)[(i) * 2])
+#define PREVIOUS_VERTEX_INDEX(i) (((int*) 0x5eba80)[(i) * 2 + 1])
+#define SET_LEFT_EDGE(a, b) ((void (*)(int, int)) 0x45a660)(a, b)
+#define SET_RIGHT_EDGE(a, b) ((void (*)(int, int)) 0x459d70)(a, b)
+#define CEIL_FIXED_Y(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
 
 /* Inferred: projected mesh-face coverage for the locked shadow texture. */
 /* ADDRESS: GOLD 0x0045a870 */
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 {
-	float *v0, *v1, *v2;
-	int* vertex;
-	int top, ymin, limit, i, t1, t2;
-	int upper1, lower1, upper2, lower2, y1, y2, start, flip, count;
-	unsigned char source;
+	float *first_vertex, *second_vertex, *third_vertex;
+	int* reverse_vertex_cursor;
+	int top_vertex_index, top_y_fixed, texture_limit_fixed, i, t1, right_end_scanline;
+	int left_top_vertex, left_bottom_vertex, right_top_vertex, right_bottom_vertex, y1, y2, start_scanline,
+		left_edge_ends_first, scanline_count;
+	unsigned char uses_8bit_rows;
 	int pad;
 
-	limit = size << 16;
-	ymin = size << 16;
-	v2 = ((float**) face)[2];
-	v1 = ((float**) face)[1];
-	v0 = ((float**) face)[0];
-	if ((v0[5] - v2[5]) * (v0[4] - v1[4]) > (v0[5] - v1[5]) * (v0[4] - v2[4])) {
+	texture_limit_fixed = size << 16;
+	top_y_fixed = size << 16;
+	third_vertex = ((float**) face)[2];
+	second_vertex = ((float**) face)[1];
+	first_vertex = ((float**) face)[0];
+	if ((first_vertex[5] - third_vertex[5]) * (first_vertex[4] - second_vertex[4]) >
+		(first_vertex[5] - second_vertex[5]) * (first_vertex[4] - third_vertex[4])) {
 		if (!(face[0x26] & 4)) {
 			return;
 		}
-		vertex = (int*) (face + 8);
+		reverse_vertex_cursor = (int*) (face + 8);
 		for (i = 0; i < 3; i++) {
-			d3_RasterVertexX[i] = (int) (((float*) *vertex)[4] * 65536.0f);
-			t1 = (int) (((float*) *vertex)[5] * 65536.0f);
+			d3_RasterVertexX[i] = (int) (((float*) *reverse_vertex_cursor)[4] * 65536.0f);
+			t1 = (int) (((float*) *reverse_vertex_cursor)[5] * 65536.0f);
 			d3_RasterVertexY[i] = t1;
-			if (t1 <= ymin) {
-				ymin = t1;
-				top = i;
+			if (t1 <= top_y_fixed) {
+				top_y_fixed = t1;
+				top_vertex_index = i;
 			}
-			vertex--;
+			reverse_vertex_cursor--;
 		}
 	}
 	else {
@@ -45,82 +47,82 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 			d3_RasterVertexX[i] = (int) (((float*) ((float**) face)[i])[4] * 65536.0f);
 			t1 = (int) (((float*) ((float**) face)[i])[5] * 65536.0f);
 			d3_RasterVertexY[i] = t1;
-			if (t1 <= ymin) {
-				ymin = t1;
-				top = i;
+			if (t1 <= top_y_fixed) {
+				top_y_fixed = t1;
+				top_vertex_index = i;
 			}
 		}
 	}
-	limit--;
+	texture_limit_fixed--;
 	for (i = 0; i < 3; i++) {
-		if (d3_RasterVertexX[i] < 0 || d3_RasterVertexX[i] > limit || d3_RasterVertexY[i] < 0 ||
-			d3_RasterVertexY[i] > limit) {
+		if (d3_RasterVertexX[i] < 0 || d3_RasterVertexX[i] > texture_limit_fixed || d3_RasterVertexY[i] < 0 ||
+			d3_RasterVertexY[i] > texture_limit_fixed) {
 			goto exit_func;
 		}
 	}
-	t1 = NEXT(top);
-	if (d3_RasterVertexY[t1] == ymin) {
-		lower1 = PREV(top);
-		upper1 = top;
-		upper2 = t1;
-		lower2 = NEXT(t1);
+	t1 = NEXT_VERTEX_INDEX(top_vertex_index);
+	if (d3_RasterVertexY[t1] == top_y_fixed) {
+		left_bottom_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
+		left_top_vertex = top_vertex_index;
+		right_top_vertex = t1;
+		right_bottom_vertex = NEXT_VERTEX_INDEX(t1);
 	}
 	else {
-		if (d3_RasterVertexY[PREV(top)] == ymin) {
-			upper1 = PREV(top);
-			lower1 = NEXT(upper1);
-			upper2 = top;
-			lower2 = t1;
+		if (d3_RasterVertexY[PREVIOUS_VERTEX_INDEX(top_vertex_index)] == top_y_fixed) {
+			left_top_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
+			left_bottom_vertex = NEXT_VERTEX_INDEX(left_top_vertex);
+			right_top_vertex = top_vertex_index;
+			right_bottom_vertex = t1;
 		}
 		else {
-			lower1 = PREV(top);
-			upper1 = top;
-			upper2 = top;
-			lower2 = t1;
+			left_bottom_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
+			left_top_vertex = top_vertex_index;
+			right_top_vertex = top_vertex_index;
+			right_bottom_vertex = t1;
 		}
 	}
-	if (d3_RasterVertexY[lower1] - d3_RasterVertexY[upper1] <= 0) {
+	if (d3_RasterVertexY[left_bottom_vertex] - d3_RasterVertexY[left_top_vertex] <= 0) {
 		goto exit_func;
 	}
-	LEFT(upper1, lower1);
-	if (d3_RasterVertexY[lower2] - d3_RasterVertexY[upper2] <= 0) {
+	SET_LEFT_EDGE(left_top_vertex, left_bottom_vertex);
+	if (d3_RasterVertexY[right_bottom_vertex] - d3_RasterVertexY[right_top_vertex] <= 0) {
 		goto exit_func;
 	}
-	RIGHT(upper2, lower2);
-	source = depth <= 8;
-	start = CEIL16(ymin);
-	*(unsigned char*) 0xfb9268 = source;
-	if (source) {
-		*(unsigned char**) 0xfc2940 = *(unsigned char**) 0x1463590 + start * *(int*) 0x1463588;
+	SET_RIGHT_EDGE(right_top_vertex, right_bottom_vertex);
+	uses_8bit_rows = depth <= 8;
+	start_scanline = CEIL_FIXED_Y(top_y_fixed);
+	*(unsigned char*) 0xfb9268 = uses_8bit_rows;
+	if (uses_8bit_rows) {
+		*(unsigned char**) 0xfc2940 = *(unsigned char**) 0x1463590 + start_scanline * *(int*) 0x1463588;
 		*(int*) 0xfe75ac = 1;
 	}
 	else {
-		*(unsigned short**) 0xfe73b0 = *(unsigned short**) 0x1463590 + start * 2 * *(int*) 0x14661a0 / 2;
+		*(unsigned short**) 0xfe73b0 = *(unsigned short**) 0x1463590 + start_scanline * 2 * *(int*) 0x14661a0 / 2;
 		*(int*) 0xfe75ac = 0xffff;
 	}
-	flip = d3_RasterVertexY[lower1] < d3_RasterVertexY[lower2];
-	if (flip) {
-		count = CEIL16(d3_RasterVertexY[lower1]) - start;
+	left_edge_ends_first = d3_RasterVertexY[left_bottom_vertex] < d3_RasterVertexY[right_bottom_vertex];
+	if (left_edge_ends_first) {
+		scanline_count = CEIL_FIXED_Y(d3_RasterVertexY[left_bottom_vertex]) - start_scanline;
 	}
 	else {
-		count = CEIL16(d3_RasterVertexY[lower2]) - start;
+		scanline_count = CEIL_FIXED_Y(d3_RasterVertexY[right_bottom_vertex]) - start_scanline;
 	}
-	d3_FillFlatTriangleRows(count);
-	if (d3_RasterVertexY[lower1] == d3_RasterVertexY[lower2]) {
+	d3_FillFlatTriangleRows(scanline_count);
+	if (d3_RasterVertexY[left_bottom_vertex] == d3_RasterVertexY[right_bottom_vertex]) {
 		goto exit_func;
 	}
-	if (flip) {
-		LEFT(lower1, lower2);
-		t1 = CEIL16(d3_RasterVertexY[lower1]);
-		t2 = CEIL16(d3_RasterVertexY[lower2]);
-		count = t2 - t1;
+	if (left_edge_ends_first) {
+		SET_LEFT_EDGE(left_bottom_vertex, right_bottom_vertex);
+		t1 = CEIL_FIXED_Y(d3_RasterVertexY[left_bottom_vertex]);
+		right_end_scanline = CEIL_FIXED_Y(d3_RasterVertexY[right_bottom_vertex]);
+		scanline_count = right_end_scanline - t1;
 	}
 	else {
-		RIGHT(lower2, lower1);
-		t2 = CEIL16(d3_RasterVertexY[lower2]);
-		t1 = CEIL16(d3_RasterVertexY[lower1]);
-		count = t1 - t2;
+		SET_RIGHT_EDGE(right_bottom_vertex, left_bottom_vertex);
+		right_end_scanline = CEIL_FIXED_Y(d3_RasterVertexY[right_bottom_vertex]);
+		t1 = CEIL_FIXED_Y(d3_RasterVertexY[left_bottom_vertex]);
+		scanline_count = t1 - right_end_scanline;
 	}
-	d3_FillFlatTriangleRows(count);
+	d3_FillFlatTriangleRows(scanline_count);
 exit_func:;
 }

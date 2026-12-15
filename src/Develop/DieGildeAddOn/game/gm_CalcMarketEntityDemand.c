@@ -6,33 +6,33 @@ char* gm_FindNextFilteredEntity(void);
  * rate/base unless the rate compares equal or unordered. */
 extern float flt_0_0;
 /* ADDRESS: GOLD 0x004ff950 */
-int gm_CalcMarketEntityDemand(int a0, int a1)
+int gm_CalcMarketEntityDemand(int town_index, int slot_index)
 {
-	char* row;
-	char* g;
-	int sum;
-	int i;
-	char* e;
+	char* market_slot;
+	char* demand_entry;
+	int demand;
+	int entry_index;
+	char* matching_building;
 
-	sum = 0;
-	row = gm_MarketStockTable + a0 * 0x2a90 + a1 * 0x80;
-	g = row + 0x40;
-	if (*g == 0) {
+	demand = 0;
+	market_slot = gm_MarketStockTable + town_index * 0x2a90 + slot_index * 0x80;
+	demand_entry = market_slot + 0x40;
+	if (*demand_entry == 0) {
 		return 0;
 	}
-	for (i = 0; i < 4; i++) {
-		if (*g != 0) {
-			e = gm_StartFilteredEntitySearch(1, 5, (unsigned char) *g);
-			while (e != 0) {
-				sum = ( sum + *(float*) (g + 4));
-				e = gm_FindNextFilteredEntity();
+	for (entry_index = 0; entry_index < 4; entry_index++) {
+		if (*demand_entry != 0) {
+			matching_building = gm_StartFilteredEntitySearch(1, 5, (unsigned char) *demand_entry);
+			while (matching_building != 0) {
+				demand = (demand + *(float*) (demand_entry + 4));
+				matching_building = gm_FindNextFilteredEntity();
 			}
 		}
-		g += 8;
+		demand_entry += 8;
 	}
-	sum = ((float) sum * *(double*) 0x5eb7e8);
-	if (*(float*) (row + 0x24) != flt_0_0) {
-		sum = ((*(float*) (row + 0x24) / *(float*) (row + 0x20)) * sum);
+	demand = ((float) demand * *(double*) 0x5eb7e8);
+	if (*(float*) (market_slot + 0x24) != flt_0_0) {
+		demand = ((*(float*) (market_slot + 0x24) / *(float*) (market_slot + 0x20)) * demand);
 	}
-	return sum;
+	return demand;
 }

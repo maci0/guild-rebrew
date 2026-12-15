@@ -1,21 +1,23 @@
 #define OBJECT_PROTOTYPE_DECLARE_ITEM_TABLE_CHAR_POINTER
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 /* ADDRESS: GOLD 0x004ff8c0 */
-int gm_CalcMarketPopulationDemand(int a, int b)
+int gm_CalcMarketPopulationDemand(int town_index, int slot_index)
 {
-	unsigned short w;
-	OBJECT_PROTOTYPE* o;
+	unsigned short item_id;
+	OBJECT_PROTOTYPE* item_prototype;
 
-	w = *(unsigned short*) (gm_MarketStockTable + a * 0x2a90 + b * 0x80);
-	o = &((OBJECT_PROTOTYPE*) g_item_def_table)[w];
-	if ((*(char*) &o->kind) == 0x17 || (*(char*) &o->kind) == 0x25) {
+	item_id = *(unsigned short*) (gm_MarketStockTable + town_index * 0x2a90 + slot_index * 0x80);
+	item_prototype = &((OBJECT_PROTOTYPE*) g_item_def_table)[item_id];
+	if ((*(char*) &item_prototype->kind) == 0x17 || (*(char*) &item_prototype->kind) == 0x25) {
 		return 0;
 	}
-	if (a == 0) {
-		return (gm_CityPopulation * *(float*) ((char*) 0x7d6a78 + b * 0x80) * 0.0025 + 0.5);
+	if (town_index == 0) {
+		return (gm_CityPopulation * *(float*) ((char*) 0x7d6a78 + slot_index * 0x80) * 0.0025 + 0.5);
 	}
-	return (*(int*) ((char*) 0x7d6a60 + a * 0x2a90) * *(float*) ((char*) 0x7d6a78 + a * 0x2a90 + b * 0x80) * 0.0005);
+	return (
+		*(int*) ((char*) 0x7d6a60 + town_index * 0x2a90) *
+		*(float*) ((char*) 0x7d6a78 + town_index * 0x2a90 + slot_index * 0x80) * 0.0005
+	);
 }
