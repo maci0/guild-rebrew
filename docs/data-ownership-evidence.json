@@ -7675,7 +7675,7 @@
       "va": "0x100256c8"
     },
     {
-      "name": "g_const_8",
+      "name": "gm_InitialExtraTraitScale",
       "proof": "Declared x86 scalar or fixed C array extent",
       "size": 8,
       "va": "0x10025f90"
@@ -7687,7 +7687,7 @@
       "va": "0x10025fa8"
     },
     {
-      "name": "g_const_900",
+      "name": "gm_InitialTraitThirdComponentBase",
       "proof": "Declared x86 scalar or fixed C array extent",
       "size": 8,
       "va": "0x10025f98"

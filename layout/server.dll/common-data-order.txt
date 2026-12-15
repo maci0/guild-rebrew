@@ -65,8 +65,8 @@ g_dynasty_initial_trait_offset
 g_const_0_2
 g_player_trait_ranges
 g_const_0_6
-g_const_8
-g_const_900
+gm_InitialExtraTraitScale
+gm_InitialTraitThirdComponentBase
 gm_ItemMakerWeightReciprocal
 gm_ItemMakerWeightBase
 gm_ItemPriceCacheWriteScale

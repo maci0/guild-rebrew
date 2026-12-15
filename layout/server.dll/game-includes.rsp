@@ -264,9 +264,9 @@
 /INCLUDE:_g_const_21_0
 /INCLUDE:_gm_ItemPriceResultMultiplier
 /INCLUDE:_g_const_42_0
-/INCLUDE:_g_const_8
+/INCLUDE:_gm_InitialExtraTraitScale
 /INCLUDE:_gm_ItemMakerWeightBase
-/INCLUDE:_g_const_900
+/INCLUDE:_gm_InitialTraitThirdComponentBase
 /INCLUDE:_g_const_half
 /INCLUDE:_g_const_neg_1_0
 /INCLUDE:_gm_CannonShotParameters

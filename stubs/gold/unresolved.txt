@@ -9688,9 +9688,9 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_end
 spiel.c.obj : error LNK2001: unresolved external symbol _g_stat_table
 spiel.c.obj : error LNK2001: unresolved external symbol _g_player_trait_ranges
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_6
-spiel.c.obj : error LNK2001: unresolved external symbol _g_const_8
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialExtraTraitScale
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_2
-spiel.c.obj : error LNK2001: unresolved external symbol _g_const_900
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialTraitThirdComponentBase
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_2
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_25
 spiel.c.obj : error LNK2001: unresolved external symbol _g_spiel_space_fill

@@ -5728,12 +5728,12 @@ unsigned short gm_AllocSpieler(
 		src = (float*) ((int) g_player_trait_ranges + n * 0x70);
 		for (i = 0xe; i != 0; i--) {
 			dst[0] = (float) (gm_RandomFloat01() * (double) (src[1] - src[0]) + src[0]);
-			dst[2] = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + g_const_900);
+			dst[2] = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + gm_InitialTraitThirdComponentBase);
 			dst[1] = (float) ((double) dst[0] * g_const_0_001);
 			src += 2;
 			dst += 3;
 		}
-		*(float*) (slot + 0x124) = (float) ((gm_RandomFloat01() + g_const_2) * g_const_8);
+		*(float*) (slot + 0x124) = (float) ((gm_RandomFloat01() + g_const_2) * gm_InitialExtraTraitScale);
 		*(float*) (slot + 0x128) = (float) ((double) *(float*) (slot + 0x124) * g_const_0_001);
 		/* symmetric sympathy-matrix init: both [j][id] and [id][j] */
 		for (j = 0; j < 0x300; j++) {
@@ -5878,14 +5878,15 @@ unsigned short gm_AllocSpieler(
 		rnd01 = gm_RandomFloat01();
 		*(float*) (slot + 0x88 + i * 0xc) = (float) ((float) (1.0 - rnd01) * *(float*) (father + 0x88 + i * 0xc) +
 													 rnd01 * *(float*) (mother + 0x88 + i * 0xc));
-		*(float*) (slot + 0x90 + i * 0xc) = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + g_const_900);
+		*(float*) (slot + 0x90 + i * 0xc) =
+			(float) ((double) (gm_RandomMod(0xa) & 0xffff) + gm_InitialTraitThirdComponentBase);
 		*(float*) (slot + 0x8c + i * 0xc) = (float) ((double) *(float*) (slot + 0x88 + i * 0xc) * g_const_0_001);
 	}
 	/* The reference draws this pair at 0x10018e77, AFTER the 14-iteration
 	 * trait loop -- the no-parent twin at 0x1001931b already sits after
 	 * its own loop, and that asymmetry is what exposed the difference.
 	 * Defined above the loop, [0x124] pins its schedule across it. */
-	scale = (gm_RandomFloat01() + g_const_2) * g_const_8;
+	scale = (gm_RandomFloat01() + g_const_2) * gm_InitialExtraTraitScale;
 	*(float*) (slot + 0x124) = (float) scale;
 	*(float*) (slot + 0x128) = (float) (scale * g_const_0_001);
 	/* find the best trait index of each parent (quirky +1 indexing) */

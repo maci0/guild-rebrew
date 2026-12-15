@@ -440,9 +440,9 @@ __declspec(selectany) const float g_player_trait_ranges[17][28] = {
 
 __declspec(selectany) const float g_const_0_6 = 0.6000000238418579f;
 
-__declspec(selectany) const double g_const_8 = 8.0;
+__declspec(selectany) const double gm_InitialExtraTraitScale = 8.0;
 
-__declspec(selectany) const double g_const_900 = 900.0;
+__declspec(selectany) const double gm_InitialTraitThirdComponentBase = 900.0;
 
 __declspec(selectany) const double gm_ItemMakerWeightReciprocal = 0.0013888888888888887;
 

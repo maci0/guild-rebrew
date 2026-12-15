@@ -6747,3 +6747,5 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-15	GOLDTL.0x007e4534	gm_AppliedWeatherHour	gm_HourlyWeatherSlots.applied_weather_hour	inferred	high		Original weather code accesses this dword within the 400-byte weather record.
 2026-12-15	GOLDDE.0x0078c7d0	gm_SnowMode	gm_HourlyWeatherSlots.snow_mode	inferred	high		Original weather code accesses this dword within the 400-byte weather record.
 2026-12-15	GOLDDE.0x0078c7d4	gm_AppliedWeatherHour	gm_HourlyWeatherSlots.applied_weather_hour	inferred	high		Original weather code accesses this dword within the 400-byte weather record.
+2026-12-16	SERVER.0x10025f90	g_const_8	gm_InitialExtraTraitScale	inferred	high	SERVERDE.0x10024fb0	gm_AllocSpieler scales the extra generated trait value at player offset 0x124; both server maps place the constant in game_float_constants.c.obj.
+2026-12-16	SERVER.0x10025f98	g_const_900	gm_InitialTraitThirdComponentBase	inferred	high	SERVERDE.0x10024fb8	gm_AllocSpieler adds this baseline to the third component of each generated trait triple; both server maps place the constant in game_float_constants.c.obj.
