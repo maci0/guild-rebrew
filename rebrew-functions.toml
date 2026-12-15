@@ -884484,15 +884484,15 @@ source_hash = "909f1364e519e7067c53717a657bdd6905d5784cee71cf8d766d97fa9764d6be"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a10e8. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/Error/ErrorContext.c".fill0_42e180.GOLDTL]
-source_hash = "c595463228bcaa3bef1e20c4d23de40fd117d96c8a63c371fe0f20b4347a1fa7"
+source_hash = "e0cddc8cf452dcf2f1f9c1ace52bfd785305092059805c927b1d8de808ded761"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205, matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
 
 [source.definitions."src/Develop/Units/Error/ErrorContext.c".PushErrorContext.GOLDTL]
-source_hash = "ec110a13cca7b5346106ad6ef2cc8a5aae1896f3843d368e258d7ee923d9a048"
+source_hash = "7f0955f2d4922af32fb822ad579cccfe8eec2870c0dead4cd96421dad6f64ed8"
 evidence = "Native GOLDTL 0x42e120 PushErrorContext carries single int3 (0xCC) at 0x42e12f in overflow branch (verified via rebrew binary asm show 0x42e120: 0x0042e12f int3, then ret); C has no construct that emits it. Same reviewed int3 exception family as evt_AllocateLocalVariable GOLD evidence. Only this block is assembly; rest is C."
 
 [source.definitions."src/Develop/Units/Error/ErrorContext.c".PopErrorContext.GOLDTL]
-source_hash = "9cf42de6cac75609f81a0dd497801a78e72f21a898a33d50bc887dd60af4c8f9"
+source_hash = "2db48e28c6d6b3c6a1039a98a09d29644fc87379f59640dae4f4fa759eea82ee"
 evidence = "fill0_42e180 already documented for this file (GOLDTL source.definitions fill0_42e180): Reviewed fixed-EBX inline fill core at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205. PopErrorContext also carries single int3 (0xCC) in else branch mirroring PushErrorContext 0x42e12f family; C has no construct that emits it, and the fill cores are the documented original-assembly family. Only these blocks are assembly; rest is C."
 
 [source.definitions."src/Develop/Units/d3/d3snd_TrackQueuedVoice.c".d3snd_TrackQueuedVoice.GOLD]
