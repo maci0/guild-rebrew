@@ -87,15 +87,15 @@ extern int gv_FieldEntryCapacity[4];
 
 /* SIZE 0x24 */
 typedef struct {
-	int id;            /* 0x00 */
-	int type;          /* 0x04 */
-	char data[0x10];   /* 0x08 */
-	char b18;          /* 0x18 */
-	char b19;          /* 0x19 */
-	char b1a;          /* 0x1a */
-	char b1b;          /* 0x1b */
-	void* worker;      /* 0x1c */
-	void* entry_table; /* 0x20 */
+	int id;                  /* 0x00 */
+	int type;                /* 0x04 */
+	char data[0x10];         /* 0x08 */
+	char work_type_0_active; /* 0x18 */
+	char work_type_1_active; /* 0x19 */
+	char work_type_2_active; /* 0x1a */
+	char work_type_3_active; /* 0x1b */
+	void* worker;            /* 0x1c */
+	void* entry_table;       /* 0x20 */
 } GraveyardSlot;
 
 /* Client-only (TL 0x4f3900, discarded): writes the graveyard slot of a field that ls_LoadGraveyardData
@@ -117,16 +117,16 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 	if (!vfs_fwrite(&slot->type, 4, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b18, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_0_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b19, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_1_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b1a, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_2_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b1b, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_3_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
 	entry = (char*) slot->entry_table;
@@ -195,7 +195,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
  * worker slot stores a pointer to its 0x44-byte entry in the entry table.
  *
  * NOTE: the stream also reads the 4-byte slot->type (0x1001203e) between
- * the id and the b18/b19/b1a/b1b bytes.
+ * the id and the four work-type activation flags.
  *
  * Shape notes (728/728, RELOC, from 88):
  * - The second loop reads its stream dword into `sid`, a local declared in the
@@ -280,16 +280,16 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 	if (!ls_ReadVfsDataChecked(&slot->type, 4, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->b18, 1, 1, stream_ctx)) {
+	if (!ls_ReadVfsDataChecked(&slot->work_type_0_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->b19, 1, 1, stream_ctx)) {
+	if (!ls_ReadVfsDataChecked(&slot->work_type_1_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->b1a, 1, 1, stream_ctx)) {
+	if (!ls_ReadVfsDataChecked(&slot->work_type_2_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(&slot->b1b, 1, 1, stream_ctx)) {
+	if (!ls_ReadVfsDataChecked(&slot->work_type_3_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
 	entry = (char*) slot->entry_table;

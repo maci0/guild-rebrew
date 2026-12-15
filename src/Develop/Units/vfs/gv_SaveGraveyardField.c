@@ -6,15 +6,15 @@ int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
 
 /* SIZE 0x24 */
 typedef struct {
-	int id;            /* 0x00 */
-	int type;          /* 0x04 */
-	char data[0x10];   /* 0x08 */
-	char b18;          /* 0x18 */
-	char b19;          /* 0x19 */
-	char b1a;          /* 0x1a */
-	char b1b;          /* 0x1b */
-	void* worker;      /* 0x1c */
-	void* entry_table; /* 0x20 */
+	int id;                  /* 0x00 */
+	int type;                /* 0x04 */
+	char data[0x10];         /* 0x08 */
+	char work_type_0_active; /* 0x18 */
+	char work_type_1_active; /* 0x19 */
+	char work_type_2_active; /* 0x1a */
+	char work_type_3_active; /* 0x1b */
+	void* worker;            /* 0x1c */
+	void* entry_table;       /* 0x20 */
 } GraveyardSlot;
 
 /* ADDRESS: GOLD 0x004f17f0 */
@@ -37,16 +37,16 @@ int gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
 	if (!vfs_fwrite(&slot->type, 4, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b18, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_0_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b19, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_1_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b1a, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_2_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	if (!vfs_fwrite(&slot->b1b, 1, 1, stream_ctx)) {
+	if (!vfs_fwrite(&slot->work_type_3_active, 1, 1, stream_ctx)) {
 		return 0;
 	}
 	entry = slot->entry_table;
