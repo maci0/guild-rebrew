@@ -18,6 +18,7 @@ void cm_EnqueueStagedPacket(void* msg);
 void gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
 void he_FreeAction(char* unit);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+/* ADDRESS: GOLD 0x00542da0 */
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDE 0x00531150 */
 void he_RunAction0x2c(char* action)
