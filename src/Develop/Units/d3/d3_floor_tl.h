@@ -66,7 +66,7 @@ typedef struct D3_FLOOR_TL {
 	unsigned char pad_7da5[0x3f];   /* +0x7da5 */
 	char f_7de4;                    /* +0x7de4 */
 	unsigned char pad_7de5[0x24f];  /* +0x7de5 */
-	unsigned char f_8034;           /* +0x8034 */
+	unsigned char waterTextureSlot; /* +0x8034 */
 	unsigned char waterRegionCount; /* +0x8035 */
 	unsigned char f_8036;           /* +0x8036 */
 	unsigned char pad_8037[0x1];    /* +0x8037 */

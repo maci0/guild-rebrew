@@ -1,7 +1,8 @@
-#include <string.h>
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <string.h>
 void d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lod);
 void d3_RebuildFloorLightMask(char* floor);
 
@@ -16,7 +17,7 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 	volatile int count;
 	char* p[1];
 
-	floor->f_1c6c.c = 255;
+	floor->waterTextureSlot.c = 255;
 	n = floor->f_0.u32;
 	floor->f_24.vp = m_alloc(n * n, "d3_fl:Divide0");
 	n = floor->f_0.u32;

@@ -67,7 +67,7 @@ typedef struct D3_FLOOR_GOLD {
 	union {                        /* +0x1c6c */
 		char c;
 		unsigned char u8;
-	} f_1c6c;
+	} waterTextureSlot;
 	unsigned char waterRegionCount; /* +0x1c6d */
 	unsigned char pad_1c6e[0x2];    /* +0x1c6e */
 	union {                         /* +0x1c70 */
