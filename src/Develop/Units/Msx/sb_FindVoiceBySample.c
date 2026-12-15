@@ -41,70 +41,6 @@ VOICE_ENTRY* sb_FindVoiceBySample(int key, int* idx)
 #define SB_UNUSED_FALLBACK ((char*) 0x014cbc20)
 #endif
 
-/* ADDRESS: GOLDTL 0x004227c0 */
-/* ADDRESS: GOLDDE 0x0041f640 */
-/* ADDRESS: GOLD 0x00426350 */
-char* sb_FindOldestUnusedSample(void)
-{
-	char* sample_bank;
-	char* selected_sample_slot;
-	char* sample_cursor;
-	char* p;
-	int slot_index;
-	int remaining_slots;
-	int voice_index;
-
-	sample_bank = sb_BankListHead;
-	selected_sample_slot = 0;
-	if (sb_WaveDriver == 0) {
-		return SB_UNUSED_FALLBACK;
-	}
-	while (sample_bank != 0) {
-		slot_index = 0;
-		if (selected_sample_slot == 0 && *(int*) (sample_bank + 0x134) > 0) {
-			sample_cursor = (char*) (*(int*) (sample_bank + 0x138) + 0x38);
-			do {
-				if (*(int*) sample_cursor != 0) {
-					selected_sample_slot = (char*) (*(int*) (sample_bank + 0x138) + slot_index * 0x40);
-					break;
-				}
-				slot_index++;
-				sample_cursor += 0x40;
-			} while (slot_index < *(int*) (sample_bank + 0x134));
-		}
-		remaining_slots = *(int*) (sample_bank + 0x134);
-		if (slot_index < remaining_slots) {
-			sample_cursor = (char*) (*(int*) (sample_bank + 0x138) + slot_index * 0x40);
-			remaining_slots -= slot_index;
-			do {
-				if (*(int*) (selected_sample_slot + 0x3c) > *(int*) (sample_cursor + 0x3c) &&
-					*(int*) (sample_cursor + 0x38) != 0) {
-					selected_sample_slot = sample_cursor;
-				}
-				sample_cursor += 0x40;
-				remaining_slots--;
-			} while (remaining_slots != 0);
-		}
-		sample_bank = *(char**) (sample_bank + 0x13c);
-	}
-	if (selected_sample_slot != 0) {
-		voice_index = 0;
-		p = (char*) sb_FindVoiceBySample((int) selected_sample_slot, &voice_index);
-		if (p != 0) {
-			do {
-				if (msx_GetSampleStatus(*(int*) p) == 4 || (*(int*) (p + 0x14) | 0x10) != 0) {
-					selected_sample_slot = 0;
-					break;
-				}
-				*(void**) (p + 4) = 0;
-				voice_index++;
-				p = (char*) sb_FindVoiceBySample((int) selected_sample_slot, &voice_index);
-			} while (p != 0);
-		}
-	}
-	return selected_sample_slot;
-}
-
 typedef struct SB_SAMPLE_BANK SB_SAMPLE_BANK;
 
 /* SIZE 0x144 */
@@ -117,6 +53,72 @@ struct SB_SAMPLE_BANK {
 	SB_SAMPLE_BANK* next_bank;
 	int reference_count;
 };
+
+/* ADDRESS: GOLDTL 0x004227c0 */
+/* ADDRESS: GOLDDE 0x0041f640 */
+/* ADDRESS: GOLD 0x00426350 */
+char* sb_FindOldestUnusedSample(void)
+{
+	SB_SAMPLE_BANK* sample_bank;
+	SB_BANK_SAMPLE_SLOT* selected_sample_slot;
+	SB_BANK_SAMPLE_SLOT* sample_cursor;
+	VOICE_ENTRY* voice;
+	int slot_index;
+	int remaining_slots;
+	int voice_index;
+
+	sample_bank = (SB_SAMPLE_BANK*) sb_BankListHead;
+	selected_sample_slot = 0;
+	if (sb_WaveDriver == 0) {
+		return SB_UNUSED_FALLBACK;
+	}
+	while (sample_bank != 0) {
+		slot_index = 0;
+		if (selected_sample_slot == 0 && sample_bank->sample_count > 0) {
+			sample_cursor = sample_bank->sample_slots;
+			do {
+				if (sample_cursor->loaded_payload != 0) {
+					selected_sample_slot = sample_bank->sample_slots + slot_index;
+					break;
+				}
+				slot_index++;
+				sample_cursor++;
+			} while (slot_index < sample_bank->sample_count);
+		}
+		remaining_slots = sample_bank->sample_count;
+		if (slot_index < remaining_slots) {
+			sample_cursor = sample_bank->sample_slots + slot_index;
+			remaining_slots -= slot_index;
+			do {
+				if (selected_sample_slot->last_play_tick > sample_cursor->last_play_tick &&
+					sample_cursor->loaded_payload != 0) {
+					selected_sample_slot = sample_cursor;
+				}
+				sample_cursor++;
+				remaining_slots--;
+			} while (remaining_slots != 0);
+		}
+		sample_bank = sample_bank->next_bank;
+	}
+	if (selected_sample_slot != 0) {
+		voice_index = 0;
+		voice = sb_FindVoiceBySample((int) selected_sample_slot, &voice_index);
+		if (voice != 0) {
+			do {
+				if (msx_GetSampleStatus(voice->sample_handle) == 4 ||
+					/* NOLINTNEXTLINE(misc-redundant-expression): native OR and branch. */
+					(voice->playback_flags | 0x10) != 0) {
+					selected_sample_slot = 0;
+					break;
+				}
+				voice->sample = 0;
+				voice_index++;
+				voice = sb_FindVoiceBySample((int) selected_sample_slot, &voice_index);
+			} while (voice != 0);
+		}
+	}
+	return (char*) selected_sample_slot;
+}
 
 void m_FreeTracked(int);
 void sb_StopVoice(void*, int);
