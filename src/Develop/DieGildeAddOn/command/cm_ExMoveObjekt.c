@@ -60,7 +60,7 @@ int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 	if (exist == 0) {
 		return 1;
 	}
-	exist->f_6.s32 = command->destination_owner_id;
+	exist->parent_entity_id.s32 = command->destination_owner_id;
 	exist->next = *dst;
 	*dst = (char*) exist;
 	if (result != 0) {

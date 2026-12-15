@@ -1,8 +1,7 @@
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char d3_Universes[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
 
 char* d3_FindSceneObject(char*, int, int, char*);
 void d3_TransformPoint(char*, char*, float*);
@@ -17,10 +16,10 @@ int ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 	char* door;
 
 	radius = 650.0f;
-	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building].category == 10) {
+	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category == 10) {
 		radius = 1950.0f;
 	}
-	fig = actor->f_3b;
+	fig = actor->scene_object;
 	if (*(char**) (building + 0x61) != 0) {
 		if (fig == 0) {
 			return 0;
@@ -29,7 +28,8 @@ int ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 			door = d3_FindSceneObject(*(char**) (building + 0x61), 0x100, 0, "dummy_TUER");
 			if (door != 0) {
 				d3_TransformPoint(door, door + 0x4c, pos);
-			} else {
+			}
+			else {
 				d3_TransformPoint(*(char**) (building + 0x61), *(char**) (building + 0x61) + 0x4c, pos);
 				radius = 3250.0f;
 			}

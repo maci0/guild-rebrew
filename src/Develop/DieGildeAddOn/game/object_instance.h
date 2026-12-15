@@ -16,7 +16,7 @@ typedef struct OBJECT_INSTANCE {
 	union { /* +0x006 */
 		int s32;
 		unsigned int u32;
-	} f_6;
+	} parent_entity_id;
 	int f_a;      /* +0x00a */
 	int quantity; /* +0x00e */
 	union {       /* +0x012 */
@@ -71,7 +71,7 @@ typedef struct OBJECT_INSTANCE {
 	} f_36;
 	unsigned char f_37;        /* +0x037 */
 	unsigned char pad_38[0x3]; /* +0x038 */
-	char* f_3b;                /* +0x03b */
+	char* scene_object;        /* +0x03b */
 	char* next;                /* +0x03f */
 } OBJECT_INSTANCE;
 #pragma pack(pop)

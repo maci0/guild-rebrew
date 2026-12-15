@@ -53,7 +53,7 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 		if (gm_QueryEntities(rec->children, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
 			goto fail;
 		}
-		ent = gm_SearchTable67(rec->f_6.u32);
+		ent = gm_SearchTable67(rec->parent_entity_id.u32);
 		if (ent == 0) {
 			goto fail;
 		}

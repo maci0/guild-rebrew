@@ -14,7 +14,7 @@ int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 	int last;
 	float pos[4];
 
-	s = target->f_3b;
+	s = target->scene_object;
 	if (s == 0) {
 		return 0;
 	}
@@ -25,7 +25,7 @@ int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 			return 1;
 		}
 	}
-	id = target->f_6.s32;
+	id = target->parent_entity_id.s32;
 	while (id != -1) {
 		if (gm_ResolveEntityById((void**) (&owner), (void**) (&next), (void**) (&last), id) == 0) {
 			return 0;
@@ -34,7 +34,7 @@ int gm_CanTradeWithObject(BUILDING_RECORD* building, OBJECT_INSTANCE* target)
 			return owner == building;
 		}
 		if (next != 0) {
-			id = next->f_6.s32;
+			id = next->parent_entity_id.s32;
 		}
 		if (last != 0) {
 			return 0;

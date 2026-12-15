@@ -158,7 +158,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 	} while ((int) p < (int) &g_85a224);
 	p = (unsigned char**) gm_QueryEntities(0, 2, 7, 4, 0x1d);
 	while (p != 0) {
-		obj = *(void**) ((char*) p + 0x3b);
+		obj = ((OBJECT_INSTANCE*) p)->scene_object;
 		if (*(int*) (obj + 0x88) == d3_ActiveScene && *(int*) (obj + 0x2c) == *(int*) (building + 1)) {
 			ch_SetVisible((char*) obj, 1);
 			ch_PlaceOnGround((char*) obj, 0);

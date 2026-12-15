@@ -184,7 +184,7 @@ void he_AllocTransport(char* action)
 	if (query != 0) {
 		rec = gm_SearchTable67(query->f_1c.s32);
 		idx = query->f_12.u8;
-		node = query->f_3b;
+		node = query->scene_object;
 		f = ((float) idx * 0.01f * 0.5 + 0.9);
 		*(float*) (node + 0x1a0) = f;
 		if (query->type.s16 == 0x136) {

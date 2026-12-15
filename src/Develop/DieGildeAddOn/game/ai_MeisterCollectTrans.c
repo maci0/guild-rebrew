@@ -105,7 +105,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 						id = -1;
 					}
 					else if (out2 != 0) {
-						id = out2->f_6.s32;
+						id = out2->parent_entity_id.s32;
 					}
 				}
 				if (found != 0) {

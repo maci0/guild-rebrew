@@ -104,7 +104,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 			0x1d) {
 			*(unsigned int*) (object_instance + 0x24) = 0;
 		}
-		v5 = ((OBJECT_INSTANCE*) object_instance)->f_6.s32;
+		v5 = ((OBJECT_INSTANCE*) object_instance)->parent_entity_id.s32;
 		if (v5 != -1) {
 			if (gm_ResolveEntityById(&dynamic_entity, &existing_instance, &v6, v5)) {
 				if (dynamic_entity) {

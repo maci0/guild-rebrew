@@ -99,7 +99,7 @@ void he_StepTransportCart(char* action)
 		action[0xd0] = 1;
 	}
 	else {
-		transport_scene_object = transport->f_3b;
+		transport_scene_object = transport->scene_object;
 		if (transport_scene_object != 0 && *(int*) (transport_scene_object + 0x128) == 0 &&
 			((*(int*) (transport_scene_object + 0x88) == (int) &d3_Universes &&
 			  CompareVector3WithinTolerance(

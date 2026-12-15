@@ -116,7 +116,7 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 			rec->transport_step_progress = 0;
 		}
 		if (ch_IsEntityNearBuildingDoor(rec, entry) != 0 &&
-			(gm_IsWarehouse(entry) == 0 || rec->f_6.s32 == *(int*) ((char*) he_TradeCartSearchList + 1))) {
+			(gm_IsWarehouse(entry) == 0 || rec->parent_entity_id.s32 == *(int*) ((char*) he_TradeCartSearchList + 1))) {
 			int next_idx;
 			next = rt_CountRoutePoints(rec->route_points.u32);
 			next_idx = rec->transport_route_index.s32 + 1;
