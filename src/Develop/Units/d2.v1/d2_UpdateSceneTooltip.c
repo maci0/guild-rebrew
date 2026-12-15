@@ -1,15 +1,16 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern int d2_HoverLatchedFlag, d2_SceneTooltipFormId, io_MiddleButtonHeld, CursorOsBypass,
-	d2_MouseX, d2_MouseY, d2_CurrentElementId, d2_SuppressOverlay;
-void d2_DestroyForm(int); void io_SetMouseCursorPos(int, int);
-#include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_HoverLatchedFlag, d2_SceneTooltipFormId, io_MiddleButtonHeld, CursorOsBypass, d2_MouseX, d2_MouseY,
+	d2_CurrentElementId, d2_SuppressOverlay;
+void d2_DestroyForm(int);
+void io_SetMouseCursorPos(int, int);
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int d2_ShowContactTooltip(int);
+#include "Develop/Units/d2.v1/d2_gui.h"
+int d2_ShowContactTooltip(char* name);
 #if defined(REBREW_GOLD)
-extern char * sv_HoveredObjekt;
-extern unsigned char * lpGebaeudeINST;
-extern unsigned short * lpObjekteINST;
-extern char * lpObjektePROT;
+extern char* sv_HoveredObjekt;
+extern unsigned char* lpGebaeudeINST;
+extern unsigned short* lpObjekteINST;
+extern char* lpObjektePROT;
 int d2_CreatePersonTooltip(int*);
 #define D2_SHOW_PERSON_TOOLTIP d2_CreatePersonTooltip
 #define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**) ((char*) d2_Controls + (idx) * 0x2ec + 0x2e8))
@@ -17,7 +18,7 @@ int d2_CreatePersonTooltip(int*);
 #else
 int d2_ShowPersonTooltip(int*);
 #define D2_SHOW_PERSON_TOOLTIP d2_ShowPersonTooltip
-#define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**)&((D2_CONTROL_TL*)d2_Controls)[(idx)].associated_object)
+#define D2_CTRL_ASSOC_OBJ(idx) (*(unsigned short**) &((D2_CONTROL_TL*) d2_Controls)[(idx)].associated_object)
 #define D2_FORM_STRIDE 700
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -45,23 +46,23 @@ int d2_ShowPersonTooltip(int*);
 /* ADDRESS: GOLDDE 0x00576320 */
 void d2_UpdateSceneTooltip(void)
 {
-	int v3;
+	int latched_hover_id;
 	int addr;
-	int v4;
+	int item_id;
 	int tooltipWindow;
 	unsigned short* p;
 	unsigned short* q;
-	int v7;
-	int v6;
+	int contact_name;
+	int building_prototype_index;
 	char* objekteProt;
 	unsigned char b;
-	v3 = d2_HoverLatchedFlag;
+	latched_hover_id = d2_HoverLatchedFlag;
 	tooltipWindow = d2_SceneTooltipFormId;
-	v4 = 0;
-	v6 = 0;
+	item_id = 0;
+	building_prototype_index = 0;
 	p = 0;
-	v7 = 0;
-	if (v3 == -1 && *(int*) ADDR_6A99EC != -1) {
+	contact_name = 0;
+	if (latched_hover_id == -1 && *(int*) ADDR_6A99EC != -1) {
 		goto destroy_first;
 	}
 	if (*(int*) ADDR_774A24 != 0 && io_MiddleButtonHeld == 0 && tooltipWindow != -1) {
@@ -71,29 +72,29 @@ void d2_UpdateSceneTooltip(void)
 		*(int*) ADDR_6A99F0 = -1;
 		*(int*) ADDR_6A99EC = -1;
 		*(int*) ADDR_774A24 = 0;
-		v7 = 0;
+		contact_name = 0;
 		CursorOsBypass = 1;
 		io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
-		v3 = d2_HoverLatchedFlag;
+		latched_hover_id = d2_HoverLatchedFlag;
 		tooltipWindow = d2_SceneTooltipFormId;
 	}
 	if (*(int*) &d2_HoveredSceneObject != 0 && *(int*) ADDR_774A24 != *(int*) &d2_HoveredSceneObject &&
 		io_MiddleButtonHeld != 0) {
-		v4 = 0;
+		item_id = 0;
 		if (*(int*) &sv_HoveredObjekt == 0) {
-			v7 = *(int*) &d2_HoveredSceneObject;
+			contact_name = *(int*) &d2_HoveredSceneObject;
 		}
 		else {
-			v4 = *(unsigned short*) sv_HoveredObjekt;
-			if (v4 == 0) {
-				v7 = *(int*) &d2_HoveredSceneObject;
+			item_id = *(unsigned short*) sv_HoveredObjekt;
+			if (item_id == 0) {
+				contact_name = *(int*) &d2_HoveredSceneObject;
 			}
 		}
 		*(int*) ADDR_774A24 = *(int*) &d2_HoveredSceneObject;
 		*(int*) ADDR_6A99EC = -1;
 	}
 	objekteProt = *(char**) &lpObjektePROT;
-	if (v3 != -1 && v3 != *(int*) ADDR_6A99EC) {
+	if (latched_hover_id != -1 && latched_hover_id != *(int*) ADDR_6A99EC) {
 		q = D2_CTRL_ASSOC_OBJ(d2_CurrentElementId);
 		if (q != 0) {
 			if ((unsigned int) q >= ADDR_7F4CA0 && (unsigned int) q < ADDR_85A09F + 1) {
@@ -102,62 +103,69 @@ void d2_UpdateSceneTooltip(void)
 					p = 0;
 				}
 			}
-			else if ((unsigned int) q >= (unsigned int) *(int*) &lpGebaeudeINST &&
-					 (unsigned int) q < (unsigned int) (*(int*) &lpGebaeudeINST + 0xa900)) {
-				v6 = *(unsigned char*) q;
-				if (v6 >= 0x58) {
-					v6 = 0;
+			else if (
+				(unsigned int) q >= (unsigned int) *(int*) &lpGebaeudeINST &&
+				(unsigned int) q < (unsigned int) (*(int*) &lpGebaeudeINST + 0xa900)
+			) {
+				building_prototype_index = *(unsigned char*) q;
+				if (building_prototype_index >= 0x58) {
+					building_prototype_index = 0;
 				}
 			}
-			else if ((unsigned int) q >= (unsigned int) *(int*) &lpGebaeudePROT &&
-					 (unsigned int) q < (unsigned int) (*(int*) &lpGebaeudePROT + 0xca78)) {
-				v6 = ((int) q - *(int*) &lpGebaeudePROT) / 0x24d;
+			else if (
+				(unsigned int) q >= (unsigned int) *(int*) &lpGebaeudePROT &&
+				(unsigned int) q < (unsigned int) (*(int*) &lpGebaeudePROT + 0xca78)
+			) {
+				building_prototype_index = ((int) q - *(int*) &lpGebaeudePROT) / 0x24d;
 			}
-			else if ((unsigned int) q >= (unsigned int) *(int*) &lpObjekteINST &&
-					 (unsigned int) q < (unsigned int) (*(int*) &lpObjekteINST + 0x14f218)) {
-				v4 = *q;
-				if (v4 >= 0x2dc) {
-					v4 = 0;
+			else if (
+				(unsigned int) q >= (unsigned int) *(int*) &lpObjekteINST &&
+				(unsigned int) q < (unsigned int) (*(int*) &lpObjekteINST + 0x14f218)
+			) {
+				item_id = *q;
+				if (item_id >= 0x2dc) {
+					item_id = 0;
 				}
 			}
-			else if ((unsigned int) q >= (unsigned int) objekteProt &&
-					 (unsigned int) q < (unsigned int) objekteProt + 0xb9dc) {
-				v4 = ((int) q - (int) objekteProt) / 0x41;
+			else if (
+				(unsigned int) q >= (unsigned int) objekteProt && (unsigned int) q < (unsigned int) objekteProt + 0xb9dc
+			) {
+				item_id = ((int) q - (int) objekteProt) / 0x41;
 			}
 		}
-		else if (v3 >= 0xdf && v3 < 0x427) {
-			v4 = v3 - 0xdf;
+		else if (latched_hover_id >= 0xdf && latched_hover_id < 0x427) {
+			item_id = latched_hover_id - 0xdf;
 		}
-		else if (v3 >= 0x427 && v3 < 0x47f) {
-			v6 = v3 - 0x427;
+		else if (latched_hover_id >= 0x427 && latched_hover_id < 0x47f) {
+			building_prototype_index = latched_hover_id - 0x427;
 		}
 		*(int*) ADDR_774A24 = 0;
 	}
-	if (v4 != 0 || v6 != 0 || v7 != 0 || p != 0) {
+	if (item_id != 0 || building_prototype_index != 0 || contact_name != 0 || p != 0) {
 		if (tooltipWindow != -1) {
 			d2_DestroyForm(tooltipWindow);
 			d2_SceneTooltipFormId = -1;
 			objekteProt = *(char**) &lpObjektePROT;
 			tooltipWindow = -1;
-			v3 = d2_HoverLatchedFlag;
+			latched_hover_id = d2_HoverLatchedFlag;
 			*(int*) ADDR_6A99F0 = -1;
 		}
-		if (v4 != 0) {
-			b = *(unsigned char*) ((int) objekteProt + v4 * 64 + v4);
+		if (item_id != 0) {
+			b = *(unsigned char*) ((int) objekteProt + item_id * 64 + item_id);
 			if (b != 0x20 && b != 0x17 && b != 0x25 && b != 0x27) {
-				tooltipWindow = d2_OpenObjektUpgradeTooltip(v4);
+				tooltipWindow = d2_OpenObjektUpgradeTooltip(item_id);
 			}
 			else {
-				tooltipWindow = d2_ShowObjectTooltip(v4);
+				tooltipWindow = d2_ShowObjectTooltip(item_id);
 			}
 			goto store_tooltip;
 		}
-		if (v6 != 0) {
-			tooltipWindow = d2_CreateGebaeudeTooltip(v6);
+		if (building_prototype_index != 0) {
+			tooltipWindow = d2_CreateGebaeudeTooltip(building_prototype_index);
 			goto store_tooltip;
 		}
-		if (v7 != 0) {
-			tooltipWindow = d2_ShowContactTooltip(v7);
+		if (contact_name != 0) {
+			tooltipWindow = d2_ShowContactTooltip((char*) contact_name);
 			goto store_tooltip;
 		}
 		if (p != 0) {
@@ -166,11 +174,11 @@ void d2_UpdateSceneTooltip(void)
 		}
 		goto after_store;
 	store_tooltip:
-		v3 = d2_HoverLatchedFlag;
+		latched_hover_id = d2_HoverLatchedFlag;
 		d2_SceneTooltipFormId = tooltipWindow;
 	after_store:
 		if (tooltipWindow != -1) {
-			*(int*) ADDR_6A99EC = v3;
+			*(int*) ADDR_6A99EC = latched_hover_id;
 			*(int*) ADDR_6A99F0 = *(int*) (tooltipWindow * D2_FORM_STRIDE + (unsigned long) &d2_FormPageWindows);
 			if (io_MiddleButtonHeld) {
 				CursorOsBypass = 0;

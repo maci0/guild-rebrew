@@ -6,12 +6,12 @@
 #pragma pack(push, 1)
 /* SIZE 0x3cc */
 typedef struct D2_WIN_VIEW_TL {
-	int f_0;    /* +0x000 */
-	int left;   /* +0x004 */
-	int top;    /* +0x008 */
-	int width;  /* +0x00c */
-	int height; /* +0x010 */
-	union {     /* +0x014 */
+	int window_index; /* +0x000 */
+	int left;         /* +0x004 */
+	int top;          /* +0x008 */
+	int width;        /* +0x00c */
+	int height;       /* +0x010 */
+	union {           /* +0x014 */
 		unsigned int u32;
 		unsigned char u8;
 	} f_14;

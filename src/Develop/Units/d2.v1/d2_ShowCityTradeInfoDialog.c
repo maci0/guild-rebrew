@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win_view_tl.h"
 extern char g_103814c[];
@@ -73,10 +73,18 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				d2_SetForm(idx, 1);
 				io_AppendText((char*) 0x1a11);
 				d2_SetForm(idx, 5);
-				io_AppendText((char*) 0x1a14, *(int*) (building + 0x65) * 0x2f4 + gm_TownTable, gm_SeasonTable[*(int*) (building + 0x65)].unk_00);
+				io_AppendText(
+					(char*) 0x1a14,
+					*(int*) (building + 0x65) * 0x2f4 + gm_TownTable,
+					gm_SeasonTable[*(int*) (building + 0x65)].unk_00
+				);
 				windowData = d2_Windows + *(int*) (idx * 700 + (int) &g_103814c) * 0x3cc;
-				sprintf(name, "Wappen128_ns_Stadt_%s", (char*) (*(int*) (building + 0x65) * 0x2f4 + (int) gm_TownTable));
-				d2_SetBackgroundTexture(name, ((D2_WIN_VIEW_TL*) windowData)->f_0);
+				sprintf(
+					name,
+					"Wappen128_ns_Stadt_%s",
+					(char*) (*(int*) (building + 0x65) * 0x2f4 + (int) gm_TownTable)
+				);
+				d2_SetBackgroundTexture(name, ((D2_WIN_VIEW_TL*) windowData)->window_index);
 				((D2_WIN_VIEW_TL*) windowData)->alpha.s32 = 0;
 				flag = gm_GameTicks;
 				slot = gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x1db, 6);
@@ -94,7 +102,13 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				while (it != 0) {
 					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
 					if (p != 0 && *(int*) (p + 4) != 0) {
-						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, *it, *(int*) (building + 0x65));
+						d2_DrawPricedItemSlot(
+							(n % 4) * 0x3c + 0xe,
+							(n / 4) * 0x50 + 0x1e,
+							d2_CurrentWindowId,
+							*it,
+							*(int*) (building + 0x65)
+						);
 						n++;
 					}
 					it = gm_NextEntityQueryMatch();
@@ -106,14 +120,20 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				while (it != 0) {
 					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
 					if (p != 0 && *(int*) (p + 4) != 0) {
-						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, *it, *(int*) (building + 0x65));
+						d2_DrawPricedItemSlot(
+							(n % 4) * 0x3c + 0xe,
+							(n / 4) * 0x50 + 0x1e,
+							d2_CurrentWindowId,
+							*it,
+							*(int*) (building + 0x65)
+						);
 						n++;
 					}
 					it = gm_NextEntityQueryMatch();
 				}
 				k = 1;
 			}
-			dt = (double) ((unsigned int)gm_GameTicks - flag) * (1.0 / 650.0);
+			dt = (double) ((unsigned int) gm_GameTicks - flag) * (1.0 / 650.0);
 			if (!(dt < dbl_0_35)) {
 				dt = dbl_0_35;
 			}

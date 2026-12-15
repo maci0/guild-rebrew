@@ -807,6 +807,7 @@ struct = "D2_WIN"
 [records.d2_win.field_records]
 
 [records.d2_win.field_names]
+"0x0" = "window_index"
 "0x270" = "scroll_step"
 "0x28c" = "default_font_id"
 "0x3b8" = "scroll_up_button_id"

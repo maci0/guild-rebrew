@@ -1286,7 +1286,7 @@ int srv_LoadBuf(void)
 	int ret;
 	unsigned int* conn;
 	int i;
-	unsigned int status;
+	unsigned int connection_flags;
 	unsigned char admin_flags;
 
 #if defined(REBREW_SERVERDE)
@@ -1306,11 +1306,11 @@ int srv_LoadBuf(void)
 				if (ret == -1) {
 					return -1;
 				}
-				status = *conn;
-				if ((status & 0x80) == 0) {
+				connection_flags = *conn;
+				if ((connection_flags & 0x80) == 0) {
 					break;
 				}
-				if (status & 2) {
+				if (connection_flags & 2) {
 					unsigned char* pkt;
 					unsigned int* header;
 					/* Stores through conn, the 0x400 flag read and the call
@@ -1324,16 +1324,16 @@ int srv_LoadBuf(void)
 #if defined(REBREW_SERVERDE)
 						header = conn;
 						*(unsigned int*) LB_SLOT(0x2c) = *(unsigned int*) LB_SLOT(4);
-						if (status & 0x400) {
+						if (connection_flags & 0x400) {
 							*(unsigned int*) LB_SLOT(0x30) = 1;
 						}
 						else {
 							*(unsigned int*) LB_SLOT(0x30) = 2;
 						}
 #else
-						status = *(unsigned int*) LB_SLOT(4);
+						connection_flags = *(unsigned int*) LB_SLOT(4);
 						header = (unsigned int*) (pkt - 0x18);
-						*(unsigned int*) LB_SLOT(0x2c) = status;
+						*(unsigned int*) LB_SLOT(0x2c) = connection_flags;
 						conn[0xc] = (*header & 0x400) ? 1 : 2;
 #endif
 						if (srv_PutConnSCommand(header, pkt) == -1) {
@@ -1347,7 +1347,7 @@ int srv_LoadBuf(void)
 					*conn = *conn & 0xffffff7d | 0x200;
 					goto done_inner;
 				}
-				if (status & 0x200) {
+				if (connection_flags & 0x200) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5df, "LOBBY mode", 1);
 					if (*LB_SLOT(0x18) == 0x5f) {
 						if (lb_ExLobbyServerCommand(conn, (int) LB_SLOT(0x18)) == -1) {
@@ -1361,7 +1361,7 @@ int srv_LoadBuf(void)
 					LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x5e9, logbuf_lo, 1);
 					goto done_inner;
 				}
-				if (status & 8) {
+				if (connection_flags & 8) {
 					if (*LB_SLOT(0x18) == 8) {
 						unsigned int total;
 						total = *(unsigned int*) LB_SLOT(0x28);
@@ -1393,10 +1393,10 @@ int srv_LoadBuf(void)
 					if (srv_DownloadReceivedBytes >= g_download_total_size) {
 						*conn = *conn & 0xfffffff7;
 					}
-					status = *conn & 0xffffff7f;
+					connection_flags = *conn & 0xffffff7f;
 					goto set_status;
 				}
-				if (status & 4) {
+				if (connection_flags & 4) {
 					sprintf(logbuf_hi, "Unexpected Request from connection nr %i", i);
 					LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x609, logbuf_hi, 1);
 					*conn = *conn & 0xffffff7f;
@@ -1410,21 +1410,21 @@ int srv_LoadBuf(void)
 				 * above the test: that is what stops msvc6 hoisting the shared
 				 * srv_QueueCommandForProcessing prefix, so each arm keeps the
 				 * original's own `mov [ebp+0x1b],bl` / `lea` / `push` / `call`. */
-				if (status & 0x10) {
+				if (connection_flags & 0x10) {
 					*LB_SLOT(0x1b) = (unsigned char) i;
 					if (srv_QueueCommandForProcessing(conn, LB_SLOT(0x18)) != 0) {
 						return -1;
 					}
-					status = *conn & 0xffffff6f;
+					connection_flags = *conn & 0xffffff6f;
 					goto set_status;
 				}
 				*LB_SLOT(0x1b) = (unsigned char) i;
 				if (srv_QueueCommandForProcessing(conn, LB_SLOT(0x18)) != 0) {
 					return -1;
 				}
-				status = *conn & 0xffffff7f;
+				connection_flags = *conn & 0xffffff7f;
 			set_status:
-				*conn = status;
+				*conn = connection_flags;
 			done_inner:;
 			} while ((*(unsigned char*) conn & 1) != 0);
 			/* Compared unsigned: with `ret == -1` the Processor Pack optimizer folds this
@@ -1464,7 +1464,7 @@ int ProcessSendData(void)
 {
 	unsigned char* slot_cursor;
 	int result;
-	unsigned int* pkt;
+	unsigned int* pending_outgoing_command;
 #if defined(REBREW_SERVERDE)
 	int offset;
 
@@ -1483,15 +1483,15 @@ int ProcessSendData(void)
 				return -1;
 			}
 			while (1) {
-				pkt = *(unsigned int**) (slot_cursor + 0x2641f4);
-				if (pkt == 0 || (*(unsigned int*) slot_cursor & 0x100) == 0) {
+				pending_outgoing_command = *(unsigned int**) (slot_cursor + 0x2641f4);
+				if (pending_outgoing_command == 0 || (*(unsigned int*) slot_cursor & 0x100) == 0) {
 					break;
 				}
 #if defined(REBREW_SERVERDE)
-				memcpy(g_connections + offset * 0x264264 + 0xb1, pkt, 0x99);
-				list_unlink_relink((char*) slot_cursor, (char*) pkt);
+				memcpy(g_connections + offset * 0x264264 + 0xb1, pending_outgoing_command, 0x99);
+				list_unlink_relink((char*) slot_cursor, (char*) pending_outgoing_command);
 #else
-				memcpy(slot_cursor + 0xb1, pkt, 0x99);
+				memcpy(slot_cursor + 0xb1, pending_outgoing_command, 0x99);
 				list_unlink_relink((char*) slot_cursor, *(char**) (slot_cursor + 0x2641f4));
 #endif
 				*(unsigned int*) slot_cursor &= ~0x100;
@@ -1519,30 +1519,30 @@ void* memcpy(void*, const void*, unsigned int);
 
 int srv_QueueCommandForProcessing(unsigned int* player_slot, unsigned char* cmd_data)
 {
-	char* buf;
-	int tail;
+	char* queued_command_node;
+	int queue_tail;
 
-	buf = *(char**) ((int) player_slot + 0x2641f8);
-	if (buf == 0) {
+	queued_command_node = *(char**) ((int) player_slot + 0x2641f8);
+	if (queued_command_node == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x671, "Commandbuffer full!\n", 1);
 		return -1;
 	}
-	*(int*) ((int) player_slot + 0x2641f8) = *(int*) (buf + 0x95);
-	memcpy(buf, cmd_data, 0x99);
-	*(short*) (buf + 1) = ahm_GetCommandPayloadSize((unsigned char*) buf);
-	tail = *(int*) ((int) player_slot + 0x2641f0);
-	if (tail != 0) {
-		while (*(int*) (tail + 0x95) != 0) {
-			tail = *(int*) (tail + 0x95);
+	*(int*) ((int) player_slot + 0x2641f8) = *(int*) (queued_command_node + 0x95);
+	memcpy(queued_command_node, cmd_data, 0x99);
+	*(short*) (queued_command_node + 1) = ahm_GetCommandPayloadSize((unsigned char*) queued_command_node);
+	queue_tail = *(int*) ((int) player_slot + 0x2641f0);
+	if (queue_tail != 0) {
+		while (*(int*) (queue_tail + 0x95) != 0) {
+			queue_tail = *(int*) (queue_tail + 0x95);
 		}
-		*(int*) (buf + 0x91) = tail;
-		*(int*) (buf + 0x95) = 0;
-		*(char**) (tail + 0x95) = buf;
+		*(int*) (queued_command_node + 0x91) = queue_tail;
+		*(int*) (queued_command_node + 0x95) = 0;
+		*(char**) (queue_tail + 0x95) = queued_command_node;
 		return 0;
 	}
-	*(int*) (buf + 0x91) = 0;
-	*(int*) (buf + 0x95) = 0;
-	*(char**) ((int) player_slot + 0x2641f0) = buf;
+	*(int*) (queued_command_node + 0x91) = 0;
+	*(int*) (queued_command_node + 0x95) = 0;
+	*(char**) ((int) player_slot + 0x2641f0) = queued_command_node;
 	return 0;
 }
 
@@ -1551,30 +1551,30 @@ int srv_QueueCommandForProcessing(unsigned int* player_slot, unsigned char* cmd_
 
 int srv_PutConnSCommand(unsigned int* player_slot, unsigned char* cmd_data)
 {
-	char* buf;
-	int tail;
+	char* outgoing_command_node;
+	int queue_tail;
 
-	buf = *(char**) ((int) player_slot + 0x2641fc);
-	if (buf == 0) {
+	outgoing_command_node = *(char**) ((int) player_slot + 0x2641fc);
+	if (outgoing_command_node == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x6b0, "Commandbuffer full!\n", 1);
 		return -1;
 	}
-	*(int*) ((int) player_slot + 0x2641fc) = *(int*) (buf + 0x95);
-	memcpy(buf, cmd_data, 0x99);
-	*(short*) (buf + 1) = ahm_GetCommandPayloadSize((unsigned char*) buf);
-	tail = *(int*) ((int) player_slot + 0x2641f4);
-	if (tail != 0) {
-		while (*(int*) (tail + 0x95) != 0) {
-			tail = *(int*) (tail + 0x95);
+	*(int*) ((int) player_slot + 0x2641fc) = *(int*) (outgoing_command_node + 0x95);
+	memcpy(outgoing_command_node, cmd_data, 0x99);
+	*(short*) (outgoing_command_node + 1) = ahm_GetCommandPayloadSize((unsigned char*) outgoing_command_node);
+	queue_tail = *(int*) ((int) player_slot + 0x2641f4);
+	if (queue_tail != 0) {
+		while (*(int*) (queue_tail + 0x95) != 0) {
+			queue_tail = *(int*) (queue_tail + 0x95);
 		}
-		*(int*) (buf + 0x91) = tail;
-		*(int*) (buf + 0x95) = 0;
-		*(char**) (tail + 0x95) = buf;
+		*(int*) (outgoing_command_node + 0x91) = queue_tail;
+		*(int*) (outgoing_command_node + 0x95) = 0;
+		*(char**) (queue_tail + 0x95) = outgoing_command_node;
 		return 0;
 	}
-	*(int*) (buf + 0x91) = 0;
-	*(int*) (buf + 0x95) = 0;
-	*(char**) ((int) player_slot + 0x2641f4) = buf;
+	*(int*) (outgoing_command_node + 0x91) = 0;
+	*(int*) (outgoing_command_node + 0x95) = 0;
+	*(char**) ((int) player_slot + 0x2641f4) = outgoing_command_node;
 	return 0;
 }
 
