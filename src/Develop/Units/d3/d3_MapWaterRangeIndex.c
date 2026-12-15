@@ -10,29 +10,29 @@ typedef struct D3_WATER_RANGE_RECORD {
 
 /* ADDRESS: GOLDTL 0x0043c070 */
 /* ADDRESS: GOLDDE 0x00434d30 */
-int d3_MapWaterRangeIndex(char* a, int x, int id, unsigned char tag)
+int d3_MapWaterRangeIndex(char* floor_cell, int x, int id, unsigned char tag)
 {
-	D3_WATER_RANGE_RECORD* e;
-	int k;
-	int r;
+	D3_WATER_RANGE_RECORD* range;
+	int range_id;
+	int mapped_vertex_index;
 
-	r = -1;
-	if (a != 0) {
-		e = *(D3_WATER_RANGE_RECORD**) (a + 0x1b8);
-		if (e != 0) {
-			k = e->rangeId;
-			while (k >= 0) {
-				if (id == k && x >= e->rangeStart && x <= e->rangeEnd) {
-					if (e->rangeTag == 0xff) {
-						e->rangeTag = tag;
+	mapped_vertex_index = -1;
+	if (floor_cell != 0) {
+		range = *(D3_WATER_RANGE_RECORD**) (floor_cell + 0x1b8);
+		if (range != 0) {
+			range_id = range->rangeId;
+			while (range_id >= 0) {
+				if (id == range_id && x >= range->rangeStart && x <= range->rangeEnd) {
+					if (range->rangeTag == 0xff) {
+						range->rangeTag = tag;
 					}
-					r = e->mappedRangeBase - e->rangeStart + x;
+					mapped_vertex_index = range->mappedRangeBase - range->rangeStart + x;
 					break;
 				}
-				k = e[1].rangeId;
-				e++;
+				range_id = range[1].rangeId;
+				range++;
 			}
 		}
 	}
-	return r;
+	return mapped_vertex_index;
 }

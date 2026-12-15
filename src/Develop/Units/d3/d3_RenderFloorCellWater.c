@@ -244,13 +244,13 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 		} while (*span_row_field >= 0);
 	}
 	((IDev*) cell->vertexBuffer)->v->Unlock(cell->vertexBuffer);
-	row = *(volatile int*) FRAME_FACE_COUNT_VA + cell->f_1b0;
+	row = *(volatile int*) FRAME_FACE_COUNT_VA + cell->waterFaceCount;
 	*(volatile int*) FRAME_FACE_COUNT_VA = row;
-	idx = *(volatile int*) RENDERED_FACE_COUNT_VA + cell->f_1b0;
+	idx = *(volatile int*) RENDERED_FACE_COUNT_VA + cell->waterFaceCount;
 	*(volatile int*) RENDERED_FACE_COUNT_VA = idx;
-	a = *(volatile int*) FRAME_VERTEX_COUNT_VA + cell->f_1ac;
+	a = *(volatile int*) FRAME_VERTEX_COUNT_VA + cell->waterVertexCount;
 	*(volatile int*) FRAME_VERTEX_COUNT_VA = a;
-	rowbase = *(volatile int*) RENDERED_VERTEX_COUNT_VA + cell->f_1ac;
+	rowbase = *(volatile int*) RENDERED_VERTEX_COUNT_VA + cell->waterVertexCount;
 	*(volatile int*) RENDERED_VERTEX_COUNT_VA = rowbase;
 	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetVertexShader(*(void**) DIRECT3D_DEVICE_VA, 0x142);
 	((IDev*) *(void**) DIRECT3D_DEVICE_VA)
