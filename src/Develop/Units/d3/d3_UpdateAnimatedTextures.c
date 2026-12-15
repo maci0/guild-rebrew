@@ -1,6 +1,5 @@
 #if defined(REBREW_GOLD)
-typedef struct
-{
+typedef struct {
 	char pad00[0x40];
 	int f40;
 	char pad44[0x50 - 0x44];
@@ -13,8 +12,7 @@ typedef struct
 } D3_TEX_ANIM_SLOT;
 /* SIZE 0x80 */
 #else
-typedef struct
-{
+typedef struct {
 	char pad00[0x40];
 	int f40;
 	char pad44[0x5c - 0x44];
@@ -27,7 +25,7 @@ typedef struct
 #endif
 
 extern char* d3_TextureBank;
-extern int g_662ea8[];
+extern int d3_TextureFramePeriodByRate[];
 
 unsigned int vfs_CalcCrc32(void* buf, unsigned int n);
 int d3_FindTextureVariant(int idx, int frame);
@@ -60,7 +58,10 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 			e = arr[i];
 			if (e != 0 && e->frames > 0 && e->f5d == 0 && (e->f5e & 0xf) > 0 && e->f40 > 0) {
 				x50 = e->x50;
-				res = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(e - ((D3_TEX_ANIM_SLOT*)d3_TextureBank), (t / ((unsigned int*) 0x5ebc60)[e->f5e & 0xf] + h) % e->frames);
+				res = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
+					e - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
+					(t / ((unsigned int*) 0x5ebc60)[e->f5e & 0xf] + h) % e->frames
+				);
 				m = *(char**) (*(char**) (o + 0x1cc) + 4);
 				for (j = 0; j < mat_count; j++) {
 					mat = (D3_TEX_ANIM_SLOT**) (m + j * 0x28 + 0x14);
@@ -88,7 +89,10 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 		for (i = 0; i < n; i++) {
 			e = arr[i];
 			if (e != 0 && e->frames > 0 && e->f5d == 0 && (e->f5e & 0xf) > 0 && e->f40 > 0) {
-				arr[n + i] = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(e - ((D3_TEX_ANIM_SLOT*)d3_TextureBank), (t / (unsigned int) g_662ea8[e->f5e & 0xf] + h) % e->frames);
+				arr[n + i] = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
+					e - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
+					(t / (unsigned int) d3_TextureFramePeriodByRate[e->f5e & 0xf] + h) % e->frames
+				);
 			}
 		}
 	}
