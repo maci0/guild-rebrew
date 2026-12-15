@@ -14,18 +14,17 @@ int sb_UnloadSampleBank(char* target)
 	char* bank;
 	char* voice;
 	char* sample;
-	int delta;
-	char* name;
-	int i;
-	int rc;
-	int cursor;
-	rc = 0;
+	char* file_path;
+	int sample_index;
+	int result;
+	int voice_index;
+	result = 0;
 	previous = 0;
 	if (!sb_WaveDriver) {
 		return 1;
 	}
 	if (!MemUsed || !target) {
-		rc = -1;
+		result = -1;
 	}
 	else {
 		bank = (char*) sb_BankListHead;
@@ -38,40 +37,45 @@ int sb_UnloadSampleBank(char* target)
 					else {
 						sb_BankListHead = *(int**) (bank + 0x13c);
 					}
-					name = ((SB_SAMPLE_BANK_PATH_VIEW*) target)->file_path;
+					file_path = ((SB_SAMPLE_BANK_PATH_VIEW*) target)->file_path;
 					sprintf(
 						sb_LogBuffer,
 						"Unloading Samplebank %s ... MemUsed before unloading %d bytes.",
-						name,
+						file_path,
 						MemUsed
 					);
-					for (i = 0; i < I32(bank + 0x134); i++) {
-						sample = *(char**) (bank + 0x138) + i * 0x40;
-						if (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38)) {
-							cursor = 0;
-							voice = sb_FindVoiceBySample((int) sample, &cursor);
+					for (sample_index = 0; sample_index < I32(bank + 0x134); sample_index++) {
+						sample = *(char**) (bank + 0x138) + sample_index * 0x40;
+						if (*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38)) {
+							voice_index = 0;
+							voice = sb_FindVoiceBySample((int) sample, &voice_index);
 							while (voice) {
 								sb_StopVoice(voice, 0);
-								cursor++;
+								voice_index++;
 								I32(voice + 4) = 0;
-								voice = sb_FindVoiceBySample((int) (*(char**) (bank + 0x138) + i * 0x40), &cursor);
+								voice = sb_FindVoiceBySample(
+									(int) (*(char**) (bank + 0x138) + sample_index * 0x40),
+									&voice_index
+								);
 							}
-							if ((*(char**) (bank + 0x138) + i * 0x40)[0x36] == 1) {
-								MemUsed += -12 - I32(*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 4);
+							if ((*(char**) (bank + 0x138) + sample_index * 0x40)[0x36] == 1) {
+								MemUsed +=
+									-12 - I32(*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) + 4);
 							}
 							else {
-								MemUsed += -12 - I32(*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 8);
+								MemUsed +=
+									-12 - I32(*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) + 8);
 							}
-							m_FreeTracked(*(void**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38));
-							I32(*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
-							I32(*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
+							m_FreeTracked(*(void**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38));
+							I32(*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) = 0;
+							I32(*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) = 0;
 						}
 					}
 					MemUsed += -0x144 - I32(bank + 0x134) * 0x40;
 					sprintf(
 						sb_LogBuffer,
 						"Finished unloading Samplebank %s ... MemUsed after unloading %d bytes.",
-						name,
+						file_path,
 						MemUsed
 					);
 					m_FreeTracked(bank);
@@ -82,5 +86,5 @@ int sb_UnloadSampleBank(char* target)
 			bank = *(char**) (bank + 0x13c);
 		}
 	}
-	return rc;
+	return result;
 }

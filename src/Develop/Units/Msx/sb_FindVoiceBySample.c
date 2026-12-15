@@ -146,23 +146,23 @@ extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un
 /* ADDRESS: GOLDDE 0x0041fe90 */
 int sb_ReleaseSampleBank(char* bankToRelease)
 {
-	int i;
+	int sample_index;
 	char* bank;
 	char* prev;
-	char* name;
-	char* s;
-	int r;
-	int left;
-	int v;
-	char* data;
+	char* file_path;
+	char* voice;
+	int result;
+	int references_left;
+	int voice_index;
+	char* loaded_payload;
 
-	r = 0;
+	result = 0;
 	prev = 0;
 	if (sb_WaveDriver == 0) {
 		return 1;
 	}
 	if (MemUsed == 0 || bankToRelease == 0) {
-		r = -1;
+		result = -1;
 		goto done;
 	}
 	bank = sb_BankListHead;
@@ -178,8 +178,8 @@ int sb_ReleaseSampleBank(char* bankToRelease)
 	} while (bank != 0);
 	goto done;
 found:
-	left = --(*(int*) (bank + 0x140));
-	if (left > 0) {
+	references_left = --(*(int*) (bank + 0x140));
+	if (references_left > 0) {
 		goto done;
 	}
 	if (prev != 0) {
@@ -188,39 +188,42 @@ found:
 	else {
 		sb_BankListHead = *(char**) (bank + 0x13c);
 	}
-	name = ((SB_SAMPLE_BANK*) bankToRelease)->file_path;
-	sprintf(SB_LOG_BUF, STR_UNLOAD_BEFORE, name, MemUsed);
-	i = 0;
+	file_path = ((SB_SAMPLE_BANK*) bankToRelease)->file_path;
+	sprintf(SB_LOG_BUF, STR_UNLOAD_BEFORE, file_path, MemUsed);
+	sample_index = 0;
 	if (*(int*) (bank + 0x134) > 0) {
 		do {
-			data = *(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38);
-			prev = *(char**) (bank + 0x138) + i * 0x40;
-			if (data != 0) {
-				v = 0;
-				s = (char*) sb_FindVoiceBySample((int) prev, &v);
-				while (s != 0) {
-					sb_StopVoice(s, 0);
-					*(int*) (s + 4) = 0;
-					s = (char*) sb_FindVoiceBySample((int) (*(char**) (bank + 0x138) + i * 0x40 + (v++, 0)), &v);
+			loaded_payload = *(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38);
+			prev = *(char**) (bank + 0x138) + sample_index * 0x40;
+			if (loaded_payload != 0) {
+				voice_index = 0;
+				voice = (char*) sb_FindVoiceBySample((int) prev, &voice_index);
+				while (voice != 0) {
+					sb_StopVoice(voice, 0);
+					*(int*) (voice + 4) = 0;
+					voice = (char*) sb_FindVoiceBySample(
+						(int) (*(char**) (bank + 0x138) + sample_index * 0x40 + (voice_index++, 0)),
+						&voice_index
+					);
 				}
-				if (*(*(char**) (bank + 0x138) + i * 0x40 + 0x36) == 1) {
-					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 4);
+				if (*(*(char**) (bank + 0x138) + sample_index * 0x40 + 0x36) == 1) {
+					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) + 4);
 				}
 				else {
-					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 8);
+					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) + 8);
 				}
-				m_FreeTracked((int) *(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38));
-				*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
-				*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) = 0;
+				m_FreeTracked((int) *(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38));
+				*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) = 0;
+				*(char**) (*(char**) (bank + 0x138) + sample_index * 0x40 + 0x38) = 0;
 			}
-			i++;
-		} while (i < *(int*) (bank + 0x134));
+			sample_index++;
+		} while (sample_index < *(int*) (bank + 0x134));
 	}
 	MemUsed -= 0x144 + *(int*) (bank + 0x134) * 0x40;
-	sprintf(SB_LOG_BUF, STR_UNLOAD_AFTER, name, MemUsed);
+	sprintf(SB_LOG_BUF, STR_UNLOAD_AFTER, file_path, MemUsed);
 	m_FreeTracked((int) bank);
 done:
-	return r;
+	return result;
 }
 #endif
 
