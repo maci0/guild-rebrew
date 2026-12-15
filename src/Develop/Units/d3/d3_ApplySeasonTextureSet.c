@@ -1,19 +1,19 @@
+#include "Develop/Units/d3/d3_object.h"
 extern char d3_CurrentSeason;
-
-
 
 void SelectTextureSet(char*, int, char, int);
 
 /* ADDRESS: GOLDDE 0x00501020 */
 char d3_ApplySeasonTextureSet(char* obj)
 {
-	int s;
+	int scene_kind;
 
-	s = *(int*) (obj + 0x220);
-	if (s != 2 && s != 4) {
-		if (s == 3) {
+	scene_kind = ((D3_OBJECT*) obj)->scene_kind;
+	if (scene_kind != 2 && scene_kind != 4) {
+		if (scene_kind == 3) { /* NOLINT(bugprone-branch-clone): Both branches preserve the measured native layout. */
 			SelectTextureSet(obj, *(int*) (obj + 0x1ec) + 0xf4, d3_CurrentSeason, 1);
-		} else {
+		}
+		else {
 			SelectTextureSet(obj, *(int*) (obj + 0x1ec) + 0xf4, d3_CurrentSeason, 1);
 		}
 	}
