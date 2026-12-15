@@ -16,35 +16,36 @@ int vfs_ReadDword(void*, void*);
 #define FAST_CHUNK_ROOT vfs_RootDir
 
 /* ADDRESS: GOLDDE 0x00444db0 */
-void* vfs_OpenFastChunk(char* name)
+void* vfs_OpenFastChunk(char* asset_path)
 {
-	int magic;
-	int id;
-	int size;
-	int t;
-	void* h;
+	int file_header_dword;
+	int chunk_id;
+	int chunk_payload_size;
+	int stream_token;
+	void* stream;
 
-	h = vfs_Tfopen(name, FAST_CHUNK_MODE, FAST_CHUNK_ROOT);
-	if (h == 0) {
+	stream = vfs_Tfopen(asset_path, FAST_CHUNK_MODE, FAST_CHUNK_ROOT);
+	if (stream == 0) {
 		return 0;
 	}
-	vfs_ReadData((char*) &magic, 4, 1, h);
+	vfs_ReadData((char*) &file_header_dword, 4, 1, stream);
 	for (;;) {
-		t = vfs_ReadStreamToken(h);
-		if (t == 0x2d) {
-			vfs_ReadDwordTL(h, &size);
-			vfs_ReadDwordTL(h, &id);
-			if (id == 0xfab50005) {
-				return h;
+		stream_token = vfs_ReadStreamToken(stream);
+		if (stream_token == 0x2d) {
+			vfs_ReadDwordTL(stream, &chunk_payload_size);
+			vfs_ReadDwordTL(stream, &chunk_id);
+			if (chunk_id == 0xfab50005) {
+				return stream;
 			}
-			vfs_fseek(h, size - 4, 1);
-		} else {
-			if (t == 0x2b) {
-				CloseVfsStream(h);
+			vfs_fseek(stream, chunk_payload_size - 4, 1);
+		}
+		else {
+			if (stream_token == 0x2b) {
+				CloseVfsStream(stream);
 				return 0;
 			}
-			vfs_ReadDwordTL(h, &size);
-			vfs_fseek(h, size, 1);
+			vfs_ReadDwordTL(stream, &chunk_payload_size);
+			vfs_fseek(stream, chunk_payload_size, 1);
 		}
 	}
 }

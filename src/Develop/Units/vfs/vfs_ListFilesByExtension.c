@@ -1,6 +1,7 @@
+#include "Develop/Units/vfs/vfs.h"
+
 #include <stdio.h>
 #include <string.h>
-#include "Develop/Units/vfs/vfs.h"
 
 /* SIZE 0x18 */
 typedef struct {
@@ -25,36 +26,36 @@ typedef struct VFS_DIR VFS_DIR;
 struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 
 /* ADDRESS: GOLDDE 0x005c0fd0 */
-int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* out)
+int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* output_slot)
 {
-	int n;
-	int i;
-	char buf[0x20];
+	int match_count;
+	int entry_index;
+	char extension_buffer[0x20];
 	DirList* list;
-	DirEntry* e;
-	char* p;
+	DirEntry* entry;
+	char* extension_dot;
 
 	list = (DirList*) vfs_FindPathNode(dir, vfs_RootDir);
 	if (list == 0) {
 		return 0;
 	}
-	n = 0;
-	for (i = 0; i < list->count; i++) {
-		e = &list->items[i];
-		p = strrchr(e->name, '.');
-		if (p != 0) {
-			strncpy(buf, p, 0x20);
+	match_count = 0;
+	for (entry_index = 0; entry_index < list->count; entry_index++) {
+		entry = &list->items[entry_index];
+		extension_dot = strrchr(entry->name, '.');
+		if (extension_dot != 0) {
+			strncpy(extension_buffer, extension_dot, 0x20);
 		}
-		if (_strcmpi(buf, ext) == 0) {
-			strcpy(out->name, e->name);
-			sprintf(out->path, "%s/%s", dir, e->name);
-			p = strrchr(out->name, '.');
-			if (p != 0) {
-				*p = 0;
+		if (_strcmpi(extension_buffer, ext) == 0) {
+			strcpy(output_slot->name, entry->name);
+			sprintf(output_slot->path, "%s/%s", dir, entry->name);
+			extension_dot = strrchr(output_slot->name, '.');
+			if (extension_dot != 0) {
+				*extension_dot = 0;
 			}
-			n++;
-			out++;
+			match_count++;
+			output_slot++;
 		}
 	}
-	return n;
+	return match_count;
 }
