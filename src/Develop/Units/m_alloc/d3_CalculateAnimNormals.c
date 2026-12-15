@@ -3,13 +3,14 @@
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* Attested .data literals for the m_alloc tags below; no canonical header. */
 extern char str_d3_anim_CalculateAnimNormals_bbox_points[];
 extern char str_d3_anim_CalculateAnimNormals[];
 extern char str_d3_anim_CalculateAnimNormals_normals[];
 extern char str_d3_anim_CalculateAnimNormals_points[];
 extern double dbl_127_5;
 
-float d3_GetMaxVertexDistance(float* v, int n);
+extern float d3_GetMaxVertexDistance(float* v, int n);
 
 /* ADDRESS: GOLDTL 0x00434ba0 */
 /* ADDRESS: GOLDDE 0x0042e160 */

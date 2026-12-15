@@ -1,11 +1,12 @@
 #include "Develop/Units/d3/display_adapter_info.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdlib.h>
 #include <string.h>
+/* d3_Direct3D8 and d3_DisplayAdapterCount come from d3_object.h.
+ * d3_DisplayAdapterTable has no canonical header yet. */
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
-extern void* d3_Direct3D8;
-extern unsigned int d3_DisplayAdapterCount;
 
 /* Display mode record enumerated for one adapter. */
 typedef struct {

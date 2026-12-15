@@ -1,6 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-int vfs_ReadDwordTL(void* stream, void* dst);
-int vfs_ReadData(char* buf, int size, int count, char* stream);
+extern int vfs_ReadDwordTL(void* stream, void* dst);
+extern int vfs_ReadData(char* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x004013b0 */
 int bio_rd_buffer(void* inputStream, int* outBuffer, void* allocationTag)

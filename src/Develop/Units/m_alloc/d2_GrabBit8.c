@@ -4,6 +4,7 @@
 #include "Develop/Units/m_alloc/shp_shape_header.h"
 
 #include <string.h>
+/* No canonical header declares these yet; keep exact local externs. */
 extern RGB_COLOR shp_KeyColor;
 #define SHP_KEY_RGB shp_KeyColor
 extern char shp_ActivePalette[];

@@ -13,7 +13,6 @@ extern unsigned char* nt_SendBuffer;
 
 extern int cm_StagedRawPacketLen;
 int cm_FlushPendingDataPackets(void);
-int ahm_GetCommandPayloadSize(unsigned char*);
 
 CLIENT_QUEUED_PACKET cm_ClientPacketPool[0x8000];
 COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
@@ -127,7 +126,7 @@ int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int wo
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
-ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
+extern ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
 
 /* ADDRESS: GOLD 0x004c5dc0 */
 /* ADDRESS: GOLDTL 0x004c6940 */
