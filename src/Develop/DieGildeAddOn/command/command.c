@@ -5520,8 +5520,8 @@ int cm_ExSetHE(int cmd, char* result)
 {
 	(void) result;
 
-	*(int*) (cmd + 0x10) = g_chain_id_start;
-	g_chain_id_start = g_chain_id_start + 1;
+	*(int*) (cmd + 0x10) = cm_NextActionChainId;
+	cm_NextActionChainId = cm_NextActionChainId + 1;
 	return 0;
 }
 #endif

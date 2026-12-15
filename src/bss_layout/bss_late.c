@@ -109,7 +109,7 @@ char g_connections_layout_at_20058916[2507360] = {0};
 #endif
 int srv_MaxPlayers = 0;
 int srv_ListenPort = 0;
-int g_chain_id_start = 0;
+int cm_NextActionChainId = 0;
 int srv_AllPlayersSynced = 0;
 void* srv_ThreadHandle = 0;
 char g_gap_11764098[8] = {0};

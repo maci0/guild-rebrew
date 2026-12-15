@@ -157,7 +157,7 @@ extern void* pfnGetLastActivePopup;               /* 0x10035840, cached GetLastA
 /* ADDRESS: SERVER 0x11764084 */
 extern int srv_MaxPlayers; /* 0x11764084 */
 /* ADDRESS: SERVER 0x1176408c */
-extern int g_chain_id_start; /* 0x1176408C */
+extern int cm_NextActionChainId; /* 0x1176408C */
 /* ADDRESS: SERVER 0x11764094 */
 extern void* srv_ThreadHandle;             /* 0x11764094 */
 extern int __sbh_sizeHeaderList;           /* 0x11766430, __sbh_sizeHeaderList - allocated header-list size */

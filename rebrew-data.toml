@@ -21837,13 +21837,13 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x1176408c"]
 file = "src/bss_layout/bss_late.c"
-name = "g_chain_id_start"
+name = "cm_NextActionChainId"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
 updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_at = "2026-12-15T12:04:34+00:00"
 storage_kind = "object"
 status = "EXACT"
 
@@ -136411,3 +136411,26 @@ input_hash = "52b02c61bd740795b1319915ffd03152386d9270c65184d0606a291e287cdd1a"
 built_va = "0x100325e4"
 placement_method = "link-symbol"
 writer = "verify"
+
+["SERVERDE.0x11760c6c"]
+storage_kind = "object"
+link_symbol = "_cm_NextActionChainId"
+type = "int"
+name = "cm_NextActionChainId"
+size = 4
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+note = "Native cm_ExSetHE writes the 32-bit counter into the command and increments it. The server link allocates it in bss_late.c.obj."
+updated_by = "verify"
+updated_at = "2026-12-15T12:04:34+00:00"
+status = "EXACT"
+
+["SERVERDE.0x11760c6c".verification]
+writer = "verify"
+status = "EXACT"
+input_hash = "7334e0abe89d4e77c37115a5a47123c8b6c91395857ee6621ad9a0a054d595f0"
+definition_hash = "6e9a032c9002d639595b825ada9652aa3e42786144daa48c67c0e5875942771d"
+built_va = "0x11760c6c"
+placement_method = "link-symbol"
+measured_at = "2026-12-15T12:04:34+00:00"
