@@ -142,9 +142,9 @@ typedef int (*dispatch_fn)(unsigned char*);
  * appearance name, and four final bytes (state at +0xf2). */
 #if defined(REBREW_SERVERDE)
 /* The German server's table starts with the first profile (German .data 0x10028308). */
-unsigned char g_alchemy_random_table[0x1e80] =
+unsigned char ahm_AvatarTable[0x1e80] =
 #else
-unsigned char g_alchemy_random_table[0x1e84] = AVATAR_ZERO_4
+unsigned char ahm_AvatarTable[0x1e84] = AVATAR_ZERO_4
 #endif
 
 	/* mVen */
@@ -1735,7 +1735,7 @@ unsigned char g_alchemy_random_table[0x1e84] = AVATAR_ZERO_4
 #undef AVATAR_ZERO_4
 #undef AVATAR_ZERO_2
 
-unsigned char g_alchemy_entity_table[928] =
+unsigned char ahm_CombatActionRecords[928] =
 	/* Entity 340 */
 	"\x54\x01\x00\x00\x78\x05\x14\x00\x01\x04\x01\x00\x00\x00\xa0\x42\x02"
 	"kampf/stich\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"

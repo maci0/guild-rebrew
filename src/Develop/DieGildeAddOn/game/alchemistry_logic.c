@@ -1,3 +1,5 @@
+/* Preserve the native compiler declaration order. */
+/* clang-format off */
 #include <string.h>
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
@@ -7,6 +9,7 @@
 #include "entity.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 int gm_RandomMod(int range);
@@ -14,7 +17,6 @@ void gm_AddObjekt(int p1, int p2, int p3);
 int gm_LookupEntityRecordById(int);
 void gm_KillSpieler(unsigned int index, int param);
 void* gm_NextEntityQueryMatch(void);
-
 
 /* 32 records at a 244-byte stride.  ahm_InitRandomEntity addresses them by raw
  * address (0x1002a1d0, 0x1002a200 and the in-use byte at 0x1002a2c2, each
@@ -26,9 +28,9 @@ float g_alchemy_half = 0.5f;
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define AHM_BUILDING_PROTOTYPES g_entity_type_table
 #else
-#define AHM_BUILDING_PROTOTYPES ((char*)lpGebaeudePROT)
+#define AHM_BUILDING_PROTOTYPES ((char*) lpGebaeudePROT)
 #endif
-extern unsigned char g_alchemy_random_table[];
+extern unsigned char ahm_AvatarTable[];
 /* Offset of the first avatar record: the German server's table has no leading zero dword. */
 #if defined(REBREW_SERVERDE)
 #define AVATAR_BASE 0
@@ -60,7 +62,6 @@ typedef struct {
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
 
-
 /* Clamps a floating-point alchemy value to valid bounds.
  * Prevents stat overflow/underflow during recipe processing.
  * g_const_0_0 (0x100256cc) and g_const_1_0f (0x100256a0) hold
@@ -86,17 +87,14 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
  * destination or the local, goto chains for block layout, and a
  * /G3../G6 /Ox /Gy /Gf /Op /Za flag sweep. None beat 64/83. */
 
-
 /* Resets an alchemy entity to its initial state by zeroing
  * out its operational fields via memset. */
-
 
 /* ADDRESS: GOLDDE 0x0046cdb0 */
 /* ADDRESS: SERVERDE 0x1000b030 */
 void ahm_ResetEntityState(void* a)
 {
-	if (*(unsigned char*) ((char*) a + 2) == 1 ||
-	    *(unsigned char*) ((char*) a + 2) == 2) {
+	if (*(unsigned char*) ((char*) a + 2) == 1 || *(unsigned char*) ((char*) a + 2) == 2) {
 		if (*(unsigned char*) ((char*) a + 0x164) != 0) {
 			memset((char*) a + 0x1b4, 0, 0x10);
 			*(int*) ((char*) a + 0x1c0) = -1;
@@ -109,7 +107,6 @@ void ahm_ResetEntityState(void* a)
  * non-zero when the entity type table marks it as an alchemy building
  * (0x1e) and the record carries an allocated data pointer. */
 
-
 /* ADDRESS: GOLDDE 0x004d8ca0 */
 /* ADDRESS: SERVERDE 0x1000b080 */
 int ahm_CheckFlag(void* a)
@@ -120,13 +117,15 @@ int ahm_CheckFlag(void* a)
 		rec = *(char**) ((char*) a + 0x16c);
 		if (rec != 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-			if (*(unsigned char*) (AHM_BUILDING_PROTOTYPES +
-			    *(unsigned char*) rec + *(unsigned char*) rec * 0x24c) == 0x1e)
+			if (*(unsigned char*) (AHM_BUILDING_PROTOTYPES + *(unsigned char*) rec + *(unsigned char*) rec * 0x24c) ==
+				0x1e) {
 				return *(int*) (rec + 0x65) != 0;
+			}
 #else
-			return (*(unsigned char*) (AHM_BUILDING_PROTOTYPES +
-			    *(unsigned char*) rec + *(unsigned char*) rec * 0x24c) == 0x1e) ?
-			    (*(int*) (rec + 0x65) != 0) : 0;
+			return (*(unsigned char*) (AHM_BUILDING_PROTOTYPES + *(unsigned char*) rec +
+									   *(unsigned char*) rec * 0x24c) == 0x1e)
+					   ? (*(int*) (rec + 0x65) != 0)
+					   : 0;
 #endif
 		}
 	}
@@ -267,6 +266,8 @@ float ahm_GetRecipeBonus(char* entity, int key)
 	return ahm_GetRecipeQuality(entity, 1) * slot[1] + 1.0f;
 }
 
+/* Preserve the native compiler declaration order. */
+/* clang-format off */
 #include "../../Units/Error/error.h"
 #include "../../Units/m_alloc/m_alloc.h"
 
@@ -274,9 +275,12 @@ float ahm_GetRecipeBonus(char* entity, int key)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #include "entity.h"
+/* clang-format on */
 
-
+/* Keep the native declaration context for MSVC. Clang uses entity.h. */
+#ifndef __clang__
 int gm_ResolveEntityById(void** dynamic, int zero1, int zero2, int id);
+#endif
 
 extern void gm_RemoveObjectByType(int*, int);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
@@ -316,7 +320,12 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	gm_ResolveEntityById(&dynamic, 0, 0, building_id);
 	if (dynamic == 0) {
 #if defined(REBREW_SERVER)
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x449, "ahm_ExAllocAlchemist: cant find target geb...", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			0x449,
+			"ahm_ExAllocAlchemist: cant find target geb...",
+			1
+		);
 #endif
 		return 0xffff;
 	}
@@ -324,7 +333,12 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	building_type = (unsigned char) *(char*) dynamic;
 	if (*((char*) (AHM_BUILDING_PROTOTYPES + building_type + building_type * 0x24c)) != 0x1e) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x451, "ahm_ExAllocAlchemist: wrong type of target geb...", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			0x451,
+			"ahm_ExAllocAlchemist: wrong type of target geb...",
+			1
+		);
 		goto ret_false;
 #else
 		return 0xffff;
@@ -332,18 +346,25 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	}
 
 	for (slot_index = 0; slot_index < 0x300; slot_index++) {
-		if (*(unsigned short*) (g_slot_table + slot_index * 0x21c) == 0xffff)
+		if (*(unsigned short*) (g_slot_table + slot_index * 0x21c) == 0xffff) {
 			break;
+		}
 	}
 	if (slot_index == 0x300) {
 		for (slot_index = 0; slot_index < 0x300; slot_index++) {
-			if (*(char*) (g_slot_table + slot_index * 0x21c + 2) == 0xf)
+			if (*(char*) (g_slot_table + slot_index * 0x21c + 2) == 0xf) {
 				break;
+			}
 		}
 		if (slot_index == 0x300) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x45d, "ahm_ExAllocAlchemist: array overflow...", 1);
-ret_false:
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+				0x45d,
+				"ahm_ExAllocAlchemist: array overflow...",
+				1
+			);
+		ret_false:
 #endif
 			return 0xffff;
 		}
@@ -366,8 +387,9 @@ ret_false:
 	minus_one = -1;
 	*(unsigned short*) (g_slot_table + slot_index * 0x21c) = 0xffff;
 	*(int*) (g_slot_table + slot_index * 0x21c + 4) = minus_one;
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < 8; i++) {
 		((int*) (g_slot_table + slot_index * 0x21c + 0x5c))[i] = minus_one;
+	}
 
 	/* Both counters are read into a local ahead of their stores and written
 	 * back after, which emits the reference's ecx traffic instead of a
@@ -421,8 +443,9 @@ ret_false:
 	*(unsigned short*) (slot + 0x50) = 0x7fff;
 
 	/* A `for` gives the reference's bottom-tested loop at 0x1000bfb5. */
-	for (i = 0; i < 5; i++)
+	for (i = 0; i < 5; i++) {
 		*(char*) (slot + 0x80 + i) = (char) (gm_RandomMod(0x40) + 0x54);
+	}
 	*(char*) (slot + 9) = 0;
 
 	/* The two name strings are only in the client references: the server body
@@ -468,8 +491,7 @@ ret_false:
 		 * constant store first. */
 		float fv = gm_RandomQuadratic() * 7.0f;
 		*(int*) (slot + 0x20) = 0x41400000;
-		*(float*) (slot + 0x14) =
-			(fv + 30.0f) - 2.0f;
+		*(float*) (slot + 0x14) = (fv + 30.0f) - 2.0f;
 	}
 
 	{
@@ -504,10 +526,10 @@ ret_false:
 	 * and ebp roles. */
 	for (rand_value = 0; rand_value < 0x300; rand_value++) {
 		*(char*) (g_relationship_matrix_primary + rand_value * 0x300 + *(unsigned short*) slot) =
-		    (char) (gm_RandomMod(0x40) - 0x20);
+			(char) (gm_RandomMod(0x40) - 0x20);
 		*(char*) (g_relationship_matrix_secondary + rand_value * 0x300 + *(unsigned short*) slot) = 0;
 		*(char*) (g_relationship_matrix_primary + *(unsigned short*) slot * 0x300 + rand_value) =
-		    (char) (gm_RandomMod(0x40) - 0x20);
+			(char) (gm_RandomMod(0x40) - 0x20);
 		*(char*) (g_relationship_matrix_secondary + *(unsigned short*) slot * 0x300 + rand_value) = 0;
 	}
 
@@ -519,8 +541,13 @@ ret_false:
 		int building_ref = *(int*) ((char*) dynamic + 0x5d);
 		query_result = (int*) gm_ff_Objekt(building_ref, 1, 0, 0x24b);
 	}
-	init_SpawnBuildingCharacter(*(int*) (slot + 4), *(int*) ((char*) dynamic + 1),
-	             query_result != 0 ? *(int*) ((char*) query_result + 2) : -1, 0, 0);
+	init_SpawnBuildingCharacter(
+		*(int*) (slot + 4),
+		*(int*) ((char*) dynamic + 1),
+		query_result != 0 ? *(int*) ((char*) query_result + 2) : -1,
+		0,
+		0
+	);
 	ch_AssignHeadIcon((unsigned short*) slot);
 #endif
 
@@ -540,8 +567,7 @@ ret_false:
 	*(int*) alch_data_ptr = *(int*) (slot + 4);
 	alch_props = (unsigned char) *(char*) (cmd_payload + 0xf);
 	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
-	*(float*) (alch_data_ptr + 4) =
-		((float) alch_props * 0.003968254197388887f + 1.0f) * 0.5f;
+	*(float*) (alch_data_ptr + 4) = ((float) alch_props * 0.003968254197388887f + 1.0f) * 0.5f;
 
 	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(char*) (alch_data_ptr + 8) = *(char*) (cmd_payload + 0xc);
@@ -554,13 +580,7 @@ ret_false:
 	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(int*) (alch_data_ptr + 0xc) = *(int*) (cmd_payload + 0x14);
 
-	query_result = (int*) gm_ff_Objekt(
-		*(int*) ((char*) dynamic + 0x5d),
-		2,
-		6,
-		0,
-		0xff
-	);
+	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 2, 6, 0, 0xff);
 	found_record = (int) query_result;
 
 	if (found_record != 0) {
@@ -574,11 +594,7 @@ ret_false:
 	*(int*) (alch_data_ptr + 0x10) = *(int*) (cmd_payload + 0x20);
 
 	if (found_record != 0) {
-		gm_AddObjekt(
-			*(int*) (found_record + 2),
-			*(int*) (cmd_payload + 0x14),
-			2
-		);
+		gm_AddObjekt(*(int*) (found_record + 2), *(int*) (cmd_payload + 0x14), 2);
 	}
 
 	gm_ObjectsAvailble((int) (unsigned char) g_current_season);
@@ -586,7 +602,6 @@ ret_false:
 
 	return *(unsigned short*) slot;
 }
-
 
 /* ADDRESS: GOLDDE 0x004dabd0 */
 /* ADDRESS: SERVERDE 0x1000b4a0 */
@@ -619,7 +634,6 @@ int ahm_ApplyColorComponent(char* color_cmd, char* target)
  * free slot in the entity table and initializes it with the
  * given parameters. */
 
-
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000b540 */
 int ahm_AllocateEntitySlot(int obj, int tgt, int src)
@@ -633,8 +647,9 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 			*(int*) (obj + 0x14) = gm_NextObjectId;
 			*(int*) (tgt + 0xc + i * 8) = *(int*) (obj + 8);
 			*(int*) (tgt + 0x10 + i * 8) = *(int*) (obj + 0x10);
-			if (query != 0)
+			if (query != 0) {
 				gm_AddObjekt(*(int*) ((char*) query + 2), *(int*) (obj + 8), 2);
+			}
 			gm_ObjectsAvailble(g_current_season);
 			return 1;
 		}
@@ -673,7 +688,6 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 }
 #endif
 
-
 /* ADDRESS: GOLDDE 0x004dad90 */
 /* ADDRESS: SERVERDE 0x1000b5d0 */
 int ahm_SlotClearMatch(char* data, char* target, char* src)
@@ -696,7 +710,7 @@ int ahm_SlotClearMatch(char* data, char* target, char* src)
 found:
 	ent = (int) gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 	if (ent) {
-		gm_RemoveObjectByType((void**) (ent + 0x14), *(unsigned int*) (data + 8));
+		gm_RemoveObjectByType((int*) (ent + 0x14), *(unsigned int*) (data + 8));
 	}
 	*(int*) (target + i * 8 + 0xc) = 0;
 	*(int*) (target + i * 8 + 0x10) = 0;
@@ -705,7 +719,6 @@ found:
 
 /* Searches for a value and sets it in the target. Used for
  * alchemy recipe ingredient matching and assignment. */
-
 
 /* ADDRESS: SERVERDE 0x1000b640 */
 int ahm_SearchAndSet(SRC* src, TGT* tgt)
@@ -734,15 +747,17 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 	if (!(sum > g_const_0_0)) {
 		clamp = g_const_0_0;
 		/* MSVC folds the two stores after scheduling the return value. */
-		if ((unsigned int) arg2 & 3)
+		if ((unsigned int) arg2 & 3) {
 			*(float*) ((char*) arg2 + sizeof(float)) = clamp;
-		else
+		}
+		else {
 			arg2[1] = clamp;
+		}
 		return 1;
 	}
 	clamp = sum;
 	if (0) {
-clamp_one:
+	clamp_one:
 		clamp = 1.0f;
 	}
 	arg2[1] = clamp;
@@ -754,7 +769,8 @@ clamp_one:
 	}
 	if (sum <= g_const_0_0) {
 		clamp = g_const_0_0;
-	} else {
+	}
+	else {
 		clamp = 1.0f;
 	}
 	arg2[1] = clamp;
@@ -764,7 +780,6 @@ clamp_one:
 /* Fires (activates) an alchemy entity and cleans up the
  * processing state. Finalizes the recipe output and resets
  * the alchemist for the next batch. */
-
 
 /* ADDRESS: SERVERDE 0x1000b6e0 */
 int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
@@ -785,7 +800,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 		do {
 			if (*slot_iter != 0) {
 				if (query_result != (void*) 0) {
-					gm_RemoveObjectByType((void**) ((int) query_result + 0x14), *slot_iter);
+					gm_RemoveObjectByType((int*) ((int) query_result + 0x14), *slot_iter);
 				}
 				*slot_iter = 0;
 				slot_iter[1] = 0;
@@ -805,9 +820,10 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 
 #include "../loadsave/loadsave.h"
 
+/* Keep diagnostic line values fixed when formatting this reconstruction. */
+
 /* Allocates and initializes the alchemy info structure for
  * a building. Sets up recipe slots and ingredient storage. */
-
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x4eed10, discarded): writes the alchemist record of a building that ahm_AllocAhmInfo
@@ -827,43 +843,83 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 	}
 	if (vfs_fwrite(data, 4, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x00", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			833,
+			"ahm_fio_SaveAhmInfo(): Can't save field 0x00",
+			1
+		);
 		return 0;
 	}
 	if (vfs_fwrite(data + 4, 4, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x04", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			838,
+			"ahm_fio_SaveAhmInfo(): Can't save field 0x04",
+			1
+		);
 		return 0;
 	}
 	if (vfs_fwrite(data + 8, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x08", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			843,
+			"ahm_fio_SaveAhmInfo(): Can't save field 0x08",
+			1
+		);
 		return 0;
 	}
 	if (vfs_fwrite(data + 9, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x09", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			848,
+			"ahm_fio_SaveAhmInfo(): Can't save field 0x09",
+			1
+		);
 		return 0;
 	}
 	if (vfs_fwrite(data + 0xa, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x0a", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			853,
+			"ahm_fio_SaveAhmInfo(): Can't save field 0x0a",
+			1
+		);
 		return 0;
 	}
 	if (vfs_fwrite(data + 0xb, 1, 1, file) <= 0) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save field 0x0b", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			858,
+			"ahm_fio_SaveAhmInfo(): Can't save field 0x0b",
+			1
+		);
 		return 0;
 	}
 	for (i = 0; i < 6; i++) {
 		if (vfs_fwrite(data + 0xc + i * 8, 4, 1, file) <= 0) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save slot id", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+				864,
+				"ahm_fio_SaveAhmInfo(): Can't save slot id",
+				1
+			);
 			return 0;
 		}
 		if (vfs_fwrite(data + 0x10 + i * 8, 4, 1, file) <= 0) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_SaveAhmInfo(): Can't save slot value", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+				869,
+				"ahm_fio_SaveAhmInfo(): Can't save slot value",
+				1
+			);
 			return 0;
 		}
 	}
@@ -878,30 +934,38 @@ int ahm_AllocAhmInfo(void* stream, int arg2)
 	char buf[0x3c];
 	int i;
 
-	if (!ls_ReadVfsDataChecked(buf, 4, 1, stream))
+	if (!ls_ReadVfsDataChecked(buf, 4, 1, stream)) {
 		return 0;
-	if (!ls_ReadVfsDataChecked(buf + 4, 4, 1, stream))
-		return 0;
-	if (!ls_ReadVfsDataChecked(buf + 8, 1, 1, stream))
-		return 0;
-	if (!ls_ReadVfsDataChecked(buf + 9, 1, 1, stream))
-		return 0;
-	if (!ls_ReadVfsDataChecked(buf + 0xa, 1, 1, stream))
-		return 0;
-	if (!ls_ReadVfsDataChecked(buf + 0xb, 1, 1, stream))
-		return 0;
-	for (i = 0; i < 6; i++) {
-		if (!ls_ReadVfsDataChecked(buf + 0xc + i * 8, 4, 1, stream))
-			return 0;
-		if (!ls_ReadVfsDataChecked(buf + 0x10 + i * 8, 4, 1, stream))
-			return 0;
 	}
-	if (*(int*) (arg2 + 0x65) == 0)
+	if (!ls_ReadVfsDataChecked(buf + 4, 4, 1, stream)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(buf + 8, 1, 1, stream)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(buf + 9, 1, 1, stream)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(buf + 0xa, 1, 1, stream)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(buf + 0xb, 1, 1, stream)) {
+		return 0;
+	}
+	for (i = 0; i < 6; i++) {
+		if (!ls_ReadVfsDataChecked(buf + 0xc + i * 8, 4, 1, stream)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(buf + 0x10 + i * 8, 4, 1, stream)) {
+			return 0;
+		}
+	}
+	if (*(int*) (arg2 + 0x65) == 0) {
 		*(int*) (arg2 + 0x65) = (int) m_alloc(0x3c, "ahm_AllocAhmInfo");
+	}
 	memcpy((void*) *(int*) (arg2 + 0x65), buf, 0x3c);
 	return 1;
 }
-
 
 /* ADDRESS: SERVERDE 0x1000b8c0 */
 char* ahm_InitRandomEntity(void)
@@ -916,29 +980,30 @@ char* ahm_InitRandomEntity(void)
 	idx = gm_RandomMod(0x20) & 0xffff;
 	counter = 0x20;
 	while (counter != 0) {
-		if (*(unsigned char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0xf2 + idx * 244) == 0)
+		if (*(unsigned char*) ((unsigned int) ahm_AvatarTable + AVATAR_BASE + 0xf2 + idx * 244) == 0) {
 			goto found;
+		}
 		counter--;
 		idx = (idx + 1) & 0x1f;
 	}
 	return 0;
 found:
 	off = idx * 244;
-	table_cursor = (float*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0x30 + off);
+	table_cursor = (float*) ((unsigned int) ahm_AvatarTable + AVATAR_BASE + 0x30 + off);
 	n = 0xe;
 	do {
 		scaled = table_cursor[-1] * g_const_0_001;
 		*table_cursor = (float) scaled;
 		table_cursor += 3;
 	} while (--n);
-	*(unsigned char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0xf2 + off) = 1;
-	return (char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + off);
+	*(unsigned char*) ((unsigned int) ahm_AvatarTable + AVATAR_BASE + 0xf2 + off) = 1;
+	return (char*) ((unsigned int) ahm_AvatarTable + AVATAR_BASE + off);
 }
 
 /* Each avatar has 14 scaled attributes at 12-byte intervals. */
 /* Client-only avatar-table helpers (discarded; see above).  The 32 0xf4-byte
  * avatar records (FourCC key, name, state at +0xf2) start four bytes into
- * g_alchemy_random_table. */
+ * ahm_AvatarTable. */
 
 int ahm_CountUnusedAvatars(void)
 {
@@ -947,7 +1012,7 @@ int ahm_CountUnusedAvatars(void)
 
 	n = 0;
 	for (i = 0; i < 32; i++) {
-		if (g_alchemy_random_table[4 + i * 0xf4 + 0xf2] == 0) {
+		if (ahm_AvatarTable[4 + i * 0xf4 + 0xf2] == 0) {
 			n++;
 		}
 	}
@@ -959,12 +1024,17 @@ unsigned char* ahm_FindAvatar(int key)
 	int i;
 
 	for (i = 0; i < 32; i++) {
-		if (*(int*) (g_alchemy_random_table + 4 + i * 0xf4) == key) {
-			return g_alchemy_random_table + 4 + i * 0xf4;
+		if (*(int*) (ahm_AvatarTable + 4 + i * 0xf4) == key) {
+			return ahm_AvatarTable + 4 + i * 0xf4;
 		}
 	}
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_FindAvatar(): avatar not found", 1);
+	LogMessageInternal(
+		"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+		970,
+		"ahm_FindAvatar(): avatar not found",
+		1
+	);
 	return 0;
 }
 
@@ -984,10 +1054,10 @@ int ahm_fio_SaveAvatars(void* file)
 		return 0;
 	}
 	for (i = 0; i < count; i++) {
-		if (!vfs_fwrite(g_alchemy_random_table + 4 + i * 0xf4, 4, 1, file)) {
+		if (!vfs_fwrite(ahm_AvatarTable + 4 + i * 0xf4, 4, 1, file)) {
 			return 0;
 		}
-		if (!vfs_fwrite(g_alchemy_random_table + 4 + i * 0xf4 + 0xf2, 1, 1, file)) {
+		if (!vfs_fwrite(ahm_AvatarTable + 4 + i * 0xf4 + 0xf2, 1, 1, file)) {
 			return 0;
 		}
 	}
@@ -1010,31 +1080,46 @@ int ahm_fio_LoadAvatars(void* file)
 	}
 	if (!ls_ReadVfsDataChecked(&count, 4, 1, file)) {
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_LoadAvatars(): Can't load count", 1);
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+			1016,
+			"ahm_fio_LoadAvatars(): Can't load count",
+			1
+		);
 		return 0;
 	}
 	if (count != 32) {
 		sprintf(buf, "Inconsisten Avatar count: <Expected: %i> <Found: %i>", 32, count);
 		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, buf, 1);
+		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1022, buf, 1);
 	}
 	for (k = 0; k < 32; k++) {
-		g_alchemy_random_table[4 + k * 0xf4 + 0xf2] = 0xff;
+		ahm_AvatarTable[4 + k * 0xf4 + 0xf2] = 0xff;
 	}
 	for (i = 0; i < count; i++) {
 		if (!ls_ReadVfsDataChecked(&key, 4, 1, file)) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_LoadAvatars(): Can't load key", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+				1030,
+				"ahm_fio_LoadAvatars(): Can't load key",
+				1
+			);
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&state, 1, 1, file)) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, "ahm_fio_LoadAvatars(): Can't load state", 1);
+			LogMessageInternal(
+				"D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c",
+				1035,
+				"ahm_fio_LoadAvatars(): Can't load state",
+				1
+			);
 			return 0;
 		}
 		for (k = 0; k < 32; k++) {
-			if (*(int*) (g_alchemy_random_table + 4 + k * 0xf4) == key) {
-				g_alchemy_random_table[4 + k * 0xf4 + 0xf2] = state;
+			if (*(int*) (ahm_AvatarTable + 4 + k * 0xf4) == key) {
+				ahm_AvatarTable[4 + k * 0xf4 + 0xf2] = state;
 				break;
 			}
 		}
@@ -1046,21 +1131,23 @@ int ahm_fio_LoadAvatars(void* file)
 			fourcc[4] = 0;
 			sprintf(buf, "Avatar >%s< not found in savegame, initializing to >unused<", fourcc);
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, buf, 1);
+			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1052, buf, 1);
 		}
 	}
 	for (k = 0; k < 32; k++) {
-		if (g_alchemy_random_table[4 + k * 0xf4 + 0xf2] == 0xff) {
-			sprintf(buf, "Avatar >%s< not found in savegame, initializing to >unused<",
-			    (char*) (g_alchemy_random_table + 4 + k * 0xf4 + 4));
+		if (ahm_AvatarTable[4 + k * 0xf4 + 0xf2] == 0xff) {
+			sprintf(
+				buf,
+				"Avatar >%s< not found in savegame, initializing to >unused<",
+				(char*) (ahm_AvatarTable + 4 + k * 0xf4 + 4)
+			);
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", __LINE__, buf, 1);
-			g_alchemy_random_table[4 + k * 0xf4 + 0xf2] = 0;
+			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 1060, buf, 1);
+			ahm_AvatarTable[4 + k * 0xf4 + 0xf2] = 0;
 		}
 	}
 	return 1;
 }
-
 
 /* ADDRESS: SERVERDE 0x1000b930 */
 int* ahm_LookupEntityInTable(int entity_id)
@@ -1068,9 +1155,11 @@ int* ahm_LookupEntityInTable(int entity_id)
 	int i;
 	int* table_cursor;
 
-	for (i = 0, table_cursor = (int*) g_alchemy_entity_table; (int) table_cursor < (int) (g_alchemy_entity_table + 0x5c * 10); table_cursor += 0x17, i++) {
+	for (i = 0, table_cursor = (int*) ahm_CombatActionRecords;
+		 (int) table_cursor < (int) (ahm_CombatActionRecords + 0x5c * 10);
+		 table_cursor += 0x17, i++) {
 		if (*table_cursor == entity_id) {
-			return (int*) (g_alchemy_entity_table + i * 0x5c);
+			return (int*) (ahm_CombatActionRecords + i * 0x5c);
 		}
 	}
 	return (int*) 0;
@@ -1157,7 +1246,7 @@ int ahm_CanAffordUpgrade(char* entity, int level, int percent, int count, int* n
 	*need_rank = level + 2;
 	*need_money = (int) ((percent + percent + 500.0f) * (level * 0.25f + 1.0f) * count * 32.0f);
 	if (*(int*) (entity + 0x194) >= *need_rank &&
-	    gm_SumStoreCount(*(int*) (entity + 0x178), g_current_season) >= *need_money) {
+		gm_SumStoreCount(*(int*) (entity + 0x178), g_current_season) >= *need_money) {
 		return 1;
 	}
 	return 0;
@@ -1327,7 +1416,6 @@ int ahm_CompareBestWorkers(char* a, int na, char* b, int nb)
 /* Queries what building type an alchemy entity belongs to.
  * Returns the building type category for alchemy purposes. */
 
-
 int* ahm_QueryEntityBuildingType(int arg1)
 {
 	unsigned short* query;
@@ -1337,17 +1425,16 @@ int* ahm_QueryEntityBuildingType(int arg1)
 	while (query != 0) {
 		entry = ahm_LookupEntityInTable(*(unsigned short*) query);
 		if (entry != 0) {
-			if ((*(int*) ((char*) entry + 0x58) == 1 ||
-			     *(int*) ((char*) entry + 0x58) == 2) &&
-			    *(int*) ((char*) query + 0x20) <= 0)
+			if ((*(int*) ((char*) entry + 0x58) == 1 || *(int*) ((char*) entry + 0x58) == 2) &&
+				*(int*) ((char*) query + 0x20) <= 0) {
 				entry = ahm_LookupEntityInTable(0);
+			}
 			return entry;
 		}
 		query = gm_NextEntityQueryMatch();
 	}
 	return ahm_LookupEntityInTable(0);
 }
-
 
 #if defined(REBREW_SERVER)
 /* RELOC 752/752.  The switch-byte/index register pair (dl/ecx in the target,
@@ -1446,11 +1533,12 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x39;
 	case 0x16:
 	case 0x17:
-		/* Both attribute commands have a 21-byte header. The native code compares the opcode here. */
-		if (*cmd_payload == 0x16) {
+		/* Both commands have a 21-byte header. Keep the native opcode comparison. */
+		if (*cmd_payload == 0x16) { /* NOLINT(bugprone-branch-clone) */
 			cursor = cmd_payload + 0x15;
 			total_size = 0x15;
-		} else {
+		}
+		else {
 			cursor = cmd_payload + 0x15;
 			total_size = 0x15;
 		}

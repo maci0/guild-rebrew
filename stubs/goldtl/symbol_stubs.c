@@ -4360,10 +4360,6 @@ int __stdcall D3DXMatrixOrthoOffCenterRHDispatch(int a, int b, int c, int d, int
 	return 0;
 }
 
-void __stdcall AIL_shutdown(void)
-{
-}
-
 void* __stdcall D3DXMatrixInverseDispatch(void* a, float* b, void* c)
 {
 	return (void*) 0;
