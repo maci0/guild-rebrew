@@ -1,49 +1,53 @@
 #include "Develop/Units/d3/d3_object.h"
 #if defined(REBREW_GOLD)
 /* SIZE 0x80 */
-typedef struct Tex {
+typedef struct D3_TEXTURE_REFERENCE_RECORD {
 	char name[0x40];
-	int refs;
+	int reference_count;
 	int pad44[3];
-	int id;
-	char pad[0x2c];
-} Tex;
-#define TEX_FLAG_OFF 0x70
-#define TEX_BYTE_OFF 0x71
+	int animation_group_id;
+	char pad54[0x1c];
+	unsigned char animation_frame_count;
+	unsigned char animation_frame_index;
+	char pad72[0xe];
+} D3_TEXTURE_REFERENCE_RECORD;
 #else
 /* SIZE 0x70 */
-typedef struct Tex {
+typedef struct D3_TEXTURE_REFERENCE_RECORD {
 	char name[0x40];
-	int refs;
+	int reference_count;
 	int pad44;
-	int id;
-	char pad[0x24];
-} Tex;
-#define TEX_FLAG_OFF 0x5c
-#define TEX_BYTE_OFF 0x5d
+	int animation_group_id;
+	char pad4c[0x10];
+	unsigned char animation_frame_count;
+	unsigned char animation_frame_index;
+	char pad5e[0x12];
+} D3_TEXTURE_REFERENCE_RECORD;
 #endif
 
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDDE 0x004512c0 */
-void d3_AddRefTexture(Tex* t, char all)
+void d3_AddRefTexture(D3_TEXTURE_REFERENCE_RECORD* texture, char include_animation_frames)
 {
-	unsigned int i;
-	Tex* list;
+	unsigned int texture_index;
+	D3_TEXTURE_REFERENCE_RECORD* texture_bank;
 
-	if (t == 0) {
+	if (texture == 0) {
 		return;
 	}
-	if (all != 0 && *(int*) ((char*) t + TEX_FLAG_OFF) > 0 && ((char*) t)[TEX_BYTE_OFF] == 0 && t->id != -1) {
-		list = ((Tex*)d3_TextureBank);
-		for (i = 0; i < d3_TextureBankCount; i++) {
-			if (list[i].refs > 0 && list[i].id == t->id) {
-				list[i].refs++;
+	if (include_animation_frames != 0 && *(int*) &texture->animation_frame_count > 0 &&
+		texture->animation_frame_index == 0 && texture->animation_group_id != -1) {
+		texture_bank = ((D3_TEXTURE_REFERENCE_RECORD*) d3_TextureBank);
+		for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++) {
+			if (texture_bank[texture_index].reference_count > 0 &&
+				texture_bank[texture_index].animation_group_id == texture->animation_group_id) {
+				texture_bank[texture_index].reference_count++;
 			}
 		}
 		return;
 	}
-	t->refs++;
+	texture->reference_count++;
 }
 
 #if defined(REBREW_GOLD)

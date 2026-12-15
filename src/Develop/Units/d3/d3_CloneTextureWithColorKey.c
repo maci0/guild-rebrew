@@ -1,5 +1,5 @@
 typedef struct Bits8 {
-	unsigned char b0 : 1;
+	unsigned char color_key_enabled : 1;
 	unsigned char b1 : 1;
 	unsigned char b2 : 1;
 	unsigned char b3 : 1;
@@ -10,21 +10,29 @@ typedef struct Bits8 {
 } Bits8;
 /* SIZE 0x1 */
 
-typedef struct Key4 {
-	unsigned char id;
-	unsigned char b;
-	Bits8 f;
+typedef struct D3_TEXTURE_COLOR_STYLE {
+	unsigned char alpha;
+	unsigned char color_byte;
+	Bits8 flags;
 	unsigned char d;
-} Key4;
+} D3_TEXTURE_COLOR_STYLE;
 /* SIZE 0x4 */
 
-void d3_CloneTexture(unsigned char* a, Key4 k, char c);
+typedef struct {
+	unsigned char prefix[0x58];
+	D3_TEXTURE_COLOR_STYLE style;
+} D3_TEXTURE_COLOR_VIEW;
+
+void d3_CloneTexture(unsigned char* source, D3_TEXTURE_COLOR_STYLE style, char clone_animation_frames);
 
 /* ADDRESS: GOLDTL 0x0045d3b0 */
 /* ADDRESS: GOLDDE 0x00452360 */
-void d3_CloneTextureWithColorKey(unsigned char* a, Key4 k, char c)
+void d3_CloneTextureWithColorKey(unsigned char* source, D3_TEXTURE_COLOR_STYLE style, char clone_animation_frames)
 {
-	if (a[0x58] >= 0xff && !((Bits8*) (a + 0x5a))->b0 && (k.id != 0xff || k.f.b0)) {
-		d3_CloneTexture(a, k, c);
+	D3_TEXTURE_COLOR_VIEW* texture = (D3_TEXTURE_COLOR_VIEW*) source;
+
+	if (texture->style.alpha >= 0xff && !texture->style.flags.color_key_enabled &&
+		(style.alpha != 0xff || style.flags.color_key_enabled)) {
+		d3_CloneTexture(source, style, clone_animation_frames);
 	}
 }
