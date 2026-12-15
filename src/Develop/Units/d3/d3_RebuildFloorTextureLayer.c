@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/vfs/vfs.h"
@@ -145,11 +146,11 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			}
 		}
 		*(unsigned char*) (raw + 0x1c6d) = floorSpec->water_record_count.u8;
-		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158;
+		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * (int) sizeof(D3_FLOOR_MATERIAL);
 		dst = (char*) m_alloc(count, (char*) 0x5fbc2c);
 		floor_patch[0x678] = (int) dst;
 		name = (char*) floorSpec->water_records;
-		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * 0x158;
+		count = (unsigned int) *(unsigned char*) (raw + 0x1c6d) * (int) sizeof(D3_FLOOR_MATERIAL);
 		memcpy(dst, name, count);
 	}
 	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
@@ -424,7 +425,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	if (cursor[-1] >= 0) {
 		do {
 			temp = *(unsigned char*) (cursor + 2);
-			material = *(char**) (floor + 0x19e0) + temp * 0x158;
+			material = *(char**) (floor + 0x19e0) + temp * (int) sizeof(D3_FLOOR_MATERIAL);
 			row = cursor[-1];
 			x = cursor[0];
 			rowOffset = (row & mask) * n;
@@ -437,8 +438,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 			base[1] = (float) x * *(float*) 0xfc0d54 + base[1];
 			base[2] = (float) x * *(float*) 0xfc0d58 + base[2];
 
-			temp = *(unsigned char*) (material + 8);
-			level = direction * *(float*) (material + 0x14) + (float) temp;
+			temp = ((D3_FLOOR_MATERIAL*) material)->brightness_base;
+			level = direction * ((D3_FLOOR_MATERIAL*) material)->brightness_scale + (float) temp;
 
 			if (x <= cursor[1]) {
 
@@ -449,15 +450,15 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 					point[0] = height * *(float*) 0xfbbd00;
 					point[1] = height * *(float*) 0xfbbd04;
 					point[2] = height * *(float*) 0xfbbd08;
-					point[0] += *(float*) (material + 0x38 + ((x & 3) + (row & 3) * 4) * 0x10);
-					point[1] += *(float*) (material + 0x3c + ((x & 3) + (row & 3) * 4) * 0x10);
-					point[2] += *(float*) (material + 0x40 + ((x & 3) + (row & 3) * 4) * 0x10);
+					point[0] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][0];
+					point[1] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][1];
+					point[2] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][2];
 
 					*(float*) (vertex) = base[0] + point[0];
 					*(float*) (vertex + 4) = base[1] + point[1];
 					*(float*) (vertex + 8) = base[2] + point[2];
 
-					alphaValue = level + *(float*) (material + 0x44 + ((x & 3) + (row & 3) * 4) * 0x10);
+					alphaValue = level + ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][3];
 
 					if (alphaValue < 0.0f) {
 						alphaValue = 0.0f;
@@ -605,8 +606,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 	for (i = 0; i < faces; ++i) {
 		if ((unsigned char) face[0x24] & 0x80) {
-			material = *(char**) (floor + 0x19e0) + (unsigned char) face[0x25] * 0x158;
-			texture = *(char**) (material + 4);
+			material = *(char**) (floor + 0x19e0) + (unsigned char) face[0x25] * (int) sizeof(D3_FLOOR_MATERIAL);
+			texture = (char*) ((D3_FLOOR_MATERIAL*) material)->active_texture;
 			(*(int**) 0xfc2dc8)[1] = (int) face;
 
 			if (texture) {

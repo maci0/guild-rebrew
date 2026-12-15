@@ -1,5 +1,6 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 void d3_ReleaseSceneResourceRef(void*);
 
@@ -71,7 +72,9 @@ void d3_DestroyFloor(char* scene)
 	}
 	if (SLOT(scene, 0x19e0) != 0) {
 		for (i = 0; i < *(volatile unsigned char*) (scene + 0x1c6d); i++) {
-			d3_ReleaseSceneResourceRef(*(void**) ((char*) SLOT(scene, 0x19e0) + i * 0x158));
+			d3_ReleaseSceneResourceRef(
+				((D3_FLOOR_MATERIAL*) ((char*) SLOT(scene, 0x19e0) + i * sizeof(D3_FLOOR_MATERIAL)))->base_texture
+			);
 		}
 		m_FreeTracked(SLOT(scene, 0x19e0));
 		SLOT(scene, 0x19e0) = 0;

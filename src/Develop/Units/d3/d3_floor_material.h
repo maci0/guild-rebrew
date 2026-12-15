@@ -5,10 +5,13 @@
 typedef struct D3_FLOOR_MATERIAL {
 	char* base_texture;
 	int active_texture;
-	unsigned char render_parameters[4];
+	unsigned char brightness_base;
+	unsigned char unknown_09;
+	unsigned char water_render_flags;
+	unsigned char unknown_0b;
 	float u_scroll_rate;
 	float v_scroll_rate;
-	float render_parameter_14;
+	float brightness_scale;
 	float wave_phase_rate[4];
 	float wave_amplitude[4];
 	float wave_output[16][4];

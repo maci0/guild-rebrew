@@ -140,24 +140,26 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 			vertex_position[0] = vertex_position[0] + span_end_field[-1] * *(float*) (floor + 0x60);
 			vertex_position[1] = vertex_position[1] + span_end_field[-1] * *(float*) (floor + 0x64);
 			vertex_position[2] = vertex_position[2] + span_end_field[-1] * *(float*) (floor + 0x68);
-			patch_record = *(char**) (floor + 0x7da0) + row * 0x158;
-			bd = *((unsigned char*) patch_record + 8);
-			h2 = d * *(float*) (patch_record + 0x14) + (float) bd;
-			if ((*((unsigned char*) patch_record + 0xa) & 1) != 0) {
+			patch_record = *(char**) (floor + 0x7da0) + row * sizeof(D3_FLOOR_MATERIAL);
+			bd = ((D3_FLOOR_MATERIAL*) patch_record)->brightness_base;
+			h2 = d * ((D3_FLOOR_MATERIAL*) patch_record)->brightness_scale + (float) bd;
+			if ((((D3_FLOOR_MATERIAL*) patch_record)->water_render_flags & 1) != 0) {
 				last_column = *span_end_field;
 				for (span_column = span_end_field[-1]; span_column <= last_column; span_column++) {
 					idx = (span_column & height_map_mask) + rowbase;
 					height_sample = *((unsigned char*) height_map + idx);
-					*(float*) o = vertex_position[0] +
-								  *(float*) (patch_record + 0x38 + ((span_column & 3) + patch_row_index * 4) * 0x10);
+					*(float*) o =
+						vertex_position[0] +
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][0];
 					*(float*) (o + 4) =
 						height_sample * *(float*) (floor + 0x84) +
-						*(float*) (patch_record + 0x3c + ((span_column & 3) + patch_row_index * 4) * 0x10) +
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][1] +
 						vertex_position[1];
 					*(float*) (o + 8) =
 						vertex_position[2] +
-						*(float*) (patch_record + 0x40 + ((span_column & 3) + patch_row_index * 4) * 0x10);
-					f = h2 + *(float*) (patch_record + 0x44 + ((span_column & 3) + patch_row_index * 4) * 0x10);
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][2];
+					f = h2 +
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][3];
 					if (f < 0.0f) {
 						f = 0.0f;
 					}
@@ -177,16 +179,18 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 				for (span_column = span_end_field[-1]; span_column <= last_column; span_column++) {
 					idx = (span_column & height_map_mask) + rowbase;
 					height_sample = *((unsigned char*) height_map + idx);
-					*(float*) o = vertex_position[0] +
-								  *(float*) (patch_record + 0x38 + ((span_column & 3) + patch_row_index * 4) * 0x10);
+					*(float*) o =
+						vertex_position[0] +
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][0];
 					*(float*) (o + 4) =
 						height_sample * *(float*) (floor + 0x84) +
-						*(float*) (patch_record + 0x3c + ((span_column & 3) + patch_row_index * 4) * 0x10) +
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][1] +
 						vertex_position[1];
 					*(float*) (o + 8) =
 						vertex_position[2] +
-						*(float*) (patch_record + 0x40 + ((span_column & 3) + patch_row_index * 4) * 0x10);
-					f = h2 + *(float*) (patch_record + 0x44 + ((span_column & 3) + patch_row_index * 4) * 0x10);
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][2];
+					f = h2 +
+						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][3];
 					if (f < 0.0f) {
 						f = 0.0f;
 					}
