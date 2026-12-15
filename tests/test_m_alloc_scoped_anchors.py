@@ -343,7 +343,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     assert "#pragma optimize" in dig
     wave = (M_ALLOC / "msx_ReleaseWaveDriver.c").read_text(encoding="latin-1")
     assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutClose(int);" in wave
-    assert "AIL_waveOutClose(*waveDriver);" in wave
+    assert "AIL_waveOutClose(((MSX_DIG_DRIVER*) wave_driver)->driver_handle);" in wave
     assert "0x6623a8" not in wave
     init_sb = (M_ALLOC / "sb_Init.c").read_text(encoding="latin-1")
     assert "#include <stdlib.h>" in init_sb

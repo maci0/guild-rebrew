@@ -10,7 +10,7 @@ typedef struct MSX_DIG_DRIVER {
 	int avg_bytes_per_sec;
 	short block_align;
 	short bits_per_sample;
-	int active_sample_count;
+	int active_handle_count;
 	int sample_handle_limit;
 } MSX_DIG_DRIVER;
 

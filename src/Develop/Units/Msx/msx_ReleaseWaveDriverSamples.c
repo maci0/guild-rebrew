@@ -1,33 +1,35 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/msx_dig_driver.h"
 
 /* ADDRESS: GOLDTL 0x0042a700 */
-int msx_ReleaseWaveDriverSamples(int obj)
+int msx_ReleaseWaveDriverSamples(int wave_driver_address)
 {
-	int i;
-	int k;
-	int v;
-	int r = 0;
+	int driver_index;
+	int sample_index;
+	int sample_handle_or_result;
+	int release_result = 0;
 
 	if (msx_Initialized != 0) {
-		i = msx_FindWaveDriverIndex(obj);
-		if (i >= 0) {
-			for (k = 0; k < *(int*) (obj + 0x18); k++) {
-				v = (*(int**) ((char*) msx_SampleHandles + i * 4))[k];
-				if (v != 0) {
-					v = msx_ReleaseSampleHandle(v);
-					if (v == -1) {
-						r |= v;
+		driver_index = msx_FindWaveDriverIndex(wave_driver_address);
+		if (driver_index >= 0) {
+			for (sample_index = 0; sample_index < ((MSX_DIG_DRIVER*) wave_driver_address)->sample_handle_limit;
+				 sample_index++) {
+				sample_handle_or_result = msx_SampleHandles[driver_index][sample_index];
+				if (sample_handle_or_result != 0) {
+					sample_handle_or_result = msx_ReleaseSampleHandle(sample_handle_or_result);
+					if (sample_handle_or_result == -1) {
+						release_result |= sample_handle_or_result;
 					}
 				}
 			}
 		}
 		else {
-			r = -1;
+			release_result = -1;
 		}
 	}
 	else {
-		r = -1;
+		release_result = -1;
 	}
-	return r;
+	return release_result;
 }

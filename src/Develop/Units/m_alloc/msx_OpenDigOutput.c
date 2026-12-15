@@ -90,7 +90,7 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 		}
 	}
 	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->sample_handle_limit = msx_SampleHandleLimit;
-	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->active_sample_count = 0;
+	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->active_handle_count = 0;
 	*out = (int) msx_WaveDrivers[index];
 	return 0;
 }
