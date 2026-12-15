@@ -36,11 +36,11 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 int gm_RandomMod(int n);
 
 typedef struct UseObjectQuery {
-	char* e;
-	int a;
-	int b;
-	int c;
-	int d;
+	char* special_object_slot;
+	int callback_arg0;
+	int callback_arg1;
+	int effect_direction;
+	int callback_done;
 } UseObjectQuery;
 
 extern float g_1009638;
@@ -75,17 +75,17 @@ int ai_RunUseObjectAps(char* ctx, int* arg)
 	}
 	rec = (char*) gm_LookupSpecialObject(((OBJECT_INSTANCE*) e)->type.u16);
 	if (rec) {
-		q.e = e;
-		q.a = -1;
-		q.b = -1;
-		q.c = 0;
-		q.d = 0;
+		q.special_object_slot = e;
+		q.callback_arg0 = -1;
+		q.callback_arg1 = -1;
+		q.effect_direction = 0;
+		q.callback_done = 0;
 		if (gm_UseSpecialObject(ctx, &q) == 1) {
-			if (q.c == 1) {
+			if (q.effect_direction == 1) {
 				g_1009658 = g_1009638 * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
 				return 0x1d;
 			}
-			if (q.c == -1) {
+			if (q.effect_direction == -1) {
 				t = g_1009638 * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
 				g_1009658 = -(t * AI_USE_OBJECT_NEGATIVE_SCALE);
 			}
@@ -110,9 +110,9 @@ int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 	Counts cnt;
 	int idx;
 	int result;
-	int who;
+	int selection_kind;
 
-	who = kind != 0 ? kind : 0x1e;
+	selection_kind = kind != 0 ? kind : 0x1e;
 	if (busy == 0) {
 		memset(slots, 0, sizeof slots);
 		slots[0].special_object_id = 0x168;
@@ -151,7 +151,7 @@ int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 				m2.type = 7;
 				m2.a = *(int*) (e + 4);
 				m2.b = 1;
-				result = ai_SelectBestMethod(who, *(unsigned short*) e, 2, &m1, &m2);
+				result = ai_SelectBestMethod(selection_kind, *(unsigned short*) e, 2, &m1, &m2);
 				if (result != 0) {
 					*out1 = m1;
 					*out2 = m2;

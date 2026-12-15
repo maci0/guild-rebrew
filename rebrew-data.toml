@@ -131220,167 +131220,182 @@ updated_at = "2026-12-15T04:24:49+00:00"
 ["GOLD.0x005eb290"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_9"
+name = "imp_htons_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 9; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 9; pinned WS2_32 import archive maps ordinal 9 to _htons@4; linker symbol __imp__htons@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__htons@4"
 
 ["GOLD.0x005eb294"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_8"
+name = "imp_htonl_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 8; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 8; pinned WS2_32 import archive maps ordinal 8 to _htonl@4; linker symbol __imp__htonl@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__htonl@4"
 
 ["GOLD.0x005eb298"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_2"
+name = "imp_bind_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 2; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 2; pinned WS2_32 import archive maps ordinal 2 to _bind@12; linker symbol __imp__bind@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__bind@12"
 
 ["GOLD.0x005eb29c"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_23"
+name = "imp_socket_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 23; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 23; pinned WS2_32 import archive maps ordinal 23 to _socket@12; linker symbol __imp__socket@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__socket@12"
 
 ["GOLD.0x005eb2a0"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_115"
+name = "imp_WSAStartup_8"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 115; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 115; pinned WS2_32 import archive maps ordinal 115 to _WSAStartup@8; linker symbol __imp__WSAStartup@8; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__WSAStartup@8"
 
 ["GOLD.0x005eb2a4"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_21"
+name = "imp_setsockopt_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 21; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 21; pinned WS2_32 import archive maps ordinal 21 to _setsockopt@20; linker symbol __imp__setsockopt@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__setsockopt@20"
 
 ["GOLD.0x005eb2ac"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_12"
+name = "imp_inet_ntoa_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 12; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 12; pinned WS2_32 import archive maps ordinal 12 to _inet_ntoa@4; linker symbol __imp__inet_ntoa@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__inet_ntoa@4"
 
 ["GOLD.0x005eb2b4"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_10"
+name = "imp_ioctlsocket_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 10; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 10; pinned WS2_32 import archive maps ordinal 10 to _ioctlsocket@12; linker symbol __imp__ioctlsocket@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__ioctlsocket@12"
 
 ["GOLD.0x005eb2bc"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_17"
+name = "imp_recvfrom_24"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 17; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 17; pinned WS2_32 import archive maps ordinal 17 to _recvfrom@24; linker symbol __imp__recvfrom@24; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__recvfrom@24"
 
 ["GOLD.0x005eb2c0"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_52"
+name = "imp_gethostbyname_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 52; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 52; pinned WS2_32 import archive maps ordinal 52 to _gethostbyname@4; linker symbol __imp__gethostbyname@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__gethostbyname@4"
 
 ["GOLD.0x005eb2cc"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_18"
+name = "imp_select_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 18; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 18; pinned WS2_32 import archive maps ordinal 18 to _select@20; linker symbol __imp__select@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__select@20"
 
 ["GOLD.0x005eb2d0"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_7"
+name = "imp_getsockopt_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 7; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 7; pinned WS2_32 import archive maps ordinal 7 to _getsockopt@20; linker symbol __imp__getsockopt@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__getsockopt@20"
 
 ["GOLD.0x005eb2d4"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_11"
+name = "imp_inet_addr_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 11; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 11; pinned WS2_32 import archive maps ordinal 11 to _inet_addr@4; linker symbol __imp__inet_addr@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__inet_addr@4"
 
 ["GOLD.0x005eb2dc"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_4"
+name = "imp_connect_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 4; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 4; pinned WS2_32 import archive maps ordinal 4 to _connect@12; linker symbol __imp__connect@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__connect@12"
 
 ["GOLD.0x005eb2e0"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_19"
+name = "imp_send_16"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 19; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 19; pinned WS2_32 import archive maps ordinal 19 to _send@16; linker symbol __imp__send@16; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:24:49+00:00"
+updated_at = "2026-12-15T04:37:03+00:00"
+link_symbol = "__imp__send@16"
 
 ["GOLD.0x005eb368"]
 storage_kind = "import"
@@ -133486,178 +133501,194 @@ updated_at = "2026-12-15T04:25:01+00:00"
 ["GOLDTL.0x00662334"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_23"
+name = "imp_socket_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 23; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 23; pinned WS2_32 import archive maps ordinal 23 to _socket@12; linker symbol __imp__socket@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__socket@12"
 
 ["GOLDTL.0x00662338"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_2"
+name = "imp_bind_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 2; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 2; pinned WS2_32 import archive maps ordinal 2 to _bind@12; linker symbol __imp__bind@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__bind@12"
 
 ["GOLDTL.0x0066233c"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_9"
+name = "imp_htons_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 9; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 9; pinned WS2_32 import archive maps ordinal 9 to _htons@4; linker symbol __imp__htons@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__htons@4"
 
 ["GOLDTL.0x00662340"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_8"
+name = "imp_htonl_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 8; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 8; pinned WS2_32 import archive maps ordinal 8 to _htonl@4; linker symbol __imp__htonl@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__htonl@4"
 
 ["GOLDTL.0x00662344"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_21"
+name = "imp_setsockopt_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 21; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 21; pinned WS2_32 import archive maps ordinal 21 to _setsockopt@20; linker symbol __imp__setsockopt@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__setsockopt@20"
 
 ["GOLDTL.0x00662348"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_115"
+name = "imp_WSAStartup_8"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 115; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 115; pinned WS2_32 import archive maps ordinal 115 to _WSAStartup@8; linker symbol __imp__WSAStartup@8; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__WSAStartup@8"
 
 ["GOLDTL.0x00662354"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_12"
+name = "imp_inet_ntoa_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 12; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 12; pinned WS2_32 import archive maps ordinal 12 to _inet_ntoa@4; linker symbol __imp__inet_ntoa@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__inet_ntoa@4"
 
 ["GOLDTL.0x00662358"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_17"
+name = "imp_recvfrom_24"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 17; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 17; pinned WS2_32 import archive maps ordinal 17 to _recvfrom@24; linker symbol __imp__recvfrom@24; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__recvfrom@24"
 
 ["GOLDTL.0x0066235c"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_10"
+name = "imp_ioctlsocket_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 10; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 10; pinned WS2_32 import archive maps ordinal 10 to _ioctlsocket@12; linker symbol __imp__ioctlsocket@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__ioctlsocket@12"
 
 ["GOLDTL.0x00662368"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_52"
+name = "imp_gethostbyname_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 52; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 52; pinned WS2_32 import archive maps ordinal 52 to _gethostbyname@4; linker symbol __imp__gethostbyname@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__gethostbyname@4"
 
 ["GOLDTL.0x0066236c"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_57"
+name = "imp_gethostname_8"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 57; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 57; pinned WS2_32 import archive maps ordinal 57 to _gethostname@8; linker symbol __imp__gethostname@8; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__gethostname@8"
 
 ["GOLDTL.0x00662370"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_7"
+name = "imp_getsockopt_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 7; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 7; pinned WS2_32 import archive maps ordinal 7 to _getsockopt@20; linker symbol __imp__getsockopt@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__getsockopt@20"
 
 ["GOLDTL.0x00662378"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_18"
+name = "imp_select_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 18; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 18; pinned WS2_32 import archive maps ordinal 18 to _select@20; linker symbol __imp__select@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__select@20"
 
 ["GOLDTL.0x0066237c"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_4"
+name = "imp_connect_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 4; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 4; pinned WS2_32 import archive maps ordinal 4 to _connect@12; linker symbol __imp__connect@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__connect@12"
 
 ["GOLDTL.0x00662380"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_11"
+name = "imp_inet_addr_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 11; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 11; pinned WS2_32 import archive maps ordinal 11 to _inet_addr@4; linker symbol __imp__inet_addr@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__inet_addr@4"
 
 ["GOLDTL.0x00662388"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_19"
+name = "imp_send_16"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 19; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 19; pinned WS2_32 import archive maps ordinal 19 to _send@16; linker symbol __imp__send@16; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:01+00:00"
+updated_at = "2026-12-15T04:37:06+00:00"
+link_symbol = "__imp__send@16"
 
 ["GOLDTL.0x00662390"]
 storage_kind = "import"
@@ -135532,167 +135563,182 @@ updated_at = "2026-12-15T04:25:08+00:00"
 ["GOLDDE.0x006152cc"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_23"
+name = "imp_socket_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 23; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 23; pinned WS2_32 import archive maps ordinal 23 to _socket@12; linker symbol __imp__socket@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__socket@12"
 
 ["GOLDDE.0x006152d0"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_2"
+name = "imp_bind_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 2; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 2; pinned WS2_32 import archive maps ordinal 2 to _bind@12; linker symbol __imp__bind@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__bind@12"
 
 ["GOLDDE.0x006152d4"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_9"
+name = "imp_htons_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 9; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 9; pinned WS2_32 import archive maps ordinal 9 to _htons@4; linker symbol __imp__htons@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__htons@4"
 
 ["GOLDDE.0x006152d8"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_8"
+name = "imp_htonl_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 8; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 8; pinned WS2_32 import archive maps ordinal 8 to _htonl@4; linker symbol __imp__htonl@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__htonl@4"
 
 ["GOLDDE.0x006152dc"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_21"
+name = "imp_setsockopt_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 21; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 21; pinned WS2_32 import archive maps ordinal 21 to _setsockopt@20; linker symbol __imp__setsockopt@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__setsockopt@20"
 
 ["GOLDDE.0x006152e0"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_115"
+name = "imp_WSAStartup_8"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 115; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 115; pinned WS2_32 import archive maps ordinal 115 to _WSAStartup@8; linker symbol __imp__WSAStartup@8; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__WSAStartup@8"
 
 ["GOLDDE.0x006152ec"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_12"
+name = "imp_inet_ntoa_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 12; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 12; pinned WS2_32 import archive maps ordinal 12 to _inet_ntoa@4; linker symbol __imp__inet_ntoa@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__inet_ntoa@4"
 
 ["GOLDDE.0x006152f0"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_17"
+name = "imp_recvfrom_24"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 17; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 17; pinned WS2_32 import archive maps ordinal 17 to _recvfrom@24; linker symbol __imp__recvfrom@24; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__recvfrom@24"
 
 ["GOLDDE.0x006152f4"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_10"
+name = "imp_ioctlsocket_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 10; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 10; pinned WS2_32 import archive maps ordinal 10 to _ioctlsocket@12; linker symbol __imp__ioctlsocket@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__ioctlsocket@12"
 
 ["GOLDDE.0x00615300"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_52"
+name = "imp_gethostbyname_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 52; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 52; pinned WS2_32 import archive maps ordinal 52 to _gethostbyname@4; linker symbol __imp__gethostbyname@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__gethostbyname@4"
 
 ["GOLDDE.0x00615304"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_7"
+name = "imp_getsockopt_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 7; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 7; pinned WS2_32 import archive maps ordinal 7 to _getsockopt@20; linker symbol __imp__getsockopt@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__getsockopt@20"
 
 ["GOLDDE.0x0061530c"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_18"
+name = "imp_select_20"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 18; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 18; pinned WS2_32 import archive maps ordinal 18 to _select@20; linker symbol __imp__select@20; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__select@20"
 
 ["GOLDDE.0x00615310"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_4"
+name = "imp_connect_12"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 4; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 4; pinned WS2_32 import archive maps ordinal 4 to _connect@12; linker symbol __imp__connect@12; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__connect@12"
 
 ["GOLDDE.0x00615314"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_11"
+name = "imp_inet_addr_4"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 11; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 11; pinned WS2_32 import archive maps ordinal 11 to _inet_addr@4; linker symbol __imp__inet_addr@4; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__inet_addr@4"
 
 ["GOLDDE.0x0061531c"]
 storage_kind = "import"
 type = "void *"
-name = "imp_WS2_32_ordinal_19"
+name = "imp_send_16"
 size = 4
 section = ".rdata"
 kind = "GLOBAL"
-note = "WS2_32.dll ordinal 19; API name unresolved, retain ordinal identity; linker/loader owns this four-byte IAT pointer"
+note = "WS2_32.dll ordinal 19; pinned WS2_32 import archive maps ordinal 19 to _send@16; linker symbol __imp__send@16; DLL and ordinal retain the original import identity; linker/loader owns this four-byte IAT pointer"
 updated_by = "data"
-updated_at = "2026-12-15T04:25:08+00:00"
+updated_at = "2026-12-15T04:37:11+00:00"
+link_symbol = "__imp__send@16"
 
 ["GOLDDE.0x00615324"]
 storage_kind = "import"

@@ -1358,6 +1358,7 @@ seed_params = [
 # Inferred command view: cm_ExModifyHealth reads the payload written by cm_RequestModifyHealth.
 # The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
 [records.cm_modify_health_cmd]
+seed_locals = ["cm_RequestModifyHealth:buf"]
 struct_name = "CM_MODIFY_HEALTH_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
@@ -1371,6 +1372,7 @@ seed_params = ["cm_ExModifyHealth:0"]
 [records.cm_modify_health_cmd.field_records]
 
 [records.cm_modify_health_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "entity_id"
 "0x14" = "health_delta"
 

@@ -27,7 +27,7 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 {
 	int w;
 	int h;
-	int found;
+	int target_entity_id;
 	ENTITY_FAVOR_FILTER f;
 
 	w = gm_RandomMod(3);
@@ -43,19 +43,20 @@ int ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, char* req
 	if (he_StartHandlungSearch(2, 0, 0x90, 3, building->entity_id.s32)) {
 		return 0;
 	}
-	found = -1;
+	target_entity_id = -1;
 	f.filterLo = 0xa07c43b4;
 	f.filterHi = 1;
-	if (ai_FeudTargetEntity == 0 || (((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-										  ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &found),
-									 found == -1)) {
+	if (ai_FeudTargetEntity == 0 ||
+		(((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
+			  ai_FindEntityInFavorRange)(ai_FeudTargetEntity, 4, f, 0, 100.0f, &target_entity_id),
+		 target_entity_id == -1)) {
 		if (!((int (*)(char* p, int kind, ENTITY_FAVOR_FILTER f, int c, float r, int* out))
-				  ai_FindEntityInFavorRange)(actor, 6, f, 0, (float) gm_RandomMod(0x20) + 19.0f, &found)) {
+				  ai_FindEntityInFavorRange)(actor, 6, f, 0, (float) gm_RandomMod(0x20) + 19.0f, &target_entity_id)) {
 			return 0;
 		}
 	}
 	*(int*) (out + 8) = h;
 	*(int*) (out + 4) = w;
-	*(int*) (out + 0xc) = found;
+	*(int*) (out + 0xc) = target_entity_id;
 	return 1;
 }
