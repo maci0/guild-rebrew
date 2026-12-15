@@ -201,7 +201,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	n = *floor_patch;
 	value = n - 1;
 	floor_patch[2] = (n * n - 1) | value;
-	floor_patch[3] = value;
+	((D3_FLOOR_TL*) floor_patch)->gridWrapMask = value;
 	if (floorSpec->water_record_count.s32 > 0 && floorSpec->water_records) {
 		if (floorSpec->water_height_map_data && floorSpec->grid_size > 0) {
 			dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Water_height);

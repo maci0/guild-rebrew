@@ -132,8 +132,8 @@ void d3_SaveFloor(int stream, char* model)
 		vfs_WriteCString(stream, name);
 		name += 0x40;
 	} while (--count);
-	vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->f_a0.u32);
-	vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->f_c4.u32);
+	vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->horizontalCellSize.u32);
+	vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->heightUnitScale.u32);
 	vfs_WriteVec3(stream, (int*) (model + 0x90));
 }
 #else

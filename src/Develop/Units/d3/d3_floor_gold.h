@@ -15,7 +15,7 @@ typedef struct D3_FLOOR_GOLD {
 		unsigned int u32;
 	} floorCellSpan;
 	unsigned char pad_8[0x4]; /* +0x008 */
-	int f_c;                  /* +0x00c */
+	int gridWrapMask;         /* +0x00c */
 	union {                   /* +0x010 */
 		int s32;
 		unsigned char* up;
@@ -44,14 +44,14 @@ typedef struct D3_FLOOR_GOLD {
 	union {                             /* +0x0a0 */
 		float f32;
 		unsigned int u32;
-	} f_a0;
+	} horizontalCellSize;
 	unsigned char pad_a4[0x14]; /* +0x0a4 */
-	float f_b8;                 /* +0x0b8 */
+	float negativeCellStep;     /* +0x0b8 */
 	unsigned char pad_bc[0x8];  /* +0x0bc */
 	union {                     /* +0x0c4 */
 		float f32;
 		unsigned int u32;
-	} f_c4;
+	} heightUnitScale;
 	unsigned char pad_c8[0x8];    /* +0x0c8 */
 	float lightRed;               /* +0x0d0 */
 	float lightGreen;             /* +0x0d4 */

@@ -9,7 +9,7 @@ typedef struct D3_FLOOR_TL {
 	int heightGridSide;       /* +0x000 */
 	int floorCellSpan;        /* +0x004 */
 	unsigned char pad_8[0x4]; /* +0x008 */
-	int f_c;                  /* +0x00c */
+	int gridWrapMask;         /* +0x00c */
 	union {                   /* +0x010 */
 		int s32;
 		unsigned char* up;
