@@ -12,9 +12,8 @@ void io_AcquireKeyboard(int);
 void io_AcquireMouse(int);
 void d2_ReleaseOverlaySprite(unsigned char*);
 
-
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern void (__stdcall* imp_SetFocus)(int);
+extern void(__stdcall* imp_SetFocus)(int);
 extern int main_IntroMovieHandle;
 typedef void* HWND;
 extern HWND main_GameWindow;
@@ -24,27 +23,27 @@ extern float msx_MasterFadeTarget;
 /* ADDRESS: GOLDDE 0x0052b170 */
 void main_PlayOutroMovie(void)
 {
-	char buf[0x104];
-	unsigned char* h;
-	char* b;
-	int saved;
-	float vol;
+	char movie_path_buffer[0x104];
+	unsigned char* fade_overlay;
+	char* movie_path;
+	int saved_ambient_enabled;
+	float volume_setting;
 
-	if (*(int*) ((int) &main_IntroMovieHandle + 0x158) == 0) {
+	if (main_ShowIntroFlag == 0) {
 		main_InitComMovieState();
 	}
 	msx_FadeMasterVolumeIfTrackActive(0.0f, 0x3e8);
-	h = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) &str_BLACK, 0x5a, 1);
+	fade_overlay = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) &str_BLACK, 0x5a, 1);
 	for (;;) {
-		if ((*h & 4) && !(msx_MasterFadeTarget >= 0.0f)) {
+		if ((*fade_overlay & 4) && !(msx_MasterFadeTarget >= 0.0f)) {
 			break;
 		}
 		main_RunFrameLoop(0, main_LoopFlags);
 	}
-	b = buf;
-	saved = d3snd_AmbientEnabled;
+	movie_path = movie_path_buffer;
+	saved_ambient_enabled = d3snd_AmbientEnabled;
 	d3snd_AmbientEnabled = 0;
-	sprintf(b, "%soutro.mpg", (char*) &main_MoviePath);
+	sprintf(movie_path, "%soutro.mpg", (char*) &main_MoviePath);
 	*(int*) &io_InputSuspended = 1;
 	io_PollKeyboardInput();
 	*(int*) &io_InputSuspended = 0;
@@ -52,24 +51,25 @@ void main_PlayOutroMovie(void)
 	io_AcquireMouse(0);
 	main_PumpWindowMessages();
 	Sleep(0x1f4);
-	main_IntroMovieHandle = OpenMovieWindow(b, 0, (void*) main_Instance, 0, 0, 0, 0, 0x8a);
+	main_IntroMovieHandle = OpenMovieWindow(movie_path, 0, (void*) main_Instance, 0, 0, 0, 0, 0x8a);
 	Sleep(0xc8);
 	PlayVideo(main_IntroMovieHandle);
-	d2_ReleaseOverlaySprite(h);
+	d2_ReleaseOverlaySprite(fade_overlay);
 	main_PumpWindowMessages();
 	imp_SetFocus((int) main_GameWindow);
 	io_AcquireKeyboard(1);
 	io_AcquireMouse(1);
 	*(int*) &io_InputSuspended = 1;
 	io_PollKeyboardInput();
-	vol = *(unsigned char*) ((int) &main_GameWindow + 0x1d62);
+	volume_setting = *(unsigned char*) ((int) &main_GameWindow + 0x1d62);
 	*(int*) &io_InputSuspended = 0;
 	io_LastKeyScancode = 0;
-	msx_FadeMasterVolumeIfTrackActive(vol * (1.0f / 127.0f), 0x3e8);
-	if (*(int*) ((int) &main_IntroMovieHandle + 0x158) == 0) {
-		d3snd_AmbientEnabled = saved;
+	msx_FadeMasterVolumeIfTrackActive(volume_setting * (1.0f / 127.0f), 0x3e8);
+	if (main_ShowIntroFlag == 0) {
+		d3snd_AmbientEnabled = saved_ambient_enabled;
 		ShutdownVideo();
-	} else {
-		d3snd_AmbientEnabled = saved;
+	}
+	else {
+		d3snd_AmbientEnabled = saved_ambient_enabled;
 	}
 }
