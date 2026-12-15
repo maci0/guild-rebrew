@@ -164,7 +164,7 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 
 #if !defined(REBREW_SERVER)
 extern char str_stat_id_name_fmt[];
-extern char* g_14a6554;
+extern char* txt_TextEntries_view_at_4660;
 
 char* gm_LookupEntityRecordById(int);
 void srv_FormatStatFamily(char* x, char* out);
@@ -1886,7 +1886,7 @@ void srv_FormatStatFamily(char* x, char* out)
 		if (e != 0)
 			sprintf(buf, str_stat_id_name_fmt, *(int*) (e + 4), e + 0x30);
 		else
-			sprintf(buf, str_stat_id_name_fmt, -1, g_14a6554);
+			sprintf(buf, str_stat_id_name_fmt, -1, txt_TextEntries_view_at_4660);
 		strcat(out, buf);
 	}
 }

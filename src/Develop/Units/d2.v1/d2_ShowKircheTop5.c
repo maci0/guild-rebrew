@@ -21,7 +21,7 @@ typedef struct
 /* SIZE 0x21c */
 
 extern char* d2_CurrentWindow;
-extern char* g_14a6554;
+extern char* txt_TextEntries_view_at_4660;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ab048[];
@@ -93,7 +93,7 @@ void d2_ShowKircheTop5(void)
 					io_FormatTextBuffer(buf, 0x196d, a[i]);
 				}
 				else {
-					strcpy(buf, g_14a6554);
+					strcpy(buf, txt_TextEntries_view_at_4660);
 				}
 				d2_ShowWrappedText(buf, left, i * 0x4c + 0x34, *(int*) (d2_CurrentWindow + 0xc) - left + 0x14, 0x53);
 				io_FormatTextBuffer(buf, 0x196e, b[i]);
