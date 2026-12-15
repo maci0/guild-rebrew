@@ -1,6 +1,7 @@
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
-#include <string.h>
 
+#include <string.h>
 
 /* ADDRESS: GOLDDE 0x0044f3a0 */
 int d3sm_GetCellMaterial(int x, int y, int* img)
@@ -16,9 +17,10 @@ int d3sm_GetCellMaterial(int x, int y, int* img)
 	if (d3_CachedTerrainMap != img) {
 		for (k = 0; k < 8; k++) {
 			d3_TerrainLayerSurfaceTypes[k] = 1;
-			if (((char*) img)[0x7e24 + k * 0x40] != 0) {
+			if (((D3_FLOOR_TL*) img)->textureNames[k * 0x40] != 0) {
 				for (i = 0; i < 15; i++) {
-					if (strstr(_strupr((char*) img + 0x7e24 + k * 0x40), d3_TerrainSurfaceNames[i]) != 0) {
+					if (strstr(_strupr(((D3_FLOOR_TL*) img)->textureNames + k * 0x40), d3_TerrainSurfaceNames[i]) !=
+						0) {
 						d3_TerrainLayerSurfaceTypes[k] = i;
 						break;
 					}

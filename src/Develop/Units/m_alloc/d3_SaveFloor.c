@@ -126,7 +126,7 @@ void d3_SaveFloor(int stream, char* model)
 		count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
 		vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->f_14);
 	}
-	name = model + 0x1a64;
+	name = ((D3_FLOOR_GOLD*) model)->textureNames;
 	count = 8;
 	do {
 		vfs_WriteCString(stream, name);
@@ -210,7 +210,7 @@ void d3_SaveFloor(void* s, char* o)
 		);
 	}
 	for (i = 0; i < 8; i++) {
-		vfs_WriteCString(s, o + 0x7e24 + i * 0x40);
+		vfs_WriteCString(s, ((D3_FLOOR_TL*) o)->textureNames + i * 0x40);
 	}
 	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->cellXAxisX.s32);
 	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->cellZAxisY.s32);

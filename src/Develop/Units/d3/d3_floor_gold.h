@@ -61,10 +61,12 @@ typedef struct D3_FLOOR_GOLD {
 		char* p;
 		void* vp;
 	} waterRegions;
-	unsigned char pad_19e4[0x40];  /* +0x19e4 */
-	char f_1a24;                   /* +0x1a24 */
-	unsigned char pad_1a25[0x247]; /* +0x1a25 */
-	union {                        /* +0x1c6c */
+	unsigned char pad_19e4[0x40]; /* +0x19e4 */
+	char f_1a24;                  /* +0x1a24 */
+	unsigned char pad_1a25[0x3f]; /* +0x1a25 */
+	char textureNames[0x200];     /* +0x1a64 */
+	unsigned char pad_1c64[0x8];  /* +0x1c64 */
+	union {                       /* +0x1c6c */
 		char c;
 		unsigned char u8;
 	} waterTextureSlot;

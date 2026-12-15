@@ -87,7 +87,7 @@ void PrepareFloorWater(char* floor)
 	if (((D3_FLOOR_TL*) floor)->waterTextureSlot == 0xff) {
 		texture_slot_or_open_span = 0;
 		do {
-			strcpy(texture_name, floor + 0x7e24 + texture_slot_or_open_span * 0x40);
+			strcpy(texture_name, ((D3_FLOOR_TL*) floor)->textureNames + texture_slot_or_open_span * 0x40);
 			_strupr(texture_name);
 			if (strstr(texture_name, str_WASSER) != 0) {
 				((D3_FLOOR_TL*) floor)->waterTextureSlot = texture_slot_or_open_span;
@@ -835,7 +835,7 @@ void PrepareFloorWater(char* floor)
 	((D3_FLOOR_GOLD*) floor)->waterRegionCount = 0;
 	if (((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 == 0xff) {
 		for (column_index = 0; column_index < 8; column_index++) {
-			strcpy(texture_name, floor + 0x1a64 + column_index * 0x40);
+			strcpy(texture_name, ((D3_FLOOR_GOLD*) floor)->textureNames + column_index * 0x40);
 			_strupr(texture_name);
 			if (strstr(texture_name, str_WASSER) != 0) {
 				((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 = column_index;

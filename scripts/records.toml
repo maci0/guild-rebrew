@@ -1246,6 +1246,10 @@ seed_params = [
 "0x8034" = "waterTextureSlot"
 "0x8035" = "waterRegionCount"
 
+[records.d3_floor_tl.byte_span_names]
+"0x7e24" = "textureNames"
+
+
 [records.d3_floor_gold]
 access_views = true
 struct_name = "D3_FLOOR_GOLD"
@@ -1274,6 +1278,10 @@ seed_params = [
 "0x19e0" = "waterRegions"
 "0x1c6c" = "waterTextureSlot"
 "0x1c6d" = "waterRegionCount"
+
+[records.d3_floor_gold.byte_span_names]
+"0x1a64" = "textureNames"
+
 
 [records.d3_floor_chunk_gold]
 access_views = true
