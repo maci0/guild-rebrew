@@ -11883,8 +11883,8 @@ server.c.obj : error LNK2001: unresolved external symbol _txt_TextEntries_view_a
 server.c.obj : error LNK2001: unresolved external symbol _srv_EntityKindNames
 server.c.obj : error LNK2001: unresolved external symbol _amt_OfficeNames
 d2_LayoutOfficeCandidateList.c.obj : error LNK2001: unresolved external symbol _amt_OfficeNames
-server.c.obj : error LNK2001: unresolved external symbol _g_14a6554
-d2_ShowKircheTop5.c.obj : error LNK2001: unresolved external symbol _g_14a6554
+server.c.obj : error LNK2001: unresolved external symbol _txt_TextEntries_view_at_4660
+d2_ShowKircheTop5.c.obj : error LNK2001: unresolved external symbol _txt_TextEntries_view_at_4660
 server.c.obj : error LNK2001: unresolved external symbol _str_stat_id_name_fmt
 server.c.obj : error LNK2001: unresolved external symbol _g_office_slots
 aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
