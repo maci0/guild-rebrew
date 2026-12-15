@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
+#pragma intrinsic(memcpy, memset)
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"

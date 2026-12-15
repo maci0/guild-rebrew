@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 #include <string.h>
+#pragma intrinsic(memset)
 
 /* SIZE 0xe */
 
