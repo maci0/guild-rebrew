@@ -6,23 +6,24 @@ int msx_CloseStream(int);
 /* ADDRESS: GOLDTL 0x0042ad00 */
 int msx_CloseAllStreams(void)
 {
-	int r = 0;
-	int i;
-	int j;
+	int close_result = 0;
+	int driver_index;
+	int stream_index;
 
 	if (msx_Initialized != 0) {
-		for (i = 0; i < 0x10; i++) {
-			if (msx_WaveDrivers[i] != 0) {
-				for (j = 0; j < msx_WaveDrivers[i][6]; j++) {
-					if (msx_StreamHandles[i][j] != 0 && msx_CloseStream(msx_StreamHandles[i][j]) != 0) {
-						r = -1;
+		for (driver_index = 0; driver_index < 0x10; driver_index++) {
+			if (msx_WaveDrivers[driver_index] != 0) {
+				for (stream_index = 0; stream_index < msx_WaveDrivers[driver_index][6]; stream_index++) {
+					if (msx_StreamHandles[driver_index][stream_index] != 0 &&
+						msx_CloseStream(msx_StreamHandles[driver_index][stream_index]) != 0) {
+						close_result = -1;
 					}
 				}
 			}
 		}
 	}
 	else {
-		r = -1;
+		close_result = -1;
 	}
-	return r;
+	return close_result;
 }
