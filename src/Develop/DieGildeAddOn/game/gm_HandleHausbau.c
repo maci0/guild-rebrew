@@ -12,7 +12,7 @@ typedef struct {
 	unsigned char unknown00[0x243];
 	unsigned int period;
 	unsigned char unknown247[6];
-} Building5744c0;
+} CONSTRUCTION_PROTOTYPE_VIEW;
 #pragma pack(pop)
 extern char* gm_CityEntity;
 char d3_ComputeObjectBoundingSphere(int, int, void*, void*);
@@ -107,56 +107,57 @@ extern unsigned char* lpGebaeudeINST;
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
 /* ADDRESS: GOLDDE 0x0055a440 */
-void gm_HandleHausbau(char* a0)
+void gm_HandleHausbau(char* action_record)
 {
 	int buildAction;
-	int v8;
-	unsigned char v9;
-	int v11;
-	int v24;
-	int v31;
-	int v27;
-	unsigned char* v14;
-	unsigned char* v15;
-	float v21;
-	float v29;
-	int v13;
+	int state_or_stage_result;
+	unsigned char owner_kind_or_building_type;
+	int stage_count_or_loop_cursor;
+	int object_or_script_handle;
+	int expanded_sphere_radius;
+	int prototype_or_entity_id_cursor;
+	unsigned char* neighbor_building_or_anchor;
+	unsigned char* construction_building;
+	float nearest_distance_or_sphere_radius;
+	float candidate_distance;
+	int command_id_or_scene_selection;
 	int savedContext;
-	float v17[4];
-	int v36;
-	char v20[16];
-	char v16[0x54];
-	int v18[33];
-	char v19[128];
+	float position_delta_or_sphere_center[4];
+	int accumulated_work_minutes;
+	char world_position_or_game_time[16];
+	char lot_geometry[0x54];
+	int lot_scene_objects[33];
+	char object_name_or_message_payload[128];
 	char messageText[0x200];
 
-	buildAction = (int) a0;
+	buildAction = (int) action_record;
 	savedContext = d3_CurrentContextIndex;
-	v15 = 0;
+	construction_building = 0;
 	if (((HE_ACTION_RECORD*) buildAction)->pending_command_id != -1 &&
 		!cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->pending_command_id)) {
 		return;
 	}
 	((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
-	v8 = ((HE_ACTION_RECORD*) buildAction)->action_state + 2;
-	switch (v8) {
+	state_or_stage_result = ((HE_ACTION_RECORD*) buildAction)->action_state + 2;
+	switch (state_or_stage_result) {
 	case 2:
 		if (gm_CompareGameTime((void*) (buildAction + 0x52), (void*) &gm_GameTime) > 0 ||
 			!(((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2)) {
 			break;
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_ac.s32 != *(int*) ((int) gm_CityEntity + 4)) {
-			v8 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) buildAction)->f_ac.s32);
-			if (v8) {
+			state_or_stage_result = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) buildAction)->f_ac.s32);
+			if (state_or_stage_result) {
 				((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = cm_RequestMoveCredits(
 					-1,
 					((HE_ACTION_RECORD*) buildAction)->f_ac.s32,
-					(v8 & 0xffffff00) | gm_ActiveTownIndex,
+					(state_or_stage_result & 0xffffff00) | gm_ActiveTownIndex,
 					((HE_ACTION_RECORD*) buildAction)->f_b4.s32
 				);
-				v8 = gm_GetEntityTableEntry(v8);
-				if (v8) {
-					*(int*) (v8 + 0x54) = *(int*) (v8 + 0x54) + ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
+				state_or_stage_result = gm_GetEntityTableEntry(state_or_stage_result);
+				if (state_or_stage_result) {
+					*(int*) (state_or_stage_result + 0x54) =
+						*(int*) (state_or_stage_result + 0x54) + ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
 				}
 			}
 			else {
@@ -193,13 +194,13 @@ void gm_HandleHausbau(char* a0)
 		if (!(((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2)) {
 			break;
 		}
-		v13 = cm_RequestAllocRaum(
-			(v8 & 0xffffff00) | *(unsigned char*) (buildAction + 0xb0),
+		command_id_or_scene_selection = cm_RequestAllocRaum(
+			(state_or_stage_result & 0xffffff00) | *(unsigned char*) (buildAction + 0xb0),
 			((HE_ACTION_RECORD*) buildAction)->f_ac.s32,
 			0,
 			1
 		);
-		((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = v13;
+		((HE_ACTION_RECORD*) buildAction)->f_cc.s32 = command_id_or_scene_selection;
 		((HE_ACTION_RECORD*) buildAction)->pending_command_id =
 			cm_SendSetHE(((HE_ACTION_RECORD*) buildAction)->action_state + 1, (void*) buildAction);
 		return;
@@ -215,10 +216,10 @@ void gm_HandleHausbau(char* a0)
 		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_cc.s32) == 2) {
 			goto LfailB;
 		}
-		v15 = (unsigned char*) cm_GetCommandResult(((HE_ACTION_RECORD*) buildAction)->f_cc.s32);
-		if (v15) {
-			((HE_ACTION_RECORD*) buildAction)->f_b8 = ((BUILDING_RECORD*) v15)->entity_id.s32;
-			((HE_ACTION_RECORD*) buildAction)->f_10 = ((BUILDING_RECORD*) v15)->entity_id.s32;
+		construction_building = (unsigned char*) cm_GetCommandResult(((HE_ACTION_RECORD*) buildAction)->f_cc.s32);
+		if (construction_building) {
+			((HE_ACTION_RECORD*) buildAction)->f_b8 = ((BUILDING_RECORD*) construction_building)->entity_id.s32;
+			((HE_ACTION_RECORD*) buildAction)->f_10 = ((BUILDING_RECORD*) construction_building)->entity_id.s32;
 		}
 		else {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
@@ -230,34 +231,40 @@ void gm_HandleHausbau(char* a0)
 
 	case 6:
 		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
-		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
-		if (!v15) {
+		gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		if (!construction_building) {
 			((HE_ACTION_RECORD*) buildAction)->action_state = -1;
 			return;
 		}
-		v8 = he_CreateGebaeudeSceneModel(
+		state_or_stage_result = he_CreateGebaeudeSceneModel(
 			(void*) (buildAction + 0xe4),
 			(void*) (buildAction + 0xd4),
-			v15,
+			construction_building,
 			(void*) (buildAction + 0xf0),
 			(void*) buildAction
 		);
-		if (!v8) {
+		if (!state_or_stage_result) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
-		d3_BindEntitySceneObject(((BUILDING_RECORD*) v15)->scene_object.s32, v15, 2);
-		v8 = *v15;
-		v27 = (int) &((Building5744c0*) lpGebaeudePROT)[v8];
+		d3_BindEntitySceneObject(
+			((BUILDING_RECORD*) construction_building)->scene_object.s32,
+			construction_building,
+			2
+		);
+		state_or_stage_result = *construction_building;
+		prototype_or_entity_id_cursor = (int) &((CONSTRUCTION_PROTOTYPE_VIEW*) lpGebaeudePROT)[state_or_stage_result];
 		if (gm_AllEntitiesControllable) {
 			((HE_ACTION_RECORD*) buildAction)->f_c4.s32 = d3_CountBuildStageMeshes(buildAction);
 			((HE_ACTION_RECORD*) buildAction)->f_c0 = 10;
 		}
 		else {
-			v11 = d3_CountBuildStageMeshes(buildAction);
-			((HE_ACTION_RECORD*) buildAction)->f_c4.s32 = v11;
-			((HE_ACTION_RECORD*) buildAction)->f_c0 = ((Building5744c0*) v27)->period * 0x3fc / v11;
+			stage_count_or_loop_cursor = d3_CountBuildStageMeshes(buildAction);
+			((HE_ACTION_RECORD*) buildAction)->f_c4.s32 = stage_count_or_loop_cursor;
+			((HE_ACTION_RECORD*) buildAction)->f_c0 =
+				((CONSTRUCTION_PROTOTYPE_VIEW*) prototype_or_entity_id_cursor)->period * 0x3fc /
+				stage_count_or_loop_cursor;
 		}
 		((HE_ACTION_RECORD*) buildAction)->f_c8.s32 = 0;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 1, 0);
@@ -267,52 +274,78 @@ void gm_HandleHausbau(char* a0)
 	case 7:
 		((HE_ACTION_RECORD*) buildAction)->pending_command_id = -1;
 		d3_SelectSceneContext(0, 1);
-		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
-		if (!v15 || !lc_GetGebaeudeBauplatz(v16, (int) v15)) {
+		gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		if (!construction_building || !lc_GetGebaeudeBauplatz(lot_geometry, (int) construction_building)) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
-		v13 = 0;
-		v21 = 1e+35f;
-		v29 = 0.0f;
-		v11 = 0;
+		command_id_or_scene_selection = 0;
+		nearest_distance_or_sphere_radius = 1e+35f;
+		candidate_distance = 0.0f;
+		stage_count_or_loop_cursor = 0;
 		do {
-			v14 = lpGebaeudeINST + v11;
-			if (v14 != v15 && *v14 && (v24 = *(int*) (v14 + 0x61)) != 0) {
-				d3_TransformPoint((char*) v24, (char*) (v24 + 0x4c), v17);
-				v17[0] = v17[0] - *(float*) (v16 + 0x40);
-				v17[1] = v17[1] - *(float*) (v16 + 0x44);
-				v17[2] = v17[2] - *(float*) (v16 + 0x48);
-				v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
-				if (v29 < v21 &&
-					d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)) {
-					v13 = (int) lpGebaeudeINST + v11;
-					v21 = v29;
+			neighbor_building_or_anchor = lpGebaeudeINST + stage_count_or_loop_cursor;
+			if (neighbor_building_or_anchor != construction_building && *neighbor_building_or_anchor &&
+				(object_or_script_handle = *(int*) (neighbor_building_or_anchor + 0x61)) != 0) {
+				d3_TransformPoint(
+					(char*) object_or_script_handle,
+					(char*) (object_or_script_handle + 0x4c),
+					position_delta_or_sphere_center
+				);
+				position_delta_or_sphere_center[0] =
+					position_delta_or_sphere_center[0] - *(float*) (lot_geometry + 0x40);
+				position_delta_or_sphere_center[1] =
+					position_delta_or_sphere_center[1] - *(float*) (lot_geometry + 0x44);
+				position_delta_or_sphere_center[2] =
+					position_delta_or_sphere_center[2] - *(float*) (lot_geometry + 0x48);
+				candidate_distance = sqrt(
+					position_delta_or_sphere_center[2] * position_delta_or_sphere_center[2] +
+					position_delta_or_sphere_center[1] * position_delta_or_sphere_center[1] +
+					position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0]
+				);
+				if (candidate_distance < nearest_distance_or_sphere_radius &&
+					d3_FindSceneObject(
+						*(int*) (stage_count_or_loop_cursor + (int) lpGebaeudeINST + 0x61),
+						0x100,
+						0,
+						ADDR_68149C
+					)) {
+					command_id_or_scene_selection = (int) lpGebaeudeINST + stage_count_or_loop_cursor;
+					nearest_distance_or_sphere_radius = candidate_distance;
 				}
 			}
-			v11 += 0xa9;
-		} while (v11 < 0xa900);
-		if (!v13) {
+			stage_count_or_loop_cursor += 0xa9;
+		} while (stage_count_or_loop_cursor < 0xa900);
+		if (!command_id_or_scene_selection) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
-		for (v11 = 0; v11 < 33; v11++) {
-			v18[v11] = 0;
+		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 33; stage_count_or_loop_cursor++) {
+			lot_scene_objects[stage_count_or_loop_cursor] = 0;
 		}
-		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, HAUSBAU_VISITOR, v18);
+		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (lot_geometry + 0x50), 0x2c0, HAUSBAU_VISITOR, lot_scene_objects);
 		((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = 0;
-		for (v11 = 0; v11 < v18[32]; v11++) {
-			v8 = v18[v11];
-			v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
-			if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
-				v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
-				if (v24) {
-					evt_CallScriptFunction(v24, 4, v14, v8, HAUSBAU_CALLBACK, buildAction);
-					*(int*) (v24 + 0x104) = 0;
-					*(int*) (v24 + 0xc8c) = 1;
-					evt_RunGfxScript(v24);
+		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < lot_scene_objects[32];
+			 stage_count_or_loop_cursor++) {
+			state_or_stage_result = lot_scene_objects[stage_count_or_loop_cursor];
+			neighbor_building_or_anchor = (unsigned char*)
+				d3_FindSceneObject(*(int*) (command_id_or_scene_selection + 0x61), 0x100, 0, ADDR_68149C);
+			if (state_or_stage_result && *(int*) (state_or_stage_result + 0x218) != 1 && neighbor_building_or_anchor) {
+				object_or_script_handle = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
+				if (object_or_script_handle) {
+					evt_CallScriptFunction(
+						object_or_script_handle,
+						4,
+						neighbor_building_or_anchor,
+						state_or_stage_result,
+						HAUSBAU_CALLBACK,
+						buildAction
+					);
+					*(int*) (object_or_script_handle + 0x104) = 0;
+					*(int*) (object_or_script_handle + 0xc8c) = 1;
+					evt_RunGfxScript(object_or_script_handle);
 				}
 				((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] = ((HE_ACTION_RECORD*) buildAction)->f_d0.u8[0] + 1;
 			}
@@ -330,22 +363,23 @@ void gm_HandleHausbau(char* a0)
 			break;
 		}
 		d3_SelectSceneContext(0, 1);
-		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
-		if (!lc_GetGebaeudeBauplatz(v16, (int) v15)) {
+		gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		if (!lc_GetGebaeudeBauplatz(lot_geometry, (int) construction_building)) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
 			return;
 		}
-		v13 = *(int*) (v16 + 0x50);
-		for (v11 = 0; v11 < 33; v11++) {
-			v18[v11] = 0;
+		command_id_or_scene_selection = *(int*) (lot_geometry + 0x50);
+		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 33; stage_count_or_loop_cursor++) {
+			lot_scene_objects[stage_count_or_loop_cursor] = 0;
 		}
-		d3_VisitSceneObjects(d3_ActiveScene, v13, 0x2c0, HAUSBAU_VISITOR, v18);
-		for (v11 = 0; v11 < v18[32]; v11++) {
+		d3_VisitSceneObjects(d3_ActiveScene, command_id_or_scene_selection, 0x2c0, HAUSBAU_VISITOR, lot_scene_objects);
+		for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < lot_scene_objects[32];
+			 stage_count_or_loop_cursor++) {
 			if (d3_SceneCellTree) {
-				d3_RemoveSubTreeFromCellTree(v18[v11], d3_SceneCellTree);
+				d3_RemoveSubTreeFromCellTree(lot_scene_objects[stage_count_or_loop_cursor], d3_SceneCellTree);
 			}
-			d3_DestroyObject(v18[v11]);
+			d3_DestroyObject(lot_scene_objects[stage_count_or_loop_cursor]);
 		}
 		*(pos14_7f4c00*) (buildAction + 0x60) = gm_GameTime;
 		*(pos14_7f4c00*) (buildAction + 0x52) = gm_GameTime;
@@ -356,166 +390,208 @@ void gm_HandleHausbau(char* a0)
 		return;
 
 	case 9:
-		v8 = gm_CalcWorkMinutesBetween((void*) (buildAction + 0x60), (void*) &gm_GameTime);
-		v36 = v8;
-		v36 += ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
-		if (v36 < ((HE_ACTION_RECORD*) buildAction)->f_c0) {
+		state_or_stage_result = gm_CalcWorkMinutesBetween((void*) (buildAction + 0x60), (void*) &gm_GameTime);
+		accumulated_work_minutes = state_or_stage_result;
+		accumulated_work_minutes += ((HE_ACTION_RECORD*) buildAction)->f_b4.s32;
+		if (accumulated_work_minutes < ((HE_ACTION_RECORD*) buildAction)->f_c0) {
 			gm_AddTime((void*) (buildAction + 0x52), 0, 0x1e, 0);
 			return;
 		}
 		*(pos14_7f4c00*) (buildAction + 0x60) = *(pos14_7f4c00*) (buildAction + 0x52);
-		if (!v15) {
-			gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		if (!construction_building) {
+			gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc == -1 && ((HE_ACTION_RECORD*) buildAction)->f_c8.s32 >= 2) {
 			d3_SelectSceneContext(0, 1);
-			v13 = 0;
-			sprintf(v19, (char*) HAUSBAU_FORMAT, ((HE_ACTION_RECORD*) buildAction)->serial);
-			v8 = d3_FindSceneObject(v13, 0x1c0, 0, v19);
-			d3_TransformPoint((char*) v8, (char*) (v8 + 0x4c), (float*) v20);
-			v21 = 1e+35f;
-			v11 = 0;
+			command_id_or_scene_selection = 0;
+			sprintf(object_name_or_message_payload, (char*) HAUSBAU_FORMAT, ((HE_ACTION_RECORD*) buildAction)->serial);
+			state_or_stage_result =
+				d3_FindSceneObject(command_id_or_scene_selection, 0x1c0, 0, object_name_or_message_payload);
+			d3_TransformPoint(
+				(char*) state_or_stage_result,
+				(char*) (state_or_stage_result + 0x4c),
+				(float*) world_position_or_game_time
+			);
+			nearest_distance_or_sphere_radius = 1e+35f;
+			stage_count_or_loop_cursor = 0;
 			do {
-				v14 = lpGebaeudeINST + v11;
-				if (v14 != v15 && *v14 && (v24 = *(int*) (v14 + 0x61)) != 0) {
-					d3_TransformPoint((char*) v24, (char*) (v24 + 0x4c), v17);
-					v17[0] = v17[0] - *(float*) (v20 + 0);
-					v17[1] = v17[1] - *(float*) (v20 + 4);
-					v17[2] = v17[2] - *(float*) (v20 + 8);
-					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
-					if (v29 < v21 &&
-						(v24 =
-							 d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61), 0x100, 0, ADDR_68149C)) !=
-							0) {
-						v13 = v24;
-						v21 = v29;
+				neighbor_building_or_anchor = lpGebaeudeINST + stage_count_or_loop_cursor;
+				if (neighbor_building_or_anchor != construction_building && *neighbor_building_or_anchor &&
+					(object_or_script_handle = *(int*) (neighbor_building_or_anchor + 0x61)) != 0) {
+					d3_TransformPoint(
+						(char*) object_or_script_handle,
+						(char*) (object_or_script_handle + 0x4c),
+						position_delta_or_sphere_center
+					);
+					position_delta_or_sphere_center[0] =
+						position_delta_or_sphere_center[0] - *(float*) (world_position_or_game_time + 0);
+					position_delta_or_sphere_center[1] =
+						position_delta_or_sphere_center[1] - *(float*) (world_position_or_game_time + 4);
+					position_delta_or_sphere_center[2] =
+						position_delta_or_sphere_center[2] - *(float*) (world_position_or_game_time + 8);
+					candidate_distance = sqrt(
+						position_delta_or_sphere_center[2] * position_delta_or_sphere_center[2] +
+						position_delta_or_sphere_center[1] * position_delta_or_sphere_center[1] +
+						position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0]
+					);
+					if (candidate_distance < nearest_distance_or_sphere_radius &&
+						(object_or_script_handle = d3_FindSceneObject(
+							 *(int*) (stage_count_or_loop_cursor + (int) lpGebaeudeINST + 0x61),
+							 0x100,
+							 0,
+							 ADDR_68149C
+						 )) != 0) {
+						command_id_or_scene_selection = object_or_script_handle;
+						nearest_distance_or_sphere_radius = candidate_distance;
 					}
 				}
-				v11 += 0xa9;
-			} while (v11 < 0xa900);
-			if (v13 && v8 && (v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_B)) != 0) {
-				evt_CallScriptFunction(v24, 3, v8, v13, 2);
-				*(int*) (v24 + 0xc8c) = 1;
-				*(int*) (v24 + 0x104) = 0;
-				((HE_ACTION_RECORD*) buildAction)->f_bc = *(int*) (v24 + 0x100);
-				evt_RunGfxScript(v24);
+				stage_count_or_loop_cursor += 0xa9;
+			} while (stage_count_or_loop_cursor < 0xa900);
+			if (command_id_or_scene_selection && state_or_stage_result &&
+				(object_or_script_handle = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_B)) != 0) {
+				evt_CallScriptFunction(
+					object_or_script_handle,
+					3,
+					state_or_stage_result,
+					command_id_or_scene_selection,
+					2
+				);
+				*(int*) (object_or_script_handle + 0xc8c) = 1;
+				*(int*) (object_or_script_handle + 0x104) = 0;
+				((HE_ACTION_RECORD*) buildAction)->f_bc = *(int*) (object_or_script_handle + 0x100);
+				evt_RunGfxScript(object_or_script_handle);
 			}
 			d3_SelectSceneContext(savedContext, 1);
 		}
-		v11 = ((HE_ACTION_RECORD*) buildAction)->f_c0;
-		((HE_ACTION_RECORD*) buildAction)->f_c8.s32 = ((HE_ACTION_RECORD*) buildAction)->f_c8.s32 + v36 / v11;
-		((HE_ACTION_RECORD*) buildAction)->f_b4.s32 = v36 % v11;
-		gm_AddTime((void*) (buildAction + 0x52), 0, v11, 0);
+		stage_count_or_loop_cursor = ((HE_ACTION_RECORD*) buildAction)->f_c0;
+		((HE_ACTION_RECORD*) buildAction)->f_c8.s32 =
+			((HE_ACTION_RECORD*) buildAction)->f_c8.s32 + accumulated_work_minutes / stage_count_or_loop_cursor;
+		((HE_ACTION_RECORD*) buildAction)->f_b4.s32 = accumulated_work_minutes % stage_count_or_loop_cursor;
+		gm_AddTime((void*) (buildAction + 0x52), 0, stage_count_or_loop_cursor, 0);
 		if (d3_CurrentContextIndex == 0) {
 			if (((HE_ACTION_RECORD*) buildAction)->f_c8.s32 <= ((HE_ACTION_RECORD*) buildAction)->f_c4.s32) {
 				d3_UpdateBuildStageMeshes(buildAction);
 			}
 			if (((HE_ACTION_RECORD*) buildAction)->f_c8.s32 == 2 && (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2)) {
-				for (v11 = 0; v11 < 31; v11++) {
-					((int*) v19)[v11] = 0;
+				for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 31; stage_count_or_loop_cursor++) {
+					((int*) object_name_or_message_payload)[stage_count_or_loop_cursor] = 0;
 				}
-				cm_RequestSysMessage(0xc, v19);
+				cm_RequestSysMessage(0xc, object_name_or_message_payload);
 			}
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_c8.s32 > ((HE_ACTION_RECORD*) buildAction)->f_c4.s32) {
 			d3_SelectSceneContext(0, 1);
 			if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
-				v8 = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);
-				if (v8) {
-					evt_RequestScriptExit(v8);
+				state_or_stage_result = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);
+				if (state_or_stage_result) {
+					evt_RequestScriptExit(state_or_stage_result);
 				}
 				((HE_ACTION_RECORD*) buildAction)->f_bc = -1;
 			}
 			if (savedContext) {
-				d3_ObjectNoopStub(((BUILDING_RECORD*) v15)->scene_object.s32);
-				*(unsigned char*) (((BUILDING_RECORD*) v15)->scene_object.s32 + 0x217) |= 1;
+				d3_ObjectNoopStub(((BUILDING_RECORD*) construction_building)->scene_object.s32);
+				*(unsigned char*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x217) |= 1;
 			}
 			d3_UpdateBuildStageMeshes(buildAction);
-			if (((BUILDING_RECORD*) v15)->scene_object.s32) {
-				v8 = gm_GetSeason((int) &gm_GameTime);
-				if (v8 == 1) {
-					d3_CurrentSeason = (char) v8;
+			if (((BUILDING_RECORD*) construction_building)->scene_object.s32) {
+				state_or_stage_result = gm_GetSeason((int) &gm_GameTime);
+				if (state_or_stage_result == 1) { /* NOLINT(bugprone-branch-clone): keep native season branches. */
+					d3_CurrentSeason = (char) state_or_stage_result;
 				}
-				else if (v8 == 0) {
+				else if (state_or_stage_result == 0) {
 					d3_CurrentSeason = 0;
 				}
-				else if (v8 == 2) {
-					d3_CurrentSeason = (char) v8;
+				else if (state_or_stage_result == 2) {
+					d3_CurrentSeason = (char) state_or_stage_result;
 				}
-				else if (v8 == 3) {
-					d3_CurrentSeason = (char) v8;
+				else if (state_or_stage_result == 3) {
+					d3_CurrentSeason = (char) state_or_stage_result;
 				}
-				d3_ApplySeasonTextureSet(((BUILDING_RECORD*) v15)->scene_object.s32);
+				d3_ApplySeasonTextureSet(((BUILDING_RECORD*) construction_building)->scene_object.s32);
 			}
 			if (d3_SceneCellTree) {
-				d3_PopulateQuadtreeNode(((BUILDING_RECORD*) v15)->scene_object.s32, d3_SceneCellTree);
+				d3_PopulateQuadtreeNode(((BUILDING_RECORD*) construction_building)->scene_object.s32, d3_SceneCellTree);
 			}
-			v8 = ((BUILDING_RECORD*) v15)->scene_object.s32;
-			if (v8 && *(int*) (v8 + 0x218) == 1) {
-				d3_SetSubtreeVisible(v8, 1);
+			state_or_stage_result = ((BUILDING_RECORD*) construction_building)->scene_object.s32;
+			if (state_or_stage_result && *(int*) (state_or_stage_result + 0x218) == 1) {
+				d3_SetSubtreeVisible(state_or_stage_result, 1);
 			}
-			v9 = gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind;
-			if (v9 == 6 || v9 == 5 || v9 == 7) {
-				d3_CreateEntityFlagPennant(v15);
+			owner_kind_or_building_type =
+				gm_SlotTableKindView[((BUILDING_RECORD*) construction_building)->slot_index.u16].kind;
+			if (owner_kind_or_building_type == 6 || owner_kind_or_building_type == 5 ||
+				owner_kind_or_building_type == 7) {
+				d3_CreateEntityFlagPennant(construction_building);
 			}
 			d3_ReleaseUnusedSceneObjects();
-			if (*(int*) (((BUILDING_RECORD*) v15)->scene_object.s32 + 0x1ec)) {
+			if (*(int*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x1ec)) {
 				if (d3_ComputeObjectBoundingSphere(
-						((BUILDING_RECORD*) v15)->scene_object.s32,
+						((BUILDING_RECORD*) construction_building)->scene_object.s32,
 						(int) d3_ActiveCamera,
-						v17,
-						&v21
+						position_delta_or_sphere_center,
+						&nearest_distance_or_sphere_radius
 					)) {
-					v31 = (v21 * 1.8);
-					v8 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_C);
-					if (v8) {
+					expanded_sphere_radius = (nearest_distance_or_sphere_radius * 1.8);
+					state_or_stage_result = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_C);
+					if (state_or_stage_result) {
 						evt_CallScriptFunction(
-							v8,
+							state_or_stage_result,
 							6,
-							(int) v17[0],
-							(int) v17[1],
-							(int) v17[2],
-							(int) v21,
-							v31,
-							((BUILDING_RECORD*) v15)->scene_object.s32
+							(int) position_delta_or_sphere_center[0],
+							(int) position_delta_or_sphere_center[1],
+							(int) position_delta_or_sphere_center[2],
+							(int) nearest_distance_or_sphere_radius,
+							expanded_sphere_radius,
+							((BUILDING_RECORD*) construction_building)->scene_object.s32
 						);
-						*(int*) (v8 + 0x104) = 0;
+						*(int*) (state_or_stage_result + 0x104) = 0;
 					}
 				}
 			}
-			rd_ConnectBuildingToSupermap(((BUILDING_RECORD*) v15)->scene_object.s32, *v15);
+			rd_ConnectBuildingToSupermap(
+				((BUILDING_RECORD*) construction_building)->scene_object.s32,
+				*construction_building
+			);
 			if (((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) {
-				cm_RequestChangeBits(((BUILDING_RECORD*) v15)->entity_id.s32, 0x5a, 2, 0, 1);
-				if (*v15 >= 4 && *v15 <= 7) {
-					*(pos14_7f4c00*) v20 = gm_GameTime;
-					cm_BeginPacketFieldDelta(v15, ((BUILDING_RECORD*) v15)->entity_id.s32);
-					cm_AppendPacketFieldDelta(1, 0xe, 0x69, v20);
+				cm_RequestChangeBits(((BUILDING_RECORD*) construction_building)->entity_id.s32, 0x5a, 2, 0, 1);
+				if (*construction_building >= 4 && *construction_building <= 7) {
+					*(pos14_7f4c00*) world_position_or_game_time = gm_GameTime;
+					cm_BeginPacketFieldDelta(
+						construction_building,
+						((BUILDING_RECORD*) construction_building)->entity_id.s32
+					);
+					cm_AppendPacketFieldDelta(1, 0xe, 0x69, world_position_or_game_time);
 					cm_RequestChangeAttribute();
 				}
-				if (gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind == 6) {
-					if (*v15 >= 4 && *v15 <= 7) {
-						io_FormatTextBuffer(messageText, 0x1c2f, v15);
+				if (gm_SlotTableKindView[((BUILDING_RECORD*) construction_building)->slot_index.u16].kind == 6) {
+					if (*construction_building >= 4 && *construction_building <= 7) {
+						io_FormatTextBuffer(messageText, 0x1c2f, construction_building);
 						he_MessageBoxQuickjump(
-							((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
+							(
+								(ENTITY_RECORD*) gm_EntitySlotTable
+							)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
+								.entity_id,
 							((HE_ACTION_RECORD*) buildAction)->f_10,
 							messageText,
 							1,
 							0x5f6,
-							((BUILDING_RECORD*) v15)->entity_id.s32,
+							((BUILDING_RECORD*) construction_building)->entity_id.s32,
 							-1,
 							0,
 							(char*) HAUSBAU_MESSAGE
 						);
 					}
 					else {
-						io_FormatTextBuffer(messageText, 0x1c27, v15);
+						io_FormatTextBuffer(messageText, 0x1c27, construction_building);
 						he_MessageBoxQuickjump(
-							((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
+							(
+								(ENTITY_RECORD*) gm_EntitySlotTable
+							)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
+								.entity_id,
 							((HE_ACTION_RECORD*) buildAction)->f_10,
 							messageText,
 							0,
 							0x5f6,
-							((BUILDING_RECORD*) v15)->entity_id.s32,
+							((BUILDING_RECORD*) construction_building)->entity_id.s32,
 							-1,
 							0,
 							(char*) HAUSBAU_MESSAGE
@@ -523,51 +599,60 @@ void gm_HandleHausbau(char* a0)
 					}
 					sb_PlayVoice((int) d3snd_SystemSampleBank, HAUSBAU_VOICE, 1, 0x3f, 0x7f, 0, 0);
 				}
-				v9 = gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind;
-				if (v9 == 6 || v9 == 5) {
-					v27 = (int) &((ENTITY_RECORD*) gm_EntitySlotTable)->entity_id;
+				owner_kind_or_building_type =
+					gm_SlotTableKindView[((BUILDING_RECORD*) construction_building)->slot_index.u16].kind;
+				if (owner_kind_or_building_type == 6 || owner_kind_or_building_type == 5) {
+					prototype_or_entity_id_cursor = (int) &((ENTITY_RECORD*) gm_EntitySlotTable)->entity_id;
 					do {
-						if ((*(char*) (v27 - 2) == 6 || *(char*) (v27 - 2) == 7) &&
-							*(int*) v27 !=
-								((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]
+						if ((*(char*) (prototype_or_entity_id_cursor - 2) == 6 ||
+							 *(char*) (prototype_or_entity_id_cursor - 2) == 7) &&
+							*(int*) prototype_or_entity_id_cursor !=
+								((ENTITY_RECORD*)
+									 gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
 									.entity_id) {
 							io_FormatTextBuffer(
 								messageText,
 								0x1c30,
-								((BUILDING_RECORD*) v15)->slot_index.u16,
-								(void*) (*v15 * 0xe + 0x48e)
+								((BUILDING_RECORD*) construction_building)->slot_index.u16,
+								(void*) (*construction_building * 0xe + 0x48e)
 							);
 							he_MessageBoxQuickjump(
-								*(int*) v27,
+								*(int*) prototype_or_entity_id_cursor,
 								-1,
 								messageText,
 								0,
 								0x607,
-								((BUILDING_RECORD*) v15)->entity_id.s32,
+								((BUILDING_RECORD*) construction_building)->entity_id.s32,
 								-1,
 								0,
 								(char*) HAUSBAU_FINAL
 							);
 						}
-						v27 += sizeof(ENTITY_RECORD);
-					} while (v27 < (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[960].entity_id);
+						prototype_or_entity_id_cursor += sizeof(ENTITY_RECORD);
+					} while (prototype_or_entity_id_cursor <
+							 (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[960].entity_id);
 				}
-				for (v11 = 0; v11 < 31; v11++) {
-					((int*) v19)[v11] = 0;
+				for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 31; stage_count_or_loop_cursor++) {
+					((int*) object_name_or_message_payload)[stage_count_or_loop_cursor] = 0;
 				}
-				cm_RequestSysMessage(0xc, v19);
+				cm_RequestSysMessage(0xc, object_name_or_message_payload);
 			}
-			v9 = *v15;
-			if (v9 >= 4 && v9 <= 7) {
-				if (!((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].unk_170 ||
-					*(unsigned char*) ((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]
-							.unk_170 <= v9) {
-					((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].unk_170 = (int) v15;
+			owner_kind_or_building_type = *construction_building;
+			if (owner_kind_or_building_type >= 4 && owner_kind_or_building_type <= 7) {
+				if (!((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
+						 .unk_170 ||
+					*(unsigned char*) ((
+						ENTITY_RECORD*
+					) gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
+							.unk_170 <= owner_kind_or_building_type) {
+					((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]
+						.unk_170 = (char*) construction_building;
 				}
 			}
 			sim_PriorityUpdate(
-				(void*) ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]),
-				(int) v15
+				(void*) ((int) &((ENTITY_RECORD*)
+									 gm_EntitySlotTable)[((BUILDING_RECORD*) construction_building)->slot_index.u16]),
+				(int) construction_building
 			);
 			d3_SelectSceneContext(savedContext, 1);
 			*(int*) (buildAction + 0x7c) = 0;
@@ -578,23 +663,23 @@ void gm_HandleHausbau(char* a0)
 
 	case 0:
 	case 1:
-		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		gm_ResolveEntityById(&construction_building, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		d3_SelectSceneContext(0, 1);
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
-			v8 = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);
-			if (v8) {
-				evt_RequestScriptExit(v8);
+			state_or_stage_result = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);
+			if (state_or_stage_result) {
+				evt_RequestScriptExit(state_or_stage_result);
 			}
 			((HE_ACTION_RECORD*) buildAction)->f_bc = -1;
 		}
 		((HE_ACTION_RECORD*) buildAction)->f_c8.s32 = ((HE_ACTION_RECORD*) buildAction)->f_c4.s32 + 1;
 		d3_UpdateBuildStageMeshes(buildAction);
-		if ((((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) && v15) {
-			cm_RequestDestroyBuilding(((BUILDING_RECORD*) v15)->entity_id.s32);
-			for (v11 = 0; v11 < 31; v11++) {
-				((int*) v19)[v11] = 0;
+		if ((((HE_ACTION_RECORD*) buildAction)->flags.u8 & 2) && construction_building) {
+			cm_RequestDestroyBuilding(((BUILDING_RECORD*) construction_building)->entity_id.s32);
+			for (stage_count_or_loop_cursor = 0; stage_count_or_loop_cursor < 31; stage_count_or_loop_cursor++) {
+				((int*) object_name_or_message_payload)[stage_count_or_loop_cursor] = 0;
 			}
-			cm_RequestSysMessage(0xc, v19);
+			cm_RequestSysMessage(0xc, object_name_or_message_payload);
 		}
 		d3_SelectSceneContext(savedContext, 1);
 		he_FreeAction(buildAction);

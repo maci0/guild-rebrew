@@ -1,10 +1,11 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <string.h>
 extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 void d2_ReleaseSurface(int);
 void d2_LockSurface(int);
 void d2_UnlockSurface(int);
@@ -39,294 +40,310 @@ extern int tp_d2_GroundplanSurface;
 /* ADDRESS: GOLDDE 0x00510750 */
 void d2_LoadBuildingGroundplan(void)
 {
-#define GROUNDPLAN_VA_7746C4 ((int) &d2_VisitedBuilding)
-#define GROUNDPLAN_VA_7746C8 ((int) &d2_InteriorBuilding)
-#define GROUNDPLAN_VA_7EA380 ((int) d2_GroundplanElements)
-#define GROUNDPLAN_VA_1015DA0 ((int) d2_ResourceBaseDir)
-#define GROUNDPLAN_VA_1040494 ((int) &d2_ViewportWidth)
+#define GROUNDPLAN_VISITED_BUILDING ((int) &d2_VisitedBuilding)
+#define GROUNDPLAN_INTERIOR_BUILDING ((int) &d2_InteriorBuilding)
+#define GROUNDPLAN_ELEMENT_IDS ((int) d2_GroundplanElements)
+#define GROUNDPLAN_RESOURCE_DIR ((int) d2_ResourceBaseDir)
+#define GROUNDPLAN_VIEWPORT_WIDTH ((int) &d2_ViewportWidth)
 #if defined(REBREW_GOLD)
-#define GROUNDPLAN_VA_6A24EC 0x62379c
-#define GROUNDPLAN_VA_6A2519 0x6237c9
-#define GROUNDPLAN_VA_774680 0x6f22c4
-#define GROUNDPLAN_VA_774684 0x6f22c8
+#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x62379c
+#define GROUNDPLAN_MARKER_COLORS_END 0x6237c9
+#define GROUNDPLAN_MASK_SURFACE 0x6f22c4
+#define GROUNDPLAN_DISPLAY_SURFACE 0x6f22c8
 #elif defined(REBREW_GOLDDE)
-#define GROUNDPLAN_VA_6A24EC 0x64ca24
-#define GROUNDPLAN_VA_6A2519 0x64ca51
-#define GROUNDPLAN_VA_774680 ((int) &d2_GroundplanMaskSurface)
-#define GROUNDPLAN_VA_774684 ((int) &tp_d2_GroundplanSurface)
+#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x64ca24
+#define GROUNDPLAN_MARKER_COLORS_END 0x64ca51
+#define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
+#define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 #else
-#define GROUNDPLAN_VA_6A24EC 0x6a24ec
-#define GROUNDPLAN_VA_6A2519 0x6a2519
-#define GROUNDPLAN_VA_774680 ((int) &d2_GroundplanMaskSurface)
-#define GROUNDPLAN_VA_774684 ((int) &tp_d2_GroundplanSurface)
+#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x6a24ec
+#define GROUNDPLAN_MARKER_COLORS_END 0x6a2519
+#define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
+#define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 #endif
-	char buf[256];
-	char key[4];
+	char bitmap_path[256];
+	char pixel_rgb[4];
 	char white[3];
-	char* prefix;
-	char* q;
-	char* p;
-	char* r;
-	unsigned char* v8;
-	unsigned char* v20;
-	int v3;
-	int v13;
-	int v14;
-	int j;
-	int v19;
-	int v21;
-	int v22;
-	int v12;
-	OBJECT_INSTANCE* v4;
-	short* v7;
-	int v5;
-	int v6;
-	char c;
-	int i;
+	char* resource_root;
+	char* category_or_path_or_palette_cursor;
+	char* prototype_name;
+	char* building_prototype;
+	unsigned char* building_record;
+	unsigned char* building_query_record;
+	int surface_or_category_or_y;
+	int ware_icon_id;
+	int pixel_coordinate;
+	int prototype_item_index;
+	int matching_item_index;
+	int groundplan_element_count;
+	int mask_surface;
+	OBJECT_INSTANCE* ware_instance;
+	short* prototype_item_cursor;
+	int prototype_item_id;
+	int created_element_id;
+	char item_category;
+	int pixel_or_color_index;
 
-	white[0] = white[1] = white[2] = c = -1;
-	prefix = (char*) GROUNDPLAN_VA_1015DA0;
-	v3 = 0;
-	c = 0;
+	white[0] = white[1] = white[2] = item_category = -1;
+	resource_root = (char*) GROUNDPLAN_RESOURCE_DIR;
+	surface_or_category_or_y = 0;
+	item_category = 0;
 
-	v22 = 0;
-	v19 = 0;
-	v21 = 0;
-	v13 = 0;
-	v8 = *(int*) GROUNDPLAN_VA_7746C4 ? (unsigned char*) *(int*) GROUNDPLAN_VA_7746C4
-									  : (unsigned char*) *(int*) GROUNDPLAN_VA_7746C8;
-	v20 = v8;
+	groundplan_element_count = 0;
+	matching_item_index = 0;
+	ware_icon_id = 0;
+	building_record = *(int*) GROUNDPLAN_VISITED_BUILDING ? (unsigned char*) *(int*) GROUNDPLAN_VISITED_BUILDING
+														  : (unsigned char*) *(int*) GROUNDPLAN_INTERIOR_BUILDING;
+	building_query_record = building_record;
 #if defined(REBREW_GOLD)
-	v3 = *(int*) GROUNDPLAN_VA_774680;
-	if (v3) {
-		d2_ReleaseSurface(v3);
-		*(int*) GROUNDPLAN_VA_774680 = 0;
+	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	if (surface_or_category_or_y) {
+		d2_ReleaseSurface(surface_or_category_or_y);
+		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
 	}
 #else
-	v3 = *(int*) GROUNDPLAN_VA_774680;
-	if (v3) {
-		d2_ReleaseSurface(v3);
-		*(int*) GROUNDPLAN_VA_774680 = 0;
+	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	if (surface_or_category_or_y) {
+		d2_ReleaseSurface(surface_or_category_or_y);
+		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
 	}
-	v3 = *(int*) GROUNDPLAN_VA_774684;
-	if (v3) {
-		d2_ReleaseSurface(v3);
-		*(int*) GROUNDPLAN_VA_774684 = 0;
+	surface_or_category_or_y = *(int*) GROUNDPLAN_DISPLAY_SURFACE;
+	if (surface_or_category_or_y) {
+		d2_ReleaseSurface(surface_or_category_or_y);
+		*(int*) GROUNDPLAN_DISPLAY_SURFACE = 0;
 	}
 #endif
-	r = (((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *v8]));
-	q = r;
-	p = q + 1;
-	sprintf(buf, "%sbmp\\groundplans\\riss_%s.bmp", prefix, p);
-	*(int*) GROUNDPLAN_VA_774680 = d2_LoadBmp24Surface(buf);
-	if (*(int*) GROUNDPLAN_VA_774680) {
+	building_prototype = (((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *building_record]));
+	category_or_path_or_palette_cursor = building_prototype;
+	prototype_name = category_or_path_or_palette_cursor + 1;
+	sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
+	*(int*) GROUNDPLAN_MASK_SURFACE = d2_LoadBmp24Surface(bitmap_path);
+	if (*(int*) GROUNDPLAN_MASK_SURFACE) {
 		goto have_image;
 	}
-	v3 = gm_GetBuildingTypeCategory(*v8);
-	if (v3 == 1) {
-		if (*q == 0x16) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_wirtshaus.bmp", prefix);
+	surface_or_category_or_y = gm_GetBuildingTypeCategory(*building_record);
+	if (surface_or_category_or_y == 1) {
+		if (*category_or_path_or_palette_cursor == 0x16) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_wirtshaus.bmp", resource_root);
 		}
-		else if (*q == 0x0e) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_parfuemerie.bmp", prefix);
+		else if (*category_or_path_or_palette_cursor == 0x0e) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_parfuemerie.bmp", resource_root);
 		}
-		else if (*q == 8) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_tinkturei.bmp", prefix);
+		else if (*category_or_path_or_palette_cursor == 8) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_tinkturei.bmp", resource_root);
 		}
 		else {
-			sprintf(buf, "%sbmp\\groundplans\\riss_%s.bmp", prefix, p);
-			*(int*) GROUNDPLAN_VA_774680 = d2_LoadBmp24Surface(buf);
-			if (*(int*) GROUNDPLAN_VA_774680) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
+			*(int*) GROUNDPLAN_MASK_SURFACE = d2_LoadBmp24Surface(bitmap_path);
+			if (*(int*) GROUNDPLAN_MASK_SURFACE) {
 				goto have_image;
 			}
-			sprintf(buf, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", prefix);
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", resource_root);
 		}
 		goto have_image;
 	}
-	else if (v3 == 3) {
-		if (*q == 0x0f) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_rathaus.bmp", prefix);
+	else if (surface_or_category_or_y == 3) {
+		if (*category_or_path_or_palette_cursor == 0x0f) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_rathaus.bmp", resource_root);
 		}
-		else if (*q == 0x01) {
-			sprintf(buf, "%sbmp\\groundplans\\Riss_Arbeiterunterkunft.bmp", prefix);
+		else if (*category_or_path_or_palette_cursor == 0x01) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\Riss_Arbeiterunterkunft.bmp", resource_root);
 		}
 		goto have_image;
 	}
-	else if (v3 == 5) {
-		sprintf(buf, "%sbmp\\groundplans\\riss_zunfthaus.bmp", prefix);
+	else if (surface_or_category_or_y == 5) {
+		sprintf(bitmap_path, "%sbmp\\groundplans\\riss_zunfthaus.bmp", resource_root);
 	}
 	else {
-		if (*q == 0x05) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_geldleihe.bmp", prefix);
+		if (*category_or_path_or_palette_cursor == 0x05) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_geldleihe.bmp", resource_root);
 		}
-		else if (*q == 0x09) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_lagerhaus.bmp", prefix);
+		else if (*category_or_path_or_palette_cursor == 0x09) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_lagerhaus.bmp", resource_root);
 		}
-		else if (*q == 0x07) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_kirche.bmp", prefix);
+		else if (*category_or_path_or_palette_cursor == 0x07) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_kirche.bmp", resource_root);
 		}
-		else if (*q == 0x13) {
-			sprintf(buf, "%sbmp\\groundplans\\riss_stadtwache.bmp", prefix);
+		else if (*category_or_path_or_palette_cursor == 0x13) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_stadtwache.bmp", resource_root);
 		}
 		else {
-			sprintf(buf, "%sbmp\\groundplans\\riss_%s.bmp", prefix, p);
-			v3 = d2_LoadBmp24Surface(buf);
-			*(int*) GROUNDPLAN_VA_774680 = v3;
-			if (v3) {
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
+			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+			*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+			if (surface_or_category_or_y) {
 				goto have_image;
 			}
-			sprintf(buf, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", prefix);
+			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", resource_root);
 		}
 	}
 have_image:
-	v3 = *(int*) GROUNDPLAN_VA_774680;
-	if (!v3) {
-		v3 = d2_LoadBmp24Surface(buf);
-		*(int*) GROUNDPLAN_VA_774680 = v3;
-		if (!v3) {
+	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	if (!surface_or_category_or_y) {
+		surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+		*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+		if (!surface_or_category_or_y) {
 			return;
 		}
 	}
 #if defined(REBREW_GOLD)
-	d2_LockSurface(v3);
-	d2_LockSurface(*(int*) GROUNDPLAN_VA_774684);
-	v3 = *(int*) GROUNDPLAN_VA_774680;
-	for (v14 = 0; v14 < *(int*) (v3 + 8); v14++) {
-		for (i = 0; i < *(int*) (v3 + 4); i++) {
-			d2_ReadSurfacePixel(i, v14, v3, key);
-			d2_WriteSurfacePixel(i, v14, key[0], key[1], key[2], *(int*) GROUNDPLAN_VA_774684);
-			v3 = *(int*) GROUNDPLAN_VA_774680;
+	d2_LockSurface(surface_or_category_or_y);
+	d2_LockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
+	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	for (pixel_coordinate = 0; pixel_coordinate < *(int*) (surface_or_category_or_y + 8); pixel_coordinate++) {
+		for (pixel_or_color_index = 0; pixel_or_color_index < *(int*) (surface_or_category_or_y + 4);
+			 pixel_or_color_index++) {
+			d2_ReadSurfacePixel(pixel_or_color_index, pixel_coordinate, surface_or_category_or_y, pixel_rgb);
+			d2_WriteSurfacePixel(
+				pixel_or_color_index,
+				pixel_coordinate,
+				pixel_rgb[0],
+				pixel_rgb[1],
+				pixel_rgb[2],
+				*(int*) GROUNDPLAN_DISPLAY_SURFACE
+			);
+			surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
 		}
 	}
-	d2_UnlockSurface(*(int*) GROUNDPLAN_VA_774684);
-	v3 = *(int*) GROUNDPLAN_VA_774680;
-	if (v3) {
-		d2_ReleaseSurface(v3);
-		*(int*) GROUNDPLAN_VA_774680 = 0;
+	d2_UnlockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
+	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	if (surface_or_category_or_y) {
+		d2_ReleaseSurface(surface_or_category_or_y);
+		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
 	}
 #else
-	d2_LockSurface(v3);
-	*(int*) GROUNDPLAN_VA_774684 = d2_LoadBmp24Surface(buf);
-	v3 = *(int*) GROUNDPLAN_VA_774680;
-	if (v3) {
-		d2_ReleaseSurface(v3);
-		*(int*) GROUNDPLAN_VA_774680 = 0;
+	d2_LockSurface(surface_or_category_or_y);
+	*(int*) GROUNDPLAN_DISPLAY_SURFACE = d2_LoadBmp24Surface(bitmap_path);
+	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	if (surface_or_category_or_y) {
+		d2_ReleaseSurface(surface_or_category_or_y);
+		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
 	}
 #endif
-	q = strrchr(buf, '.');
-	*q = 0;
-	strcat(buf, "_C.bmp");
-	*(int*) GROUNDPLAN_VA_774680 = d2_LoadBmp24Surface(buf);
-	v22 = 0;
-	d2_LockSurface(*(int*) GROUNDPLAN_VA_774680);
-	v12 = *(int*) GROUNDPLAN_VA_774680;
-	v3 = 0;
+	category_or_path_or_palette_cursor = strrchr(bitmap_path, '.');
+	*category_or_path_or_palette_cursor = 0;
+	strcat(bitmap_path, "_C.bmp");
+	*(int*) GROUNDPLAN_MASK_SURFACE = d2_LoadBmp24Surface(bitmap_path);
+	groundplan_element_count = 0;
+	d2_LockSurface(*(int*) GROUNDPLAN_MASK_SURFACE);
+	mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
+	surface_or_category_or_y = 0;
 #if !defined(REBREW_GOLD)
-	if (!v12) {
+	if (!mask_surface) {
 		return;
 	}
 #endif
-	if (v12) {
+	if (mask_surface) {
 		while (1) {
-			if (v3 >= *(int*) (v12 + 8)) {
+			if (surface_or_category_or_y >= *(int*) (mask_surface + 8)) {
 				break;
 			}
-			for (v14 = 0; v14 < *(int*) (v12 + 4); v14++) {
-				d2_ReadSurfacePixel(v14, v3, v12, key);
-				if (d2_CompareRgb(key, white)) {
+			for (pixel_coordinate = 0; pixel_coordinate < *(int*) (mask_surface + 4); pixel_coordinate++) {
+				d2_ReadSurfacePixel(pixel_coordinate, surface_or_category_or_y, mask_surface, pixel_rgb);
+				if (d2_CompareRgb(pixel_rgb, white)) {
 					goto next_pixel;
 				}
-				d2_ReadSurfacePixel(v14 + 1, v3, *(int*) GROUNDPLAN_VA_774680, key);
-				i = 0;
-				q = (char*) GROUNDPLAN_VA_6A24EC;
-				while ((int) q < (int) GROUNDPLAN_VA_6A2519) {
-					if (!d2_CompareRgb(key, q)) {
-						if (i >= 0xf) {
+				d2_ReadSurfacePixel(
+					pixel_coordinate + 1,
+					surface_or_category_or_y,
+					*(int*) GROUNDPLAN_MASK_SURFACE,
+					pixel_rgb
+				);
+				pixel_or_color_index = 0;
+				category_or_path_or_palette_cursor = (char*) GROUNDPLAN_MARKER_COLORS_BEGIN;
+				while ((int) category_or_path_or_palette_cursor < (int) GROUNDPLAN_MARKER_COLORS_END) {
+					if (!d2_CompareRgb(pixel_rgb, category_or_path_or_palette_cursor)) {
+						if (pixel_or_color_index >= 0xf) {
 							goto next_pixel;
 						}
-						v21 = 0;
-						if (*r == 2) {
-							v4 = gm_QueryEntities(*(unsigned int*) (v20 + 0x5d), 1, 4, 2);
-							while (v4) {
-								if (v4->type.s16 != 0xfd) {
-									if (v21 == i) {
+						matching_item_index = 0;
+						if (*building_prototype == 2) {
+							ware_instance = gm_QueryEntities(*(unsigned int*) (building_query_record + 0x5d), 1, 4, 2);
+							while (ware_instance) {
+								if (ware_instance->type.s16 != 0xfd) {
+									if (matching_item_index == pixel_or_color_index) {
 										goto found;
 									}
-									v21++;
+									matching_item_index++;
 								}
-								v4 = gm_NextEntityQueryMatch();
+								ware_instance = gm_NextEntityQueryMatch();
 							}
 							goto next_pixel;
 						}
-						j = 0;
-						v7 = (short*) (r + 0x23);
-						while (j < 0x40) {
-							if (*v7 != -1) {
-								v5 = *v7 & 0x7fff;
+						prototype_item_index = 0;
+						prototype_item_cursor = (short*) (building_prototype + 0x23);
+						while (prototype_item_index < 0x40) {
+							if (*prototype_item_cursor != -1) {
+								prototype_item_id = *prototype_item_cursor & 0x7fff;
 #if defined(REBREW_GOLD)
-								c = *(lpObjektePROT + v5 + v5 * 64);
+								item_category = *(lpObjektePROT + prototype_item_id + prototype_item_id * 64);
 #else
-								c = *(lpObjektePROT + v5 + v5 * 64);
+								item_category = *(lpObjektePROT + prototype_item_id + prototype_item_id * 64);
 #endif
-								if ((c == 2 || c == 6) && v5 != 0xfd) {
-									if (v21 == i) {
+								if ((item_category == 2 || item_category == 6) && prototype_item_id != 0xfd) {
+									if (matching_item_index == pixel_or_color_index) {
 										goto found2;
 									}
-									v21++;
+									matching_item_index++;
 								}
 							}
-							j++;
-							v7++;
+							prototype_item_index++;
+							prototype_item_cursor++;
 						}
 						goto next_pixel;
 					}
-					q += 3;
-					i++;
+					category_or_path_or_palette_cursor += 3;
+					pixel_or_color_index++;
 				}
 				goto next_pixel;
 			found2:
-				v4 = gm_QueryEntities(*(unsigned int*) (v20 + 0x5d), 1, 0, v5);
+				ware_instance =
+					gm_QueryEntities(*(unsigned int*) (building_query_record + 0x5d), 1, 0, prototype_item_id);
 			found:
-				if (v4 != 0) {
-					v13 = gm_GetWareIconId(v4);
-					if (v13 != -1) {
+				if (ware_instance != 0) {
+					ware_icon_id = gm_GetWareIconId(ware_instance);
+					if (ware_icon_id != -1) {
 #if defined(REBREW_GOLD)
-						v6 = d2_CreateElement((*(short*) GROUNDPLAN_VA_1040494 + v14 - 0x7e), (v3 + 0x4c), v13);
+						created_element_id = d2_CreateElement(
+							(*(short*) GROUNDPLAN_VIEWPORT_WIDTH + pixel_coordinate - 0x7e),
+							(surface_or_category_or_y + 0x4c),
+							ware_icon_id
+						);
 #else
-						v6 = d2_CreateElement(
-							(short) (*(int*) GROUNDPLAN_VA_1040494 + v14 - 0x7e),
-							(short) (v3 + 0x4c),
-							v13
+						created_element_id = d2_CreateElement(
+							(short) (*(int*) GROUNDPLAN_VIEWPORT_WIDTH + pixel_coordinate - 0x7e),
+							(short) (surface_or_category_or_y + 0x4c),
+							ware_icon_id
 						);
 #endif
-						*(int*) (v22 * 4 + GROUNDPLAN_VA_7EA380) = v6;
-						v22++;
+						*(int*) (groundplan_element_count * 4 + GROUNDPLAN_ELEMENT_IDS) = created_element_id;
+						groundplan_element_count++;
 					}
 				}
 			next_pixel:
-				v12 = *(int*) GROUNDPLAN_VA_774680;
+				mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
 			}
-			v3++;
+			surface_or_category_or_y++;
 		}
 	}
 #if defined(REBREW_GOLD)
-	if (*(int*) GROUNDPLAN_VA_774684) {
-		d2_UnlockSurface(*(int*) GROUNDPLAN_VA_774684);
+	if (*(int*) GROUNDPLAN_DISPLAY_SURFACE) {
+		d2_UnlockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
 	}
-	v3 = *(int*) GROUNDPLAN_VA_774680;
-	if (v3) {
-		d2_UnlockSurface(v3);
+	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
+	if (surface_or_category_or_y) {
+		d2_UnlockSurface(surface_or_category_or_y);
 	}
 #else
-	d2_UnlockSurface(v12);
+	d2_UnlockSurface(mask_surface);
 #endif
-#undef GROUNDPLAN_VA_6A24EC
-#undef GROUNDPLAN_VA_6A2519
-#undef GROUNDPLAN_VA_774680
-#undef GROUNDPLAN_VA_774684
-#undef GROUNDPLAN_VA_7746C4
-#undef GROUNDPLAN_VA_7746C8
-#undef GROUNDPLAN_VA_7EA380
-#undef GROUNDPLAN_VA_1015DA0
-#undef GROUNDPLAN_VA_1040494
+#undef GROUNDPLAN_MARKER_COLORS_BEGIN
+#undef GROUNDPLAN_MARKER_COLORS_END
+#undef GROUNDPLAN_MASK_SURFACE
+#undef GROUNDPLAN_DISPLAY_SURFACE
+#undef GROUNDPLAN_VISITED_BUILDING
+#undef GROUNDPLAN_INTERIOR_BUILDING
+#undef GROUNDPLAN_ELEMENT_IDS
+#undef GROUNDPLAN_RESOURCE_DIR
+#undef GROUNDPLAN_VIEWPORT_WIDTH
 }
