@@ -7579,7 +7579,7 @@
       "va": "0x1003467c"
     },
     {
-      "name": "g_const_0_001",
+      "name": "gm_InitialAttributeScale",
       "proof": "Declared x86 scalar or fixed C array extent",
       "size": 8,
       "va": "0x100256d0"

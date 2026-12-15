@@ -16,7 +16,7 @@ __declspec(selectany) const float g_const_neg_1_0 = -1.0f;
 
 __declspec(selectany) const float g_const_0_0 = 0.0f;
 
-__declspec(selectany) const double g_const_0_001 = 0.001;
+__declspec(selectany) const double gm_InitialAttributeScale = 0.001;
 
 __declspec(selectany) const float gm_CannonShotParameters[5][3] = {
 	{2000.0f, 3000.0f, 0.06f},

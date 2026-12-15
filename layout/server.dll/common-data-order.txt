@@ -41,7 +41,7 @@ _real@4@40008000000000000000
 _real@4@4003f000000000000000
 _real@4@4001e000000000000000
 g_const_0_0
-g_const_0_001
+gm_InitialAttributeScale
 gm_CannonShotParameters
 gm_InitialPietyMinimum
 cm_GameSpeedTickMs

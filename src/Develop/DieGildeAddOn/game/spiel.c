@@ -5729,13 +5729,13 @@ unsigned short gm_AllocSpieler(
 		for (i = 0xe; i != 0; i--) {
 			dst[0] = (float) (gm_RandomFloat01() * (double) (src[1] - src[0]) + src[0]);
 			dst[2] = (float) ((double) (gm_RandomMod(0xa) & 0xffff) + gm_InitialTraitThirdComponentBase);
-			dst[1] = (float) ((double) dst[0] * g_const_0_001);
+			dst[1] = (float) ((double) dst[0] * gm_InitialAttributeScale);
 			src += 2;
 			dst += 3;
 		}
 		*(float*) (slot + 0x124) =
 			(float) ((gm_RandomFloat01() + gm_InitialExtraTraitBias) * gm_InitialExtraTraitScale);
-		*(float*) (slot + 0x128) = (float) ((double) *(float*) (slot + 0x124) * g_const_0_001);
+		*(float*) (slot + 0x128) = (float) ((double) *(float*) (slot + 0x124) * gm_InitialAttributeScale);
 		/* symmetric sympathy-matrix init: both [j][id] and [id][j] */
 		for (j = 0; j < 0x300; j++) {
 			*(char*) (g_relationship_matrix_primary + *(unsigned short*) slot + j * 0x300) =
@@ -5882,7 +5882,8 @@ unsigned short gm_AllocSpieler(
 													 rnd01 * *(float*) (mother + 0x88 + i * 0xc));
 		*(float*) (slot + 0x90 + i * 0xc) =
 			(float) ((double) (gm_RandomMod(0xa) & 0xffff) + gm_InitialTraitThirdComponentBase);
-		*(float*) (slot + 0x8c + i * 0xc) = (float) ((double) *(float*) (slot + 0x88 + i * 0xc) * g_const_0_001);
+		*(float*) (slot + 0x8c + i * 0xc) =
+			(float) ((double) *(float*) (slot + 0x88 + i * 0xc) * gm_InitialAttributeScale);
 	}
 	/* The reference draws this pair at 0x10018e77, AFTER the 14-iteration
 	 * trait loop -- the no-parent twin at 0x1001931b already sits after
@@ -5890,7 +5891,7 @@ unsigned short gm_AllocSpieler(
 	 * Defined above the loop, [0x124] pins its schedule across it. */
 	scale = (gm_RandomFloat01() + gm_InitialExtraTraitBias) * gm_InitialExtraTraitScale;
 	*(float*) (slot + 0x124) = (float) scale;
-	*(float*) (slot + 0x128) = (float) (scale * g_const_0_001);
+	*(float*) (slot + 0x128) = (float) (scale * gm_InitialAttributeScale);
 	/* find the best trait index of each parent (quirky +1 indexing) */
 	best_mother = 0;
 	best_father = 0;

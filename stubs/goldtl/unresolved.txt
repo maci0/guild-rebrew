@@ -8145,8 +8145,8 @@ alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _gm_NextEnti
 command.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
 command.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
 cm_CreateGebaeude.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
-alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _g_const_0_001
-spiel.c.obj : error LNK2001: unresolved external symbol _g_const_0_001
+alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _gm_InitialAttributeScale
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialAttributeScale
 ai_EvaluateMeister.c.obj : error LNK2001: unresolved external symbol _ai_EvaluatedMeisterBudget
 ai_EvaluateMeister.c.obj : error LNK2001: unresolved external symbol _ai_EvaluatedMeisterOwner
 ai_EvaluateMeister.c.obj : error LNK2001: unresolved external symbol _ai_EvaluatedMeister

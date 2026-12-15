@@ -993,7 +993,7 @@ found:
 	table_cursor = (float*) ((unsigned int) ahm_AvatarTable + AVATAR_BASE + 0x30 + off);
 	n = 0xe;
 	do {
-		scaled = table_cursor[-1] * g_const_0_001;
+		scaled = table_cursor[-1] * gm_InitialAttributeScale;
 		*table_cursor = (float) scaled;
 		table_cursor += 3;
 	} while (--n);
