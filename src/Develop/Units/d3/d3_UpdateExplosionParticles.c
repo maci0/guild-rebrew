@@ -37,23 +37,24 @@ struct D3_EXPLOSION_TRACK {
 
 /* ADDRESS: GOLDTL 0x00417bf0 */
 /* ADDRESS: GOLDDE 0x004159f0 */
-int d3_UpdateExplosionParticles(struct D3_EXPLOSION_TRACK* tr, unsigned int t)
+int d3_UpdateExplosionParticles(struct D3_EXPLOSION_TRACK* track, unsigned int tick)
 {
-	struct D3_EXPLOSION_KEYFRAME* k;
-	float f;
-	int i;
+	struct D3_EXPLOSION_KEYFRAME* keyframes;
+	float progress;
+	int keyframe_index;
 
-	k = tr->keyframes;
-	f = (float) (t - k->startTime) / (float) tr->duration;
-	if (f >= 0.0 && f <= 1.0) {
-		f = 1.0f - ((float) cos((f + 1.0f) * 1.5707964f) + 1.0f);
-		for (i = 0; i < tr->keyframeCount; i++) {
-			k[i].position[0] = f * k[i].direction[0];
-			k[i].position[1] = (k[i].direction[1] + tr->verticalLift) * f;
-			k[i].position[2] = f * k[i].direction[2];
-			k[i].volumeScale = (f * 0.4f + 1.0f) * tr->baseVolume;
-			k[i].intensityLevel = ((1.0f - f) * 255.0f);
+	keyframes = track->keyframes;
+	progress = (float) (tick - keyframes->startTime) / (float) track->duration;
+	if (progress >= 0.0 && progress <= 1.0) {
+		progress = 1.0f - ((float) cos((progress + 1.0f) * 1.5707964f) + 1.0f);
+		for (keyframe_index = 0; keyframe_index < track->keyframeCount; keyframe_index++) {
+			keyframes[keyframe_index].position[0] = progress * keyframes[keyframe_index].direction[0];
+			keyframes[keyframe_index].position[1] =
+				(keyframes[keyframe_index].direction[1] + track->verticalLift) * progress;
+			keyframes[keyframe_index].position[2] = progress * keyframes[keyframe_index].direction[2];
+			keyframes[keyframe_index].volumeScale = (progress * 0.4f + 1.0f) * track->baseVolume;
+			keyframes[keyframe_index].intensityLevel = ((1.0f - progress) * 255.0f);
 		}
 	}
-	return t < tr->keyframes->startTime + tr->duration;
+	return tick < track->keyframes->startTime + track->duration;
 }
