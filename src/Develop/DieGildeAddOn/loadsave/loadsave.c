@@ -29,7 +29,7 @@ extern void gm_EntitySetField(void);
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 
 extern int gm_ActiveObjectCount;
-extern int g_entity_id_counter;
+extern int cut_ServerNextCutsceneId;
 extern int cm_NextCrimeId;
 
 int ls_FileVersion = 0x1005a;
@@ -2859,7 +2859,7 @@ int srv_RecvGame(void)
 	ls_ReadVfsDataChecked((void*) &g_saved_dynasty_field, 4, 1, file_handle);
 	ls_ReadVfsDataChecked((void*) &ls_SaveSessionState, 0x18, 1, file_handle);
 	if (ls_FileVersion >= 0x10030) {
-		ls_ReadVfsDataChecked((void*) &g_entity_id_counter, 4, 1, file_handle);
+		ls_ReadVfsDataChecked((void*) &cut_ServerNextCutsceneId, 4, 1, file_handle);
 	}
 	if (ls_FileVersion >= 0x1003d) {
 		ls_ReadVfsDataChecked((void*) &cm_NextCrimeId, 4, 1, file_handle);

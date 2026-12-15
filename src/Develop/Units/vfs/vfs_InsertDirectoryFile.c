@@ -39,7 +39,7 @@ typedef struct VFS_DIR {
 
 /* Native Gold directory-tree, pool and helper entry views. */
 #define g_vfs_root (*(VFS_DIR**) &vfs_RootDir)
-#define g_vfs_item_pool vfs_ItemPool
+#define vfs_ServerItemPool vfs_ItemPool
 extern const char str_dot_BIN5[];
 VFS_FILE* vfs_FindFile(const char*, VFS_DIR*, VFS_DIR**, char);
 char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
@@ -188,11 +188,11 @@ void vfs_InsertDirectoryFile(
 		}
 	}
 	if (dir->items == 0) {
-		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
+		it = (VFS_ITEM*) m_PoolAlloc(vfs_ServerItemPool, sizeof(VFS_ITEM), 0x80);
 		dir->items = it;
 	}
 	else {
-		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
+		it = (VFS_ITEM*) m_PoolAlloc(vfs_ServerItemPool, sizeof(VFS_ITEM), 0x80);
 		prev->next = it;
 	}
 	strncpy(it->name, name, 0xff);

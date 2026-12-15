@@ -9,7 +9,7 @@ extern char* gm_CityEntity;
 #endif
 extern const float g_const_0_0;
 extern int gm_NextObjectId;
-extern int g_entity_id_counter;
+extern int cut_ServerNextCutsceneId;
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
 #include "rebrew_globals.h"
@@ -6006,9 +6006,9 @@ int cm_ExAddStraftat(char* src, char* out)
 }
 #endif
 
-/* Assigns the next sequential entity ID to the command packet at
- * offset 0x10, records a timestamp at 0x14, then increments the
- * global ID counter. Used when creating new game entities. */
+/* Writes the next cutscene ID at packet offset 0x10
+ * and the timestamp at 0x14, then advances the
+ * server cutscene counter. */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000dfb0 */
@@ -6018,10 +6018,10 @@ int cm_ExAllocCutscene(int cmd, char* result)
 
 	(void) result;
 
-	*(int*) (cmd + 0x10) = g_entity_id_counter;
+	*(int*) (cmd + 0x10) = cut_ServerNextCutsceneId;
 	timestamp = timeGetTime();
 	*(DWORD*) (cmd + 0x14) = timestamp;
-	g_entity_id_counter = g_entity_id_counter + 1;
+	cut_ServerNextCutsceneId = cut_ServerNextCutsceneId + 1;
 	return 0;
 }
 #endif

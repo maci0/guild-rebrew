@@ -250,7 +250,7 @@ BuildingDefaults gm_DefaultBuildingItems[37] = {
 
 int gm_NextObjectId = 1;
 
-int g_entity_id_counter = 1;
+int cut_ServerNextCutsceneId = 1;
 
 /* Nothing reads these through their own address. */
 unsigned char g_spiel_byte_table[16] = {

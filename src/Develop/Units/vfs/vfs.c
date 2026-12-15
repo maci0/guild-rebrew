@@ -1,8 +1,8 @@
 #ifndef REBREW_SERVER
 #define g_vfs_root vfs_RootDir
-#define g_vfs_item_pool vfs_ItemPool
+#define vfs_ServerItemPool vfs_ItemPool
 #define g_vfs_case_sensitive vfs_CaseSensitive
-#define g_stream_pool vfs_StreamPool
+#define vfs_ServerStreamPool vfs_StreamPool
 #endif
 #include "vfs.h"
 #if defined(REBREW_SERVERDE)
@@ -54,7 +54,7 @@ extern int inflate(void* zstrm, int flush);
 int gzclose(int);
 #endif
 
-extern char g_stream_pool[];
+extern char vfs_ServerStreamPool[];
 #include <string.h>
 
 /* shortcut: unproven historical logs preserve SERVER layout; remove after source recovery. */
@@ -153,7 +153,7 @@ extern VFS_DIR* g_vfs_root;
 #else
 extern void* vfs_RootDir;
 #endif
-extern char g_vfs_item_pool[];
+extern char vfs_ServerItemPool[];
 
 VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse);
 char* vfs_GetDirPath(VFS_DIR* dir, VFS_DIR* stop, char* out);
@@ -520,11 +520,11 @@ void vfs_AddFile(
 		prev = it;
 	}
 	if (dir->items == 0) {
-		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
+		it = (VFS_ITEM*) m_PoolAlloc(vfs_ServerItemPool, sizeof(VFS_ITEM), 0x80);
 		dir->items = it;
 	}
 	else {
-		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
+		it = (VFS_ITEM*) m_PoolAlloc(vfs_ServerItemPool, sizeof(VFS_ITEM), 0x80);
 		prev->next = it;
 	}
 	strncpy(it->name, name, 0xff);
@@ -653,7 +653,7 @@ void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 			i++;
 			names += strlen(e->name) + 1;
 			next = e->next;
-			m_pool_free(g_vfs_item_pool, e);
+			m_pool_free(vfs_ServerItemPool, e);
 		}
 		dir->items = 0;
 		if (g_vfs_case_sensitive != 0) {
@@ -1376,7 +1376,7 @@ void vfs_FreeDirs(VFS_DIR* n)
 		next = n->next;
 		while (it != 0) {
 			nx = it->next;
-			m_pool_free(g_vfs_item_pool, it);
+			m_pool_free(vfs_ServerItemPool, it);
 			it = nx;
 		}
 		if (n->files != 0) {
@@ -1565,7 +1565,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				if (err != 0) {
 					goto close;
 				}
-				stream = (char*) m_PoolAlloc(g_stream_pool, 0x140, 0x10);
+				stream = (char*) m_PoolAlloc(vfs_ServerStreamPool, 0x140, 0x10);
 				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
 				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
 				*(char**) (stream + 0x100) = zip;
@@ -1601,7 +1601,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		if (h == 0) {
 			goto not_found;
 		}
-		stream = (char*) m_PoolAlloc(g_stream_pool, 0x140, 0x10);
+		stream = (char*) m_PoolAlloc(vfs_ServerStreamPool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
 		((vfs_mode_bits*) (stream + 0x13c))->b4 = 0;
 	opened:
@@ -1655,7 +1655,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1234, "vfs_Tfopen(): Can't open file for writing", 1);
 		goto done;
 	}
-	stream = (char*) m_PoolAlloc(g_stream_pool, 0x140, 0x10);
+	stream = (char*) m_PoolAlloc(vfs_ServerStreamPool, 0x140, 0x10);
 	*(void**) (stream + 0x100) = h;
 	strcpy(stream, path);
 	((vfs_mode_bits*) (stream + 0x13c))->read = 0;
@@ -1941,7 +1941,7 @@ int CloseVfsStream(void* stream)
 			}
 		}
 		vfs_OpenStreamCount--;
-		m_pool_free((int*) &g_stream_pool, stream);
+		m_pool_free((int*) &vfs_ServerStreamPool, stream);
 	}
 	return result;
 }
@@ -2010,7 +2010,7 @@ int CloseVfsStream(void* stream)
 			}
 		}
 		vfs_OpenStreamCount--;
-		m_pool_free((int*) g_stream_pool, stream);
+		m_pool_free((int*) vfs_ServerStreamPool, stream);
 	}
 	return result;
 }
@@ -2728,7 +2728,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			break;
 		}
 	}
-	stream = (char*) m_PoolAlloc((void*) &g_stream_pool, 0x140, 0x10);
+	stream = (char*) m_PoolAlloc((void*) &vfs_ServerStreamPool, 0x140, 0x10);
 	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
@@ -2805,7 +2805,7 @@ finalize:
 done:
 	return result;
 cleanup:
-	m_pool_free((void*) &g_stream_pool, stream);
+	m_pool_free((void*) &vfs_ServerStreamPool, stream);
 	result = 0;
 	goto done;
 }
@@ -3019,7 +3019,7 @@ int vfs_init(char* name, char flag)
 	sprintf(buf, "vfs_init: root -> \"%s\" relative to \"%s\"", name, cwd);
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1839, buf, 1);
-	*(int*) g_vfs_item_pool = 0;
+	*(int*) vfs_ServerItemPool = 0;
 	return g_vfs_root != 0;
 }
 #include "../m_alloc/m_pool.h"
@@ -3058,16 +3058,16 @@ void vfs_exit(char verbose)
 		sprintf(buf, "%i vfs_file(s) were left open!", vfs_OpenStreamCount);
 		ReportMessage(buf);
 	}
-	if (*(void**) g_stream_pool != 0) {
-		s = (char*) m_pool_first((struct M_POOL_BLOCK*) *(void**) g_stream_pool, it);
+	if (*(void**) vfs_ServerStreamPool != 0) {
+		s = (char*) m_pool_first((struct M_POOL_BLOCK*) *(void**) vfs_ServerStreamPool, it);
 		while (s != 0) {
 			CloseVfsStream(s);
 			s = (char*) m_pool_next(it);
 		}
 	}
 	vfs_OpenStreamCount = 0;
-	if (*(void**) g_vfs_item_pool != 0) {
-		m_pool_free_all((void*) g_vfs_item_pool);
+	if (*(void**) vfs_ServerItemPool != 0) {
+		m_pool_free_all((void*) vfs_ServerItemPool);
 	}
 	g_vfs_case_sensitive = 0;
 }

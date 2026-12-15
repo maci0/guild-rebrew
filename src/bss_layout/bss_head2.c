@@ -192,8 +192,8 @@ char g_gap_10034644[32] = {0};
 char g_gap_10034644[36] = {0};
 #endif
 void* g_vfs_root = 0;
-void* g_vfs_item_pool = 0;
-void* g_stream_pool = 0;
+void* vfs_ServerItemPool = 0;
+void* vfs_ServerStreamPool = 0;
 char g_vfs_case_sensitive = 0;
 char g_gap_10034675 = 0;
 char g_gap_10034676 = 0;

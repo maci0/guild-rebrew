@@ -438,7 +438,7 @@ extern double g_const_2;
 extern const float g_const_2f;
 extern double g_const_8;
 extern double g_const_900;
-extern int g_entity_id_counter;
+extern int cut_ServerNextCutsceneId;
 extern int gv_FieldEntryCapacity[4];
 extern int gv_FieldWorkerCapacity[4];
 extern int g_query_filter_max_id;
