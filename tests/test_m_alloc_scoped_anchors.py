@@ -95,7 +95,7 @@ EXPECTED = {
         ]
     },
     "hp_UpdateProdSetting.c": {
-        "ls_FreeListNodes": [
+        "ls_FreeProdNodes": [
             ("GOLD", "0x005a84e0"),
             ("GOLDTL", "0x005b1960"),
             ("GOLDDE", "0x00596360"),

@@ -2352,9 +2352,15 @@ producer_functions = ["hp_FindProdSettingNode"]
 seed_locals = ["hp_AddProdSetting:p"]
 tables = []
 
-[[records.hp_prod_node.name_sources]]
-header = "src/Develop/DieGildeAddOn/loadsave/g_774a78.h"
-struct = "Node"
+[records.hp_prod_node.field_names]
+"0x0" = "entity_id"
+"0x4" = "random_state"
+"0x8" = "share_adjust_cursor"
+"0x44" = "sell_price_factor"
+"0x48" = "next"
+
+[records.hp_prod_node.byte_span_names]
+"0x9" = "share_storage_with_padding"
 
 [[records.he_message_header.consumer_params]]
 function = "cm_SendCopyEntityData"

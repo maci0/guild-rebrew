@@ -9,10 +9,10 @@ int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b
 /* ADDRESS: GOLDDE 0x004692b0 */
 void d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b)
 {
-	int c;
+	int packed_color;
 
-	c = d2_PackColorForPixelFormat(r, g, b);
-	d2_ActiveTextColorPacked16 = (c << 16) | c;
+	packed_color = d2_PackColorForPixelFormat(r, g, b);
+	d2_ActiveTextColorPacked16 = (packed_color << 16) | packed_color;
 	d2_ActiveTextColorRgb.r = r;
 	d2_ActiveTextColorRgb.g = g;
 	d2_ActiveTextColorRgb.b = b;

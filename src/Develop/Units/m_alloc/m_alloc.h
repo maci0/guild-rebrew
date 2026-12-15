@@ -121,7 +121,7 @@ void gm_FreeAmbientAnimalSlots(void);
 void hp_SyncProdSetting(char* p);
 void ls_CaptureSavePreview(void);
 struct HP_PROD_ENTRY;
-void ls_FreeListNodes(struct HP_PROD_ENTRY* p);
+void ls_FreeProdNodes(struct HP_PROD_ENTRY* p);
 int m_UnlinkAndFreeNode(char* a);
 int main_CreateGameWindowAndDevice(int topmost);
 int main_InitRuntime(void);

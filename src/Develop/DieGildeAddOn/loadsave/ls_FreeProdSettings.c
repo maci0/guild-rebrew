@@ -7,7 +7,7 @@
 void ls_FreeProdSettings(void)
 {
 	if (hp_ProdEntryList != 0) {
-		ls_FreeListNodes(hp_ProdEntryList);
+		ls_FreeProdNodes(hp_ProdEntryList);
 	}
 	hp_ProdEntryList = 0;
 }

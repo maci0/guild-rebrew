@@ -10,6 +10,6 @@ void hp_SetProdSettingScale(char* entity, int scaleBits)
 
 	setting = (char*) hp_FindProdSettingNode(*(int*) (entity + 1));
 	if (setting != 0) {
-		((HP_PROD_NODE*) setting)->f_44.s32 = scaleBits;
+		((HP_PROD_NODE*) setting)->sell_price_factor.s32 = scaleBits;
 	}
 }

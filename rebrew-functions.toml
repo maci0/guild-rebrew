@@ -134637,11 +134637,11 @@ symbol = "_gm_NextLCGFloat"
 kind = "FUNCTION"
 ["GOLD.0x005a84e0"]
 size = 32
-updated_by = "rehome"
-updated_at = "2026-12-15T02:24:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:51:26+00:00"
 file = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
-name = "ls_FreeListNodes"
-symbol = "_ls_FreeListNodes"
+name = "ls_FreeProdNodes"
+symbol = "_ls_FreeProdNodes"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
@@ -287199,12 +287199,12 @@ measured_at = "2026-12-12T00:55:29+00:00"
 ["GOLDTL.0x005b1960"]
 size = 32
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-12-15T02:24:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:51:26+00:00"
 file = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
-symbol = "_ls_FreeListNodes"
+symbol = "_ls_FreeProdNodes"
 kind = "FUNCTION"
-name = "ls_FreeListNodes"
+name = "ls_FreeProdNodes"
 similarity = 100.0
 moved_from = "src/Develop/Units/m_alloc/ls_FreeListNodes.c"
 
@@ -1085188,14 +1085188,14 @@ status = "RELOC"
 measured_at = "2026-12-12T00:57:41+00:00"
 ["GOLDDE.0x00596360"]
 file = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
-name = "ls_FreeListNodes"
+name = "ls_FreeProdNodes"
 kind = "FUNCTION"
-symbol = "_ls_FreeListNodes"
+symbol = "_ls_FreeProdNodes"
 size = 32
 status = "RELOC"
 similarity = 100.0
-updated_by = "rehome"
-updated_at = "2026-12-15T02:24:38+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:51:26+00:00"
 moved_from = "src/Develop/Units/m_alloc/ls_FreeListNodes.c"
 
 ["GOLDDE.0x00596360".verification]

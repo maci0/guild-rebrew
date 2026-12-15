@@ -5,23 +5,16 @@
 /* ADDRESS: GOLD 0x005a84e0 */
 /* ADDRESS: GOLDTL 0x005b1960 */
 /* ADDRESS: GOLDDE 0x00596360 */
-void ls_FreeListNodes(HP_PROD_ENTRY* node)
+void ls_FreeProdNodes(HP_PROD_ENTRY* node)
 {
 	HP_PROD_ENTRY* next;
 
 	next = node->next;
 	if (next != 0) {
-		ls_FreeListNodes(next);
+		ls_FreeProdNodes(next);
 	}
 	m_FreeTracked(node);
 }
-
-/* SIZE 0x8 */
-typedef struct {
-	unsigned int product_id;
-	unsigned char product_share_percent;
-	char pad[3];
-} HP_PROD_SHARE;
 
 /* SIZE 0x44 */
 typedef struct {

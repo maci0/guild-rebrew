@@ -19,10 +19,10 @@
 /* ADDRESS: GOLDDE 0x005ae670 */
 void d2_ClearTabGroups(void)
 {
-	int a;
+	int tab_group_address;
 
-	for (a = TAB_GROUPS; a < TAB_GROUPS_END; a += 0x14) {
-		*(int*) (a - 4) = 0;
-		*(int*) a = 0;
+	for (tab_group_address = TAB_GROUPS; tab_group_address < TAB_GROUPS_END; tab_group_address += 0x14) {
+		*(int*) (tab_group_address - 4) = 0;
+		*(int*) tab_group_address = 0;
 	}
 }

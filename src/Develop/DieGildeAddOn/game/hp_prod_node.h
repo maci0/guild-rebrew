@@ -5,15 +5,15 @@
 #pragma pack(push, 1)
 /* SIZE 0x4c */
 typedef struct HP_PROD_NODE {
-    int id; /* +0x000 */
-    int f4; /* +0x004 */
-    unsigned char f_8; /* +0x008 */
-    unsigned char pad_9[0x3b]; /* +0x009 */
-    union { /* +0x044 */
-        float f32;
-        int s32;
-    } f_44;
-    char *f_48; /* +0x048 */
+	int entity_id;                                  /* +0x000 */
+	int random_state;                               /* +0x004 */
+	unsigned char share_adjust_cursor;              /* +0x008 */
+	unsigned char share_storage_with_padding[0x3b]; /* +0x009 */
+	union {                                         /* +0x044 */
+		float f32;
+		int s32;
+	} sell_price_factor;
+	char* next; /* +0x048 */
 } HP_PROD_NODE;
 #pragma pack(pop)
 

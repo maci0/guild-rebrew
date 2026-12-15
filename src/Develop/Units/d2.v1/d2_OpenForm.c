@@ -1,14 +1,14 @@
-int d2_LoadForm(int a, int b, int c);
-void d2_CenterForm(int r, int n);
+int d2_LoadForm(int x, int y, int form_name);
+void d2_CenterForm(int form_handle, int mode);
 
 /* ADDRESS: GOLDTL 0x00471130 */
-int d2_OpenForm(short a, short b, int c)
+int d2_OpenForm(short x, short y, int form_name)
 {
-	int r;
+	int form_handle;
 
-	r = d2_LoadForm(a, b, c);
-	if (r != -1) {
-		d2_CenterForm(r, 3);
+	form_handle = d2_LoadForm(x, y, form_name);
+	if (form_handle != -1) {
+		d2_CenterForm(form_handle, 3);
 	}
-	return r;
+	return form_handle;
 }

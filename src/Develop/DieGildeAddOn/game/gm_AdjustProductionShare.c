@@ -28,7 +28,7 @@ void gm_AdjustProductionShare(char* building, int entryKey, unsigned char reques
 		}
 	}
 	for (i = 0; i < 7; i++) {
-		if (*(int*) (p + 0xc + i * 8) != 0 && *(unsigned char*) (p + 0x11 + i * 8) != 0) {
+		if (*(int*) (p + 0xc + i * 8) != 0 && ((HP_PROD_ENTRY*) p)->product_shares[i].is_locked != 0) {
 			avail -= *(unsigned char*) (p + 0x10 + i * 8);
 			used--;
 		}
@@ -45,9 +45,10 @@ void gm_AdjustProductionShare(char* building, int entryKey, unsigned char reques
 found:
 	step = *(unsigned char*) (p + 0x10 + idx * 8) < requestedShare ? -1 : 1;
 	delta = abs(*(unsigned char*) (p + 0x10 + idx * 8) - requestedShare);
-	cur = ((HP_PROD_NODE*) p)->f_8;
+	cur = ((HP_PROD_NODE*) p)->share_adjust_cursor;
 	while (delta != 0) {
-		if (idx != cur && *(int*) (p + 0xc + cur * 8) != 0 && *(unsigned char*) (p + 0x11 + cur * 8) == 0) {
+		if (idx != cur && *(int*) (p + 0xc + cur * 8) != 0 &&
+			((HP_PROD_ENTRY*) p)->product_shares[cur].is_locked == 0) {
 			if (*(unsigned char*) (p + 0x10 + cur * 8) + step > -1 &&
 				*(unsigned char*) (p + 0x10 + cur * 8) + step < avail + 1) {
 				*(unsigned char*) (p + 0x10 + cur * 8) += (unsigned char) step;
@@ -57,5 +58,5 @@ found:
 		cur = (cur + 1) % 7;
 	}
 	*(unsigned char*) (p + 0x10 + idx * 8) = requestedShare;
-	((HP_PROD_NODE*) p)->f_8 = cur;
+	((HP_PROD_NODE*) p)->share_adjust_cursor = cur;
 }
