@@ -39,58 +39,60 @@ char* strupr(char*);
 
 /* ADDRESS: GOLDTL 0x004a4d90 */
 /* ADDRESS: GOLDDE 0x00493790 */
-int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
+int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 {
 	char buildingName[260];
 	char path[260];
 	char resolvedPath[256];
 	char event[0xf8];
 
-	int v3;
-	int v4;
-	int v6;
-	int v7;
-	char* v8;
+	int site_object;
+	int group_variant;
+	int path_found;
+	int building_index;
+	char* prototype_name;
+	int actor_id;
+	int building_type;
 
-	if (*a1 == 5) {
-		if (*a2 == 12) {
-			v3 = *(unsigned int*) (a2 + 4);
+	if (*building_spec == 5) {
+		if (*site_spec == 12) {
+			site_object = *(unsigned int*) (site_spec + 4);
 			*(int*) buildingName = str_gb_prefix;
-			strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
+			strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1));
 			_strupr(buildingName + 2);
-			v4 = 0;
+			group_variant = 0;
 			for (;;) {
-				if (v4) {
-					sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName, (char) (v4 + '@'));
+				if (group_variant) {
+					sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName, (char) (group_variant + '@'));
 				}
 				else {
 					sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, buildingName);
 				}
-				v6 = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
-				if (v6) {
+				path_found = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
+				if (path_found) {
 					break;
 				}
-				if (v4) {
-					v7 = *(int*) (a1 + 4);
-					v8 = (char*) lpGebaeudePROT + v7;
-					v8 += v7 * 588 + 1;
-					sprintf(buildingName, str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde, v8);
+				if (group_variant) {
+					building_index = *(int*) (building_spec + 4);
+					prototype_name = (char*) lpGebaeudePROT + building_index;
+					prototype_name += building_index * 588 + 1;
+					sprintf(buildingName, str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde, prototype_name);
 					return 0;
 				}
-				v4 = 1;
+				group_variant = 1;
 			}
 			sprintf(event + 0x9c, str_fmt_s, path);
-			v6 = *(unsigned int*) (a0 + 4);
-			((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = v6;
+			actor_id = *(unsigned int*) (actor + 4);
+			((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = actor_id;
 			*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
-			((HE_MESSAGE_0D*) event)->f_58 = v6;
-			v4 = *(unsigned int*) (a1 + 4);
+			((HE_MESSAGE_0D*) event)->f_58 = actor_id;
+			building_type = *(unsigned int*) (building_spec + 4);
 			event[4] = 13;
 			event[0x36] = 2;
-			((HE_MESSAGE_0D*) event)->f_5c = v4;
-			((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(a0, v4);
-			d3_GetObjectWorldPosition(event + 0x80, v3);
-			d3_ComputeObjectYawToTarget((float*) (event + 0x90), v3);
+			((HE_MESSAGE_0D*) event)->f_5c = building_type;
+			((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(actor, building_type);
+			d3_GetObjectWorldPosition(event + 0x80, site_object);
+			d3_ComputeObjectYawToTarget((float*) (event + 0x90), site_object);
 			cm_SendCopyEntityData((int) event);
 			return 1;
 		}
