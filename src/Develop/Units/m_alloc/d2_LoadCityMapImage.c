@@ -22,11 +22,11 @@ typedef struct {
 	int h;
 	int f0c[4];
 	int pixels;
-} Bmp24Surf;
+} D2_BMP24_SURFACE;
 int gfx_CreateSurface(int*, int);
 void d2_LockSurface(int);
 void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
-void d2_DestroySurface(Bmp24Surf*);
+void d2_DestroySurface(D2_BMP24_SURFACE*);
 #endif
 /* ADDRESS: GOLD 0x005b21e0 */
 /* ADDRESS: GOLDTL 0x005bd820 */
@@ -35,10 +35,10 @@ void d2_LoadCityMapImage(void)
 {
 #ifdef REBREW_GOLD
 	char path[0x104];
-	Bmp24Surf* img;
+	D2_BMP24_SURFACE* img;
 
 	sprintf(path, "%sbmp\\maps\\%s.bmp", d2_ResourceBaseDir, gm_TownTable + gm_ActiveTownIndex * 756);
-	img = (Bmp24Surf*) d2_LoadBmp24Surface(path);
+	img = (D2_BMP24_SURFACE*) d2_LoadBmp24Surface(path);
 	if (img != 0) {
 		{
 			int desc[16];

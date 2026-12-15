@@ -2,17 +2,17 @@
 typedef struct {
 	char pad[0xd4];
 	unsigned char b0 : 6;
-	unsigned char b6 : 1;
-} S410600;
+	unsigned char rebirthFill : 1;
+} EMITTER_REBIRTH_FILL;
 
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLDTL 0x00410600 */
 /* ADDRESS: GOLDDE 0x0040f400 */
-int SetEmitterRebirthFill(S410600** emitter, char* value)
+int SetEmitterRebirthFill(EMITTER_REBIRTH_FILL** emitter, char* value)
 {
-	S410600* p;
+	EMITTER_REBIRTH_FILL* p;
 
 	p = *emitter;
 	if (m_is_tracked(p) == 0) {
@@ -23,6 +23,6 @@ int SetEmitterRebirthFill(S410600** emitter, char* value)
 		);
 		return 0;
 	}
-	p->b6 = *value;
+	p->rebirthFill = *value;
 	return 0;
 }
