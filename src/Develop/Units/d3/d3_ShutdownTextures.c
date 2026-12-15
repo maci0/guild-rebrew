@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_texture_tl.h"
+
 #include <string.h>
 
 extern char* d3_TextureBank;
@@ -13,17 +15,17 @@ void d3_ReleaseTexture(char* p);
 /* ADDRESS: GOLDTL 0x0045c110 */
 void d3_ShutdownTextures(void)
 {
-	unsigned int i;
+	unsigned int texture_index;
 	unsigned int fill_size;
-	char* p;
+	D3_TEXTURE_TL* slot;
 
-	p = d3_TextureBank;
-	for (i = 0; i < d3_TextureBankCount; i++, p += 0x70) {
-		while (*(int*) (p + 0x40) > 0) {
-			d3_ReleaseTexture(p);
+	slot = (D3_TEXTURE_TL*) d3_TextureBank;
+	for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++, slot++) {
+		while (slot->reference_count > 0) {
+			d3_ReleaseTexture((char*) slot);
 		}
 	}
-	fill_size = d3_TextureBankCount * 0x70;
+	fill_size = d3_TextureBankCount * sizeof(*slot);
 	__asm {
 		mov edi, d3_TextureBank
 		mov ebx, fill_size
