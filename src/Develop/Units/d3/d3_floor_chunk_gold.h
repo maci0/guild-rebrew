@@ -15,10 +15,10 @@ typedef struct D3_FLOOR_CHUNK_GOLD {
 	int f_24;                   /* +0x024 */
 	char* polygonBuffer;        /* +0x028 */
 	int f_2c;                   /* +0x02c */
-	void* f_30;                 /* +0x030 */
+	void* splitUpdateBuffer;    /* +0x030 */
 	void* f_34;                 /* +0x034 */
 	unsigned char pad_38[0x4];  /* +0x038 */
-	void* f_3c;                 /* +0x03c */
+	void* bpBuffer;             /* +0x03c */
 	unsigned char pad_40[0x4];  /* +0x040 */
 	unsigned int f_44;          /* +0x044 */
 	unsigned char pad_48[0x10]; /* +0x048 */

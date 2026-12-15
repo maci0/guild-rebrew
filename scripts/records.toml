@@ -1281,6 +1281,8 @@ seed_params = [
 [records.d3_floor_chunk_gold.field_names]
 "0x18" = "pointBuffer"
 "0x28" = "polygonBuffer"
+"0x30" = "splitUpdateBuffer"
+"0x3c" = "bpBuffer"
 
 [records.d3_floor_cell]
 access_views = true

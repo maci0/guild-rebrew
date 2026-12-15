@@ -36,14 +36,14 @@ L_47:
 	count = count << 4;
 	chunk->polygonBuffer = m_alloc(count, (char*) 0x5fbad0);
 L_69:
-	if (chunk->f_30 != 0) {
+	if (chunk->splitUpdateBuffer != 0) {
 		goto L_86;
 	}
 	count = side * 3 + 6;
 	count = count << 4;
-	chunk->f_30 = m_alloc(count, (char*) 0x5fbab8);
+	chunk->splitUpdateBuffer = m_alloc(count, (char*) 0x5fbab8);
 L_86:
-	if (chunk->f_3c != 0) {
+	if (chunk->bpBuffer != 0) {
 		goto L_b7;
 	}
 	chunk->f_44 = side * 8 + 16;
@@ -53,7 +53,7 @@ L_86:
 	count = chunk->f_44 + count;
 	count = count * 3;
 	count = count << 3;
-	chunk->f_3c = m_alloc(count, (char*) 0x5fbaa4);
+	chunk->bpBuffer = m_alloc(count, (char*) 0x5fbaa4);
 L_b7:
 	if (chunk->f_34 != 0) {
 		goto L_cb;
