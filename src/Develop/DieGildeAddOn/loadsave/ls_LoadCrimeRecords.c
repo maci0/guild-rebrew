@@ -15,8 +15,8 @@ typedef struct {
 	int target_id;
 	short count;
 	char kind;
-	int unk_1d;
-	int unk_21;
+	int reported_value;
+	int location_entity_id;
 	int state;
 	char pad29[4];
 } CRIME_RECORD;
@@ -92,10 +92,11 @@ int ls_LoadCrimeRecords(void* stream)
 		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].kind, 1, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].unk_1d, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].reported_value, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].unk_21, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].location_entity_id, 4, 1, stream) ==
+			0) {
 			return 0;
 		}
 		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].state, 4, 1, stream) == 0) {

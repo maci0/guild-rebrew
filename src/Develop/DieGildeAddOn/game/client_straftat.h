@@ -9,8 +9,8 @@ typedef struct {
 	int target_id;
 	short count;
 	unsigned char kind;
-	int unk_1d;
-	int unk_21;
+	int reported_value;
+	int location_entity_id;
 	unsigned int state;
 	char unk_29[4];
 } STRAFTAT_RECORD;

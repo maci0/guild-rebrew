@@ -1,8 +1,8 @@
-#include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/game_law_record.h"
-#include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "Develop/client_types.h"
 
 extern pos14_7f4c00 g_770ae0;
 extern double g_5eb7e8;
@@ -19,8 +19,8 @@ typedef struct {
 	char c[4];
 	char d[2];
 	char e;
-	char f[4];
-	char g[4];
+	char reported_value[4];
+	char location_entity_id[4];
 	char h[4];
 	char i[4];
 } CRIME_REPORT_MSG;
@@ -92,13 +92,13 @@ int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locatio
 		}
 	}
 	msg.pos = g_770ae0;
-	*(int*)msg.f = id;
+	*(int*) msg.reported_value = id;
 	msg.e = rec.id;
-	*(int*)msg.b = targetId;
-	*(int*)msg.c = actorId;
-	*(short*)msg.d = (short)rec.initial_count;
-	*(int*)msg.h = 1;
-	*(int*)msg.g = locationId;
+	*(int*) msg.b = targetId;
+	*(int*) msg.c = actorId;
+	*(short*) msg.d = (short) rec.initial_count;
+	*(int*) msg.h = 1;
+	*(int*) msg.location_entity_id = locationId;
 	return cm_SendAddStraftat(&msg);
 fail:
 	return -1;

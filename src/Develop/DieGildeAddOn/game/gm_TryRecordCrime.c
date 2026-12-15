@@ -1,11 +1,9 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
-#include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int a2, int a3, int a4);
 float gm_RandomFloat01(void);
@@ -19,8 +17,8 @@ typedef struct {
 	int c;
 	short d;
 	char e;
-	int f;
-	int g;
+	int reported_value;
+	int location_entity_id;
 	int h;
 	int i;
 } CRIME_REPORT_MSG;
@@ -95,13 +93,13 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	*(((int*) &msg.pos) + 1) = *(int*) &gm_GameTimeHour;
 	*(((int*) &msg.pos) + 2) = *(int*) &gm_GameTimeSliceDword;
 	*(short*) (((int*) &msg.pos) + 3) = *(short*) &gm_GameTimeTailWord;
-	msg.f = id;
+	msg.reported_value = id;
 	msg.e = rec.id;
 	msg.b = targetId;
 	msg.c = actorId;
 	msg.d = (short) rec.initial_count;
 	msg.h = 1;
-	msg.g = locationId;
+	msg.location_entity_id = locationId;
 	return cm_SendAddStraftat(&msg);
 fail:
 	return -1;

@@ -3,15 +3,15 @@
 typedef struct {
 	int id;
 	char name[0xe];
-	int f12;
-	int target;
+	int owner_id;
+	int target_id;
 	short count;
 	unsigned char kind;
-	int f1d;
-	int arg;
+	int reported_value;
+	int location_entity_id;
 	int state;
 	char pad29[4];
-} Order;
+} SAVED_CRIME_RECORD;
 #pragma pack()
 
 /* SIZE 0x8 */
@@ -58,7 +58,7 @@ int ls_SaveCrimeRecords(int fp)
 		return 0;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((Order*) cm_CrimeRecords)[i].id != -1) {
+		if (((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].id != -1) {
 			n1++;
 		}
 	}
@@ -75,32 +75,32 @@ int ls_SaveCrimeRecords(int fp)
 		return 0;
 	}
 	for (i = 0; i < 512; i++) {
-		if (((Order*) cm_CrimeRecords)[i].id != -1) {
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].id, 4, 1, fp) == -1) {
+		if (((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].id != -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].id, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(((Order*) cm_CrimeRecords)[i].name, 0xe, 1, fp) == -1) {
+			if (vfs_fwrite(((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].name, 0xe, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].f12, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].owner_id, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].target, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].target_id, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].count, 2, 1, fp) == -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].count, 2, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].kind, 1, 1, fp) == -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].kind, 1, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].f1d, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].reported_value, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].arg, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].location_entity_id, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(&((Order*) cm_CrimeRecords)[i].state, 4, 1, fp) == -1) {
+			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].state, 4, 1, fp) == -1) {
 				return 0;
 			}
 		}
