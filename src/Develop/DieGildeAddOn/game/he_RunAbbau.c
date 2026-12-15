@@ -11,13 +11,13 @@
  * self+0x18 weight the travel time; the ball position at self+0xb0 is summed
  * until it turns positive, and a negative socket test repeats the loop.
  */
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h" /* NOLINT(readability-duplicate-include): declares OBJECT_PROTOTYPE for the native build. */
+#include "Develop/client_types.h"
 void gm_ResolveEntityById(void*, void*, int, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void he_FreeAction(char*);
@@ -153,8 +153,8 @@ void he_RunAbbau(char* self)
 					return;
 				}
 				n = ((OBJECT_PROTOTYPE*) entry)->value_036;
-				if (n >= q->f_e) {
-					n = q->f_e;
+				if (n >= q->quantity) {
+					n = q->quantity;
 				}
 				cm_SendSellObjekt(
 					((HE_ACTION_RECORD*) self)->f_c0,

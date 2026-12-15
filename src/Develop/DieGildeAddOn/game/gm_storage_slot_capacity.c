@@ -19,10 +19,10 @@ int gm_GetStorageSlotCapacity(char* slot, int unused)
 
 typedef struct STORAGE_SLOT STORAGE_SLOT;
 struct STORAGE_SLOT {
-    unsigned char pad_000[0x14];
-    int id;
-    unsigned char pad_018[4];
-    unsigned char f1c;
+	unsigned char pad_000[0x14];
+	int id;
+	unsigned char pad_018[4];
+	unsigned char f1c;
 };
 
 extern int gm_GetStorageSlotCapacity(char* slot, int unused);
@@ -34,29 +34,29 @@ extern int gm_NextEntityQueryMatch(void);
 /* ADDRESS: GOLDDE 0x004f8ec0 */
 int gm_GetFreeStorageSlotCapacity(STORAGE_SLOT* slot, int itemId, int maxAmount)
 {
-    int total;
-    OBJECT_INSTANCE* found;
-    int i;
+	int total;
+	OBJECT_INSTANCE* found;
+	int i;
 
-    total = gm_GetStorageSlotCapacity((char*) slot, itemId);
-    found = (OBJECT_INSTANCE*) gm_QueryEntities(slot->id, 1, 0, itemId);
-    if (found != 0) {
-        if (total - found->f_e > maxAmount) {
-            return maxAmount;
-        }
-        return total - found->f_e;
-    }
-    i = 0;
-    if (gm_QueryEntities(slot->id, 1, 5) != 0) {
-        do {
-            i++;
-        } while (gm_NextEntityQueryMatch() != 0);
-    }
-    if (i >= (int) slot->f1c) {
-        return 0;
-    }
-    if (total >= maxAmount) {
-        return maxAmount;
-    }
-    return total;
+	total = gm_GetStorageSlotCapacity((char*) slot, itemId);
+	found = (OBJECT_INSTANCE*) gm_QueryEntities(slot->id, 1, 0, itemId);
+	if (found != 0) {
+		if (total - found->quantity > maxAmount) {
+			return maxAmount;
+		}
+		return total - found->quantity;
+	}
+	i = 0;
+	if (gm_QueryEntities(slot->id, 1, 5) != 0) {
+		do {
+			i++;
+		} while (gm_NextEntityQueryMatch() != 0);
+	}
+	if (i >= (int) slot->f1c) {
+		return 0;
+	}
+	if (total >= maxAmount) {
+		return maxAmount;
+	}
+	return total;
 }

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h" /* NOLINT(readability-duplicate-include): This source also compiles as a standalone translation unit. */
 #include "Develop/DieGildeAddOn/command/command_status_queue.h" /* NOLINT(readability-duplicate-include): Standalone compilation needs the command status queue declaration. */
-
 #ifndef REBREW_SERVERDE
 #include "Develop/Units/net/net.h"
 #else
@@ -77,6 +76,7 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 
 /* Client-only; the German server compiles the functions above. */
 #if !defined(REBREW_SERVERDE)
+#include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 int gm_FindAndReserveEntity(int a, int b, int c);
 void* gm_FindAvailableResidence(int a, int b);
@@ -86,17 +86,18 @@ void* gm_FindAvailableResidence(int a, int b);
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind)
 {
 	char buf[0x9c];
+	CM_EMPLOY_WORKER_CMD* buf_record = (CM_EMPLOY_WORKER_CMD*) buf;
 	char* available_residence;
 	int worker_record;
 
-	buf[0] = cmdt_EMPLOY_WORKER;
+	buf_record->command_id = cmdt_EMPLOY_WORKER;
 	if (player == 0) {
 		return -1;
 	}
 	worker_record = gm_FindAndReserveEntity(player, role_id, worker_kind);
-	*(int*) (buf + 0x10) = *(int*) (player + 1);
+	buf_record->player_id = *(int*) (player + 1);
 	if (worker_record != 0) {
-		*(int*) (buf + 0x19) = *(int*) (worker_record + 4);
+		buf_record->worker_id = *(int*) (worker_record + 4);
 		if (*(int*) (worker_record + 0x170) == 0) {
 			available_residence = gm_FindAvailableResidence(*(unsigned short*) worker_record, player);
 		}
@@ -105,19 +106,19 @@ int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int wo
 		}
 	}
 	else {
-		*(int*) (buf + 0x19) = -1;
+		buf_record->worker_id = -1;
 		available_residence = gm_FindAvailableResidence(0xffff, player);
 	}
 	if (available_residence != 0) {
-		*(int*) (buf + 0x14) = *(int*) (available_residence + 1);
+		buf_record->residence_id = *(int*) (available_residence + 1);
 	}
 	else {
 	skip:
-		*(int*) (buf + 0x14) = -1;
+		buf_record->residence_id = -1;
 	}
-	buf[0x18] = assignment_flag;
-	buf[0x1d] = role_id;
-	buf[0x1e] = worker_kind;
+	buf_record->assignment_flag.c = assignment_flag;
+	buf_record->role_id = role_id;
+	buf_record->worker_kind = worker_kind;
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 

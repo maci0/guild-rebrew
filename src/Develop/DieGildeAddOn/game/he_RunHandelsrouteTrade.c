@@ -1,15 +1,18 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h" /* NOLINT(readability-duplicate-include): declares OBJECT_PROTOTYPE for the native build. */
+#include "Develop/client_types.h"
+
+#include <string.h>
 extern char str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh[65];
-typedef struct { unsigned char kind; unsigned char rest[0x24c]; } BuildingProto572ff0;
+typedef struct {
+	unsigned char kind;
+	unsigned char rest[0x24c];
+} BuildingProto572ff0;
 typedef struct {
 	char pad0[4];
 	char kind;
@@ -53,7 +56,6 @@ int gm_eval_SlotVoll(char*, int, int);
 int gm_GetSeasonTreasury(char*, unsigned char);
 void he_FreeAction(char*);
 int sprintf(char*, const char*, ...);
-
 
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDE 0x00558f70 */
@@ -158,7 +160,7 @@ scan1done:
 					((OBJECT_INSTANCE*) e2)->entity_id.s32,
 					q->entity_id.s32,
 					((OBJECT_INSTANCE*) r)->type.u16,
-					((OBJECT_INSTANCE*) r)->f_e,
+					((OBJECT_INSTANCE*) r)->quantity,
 					gm_ActiveTownIndex,
 					0
 				);
@@ -174,7 +176,7 @@ scan1done:
 						((OBJECT_INSTANCE*) e2)->entity_id.s32,
 						q->entity_id.s32,
 						((OBJECT_INSTANCE*) r)->type.u16,
-						((OBJECT_INSTANCE*) r)->f_e,
+						((OBJECT_INSTANCE*) r)->quantity,
 						gm_ActiveTownIndex,
 						0
 					);

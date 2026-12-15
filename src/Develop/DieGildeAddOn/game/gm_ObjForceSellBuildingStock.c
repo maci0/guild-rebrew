@@ -60,10 +60,10 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		gm_QueryEntities(e->children, one, 5); /* result unused */
 		f = (OBJECT_INSTANCE*) gm_QueryEntities(e->children, one, 5);
 		while (f != 0) {
-			if (f->f_e > one) {
-				quantity = (((int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->f_e)) < one)
+			if (f->quantity > one) {
+				quantity = (((int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->quantity)) < one)
 							   ? one
-							   : (int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->f_e);
+							   : (int) (((float) gm_RandomFloat01() * 0.2f + 0.1f) * f->quantity);
 				cm_SendSellObjekt(-1, e->entity_id.s32, f->type.u16, quantity, gm_ActiveTownIndex, 0);
 			}
 			f = gm_NextEntityQueryMatch();

@@ -259,10 +259,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 										int got;
 
 										got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, val);
-										if (!got) {
-											ok = 0;
-										}
-										else if (((OBJECT_INSTANCE*) got)->f_e < (int) q[-4]) {
+										if (!got || ((OBJECT_INSTANCE*) got)->quantity < (int) q[-4]) {
 											ok = 0;
 										}
 									}
@@ -404,7 +401,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				do {
 					int k;
 
-					if (shop->f_e > 1) {
+					if (shop->quantity > 1) {
 						int dup;
 
 						dup = 1;

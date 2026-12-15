@@ -1,6 +1,7 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_sample_bank_path.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
 char* sb_FindVoiceBySample(int, int*);
@@ -37,7 +38,7 @@ int sb_UnloadSampleBank(char* target)
 					else {
 						sb_BankListHead = *(int**) (bank + 0x13c);
 					}
-					name = target + 0x32;
+					name = ((SB_SAMPLE_BANK_PATH_VIEW*) target)->file_path;
 					sprintf(
 						sb_LogBuffer,
 						"Unloading Samplebank %s ... MemUsed before unloading %d bytes.",

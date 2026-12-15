@@ -18,7 +18,7 @@ typedef struct {
 
 struct Bank {
 	char title[0x32];
-	char file[0x100];
+	char file_path[0x100];
 	int count;
 	Sample* samples;
 	Bank* next;
@@ -27,7 +27,7 @@ struct Bank {
 
 typedef struct {
 	char title[0x32];
-	char file[0x100];
+	char file_path[0x100];
 	short pad132;
 	int count;
 	char pad138[8];
@@ -58,7 +58,7 @@ char* sb_LoadSampleBankFromFile(char* name, int load)
 				bank = m_alloc(hdr.count * 0x40 + 0x144, "sb_LoadSampleBank");
 				if (bank != 0) {
 					strncpy(bank->title, hdr.title, 0x32);
-					strncpy(bank->file, path, 0x100);
+					strncpy(bank->file_path, path, 0x100);
 					bank->count = hdr.count;
 					bank->next = 0;
 					bank->samples = (Sample*) (bank + 1);

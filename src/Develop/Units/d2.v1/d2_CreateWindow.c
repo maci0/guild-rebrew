@@ -26,7 +26,7 @@ typedef struct WinRec {
 	char pad260[0x10];     /* 0x260..0x26f */
 	unsigned char x270;    /* 0x270 */
 	char pad271[3];
-	int x274;               /* 0x274 */
+	int scroll_seitenhoehe; /* 0x274 */
 	int x278;               /* 0x278 */
 	int x27c;               /* 0x27c */
 	int x280;               /* 0x280 */
@@ -128,7 +128,7 @@ found:
 	rec->x24 = 4;
 	rec->sceneResourceId = 0;
 	rec->x270 = 4;
-	rec->x274 = 0;
+	rec->scroll_seitenhoehe = 0;
 	if (flags & 4) {
 		h = d2_WinBorderResourceId;
 		rec->borderResourceId = h;

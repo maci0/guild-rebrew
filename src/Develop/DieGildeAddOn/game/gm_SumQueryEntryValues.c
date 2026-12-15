@@ -14,7 +14,7 @@ int gm_SumQueryEntryValues(int list)
 	total = 0;
 	entry = gm_QueryEntities(list, 1, 4, 9);
 	while (entry != 0) {
-		total = total + entry->f_e;
+		total = total + entry->quantity;
 		entry = gm_NextEntityQueryMatch();
 	}
 	return total;

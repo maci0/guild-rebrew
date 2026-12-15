@@ -119,7 +119,7 @@ void gm_UpdateMarketStockSlots(int player)
 							-1,
 							*(int*) (ent2 + 2),
 							p->objekt_id,
-							((OBJECT_INSTANCE*) o)->f_e,
+							((OBJECT_INSTANCE*) o)->quantity,
 							gm_ActiveTownIndex,
 							0
 						);

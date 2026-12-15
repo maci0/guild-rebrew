@@ -2,17 +2,17 @@
  * Collects the goods a building needs into the object record table
  * (g_100d0c0), prices them, and ranks them.
  */
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#include <string.h>
 /* g_100d0c0: 0x58-byte object records. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(push, 1)
-#include "production_goods.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-
+#include "production_goods.h"
 
 /* Statistics block filled by gm_CalcEntityInventoryStats. */
 typedef struct Stats {
@@ -29,11 +29,10 @@ typedef struct Stats {
 
 /* g_868050: 0x24d-byte level records. */
 typedef struct Lvl {
-	unsigned char kind;   /* 0x000 */
+	unsigned char kind; /* 0x000 */
 	char pad1[0x24c];
 } Lvl;
 #pragma pack(pop)
-
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* lpObjektePROT;
@@ -71,7 +70,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	ai_ProductionGoodsCount = 0;
 	goodsSlot = gm_QueryEntities(prod->children, 1, 5);
 	while (goodsSlot != 0) {
-		if (((OBJECT_INSTANCE*) goodsSlot)->f_e > 1 && ai_ProductionGoodsCount < 0x20) {
+		if (((OBJECT_INSTANCE*) goodsSlot)->quantity > 1 && ai_ProductionGoodsCount < 0x20) {
 			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].goods_id = ((OBJECT_INSTANCE*) goodsSlot)->type.u16;
 			for (j = 0; j < 4; j++) {
 				ai_ProductionGoodsPlans[ai_ProductionGoodsCount].building_indices[j] = -1;

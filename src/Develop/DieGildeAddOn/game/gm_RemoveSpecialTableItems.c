@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
@@ -16,7 +16,7 @@ void gm_RemoveSpecialTableItems(char* entity)
 	for (p = gm_QueryEntities(*(int*) (entity + 0x178), 1, 5); p != 0; p = gm_NextEntityQueryMatch()) {
 		id = p->type.u16;
 		if (gm_LookupWeaponSpec(id) != 0) {
-			cm_SendSellObjekt(-1, *(int*) (entity + 4), id, p->f_e, (*(char*)&gm_ActiveTownIndex), 0);
+			cm_SendSellObjekt(-1, *(int*) (entity + 4), id, p->quantity, (*(char*) &gm_ActiveTownIndex), 0);
 		}
 	}
 }

@@ -1,7 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 
@@ -12,9 +9,14 @@ int gm_GetSeasonTreasury(char* entity, char season)
 	OBJECT_INSTANCE* r;
 
 	result = 0;
-	r = gm_QueryEntities(*(int*) (entity + 0x178), 1, result, (int) (unsigned short) ((int*)gm_TownRegionTable)[season * 189]);
+	r = gm_QueryEntities(
+		*(int*) (entity + 0x178),
+		1,
+		result,
+		(int) (unsigned short) ((int*) gm_TownRegionTable)[season * 189]
+	);
 	if (r) {
-		result = r->f_e;
+		result = r->quantity;
 	}
 	return result;
 }

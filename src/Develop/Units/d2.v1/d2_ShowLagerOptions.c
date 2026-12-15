@@ -212,7 +212,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				io_AppendText((char*) (0x107));
 			}
 		}
-		io_AppendText((char*) (0x103), v4->f_e + 0x107, 0x3200);
+		io_AppendText((char*) (0x103), v4->quantity + 0x107, 0x3200);
 		if ((*(int*) LAGER_ADDR(0x100f1dc, 0xfb66d4)) != -1) {
 			if (v29 == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) {
 				v15 = v4->f_1c.u8[0];
@@ -432,7 +432,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				}
 			}
 		}
-		if ((3 <= v4->f_e) || (v7)) {
+		if ((3 <= v4->quantity) || (v7)) {
 			if (v28 != -1) {
 				v11 = v28 * 0x2f4;
 				*(unsigned int*) (v11 + 0x60 + (*(int*) ADDR_1015EA0)) = 1;
@@ -454,7 +454,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 			v11 = (*(int*) LAGER_ADDR(0x14a5710, 0x144a670));
 			d2_SetControlText(v28, v11);
 		}
-		if (((3 <= v4->f_e) && ((int) (unsigned int) v4->f_1c.u8[0] >= (int) v8)) &&
+		if (((3 <= v4->quantity) && ((int) (unsigned int) v4->f_1c.u8[0] >= (int) v8)) &&
 			((int) (unsigned int) v4->f_1c.u8[1] >= (int) v15)) {
 			if (v28 != -1) {
 				d2_SetSlotVisibility(v28, 0);

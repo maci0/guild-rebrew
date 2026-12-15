@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern double dbl_0_001;
 extern double dbl_0_07;
 
@@ -37,11 +37,18 @@ int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEn
 	if (p2 != 0 && p1 != 0) {
 		match = (OBJECT_INSTANCE*) gm_QueryEntities(p2->children, 1, 5);
 		while (match != 0) {
-			delay = (((double) (cut_RandMod(0x14) + 0x50) * 0.01) * match->f_e);
+			delay = (((double) (cut_RandMod(0x14) + 0x50) * 0.01) * match->quantity);
 			if (delay < 1) {
 				delay = 1;
 			}
-			cm_SendSellObjekt(*(int*) (p1 + 2), p2->entity_id.s32, (unsigned int) (unsigned short) match->type.s16, delay, gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(
+				*(int*) (p1 + 2),
+				p2->entity_id.s32,
+				(unsigned int) (unsigned short) match->type.s16,
+				delay,
+				gm_ActiveTownIndex,
+				0
+			);
 			v = (gm_GetSeasonPrice(match->type.u16, gm_ActiveTownIndex) * delay + v);
 			match = gm_NextEntityQueryMatch();
 		}

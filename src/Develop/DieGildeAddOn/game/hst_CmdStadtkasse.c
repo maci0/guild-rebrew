@@ -1,18 +1,18 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+
 #include <stdlib.h>
 #include <string.h>
-
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
-char *gm_GetGuildHall(int);
-OBJECT_INSTANCE*gm_QueryEntities(int, int, ...);
+char* gm_GetGuildHall(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-OBJECT_INSTANCE*gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
 /* Native body ends at 0x4b03d6; the stored 448-byte extent adds 10 alignment NOPs. */
 /* ADDRESS: GOLDTL 0x004b0220 */
 /* ADDRESS: GOLDDE 0x0049e540 */
-int hst_CmdStadtkasse(int unused1, int unused2, char *argText)
+int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
 {
 	if (*argText != '-') {
 		return 0;
@@ -25,8 +25,8 @@ int hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		int i;
 		int amount;
 		int dir;
-		char *cursor;
-		char *e;
+		char* cursor;
+		char* e;
 		OBJECT_INSTANCE* q;
 		OBJECT_INSTANCE* item;
 
@@ -45,7 +45,7 @@ int hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 			return 0;
 		}
 		cursor++;
-		argText = (char *) atoi(cursor);
+		argText = (char*) atoi(cursor);
 		if ((int) argText <= 0) {
 			return 1;
 		}
@@ -71,14 +71,15 @@ int hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 				return 1;
 			}
 		}
-		amount = item->f_e;
+		amount = item->quantity;
 		if (amount <= 0) {
 			return 1;
 		}
 		if (dir == -1) {
 			factor = (int) argText * 0.01f;
 			cm_RequestTransferCurrencyNoKill(-1, q->entity_id.s32, 0, (factor * amount));
-		} else if (dir == 1) {
+		}
+		else if (dir == 1) {
 			factor = (int) argText * 0.01f;
 			cm_RequestTransferCurrencyNoKill(q->entity_id.s32, -1, 0, (factor * amount));
 		}

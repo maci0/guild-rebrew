@@ -1,29 +1,32 @@
 unsigned short* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 unsigned short gm_RandomMod(int n);
+#include "Develop/DieGildeAddOn/game/trial_event_view.h"
 
 /* ADDRESS: GOLDTL 0x00493800 */
 /* ADDRESS: GOLDDE 0x00482650 */
-int ai_ShouldSpareTrialTorture(char* trial)
+int ai_ShouldSpareTrialTorture(TRIAL_EVENT_VIEW* trial)
 {
+	TRIAL_EVENT_VIEW* event;
 	unsigned short* torturerRecord;
 	unsigned short* accusedRecord;
-	unsigned short* plaintiffRecord;
+	unsigned short* accuserRecord;
 	float accusedFavor;
-	float plaintiffFavor;
+	float accuserFavor;
 
-	torturerRecord = gm_LookupEntityRecordById(*(int*) (trial + 0x28));
+	event = (TRIAL_EVENT_VIEW*) trial;
+	torturerRecord = gm_LookupEntityRecordById(event->torturer_id);
 	if (!torturerRecord) {
 		return 1;
 	}
-	accusedRecord = gm_LookupEntityRecordById(*(int*) (trial + 0x18));
-	plaintiffRecord = gm_LookupEntityRecordById(*(int*) (trial + 0x14));
+	accusedRecord = gm_LookupEntityRecordById(event->accused_id);
+	accuserRecord = gm_LookupEntityRecordById(event->accuser_id);
 	accusedFavor = gm_CalcEntityFavor(*accusedRecord, *torturerRecord, 1);
-	plaintiffFavor = gm_CalcEntityFavor(*plaintiffRecord, *torturerRecord, 1);
-	if (accusedFavor - plaintiffFavor > 20.0f) {
+	accuserFavor = gm_CalcEntityFavor(*accuserRecord, *torturerRecord, 1);
+	if (accusedFavor - accuserFavor > 20.0f) {
 		return 1;
 	}
-	if (plaintiffFavor - accusedFavor > 20.0f) {
+	if (accuserFavor - accusedFavor > 20.0f) {
 		return 0;
 	}
 	return gm_RandomMod(2);

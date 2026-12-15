@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
@@ -32,13 +32,13 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 #define ROUTE_CALLBACK ((int) d2_ShowRoutingChooseGoodDialog)
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT (*(unsigned char**) &g_entity_type_table)
-#define gm_CollectedTradeItemIds ((int*)0x889400)
-#define d2_ObjektNameTable ((int*)0x143c860)
-#define ROUTE_VALUE(t, field, offset) (*(unsigned int*)(*(char**)0xf8f080 + (t)*0x2ec + (offset)))
-#define ROUTE_NAME(t) (*(char**)0xf8f080 + (t)*0x2ec + 0xbc)
+#define gm_CollectedTradeItemIds ((int*) 0x889400)
+#define d2_ObjektNameTable ((int*) 0x143c860)
+#define ROUTE_VALUE(t, field, offset) (*(unsigned int*) (*(char**) 0xf8f080 + (t) * 0x2ec + (offset)))
+#define ROUTE_NAME(t) (*(char**) 0xf8f080 + (t) * 0x2ec + 0xbc)
 #else
-#define ROUTE_VALUE(t, field, offset) (*(unsigned int*)&((D2_CONTROL_TL*)d2_Controls)[t].field)
-#define ROUTE_NAME(t) ((char*)&((D2_CONTROL_TL*)d2_Controls)[t] + 0xcc)
+#define ROUTE_VALUE(t, field, offset) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[t].field)
+#define ROUTE_NAME(t) ((char*) &((D2_CONTROL_TL*) d2_Controls)[t] + 0xcc)
 #endif
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDE 0x004ac0e0 */
@@ -75,7 +75,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 			goto tail;
 		}
 		do {
-			if (e->f_e > one) {
+			if (e->quantity > one) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40, e->type.u16 + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
 				ROUTE_VALUE(t, value_05c, 0x4c) = one;
@@ -99,7 +99,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 			goto tail;
 		}
 		do {
-			if (e->f_e >= one) {
+			if (e->quantity >= one) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40, e->type.u16 + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
 				ROUTE_VALUE(t, value_05c, 0x4c) = one;
@@ -118,7 +118,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 		one = 1;
 		for (i = 0; i < gm_CollectedTradeItemCount; i++) {
 			e = gm_QueryEntities(q->children, one, 0, gm_CollectedTradeItemIds[n]);
-			if (e && e->f_e > one) {
+			if (e && e->quantity > one) {
 				t = d2_AddElementToWindow(
 					(n % 4) * 0x40,
 					(n / 4) * 0x40,

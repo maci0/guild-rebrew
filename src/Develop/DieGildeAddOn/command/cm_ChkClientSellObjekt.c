@@ -41,7 +41,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 		if (obj == 0) {
 			return 1;
 		}
-		if (((OBJECT_INSTANCE*) obj)->f_e < request->amount) {
+		if (((OBJECT_INSTANCE*) obj)->quantity < request->amount) {
 			return 1;
 		}
 	}

@@ -25,7 +25,7 @@ int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
 	if (stored_object == 0) {
 		return 1;
 	}
-	if (stored_object->f_e != 1) {
+	if (stored_object->quantity != 1) {
 		return 1;
 	}
 	gm_RemoveObjectByType((void**) &container_object->children, request->item_id);

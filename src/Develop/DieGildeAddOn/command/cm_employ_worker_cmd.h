@@ -5,10 +5,11 @@
 #pragma pack(push, 1)
 /* SIZE 0x27 */
 typedef struct CM_EMPLOY_WORKER_CMD {
-	unsigned char pad_0[0x10]; /* +0x000 */
-	int player_id;             /* +0x010 */
-	int residence_id;          /* +0x014 */
-	union {                    /* +0x018 */
+	char command_id;          /* +0x000 */
+	unsigned char pad_1[0xf]; /* +0x001 */
+	int player_id;            /* +0x010 */
+	int residence_id;         /* +0x014 */
+	union {                   /* +0x018 */
 		char c;
 		unsigned char u8;
 	} assignment_flag;

@@ -581,6 +581,9 @@ param_index = 1
 "0x14" = "object_instance"
 "0x3f" = "object_instance"
 
+[records.object_instance.field_names]
+"0xe" = "quantity"
+
 [[records.object_instance.name_sources]]
 header = "src/Develop/game_structs.h"
 struct = "LinkedNode"
@@ -1316,6 +1319,7 @@ seed_params = [
 
 
 [records.cm_employ_worker_cmd]
+seed_locals = ["cm_RequestAssignWorker:buf"]
 struct_name = "CM_EMPLOY_WORKER_CMD"
 header = "src/Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
 include = "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
@@ -1332,6 +1336,7 @@ seed_params = [
 [records.cm_employ_worker_cmd.field_records]
 
 [records.cm_employ_worker_cmd.field_names]
+"0x0" = "command_id"
 "0x10" = "player_id"
 "0x14" = "residence_id"
 "0x18" = "assignment_flag"

@@ -1,8 +1,7 @@
-#include <string.h>
-
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-typedef struct
-{
+
+#include <string.h>
+typedef struct {
 	int x0;
 	int n;
 	int x8[16];
@@ -34,13 +33,13 @@ int gm_CalcEntityInventoryStats(char* e, Stats* s)
 	r = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) q)->children, 1, 5);
 	s->x0 = ((OBJECT_INSTANCE*) q)->f_1c.u8[0];
 	while (r != 0) {
-		s->x68[s->n] = r->f_e;
+		s->x68[s->n] = r->quantity;
 		s->x8[s->n] = gm_GetStorageSlotCapacity(q, r->type.u16);
 		s->xa8 += s->x8[s->n];
-		s->xac += r->f_e;
+		s->xac += r->quantity;
 		s->x48[s->n] = r->type.u16;
 		s->n++;
-		s->xb0 = (eval_ObjektPreis2Credits(r->type.u16, 100) * r->f_e + s->xb0);
+		s->xb0 = (eval_ObjektPreis2Credits(r->type.u16, 100) * r->quantity + s->xb0);
 		r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 	}
 	s->xb4 = q;

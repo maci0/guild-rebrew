@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	int icon;
@@ -86,15 +86,26 @@ int d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char sel)
 					r = &rows[j];
 					r->key = key;
 					d2_SetForm(a3, a4);
-					r->icon = d2_AddWindowField((((Screen*)d2_CurrentWindow)->w - 0x30) >> 1, j * 76, r->key + 0xdf, 0x82, d2_CurrentWindowId);
-					(*&((D2_CONTROL_TL*)d2_Controls)[r->icon].value_054) = 1;
-					r->label = d2_ShowTxt((((Screen*)d2_CurrentWindow)->w - 0xbe) >> 1, j * 76 + 0x2e, str_empty, d2_CurrentWindowId);
+					r->icon = d2_AddWindowField(
+						(((Screen*) d2_CurrentWindow)->w - 0x30) >> 1,
+						j * 76,
+						r->key + 0xdf,
+						0x82,
+						d2_CurrentWindowId
+					);
+					(*&((D2_CONTROL_TL*) d2_Controls)[r->icon].value_054) = 1;
+					r->label = d2_ShowTxt(
+						(((Screen*) d2_CurrentWindow)->w - 0xbe) >> 1,
+						j * 76 + 0x2e,
+						str_empty,
+						d2_CurrentWindowId
+					);
 					d2_SetElementFont(r->icon, 0x54);
 					d2_SetElementFont(r->label, 0x54);
-					(*&((D2_CONTROL_TL*)d2_Controls)[r->label].value_06c) = 1;
-					(*&((D2_CONTROL_TL*)d2_Controls)[r->label].width) = 0xbe;
+					(*&((D2_CONTROL_TL*) d2_Controls)[r->label].value_06c) = 1;
+					(*&((D2_CONTROL_TL*) d2_Controls)[r->label].width) = 0xbe;
 					if (sel) {
-						(*&((D2_CONTROL_TL*)d2_Controls)[r->icon].disabled) = 1;
+						(*&((D2_CONTROL_TL*) d2_Controls)[r->icon].disabled) = 1;
 					}
 					break;
 				}
@@ -118,14 +129,15 @@ int d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char sel)
 		ent = d2_GetControlValue(r->icon);
 		r->ent = ent;
 		q = (OBJECT_INSTANCE*) gm_QueryEntities(list, 1, 0, r->key);
-		if (q != 0 && gm_AmountToTradeUnits(q->f_e, r->key) != 0) {
-			amount = gm_AmountToTradeUnits(q->f_e, r->key);
+		if (q != 0 && gm_AmountToTradeUnits(q->quantity, r->key) != 0) {
+			amount = gm_AmountToTradeUnits(q->quantity, r->key);
 			d2_SetElementValue(r->icon, 0, amount, ent);
 			io_FormatTextBuffer(buf, (int) str_I_s, amount, d2_ObjektNameTable[r->key * 2]);
 			d2_SetLabelText(r->label, buf);
-			(*&((D2_CONTROL_TL*)d2_Controls)[r->label].width) = 0xbe;
+			(*&((D2_CONTROL_TL*) d2_Controls)[r->label].width) = 0xbe;
 			r->count = amount;
-		} else {
+		}
+		else {
 			d2_DestroyElement(r->label);
 			r->label = -1;
 			d2_DestroyElement(r->icon);
