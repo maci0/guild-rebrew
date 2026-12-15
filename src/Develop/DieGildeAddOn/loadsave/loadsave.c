@@ -2840,7 +2840,7 @@ int srv_RecvGame(void)
 		ls_ReadVfsDataChecked((void*) &gm_CurrentYear, 0xe, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &g_current_season, 1, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CityEntity, 4, 1, file_handle) == 0 ||
-		ls_ReadVfsDataChecked((void*) &g_next_family_index, 4, 1, file_handle) == 0 ||
+		ls_ReadVfsDataChecked((void*) &gm_NextNonHumanFamilyId, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_CurrentHumanFamilyCount, 4, 1, file_handle) == 0 ||
 		ls_ReadVfsDataChecked((void*) &gm_ActiveCharacterCount, 4, 1, file_handle) == 0) {
 #if !defined(REBREW_SERVERDE)

@@ -4156,7 +4156,7 @@ void gm_KillAllSpieler(void)
 	} while ((int) ptr < (int) gm_SeasonalMarketTables);
 
 	gm_ActiveCharacterCount = 0;
-	g_next_family_index = 0;
+	gm_NextNonHumanFamilyId = 0;
 	gm_CurrentHumanFamilyCount = 0;
 }
 
@@ -5587,10 +5587,10 @@ unsigned short gm_AllocSpieler(
 			*(struct traits5*) (slot + 0x80) = *(struct traits5*) (ent + 0x24);
 			memcpy(slot + 0x88, ent + 0x2c, 0xa8);
 			*(float*) (slot + 0x1d0) = (float) ((float) gm_RandomFloat01() * 0.5f) + gm_InitialPietyMinimum;
-			n = g_next_family_index;
+			n = gm_NextNonHumanFamilyId;
 			*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
 			*(unsigned short*) (slot + 0x50) = (unsigned short) n;
-			g_next_family_index = n + 1;
+			gm_NextNonHumanFamilyId = n + 1;
 			blend = gm_RandomQuadratic() * 7.0f;
 			*(int*) (slot + 0x20) = 0x41400000; /* 12.0f */
 			*(float*) (slot + 0x14) = (float) blend + 30.0f;
@@ -5806,9 +5806,9 @@ unsigned short gm_AllocSpieler(
 		}
 		else {
 			/* Same single-load shape on the other counter (0x100194d8). */
-			location = g_next_family_index;
+			location = gm_NextNonHumanFamilyId;
 			*(unsigned short*) (slot + 0x50) = (unsigned short) location;
-			g_next_family_index = location + 1;
+			gm_NextNonHumanFamilyId = location + 1;
 		}
 		*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
 		*(float*) (slot + 0x14) = (float) (gm_RandomQuadratic() * 7.0f) + 30.0f;

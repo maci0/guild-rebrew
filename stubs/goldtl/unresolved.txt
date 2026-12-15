@@ -12076,8 +12076,8 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHumanFamil
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHumanFamilyCount
 gm_AllocClientSpieler.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHumanFamilyCount
 ls_SaveGame.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHumanFamilyCount
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_next_family_index
-spiel.c.obj : error LNK2001: unresolved external symbol _g_next_family_index
+loadsave.c.obj : error LNK2001: unresolved external symbol _gm_NextNonHumanFamilyId
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_NextNonHumanFamilyId
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_chain_id_start
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_save_info
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_recv_game_buffer

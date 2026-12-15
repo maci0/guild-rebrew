@@ -20,7 +20,7 @@ extern float gv_GraveOwnerShare[];
 extern int gv_GraveWorkerEntryCapacityByType[];
 extern const float g_const_1_0f;
 extern float g_const_neg_1_0;
-extern int g_next_family_index;
+extern int gm_NextNonHumanFamilyId;
 extern int gm_CurrentHumanFamilyCount;             /* 0x10035430, attested in the gm_AllocSpieler overflow log */
 extern BuildingDefaults gm_DefaultBuildingItems[]; /* spiel_data.c */
 extern unsigned char g_entity_base[];

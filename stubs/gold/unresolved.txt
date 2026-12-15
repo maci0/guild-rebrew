@@ -9681,8 +9681,8 @@ spiel.c.obj : error LNK2001: unresolved external symbol _g_dynasty_name
 spiel.c.obj : error LNK2001: unresolved external symbol _g_entity_records
 spiel.c.obj : error LNK2001: unresolved external symbol _g_building_defaults
 spiel.c.obj : error LNK2001: unresolved external symbol _g_entity_ref_table
-spiel.c.obj : error LNK2001: unresolved external symbol _g_next_family_index
-loadsave.c.obj : error LNK2001: unresolved external symbol _g_next_family_index
+spiel.c.obj : error LNK2001: unresolved external symbol _gm_NextNonHumanFamilyId
+loadsave.c.obj : error LNK2001: unresolved external symbol _gm_NextNonHumanFamilyId
 spiel.c.obj : error LNK2001: unresolved external symbol _g_entity_end
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_entity_end
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_InitialStatProfiles

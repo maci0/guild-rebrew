@@ -6802,3 +6802,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-16	GOLD.0x00fc52f0	g_fc52f0	d3_ObjectListHead	inferred	high	GOLDTL.0x01043254	Scene load, save, traversal and switching use this list head. The Gold scaffold shares the canonical symbol.
 2026-12-16	GOLDTL.0x005dcba0	gm_SpecialObjectOffer29Noop	gm_AlwaysAllowSpecialObjectUse	inferred	high	-	Callback returns success unconditionally, so the caller consumes the special object.
 2026-12-16	SERVER.0x100256d0	g_const_0_001	gm_InitialAttributeScale	inferred	high	SERVERDE.0x100246f0	Player and avatar initialization scale each initial attribute before storing its derived value.
+2026-12-16	SERVER.0x1003542c	g_next_family_index	gm_NextNonHumanFamilyId	inferred	high	SERVERDE.0x1003201c	Player allocation assigns and increments untagged family IDs separately from the human counter.
