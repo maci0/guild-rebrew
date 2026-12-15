@@ -74,7 +74,7 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 		return 2;
 	}
 	if (cmd->role_id != '\0') {
-		citizen_entity->active.c = cmd->role_id;
+		citizen_entity->role_id.c = cmd->role_id;
 	}
 	if (cmd->worker_kind != '\0') {
 		citizen_entity->occupation_code.c = cmd->worker_kind;

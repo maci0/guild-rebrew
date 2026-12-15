@@ -18,7 +18,7 @@ int gm_ApplyPromotionRoleChange(ENTITY_SLOT* e)
 		v = 0xb;
 	}
 	else {
-		v = e->active.u8 - 1;
+		v = e->role_id.u8 - 1;
 	}
 	cm_BeginPacketFieldDelta((char*) e, e->entity_id.s32);
 	cm_AppendCommandSyncField(1, 1, 0x165, &v);

@@ -54,7 +54,7 @@ int gm_HandleMsg1fDrainHealth(int* request)
 	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
-		if (rec->entity_state.u8 != 0xffff && rec->home_building.p == chosen && rec->active.c != 0) {
+		if (rec->entity_state.u8 != 0xffff && rec->home_building.p == chosen && rec->role_id.c != 0) {
 			found = i;
 		}
 	}

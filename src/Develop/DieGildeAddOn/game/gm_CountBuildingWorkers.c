@@ -19,10 +19,10 @@ void gm_CountBuildingWorkers(char* o)
 			e = gm_LookupEntityRecordById(((int*) (o + 0x8c))[i]);
 			if (e != 0 && e->home_building.up != 0) {
 				t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e->home_building.up];
-				if (e->active.u8 == t->role_22f) { /* NOLINT(bugprone-branch-clone): keep native role precedence. */
+				if (e->role_id.u8 == t->role_22f) { /* NOLINT(bugprone-branch-clone): keep native role precedence. */
 					(*(int*) (o + 0x14))++;
 				}
-				else if (e->active.u8 == t->role_230) {
+				else if (e->role_id.u8 == t->role_230) {
 					(*(int*) (o + 0x18))++;
 				}
 				else if (t->category == 0x1e && ahm_CheckFlag((unsigned char*) e) != 0) {

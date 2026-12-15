@@ -150,12 +150,12 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 				p + 0x30
 			);
 		}
-		else if (((ENTITY_SLOT*) p)->active.u8) {
+		else if (((ENTITY_SLOT*) p)->role_id.u8) {
 			sprintf(
 				outBuf,
 				"%s %s",
 				txt_GetPackedStringEntry(
-					txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->active.u8],
+					txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->role_id.u8],
 					1,
 					4
 				),

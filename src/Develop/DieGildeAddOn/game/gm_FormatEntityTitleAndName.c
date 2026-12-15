@@ -153,12 +153,12 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 				p + 0x30
 			);
 		}
-		else if (((ENTITY_SLOT*) p)->active.u8) {
+		else if (((ENTITY_SLOT*) p)->role_id.u8) {
 			sprintf(
 				nameOut,
 				"%s %s",
 				io_SelectDelimitedString(
-					txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->active.u8],
+					txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->role_id.u8],
 					1,
 					4
 				),

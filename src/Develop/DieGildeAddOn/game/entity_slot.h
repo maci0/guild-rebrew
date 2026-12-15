@@ -102,7 +102,7 @@ typedef struct ENTITY_SLOT {
 	union { /* +0x165 */
 		char c;
 		unsigned char u8;
-	} active;
+	} role_id;
 	union { /* +0x166 */
 		char c;
 		unsigned char u8;

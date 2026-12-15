@@ -36,7 +36,7 @@ void ai_ArmMeisterWorkers(char* meister, char* building)
 	for (m = 0; m < 0x300; m++) {
 		p = (ENTITY_SLOT*) (gm_EntitySlotTable + m * 0x21c);
 		if (p->entity_index.u16 == 0xffff || p->home_building.p != ((ENTITY_SLOT*) meister)->home_building.p ||
-			p->active.c == 0 || p->f_184.p == 0 || *(int*) (p->f_184.p + 0x2c) != *(int*) (p->home_building.p + 1)) {
+			p->role_id.c == 0 || p->f_184.p == 0 || *(int*) (p->f_184.p + 0x2c) != *(int*) (p->home_building.p + 1)) {
 			continue;
 		}
 		found = 0;

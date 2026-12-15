@@ -98,7 +98,7 @@ void he_RunRohstoffsuchen(char* event)
 			if (entity != 0) {
 				count++;
 				++valid;
-				if ((entity->active.c == 0x1b || entity->active.c == 0x1c) && (entity->f_1b4.u8 & 1) != 0) {
+				if ((entity->role_id.c == 0x1b || entity->role_id.c == 0x1c) && (entity->f_1b4.u8 & 1) != 0) {
 					valid--;
 				}
 			}

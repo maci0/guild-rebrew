@@ -59,7 +59,7 @@ int gm_HandleDrainWorkerHealthMsg(int* input)
 			break;
 		}
 		rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i]);
-		if (rec->entity_state.u8 != 0xffff && rec->home_building.p == chosen && rec->active.c != 0) {
+		if (rec->entity_state.u8 != 0xffff && rec->home_building.p == chosen && rec->role_id.c != 0) {
 			ents[m++] = (char*) rec;
 		}
 	}
