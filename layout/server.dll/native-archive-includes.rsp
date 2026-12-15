@@ -43,7 +43,7 @@
 /INCLUDE:_extra_blbits
 /INCLUDE:_extra_dbits
 /INCLUDE:_extra_lbits
-/INCLUDE:_g_file_extension_names
+/INCLUDE:_vfs_ArchiveExtensions
 /INCLUDE:_unz_copyright
 /INCLUDE:_g_type_multipliers
 /INCLUDE:_g_type_adjustments_secondary_count

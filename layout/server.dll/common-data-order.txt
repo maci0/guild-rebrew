@@ -19,7 +19,7 @@ _length_code
 base_length
 base_dist
 unz_copyright
-g_file_extension_names
+vfs_ArchiveExtensions
 g_type_adjustments
 g_type_adjustments_count
 g_type_adjustments_secondary

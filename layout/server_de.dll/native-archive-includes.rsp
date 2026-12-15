@@ -26,7 +26,7 @@
 /INCLUDE:_deflate_copyright
 /INCLUDE:_inflate_copyright
 /INCLUDE:_unz_copyright
-/INCLUDE:_g_file_extension_names
+/INCLUDE:_vfs_ArchiveExtensions
 /INCLUDE:_mark
 /INCLUDE:_g_type_adjustments
 /INCLUDE:_g_type_adjustments_count

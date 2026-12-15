@@ -41,7 +41,6 @@ typedef struct VFS_DIR {
 #define g_vfs_root (*(VFS_DIR**) &vfs_RootDir)
 #define g_vfs_item_pool vfs_ItemPool
 extern const char str_dot_BIN5[];
-#define g_file_extension_names str_dot_BIN5
 VFS_FILE* vfs_FindFile(const char*, VFS_DIR*, VFS_DIR**, char);
 char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
 void* m_PoolAlloc(void*, int, int);
@@ -163,13 +162,13 @@ void vfs_InsertDirectoryFile(
 			if (it->source != 0) {
 				vfs_GetDirPath(it->source, g_vfs_root, old_path);
 				*strrchr(old_path, '/') = 0;
-				strcat(old_path, g_file_extension_names + it->archive * 6);
+				strcat(old_path, str_dot_BIN5 + it->archive * 6);
 				strcat(old_path, " ");
 			}
 			if (source != 0) {
 				vfs_GetDirPath(source, g_vfs_root, new_path);
 				*strrchr(new_path, '/') = 0;
-				strcat(new_path, g_file_extension_names + archive * 6);
+				strcat(new_path, str_dot_BIN5 + archive * 6);
 			}
 			sprintf(msg, "vfs: name collision: \"%s%s\" %s%s", dir_path, name, old_path, new_path);
 			if (offset > it->offset || offset == (unsigned int) -1 || archive < it->archive) {

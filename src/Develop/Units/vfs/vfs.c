@@ -12,6 +12,9 @@ extern char g_zlib_version[];
 #define VFS_ZLIB_VERSION g_zlib_version
 #endif
 #include "../Error/error.h"
+#ifdef __clang__
+struct M_POOL_BLOCK;
+#endif
 #include "../m_alloc/m_alloc.h"
 #include "zlib.h"
 
@@ -40,16 +43,19 @@ typedef struct VFS_INFLATE {
 	int base_off;
 } VFS_INFLATE;
 /* SIZE 0x6c */
+#ifndef __clang__
 extern unsigned int crc32(unsigned int crc, unsigned char* buf, unsigned int len);
 extern int inflate(void* zstrm, int flush);
+#endif
 
 #include "../../DieGildeAddOn/game/entity.h"
 
+#ifndef __clang__
 int gzclose(int);
+#endif
 
 extern char g_stream_pool[];
 #include <string.h>
-
 
 /* shortcut: unproven historical logs preserve SERVER layout; remove after source recovery. */
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -58,7 +64,9 @@ extern char g_stream_pool[];
 #define REBREW_VFS_LAYOUT_LOG(file, line, msg, level) ((void) 0)
 #endif
 extern int unzReadCurrentFile(int zstrm, char* buf, unsigned int total);
+#ifndef __clang__
 extern int gzread(void* handle, char* buf, unsigned int total);
+#endif
 
 #include <ctype.h>
 
@@ -86,7 +94,7 @@ typedef struct {
  * and displace everything after them.  Callers already push/cmp the raw
  * addresses (gm_Open, vfs_OpenStream, vfs_ReadData); nothing names these
  * symbols, but they must occupy this exact span. */
-char s_gzip_mode_rb[4] = { 'r', 'b', 0, 0 };
+char s_gzip_mode_rb[4] = {'r', 'b', 0, 0};
 unsigned int g_gzip_magic_1f = 0x1f;
 
 unsigned int g_gzip_magic_8b = 0x8b;
@@ -98,11 +106,14 @@ unsigned int g_gzip_magic_8b = 0x8b;
  * unlink.obj, bsearch and qsort their members, and mkdir and stricmp are old names that OLDNAMES resolves
  * after LIBCMT's first pass. The tree root and the pending-item pool are the two dwords before the stream
  * pool, as in the client (0x6b7fdc, 0x6b7fe0 below 0x6b7fe4). */
+/* Keep the MSVC CRT declaration order for the native link. */
+/* clang-format off */
 #include <io.h>
 #include <direct.h>
+/* clang-format on */
 
 extern char g_vfs_case_sensitive;
-extern const char g_file_extension_names[];
+extern const char vfs_ArchiveExtensions[];
 
 /* SIZE 0x18 */
 typedef struct VFS_FILE {
@@ -243,7 +254,8 @@ VFS_DIR* vfs_GetSubDir(char* name, VFS_DIR* parent)
 	if (parent != 0) {
 		if (parent->child == 0) {
 			parent->child = n;
-		} else {
+		}
+		else {
 			p = parent->child;
 			while (p->next != 0) {
 				p = p->next;
@@ -286,7 +298,7 @@ int vfs_CompareFileKey(const char* a, const char** b)
 /* ADDRESS: GOLDDE 0x00428140 */
 int vfs_ComparePathNoCase(int a1, int* a2)
 {
-	return strcmpi(a1, *a2);
+	return strcmpi((const char*) a1, (const char*) *a2);
 }
 #endif
 
@@ -303,8 +315,13 @@ VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char
 		return 0;
 	}
 	if (dir->count > 0 && dir->loaded != 0) {
-		f = (VFS_FILE*) bsearch(name, dir->files, dir->count, sizeof(VFS_FILE),
-			g_vfs_case_sensitive != 0 ? vfs_CompareKeyNoCase : vfs_CompareKey);
+		f = (VFS_FILE*) bsearch(
+			name,
+			dir->files,
+			dir->count,
+			sizeof(VFS_FILE),
+			(int (*)(const void*, const void*))(g_vfs_case_sensitive != 0 ? vfs_CompareKeyNoCase : vfs_CompareKey)
+		);
 		if (f != 0) {
 			*found_dir = dir;
 			return f;
@@ -327,7 +344,15 @@ VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char
  * archive index is lower, and cleared when it repeats the offset with no
  * source; a pending-list collision also formats a message that is unused. */
 /* ADDRESS: GOLDDE 0x00428200 */
-void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
+void vfs_AddFile(
+	char* name,
+	VFS_DIR* dir,
+	VFS_DIR* source,
+	int stamp,
+	int packed,
+	unsigned int archive,
+	unsigned int offset
+)
 {
 	VFS_FILE* f;
 	VFS_FILE* mem;
@@ -360,13 +385,15 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 					mid = (lo + hi) >> 1;
 					if (vfs_CompareNames(name, dir->files[mid].name) > 0) {
 						lo = mid + 1;
-					} else {
+					}
+					else {
 						hi = mid - 1;
 					}
 				}
 				if (mid >= dir->count) {
 					mid = dir->count;
-				} else if (vfs_CompareNames(name, dir->files[mid].name) > 0) {
+				}
+				else if (vfs_CompareNames(name, dir->files[mid].name) > 0) {
 					mid++;
 				}
 				len = strlen(name) + 1;
@@ -423,7 +450,8 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 				m_FreeTracked(dir->files);
 				dir->files = mem;
 				f = (VFS_FILE*) ((char*) mem + off);
-			} else {
+			}
+			else {
 				dir->count = 0;
 				dir->files = (VFS_FILE*) m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
 				names = (char*) (dir->files + 1);
@@ -445,7 +473,8 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 			f->source = source;
 			f->stamp = stamp;
 			f->packed = packed;
-		} else if (offset == f->offset && source == 0) {
+		}
+		else if (offset == f->offset && source == 0) {
 			f->source = 0;
 			f->stamp = 0;
 			f->packed = 0;
@@ -462,13 +491,13 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 			if (it->source != 0) {
 				vfs_GetDirPath(it->source, g_vfs_root, old_path);
 				*strrchr(old_path, '/') = 0;
-				strcat(old_path, g_file_extension_names + it->archive * 6);
+				strcat(old_path, vfs_ArchiveExtensions + it->archive * 6);
 				strcat(old_path, " ");
 			}
 			if (source != 0) {
 				vfs_GetDirPath(source, g_vfs_root, new_path);
 				*strrchr(new_path, '/') = 0;
-				strcat(new_path, g_file_extension_names + archive * 6);
+				strcat(new_path, vfs_ArchiveExtensions + archive * 6);
 			}
 			sprintf(msg, "vfs: name collision: \"%s%s\" %s%s", dir_path, name, old_path, new_path);
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
@@ -479,7 +508,8 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 				it->stamp = stamp;
 				it->packed = packed;
 				it->archive = archive;
-			} else if (offset == it->offset && source == 0) {
+			}
+			else if (offset == it->offset && source == 0) {
 				it->source = 0;
 				it->stamp = 0;
 				it->packed = 0;
@@ -492,7 +522,8 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 	if (dir->items == 0) {
 		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
 		dir->items = it;
-	} else {
+	}
+	else {
 		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
 		prev->next = it;
 	}
@@ -506,7 +537,15 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 }
 
 /* Adds a file path below parent: creates the directories of its path, then the file. */
-void vfs_AddPath(char* path, VFS_DIR* parent, VFS_DIR* source, int stamp, int packed, unsigned int archive, unsigned int offset)
+void vfs_AddPath(
+	char* path,
+	VFS_DIR* parent,
+	VFS_DIR* source,
+	int stamp,
+	int packed,
+	unsigned int archive,
+	unsigned int offset
+)
 {
 	char buf[0x100];
 	char part[0x100];
@@ -619,10 +658,12 @@ void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 		dir->items = 0;
 		if (g_vfs_case_sensitive != 0) {
 			qsort(dir->files, dir->count, sizeof(VFS_FILE), vfs_CompareFilesNoCase);
-		} else {
-			qsort(dir->files, dir->count, sizeof(VFS_FILE), vfs_CompareFiles);
 		}
-	} else if (dir->items == 0) {
+		else {
+			qsort(dir->files, dir->count, sizeof(VFS_FILE), (int (*)(const void*, const void*)) vfs_CompareFiles);
+		}
+	}
+	else if (dir->items == 0) {
 		dir->count = 0;
 	}
 	dir->loaded = 1;
@@ -754,7 +795,8 @@ VFS_FILE* vfs_LookupPath(char* path, VFS_DIR* root, VFS_DIR** found_dir)
 	}
 	if (name[0] == '*') {
 		f = vfs_FindFile(name + 1, dir, &dir, 1);
-	} else {
+	}
+	else {
 		f = vfs_FindFile(name, dir, &dir, 0);
 	}
 	if (f != 0) {
@@ -788,7 +830,8 @@ char* vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 				strcpy(out, tmp);
 			}
 			return out;
-		} else {
+		}
+		else {
 			out[strlen(out) - 1] = 0;
 			p = dir;
 			while (p->parent != 0 && p->parent != stop) {
@@ -798,7 +841,8 @@ char* vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 				strcpy(out, tmp);
 			}
 		}
-	} else {
+	}
+	else {
 		strcpy(out, file->name);
 	}
 	return out;
@@ -827,7 +871,8 @@ char* vfs_FormatFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 				strcpy(out, tmp);
 			}
 			return out;
-		} else {
+		}
+		else {
 			out[strlen(out) - 1] = 0;
 			p = dir;
 			while (p->parent != 0 && p->parent != stop) {
@@ -837,7 +882,8 @@ char* vfs_FormatFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 				strcpy(out, tmp);
 			}
 		}
-	} else {
+	}
+	else {
 		strcpy(out, file->name);
 	}
 	return out;
@@ -933,7 +979,8 @@ char* vfs_GetRelativePath(const char* path, VFS_DIR* dir, char* out)
 					break;
 				}
 			}
-		} else {
+		}
+		else {
 			for (i = 0; i < len; i++) {
 				if (i >= nlen || cur->name[i] != buf[i]) {
 					break;
@@ -942,7 +989,12 @@ char* vfs_GetRelativePath(const char* path, VFS_DIR* dir, char* out)
 		}
 		if (i != nlen) {
 			/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-			REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 750, "vfs_GetRelativePath(): path is outside the root", 1);
+			REBREW_VFS_LAYOUT_LOG(
+				"D:\\Develop\\Units\\vfs\\vfs.c",
+				750,
+				"vfs_GetRelativePath(): path is outside the root",
+				1
+			);
 			return 0;
 		}
 		strcpy(tmp, buf + i);
@@ -964,7 +1016,8 @@ char* vfs_GetDirPathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 	if (dir != 0) {
 		if (dir != stop) {
 			vfs_GetDirPath(dir, stop, out);
-		} else {
+		}
+		else {
 			strcpy(out, "");
 		}
 		return out;
@@ -1006,7 +1059,7 @@ int vfs_ResolvePath(int path, int root, int a3, int a4)
 #if defined(REBREW_GOLD)
 		vfs_BuildFilePath((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
 #else
-		vfs_FormatFilePath((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
+		vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) root, (VFS_DIR*) a3, (char*) a4);
 #endif
 		return a4;
 	}
@@ -1046,11 +1099,12 @@ VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 	n = strlen(dirpath) - 1;
 	if ((n <= 0 || (dirpath[n] != '/' && dirpath[n] != '\\')) && ext != 0) {
 		for (i = 0; i <= 6; i++) {
-			if (vfs_CompareNames(ext, g_file_extension_names + i * 6) == 0) {
+			if (vfs_CompareNames(ext, vfs_ArchiveExtensions + i * 6) == 0) {
 				vfs_ScanArchive(dirpath, parent, i);
 			}
 		}
-	} else {
+	}
+	else {
 		if (dirpath[strlen(dirpath) - 1] != '/') {
 			strcat(dirpath, "/");
 		}
@@ -1069,10 +1123,12 @@ VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 				if (s != 0) {
 					strcpy(name, s + 1);
 					strcat(name, "/");
-				} else {
+				}
+				else {
 					strcpy(name, "");
 				}
-			} else {
+			}
+			else {
 				strcpy(name, dirpath);
 			}
 			dir = vfs_GetSubDir(name, parent);
@@ -1093,7 +1149,7 @@ VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 				ext = strrchr(buf, '.');
 				if (ext != 0) {
 					for (i = 0; i <= 6; i++) {
-						if (vfs_CompareNames(ext, g_file_extension_names + i * 6) == 0) {
+						if (vfs_CompareNames(ext, vfs_ArchiveExtensions + i * 6) == 0) {
 							strcpy(sub, dirpath);
 							strcat(sub, buf);
 							vfs_ScanDir(sub, dir);
@@ -1106,10 +1162,17 @@ VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 				}
 				FileTimeToLocalFileTime(&fd.ftLastWriteTime, &ft);
 				FileTimeToSystemTime(&ft, &st);
-				vfs_AddFile(buf, dir, 0, 0, 0, 0,
-					((unsigned long) (st.wYear - 1980) << 25) | ((unsigned long) st.wMonth << 21)
-					 | ((unsigned long) st.wDay << 16) | ((unsigned long) st.wHour << 11)
-					 | ((unsigned long) st.wMinute << 5) | (st.wSecond >> 1));
+				vfs_AddFile(
+					buf,
+					dir,
+					0,
+					0,
+					0,
+					0,
+					((unsigned long) (st.wYear - 1980) << 25) | ((unsigned long) st.wMonth << 21) |
+						((unsigned long) st.wDay << 16) | ((unsigned long) st.wHour << 11) |
+						((unsigned long) st.wMinute << 5) | (st.wSecond >> 1)
+				);
 			} while (FindNextFileA(h, &fd));
 			FindClose(h);
 		}
@@ -1119,7 +1182,6 @@ VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 	}
 	return dir;
 }
-
 
 #if !defined(REBREW_SERVER)
 /* Mounts path below parent: a .BIN archive directly, or a directory tree whose
@@ -1155,11 +1217,12 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 	n = strlen(dirpath) - 1;
 	if ((n <= 0 || (dirpath[n] != '/' && dirpath[n] != '\\')) && ext != 0) {
 		for (i = 0; i <= 6; i++) {
-			if (vfs_CompareNames(ext, g_file_extension_names + i * 6) == 0) {
+			if (vfs_CompareNames(ext, vfs_ArchiveExtensions + i * 6) == 0) {
 				vfs_ScanArchive(dirpath, parent, i);
 			}
 		}
-	} else {
+	}
+	else {
 		if (dirpath[strlen(dirpath) - 1] != '/') {
 			strcat(dirpath, "/");
 		}
@@ -1178,10 +1241,12 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 				if (s != 0) {
 					strcpy(name, s + 1);
 					strcat(name, "/");
-				} else {
+				}
+				else {
 					strcpy(name, "");
 				}
-			} else {
+			}
+			else {
 				strcpy(name, dirpath);
 			}
 			dir = vfs_GetSubDir(name, parent);
@@ -1202,7 +1267,7 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 				ext = strrchr(buf, '.');
 				if (ext != 0) {
 					for (i = 0; i <= 6; i++) {
-						if (vfs_CompareNames(ext, g_file_extension_names + i * 6) == 0) {
+						if (vfs_CompareNames(ext, vfs_ArchiveExtensions + i * 6) == 0) {
 							strcpy(sub, dirpath);
 							strcat(sub, buf);
 							vfs_MountPath(sub, dir);
@@ -1215,10 +1280,17 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 				}
 				FileTimeToLocalFileTime(&fd.ftLastWriteTime, &ft);
 				FileTimeToSystemTime(&ft, &st);
-				vfs_AddFile(buf, dir, 0, 0, 0, 0,
-					((unsigned long) (st.wYear - 1980) << 25) | ((unsigned long) st.wMonth << 21)
-					 | ((unsigned long) st.wDay << 16) | ((unsigned long) st.wHour << 11)
-					 | ((unsigned long) st.wMinute << 5) | (st.wSecond >> 1));
+				vfs_AddFile(
+					buf,
+					dir,
+					0,
+					0,
+					0,
+					0,
+					((unsigned long) (st.wYear - 1980) << 25) | ((unsigned long) st.wMonth << 21) |
+						((unsigned long) st.wDay << 16) | ((unsigned long) st.wHour << 11) |
+						((unsigned long) st.wMinute << 5) | (st.wSecond >> 1)
+				);
 			} while (FindNextFileA(h, &fd));
 			FindClose(h);
 		}
@@ -1231,7 +1303,16 @@ VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 #endif
 
 char* unzOpen(const char* path);
-int unzGetCurrentFileInfo(char* file, unsigned long* info, char* name, unsigned long name_size, void* extra, unsigned long extra_size, char* comment, unsigned long comment_size);
+int unzGetCurrentFileInfo(
+	char* file,
+	unsigned long* info,
+	char* name,
+	unsigned long name_size,
+	void* extra,
+	unsigned long extra_size,
+	char* comment,
+	unsigned long comment_size
+);
 int unzGetFilePos(char* file, unsigned long* pos, unsigned long* num);
 int unzGoToNextFile(char* file);
 
@@ -1258,7 +1339,8 @@ void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
 	name = strrchr(buf, '/');
 	if (name == 0) {
 		name = buf;
-	} else {
+	}
+	else {
 		name++;
 	}
 	strcat(name, "/");
@@ -1309,7 +1391,6 @@ void vfs_FreeDirs(VFS_DIR* n)
 	}
 }
 
-
 /* Creates every missing directory of path below dir. */
 /* ADDRESS: GOLDDE 0x004295d0 */
 /* ADDRESS: GOLD 0x004302e0 */
@@ -1349,10 +1430,16 @@ char vfs_MakeDirs(char* path, VFS_DIR* dir)
 			if (h == -1) {
 				if (mkdir(cur) != 0) {
 					/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-					REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1015, "vfs_MakeDirs(): Can't create directory", 1);
+					REBREW_VFS_LAYOUT_LOG(
+						"D:\\Develop\\Units\\vfs\\vfs.c",
+						1015,
+						"vfs_MakeDirs(): Can't create directory",
+						1
+					);
 					return 0;
 				}
-			} else {
+			}
+			else {
 				_findclose(h);
 			}
 			strcpy(rest, p);
@@ -1379,7 +1466,8 @@ char vfs_RemoveFile(char* path, VFS_DIR* root)
 			if (--d->count == 0) {
 				m_FreeTracked(d->files);
 				d->files = 0;
-			} else {
+			}
+			else {
 				memmove(e, e + 1, (d->count - (e - d->files)) * sizeof(VFS_FILE));
 			}
 			return remove(buf) == 0;
@@ -1455,7 +1543,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				return 0;
 			}
 			vfs_GetFilePath(0, file->source, 0, arch);
-			strcat(arch, g_file_extension_names + file->archive * 6);
+			strcat(arch, vfs_ArchiveExtensions + file->archive * 6);
 			vfs_ToBackslashes(arch);
 			zip = unzOpen(arch);
 			if (zip == 0) {
@@ -1506,7 +1594,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		vfs_ToBackslashes(arch);
 		if (packed) {
 			h = gzopen(arch, modes[binary]);
-		} else {
+		}
+		else {
 			h = fopen(arch, modes[binary]);
 		}
 		if (h == 0) {
@@ -1557,7 +1646,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 	vfs_ToBackslashes(arch);
 	if (packed) {
 		h = gzopen(arch, modes[binary]);
-	} else {
+	}
+	else {
 		h = fopen(arch, modes[binary]);
 	}
 	if (h == 0) {
@@ -1598,7 +1688,11 @@ typedef struct {
 
 int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
 int unzOpenCurrentFile(char* file);
+#ifdef __clang__
+void ReportClientMessage(const char*);
+#else
 void ReportClientMessage(char*);
+#endif
 
 /* ADDRESS: GOLDTL 0x0042ff50 */
 /* ADDRESS: GOLDDE 0x00429760 */
@@ -1621,8 +1715,9 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 	unsigned long info[0x14];
 
 	stream = 0;
-	if (!path || !*path || !mode || !root)
+	if (!path || !*path || !mode || !root) {
 		return stream;
+	}
 	read = 1;
 	binary = 1;
 	packed = 1;
@@ -1650,20 +1745,22 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 	}
 	if (read) {
 		file = (VFS_FILE_42ff50*) vfs_LookupPath(path, root, &dir);
-		if (!file)
+		if (!file) {
 			goto not_found;
+		}
 		if (file->source) {
 			if (!binary) {
 				ReportClientMessage("Unsupported Read-Mode in vfs:Open (textfile inside zip)");
 				return 0;
 			}
-			vfs_FormatFilePath(0, (char*) file->source, 0, arch);
-			strcat(arch, g_file_extension_names + file->archive * 6);
+			vfs_FormatFilePath(0, (VFS_DIR*) file->source, 0, arch);
+			strcat(arch, vfs_ArchiveExtensions + file->archive * 6);
 			vfs_ToBackslashes(arch);
 			zip = unzOpen(arch);
-			if (!zip)
+			if (!zip) {
 				goto not_found;
-			vfs_FormatFilePath((unsigned int*) file, (char*) dir, (char*) file->source, entry);
+			}
+			vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) dir, (VFS_DIR*) file->source, entry);
 			strupr(entry);
 			if ((unsigned long) file->stamp > 0) {
 				err = unzGoToFilePos(zip, file->stamp, file->packed);
@@ -1671,20 +1768,23 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 					strupr(name);
 					vfs_ToSlashes(name);
 					if (info[8] > 0 && strcmp(entry, name) == 0) {
-						if (unzOpenCurrentFile(zip) != 0)
+						if (unzOpenCurrentFile(zip) != 0) {
 							goto close_zip;
-allocate_member:
+						}
+					allocate_member:
 						stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b2 = 1;
 						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b4 = 1;
 						*(char**) (stream + 0x100) = zip;
 						goto opened;
 					}
-				} else {
+				}
+				else {
 					goto close_zip;
 				}
-				if (err != 0)
+				if (err != 0) {
 					goto close_zip;
+				}
 				goto allocate_member;
 			}
 			do {
@@ -1692,33 +1792,36 @@ allocate_member:
 					strupr(name);
 					vfs_ToSlashes(name);
 					if (info[8] > 0 && strcmp(entry, name) == 0) {
-						if (unzOpenCurrentFile(zip) == 0)
+						if (unzOpenCurrentFile(zip) == 0) {
 							goto allocate_member;
+						}
 						break;
 					}
 				}
 			} while (unzGoToNextFile(zip) == 0);
-close_zip:
+		close_zip:
 			unzClose(zip);
-not_found:
+		not_found:
 			sprintf(entry, "vfs_Tfopen: Could not find \"%s\"!!", path);
 			return stream;
 		}
 		modes[0] = "rt";
 		modes[1] = "rb";
-		vfs_FormatFilePath((unsigned int*) file, (char*) dir, 0, arch);
+		vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) dir, 0, arch);
 		vfs_ToBackslashes(arch);
 		if (packed) {
 			h = gzopen(arch, modes[binary]);
-		} else {
+		}
+		else {
 			h = fopen(arch, modes[binary]);
 		}
-		if (h == 0)
+		if (h == 0) {
 			goto not_found;
+		}
 		stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b4 = 0;
-opened:
+	opened:
 		strcpy(stream, path);
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b5 = 0;
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->read = 1;
@@ -1726,7 +1829,8 @@ opened:
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->compressed = packed;
 		vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
 		return stream;
-	} else {
+	}
+	else {
 		for (p = path; *p && (*p == '\\' || *p == '/'); p++) {
 		}
 		strcpy(name, p);
@@ -1735,8 +1839,9 @@ opened:
 		vfs_NormalizeCase(name);
 		file = (VFS_FILE_42ff50*) vfs_LookupPath(name, root, &dir);
 		if (!file || file->source) {
-			if (!vfs_MakeDirs(entry, root))
+			if (!vfs_MakeDirs(entry, root)) {
 				return 0;
+			}
 			if (!file) {
 				vfs_AddFilePath(name, root, 0, 0, 0, 0, -1);
 				file = (VFS_FILE_42ff50*) vfs_LookupPath(name, root, &dir);
@@ -1748,15 +1853,17 @@ opened:
 			file->offset = -1;
 			file->source = 0;
 			file->stamp = 0;
-			vfs_FormatFilePath((unsigned int*) file, (char*) dir, 0, arch);
+			vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) dir, 0, arch);
 			vfs_ToBackslashes(arch);
 			if (packed) {
 				h = gzopen(arch, modes[binary]);
-			} else {
+			}
+			else {
 				h = fopen(arch, modes[binary]);
 			}
-			if (h == 0)
+			if (h == 0) {
 				return stream;
+			}
 			stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 			*(void**) (stream + 0x100) = h;
 			strcpy(stream, path);
@@ -1787,10 +1894,11 @@ int CloseVfsStream(void* stream)
 		if (*(unsigned char*) ((char*) stream + 0x13c) & 0x20) {
 			if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
 				if (*(unsigned char*) ((char*) stream + 0x13c) & 1) {
-					inflateEnd((char*) stream + 0x100);
-				} else {
-					deflate((char*) stream + 0x100, 4);
-					deflateEnd((char*) stream + 0x100);
+					inflateEnd((z_streamp) ((char*) stream + 0x100));
+				}
+				else {
+					deflate((z_streamp) ((char*) stream + 0x100), 4);
+					deflateEnd((z_streamp) ((char*) stream + 0x100));
 					if (*(unsigned int*) ((char*) stream + 0x110) >= 8) {
 						write_cursor = *(char**) ((char*) stream + 0x10c);
 						value = *(unsigned int*) ((char*) stream + 0x138);
@@ -1816,17 +1924,21 @@ int CloseVfsStream(void* stream)
 			if (!(*(unsigned char*) ((char*) stream + 0x13c) & 1)) {
 				result = *(unsigned int*) ((char*) stream + 0x114);
 			}
-		} else {
-				if (*(void**) ((char*) stream + 0x100) != 0) {
-					if ((*(unsigned char*) ((char*) stream + 0x13c) & 1) && (*(unsigned char*) ((char*) stream + 0x13c) & 0x10)) {
-						unzCloseCurrentFile(*(void**) ((char*) stream + 0x100));
-						unzClose(*(void**) ((char*) stream + 0x100));
-					} else if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
-						gzclose((int) *(void**) ((char*) stream + 0x100));
-					} else {
-						fclose(*(void**) ((char*) stream + 0x100));
-					}
+		}
+		else {
+			if (*(void**) ((char*) stream + 0x100) != 0) {
+				if ((*(unsigned char*) ((char*) stream + 0x13c) & 1) &&
+					(*(unsigned char*) ((char*) stream + 0x13c) & 0x10)) {
+					unzCloseCurrentFile(*(void**) ((char*) stream + 0x100));
+					unzClose(*(void**) ((char*) stream + 0x100));
 				}
+				else if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
+					gzclose(*(void**) ((char*) stream + 0x100));
+				}
+				else {
+					fclose(*(void**) ((char*) stream + 0x100));
+				}
+			}
 		}
 		vfs_OpenStreamCount--;
 		m_pool_free((int*) &g_stream_pool, stream);
@@ -1851,10 +1963,11 @@ int CloseVfsStream(void* stream)
 		if (*(unsigned char*) ((char*) stream + 0x13c) & 0x20) {
 			if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
 				if (*(unsigned char*) ((char*) stream + 0x13c) & 1) {
-					inflateEnd((char*) stream + 0x100);
-				} else {
-					deflate((char*) stream + 0x100, 4);
-					deflateEnd((char*) stream + 0x100);
+					inflateEnd((z_streamp) ((char*) stream + 0x100));
+				}
+				else {
+					deflate((z_streamp) ((char*) stream + 0x100), 4);
+					deflateEnd((z_streamp) ((char*) stream + 0x100));
 					if (*(unsigned int*) ((char*) stream + 0x110) >= 8) {
 						write_cursor = *(char**) ((char*) stream + 0x10c);
 						value = *(unsigned int*) ((char*) stream + 0x138);
@@ -1880,17 +1993,21 @@ int CloseVfsStream(void* stream)
 			if (!(*(unsigned char*) ((char*) stream + 0x13c) & 1)) {
 				result = *(unsigned int*) ((char*) stream + 0x114);
 			}
-		} else {
-				if (*(void**) ((char*) stream + 0x100) != 0) {
-					if ((*(unsigned char*) ((char*) stream + 0x13c) & 1) && (*(unsigned char*) ((char*) stream + 0x13c) & 0x10)) {
-						unzCloseCurrentFile(*(void**) ((char*) stream + 0x100));
-						unzClose(*(void**) ((char*) stream + 0x100));
-					} else if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
-						vfs_FlushAndClose((int) *(void**) ((char*) stream + 0x100));
-					} else {
-						fclose(*(void**) ((char*) stream + 0x100));
-					}
+		}
+		else {
+			if (*(void**) ((char*) stream + 0x100) != 0) {
+				if ((*(unsigned char*) ((char*) stream + 0x13c) & 1) &&
+					(*(unsigned char*) ((char*) stream + 0x13c) & 0x10)) {
+					unzCloseCurrentFile(*(void**) ((char*) stream + 0x100));
+					unzClose(*(void**) ((char*) stream + 0x100));
 				}
+				else if (*(unsigned char*) ((char*) stream + 0x13c) & 8) {
+					vfs_FlushAndClose((int) *(void**) ((char*) stream + 0x100));
+				}
+				else {
+					fclose(*(void**) ((char*) stream + 0x100));
+				}
+			}
 		}
 		vfs_OpenStreamCount--;
 		m_pool_free((int*) g_stream_pool, stream);
@@ -2023,7 +2140,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 		}
 		*(unsigned char*) (stream + 0x13c) = (unsigned char) (flags & ~4);
 		if ((unsigned int) *(unsigned char*) buf != *(unsigned int*) &g_gzip_magic_1f ||
-		    (unsigned int) *(unsigned char*) (buf + 1) != *(unsigned int*) &g_gzip_magic_8b) {
+			(unsigned int) *(unsigned char*) (buf + 1) != *(unsigned int*) &g_gzip_magic_8b) {
 			goto done;
 		}
 		sprintf(name, "vfs: gz-compressed file (\"%s\") in zip found!", stream);
@@ -2039,9 +2156,9 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 		goto done;
 	}
 #if defined(REBREW_SERVERDE)
-	result = fread(buf, size, count, src);
+	result = fread(buf, size, count, (FILE*) src);
 #else
-	result = fread(buf, size, count, *(char**) zstrm);
+	result = fread(buf, size, count, *(FILE**) zstrm);
 #endif
 done:
 	return result;
@@ -2141,10 +2258,9 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 		if ((unsigned int) result < 2) {
 			goto done;
 		}
-		*(unsigned char*) (stream + 0x13c) =
-		    (unsigned char) (flags & ~4);
+		*(unsigned char*) (stream + 0x13c) = (unsigned char) (flags & ~4);
 		if (*(unsigned char*) buf != *(int*) &g_gzip_magic_1f ||
-		    *((unsigned char*) buf + 1) != *(int*) &g_gzip_magic_8b) {
+			*((unsigned char*) buf + 1) != *(int*) &g_gzip_magic_8b) {
 			goto done;
 		}
 		sprintf(name, "vfs: gz-compressed file (\"%s\") in zip found!", stream);
@@ -2166,40 +2282,44 @@ int vfs_InflateClientStream(z_streamp, int);
 /* ADDRESS: GOLD 0x00430bd0 */
 int vfs_ReadData(char* buffer, int size, int count, char* file)
 {
-    unsigned int bytes;
-    unsigned int result;
-    unsigned char flags;
-    unsigned char memory;
-    void* copySrc;
-    char text[0x100];
+	unsigned int bytes;
+	unsigned int result;
+	unsigned char flags;
+	unsigned char memory;
+	void* copySrc;
+	char text[0x100];
 
-    result = (unsigned int) -1;
-    if (!file)
-        goto done;
-    flags = (unsigned char) file[0x13c];
-    if (!(flags & 1) || (!*(void**) (file + 0x100) && !(flags & 0x20)))
-        goto done;
-    bytes = (unsigned int) size * (unsigned int) count;
-    memory = (flags >> 5) & 1;
-    if (memory && !(flags & 8) && *(unsigned int*) (file + 0x104) < bytes)
-        bytes = *(unsigned int*) (file + 0x104);
-    if (!bytes) {
-        result = bytes;
-        goto done;
-    }
-    if (!buffer)
-        goto done;
-    if (memory) {
-        if (flags & 8) {
-            *(void**) (file + 0x10c) = buffer;
-            *(unsigned int*) (file + 0x110) = bytes;
-            vfs_InflateClientStream((z_streamp) (file + 0x100), 2);
-            result = bytes - *(unsigned int*) (file + 0x110);
-            goto done;
-        }
-        copySrc = *(void**) (file + 0x100);
-        /* Reviewed original operand-homed copy core at 0x430c99..ba. */
-        __asm {
+	result = (unsigned int) -1;
+	if (!file) {
+		goto done;
+	}
+	flags = (unsigned char) file[0x13c];
+	if (!(flags & 1) || (!*(void**) (file + 0x100) && !(flags & 0x20))) {
+		goto done;
+	}
+	bytes = (unsigned int) size * (unsigned int) count;
+	memory = (flags >> 5) & 1;
+	if (memory && !(flags & 8) && *(unsigned int*) (file + 0x104) < bytes) {
+		bytes = *(unsigned int*) (file + 0x104);
+	}
+	if (!bytes) {
+		result = bytes;
+		goto done;
+	}
+	if (!buffer) {
+		goto done;
+	}
+	if (memory) {
+		if (flags & 8) {
+			*(void**) (file + 0x10c) = buffer;
+			*(unsigned int*) (file + 0x110) = bytes;
+			vfs_InflateClientStream((z_streamp) (file + 0x100), 2);
+			result = bytes - *(unsigned int*) (file + 0x110);
+			goto done;
+		}
+		copySrc = *(void**) (file + 0x100);
+		/* Reviewed original operand-homed copy core at 0x430c99..ba. */
+		__asm {
             mov edi, buffer
             mov esi, copySrc
             mov ebx, bytes
@@ -2215,38 +2335,38 @@ int vfs_ReadData(char* buffer, int size, int count, char* file)
         read_tail:
             add ecx, ebx
             rep movsb
-        }
-        result = bytes;
-        *(char**) (file + 0x100) += bytes;
-        {
-            unsigned int avail;
-            unsigned int consumed;
-            avail = *(unsigned int*) (file + 0x104);
-            consumed = *(unsigned int*) (file + 0x108);
-            avail -= bytes;
-            consumed += bytes;
-            *(unsigned int*) (file + 0x104) = avail;
-            *(unsigned int*) (file + 0x108) = consumed;
-        }
-        goto done;
-    }
-    if (flags & 0x10) {
-        result = unzReadCurrentFile(*(int*) (file + 0x100), buffer, bytes);
-        if ((file[0x13c] & 4) && result >= 2) {
-            file[0x13c] &= 0xfb;
-            if (((unsigned char*) buffer)[0] == *(int*) 0x5f9004 &&
-                ((unsigned char*) buffer)[1] == *(int*) 0x5f9008)
-                sprintf(text, "vfs: gz-compressed file (\"%s\") in zip found!", file);
-        }
-        goto done;
-    }
-    if (flags & 8) {
-        result = gzread(*(gzFile*) (file + 0x100), buffer, bytes);
-        goto done;
-    }
-    result = fread(buffer, (unsigned int) size, (unsigned int) count, *(FILE**) (file + 0x100));
+		}
+		result = bytes;
+		*(char**) (file + 0x100) += bytes;
+		{
+			unsigned int avail;
+			unsigned int consumed;
+			avail = *(unsigned int*) (file + 0x104);
+			consumed = *(unsigned int*) (file + 0x108);
+			avail -= bytes;
+			consumed += bytes;
+			*(unsigned int*) (file + 0x104) = avail;
+			*(unsigned int*) (file + 0x108) = consumed;
+		}
+		goto done;
+	}
+	if (flags & 0x10) {
+		result = unzReadCurrentFile(*(int*) (file + 0x100), buffer, bytes);
+		if ((file[0x13c] & 4) && result >= 2) {
+			file[0x13c] &= 0xfb;
+			if (((unsigned char*) buffer)[0] == *(int*) 0x5f9004 && ((unsigned char*) buffer)[1] == *(int*) 0x5f9008) {
+				sprintf(text, "vfs: gz-compressed file (\"%s\") in zip found!", file);
+			}
+		}
+		goto done;
+	}
+	if (flags & 8) {
+		result = gzread(*(gzFile*) (file + 0x100), buffer, bytes);
+		goto done;
+	}
+	result = fread(buffer, (unsigned int) size, (unsigned int) count, *(FILE**) (file + 0x100));
 done:
-    return (int) result;
+	return (int) result;
 }
 #endif
 
@@ -2423,7 +2543,8 @@ int vfs_fseek(char* s, int off, int whence)
 					if (pos <= off) {
 						if (pos == off) {
 							r = 0;
-						} else {
+						}
+						else {
 							off -= pos;
 							buf = m_alloc(off, "vfs:fseek(inzip,SEEK_SET,skip)");
 							if (unzReadCurrentFile(*(int*) (s + 0x100), (char*) buf, off) == off) {
@@ -2431,7 +2552,8 @@ int vfs_fseek(char* s, int off, int whence)
 							}
 							m_FreeTracked(buf);
 						}
-					} else {
+					}
+					else {
 						unzCloseCurrentFile(*(char**) (s + 0x100));
 						if (unzOpenCurrentFile(*(char**) (s + 0x100)) == 0) {
 							buf = m_alloc(off, "vfs:fseek(inzip,SEEK_SET,skip)");
@@ -2441,31 +2563,38 @@ int vfs_fseek(char* s, int off, int whence)
 							m_FreeTracked(buf);
 						}
 					}
-				} else if (whence == 1) {
+				}
+				else if (whence == 1) {
 					if (off >= 0) {
 						if (off == 0) {
 							r = 0;
-						} else {
+						}
+						else {
 							buf = m_alloc(off, "vfs:fseek(inzip,SEEK_CUR,skip)");
 							if (unzReadCurrentFile(*(int*) (s + 0x100), (char*) buf, off) == off) {
 								r = 0;
 							}
 							m_FreeTracked(buf);
 						}
-					} else {
+					}
+					else {
 						ReportMessage("Unsupported vfs_fseek(inzip,SEEK_CUR)");
 					}
-				} else {
+				}
+				else {
 					ReportMessage("Unsupported vfs_fseek(inzip,SEEK_END)");
 				}
-			} else if (s[0x13c] & 8) {
+			}
+			else if (s[0x13c] & 8) {
 				r = gzseek(*(void**) (s + 0x100), off, whence);
 				r = r != -1 ? 0 : -1;
-			} else {
+			}
+			else {
 				r = fseek(*(FILE**) (s + 0x100), off, whence);
 				r = r != 0 ? -1 : 0;
 			}
-		} else {
+		}
+		else {
 			ReportMessage("Seeking only supported in read-only files");
 		}
 	}
@@ -2487,17 +2616,22 @@ long vfs_ftell(char* a)
 		if (h != 0 || ((vfs_mode_bits*) (a + 0x13c))->b5) {
 			if (((vfs_mode_bits*) (a + 0x13c))->b5) {
 				r = *(long*) (a + 0x108);
-			} else if (((vfs_mode_bits*) (a + 0x13c))->read) {
+			}
+			else if (((vfs_mode_bits*) (a + 0x13c))->read) {
 				if (((vfs_mode_bits*) (a + 0x13c))->b4) {
 					r = unztell(h);
-				} else if (((vfs_mode_bits*) (a + 0x13c))->compressed) {
+				}
+				else if (((vfs_mode_bits*) (a + 0x13c))->compressed) {
 					r = gztell(h);
-				} else {
+				}
+				else {
 					r = ftell(h);
 				}
-			} else if (((vfs_mode_bits*) (a + 0x13c))->compressed) {
+			}
+			else if (((vfs_mode_bits*) (a + 0x13c))->compressed) {
 				r = gztell(h);
-			} else {
+			}
+			else {
 				r = ftell(h);
 			}
 		}
@@ -2532,17 +2666,22 @@ long vfs_TellStream(char* a)
 		if (h != 0 || ((VfsFlags*) (a + 0x13c))->mem) {
 			if (((VfsFlags*) (a + 0x13c))->mem) {
 				r = *(long*) (a + 0x108);
-			} else if (((VfsFlags*) (a + 0x13c))->plain) {
+			}
+			else if (((VfsFlags*) (a + 0x13c))->plain) {
 				if (((VfsFlags*) (a + 0x13c))->zip) {
 					r = unztell(h);
-				} else if (((VfsFlags*) (a + 0x13c))->gz) {
+				}
+				else if (((VfsFlags*) (a + 0x13c))->gz) {
 					r = gztell(h);
-				} else {
+				}
+				else {
 					r = ftell((FILE*) (h));
 				}
-			} else if (((VfsFlags*) (a + 0x13c))->gz) {
+			}
+			else if (((VfsFlags*) (a + 0x13c))->gz) {
 				r = gztell(h);
-			} else {
+			}
+			else {
 				r = ftell((FILE*) (h));
 			}
 		}
@@ -2570,7 +2709,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		goto done;
 	}
 	for (path_cursor = mode_flags; *path_cursor != 0; path_cursor++) {
-	switch (toupper(*path_cursor)) {
+		switch (toupper(*path_cursor)) {
 		case 'N':
 			mode18 = 0;
 			mode13 = 0;
@@ -2593,15 +2732,19 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
-			if (size <= 10) {
-				mode18 = 0;
-			} else if (buf[0] == *(int*) &g_gzip_magic_1f && buf[1] == *(int*) &g_gzip_magic_8b) {
-				mode18 = 1;
-				goto inflate_setup;
-			} else {
+			/* Preserve the native gzip header branch order. */
+			if (size <= 10) { /* NOLINT(bugprone-branch-clone) */
 				mode18 = 0;
 			}
-		} else if (mode18 != 0) {
+			else if (buf[0] == *(int*) &g_gzip_magic_1f && buf[1] == *(int*) &g_gzip_magic_8b) {
+				mode18 = 1;
+				goto inflate_setup;
+			}
+			else {
+				mode18 = 0;
+			}
+		}
+		else if (mode18 != 0) {
 			goto inflate_setup;
 		}
 		*(char**) (stream + 0x100) = (char*) buf;
@@ -2645,7 +2788,8 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			goto cleanup;
 		}
 		*(int*) (stream + 0x114) = 0xa;
-	} else {
+	}
+	else {
 		*(char**) (stream + 0x10c) = (char*) buf;
 		*(unsigned int*) (stream + 0x110) = size;
 		*(int*) (stream + 0x114) = 0;
@@ -2728,15 +2872,19 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
-			if (size <= 10) {
-				mode18 = 0;
-			} else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
-				mode18 = 1;
-				goto inflate_setup;
-			} else {
+			/* Preserve the native gzip header branch order. */
+			if (size <= 10) { /* NOLINT(bugprone-branch-clone) */
 				mode18 = 0;
 			}
-		} else if (mode18 != 0) {
+			else if (buf[0] == *(int*) VFS_CLIENT_GZIP_MAGIC_1F && buf[1] == *(int*) VFS_CLIENT_GZIP_MAGIC_8B) {
+				mode18 = 1;
+				goto inflate_setup;
+			}
+			else {
+				mode18 = 0;
+			}
+		}
+		else if (mode18 != 0) {
 			goto inflate_setup;
 		}
 		*(unsigned char**) (stream + 0x100) = buf;
@@ -2780,7 +2928,8 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			goto cleanup;
 		}
 		*(int*) (stream + 0x114) = 0xa;
-	} else {
+	}
+	else {
 		*(unsigned char**) (stream + 0x10c) = buf;
 		*(unsigned int*) (stream + 0x110) = size;
 		*(int*) (stream + 0x114) = 0;
@@ -2802,7 +2951,7 @@ cleanup:
 /* Client-only (TL client 0x430f70, discarded): calls cb for every file of dir and its subdirectories
  * (and dir's later siblings when siblings is set), optionally only for one extension; stops when cb
  * returns 0. dir 0 is the root. */
-char vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (* cb)(VFS_FILE*, VFS_DIR*, void*), void* ctx)
+char vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (*cb)(VFS_FILE*, VFS_DIR*, void*), void* ctx)
 {
 	int i;
 	VFS_FILE* f;
@@ -2831,7 +2980,8 @@ char vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (* cb)(VFS_F
 					return 0;
 				}
 			}
-		} else {
+		}
+		else {
 			for (i = 0, f = dir->files; i < dir->count; i++, f++) {
 				dot = strrchr(f->name, '.');
 				if (dot != 0 && stricmp(dot + 1, ext) == 0) {
@@ -2891,8 +3041,9 @@ int vfs_init(char* name, char flag)
 void vfs_exit(char verbose)
 {
 
-
+#ifndef __clang__
 	extern void m_pool_free_all(void* head);
+#endif
 	int it[3];
 	char buf[0x100];
 	char* s;

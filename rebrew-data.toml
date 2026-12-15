@@ -11000,14 +11000,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025314"]
 file = "src/Develop/Units/vfs/readonly_strings.c"
-name = "g_file_extension_names"
+name = "vfs_ArchiveExtensions"
 kind = "GLOBAL"
 type = "const char[41]"
 size = 41
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T07:34:39+00:00"
+status = "EXACT"
 
 ["SERVER.0x10025314".verification]
 status = "EXACT"
@@ -116010,26 +116010,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x1002433c"]
 storage_kind = "object"
-link_symbol = "_g_file_extension_names"
+link_symbol = "_vfs_ArchiveExtensions"
 type = "const char[42]"
-name = "g_file_extension_names"
+name = "vfs_ArchiveExtensions"
 size = 42
 section = ".rdata"
 file = "src/Develop/Units/vfs/readonly_strings.c"
 kind = "GLOBAL"
 note = "The VFS translation unit includes the extension table from readonly_strings.c. The raw map places all 42 bytes at this address."
-updated_by = "data"
-updated_at = "2026-12-05T11:26:38+00:00"
+updated_by = "verify"
+updated_at = "2026-12-15T07:34:39+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002433c".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "7e3c9df9d14a46c78547c7dd8464920ffb667c4caa1160430c0ba1aab6c0acfe"
-definition_hash = "47dc7642217f692672d79f4a6f7b6acfa180e560d1051831460242b1cb59253f"
+input_hash = "43a3fe6ed03921ad9eeb2659142337889e7436f3dc8a761f5fca0032ad981218"
+definition_hash = "5e958361db12d167c1414559350202e4adcc138a4af7882f0c98f254bfa0f40d"
 built_va = "0x1002433c"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+measured_at = "2026-12-15T07:34:39+00:00"
 ["SERVERDE.0x10024366"]
 storage_kind = "span"
 type = "unsigned char[2]"
@@ -116037,9 +116037,9 @@ name = "pad_rdata_10024366"
 size = 2
 section = ".rdata"
 kind = "DATA"
-note = "Evidenced 2-byte zero alignment pad between g_file_extension_names and g_type_adjustments (0x10024368)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+note = "Two-byte alignment pad between vfs_ArchiveExtensions and g_type_adjustments (0x10024368)."
+updated_by = "data"
+updated_at = "2026-12-15T07:34:37+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024366".verification]
