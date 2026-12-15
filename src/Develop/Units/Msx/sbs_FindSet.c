@@ -14,7 +14,7 @@ char* sbs_FindSet(char* set_name)
 	if (bank_manager != 0) {
 		for (sample_set = ((SBS_SET_RECORD*) bank_manager)->next_set.p; sample_set != 0;
 			 sample_set = ((SBS_SET_RECORD*) sample_set)->next_set.p) {
-			if (strcmp(sample_set, set_name) == 0) {
+			if (strcmp(((SBS_SET_RECORD*) sample_set)->set_name, set_name) == 0) {
 				break;
 			}
 		}

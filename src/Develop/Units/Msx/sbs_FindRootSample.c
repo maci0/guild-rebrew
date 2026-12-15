@@ -15,7 +15,7 @@ char* sbs_FindRootSample(char* sample_name)
 	if (bank_manager != 0) {
 		for (sample_entry = ((SBS_SET_RECORD*) bank_manager)->first_sample.p; sample_entry != 0;
 			 sample_entry = ((SBS_SAMPLE_ENTRY*) sample_entry)->next_sample) {
-			if (strcmp(sample_entry, sample_name) == 0) {
+			if (strcmp(((SBS_SAMPLE_ENTRY*) sample_entry)->sample_name, sample_name) == 0) {
 				break;
 			}
 		}
