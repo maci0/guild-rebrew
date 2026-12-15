@@ -7,108 +7,127 @@ extern void* g_63108c;
 #define ch_PathGridMap g_63108c
 #endif
 
-
 /* ADDRESS: GOLDTL 0x00408320 */
 /* ADDRESS: GOLDDE 0x004074c0 */
 /* ADDRESS: GOLD 0x00407790 */
-int ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)
+int ch_CollectCharacterOccupiedCells(int scene_supermap, char* character, int* cell_write_cursor)
 {
-	int* p;
-	int* q; int* start;
-	int* c;
-	char* b;
-	unsigned char* s;
-	int n;
-	int end;
-	int flags;
-	int x;
-	int y;
+	int* cell_y_cursor;
+	int* first_cell;
+	int* linked_object_slot;
+	char* movement_task;
+	unsigned char* path_point;
+	int path_point_index;
+	int path_point_end_index;
+	int cell_flags;
+	int character_grid_x;
+	int character_grid_y;
 
-	start = a2;
-	c = *(int**) (a1 + 0x124);
-	b = *(char**) (a1 + 0x128);
-	if (c != 0) {
-		ch_WorldToGridCoordinates((float*) ch_PathGridMap,
-			(float*) ((char*) (*c) + 0x4c), a2, a2 + 1);
-		a2[2] = 8;
-		a2 += 3;
+	first_cell = cell_write_cursor;
+	linked_object_slot = *(int**) (character + 0x124);
+	movement_task = *(char**) (character + 0x128);
+	if (linked_object_slot != 0) {
+		ch_WorldToGridCoordinates(
+			(float*) ch_PathGridMap,
+			(float*) ((char*) (*linked_object_slot) + 0x4c),
+			cell_write_cursor,
+			cell_write_cursor + 1
+		);
+		cell_write_cursor[2] = 8;
+		cell_write_cursor += 3;
 	}
-	ch_WorldToGridCoordinates((float*) ch_PathGridMap, (float*) (*(char**) (a1 + 0x34) + 0x4c), &x, &y);
-	a2[0] = x;
-	a2[1] = y;
-	a2[2] = 1;
-	a2 += 3;
-	if (b != 0 && b[9] == '-' && *(int*) (b + 0xf4) != 0
-		&& *(int*) (b + 0x154) == -1) {
-		n = *(int*) (b + 0xf8);
-		if (*(int**) (a1 + 0x124) != 0) {
-			end = 2;
-		} else {
-			end = 1;
+	ch_WorldToGridCoordinates(
+		(float*) ch_PathGridMap,
+		(float*) (*(char**) (character + 0x34) + 0x4c),
+		&character_grid_x,
+		&character_grid_y
+	);
+	cell_write_cursor[0] = character_grid_x;
+	cell_write_cursor[1] = character_grid_y;
+	cell_write_cursor[2] = 1;
+	cell_write_cursor += 3;
+	if (movement_task != 0 && movement_task[9] == '-' && *(int*) (movement_task + 0xf4) != 0 &&
+		*(int*) (movement_task + 0x154) == -1) {
+		path_point_index = *(int*) (movement_task + 0xf8);
+		if (*(int**) (character + 0x124) != 0) {
+			path_point_end_index = 2;
 		}
-		end = n + end;
-		while (n < end && n < *(int*) (b + 0xf0)) {
-			s = (unsigned char*) (*(int*) (b + 0xf4) + n * 2);
-			ch_ConvertGridPointToCharacterGrid(a0, s[0], s[1], (int) ch_PathGridMap, (int) a2, (int) (a2 + 1));
-			a2[2] = 2;
-			a2 += 3;
-			n++;
+		else {
+			path_point_end_index = 1;
+		}
+		path_point_end_index = path_point_index + path_point_end_index;
+		while (path_point_index < path_point_end_index && path_point_index < *(int*) (movement_task + 0xf0)) {
+			path_point = (unsigned char*) (*(int*) (movement_task + 0xf4) + path_point_index * 2);
+			ch_ConvertGridPointToCharacterGrid(
+				scene_supermap,
+				path_point[0],
+				path_point[1],
+				(int) ch_PathGridMap,
+				(int) cell_write_cursor,
+				(int) (cell_write_cursor + 1)
+			);
+			cell_write_cursor[2] = 2;
+			cell_write_cursor += 3;
+			path_point_index++;
 		}
 	}
-	a2[2] = 0;
-	if (start[2] != 0) {
-		q = start + 1;
+	cell_write_cursor[2] = 0;
+	if (first_cell[2] != 0) {
+		cell_y_cursor = first_cell + 1;
 		do {
-			flags = q[1];
-			if (flags & 4) {
+			cell_flags = cell_y_cursor[1];
+			if (cell_flags & 4) {
 				break;
 			}
-			if (q[4] == 0) {
+			if (cell_y_cursor[4] == 0) {
 				break;
 			}
-			if (q[4] & 4) {
+			if (cell_y_cursor[4] & 4) {
 				break;
 			}
-			if (q[2] > q[-1] && q[3] < q[0]) {
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1] + 1;
-				a2[1] = q[0];
-				a2 += 3;
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1];
-				a2[1] = q[0] - 1;
-				a2 += 3;
-			} else if (q[2] > q[-1] && q[3] > q[0]) {
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1] + 1;
-				a2[1] = q[0];
-				a2 += 3;
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1];
-				a2[1] = q[0] + 1;
-				a2 += 3;
-			} else if (q[2] < q[-1] && q[3] > q[0]) {
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1] - 1;
-				a2[1] = q[0];
-				a2 += 3;
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1];
-				a2[1] = q[0] + 1;
-				a2 += 3;
-			} else if (q[2] < q[-1] && q[3] < q[0]) {
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1] - 1;
-				a2[1] = q[0];
-				a2 += 3;
-				a2[2] = q[1] | 4;
-				a2[0] = q[-1];
-				a2[1] = q[0] - 1;
-				a2 += 3;
+			if (cell_y_cursor[2] > cell_y_cursor[-1] && cell_y_cursor[3] < cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] + 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] - 1;
+				cell_write_cursor += 3;
 			}
-			q += 3;
-		} while (q[1] != 0);
+			else if (cell_y_cursor[2] > cell_y_cursor[-1] && cell_y_cursor[3] > cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] + 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] + 1;
+				cell_write_cursor += 3;
+			}
+			else if (cell_y_cursor[2] < cell_y_cursor[-1] && cell_y_cursor[3] > cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] - 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] + 1;
+				cell_write_cursor += 3;
+			}
+			else if (cell_y_cursor[2] < cell_y_cursor[-1] && cell_y_cursor[3] < cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] - 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] - 1;
+				cell_write_cursor += 3;
+			}
+			cell_y_cursor += 3;
+		} while (cell_y_cursor[1] != 0);
 	}
-	a2[2] = 0;
+	cell_write_cursor[2] = 0;
 	return 1;
 }
