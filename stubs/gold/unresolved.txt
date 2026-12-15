@@ -9811,7 +9811,7 @@ tb_CloseFunction.c.obj : error LNK2001: unresolved external symbol _tb_TimerCall
 tb_SetCallbackPaused.c.obj : error LNK2001: unresolved external symbol _tb_TimerCallbacks
 tb_IsCallbackPaused.c.obj : error LNK2001: unresolved external symbol _tb_TimerCallbacks
 tb_OpenFunction.c.obj : error LNK2001: unresolved external symbol _tb_TimerCallbacks
-zufall.c.obj : error LNK2001: unresolved external symbol _g_const_1_over_32767
+zufall.c.obj : error LNK2001: unresolved external symbol _gm_RandUnitScale
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_dynasty_initial_trait_offset
 loadsave.c.obj : error LNK2001: unresolved external symbol _amt_FindEntity27
 loadsave.c.obj : error LNK2001: unresolved external symbol _amt_FindEntity26

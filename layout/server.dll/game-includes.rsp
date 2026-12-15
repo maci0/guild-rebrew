@@ -258,7 +258,7 @@
 /INCLUDE:_g_const_0_25
 /INCLUDE:_g_const_0_6
 /INCLUDE:_g_const_1_5
-/INCLUDE:_g_const_1_over_32767
+/INCLUDE:_gm_RandUnitScale
 /INCLUDE:_g_const_1_over_720
 /INCLUDE:_g_const_2
 /INCLUDE:_g_const_21_0

@@ -12245,14 +12245,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10025fbc"]
 file = "src/crt_region/rdata_restore.c"
-name = "g_const_1_over_32767"
+name = "gm_RandUnitScale"
 kind = "DATA"
 type = "const float"
 size = 4
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T13:50:29+00:00"
+status = "EXACT"
 
 ["SERVER.0x10025fbc".verification]
 status = "EXACT"
@@ -116024,26 +116024,26 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x1002432c"]
 storage_kind = "object"
-link_symbol = "_g_const_1_over_32767"
+link_symbol = "_gm_RandUnitScale"
 type = "const float"
-name = "g_const_1_over_32767"
+name = "gm_RandUnitScale"
 size = 4
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_const_1_over_32767, 4 B). Referenced by 1 German reloc(s) (first 0x10008670)."
+note = "The server link map places _gm_RandUnitScale from game_float_constants.c at 0x1002432c. The relocation at 0x10008670 reads the rand() normalization factor."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T13:50:29+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002432c".verification]
-status = "EXACT"
 writer = "verify"
-input_hash = "b814ca8b8c0a9ff2e5ee169efe28bc17fcbd382e06f444ddfdff1be29d2048be"
-definition_hash = "fda1200f46ab0db397c68a8b9e95c02a816f4e0575ac0f624b8264929cfaba08"
+status = "EXACT"
+input_hash = "f6b1130dfd81c86cd47200783b63adf4c9aec47740a18a9ee2a4f86029b9bc06"
+definition_hash = "9e0d224fbfd21e1d57322ddda1820511b35ccaf98a16ef7ce15afb4fdf41938c"
 built_va = "0x1002432c"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+measured_at = "2026-12-15T13:50:29+00:00"
 ["SERVERDE.0x10024334"]
 storage_kind = "object"
 link_symbol = "_g_const_0_0"

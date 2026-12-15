@@ -456,4 +456,4 @@ __declspec(selectany) const float g_const_1_5 = 1.5f;
 
 __declspec(selectany) const float g_const_0_01 = 0.01f;
 
-__declspec(selectany) const float g_const_1_over_32767 = 3.0518509447574615e-05f;
+__declspec(selectany) const float gm_RandUnitScale = 3.0518509447574615e-05f;

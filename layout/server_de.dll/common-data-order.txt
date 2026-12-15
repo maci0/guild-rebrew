@@ -19,7 +19,7 @@ _length_code
 base_length
 base_dist
 unz_copyright
-g_const_1_over_32767
+gm_RandUnitScale
 g_const_neg_1_0
 g_const_0_0
 _real@3f800000

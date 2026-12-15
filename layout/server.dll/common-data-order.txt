@@ -73,4 +73,4 @@ g_const_0_06875
 g_const_2_2
 g_const_1_5
 g_const_0_01
-g_const_1_over_32767
+gm_RandUnitScale

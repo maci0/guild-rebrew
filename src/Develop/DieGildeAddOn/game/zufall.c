@@ -6,7 +6,7 @@
  * spiel.c, where the object links. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_const_1_over_32767;
+extern float gm_RandUnitScale;
 
 extern int rand(void);
 extern void srand(unsigned int);
@@ -36,7 +36,7 @@ int gm_RandomRange(int n)
 /* ADDRESS: SERVERDE 0x10008660 */
 double gm_RandomFloat01(void)
 {
-	return (float) rand() * g_const_1_over_32767;
+	return (float) rand() * gm_RandUnitScale;
 }
 
 /* ADDRESS: GOLDDE 0x00427f30 */

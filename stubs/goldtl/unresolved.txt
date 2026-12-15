@@ -2938,7 +2938,7 @@ ErrorContext.c.obj : error LNK2001: unresolved external symbol _err_TraceStackTo
 tr_AllocTraceBuffer.c.obj : error LNK2001: unresolved external symbol _str_tr_startup
 tr_AllocTraceBuffer.c.obj : error LNK2001: unresolved external symbol _err_TraceStackBase
 ErrorContext.c.obj : error LNK2001: unresolved external symbol _err_TraceStackBase
-zufall.c.obj : error LNK2001: unresolved external symbol _g_const_1_over_32767
+zufall.c.obj : error LNK2001: unresolved external symbol _gm_RandUnitScale
 zufall.c.obj : error LNK2001: unresolved external symbol _g_const_neg_1_0
 alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _g_const_neg_1_0
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_neg_1_0
