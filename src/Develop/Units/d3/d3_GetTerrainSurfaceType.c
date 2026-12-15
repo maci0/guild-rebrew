@@ -46,6 +46,14 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	unsigned int histBytes;
 	unsigned int bestCnt, sum, sx, sy, s;
 	int bestType;
+	unsigned char hv;
+	unsigned int st;
+	unsigned char h10;
+	unsigned char h00;
+	unsigned char h11;
+	unsigned char h01;
+	int mid;
+	int t00;
 
 	dstW = dstMap[8];
 	srcW = srcMap[0];
@@ -63,7 +71,7 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 					sum = 0;
 					for (sy = y * s; sy < (y + 1) * s; sy++) {
 						for (sx = x * s; sx < (x + 1) * s; sx++) {
-							unsigned char hv = ((unsigned char*) srcMap[4])[sy * srcW + sx];
+							hv = ((unsigned char*) srcMap[4])[sy * srcW + sx];
 							sum += (unsigned int) (int) (((double) hv * (double) ((float*) srcMap)[0x31] +
 														  (double) ((float*) srcMap)[0x25] -
 														  (double) ((float*) dstMap)[1]) *
@@ -74,7 +82,7 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 					memset(hist, 0, histBytes);
 					for (sy = y * s; sy < (y + 1) * s; sy++) {
 						for (sx = x * s; sx < (x + 1) * s; sx++) {
-							unsigned int st = d3_GetTerrainSurfaceType(sx, sy, (int*) srcMap);
+							st = d3_GetTerrainSurfaceType(sx, sy, (int*) srcMap);
 							hist[st]++;
 						}
 					}
@@ -100,7 +108,7 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 		if (srcW > 0) {
 			for (y = 0; y < srcW; y++) {
 				for (x = 0; x < srcW; x++) {
-					unsigned char hv = ((unsigned char*) srcMap[4])[y * srcW + x];
+					hv = ((unsigned char*) srcMap[4])[y * srcW + x];
 					((unsigned char*) dstMap[10])[(y * scale) * dstW + x * scale] =
 						(int) (((double) hv * (double) ((float*) srcMap)[0x31] + (double) ((float*) srcMap)[0x25] -
 								(double) ((float*) dstMap)[1]) *
@@ -119,13 +127,6 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 		}
 		for (y = 0; y < blocks; y++) {
 			for (x = 0; x < blocks; x++) {
-				unsigned char h10;
-				unsigned char h00;
-				unsigned char h11;
-				unsigned char h01;
-				int mid;
-				int t00;
-
 				h10 = ((unsigned char*) dstMap[10])[(y * scale) * dstW + (((x * scale + scale) & (dstW - 1)))];
 				h00 = ((unsigned char*) dstMap[10])[(y * scale) * dstW + x * scale];
 				h11 = ((unsigned char*) dstMap[10]

@@ -128,6 +128,9 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 	float cz;
 	float min_v[4];
 	float max_v[4];
+	float dx;
+	float dy;
+	float dz;
 
 	n = m->vert_count;
 	r = 0.0f;
@@ -215,9 +218,9 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 	if (n > 0) {
 		v = m->verts;
 		for (i = n; i > 0; i--) {
-			float dx = v->px - m->center_x;
-			float dy = v->py - m->center_y;
-			float dz = v->pz - m->center_z;
+			dx = v->px - m->center_x;
+			dy = v->py - m->center_y;
+			dz = v->pz - m->center_z;
 			d = dz * dz + dy * dy + dx * dx;
 			if (d > r)
 				r = d;
