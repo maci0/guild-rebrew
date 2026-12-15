@@ -6,14 +6,14 @@ extern char str_menu_options_gfx[17];
 #if defined(REBREW_GOLD)
 #define GFX_OPTIONS_FRAME_FLAGS (0x760638)
 #define GFX_OPTIONS_WINDOW_ID (0x6ed938)
-#define GFX_OPTIONS_CONTROL1_SETTING (0x6f35c4)
-#define GFX_OPTIONS_CONTROL2_SETTING (0x6f35c5)
-#define GFX_OPTIONS_CONTROL5_SETTING (0x6f35c6)
-#define GFX_OPTIONS_CONTROL6_SETTING (0x6f35c7)
-#define GFX_OPTIONS_CONTROL4_SETTING (0x6f35c8)
-#define GFX_OPTIONS_CONTROL8_SETTING (0x6f35c9)
-#define GFX_OPTIONS_CONTROL3_SETTING (0x6f35ca)
-#define GFX_OPTIONS_CONTROL7_SETTING (0x6f35cc)
+#define GFX_OPTIONS_SCENE_DETAIL_SETTING (0x6f35c4)
+#define GFX_OPTIONS_TEXTURE_DETAIL_SETTING (0x6f35c5)
+#define GFX_OPTIONS_LOD_SETTING (0x6f35c6)
+#define GFX_OPTIONS_SHADOW_QUALITY_SETTING (0x6f35c7)
+#define GFX_OPTIONS_FLOOR_MIPMAP_SETTING (0x6f35c8)
+#define GFX_OPTIONS_CAMERA_LIMITS_SETTING (0x6f35c9)
+#define GFX_OPTIONS_TERRAIN_DETAIL_SETTING (0x6f35ca)
+#define GFX_OPTIONS_FOG_SETTING (0x6f35cc)
 #define GFX_OPTIONS_RESOLUTION_LOCK (0x6f25ac)
 #define GFX_OPTIONS_ACCEPT_TEXT (0x1441448)
 #define GFX_OPTIONS_CANCEL_TEXT (0x144144c)
@@ -33,15 +33,15 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_RESOLUTION_STEP2 (0x1441394)
 #define GFX_OPTIONS_TOGGLE_STEP0 (0x14413ac)
 #define GFX_OPTIONS_TOGGLE_STEP1 (0x14413b0)
-#define GFX_OPTIONS_LABEL0 (0x144135c)
-#define GFX_OPTIONS_LABEL1 (0x1441360)
-#define GFX_OPTIONS_LABEL2 (0x1441364)
-#define GFX_OPTIONS_LABEL3 (0x1441368)
-#define GFX_OPTIONS_LABEL4 (0x144136c)
-#define GFX_OPTIONS_LABEL5 (0x1441370)
-#define GFX_OPTIONS_LABEL6 (0x1441374)
-#define GFX_OPTIONS_LABEL7 (0x1441378)
-#define GFX_OPTIONS_LABEL8 (0x144137c)
+#define GFX_OPTIONS_RESOLUTION_LABEL (0x144135c)
+#define GFX_OPTIONS_SCENE_DETAIL_LABEL (0x1441360)
+#define GFX_OPTIONS_TEXTURE_DETAIL_LABEL (0x1441364)
+#define GFX_OPTIONS_TERRAIN_DETAIL_LABEL (0x1441368)
+#define GFX_OPTIONS_FLOOR_MIPMAP_LABEL (0x144136c)
+#define GFX_OPTIONS_LOD_LABEL (0x1441370)
+#define GFX_OPTIONS_SHADOW_QUALITY_LABEL (0x1441374)
+#define GFX_OPTIONS_FOG_LABEL (0x1441378)
+#define GFX_OPTIONS_CAMERA_LIMITS_LABEL (0x144137c)
 #define GFX_OPTIONS_BUTTON_COUNT 2
 #define GFX_OPTIONS_HAS_ADVANCED 0
 #define GFX_OPTIONS_HIDE_CONTROL3 0
@@ -49,14 +49,14 @@ extern char str_menu_options_gfx[17];
 #elif defined(REBREW_GOLDDE)
 #define GFX_OPTIONS_FRAME_FLAGS (0x78c7f8)
 #define GFX_OPTIONS_WINDOW_ID (0x71b834)
-#define GFX_OPTIONS_CONTROL1_SETTING (0x71f784)
-#define GFX_OPTIONS_CONTROL2_SETTING (0x71f785)
-#define GFX_OPTIONS_CONTROL5_SETTING (0x71f786)
-#define GFX_OPTIONS_CONTROL6_SETTING (0x71f787)
-#define GFX_OPTIONS_CONTROL4_SETTING (0x71f788)
-#define GFX_OPTIONS_CONTROL8_SETTING (0x71f789)
-#define GFX_OPTIONS_CONTROL3_SETTING (0x71f78a)
-#define GFX_OPTIONS_CONTROL7_SETTING (0x71f78c)
+#define GFX_OPTIONS_SCENE_DETAIL_SETTING (0x71f784)
+#define GFX_OPTIONS_TEXTURE_DETAIL_SETTING (0x71f785)
+#define GFX_OPTIONS_LOD_SETTING (0x71f786)
+#define GFX_OPTIONS_SHADOW_QUALITY_SETTING (0x71f787)
+#define GFX_OPTIONS_FLOOR_MIPMAP_SETTING (0x71f788)
+#define GFX_OPTIONS_CAMERA_LIMITS_SETTING (0x71f789)
+#define GFX_OPTIONS_TERRAIN_DETAIL_SETTING (0x71f78a)
+#define GFX_OPTIONS_FOG_SETTING (0x71f78c)
 #define GFX_OPTIONS_RESOLUTION_LOCK (0x71da84)
 #define GFX_OPTIONS_ACCEPT_TEXT (0x1451508)
 #define GFX_OPTIONS_CANCEL_TEXT (0x145150c)
@@ -68,15 +68,15 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_RESET_STATE (0x71da78)
 #define GFX_OPTIONS_RELOAD_STATE (0x71da74)
 #define GFX_OPTIONS_APPLY_STATE (0x71da7c)
-#define GFX_OPTIONS_LABEL0 (0x145141c)
-#define GFX_OPTIONS_LABEL1 (0x1451420)
-#define GFX_OPTIONS_LABEL2 (0x1451424)
-#define GFX_OPTIONS_LABEL3 (0x1451428)
-#define GFX_OPTIONS_LABEL4 (0x145142c)
-#define GFX_OPTIONS_LABEL5 (0x1451430)
-#define GFX_OPTIONS_LABEL6 (0x1451434)
-#define GFX_OPTIONS_LABEL7 (0x1451438)
-#define GFX_OPTIONS_LABEL8 (0x145143c)
+#define GFX_OPTIONS_RESOLUTION_LABEL (0x145141c)
+#define GFX_OPTIONS_SCENE_DETAIL_LABEL (0x1451420)
+#define GFX_OPTIONS_TEXTURE_DETAIL_LABEL (0x1451424)
+#define GFX_OPTIONS_TERRAIN_DETAIL_LABEL (0x1451428)
+#define GFX_OPTIONS_FLOOR_MIPMAP_LABEL (0x145142c)
+#define GFX_OPTIONS_LOD_LABEL (0x1451430)
+#define GFX_OPTIONS_SHADOW_QUALITY_LABEL (0x1451434)
+#define GFX_OPTIONS_FOG_LABEL (0x1451438)
+#define GFX_OPTIONS_CAMERA_LIMITS_LABEL (0x145143c)
 #define GFX_OPTIONS_COMMON_STEP0 (0x1451440)
 #define GFX_OPTIONS_RESOLUTION_STEP0 (0x145144c)
 #define GFX_OPTIONS_COMMON_STEP1 (0x1451444)
@@ -88,14 +88,14 @@ extern char str_menu_options_gfx[17];
 #else
 #define GFX_OPTIONS_FRAME_FLAGS (0x7e46ac)
 #define GFX_OPTIONS_WINDOW_ID (0x772514)
-#define GFX_OPTIONS_CONTROL1_SETTING (0x776664)
-#define GFX_OPTIONS_CONTROL2_SETTING (0x776665)
-#define GFX_OPTIONS_CONTROL5_SETTING (0x776666)
-#define GFX_OPTIONS_CONTROL6_SETTING (0x776667)
-#define GFX_OPTIONS_CONTROL4_SETTING (0x776668)
-#define GFX_OPTIONS_CONTROL8_SETTING (0x776669)
-#define GFX_OPTIONS_CONTROL3_SETTING (0x77666a)
-#define GFX_OPTIONS_CONTROL7_SETTING (0x77666c)
+#define GFX_OPTIONS_SCENE_DETAIL_SETTING (0x776664)
+#define GFX_OPTIONS_TEXTURE_DETAIL_SETTING (0x776665)
+#define GFX_OPTIONS_LOD_SETTING (0x776666)
+#define GFX_OPTIONS_SHADOW_QUALITY_SETTING (0x776667)
+#define GFX_OPTIONS_FLOOR_MIPMAP_SETTING (0x776668)
+#define GFX_OPTIONS_CAMERA_LIMITS_SETTING (0x776669)
+#define GFX_OPTIONS_TERRAIN_DETAIL_SETTING (0x77666a)
+#define GFX_OPTIONS_FOG_SETTING (0x77666c)
 #define GFX_OPTIONS_RESOLUTION_LOCK (0x774964)
 #define GFX_OPTIONS_ACCEPT_TEXT (0x14ac5a8)
 #define GFX_OPTIONS_CANCEL_TEXT (0x14ac5ac)
@@ -107,15 +107,15 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_RESET_STATE (0x774958)
 #define GFX_OPTIONS_RELOAD_STATE (0x774954)
 #define GFX_OPTIONS_APPLY_STATE (0x77495c)
-#define GFX_OPTIONS_LABEL0 (0x14ac4bc)
-#define GFX_OPTIONS_LABEL1 (0x14ac4c0)
-#define GFX_OPTIONS_LABEL2 (0x14ac4c4)
-#define GFX_OPTIONS_LABEL3 (0x14ac4c8)
-#define GFX_OPTIONS_LABEL4 (0x14ac4cc)
-#define GFX_OPTIONS_LABEL5 (0x14ac4d0)
-#define GFX_OPTIONS_LABEL6 (0x14ac4d4)
-#define GFX_OPTIONS_LABEL7 (0x14ac4d8)
-#define GFX_OPTIONS_LABEL8 (0x14ac4dc)
+#define GFX_OPTIONS_RESOLUTION_LABEL (0x14ac4bc)
+#define GFX_OPTIONS_SCENE_DETAIL_LABEL (0x14ac4c0)
+#define GFX_OPTIONS_TEXTURE_DETAIL_LABEL (0x14ac4c4)
+#define GFX_OPTIONS_TERRAIN_DETAIL_LABEL (0x14ac4c8)
+#define GFX_OPTIONS_FLOOR_MIPMAP_LABEL (0x14ac4cc)
+#define GFX_OPTIONS_LOD_LABEL (0x14ac4d0)
+#define GFX_OPTIONS_SHADOW_QUALITY_LABEL (0x14ac4d4)
+#define GFX_OPTIONS_FOG_LABEL (0x14ac4d8)
+#define GFX_OPTIONS_CAMERA_LIMITS_LABEL (0x14ac4dc)
 #define GFX_OPTIONS_COMMON_STEP0 (0x14ac4e0)
 #define GFX_OPTIONS_RESOLUTION_STEP0 (0x14ac4ec)
 #define GFX_OPTIONS_COMMON_STEP1 (0x14ac4e4)
@@ -133,7 +133,7 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_RESOLUTION_LIMIT 2
 #endif
 
-int d2_LoadForm(int, int, char *);
+int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
 int d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
@@ -143,8 +143,8 @@ int d2_GetWindowListItem(int, int, int);
 void d2_SetSlotVisibility(int, int);
 void d2_SetValueGaugeLabel(int, int);
 void d2_SetValueGaugeStepLabels(int, int, ...);
-void d2_CreateButtonRow(int, int, int *, int, ...);
-int main_RunFrameLoop(void *, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int main_RunFrameLoop(void*, int);
 void d2_SetFormVisibility(int, int);
 int d2_GetControlValue(int);
 void d2_DestroyForm(int);
@@ -164,125 +164,192 @@ void d2_SetElementPipeStrings(int, int, ...);
 /* ADDRESS: GOLD 0x005d6120 */
 void d2_ShowGraphicsOptions(void)
 {
-  int v1, selection[4];
-  unsigned char v2, v3;
-  unsigned int v4, v5, v6, v7, v8, v9, v10, v11, v12, v14, v15;
-  int lim, ok, cancel, sel;
-  v1 = 0;
-  v14 = *(unsigned int *)GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
-  v4 = d2_LoadForm(0,0,str_menu_options_gfx);
-  d2_UpdateViewportCenter(v14);
-  d2_PositionFormWindows(v4,1);
-  d2_CenterForm(v4,2);
-  d2_SetForm(v4,0);
-  d2_InitWindowBounds(*(unsigned int *)GFX_OPTIONS_WINDOW_ID);
-  d2_SetOverlayAnimation(0,0);
-  d2_SetForm(v4,2);
-  io_AppendText((char *)0x1c5a);
-  d2_SetForm(v4,1);
-  v15 = d2_GetWindowListItem(v4,1,0);
-  v5 = d2_GetWindowListItem(v4,1,1);
-  v6 = d2_GetWindowListItem(v4,1,2);
-  v7 = d2_GetWindowListItem(v4,1,3);
-  v8 = d2_GetWindowListItem(v4,1,4);
-  v9 = d2_GetWindowListItem(v4,1,5);
-  if (GFX_OPTIONS_HIDE_CONTROL3) d2_SetSlotVisibility(v7,0);
-  v10 = d2_GetWindowListItem(v4,1,6);
-  v11 = d2_GetWindowListItem(v4,1,7);
-  v12 = d2_GetWindowListItem(v4,1,8);
+	int apply_settings, button_ids[4];
+	unsigned char selected_resolution_index, fog_slider_value;
+	unsigned int dialog_id, detail_control, texture_detail_control, terrain_detail_control, floor_mipmap_control,
+		lod_control, shadow_quality_control, fog_control, camera_limits_control, frame_flags_or_resolution,
+		resolution_control;
+	int max_resolution_index, accept_button_id, cancel_button_id, clicked_control_id;
+	apply_settings = 0;
+	frame_flags_or_resolution = *(unsigned int*) GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
+	dialog_id = d2_LoadForm(0, 0, str_menu_options_gfx);
+	d2_UpdateViewportCenter(frame_flags_or_resolution);
+	d2_PositionFormWindows(dialog_id, 1);
+	d2_CenterForm(dialog_id, 2);
+	d2_SetForm(dialog_id, 0);
+	d2_InitWindowBounds(*(unsigned int*) GFX_OPTIONS_WINDOW_ID);
+	d2_SetOverlayAnimation(0, 0);
+	d2_SetForm(dialog_id, 2);
+	io_AppendText((char*) 0x1c5a);
+	d2_SetForm(dialog_id, 1);
+	resolution_control = d2_GetWindowListItem(dialog_id, 1, 0);
+	detail_control = d2_GetWindowListItem(dialog_id, 1, 1);
+	texture_detail_control = d2_GetWindowListItem(dialog_id, 1, 2);
+	terrain_detail_control = d2_GetWindowListItem(dialog_id, 1, 3);
+	floor_mipmap_control = d2_GetWindowListItem(dialog_id, 1, 4);
+	lod_control = d2_GetWindowListItem(dialog_id, 1, 5);
+	if (GFX_OPTIONS_HIDE_CONTROL3) {
+		d2_SetSlotVisibility(terrain_detail_control, 0);
+	}
+	shadow_quality_control = d2_GetWindowListItem(dialog_id, 1, 6);
+	fog_control = d2_GetWindowListItem(dialog_id, 1, 7);
+	camera_limits_control = d2_GetWindowListItem(dialog_id, 1, 8);
 #if defined(REBREW_GOLD)
-  if (*(unsigned char *)0x631226) lim = 1;
-  if (*(unsigned char *)0x631227) lim = 2;
+	if (*(unsigned char*) 0x631226) {
+		max_resolution_index = 1;
+	}
+	if (*(unsigned char*) 0x631227) {
+		max_resolution_index = 2;
+	}
 #else
-  lim = GFX_OPTIONS_RESOLUTION_LIMIT;
+	max_resolution_index = GFX_OPTIONS_RESOLUTION_LIMIT;
 #endif
-  d2_SetElementValue(v15,0,lim,*(unsigned int *)&main_ResolutionIndex & 0xff);
-  d2_SetValueGaugeFlags(v15,0x82);
-  d2_SetValueGaugeLabel(v15,*(unsigned int *)GFX_OPTIONS_LABEL0);
-  d2_SetValueGaugeStepLabels(v15,3,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP0,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP1,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP2);
-  d2_SetElementValue(v5,0,2,*(unsigned int *)GFX_OPTIONS_CONTROL1_SETTING & 0xff);
-  d2_SetValueGaugeFlags(v5,0x82);
-  d2_SetValueGaugeLabel(v5,*(unsigned int *)GFX_OPTIONS_LABEL1);
-  d2_SetValueGaugeStepLabels(v5,3,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP1,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
-  d2_SetElementValue(v6,0,2,*(unsigned int *)GFX_OPTIONS_CONTROL1_SETTING >> 8 & 0xff);
-  d2_SetValueGaugeFlags(v6,0x82);
-  d2_SetValueGaugeLabel(v6,*(unsigned int *)GFX_OPTIONS_LABEL2);
-  d2_SetValueGaugeStepLabels(v6,3,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP1,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
-  d2_SetElementValue(v7,0,2,*(unsigned char *)GFX_OPTIONS_CONTROL3_SETTING);
-  d2_SetValueGaugeFlags(v7,0x82);
-  d2_SetValueGaugeLabel(v7,*(unsigned int *)GFX_OPTIONS_LABEL3);
-  d2_SetValueGaugeStepLabels(v7,3,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP1,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
-  d2_SetElementValue(v8,0,1,*(unsigned int *)GFX_OPTIONS_CONTROL4_SETTING & 0xff);
-  d2_SetValueGaugeFlags(v8,0x82);
-  d2_SetValueGaugeLabel(v8,*(unsigned int *)GFX_OPTIONS_LABEL4);
-  d2_SetValueGaugeStepLabels(v8,2,*(unsigned int *)GFX_OPTIONS_TOGGLE_STEP0,*(unsigned int *)GFX_OPTIONS_TOGGLE_STEP1);
-  d2_SetElementValue(v9,0,1,*(unsigned char *)GFX_OPTIONS_CONTROL5_SETTING);
-  d2_SetValueGaugeFlags(v9,0x82);
-  d2_SetValueGaugeLabel(v9,*(unsigned int *)GFX_OPTIONS_LABEL5);
-  d2_SetValueGaugeStepLabels(v9,2,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
-  d2_SetElementValue(v10,0,2,*(unsigned int *)GFX_OPTIONS_CONTROL1_SETTING >> 0x18);
-  d2_SetValueGaugeFlags(v10,0x82);
-  d2_SetValueGaugeLabel(v10,*(unsigned int *)GFX_OPTIONS_LABEL6);
-  d2_SetValueGaugeStepLabels(v10,3,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP1,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
-  d2_SetElementValue(v11,0x32,100,100 - (*(unsigned int *)GFX_OPTIONS_CONTROL7_SETTING & 0xff));
-  d2_SetValueGaugeFlags(v11,0x882);
-  d2_SetValueGaugeLabel(v11,*(unsigned int *)GFX_OPTIONS_LABEL7);
-  d2_SetElementValue(v12,0,2,*(unsigned int *)GFX_OPTIONS_CONTROL4_SETTING >> 8 & 0xff);
-  d2_SetValueGaugeFlags(v12,0x82);
-  d2_SetValueGaugeLabel(v12,*(unsigned int *)GFX_OPTIONS_LABEL8);
-  d2_SetValueGaugeStepLabels(v12,3,*(unsigned int *)GFX_OPTIONS_COMMON_STEP0,*(unsigned int *)GFX_OPTIONS_COMMON_STEP1,*(unsigned int *)GFX_OPTIONS_COMMON_STEP2);
-  if (*(unsigned char *)GFX_OPTIONS_RESOLUTION_LOCK)
-    d2_SetSlotVisibility(v15,0);
-  d2_SetForm(v4,3);
+	d2_SetElementValue(resolution_control, 0, max_resolution_index, *(unsigned int*) &main_ResolutionIndex & 0xff);
+	d2_SetValueGaugeFlags(resolution_control, 0x82);
+	d2_SetValueGaugeLabel(resolution_control, *(unsigned int*) GFX_OPTIONS_RESOLUTION_LABEL);
+	d2_SetValueGaugeStepLabels(
+		resolution_control,
+		3,
+		*(unsigned int*) GFX_OPTIONS_RESOLUTION_STEP0,
+		*(unsigned int*) GFX_OPTIONS_RESOLUTION_STEP1,
+		*(unsigned int*) GFX_OPTIONS_RESOLUTION_STEP2
+	);
+	d2_SetElementValue(detail_control, 0, 2, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_SETTING & 0xff);
+	d2_SetValueGaugeFlags(detail_control, 0x82);
+	d2_SetValueGaugeLabel(detail_control, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_LABEL);
+	d2_SetValueGaugeStepLabels(
+		detail_control,
+		3,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP0,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP1,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
+	);
+	d2_SetElementValue(texture_detail_control, 0, 2, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_SETTING >> 8 & 0xff);
+	d2_SetValueGaugeFlags(texture_detail_control, 0x82);
+	d2_SetValueGaugeLabel(texture_detail_control, *(unsigned int*) GFX_OPTIONS_TEXTURE_DETAIL_LABEL);
+	d2_SetValueGaugeStepLabels(
+		texture_detail_control,
+		3,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP0,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP1,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
+	);
+	d2_SetElementValue(terrain_detail_control, 0, 2, *(unsigned char*) GFX_OPTIONS_TERRAIN_DETAIL_SETTING);
+	d2_SetValueGaugeFlags(terrain_detail_control, 0x82);
+	d2_SetValueGaugeLabel(terrain_detail_control, *(unsigned int*) GFX_OPTIONS_TERRAIN_DETAIL_LABEL);
+	d2_SetValueGaugeStepLabels(
+		terrain_detail_control,
+		3,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP0,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP1,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
+	);
+	d2_SetElementValue(floor_mipmap_control, 0, 1, *(unsigned int*) GFX_OPTIONS_FLOOR_MIPMAP_SETTING & 0xff);
+	d2_SetValueGaugeFlags(floor_mipmap_control, 0x82);
+	d2_SetValueGaugeLabel(floor_mipmap_control, *(unsigned int*) GFX_OPTIONS_FLOOR_MIPMAP_LABEL);
+	d2_SetValueGaugeStepLabels(
+		floor_mipmap_control,
+		2,
+		*(unsigned int*) GFX_OPTIONS_TOGGLE_STEP0,
+		*(unsigned int*) GFX_OPTIONS_TOGGLE_STEP1
+	);
+	d2_SetElementValue(lod_control, 0, 1, *(unsigned char*) GFX_OPTIONS_LOD_SETTING);
+	d2_SetValueGaugeFlags(lod_control, 0x82);
+	d2_SetValueGaugeLabel(lod_control, *(unsigned int*) GFX_OPTIONS_LOD_LABEL);
+	d2_SetValueGaugeStepLabels(
+		lod_control,
+		2,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP0,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
+	);
+	d2_SetElementValue(shadow_quality_control, 0, 2, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_SETTING >> 0x18);
+	d2_SetValueGaugeFlags(shadow_quality_control, 0x82);
+	d2_SetValueGaugeLabel(shadow_quality_control, *(unsigned int*) GFX_OPTIONS_SHADOW_QUALITY_LABEL);
+	d2_SetValueGaugeStepLabels(
+		shadow_quality_control,
+		3,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP0,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP1,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
+	);
+	d2_SetElementValue(fog_control, 0x32, 100, 100 - (*(unsigned int*) GFX_OPTIONS_FOG_SETTING & 0xff));
+	d2_SetValueGaugeFlags(fog_control, 0x882);
+	d2_SetValueGaugeLabel(fog_control, *(unsigned int*) GFX_OPTIONS_FOG_LABEL);
+	d2_SetElementValue(camera_limits_control, 0, 2, *(unsigned int*) GFX_OPTIONS_FLOOR_MIPMAP_SETTING >> 8 & 0xff);
+	d2_SetValueGaugeFlags(camera_limits_control, 0x82);
+	d2_SetValueGaugeLabel(camera_limits_control, *(unsigned int*) GFX_OPTIONS_CAMERA_LIMITS_LABEL);
+	d2_SetValueGaugeStepLabels(
+		camera_limits_control,
+		3,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP0,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP1,
+		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
+	);
+	if (*(unsigned char*) GFX_OPTIONS_RESOLUTION_LOCK) {
+		d2_SetSlotVisibility(resolution_control, 0);
+	}
+	d2_SetForm(dialog_id, 3);
 #if defined(REBREW_GOLD)
-  d2_CreateButtonRow(*(unsigned int *)GFX_OPTIONS_WINDOW_ID, 0, &selection[0],
-      2, *(unsigned int *)GFX_OPTIONS_ACCEPT_TEXT,
-      *(unsigned int *)GFX_OPTIONS_CANCEL_TEXT);
+	d2_CreateButtonRow(
+		*(unsigned int*) GFX_OPTIONS_WINDOW_ID,
+		0,
+		&button_ids[0],
+		2,
+		*(unsigned int*) GFX_OPTIONS_ACCEPT_TEXT,
+		*(unsigned int*) GFX_OPTIONS_CANCEL_TEXT
+	);
 #else
-  d2_CreateButtonRow(*(unsigned int *)GFX_OPTIONS_WINDOW_ID, 0, &selection[0],
-      3, *(unsigned int *)GFX_OPTIONS_ACCEPT_TEXT,
-      *(unsigned int *)GFX_OPTIONS_CANCEL_TEXT, (char *)GFX_OPTIONS_ADVANCED_TEXT);
+	d2_CreateButtonRow(
+		*(unsigned int*) GFX_OPTIONS_WINDOW_ID,
+		0,
+		&button_ids[0],
+		3,
+		*(unsigned int*) GFX_OPTIONS_ACCEPT_TEXT,
+		*(unsigned int*) GFX_OPTIONS_CANCEL_TEXT,
+		(char*) GFX_OPTIONS_ADVANCED_TEXT
+	);
 #endif
-  ok = selection[0];
-  cancel = selection[1];
-  if (main_RunFrameLoop((void *)d2_ShowGraphicsOptions,v14)) {
-    do {
-      if ((*(unsigned int *)GFX_OPTIONS_CLOSE_INPUT) || (*(unsigned char *)GFX_OPTIONS_CLOSE_KEY == 1))
-        *(unsigned int *)GFX_OPTIONS_CLOSE_STATE = 1;
-      if (d2_DialogButtonAction != -1) {
-        sel = *(int *)GFX_OPTIONS_SELECTED_ACTION;
-        if (sel == ok) {
-          v1 = 1;
-          *(unsigned int *)GFX_OPTIONS_CLOSE_STATE = 1;
-        }
-        else if (sel == cancel) {
-          *(unsigned int *)GFX_OPTIONS_CLOSE_STATE = 1;
-        }
-      }
-    } while (main_RunFrameLoop((void *)d2_ShowGraphicsOptions,v14));
-    if (v1) {
-      *(unsigned char *)GFX_OPTIONS_CONTROL1_SETTING = d2_GetControlValue(v5);
-      *(unsigned char *)GFX_OPTIONS_CONTROL2_SETTING = d2_GetControlValue(v6);
-      *(unsigned char *)GFX_OPTIONS_CONTROL5_SETTING = d2_GetControlValue(v9);
-      *(unsigned char *)GFX_OPTIONS_CONTROL6_SETTING = d2_GetControlValue(v10);
-      *(unsigned char *)GFX_OPTIONS_CONTROL4_SETTING = d2_GetControlValue(v8);
-      *(unsigned char *)GFX_OPTIONS_CONTROL8_SETTING = d2_GetControlValue(v12);
-      *(unsigned char *)GFX_OPTIONS_CONTROL3_SETTING = d2_GetControlValue(v7);
-      v3 = d2_GetControlValue(v11);
-      *(unsigned char *)GFX_OPTIONS_CONTROL7_SETTING = 100 - v3;
-      io_SaveIniSettings();
-      d3_ApplyGraphicsOptions();
-    }
-  }
-  v14 = d2_GetControlValue(v15);
-  if ((v14 != (*(unsigned int *)&main_ResolutionIndex & 0xff)) && (v1)) {
-    v2 = d2_GetControlValue(v15);
-    main_ResolutionIndex = v2;
-    io_SaveIniSettings();
-    *(unsigned int *)GFX_OPTIONS_RESET_STATE = 0;
-    *(unsigned int *)GFX_OPTIONS_RELOAD_STATE = 1;
-    *(unsigned int *)GFX_OPTIONS_APPLY_STATE = 1;
-    io_LoadIniSettings();
-  }
-  d2_DestroyForm(v4);
+	accept_button_id = button_ids[0];
+	cancel_button_id = button_ids[1];
+	if (main_RunFrameLoop((void*) d2_ShowGraphicsOptions, frame_flags_or_resolution)) {
+		do {
+			if ((*(unsigned int*) GFX_OPTIONS_CLOSE_INPUT) || (*(unsigned char*) GFX_OPTIONS_CLOSE_KEY == 1)) {
+				*(unsigned int*) GFX_OPTIONS_CLOSE_STATE = 1;
+			}
+			if (d2_DialogButtonAction != -1) {
+				clicked_control_id = *(int*) GFX_OPTIONS_SELECTED_ACTION;
+				if (clicked_control_id == accept_button_id) {
+					apply_settings = 1;
+					*(unsigned int*) GFX_OPTIONS_CLOSE_STATE = 1;
+				}
+				else if (clicked_control_id == cancel_button_id) {
+					*(unsigned int*) GFX_OPTIONS_CLOSE_STATE = 1;
+				}
+			}
+		} while (main_RunFrameLoop((void*) d2_ShowGraphicsOptions, frame_flags_or_resolution));
+		if (apply_settings) {
+			*(unsigned char*) GFX_OPTIONS_SCENE_DETAIL_SETTING = d2_GetControlValue(detail_control);
+			*(unsigned char*) GFX_OPTIONS_TEXTURE_DETAIL_SETTING = d2_GetControlValue(texture_detail_control);
+			*(unsigned char*) GFX_OPTIONS_LOD_SETTING = d2_GetControlValue(lod_control);
+			*(unsigned char*) GFX_OPTIONS_SHADOW_QUALITY_SETTING = d2_GetControlValue(shadow_quality_control);
+			*(unsigned char*) GFX_OPTIONS_FLOOR_MIPMAP_SETTING = d2_GetControlValue(floor_mipmap_control);
+			*(unsigned char*) GFX_OPTIONS_CAMERA_LIMITS_SETTING = d2_GetControlValue(camera_limits_control);
+			*(unsigned char*) GFX_OPTIONS_TERRAIN_DETAIL_SETTING = d2_GetControlValue(terrain_detail_control);
+			fog_slider_value = d2_GetControlValue(fog_control);
+			*(unsigned char*) GFX_OPTIONS_FOG_SETTING = 100 - fog_slider_value;
+			io_SaveIniSettings();
+			d3_ApplyGraphicsOptions();
+		}
+	}
+	frame_flags_or_resolution = d2_GetControlValue(resolution_control);
+	if ((frame_flags_or_resolution != (*(unsigned int*) &main_ResolutionIndex & 0xff)) && (apply_settings)) {
+		selected_resolution_index = d2_GetControlValue(resolution_control);
+		main_ResolutionIndex = selected_resolution_index;
+		io_SaveIniSettings();
+		*(unsigned int*) GFX_OPTIONS_RESET_STATE = 0;
+		*(unsigned int*) GFX_OPTIONS_RELOAD_STATE = 1;
+		*(unsigned int*) GFX_OPTIONS_APPLY_STATE = 1;
+		io_LoadIniSettings();
+	}
+	d2_DestroyForm(dialog_id);
 }
