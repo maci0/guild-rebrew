@@ -4,7 +4,7 @@
 #pragma pack(push, 1)
 typedef struct {
 	int id;
-	char name[14];
+	char timestamp[14];
 	int owner_id;
 	int target_id;
 	short count;
@@ -12,7 +12,7 @@ typedef struct {
 	int reported_value;
 	int location_entity_id;
 	unsigned int state;
-	char unk_29[4];
+	char random_seed[4];
 } STRAFTAT_RECORD;
 #pragma pack(pop)
 /* SIZE 0x2d */

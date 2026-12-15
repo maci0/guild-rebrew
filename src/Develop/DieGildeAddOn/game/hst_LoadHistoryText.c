@@ -1,6 +1,6 @@
 typedef struct Pair {
 	int entity_id;
-	int b;
+	int context_index;
 } Pair;
 
 typedef struct Slot {
@@ -40,7 +40,7 @@ void hst_LoadHistoryText(void)
 		((Slot*) hst_HistoryGroups)[i].enabled = 0;
 		for (j = 0; j < 4; j++) {
 			((Slot*) hst_HistoryGroups)[i].p[j].entity_id = -1;
-			((Slot*) hst_HistoryGroups)[i].p[j].b = 0xffff;
+			((Slot*) hst_HistoryGroups)[i].p[j].context_index = 0xffff;
 		}
 	}
 	hst_HistoryTextBase = -1;

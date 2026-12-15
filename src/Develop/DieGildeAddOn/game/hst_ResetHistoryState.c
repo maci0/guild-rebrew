@@ -1,6 +1,6 @@
 typedef struct {
 	int entity_id;
-	int b;
+	int context_index;
 } pair8;
 /* SIZE 0x8 */
 
@@ -28,7 +28,7 @@ void hst_ResetHistoryState(void)
 		((rec44*) hst_HistoryGroups)[i].enabled = 1;
 		for (j = 0; j < 4; j++) {
 			((rec44*) hst_HistoryGroups)[i].slot[j].entity_id = -1;
-			((rec44*) hst_HistoryGroups)[i].slot[j].b = 0xffff;
+			((rec44*) hst_HistoryGroups)[i].slot[j].context_index = 0xffff;
 		}
 	}
 	sprintf(buf, str_historie_text_H_s, gm_TownTable + gm_ActiveTownIndex * 0x2f4);

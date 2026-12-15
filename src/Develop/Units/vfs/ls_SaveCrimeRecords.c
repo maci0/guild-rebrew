@@ -2,7 +2,7 @@
 /* SIZE 0x2d */
 typedef struct {
 	int id;
-	char name[0xe];
+	char timestamp[0xe];
 	int owner_id;
 	int target_id;
 	short count;
@@ -10,7 +10,7 @@ typedef struct {
 	int reported_value;
 	int location_entity_id;
 	int state;
-	char pad29[4];
+	char random_seed[4];
 } SAVED_CRIME_RECORD;
 #pragma pack()
 
@@ -79,7 +79,7 @@ int ls_SaveCrimeRecords(int fp)
 			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].id, 4, 1, fp) == -1) {
 				return 0;
 			}
-			if (vfs_fwrite(((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].name, 0xe, 1, fp) == -1) {
+			if (vfs_fwrite(((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].timestamp, 0xe, 1, fp) == -1) {
 				return 0;
 			}
 			if (vfs_fwrite(&((SAVED_CRIME_RECORD*) cm_CrimeRecords)[i].owner_id, 4, 1, fp) == -1) {

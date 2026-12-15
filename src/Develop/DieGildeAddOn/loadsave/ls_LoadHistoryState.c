@@ -1,7 +1,7 @@
 /* SIZE 0x8 */
 typedef struct {
 	int entity_id;
-	int b;
+	int context_index;
 } Pair;
 
 /* SIZE 0x44 */
@@ -53,7 +53,12 @@ int ls_LoadHistoryState(void* file)
 				)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&((Group*) hst_HistoryGroups)[entryIndex].pairs[pairIndex].b, 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(
+					&((Group*) hst_HistoryGroups)[entryIndex].pairs[pairIndex].context_index,
+					4,
+					1,
+					file
+				)) {
 				return 0;
 			}
 		}

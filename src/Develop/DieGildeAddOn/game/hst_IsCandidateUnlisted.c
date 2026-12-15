@@ -1,6 +1,6 @@
 typedef struct {
 	int entity_id;
-	int b;
+	int context_index;
 } HST_GROUP_SLOT_PAIR;
 
 typedef struct {

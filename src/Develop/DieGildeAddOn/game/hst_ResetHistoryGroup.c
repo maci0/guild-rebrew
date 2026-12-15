@@ -1,6 +1,6 @@
 typedef struct {
 	int entity_id;
-	int b;
+	int context_index;
 } HST_GROUP_PAIR;
 
 typedef struct {
@@ -23,7 +23,7 @@ int hst_ResetHistoryGroup(unsigned short g)
 	((HST_GROUP_SLOT*) hst_HistoryGroups)[g].enabled = 1;
 	for (i = 0; i < 4; i++) {
 		((HST_GROUP_SLOT*) hst_HistoryGroups)[g].e[i].entity_id = -1;
-		((HST_GROUP_SLOT*) hst_HistoryGroups)[g].e[i].b = 0xffff;
+		((HST_GROUP_SLOT*) hst_HistoryGroups)[g].e[i].context_index = 0xffff;
 	}
 	return 1;
 }

@@ -1,10 +1,10 @@
 typedef struct {
-	int id;
-	int b;
+	int entity_id;
+	int context_index;
 } HISTORY_BANK_ENTRY;
 
 typedef struct {
-	int a;
+	int enabled;
 	HISTORY_BANK_ENTRY e[8];
 } HISTORY_BANK_SLOT;
 /* SIZE 0x44 */
@@ -17,8 +17,7 @@ typedef struct {
 #include "Develop/Units/vfs/vfs.h"
 extern char str_historie_prefix[];
 
-int _strnicmp(char*, char*, int);
-
+#include <string.h>
 
 /* ADDRESS: GOLDTL 0x004b2070 */
 /* ADDRESS: GOLDDE 0x004a0390 */
@@ -28,14 +27,15 @@ void txt_ResetHistoryTextBanks(void)
 	int i;
 
 	for (j = 0; j < 4; j++) {
-		((HISTORY_BANK_SLOT*)hst_HistoryGroups)[j].a = 1;
+		((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].enabled = 1;
 		for (i = 0; i < 4; i++) {
-			((HISTORY_BANK_SLOT*)hst_HistoryGroups)[j].e[i].id = -1;
-			((HISTORY_BANK_SLOT*)hst_HistoryGroups)[j].e[i].b = 0xffff;
+			((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].e[i].entity_id = -1;
+			((HISTORY_BANK_SLOT*) hst_HistoryGroups)[j].e[i].context_index = 0xffff;
 		}
 	}
 	for (i = 0; i < 128; i++) {
-		if (_strnicmp(((TXT_BANK_HEADER*)txt_TextBanks)[i].name, str_historie_prefix, 9) == 0)
-			txt_ReleaseTextBank(&((TXT_BANK_HEADER*)txt_TextBanks)[i]);
+		if (_strnicmp(((TXT_BANK_HEADER*) txt_TextBanks)[i].name, str_historie_prefix, 9) == 0) {
+			txt_ReleaseTextBank((int) &((TXT_BANK_HEADER*) txt_TextBanks)[i]);
+		}
 	}
 }

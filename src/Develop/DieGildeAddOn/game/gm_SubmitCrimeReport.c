@@ -14,7 +14,7 @@ int gm_HasActiveSpecialObject(char* a1, int a2);
 
 typedef struct {
 	int a;
-	pos14_7f4c00 pos;
+	pos14_7f4c00 timestamp;
 	char b[4];
 	char c[4];
 	char d[2];
@@ -91,7 +91,7 @@ int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locatio
 			goto fail;
 		}
 	}
-	msg.pos = g_770ae0;
+	msg.timestamp = g_770ae0;
 	*(int*) msg.reported_value = id;
 	msg.e = rec.id;
 	*(int*) msg.b = targetId;

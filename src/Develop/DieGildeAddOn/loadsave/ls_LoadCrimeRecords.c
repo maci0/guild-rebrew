@@ -10,7 +10,7 @@ typedef struct {
 #pragma pack(push, 1)
 typedef struct {
 	int id;
-	char name[0xe];
+	char timestamp[0xe];
 	int owner_id;
 	int target_id;
 	short count;
@@ -18,7 +18,7 @@ typedef struct {
 	int reported_value;
 	int location_entity_id;
 	int state;
-	char pad29[4];
+	char random_seed[4];
 } CRIME_RECORD;
 /* SIZE 0x2d */
 #pragma pack(pop)
@@ -77,7 +77,7 @@ int ls_LoadCrimeRecords(void* stream)
 		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].id, 4, 1, stream) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].name, 0xe, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].timestamp, 0xe, 1, stream) == 0) {
 			return 0;
 		}
 		if (ls_ReadVfsDataChecked(&((CRIME_RECORD*) cm_CrimeRecords)[entryIndex].owner_id, 4, 1, stream) == 0) {

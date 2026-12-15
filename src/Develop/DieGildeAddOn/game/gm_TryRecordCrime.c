@@ -12,7 +12,7 @@ int gm_HasActiveSpecialObject(char* a1, int a2);
 #pragma pack(1)
 typedef struct {
 	int a;
-	pos14_7f4c00 pos;
+	pos14_7f4c00 timestamp;
 	int b;
 	int c;
 	short d;
@@ -89,10 +89,10 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 			goto fail;
 		}
 	}
-	*(int*) &msg.pos = *(int*) &gm_GameTime;
-	*(((int*) &msg.pos) + 1) = *(int*) &gm_GameTimeHour;
-	*(((int*) &msg.pos) + 2) = *(int*) &gm_GameTimeSliceDword;
-	*(short*) (((int*) &msg.pos) + 3) = *(short*) &gm_GameTimeTailWord;
+	*(int*) &msg.timestamp = *(int*) &gm_GameTime;
+	*(((int*) &msg.timestamp) + 1) = *(int*) &gm_GameTimeHour;
+	*(((int*) &msg.timestamp) + 2) = *(int*) &gm_GameTimeSliceDword;
+	*(short*) (((int*) &msg.timestamp) + 3) = *(short*) &gm_GameTimeTailWord;
 	msg.reported_value = id;
 	msg.e = rec.id;
 	msg.b = targetId;

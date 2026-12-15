@@ -1,12 +1,12 @@
 /* SIZE 0x8 */
 typedef struct {
-	int a;
-	int b;
+	int entity_id;
+	int context_index;
 } Pair;
 
 /* SIZE 0x44 */
 typedef struct {
-	int count;
+	int enabled;
 	Pair pairs[8];
 } Group;
 
@@ -22,26 +22,33 @@ int ls_SaveHistoryState(void* file)
 	int i;
 	int k;
 
-	if (vfs_fwrite(&(*(unsigned char*)&hst_HistoryTextActive), 1, 1, file) <= 0)
+	if (vfs_fwrite(&(*(unsigned char*) &hst_HistoryTextActive), 1, 1, file) <= 0) {
 		return 0;
+	}
 	v = hst_HistoryTextCursor - hst_HistoryTextBase;
-	if (vfs_fwrite(&v, 4, 1, file) <= 0)
+	if (vfs_fwrite(&v, 4, 1, file) <= 0) {
 		return 0;
+	}
 	v = hst_DueEventReadOffset - hst_DueEventStartOffset;
-	if (vfs_fwrite(&v, 4, 1, file) <= 0)
+	if (vfs_fwrite(&v, 4, 1, file) <= 0) {
 		return 0;
+	}
 	for (i = 0; i < 16; i++) {
-		if (vfs_fwrite(&((unsigned char*)hst_EventHistoryFlags)[i], 1, 1, file) <= 0)
+		if (vfs_fwrite(&((unsigned char*) hst_EventHistoryFlags)[i], 1, 1, file) <= 0) {
 			return 0;
+		}
 	}
 	for (i = 0; i < 4; i++) {
-		if (vfs_fwrite(&((Group*)hst_HistoryGroups)[i].count, 4, 1, file) <= 0)
+		if (vfs_fwrite(&((Group*) hst_HistoryGroups)[i].enabled, 4, 1, file) <= 0) {
 			return 0;
+		}
 		for (k = 0; k < 8; k++) {
-			if (vfs_fwrite(&((Group*)hst_HistoryGroups)[i].pairs[k].a, 4, 1, file) <= 0)
+			if (vfs_fwrite(&((Group*) hst_HistoryGroups)[i].pairs[k].entity_id, 4, 1, file) <= 0) {
 				return 0;
-			if (vfs_fwrite(&((Group*)hst_HistoryGroups)[i].pairs[k].b, 4, 1, file) <= 0)
+			}
+			if (vfs_fwrite(&((Group*) hst_HistoryGroups)[i].pairs[k].context_index, 4, 1, file) <= 0) {
 				return 0;
+			}
 		}
 	}
 	return 1;
