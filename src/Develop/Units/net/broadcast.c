@@ -1,4 +1,4 @@
-unsigned int g_broadcast_ff = 0xffffffff;
+int nt_BroadcastSocket = -1;
 
 #define WIN32_LEAN_AND_MEAN
 #include "../Error/error.h"
@@ -36,17 +36,15 @@ void SendBroadcastPacket(int port, char* buf)
 	LogMessageInternal("D:\\Develop\\Units\\net\\broadcast.c", 0x14f, "Sending Broadcast", 1);
 }
 
-/* Closes the broadcast socket and marks it closed. The socket is
- * g_broadcast_ff: the head dword of this unit's .data (0xffffffff), before its
- * first string. GOLDTL's client close is nt_CloseBroadcastSocket at 0x402320. */
+/* GOLDTL closes the same socket in nt_CloseBroadcastSocket at 0x402320. */
 void CloseBroadcastSocket(void)
 {
 	SOCKET s;
 
-	s = (SOCKET) g_broadcast_ff;
+	s = (SOCKET) nt_BroadcastSocket;
 	if (s != INVALID_SOCKET) {
 		closesocket(s);
-		g_broadcast_ff = (unsigned int) INVALID_SOCKET;
+		nt_BroadcastSocket = -1;
 	}
 }
 

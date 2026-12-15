@@ -63,7 +63,7 @@ extern int m_ReportGroupsOnShutdown; /* 0x1003463C */
 #ifdef REBREW_SERVER
 extern void* m_TrackedSlotArray; /* 0x10034640 */
 #endif
-extern int g_connection_counter; /* 0x1003467C, connection counter */
+extern int srv_ConnectionIdCounter; /* 0x1003467C, connection counter */
 /* ADDRESS: SERVER 0x10034680 */
 extern int srv_ShutdownRequested;               /* 0x10034680 */
 extern char gm_QueryActive;                     /* 0x10035454 */

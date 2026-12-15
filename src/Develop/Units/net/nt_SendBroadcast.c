@@ -2,7 +2,6 @@
 #include "nt_sockaddr_in.h"
 
 #if defined(REBREW_SERVERDE)
-#define nt_BroadcastSocket g_broadcast_ff
 struct sockaddr_in nt_BroadcastAddr;
 #else
 extern int(__stdcall* imp_sendto)(int, int, int, int, int, int);

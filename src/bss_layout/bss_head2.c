@@ -199,7 +199,7 @@ char g_gap_10034675 = 0;
 char g_gap_10034676 = 0;
 char g_gap_10034677 = 0;
 int vfs_OpenStreamCount = 0;
-int g_connection_counter = 0;
+int srv_ConnectionIdCounter = 0;
 int srv_ShutdownRequested = 0;
 #if defined(REBREW_SERVERDE)
 char g_gap_10034684[3456] = {0};

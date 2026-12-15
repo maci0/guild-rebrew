@@ -1058,8 +1058,8 @@ do_accept:
 		set_socket_option(accepted_socket, 0xffff, 0x1001, (const char*) &socket_buffer_bytes, 4);
 	}
 
-	g_connection_counter = g_connection_counter + 1;
-	*(int*) (slot + 4) = g_connection_counter;
+	srv_ConnectionIdCounter = srv_ConnectionIdCounter + 1;
+	*(int*) (slot + 4) = srv_ConnectionIdCounter;
 	{
 		char* dst = (char*) (slot + 0x26420c);
 		*(int*) (dst + ((char*) slot - dst)) = 0x2103;
