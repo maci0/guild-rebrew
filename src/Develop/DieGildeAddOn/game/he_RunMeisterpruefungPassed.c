@@ -45,11 +45,11 @@ void he_RunMeisterpruefungPassed(int action)
 	int y;
 	int z;
 	char kind;
-	int v;
+	int profession_names_bank;
 	int statIndex;
-	int v7;
-	int v8;
-	int v9;
+	int exam_passed_bank;
+	int building_names_bank;
+	int guild_signature_bank;
 
 	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) action)->house) {
 		return;
@@ -61,10 +61,10 @@ void he_RunMeisterpruefungPassed(int action)
 		return;
 	}
 	if (!*(unsigned char*) (action + 0xb1)) {
-		v = gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
-		if (v) {
-			*(unsigned char*) (action + 0xb0) = *(char*) (v + 0x164);
-			*(unsigned char*) (action + 0xb1) = *(char*) (v + 0x164) - 1;
+		profession_names_bank = gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
+		if (profession_names_bank) {
+			*(unsigned char*) (action + 0xb0) = *(char*) (profession_names_bank + 0x164);
+			*(unsigned char*) (action + 0xb1) = *(char*) (profession_names_bank + 0x164) - 1;
 		}
 	}
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
@@ -115,26 +115,26 @@ void he_RunMeisterpruefungPassed(int action)
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		statIndex = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		sprintf(name, "brk_%02i", x);
-		v7 = sb_FindBankByName("BERUF_BESTANDEN");
+		exam_passed_bank = (int) sb_FindBankByName((int) "BERUF_BESTANDEN");
 		if (x > 12) {
 			if (!ent->gender.c) {
-				v = sb_FindBankByName("ADDON_BERUF_LISTE_MAENNLICH");
+				profession_names_bank = (int) sb_FindBankByName((int) "ADDON_BERUF_LISTE_MAENNLICH");
 			}
 			else {
-				v = sb_FindBankByName("ADDON_BERUF_LISTE_WEIBLICH");
+				profession_names_bank = (int) sb_FindBankByName((int) "ADDON_BERUF_LISTE_WEIBLICH");
 			}
-			v8 = sb_FindBankByName("ADDON_GEBAEUDE_LISTE");
-			v9 = sb_FindBankByName("ADDON_BERUFE_VEREINIGUNG_UNTERSCHRIFT");
+			building_names_bank = (int) sb_FindBankByName((int) "ADDON_GEBAEUDE_LISTE");
+			guild_signature_bank = (int) sb_FindBankByName((int) "ADDON_BERUFE_VEREINIGUNG_UNTERSCHRIFT");
 		}
 		else {
 			if (!ent->gender.c) {
-				v = sb_FindBankByName("BERUF_LISTE_MAENNLICH");
+				profession_names_bank = (int) sb_FindBankByName((int) "BERUF_LISTE_MAENNLICH");
 			}
 			else {
-				v = sb_FindBankByName("BERUF_LISTE_WEIBLICH");
+				profession_names_bank = (int) sb_FindBankByName((int) "BERUF_LISTE_WEIBLICH");
 			}
-			v8 = sb_FindBankByName("GEBAEUDE_LISTE");
-			v9 = sb_FindBankByName("BERUFE_VEREINIGUNG_UNTERSCHRIFT");
+			building_names_bank = (int) sb_FindBankByName((int) "GEBAEUDE_LISTE");
+			guild_signature_bank = (int) sb_FindBankByName((int) "BERUFE_VEREINIGUNG_UNTERSCHRIFT");
 		}
 		if (statIndex < 3) {
 			d3snd_QueueSound(-7, 0, "FanfarePositivKurz", -1, 0);
@@ -145,13 +145,13 @@ void he_RunMeisterpruefungPassed(int action)
 		else {
 			d3snd_QueueSound(-7, 0, "FanfarePositivLang", -1, 0);
 		}
-		d3snd_QueueSound(-6, v7, "SELBST", 1, 0);
-		d3snd_QueueSound(-8, v, name, statIndex - 2, 0);
-		d3snd_QueueSound(-6, v7, "SELBST", 0, 0);
+		d3snd_QueueSound(-6, exam_passed_bank, "SELBST", 1, 0);
+		d3snd_QueueSound(-8, profession_names_bank, name, statIndex - 2, 0);
+		d3snd_QueueSound(-6, exam_passed_bank, "SELBST", 0, 0);
 		statIndex--;
-		d3snd_QueueSound(-8, v8, name, (3.0 - ((double) statIndex + 1.0) * 0.5), 0);
-		d3snd_QueueSound(-6, v7, "GEZEICHNET", -1, 0);
-		d3snd_QueueSound(-8, v9, "_BERUFE_VEREINIGUNG_UNTERSCHRIFT", x > 12 ? x - 13 : x - 1, 0);
+		d3snd_QueueSound(-8, building_names_bank, name, (3.0 - ((double) statIndex + 1.0) * 0.5), 0);
+		d3snd_QueueSound(-6, exam_passed_bank, "GEZEICHNET", -1, 0);
+		d3snd_QueueSound(-8, guild_signature_bank, "_BERUFE_VEREINIGUNG_UNTERSCHRIFT", x > 12 ? x - 13 : x - 1, 0);
 		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
 		((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 		return;

@@ -117,17 +117,17 @@ void he_RunKraeuter(char* action)
 			return;
 		}
 		case 2: {
-			unsigned char* v9;
+			unsigned char* target_building;
 			int idx;
 
-			v9 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.u32);
-			if (!v9) {
+			target_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.u32);
+			if (!target_building) {
 				((HE_ACTION_RECORD*) action)->action_state = -1;
 				return;
 			}
 			for (idx = 0; idx < ((HE_ACTION_RECORD*) action)->f_ac.u8[0]; idx++) {
 				rec = gm_LookupEntityRecordById(((int*) (action + 0x8c))[idx]);
-				if (rec && !gm_IsEntityAtBuilding(rec, (int) v9)) {
+				if (rec && !gm_IsEntityAtBuilding(rec, (int) target_building)) {
 					((HE_ACTION_RECORD*) action)->action_state = 2;
 					gm_AddTime((int) (action + 0x52), 0, 5, 0);
 					return;
@@ -172,19 +172,19 @@ void he_RunKraeuter(char* action)
 		case 4: {
 			double scale;
 			char* q;
-			unsigned char* v9;
+			unsigned char* target_building;
 			unsigned short* id;
 			int season;
 			int idx;
 			int amount;
 
-			v9 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
-			if (!v9) {
+			target_building = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			if (!target_building) {
 				break;
 			}
 			for (idx = 0; idx < ((HE_ACTION_RECORD*) action)->f_ac.u8[0]; idx++) {
 				rec = gm_LookupEntityRecordById(((int*) (action + 0x8c))[idx]);
-				if (rec && !gm_IsEntityAtBuilding(rec, (int) v9)) {
+				if (rec && !gm_IsEntityAtBuilding(rec, (int) target_building)) {
 					((HE_ACTION_RECORD*) action)->action_state = 4;
 					gm_AddTime((int) (action + 0x52), 0, 5, 0);
 					return;
@@ -196,29 +196,29 @@ void he_RunKraeuter(char* action)
 					he_AssignActionSlot(0, 0, *id, 0);
 				}
 			}
-			q = (char*) gm_QueryEntities(((BUILDING_RECORD*) v9)->object_list_head.s32, 2, 6, 0, 0x2a);
+			q = (char*) gm_QueryEntities(((BUILDING_RECORD*) target_building)->object_list_head.s32, 2, 6, 0, 0x2a);
 			if (!q) {
 				break;
 			}
 			season = gm_GetSeason(&gm_GameTime);
-			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*v9].category == 0x20) {
-				scale = (double) gm_GetBuildingTechEffect(v9, 0x1e, 1) * dbl_inv_90 + 1.0;
+			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*target_building].category == 0x20) {
+				scale = (double) gm_GetBuildingTechEffect(target_building, 0x1e, 1) * dbl_inv_90 + 1.0;
 				amount = gm_RandomMod(6) & 0xffff;
 				amount = ((double) ((amount + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]) * scale);
 			}
 			else {
-				scale = (double) gm_GetBuildingTechEffect(v9, 0xb, 1) * dbl_inv_90 + 1.0;
+				scale = (double) gm_GetBuildingTechEffect(target_building, 0xb, 1) * dbl_inv_90 + 1.0;
 				amount = gm_RandomMod(6) & 0xffff;
 				amount = ((double) ((amount + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]) * scale);
 			}
-			if (season == 3 && !(*(v9 + 0x5b) & 0x20)) {
+			if (season == 3 && !(*(target_building + 0x5b) & 0x20)) {
 				amount = ((double) amount * 0.5);
 			}
 			rec = gm_eval_SlotVoll(q, *(unsigned short*) (action + 0xae), amount);
 			if (!*(unsigned short*) (action + 0xae)) {
 				break;
 			}
-			id = (unsigned short*) gm_FindBuildingOwner(v9);
+			id = (unsigned short*) gm_FindBuildingOwner(target_building);
 			if (rec) {
 				cm_SendSellObjekt(
 					((OBJECT_INSTANCE*) q)->entity_id.s32,
@@ -228,12 +228,12 @@ void he_RunKraeuter(char* action)
 					gm_ActiveTownIndex,
 					0
 				);
-				io_FormatTextBuffer(text, 0x1802, 0x17fd, v9);
+				io_FormatTextBuffer(text, 0x1802, 0x17fd, target_building);
 				io_FormatTextBuffer(name, 0x1803, rec, *(unsigned short*) (action + 0xae) * 2 + 0x9a8);
 				strcat(text, name);
 			}
 			else {
-				io_FormatTextBuffer(text, 0x1804, 0x17fd, v9);
+				io_FormatTextBuffer(text, 0x1804, 0x17fd, target_building);
 			}
 			if ((((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state == 6 ||
 				 ((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state == 7) &&
@@ -244,7 +244,7 @@ void he_RunKraeuter(char* action)
 					text,
 					0,
 					0x5ec,
-					((BUILDING_RECORD*) v9)->entity_id.s32,
+					((BUILDING_RECORD*) target_building)->entity_id.s32,
 					((HE_ACTION_RECORD*) action)->f_b0,
 					0,
 					0

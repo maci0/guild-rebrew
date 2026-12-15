@@ -40,7 +40,7 @@ void he_RunOfficeAudit(char* action)
 	char buf[0x800];
 	unsigned char* p;
 	unsigned char* r;
-	ENTITY_SLOT* v3;
+	ENTITY_SLOT* office_holder;
 
 	idx = ((HE_ACTION_RECORD*) action)->action_state;
 	if (idx == 0xc) {
@@ -66,24 +66,26 @@ void he_RunOfficeAudit(char* action)
 			cnt = amt_FindOfficeSlotsByKind(*(int*) (action + 0xb0 + idx * 4), 6, arr);
 			for (i = 0, r = (unsigned char*) arr; i < cnt; i++) {
 				office_id = *(int*) (r + 4);
-				v3 = gm_LookupEntityRecordById(office_id);
-				if (v3 != 0 && amt_GetRoleTemplate(r[8], tmp)) {
+				office_holder = gm_LookupEntityRecordById(office_id);
+				if (office_holder != 0 && amt_GetRoleTemplate(r[8], tmp)) {
 					if (((HE_ACTION_RECORD*) action)->f_ac.s32 == 1 &&
 						((unsigned char) *(tmp + 2) == 9 || ((*(2 + tmp)) & 0xFF) == 6)) {
 						if ((short) gm_RandomMod(3) != 0) {
 							amt_SendOfficeCommand(*r, 0, 0, 4, 0xff);
 						}
 					}
-					if (v3->entity_state.u8 != 3) {
+					if (office_holder->entity_state.u8 != 3) {
 						n = 0;
 						p = (unsigned char*) gm_EntityIdField;
 						do {
-							if (*(unsigned int*) (p + 0x168) != 0 && *(unsigned int*) p != v3->entity_id.u32 &&
-								*(unsigned short*) (*(unsigned int*) (p + 0x168) + 0x27) == v3->entity_index.u16) {
+							if (*(unsigned int*) (p + 0x168) != 0 &&
+								*(unsigned int*) p != office_holder->entity_id.u32 &&
+								*(unsigned short*) (*(unsigned int*) (p + 0x168) + 0x27) ==
+									office_holder->entity_index.u16) {
 								++n;
 								b = (unsigned char) tmp[2] * 3;
 								cm_RequestCopyEntityData(
-									v3->entity_id.s32,
+									office_holder->entity_id.s32,
 									*(int*) p,
 									-(gm_RandomMod(b) + (tmp[2] & 0xff) * 3),
 									1
@@ -92,14 +94,14 @@ void he_RunOfficeAudit(char* action)
 							p += 0x21c;
 						} while ((int) p < ((int) g_entity_base + 0x4));
 						if (n != 0) {
-							if ((v3->entity_state.u8 == 6 || v3->entity_state.u8 == 7)) {
+							if ((office_holder->entity_state.u8 == 6 || office_holder->entity_state.u8 == 7)) {
 								if (!(((HE_ACTION_RECORD*) action)->f_ac.s32 != 0)) {
-									io_FormatTextBuffer(buf, 0x10bd, v3->entity_index.u16);
-									he_PostEntityMessage(v3->entity_id.s32, -1, buf, 1, 0x5fd, str_empty);
+									io_FormatTextBuffer(buf, 0x10bd, office_holder->entity_index.u16);
+									he_PostEntityMessage(office_holder->entity_id.s32, -1, buf, 1, 0x5fd, str_empty);
 								}
 								else {
-									io_FormatTextBuffer(buf, 0x10bf, v3->entity_index.u16);
-									he_PostEntityMessage(v3->entity_id.s32, -1, (buf), 1, 0x5fd, str_empty);
+									io_FormatTextBuffer(buf, 0x10bf, office_holder->entity_index.u16);
+									he_PostEntityMessage(office_holder->entity_id.s32, -1, (buf), 1, 0x5fd, str_empty);
 								}
 							}
 						}
