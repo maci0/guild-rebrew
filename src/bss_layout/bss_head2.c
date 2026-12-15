@@ -178,13 +178,13 @@
 
 #if !defined(REBREW_SERVERDE)
 int m_TrackedCapacity = 0;
-int g_stat1 = 0;
+int m_AllocatedBytes = 0;
 int m_AllocatedBlockCount = 0;
 int m_PeakBytes = 0;
-int g_stat4 = 0;
+int m_PeakBlockCount = 0;
 int m_AllocationBalance = 0;
-int g_alloc_report_groups = 0;
-void* g_array_ptr = 0;
+int m_ReportGroupsOnShutdown = 0;
+void* m_TrackedSlotArray = 0;
 #endif
 #if defined(REBREW_SERVERDE)
 char g_gap_10034644[32] = {0};

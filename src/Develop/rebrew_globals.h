@@ -54,13 +54,16 @@ extern struct rterr_entry g_rterrlist[18]; /* 0x10033EF0, _NMSG_WRITE runtime-er
 /* ADDRESS: SERVER 0x10034618 */
 extern unsigned int g_log_mode_flags; /* 0x10034618 */
 extern int m_TrackedCapacity;         /* 0x10034624 */
-extern int g_stat1;                   /* 0x10034628 */
+extern int m_AllocatedBytes;          /* 0x10034628 */
 extern int m_AllocatedBlockCount;     /* 0x1003462C */
 extern int m_PeakBytes;               /* 0x10034630 */
-extern int g_stat4;                   /* 0x10034634 */
-extern int g_alloc_report_groups;     /* 0x1003463C */
-extern void* g_array_ptr;             /* 0x10034640 */
-extern int g_connection_counter;      /* 0x1003467C, connection counter */
+
+extern int m_PeakBlockCount;         /* 0x10034634 */
+extern int m_ReportGroupsOnShutdown; /* 0x1003463C */
+#ifdef REBREW_SERVER
+extern void* m_TrackedSlotArray; /* 0x10034640 */
+#endif
+extern int g_connection_counter; /* 0x1003467C, connection counter */
 /* ADDRESS: SERVER 0x10034680 */
 extern int srv_ShutdownRequested;               /* 0x10034680 */
 extern char gm_QueryActive;                     /* 0x10035454 */

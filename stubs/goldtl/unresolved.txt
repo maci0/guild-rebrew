@@ -2269,9 +2269,6 @@ m_alloc.c.obj : error LNK2001: unresolved external symbol _g_alloc_root_size_max
 m_alloc.c.obj : error LNK2001: unresolved external symbol _g_alloc_root_count_max
 m_alloc.c.obj : error LNK2001: unresolved external symbol _g_alloc_root_size_total
 m_alloc.c.obj : error LNK2001: unresolved external symbol _g_alloc_root_count
-m_alloc.c.obj : error LNK2001: unresolved external symbol _g_array_ptr
-m_alloc.c.obj : error LNK2001: unresolved external symbol _g_stat4
-m_alloc.c.obj : error LNK2001: unresolved external symbol _g_stat1
 m_alloc.c.obj : error LNK2001: unresolved external symbol _m_TrackedCapacity
 m_alloc.c.obj : error LNK2001: unresolved external symbol _g_14cc5e4
 m_alloc.c.obj : error LNK2001: unresolved external symbol _m_ReportGroupsOnShutdown

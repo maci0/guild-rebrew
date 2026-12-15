@@ -11,7 +11,6 @@
 #include "memtrack.h"
 extern int m_TrackedSlotCapacity;
 extern TRACKED_MEMORY_BLOCK* m_TrackedSlotArray;
-extern int m_AllocatedBytes;
 #endif
 
 #pragma intrinsic(memset, strcmp, strcpy)
@@ -103,7 +102,7 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * (.scratch/ipp/bodies/split_*.c, u1.c).
  * Re-tested 2026-09-04 on top of the pragma and parameter-slot homing:
  * the split reaches exactly 162 bytes but scores 60 with a local `p`, 73
- * when both memsets address `g_array_ptr` directly (the local spills to
+ * when both memsets address `m_TrackedSlotArray` directly (the local spills to
  * [ebp-4], which the target has no slot for). `(-(int)p) & 3` and the
  * strength-reduced `(p*3) & 3` both emit `neg`/`and`; msvc6 canonicalizes
  * the multiply away and never produces the target's `lea ecx,[edi+edi*2]`.
@@ -132,12 +131,12 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * and the tail (g_alloc_root_name/_4 assignments hoisted above the
  * zero stores, per the target's scheduling).
  * Current best 110/162 matched bytes, object 146. Correction 2026-09-09: the
- * earlier note that the `mov edi,[g_array_ptr]` reload is only a consequence of
+ * earlier note that the `mov edi,[m_TrackedSlotArray]` reload is only a consequence of
  * the prelude's register pressure was wrong. It was measured with a volatile
  * count read still in place, and that pairing is what scored 90. Reading the
  * dest through a volatile alias into a local `d` while the count is read PLAIN
  * emits the reload and closes the whole call region: `add esp,4` and the `a3`
- * g_array_ptr store now match exactly (105 -> 110, object 147 -> 146).
+ * m_TrackedSlotArray store now match exactly (105 -> 110, object 147 -> 146).
  * Per-region size accounting of the 16-byte residual
  * (.scratch/ipp-l3/accounting.py, sequence-aligned rebrew diff streams):
  * the zero-fill region is 28B in the target against 16B here, so 12 bytes are
@@ -210,7 +209,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* "13 bytes short" -- it was 2 bytes short in code and 16 bytes short in span. */
 /* */
 /* The 2 remaining target-only items are allocator: the reference keeps the */
-/* size-load in `edi`/`ecx` across the g_stat1 add where ours reloads. */
+/* size-load in `edi`/`ecx` across the m_AllocatedBytes add where ours reloads. */
 /* */
 /* SIZE CORRECTION 2026-09-13 (round 92): the object is 645 bytes, not 658. */
 /* `rebrew test`'s `total` field is the *comparison length* (the target's size), */
@@ -414,10 +413,10 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* `*prev_slot = *node_slot` 219, a `volatile int prevv` shadow 220, a volatile-alias store to */
 /* `prev` 220, `prev = node` seeded before the loop 225). */
 /* */
-/* 227 -> 230: the three tail reads of the size (slot+0xc, g_stat1, and */
+/* 227 -> 230: the three tail reads of the size (slot+0xc, m_AllocatedBytes, and */
 /* node->size_total) take the parameter `size` rather than the volatile `sz` */
 /* shadow.  The target reloads `[ebp+8]` at 0x10006780 for the slot store and */
-/* keeps that value in ecx for the g_stat1 add, so only the memset and the */
+/* keeps that value in ecx for the m_AllocatedBytes add, so only the memset and the */
 /* malloc argument need the [ebp-8] home.  Reading `sz` there forced an extra */
 /* volatile reload per use.  `sz` is still required at the malloc (passing */
 /* `size` scores 184) and at the memset (183). */
@@ -458,7 +457,7 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 /* The zero register was re-attacked from the value side rather than the */
 /* live-range side, all inert at 233: the `buf[taglen]` terminator written */
 /* through a named zero local, to match the target's `mov [ebp+esi-0x18],bl`; */
-/* and every null/zero guard in the function (g_array_ptr, size, tag, p, */
+/* and every null/zero guard in the function (m_TrackedSlotArray, size, tag, p, */
 /* node, mem, cur, and the search-loop condition) spelled as a comparison */
 /* against one function-scope `zero` local so a single zero value spans the */
 /* whole body.  Initialising `prev`, `taglen` or `i` to 0 ahead of the first */
@@ -483,13 +482,9 @@ void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 
 /* Client bindings refer to existing tracker storage. */
 #ifndef REBREW_SERVER
-extern int m_PeakBlockCount;
 extern struct ALLOC_GROUP_NODE m_AllocRoot;
-#define g_array_ptr m_TrackedSlotArray
 #define m_TrackedCapacity m_TrackedSlotCapacity
 #define g_alloc_root_name m_AllocRoot
-#define g_stat1 m_AllocatedBytes
-#define g_stat4 m_PeakBlockCount
 #endif
 #ifdef REBREW_SERVER
 #define m_AllocRootNext (((struct ALLOC_GROUP_NODE*) &g_alloc_root_name)->next)
@@ -517,7 +512,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	int slots;
 	void* cur;
 
-	if (g_array_ptr == 0) {
+	if (m_TrackedSlotArray == 0) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 		ReportFatalError(
 			"D:\\Develop\\Units\\m_alloc\\m_alloc.c",
@@ -628,7 +623,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	 * spelling emitted `sub eax,edi; jns` (-2 linked under /O2 /Gd). */
 	slots = *(volatile int*) &m_TrackedCapacity;
 	if (m_AllocatedBlockCount < slots) {
-		slot = (char*) g_array_ptr;
+		slot = (char*) m_TrackedSlotArray;
 		i = 0;
 		while (i < slots) {
 			cur = *(void**) (slot + 8);
@@ -643,17 +638,17 @@ void* m_alloc(unsigned int size, const char* tag)
 		*(const char**) (slot + 4) = p;
 		*(unsigned int*) (slot + 0xc) = size;
 		*(struct ALLOC_GROUP_NODE**) slot = node;
-		g_stat1 += (int) size;
-		if (g_stat1 > m_PeakBytes) {
-			m_PeakBytes = g_stat1;
+		m_AllocatedBytes += (int) size;
+		if (m_AllocatedBytes > m_PeakBytes) {
+			m_PeakBytes = m_AllocatedBytes;
 		}
 		node->size_total += (int) size;
 		if (node->size_total > node->size_max) {
 			node->size_max = node->size_total;
 		}
 		m_AllocatedBlockCount++;
-		if (m_AllocatedBlockCount > g_stat4) {
-			g_stat4 = m_AllocatedBlockCount;
+		if (m_AllocatedBlockCount > m_PeakBlockCount) {
+			m_PeakBlockCount = m_AllocatedBlockCount;
 		}
 		/* The reference stores count_max from a second copy of count_total
 		 * (0x100067e1 `mov ecx,edi`), not from the compare's `eax`.  That
@@ -678,14 +673,11 @@ void* m_alloc(unsigned int size, const char* tag)
 }
 
 #ifndef REBREW_SERVER
-#undef g_array_ptr
 #undef m_TrackedCapacity
 #undef m_AllocationBalance
 #undef g_alloc_root_name
-#undef g_stat1
 #undef m_AllocatedBlockCount
 #undef m_PeakBytes
-#undef g_stat4
 #endif
 
 #include "rebrew_globals.h"
@@ -713,10 +705,8 @@ extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* me
 /* shortcut: legacy global names differ by build; remove these bindings after shared declarations are recovered. */
 #ifdef REBREW_SERVER
 #define m_TRACKED_SLOT_COUNT m_TrackedCapacity
-#define m_TRACKED_SLOTS g_array_ptr
 #else
 #define m_TRACKED_SLOT_COUNT m_TrackedSlotCapacity
-#define m_TRACKED_SLOTS m_TrackedSlotArray
 #endif
 
 /* Returns 1 when ptr is null or a tracked allocation. */
@@ -733,7 +723,7 @@ int m_is_tracked(void* ptr)
 	LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 695, "m_is_tracked(): enter", 1);
 #endif
 	if (ptr != 0) {
-		entry = (char*) m_TRACKED_SLOTS;
+		entry = (char*) m_TrackedSlotArray;
 		for (i = 0; i < m_TRACKED_SLOT_COUNT; i++) {
 			if (*(void**) (entry + 8) == ptr) {
 				break;
@@ -764,7 +754,7 @@ void m_FreeTracked(void* ptr)
 	}
 	m_AllocationBalance--;
 	count = m_TrackedCapacity;
-	pool = (char*) g_array_ptr;
+	pool = (char*) m_TrackedSlotArray;
 	for (i = 0; i < count; i++) {
 		if (*(void**) (pool + 8) == ptr) {
 			break;
@@ -786,11 +776,11 @@ void m_FreeTracked(void* ptr)
 	m_AllocatedBlockCount--;
 	block = *(int**) pool;
 	block[5]--;
-	g_stat1 -= size;
+	m_AllocatedBytes -= size;
 	block = *(int**) pool;
 	block[4] -= size;
 #if !defined(REBREW_SERVERDE) /* the German server build has no underflow check */
-	if (g_stat1 < 0) {
+	if (m_AllocatedBytes < 0) {
 		ReportFatalError("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x17a, "Memory-Underflow Error");
 	}
 #endif
@@ -843,19 +833,19 @@ void m_init(int n)
 	int len;
 
 	m_TrackedCapacity = n;
-	g_stat1 = 0;
+	m_AllocatedBytes = 0;
 	m_PeakBytes = 0;
 	m_AllocatedBlockCount = 0;
-	g_stat4 = 0;
+	m_PeakBlockCount = 0;
 	len = n * 16;
-	g_array_ptr = malloc((unsigned int) len);
+	m_TrackedSlotArray = malloc((unsigned int) len);
 	/* Homing the length in the parameter slot reproduces the target's
 	 * `mov [ebp+8],edi` / `mov ebx,[ebp+8]` pair; without it the length
 	 * stays in a register across the call. The store must be plain: making
 	 * it volatile orders it ahead of the allocator call and loses the
-	 * `add esp,4` / g_array_ptr store pairing (90 matched).
+	 * `add esp,4` / m_TrackedSlotArray store pairing (90 matched).
 	 * Reading the dest back through a volatile alias into a local emits the
-	 * target's `mov edi,[g_array_ptr]` reload after the `a3` store instead of
+	 * target's `mov edi,[m_TrackedSlotArray]` reload after the `a3` store instead of
 	 * carrying the malloc result in edi. Paired with a plain read of the homed
 	 * length this closes the 3-byte call-region gap: 105 -> 110 matched.
 	 * The pairing is coupled - the volatile alias with a volatile count read
@@ -876,7 +866,7 @@ void m_init(int n)
 	 * (archived docs/msvc6-allocator.md Finding 19).
 	 */
 	__asm {
-		mov edi, g_array_ptr
+		mov edi, m_TrackedSlotArray
 		mov ebx, n
 		xor eax, eax
 		lea ecx, [edi+edi*2]
@@ -916,10 +906,7 @@ void m_init(int n)
 
 /* Client spellings name the same tracker state; these aliases allocate no storage. */
 #ifndef REBREW_SERVER
-#define g_stat1 m_AllocatedBytes
-#define g_stat4 m_PeakBlockCount
 #define g_alloc_root_name m_AllocRoot
-#define g_array_ptr m_TRACKED_SLOTS
 #define m_TrackedCapacity m_TRACKED_SLOT_COUNT
 #endif
 
@@ -938,11 +925,11 @@ void m_ReportGroupInfo(const char* toggle)
 	char match;
 	char* p;
 
-	if (g_stat1 == 0 && m_AllocatedBlockCount == 0) {
+	if (m_AllocatedBytes == 0 && m_AllocatedBlockCount == 0) {
 		sprintf(
 			buf,
 			"[*] Memory-Subsystem-Information:\n--> max_used %i blocks in %i bytes (%ik).",
-			g_stat4,
+			m_PeakBlockCount,
 			m_PeakBytes,
 			m_PeakBytes >> 10
 		);
@@ -952,12 +939,12 @@ void m_ReportGroupInfo(const char* toggle)
 			buf,
 			"[*] Memory-Subsystem-Information: [*]\n--> max_used %i blocks in %i bytes (%ik). %i block(s) left in %i "
 			"(%ik) bytes.",
-			g_stat4,
+			m_PeakBlockCount,
 			m_PeakBytes,
 			m_PeakBytes >> 10,
 			m_AllocatedBlockCount,
-			g_stat1,
-			g_stat1 >> 10
+			m_AllocatedBytes,
+			m_AllocatedBytes >> 10
 		);
 	}
 #ifdef REBREW_SERVER
@@ -1011,7 +998,7 @@ void m_ReportGroupInfo(const char* toggle)
 					LogMessageInternal("D:\\Develop\\Units\\m_alloc\\m_alloc.c", 0x1cc, buf, 1);
 #endif
 					if (match != 0) {
-						for (i = 0, slot = (char*) g_array_ptr; i < m_TrackedCapacity; i++, slot += 0x10) {
+						for (i = 0, slot = (char*) m_TrackedSlotArray; i < m_TrackedCapacity; i++, slot += 0x10) {
 							if (*(char**) (slot + 8) != 0 && *(struct ALLOC_GROUP_NODE**) slot == node) {
 								sprintf(
 									buf,
@@ -1044,23 +1031,15 @@ void m_ReportGroupInfo(const char* toggle)
 #endif
 }
 #ifndef REBREW_SERVER
-#undef g_stat1
 #undef m_AllocatedBlockCount
 #undef m_PeakBytes
-#undef g_stat4
 #undef g_alloc_root_name
-#undef g_array_ptr
 #undef m_TrackedCapacity
 #endif
 
 #ifndef REBREW_SERVER
-extern int m_ReportGroupsOnShutdown;
 #include "Develop/Units/Error/error_message.h"
-#define g_stat1 m_AllocatedBytes
-#define g_stat4 m_PeakBlockCount
-#define g_array_ptr m_TRACKED_SLOTS
 #define m_TrackedCapacity m_TRACKED_SLOT_COUNT
-#define g_alloc_report_groups m_ReportGroupsOnShutdown
 #define ReportMessage ReportClientMessage
 #endif
 /* ADDRESS: GOLD 0x00422910 */
@@ -1076,22 +1055,22 @@ void m_ShutdownAllocator(void)
 	char* node;
 	char* next;
 
-	if (m_AllocatedBlockCount != 0 || g_stat1 != 0) {
+	if (m_AllocatedBlockCount != 0 || m_AllocatedBytes != 0) {
 		sprintf(
 			buf,
 			"[*] Memory-Shutdown-Anomaly: [*]\nUsed %i blocks in %i bytes.\n\n%i block(s) left in %i bytes.",
-			g_stat4,
+			m_PeakBlockCount,
 			m_PeakBytes,
 			m_AllocatedBlockCount,
-			g_stat1
+			m_AllocatedBytes
 		);
 		ReportMessage(buf);
-		if (g_alloc_report_groups != 0) {
+		if (m_ReportGroupsOnShutdown != 0) {
 			m_ReportGroupInfo(0);
 		}
 	}
 	else {
-		if (g_alloc_report_groups == 0) {
+		if (m_ReportGroupsOnShutdown == 0) {
 			goto cleanup;
 		}
 		m_ReportGroupInfo(0);
@@ -1100,7 +1079,7 @@ void m_ShutdownAllocator(void)
 	if (m_TrackedCapacity <= 0) {
 		goto cleanup;
 	}
-	item = (char*) g_array_ptr + 8;
+	item = (char*) m_TrackedSlotArray + 8;
 	do {
 		if (*(char**) item != 0) {
 			sprintf(buf, "-> Pointer not freed:%s", *(char**) (item - 4));
@@ -1114,10 +1093,10 @@ void m_ShutdownAllocator(void)
 		item += 0x10;
 	} while (i < m_TrackedCapacity);
 cleanup:
-	g_stat4 = 0;
+	m_PeakBlockCount = 0;
 	m_AllocatedBlockCount = 0;
 	m_PeakBytes = 0;
-	g_stat1 = 0;
+	m_AllocatedBytes = 0;
 	m_TrackedCapacity = 0;
 	node = (char*) m_AllocRootNext;
 	while (node != 0) {
@@ -1125,19 +1104,15 @@ cleanup:
 		free(node);
 		node = next;
 	}
-	free((void*) g_array_ptr);
-	g_array_ptr = 0;
+	free((void*) m_TrackedSlotArray);
+	m_TrackedSlotArray = 0;
 }
 
 #ifndef REBREW_SERVER
-#undef g_stat1
 #undef m_AllocatedBlockCount
 #undef m_PeakBytes
-#undef g_stat4
-#undef g_array_ptr
 #undef m_TrackedCapacity
 #undef m_AllocRootNext
-#undef g_alloc_report_groups
 #undef ReportMessage
 #endif
 
@@ -1530,11 +1505,11 @@ unsigned char _dpad_10028b04[92];
 
 #if defined(REBREW_SERVERDE)
 int m_TrackedCapacity = 0;
-int g_stat1 = 0;
+int m_AllocatedBytes = 0;
 int m_AllocatedBlockCount = 0;
 int m_PeakBytes = 0;
-int g_stat4 = 0;
+int m_PeakBlockCount = 0;
 int m_AllocationBalance = 0;
-int g_alloc_report_groups = 0;
-void* g_array_ptr = 0;
+int m_ReportGroupsOnShutdown = 0;
+void* m_TrackedSlotArray = 0;
 #endif
