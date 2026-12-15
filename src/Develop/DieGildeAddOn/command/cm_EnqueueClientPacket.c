@@ -14,7 +14,7 @@ extern int cm_StagedRawPacketLen;
 int cm_FlushPendingDataPackets(void);
 
 CLIENT_QUEUED_PACKET cm_ClientPacketPool[0x8000];
-COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+CM_COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 unsigned int cm_CommandTick;
 CLIENT_QUEUED_PACKET* cm_CommandQueueCount;
 
@@ -53,8 +53,8 @@ int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 	if (queuedInput->type == 0x20 && queuedInput->data[0] == 0xe) {
 		cm_LastSyncCount = p->cur;
 	}
-	cm_CommandStatusQueue[seq].f0 = 0;
-	cm_CommandStatusQueue[seq].f2 = seq;
+	cm_CommandStatusQueue[seq].status = 0;
+	cm_CommandStatusQueue[seq].sequence_id = seq;
 	last = cm_CommandQueueCount;
 	if (last != 0) {
 		while (last->next != 0) {

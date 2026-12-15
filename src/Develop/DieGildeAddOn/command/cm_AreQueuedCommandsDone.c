@@ -18,10 +18,10 @@ int cm_AreQueuedCommandsDone(void)
 		if (i >= end) {
 			break;
 		}
-		if (cm_CommandStatusQueue[i & 0x7fff].f0 == 0) {
+		if (cm_CommandStatusQueue[i & 0x7fff].status == 0) {
 			return 0;
 		}
-		if (cm_CommandStatusQueue[i & 0x7fff].f0 == 2) {
+		if (cm_CommandStatusQueue[i & 0x7fff].status == 2) {
 			r = -1;
 		}
 		i++;

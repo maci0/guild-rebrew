@@ -50,8 +50,8 @@ int cm_FlushPendingDataPackets(void)
 			state.voriges->nextseq = cm_CommandTick;
 		}
 		state.voriges = p;
-		cm_CommandStatusQueue[seq].f0 = 0;
-		cm_CommandStatusQueue[seq].f2 = seq;
+		cm_CommandStatusQueue[seq].status = 0;
+		cm_CommandStatusQueue[seq].sequence_id = seq;
 		last = cm_CommandQueueCount;
 		if (last != 0) {
 			while (last->next != 0) {

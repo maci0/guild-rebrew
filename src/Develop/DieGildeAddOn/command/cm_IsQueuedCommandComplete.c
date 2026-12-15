@@ -69,7 +69,7 @@ int cm_ExecCommand(void)
 	char* prev;
 	char* next;
 	char* slot;
-	COMMAND_STATUS_SLOT* cell;
+	CM_COMMAND_STATUS_SLOT* cell;
 	char* p;
 	int pass;
 	int seq;
@@ -83,9 +83,9 @@ int cm_ExecCommand(void)
 		while (node) {
 			if (*(int*) (node + 4) != -1) {
 				cell = &cm_CommandStatusQueue[*(int*) (node + 4) & 0x7fff];
-				cell->f0 = 2;
+				cell->status = 2;
 				cell->f1 = 0;
-				cell->f6 = 0;
+				cell->result = 0;
 			}
 			cm_RecycleCommandQueueNode(node);
 			node = cm_CommandQueueHead;
@@ -145,9 +145,9 @@ int cm_ExecCommand(void)
 					else {
 						lastreq = cm_LastRequCount;
 						cell = &cm_CommandStatusQueue[*(int*) (node + 4) & 0x7fff];
-						cell->f0 = 2;
+						cell->status = 2;
 						cell->f1 = 0;
-						cell->f6 = 0;
+						cell->result = 0;
 						seq = *(int*) (node + 8);
 						if (seq == lastreq + 1) {
 							cm_LastRequCount = seq;

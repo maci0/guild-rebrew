@@ -32,7 +32,7 @@ void cm_InitCommandQueue(void)
 	cm_CommandTick = 0;
 	cm_CommandQueueCount = 0;
 	for (i = 0; i < 0x8000; i++) {
-		cm_CommandStatusQueue[i].f2 = -1;
-		cm_CommandStatusQueue[i].f0 = 1;
+		cm_CommandStatusQueue[i].sequence_id = -1;
+		cm_CommandStatusQueue[i].status = 1;
 	}
 }

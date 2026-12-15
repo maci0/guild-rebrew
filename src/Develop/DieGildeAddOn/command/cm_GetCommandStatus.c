@@ -7,7 +7,7 @@
 int cm_GetCommandStatus(int i)
 {
 	if (i >= 0 && i < 0x8000) {
-		return (unsigned char) cm_CommandStatusQueue[i].f0;
+		return (unsigned char) cm_CommandStatusQueue[i].status;
 	}
 	return -1;
 }

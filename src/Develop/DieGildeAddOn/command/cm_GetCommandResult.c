@@ -7,7 +7,7 @@
 int cm_GetCommandResult(int slot_idx)
 {
 	if (slot_idx >= 0 && slot_idx < 0x8000) {
-		return cm_CommandStatusQueue[slot_idx].f6;
+		return cm_CommandStatusQueue[slot_idx].result;
 	}
 	return 0;
 }
