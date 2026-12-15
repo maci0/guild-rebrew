@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
-#include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/d3/d3sm_map_record.h"
+#include "Develop/Units/vfs/vfs.h"
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
@@ -9,11 +9,11 @@ void d3_SetNodePosition(char*, int*);
 #ifdef REBREW_GOLD
 void d3_UpdateObjectLighting(char*);
 #endif
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
+#include "Develop/Units/d3/d3_object.h"
+
 #include <stdio.h>
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/ch_motion.h"
-
-#include "Develop/Units/d3/d3_object.h"
 
 #ifdef REBREW_GOLD
 #define d3_GetContextIndex d3_GetSceneContextIndex
@@ -27,6 +27,7 @@ CH_ACTION_RECORD* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, .
 void evt_LogScriptError(char*, int, const char*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <math.h>
 
 char* d3sm_GetObjectSuperMap(char*);
@@ -35,7 +36,6 @@ void d3_SetObjectRotation(char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 #include "Develop/Units/d3/d3_animation.h"
-
 #include "Develop/Units/d3/d3_camera.h"
 extern char d3_Universes[];
 
@@ -43,14 +43,11 @@ char d3_SetObjectVisible(char*, char);
 
 int d3_RemoveObjectAnim(char*);
 
-
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
 
-
 #ifndef REBREW_SERVER
-#include <stdarg.h>
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/Error/error_message.h"
 
@@ -60,65 +57,60 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 #define ch_UNIVERSE_STRIDE 0x3dc
 #endif
 
-
-
 /* ADDRESS: GOLDDE 0x00404490 */
 CH_QUEUE_SLOT* ch_GetFreeQueueEntry(void)
 {
 	int i;
 
 	for (i = 0; i < 2000;) {
-		if (((CH_QUEUE_SLOT*)ch_ActionQueuePool)[i++].belegt == 0) {
+		if (((CH_QUEUE_SLOT*) ch_ActionQueuePool)[i++].belegt == 0) {
 			break;
 		}
 	}
 	if (i >= 2000) {
 		return 0;
 	}
-	return &((CH_QUEUE_SLOT*)ch_ActionQueuePool)[i - 1];
+	return &((CH_QUEUE_SLOT*) ch_ActionQueuePool)[i - 1];
 }
-
 
 /* ADDRESS: GOLDDE 0x004044d0 */
 int ch_RemoveQueueEntry(char* task)
 {
-    char* next;
-    char* previous;
-    char* owner;
+	char* next;
+	char* previous;
+	char* owner;
 
-    if (task == 0) {
-        return 0;
-    }
-    next = *(char**) (task + 0x28);
-    if (next == 0) {
-        owner = *(char**) (task + 0x14);
-        if (owner != 0 && task == *(char**) (owner + 0x128)) {
-            *(char**) (owner + 0x128) = next;
-            goto clear;
-        }
-    }
-    previous = *(char**) (task + 0x24);
-    if (previous != 0) {
-        *(char**) (previous + 0x28) = next;
-    }
-    next = *(char**) (task + 0x28);
-    if (next != 0) {
-        *(char**) (next + 0x24) = previous;
-    }
-    if (previous == 0) {
-        owner = *(char**) (task + 0x14);
-        if (owner != 0) {
-            *(char**) (owner + 0x128) = next;
-        }
-    }
+	if (task == 0) {
+		return 0;
+	}
+	next = *(char**) (task + 0x28);
+	if (next == 0) {
+		owner = *(char**) (task + 0x14);
+		if (owner != 0 && task == *(char**) (owner + 0x128)) {
+			*(char**) (owner + 0x128) = next;
+			goto clear;
+		}
+	}
+	previous = *(char**) (task + 0x24);
+	if (previous != 0) {
+		*(char**) (previous + 0x28) = next;
+	}
+	next = *(char**) (task + 0x28);
+	if (next != 0) {
+		*(char**) (next + 0x24) = previous;
+	}
+	if (previous == 0) {
+		owner = *(char**) (task + 0x14);
+		if (owner != 0) {
+			*(char**) (owner + 0x128) = next;
+		}
+	}
 clear:
-    memset(task, 0, 0x194);
-    return 1;
+	memset(task, 0, 0x194);
+	return 1;
 }
 
-
 #include "Develop/Units/m_alloc/m_alloc.h"
-
 
 /* ADDRESS: GOLDDE 0x00404540 */
 int ch_ClearActionQueue(void* character)
@@ -139,79 +131,80 @@ int ch_ClearActionQueue(void* character)
 
 /* Original character.c placement is inferred from the ch_ subsystem. */
 
-
 /* ADDRESS: GOLDDE 0x004045e0 */
 char* ch_InsertAction(char* object, char* position, int kind, ...)
 {
-    /* Native initializes this fallback value only for an unregistered kind. */
-    int original_kind;
-    CH_ACTION_RECORD* action;
-    char* previous;
-    int i;
-    va_list arguments;
+	/* Native initializes this fallback value only for an unregistered kind. */
+	int original_kind;
+	CH_ACTION_RECORD* action;
+	char* previous;
+	int i;
+	va_list arguments;
 
-    if (position == 0) {
-        return 0;
-    }
-    if (ch_ActionDefinitions[kind].handler == 0) {
-        original_kind = kind;
-        kind = 0;
-    }
-    action = (CH_ACTION_RECORD*) ch_GetFreeQueueEntry();
-    if (action == 0) {
-        ReportClientMessage("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
-        return 0;
-    }
-    previous = *(char**) (position + 0x24);
-    *(char**) (position + 0x24) = (char *) action;
-    action->vorherige = previous;
-    action->naechste = position;
-    if (previous != 0) {
-        *(char**) (previous + 0x28) = (char *) action;
-    } else {
-        *(char**) (*(char**) (position + 0x14) + 0x128) = (char *) action;
-    }
-    action->ausfuehren.s32 = ch_ActionDefinitions[kind].handler;
-    action->besitzer = object;
-    action->art.c = kind;
-    action->zustand = 0;
-    va_start(arguments, kind);
-    for (i = 0; i < ch_ActionDefinitions[(unsigned char) action->art.c].param; i++) {
-        ((int*) (((char *) action) + 0x30))[i] = va_arg(arguments, int);
-    }
-    va_end(arguments);
-    if (kind == 0x33) {
-        i = -1;
-        if ((action->parameter == 0 && action->unbekannt_034 != i) ||
-            (action->parameter != 0 && action->unbekannt_034 == i)) {
-            ReportClientMessage("ch_InsertAction(): move2universe: invalid combination of ids and universeindex");
-            ch_RemoveQueueEntry((char *) action);
-            return 0;
-        }
-    } else if (kind == 0x2d) {
-        int x;
-        int y;
-        int universe;
+	if (position == 0) {
+		return 0;
+	}
+	if (ch_ActionDefinitions[kind].handler == 0) {
+		original_kind = kind;
+		kind = 0;
+	}
+	action = (CH_ACTION_RECORD*) ch_GetFreeQueueEntry();
+	if (action == 0) {
+		ReportClientMessage("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
+		return 0;
+	}
+	previous = *(char**) (position + 0x24);
+	*(char**) (position + 0x24) = (char*) action;
+	action->vorherige = previous;
+	action->naechste = position;
+	if (previous != 0) {
+		*(char**) (previous + 0x28) = (char*) action;
+	}
+	else {
+		*(char**) (*(char**) (position + 0x14) + 0x128) = (char*) action;
+	}
+	action->ausfuehren.s32 = ch_ActionDefinitions[kind].handler;
+	action->besitzer = object;
+	action->art.c = kind;
+	action->zustand = 0;
+	va_start(arguments, kind);
+	for (i = 0; i < ch_ActionDefinitions[(unsigned char) action->art.c].param; i++) {
+		((int*) (((char*) action) + 0x30))[i] = va_arg(arguments, int);
+	}
+	va_end(arguments);
+	if (kind == 0x33) {
+		i = -1;
+		if ((action->parameter == 0 && action->unbekannt_034 != i) ||
+			(action->parameter != 0 && action->unbekannt_034 == i)) {
+			ReportClientMessage("ch_InsertAction(): move2universe: invalid combination of ids and universeindex");
+			ch_RemoveQueueEntry((char*) action);
+			return 0;
+		}
+	}
+	else if (kind == 0x2d) {
+		int x;
+		int y;
+		int universe;
 
-        if ((x = action->parameter) < 0 || x > 256 ||
-            (y = action->unbekannt_034) < 0 || y > 256 ||
-            (universe = action->unbekannt_038) < 0 || universe > 64 ||
-            d3_Universes[universe * ch_UNIVERSE_STRIDE + 0x3d5] != 0) {
-            ch_RemoveQueueEntry((char *) action);
-            return 0;
-        }
-        if (*(int*) (*(char**) (object + 0x88) + 0xb0) != 0 &&
-            (x > *(int*) (d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4) ||
-             y > *(int*) (d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4))) {
-            ch_RemoveQueueEntry(position);
-            return 0;
-        }
-    } else if (kind == 0) {
-        action->parameter = original_kind;
-    }
-    action->merkmale.c = 0;
-    ch_ValidateActionLinks(object, action);
-    return (char *) action;
+		if ((x = action->parameter) < 0 || x > 256 || (y = action->unbekannt_034) < 0 || y > 256 ||
+			(universe = action->unbekannt_038) < 0 || universe > 64 ||
+			d3_Universes[universe * ch_UNIVERSE_STRIDE + 0x3d5] != 0) {
+			ch_RemoveQueueEntry((char*) action);
+			return 0;
+		}
+		if (*(int*) (*(char**) (object + 0x88) + 0xb0) != 0 &&
+			(x > *(int*) (d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4) ||
+			 y > *(int*) (d3_Universes + universe * ch_UNIVERSE_STRIDE + 0xb4))) {
+			ch_RemoveQueueEntry(position);
+			return 0;
+		}
+	}
+	else if (kind == 0) {
+		action->parameter = original_kind;
+	}
+	action->merkmale.c = 0;
+	ch_ValidateActionLinks(object, action);
+	return (char*) action;
 }
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
@@ -247,19 +240,20 @@ int ch_PlaceOnGround(void* object, int force)
 				}
 				if (d3_GetContextIndex(*(void**) (obj + 0x88)) == 0) {
 					pos[1] = height + 3.0f;
-				} else {
+				}
+				else {
 					pos[1] = height;
 				}
 				d3_SetNodePosition(node, (int*) pos);
 			}
 			result = cell;
-		} else {
+		}
+		else {
 			result = 0;
 		}
 	}
 	return result;
 }
-
 
 /* ADDRESS: GOLDDE 0x004048c0 */
 int ch_ExecuteAction(char* e)
@@ -276,9 +270,8 @@ int ch_ExecuteAction(char* e)
 		t->zustand++;
 		if (t->abschluss != 0) {
 			s = *(char**) (e + 0x70);
-			if (s != 0 && *(int*) (e + 0x80) == 0 &&
-			    (int) e[0x85] != *(unsigned char*) (s + 0x6c) &&
-			    *(int*) s >= (int) t->stufe) {
+			if (s != 0 && *(int*) (e + 0x80) == 0 && (int) e[0x85] != *(unsigned char*) (s + 0x6c) &&
+				*(int*) s >= (int) t->stufe) {
 				t->abschluss(t);
 				e[0x85] = *(*(char**) (e + 0x70) + 0x6c);
 			}
@@ -287,9 +280,7 @@ int ch_ExecuteAction(char* e)
 	return 1;
 }
 
-
 int ch_QueueStandUpAnimation(char* p, char* s);
-
 
 /* ADDRESS: GOLDDE 0x00405350 */
 int ch_CancelActionQueue(char* e)
@@ -303,7 +294,7 @@ int ch_CancelActionQueue(char* e)
 	if (t == 0) {
 		return 0;
 	}
-	t->unbekannt_190 = 1;
+	t->cancel_requested = 1;
 	while (t->naechste != 0) {
 		ch_RemoveQueueEntry((char*) t->naechste);
 	}
@@ -312,7 +303,6 @@ int ch_CancelActionQueue(char* e)
 	}
 	return 1;
 }
-
 
 #undef ch_UNIVERSE_STRIDE
 #endif

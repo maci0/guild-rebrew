@@ -11,8 +11,7 @@ void ch_ExecPlayAnimation(CH_ACTION* t)
 	char* s;
 
 	e = t->besitzer;
-	if (t->unbekannt_190 != 0 && *(char**) (e + 0x70) != 0 &&
-	    *(unsigned char*) (*(char**) (e + 0x70) + 0x6c) > 2) {
+	if (t->cancel_requested != 0 && *(char**) (e + 0x70) != 0 && *(unsigned char*) (*(char**) (e + 0x70) + 0x6c) > 2) {
 		*(unsigned char*) (*(char**) (e + 0x70) + 0x6c) = 2;
 	}
 	if (t->zustand == 0) {
@@ -20,7 +19,8 @@ void ch_ExecPlayAnimation(CH_ACTION* t)
 			*(unsigned short*) (e + 0x8c) |= 2;
 		}
 		ch_LoadCharacterMotion(e, t->name, t->parameter < 1 ? 1 : t->parameter);
-	} else if (t->unbekannt_190 != 0 || t->parameter != -1) {
+	}
+	else if (t->cancel_requested != 0 || t->parameter != -1) {
 		if (t->parameter == -1) {
 			*(unsigned short*) (e + 0x8c) &= ~2;
 		}

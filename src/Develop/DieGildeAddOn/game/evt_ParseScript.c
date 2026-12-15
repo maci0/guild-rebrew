@@ -19,99 +19,104 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x00422960 */
 /* ADDRESS: GOLD 0x00429670 */
-int evt_ParseScript(char* g)
+int evt_ParseScript(char* script)
 {
-	int tok[0x19];
-	int* a;
-	int* b;
-	char* saved;
-	int depth;
+	int token_words[0x19];
+	int* temporary_functions;
+	int* temporary_variables;
+	char* saved_current_script;
+	int brace_depth;
 
-	depth = 0;
-	a = m_alloc(0x5300, str_evt_t_funcs);
-	b = m_alloc(0x1800, str_evt_t_vars);
-	*a = 0;
-	*b = 0;
-	*(void**) (g + 0x108) = m_alloc(0x1800, str_evt_t_vars);
-	*(void**) (g + 0x10c) = m_alloc(0x5300, str_evt_t_funcs);
-	saved = evt_CurrentScript;
-	evt_CurrentScript = g;
-	(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32) = (((EVT_SCRIPT_RECORD*) (g))->skript_text_basis.s32);
+	brace_depth = 0;
+	temporary_functions = m_alloc(0x5300, str_evt_t_funcs);
+	temporary_variables = m_alloc(0x1800, str_evt_t_vars);
+	*temporary_functions = 0;
+	*temporary_variables = 0;
+	*(void**) (script + 0x108) = m_alloc(0x1800, str_evt_t_vars);
+	*(void**) (script + 0x10c) = m_alloc(0x5300, str_evt_t_funcs);
+	saved_current_script = evt_CurrentScript;
+	evt_CurrentScript = script;
+	(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32) =
+		(((EVT_SCRIPT_RECORD*) (script))->skript_text_basis.s32);
 	for (;;) {
-		evt_ReadToken((((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32), tok);
-		if (tok[0] == 8 && depth == 0) {
-			if (((int (*)(char* g, int v)) evt_ParseVarDecl)(g, tok[1]) == 0) {
-				m_FreeTracked(a);
-				m_FreeTracked(b);
-				m_FreeTracked(*(void**) (g + 0x108));
-				*(void**) (g + 0x108) = 0;
-				m_FreeTracked(*(void**) (g + 0x10c));
-				*(void**) (g + 0x10c) = 0;
+		evt_ReadToken((((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32), token_words);
+		if (token_words[0] == 8 && brace_depth == 0) {
+			if (((int (*)(char* script, int v)) evt_ParseVarDecl)(script, token_words[1]) == 0) {
+				m_FreeTracked(temporary_functions);
+				m_FreeTracked(temporary_variables);
+				m_FreeTracked(*(void**) (script + 0x108));
+				*(void**) (script + 0x108) = 0;
+				m_FreeTracked(*(void**) (script + 0x10c));
+				*(void**) (script + 0x10c) = 0;
 				return 0;
 			}
 			continue;
 		}
-		if (tok[0] == 1) {
-			if (tok[1] == 8) {
-				depth++;
+		if (token_words[0] == 1) {
+			if (token_words[1] == 8) {
+				brace_depth++;
 			}
-			else if (tok[1] == 9) {
-				depth--;
+			else if (token_words[1] == 9) {
+				brace_depth--;
 			}
 		}
-		if (depth < 0) {
-			evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), str_Syntax_Error_too_many);
-			m_FreeTracked(a);
-			m_FreeTracked(b);
-			m_FreeTracked(*(void**) (g + 0x108));
-			*(void**) (g + 0x108) = 0;
-			m_FreeTracked(*(void**) (g + 0x10c));
-			*(void**) (g + 0x10c) = 0;
+		if (brace_depth < 0) {
+			evt_LogScriptError(
+				script,
+				(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
+				str_Syntax_Error_too_many
+			);
+			m_FreeTracked(temporary_functions);
+			m_FreeTracked(temporary_variables);
+			m_FreeTracked(*(void**) (script + 0x108));
+			*(void**) (script + 0x108) = 0;
+			m_FreeTracked(*(void**) (script + 0x10c));
+			*(void**) (script + 0x10c) = 0;
 			return 0;
 		}
-		if (tok[0] == 0xa) {
-			if (tok[1] == 5) {
+		if (token_words[0] == 0xa) {
+			if (token_words[1] == 5) {
 				evt_IncludeScript();
 			}
 		}
-		else if (tok[0] == 0xc) {
+		else if (token_words[0] == 0xc) {
 			break;
 		}
 	}
-	if (depth != 0) {
-		evt_LogScriptError(g, 0, str_Syntax_Error_Wrong_braces_count);
-		m_FreeTracked(a);
-		m_FreeTracked(b);
-		m_FreeTracked(*(void**) (g + 0x108));
-		*(void**) (g + 0x108) = 0;
-		m_FreeTracked(*(void**) (g + 0x10c));
-		*(void**) (g + 0x10c) = 0;
+	if (brace_depth != 0) {
+		evt_LogScriptError(script, 0, str_Syntax_Error_Wrong_braces_count);
+		m_FreeTracked(temporary_functions);
+		m_FreeTracked(temporary_variables);
+		m_FreeTracked(*(void**) (script + 0x108));
+		*(void**) (script + 0x108) = 0;
+		m_FreeTracked(*(void**) (script + 0x10c));
+		*(void**) (script + 0x10c) = 0;
 		return 0;
 	}
-	if (*(int*) (g + 0x114) != 0) {
-		memcpy(b, *(void**) (g + 0x108), *(int*) (g + 0x114) * 0x30);
-		m_FreeTracked(*(void**) (g + 0x108));
-		*(void**) (g + 0x108) = 0;
-		*(void**) (g + 0x108) = m_alloc(*(int*) (g + 0x114) * 0x30, str_evt_sc_Vars);
-		memcpy(*(void**) (g + 0x108), b, *(int*) (g + 0x114) * 0x30);
+	if (*(int*) (script + 0x114) != 0) {
+		memcpy(temporary_variables, *(void**) (script + 0x108), *(int*) (script + 0x114) * 0x30);
+		m_FreeTracked(*(void**) (script + 0x108));
+		*(void**) (script + 0x108) = 0;
+		*(void**) (script + 0x108) = m_alloc(*(int*) (script + 0x114) * 0x30, str_evt_sc_Vars);
+		memcpy(*(void**) (script + 0x108), temporary_variables, *(int*) (script + 0x114) * 0x30);
 	}
 	else {
-		m_FreeTracked(*(void**) (g + 0x108));
-		*(void**) (g + 0x108) = 0;
+		m_FreeTracked(*(void**) (script + 0x108));
+		*(void**) (script + 0x108) = 0;
 	}
-	if (*(int*) (g + 0x110) != 0) {
-		memcpy(a, *(void**) (g + 0x10c), *(int*) (g + 0x110) * 0x14c);
-		m_FreeTracked(*(void**) (g + 0x10c));
-		*(void**) (g + 0x10c) = 0;
-		*(void**) (g + 0x10c) = m_alloc(*(int*) (g + 0x110) * 0x14c, str_evt_sc_Functions);
-		memcpy(*(void**) (g + 0x10c), a, *(int*) (g + 0x110) * 0x14c);
+	if (*(int*) (script + 0x110) != 0) {
+		memcpy(temporary_functions, *(void**) (script + 0x10c), *(int*) (script + 0x110) * 0x14c);
+		m_FreeTracked(*(void**) (script + 0x10c));
+		*(void**) (script + 0x10c) = 0;
+		*(void**) (script + 0x10c) = m_alloc(*(int*) (script + 0x110) * 0x14c, str_evt_sc_Functions);
+		memcpy(*(void**) (script + 0x10c), temporary_functions, *(int*) (script + 0x110) * 0x14c);
 	}
 	else {
-		m_FreeTracked(*(void**) (g + 0x10c));
-		*(void**) (g + 0x10c) = 0;
+		m_FreeTracked(*(void**) (script + 0x10c));
+		*(void**) (script + 0x10c) = 0;
 	}
-	evt_CurrentScript = saved;
-	m_FreeTracked(a);
-	m_FreeTracked(b);
+	evt_CurrentScript = saved_current_script;
+	m_FreeTracked(temporary_functions);
+	m_FreeTracked(temporary_variables);
 	return 1;
 }

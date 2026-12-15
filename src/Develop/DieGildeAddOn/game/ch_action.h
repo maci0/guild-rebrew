@@ -5,8 +5,8 @@
 typedef struct CH_ACTION CH_ACTION;
 
 struct CH_ACTION {
-	void (* ausfuehren)(CH_ACTION* t);
-	void (* abschluss)(CH_ACTION* t);
+	void (*ausfuehren)(CH_ACTION* t);
+	void (*abschluss)(CH_ACTION* t);
 	unsigned char stufe;
 	char art;
 	char pad0a[2];
@@ -28,7 +28,7 @@ struct CH_ACTION {
 	int unbekannt_174;
 	float unbekannt_178;
 	char pad17c[0x190 - 0x17c];
-	unsigned char unbekannt_190;
+	unsigned char cancel_requested;
 	char pad191[3];
 };
 
@@ -51,7 +51,7 @@ int ch_FindNearbyWalkers(char* self, char** out);
 void ch_RunQueuedAniScript(char* task);
 #endif
 char* ch_AttachEntityGfxScript(char* ent, int script_id);
-int ch_ReplanBlockedPath(int a0,int a1,int *a2);
+int ch_ReplanBlockedPath(int a0, int a1, int* a2);
 int ch_ConvertGridPointToCharacterGrid(int a1, int a2, int a3, int a4, int a5, int a6);
 int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out);
 int ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy);

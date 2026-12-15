@@ -28,100 +28,103 @@ void* evt_FindDefinition(char*, char*);
 void* evt_FindCommand(char*);
 void* evt_FindChildScript(char*, char*);
 
-/* Lexes the next token of the script text at s. */
+/* Lexes the next token of the script text at source_text. */
 /* ADDRESS: GOLDTL 0x00426680 */
 /* ADDRESS: GOLDDE 0x00421150 */
-void evt_ReadToken(char* s, void* t_arg)
+void evt_ReadToken(char* source_text, void* token_out)
 {
-	struct tok_426680* t = t_arg;
-	char buf[0x100];
-	char found;
-	char c;
-	char* p;
-	char* q;
-	int i;
-	int j;
-	int len;
-	int start;
+	struct tok_426680* token = token_out;
+	char token_text[0x100];
+	char boundary_found;
+	char first_char;
+	char* resolved_entry;
+	char* text_cursor;
+	int scan_offset;
+	int table_index;
+	int source_length;
+	int token_start;
 	int r;
 
-	q = LEX_426680;
-	found = 0;
-	if (q[0] == 0 || q[1] == 0) {
-		t->type = evt_TOKEN_END;
+	text_cursor = LEX_426680;
+	boundary_found = 0;
+	if (text_cursor[0] == 0 || text_cursor[1] == 0) {
+		token->type = evt_TOKEN_END;
 		return;
 	}
-	t->type = evt_TOKEN_TEXT;
-	start = 0;
-	while (s[start] == ' ' && start < strlen(s)) {
-		start++;
+	token->type = evt_TOKEN_TEXT;
+	token_start = 0;
+	while (source_text[token_start] == ' ' && token_start < strlen(source_text)) {
+		token_start++;
 	}
-	i = start;
-	len = strlen(s);
+	scan_offset = token_start;
+	source_length = strlen(source_text);
 	do {
-		if (i >= len) {
+		if (scan_offset >= source_length) {
 			break;
 		}
-		for (j = 1; j < 0x1e; j++) {
-			if (s[i] == *(char*) (((int) &evt_KeywordWhile + 0x490) + j * 5)) {
-				if (j == 0x1d) {
+		for (table_index = 1; table_index < 0x1e; table_index++) {
+			if (source_text[scan_offset] == *(char*) (((int) &evt_KeywordWhile + 0x490) + table_index * 5)) {
+				if (table_index == 0x1d) {
 					if (crt_MbCurMax > 1) {
-						r = _isctype(s[i - 1], 4);
+						r = _isctype(source_text[scan_offset - 1], 4);
 					}
 					else {
-						r = *((unsigned char*) crt_CtypeTablePtr + s[i - 1] * 2) & 4;
+						r = *((unsigned char*) crt_CtypeTablePtr + source_text[scan_offset - 1] * 2) & 4;
 					}
 					if (r != 0) {
 						continue;
 					}
 				}
-				if (i - start == 0) {
-					for (j = 1; j < 0x1e; j++) {
-						if (evt_MatchTokenPrefix(s + i, (char*) (((int) &evt_KeywordWhile + 0x490) + j * 5))) {
-							i += (int) strlen((char*) (((int) &evt_KeywordWhile + 0x490) + j * 5));
+				if (scan_offset - token_start == 0) {
+					for (table_index = 1; table_index < 0x1e; table_index++) {
+						if (evt_MatchTokenPrefix(
+								source_text + scan_offset,
+								(char*) (((int) &evt_KeywordWhile + 0x490) + table_index * 5)
+							)) {
+							scan_offset += (int) strlen((char*) (((int) &evt_KeywordWhile + 0x490) + table_index * 5));
 							break;
 						}
 					}
 				}
-				found = 1;
-				memcpy(buf, s + start, i - start);
-				buf[i - start] = 0;
-				LEX_426680 = s + start + strlen(buf);
+				boundary_found = 1;
+				memcpy(token_text, source_text + token_start, scan_offset - token_start);
+				token_text[scan_offset - token_start] = 0;
+				LEX_426680 = source_text + token_start + strlen(token_text);
 				break;
 			}
 		}
-		i++;
-	} while (found == 0);
+		scan_offset++;
+	} while (boundary_found == 0);
 
-	c = buf[0];
-	for (j = 1; j < 9; j++) {
-		if (c == *(evt_KeywordWhile + (j - 1) * 0x10) &&
-			evt_MatchTokenPrefix(buf, (evt_KeywordWhile + (j - 1) * 0x10)) != 0) {
-			t->type = evt_TOKEN_KEYWORD;
-			t->u.num = j;
+	first_char = token_text[0];
+	for (table_index = 1; table_index < 9; table_index++) {
+		if (first_char == *(evt_KeywordWhile + (table_index - 1) * 0x10) &&
+			evt_MatchTokenPrefix(token_text, (evt_KeywordWhile + (table_index - 1) * 0x10)) != 0) {
+			token->type = evt_TOKEN_KEYWORD;
+			token->u.num = table_index;
 			return;
 		}
 	}
-	for (j = 1; j < 0x1e; j++) {
-		if (c == *(char*) (((int) &evt_KeywordWhile + 0x490) + j * 5) &&
-			evt_MatchTokenPrefix(buf, (char*) (((int) &evt_KeywordWhile + 0x490) + j * 5)) != 0) {
-			t->type = evt_TOKEN_DELIMITER;
-			t->u.num = j;
-			if (j == 0xe) {
-				q = strchr(LEX_426680, '"');
-				if (q != 0) {
-					memcpy(t->u.text, LEX_426680, q - LEX_426680);
-					t->u.text[q - LEX_426680] = 0;
+	for (table_index = 1; table_index < 0x1e; table_index++) {
+		if (first_char == *(char*) (((int) &evt_KeywordWhile + 0x490) + table_index * 5) &&
+			evt_MatchTokenPrefix(token_text, (char*) (((int) &evt_KeywordWhile + 0x490) + table_index * 5)) != 0) {
+			token->type = evt_TOKEN_DELIMITER;
+			token->u.num = table_index;
+			if (table_index == 0xe) {
+				text_cursor = strchr(LEX_426680, '"');
+				if (text_cursor != 0) {
+					memcpy(token->u.text, LEX_426680, text_cursor - LEX_426680);
+					token->u.text[text_cursor - LEX_426680] = 0;
 				}
-				t->type = evt_TOKEN_STRING;
-				LEX_426680 = q + 1;
+				token->type = evt_TOKEN_STRING;
+				LEX_426680 = text_cursor + 1;
 			}
-			evt_LastTokenKind = j;
-			if (j == 0xc) {
+			evt_LastTokenKind = table_index;
+			if (table_index == 0xc) {
 				evt_BraceDepth += 1;
 				return;
 			}
-			if (j == 0xd) {
+			if (table_index == 0xd) {
 				evt_BraceDepth -= 1;
 				return;
 			}
@@ -129,52 +132,52 @@ void evt_ReadToken(char* s, void* t_arg)
 		}
 	}
 	if (crt_MbCurMax > 1) {
-		r = _isctype(c, 4);
+		r = _isctype(first_char, 4);
 	}
 	else {
-		r = *((unsigned char*) crt_CtypeTablePtr + c * 2) & 4;
+		r = *((unsigned char*) crt_CtypeTablePtr + first_char * 2) & 4;
 	}
 	if (r != 0) {
-		if (strchr(buf, '.')) {
-			t->type = evt_TOKEN_FLOAT;
-			t->u.fnum = atof(buf);
+		if (strchr(token_text, '.')) {
+			token->type = evt_TOKEN_FLOAT;
+			token->u.fnum = atof(token_text);
 		}
 		else {
-			t->type = evt_TOKEN_INTEGER;
-			t->u.num = atoi(buf);
+			token->type = evt_TOKEN_INTEGER;
+			token->u.num = atoi(token_text);
 		}
 	}
 	else {
-		if ((p = evt_FindSymbol(evt_CurrentScript, buf)) != 0) {
-			t->type = evt_TOKEN_SYMBOL;
-			t->u.sym = p;
+		if ((resolved_entry = evt_FindSymbol(evt_CurrentScript, token_text)) != 0) {
+			token->type = evt_TOKEN_SYMBOL;
+			token->u.sym = resolved_entry;
 			return;
 		}
-		if ((r = evt_ClassifyScriptType(buf)) != 0) {
-			t->type = evt_TOKEN_SCRIPT_TYPE;
-			t->u.num = r;
+		if ((r = evt_ClassifyScriptType(token_text)) != 0) {
+			token->type = evt_TOKEN_SCRIPT_TYPE;
+			token->u.num = r;
 			return;
 		}
-		if ((p = evt_FindDefinition(evt_CurrentScript, buf)) != 0) {
-			t->type = evt_TOKEN_DEFINITION;
-			t->u.sym = p;
+		if ((resolved_entry = evt_FindDefinition(evt_CurrentScript, token_text)) != 0) {
+			token->type = evt_TOKEN_DEFINITION;
+			token->u.sym = resolved_entry;
 			return;
 		}
-		if ((p = evt_FindCommand(buf)) != 0) {
-			t->type = evt_TOKEN_COMMAND;
-			t->u.sym = p;
+		if ((resolved_entry = evt_FindCommand(token_text)) != 0) {
+			token->type = evt_TOKEN_COMMAND;
+			token->u.sym = resolved_entry;
 			return;
 		}
-		if ((p = evt_FindChildScript(evt_CurrentScript, buf)) != 0) {
-			t->type = evt_TOKEN_CHILD_SCRIPT;
-			t->u.sym = p;
+		if ((resolved_entry = evt_FindChildScript(evt_CurrentScript, token_text)) != 0) {
+			token->type = evt_TOKEN_CHILD_SCRIPT;
+			token->u.sym = resolved_entry;
 			return;
 		}
 	}
-	if (t->type != evt_TOKEN_TEXT) {
+	if (token->type != evt_TOKEN_TEXT) {
 		return;
 	}
-	strcpy(t->u.text, buf);
+	strcpy(token->u.text, token_text);
 }
 
 void evt_LogScriptError(char* script, unsigned int position, const char* message);
@@ -297,43 +300,47 @@ void evt_RequestScriptExit(char* c);
 
 /* ADDRESS: GOLDTL 0x00427600 */
 /* ADDRESS: GOLDDE 0x00422060 */
-int evt_ParseFunctionArgs(char* g, int arg)
+int evt_ParseFunctionArgs(char* script, int result_on_success)
 {
-	char* e;
-	EVT_TOKEN t;
-	char* d;
+	char* function_entry;
+	EVT_TOKEN token;
+	char* parameter_name_dest;
 
-	e = *(char**) (g + 0x10c) + *(int*) (g + 0x110) * 0x14c;
-	e[0x24] = 0;
-	memset(&t, 0, sizeof(t));
+	function_entry = *(char**) (script + 0x10c) + *(int*) (script + 0x110) * 0x14c;
+	function_entry[0x24] = 0;
+	memset(&token, 0, sizeof(token));
 	for (;;) {
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
-		if (t.type == evt_TOKEN_SCRIPT_TYPE && ((t.u.num >= 1 && t.u.num <= 2) || t.u.num == 6)) {
-			*(int*) (e + 0x28 + e[0x24] * 4) = t.u.num;
-			evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
-			if (t.type != evt_TOKEN_TEXT) {
-				if (t.type == evt_TOKEN_SYMBOL) {
+		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
+		if (token.type == evt_TOKEN_SCRIPT_TYPE && ((token.u.num >= 1 && token.u.num <= 2) || token.u.num == 6)) {
+			*(int*) (function_entry + 0x28 + function_entry[0x24] * 4) = token.u.num;
+			evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
+			if (token.type != evt_TOKEN_TEXT) {
+				if (token.type == evt_TOKEN_SYMBOL) {
 					evt_LogScriptError(
-						g,
-						(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32),
+						script,
+						(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
 						str_Dublicate_symbolname
 					);
-					evt_RequestScriptExit(g);
+					evt_RequestScriptExit(script);
 					return 0;
 				}
-				evt_LogScriptError(g, (((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.s32), str_Missing_operand);
-				evt_RequestScriptExit(g);
+				evt_LogScriptError(
+					script,
+					(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
+					str_Missing_operand
+				);
+				evt_RequestScriptExit(script);
 				return 0;
 			}
-			d = e + 0x48 + e[0x24] * 0x20;
-			strcpy(d, t.u.text);
-			e[0x24]++;
+			parameter_name_dest = function_entry + 0x48 + function_entry[0x24] * 0x20;
+			strcpy(parameter_name_dest, token.u.text);
+			function_entry[0x24]++;
 		}
-		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &t);
-		if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0xd) {
+		evt_ReadToken(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p, &token);
+		if (token.type == evt_TOKEN_DELIMITER && token.u.num == 0xd) {
 			break;
 		}
 	}
-	(*(int*) (g + 0x110))++;
-	return arg;
+	(*(int*) (script + 0x110))++;
+	return result_on_success;
 }
