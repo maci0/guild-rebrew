@@ -40280,3 +40280,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-15. Use stdcall DLL imports in the Miles wrappers to resolve the missing IAT providers introduced by 140bd9759. Both English clients link without additional Miles imports. Both server DLLs match their references, and all 14,083 client measurements are unchanged against the pre-Miles repair. Strict lint and 280 tests pass. The checkpoint adds no findings.
 
 - 2026-12-15. Name twenty locals and parameters from action dispatch, workday bounds, and office favor calculations. Keep the privilege callback signature and convert its arguments to the dispatcher pointer types. Both English clients link, both server DLLs match their references, and all 14,083 client measurements are unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.
+
+- 2026-12-15. Call the public D3DXMatrixTranspose entry from planting code after 0057ffce3. The pinned archive supplies the public entry and the native dispatch body. Both client measurements for planting remain unchanged. Strict lint and 280 tests pass. The checkpoint adds no findings.
