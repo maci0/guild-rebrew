@@ -66,8 +66,8 @@ extern char str_dollar_A[3];
 #define PRIV_WINDOW_FIRST ((int) ((char*) d2_Windows + 0x244))
 #define PRIV_MESSAGE (*(char**) 0x144153c)
 #define PRIV_FORM "panel\\privilegien"
-#define PRIV_DISABLED (*(int*) (d2_Controls + h * 0x2ec + 0x3c))
-#define PRIV_VALUE (*(int*) (d2_Controls + h * 0x2ec + 0x50))
+#define PRIV_DISABLED (*(int*) ((char*) d2_Controls + h * 0x2ec + 0x3c))
+#define PRIV_VALUE (*(int*) ((char*) d2_Controls + h * 0x2ec + 0x50))
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */
 #define ADDR_1016198 0xfbb5f8
 #define PRIV_WINDOW_FIRST 0xfbb5f4
@@ -85,26 +85,28 @@ extern char str_dollar_A[3];
 #endif
 /* ADDRESS: GOLDTL 0x005d4a20 */
 /* ADDRESS: GOLDDE 0x005b6280 */
+/* ADDRESS: GOLD 0x005c8790 */
 void d2_ShowPrivilegien(void)
 {
-	ENTITY_SLOT* ptr;
+	int mode;
+	char* dlg;
+	int i;
+	char* prev;
+	int r;
+	int h;
+	int win;
+	HE_ACTION_RECORD* e;
 	int changed;
+	int count;
+	ENTITY_SLOT* ptr;
 	int sel;
 	unsigned now;
 	char fmt[8] = "%ia[%s]";
 	Query q;
 	int state[0x3a];
 	int keys[0x3a];
-	char* dlg;
-	HE_ACTION_RECORD* e;
-	int i;
-	int count;
-	char* prev;
-	int r;
-	int h;
-	int win;
-	int mode;
 
+	/* gold */
 	sel = -1;
 	mode = 2;
 	ptr = 0;
@@ -182,10 +184,10 @@ void d2_ShowPrivilegien(void)
 				} else if (mode == 10) {
 					if (ptr != 0) {
 						d2_SetForm((int) dlg, 1);
-						io_AppendText((char*) (0x1cde));
+						io_AppendText((char *) (0x1cde));
 						d2_SetForm((int) dlg, 3);
 						sel = d2_GetWindowListItem((int) dlg, 3,
-							io_AppendText((char*) (0x1cdb), ptr->entity_index.u16));
+							io_AppendText((char *) (0x1cdb), ptr->entity_index.u16));
 					} else {
 						d2_SetForm((int) dlg, 1);
 						io_AppendText((char*) (0x1cdd));
@@ -200,14 +202,14 @@ void d2_ShowPrivilegien(void)
 					state[i] = r;
 					if (r == mode) {
 						if (count) {
-							io_AppendText((char*) ((int) str_dollar_A));
+							io_AppendText("$A");
 						}
 						keys[i] = d2_GetWindowListItem((int) dlg, 2,
 							io_AppendText((char*) ((int) fmt), q.name));
 						count++;
 					} else if (mode == 2 && r == 9) {
 						if (count) {
-							io_AppendText((char*) ((int) str_dollar_A));
+							io_AppendText("$A");
 						}
 						h = d2_GetWindowListItem((int) dlg, 2,
 							io_AppendText((char*) ((int) fmt), q.name));
@@ -239,7 +241,7 @@ void d2_ShowPrivilegien(void)
 						d2_SetFormVisibility((int) dlg, 0);
 						q.kind = mode == 2 ? 3 : 4;
 						r = gm_CheckPrivilege(i, (char*) &((House*) gm_EntitySlotTable)[gm_LocalPlayerSlot], &q);
-						if ((unsigned char) r & 0x80) {
+						if (r & 0x80) {
 							changed = 1;
 							state[i] = r & 0xa;
 						}

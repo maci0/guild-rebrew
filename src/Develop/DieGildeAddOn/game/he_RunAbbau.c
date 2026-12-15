@@ -40,6 +40,7 @@ extern char* lpObjektePROT;
 extern double dbl_1_0_alt;
 extern double dbl_0_5;
 
+/* ADDRESS: GOLD 0x00568e80 */
 /* ADDRESS: GOLDTL 0x00571240 */
 /* ADDRESS: GOLDDE 0x005571f0 */
 void he_RunAbbau(char* self)

@@ -34,7 +34,8 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDDE 0x0048dcc0 */
 /* ADDRESS: GOLD 0x0049f850 */
-int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out)
+/* ADDRESS: GOLDTL 0x0049f290 */
+int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out, Act* out2)
 {
 	int sel;
 	int step;
@@ -119,23 +120,28 @@ int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out)
 		if (sum > 0.666f) {
 			if (gm_RandomFloat01() + 0.166667f < sum) {
 				out->code = 4;
-				out->b = 0x6c656176;
 				out->a = cand[sel]->id;
+				out->b = 0x6c656176;
 				return 0x35;
 			}
-			goto noop;
+			out->code = 0;
+			out->a = -1;
+			out->b = 0x6e6f6f70;
+			return 0x35;
 		}
 		return 0;
 	}
 	idx = gm_RandomMod(count);
 	sel = -1;
-	for (k = 0; k < count; k++) {
+	k = count;
+	do {
 		if (flag[idx] == 1) {
 			sel = idx;
 			break;
 		}
+		k--;
 		idx = (idx + 1) % count;
-	}
+	} while (k != 0);
 	if (sel == -1) {
 		return 0;
 	}
@@ -143,9 +149,9 @@ int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out)
 		out->code = 4;
 		out->a = cand[sel]->id;
 		out->b = 0x6a6f696e;
-		out->code = 0x12;
-		out->a = gm_EntityIdField[cand[sel]->owner * 135];
-		out->b = 0;
+		out2->code = 0x12;
+		out2->a = gm_EntityIdField[cand[sel]->owner * 135];
+		out2->b = 0;
 		return 0x35;
 	}
 noop:

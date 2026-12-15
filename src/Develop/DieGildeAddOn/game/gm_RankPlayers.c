@@ -17,20 +17,28 @@ int gm_CalcPersonWealth(unsigned short);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 int sprintf(char*, const char*, ...);
 
-extern char gm_SlotTableKindView[];
-#define ADDR_7F4CA2 ((int) gm_SlotTableKindView)
-#define ADDR_85A0A2 ((int) (gm_SlotTableKindView + 0x65400))
-#define ADDR_7F4D20 ((int) (gm_SlotTableKindView + 0x7e))
-#define ADDR_7F4CAD ((int) (gm_SlotTableKindView + 0x0b))
-#define ADDR_7F4E06 ((int) (gm_SlotTableKindView + 0x164))
-#define ADDR_7F4E09 ((int) (gm_SlotTableKindView + 0x167))
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f4350: addresses read from its body (D18) */
+#define ADDR_7F4CA2 0x79cd42
+#define ADDR_85A0A2 0x802142
+#define ADDR_7F4D20 0x79cdc0
+#define ADDR_7F4CAD 0x79cd4d
+#define ADDR_7F4E06 0x79cea6
+#define ADDR_7F4E09 0x79cea9
+#else
+#define ADDR_7F4CA2 0x7f4ca2
+#define ADDR_85A0A2 0x85a0a2
+#define ADDR_7F4D20 0x7f4d20
+#define ADDR_7F4CAD 0x7f4cad
+#define ADDR_7F4E06 0x7f4e06
+#define ADDR_7F4E09 0x7f4e09
+#endif
 /* ADDRESS: GOLDTL 0x005091d0 */
 /* ADDRESS: GOLDDE 0x004f4350 */
 void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 {
-	int max = 0;
+	int max;
 	char buf[0x100];
-	int n = 0;
+	int n;
 	int i;
 	int j;
 	int sum;
@@ -45,9 +53,11 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 	PLAYER_RANK_ROW* r;
 	int off;
 
+	max = 0;
+	i = 0;
+	n = 0;
 	q = rows;
 	p = (unsigned char*) ADDR_7F4CA2;
-	i = 0;
 	do {
 		if (n >= 8) {
 			break;
@@ -79,8 +89,9 @@ void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		amt_GetRoleTemplate(*(unsigned char*) (r->id * 0x21c + ADDR_7F4E09), tmp);
 		r->v10 = ((float) (tmp[2] & 0xff) + statValue) * 0.07692308f;
 		fsum = 0.0f;
+		j = 0;
 		cnt = 0;
-		for (j = 0, p = (unsigned char*) ADDR_7F4CA2; (int) p < ADDR_85A0A2; j++, p += 0x21c) {
+		for (p = (unsigned char*) ADDR_7F4CA2; (int) p < ADDR_85A0A2; j++, p += 0x21c) {
 			if (j == r->id) {
 				continue;
 			}

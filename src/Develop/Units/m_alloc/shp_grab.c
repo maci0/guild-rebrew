@@ -292,7 +292,7 @@ int shp_Convert24To16(char* raw)
 	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) != -1) {
 		size = *src - *(int*) ((char*) src + 0x2e);
-		res = m_alloc(size, str_d2_shp_NewShape);
+		res = ((int (*)(int, char)) m_alloc)(size, str_d2_shp_NewShape);
 		memcpy(res, src, 0x32);
 
 		*res = 0x32;
@@ -301,12 +301,13 @@ int shp_Convert24To16(char* raw)
 		((SHP_SHAPE_HEADER*) res)->f_2e.s32 = 0;
 		p = (char*) src + 0x36;
 		out = (char*) res + 0x36;
-		in = (int*) ((char*) src + 0x32);
+		in = (char*) src + 0x32;
 		s = (char*) res + 0x32;
 		for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
 			*(int*) s = *in;
-			*res += 4;
+			size = *res;
 			offs[j] = (s - (char*) res);
+			*res = size + 4;
 			for (i = 0; i < *(unsigned int*) in; i++) {
 				*(int*) out = (((unsigned int) *(int*) p * 2) / 3);
 				*(int*) (out + 4) = *(int*) (p + 4);
@@ -332,14 +333,14 @@ int shp_Convert24To16(char* raw)
 				p += *(int*) (p + 4) * 3 + 8;
 				out += *(int*) (out + 4) * 2 + 8;
 			}
-			in = (int*) p;
+			in = p;
 			s = out;
 			p += 4;
 			out = out + 4;
 		}
 		((SHP_SHAPE_HEADER*) res)->f_2a.s32 = *res;
 		*res += ((SHP_SHAPE_HEADER*) res)->f_a.u16 * 4;
-		shp_WriteFrameOffsets(offs, (char*) res);
+		shp_WriteFrameOffsets(offs, res);
 		return (int) res;
 	}
 	size = *src - *(int*) ((char*) src + 0x2e);
@@ -351,12 +352,13 @@ int shp_Convert24To16(char* raw)
 	((SHP_SHAPE_HEADER*) res)->f_c = 1;
 	((SHP_SHAPE_HEADER*) res)->f_2e.s32 = 0;
 	in = (int*) ((char*) res + 0x32);
+	p = (char*) src + 0x32;
 	for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
 		i &= 0;
 		for (; i < *(unsigned short*) ((char*) src + 6);) {
-			s = (char*) src + (*(unsigned short*) ((char*) src + 6) * j + i) * 3 + 0x32;
+			s = p + (*(unsigned short*) ((char*) src + 6) * j + i) * 3;
 			work[i] =
-				d2_PackColorForPixelFormat(*(signed char*) s, *((unsigned char*) s + 1), *((unsigned char*) s + 0));
+				d2_PackColorForPixelFormat(*(unsigned char*) s, *((unsigned char*) s + 1), *((unsigned char*) s + 2));
 			if (*(unsigned char*) ((char*) src + 0xd) == 1) {
 				work[i] = (shp_HalfPixelMask16 & (work[i] >> 1));
 			}

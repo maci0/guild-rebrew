@@ -30,17 +30,15 @@ char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
             } delta;
             float fn;
             float level;
-            float cam_x;
             int index;
 
             delta.x = *(float*) (((char*) object) + 0x4c);
             delta.y = *(float*) (((char*) object) + 0x50);
             delta.z = *(float*) (((char*) object) + 0x54);
-            cam_x = *(float*) (d3_ActiveCamera + 0x4c);
-            delta.x -= cam_x;
+            delta.x -= *(float*) (d3_ActiveCamera + 0x4c);
             delta.y -= *(float*) (d3_ActiveCamera + 0x50);
             delta.z -= *(float*) (d3_ActiveCamera + 0x54);
-            count = *(unsigned char*) (model + 0x96c);
+            count = *(unsigned char*) (object->f_1ec.p + 0x96c);
             fn = (float) count;
             level = (float) sqrt(delta.z * delta.z + delta.y * delta.y + delta.x * delta.x);
             level *= fn;

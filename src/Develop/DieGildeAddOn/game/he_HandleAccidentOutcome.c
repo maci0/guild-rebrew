@@ -54,6 +54,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner,
 	ACCIDENT_DEATH_MSG msg;
 	char buf[0x800];
 	int t;
+	float f;
 
 	p = subject;
 	if (health <= 0.0f) {
@@ -97,9 +98,10 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner,
 		}
 		return;
 	}
-	if (gm_GetEntityMaxHealth((unsigned short*) p) * flt_0_5 > health) {
-		if (he_GetEntityHomeTarget((unsigned short*) p, &v9, &v8, 0)) {
-			if (*(int*) (p + 0x184) != 0) {
+	f = gm_GetEntityMaxHealth((unsigned short*) p) * 0.5f;
+	if (health < f && he_GetEntityHomeTarget((unsigned short*) p, &v9, &v8, 0) != 0 && *(int*) (p + 0x184) != 0) {
+		{
+			{
 				he_AssignActionSlot(0, 0, *(unsigned short*) p, 0);
 				t = *(int*) (*(int*) (p + 0x184) + 0x28);
 				if (t != -1) {
