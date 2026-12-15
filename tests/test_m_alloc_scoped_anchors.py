@@ -148,6 +148,28 @@ EXPECTED = {
             ("GOLDDE", "0x00424ab0"),
         ]
     },
+    "msx_ReleaseWaveDriver.c": {
+        "msx_ReleaseWaveDriver": [
+            ("GOLDTL", "0x0042a2d0"),
+            ("GOLDDE", "0x00424c60"),
+        ]
+    },
+    "sb_Init.c": {
+        "sb_Init": [
+            ("GOLDDE", "0x0041eeb0"),
+        ]
+    },
+    "sb_LoadSampleBank.c": {
+        "sb_LoadSampleBank": [
+            ("GOLDTL", "0x00422dc0"),
+            ("GOLDDE", "0x0041fc40"),
+        ]
+    },
+    "sbs_AddSampleToSet.c": {
+        "sbs_AddSampleToSet": [
+            ("GOLDTL", "0x00424270"),
+        ]
+    },
     "rt_AllocRoutePoint.c": {
         "rt_AllocRoutePoint": [
             ("GOLD", "0x004bd950"),
@@ -297,6 +319,18 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     assert "#include <string.h>" in snow and "memcpy(" in snow
     dig = (M_ALLOC / "msx_OpenDigOutput.c").read_text(encoding="latin-1")
     assert "#pragma optimize" in dig
+    wave = (M_ALLOC / "msx_ReleaseWaveDriver.c").read_text(encoding="latin-1")
+    assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutClose(int);" in wave
+    assert "AIL_waveOutClose(*waveDriver);" in wave
+    assert "0x6623a8" not in wave
+    init_sb = (M_ALLOC / "sb_Init.c").read_text(encoding="latin-1")
+    assert "#include <stdlib.h>" in init_sb and "#include <time.h>" in init_sb
+    assert "srand(time(0));" in init_sb and "sprintf(sb_LogBuffer" in init_sb
+    bank = (M_ALLOC / "sb_LoadSampleBank.c").read_text(encoding="latin-1")
+    assert "#include <string.h>" in bank and "strcpy(bankPath" in bank
+    assert "strncpy(bank->title" in bank and "fread(&bankHeader" in bank
+    add = (M_ALLOC / "sbs_AddSampleToSet.c").read_text(encoding="latin-1")
+    assert "#include <string.h>" in add and "strncpy(" in add
     for name in EXPECTED:
         text = (M_ALLOC / name).read_text(encoding="latin-1")
         assert "0x5eaa" not in text and "0x64d" not in text, name
