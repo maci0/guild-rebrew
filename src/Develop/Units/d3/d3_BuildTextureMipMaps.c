@@ -102,24 +102,24 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 /* Inferred name; uploads BMP pixels and attached mip levels to DirectDraw textures. */
 /* ADDRESS: GOLD 0x00437390 */
 void d3d_LoadTextureResources(
-	char* a0,
-	int* a1,
-	int* a2,
-	int* a3,
-	unsigned int a4,
+	char* bitmap_path,
+	int* pixel_format_or_resize_desc,
+	int* surface_output_or_tag_delta,
+	int* texture_output_or_desc_size,
+	unsigned int mipmap_limit_or_level,
 	unsigned int width,
 	unsigned int height
 )
 {
-	int* a5;
-	int* a6;
-	unsigned char v1;
+	int* source_width_or_mip_count;
+	int* source_height_or_temporary_surface;
+	unsigned char palette_red;
 	unsigned int(__stdcall * release_interface)(int*);
-	int* v4;
-	int* v5;
-	int v6;
+	int* surface_format_or_extent;
+	int* surface_slot_or_extent;
+	int palette_index;
 	int mipmap_level_count;
-	unsigned int* v8;
+	unsigned int* palette_green_cursor;
 	unsigned int mipmap_level;
 	unsigned char rgba[1024];
 	unsigned char rgb[768];
@@ -128,80 +128,77 @@ void d3d_LoadTextureResources(
 	int resizeDesc[31];
 	int nextDesc[31];
 	int* source_surface;
-	char v19[512];
+	char error_message[512];
 	int* palette;
 	unsigned int key[2];
 	int* destination_mip_surface;
 	unsigned int attached_surface_caps[4];
 	int mipmap_surface_tag[128];
 	char mipmap_level_text[12];
-	char* v31;
-	unsigned int v32;
-	int* v55;
-	int* v56;
-	int* v58;
+	char* error_operation;
+	unsigned int bitmap_mode_or_error_line;
+	int* last_mipmap_level;
 
-	a5 = (int*) width;
-	a6 = (int*) height;
-	v4 = a2;
+	source_width_or_mip_count = (int*) width;
+	source_height_or_temporary_surface = (int*) height;
+	surface_format_or_extent = surface_output_or_tag_delta;
 	key[0] = 0;
 	key[1] = 0;
 	source_surface = NULL;
 	if (!(*(unsigned char*) 0x633434)) {
-		a4 &= 0xffffff00;
+		mipmap_limit_or_level &= 0xffffff00;
 	}
-	v5 = (int*) *a2;
-	if (v5) {
-		release_interface = *(unsigned int(__stdcall**)(int*))(*v5 + 8);
-		dd_ComResult = (*release_interface)(v5);
-		*v4 = 0;
+	surface_slot_or_extent = (int*) *surface_output_or_tag_delta;
+	if (surface_slot_or_extent) {
+		release_interface = *(unsigned int(__stdcall**)(int*))(*surface_slot_or_extent + 8);
+		dd_ComResult = (*release_interface)(surface_slot_or_extent);
+		*surface_format_or_extent = 0;
 	}
-	v5 = a3;
-	v4 = (int*) *a3;
-	if (v4) {
-		release_interface = *(unsigned int(__stdcall**)(int*))(*v4 + 8);
-		dd_ComResult = (*release_interface)(v4);
-		*v5 = 0;
+	surface_slot_or_extent = texture_output_or_desc_size;
+	surface_format_or_extent = (int*) *texture_output_or_desc_size;
+	if (surface_format_or_extent) {
+		release_interface = *(unsigned int(__stdcall**)(int*))(*surface_format_or_extent + 8);
+		dd_ComResult = (*release_interface)(surface_format_or_extent);
+		*surface_slot_or_extent = 0;
 	}
 	memset(rgb, 0, sizeof(rgb));
 	memset(mainDesc, 0, sizeof(mainDesc));
 	mainDesc[0] = 0x7c;
 	mainDesc[26] = 0x1000;
-	memcpy(mainDesc + 18, a1, 32);
+	memcpy(mainDesc + 18, pixel_format_or_resize_desc, 32);
 	mainDesc[1] = 0x1007;
-	v4 = (int*) ((unsigned int) a5 >> ((*(unsigned char*) 0x63342c) & 0x1f));
-	if (v4 <= (*(unsigned int*) 0xfe7998)) {
+	surface_format_or_extent =
+		(int*) ((unsigned int) source_width_or_mip_count >> ((*(unsigned char*) 0x63342c) & 0x1f));
+	if (surface_format_or_extent <= (*(unsigned int*) 0xfe7998)) {
 		mainDesc[3] = (*(unsigned int*) 0xfe7990);
-		if ((*(unsigned int*) 0xfe7990) <= v4) {
-			mainDesc[3] = (int) v4;
+		if ((*(unsigned int*) 0xfe7990) <= surface_format_or_extent) {
+			mainDesc[3] = (int) surface_format_or_extent;
 		}
 	}
 	else {
 		mainDesc[3] = (*(unsigned int*) 0xfe7998);
 	}
-	v4 = (int*) ((unsigned int) a6 >> ((*(unsigned char*) 0x63342c) & 0x1f));
-	if (v4 <= (*(unsigned int*) 0xfe799c)) {
+	surface_format_or_extent =
+		(int*) ((unsigned int) source_height_or_temporary_surface >> ((*(unsigned char*) 0x63342c) & 0x1f));
+	if (surface_format_or_extent <= (*(unsigned int*) 0xfe799c)) {
 		mainDesc[2] = (*(unsigned int*) 0xfe7994);
-		if ((*(unsigned int*) 0xfe7994) <= v4) {
-			mainDesc[2] = (int) v4;
+		if ((*(unsigned int*) 0xfe7994) <= surface_format_or_extent) {
+			mainDesc[2] = (int) surface_format_or_extent;
 		}
 	}
 	else {
 		mainDesc[2] = (*(unsigned int*) 0xfe799c);
 	}
-	if (*(unsigned char*) &a1[1] & 0x20) {
+	if (*(unsigned char*) &pixel_format_or_resize_desc[1] & 0x20) {
 		memset(sourceDesc, 0, sizeof(sourceDesc));
 		sourceDesc[0] = 0x7c;
-		v58 = (int*) 0x7c;
 		sourceDesc[1] = 0x1007;
-		sourceDesc[2] = (int) a6;
+		sourceDesc[2] = (int) source_height_or_temporary_surface;
 		sourceDesc[26] = 0x840;
-		sourceDesc[3] = (int) a5;
+		sourceDesc[3] = (int) source_width_or_mip_count;
 		sourceDesc[18] = 0x20;
 		sourceDesc[19] = 0x60;
 		sourceDesc[21] = 8;
-		v56 = sourceDesc;
-		v55 = resizeDesc;
 		memcpy(resizeDesc, sourceDesc, sizeof(resizeDesc));
 		d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 			(*(int**) 0x631204),
@@ -224,15 +221,14 @@ void d3d_LoadTextureResources(
 		if (d3d_LastResult) {
 			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x36a, ((char*) 0x5faa88));
 		}
-		v32 = 7;
+		bitmap_mode_or_error_line = 7;
 	}
 	else {
 		memset(sourceDesc, 0, sizeof(sourceDesc));
 		sourceDesc[0] = 0x7c;
-		v55 = (int*) 0x7c;
 		sourceDesc[1] = 0x1007;
-		sourceDesc[2] = (int) a6;
-		sourceDesc[3] = (int) a5;
+		sourceDesc[2] = (int) source_height_or_temporary_surface;
+		sourceDesc[3] = (int) source_width_or_mip_count;
 		sourceDesc[26] = 0x840;
 		sourceDesc[18] = 0x20;
 		sourceDesc[19] = 0x40;
@@ -240,8 +236,6 @@ void d3d_LoadTextureResources(
 		sourceDesc[22] = 0xff;
 		sourceDesc[23] = 0xff00;
 		sourceDesc[24] = 0xff0000;
-		v58 = sourceDesc;
-		v56 = resizeDesc;
 		memcpy(resizeDesc, sourceDesc, sizeof(resizeDesc));
 		d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 			(*(int**) 0x631204),
@@ -264,30 +258,31 @@ void d3d_LoadTextureResources(
 		if (d3d_LastResult) {
 			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x37e, ((char*) 0x5faa88));
 		}
-		v32 = 9;
+		bitmap_mode_or_error_line = 9;
 	}
-	vfs_LoadBmpBuffer(a0, (char*) sourceDesc[9], (char*) rgb, v32);
-	if ((a5 != mainDesc[2]) || (a6 != mainDesc[2])) {
+	vfs_LoadBmpBuffer(bitmap_path, (char*) sourceDesc[9], (char*) rgb, bitmap_mode_or_error_line);
+	if ((source_width_or_mip_count != mainDesc[2]) || (source_height_or_temporary_surface != mainDesc[2])) {
 		resizeDesc[2] = mainDesc[2];
 		resizeDesc[3] = mainDesc[3];
 		resizeDesc[26] = 0x840;
 		d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 			(*(int**) 0x631204),
 			resizeDesc,
-			&a6,
+			&source_height_or_temporary_surface,
 			0
 		);
 		if (d3d_LastResult) {
 			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x388, ((char*) 0x5faa40));
 		}
-		dd_SetSurfaceStringTag(a6, ((char*) 0x5faa34), 0);
-		d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*a6 + 100))(
-			a6,
-			0,
-			resizeDesc,
-			0x821,
-			0
-		);
+		dd_SetSurfaceStringTag(source_height_or_temporary_surface, ((char*) 0x5faa34), 0);
+		d3d_LastResult =
+			(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*source_height_or_temporary_surface + 100))(
+				source_height_or_temporary_surface,
+				0,
+				resizeDesc,
+				0x821,
+				0
+			);
 		if (d3d_LastResult) {
 			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x38a, ((char*) 0x5fa9d0));
 		}
@@ -298,25 +293,24 @@ void d3d_LoadTextureResources(
 		}
 		release_interface = *(unsigned int(__stdcall**)(int*))(*source_surface + 8);
 		dd_ComResult = (*release_interface)(source_surface);
-		source_surface = a6;
-		a5 = (int*) 0x7c;
-		v55 = resizeDesc;
-		v58 = sourceDesc;
+		source_surface = source_height_or_temporary_surface;
+		source_width_or_mip_count = (int*) 0x7c;
 		memcpy(sourceDesc, resizeDesc, sizeof(sourceDesc));
 	}
 	d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*source_surface + 0x80))(source_surface, 0);
 	if (d3d_LastResult) {
 		d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x391, ((char*) 0x5fa9a8));
 	}
-	v4 = a2;
-	v5 = (int*) mainDesc[2];
+	surface_format_or_extent = surface_output_or_tag_delta;
+	surface_slot_or_extent = (int*) mainDesc[2];
 	if (mainDesc[2] <= mainDesc[3]) {
-		v5 = (int*) mainDesc[3];
+		surface_slot_or_extent = (int*) mainDesc[3];
 	}
-	if ((*(unsigned int*) 0x5f942c) <= (int*) ((unsigned int) v5 >> ((unsigned char) a4 & 0x1f))) {
-		mipmap_level_count = (a4 & 0xff) + 1;
+	if ((*(unsigned int*) 0x5f942c) <=
+		(int*) ((unsigned int) surface_slot_or_extent >> ((unsigned char) mipmap_limit_or_level & 0x1f))) {
+		mipmap_level_count = (mipmap_limit_or_level & 0xff) + 1;
 	label_437925:
-		a5 = (int*) mipmap_level_count;
+		source_width_or_mip_count = (int*) mipmap_level_count;
 		if (2 <= mipmap_level_count) {
 			mainDesc[26] |= 0x400008;
 			mainDesc[1] |= 0x20000;
@@ -324,17 +318,17 @@ void d3d_LoadTextureResources(
 		}
 	}
 	else {
-		v5 = (int*) mainDesc[2];
+		surface_slot_or_extent = (int*) mainDesc[2];
 		if (mainDesc[2] <= mainDesc[3]) {
-			v5 = (int*) mainDesc[3];
+			surface_slot_or_extent = (int*) mainDesc[3];
 		}
-		a5 = NULL;
-		if ((*(unsigned int*) 0x5f942c) <= v5) {
+		source_width_or_mip_count = NULL;
+		if ((*(unsigned int*) 0x5f942c) <= surface_slot_or_extent) {
 			do {
-				v5 = (int*) ((int) v5 >> 1);
-				mipmap_level_count = (int) a5 + 1;
-				a5 = (int*) mipmap_level_count;
-			} while ((*(unsigned int*) 0x5f942c) <= v5);
+				surface_slot_or_extent = (int*) ((int) surface_slot_or_extent >> 1);
+				mipmap_level_count = (int) source_width_or_mip_count + 1;
+				source_width_or_mip_count = (int*) mipmap_level_count;
+			} while ((*(unsigned int*) 0x5f942c) <= surface_slot_or_extent);
 			goto label_437925;
 		}
 		mipmap_level_count = 0;
@@ -343,39 +337,40 @@ void d3d_LoadTextureResources(
 	d3d_LastResult = (**(int(__stdcall**)(int*, void*, int*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 		(*(int**) 0x631204),
 		&mainDesc[0],
-		a2,
+		surface_output_or_tag_delta,
 		0
 	);
 	if (d3d_LastResult) {
 		d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3a3, ((char*) 0x5fa970));
 	}
-	destination_mip_surface = (int*) *v4;
+	destination_mip_surface = (int*) *surface_format_or_extent;
 	if (!destination_mip_surface) {
-		sprintf(v19, ((char*) 0x5fa948), a0);
-		ReportClientMessage(v19);
+		sprintf(error_message, ((char*) 0x5fa948), bitmap_path);
+		ReportClientMessage(error_message);
 		return;
 	}
-	dd_SetSurfaceStringTag(destination_mip_surface, a0, 0);
+	dd_SetSurfaceStringTag(destination_mip_surface, bitmap_path, 0);
 	d3d_LastResult =
 		(**(int(__stdcall**)(int*, unsigned int, int*)) *
-		 destination_mip_surface)(destination_mip_surface, 0x5eeeb0, a3);
+		 destination_mip_surface)(destination_mip_surface, 0x5eeeb0, texture_output_or_desc_size);
 	if (d3d_LastResult) {
 		d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3b0, ((char*) 0x5fa8f0));
 	}
-	v4 = a1;
-	v6 = 0;
-	v8 = ((unsigned int*) (rgb + 1));
-	while (v6 < 0x100) {
-		v1 = ((unsigned char*) v8)[-1];
-		rgba[v6 * 4 + 3] = 0xff;
-		rgba[v6 * 4] = v1;
-		rgba[v6 * 4 + 1] = *(unsigned char*) v8;
-		rgba[v6 * 4 + 2] = ((unsigned char*) v8)[1];
-		v6 += 1;
-		v8 = (unsigned int*) ((int) v8 + 3);
+	surface_format_or_extent = pixel_format_or_resize_desc;
+	palette_index = 0;
+	palette_green_cursor = ((unsigned int*) (rgb + 1));
+	while (palette_index < 0x100) {
+		palette_red = ((unsigned char*) palette_green_cursor)[-1];
+		rgba[palette_index * 4 + 3] = 0xff;
+		rgba[palette_index * 4] = palette_red;
+		rgba[palette_index * 4 + 1] = *(unsigned char*) palette_green_cursor;
+		rgba[palette_index * 4 + 2] = ((unsigned char*) palette_green_cursor)[1];
+		palette_index += 1;
+		palette_green_cursor = (unsigned int*) ((int) palette_green_cursor + 3);
 	}
 	rgba[3] = 0;
-	if ((9 <= (unsigned int) a1[3]) || (!(*(unsigned char*) &a1[1] & 0x20))) {
+	if ((9 <= (unsigned int) pixel_format_or_resize_desc[3]) ||
+		(!(*(unsigned char*) &pixel_format_or_resize_desc[1] & 0x20))) {
 		key[0] = ((unsigned int) rgb[0] << 8 | (*(unsigned int*) (rgb + 1)) & 0xff) << 8 |
 				 (*(unsigned int*) (rgb + 1)) >> 8 & 0xff;
 		key[1] = key[0];
@@ -407,7 +402,7 @@ void d3d_LoadTextureResources(
 	if (d3d_LastResult) {
 		d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3c7, ((char*) 0x5fa814));
 	}
-	if (*(unsigned char*) &v4[1] & 4) {
+	if (*(unsigned char*) &surface_format_or_extent[1] & 4) {
 		d3d_LastResult =
 			(**(int(__stdcall**)(int*, unsigned int, int*, unsigned int, unsigned int, unsigned int))(*destination_mip_surface + 0x14))(
 				destination_mip_surface,
@@ -420,8 +415,8 @@ void d3d_LoadTextureResources(
 		if (!d3d_LastResult) {
 			goto label_437c9f;
 		}
-		v31 = ((char*) 0x5fa7d0);
-		v32 = 0x3ca;
+		error_operation = ((char*) 0x5fa7d0);
+		bitmap_mode_or_error_line = 0x3ca;
 	}
 	else {
 		d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int, void*))(*destination_mip_surface + 0x74))(
@@ -465,10 +460,10 @@ void d3d_LoadTextureResources(
 		if (!d3d_LastResult) {
 			goto label_437c9f;
 		}
-		v31 = ((char*) 0x5fa9a8);
-		v32 = 0x3d7;
+		error_operation = ((char*) 0x5fa9a8);
+		bitmap_mode_or_error_line = 0x3d7;
 	}
-	d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), v32, v31);
+	d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), bitmap_mode_or_error_line, error_operation);
 label_437c9f:
 	if (2 <= mipmap_level_count) {
 		attached_surface_caps[0] = 0x401000;
@@ -481,36 +476,35 @@ label_437c9f:
 			(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3e0, ((char*) 0x5fa658)), !d3d_LastResult)) {
 			(**(void(__stdcall**)(int*))(*destination_mip_surface + 8))(destination_mip_surface);
 		}
-		a4 = 1;
+		mipmap_limit_or_level = 1;
 		if (2 <= mipmap_level_count) {
-			a2 = (int*) ((int) mipmap_surface_tag - (int) a0);
-			a1 = resizeDesc;
-			v55 = nextDesc;
-			v58 = (int*) (mipmap_level_count + -1);
-			a3 = (int*) 0x7c;
-			v4 = a2;
+			surface_output_or_tag_delta = (int*) ((int) mipmap_surface_tag - (int) bitmap_path);
+			pixel_format_or_resize_desc = resizeDesc;
+			last_mipmap_level = (int*) (mipmap_level_count + -1);
+			texture_output_or_desc_size = (int*) 0x7c;
+			surface_format_or_extent = surface_output_or_tag_delta;
 			while (1) {
-				_itoa(a4, mipmap_level_text, 10);
-				strcpy((char*) mipmap_surface_tag, a0);
+				_itoa(mipmap_limit_or_level, mipmap_level_text, 10);
+				strcpy((char*) mipmap_surface_tag, bitmap_path);
 				*(unsigned short*) ((char*) mipmap_surface_tag + strlen((char*) mipmap_surface_tag)) =
 					*(unsigned short*) 0x5fa650;
 				strcat((char*) mipmap_surface_tag, mipmap_level_text);
 				dd_SetSurfaceStringTag(destination_mip_surface, (char*) mipmap_surface_tag, 0);
-				mipmap_level = a4;
+				mipmap_level = mipmap_limit_or_level;
 				memcpy(nextDesc, resizeDesc, sizeof(nextDesc));
-				nextDesc[3] = (unsigned int) sourceDesc[3] >> ((unsigned char) a4 & 0x1f);
-				nextDesc[2] = (unsigned int) sourceDesc[2] >> ((unsigned char) a4 & 0x1f);
+				nextDesc[3] = (unsigned int) sourceDesc[3] >> ((unsigned char) mipmap_limit_or_level & 0x1f);
+				nextDesc[2] = (unsigned int) sourceDesc[2] >> ((unsigned char) mipmap_limit_or_level & 0x1f);
 				nextDesc[26] = 0x840;
 				d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 					(*(int**) 0x631204),
 					nextDesc,
-					&a6,
+					&source_height_or_temporary_surface,
 					0
 				);
 				if (d3d_LastResult) {
 					d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3f5, ((char*) 0x5fa610));
 				}
-				dd_SetSurfaceStringTag(a6, ((char*) 0x5fa600), 0);
+				dd_SetSurfaceStringTag(source_height_or_temporary_surface, ((char*) 0x5fa600), 0);
 				d3d_LastResult =
 					(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*source_surface + 100))(
 						source_surface,
@@ -523,8 +517,8 @@ label_437c9f:
 					(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3f8, ((char*) 0x5fa730)),
 					 !d3d_LastResult)) {
 					d3d_LastResult =
-						(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*a6 + 100))(
-							a6,
+						(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*source_height_or_temporary_surface + 100))(
+							source_height_or_temporary_surface,
 							0,
 							nextDesc,
 							0x821,
@@ -534,7 +528,11 @@ label_437c9f:
 						(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3fb, ((char*) 0x5fa598)),
 						 !d3d_LastResult)) {
 						d3_ScaleSurface(nextDesc, sourceDesc);
-						d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*a6 + 0x80))(a6, 0);
+						d3d_LastResult =
+							(**(int(__stdcall**)(int*, unsigned int))(*source_height_or_temporary_surface + 0x80))(
+								source_height_or_temporary_surface,
+								0
+							);
 						if (d3d_LastResult) {
 							d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3ff, ((char*) 0x5fa574));
 						}
@@ -545,7 +543,12 @@ label_437c9f:
 						d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x401, ((char*) 0x5fa9a8));
 					}
 				}
-				d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int, void*))(*a6 + 0x74))(a6, 8, &key[0]);
+				d3d_LastResult =
+					(**(int(__stdcall**)(int*, unsigned int, void*))(*source_height_or_temporary_surface + 0x74))(
+						source_height_or_temporary_surface,
+						8,
+						&key[0]
+					);
 				if (d3d_LastResult) {
 					d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x403, ((char*) 0x5fa53c));
 				}
@@ -554,15 +557,19 @@ label_437c9f:
 						(**(int(__stdcall**)(int*, unsigned int, int*, unsigned int, unsigned int, unsigned int))(*destination_mip_surface + 0x14))(
 							destination_mip_surface,
 							0,
-							a6,
+							source_height_or_temporary_surface,
 							0,
 							0x1000000,
 							0
 						);
 					if (d3d_LastResult) {
-						v31 = ((char*) 0x5fa4f8);
-						v32 = 0x405;
-						d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), v32, v31);
+						error_operation = ((char*) 0x5fa4f8);
+						bitmap_mode_or_error_line = 0x405;
+						d3d_LogResultError(
+							(str_D_develop_Units_d3_d3_d3d_c),
+							bitmap_mode_or_error_line,
+							error_operation
+						);
 					}
 				}
 				else {
@@ -586,8 +593,8 @@ label_437c9f:
 						(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x409, ((char*) 0x5fa6c8)),
 						 !d3d_LastResult)) {
 						d3d_LastResult =
-							(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*a6 + 100))(
-								a6,
+							(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*source_height_or_temporary_surface + 100))(
+								source_height_or_temporary_surface,
 								0,
 								nextDesc,
 								0x811,
@@ -597,7 +604,11 @@ label_437c9f:
 							(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x40c, ((char*) 0x5fa490)),
 							 !d3d_LastResult)) {
 							d3_ConvertSurfaceFormat(&mainDesc[0], 0, nextDesc, rgba);
-							d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*a6 + 0x80))(a6, 0);
+							d3d_LastResult =
+								(**(int(__stdcall**)(int*, unsigned int))(*source_height_or_temporary_surface + 0x80))(
+									source_height_or_temporary_surface,
+									0
+								);
 							if (d3d_LastResult) {
 								d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x410, ((char*) 0x5fa574));
 							}
@@ -607,16 +618,20 @@ label_437c9f:
 							0
 						);
 						if (d3d_LastResult) {
-							v31 = ((char*) 0x5fa69c);
-							v32 = 0x412;
-							d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), v32, v31);
+							error_operation = ((char*) 0x5fa69c);
+							bitmap_mode_or_error_line = 0x412;
+							d3d_LogResultError(
+								(str_D_develop_Units_d3_d3_d3d_c),
+								bitmap_mode_or_error_line,
+								error_operation
+							);
 						}
 					}
 				}
-				release_interface = *(unsigned int(__stdcall**)(int*))(*a6 + 8);
-				dd_ComResult = (*release_interface)(a6);
-				a6 = NULL;
-				if ((int) mipmap_level < (int) v58) {
+				release_interface = *(unsigned int(__stdcall**)(int*))(*source_height_or_temporary_surface + 8);
+				dd_ComResult = (*release_interface)(source_height_or_temporary_surface);
+				source_height_or_temporary_surface = NULL;
+				if ((int) mipmap_level < (int) last_mipmap_level) {
 					attached_surface_caps[0] = 0x401000;
 					d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*))(*destination_mip_surface + 0x30))(
 						destination_mip_surface,
@@ -629,11 +644,11 @@ label_437c9f:
 						(**(void(__stdcall**)(int*))(*destination_mip_surface + 8))(destination_mip_surface);
 					}
 				}
-				a4 = mipmap_level + 1;
-				if ((int) a5 <= (int) a4) {
+				mipmap_limit_or_level = mipmap_level + 1;
+				if ((int) source_width_or_mip_count <= (int) mipmap_limit_or_level) {
 					break;
 				}
-				v4 = a2;
+				surface_format_or_extent = surface_output_or_tag_delta;
 			}
 		}
 	}
