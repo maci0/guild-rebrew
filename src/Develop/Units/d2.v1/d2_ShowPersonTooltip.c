@@ -115,7 +115,7 @@ int d2_ShowPersonTooltip(ENTITY_SLOT* w)
 	io_AppendText((char*) (0x2e), gm_CalcPersonWealth(w->entity_index.u16));
 	if ((w->entity_flags.s32 & 0x3000) == 0) {
 		io_AppendText((char*) (0x2f));
-		q = gm_LookupEntityRecordById(w->f_5c);
+		q = gm_LookupEntityRecordById(w->spouse_entity_id);
 		if (q != 0 && q->health.u8 > 0) {
 			io_AppendText((char*) (0x30), q->entity_index.u16);
 		}

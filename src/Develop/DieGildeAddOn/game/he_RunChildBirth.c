@@ -40,7 +40,7 @@ void he_RunChildBirth(char* action)
 
 	entry = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house]);
 	v20 = -1;
-	rec = gm_LookupEntityRecordById(entry->f_5c);
+	rec = gm_LookupEntityRecordById(entry->spouse_entity_id);
 	if (rec == 0 || rec->health.c == 0) {
 		goto tail;
 	}

@@ -75,7 +75,7 @@ void d2_RunPersonDialog(ENTITY_SLOT* w)
 	io_AppendText((char*) (0x37), (w->gender.c != 0 ? 0x11e : 0x114) + w->is_active.u8);
 	io_AppendText((char*) (0x2e), gm_CalcPersonWealth(w->entity_index.u16));
 	io_AppendText((char*) (0x2f));
-	q = gm_LookupEntityRecordById(w->f_5c);
+	q = gm_LookupEntityRecordById(w->spouse_entity_id);
 	if (q != 0 && q->health.u8 > 0) {
 		io_AppendText((char*) (0x30), q->entity_index.u16);
 	}

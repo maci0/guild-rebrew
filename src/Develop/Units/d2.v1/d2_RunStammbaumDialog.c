@@ -147,7 +147,7 @@ void d2_RunStammbaumDialog(int rootEntityId, int treeDisplayFlags, int titleText
 				slot = 0;
 				er = rootEntity;
 				tabB[2].id = er->entity_index.s16;
-				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(er->f_5c);
+				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(er->spouse_entity_id);
 				if (rec) {
 					if (!(er->f_1c8.s32 & 0x40000) && !(rec->f_1c8.s32 & 0x40000)) {
 						flag = 1;

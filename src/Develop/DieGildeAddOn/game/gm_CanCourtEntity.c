@@ -21,10 +21,10 @@ int gm_CanCourtEntity(int actorId, int targetId)
 	if (!(target->health.u8 > 0)) {
 		return -0x402;
 	}
-	if (target->f_5c != -1 && target->f_5c != actorId) {
+	if (target->spouse_entity_id != -1 && target->spouse_entity_id != actorId) {
 		return -0x403;
 	}
-	if (actor->f_5c != -1 && actor->f_5c != targetId) {
+	if (actor->spouse_entity_id != -1 && actor->spouse_entity_id != targetId) {
 		return -0x404;
 	}
 	if (actor->f_1b1.u8 > 0) {
@@ -33,5 +33,6 @@ int gm_CanCourtEntity(int actorId, int targetId)
 	if (target->f_1b1.u8 > 0) {
 		return -0x406;
 	}
-	return abs(amt_GetEffectiveRoleLevel(actor->entity_index.u16, 0) - amt_GetEffectiveRoleLevel(target->entity_index.u16, 0)) < 6;
+	return abs(amt_GetEffectiveRoleLevel(actor->entity_index.u16, 0) -
+			   amt_GetEffectiveRoleLevel(target->entity_index.u16, 0)) < 6;
 }

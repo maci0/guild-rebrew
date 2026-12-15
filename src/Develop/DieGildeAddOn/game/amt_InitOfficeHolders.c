@@ -241,10 +241,10 @@ int amt_InitOfficeHolders(void)
 			}
 			p = (char*) office_holder_slots[i];
 			if (((ENTITY_SLOT*) p)->profession_type >= 0x17) {
-				if (m == 0 && ((ENTITY_SLOT*) p)->gender.u8 == 0 && ((ENTITY_SLOT*) p)->f_5c == -1) {
+				if (m == 0 && ((ENTITY_SLOT*) p)->gender.u8 == 0 && ((ENTITY_SLOT*) p)->spouse_entity_id == -1) {
 					m = (int) p;
 				}
-				else if (n == 0 && ((ENTITY_SLOT*) p)->gender.u8 == 1 && ((ENTITY_SLOT*) p)->f_5c == -1) {
+				else if (n == 0 && ((ENTITY_SLOT*) p)->gender.u8 == 1 && ((ENTITY_SLOT*) p)->spouse_entity_id == -1) {
 					n = (int) p;
 				}
 			}

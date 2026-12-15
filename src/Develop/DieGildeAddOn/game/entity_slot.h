@@ -73,7 +73,7 @@ typedef struct ENTITY_SLOT {
 	int f_54;                   /* +0x054 */
 	unsigned char f_58;         /* +0x058 */
 	unsigned char pad_59[0x3];  /* +0x059 */
-	int f_5c;                   /* +0x05c */
+	int spouse_entity_id;       /* +0x05c */
 	int f_60;                   /* +0x060 */
 	int f_64;                   /* +0x064 */
 	unsigned char pad_68[0x14]; /* +0x068 */

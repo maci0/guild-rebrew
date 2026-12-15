@@ -1,8 +1,7 @@
-#include "Develop/client_types.h"
-
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -34,17 +33,17 @@ void he_StartCourtship(char* e)
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	}
-	if (a->f_5c != -1) {
+	if (a->spouse_entity_id != -1) {
 		int v = -1;
 
-		cm_BeginPacketFieldDelta((char *) a, a->entity_id.s32);
+		cm_BeginPacketFieldDelta((char*) a, a->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x5c, &v);
 		cm_RequestChangeAttribute();
 	}
-	if (b->f_5c != -1) {
+	if (b->spouse_entity_id != -1) {
 		int v = -1;
 
-		cm_BeginPacketFieldDelta((char *) b, b->entity_id.s32);
+		cm_BeginPacketFieldDelta((char*) b, b->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x5c, &v);
 		cm_RequestChangeAttribute();
 	}

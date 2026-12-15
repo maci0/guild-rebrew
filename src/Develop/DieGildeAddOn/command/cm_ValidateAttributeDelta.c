@@ -44,12 +44,12 @@ int cm_ValidateAttributeDelta(unsigned char* packet)
 			}
 			if (addr == stat + 0x5c) {
 				addr = (char*) *(int*) p;
-				addr += ((ENTITY_SLOT*) stat)->f_5c;
+				addr += ((ENTITY_SLOT*) stat)->spouse_entity_id;
 				e = (ENTITY_SLOT*) gm_LookupEntityRecordById((int) addr);
 				if (e == 0) {
 					return 1;
 				}
-				if (e->f_5c != -1 && e->f_5c != ((ENTITY_SLOT*) stat)->entity_id.s32) {
+				if (e->spouse_entity_id != -1 && e->spouse_entity_id != ((ENTITY_SLOT*) stat)->entity_id.s32) {
 					return 1;
 				}
 			}

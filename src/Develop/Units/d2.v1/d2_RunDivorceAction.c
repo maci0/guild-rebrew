@@ -1,8 +1,7 @@
-#include "Develop/DieGildeAddOn/game/spiel.h"
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 extern double dbl_0_12;
 extern double dbl_0_08;
 extern double dbl_neg_0_04;
@@ -68,12 +67,12 @@ int d2_RunDivorceAction(char* p)
 		if ((float) s.n / w < dbl_0_12) {
 			return 0x22;
 		}
-		obj = gm_LookupEntityRecordById(((ENTITY_SLOT*) p)->f_5c);
+		obj = gm_LookupEntityRecordById(((ENTITY_SLOT*) p)->spouse_entity_id);
 		cm_RequestModifyHealth(((ENTITY_SLOT*) p)->entity_id.s32, -8);
 		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 		cm_RequestChangeAttribute();
-		cm_BeginPacketFieldDelta((char *) obj, obj->entity_id.s32);
+		cm_BeginPacketFieldDelta((char*) obj, obj->entity_id.s32);
 		cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 		cm_AppendCommandSyncField(2, 1, 0x50, &s.sel);
 		cm_RequestChangeAttribute();
@@ -86,13 +85,20 @@ int d2_RunDivorceAction(char* p)
 	}
 	w = gm_CalcPersonWealth(((ENTITY_SLOT*) p)->entity_index.u16);
 	s.n = (w * dbl_0_08);
-	obj = gm_LookupEntityRecordById(((ENTITY_SLOT*) p)->f_5c);
+	obj = gm_LookupEntityRecordById(((ENTITY_SLOT*) p)->spouse_entity_id);
 	dlg = d2_LoadForm(0, 0, DIVORCE_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	base = 0x114 + (((ENTITY_SLOT*) p)->gender.u8 ? 0xa : 0);
-	x = io_AppendText((char*) (0x1d8f), base + ((ENTITY_SLOT*) p)->is_active.u8, 8, s.n - (int) (w * dbl_neg_0_04), obj->entity_index.u16, obj->entity_index.u16);
+	x = io_AppendText(
+		(char*) (0x1d8f),
+		base + ((ENTITY_SLOT*) p)->is_active.u8,
+		8,
+		s.n - (int) (w * dbl_neg_0_04),
+		obj->entity_index.u16,
+		obj->entity_index.u16
+	);
 	d2_GetWindowListItem(dlg, 1, x);
 	d2_GetWindowListItem(dlg, 1, x + 1);
 	d2_DialogButtonAction = -1;
@@ -109,14 +115,19 @@ int d2_RunDivorceAction(char* p)
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
-				cm_BeginPacketFieldDelta((char *) obj, obj->entity_id.s32);
+				cm_BeginPacketFieldDelta((char*) obj, obj->entity_id.s32);
 				cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 				cm_AppendCommandSyncField(2, 1, 0x50, &s.sel);
 				x = cm_SendSetAttribute();
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
-				x = cm_RequestMoveCredits(obj->entity_id.s32, ((ENTITY_SLOT*) p)->entity_id.s32, gm_ActiveTownIndex, s.n);
+				x = cm_RequestMoveCredits(
+					obj->entity_id.s32,
+					((ENTITY_SLOT*) p)->entity_id.s32,
+					gm_ActiveTownIndex,
+					s.n
+				);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
@@ -124,12 +135,13 @@ int d2_RunDivorceAction(char* p)
 				io_AppendText((char*) (0x1d90));
 				d2_DialogCloseRequested = 1;
 				s.mode = 0x81;
-			} else if (d2_DialogButtonAction == 1) {
+			}
+			else if (d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 				s.mode = 2;
 			}
 		}
-tail:
+	tail:
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 			s.mode = 2;

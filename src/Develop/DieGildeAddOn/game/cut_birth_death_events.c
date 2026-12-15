@@ -1,12 +1,11 @@
-#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* g_14a9a28;
 extern char str_empty[];
 
@@ -56,9 +55,10 @@ int gm_NotifyGeburt(char* event)
 
 	parent = gm_LookupEntityRecordById(*(int*) (event + 0x34));
 	child = gm_LookupEntityRecordById(*(int*) (event + 0x38));
-	if (parent == 0 || child == 0)
+	if (parent == 0 || child == 0) {
 		return 0;
-	spouse = gm_LookupEntityRecordById(((ENTITY_SLOT*) parent)->f_5c);
+	}
+	spouse = gm_LookupEntityRecordById(((ENTITY_SLOT*) parent)->spouse_entity_id);
 	if (spouse == 0 || spouse[2] == 0xf) {
 		cm_RequestKillSpieler(((ENTITY_SLOT*) child)->entity_id.s32, 1);
 		return 0;
@@ -86,8 +86,9 @@ void cut_PlayBirthCutscene(char* event)
 
 	parent = gm_LookupEntityRecordById(*(int*) (event + 0x34));
 	child = gm_LookupEntityRecordById(*(int*) (event + 0x38));
-	if (parent == 0 || child == 0)
+	if (parent == 0 || child == 0) {
 		return;
+	}
 	{
 		int v;
 
@@ -104,28 +105,35 @@ void cut_PlayBirthCutscene(char* event)
 	esc = cut_PlayEventScript("cutscenes\\geburt\\enter_Geburt.esc");
 	if (cut_WaitForTimeoutOrInput(0x1964, 0, 0) == 0) {
 		if (parent[9] == 0) {
-			if (child[9] == 0)
+			if (child[9] == 0) {
 				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2), 0);
-			else
+			}
+			else {
 				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2) + 2, 0);
-		} else if (child[9] == 0) {
+			}
+		}
+		else if (child[9] == 0) {
 			d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2) + 4, 0);
-		} else {
+		}
+		else {
 			d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT", cut_RandMod(2) + 6, 0);
 		}
 		if (cut_WaitForTimeoutOrInput(1000, 0, 0) == 0) {
-			for (n = cut_RandMod(4) + 2; n > 0; n--)
+			for (n = cut_RandMod(4) + 2; n > 0; n--) {
 				d3snd_QueueSoundIfAllowed(-8, snd, "_GEBURT_GESCHREI", cut_RandMod(5), gm_RandomMod(0x800) + 1000);
+			}
 			cut_WaitForTimeoutOrInput(7000, 0, 0);
 		}
 	}
 	sc = d2_LoadForm(0, 0, "cutscenes\\geburt");
 	d2_CenterDialogWindows(sc);
 	d2_SetForm(sc, 1);
-	if (child[9] == 0)
+	if (child[9] == 0) {
 		io_AppendText((char*) (0x1aae));
-	else
+	}
+	else {
 		io_AppendText((char*) (0x1aaf));
+	}
 	d2_SetForm(sc, 2);
 	w = d2_GetWindowListItem(sc, 2, io_AppendText((char*) ((int) "$L%t"), child + 0x30));
 	d2_SetBildArgument(w, 0xf);
@@ -133,12 +141,14 @@ void cut_PlayBirthCutscene(char* event)
 	for (;;) {
 		if (io_LastKeyScancode == 0x1c || tp_d2_SelectedControl == 0) {
 			strcpy(buf, d2_GetControlValue(w));
-			if (buf[0] != 0)
+			if (buf[0] != 0) {
 				break;
+			}
 			d2_SelectControl(w);
 		}
-		if (main_RunFrameLoop(0, cut_EventLoopFlags) == 0 || he_Event0x85Enabled != 0)
+		if (main_RunFrameLoop(0, cut_EventLoopFlags) == 0 || he_Event0x85Enabled != 0) {
 			break;
+		}
 	}
 	cm_BeginPacketFieldDelta(child, ((ENTITY_SLOT*) child)->entity_id.s32);
 	cm_AppendPacketFieldDelta(1, 0x10, 0x30, buf);
@@ -160,7 +170,8 @@ void cut_PlayBirthCutscene(char* event)
 /* ADDRESS: GOLDDE 0x004cf550 */
 int cut_CheckDeathCutscene(char* event)
 {
-	if (gm_GetEntityHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f)
+	if (gm_GetEntityHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f) {
 		return 0;
+	}
 	return 1;
 }

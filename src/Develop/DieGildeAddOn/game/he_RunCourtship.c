@@ -1,11 +1,10 @@
-#include <string.h>
-
+#include "Develop/DieGildeAddOn/command/cm_cutscene_header.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
 
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/command/cm_cutscene_header.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
-#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
+#include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
@@ -94,7 +93,7 @@ void he_RunCourtship(char* e)
 				goto Lneg;
 			}
 			pa = gm_LookupEntityRecordById(b->f_60);
-			pb = gm_LookupEntityRecordById(b->f_5c);
+			pb = gm_LookupEntityRecordById(b->spouse_entity_id);
 			if (pa != 0 && pa->health.u8 > 0 && b->entity_state.u8 != 5) {
 				io_FormatTextBuffer(line, 0x1ceb, pa->entity_index.u16, a->entity_index.u16);
 				io_FormatTextBuffer(line + strlen(line), 0x1cee);
@@ -188,7 +187,7 @@ void he_RunCourtship(char* e)
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	case 5:
-		if (((a->f_5c == b->entity_id.s32) & (b->f_5c == a->entity_id.s32)) == 0) {
+		if (((a->spouse_entity_id == b->entity_id.s32) & (b->spouse_entity_id == a->entity_id.s32)) == 0) {
 			ENTITY_SLOT* pa;
 			ENTITY_SLOT* pb;
 			ENTITY_SLOT* px;
@@ -196,7 +195,7 @@ void he_RunCourtship(char* e)
 				goto Lneg;
 			}
 			pa = gm_LookupEntityRecordById(b->f_60);
-			pb = gm_LookupEntityRecordById(b->f_5c);
+			pb = gm_LookupEntityRecordById(b->spouse_entity_id);
 			if (pa != 0 && pa->health.u8 > 0 && b->entity_state.u8 != 5) {
 				io_FormatTextBuffer(line, 0x1ceb, pa->entity_index.u16, a->entity_index.u16);
 				io_FormatTextBuffer(line + strlen(line), 0x1cee);
