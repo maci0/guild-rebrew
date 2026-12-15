@@ -21,8 +21,8 @@ int sbs_CountSetEntries(char* setName)
 		}
 	}
 	else {
-		for (currentNode = *(char**) (sbs_BankManager + 0x3c); currentNode != 0;
-			 currentNode = *(char**) (currentNode + 0x3c)) {
+		for (currentNode = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; currentNode != 0;
+			 currentNode = ((SBS_SET_RECORD*) currentNode)->next_set.p) {
 			entryCount += sbs_CountSetEntries(currentNode);
 		}
 	}

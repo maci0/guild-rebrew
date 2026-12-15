@@ -9,6 +9,7 @@
 
 /* No subsystem header declares this yet; TU-local prototype kept.
  * Definition gm_AllocClientSpieler.c returns short; callers use unsigned short. */
+#include "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
 unsigned short gm_AllocClientSpieler(
 	unsigned int,
 	int,
@@ -23,25 +24,25 @@ unsigned short gm_AllocClientSpieler(
 /* ADDRESS: GOLD 0x004c6cd0 */
 /* ADDRESS: GOLDTL 0x004c7870 */
 /* ADDRESS: GOLDDE 0x004b5050 */
-int cm_ExAllocClientSpieler(int cmd, char* result)
+int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
 {
 	unsigned int entity;
 	ENTITY_TABLE_ENTRY* entry;
 	char* r2;
 	int off;
-	char* c;
+	CM_ALLOC_CLIENT_SPIELER_CMD* c;
 	unsigned int kind;
 
 	{
-		c = (char*) cmd;
+		c = cmd;
 
 		if (nt_ClientSocket != -1) {
-			gm_NextEntityId = *(int*) (c + 0x10);
+			gm_NextEntityId = c->entity_id;
 		}
 		else {
-			*(int*) (c + 0x45) = rand();
+			c->f_45 = rand();
 		}
-		srv_SeedRandom(*(int*) (c + 0x22));
+		srv_SeedRandom(*(int*) (((char*) c) + 0x22));
 		if (result) {
 			kind = 6;
 		}
@@ -50,13 +51,13 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 		}
 		entity = gm_AllocClientSpieler(
 			kind,
-			*(int*) (c + 0x14),
-			*(int*) (c + 0x18),
-			*(unsigned short*) (c + 0x1c),
+			c->mother_id,
+			c->father_id,
+			c->look.u16,
 			0,
-			(unsigned char) c[0x1e],
+			(unsigned char) c->face,
 			0,
-			(unsigned char) c[0x23]
+			(unsigned char) c->hair
 		);
 	}
 	entity = entity & 0xffff;
@@ -77,8 +78,8 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 		}
 		entry->f_88.f32 = -1.0f;
 	}
-	*(int*) (gm_EntitySlotTable + off + 0x54) = *(int*) (cmd + 0x1f);
-	*(unsigned char*) (gm_EntitySlotTable + off + 0xc) = *(unsigned char*) (cmd + 0x24);
+	*(int*) (gm_EntitySlotTable + off + 0x54) = cmd->f_1f;
+	*(unsigned char*) (gm_EntitySlotTable + off + 0xc) = cmd->body.u8;
 	if (result != (char*) 0) {
 		result[0] = 1;
 		result[1] = 1;

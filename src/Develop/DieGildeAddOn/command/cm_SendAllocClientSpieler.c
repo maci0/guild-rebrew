@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 
 #include <string.h>
-
 /* ADDRESS: GOLD 0x004c46d0 */
 /* ADDRESS: GOLDTL 0x004c5040 */
 /* ADDRESS: GOLDDE 0x004b2a50 */
@@ -20,15 +20,16 @@ int cm_SendAllocClientSpieler(
 )
 {
 	char buf[0x9c];
+	CM_ALLOC_CLIENT_SPIELER_CMD* buf_record = (CM_ALLOC_CLIENT_SPIELER_CMD*) buf;
 
 	buf[0] = cmdt_ALLOC_CLIENT_SPIELER;
-	*(int*) (buf + 0x14) = motherId;
-	*(int*) (buf + 0x18) = fatherId;
-	*(short*) (buf + 0x1c) = look;
-	buf[0x1e] = face;
-	*(int*) (buf + 0x1f) = seed;
-	buf[0x23] = hair;
-	buf[0x24] = body;
+	buf_record->mother_id = motherId;
+	buf_record->father_id = fatherId;
+	buf_record->look.s16 = look;
+	buf_record->face = face;
+	buf_record->f_1f = seed;
+	buf_record->hair = hair;
+	buf_record->body.c = body;
 	strncpy(buf + 0x25, name, 0x10);
 	strncpy(buf + 0x35, familyName, 0x10);
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);

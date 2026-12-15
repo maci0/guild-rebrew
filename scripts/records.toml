@@ -2336,3 +2336,28 @@ seed_params = ["cm_ExProdObjekt:0"]
 "0x14" = "item_id"
 "0x16" = "amount"
 "0x1a" = "next_entity_id"
+
+
+# Inferred packet view: command ID 0x0c dispatches to cm_ExAllocClientSpieler.
+[records.cm_alloc_client_spieler_cmd]
+struct_name = "CM_ALLOC_CLIENT_SPIELER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_locals = ["cm_SendAllocClientSpieler:buf"]
+seed_params = ["cm_ExAllocClientSpieler:0"]
+
+[records.cm_alloc_client_spieler_cmd.field_records]
+
+[records.cm_alloc_client_spieler_cmd.field_names]
+"0x10" = "entity_id"
+"0x14" = "mother_id"
+"0x18" = "father_id"
+"0x1c" = "look"
+"0x1e" = "face"
+"0x23" = "hair"
+"0x24" = "body"

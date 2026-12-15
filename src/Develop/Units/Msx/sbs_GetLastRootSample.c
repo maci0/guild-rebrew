@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sbs_sample_entry.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
 
 /* ADDRESS: GOLDTL 0x004239e0 */
 int* sbs_GetLastRootSample(void)
@@ -9,10 +11,10 @@ int* sbs_GetLastRootSample(void)
 	result = 0;
 	p = (int*) sbs_BankManager;
 	if (p != 0) {
-		result = (int*) p[0x38 / 4];
+		result = (int*) ((SBS_SET_RECORD*) p)->first_sample.p;
 		if (result != 0) {
-			while (*(int**) ((char*) result + 0x104) != 0) {
-				result = *(int**) ((char*) result + 0x104);
+			while (((SBS_SAMPLE_ENTRY*) result)->next_sample != 0) {
+				result = (int*) ((SBS_SAMPLE_ENTRY*) result)->next_sample;
 			}
 		}
 	}

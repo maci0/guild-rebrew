@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sbs_sample_entry.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -19,19 +21,20 @@ int sbs_WriteSampleBank(const char* file)
 			*p++ = '~';
 		}
 		fprintf(fp, "%s\n", sbs_BankManager);
-		for (s = *(char**) (sbs_BankManager + 0x38); s != 0; s = *(char**) (s + 0x104)) {
+		for (s = ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p; s != 0;
+			 s = ((SBS_SAMPLE_ENTRY*) s)->next_sample) {
 			for (p = strstr(s, " "); p != 0; p = strstr(p, " ")) {
 				*p++ = '~';
 			}
 			fprintf(fp, "%s\n", s);
 		}
 		fprintf(fp, "{EndOfSamples}");
-		for (v = *(char**) (sbs_BankManager + 0x3c); v != 0; v = *(char**) (v + 0x3c)) {
+		for (v = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; v != 0; v = ((SBS_SET_RECORD*) v)->next_set.p) {
 			for (p = strstr(v, " "); p != 0; p = strstr(p, " ")) {
 				*p++ = '~';
 			}
 			fprintf(fp, "%s\n", v);
-			for (s = *(char**) (v + 0x38); s != 0; s = *(char**) (s + 0x104)) {
+			for (s = ((SBS_SET_RECORD*) v)->first_sample.p; s != 0; s = ((SBS_SAMPLE_ENTRY*) s)->next_sample) {
 				for (p = strstr(s, " "); p != 0; p = strstr(p, " ")) {
 					*p++ = '~';
 				}

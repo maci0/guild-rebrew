@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
 
 #include <string.h>
 
@@ -11,7 +12,7 @@ char* sbs_FindSet(char* s)
 	p = 0;
 	g = (char*) sbs_BankManager;
 	if (g != 0) {
-		for (p = *(char**) (g + 0x3c); p != 0; p = *(char**) (p + 0x3c)) {
+		for (p = ((SBS_SET_RECORD*) g)->next_set.p; p != 0; p = ((SBS_SET_RECORD*) p)->next_set.p) {
 			if (strcmp(p, s) == 0) {
 				break;
 			}
