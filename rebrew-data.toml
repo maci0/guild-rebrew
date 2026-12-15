@@ -1373,10 +1373,13 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/Units/m_alloc/d3_InitAGIPolyBuffer.c"
 name = "d3_AgiPolyBufferTag"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[22]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:14:57+00:00"
+updated_by = "data"
+updated_at = "2026-12-15T04:13:51+00:00"
+storage_kind = "object"
+link_symbol = "_d3_AgiPolyBufferTag"
+size = 22
 
 ["GOLD.0x005fc6cc".verification]
 status = "DISPLACED"
@@ -5826,10 +5829,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/m_alloc/d3_InitAGIPolyBuffer.c"
 name = "d3_AgiPolyBufferTag"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[22]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:14:57+00:00"
+updated_by = "data"
+updated_at = "2026-12-15T04:14:32+00:00"
+storage_kind = "object"
+link_symbol = "_d3_AgiPolyBufferTag"
+size = 22
 
 ["GOLDTL.0x0067b63c".verification]
 status = "DISPLACED"
@@ -6239,11 +6245,11 @@ kind = "GLOBAL"
 type = "float[7][7]"
 size = 196
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_g_office_float_table"
 note = "Inferred legacy declaration label and shared link spelling. Complete initializer span equals the existing server aemter.c table and native query operands agree. Declaration-only client view: no additional allocation, client owner/backing and linked verdict remain unverified. Rank reads use the low byte at template+8."
-updated_by = "rename"
-updated_at = "2026-11-28T14:54:41+00:00"
+updated_by = "data"
+updated_at = "2026-12-15T04:15:28+00:00"
 
 ["GOLDTL.0x0068d9a0".verification]
 status = "DISPLACED"
@@ -33440,8 +33446,14 @@ updated_at = "2026-12-14T12:21:00+00:00"
 ["GOLDDE.0x00625ef4"]
 kind = "GLOBAL"
 name = "d3_AgiPolyBufferTag"
-type = "char[]"
+type = "char[22]"
 section = ".data"
+storage_kind = "object"
+link_symbol = "_d3_AgiPolyBufferTag"
+size = 22
+file = "src/Develop/Units/m_alloc/d3_InitAGIPolyBuffer.c"
+updated_by = "data"
+updated_at = "2026-12-15T04:14:57+00:00"
 
 ["GOLDDE.0x006619e0"]
 kind = "GLOBAL"
