@@ -25,7 +25,7 @@ int ai_CalculateMatchingMethodEffects(
 	*first_score = 0;
 	*second_score = 0;
 	method = &am_Methods[method_index];
-	if (method->flags & ((const ENTITY_RECORD_VIEW*) actor)->value_218) {
+	if (method->flags & entity->method_eligibility_mask) {
 		matching_divisor = 40.0f;
 		has_relevant_effect = 1;
 	}

@@ -1063,7 +1063,7 @@ int ls_SaveEntities(void* file)
 		if (vfs_fwrite(slot + 0x217, 1, 1, s) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(slot + 0x218, 1, 1, s) <= 0) {
+		if (vfs_fwrite(slot + ENTITY_METHOD_ELIGIBILITY_OFFSET, 1, 1, s) <= 0) {
 			return 0;
 		}
 	}
@@ -2283,7 +2283,7 @@ int ls_LoadEntities(void* stream_ctx)
 			if (ls_ReadVfsDataChecked(entity_slot + 0x217, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
-			if (ls_ReadVfsDataChecked(entity_slot + 0x218, 1, 1, stream_ctx) == 0) {
+			if (ls_ReadVfsDataChecked(entity_slot + ENTITY_METHOD_ELIGIBILITY_OFFSET, 1, 1, stream_ctx) == 0) {
 				return 0;
 			}
 		}

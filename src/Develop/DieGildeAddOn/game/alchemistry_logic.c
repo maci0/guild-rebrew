@@ -275,6 +275,7 @@ float ahm_GetRecipeBonus(char* entity, int key)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 #include "entity.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
 
 /* Keep the native declaration context for MSVC. Clang uses entity.h. */
@@ -416,7 +417,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	*(char*) (slot + 0x215) = 0;
 	*(char*) (slot + 0x216) = 0;
 	*(char*) (slot + 0x217) = 0;
-	*(char*) (slot + 0x218) = (char) one;
+	*(char*) (slot + ENTITY_METHOD_ELIGIBILITY_OFFSET) = (char) one;
 	*(int*) (slot + 0x1e4) = 0x3f800000;
 	/* The +8 store goes before the cmd_payload read: that read may alias the
 	 * slot stores, so it stays after them (`movzx cx` at 0x1000bf6e).  The

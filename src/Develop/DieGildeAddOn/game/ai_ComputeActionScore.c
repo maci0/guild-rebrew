@@ -49,7 +49,7 @@ int ai_ComputeActionScore(
 	*first_score = 0.0f;
 	*second_score = 0.0f;
 	method = &am_Methods[method_index];
-	if (((unsigned char) method->flags) & (*(unsigned char*) (actor + 0x218))) {
+	if (((unsigned char) method->flags) & (((const ENTITY_RECORD*) actor)->method_eligibility_mask)) {
 		matching_effect_divisor = flt_40_0;
 		if (0) {
 		}

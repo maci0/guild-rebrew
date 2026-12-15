@@ -89,7 +89,7 @@ typedef struct ENTITY_RECORD {
 	unsigned char unk_215;
 	unsigned char unk_216;
 	unsigned char unk_217;
-	unsigned char active_flag;
+	unsigned char method_eligibility_mask;
 	unsigned char unk_219[3];
 } ENTITY_RECORD;
 
@@ -125,67 +125,67 @@ typedef struct ENTITY_RECORD_VIEW {
 	int linked_ids[8];          /* 0x05c, 32 bytes: eight indexed identifiers, including views at 0x60, 0x64 and 0x68 */
 	unsigned char unk_07c[0x4]; /* 0x07c..0x07f */
 	unsigned char levels[5];    /* 0x080, 5 bytes: indexed bytes at 0x80 through 0x84; exact roles unproven */
-	unsigned char unk_085[0x8f];       /* 0x085..0x113 */
-	float value_114;                   /* 0x114, 4 bytes: threshold factor */
-	unsigned char unk_118[0xc];        /* 0x118..0x123 */
-	float drive_focus_decay_increment; /* 0x124 */
-	float drive_focus_decay_damping;   /* 0x128 */
-	float drive_focus_decay;           /* 0x12c */
-	unsigned char current_drive_id;    /* 0x130 */
-	unsigned char current_method_id;   /* 0x131 */
-	unsigned char saved_method_id;     /* 0x132 */
-	unsigned char unk_133[0x31];       /* 0x133..0x163 */
-	unsigned char stat_category;       /* 0x164, 1 byte: stat category */
-	unsigned char active;              /* 0x165, 1 byte: eligibility or alive flag */
-	unsigned char class_166;           /* 0x166, 1 byte: classification byte */
-	unsigned char class_167;           /* 0x167, 1 byte: type category */
-	unsigned char class_168;           /* 0x168, 1 byte: comparison byte */
-	unsigned char grade;               /* 0x169, 1 byte: grade or text index */
-	unsigned char unk_16a[0x2];        /* 0x16a..0x16b */
-	void* ptr_16c;                     /* 0x16c, 4 bytes: associated object pointer, also accessed as int */
-	void* ptr_170;                     /* 0x170, 4 bytes: associated object pointer, also accessed as int */
-	int value_174;                     /* 0x174, 4 bytes: day or counter; role needs review */
-	void* object_list;                 /* 0x178, 4 bytes: retained client pointer view; server type unresolved */
-	void* ptr_17c;                     /* 0x17c, 4 bytes: pointer or int view; job role unproven */
-	unsigned char task_state;          /* 0x180, 1 byte: task exclusion state */
-	unsigned char unk_181[0x3];        /* 0x181..0x183 */
-	void* ptr_184;                     /* 0x184, 4 bytes: pointer or int view; scene object in some uses */
-	unsigned char selected;            /* 0x188, 1 byte: selection flag */
-	unsigned char unk_189[0x3];        /* 0x189..0x18b */
-	int value_18c;                     /* 0x18c, 4 bytes: dialog graphic or selection identifier */
-	int value_190;                     /* 0x190, 4 bytes: formatted field */
-	int value_194;                     /* 0x194, 4 bytes: threshold field */
-	int value_198;                     /* 0x198, 4 bytes: amount deducted and displayed */
-	int value_19c;                     /* 0x19c, 4 bytes: running count */
-	int value_1a0;                     /* 0x1a0, 4 bytes: component of balance */
-	int value_1a4;                     /* 0x1a4, 4 bytes: component of balance */
-	int value_1a8;                     /* 0x1a8, 4 bytes: count or quantity */
-	int value_1ac;                     /* 0x1ac, 4 bytes: ranked or formatted value */
-	unsigned char rank_1b0;            /* 0x1b0, 1 byte: rank byte */
-	unsigned char state_1b1;           /* 0x1b1, 1 byte: busy/jail indicator */
-	unsigned char unk_1b2[0x2];        /* 0x1b2..0x1b3 */
-	unsigned int flags_1b4;            /* 0x1b4, 4 bytes: flags; also accessed as a byte */
-	int value_1b8;                     /* 0x1b8, 4 bytes: value set from linked object */
-	unsigned char unk_1bc[0x9];        /* 0x1bc..0x1c4 */
-	unsigned char level_1c5;           /* 0x1c5, 1 byte: level updated through packet helper */
-	unsigned char unk_1c6[0x2];        /* 0x1c6..0x1c7 */
-	unsigned int flags_1c8;            /* 0x1c8, 4 bytes: state flags; also accessed as a byte */
-	unsigned int flags_1cc;            /* 0x1cc, 4 bytes: eligibility flags; also accessed as a byte */
-	float value_1d0;                   /* 0x1d0, 4 bytes: float compared with thresholds */
-	unsigned char unk_1d4[0x10];       /* 0x1d4..0x1e3 */
-	float unk_1e4;                     /* 0x1e4, retained existing field */
-	unsigned char unk_1e8[0x4];        /* 0x1e8..0x1eb */
-	int value_1ec;                     /* 0x1ec, 4 bytes: integer masked in item compatibility operation */
-	int value_1f0;                     /* 0x1f0, 4 bytes: flag field */
-	unsigned char unk_1f4[0x18];       /* 0x1f4..0x20b */
-	int value_20c;                     /* 0x20c, 4 bytes: observed integer */
-	int relationship_id;               /* 0x210, 4 bytes: relationship-matrix identifier */
-	unsigned char unk_214;             /* 0x214, retained existing field */
-	unsigned char unk_215;             /* 0x215, retained existing field */
-	unsigned char unk_216;             /* 0x216, retained existing field */
-	unsigned char unk_217;             /* 0x217, retained existing field */
-	unsigned char value_218;           /* 0x218, 1 byte: read and written flag */
-	unsigned char unk_219[0x3];        /* 0x219..0x21b */
+	unsigned char unk_085[0x8f];           /* 0x085..0x113 */
+	float value_114;                       /* 0x114, 4 bytes: threshold factor */
+	unsigned char unk_118[0xc];            /* 0x118..0x123 */
+	float drive_focus_decay_increment;     /* 0x124 */
+	float drive_focus_decay_damping;       /* 0x128 */
+	float drive_focus_decay;               /* 0x12c */
+	unsigned char current_drive_id;        /* 0x130 */
+	unsigned char current_method_id;       /* 0x131 */
+	unsigned char saved_method_id;         /* 0x132 */
+	unsigned char unk_133[0x31];           /* 0x133..0x163 */
+	unsigned char stat_category;           /* 0x164, 1 byte: stat category */
+	unsigned char active;                  /* 0x165, 1 byte: eligibility or alive flag */
+	unsigned char class_166;               /* 0x166, 1 byte: classification byte */
+	unsigned char class_167;               /* 0x167, 1 byte: type category */
+	unsigned char class_168;               /* 0x168, 1 byte: comparison byte */
+	unsigned char grade;                   /* 0x169, 1 byte: grade or text index */
+	unsigned char unk_16a[0x2];            /* 0x16a..0x16b */
+	void* ptr_16c;                         /* 0x16c, 4 bytes: associated object pointer, also accessed as int */
+	void* ptr_170;                         /* 0x170, 4 bytes: associated object pointer, also accessed as int */
+	int value_174;                         /* 0x174, 4 bytes: day or counter; role needs review */
+	void* object_list;                     /* 0x178, 4 bytes: retained client pointer view; server type unresolved */
+	void* ptr_17c;                         /* 0x17c, 4 bytes: pointer or int view; job role unproven */
+	unsigned char task_state;              /* 0x180, 1 byte: task exclusion state */
+	unsigned char unk_181[0x3];            /* 0x181..0x183 */
+	void* ptr_184;                         /* 0x184, 4 bytes: pointer or int view; scene object in some uses */
+	unsigned char selected;                /* 0x188, 1 byte: selection flag */
+	unsigned char unk_189[0x3];            /* 0x189..0x18b */
+	int value_18c;                         /* 0x18c, 4 bytes: dialog graphic or selection identifier */
+	int value_190;                         /* 0x190, 4 bytes: formatted field */
+	int value_194;                         /* 0x194, 4 bytes: threshold field */
+	int value_198;                         /* 0x198, 4 bytes: amount deducted and displayed */
+	int value_19c;                         /* 0x19c, 4 bytes: running count */
+	int value_1a0;                         /* 0x1a0, 4 bytes: component of balance */
+	int value_1a4;                         /* 0x1a4, 4 bytes: component of balance */
+	int value_1a8;                         /* 0x1a8, 4 bytes: count or quantity */
+	int value_1ac;                         /* 0x1ac, 4 bytes: ranked or formatted value */
+	unsigned char rank_1b0;                /* 0x1b0, 1 byte: rank byte */
+	unsigned char state_1b1;               /* 0x1b1, 1 byte: busy/jail indicator */
+	unsigned char unk_1b2[0x2];            /* 0x1b2..0x1b3 */
+	unsigned int flags_1b4;                /* 0x1b4, 4 bytes: flags; also accessed as a byte */
+	int value_1b8;                         /* 0x1b8, 4 bytes: value set from linked object */
+	unsigned char unk_1bc[0x9];            /* 0x1bc..0x1c4 */
+	unsigned char level_1c5;               /* 0x1c5, 1 byte: level updated through packet helper */
+	unsigned char unk_1c6[0x2];            /* 0x1c6..0x1c7 */
+	unsigned int flags_1c8;                /* 0x1c8, 4 bytes: state flags; also accessed as a byte */
+	unsigned int flags_1cc;                /* 0x1cc, 4 bytes: eligibility flags; also accessed as a byte */
+	float value_1d0;                       /* 0x1d0, 4 bytes: float compared with thresholds */
+	unsigned char unk_1d4[0x10];           /* 0x1d4..0x1e3 */
+	float unk_1e4;                         /* 0x1e4, retained existing field */
+	unsigned char unk_1e8[0x4];            /* 0x1e8..0x1eb */
+	int value_1ec;                         /* 0x1ec, 4 bytes: integer masked in item compatibility operation */
+	int value_1f0;                         /* 0x1f0, 4 bytes: flag field */
+	unsigned char unk_1f4[0x18];           /* 0x1f4..0x20b */
+	int value_20c;                         /* 0x20c, 4 bytes: observed integer */
+	int relationship_id;                   /* 0x210, 4 bytes: relationship-matrix identifier */
+	unsigned char unk_214;                 /* 0x214, retained existing field */
+	unsigned char unk_215;                 /* 0x215, retained existing field */
+	unsigned char unk_216;                 /* 0x216, retained existing field */
+	unsigned char unk_217;                 /* 0x217, retained existing field */
+	unsigned char method_eligibility_mask; /* 0x218 */
+	unsigned char unk_219[0x3];            /* 0x219..0x21b */
 } ENTITY_RECORD_VIEW;
 
 #endif

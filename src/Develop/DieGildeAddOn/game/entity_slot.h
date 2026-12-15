@@ -224,7 +224,7 @@ typedef struct ENTITY_SLOT {
 	union { /* +0x218 */
 		char c;
 		unsigned char u8;
-	} f_218;
+	} method_eligibility_mask;
 	unsigned char pad_219[0x3]; /* +0x219 */
 } ENTITY_SLOT;
 #pragma pack(pop)

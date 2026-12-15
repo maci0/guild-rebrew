@@ -1,6 +1,8 @@
 #ifndef ENTITY_H
 #define ENTITY_H
 
+#define ENTITY_METHOD_ELIGIBILITY_OFFSET 0x218
+
 #include "../../game_common.h"
 #include "../../game_structs.h"
 

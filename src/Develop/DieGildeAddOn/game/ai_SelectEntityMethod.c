@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+
 typedef struct {
 	unsigned char name;
 	int x;
@@ -63,10 +65,10 @@ int ai_SelectEntityMethod(int entityId)
 		if (method->kind == 0) {
 			continue;
 		}
-		if (method->kind == entity[0x132]) {
+		if (method->kind == ((ENTITY_RECORD*) entity)->saved_method) {
 			continue;
 		}
-		if ((entity[0x218] & method->flags) == 0) {
+		if ((((const ENTITY_RECORD*) entity)->method_eligibility_mask & method->flags) == 0) {
 			continue;
 		}
 
@@ -110,16 +112,16 @@ int ai_SelectEntityMethod(int entityId)
 	} while (++index, (int) ((char*) ++method + 0x28) < (int) g_100af9c);
 
 	if (firstScore != g_6628a8 && firstScore >= secondScore) {
-		entity[0x131] = (unsigned char) firstKind;
+		((ENTITY_RECORD*) entity)->current_method = (unsigned char) firstKind;
 		*(Position*) (entity + 0x134) = firstBest;
-		entity[0x132] = (unsigned char) firstResult;
+		((ENTITY_RECORD*) entity)->saved_method = (unsigned char) firstResult;
 		*(Position*) (entity + 0x14c) = firstOther;
 	}
 	else {
-		entity[0x131] = (unsigned char) secondKind;
+		((ENTITY_RECORD*) entity)->current_method = (unsigned char) secondKind;
 		*(Position*) (entity + 0x134) = secondBest;
-		entity[0x132] = (unsigned char) secondResult;
+		((ENTITY_RECORD*) entity)->saved_method = (unsigned char) secondResult;
 		*(Position*) (entity + 0x14c) = secondOther;
 	}
-	return entity[0x132];
+	return ((ENTITY_RECORD*) entity)->saved_method;
 }

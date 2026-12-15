@@ -44,8 +44,8 @@ int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 	if (ai_IsMethodActive(who) != 0) {
 		return 0;
 	}
-	if (me->active_flag == 0) {
-		me->active_flag = 1;
+	if (me->method_eligibility_mask == 0) {
+		me->method_eligibility_mask = 1;
 	}
 	for (i = 0; i < 73; i++) {
 		pl = &am_Methods[i];

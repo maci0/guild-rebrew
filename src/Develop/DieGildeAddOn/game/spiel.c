@@ -5521,7 +5521,7 @@ unsigned short gm_AllocSpieler(
 #endif
 	slot[0x216] = 0;
 	slot[0x217] = 0;
-	slot[0x218] = 1;
+	slot[ENTITY_METHOD_ELIGIBILITY_OFFSET] = 1;
 	sprintf(work, "----->SpID= %i playermode= %i", gm_NextObjectId, type);
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x2637, work, 8);
 	*(int*) (slot + 4) = gm_NextObjectId;
