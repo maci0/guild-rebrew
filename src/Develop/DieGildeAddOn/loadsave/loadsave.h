@@ -46,7 +46,7 @@ int ls_LoadNetworkSaveHeader(void);
 int ls_LoadRenderSlots(void* file, int version);
 int ls_LoadRoutePoints(int n);
 void ls_LoadSavePreview(char* name);
-int ls_LoadSlot779d00(void* fh);
+int ls_LoadCameraBookmarks(void* fh);
 int ls_LoadTabAndWeatherState(void* x);
 int ls_LoadWeatherState(void* fh);
 extern int ls_LoadedDifficultyLevel;

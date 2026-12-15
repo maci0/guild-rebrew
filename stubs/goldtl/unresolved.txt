@@ -14667,8 +14667,8 @@ d2_RunOfficeListDialog.c.obj : error LNK2001: unresolved external symbol _str_Z_
 d2_RunAmtCandidatesDialog.c.obj : error LNK2001: unresolved external symbol _str_Z_s
 d2_ShowContactTooltip.c.obj : error LNK2001: unresolved external symbol _str_ToolTip_ToolTip_Contact
 d2_ShowContactTooltip.c.obj : error LNK2001: unresolved external symbol _str_HILFE_s_0
-ls_SaveSlot779d00.c.obj : error LNK2001: unresolved external symbol _main_CameraBookmarks
-ls_LoadSlot779d00.c.obj : error LNK2001: unresolved external symbol _main_CameraBookmarks
+ls_SaveCameraBookmarks.c.obj : error LNK2001: unresolved external symbol _main_CameraBookmarks
+ls_LoadCameraBookmarks.c.obj : error LNK2001: unresolved external symbol _main_CameraBookmarks
 main_ProcessGameHotkeys.c.obj : error LNK2001: unresolved external symbol _main_CameraBookmarks
 d2_SetBookmarkSlotEntity.c.obj : error LNK2001: unresolved external symbol _main_CameraBookmarks
 d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _main_CameraBookmarks

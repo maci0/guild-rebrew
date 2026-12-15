@@ -23,7 +23,7 @@ int ls_SaveAvatarStatesThunk(void* stream);
 int he_SaveEvents(void* stream);
 int amt_fio_SaveAemter(void* stream);
 int ls_SaveMissionJobs(void* stream);
-int ls_SaveSlot779d00(void* stream);
+int ls_SaveCameraBookmarks(void* stream);
 int ls_SaveList774a78(void* stream);
 
 /* Each failing step is written as if/else nesting, not a flat run of `if (x == 0) {cleanup; return 0;}`:
@@ -166,7 +166,7 @@ int ls_SaveGame(char* name, char* slot, int flags)
 																			return 0;
 																		}
 																		else {
-																			if (ls_SaveSlot779d00(stream) == 0) {
+																			if (ls_SaveCameraBookmarks(stream) == 0) {
 																				CloseVfsStream(stream);
 																				ls_RebindSavedSceneRefs();
 																				return 0;

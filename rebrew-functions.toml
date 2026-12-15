@@ -130731,12 +130731,12 @@ measured_at = "2026-12-12T00:56:32+00:00"
 ["GOLD.0x00589d70"]
 size = 142
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/vfs/ls_SaveSlot779d00.c"
-symbol = "_ls_SaveSlot779d00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:26:11+00:00"
+file = "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c"
+symbol = "_ls_SaveCameraBookmarks"
 kind = "FUNCTION"
-name = "ls_SaveSlot779d00"
+name = "ls_SaveCameraBookmarks"
 similarity = 98.412698
 
 ["GOLD.0x00589d70".verification]
@@ -130764,12 +130764,12 @@ measured_at = "2026-12-12T00:56:32+00:00"
 ["GOLD.0x00589e00"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSlot779d00.c"
-symbol = "_ls_LoadSlot779d00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:26:16+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
+symbol = "_ls_LoadCameraBookmarks"
 kind = "FUNCTION"
-name = "ls_LoadSlot779d00"
+name = "ls_LoadCameraBookmarks"
 similarity = 98.387096
 
 ["GOLD.0x00589e00".verification]
@@ -282145,12 +282145,12 @@ measured_at = "2026-12-12T00:55:29+00:00"
 ["GOLDTL.0x005922e0"]
 size = 142
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/vfs/ls_SaveSlot779d00.c"
-symbol = "_ls_SaveSlot779d00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:26:11+00:00"
+file = "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c"
+symbol = "_ls_SaveCameraBookmarks"
 kind = "FUNCTION"
-name = "ls_SaveSlot779d00"
+name = "ls_SaveCameraBookmarks"
 similarity = 98.412698
 
 ["GOLDTL.0x005922e0".verification]
@@ -282178,12 +282178,12 @@ measured_at = "2026-12-12T00:55:29+00:00"
 ["GOLDTL.0x00592370"]
 size = 136
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSlot779d00.c"
-symbol = "_ls_LoadSlot779d00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:26:16+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
+symbol = "_ls_LoadCameraBookmarks"
 kind = "FUNCTION"
-name = "ls_LoadSlot779d00"
+name = "ls_LoadCameraBookmarks"
 similarity = 98.387096
 
 ["GOLDTL.0x00592370".verification]
@@ -1030782,15 +1030782,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:41+00:00"
 ["GOLDDE.0x00578020"]
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSlot779d00.c"
-name = "ls_LoadSlot779d00"
+file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c"
+name = "ls_LoadCameraBookmarks"
 kind = "FUNCTION"
-symbol = "_ls_LoadSlot779d00"
+symbol = "_ls_LoadCameraBookmarks"
 size = 136
 status = "RELOC"
 similarity = 98.387096
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:26:16+00:00"
 
 ["GOLDDE.0x00578020".verification]
 source_hash = "e11c07aded64d047f7353db5ad7c6b662ba9d06077320d8588b30a6aae90af60"
@@ -1087779,15 +1087779,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDE.0x00577f90"]
-file = "src/Develop/Units/vfs/ls_SaveSlot779d00.c"
-name = "ls_SaveSlot779d00"
+file = "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c"
+name = "ls_SaveCameraBookmarks"
 kind = "FUNCTION"
-symbol = "_ls_SaveSlot779d00"
+symbol = "_ls_SaveCameraBookmarks"
 size = 142
 status = "RELOC"
 similarity = 98.412698
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
+updated_by = "rename"
+updated_at = "2026-12-15T16:26:11+00:00"
 
 ["GOLDDE.0x00577f90".verification]
 source_hash = "8de0cbf1db6f4ebc81f6c9e08551789ed9389b2ca86b0d4943b03f60e18454e2"

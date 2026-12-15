@@ -63,7 +63,7 @@ void d3_RebuildSceneQuadtree(void);
 int ls_LoadCharacter(void* stream);
 int gm_LookupEntityRecordById(int search_id);
 int ls_LoadMissionJobs(void* stream);
-int ls_LoadSlot779d00(void* fh);
+int ls_LoadCameraBookmarks(void* fh);
 int ls_LoadList774a78(void* fh);
 int ls_LoadAlchemyDrawSlots(void* file);
 int ls_LoadHighOfficeTargets(void* stream, int version);
@@ -224,7 +224,7 @@ int ls_LoadSavegame(char* savegamePath)
 		g_f31140 = 0;
 		return 0;
 	}
-	if (g_623658 >= 0x10029 && ls_LoadSlot779d00(stream) == 0) {
+	if (g_623658 >= 0x10029 && ls_LoadCameraBookmarks(stream) == 0) {
 		CloseVfsStream(stream);
 		m_FreeTracked((int) g_f31140);
 		g_f31140 = 0;
