@@ -749,7 +749,7 @@ void d2_UpdateTutorialProgress(void);
 void d2_UpdateViewportCenter(int flags);
 void d2_UpdateVoteTallyIcons(int a1, int reset, int row);
 void d2_UpdateWindowScroll(int win);
-void d2_UpdateWorkerOverlaySlots(int panelState, int ownerName);
+void d2_UpdateWorkerOverlaySlots(int book_window, int current_building);
 extern char d2_WindowActiveView[];
 extern int d2_WorkerOverlayCartCount;
 void d2_WritePixelRgb(char* pixel, char r, char g, char b);

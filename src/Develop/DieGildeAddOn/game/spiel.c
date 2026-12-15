@@ -2455,48 +2455,48 @@ char* gm_AllocObjekt(int parent_id, int type, int param3)
 
 /* 0x1003544c */
 
-/* Adds b units of object a to the list reachable from the resolved parent
- * entity, or accumulates the amount into an existing entry.  Returns the
+/* Adds the quantity of the given object type to the resolved parent list
+ * or accumulates it into an existing entry. Returns the
  * entry pointer (or the result of gm_AllocObjekt when a new entry was
  * created). */
 
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x100154f0 */
-int gm_AddObjekt(int a, int b, int c)
+int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 {
-	char* list_head;
-	void* dyn;
-	void* exi;
-	void* sta;
+	char* object_list_head;
+	void* dynamic_record;
+	void* existing_or_matching_object;
+	void* static_slot;
 
-	if (b == 0) {
+	if (object_type == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xdf4, "gm_AddObjekt(): obj == ob_NULL", 1);
 		return 0;
 	}
-	if (!gm_ResolveEntityById(&dyn, &exi, &sta, a)) {
+	if (!gm_ResolveEntityById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
 		char buf[0x200];
-		sprintf(buf, "gm_AddObjekt(): Parent not found. ObjProt:%i Menge:%i", b, c);
+		sprintf(buf, "gm_AddObjekt(): Parent not found. ObjProt:%i Menge:%i", object_type, amount);
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xdfd, buf, 8);
 		return 0;
 	}
-	if (dyn != 0) {
-		list_head = (char*) dyn + 0x5d;
+	if (dynamic_record != 0) {
+		object_list_head = (char*) dynamic_record + 0x5d;
 	}
-	else if (exi != 0) {
-		list_head = (char*) exi + 0x14;
+	else if (existing_or_matching_object != 0) {
+		object_list_head = (char*) existing_or_matching_object + 0x14;
 	}
-	else if (sta != 0) {
-		list_head = (char*) sta + 0x178;
+	else if (static_slot != 0) {
+		object_list_head = (char*) static_slot + 0x178;
 	}
 	else {
 		return 0;
 	}
-	exi = (void*) gm_ff_Objekt(*(int*) list_head, 1, 0, b);
-	if (exi == 0) {
-		return (int) gm_AllocObjekt(a, b, c);
+	existing_or_matching_object = (void*) gm_ff_Objekt(*(int*) object_list_head, 1, 0, object_type);
+	if (existing_or_matching_object == 0) {
+		return (int) gm_AllocObjekt(parent_entity_id, object_type, amount);
 	}
-	*(int*) ((char*) exi + 0xe) += c;
-	return (int) exi;
+	*(int*) ((char*) existing_or_matching_object + 0xe) += amount;
+	return (int) existing_or_matching_object;
 }
 #endif
 #if !defined(REBREW_SERVER)
@@ -2510,81 +2510,86 @@ void* gm_QueryEntities(int list, int a, int b, int c);
 /* ADDRESS: GOLDTL 0x005037c0 */
 /* ADDRESS: GOLD 0x00500970 */
 /* ADDRESS: GOLDDE 0x004eeb40 */
-int gm_AddObjekt(int a, int b, int c)
+int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 {
-	char* list_head;
-	void* r;
-	void* dyn;
-	void* exi;
-	void* sta;
+	char* object_list_head;
+	void* object_entry;
+	void* dynamic_record;
+	void* existing_object;
+	void* static_slot;
 	char buf[0x200];
 
-	if (b == 0) {
+	if (object_type == 0) {
 		return 0;
 	}
-	if (!gm_ResolveEntityById((void**) (&dyn), (void**) (&exi), (void**) (&sta), a)) {
-		sprintf(buf, str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng, b, c);
+	if (!gm_ResolveEntityById(
+			(void**) (&dynamic_record),
+			(void**) (&existing_object),
+			(void**) (&static_slot),
+			parent_entity_id
+		)) {
+		sprintf(buf, str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng, object_type, amount);
 		return 0;
 	}
-	if (dyn != 0) {
-		list_head = (char*) dyn + 0x5d;
+	if (dynamic_record != 0) {
+		object_list_head = (char*) dynamic_record + 0x5d;
 	}
-	else if (exi != 0) {
-		list_head = (char*) exi + 0x14;
+	else if (existing_object != 0) {
+		object_list_head = (char*) existing_object + 0x14;
 	}
-	else if (sta != 0) {
-		list_head = (char*) sta + 0x178;
+	else if (static_slot != 0) {
+		object_list_head = (char*) static_slot + 0x178;
 	}
 	else {
 		return 0;
 	}
-	r = gm_QueryEntities(*(int*) list_head, 1, 0, b);
-	if (r == 0) {
-		return (int) gm_AllocObjekt(a, b, c);
+	object_entry = gm_QueryEntities(*(int*) object_list_head, 1, 0, object_type);
+	if (object_entry == 0) {
+		return (int) gm_AllocObjekt(parent_entity_id, object_type, amount);
 	}
-	*(int*) ((char*) r + 0xe) += c;
-	return (int) r;
+	*(int*) ((char*) object_entry + 0xe) += amount;
+	return (int) object_entry;
 }
 #endif
 
-/* Removes c units of object b from the list reachable from the resolved
+/* Removes the quantity of the given object type from the resolved
  * parent entity.  When the entry's count drops to zero the entry is
  * removed from the list.  Returns 1 on success, 0 on failure. */
 
 /* ADDRESS: SERVERDE 0x100155c0 */
-int gm_SubObjekt(int a, int b, int c)
+int gm_SubObjekt(int parent_entity_id, int object_type, int amount)
 {
-	char* list_head;
-	void* dyn;
-	void* exi;
-	void* sta;
+	char* object_list_head;
+	void* dynamic_record;
+	void* existing_or_matching_object;
+	void* static_slot;
 
-	if (!gm_ResolveEntityById(&dyn, &exi, &sta, a)) {
+	if (!gm_ResolveEntityById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xe2d, "gm_SubObjekt(): Parent not found", 1);
 		return 0;
 	}
-	if (dyn != 0) {
-		list_head = (char*) dyn + 0x5d;
+	if (dynamic_record != 0) {
+		object_list_head = (char*) dynamic_record + 0x5d;
 	}
-	else if (exi != 0) {
-		list_head = (char*) exi + 0x14;
+	else if (existing_or_matching_object != 0) {
+		object_list_head = (char*) existing_or_matching_object + 0x14;
 	}
-	else if (sta != 0) {
-		list_head = (char*) sta + 0x178;
+	else if (static_slot != 0) {
+		object_list_head = (char*) static_slot + 0x178;
 	}
 	else {
 		return 0;
 	}
-	exi = (void*) gm_ff_Objekt(*(int*) list_head, 1, 0, b);
-	if (exi == 0) {
+	existing_or_matching_object = (void*) gm_ff_Objekt(*(int*) object_list_head, 1, 0, object_type);
+	if (existing_or_matching_object == 0) {
 		return 0;
 	}
-	if (*(int*) ((char*) exi + 0xe) < c) {
+	if (*(int*) ((char*) existing_or_matching_object + 0xe) < amount) {
 		return 0;
 	}
-	*(int*) ((char*) exi + 0xe) -= c;
-	if (*(int*) ((char*) exi + 0xe) <= 0) {
-		gm_RemoveObjectByType((int) list_head, b);
+	*(int*) ((char*) existing_or_matching_object + 0xe) -= amount;
+	if (*(int*) ((char*) existing_or_matching_object + 0xe) <= 0) {
+		gm_RemoveObjectByType((int) object_list_head, object_type);
 	}
 	return 1;
 }
@@ -2592,23 +2597,23 @@ int gm_SubObjekt(int a, int b, int c)
 /* Like gm_SubObjekt but keeps the list entry alive: a missing entry is
  * allocated with a negative count instead of failing.  Returns 1.
  *
- * The query result reuses `exi` (the resolve out-param) rather than a
+ * The query result reuses `existing_or_matching_object` rather than a
  * separate `int r`: the extra local claimed its own frame slot and shifted
- * the whole stack layout.  Reusing `exi` gives the target's slot
+ * the whole stack layout.  Reusing the resolve output gives the target's slot
  * assignment (exi = [esp+0x18]) and its lazy `push esi` before the query
  * call.  The tail is one merged `if (count == 0) remove;` + `return 1`,
  * not an early `return 1` on the non-zero path. */
 
 /* ADDRESS: GOLDDE 0x004eecb0 */
 /* ADDRESS: SERVERDE 0x10015660 */
-int gm_SubObjectNoKill(int a, int b, int c)
+int gm_SubObjectNoKill(int parent_entity_id, int object_type, int amount)
 {
-	char* list_head;
-	void* exi;
-	void* dyn;
-	void* sta;
+	char* object_list_head;
+	void* existing_or_matching_object;
+	void* dynamic_record;
+	void* static_slot;
 
-	if (!gm_ResolveEntityById(&dyn, &exi, &sta, a)) {
+	if (!gm_ResolveEntityById(&dynamic_record, &existing_or_matching_object, &static_slot, parent_entity_id)) {
 #if defined(REBREW_SERVER)
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOn\\game\\spiel.c",
@@ -2619,26 +2624,26 @@ int gm_SubObjectNoKill(int a, int b, int c)
 #endif
 		return 0;
 	}
-	if (dyn != 0) {
-		list_head = (char*) dyn + 0x5d;
+	if (dynamic_record != 0) {
+		object_list_head = (char*) dynamic_record + 0x5d;
 	}
-	else if (exi != 0) {
-		list_head = (char*) exi + 0x14;
+	else if (existing_or_matching_object != 0) {
+		object_list_head = (char*) existing_or_matching_object + 0x14;
 	}
-	else if (sta != 0) {
-		list_head = (char*) sta + 0x178;
+	else if (static_slot != 0) {
+		object_list_head = (char*) static_slot + 0x178;
 	}
 	else {
 		return 0;
 	}
-	exi = (void*) gm_ff_Objekt(*(int*) list_head, 1, 0, b);
-	if (exi == 0) {
-		exi = (void*) gm_AllocObjekt(a, b, 1);
-		*(int*) ((char*) exi + 0xe) = 0;
+	existing_or_matching_object = (void*) gm_ff_Objekt(*(int*) object_list_head, 1, 0, object_type);
+	if (existing_or_matching_object == 0) {
+		existing_or_matching_object = (void*) gm_AllocObjekt(parent_entity_id, object_type, 1);
+		*(int*) ((char*) existing_or_matching_object + 0xe) = 0;
 	}
-	*(int*) ((char*) exi + 0xe) -= c;
-	if (*(int*) ((char*) exi + 0xe) == 0) {
-		gm_RemoveObjectByType((int) list_head, b);
+	*(int*) ((char*) existing_or_matching_object + 0xe) -= amount;
+	if (*(int*) ((char*) existing_or_matching_object + 0xe) == 0) {
+		gm_RemoveObjectByType((int) object_list_head, object_type);
 	}
 	return 1;
 }

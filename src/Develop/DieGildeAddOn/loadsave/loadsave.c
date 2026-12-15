@@ -367,7 +367,7 @@ int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 extern int gm_RandomMod(int n);
 extern int amt_FindEntity26(int entity_id);
 extern int amt_FindEntity27(int entity_id);
-extern int gm_AddObjekt(int a, int b, int c);
+extern int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 extern unsigned char g_current_season;
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
 

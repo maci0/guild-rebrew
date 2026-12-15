@@ -1097,8 +1097,8 @@ int AssignProductionSlot(void* req)
 
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
 extern void* FindSlotEntryFiltered(void* a, void* b, void* c, void* d, int e);
-extern int gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
-extern int gm_AddObjekt(int a, int b, int c);
+extern int gm_SubObjectNoKill(int parent_entity_id, int object_type, int amount); /* 0x10016ea0 */
+extern int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 
 /* ADDRESS: SERVERDE 0x1000ff90 */
 int gv_HireProductionWorker(void* req)
@@ -1606,8 +1606,8 @@ int gv_ValidateEntityAction(void* cmd)
 #undef gv_ValidateDispatch
 
 #if !defined(REBREW_SERVER)
-int gm_SubObjectNoKill(int a, int b, int c);
-int gm_AddObjekt(int a, int b, int c);
+int gm_SubObjectNoKill(int parent_entity_id, int object_type, int amount);
+int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 #endif
 
 /* Moves a graveyard worker's slot entry into the field it currently works in:

@@ -3,7 +3,6 @@
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-
 /* SIZE 0x1d0 */
 typedef struct {
 	unsigned short id;
@@ -39,14 +38,17 @@ typedef struct {
 	int flags;
 } RULER_ENTITY;
 
+/* game_data.h also includes game_matrices.h. Keep the original declaration order. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/client_types.h"
+/* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 
 unsigned short gm_RandomMod(int);
-void gm_AddObjekt(int a, int b, int c);
+void gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 char* gm_LookupHistoricalEntry(int, int*);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -64,7 +66,8 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	if (mode == 0x15) {
 		g->flags |= 0x1000;
 		amt_SetType26OfficeHolder(g->handle);
-	} else {
+	}
+	else {
 		g->flags |= 0x2000;
 		amt_SetOfficeType0x27Handle(g->handle);
 	}
@@ -96,7 +99,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 	gm_AddObjekt(g->handle, *(unsigned short*) (gm_TownRegionTable + gm_ActiveTownIndex * 0x2f4), 16000000);
 	k = 0xffff;
 	for (i = 0; i < 768 && k == 0xffff; i++) {
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6) {
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[i].entity_state == 6) {
 			k = i;
 		}
 	}
@@ -105,23 +108,39 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 
 		if (mode == 0x15) {
 			p = gm_LookupHistoricalEntry(gm_NextHistoricalRulerId, &tmp);
-		} else {
+		}
+		else {
 			p = gm_LookupHistoricalEntry(gm_NextHistoricalOfficeId, &tmp);
 		}
 	}
 	strcpy(g->name, p + 0xc);
 	strcpy(g->title, p + 0x1c);
 	if (mode == 0x15) {
-		if ((*(int*)&gm_GameTime) > 0 && k != 0xffff) {
+		if ((*(int*) &gm_GameTime) > 0 && k != 0xffff) {
 			io_FormatTextBuffer(buf, 0x42b3, g->id);
-			he_PostEntityMessage(((ENTITY_RECORD*)gm_EntitySlotTable)[k].entity_id, -1, buf, 0, 0x602, "_NACHRICHTEN_NEU_01");
+			he_PostEntityMessage(
+				((ENTITY_RECORD*) gm_EntitySlotTable)[k].entity_id,
+				-1,
+				buf,
+				0,
+				0x602,
+				"_NACHRICHTEN_NEU_01"
+			);
 		}
 		g->f18c = gm_PickRandomType26HeadPortrait();
 		gm_AdvanceRulerHistoricalEntry();
-	} else {
-		if ((*(int*)&gm_GameTime) > 0 && k != 0xffff) {
+	}
+	else {
+		if ((*(int*) &gm_GameTime) > 0 && k != 0xffff) {
 			io_FormatTextBuffer(buf, 0x42b5, g->id);
-			he_PostEntityMessage(((ENTITY_RECORD*)gm_EntitySlotTable)[k].entity_id, -1, buf, 0, 0x602, "_NACHRICHTEN_NEU_03");
+			he_PostEntityMessage(
+				((ENTITY_RECORD*) gm_EntitySlotTable)[k].entity_id,
+				-1,
+				buf,
+				0,
+				0x602,
+				"_NACHRICHTEN_NEU_03"
+			);
 		}
 		g->f18c = gm_PickRandomHeadPortrait();
 		gm_AdvanceHistoricalEntry();
