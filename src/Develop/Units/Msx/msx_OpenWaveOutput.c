@@ -24,8 +24,8 @@ int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 {
 	char* rec;
 	volatile int index;
-	char* sh;
-	char* st;
+	char* sample_handles;
+	char* stream_handles;
 	int** wd;
 	int** shp;
 	int** stp;
@@ -62,12 +62,12 @@ int msx_OpenWaveOutput(int* out, int channels, int bits, int rate)
 	}
 	shp = &msx_SampleHandles[index];
 	*shp = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
-	sh = (char*) *shp;
+	sample_handles = (char*) *shp;
 	stp = &msx_StreamHandles[index];
 	*stp = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
-	st = (char*) *stp;
-	memset(sh, 0, msx_SampleHandleLimit * 4);
-	memset(st, 0, msx_SampleHandleLimit * 4);
+	stream_handles = (char*) *stp;
+	memset(sample_handles, 0, msx_SampleHandleLimit * 4);
+	memset(stream_handles, 0, msx_SampleHandleLimit * 4);
 	*(int*) ((char*) *wd + 0x18) = msx_SampleHandleLimit;
 	*(int*) ((char*) *wd + 0x14) = 0;
 	*out = (int) *wd;
