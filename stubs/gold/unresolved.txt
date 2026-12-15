@@ -2631,9 +2631,9 @@ command.c.obj : error LNK2001: unresolved external symbol _cm_LastObjectId
 command.c.obj : error LNK2001: unresolved external symbol _cm_LastObjectId
 command.c.obj : error LNK2001: unresolved external symbol _cm_ExAssignOffice
 command.c.obj : error LNK2001: unresolved external symbol _cm_ExAllocSpieler
-command.c.obj : error LNK2001: unresolved external symbol _g_connections
-lobbycommands.c.obj : error LNK2001: unresolved external symbol _g_connections
-server.c.obj : error LNK2001: unresolved external symbol _g_connections
+command.c.obj : error LNK2001: unresolved external symbol _srv_ConnectionSlots
+lobbycommands.c.obj : error LNK2001: unresolved external symbol _srv_ConnectionSlots
+server.c.obj : error LNK2001: unresolved external symbol _srv_ConnectionSlots
 loadsave.c.obj : error LNK2001: unresolved external symbol _gm_NextObjectId
 command.c.obj : error LNK2001: unresolved external symbol _gm_NextObjectId
 alchemistry_logic.c.obj : error LNK2001: unresolved external symbol _gm_NextObjectId

@@ -10932,9 +10932,9 @@ cm_RequestIncreaseGameSpeed.c.obj : error LNK2001: unresolved external symbol _c
 cm_SendDecreaseGameSpeed.c.obj : error LNK2001: unresolved external symbol _cm_GameSpeedSetting
 gm_GetGameSpeedSetting.c.obj : error LNK2001: unresolved external symbol _cm_GameSpeedSetting
 cm_PollCommandQueue.c.obj : error LNK2001: unresolved external symbol _cm_PolledCommandCount
-command.c.obj : error LNK2001: unresolved external symbol _g_connections
-server.c.obj : error LNK2001: unresolved external symbol _g_connections
-lobbycommands.c.obj : error LNK2001: unresolved external symbol _g_connections
+command.c.obj : error LNK2001: unresolved external symbol _srv_ConnectionSlots
+server.c.obj : error LNK2001: unresolved external symbol _srv_ConnectionSlots
+lobbycommands.c.obj : error LNK2001: unresolved external symbol _srv_ConnectionSlots
 loadsave.c.obj : error LNK2001: unresolved external symbol _gm_CurrentYear
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_CurrentYear
 command.c.obj : error LNK2001: unresolved external symbol _gm_CurrentYear

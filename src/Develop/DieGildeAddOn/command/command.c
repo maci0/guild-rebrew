@@ -1993,7 +1993,7 @@ int gm_GetFieldByType(char* p, int type)
 		i += byte_value;
 		i <<= 4;
 		i += byte_value;
-		return ((int*) (g_connections + 0x264200))[i * 9];
+		return ((int*) (srv_ConnectionSlots + 0x264200))[i * 9];
 	}
 	if (type == -3) {
 		byte_value = (unsigned char) p[3];
@@ -2003,7 +2003,7 @@ int gm_GetFieldByType(char* p, int type)
 		i += byte_value;
 		i <<= 4;
 		i += byte_value;
-		return ((int*) (g_connections + 0x264204))[i * 9];
+		return ((int*) (srv_ConnectionSlots + 0x264204))[i * 9];
 	}
 	if (type == -4) {
 		byte_value = (unsigned char) p[3];
@@ -2013,7 +2013,7 @@ int gm_GetFieldByType(char* p, int type)
 		i += byte_value;
 		i <<= 4;
 		i += byte_value;
-		return ((int*) (g_connections + 0x264208))[i * 9];
+		return ((int*) (srv_ConnectionSlots + 0x264208))[i * 9];
 	}
 	return type;
 }
@@ -3196,7 +3196,7 @@ int cm_ExAllocRaum(int cmd, char* result)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2817, "gm_AllocGebaeude() failed", 1);
 		return 1;
 	}
-	((player_slot*) g_connections)[(uint) * (uchar*) (cmd + 3)].data = *(int*) (building + 1);
+	((player_slot*) srv_ConnectionSlots)[(uint) * (uchar*) (cmd + 3)].data = *(int*) (building + 1);
 	*(ushort*) (building + 0x5a) = *(ushort*) (cmd + 0x1a);
 	if (*(int*) (cmd + 0x1c) != 0) {
 		*(copy_12_dwords*) (building + 0x65) = *(copy_12_dwords*) (cmd + 0x20);
@@ -3263,7 +3263,7 @@ int cm_ExAllocSpieler(int cmd, char* result)
 		);
 		return 1;
 	}
-	*(int*) (g_connections + (uint) * (uchar*) (cmd + 3) * 0x264264 + 0x264200) =
+	*(int*) (srv_ConnectionSlots + (uint) * (uchar*) (cmd + 3) * 0x264264 + 0x264200) =
 		*(int*) (g_slot_table + entity_index * 0x21c + 4);
 	if (result != (char*) 0) {
 		entity_ptr = g_slot_table + entity_index * 0x21c;
@@ -3315,7 +3315,7 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2917, "ClientSpieler erzeugt", 1);
 	off = entity * 0x21c;
 	hash_index = 0x99099 * (unsigned char) *(char*) (cmd + 3);
-	*(int*) ((int) g_connections + 0x264200 + hash_index * 4) = *(int*) (g_slot_table + off + 4);
+	*(int*) ((int) srv_ConnectionSlots + 0x264200 + hash_index * 4) = *(int*) (g_slot_table + off + 4);
 	strncpy(g_slot_table + off + 0x30, (char*) cmd + 0x25, 0x10);
 	entry = gm_GetEntityTableEntry(g_slot_table + off);
 	if (entry != 0) {
@@ -3940,7 +3940,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 				}
 			}
 		}
-		*(int*) (((PlayerSlot*) g_connections)[(unsigned char) cmd[3]].data + 0x264200) =
+		*(int*) (((PlayerSlot*) srv_ConnectionSlots)[(unsigned char) cmd[3]].data + 0x264200) =
 			*(int*) (dest_game_object + 1);
 		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			gm_SubObjekt(
@@ -4709,7 +4709,7 @@ int cm_ExAllocObjekt(int cmd, char* result)
 		return 1;
 	}
 	slot_idx = (unsigned int) *(unsigned char*) (cmd + 3);
-	*(int*) (g_connections + slot_idx * 0x264264 + 0x264208) = *(int*) (game_obj + 2);
+	*(int*) (srv_ConnectionSlots + slot_idx * 0x264264 + 0x264208) = *(int*) (game_obj + 2);
 	entity = game_obj + 0x1c;
 	memcpy(entity, (char*) cmd + 0x16, 0x1f);
 	if (result != (char*) 0) {
@@ -5580,12 +5580,12 @@ int cm_ExSysMessage(int cmd, char* result)
 	int speed_index;
 
 	if (*(char*) (cmd + 0x10) == '\x01') {
-		((player_slot*) g_connections)[*(unsigned char*) (cmd + 3)].flags =
-			((player_slot*) g_connections)[*(unsigned char*) (cmd + 3)].flags | 0x20;
+		((player_slot*) srv_ConnectionSlots)[*(unsigned char*) (cmd + 3)].flags =
+			((player_slot*) srv_ConnectionSlots)[*(unsigned char*) (cmd + 3)].flags | 0x20;
 	}
 	if (*(char*) (cmd + 0x10) == '\x0e') {
-		((player_slot*) g_connections)[*(unsigned char*) (cmd + 3)].flags =
-			((player_slot*) g_connections)[*(unsigned char*) (cmd + 3)].flags | 0x40;
+		((player_slot*) srv_ConnectionSlots)[*(unsigned char*) (cmd + 3)].flags =
+			((player_slot*) srv_ConnectionSlots)[*(unsigned char*) (cmd + 3)].flags | 0x40;
 	}
 	if (*(char*) (cmd + 0x10) == '\x12') {
 		speed_index = *(int*) (cmd + 0x11);
@@ -6262,14 +6262,14 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 #if defined(REBREW_SERVERDE)
 	dst = obj + 0x1c;
 	f = 0x99099 * (unsigned char) *(char*) (cmd + 3);
-	*(int*) ((int) g_connections + 0x264208 + f * 4) = *(int*) (obj + 2);
+	*(int*) ((int) srv_ConnectionSlots + 0x264208 + f * 4) = *(int*) (obj + 2);
 	obj[0x12] = 0x40;
 	memcpy(dst, (const void*) (cmd + 0x18), 7);
 #else
 	f = 0x99099 * (unsigned char) *(char*) (cmd + 3);
 	cmd += 0x18;
 	dst = obj + 0x1c;
-	*(int*) ((int) g_connections + 0x264208 + f * 4) = *(int*) (obj + 2);
+	*(int*) ((int) srv_ConnectionSlots + 0x264208 + f * 4) = *(int*) (obj + 2);
 	obj[0x12] = 0x40;
 	memcpy(dst, (const void*) cmd, 7);
 #endif
@@ -6837,7 +6837,7 @@ int cm_ExAllocCharacter(int cmd, char* result)
 	if (*(unsigned char*) (cmd + 0x21) != 0) {
 		gm_AllocObjekt(*(unsigned int*) ((char*) &g_entity_id_field + idx), *(unsigned char*) (cmd + 0x21), 1);
 	}
-	*((unsigned int*) ((int) g_connections + 0x264200 + (unsigned char) *(char*) (cmd + 3) * 0x264264)) =
+	*((unsigned int*) ((int) srv_ConnectionSlots + 0x264200 + (unsigned char) *(char*) (cmd + 3) * 0x264264)) =
 		*(unsigned int*) ((char*) &g_entity_id_field + idx);
 	if (result) {
 		result[0] = 1;
@@ -6937,7 +6937,7 @@ int cm_ExCreateGeb(int cmd, char* result)
 		return 1;
 	}
 
-	((player_slot*) g_connections)[(unsigned int) *(unsigned char*) (cmd + 3)].data = *(int*) (building + 1);
+	((player_slot*) srv_ConnectionSlots)[(unsigned int) *(unsigned char*) (cmd + 3)].data = *(int*) (building + 1);
 	if (result != (char*) 0) {
 		*result = '\x01';
 		result[1] = '\x02';
@@ -7600,7 +7600,7 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 			return 1;
 		}
 		slot_idx = (unsigned int) *(unsigned char*) (cmd + 3);
-		*(int*) (g_connections + slot_idx * 0x264264 + 0x264208) = *(int*) (obj + 2);
+		*(int*) (srv_ConnectionSlots + slot_idx * 0x264264 + 0x264208) = *(int*) (obj + 2);
 	}
 	else {
 		obj = (char*) query_result;

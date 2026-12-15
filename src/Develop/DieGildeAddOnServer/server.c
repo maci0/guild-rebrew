@@ -62,8 +62,8 @@ extern char srv_ConfigPathBuffer[0x104]; /* 0x101de9a0 */
  * 0x114ffe20.
  *
  * Byte-exact at the link (750/750 masked). Load-bearing shapes:
- *   - The slot walk starts at the named `g_connections` and compares against
- *     `(int) (g_connections + 8 * 0x264264)`. With a literal-address start
+ *   - The slot walk starts at the named `srv_ConnectionSlots` and compares against
+ *     `(int) (srv_ConnectionSlots + 8 * 0x264264)`. With a literal-address start
  *     the scheduler (c2 0x10727977) orders the pktbuf byte store after the
  *     unexpected-request `*conn` store, which then ties `push ebp` on
  *     priority and issues first on sequence. The `(int)` casts keep the
@@ -114,7 +114,7 @@ int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
  *   packets (cmd 0x1E/0x20), process the command queue.
  *
  * Byte-exact against the reference in the linked build.  The match depends on:
- *   - globals addressed through symbols (g_connections, g_download_*,
+ *   - globals addressed through symbols (srv_ConnectionSlots, g_download_*,
  *     srv_AllPlayersSynced, ...), not raw integer addresses.  Through raw
  *     addresses msvc6 CSEs and allocates differently
  *     (archived docs/msvc6-c-shapes.md section 187): the transfer packet's
@@ -308,19 +308,20 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 			break;
 		}
 		connected_players = 0;
-		player_slot = (unsigned int*) g_connections;
+		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if (*player_slot != 0) {
 				connected_players = connected_players + 1;
 			}
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-		} while ((int) player_slot < (int) (g_connections + 0x1321320));
+		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 		srv_AcceptConnections();
 
 		if (connected_players == *(unsigned int*) &srv_MaxPlayers) {
 			phase_complete = 1;
-			for (player_slot = (unsigned int*) g_connections; (int) player_slot < (int) (g_connections + 0x1321320);
+			for (player_slot = (unsigned int*) srv_ConnectionSlots;
+				 (int) player_slot < (int) (srv_ConnectionSlots + 0x1321320);
 				 player_slot = (unsigned int*) ((char*) player_slot + 0x264264)) {
 				if ((*player_slot != 0) && ((*player_slot & 0x800) == 0)) {
 					phase_complete = 0;
@@ -363,7 +364,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 			goto cleanup_and_exit;
 		}
 
-		player_slot = (unsigned int*) g_connections;
+		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if ((*player_slot & 0x1000) != 0) {
 				if ((*player_slot & 0x400) != 0) {
@@ -378,22 +379,22 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 				cm_ClosePlayerConnection(player_slot);
 			}
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-		} while ((int) player_slot < (int) (g_connections + 0x1321320));
+		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 		Sleep(SRV_LOOP_SLEEP_MS);
 	}
 
-	player_slot = (unsigned int*) g_connections;
+	player_slot = (unsigned int*) srv_ConnectionSlots;
 	do {
 		if ((*player_slot & 1) != 0) {
 			*player_slot = (*player_slot & 0xfffffdff) | 0x4004;
 		}
 		player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-	} while ((int) player_slot < (int) (g_connections + 0x1321320));
+	} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 	i = 0;
-	player_slot = (unsigned int*) g_connections;
-	while ((int) player_slot < (int) (g_connections + 0x1321320)) {
+	player_slot = (unsigned int*) srv_ConnectionSlots;
+	while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320)) {
 		if ((*player_slot & 0x400) != 0) {
 			goto host_slot_found;
 		}
@@ -406,7 +407,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 send_start_commands:
 	Sleep(2000);
 	i = 0;
-	player_slot = (unsigned int*) g_connections;
+	player_slot = (unsigned int*) srv_ConnectionSlots;
 	do {
 		host_flags_word = *player_slot;
 		if (host_flags_word != 0) {
@@ -431,7 +432,7 @@ send_start_commands:
 			}
 		}
 		player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-	} while ((int) player_slot < (int) (g_connections + 0x1321320));
+	} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ca, "Receiving Data\n", 1);
 	phase_complete = 0;
@@ -441,8 +442,8 @@ send_start_commands:
 		}
 
 		phase_complete = 1;
-		player_slot = (unsigned int*) g_connections;
-		while ((int) player_slot < (int) (g_connections + 0x1321320)) {
+		player_slot = (unsigned int*) srv_ConnectionSlots;
+		while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320)) {
 			if ((*player_slot & 8) != 0) {
 				goto transfer_pending;
 			}
@@ -451,7 +452,7 @@ send_start_commands:
 		goto wait_start_io;
 
 	host_slot_found:
-		((unsigned int*) g_connections)[i * 0x99099] |= 8;
+		((unsigned int*) srv_ConnectionSlots)[i * 0x99099] |= 8;
 		goto send_start_commands;
 
 	transfer_pending:
@@ -491,7 +492,7 @@ send_start_commands:
 		phase_complete = 0;
 		while (phase_complete == 0) {
 			phase_complete = 1;
-			player_slot = (unsigned int*) g_connections;
+			player_slot = (unsigned int*) srv_ConnectionSlots;
 			transfer_progress = (unsigned int*) g_download_slots;
 			do {
 				if ((*player_slot & 4) != 0) {
@@ -565,13 +566,13 @@ send_start_commands:
 		}
 	}
 	else {
-		player_slot = (unsigned int*) g_connections;
+		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if ((*player_slot & 4) != 0) {
 				*player_slot = *player_slot & 0xfffffffb;
 			}
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-		} while ((int) player_slot < (int) (g_connections + 0x1321320));
+		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 	}
 
 	m_FreeTracked(*(void**) &g_download_buffer);
@@ -588,20 +589,20 @@ send_start_commands:
 			"Waiting for allocation of Player(s)\n",
 			1
 		);
-		player_slot = (unsigned int*) g_connections;
+		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if ((*player_slot & 1) != 0) {
 				*player_slot = *player_slot | 0x10;
 			}
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-		} while ((int) player_slot < (int) (g_connections + 0x1321320));
+		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 		phase_complete = 0;
 		while (phase_complete == 0) {
 			phase_complete = 1;
-			player_slot = (unsigned int*) g_connections;
+			player_slot = (unsigned int*) srv_ConnectionSlots;
 			while (phase_complete != 0) {
-				if ((int) player_slot >= (int) (g_connections + 0x1321320)) {
+				if ((int) player_slot >= (int) (srv_ConnectionSlots + 0x1321320)) {
 					break;
 				}
 				if ((*player_slot & 0x10) != 0) {
@@ -634,7 +635,7 @@ send_start_commands:
 		}
 	}
 
-	player_slot = (unsigned int*) g_connections;
+	player_slot = (unsigned int*) srv_ConnectionSlots;
 	do {
 		if ((*player_slot & 1) != 0) {
 			cmd_buffer_secondary[0] = 4;
@@ -647,7 +648,7 @@ send_start_commands:
 			}
 		}
 		player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-	} while ((int) player_slot < (int) (g_connections + 0x1321320));
+	} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x2a8, "Let's go!\n", 1);
 
@@ -664,8 +665,8 @@ send_start_commands:
 		Sleep(SRV_LOOP_SLEEP_MS);
 		current_tick = GetTickCount();
 		phase_complete = 0;
-		player_slot = (unsigned int*) g_connections;
-		while ((int) player_slot < (int) (g_connections + 0x1321320)) {
+		player_slot = (unsigned int*) srv_ConnectionSlots;
+		while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320)) {
 			if ((*player_slot != 0) && ((*player_slot & 0x40) != 0)) {
 				goto check_sync_all_players;
 			}
@@ -675,8 +676,8 @@ send_start_commands:
 
 	check_sync_all_players:
 		phase_complete = 0;
-		player_slot = (unsigned int*) g_connections;
-		while ((int) player_slot < (int) (g_connections + 0x1321320)) {
+		player_slot = (unsigned int*) srv_ConnectionSlots;
+		while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320)) {
 			if ((*player_slot != 0) && ((*player_slot & 0x40) == 0)) {
 				phase_complete = 1;
 				goto check_transfer_state;
@@ -685,7 +686,7 @@ send_start_commands:
 		}
 
 	process_pending_sync:
-		player_slot = (unsigned int*) g_connections;
+		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if ((*player_slot != 0) && ((*player_slot & 0x40) != 0)) {
 				LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x2ce, "Usefull Sync", 1);
@@ -695,7 +696,7 @@ send_start_commands:
 				}
 			}
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-		} while ((int) player_slot < (int) (g_connections + 0x1321320));
+		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 	check_transfer_state:
 		if (*(int*) &srv_AllPlayersSynced == 0) {
@@ -704,25 +705,25 @@ send_start_commands:
 			}
 
 			*(int*) &srv_AllPlayersSynced = 1;
-			player_slot = (unsigned int*) g_connections;
+			player_slot = (unsigned int*) srv_ConnectionSlots;
 			do {
 				if ((*player_slot != 0) && ((*player_slot & 0x20) == 0)) {
 					*(int*) &srv_AllPlayersSynced = 0;
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-			} while ((int) player_slot < (int) (g_connections + 0x1321320));
+			} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 			if (*(int*) &srv_AllPlayersSynced == 0) {
 				goto game_loop_network_io;
 			}
 
-			player_slot = (unsigned int*) g_connections;
+			player_slot = (unsigned int*) srv_ConnectionSlots;
 			do {
 				if (*player_slot != 0) {
 					*player_slot = *player_slot & 0xffffffdf;
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-			} while ((int) player_slot < (int) (g_connections + 0x1321320));
+			} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 			*(unsigned int*) &srv_NextSimulationTickTime = current_tick;
 		}
 		else if (phase_complete || (*(unsigned int*) &srv_NextSimulationTickTime > current_tick)) {
@@ -730,7 +731,7 @@ send_start_commands:
 		}
 
 		sim_AdvanceGameClock((int*) &gm_CurrentYear, 0, 1, 0);
-		player_slot = (unsigned int*) g_connections;
+		player_slot = (unsigned int*) srv_ConnectionSlots;
 		do {
 			if (*player_slot != 0) {
 				/* The clock struct at 0x10035880 is copied into the packet
@@ -754,11 +755,11 @@ send_start_commands:
 				}
 			}
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-		} while ((int) player_slot < (int) (g_connections + 0x1321320));
+		} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 		if (*(unsigned short*) &g_current_hour >= 0x17) {
 			phase_complete = 1;
-			player_slot = (unsigned int*) g_connections;
+			player_slot = (unsigned int*) srv_ConnectionSlots;
 			do {
 				if (*player_slot != 0) {
 					cmd_buffer_secondary[0] = 0x20;
@@ -779,7 +780,7 @@ send_start_commands:
 					*(int*) &srv_AllPlayersSynced = 0;
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
-			} while ((int) player_slot < (int) (g_connections + 0x1321320));
+			} while ((int) player_slot < (int) (srv_ConnectionSlots + 0x1321320));
 
 			sent_bytes = *(unsigned int*) &gm_CurrentYear + 1;
 			*(unsigned int*) &gm_CurrentYear = sent_bytes;
@@ -843,8 +844,8 @@ int srv_Init(void)
 	}
 	gm_KillAllSpieler();
 	srv_InitBuildingTypeTable();
-	g_net_socket = srv_CreateListenSocket(*(int*) &srv_ListenPort);
-	if (g_net_socket == -1) {
+	srv_ListenSocket = srv_CreateListenSocket(*(int*) &srv_ListenPort);
+	if (srv_ListenSocket == -1) {
 		LogMessageInternal(
 			"D:\\Develop\\DieGildeAddOnServer\\server.c",
 			0x3db,
@@ -964,8 +965,8 @@ void srv_CleanupSockets(void)
 		}
 		slot_walk += 0x264264;
 	}
-	shutdown(g_net_socket, 2);
-	closesocket(g_net_socket);
+	shutdown(srv_ListenSocket, 2);
+	closesocket(srv_ListenSocket);
 	WSACleanup();
 	gm_KillAllSpieler();
 	gm_ResetAllEntities();
@@ -1015,23 +1016,23 @@ int srv_AcceptConnections(void)
 	int accepted_socket;
 	int i;
 
-	if (g_net_socket == -1) {
+	if (srv_ListenSocket == -1) {
 		return -1;
 	}
 
 	i = 0;
-	slot_cursor = (int) g_connections;
+	slot_cursor = (int) srv_ConnectionSlots;
 	while (1) {
 		if (*(int*) slot_cursor == 0) {
 			break;
 		}
 		slot_cursor += 0x264264;
 		i++;
-		if (slot_cursor >= (int) g_connections + 0x1321320) {
+		if (slot_cursor >= (int) srv_ConnectionSlots + 0x1321320) {
 			goto no_slots;
 		}
 	}
-	slot = (unsigned char*) &g_connections + i * 0x264264;
+	slot = (unsigned char*) &srv_ConnectionSlots + i * 0x264264;
 	if (slot != 0) {
 		goto do_accept;
 	}
@@ -1041,11 +1042,11 @@ no_slots:
 	if (*(int*) &g_player_slot_overflow != 0) {
 		goto ret_neg1;
 	}
-	slot = (unsigned char*) &g_connections + 8 * 0x264264;
+	slot = (unsigned char*) &srv_ConnectionSlots + 8 * 0x264264;
 
 do_accept:
 	peer_address_size = 16;
-	accepted_socket = accept(g_net_socket, &peer_address, &peer_address_size);
+	accepted_socket = accept(srv_ListenSocket, &peer_address, &peer_address_size);
 	if (accepted_socket == -1) {
 		goto ret_neg1;
 	}
@@ -1291,13 +1292,13 @@ int srv_LoadBuf(void)
 
 #if defined(REBREW_SERVERDE)
 	/* The German build indexes the connection table by slot number. */
-#define LB_SLOT(off) (g_connections + i * 0x264264 + (off))
+#define LB_SLOT(off) (srv_ConnectionSlots + i * 0x264264 + (off))
 	for (i = 0; i < 8; i++) {
 		conn = (unsigned int*) LB_SLOT(0);
 		if ((*LB_SLOT(0) & 1) != 0) {
 #else
 #define LB_SLOT(off) ((unsigned char*) conn + (off))
-	for (i = 0, conn = (unsigned int*) g_connections; (int) conn < (int) (g_connections + 8 * 0x264264);
+	for (i = 0, conn = (unsigned int*) srv_ConnectionSlots; (int) conn < (int) (srv_ConnectionSlots + 8 * 0x264264);
 		 conn = (unsigned int*) ((char*) conn + 0x264264), i++) {
 		if ((*(unsigned char*) conn & 1) != 0) {
 #endif
@@ -1471,11 +1472,11 @@ int ProcessSendData(void)
 	/* Native 0x10009f74 iterates a byte offset, not a connection pointer. */
 	offset = 0;
 #else
-	slot_cursor = g_connections;
+	slot_cursor = srv_ConnectionSlots;
 #endif
 	do {
 #if defined(REBREW_SERVERDE)
-		slot_cursor = g_connections + offset * 0x264264;
+		slot_cursor = srv_ConnectionSlots + offset * 0x264264;
 #endif
 		if ((slot_cursor[0] & 1) != 0) {
 			result = srv_SendPlayerData((unsigned int*) slot_cursor);
@@ -1488,7 +1489,7 @@ int ProcessSendData(void)
 					break;
 				}
 #if defined(REBREW_SERVERDE)
-				memcpy(g_connections + offset * 0x264264 + 0xb1, pending_outgoing_command, 0x99);
+				memcpy(srv_ConnectionSlots + offset * 0x264264 + 0xb1, pending_outgoing_command, 0x99);
 				list_unlink_relink((char*) slot_cursor, (char*) pending_outgoing_command);
 #else
 				memcpy(slot_cursor + 0xb1, pending_outgoing_command, 0x99);
@@ -1509,7 +1510,7 @@ int ProcessSendData(void)
 	} while (offset < 8);
 #else
 		slot_cursor += 0x264264;
-	} while ((int) slot_cursor < (int) g_connections + 0x1321320);
+	} while ((int) slot_cursor < (int) srv_ConnectionSlots + 0x1321320);
 #endif
 	return 0;
 }
@@ -1633,11 +1634,12 @@ int cm_ProcessCommandQueue(void* a)
 	(void) a;
 #if defined(REBREW_SERVERDE)
 	/* The German build indexes the per-slot queue tables by slot number. */
-#define PQ_TAB(off) ((char*) g_connections + tab_slot * 0x264264 + 0x2641f0 + (off))
+#define PQ_TAB(off) ((char*) srv_ConnectionSlots + tab_slot * 0x264264 + 0x2641f0 + (off))
 	for (tab_slot = 0; tab_slot < 8; tab_slot++) {
 #else
 #define PQ_TAB(off) (tab + (off))
-	for (tab = (char*) g_connections + 0x2641f0; (int) tab < (int) g_connections + 0x1585510; tab += 0x264264) {
+	for (tab = (char*) srv_ConnectionSlots + 0x2641f0; (int) tab < (int) srv_ConnectionSlots + 0x1585510;
+		 tab += 0x264264) {
 #endif
 		pkt = *(char**) PQ_TAB(0);
 		held = 0;
@@ -1681,24 +1683,26 @@ int cm_ProcessCommandQueue(void* a)
 			t2 = *(unsigned char*) pkt;
 			if (t2 < 0x6a) {
 				if (t2 == 0x20 && *(unsigned char*) (pkt + 0x10) == 0xe) {
-					slot =
-						(char*) &((unsigned int*) g_connections)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x99099];
+					slot = (char*) &(
+						(unsigned int*) srv_ConnectionSlots
+					)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x99099];
 					if ((*(unsigned char*) slot & 0x40) != 0) {
 						LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x72e, "Multisync!!!", 1);
 					}
 				}
 				if (cm_CommandDispatchTable[*(unsigned char*) pkt](pkt, 0) == 0) {
 					if (*(unsigned char*) pkt == 0x20 && *(unsigned char*) (pkt + 0x10) == 0xe) {
-						slot = (char*) g_connections + (unsigned int) *(unsigned char*) (pkt + 3) * 0x264264;
+						slot = (char*) srv_ConnectionSlots + (unsigned int) *(unsigned char*) (pkt + 3) * 0x264264;
 						memcpy(
-							(char*) g_connections + 0x264154 + (unsigned int) *(unsigned char*) (pkt + 3) * 0x264264,
+							(char*) srv_ConnectionSlots + 0x264154 +
+								(unsigned int) *(unsigned char*) (pkt + 3) * 0x264264,
 							pkt,
 							0x99
 						);
 						goto advance;
 					}
-					t2 = ((unsigned char*) g_connections)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x264264];
-					slot = (char*) g_connections + (unsigned int) *(unsigned char*) (pkt + 3) * 0x264264;
+					t2 = ((unsigned char*) srv_ConnectionSlots)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x264264];
+					slot = (char*) srv_ConnectionSlots + (unsigned int) *(unsigned char*) (pkt + 3) * 0x264264;
 					if ((t2 & 1) != 0) {
 						if (srv_PutConnSCommand((unsigned int*) slot, (unsigned char*) pkt) == -1) {
 							return -1;
@@ -1706,7 +1710,7 @@ int cm_ProcessCommandQueue(void* a)
 					}
 					*(int*) (pkt + 4) = -1;
 					i = 0;
-					slot = (char*) g_connections;
+					slot = (char*) srv_ConnectionSlots;
 					do {
 						if (i != (int) *(unsigned char*) (pkt + 3) && (*(unsigned char*) slot & 1) != 0) {
 							if (srv_PutConnSCommand((unsigned int*) slot, (unsigned char*) pkt) == -1) {
@@ -1715,16 +1719,18 @@ int cm_ProcessCommandQueue(void* a)
 						}
 						slot += 0x264264;
 						i++;
-					} while ((int) slot < (int) g_connections + 0x1321320);
+					} while ((int) slot < (int) srv_ConnectionSlots + 0x1321320);
 					goto advance;
 				}
 			queued:
-				if ((*(unsigned char*) &((unsigned int*)
-											 g_connections)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x99099] &
+				if ((*(unsigned char*) &(
+						 (unsigned int*) srv_ConnectionSlots
+					 )[(unsigned int) *(unsigned char*) (pkt + 3) * 0x99099] &
 					 1) != 0) {
 					*(unsigned char*) pkt = 2;
-					slot =
-						(char*) &((unsigned int*) g_connections)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x99099];
+					slot = (char*) &(
+						(unsigned int*) srv_ConnectionSlots
+					)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x99099];
 					if (srv_PutConnSCommand((unsigned int*) slot, (unsigned char*) pkt) == -1) {
 						return -1;
 					}
