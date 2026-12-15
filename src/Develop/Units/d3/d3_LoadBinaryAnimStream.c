@@ -1,8 +1,10 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
-#include <string.h>
-
 #include "Develop/Units/d3/d3_anim.h"
-extern void* vfs_RootDir; extern float flt_neg_1e10; extern float flt_255_0;
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <string.h>
+extern void* vfs_RootDir;
+extern float flt_neg_1e10;
+extern float flt_255_0;
 extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea[60];
 extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea_2[61];
 extern char str_Expected_EXP_EOCHUNK_in_d3_LoadBinaryAnimStream[66];
@@ -23,7 +25,6 @@ void vfs_ReadVec3(void*, void*);
 void ReportClientMessage(const char*);
 void CloseVfsStream(void*);
 
-
 #if defined(REBREW_GOLDDE)
 #define ANIM_STR_RB str_rb
 #define ANIM_STR_ALLOC1 str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_4
@@ -38,11 +39,11 @@ void CloseVfsStream(void*);
 #define ANIM_STR_RB str_rb
 #define ANIM_STR_ALLOC1 ((char*) 0x67ba68)
 #define ANIM_STR_ALLOC2 ((char*) 0x67ba2c)
-#define ANIM_STR_MSG1   ((char*) 0x67b9ec)
+#define ANIM_STR_MSG1 ((char*) 0x67b9ec)
 #define ANIM_STR_ALLOC3 ((char*) 0x67b9a8)
-#define ANIM_STR_MSG2   ((char*) 0x67b968)
-#define ANIM_STR_MSG3   ((char*) 0x67b92c)
-#define ANIM_STR_MSG4   ((char*) 0x67b8e8)
+#define ANIM_STR_MSG2 ((char*) 0x67b968)
+#define ANIM_STR_MSG3 ((char*) 0x67b92c)
+#define ANIM_STR_MSG4 ((char*) 0x67b8e8)
 #define ANIM_STR_ALLOC4 ((char*) 0x67b8a0)
 #endif
 
@@ -51,55 +52,55 @@ void CloseVfsStream(void*);
 /* ADDRESS: GOLDTL 0x0044e1e0 */
 /* ADDRESS: GOLD 0x0044f8b0 */
 /* ADDRESS: GOLDDE 0x00443ed0 */
-char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
+char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 {
 	int v11;
-	int v22;
+	int vertex_count;
 	int frameCount;
-	int v15;
-	int v17;
+	int attachment_count;
+	int vertex_count_override;
 	int v29;
-	int v16;
-	int v24;
-	int v19;
-	int v20;
-	int v21;
+	int mesh_chunk_count;
+	int uv_face_count;
+	int first_frame_override;
+	int last_frame_override;
+	int frame_time;
 	int v30;
-	int v18;
-	int v31;
+	int uv_face_count_override;
+	int saved_stream_handle;
 	int v27;
-	char v10[4];
-	float v23[8];
+	char stream_header_bytes[4];
+	float primary_vector_scratch[8];
 	float v34;
 	float v35;
 	float v36;
 	float vpad2;
-	float v25[8];
+	float secondary_vector_scratch[8];
 	float v39;
 	float v40;
 	float v28;
-	char v13;
-	char v14;
+	char has_vertex_chunks;
+	char has_uv_face_chunks;
 	int v3;
 	int v4;
 	int v9;
 	char* stream;
 	char* animation;
 
-	v19 = -1;
-	v20 = -1;
-	v17 = -1;
-	v18 = -1;
+	first_frame_override = -1;
+	last_frame_override = -1;
+	vertex_count_override = -1;
+	uv_face_count_override = -1;
 	frameCount = 0;
-	v16 = 1;
-	v15 = 0;
-	v14 = 0;
-	v13 = 1;
+	mesh_chunk_count = 1;
+	attachment_count = 0;
+	has_uv_face_chunks = 0;
+	has_vertex_chunks = 1;
 	animation = 0;
 	stream = vfs_Tfopen(path, ANIM_STR_RB, vfs_RootDir);
-	v31 = (int) stream;
+	saved_stream_handle = (int) stream;
 	if (stream != 0) {
-		vfs_ReadData(v10, 4, 1, stream);
+		vfs_ReadData(stream_header_bytes, 4, 1, stream);
 		if (vfs_ReadStreamToken(stream) == 0x30) {
 			vfs_ReadDwordTL(stream, &v11);
 			if (vfs_ReadStreamToken(stream) == 1) {
@@ -117,7 +118,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					strncpy(animation, name, 0x3f);
 					v11 = frameCount;
 					((D3_ANIM*) animation)->f_148 = v11;
-					animation[0x169] = a2;
+					animation[0x169] = loop;
 					((D3_ANIM*) animation)->f_150 = 0;
 					animation[0x168] = 0;
 					((D3_ANIM*) animation)->f_154 = v11 - 1;
@@ -127,43 +128,43 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x33) {
-				vfs_ReadByte(stream, &v13);
+				vfs_ReadByte(stream, &has_vertex_chunks);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x24) {
-				vfs_ReadByte(stream, &v14);
+				vfs_ReadByte(stream, &has_uv_face_chunks);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x37) {
-				vfs_ReadDwordTL(stream, &v15);
+				vfs_ReadDwordTL(stream, &attachment_count);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->f_144 = v15;
+					((D3_ANIM*) animation)->f_144 = attachment_count;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x36) {
-				vfs_ReadDwordTL(stream, &v16);
+				vfs_ReadDwordTL(stream, &mesh_chunk_count);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x34) {
-				vfs_ReadDwordTL(stream, &v17);
+				vfs_ReadDwordTL(stream, &vertex_count_override);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x35) {
-				vfs_ReadDwordTL(stream, &v18);
+				vfs_ReadDwordTL(stream, &uv_face_count_override);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x29) {
-				vfs_ReadDwordTL(stream, &v19);
+				vfs_ReadDwordTL(stream, &first_frame_override);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->f_150 = v19;
+					((D3_ANIM*) animation)->f_150 = first_frame_override;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x2a) {
-				vfs_ReadDwordTL(stream, &v20);
+				vfs_ReadDwordTL(stream, &last_frame_override);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->f_154 = v20;
+					((D3_ANIM*) animation)->f_154 = last_frame_override;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
@@ -173,29 +174,29 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				((D3_ANIM*) animation)->f_150 = v11;
 			}
 			for (v11 = 0; v11 < frameCount; v11++) {
-				v21 = -1;
+				frame_time = -1;
 				v29 = 0;
-				for (v30 = 0; v30 < v16; v30++) {
+				for (v30 = 0; v30 < mesh_chunk_count; v30++) {
 					if (v3 == 0x18) {
-						vfs_ReadDwordTL(stream, &v21);
+						vfs_ReadDwordTL(stream, &frame_time);
 						if (animation != 0) {
-							*(int*) (v11 * 0xc0 + (int) ((D3_ANIM*) animation)->f_15c) = v21;
+							*(int*) (v11 * 0xc0 + (int) ((D3_ANIM*) animation)->f_15c) = frame_time;
 						}
 						v3 = vfs_ReadStreamToken(stream);
 					}
-					v22 = 0;
-					if (v13 != 0 && v3 == 0x19) {
-						vfs_ReadDwordTL(stream, &v22);
+					vertex_count = 0;
+					if (has_vertex_chunks != 0 && v3 == 0x19) {
+						vfs_ReadDwordTL(stream, &vertex_count);
 						if (animation != 0) {
 							if (((D3_ANIM*) animation)->f_140 == 0) {
-								if (v17 >= 0) {
-									((D3_ANIM*) animation)->f_140 = v17;
+								if (vertex_count_override >= 0) {
+									((D3_ANIM*) animation)->f_140 = vertex_count_override;
 								}
 								else {
-									((D3_ANIM*) animation)->f_140 = v22;
+									((D3_ANIM*) animation)->f_140 = vertex_count;
 								}
 							}
-							else if (v17 == -1 && ((D3_ANIM*) animation)->f_140 != v22) {
+							else if (vertex_count_override == -1 && ((D3_ANIM*) animation)->f_140 != vertex_count) {
 								ReportClientMessage(ANIM_STR_MSG1);
 							}
 						}
@@ -203,48 +204,49 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					}
 					if (v3 == 0x21) {
 						if (animation != 0 && v29 == 0) {
-							if (v17 > 0) {
-								v4 = (int) m_alloc(v17 * 0xc, ANIM_STR_ALLOC3);
+							if (vertex_count_override > 0) {
+								v4 = (int) m_alloc(vertex_count_override * 0xc, ANIM_STR_ALLOC3);
 								*(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c) = v4;
 							}
 							else {
-								v4 = (int) m_alloc((v22 + v22 * 2) << 2, ANIM_STR_ALLOC3);
+								v4 = (int) m_alloc((vertex_count + vertex_count * 2) << 2, ANIM_STR_ALLOC3);
 								*(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c) = v4;
 							}
 						}
 						v3 = 0;
-						if (v22 > 0) {
+						if (vertex_count > 0) {
 							v27 = v29 * 0xc;
 							do {
-								vfs_ReadVec3(stream, v23);
+								vfs_ReadVec3(stream, primary_vector_scratch);
 								if (animation != 0) {
 									if (v11 == 0) {
-										*(float*) (v27 + *(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc)) = v23[0];
+										*(float*) (v27 + *(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc)) =
+											primary_vector_scratch[0];
 										*(float*) (*(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c) +
-												   4 + v27) = v23[1];
+												   4 + v27) = primary_vector_scratch[1];
 										*(float*) (*(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c) +
-												   8 + v27) = v23[2];
+												   8 + v27) = primary_vector_scratch[2];
 									}
 									else {
 										*(float*) (v27 +
 												   *(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c)) =
-											v23[0] -
+											primary_vector_scratch[0] -
 											*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc) + v27);
 										*(float*) (*(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c) +
 												   4 + v27) =
-											v23[1] -
+											primary_vector_scratch[1] -
 											*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc) + 4 + v27);
 										*(float*) (*(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c) +
 												   8 + v27) =
-											v23[2] -
+											primary_vector_scratch[2] -
 											*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc) + 8 + v27);
 									}
 								}
 								v3++;
 								v27 += 0xc;
-							} while (v3 < v22);
+							} while (v3 < vertex_count);
 						}
-						v29 += v22;
+						v29 += vertex_count;
 						v3 = vfs_ReadStreamToken(stream);
 						if (v3 != 0x28) {
 							ReportClientMessage(ANIM_STR_MSG2);
@@ -253,17 +255,17 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 							v3 = vfs_ReadStreamToken(stream);
 						}
 					}
-					if (v14 != 0 && v3 == 0x1a) {
-						vfs_ReadDwordTL(stream, &v24);
+					if (has_uv_face_chunks != 0 && v3 == 0x1a) {
+						vfs_ReadDwordTL(stream, &uv_face_count);
 						v3 = vfs_ReadStreamToken(stream);
 						if (v3 == 0x22) {
 							v3 = 0;
-							if (v24 > 0) {
+							if (uv_face_count > 0) {
 								do {
-									vfs_ReadVec3(stream, v23);
-									vfs_ReadVec3(stream, v25);
+									vfs_ReadVec3(stream, primary_vector_scratch);
+									vfs_ReadVec3(stream, secondary_vector_scratch);
 									v3++;
-								} while (v3 < v24);
+								} while (v3 < uv_face_count);
 							}
 							v3 = vfs_ReadStreamToken(stream);
 						}
@@ -276,20 +278,23 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					}
 				}
 				if (v3 == 0x31) {
-					vfs_ReadVec3(stream, v23);
-					vfs_ReadVec3(stream, v25);
+					vfs_ReadVec3(stream, primary_vector_scratch);
+					vfs_ReadVec3(stream, secondary_vector_scratch);
 					if (animation != 0) {
-						*(float*) (v11 * 0xc0 + 0x20 + (int) ((D3_ANIM*) animation)->f_15c) = v23[0];
-						*(float*) (v11 * 0xc0 + 0x24 + (int) ((D3_ANIM*) animation)->f_15c) = v23[1];
-						*(float*) (v11 * 0xc0 + 0x28 + (int) ((D3_ANIM*) animation)->f_15c) = v23[2];
-						*(float*) (v11 * 0xc0 + 0x2c + (int) ((D3_ANIM*) animation)->f_15c) = v25[0];
-						*(float*) (v11 * 0xc0 + 0x30 + (int) ((D3_ANIM*) animation)->f_15c) = v25[1];
-						*(float*) (v11 * 0xc0 + 0x34 + (int) ((D3_ANIM*) animation)->f_15c) = v25[2];
+						*(float*) (v11 * 0xc0 + 0x20 + (int) ((D3_ANIM*) animation)->f_15c) = primary_vector_scratch[0];
+						*(float*) (v11 * 0xc0 + 0x24 + (int) ((D3_ANIM*) animation)->f_15c) = primary_vector_scratch[1];
+						*(float*) (v11 * 0xc0 + 0x28 + (int) ((D3_ANIM*) animation)->f_15c) = primary_vector_scratch[2];
+						*(float*) (v11 * 0xc0 + 0x2c + (int) ((D3_ANIM*) animation)->f_15c) =
+							secondary_vector_scratch[0];
+						*(float*) (v11 * 0xc0 + 0x30 + (int) ((D3_ANIM*) animation)->f_15c) =
+							secondary_vector_scratch[1];
+						*(float*) (v11 * 0xc0 + 0x34 + (int) ((D3_ANIM*) animation)->f_15c) =
+							secondary_vector_scratch[2];
 					}
 					v3 = vfs_ReadStreamToken(stream);
 				}
 				v9 = 0;
-				if (v15 > 0) {
+				if (attachment_count > 0) {
 					v29 = (int) (animation + 0x40);
 					do {
 						if (v3 == 0x38) {
@@ -312,23 +317,23 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 						}
 						v9++;
 						v29 += 0x40;
-					} while (v9 < v15);
+					} while (v9 < attachment_count);
 				}
 			}
 			if (v3 == 0x32) {
-				vfs_ReadVec3(stream, v23);
-				vfs_ReadVec3(stream, v25);
+				vfs_ReadVec3(stream, primary_vector_scratch);
+				vfs_ReadVec3(stream, secondary_vector_scratch);
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 != 0x2f) {
 				ReportClientMessage(ANIM_STR_MSG4);
 			}
 			if (animation != 0) {
-				if (v17 >= 0) {
-					v22 = v17;
+				if (vertex_count_override >= 0) {
+					vertex_count = vertex_count_override;
 				}
-				if (v18 >= 0) {
-					v24 = v18;
+				if (uv_face_count_override >= 0) {
+					uv_face_count = uv_face_count_override;
 				}
 				if (((D3_ANIM*) animation)->f_150 < 0) {
 					((D3_ANIM*) animation)->f_150 = 0;
@@ -386,16 +391,16 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + v11 * 0xc0 + 0xbc) + v27) -
 								*(float*) (v11 * 0xc0 + 0x20 + (int) ((D3_ANIM*) animation)->f_15c);
 							*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + v11 * 0xc0 + 0xbc) + 4 + v27) =
-								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + v11 * 0xc0 + 0xbc) + 4 + v27
-								) -
+								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + v11 * 0xc0 + 0xbc) + 4 +
+										   v27) -
 								*(float*) (v11 * 0xc0 + 0x24 + (int) ((D3_ANIM*) animation)->f_15c);
 							*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + v11 * 0xc0 + 0xbc) + 8 + v27) =
-								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + v11 * 0xc0 + 0xbc) + 8 + v27
-								) -
+								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + v11 * 0xc0 + 0xbc) + 8 +
+										   v27) -
 								*(float*) (v11 * 0xc0 + 0x28 + (int) ((D3_ANIM*) animation)->f_15c);
 							v27 += 0xc;
 						}
-						for (v9 = 0; v9 < v15; v9++) {
+						for (v9 = 0; v9 < attachment_count; v9++) {
 							*(float*) ((int) ((D3_ANIM*) animation)->f_15c + 0x54 + (v9 + v11 * 8) * 0x18) =
 								*(float*) ((int) ((D3_ANIM*) animation)->f_15c + 0x54 + (v9 + v11 * 8) * 0x18) -
 								*(float*) (v11 * 0xc0 + 0x20 + (int) ((D3_ANIM*) animation)->f_15c);
@@ -407,79 +412,84 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 								*(float*) (v11 * 0xc0 + 0x28 + (int) ((D3_ANIM*) animation)->f_15c);
 						}
 					}
-					v23[4] = 1e+10f;
-					v23[5] = 1e+10f;
-					v23[6] = 1e+10f;
-					v25[4] = -1e+10f;
-					v25[5] = -1e+10f;
-					v25[6] = flt_neg_1e10;
-					if (v22 > 0) {
+					primary_vector_scratch[4] = 1e+10f;
+					primary_vector_scratch[5] = 1e+10f;
+					primary_vector_scratch[6] = 1e+10f;
+					secondary_vector_scratch[4] = -1e+10f;
+					secondary_vector_scratch[5] = -1e+10f;
+					secondary_vector_scratch[6] = flt_neg_1e10;
+					if (vertex_count > 0) {
 						v4 = *(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c);
-						if (v22 > 0) {
-							v9 = v22;
+						if (vertex_count > 0) {
+							v9 = vertex_count;
 							do {
-								if (*(float*) v4 > v23[4]) {
-									v23[4] = *(float*) v4;
+								if (*(float*) v4 > primary_vector_scratch[4]) {
+									primary_vector_scratch[4] = *(float*) v4;
 								}
-								if (*(float*) (v4 + 4) > v23[5]) {
-									v23[5] = *(float*) (v4 + 4);
+								if (*(float*) (v4 + 4) > primary_vector_scratch[5]) {
+									primary_vector_scratch[5] = *(float*) (v4 + 4);
 								}
-								if (*(float*) (v4 + 8) > v23[6]) {
-									v23[6] = *(float*) (v4 + 8);
+								if (*(float*) (v4 + 8) > primary_vector_scratch[6]) {
+									primary_vector_scratch[6] = *(float*) (v4 + 8);
 								}
-								if (*(float*) v4 < v25[4]) {
-									v25[4] = *(float*) v4;
+								if (*(float*) v4 < secondary_vector_scratch[4]) {
+									secondary_vector_scratch[4] = *(float*) v4;
 								}
-								if (*(float*) (v4 + 4) < v25[5]) {
-									v25[5] = *(float*) (v4 + 4);
+								if (*(float*) (v4 + 4) < secondary_vector_scratch[5]) {
+									secondary_vector_scratch[5] = *(float*) (v4 + 4);
 								}
-								if (*(float*) (v4 + 8) < v25[6]) {
-									v25[6] = *(float*) (v4 + 8);
+								if (*(float*) (v4 + 8) < secondary_vector_scratch[6]) {
+									secondary_vector_scratch[6] = *(float*) (v4 + 8);
 								}
 								v4 += 0xc;
 								v9--;
 							} while (v9 != 0);
 						}
 					}
-					*(float*) (v11 * 0xc0 + 8 + (int) ((D3_ANIM*) animation)->f_15c) = v23[4];
-					*(float*) (v11 * 0xc0 + 0xc + (int) ((D3_ANIM*) animation)->f_15c) = v23[5];
-					*(float*) (v11 * 0xc0 + 0x10 + (int) ((D3_ANIM*) animation)->f_15c) = v23[6];
-					v23[0] = v25[4] - v23[4];
-					v23[1] = v25[5] - v23[5];
-					v23[2] = v25[6] - v23[6];
-					*(float*) (v11 * 0xc0 + 0x14 + (int) ((D3_ANIM*) animation)->f_15c) = v23[0] * 0.00392156886f;
-					*(float*) (v11 * 0xc0 + 0x18 + (int) ((D3_ANIM*) animation)->f_15c) = v23[1] * 0.00392156886f;
-					*(float*) (v11 * 0xc0 + 0x1c + (int) ((D3_ANIM*) animation)->f_15c) = v23[2] * 0.00392156886f;
+					*(float*) (v11 * 0xc0 + 8 + (int) ((D3_ANIM*) animation)->f_15c) = primary_vector_scratch[4];
+					*(float*) (v11 * 0xc0 + 0xc + (int) ((D3_ANIM*) animation)->f_15c) = primary_vector_scratch[5];
+					*(float*) (v11 * 0xc0 + 0x10 + (int) ((D3_ANIM*) animation)->f_15c) = primary_vector_scratch[6];
+					primary_vector_scratch[0] = secondary_vector_scratch[4] - primary_vector_scratch[4];
+					primary_vector_scratch[1] = secondary_vector_scratch[5] - primary_vector_scratch[5];
+					primary_vector_scratch[2] = secondary_vector_scratch[6] - primary_vector_scratch[6];
+					*(float*) (v11 * 0xc0 + 0x14 + (int) ((D3_ANIM*) animation)->f_15c) =
+						primary_vector_scratch[0] * 0.00392156886f;
+					*(float*) (v11 * 0xc0 + 0x18 + (int) ((D3_ANIM*) animation)->f_15c) =
+						primary_vector_scratch[1] * 0.00392156886f;
+					*(float*) (v11 * 0xc0 + 0x1c + (int) ((D3_ANIM*) animation)->f_15c) =
+						primary_vector_scratch[2] * 0.00392156886f;
 					v4 = v11 * 0xc0 + 4 + (int) ((D3_ANIM*) animation)->f_15c;
 					*(int*) v4 = *(int*) v4 * 3;
-					v4 = (int) m_alloc(v22 * 3, ANIM_STR_ALLOC4);
+					v4 = (int) m_alloc(vertex_count * 3, ANIM_STR_ALLOC4);
 					v30 = 0;
 					*(int*) (v11 * 0xc0 + 0xb4 + (int) ((D3_ANIM*) animation)->f_15c) = v4;
-					if (v22 > 0) {
+					if (vertex_count > 0) {
 						stream = 0;
 						v29 = 0;
 						do {
 							v27 = v11 * 0xc0;
-							v25[0] =
+							secondary_vector_scratch[0] =
 								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc + v27) + (int) stream) -
-								v23[4];
-							v25[1] = *(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc + v27) + 4 +
-												(int) stream) -
-									 v23[5];
-							v25[2] = *(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc + v27) + 8 +
-												(int) stream) -
-									 v23[6];
+								primary_vector_scratch[4];
+							secondary_vector_scratch[1] =
+								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc + v27) + 4 +
+										   (int) stream) -
+								primary_vector_scratch[5];
+							secondary_vector_scratch[2] =
+								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc + v27) + 8 +
+										   (int) stream) -
+								primary_vector_scratch[6];
 							*(char*) (v29 + *(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xb4 + v27)) =
-								(int) ((v25[0] * flt_255_0) / v23[0]);
+								(int) ((secondary_vector_scratch[0] * flt_255_0) / primary_vector_scratch[0]);
 							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + (int) ((D3_ANIM*) animation)->f_15c) + 1 + v29) =
-								(int) ((v25[1] * flt_255_0) / v23[1]);
+								(int) ((secondary_vector_scratch[1] * flt_255_0) / primary_vector_scratch[1]);
 							v29 += 3;
 							stream = (char*) ((int) stream + 0xc);
 							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + (int) ((D3_ANIM*) animation)->f_15c) + -1 + v29) =
-								(int) ((v25[2] * flt_255_0) / v23[2]);
+								(int) ((secondary_vector_scratch[2] * flt_255_0) / primary_vector_scratch[2]);
 							v30++;
-						} while (v30 < v22);
-						stream = (char*) v31;
+						} while (v30 < vertex_count);
+						stream = (char*) saved_stream_handle;
 					}
 					m_FreeTracked((void*) *(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c));
 					*(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c) = 0;
