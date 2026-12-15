@@ -1844,12 +1844,10 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 
 #include <stdlib.h>
 
-/* 0x1009aca2: two bytes into the 0xac-byte entity records at g_entity_base. */
-#define g_dynamic_entities ((char*) g_entity_base + 2)
+/* The load cursor starts after the first 16-bit field in each dynamic entity record. */
+#define LS_DYNAMIC_ENTITY_DATA ((char*) g_entity_base + 2)
 
-/* Loads graveyard-specific data from a save file. Reads
- * production slots, worker assignments, and field states
- * for graveyard buildings. */
+/* Reads the 16 dynamic entity records using the save version's field layout. */
 
 /* ADDRESS: GOLD 0x0051db30 */
 /* ADDRESS: GOLDTL 0x00522ac0 */
@@ -1865,106 +1863,106 @@ int ls_LoadDynamicEntities(void* file)
 
 	for (i = 0; i < 16; i++) {
 
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac - 2], 2, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac - 2], 2, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac], 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac], 0x10, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x12], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x12], 4, 1, file)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x1002c) {
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x26], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x26], 4, 1, file)) {
 				return 0;
 			}
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x1a], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x1a], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x1e], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x1e], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x2a], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x2a], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x2e], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x2e], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x32], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x32], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x36], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x36], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x3e], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x3e], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x42], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x42], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x46], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x46], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x4a], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x4a], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x4e], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x4e], 4, 1, file)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x10014) {
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x52], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x52], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x56], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x56], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x5a], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x5a], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x3a], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x3a], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x62], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x62], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x66], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x66], 4, 1, file)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x6a], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x6a], 4, 1, file)) {
 				return 0;
 			}
 		}
 		if (ls_FileVersion >= 0x10056) {
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x5e], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x5e], 4, 1, file)) {
 				return 0;
 			}
 		}
 		else {
-			*(int*) (&g_dynamic_entities[i * 0xac + 0x5e]) = 0x3f800000;
+			*(int*) (&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x5e]) = 0x3f800000;
 		}
 		if (ls_FileVersion >= 0x10015) {
 			count = (ls_FileVersion < 0x10046) ? 0x0e : 0x11;
 			for (i2 = 0; i2 < count; i2++) {
-				if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x72 + i2], 1, 1, file)) {
+				if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x72 + i2], 1, 1, file)) {
 					return 0;
 				}
 			}
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x86], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x86], 4, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x8a], 0x10, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x8a], 0x10, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x9a], 0x0c, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x9a], 0x0c, 1, file)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0xa6], 4, 1, file)) {
+		if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0xa6], 4, 1, file)) {
 			return 0;
 		}
 		if (ls_FileVersion >= 0x10018) {
-			if (!ls_ReadVfsDataChecked(&g_dynamic_entities[i * 0xac + 0x6e], 4, 1, file)) {
+			if (!ls_ReadVfsDataChecked(&LS_DYNAMIC_ENTITY_DATA[i * 0xac + 0x6e], 4, 1, file)) {
 				return 0;
 			}
 		}
