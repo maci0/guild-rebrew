@@ -3,21 +3,17 @@
 __declspec(dllimport) void __stdcall AIL_set_sample_volume(int, int);
 __declspec(dllimport) int __stdcall AIL_set_sample_pan(int, int);
 __declspec(dllimport) int __stdcall AIL_set_sample_loop_count(int, int);
-typedef int(__stdcall* fn_int_int)(int);
-typedef int(__stdcall* fn_int_int2)(int, int);
-typedef void(__stdcall* fn_void_int_int)(int, int);
-typedef void(__stdcall* fn_void_int_int_int)(int, int, int);
 typedef int(__stdcall* MSX_SAMPLE_STATUS_FN)(int);
 extern MSX_SAMPLE_STATUS_FN imp_AIL_sample_status;
-extern void(__stdcall* imp_AIL_set_sample_playback_rate)(int, int);
-extern fn_int_int imp_AIL_sample_playback_rate;
-extern fn_int_int imp_AIL_sample_volume;
-extern fn_int_int imp_AIL_sample_pan;
-extern fn_int_int imp_AIL_sample_loop_count;
-extern fn_void_int_int_int imp_AIL_sample_ms_position;
-extern fn_int_int imp_AIL_sample_position;
-extern fn_int_int2 imp_AIL_set_sample_ms_position;
-extern fn_int_int2 imp_AIL_register_EOS_callback;
+__declspec(dllimport) void __stdcall AIL_set_sample_playback_rate(int, int);
+__declspec(dllimport) int __stdcall AIL_sample_playback_rate(int);
+__declspec(dllimport) int __stdcall AIL_sample_volume(int);
+__declspec(dllimport) int __stdcall AIL_sample_pan(int);
+__declspec(dllimport) int __stdcall AIL_sample_loop_count(int);
+__declspec(dllimport) void __stdcall AIL_sample_ms_position(int, int, int);
+__declspec(dllimport) int __stdcall AIL_sample_position(int);
+__declspec(dllimport) int __stdcall AIL_set_sample_ms_position(int, int);
+__declspec(dllimport) int __stdcall AIL_register_EOS_callback(int, int);
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLDTL 0x0042a8b0 */
@@ -29,7 +25,7 @@ int msx_SetSamplePlaybackRate(int sampleHandle, int playbackRate)
 	if (msx_FindSampleHandleIndex(sampleHandle) < 0) {
 		return -1;
 	}
-	imp_AIL_set_sample_playback_rate(sampleHandle, playbackRate);
+	AIL_set_sample_playback_rate(sampleHandle, playbackRate);
 	return -1;
 }
 #endif
@@ -42,7 +38,7 @@ int msx_GetSamplePlaybackRate(int sampleHandle, int* out)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			*out = imp_AIL_sample_playback_rate(sampleHandle);
+			*out = AIL_sample_playback_rate(sampleHandle);
 		}
 		else {
 			result = -1;
@@ -85,7 +81,7 @@ int msx_GetSampleVolume(int key, int* out)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(key) >= 0) {
-			*out = imp_AIL_sample_volume(key);
+			*out = AIL_sample_volume(key);
 		}
 		else {
 			r = -1;
@@ -128,7 +124,7 @@ int msx_GetSamplePan(int sampleHandle, int* out)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			*out = imp_AIL_sample_pan(sampleHandle);
+			*out = AIL_sample_pan(sampleHandle);
 		}
 		else {
 			r = -1;
@@ -171,7 +167,7 @@ int msx_GetSampleLoopCount(int sampleHandle, int* output)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			*output = imp_AIL_sample_loop_count(sampleHandle);
+			*output = AIL_sample_loop_count(sampleHandle);
 		}
 		else {
 			result = -1;
@@ -205,7 +201,7 @@ int msx_GetSamplePositionMs(int sampleHandle, int outPositionMs)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			imp_AIL_sample_ms_position(sampleHandle, outPositionMs, 0);
+			AIL_sample_ms_position(sampleHandle, outPositionMs, 0);
 		}
 		else {
 			callResult = -1;
@@ -226,7 +222,7 @@ int msx_GetSamplePosition(int sampleHandle, int* out)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			*out = imp_AIL_sample_position(sampleHandle);
+			*out = AIL_sample_position(sampleHandle);
 		}
 		else {
 			result = -1;
@@ -247,7 +243,7 @@ int msx_SetSampleMsPosition(int sampleHandle, int msPos)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			imp_AIL_set_sample_ms_position(sampleHandle, msPos);
+			AIL_set_sample_ms_position(sampleHandle, msPos);
 		}
 		else {
 			r = -1;
@@ -268,7 +264,7 @@ int msx_RegisterSampleEosCallback(int sampleHandle, int callback)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			imp_AIL_register_EOS_callback(sampleHandle, callback);
+			AIL_register_EOS_callback(sampleHandle, callback);
 		}
 		else {
 			result = -1;

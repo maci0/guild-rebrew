@@ -2,28 +2,17 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef void(__stdcall* AIL_INIT_SAMPLE_FN)(int);
-typedef void(__stdcall* AIL_END_SAMPLE_FN)(int);
-typedef void(__stdcall* AIL_SET_SAMPLE_VOLUME_FN)(int, int);
-typedef void(__stdcall* AIL_SET_SAMPLE_PAN_FN)(int, int);
-typedef void(__stdcall* AIL_SET_SAMPLE_LOOP_COUNT_FN)(int, int);
-typedef void(__stdcall* AIL_START_STREAM_FN)(int);
-typedef void(__stdcall* AIL_PAUSE_STREAM_FN)(int, int);
-typedef void(__stdcall* AIL_SET_STREAM_VOLUME_FN)(int, int);
-typedef void(__stdcall* AIL_SET_STREAM_LOOP_COUNT_FN)(int, int);
-typedef void(__stdcall* AIL_SET_STREAM_POSITION_FN)(int, int);
-typedef void(__stdcall* AIL_GET_STREAM_POSITION_FN)(int, int, int);
-extern AIL_INIT_SAMPLE_FN imp_AIL_init_sample;
-extern AIL_END_SAMPLE_FN imp_AIL_end_sample;
-extern AIL_SET_SAMPLE_VOLUME_FN imp_AIL_set_sample_volume;
-extern AIL_SET_SAMPLE_PAN_FN imp_AIL_set_sample_pan;
-extern AIL_SET_SAMPLE_LOOP_COUNT_FN imp_AIL_set_sample_loop_count;
-extern AIL_START_STREAM_FN imp_AIL_start_stream;
-extern AIL_PAUSE_STREAM_FN imp_AIL_pause_stream;
-extern AIL_SET_STREAM_VOLUME_FN imp_AIL_set_stream_volume;
-extern AIL_SET_STREAM_LOOP_COUNT_FN imp_AIL_set_stream_loop_count;
-extern AIL_SET_STREAM_POSITION_FN imp_AIL_set_stream_ms_position;
-extern AIL_GET_STREAM_POSITION_FN imp_AIL_stream_ms_position;
+__declspec(dllimport) void __stdcall AIL_init_sample(int);
+__declspec(dllimport) void __stdcall AIL_end_sample(int);
+__declspec(dllimport) void __stdcall AIL_set_sample_volume(int, int);
+__declspec(dllimport) void __stdcall AIL_set_sample_pan(int, int);
+__declspec(dllimport) void __stdcall AIL_set_sample_loop_count(int, int);
+__declspec(dllimport) void __stdcall AIL_start_stream(int);
+__declspec(dllimport) void __stdcall AIL_pause_stream(int, int);
+__declspec(dllimport) void __stdcall AIL_set_stream_volume(int, int);
+__declspec(dllimport) void __stdcall AIL_set_stream_loop_count(int, int);
+__declspec(dllimport) void __stdcall AIL_set_stream_ms_position(int, int);
+__declspec(dllimport) void __stdcall AIL_stream_ms_position(int, int, int);
 
 /* ADDRESS: GOLD 0x0042bd00 */
 int msx_InitSampleChecked(int sampleHandle)
@@ -33,7 +22,7 @@ int msx_InitSampleChecked(int sampleHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			imp_AIL_init_sample(sampleHandle);
+			AIL_init_sample(sampleHandle);
 		}
 		else {
 			r = -1;
@@ -53,7 +42,7 @@ int msx_EndSampleChecked(int sampleHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			imp_AIL_end_sample(sampleHandle);
+			AIL_end_sample(sampleHandle);
 		}
 		else {
 			r = -1;
@@ -73,7 +62,7 @@ int msx_SetSampleVolumeChecked(int sampleHandle, int volume)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			imp_AIL_set_sample_volume(sampleHandle, volume);
+			AIL_set_sample_volume(sampleHandle, volume);
 		}
 		else {
 			r = -1;
@@ -93,7 +82,7 @@ int msx_SetSamplePanChecked(int sampleHandle, int pan)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			imp_AIL_set_sample_pan(sampleHandle, pan);
+			AIL_set_sample_pan(sampleHandle, pan);
 		}
 		else {
 			r = -1;
@@ -113,7 +102,7 @@ int msx_SetSampleLoopCountChecked(int sampleHandle, int loopCount)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			imp_AIL_set_sample_loop_count(sampleHandle, loopCount);
+			AIL_set_sample_loop_count(sampleHandle, loopCount);
 		}
 		else {
 			r = -1;
@@ -133,7 +122,7 @@ int msx_StartStreamChecked(int streamHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			imp_AIL_start_stream(streamHandle);
+			AIL_start_stream(streamHandle);
 		}
 		else {
 			r = -1;
@@ -153,7 +142,7 @@ int msx_PauseStreamChecked(int streamHandle, int paused)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			imp_AIL_pause_stream(streamHandle, paused);
+			AIL_pause_stream(streamHandle, paused);
 		}
 		else {
 			r = -1;
@@ -173,7 +162,7 @@ int msx_SetStreamVolumeChecked(int streamHandle, int volume)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			imp_AIL_set_stream_volume(streamHandle, volume);
+			AIL_set_stream_volume(streamHandle, volume);
 		}
 		else {
 			r = -1;
@@ -193,7 +182,7 @@ int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			imp_AIL_set_stream_loop_count(streamHandle, loopCount);
+			AIL_set_stream_loop_count(streamHandle, loopCount);
 		}
 		else {
 			r = -1;
@@ -213,7 +202,7 @@ int msx_SetStreamPosition(int streamHandle, int positionMs)
 	result = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			imp_AIL_set_stream_ms_position(streamHandle, positionMs);
+			AIL_set_stream_ms_position(streamHandle, positionMs);
 		}
 		else {
 			result = -1;
@@ -233,7 +222,7 @@ int msx_GetStreamPosition(int streamHandle, int outPositionMs)
 	result = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			imp_AIL_stream_ms_position(streamHandle, outPositionMs, result);
+			AIL_stream_ms_position(streamHandle, outPositionMs, result);
 		}
 		else {
 			result = -1;
