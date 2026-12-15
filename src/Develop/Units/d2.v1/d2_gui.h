@@ -284,7 +284,7 @@ extern unsigned char _dpad_6a2a88[224];
 void d2_AcceptLoanOffer(char* building, char* offer);
 void d2_AddCouncilSeatMarker(int a1, void* ctx);
 int d2_AddMainMenuButton(int a1, int a2, int a3);
-int d2_AddMenuOptionButton(int a, int b, int c);
+int d2_AddMenuOptionButton(int menu_option_index, int text_resource_id, int window_id);
 void d2_AddSlotDirtyRect(int x, int y, int w, int h);
 void d2_AddToRadioGroup(int g, int id);
 int d2_AddWindowChild(int id, int win);

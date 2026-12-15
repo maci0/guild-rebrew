@@ -10,38 +10,38 @@ void* rt_CloneRoutePoints(void*);
 /* ADDRESS: GOLDDE 0x004bb580 */
 int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* unused)
 {
-	char buf[0x240];
-	OBJECT_INSTANCE* p;
-	char* prev = 0;
-	char* node;
-	int n;
-	int i;
+	char route_buffer[0x240];
+	OBJECT_INSTANCE* object_record;
+	char* previous_point = 0;
+	char* route_point;
+	int route_point_count;
+	int route_point_index;
 
 	if (response != 0) {
 		response[0] = 2;
 		response[1] = 0;
 		*(int*) (response + 6) = 0;
 	}
-	p = gm_FindRecordById(*(int*) (command + 0x10));
-	if (p == 0) {
+	object_record = gm_FindRecordById(*(int*) (command + 0x10));
+	if (object_record == 0) {
 		return -1;
 	}
-	if (p->route_points.s32 != 0) {
-		rt_FreeRoutePoints(p->route_points.vp);
-		p->route_points.s32 = 0;
+	if (object_record->route_points.s32 != 0) {
+		rt_FreeRoutePoints(object_record->route_points.vp);
+		object_record->route_points.s32 = 0;
 	}
-	n = *(int*) (command + 0x14);
-	memcpy(buf, cm_IncomingPacketData, n * 64);
-	node = buf;
+	route_point_count = *(int*) (command + 0x14);
+	memcpy(route_buffer, cm_IncomingPacketData, route_point_count * 64);
+	route_point = route_buffer;
 
-	for (i = 0; i < n; i++) {
-		*(char**) (node + 0x38) = prev;
-		*(char**) (node + 0x3c) = node + 0x40;
-		prev = node;
-		node += 0x40;
+	for (route_point_index = 0; route_point_index < route_point_count; route_point_index++) {
+		*(char**) (route_point + 0x38) = previous_point;
+		*(char**) (route_point + 0x3c) = route_point + 0x40;
+		previous_point = route_point;
+		route_point += 0x40;
 	}
-	*(int*) (buf + i * 0x40 - 4) = 0;
-	p->route_points.vp = rt_CloneRoutePoints(buf);
+	*(int*) (route_buffer + route_point_index * 0x40 - 4) = 0;
+	object_record->route_points.vp = rt_CloneRoutePoints(route_buffer);
 	if (response != 0) {
 		response[0] = 1;
 	}
