@@ -40948,3 +40948,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Use named route-point fields in the ware editor for IDs, quantities and links. Check the dialog and caller against all bound editions. Both English clients link, both rebuilt server DLLs match their originals, and strict lint and 280 tests pass. Checkpoint matches the baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Use named route-point fields in save writing, packet staging, list traversal and editor initialization. Five affected Rebrew reports agree, both English clients link, and both server build targets pass byte comparisons. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Use named route links in packet reception and the route target ID in cart processing. Both Rebrew reports match baseline, both English clients link, and both server targets pass byte comparisons. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.

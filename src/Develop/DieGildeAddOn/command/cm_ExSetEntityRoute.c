@@ -12,8 +12,8 @@ int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* u
 {
 	char route_buffer[0x240];
 	OBJECT_INSTANCE* object_record;
-	char* previous_point = 0;
-	char* route_point;
+	ROUTING_NODE* previous_point = 0;
+	ROUTING_NODE* route_point;
 	int route_point_count;
 	int route_point_index;
 
@@ -31,16 +31,16 @@ int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* u
 		object_record->route_points.s32 = 0;
 	}
 	route_point_count = *(int*) (command + 0x14);
-	memcpy(route_buffer, cm_IncomingPacketData, route_point_count * 64);
-	route_point = route_buffer;
+	memcpy(route_buffer, cm_IncomingPacketData, route_point_count * sizeof(*route_point));
+	route_point = (ROUTING_NODE*) route_buffer;
 
 	for (route_point_index = 0; route_point_index < route_point_count; route_point_index++) {
-		*(char**) (route_point + 0x38) = previous_point;
-		*(char**) (route_point + 0x3c) = route_point + 0x40;
+		route_point->prev = previous_point;
+		route_point->next = route_point + 1;
 		previous_point = route_point;
-		route_point += 0x40;
+		route_point++;
 	}
-	*(int*) (route_buffer + route_point_index * 0x40 - 4) = 0;
+	*(int*) (route_buffer + route_point_index * sizeof(*route_point) - 4) = 0;
 	object_record->route_points.vp = rt_CloneRoutePoints((ROUTING_NODE*) route_buffer);
 	if (response != 0) {
 		response[0] = 1;

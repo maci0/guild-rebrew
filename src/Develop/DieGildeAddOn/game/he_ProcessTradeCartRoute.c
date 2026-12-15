@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/route_point.h"
 #include "Develop/client_types.h"
 
 #include <string.h>
@@ -54,7 +55,8 @@ typedef struct {
 void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 {
 	TIME_JOB job;
-	char* entry;
+	ROUTING_NODE* route_point;
+	char* target_building;
 	char* entity;
 	char* found;
 	int steps[5];
@@ -96,11 +98,9 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		cm_SendCopyEntityData((int) &job);
 		return;
 	}
-	entry = gm_GetChainNodeAtIndex(rec->route_points.u32, rec->transport_route_index.u32);
-	if (entry != 0) {
-		entry = gm_SearchTable67(*(unsigned int*) (entry + 4));
-	}
-	if (entry != 0) {
+	route_point = (ROUTING_NODE*) gm_GetChainNodeAtIndex(rec->route_points.u32, rec->transport_route_index.u32);
+	target_building = route_point != 0 ? gm_SearchTable67(route_point->target_table_id) : 0;
+	if (target_building != 0) {
 		if (rec->transport_route_index.s32 == 0) {
 			previous = rec->transport_step_progress;
 			steps[0] = 0x0c;
@@ -115,8 +115,9 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 			}
 			rec->transport_step_progress = 0;
 		}
-		if (ch_IsEntityNearBuildingDoor(rec, entry) != 0 &&
-			(gm_IsWarehouse(entry) == 0 || rec->parent_entity_id.s32 == *(int*) ((char*) he_TradeCartSearchList + 1))) {
+		if (ch_IsEntityNearBuildingDoor(rec, target_building) != 0 &&
+			(gm_IsWarehouse(target_building) == 0 ||
+			 rec->parent_entity_id.s32 == *(int*) ((char*) he_TradeCartSearchList + 1))) {
 			int next_idx;
 			next = rt_CountRoutePoints(rec->route_points.u32);
 			next_idx = rec->transport_route_index.s32 + 1;
@@ -141,7 +142,7 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 			job.e36 = 2;
 			job.timestamp.d = gm_GameTimeTailWord;
 			job.f5c = *(unsigned int*) (found + 1);
-			job.f60 = *(unsigned int*) (entry + 1);
+			job.f60 = *(unsigned int*) (target_building + 1);
 			job.f9e = 1;
 			cm_SendCopyEntityData((int) &job);
 		}
