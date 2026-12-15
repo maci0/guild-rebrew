@@ -47,7 +47,7 @@ g_const_0_25
 g_game_speed_table
 g_output_share
 g_output_adjustments
-g_worker_entry_count
+gv_GraveWorkerEntryCapacityByType
 g_field_worker_count
 g_field_entry_count
 g_field_worker_count_wt0

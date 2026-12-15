@@ -11648,23 +11648,22 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002574c"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
-name = "g_worker_entry_count"
+name = "gv_GraveWorkerEntryCapacityByType"
 kind = "GLOBAL"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:14:47+00:00"
+status = "EXACT"
 
 ["SERVER.0x1002574c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "a025f9ec7af39fcebe082c859fbc51d16a0e6e397061f34b49675c1535e7ce75"
 definition_hash = "ff0f49e1166c8f7ae2cbdb199a3b18a4c4aa7722128c29c98b82515b14669215"
+input_hash = "a025f9ec7af39fcebe082c859fbc51d16a0e6e397061f34b49675c1535e7ce75"
 built_va = "0x1002574c"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1002575c"]
 file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
@@ -111748,26 +111747,25 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x1002476c"]
 type = "const int[4]"
-name = "gm_PowerOfTwoMasks"
+name = "gv_GraveWorkerEntryCapacityByType"
 size = 16
 section = ".rdata"
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_at = "2026-12-15T08:14:47+00:00"
 storage_kind = "object"
-link_symbol = "_g_worker_entry_count"
+link_symbol = "_gv_GraveWorkerEntryCapacityByType"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_worker_entry_count, 16 B). Referenced by 7 German reloc(s) (first 0x1000fea2)."
+note = "Four grave-slot worker capacities. Shared owner in game_float_constants.c. Seven German relocations, first at 0x1000fea2."
 status = "EXACT"
 
 ["SERVERDE.0x1002476c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "a65a274e62a984f407ebb40252cfd11fd450d78e689c4a02ad64906d912bd959"
-definition_hash = "049bd58566374b89882d27f721410fa50d482cf5db6a1423c3d883edfc6c43fa"
+definition_hash = "9c2099fc9d73b0a8f8304372fdadbd3cf61bcc27791915d4592fb9d460acffb3"
+input_hash = "820d910d4b4f47e73e568a207f06e3e3bce6a627a6119897c5df5d13d80b92db"
 built_va = "0x1002476c"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+writer = "verify"
 ["SERVERDE.0x1002479c"]
 type = "const int[4][4]"
 name = "gv_SlotWorkerCountTable"

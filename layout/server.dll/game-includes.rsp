@@ -282,5 +282,5 @@
 /INCLUDE:_g_output_adjustments
 /INCLUDE:_g_output_share
 /INCLUDE:_g_player_trait_ranges
-/INCLUDE:_g_worker_entry_count
+/INCLUDE:_gv_GraveWorkerEntryCapacityByType
 /INCLUDE:_mark
