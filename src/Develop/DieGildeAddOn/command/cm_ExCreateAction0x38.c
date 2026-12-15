@@ -1,10 +1,11 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int sprintf(char*, char*, ...);
+#include <stdio.h>
+
 char* ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-void ch_CreateAction(char*, int, int);
+int ch_CreateAction(char*, int, ...);
 
 /* ADDRESS: GOLD 0x004c9d00 */
 /* ADDRESS: GOLDTL 0x004ca8b0 */

@@ -12,16 +12,14 @@ struct ALLOC_CHAR_RECORD {
 /* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
-extern int gm_NextEntityId;
-extern int cm_LastEntityId;
 extern unsigned int(__stdcall* imp_timeGetTime)(void);
 
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
-int cm_ResolveSpecialEntityId(unsigned char*, int);
 unsigned short gm_AllocClientSpieler(int, int, int, int, int, int, int, int);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
-void ch_UpdateHeldObjectAttachment(struct ALLOC_CHAR_RECORD*);
 
 /* ADDRESS: GOLD 0x004cba10 */
 /* ADDRESS: GOLDTL 0x004cc590 */
@@ -48,7 +46,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 		e = 0;
 	}
 	else {
-		*(int*) (request + 0x17) = cm_ResolveSpecialEntityId(request, *(int*) (request + 0x17));
+		*(int*) (request + 0x17) = cm_ResolveSpecialEntityId((int) request, *(int*) (request + 0x17));
 		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (request + 0x17));
 		if (e == 0) {
 			return 1;
@@ -80,7 +78,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 	(*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_type) = 0xd;
 	if (request[0x21] != 0) {
 		gm_AllocObjekt((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id), request[0x21], 1);
-		ch_UpdateHeldObjectAttachment(((struct ALLOC_CHAR_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]));
+		ch_UpdateHeldObjectAttachment((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]);
 	}
 	cm_LastEntityId = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id);
 	if (response != 0) {

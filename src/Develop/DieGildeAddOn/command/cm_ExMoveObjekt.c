@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLD 0x004c7c30 */
 /* ADDRESS: GOLDTL 0x004c87d0 */
@@ -15,7 +15,7 @@ int cm_ExMoveObjekt(char* command, char* result)
 	OBJECT_INSTANCE* prev;
 	int key;
 
-	*(int*) (command + 0x14) = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x14));
+	*(int*) (command + 0x14) = cm_ResolveSpecialEntityId((int) command, *(int*) (command + 0x14));
 	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), *(int*) (command + 0x14)) == 0) {
 		return 1;
 	}
@@ -28,7 +28,7 @@ int cm_ExMoveObjekt(char* command, char* result)
 	else {
 		src = (char**) (stat + 0x178);
 	}
-	*(int*) (command + 0x10) = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x10));
+	*(int*) (command + 0x10) = cm_ResolveSpecialEntityId((int) command, *(int*) (command + 0x10));
 	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), *(int*) (command + 0x10)) == 0) {
 		return 1;
 	}
@@ -41,7 +41,7 @@ int cm_ExMoveObjekt(char* command, char* result)
 	else {
 		dst = (char**) (stat + 0x178);
 	}
-	key = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x18));
+	key = cm_ResolveSpecialEntityId((int) command, *(int*) (command + 0x18));
 	*(int*) (command + 0x18) = key;
 	prev = 0;
 	for (exist = (OBJECT_INSTANCE*) *src; exist != 0; exist = (OBJECT_INSTANCE*) exist->next) {
