@@ -16,7 +16,6 @@ extern unsigned short g_f8a11c;
 extern unsigned int g_f8a640;
 extern const char g_5fed80[];
 int shp_BuildLightTable(signed char bias);
-int sprintf(char *buffer, const char *format, ...);
 #endif
 
 /* ADDRESS: GOLDTL 0x00477520 */

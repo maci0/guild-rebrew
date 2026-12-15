@@ -15,7 +15,7 @@ void d2_SetForm(int dlg, int a);
 int io_AppendText(char*, ...);
 void amt_ProcessPrivilegeIncome(u16 id, int a, void* out);
 int gm_RandomMod(int a);
-int _ftol(void);
+int __ftol(void);
 int cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
 int cm_RequestChangeBits(int a, int b, int c, int d, int e);
 void cm_StepCommandQueue(void);

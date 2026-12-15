@@ -162,7 +162,7 @@ int gm_CheckEntityStock(int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
 int gm_CheckEntityType(void*);
-int _ftol(void);
+int __ftol(void);
 int d3_CloseBookPagerDialog(int);
 void he_RunInvitation(char *action);
 int d3_EndCameraAndUiMode(void);
@@ -479,7 +479,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 					0,
 					(char*) -1
 				);
-				e = _ftol();
+				e = __ftol();
 				d2_SetForm(f.sel.a58, 2);
 				f.v48 =
 					d2_GetWindowListItem(f.sel.a58, 2, io_AppendText((char*) (0x1a22), (int) e, f.row[0x223] + 0x130));
@@ -736,7 +736,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			f.v18 = k;
 			if (f.rows[k].a08 == 0) {
 				gm_GetHireWage((char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0), *a1, -1, 1);
-				e = _ftol();
+				e = __ftol();
 				d2_SetForm(f.rows[k].a58, 2);
 				f.v28 = d2_GetWindowListItem(
 					f.rows[k].a58,

@@ -50,7 +50,7 @@ char *he_StartHandlungSearch(int, ...);
 char *he_fn_Handlung(void);
 int d2_ShowGiftDialog(void *, void *);
 int d2_ShowChooseProfessionDialog2(void *, void *);
-int _ftol(void);
+int __ftol(void);
 int d2_ShowTxt(int, int, char *, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_minus[2];
