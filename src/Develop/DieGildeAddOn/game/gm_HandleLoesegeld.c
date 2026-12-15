@@ -39,17 +39,17 @@ int gm_RandomMod(int);
 /* ADDRESS: GOLDDE 0x0054fad0 */
 void gm_HandleLoesegeld(char* action)
 {
-	ENTITY_SLOT* v3;
-	ENTITY_SLOT* v4;
-	int v[3];
-	char buf[0x200];
-	int pkt;
-	int entity;
+	ENTITY_SLOT* hostage;
+	ENTITY_SLOT* ransom_payer;
+	int home_target_and_clear_value[3];
+	char notice_text[0x200];
+	int building_or_hostage_action;
+	int payer_entry_or_id;
 
-	v3 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
-	v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
-	if (v3 != 0 && v4 != 0) {
-		if (v3->entity_state.c != 6 && v3->entity_state.c != 7) {
+	hostage = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	ransom_payer = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
+	if (hostage != 0 && ransom_payer != 0) {
+		if (hostage->entity_state.c != 6 && hostage->entity_state.c != 7) {
 			if (((HE_ACTION_RECORD*) action)->action_state == 0 || ((HE_ACTION_RECORD*) action)->action_state == 2) {
 				if (gm_CompareGameTime(action + 0x52, (char*) &gm_GameTime) > 0) {
 					return;
@@ -72,106 +72,170 @@ void gm_HandleLoesegeld(char* action)
 				return;
 			}
 			if (d2_DialogButtonAction == LOESEGELD_PAY_ACTION) {
-				v[2] = -1;
-				pkt = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
+				home_target_and_clear_value[2] = -1;
+				building_or_hostage_action = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
 				io_FormatTextBuffer(
-					buf,
+					notice_text,
 					0x19d4,
-					v3->entity_index.u16,
+					hostage->entity_index.u16,
 					((HE_ACTION_RECORD*) action)->f_b4.s32,
-					v3->entity_index.u16
+					hostage->entity_index.u16
 				);
-				he_PostEntityMessage(v4->entity_id.s32, v4->entity_id.s32, (int) buf, 0, 0x5fa, 0);
-				if (pkt != 0) {
-					cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
-					cm_AppendPacketFieldDelta(4, 1, (pkt - (int) cm_PacketDeltaBase) + 0x65, &v[2]);
+				he_PostEntityMessage(
+					ransom_payer->entity_id.s32,
+					ransom_payer->entity_id.s32,
+					(int) notice_text,
+					0,
+					0x5fa,
+					0
+				);
+				if (building_or_hostage_action != 0) {
+					cm_BeginPacketFieldDelta(
+						(char*) building_or_hostage_action,
+						*(int*) (building_or_hostage_action + 1)
+					);
+					cm_AppendPacketFieldDelta(
+						4,
+						1,
+						(building_or_hostage_action - (int) cm_PacketDeltaBase) + 0x65,
+						&home_target_and_clear_value[2]
+					);
 					cm_RequestChangeAttribute();
 				}
-				cm_SendBlockCharacter(v3->entity_id.s32, -(int) v3->f_1b1.u8, 0);
+				cm_SendBlockCharacter(hostage->entity_id.s32, -(int) hostage->f_1b1.u8, 0);
 				cm_RequestTransferCurrencyNoKill(
-					v4->entity_id.s32,
-					v3->entity_id.s32,
+					ransom_payer->entity_id.s32,
+					hostage->entity_id.s32,
 					gm_ActiveTownIndex,
 					((HE_ACTION_RECORD*) action)->f_b4.s32
 				);
-				if (v3->character_instance.s32 != 0 && he_GetEntityHomeTarget((char*) v3, &v[1], &v[0], 0) != 0) {
-					ch_StartMovement(v3->entity_id.s32, v[1], v[0], 0, 0, "L\xf6segeld");
+				if (hostage->character_instance.s32 != 0 && he_GetEntityHomeTarget(
+																(char*) hostage,
+																&home_target_and_clear_value[1],
+																&home_target_and_clear_value[0],
+																0
+															) != 0) {
+					ch_StartMovement(
+						hostage->entity_id.s32,
+						home_target_and_clear_value[1],
+						home_target_and_clear_value[0],
+						0,
+						0,
+						"L\xf6segeld"
+					);
 				}
-				if (pkt != 0) {
-					entity = gm_GetEntityTableEntry((char*) v4);
-					cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
+				if (building_or_hostage_action != 0) {
+					payer_entry_or_id = gm_GetEntityTableEntry((char*) ransom_payer);
+					cm_BeginPacketFieldDelta(
+						(char*) building_or_hostage_action,
+						*(int*) (building_or_hostage_action + 1)
+					);
 					cm_AppendPacketFieldValue(4, 1, 0x69, (action + 0xb4));
 					cm_RequestChangeAttribute();
-					if (entity != 0) {
-						*(int*) (entity + 0x20) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
+					if (payer_entry_or_id != 0) {
+						*(int*) (payer_entry_or_id + 0x20) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
 					}
-					*(int*) (pkt + 0x4d) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
+					*(int*) (building_or_hostage_action + 0x4d) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
 				}
 				((HE_ACTION_RECORD*) action)->action_state = 3;
 				goto done_case1;
 			}
 			if (d2_DialogButtonAction == 1) {
-				pkt = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
-				if (pkt == 0) {
+				building_or_hostage_action = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
+				if (building_or_hostage_action == 0) {
 					break;
 				}
-				io_FormatTextBuffer(buf, 0x19d5, v3->entity_index.u16);
-				entity = v4->entity_id.s32;
-				he_MessageBoxQuickjump(entity, entity, buf, 0, 0x5f0, *(int*) (pkt + 1), -1, 0, 0);
+				io_FormatTextBuffer(notice_text, 0x19d5, hostage->entity_index.u16);
+				payer_entry_or_id = ransom_payer->entity_id.s32;
+				he_MessageBoxQuickjump(
+					payer_entry_or_id,
+					payer_entry_or_id,
+					notice_text,
+					0,
+					0x5f0,
+					*(int*) (building_or_hostage_action + 1),
+					-1,
+					0,
+					0
+				);
 			}
 		done_case1:
 			((HE_ACTION_RECORD*) action)->action_state = -1;
 			return;
 		case 2:
 			if ((unsigned short) gm_RandomMod(100) > 0x14) {
-				v[1] = -1;
-				pkt = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
-				if (pkt == 0) {
+				home_target_and_clear_value[1] = -1;
+				building_or_hostage_action = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
+				if (building_or_hostage_action == 0) {
 					break;
 				}
 				io_FormatTextBuffer(
-					buf,
+					notice_text,
 					0x19d4,
-					v3->entity_index.u16,
+					hostage->entity_index.u16,
 					((HE_ACTION_RECORD*) action)->f_b4.s32,
-					v3->entity_index.u16
+					hostage->entity_index.u16
 				);
-				he_PostEntityMessage(v4->entity_id.s32, ((HE_ACTION_RECORD*) action)->f_10, (int) buf, 0, 0x5fa, 0);
-				cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
-				cm_AppendPacketFieldDelta(4, 1, (pkt - (int) cm_PacketDeltaBase) + 0x65, &v[1]);
+				he_PostEntityMessage(
+					ransom_payer->entity_id.s32,
+					((HE_ACTION_RECORD*) action)->f_10,
+					(int) notice_text,
+					0,
+					0x5fa,
+					0
+				);
+				cm_BeginPacketFieldDelta((char*) building_or_hostage_action, *(int*) (building_or_hostage_action + 1));
+				cm_AppendPacketFieldDelta(
+					4,
+					1,
+					(building_or_hostage_action - (int) cm_PacketDeltaBase) + 0x65,
+					&home_target_and_clear_value[1]
+				);
 				cm_RequestChangeAttribute();
-				cm_SendBlockCharacter(v3->entity_id.s32, -(int) v3->f_1b1.u8, 0);
+				cm_SendBlockCharacter(hostage->entity_id.s32, -(int) hostage->f_1b1.u8, 0);
 				cm_RequestTransferCurrencyNoKill(
-					v4->entity_id.s32,
-					v3->entity_id.s32,
+					ransom_payer->entity_id.s32,
+					hostage->entity_id.s32,
 					gm_ActiveTownIndex,
 					((HE_ACTION_RECORD*) action)->f_b4.s32
 				);
-				if (v3->character_instance.s32 != 0 && he_GetEntityHomeTarget((char*) v3, &v[2], &v[0], 0) != 0) {
-					ch_StartMovement(v3->entity_id.s32, v[2], v[0], 0, 0, "L\xf6segeld");
+				if (hostage->character_instance.s32 != 0 && he_GetEntityHomeTarget(
+																(char*) hostage,
+																&home_target_and_clear_value[2],
+																&home_target_and_clear_value[0],
+																0
+															) != 0) {
+					ch_StartMovement(
+						hostage->entity_id.s32,
+						home_target_and_clear_value[2],
+						home_target_and_clear_value[0],
+						0,
+						0,
+						"L\xf6segeld"
+					);
 				}
-				cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
+				cm_BeginPacketFieldDelta((char*) building_or_hostage_action, *(int*) (building_or_hostage_action + 1));
 				cm_AppendPacketFieldValue(4, 1, 0x69, (action + 0xb4));
 				cm_RequestChangeAttribute();
-				entity = gm_GetEntityTableEntry((char*) v4);
-				if (entity != 0) {
-					*(int*) (entity + 0x20) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
+				payer_entry_or_id = gm_GetEntityTableEntry((char*) ransom_payer);
+				if (payer_entry_or_id != 0) {
+					*(int*) (payer_entry_or_id + 0x20) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
 				}
-				*(int*) (pkt + 0x4d) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
+				*(int*) (building_or_hostage_action + 0x4d) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
 				((HE_ACTION_RECORD*) action)->action_state = 3;
 				return;
 			}
-			io_FormatTextBuffer(buf, 0x19d5, v3->entity_index.u16);
-			entity = v4->entity_id.s32;
-			he_PostEntityMessage(entity, entity, (int) buf, 0, 0x5fb, 0);
+			io_FormatTextBuffer(notice_text, 0x19d5, hostage->entity_index.u16);
+			payer_entry_or_id = ransom_payer->entity_id.s32;
+			he_PostEntityMessage(payer_entry_or_id, payer_entry_or_id, (int) notice_text, 0, 0x5fb, 0);
 			he_FreeAction(action);
 			return;
 		case 3:
-			pkt = he_StartHandlungSearch(1, 0, 0x3d);
-			if (pkt != 0) {
-				while (*(int*) (pkt + 0xac) != ((HE_ACTION_RECORD*) action)->f_ac.s32) {
-					pkt = he_fn_Handlung();
-					if (pkt != 0) {
+			building_or_hostage_action = he_StartHandlungSearch(1, 0, 0x3d);
+			if (building_or_hostage_action != 0) {
+				while (*(int*) (building_or_hostage_action + 0xac) != ((HE_ACTION_RECORD*) action)->f_ac.s32) {
+					building_or_hostage_action = he_fn_Handlung();
+					if (building_or_hostage_action != 0) {
 						continue;
 					}
 					he_FreeAction(action);
