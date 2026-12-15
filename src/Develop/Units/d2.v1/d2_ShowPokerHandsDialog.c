@@ -1,19 +1,19 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Locations_zigeuner_poker2[26];
 extern s_1015f4c d2_WindowMetricsView[];
 
-int d2_LoadForm(int, int, char *);
+int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-void d2_CreateButtonRow(int, int, int *, int, ...);
-int d2_CreateWindowScrollbar(int, int, int, int, int, int *, int *, int *);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_SetElementFont(int, int);
-int main_RunFrameLoop(void *, int);
+int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE)
@@ -44,135 +44,148 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLDDE 0x005c90e0 */
 void d2_ShowPokerHandsDialog(void)
 {
-  int v2, v3, v4, v5, v6, v7, v8;
-  v2 = d2_LoadForm(0,0,str_Locations_zigeuner_poker2);
-  if (v2 == -1)
-    return;
-  d2_SetOverlayAnimation(0,0);
-  d2_CenterDialogWindows(v2);
-  d2_SetForm(v2,1);
-  io_AppendText((char *)0x423e);
-  d2_SetForm(v2,3);
-  d2_CreateButtonRow((d2_CurrentWindowId),0,&v4,1,(*(char **)POKER_BUTTON_TEXT));
-  d2_SetForm(v2,2);
-  v8 = *(int *)((d2_CurrentWindowId) * 0x3cc + (int) d2_WindowMetricsView) - 0xd2;
-  v3 = (d2_CurrentWindowId);
-  d2_SetForm(v2,4);
-  d2_CreateWindowScrollbar(0,0,(d2_CurrentWindowId),v3,0x35,&v7,&v6,&v5);
-  d2_SetForm(v2,2);
-  io_AppendText((char *)0x4247);
-  io_AppendText((char *)0x4248);
-  v3 = d2_AddElementToWindow(5,0xa0,0x779,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0xa0,0x77a,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0xa0,0x77f,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_060 = 1;
-  v3 = d2_AddElementToWindow(0x65,0xa0,0x784,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_060 = 1;
-  v3 = d2_AddElementToWindow(0x85,0xa0,0x78a,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_060 = 1;
-  v3 = d2_ShowTxt(0xcb,0xc9,(*(char **)POKER_TEXT_0),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  v3 = d2_AddElementToWindow(5,0x10d,0x779,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0x10d,0x77a,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0x10d,0x785,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x65,0x10d,0x786,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x85,0x10d,0x78a,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_060 = 1;
-  v3 = d2_ShowTxt(0xcb,0x136,(*(char **)POKER_TEXT_1),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  v3 = d2_AddElementToWindow(5,0x17a,0x781,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0x17a,0x782,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0x17a,0x783,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x65,0x17a,0x777,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_060 = 1;
-  v3 = d2_AddElementToWindow(0x85,0x17a,0x77b,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_060 = 1;
-  v3 = d2_ShowTxt(0xcb,0x1a3,(*(char **)POKER_TEXT_2),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  v3 = d2_AddElementToWindow(5,0x1e7,0x775,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0x1e7,0x77a,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0x1e7,0x77f,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x65,0x1e7,0x782,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x85,0x1e7,0x786,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_ShowTxt(0xcb,0x210,(*(char **)POKER_TEXT_3),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  v3 = d2_AddElementToWindow(5,0x254,0x781,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0x254,0x782,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0x254,0x783,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x65,0x254,0x789,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x85,0x254,0x78a,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_ShowTxt(0xcb,0x27d,(*(char **)POKER_TEXT_4),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  v3 = d2_AddElementToWindow(5,0x2c1,0x777,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0x2c1,0x77b,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0x2c1,0x783,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x65,0x2c1,0x787,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x85,0x2c1,0x78b,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_ShowTxt(0xcb,0x2ea,(*(char **)POKER_TEXT_5),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  v3 = d2_AddElementToWindow(5,0x32e,0x789,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0x32e,0x78a,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0x32e,0x78b,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x65,0x32e,0x78c,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x85,0x32e,0x77b,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_060 = 1;
-  v3 = d2_ShowTxt(0xcb,0x357,(*(char **)POKER_TEXT_6),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  v3 = d2_AddElementToWindow(5,0x39b,0x778,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x25,0x39b,0x77c,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x45,0x39b,0x780,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x65,0x39b,0x784,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_AddElementToWindow(0x85,0x39b,0x788,(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].value_03c = 1;
-  v3 = d2_ShowTxt(0xcb,0x3c4,(*(char **)POKER_TEXT_7),(d2_CurrentWindowId));
-  ((D2_CONTROL_TL *)d2_Controls)[v3].width = v8;
-  d2_SetElementFont(v3,0x54);
-  d2_DialogButtonAction = 1;
-  *(int *)((char*) &d2_WindowMetricsView[d2_CurrentWindowId] + 0x248) += 8;
-  do {
-    if ((io_RightButtonReleased))
-      (d2_DialogCloseRequested) = 1;
-    if ((d2_DialogButtonAction != -1) && ((d2_CurrentElementId) == v4))
-      (d2_DialogCloseRequested) = 1;
-  } while (main_RunFrameLoop((void *)d2_ShowPokerHandsDialog,0x777c7));
-  d2_DestroyForm(v2);
+	int dialog_id, content_window_or_control_id, close_button_id, scroll_count_label, scroll_up_control,
+		scroll_down_control, description_width;
+	dialog_id = d2_LoadForm(0, 0, str_Locations_zigeuner_poker2);
+	if (dialog_id == -1) {
+		return;
+	}
+	d2_SetOverlayAnimation(0, 0);
+	d2_CenterDialogWindows(dialog_id);
+	d2_SetForm(dialog_id, 1);
+	io_AppendText((char*) 0x423e);
+	d2_SetForm(dialog_id, 3);
+	d2_CreateButtonRow((d2_CurrentWindowId), 0, &close_button_id, 1, (*(char**) POKER_BUTTON_TEXT));
+	d2_SetForm(dialog_id, 2);
+	description_width = *(int*) ((d2_CurrentWindowId) * 0x3cc + (int) d2_WindowMetricsView) - 0xd2;
+	content_window_or_control_id = (d2_CurrentWindowId);
+	d2_SetForm(dialog_id, 4);
+	d2_CreateWindowScrollbar(
+		0,
+		0,
+		(d2_CurrentWindowId),
+		content_window_or_control_id,
+		0x35,
+		&scroll_down_control,
+		&scroll_up_control,
+		&scroll_count_label
+	);
+	d2_SetForm(dialog_id, 2);
+	io_AppendText((char*) 0x4247);
+	io_AppendText((char*) 0x4248);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0xa0, 0x779, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0xa0, 0x77a, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0xa0, 0x77f, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0xa0, 0x784, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0xa0, 0x78a, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0xc9, (*(char**) POKER_TEXT_0), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0x10d, 0x779, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x10d, 0x77a, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x10d, 0x785, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x10d, 0x786, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x10d, 0x78a, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0x136, (*(char**) POKER_TEXT_1), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0x17a, 0x781, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x17a, 0x782, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x17a, 0x783, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x17a, 0x777, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x17a, 0x77b, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0x1a3, (*(char**) POKER_TEXT_2), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0x1e7, 0x775, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x1e7, 0x77a, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x1e7, 0x77f, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x1e7, 0x782, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x1e7, 0x786, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0x210, (*(char**) POKER_TEXT_3), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0x254, 0x781, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x254, 0x782, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x254, 0x783, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x254, 0x789, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x254, 0x78a, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0x27d, (*(char**) POKER_TEXT_4), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0x2c1, 0x777, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x2c1, 0x77b, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x2c1, 0x783, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x2c1, 0x787, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x2c1, 0x78b, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0x2ea, (*(char**) POKER_TEXT_5), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0x32e, 0x789, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x32e, 0x78a, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x32e, 0x78b, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x32e, 0x78c, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x32e, 0x77b, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_060 = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0x357, (*(char**) POKER_TEXT_6), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	content_window_or_control_id = d2_AddElementToWindow(5, 0x39b, 0x778, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x25, 0x39b, 0x77c, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x45, 0x39b, 0x780, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x65, 0x39b, 0x784, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_AddElementToWindow(0x85, 0x39b, 0x788, (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].value_03c = 1;
+	content_window_or_control_id = d2_ShowTxt(0xcb, 0x3c4, (*(char**) POKER_TEXT_7), (d2_CurrentWindowId));
+	((D2_CONTROL_TL*) d2_Controls)[content_window_or_control_id].width = description_width;
+	d2_SetElementFont(content_window_or_control_id, 0x54);
+	d2_DialogButtonAction = 1;
+	*(int*) ((char*) &d2_WindowMetricsView[d2_CurrentWindowId] + 0x248) += 8;
+	do {
+		if ((io_RightButtonReleased)) {
+			(d2_DialogCloseRequested) = 1;
+		}
+		if ((d2_DialogButtonAction != -1) && ((d2_CurrentElementId) == close_button_id)) {
+			(d2_DialogCloseRequested) = 1;
+		}
+	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
+	d2_DestroyForm(dialog_id);
 }
