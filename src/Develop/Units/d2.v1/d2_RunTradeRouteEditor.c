@@ -11,7 +11,6 @@ extern char* d2_SelectedRoutePointObj;
 void rt_FreeRoutePoints(void*);
 void d2_AddRoutePointMarker(void*, void*, void*, void*);
 void d2_PollRadioSlots(void);
-void d2_EditRoutePointDialog(int, void*);
 void d2_RunRoutingSettingsDialog(void*, void*);
 void d2_UpdateAllRoutePointImages(void);
 void d2_UpdateRouteMapControlStates(void*, void*);
@@ -118,7 +117,7 @@ int d2_RunTradeRouteEditor(char* obj)
 				if (d2_RouteRadioGroupId != -1) {
 					v = *(int*) (d2_RouteRadioGroupId * 35 * 4 + ADDR_102CBC8);
 					if (v != -1) {
-						d2_EditRoutePointDialog(*(int*) (0x10058a4 + v * 8), town);
+						d2_EditRoutePointDialog(*(ROUTING_NODE**) (0x10058a4 + v * 8), (int*) town);
 					}
 				}
 			}

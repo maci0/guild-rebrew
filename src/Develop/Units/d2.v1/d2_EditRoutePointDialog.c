@@ -1,7 +1,7 @@
-#include "Develop/Units/vfs/txt_text_entries.h"
-#include "Develop/Units/d2.v1/d2_route_state.h"
-#include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_radio_slot.h"
+#include "Develop/Units/d2.v1/d2_route_state.h"
+#include "Develop/Units/vfs/txt_text_entries.h" /* NOLINT(readability-duplicate-include): MSVC needs the text table declaration. */
 #ifdef REBREW_GOLD
 #define BUILDING_PROTOTYPE_ENTITY_CHAR
 #endif
@@ -32,7 +32,6 @@ int io_AppendText(char*, ...);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 char* gm_QueryEntities(int, int, int, ...);
 int gm_GetStorageSlotCapacity(int, int);
-int d2_ShowTxt(int, int, char*, int);
 void d2_SetElementValue(int, ...);
 int main_RunFrameLoop(void*, int);
 int d2_CreateRouteWareSlot(unsigned short*, int, int, int, int, int, int, int*);
@@ -57,20 +56,20 @@ void d2_ClearRouteMarkerSlot(int);
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
 #define POINT_CLEAR_GROUP d2_ClearRouteMarkerGroup
 #define POINT_BUILDING_TABLE g_entity_type_table
-#define POINT_FIELD(index, field, offset) (*(int*)((char*)&d2_Controls[index] + (offset)))
-#define POINT_WIDTH(index) (*(unsigned short*)&d2_Controls[index].w)
+#define POINT_FIELD(index, field, offset) (*(int*) ((char*) &d2_Controls[index] + (offset)))
+#define POINT_WIDTH(index) (*(unsigned short*) &d2_Controls[index].w)
 #else
 #define POINT_BUILDING_TABLE lpGebaeudePROT
 #define POINT_FORM_WINDOW d2_GetFormWindow
 #define POINT_VISIBILITY d2_SetGroupVisibility
 #define POINT_CLEAR_SLOT d2_ClearRoutePointSlot
 #define POINT_CLEAR_GROUP d2_ResetRouteRadioGroup
-#define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*)d2_Controls)[index].field)
-#define POINT_WIDTH(index) (((D2_CONTROL_TL*)d2_Controls)[index].width)
+#define POINT_FIELD(index, field, offset) (((D2_CONTROL_TL*) d2_Controls)[index].field)
+#define POINT_WIDTH(index) (((D2_CONTROL_TL*) d2_Controls)[index].width)
 #endif
 /* ADDRESS: GOLDTL 0x004bf1b0 */
 /* ADDRESS: GOLDDE 0x004acd30 */
-void d2_EditRoutePointDialog(int* route_point, int* uiContext)
+void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 {
 	int counts[3] = {1, 2, 3};
 	int icons[3];
@@ -81,7 +80,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	int ids[8];
 	int currentId;
 	int enabled;
-	int* cur;
+	int* selected_ware_id;
 	int* node;
 	char* rec;
 	char* tbl;
@@ -97,14 +96,14 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	int i;
 	int k;
 
-	cur = 0;
+	selected_ware_id = 0;
 	node = 0;
-	tbl = gm_SearchTable67(route_point[1]);
-	rec = gm_FindRecordById(route_point[0]);
+	tbl = gm_SearchTable67(route_point->target_table_id);
+	rec = gm_FindRecordById(route_point->owner_entity_id);
 	if (rec == 0 || tbl == 0) {
 		return;
 	}
-	POINT_VISIBILITY(uiContext[0], 0);
+	POINT_VISIBILITY(ui_context[0], 0);
 	types = (char*) &((BUILDING_PROTOTYPE*) POINT_BUILDING_TABLE)[*(unsigned char*) tbl];
 	h = d2_LoadForm(0, 0, "misc/routing_edit_point");
 	d2_CenterDialogWindows(h);
@@ -177,18 +176,20 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 			d2_SetElementEnabled(selB, enabled);
 			for (i = 0; i < 3; i++) {
 				n = nodeA[i][1];
-				if (n == -1 && route_point[2 + i * 2] != 0) {
+				if (n == -1 && route_point->upper_ware_slots.slots[i].ware_id != 0) {
 					d2_CreateRouteWareSlot(
 						(unsigned short*) rec,
 						(int) item,
-						route_point[2 + i * 2],
+						route_point->upper_ware_slots.slots[i].ware_id,
 						i,
 						0,
 						0,
 						first,
 						&nodeA[i][0]
 					);
-					k = route_point[3 + i * 2] < 1 ? 1 : route_point[3 + i * 2];
+					k = route_point->upper_ware_slots.slots[i].quantity < 1
+							? 1
+							: route_point->upper_ware_slots.slots[i].quantity;
 					n = nodeA[i][1];
 					d2_SetElementValue(n, 1, value, k);
 				}
@@ -198,18 +199,20 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 			}
 			for (i = 0; i < 3; i++) {
 				n = nodeB[i][1];
-				if (n == -1 && route_point[8 + i * 2] != 0) {
+				if (n == -1 && route_point->lower_ware_slots.slots[i].ware_id != 0) {
 					d2_CreateRouteWareSlot(
 						(unsigned short*) rec,
 						(int) item,
-						route_point[8 + i * 2],
+						route_point->lower_ware_slots.slots[i].ware_id,
 						i,
 						0,
 						0x6e,
 						first,
 						&nodeB[i][0]
 					);
-					k = route_point[9 + i * 2] < 1 ? 1 : route_point[9 + i * 2];
+					k = route_point->lower_ware_slots.slots[i].quantity < 1
+							? 1
+							: route_point->lower_ware_slots.slots[i].quantity;
 					n = nodeB[i][1];
 					d2_SetElementValue(n, 1, value, k);
 				}
@@ -222,48 +225,48 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				currentId = d2_CurrentElementId;
 				for (i = 0; i < 3; i++) {
 					if (icons[i] != -1 && icons[i] == currentId) {
-						cur = &route_point[2 + i * 2];
+						selected_ware_id = &route_point->upper_ware_slots.slots[i].ware_id;
 						node = &nodeA[i][0];
 						kind = 1;
 					}
 				}
 				for (i = 0; i < 3; i++) {
 					if (labels[i] != -1 && labels[i] == currentId) {
-						cur = &route_point[8 + i * 2];
+						selected_ware_id = &route_point->lower_ware_slots.slots[i].ware_id;
 						node = &nodeB[i][0];
 						kind = 2;
 					}
 				}
-				if (cur != 0) {
+				if (selected_ware_id != 0) {
 					POINT_VISIBILITY(h, 0);
 					if (kind == 1) {
-						n = *cur;
+						n = *selected_ware_id;
 						if (*types == 0x0a) {
 							k = d2_ChooseRoutingGood(tbl, 1, n);
 						}
 						else {
 							k = d2_ShowRoutingChooseGoodDialog(tbl, 1, n);
 						}
-						*cur = k;
+						*selected_ware_id = k;
 						if (n != k) {
 							d2_DestroyElementTriple(node);
 						}
 					}
 					else {
-						*cur = d2_RunChooseRoutingGoodDialog(rec, (int) d2_ActiveRouteListHead);
+						*selected_ware_id = d2_RunChooseRoutingGoodDialog(rec, (int) d2_ActiveRouteListHead);
 					}
 					POINT_VISIBILITY(h, 1);
-					cur = 0;
+					selected_ware_id = 0;
 				}
 				if (d2_CurrentElementId == selB) {
-					k = d2_FindRadioSlotByValue(route_point);
+					k = d2_FindRadioSlotByValue((int) route_point);
 					if (k != -1) {
 						POINT_CLEAR_SLOT(k);
 					}
 					POINT_CLEAR_GROUP();
 					d2_BuildRadioGroupFromSlots();
-					if (route_point == (int*) d2_ActiveRouteListHead) {
-						d2_ActiveRouteListHead = (ROUTING_NODE*) route_point[0xf];
+					if (route_point == d2_ActiveRouteListHead) {
+						d2_ActiveRouteListHead = route_point->next;
 					}
 					m_UnlinkAndFreeNode((char*) route_point);
 					for (i = 0; i < 8; i++) {
@@ -273,10 +276,10 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 					}
 					d2_RouteRadioSlotCount = 0;
 					POINT_CLEAR_GROUP();
-					route_point = (int*) d2_ActiveRouteListHead;
+					route_point = d2_ActiveRouteListHead;
 					while (route_point != 0) {
-						d2_AddRoutePointMarker(uiContext, rec, (int) d2_ActiveRouteListHead, (int) route_point);
-						route_point = (int*) route_point[0xf];
+						d2_AddRoutePointMarker(ui_context, rec, (int) d2_ActiveRouteListHead, (int) route_point);
+						route_point = route_point->next;
 					}
 					d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);
 					d2_DialogCloseRequested = 1;
@@ -287,16 +290,16 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	if (route_point != 0) {
 		for (i = 0; i < 3; i++) {
 			if (nodeA[i][1] != -1) {
-				*(int*) ((char*) route_point + 0xc + i * 8) = d2_GetControlValue(nodeA[i][1]);
+				route_point->upper_ware_slots.slots[i].quantity = d2_GetControlValue(nodeA[i][1]);
 			}
 		}
 		for (i = 0; i < 3; i++) {
 			if (nodeB[i][1] != -1) {
-				*(int*) ((char*) route_point + 0x24 + i * 8) = d2_GetControlValue(nodeB[i][1]);
+				route_point->lower_ware_slots.slots[i].quantity = d2_GetControlValue(nodeB[i][1]);
 			}
 		}
 	}
 	d2_DestroyForm(h);
-	POINT_VISIBILITY(uiContext[0], 1);
+	POINT_VISIBILITY(ui_context[0], 1);
 }
 unsigned char _dpad_772908[1032];
