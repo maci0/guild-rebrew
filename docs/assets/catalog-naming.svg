@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="828" viewBox="0 0 715 828" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Function and data naming</title>
-<desc id="description">Europa1400Gold.exe · 3,604 / 4,445 C matches. Functions: 4,178 named, 267 generated, 0 unnamed. Europa1400Gold.exe · 3,604 / 4,445 C matches. Data: 2,647 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,634 / 5,249 C matches. Functions: 5,163 named, 86 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,634 / 5,249 C matches. Data: 3,573 named, 0 generated, 0 unnamed. GildeGold_TL.exe · 3,990 / 4,864 C matches. Functions: 4,498 named, 366 generated, 0 unnamed. GildeGold_TL.exe · 3,990 / 4,864 C matches. Data: 3,236 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Data: 653 named, 0 generated, 5 unnamed. server_de.dll · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Data: 790 named, 0 generated, 0 unnamed.</desc>
+<desc id="description">Europa1400Gold.exe · 3,604 / 4,445 C matches. Functions: 4,178 named, 267 generated, 0 unnamed. Europa1400Gold.exe · 3,604 / 4,445 C matches. Data: 2,647 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,634 / 5,249 C matches. Functions: 5,163 named, 86 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,634 / 5,249 C matches. Data: 3,573 named, 0 generated, 0 unnamed. GildeGold_TL.exe · 3,990 / 4,864 C matches. Functions: 4,498 named, 366 generated, 0 unnamed. GildeGold_TL.exe · 3,990 / 4,864 C matches. Data: 3,236 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Data: 653 named, 0 generated, 5 unnamed. server_de.dll · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Data: 793 named, 0 generated, 0 unnamed.</desc>
 <rect width="715" height="828" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#251814">Function and data naming</text>
@@ -78,7 +78,7 @@
 <rect x="40" y="722" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="722" width="635.00" height="10" fill="#0f7a42"/>
 <text x="40" y="761" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="761" font-size="15" fill="#0f7a42" text-anchor="end">790</text>
+<text x="363" y="761" font-size="15" fill="#0f7a42" text-anchor="end">793</text>
 <text x="522" y="761" font-size="15" fill="#a67600" text-anchor="end">0</text>
 <text x="675" y="761" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="770" width="635" height="10" fill="#efeae2"/>
