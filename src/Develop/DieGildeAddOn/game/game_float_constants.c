@@ -51,7 +51,7 @@ __declspec(selectany) const int g_field_worker_count_wt3[4] = {0, 0, 0, 2};
 
 __declspec(selectany) const float g_const_42_0 = 42.0f;
 
-__declspec(selectany) const float g_const_21_0 = 21.0f;
+__declspec(selectany) const float gv_WorkerStatSeedStep = 21.0f;
 
 __declspec(selectany) const double g_const_half = 0.5;
 

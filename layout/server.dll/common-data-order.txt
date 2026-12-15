@@ -55,7 +55,7 @@ g_field_worker_count_wt1
 g_field_worker_count_wt2
 g_field_worker_count_wt3
 g_const_42_0
-g_const_21_0
+gv_WorkerStatSeedStep
 _real@4@40028000000000000000
 _real@4@40018000000000000000
 g_const_half

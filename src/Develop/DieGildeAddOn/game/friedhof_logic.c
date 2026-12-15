@@ -483,7 +483,7 @@ int gv_SpawnEntities(void* entity, int count)
 			for (attribute_index = 0; attribute_index < 5; attribute_index++) {
 				random_value = gm_RandomMod(8) & 0xffff;
 				*(unsigned char*) (attribute_index + *(int*) ((char*) slot + 0x10) + 0x24) =
-					(unsigned char) ((float) random_value * g_const_21_0 + g_const_42_0);
+					(unsigned char) ((float) random_value * gv_WorkerStatSeedStep + g_const_42_0);
 			}
 			*(int*) (*(int*) ((char*) slot + 0x10) + 0x2c) = (gm_RandomMod(9) & 0xffff) + 1;
 			*(int*) (*(int*) ((char*) slot + 0x10) + 0x30) = (gm_RandomMod(2) & 0xffff) + 1;

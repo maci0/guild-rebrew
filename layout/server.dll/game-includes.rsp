@@ -261,7 +261,7 @@
 /INCLUDE:_gm_RandUnitScale
 /INCLUDE:_gm_ItemMakerWeightReciprocal
 /INCLUDE:_gm_InitialExtraTraitBias
-/INCLUDE:_g_const_21_0
+/INCLUDE:_gv_WorkerStatSeedStep
 /INCLUDE:_gm_ItemPriceResultMultiplier
 /INCLUDE:_g_const_42_0
 /INCLUDE:_gm_InitialExtraTraitScale

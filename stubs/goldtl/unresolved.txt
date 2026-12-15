@@ -12020,7 +12020,7 @@ friedhof_logic.c.obj : error LNK2001: unresolved external symbol _g_worker_entry
 friedhof_logic.c.obj : error LNK2001: unresolved external symbol _gv_SlotWorkerCountTable
 friedhof_logic.c.obj : error LNK2001: unresolved external symbol _g_const_42_0
 spiel.c.obj : error LNK2001: unresolved external symbol _g_const_42_0
-friedhof_logic.c.obj : error LNK2001: unresolved external symbol _g_const_21_0
+friedhof_logic.c.obj : error LNK2001: unresolved external symbol _gv_WorkerStatSeedStep
 friedhof_logic.c.obj : error LNK2001: unresolved external symbol _gv_FieldEntryCapacity
 gv_SaveGraveyardField.c.obj : error LNK2001: unresolved external symbol _gv_FieldEntryCapacity
 loadsave.c.obj : error LNK2001: unresolved external symbol _gv_FieldEntryCapacity

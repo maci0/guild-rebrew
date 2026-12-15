@@ -111,7 +111,7 @@ extern double g_const_0_001; /* 0x100256D0 */
 /* ADDRESS: SERVER 0x10025718 */
 extern int cm_GameSpeedTickMs[5];                /* 0x10025718 */
 extern float g_const_42_0;                       /* 0x100257BC */
-extern float g_const_21_0;                       /* 0x100257C0 */
+extern float gv_WorkerStatSeedStep;              /* 0x100257C0 */
 extern double g_const_half;                      /* 0x100257D0 */
 extern double g_const_0_2;                       /* 0x10025810 */
 extern float g_const_0_6;                        /* 0x10025F88 */
