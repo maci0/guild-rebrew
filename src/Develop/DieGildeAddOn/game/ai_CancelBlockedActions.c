@@ -21,43 +21,50 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 /* ADDRESS: GOLDDE 0x00476d30 */
-void ai_CancelBlockedActions(ENTITY_SLOT* e, int k)
+void ai_CancelBlockedActions(ENTITY_SLOT* workshop_entity, int action_kind)
 {
-	HE_ACTION_RECORD* q;
+	HE_ACTION_RECORD* blocked_action;
 	int found;
-	int i;
+	int plan_index;
+	int entity_slot_index;
 
-	for (q = he_StartHandlungSearch(2, 0, k, 3, *(int*) (e->home_building.p + 1)); q != 0; q = he_fn_Handlung()) {
+	for (blocked_action = he_StartHandlungSearch(2, 0, action_kind, 3, *(int*) (workshop_entity->home_building.p + 1));
+		 blocked_action != 0;
+		 blocked_action = he_fn_Handlung()) {
 		found = 0;
-		if (k == 4) { /* NOLINT(bugprone-branch-clone): preserve the native action-kind branch order. */
-			for (i = 0; i < ai_ProductionGoodsCount; i++) {
-				if (ai_ProductionGoodsPlans[i].goods_id == q->f_ac.u16 && !(ai_ProductionGoodsPlans[i].flags & 8)) {
+		if (action_kind == 4) { /* NOLINT(bugprone-branch-clone): preserve the native action-kind branch order. */
+			for (plan_index = 0; plan_index < ai_ProductionGoodsCount; plan_index++) {
+				if (ai_ProductionGoodsPlans[plan_index].goods_id == blocked_action->f_ac.u16 &&
+					!(ai_ProductionGoodsPlans[plan_index].flags & 8)) {
 					found = 1;
 				}
 			}
 		}
-		else if (k == 8) {
-			for (i = 0; i < ai_ProductionGoodsCount; i++) {
-				if (ai_ProductionGoodsPlans[i].goods_id == q->f_ac.u16 && !(ai_ProductionGoodsPlans[i].flags & 0x10)) {
+		else if (action_kind == 8) {
+			for (plan_index = 0; plan_index < ai_ProductionGoodsCount; plan_index++) {
+				if (ai_ProductionGoodsPlans[plan_index].goods_id == blocked_action->f_ac.u16 &&
+					!(ai_ProductionGoodsPlans[plan_index].flags & 0x10)) {
 					found = 1;
 				}
 			}
 		}
-		else if (k == 3) {
-			for (i = 0; i < ai_ProductionGoodsCount; i++) {
-				if (ai_ProductionGoodsPlans[i].goods_id == q->f_ac.u16 && !(ai_ProductionGoodsPlans[i].flags & 8)) {
+		else if (action_kind == 3) {
+			for (plan_index = 0; plan_index < ai_ProductionGoodsCount; plan_index++) {
+				if (ai_ProductionGoodsPlans[plan_index].goods_id == blocked_action->f_ac.u16 &&
+					!(ai_ProductionGoodsPlans[plan_index].flags & 8)) {
 					found = 1;
 				}
 			}
 		}
 		if (found) {
-			for (i = 0; i < 768; i++) {
-				if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index) != 0xffff &&
-					(*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].assigned_action) == ((char*) q)) {
+			for (entity_slot_index = 0; entity_slot_index < 768; entity_slot_index++) {
+				if ((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[entity_slot_index].entity_index) != 0xffff &&
+					(*(char**) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[entity_slot_index].assigned_action) ==
+						((char*) blocked_action)) {
 					((void (*)(char* o, int a, int id, int b)) he_AssignActionSlot)(
-						e->home_building.p,
+						workshop_entity->home_building.p,
 						0,
-						(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index),
+						(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[entity_slot_index].entity_index),
 						0
 					);
 				}
