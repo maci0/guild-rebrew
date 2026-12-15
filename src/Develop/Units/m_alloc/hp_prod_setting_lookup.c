@@ -1,10 +1,12 @@
+/* Preserve the translation unit’s established header order. */
+/* clang-format off */
 #include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
 
 int hp_FindProdSetting(int);
-
 
 /* ADDRESS: GOLD 0x005a8600 */
 /* ADDRESS: GOLDTL 0x005b1a80 */
@@ -15,7 +17,7 @@ HP_PROD_ENTRY* hp_FindProdSettingNode(int key)
 
 	node = hp_ProdEntryList;
 	while (node != 0) {
-		if (node->id == key) {
+		if (node->entity_id == key) {
 			return node;
 		}
 		node = node->next;
@@ -33,7 +35,7 @@ int hp_RemoveProdEntry(int id)
 
 	prev = 0;
 	for (node = hp_ProdEntryList; node != 0; node = node->next) {
-		if (node->id == id) {
+		if (node->entity_id == id) {
 			break;
 		}
 		prev = node;
@@ -43,16 +45,15 @@ int hp_RemoveProdEntry(int id)
 	}
 	if (prev != 0) {
 		prev->next = node->next;
-	} else {
+	}
+	else {
 		hp_ProdEntryList = node->next;
 	}
 	m_FreeTracked(node);
 	return 0;
 }
 
-
 void hp_UpdateProdSetting(int a, char* o);
-
 
 /* ADDRESS: GOLD 0x005a89a0 */
 /* ADDRESS: GOLDTL 0x005b1e20 */
@@ -66,7 +67,6 @@ void hp_SyncProdSetting(char* p)
 		hp_UpdateProdSetting((int) p, (char*) entry);
 	}
 }
-
 
 /* ADDRESS: GOLD 0x005a89c0 */
 /* ADDRESS: GOLDTL 0x005b1e40 */
@@ -88,7 +88,7 @@ int hp_PickWeightedProdItem(char* p)
 	k = 0;
 	res = 0;
 	sum = 0;
-	rec = (int*) entry->recs;
+	rec = (int*) entry->product_shares;
 	for (; k < 7; k++, rec += 2) {
 		if (res != 0) {
 			break;

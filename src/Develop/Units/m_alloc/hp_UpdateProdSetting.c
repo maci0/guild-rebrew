@@ -18,15 +18,15 @@ void ls_FreeListNodes(HP_PROD_ENTRY* node)
 
 /* SIZE 0x8 */
 typedef struct {
-	unsigned int id;
-	unsigned char pct;
+	unsigned int product_id;
+	unsigned char product_share_percent;
 	char pad[3];
 } HP_PROD_SHARE;
 
 /* SIZE 0x44 */
 typedef struct {
 	char pad0[0xc];
-	HP_PROD_SHARE e[7];
+	HP_PROD_SHARE product_shares[7];
 } HP_PROD_SETTING;
 
 /* SIZE 0x15 */
@@ -67,15 +67,15 @@ void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 			found = 0;
 			id = *prod_ids;
 			for (k = 0; k < 7; k++) {
-				if (*prod_ids == setting->e[k].id) {
+				if (*prod_ids == setting->product_shares[k].product_id) {
 					found = 1;
 				}
 			}
 			if (!found) {
 				for (k = 0; k < 7; k++) {
-					if (setting->e[k].id == 0) {
-						setting->e[k].id = id;
-						setting->e[k].pct = 0xe;
+					if (setting->product_shares[k].product_id == 0) {
+						setting->product_shares[k].product_id = id;
+						setting->product_shares[k].product_share_percent = 0xe;
 						break;
 					}
 				}
@@ -85,9 +85,9 @@ void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 	total = 0;
 	cnt = 0;
 	for (k = 0; k < 7; k++) {
-		if (setting->e[k].id != 0) {
+		if (setting->product_shares[k].product_id != 0) {
 			cnt++;
-			total += setting->e[k].pct;
+			total += setting->product_shares[k].product_share_percent;
 		}
 	}
 	if (total == 100) {
@@ -102,9 +102,10 @@ void hp_UpdateProdSetting(int building, HP_PROD_SETTING* setting)
 		step = 1;
 	}
 	for (j = 0; rem != 0 && cnt != 0; j = (j + 1) % 7) {
-		if (setting->e[j].id != 0) {
-			if (setting->e[j].pct + step > -1 && setting->e[j].pct + step < 101) {
-				setting->e[j].pct += step;
+		if (setting->product_shares[j].product_id != 0) {
+			if (setting->product_shares[j].product_share_percent + step > -1 &&
+				setting->product_shares[j].product_share_percent + step < 101) {
+				setting->product_shares[j].product_share_percent += step;
 				rem--;
 			}
 		}
