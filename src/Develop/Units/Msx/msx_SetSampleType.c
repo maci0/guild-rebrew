@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 typedef void(__stdcall* f)(int, int, int);
+extern f imp_AIL_set_sample_type;
 
 /* ADDRESS: GOLDTL 0x0042a620 */
 int msx_SetSampleType(int sampleHandle, int format, int flags)
@@ -9,7 +10,7 @@ int msx_SetSampleType(int sampleHandle, int format, int flags)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
-			(*(f*) 0x6623a0)(sampleHandle, format, flags);
+			imp_AIL_set_sample_type(sampleHandle, format, flags);
 		}
 		else {
 			r = -1;

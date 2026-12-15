@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 typedef int(__stdcall* f)(int, int);
+extern f imp_AIL_set_stream_pan;
 
 /* ADDRESS: GOLDTL 0x0042ae50 */
 int msx_SetStreamPan(int streamHandle, int pan)
@@ -9,7 +10,7 @@ int msx_SetStreamPan(int streamHandle, int pan)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
-			(*(f*) 0x0066241c)(streamHandle, pan);
+			imp_AIL_set_stream_pan(streamHandle, pan);
 		}
 		else {
 			r = -1;

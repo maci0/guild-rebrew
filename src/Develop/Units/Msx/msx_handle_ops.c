@@ -13,6 +13,17 @@ typedef void(__stdcall* AIL_SET_STREAM_VOLUME_FN)(int, int);
 typedef void(__stdcall* AIL_SET_STREAM_LOOP_COUNT_FN)(int, int);
 typedef void(__stdcall* AIL_SET_STREAM_POSITION_FN)(int, int);
 typedef void(__stdcall* AIL_GET_STREAM_POSITION_FN)(int, int, int);
+extern AIL_INIT_SAMPLE_FN imp_AIL_init_sample;
+extern AIL_END_SAMPLE_FN imp_AIL_end_sample;
+extern AIL_SET_SAMPLE_VOLUME_FN imp_AIL_set_sample_volume;
+extern AIL_SET_SAMPLE_PAN_FN imp_AIL_set_sample_pan;
+extern AIL_SET_SAMPLE_LOOP_COUNT_FN imp_AIL_set_sample_loop_count;
+extern AIL_START_STREAM_FN imp_AIL_start_stream;
+extern AIL_PAUSE_STREAM_FN imp_AIL_pause_stream;
+extern AIL_SET_STREAM_VOLUME_FN imp_AIL_set_stream_volume;
+extern AIL_SET_STREAM_LOOP_COUNT_FN imp_AIL_set_stream_loop_count;
+extern AIL_SET_STREAM_POSITION_FN imp_AIL_set_stream_ms_position;
+extern AIL_GET_STREAM_POSITION_FN imp_AIL_stream_ms_position;
 
 /* ADDRESS: GOLD 0x0042bd00 */
 int msx_InitSampleChecked(int sampleHandle)
@@ -22,7 +33,7 @@ int msx_InitSampleChecked(int sampleHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_INIT_SAMPLE_FN*) 0x5eb2fc)(sampleHandle);
+			imp_AIL_init_sample(sampleHandle);
 		}
 		else {
 			r = -1;
@@ -42,7 +53,7 @@ int msx_EndSampleChecked(int sampleHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_END_SAMPLE_FN*) 0x5eb2f0)(sampleHandle);
+			imp_AIL_end_sample(sampleHandle);
 		}
 		else {
 			r = -1;
@@ -62,7 +73,7 @@ int msx_SetSampleVolumeChecked(int sampleHandle, int volume)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_SET_SAMPLE_VOLUME_FN*) 0x5eb358)(sampleHandle, volume);
+			imp_AIL_set_sample_volume(sampleHandle, volume);
 		}
 		else {
 			r = -1;
@@ -82,7 +93,7 @@ int msx_SetSamplePanChecked(int sampleHandle, int pan)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_SET_SAMPLE_PAN_FN*) 0x5eb350)(sampleHandle, pan);
+			imp_AIL_set_sample_pan(sampleHandle, pan);
 		}
 		else {
 			r = -1;
@@ -102,7 +113,7 @@ int msx_SetSampleLoopCountChecked(int sampleHandle, int loopCount)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindSampleIndex(sampleHandle) >= 0) {
-			(*(AIL_SET_SAMPLE_LOOP_COUNT_FN*) 0x5eb354)(sampleHandle, loopCount);
+			imp_AIL_set_sample_loop_count(sampleHandle, loopCount);
 		}
 		else {
 			r = -1;
@@ -122,7 +133,7 @@ int msx_StartStreamChecked(int streamHandle)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_START_STREAM_FN*) 0x5eb344)(streamHandle);
+			imp_AIL_start_stream(streamHandle);
 		}
 		else {
 			r = -1;
@@ -142,7 +153,7 @@ int msx_PauseStreamChecked(int streamHandle, int paused)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_PAUSE_STREAM_FN*) 0x5eb338)(streamHandle, paused);
+			imp_AIL_pause_stream(streamHandle, paused);
 		}
 		else {
 			r = -1;
@@ -162,7 +173,7 @@ int msx_SetStreamVolumeChecked(int streamHandle, int volume)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_SET_STREAM_VOLUME_FN*) 0x5eb33c)(streamHandle, volume);
+			imp_AIL_set_stream_volume(streamHandle, volume);
 		}
 		else {
 			r = -1;
@@ -182,7 +193,7 @@ int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
 	r = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_SET_STREAM_LOOP_COUNT_FN*) 0x5eb334)(streamHandle, loopCount);
+			imp_AIL_set_stream_loop_count(streamHandle, loopCount);
 		}
 		else {
 			r = -1;
@@ -202,7 +213,7 @@ int msx_SetStreamPosition(int streamHandle, int positionMs)
 	result = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_SET_STREAM_POSITION_FN*) 0x5eb330)(streamHandle, positionMs);
+			imp_AIL_set_stream_ms_position(streamHandle, positionMs);
 		}
 		else {
 			result = -1;
@@ -222,7 +233,7 @@ int msx_GetStreamPosition(int streamHandle, int outPositionMs)
 	result = 0;
 	if (msx_Initialized != 0) {
 		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
-			(*(AIL_GET_STREAM_POSITION_FN*) 0x5eb2e8)(streamHandle, outPositionMs, result);
+			imp_AIL_stream_ms_position(streamHandle, outPositionMs, result);
 		}
 		else {
 			result = -1;
