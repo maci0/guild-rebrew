@@ -1,21 +1,22 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error.h"
 
+#include <string.h>
+
 /* ADDRESS: GOLDTL 0x0042e120 */
-void PushErrorContext(char *msg, char *module, int line)
+void PushErrorContext(char* msg, char* module, int line)
 {
-    if (err_TraceStackTop >= err_TraceStackEnd) {
-        __asm { int 3 }
-        return;
-    }
-    *(int *)(err_TraceStackTop + 0x70) = line;
-    strncpy(err_TraceStackTop + 0xe, msg, 0x2f);
-    strncpy(err_TraceStackTop + 0x3e, module, 0x2f);
-    err_TraceStackTop = err_TraceStackTop + 0x84;
+	if (err_TraceStackTop >= err_TraceStackEnd) {
+		__asm { int 3 }
+		return;
+	}
+	*(int*) (err_TraceStackTop + 0x70) = line;
+	strncpy(err_TraceStackTop + 0xe, msg, 0x2f);
+	strncpy(err_TraceStackTop + 0x3e, module, 0x2f);
+	err_TraceStackTop = err_TraceStackTop + 0x84;
 }
 
-static __inline void fill0_42e180(char* dst, int size)
+__inline static void fill0_42e180(char* dst, int size)
 {
 	char* d;
 	int n;
@@ -49,7 +50,8 @@ void PopErrorContext(void)
 		fill0_42e180(err_TraceStackTop + 0xe, 0x30);
 		fill0_42e180(err_TraceStackTop + 0x3e, 0x30);
 		*(int*) (err_TraceStackTop + 0x70) = 0;
-	} else {
+	}
+	else {
 		__asm { int 3 }
 	}
 }

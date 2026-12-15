@@ -1,6 +1,6 @@
-#include <string.h>
-
 #include "Develop/Units/m_alloc/m_alloc.h"
+
+#include <string.h>
 
 /* SIZE 0x84 */
 typedef struct Event {

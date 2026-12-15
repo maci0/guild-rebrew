@@ -9,7 +9,7 @@
 #ifndef SERVERDE_BUILD_H
 #define SERVERDE_BUILD_H
 
-static __inline void srv_LogCompiledOut(char* file, unsigned int line, char* msg, int level)
+__inline static void srv_LogCompiledOut(char* file, unsigned int line, char* msg, int level)
 {
 }
 
