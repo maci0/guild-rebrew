@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 
@@ -56,7 +57,8 @@ int ai_StartBuergermeisterKerker(int a0, unsigned short* a1, int a2, Msg_49dd90*
 	filterHi = 0;
 	filterLo = 0x40;
 	if (a3 != 0 && *(unsigned char*) ((char*) a1 + 0x166) == 0xf && a3->type == 0 &&
-		(a0 == 0 || *((char*) a1 + 0x130) == 7 || *((char*) a1 + 0x130) == 6)) {
+		(a0 == 0 || (char) ((const ENTITY_RECORD_VIEW*) a1)->current_drive_id == 7 ||
+		 (char) ((const ENTITY_RECORD_VIEW*) a1)->current_drive_id == 6)) {
 		if (((int (*)(unsigned short* a0, int a1, int a2, int a3, int a4, float a5, int* a6))
 				 ai_FindEntityInFavorRange)(a1, 2, filterLo, filterHi, 0, 100.0f, &v9) == 0) {
 			return 0;

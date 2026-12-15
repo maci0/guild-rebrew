@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 extern AM_METHOD am_Methods[];
 extern float flt_50_0;
@@ -9,7 +10,13 @@ int gm_SumStraftatSeverity(int);
 /* ADDRESS: GOLDTL 0x004a4680 */
 /* ADDRESS: GOLDDE 0x00493080 */
 /* ADDRESS: GOLD 0x004a4c10 */
-int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_ENTRY* p4)
+int ai_ComputeActionScore(
+	float* first_score,
+	float* second_score,
+	int method_index,
+	char* actor,
+	struct GM_LAW_ENTRY* law_entry
+)
 {
 	float base;
 	register int _dummy_reg_80 = 0;
@@ -28,21 +35,21 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	register int has_relevant_effect;
 
 	severity_adjustment = 0.0f;
-	if (p4 == 0) {
+	if (law_entry == 0) {
 		base = 1.0f;
 	}
 	else {
-		base = (p4)->severity;
+		base = (law_entry)->severity;
 	}
 	{
-		register int bonus = gm_SumStraftatSeverity(*(int*) (s + 4));
+		register int bonus = gm_SumStraftatSeverity(*(int*) (actor + 4));
 		severity_adjustment = base + (float) bonus;
-		severity_adjustment = (*(float*) (s + 0x10c) - 2.0f) * severity_adjustment;
+		severity_adjustment = (*(float*) (actor + 0x10c) - 2.0f) * severity_adjustment;
 	}
-	*o0 = 0.0f;
-	*o1 = 0.0f;
-	method = &am_Methods[idx];
-	if (((unsigned char) method->flags) & (*(unsigned char*) (s + 0x218))) {
+	*first_score = 0.0f;
+	*second_score = 0.0f;
+	method = &am_Methods[method_index];
+	if (((unsigned char) method->flags) & (*(unsigned char*) (actor + 0x218))) {
 		matching_effect_divisor = flt_40_0;
 		if (0) {
 		}
@@ -58,7 +65,8 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	if (!has_relevant_effect) {
 		effect_cursor = (char*) &method->effects[0].value;
 		for (; !has_relevant_effect && i < 4; i++, effect_cursor += 8) {
-			if (*(effect_cursor - 4) == s[0x130] && *(float*) effect_cursor > 0.0f) {
+			if (*(effect_cursor - 4) == (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id &&
+				*(float*) effect_cursor > 0.0f) {
 				has_relevant_effect = 1;
 			}
 		}
@@ -67,7 +75,8 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	if (!has_relevant_effect) {
 		effect_cursor = (char*) &method->other_effects[0].value;
 		for (; !has_relevant_effect && i < 4; i++, effect_cursor += 8) {
-			if (*(effect_cursor - 4) == s[0x130] && *(float*) effect_cursor > 0.0f) {
+			if (*(effect_cursor - 4) == (char) ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id &&
+				*(float*) effect_cursor > 0.0f) {
 				has_relevant_effect = 1;
 			}
 		}
@@ -75,21 +84,21 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	effect_cursor = (char*) method->effects;
 	for (i = 4; i != 0; --i) {
 		if (*(float*) (effect_cursor + 4) > 0.0f) {
-			if (*(unsigned char*) effect_cursor == *(unsigned char*) (s + 0x130)) {
-				contribution =
-					(*(float*) (s + (*(unsigned char*) effect_cursor + 0xc) * 0xc) * *(float*) (effect_cursor + 4)) /
-					(matching_effect_divisor + severity_adjustment);
+			if (*(unsigned char*) effect_cursor == ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id) {
+				contribution = (*(float*) (actor + (*(unsigned char*) effect_cursor + 0xc) * 0xc) *
+								*(float*) (effect_cursor + 4)) /
+							   (matching_effect_divisor + severity_adjustment);
 			}
 			else {
-				contribution =
-					(*(float*) (s + (*(unsigned char*) effect_cursor + 0xc) * 0xc) * *(float*) (effect_cursor + 4)) /
-					(other_effect_divisor + severity_adjustment);
+				contribution = (*(float*) (actor + (*(unsigned char*) effect_cursor + 0xc) * 0xc) *
+								*(float*) (effect_cursor + 4)) /
+							   (other_effect_divisor + severity_adjustment);
 			}
-			*o0 += contribution;
+			*first_score += contribution;
 		}
 		else {
 			contribution = *(float*) (effect_cursor + 4);
-			if (*(unsigned char*) effect_cursor == *(unsigned char*) (s + 0x130)) {
+			if (*(unsigned char*) effect_cursor == ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id) {
 				contribution = contribution / matching_effect_divisor;
 			}
 			else {
@@ -97,32 +106,32 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 			}
 			if (0) {
 			}
-			contribution = contribution * *(float*) (s + (*(unsigned char*) effect_cursor + 0xc) * 0xc);
-			*o0 += contribution;
+			contribution = contribution * *(float*) (actor + (*(unsigned char*) effect_cursor + 0xc) * 0xc);
+			*first_score += contribution;
 		}
 		if (*(float*) (effect_cursor + 0x44) > 0.0f) {
-			if (*(unsigned char*) (effect_cursor + 0x40) == *(unsigned char*) (s + 0x130)) {
-				contribution = (*(float*) (s + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
+			if (*(unsigned char*) (effect_cursor + 0x40) == ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id) {
+				contribution = (*(float*) (actor + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
 								*(float*) (effect_cursor + 0x44)) /
 							   (matching_effect_divisor + severity_adjustment);
 			}
 			else {
-				contribution = (*(float*) (s + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
+				contribution = (*(float*) (actor + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc) *
 								*(float*) (effect_cursor + 0x44)) /
 							   (other_effect_divisor + severity_adjustment);
 			}
 		}
 		else {
 			contribution = *(float*) (effect_cursor + 0x44);
-			if (!(*(unsigned char*) (effect_cursor + 0x40) != *(unsigned char*) (s + 0x130))) {
+			if (!(*(unsigned char*) (effect_cursor + 0x40) != ((const ENTITY_RECORD_VIEW*) actor)->current_drive_id)) {
 				contribution = contribution / matching_effect_divisor;
 			}
 			else {
 				contribution = contribution / other_effect_divisor;
 			}
-			contribution *= *(float*) (s + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc);
+			contribution *= *(float*) (actor + (*(unsigned char*) (effect_cursor + 0x40) + 0xc) * 0xc);
 		}
-		*o1 += contribution;
+		*second_score += contribution;
 		effect_cursor += 8;
 	}
 	return (unsigned int) has_relevant_effect;

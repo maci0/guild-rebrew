@@ -14,7 +14,7 @@ typedef struct Actor {
 	char pad8[0x88];
 	Rate rate[13];
 	char pad12c[4];
-	unsigned char kind; /* 0x130 */
+	unsigned char current_drive_id; /* 0x130 */
 	char pad131[0x166 - 0x131];
 	unsigned char kind166; /* 0x166 */
 	unsigned char f167;
@@ -129,12 +129,12 @@ fallback:
 calc:
 	for (i = 0; i < 4; i++) {
 		if (method->effects[i].value > 0.0f) {
-			*firstScore += method->effects[i].type == actor->kind
+			*firstScore += method->effects[i].type == actor->current_drive_id
 							   ? actor->rate[method->effects[i].type].f * method->effects[i].value * 0.02f
 							   : actor->rate[method->effects[i].type].f * method->effects[i].value * 0.01f;
 		}
 		if (method->other_effects[i].value > 0.0f) {
-			*secondScore += method->other_effects[i].type == actor->kind
+			*secondScore += method->other_effects[i].type == actor->current_drive_id
 								? actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.02f
 								: actor->rate[method->other_effects[i].type].f * method->other_effects[i].value * 0.01f;
 		}

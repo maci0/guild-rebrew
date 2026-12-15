@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Blk24 {
@@ -53,7 +54,8 @@ int ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, Blk24* o2
 	if (q != 0 || e[0x166] != 0xf || o1->kind != 0) {
 		return 0;
 	}
-	if (a1 != 0 && e[0x130] != 7 && e[0x130] != 6) {
+	if (a1 != 0 && (char) ((const ENTITY_RECORD_VIEW*) e)->current_drive_id != 7 &&
+		(char) ((const ENTITY_RECORD_VIEW*) e)->current_drive_id != 6) {
 		return 0;
 	}
 	if (((int (*)(char* p, int kind, F8 f, int c, float r, int* out))

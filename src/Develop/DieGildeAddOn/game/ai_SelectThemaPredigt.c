@@ -25,7 +25,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 {
 	char* pick;
 	int roll;
-	unsigned char kind;
+	unsigned char drive_id;
 	char b;
 
 	pick = 0;
@@ -33,11 +33,11 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 	if (actorEntity == 0 || sermonObj == 0) {
 		return 0;
 	}
-	kind = *(unsigned char*) (actorEntity + 0x130);
-	if (kind == 0 || *(int*) (actorEntity + 0x194) < 2) {
+	drive_id = ((const ENTITY_RECORD_VIEW*) actorEntity)->current_drive_id;
+	if (drive_id == 0 || *(int*) (actorEntity + 0x194) < 2) {
 		return 0;
 	}
-	if (kind == 7) {
+	if (drive_id == 7) {
 		char slots[0x90];
 		int rec[6];
 		int count;
@@ -75,7 +75,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 			index = (index + 1) % count;
 		} while (left != 0);
 	}
-	else if (kind == 0xa) {
+	else if (drive_id == 0xa) {
 		unsigned int code;
 		unsigned int pos;
 
@@ -109,8 +109,8 @@ other:
 	{
 		int m;
 
-		kind = *(unsigned char*) (actorEntity + 0x130);
-		if (kind != 3 && kind != 4 && roll == 0) {
+		drive_id = ((const ENTITY_RECORD_VIEW*) actorEntity)->current_drive_id;
+		if (drive_id != 3 && drive_id != 4 && roll == 0) {
 			return 0;
 		}
 		b = 1;
