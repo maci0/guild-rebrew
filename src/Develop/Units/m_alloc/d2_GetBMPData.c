@@ -14,6 +14,10 @@ unsigned char d2_GetBMPData(void* bitmapPath, void* pixelBuffer, unsigned char f
 	void* bitmapFile;
 	int rowIndex;
 	int rowOffset;
+	void* temporaryRow;
+	int row;
+	int halfHeight;
+	int lastRow;
 
 	bitmapFile = _wfopen(bitmapPath, (const wchar_t*) str_rb);
 	if (bitmapFile) {
@@ -74,11 +78,6 @@ unsigned char d2_GetBMPData(void* bitmapPath, void* pixelBuffer, unsigned char f
 		}
 		fclose(bitmapFile);
 		if (flipRows && bitmapHeader.biHeight > 0) {
-			void* temporaryRow;
-			int row;
-			int halfHeight;
-			int lastRow;
-
 			temporaryRow = m_alloc(bitmapHeader.biWidth, str_gfx_tGetBMPData);
 			rowIndex = 0;
 			halfHeight = bitmapHeader.biHeight / 2;
