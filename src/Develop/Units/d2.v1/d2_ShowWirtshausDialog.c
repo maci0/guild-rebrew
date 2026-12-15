@@ -385,12 +385,12 @@ void d2_ShowWirtshausDialog(void)
 											);
 											if (*(char*) ((unsigned int) (*&gm_LocalPlayerSlot) * 0x21c +
 														  WIRT_ENTITY_ACTIVE)) {
-												goto label_5a1b81;
+												goto reset_turn_input;
 											}
 										}
-										goto label_532ef0;
+										goto destroy_tavern_dialog;
 									}
-								label_5a1b81:
+								reset_turn_input:
 									local_goes_first_or_action_complete = 0;
 									(*&d2_DialogButtonAction) = -1;
 									do {
@@ -527,7 +527,7 @@ void d2_ShowWirtshausDialog(void)
 			}
 		}
 	}
-label_532ef0:
+destroy_tavern_dialog:
 	d2_DestroyForm(windowId);
 	d3_EndCameraAndUiMode();
 }

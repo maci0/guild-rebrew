@@ -433,7 +433,7 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 				} while (main_RunFrameLoop((int) d2_ShowFestInvitation, 0x677c7));
 				if (invitation_result_or_empty_guest) {
 					d2_DestroyForm(form_or_guest_id);
-					goto label_5c221e;
+					goto initialize_party_invitation;
 				}
 			}
 		}
@@ -450,7 +450,7 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 		} while (action_record_or_list_value < 4);
 		first_choice_value = *(unsigned char*) (record_or_guest_selection + 0x2c);
 		second_choice_value = *(unsigned char*) (record_or_guest_selection + 0x2d);
-	label_5c221e:
+	initialize_party_invitation:
 
 		party.b = second_choice_value;
 		party.a = first_choice_value;

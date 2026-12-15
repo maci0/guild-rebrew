@@ -309,7 +309,7 @@ void d3d_LoadTextureResources(
 	if ((*(unsigned int*) 0x5f942c) <=
 		(int*) ((unsigned int) surface_slot_or_extent >> ((unsigned char) mipmap_limit_or_level & 0x1f))) {
 		mipmap_level_count = (mipmap_limit_or_level & 0xff) + 1;
-	label_437925:
+	apply_mipmap_level_count:
 		source_width_or_mip_count = (int*) mipmap_level_count;
 		if (2 <= mipmap_level_count) {
 			mainDesc[26] |= 0x400008;
@@ -329,7 +329,7 @@ void d3d_LoadTextureResources(
 				mipmap_level_count = (int) source_width_or_mip_count + 1;
 				source_width_or_mip_count = (int*) mipmap_level_count;
 			} while ((*(unsigned int*) 0x5f942c) <= surface_slot_or_extent);
-			goto label_437925;
+			goto apply_mipmap_level_count;
 		}
 		mipmap_level_count = 0;
 	}
@@ -413,7 +413,7 @@ void d3d_LoadTextureResources(
 				0
 			);
 		if (!d3d_LastResult) {
-			goto label_437c9f;
+			goto build_attached_mipmaps;
 		}
 		error_operation = ((char*) 0x5fa7d0);
 		bitmap_mode_or_error_line = 0x3ca;
@@ -437,7 +437,7 @@ void d3d_LoadTextureResources(
 			);
 		if ((d3d_LastResult) &&
 			(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3ce, ((char*) 0x5fa730)), d3d_LastResult)) {
-			goto label_437c9f;
+			goto build_attached_mipmaps;
 		}
 		d3d_LastResult =
 			(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*destination_mip_surface + 100))(
@@ -458,13 +458,13 @@ void d3d_LoadTextureResources(
 		}
 		d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*source_surface + 0x80))(source_surface, 0);
 		if (!d3d_LastResult) {
-			goto label_437c9f;
+			goto build_attached_mipmaps;
 		}
 		error_operation = ((char*) 0x5fa9a8);
 		bitmap_mode_or_error_line = 0x3d7;
 	}
 	d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), bitmap_mode_or_error_line, error_operation);
-label_437c9f:
+build_attached_mipmaps:
 	if (2 <= mipmap_level_count) {
 		attached_surface_caps[0] = 0x401000;
 		d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*))(*destination_mip_surface + 0x30))(

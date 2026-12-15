@@ -291,7 +291,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 								X_SLOT_UPGRADE_GAME_TIME_TAIL = (*(int*) ((int) &gm_GameTimeTailWord));
 								X_SLOT_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
 								message_write_cursor = (unsigned int*) (frame + 0x3c);
-								goto label_5be970;
+								goto send_storage_upgrade;
 							}
 						}
 					}
@@ -350,8 +350,8 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 								Y_SLOT_UPGRADE_GAME_TIME_TAIL = (*(int*) ((int) &gm_GameTimeTailWord));
 								Y_SLOT_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
 								message_write_cursor = (unsigned int*) (frame + 0x134);
-							label_5be96f:
-							label_5be970:
+							send_capacity_upgrade:
+							send_storage_upgrade:
 								cm_SendCopyEntityData(message_write_cursor);
 							}
 						}
@@ -417,7 +417,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 								CAPACITY_UPGRADE_GAME_TIME_TAIL = (*(int*) ((int) &gm_GameTimeTailWord));
 								CAPACITY_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
 								message_write_cursor = (unsigned int*) (frame + 0x22c);
-								goto label_5be96f;
+								goto send_capacity_upgrade;
 							}
 						}
 					}
@@ -467,7 +467,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 					d2_SetControlText(capacity_button, credit_command_or_control_value);
 				}
 				else {
-					goto label_5bea6c;
+					goto refresh_capacity_button_text;
 				}
 			}
 		}
@@ -475,7 +475,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 			credit_command_or_control_value = capacity_button * 0x2f4;
 			*(unsigned int*) (credit_command_or_control_value + 0x60 + (*(int*) ((int) &d2_Controls))) = 0;
 			*(unsigned int*) (credit_command_or_control_value + 0x4c + (*(int*) ((int) &d2_Controls))) = 0;
-		label_5bea6c:
+		refresh_capacity_button_text:
 			credit_command_or_control_value = (*(int*) LAGER_ADDR(0x14a5710, 0x144a670));
 			d2_SetControlText(capacity_button, credit_command_or_control_value);
 		}

@@ -597,11 +597,11 @@ done_loop:
 		d2_DrawSpriteFromSet(0, 0, d2_ScreenSurface, (char*) (*(int*) &d2_BackdropSurface), 0);
 	}
 	if (!*(char**) d2_ZOrderStack) {
-		goto label_46aadd;
+		goto draw_target_tooltip;
 	}
 	while (1) {
 		if (i >= 0x3fe) {
-			goto label_46aadd;
+			goto draw_target_tooltip;
 		}
 		ent = *(char**) ((char*) d2_ZOrderStack + i * 4);
 		dx = ((D2_CONTROL_TL*) ent)->x;
@@ -741,7 +741,7 @@ done_loop:
 							0
 						);
 					}
-					goto label_46a7ab;
+					goto draw_dimmed_progress_overlay;
 				}
 				if (((D2_CONTROL_TL*) ent)->value_03c) {
 					d2_DrawHighlightSprite(
@@ -751,7 +751,7 @@ done_loop:
 						*(char**) &((D2_CONTROL_TL*) ent)->data,
 						((D2_CONTROL_TL*) ent)->value_088
 					);
-					goto label_46a7ab;
+					goto draw_dimmed_progress_overlay;
 				}
 				else if (((D2_CONTROL_TL*) ent)->value_060) {
 					if (((D2_CONTROL_TL*) ent)->value_1f4.real == flt_0_0) {
@@ -762,7 +762,7 @@ done_loop:
 							*(char**) &((D2_CONTROL_TL*) ent)->data,
 							((D2_CONTROL_TL*) ent)->value_088
 						);
-						goto label_46a7ab;
+						goto draw_dimmed_progress_overlay;
 					}
 					else {
 						d2_DrawSpriteFromSet(
@@ -783,7 +783,7 @@ done_loop:
 						((D2_CONTROL_TL*) ent)->value_088
 					);
 				}
-			label_46a7ab:
+			draw_dimmed_progress_overlay:
 				if (((D2_CONTROL_TL*) ent)->value_1f4.real != flt_0_0) {
 					y2 = (int) ((flt_1_0 - ((D2_CONTROL_TL*) ent)->value_1f4.real) *
 								(float) ((D2_CONTROL_TL*) ent)->height) +
@@ -963,7 +963,7 @@ done_loop:
 			break;
 		}
 	}
-label_46aadd:
+draw_target_tooltip:
 	if (d2_TooltipTargetElement) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		d2_DrawElementTooltip((char*) d2_TooltipTargetElement);
