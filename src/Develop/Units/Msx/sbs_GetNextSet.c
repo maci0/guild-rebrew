@@ -3,13 +3,13 @@
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x00424840 */
-char* sbs_GetNextSet(char* p, char* dst, int n)
+char* sbs_GetNextSet(char* set, char* name_buffer, int buffer_size)
 {
-	if (p != 0) {
-		p = ((SBS_SET_RECORD*) p)->next_set.p;
-		if (p != 0) {
-			strncpy(dst, p, n);
+	if (set != 0) {
+		set = ((SBS_SET_RECORD*) set)->next_set.p;
+		if (set != 0) {
+			strncpy(name_buffer, set, buffer_size);
 		}
 	}
-	return p;
+	return set;
 }

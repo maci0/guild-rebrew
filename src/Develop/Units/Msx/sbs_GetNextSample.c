@@ -3,13 +3,13 @@
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x00424790 */
-char* sbs_GetNextSample(char* p, char* dst, int n)
+char* sbs_GetNextSample(char* sample, char* name_buffer, int buffer_size)
 {
-	if (p != 0) {
-		p = ((SBS_SAMPLE_ENTRY*) p)->next_sample;
-		if (p != 0) {
-			strncpy(dst, p, n);
+	if (sample != 0) {
+		sample = ((SBS_SAMPLE_ENTRY*) sample)->next_sample;
+		if (sample != 0) {
+			strncpy(name_buffer, sample, buffer_size);
 		}
 	}
-	return p;
+	return sample;
 }

@@ -4,18 +4,18 @@
 /* ADDRESS: GOLDTL 0x004239b0 */
 void* sbs_GetLastSet(void)
 {
-	char* p;
-	void* r;
+	char* bank_manager;
+	void* last_set;
 
-	r = 0;
-	p = (char*) sbs_BankManager;
-	if (p != 0) {
-		r = ((SBS_SET_RECORD*) p)->next_set.vp;
-		if (r != 0) {
-			while (((SBS_SET_RECORD*) r)->next_set.vp != 0) {
-				r = ((SBS_SET_RECORD*) r)->next_set.vp;
+	last_set = 0;
+	bank_manager = (char*) sbs_BankManager;
+	if (bank_manager != 0) {
+		last_set = ((SBS_SET_RECORD*) bank_manager)->next_set.vp;
+		if (last_set != 0) {
+			while (((SBS_SET_RECORD*) last_set)->next_set.vp != 0) {
+				last_set = ((SBS_SET_RECORD*) last_set)->next_set.vp;
 			}
 		}
 	}
-	return r;
+	return last_set;
 }

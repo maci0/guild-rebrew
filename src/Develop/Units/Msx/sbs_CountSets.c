@@ -4,15 +4,15 @@
 /* ADDRESS: GOLDTL 0x004246e0 */
 int sbs_CountSets(void)
 {
-	char* p;
-	int n;
+	char* set;
+	int set_count;
 
-	n = 0;
-	p = (char*) sbs_BankManager;
-	p = ((SBS_SET_RECORD*) p)->next_set.p;
-	while (p != 0) {
-		p = ((SBS_SET_RECORD*) p)->next_set.p;
-		n++;
+	set_count = 0;
+	set = (char*) sbs_BankManager;
+	set = ((SBS_SET_RECORD*) set)->next_set.p;
+	while (set != 0) {
+		set = ((SBS_SET_RECORD*) set)->next_set.p;
+		set_count++;
 	}
-	return n;
+	return set_count;
 }

@@ -2113,6 +2113,7 @@ seed_locals = ["sbs_LoadSampleBanks:node", "sbs_CreateSet:buf"]
 "0x38" = "sbs_sample_entry"
 
 [records.sbs_set_record.field_names]
+"0x32" = "set_name_tail"
 "0x34" = "total_sample_file_bytes"
 "0x38" = "first_sample"
 "0x3c" = "next_set"

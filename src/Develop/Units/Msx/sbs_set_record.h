@@ -4,10 +4,10 @@
 #pragma pack(push, 1)
 /* SIZE 0x40 */
 typedef struct SBS_SET_RECORD {
-	char set_name[50];           /* +0x000 */
-	unsigned char unknown_32[2]; /* +0x032 */
-	int total_sample_file_bytes; /* +0x034 */
-	union {                      /* +0x038 */
+	char set_name[50];              /* +0x000 */
+	unsigned char set_name_tail[2]; /* +0x032 */
+	int total_sample_file_bytes;    /* +0x034 */
+	union {                         /* +0x038 */
 		char* p;
 		void* vp;
 	} first_sample;
