@@ -1,5 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
-#include "Develop/Units/Msx/sb_bank_sample_slot.h"
+#include "Develop/Units/Msx/sb_sample_bank.h"
 #include "Develop/client_types.h"
 typedef SOUND_VOICE VOICE_ENTRY;
 
@@ -40,19 +40,6 @@ VOICE_ENTRY* sb_FindVoiceBySample(int sample_slot_address, int* voice_index_inou
 #else
 #define SB_UNUSED_FALLBACK ((char*) 0x014cbc20)
 #endif
-
-typedef struct SB_SAMPLE_BANK SB_SAMPLE_BANK;
-
-/* SIZE 0x144 */
-struct SB_SAMPLE_BANK {
-	char bank_name[0x32];
-	char file_path[0x100];
-	char pad132[2];
-	int sample_count;
-	SB_BANK_SAMPLE_SLOT* sample_slots;
-	SB_SAMPLE_BANK* next_bank;
-	int reference_count;
-};
 
 /* ADDRESS: GOLDTL 0x004227c0 */
 /* ADDRESS: GOLDDE 0x0041f640 */

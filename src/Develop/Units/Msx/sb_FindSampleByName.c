@@ -1,56 +1,46 @@
 #include "Develop/Units/Msx/msx.h"
+#include "Develop/Units/Msx/sb_sample_bank.h"
 
 #include <string.h>
-
-/* SIZE 0x40 */
-typedef struct {
-	int id;
-	char name[0x3c];
-} Sample;
-
-typedef struct Bank Bank;
-
-/* SIZE 0x140 */
-struct Bank {
-	char pad0[0x134];
-	int count;
-	Sample* samples;
-	Bank* next;
-};
 
 extern char sb_VoicePoolBase[];
 
 /* ADDRESS: GOLDDE 0x0041f3b0 */
 /* ADDRESS: GOLD 0x004260c0 */
 /* ADDRESS: GOLDTL 0x00422530 */
-Sample* sb_FindSampleByName(Bank* bank, const char* name)
+SB_BANK_SAMPLE_SLOT* sb_FindSampleByName(SB_SAMPLE_BANK* bank, const char* name)
 {
-	Sample* r;
-	int i;
-	Bank* b;
-	int n;
+	SB_BANK_SAMPLE_SLOT* sample_slot;
+	int sample_index;
+	SB_SAMPLE_BANK* current_bank;
+	int sample_count;
 
-	r = 0;
-	i = 0;
+	sample_slot = 0;
+	sample_index = 0;
 	if (sb_WaveDriver == 0) {
-		return &(*(Sample*) sb_VoicePoolBase);
+		return &(*(SB_BANK_SAMPLE_SLOT*) sb_VoicePoolBase);
 	}
 	if (bank != 0) {
-		n = bank->count;
-		for (; i < n; i++) {
-			if (_strnicmp(bank->samples[i].name, name, 0x32) == 0) {
-				r = &bank->samples[i];
+		sample_count = bank->sample_count;
+		for (; sample_index < sample_count; sample_index++) {
+			if (_strnicmp(
+					bank->sample_slots[sample_index].sample_name,
+					name,
+					sizeof(bank->sample_slots[sample_index].sample_name)
+				) == 0) {
+				sample_slot = &bank->sample_slots[sample_index];
 				break;
 			}
 		}
 	}
 	else {
-		for (b = ((Bank*) sb_BankListHead); b != 0; b = b->next) {
-			r = sb_FindSampleByName(b, name);
-			if (r != 0) {
+		for (current_bank = ((SB_SAMPLE_BANK*) sb_BankListHead); current_bank != 0;
+			 current_bank = current_bank->next_bank) {
+			sample_slot = sb_FindSampleByName(current_bank, name);
+			if (sample_slot != 0) {
 				break;
 			}
 		}
 	}
-	return r;
+	return sample_slot;
 }
