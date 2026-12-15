@@ -33,7 +33,11 @@ int d3_PickFloorPoint(char* a, int b, int c, float d, float* out);
 #if defined(REBREW_GOLD)
 void d3_TransposeMatrix4x4(int* src, int* dst);
 #else
-float* __stdcall D3DXMatrixTranspose(float* a, const float* b);
+/* LIBRARY d3dx8: ?c_D3DXMatrixTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@@Z at
+ * GOLDTL 0x5ebbbf / GOLDDE 0x5cc0c5, reached via the preceding IAT thunk
+ * (0x5ebbb9 / 0x5cc0bf). Not an import; do not rename to a game symbol. */
+#define D3DXMatrixTranspose(out, in) c_D3DXMatrixTranspose(out, in)
+float* __stdcall c_D3DXMatrixTranspose(float* a, const float* b);
 #endif
 void d3_SetNodePosition(int h, float* p);
 int plt_CheckZoneAvailability(int a, int b, int c, unsigned int d);
