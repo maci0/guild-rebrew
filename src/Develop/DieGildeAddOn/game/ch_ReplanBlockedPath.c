@@ -65,7 +65,7 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 {
 	float* path_end_position;
-	int v10;
+	int index_or_path_work;
 	unsigned int* occupied_cell_or_blocker_cursor;
 	char* path_tail_write_cursor;
 	unsigned int blocker_flags_or_supermap;
@@ -83,8 +83,8 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	int* blocker_cursor_or_destination_x;
 	char preserved_path_tail[2048];
 	unsigned int blocker_index_or_walkable_y;
-	int v27;
-	int v28;
+	int character_radius_or_path_count;
+	int action_map_or_blocker_cursor;
 	unsigned int* blocker_cache_words;
 
 	float distance_work;
@@ -96,32 +96,33 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	int scene_context_index;
 	char coordinate_found;
 	short path_search_status;
-	int v6;
+	int context_action_or_path_work;
 	unsigned char* blocker_flag_cursor;
 	unsigned int grid_or_blocker_value;
 	unsigned char* path_point_cursor;
-	v27 = character;
+	character_radius_or_path_count = character;
 	blocker_flags_or_supermap = 0;
-	v28 = *(int*) (character + 0x128);
-	v6 = d3_GetContextIndex(*(unsigned int*) (character + 0x88));
-	scene_context_index = v6;
-	if (*(char*) (v28 + 9) != '-') {
+	action_map_or_blocker_cursor = *(int*) (character + 0x128);
+	context_action_or_path_work = d3_GetContextIndex(*(unsigned int*) (character + 0x88));
+	scene_context_index = context_action_or_path_work;
+	if (*(char*) (action_map_or_blocker_cursor + 9) != '-') {
 		return -1;
 	}
-	scene_supermap = d3sm_GetObjectSuperMap(v27);
+	scene_supermap = d3sm_GetObjectSuperMap(character_radius_or_path_count);
 	ch_CopyMapBounds(((int) ch_PathGridMap), scene_supermap);
 	grid_search_radius = (0.5 + (flt_50_0 / *(float*) (scene_supermap + 0x10)));
 	if (grid_search_radius > 10) {
 		grid_search_radius = 10;
 	}
-	v10 = *(int*) (v28 + 0xf8);
-	if (*(int*) (d3_ActiveScene + 0xac + v6 * CH_PATH_CONTEXT_STRIDE)) {
+	index_or_path_work = *(int*) (action_map_or_blocker_cursor + 0xf8);
+	/* NOLINTNEXTLINE(bugprone-branch-clone): preserve the native scene test and both grid writes. */
+	if (*(int*) (d3_ActiveScene + 0xac + context_action_or_path_work * CH_PATH_CONTEXT_STRIDE)) {
 		*(unsigned int*) (((int) ch_PathGridMap) + 0x10) = 0x42700000;
 	}
 	else {
 		*(unsigned int*) (((int) ch_PathGridMap) + 0x10) = 0x42700000;
 	}
-	path_point_cursor = (unsigned char*) (*(int*) (v28 + 0xf4) + v10 * 2);
+	path_point_cursor = (unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + index_or_path_work * 2);
 	ch_ConvertGridPointToCharacterGrid(
 		scene_supermap,
 		*path_point_cursor,
@@ -130,18 +131,18 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 		(int) &path_grid_x_or_destination_y,
 		(int) &path_grid_y_or_walkable_x
 	);
-	v28 = ((int) ch_PathGridMap);
-	if (*(int**) (v27 + 0x124)) {
+	action_map_or_blocker_cursor = ((int) ch_PathGridMap);
+	if (*(int**) (character_radius_or_path_count + 0x124)) {
 		ch_WorldToGridCoordinates(
-			(float*) v28,
-			(float*) (**(int**) (v27 + 0x124) + 0x4c),
+			(float*) action_map_or_blocker_cursor,
+			(float*) (**(int**) (character_radius_or_path_count + 0x124) + 0x4c),
 			&linked_grid_x,
 			&linked_grid_y_or_path_count
 		);
 	}
 	ch_WorldToGridCoordinates(
-		(float*) v28,
-		(float*) (*(int*) (v27 + 0x34) + 0x4c),
+		(float*) action_map_or_blocker_cursor,
+		(float*) (*(int*) (character_radius_or_path_count + 0x34) + 0x4c),
 		&character_grid_x,
 		&character_grid_y
 	);
@@ -154,18 +155,18 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 			goto label_40892d;
 		}
 		{
-			v10 = 0;
-			blocker_flag_cursor = (unsigned char*) (v27 + 0x94);
-			v28 = *blocker_cursor_or_destination_x;
-			v6 = *(int*) (v28 + 0x128);
+			index_or_path_work = 0;
+			blocker_flag_cursor = (unsigned char*) (character_radius_or_path_count + 0x94);
+			action_map_or_blocker_cursor = *blocker_cursor_or_destination_x;
+			context_action_or_path_work = *(int*) (action_map_or_blocker_cursor + 0x128);
 			do {
-				if ((*(int*) &blocker_flag_cursor[-4] == v28) && (*blocker_flag_cursor & 1)) {
+				if ((*(int*) &blocker_flag_cursor[-4] == action_map_or_blocker_cursor) && (*blocker_flag_cursor & 1)) {
 					break;
 				}
-				v10 += 1;
+				index_or_path_work += 1;
 				blocker_flag_cursor = &blocker_flag_cursor[8];
-			} while (v10 < 0x10);
-			ch_CollectCharacterOccupiedCells(scene_supermap, v28, occupied_cells);
+			} while (index_or_path_work < 0x10);
+			ch_CollectCharacterOccupiedCells(scene_supermap, action_map_or_blocker_cursor, occupied_cells);
 			cell_blocker_or_splice_index = 0;
 			occupied_cell_or_blocker_cursor = occupied_cells;
 			do {
@@ -186,13 +187,17 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 							(occupied_cell_or_blocker_cursor[1] != character_grid_y)) {
 							if ((grid_or_blocker_value != path_grid_x_or_destination_y) ||
 								((int*) occupied_cell_or_blocker_cursor[1] != path_grid_y_or_walkable_x)) {
-								if (((!v6) || (*(char*) (v6 + 9) != '-')) || (*(int*) (v6 + 0x154) != -1)) {
+								if (((!context_action_or_path_work) ||
+									 (*(char*) (context_action_or_path_work + 9) != '-')) ||
+									(*(int*) (context_action_or_path_work + 0x154) != -1)) {
 									goto label_40874a;
 								}
 								goto label_40875f;
 							}
-							if (((v6) && (*(char*) (v6 + 9) == '-')) && (*(int*) (v6 + 0x154) == -1)) {
-								v28 = 0x90;
+							if (((context_action_or_path_work) &&
+								 (*(char*) (context_action_or_path_work + 9) == '-')) &&
+								(*(int*) (context_action_or_path_work + 0x154) == -1)) {
+								action_map_or_blocker_cursor = 0x90;
 								goto label_408870;
 							}
 						}
@@ -211,36 +216,40 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 							}
 						}
 						else {
-							if (((!v6) || (*(char*) (v6 + 9) != '-')) || (*(int*) (v6 + 0x154) != -1)) {
+							if (((!context_action_or_path_work) ||
+								 (*(char*) (context_action_or_path_work + 9) != '-')) ||
+								(*(int*) (context_action_or_path_work + 0x154) != -1)) {
 								goto label_4088fe;
 							}
-							v10 = 0x90;
+							index_or_path_work = 0x90;
 							do {
-								if (!*(int*) (v10 + v27)) {
+								if (!*(int*) (index_or_path_work + character_radius_or_path_count)) {
 									break;
 								}
-								if ((*(int*) (*blocker_cursor_or_destination_x + v10) == v27) &&
-									(*(unsigned char*) (*blocker_cursor_or_destination_x + 4 + v10) & 2)) {
+								if ((*(int*) (*blocker_cursor_or_destination_x + index_or_path_work) ==
+									 character_radius_or_path_count) &&
+									(*(unsigned char*) (*blocker_cursor_or_destination_x + 4 + index_or_path_work) &
+									 2)) {
 									blocker_flags_or_supermap = 1;
 									goto label_40875f;
 								}
-								v10 += 8;
-							} while (v10 < 0x110);
-							v10 = *(int*) (v27 + 0x34);
-							distance_work = *(float*) (v10 + 0x4c) -
+								index_or_path_work += 8;
+							} while (index_or_path_work < 0x110);
+							index_or_path_work = *(int*) (character_radius_or_path_count + 0x34);
+							distance_work = *(float*) (index_or_path_work + 0x4c) -
 											*(float*) (**(int**) (*blocker_cursor_or_destination_x + 0x124) + 0x4c);
-							delta_y = *(float*) (v10 + 0x50) -
+							delta_y = *(float*) (index_or_path_work + 0x50) -
 									  *(float*) (**(int**) (*blocker_cursor_or_destination_x + 0x124) + 0x50);
-							delta_z = *(float*) (v10 + 0x54) -
+							delta_z = *(float*) (index_or_path_work + 0x54) -
 									  *(float*) (**(int**) (*blocker_cursor_or_destination_x + 0x124) + 0x54);
 							distance_work = sqrt(distance_work * distance_work + delta_y * delta_y + delta_z * delta_z);
 							distance_work *= 0.01f;
 							distance_work *= flt_0_5;
-							*(float*) (v27 + 0x1a4) = distance_work;
+							*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 							if (flt_1_0 < distance_work) {
 								distance_work = flt_1_0;
 							}
-							*(float*) (v27 + 0x1a4) = distance_work;
+							*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 							blocker_flags_or_supermap = 2;
 						}
 					}
@@ -252,31 +261,35 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 			goto label_40890a;
 		}
 		while (1) {
-			if ((*(int*) (*blocker_cursor_or_destination_x + v28) == v27) &&
-				(*(unsigned char*) (*blocker_cursor_or_destination_x + 4 + v28) & 2)) {
+			if ((*(int*) (*blocker_cursor_or_destination_x + action_map_or_blocker_cursor) ==
+				 character_radius_or_path_count) &&
+				(*(unsigned char*) (*blocker_cursor_or_destination_x + 4 + action_map_or_blocker_cursor) & 2)) {
 				goto label_408905;
 			}
-			v28 += 8;
-			if (0x110 <= v28) {
+			action_map_or_blocker_cursor += 8;
+			if (0x110 <= action_map_or_blocker_cursor) {
 				break;
 			}
 		label_408870:
-			if (!*(int*) (v28 + v27)) {
+			if (!*(int*) (action_map_or_blocker_cursor + character_radius_or_path_count)) {
 				break;
 			}
 		}
-		v28 = *(int*) (v27 + 0x34);
-		distance_work = *(float*) (v28 + 0x4c) - *(float*) (*(int*) (*blocker_cursor_or_destination_x + 0x34) + 0x4c);
-		delta_y = *(float*) (v28 + 0x50) - *(float*) (*(int*) (*blocker_cursor_or_destination_x + 0x34) + 0x50);
-		delta_z = *(float*) (v28 + 0x54) - *(float*) (*(int*) (*blocker_cursor_or_destination_x + 0x34) + 0x54);
+		action_map_or_blocker_cursor = *(int*) (character_radius_or_path_count + 0x34);
+		distance_work = *(float*) (action_map_or_blocker_cursor + 0x4c) -
+						*(float*) (*(int*) (*blocker_cursor_or_destination_x + 0x34) + 0x4c);
+		delta_y = *(float*) (action_map_or_blocker_cursor + 0x50) -
+				  *(float*) (*(int*) (*blocker_cursor_or_destination_x + 0x34) + 0x50);
+		delta_z = *(float*) (action_map_or_blocker_cursor + 0x54) -
+				  *(float*) (*(int*) (*blocker_cursor_or_destination_x + 0x34) + 0x54);
 		distance_work = sqrt(distance_work * distance_work + delta_y * delta_y + delta_z * delta_z);
 		distance_work *= 0.01f;
 		distance_work *= flt_0_5;
-		*(float*) (v27 + 0x1a4) = distance_work;
+		*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 		if (flt_1_0 < distance_work) {
 			distance_work = flt_1_0;
 		}
-		*(float*) (v27 + 0x1a4) = distance_work;
+		*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 		blocker_flags_or_supermap = 2;
 	label_40890a:
 		blocker_index_or_walkable_y += 1;
@@ -290,71 +303,89 @@ label_40892d:
 	if (!blocker_flags_or_supermap) {
 		goto label_ret0;
 	}
-	v6 = blocker_count;
-	blocker_cache_words = (unsigned int*) (v27 + 0x90);
-	for (v28 = 0; v28 < 0x20; v28 += 1) {
-		blocker_cache_words[v28] = 0;
+	context_action_or_path_work = blocker_count;
+	blocker_cache_words = (unsigned int*) (character_radius_or_path_count + 0x90);
+	for (action_map_or_blocker_cursor = 0; action_map_or_blocker_cursor < 0x20; action_map_or_blocker_cursor += 1) {
+		blocker_cache_words[action_map_or_blocker_cursor] = 0;
 	}
 	cell_blocker_or_splice_index = 0;
-	occupied_cell_or_blocker_cursor = (unsigned int*) (v27 + 0x94);
+	occupied_cell_or_blocker_cursor = (unsigned int*) (character_radius_or_path_count + 0x94);
 	do {
 		grid_or_blocker_value = blockers[cell_blocker_or_splice_index];
 		*occupied_cell_or_blocker_cursor = blocker_flags_or_supermap;
 		occupied_cell_or_blocker_cursor[-1] = grid_or_blocker_value;
 		cell_blocker_or_splice_index += 1;
 		occupied_cell_or_blocker_cursor = &occupied_cell_or_blocker_cursor[2];
-	} while (cell_blocker_or_splice_index < v6);
+	} while (cell_blocker_or_splice_index < context_action_or_path_work);
 	if (!(blocker_flags_or_supermap & 1)) {
 		goto label_ret0;
 	}
-	if (*(float*) (v27 + 0x1a4) < 0.5) {
-		*(unsigned int*) (v27 + 0x1a4) = 0x3f000000;
+	if (*(float*) (character_radius_or_path_count + 0x1a4) < 0.5) {
+		*(unsigned int*) (character_radius_or_path_count + 0x1a4) = 0x3f000000;
 	}
 	blocker_index_or_walkable_y = 0;
 	do {
-		v28 = *(int*) (blockers[blocker_index_or_walkable_y] + 0x128);
-		if (((v28) && (*(char*) (v28 + 9) == '-')) && ((*(int*) (v28 + 0xf4) && (*(int*) (v28 + 0x154) == -1)))) {
-			v27 = grid_search_radius;
-			if (v27 > 3) {
-				v27 = 3;
+		action_map_or_blocker_cursor = *(int*) (blockers[blocker_index_or_walkable_y] + 0x128);
+		if (((action_map_or_blocker_cursor) && (*(char*) (action_map_or_blocker_cursor + 9) == '-')) &&
+			((*(int*) (action_map_or_blocker_cursor + 0xf4) &&
+			  (*(int*) (action_map_or_blocker_cursor + 0x154) == -1)))) {
+			character_radius_or_path_count = grid_search_radius;
+			if (character_radius_or_path_count > 3) {
+				character_radius_or_path_count = 3;
 			}
 			if (*(int*) (blockers[blocker_index_or_walkable_y] + 0x124)) {
-				v6 = *(int*) (v28 + 0xf8) - 2;
+				context_action_or_path_work = *(int*) (action_map_or_blocker_cursor + 0xf8) - 2;
 			}
 			else {
-				v6 = *(int*) (v28 + 0xf8);
+				context_action_or_path_work = *(int*) (action_map_or_blocker_cursor + 0xf8);
 			}
-			if (v6 < 1) {
-				v6 = 1;
+			if (context_action_or_path_work < 1) {
+				context_action_or_path_work = 1;
 			}
-			v10 = v6 + 2;
-			while (v6 < v10) {
-				if (!(v6 < *(int*) (v28 + 0xf0))) {
+			index_or_path_work = context_action_or_path_work + 2;
+			while (context_action_or_path_work < index_or_path_work) {
+				if (!(context_action_or_path_work < *(int*) (action_map_or_blocker_cursor + 0xf0))) {
 					break;
 				}
-				grid_value_or_path_address = *(unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
+				grid_value_or_path_address =
+					*(unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + context_action_or_path_work * 2);
 				sampled_grid_x = (int*) grid_value_or_path_address;
-				sampled_grid_y = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + v6 * 2);
-				if (v6 == *(int*) (v28 + 0xf0) - 1) {
-					ch_MarkGridDiamond(sampled_grid_x, sampled_grid_y, scene_context_index, 0xd, v27);
+				sampled_grid_y = *(unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + 1 +
+													context_action_or_path_work * 2);
+				if (context_action_or_path_work == *(int*) (action_map_or_blocker_cursor + 0xf0) - 1) {
+					ch_MarkGridDiamond(
+						sampled_grid_x,
+						sampled_grid_y,
+						scene_context_index,
+						0xd,
+						character_radius_or_path_count
+					);
 				}
 				else {
-					ch_MarkGridDiamond(sampled_grid_x, sampled_grid_y, scene_context_index, 1, v27);
+					ch_MarkGridDiamond(
+						sampled_grid_x,
+						sampled_grid_y,
+						scene_context_index,
+						1,
+						character_radius_or_path_count
+					);
 				}
-				v6 = v6 + 1;
+				context_action_or_path_work = context_action_or_path_work + 1;
 			}
 		}
 		blocker_index_or_walkable_y += 1;
 	} while ((int) blocker_index_or_walkable_y < blocker_count);
-	v28 = 0;
+	action_map_or_blocker_cursor = 0;
 	do {
 		blocker_flags_or_supermap = scene_supermap;
-		v27 = blockers[v28];
-		v6 = *(int*) (v27 + 0x128);
-		if ((((v6) && (*(char*) (v6 + 9) == '-')) && (*(int*) (v6 + 0xf4))) && (*(int*) (v6 + 0x154) == -1)) {
+		character_radius_or_path_count = blockers[action_map_or_blocker_cursor];
+		context_action_or_path_work = *(int*) (character_radius_or_path_count + 0x128);
+		if ((((context_action_or_path_work) && (*(char*) (context_action_or_path_work + 9) == '-')) &&
+			 (*(int*) (context_action_or_path_work + 0xf4))) &&
+			(*(int*) (context_action_or_path_work + 0x154) == -1)) {
 			coordinate_found = d3sm_3D2SuperMap(
 				scene_supermap,
-				*(int*) (v27 + 0x34) + 0x4c,
+				*(int*) (character_radius_or_path_count + 0x34) + 0x4c,
 				&sampled_grid_x,
 				&sampled_grid_y,
 				sampled_height_bytes
@@ -362,40 +393,41 @@ label_40892d:
 			if (coordinate_found) {
 				ch_MarkGridDiamond(sampled_grid_x, sampled_grid_y, scene_context_index, 0, grid_search_radius);
 			}
-			if ((*(int**) (blockers[v28] + 0x124)) && (coordinate_found = d3sm_3D2SuperMap(
-														   scene_supermap,
-														   **(int**) (blockers[v28] + 0x124) + 0x4c,
-														   &sampled_grid_x,
-														   &sampled_grid_y,
-														   sampled_height_bytes
-													   ),
-													   coordinate_found)) {
+			if ((*(int**) (blockers[action_map_or_blocker_cursor] + 0x124)) &&
+				(coordinate_found = d3sm_3D2SuperMap(
+					 scene_supermap,
+					 **(int**) (blockers[action_map_or_blocker_cursor] + 0x124) + 0x4c,
+					 &sampled_grid_x,
+					 &sampled_grid_y,
+					 sampled_height_bytes
+				 ),
+				 coordinate_found)) {
 				grid_value_or_path_address = 0;
-				v27 = grid_search_radius;
+				character_radius_or_path_count = grid_search_radius;
 				ch_MarkGridDiamond(
 					sampled_grid_x,
 					sampled_grid_y,
 					scene_context_index,
 					grid_value_or_path_address,
-					v27 * 2
+					character_radius_or_path_count * 2
 				);
 			}
 		}
 		else {
 			coordinate_found = d3sm_3D2SuperMap(
 				scene_supermap,
-				*(int*) (v27 + 0x34) + 0x4c,
+				*(int*) (character_radius_or_path_count + 0x34) + 0x4c,
 				&sampled_grid_x,
 				&sampled_grid_y,
 				sampled_height_bytes
 			);
-			v27 = grid_search_radius;
+			character_radius_or_path_count = grid_search_radius;
 			if (coordinate_found) {
-				v10 = grid_search_radius;
-				if (v10 > 9) {
-					v10 = 9;
+				index_or_path_work = grid_search_radius;
+				if (index_or_path_work > 9) {
+					index_or_path_work = 9;
 				}
-				if ((v6) && (*(int*) (v6 + 0x154) != -1)) {
+				if ((context_action_or_path_work) && (*(int*) (context_action_or_path_work + 0x154) != -1)) {
 					grid_value_or_path_address = 0;
 				}
 				else {
@@ -406,33 +438,34 @@ label_40892d:
 					sampled_grid_y,
 					scene_context_index,
 					grid_value_or_path_address,
-					v10
+					index_or_path_work
 				);
 			}
-			if ((*(int**) (blockers[v28] + 0x124)) && (v6 = **(int**) (blockers[v28] + 0x124),
-													   d3sm_3D2SuperMap(
-														   blocker_flags_or_supermap,
-														   v6 + 0x4c,
-														   &sampled_grid_x,
-														   &sampled_grid_y,
-														   sampled_height_bytes
-													   ))) {
+			if ((*(int**) (blockers[action_map_or_blocker_cursor] + 0x124)) &&
+				(context_action_or_path_work = **(int**) (blockers[action_map_or_blocker_cursor] + 0x124),
+				 d3sm_3D2SuperMap(
+					 blocker_flags_or_supermap,
+					 context_action_or_path_work + 0x4c,
+					 &sampled_grid_x,
+					 &sampled_grid_y,
+					 sampled_height_bytes
+				 ))) {
 				grid_value_or_path_address = 0xd;
 				ch_MarkGridDiamond(
 					sampled_grid_x,
 					sampled_grid_y,
 					scene_context_index,
 					grid_value_or_path_address,
-					v27 * 2
+					character_radius_or_path_count * 2
 				);
 			}
 		}
-		v28 += 1;
-		if (blocker_count <= v28) {
-			v28 = *(int*) (character + 0x128);
+		action_map_or_blocker_cursor += 1;
+		if (blocker_count <= action_map_or_blocker_cursor) {
+			action_map_or_blocker_cursor = *(int*) (character + 0x128);
 			coordinate_found = d3sm_3D2SuperMap(
 				scene_supermap,
-				*(int*) (*(int*) (v28 + 0x14) + 0x34) + 0x4c,
+				*(int*) (*(int*) (action_map_or_blocker_cursor + 0x14) + 0x34) + 0x4c,
 				&blocker_cursor_or_destination_x,
 				&path_grid_x_or_destination_y,
 				sampled_height_bytes
@@ -440,41 +473,45 @@ label_40892d:
 			if (!coordinate_found) {
 				goto label_ret0;
 			}
-			cell_blocker_or_splice_index = *(int*) (v28 + 0xf0) + -1;
-			v6 = *(int*) (v28 + 0xf8) + 0x10;
-			if (v6 < cell_blocker_or_splice_index) {
-				cell_blocker_or_splice_index = v6;
+			cell_blocker_or_splice_index = *(int*) (action_map_or_blocker_cursor + 0xf0) + -1;
+			context_action_or_path_work = *(int*) (action_map_or_blocker_cursor + 0xf8) + 0x10;
+			if (context_action_or_path_work < cell_blocker_or_splice_index) {
+				cell_blocker_or_splice_index = context_action_or_path_work;
 			}
-			v6 = cell_blocker_or_splice_index + 1;
-			v10 = 0;
-			if (v6 < *(int*) (v28 + 0xf0)) {
-				path_point_cursor = (unsigned char*) (*(int*) (v28 + 0xf4) + v6 * 2);
+			context_action_or_path_work = cell_blocker_or_splice_index + 1;
+			index_or_path_work = 0;
+			if (context_action_or_path_work < *(int*) (action_map_or_blocker_cursor + 0xf0)) {
+				path_point_cursor =
+					(unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + context_action_or_path_work * 2);
 				path_tail_write_cursor = &preserved_path_tail[1];
 				do {
-					v10 += 1;
+					index_or_path_work += 1;
 					path_tail_write_cursor[-1] = *path_point_cursor;
 					path_tail_write_cursor[0] = path_point_cursor[1];
 					path_point_cursor = &path_point_cursor[2];
 					path_tail_write_cursor = &path_tail_write_cursor[2];
-					v6 += 1;
-				} while (v6 < *(int*) (v28 + 0xf0));
+					context_action_or_path_work += 1;
+				} while (context_action_or_path_work < *(int*) (action_map_or_blocker_cursor + 0xf0));
 			}
-			grid_value_or_path_address = *(unsigned char*) (*(int*) (v28 + 0xf4) + cell_blocker_or_splice_index * 2);
+			grid_value_or_path_address =
+				*(unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + cell_blocker_or_splice_index * 2);
 			sampled_grid_x = (int*) grid_value_or_path_address;
-			sampled_grid_y = *(unsigned char*) (*(int*) (v28 + 0xf4) + 1 + cell_blocker_or_splice_index * 2);
-			if ((*(int*) (character + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor)) {
-				v27 = 5;
+			sampled_grid_y = *(unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + 1 +
+												cell_blocker_or_splice_index * 2);
+			if ((*(int*) (character + 0x88) == (int) d3_Universes) ||
+				(character_radius_or_path_count = 2, d3_CurrentFloor)) {
+				character_radius_or_path_count = 5;
 			}
 			coordinate_found = ch_FindWalkableCell(
 				(char*) scene_supermap,
 				(float*) (*(int*) (character + 0x34) + 0x4c),
-				(float*) (v28 + 0x144),
+				(float*) (action_map_or_blocker_cursor + 0x144),
 				(int) sampled_grid_x,
 				sampled_grid_y,
 				(int*) &path_grid_y_or_walkable_x,
 				&blocker_index_or_walkable_y,
-				grid_search_radius * v27,
-				*(unsigned int*) (v28 + 0x160) | 1
+				grid_search_radius * character_radius_or_path_count,
+				*(unsigned int*) (action_map_or_blocker_cursor + 0x160) | 1
 			);
 			blocker_flags_or_supermap = scene_supermap;
 			if (!coordinate_found) {
@@ -489,19 +526,20 @@ label_40892d:
 						 (int) (*(int*) (scene_supermap + 0x20) * path_grid_x_or_destination_y +
 								(int) blocker_cursor_or_destination_x) *
 							 0x1c) == 0xd) {
-				if ((*(int*) (character + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor)) {
-					v27 = 5;
+				if ((*(int*) (character + 0x88) == (int) d3_Universes) ||
+					(character_radius_or_path_count = 2, d3_CurrentFloor)) {
+					character_radius_or_path_count = 5;
 				}
 				coordinate_found = ch_FindWalkableCell(
 					(char*) scene_supermap,
 					(float*) (*(int*) (character + 0x34) + 0x4c),
-					(float*) (v28 + 0x144),
+					(float*) (action_map_or_blocker_cursor + 0x144),
 					(int) blocker_cursor_or_destination_x,
 					path_grid_x_or_destination_y,
 					(int*) &path_grid_y_or_walkable_x,
 					&blocker_index_or_walkable_y,
-					grid_search_radius * v27,
-					*(unsigned int*) (v28 + 0x160) | 1
+					grid_search_radius * character_radius_or_path_count,
+					*(unsigned int*) (action_map_or_blocker_cursor + 0x160) | 1
 				);
 				if (coordinate_found) {
 					blocker_cursor_or_destination_x = path_grid_y_or_walkable_x;
@@ -518,44 +556,53 @@ label_40892d:
 				sampled_grid_y,
 				grid_or_blocker_value
 			);
-			v27 = (*(int*) CH_PATH_RESULT);
+			character_radius_or_path_count = (*(int*) CH_PATH_RESULT);
 			if (path_search_status == -1) {
 				ch_RestoreGridRegion(blocker_flags_or_supermap);
 				return -1;
 			}
-			if (*(int*) (v28 + 0xf4)) {
-				m_FreeTracked(*(int*) (v28 + 0xf4));
-				*(unsigned int*) (v28 + 0xf4) = 0;
+			if (*(int*) (action_map_or_blocker_cursor + 0xf4)) {
+				m_FreeTracked(*(int*) (action_map_or_blocker_cursor + 0xf4));
+				*(unsigned int*) (action_map_or_blocker_cursor + 0xf4) = 0;
 			}
-			grid_value_or_path_address = m_alloc((v27 + v10) * 2, str_ch_GetNewPath);
-			*(unsigned int*) (v28 + 0xf4) = grid_value_or_path_address;
+			grid_value_or_path_address =
+				m_alloc((character_radius_or_path_count + index_or_path_work) * 2, str_ch_GetNewPath);
+			*(unsigned int*) (action_map_or_blocker_cursor + 0xf4) = grid_value_or_path_address;
 			linked_grid_y_or_path_count =
 				ch_DownsamplePath(character, CH_PATH_RESULT, grid_value_or_path_address, blocker_flags_or_supermap);
-			v27 = 0;
-			v6 = linked_grid_y_or_path_count * 2;
-			while (v27 < v10) {
-				*(char*) (v6 + *(int*) (v28 + 0xf4)) = preserved_path_tail[v27 * 2];
-				v27 += 1;
-				*(char*) (*(int*) (v28 + 0xf4) + 1 + v6) = preserved_path_tail[v27 * 2 - 1];
-				v6 += 2;
+			character_radius_or_path_count = 0;
+			context_action_or_path_work = linked_grid_y_or_path_count * 2;
+			while (character_radius_or_path_count < index_or_path_work) {
+				*(char*) (context_action_or_path_work + *(int*) (action_map_or_blocker_cursor + 0xf4)) =
+					preserved_path_tail[character_radius_or_path_count * 2];
+				character_radius_or_path_count += 1;
+				*(char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + 1 + context_action_or_path_work) =
+					preserved_path_tail[character_radius_or_path_count * 2 - 1];
+				context_action_or_path_work += 2;
 			}
-			*(unsigned int*) (v28 + 0xf0) = linked_grid_y_or_path_count + v10;
-			*(unsigned int*) (v28 + 0xf8) = 0;
-			*(unsigned int*) (v28 + 0xfc) = 0xffffffff;
-			grid_value_or_path_address =
-				*(unsigned char*) (*(int*) (v28 + 0xf4) + -2 + (linked_grid_y_or_path_count + v10) * 2);
+			*(unsigned int*) (action_map_or_blocker_cursor + 0xf0) = linked_grid_y_or_path_count + index_or_path_work;
+			*(unsigned int*) (action_map_or_blocker_cursor + 0xf8) = 0;
+			*(unsigned int*) (action_map_or_blocker_cursor + 0xfc) = 0xffffffff;
+			grid_value_or_path_address = *(unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + -2 +
+															(linked_grid_y_or_path_count + index_or_path_work) * 2);
 			sampled_grid_x = (int*) grid_value_or_path_address;
-			sampled_grid_y = *(unsigned char*) (*(int*) (v28 + 0xf4) + -1 + *(int*) (v28 + 0xf0) * 2);
-			path_end_position = (float*) (v28 + 0x124);
+			sampled_grid_y = *(unsigned char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + -1 +
+												*(int*) (action_map_or_blocker_cursor + 0xf0) * 2);
+			path_end_position = (float*) (action_map_or_blocker_cursor + 0x124);
 			d3_GridPointToWorld(blocker_flags_or_supermap, sampled_grid_x, sampled_grid_y, path_end_position);
-			v27 = *(int*) (v28 + 0xf0);
+			character_radius_or_path_count = *(int*) (action_map_or_blocker_cursor + 0xf0);
 			*path_end_position = (*(float*) CH_PATH_OFFSET_X) + *path_end_position;
-			*(float*) (v28 + 0x128) = (*(float*) CH_PATH_OFFSET_Y) + *(float*) (v28 + 0x128);
-			*(float*) (v28 + 300) = (*(float*) CH_PATH_OFFSET_Z) + *(float*) (v28 + 300);
-			if (((2 <= v27) &&
-				 (v6 = *(int*) (v28 + 0xf4), *(char*) (v6 + -2 + v27 * 2) == *(char*) (v6 + -4 + v27 * 2))) &&
-				(*(char*) (v6 + -1 + v27 * 2) == *(char*) (v6 + -3 + v27 * 2))) {
-				*(int*) (v28 + 0xf0) = v27 + -1;
+			*(float*) (action_map_or_blocker_cursor + 0x128) =
+				(*(float*) CH_PATH_OFFSET_Y) + *(float*) (action_map_or_blocker_cursor + 0x128);
+			*(float*) (action_map_or_blocker_cursor + 300) =
+				(*(float*) CH_PATH_OFFSET_Z) + *(float*) (action_map_or_blocker_cursor + 300);
+			if (((2 <= character_radius_or_path_count) &&
+				 (context_action_or_path_work = *(int*) (action_map_or_blocker_cursor + 0xf4),
+				  *(char*) (context_action_or_path_work + -2 + character_radius_or_path_count * 2) ==
+					  *(char*) (context_action_or_path_work + -4 + character_radius_or_path_count * 2))) &&
+				(*(char*) (context_action_or_path_work + -1 + character_radius_or_path_count * 2) ==
+				 *(char*) (context_action_or_path_work + -3 + character_radius_or_path_count * 2))) {
+				*(int*) (action_map_or_blocker_cursor + 0xf0) = character_radius_or_path_count + -1;
 			}
 			ch_RestoreGridRegion(blocker_flags_or_supermap);
 			*(char*) (character + 0x8e) = 4;
