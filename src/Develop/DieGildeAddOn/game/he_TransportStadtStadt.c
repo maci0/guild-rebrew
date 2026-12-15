@@ -39,36 +39,42 @@ extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int
 /* ADDRESS: GOLDDE 0x00544190 */
 void he_TransportStadtStadt(char* transportEvent)
 {
-	BUILDING_RECORD* v3;
+	BUILDING_RECORD* transit_building;
 	char* v4;
-	BUILDING_RECORD* v5;
+	BUILDING_RECORD* destination_building;
 	char* v6;
 	char* v8;
 	int v7;
 	int v10;
-	int v19;
-	int l_saved;
-	int l_a;
-	int l_b;
-	float l_c;
-	float l_v13[3];
-	float l_pos[3];
-	char l_text[1024];
-	char l_msg[1032];
+	int transport_scene_object;
+	int saved_context_index;
+	int path_cell_x;
+	int path_cell_y;
+	float map_height;
+	float secondary_world_position[3];
+	float destination_world_position[3];
+	char arrival_message[1024];
+	char diagnostic_message[1032];
 	unsigned short v1;
 
-	v3 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
+	transit_building = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
 	v4 = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_b0);
-	v5 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_b4.s32);
+	destination_building =
+		(BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_b4.s32);
 	if (((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 == *(int*) (v4 + 1) && !transportEvent[0xd0]) {
-		l_saved = d3_CurrentContextIndex;
+		saved_context_index = d3_CurrentContextIndex;
 		d3_SelectSceneContext(0, 1);
-		v6 = he_PickRandomTransporterDummy(v5->scene_object.p);
-		v6 = v6 ? v6 : v5->scene_object.p;
-		d3_TransformPoint(v6, v6 + 0x4c, l_pos);
+		v6 = he_PickRandomTransporterDummy(destination_building->scene_object.p);
+		v6 = v6 ? v6 : destination_building->scene_object.p;
+		d3_TransformPoint(v6, v6 + 0x4c, destination_world_position);
 		if (gm_IsWarehouse((unsigned char*) v4)) {
-			v6 = gm_QueryEntities(v3->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
+			v6 = gm_QueryEntities(
+				transit_building->object_list_head.s32,
+				1,
+				1,
+				((HE_ACTION_RECORD*) transportEvent)->f_ac.s32
+			);
 		}
 		else {
 			v6 = gm_QueryEntities(*(int*) (v4 + 0x5d), 1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
@@ -80,33 +86,33 @@ void he_TransportStadtStadt(char* transportEvent)
 			goto L_query_fallback;
 		}
 		{
-			v19 = *(int*) (v6 + 0x3b);
+			transport_scene_object = *(int*) (v6 + 0x3b);
 			he_ApplyTransportSpeedModifiers(transportEvent, v6);
-			v7 = (int) d3sm_GetObjectSuperMap((char*) v19);
+			v7 = (int) d3sm_GetObjectSuperMap((char*) transport_scene_object);
 			transportEvent[0xd0] = 1;
-			d3sm_3D2SuperMap((char*) v7, l_pos, &l_a, &l_b, &l_c);
-			((HE_ACTION_RECORD*) transportEvent)->f_d8 = *(int*) &l_pos[0];
-			((HE_ACTION_RECORD*) transportEvent)->f_dc.s32 = *(int*) &l_pos[1];
-			((HE_ACTION_RECORD*) transportEvent)->f_e0 = *(int*) &l_pos[2];
+			d3sm_3D2SuperMap((char*) v7, destination_world_position, &path_cell_x, &path_cell_y, &map_height);
+			((HE_ACTION_RECORD*) transportEvent)->f_d8 = *(int*) &destination_world_position[0];
+			((HE_ACTION_RECORD*) transportEvent)->f_dc.s32 = *(int*) &destination_world_position[1];
+			((HE_ACTION_RECORD*) transportEvent)->f_e0 = *(int*) &destination_world_position[2];
 			if (!gm_IsWarehouse((unsigned char*) v4)) {
 				if (*(int*) (v4 + 0x61)) {
 					v8 = he_PickRandomTransporterDummy(*(char**) (v4 + 0x61));
 					if (v8) {
-						d3_TransformPoint(v8, v8 + 0x4c, l_v13);
+						d3_TransformPoint(v8, v8 + 0x4c, secondary_world_position);
 					}
 					else {
-						v8 = v5->scene_object.p;
-						*(int*) &l_v13[0] = *(int*) (v8 + 0x4c);
-						*(int*) &l_v13[1] = *(int*) (v8 + 0x50);
-						*(int*) &l_v13[2] = *(int*) (v8 + 0x54);
+						v8 = destination_building->scene_object.p;
+						*(int*) &secondary_world_position[0] = *(int*) (v8 + 0x4c);
+						*(int*) &secondary_world_position[1] = *(int*) (v8 + 0x50);
+						*(int*) &secondary_world_position[2] = *(int*) (v8 + 0x54);
 					}
 				}
 				cm_SendCreateAction0x38(*(int*) (v6 + 2), 1);
 			}
-			cm_RequestWalkOnPath(*(int*) (v6 + 2), l_a, l_b, 0);
+			cm_RequestWalkOnPath(*(int*) (v6 + 2), path_cell_x, path_cell_y, 0);
 			if (!gm_IsWarehouse((unsigned char*) v4)) {
 				((HE_ACTION_RECORD*) transportEvent)->f_ec = cm_RequestMoveObjekt(
-					v3->entity_id.s32,
+					transit_building->entity_id.s32,
 					((HE_ACTION_RECORD*) transportEvent)->f_b0,
 					((HE_ACTION_RECORD*) transportEvent)->f_ac.s32
 				);
@@ -116,14 +122,14 @@ void he_TransportStadtStadt(char* transportEvent)
 		if (!v6) {
 			gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		}
-		d3_SelectSceneContext(l_saved, 1);
-		((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 = v3->entity_id.s32;
+		d3_SelectSceneContext(saved_context_index, 1);
+		((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 = transit_building->entity_id.s32;
 		return;
 	}
-	if (((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 != v3->entity_id.s32) {
+	if (((HE_ACTION_RECORD*) transportEvent)->f_c4.s32 != transit_building->entity_id.s32) {
 		return;
 	}
-	v4 = gm_QueryEntities(v3->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
+	v4 = gm_QueryEntities(transit_building->object_list_head.s32, 1, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 	if (!v4) {
 		v4 = gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 	}
@@ -145,36 +151,37 @@ void he_TransportStadtStadt(char* transportEvent)
 			return;
 		}
 		cm_RequestChangeBits(*(int*) (v4 + 2), 0x13, 1, 0, 0x40);
-		if (!gm_IsWarehouse((unsigned char*) v5)) {
+		if (!gm_IsWarehouse((unsigned char*) destination_building)) {
 			cm_SendCreateAction0x38(*(int*) (v4 + 2), 0);
 			((HE_ACTION_RECORD*) transportEvent)->f_ec = cm_RequestMoveObjekt(
-				v5->entity_id.s32,
-				v3->entity_id.s32,
+				destination_building->entity_id.s32,
+				transit_building->entity_id.s32,
 				((HE_ACTION_RECORD*) transportEvent)->f_ac.s32
 			);
 		}
-		if (gm_IsWarehouse((unsigned char*) v5)) {
-			io_FormatTextBuffer(l_text, 0x1c43);
+		if (gm_IsWarehouse((unsigned char*) destination_building)) {
+			io_FormatTextBuffer(arrival_message, 0x1c43);
 		}
 		else {
-			io_FormatTextBuffer(l_text, 0x1c44, v5);
+			io_FormatTextBuffer(arrival_message, 0x1c44, destination_building);
 		}
 		if ((main_FrameHandlerStack[main_FrameLoopDepth * 2] != TRANSPORT_ADDR_5BA910 ||
-			 (*(int*) TRANSPORT_ADDR_7746C4 != (int) v5 &&
-			  (!gm_IsWarehouse((unsigned char*) v5) || !*(int*) TRANSPORT_ADDR_7746CC ||
-			   (*(int*) TRANSPORT_ADDR_7746C4 != (int) v5 &&
-				(!gm_IsWarehouse((unsigned char*) v5) || ((v1 = *(unsigned short*) *(int*) TRANSPORT_ADDR_7746CC,
-														   (v1 < 0x92 || v1 > 0x97) && v1 != 0x2db))))))) &&
+			 (*(int*) TRANSPORT_ADDR_7746C4 != (int) destination_building &&
+			  (!gm_IsWarehouse((unsigned char*) destination_building) || !*(int*) TRANSPORT_ADDR_7746CC ||
+			   (*(int*) TRANSPORT_ADDR_7746C4 != (int) destination_building &&
+				(!gm_IsWarehouse((unsigned char*) destination_building) ||
+				 ((v1 = *(unsigned short*) *(int*) TRANSPORT_ADDR_7746CC,
+				   (v1 < 0x92 || v1 > 0x97) && v1 != 0x2db))))))) &&
 			!(*(unsigned char*) (v4 + 0x20) & 1) && !transportEvent[0xf2]) {
-			v8 = gm_FindBuildingPrimarySlot((unsigned char*) v5);
+			v8 = gm_FindBuildingPrimarySlot((unsigned char*) destination_building);
 			if (v8) {
 				he_MessageBoxQuickjump(
 					((int*) &gm_EntityIdField)[((HE_ACTION_RECORD*) transportEvent)->house * 0x87],
 					*(int*) (v4 + 2),
-					l_text,
+					arrival_message,
 					0,
 					0x608,
-					v5->entity_id.s32,
+					destination_building->entity_id.s32,
 					*(int*) (v8 + 2),
 					0,
 					0
@@ -184,10 +191,10 @@ void he_TransportStadtStadt(char* transportEvent)
 				he_MessageBoxQuickjump(
 					((int*) &gm_EntityIdField)[((HE_ACTION_RECORD*) transportEvent)->house * 0x87],
 					*(int*) (v4 + 2),
-					l_text,
+					arrival_message,
 					0,
 					0x608,
-					v5->entity_id.s32,
+					destination_building->entity_id.s32,
 					-1,
 					0,
 					0
@@ -199,9 +206,9 @@ void he_TransportStadtStadt(char* transportEvent)
 		if (!*(int*) (v6 + 0x128) && ((HE_ACTION_RECORD*) transportEvent)->f_d4 > 6 &&
 			!CompareVector3WithinTolerance((float*) (*(int*) (v6 + 0x34) + 0x4c), (float*) v7, 100.0f)) {
 			sprintf(
-				l_msg,
+				diagnostic_message,
 				str_he_TransportStadtStadt_character_action_not_atta,
-				*(int*) (TRANSPORT_ADDR_14A6558 + v5->type.u8 * 0x38)
+				*(int*) (TRANSPORT_ADDR_14A6558 + destination_building->type.u8 * 0x38)
 			);
 		}
 	}

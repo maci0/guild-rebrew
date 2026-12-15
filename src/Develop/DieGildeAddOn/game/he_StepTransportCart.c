@@ -56,97 +56,126 @@ void d2_RunTradeInventoryPanel(void*, int);
 
 /* ADDRESS: GOLDDE 0x00543980 */
 /* ADDRESS: GOLD 0x005555a0 */
-void he_StepTransportCart(char* e)
+void he_StepTransportCart(char* action)
 {
-	BUILDING_RECORD* s44;
-	Level* lv;
-	int saved;
-	char buf[0x400];
-	BUILDING_RECORD* b;
-	char* c;
-	OBJECT_INSTANCE* r;
-	char* o;
-	char* h;
-	unsigned char k;
-	unsigned short w;
+	BUILDING_RECORD* transit_building;
+	Level* origin_building_prototype;
+	int saved_context_index;
+	char arrival_message[0x400];
+	BUILDING_RECORD* origin_building;
+	char* destination_building;
+	OBJECT_INSTANCE* transport;
+	char* transport_scene_object;
+	char* destination_primary_slot;
+	unsigned char house_kind;
+	unsigned short selected_building_word;
 
-	s44 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
+	transit_building = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
-	b = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
-	lv = (Level*) (lpGebaeudePROT + b->type.u8 * sizeof(Level));
-	c = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b4.s32);
-	saved = d3_CurrentContextIndex;
-	r = (OBJECT_INSTANCE*) gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
-	if (r == 0) {
+	origin_building = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
+	origin_building_prototype = (Level*) (lpGebaeudePROT + origin_building->type.u8 * sizeof(Level));
+	destination_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
+	saved_context_index = d3_CurrentContextIndex;
+	transport = (OBJECT_INSTANCE*) gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	if (transport == 0) {
 		return;
 	}
-	he_ApplyTransportSpeedModifiers(e, (char*) r);
-	if (e[0xd0] == 0) {
-		cm_SendCancelCharacterActions(r->entity_id.s32);
-		ch_StartMovement(r->entity_id.s32, ((BUILDING_RECORD*) c)->entity_id.s32, -1, 0, 1, "Trans");
-		((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(s44->entity_id.s32, b->entity_id.s32, r->entity_id.s32);
-		e[0xd0] = 1;
+	he_ApplyTransportSpeedModifiers(action, (char*) transport);
+	if (action[0xd0] == 0) {
+		cm_SendCancelCharacterActions(transport->entity_id.s32);
+		ch_StartMovement(
+			transport->entity_id.s32,
+			((BUILDING_RECORD*) destination_building)->entity_id.s32,
+			-1,
+			0,
+			1,
+			"Trans"
+		);
+		((HE_ACTION_RECORD*) action)->f_ec = cm_RequestMoveObjekt(
+			transit_building->entity_id.s32,
+			origin_building->entity_id.s32,
+			transport->entity_id.s32
+		);
+		action[0xd0] = 1;
 	}
 	else {
-		o = r->f_3b;
-		if (o != 0 && *(int*) (o + 0x128) == 0 &&
-			((*(int*) (o + 0x88) == (int) &d3_Universes &&
-			  CompareVector3WithinTolerance((float*) (*(char**) (o + 0x34) + 0x4c), (float*) (e + 0xd8), 100.0f)) ||
-			 ((HE_ACTION_RECORD*) e)->f_d4 > 6)) {
-			if (!gm_IsWarehouse(c)) {
-				((HE_ACTION_RECORD*) e)->f_ec =
-					cm_RequestMoveObjekt(((BUILDING_RECORD*) c)->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
-				cm_SendCreateAction0x38(r->entity_id.s32, 0);
+		transport_scene_object = transport->f_3b;
+		if (transport_scene_object != 0 && *(int*) (transport_scene_object + 0x128) == 0 &&
+			((*(int*) (transport_scene_object + 0x88) == (int) &d3_Universes &&
+			  CompareVector3WithinTolerance(
+				  (float*) (*(char**) (transport_scene_object + 0x34) + 0x4c),
+				  (float*) (action + 0xd8),
+				  100.0f
+			  )) ||
+			 ((HE_ACTION_RECORD*) action)->f_d4 > 6)) {
+			if (!gm_IsWarehouse(destination_building)) {
+				((HE_ACTION_RECORD*) action)->f_ec = cm_RequestMoveObjekt(
+					((BUILDING_RECORD*) destination_building)->entity_id.s32,
+					transit_building->entity_id.s32,
+					transport->entity_id.s32
+				);
+				cm_SendCreateAction0x38(transport->entity_id.s32, 0);
 			}
-			cm_RequestChangeBits(r->entity_id.s32, 0x13, 1, 0, 0x40);
-			if (gm_IsWarehouse(c)) { /* NOLINT(bugprone-branch-clone): Preserve the two warehouse checks. */
-				io_FormatTextBuffer(buf, 0x1c43);
+			cm_RequestChangeBits(transport->entity_id.s32, 0x13, 1, 0, 0x40);
+			if (gm_IsWarehouse(
+					destination_building
+				)) { /* NOLINT(bugprone-branch-clone): Preserve the two warehouse checks. */
+				io_FormatTextBuffer(arrival_message, 0x1c43);
 			}
-			else if (lv->kind != 0x1d && lv->kind != 0x1f) {
-				io_FormatTextBuffer(buf, 0x1c41, 1, 0x1c39, b, ((BUILDING_RECORD*) c)->slot_index.u16, c);
+			else if (origin_building_prototype->kind != 0x1d && origin_building_prototype->kind != 0x1f) {
+				io_FormatTextBuffer(
+					arrival_message,
+					0x1c41,
+					1,
+					0x1c39,
+					origin_building,
+					((BUILDING_RECORD*) destination_building)->slot_index.u16,
+					destination_building
+				);
 			}
-			else if (gm_IsWarehouse(c)) {
-				io_FormatTextBuffer(buf, 0x1c43);
+			else if (gm_IsWarehouse(destination_building)) {
+				io_FormatTextBuffer(arrival_message, 0x1c43);
 			}
 			else {
-				io_FormatTextBuffer(buf, 0x1c44, c);
+				io_FormatTextBuffer(arrival_message, 0x1c44, destination_building);
 			}
-			k = gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].kind;
-			if (k == 6 || k == 7) {
+			house_kind = gm_EntitySlotTable[((HE_ACTION_RECORD*) action)->house].kind;
+			if (house_kind == 6 || house_kind == 7) {
 				if (((Handler*) main_FrameHandlerStack)[main_FrameLoopDepth].fn == d2_RunTradeInventoryPanel) {
-					if (d2_VisitedBuilding == c) {
+					if (d2_VisitedBuilding == destination_building) {
 						goto done;
 					}
-					if (gm_IsWarehouse(c) && sv_SelectedBuilding != 0) {
-						w = *sv_SelectedBuilding;
-						if ((w >= 0x92 && w <= 0x97) || w == 0x2db) {
+					if (gm_IsWarehouse(destination_building) && sv_SelectedBuilding != 0) {
+						selected_building_word = *sv_SelectedBuilding;
+						if ((selected_building_word >= 0x92 && selected_building_word <= 0x97) ||
+							selected_building_word == 0x2db) {
 							goto done;
 						}
 					}
 				}
-				if (!(r->f_20.c & 1) && e[0xf2] == 0) {
-					h = gm_FindBuildingPrimarySlot(c);
-					if (h != 0) {
+				if (!(transport->f_20.c & 1) && action[0xf2] == 0) {
+					destination_primary_slot = gm_FindBuildingPrimarySlot(destination_building);
+					if (destination_primary_slot != 0) {
 						he_MessageBoxQuickjump(
-							gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id,
-							r->entity_id.s32,
-							buf,
+							gm_EntitySlotTable[((HE_ACTION_RECORD*) action)->house].id,
+							transport->entity_id.s32,
+							arrival_message,
 							0,
 							0x608,
-							((BUILDING_RECORD*) c)->entity_id.s32,
-							((OBJECT_INSTANCE*) h)->entity_id.s32,
+							((BUILDING_RECORD*) destination_building)->entity_id.s32,
+							((OBJECT_INSTANCE*) destination_primary_slot)->entity_id.s32,
 							0,
 							0
 						);
 					}
 					else {
 						he_MessageBoxQuickjump(
-							gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id,
-							r->entity_id.s32,
-							buf,
+							gm_EntitySlotTable[((HE_ACTION_RECORD*) action)->house].id,
+							transport->entity_id.s32,
+							arrival_message,
 							0,
 							0x608,
-							((BUILDING_RECORD*) c)->entity_id.s32,
+							((BUILDING_RECORD*) destination_building)->entity_id.s32,
 							-1,
 							0,
 							0
@@ -155,8 +184,8 @@ void he_StepTransportCart(char* e)
 				}
 			}
 		done:
-			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(3, e);
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(3, action);
 		}
 	}
-	d3_SelectSceneContext(saved, 1);
+	d3_SelectSceneContext(saved_context_index, 1);
 }
