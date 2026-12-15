@@ -379,21 +379,22 @@ void gm_BeginPlayerTurn(void)
 		io_AppendText(0x1eff, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x190));
 		i = 0;
 		while (i < 0x100) {
-			if ((he_ApEvents[i].value_08 != 0 || he_ApEvents[i].value_0c != 0 || he_ApEvents[i].name[0] != 0) &&
-				he_ApEvents[i].subject_id == (*(unsigned int*) &gm_LocalPlayerSlot & 0xffff)) {
-				if (he_ApEvents[i].value_08 != 0) {
-					if (he_ApEvents[i].value_08 >= 0) {
-						io_AppendText(0x1efc, he_ApEvents[i].name, he_ApEvents[i].value_08);
+			if ((he_ApEvents[i].health_delta != 0 || he_ApEvents[i].currency_delta != 0 ||
+				 he_ApEvents[i].name[0] != 0) &&
+				he_ApEvents[i].subject_slot_index == (*(unsigned int*) &gm_LocalPlayerSlot & 0xffff)) {
+				if (he_ApEvents[i].health_delta != 0) {
+					if (he_ApEvents[i].health_delta >= 0) {
+						io_AppendText(0x1efc, he_ApEvents[i].name, he_ApEvents[i].health_delta);
 					}
 					else {
-						io_AppendText(0x1efb, he_ApEvents[i].name, he_ApEvents[i].value_08);
+						io_AppendText(0x1efb, he_ApEvents[i].name, he_ApEvents[i].health_delta);
 					}
 				}
-				else if (he_ApEvents[i].value_0c > 0) {
-					io_AppendText(0x1efe, he_ApEvents[i].name, he_ApEvents[i].value_0c);
+				else if (he_ApEvents[i].currency_delta > 0) {
+					io_AppendText(0x1efe, he_ApEvents[i].name, he_ApEvents[i].currency_delta);
 				}
-				else if (he_ApEvents[i].value_0c < 0) {
-					io_AppendText(0x1efd, he_ApEvents[i].name, he_ApEvents[i].value_0c);
+				else if (he_ApEvents[i].currency_delta < 0) {
+					io_AppendText(0x1efd, he_ApEvents[i].name, he_ApEvents[i].currency_delta);
 				}
 				else {
 					io_AppendText(0x1efb, he_ApEvents[i].name);

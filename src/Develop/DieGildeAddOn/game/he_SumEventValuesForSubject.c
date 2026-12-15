@@ -1,6 +1,5 @@
 #include "he_tables.h"
 
-
 /* ADDRESS: GOLDDE 0x0052d5a0 */
 int he_SumEventValuesForSubject(int k)
 {
@@ -9,8 +8,8 @@ int he_SumEventValuesForSubject(int k)
 
 	sum = 0;
 	for (i = 0; i < 0x100; i++) {
-		if (he_ApEvents[i].value_08 != 0 && he_ApEvents[i].subject_id == k) {
-			sum += he_ApEvents[i].value_08;
+		if (he_ApEvents[i].health_delta != 0 && he_ApEvents[i].subject_slot_index == k) {
+			sum += he_ApEvents[i].health_delta;
 		}
 	}
 	return sum;

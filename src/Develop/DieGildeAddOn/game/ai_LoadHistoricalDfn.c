@@ -3,10 +3,10 @@
 /* SIZE 0x2c */
 typedef struct Rec {
 	int id;
-	int x4;
-	int x8;
-	char name[0x10];
-	char text[0x10];
+	int begin;
+	int end;
+	char nname[0x10];
+	char vname[0x10];
 } Rec;
 
 /* SIZE 0x10 */
@@ -72,17 +72,17 @@ int ai_LoadHistoricalDfn(Table* t)
 	memset(t->first, 0, t->n_first * sizeof(Rec));
 	for (i = 0; i < t->n_first; i++) {
 		if (vfs_ReadData((char*) &t->first[i].id, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->first[i].x4, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->first[i].x8, 4, 1, f) <= 0 || vfs_ReadData(t->first[i].name, 0x10, 1, f) <= 0 ||
-			vfs_ReadData(t->first[i].text, 0x10, 1, f) <= 0) {
+			vfs_ReadData((char*) &t->first[i].begin, 4, 1, f) <= 0 ||
+			vfs_ReadData((char*) &t->first[i].end, 4, 1, f) <= 0 || vfs_ReadData(t->first[i].nname, 0x10, 1, f) <= 0 ||
+			vfs_ReadData(t->first[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}
 	for (i = 0; i < t->n_second; i++) {
 		if (vfs_ReadData((char*) &t->second[i].id, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->second[i].x4, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &t->second[i].x8, 4, 1, f) <= 0 || vfs_ReadData(t->second[i].name, 0x10, 1, f) <= 0 ||
-			vfs_ReadData(t->second[i].text, 0x10, 1, f) <= 0) {
+			vfs_ReadData((char*) &t->second[i].begin, 4, 1, f) <= 0 ||
+			vfs_ReadData((char*) &t->second[i].end, 4, 1, f) <= 0 ||
+			vfs_ReadData(t->second[i].nname, 0x10, 1, f) <= 0 || vfs_ReadData(t->second[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}
