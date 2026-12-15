@@ -1,65 +1,72 @@
 #include "Develop/Units/d3/d3_object.h"
-extern char * d3_TextureBank;
+extern char* d3_TextureBank;
 /* ADDRESS: GOLD 0x00460a90 */
-void d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned char *q)
+void d3_EncodeTextureFlags(unsigned char* texture, unsigned char* encoded_flags, unsigned char* encoded_control)
 {
-	unsigned char a;
-	unsigned char c;
+	unsigned char texture_flags;
+	unsigned char packed_flags;
 
-	if (s != 0 && p != 0 && q != 0) {
-		a = s[0x68];
-		c = (s[0x72] & 0x0f);
-		c = (c + c);
-		c = (c | (a & 0x20));
-		c = (c + c);
-		c = (c | ((a >> 3) & 2));
-		c = (c | (a & 1));
-		*p = c;
-		*q = ((s[0x6a] & 0x1f) | (unsigned char)(s[0x69] << 4));
+	if (texture != 0 && encoded_flags != 0 && encoded_control != 0) {
+		texture_flags = texture[0x68];
+		packed_flags = (texture[0x72] & 0x0f);
+		packed_flags = (packed_flags + packed_flags);
+		packed_flags = (packed_flags | (texture_flags & 0x20));
+		packed_flags = (packed_flags + packed_flags);
+		packed_flags = (packed_flags | ((texture_flags >> 3) & 2));
+		packed_flags = (packed_flags | (texture_flags & 1));
+		*encoded_flags = packed_flags;
+		*encoded_control = ((texture[0x6a] & 0x1f) | (unsigned char) (texture[0x69] << 4));
 	}
 }
 
-typedef struct TexColGold {
-	unsigned char a;
-	unsigned char b;
+typedef struct D3_GOLD_FRAME_STYLE {
+	unsigned char alpha;
+	unsigned char color_byte;
 	unsigned char c0 : 1;
 	unsigned char c1 : 1;
 	unsigned char c2 : 6;
 	unsigned char d;
-} TexColGold;
+} D3_GOLD_FRAME_STYLE;
 
-typedef struct TexGold {
+typedef struct D3_GOLD_TEXTURE_FRAME {
 	char name[0x40];
-	int refs;
+	int reference_count;
 	int pad44[3];
-	int id;
+	int animation_group_id;
 	char pad54[0x18];
-	TexColGold col;
+	D3_GOLD_FRAME_STYLE style;
 	char pad70;
-	char kind;
+	char animation_frame_index;
 	char pad72[0xe];
-} TexGold;
+} D3_GOLD_TEXTURE_FRAME;
 
-char* d3_FindTextureFrame(int index, char frame)
+char* d3_FindTextureFrame(int texture_index, char frame_index)
 {
-	TexGold* p;
-	int id;
+	D3_GOLD_TEXTURE_FRAME* candidate;
+	int animation_group_id;
 
-	if (frame == 0) {
-		return (char*) &((TexGold*) d3_TextureBank)[index];
+	if (frame_index == 0) {
+		return (char*) &((D3_GOLD_TEXTURE_FRAME*) d3_TextureBank)[texture_index];
 	}
-	id = ((TexGold*) d3_TextureBank)[index].id;
-	if (((TexGold*) d3_TextureBank)[index].col.a >= 0xff && !((TexGold*) d3_TextureBank)[index].col.c0) {
-		for (p = (TexGold*) d3_TextureBank; p <= &((TexGold*) d3_TextureBank)[d3_TextureBankCount - 1]; p++) {
-			if (p->refs > 0 && p->id == id && p->kind == frame) {
-				return (char*) p;
+	animation_group_id = ((D3_GOLD_TEXTURE_FRAME*) d3_TextureBank)[texture_index].animation_group_id;
+	if (((D3_GOLD_TEXTURE_FRAME*) d3_TextureBank)[texture_index].style.alpha >= 0xff &&
+		!((D3_GOLD_TEXTURE_FRAME*) d3_TextureBank)[texture_index].style.c0) {
+		for (candidate = (D3_GOLD_TEXTURE_FRAME*) d3_TextureBank;
+			 candidate <= &((D3_GOLD_TEXTURE_FRAME*) d3_TextureBank)[d3_TextureBankCount - 1];
+			 candidate++) {
+			if (candidate->reference_count > 0 && candidate->animation_group_id == animation_group_id &&
+				candidate->animation_frame_index == frame_index) {
+				return (char*) candidate;
 			}
 		}
 		return 0;
 	}
-	for (p = &((TexGold*) d3_TextureBank)[d3_TextureBankCount - 1]; p >= (TexGold*) d3_TextureBank; p--) {
-		if (p->refs > 0 && p->id == id && p->kind == frame) {
-			return (char*) p;
+	for (candidate = &((D3_GOLD_TEXTURE_FRAME*) d3_TextureBank)[d3_TextureBankCount - 1];
+		 candidate >= (D3_GOLD_TEXTURE_FRAME*) d3_TextureBank;
+		 candidate--) {
+		if (candidate->reference_count > 0 && candidate->animation_group_id == animation_group_id &&
+			candidate->animation_frame_index == frame_index) {
+			return (char*) candidate;
 		}
 	}
 	return 0;

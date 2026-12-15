@@ -3,7 +3,7 @@ typedef struct {
 	char pad00[0x40];
 	int reference_count;
 	char pad44[0x50 - 0x44];
-	int x50;
+	int animation_group_id;
 	char pad54[0x70 - 0x54];
 	unsigned char animation_frame_count;
 	unsigned char animation_frame_index;
@@ -45,7 +45,7 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 	int j;
 	int n;
 	int mat_count;
-	int x50;
+	int animation_group_id;
 
 	m = *(char**) (o + 0x1cc);
 	if (m != 0 && *(int*) (m + 0x10) != 0 && *(int*) (m + 8) > 0) {
@@ -58,7 +58,7 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 			e = arr[i];
 			if (e != 0 && e->animation_frame_count > 0 && e->animation_frame_index == 0 &&
 				(e->animation_rate_flags & 0xf) > 0 && e->reference_count > 0) {
-				x50 = e->x50;
+				animation_group_id = e->animation_group_id;
 				res = (D3_TEX_ANIM_SLOT*) d3_FindTextureVariant(
 					e - ((D3_TEX_ANIM_SLOT*) d3_TextureBank),
 					(t / ((unsigned int*) 0x5ebc60)[e->animation_rate_flags & 0xf] + h) % e->animation_frame_count
@@ -66,7 +66,7 @@ char d3_UpdateAnimatedTextures(char* o, unsigned int t)
 				m = *(char**) (*(char**) (o + 0x1cc) + 4);
 				for (j = 0; j < mat_count; j++) {
 					mat = (D3_TEX_ANIM_SLOT**) (m + j * 0x28 + 0x14);
-					if (*mat != 0 && (*mat)->x50 == x50) {
+					if (*mat != 0 && (*mat)->animation_group_id == animation_group_id) {
 						*mat = res;
 					}
 				}

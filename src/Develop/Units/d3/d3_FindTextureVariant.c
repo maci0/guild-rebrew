@@ -1,50 +1,57 @@
 /* SIZE 0x4 */
 #include "Develop/Units/d3/d3_object.h"
-typedef struct Col {
-	unsigned char a;
-	unsigned char b;
+typedef struct D3_TL_FRAME_STYLE {
+	unsigned char alpha;
+	unsigned char color_byte;
 	unsigned char c0 : 1;
 	unsigned char c1 : 1;
 	unsigned char c2 : 6;
 	unsigned char d;
-} Col;
+} D3_TL_FRAME_STYLE;
 
 /* SIZE 0x70 */
-typedef struct Tex {
+typedef struct D3_TL_TEXTURE_FRAME {
 	char name[0x40];
-	int refs;
+	int reference_count;
 	int pad44;
-	int id;
+	int animation_group_id;
 	int pad4c[3];
-	Col col;
-	char x5c;
-	char kind;
+	D3_TL_FRAME_STYLE style;
+	char animation_frame_count;
+	char animation_frame_index;
 	char pad5e[0x12];
-} Tex;
+} D3_TL_TEXTURE_FRAME;
 
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDDE 0x00451ac0 */
-Tex* d3_FindTextureVariant(int idx, char kind)
+D3_TL_TEXTURE_FRAME* d3_FindTextureVariant(int texture_index, char animation_frame_index)
 {
-	Tex* p;
-	int id;
+	D3_TL_TEXTURE_FRAME* candidate;
+	int animation_group_id;
 
-	if (kind == 0) {
-		return &((Tex*)d3_TextureBank)[idx];
+	if (animation_frame_index == 0) {
+		return &((D3_TL_TEXTURE_FRAME*) d3_TextureBank)[texture_index];
 	}
-	id = ((Tex*)d3_TextureBank)[idx].id;
-	if (((Tex*)d3_TextureBank)[idx].col.a < 0xff || ((Tex*)d3_TextureBank)[idx].col.c0) {
-		for (p = &((Tex*)d3_TextureBank)[d3_TextureBankCount - 1]; p >= ((Tex*)d3_TextureBank); p--) {
-			if (p->refs > 0 && p->id == id && p->kind == kind) {
-				return p;
+	animation_group_id = ((D3_TL_TEXTURE_FRAME*) d3_TextureBank)[texture_index].animation_group_id;
+	if (((D3_TL_TEXTURE_FRAME*) d3_TextureBank)[texture_index].style.alpha < 0xff ||
+		((D3_TL_TEXTURE_FRAME*) d3_TextureBank)[texture_index].style.c0) {
+		for (candidate = &((D3_TL_TEXTURE_FRAME*) d3_TextureBank)[d3_TextureBankCount - 1];
+			 candidate >= ((D3_TL_TEXTURE_FRAME*) d3_TextureBank);
+			 candidate--) {
+			if (candidate->reference_count > 0 && candidate->animation_group_id == animation_group_id &&
+				candidate->animation_frame_index == animation_frame_index) {
+				return candidate;
 			}
 		}
 		return 0;
 	}
-	for (p = ((Tex*)d3_TextureBank); p <= &((Tex*)d3_TextureBank)[d3_TextureBankCount - 1]; p++) {
-		if (p->refs > 0 && p->id == id && p->kind == kind) {
-			return p;
+	for (candidate = ((D3_TL_TEXTURE_FRAME*) d3_TextureBank);
+		 candidate <= &((D3_TL_TEXTURE_FRAME*) d3_TextureBank)[d3_TextureBankCount - 1];
+		 candidate++) {
+		if (candidate->reference_count > 0 && candidate->animation_group_id == animation_group_id &&
+			candidate->animation_frame_index == animation_frame_index) {
+			return candidate;
 		}
 	}
 	return 0;
