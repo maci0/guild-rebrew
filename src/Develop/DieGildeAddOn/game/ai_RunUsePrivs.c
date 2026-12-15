@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x0048bc40 */
-int ai_RunUsePrivs(int a, int b, int c)
+int ai_RunUsePrivs(int actor, int request, int context)
 {
-	return ai_DispatchPrivilege(a, b, c) ? 0x2d : 0;
+	return ai_DispatchPrivilege((unsigned short*) actor, (char*) request, (char*) context) ? 0x2d : 0;
 }

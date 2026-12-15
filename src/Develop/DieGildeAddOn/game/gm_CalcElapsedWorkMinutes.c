@@ -1,12 +1,11 @@
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 extern float gm_BuildingOpenHours[4];
 extern float gm_BuildingCloseHours[4];
 
 #pragma pack(push, 2)
-typedef struct
-{
+typedef struct {
 	int day;
 	unsigned short hour;
 	int min;
@@ -15,8 +14,7 @@ typedef struct
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-typedef struct
-{
+typedef struct {
 	int f0;
 	unsigned short f4;
 	int f6;
@@ -39,24 +37,24 @@ int gm_CompareGameTime(Time* a, Time* b);
 /* ADDRESS: GOLDDE 0x004f75d0 */
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 {
-	float f1;
-	float f2;
+	float building_open_hour;
+	float building_close_hour;
 	double d;
 	Time t;
 	int idx;
-	int i;
-	int n;
-	int k;
-	int acc;
+	int cursor_day;
+	int end_day;
+	int full_days_remaining;
+	int elapsed_work_minutes;
 
 	idx = gm_GetSeason((int*) start);
-	f1 = gm_BuildingOpenHours[idx];
-	f2 = gm_BuildingCloseHours[idx];
+	building_open_hour = gm_BuildingOpenHours[idx];
+	building_close_hour = gm_BuildingCloseHours[idx];
 	if ((gm_ClientModeFlags & 0x80) != 0) {
 		return gm_GetElapsedMinutes((TimeKey*) start, (TimeKey*) end);
 	}
 	if (building != 0) {
-		if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) building].category == 0x1d) {
+		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) building].category == 0x1d) {
 			return gm_GetElapsedMinutes((TimeKey*) start, (TimeKey*) end);
 		}
 	}
@@ -64,27 +62,32 @@ int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 		return 0;
 	}
 	t = *start;
-	i = t.day;
-	n = end->day;
-	if (i < n) {
-		acc = (f2 * 60.0f - (float) (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f));
+	cursor_day = t.day;
+	end_day = end->day;
+	if (cursor_day < end_day) {
+		elapsed_work_minutes =
+			(building_close_hour * 60.0f -
+			 (float) (int)
+				 CLAMPF((float) (t.min + t.hour * 60), building_open_hour * 60.0f, building_close_hour * 60.0f));
 		++t.day;
-		sim_SetSyncParams((int) &t, (int) f1, 0, 0);
-		i = t.day;
-	} else {
-		acc = 0;
+		sim_SetSyncParams((int) &t, (int) building_open_hour, 0, 0);
+		cursor_day = t.day;
 	}
-	if (i < n) {
-		d = f2 * 60.0f - f1 * 60.0f;
-		k = n - i;
+	else {
+		elapsed_work_minutes = 0;
+	}
+	if (cursor_day < end_day) {
+		d = building_close_hour * 60.0f - building_open_hour * 60.0f;
+		full_days_remaining = end_day - cursor_day;
 		do {
-			acc = ((double) acc + d);
-		} while (--k != 0);
+			elapsed_work_minutes = ((double) elapsed_work_minutes + d);
+		} while (--full_days_remaining != 0);
 	}
 	{
 		int endMin;
 		endMin = end->hour * 60 + end->min;
-		idx = (int) CLAMPF((float) endMin, f1 * 60.0f, f2 * 60.0f);
+		idx = (int) CLAMPF((float) endMin, building_open_hour * 60.0f, building_close_hour * 60.0f);
 	}
-	return acc - (int) CLAMPF((float) (t.min + t.hour * 60), f1 * 60.0f, f2 * 60.0f) + idx;
+	return elapsed_work_minutes -
+		   (int) CLAMPF((float) (t.min + t.hour * 60), building_open_hour * 60.0f, building_close_hour * 60.0f) + idx;
 }

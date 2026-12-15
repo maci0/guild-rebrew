@@ -5,8 +5,15 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a03d0 */
 /* ADDRESS: GOLDDE 0x0048ee00 */
-int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, unsigned char* e,
-	int a5, int* firstResult, int* secondResult)
+int ai_ScoreUpgradeZunft(
+	float* o1,
+	float* o2,
+	int methodIndex,
+	unsigned char* e,
+	int a5,
+	int* firstResult,
+	int* secondResult
+)
 {
 	unsigned char kind;
 	char* found;
@@ -19,21 +26,24 @@ int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, unsigned char* e,
 	}
 	if (kind == 0x1e) {
 		found = gm_StartFilteredEntitySearch(1, 5, 0x17);
-	} else if (kind == 0x1f) {
+	}
+	else if (kind == 0x1f) {
 		found = gm_StartFilteredEntitySearch(1, 5, 0x18);
-	} else if (kind == 0x20) {
+	}
+	else if (kind == 0x20) {
 		found = gm_StartFilteredEntitySearch(1, 5, 0x19);
-	} else {
+	}
+	else {
 		found = gm_StartFilteredEntitySearch(1, 5, 0x1a);
 	}
 	if (!found) {
 		return 0;
 	}
 	if (found[0x5c] < gm_RandomMod(0x10) + 0x32) {
-		ai_CalculateMatchingMethodEffects(o1, o2, a3, e, a5, firstResult, secondResult);
+		ai_CalculateMatchingMethodEffects(o1, o2, methodIndex, e, a5, firstResult, secondResult);
 		*o1 = *o1 * 3.0f;
 		*o2 = *o2 * 3.0f;
 		return 1;
 	}
-	return ai_ComputeBaseActionScore(o1, o2, a3, e, a5, firstResult, secondResult);
+	return ai_ComputeBaseActionScore(o1, o2, methodIndex, e, a5, firstResult, secondResult);
 }

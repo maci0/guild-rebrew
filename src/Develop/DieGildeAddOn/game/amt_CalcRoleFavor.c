@@ -1,6 +1,7 @@
-#include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <stdlib.h>
 
 int amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
 #include "Develop/DieGildeAddOn/game/game_law.h"
@@ -10,8 +11,8 @@ int amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
 float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
 {
 	float v;
-	OFFICE_ROLE_TEMPLATE v9;
-	int v10[9];
+	OFFICE_ROLE_TEMPLATE office_role_template;
+	int law_entry[9];
 	float bonus;
 	int i;
 	int j;
@@ -66,10 +67,10 @@ float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int in
 		}
 	}
 	if (includeRoleBonus != 0) {
-		amt_GetRoleTemplate(*(unsigned char*) (target + 0x166), &v9);
-		gm_GetLawEntry(2, v10);
-		bonus = *(float*) ((char*) &v9 + 0x14);
-		if (v10[6] == 2) {
+		amt_GetRoleTemplate(*(unsigned char*) (target + 0x166), &office_role_template);
+		gm_GetLawEntry(2, law_entry);
+		bonus = *(float*) ((char*) &office_role_template + 0x14);
+		if (law_entry[6] == 2) {
 			bonus = bonus * 0.75f;
 		}
 		if (*(char*) (actor + 0xc) == *(char*) (target + 0xc)) {
