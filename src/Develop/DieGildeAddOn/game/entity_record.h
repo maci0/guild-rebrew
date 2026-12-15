@@ -48,8 +48,9 @@ typedef struct ENTITY_RECORD {
 	unsigned char unk_052[0x0a];
 	int unk_05c[8];
 	unsigned char unk_07c[0x0c];
-	unsigned char unk_088[0xa8];
-	unsigned char unk_130;
+	unsigned char unk_088[0xa4];
+	float drive_focus_decay;        /* 0x12c */
+	unsigned char current_drive_id; /* 0x130 */
 	unsigned char current_method;
 	unsigned char saved_method;
 	unsigned char unk_133[0x31];
@@ -114,8 +115,9 @@ typedef struct ENTITY_RECORD_VIEW {
 	unsigned char levels[5];    /* 0x080, 5 bytes: indexed bytes at 0x80 through 0x84; exact roles unproven */
 	unsigned char unk_085[0x8f];     /* 0x085..0x113 */
 	float value_114;                 /* 0x114, 4 bytes: threshold factor */
-	unsigned char unk_118[0x18];     /* 0x118..0x12f */
-	unsigned char value_130;         /* 0x130, 1 byte: kind compared with 11 */
+	unsigned char unk_118[0x14];     /* 0x118..0x12b */
+	float drive_focus_decay;         /* 0x12c */
+	unsigned char current_drive_id;  /* 0x130 */
 	unsigned char current_method_id; /* 0x131 */
 	unsigned char saved_method_id;   /* 0x132 */
 	unsigned char unk_133[0x31];     /* 0x133..0x163 */
