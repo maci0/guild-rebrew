@@ -5130,7 +5130,7 @@ int gm_GetBirthday(char* entity, unsigned char* out)
 	return 1;
 }
 
-int gm_CanMarry(char* a, char* b)
+int gm_CanMarry(char* subject, char* candidate)
 {
 	int sim_IsUnderage(int slot);
 	char* other;
@@ -5140,12 +5140,12 @@ int gm_CanMarry(char* a, char* b)
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 4682, "gm_CanMarry(): enter", 1);
-	age_diff = (unsigned char) b[0x58] - (unsigned char) a[0x58];
-	if (b[8] == 0) {
+	age_diff = (unsigned char) candidate[0x58] - (unsigned char) subject[0x58];
+	if (candidate[8] == 0) {
 		return 0;
 	}
 	for (i = 0; i < 8; i++) {
-		if (*(int*) (a + 0x5c + i * 4) == *(int*) (b + 4)) {
+		if (*(int*) (subject + 0x5c + i * 4) == *(int*) (candidate + 4)) {
 			break;
 		}
 	}
@@ -5154,27 +5154,27 @@ int gm_CanMarry(char* a, char* b)
 			return 0;
 		}
 		if (i != 0) {
-			return sim_IsUnderage(*(unsigned short*) b) == 0;
+			return sim_IsUnderage(*(unsigned short*) candidate) == 0;
 		}
 		first = 2;
 	}
 	else {
-		if (age_diff != 0 || *(unsigned short*) (a + 0x50) != *(unsigned short*) (b + 0x50)) {
+		if (age_diff != 0 || *(unsigned short*) (subject + 0x50) != *(unsigned short*) (candidate + 0x50)) {
 			return 0;
 		}
 		first = 3;
 	}
 	for (i = 3; i < 8; i++) {
-		if (*(int*) (a + 0x5c + i * 4) == -1) {
+		if (*(int*) (subject + 0x5c + i * 4) == -1) {
 			continue;
 		}
-		other = (char*) gm_LookupEntityRecordById(*(int*) (a + 0x5c + i * 4));
+		other = (char*) gm_LookupEntityRecordById(*(int*) (subject + 0x5c + i * 4));
 		if (other != 0 && sim_IsUnderage(*(unsigned short*) other) == 0 && other[8] != 0) {
 			return 0;
 		}
 	}
 	if (first > 2) {
-		other = (char*) gm_LookupEntityRecordById(*(int*) (a + 0x5c));
+		other = (char*) gm_LookupEntityRecordById(*(int*) (subject + 0x5c));
 		if (other != 0 && other[8] != 0) {
 			return 0;
 		}
@@ -5231,27 +5231,27 @@ short* gm_GetEntityTableEntry(char* param)
 int gm_CountChildren(char* entity, int* count_out)
 {
 	char* child;
-	int adult;
+	int has_child_over_eleven;
 	int count;
-	int i;
+	int child_slot_index;
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 4781, "gm_CountChildren(): enter", 1);
-	adult = 0;
+	has_child_over_eleven = 0;
 	count = 0;
-	for (i = 0; i < 5; i++) {
-		child = (char*) gm_LookupEntityRecordById(*(int*) (entity + 0x68 + i * 4));
+	for (child_slot_index = 0; child_slot_index < 5; child_slot_index++) {
+		child = (char*) gm_LookupEntityRecordById(*(int*) (entity + 0x68 + child_slot_index * 4));
 		if (child != 0 && *(unsigned char*) (child + 8) > 0) {
 			count++;
 			if (*(unsigned short*) (child + 0xa) > 0xb) {
-				adult = 1;
+				has_child_over_eleven = 1;
 			}
 		}
 	}
 	if (count_out != 0) {
 		*count_out = count;
 	}
-	return adult;
+	return has_child_over_eleven;
 }
 #endif
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
@@ -5419,10 +5419,10 @@ unsigned short gm_AllocSpieler(
 	int type,
 	int mother_id,
 	int father_id,
-	int arg4,
+	int initial_age,
 	int location,
-	int arg6,
-	int arg7,
+	int occupation_code,
+	int worker_role_id,
 	int arg8
 )
 {
@@ -5533,10 +5533,10 @@ unsigned short gm_AllocSpieler(
 #if defined(REBREW_SERVERDE)
 	*(int*) (slot + 0x1e4) = 0x3f800000; /* 1.0f */
 	slot[8] = 0x64;
-	*(unsigned short*) (slot + 0xa) = (unsigned short) arg4;
-	slot[0x164] = (char) arg6;
+	*(unsigned short*) (slot + 0xa) = (unsigned short) initial_age;
+	slot[0x164] = (char) occupation_code;
 	slot[0x166] = 0;
-	slot[0x165] = (char) arg7;
+	slot[0x165] = (char) worker_role_id;
 	slot[0x1f4] = 0;
 	*(int*) (slot + 0x190) = 4;
 	*(int*) (slot + 0x194) = 0;
@@ -5545,11 +5545,11 @@ unsigned short gm_AllocSpieler(
 	*(int*) (slot + 0x20c) = -1;
 #else
 	*(int*) (slot + 0x1e4) = 0x3f800000; /* 1.0f */
-	slot[0x164] = (char) arg6;
+	slot[0x164] = (char) occupation_code;
 	slot[8] = 0x64;
-	*(unsigned short*) (slot + 0xa) = (unsigned short) arg4;
+	*(unsigned short*) (slot + 0xa) = (unsigned short) initial_age;
 	slot[0x166] = 0;
-	slot[0x165] = (char) arg7;
+	slot[0x165] = (char) worker_role_id;
 	slot[0x1f4] = 0;
 	*(int*) (slot + 0x190) = 4;
 	*(int*) (slot + 0x194) = 0;
@@ -5631,7 +5631,7 @@ unsigned short gm_AllocSpieler(
 		/* ahm_InitRandomEntity returned NULL: fall through */
 	}
 	if (slot[2] == 0x15 || slot[2] == 0x16) {
-		InitNewDynastyEntity(slot[2] & 0xff, (void*) mother_id, (unsigned short) arg4, slot);
+		InitNewDynastyEntity(slot[2] & 0xff, (void*) mother_id, (unsigned short) initial_age, slot);
 		return *(unsigned short*) slot;
 	}
 
@@ -5664,14 +5664,14 @@ unsigned short gm_AllocSpieler(
 		slot[9] = (char) arg8;
 	}
 	if (type < 4 || type == 0xb) {
-		if (arg7 != 0) {
-			location = gm_EntityClassCheck(arg7);
+		if (worker_role_id != 0) {
+			location = gm_EntityClassCheck(worker_role_id);
 			if (location != 2) {
 				slot[9] = (char) location;
 			}
 		}
-		else if (arg6 != 0) {
-			location = gm_IsInRange(arg6);
+		else if (occupation_code != 0) {
+			location = gm_IsInRange(occupation_code);
 			if (location != 2) {
 				slot[9] = (char) location;
 			}
@@ -5681,10 +5681,10 @@ unsigned short gm_AllocSpieler(
 	father = (char*) gm_LookupEntityRecordById(father_id);
 	if (mother == (char*) 0 || father == (char*) 0) {
 		/* no usable parent pair: generate the traits from the type tables */
-		slot[0x164] = (char) arg6;
+		slot[0x164] = (char) occupation_code;
 		slot[0x166] = 0;
-		slot[0x165] = (char) arg7;
-		n = gm_MapEntityStatRange(arg6 & 0xff);
+		slot[0x165] = (char) worker_role_id;
+		n = gm_MapEntityStatRange(occupation_code & 0xff);
 		rnd = gm_RandomMod(8) & 0xffff;
 		/* four-way class/rank pick (reference 0x10019228..0x100192b3).
 		 * The outer test is slot[2] == 3; each arm then splits on the
@@ -5751,7 +5751,7 @@ unsigned short gm_AllocSpieler(
 		 * the two-parent path's mutual block jumps past them to the shared
 		 * draw (reference jmp 0x10019572 at 0x100191e9), having set its own
 		 * counters, parent ids and 1000.0f fields already. */
-		if (arg7 != 0 && arg6 == 0) {
+		if (worker_role_id != 0 && occupation_code == 0) {
 			for (i = 0; i < 5; i++) {
 				slot[0x80 + i] =
 					(char) gm_RandomStatModifier(gm_AlternateStatProfiles[*(unsigned char*) (slot + 0x165) * 6 + i]);
