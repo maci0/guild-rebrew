@@ -1145,7 +1145,7 @@ int gv_HireProductionWorker(void* req)
 		word1 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
 		gm_SubObjectNoKill(*(int*) ((char*) entity2 + 4), word1, *(int*) ((char*) req + 0x13));
 		word2 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
-		ftol_val = (int) (*(int*) ((char*) req + 0x13) * g_output_share[*(int*) ((char*) req + 0xc)]);
+		ftol_val = (int) (*(int*) ((char*) req + 0x13) * gv_GraveOwnerShare[*(int*) ((char*) req + 0xc)]);
 		gm_AddObjekt(
 			*(int*) ((char*) &g_entity_id_field + *(unsigned short*) ((char*) entity1 + 0x27) * 0x21c),
 			word2,
@@ -1222,8 +1222,8 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 					gm_SubObjectNoKill(obj4, word1, *(int*) ((char*) building + 0x13));
 					word2 =
 						(unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
-					ftol_val =
-						(int) (*(int*) ((char*) building + 0x13) * g_output_share[*(int*) ((char*) building + 0xc)]);
+					ftol_val = (int) (*(int*) ((char*) building + 0x13) *
+									  gv_GraveOwnerShare[*(int*) ((char*) building + 0xc)]);
 					gm_AddObjekt(
 						*(int*) ((char*) &g_entity_id_field + *(unsigned short*) ((char*) entity + 0x27) * 0x21c),
 						word2,
@@ -1233,8 +1233,8 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 					word1 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
 					gm_SubObjectNoKill(obj4, word1, *(int*) ((char*) building + 0x13));
 					word2 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
-					ftol_val =
-						(int) (*(int*) ((char*) building + 0x13) * g_output_share[*(int*) ((char*) building + 0xc)]);
+					ftol_val = (int) (*(int*) ((char*) building + 0x13) *
+									  gv_GraveOwnerShare[*(int*) ((char*) building + 0xc)]);
 					gm_AddObjekt(
 						*(int*) (gm_EntitySlotTable + 4 + *(unsigned short*) ((char*) entity + 0x27) * 0x21c),
 						word2,
@@ -1726,7 +1726,7 @@ done:
 		);
 		/* fild re-reads the field (0x10011b7c) instead of the register, and
 		 * the conversion is an implicit cast, not a pushed double. */
-		i = (int) ((float) *(int*) ((char*) cmd + 0x11) * g_output_share[*(int*) ((char*) cmd + 0xd)]);
+		i = (int) ((float) *(int*) ((char*) cmd + 0x11) * gv_GraveOwnerShare[*(int*) ((char*) cmd + 0xd)]);
 		gm_AddObjekt(
 			*(int*) ((int) g_slot_table + 4 + (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
 			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + g_current_season * 756),
@@ -1834,7 +1834,7 @@ done:
 			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + g_current_season * 756),
 			count
 		);
-		i = (int) ((float) *(int*) ((char*) a + 0x11) * g_output_share[*(int*) ((char*) a + 0xd)]);
+		i = (int) ((float) *(int*) ((char*) a + 0x11) * gv_GraveOwnerShare[*(int*) ((char*) a + 0xd)]);
 		gm_AddObjekt(
 			*(int*) ((int) g_slot_table + 4 + (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
 			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table + g_current_season * 756),
@@ -1946,7 +1946,7 @@ done:
 		gm_AddObjekt(
 			*(int*) ((char*) g_slot_table + 4 + *(unsigned short*) ((char*) rec2 + 0x27) * 540),
 			*(unsigned short*) (gm_TownTable + (unsigned char) gm_ActiveTownIndex * 756 + 0x54),
-			(int) ((float) *(int*) ((char*) cmd + 0x11) * g_output_share[*(int*) ((char*) cmd + 0xd)])
+			(int) ((float) *(int*) ((char*) cmd + 0x11) * gv_GraveOwnerShare[*(int*) ((char*) cmd + 0xd)])
 		);
 	}
 	return 0;

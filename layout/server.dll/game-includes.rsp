@@ -269,7 +269,7 @@
 /INCLUDE:_g_const_900
 /INCLUDE:_g_const_half
 /INCLUDE:_g_const_neg_1_0
-/INCLUDE:_g_cost_rate_table
+/INCLUDE:_gm_CannonShotParameters
 /INCLUDE:_g_dynasty_initial_trait_offset
 /INCLUDE:_g_field_entry_count
 /INCLUDE:_g_field_worker_count
@@ -278,9 +278,9 @@
 /INCLUDE:_g_field_worker_count_wt2
 /INCLUDE:_g_field_worker_count_wt3
 /INCLUDE:_g_game_speed_table
-/INCLUDE:_g_interval_values
-/INCLUDE:_g_output_adjustments
-/INCLUDE:_g_output_share
+/INCLUDE:_gm_TitleWealthThresholds
+/INCLUDE:_gv_GravePlotProgressDecayByType
+/INCLUDE:_gv_GraveOwnerShare
 /INCLUDE:_g_player_trait_ranges
 /INCLUDE:_gv_GraveWorkerEntryCapacityByType
 /INCLUDE:_mark

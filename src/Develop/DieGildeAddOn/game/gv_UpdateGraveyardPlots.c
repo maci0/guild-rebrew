@@ -21,10 +21,10 @@ extern int gv_GetEntryIndexByKind(char* a, void* e);
 #define FindSlotEntryFiltered gv_FindSlotEntryFiltered
 #define gm_GetEntitySlotIndex gv_GetEntryIndexByKind
 #define flt_inv_255 (*(float*) 0x5eba6c)
-#define flt_15_0 ((float*) 0x5ee044)
+#define gv_GravePlotProgressDecayByType ((float*) 0x5ee044)
 #else
 extern float flt_inv_255;
-extern float flt_15_0[];
+extern float gv_GravePlotProgressDecayByType[];
 extern void* FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 extern int gm_GetEntitySlotIndex(char* a, void* e);
 #endif
@@ -98,7 +98,9 @@ void gv_UpdateGraveyardPlots(char* entity)
 				for (i = 0; i < k; i++) {
 					if (((int*) entry[4])[i * 0x11] != -1) {
 						a = (gm_RandomFloat01() + 1.0f) * 0.5f;
-						value = ((flt_inv_255 * *(unsigned char*) ((char*) entry + 0xc)) * flt_15_0[entry[0]] * a);
+						value =
+							((flt_inv_255 * *(unsigned char*) ((char*) entry + 0xc)) *
+							 gv_GravePlotProgressDecayByType[entry[0]] * a);
 						if (value > 0 &&
 							((gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry) ^ gm_GameTime) & 1) == 0) {
 							handle = gv_RequestUpdateProductionProgress(
@@ -119,7 +121,9 @@ void gv_UpdateGraveyardPlots(char* entity)
 			}
 			a = (gm_RandomFloat01() + 1.0f) * 0.5f;
 			result = entry[0];
-			value = ((flt_inv_255 * *(unsigned char*) ((char*) entry + 0xc)) * flt_15_0[entry[0]] * a);
+			value =
+				((flt_inv_255 * *(unsigned char*) ((char*) entry + 0xc)) * gv_GravePlotProgressDecayByType[entry[0]] *
+				 a);
 			if (value > 0) {
 				list = (char*) *(int*) (entity + 0x65);
 				if (((gm_GetEntitySlotIndex(list, entry) ^ gm_GameTime) & 1) == 0) {

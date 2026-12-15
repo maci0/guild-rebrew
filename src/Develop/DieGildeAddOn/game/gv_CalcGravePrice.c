@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <math.h>
 #include <stdlib.h>
 
-extern float g_output_share[];
+extern float gv_GraveOwnerShare[];
 
 int gm_CalcPersonWealth(unsigned short raw_idx);
 int gm_AmountToUnits(int a, unsigned char k);
@@ -21,14 +22,15 @@ int gv_CalcGravePrice(int handle, int value, int mode, int flag, int* out)
 	v = gm_AmountToUnits(gm_CalcPersonWealth(*(unsigned short*) handle), gm_ActiveTownIndex);
 	v = __max(__min(1000000.0, v), 10000.0);
 
-
 	f = log10(v);
 	v = 100.0 * f * f;
 	if (mode == 0) {
 		v *= 0.25;
-	} else if (mode == 1) {
+	}
+	else if (mode == 1) {
 		v *= 0.5;
-	} else if (mode == 2) {
+	}
+	else if (mode == 2) {
 		v *= 0.75;
 	}
 	if (flag == 0) {
@@ -37,6 +39,6 @@ int gv_CalcGravePrice(int handle, int value, int mode, int flag, int* out)
 		v = bright * (v * 0.75f);
 	}
 	r = gm_ConvertUnitsToAmount(v, gm_ActiveTownIndex);
-	*out = (r * g_output_share[mode]);
+	*out = (r * gv_GraveOwnerShare[mode]);
 	return r;
 }

@@ -33,6 +33,6 @@
 /INCLUDE:_amt_OfficeFavorAdjustmentsByTitle
 /INCLUDE:_amt_OfficeFavorTitleRowCount
 /INCLUDE:_amt_OfficePayLawMultipliers
-/INCLUDE:_g_cost_rate_table
-/INCLUDE:_g_interval_values
-/INCLUDE:_g_output_adjustments
+/INCLUDE:_gm_CannonShotParameters
+/INCLUDE:_gm_TitleWealthThresholds
+/INCLUDE:_gv_GravePlotProgressDecayByType

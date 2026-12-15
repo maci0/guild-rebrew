@@ -18,7 +18,7 @@ __declspec(selectany) const float g_const_0_0 = 0.0f;
 
 __declspec(selectany) const double g_const_0_001 = 0.001;
 
-__declspec(selectany) const float g_cost_rate_table[5][3] = {
+__declspec(selectany) const float gm_CannonShotParameters[5][3] = {
 	{2000.0f, 3000.0f, 0.06f},
 	{2450.0f, 3850.0f, 0.065f},
 	{3600.0f, 5950.0f, 0.075f},
@@ -31,9 +31,9 @@ __declspec(selectany) const float g_const_0_25 = 0.25f;
 __declspec(selectany) const int g_game_speed_table[5] = {1155, 937, 770, 577, 385};
 
 __declspec(selectany)
-const float g_output_share[4] = {0.800000011920929f, 0.699999988079071f, 0.6000000238418579f, 0.5f};
+const float gv_GraveOwnerShare[4] = {0.800000011920929f, 0.699999988079071f, 0.6000000238418579f, 0.5f};
 
-__declspec(selectany) const float g_output_adjustments[4] = {15.0f, 12.5f, 10.0f, 7.5f};
+__declspec(selectany) const float gv_GravePlotProgressDecayByType[4] = {15.0f, 12.5f, 10.0f, 7.5f};
 
 __declspec(selectany) const int gv_GraveWorkerEntryCapacityByType[4] = {1, 2, 4, 8};
 
@@ -55,8 +55,8 @@ __declspec(selectany) const float g_const_21_0 = 21.0f;
 
 __declspec(selectany) const double g_const_half = 0.5;
 
-__declspec(selectany)
-const int g_interval_values[10] = {0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000};
+__declspec(selectany) const int gm_TitleWealthThresholds[10] =
+	{0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000};
 
 __declspec(selectany) const float g_dynasty_initial_trait_offset = 210.0f;
 

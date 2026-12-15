@@ -10,7 +10,7 @@ extern unsigned char g_slot_table[];
 extern int vfs_OpenStreamCount;
 extern char g_relationship_matrix_primary[];
 extern char g_relationship_matrix_secondary[];
-extern float g_output_share[];
+extern float gv_GraveOwnerShare[];
 extern int gv_GraveWorkerEntryCapacityByType[];
 extern const float g_const_1_0f;
 extern float g_const_neg_1_0;

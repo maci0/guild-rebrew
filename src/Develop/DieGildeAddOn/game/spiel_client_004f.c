@@ -1,14 +1,14 @@
 #if !defined(REBREW_SERVERDE)
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudePROT;
 extern int gm_PowerOfTwoMasks[];
-extern float g_output_share[];
+extern float gv_GraveOwnerShare[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -33,11 +33,11 @@ int gv_RentGravePlot(char* req)
 
 	gm_ResolveEntityById((void**) (&entity1), 0, 0, *(int*) (req + 8));
 	if (entity1 == 0 || entity1->slot_index.u16 == 0xffff ||
-	    (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[entity1->slot_index.u16] == gm_CityEntity) {
+		(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity1->slot_index.u16] == gm_CityEntity) {
 		return -1;
 	}
 	type = entity1->type.u8;
-	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category != 0x1d) {
+	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[type].category != 0x1d) {
 		return -2;
 	}
 	workers = entity1->f_65.vp;
@@ -66,16 +66,27 @@ int gv_RentGravePlot(char* req)
 		*(int*) (slot->f_10 + j * 0x44) = -1;
 	}
 	if (*(int*) (req + 0x13) > 0) {
-		gm_SubObjectNoKill(entity2->entity_id.s32, (unsigned short) ((int*)gm_TownRegionTable)[gm_ActiveTownIndex * 189],
-			*(int*) (req + 0x13));
-		gm_AddObjekt(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[entity1->slot_index.u16] + 4),
-			(unsigned short) ((int*)gm_TownRegionTable)[gm_ActiveTownIndex * 189],
-			(int) (*(int*) (req + 0x13) * g_output_share[*(int*) (req + 0xc)]));
-		off = entity1->slot_index.u16 * (int)sizeof(ENTITY_RECORD);
+		gm_SubObjectNoKill(
+			entity2->entity_id.s32,
+			(unsigned short) ((int*) gm_TownRegionTable)[gm_ActiveTownIndex * 189],
+			*(int*) (req + 0x13)
+		);
+		gm_AddObjekt(
+			*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity1->slot_index.u16] + 4),
+			(unsigned short) ((int*) gm_TownRegionTable)[gm_ActiveTownIndex * 189],
+			(int) (*(int*) (req + 0x13) * gv_GraveOwnerShare[*(int*) (req + 0xc)])
+		);
+		off = entity1->slot_index.u16 * (int) sizeof(ENTITY_RECORD);
 		player = gm_EntitySlotTable + off;
 		if ((char*) entity2 != player && gm_EntitySlotTable[off + 2] == 6) {
-			he_NotifyFriedhofEvent08(player, entity2, entity1, *(int*) (req + 0xc), *(int*) (req + 0x13),
-				(*(int*) (req + 0x13) * g_output_share[*(int*) (req + 0xc)]));
+			he_NotifyFriedhofEvent08(
+				player,
+				entity2,
+				entity1,
+				*(int*) (req + 0xc),
+				*(int*) (req + 0x13),
+				(*(int*) (req + 0x13) * gv_GraveOwnerShare[*(int*) (req + 0xc)])
+			);
 		}
 	}
 	return 0;

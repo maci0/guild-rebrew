@@ -11546,25 +11546,26 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100256d8"]
-file = "src/crt_region/section_spans.c"
-name = "g_cost_rate_table"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+name = "gm_CannonShotParameters"
 kind = "GLOBAL"
 type = "const float[5][3]"
 size = 60
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
 storage_kind = "object"
+link_symbol = "_gm_CannonShotParameters"
+note = "Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
+status = "EXACT"
 
 ["SERVER.0x100256d8".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "44de50767dc1c5cb337ae08b569f287a2520afbb99c9f90d39ba4724170c3151"
-definition_hash = "790fd287de00e73507b18013aa16d9846d5de2cb750d39ec424e52e0f1b2f9cd"
+definition_hash = "fffd4f50b8d51b7be783a62172cf29962c616360a56f8b3283ab64ea35f2f039"
+input_hash = "65df36ac1a316f87ef1d11ffd26176d82148c3b04ab2597efce54caa3a325095"
 built_va = "0x100256d8"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10025714"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
@@ -11607,44 +11608,48 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1002572c"]
-file = "src/crt_region/section_spans.c"
-name = "g_output_share"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+name = "gv_GraveOwnerShare"
 kind = "GLOBAL"
 type = "const float[4]"
 size = 16
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
+storage_kind = "object"
+link_symbol = "_gv_GraveOwnerShare"
+note = "Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
+status = "EXACT"
 
 ["SERVER.0x1002572c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "c16910cd522ca85eba732c836bed30706de848a31dc33a8ca6f10bb23fbbacc7"
-definition_hash = "f59e92e9ef4e82d616d6c67a4892079a615e2bbd5db66e4301cec991b5b1d0cd"
+definition_hash = "83ae9376ddcec7f16c4938ee98776795d834d7b48a86f7fff6c3798d1eaa4b9f"
+input_hash = "63b19290774080cb5e6ffa06691fd879ddb49991fe0b69894a9199df20cc476a"
 built_va = "0x1002572c"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1002573c"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
-name = "g_output_adjustments"
+name = "gv_GravePlotProgressDecayByType"
 kind = "GLOBAL"
 type = "const float[4]"
 size = 16
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
+storage_kind = "object"
+link_symbol = "_gv_GravePlotProgressDecayByType"
+note = "Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
+status = "EXACT"
 
 ["SERVER.0x1002573c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "55c7f5bc18a59c71cd44397480fafbe3b6eaa9c5715b0da7fc1a3cb4b922a556"
-definition_hash = "07dda7908cb6e72711f93dd6dc1172546d89a537184e14f26700c6302d7a909b"
+definition_hash = "c836e4bc185e591e4a881edc8c91b98f35cd1f49001563d86987cf95c5f4d9bb"
+input_hash = "f64b2d9f9f271d98dee53e056ff8be80589a6c0662e48d6d5455d98a237bb3d1"
 built_va = "0x1002573c"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x1002574c"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
@@ -11933,25 +11938,26 @@ placement_method = "link-symbol"
 measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100257e0"]
-file = "src/crt_region/section_spans.c"
-name = "g_interval_values"
+file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
+name = "gm_TitleWealthThresholds"
 kind = "GLOBAL"
 type = "const int[10]"
 size = 40
 section = ".rdata"
-status = "EXACT"
 updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
 storage_kind = "object"
+link_symbol = "_gm_TitleWealthThresholds"
+note = "Wealth thresholds by title rank. Servers emit ten entries; the client table also includes a trailing zero."
+status = "EXACT"
 
 ["SERVER.0x100257e0".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "a712bda46bb38f98a3ab6d84e0217d401c52c49dc62750495c72a546040af8be"
-definition_hash = "94f5f88e4690b06487b9e47faa2525c03ce3e9f55cafa25de4c2e12dc372b695"
+definition_hash = "c0d34fb362dec910aeaa3dac7d2839c8b9dff89a7468d1c289773b7422982c04"
+input_hash = "ee37364122cf099f74d3be3e4316117bd2a9abc6bfaed2fccd807f368a37e77b"
 built_va = "0x100257e0"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+writer = "verify"
 
 ["SERVER.0x10025808"]
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
@@ -39604,12 +39610,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:24+00:00"
 
 ["GOLDTL.0x006652e8"]
-type = "float"
-name = "flt_15_0"
-size = 4
+type = "const float[4]"
+name = "gv_GravePlotProgressDecayByType"
+size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-15T08:42:15+00:00"
+storage_kind = "object"
+note = "Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
 
 ["GOLDTL.0x00665e98"]
 type = "float"
@@ -49489,13 +49497,14 @@ built_va = "0x5eceb4"
 placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:33+00:00"
 ["GOLD.0x005ee044"]
-type = "float"
-name = "flt_15_0"
-size = 4
+type = "const float[4]"
+name = "gv_GravePlotProgressDecayByType"
+size = 16
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-15T08:42:15+00:00"
+storage_kind = "object"
+note = "Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
 
 ["GOLD.0x005ee044".verification]
 status = "EXACT"
@@ -60227,12 +60236,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:45+00:00"
 
 ["GOLDDE.0x006181d0"]
-type = "float"
-name = "flt_15_0"
-size = 4
+type = "const float[4]"
+name = "gv_GravePlotProgressDecayByType"
+size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-15T08:42:15+00:00"
+storage_kind = "object"
+note = "Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
 
 ["GOLDDE.0x00618d70"]
 type = "float"
@@ -66882,12 +66893,12 @@ placement_method = "identical-image"
 measured_at = "2026-12-09T04:50:33+00:00"
 ["GOLD.0x005ee034"]
 type = "const float[4]"
-name = "g_output_share"
+name = "gv_GraveOwnerShare"
 size = 16
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-09T04:50:33+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-15T08:43:49+00:00"
+note = "Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
 
 ["GOLD.0x005ee034".verification]
 status = "EXACT"
@@ -87776,11 +87787,12 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x006652d8"]
 type = "const float[4]"
-name = "g_output_share"
+name = "gv_GraveOwnerShare"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:47+00:00"
+updated_at = "2026-12-15T08:43:49+00:00"
+note = "Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
 
 ["GOLDTL.0x006652f8"]
 type = "const int[4]"
@@ -100322,11 +100334,12 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x006181c0"]
 type = "const float[4]"
-name = "g_output_share"
+name = "gv_GraveOwnerShare"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:08+00:00"
+updated_at = "2026-12-15T08:43:49+00:00"
+note = "Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
 
 ["GOLDDE.0x006181e0"]
 type = "const int[4]"
@@ -111719,26 +111732,25 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x1002474c"]
 type = "const float[4]"
-name = "g_output_share"
+name = "gv_GraveOwnerShare"
 size = 16
 section = ".rdata"
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
 storage_kind = "object"
-link_symbol = "_g_output_share"
+link_symbol = "_gv_GraveOwnerShare"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_output_share, 16 B). Referenced by 3 German reloc(s) (first 0x10010125)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gv_GraveOwnerShare, 16 B). Referenced by 3 German reloc(s) (first 0x10010125). Fraction of grave price returned to its owner, indexed by tier. Native full-price return is separate."
 status = "EXACT"
 
 ["SERVERDE.0x1002474c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "4203c16f1f409665e5e4c5a498e74a0deaf4f62140cbb141cc7b2e973f43d126"
-definition_hash = "c5ff162d9255b269f42d8684664a5d99616fa821c02447ad696368eaafd33370"
+definition_hash = "3bfa924f2f1abc2bc852af3f4e2c277e18a24dc59237b1ddd7a8a29229c7c22a"
+input_hash = "c12e8040a8c2839e2283903a054cb92fea8045f28340787084cc494ea3cf4582"
 built_va = "0x1002474c"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+writer = "verify"
 ["SERVERDE.0x1002476c"]
 type = "const int[4]"
 name = "gv_GraveWorkerEntryCapacityByType"
@@ -116408,26 +116420,25 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x100246f8"]
 storage_kind = "object"
-link_symbol = "_g_cost_rate_table"
+link_symbol = "_gm_CannonShotParameters"
 type = "const float[5][3]"
-name = "g_cost_rate_table"
+name = "gm_CannonShotParameters"
 size = 60
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_cost_rate_table, 60 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gm_CannonShotParameters, 60 B). Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x100246f8".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "994173d8c4032a8b6dbf3121ce8a8f513747df094452063153cc1e9087fa4ca2"
-definition_hash = "28c2105beee0764f240546d2d9572c862976ed201c85650a7771bf8d80c89aef"
+definition_hash = "443cc7f09799cb530b72359271cad6aea5aa5be323a68301a15df004f08f6857"
+input_hash = "8f5b45937be26b3aa54728cfe782663e7dffcbe558d57362ed1367591ba4bae2"
 built_va = "0x100246f8"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x10024734"]
 storage_kind = "object"
 link_symbol = "_g_const_0_25"
@@ -116474,26 +116485,25 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x1002475c"]
 storage_kind = "object"
-link_symbol = "_g_output_adjustments"
+link_symbol = "_gv_GravePlotProgressDecayByType"
 type = "const float[4]"
-name = "g_output_adjustments"
+name = "gv_GravePlotProgressDecayByType"
 size = 16
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_output_adjustments, 16 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gv_GravePlotProgressDecayByType, 16 B). Four factors indexed by plot type in the native progress decay calculation. All 16 bytes match across editions."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x1002475c".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "4cfcf7ac8ab9e99a5df8e956e216c96590b017cdf123a359fb53455a71ac7980"
-definition_hash = "26a5d75f3da0a218b9ca2fb40f2723e98d38d922856fd9d899a1fb05e62198a2"
+definition_hash = "365aaff7b1c8cdf64a4d50d043dd272468fae9b8e979120671ad47cb9c53f6ec"
+input_hash = "ecf4eb5f92c5fb2864d06cd2dc3294cf1b34f894a5b380d22bd7d221a5625a9e"
 built_va = "0x1002475c"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x1002477c"]
 storage_kind = "object"
 link_symbol = "_g_field_worker_count"
@@ -116717,26 +116727,25 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:40+00:00"
 ["SERVERDE.0x10024800"]
 storage_kind = "object"
-link_symbol = "_g_interval_values"
+link_symbol = "_gm_TitleWealthThresholds"
 type = "const int[10]"
-name = "g_interval_values"
+name = "gm_TitleWealthThresholds"
 size = 40
 section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _g_interval_values, 40 B)."
+note = "Owned by src/Develop/DieGildeAddOn/game/game_float_constants.c (obj:game_float_constants.c.obj .rdata, _gm_TitleWealthThresholds, 40 B). Wealth thresholds by title rank. Servers emit ten entries; the client table also includes a trailing zero."
 updated_by = "verify"
-updated_at = "2026-12-05T06:27:40+00:00"
+updated_at = "2026-12-15T08:44:25+00:00"
 status = "EXACT"
 
 ["SERVERDE.0x10024800".verification]
 status = "EXACT"
-writer = "verify"
-input_hash = "7a5f483adeb7e89d19052120322d86129d1a87cd133ca35f5fd1a253fe90dac2"
-definition_hash = "a9b7bc4f4cef996a51b118743f7f6756ee3e0ae869c144a0ec49187a1fb71902"
+definition_hash = "54ff32cea04c9f3c56edfd343284f1047ec2b3ae8624b4cbbf92439eb37e5f11"
+input_hash = "db2b77abc9d026e02b7946ba3ef58ce3b15543db0ec2431701c21b844650c4ed"
 built_va = "0x10024800"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:40+00:00"
+writer = "verify"
 ["SERVERDE.0x10024828"]
 storage_kind = "object"
 link_symbol = "_g_dynasty_initial_trait_offset"
@@ -136149,3 +136158,47 @@ storage_kind = "object"
 note = "Value 5. The native favor scan uses this address as the exclusive end of the title table. Bytes match both server editions. The native client provider has not been established in source."
 updated_by = "data"
 updated_at = "2026-12-15T08:40:15+00:00"
+
+["GOLD.0x005edfe0"]
+name = "gm_CannonShotParameters"
+type = "const float[5][3]"
+size = 60
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
+updated_by = "data"
+updated_at = "2026-12-15T08:42:15+00:00"
+
+["GOLDTL.0x00665288"]
+name = "gm_CannonShotParameters"
+type = "const float[5][3]"
+size = 60
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
+updated_by = "data"
+updated_at = "2026-12-15T08:42:15+00:00"
+
+["GOLDDE.0x00618170"]
+name = "gm_CannonShotParameters"
+type = "const float[5][3]"
+size = 60
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Five cannon shot rows with two launch speed inputs and sphere radius. The 60 native bytes match all five editions."
+updated_by = "data"
+updated_at = "2026-12-15T08:42:15+00:00"
+
+["GOLD.0x005ee0f8"]
+name = "gm_TitleWealthThresholds"
+type = "const int[11]"
+size = 44
+kind = "DATA"
+section = ".rdata"
+storage_kind = "object"
+note = "Wealth thresholds by title rank. Servers emit ten entries; the client table also includes a trailing zero."
+updated_by = "data"
+updated_at = "2026-12-15T08:42:15+00:00"

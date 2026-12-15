@@ -42,11 +42,11 @@ _real@4@4003f000000000000000
 _real@4@4001e000000000000000
 g_const_0_0
 g_const_0_001
-g_cost_rate_table
+gm_CannonShotParameters
 g_const_0_25
 g_game_speed_table
-g_output_share
-g_output_adjustments
+gv_GraveOwnerShare
+gv_GravePlotProgressDecayByType
 gv_GraveWorkerEntryCapacityByType
 g_field_worker_count
 g_field_entry_count
@@ -60,7 +60,7 @@ _real@4@40028000000000000000
 _real@4@40018000000000000000
 g_const_half
 _real@8@3fff8000000000000000
-g_interval_values
+gm_TitleWealthThresholds
 g_dynasty_initial_trait_offset
 g_const_0_2
 g_player_trait_ranges
