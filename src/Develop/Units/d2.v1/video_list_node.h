@@ -5,19 +5,19 @@
 #pragma pack(push, 1)
 /* SIZE 0x148 */
 typedef struct VIDEO_LIST_NODE {
-    unsigned char pad_0[0x8]; /* +0x000 */
-    int f_8; /* +0x008 */
-    int f_c; /* +0x00c */
-    unsigned char pad_10[0x104]; /* +0x010 */
-    void *f_114; /* +0x114 */
-    int f_118; /* +0x118 */
-    unsigned char pad_11c[0x4]; /* +0x11c */
-    void *f_120; /* +0x120 */
-    unsigned char pad_124[0x14]; /* +0x124 */
-    void *f_138; /* +0x138 */
-    unsigned char pad_13c[0x4]; /* +0x13c */
-    void *f_140; /* +0x140 */
-    unsigned char pad_144[0x4]; /* +0x144 */
+	unsigned char pad_0[0x8];    /* +0x000 */
+	int video_id;                /* +0x008 */
+	int video_flags;             /* +0x00c */
+	unsigned char pad_10[0x104]; /* +0x010 */
+	void* window_handle;         /* +0x114 */
+	int f_118;                   /* +0x118 */
+	unsigned char pad_11c[0x4];  /* +0x11c */
+	void* f_120;                 /* +0x120 */
+	unsigned char pad_124[0x14]; /* +0x124 */
+	void* f_138;                 /* +0x138 */
+	unsigned char pad_13c[0x4];  /* +0x13c */
+	void* f_140;                 /* +0x140 */
+	unsigned char pad_144[0x4];  /* +0x144 */
 } VIDEO_LIST_NODE;
 #pragma pack(pop)
 

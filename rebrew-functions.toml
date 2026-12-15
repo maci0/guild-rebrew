@@ -884682,7 +884682,7 @@ source_hash = "2db48e28c6d6b3c6a1039a98a09d29644fc87379f59640dae4f4fa759eea82ee"
 evidence = "fill0_42e180 already documented for this file (GOLDTL source.definitions fill0_42e180): Reviewed fixed-EBX inline fill core at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205. PopErrorContext also carries single int3 (0xCC) in else branch mirroring PushErrorContext 0x42e12f family; C has no construct that emits it, and the fill cores are the documented original-assembly family. Only these blocks are assembly; rest is C."
 
 [source.definitions."src/Develop/Units/d3/d3snd_TrackQueuedVoice.c".d3snd_TrackQueuedVoice.GOLD]
-source_hash = "3f697ad88b34f58314ac8d45b7df4a5e9d18a1275b5dd2ea93ab3fb03a994961"
+source_hash = "78242653cd9b1ad32f805e3908cb8abc7d91d0878b4b75e2edcf11cad4075556"
 evidence = "Gold 0x004c0230 compares RELOC 174/174 with this body; its fill core repeats the GOLDTL 0x004c0aba-0x004c0ae7 byte-fill sequence (mov ah,al; shl eax,16; dword/byte split by alignment), the hand-written memset shape MSVC6 C does not emit from a loop"
 
 [source.definitions."src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c".evt_AllocateLocalVariable.GOLD]

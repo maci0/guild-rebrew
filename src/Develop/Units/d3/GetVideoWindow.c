@@ -7,7 +7,7 @@ int GetVideoWindow(int id)
 
 	videoNode = FindVideoById(id);
 	if (videoNode != 0) {
-		return (int) videoNode->f_114;
+		return (int) videoNode->window_handle;
 	}
 	return 0;
 }

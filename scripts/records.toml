@@ -1091,8 +1091,8 @@ seed_params = [
 
 [records.video_list_node]
 struct_name = "VIDEO_LIST_NODE"
-header = "src/Develop/Unassigned/video_list_node.h"
-include = "Develop/Unassigned/video_list_node.h"
+header = "src/Develop/Units/d2.v1/video_list_node.h"
+include = "Develop/Units/d2.v1/video_list_node.h"
 stride = 0x148
 tables = []
 table_addrs = []
@@ -1109,6 +1109,11 @@ seed_params = [
 [records.video_list_node.field_records]
 "0x0" = "video_list_node"
 "0x4" = "video_list_node"
+
+[records.video_list_node.field_names]
+"0x8" = "video_id"
+"0xc" = "video_flags"
+"0x114" = "window_handle"
 
 [records.d3_floor_tl]
 access_views = true

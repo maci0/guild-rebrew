@@ -12,7 +12,7 @@
  * Develop/Units/d2.v1/video_list_node.h: next at +0 and prev at +4 in
  * Alloc/FreeVideoListNode (the private struct Node views there, and in
  * ShutdownVideo, agree on those offsets); id at +8 in FindVideoById and
- * CloseVideo(video->f_8) in VideoWindowProc; hwnd at +0x114 in
+ * CloseVideo(video->video_id) in VideoWindowProc; hwnd at +0x114 in
  * FindVideoByWindow, PlayVideo and GetVideoWindow; user data at +0x118
  * in SetVideoUserData; control object at +0x120 in PlayVideo, StopVideo
  * and VideoWindowProc. The head stays struct Node* here: retyping it to

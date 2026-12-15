@@ -4,9 +4,10 @@ typedef struct Events Events;
 /* SIZE 0x34 */
 typedef struct {
 	void* m[8];
-	long (__stdcall* GetEvent)(Events* self, long* code, long* p1, long* p2, long timeout);
+	long(__stdcall*
+			 GetEvent)(Events* self, long* event_code, long* event_parameter_1, long* event_parameter_2, long timeout);
 	void* m9[3];
-	long (__stdcall* FreeEventParams)(Events* self, long code, long p1, long p2);
+	long(__stdcall* FreeEventParams)(Events* self, long event_code, long event_parameter_1, long event_parameter_2);
 } EventsVtbl;
 
 /* SIZE 0x4 */
@@ -14,26 +15,25 @@ struct Events {
 	EventsVtbl* vtbl;
 };
 
-
 /* ADDRESS: GOLDDE 0x0041c790 */
-long PollVideoEvents(int id, long* p1, long* p2)
+long PollVideoEvents(int id, long* event_parameter_1, long* event_parameter_2)
 {
 	char* video;
-	long code;
+	long event_code;
 	Events* ev;
 
 	video = FindVideoById(id);
-	code = 0;
+	event_code = 0;
 	if (video != 0) {
 		ev = *(Events**) (video + 0x124);
-		while (ev->vtbl->GetEvent(ev, &code, p1, p2, 0) >= 0) {
+		while (ev->vtbl->GetEvent(ev, &event_code, event_parameter_1, event_parameter_2, 0) >= 0) {
 			ev = *(Events**) (video + 0x124);
-			ev->vtbl->FreeEventParams(ev, code, *p1, *p2);
-			if (code == 1 || code == 0xe) {
+			ev->vtbl->FreeEventParams(ev, event_code, *event_parameter_1, *event_parameter_2);
+			if (event_code == 1 || event_code == 0xe) {
 				break;
 			}
 			ev = *(Events**) (video + 0x124);
 		}
 	}
-	return code;
+	return event_code;
 }
