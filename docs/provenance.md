@@ -40976,3 +40976,5 @@ The maintainer requested a minor release and branch cleanup. Merged the reviewed
 - 2026-12-16. Name the detached source texture and texture release interface from the clone record and release calls. Both Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
 
 - 2026-12-16. Name the TL texture reference count in the generated record and use Gold's existing alias and flags fields in color-key updates. Both Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.
+
+- 2026-12-16. Use named texture reference counts, alias indices and memory-count flags in lookup and accounting. Three Rebrew reports match baseline, both English clients link, and both server DLLs match their originals. Strict lint and 280 tests pass. Checkpoint matches baseline. Naming scope approved by the repository owner.

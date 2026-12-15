@@ -1,28 +1,32 @@
 #include "Develop/Units/d3/d3_object.h"
+
 #include <string.h>
 
 extern char* d3_TextureBank;
 
-
 #ifdef REBREW_GOLD
-#define D3_TEXTURE_BANK_STRIDE 0x80
+#include "Develop/Units/d3/tex_slot.h"
+typedef TexSlot D3_TEXTURE_BANK_ENTRY;
+#define TEXTURE_REFERENCE_COUNT(entry) ((entry)->refs)
 #else
-#define D3_TEXTURE_BANK_STRIDE 0x70
+#include "Develop/Units/d3/d3_texture_tl.h"
+typedef D3_TEXTURE_TL D3_TEXTURE_BANK_ENTRY;
+#define TEXTURE_REFERENCE_COUNT(entry) ((entry)->reference_count)
 #endif
 
 /* ADDRESS: GOLDTL 0x0045bde0 */
 /* ADDRESS: GOLDDE 0x00450ea0 */
 char* d3_FindTextureByName(const char* name)
 {
-	char buf[0x40];
-	unsigned int i;
-	char* p;
+	char texture_name[0x40];
+	unsigned int texture_index;
+	D3_TEXTURE_BANK_ENTRY* candidate;
 
-	strcpy(buf, name);
-	p = d3_TextureBank;
-	for (i = 0; i < d3_TextureBankCount; i++, p += D3_TEXTURE_BANK_STRIDE) {
-		if (*(int*) (p + 0x40) > 0 && strcmpi(buf, p) == 0) {
-			return p;
+	strcpy(texture_name, name);
+	candidate = (D3_TEXTURE_BANK_ENTRY*) d3_TextureBank;
+	for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++, candidate++) {
+		if (TEXTURE_REFERENCE_COUNT(candidate) > 0 && strcmpi(texture_name, (char*) candidate) == 0) {
+			return (char*) candidate;
 		}
 	}
 	return 0;
