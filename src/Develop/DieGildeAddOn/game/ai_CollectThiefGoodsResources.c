@@ -104,10 +104,10 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 	int t;
 	int cnt;
 	unsigned short sid;
-	float f0;
-	float f1;
-	float fa;
-	float fb;
+	float base_price_or_buy_margin;
+	float season_price_or_sell_margin;
+	float planned_quantity;
+	float affordable_quantity;
 
 	building = (int) buildingPtr;
 	pa = (AI_THIEF_BUY_ENTRY*) ADDR_100B0C0;
@@ -123,13 +123,14 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				while (slot) {
 					obj = gm_FindSlotById(ent->f_65.s32, ((OBJECT_INSTANCE*) slot)->type.u16);
 					if (obj && *(int*) (obj + 4)) {
-						f1 = gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
-						f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
-						f0 = f0 - f1;
+						season_price_or_sell_margin =
+							gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
+						base_price_or_buy_margin = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
+						base_price_or_buy_margin = base_price_or_buy_margin - season_price_or_sell_margin;
 						idx = 0;
 						while (idx < ai_ResourceCount) {
 							if (pa[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-								if (idx < ai_ResourceCount && f0 < pa[idx].unit_margin) {
+								if (idx < ai_ResourceCount && base_price_or_buy_margin < pa[idx].unit_margin) {
 									goto label_485b77;
 								}
 								break;
@@ -139,7 +140,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						if (idx >= 0x80) {
 							goto label_485b77;
 						}
-						pa[idx].unit_margin = f0;
+						pa[idx].unit_margin = base_price_or_buy_margin;
 						pa[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
 						pa[idx].building = (char*) ent;
 						pa[idx].f04 = -1;
@@ -147,7 +148,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						pa[idx].f10 = 0;
 						pa[idx].f14 = 0;
 						pa[idx].f18 = 0;
-						pa[idx].unit_price = f1;
+						pa[idx].unit_price = season_price_or_sell_margin;
 						pa[idx].allocated_quantity = 0;
 						pa[idx].rank_index = 0x81;
 						pa[idx].f3c = 0x80;
@@ -178,13 +179,16 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					while (slot) {
 						obj = gm_FindSlotById(ent->f_65.s32, ((OBJECT_INSTANCE*) slot)->type.u16);
 						if (obj && *(int*) (obj + 4)) {
-							f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
-							f1 = gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
-							f1 = f1 - f0;
+							base_price_or_buy_margin =
+								eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
+							season_price_or_sell_margin =
+								gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
+							season_price_or_sell_margin = season_price_or_sell_margin - base_price_or_buy_margin;
 							idx = 0;
 							while (idx < ai_ProductionGoodsCount) {
 								if (pb[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-									if (idx < ai_ProductionGoodsCount && f1 < pb[idx].unit_margin) {
+									if (idx < ai_ProductionGoodsCount &&
+										season_price_or_sell_margin < pb[idx].unit_margin) {
 										goto label_485d61;
 									}
 									break;
@@ -203,7 +207,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 								pb[idx].f08 = -1;
 								pb[idx].f0c = -1;
 								pb[idx].f10 = -1;
-								pb[idx].unit_margin = f1;
+								pb[idx].unit_margin = season_price_or_sell_margin;
 								pb[idx].building = (char*) ent;
 								pb[idx].container = cont2;
 								pb[idx].f44 = 0;
@@ -258,14 +262,15 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 		while (slot) {
 			obj = gm_FindSlotById((unsigned char) gm_ActiveTownIndex, ((OBJECT_INSTANCE*) slot)->type.u16);
 			if (obj && *(int*) (obj + 4)) {
-				f1 = gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, gm_ActiveTownIndex) *
-					 (float) *(int*) (rec + 0x45) * 0.01f;
-				f0 = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
-				f0 = f0 - f1;
+				season_price_or_sell_margin =
+					gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, gm_ActiveTownIndex) *
+					(float) *(int*) (rec + 0x45) * 0.01f;
+				base_price_or_buy_margin = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
+				base_price_or_buy_margin = base_price_or_buy_margin - season_price_or_sell_margin;
 				idx = 0;
 				while (idx < ai_ResourceCount) {
 					if (pa[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-						if (idx < ai_ResourceCount && f0 < pa[idx].unit_margin) {
+						if (idx < ai_ResourceCount && base_price_or_buy_margin < pa[idx].unit_margin) {
 							goto label_485f7e;
 						}
 						break;
@@ -275,7 +280,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				if (idx >= 0x80) {
 					goto label_485f7e;
 				}
-				pa[idx].unit_margin = f0;
+				pa[idx].unit_margin = base_price_or_buy_margin;
 				pa[idx].building = rec;
 				pa[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
 				pa[idx].f04 = -1;
@@ -283,7 +288,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				pa[idx].f10 = 0;
 				pa[idx].f14 = 0;
 				pa[idx].f18 = 0;
-				pa[idx].unit_price = f1;
+				pa[idx].unit_price = season_price_or_sell_margin;
 				pa[idx].allocated_quantity = 0;
 				pa[idx].rank_index = 0x81;
 				pa[idx].f3c = 0;
@@ -326,8 +331,10 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 		if (j >= k) {
 			obj = gm_FindCityItemHolder(((AI_THIEF_BUY_ENTRY*) q)->goods_id);
 			if (obj) {
-				f0 = eval_ObjektPreis2Credits(((AI_THIEF_BUY_ENTRY*) q)->goods_id, 100);
-				f1 = gm_GetSeasonPrice(((AI_THIEF_BUY_ENTRY*) q)->goods_id, gm_ActiveTownIndex) - f0;
+				base_price_or_buy_margin = eval_ObjektPreis2Credits(((AI_THIEF_BUY_ENTRY*) q)->goods_id, 100);
+				season_price_or_sell_margin =
+					gm_GetSeasonPrice(((AI_THIEF_BUY_ENTRY*) q)->goods_id, gm_ActiveTownIndex) -
+					base_price_or_buy_margin;
 				if (ai_ProductionGoodsCount < 0x20) {
 					pb[k].goods_id = ((AI_THIEF_BUY_ENTRY*) q)->goods_id;
 					pb[k].f04 = -1;
@@ -338,7 +345,7 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 					pb[k].container = obj;
 					pb[k].f44 = 0;
 					pb[k].f24 = 0;
-					pb[k].unit_margin = f1;
+					pb[k].unit_margin = season_price_or_sell_margin;
 					pb[k].allocated_quantity = 0;
 					pb[k].rank_index = 0x21;
 					pb[k].f54 = 0;
@@ -426,12 +433,12 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				t = pb[j].container_quantity;
 			}
 			pa[i].planned_quantity = t;
-			fa = (float) t;
-			fb = (float) (actor->ai_spending_budget / 4) / pa[i].unit_price;
-			if (!(fa < fb)) {
-				fa = fb;
+			planned_quantity = (float) t;
+			affordable_quantity = (float) (actor->ai_spending_budget / 4) / pa[i].unit_price;
+			if (!(planned_quantity < affordable_quantity)) {
+				planned_quantity = affordable_quantity;
 			}
-			pa[i].planned_quantity = fa;
+			pa[i].planned_quantity = planned_quantity;
 		}
 	}
 	cnt = ai_ProductionGoodsCount;
