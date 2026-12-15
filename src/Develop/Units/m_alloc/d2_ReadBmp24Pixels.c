@@ -1,22 +1,17 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/d2_bmp_info_header.h"
 
 #if defined(REBREW_GOLD)
-#include <stdio.h>
 #define BMP_OPEN fopen
-#define BMP_SEEK fseek
-#define BMP_READ fread
-#define BMP_CLOSE fclose
-#define BMP_READ_MODE str_rb
 #else
-extern void* _wfopen(const char*, const char*);
 #define BMP_OPEN _wfopen
+#endif
 #define BMP_SEEK fseek
 #define BMP_READ fread
 #define BMP_CLOSE fclose
 #define BMP_READ_MODE str_rb
-#endif
 
 /* ADDRESS: GOLD 0x004789f0 */
 /* ADDRESS: GOLDTL 0x004758b0 */
