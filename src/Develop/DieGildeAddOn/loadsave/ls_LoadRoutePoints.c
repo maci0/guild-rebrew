@@ -1,26 +1,21 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/route_point.h"
 
 #include <string.h>
 extern char str_rt_load[8];
-typedef struct Rec24 {
-	int v[6];
-} Rec24;
-/* SIZE 0x18 */
-
-typedef struct Rec64 {
+typedef struct LS_SAVED_ROUTE_POINT {
 	int owner_entity_id;
 	int target_table_id;
-	Rec24 a;
-	Rec24 b;
-	int pad[2];
-} Rec64;
+	ROUTE_POINT_WARE_LIST upper_ware_slots;
+	ROUTE_POINT_WARE_LIST lower_ware_slots;
+	int reserved_tail[2];
+} LS_SAVED_ROUTE_POINT;
 /* SIZE 0x40 */
 
 int ls_ReadVfsDataChecked(void* dst, int size, int count, int fileHandle);
 void* m_alloc(int size, char* file);
 void m_FreeTracked(void* p);
 OBJECT_INSTANCE* gm_FindRecordById(int id);
-char* rt_AllocRoutePoint(int head);
 
 #if defined(REBREW_GOLDDE)
 #define LS_ROUTE_ALLOC_TAG str_rt_load
@@ -36,10 +31,10 @@ char* rt_AllocRoutePoint(int head);
 /* ADDRESS: GOLDDE 0x004ae3c0 */
 int ls_LoadRoutePoints(int streamHandle)
 {
-	Rec64* routeRecord;
-	Rec64* savedRouteRecords;
+	LS_SAVED_ROUTE_POINT* routeRecord;
+	LS_SAVED_ROUTE_POINT* savedRouteRecords;
 	OBJECT_INSTANCE* ownerEntity;
-	char* routePointNode;
+	ROUTING_NODE* routePointNode;
 	int fileHandle;
 	int recordIndex;
 	int recordCount;
@@ -48,7 +43,7 @@ int ls_LoadRoutePoints(int streamHandle)
 	if (ls_ReadVfsDataChecked(&recordCount, 4, 1, fileHandle) == 0) {
 		return 0;
 	}
-	savedRouteRecords = m_alloc(recordCount * sizeof(Rec64), LS_ROUTE_ALLOC_TAG);
+	savedRouteRecords = m_alloc(recordCount * sizeof(LS_SAVED_ROUTE_POINT), LS_ROUTE_ALLOC_TAG);
 	for (recordIndex = 0; recordIndex < recordCount; recordIndex++) {
 		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].owner_entity_id, 4, 1, fileHandle) == 0) {
 			return 0;
@@ -56,10 +51,10 @@ int ls_LoadRoutePoints(int streamHandle)
 		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].target_table_id, 4, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].a, 0x18, 1, fileHandle) == 0) {
+		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].upper_ware_slots, 0x18, 1, fileHandle) == 0) {
 			return 0;
 		}
-		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].b, 0x18, 1, fileHandle) == 0) {
+		if (ls_ReadVfsDataChecked(&savedRouteRecords[recordIndex].lower_ware_slots, 0x18, 1, fileHandle) == 0) {
 			return 0;
 		}
 	}
@@ -69,14 +64,14 @@ int ls_LoadRoutePoints(int streamHandle)
 		ownerEntity = gm_FindRecordById(routeRecord->owner_entity_id);
 		ownerEntity->route_points.s32 = 0;
 		do {
-			routePointNode = rt_AllocRoutePoint(ownerEntity->route_points.s32);
+			routePointNode = rt_AllocRoutePoint((ROUTING_NODE*) ownerEntity->route_points.s32);
 			if (ownerEntity->route_points.s32 == 0) {
 				ownerEntity->route_points.s32 = (int) routePointNode;
 			}
-			*(int*) (routePointNode + 4) = routeRecord->target_table_id;
-			*(int*) routePointNode = routeRecord->owner_entity_id;
-			*(Rec24*) (routePointNode + 8) = routeRecord->a;
-			*(Rec24*) (routePointNode + 0x20) = routeRecord->b;
+			routePointNode->target_table_id = routeRecord->target_table_id;
+			routePointNode->owner_entity_id = routeRecord->owner_entity_id;
+			routePointNode->upper_ware_slots = routeRecord->upper_ware_slots;
+			routePointNode->lower_ware_slots = routeRecord->lower_ware_slots;
 			recordIndex++;
 			if (recordIndex < recordCount) {
 				routeRecord = &savedRouteRecords[recordIndex];

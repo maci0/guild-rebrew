@@ -1,13 +1,6 @@
-#include "Develop/Units/d2.v1/d2_route_state.h"
-#include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-
-/* Native route-point allocation: 0x40 bytes. */
-struct ROUTING_NODE {
-	int f0;
-	int f4;
-	char pad8[0x38];
-};
+#include "Develop/Units/d2.v1/d2_radio_slot.h"
+#include "Develop/Units/d2.v1/d2_route_state.h"
 
 extern char s_681730[];
 extern int g_14b5e9c;
@@ -18,9 +11,9 @@ extern int g_14b5eb8;
 extern int g_14b5ebc;
 extern int g_14b5ec0;
 extern int g_14b5ec4;
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -40,7 +33,6 @@ int main_RunFrameLoop(void*, int);
 #define VA_4BF8E0 0x4bf8e0
 #endif
 
-ROUTING_NODE* rt_AllocRoutePoint(ROUTING_NODE*);
 void d2_AddRoutePointMarker(int, char*, ROUTING_NODE*, ROUTING_NODE*);
 
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
@@ -95,8 +87,8 @@ void d2_RunRoutingSettingsDialog(char* p, int arg)
 			d2_RouteRadioSlotCount = 0;
 			d2_ResetRouteRadioGroup();
 			d2_ActiveRouteListHead = rt_AllocRoutePoint(0);
-			d2_ActiveRouteListHead->f4 = *(int*) (p + 0x1c);
-			d2_ActiveRouteListHead->f0 = *(int*) (p + 2);
+			d2_ActiveRouteListHead->target_table_id = *(int*) (p + 0x1c);
+			d2_ActiveRouteListHead->owner_entity_id = *(int*) (p + 2);
 			d2_AddRoutePointMarker(arg, p, d2_ActiveRouteListHead, d2_ActiveRouteListHead);
 			d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);
 			d2_DialogCloseRequested = 2;

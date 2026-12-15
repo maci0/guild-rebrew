@@ -1,14 +1,6 @@
-#include <string.h>
+#include "Develop/DieGildeAddOn/game/route_point.h"
 
-typedef struct RT_POINT_NODE RT_POINT_NODE;
-struct RT_POINT_NODE {
-	int f0;
-	int f4;
-	char pad8[0x30];
-	RT_POINT_NODE* prev;
-	RT_POINT_NODE* next;
-};
-/* SIZE 0x40 */
+#include <string.h>
 
 extern char str_rt_point[9];
 
@@ -17,12 +9,12 @@ extern char str_rt_point[9];
 /* ADDRESS: GOLD 0x004bd950 */
 /* ADDRESS: GOLDTL 0x004be1f0 */
 /* ADDRESS: GOLDDE 0x004abd70 */
-RT_POINT_NODE* rt_AllocRoutePoint(RT_POINT_NODE* head)
+ROUTING_NODE* rt_AllocRoutePoint(ROUTING_NODE* head)
 {
 	int routePointCount;
-	RT_POINT_NODE* lastPoint;
-	RT_POINT_NODE* currentPoint;
-	RT_POINT_NODE* newPoint;
+	ROUTING_NODE* lastPoint;
+	ROUTING_NODE* currentPoint;
+	ROUTING_NODE* newPoint;
 
 	routePointCount = 0;
 	lastPoint = 0;
@@ -39,6 +31,6 @@ RT_POINT_NODE* rt_AllocRoutePoint(RT_POINT_NODE* head)
 		lastPoint->next = newPoint;
 	}
 	newPoint->prev = lastPoint;
-	newPoint->f4 = -1;
+	newPoint->target_table_id = -1;
 	return newPoint;
 }

@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/route_point.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #include <string.h>
-void* rt_CloneRoutePoints(void*);
 
 /* ADDRESS: GOLDTL 0x004cdda0 */
 /* ADDRESS: GOLDDE 0x004bb580 */
@@ -41,7 +41,7 @@ int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* u
 		route_point += 0x40;
 	}
 	*(int*) (route_buffer + route_point_index * 0x40 - 4) = 0;
-	object_record->route_points.vp = rt_CloneRoutePoints(route_buffer);
+	object_record->route_points.vp = rt_CloneRoutePoints((ROUTING_NODE*) route_buffer);
 	if (response != 0) {
 		response[0] = 1;
 	}

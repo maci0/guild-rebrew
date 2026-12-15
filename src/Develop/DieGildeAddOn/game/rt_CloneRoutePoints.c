@@ -1,39 +1,24 @@
-typedef struct {
-	int v[6];
-} ROUTE_BLOCK;
-/* SIZE 0x18 */
-
-typedef struct ROUTE_NODE ROUTE_NODE;
-struct ROUTE_NODE {
-	int f0;
-	int f4;
-	ROUTE_BLOCK a;
-	ROUTE_BLOCK b;
-	ROUTE_NODE* prev;
-	ROUTE_NODE* next;
-};
-
-ROUTE_NODE* rt_AllocRoutePoint(ROUTE_NODE*);
-
+#include "Develop/DieGildeAddOn/game/route_point.h"
 
 /* ADDRESS: GOLD 0x004bda00 */
 /* ADDRESS: GOLDTL 0x004be2a0 */
 /* ADDRESS: GOLDDE 0x004abe20 */
-ROUTE_NODE* rt_CloneRoutePoints(ROUTE_NODE* src)
+ROUTING_NODE* rt_CloneRoutePoints(ROUTING_NODE* source)
 {
-	ROUTE_NODE* q;
-	ROUTE_NODE* head;
+	ROUTING_NODE* cloned_point;
+	ROUTING_NODE* head;
 
-	q = 0;
+	cloned_point = 0;
 	head = 0;
-	for (; src != 0; src = src->next) {
-		q = rt_AllocRoutePoint(q);
-		if (head == 0)
-			head = q;
-		q->a = src->a;
-		q->f4 = src->f4;
-		q->b = src->b;
-		q->f0 = src->f0;
+	for (; source != 0; source = source->next) {
+		cloned_point = rt_AllocRoutePoint(cloned_point);
+		if (head == 0) {
+			head = cloned_point;
+		}
+		cloned_point->upper_ware_slots = source->upper_ware_slots;
+		cloned_point->target_table_id = source->target_table_id;
+		cloned_point->lower_ware_slots = source->lower_ware_slots;
+		cloned_point->owner_entity_id = source->owner_entity_id;
 	}
 	return head;
 }

@@ -1,37 +1,34 @@
-#include "Develop/Units/d2.v1/d2_route_state.h"
-#include "Develop/Units/d2.v1/d2_radio_slot.h"
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_radio_slot.h"
+#include "Develop/Units/d2.v1/d2_route_state.h"
 extern int d2_CityScrollMapDragEnabled;
 extern char* d2_SelectedRoutePointObj;
 #include <string.h>
 
-void *rt_CloneRoutePoints(void *);
-void *rt_AllocRoutePoint(void *);
-int rt_CountRoutePoints(void *);
-void rt_FreeRoutePoints(void *);
-void d2_AddRoutePointMarker(void *, void *, void *, void *);
+void rt_FreeRoutePoints(void*);
+void d2_AddRoutePointMarker(void*, void*, void*, void*);
 void d2_PollRadioSlots(void);
-void d2_EditRoutePointDialog(int, void *);
-void d2_RunRoutingSettingsDialog(void *, void *);
+void d2_EditRoutePointDialog(int, void*);
+void d2_RunRoutingSettingsDialog(void*, void*);
 void d2_UpdateAllRoutePointImages(void);
-void d2_UpdateRouteMapControlStates(void *, void *);
+void d2_UpdateRouteMapControlStates(void*, void*);
 int d2_ClearRadioGroup(int);
 void d2_SelectRadioGroup(int, int);
 void d2_SetElementEnabled(int, int);
 void d2_SetForm(int, int);
-void cm_AppendCommandSyncField(int, int, int, char *);
-void cm_SendSetObjektRoute(int, void *);
+void cm_AppendCommandSyncField(int, int, int, char*);
+void cm_SendSetObjektRoute(int, void*);
 void cm_SendClearObjektResources(int);
 int gm_SearchTable67(int);
-void d2_LayoutCenteredButtonRow(int, int, void *, int, int, int, int);
-int main_RunFrameLoop(void *, int);
-void d2_BuildCityScrollMap(void *);
-int d2_InitLandkarteDialog(void *);
-void d2_UpdateCityScrollMap(void *);
-void d2_DestroyMapDialog(void *);
+void d2_LayoutCenteredButtonRow(int, int, void*, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_BuildCityScrollMap(void*);
+int d2_InitLandkarteDialog(void*);
+void d2_UpdateCityScrollMap(void*);
+void d2_DestroyMapDialog(void*);
 
 extern char* d2_TradeRouteDefaultName;
 #define ADDR_14B5E84 ((int) &d2_TradeRouteDefaultName)
@@ -126,7 +123,7 @@ int d2_RunTradeRouteEditor(char* obj)
 				}
 			}
 			else if (d2_CurrentElementId == form1 && d2_SelectedRoutePointObj != 0) {
-				p = rt_AllocRoutePoint((void*) d2_ActiveRouteListHead);
+				p = (char*) rt_AllocRoutePoint(d2_ActiveRouteListHead);
 				*(int*) (p + 4) = *(int*) (d2_SelectedRoutePointObj + 1);
 				*(int*) p = *(int*) (obj + 2);
 				d2_AddRoutePointMarker(town, obj, (void*) d2_ActiveRouteListHead, p);
